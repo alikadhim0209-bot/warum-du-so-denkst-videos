@@ -97,8 +97,20 @@ def limb(d, a, b, col, w):
     for p in (a, b):
         d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=col)
 
+TIRED = [False]
+
 def face(d, hx, hy, r, eyes="open", mouth=None, look=0.0, col=DARK):
     ex = hx + look * r * 0.35
+    if TIRED[0] and eyes not in ("happy",):
+        # Augenringe: dunkle Boegen unter beiden Augen
+        for s_ in (-1, 1):
+            x = ex + s_ * r * 0.3; y = hy - r * 0.05
+            for k, cc in ((0, (95, 75, 115)), (1, (135, 115, 150))):
+                rr = r * (0.21 + 0.07 * k)
+                d.arc([x - rr, y - rr * 0.55 + r * 0.06, x + rr, y + rr * 1.05 + r * 0.06], 25, 155, fill=cc, width=max(3, int(r * 0.075)))
+    sad_brows = eyes in ("tired", "sad")
+    if eyes == "tired":
+        eyes = "half"
     sep = r * 0.3
     er = r * 0.13
     for s in (-1, 1):
@@ -116,9 +128,9 @@ def face(d, hx, hy, r, eyes="open", mouth=None, look=0.0, col=DARK):
             d.line([(x - er * 1.6, y - er * 0.5), (x + er * 1.6, y - er * 0.5)], fill=(235, 235, 235), width=int(er * 1.1))
         else:
             d.ellipse([x - er, y - er, x + er, y + er], fill=col)
-        if eyes in ("angry", "sad"):
+        if eyes in ("angry", "sad") or sad_brows:
             dy = -r * 0.32
-            k = 1 if eyes == "angry" else -1
+            k = -1 if eyes == "angry" else 1
             d.line([(x - s * er * 2.0, y + dy - k * er * 0.9), (x + s * er * 1.4, y + dy + k * er * 0.9)], fill=col, width=max(3, int(r * 0.09)))
     my = hy + r * 0.42; mx = ex
     if mouth == "smile":
@@ -306,6 +318,14 @@ def demon(c, x, top, s=1.0, a=1.0, eyes="droop", smile=False, clip_y=None):
                 dd.ellipse([ex - 10 * s, ey - 7 * s, ex + 10 * s, ey + 7 * s], fill=(255, 50, 40, 255))
         if smile:
             dd.arc([hc[0] - 34 * s, hc[1] + 2 * s, hc[0] + 34 * s, hc[1] + 40 * s], 15, 165, fill=(255, 50, 40, 255), width=int(5 * s))
+    # Hoerner
+    for sd in (-1, 1):
+        bx = hc[0] + sd * hr * 0.55; by = hc[1] - hr * 0.72
+        horn = [(bx - sd * 16 * s, by + 8 * s), (bx + sd * 22 * s, by + 4 * s),
+                (bx + sd * 48 * s, by - 40 * s), (bx + sd * 46 * s, by - 88 * s),
+                (bx + sd * 30 * s, by - 50 * s), (bx + sd * 6 * s, by - 26 * s)]
+        d.polygon(horn, fill=fill, outline=edge, width=int(5 * s))
+        g.line(horn[1:4], fill=(150, 15, 15), width=int(16 * s), joint="curve")
     g.ellipse([hc[0] - hr * 1.2, hc[1] - hr * 1.2, hc[0] + hr * 1.2, hc[1] + hr * 1.2], outline=(150, 15, 15), width=int(26 * s))
     g.polygon(body, outline=(120, 10, 10), width=int(26 * s))
     if clip_y is not None:
@@ -588,7 +608,7 @@ def S_bed1(c, lt):
             rr = 60 + ((lt * 120 + k * 40) % 120)
             c.g.arc([595 - rr, 650 - rr, 595 + rr, 650 + rr], 200, 340, fill=mul(RED, 0.6), width=4)
     if lt < 1.0: eyes, mouth = "closed", None
-    elif lt < 4.4: eyes, mouth = "half", "flat"
+    elif lt < 4.4: eyes, mouth = "tired", "frown"
     elif lt < 10: eyes, mouth = "closed", "smile"
     elif lt < 11.0 and tstr != "8:47": eyes, mouth = "closed", "smile"
     else: eyes, mouth = "wide", "o"
@@ -619,7 +639,7 @@ def S_couch(c, lt):
     demon(c, 1180, 860 - 520 * rise + 140, 0.85, a=rise, eyes="droop", clip_y=700)
     couch_front(c)
     J = sit_front(960, 740, 1.0, 0.7, "phone")
-    hero(c, J, "half", "flat", 0.0)
+    hero(c, J, "tired", "frown", 0.0)
     phone_glow(c, J)
     daylabel(c, lt, "TAG 1")
     redsay(c, lt, 2.0, 4.6, "lass das Training ausfallen.", 1250, 300)
@@ -655,18 +675,18 @@ def S_montage1(c, lt):
     if kind in ("bed", "bedsleep", "bedwide"):
         bedroom(c)
         clock(c, 595, 650, tm, True, kind == "bed" and int(u * 6) % 2 == 1)
-        eyes = {"bed": "sad", "bedsleep": "closed", "bedwide": "wide"}[kind]
+        eyes = {"bed": "tired", "bedsleep": "closed", "bedwide": "wide"}[kind]
         head_in_bed(c, eyes, "frown" if kind != "bedsleep" else None)
         blanket(c)
     elif kind == "couch":
         couch(c); couch_front(c)
         J = sit_front(960, 740, 1.0, 0.9, "phone")
-        hero(c, J, "half", "flat"); phone_glow(c, J)
+        hero(c, J, "tired", "frown"); phone_glow(c, J)
     elif kind == "fridge":
         fridge(c)
         J = stand(880, 860, slump=0.6, dir=1)
         J["rel"] = (J["neck"][0] + 60, J["neck"][1] + 50); J["rha"] = (1100, J["neck"][1] + 30)
-        hero(c, J, "half", "flat", look=0.8)
+        hero(c, J, "tired", "frown", look=0.8)
     text(c, 150, TOP + 70, tag, font(F_BLACK, 58), WHITE, 1.0, anchor="lm")
     c.fade = 0.35 + 0.65 * clamp(u / 0.12)
 
@@ -700,7 +720,7 @@ def S_void(c, lt):
     dust(c, lt, (cx - 300, TOP, cx + 300, 900), 0.8)
     up = ease((lt - 8.0) / 1.0)
     J = curled(cx - 20, 900, up)
-    hero(c, J, "angry" if up > 0.5 else "closed", "flat" if up > 0.5 else None, look=0.6)
+    hero(c, J, "angry" if up > 0.5 else "sad", "flat" if up > 0.5 else "frown", look=0.6)
     c.zoom = 1.0 + 0.06 * ease(lt / 10)
     c.zc = (W / 2, 760)
     caption(c, lt, 0.3, 2.5, "Er glaubte es.", y=H / 2 - 260)
@@ -989,6 +1009,7 @@ def glow_arr(img, rad=10, scale=4):
     return np.asarray(small.resize((W, H), Image.BILINEAR), np.float32)
 
 def render(t):
+    TIRED[0] = t < 69.4
     for a, b, bgn, fn in SCENES:
         if a <= t < b or (fn is S_end and t >= a):
             lt = t - a
