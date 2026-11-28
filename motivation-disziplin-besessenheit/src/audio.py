@@ -136,8 +136,34 @@ def noise_bed(a, b, cutoff, gain):
 noise_bed(24.5, 34.0, 6000, 0.9)
 noise_bed(36.0, 50.0, 400, 0.7)
 
+# Stimmen (ElevenLabs, eleven_v4)
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "stimmen-elevenlabs"))
+import voicemix
+NAR = {"reverb": 0.3}
+PLACE = [
+    (0.35, "narr_04", 1.0, NAR),     # Tag eins.  (Erzaehler, Nils Parler)
+    (14.1, "narr_13", 1.0, NAR),     # Dreissig Tage spaeter.
+    (23.1, "narr_14", 1.0, NAR),     # Hundert Tage spaeter.
+    (34.0, "narr_15", 1.0, NAR),     # Dreihundertfuenfundsechzig Tage spaeter.
+    (47.6, "narr_16", 1.0, NAR),     # Welcher bist du?
+    (6.2, "kevin_02", 0.9, {}),      # Motivation (Kevin): Ich schaff das nie.
+    (8.3, "kevin_03", 0.9, {}),      # Ich bin nicht gut genug.
+    (26.0, "kevin_04", 0.9, {}),     # Das ist unmoeglich.
+    (28.5, "kevin_05", 0.9, {}),     # Er hatte nur Glueck.
+    (37.0, "kevin_06", 0.9, {}),     # Ich fang morgen an.
+    (10.1, "obs_00", 1.0, {"reverb": 0.15}),   # Besessenheit (Alexandro): Ich hoere nie auf.
+    (40.0, "obs_01", 1.0, {"reverb": 0.15}),   # Nie fertig.
+    (42.6, "obs_02", 1.0, {"reverb": 0.3}),    # Wer traegt die Boote?!
+]
+vox = voicemix.build(PLACE, N, SR)
+duck = voicemix.duck_env(vox, SR, 0.6)
+
 # Master
 mix = np.tanh(mix * 0.9)
+mix /= np.max(np.abs(mix))
+mix = 0.6 * mix * duck + 0.95 * vox / (np.max(np.abs(vox)) + 1e-9)
+mix = np.tanh(mix * 1.05)
 mix /= np.max(np.abs(mix)) / 0.89
 fade_n = int(0.4 * SR)
 mix[-fade_n:] *= np.linspace(1, 0, fade_n)

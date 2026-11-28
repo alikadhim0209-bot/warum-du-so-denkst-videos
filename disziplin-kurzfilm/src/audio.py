@@ -2,10 +2,6 @@
 Aufruf: python3 audio.py <arbeitsordner>  -> <ordner>/audio.wav"""
 import asyncio, os, subprocess, sys, wave
 import numpy as np
-import certifi
-if os.path.exists("/root/.ccr/ca-bundle.crt"):
-    certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
-import edge_tts
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 SR, DUR = 44100, 159.0
@@ -166,37 +162,45 @@ add(sfx, glass(), 109.5 + 11.85, 0.5)
 add(sfx, noise_bed(12, 60, 0.12), 124.5)   # Wind
 add(sfx, click(), 143.0, 0.6)
 
-# ------------------------------------------------ Stimme (Daemon)
-LINES = [
-    (16.0, "Lass das Training ausfallen."), (19.5, "Morgen."),
-    (24.0, "Du bist müde."), (26.9, "Wozu überhaupt?"),
-    (44.0, "Du bist faul."), (47.0, "Du wirst dich nie ändern."),
-    (117.9, "Du schaffst das nicht."),
+# ------------------------------------------------ Stimmen (ElevenLabs)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "stimmen-elevenlabs"))
+import voicemix
+DEM = {"demonic": True}
+NAR = {"reverb": 0.25}
+PLACE = [
+    # Erzaehler (Nils Parler)
+    (0.4, "narr_00", 0.9, NAR),            # Jeder Tag begann gleich.
+    (50.3, "narr_01", 0.9, NAR),           # Er glaubte es.
+    (52.8, "narr_02", 0.9, NAR),           # Tag fuer Tag.
+    (55.0, "narr_03", 0.95, NAR),          # Aber faul ist nicht, wer du bist ...
+    (69.0, "narr_04", 1.0, NAR),           # Tag eins.
+    (110.0, "narr_05", 1.0, NAR),          # Motivation bringt dich zum Start.
+    (114.0, "narr_06", 1.0, NAR),          # Disziplin haelt dich am Laufen.
+    (126.0, "narr_07", 1.0, NAR),          # Niemand kommt, um dich zu retten.
+    (130.0, "narr_08", 1.0, NAR),          # Also rette dich selbst.
+    (147.3, "narr_09", 1.0, NAR),          # Disziplin.
+    (149.3, "narr_10", 0.95, NAR),         # Tag eins ...
+    (150.61, "narr_11", 0.95, NAR),        # ... oder eines Tages.
+    (152.5, "narr_12", 1.0, NAR),          # Du entscheidest.
+    # Daemon (Spooky Spencer, tiefer + Hall)
+    (16.0, "demon_00", 1.0, DEM), (19.5, "demon_01", 1.0, DEM),
+    (24.0, "demon_02", 1.0, DEM), (26.9, "demon_03", 1.0, DEM),
+    (44.0, "demon_04", 1.0, DEM), (47.0, "demon_05", 1.0, DEM),
+    (80.4, "demon_06", 0.9, DEM), (87.4, "demon_07", 0.85, DEM),
+    (90.4, "demon_08", 0.85, DEM), (93.4, "demon_09", 0.85, DEM),
+    (96.4, "demon_10", 0.85, DEM), (117.9, "demon_11", 1.0, DEM),
+    # Der Muede (Kevin)
+    (8.0, "kevin_00", 0.85, {}),           # Nur noch fuenf Minuten ...
+    (13.1, "kevin_01", 0.85, {}),          # Schon wieder ...
 ]
-async def tts(txt, path):
-    await edge_tts.Communicate(txt, "de-DE-ConradNeural", rate="-18%", pitch="-12Hz").save(path)
-
-tmp = os.path.join(OUT, "vox"); os.makedirs(tmp, exist_ok=True)
-for k, (tt, txt) in enumerate(LINES):
-    mp3 = os.path.join(tmp, f"l{k}.mp3"); wav = os.path.join(tmp, f"l{k}.wav")
-    if not os.path.exists(mp3):
-        asyncio.run(tts(txt, mp3))
-    # tiefer pitchen + Hall + Fluester-Schicht
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af",
-                    f"asetrate=24000*0.78,aresample={SR},aecho=0.8:0.7:60|130:0.35|0.22,highpass=f=70,lowpass=f=5000",
-                    "-ac", "1", "-ar", str(SR), wav], check=True)
-    with wave.open(wav) as w:
-        a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-    a = a / (np.max(np.abs(a)) + 1e-6)
-    whisper = lp(rng.standard_normal(len(a)), 2) * lp(np.abs(a), 400) * 0.6
-    add(vox, np.tanh(1.5 * a) + whisper, tt, 1.0)
+vox = voicemix.build(PLACE, N, SR)
 
 # ------------------------------------------------ Mix
 def norm(x): return x / (np.max(np.abs(x)) + 1e-9)
 mix = 0.55 * norm(music) + 0.55 * norm(sfx) + 0.8 * norm(vox)
 # Musik unter der Stimme etwas absenken (einfaches Ducking)
-env = lp(np.abs(vox), 4000); env = env / (env.max() + 1e-9)
-mix = 0.55 * norm(music) * (1 - 0.45 * env) + 0.55 * norm(sfx) + 0.8 * norm(vox)
+duck = voicemix.duck_env(vox, SR, 0.55)
+mix = 0.55 * norm(music) * duck + 0.5 * norm(sfx) * (0.5 + 0.5 * duck) + 0.9 * norm(vox)
 mix = np.tanh(mix * 1.1)
 mix = mix / np.max(np.abs(mix)) * 0.9
 fo = int(1.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
