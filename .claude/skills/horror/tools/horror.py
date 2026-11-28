@@ -311,24 +311,28 @@ def cmd_audio(project):
         cfg = json.load(open(os.path.join(project, 'audio.json'), encoding='utf-8'))
     dur = timing['duration']
     N = int(dur * SR)
-    # --- Stimme
+    # --- Stimme (optional: ohne voice.mp3 entsteht ein Video OHNE Sprecher, Sounddesign bleibt komplett)
     vp = os.path.join(project, 'voice_paced.wav')
-    v = S.load(vp if os.path.exists(vp) else os.path.join(project, 'voice.mp3'))
+    vm = os.path.join(project, 'voice.mp3')
+    has_voice = (os.path.exists(vp) or os.path.exists(vm)) and not timing.get('estimated')
     voice = np.zeros((N, 2))
-    o = int(timing['voiceOffset'] * SR)
-    if o < 0:
-        v = v[-o:]; o = 0
-    L = min(len(v), N - o)
-    voice[o:o + L] = v[:L]
-    voice = S.voice_chain(voice)
-    voice = S.to_rms(voice, -19.5)
-    # Sprach-Hüllkurve (für Ducking)
-    words = timing['words']
     talk = np.zeros(N)
-    for w in words:
-        a, b = int(max(0, w['s'] - 0.05) * SR), int(min(dur, w['e'] + 0.12) * SR)
-        talk[a:b] = 1
-    talk = S.smooth(talk, 0.25)
+    if has_voice:
+        v = S.load(vp if os.path.exists(vp) else vm)
+        o = int(timing['voiceOffset'] * SR)
+        if o < 0:
+            v = v[-o:]; o = 0
+        L = min(len(v), N - o)
+        voice[o:o + L] = v[:L]
+        voice = S.voice_chain(voice)
+        voice = S.to_rms(voice, -19.5)
+        # Sprach-Hüllkurve (für Ducking)
+        for w in timing['words']:
+            a, b = int(max(0, w['s'] - 0.05) * SR), int(min(dur, w['e'] + 0.12) * SR)
+            talk[a:b] = 1
+        talk = S.smooth(talk, 0.25)
+    else:
+        print('Hinweis: keine Stimme (bzw. geschätzte Zeiten) → Video OHNE Sprecher, mit Musikbett, Atmo und allen Effekten')
     # --- Musikbett (Moll-Drone) + Atmo
     key = cfg.get('key', 'A')
     bed = S.drone(dur, key=key, seed=cfg.get('seed', 7), intensity=cfg.get('intensity', 1.0))

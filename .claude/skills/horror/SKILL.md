@@ -8,6 +8,9 @@ description: Erstellt einen kompletten Folklore-Horror-Short (9:16, ca. 175 s, D
 **Eingabe:** `/horror <Idee, Legende oder eigene Geschichte> [en] [kurz]`  → `$ARGUMENTS`
 - ohne Sprachangabe: **Deutsch** (Stimme Vincent Crowe). `en` → Englisch (Stimme Atlas).
 - `kurz` → nur ein ~10-s-Teaser (Hook + Monster + Titelkarte), wie `horror-mittagsfrau-10s/`.
+- `ohne Stimme` → Video ohne Sprecher (z. B. wenn ElevenLabs-Credits fehlen): Schritt 4 entfällt, statt `align` wird `dry`
+  benutzt; Untertitel laufen im geschätzten Lesetempo, **Musikbett, Atmo und alle Effekte bleiben**. Stimme später
+  nachrüsten: voice.mp3 ablegen → `align` → `render` → `audio` → `final`. Beispiel: `horror-mittagsfrau/`.
 - Stil ist fest, **Thema frei**: Nur der Stil der Referenzen wird kopiert, nie deren Monster/Geschichten.
 
 Alles Messbare steht in `reference/stil-bibel.md` (Längen, Satzbau, Layout-Pixel, Farben, Schriften, Ton-Pegel).
@@ -101,6 +104,13 @@ python3 $SKILL/tools/horror.py final  horror-<slug>   # statisches Papierkorn + 
 - Monster-Optionen einmal als Objekt definieren (`const MF = {...}`) und überall verwenden → wirkt in jeder Einstellung gleich.
 - Neue Monster-Formen: in `story.js` mit SVG + den Bausteinen (`HE.mon.face`, `eye`, `hand`, `arm`, `hairBack/Front`,
   `torso`, `sickle`) zusammensetzen; wiederverwendbare Teile in `engine/lib/monsters.js` ergänzen.
+
+## Sounddesign ist IMMER Pflicht (auch ohne Stimme)
+- Musikbett (Moll-Drone) + Atmo (`audio.json` → `ambience`) laufen durchgehend.
+- Mindestens ein Effekt alle ~10 s über `{sfx:…}` im Skript (Lautmalerei, Türen, Glocken, Schritte, Herzschlag, Flüstern …).
+- Einschlag beim ersten Wort und Riser + Einschlag auf der Titelkarte kommen automatisch.
+- `{drop}` vor Schockzeilen, `{amb:…}` bei jedem Ortswechsel (innen/außen).
+- Vor dem Abliefern prüfen: `timing.json` → `sfx` hat ≥ 12 Einträge bei einem vollen Video.
 
 ## Feste Stil-Regeln (nicht ändern)
 - 1080×1920, 30 fps, 172–178 s, erstes Wort bei 0,5 s, Abblende am Ende.

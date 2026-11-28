@@ -54,6 +54,13 @@ const bellTower = (c, swing) => {
       `<circle cx="360" cy="572" r="14" fill="#5a4214"/></g>` + HE.sc.clock({ x: 360, y: 760, r: 64, time: 12.0 }));
 };
 
+// Blick aus dem Fenster aufs Feld – ganz klein steht SIE wieder im Korn
+const windowView = (c) => {
+  HE.defs.add('winclip', `<clipPath id="winclip"><rect x="300" y="330" width="300" height="330"/></clipPath>`);
+  return `<g clip-path="url(#winclip)"><rect x="300" y="330" width="300" height="330" fill="${HE.lg([[0, '#a9c3cf'], [1, '#f2e7c6']])}"/>` +
+    HE.fx.sun({ x: 560, y: 372, r: 12 }) + HE.sc.wheat(c, { y: 525, x0: 290, x1: 610, far: true, seed: 'wv' }) + mf(c, { x: 545, y: 585, h: 95 }) + `</g>`;
+};
+
 // ---------------------------------------------------------------- 3) Story
 HE.story({
   lang: 'de',
@@ -119,8 +126,8 @@ HE.story({
         HE.kid({ x: 300, y: 1040, look: 1 }) + HE.person(Object.assign({}, JONAS, { x: j.x, y: j.y, pose: j.moving ? 'run' : 'stand', phase: j.phase, facing: 1 }))); } },
     { id: 'bell', draw: (c) => bellTower(c, c.after('bell', 0.05)) },
     // ======================= 6 BEGEGNUNG
-    { id: 'woman', cam: { from: { z: 1.0 }, to: { x: 520, y: 620, z: 1.12 } }, draw: (c) => fieldWide(c, { church: false }) +
-      c.L(0.7, mf(c, { x: 600, y: 860, h: 320 })) + c.L(1, HE.kid({ x: 160, y: 1080, back: true, s: 1.1 })) + wheatFront(c, 1010) },
+    { id: 'woman', cam: { from: { z: 1.0 }, to: { x: 470, y: 620, z: 1.12 } }, draw: (c) => fieldWide(c, { church: false }) +
+      c.L(0.7, mf(c, { x: 600, y: 860, h: 320 })) + c.L(1, HE.kid({ x: 250, y: 1080, back: true, s: 1.1 })) + wheatFront(c, 1010) },
     { id: 'woman2', cam: { from: { z: 1.0 }, to: { y: 560, z: 1.1 } }, draw: (c) => fieldWide(c, { church: false }) + c.L(1, mf(c, { x: 360, y: 1300, h: 1100, look: [0, 0.2] })) + wheatFront(c, 1050, 1.2, 1.4) },
     { id: 'close', trans: 'cut', shakes: [{ atFrac: 0.45, amp: 16, dur: 0.5 }],
       draw: (c) => { const pop = c.t > c.d * 0.45 ? 1 : 0;
@@ -145,7 +152,7 @@ HE.story({
       HE.person({ kind: 'adult', x: 560, y: 1060, top: '#eef2f4', hair: 'short', glasses: true, facing: -1, expr: 'worried' })) },
     { id: 'phone', draw: (c) => HE.ins.phone(c, { name: 'Oma' }) },
     { id: 'window', cam: { from: { z: 1.0 }, to: { x: 430, y: 520, z: 1.15 } }, draw: (c) => c.L(1, HE.sc.room({ floorY: 1000, wall: '#5a5a62', wainscotH: 0, floor: '#3a3a40', mood: 'dusk' }) +
-      HE.sc.window({ x: 300, y: 330, w: 300, h: 330, glass: '#cfc39a', mood: 'day' }) + HE.person(Object.assign({}, JONAS, { x: 300, y: 1060, s: 1.3, back: true, mood: 'dusk' }))) },
+      HE.sc.window({ x: 300, y: 330, w: 300, h: 330, mood: 'day', inside: windowView(c) }) + HE.person(Object.assign({}, JONAS, { x: 420, y: 1190, s: 1.3, back: true, mood: 'dusk' }))) },
     { id: 'end', cam: { from: { z: 1.0 }, to: { z: 1.18 } }, draw: (c) => fieldWide(c, { church: false, y: 700 }) + c.L(0.75, mf(c, { x: 360, y: 900, h: 380, look: [0, 0.2] })) +
       c.L(1.1, `<path d="M-200 -200 H920 V1480 H-200 Z M70 170 H650 V1090 H70 Z" fill="#202024" fill-rule="evenodd"/><rect x="352" y="170" width="16" height="920" fill="#202024"/><rect x="70" y="620" width="580" height="16" fill="#202024"/>`) + c.S(HE.fx.vignette(0.55)) },
   ],

@@ -161,7 +161,8 @@
     if (hair === 'bun') head += `<circle cx="${n(-R * 0.55)}" cy="${n(hy - R * 0.85)}" r="${n(R * 0.42)}" fill="${hairC}"/>`;
     // Gesicht
     head += `<circle cx="0" cy="${hy}" r="${R}" fill="${skin}" stroke="${ink}" stroke-width="${o.mono ? 0 : lw}"/>`;
-    if (o.back && !o.mono) head += `<path d="M${-R + 1} ${hy - 4} A${R - 1} ${R - 1} 0 0 0 ${R - 1} ${hy - 4} L${R - 4} ${hy + R * 0.55} Q0 ${hy + R * 0.9} ${-R + 4} ${hy + R * 0.55} Z" fill="${hairC}"/>`;
+    // Rückenansicht: Hinterkopf komplett in Haarfarbe (unten ein schmaler Nacken-Streifen in Hautfarbe)
+    if (o.back && !o.mono) head += `<circle cx="0" cy="${hy}" r="${R - 1.2}" fill="${hairC}"/><path d="M${-R * 0.45} ${hy + R * 0.86} Q0 ${hy + R * 0.98} ${R * 0.45} ${hy + R * 0.86} L${R * 0.4} ${hy + R * 0.97} L${-R * 0.4} ${hy + R * 0.97} Z" fill="${skin}"/>`;
     // Haare / Kopfbedeckung vorne
     const clipId = 'hc' + HE.hash([R, hy].join());
     HE.defs.add(clipId, `<clipPath id="${clipId}"><circle cx="0" cy="${hy}" r="${R - 1}"/></clipPath>`);
