@@ -1,11 +1,13 @@
 """DISZIPLIN – animierter Kurzfilm (DE). 1920x1080, 30 fps, 159 s.
 Aufruf: python3 film.py <start_frame> <end_frame>  -> rohe RGB-Frames auf stdout
         python3 film.py still t1 t2 ...         -> still_<t>.png"""
-import math, sys
+import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS, DUR = 1920, 1080, 30, 159.0
+VERT = os.environ.get("VERT") == "1"   # Hochformat-Version 1080x1920
+VW, VH = 1080, 1920
 BAR = 118                     # Letterbox
 TOP, BOT = BAR, H - BAR
 F_BLACK = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
@@ -44,6 +46,7 @@ class Ctx:
         self.zc = (W / 2, H / 2)
         self.shake = (0, 0)
         self.flash = 0.0
+        self.texts = []
 
 def grad(c1, c2, vertical=True):
     t = np.linspace(0, 1, H if vertical else W, dtype=np.float32)
@@ -339,8 +342,11 @@ def demon(c, x, top, s=1.0, a=1.0, eyes="droop", smile=False, clip_y=None):
     c.gimg.paste(Image.fromarray(np.maximum(np.asarray(c.gimg), np.asarray(glo))), (0, 0))
 
 # ------------------------------------------------------------------ Text
-def text(c, x, y, s, f, col, a=1.0, glow=False, anchor="mm", spacing=10):
+def text(c, x, y, s, f, col, a=1.0, glow=False, anchor="mm", spacing=10, role="big", world=False):
     if a <= 0: return
+    if VERT and not world:
+        c.texts.append((role, s, f, col, a, glow))
+        return
     col = mul(col, a)
     c.d.multiline_text((x, y), s, font=f, fill=col, anchor=anchor, align="center", spacing=spacing)
     if glow:
@@ -348,16 +354,16 @@ def text(c, x, y, s, f, col, a=1.0, glow=False, anchor="mm", spacing=10):
 
 def caption(c, lt, a, b, s, size=54, y=None, col=WHITE):
     al = window(lt, a, b, 0.35)
-    text(c, W / 2, y or (BOT - 80), s, font(F_SEMI, size), col, al, glow=(col == RED))
+    text(c, W / 2, y or (BOT - 80), s, font(F_SEMI, size), col, al, glow=(col == RED), role="cap")
 
 def redsay(c, lt, a, b, s, x, y, size=50):
     al = window(lt, a, b, 0.2)
     jit = (math.sin(lt * 50) * 2, math.cos(lt * 43) * 2) if al > 0 else (0, 0)
-    text(c, x + jit[0], y + jit[1], s, font(F_BOLD, size), RED, al, glow=True)
+    text(c, x + jit[0], y + jit[1], s, font(F_BOLD, size), RED, al, glow=True, role="red")
 
 def daylabel(c, lt, s, a=0.0):
     al = fadein(lt, a, 0.2)
-    text(c, 150, TOP + 70, s, font(F_BLACK, 58), WHITE, al, anchor="lm")
+    text(c, 150, TOP + 70, s, font(F_BLACK, 58), WHITE, al, anchor="lm", role="day")
 
 # ------------------------------------------------------------------ Requisiten
 def clock(c, x, y, s_txt, red=True, blink=False, scale=1.0):
@@ -509,7 +515,7 @@ def bag(c, x, top, swing=0.0, hit=0.0):
 
 def calendar(c, lt, n_x):
     d = c.d
-    x0, y0, cw, ch = 560, 260, 115, 100
+    x0, y0, cw, ch = (628, 300, 95, 92) if VERT else (560, 260, 115, 100)
     d.rectangle([x0 - 20, y0 - 90, x0 + 7 * cw + 20, y0 + 5 * ch + 20], fill=(232, 228, 220))
     d.rectangle([x0 - 20, y0 - 90, x0 + 7 * cw + 20, y0 - 20], fill=(180, 40, 40))
     d.text((x0 + 3.5 * cw, y0 - 55), "TAG 121 – 155", font=font(F_BOLD, 40), fill=(255, 255, 255), anchor="mm")
@@ -587,7 +593,7 @@ def bedroom_alarm(c, lt, time_str, eyes, blink_alarm=True, dark=False, mouth=Non
 
 def S_intro(c, lt):
     a = window(lt, 0.2, 2.8, 0.5)
-    text(c, W / 2, H / 2, "Jeder Tag begann gleich.", font(F_SEMI, 60), WHITE, a)
+    text(c, W / 2, H / 2, "Jeder Tag begann gleich.", font(F_SEMI, 60), WHITE, a, role="mid")
 
 def S_bed1(c, lt):
     # lt 0..11  (global 3..14)
@@ -626,7 +632,7 @@ def S_bed1(c, lt):
         for k in range(3):
             ph = (lt * 0.6 + k / 3) % 1
             zx = 860 + ph * 120 + 20 * math.sin(ph * 6); zy = 600 - ph * 160
-            text(c, zx, zy, "z", font(F_BOLD, int(30 + 30 * ph)), (200, 200, 220), 1 - ph)
+            text(c, zx, zy, "z", font(F_BOLD, int(30 + 30 * ph)), (200, 200, 220), 1 - ph, world=True)
     redsay(c, lt, 5.0, 8.2, "nur noch 5 Minuten …", 1010, 540)
     redsay(c, lt, 10.1, 11.0, "schon wieder.", 1010, 540, 58)
     if 8.2 <= lt < 10.2:  # Zeitraffer-Effekt
@@ -687,7 +693,7 @@ def S_montage1(c, lt):
         J = stand(880, 860, slump=0.6, dir=1)
         J["rel"] = (J["neck"][0] + 60, J["neck"][1] + 50); J["rha"] = (1100, J["neck"][1] + 30)
         hero(c, J, "tired", "frown", look=0.8)
-    text(c, 150, TOP + 70, tag, font(F_BLACK, 58), WHITE, 1.0, anchor="lm")
+    text(c, 150, TOP + 70, tag, font(F_BLACK, 58), WHITE, 1.0, anchor="lm", role="day")
     c.fade = 0.35 + 0.65 * clamp(u / 0.12)
 
 def S_mirror(c, lt):
@@ -770,7 +776,7 @@ def S_run(c, lt):
         J = {k: (x, y + 30 * math.sin(math.pi * u)) for k, (x, y) in J.items()}
         hero(c, J, "closed", "o", look=0.8, band=True, t=lt)
         for k in range(3):
-            text(c, J["head"][0] + 60 + k * 10, J["head"][1] - 40 - k * 20, "~", font(F_BOLD, 30), (200, 200, 220), 0.6)
+            text(c, J["head"][0] + 60 + k * 10, J["head"][1] - 40 - k * 20, "~", font(F_BOLD, 30), (200, 200, 220), 0.6, world=True)
     else:
         sp = 11 if lt < 4 else 15
         J = run(860, 860, lt * sp, 1, 1.0, lean=1.0 if lt < 4 else 1.5)
@@ -880,7 +886,7 @@ def S_montage2(c, lt):
             hero(sub, Jr, "happy", "smile", -0.6, True, t=lt)
         mirror_glass(c, mx, my, rw, rh, refl)
         hero(c, stand(700, 860, 0.0, dir=1), "open", "smile", 0.9, True, t=lt)
-    text(c, 150, TOP + 70, MONTAGE2[i], font(F_BLACK, 58), WHITE, 1.0, anchor="lm")
+    text(c, 150, TOP + 70, MONTAGE2[i], font(F_BLACK, 58), WHITE, 1.0, anchor="lm", role="day")
     c.fade = 0.35 + 0.65 * clamp(u / 0.1)
 
 def S_stairs(c, lt):
@@ -952,7 +958,7 @@ def S_morning(c, lt):
     bedroom(c, sunrise=True)
     clock(c, 595, 650, "4:59", False)
     # kleiner Daemon in der Ecke
-    demon(c, 1720, 760, 0.22, a=0.9, eyes="round")
+    demon(c, 1360 if VERT else 1720, 760, 0.22, a=0.9, eyes="round")
     blanket(c, 700)
     if lt < 2.2:
         J = sit_front(1020, 760, 1.0, 0.0, "knees")
@@ -970,7 +976,7 @@ def S_end(c, lt):
     dust(c, lt, None, 0.6)
     word = "DISZIPLIN"
     n = int(clamp((lt - 0.5) / 2.0) * len(word) + 0.001)
-    f = font(F_BLACK, 170)
+    f = font(F_BLACK, 100 if VERT else 170)
     full_w = c.d.textlength(word, font=f)
     x0 = W / 2 - full_w / 2
     c.d.text((x0, H / 2 - 120), word[:n], font=f, fill=WHITE, anchor="lm")
@@ -978,8 +984,12 @@ def S_end(c, lt):
     if u > 0:
         c.d.rectangle([x0, H / 2 - 20, x0 + full_w * u, H / 2 - 6], fill=RED)
         c.g.rectangle([x0, H / 2 - 24, x0 + full_w * u, H / 2 - 2], fill=mul(RED, 0.8))
-    text(c, W / 2, H / 2 + 80, "Tag eins oder eines Tages.", font(F_SEMI, 56), WHITE, fadein(lt, 4.5, 0.6))
-    text(c, W / 2, H / 2 + 170, "Du entscheidest.", font(F_BLACK, 64), RED, fadein(lt, 6.5, 0.4), glow=True)
+    if VERT:
+        text(c, W / 2, H / 2 + 60, "Tag eins oder\neines Tages.", font(F_SEMI, 44), WHITE, fadein(lt, 4.5, 0.6), world=True, spacing=8)
+        text(c, W / 2, H / 2 + 170, "Du entscheidest.", font(F_BLACK, 50), RED, fadein(lt, 6.5, 0.4), glow=True, world=True)
+    else:
+        text(c, W / 2, H / 2 + 80, "Tag eins oder eines Tages.", font(F_SEMI, 56), WHITE, fadein(lt, 4.5, 0.6))
+        text(c, W / 2, H / 2 + 170, "Du entscheidest.", font(F_BLACK, 64), RED, fadein(lt, 6.5, 0.4), glow=True)
     c.fade = clamp((DUR - 145 - lt) / 1.8)
 
 SCENES = [
@@ -1041,8 +1051,88 @@ def render(t):
         else:
             img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
     out = np.array(img)
+    if VERT:
+        return vertical(out, c, fn, lt, b - a)
     out[:BAR] = 0; out[H - BAR:] = 0
     return out
+
+# ------------------------------------------------------------------ Hochformat
+CROP_W = 720            # Ausschnittbreite aus dem 1920x1080-Bild (volle Hoehe)
+PIC_Y = 150             # Bild liegt bei y=150..1770 im 1080x1920-Frame
+
+def focus_x(fn, lt):
+    if fn is S_bed1: return 860
+    if fn is S_couch: return 1040
+    if fn is S_desk: return 930
+    if fn is S_montage1:
+        k = MONTAGE1[min(7, int(lt / 1.25))][1]
+        return {"couch": 960, "fridge": 1080}.get(k, 860)
+    if fn is S_mirror: return 1000
+    if fn is S_void: return 940
+    if fn is S_rise: return 1020
+    if fn is S_run: return 900
+    if fn is S_push: return 880
+    if fn is S_bag: return 1030
+    if fn is S_montage2:
+        return [860, 900, 930, 880, 960, 1030, 900, 1000][min(7, int(lt / (9.5 / 8)))]
+    if fn is S_stairs: return 1120
+    if fn is S_summit: return 780
+    if fn is S_morning:
+        hx = 1020 - max(0.0, lt - 3.0) * 160
+        return max(640, min(1060, hx + 40))
+    return 960
+
+def wrap(d, s, f, maxw):
+    lines = []
+    for para in s.split("\n"):
+        cur = ""
+        for w_ in para.split(" "):
+            t = (cur + " " + w_).strip()
+            if cur and d.textlength(t, font=f) > maxw:
+                lines.append(cur); cur = w_
+            else:
+                cur = t
+        lines.append(cur)
+    return "\n".join(lines)
+
+V_ROLE = {  # role -> (x, y, anchor, skalierung)
+    "day": (60, PIC_Y + 90, "lm", 1.2),
+    "cap": (VW / 2, PIC_Y + 190, "mm", 1.25),
+    "big": (VW / 2, PIC_Y + 190, "mm", 0.85),
+    "red": (VW / 2, 1610, "mm", 1.35),
+    "mid": (VW / 2, VH / 2, "mm", 1.2),
+}
+
+def vertical(out, c, fn, lt, sdur):
+    fx = focus_x(fn, lt)
+    x0 = int(max(0, min(W - CROP_W, fx - CROP_W / 2)))
+    pic = Image.fromarray(out).crop((x0, 0, x0 + CROP_W, H)).resize((VW, int(H * VW / CROP_W)), Image.LANCZOS)
+    canvas = Image.new("RGB", (VW, VH))
+    canvas.paste(pic, (0, PIC_Y))
+    if not c.texts:
+        return np.array(canvas)
+    fade = c.fade
+    glo = Image.new("RGB", (VW, VH)); dg = ImageDraw.Draw(glo)
+    txt = Image.new("RGBA", (VW, VH), (0, 0, 0, 0)); dt = ImageDraw.Draw(txt)
+    for role, s, f, col, a, gl in c.texts:
+        x, y, anc, sc = V_ROLE.get(role, V_ROLE["big"])
+        ff = font(f.path, max(20, int(f.size * sc)))
+        if role != "day":
+            s = wrap(dt, s, ff, VW - 120)
+        aa = a * fade
+        colA = mul(col, aa)
+        al = "left" if anc == "lm" else "center"
+        # dunkler Schatten fuer Lesbarkeit
+        dt.multiline_text((x + 3, y + 4), s, font=ff, fill=(0, 0, 0, int(200 * aa)), anchor=anc, align=al, spacing=12)
+        dt.multiline_text((x, y), s, font=ff, fill=colA + (255,), anchor=anc, align=al, spacing=12)
+        if gl:
+            dg.multiline_text((x, y), s, font=ff, fill=mul(col, 0.8 * aa), anchor=anc, align=al, spacing=12)
+    base = np.asarray(canvas, np.float32)
+    small = glo.resize((VW // 4, VH // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(9))
+    base = base + np.asarray(small.resize((VW, VH), Image.BILINEAR), np.float32) * 1.4
+    canvas = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
+    canvas.paste(txt, (0, 0), txt)
+    return np.array(canvas)
 
 if __name__ == "__main__":
     if sys.argv[1] == "still":
