@@ -1,0 +1,149 @@
+{
+ "fps": 30.0,
+ "frames": 1815,
+ "shots": 6,
+ "shot_mean_s": 10.08,
+ "shot_median_s": 4.43,
+ "cuts_per_minute": 6.0,
+ "camera": [
+  {
+   "shot": 0,
+   "t0": 0.0,
+   "t1": 1.0,
+   "dur": 1.0,
+   "pan": -0.007,
+   "tilt": -0.0,
+   "zoom": 2.85,
+   "roll_deg": -0.3,
+   "jitter": 0.0013,
+   "peak_step": 0.008,
+   "subject_motion_px": 0.48,
+   "cls": "Push-in/Zoom-in"
+  },
+  {
+   "shot": 1,
+   "t0": 1.0,
+   "t1": 2.967,
+   "dur": 1.97,
+   "pan": 0.036,
+   "tilt": -0.167,
+   "zoom": 0.994,
+   "roll_deg": -19.6,
+   "jitter": 0.0306,
+   "peak_step": 0.257,
+   "subject_motion_px": 3.97,
+   "cls": "Neigung/Kran runter, Rollen -20°, Reißschwenk/sehr schnell, Wackeln"
+  },
+  {
+   "shot": 2,
+   "t0": 2.967,
+   "t1": 4.8,
+   "dur": 1.83,
+   "pan": -0.062,
+   "tilt": 0.052,
+   "zoom": 1.34,
+   "roll_deg": -0.9,
+   "jitter": 0.0007,
+   "peak_step": 0.032,
+   "subject_motion_px": 0.55,
+   "cls": "Push-in/Zoom-in"
+  },
+  {
+   "shot": 3,
+   "t0": 4.8,
+   "t1": 29.567,
+   "dur": 24.77,
+   "pan": 0.248,
+   "tilt": -0.686,
+   "zoom": 9.467,
+   "roll_deg": -20.1,
+   "jitter": 0.0087,
+   "peak_step": 0.105,
+   "subject_motion_px": 1.1,
+   "cls": "Push-in/Zoom-in, Schwenk/Fahrt links, Neigung/Kran runter, Rollen -20°, Wackeln"
+  },
+  {
+   "shot": 4,
+   "t0": 29.567,
+   "t1": 36.467,
+   "dur": 6.9,
+   "pan": -0.208,
+   "tilt": -0.062,
+   "zoom": 0.767,
+   "roll_deg": 3.1,
+   "jitter": 0.006,
+   "peak_step": 0.098,
+   "subject_motion_px": 0.77,
+   "cls": "Pull-out/Zoom-out, Schwenk/Fahrt rechts, Rollen 3°, Wackeln"
+  },
+  {
+   "shot": 5,
+   "t0": 36.467,
+   "t1": 60.5,
+   "dur": 24.03,
+   "pan": -1.13,
+   "tilt": -0.036,
+   "zoom": 13.142,
+   "roll_deg": -10.9,
+   "jitter": 0.0037,
+   "peak_step": 0.148,
+   "subject_motion_px": 0.85,
+   "cls": "Push-in/Zoom-in, Schwenk/Fahrt rechts, Rollen -11°, Reißschwenk/sehr schnell"
+  }
+ ],
+ "color": {
+  "luma_mean": 0.512,
+  "luma_p2_mean": 0.093,
+  "luma_p98_mean": 0.845,
+  "contrast_std_mean": 0.211,
+  "saturation_mean": 0.441,
+  "warm_minus_cool_mean": -0.112,
+  "palette": [
+   [
+    "#769b85",
+    0.145
+   ],
+   [
+    "#173baf",
+    0.137
+   ],
+   [
+    "#e8e5e7",
+    0.12
+   ],
+   [
+    "#5e7cc6",
+    0.112
+   ],
+   [
+    "#a1aecb",
+    0.103
+   ],
+   [
+    "#232644",
+    0.098
+   ],
+   [
+    "#a49b47",
+    0.081
+   ],
+   [
+    "#d6b095",
+    0.08
+   ],
+   [
+    "#575e7b",
+    0.079
+   ],
+   [
+    "#854132",
+    0.045
+   ]
+  ]
+ },
+ "captions": {
+  "caption_center_y_frac_median": 0.71,
+  "caption_band_height_frac_median": 0.025,
+  "samples": 178
+ }
+}

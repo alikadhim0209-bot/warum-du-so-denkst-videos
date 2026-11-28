@@ -1,0 +1,12 @@
+{
+  "id": "ralf",
+  "name": "Wachtmeister Ralf",
+  "rolle": "Autorität / Nebenfigur",
+  "hoehe_m": 1.86,
+  "proportionen": {"rumpf_form": "kapsel"},
+  "farben": {"haut": "#F1E4CB"},
+  "oberteil": {"farbe": "#2E4E8F", "details": {"knoepfe": 3, "knopf_farbe": "#E9D18A", "krawatte": "#1C2A4A"}},
+  "haare": {"typ": "kurz", "farbe": "#3B2A1E"},
+  "kopfbedeckung": {"typ": "schirmmuetze", "farbe": "#22355F", "band": "#111111", "schirm": "#15151A"},
+  "gesicht": {"augen": "halb", "brauen": "boese", "mund": "mbp", "bart": "kein"}
+}

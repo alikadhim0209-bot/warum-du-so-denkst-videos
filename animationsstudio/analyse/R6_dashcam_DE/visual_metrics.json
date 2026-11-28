@@ -1,0 +1,219 @@
+{
+ "fps": 30.0,
+ "frames": 1868,
+ "shots": 11,
+ "shot_mean_s": 5.66,
+ "shot_median_s": 3.67,
+ "cuts_per_minute": 10.6,
+ "camera": [
+  {
+   "shot": 0,
+   "t0": 0.0,
+   "t1": 0.8,
+   "dur": 0.8,
+   "pan": 0.012,
+   "tilt": 0.039,
+   "zoom": 1.189,
+   "roll_deg": 4.6,
+   "jitter": 0.0004,
+   "peak_step": 0.007,
+   "subject_motion_px": 1.39,
+   "cls": "Push-in/Zoom-in, Rollen 5°"
+  },
+  {
+   "shot": 1,
+   "t0": 0.8,
+   "t1": 3.333,
+   "dur": 2.53,
+   "pan": -0.107,
+   "tilt": 0.051,
+   "zoom": 0.495,
+   "roll_deg": 11.4,
+   "jitter": 0.0259,
+   "peak_step": 0.166,
+   "subject_motion_px": 0.21,
+   "cls": "Pull-out/Zoom-out, Schwenk/Fahrt rechts, Rollen 11°, Reißschwenk/sehr schnell, Wackeln"
+  },
+  {
+   "shot": 2,
+   "t0": 3.333,
+   "t1": 7.0,
+   "dur": 3.67,
+   "pan": 0.007,
+   "tilt": 0.143,
+   "zoom": 1.704,
+   "roll_deg": -0.6,
+   "jitter": 0.0004,
+   "peak_step": 0.018,
+   "subject_motion_px": 0.3,
+   "cls": "Push-in/Zoom-in, Neigung/Kran hoch"
+  },
+  {
+   "shot": 3,
+   "t0": 7.0,
+   "t1": 12.933,
+   "dur": 5.93,
+   "pan": -0.239,
+   "tilt": 0.157,
+   "zoom": 0.495,
+   "roll_deg": 15.7,
+   "jitter": 0.0021,
+   "peak_step": 0.028,
+   "subject_motion_px": 1.06,
+   "cls": "Pull-out/Zoom-out, Schwenk/Fahrt rechts, Neigung/Kran hoch, Rollen 16°"
+  },
+  {
+   "shot": 4,
+   "t0": 12.933,
+   "t1": 15.267,
+   "dur": 2.33,
+   "pan": -0.065,
+   "tilt": 0.026,
+   "zoom": 1.294,
+   "roll_deg": 6.3,
+   "jitter": 0.0039,
+   "peak_step": 0.018,
+   "subject_motion_px": 0.2,
+   "cls": "Push-in/Zoom-in, Rollen 6°"
+  },
+  {
+   "shot": 5,
+   "t0": 15.267,
+   "t1": 16.067,
+   "dur": 0.8,
+   "pan": 0.065,
+   "tilt": 0.05,
+   "zoom": 1.153,
+   "roll_deg": 1.2,
+   "jitter": 0.0065,
+   "peak_step": 0.033,
+   "subject_motion_px": 6.78,
+   "cls": "Push-in/Zoom-in, Wackeln"
+  },
+  {
+   "shot": 6,
+   "t0": 16.067,
+   "t1": 29.5,
+   "dur": 13.43,
+   "pan": 1.702,
+   "tilt": -0.452,
+   "zoom": 0.111,
+   "roll_deg": 4.9,
+   "jitter": 0.0066,
+   "peak_step": 0.054,
+   "subject_motion_px": 4.18,
+   "cls": "Pull-out/Zoom-out, Schwenk/Fahrt links, Neigung/Kran runter, Rollen 5°, Wackeln"
+  },
+  {
+   "shot": 7,
+   "t0": 29.5,
+   "t1": 36.733,
+   "dur": 7.23,
+   "pan": -0.321,
+   "tilt": -0.115,
+   "zoom": 3.848,
+   "roll_deg": 10.2,
+   "jitter": 0.0009,
+   "peak_step": 0.019,
+   "subject_motion_px": 0.45,
+   "cls": "Push-in/Zoom-in, Schwenk/Fahrt rechts, Neigung/Kran runter, Rollen 10°"
+  },
+  {
+   "shot": 8,
+   "t0": 36.733,
+   "t1": 38.733,
+   "dur": 2.0,
+   "pan": -0.084,
+   "tilt": 0.007,
+   "zoom": 1.153,
+   "roll_deg": -3.2,
+   "jitter": 0.0021,
+   "peak_step": 0.012,
+   "subject_motion_px": 0.9,
+   "cls": "Push-in/Zoom-in, Schwenk/Fahrt rechts, Rollen -3°"
+  },
+  {
+   "shot": 9,
+   "t0": 38.733,
+   "t1": 55.267,
+   "dur": 16.53,
+   "pan": -0.269,
+   "tilt": 0.057,
+   "zoom": 0.998,
+   "roll_deg": 10.7,
+   "jitter": 0.0167,
+   "peak_step": 0.299,
+   "subject_motion_px": 0.73,
+   "cls": "Schwenk/Fahrt rechts, Rollen 11°, Reißschwenk/sehr schnell, Wackeln"
+  },
+  {
+   "shot": 10,
+   "t0": 55.267,
+   "t1": 62.267,
+   "dur": 7.0,
+   "pan": 0.01,
+   "tilt": -0.015,
+   "zoom": 1.313,
+   "roll_deg": 0.4,
+   "jitter": 0.0002,
+   "peak_step": 0.004,
+   "subject_motion_px": 0.26,
+   "cls": "Push-in/Zoom-in"
+  }
+ ],
+ "color": {
+  "luma_mean": 0.391,
+  "luma_p2_mean": 0.039,
+  "luma_p98_mean": 0.91,
+  "contrast_std_mean": 0.229,
+  "saturation_mean": 0.459,
+  "warm_minus_cool_mean": -0.095,
+  "palette": [
+   [
+    "#151522",
+    0.159
+   ],
+   [
+    "#413d3e",
+    0.144
+   ],
+   [
+    "#7e8793",
+    0.133
+   ],
+   [
+    "#57626d",
+    0.127
+   ],
+   [
+    "#9dabc4",
+    0.12
+   ],
+   [
+    "#2c7cd8",
+    0.088
+   ],
+   [
+    "#122464",
+    0.075
+   ],
+   [
+    "#dcdde0",
+    0.071
+   ],
+   [
+    "#877634",
+    0.053
+   ],
+   [
+    "#de112f",
+    0.029
+   ]
+  ]
+ },
+ "captions": {
+  "caption_center_y_frac_median": 0.708,
+  "caption_band_height_frac_median": 0.03,
+  "samples": 186
+ }
+}

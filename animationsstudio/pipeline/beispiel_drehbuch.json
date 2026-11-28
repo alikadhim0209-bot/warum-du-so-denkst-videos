@@ -1,0 +1,51 @@
+{
+  "titel": "Warum der erste Preis alles entscheidet",
+  "thema": "Ankereffekt (Psychologie)",
+  "format": {"fps": 30, "ziel_dauer_s": 60, "sprache": "de", "aufloesung": [1080, 1920]},
+  "stimme": {"anbieter": "elevenlabs", "stimme_id": "", "hinweis": "Stimme wird in Phase 4 festgelegt; Platzhalter: edge-tts de-DE-ConradNeural"},
+  "musik": {"stimmung": "moll_verschmitzt", "bpm": 100, "pegel_unter_stimme_db": 21},
+  "besetzung": ["willi", "ben", "kaya"],
+  "sets": {
+    "markt": {"bausteine": ["ground:Sand", "building:3", "trees:5"], "licht": "SONNE_MITTAG"},
+    "markt_abend": {"basis": "markt", "licht": "GOLDENE_STUNDE"},
+    "labor": {"bausteine": ["room"], "licht": "BUERO_TAG"}
+  },
+  "zeilen": [
+    {"id": "Z01", "rolle": "haken", "sprecher": "erzaehler", "text": "Auf dem Viehmarkt galt eine Regel: Wer zuerst einen Preis nennt, verliert."},
+    {"id": "Z02", "rolle": "aufbau", "sprecher": "erzaehler", "text": "Alle hielten sich daran. Nur Opa Willi nicht."},
+    {"id": "Z03", "rolle": "aufbau", "sprecher": "erzaehler", "text": "Er stellte sich neben seine magere Kuh und rief: „Zehntausend Euro!“"},
+    {"id": "Z04", "rolle": "eskalation", "sprecher": "erzaehler", "text": "Der ganze Markt lachte. Die Kuh war höchstens fünfhundert wert."},
+    {"id": "Z05", "rolle": "eskalation", "sprecher": "ben", "text": "„Lächerlich. Ich gebe dir zweitausend.“"},
+    {"id": "Z06", "rolle": "eskalation", "sprecher": "willi", "text": "„Achttausend. Letztes Wort.“"},
+    {"id": "Z07", "rolle": "eskalation", "sprecher": "erzaehler", "text": "Am Ende ging die Kuh für viertausend weg. Achtmal so viel, wie sie wert war."},
+    {"id": "Z08", "rolle": "eskalation", "sprecher": "erzaehler", "text": "Und Ben war stolz, weil er so hart verhandelt hatte. Wie kann das sein?"},
+    {"id": "Z09", "rolle": "aufloesung", "sprecher": "erzaehler", "text": "Dein Gehirn schätzt Preise nie von null aus. Es nimmt die erste Zahl, die es hört, und rechnet von dort weiter."},
+    {"id": "Z10", "rolle": "aufloesung", "sprecher": "erzaehler", "text": "Forscher nennen diese erste Zahl den Anker. Selbst wenn sie absurd ist, zieht sie dich zu sich hin."},
+    {"id": "Z11", "rolle": "aufloesung", "sprecher": "erzaehler", "text": "Ben dachte, er hätte den Preis gedrückt. In Wahrheit hat er nur Willis Anker verschoben."},
+    {"id": "Z12", "rolle": "pointe", "sprecher": "erzaehler", "text": "Deshalb steht im Laden zuerst der durchgestrichene Preis. Und deshalb nennt Opa Willi immer als Erster eine Zahl."}
+  ],
+  "einstellungen": [
+    {"id": "E01", "zeilen": ["Z01"], "set": "markt", "figuren": [{"id": "willi", "pos": [0, 0], "blick": 0, "aktion": "idle", "ausdruck": {"augen": "halb", "mund": "schief"}}],
+     "kamera": {"groesse": "TOTALE", "winkel": "LEICHT_UNTEN", "bewegung": "push_in", "ziel": "willi"}, "uebergang": "schnitt", "sfx": ["markt_atmo"]},
+    {"id": "E02", "zeilen": ["Z02"], "set": "markt", "figuren": [{"id": "willi", "pos": [0, 0], "aktion": "idle", "ausdruck": {"augen": "zwinkern"}}],
+     "kamera": {"groesse": "NAH", "winkel": "FROSCH", "bewegung": "push_in", "ziel": "willi"}, "uebergang": "schnitt", "sfx": ["pop"]},
+    {"id": "E03", "zeilen": ["Z03"], "set": "markt", "figuren": [{"id": "willi", "pos": [0, 0], "aktion": "arms_up", "ausdruck": {"augen": "rund", "mund": "weit"}}],
+     "kamera": {"groesse": "HALBTOTALE", "winkel": "LEICHT_UNTEN", "bewegung": "crash_zoom", "ziel": "willi"}, "uebergang": "reissschwenk", "sfx": ["ruf", "whoosh"]},
+    {"id": "E04", "zeilen": ["Z04"], "set": "markt", "figuren": [{"id": "ben", "pos": [-0.8, 0.3], "aktion": "talk", "ausdruck": {"augen": "zu_froh", "mund": "grinsen_offen"}}],
+     "kamera": {"groesse": "HALBTOTALE", "winkel": "AUGENHOEHE", "bewegung": "orbit", "ziel": "ben"}, "uebergang": "schnitt", "sfx": ["lachen_menge"]},
+    {"id": "E05", "zeilen": ["Z05", "Z06"], "set": "markt", "figuren": [{"id": "ben", "pos": [-0.5, 0], "blick": -30, "aktion": "talk"}, {"id": "willi", "pos": [0.5, 0], "blick": 30, "aktion": "talk"}],
+     "kamera": {"groesse": "AMERIKANISCH", "winkel": "LEICHT_UNTEN", "bewegung": "push_in", "ziel": "ben"}, "uebergang": "schnitt", "sfx": []},
+    {"id": "E06", "zeilen": ["Z07"], "set": "markt_abend", "figuren": [{"id": "ben", "pos": [0, 0], "aktion": "walk", "ausdruck": {"augen": "punkte", "mund": "laecheln"}}],
+     "kamera": {"groesse": "HALBTOTALE", "winkel": "LEICHT_UNTEN", "bewegung": "pull_out", "ziel": "ben"}, "uebergang": "ueberblendung", "sfx": ["muenzen"]},
+    {"id": "E07", "zeilen": ["Z08"], "set": "markt_abend", "figuren": [{"id": "ben", "pos": [0, 0], "aktion": "idle", "ausdruck": {"augen": "halb", "brauen": "hoch", "mund": "laecheln"}}],
+     "kamera": {"groesse": "NAH", "winkel": "AUGENHOEHE", "bewegung": "push_in", "ziel": "ben"}, "uebergang": "match_cut", "sfx": ["riser"]},
+    {"id": "E08", "zeilen": ["Z09"], "set": "labor", "figuren": [{"id": "kaya", "pos": [0, 0], "aktion": "talk", "ausdruck": {"augen": "rund", "mund": "laecheln"}}],
+     "kamera": {"groesse": "HALBNAH", "winkel": "LEICHT_UNTEN", "bewegung": "push_in", "ziel": "kaya"}, "uebergang": "reissschwenk", "sfx": ["whoosh"]},
+    {"id": "E09", "zeilen": ["Z10"], "set": "labor", "figuren": [{"id": "kaya", "pos": [0, 0], "aktion": "point"}],
+     "kamera": {"groesse": "AMERIKANISCH", "winkel": "AUGENHOEHE", "bewegung": "orbit", "ziel": "kaya"}, "uebergang": "schnitt", "sfx": ["anker_klirren"]},
+    {"id": "E10", "zeilen": ["Z11"], "set": "markt_abend", "figuren": [{"id": "ben", "pos": [-0.5, 0], "aktion": "shrug", "ausdruck": {"augen": "schock"}}, {"id": "willi", "pos": [0.5, 0], "aktion": "idle", "ausdruck": {"augen": "zwinkern", "mund": "schief"}}],
+     "kamera": {"groesse": "HALBTOTALE", "winkel": "LEICHT_UNTEN", "bewegung": "push_in", "ziel": "willi"}, "uebergang": "schnitt", "sfx": ["pop"]},
+    {"id": "E11", "zeilen": ["Z12"], "set": "markt_abend", "figuren": [{"id": "willi", "pos": [0, 0], "aktion": "wave", "ausdruck": {"augen": "zu_froh", "mund": "grinsen_offen"}}],
+     "kamera": {"groesse": "NAH", "winkel": "FROSCH", "bewegung": "push_in", "ziel": "willi"}, "uebergang": "schnitt", "sfx": ["ding"]}
+  ]
+}

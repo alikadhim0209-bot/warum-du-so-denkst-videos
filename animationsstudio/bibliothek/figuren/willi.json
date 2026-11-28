@@ -1,0 +1,12 @@
+{
+  "id": "willi",
+  "name": "Opa Willi",
+  "rolle": "Skeptiker / Gegenspieler mit Humor",
+  "hoehe_m": 1.74,
+  "proportionen": {"rumpf_form": "bohne", "rumpf_breite_anteil": 0.27},
+  "farben": {"haut": "#EFE0C4"},
+  "oberteil": {"farbe": "#7B5434", "details": {"knoepfe": 2, "knopf_farbe": "#D9B15A", "guertel": "#3A2A1C", "schnalle": "#D9B15A"}},
+  "haare": null,
+  "kopfbedeckung": {"typ": "melone", "farbe": "#2C2C33", "band": "#B8963F"},
+  "gesicht": {"augen": "punkte", "brauen": "dick", "mund": "ruhe", "bart": "schnauzer"}
+}

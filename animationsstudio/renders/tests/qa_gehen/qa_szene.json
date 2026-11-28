@@ -1,0 +1,117 @@
+{
+ "stufe": "Test Gehen",
+ "zusammenfassung": {
+  "OK": 13,
+  "WARNUNG": 1,
+  "FEHLER": 1
+ },
+ "befunde": [
+  {
+   "pruefung": "technik.aufloesung",
+   "status": "FEHLER",
+   "detail": "1080x1920 @ 50%",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.fps",
+   "status": "OK",
+   "detail": "30 fps",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.farbmanagement",
+   "status": "OK",
+   "detail": "Khronos PBR Neutral",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.bewegungsunschaerfe",
+   "status": "WARNUNG",
+   "detail": "aus (Reißschwenks wirken dann ruckelig)",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.kamera",
+   "status": "OK",
+   "detail": "CAM_Haupt",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "figuren.kopfgroesse",
+   "status": "OK",
+   "detail": "0.223 m",
+   "frame": null,
+   "objekt": "GEO_ben_Kopf"
+  },
+  {
+   "pruefung": "figuren.steckbrief",
+   "status": "OK",
+   "detail": "ben geprüft",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "boden.schweben",
+   "status": "OK",
+   "detail": "größte Luft unter den Füßen 0.0 cm",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "boden.fuesse_rutschen",
+   "status": "OK",
+   "detail": "0 Frames mit rutschendem Standfuß (max 0.0 mm/Frame)",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "animation.pop",
+   "status": "OK",
+   "detail": "keine Sprünge in Kopf/Hand/Körper-Bahnen",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "durchdringung",
+   "status": "OK",
+   "detail": "keine Kopf-Durchdringung in Frames [1, 30, 60]",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "schatten",
+   "status": "OK",
+   "detail": "Lichter mit Schatten vorhanden",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "kamera.tempo",
+   "status": "OK",
+   "detail": "keine zu schnelle Drehung",
+   "frame": null,
+   "objekt": "CAM_Haupt"
+  },
+  {
+   "pruefung": "kamera.rollen",
+   "status": "OK",
+   "detail": "Horizont gerade",
+   "frame": null,
+   "objekt": "CAM_Haupt"
+  },
+  {
+   "pruefung": "namen",
+   "status": "OK",
+   "detail": "alle Objekte mit Studio-Präfix",
+   "frame": null,
+   "objekt": null
+  }
+ ],
+ "datei": "",
+ "studio_version": "0.1.0"
+}

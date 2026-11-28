@@ -1,0 +1,12 @@
+{
+  "id": "kaya",
+  "name": "Dr. Kaya",
+  "rolle": "Expertin / erklärt die Auflösung",
+  "hoehe_m": 1.70,
+  "proportionen": {"rumpf_form": "birne"},
+  "farben": {"haut": "#F1E4CB"},
+  "oberteil": {"farbe": "#6A4FA3", "details": {"knoepfe": 3, "knopf_farbe": "#F1D27A"}},
+  "haare": {"typ": "dutt", "farbe": "#2B2120"},
+  "kopfbedeckung": null,
+  "gesicht": {"augen": "rund", "brauen": "neutral", "mund": "laecheln", "bart": "kein"}
+}

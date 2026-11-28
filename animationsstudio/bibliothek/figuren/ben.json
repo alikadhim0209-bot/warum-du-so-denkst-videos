@@ -1,0 +1,12 @@
+{
+  "id": "ben",
+  "name": "Ben",
+  "rolle": "Hauptfigur / Zuschauer-Ersatz: neugierig, macht Fehler, lernt",
+  "hoehe_m": 1.78,
+  "proportionen": {"rumpf_form": "bohne"},
+  "farben": {"haut": "#F1E4CB"},
+  "oberteil": {"farbe": "#F2B632", "details": {"knoepfe": 0}},
+  "haare": {"typ": "pony", "farbe": "#6B4226"},
+  "kopfbedeckung": null,
+  "gesicht": {"augen": "punkte", "brauen": "neutral", "mund": "ruhe", "bart": "kein"}
+}

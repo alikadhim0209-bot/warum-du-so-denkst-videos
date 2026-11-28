@@ -1,0 +1,9 @@
+tools/*
+!tools/README.md
+renders/**/_frames*/
+renders/**/_tmp*
+renders/**/_qa_audio.wav
+produktionen/**/frames/
+*.blend1
+__pycache__/
+renders/**/*.blend

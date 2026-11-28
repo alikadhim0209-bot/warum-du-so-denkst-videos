@@ -1,0 +1,87 @@
+# 05 · Qualitätssicherung
+
+Jede Produktionsstufe hat eine Prüfung. Automatische Prüfungen schreiben einen Bericht (`.json` für Maschinen, `.md` zum Lesen) mit **OK / WARNUNG / FEHLER**.
+- **FEHLER** stoppt die Stufe (Rückgabecode 1).
+- **WARNUNG** muss ein Mensch ansehen und bewusst freigeben.
+
+## 1. Deine elf Fehlerarten
+
+| Fehler | Prüfung | Wie | Stand |
+|---|---|---|---|
+| Veränderte Gesichter | `figuren.gesicht`, `figuren.steckbrief` | Gesichter kommen nur aus den Atlanten. Fehlt ein Atlas → FEHLER. Steckbrief-Hash am Rig gegen die Datei: Wurde die Figur nach dem Bau geändert → WARNUNG | ✅ automatisch |
+| Inkonsistente Kleidung | `figuren.farbe` | Materialfarbe (`studio_farbe`) gegen den Steckbrief (Oberteil, Haare) | ✅ automatisch |
+| Falsche Proportionen | `figuren.skalierung`, `figuren.kopfgroesse` | Rig-Skalierung muss 1 sein. Kopfradius gegen Steckbrief (Toleranz 1 %) | ✅ automatisch |
+| Fehlerhafte Bewegungen | `animation.pop` | Sprünge in den Bahnen von Kopf, Händen und Körper (2. Ableitung > 6 cm/Frame²) | ✅ automatisch |
+| Schwebende Objekte | `boden.schweben`, `objekte.schwebt` | Fußsohle gegen Boden per Strahl nach unten (> 2 cm länger als 4 Frames). Requisiten mit Tag `studio_steht`. Marker `sprung` erlaubt Luft | ✅ automatisch |
+| Unnatürliche Animation | `boden.fuesse_rutschen`, `boden.einsinken` | Standfuß darf sich nicht verschieben (> 4 mm/Frame). Fuß nicht im Boden. Dazu Sichtprüfung im Kontaktbogen | ✅ automatisch + Sichtprüfung |
+| Fehlerhafte Kamerabewegung | `kamera.tempo`, `kamera.rollen` | Drehung > 6°/Frame nur an Marker `reissschwenk`. Rollen > 3° nur an Marker `dutch` | ✅ automatisch |
+| Flackernde Materialien | `bild.flackern` (Video), Sichtprüfung | Ein-Frame-Helligkeitssprünge im fertigen Video. Renderrauschen: genug Samples, Entrauschen an | ✅ Video-QA · ⏳ Pixel-genau pro Objekt (Phase 5) |
+| Fehlende Schatten | `schatten.licht`, `schatten.objekt` | Lichter ohne Schatten, Objekte ohne Schattenwurf (Ausnahme: Tag `studio_ohne_schatten`), Szene ohne Licht | ✅ automatisch |
+| Unsynchrone Lippen | `lipsync.offen_bei_stimme`, `lipsync.zu_in_pausen` | Tonspur je Frame: Bei Stimme ≥ 55 % der Frames offener Mund, in Pausen ≥ 75 % geschlossen | ✅ automatisch |
+| Fehlende/falsche Sounds | `ton.*` (Video) + Drehbuch-SFX | Lautheit, Spitzen, Stille, Tonspur vorhanden. Abgleich „jede `sfx`-Angabe im Drehbuch hat ein Geräusch im Mix“ | ✅ Pegel · ⏳ SFX-Abgleich (Phase 4) |
+
+**Zusätzlich**
+- `durchdringung.kopf`: Köpfe, die in Objekten stecken.
+- `technik.*`: Auflösung, fps, Farbmanagement, Bewegungsunschärfe, Kamera.
+- `objekte.material`, `objekte.bilddatei`: fehlende Materialien und Bilder.
+- `namen`: Studio-Präfixe.
+
+## 2. Stufen und Prüfungen
+
+| Stufe | Was wird geprüft | Werkzeug | Freigabe durch |
+|---|---|---|---|
+| **1 Geschichte/Skript** | Länge (Wörter → Sekunden), Haken ≤ 14 Wörter, Rollen Haken/Auflösung/Pointe, englische Wörter in Bildtexten | `pipeline/check_drehbuch.py` | du (Inhalt) |
+| **2 Storyboard/Shotliste** | jede Zeile hat eine Einstellung, Rhythmus (Bildwechsel ≤ 2,5–4 s), Abwechslung der Einstellungsgrößen, bekannte Figuren, Sets, Licht, Kamera, Übergänge, Aktionen | `pipeline/check_drehbuch.py` | automatisch + Blick auf Kontaktbogen |
+| **3 Assets** | Steckbrief-Treue, Proportionen, Farben, Gesichts-Atlanten, Materialien, Namen | `studio.qa` (`03_qa_scene.py`) | automatisch |
+| **4 Animation/Layout** | Schweben, Rutschen, Einsinken, Pops, Durchdringung, Kamera-Tempo und Rollen, Lip-Sync | `studio.qa` | automatisch + Kontaktbogen (1 Bild/s) |
+| **5 Licht/Render** | Technik-Einstellungen, Schatten, Farbmanagement. Testbild je Einstellung (Helligkeit, Untertitelzone frei) | `studio.qa` + Testbilder | Sichtprüfung |
+| **6 Ton** | −14 LUFS, ≤ −1 dBTP, Stille, Musik ≈ 21 dB unter der Stimme, SFX vollständig | `pipeline/qa_video.py` (Pegel) | automatisch + Anhören |
+| **7 Schnitt/Export** | 1080×1920, 30/60 fps, H.264/yuv420p, AAC 48 kHz, Länge, Schwarzbilder, Standbilder, Flackern, Ton = Bildlänge | `pipeline/qa_video.py` | automatisch, dann Endabnahme |
+
+## 3. Bedienung
+
+```bash
+# Stufe 1–2 (ohne Blender)
+python3 animationsstudio/pipeline/check_drehbuch.py produktionen/F001/drehbuch.json
+
+# Stufe 3–5 (in Blender, für eine gespeicherte Szene)
+blender -b produktionen/F001/szenen/F001_E03.blend -P animationsstudio/scripts/03_qa_scene.py -- \
+        --stage Animation --out produktionen/F001/qa/E03 --audio produktionen/F001/ton/stimme_E03.wav --rig RIG_ben
+
+# Stufe 6–7 (fertiges Video)
+python3 animationsstudio/pipeline/qa_video.py produktionen/F001/F001_ankereffekt_v01.mp4 --out produktionen/F001/qa
+```
+
+**Beispielbericht** aus dem Gang-Test (`renders/tests/qa_gehen/qa_szene.md`):
+- Rutschen: 0 Frames.
+- Schweben: 0 cm.
+- Pops: keine.
+- Kopfgröße: korrekt.
+- Gemeldet wird nur, dass die **Vorschau** mit 50 % Auflösung und ohne Bewegungsunschärfe gerendert wurde. Das ist richtig erkannt: Für das fertige Video wäre beides ein Fehler.
+
+Die Video-QA am Referenzvideo R6 findet genau die messbaren Schwächen der Vorlage:
+- 720×1280 statt 1080×1920
+- Spitze −0,7 dBTP statt ≤ −1
+
+## 4. Toleranzen
+
+Alle Toleranzen stehen in `studio/qa.py` → `TOL` bzw. `pipeline/qa_video.py` → `ZIEL`.
+
+| Wert | Toleranz |
+|---|---|
+| Luft unter den Füßen | 2 cm (4 Frames) |
+| Standfuß-Rutschen | 4 mm/Frame |
+| Kameradrehung | 6°/Frame |
+| Rollen | 3° |
+| Pop | 6 cm/Frame² |
+| Lip-Sync | 55 % offen bei Stimme / 75 % zu in Pausen |
+| Lautheit | −14 ± 1,5 LUFS |
+| Spitze | ≤ −1 dBTP |
+| Stille | > 1,2 s = Warnung |
+| Flackern | Ein-Frame-Sprung > 6 % Helligkeit |
+
+## 5. Grenzen (ehrlich)
+
+- **Gesichter und Kleidung** werden über Daten geprüft (Atlas, Steckbrief, Materialfarbe), nicht über Bilderkennung. Das reicht, solange alles aus der Bibliothek kommt. Erst wenn Figuren von Hand geändert würden, wäre eine Bildvergleichsprüfung nötig. Geplant für Phase 5: Objekt-Index-Masken und Farbvergleich pro Einstellung.
+- **„Unnatürlich“** ist nur teilweise messbar (Rutschen, Pops, Einsinken). Timing und Ausdruck brauchen weiter einen menschlichen Blick. Dafür gibt es Kontaktbögen.
+- **Lip-Sync-Güte:** Gemessen wird Mund offen/zu gegen Stimme/Stille, nicht die genaue Mundform. Rhubarb ist für Englisch optimiert. Im Deutsch-Test erzeugte der sprachunabhängige Erkenner 32 Mundwechsel in 5,8 s, also ≈ 5,5 pro Sekunde, wie in den Referenzen.
