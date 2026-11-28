@@ -85,3 +85,17 @@ Alle Toleranzen stehen in `studio/qa.py` → `TOL` bzw. `pipeline/qa_video.py` �
 - **Gesichter und Kleidung** werden über Daten geprüft (Atlas, Steckbrief, Materialfarbe), nicht über Bilderkennung. Das reicht, solange alles aus der Bibliothek kommt. Erst wenn Figuren von Hand geändert würden, wäre eine Bildvergleichsprüfung nötig. Geplant für Phase 5: Objekt-Index-Masken und Farbvergleich pro Einstellung.
 - **„Unnatürlich“** ist nur teilweise messbar (Rutschen, Pops, Einsinken). Timing und Ausdruck brauchen weiter einen menschlichen Blick. Dafür gibt es Kontaktbögen.
 - **Lip-Sync-Güte:** Gemessen wird Mund offen/zu gegen Stimme/Stille, nicht die genaue Mundform. Rhubarb ist für Englisch optimiert. Im Deutsch-Test erzeugte der sprachunabhängige Erkenner 32 Mundwechsel in 5,8 s, also ≈ 5,5 pro Sekunde, wie in den Referenzen.
+
+## 6. QA-Bericht dieser Stufe (Phase 0 – Fundament)
+
+| Prüfgegenstand | Ergebnis | Befund und Korrektur |
+|---|---|---|
+| Referenzmaterial | 8/8 Dateien analysiert (6 Geschichten) | Dunkle_Akte-Video nur eingeschränkt: kein Download möglich, Ton nicht analysierbar |
+| Code-Qualität | 14 Module laden fehlerfrei (`00_check_setup`: „ALLES BEREIT“), Linter ohne Befund | – |
+| T01 Figuren | 4/4 Figuren korrekt gebaut | 1. Lauf: Köpfe lagen am Boden (veraltete Matrizen beim Anhängen an Knochen) → `view_layer.update()` vor dem Anhängen |
+| T02 Gesichter | 8/8 Ausdrücke korrekt | Ausdrücke wechseln nur über Keyframes (wie in echter Animation) → `motion.expression()` setzt immer Keyframes |
+| T03 Licht | 4/4 Presets korrekt | 1. Lauf: 2 von 4 Presets schwarz. Ursache: Welt-Volumen schluckt in Cycles das ferne Sonnen- und Himmelslicht → begrenzter Dunst-Würfel `lighting.haze()`. Hautton etwas heller abgestimmt |
+| T04 Gehen | QA: 0 Frames Rutschen, 0 cm Schweben, keine Pops, Kopfgröße korrekt | 1. QA-Lauf mit 2 Fehlalarmen (Kopf mit Kontur gemessen, Bodenstrahl traf das eigene Bein) → QA misst ohne Modifier und nutzt eigene Boden-BVHs |
+| Render-Technik | Cycles-CPU in der Cloud stabil | GPU-Compositor bricht ohne Grafiktreiber ab → Compositor auf CPU gestellt. Dunst in CPU-Vorschauen aus (≈ 40 s → 6 s pro Bild) |
+| Video-QA | erkennt am Referenzvideo R6 Auflösung 720×1280 und Spitze −0,7 dBTP korrekt | – |
+| Drehbuch-QA | Beispiel-Drehbuch: 0 Fehler, 7 Warnungen | Warnungen zu Recht: Zu wenige Einstellungen für den Referenz-Rhythmus. Die Automatik in Phase 5 fügt Inserts ein |
