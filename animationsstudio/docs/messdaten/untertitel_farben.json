@@ -1,0 +1,62 @@
+{
+ "erklaerung": "Untertitelfarben der drei Referenzen, gemessen mit qa/untertitel_akzentfarbe.py (2 Bilder/s, Schriftzeile 77,5-84 % der Bildhoehe, nur Glyphen mit Schlagschatten). Sichtkontrolle an markierten Ausschnitten (nur lokal, nicht im Repository).",
+ "werkzeug": "qa/untertitel_akzentfarbe.py",
+ "referenzen": {
+  "ref1_pocong": {
+   "stil": "STYLE_002",
+   "band": [
+    0.775,
+    0.84
+   ],
+   "bilder_geprueft": 350,
+   "bilder_mit_untertitel": 296,
+   "bilder_mit_akzent": 274,
+   "grundfarbe": "#fffcfe",
+   "akzentfarbe": "#ffd05a",
+   "akzent_farbton_grad": 35,
+   "akzent_anteil_im_hauptfarbton": 0.999,
+   "farbton_histogramm": {
+    "30-40": 8428,
+    "40-50": 148563
+   }
+  },
+  "ref2_hachishakusama": {
+   "stil": "STYLE_003",
+   "band": [
+    0.775,
+    0.84
+   ],
+   "bilder_geprueft": 354,
+   "bilder_mit_untertitel": 296,
+   "bilder_mit_akzent": 272,
+   "grundfarbe": "#fefdff",
+   "akzentfarbe": "#ff6449",
+   "akzent_farbton_grad": 15,
+   "akzent_anteil_im_hauptfarbton": 0.97,
+   "farbton_histogramm": {
+    "0-10": 89467,
+    "10-20": 74933,
+    "20-30": 2135,
+    "30-40": 3582
+   }
+  },
+  "ref3_teketeke": {
+   "stil": "STYLE_001",
+   "band": [
+    0.775,
+    0.84
+   ],
+   "bilder_geprueft": 351,
+   "bilder_mit_untertitel": 291,
+   "bilder_mit_akzent": 264,
+   "grundfarbe": "#fefdff",
+   "akzentfarbe": "#ff797b",
+   "akzent_farbton_grad": 355,
+   "akzent_anteil_im_hauptfarbton": 1.0,
+   "farbton_histogramm": {
+    "0-10": 66759,
+    "350-360": 74697
+   }
+  }
+ }
+}

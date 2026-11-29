@@ -271,6 +271,32 @@ def flaechen(name, umrisse, material=None, ort=(0.0, 0.0, 0.0), sammlung=None, u
     return obj
 
 
+def flaechen_je_uv(name, umrisse, material=None, ort=(0.0, 0.0, 0.0), sammlung=None):
+    """Wie flaechen(), aber jede Teilform bekommt ihre EIGENEN UV 0..1 (Auftrag 10: Regenstriche, die an beiden Enden weich auslaufen)."""
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    for u in umrisse:
+        if len(u) < 3:
+            continue
+        x0, z0, x1, z1 = grenzen(u)
+        face = bm.faces.new([bm.verts.new((x, 0.0, z)) for x, z in u])
+        face.normal_update()
+        if face.normal.y > 0:
+            face.normal_flip()
+        for loop in face.loops:
+            co = loop.vert.co
+            loop[uv].uv = ((co.x - x0) / ((x1 - x0) or 1.0), (co.z - z0) / ((z1 - z0) or 1.0))
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = ort
+    if material is not None:
+        mesh.materials.append(material)
+    (sammlung or bpy.context.scene.collection).objects.link(obj)
+    return obj
+
+
 def blatt(laenge, breite, cx=0.0, cz=0.0, grad=0.0):
     """Spitzovale Form (Blatt, Feder, Aehrenkorn), Laengsachse entlang `grad`."""
     l, b = laenge / 2, breite / 2

@@ -1,0 +1,178 @@
+{
+ "ergebnis": "bestanden",
+ "tests": [
+  {
+   "test": "drei Stile vorhanden",
+   "ok": true,
+   "info": "{\"STYLE_001\": \"Teke Teke\", \"STYLE_002\": \"Pocong\", \"STYLE_003\": \"Hachishakusama\"}"
+  },
+  {
+   "test": "STYLE_001 vollstaendig (Teke Teke)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "STYLE_002 vollstaendig (Pocong)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "STYLE_003 vollstaendig (Hachishakusama)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Profile stimmen mit den Messdaten ihrer Referenz (Neuerzeugung und Vergleich)",
+   "ok": true,
+   "info": "STYLE_001: stimmt mit den Messdaten  (/home/user/warum-du-so-denkst-videos/animationsstudio/studio/stile/STYLE_001_TekeTeke.json) | STYLE_002: stimmt mit den Messdaten  (/home/user/warum-du-so-denkst-videos/animationsstudio/studio/stile/STYLE_002_Pocong.json) | STYLE_003: stimmt mit den Messdaten  ("
+  },
+  {
+   "test": "Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht)",
+   "ok": true,
+   "info": "4 Dateien"
+  },
+  {
+   "test": "frisch geladenes Profil ist unveraendert (kein geteilter Zwischenspeicher)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Aenderung an STYLE_002 wirkt nur auf STYLE_002",
+   "ok": true,
+   "info": "STYLE_001/003 Wert fuer Wert gleich: True"
+  },
+  {
+   "test": "Originaldateien nach dem Kopietest unveraendert",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Drehbuch mit stil=STYLE_003 waehlt Hachishakusama",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Drehbuch {} ergibt einen klaren Fehler",
+   "ok": true,
+   "info": "Drehbuch ohne Feld 'stil' – bitte einen Stil waehlen: STYLE_001 (Teke Teke), STYLE_002 (Po"
+  },
+  {
+   "test": "Drehbuch {'stil': 'STYLE_009'} ergibt einen klaren Fehler",
+   "ok": true,
+   "info": "\"Stil 'STYLE_009' gibt es nicht – vorhanden: STYLE_001, STYLE_002, STYLE_003 (Ordner /home"
+  },
+  {
+   "test": "ref3_teketeke gegen eigenen Stil STYLE_001: kein Fehler, alles im Bereich",
+   "ok": true,
+   "info": "22 von 22 im Bereich"
+  },
+  {
+   "test": "ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "ok": true,
+   "info": "STYLE_002: 1 im Bereich, 9 Toleranz, 8 Hinweis, 4 Fehler; STYLE_003: 0 im Bereich, 10 Toleranz, 6 Hinweis, 6 Fehler"
+  },
+  {
+   "test": "ref1_pocong gegen eigenen Stil STYLE_002: kein Fehler, alles im Bereich",
+   "ok": true,
+   "info": "22 von 22 im Bereich"
+  },
+  {
+   "test": "ref1_pocong gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "ok": true,
+   "info": "STYLE_001: 1 im Bereich, 9 Toleranz, 8 Hinweis, 4 Fehler; STYLE_003: 0 im Bereich, 13 Toleranz, 3 Hinweis, 6 Fehler"
+  },
+  {
+   "test": "ref2_hachishakusama gegen eigenen Stil STYLE_003: kein Fehler, alles im Bereich",
+   "ok": true,
+   "info": "22 von 22 im Bereich"
+  },
+  {
+   "test": "ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "ok": true,
+   "info": "STYLE_001: 0 im Bereich, 10 Toleranz, 6 Hinweis, 6 Fehler; STYLE_002: 0 im Bereich, 13 Toleranz, 3 Hinweis, 6 Fehler"
+  }
+ ],
+ "trennschaerfe": {
+  "ref3_teketeke gegen STYLE_001": {
+   "merkmale": 22,
+   "im_referenzbereich": 22,
+   "nur_in_toleranz": 0,
+   "hinweis": 0,
+   "fehler": 0,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref3_teketeke gegen STYLE_002": {
+   "merkmale": 22,
+   "im_referenzbereich": 1,
+   "nur_in_toleranz": 9,
+   "hinweis": 8,
+   "fehler": 4,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref3_teketeke gegen STYLE_003": {
+   "merkmale": 22,
+   "im_referenzbereich": 0,
+   "nur_in_toleranz": 10,
+   "hinweis": 6,
+   "fehler": 6,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref1_pocong gegen STYLE_001": {
+   "merkmale": 22,
+   "im_referenzbereich": 1,
+   "nur_in_toleranz": 9,
+   "hinweis": 8,
+   "fehler": 4,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref1_pocong gegen STYLE_002": {
+   "merkmale": 22,
+   "im_referenzbereich": 22,
+   "nur_in_toleranz": 0,
+   "hinweis": 0,
+   "fehler": 0,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref1_pocong gegen STYLE_003": {
+   "merkmale": 22,
+   "im_referenzbereich": 0,
+   "nur_in_toleranz": 13,
+   "hinweis": 3,
+   "fehler": 6,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref2_hachishakusama gegen STYLE_001": {
+   "merkmale": 22,
+   "im_referenzbereich": 0,
+   "nur_in_toleranz": 10,
+   "hinweis": 6,
+   "fehler": 6,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref2_hachishakusama gegen STYLE_002": {
+   "merkmale": 22,
+   "im_referenzbereich": 0,
+   "nur_in_toleranz": 13,
+   "hinweis": 3,
+   "fehler": 6,
+   "fehlt": 0,
+   "entfaellt": 0
+  },
+  "ref2_hachishakusama gegen STYLE_003": {
+   "merkmale": 22,
+   "im_referenzbereich": 22,
+   "nur_in_toleranz": 0,
+   "hinweis": 0,
+   "fehler": 0,
+   "fehlt": 0,
+   "entfaellt": 0
+  }
+ }
+}

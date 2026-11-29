@@ -336,6 +336,122 @@ def nebel(name, hexfarbe, deckkraft=0.5, haerte=1.5):
     return m
 
 
+# ------------------------------------------------------------------ Auftrag 10: lebendige Umgebung
+def nebel_wolkig(name, hexfarbe, deckkraft=0.5, haerte=1.5, massstab=0.32, kontrast=1.8, anteil=0.85, unten_weich=0.0):
+    """Nebel mit Schwaden MA_Nebel_<Name>: wie nebel() unten dicht und nach oben auslaufend, dazu ein Rauschmuster in
+    Objektkoordinaten. Verschiebt man das Objekt, ziehen die Schwaden mit; die W-Achse des Knotens 'Rauschen' laesst sie
+    sich langsam verformen (leben.wabere). anteil = wie stark das Muster die Deckkraft moduliert (0 = gleichmaessig wie nebel()).
+    unten_weich = Anteil der Hoehe, ueber den der Nebel am Boden weich einsetzt (0 = dicht bis zum Boden; > 0 vermeidet die
+    harte Kante, an der eine Nebelebene den Boden schneidet)."""
+    voll = naming.name("MA", "Nebel", name)
+    m, neu = _leeres_material(voll)
+    if neu:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["UV"], sep.inputs[0])
+        inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.use_clamp = True; inv.inputs[0].default_value = 1.0; L.new(sep.outputs["Y"], inv.inputs[1])
+        p = N.new("ShaderNodeMath"); p.operation = "POWER"; p.inputs[1].default_value = haerte; L.new(inv.outputs[0], p.inputs[0])
+        rs = N.new("ShaderNodeTexNoise"); rs.name = "Rauschen"; rs.noise_dimensions = "4D"
+        rs.inputs["Scale"].default_value = massstab; rs.inputs["Detail"].default_value = 2.0; rs.inputs["Roughness"].default_value = 0.55
+        L.new(tc.outputs["Object"], rs.inputs["Vector"])
+        mr = N.new("ShaderNodeMapRange"); mr.clamp = True
+        mr.inputs["From Min"].default_value = 0.5 - 0.5 / kontrast; mr.inputs["From Max"].default_value = 0.5 + 0.5 / kontrast
+        L.new(rs.outputs["Fac"], mr.inputs["Value"])
+        mod = N.new("ShaderNodeMix"); mod.data_type = "FLOAT"; mod.clamp_factor = True; mod.inputs[0].default_value = anteil
+        mod.inputs[2].default_value = 1.0; L.new(mr.outputs["Result"], mod.inputs[3])
+        mal = N.new("ShaderNodeMath"); mal.operation = "MULTIPLY"; L.new(p.outputs[0], mal.inputs[0]); L.new(mod.outputs[0], mal.inputs[1])
+        if unten_weich > 0:
+            ein = N.new("ShaderNodeMapRange"); ein.interpolation_type = "SMOOTHSTEP"; ein.clamp = True
+            L.new(sep.outputs["Y"], ein.inputs["Value"]); ein.inputs["From Min"].default_value = 0.0; ein.inputs["From Max"].default_value = unten_weich
+            mal2 = N.new("ShaderNodeMath"); mal2.operation = "MULTIPLY"; L.new(mal.outputs[0], mal2.inputs[0]); L.new(ein.outputs["Result"], mal2.inputs[1])
+            mal = mal2
+        k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.name = "Deckkraft"; k.inputs[1].default_value = deckkraft; L.new(mal.outputs[0], k.inputs[0])
+        em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = stil.farbe(hexfarbe)
+        eins = N.new("ShaderNodeValue"); eins.name = "Staerke"; eins.outputs[0].default_value = 1.0
+        L.new(_nur_kamera(N, L, eins.outputs[0]), em.inputs["Strength"])
+        tr = N.new("ShaderNodeBsdfTransparent")
+        mix = N.new("ShaderNodeMixShader"); L.new(k.outputs[0], mix.inputs[0]); L.new(tr.outputs[0], mix.inputs[1]); L.new(em.outputs[0], mix.inputs[2])
+        out = N.new("ShaderNodeOutputMaterial"); L.new(mix.outputs[0], out.inputs["Surface"])
+        _durchsichtig(m); m["stil_hex"] = hexfarbe
+    return m
+
+
+def _dunstfleck(praefix, name, hexfarbe, deckkraft, haerte, objekt_alpha):
+    voll = naming.name("MA", praefix, name)
+    m, neu = _leeres_material(voll)
+    if neu:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        maske = _maske_radial(N, L, haerte)
+        k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.name = "Deckkraft"; k.inputs[1].default_value = deckkraft; L.new(maske, k.inputs[0])
+        if objekt_alpha:                                  # jede Rauchwolke blendet ueber ihre Objektfarbe (Alpha) ein und aus
+            info = N.new("ShaderNodeObjectInfo")
+            ka = N.new("ShaderNodeMath"); ka.operation = "MULTIPLY"; L.new(k.outputs[0], ka.inputs[0]); L.new(info.outputs["Alpha"], ka.inputs[1])
+            k = ka
+        em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = stil.farbe(hexfarbe)
+        eins = N.new("ShaderNodeValue"); eins.name = "Staerke"; eins.outputs[0].default_value = 1.0
+        L.new(_nur_kamera(N, L, eins.outputs[0]), em.inputs["Strength"])
+        tr = N.new("ShaderNodeBsdfTransparent")
+        mix = N.new("ShaderNodeMixShader"); L.new(k.outputs[0], mix.inputs[0]); L.new(tr.outputs[0], mix.inputs[1]); L.new(em.outputs[0], mix.inputs[2])
+        out = N.new("ShaderNodeOutputMaterial"); L.new(mix.outputs[0], out.inputs["Surface"])
+        _durchsichtig(m); m["stil_hex"] = hexfarbe
+    return m
+
+
+def wolke(name, hexfarbe, deckkraft=0.7, haerte=0.8):
+    """Weiche Wolke MA_Wolke_<Name>: leuchtet in eigener Farbe (wie der Himmel, unabhaengig vom Szenenlicht) und deckt
+    halbdurchsichtig ab – kann also auch dunkler als der Himmel sein (Nachtwolke vor dem Mond)."""
+    return _dunstfleck("Wolke", name, hexfarbe, deckkraft, haerte, False)
+
+
+def rauch(name, hexfarbe, deckkraft=0.5, haerte=1.0):
+    """Rauchwolke MA_Rauch_<Name>: wie wolke(), zusaetzlich mal Objekt-Alpha (object.color[3]) zum Ein- und Ausblenden je Wolke."""
+    return _dunstfleck("Rauch", name, hexfarbe, deckkraft, haerte, True)
+
+
+def lichtstaub(name, hexfarbe, staerke=1.0, spitze=(0.0, 3.0), richtung_grad=-90.0, laenge=3.0, breite_oben=0.3, breite_unten=2.0):
+    """Staub, der nur im Lichtkegel sichtbar ist MA_Staub_<Name>: Leuchten mal Kegelmaske aus der WELTposition. Die Teilchen
+    duerfen ueberall treiben – ausserhalb des Kegels sind sie unsichtbar, an seinem Rand laufen sie weich aus, nahe der
+    Quelle sind sie am hellsten. spitze = (x, z) der Lichtquelle, richtung_grad wie licht.lichtkegel (-90 = nach unten)."""
+    import math as _m
+    voll = naming.name("MA", "Staub", name)
+    m, neu = _leeres_material(voll)
+    if neu:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        def rechne(op, a, b=None):
+            n = N.new("ShaderNodeMath"); n.operation = op
+            for i, v in enumerate((a, b)):
+                if v is None:
+                    continue
+                if isinstance(v, (int, float)):
+                    n.inputs[i].default_value = v
+                else:
+                    L.new(v, n.inputs[i])
+            return n.outputs[0]
+        def bereich(wert, a, b, c, d):
+            n = N.new("ShaderNodeMapRange"); n.interpolation_type = "SMOOTHSTEP"; n.clamp = True
+            L.new(wert, n.inputs["Value"])
+            n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = a, b
+            n.inputs["To Min"].default_value, n.inputs["To Max"].default_value = c, d
+            return n.outputs["Result"]
+        geo = N.new("ShaderNodeNewGeometry"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(geo.outputs["Position"], sep.inputs[0])
+        w = _m.radians(richtung_grad); c, s_ = _m.cos(w), _m.sin(w)
+        dx = rechne("SUBTRACT", sep.outputs["X"], spitze[0]); dz = rechne("SUBTRACT", sep.outputs["Z"], spitze[1])
+        laengs = rechne("ADD", rechne("MULTIPLY", dx, c), rechne("MULTIPLY", dz, s_))
+        quer = rechne("ABSOLUTE", rechne("ADD", rechne("MULTIPLY", dx, -s_), rechne("MULTIPLY", dz, c)))
+        t = rechne("DIVIDE", laengs, laenge)
+        halb = rechne("ADD", rechne("MULTIPLY", t, (breite_unten - breite_oben) / 2), breite_oben / 2)
+        r = rechne("DIVIDE", quer, halb)
+        maske = rechne("MULTIPLY", rechne("MULTIPLY", bereich(r, 0.55, 1.0, 1.0, 0.0), bereich(t, 0.0, 0.12, 0.0, 1.0)), bereich(t, 0.55, 1.0, 1.0, 0.15))
+        k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.name = "Deckkraft"; k.use_clamp = True; k.inputs[1].default_value = staerke; L.new(maske, k.inputs[0])
+        em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = stil.farbe(hexfarbe)
+        eins = N.new("ShaderNodeValue"); eins.name = "Staerke"; eins.outputs[0].default_value = 1.0
+        L.new(_nur_kamera(N, L, eins.outputs[0]), em.inputs["Strength"])
+        tr = N.new("ShaderNodeBsdfTransparent")
+        mix = N.new("ShaderNodeMixShader"); L.new(k.outputs[0], mix.inputs[0]); L.new(tr.outputs[0], mix.inputs[1]); L.new(em.outputs[0], mix.inputs[2])
+        out = N.new("ShaderNodeOutputMaterial"); L.new(mix.outputs[0], out.inputs["Surface"])
+        _durchsichtig(m); m["stil_hex"] = hexfarbe
+    return m
+
+
 def palette_anlegen(stilname="folklore_horror"):
     """Legt fuer jede benannte Farbe des Stilprofils ein Papiermaterial an und gibt {Name: Material} zurueck."""
     p = stil.lade(stilname)["farben"]

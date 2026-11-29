@@ -1,0 +1,140 @@
+{
+ "ergebnis": "bestanden",
+ "tests": [
+  {
+   "test": "Saetze und Absaetze (Anfuehrungszeichen bleiben beim Satz)",
+   "ok": true,
+   "info": "[[0, \"Er rief: „Lauf!\"], [0, \"Dann war es still.\"], [1, \"Am Morgen schien die Sonne.\"], [1, \"Niemand sprach.\"]]"
+  },
+  {
+   "test": "Hauptfigur = haeufigster Name",
+   "ok": true,
+   "info": "Mia"
+  },
+  {
+   "test": "drei Szenen mit den richtigen Orten",
+   "ok": true,
+   "info": "['kornfeld_mittag', 'winterhof_nacht', 'kinderzimmer_nacht']"
+  },
+  {
+   "test": "Monster je Szene erkannt",
+   "ok": true,
+   "info": "[['kind', 'mittagsfrau'], ['kind', 'krampus'], ['kind', 'nachtkrapp']]"
+  },
+  {
+   "test": "'erschrak und rannte davon': erst Erschrecken, dann Rennen",
+   "ok": true,
+   "info": "[{'art': 'geste', 'name': 'AN_Erschrecken', 'figur': 'kind'}, {'art': 'rennen', 'figur': 'kind', 'richtung': 'links'}]"
+  },
+  {
+   "test": "'stampfte ... und bruellte': Krampus bewegt sich und bruellt",
+   "ok": true,
+   "info": "[{'figur': 'krampus', 'art': 'bewegen', 'richtung': 'links'}, {'figur': 'krampus', 'art': 'geste', 'name': 'Bruellen'}]"
+  },
+  {
+   "test": "Monster erscheint im Satz seiner ersten Erwaehnung",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Begruendung je Entscheidung vorhanden",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Wetter aus dem Text (regnete -> regen)",
+   "ok": true,
+   "info": "regen"
+  },
+  {
+   "test": "neuer Ortsname mitten im Absatz beginnt eine neue Szene",
+   "ok": true,
+   "info": "['kinderzimmer_nacht', 'kornfeld_mittag']"
+  },
+  {
+   "test": "Demo-Drehbuch ohne Meldung",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "kaputtes Drehbuch (ort) -> Fehler an szenen[0].ort",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"szenen[0].ort\", \"text\": \"Ort 'mond' gibt es nicht – vorhanden: dorfstrasse_nacht, kornfeld_mittag, winterhof_nacht, gasse_nacht, k"
+  },
+  {
+   "test": "kaputtes Drehbuch (Geste) -> Fehler an szenen[1].beats[0].aktionen[0]",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"szenen[1].beats[0].aktionen[0]\", \"text\": \"Geste 'Tanzen' gibt es fuer krampus nicht – vorhanden: Bruellen, Drohen, Ducken, Kette_r"
+  },
+  {
+   "test": "kaputtes Drehbuch (Monster geht) -> Fehler an szenen[1].beats[0].aktionen[0]",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"szenen[1].beats[0].aktionen[0]\", \"text\": \"Monster laufen mit 'bewegen', nicht mit 'gehen'/'rennen'\"}]"
+  },
+  {
+   "test": "kaputtes Drehbuch (Ausdruck) -> Fehler an szenen[0].beats[0].ausdruecke.kind",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"szenen[0].beats[0].ausdruecke.kind\", \"text\": \"Ausdruck 'gelangweilt' gibt es fuer kind nicht – vorhanden: neutral, sorge, angst, s"
+  },
+  {
+   "test": "kaputtes Drehbuch (Stil) -> Fehler an stil",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"stil\", \"text\": \"Stil 'STYLE_009' unbekannt – vorhanden: STYLE_001, STYLE_002, STYLE_003\"}]"
+  },
+  {
+   "test": "kaputtes Drehbuch (Figur fehlt in Szene) -> Fehler an szenen[0].beats[0].aktionen[0]",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"szenen[0].beats[0].aktionen[0]\", \"text\": \"Figur 'krampus' ist in dieser Szene nicht dabei\"}]"
+  },
+  {
+   "test": "kaputtes Drehbuch (Variante) -> Fehler an figuren.krampus.variante",
+   "ok": true,
+   "info": "[{\"stufe\": \"fehler\", \"pfad\": \"figuren.krampus.variante\", \"text\": \"Variante 'gold' gibt es nicht – vorhanden: augenringe_deutlich\"}]"
+  },
+  {
+   "test": "STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "ok": true,
+   "info": "1452 von 1452 Bildern"
+  },
+  {
+   "test": "STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "ok": true,
+   "info": "ist {'statisch': 0.42, 'push_in': 0.25, 'schwenk': 0.33} soll {'statisch': 0.42, 'push_in': 0.28, 'schwenk': 0.3}"
+  },
+  {
+   "test": "STYLE_001: erste Einstellung jeder Szene ist eine Totale",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "ok": true,
+   "info": "1452 von 1452 Bildern"
+  },
+  {
+   "test": "STYLE_002: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "ok": true,
+   "info": "ist {'statisch': 0.25, 'push_in': 0.42, 'schwenk': 0.33} soll {'statisch': 0.24, 'push_in': 0.41, 'schwenk': 0.35}"
+  },
+  {
+   "test": "STYLE_002: erste Einstellung jeder Szene ist eine Totale",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "ok": true,
+   "info": "1452 von 1452 Bildern"
+  },
+  {
+   "test": "STYLE_003: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "ok": true,
+   "info": "ist {'statisch': 0.08, 'push_in': 0.58, 'schwenk': 0.33} soll {'statisch': 0.07, 'push_in': 0.55, 'schwenk': 0.38}"
+  },
+  {
+   "test": "STYLE_003: erste Einstellung jeder Szene ist eine Totale",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}

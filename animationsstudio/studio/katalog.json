@@ -1,0 +1,161 @@
+{
+ "erzeugt_von": "skripte/11_katalog_erzeugen.py",
+ "blender": "5.2.5 LTS",
+ "orte": {
+  "dorfstrasse_nacht": {
+   "figur_x": -0.6,
+   "laterne_x": 1.25
+  },
+  "kornfeld_mittag": {
+   "figur_x": -0.62,
+   "monster_x": 0.3
+  },
+  "winterhof_nacht": {
+   "figur_x": -0.84,
+   "monster_x": 0.3
+  },
+  "gasse_nacht": {
+   "figur_x": -0.7,
+   "monster_x": 0.32
+  },
+  "kinderzimmer_nacht": {
+   "figur_x": -0.8100000000000002,
+   "figur_z": 0.2,
+   "fenster": [
+    0.35,
+    2.1
+   ],
+   "scheibe_rechts": 0.685,
+   "monster_tiefe": 1.6
+  }
+ },
+ "monster": {
+  "Mittagsfrau": {
+   "hoehe_m": 2.48,
+   "varianten": [],
+   "mimik": [
+    "grinsen",
+    "fauchen",
+    "starren"
+   ],
+   "gesten": [
+    "Kopfneigen",
+    "Lauern",
+    "Schweben",
+    "Sichelheben",
+    "Sichelschwung",
+    "Zeigen"
+   ]
+  },
+  "Krampus": {
+   "hoehe_m": 2.45,
+   "varianten": [
+    "augenringe_deutlich"
+   ],
+   "mimik": [
+    "zorn",
+    "bruellen",
+    "lauern",
+    "schnauben"
+   ],
+   "gesten": [
+    "Bruellen",
+    "Drohen",
+    "Ducken",
+    "Kette_rasseln",
+    "Schnueffeln",
+    "Stampfen",
+    "Stehen",
+    "Zungenschlag"
+   ]
+  },
+  "Nachtkrapp": {
+   "hoehe_m": 2.5,
+   "varianten": [],
+   "mimik": [
+    "zorn",
+    "lauern",
+    "straeuben"
+   ],
+   "gesten": [
+    "Fluegelschlag",
+    "Huepfen",
+    "Kopf_schief",
+    "Kopfneigen",
+    "Kopfruck",
+    "Kopfruck_weich",
+    "Kopfzucken",
+    "Picken",
+    "Schwingen",
+    "Stehen",
+    "Trippeln"
+   ]
+  }
+ },
+ "wetter": [
+  "regen",
+  "gewitter",
+  "schnee",
+  "schneetreiben"
+ ],
+ "hauptfigur": {
+  "vorlage": "Erzaehler",
+  "outfits": [
+   "rotkapuze",
+   "regen",
+   "ringel",
+   "kappe",
+   "klassik"
+  ],
+  "ausdruecke": [
+   "neutral",
+   "sorge",
+   "angst",
+   "staunen",
+   "augen_zu",
+   "laecheln",
+   "ernst",
+   "wuetend",
+   "traurig",
+   "misstrauisch",
+   "neugierig",
+   "entsetzt",
+   "schreien",
+   "erleichtert"
+  ],
+  "aktionen": [
+   "AN_Stehen",
+   "AN_Gehen",
+   "AN_Rennen",
+   "AN_Zeigen",
+   "AN_Erschrecken",
+   "AN_Gehen_Bodenkontakt",
+   "AN_Gehen_Natur",
+   "AN_Abwehr",
+   "AN_Ducken",
+   "AN_Zurueckweichen",
+   "AN_Winken",
+   "AN_Nicken",
+   "AN_Zittern",
+   "AN_Keuchen"
+  ]
+ },
+ "effekte": [
+  "schritt_weich",
+  "stampfen",
+  "glocken",
+  "kette",
+  "rute",
+  "sichel",
+  "knacken",
+  "fauchen",
+  "landen",
+  "landen_fern",
+  "fluegel",
+  "wind_auf",
+  "kraechzen",
+  "klopfen",
+  "einschlag",
+  "einschlag_gross"
+ ]
+}

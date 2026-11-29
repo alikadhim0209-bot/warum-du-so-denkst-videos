@@ -1,0 +1,197 @@
+"""Regie (Auftrag 10): baut eine Szene aus dem Plan (studio/planung.py) – Schauplatz, Figuren, Bewegungen, Ausdruecke, Kamera, Toene.
+
+    from studio import regie
+    sc, info = regie.baue_szene(plan_szene, drehbuch, korrekturen)
+
+korrekturen = {Einstellungsnummer: {"dx": Meter, "dz": Meter, "faktor": Bildhoehe x}} – kommen aus der Selbstkorrektur
+(skripte/12_geschichte_zu_storyboard.py) und verschieben bzw. weiten den Ausschnitt einer Einstellung.
+Bildausschnitt je Einstellungsgroesse (h = Hoehe der Zielfigur(en), Fuesse = Bodenhoehe der Figur):
+    totale        Bildhoehe max(4 m, 2,4 h), Fuesse bei 10 % ueber dem unteren Bildrand
+    halbtotale    1,6 h, Fuesse bei 10 %
+    halbnah       0,95 h, Kopf bei 28 % unter dem oberen Rand
+    nah           0,60 h, Kopf bei 35 %
+    grossaufnahme 0,33 h, Kopf bei 45 %
+Bei "beide" muss der Ausschnitt beide Figuren fassen (Abstand + 0,8 m in der Breite).
+Schritt-Toene (stampfen, schritt_weich) einer Fortbewegung werden auf die GEMESSENEN Fussaufsaetze gelegt.
+"""
+import bpy
+from . import konfig, szene, schauplatz, figur, bewegung, monster, monsterbewegung as mb, mimik, kamera, bibliothek
+
+ORTE = {"dorfstrasse_nacht": schauplatz.dorfstrasse_nacht, "kornfeld_mittag": schauplatz.kornfeld_mittag, "winterhof_nacht": schauplatz.winterhof_nacht,
+        "gasse_nacht": schauplatz.gasse_nacht, "kinderzimmer_nacht": schauplatz.kinderzimmer_nacht}
+RAHMEN = {"totale": (None, "fuesse", 0.10), "halbtotale": (1.6, "fuesse", 0.10), "halbnah": (0.95, "kopf", 0.28), "nah": (0.60, "kopf", 0.35),
+          "grossaufnahme": (0.33, "kopf", 0.45)}
+SCHRITT_TOENE = ("stampfen", "schritt_weich")
+BUEHNE_X = (-2.3, 2.3)
+
+
+def familie(o):
+    out = []
+    for c in o.children:
+        out += [c] + familie(c)
+    return out
+
+
+def _kopf(rig):
+    if rig.get("studio_typ") == "figur":
+        return rig.matrix_world @ rig.pose.bones["kopf"].head
+    teile = [t for t in familie(rig) if t.type == "MESH" and t.get("studio_teilart") == "gesicht"]
+    pts = [t.matrix_world @ v.co for t in teile for v in t.data.vertices]
+    if not pts:
+        return rig.matrix_world.translation
+    from mathutils import Vector
+    return sum(pts, Vector()) / len(pts)
+
+
+def _hoehe(rig, manifest):
+    if rig.get("studio_typ") == "figur":
+        return konfig.KOERPERHOEHE_KIND
+    return manifest["monster"].get(rig.get("studio_vorlage", rig.get("studio_figur")), {}).get("hoehe_m", 2.2)
+
+
+def _sichtbar_ab(rig, bild, bild0):
+    """Monster ist vor `bild` unsichtbar (Auftritt im Satz seiner ersten Erwaehnung)."""
+    teile = [rig] + familie(rig) + [o for o in bpy.data.objects if o.name.startswith("FX_Schatten") and rig.get("studio_figur", "") in o.name]
+    for o in teile:
+        for f, wert in ((bild0, True), (bild - 1, True), (bild, False)):
+            o.hide_render = wert
+            o.keyframe_insert("hide_render", frame=f)
+        o.hide_render = False
+        o["erscheint_ab"] = bild                                      # fuer die Vermessung: das Teil gehoert dazu, auch wenn es anfangs verborgen ist
+
+
+def rahmen(e, rigs, ziele, sc, manifest, korrektur=None):
+    """Ausschnitt einer Einstellung: deckt die Zielfigur(en) ueber die GANZE Einstellung ab (5 Stichbilder – eine laufende Figur
+    bleibt im Bild), Groesse nach RAHMEN. Gilt fuer die Mitte der Einstellung; Push-in und Schwenk gleicht baue_szene aus."""
+    teile = [rigs[z] for z in ziele if z in rigs]
+    stich = [int(e["bild0"] + (e["bild1"] - e["bild0"]) * q) for q in (0.0, 0.25, 0.5, 0.75, 1.0)]
+    xs, kopf_z, fuesse = [], [], []
+    for f in stich:
+        sc.frame_set(f)
+        for r in teile:
+            k = _kopf(r)
+            xs.append(k.x)
+            kopf_z.append(k.z)
+            fuesse.append(r.matrix_world.translation.z)
+    h = max(_hoehe(r, manifest) for r in teile)
+    faktor, bezug, lage = RAHMEN[e["groesse"]]
+    bh = max(4.0, 2.4 * h) if faktor is None else faktor * h
+    bh = max(bh, (max(xs) - min(xs) + 0.8) * konfig.HOEHE / konfig.BREITE)          # Weg und alle Ziele muessen in die Breite passen
+    x = (min(xs) + max(xs)) / 2
+    if bezug == "fuesse":
+        z = min(fuesse) + (0.5 - lage) * bh                   # Fuesse liegen `lage` ueber dem unteren Bildrand
+    else:
+        z = max(kopf_z) - (0.5 - lage) * bh                   # Kopf liegt `lage` unter dem oberen Bildrand
+    if korrektur:
+        bh *= korrektur.get("faktor", 1.0)
+        x += korrektur.get("dx", 0.0)
+        z += korrektur.get("dz", 0.0)
+    lo, hi = konfig.BILDHOEHE_GRENZEN
+    return round(x, 4), round(z, 4), round(max(lo, min(hi, bh)), 4)
+
+
+def fussaufsaetze(rig, bild0, bild1):
+    """Bilder, in denen ein Fuss der Figur auf dem Boden aufsetzt (tiefster Punkt eines Beins geht von > 1 cm auf <= 1 cm)."""
+    sc = bpy.context.scene
+    beine = {s: [o for o in familie(rig) if o.type == "MESH" and o.parent_type == "BONE" and o.parent_bone == f"bein.{s}"] for s in ("L", "R")}
+    beine = {s: t for s, t in beine.items() if t}
+    if not beine:
+        return []
+    boden = rig.matrix_world.translation.z
+    vorher, out = {}, []
+    for f in range(bild0, bild1 + 1):
+        sc.frame_set(f)
+        for s, teile in beine.items():
+            z = min((o.matrix_world @ v.co).z for o in teile for v in o.data.vertices) - boden
+            if s in vorher and vorher[s] > 0.01 >= z:
+                out.append(f)
+            vorher[s] = z
+    return sorted(out)
+
+
+def baue_szene(sp, d, korrekturen=None):
+    korrekturen = korrekturen or {}
+    manifest = bibliothek.lies_manifest()
+    sc = szene.neue_szene(sp["id"])
+    sc.frame_start, sc.frame_end = sp["bild0"], sp["bild1"]
+    info = ORTE[sp["ort"]](lebendig=sp.get("lebendig", "voll"), **({"wetter": sp["wetter"]} if sp.get("wetter") else {}))
+    rollen = d["figuren"]
+    rigs, ort_x = {}, {}
+    n = sp["bild1"] - sp["bild0"] + 1
+    for rolle in sp["figuren"]:
+        f = rollen[rolle]
+        if "monster" in f:
+            x = info.get("monster_x", 0.6)
+            tiefe = info.get("monster_tiefe", 0.3)
+            if f["monster"] == "Krampus" and f.get("variante") == "augenringe_deutlich":
+                w = monster.baue_krampus(f["monster"], x, tiefe, augenringe_stil="deutlich")
+            else:
+                w = monster.MONSTER[f["monster"]](f["monster"], x, tiefe)
+            mb.baue_alle(w)
+            mb.ruhe(w, sp["bild0"], sp["bild1"], ein=0)
+            rigs[rolle] = w
+        else:
+            k = figur.baue_hauptfigur("Erzaehler", outfit=f.get("outfit") or "klassik")
+            bewegung.baue_alle(k)
+            k.location = (info["figur_x"], 0.0, info.get("figur_z", 0.0))
+            if info.get("figur_z"):
+                k["schwebt_erlaubt"] = True                           # sitzt im Bett
+            bewegung.spiele(k, "AN_Stehen", sp["bild0"], wiederholungen=max(1.0, n / 60.0), halten=False)
+            figur.ausdruck(k, "neutral", sp["bild0"])
+            rigs[rolle] = k
+        ort_x[rolle] = rigs[rolle].location.x
+    erschienen = {a["figur"]: a["bild0"] for a in sp["aktionen"] if a["art"] == "erscheinen"}
+    for rolle, f0 in erschienen.items():
+        if f0 > sp["bild0"]:
+            _sichtbar_ab(rigs[rolle], f0, sp["bild0"])
+    toene = [dict(t) for t in sp["ton"]]
+    for a in sp["aktionen"]:
+        rig = rigs[a["figur"]]
+        if a["art"] in ("gehen", "rennen"):
+            dauer_s = (a["bild1"] - a["bild0"]) / sc.render.fps
+            weg = (1.0 if a["art"] == "gehen" else 2.2) * dauer_s * (1 if a.get("richtung", "rechts") == "rechts" else -1)
+            x0 = ort_x[a["figur"]]
+            x1 = max(BUEHNE_X[0], min(BUEHNE_X[1], x0 + weg))
+            bewegung.laufe(rig, x0, x1, a["bild0"], a["bild1"], aktion="AN_Gehen_Natur" if a["art"] == "gehen" else "AN_Rennen")
+            ort_x[a["figur"]] = x1
+        elif a["art"] == "bewegen":
+            x0 = ort_x[a["figur"]]
+            x1 = max(BUEHNE_X[0], min(BUEHNE_X[1], x0 + (-1.0 if a.get("richtung", "links") == "links" else 1.0)))
+            mb.bewege(rig, x0, x1, a["bild0"], a["bild1"], bodenkontakt=(rig.get("studio_vorlage", rig.get("studio_figur")) == "Krampus"))
+            ort_x[a["figur"]] = x1
+            aufsaetze = fussaufsaetze(rig, a["bild0"], a["bild1"])
+            if aufsaetze:                                             # Schritt-Toene auf die gemessenen Aufsaetze legen
+                schritt = [t for t in toene if t["art"] in SCHRITT_TOENE and a["bild0"] <= t["bild"] <= a["bild1"]]
+                for t in schritt:
+                    toene.remove(t)
+                for f in aufsaetze:
+                    toene.append({"bild": f, "t": round((f - 1) / sc.render.fps, 3), "art": schritt[0]["art"] if schritt else "stampfen", "quelle": "Fussaufsatz gemessen"})
+        elif a["art"] == "geste":
+            if rig.get("studio_typ") == "figur":
+                bewegung.spiele(rig, a["name"], a["bild0"], halten=False)
+            else:
+                mb.geste(rig, a["name"], a["bild0"])
+    for e in sp["ausdruecke"]:
+        rig = rigs[e["figur"]]
+        if e["monster"]:
+            mimik.mimik(rig, e["ausdruck"], e["bild"], dauer=4)
+        else:
+            figur.ausdruck(rig, e["ausdruck"], e["bild"])
+    cam = kamera.anlegen()
+    rahmen_je = {}
+    for e in sp["einstellungen"]:
+        ziele = [r for r in sp["figuren"] if r in rigs and (r not in erschienen or erschienen[r] <= e["bild1"])] if e["ziel"] == "beide" else [e["ziel"]]
+        x, z, bh = rahmen(e, rigs, ziele, sc, manifest, korrekturen.get(e["nr"]))
+        rahmen_je[e["nr"]] = (x, z, bh)
+        tempo = e["tempo_pct_s"]
+        zoom = tempo if e["bewegung"] == "push_in" else 0.0
+        schwenk = (tempo if x < sum(r.location.x for r in rigs.values()) / len(rigs) else -tempo) if e["bewegung"] == "schwenk" else 0.0
+        b0 = e["bild0"] + e["sprung_bilder"]
+        halb = (e["bild1"] + 1 - b0) / sc.render.fps / 2          # Ausschnitt gilt fuer die Mitte: Startwerte so, dass Zoom/Schwenk dort ankommen
+        bh0 = bh * (1 + zoom / 100.0) ** halb
+        x0 = x - schwenk / 100.0 * (bh0 * konfig.BREITE / konfig.HOEHE) * halb
+        if e["sprung_bilder"]:
+            kamera.sprung(cam, e["bild0"], x0, z, bh0, dauer=e["sprung_bilder"])
+        kamera.halten(cam, b0, e["bild1"] + 1, x0, z, bh0, zoom_pct_s=zoom, schwenk_x_pct_s=schwenk)
+    sc.frame_set(sp["bild0"])
+    return sc, {"rigs": {k: v.name for k, v in rigs.items()}, "rahmen": rahmen_je, "toene": sorted(toene, key=lambda t: t["bild"]), "ort": info}

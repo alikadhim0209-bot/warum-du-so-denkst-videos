@@ -1,0 +1,372 @@
+{
+ "kennung": "STYLE_003",
+ "name": "Hachishakusama",
+ "referenz": "Ref2 (ref2_hachishakusama)",
+ "style_bible": "docs/stile/STYLE_003_Hachishakusama.md",
+ "version": 1,
+ "erzeugt_von": "werkzeuge/stilprofile_erzeugen.py",
+ "quellen": [
+  "qa/berichte/ref2_hachishakusama_metrik.json",
+  "qa/berichte/ref2_hachishakusama_audio.json",
+  "docs/messdaten/ref2_hachishakusama_sfx.json",
+  "docs/messdaten/paletten.json",
+  "docs/messdaten/untertitel_farben.json",
+  "docs/01_referenzanalyse.md (4.13)"
+ ],
+ "hinweis": "Nur Messwerte dieser einen Referenz (g). Unabhaengig von den anderen Profilen: wer diese Datei aendert, aendert keinen anderen Stil.",
+ "referenzwerte": {
+  "video": {
+   "szenen": 30,
+   "szenendauer_median_s": 5.53,
+   "harte_schnitte": 6,
+   "abblende_dauer_bilder_median": 7.0,
+   "snaps": 7,
+   "einstellungen_gesamt": 36,
+   "einstellung_dauer_median_s": 3.5,
+   "anteil_einstellungen_mit_zoom": 0.82,
+   "wackler": 6,
+   "helligkeit_mittel": 94.4,
+   "anteil_dunkler_bilder": 0.21,
+   "kantendichte_median": 0.0497,
+   "korn_std_median": 0.518,
+   "flimmern_helligkeit": 0.2224
+  },
+  "ton": {
+   "lautheit.lufs_integriert": -17.2,
+   "lautheit.lra_lu": 4.2,
+   "lautheit.true_peak_dbtp": -0.1,
+   "stereo.korrelation_lr": 0.953,
+   "bett.abstand_zur_sprache_db": 9.5,
+   "bett.energieanteil_unter_120hz": 0.8,
+   "sprache.woerter_pro_min_gesamt": 141.8,
+   "sprache.pause_nach_satz_median_s": 0.86
+  }
+ },
+ "schnitt": {
+  "dauer_s": 177.23,
+  "szenen": 30,
+  "szenendauer_median_s": 5.53,
+  "abblenden": 23,
+  "harte_schnitte": 6,
+  "anteil_abblenden": 0.79,
+  "abblende_dauer_bilder_median": 7.0
+ },
+ "kamera": {
+  "einstellungen": 36,
+  "einstellung_dauer_median_s": 3.5,
+  "halte_gemessen": 33,
+  "anteil_statisch": 0.09,
+  "anteil_push_in": 0.7,
+  "anteil_pull_out": 0.12,
+  "anteil_schwenk": 0.48,
+  "push_in_pct_s_median": 3.05,
+  "schwenk_pct_s_median": 3.67,
+  "spruenge": 7,
+  "spruenge_pro_min": 2.37,
+  "sprung_bilder_median": 35.0,
+  "sprung_bilder_alle": [
+   12,
+   26,
+   35,
+   38,
+   42,
+   36,
+   17
+  ],
+  "wackler": 6
+ },
+ "bild": {
+  "helligkeit_mittel": 94.4,
+  "anteil_dunkler_bilder": 0.21,
+  "kantendichte_median": 0.0497,
+  "korn_std_median": 0.518,
+  "helligkeitsleben": 0.2224,
+  "identische_folgebilder": 0.0038,
+  "paletten": {
+   "Tag außen": [
+    {
+     "quelle": "Ref2 28.0s",
+     "farben": [
+      {
+       "hex": "#e1c39d",
+       "anteil": 0.209
+      },
+      {
+       "hex": "#83653f",
+       "anteil": 0.177
+      },
+      {
+       "hex": "#b89c70",
+       "anteil": 0.176
+      },
+      {
+       "hex": "#85978a",
+       "anteil": 0.175
+      },
+      {
+       "hex": "#597e49",
+       "anteil": 0.115
+      },
+      {
+       "hex": "#504e31",
+       "anteil": 0.107
+      },
+      {
+       "hex": "#2a261d",
+       "anteil": 0.043
+      }
+     ]
+    }
+   ],
+   "Dämmerung": [
+    {
+     "quelle": "Ref2 2.0s",
+     "farben": [
+      {
+       "hex": "#394834",
+       "anteil": 0.377
+      },
+      {
+       "hex": "#525c47",
+       "anteil": 0.218
+      },
+      {
+       "hex": "#754f57",
+       "anteil": 0.129
+      },
+      {
+       "hex": "#5e687f",
+       "anteil": 0.095
+      },
+      {
+       "hex": "#9a736a",
+       "anteil": 0.076
+      },
+      {
+       "hex": "#232d26",
+       "anteil": 0.073
+      },
+      {
+       "hex": "#baa17b",
+       "anteil": 0.033
+      }
+     ]
+    }
+   ],
+   "Nacht außen": [
+    {
+     "quelle": "Ref2 127.5s",
+     "farben": [
+      {
+       "hex": "#0d1220",
+       "anteil": 0.348
+      },
+      {
+       "hex": "#21232a",
+       "anteil": 0.228
+      },
+      {
+       "hex": "#41537b",
+       "anteil": 0.14
+      },
+      {
+       "hex": "#3a4460",
+       "anteil": 0.138
+      },
+      {
+       "hex": "#1f3147",
+       "anteil": 0.105
+      },
+      {
+       "hex": "#8e7960",
+       "anteil": 0.022
+      },
+      {
+       "hex": "#b1b6c8",
+       "anteil": 0.021
+      }
+     ]
+    }
+   ],
+   "Innenraum": [
+    {
+     "quelle": "Ref2 90.0s",
+     "farben": [
+      {
+       "hex": "#7d4e35",
+       "anteil": 0.23
+      },
+      {
+       "hex": "#5a3f2b",
+       "anteil": 0.197
+      },
+      {
+       "hex": "#34291b",
+       "anteil": 0.194
+      },
+      {
+       "hex": "#9f603c",
+       "anteil": 0.129
+      },
+      {
+       "hex": "#c4884e",
+       "anteil": 0.106
+      },
+      {
+       "hex": "#241b17",
+       "anteil": 0.096
+      },
+      {
+       "hex": "#dcbc75",
+       "anteil": 0.047
+      }
+     ]
+    },
+    {
+     "quelle": "Ref2 109.5s",
+     "farben": [
+      {
+       "hex": "#2f2e3a",
+       "anteil": 0.423
+      },
+      {
+       "hex": "#423e49",
+       "anteil": 0.205
+      },
+      {
+       "hex": "#222228",
+       "anteil": 0.178
+      },
+      {
+       "hex": "#605461",
+       "anteil": 0.107
+      },
+      {
+       "hex": "#895b44",
+       "anteil": 0.046
+      },
+      {
+       "hex": "#a0897e",
+       "anteil": 0.027
+      },
+      {
+       "hex": "#eddabc",
+       "anteil": 0.014
+      }
+     ]
+    }
+   ],
+   "Legende": [
+    {
+     "quelle": "Ref2 64.0s",
+     "farben": [
+      {
+       "hex": "#bcb29d",
+       "anteil": 0.39
+      },
+      {
+       "hex": "#ded4be",
+       "anteil": 0.179
+      },
+      {
+       "hex": "#7690b8",
+       "anteil": 0.129
+      },
+      {
+       "hex": "#989a81",
+       "anteil": 0.128
+      },
+      {
+       "hex": "#405e8e",
+       "anteil": 0.077
+      },
+      {
+       "hex": "#34374a",
+       "anteil": 0.067
+      },
+      {
+       "hex": "#7c654d",
+       "anteil": 0.028
+      }
+     ]
+    }
+   ],
+   "Titelkarte": [
+    {
+     "quelle": "Ref2 17.5s",
+     "farben": [
+      {
+       "hex": "#2a1418",
+       "anteil": 0.404
+      },
+      {
+       "hex": "#170c0f",
+       "anteil": 0.391
+      },
+      {
+       "hex": "#433a30",
+       "anteil": 0.07
+      },
+      {
+       "hex": "#7b5b51",
+       "anteil": 0.047
+      },
+      {
+       "hex": "#d9d7da",
+       "anteil": 0.045
+      },
+      {
+       "hex": "#aea0a3",
+       "anteil": 0.036
+      },
+      {
+       "hex": "#83b73b",
+       "anteil": 0.007
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "untertitel": {
+  "grundfarbe": "#fefdff",
+  "akzentfarbe": "#ff6449",
+  "akzent_farbton_grad": 15,
+  "schriftzeile_bildhoehe": [
+   0.775,
+   0.84
+  ],
+  "art": "Wort fuer Wort; das gesprochene Wort in der Akzentfarbe, weisse Schrift mit dunklem Schlagschatten",
+  "bilder_mit_untertitel": 296,
+  "bilder_mit_akzent": 272
+ },
+ "ton": {
+  "lufs_integriert": -17.2,
+  "lra_lu": 4.2,
+  "true_peak_dbtp": -0.1,
+  "stereo_korrelation": 0.953,
+  "bett_abstand_zur_sprache_db": 9.5,
+  "bett_anteil_unter_120hz": 0.8,
+  "woerter_pro_min": 141.8,
+  "pause_nach_satz_median_s": 0.86,
+  "stille_loecher": 14,
+  "effektgruppen_pro_10s": 3.55,
+  "ausblende_letzte_s_db": -10.0
+ },
+ "umgebung": {
+  "helligkeitsleben": 0.2224,
+  "eigenbewegungen_je_schauplatz": {
+   "Veranda": [
+    "Wolke",
+    "Windspiel",
+    "Sonnenblumen",
+    "Stromleitung"
+   ],
+   "Innenraum": [
+    "Lampenschein pulsiert",
+    "Uhrzeiger laufen"
+   ]
+  },
+  "quelle": "docs/01_referenzanalyse.md, Abschnitt 4.13 (Bewegungskarten, g)"
+ }
+}

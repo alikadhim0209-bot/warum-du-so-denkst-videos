@@ -1,0 +1,351 @@
+{
+ "kennung": "STYLE_002",
+ "name": "Pocong",
+ "referenz": "Ref1 (ref1_pocong)",
+ "style_bible": "docs/stile/STYLE_002_Pocong.md",
+ "version": 1,
+ "erzeugt_von": "werkzeuge/stilprofile_erzeugen.py",
+ "quellen": [
+  "qa/berichte/ref1_pocong_metrik.json",
+  "qa/berichte/ref1_pocong_audio.json",
+  "docs/messdaten/ref1_pocong_sfx.json",
+  "docs/messdaten/paletten.json",
+  "docs/messdaten/untertitel_farben.json",
+  "docs/01_referenzanalyse.md (4.13)"
+ ],
+ "hinweis": "Nur Messwerte dieser einen Referenz (g). Unabhaengig von den anderen Profilen: wer diese Datei aendert, aendert keinen anderen Stil.",
+ "referenzwerte": {
+  "video": {
+   "szenen": 29,
+   "szenendauer_median_s": 6.03,
+   "harte_schnitte": 9,
+   "abblende_dauer_bilder_median": 6.0,
+   "snaps": 18,
+   "einstellungen_gesamt": 46,
+   "einstellung_dauer_median_s": 2.79,
+   "anteil_einstellungen_mit_zoom": 0.57,
+   "wackler": 8,
+   "helligkeit_mittel": 65.2,
+   "anteil_dunkler_bilder": 0.657,
+   "kantendichte_median": 0.0285,
+   "korn_std_median": 0.505,
+   "flimmern_helligkeit": 0.164
+  },
+  "ton": {
+   "lautheit.lufs_integriert": -16.6,
+   "lautheit.lra_lu": 3.7,
+   "lautheit.true_peak_dbtp": 2.8,
+   "stereo.korrelation_lr": 0.97,
+   "bett.abstand_zur_sprache_db": 9.0,
+   "bett.energieanteil_unter_120hz": 0.558,
+   "sprache.woerter_pro_min_gesamt": 143.2,
+   "sprache.pause_nach_satz_median_s": 0.79
+  }
+ },
+ "schnitt": {
+  "dauer_s": 175.17,
+  "szenen": 29,
+  "szenendauer_median_s": 6.03,
+  "abblenden": 19,
+  "harte_schnitte": 9,
+  "anteil_abblenden": 0.68,
+  "abblende_dauer_bilder_median": 6.0
+ },
+ "kamera": {
+  "einstellungen": 46,
+  "einstellung_dauer_median_s": 2.79,
+  "halte_gemessen": 42,
+  "anteil_statisch": 0.26,
+  "anteil_push_in": 0.45,
+  "anteil_pull_out": 0.12,
+  "anteil_schwenk": 0.38,
+  "push_in_pct_s_median": 2.65,
+  "schwenk_pct_s_median": 2.76,
+  "spruenge": 18,
+  "spruenge_pro_min": 6.17,
+  "sprung_bilder_median": 14.5,
+  "sprung_bilder_alle": [
+   20,
+   28,
+   11,
+   34,
+   31,
+   24,
+   16,
+   22,
+   17,
+   14,
+   3,
+   10,
+   11,
+   14,
+   11,
+   15,
+   4,
+   11
+  ],
+  "wackler": 8
+ },
+ "bild": {
+  "helligkeit_mittel": 65.2,
+  "anteil_dunkler_bilder": 0.657,
+  "kantendichte_median": 0.0285,
+  "korn_std_median": 0.505,
+  "helligkeitsleben": 0.164,
+  "identische_folgebilder": 0.0013,
+  "paletten": {
+   "Tag außen": [
+    {
+     "quelle": "Ref1 20.0s",
+     "farben": [
+      {
+       "hex": "#786f55",
+       "anteil": 0.22
+      },
+      {
+       "hex": "#554f3c",
+       "anteil": 0.211
+      },
+      {
+       "hex": "#a2c6d9",
+       "anteil": 0.172
+      },
+      {
+       "hex": "#7ca1b4",
+       "anteil": 0.159
+      },
+      {
+       "hex": "#58728c",
+       "anteil": 0.112
+      },
+      {
+       "hex": "#7f442a",
+       "anteil": 0.064
+      },
+      {
+       "hex": "#5a8746",
+       "anteil": 0.061
+      }
+     ]
+    }
+   ],
+   "Dämmerung": [
+    {
+     "quelle": "Ref1 50.0s",
+     "farben": [
+      {
+       "hex": "#3f363f",
+       "anteil": 0.231
+      },
+      {
+       "hex": "#2a272c",
+       "anteil": 0.216
+      },
+      {
+       "hex": "#61494d",
+       "anteil": 0.206
+      },
+      {
+       "hex": "#895b57",
+       "anteil": 0.19
+      },
+      {
+       "hex": "#543330",
+       "anteil": 0.115
+      },
+      {
+       "hex": "#b08f78",
+       "anteil": 0.029
+      },
+      {
+       "hex": "#d8c8be",
+       "anteil": 0.012
+      }
+     ]
+    }
+   ],
+   "Nacht außen": [
+    {
+     "quelle": "Ref1 66.0s",
+     "farben": [
+      {
+       "hex": "#0d161e",
+       "anteil": 0.448
+      },
+      {
+       "hex": "#11212f",
+       "anteil": 0.258
+      },
+      {
+       "hex": "#232c34",
+       "anteil": 0.162
+      },
+      {
+       "hex": "#3c434f",
+       "anteil": 0.083
+      },
+      {
+       "hex": "#565f64",
+       "anteil": 0.032
+      },
+      {
+       "hex": "#9599a0",
+       "anteil": 0.012
+      },
+      {
+       "hex": "#88571e",
+       "anteil": 0.004
+      }
+     ]
+    }
+   ],
+   "Innenraum": [
+    {
+     "quelle": "Ref1 120.0s",
+     "farben": [
+      {
+       "hex": "#1d1a17",
+       "anteil": 0.285
+      },
+      {
+       "hex": "#2b3432",
+       "anteil": 0.198
+      },
+      {
+       "hex": "#37403b",
+       "anteil": 0.198
+      },
+      {
+       "hex": "#24211c",
+       "anteil": 0.189
+      },
+      {
+       "hex": "#4e5447",
+       "anteil": 0.08
+      },
+      {
+       "hex": "#70795c",
+       "anteil": 0.033
+      },
+      {
+       "hex": "#95ad7d",
+       "anteil": 0.017
+      }
+     ]
+    }
+   ],
+   "Legende": [
+    {
+     "quelle": "Ref1 30.0s",
+     "farben": [
+      {
+       "hex": "#21150e",
+       "anteil": 0.282
+      },
+      {
+       "hex": "#f4daac",
+       "anteil": 0.208
+      },
+      {
+       "hex": "#e8c286",
+       "anteil": 0.174
+      },
+      {
+       "hex": "#d2a66e",
+       "anteil": 0.13
+      },
+      {
+       "hex": "#ab8051",
+       "anteil": 0.079
+      },
+      {
+       "hex": "#433e27",
+       "anteil": 0.075
+      },
+      {
+       "hex": "#735e36",
+       "anteil": 0.053
+      }
+     ]
+    }
+   ],
+   "Titelkarte": [
+    {
+     "quelle": "Ref1 14.0s",
+     "farben": [
+      {
+       "hex": "#091417",
+       "anteil": 0.421
+      },
+      {
+       "hex": "#0b2124",
+       "anteil": 0.371
+      },
+      {
+       "hex": "#c6cbc8",
+       "anteil": 0.061
+      },
+      {
+       "hex": "#a2a8a8",
+       "anteil": 0.058
+      },
+      {
+       "hex": "#7b7d71",
+       "anteil": 0.038
+      },
+      {
+       "hex": "#3a443b",
+       "anteil": 0.037
+      },
+      {
+       "hex": "#a2ae49",
+       "anteil": 0.014
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "untertitel": {
+  "grundfarbe": "#fffcfe",
+  "akzentfarbe": "#ffd05a",
+  "akzent_farbton_grad": 35,
+  "schriftzeile_bildhoehe": [
+   0.775,
+   0.84
+  ],
+  "art": "Wort fuer Wort; das gesprochene Wort in der Akzentfarbe, weisse Schrift mit dunklem Schlagschatten",
+  "bilder_mit_untertitel": 296,
+  "bilder_mit_akzent": 274
+ },
+ "ton": {
+  "lufs_integriert": -16.6,
+  "lra_lu": 3.7,
+  "true_peak_dbtp": 2.8,
+  "stereo_korrelation": 0.97,
+  "bett_abstand_zur_sprache_db": 9.0,
+  "bett_anteil_unter_120hz": 0.558,
+  "woerter_pro_min": 143.2,
+  "pause_nach_satz_median_s": 0.79,
+  "stille_loecher": 0,
+  "effektgruppen_pro_10s": 2.06,
+  "ausblende_letzte_s_db": -3.1
+ },
+ "umgebung": {
+  "helligkeitsleben": 0.164,
+  "eigenbewegungen_je_schauplatz": {
+   "Dorf am Tag": [
+    "Palmwedel",
+    "Bananenblaetter",
+    "Rauch am Vulkan",
+    "Grasbueschel im Vordergrund"
+   ],
+   "Friedhof bei Nacht": [
+    "Gluehwuermchen",
+    "Blueten",
+    "Bluetenblaetter im Lichtkegel"
+   ]
+  },
+  "quelle": "docs/01_referenzanalyse.md, Abschnitt 4.13 (Bewegungskarten, g)"
+ }
+}

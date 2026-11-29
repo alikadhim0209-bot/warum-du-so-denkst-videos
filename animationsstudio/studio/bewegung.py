@@ -160,6 +160,33 @@ def beinlaenge(rig, seite="L"):
     return (huefte - unten) / abs(rig.matrix_world.to_scale().z)
 
 
+def bein_umriss(rig, seite="L"):
+    """Auftrag 10: alle Punkte eines Beins (Hose, Schuh ...) relativ zum Hueftgelenk in Skelett-Einheiten, x = nach vorn, z = nach oben
+    (Ruhehaltung). Grundlage fuer das Abrollen: wie tief reicht das Bein bei einem Winkel unter die Huefte?"""
+    arm = rig.data
+    alt = arm.pose_position
+    arm.pose_position = "REST"
+    bpy.context.view_layer.update()
+    try:
+        knochen = f"bein.{seite}"
+        inv = rig.matrix_world.inverted()
+        h = arm.bones[knochen].head_local
+        teile = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig and o.parent_type == "BONE" and o.parent_bone == knochen]
+        punkte = [inv @ (o.matrix_world @ v.co) for o in teile for v in o.data.vertices]
+    finally:
+        arm.pose_position = alt
+        bpy.context.view_layer.update()
+    return [(p.x - h.x, p.z - h.z) for p in punkte]
+
+
+def bein_tiefe(umriss, grad):
+    """Wie tief reicht das um `grad` geschwenkte Bein unter das Hueftgelenk (positiv = nach vorn, gegen den Uhrzeigersinn)?
+    Bei schraegem Bein ist das nicht mehr der Punkt unter der Huefte, sondern Ferse (Bein vorn) oder Ballen (Bein hinten)."""
+    w = math.radians(grad)
+    c, s_ = math.cos(w), math.sin(w)
+    return max(-(x * s_ + z * c) for x, z in umriss)
+
+
 def standbein_winkel(u, grad):
     """Beinwinkel in Grad fuer einen Gang ohne Rutschen. u = Phase (0 … 1) ab dem Aufsetzen dieses Fusses vorn.
 
@@ -177,21 +204,31 @@ def standbein_winkel(u, grad):
     return math.degrees(math.asin(max(-1.0, min(1.0, 2.0 * s * x))))
 
 
-def gang_mit_bodenkontakt(rig, f, u, grad, l, anheben, hub="sinus"):
+def gang_mit_bodenkontakt(rig, f, u, grad, l, anheben, hub="sinus", umrisse=None):
     """Setzt Beine und Huefte fuer Phase u (0 … 1 je Doppelschritt; linker Fuss setzt bei 0,25 auf, rechter bei 0,75 – wie beim Pendelgang).
     l = Beinlaenge (Skelett-Einheiten), anheben = Hoehe des Schwungfusses in der Mitte des Schwungs (Skelett-Einheiten).
-    hub = "sinus" (hoechster Punkt in der Mitte des Schwungs) oder "frueh" (hebt gleich nach dem Abdruck ab, Auftrag 10)."""
+    hub = "sinus" (hoechster Punkt in der Mitte des Schwungs) oder "frueh" (hebt gleich nach dem Abdruck ab, Auftrag 10).
+    umrisse = {"L": bein_umriss(...), "R": ...} (Auftrag 10): Abrollen – die Huefte folgt dem TIEFSTEN Punkt des Standbeins
+    (Ferse beim Aufsetzen, Ballen beim Abdruck), sodass kein Teil des Fusses unter den Boden taucht. Ohne umrisse wie bisher:
+    der Punkt unter dem Hueftgelenk bleibt am Boden (Spitze und Ferse tauchen bei schraegem Bein etwas ein)."""
     phase = {"L": (u - 0.25) % 1.0, "R": (u - 0.75) % 1.0}
     winkel = {k: standbein_winkel(v, grad) for k, v in phase.items()}
     steh = "L" if phase["L"] < 0.5 else "R"
-    figur.hebe(rig, "wurzel", l * (math.cos(math.radians(winkel[steh])) - 1.0), f)        # Huefte sinkt, der Standfuss bleibt am Boden
+    hub_k = {}
     for k in ("L", "R"):
-        figur.drehe(rig, f"bein.{k}", winkel[k], f)
         w = 2.0 * (phase[k] - 0.5)
         if hub == "frueh":
-            figur.hebe(rig, f"bein.{k}", anheben * math.sin(math.pi * max(0.0, w) ** 0.75) if phase[k] > 0.5 else 0.0, f)
+            hub_k[k] = anheben * math.sin(math.pi * max(0.0, w) ** 0.75) if phase[k] > 0.5 else 0.0
         else:
-            figur.hebe(rig, f"bein.{k}", anheben * math.sin(math.pi * w) if phase[k] > 0.5 else 0.0, f)
+            hub_k[k] = anheben * math.sin(math.pi * w) if phase[k] > 0.5 else 0.0
+    if umrisse:                         # Fuss rollt ab: die Huefte steht so hoch, dass KEIN Teil eines Fusses (auch des abhebenden) unter den Boden reicht
+        tiefe = max(bein_tiefe(umrisse[k], winkel[k]) - hub_k[k] for k in ("L", "R"))
+        figur.hebe(rig, "wurzel", tiefe - bein_tiefe(umrisse[steh], 0.0), f)
+    else:
+        figur.hebe(rig, "wurzel", l * (math.cos(math.radians(winkel[steh])) - 1.0), f)    # Huefte sinkt, der Standfuss bleibt am Boden
+    for k in ("L", "R"):
+        figur.drehe(rig, f"bein.{k}", winkel[k], f)
+        figur.hebe(rig, f"bein.{k}", hub_k[k], f)
 
 
 def baue_gehen_bodenkontakt(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(27.0)), L=45, arm=14.0, wippen=0.038, anheben=0.018, punkte=36):
@@ -220,11 +257,13 @@ def baue_gehen_natur(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(27.0)),
     H = rig["koerperhoehe"]
     l = beinlaenge(rig)
     grad = math.degrees(math.asin(min(0.95, schritt * H / (2.0 * l))))
-    extra = max(0.0, wippen * H - l * (1.0 - math.cos(math.radians(grad))))
+    umrisse = {k: bein_umriss(rig, k) for k in ("L", "R")}                  # Abrollen ueber Ferse und Ballen (vor _beginne: Ruhehaltung messen)
+    senkung = max(bein_tiefe(umrisse["L"], 0.0) - bein_tiefe(umrisse["L"], g) for g in (-grad, -grad / 2, 0.0, grad / 2, grad))
+    extra = max(0.0, wippen * H - senkung)                                    # was die abrollende Huefte nicht schon an Wippen liefert
     act = _beginne(rig, "AN_Gehen_Natur")
     for i in range(punkte + 1):
         u = i / punkte; f = L * u; p = 2 * math.pi * u
-        gang_mit_bodenkontakt(rig, f, u, grad, l, anheben * H, hub="frueh")
+        gang_mit_bodenkontakt(rig, f, u, grad, l, anheben * H, hub="frueh", umrisse=umrisse)
         nick = math.sin(2 * p - 2 * math.pi * 0.25 * 2 - 0.6)              # Oberkoerper nickt einmal je Schritt, kurz nach dem Aufsetzen am tiefsten
         s_lag = math.sin(p - 2 * math.pi * 0.05)                           # Arme schwingen 5 % des Zyklus verzoegert nach
         figur.drehe(rig, "arm.L", -arm * s_lag + 2.0, f)

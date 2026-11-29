@@ -1,0 +1,315 @@
+{
+ "kennung": "STYLE_001",
+ "name": "Teke Teke",
+ "referenz": "Ref3 (ref3_teketeke)",
+ "style_bible": "docs/stile/STYLE_001_TekeTeke.md",
+ "version": 1,
+ "erzeugt_von": "werkzeuge/stilprofile_erzeugen.py",
+ "quellen": [
+  "qa/berichte/ref3_teketeke_metrik.json",
+  "qa/berichte/ref3_teketeke_audio.json",
+  "docs/messdaten/ref3_teketeke_sfx.json",
+  "docs/messdaten/paletten.json",
+  "docs/messdaten/untertitel_farben.json",
+  "docs/01_referenzanalyse.md (4.13)"
+ ],
+ "hinweis": "Nur Messwerte dieser einen Referenz (g). Unabhaengig von den anderen Profilen: wer diese Datei aendert, aendert keinen anderen Stil.",
+ "referenzwerte": {
+  "video": {
+   "szenen": 36,
+   "szenendauer_median_s": 3.92,
+   "harte_schnitte": 13,
+   "abblende_dauer_bilder_median": 6.5,
+   "snaps": 14,
+   "einstellungen_gesamt": 47,
+   "einstellung_dauer_median_s": 2.67,
+   "anteil_einstellungen_mit_zoom": 0.4,
+   "wackler": 8,
+   "helligkeit_mittel": 84.6,
+   "anteil_dunkler_bilder": 0.499,
+   "kantendichte_median": 0.0415,
+   "korn_std_median": 0.486,
+   "flimmern_helligkeit": 0.1818
+  },
+  "ton": {
+   "lautheit.lufs_integriert": -15.4,
+   "lautheit.lra_lu": 4.1,
+   "lautheit.true_peak_dbtp": 1.0,
+   "stereo.korrelation_lr": 0.972,
+   "bett.abstand_zur_sprache_db": 6.1,
+   "bett.energieanteil_unter_120hz": 0.723,
+   "sprache.woerter_pro_min_gesamt": 143.0,
+   "sprache.pause_nach_satz_median_s": 0.8
+  }
+ },
+ "schnitt": {
+  "dauer_s": 175.37,
+  "szenen": 36,
+  "szenendauer_median_s": 3.92,
+  "abblenden": 22,
+  "harte_schnitte": 13,
+  "anteil_abblenden": 0.63,
+  "abblende_dauer_bilder_median": 6.5
+ },
+ "kamera": {
+  "einstellungen": 47,
+  "einstellung_dauer_median_s": 2.67,
+  "halte_gemessen": 43,
+  "anteil_statisch": 0.49,
+  "anteil_push_in": 0.33,
+  "anteil_pull_out": 0.07,
+  "anteil_schwenk": 0.35,
+  "push_in_pct_s_median": 4.12,
+  "schwenk_pct_s_median": 4.86,
+  "spruenge": 14,
+  "spruenge_pro_min": 4.79,
+  "sprung_bilder_median": 13.5,
+  "sprung_bilder_alle": [
+   21,
+   19,
+   14,
+   16,
+   12,
+   10,
+   27,
+   18,
+   11,
+   7,
+   12,
+   12,
+   13,
+   26
+  ],
+  "wackler": 8
+ },
+ "bild": {
+  "helligkeit_mittel": 84.6,
+  "anteil_dunkler_bilder": 0.499,
+  "kantendichte_median": 0.0415,
+  "korn_std_median": 0.486,
+  "helligkeitsleben": 0.1818,
+  "identische_folgebilder": 0.0004,
+  "paletten": {
+   "Tag außen": [
+    {
+     "quelle": "Ref3 27.0s",
+     "farben": [
+      {
+       "hex": "#b0aaaa",
+       "anteil": 0.258
+      },
+      {
+       "hex": "#908b8c",
+       "anteil": 0.178
+      },
+      {
+       "hex": "#84736e",
+       "anteil": 0.166
+      },
+      {
+       "hex": "#bc987a",
+       "anteil": 0.154
+      },
+      {
+       "hex": "#a28673",
+       "anteil": 0.151
+      },
+      {
+       "hex": "#5c5453",
+       "anteil": 0.065
+      },
+      {
+       "hex": "#39373c",
+       "anteil": 0.029
+      }
+     ]
+    }
+   ],
+   "Dämmerung": [
+    {
+     "quelle": "Ref3 31.5s",
+     "farben": [
+      {
+       "hex": "#555d7a",
+       "anteil": 0.196
+      },
+      {
+       "hex": "#444c64",
+       "anteil": 0.187
+      },
+      {
+       "hex": "#533f4b",
+       "anteil": 0.174
+      },
+      {
+       "hex": "#332f46",
+       "anteil": 0.144
+      },
+      {
+       "hex": "#74514c",
+       "anteil": 0.141
+      },
+      {
+       "hex": "#777789",
+       "anteil": 0.089
+      },
+      {
+       "hex": "#9c979e",
+       "anteil": 0.068
+      }
+     ]
+    }
+   ],
+   "Nacht außen": [
+    {
+     "quelle": "Ref3 105.0s",
+     "farben": [
+      {
+       "hex": "#070f23",
+       "anteil": 0.423
+      },
+      {
+       "hex": "#202a43",
+       "anteil": 0.288
+      },
+      {
+       "hex": "#2a344f",
+       "anteil": 0.149
+      },
+      {
+       "hex": "#171d30",
+       "anteil": 0.092
+      },
+      {
+       "hex": "#5b5a6d",
+       "anteil": 0.024
+      },
+      {
+       "hex": "#463b33",
+       "anteil": 0.021
+      },
+      {
+       "hex": "#c0cad5",
+       "anteil": 0.001
+      }
+     ]
+    }
+   ],
+   "Legende": [
+    {
+     "quelle": "Ref3 40.0s",
+     "farben": [
+      {
+       "hex": "#c7beac",
+       "anteil": 0.401
+      },
+      {
+       "hex": "#afa492",
+       "anteil": 0.199
+      },
+      {
+       "hex": "#e4dac6",
+       "anteil": 0.179
+      },
+      {
+       "hex": "#978c7c",
+       "anteil": 0.109
+      },
+      {
+       "hex": "#bf984c",
+       "anteil": 0.052
+      },
+      {
+       "hex": "#241f1a",
+       "anteil": 0.045
+      },
+      {
+       "hex": "#765243",
+       "anteil": 0.016
+      }
+     ]
+    }
+   ],
+   "Titelkarte": [
+    {
+     "quelle": "Ref3 11.0s",
+     "farben": [
+      {
+       "hex": "#0a0f19",
+       "anteil": 0.479
+      },
+      {
+       "hex": "#101a2e",
+       "anteil": 0.356
+      },
+      {
+       "hex": "#999baa",
+       "anteil": 0.045
+      },
+      {
+       "hex": "#c0c5cd",
+       "anteil": 0.043
+      },
+      {
+       "hex": "#8b6771",
+       "anteil": 0.038
+      },
+      {
+       "hex": "#4b3f47",
+       "anteil": 0.032
+      },
+      {
+       "hex": "#82b33a",
+       "anteil": 0.007
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "untertitel": {
+  "grundfarbe": "#fefdff",
+  "akzentfarbe": "#ff797b",
+  "akzent_farbton_grad": 355,
+  "schriftzeile_bildhoehe": [
+   0.775,
+   0.84
+  ],
+  "art": "Wort fuer Wort; das gesprochene Wort in der Akzentfarbe, weisse Schrift mit dunklem Schlagschatten",
+  "bilder_mit_untertitel": 291,
+  "bilder_mit_akzent": 264
+ },
+ "ton": {
+  "lufs_integriert": -15.4,
+  "lra_lu": 4.1,
+  "true_peak_dbtp": 1.0,
+  "stereo_korrelation": 0.972,
+  "bett_abstand_zur_sprache_db": 6.1,
+  "bett_anteil_unter_120hz": 0.723,
+  "woerter_pro_min": 143.0,
+  "pause_nach_satz_median_s": 0.8,
+  "stille_loecher": 2,
+  "effektgruppen_pro_10s": 3.93,
+  "ausblende_letzte_s_db": 5.2
+ },
+ "umgebung": {
+  "helligkeitsleben": 0.1818,
+  "eigenbewegungen_je_schauplatz": {
+   "Schneestadt": [
+    "Schornsteinrauch",
+    "flackernde Fenster",
+    "Lichterkette der Bruecke",
+    "Schneeflocken",
+    "vorbeifahrender Zug",
+    "Himmel wechselt von Daemmerung zu Nacht"
+   ],
+   "Bahnuebergang": [
+    "blinkendes Signal",
+    "Schnee",
+    "Automat",
+    "Zug"
+   ]
+  },
+  "quelle": "docs/01_referenzanalyse.md, Abschnitt 4.13 (Bewegungskarten, g)"
+ }
+}

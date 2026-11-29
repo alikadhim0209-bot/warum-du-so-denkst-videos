@@ -11,6 +11,8 @@ Je Bild: Kameraausschnitt (Mitte x/z, Bildhoehe) und Kameratempo; je Figur und M
     fuesse    je Bein (bein.L/bein.R) in Metern auf der Buehne: "kontakt" = der Punkt der Fusssohle, der in Ruhehaltung genau unter dem
               Hueftgelenk liegt (diesen Punkt halten die Gangarten mit Bodenkontakt fest), "tiefster" = tiefster Punkt aller Teile des
               Beins (Ferse oder Spitze) – Rohmaterial fuer die Pruefung auf Rutschen und Eintauchen in den Boden
+    mimik     (nur Monster, Auftrag 10) Staerke jedes Mimik-Formschluessels in diesem Bild, z. B. {"zorn": 1.0, "lauern": 0.0}
+              – Rohmaterial fuer die Pruefung auf erstarrte Gesichter in Grossaufnahmen (fehlt bei Monstern ohne Mimik)
 --polygone: fuer die genannten Bilder zusaetzlich die Umrisse der Gesichtsteile jedes Monsters in Bildpunkten
             (Gesicht, Falten, Augenringe, Augaepfel) – Rohmaterial fuer qa/gesichtsdetails.py.
 Das Ergebnis ist Rohmaterial fuer qa/videoanalyse.py; es bewertet nichts.
@@ -86,7 +88,7 @@ def fuesse_vorbereiten(rig):
     out = {}
     for s in ("L", "R"):
         k = f"bein.{s}"
-        teile = [o for o in familie(rig) if o.type == "MESH" and not o.hide_render and o.parent_type == "BONE" and o.parent_bone == k]
+        teile = [o for o in familie(rig) if o.type == "MESH" and (not o.hide_render or o.get("erscheint_ab")) and o.parent_type == "BONE" and o.parent_bone == k]   # erscheint_ab: Monster tritt spaeter auf (studio/regie.py)
         if teile:
             unten = min((inv @ (o.matrix_world @ v.co)).z for o in teile for v in o.data.vertices)
             h = arm.bones[k].head_local
@@ -106,6 +108,19 @@ def fuesse(rig, info):
     return out
 
 
+def mimik(rig):
+    """Werte der Mimik-Formschluessel (studio/mimik.py) im aktuellen Bild: {Ausdruck: hoechster Wert ueber alle Gesichtsteile}."""
+    out = {}
+    for t in familie(rig):
+        sk = t.data.shape_keys if t.type == "MESH" else None
+        if sk is None:
+            continue
+        for kb in sk.key_blocks:
+            if kb.name.startswith("Mimik_"):
+                out[kb.name[6:]] = round(max(out.get(kb.name[6:], 0.0), kb.value), 3)
+    return out
+
+
 def polygone(cam, rig):
     """Umrisse (Bildpunkte) der Gesichtsteile eines Monsters, gruppiert nach Teilart."""
     out = {}
@@ -122,7 +137,14 @@ def polygone(cam, rig):
 
 def main():
     arg = argumente()
-    sc = bpy.context.scene
+    daten = vermesse(bpy.context.scene, arg["schritt"], arg["polygone"])
+    json.dump(daten, open(arg["aus"], "w", encoding="utf-8"))
+    print("VERMESSEN", daten["szene"], len(daten["bilder"]), "Bilder ->", arg["aus"])
+
+
+def vermesse(sc, schritt=1, polygon_bilder=()):
+    """Vermisst die Szene Bild fuer Bild (auch aus anderen Skripten aufrufbar, z. B. skripte/12_geschichte_zu_storyboard.py)."""
+    arg = {"schritt": schritt, "polygone": list(polygon_bilder)}
     cam = sc.camera
     figuren = [o for o in sc.objects if o.type == "ARMATURE" and o.get("studio_typ") in ("figur", "monster")]
     bilder = list(range(sc.frame_start, sc.frame_end + 1, arg["schritt"]))
@@ -155,18 +177,20 @@ def main():
                 "typ": rig.get("studio_typ"), "wurzel_x": round(rig.matrix_world.translation.x, 4), "tiefe": round(rig.matrix_world.translation.y, 3),
                 "kopf": [round(v, 4) for v in k] if k else None, "kopf_sichtbar": sichtbar(k),
                 "koerper": [round(v, 4) for v in b] if b else None, "koerper_sichtbar": sichtbar(b),
-                "augen": [[round(v, 4) for v in kasten(cam, [a])] for a in augen],
+                "augen": [[round(v, 4) for v in ka] for ka in (kasten(cam, [a]) for a in augen) if ka],      # unsichtbare Augen (Monster noch nicht erschienen) fehlen
                 "punkte": punkte,
                 "fuesse": fuesse(rig, bein_info[rig.name]),
             }
+            if rig.get("studio_typ") == "monster":
+                eintrag["figuren"][rig.name]["mimik"] = mimik(rig)
         daten["bilder"].append(eintrag)
     if arg["polygone"]:
         daten["polygone"] = {}
         for f in arg["polygone"]:
             sc.frame_set(f)
             daten["polygone"][str(f)] = {r.name: polygone(cam, r) for r in figuren if r.get("studio_typ") == "monster"}
-    json.dump(daten, open(arg["aus"], "w", encoding="utf-8"))
-    print("VERMESSEN", sc.name, len(bilder), "Bilder ->", arg["aus"])
+    return daten
 
 
-main()
+if os.environ.get("SZENE_VERMESSEN_ALS_MODUL") != "1":          # als Skript (blender -P) laufen; beim Import nur die Funktionen bereitstellen
+    main()

@@ -1,0 +1,525 @@
+{
+ "erklaerung": "Kalibrierte Regeln (Auftrag 10, qa/toleranzen_kalibrieren.py): Bereich wie referenzbereiche.json, Toleranz = groesster Leave-one-out-Abstand der drei Referenzen, mindestens die Messgenauigkeit. referenzbereiche.json bleibt die alte Fassung.",
+ "stil": "folklore_horror – kalibrierte Toleranzen",
+ "referenzdauer_s": 175.9,
+ "video": {
+  "szenen": {
+   "ref": [
+    29,
+    36
+   ],
+   "toleranz": 0.0,
+   "min_tol": 6.0001,
+   "was": "Anzahl Szenen (durch Abblende oder Schnitt getrennt)",
+   "zaehlwert": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     29,
+     30,
+     36
+    ],
+    "leave_one_out": [
+     1,
+     0.0,
+     6
+    ],
+    "messgenauigkeit": 1,
+    "toleranz_alt": 4
+   }
+  },
+  "szenendauer_median_s": {
+   "ref": [
+    3.92,
+    6.03
+   ],
+   "toleranz": 0.0,
+   "min_tol": 1.6101,
+   "was": "typische Szenenlaenge",
+   "kalibrierung": {
+    "referenzwerte": [
+     6.03,
+     5.53,
+     3.92
+    ],
+    "leave_one_out": [
+     0.5,
+     0.0,
+     1.61
+    ],
+    "messgenauigkeit": 0.0333,
+    "toleranz_alt": 0.633
+   }
+  },
+  "harte_schnitte": {
+   "ref": [
+    6,
+    13
+   ],
+   "toleranz": 0.0,
+   "min_tol": 4.0001,
+   "was": "harte Schnitte (Rest sind Abblenden)",
+   "zaehlwert": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     9,
+     6,
+     13
+    ],
+    "leave_one_out": [
+     0.0,
+     3,
+     4
+    ],
+    "messgenauigkeit": 1,
+    "toleranz_alt": 3.5
+   }
+  },
+  "abblende_dauer_bilder_median": {
+   "ref": [
+    6.0,
+    7.0
+   ],
+   "toleranz": 0.0,
+   "min_tol": 1.0001,
+   "was": "Dauer einer Abblende in Bildern",
+   "kalibrierung": {
+    "referenzwerte": [
+     6.0,
+     7.0,
+     6.5
+    ],
+    "leave_one_out": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "messgenauigkeit": 1.0,
+    "toleranz_alt": 2
+   }
+  },
+  "snaps": {
+   "ref": [
+    7,
+    18
+   ],
+   "toleranz": 0.0,
+   "min_tol": 7.0001,
+   "was": "Kamerasprünge innerhalb von Szenen",
+   "zaehlwert": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     18,
+     7,
+     14
+    ],
+    "leave_one_out": [
+     4,
+     7,
+     0.0
+    ],
+    "messgenauigkeit": 1,
+    "toleranz_alt": 3.3
+   }
+  },
+  "einstellungen_gesamt": {
+   "ref": [
+    36,
+    47
+   ],
+   "toleranz": 0.0,
+   "min_tol": 10.0001,
+   "was": "Kamera-Einstellungen insgesamt",
+   "zaehlwert": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     46,
+     36,
+     47
+    ],
+    "leave_one_out": [
+     0.0,
+     10,
+     1
+    ],
+    "messgenauigkeit": 1,
+    "toleranz_alt": 5
+   }
+  },
+  "einstellung_dauer_median_s": {
+   "ref": [
+    2.67,
+    3.5
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.7101,
+   "was": "typische Dauer einer Einstellung",
+   "kalibrierung": {
+    "referenzwerte": [
+     2.79,
+     3.5,
+     2.67
+    ],
+    "leave_one_out": [
+     0.0,
+     0.71,
+     0.12
+    ],
+    "messgenauigkeit": 0.0333,
+    "toleranz_alt": 0.5
+   }
+  },
+  "anteil_einstellungen_mit_zoom": {
+   "ref": [
+    0.4,
+    0.82
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.2501,
+   "was": "Anteil der Einstellungen mit Zoomfahrt",
+   "kalibrierung": {
+    "referenzwerte": [
+     0.57,
+     0.82,
+     0.4
+    ],
+    "leave_one_out": [
+     0.0,
+     0.25,
+     0.17
+    ],
+    "messgenauigkeit": 0.02,
+    "toleranz_alt": 0.084
+   }
+  },
+  "wackler": {
+   "ref": [
+    6,
+    8
+   ],
+   "toleranz": 0.0,
+   "min_tol": 2.0001,
+   "was": "Kamerawackler",
+   "zaehlwert": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     8,
+     6,
+     8
+    ],
+    "leave_one_out": [
+     0.0,
+     2,
+     0.0
+    ],
+    "messgenauigkeit": 1,
+    "toleranz_alt": 3
+   }
+  },
+  "helligkeit_mittel": {
+   "ref": [
+    65.2,
+    94.4
+   ],
+   "toleranz": 0.0,
+   "min_tol": 19.4001,
+   "was": "mittlere Bildhelligkeit (0-255)",
+   "kalibrierung": {
+    "referenzwerte": [
+     65.2,
+     94.4,
+     84.6
+    ],
+    "leave_one_out": [
+     19.4,
+     9.8,
+     0.0
+    ],
+    "messgenauigkeit": 2.0,
+    "toleranz_alt": 12
+   }
+  },
+  "anteil_dunkler_bilder": {
+   "ref": [
+    0.21,
+    0.66
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.2891,
+   "was": "Anteil dunkler Bilder (Nacht/Innen)",
+   "kalibrierung": {
+    "referenzwerte": [
+     0.657,
+     0.21,
+     0.499
+    ],
+    "leave_one_out": [
+     0.158,
+     0.289,
+     0.0
+    ],
+    "messgenauigkeit": 0.02,
+    "toleranz_alt": 0.09
+   }
+  },
+  "kantendichte_median": {
+   "ref": [
+    0.0285,
+    0.0497
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.0131,
+   "was": "Detaildichte (Anteil Kantenpixel)",
+   "kalibrierung": {
+    "referenzwerte": [
+     0.0285,
+     0.0497,
+     0.0415
+    ],
+    "leave_one_out": [
+     0.013,
+     0.0082,
+     0.0
+    ],
+    "messgenauigkeit": 0.002,
+    "toleranz_alt": 0.0064
+   }
+  },
+  "korn_std_median": {
+   "ref": [
+    0.486,
+    0.518
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.0201,
+   "was": "Korn / Rauschen in ruhigen Flaechen",
+   "kalibrierung": {
+    "referenzwerte": [
+     0.505,
+     0.518,
+     0.486
+    ],
+    "leave_one_out": [
+     0.0,
+     0.013,
+     0.019
+    ],
+    "messgenauigkeit": 0.02,
+    "toleranz_alt": 0.35
+   }
+  },
+  "flimmern_helligkeit": {
+   "ref": [
+    0.164,
+    0.222
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.0407,
+   "was": "Helligkeitsleben in ruhigen Einstellungen (zu niedrig = totes Bild, zu hoch = Flackern)",
+   "vorlaeufig": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     0.164,
+     0.2224,
+     0.1818
+    ],
+    "leave_one_out": [
+     0.0178,
+     0.0406,
+     0.0
+    ],
+    "messgenauigkeit": 0.01,
+    "toleranz_alt": 0.08
+   }
+  }
+ },
+ "ton": {
+  "lautheit.lufs_integriert": {
+   "ref": [
+    -17.2,
+    -15.4
+   ],
+   "toleranz": 0.0,
+   "min_tol": 1.2001,
+   "was": "Gesamtlautheit (LUFS)",
+   "kalibrierung": {
+    "referenzwerte": [
+     -16.6,
+     -17.2,
+     -15.4
+    ],
+    "leave_one_out": [
+     0.0,
+     0.6,
+     1.2
+    ],
+    "messgenauigkeit": 0.5,
+    "toleranz_alt": 1.0
+   }
+  },
+  "lautheit.lra_lu": {
+   "ref": [
+    3.7,
+    4.2
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.5001,
+   "was": "Lautheitsumfang (LU)",
+   "kalibrierung": {
+    "referenzwerte": [
+     3.7,
+     4.2,
+     4.1
+    ],
+    "leave_one_out": [
+     0.4,
+     0.1,
+     0.0
+    ],
+    "messgenauigkeit": 0.5,
+    "toleranz_alt": 1.5
+   }
+  },
+  "lautheit.true_peak_dbtp": {
+   "ref": [
+    -30.0,
+    -1.0
+   ],
+   "toleranz": 0.0,
+   "min_tol": 1.8001,
+   "was": "Spitzenpegel höchstens −1 dBTP (eigenes Ziel; die Referenzen übersteuern teils bis +2,8 dBTP)",
+   "eigenes_ziel": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     2.8,
+     -0.1,
+     1.0
+    ],
+    "leave_one_out": [
+     1.8,
+     1.1,
+     0.0
+    ],
+    "messgenauigkeit": 0.5,
+    "toleranz_alt": 0.3
+   }
+  },
+  "stereo.korrelation_lr": {
+   "ref": [
+    0.953,
+    0.972
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.0171,
+   "was": "Stereo-Korrelation (nahe 1 = fast mono)",
+   "kalibrierung": {
+    "referenzwerte": [
+     0.97,
+     0.953,
+     0.972
+    ],
+    "leave_one_out": [
+     0.0,
+     0.017,
+     0.002
+    ],
+    "messgenauigkeit": 0.01,
+    "toleranz_alt": 0.057
+   }
+  },
+  "bett.abstand_zur_sprache_db": {
+   "ref": [
+    6.1,
+    9.5
+   ],
+   "toleranz": 0.0,
+   "min_tol": 2.9001,
+   "was": "Abstand Musikbett zur Stimme in Sprechpausen (dB)",
+   "nur_mit_stimme": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     9.0,
+     9.5,
+     6.1
+    ],
+    "leave_one_out": [
+     0.0,
+     0.5,
+     2.9
+    ],
+    "messgenauigkeit": 0.5,
+    "toleranz_alt": 2.0
+   }
+  },
+  "bett.energieanteil_unter_120hz": {
+   "ref": [
+    0.558,
+    0.8
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.1651,
+   "was": "Bassanteil des Musikbetts",
+   "kalibrierung": {
+    "referenzwerte": [
+     0.558,
+     0.8,
+     0.723
+    ],
+    "leave_one_out": [
+     0.165,
+     0.077,
+     0.0
+    ],
+    "messgenauigkeit": 0.02,
+    "toleranz_alt": 0.121
+   }
+  },
+  "sprache.woerter_pro_min_gesamt": {
+   "ref": [
+    141.8,
+    143.2
+   ],
+   "toleranz": 0.0,
+   "min_tol": 3.0001,
+   "was": "Sprechtempo (Woerter pro Minute)",
+   "nur_mit_stimme": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     143.2,
+     141.8,
+     143.0
+    ],
+    "leave_one_out": [
+     0.2,
+     1.2,
+     0.0
+    ],
+    "messgenauigkeit": 3.0,
+    "toleranz_alt": 6
+   }
+  },
+  "sprache.pause_nach_satz_median_s": {
+   "ref": [
+    0.79,
+    0.86
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.0601,
+   "was": "Pause nach Satzende (s)",
+   "nur_mit_stimme": true,
+   "kalibrierung": {
+    "referenzwerte": [
+     0.79,
+     0.86,
+     0.8
+    ],
+    "leave_one_out": [
+     0.01,
+     0.06,
+     0.0
+    ],
+    "messgenauigkeit": 0.0333,
+    "toleranz_alt": 0.2
+   }
+  }
+ }
+}
