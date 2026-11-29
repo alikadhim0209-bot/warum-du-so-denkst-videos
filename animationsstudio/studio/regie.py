@@ -157,8 +157,9 @@ def baue_szene(sp, d, korrekturen=None):
             weg = min((1.0 if a["art"] == "gehen" else 2.2) * dauer_s, (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0]))
             act = bpy.data.actions[aktion]
             zyklus = 2 * (act["schritt_m"] * abs(rig.scale.z) if "schritt_m" in act else 0.5)
-            weg = max(1, int(weg / zyklus)) * zyklus                  # ganze Doppelschritte: der Gang endet mit geschlossenen Beinen; sonst
-            x1 = x0 + richtung * weg                                  # springen die Fuesse im naechsten Bild 7-12 cm in die Standhaltung (gemessen)
+            n = max(0, int(weg / zyklus - 0.25))                      # endet beim Fersenaufsatz (Phase n + 0,25): BEIDE Fuesse am Boden. Die letzte
+            weg = (n + 0.25) * zyklus                                 # Gangpose bleibt stehen – mitten im Schwung hielt sie einen Fuss 2,7 cm in der Luft,
+            x1 = x0 + richtung * weg                                  # bei halbem Zyklus sprangen die Fuesse 7-12 cm (beides gemessen)
             bewegung.laufe(rig, x0, x1, a["bild0"], a["bild1"], aktion=aktion)
             ort_x[a["figur"]] = x1
         elif a["art"] == "bewegen":

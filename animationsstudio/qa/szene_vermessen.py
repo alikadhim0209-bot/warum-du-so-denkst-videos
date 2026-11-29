@@ -175,7 +175,7 @@ def vermesse(sc, schritt=1, polygon_bilder=()):
                 punkte[t.name.split(".", 1)[-1]] = [round(x, 5), round(y, 5)]
             eintrag["figuren"][rig.name] = {
                 "typ": rig.get("studio_typ"), "wurzel_x": round(rig.matrix_world.translation.x, 4), "tiefe": round(rig.matrix_world.translation.y, 3),
-                "richtung": 1 if rig.matrix_world.to_scale().x * (1 if rig.matrix_world.determinant() > 0 else -1) >= 0 else -1,
+                "richtung": 1 if rig.scale.x >= 0 else -1,            # Blickrichtung (figur.richtung spiegelt ueber scale.x)
                 "kopf": [round(v, 4) for v in k] if k else None, "kopf_sichtbar": sichtbar(k),
                 "koerper": [round(v, 4) for v in b] if b else None, "koerper_sichtbar": sichtbar(b),
                 "augen": [[round(v, 4) for v in ka] for ka in (kasten(cam, [a]) for a in augen) if ka],      # unsichtbare Augen (Monster noch nicht erschienen) fehlen
