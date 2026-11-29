@@ -1,0 +1,679 @@
+{
+ "alt": {
+  "selbsttest05_AN_Gehen": {
+   "kennzahlen": {
+    "eintauchen_cm": 1.01,
+    "rutschen_cm": 3.84,
+    "gleiten_cm": 26.0,
+    "ruck_cm": 3.83,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 3,
+      "cm": 3.28
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 45,
+      "cm": 3.3
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 46,
+      "cm": 3.84
+     }
+    ],
+    "ruck_bild": 46
+   },
+   "abweichung_zur_basis_mm": 0.0
+  },
+  "v1_AN_Gehen": {
+   "kennzahlen": {
+    "eintauchen_cm": 1.01,
+    "rutschen_cm": 3.03,
+    "gleiten_cm": 26.42,
+    "ruck_cm": 12.88,
+    "schweben_cm": 0.47,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 50,
+      "cm": 3.02
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 50,
+      "cm": 3.03
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 51,
+      "cm": 3.03
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 26,
+      "cm": 3.03
+     }
+    ],
+    "ruck_bild": 106
+   },
+   "abweichung_zur_basis_mm": 0.0
+  },
+  "v2_AN_Gehen_Bodenkontakt": {
+   "kennzahlen": {
+    "eintauchen_cm": 3.66,
+    "rutschen_cm": 6.47,
+    "gleiten_cm": 8.07,
+    "ruck_cm": 14.43,
+    "schweben_cm": 1.81,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 94,
+      "cm": 2.47
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 107,
+      "cm": 6.41
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 107,
+      "cm": 6.45
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 107,
+      "cm": 6.47
+     }
+    ],
+    "ruck_bild": 106
+   },
+   "abweichung_zur_basis_mm": 0.0
+  },
+  "pruefung09_AN_Gehen_Natur": {
+   "kennzahlen": {
+    "eintauchen_cm": 0.04,
+    "rutschen_cm": 0.52,
+    "gleiten_cm": 0.73,
+    "ruck_cm": 13.26,
+    "schweben_cm": 2.96,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 26,
+      "cm": 0.14
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 26,
+      "cm": 0.15
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 27,
+      "cm": 0.18
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 28,
+      "cm": 0.52
+     }
+    ],
+    "ruck_bild": 90
+   },
+   "abweichung_zur_basis_mm": 0.0
+  },
+  "regie_A10_AN_Gehen_Natur": {
+   "kennzahlen": {
+    "eintauchen_cm": 0.03,
+    "rutschen_cm": 0.2,
+    "gleiten_cm": 0.32,
+    "ruck_cm": 15.65,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 22,
+      "cm": 0.12
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 22,
+      "cm": 0.13
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 23,
+      "cm": 0.15
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 40,
+      "cm": 0.2
+     }
+    ],
+    "ruck_bild": 100
+   },
+   "abweichung_zur_basis_mm": 0.0
+  },
+  "v2_Krampus_Bodenkontakt": {
+   "kennzahlen": {
+    "eintauchen_cm": 3.06,
+    "rutschen_cm": 0.35,
+    "gleiten_cm": 0.42,
+    "ruck_cm": 11.56,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 25,
+      "cm": 0.35
+     }
+    ],
+    "ruck_bild": 10
+   },
+   "abweichung_zur_basis_mm": 0.0
+  },
+  "regie_A10_Krampus_Bodenkontakt": {
+   "kennzahlen": {
+    "eintauchen_cm": 1.8,
+    "rutschen_cm": 0.21,
+    "gleiten_cm": 0.21,
+    "ruck_cm": 11.02,
+    "schweben_cm": 10.2,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 22,
+      "cm": 0.21
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 44,
+      "cm": 0.21
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 67,
+      "cm": 0.21
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 89,
+      "cm": 0.21
+     }
+    ],
+    "ruck_bild": 10
+   },
+   "abweichung_zur_basis_mm": 0.0
+  }
+ },
+ "neu": {
+  "kind_natur_anlauf_stopp_rechts": {
+   "laufe": {
+    "aktion": "AN_Gehen_Natur",
+    "dauer_uebergang": 22,
+    "zyklen": 1.0,
+    "schritte_gesamt": 4,
+    "stopp_standfuss": "R",
+    "x_ende": 0.2145,
+    "bild_gang": [
+     32,
+     78
+    ],
+    "bild_steht": 100,
+    "tempo": 0.978,
+    "schritte_pro_s": 1.3,
+    "gang_streifen_ende": 78.0
+   },
+   "kennzahlen": {
+    "eintauchen_cm": 0.06,
+    "rutschen_cm": 0.25,
+    "gleiten_cm": 0.32,
+    "ruck_cm": 1.13,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 31,
+      "cm": 0.07
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 32,
+      "cm": 0.09
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 32,
+      "cm": 0.09
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 33,
+      "cm": 0.25
+     }
+    ],
+    "ruck_bild": 79
+   },
+   "bildstreifen": "docs/bilder/13_gang_kind_natur_anlauf_stopp_rechts.jpg"
+  },
+  "kind_natur_anlauf_stopp_links": {
+   "laufe": {
+    "aktion": "AN_Gehen_Natur",
+    "dauer_uebergang": 22,
+    "zyklen": 1.0,
+    "schritte_gesamt": 4,
+    "stopp_standfuss": "R",
+    "x_ende": -0.2145,
+    "bild_gang": [
+     32,
+     78
+    ],
+    "bild_steht": 100,
+    "tempo": 0.978,
+    "schritte_pro_s": 1.3,
+    "gang_streifen_ende": 78.0
+   },
+   "kennzahlen": {
+    "eintauchen_cm": 0.06,
+    "rutschen_cm": 0.25,
+    "gleiten_cm": 0.32,
+    "ruck_cm": 1.13,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 31,
+      "cm": 0.07
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 32,
+      "cm": 0.09
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 32,
+      "cm": 0.09
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 33,
+      "cm": 0.25
+     }
+    ],
+    "ruck_bild": 79
+   },
+   "bildstreifen": "docs/bilder/13_gang_kind_natur_anlauf_stopp_links.jpg"
+  },
+  "kind_natur_nur_stopp": {
+   "laufe": {
+    "aktion": "AN_Gehen_Natur",
+    "dauer_uebergang": 20,
+    "zyklen": 1.75,
+    "schritte_gesamt": 5,
+    "stopp_standfuss": "R",
+    "x_ende": 0.486,
+    "bild_gang": [
+     10,
+     80
+    ],
+    "bild_steht": 100,
+    "tempo": 1.125,
+    "schritte_pro_s": 1.5,
+    "gang_streifen_ende": 80.0
+   },
+   "kennzahlen": {
+    "eintauchen_cm": 0.01,
+    "rutschen_cm": 0.11,
+    "gleiten_cm": 0.32,
+    "ruck_cm": 1.38,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 78,
+      "cm": 0.06
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 79,
+      "cm": 0.07
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 80,
+      "cm": 0.1
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 81,
+      "cm": 0.11
+     }
+    ],
+    "ruck_bild": 81,
+    "bewertet_ab_bild": 70
+   },
+   "bildstreifen": "docs/bilder/13_gang_kind_natur_nur_stopp.jpg"
+  },
+  "krampus_natur_links": {
+   "laufe": {
+    "aktion": "AN_Krampus_Stampfen_Natur_RG_Krampus_10",
+    "dauer_uebergang": 18,
+    "zyklen": 1.5,
+    "schritte_gesamt": 5,
+    "stopp_standfuss": "L",
+    "x_ende": -0.6,
+    "bild_gang": [
+     28,
+     82
+    ],
+    "bild_steht": 100,
+    "tempo": 1.111,
+    "schritte_pro_s": 1.67,
+    "gang_streifen_ende": 82.0,
+    "bein_grad": -11.31
+   },
+   "kennzahlen": {
+    "eintauchen_cm": 0.02,
+    "rutschen_cm": 0.05,
+    "gleiten_cm": 0.22,
+    "ruck_cm": 3.26,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 28,
+      "cm": 0.05
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 64,
+      "cm": 0.05
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 29,
+      "cm": 0.05
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 65,
+      "cm": 0.05
+     }
+    ],
+    "ruck_bild": 46
+   },
+   "bildstreifen": "docs/bilder/13_gang_krampus_natur_links.jpg"
+  },
+  "krampus_natur_rechts": {
+   "laufe": {
+    "aktion": "AN_Krampus_Stampfen_Natur_RG_Krampus_10",
+    "dauer_uebergang": 18,
+    "zyklen": 1.5,
+    "schritte_gesamt": 5,
+    "stopp_standfuss": "L",
+    "x_ende": 0.6,
+    "bild_gang": [
+     28,
+     82
+    ],
+    "bild_steht": 100,
+    "tempo": 1.111,
+    "schritte_pro_s": 1.67,
+    "gang_streifen_ende": 82.0,
+    "bein_grad": 11.31
+   },
+   "kennzahlen": {
+    "eintauchen_cm": 0.02,
+    "rutschen_cm": 0.05,
+    "gleiten_cm": 0.22,
+    "ruck_cm": 3.26,
+    "schweben_cm": 0.0,
+    "stellen": [
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 28,
+      "cm": 0.04
+     },
+     {
+      "art": "rutschen",
+      "fuss": "L",
+      "bild": 47,
+      "cm": 0.05
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 46,
+      "cm": 0.05
+     },
+     {
+      "art": "rutschen",
+      "fuss": "R",
+      "bild": 82,
+      "cm": 0.05
+     }
+    ],
+    "ruck_bild": 64
+   },
+   "bildstreifen": "docs/bilder/13_gang_krampus_natur_rechts.jpg"
+  }
+ },
+ "grenzen": {
+  "eintauchen_cm": 0.3,
+  "rutschen_cm": 0.3,
+  "gleiten_cm": 0.5,
+  "ruck_cm": 5.0,
+  "schweben_cm": 0.5
+ },
+ "tests": [
+  {
+   "test": "alter Gang unveraendert: selbsttest05_AN_Gehen",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "alter Gang unveraendert: v1_AN_Gehen",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "alter Gang unveraendert: v2_AN_Gehen_Bodenkontakt",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "alter Gang unveraendert: pruefung09_AN_Gehen_Natur",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "alter Gang unveraendert: regie_A10_AN_Gehen_Natur",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "alter Gang unveraendert: v2_Krampus_Bodenkontakt",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "alter Gang unveraendert: regie_A10_Krampus_Bodenkontakt",
+   "ok": true,
+   "info": "groesste Abweichung 0.0 mm"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "info": "0.06"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_rechts: rutschen_cm <= 0.3",
+   "ok": true,
+   "info": "0.25"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_rechts: gleiten_cm <= 0.5",
+   "ok": true,
+   "info": "0.32"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_rechts: ruck_cm <= 5.0",
+   "ok": true,
+   "info": "1.13"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_rechts: schweben_cm <= 0.5",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "info": "0.06"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_links: rutschen_cm <= 0.3",
+   "ok": true,
+   "info": "0.25"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_links: gleiten_cm <= 0.5",
+   "ok": true,
+   "info": "0.32"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_links: ruck_cm <= 5.0",
+   "ok": true,
+   "info": "1.13"
+  },
+  {
+   "test": "kind_natur_anlauf_stopp_links: schweben_cm <= 0.5",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "kind_natur_nur_stopp: eintauchen_cm <= 0.3",
+   "ok": true,
+   "info": "0.01"
+  },
+  {
+   "test": "kind_natur_nur_stopp: rutschen_cm <= 0.3",
+   "ok": true,
+   "info": "0.11"
+  },
+  {
+   "test": "kind_natur_nur_stopp: gleiten_cm <= 0.5",
+   "ok": true,
+   "info": "0.32"
+  },
+  {
+   "test": "kind_natur_nur_stopp: ruck_cm <= 5.0",
+   "ok": true,
+   "info": "1.38"
+  },
+  {
+   "test": "kind_natur_nur_stopp: schweben_cm <= 0.5",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "krampus_natur_links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "info": "0.02"
+  },
+  {
+   "test": "krampus_natur_links: rutschen_cm <= 0.3",
+   "ok": true,
+   "info": "0.05"
+  },
+  {
+   "test": "krampus_natur_links: gleiten_cm <= 0.5",
+   "ok": true,
+   "info": "0.22"
+  },
+  {
+   "test": "krampus_natur_links: ruck_cm <= 5.0",
+   "ok": true,
+   "info": "3.26"
+  },
+  {
+   "test": "krampus_natur_links: schweben_cm <= 0.5",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "krampus_natur_rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "info": "0.02"
+  },
+  {
+   "test": "krampus_natur_rechts: rutschen_cm <= 0.3",
+   "ok": true,
+   "info": "0.05"
+  },
+  {
+   "test": "krampus_natur_rechts: gleiten_cm <= 0.5",
+   "ok": true,
+   "info": "0.22"
+  },
+  {
+   "test": "krampus_natur_rechts: ruck_cm <= 5.0",
+   "ok": true,
+   "info": "3.26"
+  },
+  {
+   "test": "krampus_natur_rechts: schweben_cm <= 0.5",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "ergebnis": "bestanden"
+}

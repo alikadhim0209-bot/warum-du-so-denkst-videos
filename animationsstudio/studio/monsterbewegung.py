@@ -213,6 +213,53 @@ def baue_stampfen_bodenkontakt(rig, grad=17.0, anheben=0.10, punkte=40):
     return bewegung._beende(rig, act, L, True)
 
 
+def baue_stampfen_natur(rig, grad=17.0, anheben=0.10, punkte=40, name="AN_Krampus_Stampfen_Natur"):
+    """Auftrag 11: Stampfen mit festem Huf UND Abrollen – die Huefte folgt dem tiefsten Punkt beider Hufe (Ecke der flachen Hufsohle),
+    sodass kein Huf mehr in den Boden taucht (v2: 2,4–3,1 cm). Dazu schwerer: der Schwunghuf hebt langsam ab, steht spaet am hoechsten
+    und faellt schnell (Profil "stampf"), der Koerper sackt kurz NACH jedem Aufprall ein, der Kopf nickt mit, Glocken und Zunge haengen
+    nach. Gleiche Schrittzahl wie AN_Krampus_Stampfen (40 Bilder je Doppelschritt). AN_Krampus_Stampfen_Bodenkontakt bleibt unveraendert."""
+    l = bewegung.beinlaenge(rig)
+    umrisse = {k: bewegung.bein_umriss(rig, k) for k in ("L", "R")}
+    act = bewegung._beginne(rig, name)
+    L = 40
+    for i in range(punkte + 1):
+        u = i / punkte; f = L * u; p = 2 * math.pi * u; s = math.sin(p)
+        bewegung.gang_mit_bodenkontakt(rig, f, u, grad, l, anheben * l, hub="stampf", umrisse=umrisse)
+        aufprall = (0.5 + 0.5 * math.cos(4 * math.pi * (u - 0.30))) ** 3    # 1 kurz nach jedem Auftritt (Hufe setzen bei 0,25 und 0,75 auf)
+        H(rig, "koerper", -0.022 - 0.05 * aufprall, f)                    # sackt nach dem Aufprall ein (Gewicht), sonst leicht gebeugt
+        D(rig, "koerper", 3.2 * math.sin(p - 0.3), f)                      # wiegt sich von Seite zu Seite
+        D(rig, "kopf", -2.6 * math.sin(p - 0.5) + 2.5 * aufprall, f)       # nickt beim Aufprall
+        D(rig, "arm.L", -9.0 * s, f)
+        D(rig, "arm.R", 6.0 * math.sin(p + 0.6), f)
+        D(rig, "glocken", 11.0 * math.sin(p - 0.9) + 6.0 * aufprall, f)    # Glocken schlagen beim Aufprall aus
+        D(rig, "zunge", 12.0 * math.sin(p - 1.2), f)
+    act["schritt_m"] = 2 * l * abs(math.sin(math.radians(grad)))
+    act["bein_grad"] = round(grad, 3)
+    act["abrollen"] = True
+    act["anheben_m"] = anheben * l
+    act["hub"] = "stampf"
+    return bewegung._beende(rig, act, L, True)
+
+
+def _bewege_natur(rig, x0, x1, bild0, bild1, anheben=0.10, schritte_pro_s=1.5):
+    """Krampus stampft mit Abrollen, Anlauf aus dem Stand und Schlussschritt in den Stand (Auftrag 11).
+    Die Schrittzahl S folgt dem natuerlichen Tempo (1,5 Schritte/s wie AN_Krampus_Stampfen); Anlauf und Schlussschritt legen je einen
+    halben Schritt zurueck, also Weg = (2 S - 2) * d mit d = halbe Schrittlaenge. Der Beinwinkel wird so gewaehlt, dass die Strecke genau
+    aufgeht (Vorzeichen = Richtung, Monster stehen frontal)."""
+    richt = 1.0 if x1 >= x0 else -1.0
+    l = bewegung.beinlaenge(rig)
+    D_ = abs(x1 - x0) / abs(rig.matrix_world.to_scale().z)
+    schritte = max(2, int(math.floor((bild1 - bild0) / 30.0 * schritte_pro_s + 0.5)))
+    d = D_ / (2 * schritte - 2)
+    grad = richt * math.degrees(math.asin(min(0.9, d / l)))
+    gesichert = bewegung.aktive_aktion_sichern(rig)
+    act = baue_stampfen_natur(rig, grad, anheben, name=f"AN_Krampus_Stampfen_Natur_{rig.name}_{int(bild0)}")
+    bewegung.aktive_aktion_zurueck(rig, gesichert)
+    out = bewegung.gehe_weich(rig, x0, x1, bild0, bild1, aktion=act, anfang="anlauf", ende="stopp", spiegeln=False, ruhe=RUHE[art(rig)], bremsen=False)
+    out["bein_grad"] = round(grad, 2)
+    return out
+
+
 BAUER = {"Mittagsfrau": _mittagsfrau, "Krampus": _krampus, "Nachtkrapp": _nachtkrapp}
 GANGART = {"Mittagsfrau": "AN_Mittagsfrau_Schweben", "Krampus": "AN_Krampus_Stampfen", "Nachtkrapp": "AN_Nachtkrapp_Huepfen"}
 RUHE = {"Mittagsfrau": "AN_Mittagsfrau_Schweben", "Krampus": "AN_Krampus_Stehen", "Nachtkrapp": "AN_Nachtkrapp_Stehen"}
@@ -238,7 +285,12 @@ def bewege(rig, x0, x1, bild0, bild1, zyklen=None, weich=True, bodenkontakt=Fals
     """Bewegt das Monster in seiner Gangart von x0 nach x1. zyklen = Zahl der Schritte / Huepfer / Schwebe-Wellen (Standard: natuerliches Tempo).
 
     bodenkontakt=True (nur Krampus): Stampfen mit festem Standhuf; der Beinwinkel wird so gewaehlt, dass zwei Schritte je Zyklus
-    genau die Strecke ergeben. Die Fahrt ist dann gleichmaessig (weich wird ignoriert), sonst rutscht der Huf beim Anfahren."""
+    genau die Strecke ergeben. Die Fahrt ist dann gleichmaessig (weich wird ignoriert), sonst rutscht der Huf beim Anfahren.
+    bodenkontakt="natur" (Auftrag 11, nur Krampus): Abrollen ohne Eintauchen, schwerer Aufprall, Anlauf und Schlussschritt – danach stehen
+    beide Hufe am Boden (mit True blieb in der Regie aus Auftrag 10 ein Huf 10,2 cm in der Luft stehen, gemessen). Gibt dann das
+    Ergebnis von bewegung.gehe_weich() zurueck (x_ende, bild_steht ...)."""
+    if bodenkontakt == "natur" and art(rig) == "Krampus":
+        return _bewege_natur(rig, x0, x1, bild0, bild1)
     act = bpy.data.actions[GANGART[art(rig)]]
     if bodenkontakt and art(rig) == "Krampus":
         n = zyklen or max(1, round((bild1 - bild0) / act["laenge"]))

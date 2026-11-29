@@ -1,0 +1,75 @@
+{
+ "ergebnis": "bestanden",
+ "tests": [
+  {
+   "test": "Sprechtext: alle Saetze in Drehbuch-Reihenfolge",
+   "ok": true,
+   "info": "12 Saetze"
+  },
+  {
+   "test": "Sprechtext: Pause nach dem Satz aus dem Stil, am Szenenende 0,5 s laenger",
+   "ok": true,
+   "info": "Stil 0.79 s, laengere Pausen bei Satz [4, 8]"
+  },
+  {
+   "test": "Zeitplan: das Drehbuch selbst bleibt unveraendert",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Zeitplan: jeder Satz beginnt im Bild seines gemessenen Anfangs (bildgenau)",
+   "ok": true,
+   "info": "erste Abweichung None"
+  },
+  {
+   "test": "Zeitplan: Plan so lang wie die Stimme (hoechstens 1 Bild)",
+   "ok": true,
+   "info": "Plan 40.73 s, Stimme 40.75 s"
+  },
+  {
+   "test": "Zeitplan: falsche Satzzahl -> klarer Fehler",
+   "ok": true,
+   "info": "Die Stimme hat 11 Saetze, das Drehbuch 12"
+  },
+  {
+   "test": "Tonplan: Spannung steigt bis zum Schluss, Werte aus dem Stil",
+   "ok": true,
+   "info": "[[0.0, 0.55], [4.733333333333333, 0.62], [5.333333333333333, 0.85], [40.75, 1.0]]"
+  },
+  {
+   "test": "film.json: Akzentfarbe des gewaehlten Stils, Uebergang je Szenenwechsel aus dem Plan",
+   "ok": true,
+   "info": "#ffd05a {'sz02': 'abblende', 'sz03': 'abblende'}"
+  },
+  {
+   "test": "Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Sperre: mit Freigabe -> ganzer Film",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Sperre: kurze Testsequenz (10 s) wird ganz gerendert",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Atmo: jeder Schauplatz hat eine Atmo, die die Tonmischung kennt",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Toene: jeder geplante Ton der Demo kann gemischt werden",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Toene: Katalog der Effekte = Effekte der Tonmischung",
+   "ok": true,
+   "info": "nur Katalog [], nur Mischung []"
+  }
+ ]
+}

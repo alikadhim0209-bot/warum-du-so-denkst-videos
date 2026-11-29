@@ -1,0 +1,1976 @@
+{
+ "suiten": {
+  "05": {
+   "skript": "skripte/05_pruefung_selbsttest.py",
+   "laeuft": "Blender",
+   "protokoll": "qa/berichte/selbsttest.md",
+   "prueft": "Szenenpruefung (studio/pruefung.py) mit 30 eingebauten Fehlern",
+   "seit": "A06",
+   "stand": "31 von 31 bestanden"
+  },
+  "09": {
+   "skript": "skripte/09_figuren_und_mimik_pruefen.py",
+   "laeuft": "Blender",
+   "protokoll": "qa/berichte/figuren_mimik_auftrag10.json",
+   "prueft": "Figuren, Monster, Mimik, Gesten, Fingerabdruecke",
+   "seit": "A10",
+   "stand": "26 von 26 bestanden"
+  },
+  "pw": {
+   "skript": "qa/selbsttest_pruefwerkzeuge.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/selbsttest_pruefwerkzeuge_auftrag10.txt",
+   "prueft": "Videoanalyse, Ton-Bild, Endabnahme, Gesichtsdetails, Uebergaenge, Toleranzen, Umgebungsmessung",
+   "seit": "A09 (24) + A10 (25)",
+   "stand": "49 von 49 bestanden"
+  },
+  "stile": {
+   "skript": "qa/stile_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/stile_selbsttest.json",
+   "prueft": "Stilbibliothek",
+   "seit": "A10",
+   "stand": "18 von 18 bestanden"
+  },
+  "automatik": {
+   "skript": "qa/automatik_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/automatik_selbsttest.json",
+   "prueft": "Geschichte -> Drehbuch -> Plan",
+   "seit": "A10",
+   "stand": "27 von 27 bestanden"
+  },
+  "profile": {
+   "skript": "werkzeuge/stilprofile_erzeugen.py --pruefen",
+   "laeuft": "Python",
+   "protokoll": "(Konsole, wird hier ausgefuehrt)",
+   "prueft": "Stilprofile = Messdaten",
+   "seit": "A10",
+   "stand": "3 von 3 bestanden"
+  },
+  "gang": {
+   "skript": "skripte/14_gang_pruefen.py",
+   "laeuft": "Blender",
+   "protokoll": "qa/berichte/gang_auftrag11.json",
+   "prueft": "alte Gaenge unveraendert, neue Uebergaenge",
+   "seit": "A11",
+   "stand": "32 von 32 bestanden"
+  },
+  "korrektur": {
+   "skript": "qa/selbstkorrektur_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/selbstkorrektur_selbsttest.json",
+   "prueft": "Selbstkorrektur ohne Pendeln",
+   "seit": "A11",
+   "stand": "kein Protokoll"
+  },
+  "kette": {
+   "skript": "qa/kette_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/kette_selbsttest.json",
+   "prueft": "Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre)",
+   "seit": "A11",
+   "stand": "kein Protokoll"
+  },
+  "umgebung11": {
+   "skript": "skripte/15_umgebung_sichtbar.py",
+   "laeuft": "Blender",
+   "protokoll": "qa/berichte/umgebung_auftrag11.json",
+   "prueft": "Umgebungsbewegungen sichtbar (Stufe deutlich)",
+   "seit": "A11",
+   "stand": "kein Protokoll"
+  }
+ },
+ "zaehlung": {
+  "testfaelle_gesamt": 186,
+  "bestanden": 186,
+  "je_suite": {
+   "pw": 49,
+   "gang": 32,
+   "05": 31,
+   "automatik": 27,
+   "09": 26,
+   "stile": 18,
+   "profile": 3
+  },
+  "je_art": {
+   "erkennt_fehler": 67,
+   "funktion": 45,
+   "kein_fehlalarm": 24,
+   "logik": 24,
+   "unveraendert": 19,
+   "daten": 7
+  },
+  "bis_A10_fuenf_skripte": 151,
+  "bis_A10_ohne_fehlerfreie_Ausgangsszene": 150,
+  "verschiedene_regeln": 120,
+  "fehlererkennungs_tests": 67,
+  "verschiedene_fehlerarten_die_erkannt_werden": 53
+ },
+ "fehlerarten": {
+  "Auge nicht weit offen": [
+   "05: Monsterauge halb geschlossen"
+  ],
+  "Auge verdeckt": [
+   "05: Braue hängt über dem Monsterauge"
+  ],
+  "Augenringe fehlen": [
+   "05: Augenringe des Monsters gelöscht"
+  ],
+  "Aussehen veraendert": [
+   "05: Auge verschoben (Gesicht verändert)",
+   "05: Monsternase verschoben (Aussehen verändert)",
+   "05: Oberteil umgefärbt (Kleidung verändert)"
+  ],
+  "Bodenschatten fehlt": [
+   "05: Bodenschatten des Monsters gelöscht",
+   "05: Bodenschatten gelöscht"
+  ],
+  "Drehbuch: Aktion passt nicht zur Figur": [
+   "automatik: kaputtes Drehbuch (Monster geht) -> Fehler an szenen[1].beats[0].aktionen[0]"
+  ],
+  "Drehbuch: Figur nicht in der Szene": [
+   "automatik: kaputtes Drehbuch (Figur fehlt in Szene) -> Fehler an szenen[0].beats[0].aktionen[0]"
+  ],
+  "Drehbuch: unbekannte Geste": [
+   "automatik: kaputtes Drehbuch (Geste) -> Fehler an szenen[1].beats[0].aktionen[0]"
+  ],
+  "Drehbuch: unbekannte Variante": [
+   "automatik: kaputtes Drehbuch (Variante) -> Fehler an figuren.krampus.variante"
+  ],
+  "Drehbuch: unbekannter Ausdruck": [
+   "automatik: kaputtes Drehbuch (Ausdruck) -> Fehler an szenen[0].beats[0].ausdruecke.kind"
+  ],
+  "Drehbuch: unbekannter Ort": [
+   "automatik: kaputtes Drehbuch (ort) -> Fehler an szenen[0].ort"
+  ],
+  "Effekt fehlt": [
+   "pw: ein Klang fehlt -> genau dieses Ereignis FEHLT"
+  ],
+  "Effekt zeitversetzt": [
+   "pw: ganze Effektspur 0,25 s zu spaet -> durchgefallen"
+  ],
+  "Effekt zu leise": [
+   "pw: leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis"
+  ],
+  "Effekte ueberlagert": [
+   "pw: Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok"
+  ],
+  "Einstellungsgroesse ausserhalb der Grenzen": [
+   "05: Kamera viel zu weit (12 mm)"
+  ],
+  "Falten fehlen": [
+   "05: Falten des Monsters gelöscht (glattes Gesicht)"
+  ],
+  "Figur gleitet ohne Schritte": [
+   "05: Figur gleitet ohne Gehbewegung"
+  ],
+  "Figur verzerrt": [
+   "05: Figur in die Höhe gezogen (verzerrt)",
+   "05: Kopf 15 % größer (falsche Proportion)"
+  ],
+  "Flimmergefahr": [
+   "05: Arm in gleicher Tiefe wie Oberteil"
+  ],
+  "Fuesse angeschnitten": [
+   "pw: Koerper endet 4 % unter dem Bildrand (Knoechel) -> HINWEIS fuesse_angeschnitten"
+  ],
+  "Fuss rutscht": [
+   "pw: Fuss gleitet 5 cm am Boden -> FEHLER rutschen",
+   "pw: Rutschen ausserhalb des Bildes -> nur HINWEIS",
+   "pw: dieselben Fusssprünge ohne Wende -> FEHLER rutschen"
+  ],
+  "Fuss taucht ein": [
+   "pw: Fuss 3 cm unter dem Boden, im Bild -> FEHLER eintauchen"
+  ],
+  "Gelenk ueberdreht": [
+   "05: Bein um 95 Grad verdreht"
+  ],
+  "Gesicht verdeckt": [
+   "pw: Kopf 20 Bilder hinter dem Koerper einer Figur weiter vorn -> HINWEIS gesicht_verdeckt"
+  ],
+  "Gesichtsdetails zu schwach": [
+   "pw: Grossaufnahme, Augenringe 4,2 -> FEHLER"
+  ],
+  "Glanzmaterial (Plastik-Look)": [
+   "05: Glanz-Shader auf dem Oberteil"
+  ],
+  "Kamera gekippt": [
+   "05: Kamera 3 Grad gekippt"
+  ],
+  "Knack am Schnitt": [
+   "pw: Knack im Ton am Schnitt -> HINWEIS"
+  ],
+  "Kopf angeschnitten": [
+   "pw: Kopf einer stehenden Figur angeschnitten -> FEHLER"
+  ],
+  "Kopf unter dem Untertitel": [
+   "05: Kopf der Figur liegt im Untertitelband",
+   "pw: Kopf unter dem Untertitel -> HINWEIS"
+  ],
+  "Kulissenbewegung unsichtbar": [
+   "pw: Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar"
+  ],
+  "Monster ohne Augen": [
+   "05: Monster ohne Augen (leere Höhlen)"
+  ],
+  "Monsteraugen zu klein": [
+   "05: Monsteraugen 30 % kleiner"
+  ],
+  "Monstermimik erstarrt": [
+   "pw: Monster-Grossaufnahme 4 s ohne Mimik und Kopfbewegung -> HINWEIS mimik_starr"
+  ],
+  "Name verletzt das Namenssystem": [
+   "05: Objekt heißt 'Cube.001'"
+  ],
+  "Objekt oder Figur schwebt": [
+   "05: Laterne 40 cm angehoben (schwebt)",
+   "05: Monster 40 cm angehoben (schwebt)",
+   "pw: beide Fuesse 12 Bilder 10 cm in der Luft -> HINWEIS schweben"
+  ],
+  "Pupille nicht rund": [
+   "05: Monster mit Schlitzpupillen"
+  ],
+  "Pupille zu gross": [
+   "05: Monster-Pupillen fast doppelt so groß"
+  ],
+  "Scheinschnitt": [
+   "pw: Schnitt mitten in der Szene ohne Kamerasprung -> FEHLER Scheinschnitt"
+  ],
+  "Schlagschatten statt Bodenschatten": [
+   "05: Lampe wirft Schlagschatten"
+  ],
+  "Schrift ueber Auge": [
+   "pw: Monsterauge unter dem Untertitel -> FEHLER"
+  ],
+  "Schritt-Ton versetzt": [
+   "pw: Ton 133 ms spaet -> HINWEIS",
+   "pw: Ton 233 ms spaet -> FEHLER",
+   "pw: Ton 67 ms zu frueh (wahrnehmbar ab 45 ms) -> HINWEIS"
+  ],
+  "Silhouette angeschnitten": [
+   "pw: Monster ragt oben 3 % aus dem Bild -> HINWEIS silhouette"
+  ],
+  "Stil fehlt im Drehbuch": [
+   "stile: Drehbuch {} ergibt einen klaren Fehler"
+  ],
+  "Stil unbekannt": [
+   "automatik: kaputtes Drehbuch (Stil) -> Fehler an stil",
+   "stile: Drehbuch {'stil': 'STYLE_009'} ergibt einen klaren Fehler"
+  ],
+  "Stil weicht ab": [
+   "stile: ref1_pocong gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "stile: ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "stile: ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen"
+  ],
+  "falsches Bildformat": [
+   "05: Querformat 1920×1080"
+  ],
+  "geplanter Uebergang fehlt": [
+   "pw: geplanter harter Schnitt fehlt -> FEHLER"
+  ],
+  "keine Lichtstimmung": [
+   "05: Keine Lichtstimmung gesetzt"
+  ],
+  "uneinheitliches Licht": [
+   "05: Zweite Szenenlicht-Gruppe (uneinheitliches Licht)"
+  ],
+  "zu wenig Randluft": [
+   "pw: Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft"
+  ],
+  "zwei Muender sichtbar": [
+   "05: Zwei Münder gleichzeitig sichtbar"
+  ]
+ },
+ "ueberschneidung_gleiche_regel": {
+  "Fingerabdruck = Manifest": [
+   "09: Fingerabdruck Hauptfigur, Outfit rotkapuze",
+   "09: Fingerabdruck Hauptfigur, Outfit regen",
+   "09: Fingerabdruck Hauptfigur, Outfit ringel",
+   "09: Fingerabdruck Hauptfigur, Outfit kappe",
+   "09: Fingerabdruck Hauptfigur, Outfit klassik",
+   "09: Fingerabdruck Mittagsfrau (mit Mimik-Formschluesseln)",
+   "09: Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
+   "09: Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln)",
+   "09: Krampus-Variante 'deutlich': stimmt mit dem Manifest"
+  ],
+  "alter Gang Bild fuer Bild = Basis": [
+   "gang: alter Gang unveraendert: selbsttest05_AN_Gehen",
+   "gang: alter Gang unveraendert: v1_AN_Gehen",
+   "gang: alter Gang unveraendert: v2_AN_Gehen_Bodenkontakt",
+   "gang: alter Gang unveraendert: pruefung09_AN_Gehen_Natur",
+   "gang: alter Gang unveraendert: regie_A10_AN_Gehen_Natur",
+   "gang: alter Gang unveraendert: v2_Krampus_Bodenkontakt",
+   "gang: alter Gang unveraendert: regie_A10_Krampus_Bodenkontakt"
+  ],
+  "geschichte: Reihenfolge der Aktionen": [
+   "automatik: 'erschrak und rannte davon': erst Erschrecken, dann Rennen",
+   "automatik: 'stampfte ... und bruellte': Krampus bewegt sich und bruellt"
+  ],
+  "mimik: Formschluessel, Augen unberuehrt": [
+   "09: Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert",
+   "09: Krampus: Mimik zorn, bruellen, lauern, schnauben angelegt, kein Augenteil veraendert",
+   "09: Nachtkrapp: Mimik zorn, lauern, straeuben angelegt, kein Augenteil veraendert"
+  ],
+  "monsterbewegung: Geste gebaut": [
+   "09: Mittagsfrau: neue Bewegung Sichelschwung gebaut",
+   "09: Mittagsfrau: neue Bewegung Zeigen gebaut",
+   "09: Mittagsfrau: neue Bewegung Lauern gebaut",
+   "09: Krampus: neue Bewegung Kette_rasseln gebaut",
+   "09: Krampus: neue Bewegung Bruellen gebaut",
+   "09: Krampus: neue Bewegung Schnueffeln gebaut",
+   "09: Krampus: neue Bewegung Ducken gebaut",
+   "09: Nachtkrapp: neue Bewegung Fluegelschlag gebaut",
+   "09: Nachtkrapp: neue Bewegung Kopf_schief gebaut",
+   "09: Nachtkrapp: neue Bewegung Trippeln gebaut"
+  ],
+  "neuer Gang haelt Grenze: eintauchen": [
+   "gang: kind_natur_anlauf_stopp_rechts: eintauchen_cm <= 0.3",
+   "gang: kind_natur_anlauf_stopp_links: eintauchen_cm <= 0.3",
+   "gang: kind_natur_nur_stopp: eintauchen_cm <= 0.3",
+   "gang: krampus_natur_links: eintauchen_cm <= 0.3",
+   "gang: krampus_natur_rechts: eintauchen_cm <= 0.3"
+  ],
+  "neuer Gang haelt Grenze: gleiten": [
+   "gang: kind_natur_anlauf_stopp_rechts: gleiten_cm <= 0.5",
+   "gang: kind_natur_anlauf_stopp_links: gleiten_cm <= 0.5",
+   "gang: kind_natur_nur_stopp: gleiten_cm <= 0.5",
+   "gang: krampus_natur_links: gleiten_cm <= 0.5",
+   "gang: krampus_natur_rechts: gleiten_cm <= 0.5"
+  ],
+  "neuer Gang haelt Grenze: ruck": [
+   "gang: kind_natur_anlauf_stopp_rechts: ruck_cm <= 5.0",
+   "gang: kind_natur_anlauf_stopp_links: ruck_cm <= 5.0",
+   "gang: kind_natur_nur_stopp: ruck_cm <= 5.0",
+   "gang: krampus_natur_links: ruck_cm <= 5.0",
+   "gang: krampus_natur_rechts: ruck_cm <= 5.0"
+  ],
+  "neuer Gang haelt Grenze: rutschen": [
+   "gang: kind_natur_anlauf_stopp_rechts: rutschen_cm <= 0.3",
+   "gang: kind_natur_anlauf_stopp_links: rutschen_cm <= 0.3",
+   "gang: kind_natur_nur_stopp: rutschen_cm <= 0.3",
+   "gang: krampus_natur_links: rutschen_cm <= 0.3",
+   "gang: krampus_natur_rechts: rutschen_cm <= 0.3"
+  ],
+  "neuer Gang haelt Grenze: schweben": [
+   "gang: kind_natur_anlauf_stopp_rechts: schweben_cm <= 0.5",
+   "gang: kind_natur_anlauf_stopp_links: schweben_cm <= 0.5",
+   "gang: kind_natur_nur_stopp: schweben_cm <= 0.5",
+   "gang: krampus_natur_links: schweben_cm <= 0.5",
+   "gang: krampus_natur_rechts: schweben_cm <= 0.5"
+  ],
+  "planung: Anteile der Kamerabewegung": [
+   "automatik: STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "automatik: STYLE_002: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "automatik: STYLE_003: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)"
+  ],
+  "planung: Totale am Szenenbeginn": [
+   "automatik: STYLE_001: erste Einstellung jeder Szene ist eine Totale",
+   "automatik: STYLE_002: erste Einstellung jeder Szene ist eine Totale",
+   "automatik: STYLE_003: erste Einstellung jeder Szene ist eine Totale"
+  ],
+  "planung: lueckenlose Bildfolge": [
+   "automatik: STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "automatik: STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "automatik: STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze"
+  ],
+  "stilprofil: Dateien bleiben": [
+   "stile: Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht)",
+   "stile: Originaldateien nach dem Kopietest unveraendert"
+  ],
+  "stilprofil: Pflichtfelder": [
+   "stile: STYLE_001 vollstaendig (Teke Teke)",
+   "stile: STYLE_002 vollstaendig (Pocong)",
+   "stile: STYLE_003 vollstaendig (Hachishakusama)"
+  ],
+  "stilprofile = Messdaten": [
+   "stile: Profile stimmen mit den Messdaten ihrer Referenz (Neuerzeugung und Vergleich)",
+   "profile: STYLE_001: stimmt mit den Messdaten",
+   "profile: STYLE_002: stimmt mit den Messdaten",
+   "profile: STYLE_003: stimmt mit den Messdaten"
+  ],
+  "stilvergleich --stil (eigener Stil)": [
+   "stile: ref3_teketeke gegen eigenen Stil STYLE_001: kein Fehler, alles im Bereich",
+   "stile: ref1_pocong gegen eigenen Stil STYLE_002: kein Fehler, alles im Bereich",
+   "stile: ref2_hachishakusama gegen eigenen Stil STYLE_003: kein Fehler, alles im Bereich"
+  ],
+  "stilvergleich --stil (fremder Stil)": [
+   "stile: ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "stile: ref1_pocong gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "stile: ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen"
+  ],
+  "stilvergleich: Referenz gegen den gemeinsamen Bereich": [
+   "pw: ref1_pocong: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "pw: ref2_hachishakusama: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "pw: ref3_teketeke: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)"
+  ],
+  "videoanalyse.kontakt_ton": [
+   "pw: Ton 133 ms spaet -> HINWEIS",
+   "pw: Ton 233 ms spaet -> FEHLER",
+   "pw: Ton 67 ms zu frueh (wahrnehmbar ab 45 ms) -> HINWEIS"
+  ]
+ },
+ "ueberschneidung_gleiche_fehlerart_mehrere_regeln": {
+  "Aussehen veraendert": {
+   "regeln": [
+    "pruefung.figuren: Fingerabdruck (Form)",
+    "pruefung.figuren: Fingerabdruck (Material)",
+    "pruefung.monster: Fingerabdruck"
+   ],
+   "suiten": [
+    "05"
+   ]
+  },
+  "Bodenschatten fehlt": {
+   "regeln": [
+    "pruefung.figuren: Bodenschatten",
+    "pruefung.monster: Bodenschatten"
+   ],
+   "suiten": [
+    "05"
+   ]
+  },
+  "Figur verzerrt": {
+   "regeln": [
+    "pruefung.figuren: Proportion Beine",
+    "pruefung.figuren: Proportion Kopf"
+   ],
+   "suiten": [
+    "05"
+   ]
+  },
+  "Fuss rutscht": {
+   "regeln": [
+    "videoanalyse.rutschen",
+    "videoanalyse.rutschen (Fusssprung)",
+    "videoanalyse.rutschen_ausserhalb"
+   ],
+   "suiten": [
+    "pw"
+   ]
+  },
+  "Kopf unter dem Untertitel": {
+   "regeln": [
+    "pruefung.bildaufbau: Untertitelband",
+    "videoanalyse.schrift_kopf"
+   ],
+   "suiten": [
+    "05",
+    "pw"
+   ]
+  },
+  "Objekt oder Figur schwebt": {
+   "regeln": [
+    "pruefung.monster: Schweben",
+    "pruefung.schweben: Objekt",
+    "videoanalyse.schweben"
+   ],
+   "suiten": [
+    "05",
+    "pw"
+   ]
+  },
+  "Stil unbekannt": {
+   "regeln": [
+    "drehbuch.pruefe: Stil",
+    "stilprofil: Stil unbekannt"
+   ],
+   "suiten": [
+    "automatik",
+    "stile"
+   ]
+  }
+ },
+ "nicht_eingeordnet": [],
+ "im_protokoll_nicht_gefunden": [],
+ "faelle": [
+  {
+   "suite": "05",
+   "test": "fehlerfreie Ausgangsszene",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "pruefung: alle Pruefungen an einer fehlerfreien Szene",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "05",
+   "test": "Kopf 15 % größer (falsche Proportion)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.figuren: Proportion Kopf",
+   "fehlerart": "Figur verzerrt"
+  },
+  {
+   "suite": "05",
+   "test": "Oberteil umgefärbt (Kleidung verändert)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.figuren: Fingerabdruck (Material)",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "05",
+   "test": "Auge verschoben (Gesicht verändert)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.figuren: Fingerabdruck (Form)",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "05",
+   "test": "Figur in die Höhe gezogen (verzerrt)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.figuren: Proportion Beine",
+   "fehlerart": "Figur verzerrt"
+  },
+  {
+   "suite": "05",
+   "test": "Laterne 40 cm angehoben (schwebt)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.schweben: Objekt",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "05",
+   "test": "Bodenschatten gelöscht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.figuren: Bodenschatten",
+   "fehlerart": "Bodenschatten fehlt"
+  },
+  {
+   "suite": "05",
+   "test": "Kamera 3 Grad gekippt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.kamera: Neigung",
+   "fehlerart": "Kamera gekippt"
+  },
+  {
+   "suite": "05",
+   "test": "Kamera viel zu weit (12 mm)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.kamera: Bildhoehe",
+   "fehlerart": "Einstellungsgroesse ausserhalb der Grenzen"
+  },
+  {
+   "suite": "05",
+   "test": "Glanz-Shader auf dem Oberteil",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.materialien: Glanz",
+   "fehlerart": "Glanzmaterial (Plastik-Look)"
+  },
+  {
+   "suite": "05",
+   "test": "Lampe wirft Schlagschatten",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.licht: Schlagschatten",
+   "fehlerart": "Schlagschatten statt Bodenschatten"
+  },
+  {
+   "suite": "05",
+   "test": "Querformat 1920×1080",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.technik: Format",
+   "fehlerart": "falsches Bildformat"
+  },
+  {
+   "suite": "05",
+   "test": "Figur gleitet ohne Gehbewegung",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.bewegung: Gleiten ohne Schritte",
+   "fehlerart": "Figur gleitet ohne Schritte"
+  },
+  {
+   "suite": "05",
+   "test": "Bein um 95 Grad verdreht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.bewegung: Gelenkgrenze",
+   "fehlerart": "Gelenk ueberdreht"
+  },
+  {
+   "suite": "05",
+   "test": "Zweite Szenenlicht-Gruppe (uneinheitliches Licht)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.licht: Lichtgruppen",
+   "fehlerart": "uneinheitliches Licht"
+  },
+  {
+   "suite": "05",
+   "test": "Zwei Münder gleichzeitig sichtbar",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.figuren: Mund",
+   "fehlerart": "zwei Muender sichtbar"
+  },
+  {
+   "suite": "05",
+   "test": "Keine Lichtstimmung gesetzt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.licht: Stimmung",
+   "fehlerart": "keine Lichtstimmung"
+  },
+  {
+   "suite": "05",
+   "test": "Objekt heißt 'Cube.001'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.namen",
+   "fehlerart": "Name verletzt das Namenssystem"
+  },
+  {
+   "suite": "05",
+   "test": "Arm in gleicher Tiefe wie Oberteil",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.flimmern: gleiche Tiefe",
+   "fehlerart": "Flimmergefahr"
+  },
+  {
+   "suite": "05",
+   "test": "Kopf der Figur liegt im Untertitelband",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.bildaufbau: Untertitelband",
+   "fehlerart": "Kopf unter dem Untertitel"
+  },
+  {
+   "suite": "05",
+   "test": "Monsteraugen 30 % kleiner",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Augengroesse",
+   "fehlerart": "Monsteraugen zu klein"
+  },
+  {
+   "suite": "05",
+   "test": "Monster-Pupillen fast doppelt so groß",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Pupillengroesse",
+   "fehlerart": "Pupille zu gross"
+  },
+  {
+   "suite": "05",
+   "test": "Monster mit Schlitzpupillen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Pupillenform",
+   "fehlerart": "Pupille nicht rund"
+  },
+  {
+   "suite": "05",
+   "test": "Monsterauge halb geschlossen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Augenoeffnung",
+   "fehlerart": "Auge nicht weit offen"
+  },
+  {
+   "suite": "05",
+   "test": "Braue hängt über dem Monsterauge",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Verdeckung",
+   "fehlerart": "Auge verdeckt"
+  },
+  {
+   "suite": "05",
+   "test": "Monster ohne Augen (leere Höhlen)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Augen vorhanden",
+   "fehlerart": "Monster ohne Augen"
+  },
+  {
+   "suite": "05",
+   "test": "Augenringe des Monsters gelöscht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Augenringe",
+   "fehlerart": "Augenringe fehlen"
+  },
+  {
+   "suite": "05",
+   "test": "Falten des Monsters gelöscht (glattes Gesicht)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Falten",
+   "fehlerart": "Falten fehlen"
+  },
+  {
+   "suite": "05",
+   "test": "Monsternase verschoben (Aussehen verändert)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Fingerabdruck",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "05",
+   "test": "Bodenschatten des Monsters gelöscht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Bodenschatten",
+   "fehlerart": "Bodenschatten fehlt"
+  },
+  {
+   "suite": "05",
+   "test": "Monster 40 cm angehoben (schwebt)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "pruefung.monster: Schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Hauptfigur, Outfit rotkapuze",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Hauptfigur, Outfit regen",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Hauptfigur, Outfit ringel",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Hauptfigur, Outfit kappe",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Hauptfigur, Outfit klassik",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Mittagsfrau (mit Mimik-Formschluesseln)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus-Variante 'deutlich': eigener Fingerabdruck",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Variante mit eigenem Fingerabdruck",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus-Variante 'deutlich': stimmt mit dem Manifest",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruck = Manifest",
+   "fehlerart": "Aussehen veraendert"
+  },
+  {
+   "suite": "09",
+   "test": "neue Aktionen der Figur gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "bewegung: Aktionen gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "alle 14 Ausdruecke der Figur setzbar",
+   "ok": true,
+   "art": "funktion",
+   "regel": "figur.ausdruck",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert",
+   "ok": true,
+   "art": "funktion",
+   "regel": "mimik: Formschluessel, Augen unberuehrt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Mittagsfrau: neue Bewegung Sichelschwung gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Mittagsfrau: neue Bewegung Zeigen gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Mittagsfrau: neue Bewegung Lauern gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus: Mimik zorn, bruellen, lauern, schnauben angelegt, kein Augenteil veraendert",
+   "ok": true,
+   "art": "funktion",
+   "regel": "mimik: Formschluessel, Augen unberuehrt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus: neue Bewegung Kette_rasseln gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus: neue Bewegung Bruellen gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus: neue Bewegung Schnueffeln gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Krampus: neue Bewegung Ducken gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Nachtkrapp: Mimik zorn, lauern, straeuben angelegt, kein Augenteil veraendert",
+   "ok": true,
+   "art": "funktion",
+   "regel": "mimik: Formschluessel, Augen unberuehrt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Nachtkrapp: neue Bewegung Fluegelschlag gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Nachtkrapp: neue Bewegung Kopf_schief gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Nachtkrapp: neue Bewegung Trippeln gebaut",
+   "ok": true,
+   "art": "funktion",
+   "regel": "monsterbewegung: Geste gebaut",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "09",
+   "test": "Testszene besteht die Szenenpruefung (Gelenke, Augenregel, Fingerabdruecke, Schatten)",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Testszene besteht die Szenenpruefung",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "fehlerfreie Szene: keine Funde, Rueckgabe 0",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse: alle Regeln an einer fehlerfreien Szene",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "Fuss gleitet 5 cm am Boden -> FEHLER rutschen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.rutschen",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "pw",
+   "test": "Fuss wandert nur 1,4 cm -> kein Fund (Grenze 2 cm)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.rutschen (unter der Grenze)",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "pw",
+   "test": "Fuss bewegt sich in der Luft -> kein Rutschen",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.rutschen (Fuss in der Luft)",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "pw",
+   "test": "Rutschen ausserhalb des Bildes -> nur HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.rutschen_ausserhalb",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "pw",
+   "test": "Kopf einer stehenden Figur angeschnitten -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.anschnitt_stehend",
+   "fehlerart": "Kopf angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "Auftritt (Figur bewegt sich ins Bild) -> HINWEIS",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.anschnitt_auftritt",
+   "fehlerart": "Kopf angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "Grossaufnahme (Kopf 65 % der Bildhoehe) -> gewollt, kein Fehler",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.anschnitt_grossaufnahme",
+   "fehlerart": "Kopf angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.randluft",
+   "fehlerart": "zu wenig Randluft"
+  },
+  {
+   "suite": "pw",
+   "test": "Monster ragt oben 3 % aus dem Bild -> HINWEIS silhouette",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.silhouette",
+   "fehlerart": "Silhouette angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "Monsterauge unter dem Untertitel -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.schrift_auge",
+   "fehlerart": "Schrift ueber Auge"
+  },
+  {
+   "suite": "pw",
+   "test": "Auge im Band, aber keine Schrift sichtbar -> kein Fund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.schrift_auge (ohne Schrift)",
+   "fehlerart": "Schrift ueber Auge"
+  },
+  {
+   "suite": "pw",
+   "test": "Kopf unter dem Untertitel -> HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.schrift_kopf",
+   "fehlerart": "Kopf unter dem Untertitel"
+  },
+  {
+   "suite": "pw",
+   "test": "Wackler zerlegt die Einstellung nicht",
+   "ok": true,
+   "art": "logik",
+   "regel": "videoanalyse.einstellungen (Wackler)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "Kamerasprung teilt in zwei Einstellungen",
+   "ok": true,
+   "art": "logik",
+   "regel": "videoanalyse.einstellungen (Sprung)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "Klaenge an den Soll-Zeitpunkten -> bestanden",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "tonsync: alle Ereignisse richtig",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "ganze Effektspur 0,25 s zu spaet -> durchgefallen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "tonsync.versatz",
+   "fehlerart": "Effekt zeitversetzt"
+  },
+  {
+   "suite": "pw",
+   "test": "ein Klang fehlt -> genau dieses Ereignis FEHLT",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "tonsync.fehlt",
+   "fehlerart": "Effekt fehlt"
+  },
+  {
+   "suite": "pw",
+   "test": "leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "tonsync.schwach",
+   "fehlerart": "Effekt zu leise"
+  },
+  {
+   "suite": "pw",
+   "test": "Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "tonsync.ueberlagert",
+   "fehlerart": "Effekte ueberlagert"
+  },
+  {
+   "suite": "pw",
+   "test": "ref1_pocong: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "stilvergleich: Referenz gegen den gemeinsamen Bereich",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "pw",
+   "test": "ref2_hachishakusama: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "stilvergleich: Referenz gegen den gemeinsamen Bereich",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "pw",
+   "test": "ref3_teketeke: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "stilvergleich: Referenz gegen den gemeinsamen Bereich",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "pw",
+   "test": "Endabnahme nennt die strenge Zaehlung",
+   "ok": true,
+   "art": "logik",
+   "regel": "stilvergleich: strenge Zaehlung",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "Fuss 3 cm unter dem Boden, im Bild -> FEHLER eintauchen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.eintauchen",
+   "fehlerart": "Fuss taucht ein"
+  },
+  {
+   "suite": "pw",
+   "test": "beide Fuesse 12 Bilder 10 cm in der Luft -> HINWEIS schweben",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "pw",
+   "test": "Figur sitzt die ganze Szene 20 cm hoch (Bett) -> weder schweben noch eintauchen",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.schweben (eigener Boden)",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "pw",
+   "test": "Figur dreht um (Fuesse tauschen den Platz) -> kein Rutschen",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.rutschen (Wende)",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "pw",
+   "test": "dieselben Fusssprünge ohne Wende -> FEHLER rutschen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.rutschen (Fusssprung)",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "pw",
+   "test": "Monster-Grossaufnahme 4 s ohne Mimik und Kopfbewegung -> HINWEIS mimik_starr",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.mimik_starr",
+   "fehlerart": "Monstermimik erstarrt"
+  },
+  {
+   "suite": "pw",
+   "test": "dieselbe Grossaufnahme mit Mimikwechsel alle 1 s -> kein mimik_starr",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.mimik_starr (mit Wechsel)",
+   "fehlerart": "Monstermimik erstarrt"
+  },
+  {
+   "suite": "pw",
+   "test": "Koerper endet 4 % unter dem Bildrand (Knoechel) -> HINWEIS fuesse_angeschnitten",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.fuesse_angeschnitten",
+   "fehlerart": "Fuesse angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "Kopf 20 Bilder hinter dem Koerper einer Figur weiter vorn -> HINWEIS gesicht_verdeckt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.gesicht_verdeckt",
+   "fehlerart": "Gesicht verdeckt"
+  },
+  {
+   "suite": "pw",
+   "test": "Ton 33 ms nach dem Fussaufsatz -> kein Fund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (unter der Grenze)",
+   "fehlerart": "Schritt-Ton versetzt"
+  },
+  {
+   "suite": "pw",
+   "test": "Ton 133 ms spaet -> HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton",
+   "fehlerart": "Schritt-Ton versetzt"
+  },
+  {
+   "suite": "pw",
+   "test": "Ton 233 ms spaet -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton",
+   "fehlerart": "Schritt-Ton versetzt"
+  },
+  {
+   "suite": "pw",
+   "test": "Ton 67 ms zu frueh (wahrnehmbar ab 45 ms) -> HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton",
+   "fehlerart": "Schritt-Ton versetzt"
+  },
+  {
+   "suite": "pw",
+   "test": "Grossaufnahme, Augenringe 4,2 -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "gesichtsdetails --grenzen",
+   "fehlerart": "Gesichtsdetails zu schwach"
+  },
+  {
+   "suite": "pw",
+   "test": "Grossaufnahme, Falten 36 / Ringe 12 -> ok",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "gesichtsdetails --grenzen (deutlich)",
+   "fehlerart": "Gesichtsdetails zu schwach"
+  },
+  {
+   "suite": "pw",
+   "test": "kleines Gesicht (30 000 Punkte) -> nicht beurteilbar",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "gesichtsdetails --grenzen (zu klein)",
+   "fehlerart": "Gesichtsdetails zu schwach"
+  },
+  {
+   "suite": "pw",
+   "test": "Abblende und Schnitt wie geplant -> bestanden",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "uebergaenge: alles wie geplant",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "geplanter harter Schnitt fehlt -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "uebergaenge.fehlt",
+   "fehlerart": "geplanter Uebergang fehlt"
+  },
+  {
+   "suite": "pw",
+   "test": "Schnitt mitten in der Szene ohne Kamerasprung -> FEHLER Scheinschnitt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "uebergaenge.scheinschnitt",
+   "fehlerart": "Scheinschnitt"
+  },
+  {
+   "suite": "pw",
+   "test": "derselbe Schnitt mit Kamerasprung in Bild 45 -> gewollt, bestanden",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "uebergaenge.scheinschnitt (Kamerasprung)",
+   "fehlerart": "Scheinschnitt"
+  },
+  {
+   "suite": "pw",
+   "test": "Knack im Ton am Schnitt -> HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "uebergaenge.knack",
+   "fehlerart": "Knack am Schnitt"
+  },
+  {
+   "suite": "pw",
+   "test": "Korn-Toleranz kalibriert enger als vorher (0,35)",
+   "ok": true,
+   "art": "logik",
+   "regel": "toleranzen_kalibrieren: Korn",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "jede Referenz liegt gegen die beiden anderen hoechstens in Toleranz",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "toleranzen_kalibrieren: Gegenprobe",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "pw",
+   "test": "Helligkeitsleben einer Folge +1/-1 = 4,0 (|2. Ableitung|)",
+   "ok": true,
+   "art": "logik",
+   "regel": "umgebung_messen: Helligkeitsleben",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "umgebung_messen: Einzeltest",
+   "fehlerart": "Kulissenbewegung unsichtbar"
+  },
+  {
+   "suite": "stile",
+   "test": "drei Stile vorhanden",
+   "ok": true,
+   "art": "funktion",
+   "regel": "stilprofil.liste",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "STYLE_001 vollstaendig (Teke Teke)",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofil: Pflichtfelder",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "STYLE_002 vollstaendig (Pocong)",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofil: Pflichtfelder",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "STYLE_003 vollstaendig (Hachishakusama)",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofil: Pflichtfelder",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "Profile stimmen mit den Messdaten ihrer Referenz (Neuerzeugung und Vergleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofile = Messdaten",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "stilprofil: Dateien bleiben",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "frisch geladenes Profil ist unveraendert (kein geteilter Zwischenspeicher)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "stilprofil: Zwischenspeicher",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "Aenderung an STYLE_002 wirkt nur auf STYLE_002",
+   "ok": true,
+   "art": "funktion",
+   "regel": "stilprofil: Unabhaengigkeit",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "Originaldateien nach dem Kopietest unveraendert",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "stilprofil: Dateien bleiben",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "Drehbuch mit stil=STYLE_003 waehlt Hachishakusama",
+   "ok": true,
+   "art": "funktion",
+   "regel": "stilprofil: Stilwahl je Projekt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "stile",
+   "test": "Drehbuch {} ergibt einen klaren Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "stilprofil: Stil fehlt",
+   "fehlerart": "Stil fehlt im Drehbuch"
+  },
+  {
+   "suite": "stile",
+   "test": "Drehbuch {'stil': 'STYLE_009'} ergibt einen klaren Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "stilprofil: Stil unbekannt",
+   "fehlerart": "Stil unbekannt"
+  },
+  {
+   "suite": "stile",
+   "test": "ref3_teketeke gegen eigenen Stil STYLE_001: kein Fehler, alles im Bereich",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "stilvergleich --stil (eigener Stil)",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "stile",
+   "test": "ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "stilvergleich --stil (fremder Stil)",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "stile",
+   "test": "ref1_pocong gegen eigenen Stil STYLE_002: kein Fehler, alles im Bereich",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "stilvergleich --stil (eigener Stil)",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "stile",
+   "test": "ref1_pocong gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "stilvergleich --stil (fremder Stil)",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "stile",
+   "test": "ref2_hachishakusama gegen eigenen Stil STYLE_003: kein Fehler, alles im Bereich",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "stilvergleich --stil (eigener Stil)",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "stile",
+   "test": "ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "stilvergleich --stil (fremder Stil)",
+   "fehlerart": "Stil weicht ab"
+  },
+  {
+   "suite": "automatik",
+   "test": "Saetze und Absaetze (Anfuehrungszeichen bleiben beim Satz)",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte.saetze",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "Hauptfigur = haeufigster Name",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte.hauptfigur",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "drei Szenen mit den richtigen Orten",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Szenen und Orte",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "Monster je Szene erkannt",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Monster",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "'erschrak und rannte davon': erst Erschrecken, dann Rennen",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Reihenfolge der Aktionen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "'stampfte ... und bruellte': Krampus bewegt sich und bruellt",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Reihenfolge der Aktionen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "Monster erscheint im Satz seiner ersten Erwaehnung",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Auftritt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "Begruendung je Entscheidung vorhanden",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Begruendungen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "Wetter aus dem Text (regnete -> regen)",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Wetter",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "neuer Ortsname mitten im Absatz beginnt eine neue Szene",
+   "ok": true,
+   "art": "logik",
+   "regel": "geschichte: Szenenwechsel im Absatz",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "Demo-Drehbuch ohne Meldung",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "drehbuch.pruefe (gueltiges Drehbuch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (ort) -> Fehler an szenen[0].ort",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Ort",
+   "fehlerart": "Drehbuch: unbekannter Ort"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (Geste) -> Fehler an szenen[1].beats[0].aktionen[0]",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Geste",
+   "fehlerart": "Drehbuch: unbekannte Geste"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (Monster geht) -> Fehler an szenen[1].beats[0].aktionen[0]",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Aktion passt nicht zur Figur",
+   "fehlerart": "Drehbuch: Aktion passt nicht zur Figur"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (Ausdruck) -> Fehler an szenen[0].beats[0].ausdruecke.kind",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Ausdruck",
+   "fehlerart": "Drehbuch: unbekannter Ausdruck"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (Stil) -> Fehler an stil",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Stil",
+   "fehlerart": "Stil unbekannt"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (Figur fehlt in Szene) -> Fehler an szenen[0].beats[0].aktionen[0]",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Figur nicht in der Szene",
+   "fehlerart": "Drehbuch: Figur nicht in der Szene"
+  },
+  {
+   "suite": "automatik",
+   "test": "kaputtes Drehbuch (Variante) -> Fehler an figuren.krampus.variante",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: Variante",
+   "fehlerart": "Drehbuch: unbekannte Variante"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: lueckenlose Bildfolge",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: Anteile der Kamerabewegung",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_001: erste Einstellung jeder Szene ist eine Totale",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: Totale am Szenenbeginn",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: lueckenlose Bildfolge",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_002: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: Anteile der Kamerabewegung",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_002: erste Einstellung jeder Szene ist eine Totale",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: Totale am Szenenbeginn",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: lueckenlose Bildfolge",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_003: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: Anteile der Kamerabewegung",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "automatik",
+   "test": "STYLE_003: erste Einstellung jeder Szene ist eine Totale",
+   "ok": true,
+   "art": "logik",
+   "regel": "planung: Totale am Szenenbeginn",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "profile",
+   "test": "STYLE_001: stimmt mit den Messdaten",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofile = Messdaten",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "profile",
+   "test": "STYLE_002: stimmt mit den Messdaten",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofile = Messdaten",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "profile",
+   "test": "STYLE_003: stimmt mit den Messdaten",
+   "ok": true,
+   "art": "daten",
+   "regel": "stilprofile = Messdaten",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: selbsttest05_AN_Gehen",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: v1_AN_Gehen",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: v2_AN_Gehen_Bodenkontakt",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: pruefung09_AN_Gehen_Natur",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: regie_A10_AN_Gehen_Natur",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: v2_Krampus_Bodenkontakt",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "alter Gang unveraendert: regie_A10_Krampus_Bodenkontakt",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Gang Bild fuer Bild = Basis",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_rechts: rutschen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_rechts: gleiten_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: gleiten",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_rechts: ruck_cm <= 5.0",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: ruck",
+   "fehlerart": "Pose springt (Plopp)"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_rechts: schweben_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_links: rutschen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_links: gleiten_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: gleiten",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_links: ruck_cm <= 5.0",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: ruck",
+   "fehlerart": "Pose springt (Plopp)"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_anlauf_stopp_links: schweben_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_nur_stopp: eintauchen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_nur_stopp: rutschen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_nur_stopp: gleiten_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: gleiten",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_nur_stopp: ruck_cm <= 5.0",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: ruck",
+   "fehlerart": "Pose springt (Plopp)"
+  },
+  {
+   "suite": "gang",
+   "test": "kind_natur_nur_stopp: schweben_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_links: rutschen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_links: gleiten_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: gleiten",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_links: ruck_cm <= 5.0",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: ruck",
+   "fehlerart": "Pose springt (Plopp)"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_links: schweben_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_rechts: rutschen_cm <= 0.3",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_rechts: gleiten_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: gleiten",
+   "fehlerart": "Fuss rutscht"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_rechts: ruck_cm <= 5.0",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: ruck",
+   "fehlerart": "Pose springt (Plopp)"
+  },
+  {
+   "suite": "gang",
+   "test": "krampus_natur_rechts: schweben_cm <= 0.5",
+   "ok": true,
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: schweben",
+   "fehlerart": "Objekt oder Figur schwebt"
+  }
+ ]
+}

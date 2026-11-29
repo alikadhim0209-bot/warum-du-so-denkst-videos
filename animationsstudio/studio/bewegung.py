@@ -27,6 +27,16 @@ Auftrag 10 (alle zusaetzlich, die bisherigen Aktionen sind unveraendert):
     AN_Zittern      24 Bilder, Schleife   kleines, schnelles Zittern von Koerper, Kopf und Armen (Angst, Kaelte)
     AN_Keuchen      30 Bilder, Schleife   schweres Atmen nach dem Rennen
     kopf_bewegen()  Kopfbewegung nach Animationsregeln: Augen gehen voraus, kurzes Ausholen, Ueberschwingen, Einpendeln
+
+Auftrag 11 (zusaetzlich; ohne die neuen Angaben laufen alle bisherigen Aufrufe Bild fuer Bild wie vorher – geprueft mit
+skripte/14_gang_pruefen.py gegen qa/referenz/gang_basis_a10.json):
+    laufe(..., anfang="anlauf", ende="stopp")   weicher Anlauf aus dem Stand und Schlussschritt in den Stand (nur Gaenge mit Abrollen:
+                    AN_Gehen_Natur, Krampus-Stampfen "natur"). Der Schlussschritt: der vordere Fuss bleibt stehen, die Huefte bremst
+                    gleichmaessig ab und zieht ueber ihn, der hintere Fuss schwingt angehoben nach vorn und setzt mit Geschwindigkeit null
+                    auf; danach uebernimmt die Stehhaltung ohne Sprung. Vorher sprangen die Fuesse am Gangende in einem Bild in die
+                    Stehhaltung (13,7 cm, gemessen).
+    gehe()          der Produktionsgang: AN_Gehen_Natur mit Anlauf und Schlussschritt, Weg passend zu ganzen Schritten
+    natuerlicher_weg()  Strecke, die eine Figur in einer Zeit mit 1,33 Schritten/s (Referenz) schafft
 """
 import math
 import bpy
@@ -34,6 +44,7 @@ from . import figur, naming
 
 SCHRITT_GRAD = {"AN_Gehen": 27.0, "AN_Rennen": 42.0}
 BEINLAENGE = 0.23            # Anteil der Koerperhoehe, mit dem die Schrittlaenge des Pendelgangs angesetzt ist
+SCHRITTE_PRO_S = {"AN_Gehen_Natur": 1.33, "AN_Gehen": 1.33, "AN_Gehen_Bodenkontakt": 1.33, "AN_Rennen": 3.0}   # Referenz: Gehen 1,33 Schritte/s
 
 
 def _kurven(act, rig):
@@ -219,6 +230,8 @@ def gang_mit_bodenkontakt(rig, f, u, grad, l, anheben, hub="sinus", umrisse=None
         w = 2.0 * (phase[k] - 0.5)
         if hub == "frueh":
             hub_k[k] = anheben * math.sin(math.pi * max(0.0, w) ** 0.75) if phase[k] > 0.5 else 0.0
+        elif hub == "stampf":           # Auftrag 11: hebt schwer ab, hoechster Punkt spaet, faellt schnell auf den Boden (Stampfen)
+            hub_k[k] = anheben * math.sin(math.pi * max(0.0, w) ** 1.6) if phase[k] > 0.5 else 0.0
         else:
             hub_k[k] = anheben * math.sin(math.pi * w) if phase[k] > 0.5 else 0.0
     if umrisse:                         # Fuss rollt ab: die Huefte steht so hoch, dass KEIN Teil eines Fusses (auch des abhebenden) unter den Boden reicht
@@ -275,6 +288,9 @@ def baue_gehen_natur(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(27.0)),
         figur.drehe(rig, "schal", 3.0 + 7.0 * math.sin(2 * p - 1.6), f)    # Schal schleppt nach
     act["schritt_m"] = schritt * H
     act["bein_grad"] = round(grad, 2)
+    act["abrollen"] = True                        # Auftrag 11: Kenndaten fuer Anlauf und Schlussschritt (aendern die Bewegung nicht)
+    act["anheben_m"] = anheben * H
+    act["hub"] = "frueh"
     return _beende(rig, act, L, True)
 
 
@@ -405,11 +421,15 @@ def spiele(rig, aktion, start=1, wiederholungen=1.0, tempo=1.0, halten=True, ueb
     return st
 
 
-def laufe(rig, x0, x1, bild0, bild1, aktion="AN_Gehen", tiefe=None):
+def laufe(rig, x0, x1, bild0, bild1, aktion="AN_Gehen", tiefe=None, anfang=None, ende=None):
     """Laesst die Figur von x0 nach x1 gehen. Das Schritt-Tempo wird so gewaehlt, dass die Schrittlaenge zur Strecke passt.
 
     Beim Pendelgang AN_Gehen stimmt das nur im Mittel – innerhalb jedes Schritts rutscht der Standfuss vor und zurueck.
-    Mit aktion="AN_Gehen_Bodenkontakt" bleibt der Standfuss stehen (gleiche Schrittzahl)."""
+    Mit aktion="AN_Gehen_Bodenkontakt" bleibt der Standfuss stehen (gleiche Schrittzahl).
+    Auftrag 11: anfang="anlauf" und/oder ende="stopp" (nur AN_Gehen_Natur) -> gehe_weich(): weicher Uebergang aus dem und in den Stand.
+    Ohne diese Angaben ist laufe() unveraendert (Standard bleibt AN_Gehen, damit alte Projekte gleich bleiben)."""
+    if anfang or ende:
+        return gehe_weich(rig, x0, x1, bild0, bild1, aktion=aktion, anfang=anfang, ende=ende, tiefe=tiefe)
     act = bpy.data.actions[aktion]
     H = rig["koerperhoehe"] * abs(rig.scale.z)
     figur.richtung(rig, 1 if x1 >= x0 else -1, bild0)
@@ -438,6 +458,204 @@ def laufe(rig, x0, x1, bild0, bild1, aktion="AN_Gehen", tiefe=None):
     tempo = zyklen * L / max(1, bild1 - bild0)
     st = spiele(rig, act, bild0, zyklen, tempo, halten=False)
     return {"schritte_pro_s": round(2 * zyklen / ((bild1 - bild0) / bpy.context.scene.render.fps), 2), "tempo": round(tempo, 2), "streifen": st.name}
+
+
+# ------------------------------------------------------------------ Uebergaenge Stehen <-> Gehen (Auftrag 11)
+BEIN_PFADE = ('pose.bones["bein.L"]', 'pose.bones["bein.R"]', 'pose.bones["wurzel"]')
+
+
+def _werte_aus_aktion(act, rig, bild):
+    """{(data_path, index): Wert} aller Kurven einer Aktion an einem Aktionsbild (Schleifen-Modifikatoren werden mit ausgewertet)."""
+    return {(fc.data_path, fc.array_index): fc.evaluate(bild) for fc in _kurven(act, rig)} if act is not None else {}
+
+
+def _ruhe_werte(rig, ruhe_act, bild):
+    """Werte der Ruhe-Aktion genau so, wie ihr Streifen sie im Bild `bild` abspielt (damit der Uebergang ohne Sprung anschliesst)."""
+    if ruhe_act is None:
+        return {}
+    ad = rig.animation_data
+    for spur in (ad.nla_tracks if ad else []):
+        for st in spur.strips:
+            if st.action == ruhe_act and st.frame_start <= bild <= st.frame_end:
+                lang = max(1e-6, st.action_frame_end - st.action_frame_start)
+                return _werte_aus_aktion(ruhe_act, rig, st.action_frame_start + ((bild - st.frame_start) / max(1e-6, st.scale)) % lang)
+    return _werte_aus_aktion(ruhe_act, rig, 0.0)
+
+
+def _hub_profil(tau, art):
+    if art == "frueh":
+        return math.sin(math.pi * tau ** 0.75)
+    if art == "stampf":
+        return math.sin(math.pi * tau ** 1.6)
+    return math.sin(math.pi * tau)
+
+
+def uebergangsphase(art, steh):
+    """Gangphase, in der ein Uebergang an den Gang anschliesst. Links setzt bei 0,25 auf, rechts bei 0,75.
+    stopp: beginnt im Aufsatz des Standfusses `steh`. anlauf: endet im Aufsatz des anderen (schwingenden) Fusses."""
+    vorn = steh if art == "stopp" else ("R" if steh == "L" else "L")
+    return 0.25 if vorn == "L" else 0.75
+
+
+def baue_uebergang(rig, gang, art, dauer, ruhe=None, bild=None, name=None, bremsen=True, steh="L"):
+    """Anlauf oder Schlussschritt (Auftrag 11) zu einem Gang mit Abrollen. Gibt (Aktion, d) zurueck; d = Weg der Wurzel in Skelett-Einheiten.
+
+    art = "stopp":  beginnt im Fersenaufsatz des Fusses `steh` (links: Gangphase 0,25, rechts: 0,75). Dieser Fuss bleibt stehen, die
+                    Huefte bremst gleichmaessig von Gangtempo auf null und zieht ueber ihn (Weg d = l * sin(Beinwinkel)), der andere Fuss
+                    schwingt angehoben nach vorn neben ihn und setzt mit Geschwindigkeit null auf. Endet in der Stehhaltung.
+    art = "anlauf": das Spiegelbild: aus der Stehhaltung beschleunigt die Huefte, der Fuss `steh` bleibt stehen (wird zum hinteren Fuss),
+                    der andere schwingt nach vorn und setzt im Gangtempo auf – dort beginnt der Gang (Phase nach uebergangsphase()).
+    Die Huefte folgt dem tiefsten Punkt beider Beine (Abrollen) wie im Gang. Oberkoerper, Arme, Kopf, Schal gleiten weich von der
+    Gangpose in die Ruhepose (ruhe = Aktion, die danach bzw. davor laeuft; bild = Bild, in dem sie anschliesst). bremsen: Oberkoerper
+    lehnt sich beim Stopp kurz zurueck bzw. beim Anlauf vor (nur Figuren im Profil, nicht frontale Monster)."""
+    act = bpy.data.actions[gang] if isinstance(gang, str) else gang
+    ruhe_act = bpy.data.actions.get(ruhe) if isinstance(ruhe, str) else ruhe
+    schwung = "R" if steh == "L" else "L"
+    l = beinlaenge(rig)
+    grad = float(act["bein_grad"])
+    d = l * math.sin(math.radians(grad))
+    umrisse = {k: bein_umriss(rig, k) for k in ("L", "R")}
+    anheben = float(act.get("anheben_m", 0.0))
+    L = act.get("laenge", 45)
+    phase = uebergangsphase(art, steh)
+    gang_w = _werte_aus_aktion(act, rig, phase * L)
+    ruhe_w = _ruhe_werte(rig, ruhe_act, bild) if bild is not None else _werte_aus_aktion(ruhe_act, rig, 0.0)
+    oben = [k for k in gang_w if not k[0].startswith(BEIN_PFADE)]
+    t0 = {k: bein_tiefe(umrisse[k], 0.0) for k in ("L", "R")}
+    # Bezugstiefe der Huefte: im Gang die Ruhetiefe des Standbeins (Phase 0,25: links, Phase 0,75: rechts), im Stand die des tieferen Beins
+    gang_steh = "L" if phase == 0.25 else "R"
+    bezug0, bezug1 = (t0[gang_steh], max(t0.values())) if art == "stopp" else (max(t0.values()), t0[gang_steh])
+    dreh = None
+    if bremsen and "koerper" in rig["achsen"]:
+        i_k, s_k = rig["achsen"]["koerper"]["tiefe"]
+        dreh = ('pose.bones["koerper"].rotation_euler', i_k, s_k)
+    gesichert = aktive_aktion_sichern(rig)
+    neu = _beginne(rig, name or f"{act.name}_{'Stopp' if art == 'stopp' else 'Anlauf'}")
+    for i in range(dauer + 1):
+        tau = i / dauer
+        glatt = 3 * tau ** 2 - 2 * tau ** 3
+        if art == "stopp":
+            X = d * (2 * tau - tau * tau)                                   # gleichmaessig abbremsen: Tempo am Anfang = Gangtempo
+            fuss_steh, fuss_schwung = d, -d + 2 * d * glatt
+        else:
+            X = d * tau * tau                                               # gleichmaessig beschleunigen: Tempo am Ende = Gangtempo
+            fuss_steh, fuss_schwung = 0.0, 2 * d * glatt
+        w_steh = math.degrees(math.asin(max(-1.0, min(1.0, (fuss_steh - X) / l))))
+        w_schwung = math.degrees(math.asin(max(-1.0, min(1.0, (fuss_schwung - X) / l))))
+        hub = anheben * _hub_profil(tau, act.get("hub", "sinus"))
+        tiefe = max(bein_tiefe(umrisse[steh], w_steh), bein_tiefe(umrisse[schwung], w_schwung) - hub)
+        figur.hebe(rig, "wurzel", tiefe - (bezug0 + (bezug1 - bezug0) * glatt), i)
+        figur.drehe(rig, f"bein.{steh}", w_steh, i); figur.hebe(rig, f"bein.{steh}", 0.0, i)
+        figur.drehe(rig, f"bein.{schwung}", w_schwung, i); figur.hebe(rig, f"bein.{schwung}", hub, i)
+        for (pfad, idx) in oben:
+            v0, v1 = (gang_w[(pfad, idx)], ruhe_w.get((pfad, idx), 0.0)) if art == "stopp" else (ruhe_w.get((pfad, idx), 0.0), gang_w[(pfad, idx)])
+            v = v0 + (v1 - v0) * glatt
+            if dreh and pfad == dreh[0] and idx == dreh[1]:
+                v += -math.radians((2.0 if art == "stopp" else -2.0) * math.sin(math.pi * tau)) * dreh[2]
+            ziel = rig.path_resolve(pfad)
+            ziel[idx] = v
+            rig.keyframe_insert(data_path=pfad, index=idx, frame=i)
+    neu = _beende(rig, neu, dauer, False)
+    aktive_aktion_zurueck(rig, gesichert)
+    neu["uebergang"] = art
+    return neu, d
+
+
+def natuerlicher_weg(rig, sekunden, aktion="AN_Gehen_Natur", weich=True):
+    """Strecke in Metern, die die Figur in `sekunden` mit natuerlicher Schrittfrequenz schafft (Gehen 1,33 Schritte/s laut Referenz).
+    weich=True: mit Anlauf und Schlussschritt – beide brauchen die Zeit eines Schritts, legen aber nur einen halben zurueck,
+    daher (Schritte - 1) * Schrittlaenge."""
+    act = bpy.data.actions[aktion]
+    schritt = act["schritt_m"] * abs(rig.scale.z) if "schritt_m" in act else 2 * BEINLAENGE * rig["koerperhoehe"] * math.sin(math.radians(27.0))
+    schritte = max(2, int(math.floor(SCHRITTE_PRO_S.get(aktion, 1.33) * sekunden + 0.5)))
+    return schritt * (schritte - 1 if weich else schritte)
+
+
+def gehe_weich(rig, x0, x1, bild0, bild1, aktion="AN_Gehen_Natur", anfang="anlauf", ende="stopp", spiegeln=True, ruhe="AN_Stehen", bremsen=True, tiefe=None):
+    """Gang mit Anlauf und/oder Schlussschritt (Auftrag 11). bild0 … bild1 umfasst ALLES: Anlauf, Gang, Schlussschritt.
+    Mit ende="stopp" wird die Strecke auf ganze Schritte gebracht (der Gang endet im Fersenaufsatz) – das Ergebnis nennt das wirkliche
+    Ziel x_ende. spiegeln=False fuer frontale Monster (Richtung steckt dann im Vorzeichen des Beinwinkels der Aktion).
+    Rueckgabe: x_ende, bild_gang (Beginn/Ende des Gangteils), bild_steht, dauer_uebergang, zyklen, tempo, schritte_pro_s."""
+    act = bpy.data.actions[aktion] if isinstance(aktion, str) else aktion
+    if not act.get("abrollen"):
+        raise ValueError(f"{act.name}: Anlauf und Schlussschritt gibt es nur fuer Gaenge mit Abrollen (AN_Gehen_Natur, Krampus 'natur')")
+    sc = bpy.context.scene
+    richt = 1 if x1 >= x0 else -1
+    groesse = abs(rig.matrix_world.to_scale().z)
+    d_skelett = beinlaenge(rig) * math.sin(math.radians(float(act["bein_grad"])))
+    dw = abs(d_skelett) * groesse                                       # Weg eines Uebergangs in Metern = ein Viertel Doppelschritt
+    zyklus = 4 * dw
+    a, e = (1 if anfang else 0), (1 if ende else 0)
+    phase0 = uebergangsphase("anlauf", "L") if anfang else 0.0          # Anlauf: links bleibt stehen, rechts schwingt zuerst (Phase 0,75)
+    zyklen = max(0.0, (abs(x1 - x0) - (a + e) * dw) / zyklus)
+    if e:                                                                # Gang endet in einem Fersenaufsatz: Zyklen auf halbe Doppelschritte
+        o = 0.0 if a else 0.25                                           # (mit Anlauf) bzw. auf 0,25 + halbe (ohne) bringen
+        zyklen = max(o, math.floor((zyklen - o) * 2 + 0.5) / 2 + o)
+    phase1 = (phase0 + zyklen) % 1.0
+    steh_stopp = "L" if abs(phase1 - 0.25) < 1e-6 else "R"
+    W = zyklen * zyklus
+    F = bild1 - bild0
+    dauer = int(round(2 * dw * F / (W + 2 * dw * (a + e)))) if (a + e) else 0
+    dauer = max(6, min(dauer, (F - 8) // max(1, a + e))) if (a + e) else 0
+    g0, g1 = bild0 + a * dauer, bild1 - e * dauer
+    if spiegeln:
+        figur.richtung(rig, richt, bild0)
+    out = {"aktion": act.name, "dauer_uebergang": dauer, "zyklen": round(zyklen, 3), "schritte_gesamt": int(round(2 * zyklen)) + a + e,
+           "stopp_standfuss": steh_stopp if e else None}
+    if a:
+        an, _ = baue_uebergang(rig, act, "anlauf", dauer, ruhe=ruhe, bild=bild0, name=f"{act.name}_Anlauf_{rig.name}_{int(bild0)}", bremsen=bremsen, steh="L")
+    if e:
+        stopp, _ = baue_uebergang(rig, act, "stopp", dauer, ruhe=ruhe, bild=bild1, name=f"{act.name}_Stopp_{rig.name}_{int(g1)}", bremsen=bremsen,
+                                  steh=steh_stopp)
+    y = rig.location.y if tiefe is None else tiefe
+    z = rig.location.z
+    xa = x0 + richt * a * dw
+    xb = xa + richt * W
+    schluessel = []
+    if a:
+        schluessel += [(bild0 + i, x0 + richt * dw * (i / dauer) ** 2) for i in range(dauer)]
+    schluessel += [(g0, xa), (g1, xb)]
+    if e:
+        schluessel += [(g1 + i, xb + richt * dw * (2 * (i / dauer) - (i / dauer) ** 2)) for i in range(1, dauer + 1)]
+    for f, x in schluessel:
+        rig.location = (x, y, z)
+        rig.keyframe_insert("location", frame=f)
+    ad = rig.animation_data
+    for layer in (ad.action.layers if ad and ad.action else []):
+        for strip in layer.strips:
+            bag = strip.channelbag(ad.action_slot) if ad.action_slot else None
+            for fc in (bag.fcurves if bag else []):
+                if fc.data_path == "location":
+                    for kp in fc.keyframe_points:
+                        if bild0 - 0.5 <= kp.co.x <= bild1 + 0.5:
+                            kp.interpolation = "LINEAR"
+    if a:
+        spiele(rig, an, bild0, 1.0, 1.0, halten=False)
+    L = act.get("laenge", 45)
+    tempo = zyklen * L / max(1, g1 - g0)
+    spur = rig.animation_data.nla_tracks.new()
+    spur.name = f"{act.name}@{int(g0)}"
+    st = spur.strips.new(act.name, int(g0), act)
+    if hasattr(st, "action_slot") and st.action_slot is None and len(act.slots):
+        st.action_slot = act.slots[0]
+    st.action_frame_end = phase0 * L + L
+    st.action_frame_start = phase0 * L
+    st.repeat = max(0.01, zyklen)
+    st.scale = 1.0 / max(1e-6, tempo)
+    st.extrapolation = "NOTHING"
+    st.blend_type = "REPLACE"
+    st.use_auto_blend = False
+    if e:
+        spiele(rig, stopp, g1, 1.0, 1.0, halten=False)
+    out.update({"x_ende": round(xb + richt * e * dw, 4), "bild_gang": (int(g0), int(g1)), "bild_steht": int(g1 + dauer) if e else None,
+                "tempo": round(tempo, 3), "schritte_pro_s": round(2 * zyklen / ((g1 - g0) / sc.render.fps), 2) if g1 > g0 else 0.0,
+                "streifen": st.name, "gang_streifen_ende": round(st.frame_end, 3)})
+    return out
+
+
+def gehe(rig, x0, x1, bild0, bild1, tiefe=None):
+    """Der Produktionsgang (Auftrag 11): AN_Gehen_Natur mit Anlauf aus dem Stand und Schlussschritt in den Stand."""
+    return gehe_weich(rig, x0, x1, bild0, bild1, aktion="AN_Gehen_Natur", anfang="anlauf", ende="stopp", tiefe=tiefe)
 
 
 def pose_aus_aktion(rig, aktion, bild):

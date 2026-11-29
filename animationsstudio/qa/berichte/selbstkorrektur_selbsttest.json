@@ -1,0 +1,110 @@
+{
+ "ergebnis": "bestanden",
+ "tests": [
+  {
+   "test": "einfacher Anschnitt: geloest, am Ende kein Befund",
+   "ok": true,
+   "info": "geloest, Verlauf [1, 1, 0]"
+  },
+  {
+   "test": "einfacher Anschnitt: hoechstens 3 Runden",
+   "ok": true,
+   "info": "3 Runden"
+  },
+  {
+   "test": "Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
+   "ok": true,
+   "info": "[[\"nur weiten wegen anschnitt_stehend\", \"\"], [\"zur Figur schieben und weiten wegen randluft\", \"neuer Anschnitt: anschnitt_stehend B\"], [\"zur Figur schieben und weiten wegen randluft\", \"\"]]"
+  },
+  {
+   "test": "Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
+   "ok": true,
+   "info": "4 Staende, 4 verschieden"
+  },
+  {
+   "test": "Falle: am Ende kein Anschnitt mehr",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Falle: Punktzahl des besten Stands steigt nie",
+   "ok": true,
+   "info": "je Runde [11, 1, 10, 0], Kontrolle 0"
+  },
+  {
+   "test": "Vergleich in derselben Falle: alte Logik (A10) braucht nicht weniger Runden als die neue",
+   "ok": true,
+   "info": "alt [2, 1, 1, 1, 0], neu [2, 1, 1, 0]"
+  },
+  {
+   "test": "gegenlaeufige Befunde: die alte Logik erzeugt in spaeteren Runden NEUE Befunde (wechselnde Fehler)",
+   "ok": true,
+   "info": "kopffreiheit:M,schrift_kopf:K | schrift_kopf:K | anschnitt_stehend:M | anschnitt_stehend:K,anschnitt_stehend:M | anschnitt_stehend:M | anschnitt_stehend:M | anschnitt_stehend:K,anschnitt_stehend:M | anschnitt_stehend:M"
+  },
+  {
+   "test": "gegenlaeufige Befunde: die neue Logik nimmt keinen Stand an, der einen neuen Befund gegen einen alten tauscht",
+   "ok": true,
+   "info": "[[\"hoeher und weiter wegen kopffreiheit\", 1, 2, true], [\"Kopf aus dem Schriftband heben wegen schrift_kopf\", 10, 1, false], [\"Kopf aus dem Schriftband heben wegen schrift_kopf\", 1, 1, false]]"
+  },
+  {
+   "test": "gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet",
+   "ok": true,
+   "info": "nicht automatisch loesbar 3 Versuche ohne Verbesserung bzw. mit neuem Anschnitt; Runden 4; am Ende [('schrift_kopf', 'K')]"
+  },
+  {
+   "test": "Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
+   "ok": true,
+   "info": "[[\"nur weiten wegen anschnitt_stehend\", \"\"], [\"zur Figur schieben und weiten wegen randluft\", \"neuer Anschnitt: anschnitt_stehend C\"], [\"zur Figur schieben und weiten wegen randluft\", \"\"]]"
+  },
+  {
+   "test": "Nachbar: am Ende in keiner Einstellung ein Anschnitt",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
+   "ok": true,
+   "info": "nicht automatisch loesbar: 3 Versuche ohne Verbesserung bzw. mit neuem Anschnitt"
+  },
+  {
+   "test": "unloesbar: hoechstens 3 Versuche, Lauf endet von selbst",
+   "ok": true,
+   "info": "3 Versuche, 4 Runden"
+  },
+  {
+   "test": "unloesbar: Befund bleibt im Bericht stehen (nicht verdeckt)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Grenze: kein Stand jenseits der Grenzen gebaut",
+   "ok": true,
+   "info": "2 Staende"
+  },
+  {
+   "test": "Grenze: gemeldet statt immer weiter verschoben",
+   "ok": true,
+   "info": "nicht automatisch loesbar: Befund anschnitt_stehend (FEHLER, A): alle Varianten versucht oder an der Grenze"
+  },
+  {
+   "test": "es entstehen nur Kamerawerte (dx, dz, faktor)",
+   "ok": true,
+   "info": "['dx', 'dz', 'faktor']"
+  },
+  {
+   "test": "Rutschen und Kontakt-Ton: keine Kamerakorrektur, Lauf endet nach einer Runde",
+   "ok": true,
+   "info": "1 Runden, {}"
+  },
+  {
+   "test": "nie besser: Lauf endet nach hoechstens 4 Runden",
+   "ok": true,
+   "info": "3 Runden, Status nicht automatisch loesbar"
+  },
+  {
+   "test": "gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)",
+   "ok": true,
+   "info": "{\"s1\": {\"1\": {\"dx\": 0.9, \"dz\": 0.0, \"faktor\": 1.322}, \"2\": {\"dx\": 0.184, \"dz\": 0.0, \"faktor\": 1.322}}}"
+  }
+ ]
+}

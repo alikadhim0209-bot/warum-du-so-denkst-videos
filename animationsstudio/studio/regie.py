@@ -13,6 +13,14 @@ Bildausschnitt je Einstellungsgroesse (h = Hoehe der Zielfigur(en), Fuesse = Bod
     grossaufnahme 0,33 h, Kopf bei 45 %
 Bei "beide" muss der Ausschnitt beide Figuren fassen (Abstand + 0,8 m in der Breite).
 Schritt-Toene (stampfen, schritt_weich) einer Fortbewegung werden auf die GEMESSENEN Fussaufsaetze gelegt.
+
+Auftrag 11 – optionen (Standard = OPTIONEN_A10, damit skripte/12 und die Demo aus Auftrag 10 unveraendert bleiben):
+    OPTIONEN_A11   gang="weich"      Hauptfigur geht mit bewegung.gehe(): Anlauf, AN_Gehen_Natur, Schlussschritt in den Stand; Strecke
+                                     nach natuerlicher Schrittfrequenz (1,33 Schritte/s). A10: 1 m/s = 3,5 Schritte/s, danach sprangen
+                                     die Fuesse in einem Bild in die Stehhaltung (13,7 cm, gemessen).
+                   krampus="natur"   Krampus stampft mit Abrollen, Anlauf und Schlussschritt (A10: ein Huf blieb 10,2 cm in der Luft).
+                   tempo="natuerlich"  Rennen mit 3 Schritten/s statt 2,2 m/s (A10: rund 6 Schritte/s).
+                   schritte_ton=True leise Schritte der Hauptfigur auf ihren gemessenen Fussaufsaetzen.
 """
 import bpy
 from . import konfig, szene, schauplatz, figur, bewegung, monster, monsterbewegung as mb, mimik, kamera, bibliothek
@@ -24,6 +32,8 @@ RAHMEN = {"totale": (None, "fuesse", 0.10), "halbtotale": (1.6, "fuesse", 0.10),
 SCHRITT_TOENE = ("stampfen", "schritt_weich")
 KOPF_HOECHSTENS = 0.68        # Kopfmitte hoechstens so weit unter dem oberen Bildrand – das Untertitelband beginnt bei 0,755
 BUEHNE_X = (-2.3, 2.3)
+OPTIONEN_A10 = {"gang": "a10", "krampus": "bodenkontakt", "tempo": "a10", "schritte_ton": False}
+OPTIONEN_A11 = {"gang": "weich", "krampus": "natur", "tempo": "natuerlich", "schritte_ton": True}
 
 
 def familie(o):
@@ -111,8 +121,22 @@ def fussaufsaetze(rig, bild0, bild1):
     return sorted(out)
 
 
-def baue_szene(sp, d, korrekturen=None):
+def _schritt_toene(toene, rig, b0, b1, art, fps):
+    """Schritt-Toene einer Fortbewegung auf die gemessenen Fussaufsaetze legen (vorhandene Schritt-Toene in diesem Bereich ersetzen)."""
+    aufsaetze = fussaufsaetze(rig, b0, b1)
+    if not aufsaetze:
+        return 0
+    alt = [t for t in toene if t["art"] in SCHRITT_TOENE and b0 <= t["bild"] <= b1]
+    for t in alt:
+        toene.remove(t)
+    for f in aufsaetze:
+        toene.append({"bild": f, "t": round((f - 1) / fps, 3), "art": alt[0]["art"] if alt else art, "quelle": "Fussaufsatz gemessen"})
+    return len(aufsaetze)
+
+
+def baue_szene(sp, d, korrekturen=None, optionen=None):
     korrekturen = korrekturen or {}
+    o = dict(OPTIONEN_A10, **(optionen or {}))
     manifest = bibliothek.lies_manifest()
     sc = szene.neue_szene(sp["id"])
     sc.frame_start, sc.frame_end = sp["bild0"], sp["bild1"]
@@ -149,11 +173,32 @@ def baue_szene(sp, d, korrekturen=None):
     toene = [dict(t) for t in sp["ton"]]
     for a in sp["aktionen"]:
         rig = rigs[a["figur"]]
-        if a["art"] in ("gehen", "rennen"):
+        if a["art"] == "gehen" and o["gang"] == "weich" and rig.get("studio_typ") == "figur":
+            dauer_s = (a["bild1"] - a["bild0"]) / sc.render.fps
+            richtung = 1 if a.get("richtung", "rechts") == "rechts" else -1
+            x0 = ort_x[a["figur"]]
+            frei = (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0])
+            schritt = bpy.data.actions["AN_Gehen_Natur"]["schritt_m"] * abs(rig.scale.z)
+            weg = bewegung.natuerlicher_weg(rig, dauer_s)                 # (Schritte - 1) * Schrittlaenge: ganze Schritte, passt zum Raster von gehe()
+            if weg > frei:
+                weg = int(frei / schritt) * schritt                       # nicht ueber den Buehnenrand: ganze Schritte weniger
+            if weg >= schritt:
+                r = bewegung.gehe(rig, x0, x0 + richtung * weg, a["bild0"], a["bild1"])
+                ort_x[a["figur"]] = r["x_ende"]
+                if o["schritte_ton"]:
+                    _schritt_toene(toene, rig, a["bild0"], a["bild1"], "schritt_weich", sc.render.fps)
+        elif a["art"] in ("gehen", "rennen"):
             dauer_s = (a["bild1"] - a["bild0"]) / sc.render.fps
             aktion = "AN_Gehen_Natur" if a["art"] == "gehen" else "AN_Rennen"
             richtung = 1 if a.get("richtung", "rechts") == "rechts" else -1
             x0 = ort_x[a["figur"]]
+            if o["tempo"] == "natuerlich" and a["art"] == "rennen":       # Auftrag 11: Strecke nach der Schrittfrequenz, nicht 2,2 m/s
+                weg = min(bewegung.natuerlicher_weg(rig, dauer_s, "AN_Rennen", weich=False), (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0]))
+                bewegung.laufe(rig, x0, x0 + richtung * weg, a["bild0"], a["bild1"], aktion="AN_Rennen")
+                ort_x[a["figur"]] = x0 + richtung * weg
+                if o["schritte_ton"]:
+                    _schritt_toene(toene, rig, a["bild0"], a["bild1"], "schritt_weich", sc.render.fps)
+                continue
             weg = min((1.0 if a["art"] == "gehen" else 2.2) * dauer_s, (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0]))
             act = bpy.data.actions[aktion]
             zyklus = 2 * (act["schritt_m"] * abs(rig.scale.z) if "schritt_m" in act else 0.5)
@@ -165,7 +210,8 @@ def baue_szene(sp, d, korrekturen=None):
         elif a["art"] == "bewegen":
             x0 = ort_x[a["figur"]]
             x1 = max(BUEHNE_X[0], min(BUEHNE_X[1], x0 + (-1.0 if a.get("richtung", "links") == "links" else 1.0)))
-            mb.bewege(rig, x0, x1, a["bild0"], a["bild1"], bodenkontakt=(rig.get("studio_vorlage", rig.get("studio_figur")) == "Krampus"))
+            ist_krampus = rig.get("studio_vorlage", rig.get("studio_figur")) == "Krampus"
+            mb.bewege(rig, x0, x1, a["bild0"], a["bild1"], bodenkontakt=("natur" if ist_krampus and o["krampus"] == "natur" else ist_krampus))
             ort_x[a["figur"]] = x1
             aufsaetze = fussaufsaetze(rig, a["bild0"], a["bild1"])
             if aufsaetze:                                             # Schritt-Toene auf die gemessenen Aufsaetze legen
