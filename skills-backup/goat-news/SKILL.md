@@ -86,6 +86,11 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 - Kopie dieser Anleitung liegt im Repo `warum-du-so-denkst-videos` unter `skills-backup/goat-news/SKILL.md`. Nach jeder Änderung an dieser Datei dorthin kopieren, committen und pushen. Das Repo ist ein Sparse-Checkout: Ordner vorher mit `mkdir -p skills-backup/goat-news` anlegen und mit `git add --sparse` hinzufügen.
 
 ## Format „Finanz-Frage“ (zwei Goats, ab 29.11.2026)
-- Weißer Frage-Goat (Look `weiss`, `brille={false}`, blauer Anzug, ohne Mikro, Posen `qidle/qask/qthink/qshock/qhappy`) links, Trading Goat rechts erklärt. Rahmen `ShellDuo.tsx`, Vorlage `T12.tsx` (Leerverkauf), Skript als Zeilen in `scripts/goatnews/tN.json` (`["Q", "…"]`/`["A", "…"]`).
-- Stimmen: `python scripts/goatnews/vo_duo.py tN` (gratis: Q = Florian, A = Conrad), dann `lipsync.py tN`. Mit fertigen MP3s je Zeile: `vo_duo.py tN <ordner>` (line_0.mp3 …). Stimme für den weißen Goat bei ElevenLabs ist noch nicht ausgesucht.
-- Kurz halten (≤ 20 s), 3 Fragen, Beispielzahlen „vereinfacht“ in der Fußzeile.
+- Weißer Frage-Goat links (Look `weiss`, ohne Brille, blauer Anzug, ohne Mikro, Stimme ElevenLabs **Lars – Content Creator** `raYPS0b2ZPlIzZWkcD0G`), Trading Goat rechts erklärt (Jonas/Jones). Kurz: 3 Fragen, 3 Antworten, ≤ 58 Wörter, 16–21 s. Ende ohne gesprochenen Disclaimer.
+- **Baukasten (so bauen, nicht von Hand):**
+  1. Folge in `scripts/goatnews/ff_specs.py` als Daten eintragen (`hook`, `caption`, `tags`, `lines` Q/A, `title`, `emo`, `bg`, `footer`, `nums`, `scenes` mit `ttl/tag/card/big/emo/kurs/row` und Wortankern `"Wort"`/`"Wort#n"`). `python scripts/goatnews/ff_specs.py` prüft alle Anker und schreibt `tN.json` + `ff/tN.json`.
+  2. Stimmen: je Folge **eine** Lars-Aufnahme (die 3 Fragen) und **eine** Jones-Aufnahme (die 3 Antworten), Zeilen mit `[long pause]` getrennt, Tags Q `[curious]`/`[surprised]`, A `[confident]`/`[serious]`. Alle Folgen gleichzeitig starten (Flow `hBlxN87TwPWlSW671x9r`). MP3s nach `out/goatnews/tN/q_raw.mp3` und `a_raw.mp3`, dann `python scripts/goatnews/split_takes.py tN q_raw.mp3 a_raw.mp3` (prüfen: Sekunden pro Wort ähnlich).
+  3. Einstieg `src/entries/goatnews_tN.tsx` (Vorlage: t14, nutzt `FF.tsx` `makeFF`).
+  4. `bash scripts/goatnews/ff_build.sh tN …` baut alles (vo_duo, lipsync, Ton aus der Beschreibung, Render, Mux, Bogen) und meldet Länge, Musikabstand, Spracherkennung. Danach Bögen ansehen.
+- Folgen t12 (Leerverkauf), t14–t27 (ETF, Dividende, Zinseszins, Inflation, Crash/Bärenmarkt, Stop-Loss, Dax, Hebel, Börsenwert, Aktiensplit, KGV, Zinsen & Aktien, Börsengang, Cost-Average) gibt es schon – Themen nicht doppeln.
+- Hochladen: YouTube-Kategorie `EDUCATION`, Titel = `hook` + ` #shorts`, Caption = `caption` + „Keine Anlageberatung.“ + Hashtags aus `tags`. Ali 29.11.: Finanzfragen **2 pro Tag, 18 und 20 Uhr**.
