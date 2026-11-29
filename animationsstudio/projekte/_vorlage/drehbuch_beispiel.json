@@ -1,0 +1,42 @@
+{
+  "hinweis": "Entwurf des Drehbuch-Formats (Stufe 4). Beschreibt die Stilprobe aus skripte/03_stilprobe.py. Noch nicht ausfuehrbar.",
+  "stil": "folklore_horror",
+  "bildrate": 30,
+  "figuren": {"erzaehler": {"vorlage": "CH_Erzaehler"}},
+  "szenen": [
+    {
+      "id": "sz010_dorfstrasse_nacht",
+      "stimmung": "nacht",
+      "kulisse": {
+        "himmel": "Nacht", "sterne": true, "mond": [-16, 44],
+        "boden": "#232c34",
+        "ebenen": [
+          {"art": "silhouette", "form": "berge", "tiefe": "fern", "hoehe": 11.0, "farbe": "#0b1420"},
+          {"art": "silhouette", "form": "baumreihe", "tiefe": "hintergrund", "hoehe": 3.6, "farbe": "#0d161e"}
+        ],
+        "teile": [
+          {"asset": "EN_Haus_Nacht", "x": -3.3, "tiefe": "mittelgrund"},
+          {"asset": "EN_Haus_Nacht", "x": 4.0, "tiefe": "mittelgrund"},
+          {"asset": "PR_Laterne_Kalt", "x": 1.25, "tiefe": "hinter_spiel"}
+        ],
+        "eigenbewegungen": ["nebel_zieht", "sterne_funkeln", "lampe_flackert"]
+      },
+      "ablauf": [
+        {"bild": 1,  "figur": "erzaehler", "aktion": "gehen", "von_x": -1.05, "nach_x": -0.15, "bis_bild": 75, "ausdruck": "neutral"},
+        {"bild": 76, "figur": "erzaehler", "aktion": "erschrecken"},
+        {"bild": 78, "figur": "erzaehler", "ausdruck": "angst", "blick": 0.0}
+      ],
+      "kamera": [
+        {"bild": 1,  "art": "halten", "bis_bild": 77, "x": 0.25, "z": 2.55, "bildhoehe": 7.4, "preset": "push_in"},
+        {"bild": 78, "art": "sprung", "x": -0.15, "z": 0.98, "bildhoehe": 2.5, "preset": "schock"},
+        {"bild": 79, "art": "wackler", "preset": "wackler_leicht"},
+        {"bild": 88, "art": "halten", "bis_bild": 105, "x": -0.15, "z": 0.98, "bildhoehe": 2.5, "preset": "ruhig"}
+      ],
+      "ton": [
+        {"bild": 1,  "atmosphaere": "night"},
+        {"bild": 76, "effekt": "sting"}
+      ],
+      "uebergang_raus": "abblende"
+    }
+  ]
+}

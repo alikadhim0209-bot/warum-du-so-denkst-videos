@@ -1,0 +1,211 @@
+{
+ "erklaerung": "Zielbereiche fuer die Endabnahme. 'ref' = kleinster und groesster Messwert der drei Referenzvideos, 'toleranz' = erlaubte Ueberschreitung als Anteil der Spanne (mindestens 'min_tol'). Werte ausserhalb = Hinweis, ausserhalb der doppelten Toleranz = Fehler.",
+ "stil": "folklore_horror",
+ "video": {
+  "szenen": {
+   "ref": [
+    29,
+    36
+   ],
+   "toleranz": 0.5,
+   "min_tol": 4,
+   "was": "Anzahl Szenen (durch Abblende oder Schnitt getrennt)"
+  },
+  "szenendauer_median_s": {
+   "ref": [
+    3.92,
+    6.03
+   ],
+   "toleranz": 0.3,
+   "min_tol": 0.5,
+   "was": "typische Szenenlaenge"
+  },
+  "harte_schnitte": {
+   "ref": [
+    6,
+    13
+   ],
+   "toleranz": 0.5,
+   "min_tol": 3,
+   "was": "harte Schnitte (Rest sind Abblenden)"
+  },
+  "abblende_dauer_bilder_median": {
+   "ref": [
+    6.0,
+    7.0
+   ],
+   "toleranz": 1.0,
+   "min_tol": 2,
+   "was": "Dauer einer Abblende in Bildern"
+  },
+  "snaps": {
+   "ref": [
+    7,
+    18
+   ],
+   "toleranz": 0.3,
+   "min_tol": 3,
+   "was": "Kamerasprünge innerhalb von Szenen"
+  },
+  "einstellungen_gesamt": {
+   "ref": [
+    36,
+    47
+   ],
+   "toleranz": 0.4,
+   "min_tol": 5,
+   "was": "Kamera-Einstellungen insgesamt"
+  },
+  "einstellung_dauer_median_s": {
+   "ref": [
+    2.67,
+    3.5
+   ],
+   "toleranz": 0.5,
+   "min_tol": 0.5,
+   "was": "typische Dauer einer Einstellung"
+  },
+  "anteil_einstellungen_mit_zoom": {
+   "ref": [
+    0.4,
+    0.82
+   ],
+   "toleranz": 0.2,
+   "min_tol": 0.08,
+   "was": "Anteil der Einstellungen mit Zoomfahrt"
+  },
+  "wackler": {
+   "ref": [
+    6,
+    8
+   ],
+   "toleranz": 1.0,
+   "min_tol": 3,
+   "was": "Kamerawackler"
+  },
+  "helligkeit_mittel": {
+   "ref": [
+    65.2,
+    94.4
+   ],
+   "toleranz": 0.4,
+   "min_tol": 12,
+   "was": "mittlere Bildhelligkeit (0-255)"
+  },
+  "anteil_dunkler_bilder": {
+   "ref": [
+    0.21,
+    0.66
+   ],
+   "toleranz": 0.2,
+   "min_tol": 0.08,
+   "was": "Anteil dunkler Bilder (Nacht/Innen)"
+  },
+  "kantendichte_median": {
+   "ref": [
+    0.0285,
+    0.0497
+   ],
+   "toleranz": 0.3,
+   "min_tol": 0.006,
+   "was": "Detaildichte (Anteil Kantenpixel)"
+  },
+  "korn_std_median": {
+   "ref": [
+    0.486,
+    0.518
+   ],
+   "toleranz": 1.0,
+   "min_tol": 0.35,
+   "was": "Korn / Rauschen in ruhigen Flaechen"
+  },
+  "flimmern_helligkeit": {
+   "ref": [
+    0.164,
+    0.222
+   ],
+   "toleranz": 1.0,
+   "min_tol": 0.08,
+   "was": "Helligkeitsleben in ruhigen Einstellungen (zu niedrig = totes Bild, zu hoch = Flackern)",
+   "vorlaeufig": true
+  }
+ },
+ "ton": {
+  "lautheit.lufs_integriert": {
+   "ref": [
+    -17.2,
+    -15.4
+   ],
+   "toleranz": 0.5,
+   "min_tol": 1.0,
+   "was": "Gesamtlautheit (LUFS)"
+  },
+  "lautheit.lra_lu": {
+   "ref": [
+    3.7,
+    4.2
+   ],
+   "toleranz": 2.0,
+   "min_tol": 1.5,
+   "was": "Lautheitsumfang (LU)"
+  },
+  "lautheit.true_peak_dbtp": {
+   "ref": [
+    -30.0,
+    -1.0
+   ],
+   "toleranz": 0.0,
+   "min_tol": 0.3,
+   "was": "Spitzenpegel höchstens −1 dBTP (eigenes Ziel; die Referenzen übersteuern teils bis +2,8 dBTP)",
+   "eigenes_ziel": true
+  },
+  "stereo.korrelation_lr": {
+   "ref": [
+    0.953,
+    0.972
+   ],
+   "toleranz": 3.0,
+   "min_tol": 0.05,
+   "was": "Stereo-Korrelation (nahe 1 = fast mono)"
+  },
+  "bett.abstand_zur_sprache_db": {
+   "ref": [
+    6.1,
+    9.5
+   ],
+   "toleranz": 0.5,
+   "min_tol": 2.0,
+   "was": "Abstand Musikbett zur Stimme in Sprechpausen (dB)",
+   "nur_mit_stimme": true
+  },
+  "bett.energieanteil_unter_120hz": {
+   "ref": [
+    0.558,
+    0.8
+   ],
+   "toleranz": 0.5,
+   "min_tol": 0.1,
+   "was": "Bassanteil des Musikbetts"
+  },
+  "sprache.woerter_pro_min_gesamt": {
+   "ref": [
+    141.8,
+    143.2
+   ],
+   "toleranz": 3.0,
+   "min_tol": 6,
+   "was": "Sprechtempo (Woerter pro Minute)",
+   "nur_mit_stimme": true
+  },
+  "sprache.pause_nach_satz_median_s": {
+   "ref": [
+    0.79,
+    0.86
+   ],
+   "toleranz": 2.0,
+   "min_tol": 0.2,
+   "was": "Pause nach Satzende (s)",
+   "nur_mit_stimme": true
+  }
+ }
+}

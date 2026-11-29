@@ -170,3 +170,21 @@ def gitter(name, punkt, nu=8, nv=16, material=None, ort=(0.0, 0.0, 0.0), sammlun
         mesh.materials.append(material)
     (sammlung or bpy.context.scene.collection).objects.link(obj)
     return obj
+
+
+def text(name, inhalt, groesse=0.2, material=None, ort=(0.0, 0.0, 0.0), schrift=None, sammlung=None):
+    """Aufrecht stehender Text (zur Kamera gedreht), mittig ausgerichtet."""
+    import math as _m
+    kurve = bpy.data.curves.new(name, "FONT")
+    kurve.body = inhalt
+    kurve.size = groesse
+    kurve.align_x = "CENTER"
+    if schrift:
+        kurve.font = bpy.data.fonts.load(str(schrift), check_existing=True)
+    obj = bpy.data.objects.new(name, kurve)
+    obj.location = ort
+    obj.rotation_euler = (_m.radians(90), 0.0, 0.0)
+    if material is not None:
+        kurve.materials.append(material)
+    (sammlung or bpy.context.scene.collection).objects.link(obj)
+    return obj

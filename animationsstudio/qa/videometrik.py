@@ -267,6 +267,13 @@ def main():
         "kantendichte_median": round(float(np.median([h["kantendichte"] for h in holds if "kantendichte" in h])), 4) if holds else None,
         "korn_std_median": round(float(np.median([h["korn_std"] for h in holds if h.get("korn_std")])), 3) if any(h.get("korn_std") for h in holds) else None,
         "identische_folgebilder": round(float((diff[1:] < 0.02).mean()), 4)}
+    # Helligkeitsflimmern: zweite Ableitung der mittleren Helligkeit innerhalb ruhiger Einstellungen (flackernde Materialien/Lichter)
+    flim = []
+    for h in holds:
+        seg = lum[h["f0"] + 2: h["f1"] - 2]
+        if len(seg) > 6:
+            flim.append(float(np.abs(seg[2:] - 2 * seg[1:-1] + seg[:-2]).mean()))
+    summary["flimmern_helligkeit"] = round(float(np.median(flim)), 4) if flim else None
     json.dump({"datei": args.video, "meta": meta, "zusammenfassung": summary, "uebergaenge": events, "szenen": scenes}, open(f"{args.out}/{tag}_metrik.json", "w"), indent=1, ensure_ascii=False)
     print(json.dumps({"tag": tag, **summary}, ensure_ascii=False))
 

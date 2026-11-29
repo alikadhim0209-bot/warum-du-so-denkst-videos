@@ -38,7 +38,8 @@
   "anteil_dunkler_bilder": 0.21,
   "kantendichte_median": 0.0497,
   "korn_std_median": 0.518,
-  "identische_folgebilder": 0.0038
+  "identische_folgebilder": 0.0038,
+  "flimmern_helligkeit": 0.2224
  },
  "uebergaenge": [
   {
@@ -297,9 +298,9 @@
     },
     {
      "t": 14.23,
-     "bilder": 8,
+     "bilder": 9,
      "ampl_pct_breite": 0.32,
-     "wechsel": 5
+     "wechsel": 6
     }
    ]
   },

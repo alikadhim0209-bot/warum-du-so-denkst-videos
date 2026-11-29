@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""stilvergleich.py – Endabnahme: vergleicht die Messwerte eines fertigen Videos mit den Referenzbereichen.
+
+    python videometrik.py VIDEO --out qa/berichte --tag NAME
+    python audiometrik.py VIDEO --out qa/berichte --tag NAME [--woerter wortzeiten.json]
+    python stilvergleich.py qa/berichte/NAME            ->  qa/berichte/NAME_endabnahme.md / .json
+
+Liest NAME_metrik.json und NAME_audio.json. Kein Blender noetig.
+"""
+import json, os, sys, time
+
+
+def hole(d, pfad):
+    for teil in pfad.split("."):
+        if not isinstance(d, dict) or teil not in d:
+            return None
+        d = d[teil]
+    return d
+
+
+def bewerte(wert, regel):
+    lo, hi = regel["ref"]
+    tol = max(regel.get("min_tol", 0.0), regel.get("toleranz", 0.0) * (hi - lo))
+    if wert is None:
+        return "fehlt", tol
+    if lo <= wert <= hi:
+        return "im Referenzbereich", tol
+    if lo - tol <= wert <= hi + tol:
+        return "in Toleranz", tol
+    if lo - 2 * tol <= wert <= hi + 2 * tol:
+        return "Hinweis", tol
+    return "FEHLER", tol
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__); return 2
+    basis = sys.argv[1]
+    hier = os.path.dirname(os.path.abspath(__file__))
+    regeln = json.load(open(os.path.join(hier, "referenzbereiche.json"), encoding="utf-8"))
+    met = json.load(open(basis + "_metrik.json", encoding="utf-8")) if os.path.exists(basis + "_metrik.json") else None
+    aud = json.load(open(basis + "_audio.json", encoding="utf-8")) if os.path.exists(basis + "_audio.json") else None
+    zeilen, stati = [], []
+    mit_stimme = bool(aud and str(aud.get("sprache", {}).get("quelle", "")).startswith("Whisper"))
+    for gruppe, daten, quelle in (("video", met["zusammenfassung"] if met else None, "Bild"), ("ton", aud, "Ton")):
+        for key, regel in regeln[gruppe].items():
+            if daten is None:
+                zeilen.append((quelle, regel["was"], "–", f"{regel['ref'][0]} … {regel['ref'][1]}", "nicht gemessen")); stati.append("fehlt"); continue
+            if regel.get("nur_mit_stimme") and not mit_stimme:
+                zeilen.append((quelle, regel["was"], "–", f"{regel['ref'][0]} … {regel['ref'][1]}", "entfaellt (keine Stimme / keine Wortzeiten)")); continue
+            wert = hole(daten, key)
+            status, tol = bewerte(wert, regel)
+            if regel.get("vorlaeufig") and status in ("Hinweis", "FEHLER"):
+                status = "Hinweis (Grenzwert vorlaeufig)"
+            zeilen.append((quelle, regel["was"], "–" if wert is None else f"{wert:g}", f"{regel['ref'][0]:g} … {regel['ref'][1]:g} (±{tol:g})", status)); stati.append(status)
+    meta = met["meta"] if met else {}
+    technik = []
+    if meta:
+        for name, ist, soll in (("Auflösung", f"{meta.get('breite')}×{meta.get('hoehe')}", "1080×1920"), ("Bildrate", f"{meta.get('fps'):g}", "30"), ("Dauer", f"{meta.get('dauer_s'):g} s", "172–178 s"),
+                                ("Video-Codec", meta.get("video_codec"), "h264"), ("Pixel-Format", meta.get("pix_fmt"), "yuv420p")):
+            ok = (ist == soll) or (name == "Dauer" and 172 <= meta.get("dauer_s", 0) <= 178) or (name == "Bildrate" and meta.get("fps") in (30, 60))
+            technik.append((name, ist, soll, "ok" if ok else "FEHLER")); stati.append("ok" if ok else "FEHLER")
+    urteil = "durchgefallen" if any(s == "FEHLER" for s in stati) else ("bestanden mit Hinweisen" if any(s.startswith("Hinweis") or s == "fehlt" for s in stati) else "bestanden")
+    md = [f"# Qualitätsbericht – Stufe Endabnahme", "", f"- Video: `{os.path.basename(basis)}`", f"- Zeitpunkt: {time.strftime('%Y-%m-%d %H:%M:%S')}", f"- Stil: {regeln['stil']}", f"- **Ergebnis: {urteil}**", "",
+          "## Technik", "", "| Merkmal | Ist | Soll | Status |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in technik] + \
+         ["", "## Stilvergleich mit den Referenzen", "", "| Bereich | Merkmal | Ist | Referenzbereich (Toleranz) | Status |", "|---|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} | {e} |" for a, b, c, d, e in zeilen]
+    md += ["", "Lesehilfe: *im Referenzbereich* = zwischen kleinstem und größtem Wert der drei Referenzen; *in Toleranz* = knapp außerhalb; *Hinweis* = ansehen; *FEHLER* = deutlich außerhalb."]
+    open(basis + "_endabnahme.md", "w", encoding="utf-8").write("\n".join(md) + "\n")
+    json.dump({"urteil": urteil, "technik": technik, "zeilen": zeilen}, open(basis + "_endabnahme.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(urteil, "|", sum(1 for s in stati if s == "FEHLER"), "Fehler,", sum(1 for s in stati if s.startswith("Hinweis")), "Hinweise ->", basis + "_endabnahme.md")
+    return 0 if urteil != "durchgefallen" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

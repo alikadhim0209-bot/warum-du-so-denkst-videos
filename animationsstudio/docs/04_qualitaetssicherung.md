@@ -1,0 +1,112 @@
+# 04 · Qualitätssicherung
+
+Stand: 29.11.2026
+
+Grundsatz: **Geprüft wird gemessen, nicht nach Gefühl.** Jede Produktionsstufe endet mit einem Bericht als Markdown und JSON unter `qa/berichte/`. Fällt eine Prüfung durch, liefert das Skript den Rückgabewert 1 – so kann die Produktion später automatisch anhalten.
+
+---
+
+## 1. Die Werkzeuge
+
+| Werkzeug | Prüft | Braucht | Stand |
+|---|---|---|---|
+| `skripte/00_umgebung_pruefen.py` | Rechner: Blender-Version, Render-Engines mit Zeitmessung, ffmpeg, Schriften | Blender | ausgeführt ✅ |
+| `studio/pruefung.py` über `skripte/04_szene_pruefen.py` | eine Blender-Szene (9 Prüfungen, siehe unten) | Blender | ausgeführt ✅ |
+| `skripte/05_pruefung_selbsttest.py` | die Prüfung selbst: baut 18 Fehler ein und kontrolliert, ob sie gefunden werden | Blender | ausgeführt ✅ |
+| `qa/videometrik.py` | fertiges Video: Schnitt, Kamera, Helligkeit, Detaildichte, Korn, Helligkeitsleben | Python, ffmpeg | ausgeführt ✅ |
+| `qa/audiometrik.py` | Tonspur: Lautheit, Stereo, Sprache, Musikbett, Stille-Löcher | Python, ffmpeg | ausgeführt ✅ |
+| `qa/stilvergleich.py` | Endabnahme: Messwerte gegen die Referenzbereiche (`qa/referenzbereiche.json`) | Python | ausgeführt ✅ |
+
+---
+
+## 2. Die elf Fehlerklassen und wie sie erkannt werden
+
+| # | Fehler | Erkennung | Wo | Stand |
+|---|---|---|---|---|
+| 1 | Veränderte Charaktergesichter | Fingerabdruck über Form und Farbe aller Figurenteile gegen `bibliothek/manifest.json`; dazu Regeln: mindestens ein Auge sichtbar, genau ein Mund | Szenenprüfung „Figuren“ | getestet ✅ |
+| 2 | Inkonsistente Kleidung | derselbe Fingerabdruck (jede Umfärbung oder Formänderung ändert ihn) | Szenenprüfung „Figuren“ | getestet ✅ |
+| 3 | Falsche Körperproportionen | Kopf, Mantel, Beine werden an der Figur nachgemessen und mit dem Stilprofil verglichen; ungleichmäßige Skalierung wird abgelehnt | Szenenprüfung „Figuren“ | getestet ✅ |
+| 4 | Fehlerhafte Bewegungen | Gelenkwinkel über alle Bilder gegen Grenzwerte; Figur, die sich fortbewegt, ohne die Beine zu bewegen | Szenenprüfung „Bewegungen“ | getestet ✅ |
+| 5 | Schwebende Objekte | Unterkante jedes stehenden Objekts gegen den Boden (Toleranz 3 cm), auch eingesunkene Objekte | Szenenprüfung „Schwebende Objekte“ | getestet ✅ |
+| 6 | Unnatürliche Animationen | Schrittfrequenz wird aus Weg und Schrittlänge berechnet (Füße rutschen nicht); im fertigen Video: Kennzahlen gegen Referenz | `bewegung.laufe()`, Endabnahme | teilweise ✅ – Ruckeln und Beschleunigung noch nicht geprüft |
+| 7 | Fehlerhafte Kamerabewegungen | Kippen oder Drehen, Bildhöhe außerhalb der Grenzen, zu lange schnelle Fahrten, stehende Kamera; im fertigen Video: Zahl der Sprünge, Einstellungslängen, Zoomanteil | Szenenprüfung „Kamera“, Endabnahme | getestet ✅ |
+| 8 | Flackernde Materialien | verbotene Glanz-Shader; verschiedenfarbige Flächen in gleicher Tiefe übereinander; im fertigen Video: Helligkeitsleben ruhiger Einstellungen | Szenenprüfung „Materialien“, „Flimmergefahr“, Endabnahme | getestet ✅ – Video-Grenzwert vorläufig |
+| 9 | Fehlende Schatten | jede Figur muss einen Bodenschatten haben; Lampen dürfen keine Schlagschatten werfen (Stilregel) | Szenenprüfung „Figuren“, „Licht“ | getestet ✅ |
+| 10 | Unsynchronisierte Lippenbewegungen | **Der Stil hat keinen Lippen-Sync** (gemessen, siehe `01`, Abschnitt 4.2). Die Prüfung wird ersetzt durch: Ausdruck und Geste sitzen höchstens 3 Bilder neben dem Stichwort | geplant für Stufe 5 (braucht Wortzeiten) | **offen** |
+| 11 | Fehlende oder falsche Sounds | Lautheit, Spitzenpegel, Stereobreite, Abstand und Bassanteil des Musikbetts gegen Referenz; geplant: jede Effekt-Marke des Skripts hat ein Tonereignis ±0,15 s | Endabnahme „Ton“ | teilweise ✅ – Marken-Abgleich **offen** |
+
+---
+
+## 3. Die Szenenprüfung im Einzelnen (`studio/pruefung.py`)
+
+| Prüfung | Fehler, wenn … |
+|---|---|
+| Namenssystem | ein Objekt, Material, eine Knotengruppe oder Aktion nicht dem Muster folgt oder eine Kopie (`.001`) ist |
+| Materialien | ein Mesh kein Material hat, ein Material nicht aus der Bibliothek stammt oder einen Glanz-Shader enthält |
+| Figuren | Proportionen abweichen, die Figur verzerrt ist, der Fingerabdruck nicht stimmt, der Schatten fehlt, kein Auge oder nicht genau ein Mund sichtbar ist |
+| Schwebende Objekte | etwas mehr als 3 cm über oder 60 cm unter dem Boden steht |
+| Bewegungen | ein Gelenk seine Grenze überschreitet oder eine Figur gleitet |
+| Kamera | sie gekippt ist, die Bildhöhe außerhalb 0,9–18 m liegt; Hinweis bei überlangen schnellen Fahrten oder völligem Stillstand |
+| Licht | keine Lichtstimmung gesetzt ist, eine Lampe Schlagschatten wirft, mehr als eine Szenenlicht-Gruppe existiert |
+| Flimmergefahr | (Hinweis) verschiedenfarbige Teile in gleicher Tiefe übereinander liegen |
+| Technik | Auflösung, Bildrate oder Farbansicht vom Standard abweichen |
+
+Aufruf:
+
+```
+blender -b projekte/<projekt>/szenen/<szene>.blend -P skripte/04_szene_pruefen.py -- --stufe Animation --name <bericht>
+```
+
+---
+
+## 4. Nachweis: Der Selbsttest
+
+`skripte/05_pruefung_selbsttest.py` baut eine fehlerfreie Szene, fügt je **einen** Fehler ein und prüft, ob die zuständige Prüfung ihn meldet. Ergebnis vom 29.11.2026 (`qa/berichte/selbsttest.md`):
+
+- fehlerfreie Ausgangsszene: **bestanden**
+- eingebaute Fehler erkannt: **18 von 18**
+
+Getestet wurden: Kopf vergrößert · Mantel umgefärbt · Auge verschoben · Figur verzerrt · Laterne angehoben · Schatten gelöscht · Kamera gekippt · Kamera zu weit · Glanz-Shader · Schlagschatten · Querformat · gleitende Figur · verdrehtes Bein · zweite Szenenlicht-Gruppe · zwei Münder · fehlende Lichtstimmung · falscher Name · Arm in gleicher Tiefe wie Mantel.
+
+Der Selbsttest wird nach jeder Änderung an Figur oder Prüfung wiederholt.
+
+---
+
+## 5. Die Endabnahme (`qa/stilvergleich.py`)
+
+Ein fertiges Video wird genauso vermessen wie die Referenzen und mit deren Wertebereich verglichen.
+
+```
+python qa/videometrik.py VIDEO --out qa/berichte --tag NAME
+python qa/audiometrik.py VIDEO --out qa/berichte --tag NAME [--woerter wortzeiten.json]
+python qa/stilvergleich.py qa/berichte/NAME
+```
+
+Bewertung je Merkmal: *im Referenzbereich* · *in Toleranz* · *Hinweis* · *FEHLER*.
+
+**Eigene Ziele statt Referenzwert** gelten bei zwei Merkmalen: Auflösung (1080 × 1920 statt 720 × 1280) und Spitzenpegel (höchstens −1 dBTP; die Referenzen übersteuern teils). Deshalb „fallen“ die Referenzvideos in genau diesen zwei Punkten durch – das ist beabsichtigt.
+
+**Erste Anwendung:** mein bisheriges Mittagsfrau-Video. Ergebnis: durchgefallen, 5 Fehler und 7 Hinweise. Die Auswertung steht in `07_lueckenanalyse.md`.
+
+---
+
+## 6. Berichte je Produktionsstufe
+
+| Stufe | Bericht | Vorhanden |
+|---|---|---|
+| 0 Umgebung | `qa/berichte/umgebung.md` | ja |
+| 1 Bibliothek | `qa/berichte/selbsttest.md`, Figurenblatt `docs/bilder/B01_figurenblatt.png` | ja |
+| 4 Layout | `qa/berichte/stilprobe_layout.md` | ja (Stilprobe: bestanden) |
+| 5 Animation | `qa/berichte/stilprobe_animation.md` | ja (Stilprobe: bestanden) |
+| 8 Endabnahme | `qa/berichte/<name>_endabnahme.md` | ja (Referenzen und Mittagsfrau) |
+| 2 Drehbuch, 3 Stimme, 6 Render, 7 Ton | – | geplant, siehe `06_implementierungsplan.md` |
+
+---
+
+## 7. Grenzen der Prüfung – ehrlich benannt
+
+1. **Schönheit wird nicht gemessen.** Die Prüfung findet Abweichungen von Regeln, kein „sieht nicht gut aus“. Dafür gibt es Figurenblatt und Stilprobe zur Sichtkontrolle.
+2. **Der Fingerabdruck prüft die Bauform,** nicht das gerenderte Bild. Ein Vergleich gerenderter Gesichter mit dem Figurenblatt ist für Stufe 6 geplant.
+3. **Die Grenzwerte der Endabnahme** stützen sich auf nur drei Referenzen. Die Toleranzen sind deshalb großzügig und werden mit jedem geprüften Video nachgeschärft.
+4. **Das Helligkeitsleben** ist ein neues Maß; sein Grenzwert ist vorläufig.
+5. **Effektarten** (ist das wirklich ein Klopfen?) kann keine der Prüfungen beurteilen – nur, ob zur Marke ein Ereignis vorhanden ist.

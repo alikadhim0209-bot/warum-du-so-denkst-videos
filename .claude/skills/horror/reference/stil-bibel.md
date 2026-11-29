@@ -1,5 +1,12 @@
 # Stil-Bibel – „Folklore-Horror-Short“ (1:1 aus 3 Referenzvideos vermessen)
 
+> **Korrekturen vom 29.11.2026** (Nachmessung, siehe `animationsstudio/docs/01_referenzanalyse.md` und `07_lueckenanalyse.md`):
+> - Abblende: 4 Bilder ab + 4 Bilder auf (0,27 s) bis auf 25 % Resthelligkeit – nicht 0,45 s.
+> - Korn: in den Referenzen praktisch nicht vorhanden (0,5 von 255 Stufen) – das eingebaute Papierkorn ist zu stark.
+> - Schnitt: 29–36 Szenen; innerhalb einer Szene springt die Kamera auf neue Ausschnitte (7–18 Sprünge je Video), statt jedes Mal abzublenden.
+> - Effekte: 17–24 deutliche Akzente je Video; das Musikbett hat einen Verlauf (leise in ruhigen Passagen, laut im Höhepunkt) und ist fast mono.
+> Die Abschnitte zu Skript, Titelkarte und Untertiteln gelten unverändert.
+
 Quelle der Messwerte: drei Referenz-Shorts (Pocong / Hachishakusama / Teke Teke), je 720×1280, 30 fps,
 175,2 s / 177,2 s / 175,4 s. Alle Zahlen unten sind gemessen (Whisper-Wortzeiten, Frame-Analyse,
 Spektralanalyse, EBU-R128). Wo „Soll“ steht, ist das die verbindliche Vorgabe für neue Videos.

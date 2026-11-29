@@ -1,0 +1,59 @@
+{
+ "stufe": "Animation",
+ "szene": "sz010_dorfstrasse_nacht",
+ "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/_stilprobe/stilprobe.blend",
+ "zeit": "2026-11-29 03:10:17",
+ "blender": "5.2.5 LTS",
+ "bildbereich": [
+  1,
+  105
+ ],
+ "pruefungen": [
+  {
+   "titel": "Namenssystem",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Materialien",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Schwebende Objekte",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Bewegungen",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Kamera",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Licht",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Flimmergefahr",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Technik",
+   "status": "ok",
+   "meldungen": []
+  }
+ ],
+ "ergebnis": "bestanden"
+}

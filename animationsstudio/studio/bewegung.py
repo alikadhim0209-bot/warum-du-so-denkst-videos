@@ -177,3 +177,14 @@ def laufe(rig, x0, x1, bild0, bild1, aktion="AN_Gehen", tiefe=None):
     tempo = zyklen * L / max(1, bild1 - bild0)
     st = spiele(rig, act, bild0, zyklen, tempo, halten=False)
     return {"schritte_pro_s": round(2 * zyklen / ((bild1 - bild0) / bpy.context.scene.render.fps), 2), "tempo": round(tempo, 2), "streifen": st.name}
+
+
+def pose_aus_aktion(rig, aktion, bild):
+    """Stellt die Figur in die Pose, die eine Aktion an einem bestimmten Bild hat (fuer Standbilder und Figurenblaetter)."""
+    act = bpy.data.actions[aktion] if isinstance(aktion, str) else aktion
+    for fc in _kurven(act, rig):
+        try:
+            ziel = rig.path_resolve(fc.data_path)
+        except ValueError:
+            continue
+        ziel[fc.array_index] = fc.evaluate(bild)
