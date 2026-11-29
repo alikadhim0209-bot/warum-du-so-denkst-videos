@@ -46,6 +46,8 @@ SUITEN = {
                    "prueft": "Bildrandregel fuer Muetze, Bommel, Hut, Haare, Hoerner an echten Figuren", "seit": "A12"},
     "kamera": {"skript": "qa/kameramessung_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/kameramessung_auftrag12.json",
                "prueft": "Kameramessung (qa/videometrik.py) an Clips mit bekannter Kamerabewegung", "seit": "A12"},
+    "a10demo": {"skript": "qa/a10_demo_wiederholen.py", "laeuft": "Blender + Python", "protokoll": "qa/berichte/a10_demo_wiederholung_a12.json",
+                "prueft": "alter Weg (skripte/12, OPTIONEN_A10, Regelstand a11) = eingecheckte Demo aus Auftrag 10", "seit": "A12 (in A11 von Hand)"},
     "abstand": {"skript": "qa/abstand_abgleich_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/abstand_abgleich_selbsttest.json",
                 "prueft": "Figurenabstand, Abgleich gemessene gegen gebaute Kamera", "seit": "A12"},
 }
@@ -256,6 +258,8 @@ def einordnen_a12(suite, name):
         return (F if meldet and not still else A, "videoanalyse.kopfumriss an echter Figur (a12)", "Kopfbedeckung oder Haare angeschnitten")
     if suite == "kamera":
         return (FU, "videometrik: Kamerabewegung erkennen (" + name.split(": ", 1)[-1] + ")", "-")
+    if suite == "a10demo":
+        return (U, "alter Weg skripte/12 = Demo aus Auftrag 10", "-")
     if suite == "abstand":
         if name.startswith("Abgleich: SOLL") or "zaehlen" in name:
             return (L, "Messwerkzeug: Grundlage", "-")
@@ -323,7 +327,8 @@ def main():
         for n in E.get(suite, {}):
             if n not in namen:
                 fehlt_protokoll.append(f"{suite}: {n}")
-    zaehl = lambda xs: dict(sorted(((k, xs.count(k)) for k in set(xs)), key=lambda kv: -kv[1]))
+    zaehl = lambda xs: dict(sorted(((k, xs.count(k)) for k in set(xs)), key=lambda kv: (-kv[1], kv[0])))   # Auftrag 12: bei gleicher Zahl nach Name – sonst
+    #                                                                                               wechselt die Reihenfolge von Lauf zu Lauf (Mengen sind ungeordnet)
     fehler_tests = [f for f in faelle if f["art"] == F]
     regeln = sorted({f["regel"] for f in faelle})
     fehlerarten = sorted({f["fehlerart"] for f in fehler_tests})

@@ -144,7 +144,8 @@ def main():
              f"Helligkeitsleben-Referenz der Vorlagen: {REFERENZ[0]}–{REFERENZ[1]} (fertiges Video mit Figuren und Kompression; hier: nur Kulisse, ohne Kompression).", "",
              "| Clip | Helligkeitsleben | bewegte Fläche | Bewegungen sichtbar / eingetragen (Einzeltest) | Szenenprüfung |", "|---|---|---|---|---|"]
         for tag, e in ergebnisse.items():
-            z.append(f"| {tag} | {e['helligkeitsleben']:.3f} | {100 * e['bewegte_flaeche']:.1f} % | {e['gruppen_sichtbar']} / {e['gruppen_gesamt']} | {e['pruefung']} |")
+            hl = "–" if e["helligkeitsleben"] is None else f"{e['helligkeitsleben']:.3f}"      # None: zu wenige dichte Bilder (Auftrag 12: kurze Proben mit --bilder 8)
+            z.append(f"| {tag} | {hl} | {100 * e['bewegte_flaeche']:.1f} % | {e['gruppen_sichtbar']} / {e['gruppen_gesamt']} | {e['pruefung']} |")
         if any("gruppen_deutlich" in e for e in ergebnisse.values()):
             z += ["", "## Strengerer Massstab (Auftrag 11): deutlich sichtbar innerhalb von 2 Sekunden", "",
                   "Je Bewegung (Einzeltest) vier Zeitfenster von 2 s (Beginn 0 / 5 / 15 / 30 s): *deutlich* = mindestens 0,5 % des Bildes (288 von 57 600",

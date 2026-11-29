@@ -15,7 +15,8 @@ Aus der Vermessung (SOLL):
     je Einstellung Zoom in %/s (Bildhoehe am Anfang / am Ende) und seitliche Fahrt in %/s der Bildbreite auf der Spielebene
 Abgleich (Bildnummer im Video = Bildnummer der Szene - 1 + versatz):
     je gemessener Einstellung die SOLL-Einstellung mit der groessten Ueberlappung; "passt", wenn die Art des Zooms (Push-in, Pull-out,
-    keiner; Grenze 0,3 %/s) uebereinstimmt und die Zoomrate um hoechstens 0,5 %/s abweicht.
+    keiner; Grenze 0,3 %/s) uebereinstimmt und die Zoomrate um hoechstens 0,5 %/s abweicht. Nur als Angabe: "seitlich mehr als gebaut"
+    (gemessene seitliche Bewegung ueber 1 %/s groesser als die der Kamera – dann hat die Messung meist eine Figur erfasst).
     je SOLL-Sprung ein gemessener Sprung in der Naehe (6 Bilder) – sonst "uebersehen"; ein gemessener Sprung ohne SOLL-Sprung = "falsch".
 Rueckgabe 1, wenn eine Zoom-Art nicht passt oder ein Sprung uebersehen bzw. falsch gemeldet wurde.
 """
@@ -86,8 +87,9 @@ def main():
     soll, soll_spr, fps = soll_aus_vermessung(ordner, versatz)
     m = json.load(open(metrik_pfad, encoding="utf-8"))
     n_video = int(round(m["meta"]["dauer_s"] * m["meta"]["fps"]))
-    soll = [e for e in soll if e["f0"] < n_video - 6]                       # das Video kann kuerzer sein als die Szenen (Sperre)
-    soll_spr = [s for s in soll_spr if s["f1"] < n_video]
+    # das Video kann kuerzer sein als die Szenen (Sperre) oder nur ein Ausschnitt (Probeclip mit --versatz): nur was im Video liegt, zaehlt
+    soll = [dict(e, f0=max(0, e["f0"]), f1=min(n_video - 1, e["f1"])) for e in soll if e["f0"] < n_video - 6 and e["f1"] > 6]
+    soll_spr = [s for s in soll_spr if 0 <= s["f0"] and s["f1"] < n_video]
     halte = [h for s in m["szenen"] for h in s["halte"]]
     snaps = [x for s in m["szenen"] for x in s["snaps"]]
     zeilen = []
@@ -107,6 +109,8 @@ def main():
                       "abweichung_zoom_pct_s": round(h["zoom_pct_s"] - best["zoom_pct_s"], 2),
                       "abweichung_seite_pct_s": None if h.get("pan_x_pct_s") is None else round(h["pan_x_pct_s"] - best["fahrt_x_pct_s"], 2),
                       "urteil": "passt" if ok_art and ok_wert else ("Zoom-ART FALSCH" if not ok_art else "Zoomrate weicht ab")})
+            # seitlich: nur als Angabe (bei einer Fahrt wandern die Bildebenen verschieden weit; SOLL gilt fuer die Spielebene)
+            z["seitlich_groesser_als_gebaut"] = bool(h.get("pan_x_pct_s") is not None and abs(h["pan_x_pct_s"]) > abs(best["fahrt_x_pct_s"]) + 1.0)
         zeilen.append(z)
     nah = lambda s, liste: any(x["f0"] <= s["f1"] + NAEHE and x["f1"] >= s["f0"] - NAEHE for x in liste)
     uebersehen = [s for s in soll_spr if not nah(s, snaps)]
@@ -120,6 +124,7 @@ def main():
            "abgleich": zeilen, "spruenge_uebersehen": uebersehen, "spruenge_falsch": falsch,
            "zoomart_falsch": sum(z["urteil"] == "Zoom-ART FALSCH" for z in zeilen), "zoomrate_weicht_ab": sum(z["urteil"] == "Zoomrate weicht ab" for z in zeilen),
            "ohne_messwert": sum(z["urteil"] == "ohne Messwert" for z in zeilen),
+           "seitlich_groesser_als_gebaut": sum(bool(z.get("seitlich_groesser_als_gebaut")) for z in zeilen),
            "abweichung_zoom_pct_s_max": max((abs(z["abweichung_zoom_pct_s"]) for z in gemessen), default=None)}
     out["urteil"] = "stimmt ueberein" if not (out["zoomart_falsch"] or uebersehen or falsch or out["ohne_messwert"]) else "weicht ab"
     if aus:
@@ -127,7 +132,8 @@ def main():
     print(f"KAMERA-ABGLEICH {name} ({out['verfahren']}): {out['urteil']} – SOLL {len(soll)} Einstellungen, {len(soll_spr)} Spruenge, Zoomanteil {out['soll']['anteil_mit_zoom']} | "
           f"gemessen {len(halte)} Einstellungen, {len(snaps)} Spruenge, Zoomanteil {out['gemessen']['anteil_mit_zoom']}")
     for z in zeilen:
-        print(f"   {z['f0']:4d}-{z['f1']:4d} {z['messung']:14s} gemessen {z['gemessen_zoom_pct_s']} %/s, SOLL {z.get('soll_zoom_pct_s')} %/s -> {z['urteil']}" + (" (unsicher)" if z["unsicher"] else ""))
+        print(f"   {z['f0']:4d}-{z['f1']:4d} {z['messung']:14s} Zoom gemessen {z['gemessen_zoom_pct_s']} %/s, SOLL {z.get('soll_zoom_pct_s')} %/s -> {z['urteil']}" + (" (unsicher)" if z["unsicher"] else "")
+              + (f"; seitlich gemessen {z['gemessen_seite_pct_s']} %/s, gebaut {z.get('soll_fahrt_x_pct_s')} %/s: MEHR ALS GEBAUT (bewegte Figur?)" if z.get("seitlich_groesser_als_gebaut") else ""))
     for s in uebersehen:
         print(f"   Sprung {s['f0']}-{s['f1']} UEBERSEHEN")
     for s in falsch:

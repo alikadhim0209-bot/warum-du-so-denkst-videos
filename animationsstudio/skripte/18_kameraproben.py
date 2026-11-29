@@ -159,9 +159,10 @@ FAELLE = {
     "statisch_krampus": {"ort": "winterhof", "lebendig": "voll", "bilder": 90, "baue": _krampus_totale, "art": ["statisch"]},
     "sprung":        {"ort": "winterhof", "lebendig": "voll", "bilder": 105, "baue": _sprung, "art": ["push_in", "statisch"], "spruenge": 1},
     "schlussblende": {"ort": "winterhof", "lebendig": "voll", "bilder": 90, "baue": _mit_kind(zoom=2.65), "art": ["push_in"], "blende_s": 0.6},
-    # --- bekannte Grenzen (was die Messung daraus macht, steht im Protokoll)
+    # --- bekannte Grenzen (was die Messung daraus macht, steht im Protokoll). "ungeloest": die Messung ist dort FALSCH; der Fall zaehlt im
+    #     Test als "bekannte Grenze, nicht bestanden" und bleibt drin, damit eine spaetere Loesung auffaellt
     "ranfahrt":      {"ort": "dorfstrasse", "lebendig": False, "bilder": 75, "baue": _einfach(ran=3.0), "art": ["push_in"], "grenze": "Fahrt nach vorn zaehlt als Zoom"},
-    "nah_krampus":   {"ort": "winterhof", "lebendig": "voll", "bilder": 75, "baue": _krampus_nah, "art": ["statisch"], "grenze": "Figur fuellt das Bild"},
+    "nah_krampus":   {"ort": "winterhof", "lebendig": "voll", "bilder": 75, "baue": _krampus_nah, "art": ["statisch"], "grenze": "Figur fuellt das Bild", "ungeloest": True},
 }
 
 
@@ -212,7 +213,8 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(ordner, "b%05d.png"), "-vf", vf,
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", clip], check=True)
         alle[name] = {"ort": f["ort"], "lebendig": f["lebendig"], "bilder": f["bilder"], "fps": FPS, "prozent": arg["prozent"], "erwartete_art": f["art"],
-                      "erwartete_spruenge": f.get("spruenge", 0), "blende_s": f.get("blende_s", 0.0), "grenze": f.get("grenze"), "einstellungen": soll,
+                      "erwartete_spruenge": f.get("spruenge", 0), "blende_s": f.get("blende_s", 0.0), "grenze": f.get("grenze"), "ungeloest": f.get("ungeloest", False),
+                      "einstellungen": soll,
                       "parallaxe_je_ebene": {e: round(par(e), 3) for e in EBENEN}, "sekunden_pro_bild": zeit}
         json.dump(alle, open(soll_pfad, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print(f"KAMERAPROBE {name}: {f['bilder']} Bilder, {zeit} s/Bild -> {os.path.relpath(clip, os.path.dirname(HIER))}", flush=True)

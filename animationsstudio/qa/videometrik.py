@@ -42,8 +42,8 @@ Dazu je Einstellung die Art der Kamerabewegung ("bewegung": statisch, push_in, p
     seitlich  mehr als 0,3 %/s der Bildbreite bzw. -hoehe.
               "schwenk" = alle Bildebenen wandern gleich weit (die Kamera dreht sich bzw. das ganze Bild wird verschoben),
               "fahrt"   = die Ebenen wandern verschieden weit (Parallaxe: die Kamera faehrt seitlich bzw. hoch; mindestens zwei
-                          Bildkacheln wandern um mehr als 5 % anders als die uebrigen). Im Studio ist der "Schwenk" der
-                          Kameramodule eine solche Fahrt.
+                          Bildkacheln wandern um mehr als 5 % anders als die uebrigen, oder eine um mehr als 30 %). Im Studio ist
+                          der "Schwenk" der Kameramodule eine solche Fahrt.
 Geprueft an Clips mit genau bekannter Kamera: skripte/18_kameraproben.py + qa/kameramessung_selbsttest.py; an eigenen Videos gegen
 die gebaute Kamera: qa/kamera_abgleich.py.
 Bekannte Grenzen (nicht behoben):
@@ -67,6 +67,8 @@ ZOOM_GRENZE = 0.3          # %/s Massstab: ab hier zaehlt eine Einstellung als Z
 SEITE_GRENZE = 0.3         # %/s der Bildbreite bzw. -hoehe: ab hier zaehlt eine seitliche Kamerabewegung
 PARALLAXE_GRENZE = 0.05    # Kacheln: weicht die Verschiebung von mindestens ZWEI Kacheln um mehr als 5 % von der mittleren ab -> "fahrt",
                            # sonst "schwenk" (gemessen: Schwenk 0,3 bis 1 %, Fahrt ab 15 % – benachbarte Tiefenebenen des Studios liegen 8 bis 25 % auseinander)
+PARALLAXE_EINZELN = 0.30   # ... oder EINE Kachel um mehr als 30 %: so viel anders wandert nur eine Ebene in ganz anderer Tiefe (Vordergrund gegen
+                           # Haeuser: 50 %) – Messrauschen erreicht das nicht (gemessen unter 1 %). Eine einzelne Kachel kann auch eine Figur sein.
 PARALLAXE_GRENZE_BAENDER = 0.15   # Merkmalsvergleich (nur drei Hoehenbaender, ungenauer): Unterschied der Baender, bezogen auf das schnellste
 RASTER = (6, 10, 3)        # Treffer nach Flaeche: 6 x 10 Bildfelder, hoechstens 3 Treffer je Feld
 KACHELN = (3, 5)           # Kacheln des Uebersichtsbilds (180 x 320) fuer die Bewegung von Bild zu Bild
@@ -490,7 +492,10 @@ def bewegungsart(h, secs):
             v = np.array([k_[2 if quer else 3] for k_ in kach], float)
             mitte = float(np.median(v))
             if abs(mitte) / secs > SEITE_GRENZE:
-                par = round(float(np.sort(np.abs(v - mitte))[-2]) / abs(mitte), 3)
+                abw = np.sort(np.abs(v - mitte)) / abs(mitte)
+                par = round(float(abw[-2]), 3)
+                if par <= grenze and float(abw[-1]) > PARALLAXE_EINZELN:
+                    par = round(float(abw[-1]), 3)                # eine einzelne, aber deutlich anders wandernde Kachel
         else:
             v = list((h["band_dx_ohne_zoom_pct"] if quer or not h.get("band_dy_ohne_zoom_pct") else h["band_dy_ohne_zoom_pct"]).values())
             schnell = max((abs(x) for x in v), default=0.0)
@@ -703,7 +708,7 @@ def main():
                         "snaps_ohne_merkmalsvergleich": sum(1 for x in snaps if x.get("messung") in ("bildfolge", "direkt")),
                         "spruenge_verworfen": sum(len(s.get("spruenge_verworfen", [])) for s in scenes), "bewegungsarten": dict(sorted(arten.items()))})
         kopf["verfahren"] = "a12"
-        kopf["schwellen"] = {"zoom_pct_s": ZOOM_GRENZE, "seite_pct_s": SEITE_GRENZE, "parallaxe": PARALLAXE_GRENZE, "parallaxe_baender": PARALLAXE_GRENZE_BAENDER, "raster": list(RASTER),
+        kopf["schwellen"] = {"zoom_pct_s": ZOOM_GRENZE, "seite_pct_s": SEITE_GRENZE, "parallaxe": PARALLAXE_GRENZE, "parallaxe_einzelne_kachel": PARALLAXE_EINZELN, "parallaxe_baender": PARALLAXE_GRENZE_BAENDER, "raster": list(RASTER),
                              "sprung_tempo_anteil_breite_je_bild": SPRUNG_TEMPO, "messbar_min": MESSBAR_MIN,
                              "direkt_breite": DIREKT_BREITE, "direkt_schritt": DIREKT_SCHRITT, "direkt_gut": DIREKT_GUT}
     json.dump({**kopf, "zusammenfassung": summary, "uebergaenge": events, "szenen": scenes}, open(f"{args.out}/{tag}_metrik.json", "w"), indent=1, ensure_ascii=False)

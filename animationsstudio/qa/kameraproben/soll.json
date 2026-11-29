@@ -1,0 +1,1161 @@
+{
+ "statisch": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "statisch"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 1.87,
+  "ungeloest": false
+ },
+ "push_in": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0756,
+    "zoom_pct_s": 3.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 1.83,
+  "ungeloest": false
+ },
+ "pull_out": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "pull_out"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 0.9634,
+    "zoom_pct_s": -1.5,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 2.04,
+  "ungeloest": false
+ },
+ "schwenk": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "schwenk"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": 6.66,
+     "spiel": 6.66,
+     "hinter_spiel": 6.66,
+     "mittelgrund": 6.66,
+     "hintergrund": 6.66,
+     "fern": 6.66,
+     "himmel": 6.66
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    },
+    "drehung_grad": 1.073
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.4,
+  "ungeloest": false
+ },
+ "fahrt": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "fahrt"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -7.99,
+     "spiel": -6.66,
+     "hinter_spiel": -6.15,
+     "mittelgrund": -5.33,
+     "hintergrund": -4.0,
+     "fern": -2.22,
+     "himmel": -0.78
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.66,
+  "ungeloest": false
+ },
+ "zoom_schwenk": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in+schwenk"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0756,
+    "zoom_pct_s": 3.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": 6.66,
+     "spiel": 6.66,
+     "hinter_spiel": 6.66,
+     "mittelgrund": 6.66,
+     "hintergrund": 6.66,
+     "fern": 6.66,
+     "himmel": 6.66
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    },
+    "drehung_grad": 1.073
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 2.0,
+  "ungeloest": false
+ },
+ "zoom_fahrt": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in+fahrt"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0756,
+    "zoom_pct_s": 3.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -7.99,
+     "spiel": -6.66,
+     "hinter_spiel": -6.15,
+     "mittelgrund": -5.33,
+     "hintergrund": -4.0,
+     "fern": -2.22,
+     "himmel": -0.78
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 2.34,
+  "ungeloest": false
+ },
+ "pull_out_fahrt": {
+  "ort": "gasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "pull_out+fahrt"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 0.9634,
+    "zoom_pct_s": -1.5,
+    "dx_pct_je_ebene": {
+     "vordergrund": 7.99,
+     "spiel": 6.66,
+     "hinter_spiel": 6.15,
+     "mittelgrund": 5.33,
+     "hintergrund": 4.0,
+     "fern": 2.22,
+     "himmel": 0.78
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 2.12,
+  "ungeloest": false
+ },
+ "ruhig": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0149,
+    "zoom_pct_s": 0.6,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.1,
+  "ungeloest": false
+ },
+ "fast_statisch": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "statisch"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0037,
+    "zoom_pct_s": 0.15,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.27,
+  "ungeloest": false
+ },
+ "fahrt_hoch": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "fahrt"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 5.92,
+     "spiel": 4.93,
+     "hinter_spiel": 4.55,
+     "mittelgrund": 3.95,
+     "hintergrund": 2.96,
+     "fern": 1.64,
+     "himmel": 0.58
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 5.8,
+  "ungeloest": false
+ },
+ "verfolgung": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "fahrt"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -35.52,
+     "spiel": -29.6,
+     "hinter_spiel": -27.32,
+     "mittelgrund": -23.68,
+     "hintergrund": -17.76,
+     "fern": -9.87,
+     "himmel": -3.48
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 4.57,
+  "ungeloest": false
+ },
+ "statisch_gasse": {
+  "ort": "gasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "statisch"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 4.04,
+  "ungeloest": false
+ },
+ "push_in_gasse": {
+  "ort": "gasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0756,
+    "zoom_pct_s": 3.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.82,
+  "ungeloest": false
+ },
+ "statisch_schnee": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "statisch"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 4.27,
+  "ungeloest": false
+ },
+ "push_in_kind": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 90,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 90,
+    "sekunden": 2.967,
+    "zoom": 1.0807,
+    "zoom_pct_s": 2.65,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.17,
+  "ungeloest": false
+ },
+ "fahrt_kind": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 90,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "fahrt"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 90,
+    "sekunden": 2.967,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -9.61,
+     "spiel": -8.01,
+     "hinter_spiel": -7.39,
+     "mittelgrund": -6.41,
+     "hintergrund": -4.81,
+     "fern": -2.67,
+     "himmel": -0.94
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.01,
+  "ungeloest": false
+ },
+ "statisch_krampus": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 90,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "statisch"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 90,
+    "sekunden": 2.967,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.31,
+  "ungeloest": false
+ },
+ "sprung": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 105,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in",
+   "statisch"
+  ],
+  "erwartete_spruenge": 1,
+  "blende_s": 0.0,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 46,
+    "sekunden": 1.5,
+    "zoom": 1.0453,
+    "zoom_pct_s": 3.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   },
+   {
+    "bild0": 60,
+    "bild1": 105,
+    "sekunden": 1.5,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.23,
+  "ungeloest": false
+ },
+ "schlussblende": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 90,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.6,
+  "grenze": null,
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 90,
+    "sekunden": 2.967,
+    "zoom": 1.0807,
+    "zoom_pct_s": 2.65,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.19,
+  "ungeloest": false
+ },
+ "ranfahrt": {
+  "ort": "dorfstrasse",
+  "lebendig": false,
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "push_in"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": "Fahrt nach vorn zaehlt als Zoom",
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0756,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    },
+    "zoom_je_ebene": {
+     "vordergrund": 1.0922,
+     "spiel": 1.0756,
+     "hinter_spiel": 1.0694,
+     "mittelgrund": 1.0596,
+     "hintergrund": 1.044,
+     "fern": 1.024,
+     "himmel": 1.0083
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 2.86,
+  "ungeloest": false
+ },
+ "nah_krampus": {
+  "ort": "winterhof",
+  "lebendig": "voll",
+  "bilder": 75,
+  "fps": 30,
+  "prozent": 50,
+  "erwartete_art": [
+   "statisch"
+  ],
+  "erwartete_spruenge": 0,
+  "blende_s": 0.0,
+  "grenze": "Figur fuellt das Bild",
+  "einstellungen": [
+   {
+    "bild0": 1,
+    "bild1": 75,
+    "sekunden": 2.467,
+    "zoom": 1.0,
+    "zoom_pct_s": 0.0,
+    "dx_pct_je_ebene": {
+     "vordergrund": -0.0,
+     "spiel": -0.0,
+     "hinter_spiel": -0.0,
+     "mittelgrund": -0.0,
+     "hintergrund": -0.0,
+     "fern": -0.0,
+     "himmel": -0.0
+    },
+    "dy_pct_je_ebene": {
+     "vordergrund": 0.0,
+     "spiel": 0.0,
+     "hinter_spiel": 0.0,
+     "mittelgrund": 0.0,
+     "hintergrund": 0.0,
+     "fern": 0.0,
+     "himmel": 0.0
+    }
+   }
+  ],
+  "parallaxe_je_ebene": {
+   "vordergrund": 1.2,
+   "spiel": 1.0,
+   "hinter_spiel": 0.923,
+   "mittelgrund": 0.8,
+   "hintergrund": 0.6,
+   "fern": 0.333,
+   "himmel": 0.118
+  },
+  "sekunden_pro_bild": 3.47,
+  "ungeloest": true
+ }
+}

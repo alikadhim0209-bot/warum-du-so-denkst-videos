@@ -1,0 +1,101 @@
+{
+ "tests": [
+  {
+   "test": "Abstand: zwei Figuren 2 m auseinander -> bestanden, keine Deckung",
+   "ok": true,
+   "info": "bestanden"
+  },
+  {
+   "test": "Abstand: breites Monster (Arme, Rute) 0,9 m neben dem Kind, Kaesten ueberdecken sich ganz -> Hinweis 'beruehren sich', kein FEHLER (die Koerperkerne sind getrennt)",
+   "ok": true,
+   "info": "Hinweis Kasten 1.0 Kern 0.372 m"
+  },
+  {
+   "test": "Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'",
+   "ok": true,
+   "info": "FEHLER Abstand 0.3 Kern 0.372 m"
+  },
+  {
+   "test": "Abstand: Koepfe ueberdecken sich -> FEHLER",
+   "ok": true,
+   "info": "0.6"
+  },
+  {
+   "test": "Abstand: Figuren streifen sich (20 % der Breite) -> Hinweis, kein Fehler",
+   "ok": true,
+   "info": "Hinweis 0.2"
+  },
+  {
+   "test": "Abstand: Deckung nur 5 Bilder lang (0,17 s) -> ok (kuerzer als 0,33 s)",
+   "ok": true,
+   "info": "ok"
+  },
+  {
+   "test": "Abstand: Monster erst ab Bild 31 erschienen -> nur die gemeinsamen 30 Bilder zaehlen",
+   "ok": true,
+   "info": "30"
+  },
+  {
+   "test": "Abstand: zweite Figur ausserhalb des Bildes -> kein Paar, bestanden",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "Abstand, echte Daten: Geschichte C (Krampus haelt 0,9 m Abstand, sein Arm liegt ueber dem Kind; beide Monster 0,94 m auseinander) -> zwei Hinweise, kein FEHLER",
+   "ok": true,
+   "info": "FIGURENABSTAND vermessung: bestanden mit Hinweisen – 2 Paar(e), 0 Fehler, 2 Hinweis(e)"
+  },
+  {
+   "test": "Abgleich: SOLL aus der Vermessung: 2 Einstellungen (Push-in, kein Zoom), 1 Sprung",
+   "ok": true,
+   "info": "[[0, 59, 3.04], [73, 149, 0.0]]"
+  },
+  {
+   "test": "Abgleich: Messung trifft alles -> stimmt ueberein",
+   "ok": true,
+   "info": "stimmt ueberein"
+  },
+  {
+   "test": "Abgleich: Push-in als 'kein Zoom' gemessen -> Zoom-ART FALSCH",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "test": "Abgleich: Einstellung ohne Messwert -> weicht ab (so entstand '0 % Zoomfahrten')",
+   "ok": true,
+   "info": "1"
+  },
+  {
+   "test": "Abgleich: Sprung nicht gemessen -> 'uebersehen', die Einstellung darueber hat keine SOLL-Einstellung",
+   "ok": true,
+   "info": "[{'szene': 't', 'f0': 60, 'f1': 73}]"
+  },
+  {
+   "test": "Abgleich: zusaetzlicher Sprung gemessen, wo die Kamera steht -> 'falsch gemeldet'",
+   "ok": true,
+   "info": "[{'f0': 102, 'f1': 110, 'dx_pct': -20.0, 'zoom': 1.0}]"
+  },
+  {
+   "test": "Abgleich: Zoomrate 0,4 %/s daneben, Art richtig -> passt (Toleranz 0,5 %/s)",
+   "ok": true,
+   "info": "0.36"
+  },
+  {
+   "test": "Abgleich: Zoomrate 1,2 %/s daneben, Art richtig -> 'Zoomrate weicht ab' (vermerkt, kein Fehler der Art)",
+   "ok": true,
+   "info": "1.16"
+  },
+  {
+   "test": "Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
+   "ok": true,
+   "info": "{'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}, Zoomanteil gemessen 0.0, SOLL 0.5"
+  },
+  {
+   "test": "Abgleich, echte Daten: Testsequenz, Messbericht a12 -> {'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, alle Einstellungen passen",
+   "ok": true,
+   "info": "{'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, Zoomanteil gemessen 0.4, SOLL 0.5"
+  }
+ ],
+ "bestanden": 19,
+ "gesamt": 19
+}

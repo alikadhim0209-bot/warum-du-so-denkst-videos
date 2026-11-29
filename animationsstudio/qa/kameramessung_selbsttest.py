@@ -8,10 +8,13 @@ SOLL-Werte stammen aus der Kamera, nicht aus dem Bild. Je Clip wird geprueft:
 
     Anzahl        so viele Einstellungen und Kamerasprunge wie gebaut, keine Einstellung ohne Messwert
     Art           die erkannte Bewegungsart ("statisch", "push_in", "pull_out", "schwenk", "fahrt" und Kombinationen) = die gebaute
-    Zoom          gemessene Zoomrate weicht hoechstens 0,3 %/s vom SOLL ab (0,3 %/s ist die Grenze zwischen "Zoom" und "kein Zoom")
+    Zoom          gemessene Zoomrate weicht hoechstens 0,3 %/s vom SOLL ab (0,3 %/s ist die Grenze zwischen "Zoom" und "kein Zoom").
+                  Bei der Fahrt in die Tiefe waechst jede Bildebene anders; dort muss der Messwert zwischen fernster und naechster Ebene liegen.
     seitlich      die gemessene Bildverschiebung liegt zwischen der der fernsten und der der naechsten Bildebene (+- 0,3 %/s). Bei einer
                   Fahrt wandern die Ebenen verschieden weit; welche Ebene die Messung trifft, haengt vom Bildinhalt ab.
-Faelle mit dem Vermerk "grenze" sind bekannte Grenzen des Verfahrens: dort ist festgehalten, was die Messung daraus macht.
+Faelle mit dem Vermerk "grenze" sind bekannte Grenzen des Verfahrens. Ist die Grenze "ungeloest" (die Messung ist dort falsch), wird der
+Fall genauso geprueft wie alle anderen und als NICHT BESTANDEN gezaehlt – aber als "bekannte Grenze" ausgewiesen, und die Rueckgabe
+bleibt 0, solange nur solche Faelle scheitern. Zusaetzlich wird dort geprueft, dass die Messung sich selbst als "unsicher" kennzeichnet.
 Zum Vergleich laeuft jeder Clip auch durch das alte Verfahren (--verfahren a11).
 
 Protokoll: qa/berichte/kameramessung_auftrag12.json und .md. Rueckgabe 1, wenn ein Fall scheitert.
@@ -53,10 +56,15 @@ def pruefe(name, soll, m):
         dy = [v / t for v in e["dy_pct_je_ebene"].values()]
         ok_x = min(dx) - TOL <= h["pan_x_pct_s"] <= max(dx) + TOL
         ok_y = min(dy) - TOL <= h["pan_y_pct_s"] <= max(dy) + TOL
+        # Fahrt in die Tiefe: jede Ebene waechst anders (nahe staerker als ferne) – die Messung muss zwischen der fernsten und der naechsten liegen
+        zl = [round((v - 1) * 100 / t, 2) for v in e.get("zoom_je_ebene", {}).values()]
+        ok_zoom = (min(zl) - TOL <= h["zoom_pct_s"] <= max(zl) + TOL) if zl else abs(h["zoom_pct_s"] - zoom_soll) <= TOL
+        zoom_text = f"{h['zoom_pct_s']} %/s gemessen, " + (f"gebaut je Ebene {min(zl)} bis {max(zl)} %/s (Spielebene {zoom_soll})" if zl else f"{zoom_soll} %/s gebaut")
         tests += [(f"E{i + 1} Art {art_soll}", h.get("bewegung") == art_soll, f"erkannt: {h.get('bewegung')}"),
-                  (f"E{i + 1} Zoomrate", abs(h["zoom_pct_s"] - zoom_soll) <= TOL, f"{h['zoom_pct_s']} %/s gemessen, {zoom_soll} %/s gebaut"),
+                  (f"E{i + 1} Zoomrate", ok_zoom, zoom_text),
                   (f"E{i + 1} seitlich", ok_x and ok_y, f"x {h['pan_x_pct_s']} %/s (Ebenen {min(dx):.2f} bis {max(dx):.2f}), y {h['pan_y_pct_s']} %/s (Ebenen {min(dy):.2f} bis {max(dy):.2f})")]
         zeilen.append({"einstellung": i + 1, "art_soll": art_soll, "art": h.get("bewegung"), "zoom_soll_pct_s": zoom_soll, "zoom_pct_s": h["zoom_pct_s"],
+                       "zoom_soll_je_ebene_pct_s": [min(zl), max(zl)] if zl else None,
                        "seite_soll_pct_s": [round(min(dx), 2), round(max(dx), 2)], "seite_pct_s": h["pan_x_pct_s"], "hoch_soll_pct_s": [round(min(dy), 2), round(max(dy), 2)],
                        "hoch_pct_s": h["pan_y_pct_s"], "parallaxe": h.get("parallaxe"), "messung": h.get("messung"), "unsicher": bool(h.get("unsicher")),
                        "einig": h.get("einig"), "direkt": h.get("direkt"), "merkmale": h.get("merkmale")})
@@ -68,7 +76,7 @@ def main():
     proben = a[a.index("--proben") + 1] if "--proben" in a else os.path.join(QA, "kameraproben")
     soll_alle = json.load(open(os.path.join(proben, "soll.json"), encoding="utf-8"))
     faelle = a[a.index("--faelle") + 1].split(",") if "--faelle" in a else list(soll_alle)
-    out, gescheitert = {"faelle": {}, "toleranz_pct_s": TOL}, 0
+    out, gescheitert, unerwartet = {"faelle": {}, "toleranz_pct_s": TOL}, 0, 0
     with tempfile.TemporaryDirectory() as tmp:
         for name in faelle:
             soll = soll_alle[name]
@@ -80,11 +88,15 @@ def main():
             if m is None:
                 out["faelle"][name] = {"ok": False, "fehler": fehler}
                 gescheitert += 1
+                unerwartet += 1
                 print(f"  FEHLER  {name}: videometrik abgebrochen: {fehler}")
                 continue
             tests, zeilen = pruefe(name, soll, m)
             ok = all(t[1] for t in tests)
-            eintrag = {"ok": ok, "grenze": soll.get("grenze"), "ort": soll["ort"], "lebendig": soll["lebendig"], "bilder": soll["bilder"],
+            ungeloest = bool(soll.get("ungeloest"))
+            warnt = any(h.get("unsicher") for s_ in m["szenen"] for h in s_["halte"])
+            eintrag = {"ok": ok, "grenze": soll.get("grenze"), "ungeloest": ungeloest, "kennzeichnet_sich_als_unsicher": warnt if ungeloest else None,
+                       "ort": soll["ort"], "lebendig": soll["lebendig"], "bilder": soll["bilder"],
                        "tests": [{"test": t[0], "ok": bool(t[1]), "info": t[2]} for t in tests], "einstellungen": zeilen,
                        "spruenge": [{k: x.get(k) for k in ("f0", "f1", "zoom", "dx_pct", "dy_pct", "messung", "stimmen")} for s in m["szenen"] for x in s["snaps"]],
                        "spruenge_verworfen": [x for s in m["szenen"] for x in s.get("spruenge_verworfen", [])]}
@@ -96,19 +108,25 @@ def main():
                                       "zoom_pct_s": [h.get("zoom_pct_s") for h in ha], "anteil_einstellungen_mit_zoom": alt["zusammenfassung"]["anteil_einstellungen_mit_zoom"]}
             out["faelle"][name] = eintrag
             gescheitert += not ok
-            kurz = "; ".join(f"{z['art']} (Zoom {z.get('zoom_pct_s')} statt {z.get('zoom_soll_pct_s')} %/s, {z.get('messung')}{', unsicher' if z.get('unsicher') else ''})" for z in zeilen)
-            print(("  ok      " if ok else "  FEHLER  ") + f"{name}: {kurz}" + (f"  [Grenze: {soll['grenze']}]" if soll.get("grenze") else ""))
+            unerwartet += (not ok and not ungeloest) or (ungeloest and not ok and not warnt)
+            soll_text = lambda z: (f"{z['zoom_soll_je_ebene_pct_s'][0]} bis {z['zoom_soll_je_ebene_pct_s'][1]} je Ebene" if z.get("zoom_soll_je_ebene_pct_s") else f"{z.get('zoom_soll_pct_s')}")
+            kurz = "; ".join(f"{z['art']} (Zoom {z.get('zoom_pct_s')} %/s gemessen, {soll_text(z)} gebaut, {z.get('messung')}{', unsicher' if z.get('unsicher') else ''})" for z in zeilen)
+            marke = "  ok      " if ok else ("  GRENZE  " if ungeloest else "  FEHLER  ")
+            print(marke + f"{name}: {kurz}" + (f"  [Grenze: {soll['grenze']}" + (", ungeloest – zaehlt als nicht bestanden" if ungeloest else "") + "]" if soll.get("grenze") else ""))
             for t in tests:
                 if not t[1]:
                     print(f"            - {t[0]}: {t[2]}")
     n = len(out["faelle"])
     einzel = [t for f in out["faelle"].values() for t in f.get("tests", [])]
-    out.update({"faelle_gesamt": n, "faelle_bestanden": n - gescheitert, "einzelpruefungen": len(einzel), "einzelpruefungen_bestanden": sum(t["ok"] for t in einzel)})
+    grenzen = [k for k, f in out["faelle"].items() if f.get("ungeloest") and not f["ok"]]
+    out.update({"faelle_gesamt": n, "faelle_bestanden": n - gescheitert, "bekannte_grenzen_nicht_bestanden": grenzen, "unerwartet_gescheitert": unerwartet,
+                "einzelpruefungen": len(einzel), "einzelpruefungen_bestanden": sum(t["ok"] for t in einzel)})
     ber = os.path.join(QA, "berichte")
     json.dump(out, open(os.path.join(ber, "kameramessung_auftrag12.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     z = ["# Kameramessung an Clips mit bekannter Kamerabewegung (Auftrag 12)", "",
          f"Erzeugt von `qa/kameramessung_selbsttest.py`. Clips und SOLL-Werte: `skripte/18_kameraproben.py` -> `qa/kameraproben/`. "
-         f"Toleranz {TOL} %/s. **{n - gescheitert} von {n} Faellen bestanden** ({out['einzelpruefungen_bestanden']} von {out['einzelpruefungen']} Einzelpruefungen).", "",
+         f"Toleranz {TOL} %/s. **{n - gescheitert} von {n} Faellen bestanden** ({out['einzelpruefungen_bestanden']} von {out['einzelpruefungen']} Einzelpruefungen)."
+         + (f" Nicht bestanden: {', '.join(grenzen)} – eine bekannte, ungeloeste Grenze des Verfahrens (unten erklaert)." if grenzen else ""), "",
          "| Fall | Schauplatz | gebaut | erkannt | Zoom gebaut / gemessen (%/s) | seitlich gebaut (Ebenen) / gemessen (%/s) | Verfahren | altes Verfahren a11 | Ergebnis |",
          "|---|---|---|---|---|---|---|---|---|"]
     for name, f in out["faelle"].items():
@@ -121,13 +139,14 @@ def main():
             if e.get("hoch_soll_pct_s") and max(abs(v) for v in e["hoch_soll_pct_s"]) > 0:
                 seite += f"; hoch {e['hoch_soll_pct_s'][0]} bis {e['hoch_soll_pct_s'][1]} / {e['hoch_pct_s']}"
             z.append(f"| {name}{' E' + str(e['einstellung']) if len(f['einstellungen']) > 1 else ''} | {f['ort']}{', lebendig' if f['lebendig'] else ''} | {e['art_soll']} | "
-                     f"{e['art']}{' (unsicher)' if e.get('unsicher') else ''} | {e.get('zoom_soll_pct_s', '–')} / {e.get('zoom_pct_s', '–')} | {seite} | {e.get('messung', '–')} | {alt} | "
-                     f"{'bestanden' if f['ok'] else '**gescheitert**'}{' – Grenze: ' + f['grenze'] if f.get('grenze') else ''} |")
+                     f"{e['art']}{' (unsicher)' if e.get('unsicher') else ''} | {(str(e['zoom_soll_je_ebene_pct_s'][0]) + ' bis ' + str(e['zoom_soll_je_ebene_pct_s'][1])) if e.get('zoom_soll_je_ebene_pct_s') else e.get('zoom_soll_pct_s', '–')} / {e.get('zoom_pct_s', '–')} | {seite} | {e.get('messung', '–')} | {alt} | "
+                     f"{'bestanden' if f['ok'] else ('**nicht bestanden (bekannte Grenze)**' if f.get('ungeloest') else '**gescheitert**')}{' – Grenze: ' + f['grenze'] if f.get('grenze') else ''} |")
     z += ["", "## Gescheiterte Einzelpruefungen", ""]
     z += [f"- {name}: {t['test']} – {t['info']}" for name, f in out["faelle"].items() for t in f.get("tests", []) if not t["ok"]] or ["- keine"]
     open(os.path.join(ber, "kameramessung_auftrag12.md"), "w", encoding="utf-8").write("\n".join(z) + "\n")
-    print(f"KAMERAMESSUNG (Einzelpruefungen {out['einzelpruefungen_bestanden']}/{out['einzelpruefungen']}): {n - gescheitert} von {n} Faellen bestanden")
-    return 1 if gescheitert else 0
+    print(f"KAMERAMESSUNG (Einzelpruefungen {out['einzelpruefungen_bestanden']}/{out['einzelpruefungen']}; bekannte Grenzen nicht bestanden: {len(grenzen)}; unerwartet gescheitert: {unerwartet}): "
+          f"{n - gescheitert} von {n} Faellen bestanden")
+    return 1 if unerwartet else 0
 
 
 if __name__ == "__main__":

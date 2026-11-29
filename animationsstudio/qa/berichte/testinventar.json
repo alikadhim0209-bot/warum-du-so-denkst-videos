@@ -19,10 +19,10 @@
   "pw": {
    "skript": "qa/selbsttest_pruefwerkzeuge.py",
    "laeuft": "Python",
-   "protokoll": "qa/berichte/selbsttest_pruefwerkzeuge_auftrag10.txt",
+   "protokoll": "qa/berichte/selbsttest_pruefwerkzeuge.json",
    "prueft": "Videoanalyse, Ton-Bild, Endabnahme, Gesichtsdetails, Uebergaenge, Toleranzen, Umgebungsmessung",
-   "seit": "A09 (24) + A10 (25)",
-   "stand": "49 von 49 bestanden"
+   "seit": "A09 (24) + A10 (25) + A12 (31)",
+   "stand": "80 von 80 bestanden"
   },
   "stile": {
    "skript": "qa/stile_selbsttest.py",
@@ -43,7 +43,7 @@
   "profile": {
    "skript": "werkzeuge/stilprofile_erzeugen.py --pruefen",
    "laeuft": "Python",
-   "protokoll": "(Konsole, wird hier ausgefuehrt)",
+   "protokoll": "(wird hier ausgefuehrt, Ergebnis in qa/berichte/stilprofile_pruefung.json)",
    "prueft": "Stilprofile = Messdaten",
    "seit": "A10",
    "stand": "3 von 3 bestanden"
@@ -62,7 +62,7 @@
    "protokoll": "qa/berichte/selbstkorrektur_selbsttest.json",
    "prueft": "Selbstkorrektur ohne Pendeln",
    "seit": "A11",
-   "stand": "23 von 23 bestanden"
+   "stand": "29 von 29 bestanden"
   },
   "kette": {
    "skript": "qa/kette_selbsttest.py",
@@ -76,39 +76,169 @@
    "skript": "skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py",
    "laeuft": "Blender + Python",
    "protokoll": "qa/berichte/umgebung_unveraendert.json",
-   "prueft": "alte Umgebungsstufen unveraendert, neue Stufe deutlich",
-   "seit": "A11",
-   "stand": "15 von 15 bestanden"
+   "prueft": "alte Umgebungsstufen unveraendert (feste Vergleichswerte), Stufe deutlich, Probe-Stufe",
+   "seit": "A11 (15) + A12 (10)",
+   "stand": "25 von 25 bestanden"
+  },
+  "kopfumriss": {
+   "skript": "skripte/17_kopfumriss_pruefen.py --bilder",
+   "laeuft": "Blender",
+   "protokoll": "qa/berichte/kopfumriss_auftrag12.json",
+   "prueft": "Bildrandregel fuer Muetze, Bommel, Hut, Haare, Hoerner an echten Figuren",
+   "seit": "A12",
+   "stand": "25 von 25 bestanden"
+  },
+  "kamera": {
+   "skript": "qa/kameramessung_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/kameramessung_auftrag12.json",
+   "prueft": "Kameramessung (qa/videometrik.py) an Clips mit bekannter Kamerabewegung",
+   "seit": "A12",
+   "stand": "21 von 22 bestanden"
+  },
+  "a10demo": {
+   "skript": "qa/a10_demo_wiederholen.py",
+   "laeuft": "Blender + Python",
+   "protokoll": "qa/berichte/a10_demo_wiederholung_a12.json",
+   "prueft": "alter Weg (skripte/12, OPTIONEN_A10, Regelstand a11) = eingecheckte Demo aus Auftrag 10",
+   "seit": "A12 (in A11 von Hand)",
+   "stand": "17 von 17 bestanden"
+  },
+  "abstand": {
+   "skript": "qa/abstand_abgleich_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/abstand_abgleich_selbsttest.json",
+   "prueft": "Figurenabstand, Abgleich gemessene gegen gebaute Kamera",
+   "seit": "A12",
+   "stand": "19 von 19 bestanden"
   }
  },
  "zaehlung": {
-  "testfaelle_gesamt": 243,
-  "bestanden": 243,
+  "testfaelle_gesamt": 373,
+  "bestanden": 372,
   "je_suite": {
-   "pw": 49,
+   "pw": 80,
    "gang": 33,
    "05": 31,
+   "korrektur": 29,
    "automatik": 27,
    "09": 26,
-   "korrektur": 23,
+   "kopfumriss": 25,
+   "umgebung": 25,
+   "kamera": 22,
+   "abstand": 19,
    "kette": 18,
    "stile": 18,
-   "umgebung": 15,
+   "a10demo": 17,
    "profile": 3
   },
   "je_art": {
-   "erkennt_fehler": 76,
-   "funktion": 54,
-   "logik": 53,
-   "unveraendert": 29,
-   "kein_fehlalarm": 24,
+   "erkennt_fehler": 105,
+   "funktion": 83,
+   "logik": 69,
+   "kein_fehlalarm": 55,
+   "unveraendert": 54,
    "daten": 7
   },
   "bis_A10_fuenf_skripte": 151,
   "bis_A10_ohne_fehlerfreie_Ausgangsszene": 150,
-  "verschiedene_regeln": 147,
-  "fehlererkennungs_tests": 76,
-  "verschiedene_fehlerarten_die_erkannt_werden": 56
+  "verschiedene_regeln": 174,
+  "fehlererkennungs_tests": 105,
+  "verschiedene_fehlerarten_die_erkannt_werden": 60,
+  "auftrag_11_gesamt": 243,
+  "neu_seit_auftrag_11": 130,
+  "vergleiche_mit_festen_werten": 54
+ },
+ "vergleich_mit_auftrag_11": {
+  "05": {
+   "auftrag_11": 31,
+   "jetzt": 31,
+   "neu": 0
+  },
+  "09": {
+   "auftrag_11": 26,
+   "jetzt": 26,
+   "neu": 0
+  },
+  "pw": {
+   "auftrag_11": 49,
+   "jetzt": 80,
+   "neu": 31
+  },
+  "stile": {
+   "auftrag_11": 18,
+   "jetzt": 18,
+   "neu": 0
+  },
+  "automatik": {
+   "auftrag_11": 27,
+   "jetzt": 27,
+   "neu": 0
+  },
+  "profile": {
+   "auftrag_11": 3,
+   "jetzt": 3,
+   "neu": 0
+  },
+  "gang": {
+   "auftrag_11": 33,
+   "jetzt": 33,
+   "neu": 0
+  },
+  "korrektur": {
+   "auftrag_11": 23,
+   "jetzt": 29,
+   "neu": 6
+  },
+  "kette": {
+   "auftrag_11": 18,
+   "jetzt": 18,
+   "neu": 0
+  },
+  "umgebung": {
+   "auftrag_11": 15,
+   "jetzt": 25,
+   "neu": 10
+  },
+  "kopfumriss": {
+   "auftrag_11": 0,
+   "jetzt": 25,
+   "neu": 25
+  },
+  "kamera": {
+   "auftrag_11": 0,
+   "jetzt": 22,
+   "neu": 22
+  },
+  "a10demo": {
+   "auftrag_11": 0,
+   "jetzt": 17,
+   "neu": 17
+  },
+  "abstand": {
+   "auftrag_11": 0,
+   "jetzt": 19,
+   "neu": 19
+  }
+ },
+ "gleichnamige_testfaelle": [],
+ "derselbe_bereich_in_mehreren_skripten": {
+  "drehbuch.pruefe": [
+   "automatik",
+   "kette"
+  ],
+  "stilprofile = Messdaten": [
+   "profile",
+   "stile"
+  ],
+  "videoanalyse --regelstand a11": [
+   "kopfumriss",
+   "pw"
+  ],
+  "videoanalyse.kopfumriss": [
+   "kopfumriss",
+   "pw"
+  ]
  },
  "fehlerarten": {
   "Auge nicht weit offen": [
@@ -172,6 +302,10 @@
    "05: Figur in die Höhe gezogen (verzerrt)",
    "05: Kopf 15 % größer (falsche Proportion)"
   ],
+  "Figuren stehen ineinander": [
+   "abstand: Abstand: Koepfe ueberdecken sich -> FEHLER",
+   "abstand: Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'"
+  ],
   "Flimmergefahr": [
    "05: Arm in gleicher Tiefe wie Oberteil"
   ],
@@ -201,6 +335,14 @@
   "Kamera gekippt": [
    "05: Kamera 3 Grad gekippt"
   ],
+  "Kameramessung weicht von der gebauten Kamera ab": [
+   "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
+   "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a12 -> {'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, alle Einstellungen passen",
+   "abstand: Abgleich: Einstellung ohne Messwert -> weicht ab (so entstand '0 % Zoomfahrten')",
+   "abstand: Abgleich: Push-in als 'kein Zoom' gemessen -> Zoom-ART FALSCH",
+   "abstand: Abgleich: Sprung nicht gemessen -> 'uebersehen', die Einstellung darueber hat keine SOLL-Einstellung",
+   "abstand: Abgleich: zusaetzlicher Sprung gemessen, wo die Kamera steht -> 'falsch gemeldet'"
+  ],
   "Knack am Schnitt": [
    "pw: Knack im Ton am Schnitt -> HINWEIS"
   ],
@@ -211,9 +353,24 @@
    "05: Kopf der Figur liegt im Untertitelband",
    "pw: Kopf unter dem Untertitel -> HINWEIS"
   ],
+  "Kopfbedeckung oder Haare angeschnitten": [
+   "kopfumriss: Bommel oben angeschnitten: FEHLER kopfumriss_stehend, Rand oben, Teil Bommel",
+   "kopfumriss: Haar auf Kopfhoehe seitlich angeschnitten (neben dem Gesicht): FEHLER, Rand rechts",
+   "kopfumriss: Haare oben angeschnitten: FEHLER nach der Bildrandregel (Haare gehoeren zum Kopfumriss)",
+   "kopfumriss: Hut seitlich angeschnitten (Test-Hut am Kopfknochen): FEHLER, Rand links, Teil Hut_Krempe",
+   "kopfumriss: Krampus steht, Hoerner oben angeschnitten: FEHLER kopfumriss_stehend (die Regel gilt fuer alle Figuren)",
+   "kopfumriss: Schirm der Kappe seitlich angeschnitten: FEHLER, Rand rechts, Teil Kappe_Schirm",
+   "kopfumriss: Toleranz: 4 Bildpunkt(e) Ueberstand -> FEHLER (Grenze 2 Bildpunkte)",
+   "pw: A12 Bommel 8 Bildpunkte ueber dem oberen Rand, Figur steht -> FEHLER kopfumriss_stehend",
+   "pw: A12 Haare 5 Bildpunkte ueber dem oberen Rand -> FEHLER (Haare gehoeren zum Kopfumriss)",
+   "pw: A12 Hut 12 Bildpunkte ueber dem linken Rand -> FEHLER, Rand links",
+   "pw: A12 Toleranz: 2.5 Bildpunkte Ueberstand -> FEHLER (Grenze 2)"
+  ],
   "Korrektur verschlechtert das Bild": [
    "korrektur: Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
    "korrektur: Grenze: gemeldet statt immer weiter verschoben",
+   "korrektur: Kopfumriss: am Ende ist kein Kopfumriss angeschnitten oder der Rest ist gemeldet (nicht verdeckt)",
+   "korrektur: Kopfumriss: ein Versuch, der den Hut der Nebenfigur neu anschneidet, wird zurueckgenommen (zaehlt als Anschnitt)",
    "korrektur: Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
    "korrektur: Rutschen und Kontakt-Ton: keine Kamerakorrektur, Lauf endet nach einer Runde",
    "korrektur: gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet",
@@ -277,6 +434,16 @@
   "Stimme passt nicht zum Drehbuch": [
    "kette: Zeitplan: falsche Satzzahl -> klarer Fehler"
   ],
+  "Ton nicht am Fusskontakt": [
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 2 Bilder (67 ms) zu frueh -> HINWEIS",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu frueh -> FEHLER",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 5 Bilder (167 ms) zu spaet -> HINWEIS",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 7 Bilder (233 ms) zu spaet -> FEHLER",
+   "pw: A12 Geraeusch ohne jeden Fussaufsatz (Figur steht) -> FEHLER kontakt_ton",
+   "pw: A12 Stampfer liegt auf einem Aufsatz der ANDEREN Figur, 11 Bilder vom eigenen entfernt -> FEHLER (kein Verrechnen zwischen Figuren)",
+   "pw: A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
+   "pw: A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand"
+  ],
   "falsches Bildformat": [
    "05: Querformat 1920×1080"
   ],
@@ -314,10 +481,31 @@
   ],
   "Gegenprobe: Stufe deutlich baut anders": [
    "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
+   "umgebung: Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: dorfstrasse_nacht",
    "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: gasse_nacht",
+   "umgebung: Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: gasse_nacht",
    "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht",
+   "umgebung: Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: kinderzimmer_nacht",
    "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: kornfeld_mittag",
-   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht"
+   "umgebung: Gegenprobe: Probe-Stufe probe12 baut dasselbe wie deutlich: kornfeld_mittag",
+   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht",
+   "umgebung: Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: winterhof_nacht"
+  ],
+  "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls": [
+   "kopfumriss: Muetze vollstaendig sichtbar: im gerenderten Bild liegt in der obersten Zeile nichts von der Figur",
+   "kopfumriss: Bommel oben angeschnitten: gemessener Ueberstand = aus der Geometrie berechneter (hoechstens 1 Bildpunkt Abweichung)",
+   "kopfumriss: Bommel oben angeschnitten: der Kopf selbst ist ganz im Bild (deshalb sah die alte Regel nichts)",
+   "kopfumriss: Bommel oben angeschnitten: im gerenderten Bild liegt der Bommel in der obersten Zeile",
+   "kopfumriss: Hut: der Test-Hut sitzt auf dem Kopf und ragt seitlich ueber ihn hinaus (Voraussetzung des Falls)",
+   "kopfumriss: Haare: die Frisur ragt ueber den Kopf hinaus (Voraussetzung des Falls)",
+   "kopfumriss: Haengendes Haar: unterhalb des Kinns reicht es weiter nach rechts als auf Kopfhoehe (Voraussetzung des Falls)",
+   "kopfumriss: Normale Kopfbewegung: der Umriss bewegt sich wirklich mit (Bommel schwingt seitlich mehr als 1 % der Bildbreite)",
+   "kopfumriss: Krampus: die aeltere Regel 'silhouette' meldet denselben Rand weiterhin als Hinweis (Ueberschneidung, dokumentiert)",
+   "kopfumriss: Durchscheinend oder deckend: Atemwolke und Augenschein zaehlen nicht zum Kopfumriss, Horn, Ohr und Maehne schon"
+  ],
+  "Messwerkzeug: Grundlage": [
+   "abstand: Abstand: Monster erst ab Bild 31 erschienen -> nur die gemeinsamen 30 Bilder zaehlen",
+   "abstand: Abgleich: SOLL aus der Vermessung: 2 Einstellungen (Push-in, kein Zoom), 1 Sprung"
   ],
   "Schauplatz-Fingerabdruck = Stand vor Auftrag 11": [
    "umgebung: Schauplatz unveraendert: dorfstrasse_nacht Stufe True",
@@ -329,7 +517,12 @@
    "umgebung: Schauplatz unveraendert: kornfeld_mittag Stufe True",
    "umgebung: Schauplatz unveraendert: kornfeld_mittag Stufe voll",
    "umgebung: Schauplatz unveraendert: winterhof_nacht Stufe True",
-   "umgebung: Schauplatz unveraendert: winterhof_nacht Stufe voll"
+   "umgebung: Schauplatz unveraendert: winterhof_nacht Stufe voll",
+   "umgebung: Schauplatz unveraendert seit Auftrag 11: dorfstrasse_nacht Stufe deutlich",
+   "umgebung: Schauplatz unveraendert seit Auftrag 11: gasse_nacht Stufe deutlich",
+   "umgebung: Schauplatz unveraendert seit Auftrag 11: kinderzimmer_nacht Stufe deutlich",
+   "umgebung: Schauplatz unveraendert seit Auftrag 11: kornfeld_mittag Stufe deutlich",
+   "umgebung: Schauplatz unveraendert seit Auftrag 11: winterhof_nacht Stufe deutlich"
   ],
   "alter Gang Bild fuer Bild = Basis": [
    "gang: alter Gang unveraendert: selbsttest05_AN_Gehen",
@@ -340,9 +533,49 @@
    "gang: alter Gang unveraendert: v2_Krampus_Bodenkontakt",
    "gang: alter Gang unveraendert: regie_A10_Krampus_Bodenkontakt"
   ],
+  "alter Weg skripte/12 = Demo aus Auftrag 10": [
+   "a10demo: skripte/12 laeuft durch (Regie-Standard OPTIONEN_A10, Regelstand a11)",
+   "a10demo: Vermessung sz01.json gleich (ohne die drei neuen Felder)",
+   "a10demo: Vermessung sz02.json gleich (ohne die drei neuen Felder)",
+   "a10demo: Vermessung sz03.json gleich (ohne die drei neuen Felder)",
+   "a10demo: videoanalyse_runde1.json Byte fuer Byte gleich",
+   "a10demo: videoanalyse_runde2.json Byte fuer Byte gleich",
+   "a10demo: videoanalyse_runde3.json Byte fuer Byte gleich",
+   "a10demo: videoanalyse_runde4.json Byte fuer Byte gleich",
+   "a10demo: korrekturen.json Byte fuer Byte gleich",
+   "a10demo: untertitel.ass Byte fuer Byte gleich",
+   "a10demo: ton/sz01_ton.json Byte fuer Byte gleich",
+   "a10demo: ton/sz02_ton.json Byte fuer Byte gleich",
+   "a10demo: ton/sz03_ton.json Byte fuer Byte gleich",
+   "a10demo: drehbuch.json gleich bis auf das Feld 'titel'",
+   "a10demo: ausgabe/plan.json gleich bis auf das Feld 'titel'",
+   "a10demo: ausgabe/bericht.json gleich bis auf das Feld 'projekt'",
+   "a10demo: Storyboard: 12 Bilder Pixel fuer Pixel gleich"
+  ],
+  "figurenabstand": [
+   "abstand: Abstand: zwei Figuren 2 m auseinander -> bestanden, keine Deckung",
+   "abstand: Abstand: breites Monster (Arme, Rute) 0,9 m neben dem Kind, Kaesten ueberdecken sich ganz -> Hinweis 'beruehren sich', kein FEHLER (die Koerperkerne sind getrennt)",
+   "abstand: Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'",
+   "abstand: Abstand: Koepfe ueberdecken sich -> FEHLER",
+   "abstand: Abstand: Figuren streifen sich (20 % der Breite) -> Hinweis, kein Fehler",
+   "abstand: Abstand: Deckung nur 5 Bilder lang (0,17 s) -> ok (kuerzer als 0,33 s)",
+   "abstand: Abstand: zweite Figur ausserhalb des Bildes -> kein Paar, bestanden",
+   "abstand: Abstand, echte Daten: Geschichte C (Krampus haelt 0,9 m Abstand, sein Arm liegt ueber dem Kind; beide Monster 0,94 m auseinander) -> zwei Hinweise, kein FEHLER"
+  ],
   "geschichte: Reihenfolge der Aktionen": [
    "automatik: 'erschrak und rannte davon': erst Erschrecken, dann Rennen",
    "automatik: 'stampfte ... und bruellte': Krampus bewegt sich und bruellt"
+  ],
+  "kamera_abgleich": [
+   "abstand: Abgleich: Messung trifft alles -> stimmt ueberein",
+   "abstand: Abgleich: Push-in als 'kein Zoom' gemessen -> Zoom-ART FALSCH",
+   "abstand: Abgleich: Einstellung ohne Messwert -> weicht ab (so entstand '0 % Zoomfahrten')",
+   "abstand: Abgleich: Sprung nicht gemessen -> 'uebersehen', die Einstellung darueber hat keine SOLL-Einstellung",
+   "abstand: Abgleich: zusaetzlicher Sprung gemessen, wo die Kamera steht -> 'falsch gemeldet'",
+   "abstand: Abgleich: Zoomrate 0,4 %/s daneben, Art richtig -> passt (Toleranz 0,5 %/s)",
+   "abstand: Abgleich: Zoomrate 1,2 %/s daneben, Art richtig -> 'Zoomrate weicht ab' (vermerkt, kein Fehler der Art)",
+   "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
+   "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a12 -> {'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, alle Einstellungen passen"
   ],
   "mimik: Formschluessel, Augen unberuehrt": [
    "09: Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert",
@@ -443,6 +676,10 @@
    "korrektur: Grenze: kein Stand jenseits der Grenzen gebaut",
    "korrektur: Grenze: gemeldet statt immer weiter verschoben"
   ],
+  "selbstkorrektur: Kopfumriss": [
+   "korrektur: Kopfumriss: ein Versuch, der den Hut der Nebenfigur neu anschneidet, wird zurueckgenommen (zaehlt als Anschnitt)",
+   "korrektur: Kopfumriss: am Ende ist kein Kopfumriss angeschnitten oder der Rest ist gemeldet (nicht verdeckt)"
+  ],
   "selbstkorrektur: Nachbar": [
    "korrektur: Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
    "korrektur: Nachbar: am Ende in keiner Einstellung ein Anschnitt"
@@ -491,10 +728,82 @@
    "pw: ref2_hachishakusama: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
    "pw: ref3_teketeke: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)"
   ],
+  "videoanalyse --regelstand a11 (alte Regeln nachstellbar)": [
+   "pw: A12 Regelstand a11: derselbe Bommel-Anschnitt wird NICHT gemeldet, Bericht im alten Format (die alte Luecke, nachgestellt)",
+   "pw: A12 Regelstand a11: schritt_weich wird nicht geprueft (die alte Luecke, nachgestellt)",
+   "kopfumriss: Bommel oben angeschnitten: Regelstand a11 meldet nichts (die alte Luecke, nachgestellt)"
+  ],
   "videoanalyse.kontakt_ton": [
    "pw: Ton 133 ms spaet -> HINWEIS",
    "pw: Ton 233 ms spaet -> FEHLER",
    "pw: Ton 67 ms zu frueh (wahrnehmbar ab 45 ms) -> HINWEIS"
+  ],
+  "videoanalyse.kontakt_ton (a12)": [
+   "pw: A12 Kinderschritte links und rechts (schritt_weich) genau auf dem Aufsatz -> 5 geprueft, alle synchron, kein Befund",
+   "pw: A12 Krampus-Stampfer auf jedem Aufsatz -> 5 synchron",
+   "pw: A12 normale Schritte und Tritte (schritt, tritt) -> geprueft und synchron",
+   "pw: A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
+   "pw: A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 1 Bild (33 ms) zu frueh -> synchron",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 2 Bilder (67 ms) zu frueh -> HINWEIS",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu frueh -> FEHLER",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu spaet -> synchron",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 5 Bilder (167 ms) zu spaet -> HINWEIS",
+   "pw: A12 Geraeusch mit falschem Zeitpunkt: 7 Bilder (233 ms) zu spaet -> FEHLER",
+   "pw: A12 doppeltes Geraeusch (zwei Toene fuer einen Aufsatz) -> FEHLER kontakt_ton_doppelt, die uebrigen bleiben synchron",
+   "pw: A12 Geraeusch ohne jeden Fussaufsatz (Figur steht) -> FEHLER kontakt_ton",
+   "pw: A12 beide Fuesse setzen gleichzeitig auf (Huepfer), ein Ton je Landung -> ein Aufsatz 'L+R', synchron, kein 'fehlt'",
+   "pw: A12 zwei Figuren, Toene nennen ihre Figur -> jeder Ton am Aufsatz der eigenen Figur (7 synchron)",
+   "pw: A12 Stampfer liegt auf einem Aufsatz der ANDEREN Figur, 11 Bilder vom eigenen entfernt -> FEHLER (kein Verrechnen zwischen Figuren)"
+  ],
+  "videoanalyse.kopfumriss (a12)": [
+   "pw: A12 Muetze vollstaendig sichtbar -> kein Befund",
+   "pw: A12 Bommel 8 Bildpunkte ueber dem oberen Rand, Figur steht -> FEHLER kopfumriss_stehend",
+   "pw: A12 Hut 12 Bildpunkte ueber dem linken Rand -> FEHLER, Rand links",
+   "pw: A12 Haare 5 Bildpunkte ueber dem oberen Rand -> FEHLER (Haare gehoeren zum Kopfumriss)",
+   "pw: A12 normale Kopfbewegung, Umriss schwingt bis 1,5 % unter den Rand, bleibt im Bild -> kein Fehlalarm",
+   "pw: A12 Toleranz: 1.5 Bildpunkte Ueberstand -> kein Befund (Grenze 2)",
+   "pw: A12 Toleranz: 2.5 Bildpunkte Ueberstand -> FEHLER (Grenze 2)",
+   "pw: A12 Grossaufnahme (Kopf 50 % der Bildhoehe), Muetze angeschnitten -> gewollt, kein Fehler",
+   "pw: A12 Figur bewegt sich (Auftritt/Abgang), Schirm ueber dem rechten Rand -> HINWEIS, kein FEHLER",
+   "pw: A12 nur 3 Bilder Anschnitt, waehrend die Figur anlaeuft -> HINWEIS (Zeitraum auf 1 s erweitert), kein FEHLER",
+   "pw: A12 lange Haare ragen nur UNTEN aus dem Bild -> kein Befund (der untere Rand zaehlt nicht)"
+  ],
+  "videoanalyse.kopfumriss an echter Figur (a12)": [
+   "kopfumriss: Muetze vollstaendig sichtbar: kein Befund",
+   "kopfumriss: Bommel oben angeschnitten: FEHLER kopfumriss_stehend, Rand oben, Teil Bommel",
+   "kopfumriss: Schirm der Kappe seitlich angeschnitten: FEHLER, Rand rechts, Teil Kappe_Schirm",
+   "kopfumriss: Hut seitlich angeschnitten (Test-Hut am Kopfknochen): FEHLER, Rand links, Teil Hut_Krempe",
+   "kopfumriss: Haare oben angeschnitten: FEHLER nach der Bildrandregel (Haare gehoeren zum Kopfumriss)",
+   "kopfumriss: Haengendes Haar verlaesst das Bild unten und seitlich unterhalb des Kinns (Portraet): kein Befund",
+   "kopfumriss: Haar auf Kopfhoehe seitlich angeschnitten (neben dem Gesicht): FEHLER, Rand rechts",
+   "kopfumriss: Normale Kopfbewegung ohne Anschnitt: kein Fehlalarm",
+   "kopfumriss: Grossaufnahme mit angeschnittenem Bommel: gewollt (weder Fehler noch Hinweis)",
+   "kopfumriss: Figur geht aus dem Bild, der Schirm erreicht den Rand zuerst: Hinweis (Auftritt/Abgang), kein Fehler durch den Kopfumriss",
+   "kopfumriss: Krampus steht, Hoerner oben angeschnitten: FEHLER kopfumriss_stehend (die Regel gilt fuer alle Figuren)",
+   "kopfumriss: Atemwolke (durchscheinend) ragt seitlich aus dem Bild, alle festen Kopfteile sind im Bild: kein Befund",
+   "kopfumriss: Toleranz: 1 Bildpunkt(e) Ueberstand -> kein Befund (Grenze 2 Bildpunkte)",
+   "kopfumriss: Toleranz: 4 Bildpunkt(e) Ueberstand -> FEHLER (Grenze 2 Bildpunkte)"
+  ],
+  "videometrik: Kamerabewegung erkennen (fahrt)": [
+   "kamera: fahrt: fahrt",
+   "kamera: fahrt_hoch: fahrt",
+   "kamera: verfolgung: fahrt",
+   "kamera: fahrt_kind: fahrt"
+  ],
+  "videometrik: Kamerabewegung erkennen (push_in)": [
+   "kamera: push_in: push_in",
+   "kamera: ruhig: push_in",
+   "kamera: push_in_gasse: push_in",
+   "kamera: push_in_kind: push_in",
+   "kamera: schlussblende: push_in"
+  ],
+  "videometrik: Kamerabewegung erkennen (statisch)": [
+   "kamera: statisch: statisch",
+   "kamera: fast_statisch: statisch",
+   "kamera: statisch_gasse: statisch",
+   "kamera: statisch_schnee: statisch",
+   "kamera: statisch_krampus: statisch"
   ]
  },
  "ueberschneidung_gleiche_fehlerart_mehrere_regeln": {
@@ -546,10 +855,21 @@
     "pw"
    ]
   },
+  "Kopfbedeckung oder Haare angeschnitten": {
+   "regeln": [
+    "videoanalyse.kopfumriss (a12)",
+    "videoanalyse.kopfumriss an echter Figur (a12)"
+   ],
+   "suiten": [
+    "kopfumriss",
+    "pw"
+   ]
+  },
   "Korrektur verschlechtert das Bild": {
    "regeln": [
     "selbstkorrektur: Falle",
     "selbstkorrektur: Grenze",
+    "selbstkorrektur: Kopfumriss",
     "selbstkorrektur: Nachbar",
     "selbstkorrektur: Rutschen und Kontakt-Ton",
     "selbstkorrektur: gegenlaeufige Befunde",
@@ -1442,6 +1762,254 @@
    "fehlerart": "Kulissenbewegung unsichtbar"
   },
   {
+   "suite": "pw",
+   "test": "A12 Muetze vollstaendig sichtbar -> kein Befund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Bommel 8 Bildpunkte ueber dem oberen Rand, Figur steht -> FEHLER kopfumriss_stehend",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Hut 12 Bildpunkte ueber dem linken Rand -> FEHLER, Rand links",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Haare 5 Bildpunkte ueber dem oberen Rand -> FEHLER (Haare gehoeren zum Kopfumriss)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 normale Kopfbewegung, Umriss schwingt bis 1,5 % unter den Rand, bleibt im Bild -> kein Fehlalarm",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Toleranz: 1.5 Bildpunkte Ueberstand -> kein Befund (Grenze 2)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Toleranz: 2.5 Bildpunkte Ueberstand -> FEHLER (Grenze 2)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Grossaufnahme (Kopf 50 % der Bildhoehe), Muetze angeschnitten -> gewollt, kein Fehler",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Figur bewegt sich (Auftritt/Abgang), Schirm ueber dem rechten Rand -> HINWEIS, kein FEHLER",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 nur 3 Bilder Anschnitt, waehrend die Figur anlaeuft -> HINWEIS (Zeitraum auf 1 s erweitert), kein FEHLER",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 lange Haare ragen nur UNTEN aus dem Bild -> kein Befund (der untere Rand zaehlt nicht)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 alte Vermessung ohne Kopfumriss -> kein Absturz, Bericht sagt 'nicht vermessen'",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videoanalyse.kopfumriss (a12): Sonderfall",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Regelstand a11: derselbe Bommel-Anschnitt wird NICHT gemeldet, Bericht im alten Format (die alte Luecke, nachgestellt)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "videoanalyse --regelstand a11 (alte Regeln nachstellbar)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Kinderschritte links und rechts (schritt_weich) genau auf dem Aufsatz -> 5 geprueft, alle synchron, kein Befund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Regelstand a11: schritt_weich wird nicht geprueft (die alte Luecke, nachgestellt)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "videoanalyse --regelstand a11 (alte Regeln nachstellbar)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Krampus-Stampfer auf jedem Aufsatz -> 5 synchron",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 normale Schritte und Tritte (schritt, tritt) -> geprueft und synchron",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 1 Bild (33 ms) zu frueh -> synchron",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 2 Bilder (67 ms) zu frueh -> HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu frueh -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu spaet -> synchron",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 5 Bilder (167 ms) zu spaet -> HINWEIS",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 7 Bilder (233 ms) zu spaet -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 doppeltes Geraeusch (zwei Toene fuer einen Aufsatz) -> FEHLER kontakt_ton_doppelt, die uebrigen bleiben synchron",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Geraeusch ohne jeden Fussaufsatz (Figur steht) -> FEHLER kontakt_ton",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Schrittfolge ganz ohne Schritt-Ton -> kein Befund, aber im Bericht gelistet",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videoanalyse.kontakt_ton (a12): Sonderfall",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 beide Fuesse setzen gleichzeitig auf (Huepfer), ein Ton je Landung -> ein Aufsatz 'L+R', synchron, kein 'fehlt'",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 zwei Figuren, Toene nennen ihre Figur -> jeder Ton am Aufsatz der eigenen Figur (7 synchron)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
+   "suite": "pw",
+   "test": "A12 Stampfer liegt auf einem Aufsatz der ANDEREN Figur, 11 Bilder vom eigenen entfernt -> FEHLER (kein Verrechnen zwischen Figuren)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kontakt_ton (a12)",
+   "fehlerart": "Ton nicht am Fusskontakt"
+  },
+  {
    "suite": "stile",
    "test": "drei Stile vorhanden",
    "ok": true,
@@ -2274,6 +2842,54 @@
    "fehlerart": "-"
   },
   {
+   "suite": "korrektur",
+   "test": "Kopfumriss oben (Bommel): als Befund erkannt, in einem Versuch geloest, am Ende kein Befund",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Kopfumriss oben (Bommel)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Kopfumriss oben: nach der Korrektur mindestens 2,5 % Luft ueber dem Bommel",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Kopfumriss oben",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Kopfumriss seitlich (Hut): geloest durch Schieben zum Umriss, am Ende kein Befund",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Kopfumriss seitlich (Hut)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Kopfumriss: ein Versuch, der den Hut der Nebenfigur neu anschneidet, wird zurueckgenommen (zaehlt als Anschnitt)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: Kopfumriss",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Kopfumriss: am Ende ist kein Kopfumriss angeschnitten oder der Rest ist gemeldet (nicht verdeckt)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: Kopfumriss",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Kopf UND Bommel oben angeschnitten: geloest, am Ende kein Befund, kein Versuch als 'neuer Anschnitt' derselben Figur abgelehnt",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Kopf UND Bommel oben angeschnitten",
+   "fehlerart": "-"
+  },
+  {
    "suite": "kette",
    "test": "Sprechtext: alle Saetze in Drehbuch-Reihenfolge",
    "ok": true,
@@ -2499,7 +3115,55 @@
   },
   {
    "suite": "umgebung",
+   "test": "Schauplatz unveraendert seit Auftrag 11: dorfstrasse_nacht Stufe deutlich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert seit Auftrag 11: gasse_nacht Stufe deutlich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert seit Auftrag 11: kinderzimmer_nacht Stufe deutlich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert seit Auftrag 11: kornfeld_mittag Stufe deutlich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert seit Auftrag 11: winterhof_nacht Stufe deutlich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: dorfstrasse_nacht",
    "ok": true,
    "art": "funktion",
    "regel": "Gegenprobe: Stufe deutlich baut anders",
@@ -2515,7 +3179,23 @@
   },
   {
    "suite": "umgebung",
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: gasse_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: kinderzimmer_nacht",
    "ok": true,
    "art": "funktion",
    "regel": "Gegenprobe: Stufe deutlich baut anders",
@@ -2531,11 +3211,691 @@
   },
   {
    "suite": "umgebung",
+   "test": "Gegenprobe: Probe-Stufe probe12 baut dasselbe wie deutlich: kornfeld_mittag",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht",
    "ok": true,
    "art": "funktion",
    "regel": "Gegenprobe: Stufe deutlich baut anders",
    "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: winterhof_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Muetze vollstaendig sichtbar: kein Befund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Muetze vollstaendig sichtbar: im gerenderten Bild liegt in der obersten Zeile nichts von der Figur",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Bommel oben angeschnitten: FEHLER kopfumriss_stehend, Rand oben, Teil Bommel",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Bommel oben angeschnitten: gemessener Ueberstand = aus der Geometrie berechneter (hoechstens 1 Bildpunkt Abweichung)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Bommel oben angeschnitten: der Kopf selbst ist ganz im Bild (deshalb sah die alte Regel nichts)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Bommel oben angeschnitten: Regelstand a11 meldet nichts (die alte Luecke, nachgestellt)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "videoanalyse --regelstand a11 (alte Regeln nachstellbar)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Bommel oben angeschnitten: im gerenderten Bild liegt der Bommel in der obersten Zeile",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Schirm der Kappe seitlich angeschnitten: FEHLER, Rand rechts, Teil Kappe_Schirm",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Hut: der Test-Hut sitzt auf dem Kopf und ragt seitlich ueber ihn hinaus (Voraussetzung des Falls)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Hut seitlich angeschnitten (Test-Hut am Kopfknochen): FEHLER, Rand links, Teil Hut_Krempe",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Haare: die Frisur ragt ueber den Kopf hinaus (Voraussetzung des Falls)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Haare oben angeschnitten: FEHLER nach der Bildrandregel (Haare gehoeren zum Kopfumriss)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Haengendes Haar: unterhalb des Kinns reicht es weiter nach rechts als auf Kopfhoehe (Voraussetzung des Falls)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Haengendes Haar verlaesst das Bild unten und seitlich unterhalb des Kinns (Portraet): kein Befund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Haar auf Kopfhoehe seitlich angeschnitten (neben dem Gesicht): FEHLER, Rand rechts",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Normale Kopfbewegung ohne Anschnitt: kein Fehlalarm",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Normale Kopfbewegung: der Umriss bewegt sich wirklich mit (Bommel schwingt seitlich mehr als 1 % der Bildbreite)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Grossaufnahme mit angeschnittenem Bommel: gewollt (weder Fehler noch Hinweis)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Figur geht aus dem Bild, der Schirm erreicht den Rand zuerst: Hinweis (Auftritt/Abgang), kein Fehler durch den Kopfumriss",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Krampus steht, Hoerner oben angeschnitten: FEHLER kopfumriss_stehend (die Regel gilt fuer alle Figuren)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Krampus: die aeltere Regel 'silhouette' meldet denselben Rand weiterhin als Hinweis (Ueberschneidung, dokumentiert)",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Durchscheinend oder deckend: Atemwolke und Augenschein zaehlen nicht zum Kopfumriss, Horn, Ohr und Maehne schon",
+   "ok": true,
+   "art": "logik",
+   "regel": "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Atemwolke (durchscheinend) ragt seitlich aus dem Bild, alle festen Kopfteile sind im Bild: kein Befund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Toleranz: 1 Bildpunkt(e) Ueberstand -> kein Befund (Grenze 2 Bildpunkte)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kopfumriss",
+   "test": "Toleranz: 4 Bildpunkt(e) Ueberstand -> FEHLER (Grenze 2 Bildpunkte)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "videoanalyse.kopfumriss an echter Figur (a12)",
+   "fehlerart": "Kopfbedeckung oder Haare angeschnitten"
+  },
+  {
+   "suite": "kamera",
+   "test": "statisch: statisch",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (statisch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "push_in: push_in",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "pull_out: pull_out",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (pull_out)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "schwenk: schwenk",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (schwenk)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "fahrt: fahrt",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (fahrt)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "zoom_schwenk: push_in+schwenk",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in+schwenk)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "zoom_fahrt: push_in+fahrt",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in+fahrt)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "pull_out_fahrt: pull_out+fahrt",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (pull_out+fahrt)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "ruhig: push_in",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "fast_statisch: statisch",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (statisch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "fahrt_hoch: fahrt",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (fahrt)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "verfolgung: fahrt",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (fahrt)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "statisch_gasse: statisch",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (statisch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "push_in_gasse: push_in",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "statisch_schnee: statisch",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (statisch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "push_in_kind: push_in",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "fahrt_kind: fahrt",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (fahrt)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "statisch_krampus: statisch",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (statisch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "sprung: push_in -> statisch",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in -> statisch)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "schlussblende: push_in",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "ranfahrt: push_in [bekannte Grenze]",
+   "ok": true,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (push_in [bekannte Grenze])",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kamera",
+   "test": "nah_krampus: statisch [bekannte Grenze]",
+   "ok": false,
+   "art": "funktion",
+   "regel": "videometrik: Kamerabewegung erkennen (statisch [bekannte Grenze])",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "skripte/12 laeuft durch (Regie-Standard OPTIONEN_A10, Regelstand a11)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "Vermessung sz01.json gleich (ohne die drei neuen Felder)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "Vermessung sz02.json gleich (ohne die drei neuen Felder)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "Vermessung sz03.json gleich (ohne die drei neuen Felder)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "videoanalyse_runde1.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "videoanalyse_runde2.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "videoanalyse_runde3.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "videoanalyse_runde4.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "korrekturen.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "untertitel.ass Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "ton/sz01_ton.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "ton/sz02_ton.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "ton/sz03_ton.json Byte fuer Byte gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "drehbuch.json gleich bis auf das Feld 'titel'",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "ausgabe/plan.json gleich bis auf das Feld 'titel'",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "ausgabe/bericht.json gleich bis auf das Feld 'projekt'",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "a10demo",
+   "test": "Storyboard: 12 Bilder Pixel fuer Pixel gleich",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "alter Weg skripte/12 = Demo aus Auftrag 10",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: zwei Figuren 2 m auseinander -> bestanden, keine Deckung",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: breites Monster (Arme, Rute) 0,9 m neben dem Kind, Kaesten ueberdecken sich ganz -> Hinweis 'beruehren sich', kein FEHLER (die Koerperkerne sind getrennt)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: Koepfe ueberdecken sich -> FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: Figuren streifen sich (20 % der Breite) -> Hinweis, kein Fehler",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: Deckung nur 5 Bilder lang (0,17 s) -> ok (kuerzer als 0,33 s)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: Monster erst ab Bild 31 erschienen -> nur die gemeinsamen 30 Bilder zaehlen",
+   "ok": true,
+   "art": "logik",
+   "regel": "Messwerkzeug: Grundlage",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand: zweite Figur ausserhalb des Bildes -> kein Paar, bestanden",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abstand, echte Daten: Geschichte C (Krampus haelt 0,9 m Abstand, sein Arm liegt ueber dem Kind; beide Monster 0,94 m auseinander) -> zwei Hinweise, kein FEHLER",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "figurenabstand",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: SOLL aus der Vermessung: 2 Einstellungen (Push-in, kein Zoom), 1 Sprung",
+   "ok": true,
+   "art": "logik",
+   "regel": "Messwerkzeug: Grundlage",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: Messung trifft alles -> stimmt ueberein",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: Push-in als 'kein Zoom' gemessen -> Zoom-ART FALSCH",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: Einstellung ohne Messwert -> weicht ab (so entstand '0 % Zoomfahrten')",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: Sprung nicht gemessen -> 'uebersehen', die Einstellung darueber hat keine SOLL-Einstellung",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: zusaetzlicher Sprung gemessen, wo die Kamera steht -> 'falsch gemeldet'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: Zoomrate 0,4 %/s daneben, Art richtig -> passt (Toleranz 0,5 %/s)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich: Zoomrate 1,2 %/s daneben, Art richtig -> 'Zoomrate weicht ab' (vermerkt, kein Fehler der Art)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "abstand",
+   "test": "Abgleich, echte Daten: Testsequenz, Messbericht a12 -> {'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, alle Einstellungen passen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera_abgleich",
+   "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
   }
  ]
 }

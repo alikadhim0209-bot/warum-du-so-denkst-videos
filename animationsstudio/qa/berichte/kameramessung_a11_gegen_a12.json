@@ -1,0 +1,501 @@
+{
+ "videos": {
+  "ref1_pocong": {
+   "snaps": [
+    18,
+    25
+   ],
+   "einstellungen_gesamt": [
+    46,
+    48
+   ],
+   "einstellung_dauer_median_s": [
+    2.79,
+    2.25
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.57,
+    0.46
+   ],
+   "anteil_push_in": [
+    0.45,
+    0.42
+   ],
+   "anteil_pull_out": [
+    0.12,
+    0.04
+   ],
+   "wackler": [
+    8,
+    5
+   ],
+   "einstellungen_ohne_messwert": [
+    4,
+    0
+   ],
+   "a12": {
+    "direkt": 41,
+    "merkmale": 7,
+    "unsicher": 7,
+    "verfahren_uneinig": 8,
+    "spruenge_verworfen": 1,
+    "spruenge_ohne_merkmalsvergleich": 4,
+    "bewegungsarten": {
+     "fahrt": 7,
+     "pull_out+schwenk": 2,
+     "push_in": 3,
+     "push_in+fahrt": 7,
+     "push_in+schwenk": 10,
+     "schwenk": 5,
+     "statisch": 14
+    }
+   }
+  },
+  "ref2_hachishakusama": {
+   "snaps": [
+    7,
+    8
+   ],
+   "einstellungen_gesamt": [
+    36,
+    37
+   ],
+   "einstellung_dauer_median_s": [
+    3.5,
+    3.77
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.82,
+    0.78
+   ],
+   "anteil_push_in": [
+    0.7,
+    0.7
+   ],
+   "anteil_pull_out": [
+    0.12,
+    0.08
+   ],
+   "wackler": [
+    6,
+    6
+   ],
+   "einstellungen_ohne_messwert": [
+    3,
+    0
+   ],
+   "a12": {
+    "direkt": 27,
+    "merkmale": 10,
+    "unsicher": 10,
+    "verfahren_uneinig": 7,
+    "spruenge_verworfen": 0,
+    "spruenge_ohne_merkmalsvergleich": 2,
+    "bewegungsarten": {
+     "pull_out+schwenk": 3,
+     "push_in": 5,
+     "push_in+fahrt": 7,
+     "push_in+schwenk": 14,
+     "schwenk": 3,
+     "statisch": 5
+    }
+   }
+  },
+  "ref3_teketeke": {
+   "snaps": [
+    14,
+    14
+   ],
+   "einstellungen_gesamt": [
+    47,
+    46
+   ],
+   "einstellung_dauer_median_s": [
+    2.67,
+    2.88
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.4,
+    0.39
+   ],
+   "anteil_push_in": [
+    0.33,
+    0.33
+   ],
+   "anteil_pull_out": [
+    0.07,
+    0.07
+   ],
+   "wackler": [
+    8,
+    8
+   ],
+   "einstellungen_ohne_messwert": [
+    4,
+    0
+   ],
+   "a12": {
+    "direkt": 40,
+    "merkmale": 6,
+    "unsicher": 6,
+    "verfahren_uneinig": 5,
+    "spruenge_verworfen": 1,
+    "spruenge_ohne_merkmalsvergleich": 2,
+    "bewegungsarten": {
+     "fahrt": 5,
+     "pull_out": 1,
+     "pull_out+fahrt": 2,
+     "push_in": 6,
+     "push_in+fahrt": 3,
+     "push_in+schwenk": 6,
+     "schwenk": 2,
+     "statisch": 21
+    }
+   }
+  },
+  "drei_wesen": {
+   "snaps": [
+    4,
+    3
+   ],
+   "einstellungen_gesamt": [
+    10,
+    9
+   ],
+   "einstellung_dauer_median_s": [
+    2.43,
+    3.23
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.78,
+    0.78
+   ],
+   "anteil_push_in": [
+    0.78,
+    0.78
+   ],
+   "anteil_pull_out": [
+    0.0,
+    0.0
+   ],
+   "wackler": [
+    2,
+    2
+   ],
+   "einstellungen_ohne_messwert": [
+    1,
+    0
+   ],
+   "a12": {
+    "direkt": 6,
+    "merkmale": 3,
+    "unsicher": 3,
+    "verfahren_uneinig": 2,
+    "spruenge_verworfen": 0,
+    "spruenge_ohne_merkmalsvergleich": 1,
+    "bewegungsarten": {
+     "fahrt": 1,
+     "push_in": 1,
+     "push_in+fahrt": 5,
+     "push_in+schwenk": 1,
+     "statisch": 1
+    }
+   }
+  },
+  "drei_wesen_v2": {
+   "snaps": [
+    4,
+    3
+   ],
+   "einstellungen_gesamt": [
+    9,
+    8
+   ],
+   "einstellung_dauer_median_s": [
+    3.23,
+    3.3
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.62,
+    0.62
+   ],
+   "anteil_push_in": [
+    0.62,
+    0.62
+   ],
+   "anteil_pull_out": [
+    0.0,
+    0.0
+   ],
+   "wackler": [
+    2,
+    2
+   ],
+   "einstellungen_ohne_messwert": [
+    1,
+    0
+   ],
+   "a12": {
+    "direkt": 6,
+    "merkmale": 2,
+    "unsicher": 2,
+    "verfahren_uneinig": 1,
+    "spruenge_verworfen": 0,
+    "spruenge_ohne_merkmalsvergleich": 1,
+    "bewegungsarten": {
+     "fahrt": 1,
+     "push_in": 3,
+     "push_in+fahrt": 2,
+     "schwenk": 1,
+     "statisch": 1
+    }
+   }
+  },
+  "eigen_mittagsfrau": {
+   "snaps": [
+    0,
+    0
+   ],
+   "einstellungen_gesamt": [
+    32,
+    32
+   ],
+   "einstellung_dauer_median_s": [
+    5.0,
+    5.0
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.69,
+    0.62
+   ],
+   "anteil_push_in": [
+    0.66,
+    0.62
+   ],
+   "anteil_pull_out": [
+    0.03,
+    0.0
+   ],
+   "wackler": [
+    4,
+    4
+   ],
+   "einstellungen_ohne_messwert": [
+    3,
+    0
+   ],
+   "a12": {
+    "direkt": 29,
+    "merkmale": 3,
+    "unsicher": 3,
+    "verfahren_uneinig": 10,
+    "spruenge_verworfen": 0,
+    "spruenge_ohne_merkmalsvergleich": 0,
+    "bewegungsarten": {
+     "fahrt": 1,
+     "push_in": 17,
+     "push_in+fahrt": 2,
+     "push_in+schwenk": 1,
+     "statisch": 11
+    }
+   }
+  },
+  "kette_test_kette": {
+   "snaps": [
+    2,
+    3
+   ],
+   "einstellungen_gesamt": [
+    4,
+    5
+   ],
+   "einstellung_dauer_median_s": [
+    2.82,
+    2.63
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.0,
+    0.4
+   ],
+   "anteil_push_in": [
+    0.0,
+    0.4
+   ],
+   "anteil_pull_out": [
+    0.0,
+    0.0
+   ],
+   "wackler": [
+    1,
+    1
+   ],
+   "einstellungen_ohne_messwert": [
+    2,
+    0
+   ],
+   "a12": {
+    "direkt": 3,
+    "merkmale": 2,
+    "unsicher": 2,
+    "verfahren_uneinig": 3,
+    "spruenge_verworfen": 0,
+    "spruenge_ohne_merkmalsvergleich": 1,
+    "bewegungsarten": {
+     "fahrt": 2,
+     "push_in": 2,
+     "statisch": 1
+    }
+   }
+  },
+  "kette_test_kette_deutlich": {
+   "snaps": [
+    2,
+    3
+   ],
+   "einstellungen_gesamt": [
+    4,
+    5
+   ],
+   "einstellung_dauer_median_s": [
+    2.82,
+    2.63
+   ],
+   "anteil_einstellungen_mit_zoom": [
+    0.0,
+    0.4
+   ],
+   "anteil_push_in": [
+    0.0,
+    0.4
+   ],
+   "anteil_pull_out": [
+    0.0,
+    0.0
+   ],
+   "wackler": [
+    1,
+    1
+   ],
+   "einstellungen_ohne_messwert": [
+    2,
+    0
+   ],
+   "a12": {
+    "direkt": 3,
+    "merkmale": 2,
+    "unsicher": 2,
+    "verfahren_uneinig": 2,
+    "spruenge_verworfen": 1,
+    "spruenge_ohne_merkmalsvergleich": 1,
+    "bewegungsarten": {
+     "fahrt": 1,
+     "push_in": 2,
+     "schwenk": 1,
+     "statisch": 1
+    }
+   }
+  }
+ },
+ "referenzbereiche": {
+  "snaps": {
+   "geltend": [
+    7,
+    18
+   ],
+   "nach_a12": [
+    8,
+    25
+   ],
+   "werte_a11": [
+    18,
+    7,
+    14
+   ],
+   "werte_a12": [
+    25,
+    8,
+    14
+   ]
+  },
+  "einstellungen_gesamt": {
+   "geltend": [
+    36,
+    47
+   ],
+   "nach_a12": [
+    37,
+    48
+   ],
+   "werte_a11": [
+    46,
+    36,
+    47
+   ],
+   "werte_a12": [
+    48,
+    37,
+    46
+   ]
+  },
+  "einstellung_dauer_median_s": {
+   "geltend": [
+    2.67,
+    3.5
+   ],
+   "nach_a12": [
+    2.25,
+    3.77
+   ],
+   "werte_a11": [
+    2.79,
+    3.5,
+    2.67
+   ],
+   "werte_a12": [
+    2.25,
+    3.77,
+    2.88
+   ]
+  },
+  "anteil_einstellungen_mit_zoom": {
+   "geltend": [
+    0.4,
+    0.82
+   ],
+   "nach_a12": [
+    0.39,
+    0.78
+   ],
+   "werte_a11": [
+    0.57,
+    0.82,
+    0.4
+   ],
+   "werte_a12": [
+    0.46,
+    0.78,
+    0.39
+   ]
+  },
+  "wackler": {
+   "geltend": [
+    6,
+    8
+   ],
+   "nach_a12": [
+    5,
+    8
+   ],
+   "werte_a11": [
+    8,
+    6,
+    8
+   ],
+   "werte_a12": [
+    5,
+    6,
+    8
+   ]
+  }
+ }
+}

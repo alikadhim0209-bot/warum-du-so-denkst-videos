@@ -1,57 +1,107 @@
 {
- "zeitpunkt": "2026-11-29 15:23:25",
- "git_stand": "18aab3c",
+ "zeitpunkt": "2026-11-29 19:20:18",
+ "git_stand": "12f8ad4",
+ "summe": {
+  "tests_schritte": 14,
+  "berechnungen": 1,
+  "bestanden": 371,
+  "gesamt": 372,
+  "schritte_ohne_zaehlung": []
+ },
  "tests": [
   {
    "test": "05 Szenenpruefung, 30 eingebaute Fehler",
+   "art": "test",
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/05_pruefung_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "30 von 30",
-   "sekunden": 26.4,
+   "sekunden": 30.6,
    "status": "ausgefuehrt"
   },
   {
    "test": "09 Figuren, Mimik, Gesten, Fingerabdruecke",
+   "art": "test",
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/09_figuren_und_mimik_pruefen.py -- --ohne-bilder",
    "rueckgabe": 0,
    "ergebnis": "26 von 26",
-   "sekunden": 10.3,
+   "sekunden": 11.3,
    "status": "ausgefuehrt"
   },
   {
    "test": "14 Gangarten (alt unveraendert, neu mit Grenzen)",
+   "art": "test",
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/14_gang_pruefen.py",
    "rueckgabe": 0,
    "ergebnis": "33 von 33",
-   "sekunden": 3.2,
+   "sekunden": 3.7,
    "status": "ausgefuehrt"
   },
   {
-   "test": "15 Schauplatz-Fingerabdruecke (neuer Code)",
-   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/15_umgebung_fingerabdruck.py -- --aus qa/referenz/umgebung_fingerabdruck_a11.json --stufen True,voll,deutlich",
+   "test": "15 Schauplatz-Fingerabdruecke berechnen",
+   "art": "berechnung",
+   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/15_umgebung_fingerabdruck.py -- --aus qa/berichte/umgebung_fingerabdruck_aktuell.json --stufen True,voll,deutlich,probe12",
    "rueckgabe": 0,
-   "ergebnis": "15 Fingerabdruecke geschrieben",
-   "sekunden": 4.4,
+   "ergebnis": "20 Fingerabdruecke geschrieben",
+   "sekunden": 6.9,
    "status": "ausgefuehrt"
   },
   {
-   "test": "Umgebung unveraendert (alt gegen neu)",
-   "befehl": "/root/.horror-venv/bin/python qa/umgebung_unveraendert.py qa/referenz/umgebung_fingerabdruck_a10.json qa/referenz/umgebung_fingerabdruck_a11.json",
+   "test": "Umgebung unveraendert (aktuell gegen feste Vergleichswerte)",
+   "art": "test",
+   "befehl": "/root/.horror-venv/bin/python qa/umgebung_unveraendert.py qa/referenz/umgebung_fingerabdruck_a10.json qa/berichte/umgebung_fingerabdruck_aktuell.json --referenz qa/referenz/umgebung_fingerabdruck_a11.json",
    "rueckgabe": 0,
-   "ergebnis": "15 von 15",
+   "ergebnis": "25 von 25",
    "sekunden": 0.0,
    "status": "ausgefuehrt"
   },
   {
+   "test": "17 Kopfumriss an echten Figuren (Auftrag 12)",
+   "art": "test",
+   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/17_kopfumriss_pruefen.py -- --bilder",
+   "rueckgabe": 0,
+   "ergebnis": "25 von 25",
+   "sekunden": 42.3,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "A10-Demo: alter Weg Geschichte -> Storyboard unveraendert",
+   "art": "test",
+   "befehl": "/root/.horror-venv/bin/python qa/a10_demo_wiederholen.py",
+   "rueckgabe": 0,
+   "ergebnis": "17 von 17",
+   "sekunden": 294.9,
+   "status": "ausgefuehrt"
+  },
+  {
    "test": "Pruefwerkzeuge",
+   "art": "test",
    "befehl": "/root/.horror-venv/bin/python qa/selbsttest_pruefwerkzeuge.py",
    "rueckgabe": 0,
-   "ergebnis": "49 von 49",
-   "sekunden": 4.4,
+   "ergebnis": "80 von 80",
+   "sekunden": 6.0,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Kameramessung an Clips mit bekannter Kamera (Auftrag 12)",
+   "art": "test",
+   "befehl": "/root/.horror-venv/bin/python qa/kameramessung_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "21 von 22",
+   "sekunden": 75.0,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Figurenabstand und Kamera-Abgleich (Auftrag 12)",
+   "art": "test",
+   "befehl": "/root/.horror-venv/bin/python qa/abstand_abgleich_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "19 von 19",
+   "sekunden": 0.8,
    "status": "ausgefuehrt"
   },
   {
    "test": "Stilbibliothek",
+   "art": "test",
    "befehl": "/root/.horror-venv/bin/python qa/stile_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "18 von 18",
@@ -60,6 +110,7 @@
   },
   {
    "test": "Automatik (Geschichte -> Plan)",
+   "art": "test",
    "befehl": "/root/.horror-venv/bin/python qa/automatik_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "27 von 27",
@@ -68,33 +119,37 @@
   },
   {
    "test": "Selbstkorrektur",
+   "art": "test",
    "befehl": "/root/.horror-venv/bin/python qa/selbstkorrektur_selbsttest.py",
    "rueckgabe": 0,
-   "ergebnis": "23 von 23",
+   "ergebnis": "29 von 29",
    "sekunden": 0.0,
    "status": "ausgefuehrt"
   },
   {
    "test": "Produktionskette (Bausteine)",
+   "art": "test",
    "befehl": "/root/.horror-venv/bin/python qa/kette_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "18 von 18",
-   "sekunden": 0.2,
+   "sekunden": 0.1,
    "status": "ausgefuehrt"
   },
   {
    "test": "Stilprofile = Messdaten",
+   "art": "test",
    "befehl": "/root/.horror-venv/bin/python werkzeuge/stilprofile_erzeugen.py --pruefen",
    "rueckgabe": 0,
    "ergebnis": "3 von 3",
-   "sekunden": 0.2,
+   "sekunden": 0.1,
    "status": "ausgefuehrt"
   },
   {
    "test": "Testinventar",
+   "art": "auswertung",
    "befehl": "/root/.horror-venv/bin/python qa/testinventar.py",
    "rueckgabe": 0,
-   "ergebnis": "TESTINVENTAR 243 Faelle, 147 Regeln, 56 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0",
+   "ergebnis": "TESTINVENTAR 373 Faelle, 174 Regeln, 60 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0",
    "sekunden": 0.2,
    "status": "ausgefuehrt"
   }

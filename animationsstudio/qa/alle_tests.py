@@ -34,6 +34,7 @@ TESTS = [
     ("Umgebung unveraendert (aktuell gegen feste Vergleichswerte)", [PY, "qa/umgebung_unveraendert.py", os.path.join(FA, "umgebung_fingerabdruck_a10.json"), AKTUELL,
                                                                     "--referenz", os.path.join(FA, "umgebung_fingerabdruck_a11.json")], False, "test"),
     ("17 Kopfumriss an echten Figuren (Auftrag 12)", BL + ["skripte/17_kopfumriss_pruefen.py", "--", "--bilder"], True, "test"),
+    ("A10-Demo: alter Weg Geschichte -> Storyboard unveraendert", [PY, "qa/a10_demo_wiederholen.py"], True, "test"),
     ("Pruefwerkzeuge", [PY, "qa/selbsttest_pruefwerkzeuge.py"], False, "test"),
     ("Kameramessung an Clips mit bekannter Kamera (Auftrag 12)", [PY, "qa/kameramessung_selbsttest.py"], False, "test"),
     ("Figurenabstand und Kamera-Abgleich (Auftrag 12)", [PY, "qa/abstand_abgleich_selbsttest.py"], False, "test"),

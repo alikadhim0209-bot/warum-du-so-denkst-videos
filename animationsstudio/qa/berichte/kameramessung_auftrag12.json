@@ -1,0 +1,2190 @@
+{
+ "faelle": {
+  "statisch": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art statisch",
+     "ok": true,
+     "info": "erkannt: statisch"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "statisch",
+     "art": "statisch",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0,
+      "zoom_pct_s": 0.0,
+      "dx_pct": -0.0,
+      "dy_pct": 0.0,
+      "streuung": 0.051,
+      "streuung_kette": 0.051,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0,
+      "zoom_pct_s": 0.0,
+      "dx_pct": 0.0,
+      "dy_pct": -0.0,
+      "treffer": 54,
+      "felder": 23,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "push_in": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "3.06 %/s gemessen, 3.06 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 3.06,
+     "zoom_pct_s": 3.06,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": 0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0756,
+      "zoom_pct_s": 3.06,
+      "dx_pct": 0.01,
+      "dy_pct": 0.01,
+      "streuung": 0.087,
+      "streuung_kette": 0.069,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0761,
+      "zoom_pct_s": 3.09,
+      "dx_pct": 0.01,
+      "dy_pct": -0.01,
+      "treffer": 35,
+      "felder": 19,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "pull_out": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art pull_out",
+     "ok": true,
+     "info": "erkannt: pull_out"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "-1.48 %/s gemessen, -1.48 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 0.0 %/s (Ebenen -0.00 bis -0.00), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "pull_out",
+     "art": "pull_out",
+     "zoom_soll_pct_s": -1.48,
+     "zoom_pct_s": -1.48,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": 0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 0.9636,
+      "zoom_pct_s": -1.48,
+      "dx_pct": 0.0,
+      "dy_pct": -0.01,
+      "streuung": 0.08,
+      "streuung_kette": 0.062,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9636,
+      "zoom_pct_s": -1.48,
+      "dx_pct": -0.01,
+      "dy_pct": -0.0,
+      "treffer": 37,
+      "felder": 20,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "schwenk": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art schwenk",
+     "ok": true,
+     "info": "erkannt: schwenk"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 2.72 %/s (Ebenen 2.70 bis 2.70), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "schwenk",
+     "art": "schwenk",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      2.7,
+      2.7
+     ],
+     "seite_pct_s": 2.72,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": 0.004,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0001,
+      "zoom_pct_s": 0.0,
+      "dx_pct": 6.71,
+      "dy_pct": 0.0,
+      "streuung": 0.075,
+      "streuung_kette": 0.063,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9998,
+      "zoom_pct_s": -0.01,
+      "dx_pct": 6.7,
+      "dy_pct": 0.01,
+      "treffer": 40,
+      "felder": 21,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "fahrt": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art fahrt",
+     "ok": true,
+     "info": "erkannt: fahrt"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "-0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -2.16 %/s (Ebenen -3.24 bis -0.32), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "fahrt",
+     "art": "fahrt",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": -0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -3.24,
+      -0.32
+     ],
+     "seite_pct_s": -2.16,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": 0.153,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 0.9999,
+      "zoom_pct_s": -0.0,
+      "dx_pct": -5.32,
+      "dy_pct": -0.0,
+      "streuung": 0.091,
+      "streuung_kette": 0.068,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9988,
+      "zoom_pct_s": -0.05,
+      "dx_pct": -5.49,
+      "dy_pct": 0.01,
+      "treffer": 28,
+      "felder": 18,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "zoom_schwenk": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in+schwenk",
+     "ok": true,
+     "info": "erkannt: push_in+schwenk"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "3.08 %/s gemessen, 3.06 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 2.92 %/s (Ebenen 2.70 bis 2.70), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in+schwenk",
+     "art": "push_in+schwenk",
+     "zoom_soll_pct_s": 3.06,
+     "zoom_pct_s": 3.08,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      2.7,
+      2.7
+     ],
+     "seite_pct_s": 2.92,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": 0.004,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0759,
+      "zoom_pct_s": 3.08,
+      "dx_pct": 7.2,
+      "dy_pct": 0.01,
+      "streuung": 0.095,
+      "streuung_kette": 0.071,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0754,
+      "zoom_pct_s": 3.06,
+      "dx_pct": 7.2,
+      "dy_pct": -0.01,
+      "treffer": 34,
+      "felder": 19,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "zoom_fahrt": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in+fahrt",
+     "ok": true,
+     "info": "erkannt: push_in+fahrt"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "3.07 %/s gemessen, 3.06 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -2.33 %/s (Ebenen -3.24 bis -0.32), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in+fahrt",
+     "art": "push_in+fahrt",
+     "zoom_soll_pct_s": 3.06,
+     "zoom_pct_s": 3.07,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -3.24,
+      -0.32
+     ],
+     "seite_pct_s": -2.33,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": 0.149,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0757,
+      "zoom_pct_s": 3.07,
+      "dx_pct": -5.75,
+      "dy_pct": 0.01,
+      "streuung": 0.101,
+      "streuung_kette": 0.073,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0767,
+      "zoom_pct_s": 3.11,
+      "dx_pct": -6.24,
+      "dy_pct": -0.02,
+      "treffer": 27,
+      "felder": 17,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "pull_out_fahrt": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "gasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art pull_out+fahrt",
+     "ok": true,
+     "info": "erkannt: pull_out+fahrt"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "-1.49 %/s gemessen, -1.48 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 2.08 %/s (Ebenen 0.32 bis 3.24), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "pull_out+fahrt",
+     "art": "pull_out+fahrt",
+     "zoom_soll_pct_s": -1.48,
+     "zoom_pct_s": -1.49,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      0.32,
+      3.24
+     ],
+     "seite_pct_s": 2.08,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": 0.413,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": false,
+     "direkt": {
+      "zoom": 0.9633,
+      "zoom_pct_s": -1.49,
+      "dx_pct": 5.12,
+      "dy_pct": -0.0,
+      "streuung": 0.079,
+      "streuung_kette": 0.064,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9482,
+      "zoom_pct_s": -2.1,
+      "dx_pct": 4.26,
+      "dy_pct": -0.23,
+      "treffer": 9,
+      "felder": 6,
+      "stuecke": 2,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "ruhig": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.6 %/s gemessen, 0.6 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 0.6,
+     "zoom_pct_s": 0.6,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0149,
+      "zoom_pct_s": 0.6,
+      "dx_pct": -0.01,
+      "dy_pct": 0.0,
+      "streuung": 0.07,
+      "streuung_kette": 0.057,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0151,
+      "zoom_pct_s": 0.61,
+      "dx_pct": 0.02,
+      "dy_pct": -0.01,
+      "treffer": 40,
+      "felder": 21,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "fast_statisch": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art statisch",
+     "ok": true,
+     "info": "erkannt: statisch"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.15 %/s gemessen, 0.15 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "statisch",
+     "art": "statisch",
+     "zoom_soll_pct_s": 0.15,
+     "zoom_pct_s": 0.15,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0037,
+      "zoom_pct_s": 0.15,
+      "dx_pct": -0.0,
+      "dy_pct": 0.01,
+      "streuung": 0.059,
+      "streuung_kette": 0.052,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0027,
+      "zoom_pct_s": 0.11,
+      "dx_pct": -0.01,
+      "dy_pct": 0.02,
+      "treffer": 47,
+      "felder": 23,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "fahrt_hoch": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art fahrt",
+     "ok": true,
+     "info": "erkannt: fahrt"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.01 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 0.0 %/s (Ebenen -0.00 bis -0.00), y 1.61 %/s (Ebenen 0.24 bis 2.40)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "fahrt",
+     "art": "fahrt",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.01,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": 0.0,
+     "hoch_soll_pct_s": [
+      0.24,
+      2.4
+     ],
+     "hoch_pct_s": 1.61,
+     "parallaxe": 0.593,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0002,
+      "zoom_pct_s": 0.01,
+      "dx_pct": 0.01,
+      "dy_pct": 3.96,
+      "streuung": 0.11,
+      "streuung_kette": 0.073,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9961,
+      "zoom_pct_s": -0.16,
+      "dx_pct": -0.07,
+      "dy_pct": 4.03,
+      "treffer": 24,
+      "felder": 13,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "verfolgung": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art fahrt",
+     "ok": true,
+     "info": "erkannt: fahrt"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "-0.04 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -9.59 %/s (Ebenen -14.40 bis -1.41), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "fahrt",
+     "art": "fahrt",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": -0.04,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -14.4,
+      -1.41
+     ],
+     "seite_pct_s": -9.59,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": 0.173,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 0.9991,
+      "zoom_pct_s": -0.04,
+      "dx_pct": -23.66,
+      "dy_pct": -0.01,
+      "streuung": 0.152,
+      "streuung_kette": 0.099,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9959,
+      "zoom_pct_s": -0.17,
+      "dx_pct": -23.61,
+      "dy_pct": 0.06,
+      "treffer": 9,
+      "felder": 7,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "statisch_gasse": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "gasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art statisch",
+     "ok": true,
+     "info": "erkannt: statisch"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "statisch",
+     "art": "statisch",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0,
+      "zoom_pct_s": 0.0,
+      "dx_pct": -0.0,
+      "dy_pct": 0.0,
+      "streuung": 0.051,
+      "streuung_kette": 0.051,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0,
+      "zoom_pct_s": 0.0,
+      "dx_pct": 0.0,
+      "dy_pct": 0.0,
+      "treffer": 36,
+      "felder": 14,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "push_in_gasse": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "gasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "3.06 %/s gemessen, 3.06 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 3.06,
+     "zoom_pct_s": 3.06,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0754,
+      "zoom_pct_s": 3.06,
+      "dx_pct": -0.01,
+      "dy_pct": -0.01,
+      "streuung": 0.073,
+      "streuung_kette": 0.06,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0749,
+      "zoom_pct_s": 3.04,
+      "dx_pct": 0.11,
+      "dy_pct": -0.03,
+      "treffer": 19,
+      "felder": 11,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "statisch_schnee": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art statisch",
+     "ok": true,
+     "info": "erkannt: statisch"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "statisch",
+     "art": "statisch",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0,
+      "zoom_pct_s": 0.0,
+      "dx_pct": -0.01,
+      "dy_pct": 0.0,
+      "streuung": 0.127,
+      "streuung_kette": 0.108,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0002,
+      "zoom_pct_s": 0.01,
+      "dx_pct": -0.07,
+      "dy_pct": -0.02,
+      "treffer": 25,
+      "felder": 13,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "push_in_kind": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 90,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "2.7 %/s gemessen, 2.72 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.01 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 2.72,
+     "zoom_pct_s": 2.7,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.01,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.08,
+      "zoom_pct_s": 2.7,
+      "dx_pct": -0.02,
+      "dy_pct": 0.0,
+      "streuung": 0.181,
+      "streuung_kette": 0.114,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0854,
+      "zoom_pct_s": 2.88,
+      "dx_pct": 0.35,
+      "dy_pct": 0.1,
+      "treffer": 8,
+      "felder": 5,
+      "stuecke": 4,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "fahrt_kind": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 90,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art fahrt",
+     "ok": true,
+     "info": "erkannt: fahrt"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -2.16 %/s (Ebenen -3.24 bis -0.32), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "fahrt",
+     "art": "fahrt",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -3.24,
+      -0.32
+     ],
+     "seite_pct_s": -2.16,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": 0.426,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": false,
+     "direkt": {
+      "zoom": 1.0001,
+      "zoom_pct_s": 0.0,
+      "dx_pct": -6.4,
+      "dy_pct": 0.0,
+      "streuung": 0.148,
+      "streuung_kette": 0.111,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0151,
+      "zoom_pct_s": 0.51,
+      "dx_pct": -5.54,
+      "dy_pct": 0.19,
+      "treffer": 13,
+      "felder": 7,
+      "stuecke": 3,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "statisch_krampus": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 90,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art statisch",
+     "ok": true,
+     "info": "erkannt: statisch"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.01 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.0 %/s (Ebenen -0.00 bis -0.00), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "statisch",
+     "art": "statisch",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.01,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0002,
+      "zoom_pct_s": 0.01,
+      "dx_pct": -0.0,
+      "dy_pct": -0.0,
+      "streuung": 0.2,
+      "streuung_kette": 0.128,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9984,
+      "zoom_pct_s": -0.05,
+      "dx_pct": -71.95,
+      "dy_pct": 0.4,
+      "treffer": 20,
+      "felder": 9,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "sprung": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 105,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "2 gemessen, 2 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "3.0 %/s gemessen, 3.02 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.01 %/s (Ebenen -0.00 bis -0.00), y -0.01 %/s (Ebenen 0.00 bis 0.00)"
+    },
+    {
+     "test": "E2 Art statisch",
+     "ok": true,
+     "info": "erkannt: statisch"
+    },
+    {
+     "test": "E2 Zoomrate",
+     "ok": true,
+     "info": "0.0 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E2 seitlich",
+     "ok": true,
+     "info": "x 0.0 %/s (Ebenen -0.00 bis -0.00), y 0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 3.02,
+     "zoom_pct_s": 3.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.01,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.01,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.045,
+      "zoom_pct_s": 3.0,
+      "dx_pct": -0.01,
+      "dy_pct": -0.01,
+      "streuung": 0.154,
+      "streuung_kette": 0.115,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0445,
+      "zoom_pct_s": 2.97,
+      "dx_pct": -0.05,
+      "dy_pct": -0.05,
+      "treffer": 9,
+      "felder": 6,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    },
+    {
+     "einstellung": 2,
+     "art_soll": "statisch",
+     "art": "statisch",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.0,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": 0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0,
+      "zoom_pct_s": 0.0,
+      "dx_pct": 0.0,
+      "dy_pct": 0.0,
+      "streuung": 0.072,
+      "streuung_kette": 0.08,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0004,
+      "zoom_pct_s": 0.03,
+      "dx_pct": -0.02,
+      "dy_pct": -0.0,
+      "treffer": 49,
+      "felder": 21,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [
+    {
+     "f0": 47,
+     "f1": 58,
+     "zoom": 1.6634,
+     "dx_pct": 8.42,
+     "dy_pct": -23.47,
+     "messung": "direkt",
+     "stimmen": {
+      "merkmale": false,
+      "kacheln": true,
+      "direkt": true
+     }
+    }
+   ],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "schlussblende": {
+   "ok": true,
+   "grenze": null,
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 90,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "2.7 %/s gemessen, 2.72 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x -0.01 %/s (Ebenen -0.00 bis -0.00), y -0.0 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 2.72,
+     "zoom_pct_s": 2.7,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -0.01,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": -0.0,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": false,
+     "direkt": {
+      "zoom": 1.0728,
+      "zoom_pct_s": 2.7,
+      "dx_pct": -0.02,
+      "dy_pct": -0.0,
+      "streuung": 0.19,
+      "streuung_kette": 0.116,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0567,
+      "zoom_pct_s": 2.1,
+      "dx_pct": 5.16,
+      "dy_pct": 6.53,
+      "treffer": 8,
+      "felder": 4,
+      "stuecke": 5,
+      "anteil": 0.91
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "ranfahrt": {
+   "ok": true,
+   "grenze": "Fahrt nach vorn zaehlt als Zoom",
+   "ungeloest": false,
+   "kennzeichnet_sich_als_unsicher": null,
+   "ort": "dorfstrasse",
+   "lebendig": false,
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": true,
+     "info": "1 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": true,
+     "info": "0 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art push_in",
+     "ok": true,
+     "info": "erkannt: push_in"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "2.44 %/s gemessen, gebaut je Ebene 0.34 bis 3.74 %/s (Spielebene 3.06)"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": true,
+     "info": "x 0.0 %/s (Ebenen -0.00 bis -0.00), y 0.01 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "push_in",
+     "art": "push_in",
+     "zoom_soll_pct_s": 3.06,
+     "zoom_pct_s": 2.44,
+     "zoom_soll_je_ebene_pct_s": [
+      0.34,
+      3.74
+     ],
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": 0.0,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.01,
+     "parallaxe": null,
+     "messung": "direkt",
+     "unsicher": false,
+     "einig": true,
+     "direkt": {
+      "zoom": 1.0603,
+      "zoom_pct_s": 2.44,
+      "dx_pct": 0.01,
+      "dy_pct": 0.02,
+      "streuung": 0.098,
+      "streuung_kette": 0.069,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0641,
+      "zoom_pct_s": 2.6,
+      "dx_pct": 0.02,
+      "dy_pct": 0.01,
+      "treffer": 39,
+      "felder": 19,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 1,
+    "spruenge": 0,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": null
+   }
+  },
+  "nah_krampus": {
+   "ok": false,
+   "grenze": "Figur fuellt das Bild",
+   "ungeloest": true,
+   "kennzeichnet_sich_als_unsicher": true,
+   "ort": "winterhof",
+   "lebendig": "voll",
+   "bilder": 75,
+   "tests": [
+    {
+     "test": "Anzahl Einstellungen",
+     "ok": false,
+     "info": "2 gemessen, 1 gebaut"
+    },
+    {
+     "test": "Anzahl Kamerasprunge",
+     "ok": false,
+     "info": "1 gemessen, 0 gebaut"
+    },
+    {
+     "test": "jede Einstellung hat einen Messwert",
+     "ok": true,
+     "info": "0 ohne"
+    },
+    {
+     "test": "E1 Art statisch",
+     "ok": false,
+     "info": "erkannt: schwenk"
+    },
+    {
+     "test": "E1 Zoomrate",
+     "ok": true,
+     "info": "0.07 %/s gemessen, 0.0 %/s gebaut"
+    },
+    {
+     "test": "E1 seitlich",
+     "ok": false,
+     "info": "x -19.8 %/s (Ebenen -0.00 bis -0.00), y 0.17 %/s (Ebenen 0.00 bis 0.00)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "einstellung": 1,
+     "art_soll": "statisch",
+     "art": "schwenk",
+     "zoom_soll_pct_s": 0.0,
+     "zoom_pct_s": 0.07,
+     "zoom_soll_je_ebene_pct_s": null,
+     "seite_soll_pct_s": [
+      -0.0,
+      -0.0
+     ],
+     "seite_pct_s": -19.8,
+     "hoch_soll_pct_s": [
+      0.0,
+      0.0
+     ],
+     "hoch_pct_s": 0.17,
+     "parallaxe": 0.035,
+     "messung": "merkmale",
+     "unsicher": true,
+     "einig": false,
+     "direkt": {
+      "zoom": 0.9969,
+      "zoom_pct_s": -0.24,
+      "dx_pct": -1.85,
+      "dy_pct": 0.02,
+      "streuung": 0.789,
+      "streuung_kette": 0.61,
+      "art": "kette"
+     },
+     "merkmale": {
+      "zoom": 1.0009,
+      "zoom_pct_s": 0.07,
+      "dx_pct": -25.08,
+      "dy_pct": 0.21,
+      "treffer": 59,
+      "felder": 26,
+      "stuecke": 1,
+      "anteil": 1.0
+     }
+    }
+   ],
+   "spruenge": [
+    {
+     "f0": 40,
+     "f1": 44,
+     "zoom": 0.9999,
+     "dx_pct": -8.48,
+     "dy_pct": 2.06,
+     "messung": "merkmale",
+     "stimmen": {
+      "merkmale": true,
+      "kacheln": true
+     }
+    }
+   ],
+   "spruenge_verworfen": [],
+   "a11": {
+    "einstellungen": 2,
+    "spruenge": 1,
+    "ohne_messwert": 1,
+    "zoom_pct_s": [
+     -0.02,
+     null
+    ],
+    "anteil_einstellungen_mit_zoom": 0.0
+   }
+  }
+ },
+ "toleranz_pct_s": 0.3,
+ "faelle_gesamt": 22,
+ "faelle_bestanden": 21,
+ "bekannte_grenzen_nicht_bestanden": [
+  "nah_krampus"
+ ],
+ "unerwartet_gescheitert": 0,
+ "einzelpruefungen": 135,
+ "einzelpruefungen_bestanden": 131
+}

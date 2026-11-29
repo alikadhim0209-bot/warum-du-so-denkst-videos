@@ -1,0 +1,80 @@
+{
+ "name": "Gegenprobe zwei Monster ohne Bewegung",
+ "schwellen": {
+  "ineinander": "Abstand der Mitten < halbe Summe der Kopfbreiten",
+  "deckung_breite_hinweis": 0.1,
+  "deckung_kopf_fehler": 0.2,
+  "mindestdauer_s": 0.33
+ },
+ "paare": 2,
+ "fehler": 1,
+ "hinweise": 0,
+ "szenen": [
+  {
+   "szene": "sz01",
+   "bild0": 1,
+   "bild1": 322,
+   "figuren": [
+    "RG_Erzaehler",
+    "RG_Krampus",
+    "RG_Nachtkrapp"
+   ],
+   "paare": [
+    {
+     "paar": [
+      "RG_Erzaehler",
+      "RG_Krampus"
+     ],
+     "bilder_gemeinsam": 2,
+     "urteil": "ok",
+     "abstand_m_min": 1.02,
+     "abstand_m_min_bild": 106,
+     "abstand_m_median": 1.02,
+     "kern_m": 0.473,
+     "tiefe_unterschied_m": 0.3,
+     "deckung_breite_max": 0.729,
+     "deckung_flaeche_max": 0.71,
+     "deckung_kopf_max": 0.0,
+     "koepfe_ueberdeckt_s": [],
+     "ineinander_s": [],
+     "beruehrung_s": []
+    },
+    {
+     "paar": [
+      "RG_Krampus",
+      "RG_Nachtkrapp"
+     ],
+     "bilder_gemeinsam": 40,
+     "urteil": "FEHLER",
+     "abstand_m_min": 0.0,
+     "abstand_m_min_bild": 205,
+     "abstand_m_median": 0.0,
+     "kern_m": 0.464,
+     "tiefe_unterschied_m": 0.0,
+     "deckung_breite_max": 0.962,
+     "deckung_flaeche_max": 0.96,
+     "deckung_kopf_max": 0.885,
+     "koepfe_ueberdeckt_s": [
+      [
+       6.8,
+       10.73
+      ]
+     ],
+     "ineinander_s": [
+      [
+       6.8,
+       10.73
+      ]
+     ],
+     "beruehrung_s": [
+      [
+       6.8,
+       10.73
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "urteil": "durchgefallen"
+}

@@ -4,7 +4,7 @@ Ein dauerhaftes, wiederverwendbares Produktionssystem für animierte Hochkant-Vi
 
 Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referenzvideos.
 
-> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Seit Auftrag 11 läuft die Kette GESCHICHTE → VIDEO bis zum fertigen MP4. Getestet ist sie mit einer einzigen 13,7-s-Testgeschichte; ein ganzer Film (über 15 s) ist gesperrt, bis der Nutzer ihn freigibt – siehe [docs/13](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md).
+> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Seit Auftrag 11 läuft die Kette GESCHICHTE → VIDEO bis zum fertigen MP4. Getestet ist sie mit einer 13,7-s-Testgeschichte (gerendert) und seit Auftrag 12 mit drei weiteren (ohne Renderlauf) – dabei haben sich deutliche Fehler der Kette gezeigt, die dokumentiert, aber nicht behoben sind. Ein ganzer Film (über 15 s) ist gesperrt, bis der Nutzer ihn freigibt – siehe [docs/13](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md) und [docs/14](docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md).
 
 ## Erster Film: „Drei Wesen“ (30 s)
 
@@ -41,6 +41,8 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 | [docs/12_GESAMTZUSAMMENFASSUNG.md](docs/12_GESAMTZUSAMMENFASSUNG.md) | Gesamtzusammenfassung bis einschließlich Auftrag 10 |
 | [docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md) | **Auftrag 11:** neuer Gang mit Anlauf und Schlussschritt, Krampus-Stampfen, Kette Geschichte → Video (Testsequenz), Selbstkorrektur ohne Pendeln, sichtbare Umgebungen, Testinventar, Hörprüfung |
 | [docs/13_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/13_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung bis einschließlich Auftrag 11, zur Kontrolle durch eine andere KI |
+| [docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md](docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md) | **Auftrag 12:** Prüflücken geschlossen (Kopfbedeckungen, Kontakt-Ton, Zoom-Fehlalarm der Kameramessung), drei Testgeschichten durch die Kette, Umgebungsproben (Nebel, Scheinwerfer), Fehlerbilanz und Testzählung bereinigt |
+| [docs/14_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/14_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung von Auftrag 12, zur Kontrolle durch eine andere KI |
 | [docs/hoerpruefung/HOERPROTOKOLL.md](docs/hoerpruefung/HOERPROTOKOLL.md) | Hörpaket (MP3) und Protokoll zum Ausfüllen durch einen Menschen |
 
 ## Schnellstart
@@ -79,6 +81,20 @@ $B -b --factory-startup -P skripte/14_gang_pruefen.py [-- --bilder]       # alte
 python qa/alle_tests.py                                                   # alle Testskripte, Protokoll qa/berichte/alle_tests.md
 python qa/testinventar.py                                                 # welche Tests es gibt, Überschneidungen, Fehlerarten
 python werkzeuge/hoerpruefung.py                                          # Hörpaket und Hörprotokoll (docs/hoerpruefung)
+```
+
+Auftrag 12 – Prüfung absichern (kein Film; die Prüfregeln a12 und die Kameramessung a12 sind seither Standard, die alten Stände bleiben aufrufbar):
+
+```bash
+$B -b --factory-startup -P skripte/17_kopfumriss_pruefen.py -- --bilder   # Bildrandregel für Mütze, Bommel, Hut, Haare, Hörner an echten Figuren
+python qa/regelvergleich.py NAME VERMESSUNG UNTERTITEL.ass TONORDNER     # dieselbe Vermessung mit den Regeln a11 und a12 (videoanalyse.py --regelstand)
+$B -b --factory-startup -P skripte/18_kameraproben.py -- --ziel qa/kameraproben   # Clips mit genau bekannter Kamerabewegung
+python qa/kameramessung_selbsttest.py                                     # Kameramessung (videometrik.py --verfahren a12|a11) an diesen Clips
+python qa/kamera_abgleich.py VERMESSUNG NAME_metrik.json                  # gemessene gegen gebaute Kamera
+python qa/figurenabstand.py VERMESSUNG                                    # stehen Figuren ineinander oder berühren sie sich?
+$B -b --factory-startup -P skripte/19_kette_probeclip.py -- PROJEKT --von 7 --bis 11 --aus CLIP.mp4   # kurzer Probeclip (höchstens 8 s)
+python qa/a10_demo_wiederholen.py                                         # der alte Weg (skripte/12) liefert die Demo aus Auftrag 10 unverändert
+python qa/reproduzierbarkeit.py vergleichen lauf1 lauf2                   # zwei Läufe von alle_tests.py --name ... vergleichen
 ```
 
 Die Werkzeuge außerhalb von Blender brauchen Python 3 mit `numpy`, `scipy`, `opencv-python-headless`, für die Stimme zusätzlich `piper-tts` und `faster-whisper` (siehe `docs/05_programme_und_erweiterungen.md`).

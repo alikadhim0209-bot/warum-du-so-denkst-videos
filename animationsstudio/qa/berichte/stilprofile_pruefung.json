@@ -1,0 +1,16 @@
+{
+ "tests": [
+  {
+   "test": "STYLE_001: stimmt mit den Messdaten",
+   "ok": true
+  },
+  {
+   "test": "STYLE_002: stimmt mit den Messdaten",
+   "ok": true
+  },
+  {
+   "test": "STYLE_003: stimmt mit den Messdaten",
+   "ok": true
+  }
+ ]
+}

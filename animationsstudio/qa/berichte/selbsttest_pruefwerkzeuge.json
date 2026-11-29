@@ -1,0 +1,406 @@
+{
+ "tests": [
+  {
+   "test": "fehlerfreie Szene: keine Funde, Rueckgabe 0",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Fuss gleitet 5 cm am Boden -> FEHLER rutschen",
+   "ok": true,
+   "info": "[('rutschen', 'FEHLER')]"
+  },
+  {
+   "test": "Fuss wandert nur 1,4 cm -> kein Fund (Grenze 2 cm)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Fuss bewegt sich in der Luft -> kein Rutschen",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Rutschen ausserhalb des Bildes -> nur HINWEIS",
+   "ok": true,
+   "info": "[('rutschen_ausserhalb', 'HINWEIS')]"
+  },
+  {
+   "test": "Kopf einer stehenden Figur angeschnitten -> FEHLER",
+   "ok": true,
+   "info": "[('anschnitt_stehend', 'FEHLER')]"
+  },
+  {
+   "test": "Auftritt (Figur bewegt sich ins Bild) -> HINWEIS",
+   "ok": true,
+   "info": "[('anschnitt_auftritt', 'HINWEIS')]"
+  },
+  {
+   "test": "Grossaufnahme (Kopf 65 % der Bildhoehe) -> gewollt, kein Fehler",
+   "ok": true,
+   "info": "[('anschnitt_grossaufnahme', 'OK')]"
+  },
+  {
+   "test": "Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft",
+   "ok": true,
+   "info": "[('randluft', 'HINWEIS')]"
+  },
+  {
+   "test": "Monster ragt oben 3 % aus dem Bild -> HINWEIS silhouette",
+   "ok": true,
+   "info": "[('silhouette', 'HINWEIS')]"
+  },
+  {
+   "test": "Monsterauge unter dem Untertitel -> FEHLER",
+   "ok": true,
+   "info": "[('schrift_auge', 'FEHLER')]"
+  },
+  {
+   "test": "Auge im Band, aber keine Schrift sichtbar -> kein Fund",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Kopf unter dem Untertitel -> HINWEIS",
+   "ok": true,
+   "info": "[('schrift_kopf', 'HINWEIS')]"
+  },
+  {
+   "test": "Wackler zerlegt die Einstellung nicht",
+   "ok": true,
+   "info": "[{\"szene\": \"test\", \"von_s\": 0.0, \"bis_s\": 2.0, \"dauer_s\": 2.0, \"bildhoehe_m\": [4.0, 4.0], \"zoom_pro_s_pct\": 0.0, \"wackler\": 1}]"
+  },
+  {
+   "test": "Kamerasprung teilt in zwei Einstellungen",
+   "ok": true,
+   "info": "[[0.0, 0.97], [1.43, 2.0]]"
+  },
+  {
+   "test": "Klaenge an den Soll-Zeitpunkten -> bestanden",
+   "ok": true,
+   "info": "ok=4, Median -0.005"
+  },
+  {
+   "test": "ganze Effektspur 0,25 s zu spaet -> durchgefallen",
+   "ok": true,
+   "info": "ok=0, fehlt=4"
+  },
+  {
+   "test": "ein Klang fehlt -> genau dieses Ereignis FEHLT",
+   "ok": true,
+   "info": "FEHLT bei [3.0]"
+  },
+  {
+   "test": "leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis",
+   "ok": true,
+   "info": "schwach, Anstieg 5.4 dB"
+  },
+  {
+   "test": "Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok",
+   "ok": true,
+   "info": "ueberlagert"
+  },
+  {
+   "test": "ref1_pocong: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "ok": true,
+   "info": "[('ton', 'lautheit.true_peak_dbtp')]"
+  },
+  {
+   "test": "ref2_hachishakusama: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "ok": true,
+   "info": "[('ton', 'lautheit.true_peak_dbtp'), ('video', 'flimmern_helligkeit')]"
+  },
+  {
+   "test": "ref3_teketeke: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+   "ok": true,
+   "info": "[('ton', 'lautheit.true_peak_dbtp')]"
+  },
+  {
+   "test": "Endabnahme nennt die strenge Zaehlung",
+   "ok": true,
+   "info": "{\"merkmale\": 22, \"im_referenzbereich\": 9, \"nur_in_toleranz\": 12, \"hinweis\": 1, \"fehler\": 0, \"fehlt\": 0, \"entfaellt\": 0}"
+  },
+  {
+   "test": "Fuss 3 cm unter dem Boden, im Bild -> FEHLER eintauchen",
+   "ok": true,
+   "info": "[('eintauchen', 'FEHLER')]"
+  },
+  {
+   "test": "beide Fuesse 12 Bilder 10 cm in der Luft -> HINWEIS schweben",
+   "ok": true,
+   "info": "[('schweben', 'HINWEIS')]"
+  },
+  {
+   "test": "Figur sitzt die ganze Szene 20 cm hoch (Bett) -> weder schweben noch eintauchen",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Figur dreht um (Fuesse tauschen den Platz) -> kein Rutschen",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "dieselben Fusssprünge ohne Wende -> FEHLER rutschen",
+   "ok": true,
+   "info": "[('rutschen', 'FEHLER')]"
+  },
+  {
+   "test": "Monster-Grossaufnahme 4 s ohne Mimik und Kopfbewegung -> HINWEIS mimik_starr",
+   "ok": true,
+   "info": "[('mimik_starr', 'HINWEIS')]"
+  },
+  {
+   "test": "dieselbe Grossaufnahme mit Mimikwechsel alle 1 s -> kein mimik_starr",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Koerper endet 4 % unter dem Bildrand (Knoechel) -> HINWEIS fuesse_angeschnitten",
+   "ok": true,
+   "info": "[('fuesse_angeschnitten', 'HINWEIS')]"
+  },
+  {
+   "test": "Kopf 20 Bilder hinter dem Koerper einer Figur weiter vorn -> HINWEIS gesicht_verdeckt",
+   "ok": true,
+   "info": "[('gesicht_verdeckt', 'HINWEIS')]"
+  },
+  {
+   "test": "Ton 33 ms nach dem Fussaufsatz -> kein Fund",
+   "ok": true,
+   "info": "[] [{\"szene\": \"test\", \"zeit_s\": 1.0, \"ton\": \"stampfen\", \"figur\": \"RG_Test\", \"fuss\": \"L\", \"versatz_s\": 0.033, \"status\": \"synchron\"}]"
+  },
+  {
+   "test": "Ton 133 ms spaet -> HINWEIS",
+   "ok": true,
+   "info": "[('kontakt_ton_hinweis', 'HINWEIS')] [{\"szene\": \"test\", \"zeit_s\": 1.1, \"ton\": \"stampfen\", \"figur\": \"RG_Test\", \"fuss\": \"L\", \"versatz_s\": 0.133, \"status\": \"versetzt (Hinweis)\"}]"
+  },
+  {
+   "test": "Ton 233 ms spaet -> FEHLER",
+   "ok": true,
+   "info": "[('kontakt_ton', 'FEHLER')] [{\"szene\": \"test\", \"zeit_s\": 1.2, \"ton\": \"stampfen\", \"figur\": \"RG_Test\", \"fuss\": \"L\", \"versatz_s\": 0.233, \"status\": \"versetzt (FEHLER)\"}]"
+  },
+  {
+   "test": "Ton 67 ms zu frueh (wahrnehmbar ab 45 ms) -> HINWEIS",
+   "ok": true,
+   "info": "[('kontakt_ton_hinweis', 'HINWEIS')] [{\"szene\": \"test\", \"zeit_s\": 0.9, \"ton\": \"stampfen\", \"figur\": \"RG_Test\", \"fuss\": \"L\", \"versatz_s\": -0.067, \"status\": \"versetzt (Hinweis)\"}]"
+  },
+  {
+   "test": "Grossaufnahme, Augenringe 4,2 -> FEHLER",
+   "ok": true,
+   "info": "('FEHLER', ['augenring 4.2 < 10'])"
+  },
+  {
+   "test": "Grossaufnahme, Falten 36 / Ringe 12 -> ok",
+   "ok": true,
+   "info": "('ok', [])"
+  },
+  {
+   "test": "kleines Gesicht (30 000 Punkte) -> nicht beurteilbar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Abblende und Schnitt wie geplant -> bestanden",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "geplanter harter Schnitt fehlt -> FEHLER",
+   "ok": true,
+   "info": "[{\"szene\": \"s3\", \"grenze_bild\": 61, \"zeit_s\": 2.0, \"geplant\": \"hart\", \"befund\": \"fehlt\", \"urteil\": \"FEHLER\"}]"
+  },
+  {
+   "test": "Schnitt mitten in der Szene ohne Kamerasprung -> FEHLER Scheinschnitt",
+   "ok": true,
+   "info": "[{\"bild\": 45, \"zeit_s\": 1.47, \"gemessen\": \"cut\", \"befund\": \"Scheinschnitt: keine Szenengrenze, kein Kamerasprung\", \"urteil\": \"FEHLER\"}]"
+  },
+  {
+   "test": "derselbe Schnitt mit Kamerasprung in Bild 45 -> gewollt, bestanden",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "Knack im Ton am Schnitt -> HINWEIS",
+   "ok": true,
+   "info": "[{\"szene\": \"s3\", \"grenze_bild\": 61, \"zeit_s\": 2.0, \"geplant\": \"hart\", \"gemessen\": \"cut\", \"bild\": 61, \"ton_knack_faktor\": 19.77, \"ton_sprung_db\": 4.3, \"befund\": \"Knack im Ton am Uebergang\", \"urteil\": \"HINWEIS\"}]"
+  },
+  {
+   "test": "Korn-Toleranz kalibriert enger als vorher (0,35)",
+   "ok": true,
+   "info": "0.0201"
+  },
+  {
+   "test": "jede Referenz liegt gegen die beiden anderen hoechstens in Toleranz",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Helligkeitsleben einer Folge +1/-1 = 4,0 (|2. Ableitung|)",
+   "ok": true,
+   "info": "4.0"
+  },
+  {
+   "test": "Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar",
+   "ok": true,
+   "info": "{\"Still\": \"nicht sichtbar\", \"Fleck\": \"sichtbar\"}"
+  },
+  {
+   "test": "A12 Muetze vollstaendig sichtbar -> kein Befund",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 Bommel 8 Bildpunkte ueber dem oberen Rand, Figur steht -> FEHLER kopfumriss_stehend",
+   "ok": true,
+   "info": "[('kopfumriss_stehend', 'FEHLER')] ['oben'] 8.0"
+  },
+  {
+   "test": "A12 Hut 12 Bildpunkte ueber dem linken Rand -> FEHLER, Rand links",
+   "ok": true,
+   "info": "[('kopfumriss_stehend', 'FEHLER')] ['links']"
+  },
+  {
+   "test": "A12 Haare 5 Bildpunkte ueber dem oberen Rand -> FEHLER (Haare gehoeren zum Kopfumriss)",
+   "ok": true,
+   "info": "[('kopfumriss_stehend', 'FEHLER')]"
+  },
+  {
+   "test": "A12 normale Kopfbewegung, Umriss schwingt bis 1,5 % unter den Rand, bleibt im Bild -> kein Fehlalarm",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 Toleranz: 1.5 Bildpunkte Ueberstand -> kein Befund (Grenze 2)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 Toleranz: 2.5 Bildpunkte Ueberstand -> FEHLER (Grenze 2)",
+   "ok": true,
+   "info": "[('kopfumriss_stehend', 'FEHLER')]"
+  },
+  {
+   "test": "A12 Grossaufnahme (Kopf 50 % der Bildhoehe), Muetze angeschnitten -> gewollt, kein Fehler",
+   "ok": true,
+   "info": "[('kopfumriss_grossaufnahme', 'OK')]"
+  },
+  {
+   "test": "A12 Figur bewegt sich (Auftritt/Abgang), Schirm ueber dem rechten Rand -> HINWEIS, kein FEHLER",
+   "ok": true,
+   "info": "[('kopfumriss_auftritt', 'HINWEIS')]"
+  },
+  {
+   "test": "A12 nur 3 Bilder Anschnitt, waehrend die Figur anlaeuft -> HINWEIS (Zeitraum auf 1 s erweitert), kein FEHLER",
+   "ok": true,
+   "info": "[('kopfumriss_auftritt', 'HINWEIS')]"
+  },
+  {
+   "test": "A12 lange Haare ragen nur UNTEN aus dem Bild -> kein Befund (der untere Rand zaehlt nicht)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 alte Vermessung ohne Kopfumriss -> kein Absturz, Bericht sagt 'nicht vermessen'",
+   "ok": true,
+   "info": "False"
+  },
+  {
+   "test": "A12 Regelstand a11: derselbe Bommel-Anschnitt wird NICHT gemeldet, Bericht im alten Format (die alte Luecke, nachgestellt)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 Kinderschritte links und rechts (schritt_weich) genau auf dem Aufsatz -> 5 geprueft, alle synchron, kein Befund",
+   "ok": true,
+   "info": "[] [('L', 0.0, 'synchron'), ('R', 0.0, 'synchron'), ('L', 0.0, 'synchron'), ('R', 0.0, 'synchron'), ('L', 0.0, 'synchron')]"
+  },
+  {
+   "test": "A12 Regelstand a11: schritt_weich wird nicht geprueft (die alte Luecke, nachgestellt)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 Krampus-Stampfer auf jedem Aufsatz -> 5 synchron",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 normale Schritte und Tritte (schritt, tritt) -> geprueft und synchron",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
+   "ok": true,
+   "info": "[('kontakt_ton_fehlt', 'FEHLER')] [{'szene': 'test', 'zeit_s': 2.1, 'figur': 'RG_Test', 'fuss': 'L', 'status': 'fehlt'}]"
+  },
+  {
+   "test": "A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand",
+   "ok": true,
+   "info": "[('kontakt_ton_fehlt_rand', 'HINWEIS')]"
+  },
+  {
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 1 Bild (33 ms) zu frueh -> synchron",
+   "ok": true,
+   "info": "[] [0.0, 0.0, -0.033, 0.0, 0.0]"
+  },
+  {
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 2 Bilder (67 ms) zu frueh -> HINWEIS",
+   "ok": true,
+   "info": "[('kontakt_ton_hinweis', 'HINWEIS')] [0.0, 0.0, -0.067, 0.0, 0.0]"
+  },
+  {
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu frueh -> FEHLER",
+   "ok": true,
+   "info": "[('kontakt_ton', 'FEHLER')] [0.0, 0.0, -0.1, 0.0, 0.0]"
+  },
+  {
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu spaet -> synchron",
+   "ok": true,
+   "info": "[] [0.0, 0.0, 0.1, 0.0, 0.0]"
+  },
+  {
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 5 Bilder (167 ms) zu spaet -> HINWEIS",
+   "ok": true,
+   "info": "[('kontakt_ton_hinweis', 'HINWEIS')] [0.0, 0.0, 0.167, 0.0, 0.0]"
+  },
+  {
+   "test": "A12 Geraeusch mit falschem Zeitpunkt: 7 Bilder (233 ms) zu spaet -> FEHLER",
+   "ok": true,
+   "info": "[('kontakt_ton', 'FEHLER')] [0.0, 0.0, 0.233, 0.0, 0.0]"
+  },
+  {
+   "test": "A12 doppeltes Geraeusch (zwei Toene fuer einen Aufsatz) -> FEHLER kontakt_ton_doppelt, die uebrigen bleiben synchron",
+   "ok": true,
+   "info": "[('kontakt_ton_doppelt', 'FEHLER')] ['synchron', 'synchron', 'synchron', 'doppelt', 'synchron', 'synchron']"
+  },
+  {
+   "test": "A12 Geraeusch ohne jeden Fussaufsatz (Figur steht) -> FEHLER kontakt_ton",
+   "ok": true,
+   "info": "[('kontakt_ton', 'FEHLER')]"
+  },
+  {
+   "test": "A12 Schrittfolge ganz ohne Schritt-Ton -> kein Befund, aber im Bericht gelistet",
+   "ok": true,
+   "info": "[] [{'szene': 'test', 'figur': 'RG_Test', 'von_s': 0.63, 'bis_s': 3.57, 'aufsaetze': 5}]"
+  },
+  {
+   "test": "A12 beide Fuesse setzen gleichzeitig auf (Huepfer), ein Ton je Landung -> ein Aufsatz 'L+R', synchron, kein 'fehlt'",
+   "ok": true,
+   "info": "[] [('L+R', 'synchron'), ('L+R', 'synchron'), ('L+R', 'synchron')] []"
+  },
+  {
+   "test": "A12 zwei Figuren, Toene nennen ihre Figur -> jeder Ton am Aufsatz der eigenen Figur (7 synchron)",
+   "ok": true,
+   "info": "[] [('schritt_weich', 'RG_Kind'), ('stampfen', 'RG_Monster'), ('schritt_weich', 'RG_Kind'), ('schritt_weich', 'RG_Kind'), ('stampfen', 'RG_Monster'), ('schritt_weich', 'RG_Kind'), ('schritt_weich', 'RG_Kind')]"
+  },
+  {
+   "test": "A12 Stampfer liegt auf einem Aufsatz der ANDEREN Figur, 11 Bilder vom eigenen entfernt -> FEHLER (kein Verrechnen zwischen Figuren)",
+   "ok": true,
+   "info": "[('kontakt_ton', 'FEHLER')]"
+  }
+ ],
+ "bestanden": 80,
+ "gesamt": 80
+}

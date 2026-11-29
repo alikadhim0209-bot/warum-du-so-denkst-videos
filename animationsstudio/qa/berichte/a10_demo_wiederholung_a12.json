@@ -1,0 +1,92 @@
+{
+ "ergebnis": "bestanden",
+ "regelstand": "a11",
+ "runden_fehler_hinweise": "3 / 41 -> 1 / 44 -> 3 / 28 -> 1 / 29",
+ "tests": [
+  {
+   "test": "skripte/12 laeuft durch (Regie-Standard OPTIONEN_A10, Regelstand a11)",
+   "ok": true,
+   "info": "Rueckgabe 0"
+  },
+  {
+   "test": "Vermessung sz01.json gleich (ohne die drei neuen Felder)",
+   "ok": true,
+   "info": "535 Bilder"
+  },
+  {
+   "test": "Vermessung sz02.json gleich (ohne die drei neuen Felder)",
+   "ok": true,
+   "info": "471 Bilder"
+  },
+  {
+   "test": "Vermessung sz03.json gleich (ohne die drei neuen Felder)",
+   "ok": true,
+   "info": "446 Bilder"
+  },
+  {
+   "test": "videoanalyse_runde1.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "videoanalyse_runde2.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "videoanalyse_runde3.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "videoanalyse_runde4.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "korrekturen.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "untertitel.ass Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "ton/sz01_ton.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "ton/sz02_ton.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "ton/sz03_ton.json Byte fuer Byte gleich",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "drehbuch.json gleich bis auf das Feld 'titel'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "ausgabe/plan.json gleich bis auf das Feld 'titel'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "ausgabe/bericht.json gleich bis auf das Feld 'projekt'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Storyboard: 12 Bilder Pixel fuer Pixel gleich",
+   "ok": true,
+   "info": "12 von 12"
+  }
+ ]
+}

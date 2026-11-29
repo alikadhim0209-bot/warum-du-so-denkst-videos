@@ -1,0 +1,1697 @@
+{
+ "suiten": {
+  "05": [
+   [
+    "fehlerfreie Ausgangsszene",
+    true
+   ],
+   [
+    "Kopf 15 % größer (falsche Proportion)",
+    true
+   ],
+   [
+    "Oberteil umgefärbt (Kleidung verändert)",
+    true
+   ],
+   [
+    "Auge verschoben (Gesicht verändert)",
+    true
+   ],
+   [
+    "Figur in die Höhe gezogen (verzerrt)",
+    true
+   ],
+   [
+    "Laterne 40 cm angehoben (schwebt)",
+    true
+   ],
+   [
+    "Bodenschatten gelöscht",
+    true
+   ],
+   [
+    "Kamera 3 Grad gekippt",
+    true
+   ],
+   [
+    "Kamera viel zu weit (12 mm)",
+    true
+   ],
+   [
+    "Glanz-Shader auf dem Oberteil",
+    true
+   ],
+   [
+    "Lampe wirft Schlagschatten",
+    true
+   ],
+   [
+    "Querformat 1920×1080",
+    true
+   ],
+   [
+    "Figur gleitet ohne Gehbewegung",
+    true
+   ],
+   [
+    "Bein um 95 Grad verdreht",
+    true
+   ],
+   [
+    "Zweite Szenenlicht-Gruppe (uneinheitliches Licht)",
+    true
+   ],
+   [
+    "Zwei Münder gleichzeitig sichtbar",
+    true
+   ],
+   [
+    "Keine Lichtstimmung gesetzt",
+    true
+   ],
+   [
+    "Objekt heißt 'Cube.001'",
+    true
+   ],
+   [
+    "Arm in gleicher Tiefe wie Oberteil",
+    true
+   ],
+   [
+    "Kopf der Figur liegt im Untertitelband",
+    true
+   ],
+   [
+    "Monsteraugen 30 % kleiner",
+    true
+   ],
+   [
+    "Monster-Pupillen fast doppelt so groß",
+    true
+   ],
+   [
+    "Monster mit Schlitzpupillen",
+    true
+   ],
+   [
+    "Monsterauge halb geschlossen",
+    true
+   ],
+   [
+    "Braue hängt über dem Monsterauge",
+    true
+   ],
+   [
+    "Monster ohne Augen (leere Höhlen)",
+    true
+   ],
+   [
+    "Augenringe des Monsters gelöscht",
+    true
+   ],
+   [
+    "Falten des Monsters gelöscht (glattes Gesicht)",
+    true
+   ],
+   [
+    "Monsternase verschoben (Aussehen verändert)",
+    true
+   ],
+   [
+    "Bodenschatten des Monsters gelöscht",
+    true
+   ],
+   [
+    "Monster 40 cm angehoben (schwebt)",
+    true
+   ]
+  ],
+  "09": [
+   [
+    "Fingerabdruck Hauptfigur, Outfit rotkapuze",
+    true
+   ],
+   [
+    "Fingerabdruck Hauptfigur, Outfit regen",
+    true
+   ],
+   [
+    "Fingerabdruck Hauptfigur, Outfit ringel",
+    true
+   ],
+   [
+    "Fingerabdruck Hauptfigur, Outfit kappe",
+    true
+   ],
+   [
+    "Fingerabdruck Hauptfigur, Outfit klassik",
+    true
+   ],
+   [
+    "Fingerabdruck Mittagsfrau (mit Mimik-Formschluesseln)",
+    true
+   ],
+   [
+    "Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
+    true
+   ],
+   [
+    "Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln)",
+    true
+   ],
+   [
+    "Krampus-Variante 'deutlich': eigener Fingerabdruck",
+    true
+   ],
+   [
+    "Krampus-Variante 'deutlich': stimmt mit dem Manifest",
+    true
+   ],
+   [
+    "neue Aktionen der Figur gebaut",
+    true
+   ],
+   [
+    "alle 14 Ausdruecke der Figur setzbar",
+    true
+   ],
+   [
+    "Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert",
+    true
+   ],
+   [
+    "Mittagsfrau: neue Bewegung Sichelschwung gebaut",
+    true
+   ],
+   [
+    "Mittagsfrau: neue Bewegung Zeigen gebaut",
+    true
+   ],
+   [
+    "Mittagsfrau: neue Bewegung Lauern gebaut",
+    true
+   ],
+   [
+    "Krampus: Mimik zorn, bruellen, lauern, schnauben angelegt, kein Augenteil veraendert",
+    true
+   ],
+   [
+    "Krampus: neue Bewegung Kette_rasseln gebaut",
+    true
+   ],
+   [
+    "Krampus: neue Bewegung Bruellen gebaut",
+    true
+   ],
+   [
+    "Krampus: neue Bewegung Schnueffeln gebaut",
+    true
+   ],
+   [
+    "Krampus: neue Bewegung Ducken gebaut",
+    true
+   ],
+   [
+    "Nachtkrapp: Mimik zorn, lauern, straeuben angelegt, kein Augenteil veraendert",
+    true
+   ],
+   [
+    "Nachtkrapp: neue Bewegung Fluegelschlag gebaut",
+    true
+   ],
+   [
+    "Nachtkrapp: neue Bewegung Kopf_schief gebaut",
+    true
+   ],
+   [
+    "Nachtkrapp: neue Bewegung Trippeln gebaut",
+    true
+   ],
+   [
+    "Testszene besteht die Szenenpruefung (Gelenke, Augenregel, Fingerabdruecke, Schatten)",
+    true
+   ]
+  ],
+  "pw": [
+   [
+    "fehlerfreie Szene: keine Funde, Rueckgabe 0",
+    true
+   ],
+   [
+    "Fuss gleitet 5 cm am Boden -> FEHLER rutschen",
+    true
+   ],
+   [
+    "Fuss wandert nur 1,4 cm -> kein Fund (Grenze 2 cm)",
+    true
+   ],
+   [
+    "Fuss bewegt sich in der Luft -> kein Rutschen",
+    true
+   ],
+   [
+    "Rutschen ausserhalb des Bildes -> nur HINWEIS",
+    true
+   ],
+   [
+    "Kopf einer stehenden Figur angeschnitten -> FEHLER",
+    true
+   ],
+   [
+    "Auftritt (Figur bewegt sich ins Bild) -> HINWEIS",
+    true
+   ],
+   [
+    "Grossaufnahme (Kopf 65 % der Bildhoehe) -> gewollt, kein Fehler",
+    true
+   ],
+   [
+    "Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft",
+    true
+   ],
+   [
+    "Monster ragt oben 3 % aus dem Bild -> HINWEIS silhouette",
+    true
+   ],
+   [
+    "Monsterauge unter dem Untertitel -> FEHLER",
+    true
+   ],
+   [
+    "Auge im Band, aber keine Schrift sichtbar -> kein Fund",
+    true
+   ],
+   [
+    "Kopf unter dem Untertitel -> HINWEIS",
+    true
+   ],
+   [
+    "Wackler zerlegt die Einstellung nicht",
+    true
+   ],
+   [
+    "Kamerasprung teilt in zwei Einstellungen",
+    true
+   ],
+   [
+    "Klaenge an den Soll-Zeitpunkten -> bestanden",
+    true
+   ],
+   [
+    "ganze Effektspur 0,25 s zu spaet -> durchgefallen",
+    true
+   ],
+   [
+    "ein Klang fehlt -> genau dieses Ereignis FEHLT",
+    true
+   ],
+   [
+    "leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis",
+    true
+   ],
+   [
+    "Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok",
+    true
+   ],
+   [
+    "ref1_pocong: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+    true
+   ],
+   [
+    "ref2_hachishakusama: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+    true
+   ],
+   [
+    "ref3_teketeke: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)",
+    true
+   ],
+   [
+    "Endabnahme nennt die strenge Zaehlung",
+    true
+   ],
+   [
+    "Fuss 3 cm unter dem Boden, im Bild -> FEHLER eintauchen",
+    true
+   ],
+   [
+    "beide Fuesse 12 Bilder 10 cm in der Luft -> HINWEIS schweben",
+    true
+   ],
+   [
+    "Figur sitzt die ganze Szene 20 cm hoch (Bett) -> weder schweben noch eintauchen",
+    true
+   ],
+   [
+    "Figur dreht um (Fuesse tauschen den Platz) -> kein Rutschen",
+    true
+   ],
+   [
+    "dieselben Fusssprünge ohne Wende -> FEHLER rutschen",
+    true
+   ],
+   [
+    "Monster-Grossaufnahme 4 s ohne Mimik und Kopfbewegung -> HINWEIS mimik_starr",
+    true
+   ],
+   [
+    "dieselbe Grossaufnahme mit Mimikwechsel alle 1 s -> kein mimik_starr",
+    true
+   ],
+   [
+    "Koerper endet 4 % unter dem Bildrand (Knoechel) -> HINWEIS fuesse_angeschnitten",
+    true
+   ],
+   [
+    "Kopf 20 Bilder hinter dem Koerper einer Figur weiter vorn -> HINWEIS gesicht_verdeckt",
+    true
+   ],
+   [
+    "Ton 33 ms nach dem Fussaufsatz -> kein Fund",
+    true
+   ],
+   [
+    "Ton 133 ms spaet -> HINWEIS",
+    true
+   ],
+   [
+    "Ton 233 ms spaet -> FEHLER",
+    true
+   ],
+   [
+    "Ton 67 ms zu frueh (wahrnehmbar ab 45 ms) -> HINWEIS",
+    true
+   ],
+   [
+    "Grossaufnahme, Augenringe 4,2 -> FEHLER",
+    true
+   ],
+   [
+    "Grossaufnahme, Falten 36 / Ringe 12 -> ok",
+    true
+   ],
+   [
+    "kleines Gesicht (30 000 Punkte) -> nicht beurteilbar",
+    true
+   ],
+   [
+    "Abblende und Schnitt wie geplant -> bestanden",
+    true
+   ],
+   [
+    "geplanter harter Schnitt fehlt -> FEHLER",
+    true
+   ],
+   [
+    "Schnitt mitten in der Szene ohne Kamerasprung -> FEHLER Scheinschnitt",
+    true
+   ],
+   [
+    "derselbe Schnitt mit Kamerasprung in Bild 45 -> gewollt, bestanden",
+    true
+   ],
+   [
+    "Knack im Ton am Schnitt -> HINWEIS",
+    true
+   ],
+   [
+    "Korn-Toleranz kalibriert enger als vorher (0,35)",
+    true
+   ],
+   [
+    "jede Referenz liegt gegen die beiden anderen hoechstens in Toleranz",
+    true
+   ],
+   [
+    "Helligkeitsleben einer Folge +1/-1 = 4,0 (|2. Ableitung|)",
+    true
+   ],
+   [
+    "Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar",
+    true
+   ],
+   [
+    "A12 Muetze vollstaendig sichtbar -> kein Befund",
+    true
+   ],
+   [
+    "A12 Bommel 8 Bildpunkte ueber dem oberen Rand, Figur steht -> FEHLER kopfumriss_stehend",
+    true
+   ],
+   [
+    "A12 Hut 12 Bildpunkte ueber dem linken Rand -> FEHLER, Rand links",
+    true
+   ],
+   [
+    "A12 Haare 5 Bildpunkte ueber dem oberen Rand -> FEHLER (Haare gehoeren zum Kopfumriss)",
+    true
+   ],
+   [
+    "A12 normale Kopfbewegung, Umriss schwingt bis 1,5 % unter den Rand, bleibt im Bild -> kein Fehlalarm",
+    true
+   ],
+   [
+    "A12 Toleranz: 1.5 Bildpunkte Ueberstand -> kein Befund (Grenze 2)",
+    true
+   ],
+   [
+    "A12 Toleranz: 2.5 Bildpunkte Ueberstand -> FEHLER (Grenze 2)",
+    true
+   ],
+   [
+    "A12 Grossaufnahme (Kopf 50 % der Bildhoehe), Muetze angeschnitten -> gewollt, kein Fehler",
+    true
+   ],
+   [
+    "A12 Figur bewegt sich (Auftritt/Abgang), Schirm ueber dem rechten Rand -> HINWEIS, kein FEHLER",
+    true
+   ],
+   [
+    "A12 nur 3 Bilder Anschnitt, waehrend die Figur anlaeuft -> HINWEIS (Zeitraum auf 1 s erweitert), kein FEHLER",
+    true
+   ],
+   [
+    "A12 lange Haare ragen nur UNTEN aus dem Bild -> kein Befund (der untere Rand zaehlt nicht)",
+    true
+   ],
+   [
+    "A12 alte Vermessung ohne Kopfumriss -> kein Absturz, Bericht sagt 'nicht vermessen'",
+    true
+   ],
+   [
+    "A12 Regelstand a11: derselbe Bommel-Anschnitt wird NICHT gemeldet, Bericht im alten Format (die alte Luecke, nachgestellt)",
+    true
+   ],
+   [
+    "A12 Kinderschritte links und rechts (schritt_weich) genau auf dem Aufsatz -> 5 geprueft, alle synchron, kein Befund",
+    true
+   ],
+   [
+    "A12 Regelstand a11: schritt_weich wird nicht geprueft (die alte Luecke, nachgestellt)",
+    true
+   ],
+   [
+    "A12 Krampus-Stampfer auf jedem Aufsatz -> 5 synchron",
+    true
+   ],
+   [
+    "A12 normale Schritte und Tritte (schritt, tritt) -> geprueft und synchron",
+    true
+   ],
+   [
+    "A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
+    true
+   ],
+   [
+    "A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand",
+    true
+   ],
+   [
+    "A12 Geraeusch mit falschem Zeitpunkt: 1 Bild (33 ms) zu frueh -> synchron",
+    true
+   ],
+   [
+    "A12 Geraeusch mit falschem Zeitpunkt: 2 Bilder (67 ms) zu frueh -> HINWEIS",
+    true
+   ],
+   [
+    "A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu frueh -> FEHLER",
+    true
+   ],
+   [
+    "A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu spaet -> synchron",
+    true
+   ],
+   [
+    "A12 Geraeusch mit falschem Zeitpunkt: 5 Bilder (167 ms) zu spaet -> HINWEIS",
+    true
+   ],
+   [
+    "A12 Geraeusch mit falschem Zeitpunkt: 7 Bilder (233 ms) zu spaet -> FEHLER",
+    true
+   ],
+   [
+    "A12 doppeltes Geraeusch (zwei Toene fuer einen Aufsatz) -> FEHLER kontakt_ton_doppelt, die uebrigen bleiben synchron",
+    true
+   ],
+   [
+    "A12 Geraeusch ohne jeden Fussaufsatz (Figur steht) -> FEHLER kontakt_ton",
+    true
+   ],
+   [
+    "A12 Schrittfolge ganz ohne Schritt-Ton -> kein Befund, aber im Bericht gelistet",
+    true
+   ],
+   [
+    "A12 beide Fuesse setzen gleichzeitig auf (Huepfer), ein Ton je Landung -> ein Aufsatz 'L+R', synchron, kein 'fehlt'",
+    true
+   ],
+   [
+    "A12 zwei Figuren, Toene nennen ihre Figur -> jeder Ton am Aufsatz der eigenen Figur (7 synchron)",
+    true
+   ],
+   [
+    "A12 Stampfer liegt auf einem Aufsatz der ANDEREN Figur, 11 Bilder vom eigenen entfernt -> FEHLER (kein Verrechnen zwischen Figuren)",
+    true
+   ]
+  ],
+  "stile": [
+   [
+    "drei Stile vorhanden",
+    true
+   ],
+   [
+    "STYLE_001 vollstaendig (Teke Teke)",
+    true
+   ],
+   [
+    "STYLE_002 vollstaendig (Pocong)",
+    true
+   ],
+   [
+    "STYLE_003 vollstaendig (Hachishakusama)",
+    true
+   ],
+   [
+    "Profile stimmen mit den Messdaten ihrer Referenz (Neuerzeugung und Vergleich)",
+    true
+   ],
+   [
+    "Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht)",
+    true
+   ],
+   [
+    "frisch geladenes Profil ist unveraendert (kein geteilter Zwischenspeicher)",
+    true
+   ],
+   [
+    "Aenderung an STYLE_002 wirkt nur auf STYLE_002",
+    true
+   ],
+   [
+    "Originaldateien nach dem Kopietest unveraendert",
+    true
+   ],
+   [
+    "Drehbuch mit stil=STYLE_003 waehlt Hachishakusama",
+    true
+   ],
+   [
+    "Drehbuch {} ergibt einen klaren Fehler",
+    true
+   ],
+   [
+    "Drehbuch {'stil': 'STYLE_009'} ergibt einen klaren Fehler",
+    true
+   ],
+   [
+    "ref3_teketeke gegen eigenen Stil STYLE_001: kein Fehler, alles im Bereich",
+    true
+   ],
+   [
+    "ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+    true
+   ],
+   [
+    "ref1_pocong gegen eigenen Stil STYLE_002: kein Fehler, alles im Bereich",
+    true
+   ],
+   [
+    "ref1_pocong gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+    true
+   ],
+   [
+    "ref2_hachishakusama gegen eigenen Stil STYLE_003: kein Fehler, alles im Bereich",
+    true
+   ],
+   [
+    "ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
+    true
+   ]
+  ],
+  "automatik": [
+   [
+    "Saetze und Absaetze (Anfuehrungszeichen bleiben beim Satz)",
+    true
+   ],
+   [
+    "Hauptfigur = haeufigster Name",
+    true
+   ],
+   [
+    "drei Szenen mit den richtigen Orten",
+    true
+   ],
+   [
+    "Monster je Szene erkannt",
+    true
+   ],
+   [
+    "'erschrak und rannte davon': erst Erschrecken, dann Rennen",
+    true
+   ],
+   [
+    "'stampfte ... und bruellte': Krampus bewegt sich und bruellt",
+    true
+   ],
+   [
+    "Monster erscheint im Satz seiner ersten Erwaehnung",
+    true
+   ],
+   [
+    "Begruendung je Entscheidung vorhanden",
+    true
+   ],
+   [
+    "Wetter aus dem Text (regnete -> regen)",
+    true
+   ],
+   [
+    "neuer Ortsname mitten im Absatz beginnt eine neue Szene",
+    true
+   ],
+   [
+    "Demo-Drehbuch ohne Meldung",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (ort) -> Fehler an szenen[0].ort",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (Geste) -> Fehler an szenen[1].beats[0].aktionen[0]",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (Monster geht) -> Fehler an szenen[1].beats[0].aktionen[0]",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (Ausdruck) -> Fehler an szenen[0].beats[0].ausdruecke.kind",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (Stil) -> Fehler an stil",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (Figur fehlt in Szene) -> Fehler an szenen[0].beats[0].aktionen[0]",
+    true
+   ],
+   [
+    "kaputtes Drehbuch (Variante) -> Fehler an figuren.krampus.variante",
+    true
+   ],
+   [
+    "STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+    true
+   ],
+   [
+    "STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+    true
+   ],
+   [
+    "STYLE_001: erste Einstellung jeder Szene ist eine Totale",
+    true
+   ],
+   [
+    "STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+    true
+   ],
+   [
+    "STYLE_002: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+    true
+   ],
+   [
+    "STYLE_002: erste Einstellung jeder Szene ist eine Totale",
+    true
+   ],
+   [
+    "STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze",
+    true
+   ],
+   [
+    "STYLE_003: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
+    true
+   ],
+   [
+    "STYLE_003: erste Einstellung jeder Szene ist eine Totale",
+    true
+   ]
+  ],
+  "profile": [
+   [
+    "STYLE_001: stimmt mit den Messdaten",
+    true
+   ],
+   [
+    "STYLE_002: stimmt mit den Messdaten",
+    true
+   ],
+   [
+    "STYLE_003: stimmt mit den Messdaten",
+    true
+   ]
+  ],
+  "gang": [
+   [
+    "alter Gang unveraendert: selbsttest05_AN_Gehen",
+    true
+   ],
+   [
+    "alter Gang unveraendert: v1_AN_Gehen",
+    true
+   ],
+   [
+    "alter Gang unveraendert: v2_AN_Gehen_Bodenkontakt",
+    true
+   ],
+   [
+    "alter Gang unveraendert: pruefung09_AN_Gehen_Natur",
+    true
+   ],
+   [
+    "alter Gang unveraendert: regie_A10_AN_Gehen_Natur",
+    true
+   ],
+   [
+    "alter Gang unveraendert: v2_Krampus_Bodenkontakt",
+    true
+   ],
+   [
+    "alter Gang unveraendert: regie_A10_Krampus_Bodenkontakt",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_rechts: eintauchen_cm <= 0.3",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_rechts: rutschen_cm <= 0.3",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_rechts: gleiten_cm <= 0.5",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_rechts: ruck_cm <= 5.0",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_rechts: schweben_cm <= 0.5",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_links: eintauchen_cm <= 0.3",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_links: rutschen_cm <= 0.3",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_links: gleiten_cm <= 0.5",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_links: ruck_cm <= 5.0",
+    true
+   ],
+   [
+    "kind_natur_anlauf_stopp_links: schweben_cm <= 0.5",
+    true
+   ],
+   [
+    "kind_natur_nur_stopp: eintauchen_cm <= 0.3",
+    true
+   ],
+   [
+    "kind_natur_nur_stopp: rutschen_cm <= 0.3",
+    true
+   ],
+   [
+    "kind_natur_nur_stopp: gleiten_cm <= 0.5",
+    true
+   ],
+   [
+    "kind_natur_nur_stopp: ruck_cm <= 5.0",
+    true
+   ],
+   [
+    "kind_natur_nur_stopp: schweben_cm <= 0.5",
+    true
+   ],
+   [
+    "krampus_natur_links: eintauchen_cm <= 0.3",
+    true
+   ],
+   [
+    "krampus_natur_links: rutschen_cm <= 0.3",
+    true
+   ],
+   [
+    "krampus_natur_links: gleiten_cm <= 0.5",
+    true
+   ],
+   [
+    "krampus_natur_links: ruck_cm <= 5.0",
+    true
+   ],
+   [
+    "krampus_natur_links: schweben_cm <= 0.5",
+    true
+   ],
+   [
+    "krampus_natur_rechts: eintauchen_cm <= 0.3",
+    true
+   ],
+   [
+    "krampus_natur_rechts: rutschen_cm <= 0.3",
+    true
+   ],
+   [
+    "krampus_natur_rechts: gleiten_cm <= 0.5",
+    true
+   ],
+   [
+    "krampus_natur_rechts: ruck_cm <= 5.0",
+    true
+   ],
+   [
+    "krampus_natur_rechts: schweben_cm <= 0.5",
+    true
+   ],
+   [
+    "Rennen: natuerlicher Weg ergibt in laufe() den Takt 3.0 Schritte/s",
+    true
+   ]
+  ],
+  "korrektur": [
+   [
+    "einfacher Anschnitt: geloest, am Ende kein Befund",
+    true
+   ],
+   [
+    "einfacher Anschnitt: hoechstens 3 Runden",
+    true
+   ],
+   [
+    "Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
+    true
+   ],
+   [
+    "Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
+    true
+   ],
+   [
+    "Falle: am Ende kein Anschnitt mehr",
+    true
+   ],
+   [
+    "Falle: Punktzahl des besten Stands steigt nie",
+    true
+   ],
+   [
+    "Vergleich in derselben Falle: alte Logik (A10) braucht nicht weniger Runden als die neue",
+    true
+   ],
+   [
+    "gegenlaeufige Befunde: die alte Logik erzeugt in spaeteren Runden NEUE Befunde (wechselnde Fehler)",
+    true
+   ],
+   [
+    "gegenlaeufige Befunde: die neue Logik nimmt keinen Stand an, der einen neuen Befund gegen einen alten tauscht",
+    true
+   ],
+   [
+    "gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet",
+    true
+   ],
+   [
+    "Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
+    true
+   ],
+   [
+    "Nachbar: am Ende in keiner Einstellung ein Anschnitt",
+    true
+   ],
+   [
+    "Kopf oben angeschnitten: erste Variante ist 'hoeher', danach kein Anschnitt",
+    true
+   ],
+   [
+    "unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
+    true
+   ],
+   [
+    "unloesbar: hoechstens 3 Versuche, Lauf endet von selbst",
+    true
+   ],
+   [
+    "unloesbar: Befund bleibt im Bericht stehen (nicht verdeckt)",
+    true
+   ],
+   [
+    "Grenze: kein Stand jenseits der Grenzen gebaut",
+    true
+   ],
+   [
+    "Grenze: gemeldet statt immer weiter verschoben",
+    true
+   ],
+   [
+    "es entstehen nur Kamerawerte (dx, dz, faktor)",
+    true
+   ],
+   [
+    "Rutschen und Kontakt-Ton: keine Kamerakorrektur, Lauf endet nach einer Runde",
+    true
+   ],
+   [
+    "nie besser: Lauf endet nach hoechstens 4 Runden",
+    true
+   ],
+   [
+    "nach einer Ruecknahme wird keine Variante wiederholt (Vorschlag aus der Messung des besten Stands)",
+    true
+   ],
+   [
+    "gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)",
+    true
+   ],
+   [
+    "Kopfumriss oben (Bommel): als Befund erkannt, in einem Versuch geloest, am Ende kein Befund",
+    true
+   ],
+   [
+    "Kopfumriss oben: nach der Korrektur mindestens 2,5 % Luft ueber dem Bommel",
+    true
+   ],
+   [
+    "Kopfumriss seitlich (Hut): geloest durch Schieben zum Umriss, am Ende kein Befund",
+    true
+   ],
+   [
+    "Kopfumriss: ein Versuch, der den Hut der Nebenfigur neu anschneidet, wird zurueckgenommen (zaehlt als Anschnitt)",
+    true
+   ],
+   [
+    "Kopfumriss: am Ende ist kein Kopfumriss angeschnitten oder der Rest ist gemeldet (nicht verdeckt)",
+    true
+   ],
+   [
+    "Kopf UND Bommel oben angeschnitten: geloest, am Ende kein Befund, kein Versuch als 'neuer Anschnitt' derselben Figur abgelehnt",
+    true
+   ]
+  ],
+  "kette": [
+   [
+    "Sprechtext: alle Saetze in Drehbuch-Reihenfolge",
+    true
+   ],
+   [
+    "Sprechtext: Pause nach dem Satz aus dem Stil, am Szenenende 0,5 s laenger",
+    true
+   ],
+   [
+    "Zeitplan: das Drehbuch selbst bleibt unveraendert",
+    true
+   ],
+   [
+    "Zeitplan: jeder Satz beginnt im Bild seines gemessenen Anfangs (bildgenau)",
+    true
+   ],
+   [
+    "Zeitplan: Plan so lang wie die Stimme (hoechstens 1 Bild)",
+    true
+   ],
+   [
+    "Zeitplan: falsche Satzzahl -> klarer Fehler",
+    true
+   ],
+   [
+    "Tonplan: Spannung steigt bis zum Schluss, Werte aus dem Stil",
+    true
+   ],
+   [
+    "film.json: Akzentfarbe des gewaehlten Stils, Uebergang je Szenenwechsel aus dem Plan",
+    true
+   ],
+   [
+    "Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder)",
+    true
+   ],
+   [
+    "Sperre: mit Freigabe -> ganzer Film",
+    true
+   ],
+   [
+    "Sperre: kurze Testsequenz (10 s) wird ganz gerendert",
+    true
+   ],
+   [
+    "Atmo: jeder Schauplatz hat eine Atmo, die die Tonmischung kennt",
+    true
+   ],
+   [
+    "Toene: jeder geplante Ton der Demo kann gemischt werden",
+    true
+   ],
+   [
+    "Toene: Katalog der Effekte = Effekte der Tonmischung",
+    true
+   ],
+   [
+    "Umgebung: ausdruecklich --lebendig deutlich gilt fuer alle Szenen, obwohl das Drehbuch \"voll\" eintraegt",
+    true
+   ],
+   [
+    "Umgebung: ohne Angabe gilt das Drehbuch, False bleibt False (alte Regel 'oder' haette es ueberschrieben), fehlend = \"voll\"",
+    true
+   ],
+   [
+    "Umgebung: unbekannte Stufe -> klarer Fehler",
+    true
+   ],
+   [
+    "Drehbuch-Pruefung: \"deutlich\" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler",
+    true
+   ]
+  ],
+  "umgebung": [
+   [
+    "Schauplatz unveraendert: dorfstrasse_nacht Stufe True",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: dorfstrasse_nacht Stufe voll",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: gasse_nacht Stufe True",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: gasse_nacht Stufe voll",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: kinderzimmer_nacht Stufe True",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: kinderzimmer_nacht Stufe voll",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: kornfeld_mittag Stufe True",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: kornfeld_mittag Stufe voll",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: winterhof_nacht Stufe True",
+    true
+   ],
+   [
+    "Schauplatz unveraendert: winterhof_nacht Stufe voll",
+    true
+   ],
+   [
+    "Schauplatz unveraendert seit Auftrag 11: dorfstrasse_nacht Stufe deutlich",
+    true
+   ],
+   [
+    "Schauplatz unveraendert seit Auftrag 11: gasse_nacht Stufe deutlich",
+    true
+   ],
+   [
+    "Schauplatz unveraendert seit Auftrag 11: kinderzimmer_nacht Stufe deutlich",
+    true
+   ],
+   [
+    "Schauplatz unveraendert seit Auftrag 11: kornfeld_mittag Stufe deutlich",
+    true
+   ],
+   [
+    "Schauplatz unveraendert seit Auftrag 11: winterhof_nacht Stufe deutlich",
+    true
+   ],
+   [
+    "Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: dorfstrasse_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Stufe deutlich baut etwas anderes als voll: gasse_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: gasse_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: kinderzimmer_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kornfeld_mittag",
+    true
+   ],
+   [
+    "Gegenprobe: Probe-Stufe probe12 baut dasselbe wie deutlich: kornfeld_mittag",
+    true
+   ],
+   [
+    "Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht",
+    true
+   ],
+   [
+    "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: winterhof_nacht",
+    true
+   ]
+  ],
+  "kopfumriss": [
+   [
+    "Muetze vollstaendig sichtbar: kein Befund",
+    true
+   ],
+   [
+    "Muetze vollstaendig sichtbar: im gerenderten Bild liegt in der obersten Zeile nichts von der Figur",
+    true
+   ],
+   [
+    "Bommel oben angeschnitten: FEHLER kopfumriss_stehend, Rand oben, Teil Bommel",
+    true
+   ],
+   [
+    "Bommel oben angeschnitten: gemessener Ueberstand = aus der Geometrie berechneter (hoechstens 1 Bildpunkt Abweichung)",
+    true
+   ],
+   [
+    "Bommel oben angeschnitten: der Kopf selbst ist ganz im Bild (deshalb sah die alte Regel nichts)",
+    true
+   ],
+   [
+    "Bommel oben angeschnitten: Regelstand a11 meldet nichts (die alte Luecke, nachgestellt)",
+    true
+   ],
+   [
+    "Bommel oben angeschnitten: im gerenderten Bild liegt der Bommel in der obersten Zeile",
+    true
+   ],
+   [
+    "Schirm der Kappe seitlich angeschnitten: FEHLER, Rand rechts, Teil Kappe_Schirm",
+    true
+   ],
+   [
+    "Hut: der Test-Hut sitzt auf dem Kopf und ragt seitlich ueber ihn hinaus (Voraussetzung des Falls)",
+    true
+   ],
+   [
+    "Hut seitlich angeschnitten (Test-Hut am Kopfknochen): FEHLER, Rand links, Teil Hut_Krempe",
+    true
+   ],
+   [
+    "Haare: die Frisur ragt ueber den Kopf hinaus (Voraussetzung des Falls)",
+    true
+   ],
+   [
+    "Haare oben angeschnitten: FEHLER nach der Bildrandregel (Haare gehoeren zum Kopfumriss)",
+    true
+   ],
+   [
+    "Haengendes Haar: unterhalb des Kinns reicht es weiter nach rechts als auf Kopfhoehe (Voraussetzung des Falls)",
+    true
+   ],
+   [
+    "Haengendes Haar verlaesst das Bild unten und seitlich unterhalb des Kinns (Portraet): kein Befund",
+    true
+   ],
+   [
+    "Haar auf Kopfhoehe seitlich angeschnitten (neben dem Gesicht): FEHLER, Rand rechts",
+    true
+   ],
+   [
+    "Normale Kopfbewegung ohne Anschnitt: kein Fehlalarm",
+    true
+   ],
+   [
+    "Normale Kopfbewegung: der Umriss bewegt sich wirklich mit (Bommel schwingt seitlich mehr als 1 % der Bildbreite)",
+    true
+   ],
+   [
+    "Grossaufnahme mit angeschnittenem Bommel: gewollt (weder Fehler noch Hinweis)",
+    true
+   ],
+   [
+    "Figur geht aus dem Bild, der Schirm erreicht den Rand zuerst: Hinweis (Auftritt/Abgang), kein Fehler durch den Kopfumriss",
+    true
+   ],
+   [
+    "Krampus steht, Hoerner oben angeschnitten: FEHLER kopfumriss_stehend (die Regel gilt fuer alle Figuren)",
+    true
+   ],
+   [
+    "Krampus: die aeltere Regel 'silhouette' meldet denselben Rand weiterhin als Hinweis (Ueberschneidung, dokumentiert)",
+    true
+   ],
+   [
+    "Durchscheinend oder deckend: Atemwolke und Augenschein zaehlen nicht zum Kopfumriss, Horn, Ohr und Maehne schon",
+    true
+   ],
+   [
+    "Atemwolke (durchscheinend) ragt seitlich aus dem Bild, alle festen Kopfteile sind im Bild: kein Befund",
+    true
+   ],
+   [
+    "Toleranz: 1 Bildpunkt(e) Ueberstand -> kein Befund (Grenze 2 Bildpunkte)",
+    true
+   ],
+   [
+    "Toleranz: 4 Bildpunkt(e) Ueberstand -> FEHLER (Grenze 2 Bildpunkte)",
+    true
+   ]
+  ],
+  "kamera": [
+   [
+    "statisch: statisch",
+    true
+   ],
+   [
+    "push_in: push_in",
+    true
+   ],
+   [
+    "pull_out: pull_out",
+    true
+   ],
+   [
+    "schwenk: schwenk",
+    true
+   ],
+   [
+    "fahrt: fahrt",
+    true
+   ],
+   [
+    "zoom_schwenk: push_in+schwenk",
+    true
+   ],
+   [
+    "zoom_fahrt: push_in+fahrt",
+    true
+   ],
+   [
+    "pull_out_fahrt: pull_out+fahrt",
+    true
+   ],
+   [
+    "ruhig: push_in",
+    true
+   ],
+   [
+    "fast_statisch: statisch",
+    true
+   ],
+   [
+    "fahrt_hoch: fahrt",
+    true
+   ],
+   [
+    "verfolgung: fahrt",
+    true
+   ],
+   [
+    "statisch_gasse: statisch",
+    true
+   ],
+   [
+    "push_in_gasse: push_in",
+    true
+   ],
+   [
+    "statisch_schnee: statisch",
+    true
+   ],
+   [
+    "push_in_kind: push_in",
+    true
+   ],
+   [
+    "fahrt_kind: fahrt",
+    true
+   ],
+   [
+    "statisch_krampus: statisch",
+    true
+   ],
+   [
+    "sprung: push_in -> statisch",
+    true
+   ],
+   [
+    "schlussblende: push_in",
+    true
+   ],
+   [
+    "ranfahrt: push_in [bekannte Grenze]",
+    true
+   ],
+   [
+    "nah_krampus: statisch [bekannte Grenze]",
+    false
+   ]
+  ],
+  "a10demo": [
+   [
+    "skripte/12 laeuft durch (Regie-Standard OPTIONEN_A10, Regelstand a11)",
+    true
+   ],
+   [
+    "Vermessung sz01.json gleich (ohne die drei neuen Felder)",
+    true
+   ],
+   [
+    "Vermessung sz02.json gleich (ohne die drei neuen Felder)",
+    true
+   ],
+   [
+    "Vermessung sz03.json gleich (ohne die drei neuen Felder)",
+    true
+   ],
+   [
+    "videoanalyse_runde1.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "videoanalyse_runde2.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "videoanalyse_runde3.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "videoanalyse_runde4.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "korrekturen.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "untertitel.ass Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "ton/sz01_ton.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "ton/sz02_ton.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "ton/sz03_ton.json Byte fuer Byte gleich",
+    true
+   ],
+   [
+    "drehbuch.json gleich bis auf das Feld 'titel'",
+    true
+   ],
+   [
+    "ausgabe/plan.json gleich bis auf das Feld 'titel'",
+    true
+   ],
+   [
+    "ausgabe/bericht.json gleich bis auf das Feld 'projekt'",
+    true
+   ],
+   [
+    "Storyboard: 12 Bilder Pixel fuer Pixel gleich",
+    true
+   ]
+  ],
+  "abstand": [
+   [
+    "Abstand: zwei Figuren 2 m auseinander -> bestanden, keine Deckung",
+    true
+   ],
+   [
+    "Abstand: breites Monster (Arme, Rute) 0,9 m neben dem Kind, Kaesten ueberdecken sich ganz -> Hinweis 'beruehren sich', kein FEHLER (die Koerperkerne sind getrennt)",
+    true
+   ],
+   [
+    "Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'",
+    true
+   ],
+   [
+    "Abstand: Koepfe ueberdecken sich -> FEHLER",
+    true
+   ],
+   [
+    "Abstand: Figuren streifen sich (20 % der Breite) -> Hinweis, kein Fehler",
+    true
+   ],
+   [
+    "Abstand: Deckung nur 5 Bilder lang (0,17 s) -> ok (kuerzer als 0,33 s)",
+    true
+   ],
+   [
+    "Abstand: Monster erst ab Bild 31 erschienen -> nur die gemeinsamen 30 Bilder zaehlen",
+    true
+   ],
+   [
+    "Abstand: zweite Figur ausserhalb des Bildes -> kein Paar, bestanden",
+    true
+   ],
+   [
+    "Abstand, echte Daten: Geschichte C (Krampus haelt 0,9 m Abstand, sein Arm liegt ueber dem Kind; beide Monster 0,94 m auseinander) -> zwei Hinweise, kein FEHLER",
+    true
+   ],
+   [
+    "Abgleich: SOLL aus der Vermessung: 2 Einstellungen (Push-in, kein Zoom), 1 Sprung",
+    true
+   ],
+   [
+    "Abgleich: Messung trifft alles -> stimmt ueberein",
+    true
+   ],
+   [
+    "Abgleich: Push-in als 'kein Zoom' gemessen -> Zoom-ART FALSCH",
+    true
+   ],
+   [
+    "Abgleich: Einstellung ohne Messwert -> weicht ab (so entstand '0 % Zoomfahrten')",
+    true
+   ],
+   [
+    "Abgleich: Sprung nicht gemessen -> 'uebersehen', die Einstellung darueber hat keine SOLL-Einstellung",
+    true
+   ],
+   [
+    "Abgleich: zusaetzlicher Sprung gemessen, wo die Kamera steht -> 'falsch gemeldet'",
+    true
+   ],
+   [
+    "Abgleich: Zoomrate 0,4 %/s daneben, Art richtig -> passt (Toleranz 0,5 %/s)",
+    true
+   ],
+   [
+    "Abgleich: Zoomrate 1,2 %/s daneben, Art richtig -> 'Zoomrate weicht ab' (vermerkt, kein Fehler der Art)",
+    true
+   ],
+   [
+    "Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
+    true
+   ],
+   [
+    "Abgleich, echte Daten: Testsequenz, Messbericht a12 -> {'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, alle Einstellungen passen",
+    true
+   ]
+  ]
+ },
+ "dateien": {
+  "umgebung_fingerabdruck_aktuell.json": "a78572cf6664a0ec3058ed53055230e4",
+  "umgebung_unveraendert.json": "aa8b45809db8383e7059be313653613e",
+  "kopfumriss_auftrag12.json": "b4cac388957be513edcd1b61660aca55",
+  "selbsttest_pruefwerkzeuge.json": "97e9ca0a1420ba1a0cefe59ad80ef884",
+  "kameramessung_auftrag12.json": "ba27960417d1d93018089cadf8f52dbe",
+  "abstand_abgleich_selbsttest.json": "6c138cd4efe21ab2834f640cbcf32281",
+  "stile_selbsttest.json": "8c747ebba5f8b1545c3895deadf16440",
+  "automatik_selbsttest.json": "60caac5816803e45398368695695151d",
+  "selbstkorrektur_selbsttest.json": "64f219a58750311c813f3f5d43eeb483",
+  "kette_selbsttest.json": "397b77a1288f354fcce0b8adc0d0ead9",
+  "gang_auftrag11.json": "3c827567668f62fa4aa9f6508b334d90",
+  "figuren_mimik_auftrag10.json": "4338cc38f054f268b8b588b88dadd21b",
+  "a10_demo_wiederholung_a12.json": "e4010de6b2a60287b80a4b4ad903bba5",
+  "testinventar.json": "3a1b4c8409780ad9b1e4b239c17b14a9"
+ },
+ "lauf": {
+  "zeitpunkt": "2026-11-29 19:12:26",
+  "git_stand": "12f8ad4",
+  "summe": {
+   "tests_schritte": 14,
+   "berechnungen": 1,
+   "bestanden": 371,
+   "gesamt": 372,
+   "schritte_ohne_zaehlung": []
+  },
+  "tests": [
+   {
+    "test": "05 Szenenpruefung, 30 eingebaute Fehler",
+    "art": "test",
+    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/05_pruefung_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "30 von 30",
+    "sekunden": 27.9,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "09 Figuren, Mimik, Gesten, Fingerabdruecke",
+    "art": "test",
+    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/09_figuren_und_mimik_pruefen.py -- --ohne-bilder",
+    "rueckgabe": 0,
+    "ergebnis": "26 von 26",
+    "sekunden": 10.5,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "14 Gangarten (alt unveraendert, neu mit Grenzen)",
+    "art": "test",
+    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/14_gang_pruefen.py",
+    "rueckgabe": 0,
+    "ergebnis": "33 von 33",
+    "sekunden": 3.4,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "15 Schauplatz-Fingerabdruecke berechnen",
+    "art": "berechnung",
+    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/15_umgebung_fingerabdruck.py -- --aus qa/berichte/umgebung_fingerabdruck_aktuell.json --stufen True,voll,deutlich,probe12",
+    "rueckgabe": 0,
+    "ergebnis": "20 Fingerabdruecke geschrieben",
+    "sekunden": 6.4,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Umgebung unveraendert (aktuell gegen feste Vergleichswerte)",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/umgebung_unveraendert.py qa/referenz/umgebung_fingerabdruck_a10.json qa/berichte/umgebung_fingerabdruck_aktuell.json --referenz qa/referenz/umgebung_fingerabdruck_a11.json",
+    "rueckgabe": 0,
+    "ergebnis": "25 von 25",
+    "sekunden": 0.0,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "17 Kopfumriss an echten Figuren (Auftrag 12)",
+    "art": "test",
+    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/17_kopfumriss_pruefen.py -- --bilder",
+    "rueckgabe": 0,
+    "ergebnis": "25 von 25",
+    "sekunden": 44.4,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "A10-Demo: alter Weg Geschichte -> Storyboard unveraendert",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/a10_demo_wiederholen.py",
+    "rueckgabe": 0,
+    "ergebnis": "17 von 17",
+    "sekunden": 330.0,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Pruefwerkzeuge",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/selbsttest_pruefwerkzeuge.py",
+    "rueckgabe": 0,
+    "ergebnis": "80 von 80",
+    "sekunden": 5.5,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Kameramessung an Clips mit bekannter Kamera (Auftrag 12)",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/kameramessung_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "21 von 22",
+    "sekunden": 93.4,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Figurenabstand und Kamera-Abgleich (Auftrag 12)",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/abstand_abgleich_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "19 von 19",
+    "sekunden": 0.7,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Stilbibliothek",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/stile_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "18 von 18",
+    "sekunden": 0.6,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Automatik (Geschichte -> Plan)",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/automatik_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "27 von 27",
+    "sekunden": 0.0,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Selbstkorrektur",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/selbstkorrektur_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "29 von 29",
+    "sekunden": 0.0,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Produktionskette (Bausteine)",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python qa/kette_selbsttest.py",
+    "rueckgabe": 0,
+    "ergebnis": "18 von 18",
+    "sekunden": 0.2,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Stilprofile = Messdaten",
+    "art": "test",
+    "befehl": "/root/.horror-venv/bin/python werkzeuge/stilprofile_erzeugen.py --pruefen",
+    "rueckgabe": 0,
+    "ergebnis": "3 von 3",
+    "sekunden": 0.2,
+    "status": "ausgefuehrt"
+   },
+   {
+    "test": "Testinventar",
+    "art": "auswertung",
+    "befehl": "/root/.horror-venv/bin/python qa/testinventar.py",
+    "rueckgabe": 0,
+    "ergebnis": "TESTINVENTAR 373 Faelle, 174 Regeln, 60 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0",
+    "sekunden": 0.2,
+    "status": "ausgefuehrt"
+   }
+  ]
+ }
+}

@@ -1,7 +1,8 @@
 {
  "ergebnis": "bestanden",
- "alt": "/home/user/warum-du-so-denkst-videos/animationsstudio/qa/referenz/umgebung_fingerabdruck_a10.json",
- "neu": "/home/user/warum-du-so-denkst-videos/animationsstudio/qa/referenz/umgebung_fingerabdruck_a11.json",
+ "alt": "qa/referenz/umgebung_fingerabdruck_a10.json",
+ "neu": "qa/berichte/umgebung_fingerabdruck_aktuell.json",
+ "referenz_a11": "qa/referenz/umgebung_fingerabdruck_a11.json",
  "tests": [
   {
    "test": "Schauplatz unveraendert: dorfstrasse_nacht Stufe True",
@@ -54,9 +55,39 @@
    "info": "alt 478940da57a99c8b neu 478940da57a99c8b"
   },
   {
+   "test": "Schauplatz unveraendert seit Auftrag 11: dorfstrasse_nacht Stufe deutlich",
+   "ok": true,
+   "info": "Auftrag 11 dc73aba803664377 neu dc73aba803664377"
+  },
+  {
+   "test": "Schauplatz unveraendert seit Auftrag 11: gasse_nacht Stufe deutlich",
+   "ok": true,
+   "info": "Auftrag 11 306838efbe49e77f neu 306838efbe49e77f"
+  },
+  {
+   "test": "Schauplatz unveraendert seit Auftrag 11: kinderzimmer_nacht Stufe deutlich",
+   "ok": true,
+   "info": "Auftrag 11 d47d1ac490d70622 neu d47d1ac490d70622"
+  },
+  {
+   "test": "Schauplatz unveraendert seit Auftrag 11: kornfeld_mittag Stufe deutlich",
+   "ok": true,
+   "info": "Auftrag 11 ee9288aabb07bf25 neu ee9288aabb07bf25"
+  },
+  {
+   "test": "Schauplatz unveraendert seit Auftrag 11: winterhof_nacht Stufe deutlich",
+   "ok": true,
+   "info": "Auftrag 11 32d718b6065b2d6e neu 32d718b6065b2d6e"
+  },
+  {
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
    "ok": true,
    "info": "voll aa588daa38dfda09 deutlich dc73aba803664377"
+  },
+  {
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: dorfstrasse_nacht",
+   "ok": true,
+   "info": "deutlich dc73aba803664377 probe12 67f54632f4403a8e"
   },
   {
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: gasse_nacht",
@@ -64,9 +95,19 @@
    "info": "voll 106510711e3169b8 deutlich 306838efbe49e77f"
   },
   {
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: gasse_nacht",
+   "ok": true,
+   "info": "deutlich 306838efbe49e77f probe12 f51313052043cdd0"
+  },
+  {
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht",
    "ok": true,
    "info": "voll 50fdd704dd0d8a78 deutlich d47d1ac490d70622"
+  },
+  {
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: kinderzimmer_nacht",
+   "ok": true,
+   "info": "deutlich d47d1ac490d70622 probe12 18f906868901f784"
   },
   {
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kornfeld_mittag",
@@ -74,9 +115,19 @@
    "info": "voll 18b530323f5298b2 deutlich ee9288aabb07bf25"
   },
   {
+   "test": "Gegenprobe: Probe-Stufe probe12 baut dasselbe wie deutlich: kornfeld_mittag",
+   "ok": true,
+   "info": "deutlich ee9288aabb07bf25 probe12 ee9288aabb07bf25"
+  },
+  {
    "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht",
    "ok": true,
    "info": "voll 478940da57a99c8b deutlich 32d718b6065b2d6e"
+  },
+  {
+   "test": "Gegenprobe: Probe-Stufe probe12 baut etwas anderes als deutlich: winterhof_nacht",
+   "ok": true,
+   "info": "deutlich 32d718b6065b2d6e probe12 d1c70a8a1996f50b"
   }
  ]
 }

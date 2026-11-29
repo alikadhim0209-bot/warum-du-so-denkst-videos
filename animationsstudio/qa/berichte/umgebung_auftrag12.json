@@ -1,0 +1,391 @@
+{
+ "schwellen": {
+  "std": 1.0,
+  "spanne": 4.0
+ },
+ "massstab": "in 2 Sekunden aendern sich mindestens 0,5 % des Bildes um mehr als 10 Graustufen; 'deutlich sichtbar' = in mindestens 2 von 4 Zeitfenstern (Beginn bei 0, 5, 15, 30 s), 'zeitweise deutlich' = in einem",
+ "hinweis": "Nur die Gruppen Nebel und Scheinwerfer wurden einzeln gerendert und gemessen (skripte/10_umgebung_pruefen.py --gruppen ...); je Fenster zwei Bilder im Abstand von 2 s, nur diese Bewegung laeuft, viertel Aufloesung.",
+ "clips": {
+  "gasse_probe12": {
+   "ort": "gasse",
+   "stufe": "probe12",
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2926,
+      1.0,
+      0.5649
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebel zieht": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2215,
+      1.0,
+      0.6296
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 21491,
+     "anteil": 0.37311,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.1742,
+      0.061,
+      0.1213,
+      0.1382
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    }
+   }
+  },
+  "gasse_voll": {
+   "ort": "gasse",
+   "stufe": "voll",
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2926,
+      1.0,
+      0.5649
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2613,
+      1.0,
+      0.5871
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 10333,
+     "anteil": 0.17939,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   }
+  },
+  "winterhof_probe12": {
+   "ort": "winterhof",
+   "stufe": "probe12",
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1966,
+      1.0,
+      0.3621
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebel zieht": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0926,
+      1.0,
+      0.4021
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 11515,
+     "anteil": 0.19991,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0315,
+      0.0122,
+      0.0232,
+      0.0402
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    }
+   }
+  },
+  "winterhof_voll": {
+   "ort": "winterhof",
+   "stufe": "voll",
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1966,
+      1.0,
+      0.3621
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1923,
+      1.0,
+      0.3601
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1624,
+     "anteil": 0.02819,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   }
+  },
+  "dorfstrasse_probe12": {
+   "ort": "dorfstrasse",
+   "stufe": "probe12",
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2534,
+      1.0,
+      0.4589
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebel zieht": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1667,
+      1.0,
+      0.4861
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 14345,
+     "anteil": 0.24905,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0979,
+      0.0479,
+      0.0647,
+      0.0958
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    }
+   }
+  },
+  "dorfstrasse_voll": {
+   "ort": "dorfstrasse",
+   "stufe": "voll",
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2534,
+      1.0,
+      0.4589
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2154,
+      1.0,
+      0.4722
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 6686,
+     "anteil": 0.11608,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   }
+  },
+  "kinderzimmer_deutlich": {
+   "ort": "kinderzimmer",
+   "stufe": "deutlich",
+   "gruppen": {
+    "Scheinwerfer": {
+     "arten": [
+      "wandere"
+     ],
+     "bildbereich": [
+      0.0,
+      0.4453,
+      1.0,
+      0.7735
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.1165,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 1,
+     "deutlich": "zeitweise deutlich"
+    }
+   }
+  },
+  "kinderzimmer_probe12": {
+   "ort": "kinderzimmer",
+   "stufe": "probe12",
+   "gruppen": {
+    "Scheinwerfer": {
+     "arten": [
+      "wandere"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      0.4873
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.4255,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 1,
+     "deutlich": "zeitweise deutlich"
+    }
+   }
+  },
+  "kinderzimmer_voll": {
+   "ort": "kinderzimmer",
+   "stufe": "voll",
+   "gruppen": {}
+  }
+ }
+}

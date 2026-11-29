@@ -57,7 +57,7 @@ def main():
         shutil.copy(os.path.join(DEMO, "geschichte.txt"), arbeit)
         r = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(WURZEL, "skripte", "12_geschichte_zu_storyboard.py"), "--", arbeit, "--stil", "STYLE_002", "--runden", "4"],
                            cwd=WURZEL, capture_output=True, text=True, env=dict(os.environ, VIDEOANALYSE_REGELSTAND="a11"))
-        test("skripte/12 laeuft durch (Regie-Standard OPTIONEN_A10, Regelstand a11)", os.path.exists(os.path.join(arbeit, "ausgabe", "bericht.json")), (r.stdout + r.stderr).strip().splitlines()[-1][:160] if (r.stdout + r.stderr).strip() else "")
+        test("skripte/12 laeuft durch (Regie-Standard OPTIONEN_A10, Regelstand a11)", os.path.exists(os.path.join(arbeit, "ausgabe", "bericht.json")), f"Rueckgabe {r.returncode}")
         neu, alt = os.path.join(arbeit, "ausgabe"), os.path.join(DEMO, "ausgabe")
         for p in sorted(glob.glob(os.path.join(alt, "vermessung", "*.json"))):
             q = os.path.join(neu, "vermessung", os.path.basename(p))

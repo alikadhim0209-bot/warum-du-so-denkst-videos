@@ -1,0 +1,1270 @@
+{
+ "datei": "projekte/drei_wesen/video_v2.mp4",
+ "meta": {
+  "dauer_s": 30.0,
+  "breite": 1080,
+  "hoehe": 1920,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "video_profil": "High",
+  "pix_fmt": "yuv420p",
+  "video_kbps": 3231.0,
+  "gesamt_kbps": 3437.3,
+  "audio_codec": "aac",
+  "audio_profil": "LC",
+  "audio_hz": 48000,
+  "audio_kanaele": 2,
+  "audio_kbps": 197.0
+ },
+ "verfahren": "a12",
+ "schwellen": {
+  "zoom_pct_s": 0.3,
+  "seite_pct_s": 0.3,
+  "parallaxe": 0.05,
+  "parallaxe_baender": 0.15,
+  "raster": [
+   6,
+   10,
+   3
+  ],
+  "sprung_tempo_anteil_breite_je_bild": 0.005,
+  "messbar_min": 0.75,
+  "direkt_breite": 270,
+  "direkt_schritt": 10,
+  "direkt_gut": 0.3
+ },
+ "zusammenfassung": {
+  "szenen": 6,
+  "abblenden": 3,
+  "harte_schnitte": 2,
+  "szenendauer_median_s": 4.95,
+  "szenendauer_mittel_s": 5.0,
+  "szenendauer_min_s": 2.27,
+  "szenendauer_max_s": 8.7,
+  "abblende_dauer_bilder_median": 8.0,
+  "snaps": 3,
+  "snap_bilder_median": 14.0,
+  "einstellungen_gesamt": 8,
+  "einstellung_dauer_median_s": 3.3,
+  "drift_zoom_pct_s_median_abs": 1.71,
+  "anteil_einstellungen_mit_zoom": 0.62,
+  "anteil_push_in": 0.62,
+  "anteil_pull_out": 0.0,
+  "wackler": 2,
+  "helligkeit_mittel": 86.3,
+  "anteil_dunkler_bilder": 0.28,
+  "kantendichte_median": 0.0449,
+  "korn_std_median": 0.419,
+  "identische_folgebilder": 0.0,
+  "flimmern_helligkeit": 0.082,
+  "einstellungen_mit_messwert": 8,
+  "einstellungen_ohne_messwert": 0,
+  "einstellungen_ohne_messwert_t0": [],
+  "einstellungen_unsicher": 2,
+  "einstellungen_verfahren_uneinig": 1,
+  "snaps_ohne_merkmalsvergleich": 1,
+  "spruenge_verworfen": 0,
+  "bewegungsarten": {
+   "fahrt": 1,
+   "push_in": 3,
+   "push_in+fahrt": 2,
+   "schwenk": 1,
+   "statisch": 1
+  }
+ },
+ "uebergaenge": [
+  {
+   "f": 104,
+   "typ": "dip",
+   "f0": 101,
+   "f1": 108,
+   "tiefe": 0.253
+  },
+  {
+   "f": 274,
+   "typ": "dip",
+   "f0": 270,
+   "f1": 277,
+   "tiefe": 0.246
+  },
+  {
+   "f": 421,
+   "typ": "dip",
+   "f0": 418,
+   "f1": 425,
+   "tiefe": 0.252
+  },
+  {
+   "f": 571,
+   "typ": "cut",
+   "f0": 571,
+   "f1": 571,
+   "tiefe": 1.0
+  },
+  {
+   "f": 639,
+   "typ": "cut",
+   "f0": 639,
+   "f1": 639,
+   "tiefe": 1.0
+  }
+ ],
+ "szenen": [
+  {
+   "nr": 1,
+   "t0": 0.0,
+   "t1": 3.467,
+   "dauer": 3.467,
+   "rein": "start",
+   "raus": "dip",
+   "snaps": [],
+   "halte": [
+    {
+     "t0": 0.0,
+     "dauer": 3.3,
+     "f0": 0,
+     "f1": 99,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 0.9998,
+      "zoom_pct_s": -0.01,
+      "dx_pct": -7.15,
+      "dy_pct": 0.0,
+      "streuung": 0.082,
+      "streuung_kette": 0.064,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 0.9985,
+      "zoom_pct_s": -0.05,
+      "dx_pct": -7.12,
+      "dy_pct": -0.0,
+      "treffer": 12,
+      "felder": 8,
+      "stuecke": 1,
+      "anteil": 1.0
+     },
+     "einig": true,
+     "messung": "direkt",
+     "gemessen_anteil": 1.0,
+     "zoom": 0.9998,
+     "zoom_pct_s": -0.01,
+     "pan_x_pct_s": -2.17,
+     "pan_y_pct_s": 0.0,
+     "dx_pct": -7.15,
+     "dy_pct": 0.0,
+     "band_dx_pct": {
+      "oben": -7.13,
+      "mitte": -7.14,
+      "unten": -7.19
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": -7.13,
+      "mitte": -7.14,
+      "unten": -7.19
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 0.0,
+      "mitte": 0.01,
+      "unten": 0.01
+     },
+     "kacheln_ohne_zoom_pct": [
+      [
+       0,
+       0,
+       -6.89,
+       0.13
+      ],
+      [
+       0,
+       2,
+       -8.27,
+       -0.02
+      ],
+      [
+       1,
+       0,
+       -7.13,
+       -0.0
+      ],
+      [
+       1,
+       1,
+       -6.91,
+       0.01
+      ],
+      [
+       1,
+       2,
+       -7.94,
+       0.0
+      ],
+      [
+       2,
+       0,
+       -7.14,
+       0.02
+      ],
+      [
+       2,
+       2,
+       -7.15,
+       -0.01
+      ],
+      [
+       3,
+       0,
+       -7.19,
+       -0.0
+      ],
+      [
+       3,
+       1,
+       -7.04,
+       0.02
+      ],
+      [
+       3,
+       2,
+       -7.64,
+       0.01
+      ]
+     ],
+     "bewegung": "fahrt",
+     "parallaxe": 0.111,
+     "hell_mittel": 77.9,
+     "saettigung_mittel": 132.7,
+     "kantendichte": 0.0155,
+     "korn_std": 0.342,
+     "palette": [
+      {
+       "hex": "#0d1828",
+       "anteil": 0.601
+      },
+      {
+       "hex": "#4c444b",
+       "anteil": 0.192
+      },
+      {
+       "hex": "#7b7f8b",
+       "anteil": 0.11
+      },
+      {
+       "hex": "#b2b1bf",
+       "anteil": 0.072
+      },
+      {
+       "hex": "#fdd492",
+       "anteil": 0.025
+      }
+     ]
+    }
+   ],
+   "wackler": []
+  },
+  {
+   "nr": 2,
+   "t0": 3.467,
+   "t1": 9.133,
+   "dauer": 5.667,
+   "rein": "dip",
+   "raus": "dip",
+   "snaps": [
+    {
+     "t": 7.83,
+     "bilder": 26,
+     "f0": 235,
+     "f1": 260,
+     "zoom": 1.7601,
+     "dx_pct": -37.63,
+     "dy_pct": 24.25,
+     "messung": "direkt",
+     "stimmen": {
+      "merkmale": false,
+      "kacheln": true,
+      "direkt": true
+     }
+    }
+   ],
+   "halte": [
+    {
+     "t0": 3.67,
+     "dauer": 4.1,
+     "f0": 110,
+     "f1": 233,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 1.0777,
+      "zoom_pct_s": 1.9,
+      "dx_pct": -0.11,
+      "dy_pct": -0.09,
+      "streuung": 0.26,
+      "streuung_kette": 0.118,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.076,
+      "zoom_pct_s": 1.85,
+      "dx_pct": -0.12,
+      "dy_pct": 0.0,
+      "treffer": 15,
+      "felder": 8,
+      "stuecke": 1,
+      "anteil": 1.0
+     },
+     "einig": true,
+     "messung": "direkt",
+     "gemessen_anteil": 1.0,
+     "zoom": 1.0777,
+     "zoom_pct_s": 1.9,
+     "pan_x_pct_s": -0.03,
+     "pan_y_pct_s": -0.02,
+     "dx_pct": -0.11,
+     "dy_pct": -0.09,
+     "band_dx_pct": {
+      "oben": 0.88,
+      "unten": -0.13
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": 0.88,
+      "unten": -0.13
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 0.1,
+      "unten": -0.06
+     },
+     "kacheln_ohne_zoom_pct": [
+      [
+       1,
+       0,
+       -0.58,
+       0.04
+      ],
+      [
+       1,
+       2,
+       2.34,
+       0.16
+      ],
+      [
+       3,
+       0,
+       -0.06,
+       -0.1
+      ],
+      [
+       3,
+       1,
+       -0.13,
+       -0.05
+      ],
+      [
+       3,
+       2,
+       -0.15,
+       -0.06
+      ]
+     ],
+     "bewegung": "push_in",
+     "parallaxe": null,
+     "hell_mittel": 198.7,
+     "saettigung_mittel": 101.4,
+     "kantendichte": 0.047,
+     "korn_std": 0.489,
+     "palette": [
+      {
+       "hex": "#dcd9c1",
+       "anteil": 0.484
+      },
+      {
+       "hex": "#b68a36",
+       "anteil": 0.295
+      },
+      {
+       "hex": "#c7b074",
+       "anteil": 0.107
+      },
+      {
+       "hex": "#996427",
+       "anteil": 0.091
+      },
+      {
+       "hex": "#3b2d22",
+       "anteil": 0.022
+      }
+     ]
+    }
+   ],
+   "wackler": [
+    {
+     "t": 7.33,
+     "bilder": 11,
+     "ampl_pct_breite": 2.19,
+     "wechsel": 3
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "t0": 9.133,
+   "t1": 14.033,
+   "dauer": 4.9,
+   "rein": "dip",
+   "raus": "dip",
+   "snaps": [
+    {
+     "t": 12.6,
+     "bilder": 13,
+     "f0": 378,
+     "f1": 390,
+     "zoom": 2.0401,
+     "dx_pct": -26.09,
+     "dy_pct": 47.81,
+     "rot_grad": 1.196,
+     "treffer": 18,
+     "band_dx_pct": {
+      "oben": 3.01,
+      "mitte": -2.6,
+      "unten": -2.61
+     },
+     "felder": 8,
+     "band_dx_ohne_zoom_pct": {
+      "oben": -23.4,
+      "mitte": -24.13,
+      "unten": -24.97
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 48.47,
+      "mitte": 46.06,
+      "unten": -16.54
+     },
+     "messung": "merkmale",
+     "stimmen": {
+      "merkmale": true,
+      "kacheln": true
+     }
+    }
+   ],
+   "halte": [
+    {
+     "t0": 9.3,
+     "dauer": 3.23,
+     "f0": 279,
+     "f1": 376,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 1.0472,
+      "zoom_pct_s": 1.46,
+      "dx_pct": -0.1,
+      "dy_pct": -0.04,
+      "streuung": 0.313,
+      "streuung_kette": 0.157,
+      "art": "kette"
+     },
+     "merkmale": {
+      "zoom": 1.0491,
+      "zoom_pct_s": 1.52,
+      "dx_pct": 0.03,
+      "dy_pct": -0.02,
+      "treffer": 14,
+      "felder": 8,
+      "stuecke": 3,
+      "anteil": 1.0
+     },
+     "einig": true,
+     "messung": "merkmale",
+     "unsicher": true,
+     "gemessen_anteil": 1.0,
+     "zoom": 1.0491,
+     "zoom_pct_s": 1.52,
+     "pan_x_pct_s": 0.01,
+     "pan_y_pct_s": -0.01,
+     "dx_pct": 0.03,
+     "dy_pct": -0.02,
+     "band_dx_pct": {
+      "oben": -16.83,
+      "mitte": -17.36,
+      "unten": -13.03
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": -17.83,
+      "mitte": -17.64,
+      "unten": -12.64
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 9.0,
+      "mitte": -0.27,
+      "unten": 0.01
+     },
+     "kacheln_ohne_zoom_pct": [],
+     "bewegung": "push_in",
+     "parallaxe": null,
+     "hell_mittel": 112.3,
+     "saettigung_mittel": 119.6,
+     "kantendichte": 0.0449,
+     "korn_std": 0.408,
+     "palette": [
+      {
+       "hex": "#171925",
+       "anteil": 0.432
+      },
+      {
+       "hex": "#9593b7",
+       "anteil": 0.317
+      },
+      {
+       "hex": "#564543",
+       "anteil": 0.17
+      },
+      {
+       "hex": "#f5d29a",
+       "anteil": 0.056
+      },
+      {
+       "hex": "#e54824",
+       "anteil": 0.025
+      }
+     ]
+    },
+    {
+     "t0": 13.07,
+     "dauer": 0.8,
+     "f0": 392,
+     "f1": 416,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 1.066,
+      "zoom_pct_s": 8.25,
+      "dx_pct": 0.36,
+      "dy_pct": 0.6,
+      "streuung": 0.309,
+      "streuung_kette": 0.184,
+      "art": "kette"
+     },
+     "merkmale": {
+      "zoom": 1.0562,
+      "zoom_pct_s": 7.03,
+      "dx_pct": 0.98,
+      "dy_pct": 0.29,
+      "treffer": 50,
+      "felder": 23,
+      "stuecke": 1,
+      "anteil": 1.0
+     },
+     "einig": false,
+     "messung": "merkmale",
+     "unsicher": true,
+     "gemessen_anteil": 1.0,
+     "zoom": 1.0562,
+     "zoom_pct_s": 7.03,
+     "pan_x_pct_s": 1.22,
+     "pan_y_pct_s": 0.36,
+     "dx_pct": 0.98,
+     "dy_pct": 0.29,
+     "band_dx_pct": {
+      "oben": 3.82,
+      "mitte": 1.71,
+      "unten": 0.69
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": 3.81,
+      "mitte": 1.74,
+      "unten": 0.09
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 0.81,
+      "mitte": 0.88,
+      "unten": 0.26
+     },
+     "kacheln_ohne_zoom_pct": [],
+     "bewegung": "push_in+fahrt",
+     "parallaxe": 0.976,
+     "hell_mittel": 65.6,
+     "saettigung_mittel": 167.6,
+     "kantendichte": 0.0668,
+     "korn_std": 0.431,
+     "palette": [
+      {
+       "hex": "#06101f",
+       "anteil": 0.488
+      },
+      {
+       "hex": "#3b241c",
+       "anteil": 0.288
+      },
+      {
+       "hex": "#5d3c31",
+       "anteil": 0.102
+      },
+      {
+       "hex": "#a26349",
+       "anteil": 0.066
+      },
+      {
+       "hex": "#d1b7b0",
+       "anteil": 0.056
+      }
+     ]
+    }
+   ],
+   "wackler": [
+    {
+     "t": 9.3,
+     "bilder": 74,
+     "ampl_pct_breite": 1.89,
+     "wechsel": 29
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "t0": 14.033,
+   "t1": 19.033,
+   "dauer": 5.0,
+   "rein": "dip",
+   "raus": "cut",
+   "snaps": [],
+   "halte": [
+    {
+     "t0": 14.23,
+     "dauer": 4.73,
+     "f0": 427,
+     "f1": 569,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 1.0987,
+      "zoom_pct_s": 2.09,
+      "dx_pct": -0.01,
+      "dy_pct": -2.42,
+      "streuung": 0.281,
+      "streuung_kette": 0.131,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0983,
+      "zoom_pct_s": 2.08,
+      "dx_pct": -0.33,
+      "dy_pct": -2.98,
+      "treffer": 8,
+      "felder": 6,
+      "stuecke": 1,
+      "anteil": 1.0
+     },
+     "einig": true,
+     "messung": "direkt",
+     "gemessen_anteil": 1.0,
+     "zoom": 1.0987,
+     "zoom_pct_s": 2.09,
+     "pan_x_pct_s": -0.0,
+     "pan_y_pct_s": -0.51,
+     "dx_pct": -0.01,
+     "dy_pct": -2.42,
+     "band_dx_pct": {
+      "oben": 0.04,
+      "mitte": -0.7,
+      "unten": 0.01
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": 0.04,
+      "mitte": -0.7,
+      "unten": 0.01
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": -2.1,
+      "mitte": -2.87,
+      "unten": -2.39
+     },
+     "kacheln_ohne_zoom_pct": [
+      [
+       0,
+       0,
+       0.02,
+       -2.24
+      ],
+      [
+       0,
+       1,
+       0.81,
+       -1.95
+      ],
+      [
+       1,
+       0,
+       0.05,
+       -2.3
+      ],
+      [
+       1,
+       1,
+       0.04,
+       -1.81
+      ],
+      [
+       2,
+       0,
+       -0.41,
+       -2.83
+      ],
+      [
+       2,
+       1,
+       -0.99,
+       -2.9
+      ],
+      [
+       3,
+       0,
+       0.01,
+       -2.46
+      ],
+      [
+       3,
+       1,
+       -0.39,
+       -2.38
+      ],
+      [
+       3,
+       2,
+       0.43,
+       -2.39
+      ]
+     ],
+     "bewegung": "push_in+fahrt",
+     "parallaxe": 0.218,
+     "hell_mittel": 86.3,
+     "saettigung_mittel": 125.7,
+     "kantendichte": 0.0461,
+     "korn_std": 0.491,
+     "palette": [
+      {
+       "hex": "#101729",
+       "anteil": 0.444
+      },
+      {
+       "hex": "#514c5d",
+       "anteil": 0.24
+      },
+      {
+       "hex": "#233050",
+       "anteil": 0.21
+      },
+      {
+       "hex": "#f4efe6",
+       "anteil": 0.072
+      },
+      {
+       "hex": "#acb8dd",
+       "anteil": 0.035
+      }
+     ]
+    }
+   ],
+   "wackler": []
+  },
+  {
+   "nr": 5,
+   "t0": 19.033,
+   "t1": 21.3,
+   "dauer": 2.267,
+   "rein": "cut",
+   "raus": "cut",
+   "snaps": [],
+   "halte": [
+    {
+     "t0": 19.1,
+     "dauer": 2.13,
+     "f0": 573,
+     "f1": 637,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 0.9998,
+      "zoom_pct_s": -0.01,
+      "dx_pct": 0.0,
+      "dy_pct": 0.01,
+      "streuung": 0.073,
+      "streuung_kette": 0.075,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0002,
+      "zoom_pct_s": 0.01,
+      "dx_pct": 0.01,
+      "dy_pct": 0.01,
+      "treffer": 34,
+      "felder": 18,
+      "stuecke": 1,
+      "anteil": 1.0
+     },
+     "einig": true,
+     "messung": "direkt",
+     "gemessen_anteil": 1.0,
+     "zoom": 0.9998,
+     "zoom_pct_s": -0.01,
+     "pan_x_pct_s": 0.0,
+     "pan_y_pct_s": 0.0,
+     "dx_pct": 0.0,
+     "dy_pct": 0.01,
+     "band_dx_pct": {
+      "oben": 0.0,
+      "mitte": 0.79,
+      "unten": -0.03
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": 0.0,
+      "mitte": 0.79,
+      "unten": -0.03
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 0.0,
+      "mitte": 0.17,
+      "unten": 0.01
+     },
+     "kacheln_ohne_zoom_pct": [
+      [
+       0,
+       0,
+       -0.0,
+       -0.01
+      ],
+      [
+       0,
+       1,
+       -0.91,
+       -8.35
+      ],
+      [
+       0,
+       2,
+       0.0,
+       0.0
+      ],
+      [
+       1,
+       0,
+       0.01,
+       0.01
+      ],
+      [
+       1,
+       1,
+       -0.2,
+       0.47
+      ],
+      [
+       1,
+       2,
+       0.01,
+       -0.0
+      ],
+      [
+       2,
+       0,
+       0.79,
+       0.17
+      ],
+      [
+       2,
+       1,
+       0.97,
+       0.35
+      ],
+      [
+       2,
+       2,
+       0.09,
+       0.0
+      ],
+      [
+       3,
+       0,
+       -0.03,
+       0.01
+      ],
+      [
+       3,
+       1,
+       -0.06,
+       0.01
+      ],
+      [
+       3,
+       2,
+       0.01,
+       0.01
+      ]
+     ],
+     "bewegung": "statisch",
+     "parallaxe": null,
+     "hell_mittel": 105.1,
+     "saettigung_mittel": 108.6,
+     "kantendichte": 0.0175,
+     "korn_std": 0.363,
+     "palette": [
+      {
+       "hex": "#27242e",
+       "anteil": 0.384
+      },
+      {
+       "hex": "#212e59",
+       "anteil": 0.293
+      },
+      {
+       "hex": "#50639b",
+       "anteil": 0.184
+      },
+      {
+       "hex": "#cee0fd",
+       "anteil": 0.103
+      },
+      {
+       "hex": "#8e2e27",
+       "anteil": 0.036
+      }
+     ]
+    }
+   ],
+   "wackler": []
+  },
+  {
+   "nr": 6,
+   "t0": 21.3,
+   "t1": 30.0,
+   "dauer": 8.7,
+   "rein": "cut",
+   "raus": "ende",
+   "snaps": [
+    {
+     "t": 26.17,
+     "bilder": 14,
+     "f0": 785,
+     "f1": 798,
+     "zoom": 4.2712,
+     "dx_pct": -109.81,
+     "dy_pct": 24.85,
+     "rot_grad": 3.893,
+     "treffer": 9,
+     "band_dx_pct": {
+      "mitte": -19.96,
+      "unten": -4.33
+     },
+     "felder": 4,
+     "band_dx_ohne_zoom_pct": {
+      "mitte": -104.83,
+      "unten": 95.89
+     },
+     "band_dy_ohne_zoom_pct": {
+      "mitte": 29.55,
+      "unten": -53.98
+     },
+     "messung": "merkmale",
+     "stimmen": {
+      "merkmale": true,
+      "kacheln": true
+     }
+    }
+   ],
+   "halte": [
+    {
+     "t0": 21.37,
+     "dauer": 4.73,
+     "f0": 641,
+     "f1": 783,
+     "enden_uebersprungen": [
+      0,
+      0
+     ],
+     "direkt": {
+      "zoom": 1.0033,
+      "zoom_pct_s": 0.07,
+      "dx_pct": 0.06,
+      "dy_pct": 2.69,
+      "streuung": 0.103,
+      "streuung_kette": 0.089,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0015,
+      "zoom_pct_s": 0.03,
+      "dx_pct": 0.04,
+      "dy_pct": 2.64,
+      "treffer": 17,
+      "felder": 11,
+      "stuecke": 1,
+      "anteil": 1.0
+     },
+     "einig": true,
+     "messung": "direkt",
+     "gemessen_anteil": 1.0,
+     "zoom": 1.0033,
+     "zoom_pct_s": 0.07,
+     "pan_x_pct_s": 0.01,
+     "pan_y_pct_s": 0.57,
+     "dx_pct": 0.06,
+     "dy_pct": 2.69,
+     "band_dx_pct": {
+      "oben": 0.09,
+      "mitte": 0.1,
+      "unten": -0.04
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": 0.09,
+      "mitte": 0.1,
+      "unten": -0.04
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": 2.68,
+      "mitte": 2.55,
+      "unten": 2.56
+     },
+     "kacheln_ohne_zoom_pct": [
+      [
+       1,
+       0,
+       0.14,
+       2.69
+      ],
+      [
+       1,
+       1,
+       0.09,
+       2.67
+      ],
+      [
+       1,
+       2,
+       0.08,
+       2.68
+      ],
+      [
+       2,
+       0,
+       0.18,
+       2.61
+      ],
+      [
+       2,
+       1,
+       0.03,
+       2.5
+      ],
+      [
+       3,
+       0,
+       -0.67,
+       2.68
+      ],
+      [
+       3,
+       1,
+       -0.03,
+       2.56
+      ],
+      [
+       3,
+       2,
+       -0.04,
+       2.56
+      ]
+     ],
+     "bewegung": "schwenk",
+     "parallaxe": 0.03,
+     "hell_mittel": 69.9,
+     "saettigung_mittel": 103.0,
+     "kantendichte": 0.0209,
+     "korn_std": 0.406,
+     "palette": [
+      {
+       "hex": "#1f2031",
+       "anteil": 0.543
+      },
+      {
+       "hex": "#4d5a82",
+       "anteil": 0.145
+      },
+      {
+       "hex": "#2e314d",
+       "anteil": 0.138
+      },
+      {
+       "hex": "#0c0d15",
+       "anteil": 0.133
+      },
+      {
+       "hex": "#e0ebf9",
+       "anteil": 0.041
+      }
+     ]
+    },
+    {
+     "t0": 26.67,
+     "dauer": 3.3,
+     "f0": 800,
+     "f1": 899,
+     "enden_uebersprungen": [
+      0,
+      7
+     ],
+     "direkt": {
+      "zoom": 1.0975,
+      "zoom_pct_s": 3.18,
+      "dx_pct": -0.06,
+      "dy_pct": -0.07,
+      "streuung": 0.272,
+      "streuung_kette": 0.159,
+      "art": "gesamt"
+     },
+     "merkmale": {
+      "zoom": 1.0998,
+      "zoom_pct_s": 3.25,
+      "dx_pct": -5.48,
+      "dy_pct": -0.04,
+      "treffer": 36,
+      "felder": 18,
+      "stuecke": 1,
+      "anteil": 0.93
+     },
+     "einig": true,
+     "messung": "direkt",
+     "gemessen_anteil": 0.93,
+     "zoom": 1.0975,
+     "zoom_pct_s": 3.18,
+     "pan_x_pct_s": -0.02,
+     "pan_y_pct_s": -0.02,
+     "dx_pct": -0.06,
+     "dy_pct": -0.07,
+     "band_dx_pct": {
+      "oben": -0.03,
+      "mitte": -5.23,
+      "unten": -0.47
+     },
+     "band_dx_ohne_zoom_pct": {
+      "oben": -0.03,
+      "mitte": -5.23,
+      "unten": -0.47
+     },
+     "band_dy_ohne_zoom_pct": {
+      "oben": -1.03,
+      "mitte": 0.74,
+      "unten": -0.16
+     },
+     "kacheln_ohne_zoom_pct": [
+      [
+       0,
+       0,
+       -0.03,
+       -0.07
+      ],
+      [
+       1,
+       1,
+       5.34,
+       -1.03
+      ],
+      [
+       1,
+       2,
+       -1.7,
+       -1.15
+      ],
+      [
+       2,
+       0,
+       -5.41,
+       1.43
+      ],
+      [
+       2,
+       1,
+       -5.06,
+       0.05
+      ],
+      [
+       3,
+       0,
+       -3.59,
+       0.03
+      ],
+      [
+       3,
+       1,
+       -0.9,
+       -0.09
+      ],
+      [
+       3,
+       2,
+       0.16,
+       0.02
+      ],
+      [
+       4,
+       0,
+       -0.05,
+       -0.24
+      ],
+      [
+       4,
+       1,
+       -0.89,
+       -0.31
+      ],
+      [
+       4,
+       2,
+       0.05,
+       -0.26
+      ]
+     ],
+     "bewegung": "push_in",
+     "parallaxe": null,
+     "hell_mittel": 102.2,
+     "saettigung_mittel": 112.6,
+     "kantendichte": 0.0449,
+     "korn_std": 0.437,
+     "palette": [
+      {
+       "hex": "#111b2f",
+       "anteil": 0.348
+      },
+      {
+       "hex": "#465575",
+       "anteil": 0.305
+      },
+      {
+       "hex": "#313d58",
+       "anteil": 0.224
+      },
+      {
+       "hex": "#eff9ff",
+       "anteil": 0.098
+      },
+      {
+       "hex": "#b4c0e1",
+       "anteil": 0.025
+      }
+     ]
+    }
+   ],
+   "wackler": []
+  }
+ ]
+}
