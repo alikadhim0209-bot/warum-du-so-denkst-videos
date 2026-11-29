@@ -83,7 +83,7 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 - Bleibt bei Claude: Inhalt, Bild, Text, Figur-Mitte, Story.
 
 ## Sicherung
-- Kopie dieser Anleitung liegt im Repo `warum-du-so-denkst-videos` unter `skills-backup/goat-news/SKILL.md`. Nach jeder Änderung an dieser Datei dorthin kopieren, committen und pushen.
+- Kopie dieser Anleitung liegt im Repo `warum-du-so-denkst-videos` unter `skills-backup/goat-news/SKILL.md`. Nach jeder Änderung an dieser Datei dorthin kopieren, committen und pushen. Das Repo ist ein Sparse-Checkout: Ordner vorher mit `mkdir -p skills-backup/goat-news` anlegen und mit `git add --sparse` hinzufügen.
 
 ## Format „Finanz-Frage“ (zwei Goats, ab 29.11.2026)
 - Weißer Frage-Goat (Look `weiss`, `brille={false}`, blauer Anzug, ohne Mikro, Posen `qidle/qask/qthink/qshock/qhappy`) links, Trading Goat rechts erklärt. Rahmen `ShellDuo.tsx`, Vorlage `T12.tsx` (Leerverkauf), Skript als Zeilen in `scripts/goatnews/tN.json` (`["Q", "…"]`/`["A", "…"]`).
