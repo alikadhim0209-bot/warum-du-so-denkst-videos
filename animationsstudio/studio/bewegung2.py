@@ -126,10 +126,18 @@ def _schatten(rig):
     return [o for o in rig.children if o.name.startswith("FX_Schatten")]
 
 
+def _nachkommen(o):
+    out = []
+    for c in o.children:
+        out += [c] + _nachkommen(c)
+    return out
+
+
 def _tiefster_punkt(rig):
+    """Tiefster Punkt ALLER sichtbaren Teile der Figur (auch Gesicht, Muetze und was an anderen Teilen haengt) – ohne den Bodenschatten."""
     z = []
-    for o in bpy.data.objects:
-        if o.type == "MESH" and o.parent == rig and o.parent_type == "BONE":
+    for o in _nachkommen(rig):
+        if o.type == "MESH" and not o.name.startswith("FX_Schatten") and not o.hide_render:
             mw = o.matrix_world
             z += [(mw @ v.co).z for v in o.data.vertices]
     return min(z) if z else rig.matrix_world.translation.z

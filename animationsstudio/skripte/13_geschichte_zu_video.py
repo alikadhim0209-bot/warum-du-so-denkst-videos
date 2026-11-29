@@ -1,4 +1,8 @@
-"""Stufe 13 – GESCHICHTE -> VIDEO (Auftrag 11). Verbindet die vorhandenen Module Schritt fuer Schritt, nichts davon ist neu gebaut:
+"""EINORDNUNG SEIT AUFTRAG 14: Dies ist NICHT mehr die Produktionskette des Studios. Die Produktionskette ist skripte/30_film.py
+(studio/kern/kette.py, 21 Schritte). Diese alte Kette bleibt unveraendert erhalten – als Vergleichsstand fuer die Regressionstests
+(qa/kette_selbsttest.py, qa/kern_lauf_test.py) und damit die Testvideos aus Auftrag 11 nachvollziehbar bleiben. Neue Filme entstehen hier nicht.
+
+Stufe 13 – GESCHICHTE -> VIDEO (Auftrag 11). Verbindet die vorhandenen Module Schritt fuer Schritt, nichts davon ist neu gebaut:
 jeder Schritt ruft ein bestehendes Modul oder Werkzeug auf und traegt Ergebnis, Dauer und Dateien in PROJEKT/ausgabe/produktion.json ein.
 
     blender -b --factory-startup -P skripte/13_geschichte_zu_video.py -- PROJEKT [--stil STYLE_002] [--runden 5] [--qualitaet entwurf]

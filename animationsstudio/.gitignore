@@ -32,3 +32,11 @@ qa/kameraproben/_bilder/
 projekte/*/ausgabe/kern/bau/vermessung/
 projekte/*/ausgabe/kern/videoanalyse_runde*.json
 projekte/*/ausgabe/kern/korrekturen.json
+# Produktionskette aus Auftrag 14 (skripte/30_film.py): Einzelbilder, Mischung, Einzelspuren, Render-Protokolle und Zwischenvideo lassen sich neu erzeugen.
+# Im Repository bleiben: Modell, Protokoll, Berichte, Produktionsmaterial, Kontaktboegen, Stimme und der fertige Film <name>_film.mp4.
+projekte/*/ausgabe/film/bilder/
+projekte/*/ausgabe/film/spuren/
+projekte/*/ausgabe/film/vorschau/
+projekte/*/ausgabe/film/ton.wav
+projekte/*/ausgabe/film/video.mp4
+projekte/*/ausgabe/film/render_*.log

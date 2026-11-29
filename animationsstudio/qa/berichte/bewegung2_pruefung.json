@@ -1,0 +1,685 @@
+{
+ "bestanden": 75,
+ "gesamt": 75,
+ "grenzen": {
+  "eintauchen_cm": 0.3,
+  "rutschen_cm": 0.5
+ },
+ "tests": [
+  {
+   "test": "schnell_gehen: Schrittlaenge der Figur = Schrittlaenge der Planung (0.312 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.312"
+  },
+  {
+   "test": "schnell_gehen nach rechts: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(0.36, 0.3600000000000001)"
+  },
+  {
+   "test": "schnell_gehen nach rechts: 6 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Gehen_Schnell', 'dauer_uebergang': 15, 'zyklen': 2.0, 'schritte_gesamt': 6, 'stopp_standfuss': 'R', 'x_ende': 0.36, 'bild_gang': (25, 85), 'bild_steht': 100, 'tempo': 1.0, 'schritte_pro_s': 2.0, 'streifen': 'AN_Gehen_Schnell', 'gang_streifen_ende': 85.0}"
+  },
+  {
+   "test": "schnell_gehen nach rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.16"
+  },
+  {
+   "test": "schnell_gehen nach rechts: rutschen_cm <= 0.5",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.18"
+  },
+  {
+   "test": "schnell_gehen nach rechts: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[26, 41, 56, 71, 86, 99]"
+  },
+  {
+   "test": "schnell_gehen: Schrittlaenge der Figur = Schrittlaenge der Planung (0.312 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.312"
+  },
+  {
+   "test": "schnell_gehen nach links: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(-0.36, -0.3600000000000001)"
+  },
+  {
+   "test": "schnell_gehen nach links: 6 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Gehen_Schnell', 'dauer_uebergang': 15, 'zyklen': 2.0, 'schritte_gesamt': 6, 'stopp_standfuss': 'R', 'x_ende': -0.36, 'bild_gang': (25, 85), 'bild_steht': 100, 'tempo': 1.0, 'schritte_pro_s': 2.0, 'streifen': 'AN_Gehen_Schnell', 'gang_streifen_ende': 85.0}"
+  },
+  {
+   "test": "schnell_gehen nach links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.16"
+  },
+  {
+   "test": "schnell_gehen nach links: rutschen_cm <= 0.5",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.18"
+  },
+  {
+   "test": "schnell_gehen nach links: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[26, 41, 56, 71, 86, 99]"
+  },
+  {
+   "test": "rennen: Schrittlaenge der Figur = Schrittlaenge der Planung (0.403 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.403"
+  },
+  {
+   "test": "rennen nach rechts: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(0.815, 0.8150000000000002)"
+  },
+  {
+   "test": "rennen nach rechts: 6 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Rennen_Natur', 'dauer_uebergang': 10, 'zyklen': 2.0, 'schritte_gesamt': 6, 'stopp_standfuss': 'R', 'x_ende': 0.815, 'bild_gang': (20, 60), 'bild_steht': 70, 'tempo': 1.0, 'schritte_pro_s': 3.0, 'streifen': 'AN_Rennen_Natur', 'gang_streifen_ende': 60.0}"
+  },
+  {
+   "test": "rennen nach rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.09"
+  },
+  {
+   "test": "rennen nach rechts: rutschen_cm <= 1.0",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.51"
+  },
+  {
+   "test": "rennen nach rechts: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[21, 31, 41, 51, 61, 70]"
+  },
+  {
+   "test": "rennen: Schrittlaenge der Figur = Schrittlaenge der Planung (0.403 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.403"
+  },
+  {
+   "test": "rennen nach links: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(-0.815, -0.8150000000000002)"
+  },
+  {
+   "test": "rennen nach links: 6 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Rennen_Natur', 'dauer_uebergang': 10, 'zyklen': 2.0, 'schritte_gesamt': 6, 'stopp_standfuss': 'R', 'x_ende': -0.815, 'bild_gang': (20, 60), 'bild_steht': 70, 'tempo': 1.0, 'schritte_pro_s': 3.0, 'streifen': 'AN_Rennen_Natur', 'gang_streifen_ende': 60.0}"
+  },
+  {
+   "test": "rennen nach links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.09"
+  },
+  {
+   "test": "rennen nach links: rutschen_cm <= 1.0",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.51"
+  },
+  {
+   "test": "rennen nach links: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[21, 31, 41, 51, 61, 70]"
+  },
+  {
+   "test": "schleichen: Schrittlaenge der Figur = Schrittlaenge der Planung (0.195 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.195"
+  },
+  {
+   "test": "schleichen nach rechts: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(-0.225, -0.22499999999999987)"
+  },
+  {
+   "test": "schleichen nach rechts: 6 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Schleichen', 'dauer_uebergang': 30, 'zyklen': 2.0, 'schritte_gesamt': 6, 'stopp_standfuss': 'R', 'x_ende': -0.225, 'bild_gang': (40, 160), 'bild_steht': 190, 'tempo': 1.0, 'schritte_pro_s': 1.0, 'streifen': 'AN_Schleichen', 'gang_streifen_ende': 160.0}"
+  },
+  {
+   "test": "schleichen nach rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.0"
+  },
+  {
+   "test": "schleichen nach rechts: rutschen_cm <= 0.5",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.03"
+  },
+  {
+   "test": "schleichen nach rechts: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[41, 71, 101, 131, 161, 188]"
+  },
+  {
+   "test": "schleichen: Schrittlaenge der Figur = Schrittlaenge der Planung (0.195 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.195"
+  },
+  {
+   "test": "schleichen nach links: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(0.225, 0.22499999999999987)"
+  },
+  {
+   "test": "schleichen nach links: 6 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Schleichen', 'dauer_uebergang': 30, 'zyklen': 2.0, 'schritte_gesamt': 6, 'stopp_standfuss': 'R', 'x_ende': 0.225, 'bild_gang': (40, 160), 'bild_steht': 190, 'tempo': 1.0, 'schritte_pro_s': 1.0, 'streifen': 'AN_Schleichen', 'gang_streifen_ende': 160.0}"
+  },
+  {
+   "test": "schleichen nach links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.0"
+  },
+  {
+   "test": "schleichen nach links: rutschen_cm <= 0.5",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.03"
+  },
+  {
+   "test": "schleichen nach links: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[41, 71, 101, 131, 161, 188]"
+  },
+  {
+   "test": "rueckwaerts: Schrittlaenge der Figur = Schrittlaenge der Planung (0.169 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.169"
+  },
+  {
+   "test": "rueckwaerts nach rechts: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(-0.693, -0.693)"
+  },
+  {
+   "test": "rueckwaerts nach rechts: 4 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Rueckwaerts', 'dauer_uebergang': 19, 'zyklen': 1.0, 'schritte_gesamt': 4, 'stopp_standfuss': 'R', 'x_ende': -0.693, 'bild_gang': (29, 66), 'bild_steht': 85, 'tempo': 1.027, 'schritte_pro_s': 1.62, 'streifen': 'AN_Rueckwaerts', 'gang_streifen_ende': 66.0}"
+  },
+  {
+   "test": "rueckwaerts nach rechts: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.03"
+  },
+  {
+   "test": "rueckwaerts nach rechts: rutschen_cm <= 1.0",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.81"
+  },
+  {
+   "test": "rueckwaerts nach rechts: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[25, 43, 62, 83]"
+  },
+  {
+   "test": "rueckwaerts nach rechts: die Figur blickt weiter gegen die Bewegungsrichtung (dreht sich nicht um)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: rueckwaerts",
+   "fehlerart": "Figur dreht sich um",
+   "info": ""
+  },
+  {
+   "test": "rueckwaerts: Schrittlaenge der Figur = Schrittlaenge der Planung (0.169 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "daten",
+   "regel": "bewegung2.schrittlaenge = inszenierung.GANG",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": "0.169"
+  },
+  {
+   "test": "rueckwaerts nach links: kommt am geplanten Ort an (ganze Schritte)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(0.693, 0.693)"
+  },
+  {
+   "test": "rueckwaerts nach links: 4 Schritte mit Anlauf und Schlussschritt",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: Schritte",
+   "fehlerart": "Schrittzahl falsch",
+   "info": "{'aktion': 'AN_Rueckwaerts', 'dauer_uebergang': 19, 'zyklen': 1.0, 'schritte_gesamt': 4, 'stopp_standfuss': 'R', 'x_ende': 0.693, 'bild_gang': (29, 66), 'bild_steht': 85, 'tempo': 1.027, 'schritte_pro_s': 1.62, 'streifen': 'AN_Rueckwaerts', 'gang_streifen_ende': 66.0}"
+  },
+  {
+   "test": "rueckwaerts nach links: eintauchen_cm <= 0.3",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "0.03"
+  },
+  {
+   "test": "rueckwaerts nach links: rutschen_cm <= 1.0",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: rutschen",
+   "fehlerart": "Fuss rutscht",
+   "info": "0.81"
+  },
+  {
+   "test": "rueckwaerts nach links: Fussaufsaetze messbar (fuer die Schritt-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": "[25, 43, 62, 83]"
+  },
+  {
+   "test": "rueckwaerts nach links: die Figur blickt weiter gegen die Bewegungsrichtung (dreht sich nicht um)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.gang: rueckwaerts",
+   "fehlerart": "Figur dreht sich um",
+   "info": ""
+  },
+  {
+   "test": "drehen: die Figur zeigt vorher nach rechts, danach nach links, dazwischen ist sie schmal (klappt um)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.drehen",
+   "fehlerart": "Figur dreht sich nicht",
+   "info": "(1.0, 0.14000000059604645, -1.0)"
+  },
+  {
+   "test": "drehen in die Richtung, in die die Figur schon blickt: nichts geschieht",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "kein_fehlalarm",
+   "regel": "bewegung2.drehen",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "fallen nach rechts: die Figur liegt danach flach (Hoehe unter 0,75 m statt 1.44 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Figur faellt nicht",
+   "info": "0.6527833938598633"
+  },
+  {
+   "test": "fallen nach rechts: der Kopf liegt in Blickrichtung vor den Fuessen (Sturz nach vorn, nicht nach hinten)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Sturz in die falsche Richtung",
+   "info": "0.739225447177887"
+  },
+  {
+   "test": "fallen nach rechts: kein Teil der liegenden Figur unter dem Boden (hoechstens 0,5 cm) und nichts schwebt (hoechstens 1 cm)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Figur im Boden",
+   "info": "-0.00014954805374145508"
+  },
+  {
+   "test": "fallen nach rechts: waehrend des ganzen Sturzes taucht nichts mehr als 1 cm in den Boden",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Figur im Boden",
+   "info": "-3.725290298461914e-08"
+  },
+  {
+   "test": "fallen nach rechts: der Aufprall liegt innerhalb des Sturzes (fuer den Ton)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen: Aufprallbild",
+   "fehlerart": "Ton am falschen Bild",
+   "info": "{'aktion': 'AN_Fallen_RG_Erzaehler_20', 'aufprall_bild': 35, 'hub_m': 0.231}"
+  },
+  {
+   "test": "liegen nach rechts: die Figur bleibt bis zum Aufstehen ruhig liegen",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen: liegen",
+   "fehlerart": "Figur springt",
+   "info": ""
+  },
+  {
+   "test": "aufstehen nach rechts: die Figur steht wieder aufrecht und auf dem Boden",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.aufstehen",
+   "fehlerart": "Figur steht schief",
+   "info": "(1.4450310468673706, 1.4445544481277466, 0.0)"
+  },
+  {
+   "test": "aufstehen nach rechts: die Figur richtet sich stetig auf (Hoehe waechst, kein Ruecksprung um mehr als 12 cm)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.aufstehen",
+   "fehlerart": "Figur springt",
+   "info": "(0.65, 1.45)"
+  },
+  {
+   "test": "fallen nach links: die Figur liegt danach flach (Hoehe unter 0,75 m statt 1.44 m)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Figur faellt nicht",
+   "info": "0.6527833938598633"
+  },
+  {
+   "test": "fallen nach links: der Kopf liegt in Blickrichtung vor den Fuessen (Sturz nach vorn, nicht nach hinten)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Sturz in die falsche Richtung",
+   "info": "-0.739225447177887"
+  },
+  {
+   "test": "fallen nach links: kein Teil der liegenden Figur unter dem Boden (hoechstens 0,5 cm) und nichts schwebt (hoechstens 1 cm)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Figur im Boden",
+   "info": "-0.00014954805374145508"
+  },
+  {
+   "test": "fallen nach links: waehrend des ganzen Sturzes taucht nichts mehr als 1 cm in den Boden",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen",
+   "fehlerart": "Figur im Boden",
+   "info": "-3.725290298461914e-08"
+  },
+  {
+   "test": "fallen nach links: der Aufprall liegt innerhalb des Sturzes (fuer den Ton)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen: Aufprallbild",
+   "fehlerart": "Ton am falschen Bild",
+   "info": "{'aktion': 'AN_Fallen_RG_Erzaehler_20', 'aufprall_bild': 35, 'hub_m': 0.231}"
+  },
+  {
+   "test": "liegen nach links: die Figur bleibt bis zum Aufstehen ruhig liegen",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.fallen: liegen",
+   "fehlerart": "Figur springt",
+   "info": ""
+  },
+  {
+   "test": "aufstehen nach links: die Figur steht wieder aufrecht und auf dem Boden",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.aufstehen",
+   "fehlerart": "Figur steht schief",
+   "info": "(1.4450310468673706, 1.4445544481277466, 0.0)"
+  },
+  {
+   "test": "aufstehen nach links: die Figur richtet sich stetig auf (Hoehe waechst, kein Ruecksprung um mehr als 12 cm)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.aufstehen",
+   "fehlerart": "Figur springt",
+   "info": "(0.65, 1.45)"
+  },
+  {
+   "test": "springen: die Fuesse heben mindestens 15 cm ab und landen wieder auf dem Boden",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.springen",
+   "fehlerart": "kein Sprung",
+   "info": "(0.25914156436920166, 0.0)"
+  },
+  {
+   "test": "Krampus seitlich 2,3 m in 3 s: kommt an, tritt dafuer schneller (hoechstens 2,6 Schritte/s) statt die Schritte zu ueberdehnen",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.weg: Krampus",
+   "fehlerart": "ueberdehnter Schritt",
+   "info": "{'art': 'Krampus', 'weise': 'stampfen', 'x_ende': 0.3001, 'bild_steht': 100, 'schritte': 5, 'bein_grad': -16.37, 'schritte_pro_s': 1.5}"
+  },
+  {
+   "test": "Krampus seitlich: Huf taucht hoechstens 0,3 cm ein",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "neuer Gang haelt Grenze: eintauchen",
+   "fehlerart": "Fuss taucht ein",
+   "info": "{'eintauchen_cm': 0.02, 'rutschen_cm': 0.11}"
+  },
+  {
+   "test": "Krampus seitlich: Fussaufsaetze messbar (Stampf-Toene)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "Fussaufsaetze fuer Schritt-Toene",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": ""
+  },
+  {
+   "test": "Krampus nach vorn: Tiefe laeuft von 3,45 m auf 0,55 m, seitlich bleibt er stehen",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.weg: Tiefe",
+   "fehlerart": "Figur am falschen Ort",
+   "info": "(3.450000047683716, 2.0, 0.550000011920929)"
+  },
+  {
+   "test": "Krampus nach vorn: er stampft dabei auf der Stelle (Hufe heben ab und setzen auf)",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.weg: auf der Stelle stampfen",
+   "fehlerart": "Figur gleitet",
+   "info": "[119, 137, 155, 173, 191, 200]"
+  },
+  {
+   "test": "Krampus steht danach wieder ruhig auf dem Boden",
+   "ok": true,
+   "gruppe": "bewegung2",
+   "art": "funktion",
+   "regel": "bewegung2.weg: Stand",
+   "fehlerart": "Figur schwebt",
+   "info": "0.0"
+  }
+ ]
+}

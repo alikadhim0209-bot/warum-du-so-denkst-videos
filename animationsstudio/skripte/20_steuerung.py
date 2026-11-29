@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Stufe 20 – Produktionslauf ueber die neue Steuerung (Auftrag 13, Arbeitspaket 1). ENTWICKLUNGSBEREICH, kein Produktionsstandard.
+"""EINORDNUNG SEIT AUFTRAG 14: Zwischenstufe. Das Fundament aus Auftrag 13 (Modell, Befunde, Protokoll, Tore) traegt jetzt die
+Produktionskette skripte/30_film.py (studio/kern/kette.py). Dieses Skript plant weiter mit der alten Wortlisten-Analyse und der alten Regie
+und bleibt nur als Vergleichsstand fuer qa/kern_lauf_test.py erhalten. Neue Filme entstehen mit skripte/30_film.py.
+
+Stufe 20 – Produktionslauf ueber die neue Steuerung (Auftrag 13, Arbeitspaket 1). ENTWICKLUNGSBEREICH, kein Produktionsstandard.
 
     python skripte/20_steuerung.py PROJEKT [--stil STYLE_002] [--runden 5] [--bis 12] [--lebendig voll|deutlich]
 

@@ -187,6 +187,15 @@ def bruellen():
     return S.reverb(S.stereo(y, 0.0), 1.8, 0.3, 0.3)[: len(t) + SR // 2]
 
 
+def schrei():
+    """Ferner, kurzer Schrei – rein rechnerisch (zwei Formanten ueber einem gleitenden Grundton), bewusst leise und verhallt."""
+    t = S.tvec(0.9)
+    f = 520 + 190 * np.sin(np.pi * np.minimum(t / 0.5, 1.0)) + 14 * np.sin(2 * np.pi * 6.5 * t)
+    saege = 2 * ((np.cumsum(f) / SR) % 1.0) - 1
+    y = (S.bp(saege, 700, 1500) + 0.6 * S.bp(saege, 2200, 3400)) * _huelle(t, 0.06, 0.35)
+    return S.reverb(S.stereo(y, 0.0), 2.0, 0.45, 0.4)[: len(t) + SR // 2]
+
+
 def schritte_fern():
     t = S.tvec(1.5)
     y = sum(np.sin(2 * np.pi * 70 * np.maximum(t - t0, 0)) * np.exp(-np.maximum(t - t0, 0) / 0.06) * (t >= t0) for t0 in (0.0, 0.45, 0.9))
@@ -195,7 +204,7 @@ def schritte_fern():
 
 EFFEKTE = {  # Name -> (Erzeuger, Pegel in dB relativ zur Effekt-Grundlautheit = Stimme - 4 dB)
     "schritt_lauf": (schritt_lauf, -10.0), "aufprall": (aufprall, -4.0), "auftritt": (auftritt, -8.0), "wind_heulen": (wind_heulen, -11.0),
-    "donner": (donner, -4.0), "donner_fern": (lambda: donner(True), -9.0), "bruellen": (bruellen, -5.0), "schritte_fern": (schritte_fern, -13.0),
+    "donner": (donner, -4.0), "donner_fern": (lambda: donner(True), -9.0), "bruellen": (bruellen, -5.0), "schritte_fern": (schritte_fern, -13.0), "schrei": (schrei, -11.0),
     "schritt_weich": (schritt_weich, -11.0), "stampfen": (stampfen, -6.0), "glocken": (glocken, -17.0), "kette": (kette, -14.0), "rute": (rute, -13.0),
     "sichel": (sichel, -12.0), "knacken": (knacken, -10.0), "fauchen": (fauchen, -7.0), "landen": (landen, -9.0), "landen_fern": (lambda: landen(True), -10.0),
     "fluegel": (lambda: S.make("whoosh"), -8.0), "wind_auf": (lambda: S.make("whoosh"), -15.0), "kraechzen": (kraechzen, -6.0), "klopfen": (klopfen, -2.0),

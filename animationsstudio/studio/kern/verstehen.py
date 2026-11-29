@@ -57,15 +57,31 @@ def _nlp():
 
 def verstehe(text, verfahren="auto", extern=None):
     if verfahren == "extern" or (verfahren == "auto" and extern):
-        v = dict(extern)
-        v["verfahren"] = "extern (" + str(v.get("verfahren", "unbekannt")) + ")"
+        # Schnittstelle fuer eine Analyse von aussen (z. B. ein Sprachmodell): gleiches Schema, wird GEPRUEFT. Faellt sie durch, gilt der Rueckfall.
+        fehler = pruefe_extern(extern, text) if extern else ["keine externe Analyse uebergeben"]
+        if not fehler:
+            v = json.loads(json.dumps(extern))
+            for i, e in enumerate(v["ereignisse"]):
+                for feld, standard in STANDARD.items():
+                    e.setdefault(feld, json.loads(json.dumps(standard)))
+            v["verfahren"] = "extern (" + str(v.get("verfahren", "unbekannt")) + ")"
+            for feld, standard in (("wesen", {}), ("orte", []), ("zeit", None), ("offen", [])):
+                v.setdefault(feld, standard)
+            return v
+        v = verstehe(text, "auto")
+        v["extern_abgelehnt"] = fehler
+        v["offen"].append({"satz": None, "wort": None, "grund": "externe Analyse abgelehnt (" + "; ".join(fehler[:4]) + ") – Rueckfall auf " + v["verfahren"]})
         return v
     if verfahren in ("auto", "grammatik"):
         if grammatik_verfuegbar():
             return _Grammatik(text).ergebnis()
         if verfahren == "grammatik":
             raise RuntimeError(f"Grammatikmodell {MODELL} nicht installiert (pip install spacy; python -m spacy download {MODELL})")
-    return _woerter(text)
+    v = _woerter(text)
+    for e in v["ereignisse"]:                                         # gleiches Schema wie das Grammatikverfahren: fehlende Wahlfelder mit Standardwerten
+        for feld, standard in STANDARD.items():
+            e.setdefault(feld, json.loads(json.dumps(standard)))
+    return v
 
 
 # ====================================================================== Verfahren "grammatik"
@@ -114,17 +130,58 @@ def _ist_finit(t):
     return "Fin" in t.morph.get("VerbForm") or (t.pos_ not in ("VERB", "AUX") and _ist_verb(t))
 
 
+def saetze(text):
+    """Saetze der Geschichte: [(Absatz, Satz)]. Wie studio/geschichte.saetze, aber woertliche Rede bleibt ganz: ein Satzzeichen IN der Rede
+    beendet den Satz nicht, und das Schlusszeichen der Rede bleibt erhalten („Komm herein!“, rief sie.)."""
+    out = []
+    for a, absatz in enumerate(p_ for p_ in re.split(r"\n\s*\n", text.strip()) if p_.strip()):
+        absatz = " ".join(absatz.split())
+        start, i, rede = 0, 0, False
+        while i < len(absatz):
+            c = absatz[i]
+            if c in "„»":
+                rede = True
+            elif c in "“«”":
+                rede = False
+            elif c == '"':
+                rede = not rede
+            if c in ".!?…":
+                j = i + 1
+                while j < len(absatz) and absatz[j] in ".!?…":
+                    j += 1
+                schluss = j < len(absatz) and absatz[j] in "“«”\""
+                if rede and not schluss:
+                    i = j
+                    continue                                              # Satzzeichen mitten in der Rede
+                if schluss:
+                    j += 1
+                    rede = False
+                    rest = absatz[j:].lstrip()
+                    if rest[:1] == "," or rest[:1].islower():              # Begleitsatz folgt: „...!“, rief sie.
+                        i = j
+                        continue
+                out.append((a, absatz[start:j].strip()))
+                start = i = j
+                continue
+            i += 1
+        if absatz[start:].strip():
+            out.append((a, absatz[start:].strip()))
+    return out
+
+
 class _Grammatik:
     def __init__(self, text):
         self.text = text
-        self.saetze = [{"id": f"s{i + 1:02d}", "absatz": a, "text": s} for i, (a, s) in enumerate(G.saetze(text))]
+        self.saetze = [{"id": f"s{i + 1:02d}", "absatz": a, "text": s} for i, (a, s) in enumerate(saetze(text))]
         self.docs = {}
         self.zitate = {}
         for s in self.saetze:
             roh = s["text"]
             zit = ZITAT.findall(roh)
             self.zitate[s["id"]] = zit
-            self.docs[s["id"]] = _nlp()(roh)
+            # woertliche Rede wird fuer die Grammatik ausgeblendet (gleich viele Leerzeichen: die Fundstellen im Satz bleiben gueltig) –
+            # sonst haelt das Modell Woerter der Rede fuer Subjekt oder Verb des Begleitsatzes („Lauf!“, rief die Mutter.)
+            self.docs[s["id"]] = _nlp()(ZITAT.sub(lambda m_: " " * len(m_.group(0)), roh) if zit else roh)
         self.wesen, self.alias, self.ereignisse, self.orte, self.offen = {}, {}, [], [], []
         self.zeit = None
         self._wesen_sammeln()
@@ -408,7 +465,7 @@ class _Grammatik:
                     verneint = True                                    # "kam nicht von links": ohne Ersatz ist die Handlung so nicht geschehen
             else:
                 verneint = True
-        if any(t.text.lower() in ("kein", "keine", "keinen", "keinem", "keiner") for t in teile):
+        if any(t.text.lower() in ("kein", "keine", "keinen", "keinem", "keiner", "niemand", "niemanden", "nirgends", "nie", "niemals") for t in teile):
             verneint = True
         belege = [k["haupt"], k["finit"]] + [t for t in teile if t.dep_ == "svp"] + [t for t in teile if t.dep_ == "ng" or t.text.lower() in L.VERNEINUNG]
         if k["sondern"] is not None:
@@ -785,20 +842,22 @@ def _woerter(text):
 
 # ====================================================================== Pruefung einer externen Analyse
 PFLICHT = ("id", "satz", "typ", "art", "wer", "belege")
+STANDARD = {"folge": 0, "richtung": None, "von_seite": None, "seite": None, "bezug": None, "lage": None, "von": None, "nach": None, "ort": None, "weise": [], "tempo": 0,
+            "verneint": False, "modal": None, "zeit": None, "objekt": None, "text": None, "fern": False}
 
 
 def pruefe_extern(v, text):
     """Eine von aussen gelieferte Analyse (z. B. eines Sprachmodells) wird geprueft: Form, Verweise und BELEGE. Jedes Ereignis muss
     Stellen seines Satzes nennen; ein Ereignis ohne Beleg ist erfunden. Gibt eine Liste von Fehlertexten zurueck (leer = brauchbar)."""
     fehler = []
-    saetze = {f"s{i + 1:02d}": s for i, (_, s) in enumerate(G.saetze(text))}
-    if [s.get("text") for s in v.get("saetze", [])] != list(saetze.values()):
+    saetze_ = {f"s{i + 1:02d}": s for i, (_, s) in enumerate(saetze(text))}
+    if [s.get("text") for s in v.get("saetze", [])] != list(saetze_.values()):
         fehler.append("die Saetze der Analyse stimmen nicht mit dem Text ueberein")
     for e in v.get("ereignisse", []):
         for f in PFLICHT:
             if f not in e:
                 fehler.append(f"Ereignis {e.get('id')}: Feld '{f}' fehlt")
-        if e.get("satz") not in saetze:
+        if e.get("satz") not in saetze_:
             fehler.append(f"Ereignis {e.get('id')}: Satz '{e.get('satz')}' gibt es nicht")
             continue
         if e.get("wer") is not None and e["wer"] not in v.get("wesen", {}):
@@ -806,7 +865,7 @@ def pruefe_extern(v, text):
         if not e.get("belege"):
             fehler.append(f"Ereignis {e.get('id')} ({e.get('typ')}/{e.get('art')}) nennt keinen Beleg im Satz – erfunden?")
         for a, b in e.get("belege") or []:
-            if not (0 <= a < b <= len(saetze[e["satz"]])):
+            if not (0 <= a < b <= len(saetze_[e["satz"]])):
                 fehler.append(f"Ereignis {e.get('id')}: Beleg {a}–{b} liegt ausserhalb des Satzes")
     return fehler
 

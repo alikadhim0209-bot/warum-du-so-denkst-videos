@@ -54,6 +54,12 @@ SUITEN = {
              "prueft": "Fundament studio/kern: Datenmodell, Entscheidungsregister, Adapter, Lueckenpruefung, Planpruefung, Soll-Ist, Befunde, Protokoll, Steuerung", "seit": "A13"},
     "kernlauf": {"skript": "qa/kern_lauf_test.py", "laeuft": "Python + Blender", "protokoll": "qa/berichte/kern_lauf_test.json",
                  "prueft": "neue Steuerung mit echtem Bau (Geschichten A und C): gleichwertig zur alten Kette, bekannte Fehler als Befunde, Sperren", "seit": "A13"},
+    "kern2": {"skript": "qa/kern2_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/kern2_selbsttest.json",
+              "prueft": "Auftrag 14: Textverstaendnis (Grammatikmodell, Rueckfall, externe Analyse), Buehne, Inszenierung, Planpruefung, Soll-Ist, Kette mit 21 Schritten, Tonurteil, Unterlagen", "seit": "A14"},
+    "bewegung2": {"skript": "skripte/32_bewegung2_pruefen.py", "laeuft": "Blender", "protokoll": "qa/berichte/bewegung2_pruefung.json",
+                  "prueft": "Auftrag 14: neue Gangarten (schnell gehen, rennen, schleichen, rueckwaerts), Drehen, Fallen, Aufstehen, Springen, Wege des Krampus zur Seite und nach vorn", "seit": "A14"},
+    "film": {"skript": "qa/film_abnahme.py", "laeuft": "Python + ffmpeg", "protokoll": "qa/berichte/film_abnahme.json",
+             "prueft": "Auftrag 14: technische Abnahme des fertigen Films projekte/film_heimweg (Datei, Aufloesung, Bildrate, Bilder, Tonspur, Protokoll der Kette)", "seit": "A14"},
 }
 A11_ZAEHLUNG = {"pw": 49, "gang": 33, "05": 31, "automatik": 27, "09": 26, "korrektur": 23, "kette": 18, "stile": 18, "umgebung": 15, "profile": 3}   # Stand Ende Auftrag 11: 243
 
@@ -274,7 +280,7 @@ def einordnen_a12(suite, name):
 
 def einordnen_a13(suite, name, _speicher={}):
     """Die Tests aus Auftrag 13 tragen Art, Regel und Fehlerart selbst im Protokoll (kein Raten aus dem Namen)."""
-    if suite not in ("kern", "kernlauf"):
+    if suite not in ("kern", "kernlauf", "kern2", "film", "bewegung2"):
         return None
     if suite not in _speicher:
         pfad = os.path.join(WURZEL, SUITEN[suite]["protokoll"])

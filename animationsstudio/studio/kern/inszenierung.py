@@ -49,23 +49,51 @@ def _bild(t):
 
 
 def inszeniere(v, zeiten, profil, katalog, manifest, titel="Film", stil="STYLE_002", text=None, lebendig="voll"):
-    m = modell.neu(titel, stil, [(s["absatz"], s["text"]) for s in v["saetze"]], text=text)
-    m["format"] = "film/3"
-    m["verstaendnis"] = {"verfahren": v["verfahren"], "wesen": v["wesen"], "ereignisse": v["ereignisse"], "orte": v["orte"], "zeit": v.get("zeit"), "offen": v["offen"],
-                         "belege": _belege(v)}
-    m["planung"].update({"dauer_s": zeiten["dauer_s"], "stimme": zeiten.get("stimme")})
-    reg = lambda pfad, wert, herkunft, grund, satz=None: modell.entscheide(m, MODUL, pfad, wert, herkunft, grund, satz=satz)
-    orte = _orte_je_satz(v)
-    _besetzung(m, v, orte, katalog, manifest, reg)
-    _szenen(m, v, zeiten, orte, reg, lebendig)
-    stand_davor = {}
-    for sz in m["szenen"]:
-        stand_davor = _stellprobe(m, v, sz, stand_davor, reg)
-        _kamera(m, v, sz, profil, reg)
-        _umgebung_licht(m, v, sz, reg)
-        _ton(m, v, sz)
-    _musik(m, v)
-    return m
+    p = Planer(v, zeiten, profil, katalog, manifest, titel=titel, stil=stil, text=text, lebendig=lebendig)
+    p.szenen(); p.stellprobe(); p.kamera(); p.umgebung(); p.ton()
+    return p.m
+
+
+class Planer:
+    """Die Inszenierung in Stufen – fuer die Produktionskette, die jede Stufe einzeln ausfuehrt, prueft und protokolliert (studio/kern/kette.py)."""
+
+    def __init__(self, v, zeiten, profil, katalog, manifest, titel="Film", stil="STYLE_002", text=None, lebendig="voll"):
+        self.v, self.zeiten, self.profil, self.katalog, self.manifest, self.lebendig = v, zeiten, profil, katalog, manifest, lebendig
+        m = modell.neu(titel, stil, [(s["absatz"], s["text"]) for s in v["saetze"]], text=text)
+        m["format"] = "film/3"
+        m["verstaendnis"] = {"verfahren": v["verfahren"], "wesen": v["wesen"], "ereignisse": v["ereignisse"], "orte": v["orte"], "zeit": v.get("zeit"), "offen": v["offen"],
+                             "belege": _belege(v)}
+        m["planung"].update({"dauer_s": zeiten["dauer_s"], "stimme": zeiten.get("stimme")})
+        self.m = m
+        self.reg = lambda pfad, wert, herkunft, grund, satz=None: modell.entscheide(m, MODUL, pfad, wert, herkunft, grund, satz=satz)
+        self.orte = _orte_je_satz(v)
+
+    def szenen(self):
+        _besetzung(self.m, self.v, self.orte, self.katalog, self.manifest, self.reg)
+        _szenen(self.m, self.v, self.zeiten, self.orte, self.reg, self.lebendig)
+        return self.m
+
+    def stellprobe(self):
+        stand = {}
+        for sz in self.m["szenen"]:
+            stand = _stellprobe(self.m, self.v, sz, stand, self.reg)
+        return self.m
+
+    def kamera(self):
+        for sz in self.m["szenen"]:
+            _kamera(self.m, self.v, sz, self.profil, self.reg)
+        return self.m
+
+    def umgebung(self):
+        for sz in self.m["szenen"]:
+            _umgebung_licht(self.m, self.v, sz, self.reg)
+        return self.m
+
+    def ton(self):
+        for sz in self.m["szenen"]:
+            _ton(self.m, self.v, sz)
+        _musik(self.m, self.v)
+        return self.m
 
 
 def _belege(v):

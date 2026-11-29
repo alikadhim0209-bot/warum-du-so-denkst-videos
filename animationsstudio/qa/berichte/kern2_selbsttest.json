@@ -1,0 +1,1239 @@
+{
+ "bestanden": 137,
+ "gesamt": 137,
+ "tests": [
+  {
+   "test": "Beispiel 1 'Das Kind rannte nach links.': Bewegung rennen, Kind, Richtung links",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Richtung nicht verstanden",
+   "info": ""
+  },
+  {
+   "test": "Beispiel 2 'Das Kind floh nach links.': dieselbe Bewegung wie 'rannte' (Umschreibung)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Umschreibung nicht verstanden",
+   "info": ""
+  },
+  {
+   "test": "Beispiel 3 'Links davon verschwand das Kind hinter dem Haus.': Abgang, Seite links, hinter das Haus",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Seite mit Richtung verwechselt",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'abgang', 'art': 'verschwinden', 'wer': 'kind', 'richtung': None, 'von_seite': None, 'seite': 'links', 'bezug': None, 'lage': None, 'von': None, 'nach': {'relation': 'hinter', 'ding': 'haus'}, 'ort': None, 'weise': [], 'tempo': 0, 'verneint': False, '"
+  },
+  {
+   "test": "Beispiel 4 'kam nicht von links, sondern hinter dem Haus hervor': Auftritt hinter dem Haus hervor, NICHT von links, Ereignis nicht verneint",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Verneinung eines Satzteils falsch",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'auftritt', 'art': 'hervor', 'wer': 'krampus', 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': {'relation': 'hinter', 'ding': 'haus'}, 'nach': None, 'ort': None, 'weise': [], 'tempo': 0, 'verneint': False, 'moda"
+  },
+  {
+   "test": "Beispiel 5 'wartete, bis das Kind an ihm vorbeigelaufen war': Warten des Monsters, Vorbeilaufen des Kindes AM Monster, Zeitbezug",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Reihenfolge oder Bezug falsch",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'haltung', 'art': 'warten', 'wer': 'wesen', 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': None, 'nach': None, 'ort': None, 'weise': [], 'tempo': 0, 'verneint': False, 'modal': None, 'zeit': None, 'objekt': Non"
+  },
+  {
+   "test": "Beispiel 6 'Der Nebel wurde immer dichter, waehrend die Gestalt naeher kam': Umgebung Nebel staerker (kein Wesen) UND Naeherkommen, gleichzeitig",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Umgebung als Figur gedeutet",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'umgebung', 'art': 'staerker', 'wer': None, 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': None, 'nach': None, 'ort': None, 'weise': [], 'tempo': 0, 'verneint': False, 'modal': None, 'zeit': None, 'objekt': 'ne"
+  },
+  {
+   "test": "Verneinung: 'Das Kind rannte nicht weg.' ist verneint",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Verneinung uebersehen",
+   "info": ""
+  },
+  {
+   "test": "Verneinung: 'Niemand antwortete.' ist verneint",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Verneinung uebersehen",
+   "info": ""
+  },
+  {
+   "test": "keine Verneinung: 'Das Kind rannte weg.'",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "kein_fehlalarm",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Absicht: 'Jonas wollte weglaufen.' ist nur beabsichtigt",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Absicht als Handlung gedeutet",
+   "info": ""
+  },
+  {
+   "test": "keine Absicht: 'Jonas lief weg.'",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "kein_fehlalarm",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "'von rechts' ist eine Herkunft, keine Bewegungsrichtung",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Herkunft mit Richtung verwechselt",
+   "info": ""
+  },
+  {
+   "test": "Wortstellung: 'Jonas lief nach rechts.' = 'Nach rechts lief Jonas.'",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Wortstellung veraendert die Deutung",
+   "info": ""
+  },
+  {
+   "test": "Lage zwischen Figuren: 'Hinter ihm stand der Krampus' -> Krampus hinter dem Kind",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Raumbezug uebersehen",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'haltung', 'art': 'stehen', 'wer': 'kind', 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': None, 'nach': None, 'ort': {'relation': 'vor', 'ding': 'haus'}, 'weise': [], 'tempo': 0, 'verneint': False, 'modal': Non"
+  },
+  {
+   "test": "Fuerwort: 'bemerkte ihn' meint den Krampus; 'rannte' gehoert zum Kind",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Fuerwort falsch bezogen",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'auftritt', 'art': 'hervor', 'wer': 'krampus', 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': {'relation': 'hinter', 'ding': 'haus'}, 'nach': None, 'ort': None, 'weise': [], 'tempo': 0, 'verneint': False, 'moda"
+  },
+  {
+   "test": "Geraeusch ohne Quelle: 'Etwas klopfte ans Fenster' hat KEINEN Handelnden",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Quelle erfunden",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'geraeusch', 'art': 'klopfen', 'wer': None, 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': None, 'nach': None, 'ort': {'relation': 'an', 'ding': 'fenster'}, 'weise': [], 'tempo': 0, 'verneint': False, 'modal': "
+  },
+  {
+   "test": "woertliche Rede: '„Lauf!“, rief die Mutter.' -> Sprechen mit Text und Sprecherin",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Rede nicht erkannt",
+   "info": "[{'id': 'e01', 'satz': 's01', 'folge': 0, 'typ': 'sprechen', 'art': 'rufen', 'wer': 'kind', 'richtung': None, 'von_seite': None, 'seite': None, 'bezug': None, 'lage': None, 'von': None, 'nach': None, 'ort': None, 'weise': [], 'tempo': 0, 'verneint': False, 'modal': None, 'zeit': None, 'objekt': None"
+  },
+  {
+   "test": "woertliche Rede zerschneidet den Satz nicht (Satzzeichen in der Rede)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Satz mitten in der Rede getrennt",
+   "info": "['Die Mutter rief: „Komm sofort herein!“', 'Jonas rannte zur Tür.']"
+  },
+  {
+   "test": "Nachtrag '– die Mittagsfrau': die 'Frau' IST das Monster (kein zweiter Mensch)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Figur doppelt angelegt",
+   "info": "{'mittagsfrau': {'art': 'monster', 'monster': 'Mittagsfrau', 'genus': 'f', 'nennungen': 1}}"
+  },
+  {
+   "test": "Filmgeschichte 'Heimweg': alle 20 Ereignisse wie erwartet (Art, Handelnder, Reihenfolge)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Ereignisliste weicht ab",
+   "info": "[]"
+  },
+  {
+   "test": "Filmgeschichte: jedes Ereignis nennt Fundstellen in seinem Satz (eigene Analyse besteht die Pruefung fuer externe Analysen)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "kein_fehlalarm",
+   "regel": "verstehen.pruefe_extern",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Filmgeschichte: zweimal verstanden = gleiches Ergebnis (wiederholbar)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "nicht wiederholbar",
+   "info": ""
+  },
+  {
+   "test": "extern: eine gueltige Analyse von aussen wird uebernommen",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "kein_fehlalarm",
+   "regel": "verstehen.pruefe_extern",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "extern: Ereignis ohne Fundstelle im Text wird erkannt (erfunden?)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "verstehen.pruefe_extern",
+   "fehlerart": "erfundenes Ereignis",
+   "info": ""
+  },
+  {
+   "test": "extern: Ereignis mit einem Wesen, das nicht angelegt ist, wird erkannt",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "verstehen.pruefe_extern",
+   "fehlerart": "erfundene Figur",
+   "info": ""
+  },
+  {
+   "test": "extern: Analyse zu einem anderen Text wird erkannt",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "verstehen.pruefe_extern",
+   "fehlerart": "Analyse passt nicht zum Text",
+   "info": ""
+  },
+  {
+   "test": "extern: eine abgelehnte Analyse fuehrt zum Rueckfall (Grammatikmodell), nicht zum Abbruch – und wird vermerkt",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "kein Rueckfall",
+   "info": ""
+  },
+  {
+   "test": "extern: fehlende Wahlfelder werden ergaenzt (die Planung kann die Analyse verwenden)",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "externe Analyse nicht verwendbar",
+   "info": ""
+  },
+  {
+   "test": "Rueckfall 'woerter': gleiches Schema, Richtung 'nach links' erkannt, Einschraenkung vermerkt",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Rueckfall unbrauchbar",
+   "info": "[{'satz': None, 'wort': None, 'grund': 'Rueckfall ohne Grammatikmodell: Raumbezuege, Zeitfolge, Absichten und Umgebungsereignisse werden nicht verstanden'}]"
+  },
+  {
+   "test": "Rueckfall 'woerter': daraus entsteht ein gueltiger Plan",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "funktion",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Rueckfall fuehrt zu keinem Plan",
+   "info": ""
+  },
+  {
+   "test": "unbekanntes Verb wird als offen gemeldet, nicht stillschweigend uebergangen",
+   "ok": true,
+   "gruppe": "verstehen",
+   "art": "erkennt_fehler",
+   "regel": "Textverstaendnis (studio/kern/verstehen.py)",
+   "fehlerart": "Unverstandenes verschwiegen",
+   "info": "[{'satz': 's01', 'wort': 'frobnizierte', 'grund': \"Verb 'frobnizieren' steht nicht im Lexikon\"}, {'satz': 's01', 'wort': None, 'grund': 'aus diesem Satz ist kein Ereignis entstanden'}]"
+  },
+  {
+   "test": "Hindernisse zwischen Tiefe 3,45 und 0,55 auf der Dorfstrasse: beide Haeuser, Zaun, Laterne",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "daten",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "-",
+   "info": "[(1.5, 6.5, 'haus'), (-5.8, -0.8, 'haus'), (1.19, 1.31, 'laterne'), (-6.5, -0.9, 'zaun')]"
+  },
+  {
+   "test": "Durchlass fuer den Krampus (1,7 m breit) liegt in der Luecke zwischen den Haeusern",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "funktion",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "Weg durch ein Ding",
+   "info": "0.25"
+  },
+  {
+   "test": "kein Durchlass fuer eine 3 m breite Figur",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "erkennt_fehler",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "Weg durch ein Ding",
+   "info": ""
+  },
+  {
+   "test": "gleiche Tiefe: keine Hindernisse",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "kein_fehlalarm",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Mindestabstand Kind–Krampus = halbe Breiten + Luft",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "daten",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Lage der Dinge der Dorfstrasse stimmt mit studio/schauplatz.py ueberein (Haeuser, Laterne, Baum)",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "daten",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "Buehnenmodell veraltet",
+   "info": ""
+  },
+  {
+   "test": "Zaun der Dorfstrasse: Anfang und Ende wie in studio/schauplatz.py",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "daten",
+   "regel": "Buehnenmodell (studio/kern/buehne.py)",
+   "fehlerart": "Buehnenmodell veraltet",
+   "info": ""
+  },
+  {
+   "test": "Schrittlaengen der Planung (inszenierung.GANG) = Schrittlaengen des Bewegungsbaukastens (bewegung2.GAENGE)",
+   "ok": true,
+   "gruppe": "buehne",
+   "art": "daten",
+   "regel": "Planung und Bau rechnen mit denselben Schritten",
+   "fehlerart": "Planung und Bau laufen auseinander",
+   "info": ""
+  },
+  {
+   "test": "Filmgeschichte: drei Szenen an den Orten des Textes",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Szenenaufteilung falsch",
+   "info": ""
+  },
+  {
+   "test": "Filmgeschichte: Modell gueltig, jede Entscheidung im Register",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe (film/3)",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "Filmgeschichte: Planpruefung ohne Fehler",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "kein_fehlalarm",
+   "regel": "planpruefung3",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "Flucht 'nach links' geht nach links und ist ein Abgang (Text)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Richtung gedreht",
+   "info": ""
+  },
+  {
+   "test": "Folgeszene: die Flucht geht in derselben Bildrichtung weiter (Auftritt von rechts nach links)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Richtung ueber den Schnitt gedreht",
+   "info": ""
+  },
+  {
+   "test": "'Hinter dem Haus hervor': der Krampus startet verborgen hinter dem rechten Haus (hinter der Hauskante, tiefer als die Wand)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Auftritt nicht wie im Text",
+   "info": "{'id': 'm02', 'beat': 2, 'figur': 'krampus', 'art': 'auftritt', 'bild0': 344, 'bild1': 461, 'x0': 2.6, 'x1': 0.25, 'tiefe0': 3.45, 'tiefe1': 3.45, 'ereignis': 'e05', 'richtung': 'links', 'weise': 'hervor'}"
+  },
+  {
+   "test": "der Weg nach vorn fuehrt durch den Durchlass, nicht durch die Hauswand",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Weg durch ein Ding",
+   "info": ""
+  },
+  {
+   "test": "Sturz und Aufstehen stehen im Plan (fallen, aufstehen), danach zittert die Figur",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Handlung fehlt",
+   "info": ""
+  },
+  {
+   "test": "Reaktion ohne Textgrundlage ist als ANNAHME gekennzeichnet (Umdrehen zum Monster)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Annahme nicht gekennzeichnet",
+   "info": ""
+  },
+  {
+   "test": "'Etwas klopfte': der Schemen am Fenster ist als ANNAHME gekennzeichnet",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Annahme nicht gekennzeichnet",
+   "info": ""
+  },
+  {
+   "test": "Kamera: mindestens drei Groessen und drei Bewegungsarten im Film",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "immer dieselbe Einstellung",
+   "info": "({'nah', 'totale', 'halbtotale', 'halbnah'}, {'schwenk', 'push_in', 'statisch', 'verfolgung'})"
+  },
+  {
+   "test": "Kamera: der Umgebungssatz (Nebel, Laterne) bekommt eine Einstellung auf den ORT, die zur Laterne schwenkt",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Umgebung nicht gezeigt",
+   "info": ""
+  },
+  {
+   "test": "Kamera: 'Jonas erschrak' ist nah auf der Hauptfigur",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Gefuehl nicht gezeigt",
+   "info": ""
+  },
+  {
+   "test": "Umgebung: Nebel als Effekt mit Dichteverlauf, Laterne flackert im Satz, in dem sie genannt ist",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Umgebungsereignis fehlt",
+   "info": ""
+  },
+  {
+   "test": "Ton: vor dem Klopfen eine kurze Stille, dann das Klopfen",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Ton nicht geplant",
+   "info": ""
+  },
+  {
+   "test": "Ton: der Sturz hat einen Aufprall",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Ton nicht geplant",
+   "info": ""
+  },
+  {
+   "test": "Musik: Spannungskurve steigt beim Auftritt des Monsters",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Musik folgt dem Inhalt nicht",
+   "info": ""
+  },
+  {
+   "test": "zweimal geplant = gleiches Modell (wiederholbar)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "nicht wiederholbar",
+   "info": ""
+  },
+  {
+   "test": "'ging nach links' und 'ging nach rechts' ergeben entgegengesetzte Wege",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Richtung gedreht",
+   "info": ""
+  },
+  {
+   "test": "verneintes Ereignis wird NICHT inszeniert ('Der Krampus kam nicht.')",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "erkennt_fehler",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Gegenteil gezeigt",
+   "info": ""
+  },
+  {
+   "test": "nur beabsichtigtes Ereignis wird NICHT inszeniert ('Er wollte weglaufen.')",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "erkennt_fehler",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Absicht als Handlung gezeigt",
+   "info": ""
+  },
+  {
+   "test": "'kam von links': das Monster startet links von der Hauptfigur (Herkunft text)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Seite falsch",
+   "info": ""
+  },
+  {
+   "test": "zwei Monster (Geschichte C): 'vor ihm' und 'hinter ihm' -> verschiedene Seiten, kein gemeinsamer Platz",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "alle Monster am selben Platz",
+   "info": ""
+  },
+  {
+   "test": "Geschichte A: die Flucht endet AN der Laterne (das spaetere 'an der Laterne blieb er stehen' bestimmt Richtung und Ziel)",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Ziel der Flucht nicht eingeplant",
+   "info": "{'id': 'm05', 'beat': 2, 'figur': 'kind', 'art': 'rennen', 'bild0': 281, 'bild1': 344, 'x0': -1.15, 'x1': 0.865, 'tiefe0': 0.0, 'tiefe1': 0.0, 'ereignis': 'e04', 'richtung': 'rechts', 'abgang': False, 'blick': 1, 'verschwindet': None}"
+  },
+  {
+   "test": "Geschichte B (Wetter): Wind, dichterer Schnee, Nebel und fernes Gewitter stehen als Effekte im Plan",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Umgebungsereignis fehlt",
+   "info": "['wind', 'wetter_staerker', 'nebel', 'ferngewitter']"
+  },
+  {
+   "test": "Geschichte 'demo_automatik': Plan gueltig und ohne Planfehler",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "kein_fehlalarm",
+   "regel": "planpruefung3",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "Geschichte 'test_kette': Plan gueltig und ohne Planfehler",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "kein_fehlalarm",
+   "regel": "planpruefung3",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "Geschichte 'test_d_beispielsatz': Plan gueltig und ohne Planfehler",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "kein_fehlalarm",
+   "regel": "planpruefung3",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "verneintes Ereignis im Plan wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "geschichte.verneint_inszeniert",
+   "fehlerart": "Gegenteil gezeigt",
+   "info": ""
+  },
+  {
+   "test": "nur beabsichtigtes Ereignis im Plan wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "geschichte.verneint_inszeniert",
+   "fehlerart": "Absicht als Handlung gezeigt",
+   "info": ""
+  },
+  {
+   "test": "Richtung gegen den Text wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "raum.richtung_gedreht",
+   "fehlerart": "Richtung gedreht",
+   "info": ""
+  },
+  {
+   "test": "Tiefenwechsel hinter der Hauswand wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "raum.durch_ding",
+   "fehlerart": "Figur geht durch ein Ding",
+   "info": ""
+  },
+  {
+   "test": "Weg, der ohne Abgang ausserhalb der Spielflaeche endet, wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "raum.ausserhalb",
+   "fehlerart": "Figur verlaesst die Buehne",
+   "info": ""
+  },
+  {
+   "test": "zu schnelle Bewegung fuer die Gangart wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "bewegung.tempo",
+   "fehlerart": "falsches Tempo",
+   "info": ""
+  },
+  {
+   "test": "zwei Bewegungen derselben Figur zur selben Zeit werden gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "bewegung.ueberschneidung",
+   "fehlerart": "Bewegungen ueberlagern sich",
+   "info": ""
+  },
+  {
+   "test": "zwei Figuren am selben Platz (gleiche Tiefe) werden gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "raum.ueberschneidung",
+   "fehlerart": "Figuren stehen ineinander",
+   "info": ""
+  },
+  {
+   "test": "zwei Figuren genau hintereinander werden als Hinweis gemeldet (verdeckt)",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "raum.verdeckt",
+   "fehlerart": "Figur verdeckt",
+   "info": ""
+  },
+  {
+   "test": "gestaffelt mit seitlichem Versatz: kein Befund",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "kein_fehlalarm",
+   "regel": "raum.ueberschneidung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Einstellung unter einer Sekunde wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "kamera.kurz",
+   "fehlerart": "Schnitt zu schnell",
+   "info": ""
+  },
+  {
+   "test": "Einstellung auf eine Figur, die noch nicht aufgetreten ist, wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "kamera.ziel_abwesend",
+   "fehlerart": "Kamera zeigt leeren Platz",
+   "info": ""
+  },
+  {
+   "test": "dreimal dieselbe Einstellung hintereinander wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "kamera.einfoermig",
+   "fehlerart": "immer dieselbe Einstellung",
+   "info": ""
+  },
+  {
+   "test": "Ereignis ohne jede Wirkung im Plan wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "geschichte.ereignis_offen",
+   "fehlerart": "Handlung fehlt",
+   "info": ""
+  },
+  {
+   "test": "Geraeusch des Textes, das im Tonplan fehlt, wird gemeldet",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "erkennt_fehler",
+   "regel": "ton.geraeusch_fehlt",
+   "fehlerart": "Ton fehlt",
+   "info": ""
+  },
+  {
+   "test": "unveraenderter Plan: kein Fehler (kein Fehlalarm)",
+   "ok": true,
+   "gruppe": "planpruefung",
+   "art": "kein_fehlalarm",
+   "regel": "planpruefung3",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "fehlerfreie Vermessung: kein Befund (kein Fehlalarm)",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "kein_fehlalarm",
+   "regel": "sollist3",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "nicht gebaute Szene wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "bau.szene_fehlt",
+   "fehlerart": "Szene fehlt",
+   "info": ""
+  },
+  {
+   "test": "nicht gebaute Rolle wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "figur.fehlt",
+   "fehlerart": "Figur fehlt",
+   "info": ""
+  },
+  {
+   "test": "ausgelassene Bewegung wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "bewegung.fehlt",
+   "fehlerart": "Bewegung fehlt",
+   "info": ""
+  },
+  {
+   "test": "Bewegung endet 1 m neben dem Ziel: Fehler",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "bewegung.ziel",
+   "fehlerart": "Figur am falschen Ort",
+   "info": ""
+  },
+  {
+   "test": "Bewegung endet 0,4 m neben dem Ziel: Hinweis, kein Fehler (ganze Schritte)",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "logik",
+   "regel": "bewegung.ziel",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Bewegung endet 0,2 m neben dem Ziel: kein Befund",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "kein_fehlalarm",
+   "regel": "bewegung.ziel",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Kopf / Hoerner oben angeschnitten wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "kamera.anschnitt",
+   "fehlerart": "Kopf angeschnitten",
+   "info": ""
+  },
+  {
+   "test": "Arm oder Hand seitlich angeschnitten wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "kamera.anschnitt",
+   "fehlerart": "Hand angeschnitten",
+   "info": ""
+  },
+  {
+   "test": "Fuesse in einer Einstellung mit Fuessen angeschnitten wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "kamera.anschnitt",
+   "fehlerart": "Fuesse angeschnitten",
+   "info": ""
+  },
+  {
+   "test": "unten angeschnitten in der Nahaufnahme ist gewollt: kein Befund",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "kein_fehlalarm",
+   "regel": "kamera.anschnitt",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Ziel ueberwiegend nicht im Bild wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "kamera.ziel_nicht_im_bild",
+   "fehlerart": "Kamera zeigt die Figur nicht",
+   "info": ""
+  },
+  {
+   "test": "Abgang: die Figur verlaesst das Bild – kein Befund fuer diese Bilder",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "kein_fehlalarm",
+   "regel": "kamera.anschnitt",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Handlung ausserhalb des Bildes wird gemeldet (Sturz nicht zu sehen)",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "kamera.handlung_ausserhalb",
+   "fehlerart": "Handlung nicht im Bild",
+   "info": ""
+  },
+  {
+   "test": "Figuren ueberlappen bei gleicher Tiefe: Fehler",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "raum.beruehrung",
+   "fehlerart": "Figuren stehen ineinander",
+   "info": ""
+  },
+  {
+   "test": "Figuren gestaffelt (Tiefenabstand 0,75 m): kein Befund",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "kein_fehlalarm",
+   "regel": "raum.beruehrung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "nicht gebauter Umgebungseffekt wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "umgebung.nicht_gebaut",
+   "fehlerart": "Umgebungsereignis fehlt",
+   "info": ""
+  },
+  {
+   "test": "fehlende Vermessung wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "bau.vermessung_fehlt",
+   "fehlerart": "Pruefung nicht moeglich",
+   "info": ""
+  },
+  {
+   "test": "Fortbewegung ohne gemessenen Fussaufsatz wird gemeldet",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "ton.schritte_fehlen",
+   "fehlerart": "Schritt-Ton fehlt",
+   "info": ""
+  },
+  {
+   "test": "Korrektur: angeschnittener Kopf -> Bildhoehe dieser Einstellung x 1,10, sonst nichts",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "funktion",
+   "regel": "sollist3.korrigiere",
+   "fehlerart": "Selbstkorrektur aendert das Falsche",
+   "info": "{'sz01/6': {'faktor': 1.1, 'dx': 0.0, 'dz': 0.0}}"
+  },
+  {
+   "test": "Korrektur hat eine feste Grenze (Faktor hoechstens 1,5) und endet als 'nicht loesbar' – keine Endlosschleife",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "erkennt_fehler",
+   "regel": "sollist3.korrigiere",
+   "fehlerart": "Endlosschleife",
+   "info": ""
+  },
+  {
+   "test": "nicht korrigierbarer Befund loest keine Korrektur aus",
+   "ok": true,
+   "gruppe": "sollist",
+   "art": "kein_fehlalarm",
+   "regel": "sollist3.korrigiere",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "die Kette hat genau die 21 Schritte des Master-Auftrags 14, in dieser Reihenfolge",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "daten",
+   "regel": "kette.SCHRITTE",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "alle 21 Schritte haben eine Funktion (kein Schritt 'nicht vorhanden')",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "daten",
+   "regel": "kette.SCHRITTE",
+   "fehlerart": "Schritt nicht angebunden",
+   "info": ""
+  },
+  {
+   "test": "alle Schritte ohne Befund: 'technisch bestanden – menschliche Abnahme ausstehend' (nie 'fertig' oder 'freigegeben')",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "logik",
+   "regel": "protokoll.gesamturteil",
+   "fehlerart": "falsche Erfolgsmeldung",
+   "info": "technisch bestanden – menschliche Abnahme ausstehend"
+  },
+  {
+   "test": "ohne Freigabe: Rendern (15) und Export (20) gesperrt, Zusammenbau und Kontrolle laufen nicht, Urteil 'unvollstaendig'",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "erkennt_fehler",
+   "regel": "kette: Produktionssperre",
+   "fehlerart": "Rendern ohne Freigabe",
+   "info": "{1: 'bestanden', 2: 'bestanden', 3: 'bestanden', 4: 'bestanden', 5: 'bestanden', 6: 'bestanden', 7: 'bestanden', 8: 'bestanden', 9: 'bestanden', 10: 'bestanden', 11: 'bestanden', 12: 'bestanden', 13: 'bestanden', 14: 'bestanden', 15: 'gesperrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefuehrt', 18: "
+  },
+  {
+   "test": "Fehler in der Plankontrolle (12): gebaut wird noch, GERENDERT wird nicht (15 gesperrt), Urteil 'nicht bestanden'",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "erkennt_fehler",
+   "regel": "kette: Rendern nur ohne offenen Fehler",
+   "fehlerart": "Rendern trotz Fehler",
+   "info": "{1: 'bestanden', 2: 'bestanden', 3: 'bestanden', 4: 'bestanden', 5: 'bestanden', 6: 'bestanden', 7: 'bestanden', 8: 'bestanden', 9: 'bestanden', 10: 'bestanden', 11: 'bestanden', 12: 'nicht bestanden', 13: 'bestanden', 14: 'bestanden', 15: 'gesperrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefuehrt'"
+  },
+  {
+   "test": "Fehler im Ton (14): es wird nicht gerendert",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "erkennt_fehler",
+   "regel": "kette: Rendern nur ohne offenen Fehler",
+   "fehlerart": "Rendern trotz Fehler",
+   "info": "{1: 'bestanden', 2: 'bestanden', 3: 'bestanden', 4: 'bestanden', 5: 'bestanden', 6: 'bestanden', 7: 'bestanden', 8: 'bestanden', 9: 'bestanden', 10: 'bestanden', 11: 'bestanden', 12: 'bestanden', 13: 'bestanden', 14: 'nicht bestanden', 15: 'gesperrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefuehrt'"
+  },
+  {
+   "test": "Bau (13) durchgefallen: Ton, Rendern, Zusammenbau, Export laufen nicht – der Bericht (21) trotzdem",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "erkennt_fehler",
+   "regel": "kette: hartes Tor nach dem Bau",
+   "fehlerart": "Folgeschritte laufen trotz Fehler",
+   "info": "{1: 'bestanden', 2: 'bestanden', 3: 'bestanden', 4: 'bestanden', 5: 'bestanden', 6: 'bestanden', 7: 'bestanden', 8: 'bestanden', 9: 'bestanden', 10: 'bestanden', 11: 'bestanden', 12: 'bestanden', 13: 'nicht bestanden', 14: 'nicht ausgefuehrt', 15: 'gesperrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausg"
+  },
+  {
+   "test": "Textverstaendnis (2) durchgefallen: nichts wird geplant",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "erkennt_fehler",
+   "regel": "kette: hartes Tor nach dem Verstehen",
+   "fehlerart": "Planung ohne Verstaendnis",
+   "info": "{1: 'bestanden', 2: 'nicht bestanden', 3: 'nicht ausgefuehrt', 4: 'nicht ausgefuehrt', 5: 'nicht ausgefuehrt', 6: 'nicht ausgefuehrt', 7: 'nicht ausgefuehrt', 8: 'nicht ausgefuehrt', 9: 'nicht ausgefuehrt', 10: 'nicht ausgefuehrt', 11: 'nicht ausgefuehrt', 12: 'nicht ausgefuehrt', 13: 'nicht ausgefu"
+  },
+  {
+   "test": "--bis 13: Schritte danach 'nicht ausgefuehrt', Bericht laeuft, Urteil 'unvollstaendig'",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "logik",
+   "regel": "kette: Teilstrecke",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "nur Hinweise: Schritt 'bestanden mit Hinweisen', Export laeuft",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "kein_fehlalarm",
+   "regel": "kette: Hinweise sperren nicht",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "fehlende Geschichte wird als Fehler gemeldet",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "erkennt_fehler",
+   "regel": "geschichte.eingabe",
+   "fehlerart": "leere Eingabe",
+   "info": ""
+  },
+  {
+   "test": "Rollenstimme: die woertliche Rede bekommt einen eigenen Teil mit anderer Stimmlage, der Begleitsatz bleibt beim Erzaehler",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "funktion",
+   "regel": "kette._sprechtext",
+   "fehlerart": "Rede ohne Rolle",
+   "info": "[{'text': 'Lauf!', 'rolle': 'mensch2', 'art': 'mensch', 'tonhoehe_halbtoene': 2.5, 'tempo': 1.15}, {'text': 'rief die Mutter.', 'rolle': 'erzaehler'}]"
+  },
+  {
+   "test": "Stand der Bauprogramme ist eine Pruefsumme (gerenderte Bilder werden bei geaendertem Bau verworfen)",
+   "ok": true,
+   "gruppe": "kette",
+   "art": "daten",
+   "regel": "kette.stand_des_baus",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Mischung im Ziel: kein Befund",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "kein_fehlalarm",
+   "regel": "ton.mischung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Lautheit 2 LUFS zu leise: Fehler",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "erkennt_fehler",
+   "regel": "ton.mischung",
+   "fehlerart": "falsche Lautheit",
+   "info": ""
+  },
+  {
+   "test": "Lautheit genau an der Grenze (1,5 LUFS daneben): kein Befund",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "logik",
+   "regel": "ton.mischung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "keine Lautheit messbar (stumm): Fehler",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "erkennt_fehler",
+   "regel": "ton.mischung",
+   "fehlerart": "Ton stumm",
+   "info": ""
+  },
+  {
+   "test": "Spitzenpegel -0,2 dBFS: Fehler (Uebersteuerung)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "erkennt_fehler",
+   "regel": "ton.mischung",
+   "fehlerart": "Uebersteuerung",
+   "info": ""
+  },
+  {
+   "test": "Spitzenpegel -1,0 dBFS: kein Befund (Grenze)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "logik",
+   "regel": "ton.mischung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Sprache nur 3 dB ueber der Begleitung: Fehler (Musik ueberdeckt Sprache)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "erkennt_fehler",
+   "regel": "ton.mischung",
+   "fehlerart": "Musik ueberdeckt Sprache",
+   "info": ""
+  },
+  {
+   "test": "Sprache 6 dB ueber der Begleitung: kein Befund (Grenze)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "logik",
+   "regel": "ton.mischung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Lautheitsmessung an einer echten Datei: lauter Ton wird als Uebersteuerung, leiser Ton als zu leise beurteilt",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "erkennt_fehler",
+   "regel": "ton.mischung",
+   "fehlerart": "Messung erkennt nichts",
+   "info": "({'lufs': -3.8, 'spitze_dbfs': -0.1, 'lra': 0.0}, {'lufs': -43.7, 'spitze_dbfs': -40.0, 'lra': 0.0})"
+  },
+  {
+   "test": "die acht neuen Klaenge der Tonmischung lassen sich erzeugen (Stereo, nicht leer, keine ungueltigen Werte)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "funktion",
+   "regel": "werkzeuge/tonmischung.EFFEKTE",
+   "fehlerart": "Klang fehlt",
+   "info": "[]"
+  },
+  {
+   "test": "jeder Ton, den die Planung oder der Bau erzeugen kann, ist der Tonmischung bekannt",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "daten",
+   "regel": "werkzeuge/tonmischung.EFFEKTE",
+   "fehlerart": "geplanter Ton bleibt stumm",
+   "info": "[]"
+  },
+  {
+   "test": "jede Atmo der Planung ist der Tonmischung bekannt",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "daten",
+   "regel": "werkzeuge/tonmischung.ATMO",
+   "fehlerart": "Atmo fehlt",
+   "info": ""
+  },
+  {
+   "test": "Produktionsmaterial: Drehbuch, Szenen-, Figuren-, Animations-, Kameraplan und Audiouebersicht werden geschrieben",
+   "ok": true,
+   "gruppe": "unterlagen",
+   "art": "funktion",
+   "regel": "unterlagen.schreibe_alle",
+   "fehlerart": "Lieferpaket unvollstaendig",
+   "info": ""
+  },
+  {
+   "test": "Drehbuch nennt jeden Satz der Geschichte",
+   "ok": true,
+   "gruppe": "unterlagen",
+   "art": "funktion",
+   "regel": "unterlagen.drehbuch",
+   "fehlerart": "Satz fehlt",
+   "info": ""
+  },
+  {
+   "test": "Animationsplan nennt die Herkunft jeder Bewegung (text / regel / annahme)",
+   "ok": true,
+   "gruppe": "unterlagen",
+   "art": "funktion",
+   "regel": "unterlagen.animationsplan",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Produktionsbericht trennt technisch / geometrisch / visuell / menschlich und nennt die menschliche Abnahme 'ausstehend'",
+   "ok": true,
+   "gruppe": "unterlagen",
+   "art": "funktion",
+   "regel": "unterlagen.produktionsbericht",
+   "fehlerart": "erfundene Abnahme",
+   "info": ""
+  },
+  {
+   "test": "jede Regel aus planpruefung3, sollist3 und kette steht im Regelverzeichnis",
+   "ok": true,
+   "gruppe": "regeln",
+   "art": "daten",
+   "regel": "befund.REGELN",
+   "fehlerart": "Regel ohne Einordnung",
+   "info": "[]"
+  },
+  {
+   "test": "jede Regel aus planpruefung3 und sollist3 wurde in diesem Lauf wirklich ausgeloest (keine Regel ohne Negativtest)",
+   "ok": true,
+   "gruppe": "regeln",
+   "art": "logik",
+   "regel": "Tests decken alle Regeln",
+   "fehlerart": "Regel ohne Test",
+   "info": "[]"
+  },
+  {
+   "test": "jede Regel des Verzeichnisses verweist auf ein Kriterium der Qualitaetsmatrix",
+   "ok": true,
+   "gruppe": "regeln",
+   "art": "daten",
+   "regel": "befund.REGELN",
+   "fehlerart": "Regel ohne Kriterium",
+   "info": "[]"
+  }
+ ]
+}

@@ -45,6 +45,9 @@ TESTS = [
     ("Stilprofile = Messdaten", [PY, "werkzeuge/stilprofile_erzeugen.py", "--pruefen"], False, "test"),
     ("Kern: Fundament – Modell, Register, Adapter, Tore (Auftrag 13)", [PY, "qa/kern_selbsttest.py"], False, "test"),
     ("Kern: Steuerung mit echtem Bau, Geschichten A und C (Auftrag 13)", [PY, "qa/kern_lauf_test.py"], True, "test"),
+    ("Kern 2: Verstehen, Inszenierung, Planpruefung, Soll-Ist, Kette, Ton (Auftrag 14)", [PY, "qa/kern2_selbsttest.py"], False, "test"),
+    ("32 Bewegungsbaukasten 2: neue Gangarten, Drehen, Fallen, Aufstehen (Auftrag 14)", BL + ["skripte/32_bewegung2_pruefen.py"], True, "test"),
+    ("Film 'Heimweg': technische Abnahme des fertigen Films (Auftrag 14)", [PY, "qa/film_abnahme.py"], False, "test"),
     ("Testinventar", [PY, "qa/testinventar.py"], False, "auswertung"),
     ("Qualitaetsmatrix (Verweise auf Testfaelle pruefen)", [PY, "qa/qualitaetsmatrix_pruefen.py"], False, "auswertung"),
 ]
