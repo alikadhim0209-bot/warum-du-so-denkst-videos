@@ -37,7 +37,7 @@ BUEHNEN = {
                            "dinge": {"bett": [{"x": -0.81, "tiefe": 0.0, "hoehe": 0.9, "breite": 1.9}],
                                      "fenster": [{"x": 0.35, "tiefe": 1.0, "hoehe": 2.75, "unten": 1.45, "breite": 1.3}],
                                      "haus": [{"name": "wand", "x": 0.35, "breite": 9.0, "tiefe": 1.0, "hoehe": 6.0, "verdeckt": False}]},
-                           "draussen_tiefe": 1.6, "vorhanden": ["mondlicht", "vorhang"]},
+                           "draussen_tiefe": 1.6, "totale": {"x0": -1.62, "x1": 1.08, "z0": 0.0, "z1": 3.1}, "vorhanden": ["mondlicht", "vorhang"]},
 }
 ERSATZMONSTER = {"kornfeld_mittag": "Mittagsfrau", "kinderzimmer_nacht": "Nachtkrapp"}          # unbekanntes Wesen: wer passt zum Ort (sonst Krampus)
 
@@ -77,6 +77,38 @@ def kante(d, zur_seite):
     """x der Kante eines breiten Dings (Haus), die zur Buehnenmitte bzw. zur genannten Seite zeigt."""
     b = d.get("breite", 0.0) / 2
     return d["x"] - b if zur_seite == "links" else d["x"] + b
+
+
+OHNE_KOERPER = ("wald", "korn", "mond", "bett", "fenster", "tuer")       # Dinge, die keinen Weg versperren (fern, flach am Boden oder Teil einer Wand)
+
+
+def hindernisse(ort, tiefe_a, tiefe_b):
+    """Dinge, deren Ebene ZWISCHEN zwei Tiefen liegt: [(x_links, x_rechts, art)]. Eine flache Figur, die von der einen Tiefe in die andere
+    wechselt, waehrend sie seitlich mit so einem Ding ueberlappt, ginge durch es hindurch (Hauswand, Zaun, Laternenmast)."""
+    lo, hi = sorted((tiefe_a, tiefe_b))
+    out = []
+    for art, liste in BUEHNEN[ort]["dinge"].items():
+        if art in OHNE_KOERPER:
+            continue
+        for d in liste:
+            if lo + 0.02 < d.get("tiefe", 0.0) < hi - 0.02:
+                b = d.get("breite", 0.12) / 2
+                out.append((round(d["x"] - b, 3), round(d["x"] + b, 3), art))
+    return out
+
+
+def durchlass(ort, halb, tiefe_a, tiefe_b, x_wunsch, luft=0.05):
+    """Der x-Wert, an dem eine Figur der halben Breite `halb` von tiefe_a nach tiefe_b wechseln kann, ohne durch ein Ding zu gehen –
+    der dem Wunsch naechste. None, wenn es auf dieser Buehne keinen Durchlass gibt."""
+    h = hindernisse(ort, tiefe_a, tiefe_b)
+    lo, hi = BUEHNEN[ort]["spiel"]
+    best, x = None, lo
+    while x <= hi + 1e-9:
+        if all(x + halb + luft <= a or x - halb - luft >= b for a, b, _ in h):
+            if best is None or abs(x - x_wunsch) < abs(best - x_wunsch):
+                best = x
+        x += 0.05
+    return None if best is None else round(best, 2)
 
 
 def scheinbar_x(x, tiefe, kamera_x, abstand=12.0):

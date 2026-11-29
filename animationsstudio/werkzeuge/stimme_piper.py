@@ -142,10 +142,24 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for i, s in enumerate(cfg["saetze"]):
             roh, fertig = os.path.join(tmp, f"r{i}.wav"), os.path.join(tmp, f"f{i}.wav")
-            sprich(s["text"], cfg["stimme"], s.get("tempo", cfg.get("tempo", 1.0)), cfg.get("sprecher"), roh)
-            bearbeite(roh, fertig, cfg.get("tonhoehe_halbtoene", 0.0))
-            sr, x = lies_wav(fertig)
-            x = rand_stille(x, sr)
+            if s.get("teile") and not plan:                            # Auftrag 14: Rollenstimmen – ein Satz aus mehreren Teilen (Erzaehler, woertliche Rede)
+                stuecke = []
+                for j, teil in enumerate(s["teile"]):
+                    r_j, f_j = os.path.join(tmp, f"r{i}_{j}.wav"), os.path.join(tmp, f"f{i}_{j}.wav")
+                    sprich(teil["text"], teil.get("stimme", cfg["stimme"]), teil.get("tempo", s.get("tempo", cfg.get("tempo", 1.0))), teil.get("sprecher", cfg.get("sprecher")), r_j)
+                    bearbeite(r_j, f_j, teil.get("tonhoehe_halbtoene", cfg.get("tonhoehe_halbtoene", 0.0)))
+                    if teil.get("hall"):                               # Gedanke / ferne Stimme: leiser Nachhall
+                        h_j = os.path.join(tmp, f"h{i}_{j}.wav")
+                        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f_j, "-af", "aecho=0.8:0.7:55|110:0.28|0.16", "-ac", "1", "-c:a", "pcm_s16le", h_j], check=True)
+                        f_j = h_j
+                    sr, x_j = lies_wav(f_j)
+                    stuecke += [rand_stille(x_j, sr) * float(teil.get("pegel", 1.0)), np.zeros(int(float(teil.get("pause_s", 0.14)) * sr), dtype=np.float32)]
+                x = np.concatenate(stuecke[:-1])
+            else:
+                sprich(s["text"], cfg["stimme"], s.get("tempo", cfg.get("tempo", 1.0)), cfg.get("sprecher"), roh)
+                bearbeite(roh, fertig, cfg.get("tonhoehe_halbtoene", 0.0))
+                sr, x = lies_wav(fertig)
+                x = rand_stille(x, sr)
             if plan:                                                   # auf Start und Laenge des alten Satzes bringen
                 soll = plan[i]["ende"] - plan[i]["start"]
                 faktor = (len(x) / sr) / soll
@@ -167,6 +181,9 @@ def main():
                 a["ende"] = min(a["ende"], b["start"])
             d = len(x) / sr
             saetze.append({"nr": i + 1, "text": s["text"], "start": round(t, 3), "ende": round(t + d, 3), "pause_s": s.get("pause_s", 0.0), "marke": s.get("marke"), "gehoert": gehoert, "woerter": wz})
+            if s.get("teile"):
+                saetze[-1]["rollen"] = [teil.get("rolle", "erzaehler") for teil in s["teile"]]
+                saetze[-1]["erkannt"] = erkannt
             alle_woerter += wz
             pause = 0.0 if plan else s.get("pause_s", 0.0)             # mit Zeitplan ergeben sich die Pausen aus den Startpunkten
             spur += [x, np.zeros(int(pause * SR), dtype=np.float32)]

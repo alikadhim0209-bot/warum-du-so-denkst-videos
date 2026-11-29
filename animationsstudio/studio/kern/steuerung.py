@@ -49,9 +49,10 @@ def schritte():
     return [dict(zip(FELDER, s)) for s in SCHRITTE]
 
 
-def fuehre_aus(funktionen, protokoll, kontext=None, bis=None, freigabe_rendern=False, nicht_angebunden=None, tabelle=None):
+def fuehre_aus(funktionen, protokoll, kontext=None, bis=None, freigabe_rendern=False, nicht_angebunden=None, tabelle=None, immer=(20,)):
     """Gibt (alle Befunde, Kontext) zurueck. Das Urteil steht im Protokoll (protokoll.daten["gesamturteil"]).
-    tabelle: eine andere Schritt-Tabelle als schritte() – fuer Tests und fuer spaetere Ausbaustufen."""
+    tabelle: eine andere Schritt-Tabelle als schritte() – fuer Tests und fuer spaetere Ausbaustufen.
+    immer: Schritte, die auch nach `bis` laufen (der Produktionsbericht)."""
     kontext = {} if kontext is None else kontext
     alle, zustand = [], {}
     nicht_angebunden = nicht_angebunden or {}
@@ -70,7 +71,7 @@ def fuehre_aus(funktionen, protokoll, kontext=None, bis=None, freigabe_rendern=F
         elif fn is None:
             z = "nicht vorhanden" if s["stand"] == "fehlt" else "nicht ausgefuehrt"
             grund = nicht_angebunden.get(nr) or ("das Modul gibt es noch nicht" if s["stand"] == "fehlt" else "in dieser Steuerung noch nicht angebunden")
-        elif bis is not None and nr > bis and nr != 20:
+        elif bis is not None and nr > bis and nr not in immer:
             z, grund = "nicht ausgefuehrt", f"dieser Lauf endet nach Schritt {bis}"
         elif blockiert:
             z, grund = "nicht ausgefuehrt", "Vorgaenger nicht bestanden oder nicht gelaufen: Schritt " + ", ".join(str(v) for v in blockiert)

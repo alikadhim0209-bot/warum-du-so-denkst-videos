@@ -139,14 +139,71 @@ def klopfen():
     return S.pad_to(glas, n) + S.pad_to(holz, n) * 0.35
 
 
+# ------------------------------------------------------------------ Auftrag 14: Klaenge fuer die neuen Ereignisse (Rennen, Sturz, Auftritt, Wetter)
+def schritt_lauf():
+    t = S.tvec(0.2)
+    y = np.sin(2 * np.pi * 118 * t) * np.exp(-t / 0.030) + S.bp(S.noise(0.2), 900, 3600) * np.exp(-t / 0.022) * 0.6
+    return S.stereo(y, 0.0)
+
+
+def aufprall():
+    t = S.tvec(0.7)
+    f = 38 + 70 * np.exp(-t / 0.05)
+    wumms = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16)
+    stoff = S.bp(S.noise(0.7), 250, 2200) * _huelle(t, 0.004, 0.06) * 0.55
+    return S.reverb(S.stereo(wumms + stoff, 0.0), 1.2, 0.2, 0.3)[: len(t) + SR // 3]
+
+
+def auftritt():
+    t = S.tvec(2.4)
+    y = (np.sin(2 * np.pi * 55.0 * t) + 0.7 * np.sin(2 * np.pi * 58.3 * t) + 0.35 * np.sin(2 * np.pi * 110.4 * t)) * _huelle(t, 0.35, 0.9)
+    y = y + S.lp(S.noise(2.4), 180) * _huelle(t, 0.2, 0.7) * 0.4
+    return S.reverb(S.stereo(y, 0.0), 2.2, 0.3, 0.2)[: len(t) + SR]
+
+
+def wind_heulen():
+    y = S.wind(3.6, center=430, whistle=True)
+    t = S.tvec(3.6)
+    return y * (np.sin(np.pi * t / 3.6) ** 1.5)[:, None]
+
+
+def donner(fern=False):
+    dauer = 4.2
+    t = S.tvec(dauer)
+    r = np.random.default_rng(5 if fern else 6)
+    grollen = S.lp(S.noise(dauer, "brown"), 130 if fern else 240)
+    huelle = sum(a * _huelle(np.maximum(t - t0, 0.0), 0.05, ab) * (t >= t0) for t0, a, ab in ((0.0, 1.0, 0.5), (0.45, 0.7, 0.7), (1.1, 0.55, 0.9), (1.9, 0.35, 1.1)))
+    y = grollen * huelle
+    if not fern:
+        y = y + S.bp(S.noise(dauer), 900, 4200) * _huelle(t, 0.002, 0.07) * 0.8
+    return S.reverb(S.stereo(y, 0.0), 2.8, 0.45 if fern else 0.3, 0.15)[: len(t) + SR]
+
+
+def bruellen():
+    t = S.tvec(1.3)
+    f = 78 - 22 * t / 1.3
+    saege = 2 * ((np.cumsum(f) / SR) % 1.0) - 1
+    y = S.bp(saege + 0.5 * S.noise(1.3), 180, 1100) * (1 + 0.5 * np.sin(2 * np.pi * 27 * t)) * _huelle(t, 0.08, 0.5)
+    return S.reverb(S.stereo(y, 0.0), 1.8, 0.3, 0.3)[: len(t) + SR // 2]
+
+
+def schritte_fern():
+    t = S.tvec(1.5)
+    y = sum(np.sin(2 * np.pi * 70 * np.maximum(t - t0, 0)) * np.exp(-np.maximum(t - t0, 0) / 0.06) * (t >= t0) for t0 in (0.0, 0.45, 0.9))
+    return S.reverb(S.stereo(S.lp(y, 400), 0.0), 1.6, 0.4, 0.2)[: len(t) + SR // 2]
+
+
 EFFEKTE = {  # Name -> (Erzeuger, Pegel in dB relativ zur Effekt-Grundlautheit = Stimme - 4 dB)
+    "schritt_lauf": (schritt_lauf, -10.0), "aufprall": (aufprall, -4.0), "auftritt": (auftritt, -8.0), "wind_heulen": (wind_heulen, -11.0),
+    "donner": (donner, -4.0), "donner_fern": (lambda: donner(True), -9.0), "bruellen": (bruellen, -5.0), "schritte_fern": (schritte_fern, -13.0),
     "schritt_weich": (schritt_weich, -11.0), "stampfen": (stampfen, -6.0), "glocken": (glocken, -17.0), "kette": (kette, -14.0), "rute": (rute, -13.0),
     "sichel": (sichel, -12.0), "knacken": (knacken, -10.0), "fauchen": (fauchen, -7.0), "landen": (landen, -9.0), "landen_fern": (lambda: landen(True), -10.0),
     "fluegel": (lambda: S.make("whoosh"), -8.0), "wind_auf": (lambda: S.make("whoosh"), -15.0), "kraechzen": (kraechzen, -6.0), "klopfen": (klopfen, -2.0),
     "einschlag": (lambda: S.make("hit"), -6.0), "einschlag_gross": (lambda: S.make("hit"), -2.0),
 }
 ATMO = {"nacht_dorf": ("night", -19.0), "mittag_feld": ("field", -19.0), "winter_nacht": ("snow", -18.0), "nacht_gasse": ("forest", -19.0), "zimmer_nacht": ("indoor", -19.0)}
-KLINGT_NICHT_UEBER_DEN_SCHNITT = {"kraechzen", "fauchen", "fluegel", "kette", "glocken", "rute", "sichel", "wind_auf", "landen", "stampfen", "schritt_weich"}
+KLINGT_NICHT_UEBER_DEN_SCHNITT = {"kraechzen", "fauchen", "fluegel", "kette", "glocken", "rute", "sichel", "wind_auf", "landen", "stampfen", "schritt_weich",
+                                  "schritt_lauf", "aufprall", "bruellen", "wind_heulen"}
 
 
 def anteil_unter(x, hz=120.0):
@@ -243,7 +300,11 @@ def main():
     for e in ereignisse:
         if e["art"] in EFFEKTE:
             erzeuger, db = EFFEKTE[e["art"]]
-            setze(erzeuger(), e["t"] + versatz.get(e["art"], 0.0), db + korr.get(e["art"], 0.0), e["art"] in KLINGT_NICHT_UEBER_DEN_SCHNITT, szene_t=e["t"])
+            klang = erzeuger()
+            if e.get("fern"):                                        # Auftrag 14: draussen / in der Ferne – dumpfer und leiser
+                klang = np.stack([S.lp(klang[:, c], 1400) for c in range(2)], 1)
+            setze(klang, e["t"] + versatz.get(e["art"], 0.0), db + korr.get(e["art"], 0.0) - (4.0 if e.get("fern") else 0.0) - (5.0 if e.get("leise") else 0.0),
+                  e["art"] in KLINGT_NICHT_UEBER_DEN_SCHNITT, szene_t=e["t"])
             bericht["effekte"][e["art"]] = bericht["effekte"].get(e["art"], 0) + 1
     setze(S.make("hit"), max(0.0, zeiten["saetze"][0]["start"] - 0.02), -6.0)                 # Einschlag auf dem ersten Wort
     gross = [e["t"] for e in ereignisse if e["art"] == "einschlag_gross"]

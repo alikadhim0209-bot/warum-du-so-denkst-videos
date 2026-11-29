@@ -26,6 +26,7 @@ MODUL = "inszenierung"
 # Gangarten der Hauptfigur: Schrittlaenge (Meter, Koerperhoehe 1,30 m) und Schritte je Sekunde – dieselben Werte baut studio/bewegung2.py
 GANG = {"gehen": (0.2715, 1.33), "schnell_gehen": (0.312, 2.0), "rennen": (0.403, 3.0), "schleichen": (0.195, 1.0), "rueckwaerts": (0.169, 1.6)}
 MONSTER_TEMPO = {"Krampus": 0.50, "Mittagsfrau": 0.55, "Nachtkrapp": 0.60, None: 0.50}          # Meter je Sekunde in der eigenen Gangart
+VOR_TEMPO = 1.1                  # Meter je Sekunde auf die Kamera zu (wirkt im Bild langsamer als ein Weg zur Seite)
 MONSTER_EILIG = 1.5              # so viel schneller darf ein Monster hoechstens werden, wenn der Weg es verlangt
 DAUER = {"drehen": 8, "fallen": 22, "aufstehen": 34, "springen": 22, "ducken": 14, "erschrecken": 14, "geste": 30, "kopf": 10, "angriff": 24}
 KIND_GESTE = {"zeigen": "AN_Zeigen", "winken": "AN_Winken", "nicken": "AN_Nicken", "abwehr": "AN_Abwehr", "heben": "AN_Abwehr", "schwingen": "AN_Winken"}
@@ -201,7 +202,8 @@ def _stellprobe(m, v, sz, davor, reg):
         x.update(mehr)
         sz["bewegungen"].append(x)
         satz = e["satz"] if e else None
-        reg(f"{p}.bewegungen[{x['id']}].art", art, "text" if e and herkunft != "regel" else "regel", (f"Ereignis {e['id']}: {e['typ']}/{e['art']}" if e else grund), satz=satz)
+        reg(f"{p}.bewegungen[{x['id']}].art", art, herkunft if (herkunft in ("regel", "annahme") or not e) else "text",
+            (f"Ereignis {e['id']}: {e['typ']}/{e['art']}" if e and herkunft == "text" else grund), satz=satz)
         if name:
             reg(f"{p}.bewegungen[{x['id']}].name", name, "regel", "Geste der Bibliothek, die zu diesem Ereignis passt", satz=satz)
         if "richtung" in x:
@@ -209,6 +211,50 @@ def _stellprobe(m, v, sz, davor, reg):
         S[rolle]["x"], S[rolle]["tiefe"] = x1, x["tiefe1"]
         S[rolle]["frei_ab"] = x["bild1"] + 1
         return x
+
+    def route(e, r, art, bild0, bild1, x0, t0, x1, t1, herkunft, grund, **mehr):
+        """Weg eines Monsters von (x0, Tiefe t0) nach (x1, Tiefe t1) – um die Dinge der Buehne herum: seitlich bis zu einem Durchlass,
+        dort nach vorn (oder hinten), dann seitlich weiter. Reicht die Zeit nicht, endet der Weg frueher; das Ziel bleibt vorgemerkt."""
+        f, st = figs[r], S[r]
+        v_seit, v_vor = MONSTER_TEMPO[f.get("monster")] * MONSTER_EILIG, VOR_TEMPO
+        weise = mehr.pop("weise", None)
+        if abs(t1 - t0) < 0.05 or not B.hindernisse(sz["ort"], t0, t1):
+            teile = [("seite", x0, t0, x1, t1)]
+        else:
+            xg = B.durchlass(sz["ort"], B.halb(f), t0, t1, x1)
+            hier = B.durchlass(sz["ort"], B.halb(f), t0, t1, x0)
+            if hier is not None and abs(hier - x0) < 0.03:
+                xg = x0                                                        # die Figur steht schon in einem Durchlass
+            if xg is None:
+                teile = [("seite", x0, t0, x1, t0)]
+                hinweise.append(f"{r}: kein Durchlass von Tiefe {t0} nach {t1} – die Figur bleibt in ihrer Tiefe")
+            else:
+                teile = ([("seite", x0, t0, xg, t0)] if abs(xg - x0) > 0.2 else []) + [("vor", xg, t0, xg, t1)] + ([("seite", xg, t1, x1, t1)] if abs(x1 - xg) > 0.2 else [])
+        zeit = lambda s: abs(s[3] - s[1]) / v_seit if s[0] == "seite" else abs(s[4] - s[2]) / v_vor
+        rest, fertig = (bild1 - bild0) / FPS, []
+        for s in teile:
+            bd = zeit(s)
+            if bd <= rest + 0.05:
+                fertig.append(s); rest -= bd
+            else:
+                if rest >= 1.0:
+                    q = rest / bd
+                    fertig.append((s[0], s[1], s[2], round(s[1] + (s[3] - s[1]) * q, 3), round(s[2] + (s[4] - s[2]) * q, 3)))
+                break
+        if not fertig:
+            fertig = teile[:1]
+        gekuerzt = len(fertig) < len(teile) or fertig[-1] != teile[len(fertig) - 1]
+        ges = sum(zeit(s) for s in fertig) or 1.0
+        b, letzte = bild0, None
+        for i, s in enumerate(fertig):
+            b_ende = bild1 if i == len(fertig) - 1 else min(bild1 - 12, b + max(14, round((bild1 - bild0) * zeit(s) / ges)))
+            letzte = bewegung(e, r, art if i == 0 else "bewegen", b, b_ende, s[1], s[3], herkunft, grund + ("" if len(fertig) == 1 else f" (Teil {i + 1} von {len(fertig)}: {'seitlich' if s[0] == 'seite' else 'nach vorn durch den Durchlass'})"),
+                               tiefe0=s[2], tiefe1=s[4], weise="vor" if s[0] == "vor" else weise, **mehr)
+            b = b_ende + 1
+        st["tiefe_ziel"], st["x_ziel"] = (t1, x1) if gekuerzt else (None, None)
+        if gekuerzt:
+            hinweise.append(f"{r}: der Weg in {e['id'] if e else art} ist in der Zeit des Satzes nicht ganz zu schaffen – er endet bei x = {letzte['x1']}, Tiefe {letzte['tiefe1']}; das Ziel bleibt vorgemerkt")
+        return letzte
 
     # ---- Vorschau: was der Text spaeter in dieser Szene festlegt
     flucht = next((e for e in ev if e["wer"] == haupt and e["typ"] in ("bewegung", "abgang") and e["richtung"]), None)
@@ -279,6 +325,9 @@ def _stellprobe(m, v, sz, davor, reg):
             reg(f"{p}.stellprobe.{haupt}.x", round(st["x"], 3), "annahme", "die Figur rannte am Ende der vorigen Szene; sie kommt von der Seite ins Bild, aus der die Flucht weitergeht")
             bewegung(None, haupt, "rennen", sz["bild0"], sz["bild0"] + _bild(dauer), st["x"], ziel, "annahme",
                      "Auftritt im Lauf: Fortsetzung der Flucht aus der vorigen Szene", beat=0, auftritt=True, ende="stolpern" if e0["art"] == "fallen" else "stopp")
+            a_ = {"id": f"a{len(sz['ausdruecke']) + 1:02d}", "beat": 0, "figur": haupt, "ausdruck": "angst", "bild": sz["bild0"], "monster": False, "ereignis": None}
+            sz["ausdruecke"].append(a_)
+            reg(f"{p}.ausdruecke[{a_['id']}].ausdruck", "angst", "regel", "die Flucht aus der vorigen Szene geht weiter: der Ausdruck der Angst bleibt")
             st["rennt"] = True
         else:
             x0, blick = b["figur_x"], 1
@@ -295,7 +344,7 @@ def _stellprobe(m, v, sz, davor, reg):
                 weg, _ = schritte_weg(e0["art"], dauer)
                 r_ = (1 if e0["richtung"] == "rechts" else -1) if e0["richtung"] else sm["seite"]
                 auftritt_x = (B.kante(sm["ding"], "links" if sm["seite"] > 0 else "rechts") if sm["ding"] else sm["seite"] * 2.6)
-                ende = auftritt_x - sm["seite"] * 2.9 if r_ == sm["seite"] else b["figur_x"]
+                ende = auftritt_x - sm["seite"] * 3.2 if r_ == sm["seite"] else b["figur_x"]
                 if flucht_ziel is not None:                                # spaeter flieht die Figur zu einem Ding: der Gang endet so, dass dorthin ein Weg bleibt
                     ende = flucht_ziel[1]["x"] + sm["seite"] * 2.4
                 x0, blick = ende - r_ * weg, r_
@@ -360,14 +409,13 @@ def _stellprobe(m, v, sz, davor, reg):
         if sm["ding"] is not None and e["von"]:
             d = sm["ding"]
             kante = B.kante(d, "links" if s_ > 0 else "rechts")
-            x0 = kante + s_ * (B.halb(f) + 0.5)                                   # ganz hinter dem Ding verborgen
+            x0 = kante + s_ * (B.halb(f) + 0.25)                                  # ganz hinter dem Ding verborgen
             x1 = kante - s_ * (B.halb(f) + 0.35)                                  # neben der Kante, frei sichtbar
-            x1 = hx + s_ * max(abs(x1 - hx), 2.2) if abs(x1 - hx) < 2.2 else x1
+            x1 = hx + s_ * 1.9 if abs(x1 - hx) < 1.9 else x1
             tiefe = d["tiefe"] + 0.45
             merke({"x": round(x0, 3), "tiefe": tiefe, "blick": -s_, "sichtbar_ab": bild0, "verborgen_hinter": e["von"]["ding"]})
             st.update(x=x0, tiefe=tiefe, da=True, blick=-s_)
-            return bewegung(e, r, "auftritt", bild0, bild1, x0, x1, "text", f"Text: {e['von']['relation']} {e['von']['ding']} hervor", tiefe0=tiefe, tiefe1=0.55,
-                            tiefe_ab=0.55, weise="hervor")
+            return route(e, r, "auftritt", bild0, bild1, x0, tiefe, x1, 0.55, "text", f"Text: {e['von']['relation']} {e['von']['ding']} hervor", weise="hervor")
         # von ausserhalb des Bildes (aus dem Schatten, aus der Dunkelheit, ohne Angabe)
         nah = haupt and e["typ"] == "bewegung" and e["art"] in ("naehern", "kommen") and (e.get("bezug") or {}).get("relation") in (None, "hin")
         ziel = hx + s_ * (STAFFEL_X if nah else 2.3)
@@ -428,8 +476,16 @@ def _stellprobe(m, v, sz, davor, reg):
             typ, art = e["typ"], e["art"]
             if ist_m and not st["da"]:                                      # erster Auftritt des Monsters in dieser Szene
                 x = monster_auftritt(r, e, t0, max(b1 - frei, t0 + 45) if typ in ("auftritt", "bewegung") else t0 + 60)
-                if haupt and x is not None:                                 # zurueckhaltende Reaktion: die Hauptfigur sieht hin
-                    sz["blicke"].append({"figur": haupt, "bild": x["bild0"] + 12, "zu_x": x["x1"], "grund": f"Reaktion auf den Auftritt von {r} (Annahme)"})
+                if haupt and x is not None:                                 # zurueckhaltende Reaktion: die Hauptfigur sieht hin – und dreht sich um, wenn das Monster hinter ihr ist
+                    hs = S[haupt]
+                    hinten = (x["x1"] - hs["x"]) * hs["blick"] < 0
+                    tb = max(hs["frei_ab"], t0 + 16)
+                    if hinten and not hs.get("liegt") and not hs.get("im_bett") and tb + DAUER["drehen"] < b1 and x.get("weise") != "fenster":
+                        bewegung(e, haupt, "drehen", tb, tb + DAUER["drehen"], hs["x"], hs["x"], "annahme",
+                                 f"Reaktion: die Hauptfigur dreht sich zu {r} um (der Text nennt keine Reaktion)", richtung="rechts" if hs["blick"] < 0 else "links")
+                        hs["blick"] = -hs["blick"]
+                    else:
+                        sz["blicke"].append({"figur": haupt, "bild": t0 + 12, "zu_x": x["x1"], "grund": f"Reaktion auf den Auftritt von {r} (Annahme)"})
                 if typ in ("auftritt",) or (typ == "bewegung" and art in ("naehern", "kommen", "stampfen", "schweben", "fliegen", "huepfen") and (e.get("bezug") or {}).get("relation") in (None, "hin")):
                     if e["tempo"] < 0 and x:
                         x["tempo"] = "langsam"
@@ -571,6 +627,8 @@ def _stellprobe(m, v, sz, davor, reg):
                 gx = S[g]["x"] if g and S[g]["x"] is not None else None
                 herkunft, grund = "annahme", "der Text nennt keine Richtung; das Monster bewegt sich zur Hauptfigur"
                 tiefe1 = st["tiefe"]
+                if st.get("tiefe_ziel") is not None:                                # ein frueherer Weg endete vor seinem Ziel: jetzt weiter nach vorn
+                    tiefe1 = st["tiefe_ziel"]
                 if e["richtung"]:
                     r_, herkunft, grund = (1 if e["richtung"] == "rechts" else -1), "text", f"Text: nach {e['richtung']}"
                 elif bz == "weg" and gx is not None or typ == "abgang":
@@ -599,8 +657,8 @@ def _stellprobe(m, v, sz, davor, reg):
                     if c and not (S[c].get("rennt")):
                         ziel = S[c]["x"] - r_ * B.mindestabstand(f, figs[c])
                         hinweise.append(f"{r}: Weg in {e['id']} endet mit Abstand vor {c}")
-                if abs(ziel - st["x"]) >= 0.2:
-                    x = bewegung(e, r, "bewegen", t0, t0 + rest, st["x"], ziel, herkunft, grund, tiefe1=tiefe1, gangart=art if art in ("stampfen", "schweben", "fliegen", "huepfen") else None)
+                if abs(ziel - st["x"]) >= 0.2 or abs(tiefe1 - st["tiefe"]) > 0.3:
+                    x = route(e, r, "bewegen", t0, t0 + rest, st["x"], st["tiefe"], ziel, tiefe1, herkunft, grund, gangart=art if art in ("stampfen", "schweben", "fliegen", "huepfen") else None)
                     if e["tempo"] < 0:
                         x["tempo"] = "langsam"
                 else:
@@ -791,7 +849,10 @@ def _kamera(m, v, sz, profil, reg):
                 if d is not None:
                     halbe = max(0.9, d.get("breite", 1.2) / 2 + 0.55)
                     ort = {"x0": round(d["x"] - halbe, 2), "x1": round(d["x"] + halbe, 2), "z0": round(d.get("unten", 0.0) - 0.5, 2), "z1": round(d["hoehe"] + 0.45, 2), "ding": x["ort"]["ding"]}
-                    neu(e0, e1, j, "halbnah", "ort", [], "push_in", push, f"ein Geraeusch am {x['ort']['ding']}: die Kamera zeigt das {x['ort']['ding']} und rueckt heran", ort=ort, wackler_bei_ton=x["art"])
+                    hx_ = ort_von(haupt, e0) if haupt else None
+                    mit = [haupt] if hx_ is not None and abs(hx_ - d["x"]) < 1.7 else []      # die Hauptfigur steht dicht dabei: ganz ins Bild, nicht angeschnitten
+                    neu(e0, e1, j, "halbnah", "ort", mit, "push_in", push * 0.6, f"ein Geraeusch am {x['ort']['ding']}: die Kamera zeigt das {x['ort']['ding']}" +
+                        (" mit der Hauptfigur davor" if mit else "") + " und rueckt heran", ort=ort, wackler_bei_ton=x["art"], mit_figuren=bool(mit))
                 else:
                     neu(e0, e1, j, "nah", haupt, [haupt], "statisch", 0.0, "ein Geraeusch ohne sichtbare Quelle: die Hauptfigur lauscht")
             elif inhalt in ("umgebung", "ort"):
@@ -803,8 +864,8 @@ def _kamera(m, v, sz, profil, reg):
                             dinge.append((name, d))
                 xs = [ort_von(r, e0) for r in da if ort_von(r, e0) is not None and abs(ort_von(r, e0)) < b["spiel"][1]] + [d["x"] for _, d in dinge]
                 hoch = max([d["hoehe"] for _, d in dinge] + [2.0])
-                if sz["ort"] in L.INNEN:
-                    ort = {"x0": -2.3, "x1": 2.5, "z0": 0.0, "z1": 3.3}
+                if b.get("totale"):
+                    ort = dict(b["totale"])
                 else:
                     mitte = (min(xs) + max(xs)) / 2 if xs else b["figur_x"]
                     halbe = max(1.6, (max(xs) - min(xs)) / 2 + 0.9) if xs else 1.8
