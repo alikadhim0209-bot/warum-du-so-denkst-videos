@@ -107,11 +107,11 @@
     1.8,
     6.0
    ],
-   "sekunden_pro_bild": 1.65,
-   "helligkeitsleben": 0.2722,
-   "bewegte_flaeche": 0.2574,
-   "bewegte_flaeche_dicht": 0.1699,
-   "bewegte_flaeche_locker": 0.1109,
+   "sekunden_pro_bild": 1.04,
+   "helligkeitsleben": 0.2027,
+   "bewegte_flaeche": 0.2162,
+   "bewegte_flaeche_dicht": 0.1262,
+   "bewegte_flaeche_locker": 0.1247,
    "helligkeit_mittel": 60.8,
    "gruppen": {
     "Nebelband": {
@@ -155,10 +155,10 @@
       1.0,
       0.8889
      ],
-     "sichtbar": true,
-     "geaenderte_punkte": 398,
-     "anteil": 0.00691,
-     "urteil": "sichtbar"
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar"
     },
     "Nebelschwaden": {
      "arten": [
@@ -172,8 +172,8 @@
       0.4722
      ],
      "sichtbar": true,
-     "geaenderte_punkte": 6674,
-     "anteil": 0.11587,
+     "geaenderte_punkte": 6686,
+     "anteil": 0.11608,
      "urteil": "sichtbar"
     },
     "Baum im Wind": {
@@ -217,10 +217,10 @@
       1.0,
       0.6071
      ],
-     "sichtbar": false,
-     "geaenderte_punkte": 0,
-     "anteil": 0.0,
-     "urteil": "nicht sichtbar"
+     "sichtbar": true,
+     "geaenderte_punkte": 442,
+     "anteil": 0.00767,
+     "urteil": "sichtbar"
     },
     "Staub im Laternenlicht": {
      "arten": [
@@ -233,8 +233,8 @@
       0.9068
      ],
      "sichtbar": true,
-     "geaenderte_punkte": 275,
-     "anteil": 0.00477,
+     "geaenderte_punkte": 277,
+     "anteil": 0.00481,
      "urteil": "sichtbar"
     },
     "Wolken": {
@@ -263,8 +263,8 @@
       0.8672
      ],
      "sichtbar": true,
-     "geaenderte_punkte": 84,
-     "anteil": 0.00146,
+     "geaenderte_punkte": 85,
+     "anteil": 0.00148,
      "urteil": "sichtbar"
     },
     "Sterne funkeln": {

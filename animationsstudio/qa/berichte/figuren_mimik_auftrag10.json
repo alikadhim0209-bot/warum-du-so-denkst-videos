@@ -131,35 +131,5 @@
    "info": "bestanden mit Hinweisen"
   }
  ],
- "bildtafel": [
-  "Kind: neutral",
-  "Kind: sorge",
-  "Kind: angst",
-  "Kind: staunen",
-  "Kind: augen_zu",
-  "Kind: laecheln",
-  "Kind: ernst",
-  "Kind: wuetend",
-  "Kind: traurig",
-  "Kind: misstrauisch",
-  "Kind: neugierig",
-  "Kind: entsetzt",
-  "Kind: schreien",
-  "Kind: erleichtert",
-  "Mittagsfrau: grinsen",
-  "Mittagsfrau: fauchen",
-  "Mittagsfrau: starren",
-  "Mittagsfrau: neutral",
-  "Krampus: zorn",
-  "Krampus: bruellen",
-  "Krampus: lauern",
-  "Krampus: schnauben",
-  "Krampus: neutral",
-  "Nachtkrapp: zorn",
-  "Nachtkrapp: lauern",
-  "Nachtkrapp: straeuben",
-  "Nachtkrapp: neutral"
- ],
- "bildtafel_ordner": "/tmp/tmprtutg35f",
  "ergebnis": "bestanden"
 }

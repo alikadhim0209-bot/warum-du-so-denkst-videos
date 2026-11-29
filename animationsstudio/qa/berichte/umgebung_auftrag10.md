@@ -6,7 +6,7 @@ Helligkeitsleben-Referenz der Vorlagen: 0.164–0.222 (fertiges Video mit Figure
 |---|---|---|---|---|
 | dorfstrasse_alt | 0.088 | 0.6 % | 1 / 3 | bestanden mit Hinweisen |
 | dorfstrasse_aus | 0.000 | 0.0 % | 0 / 0 | bestanden mit Hinweisen |
-| dorfstrasse_voll | 0.272 | 25.7 % | 8 / 11 | bestanden mit Hinweisen |
+| dorfstrasse_voll | 0.203 | 21.6 % | 8 / 11 | bestanden mit Hinweisen |
 | gasse_alt | 0.002 | 0.0 % | 0 / 2 | bestanden mit Hinweisen |
 | gasse_voll | 0.162 | 36.5 % | 8 / 10 | bestanden mit Hinweisen |
 | kinderzimmer_alt | 0.012 | 4.8 % | 2 / 3 | bestanden mit Hinweisen |
@@ -24,7 +24,7 @@ Helligkeitsleben-Referenz der Vorlagen: 0.164–0.222 (fertiges Video mit Figure
 
 **dorfstrasse_aus:** 
 
-**dorfstrasse_voll:** Nebelband (nicht sichtbar, 0.00 %); Gras (sichtbar, 0.44 %); Laterne (sichtbar, 0.69 %); Nebelschwaden (sichtbar, 11.59 %); Baum im Wind (sichtbar, 0.78 %); Boeen (sichtbar, 0.44 %); Fenster (nicht sichtbar, 0.00 %); Staub im Laternenlicht (sichtbar, 0.48 %); Wolken (sichtbar, 2.56 %); Fledermaeuse (sichtbar, 0.15 %); Sterne funkeln (nicht sichtbar, 0.03 %)
+**dorfstrasse_voll:** Nebelband (nicht sichtbar, 0.00 %); Gras (sichtbar, 0.44 %); Laterne (nicht sichtbar, 0.00 %); Nebelschwaden (sichtbar, 11.61 %); Baum im Wind (sichtbar, 0.78 %); Boeen (sichtbar, 0.44 %); Fenster (sichtbar, 0.77 %); Staub im Laternenlicht (sichtbar, 0.48 %); Wolken (sichtbar, 2.56 %); Fledermaeuse (sichtbar, 0.15 %); Sterne funkeln (nicht sichtbar, 0.03 %)
 
 **gasse_alt:** Nebelband (nicht sichtbar, 0.00 %); Mondlicht (nicht sichtbar, 0.00 %)
 

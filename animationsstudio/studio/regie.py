@@ -6,7 +6,7 @@
 korrekturen = {Einstellungsnummer: {"dx": Meter, "dz": Meter, "faktor": Bildhoehe x}} – kommen aus der Selbstkorrektur
 (skripte/12_geschichte_zu_storyboard.py) und verschieben bzw. weiten den Ausschnitt einer Einstellung.
 Bildausschnitt je Einstellungsgroesse (h = Hoehe der Zielfigur(en), Fuesse = Bodenhoehe der Figur):
-    totale        Bildhoehe max(4 m, 2,4 h), Fuesse bei 10 % ueber dem unteren Bildrand
+    totale        Bildhoehe max(4 m, 2,4 h), Fuesse bei 10 % ueber dem unteren Bildrand (Kopf aber nie tiefer als 68 % von oben)
     halbtotale    1,6 h, Fuesse bei 10 %
     halbnah       0,95 h, Kopf bei 28 % unter dem oberen Rand
     nah           0,60 h, Kopf bei 35 %
@@ -22,6 +22,7 @@ ORTE = {"dorfstrasse_nacht": schauplatz.dorfstrasse_nacht, "kornfeld_mittag": sc
 RAHMEN = {"totale": (None, "fuesse", 0.10), "halbtotale": (1.6, "fuesse", 0.10), "halbnah": (0.95, "kopf", 0.28), "nah": (0.60, "kopf", 0.35),
           "grossaufnahme": (0.33, "kopf", 0.45)}
 SCHRITT_TOENE = ("stampfen", "schritt_weich")
+KOPF_HOECHSTENS = 0.68        # Kopfmitte hoechstens so weit unter dem oberen Bildrand – das Untertitelband beginnt bei 0,755
 BUEHNE_X = (-2.3, 2.3)
 
 
@@ -79,7 +80,8 @@ def rahmen(e, rigs, ziele, sc, manifest, korrektur=None):
     bh = max(bh, (max(xs) - min(xs) + 0.8) * konfig.HOEHE / konfig.BREITE)          # Weg und alle Ziele muessen in die Breite passen
     x = (min(xs) + max(xs)) / 2
     if bezug == "fuesse":
-        z = min(fuesse) + (0.5 - lage) * bh                   # Fuesse liegen `lage` ueber dem unteren Bildrand
+        z = min(fuesse) + (0.5 - lage) * bh                   # Fuesse liegen `lage` ueber dem unteren Bildrand ...
+        z = min(z, max(kopf_z) + (KOPF_HOECHSTENS - 0.5) * bh)  # ... aber der Kopf bleibt ueber dem Untertitelband (weite Einstellung, kleine Figur)
     else:
         z = max(kopf_z) - (0.5 - lage) * bh                   # Kopf liegt `lage` unter dem oberen Bildrand
     if korrektur:
@@ -149,10 +151,15 @@ def baue_szene(sp, d, korrekturen=None):
         rig = rigs[a["figur"]]
         if a["art"] in ("gehen", "rennen"):
             dauer_s = (a["bild1"] - a["bild0"]) / sc.render.fps
-            weg = (1.0 if a["art"] == "gehen" else 2.2) * dauer_s * (1 if a.get("richtung", "rechts") == "rechts" else -1)
+            aktion = "AN_Gehen_Natur" if a["art"] == "gehen" else "AN_Rennen"
+            richtung = 1 if a.get("richtung", "rechts") == "rechts" else -1
             x0 = ort_x[a["figur"]]
-            x1 = max(BUEHNE_X[0], min(BUEHNE_X[1], x0 + weg))
-            bewegung.laufe(rig, x0, x1, a["bild0"], a["bild1"], aktion="AN_Gehen_Natur" if a["art"] == "gehen" else "AN_Rennen")
+            weg = min((1.0 if a["art"] == "gehen" else 2.2) * dauer_s, (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0]))
+            act = bpy.data.actions[aktion]
+            zyklus = 2 * (act["schritt_m"] * abs(rig.scale.z) if "schritt_m" in act else 0.5)
+            weg = max(1, int(weg / zyklus)) * zyklus                  # ganze Doppelschritte: der Gang endet mit geschlossenen Beinen; sonst
+            x1 = x0 + richtung * weg                                  # springen die Fuesse im naechsten Bild 7-12 cm in die Standhaltung (gemessen)
+            bewegung.laufe(rig, x0, x1, a["bild0"], a["bild1"], aktion=aktion)
             ort_x[a["figur"]] = x1
         elif a["art"] == "bewegen":
             x0 = ort_x[a["figur"]]

@@ -13,6 +13,7 @@ Findet, jeweils mit Zeitraum im fertigen Video (Bild 1 = 0,000 s):
     ruck          Geschwindigkeit eines Teils aendert sich von einem Bild zum naechsten um mehr als 3 % der Bildbreite (ohne Kamerasprung)
     rutschen      ein Fuss (Kontaktpunkt aus qa/szene_vermessen.py) steht mindestens 3 Bilder lang am Boden (hoechstens 1 cm ueber
                   dem tiefsten Stand) und verschiebt sich dabei waagerecht um mehr als 2 cm – der Fuss gleitet ueber den Boden
+                  (Auftrag 10: an einer Wende der Figur – sie klappt um, die Fuesse tauschen den Platz – wird getrennt gemessen)
                   (Fehler nur, wenn der Fuss dabei im Bild ist; ausserhalb des Bildes: Hinweis)
 Auftrag 10 – neue Regeln:
     eintauchen    tiefster Punkt eines Beins mehr als 1,5 cm unter dem Buehnenboden, mindestens 2 Bilder (im Bild: FEHLER, sonst Hinweis)
@@ -194,9 +195,17 @@ def main():
                 def im_bild(f, x, s):
                     cx, cz, h = kam[f]; fak = (12 + x["tiefe"]) / 12; k = x["fuesse"][s]["kontakt"]
                     return 0 <= 0.5 + (k[0] - cx) / (h * fak * 1080 / 1920) <= 1 and 0 <= 0.5 - (k[1] - cz) / (h * fak) <= 1
+                wenden = {f for (f0, x0), (f, x) in zip(reihe, reihe[1:]) if x.get("richtung", 1) != x0.get("richtung", 1)}   # Figur klappt um (Papierpuppe)
                 for s in fuesse:
                     unten = [(f, x["fuesse"][s]["kontakt"]) for f, x in reihe if x["fuesse"][s]["kontakt"][1] <= boden + 0.01]
-                    for a, e in strecken([f for f, _ in unten]):
+                    laeufe = []
+                    for a, e in strecken([f for f, _ in unten]):          # an einer Wende trennen: dort tauschen die Fuesse den Platz, sie rutschen nicht
+                        grenzen = [w for w in sorted(wenden) if a < w <= e]
+                        for w in grenzen:
+                            laeufe.append((a, w - 1))
+                            a = w
+                        laeufe.append((a, e))
+                    for a, e in laeufe:
                         xs = [k[0] for f, k in unten if a <= f <= e]
                         weg = max(xs) - min(xs)
                         if e - a + 1 >= 3 and weg > RUTSCH_GRENZE_M:

@@ -1,0 +1,60 @@
+{
+ "urteil": "bestanden",
+ "uebergaenge": [
+  {
+   "szene": "sz02_kornfeld",
+   "grenze_bild": 106,
+   "zeit_s": 3.5,
+   "geplant": "abblende",
+   "gemessen": "dip",
+   "bild": 104,
+   "laenge_bilder": 8,
+   "tiefe": 0.253,
+   "ton_knack_faktor": 0.08,
+   "ton_sprung_db": 0.2
+  },
+  {
+   "szene": "sz03_winterhof",
+   "grenze_bild": 275,
+   "zeit_s": 9.13,
+   "geplant": "abblende",
+   "gemessen": "dip",
+   "bild": 274,
+   "laenge_bilder": 8,
+   "tiefe": 0.246,
+   "ton_knack_faktor": 0.03,
+   "ton_sprung_db": 1.3
+  },
+  {
+   "szene": "sz04_gasse",
+   "grenze_bild": 423,
+   "zeit_s": 14.07,
+   "geplant": "abblende",
+   "gemessen": "dip",
+   "bild": 421,
+   "laenge_bilder": 8,
+   "tiefe": 0.252,
+   "ton_knack_faktor": 0.08,
+   "ton_sprung_db": 0.1
+  },
+  {
+   "szene": "sz05_zimmer",
+   "grenze_bild": 572,
+   "zeit_s": 19.03,
+   "geplant": "hart",
+   "gemessen": "cut",
+   "bild": 571,
+   "ton_knack_faktor": 0.17,
+   "ton_sprung_db": 6.1
+  },
+  {
+   "bild": 639,
+   "zeit_s": 21.27,
+   "gemessen": "cut",
+   "befund": "gewollter Schnitt innerhalb der Szene (Kamerasprung)"
+  }
+ ],
+ "funde": [],
+ "knack_grenze": 0.88086,
+ "soll_laenge_bilder": 6.0
+}

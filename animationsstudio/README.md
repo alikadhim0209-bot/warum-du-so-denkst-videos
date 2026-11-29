@@ -37,6 +37,7 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 | [docs/09_QUALITAETSPRUEFUNG_UND_VERBESSERUNGEN_ZUSAMMENFASSUNG.md](docs/09_QUALITAETSPRUEFUNG_UND_VERBESSERUNGEN_ZUSAMMENFASSUNG.md) | **Auftrag 09:** unabhängige Qualitätsprüfung von Video und System, Fehlerliste mit Zeitstempeln, Fassung v2, neue Prüfwerkzeuge, Roadmap, Bewertung |
 | [docs/10_GESAMTZUSAMMENFASSUNG.md](docs/10_GESAMTZUSAMMENFASSUNG.md) | **Alles in einer Datei:** alle Aufträge seit dem ersten Upload, was entstanden ist, Prüfergebnisse, Fehler, offene Entscheidungen, Roadmap, Bewertung |
 | [docs/stile/](docs/stile/LIES_MICH.md) | eigenständige Style-Bibles je Referenz: STYLE_001 TekeTeke, STYLE_002 Pocong, STYLE_003 Hachishakusama |
+| [docs/11_ENTWICKLUNGSBERICHT.md](docs/11_ENTWICKLUNGSBERICHT.md) | **Auftrag 10:** Animation, lebendige Umgebungen, Automatisierung Geschichte → Storyboard, kalibrierte Prüfungen, Stilbibliothek – Änderungen, Tests, offene Probleme, Vorschläge zur Freigabe |
 
 ## Schnellstart
 

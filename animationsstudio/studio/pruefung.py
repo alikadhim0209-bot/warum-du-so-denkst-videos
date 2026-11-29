@@ -224,9 +224,11 @@ def pruefe_monster(szene, stilname="folklore_horror"):
         if len(bilder) > 1:
             szene.frame_set(f)
         for w in wurzeln:
-            verlauf[w.name].append((f, monster_masse(w)))
+            if f >= w.get("erscheint_ab", f):                         # Auftrag 10: ein Monster, das erst spaeter auftritt, wird ab seinem Auftritt geprueft
+                verlauf[w.name].append((f, monster_masse(w)))
     if len(bilder) > 1:
         szene.frame_set(merken)
+    wurzeln = [w for w in wurzeln if verlauf[w.name]]
     lo, hi = soll["pupille_zu_iris_grenzen"]
     for wurzel in wurzeln:
         name = wurzel["studio_figur"]

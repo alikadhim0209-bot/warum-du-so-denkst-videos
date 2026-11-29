@@ -262,6 +262,18 @@ def teste_auftrag10():
     x = [bild(f, fuss_z=(0.20, 0.20)) for f in range(1, 121)]
     rc, b = analyse(x)
     pruefe("Figur sitzt die ganze Szene 20 cm hoch (Bett) -> weder schweben noch eintauchen", rc == 0 and not b["funde"], str(regeln(b)))
+    x = copy.deepcopy(grund)
+    for f in range(40, 121):                                          # Figur klappt in Bild 40 um: die Fuesse tauschen den Platz (kein Rutschen)
+        x[f - 1] = bild(f, fuss_x=(0.3, 0.0))
+    for e in x:
+        e["figuren"]["RG_Test"]["richtung"] = -1 if e["bild"] >= 40 else 1
+    rc, b = analyse(x)
+    pruefe("Figur dreht um (Fuesse tauschen den Platz) -> kein Rutschen", not any(r_[0].startswith("rutschen") for r_ in regeln(b)), str(regeln(b)))
+    x = copy.deepcopy(grund)
+    for f in range(40, 121):                                          # dieselben Fusswechsel OHNE Wende: das ist ein Sprung am Boden
+        x[f - 1] = bild(f, fuss_x=(0.3, 0.0))
+    rc, b = analyse(x)
+    pruefe("dieselben Fusssprünge ohne Wende -> FEHLER rutschen", ("rutschen", "FEHLER") in regeln(b), str(regeln(b)))
     nah = [bild(f, kopf=(0.30, 0.20, 0.70, 0.50)) for f in range(1, 121)]
     rc, b = analyse(nah)
     pruefe("Monster-Grossaufnahme 4 s ohne Mimik und Kopfbewegung -> HINWEIS mimik_starr", rc == 0 and ("mimik_starr", "HINWEIS") in regeln(b), str(regeln(b)))

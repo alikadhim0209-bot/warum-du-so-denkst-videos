@@ -404,7 +404,20 @@ def hebe(rig, knochen, meter, bild=None):
 
 
 def masse(rig):
-    """Misst die tatsaechlichen Proportionen der gebauten Figur (fuer die Qualitaetspruefung) – unabhaengig von der Kleidung."""
+    """Misst die tatsaechlichen Proportionen der gebauten Figur (fuer die Qualitaetspruefung) – unabhaengig von der Kleidung.
+    Auftrag 10: gemessen in der Ruhehaltung – im Rennen ist der Koerper geneigt und der Kasten um den Mantel breiter (Fehlalarm)."""
+    arm = rig.data
+    alt = arm.pose_position
+    arm.pose_position = "REST"
+    bpy.context.view_layer.update()
+    try:
+        return _masse(rig)
+    finally:
+        arm.pose_position = alt
+        bpy.context.view_layer.update()
+
+
+def _masse(rig):
     name, H = rig["studio_figur"], rig["koerperhoehe"]
     def bb(key, prefix="CH"):
         o = bpy.data.objects.get(naming.name(prefix, name, teil=key))

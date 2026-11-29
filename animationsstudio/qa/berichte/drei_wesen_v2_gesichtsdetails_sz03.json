@@ -1,0 +1,45 @@
+[
+ {
+  "bild": 345,
+  "zeit_s": 11.47,
+  "monster": "RG_Krampus",
+  "gesicht_px": 36040,
+  "gesicht_helligkeit": 74.3,
+  "falten_kontrast": 31.8,
+  "falten_px": 5401,
+  "augenring_kontrast": 1.7,
+  "augenring_px": 5734,
+  "urteil": "nicht beurteilbar (Gesicht zu klein)",
+  "maengel": []
+ },
+ {
+  "bild": 400,
+  "zeit_s": 13.3,
+  "monster": "RG_Krampus",
+  "gesicht_px": 159035,
+  "gesicht_helligkeit": 70.6,
+  "falten_kontrast": 36.3,
+  "falten_px": 20446,
+  "augenring_kontrast": 4.2,
+  "augenring_px": 24482,
+  "urteil": "FEHLER",
+  "maengel": [
+   "augenring 4.2 < 10"
+  ]
+ },
+ {
+  "bild": 415,
+  "zeit_s": 13.8,
+  "monster": "RG_Krampus",
+  "gesicht_px": 170279,
+  "gesicht_helligkeit": 72.0,
+  "falten_kontrast": 36.1,
+  "falten_px": 21654,
+  "augenring_kontrast": 4.1,
+  "augenring_px": 26139,
+  "urteil": "FEHLER",
+  "maengel": [
+   "augenring 4.1 < 10"
+  ]
+ }
+]
