@@ -279,10 +279,14 @@ def pruefe_monster(szene, stilname="folklore_horror"):
             elif min(tiefen) < -0.10:
                 m.append(("fehler", f"Monster {name}: steckt {-min(tiefen) * 100:.1f} cm im Boden"))
         eintrag = manifest.get(vorlage)
-        if eintrag:
+        variante = wurzel.get("studio_variante")
+        if eintrag and variante and variante not in eintrag.get("varianten", {}):
+            m.append(("warnung", f"Monster {name}: Variante '{variante}' hat keinen Bibliothekseintrag (skripte/01_bibliothek_bauen.py)"))
+        elif eintrag:
+            soll_fp = eintrag["varianten"][variante] if variante else eintrag["fingerabdruck"]      # Auftrag 10: Designvarianten
             fp = bibliothek.fingerabdruck([_umbenannt(t, name, vorlage, ueberall=True) for t in wurzel.children])
-            if fp != eintrag["fingerabdruck"]:
-                m.append(("fehler", f"Monster {name}: Aussehen weicht von der Bibliothek ab (Fingerabdruck {fp} statt {eintrag['fingerabdruck']}) – Monster veraendert oder Bibliothek nicht neu gebaut (skripte/01_bibliothek_bauen.py)"))
+            if fp != soll_fp:
+                m.append(("fehler", f"Monster {name}: Aussehen weicht von der Bibliothek ab (Fingerabdruck {fp} statt {soll_fp}) – Monster veraendert oder Bibliothek nicht neu gebaut (skripte/01_bibliothek_bauen.py)"))
         else:
             m.append(("warnung", f"Monster {name}: kein Bibliothekseintrag zum Vergleich (manifest.json)"))
     return m

@@ -201,7 +201,7 @@ def verlauf(name, hex_a, hex_b, form="kreis", haerte=1.0, licht=1.0, leuchten=0.
     return m
 
 
-def fleck(name, hexfarbe, deckkraft=0.6, haerte=1.5):
+def fleck(name, hexfarbe, deckkraft=0.6, haerte=1.5, leuchten=None):
     """Weicher, halbdurchsichtiger Farbfleck MA_Fleck_<Name> (Augenhoehlen, Wangenschatten, Schmutz): Mitte deckend, Rand auslaufend."""
     voll = naming.name("MA", "Fleck", name)
     m, neu = _leeres_material(voll)
@@ -211,6 +211,8 @@ def fleck(name, hexfarbe, deckkraft=0.6, haerte=1.5):
         k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.name = "Deckkraft"; k.inputs[1].default_value = deckkraft; L.new(maske, k.inputs[0])
         gr = N.new("ShaderNodeGroup"); gr.node_tree = papier_gruppe(); gr.name = "Papier"
         gr.inputs["Farbe"].default_value = stil.farbe(hexfarbe); gr.inputs["Licht"].default_value = 0.0
+        if leuchten is not None:                                     # Auftrag 10: sichtbare Augenringe auf dunkler Haut
+            gr.inputs["Leuchten"].default_value = leuchten
         tr = N.new("ShaderNodeBsdfTransparent")
         mix = N.new("ShaderNodeMixShader"); L.new(k.outputs[0], mix.inputs[0]); L.new(tr.outputs[0], mix.inputs[1]); L.new(gr.outputs["Shader"], mix.inputs[2])
         out = N.new("ShaderNodeOutputMaterial"); L.new(mix.outputs[0], out.inputs["Surface"])

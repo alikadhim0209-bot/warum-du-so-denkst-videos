@@ -31,7 +31,17 @@ AUSDRUECKE = {
     "augen_zu": {"zeigen": ["Auge_Zu.L", "Auge_Zu.R", "Mund_Sorge"]},
     "laecheln": {"zeigen": ["Auge.L", "Auge.R", "Mund_Laecheln"]},
     "ernst":    {"zeigen": ["Auge.L", "Auge.R", "Braue.L", "Braue.R", "Mund_Linie"], "brauen": -14},
+    # Auftrag 10: weitere Ausdruecke – nur aus den vorhandenen Gesichtsteilen (Sichtbarkeit, Brauenwinkel und -hoehe,
+    # Mundversatz, Formschluessel "gross" am offenen Mund). Die Grundform aller Teile bleibt, der Fingerabdruck auch.
+    "wuetend":      {"zeigen": ["Auge.L", "Auge.R", "Braue.L", "Braue.R", "Mund_Sorge"], "brauen": -26, "brauen_hoehe": -0.010},
+    "traurig":      {"zeigen": ["Auge.L", "Auge.R", "Braue.L", "Braue.R", "Mund_Sorge"], "brauen": 24, "brauen_hoehe": 0.006},
+    "misstrauisch": {"zeigen": ["Auge.L", "Auge.R", "Braue.L", "Braue.R", "Mund_Linie"], "brauen_einzeln": {"L": (-4, 0.014), "R": (-20, -0.006)}, "mund_versatz": 0.014},
+    "neugierig":    {"zeigen": ["Auge.L", "Auge.R", "Braue.L", "Braue.R", "Mund_Linie"], "brauen_einzeln": {"L": (10, 0.018), "R": (2, 0.004)}},
+    "entsetzt":     {"zeigen": ["Ringauge.L", "Ringauge.R", "Pupille.L", "Pupille.R", "Braue.L", "Braue.R", "Mund_O", "Schweiss"], "brauen": 22, "brauen_hoehe": 0.016},
+    "schreien":     {"zeigen": ["Ringauge.L", "Ringauge.R", "Pupille.L", "Pupille.R", "Braue.L", "Braue.R", "Mund_O"], "brauen": 24, "brauen_hoehe": 0.018, "mund_gross": 1.0},
+    "erleichtert":  {"zeigen": ["Auge_Zu.L", "Auge_Zu.R", "Mund_Laecheln"]},
 }
+BRAUE_Z = (0.795 - 0.31 * 0.205) + 0.045                # Brauenhoehe in Anteilen der Koerperhoehe (wie beim Bau: ze + 0.045)
 
 
 def _knochen_achsen(arm_obj):
@@ -249,7 +259,12 @@ def baue_hauptfigur(name="Erzaehler", hoehe=konfig.KOERPERHOEHE_KIND, outfit=Non
     gteil("Mund_Linie", formen.strich((-0.020, zm), (0.020, zm), 0.008), dunkel)
     gteil("Mund_Sorge", formen.bogen(0.030, 50, 130, 0.008, 16, 0.0, zm - 0.030), dunkel)
     gteil("Mund_Laecheln", formen.bogen(0.032, 230, 310, 0.008, 16, 0.0, zm + 0.028), dunkel)
-    gteil("Mund_O", formen.ellipse(0.022, 0.030, 32, 0.0, zm - 0.004), P("mund_offen"), 0.004)
+    mund_o = gteil("Mund_O", formen.ellipse(0.022, 0.030, 32, 0.0, zm - 0.004), P("mund_offen"), 0.004)
+    mund_o.shape_key_add(name="Basis")                   # Formschluessel fuer "schreien": groesser offener Mund, Grundform bleibt
+    kb = mund_o.shape_key_add(name="gross")
+    for i, v in enumerate(mund_o.data.vertices):
+        kb.data[i].co = (v.co.x * 1.22, v.co.y, (zm - 0.004) * H + (v.co.z - (zm - 0.004) * H) * 1.65)
+    kb.value = 0.0
     gteil("Schweiss", formen.tropfen(0.024, 0.036, 24, -0.135, cz - 0.040), P("schweiss"))
 
     rig["studio_typ"] = "figur"
@@ -300,13 +315,32 @@ def ausdruck(rig, name_ausdruck, bild=None):
         if bild is not None:
             o.keyframe_insert("hide_render", frame=bild)
             o.keyframe_insert("hide_viewport", frame=bild)
-    w = math.radians(spec.get("brauen", 0))
+    H = rig["koerperhoehe"]
     for seite, sx in (("L", 1), ("R", -1)):
+        grad, hoehe = spec.get("brauen_einzeln", {}).get(seite, (spec.get("brauen", 0), spec.get("brauen_hoehe", 0.0)))
         b = bpy.data.objects.get(naming.name("FA", name, teil=f"Braue.{seite}"))
         if b:
-            b.rotation_euler = (0.0, sx * w, 0.0)          # positiv = innere Enden hoch (Sorge), negativ = innen runter (ernst)
+            b.rotation_euler = (0.0, sx * math.radians(grad), 0.0)          # positiv = innere Enden hoch (Sorge), negativ = innen runter (ernst)
             if bild is not None:
                 b.keyframe_insert("rotation_euler", frame=bild)
+            if "brauen_einzeln" in spec or "brauen_hoehe" in spec or b.animation_data:      # alte Ausdruecke aendern die Hoehe nicht
+                b.location.z = (BRAUE_Z + hoehe) * H
+                if bild is not None:
+                    b.keyframe_insert("location", index=2, frame=bild)
+    for teil in ("Mund_Linie", "Mund_Sorge", "Mund_Laecheln", "Mund_O"):
+        m_ = bpy.data.objects.get(naming.name("FA", name, teil=teil))
+        if m_ is None:
+            continue
+        if "mund_versatz" in spec or m_.location.x != 0.0:
+            m_.location.x = spec.get("mund_versatz", 0.0) * H
+            if bild is not None:
+                m_.keyframe_insert("location", index=0, frame=bild)
+        if teil == "Mund_O" and m_.data.shape_keys and "gross" in m_.data.shape_keys.key_blocks:
+            kb = m_.data.shape_keys.key_blocks["gross"]
+            if "mund_gross" in spec or kb.value != 0.0:
+                kb.value = spec.get("mund_gross", 0.0)
+                if bild is not None:
+                    kb.keyframe_insert("value", frame=bild)
     rig["ausdruck"] = name_ausdruck
 
 

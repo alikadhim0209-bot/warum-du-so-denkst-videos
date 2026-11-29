@@ -96,6 +96,11 @@ def _mittagsfrau(rig):
         _schleife(rig, "AN_Mittagsfrau_Schweben", 120, schweben),
         _geste(rig, "AN_Mittagsfrau_Kopfneigen", 20, {"kopf": [(0, 0), (9, 19), (14, 15.5), (20, 16.5)], "haar": [(0, 0), (11, -9), (20, -7)]}),
         _geste(rig, "AN_Mittagsfrau_Sichelheben", 24, {"arm.R": [(0, 0), (4, 6), (15, -76), (19, -68), (24, -71)], "koerper": [(0, 0), (15, -1.5), (24, -1.0)]}),
+        # Auftrag 10: weitere eigene Bewegungen
+        _geste(rig, "AN_Mittagsfrau_Sichelschwung", 30, {"arm.R": [(0, 0), (6, -60), (12, -86), (17, 14), (21, 6), (30, -6)], "koerper": [(0, 0), (12, -2.5), (17, 3.0), (30, 1.0)],
+                                                         "haar": [(0, 0), (14, -6), (19, 8), (30, 2)]}),
+        _geste(rig, "AN_Mittagsfrau_Zeigen", 18, {"arm.L": [(0, 0), (8, 62), (12, 55), (18, 58)], "kopf": [(0, 0), (8, -4), (18, -3)]}),
+        _geste(rig, "AN_Mittagsfrau_Lauern", 40, {"koerper": [(0, 0), (20, 5.5), (40, 4.5)], "kopf": [(0, 0), (16, 13), (24, 10.5), (40, 11.5)], "haar": [(0, 0), (20, -5), (40, -4)]}),
     ]
 
 
@@ -129,6 +134,12 @@ def _krampus(rig):
         _geste(rig, "AN_Krampus_Drohen", 34, {"arm.R": [(0, 0), (6, -20), (10, -9), (14, -23), (18, -10), (22, -24), (26, -12), (34, -16)],
                                               "kopf": [(0, 0), (8, 6), (34, 4)], "koerper": [(0, 0), (8, -2.5), (34, -1.5)]}),
         _geste(rig, "AN_Krampus_Zungenschlag", 26, {"zunge": [(0, 0), (5, 24), (11, -20), (17, 13), (22, -6), (26, 0)]}),
+        # Auftrag 10: weitere eigene Bewegungen
+        _geste(rig, "AN_Krampus_Kette_rasseln", 24, {"arm.L": [(0, 0), (3, 12), (7, -6), (11, 10), (15, -4), (19, 8), (24, 0)], "glocken": [(0, 0), (5, 12), (10, -9), (15, 8), (24, 0)]}),
+        _geste(rig, "AN_Krampus_Bruellen", 30, {"kopf": [(0, 0), (6, -9), (14, 9), (22, 6), (30, 6.5)], "koerper": [(0, 0), (6, -3), (14, 4), (30, 2.5)],
+                                                 "zunge": [(0, 0), (10, 22), (18, 14), (30, 12)]}),
+        _geste(rig, "AN_Krampus_Schnueffeln", 24, {"kopf": [(0, 0), (3, 5), (6, 0.5), (9, 5), (12, 0.5), (15, 5), (18, 0.5), (24, 0)]}),
+        _geste(rig, "AN_Krampus_Ducken", 30, {("hebe", "koerper"): [(0, 0.0), (10, -0.08), (30, -0.065)], "koerper": [(0, 0), (10, 7.5), (30, 6.0)], "kopf": [(0, 0), (12, -5), (30, -4)]}),
     ]
 
 
@@ -169,6 +180,12 @@ def _nachtkrapp(rig):
     _hart(picken, rig, "kopf")
     return [
         stehen_act, huepfen_act, ruck, zucken, weich, neigen, picken,
+        # Auftrag 10: weitere eigene Bewegungen
+        _geste(rig, "AN_Nachtkrapp_Fluegelschlag", 24, {"fluegel.L": [(0, 0), (5, 42), (10, -8), (15, 40), (20, -4), (24, 0)],
+                                                        "fluegel.R": [(0, 0), (5, -42), (10, 8), (15, -40), (20, 4), (24, 0)], ("hebe", "wurzel"): [(0, 0.0), (5, 0.03), (10, 0.0), (15, 0.03), (24, 0.0)]}),
+        _geste(rig, "AN_Nachtkrapp_Kopf_schief", 16, {"kopf": [(0, 0), (3, -3), (10, 22), (13, 19), (16, 20)]}),
+        _geste(rig, "AN_Nachtkrapp_Trippeln", 24, {("hebe", "wurzel"): [(0, 0.0), (4, 0.05), (8, 0.0), (12, 0.05), (16, 0.0), (20, 0.05), (24, 0.0)],
+                                                    "bein.L": [(0, 0), (4, 8), (8, 0), (12, 8), (16, 0), (20, 8), (24, 0)], "bein.R": [(0, 0), (4, -8), (8, 0), (12, -8), (16, 0), (20, -8), (24, 0)]}),
         _geste(rig, "AN_Nachtkrapp_Schwingen", 18, {"fluegel.L": [(0, 0), (9, 74), (13, 63), (18, 67)], "fluegel.R": [(0, 0), (9, -74), (13, -63), (18, -67)],
                                                     ("hebe", "koerper"): [(0, 0.0), (9, 0.07), (18, 0.04)], "schwanz": [(0, 0), (9, -8), (18, -4)]}),
     ]
@@ -260,6 +277,18 @@ def gleite(rig, x0, x1, bild0, bild1):
     for f, x in ((bild0, x0), (bild1, x1)):
         rig.location = (x, y, z)
         rig.keyframe_insert("location", frame=f)
+
+
+def kopf_bewegen(rig, grad, bild, dauer=12, blick_xz=None, augen_voraus=2):
+    """Natuerliche Kopfbewegung eines Monsters (Auftrag 10): die Augen springen `augen_voraus` Bilder vorher (blick_xz = (x, z)),
+    dann Ausholen (12 %), Ueberschwingen (+8 %), Einpendeln auf `grad`. Liegt als Geste ueber der laufenden Schleife."""
+    gesichert = bewegung.aktive_aktion_sichern(rig)
+    act = _geste(rig, f"AN_{art(rig)}_Kopf_{rig.name}_{int(bild)}", dauer,
+                 {"kopf": [(0, 0), (0.2 * dauer, -0.12 * grad), (0.72 * dauer, 1.08 * grad), (dauer, grad)]})
+    bewegung.aktive_aktion_zurueck(rig, gesichert)
+    if blick_xz is not None:                                         # Blick-Schluessel erst danach setzen (liegen in der aktiven Aktion)
+        blick(rig, blick_xz[0], blick_xz[1], bild - augen_voraus + 3, dauer=3)
+    return bewegung.spiele(rig, act, bild, 1.0, 1.0, halten=True, ueberlagern=True)
 
 
 def geste(rig, name, bild, tempo=1.0):

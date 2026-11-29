@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29 09:03:27",
+ "erzeugt": "2026-11-29 10:14:44",
  "blender": "5.2.5 LTS",
  "stil": "folklore_horror",
  "materialien": {
@@ -93,11 +93,18 @@
    "ausdruecke": [
     "angst",
     "augen_zu",
+    "entsetzt",
+    "erleichtert",
     "ernst",
     "laecheln",
+    "misstrauisch",
+    "neugierig",
     "neutral",
+    "schreien",
     "sorge",
-    "staunen"
+    "staunen",
+    "traurig",
+    "wuetend"
    ]
   }
  },
@@ -126,6 +133,38 @@
    "laenge": 45,
    "schleife": true
   },
+  "AN_Gehen_Natur": {
+   "laenge": 45,
+   "schleife": true
+  },
+  "AN_Abwehr": {
+   "laenge": 16,
+   "schleife": false
+  },
+  "AN_Ducken": {
+   "laenge": 14,
+   "schleife": false
+  },
+  "AN_Zurueckweichen": {
+   "laenge": 18,
+   "schleife": false
+  },
+  "AN_Winken": {
+   "laenge": 36,
+   "schleife": false
+  },
+  "AN_Nicken": {
+   "laenge": 20,
+   "schleife": false
+  },
+  "AN_Zittern": {
+   "laenge": 24,
+   "schleife": true
+  },
+  "AN_Keuchen": {
+   "laenge": 30,
+   "schleife": true
+  },
   "AN_Mittagsfrau_Schweben": {
    "laenge": 120,
    "schleife": true,
@@ -140,6 +179,24 @@
   },
   "AN_Mittagsfrau_Sichelheben": {
    "laenge": 24,
+   "schleife": false,
+   "geste": true,
+   "monster": "Mittagsfrau"
+  },
+  "AN_Mittagsfrau_Sichelschwung": {
+   "laenge": 30,
+   "schleife": false,
+   "geste": true,
+   "monster": "Mittagsfrau"
+  },
+  "AN_Mittagsfrau_Zeigen": {
+   "laenge": 18,
+   "schleife": false,
+   "geste": true,
+   "monster": "Mittagsfrau"
+  },
+  "AN_Mittagsfrau_Lauern": {
+   "laenge": 40,
    "schleife": false,
    "geste": true,
    "monster": "Mittagsfrau"
@@ -164,6 +221,30 @@
   },
   "AN_Krampus_Zungenschlag": {
    "laenge": 26,
+   "schleife": false,
+   "geste": true,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Kette_rasseln": {
+   "laenge": 24,
+   "schleife": false,
+   "geste": true,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Bruellen": {
+   "laenge": 30,
+   "schleife": false,
+   "geste": true,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Schnueffeln": {
+   "laenge": 24,
+   "schleife": false,
+   "geste": true,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Ducken": {
+   "laenge": 30,
    "schleife": false,
    "geste": true,
    "monster": "Krampus"
@@ -210,6 +291,24 @@
    "geste": true,
    "monster": "Nachtkrapp"
   },
+  "AN_Nachtkrapp_Fluegelschlag": {
+   "laenge": 24,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Kopf_schief": {
+   "laenge": 16,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Trippeln": {
+   "laenge": 24,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
   "AN_Nachtkrapp_Schwingen": {
    "laenge": 18,
    "schleife": false,
@@ -242,7 +341,7 @@
   ]
  },
  "fahrzeuge": [],
- "dauer_s": 0.7,
+ "dauer_s": 0.8,
  "monster": {
   "Mittagsfrau": {
    "herkunft": "Lausitz · Deutschland",
@@ -256,7 +355,10 @@
    "hoehe_m": 2.45,
    "kennzeichen": "Hoerner, Zottelfell, riesige gluehende Augen, lange Zunge, Rute, Glocken, Kette, Narbe",
    "teile": 74,
-   "fingerabdruck": "99de10a87e141bac"
+   "fingerabdruck": "99de10a87e141bac",
+   "varianten": {
+    "augenringe_deutlich": "6a076a7599f60f44"
+   }
   },
   "Nachtkrapp": {
    "herkunft": "Sueddeutschland · Oesterreich",

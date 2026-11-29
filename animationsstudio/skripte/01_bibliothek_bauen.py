@@ -128,6 +128,16 @@ json.dump({"stand": "Platzhalter fuer Stufe 5. Bis dahin liefert der vorhandene 
 (konfig.BIBLIOTHEK / "fahrzeuge").mkdir(exist_ok=True)
 (konfig.BIBLIOTHEK / "fahrzeuge" / "LIES_MICH.md").write_text("# Fahrzeugbibliothek\n\nNoch leer. Geplant in Stufe 3 (siehe docs/06_implementierungsplan.md): Kleinbus (Seitenansicht und Innenraum), Zug, Pickup, Motorroller – alle als Papierkulisse mit drehenden Raedern.\n", encoding="utf-8")
 manifest["fahrzeuge"] = []
+# Auftrag 10: Designvarianten bekommen einen eigenen Fingerabdruck; die Standfigur in der Bibliothek bleibt die bisherige.
+# Die Variante wird unter demselben Namen gebaut wie in einem Projekt – dafuer werden die schon gespeicherten Standteile umbenannt.
+for o in [o for o in bpy.data.objects if o.name.startswith(("CH_Krampus.", "RG_Krampus", "FX_Schatten_Krampus"))]:
+    o.name = o.name.replace("Krampus", "KrampusStandard", 1)
+for stil_ in [s_ for s_ in monster.KRAMPUS_AUGENRINGE if s_ != "dunkel"]:
+    var = monster.baue_krampus("Krampus", augenringe_stil=stil_)
+    teile_v = [o for o in bpy.data.objects if o.parent == var]
+    manifest["monster"]["Krampus"].setdefault("varianten", {})[f"augenringe_{stil_}"] = bib.fingerabdruck(teile_v)
+    for o in list(var.children) + [var]:
+        bpy.data.objects.remove(o, do_unlink=True)
 manifest["dauer_s"] = round(time.time() - t0, 1)
 bib.schreibe_manifest(manifest)
 groessen = {str(p.relative_to(konfig.BIBLIOTHEK)): round(p.stat().st_size / 1024, 1) for p in sorted(konfig.BIBLIOTHEK.rglob("*")) if p.is_file()}

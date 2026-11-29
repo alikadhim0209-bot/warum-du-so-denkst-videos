@@ -1,0 +1,165 @@
+{
+ "tests": [
+  {
+   "test": "Fingerabdruck Hauptfigur, Outfit rotkapuze",
+   "ok": true,
+   "info": "4413a1ad3501ef9c"
+  },
+  {
+   "test": "Fingerabdruck Hauptfigur, Outfit regen",
+   "ok": true,
+   "info": "a58cfb955ea69ae2"
+  },
+  {
+   "test": "Fingerabdruck Hauptfigur, Outfit ringel",
+   "ok": true,
+   "info": "c39ed0ebce3bc3b6"
+  },
+  {
+   "test": "Fingerabdruck Hauptfigur, Outfit kappe",
+   "ok": true,
+   "info": "4a521facb84bc5df"
+  },
+  {
+   "test": "Fingerabdruck Hauptfigur, Outfit klassik",
+   "ok": true,
+   "info": "ed9b4a5effdfed31"
+  },
+  {
+   "test": "Fingerabdruck Mittagsfrau (mit Mimik-Formschluesseln)",
+   "ok": true,
+   "info": "c895b601190dc040"
+  },
+  {
+   "test": "Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
+   "ok": true,
+   "info": "99de10a87e141bac"
+  },
+  {
+   "test": "Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln)",
+   "ok": true,
+   "info": "190a171200484e48"
+  },
+  {
+   "test": "Krampus-Variante 'deutlich': eigener Fingerabdruck",
+   "ok": true,
+   "info": "6a076a7599f60f44"
+  },
+  {
+   "test": "Krampus-Variante 'deutlich': stimmt mit dem Manifest",
+   "ok": true,
+   "info": "Manifest 6a076a7599f60f44"
+  },
+  {
+   "test": "neue Aktionen der Figur gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "alle 14 Ausdruecke der Figur setzbar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert",
+   "ok": true,
+   "info": "{\"Mund\": [\"grinsen\", \"fauchen\", \"starren\"]}"
+  },
+  {
+   "test": "Mittagsfrau: neue Bewegung Sichelschwung gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Mittagsfrau: neue Bewegung Zeigen gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Mittagsfrau: neue Bewegung Lauern gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Krampus: Mimik zorn, bruellen, lauern, schnauben angelegt, kein Augenteil veraendert",
+   "ok": true,
+   "info": "{\"Bart\": [\"bruellen\"], \"Braue_L\": [\"zorn\", \"bruellen\", \"lauern\", \"schnauben\"], \"Braue_R\": [\"zorn\", \"bruellen\", \"lauern\", \"schnauben\"], \"Maul\": [\"bruellen\"], \"Nasenloecher\": [\"zorn\", \"schnauben\"], \"Zaehne_Unten\": [\"bruellen\"]}"
+  },
+  {
+   "test": "Krampus: neue Bewegung Kette_rasseln gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Krampus: neue Bewegung Bruellen gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Krampus: neue Bewegung Schnueffeln gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Krampus: neue Bewegung Ducken gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Nachtkrapp: Mimik zorn, lauern, straeuben angelegt, kein Augenteil veraendert",
+   "ok": true,
+   "info": "{\"Braue_L\": [\"zorn\", \"lauern\", \"straeuben\"], \"Braue_R\": [\"zorn\", \"lauern\", \"straeuben\"], \"Halskrause\": [\"straeuben\"], \"Schopf\": [\"straeuben\"]}"
+  },
+  {
+   "test": "Nachtkrapp: neue Bewegung Fluegelschlag gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Nachtkrapp: neue Bewegung Kopf_schief gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Nachtkrapp: neue Bewegung Trippeln gebaut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Testszene besteht die Szenenpruefung (Gelenke, Augenregel, Fingerabdruecke, Schatten)",
+   "ok": true,
+   "info": "bestanden mit Hinweisen"
+  }
+ ],
+ "bildtafel": [
+  "Kind: neutral",
+  "Kind: sorge",
+  "Kind: angst",
+  "Kind: staunen",
+  "Kind: augen_zu",
+  "Kind: laecheln",
+  "Kind: ernst",
+  "Kind: wuetend",
+  "Kind: traurig",
+  "Kind: misstrauisch",
+  "Kind: neugierig",
+  "Kind: entsetzt",
+  "Kind: schreien",
+  "Kind: erleichtert",
+  "Mittagsfrau: grinsen",
+  "Mittagsfrau: fauchen",
+  "Mittagsfrau: starren",
+  "Mittagsfrau: neutral",
+  "Krampus: zorn",
+  "Krampus: bruellen",
+  "Krampus: lauern",
+  "Krampus: schnauben",
+  "Krampus: neutral",
+  "Nachtkrapp: zorn",
+  "Nachtkrapp: lauern",
+  "Nachtkrapp: straeuben",
+  "Nachtkrapp: neutral"
+ ],
+ "bildtafel_ordner": "/tmp/tmprtutg35f",
+ "ergebnis": "bestanden"
+}

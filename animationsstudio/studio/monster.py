@@ -62,8 +62,8 @@ class Bau:
     def verlauf(self, key, hex_a, hex_b, form="kreis", haerte=1.0, mitte=0.5, leuchten=None):
         return material.verlauf(f"{self.name}_{key}", hex_a, hex_b, form, haerte, leuchten=self.eigen if leuchten is None else leuchten, mitte=mitte)
 
-    def fleck(self, key, hexfarbe, deckkraft=0.6, haerte=1.5):
-        return material.fleck(f"{self.name}_{key}", hexfarbe, deckkraft, haerte)
+    def fleck(self, key, hexfarbe, deckkraft=0.6, haerte=1.5, leuchten=None):
+        return material.fleck(f"{self.name}_{key}", hexfarbe, deckkraft, haerte, leuchten)
 
     def fertig(self, x, tiefe, schatten_breite, schatten_tiefe):
         arm = bpy.data.armatures.new(naming.name("RG", self.name))
@@ -138,9 +138,9 @@ def auge(b, key, cx, cz, r, iris=("#e6d27a", "#6b5a1c"), sklera=("#f3efd9", "#b9
         b.teil(key + "_Unterlid", F.bogen(r * 1.10, 205, 335, r * 0.07, 14, cx, cz), b.mat("Unterlid", unterlid), auge=key)
 
 
-def augenringe(b, key, cx, cz, r, schatten="#3b3340", linie="#55505a", deck=0.6, saecke=3, hell=None):
+def augenringe(b, key, cx, cz, r, schatten="#3b3340", linie="#55505a", deck=0.6, saecke=3, hell=None, leuchten=None, material_name="Augenring"):
     """Augenringe: weicher dunkler Halbmond unter dem Auge und mehrere Tränensack-Falten darunter."""
-    b.teil(key + "_Ring", F.ellipse(r * 1.75, r * 1.05, 28, cx, cz - r * 1.05), b.fleck("Augenring", schatten, deck, 1.15), art="augenring")
+    b.teil(key + "_Ring", F.ellipse(r * 1.75, r * 1.05, 28, cx, cz - r * 1.05), b.fleck(material_name, schatten, deck, 1.15, leuchten), art="augenring")
     falten = [F.linse(F.bogenpunkte(cx, cz, r * (1.42 + 0.34 * k), 212 + 6 * k, 328 - 6 * k, 9, r * (1.30 + 0.36 * k)), r * (0.20 - 0.035 * k)) for k in range(saecke)]
     b.teil(key + "_Saecke", falten, b.mat("Faltenlinie", linie), art="falten")
     if hell:
@@ -289,8 +289,18 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
 
 
 # ====================================================================== KRAMPUS
-def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
-    """Gehoernter Begleiter des Nikolaus: zotteliges Fell, Hufe, riesige gluehende Augen, lange rote Zunge, Rute, Glocken und Kette. Hoehe 2,45 m (mit Hoernern 3,25 m)."""
+# Augenringe des Krampus (Auftrag 10). "dunkel" ist das bisherige Design (Fingerabdruck 99de10a87e141bac, z. B. in "Drei Wesen");
+# auf der dunklen Haut und in der Augenhoehle heben sich die Ringe kaum ab (Kontrast 4–6 von 255, qa/gesichtsdetails.py).
+# "deutlich": rotvioletter, voll deckender Ring mit eigenem Leuchten – im Test Kontrast 11,4 bei gleichem Licht. Eigener Fingerabdruck.
+KRAMPUS_AUGENRINGE = {"dunkel": {"schatten": "#070303", "deck": 0.8, "leuchten": None, "material_name": "Augenring"},
+                      "deutlich": {"schatten": "#a8485e", "deck": 1.0, "leuchten": 1.0, "material_name": "Augenring_Deutlich"}}
+
+
+def baue_krampus(name="Krampus", x=0.0, tiefe=0.0, augenringe_stil="dunkel"):
+    """Gehoernter Begleiter des Nikolaus: zotteliges Fell, Hufe, riesige gluehende Augen, lange rote Zunge, Rute, Glocken und Kette. Hoehe 2,45 m (mit Hoernern 3,25 m).
+
+    augenringe_stil: "dunkel" (bisheriges Design) oder "deutlich" (Auftrag 10, sichtbare rotviolette Ringe; eigener Fingerabdruck)."""
+    ring = KRAMPUS_AUGENRINGE[augenringe_stil]
     b = Bau(name, eigen=0.22)
     fd, fh = "#15110e", "#35281f"
     rnd = random.Random(7)
@@ -370,7 +380,8 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
         b.teil(f"Augenhoehle_{s}", F.ellipse(0.108, 0.096, 28, sx * 0.105, 2.228), b.fleck("Hoehle", "#090605", 0.9, 1.0))
     dunkel_f, hell_f = "#0d0806", "#8f6d58"
     for s, sx in (("L", 1), ("R", -1)):
-        augenringe(b, f"Auge_{s}", sx * 0.105, 2.228, 0.060, schatten="#070303", linie=dunkel_f, deck=0.8, saecke=3, hell=hell_f)
+        augenringe(b, f"Auge_{s}", sx * 0.105, 2.228, 0.060, schatten=ring["schatten"], linie=dunkel_f, deck=ring["deck"], saecke=3, hell=hell_f,
+                   leuchten=ring["leuchten"], material_name=ring["material_name"])
         kraehenfuesse(b, f"Auge_{s}", sx * 0.105, 2.228, 0.060, sx, linie=dunkel_f, anzahl=4)
     furchen = [F.linse([(-0.125, z + 0.020), (-0.055, z + 0.002), (0.0, z - 0.016), (0.055, z + 0.002), (0.125, z + 0.020)], 0.011) for z in (2.368, 2.398, 2.428)]      # Stirnfurchen
     furchen += [F.linse([(sx * 0.010, 2.262), (sx * 0.017, 2.300), (sx * 0.011, 2.338)], 0.010) for sx in (1, -1)]                                                 # Zornesfalten
@@ -410,7 +421,10 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
     b.teil("Zaehne_Unten", zahn_u, b.mat("Zahn", "#e6dcc0", leuchten=0.4))
     b.teil("Zaehne_Oben", zahn_o, b.mat("Zahn", "#e6dcc0", leuchten=0.4))
     b.teil("Atem", F.ellipse(0.26, 0.17, 24, 0.20, 1.86), b.fleck("Atem", "#dfe6f2", 0.22, 1.6))
-    return b.fertig(x, tiefe, 1.35, 0.7)
+    rig = b.fertig(x, tiefe, 1.35, 0.7)
+    if augenringe_stil != "dunkel":
+        rig["studio_variante"] = f"augenringe_{augenringe_stil}"
+    return rig
 
 
 # ====================================================================== NACHTKRAPP

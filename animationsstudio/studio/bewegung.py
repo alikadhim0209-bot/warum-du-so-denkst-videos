@@ -13,6 +13,20 @@ Aktionen (Bildzahlen bei 30 Bildern/s):
     AN_Rennen       20 Bilder, Schleife   2 Schritte, Oberkoerper vorgeneigt, Schal weht
     AN_Zeigen       12 Bilder, einmalig   vorderer Arm zeigt nach vorn
     AN_Erschrecken  14 Bilder, einmalig   Zusammenzucken mit kleinem Sprung
+
+Auftrag 10 (alle zusaetzlich, die bisherigen Aktionen sind unveraendert):
+    AN_Gehen_Natur  45 Bilder, Schleife   Gang mit festem Standfuss wie AN_Gehen_Bodenkontakt, dazu Koerpermechanik:
+                    Oberkoerper leicht vorgeneigt und nickt im Schritt mit, Absenken kurz NACH dem Aufsetzen (Gewicht
+                    uebernehmen), Arme schwingen verzoegert nach, Kopf gleicht das Nicken aus, Schal schleppt nach,
+                    Schwungfuss hebt frueh ab (Fussfreiheit gleich nach dem Abdruck)
+    AN_Abwehr       16 Bilder, einmalig   beide Arme schuetzend nach vorn oben, Oberkoerper weicht zurueck
+    AN_Ducken       14 Bilder, einmalig   Oberkoerper sackt, Arme ueber den Kopf
+    AN_Zurueckweichen 18 Bilder, einmalig zurueckgelehnt, vorderer Arm abwehrend, Kopf zurueck
+    AN_Winken       36 Bilder, einmalig   Arm hoch, drei Winker, wieder herunter
+    AN_Nicken       20 Bilder, einmalig   zweimal nicken
+    AN_Zittern      24 Bilder, Schleife   kleines, schnelles Zittern von Koerper, Kopf und Armen (Angst, Kaelte)
+    AN_Keuchen      30 Bilder, Schleife   schweres Atmen nach dem Rennen
+    kopf_bewegen()  Kopfbewegung nach Animationsregeln: Augen gehen voraus, kurzes Ausholen, Ueberschwingen, Einpendeln
 """
 import math
 import bpy
@@ -163,16 +177,21 @@ def standbein_winkel(u, grad):
     return math.degrees(math.asin(max(-1.0, min(1.0, 2.0 * s * x))))
 
 
-def gang_mit_bodenkontakt(rig, f, u, grad, l, anheben):
+def gang_mit_bodenkontakt(rig, f, u, grad, l, anheben, hub="sinus"):
     """Setzt Beine und Huefte fuer Phase u (0 … 1 je Doppelschritt; linker Fuss setzt bei 0,25 auf, rechter bei 0,75 – wie beim Pendelgang).
-    l = Beinlaenge (Skelett-Einheiten), anheben = Hoehe des Schwungfusses in der Mitte des Schwungs (Skelett-Einheiten)."""
+    l = Beinlaenge (Skelett-Einheiten), anheben = Hoehe des Schwungfusses in der Mitte des Schwungs (Skelett-Einheiten).
+    hub = "sinus" (hoechster Punkt in der Mitte des Schwungs) oder "frueh" (hebt gleich nach dem Abdruck ab, Auftrag 10)."""
     phase = {"L": (u - 0.25) % 1.0, "R": (u - 0.75) % 1.0}
     winkel = {k: standbein_winkel(v, grad) for k, v in phase.items()}
     steh = "L" if phase["L"] < 0.5 else "R"
     figur.hebe(rig, "wurzel", l * (math.cos(math.radians(winkel[steh])) - 1.0), f)        # Huefte sinkt, der Standfuss bleibt am Boden
     for k in ("L", "R"):
         figur.drehe(rig, f"bein.{k}", winkel[k], f)
-        figur.hebe(rig, f"bein.{k}", anheben * math.sin(2.0 * math.pi * (phase[k] - 0.5)) if phase[k] > 0.5 else 0.0, f)
+        w = 2.0 * (phase[k] - 0.5)
+        if hub == "frueh":
+            figur.hebe(rig, f"bein.{k}", anheben * math.sin(math.pi * max(0.0, w) ** 0.75) if phase[k] > 0.5 else 0.0, f)
+        else:
+            figur.hebe(rig, f"bein.{k}", anheben * math.sin(math.pi * w) if phase[k] > 0.5 else 0.0, f)
 
 
 def baue_gehen_bodenkontakt(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(27.0)), L=45, arm=14.0, wippen=0.038, anheben=0.018, punkte=36):
@@ -196,8 +215,127 @@ def baue_gehen_bodenkontakt(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(
     return _beende(rig, act, L, True)
 
 
+def baue_gehen_natur(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(27.0)), L=45, arm=15.0, wippen=0.038, anheben=0.022, punkte=45):
+    """AN_Gehen_Natur (Auftrag 10): fester Standfuss wie AN_Gehen_Bodenkontakt, dazu die Koerpermechanik eines echten Gangs."""
+    H = rig["koerperhoehe"]
+    l = beinlaenge(rig)
+    grad = math.degrees(math.asin(min(0.95, schritt * H / (2.0 * l))))
+    extra = max(0.0, wippen * H - l * (1.0 - math.cos(math.radians(grad))))
+    act = _beginne(rig, "AN_Gehen_Natur")
+    for i in range(punkte + 1):
+        u = i / punkte; f = L * u; p = 2 * math.pi * u
+        gang_mit_bodenkontakt(rig, f, u, grad, l, anheben * H, hub="frueh")
+        nick = math.sin(2 * p - 2 * math.pi * 0.25 * 2 - 0.6)              # Oberkoerper nickt einmal je Schritt, kurz nach dem Aufsetzen am tiefsten
+        s_lag = math.sin(p - 2 * math.pi * 0.05)                           # Arme schwingen 5 % des Zyklus verzoegert nach
+        figur.drehe(rig, "arm.L", -arm * s_lag + 2.0, f)
+        figur.drehe(rig, "arm.R", arm * s_lag + 2.0, f)
+        senk = math.sin(p - 2 * math.pi * 0.03)                            # Gewicht uebernehmen: tiefster Punkt knapp nach dem Aufsetzen
+        figur.hebe(rig, "koerper", -extra * senk * senk, f)
+        figur.drehe(rig, "koerper", -2.5 + 1.2 * nick, f)                  # leicht vorgeneigt (Blick nach rechts: negativ = nach vorn)
+        figur.drehe(rig, "kopf", 2.0 - 0.7 * 1.2 * nick + 0.6 * math.sin(2 * p - 1.2), f)   # Kopf gleicht das Nicken weitgehend aus
+        figur.drehe(rig, "schal", 3.0 + 7.0 * math.sin(2 * p - 1.6), f)    # Schal schleppt nach
+    act["schritt_m"] = schritt * H
+    act["bein_grad"] = round(grad, 2)
+    return _beende(rig, act, L, True)
+
+
+def aktive_aktion_sichern(rig):
+    """Das Bauen einer Aktion (_beginne/_beende) loest die aktive Aktion des Skeletts – darin liegen z. B. die Wege aus laufe()
+    und Blick-Schluessel. Vorher sichern, danach mit aktive_aktion_zurueck() wieder anhaengen."""
+    ad = rig.animation_data
+    return (ad.action, getattr(ad, "action_slot", None)) if ad else (None, None)
+
+
+def aktive_aktion_zurueck(rig, gesichert):
+    if gesichert[0] is not None:
+        rig.animation_data.action = gesichert[0]
+        if gesichert[1] is not None:
+            rig.animation_data.action_slot = gesichert[1]
+
+
+def _pose_aktion(rig, name, laenge, spuren, schleife=False):
+    """Kleine Aktion aus Stuetzpunkten: spuren = {knochen: [(bild, grad), ...]} oder {("hebe", knochen): [(bild, Anteil der Koerperhoehe), ...]}."""
+    H = rig["koerperhoehe"]
+    act = _beginne(rig, name)
+    for ziel, punkte in spuren.items():
+        for f, w in punkte:
+            if isinstance(ziel, tuple):
+                figur.hebe(rig, ziel[1], w * H, f)
+            else:
+                figur.drehe(rig, ziel, w, f)
+    return _beende(rig, act, laenge, schleife)
+
+
+def baue_abwehr(rig):
+    return _pose_aktion(rig, "AN_Abwehr", 16, {"arm.L": [(0, 0), (5, 112), (10, 100), (16, 104)], "arm.R": [(0, 0), (6, 96), (11, 86), (16, 90)],
+                                               "koerper": [(0, 0), (5, 6), (16, 4.5)], "kopf": [(0, 0), (5, 7), (16, 5)]})
+
+
+def baue_ducken(rig):
+    return _pose_aktion(rig, "AN_Ducken", 14, {("hebe", "koerper"): [(0, 0.0), (6, -0.055), (10, -0.045), (14, -0.048)],
+                                               "koerper": [(0, 0), (6, -10), (14, -8)], "kopf": [(0, 0), (6, -9), (14, -7)],
+                                               "arm.L": [(0, 0), (6, 150), (10, 140), (14, 143)], "arm.R": [(0, 0), (7, 138), (11, 128), (14, 131)]})
+
+
+def baue_zurueckweichen(rig):
+    return _pose_aktion(rig, "AN_Zurueckweichen", 18, {"koerper": [(0, 0), (6, 9), (12, 7), (18, 7.5)], "kopf": [(0, 0), (5, 9), (18, 6)],
+                                                       "arm.L": [(0, 0), (6, 64), (12, 56), (18, 58)], "arm.R": [(0, 0), (6, -34), (18, -28)]})
+
+
+def baue_winken(rig):
+    pts = [(0, 0), (8, 150)] + [(8 + 4 * k, 150 + (16 if k % 2 else -16)) for k in range(1, 6)] + [(30, 150), (36, 0)]
+    return _pose_aktion(rig, "AN_Winken", 36, {"arm.L": pts, "kopf": [(0, 0), (8, 3), (30, 3), (36, 0)]})
+
+
+def baue_nicken(rig):
+    return _pose_aktion(rig, "AN_Nicken", 20, {"kopf": [(0, 0), (4, -8), (8, 1), (12, -6), (16, 0.5), (20, 0)]})
+
+
+def baue_zittern(rig):
+    spuren = {"koerper": [], "kopf": [], "arm.L": [], "arm.R": []}
+    for i in range(13):
+        f = 24 * i / 12
+        spuren["koerper"].append((f, 1.2 * math.sin(2 * math.pi * 6 * i / 12)))
+        spuren["kopf"].append((f, 1.6 * math.sin(2 * math.pi * 6 * i / 12 + 1.1)))
+        spuren["arm.L"].append((f, 4.0 + 2.2 * math.sin(2 * math.pi * 6 * i / 12 + 2.0)))
+        spuren["arm.R"].append((f, -4.0 + 2.2 * math.sin(2 * math.pi * 6 * i / 12 + 0.4)))
+    return _pose_aktion(rig, "AN_Zittern", 24, spuren, schleife=True)
+
+
+def baue_keuchen(rig):
+    spuren = {("hebe", "koerper"): [], "koerper": [], "kopf": []}
+    for i in range(9):
+        f = 30 * i / 8; p = 2 * math.pi * i / 8
+        spuren[("hebe", "koerper")].append((f, 0.012 * math.sin(p)))
+        spuren["koerper"].append((f, -3.0 + 1.6 * math.sin(p - 0.4)))
+        spuren["kopf"].append((f, -2.0 + 2.4 * math.sin(p - 0.9)))
+    return _pose_aktion(rig, "AN_Keuchen", 30, spuren, schleife=True)
+
+
+def kopf_bewegen(rig, grad, bild, dauer=10, blick_ziel=None, augen_voraus=2):
+    """Natuerliche Kopfbewegung (Auftrag 10) als Geste ueber der laufenden Bewegung: kurzes Ausholen in die Gegenrichtung (12 %),
+    Hauptbewegung mit Ueberschwingen (+8 %), Einpendeln auf `grad`. Mit blick_ziel gehen die Augen `augen_voraus` Bilder vorher los
+    (Figur: figur.blick, Wert -1 … 1)."""
+    if blick_ziel is not None:
+        g = bpy.data.objects.get(naming.name("FA", rig["studio_figur"], teil="Gesicht"))
+        if g is not None:
+            g.keyframe_insert("location", frame=bild - augen_voraus)
+        figur.blick(rig, blick_ziel, bild + 1)
+    name = f"AN_Kopf_{rig['studio_figur']}_{int(bild)}"
+    gesichert = aktive_aktion_sichern(rig)
+    act = _beginne(rig, name)
+    for f, w in ((0, 0.0), (0.2 * dauer, -0.12 * grad), (0.72 * dauer, 1.08 * grad), (dauer, grad)):
+        figur.drehe(rig, "kopf", w, f)
+    act = _beende(rig, act, dauer, False)
+    aktive_aktion_zurueck(rig, gesichert)
+    act["geste"] = True
+    return spiele(rig, act, bild, 1.0, 1.0, halten=True, ueberlagern=True)
+
+
 ALLE = {"AN_Stehen": baue_stehen, "AN_Gehen": baue_gehen, "AN_Rennen": baue_rennen, "AN_Zeigen": baue_zeigen, "AN_Erschrecken": baue_erschrecken,
-        "AN_Gehen_Bodenkontakt": baue_gehen_bodenkontakt}
+        "AN_Gehen_Bodenkontakt": baue_gehen_bodenkontakt,
+        "AN_Gehen_Natur": baue_gehen_natur, "AN_Abwehr": baue_abwehr, "AN_Ducken": baue_ducken, "AN_Zurueckweichen": baue_zurueckweichen,
+        "AN_Winken": baue_winken, "AN_Nicken": baue_nicken, "AN_Zittern": baue_zittern, "AN_Keuchen": baue_keuchen}
 
 
 def baue_alle(rig):

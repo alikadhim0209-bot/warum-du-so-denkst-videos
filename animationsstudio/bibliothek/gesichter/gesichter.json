@@ -82,6 +82,102 @@
     "Mund_Linie"
    ],
    "brauen": -14
+  },
+  "wuetend": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_Sorge"
+   ],
+   "brauen": -26,
+   "brauen_hoehe": -0.01
+  },
+  "traurig": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_Sorge"
+   ],
+   "brauen": 24,
+   "brauen_hoehe": 0.006
+  },
+  "misstrauisch": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_Linie"
+   ],
+   "brauen_einzeln": {
+    "L": [
+     -4,
+     0.014
+    ],
+    "R": [
+     -20,
+     -0.006
+    ]
+   },
+   "mund_versatz": 0.014
+  },
+  "neugierig": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_Linie"
+   ],
+   "brauen_einzeln": {
+    "L": [
+     10,
+     0.018
+    ],
+    "R": [
+     2,
+     0.004
+    ]
+   }
+  },
+  "entsetzt": {
+   "zeigen": [
+    "Ringauge.L",
+    "Ringauge.R",
+    "Pupille.L",
+    "Pupille.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_O",
+    "Schweiss"
+   ],
+   "brauen": 22,
+   "brauen_hoehe": 0.016
+  },
+  "schreien": {
+   "zeigen": [
+    "Ringauge.L",
+    "Ringauge.R",
+    "Pupille.L",
+    "Pupille.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_O"
+   ],
+   "brauen": 24,
+   "brauen_hoehe": 0.018,
+   "mund_gross": 1.0
+  },
+  "erleichtert": {
+   "zeigen": [
+    "Auge_Zu.L",
+    "Auge_Zu.R",
+    "Mund_Laecheln"
+   ]
   }
  }
 }
