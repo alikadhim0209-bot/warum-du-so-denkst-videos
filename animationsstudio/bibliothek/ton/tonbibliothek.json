@@ -1,0 +1,117 @@
+{
+ "stand": "Platzhalter fuer Stufe 5. Bis dahin liefert der vorhandene Klangerzeuger .claude/skills/horror/tools/sfx.py Musikbett, Atmosphaeren und Effekte.",
+ "effekte_vorhanden": [
+  "hit",
+  "riser",
+  "sting",
+  "bell",
+  "bell1",
+  "knock",
+  "thump",
+  "tap",
+  "whoosh",
+  "scrape",
+  "drag",
+  "heartbeat",
+  "steps",
+  "creak",
+  "door",
+  "crow",
+  "train",
+  "phone",
+  "thunder",
+  "whisper",
+  "clock",
+  "glass"
+ ],
+ "atmosphaeren_vorhanden": [
+  "night",
+  "field",
+  "wind",
+  "snow",
+  "rain",
+  "indoor",
+  "forest",
+  "city"
+ ],
+ "zielwerte": {
+  "lautheit_lufs": [
+   -17.2,
+   -15.4
+  ],
+  "lautheitsumfang_lu": [
+   3.7,
+   4.2
+  ],
+  "stereo_korrelation": [
+   0.95,
+   0.97
+  ],
+  "sprache": {
+   "woerter": [
+    409,
+    413
+   ],
+   "woerter_pro_min": [
+    141.8,
+    143.2
+   ],
+   "pause_nach_satz_s": [
+    0.79,
+    0.86
+   ],
+   "pause_nach_komma_s": [
+    0.4,
+    0.44
+   ],
+   "grundton_hz": [
+    102,
+    107
+   ],
+   "einsatz_s": [
+    0.48,
+    0.5
+   ]
+  },
+  "bett": {
+   "abstand_zur_stimme_in_pausen_db": [
+    6.1,
+    9.5
+   ],
+   "abstand_gesamt_nach_trennung_db": [
+    9.7,
+    10.7
+   ],
+   "energie_unter_120hz": [
+    0.56,
+    0.8
+   ],
+   "sub_grundton_hz": [
+    43,
+    73
+   ],
+   "charakter": "rhythmuslose Moll-Flaeche mit dissonantem Halbton (Ref1 D-F-A + Dis, Ref2 G/A/D + Gis/Dis, Ref3 E-H + F), kein Puls (Autokorrelation <= 0,23) (g)",
+   "verlauf": "in ruhigen Passagen fast weg (bis -51 dB), im Hoehepunkt bis auf 0-7 dB an die Stimme heran (g)"
+  },
+  "effekte": {
+   "deutliche_akzente_pro_video": [
+    17,
+    24
+   ],
+   "deutliche_akzente_pro_10s": [
+    0.97,
+    1.35
+   ],
+   "ereignisgruppen_pro_video": [
+    36,
+    69
+   ],
+   "abstand_median_s": [
+    6.5,
+    10.2
+   ],
+   "hinweis": "gemessen an der mit Demucs von der Stimme getrennten Spur; leise Ereignisse koennen Stimmreste enthalten"
+  },
+  "stille_loecher": "0,2-0,9 s vor Schockzeilen (Ref2: 14, Ref3: 2, Ref1: 0 gemessen)"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "buehne": {
+  "kamera_abstand_m": 12.0,
+  "sensor_hoehe_mm": 36.0,
+  "bildhoehe_standard_m": 8.0,
+  "tiefenebenen_m": {
+   "vordergrund_nah": -4.0,
+   "vordergrund": -2.0,
+   "spiel": 0.0,
+   "hinter_spiel": 1.0,
+   "mittelgrund": 3.0,
+   "hintergrund": 8.0,
+   "fern": 24.0,
+   "himmel": 90.0
+  }
+ },
+ "presets": {
+  "ruhig": {
+   "zoom_pct_s": 0.6,
+   "beschreibung": "fast still, kaum merklicher Push-in"
+  },
+  "push_in": {
+   "zoom_pct_s": 3.0,
+   "beschreibung": "Standard-Push-in (Median der Referenzen)"
+  },
+  "push_in_stark": {
+   "zoom_pct_s": 7.0,
+   "beschreibung": "Spannung, Annaeherung an das Monster (75.–90. Perzentil)"
+  },
+  "pull_out": {
+   "zoom_pct_s": -1.5,
+   "beschreibung": "langsames Zurueckweichen, Raum zeigen"
+  },
+  "schwenk": {
+   "schwenk_x_pct_s": 2.7,
+   "beschreibung": "ruhiger Schwenk mit der Figur"
+  },
+  "verfolgung": {
+   "schwenk_x_pct_s": 12.0,
+   "beschreibung": "schnelle Mitfahrt beim Rennen (90. Perzentil)"
+  },
+  "sprung": {
+   "dauer": 14,
+   "beschreibung": "Sprung auf neuen Ausschnitt, 0,47 s"
+  },
+  "schock": {
+   "dauer": 10,
+   "beschreibung": "harter Sprung in die Grossaufnahme, 0,33 s"
+  },
+  "wackler_leicht": {
+   "dauer": 8,
+   "ausschlag_pct": 0.5,
+   "beschreibung": "Klopfen, Schritt"
+  },
+  "wackler_stark": {
+   "dauer": 18,
+   "ausschlag_pct": 1.5,
+   "beschreibung": "Einschlag, Zug, Sturz"
+  }
+ }
+}

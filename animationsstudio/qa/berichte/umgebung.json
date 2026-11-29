@@ -1,0 +1,64 @@
+{
+ "zeit": "2026-11-28 23:58:54",
+ "blender": "5.2.5 LTS",
+ "blender_version": [
+  5,
+  2,
+  5
+ ],
+ "python": "3.13.13",
+ "hintergrundmodus": true,
+ "plattform": "linux",
+ "kerne": 4,
+ "ffmpeg": "/usr/bin/ffmpeg",
+ "ffprobe": "/usr/bin/ffprobe",
+ "schriften_vorhanden": [
+  "SourceCodePro-Bold.ttf",
+  "SourceSans3-Black.ttf",
+  "SourceSans3-Bold.ttf"
+ ],
+ "bibliothek_beschreibbar": true,
+ "erweiterungen_aktiv": [
+  "bl_pkg",
+  "cycles",
+  "io_anim_bvh",
+  "io_curve_svg",
+  "io_mesh_uv_layout",
+  "io_scene_fbx",
+  "io_scene_gltf2",
+  "pose_library"
+ ],
+ "engines": {
+  "EEVEE": {
+   "ok": true,
+   "kennung": "BLENDER_EEVEE",
+   "erstes_bild_s": 3.27,
+   "folgebild_s": 1.61,
+   "aufloesung": "540x960 (Entwurf)"
+  },
+  "CYCLES": {
+   "ok": true,
+   "kennung": "CYCLES",
+   "erstes_bild_s": 1.94,
+   "folgebild_s": 1.68,
+   "aufloesung": "540x960 (Entwurf)"
+  },
+  "WORKBENCH": {
+   "ok": true,
+   "kennung": "BLENDER_WORKBENCH",
+   "erstes_bild_s": 0.29,
+   "folgebild_s": 0.23,
+   "aufloesung": "540x960 (Entwurf)"
+  }
+ },
+ "grafik": {
+  "schnittstelle": "OPENGL",
+  "hersteller": "Mesa",
+  "geraet": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "version": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+  "software_rendering": true
+ },
+ "urteil": [
+  "Hinweis: keine Grafikkarte – EEVEE rechnet auf dem Prozessor. Fuer ganze Videos ist das langsam (siehe Renderzeiten)."
+ ]
+}

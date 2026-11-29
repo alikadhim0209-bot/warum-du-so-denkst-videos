@@ -1,0 +1,7 @@
+__pycache__/
+*.blend1
+projekte/*/bilder_*/
+projekte/*/render/
+qa/berichte/*.png
+# Standbilder aus fremden Referenzvideos bleiben lokal (oeffentliches Repository)
+docs/bilder_referenz/

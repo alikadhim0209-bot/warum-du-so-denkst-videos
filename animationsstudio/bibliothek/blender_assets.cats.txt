@@ -1,0 +1,18 @@
+# This is an Asset Catalog Definition file for Blender.
+#
+# Empty lines and lines starting with `#` will be ignored.
+# The first non-ignored line should be the version indicator.
+# Other lines are of the format "UUID:catalog/path/for/assets:simple catalog name"
+
+VERSION 1
+
+29795c8f-c2b8-5c0f-82ef-80daea444672:Figuren:Figuren
+6935cd39-dc06-5928-a61c-d1da4b29ed7e:Gesichter:Gesichter
+afc5ebd4-467e-5420-a0bc-341cd64bf344:Bewegungen:Bewegungen
+1d23fb06-53b2-5ae7-84e6-57070ff16d72:Objekte:Objekte
+ef92a24c-0f9a-54a3-8123-5fa75fa6a4f8:Fahrzeuge:Fahrzeuge
+f5e1ee80-1dfa-53f6-af4e-88ecc06788ff:Kulissen:Kulissen
+e492c606-995d-5d2c-9c3a-52f96683b83c:Materialien:Materialien
+ccba3e3f-4481-5ea1-b938-ef8d4bd24a8d:Kamera:Kamera
+c866f1af-471c-57aa-a1e8-436aceb9e5c3:Licht:Licht
+2cbcbde7-c078-540d-8e05-b9b8fd1569b8:Ton:Ton

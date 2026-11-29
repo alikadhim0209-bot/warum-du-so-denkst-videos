@@ -1,0 +1,87 @@
+{
+ "erklaerung": "Ein Ausdruck blendet eine feste Auswahl von Gesichtselementen ein. Wechsel erfolgen schlagartig (Referenz).",
+ "elemente": [
+  "Auge.L",
+  "Auge.R",
+  "Auge_Zu.L",
+  "Auge_Zu.R",
+  "Auge_Zu2.L",
+  "Auge_Zu2.R",
+  "Braue.L",
+  "Braue.R",
+  "Gesicht",
+  "Mund_Laecheln",
+  "Mund_Linie",
+  "Mund_O",
+  "Mund_Sorge",
+  "Pupille.L",
+  "Pupille.R",
+  "Ringauge.L",
+  "Ringauge.R",
+  "Ringauge_Weiss.L",
+  "Ringauge_Weiss.R",
+  "Schweiss"
+ ],
+ "ausdruecke": {
+  "neutral": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Mund_Linie"
+   ]
+  },
+  "sorge": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_Sorge"
+   ],
+   "brauen": 16
+  },
+  "angst": {
+   "zeigen": [
+    "Ringauge.L",
+    "Ringauge.R",
+    "Pupille.L",
+    "Pupille.R",
+    "Mund_O",
+    "Schweiss"
+   ]
+  },
+  "staunen": {
+   "zeigen": [
+    "Ringauge.L",
+    "Ringauge.R",
+    "Pupille.L",
+    "Pupille.R",
+    "Mund_O"
+   ]
+  },
+  "augen_zu": {
+   "zeigen": [
+    "Auge_Zu.L",
+    "Auge_Zu.R",
+    "Mund_Sorge"
+   ]
+  },
+  "laecheln": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Mund_Laecheln"
+   ]
+  },
+  "ernst": {
+   "zeigen": [
+    "Auge.L",
+    "Auge.R",
+    "Braue.L",
+    "Braue.R",
+    "Mund_Linie"
+   ],
+   "brauen": -14
+  }
+ }
+}

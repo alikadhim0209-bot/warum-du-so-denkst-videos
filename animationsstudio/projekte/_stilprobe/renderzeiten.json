@@ -1,0 +1,22 @@
+{
+ "rechner": "4 Prozessorkerne, keine Grafikkarte",
+ "gang": {
+  "schritte_pro_s": 1.34,
+  "tempo": 1.01,
+  "streifen": "AN_Gehen"
+ },
+ "EEVEE": {
+  "final_1080x1920_totale_s": 11.38,
+  "final_1080x1920_nah_s": 7.81,
+  "entwurf_540x960_s_pro_bild": 1.66,
+  "entwurf_bilder": 105,
+  "hochrechnung_175s_video_final_stunden": 14.0
+ },
+ "CYCLES": {
+  "final_1080x1920_totale_s": 29.86,
+  "final_1080x1920_nah_s": 25.28,
+  "entwurf_540x960_s_pro_bild": 2.49,
+  "entwurf_bilder": 12,
+  "hochrechnung_175s_video_final_stunden": 40.2
+ }
+}

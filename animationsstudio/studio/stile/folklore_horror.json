@@ -1,0 +1,114 @@
+{
+  "name": "folklore_horror",
+  "titel": "Folklore-Horror-Short (Papierpuppen-Stil)",
+  "quelle": "3 Referenzvideos (Pocong / Hachishakusama / Teke Teke), vermessen am 28.11.2026 mit qa/videometrik.py und qa/audiometrik.py",
+  "hinweis": "Jeder Wert ist als gemessen (g) oder geschaetzt (s) markiert. Bereiche sind [kleinster, groesster] Wert der drei Referenzen.",
+
+  "format": {"breite": 1080, "hoehe": 1920, "fps": 30, "dauer_s": [172, 178], "referenz_dateien": "720x1280, 30 fps, H.264 ~0,44-0,48 Mbit/s (g)"},
+
+  "schnitt": {
+    "szenen": [29, 36],
+    "szenendauer_median_s": [3.9, 6.0],
+    "szenendauer_max_s": [11.7, 14.9],
+    "anteil_harte_schnitte": [0.21, 0.37],
+    "abblende": {"bilder_raus": 4, "bilder_rein": 4, "resthelligkeit": 0.25, "art": "linear, erreicht kein volles Schwarz (g)"},
+    "einstellungen": [36, 47],
+    "einstellung_median_s": [2.7, 3.5],
+    "schlussblende_s": 0.5
+  },
+
+  "kamera": {
+    "sprung": {"bilder_median": 14, "bilder": [10, 35], "zoomfaktor": [0.19, 4.15], "pro_video": [7, 18], "kurve": "weich ein und aus"},
+    "drift": {
+      "push_in_pct_s": {"q25": 1.1, "median": 3.0, "q75": 6.0, "q90": 8.0},
+      "anteil_push_in": [0.33, 0.70],
+      "anteil_pull_out": [0.07, 0.14],
+      "anteil_statisch": [0.09, 0.47],
+      "anteil_schwenk": [0.35, 0.58]
+    },
+    "schwenk_pct_breite_s": {"median": 2.7, "q90": 12.4},
+    "wackler": {"pro_video": [6, 8], "ausschlag_pct_breite": [0.3, 1.8], "bilder": [5, 24]},
+    "parallaxe_ferne_ebene": [0.57, 0.81],
+    "zoom_ohne_parallaxe": "langsame Zooms skalieren alle Ebenen gleich (Abweichung < 2 %, g)",
+    "kein_kippen": "keine Kameradrehung gemessen (Rotation < 0,1 Grad, g)"
+  },
+
+  "bild": {
+    "helligkeit_mittel_0_255": [65, 94],
+    "anteil_dunkler_bilder": [0.21, 0.66],
+    "kantendichte_median": [0.029, 0.050],
+    "korn_std_0_255": [0.49, 0.52],
+    "korn": "praktisch keins, statisch (Korrelation ueber 5 Bilder 0,94-0,98, g)",
+    "umgebungsbewegungen_pro_szene": "3-6 unabhaengige (Wedeln, Flackern, Partikel, Rauch, Uhrzeiger), aus Bewegungskarten (g)"
+  },
+
+  "figur_hauptfigur": {
+    "einheit": "Anteil der Koerperhoehe H (ohne Bommel)",
+    "kopf_durchmesser": 0.41,
+    "muetze_anteil_am_kopf": 0.42,
+    "haarband_hoehe": 0.033,
+    "schal_hoehe": 0.06,
+    "mantel_hoehe": 0.28,
+    "mantel_breite": 0.30,
+    "beine_mit_schuhen": 0.24,
+    "bommel_durchmesser": 0.10,
+    "kontur_kopf": 0.013,
+    "gesicht_versatz_bei_blick": 0.2,
+    "messung": "Farbprofil der Mittelspalte, Ref2 22,0 s, Figur 212 px hoch; gegengeprueft in Ref1 141,9 s und Ref3 27,0 s (g, +-0,02)",
+    "erwachsene": {"hoehe_relativ_zum_kind": [1.05, 1.12], "kopf_durchmesser": [0.27, 0.30], "messung": "aus Bildausschnitt Ref1 141,9 s (s, +-0,03)"}
+  },
+
+  "bewegung": {
+    "gehen": {"schritte_pro_s": 1.33, "wippen_pct_hoehe": 1.9, "bein_ausschlag_grad": 27, "messung": "Ref2 20,0-24,5 s (g); Ausschlag aus Bildstreifen (s)"},
+    "mimik": "schlagartiger Wechsel zwischen festen Ausdruecken, kein Lippen-Sync, kein Blinzeln in 4 geprueften Passagen (zus. ~13 s, g)",
+    "bildrate_animation": "volle 30 Bilder/s, weich interpoliert (identische Folgebilder < 0,4 %, g)"
+  },
+
+  "farben": {
+    "figur": {
+      "kopf": "#f1eee6", "kontur": "#151515", "muetze": "#dba227", "muetze_bund": "#c58f1f", "bommel": "#efe9dc", "haar": "#151515",
+      "schal": "#d13b2e", "mantel": "#2b4f8e", "aermel": "#26457f", "reissverschluss": "#e8e4da", "hand": "#f1eee6",
+      "hose": "#1f2638", "schuh": "#101010", "mund_offen": "#3a1418", "schweiss": "#7fb2e0",
+      "haut_hell": "#e8c9a8", "haut_mittel": "#b9814f", "haut_dunkel": "#8a5a34"
+    },
+    "tag": {"himmel_oben": "#7ca1b4", "himmel_unten": "#a2c6d9", "boden": "#786f55", "boden_dunkel": "#554f3c", "gruen": "#5a8746", "dach": "#7f442a", "wand": "#e1c39d", "fern": "#58728c"},
+    "daemmerung": {"himmel_oben": "#61494d", "himmel_unten": "#895b57", "boden": "#3f363f", "silhouette": "#2a272c", "fenster": "#e8a85a", "fern": "#533f4b"},
+    "nacht": {"himmel_oben": "#070f23", "himmel_unten": "#11212f", "boden": "#232c34", "silhouette": "#0d161e", "mitte": "#202a43", "akzent_lampe": "#c0cad5", "fenster": "#f3c56f"},
+    "innen_warm": {"wand": "#7d4e35", "wand_dunkel": "#5a3f2b", "boden": "#34291b", "lampe": "#dcbc75", "holz": "#9f603c"},
+    "innen_nacht": {"wand": "#2f2e3a", "wand_dunkel": "#222228", "boden": "#1d1a17", "akzent": "#895b44"},
+    "legende": {"papier": "#ded4be", "papier_dunkel": "#bcb29d", "tusche": "#241f1a", "gold": "#bf984c", "rot": "#b43c2e", "blau": "#405e8e"},
+    "titelkarte": {
+      "pocong": {"grund": "#0e2023", "akzent": "#fdd264"},
+      "hachishakusama": {"grund": "#2f1214", "akzent": "#ff6345"},
+      "teketeke": {"grund": "#121d32", "akzent": "#fa7e82"},
+      "gefahrenleiste": ["#36b647", "#eeb917", "#fb7d6c"], "schrift": "#d2cfc6"
+    }
+  },
+
+  "licht": {
+    "erklaerung": "umgebung = Farbe, mit der alle Papierfarben multipliziert werden (Tag = 1). Lokale Lampen kommen dazu.",
+    "stimmungen": {
+      "tag":            {"umgebung": [1.00, 1.00, 1.00], "dunst": "#a2c6d9", "dunst_staerke": 0.35, "beleg": "Ref2 22 s Gesicht #ede9df (g)"},
+      "daemmerung_blau": {"umgebung": [0.59, 0.62, 0.74], "dunst": "#555d7a", "dunst_staerke": 0.45, "beleg": "Ref3 63 s Gesicht #8c90a4 (g)"},
+      "daemmerung_rosa": {"umgebung": [0.72, 0.60, 0.62], "dunst": "#895b57", "dunst_staerke": 0.45, "beleg": "aus Palette Ref1 50 s abgeleitet (s)"},
+      "nacht":          {"umgebung": [0.34, 0.38, 0.60], "dunst": "#11212f", "dunst_staerke": 0.60, "beleg": "Ref3 105 s Gesicht #4e5985 (g)"},
+      "innen_warm":     {"umgebung": [0.78, 0.60, 0.44], "dunst": "#5a3f2b", "dunst_staerke": 0.0, "beleg": "aus Palette Ref2 90 s abgeleitet (s)"},
+      "innen_dunkel":   {"umgebung": [0.31, 0.32, 0.36], "dunst": "#1d1a17", "dunst_staerke": 0.0, "beleg": "Ref1 123 s Gesicht #494a51 (g)"}
+    },
+    "schatten": "nur weiche Bodenellipse unter Figuren, keine Schlagschatten auf Waenden (g aus Sichtung)",
+    "lichtformen": ["Schein (Kreisverlauf) um Lampen und Fenster", "Lichtkegel (Taschenlampe, Laterne) mit hellerem Schnee/Staub im Kegel", "Randlicht als helle Kontur auf der Lichtseite", "Nebelband am Boden"]
+  },
+
+  "ton": {
+    "lautheit_lufs": [-17.2, -15.4],
+    "lautheitsumfang_lu": [3.7, 4.2],
+    "stereo_korrelation": [0.95, 0.97],
+    "sprache": {"woerter": [409, 413], "woerter_pro_min": [141.8, 143.2], "pause_nach_satz_s": [0.79, 0.86], "pause_nach_komma_s": [0.40, 0.44], "grundton_hz": [102, 107], "einsatz_s": [0.48, 0.50]},
+    "bett": {"abstand_zur_stimme_in_pausen_db": [6.1, 9.5], "abstand_gesamt_nach_trennung_db": [9.7, 10.7], "energie_unter_120hz": [0.56, 0.80], "sub_grundton_hz": [43, 73],
+             "charakter": "rhythmuslose Moll-Flaeche mit dissonantem Halbton (Ref1 D-F-A + Dis, Ref2 G/A/D + Gis/Dis, Ref3 E-H + F), kein Puls (Autokorrelation <= 0,23) (g)",
+             "verlauf": "in ruhigen Passagen fast weg (bis -51 dB), im Hoehepunkt bis auf 0-7 dB an die Stimme heran (g)"},
+    "effekte": {"deutliche_akzente_pro_video": [17, 24], "deutliche_akzente_pro_10s": [0.97, 1.35], "ereignisgruppen_pro_video": [36, 69], "abstand_median_s": [6.5, 10.2],
+                "hinweis": "gemessen an der mit Demucs von der Stimme getrennten Spur; leise Ereignisse koennen Stimmreste enthalten"},
+    "stille_loecher": "0,2-0,9 s vor Schockzeilen (Ref2: 14, Ref3: 2, Ref1: 0 gemessen)"
+  }
+}

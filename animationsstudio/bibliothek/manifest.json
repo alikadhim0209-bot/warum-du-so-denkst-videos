@@ -1,0 +1,146 @@
+{
+ "erzeugt": "2026-11-29 03:01:24",
+ "blender": "5.2.5 LTS",
+ "stil": "folklore_horror",
+ "materialien": {
+  "MA_Papier_Figur_Kopf": "#f1eee6",
+  "MA_Papier_Figur_Kontur": "#151515",
+  "MA_Papier_Figur_Muetze": "#dba227",
+  "MA_Papier_Figur_MuetzeBund": "#c58f1f",
+  "MA_Papier_Figur_Bommel": "#efe9dc",
+  "MA_Papier_Figur_Haar": "#151515",
+  "MA_Papier_Figur_Schal": "#d13b2e",
+  "MA_Papier_Figur_Mantel": "#2b4f8e",
+  "MA_Papier_Figur_Aermel": "#26457f",
+  "MA_Papier_Figur_Reissverschluss": "#e8e4da",
+  "MA_Papier_Figur_Hand": "#f1eee6",
+  "MA_Papier_Figur_Hose": "#1f2638",
+  "MA_Papier_Figur_Schuh": "#101010",
+  "MA_Papier_Figur_MundOffen": "#3a1418",
+  "MA_Papier_Figur_Schweiss": "#7fb2e0",
+  "MA_Papier_Figur_HautHell": "#e8c9a8",
+  "MA_Papier_Figur_HautMittel": "#b9814f",
+  "MA_Papier_Figur_HautDunkel": "#8a5a34",
+  "MA_Papier_Tag_HimmelOben": "#7ca1b4",
+  "MA_Papier_Tag_HimmelUnten": "#a2c6d9",
+  "MA_Papier_Tag_Boden": "#786f55",
+  "MA_Papier_Tag_BodenDunkel": "#554f3c",
+  "MA_Papier_Tag_Gruen": "#5a8746",
+  "MA_Papier_Tag_Dach": "#7f442a",
+  "MA_Papier_Tag_Wand": "#e1c39d",
+  "MA_Papier_Tag_Fern": "#58728c",
+  "MA_Papier_Daemmerung_HimmelOben": "#61494d",
+  "MA_Papier_Daemmerung_HimmelUnten": "#895b57",
+  "MA_Papier_Daemmerung_Boden": "#3f363f",
+  "MA_Papier_Daemmerung_Silhouette": "#2a272c",
+  "MA_Papier_Daemmerung_Fenster": "#e8a85a",
+  "MA_Papier_Daemmerung_Fern": "#533f4b",
+  "MA_Papier_Nacht_HimmelOben": "#070f23",
+  "MA_Papier_Nacht_HimmelUnten": "#11212f",
+  "MA_Papier_Nacht_Boden": "#232c34",
+  "MA_Papier_Nacht_Silhouette": "#0d161e",
+  "MA_Papier_Nacht_Mitte": "#202a43",
+  "MA_Papier_Nacht_AkzentLampe": "#c0cad5",
+  "MA_Papier_Nacht_Fenster": "#f3c56f",
+  "MA_Papier_InnenWarm_Wand": "#7d4e35",
+  "MA_Papier_InnenWarm_WandDunkel": "#5a3f2b",
+  "MA_Papier_InnenWarm_Boden": "#34291b",
+  "MA_Papier_InnenWarm_Lampe": "#dcbc75",
+  "MA_Papier_InnenWarm_Holz": "#9f603c",
+  "MA_Papier_InnenNacht_Wand": "#2f2e3a",
+  "MA_Papier_InnenNacht_WandDunkel": "#222228",
+  "MA_Papier_InnenNacht_Boden": "#1d1a17",
+  "MA_Papier_InnenNacht_Akzent": "#895b44",
+  "MA_Papier_Legende_Papier": "#ded4be",
+  "MA_Papier_Legende_PapierDunkel": "#bcb29d",
+  "MA_Papier_Legende_Tusche": "#241f1a",
+  "MA_Papier_Legende_Gold": "#bf984c",
+  "MA_Papier_Legende_Rot": "#b43c2e",
+  "MA_Papier_Legende_Blau": "#405e8e",
+  "MA_Leucht_Fenster_Warm": "#f3c56f",
+  "MA_Leucht_Lampe_Kalt": "#f4f8ff",
+  "MA_Leucht_Mond": "#e9edf2",
+  "MA_Leucht_Stern": "#dfe6f5",
+  "MA_Schein_Lampe_Warm": "#ffd9a0",
+  "MA_Schein_Lampe_Kalt": "#dfe8ff",
+  "MA_Schein_Kegel_Kalt": "#dfe8ff",
+  "MA_Schein_Kegel_Warm": "#ffe2b0",
+  "MA_Schatten_Boden": "",
+  "MA_Nebel_Nacht": "#aab8dd",
+  "MA_Himmel_Tag": "#a2c6d9",
+  "MA_Himmel_Daemmerung": "#895b57",
+  "MA_Himmel_Nacht": "#11212f"
+ },
+ "figuren": {
+  "Erzaehler": {
+   "fingerabdruck": "28d48aabc0f80314",
+   "masse": {
+    "koerperhoehe_soll": 1.3,
+    "hoehe_ist": 1.339,
+    "kopf_durchmesser": 0.41,
+    "mantel_breite": 0.3,
+    "mantel_hoehe": 0.3,
+    "beine_mit_schuhen": 0.235,
+    "fuss_ueber_boden_m": 0.0
+   },
+   "teile": 51,
+   "ausdruecke": [
+    "angst",
+    "augen_zu",
+    "ernst",
+    "laecheln",
+    "neutral",
+    "sorge",
+    "staunen"
+   ]
+  }
+ },
+ "bewegungen": {
+  "AN_Stehen": {
+   "laenge": 90,
+   "schleife": true
+  },
+  "AN_Gehen": {
+   "laenge": 45,
+   "schleife": true
+  },
+  "AN_Rennen": {
+   "laenge": 20,
+   "schleife": true
+  },
+  "AN_Zeigen": {
+   "laenge": 12,
+   "schleife": false
+  },
+  "AN_Erschrecken": {
+   "laenge": 14,
+   "schleife": false
+  }
+ },
+ "objekte": [
+  "PR_Laterne_Kalt",
+  "PR_Zaun_Holz"
+ ],
+ "kulissen": [
+  "EN_Haus_Einfach",
+  "EN_Haus_Nacht",
+  "EN_Baum_Rund",
+  "EN_Gras_Bueschel"
+ ],
+ "licht": {
+  "lampen": [
+   "LT_Lampe_Warm",
+   "LT_Lampe_Kalt"
+  ],
+  "stimmungen": [
+   "daemmerung_blau",
+   "daemmerung_rosa",
+   "innen_dunkel",
+   "innen_warm",
+   "nacht",
+   "tag"
+  ]
+ },
+ "fahrzeuge": [],
+ "dauer_s": 0.7
+}
