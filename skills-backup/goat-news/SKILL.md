@@ -11,16 +11,16 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 **Der feste 3D-Stil aus CLAUDE.md Abschnitt 7 gilt hier NICHT.** Für TradingGoat gilt seit 29.11.2026 der **News-Look** (Ali hat Börsennews-Reels als Vorlage geschickt): heller Studio-Hintergrund mit grauer Strichzeichnung (Börse/Skyline), LIVE-Intro-Karte (Sonnenuntergang, Börsengebäude, gelbe Schlagzeile, Laufband) = erstes Bild/Thumbnail, helle Kopfzeile „Trading.Goat · BÖRSENNEWS Datum“, Glas-Karten mit echten Kursen und grün/roten Prozent-Schildern oben, Goat unten mittig mit wechselnder Größe (klein ↔ nah), ein gelbes Wort über dem Kopf. Der Goat selbst bleibt (roter Anzug, Sonnenbrille, Mikro). Nur Aufbau/Stil der Vorlage übernehmen, nie deren Figur, Logo oder Texte. Der alte Penthouse-Rahmen (`Shell.tsx`) nur noch, wenn Ali ihn ausdrücklich will.
 
 ## Feste Regeln (von Ali, alle verbindlich)
-- **Länge:** fertiges Video **höchstens 25 s**, Skript 55–60 Wörter. „Alles muss kurz sein.“
+- **Länge:** fertiges Video **höchstens 25 s**, Skript 50–58 Wörter. „Alles muss kurz sein.“
 - **Hook:** erster Satz ist Schock mit Zahl oder Ereignis („Bitcoin hat die Hälfte verloren!“, „Rund sechs Prozent minus. An einem einzigen Tag!“, „Panik bei KI-Aktien! Und dann das.“).
 - **Themen:** wirklich krasse aktuelle Börsen- und Länder-News (Crash, Rekord, Lieferstopp, Stellenabbau, Zinsen, Zölle, Krypto). Höchstens 3 Punkte pro Video.
-- **Schluss:** Frage an die Zuschauer („Rekord oder Falle? Schreib's in die Kommentare.“), dann „Keine Anlageberatung.“ Danach kommt die Endkarte (Trading.Goat + FOLGEN) automatisch.
+- **Schluss (Ali 29.11.):** Das Video endet mit der Frage an die Zuschauer („Rekord oder Falle? Schreib's in die Kommentare.“). Der Goat sagt **nicht** mehr „Keine Anlageberatung“, das steht nur als Text (Fußzeile, Endkarte, Caption). Die Endkarte zeigt „Keine Anlageberatung / Trading.Goat“ **ohne „+ FOLGEN“-Knopf** und ohne „Folge N“ in der Kopfzeile. In `TN.tsx` `disc: endAt(WJ)` (aus `NewsParts`), in `audio_news.py` statt `("Keine", n)` den Wechsel `("__END__", 0)`.
 - **Stimme (ab 29.11.2026):** ElevenLabs **Jones – News Anchor** (Ali nennt sie „Jonas“), `voice_id ixLmwctSy5pm2K22a9tV`, Modell `eleven_v4`, `generations_count: 1`. Moderator, der über Trading redet: sachlich, aber **mit etwas Gefühl**. Tags: `[excited]` vor Hook und guten Zahlen, `[confident]` für Überleitungen, `[serious]` bei Verlusten, `[surprised]` bei Rekorden, `[curious]` bei der Schlussfrage, `[calm]` vor „Keine Anlageberatung“. Danach Pausen kürzen und `atempo` 1.12, bis die Stimme ≤ 24 s ist (~470 Credits pro Video). Leo (`iQ5dS7juUUF7zgIVf8ET`) nur noch, wenn Ali ihn ausdrücklich will.
 - **Gratis-Stimme zuerst** (edge-tts) und das Video zeigen. Ausnahme: Ali sagt „sofort hochladen“ oder nennt eine feste Uhrzeit. Dann direkt Jones und das im Abschluss sagen. Gratis-Stimme: `GOAT_VOICE=de-DE-ConradNeural GOAT_RATE=+18% python scripts/goatnews/vo.py tN`.
 - **Erstes Bild = Thumbnail** (Prop `thumb` in Shell): Schlagzeile, riesige Zahl, Chip, Goat mit offenem Mund, ohne Untertitel. In Metricool `videoCoverMilliseconds: 0` setzen.
 - **Titel sehr clickbait-lastig** (YouTube, TikTok, erste Caption-Zeile): ein Wort in GROSSBUCHSTABEN, ein Emoji, Schock oder Neugier-Lücke, z. B. „Das hat KEINER kommen sehen 😳 …“, „Bitcoin HALBIERT – …?!“. **Inhaltlich wahr:** „erwägt“ bleibt „will wohl …?!“, nie als Fakt.
 - **Fakten nur mit Quelle.** Zwei Quellen sind besser als eine. Was sich nicht prüfen lässt, fliegt raus. Die Fußzeile im Video nennt die Quellen und den Stand. Kurven sind „schematisch“, wenn sie keine echten Daten zeigen.
-- **Compliance:** „Keine Anlageberatung“ im Video und in der Caption. Keine Kauf- oder Verkaufsempfehlung.
+- **Compliance:** „Keine Anlageberatung“ als Text im Video (Fußzeile + Endkarte) und in der Caption, aber nicht gesprochen. Keine Kauf- oder Verkaufsempfehlung.
 - **Ton:** Stimme vorn, Effekte −4,3 dB, Ding −10 dB, Ducking, −14 LUFS. Musik nur Mixkit oder Pixabay, mit Hochpass 130 Hz (Bass ist auf dem Handy unhörbar). Abstand Musik zu Stimme **10–16 dB**. **Nie YevhenAstafiev** (Content-ID-Sperre).
 - **Jede Sekunde ein Ereignis** (Geräusch oder Einblendung). Erledigt das Ton-Skript automatisch über `extra.json` (Lücken > 0,9 s werden gefüllt).
 - **Goat exakt mittig** (x = 540), nichts abgeschnitten, Texte nicht über die Kopfzeile.
@@ -84,3 +84,8 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 
 ## Sicherung
 - Kopie dieser Anleitung liegt im Repo `warum-du-so-denkst-videos` unter `skills-backup/goat-news/SKILL.md`. Nach jeder Änderung an dieser Datei dorthin kopieren, committen und pushen.
+
+## Format „Finanz-Frage“ (zwei Goats, ab 29.11.2026)
+- Weißer Frage-Goat (Look `weiss`, `brille={false}`, blauer Anzug, ohne Mikro, Posen `qidle/qask/qthink/qshock/qhappy`) links, Trading Goat rechts erklärt. Rahmen `ShellDuo.tsx`, Vorlage `T12.tsx` (Leerverkauf), Skript als Zeilen in `scripts/goatnews/tN.json` (`["Q", "…"]`/`["A", "…"]`).
+- Stimmen: `python scripts/goatnews/vo_duo.py tN` (gratis: Q = Florian, A = Conrad), dann `lipsync.py tN`. Mit fertigen MP3s je Zeile: `vo_duo.py tN <ordner>` (line_0.mp3 …). Stimme für den weißen Goat bei ElevenLabs ist noch nicht ausgesucht.
+- Kurz halten (≤ 20 s), 3 Fragen, Beispielzahlen „vereinfacht“ in der Fußzeile.
