@@ -25,12 +25,18 @@ class Bau:
         self.wurzel["studio_typ"] = "monster"
         self.wurzel["studio_figur"] = name
 
-    def teil(self, key, umrisse, mat):
+    def teil(self, key, umrisse, mat, art=None, auge=None):
+        """art kennzeichnet, was das Teil ist ('gesicht', 'augapfel', 'iris', 'pupille', 'augenring', 'falten'),
+        auge nennt das Auge, zu dem es gehoert. Die Szenenpruefung misst daran die Monster-Regeln der Style-Bible nach."""
         if umrisse and isinstance(umrisse[0][0], (int, float)):
             umrisse = [umrisse]
         self.n += 1
         o = F.flaechen(naming.name("CH", self.name, teil=key), umrisse, mat, (0.0, -self.schritt * self.n, 0.0), self.col)
         o.parent = self.wurzel
+        if art:
+            o["studio_teilart"] = art
+        if auge:
+            o["studio_auge"] = auge
         return o
 
     def mat(self, key, hexfarbe, leuchten=None, licht_anteil=1.0):
@@ -51,10 +57,15 @@ class Bau:
 
 def auge(b, key, cx, cz, r, iris=("#e6d27a", "#6b5a1c"), sklera=("#f3efd9", "#b9ad8c"), pupille=0.3, form="rund", adern=5,
          lidfarbe="#2a2520", glanz=True, unterlid=None, leuchten=None, seed=1):
-    """Ausgearbeitetes Auge: Lidrand, Augapfel mit Verlauf, Adern, Iris mit Strahlen, Pupille (rund / quer / hoch), Glanzpunkt."""
+    """Ausgearbeitetes Auge: Lidrand, Augapfel mit Verlauf, Adern, Iris mit Strahlen, Pupille, Glanzpunkt.
+
+    Stilregel fuer alle Monster (Vorgabe vom 29.11.2026, Vorbild Mittagsfrau): Augen RIESIG und weit aufgerissen –
+    der Augapfel ist rund um die Iris sichtbar –, die Pupille KLEIN (pupille 0.17–0.25 des Irisradius).
+    Richtwert fuer die Groesse: Augenradius = 0.26–0.30 der halben Kopfbreite.
+    """
     rnd = random.Random(seed)
-    b.teil(key + "_Lid", F.ellipse(r * 1.14, r * 1.06, 40, cx, cz), b.mat("Lid", lidfarbe))
-    b.teil(key + "_Weiss", F.ellipse(r, r * 0.93, 40, cx, cz), b.verlauf("Augapfel", sklera[0], sklera[1], "kreis", 2.4, leuchten=leuchten))
+    b.teil(key + "_Lid", F.ellipse(r * 1.14, r * 1.06, 40, cx, cz), b.mat("Lid", lidfarbe), auge=key)
+    b.teil(key + "_Weiss", F.ellipse(r, r * 0.93, 40, cx, cz), b.verlauf("Augapfel", sklera[0], sklera[1], "kreis", 2.4, leuchten=leuchten), art="augapfel", auge=key)
     if adern:
         ad = []
         for i in range(adern):
@@ -65,30 +76,30 @@ def auge(b, key, cx, cz, r, iris=("#e6d27a", "#6b5a1c"), sklera=("#f3efd9", "#b9
             p1 = ((p0[0] + p2[0]) / 2 + rnd.uniform(-1, 1) * r * 0.10, (p0[1] + p2[1]) / 2 + rnd.uniform(-1, 1) * r * 0.10)
             ad.append(F.band([p0, p1, p2], r * 0.05, 0.0))
             ad.append(F.band([p1, (p1[0] + rnd.uniform(-1, 1) * r * 0.2, p1[1] + rnd.uniform(-1, 1) * r * 0.2)], r * 0.03, 0.0))
-        b.teil(key + "_Adern", ad, b.mat("Ader", "#a8392f"))
+        b.teil(key + "_Adern", ad, b.mat("Ader", "#a8392f"), auge=key)
     ri = r * 0.56
-    b.teil(key + "_Iris", F.kreis(ri, 36, cx, cz), b.verlauf("Iris", iris[0], iris[1], "kreis", 2.6, leuchten=leuchten))
+    b.teil(key + "_Iris", F.kreis(ri, 36, cx, cz), b.verlauf("Iris", iris[0], iris[1], "kreis", 2.6, leuchten=leuchten), art="iris", auge=key)
     strahlen = [F.strich((cx + ri * 0.42 * math.cos(a), cz + ri * 0.42 * math.sin(a)), (cx + ri * 0.94 * math.cos(a), cz + ri * 0.94 * math.sin(a)), ri * 0.04)
                 for a in [2 * math.pi * i / 20 for i in range(20)]]
-    b.teil(key + "_Iris_Strahlen", strahlen, b.mat("Iris_Strahl", iris[1], leuchten=leuchten))
+    b.teil(key + "_Iris_Strahlen", strahlen, b.mat("Iris_Strahl", iris[1], leuchten=leuchten), auge=key)
     if form == "quer":
         pup = F.rundrechteck(ri * 1.55, ri * 0.46, ri * 0.2, 5, cx, cz)
     elif form == "hoch":
         pup = F.ellipse(ri * 0.24, ri * 0.92, 24, cx, cz)
     else:
         pup = F.kreis(ri * pupille, 24, cx, cz)
-    b.teil(key + "_Pupille", pup, b.mat("Pupille", "#050505", leuchten=0.0, licht_anteil=0.0))
+    b.teil(key + "_Pupille", pup, b.mat("Pupille", "#050505", leuchten=0.0, licht_anteil=0.0), art="pupille", auge=key)
     if glanz:
-        b.teil(key + "_Glanz", F.kreis(r * 0.085, 14, cx - r * 0.24, cz + r * 0.27), material.leucht(f"{b.name}_Glanz", "#ffffff", 1.0))
+        b.teil(key + "_Glanz", F.kreis(r * 0.085, 14, cx - r * 0.24, cz + r * 0.27), material.leucht(f"{b.name}_Glanz", "#ffffff", 1.0), auge=key)
     if unterlid:
-        b.teil(key + "_Unterlid", F.bogen(r * 1.10, 205, 335, r * 0.07, 14, cx, cz), b.mat("Unterlid", unterlid))
+        b.teil(key + "_Unterlid", F.bogen(r * 1.10, 205, 335, r * 0.07, 14, cx, cz), b.mat("Unterlid", unterlid), auge=key)
 
 
 def augenringe(b, key, cx, cz, r, schatten="#3b3340", linie="#55505a", deck=0.6, saecke=3, hell=None):
     """Augenringe: weicher dunkler Halbmond unter dem Auge und mehrere Tränensack-Falten darunter."""
-    b.teil(key + "_Ring", F.ellipse(r * 1.75, r * 1.05, 28, cx, cz - r * 1.05), b.fleck("Augenring", schatten, deck, 1.15))
+    b.teil(key + "_Ring", F.ellipse(r * 1.75, r * 1.05, 28, cx, cz - r * 1.05), b.fleck("Augenring", schatten, deck, 1.15), art="augenring")
     falten = [F.linse(F.bogenpunkte(cx, cz, r * (1.42 + 0.34 * k), 212 + 6 * k, 328 - 6 * k, 9, r * (1.30 + 0.36 * k)), r * (0.20 - 0.035 * k)) for k in range(saecke)]
-    b.teil(key + "_Saecke", falten, b.mat("Faltenlinie", linie))
+    b.teil(key + "_Saecke", falten, b.mat("Faltenlinie", linie), art="falten")
     if hell:
         b.teil(key + "_Wulst", [F.linse(F.bogenpunkte(cx, cz, r * (1.60 + 0.34 * k), 222, 318, 8, r * (1.48 + 0.36 * k)), r * 0.11) for k in range(saecke - 1)], b.mat("Faltenlicht", hell))
 
@@ -100,7 +111,7 @@ def kraehenfuesse(b, key, cx, cz, r, sx, linie="#55505a", anzahl=3):
         w = math.radians((k - (anzahl - 1) / 2) * 26)
         x0, z0 = cx + sx * r * 1.22, cz + r * 0.25 * math.sin(w)
         out.append(F.linse([(x0, z0), (x0 + sx * r * 0.95 * math.cos(w), z0 + r * 0.95 * math.sin(w))], r * 0.14))
-    b.teil(key + "_Faeltchen", out, b.mat("Faltenlinie", linie))
+    b.teil(key + "_Faeltchen", out, b.mat("Faltenlinie", linie), art="falten")
 
 
 def _ringe(stuetz, w0, anzahl, teile=8):
@@ -172,14 +183,14 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     # Kopf
     kopf = F.glatt([(0, 2.075), (0.07, 2.10), (0.122, 2.18), (0.142, 2.29), (0.125, 2.40), (0.07, 2.462), (0, 2.478), (-0.07, 2.462), (-0.125, 2.40), (-0.142, 2.29), (-0.122, 2.18), (-0.07, 2.10)], 8)
     b.teil("Kopf_Kontur", F.versatz(kopf, 0.006), b.mat("Kontur", "#3d3c34"))
-    b.teil("Kopf", kopf, b.verlauf("Gesicht", "#f6f4ea", "#a3a892", "kreis", 1.8, mitte=0.5))
+    b.teil("Kopf", kopf, b.verlauf("Gesicht", "#f6f4ea", "#a3a892", "kreis", 1.8, mitte=0.5), art="gesicht")
     for s, sx in (("L", 1), ("R", -1)):
         b.teil(f"Wange_{s}", F.ellipse(0.045, 0.075, 24, sx * 0.088, 2.185), b.fleck("Wange", "#788068", 0.55, 1.3))
         b.teil(f"Augenhoehle_{s}", F.ellipse(0.072, 0.064, 32, sx * 0.060, 2.303), b.fleck("Hoehle", "#2f2d27", 0.85, 1.15))
     for s_, sx in (("L", 1), ("R", -1)):
         augenringe(b, f"Auge_{s_}", sx * 0.060, 2.303, 0.037, schatten="#4a3f55", linie="#6c6870", deck=0.62, saecke=3, hell="#fbfaf2")
         kraehenfuesse(b, f"Auge_{s_}", sx * 0.060, 2.303, 0.037, sx, linie="#77756c")
-    b.teil("Lidfalten", [F.linse(F.bogenpunkte(sx * 0.060, 2.303, 0.052, 28, 152, 9, 0.047), 0.007) for sx in (1, -1)], b.mat("Lidfalte", "#57544c"))
+    b.teil("Lidfalten", [F.linse(F.bogenpunkte(sx * 0.060, 2.303, 0.052, 28, 152, 9, 0.047), 0.007) for sx in (1, -1)], b.mat("Lidfalte", "#57544c"), art="falten")
     auge(b, "Auge_L", 0.060, 2.303, 0.037, iris=("#efdc86", "#7a671f"), pupille=0.24, adern=6, lidfarbe="#1f1c18", unterlid="#b78a82", seed=4)
     auge(b, "Auge_R", -0.060, 2.303, 0.037, iris=("#efdc86", "#7a671f"), pupille=0.24, adern=6, lidfarbe="#1f1c18", unterlid="#b78a82", seed=9)
     b.teil("Nase", [F.ellipse(0.0068, 0.0048, 10, sx * 0.0135, 2.212) for sx in (1, -1)] + [F.band([(0.005, 2.295), (0.010, 2.25), (0.003, 2.226)], 0.004, 0.002)], b.mat("Nasenlinie", "#6f7362"))
@@ -194,7 +205,7 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     falten += [F.linse([(sx * 0.118, 2.262), (sx * 0.101, 2.218), (sx * 0.108, 2.172)], 0.0045) for sx in (1, -1)]                                       # eingefallene Wangen
     falten += [F.linse([(-0.036, 2.119), (0.0, 2.111), (0.036, 2.119)], 0.0045), F.linse([(-0.022, 2.098), (0.0, 2.093), (0.022, 2.098)], 0.0035)]        # Kinn
     falten += [F.linse([(mx, 2.153 + 0.02 * abs(mx)), (mx * 1.04, 2.166 + 0.02 * abs(mx))], 0.0028) for mx in (-0.058, -0.042, -0.026, -0.010, 0.006, 0.022, 0.038, 0.054)]   # Lippenfaeltchen
-    b.teil("Falten", falten, b.mat("Faltenlinie", "#7f8274"))
+    b.teil("Falten", falten, b.mat("Faltenlinie", "#7f8274"), art="falten")
     b.teil("Halsfalten", [F.linse([(-0.040, z), (0.0, z - 0.006), (0.040, z)], 0.0045) for z in (2.045, 2.012, 1.980)], b.mat("Hautlinie", "#949a86"))
     # Haar vorn: Mittelscheitel, lange Vorhaenge, lose Straehnen ueber dem Gesicht
     vorn = []
@@ -224,7 +235,7 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
 
 # ====================================================================== KRAMPUS
 def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
-    """Gehoernter Begleiter des Nikolaus: zotteliges Fell, Hufe, Ziegenaugen, lange rote Zunge, Rute, Glocken und Kette. Hoehe 2,45 m (mit Hoernern 3,25 m)."""
+    """Gehoernter Begleiter des Nikolaus: zotteliges Fell, Hufe, riesige gluehende Augen, lange rote Zunge, Rute, Glocken und Kette. Hoehe 2,45 m (mit Hoernern 3,25 m)."""
     b = Bau(name, eigen=0.22)
     fd, fh = "#15110e", "#35281f"
     rnd = random.Random(7)
@@ -285,34 +296,32 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
         b.teil(f"Horn_{s}", F.band(horn, 0.135, 0.0, 8), b.verlauf("Horn", "#2a231d", "#c9bc9e", "hoch", 1.3, leuchten=0.3))
         b.teil(f"Horn_Rillen_{s}", _ringe(horn, 0.135, 10), b.mat("Hornrille", "#1b1612"))
     gesicht = F.glatt([(0, 1.85), (0.09, 1.87), (0.165, 1.97), (0.20, 2.12), (0.205, 2.27), (0.15, 2.40), (0.06, 2.45), (0, 2.455), (-0.06, 2.45), (-0.15, 2.40), (-0.205, 2.27), (-0.20, 2.12), (-0.165, 1.97), (-0.09, 1.87)], 6)
-    b.teil("Gesicht", gesicht, b.verlauf("Haut", "#6f5443", "#1e1511", "kreis", 1.5, mitte=0.55))
+    b.teil("Gesicht", gesicht, b.verlauf("Haut", "#6f5443", "#1e1511", "kreis", 1.5, mitte=0.55), art="gesicht")
     for s, sx in (("L", 1), ("R", -1)):
-        b.teil(f"Augenhoehle_{s}", F.ellipse(0.085, 0.07, 24, sx * 0.097, 2.215), b.fleck("Hoehle", "#090605", 0.9, 1.0))
+        b.teil(f"Augenhoehle_{s}", F.ellipse(0.108, 0.096, 28, sx * 0.105, 2.228), b.fleck("Hoehle", "#090605", 0.9, 1.0))
     dunkel_f, hell_f = "#0d0806", "#8f6d58"
     for s, sx in (("L", 1), ("R", -1)):
-        augenringe(b, f"Auge_{s}", sx * 0.097, 2.215, 0.041, schatten="#070303", linie=dunkel_f, deck=0.8, saecke=3, hell=hell_f)
-        kraehenfuesse(b, f"Auge_{s}", sx * 0.097, 2.215, 0.041, sx, linie=dunkel_f, anzahl=4)
-    furchen = [F.linse([(-0.125, z + 0.020), (-0.055, z + 0.002), (0.0, z - 0.016), (0.055, z + 0.002), (0.125, z + 0.020)], 0.011) for z in (2.335, 2.372, 2.408)]      # Stirnfurchen
-    furchen += [F.linse([(sx * 0.012, 2.232), (sx * 0.020, 2.268), (sx * 0.013, 2.305)], 0.010) for sx in (1, -1)]                                                 # Zornesfalten
+        augenringe(b, f"Auge_{s}", sx * 0.105, 2.228, 0.060, schatten="#070303", linie=dunkel_f, deck=0.8, saecke=3, hell=hell_f)
+        kraehenfuesse(b, f"Auge_{s}", sx * 0.105, 2.228, 0.060, sx, linie=dunkel_f, anzahl=4)
+    furchen = [F.linse([(-0.125, z + 0.020), (-0.055, z + 0.002), (0.0, z - 0.016), (0.055, z + 0.002), (0.125, z + 0.020)], 0.011) for z in (2.368, 2.398, 2.428)]      # Stirnfurchen
+    furchen += [F.linse([(sx * 0.010, 2.262), (sx * 0.017, 2.300), (sx * 0.011, 2.338)], 0.010) for sx in (1, -1)]                                                 # Zornesfalten
     furchen += [F.linse([(-0.040, z + 0.006), (0.0, z - 0.006), (0.040, z + 0.006)], 0.008) for z in (2.162, 2.180, 2.198)]                                        # Nasenruecken
     furchen += [F.linse([(sx * 0.066, 2.105), (sx * 0.135, 2.080), (sx * 0.172, 2.020), (sx * 0.160, 1.955)], 0.012) for sx in (1, -1)]                             # Nasolabialfalten
-    furchen += [F.linse([(sx * 0.180, 2.150), (sx * 0.150, 2.110), (sx * 0.135, 2.075)], 0.008) for sx in (1, -1)]
-    furchen += [F.linse([(sx * 0.188, 2.110), (sx * 0.168, 2.070), (sx * 0.160, 2.035)], 0.007) for sx in (1, -1)]                                                 # Wangen
+    furchen += [F.linse([(sx * 0.186, 2.095), (sx * 0.160, 2.062), (sx * 0.150, 2.030)], 0.008) for sx in (1, -1)]
+    furchen += [F.linse([(sx * 0.196, 2.060), (sx * 0.178, 2.030), (sx * 0.172, 1.998)], 0.007) for sx in (1, -1)]                                                 # Wangen
     furchen += [F.linse([(lx, 2.052), (lx * 1.05, 2.074)], 0.006) for lx in (-0.09, -0.06, -0.03, 0.03, 0.06, 0.09)]                                               # Lefzen
     furchen += [F.linse([(sx * 0.060, 1.905), (sx * 0.030, 1.885), (0.0, 1.878)], 0.007) for sx in (1, -1)]                                                        # Kinn
-    b.teil("Furchen", furchen, b.mat("Faltenlinie", dunkel_f))
-    wulst = [F.linse([(-0.110, z + 0.006), (-0.050, z - 0.011), (0.0, z - 0.028), (0.050, z - 0.011), (0.110, z + 0.006)], 0.006) for z in (2.335, 2.372, 2.408)]
+    b.teil("Furchen", furchen, b.mat("Faltenlinie", dunkel_f), art="falten")
+    wulst = [F.linse([(-0.110, z + 0.006), (-0.050, z - 0.011), (0.0, z - 0.028), (0.050, z - 0.011), (0.110, z + 0.006)], 0.006) for z in (2.368, 2.398, 2.428)]
     wulst += [F.linse([(sx * 0.078, 2.094), (sx * 0.142, 2.068), (sx * 0.176, 2.010)], 0.006) for sx in (1, -1)]
     b.teil("Furchen_Licht", wulst, b.mat("Faltenlicht", hell_f))
-    b.teil("Warzen", [F.kreis(r_, 12, wx, wz) for wx, wz, r_ in ((0.165, 2.085, 0.012), (-0.150, 2.170, 0.010), (-0.058, 2.130, 0.008), (0.120, 2.355, 0.009))], b.verlauf("Warze", "#9a7560", "#3a2a22", "kreis", 1.2))
+    b.teil("Warzen", [F.kreis(r_, 12, wx, wz) for wx, wz, r_ in ((0.172, 2.040, 0.012), (-0.168, 2.075, 0.010), (-0.050, 2.118, 0.008), (0.125, 2.395, 0.009))], b.verlauf("Warze", "#9a7560", "#3a2a22", "kreis", 1.2))
     for s, sx, sd in (("L", 1, 2), ("R", -1, 6)):
-        b.teil(f"Augenschein_{s}", F.kreis(0.14, 28, sx * 0.097, 2.215), material.schein(f"{name}_Auge", "#ff8a1e", 0.55, "kreis", 2.2))
-        auge(b, f"Auge_{s}", sx * 0.097, 2.215, 0.041, iris=("#fff0a8", "#f2931f"), sklera=("#ffd56a", "#c25e10"), form="quer", adern=0, lidfarbe="#3a0c08", glanz=False, leuchten=1.6, seed=sd)
-        b.teil(f"Braue_{s}", F.band([(sx * 0.215, 2.315), (sx * 0.11, 2.275), (sx * 0.022, 2.232)], 0.055, 0.035), b.mat("Braue", "#0f0b09"))
-    narbe = [F.linse([(0.035, 2.335), (0.085, 2.262), (0.150, 2.150), (0.178, 2.095)], 0.010)]
-    b.teil("Narbe", narbe, b.mat("Narbe", "#b08276", leuchten=0.3))
-    b.teil("Narbe_Naehte", [F.linse([(0.035 + 0.143 * t - 0.022, 2.335 - 0.240 * t - 0.012), (0.035 + 0.143 * t + 0.022, 2.335 - 0.240 * t + 0.012)], 0.005) for t in (0.12, 0.30, 0.58, 0.76, 0.92)],
-           b.mat("Faltenlinie", dunkel_f))
+        b.teil(f"Augenschein_{s}", F.kreis(0.165, 28, sx * 0.105, 2.228), material.schein(f"{name}_Auge", "#ff8a1e", 0.30, "kreis", 2.2))
+        auge(b, f"Auge_{s}", sx * 0.105, 2.228, 0.060, iris=("#ffc84f", "#a3241a"), sklera=("#fff7dc", "#e6b65e"), pupille=0.19, adern=7, lidfarbe="#1a0705", unterlid="#7a2a22", leuchten=0.9, seed=sd)
+        b.teil(f"Braue_{s}", F.band([(sx * 0.228, 2.368), (sx * 0.125, 2.342), (sx * 0.030, 2.300)], 0.048, 0.030), b.mat("Braue", "#0f0b09"))
+    b.teil("Narbe", [F.linse([(0.040, 2.445), (0.062, 2.385), (0.082, 2.300)], 0.010), F.linse([(0.168, 2.150), (0.186, 2.095), (0.188, 2.045)], 0.010)], b.mat("Narbe", "#b08276", leuchten=0.3))
+    b.teil("Narbe_Naehte", [F.linse([(nx - 0.022, nz - 0.008), (nx + 0.022, nz + 0.008)], 0.005) for nx, nz in ((0.050, 2.418), (0.070, 2.350), (0.176, 2.125), (0.187, 2.072))], b.mat("Faltenlinie", dunkel_f))
     b.teil("Nase", F.glatt([(0, 2.055), (0.062, 2.095), (0.05, 2.15), (0, 2.14), (-0.05, 2.15), (-0.062, 2.095)], 4), b.mat("Nase", "#120d0b"))
     b.teil("Nasenloecher", [F.ellipse(0.014, 0.009, 12, sx * 0.03, 2.098) for sx in (1, -1)], b.mat("Schwarz", "#000000", leuchten=0.0, licht_anteil=0.0))
     b.teil("Maul", F.glatt([(-0.14, 2.035), (-0.07, 2.05), (0, 2.045), (0.07, 2.05), (0.14, 2.035), (0.105, 1.93), (0, 1.885), (-0.105, 1.93)], 5), b.mat("Rachen", "#3a0b0b"))
@@ -337,7 +346,7 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
 
 # ====================================================================== NACHTKRAPP
 def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
-    """Riesiger Nachtrabe, der Kinder holt: zerzaustes Gefieder, langer Schnabel, statt der Augen leere Loecher. Hoehe 2,5 m."""
+    """Riesiger Nachtrabe, der Kinder holt: zerzaustes Gefieder, langer Schnabel mit Zaehnen, riesige starre Augen mit winziger Pupille. Hoehe 2,5 m."""
     b = Bau(name, eigen=0.42)
     d0, d1, d2, d3 = "#0b0f18", "#172033", "#27334d", "#566a95"
     b.teil("Randlicht", F.ellipse(0.78, 0.95, 40, 0.0, 1.55), material.schein(f"{name}_Randlicht", "#6f86c8", 0.32, "kreis", 1.6))
@@ -390,27 +399,24 @@ def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
     b.teil("Halskrause", F.fell(F.glatt([(0, 1.78), (0.25, 1.87), (0.28, 2.07), (0, 2.11), (-0.28, 2.07), (-0.25, 1.87)], 5), 0.10, 0.045, seed=4, haengen=0.9), b.mat("Feder_A", d1))
     b.teil("Schopf", [F.band([(sx_ * 1.0, 2.42), (sx_ * 1.35, 2.52), (sx_ * 1.7 + 0.012, 2.60)], 0.055, 0.0) for sx_ in (-0.10, -0.035, 0.035, 0.10)], b.mat("Feder_A", d1))
     kopf = F.glatt([(0, 1.98), (0.15, 2.02), (0.225, 2.17), (0.21, 2.33), (0.12, 2.43), (0, 2.455), (-0.12, 2.43), (-0.21, 2.33), (-0.225, 2.17), (-0.15, 2.02)], 6)
-    b.teil("Kopf", F.fell(kopf, 0.035, 0.04, seed=6, haengen=0.25), b.verlauf("Kopf", d2, d0, "kreis", 1.3))
+    b.teil("Kopf", F.fell(kopf, 0.035, 0.04, seed=6, haengen=0.25), b.verlauf("Kopf", d2, d0, "kreis", 1.3), art="gesicht")
     for s, sx in (("L", 1), ("R", -1)):                                # nackte, faltige Haut um die Augenloecher
-        ex, ez = sx * 0.105, 2.272
-        b.teil(f"Augenhaut_{s}", F.glatt([(ex + 0.125 * math.cos(math.radians(g)) * (1.0 + 0.10 * math.sin(math.radians(g * 4))), ez - 0.012 + 0.108 * math.sin(math.radians(g)) * (1.0 + 0.10 * math.cos(math.radians(g * 5))))
+        ex, ez = sx * 0.126, 2.300
+        b.teil(f"Augenhaut_{s}", F.glatt([(ex + 0.138 * math.cos(math.radians(g)) * (1.0 + 0.10 * math.sin(math.radians(g * 4))), ez - 0.012 + 0.120 * math.sin(math.radians(g)) * (1.0 + 0.10 * math.cos(math.radians(g * 5))))
                                            for g in range(0, 360, 20)], 3), b.verlauf(f"Augenhaut", "#6a7390", "#1c2233", "kreis", 1.3))
-        ringe = [F.linse(F.bogenpunkte(ex, ez, 0.078 + 0.013 * k, 196 + 5 * k, 344 - 5 * k, 10, 0.074 + 0.013 * k), 0.008 - 0.0012 * k) for k in range(4)]      # Augenringe
-        ringe += [F.linse(F.bogenpunkte(ex, ez, 0.080 + 0.012 * k, 28, 152, 8, 0.072 + 0.010 * k), 0.006) for k in range(2)]                                    # Lidfalten
+        ringe = [F.linse(F.bogenpunkte(ex, ez, 0.086 + 0.013 * k, 196 + 5 * k, 344 - 5 * k, 10, 0.082 + 0.013 * k), 0.008 - 0.0012 * k) for k in range(4)]      # Augenringe
+        ringe += [F.linse(F.bogenpunkte(ex, ez, 0.088 + 0.012 * k, 28, 152, 8, 0.080 + 0.010 * k), 0.006) for k in range(2)]                                    # Lidfalten
         for g in (198, 222, 248, 272, 296, 320, 344, 12, 168):                                                                                                # Risse nach aussen
             w = math.radians(g)
-            ringe.append(F.linse([(ex + 0.070 * math.cos(w), ez + 0.066 * math.sin(w)), (ex + 0.098 * math.cos(w + 0.10), ez + 0.092 * math.sin(w + 0.10)), (ex + 0.122 * math.cos(w - 0.06), ez + 0.112 * math.sin(w - 0.06))], 0.005))
-        b.teil(f"Augenfalten_{s}", ringe, b.mat("Faltenlinie", "#05070c", leuchten=0.0))
-        b.teil(f"Augenfalten_Licht_{s}", [F.linse(F.bogenpunkte(ex, ez, 0.0845 + 0.013 * k, 206, 334, 9, 0.0805 + 0.013 * k), 0.0035) for k in range(3)], b.mat("Faltenlicht", "#8f9ab8", leuchten=0.5))
-    for s, sx in (("L", 1), ("R", -1)):
-        b.teil(f"Augenschatten_{s}", F.kreis(0.085, 24, sx * 0.105, 2.272), b.fleck("Augenschatten", "#020305", 0.5, 1.2))
-        b.teil(f"Augenrand_{s}", F.kreis(0.066, 36, sx * 0.105, 2.272), b.verlauf("Augenrand", "#9aa3b8", "#4c5468", "kreis", 1.0, leuchten=0.5))
-        b.teil(f"Augenloch_{s}", F.kreis(0.054, 36, sx * 0.105, 2.272), material.leucht(f"{name}_Loch", "#000000", 1.0))
-        b.teil(f"Augenglut_{s}", F.kreis(0.045, 24, sx * 0.105, 2.262), b.fleck("Glut", "#a01f18", 0.55, 2.2))
-        b.teil(f"Augenpunkt_{s}", F.kreis(0.0065, 12, sx * 0.105 + 0.004, 2.266), material.leucht(f"{name}_Punkt", "#ff6a48", 2.0))
+            ringe.append(F.linse([(ex + 0.082 * math.cos(w), ez + 0.078 * math.sin(w)), (ex + 0.108 * math.cos(w + 0.10), ez + 0.100 * math.sin(w + 0.10)), (ex + 0.134 * math.cos(w - 0.06), ez + 0.122 * math.sin(w - 0.06))], 0.005))
+        b.teil(f"Augenfalten_{s}", ringe, b.mat("Faltenlinie", "#05070c", leuchten=0.0), art="falten")
+        b.teil(f"Augenfalten_Licht_{s}", [F.linse(F.bogenpunkte(ex, ez, 0.0925 + 0.013 * k, 206, 334, 9, 0.0885 + 0.013 * k), 0.0035) for k in range(3)], b.mat("Faltenlicht", "#8f9ab8", leuchten=0.5))
+    for s, sx, sd in (("L", 1, 3), ("R", -1, 8)):
+        b.teil(f"Augenschatten_{s}", F.kreis(0.096, 24, sx * 0.126, 2.300), b.fleck("Augenschatten", "#020305", 0.6, 1.15), art="augenring")
+        auge(b, f"Auge_{s}", sx * 0.126, 2.300, 0.064, iris=("#f6fbff", "#5f83c4"), sklera=("#f1f4f8", "#a3aec6"), pupille=0.17, adern=8, lidfarbe="#04060a", unterlid="#8a5a6a", leuchten=0.8, seed=sd)
     for s, sx in (("L", 1), ("R", -1)):                                # finstere Brauenwuelste aus struppigen Federn
-        b.teil(f"Braue_{s}", F.fell(F.band([(sx * 0.222, 2.405), (sx * 0.125, 2.382), (sx * 0.030, 2.322)], 0.046, 0.026), 0.016, 0.03, seed=3 + sx, haengen=0.3), b.mat("Feder_Tief", d0))
-    b.teil("Schnabelansatz", F.fell(F.ellipse(0.11, 0.04, 18, 0.0, 2.228), 0.035, 0.03, seed=2, haengen=0.6), b.mat("Feder_Tief", d0))
+        b.teil(f"Braue_{s}", F.fell(F.band([(sx * 0.240, 2.452), (sx * 0.150, 2.440), (sx * 0.050, 2.398)], 0.034, 0.020), 0.012, 0.03, seed=3 + sx, haengen=0.2), b.mat("Feder_Tief", d0))
+    b.teil("Schnabelansatz", F.fell(F.ellipse(0.072, 0.032, 18, 0.0, 2.236), 0.020, 0.03, seed=2, haengen=0.6), b.mat("Feder_Tief", d0))
     schnabel = F.glatt([(-0.088, 2.215), (0, 2.245), (0.088, 2.215), (0.072, 2.05), (0.036, 1.86), (0.013, 1.74), (-0.006, 1.712), (-0.021, 1.76), (-0.046, 1.88), (-0.072, 2.05)], 6)
     b.teil("Schnabel_Kontur", F.versatz(schnabel, 0.007), b.mat("Schwarz", "#030406", leuchten=0.0))
     b.teil("Schnabel", schnabel, b.verlauf("Schnabel", "#0b0d12", "#454c5b", "hoch", 0.8))
@@ -440,6 +446,6 @@ def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
 MONSTER = {"Mittagsfrau": baue_mittagsfrau, "Krampus": baue_krampus, "Nachtkrapp": baue_nachtkrapp}
 STECKBRIEF = {
     "Mittagsfrau": {"herkunft": "Lausitz · Deutschland", "hoehe_m": 2.48, "kennzeichen": "weisses Kleid, Aehrenkranz, rostige Sichel, kalkweisses Gesicht, weit offene Augen"},
-    "Krampus": {"herkunft": "Alpenraum · Oesterreich / Bayern", "hoehe_m": 2.45, "kennzeichen": "Hoerner, Zottelfell, Ziegenaugen, lange Zunge, Rute, Glocken, Kette"},
-    "Nachtkrapp": {"herkunft": "Sueddeutschland · Oesterreich", "hoehe_m": 2.50, "kennzeichen": "Riesenrabe, zerrupftes Gefieder, langer Schnabel, Loecher statt Augen"},
+    "Krampus": {"herkunft": "Alpenraum · Oesterreich / Bayern", "hoehe_m": 2.45, "kennzeichen": "Hoerner, Zottelfell, riesige gluehende Augen, lange Zunge, Rute, Glocken, Kette, Narbe"},
+    "Nachtkrapp": {"herkunft": "Sueddeutschland · Oesterreich", "hoehe_m": 2.50, "kennzeichen": "Riesenrabe, zerrupftes Gefieder, langer Schnabel mit Zaehnen, riesige starre Augen"},
 }

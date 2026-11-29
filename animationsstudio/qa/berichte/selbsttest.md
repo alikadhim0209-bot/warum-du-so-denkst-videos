@@ -1,9 +1,9 @@
 # Selbsttest der Szenenprüfung
 
-- Zeitpunkt: 2026-11-29 03:44:49
+- Zeitpunkt: 2026-11-29 04:33:14
 - Blender: 5.2.5 LTS
 - Fehlerfreie Ausgangsszene: **bestanden**
-- Eingebaute Fehler erkannt: **18 von 18**
+- Eingebaute Fehler erkannt: **29 von 29**
 
 | Eingebauter Fehler | Zuständige Prüfung | erkannt | Meldung |
 |---|---|---|---|
@@ -25,3 +25,14 @@
 | Keine Lichtstimmung gesetzt | Licht | ja | keine Lichtstimmung gesetzt (licht.stimmung) |
 | Objekt heißt 'Cube.001' | Namenssystem | ja | Objekt 'Cube.001' folgt nicht dem Namenssystem |
 | Arm in gleicher Tiefe wie Oberteil | Flimmergefahr | ja | 'CH_Erzaehler.Oberteil' und 'CH_Erzaehler.Arm_L' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr |
+| Monsteraugen 30 % kleiner | Monster | ja | Monster Krampus: Auge_L zu klein – Augenradius 0.20 der halben Gesichtsbreite, mindestens 0.24 (Regel: Augen riesig) |
+| Monster-Pupillen fast doppelt so groß | Monster | ja | Monster Krampus: Auge_L – Pupille zu gross: 0.34 des Irisradius, hoechstens 0.27 (Regel: Pupille klein) |
+| Monster mit Schlitzpupillen | Monster | ja | Monster Krampus: Auge_L – Pupille nicht rund (Schlitz- oder Querpupille, Seitenverhaeltnis 0.30, mindestens 0.8) |
+| Monsterauge halb geschlossen | Monster | ja | Monster Krampus: Auge_L nicht weit offen – Hoehe/Breite 0.47, mindestens 0.85 |
+| Braue hängt über dem Monsterauge | Monster | ja | Monster Krampus: Auge_L zu 31 % verdeckt von 'CH_Krampus.Braue_L' (hoechstens 12 %) |
+| Monster ohne Augen (leere Höhlen) | Monster | ja | Monster Krampus: kein Auge gefunden – leere Augenhoehlen sind nicht erlaubt (Regel: Augen immer riesig und weit offen) |
+| Augenringe des Monsters gelöscht | Monster | ja | Monster Krampus: Augenringe fehlen (0 fuer 2 Augen) |
+| Falten des Monsters gelöscht (glattes Gesicht) | Monster | ja | Monster Krampus: Gesicht zu glatt – 0 Faltenlinien, mindestens 16 |
+| Monsternase verschoben (Aussehen verändert) | Monster | ja | Monster Krampus: Aussehen weicht von der Bibliothek ab (Fingerabdruck d00c0617e1eb3761 statt 99de10a87e141bac) – Monster veraendert oder Bibliothek ni |
+| Bodenschatten des Monsters gelöscht | Monster | ja | Monster Krampus: Bodenschatten fehlt |
+| Monster 40 cm angehoben (schwebt) | Monster | ja | Monster Krampus: schwebt 40.0 cm ueber dem Boden (hoechstens 5 cm; fuer schwebende Geister 'schwebt_erlaubt' setzen) |

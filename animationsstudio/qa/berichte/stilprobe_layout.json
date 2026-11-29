@@ -2,7 +2,7 @@
  "stufe": "Layout",
  "szene": "sz010_dorfstrasse_nacht",
  "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/_stilprobe/stilprobe.blend",
- "zeit": "2026-11-29 03:46:10",
+ "zeit": "2026-11-29 04:35:55",
  "blender": "5.2.5 LTS",
  "bildbereich": [
   1,
@@ -21,6 +21,11 @@
   },
   {
    "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
    "status": "ok",
    "meldungen": []
   },

@@ -77,7 +77,7 @@ Silhouette fürs Schattenspiel: `HE.legend.puppet(o)`.
 | `shroud(c, o)` / `shroudBust(c, o)` | Leichentuch-Wesen (`hop:true` hüpft), `face:{…}` |
 | `shadow(c, o)` | schwarze Gestalt mit Leuchtaugen (`grin`, `eyeColor`) |
 | `thin(c, o)` | dürre Kreatur (`antlers:true`) |
-| `face(c, o)` | Gesicht allein: `cx, cy, size`, `skin`, `eyes`, `eyeSize` (14), `iris`, `look [x,y]`, `lid`, `blink:true`, `bloodshot`, `bags`, `wrinkles`, `spots`, `mouth`, `open`, `lipColor`, `brows` |
+| `face(c, o)` | Gesicht allein: `cx, cy, size`, `skin`, `eyes`, `eyeSize` (14), `pupil` (0.22 = Anteil des Irisradius; klein halten), `iris`, `look [x,y]`, `lid`, `blink:true`, `bloodshot`, `bags`, `wrinkles`, `spots`, `mouth`, `open`, `lipColor`, `brows` |
 | `eye(o)`, `mouth(o)`, `hand(o)`, `arm(o)`, `hairBack(o)`, `hairFront(c,o)`, `torso(o)`, `sunHat(o)`, `sickle(o)`, `sparkles(c,o)` | Einzelteile für eigene Monster |
 Hautpaletten: `HE.mon.SKINS` (ghost, pale, corpse, sickly, ash) oder eigenes Array `[Licht, Mitte, Schatten, Tiefe, Linien]`.
 

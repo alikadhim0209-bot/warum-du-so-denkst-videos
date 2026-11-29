@@ -63,8 +63,22 @@ Innerhalb eines Videos wechselt die Kleidung nicht; die Szenenprüfung vergleich
 - Überlang: 8–9 Köpfe hoch, lange dünne Arme und Finger. (s)
 - Eigene Fortbewegung je Monster (hüpfen, gleiten, kriechen). (s)
 - In der Großaufnahme bildfüllend, mit Staubpartikeln und Lichtschein. (s)
+- **Augen immer riesig und weit aufgerissen, Pupille klein (Vorgabe vom 29.11.2026, Vorbild Mittagsfrau):** Der Augapfel ist rund um die Iris sichtbar, mit roten Adern. Keine Schlitzaugen, keine halb geschlossenen Lider, keine leeren Augenhöhlen, nichts hängt über dem Auge.
 - **Gesichtszüge immer ausgearbeitet (Vorgabe vom 29.11.2026):** Augenringe mit Tränensäcken, Stirn- und Zornesfalten, Falten von der Nase zum Mund, Fältchen am Augenwinkel. Dazu je Monster mindestens ein eigenes Merkmal – Narbe, Warzen, Risse, Zähne. Ein glattes Monstergesicht gilt als unfertig.
 - **Vorhandene Monster** (`studio/monster.py`, Übersicht `bilder/B05_monster_uebersicht.jpg`): Mittagsfrau, Krampus, Nachtkrapp.
+
+Beide Vorgaben sind Zahlen im Stilprofil (`studio/stile/folklore_horror.json`, Abschnitt `monster`) und werden bei jeder Szene nachgemessen (Prüfung „Monster“, siehe `04_qualitaetssicherung.md`):
+
+| Merkmal | Richtwert | Fehler, wenn | Mittagsfrau | Krampus | Nachtkrapp |
+|---|---|---|---|---|---|
+| Augenradius, bezogen auf die halbe Gesichtsbreite | 0,26–0,30 | unter 0,24 | 0,26 | 0,29 | 0,24 |
+| Pupille, bezogen auf den Irisradius | 0,17–0,25 | über 0,27 oder nicht rund | 0,24 | 0,19 | 0,17 |
+| Auge offen (Höhe zu Breite) | 0,93 | unter 0,85 | 0,93 | 0,93 | 0,93 |
+| Iris, bezogen auf den Augapfel | 0,56 | über 0,70 | 0,56 | 0,56 | 0,56 |
+| Augapfel verdeckt durch andere Teile | 0 % | über 12 % | 7 % | 0 % | 0 % |
+| Faltenlinien im Gesicht | 30 und mehr | unter 16 | 33 | 36 | 30 |
+
+Gemessen wird am Teil, das als Gesicht gekennzeichnet ist. Beim Nachtkrapp zählt der zerzauste Federrand mit, deshalb liegt er trotz der größten Augen am unteren Rand. Bei der Mittagsfrau fällt eine lose Haarsträhne über das linke Auge – das sind die 7 %.
 
 ## 2. Modellierungsstil
 

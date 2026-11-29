@@ -54,9 +54,10 @@
 
   // ------------------------------------------------------------------ Auge
   // x,y Mitte (Gesichts-Einheiten oder px), r Radius, type: 'wide' | 'hollow' | 'closed' | 'glow' | 'slit'
-  // look [dx,dy] -1..1, lid 0..1 (Lid schließt), iris Farbe, bloodshot 0..1
+  // look [dx,dy] -1..1, lid 0..1 (Lid schließt), iris Farbe, bloodshot 0..1, pupil = Pupille als Anteil des Irisradius
+  // Stilregel (Vorgabe vom 29.11.2026): Monsteraugen riesig und weit offen, Pupille klein (0.17–0.25) – deshalb Standard 0.22.
   M.eye = function (o = {}) {
-    const { x = 0, y = 0, r = 14, type = 'wide', look = [0, 0], lid = 0, iris = '#8d9caa', bloodshot = 1, lash = true, side = 1 } = o;
+    const { x = 0, y = 0, r = 14, type = 'wide', look = [0, 0], lid = 0, iris = '#8d9caa', bloodshot = 1, lash = true, side = 1, pupil = 0.22 } = o;
     const id = 'ec' + HE.hash([x, y, r, lid, type].join());
     const ry = r * 0.86 * (1 - lid * 0.95);
     let s = '';
@@ -102,7 +103,7 @@
       s += `<line x1="${n(ix + Math.cos(a) * ir * 0.34)}" y1="${n(iy + Math.sin(a) * ir * 0.34)}" x2="${n(ix + Math.cos(a) * ir * 0.92)}" y2="${n(iy + Math.sin(a) * ir * 0.92)}" stroke="${i % 2 ? HE.shade(iris, 0.35) : HE.shade(iris, -0.3)}" stroke-width="${n(r * 0.035)}" opacity="0.7"/>`;
     }
     s += `<circle cx="${n(ix)}" cy="${n(iy)}" r="${n(ir)}" fill="none" stroke="#2f3943" stroke-width="${n(r * 0.07)}"/>`;
-    s += `<circle cx="${n(ix)}" cy="${n(iy)}" r="${n(type === 'slit' ? ir * 0.12 : ir * 0.3)}" fill="#0a0a0e"/>`;
+    s += `<circle cx="${n(ix)}" cy="${n(iy)}" r="${n(type === 'slit' ? ir * 0.12 : ir * pupil)}" fill="#0a0a0e"/>`;
     if (type === 'slit') s += `<ellipse cx="${n(ix)}" cy="${n(iy)}" rx="${n(ir * 0.13)}" ry="${n(ir * 0.85)}" fill="#0a0a0e"/>`;
     s += `<circle cx="${n(ix - ir * 0.32)}" cy="${n(iy - ir * 0.34)}" r="${n(ir * 0.13)}" fill="#ffffff" opacity="0.95"/>`;
     s += `<circle cx="${n(ix + ir * 0.3)}" cy="${n(iy + ir * 0.3)}" r="${n(ir * 0.06)}" fill="#ffffff" opacity="0.7"/>`;
@@ -194,7 +195,7 @@
 
   // ------------------------------------------------------------------ Gesicht (ohne Haare)
   // o: cx, cy (px), size (Gesichtsbreite px), skin ('ghost'|'pale'|'corpse'|'sickly'|'ash'|[5 Farben])
-  //    eyes ('wide'|'hollow'|'closed'|'glow'|'slit'), eyeSize (Radius in Einheiten, Std 14), look, lid, iris, bloodshot
+  //    eyes ('wide'|'hollow'|'closed'|'glow'|'slit'), eyeSize (Radius in Einheiten, Std 14), pupil (Std 0.22), look, lid, iris, bloodshot
   //    mouth (siehe M.mouth), open, wrinkles (0..1), bags (0..1), nose (true), lighting ('top'|'side')
   M.face = function (c, o = {}) {
     const { cx = 0, cy = 0, size = 200 } = o;
@@ -236,8 +237,8 @@
       // Blinzeln optional über c.T (o.blink: true)
       let lid = o.lid || 0;
       if (o.blink && c) { const ph = (c.T * 0.33 + (o.blinkSeed || 0)) % 1; if (ph < 0.04) lid = Math.sin((ph / 0.04) * Math.PI); }
-      s += M.eye({ x: -ex, y: ey, r: er, type: et, look, lid, iris: o.iris, bloodshot: o.bloodshot == null ? 1 : o.bloodshot, side: -1 });
-      s += M.eye({ x: ex, y: ey, r: er, type: et, look, lid, iris: o.iris, bloodshot: o.bloodshot == null ? 1 : o.bloodshot, side: 1 });
+      s += M.eye({ x: -ex, y: ey, r: er, type: et, look, lid, iris: o.iris, bloodshot: o.bloodshot == null ? 1 : o.bloodshot, side: -1, pupil: o.pupil });
+      s += M.eye({ x: ex, y: ey, r: er, type: et, look, lid, iris: o.iris, bloodshot: o.bloodshot == null ? 1 : o.bloodshot, side: 1, pupil: o.pupil });
       if (o.brows) [-1, 1].forEach((sd) => { s += `<path d="M${sd * (ex - 12)} ${ey - er - 6} Q${sd * ex} ${ey - er - 12 - (o.brows === 'up' ? 3 : 0)} ${sd * (ex + 14)} ${ey - er - 4}" stroke="#1a1a20" stroke-width="2.4" fill="none" stroke-linecap="round"/>`; });
     }
     // Mund

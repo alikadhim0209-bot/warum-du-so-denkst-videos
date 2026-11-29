@@ -101,6 +101,12 @@ python3 $SKILL/tools/horror.py final  horror-<slug>   # statisches Papierkorn + 
 - Gesicht: `skin` ('ghost' | 'pale' | 'corpse' | 'sickly' | 'ash' | eigene 5 Farben), `eyes` ('wide' | 'hollow' | 'closed' |
   'glow' | 'slit'), `iris`, `bloodshot`, `bags`, `wrinkles`, `mouth` ('lips' | 'lipsOpen' | 'grin' | 'smile' | 'teeth' |
   'scream' | 'stitched'), `hair` ({ style: 'hime' | 'part' | 'wild' | 'none', color, len }), `outfit`.
+- **Feste Vorgaben des Nutzers für jedes Monster (29.11.2026):**
+  - **Augen immer riesig, weit aufgerissen, Pupille klein** (Vorbild: die Mittagsfrau): `eyes: 'wide'` (oder `'glow'`), `eyeSize` ≥ 14,
+    `pupil` 0.17–0.25 (Standard 0.22), `bloodshot: 1`, kein `lid`. Nicht `'hollow'`, `'closed'` oder `'slit'` – auch nicht beim
+    Archetyp `thin`, dessen Standard `'hollow'` ist (dort `face: { eyes: 'wide' }` setzen). Nichts darf über dem Auge hängen.
+  - **Gesichtszüge immer ausgearbeitet:** `bags: 1` (Augenringe), `wrinkles` ≥ 0.8 (Falten), dazu ein eigenes Merkmal
+    (Narbe, Risse, Flecken, Zähne). Ein glattes Monstergesicht gilt als unfertig.
 - Monster-Optionen einmal als Objekt definieren (`const MF = {...}`) und überall verwenden → wirkt in jeder Einstellung gleich.
 - Neue Monster-Formen: in `story.js` mit SVG + den Bausteinen (`HE.mon.face`, `eye`, `hand`, `arm`, `hairBack/Front`,
   `torso`, `sickle`) zusammensetzen; wiederverwendbare Teile in `engine/lib/monsters.js` ergänzen.

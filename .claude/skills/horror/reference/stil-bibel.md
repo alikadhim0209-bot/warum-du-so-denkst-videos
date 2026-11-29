@@ -5,6 +5,8 @@
 > - Korn: in den Referenzen praktisch nicht vorhanden (0,5 von 255 Stufen) – das eingebaute Papierkorn ist zu stark.
 > - Schnitt: 29–36 Szenen; innerhalb einer Szene springt die Kamera auf neue Ausschnitte (7–18 Sprünge je Video), statt jedes Mal abzublenden.
 > - Effekte: 17–24 deutliche Akzente je Video; das Musikbett hat einen Verlauf (leise in ruhigen Passagen, laut im Höhepunkt) und ist fast mono.
+> - Monster (Vorgabe des Nutzers): Augen immer riesig und weit aufgerissen mit kleiner Pupille, Augenringe und Falten immer ausgearbeitet –
+>   Einstellungen dazu in `SKILL.md`, Abschnitt Monster.
 > Die Abschnitte zu Skript, Titelkarte und Untertiteln gelten unverändert.
 
 Quelle der Messwerte: drei Referenz-Shorts (Pocong / Hachishakusama / Teke Teke), je 720×1280, 30 fps,

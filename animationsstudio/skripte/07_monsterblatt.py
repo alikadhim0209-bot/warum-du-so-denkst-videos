@@ -2,7 +2,9 @@
 
     blender -b --factory-startup -P skripte/07_monsterblatt.py [-- Krampus]
 
-Ergebnis: docs/bilder/M_<monster>_ganz.png, M_<monster>_nah.png und die Uebersicht B05_monster_uebersicht.jpg.
+Ergebnis: docs/bilder/M_<monster>_ganz.png, M_<monster>_nah.png, die Uebersicht B05_monster_uebersicht.jpg
+und je Monster ein Pruefbericht qa/berichte/monster_<monster>.md (Augenregel, Gesichtszuege, Aussehen gegen die Bibliothek).
+Vorher skripte/01_bibliothek_bauen.py ausfuehren – sonst meldet die Pruefung, dass das Monster von der Bibliothek abweicht.
 """
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -78,9 +80,12 @@ for name in wahl:
     t1 = render.bild(ziel / f"M_{name.lower()}_ganz.png", sc)
     kamera.einstellung(cam, *e["nah"])
     t2 = render.bild(ziel / f"M_{name.lower()}_nah.png", sc)
-    bericht = pruefung.pruefe(sc, "Layout")
-    zeiten[name] = {"ganz_s": t1, "nah_s": t2, "teile": m["teile"], "pruefung": bericht["ergebnis"], "meldungen": [x["text"] for p in bericht["pruefungen"] for x in p["meldungen"]][:6]}
     bpy.ops.wm.save_as_mainfile(filepath=str(konfig.PROJEKTE / "_stilprobe" / f"monster_{name.lower()}.blend"))
+    bericht = pruefung.pruefe(sc, "Bibliothek")
+    pruefung.schreibe(bericht, konfig.WURZEL / "qa" / "berichte" / f"monster_{name.lower()}")
+    masse = pruefung.monster_masse(m)
+    zeiten[name] = {"ganz_s": t1, "nah_s": t2, "teile": m["teile"], "pruefung": bericht["ergebnis"], "meldungen": [x["text"] for p in bericht["pruefungen"] for x in p["meldungen"]][:6],
+                    "augen": {k: {a: round(v[a], 2) for a in ("zu_gesicht", "pupille", "offen", "verdeckt")} for k, v in masse["augen"].items()}, "faltenlinien": masse["faltenlinien"]}
 print("MONSTER " + json.dumps(zeiten, ensure_ascii=False))
 
 try:

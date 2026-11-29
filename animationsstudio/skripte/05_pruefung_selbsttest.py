@@ -9,7 +9,7 @@ import math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _pfad  # noqa
 import bpy
-from studio import konfig, szene, kamera, kulisse, licht, figur, bewegung, pruefung, material
+from studio import konfig, szene, kamera, kulisse, licht, figur, bewegung, pruefung, material, monster
 
 
 def baue():
@@ -20,6 +20,7 @@ def baue():
     rig = figur.baue_hauptfigur("Erzaehler")
     bewegung.baue_alle(rig)
     bewegung.laufe(rig, -0.8, -0.26, 1, 46)
+    monster.baue_krampus("Krampus", 3.4, 0.30)
     cam = kamera.anlegen()
     kamera.halten(cam, 1, 46, 0.2, 1.9, 6.0, zoom_pct_s=3.0)
     return sc, rig, cam
@@ -55,6 +56,28 @@ def falscher_name(sc, rig, cam): bpy.data.objects["PR_Laterne_T.Mast"].name = "C
 def flimmerlage(sc, rig, cam): bpy.data.objects["CH_Erzaehler.Arm_L"].location.y = bpy.data.objects["CH_Erzaehler.Oberteil"].location.y
 def kamera_zu_weit(sc, rig, cam): cam.data.lens = 12.0; cam.data.animation_data_clear()
 
+# ---- Monster: Eingriffe ueber Lage und Groesse der Teile, damit der Fingerabdruck gleich bleibt und wirklich die Regel selbst anschlagen muss
+def _monster(art=None, auge=None):
+    return [t for t in bpy.data.objects["CH_Krampus"].children if t.type == "MESH" and (art is None or t.get("studio_teilart") == art) and (auge is None or t.get("studio_auge") == auge)]
+def _um_mitte(teile, fx, fz):
+    xs = [v.co.x for t in teile for v in t.data.vertices]; zs = [v.co.z for t in teile for v in t.data.vertices]
+    cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
+    for t in teile:
+        t.scale = (fx, 1.0, fz); t.location.x, t.location.z = cx * (1 - fx), cz * (1 - fz)
+def _weg(teile): [bpy.data.objects.remove(t) for t in teile]
+def monster_augen_klein(sc, rig, cam): [_um_mitte(_monster(auge=a), 0.7, 0.7) for a in ("Auge_L", "Auge_R")]
+def monster_pupille_gross(sc, rig, cam): [_um_mitte(_monster("pupille", a), 1.8, 1.8) for a in ("Auge_L", "Auge_R")]
+def monster_schlitzpupille(sc, rig, cam): [_um_mitte(_monster("pupille", a), 0.3, 1.0) for a in ("Auge_L", "Auge_R")]
+def monster_auge_halb_zu(sc, rig, cam): _um_mitte(_monster("augapfel", "Auge_L"), 1.0, 0.5)
+def monster_auge_verdeckt(sc, rig, cam): bpy.data.objects["CH_Krampus.Braue_L"].location.z -= 0.07
+def monster_ohne_augen(sc, rig, cam): _weg([t for t in _monster() if t.get("studio_auge")])
+def monster_augenringe_weg(sc, rig, cam): _weg(_monster("augenring"))
+def monster_glatt(sc, rig, cam): _weg(_monster("falten"))
+def monster_veraendert(sc, rig, cam):
+    for v in bpy.data.objects["CH_Krampus.Nase"].data.vertices: v.co.z += 0.02
+def monster_schatten_weg(sc, rig, cam): _weg([c for c in bpy.data.objects["CH_Krampus"].children if c.name.startswith("FX_Schatten")])
+def monster_schwebt(sc, rig, cam): bpy.data.objects["CH_Krampus"].location.z += 0.4
+
 FAELLE = [("Kopf 15 % größer (falsche Proportion)", kopf_groesser, "Figuren"), ("Oberteil umgefärbt (Kleidung verändert)", mantel_umfaerben, "Figuren"),
           ("Auge verschoben (Gesicht verändert)", gesicht_veraendern, "Figuren"), ("Figur in die Höhe gezogen (verzerrt)", verzerren, "Figuren"),
           ("Laterne 40 cm angehoben (schwebt)", schweben, "Schwebende"), ("Bodenschatten gelöscht", schatten_weg, "Figuren"),
@@ -63,19 +86,26 @@ FAELLE = [("Kopf 15 % größer (falsche Proportion)", kopf_groesser, "Figuren"),
           ("Querformat 1920×1080", querformat, "Technik"), ("Figur gleitet ohne Gehbewegung", gleiten, "Bewegungen"),
           ("Bein um 95 Grad verdreht", gelenk, "Bewegungen"), ("Zweite Szenenlicht-Gruppe (uneinheitliches Licht)", doppeltes_licht, "Licht"),
           ("Zwei Münder gleichzeitig sichtbar", zwei_muender, "Figuren"), ("Keine Lichtstimmung gesetzt", keine_stimmung, "Licht"),
-          ("Objekt heißt 'Cube.001'", falscher_name, "Namenssystem"), ("Arm in gleicher Tiefe wie Oberteil", flimmerlage, "Flimmergefahr")]
+          ("Objekt heißt 'Cube.001'", falscher_name, "Namenssystem"), ("Arm in gleicher Tiefe wie Oberteil", flimmerlage, "Flimmergefahr"),
+          # Monster: der vierte Eintrag ist das Stichwort, das in der Meldung stehen muss – so zaehlt nur die passende Regel als Treffer
+          ("Monsteraugen 30 % kleiner", monster_augen_klein, "Monster", "zu klein"), ("Monster-Pupillen fast doppelt so groß", monster_pupille_gross, "Monster", "Pupille zu gross"),
+          ("Monster mit Schlitzpupillen", monster_schlitzpupille, "Monster", "nicht rund"), ("Monsterauge halb geschlossen", monster_auge_halb_zu, "Monster", "nicht weit offen"),
+          ("Braue hängt über dem Monsterauge", monster_auge_verdeckt, "Monster", "verdeckt"), ("Monster ohne Augen (leere Höhlen)", monster_ohne_augen, "Monster", "kein Auge"),
+          ("Augenringe des Monsters gelöscht", monster_augenringe_weg, "Monster", "Augenringe fehlen"), ("Falten des Monsters gelöscht (glattes Gesicht)", monster_glatt, "Monster", "zu glatt"),
+          ("Monsternase verschoben (Aussehen verändert)", monster_veraendert, "Monster", "weicht von der Bibliothek ab"), ("Bodenschatten des Monsters gelöscht", monster_schatten_weg, "Monster", "Bodenschatten fehlt"),
+          ("Monster 40 cm angehoben (schwebt)", monster_schwebt, "Monster", "schwebt")]
 
 sc, rig, cam = baue()
 basis = pruefung.pruefe(sc, "Selbsttest")
 zeilen, alle_ok = [], basis["ergebnis"] != "durchgefallen"
-for titel, fehler, erwartet in FAELLE:
+for titel, fehler, erwartet, *stichwort in FAELLE:
     sc, rig, cam = baue()
     fehler(sc, rig, cam)
     e = pruefung.pruefe(sc, "Selbsttest")
-    treffer = [p for p in e["pruefungen"] if p["titel"].startswith(erwartet) and p["status"] != "ok"]
+    treffer = [m["text"] for p in e["pruefungen"] if p["titel"].startswith(erwartet) and p["status"] != "ok" for m in p["meldungen"] if not stichwort or stichwort[0] in m["text"]]
     ok = bool(treffer)
     alle_ok &= ok
-    text = treffer[0]["meldungen"][0]["text"] if ok else "NICHT ERKANNT"
+    text = treffer[0] if ok else "NICHT ERKANNT"
     zeilen.append((titel, erwartet, "ja" if ok else "NEIN", text[:150]))
 md = ["# Selbsttest der Szenenprüfung", "", f"- Zeitpunkt: {time.strftime('%Y-%m-%d %H:%M:%S')}", f"- Blender: {bpy.app.version_string}",
       f"- Fehlerfreie Ausgangsszene: **{basis['ergebnis']}**", f"- Eingebaute Fehler erkannt: **{sum(z[2] == 'ja' for z in zeilen)} von {len(zeilen)}**", "",

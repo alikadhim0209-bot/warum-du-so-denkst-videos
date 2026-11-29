@@ -8,7 +8,9 @@ Abgedeckte Fehlerklassen:
     fehlerhafte Bewegungen             -> Gelenkwinkel, Fussrutschen, Figur unter/ueber dem Boden
     fehlerhafte Kamerabewegungen       -> Kippen, Zoomgrenzen, Fahrtempo, Sprungdauer
     flackernde Materialien             -> verbotene Glanz-Shader, Flaechen in gleicher Tiefe
-    fehlende Schatten                  -> Bodenschatten je Figur
+    fehlende Schatten                  -> Bodenschatten je Figur und je Monster
+    Monster-Regeln der Style-Bible     -> Augen riesig, weit offen und unverdeckt, Pupille klein und rund,
+                                          Augenringe und Falten vorhanden, Aussehen wie in der Bibliothek
     Technik                            -> Format, Bildrate, Farbmanagement, Namen
 """
 import json
@@ -107,9 +109,134 @@ def pruefe_figuren(szene, stilname="folklore_horror"):
 class _umbenannt:
     """Huelle, die ein Teil unter dem Namen der Bibliotheksvorlage erscheinen laesst (fuer den Fingerabdruck)."""
 
-    def __init__(self, obj, ist, vorlage):
-        self.name = obj.name.replace(f"_{ist}.", f"_{vorlage}.", 1)
+    def __init__(self, obj, ist, vorlage, ueberall=False):
+        self.name = obj.name.replace(ist, vorlage) if ueberall and ist != vorlage else obj.name.replace(f"_{ist}.", f"_{vorlage}.", 1)
         self.type, self.data = obj.type, obj.data
+
+
+DECKENDE_MATERIALIEN = ("MA_Papier", "MA_Verlauf", "MA_Leucht")          # Fleck, Schein, Schatten und Nebel sind durchscheinend
+
+
+def _dreiecke(o):
+    """Alle Dreiecke eines flachen Teils in Weltkoordinaten (x, z)."""
+    o.data.calc_loop_triangles()
+    pts = [o.matrix_world @ v.co for v in o.data.vertices]
+    return [tuple((pts[i].x, pts[i].z) for i in t.vertices) for t in o.data.loop_triangles]
+
+
+def _im_dreieck(px, pz, d):
+    (ax, az), (bx, bz), (cx, cz) = d
+    d1 = (px - bx) * (az - bz) - (ax - bx) * (pz - bz)
+    d2 = (px - cx) * (bz - cz) - (bx - cx) * (pz - cz)
+    d3 = (px - ax) * (cz - az) - (cx - ax) * (pz - az)
+    return not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0))
+
+
+def monster_masse(wurzel):
+    """Misst ein Monster in der Szene nach (Weltkoordinaten, aktuelles Bild).
+
+    Liefert die halbe Gesichtsbreite, je Auge Groesse, Oeffnung, Iris- und Pupillenanteil, Rundheit der Pupille und den
+    Anteil des Augapfels, den andere deckende Teile des Monsters verdecken, dazu die Zahl der Augenringe und Faltenlinien.
+    Grundlage sind die Kennzeichen studio_teilart / studio_auge, die monster.Bau.teil() setzt.
+    """
+    teile = [t for t in wurzel.children if t.type == "MESH" and not t.hide_render]
+    kiste = {t.name: _bb(t) for t in teile}
+    teile = [t for t in teile if kiste[t.name]]
+    art = lambda a: [t for t in teile if t.get("studio_teilart") == a]
+    gesicht = [kiste[t.name] for t in art("gesicht")]
+    halb = max((b[3] - b[0]) / 2 for b in gesicht) if gesicht else None
+    deckend = [t for t in teile if any(s.material and s.material.name.startswith(DECKENDE_MATERIALIEN) for s in t.material_slots)]
+    augen = {}
+    for apfel in art("augapfel"):
+        key = apfel.get("studio_auge") or apfel.name
+        b = kiste[apfel.name]
+        cx, cz, a, c = (b[0] + b[3]) / 2, (b[2] + b[5]) / 2, (b[3] - b[0]) / 2, (b[5] - b[2]) / 2
+        e = {"radius": a, "offen": c / a if a else 0.0, "zu_gesicht": a / halb if halb else None, "iris": None, "rand": None, "pupille": None, "rund": None}
+        iris = [kiste[t.name] for t in art("iris") if t.get("studio_auge") == key]
+        pup = [kiste[t.name] for t in art("pupille") if t.get("studio_auge") == key]
+        if iris:
+            i = iris[0]
+            ri = max(i[3] - i[0], i[5] - i[2]) / 2
+            e["iris"] = ri / a
+            e["rand"] = min(i[0] - b[0], b[3] - i[3], i[2] - b[2], b[5] - i[5]) / a          # schmalste Stelle des sichtbaren Weiss um die Iris
+            if pup and ri:
+                q = pup[0]
+                pw, ph = q[3] - q[0], q[5] - q[2]
+                e["pupille"] = max(pw, ph) / 2 / ri
+                e["rund"] = min(pw, ph) / max(pw, ph) if max(pw, ph) else 0.0
+        # verdeckter Anteil: Messpunkte im Augapfel gegen alle deckenden Teile, die davor liegen und nicht zum Auge gehoeren
+        davor = [(t, _dreiecke(t)) for t in deckend if t.get("studio_auge") != key and kiste[t.name][1] < b[1] - 1e-5
+                 and kiste[t.name][0] < b[3] and b[0] < kiste[t.name][3] and kiste[t.name][2] < b[5] and b[2] < kiste[t.name][5]]
+        punkte = [(cx, cz)] + [(cx + a * rho * math.cos(2 * math.pi * (k + 0.5 * j) / n), cz + c * rho * math.sin(2 * math.pi * (k + 0.5 * j) / n))
+                               for j, (rho, n) in enumerate(((0.25, 6), (0.5, 12), (0.75, 18), (0.95, 24))) for k in range(n)]
+        treffer = {}
+        zu = 0
+        for px, pz in punkte:
+            for t, dreiecke in davor:
+                if any(_im_dreieck(px, pz, d) for d in dreiecke):
+                    treffer[t.name] = treffer.get(t.name, 0) + 1
+                    zu += 1
+                    break
+        e["verdeckt"] = zu / len(punkte)
+        e["verdeckt_von"] = max(treffer, key=treffer.get) if treffer else None
+        augen[key] = e
+    fest = [kiste[t.name] for t in deckend]                              # weiche Flecken (Saumschmutz, Schatten) zaehlen nicht als Unterkante
+    return {"halbe_gesichtsbreite": halb, "augen": augen, "augenringe": len(art("augenring")), "faltenlinien": sum(len(t.data.polygons) for t in art("falten")),
+            "unten": min(k[2] for k in fest) if fest else None, "schatten": any(c.name.startswith("FX_Schatten") for c in wurzel.children)}
+
+
+def pruefe_monster(szene, stilname="folklore_horror"):
+    """Monster: Augenregel und Gesichtszuege der Style-Bible, Aussehen gegen die Bibliothek, Schatten, Stand auf dem Boden."""
+    m = []
+    soll = stil.lade(stilname)["monster"]
+    manifest = bibliothek.lies_manifest().get("monster", {})
+    for wurzel in [o for o in szene.objects if o.get("studio_typ") == "monster"]:
+        name = wurzel["studio_figur"]
+        vorlage = wurzel.get("studio_vorlage", name)
+        ms = monster_masse(wurzel)
+        if abs(abs(wurzel.scale.x) - wurzel.scale.z) > 1e-4 or abs(wurzel.scale.z - wurzel.scale.y) > 1e-4:
+            m.append(("fehler", f"Monster {name}: ungleichmaessig skaliert {tuple(round(v, 3) for v in wurzel.scale)} (verzerrte Proportionen)"))
+        if not ms["augen"]:
+            m.append(("fehler", f"Monster {name}: kein Auge gefunden – leere Augenhoehlen sind nicht erlaubt (Regel: Augen immer riesig und weit offen)"))
+        if ms["halbe_gesichtsbreite"] is None:
+            m.append(("fehler", f"Monster {name}: kein Teil als Gesicht gekennzeichnet (art='gesicht') – Augengroesse nicht pruefbar"))
+        for key, e in sorted(ms["augen"].items()):
+            if e["zu_gesicht"] is not None and e["zu_gesicht"] < soll["auge_zu_halber_gesichtsbreite_min"]:
+                m.append(("fehler", f"Monster {name}: {key} zu klein – Augenradius {e['zu_gesicht']:.2f} der halben Gesichtsbreite, mindestens {soll['auge_zu_halber_gesichtsbreite_min']} (Regel: Augen riesig)"))
+            if e["offen"] < soll["auge_hoehe_zu_breite_min"]:
+                m.append(("fehler", f"Monster {name}: {key} nicht weit offen – Hoehe/Breite {e['offen']:.2f}, mindestens {soll['auge_hoehe_zu_breite_min']}"))
+            if e["iris"] is None or e["pupille"] is None:
+                m.append(("fehler", f"Monster {name}: {key} ohne Iris oder Pupille"))
+                continue
+            if e["iris"] > soll["iris_zu_augapfel_max"] or e["rand"] < soll["weiss_um_iris_min"]:
+                m.append(("fehler", f"Monster {name}: {key} – Iris {e['iris']:.2f} des Augapfels, schmalster weisser Rand {e['rand']:.2f} (hoechstens {soll['iris_zu_augapfel_max']}, Rand mindestens {soll['weiss_um_iris_min']}): das Weisse muss rundum sichtbar sein"))
+            lo, hi = soll["pupille_zu_iris_grenzen"]
+            if e["rund"] < soll["pupille_rundheit_min"]:
+                m.append(("fehler", f"Monster {name}: {key} – Pupille nicht rund (Schlitz- oder Querpupille, Seitenverhaeltnis {e['rund']:.2f}, mindestens {soll['pupille_rundheit_min']})"))
+            elif e["pupille"] > hi:
+                m.append(("fehler", f"Monster {name}: {key} – Pupille zu gross: {e['pupille']:.2f} des Irisradius, hoechstens {hi} (Regel: Pupille klein)"))
+            elif e["pupille"] < lo:
+                m.append(("fehler", f"Monster {name}: {key} – Pupille kaum sichtbar: {e['pupille']:.2f} des Irisradius, mindestens {lo}"))
+            if e["verdeckt"] > soll["augapfel_verdeckt_max"]:
+                m.append(("fehler", f"Monster {name}: {key} zu {e['verdeckt'] * 100:.0f} % verdeckt von '{e['verdeckt_von']}' (hoechstens {soll['augapfel_verdeckt_max'] * 100:.0f} %)"))
+        if ms["augen"] and ms["augenringe"] < len(ms["augen"]):
+            m.append(("fehler", f"Monster {name}: Augenringe fehlen ({ms['augenringe']} fuer {len(ms['augen'])} Augen)"))
+        if ms["faltenlinien"] < soll["faltenlinien_min"]:
+            m.append(("fehler", f"Monster {name}: Gesicht zu glatt – {ms['faltenlinien']} Faltenlinien, mindestens {soll['faltenlinien_min']}"))
+        if not ms["schatten"]:
+            m.append(("fehler", f"Monster {name}: Bodenschatten fehlt"))
+        if ms["unten"] is not None and ms["unten"] > soll["bodenabstand_max_m"] and not wurzel.get("schwebt_erlaubt"):
+            m.append(("fehler", f"Monster {name}: schwebt {ms['unten'] * 100:.1f} cm ueber dem Boden (hoechstens {soll['bodenabstand_max_m'] * 100:.0f} cm; fuer schwebende Geister 'schwebt_erlaubt' setzen)"))
+        elif ms["unten"] is not None and ms["unten"] < -0.10:
+            m.append(("fehler", f"Monster {name}: steckt {-ms['unten'] * 100:.1f} cm im Boden"))
+        eintrag = manifest.get(vorlage)
+        if eintrag:
+            fp = bibliothek.fingerabdruck([_umbenannt(t, name, vorlage, ueberall=True) for t in wurzel.children])
+            if fp != eintrag["fingerabdruck"]:
+                m.append(("fehler", f"Monster {name}: Aussehen weicht von der Bibliothek ab (Fingerabdruck {fp} statt {eintrag['fingerabdruck']}) – Monster veraendert oder Bibliothek nicht neu gebaut (skripte/01_bibliothek_bauen.py)"))
+        else:
+            m.append(("warnung", f"Monster {name}: kein Bibliothekseintrag zum Vergleich (manifest.json)"))
+    return m
 
 
 def pruefe_schweben(szene, bilder=None):
@@ -275,6 +402,7 @@ def pruefe_technik(szene):
 
 
 PRUEFUNGEN = [("Namenssystem", pruefe_namen), ("Materialien", pruefe_materialien), ("Figuren (Gesicht, Kleidung, Proportionen, Schatten)", pruefe_figuren),
+              ("Monster (Augen, Gesichtszuege, Aussehen, Schatten)", pruefe_monster),
               ("Schwebende Objekte", pruefe_schweben), ("Bewegungen", pruefe_bewegung), ("Kamera", pruefe_kamera), ("Licht", pruefe_licht),
               ("Flimmergefahr", pruefe_flimmern), ("Technik", pruefe_technik)]
 

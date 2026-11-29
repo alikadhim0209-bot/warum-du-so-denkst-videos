@@ -58,6 +58,23 @@
     "erwachsene": {"hoehe_relativ_zum_kind": [1.05, 1.12], "kopf_durchmesser": [0.27, 0.30], "messung": "aus Bildausschnitt Ref1 141,9 s (s, +-0,03)"}
   },
 
+  "monster": {
+    "quelle": "Vorgabe des Auftraggebers vom 29.11.2026, keine Messung an den Referenzen: Augen immer riesig und weit offen, Pupille klein (Vorbild Mittagsfrau); Augenringe und Falten immer ausgearbeitet",
+    "einheit": "Verhaeltnisse am fertigen Monster, nachgemessen von studio/pruefung.py (monster_masse)",
+    "auge_zu_halber_gesichtsbreite_richtwert": [0.26, 0.30],
+    "auge_zu_halber_gesichtsbreite_min": 0.24,
+    "auge_hoehe_zu_breite_min": 0.85,
+    "iris_zu_augapfel_max": 0.70,
+    "weiss_um_iris_min": 0.05,
+    "pupille_zu_iris_richtwert": [0.17, 0.25],
+    "pupille_zu_iris_grenzen": [0.10, 0.27],
+    "pupille_rundheit_min": 0.8,
+    "augapfel_verdeckt_max": 0.12,
+    "faltenlinien_min": 16,
+    "bodenabstand_max_m": 0.05,
+    "gemessen": {"Mittagsfrau": {"auge": 0.26, "pupille": 0.24}, "Krampus": {"auge": 0.29, "pupille": 0.19}, "Nachtkrapp": {"auge": 0.24, "pupille": 0.17}}
+  },
+
   "bewegung": {
     "gehen": {"schritte_pro_s": 1.33, "wippen_pct_hoehe": 1.9, "bein_ausschlag_grad": 27, "messung": "Ref2 20,0-24,5 s (g); Ausschlag aus Bildstreifen (s)"},
     "mimik": "schlagartiger Wechsel zwischen festen Ausdruecken, kein Lippen-Sync, kein Blinzeln in 4 geprueften Passagen (zus. ~13 s, g)",

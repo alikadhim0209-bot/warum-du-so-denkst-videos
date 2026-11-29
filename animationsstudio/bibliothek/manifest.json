@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29 03:54:45",
+ "erzeugt": "2026-11-29 04:32:14",
  "blender": "5.2.5 LTS",
  "stil": "folklore_horror",
  "materialien": {
@@ -148,7 +148,7 @@
   ]
  },
  "fahrzeuge": [],
- "dauer_s": 0.7,
+ "dauer_s": 0.6,
  "monster": {
   "Mittagsfrau": {
    "herkunft": "Lausitz · Deutschland",
@@ -160,16 +160,16 @@
   "Krampus": {
    "herkunft": "Alpenraum · Oesterreich / Bayern",
    "hoehe_m": 2.45,
-   "kennzeichen": "Hoerner, Zottelfell, Ziegenaugen, lange Zunge, Rute, Glocken, Kette",
-   "teile": 68,
-   "fingerabdruck": "9b612cc2108ab4db"
+   "kennzeichen": "Hoerner, Zottelfell, riesige gluehende Augen, lange Zunge, Rute, Glocken, Kette, Narbe",
+   "teile": 74,
+   "fingerabdruck": "99de10a87e141bac"
   },
   "Nachtkrapp": {
    "herkunft": "Sueddeutschland · Oesterreich",
    "hoehe_m": 2.5,
-   "kennzeichen": "Riesenrabe, zerrupftes Gefieder, langer Schnabel, Loecher statt Augen",
-   "teile": 54,
-   "fingerabdruck": "1ce4904dd321b11c"
+   "kennzeichen": "Riesenrabe, zerrupftes Gefieder, langer Schnabel mit Zaehnen, riesige starre Augen",
+   "teile": 62,
+   "fingerabdruck": "190a171200484e48"
   }
  }
 }

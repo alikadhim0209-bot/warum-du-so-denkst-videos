@@ -22,7 +22,7 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 - Paket `studio` mit 14 Modulen; sechs Skripte, alle ausgeführt.
 - Bibliotheken angelegt: Materialien, Hauptfigur mit 7 Ausdrücken, 5 Bewegungen, erste Kulissen, Lampen, Kamerapresets.
 - Stilprobe: Szene aus der Bibliothek gebaut, zwei Standbilder in Endqualität, 3,5 s Bewegungstest.
-- Qualitätssicherung: Szenenprüfung, Selbsttest (18 von 18), Endabnahme.
+- Qualitätssicherung: Szenenprüfung, Selbsttest (29 von 29), Endabnahme.
 
 ---
 
@@ -35,7 +35,7 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 **Schon erledigt (29.11.2026):**
 
 - Kleiderschrank der Hauptfigur mit vier neuen Outfits; Standard ist der rote Kapuzenpulli (`skripte/06_kleiderschrank.py`).
-- Drei Monster als Standfiguren mit ausgearbeiteten Gesichtern: Mittagsfrau, Krampus, Nachtkrapp (`skripte/07_monsterblatt.py`).
+- Drei Monster als Standfiguren mit ausgearbeiteten Gesichtern und riesigen, weit offenen Augen: Mittagsfrau, Krampus, Nachtkrapp (`skripte/07_monsterblatt.py`). Beide Vorgaben misst die Szenenprüfung bei jedem Monster nach.
 
 **Noch offen:**
 

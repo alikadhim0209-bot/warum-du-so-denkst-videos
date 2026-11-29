@@ -75,7 +75,7 @@ Drei Angaben der alten Stil-Bibel waren falsch oder ungenau. Die neue Messung er
 |---|---|---|
 | keine Kamerasprünge | Sprung als Grundfunktion der Kamera (`kamera.sprung`), 14 Bilder wie gemessen | Bewegungstest der Stilprobe |
 | getrennte Einstellungen | eine Bühne je Szene, Einstellungen sind Kamera-Schlüsselbilder | `skripte/03_stilprobe.py` |
-| Figuren nach Augenmaß | Figur aus Messwerten gebaut, Prüfung vergleicht bei jeder Szene | Selbsttest 18 von 18 |
+| Figuren nach Augenmaß | Figur aus Messwerten gebaut, Prüfung vergleicht bei jeder Szene | Selbsttest 29 von 29 |
 | Figur passt nicht zur Lichtstimmung | zentrales Szenenlicht färbt alle Materialien | Stilprobe Nacht |
 | zu viel Korn | kein Korn im Material; Messung der Stilprobe: 0,40 | gleiche Messformel wie Referenz |
 | keine objektive Abnahme | Endabnahme gegen Referenzbereiche | `qa/stilvergleich.py` |
