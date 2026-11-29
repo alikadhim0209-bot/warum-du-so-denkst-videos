@@ -137,10 +137,10 @@ def klopfen():
 
 
 EFFEKTE = {  # Name -> (Erzeuger, Pegel in dB relativ zur Effekt-Grundlautheit = Stimme - 4 dB)
-    "schritt_weich": (schritt_weich, -11.0), "stampfen": (stampfen, -4.0), "glocken": (glocken, -17.0), "kette": (kette, -14.0), "rute": (rute, -13.0),
-    "sichel": (sichel, -12.0), "knacken": (knacken, -9.0), "fauchen": (fauchen, -3.0), "landen": (landen, -8.0), "landen_fern": (lambda: landen(True), -9.0),
-    "fluegel": (lambda: S.make("whoosh"), -7.0), "wind_auf": (lambda: S.make("whoosh"), -15.0), "kraechzen": (kraechzen, -2.0), "klopfen": (klopfen, 1.5),
-    "einschlag": (lambda: S.make("hit"), -2.0), "einschlag_gross": (lambda: S.make("hit"), 1.5),
+    "schritt_weich": (schritt_weich, -11.0), "stampfen": (stampfen, -6.0), "glocken": (glocken, -17.0), "kette": (kette, -14.0), "rute": (rute, -13.0),
+    "sichel": (sichel, -12.0), "knacken": (knacken, -10.0), "fauchen": (fauchen, -7.0), "landen": (landen, -9.0), "landen_fern": (lambda: landen(True), -10.0),
+    "fluegel": (lambda: S.make("whoosh"), -8.0), "wind_auf": (lambda: S.make("whoosh"), -15.0), "kraechzen": (kraechzen, -6.0), "klopfen": (klopfen, -2.0),
+    "einschlag": (lambda: S.make("hit"), -6.0), "einschlag_gross": (lambda: S.make("hit"), -2.0),
 }
 ATMO = {"nacht_dorf": ("night", -19.0), "mittag_feld": ("field", -19.0), "winter_nacht": ("snow", -18.0), "nacht_gasse": ("forest", -19.0), "zimmer_nacht": ("indoor", -19.0)}
 KLINGT_NICHT_UEBER_DEN_SCHNITT = {"kraechzen", "fauchen", "fluegel", "kette", "glocken", "rute", "sichel", "wind_auf", "landen", "stampfen", "schritt_weich"}
@@ -198,7 +198,7 @@ def main():
         name, pegel = ATMO[e["name"]]
         a = int(e["t"] * SR)
         b = int(wechsel[i + 1]["t"] * SR) if i + 1 < len(wechsel) else N
-        stueck = S.to_rms(S.ambience(name, (b - a) / SR + 0.5), STIMME_DB + pegel)[: b - a]
+        stueck = S.to_rms(S.ambience(name, (b - a) / SR + 0.5), STIMME_DB + pegel + plan.get("atmo_db", {}).get(e["name"], 0.0))[: b - a]
         blende = np.minimum(1.0, np.minimum(np.arange(b - a), np.arange(b - a)[::-1]) / (0.12 * SR))[:, None]
         atmo[a:b] += stueck * blende
         bericht["atmo"].append({"t": e["t"], "name": e["name"]})
@@ -237,16 +237,17 @@ def main():
             erzeuger, db = EFFEKTE[e["art"]]
             setze(erzeuger(), e["t"] + versatz.get(e["art"], 0.0), db + korr.get(e["art"], 0.0), e["art"] in KLINGT_NICHT_UEBER_DEN_SCHNITT)
             bericht["effekte"][e["art"]] = bericht["effekte"].get(e["art"], 0) + 1
-    setze(S.make("hit"), max(0.0, zeiten["saetze"][0]["start"] - 0.02), -2.0)                 # Einschlag auf dem ersten Wort
+    setze(S.make("hit"), max(0.0, zeiten["saetze"][0]["start"] - 0.02), -6.0)                 # Einschlag auf dem ersten Wort
     gross = [e["t"] for e in ereignisse if e["art"] == "einschlag_gross"]
     if gross:                                                                                 # Anlauf zum Hoehepunkt, danach Herzschlag bis zum Schluss
         r = S.make("riser")
-        setze(r, max(0.0, gross[0] - len(r) / SR + 0.45), -5.0)
-        setze(S.make("sting"), gross[0], -4.0)
+        fin = plan.get("finale_db", 0.0)                                                       # Anlauf, Stich und Herzschlag gemeinsam lauter oder leiser
+        setze(r, max(0.0, gross[0] - len(r) / SR + 0.45), -10.0 + fin)
+        setze(S.make("sting"), gross[0], -8.0 + fin)
         h = S.make("heartbeat")
         t = gross[0] + 0.5
         while t < dauer - 0.6:
-            setze(h, t, -6.0)
+            setze(h, t, -10.0 + fin)
             t += len(h) / SR
         bericht["effekte"]["riser+sting+herzschlag"] = 1
 

@@ -2,7 +2,7 @@
  "stufe": "Animation",
  "szene": "sz03_winterhof",
  "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz03_winterhof.blend",
- "zeit": "2026-11-29 05:44:26",
+ "zeit": "2026-11-29 06:37:59",
  "blender": "5.2.5 LTS",
  "bildbereich": [
   275,
@@ -41,6 +41,11 @@
   },
   {
    "titel": "Kamera",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Bildaufbau (Gesichter frei von Schrift)",
    "status": "ok",
    "meldungen": []
   },

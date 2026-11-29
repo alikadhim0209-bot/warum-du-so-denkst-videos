@@ -26,7 +26,7 @@ def dorfstrasse_nacht(lebendig=True):
     kulisse.haus("Rechts", 4.0, T["mittelgrund"], fenster_leuchten=1.0)
     kulisse.baum("Dorf", 0.7, T["mittelgrund"] + 0.6, 5.4, stamm="#1b222c", krone="#16242b", seed=6)
     kulisse.zaun("Strasse", -6.5, -0.9, T["hinter_spiel"], farbe="#39414d")
-    kulisse.laterne("Strasse", 1.25, T["hinter_spiel"])
+    laterne = kulisse.laterne("Strasse", 1.25, T["hinter_spiel"])
     nebel = licht.nebelband("Boden", "#93a4c8", 1.5, 80.0, T["mittelgrund"] - 0.4, 0.38)
     graeser = [kulisse.grasbueschel(f"V{i}", x, T["vordergrund"] - 0.6 * (i % 2), 0.32, "#1c2a2a", seed=i) for i, x in enumerate((-2.4, -1.5, -0.2, 1.0, 2.2, 3.0))]
     licht.stimmung("nacht")
@@ -34,6 +34,9 @@ def dorfstrasse_nacht(lebendig=True):
         leben.pendle(nebel, dx=1.6, periode=420)
         for i, g in enumerate(graeser):
             leben.welle(g, 0.035, 1.3, 64 + 7 * i, 0.0, 0.32, phase=i)
+        for kind in laterne.children:                                 # die alte Laterne brennt unruhig
+            if kind.type == "LIGHT":
+                leben.flackere(kind, 0.12, 1.6, seed=1.0)
     return {"figur_x": -0.6, "laterne_x": 1.25}
 
 
@@ -88,10 +91,11 @@ def gasse_nacht(lebendig=True):
     kulisse.haus("Gasse", -3.3, T["mittelgrund"], wand="#6c665f", dach="#3a2a26", fenster_leuchten=1.0)
     nebel = licht.nebelband("Gasse", "#7f8fb0", 1.3, 80.0, T["mittelgrund"] - 0.5, 0.34)
     licht.stimmung("nacht")
-    licht.lampe("Mondlicht", 1.6, 2.9, tiefe=-1.4, hexfarbe="#a9bcf0", helligkeit=1.0, reichweite=2.0)
+    mondlicht, _ = licht.lampe("Mondlicht", 1.6, 2.9, tiefe=-1.4, hexfarbe="#a9bcf0", helligkeit=1.0, reichweite=2.0)
     licht.lampe("Gegenlicht", -1.1, 1.3, tiefe=-1.0, hexfarbe="#6f86c8", helligkeit=0.5, reichweite=1.6)
     if lebendig:
         leben.pendle(nebel, dx=1.8, periode=400)
+        leben.flackere(mondlicht, 0.10, 0.4, seed=5.0)                # Wolken ziehen vor dem Mond vorbei
     return {"figur_x": -0.70, "monster_x": 0.32}
 
 
@@ -192,4 +196,5 @@ def kinderzimmer_nacht(lebendig=True, fenster_x=0.35):
         for i, v in enumerate(vorhaenge):
             leben.welle(v, 0.022, 0.9, 96 + 10 * i, 0.6, 2.4, phase=2.0 * i)
         leben.welle(garten, 0.05, 3.0, 110, 0.6, 2.2)
+        leben.flackere(mondlicht, 0.08, 0.4, seed=9.0)                # Wolken vor dem Mond
     return {"figur_x": bx0 + 0.66, "figur_z": 0.20, "fenster": (fenster_x, (fz0 + fz1) / 2), "scheibe_rechts": fenster_x + 0.335, "monster_tiefe": 1.6, "mondlicht": mondlicht, "lichtbahn": bahn, "mond": mond}

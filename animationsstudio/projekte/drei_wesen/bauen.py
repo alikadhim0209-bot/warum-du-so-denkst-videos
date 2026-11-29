@@ -22,6 +22,9 @@ from studio import konfig, szene, kamera, figur, bewegung, monster, monsterbeweg
 
 # Bildaufbau (Referenz): Die Untertitel stehen bei 80,6 % der Bildhoehe, das untere Viertel bleibt ruhig. Deshalb liegt der Boden in
 # jeder Totale bei etwa 75 % der Bildhoehe (Kameramitte = 0,25 x Bildhoehe ueber dem Boden) – Figuren stehen ueber der Schrift.
+# Schnitttempo (Referenz, umgerechnet auf 30 s): 5–6 Szenen, 1–3 Kamerasprünge zu je 14 Bildern, Einstellungen um 3 s,
+# hoechstens vier von fuenf Einstellungen mit Zoomfahrt. Die erste Fassung hatte sechs harte Spruenge und zoomte ueberall –
+# die Endabnahme hat das als zu hektisch gemeldet. Deshalb hier: drei Spruenge, drei ruhige Einstellungen ohne Zoom.
 FPS = konfig.FPS
 DAUER_S = 30.0
 ZEITEN = json.load(open(os.path.join(HIER, "sprechzeiten.json"), encoding="utf-8"))
@@ -74,7 +77,7 @@ def sz01_strasse(f0, f1):
     gang = bewegung.laufe(k, -0.95, 0.20, f0, f1 + 1)                 # geht auf das Laternenlicht zu
     figur.ausdruck(k, "neutral", f0); figur.blick(k, 0.6, f0)
     cam = kamera.anlegen()
-    kamera.halten(cam, f0, f1 + 1, 0.30, 1.36, 5.4, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_x_pct_s=1.2, schwenk_z_pct_s=-0.7)
+    kamera.halten(cam, f0, f1 + 1, 0.22, 1.36, 5.4, schwenk_x_pct_s=P["schwenk"]["schwenk_x_pct_s"])       # kein Zoom: die Kamera geht nur mit
     zyklus = 45.0 / gang["tempo"]                                     # Bilder je Doppelschritt
     f = f0 + 0.25 * zyklus
     while f < f1:
@@ -98,15 +101,16 @@ def sz02_kornfeld(f0, f1):
     mb.geste(mf, "Sichelheben", heben)
     bewegung.spiele(k, "AN_Erschrecken", heben + 11, halten="danach")
     figur.ausdruck(k, "angst", heben + 11)
-    sprung = B(SATZ["mittagsfrau"]["ende"] - 0.72)
-    mb.geste(mf, "Kopfneigen", sprung + 9)
-    mb.blick(mf, 0.0, -0.12, sprung + 15)                            # ... und sieht dann uns an
+    nah = B(SATZ["mittagsfrau"]["ende"] - 0.72) + 10                 # in diesem Bild steht die Grossaufnahme
+    sprung = nah - P["sprung"]["dauer"]
+    mb.geste(mf, "Kopfneigen", nah - 1)
+    mb.blick(mf, 0.0, -0.12, nah + 5)                                # ... und sieht dann uns an
     cam = kamera.anlegen()
     kamera.halten(cam, f0, sprung, -0.14, 0.95, 3.75, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
-    kamera.sprung(cam, sprung, 0.335, 2.27, 1.02, dauer=P["schock"]["dauer"])
-    kamera.halten(cam, sprung + P["schock"]["dauer"], f1 + 1, 0.335, 2.27, 1.02, zoom_pct_s=P["push_in"]["zoom_pct_s"])
+    kamera.sprung(cam, sprung, 0.335, 2.27, 1.02, dauer=P["sprung"]["dauer"])
+    kamera.halten(cam, nah, f1 + 1, 0.335, 2.27, 1.02)                # steht: das Gesicht bewegt sich, nicht die Kamera
     ton(f0, "atmo", name="mittag_feld"); ton(f0 + 4, "wind_auf")
-    ton(heben + 9, "sichel"); ton(sprung, "einschlag"); ton(sprung + 9, "knacken")
+    ton(heben + 9, "sichel"); ton(sprung + 4, "einschlag"); ton(nah - 1, "knacken")
 
 
 # ============================================================================ 3 · Winterhof bei Nacht (Krampus)
@@ -125,19 +129,20 @@ def sz03_winterhof(f0, f1):
     figur.ausdruck(k, "angst", f0 + 30)
     drohen = B(wort("krampus", "Kette") - 0.25)
     mb.geste(kr, "Drohen", drohen)
-    sprung = B(wort("krampus", "Rute") - 0.30)
-    mb.blick(kr, 0.0, -0.25, sprung + 12)
+    nah = B(wort("krampus", "Rute") - 0.30) + 10
+    sprung = nah - P["sprung"]["dauer"]
+    mb.blick(kr, 0.0, -0.25, nah + 2)
     mb.geste(kr, "Zungenschlag", B(SATZ["krampus"]["ende"] - 0.05))
     cam = kamera.anlegen()
     kamera.halten(cam, f0, sprung, -0.10, 1.17, 4.7, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
-    kamera.sprung(cam, sprung, 0.20, 2.27, 2.2, dauer=P["schock"]["dauer"])
-    kamera.halten(cam, sprung + P["schock"]["dauer"], f1 + 1, 0.20, 2.27, 2.2, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
+    kamera.sprung(cam, sprung, 0.20, 2.27, 2.2, dauer=P["sprung"]["dauer"])
+    kamera.halten(cam, nah, f1 + 1, 0.20, 2.27, 2.2, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
     schritt = (an - f0) / 3.0
     for i in range(3):                                               # Auftritt bei gespreizten Beinen: Viertel und Dreiviertel des Zyklus
         f = round(f0 + (0.5 + i) * schritt)
         wackle(cam, f, 4.7, P["wackler_leicht"]["dauer"], 0.7, i + 1)
         ton(f, "stampfen"); ton(f + 2, "glocken")
-    ton(f0, "atmo", name="winter_nacht"); ton(drohen + 4, "kette"); ton(drohen + 6, "rute"); ton(sprung, "einschlag"); ton(B(SATZ["krampus"]["ende"] - 0.05), "fauchen")
+    ton(f0, "atmo", name="winter_nacht"); ton(drohen + 4, "kette"); ton(drohen + 6, "rute"); ton(sprung + 4, "einschlag"); ton(B(SATZ["krampus"]["ende"] - 0.05), "fauchen")
 
 
 # ============================================================================ 4 · Gasse bei Nacht (Nachtkrapp)
@@ -155,16 +160,14 @@ def sz04_gasse(f0, f1):
     schwingen = max(an + 2, B(wort("nachtkrapp", "Kinder") - 0.10))
     mb.geste(nk, "Schwingen", schwingen)
     bewegung.spiele(k, "AN_Erschrecken", schwingen + 6, halten="danach")
-    sprung = B(wort("nachtkrapp", "nachts") - 0.25)
-    mb.geste(nk, "Kopfruck", sprung + 7)
-    mb.blick(nk, 0.0, -0.2, sprung + 9)
-    cam = kamera.anlegen()
-    kamera.halten(cam, f0, sprung, -0.12, 0.99, 3.95, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
-    kamera.sprung(cam, sprung, 0.38, 2.06, 1.6, dauer=P["schock"]["dauer"])
-    kamera.halten(cam, sprung + P["schock"]["dauer"], f1 + 1, 0.38, 2.06, 1.6, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"], schwenk_z_pct_s=1.2)
+    ruck = B(wort("nachtkrapp", "nachts") - 0.05)
+    mb.geste(nk, "Kopfruck", ruck)
+    mb.blick(nk, 0.0, -0.2, ruck + 2)
+    cam = kamera.anlegen()                                           # eine einzige Einstellung: der Rabe fuellt das Bild von selbst, die Nahaufnahme kommt am Fenster
+    kamera.halten(cam, f0, f1 + 1, -0.12, 0.99, 3.95, zoom_pct_s=2.0, schwenk_z_pct_s=-0.55)
     for i in range(4):
         ton(f0 + 16 * (i + 1), "landen")
-    ton(f0, "atmo", name="nacht_gasse"); ton(schwingen + 2, "fluegel"); ton(sprung, "einschlag"); ton(sprung + 10, "kraechzen")
+    ton(f0, "atmo", name="nacht_gasse"); ton(schwingen + 2, "fluegel"); ton(ruck, "knacken"); ton(B(SATZ["nachtkrapp"]["ende"] + 0.05), "kraechzen")     # das Kraechzen sitzt in der Sprechpause, nicht auf den Worten
 
 
 # ============================================================================ 5 · Kinderzimmer bei Nacht (Schluss)
@@ -198,28 +201,23 @@ def sz05_zimmer(f0, f1):
     for f, anteil in ((los + 30, 1.0), (an, 0.45)):
         lampe.energy = voll * anteil
         lampe.keyframe_insert("energy", frame=f)
-    # Kamera: Kind nah – Zimmer mit Fenster – Fenster – Augen
+    # Kamera: Kind nah (steht) – harter Schnitt – langsame Fahrt aufs Fenster – ein Sprung auf die Augen
     weit = B(SATZ["fenster"]["start"] - 0.26)
-    nah = klopfen + 12                                               # zwischen erstem und zweitem Schnabelhieb
-    augen = klopfen + 50
+    sprung = klopfen + 35                                            # gleich nach dem dritten Schnabelhieb
+    augen = sprung + P["sprung"]["dauer"]
     cam = kamera.anlegen()
-    kamera.halten(cam, f0, weit, info["figur_x"] + 0.10, 1.12, 1.75, zoom_pct_s=P["push_in"]["zoom_pct_s"])
-    kamera.sprung(cam, weit, fx - 0.36, 1.80, 4.25, dauer=P["sprung"]["dauer"])
-    kamera.halten(cam, weit + P["sprung"]["dauer"], nah, fx - 0.36, 1.80, 4.25, zoom_pct_s=1.6, schwenk_z_pct_s=0.5, schwenk_x_pct_s=0.6)
-    kamera.sprung(cam, nah, fx + 0.12, 2.14, 1.95, dauer=P["schock"]["dauer"])
-    kamera.halten(cam, nah + P["schock"]["dauer"], augen, fx + 0.12, 2.14, 1.95, zoom_pct_s=P["push_in"]["zoom_pct_s"])
-    kamera.sprung(cam, augen, rx, 2.292, 1.0, dauer=8)
-    kamera.halten(cam, augen + 8, f1 + 1, rx, 2.292, 1.0, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
-    for i in range(3):
-        wackle(cam, klopfen + 3 + 15 * i, 4.25 if i == 0 else 1.95, 6, 0.45, 7 + i)
-    mb.blick(nk, 0.0, 0.0, augen + 12)                               # der Blick springt zu uns
-    mb.geste(nk, "Kopfruck", augen + 34)
-    ton(f0, "atmo", name="zimmer_nacht"); ton(weit, "stille"); ton(augen, "einschlag_gross"); ton(augen + 36, "knacken")
+    kamera.halten(cam, f0, weit - 1, info["figur_x"] + 0.10, 1.12, 1.75)
+    kamera.halten(cam, weit, sprung, fx - 0.41, 1.80, 4.25, zoom_pct_s=3.0, schwenk_z_pct_s=0.6)        # Kind und Fenster bleiben beide im Bild
+    kamera.sprung(cam, sprung, rx, 2.292, 1.0, dauer=P["sprung"]["dauer"])
+    kamera.halten(cam, augen, f1 + 1, rx, 2.292, 1.0, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
+    mb.blick(nk, 0.0, 0.0, augen + 5)                                # der Blick springt zu uns
+    mb.geste(nk, "Kopfruck", augen + 26)
+    ton(f0, "atmo", name="zimmer_nacht"); ton(weit, "stille"); ton(sprung + 4, "einschlag_gross"); ton(augen + 28, "knacken")
     for i in range(5):
         ton(los + 16 * (i + 1), "landen_fern")
 
 
-STANDBILDER = {"sz01_strasse": [60], "sz02_kornfeld": [200, 268], "sz03_winterhof": [345, 410], "sz04_gasse": [500, 560], "sz05_zimmer": [600, 740, 790, 850]}
+STANDBILDER = {"sz01_strasse": [60], "sz02_kornfeld": [200, 268], "sz03_winterhof": [345, 410], "sz04_gasse": [500, 560], "sz05_zimmer": [600, 700, 770, 850]}
 SZENEN = [("sz01_strasse", sz01_strasse, "strasse", "kornfeld"), ("sz02_kornfeld", sz02_kornfeld, "kornfeld", "winterhof"), ("sz03_winterhof", sz03_winterhof, "winterhof", "gasse"),
           ("sz04_gasse", sz04_gasse, "gasse", "zimmer"), ("sz05_zimmer", sz05_zimmer, "zimmer", "ende")]
 

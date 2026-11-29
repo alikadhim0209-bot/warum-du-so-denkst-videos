@@ -4,8 +4,9 @@
     python qa/bildfolge_pruefen.py projekte/<projekt> [--bilder bilder_sendung] [--name NAME]
 
 Findet: fehlende Bilder · falsche Aufloesung · schwarze oder fast einfarbige Bilder · stehengebliebene Bilder (zwei gleiche hintereinander)
-· Bildspruenge, die an keinem Schnitt liegen (ein Teil taucht fuer ein Bild auf oder verschwindet).
-Schnitte kennt die Pruefung aus szenen/*_ton.json (Szenenanfaenge). Kamerasprünge sind weiche Fahrten und loesen keinen Alarm aus.
+· Aussetzer: ein einzelnes Bild weicht stark von beiden Nachbarn ab, waehrend die Nachbarn einander gleichen
+  (ein Teil taucht fuer ein Bild auf oder verschwindet). Eine schnelle Bewegung ueber mehrere Bilder ist kein Aussetzer.
+Schnitte kennt die Pruefung aus szenen/*_ton.json (Szenenanfaenge).
 Schreibt qa/berichte/NAME_render.md und .json. Rueckgabewert 1 bei Fehlern.
 """
 import glob
@@ -30,8 +31,8 @@ def main():
     szenen = sorted((json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(projekt, "szenen", "*_ton.json"))), key=lambda s: s["bild0"])
     erstes, letztes = szenen[0]["bild0"], szenen[-1]["bild1"]
     schnitte = {s["bild0"] for s in szenen[1:]}
-    fehler, hinweise, hell, unterschied = [], [], {}, {}
-    vorher = None
+    fehler, hinweise, hell, unterschied, ueberspringen = [], [], {}, {}, {}
+    vorher = davor = None
     fehlend = [f for f in range(erstes, letztes + 1) if not os.path.exists(os.path.join(ordner, f"b{f:05d}.png"))]
     if fehlend:
         fehler.append(f"{len(fehlend)} Bilder fehlen, z. B. {fehlend[:6]}")
@@ -57,15 +58,16 @@ def main():
             unterschied[f] = float((d > 24).mean())            # Anteil der Bildflaeche, der sich deutlich geaendert hat
             if unterschied[f] == 0.0 and float(d.max()) == 0.0:
                 hinweise.append(f"Bild {f} ist identisch mit Bild {f - 1} (steht die Szene?)")
-        vorher = klein
-    # Ausreisser: ein Bild weicht stark von BEIDEN Nachbarn ab, obwohl kein Schnitt dort liegt
-    for f in sorted(unterschied):
-        if f in schnitte or f + 1 in schnitte or f + 1 not in unterschied:
+            if davor is not None:
+                ueberspringen[f - 1] = float((np.abs(klein - davor).max(2) > 24).mean())      # Unterschied zwischen den beiden Nachbarn von Bild f-1
+        davor, vorher = vorher, klein
+    # Aussetzer: Bild f weicht stark von f-1 und f+1 ab, waehrend f-1 und f+1 einander aehnlich sind
+    for f in sorted(ueberspringen):
+        if f in schnitte or f + 1 in schnitte:
             continue
-        nachbarn = [unterschied.get(g, 0.0) for g in range(f - 6, f + 8) if g not in (f, f + 1) and g not in schnitte and g in unterschied]
-        ruhe = float(np.median(nachbarn)) if nachbarn else 0.0
-        if unterschied[f] > 0.20 and unterschied[f + 1] > 0.20 and unterschied[f] > 6 * ruhe + 0.10 and unterschied[f + 1] > 6 * ruhe + 0.10:
-            fehler.append(f"Bild {f} springt gegenueber beiden Nachbarn ({unterschied[f] * 100:.0f} % und {unterschied[f + 1] * 100:.0f} % der Flaeche) – Aussetzer?")
+        a, b, c = unterschied.get(f, 0.0), unterschied.get(f + 1, 0.0), ueberspringen[f]
+        if a > 0.04 and b > 0.04 and c < 0.35 * min(a, b):
+            fehler.append(f"Bild {f} weicht von beiden Nachbarn ab ({a * 100:.0f} % und {b * 100:.0f} % der Flaeche), die Nachbarn gleichen sich ({c * 100:.1f} %) – Aussetzer?")
     schnitt_ok = [f for f in schnitte if unterschied.get(f, 0) > 0.25]
     if len(schnitt_ok) != len(schnitte):
         hinweise.append(f"nur {len(schnitt_ok)} von {len(schnitte)} Szenenwechseln sind im Bild als Wechsel erkennbar")

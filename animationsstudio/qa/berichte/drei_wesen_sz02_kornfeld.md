@@ -2,7 +2,7 @@
 
 - Szene: `sz02_kornfeld`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz02_kornfeld.blend`
-- Zeitpunkt: 2026-11-29 05:32:13
+- Zeitpunkt: 2026-11-29 06:37:41
 - Blender: 5.2.5 LTS
 - Bildbereich: 106–274
 - **Ergebnis: bestanden**
@@ -16,6 +16,7 @@
 | Schwebende Objekte | bestanden | 0 |
 | Bewegungen | bestanden | 0 |
 | Kamera | bestanden | 0 |
+| Bildaufbau (Gesichter frei von Schrift) | bestanden | 0 |
 | Licht | bestanden | 0 |
 | Flimmergefahr | bestanden | 0 |
 | Technik | bestanden | 0 |

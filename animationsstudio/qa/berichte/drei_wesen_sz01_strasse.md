@@ -2,7 +2,7 @@
 
 - Szene: `sz01_strasse`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz01_strasse.blend`
-- Zeitpunkt: 2026-11-29 05:28:58
+- Zeitpunkt: 2026-11-29 06:39:32
 - Blender: 5.2.5 LTS
 - Bildbereich: 1–105
 - **Ergebnis: bestanden**

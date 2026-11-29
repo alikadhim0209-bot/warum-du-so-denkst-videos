@@ -2,7 +2,7 @@
 
 - Szene: `sz05_zimmer`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz05_zimmer.blend`
-- Zeitpunkt: 2026-11-29 05:29:23
+- Zeitpunkt: 2026-11-29 06:38:34
 - Blender: 5.2.5 LTS
 - Bildbereich: 572–900
 - **Ergebnis: bestanden**
