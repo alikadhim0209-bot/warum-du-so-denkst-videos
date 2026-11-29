@@ -90,7 +90,7 @@ def nar(c, lt, a, b, s, size=54):
 import json
 from PIL import ImageFilter, ImageFont
 _CAPF = os.path.join(HERE, "captions.json")
-CAPS = json.load(open(_CAPF))["words"] if os.path.exists(_CAPF) else []
+CAPS = json.load(open(_CAPF))["words"] if os.path.exists(_CAPF) and not os.environ.get("NOCAPS") else []
 F_CAP = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 GROUPS = {}
 for _w in CAPS:
