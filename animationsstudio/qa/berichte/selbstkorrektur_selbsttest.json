@@ -115,6 +115,36 @@
    "test": "gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)",
    "ok": true,
    "info": "{\"s1\": {\"1\": {\"dx\": 0.9, \"dz\": 0.0, \"faktor\": 1.322}, \"2\": {\"dx\": 0.0, \"dz\": 0.0, \"faktor\": 1.392}}}"
+  },
+  {
+   "test": "Kopfumriss oben (Bommel): als Befund erkannt, in einem Versuch geloest, am Ende kein Befund",
+   "ok": true,
+   "info": "geloest, 1 Versuch(e), Verlauf [1, 0], Stand {'dx': 0.0, 'dz': 0.162, 'faktor': 1.0}"
+  },
+  {
+   "test": "Kopfumriss oben: nach der Korrektur mindestens 2,5 % Luft ueber dem Bommel",
+   "ok": true,
+   "info": "Luft 0.030 der Bildhoehe"
+  },
+  {
+   "test": "Kopfumriss seitlich (Hut): geloest durch Schieben zum Umriss, am Ende kein Befund",
+   "ok": true,
+   "info": "geloest, Stand {'dx': -0.13, 'dz': 0.0, 'faktor': 1.0}, Verlauf [('zum Kopfumriss schieben wegen kopfumriss_stehend', True)]"
+  },
+  {
+   "test": "Kopfumriss: ein Versuch, der den Hut der Nebenfigur neu anschneidet, wird zurueckgenommen (zaehlt als Anschnitt)",
+   "ok": true,
+   "info": "[[\"zum Kopfumriss schieben wegen kopfumriss_stehend\", false, \"neuer Anschnitt: anschnitt_stehend B\"], [\"schieben und weiten wegen kopfumriss_stehend\", false, \"neuer Anschnitt: kopfumriss_stehend B\"], [\"nur weiten wegen kopfumriss_stehend\", false, \"nicht besser\"]]"
+  },
+  {
+   "test": "Kopfumriss: am Ende ist kein Kopfumriss angeschnitten oder der Rest ist gemeldet (nicht verdeckt)",
+   "ok": true,
+   "info": "nicht automatisch loesbar; Kontrolle [('kopfumriss_stehend', 'A')]; Stand {}"
+  },
+  {
+   "test": "Kopf UND Bommel oben angeschnitten: geloest, am Ende kein Befund, kein Versuch als 'neuer Anschnitt' derselben Figur abgelehnt",
+   "ok": true,
+   "info": "geloest, 1 Versuch(e), Stand {'dx': 0.0, 'dz': 0.302, 'faktor': 1.0}, Verlauf [('hoeher wegen anschnitt_stehend', True, '')]"
   }
  ]
 }

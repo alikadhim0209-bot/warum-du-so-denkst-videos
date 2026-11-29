@@ -1,0 +1,87 @@
+{
+ "projekt": "projekte/test_kette",
+ "korrekturen": {
+  "sz02": {
+   "2": {
+    "dx": 0.0,
+    "dz": 0.228,
+    "faktor": 1.0
+   }
+  }
+ },
+ "alte_messfelder_gleich": {
+  "sz01": true,
+  "sz02": true
+ },
+ "videoanalyse": {
+  "a11": {
+   "urteil": "bestanden mit Hinweisen",
+   "fehler": 0,
+   "hinweise": 1,
+   "befunde": [
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Krampus",
+     "von_s": 4.6,
+     "bis_s": 4.67
+    }
+   ]
+  },
+  "a12": {
+   "urteil": "durchgefallen",
+   "fehler": 1,
+   "hinweise": 3,
+   "befunde": [
+    {
+     "regel": "kopfumriss_auftritt",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Krampus",
+     "von_s": 4.43,
+     "bis_s": 4.53,
+     "rand": [
+      "rechts"
+     ],
+     "teil": "Horn_L",
+     "ueberstand_px": 20.3
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Krampus",
+     "von_s": 4.6,
+     "bis_s": 4.67
+    },
+    {
+     "regel": "kopfumriss_auftritt",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Krampus",
+     "von_s": 6.77,
+     "bis_s": 7.27,
+     "rand": [
+      "links"
+     ],
+     "teil": "Horn_R",
+     "ueberstand_px": 13.0
+    },
+    {
+     "regel": "kopfumriss_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 11.0,
+     "bis_s": 13.7,
+     "rand": [
+      "oben"
+     ],
+     "teil": "Bommel",
+     "ueberstand_px": 142.7
+    }
+   ]
+  }
+ }
+}

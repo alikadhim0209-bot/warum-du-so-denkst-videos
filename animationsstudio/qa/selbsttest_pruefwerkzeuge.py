@@ -18,6 +18,13 @@ Auftrag 10 (teste_auftrag10):
     qa/uebergaenge.py    passende Uebergaenge, fehlender Schnitt, Scheinschnitt, Knack im Ton
     qa/referenzbereiche_kalibriert.json  Korn-Toleranz enger als vorher, jede Referenz besteht gegen die beiden anderen
     qa/umgebung_messen.py  Helligkeitsleben-Formel, Einzeltest erkennt sichtbare und unsichtbare Bewegung
+Auftrag 12 (teste_auftrag12):
+    qa/videoanalyse.py   Kopfumriss (Muetze, Bommel, Hut, Haare): ganz im Bild, oben/seitlich angeschnitten, Toleranz, Grossaufnahme,
+                         Auftritt, unterer Rand, alte Vermessung ohne Kopfumriss, Regelstand a11;
+                         Kontakt-Ton eins zu eins: Kinderschritte links/rechts (schritt_weich), Stampfer, Schritt und Tritt,
+                         fehlender Ton (mitten / am Rand), versetzter Ton, doppelter Ton, Ton ohne Aufsatz, stumme Schrittfolge,
+                         Zuordnung nach Figur
+    (die Kopfumriss-Pruefung an ECHTEN Figuren laeuft in Blender: skripte/17_kopfumriss_pruefen.py)
 
 Rueckgabewert 1, wenn ein Test scheitert.
 """
@@ -55,13 +62,13 @@ def sichtbar(k):
     return round(max(0.0, min(1.0, k[2]) - max(0.0, k[0])) * max(0.0, min(1.0, k[3]) - max(0.0, k[1])) / (w * h), 4)
 
 
-def analyse(bilder, ass_zeilen=()):
+def analyse(bilder, ass_zeilen=(), stand=None):
     with tempfile.TemporaryDirectory() as d:
         json.dump({"szene": "test", "bild0": bilder[0]["bild"], "bild1": bilder[-1]["bild"], "fps": 30, "bilder": bilder}, open(os.path.join(d, "test.json"), "w"))
         ass = os.path.join(d, "u.ass")
         open(ass, "w", encoding="utf-8").write("[Events]\n" + "".join(f"Dialogue: 0,{a},{e},{stil},,0,0,0,,text\n" for a, e, stil in ass_zeilen))
         aus = os.path.join(d, "bericht.json")
-        r = subprocess.run([PY, os.path.join(QA, "videoanalyse.py"), d, ass, "--aus", aus], capture_output=True, text=True)
+        r = subprocess.run([PY, os.path.join(QA, "videoanalyse.py"), d, ass, "--aus", aus] + (["--regelstand", stand] if stand else []), capture_output=True, text=True)
         return r.returncode, json.load(open(aus, encoding="utf-8"))
 
 
@@ -234,15 +241,17 @@ def teste_stilvergleich():
 
 
 # ------------------------------------------------------------------ Auftrag 10
-def analyse_mit_ton(bilder, ereignisse):
+def analyse_mit_ton(bilder, ereignisse, stand=None):
+    """ereignisse: (bild, art) oder (bild, art, figur)."""
     with tempfile.TemporaryDirectory() as d:
         json.dump({"szene": "test", "bild0": bilder[0]["bild"], "bild1": bilder[-1]["bild"], "fps": 30, "bilder": bilder}, open(os.path.join(d, "test.json"), "w"))
         ton = os.path.join(d, "ton"); os.makedirs(ton)
-        json.dump({"szene": "test", "bild0": 1, "bild1": bilder[-1]["bild"], "ereignisse": [{"t": (b - 1) / 30, "bild": b, "art": a} for b, a in ereignisse]},
+        json.dump({"szene": "test", "bild0": 1, "bild1": bilder[-1]["bild"],
+                   "ereignisse": [dict({"t": (e[0] - 1) / 30, "bild": e[0], "art": e[1]}, **({"figur": e[2]} if len(e) > 2 else {})) for e in ereignisse]},
                   open(os.path.join(ton, "test_ton.json"), "w"))
         ass = os.path.join(d, "u.ass"); open(ass, "w").write("[Events]\n")
         aus = os.path.join(d, "bericht.json")
-        r_ = subprocess.run([PY, os.path.join(QA, "videoanalyse.py"), d, ass, "--aus", aus, "--ton", ton], capture_output=True, text=True)
+        r_ = subprocess.run([PY, os.path.join(QA, "videoanalyse.py"), d, ass, "--aus", aus, "--ton", ton] + (["--regelstand", stand] if stand else []), capture_output=True, text=True)
         return r_.returncode, json.load(open(aus, encoding="utf-8"))
 
 
@@ -386,11 +395,135 @@ def teste_auftrag10():
                json.dumps({g: v["urteil"] for g, v in e["gruppen"].items()}))
 
 
+# ------------------------------------------------------------------ Auftrag 12: Kopfumriss und Kontakt-Ton eins zu eins
+def mit_umriss(b, umriss, teil="Bommel", figur="RG_Test"):
+    """Ergaenzt ein kuenstliches Bild um den Kopfumriss (Kasten in Bildanteilen) samt Ueberstand je Kante in Bildpunkten."""
+    x = b["figuren"][figur]
+    x["kopfumriss"], x["kopfumriss_sichtbar"] = list(umriss), sichtbar(umriss)
+    rand = {}
+    for kante, px in (("links", -umriss[0] * 1080), ("oben", -umriss[1] * 1920), ("rechts", (umriss[2] - 1) * 1080), ("unten", (umriss[3] - 1) * 1920)):
+        if px > 0:
+            rand[kante] = [teil, round(px, 1)]
+    x["kopfumriss_rand"] = rand
+    return b
+
+
+def gang(n_bilder, aufsaetze, figur="RG_Test", wurzel_je_bild=0.0):
+    """Kuenstlicher Gang: aufsaetze = {bild: 'L' oder 'R'} – der genannte Fuss ist in den 6 Bildern davor 5 cm in der Luft und setzt in diesem Bild auf."""
+    out = []
+    for f in range(1, n_bilder + 1):
+        z = {"L": 0.0, "R": 0.0}
+        for a, s_ in aufsaetze.items():
+            if a - 6 <= f < a:
+                z[s_] = 0.05
+        b = bild(f, fuss_z=(z["L"], z["R"]), wurzel=wurzel_je_bild * f)
+        if figur != "RG_Test":
+            b["figuren"] = {figur: b["figuren"]["RG_Test"]}
+        out.append(b)
+    return out
+
+
+def kontakt_regeln(b):
+    return sorted((x["regel"], x["urteil"]) for x in b["funde"] if x["art"] == "kontakt_ton")
+
+
+def teste_auftrag12():
+    print("Auftrag 12: Kopfumriss (qa/videoanalyse.py)")
+    kopf = (0.40, 0.10, 0.60, 0.22)                                    # Kopf ganz im Bild, 10 % unter dem oberen Rand
+    um = lambda u, n=30, **kw: [mit_umriss(bild(f, kopf=kopf, **kw), u) for f in range(1, n + 1)]
+    ku = lambda b: sorted({(x["regel"], x["urteil"]) for x in b["funde"] if x["art"] in ("kopfumriss", "anschnitt")})
+    rc, b = analyse(um((0.38, 0.02, 0.62, 0.22)))
+    pruefe("A12 Muetze vollstaendig sichtbar -> kein Befund", ku(b) == [] and b["kopfumriss_vermessen"] is True and rc == 0, str(ku(b)))
+    rc, b = analyse(um((0.38, -8 / 1920, 0.62, 0.22)))
+    f = next((x for x in b["funde"] if x["art"] == "kopfumriss"), {})
+    pruefe("A12 Bommel 8 Bildpunkte ueber dem oberen Rand, Figur steht -> FEHLER kopfumriss_stehend",
+           ku(b) == [("kopfumriss_stehend", "FEHLER")] and f.get("rand") == ["oben"] and f.get("teil") == "Bommel" and rc == 1, f"{ku(b)} {f.get('rand')} {f.get('ueberstand_px')}")
+    rc, b = analyse([mit_umriss(bild(f, kopf=(0.03, 0.10, 0.23, 0.22)), (-12 / 1080, 0.06, 0.26, 0.22), teil="Hut_Krempe") for f in range(1, 31)])
+    f = next((x for x in b["funde"] if x["art"] == "kopfumriss"), {})
+    pruefe("A12 Hut 12 Bildpunkte ueber dem linken Rand -> FEHLER, Rand links", ("kopfumriss_stehend", "FEHLER") in ku(b) and f.get("rand") == ["links"] and f.get("teil") == "Hut_Krempe", f"{ku(b)} {f.get('rand')}")
+    rc, b = analyse([mit_umriss(bild(f, kopf=kopf), (0.39, -5 / 1920, 0.61, 0.22), teil="Haar_Wirbel") for f in range(1, 31)])
+    f = next((x for x in b["funde"] if x["art"] == "kopfumriss"), {})
+    pruefe("A12 Haare 5 Bildpunkte ueber dem oberen Rand -> FEHLER (Haare gehoeren zum Kopfumriss)", ku(b) == [("kopfumriss_stehend", "FEHLER")] and f.get("teil") == "Haar_Wirbel", str(ku(b)))
+    wippen = [mit_umriss(bild(f, kopf=(0.40 + 0.02 * np.sin(f / 3), 0.10, 0.60 + 0.02 * np.sin(f / 3), 0.22)), (0.36 + 0.04 * np.sin(f / 3), 0.015, 0.62 + 0.04 * np.sin(f / 3), 0.22)) for f in range(1, 61)]
+    rc, b = analyse(wippen)
+    pruefe("A12 normale Kopfbewegung, Umriss schwingt bis 1,5 % unter den Rand, bleibt im Bild -> kein Fehlalarm", ku(b) == [], str(ku(b)))
+    for px, erwartet in ((1.5, []), (2.5, [("kopfumriss_stehend", "FEHLER")])):
+        rc, b = analyse(um((0.38, -px / 1920, 0.62, 0.22)))
+        pruefe(f"A12 Toleranz: {px:g} Bildpunkte Ueberstand -> {'kein Befund' if not erwartet else 'FEHLER'} (Grenze 2)", ku(b) == erwartet, str(ku(b)))
+    gross = (0.25, 0.05, 0.75, 0.55)                                   # Kopf 50 % der Bildhoehe
+    rc, b = analyse([mit_umriss(bild(f, kopf=gross), (0.22, -0.03, 0.78, 0.55)) for f in range(1, 31)])
+    pruefe("A12 Grossaufnahme (Kopf 50 % der Bildhoehe), Muetze angeschnitten -> gewollt, kein Fehler", ku(b) == [("kopfumriss_grossaufnahme", "OK")] and rc == 0, str(ku(b)))
+    rc, b = analyse([mit_umriss(bild(f, kopf=(0.70, 0.10, 0.90, 0.22), wurzel=0.02 * f), (0.68, 0.06, 1.0 + 10 / 1080, 0.22), teil="Kappe_Schirm") for f in range(1, 31)])
+    pruefe("A12 Figur bewegt sich (Auftritt/Abgang), Schirm ueber dem rechten Rand -> HINWEIS, kein FEHLER", ku(b) == [("kopfumriss_auftritt", "HINWEIS")] and rc == 0, str(ku(b)))
+    anlauf = []
+    for f in range(1, 61):                                             # die Figur steht bis Bild 25 und laeuft dann an; nur in Bild 28-30 ragt das Horn ueber den Rand
+        u = (0.38, 0.04, 1.0 + 6 / 1080, 0.22) if 28 <= f <= 30 else (0.38, 0.04, 0.99, 0.22)
+        anlauf.append(mit_umriss(bild(f, kopf=(0.70, 0.10, 0.90, 0.22), wurzel=max(0, f - 25) * 0.02), u, teil="Horn_L"))
+    rc, b = analyse(anlauf)
+    pruefe("A12 nur 3 Bilder Anschnitt, waehrend die Figur anlaeuft -> HINWEIS (Zeitraum auf 1 s erweitert), kein FEHLER", ku(b) == [("kopfumriss_auftritt", "HINWEIS")], str(ku(b)))
+    rc, b = analyse([mit_umriss(bild(f, kopf=(0.40, 0.70, 0.60, 0.82)), (0.36, 0.66, 0.64, 1.25), teil="Haar_Hinten") for f in range(1, 31)])
+    pruefe("A12 lange Haare ragen nur UNTEN aus dem Bild -> kein Befund (der untere Rand zaehlt nicht)", ku(b) == [], str(ku(b)))
+    rc, b = analyse([bild(f, kopf=kopf) for f in range(1, 31)])
+    pruefe("A12 alte Vermessung ohne Kopfumriss -> kein Absturz, Bericht sagt 'nicht vermessen'", b.get("kopfumriss_vermessen") is False and ku(b) == [], str(b.get("kopfumriss_vermessen")))
+    rc, b = analyse(um((0.38, -8 / 1920, 0.62, 0.22)), stand="a11")
+    pruefe("A12 Regelstand a11: derselbe Bommel-Anschnitt wird NICHT gemeldet, Bericht im alten Format (die alte Luecke, nachgestellt)",
+           ku(b) == [] and rc == 0 and "regelstand" not in b and "kopfumriss_stehend" not in b["regeln"], str(ku(b)))
+
+    print("Auftrag 12: Kontakt-Ton eins zu eins (qa/videoanalyse.py)")
+    schritte = {20: "L", 42: "R", 64: "L", 86: "R", 108: "L"}             # fuenf Aufsaetze, abwechselnd links und rechts, alle 0,73 s
+    lauf = gang(130, schritte)
+    rc, b = analyse_mit_ton(lauf, [(f, "schritt_weich") for f in schritte])
+    g = b["kontakt_ton_geprueft"]
+    pruefe("A12 Kinderschritte links und rechts (schritt_weich) genau auf dem Aufsatz -> 5 geprueft, alle synchron, kein Befund",
+           kontakt_regeln(b) == [] and len(g) == 5 and {x["status"] for x in g} == {"synchron"} and [x["fuss"] for x in g] == ["L", "R", "L", "R", "L"] and b["kontakt_ohne_ton"] == [],
+           f"{kontakt_regeln(b)} {[(x['fuss'], x['versatz_s'], x['status']) for x in g]}")
+    rc, b = analyse_mit_ton(lauf, [(f, "schritt_weich") for f in schritte], stand="a11")
+    pruefe("A12 Regelstand a11: schritt_weich wird nicht geprueft (die alte Luecke, nachgestellt)", b["kontakt_ton_geprueft"] == [] and kontakt_regeln(b) == [], str(b["kontakt_ton_geprueft"]))
+    rc, b = analyse_mit_ton(lauf, [(f, "stampfen") for f in schritte])
+    pruefe("A12 Krampus-Stampfer auf jedem Aufsatz -> 5 synchron", kontakt_regeln(b) == [] and len(b["kontakt_ton_geprueft"]) == 5, str(kontakt_regeln(b)))
+    rc, b = analyse_mit_ton(lauf, [(20, "schritt"), (42, "tritt"), (64, "schritt"), (86, "tritt"), (108, "schritt")])
+    pruefe("A12 normale Schritte und Tritte (schritt, tritt) -> geprueft und synchron", kontakt_regeln(b) == [] and sorted({x["ton"] for x in b["kontakt_ton_geprueft"]}) == ["schritt", "tritt"], str(kontakt_regeln(b)))
+    rc, b = analyse_mit_ton(lauf, [(f, "schritt_weich") for f in schritte if f != 64])
+    pruefe("A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
+           kontakt_regeln(b) == [("kontakt_ton_fehlt", "FEHLER")] and b["kontakt_ohne_ton"][0]["zeit_s"] == 2.1 and b["kontakt_ohne_ton"][0]["fuss"] == "L" and rc == 1, f"{kontakt_regeln(b)} {b['kontakt_ohne_ton']}")
+    rc, b = analyse_mit_ton(lauf, [(f, "schritt_weich") for f in schritte if f != 108])
+    pruefe("A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand", kontakt_regeln(b) == [("kontakt_ton_fehlt_rand", "HINWEIS")] and rc == 0, str(kontakt_regeln(b)))
+    for versatz, erwartet, text in ((-1, [], "1 Bild (33 ms) zu frueh -> synchron"), (-2, [("kontakt_ton_hinweis", "HINWEIS")], "2 Bilder (67 ms) zu frueh -> HINWEIS"),
+                                    (-3, [("kontakt_ton", "FEHLER")], "3 Bilder (100 ms) zu frueh -> FEHLER"), (3, [], "3 Bilder (100 ms) zu spaet -> synchron"),
+                                    (5, [("kontakt_ton_hinweis", "HINWEIS")], "5 Bilder (167 ms) zu spaet -> HINWEIS"), (7, [("kontakt_ton", "FEHLER")], "7 Bilder (233 ms) zu spaet -> FEHLER")):
+        rc, b = analyse_mit_ton(lauf, [(f + (versatz if f == 64 else 0), "schritt_weich") for f in schritte])
+        pruefe(f"A12 Geraeusch mit falschem Zeitpunkt: {text}", kontakt_regeln(b) == erwartet, f"{kontakt_regeln(b)} {[x['versatz_s'] for x in b['kontakt_ton_geprueft']]}")
+    rc, b = analyse_mit_ton(lauf, [(f, "schritt_weich") for f in schritte] + [(66, "schritt_weich")])
+    pruefe("A12 doppeltes Geraeusch (zwei Toene fuer einen Aufsatz) -> FEHLER kontakt_ton_doppelt, die uebrigen bleiben synchron",
+           kontakt_regeln(b) == [("kontakt_ton_doppelt", "FEHLER")] and sum(x["status"] == "synchron" for x in b["kontakt_ton_geprueft"]) == 5, f"{kontakt_regeln(b)} {[x['status'] for x in b['kontakt_ton_geprueft']]}")
+    rc, b = analyse_mit_ton([bild(f) for f in range(1, 61)], [(30, "schritt_weich")])
+    pruefe("A12 Geraeusch ohne jeden Fussaufsatz (Figur steht) -> FEHLER kontakt_ton", kontakt_regeln(b) == [("kontakt_ton", "FEHLER")] and b["kontakt_ton_geprueft"][0]["status"] == "ohne Fussaufsatz", str(kontakt_regeln(b)))
+    rc, b = analyse_mit_ton(lauf, [(1, "klopfen")])
+    pruefe("A12 Schrittfolge ganz ohne Schritt-Ton -> kein Befund, aber im Bericht gelistet", kontakt_regeln(b) == [] and len(b["schrittfolgen_ohne_ton"]) == 1 and b["schrittfolgen_ohne_ton"][0]["aufsaetze"] == 5,
+           f"{kontakt_regeln(b)} {b['schrittfolgen_ohne_ton']}")
+    huepfer = [bild(f, fuss_z=((0.05, 0.05) if (24 <= f < 30 or 54 <= f < 60 or 84 <= f < 90) else (0.0, 0.0))) for f in range(1, 121)]   # beide Fuesse landen zugleich in Bild 30, 60, 90
+    rc, b = analyse_mit_ton(huepfer, [(30, "stampfen"), (60, "stampfen"), (90, "stampfen")])
+    g = b["kontakt_ton_geprueft"]
+    pruefe("A12 beide Fuesse setzen gleichzeitig auf (Huepfer), ein Ton je Landung -> ein Aufsatz 'L+R', synchron, kein 'fehlt'",
+           kontakt_regeln(b) == [] and len(g) == 3 and {x["fuss"] for x in g} == {"L+R"} and b["kontakt_ohne_ton"] == [], f"{kontakt_regeln(b)} {[(x['fuss'], x['status']) for x in g]} {b['kontakt_ohne_ton']}")
+    zwei = gang(130, schritte, figur="RG_Kind")
+    for b_, m_ in zip(zwei, gang(130, {31: "L", 75: "R"}, figur="RG_Monster")):
+        b_["figuren"].update(m_["figuren"])
+    rc, b = analyse_mit_ton(zwei, [(f, "schritt_weich", "RG_Kind") for f in schritte] + [(31, "stampfen", "RG_Monster"), (75, "stampfen", "RG_Monster")])
+    g = b["kontakt_ton_geprueft"]
+    pruefe("A12 zwei Figuren, Toene nennen ihre Figur -> jeder Ton am Aufsatz der eigenen Figur (7 synchron)",
+           kontakt_regeln(b) == [] and len(g) == 7 and all((x["ton"] == "stampfen") == (x["figur"] == "RG_Monster") for x in g), f"{kontakt_regeln(b)} {[(x['ton'], x['figur']) for x in g]}")
+    rc, b = analyse_mit_ton(zwei, [(f, "schritt_weich", "RG_Kind") for f in schritte] + [(42, "stampfen", "RG_Monster")])
+    pruefe("A12 Stampfer liegt auf einem Aufsatz der ANDEREN Figur, 11 Bilder vom eigenen entfernt -> FEHLER (kein Verrechnen zwischen Figuren)",
+           ("kontakt_ton", "FEHLER") in kontakt_regeln(b), str(kontakt_regeln(b)))
+
+
 def main():
     teste_videoanalyse()
     teste_tonsync()
     teste_stilvergleich()
     teste_auftrag10()
+    teste_auftrag12()
     n_ok = sum(1 for _, ok, _ in ERGEBNISSE if ok)
     print(f"SELBSTTEST PRUEFWERKZEUGE {n_ok} von {len(ERGEBNISSE)} bestanden")
     return 0 if n_ok == len(ERGEBNISSE) else 1

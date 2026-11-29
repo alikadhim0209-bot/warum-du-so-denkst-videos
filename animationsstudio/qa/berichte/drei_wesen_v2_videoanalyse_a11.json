@@ -1,0 +1,780 @@
+{
+ "urteil": "durchgefallen",
+ "fehler": 9,
+ "hinweise": 38,
+ "regeln": {
+  "anschnitt_stehend": "FEHLER",
+  "anschnitt_auftritt": "HINWEIS",
+  "anschnitt_grossaufnahme": "OK",
+  "schrift_auge": "FEHLER",
+  "schrift_kopf": "HINWEIS",
+  "rutschen": "FEHLER",
+  "rutschen_ausserhalb": "HINWEIS",
+  "kopffreiheit": "HINWEIS",
+  "randluft": "HINWEIS",
+  "silhouette": "HINWEIS",
+  "tempo": "HINWEIS",
+  "ruck": "HINWEIS",
+  "eintauchen": "FEHLER",
+  "eintauchen_ausserhalb": "HINWEIS",
+  "schweben": "HINWEIS",
+  "mimik_starr": "HINWEIS",
+  "fuesse_angeschnitten": "HINWEIS",
+  "gesicht_verdeckt": "HINWEIS",
+  "kontakt_ton_hinweis": "HINWEIS",
+  "kontakt_ton": "FEHLER"
+ },
+ "einstellungen": [
+  {
+   "szene": "sz01_strasse",
+   "von_s": 0.0,
+   "bis_s": 3.5,
+   "dauer_s": 3.5,
+   "bildhoehe_m": [
+    5.4,
+    5.4
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz02_kornfeld",
+   "von_s": 3.5,
+   "bis_s": 7.83,
+   "dauer_s": 4.33,
+   "bildhoehe_m": [
+    3.75,
+    3.4731
+   ],
+   "zoom_pro_s_pct": 1.8,
+   "wackler": 0
+  },
+  {
+   "szene": "sz02_kornfeld",
+   "von_s": 8.3,
+   "bis_s": 9.13,
+   "dauer_s": 0.83,
+   "bildhoehe_m": [
+    1.02,
+    1.02
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz03_winterhof",
+   "von_s": 9.13,
+   "bis_s": 12.57,
+   "dauer_s": 3.43,
+   "bildhoehe_m": [
+    4.7,
+    4.468
+   ],
+   "zoom_pro_s_pct": 1.5,
+   "wackler": 3
+  },
+  {
+   "szene": "sz03_winterhof",
+   "von_s": 13.03,
+   "bis_s": 14.07,
+   "dauer_s": 1.03,
+   "bildhoehe_m": [
+    2.1949,
+    2.0513
+   ],
+   "zoom_pro_s_pct": 6.8,
+   "wackler": 0
+  },
+  {
+   "szene": "sz04_gasse",
+   "von_s": 14.07,
+   "bis_s": 19.03,
+   "dauer_s": 4.97,
+   "bildhoehe_m": [
+    3.95,
+    3.5823
+   ],
+   "zoom_pro_s_pct": 2.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz05_zimmer",
+   "von_s": 19.03,
+   "bis_s": 21.3,
+   "dauer_s": 2.27,
+   "bildhoehe_m": [
+    1.75,
+    1.75
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz05_zimmer",
+   "von_s": 21.33,
+   "bis_s": 26.17,
+   "dauer_s": 4.83,
+   "bildhoehe_m": [
+    4.25,
+    4.25
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz05_zimmer",
+   "von_s": 26.63,
+   "bis_s": 30.0,
+   "dauer_s": 3.37,
+   "bildhoehe_m": [
+    0.9989,
+    0.9009
+   ],
+   "zoom_pro_s_pct": 3.1,
+   "wackler": 0
+  }
+ ],
+ "funde": [
+  {
+   "art": "eintauchen",
+   "szene": "sz01_strasse",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 0.2,
+   "bis_s": 0.5,
+   "bilder": 9,
+   "tiefe_cm": 3.6,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz01_strasse",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 1.03,
+   "bis_s": 1.33,
+   "bilder": 9,
+   "tiefe_cm": 3.7,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz01_strasse",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 1.23,
+   "bis_s": 1.3,
+   "bilder": 2,
+   "tiefe_cm": 1.7,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz01_strasse",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 1.87,
+   "bis_s": 2.17,
+   "bilder": 9,
+   "tiefe_cm": 3.6,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz01_strasse",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 2.07,
+   "bis_s": 2.13,
+   "bilder": 2,
+   "tiefe_cm": 1.7,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz01_strasse",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 2.7,
+   "bis_s": 3.0,
+   "bilder": 9,
+   "tiefe_cm": 3.5,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "anschnitt",
+   "szene": "sz02_kornfeld",
+   "figur": "RG_Mittagsfrau",
+   "von_s": 4.8,
+   "bis_s": 5.3,
+   "bilder": 15,
+   "kleinster_sichtbarer_anteil": 0.0534,
+   "rand": [
+    "rechts"
+   ],
+   "figur_bewegt_sich": true,
+   "grossaufnahme": false,
+   "regel": "anschnitt_auftritt",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "randluft",
+   "szene": "sz02_kornfeld",
+   "figur": "RG_Mittagsfrau",
+   "von_s": 5.3,
+   "bis_s": 5.33,
+   "bilder": 1,
+   "regel": "randluft",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz02_kornfeld",
+   "figur": "RG_Mittagsfrau",
+   "von_s": 7.17,
+   "bis_s": 7.4,
+   "bilder": 7,
+   "spitze": {
+    "teil": "Faust_Linien",
+    "bildbreite_je_bild": 0.076
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz02_kornfeld",
+   "figur": "RG_Erzaehler",
+   "von_s": 7.33,
+   "bis_s": 7.47,
+   "bilder": 4,
+   "spitze": {
+    "teil": "Hand_L",
+    "aenderung_bildbreite_je_bild": 0.051
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz02_kornfeld",
+   "figur": "RG_Erzaehler",
+   "von_s": 7.37,
+   "bis_s": 7.4,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_R",
+    "bildbreite_je_bild": 0.069
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schrift",
+   "szene": "sz02_kornfeld",
+   "figur": "RG_Erzaehler",
+   "von_s": 8.0,
+   "bis_s": 8.03,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Kopf",
+    "schrift": "Untertitel",
+    "ueberdeckt": 0.22
+   },
+   "regel": "schrift_kopf",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "von_s": 9.43,
+   "bis_s": 9.6,
+   "bilder": 5,
+   "tiefe_cm": 2.4,
+   "regel": "eintauchen_ausserhalb",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "von_s": 9.57,
+   "bis_s": 9.73,
+   "bilder": 5,
+   "tiefe_cm": 2.4,
+   "regel": "eintauchen_ausserhalb",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "anschnitt",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "von_s": 10.17,
+   "bis_s": 10.83,
+   "bilder": 20,
+   "kleinster_sichtbarer_anteil": 0.0307,
+   "rand": [
+    "rechts"
+   ],
+   "figur_bewegt_sich": true,
+   "grossaufnahme": false,
+   "regel": "anschnitt_auftritt",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Erzaehler",
+   "von_s": 10.2,
+   "bis_s": 10.23,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_R",
+    "bildbreite_je_bild": 0.053
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "von_s": 10.23,
+   "bis_s": 10.47,
+   "bilder": 7,
+   "tiefe_cm": 3.1,
+   "regel": "eintauchen_ausserhalb",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Erzaehler",
+   "von_s": 10.27,
+   "bis_s": 10.3,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_R",
+    "aenderung_bildbreite_je_bild": 0.039
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "von_s": 10.43,
+   "bis_s": 10.67,
+   "bilder": 7,
+   "tiefe_cm": 3.1,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "randluft",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "von_s": 10.83,
+   "bis_s": 10.9,
+   "bilder": 2,
+   "regel": "randluft",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "von_s": 11.17,
+   "bis_s": 11.33,
+   "bilder": 5,
+   "tiefe_cm": 2.4,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "eintauchen",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "von_s": 11.3,
+   "bis_s": 11.47,
+   "bilder": 5,
+   "tiefe_cm": 2.4,
+   "regel": "eintauchen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "schrift",
+   "szene": "sz03_winterhof",
+   "figur": "RG_Erzaehler",
+   "von_s": 12.77,
+   "bis_s": 12.83,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Kopf",
+    "schrift": "Untertitel",
+    "ueberdeckt": 0.34
+   },
+   "regel": "schrift_kopf",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 14.13,
+   "bis_s": 14.57,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 14.63,
+   "bis_s": 14.67,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "aenderung_bildbreite_je_bild": 0.032
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 14.67,
+   "bis_s": 15.1,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "anschnitt",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 14.97,
+   "bis_s": 15.83,
+   "bilder": 26,
+   "kleinster_sichtbarer_anteil": 0.0294,
+   "rand": [
+    "rechts"
+   ],
+   "figur_bewegt_sich": true,
+   "grossaufnahme": false,
+   "regel": "anschnitt_auftritt",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 15.17,
+   "bis_s": 15.2,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "aenderung_bildbreite_je_bild": 0.032
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 15.2,
+   "bis_s": 15.63,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 15.7,
+   "bis_s": 15.73,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "aenderung_bildbreite_je_bild": 0.032
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 15.73,
+   "bis_s": 16.17,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "randluft",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 15.83,
+   "bis_s": 15.87,
+   "bilder": 1,
+   "regel": "randluft",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 16.4,
+   "bis_s": 16.43,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "aenderung_bildbreite_je_bild": 0.032
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 16.4,
+   "bis_s": 16.63,
+   "bilder": 7,
+   "spitze": {
+    "teil": "Schwingen_Kanten_L",
+    "bildbreite_je_bild": 0.093
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz04_gasse",
+   "figur": "RG_Erzaehler",
+   "von_s": 16.57,
+   "bis_s": 16.7,
+   "bilder": 4,
+   "spitze": {
+    "teil": "Hand_L",
+    "aenderung_bildbreite_je_bild": 0.048
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz04_gasse",
+   "figur": "RG_Erzaehler",
+   "von_s": 16.6,
+   "bis_s": 16.63,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_R",
+    "bildbreite_je_bild": 0.065
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz04_gasse",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 16.63,
+   "bis_s": 16.7,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "aenderung_bildbreite_je_bild": 0.032
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 22.17,
+   "bis_s": 22.6,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 22.7,
+   "bis_s": 23.13,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 23.23,
+   "bis_s": 23.67,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "anschnitt",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 23.5,
+   "bis_s": 24.2,
+   "bilder": 21,
+   "kleinster_sichtbarer_anteil": 0.0231,
+   "rand": [
+    "rechts"
+   ],
+   "figur_bewegt_sich": true,
+   "grossaufnahme": false,
+   "regel": "anschnitt_auftritt",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 23.77,
+   "bis_s": 24.2,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "randluft",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 24.2,
+   "bis_s": 24.37,
+   "bilder": 5,
+   "regel": "randluft",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 24.3,
+   "bis_s": 24.73,
+   "bilder": 13,
+   "hoehe_cm": 21.0,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Erzaehler",
+   "von_s": 25.17,
+   "bis_s": 25.2,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_R",
+    "aenderung_bildbreite_je_bild": 0.031
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Erzaehler",
+   "von_s": 25.17,
+   "bis_s": 25.2,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_R",
+    "bildbreite_je_bild": 0.057
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz05_zimmer",
+   "figur": "RG_Erzaehler",
+   "von_s": 25.23,
+   "bis_s": 25.27,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_L",
+    "aenderung_bildbreite_je_bild": 0.042
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  }
+ ],
+ "kontakt_ton_geprueft": [
+  {
+   "szene": "sz03_winterhof",
+   "zeit_s": 9.57,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.033
+  },
+  {
+   "szene": "sz03_winterhof",
+   "zeit_s": 10.43,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.067
+  },
+  {
+   "szene": "sz03_winterhof",
+   "zeit_s": 11.3,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.033
+  }
+ ],
+ "schwellen": {
+  "anschnitt": "Kopf 2–98 % sichtbar",
+  "kopffreiheit": "< 1 % Luft oben",
+  "schrift": "> 10 % der Kopf-/Augenhoehe im Schriftband, waehrend Schrift steht",
+  "tempo": "> 5 % Bildbreite je Bild",
+  "ruck": "> 3 % Bildbreite je Bild Geschwindigkeitsaenderung",
+  "rutschen": "Kontaktpunkt am Boden (<= 1 cm), >= 3 Bilder, > 2 cm waagerecht",
+  "sprung": "> 25 %/s und > 5 % neuer Ausschnitt",
+  "grossaufnahme": "Kopf hoeher als 45 % des Bildes",
+  "eintauchen": "> 1.5 cm unter dem Boden, >= 2 Bilder",
+  "schweben": "beide Fuesse > 3 cm, >= 8 Bilder",
+  "mimik_starr": "Gesicht >= 25 % Bildhoehe, 3 s ohne Mimik- und Kopfbewegung",
+  "kontakt_ton": "Ton frueh > 45/90 ms, spaet > 125/185 ms (Hinweis/FEHLER)"
+ }
+}

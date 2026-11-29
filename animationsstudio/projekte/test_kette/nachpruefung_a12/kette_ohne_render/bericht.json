@@ -1,0 +1,142 @@
+{
+ "projekt": "../../../..(Kopie von projekte/test_kette)",
+ "korrekturen": [
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "hoeher und weiter"
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher bis ueber den Kopfumriss"
+  }
+ ],
+ "ergebnis": "bestanden mit Hinweisen",
+ "kontrolle": {
+  "fehler": 0,
+  "hinweise": 3,
+  "befunde": [
+   {
+    "regel": "kopfumriss_auftritt",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 4.43,
+    "bis_s": 4.53
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 4.6,
+    "bis_s": 4.67
+   },
+   {
+    "regel": "kopfumriss_auftritt",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 6.77,
+    "bis_s": 7.27
+   }
+  ]
+ },
+ "kontakt_ton": [
+  {
+   "szene": "sz01",
+   "zeit_s": 0.73,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 1.4,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.1,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.77,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 3.33,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.73,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.37,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.03,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.67,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 7.33,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ]
+}

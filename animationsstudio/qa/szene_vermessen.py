@@ -4,6 +4,17 @@
 
 Je Bild: Kameraausschnitt (Mitte x/z, Bildhoehe) und Kameratempo; je Figur und Monster:
     kopf      Kopf bzw. Gesicht als Kasten im Bild (Anteile der Bildbreite/-hoehe, 0/0 = links oben) und sichtbarer Anteil
+    kopfumriss  (Auftrag 12) der TATSAECHLICHE Aussenumriss des Kopfes samt allem, was am Kopf sitzt: Muetze, Bommel, Hut, Kapuze,
+              Haare, Hoerner, Ohren, Kranz, Accessoires. Gemessen an den Eckpunkten der Teile – nicht an einem Namen. Es zaehlen
+                  1. alle in diesem Bild sichtbaren Teile am Knochen "kopf" und an seinen Unterknochen (z. B. "haar", "zunge"),
+                  2. die DECKEND sind (durchscheinende Effekte wie Atemwolke, Augenschein oder Wangenschatten haben keine feste
+                     Kontur: Material mit surface_render_method "BLENDED"),
+                  3. und davon nur, was AUF KOPFHOEHE ODER DARUEBER liegt (oberhalb der Kinnlinie = Unterkante von "kopf"). Was vom
+                     Kopf am Koerper herabhaengt (langes Haar, Bart, Zunge), verlaesst jede naehere Einstellung zusammen mit dem
+                     Koerper und ist kein Anschnitt des Kopfes.
+              Dazu kopfumriss_sichtbar (Flaechenanteil im Bild) und kopfumriss_rand: je Bildkante, ueber die der Umriss hinausragt,
+              das Teil mit dem groessten Ueberstand und der Ueberstand in Bildpunkten (bei 1080 x 1920). Rohmaterial fuer die
+              Regel "kopfumriss" in qa/videoanalyse.py. "kopf" selbst bleibt unveraendert, damit alle aelteren Regeln gleich rechnen.
     augen     Augaepfel der Monster als Kaesten
     koerper   alle Teile zusammen als Kasten und sichtbarer Anteil
     wurzel_x  Ort der Figur auf der Buehne (Meter)
@@ -74,6 +85,51 @@ def familie(o):
         out.append(c)
         out += familie(c)
     return out
+
+
+def kopf_knochen(rig):
+    """Namen des Knochens "kopf" und aller seiner Unterknochen (leer, wenn das Skelett keinen Kopfknochen hat)."""
+    kn = rig.data.bones.get("kopf")
+    return ({"kopf"} | {c.name for c in kn.children_recursive}) if kn else set()
+
+
+def knochen_von(teil, rig):
+    """Knochen, an dem ein Teil haengt – auch mittelbar (Gesichtsteile haengen am Gesicht, das Gesicht am Kopfknochen)."""
+    o = teil
+    while o is not None and o.parent is not None:
+        if o.parent == rig:
+            return o.parent_bone if o.parent_type == "BONE" else None
+        o = o.parent
+    return None
+
+
+def deckend(teil):
+    """Hat das Teil eine feste Kontur? Durchscheinende Materialien (material.fleck, material.schein ...: weiche Wolken und Lichtscheine)
+    setzen surface_render_method "BLENDED"; Papier und Verlaeufe sind deckend."""
+    mats = [sl.material for sl in teil.material_slots if sl.material]
+    return not mats or any(getattr(m, "surface_render_method", "DITHERED") != "BLENDED" for m in mats)
+
+
+def kopfumriss(cam, kopfteile, kinn=None):
+    """Aussenumriss aller sichtbaren, deckenden Kopfteile: Kasten und je Bildkante das am weitesten hinausragende Teil.
+    Gemessen wird an den Eckpunkten jedes Teils (wie kasten()); verborgene Teile (hide_render, z. B. ein anderer Mund) zaehlen nicht.
+    kinn = Unterkante des Kopfes im Bild (Bildanteil): Eckpunkte darunter (herabhaengendes Haar, Bart, Zunge) zaehlen nicht."""
+    gesamt, rand = None, {}
+    for t in kopfteile:
+        if t.type != "MESH" or t.hide_render or not deckend(t):
+            continue
+        m = t.matrix_world
+        pts = [im_bild(cam, m @ v.co) for v in t.data.vertices]
+        if kinn is not None:
+            pts = [q for q in pts if q[1] <= kinn + 1e-6]
+        if not pts:
+            continue
+        k = [min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)]
+        gesamt = k[:] if gesamt is None else [min(gesamt[0], k[0]), min(gesamt[1], k[1]), max(gesamt[2], k[2]), max(gesamt[3], k[3])]
+        for kante, px in (("links", -k[0] * konfig.BREITE), ("oben", -k[1] * konfig.HOEHE), ("rechts", (k[2] - 1.0) * konfig.BREITE), ("unten", (k[3] - 1.0) * konfig.HOEHE)):
+            if px > 0 and px > rand.get(kante, ("", 0.0))[1]:
+                rand[kante] = (t.name.split(".", 1)[-1], px)
+    return gesamt, {kante: [name, round(px, 1)] for kante, (name, px) in rand.items()}
 
 
 def fuesse_vorbereiten(rig):
@@ -150,6 +206,7 @@ def vermesse(sc, schritt=1, polygon_bilder=()):
     bilder = list(range(sc.frame_start, sc.frame_end + 1, arg["schritt"]))
     sc.frame_set(sc.frame_start)
     bein_info = {r.name: fuesse_vorbereiten(r) for r in figuren}
+    kopf_kn = {r.name: kopf_knochen(r) for r in figuren}                 # Auftrag 12: Kopfumriss samt Kopfbedeckung
     daten = {"szene": sc.name, "datei": bpy.data.filepath, "bild0": sc.frame_start, "bild1": sc.frame_end, "fps": sc.render.fps, "bilder": []}
     for f in bilder:
         sc.frame_set(f)
@@ -166,6 +223,8 @@ def vermesse(sc, schritt=1, polygon_bilder=()):
                 augen = [t for t in teile if t.get("studio_teilart") == "augapfel"]
             k = kasten(cam, kopfteile)
             b = kasten(cam, teile)
+            am_kopf = [t for t in teile if knochen_von(t, rig) in kopf_kn[rig.name]] if kopf_kn[rig.name] else kopfteile
+            ku, ku_rand = kopfumriss(cam, am_kopf, kinn=k[3] if k else None)
             punkte = {}
             for t in teile:
                 if t.hide_render:
@@ -177,6 +236,7 @@ def vermesse(sc, schritt=1, polygon_bilder=()):
                 "typ": rig.get("studio_typ"), "wurzel_x": round(rig.matrix_world.translation.x, 4), "tiefe": round(rig.matrix_world.translation.y, 3),
                 "richtung": 1 if rig.scale.x >= 0 else -1,            # Blickrichtung (figur.richtung spiegelt ueber scale.x)
                 "kopf": [round(v, 4) for v in k] if k else None, "kopf_sichtbar": sichtbar(k),
+                "kopfumriss": [round(v, 4) for v in ku] if ku else None, "kopfumriss_sichtbar": sichtbar(ku), "kopfumriss_rand": ku_rand,
                 "koerper": [round(v, 4) for v in b] if b else None, "koerper_sichtbar": sichtbar(b),
                 "augen": [[round(v, 4) for v in ka] for ka in (kasten(cam, [a]) for a in augen) if ka],      # unsichtbare Augen (Monster noch nicht erschienen) fehlen
                 "punkte": punkte,

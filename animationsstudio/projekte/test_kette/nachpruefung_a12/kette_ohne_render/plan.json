@@ -1,0 +1,195 @@
+{
+ "format": "plan/1",
+ "fps": 30,
+ "stil": "STYLE_002",
+ "titel": "test_kette",
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 104,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 105,
+     "bild1": 221,
+     "groesse": "nah",
+     "ziel": "krampus",
+     "beat": 1,
+     "grund": "krampus erscheint",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [
+    {
+     "art": "gehen",
+     "figur": "kind",
+     "richtung": "rechts",
+     "beat": 0,
+     "bild0": 1,
+     "bild1": 104
+    },
+    {
+     "figur": "krampus",
+     "art": "erscheinen",
+     "beat": 1,
+     "bild0": 111
+    },
+    {
+     "figur": "krampus",
+     "art": "bewegen",
+     "richtung": "links",
+     "beat": 1,
+     "bild0": 123,
+     "bild1": 221
+    },
+    {
+     "figur": "krampus",
+     "art": "geste",
+     "name": "Bruellen",
+     "beat": 1,
+     "bild0": 129
+    }
+   ],
+   "ausdruecke": [
+    {
+     "figur": "krampus",
+     "ausdruck": "bruellen",
+     "bild": 102,
+     "monster": true
+    }
+   ],
+   "ton": [
+    {
+     "bild": 123,
+     "t": 4.067,
+     "art": "stampfen"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 104,
+     "text": "Mia ging langsam über den verschneiten Hof."
+    },
+    {
+     "bild0": 105,
+     "bild1": 221,
+     "text": "Da stampfte der Krampus heran und brüllte."
+    }
+   ],
+   "bild1": 221,
+   "lebendig_quelle": "Drehbuch"
+  },
+  {
+   "id": "sz02",
+   "ort": "kinderzimmer_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 222,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 222,
+     "bild1": 315,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 316,
+     "bild1": 411,
+     "groesse": "halbnah",
+     "ziel": "kind",
+     "beat": 1,
+     "grund": "Grundregel",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [],
+   "ausdruecke": [],
+   "ton": [
+    {
+     "bild": 322,
+     "t": 10.7,
+     "art": "klopfen"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 222,
+     "bild1": 315,
+     "text": "Später lag Mia in ihrem Zimmer im Bett."
+    },
+    {
+     "bild0": 316,
+     "bild1": 411,
+     "text": "Etwas klopfte ans Fenster."
+    }
+   ],
+   "bild1": 411,
+   "lebendig_quelle": "Drehbuch"
+  }
+ ],
+ "stilwerte": {
+  "einstellung_dauer_median_s": 2.79,
+  "anteile": {
+   "statisch": 0.2385321100917431,
+   "push_in": 0.4128440366972477,
+   "schwenk": 0.34862385321100914
+  },
+  "push_in_pct_s": 2.65,
+  "schwenk_pct_s": 2.76,
+  "sprung_bilder": 14,
+  "anteil_abblenden": 0.68
+ },
+ "kennzahlen": {
+  "einstellungen": 4,
+  "dauer_s": 13.7,
+  "einstellung_dauer_median_s": 3.466666666666667,
+  "anteile_ist": {
+   "statisch": 0.25,
+   "push_in": 0.5,
+   "schwenk": 0.25
+  },
+  "anteile_soll": {
+   "statisch": 0.24,
+   "push_in": 0.41,
+   "schwenk": 0.35
+  },
+  "abblenden": 1,
+  "uebergaenge": 1
+ }
+}

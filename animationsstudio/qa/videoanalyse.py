@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """videoanalyse.py – wertet die Bild-fuer-Bild-Vermessung eines Films aus (qa/szene_vermessen.py) und listet Auffaelligkeiten mit Zeitstempel.
 
-    python qa/videoanalyse.py VERMESSUNGSORDNER UNTERTITEL.ass [--aus BERICHT.json] [--ton SZENENORDNER]
+    python qa/videoanalyse.py VERMESSUNGSORDNER UNTERTITEL.ass [--aus BERICHT.json] [--ton SZENENORDNER] [--regelstand a12|a11]
+
+--regelstand a11 rechnet genau wie vor Auftrag 12 (ohne die Regeln "kopfumriss" und die erweiterte Regel "kontakt_ton") und schreibt
+den Bericht im alten Format – damit lassen sich aeltere Berichte Byte fuer Byte nachstellen. Ohne Angabe gilt die Umgebungsvariable
+VIDEOANALYSE_REGELSTAND, sonst a12.
 
 Findet, jeweils mit Zeitraum im fertigen Video (Bild 1 = 0,000 s):
     anschnitt     Kopf oder Gesicht teilweise ausserhalb des Bildes (sichtbar 2–98 %) – getrennt nach Auftritt (Figur bewegt sich) und Stand
@@ -29,6 +33,34 @@ Auftrag 10 – neue Regeln:
                   Szene. Grenzen nach ITU-R BT.1359: Ton mehr als 45 ms zu frueh oder 125 ms zu spaet = Hinweis (wahrnehmbar),
                   mehr als 90 ms zu frueh oder 185 ms zu spaet = FEHLER (nicht mehr akzeptabel); kein Fussaufsatz innerhalb
                   +-0,5 s = FEHLER.
+Auftrag 12 – neue und erweiterte Regeln (Regelstand a12):
+    kopfumriss    BILDRANDREGEL FUER DEN KOPFUMRISS. Der Kopfumriss ist der tatsaechliche Aussenumriss des Kopfes samt allem, was am
+                  Kopf sitzt (Muetze, Bommel, Hut, Kapuze, Haare, Hoerner, Ohren, Kranz, Accessoires – aus qa/szene_vermessen.py,
+                  Feld kopfumriss_rand: alle deckenden Teile am Kopfknochen, soweit sie auf Kopfhoehe oder darueber liegen).
+                  Ragt er um mehr als 2 Bildpunkte (bei 1080 x 1920) ueber den OBEREN, LINKEN oder RECHTEN
+                  Bildrand, waehrend der Kopf selbst im Bild ist, ist er angeschnitten:
+                      stehende Figur                                   -> FEHLER  (kopfumriss_stehend)
+                      Figur tritt gerade auf oder ab (bewegt sich mehr als 5 cm; Zeitraeume unter 1 s werden dafuer auf 1 s
+                      erweitert, damit eine gerade anlaufende Figur nicht als stehend gilt)  -> Hinweis (kopfumriss_auftritt)
+                      Grossaufnahme (Kopf hoeher als 45 % des Bildes)  -> gewollt (kopfumriss_grossaufnahme)
+                  Dieselbe Dreiteilung wie bei "anschnitt". Was vom Kopf am Koerper herabhaengt (langes Haar, Bart, Zunge – alles
+                  unterhalb der Kinnlinie), gehoert nicht zum Kopfumriss: jede naehere Einstellung schneidet es zusammen mit dem
+                  Koerper ab. Aus demselben Grund zaehlt der UNTERE Bildrand nicht. Durchscheinende Effekte (Atemwolke,
+                  Lichtschein) haben keine feste Kontur und zaehlen ebenfalls nicht.
+                  Ist der Kopf selbst schon zu 2–98 % angeschnitten, meldet das weiter die Regel "anschnitt" (kein Doppelbefund).
+    kontakt_ton   erweitert: auch "schritt_weich" (Schritte der Hauptfigur). Jeder Ton wird genau EINEM Fussaufsatz zugeordnet
+                  (naechster freier Aufsatz innerhalb +-0,5 s; nennt das Tonereignis eine Figur, nur deren Aufsaetze).
+                      Ton am Aufsatz (frueh <= 45 ms, spaet <= 125 ms)        -> synchron
+                      Ton versetzt                                             -> Hinweis / FEHLER (Grenzen wie bisher)
+                      Ton ohne Fussaufsatz innerhalb +-0,5 s                   -> FEHLER  (kontakt_ton)
+                      zweiter Ton fuer einen schon vertonten Aufsatz           -> FEHLER  (kontakt_ton_doppelt)
+                      Aufsatz ohne Ton MITTEN in einer vertonten Schrittfolge  -> FEHLER  (kontakt_ton_fehlt)
+                      Aufsatz ohne Ton am Anfang oder Ende einer solchen Folge -> Hinweis (kontakt_ton_fehlt_rand)
+                  Eine Schrittfolge sind die Aufsaetze EINER Figur mit hoechstens 1,2 s Abstand. Folgen ganz ohne Schritt-Ton sind
+                  kein Befund (stumme Schritte koennen gewollt sein); sie stehen im Bericht unter "schrittfolgen_ohne_ton".
+                  Setzen beide Fuesse einer Figur innerhalb von 2 Bildern auf (Huepfer, Landung), ist das EIN Aufsatz ("L+R"):
+                  ein Ton genuegt. Landegeraeusche ("landen", "landen_fern") prueft die Regel NICHT (eine Figur kann auf einem Zaun
+                  oder Dach landen; die Messung kennt nur den Buehnenboden).
 Dazu die Kameraeinstellungen je Szene. Kamerabewegungen ueber 25 % der Bildbreite je Sekunde sind entweder ein Kamerasprung
 (danach ein anderer Bildausschnitt: mehr als 5 % Bildbreite oder 5 % Zoom Unterschied) oder ein Wackler (die Kamera kehrt zum
 selben Ausschnitt zurueck). Sprungbilder werden nicht ausgewertet; Wacklerbilder schon (nur Tempo und Ruck nicht, dort bewegt
@@ -57,6 +89,15 @@ URTEIL = {"anschnitt_stehend": "FEHLER", "anschnitt_auftritt": "HINWEIS", "ansch
 EINTAUCHEN_M, SCHWEBEN_M, SCHWEBEN_BILDER = 0.015, 0.03, 8
 MIMIK_KOPF, MIMIK_SEKUNDEN = 0.25, 3.0
 SCHRITT_TOENE = ("stampfen", "schritt", "tritt")
+# ---- Auftrag 12 (Regelstand a12)
+URTEIL_A12 = {"kopfumriss_stehend": "FEHLER", "kopfumriss_auftritt": "HINWEIS", "kopfumriss_grossaufnahme": "OK",
+              "kontakt_ton_doppelt": "FEHLER", "kontakt_ton_fehlt": "FEHLER", "kontakt_ton_fehlt_rand": "HINWEIS"}
+SCHRITT_TOENE_A12 = SCHRITT_TOENE + ("schritt_weich",)
+UMRISS_UEBERSTAND_PX = 2.0          # so weit darf der Kopfumriss ueber den Bildrand ragen (Bildpunkte bei 1080 x 1920)
+UMRISS_KANTEN = ("oben", "links", "rechts")
+TON_SUCHE_S = 0.5                   # ein Ton gehoert hoechstens zu einem Fussaufsatz in diesem Abstand
+SCHRITTFOLGE_LUECKE_S = 1.2         # Aufsaetze einer Figur mit hoechstens diesem Abstand bilden eine Schrittfolge
+DOPPELAUFSATZ_BILDER = 2            # setzen beide Fuesse einer Figur innerhalb so vieler Bilder auf (Huepfer, Landung), ist das EIN Aufsatz
 TON_FRUEH = (0.045, 0.090)            # Ton vor dem Bild: wahrnehmbar / nicht mehr akzeptabel (ITU-R BT.1359)
 TON_SPAET = (0.125, 0.185)            # Ton nach dem Bild
 BAND_UNTERTITEL = (0.775, 0.84)
@@ -94,8 +135,101 @@ def strecken(bilder):
     return out
 
 
+def fussaufsaetze(bilder, namen):
+    """Bild, Figur und Fuss jedes Fussaufsatzes: der tiefste Punkt eines Beins geht von mehr als 1 cm ueber dem Boden auf hoechstens 1 cm."""
+    out = []
+    for n in namen:
+        reihe = [(b["bild"], b["figuren"][n]) for b in bilder if n in b["figuren"]]
+        for s in ("L", "R"):
+            if not all(x.get("fuesse", {}).get(s) for _, x in reihe):
+                continue
+            for (f0, x0), (f1, x1) in zip(reihe, reihe[1:]):
+                if x0["fuesse"][s]["tiefster"][1] > 0.01 >= x1["fuesse"][s]["tiefster"][1]:
+                    out.append((f1, n, s))
+    return out
+
+
+def kontakt_ton_a12(szene, aufsaetze, ereignisse):
+    """Schritt-Toene und Fussaufsaetze einander eins zu eins zuordnen (Auftrag 12). Rueckgabe: (funde, geprueft, aufsaetze_ohne_ton,
+    schrittfolgen_ohne_ton). Zugeordnet wird nach kleinstem Zeitabstand; jeder Aufsatz traegt hoechstens einen Ton."""
+    funde, geprueft = [], []
+    toene = sorted((e for e in ereignisse if e["art"] in SCHRITT_TOENE_A12), key=lambda e: e["bild"])
+    zusammen = []                                                       # beide Fuesse fast gleichzeitig = ein Aufsatz ("L+R"): ein Ton genuegt
+    for f, n, s_ in sorted(aufsaetze, key=lambda a: (a[1], a[0], a[2])):
+        if zusammen and zusammen[-1][1] == n and f - zusammen[-1][0] <= DOPPELAUFSATZ_BILDER and s_ not in zusammen[-1][2].split("+"):
+            zusammen[-1] = (zusammen[-1][0], n, zusammen[-1][2] + "+" + s_)
+        else:
+            zusammen.append((f, n, s_))
+    aufsaetze = sorted(zusammen)
+    paare = sorted(((abs(e["bild"] - a[0]), i, j) for i, e in enumerate(toene) for j, a in enumerate(aufsaetze)
+                    if abs(e["bild"] - a[0]) / FPS <= TON_SUCHE_S and e.get("figur") in (None, a[1])))
+    ton_zu, aufsatz_zu = {}, {}
+    for _, i, j in paare:
+        if i not in ton_zu and j not in aufsatz_zu:
+            ton_zu[i], aufsatz_zu[j] = j, i
+    def fund(e, regel, grund, a=None, dt=None):
+        f = {"art": "kontakt_ton", "szene": szene, "figur": a[1] if a else (e.get("figur") or "-"), "von_s": round(e["t"], 2), "bis_s": round(e["t"], 2),
+             "ton": e["art"], "grund": grund, "regel": regel}
+        if a:
+            f["fuss"] = a[2]
+        if dt is not None:
+            f["versatz_s"] = round(dt, 3)
+        funde.append(f)
+    for i, e in enumerate(toene):
+        if i in ton_zu:
+            a = aufsaetze[ton_zu[i]]
+            dt = (e["bild"] - a[0]) / FPS                               # > 0: Ton nach dem Aufsatz
+            if dt < -TON_FRUEH[1] or dt > TON_SPAET[1]:
+                status = "versetzt (FEHLER)"; fund(e, "kontakt_ton", "Ton nicht mehr akzeptabel versetzt", a, dt)
+            elif dt < -TON_FRUEH[0] or dt > TON_SPAET[0]:
+                status = "versetzt (Hinweis)"; fund(e, "kontakt_ton_hinweis", "Versatz wahrnehmbar", a, dt)
+            else:
+                status = "synchron"
+            geprueft.append({"szene": szene, "zeit_s": round(e["t"], 2), "ton": e["art"], "figur": a[1], "fuss": a[2], "versatz_s": round(dt, 3), "status": status})
+            continue
+        nahe = [a for a in aufsaetze if abs(e["bild"] - a[0]) / FPS <= TON_SUCHE_S and e.get("figur") in (None, a[1])]
+        if nahe:                                                        # es gibt einen Aufsatz, aber der hat schon seinen Ton
+            a = min(nahe, key=lambda a_: abs(e["bild"] - a_[0]))
+            fund(e, "kontakt_ton_doppelt", "zweiter Ton fuer einen schon vertonten Fussaufsatz", a, (e["bild"] - a[0]) / FPS)
+            geprueft.append({"szene": szene, "zeit_s": round(e["t"], 2), "ton": e["art"], "figur": a[1], "fuss": a[2], "versatz_s": round((e["bild"] - a[0]) / FPS, 3), "status": "doppelt"})
+        else:
+            fund(e, "kontakt_ton", "kein Fussaufsatz in der Szene gemessen" if not aufsaetze else "kein Fussaufsatz innerhalb ±0,5 s")
+            geprueft.append({"szene": szene, "zeit_s": round(e["t"], 2), "ton": e["art"], "figur": e.get("figur") or "-", "fuss": "-", "versatz_s": None, "status": "ohne Fussaufsatz"})
+    # Aufsaetze ohne Ton: je Figur Schrittfolgen bilden
+    ohne, stumm = [], []
+    for n in sorted({a[1] for a in aufsaetze}):
+        eigene = [(j, a) for j, a in enumerate(aufsaetze) if a[1] == n]
+        folgen = []
+        for j, a in eigene:
+            if folgen and (a[0] - folgen[-1][-1][1][0]) / FPS <= SCHRITTFOLGE_LUECKE_S:
+                folgen[-1].append((j, a))
+            else:
+                folgen.append([(j, a)])
+        for folge in folgen:
+            vertont = [k for k, (j, a) in enumerate(folge) if j in aufsatz_zu]
+            if not vertont:
+                stumm.append({"szene": szene, "figur": n, "von_s": round(zeit(folge[0][1][0]), 2), "bis_s": round(zeit(folge[-1][1][0]), 2), "aufsaetze": len(folge)})
+                continue
+            for k, (j, a) in enumerate(folge):
+                if j in aufsatz_zu:
+                    continue
+                mitten = vertont[0] < k < vertont[-1]
+                regel = "kontakt_ton_fehlt" if mitten else "kontakt_ton_fehlt_rand"
+                t = round(zeit(a[0]), 2)
+                funde.append({"art": "kontakt_ton", "szene": szene, "figur": n, "fuss": a[2], "von_s": t, "bis_s": t, "ton": "-",
+                              "grund": "Fussaufsatz ohne Ton mitten in einer vertonten Schrittfolge" if mitten else "Fussaufsatz ohne Ton am Anfang oder Ende einer vertonten Schrittfolge",
+                              "regel": regel})
+                ohne.append({"szene": szene, "zeit_s": t, "figur": n, "fuss": a[2], "status": "fehlt" if mitten else "fehlt am Rand"})
+    return funde, geprueft, ohne, stumm
+
+
 def main():
     ordner, ass = sys.argv[1], sys.argv[2]
+    stand = sys.argv[sys.argv.index("--regelstand") + 1] if "--regelstand" in sys.argv else os.environ.get("VIDEOANALYSE_REGELSTAND", "a12")
+    if stand not in ("a11", "a12"):
+        sys.exit(f"--regelstand {stand}: unbekannt (a11 oder a12)")
+    A12 = stand == "a12"
+    urteile = dict(URTEIL, **URTEIL_A12) if A12 else URTEIL
     aus = sys.argv[sys.argv.index("--aus") + 1] if "--aus" in sys.argv else None
     ton_ordner = sys.argv[sys.argv.index("--ton") + 1] if "--ton" in sys.argv else None
     tonplaene = {}
@@ -105,6 +239,7 @@ def main():
             tonplaene[t_["szene"]] = t_
     fenster = ass_fenster(ass)
     funde, einstellungen, alle_kontakte = [], [], []
+    aufsaetze_ohne_ton, schrittfolgen_ohne_ton, umriss_vermessen = [], [], 0
     for pfad in sorted(glob.glob(os.path.join(ordner, "*.json"))):
         d = json.load(open(pfad, encoding="utf-8"))
         bilder = d["bilder"]
@@ -161,6 +296,23 @@ def main():
             for s in strecken(eng):
                 funde.append({"art": "kopffreiheit", "szene": d["szene"], "figur": n, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2), "bilder": s[1] - s[0] + 1,
                               "regel": "kopffreiheit"})
+            # Kopfumriss (Auftrag 12): Kopf samt Muetze, Bommel, Hut, Haaren, Hoernern ragt ueber den oberen oder einen seitlichen Bildrand
+            if A12:
+                umriss_vermessen += sum(1 for _, x in reihe if x.get("kopfumriss"))
+                def ueber(x):
+                    return {k: v for k, v in (x.get("kopfumriss_rand") or {}).items() if k in UMRISS_KANTEN and v[1] > UMRISS_UEBERSTAND_PX}
+                raus = [f for f, x in reihe if x.get("kopfumriss") and x["kopf"] and (x["kopf_sichtbar"] or 0) >= 0.98 and ueber(x) and f not in sprung]
+                for s in strecken(raus):
+                    teil = [x for f, x in reihe if s[0] <= f <= s[1]]
+                    rand_ = max(0, (FPS - (s[1] - s[0] + 1) + 1) // 2)       # kurze Zeitraeume auf 1 s erweitern: eine Figur, die gerade anlaeuft, "steht" nicht
+                    wege = [x["wurzel_x"] for f, x in reihe if s[0] - rand_ <= f <= s[1] + rand_]
+                    bewegt = max(wege) - min(wege) > 0.05
+                    gross = max(x["kopf"][3] - x["kopf"][1] for x in teil) > GROSSAUFNAHME_KOPF
+                    px, kante, name = max((v[1], k, v[0]) for x in teil for k, v in ueber(x).items())
+                    funde.append({"art": "kopfumriss", "szene": d["szene"], "figur": n, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2),
+                                  "bilder": s[1] - s[0] + 1, "rand": sorted({k for x in teil for k in ueber(x)}), "teil": name, "ueberstand_px": round(px, 1),
+                                  "figur_bewegt_sich": bewegt, "grossaufnahme": gross,
+                                  "regel": "kopfumriss_grossaufnahme" if gross else ("kopfumriss_auftritt" if bewegt else "kopfumriss_stehend")})
             # Randluft links/rechts: Kopf ganz im Bild, aber am Rand
             gross_f = lambda x: x["kopf"] and x["kopf"][3] - x["kopf"][1] > GROSSAUFNAHME_KOPF
             eng = [f for f, x in reihe if x["kopf"] and x["kopf_sichtbar"] and x["kopf_sichtbar"] >= 0.98 and min(x["kopf"][0], 1 - x["kopf"][2]) < 0.01
@@ -303,7 +455,10 @@ def main():
                                       "bilder": e - a + 1, "regel": "gesicht_verdeckt"})
         # Kontakt-Ton: Schritt-Toene gegen gemessenen Fussaufsatz
         plan = tonplaene.get(d["szene"])
-        if plan:
+        if plan and A12:
+            f_, g_, o_, st_ = kontakt_ton_a12(d["szene"], fussaufsaetze(bilder, namen), plan["ereignisse"])
+            funde.extend(f_); alle_kontakte.extend(g_); aufsaetze_ohne_ton.extend(o_); schrittfolgen_ohne_ton.extend(st_)
+        elif plan:
             kontakt_geprueft = []
             aufsaetze = []
             for n in namen:
@@ -352,13 +507,13 @@ def main():
     for x in zusammen:
         x["regel"] = {"tempo": "tempo", "ruck": "ruck"}.get(x["art"]) or ("schrift_auge" if x["spitze"].get("teil") == "Auge" else "schrift_kopf")
     ergebnis = [x for x in funde if x["art"] in ("anschnitt", "kopffreiheit", "randluft", "silhouette", "rutschen", "eintauchen", "schweben", "mimik_starr",
-                                                 "fuesse_angeschnitten", "gesicht_verdeckt", "kontakt_ton")] + zusammen
+                                                 "fuesse_angeschnitten", "gesicht_verdeckt", "kontakt_ton", "kopfumriss")] + zusammen
     for x in ergebnis:
-        x["urteil"] = URTEIL[x["regel"]]
+        x["urteil"] = urteile[x["regel"]]
     ergebnis.sort(key=lambda x: (x["von_s"], x["art"]))
     fehler = [x for x in ergebnis if x["urteil"] == "FEHLER"]
     urteil = "durchgefallen" if fehler else ("bestanden mit Hinweisen" if any(x["urteil"] == "HINWEIS" for x in ergebnis) else "bestanden")
-    bericht = {"urteil": urteil, "fehler": len(fehler), "hinweise": sum(x["urteil"] == "HINWEIS" for x in ergebnis), "regeln": URTEIL,
+    bericht = {"urteil": urteil, "fehler": len(fehler), "hinweise": sum(x["urteil"] == "HINWEIS" for x in ergebnis), "regeln": urteile,
                "einstellungen": einstellungen, "funde": ergebnis, "kontakt_ton_geprueft": alle_kontakte, "schwellen": {"anschnitt": "Kopf 2–98 % sichtbar", "kopffreiheit": "< 1 % Luft oben",
                "schrift": "> 10 % der Kopf-/Augenhoehe im Schriftband, waehrend Schrift steht", "tempo": "> 5 % Bildbreite je Bild", "ruck": "> 3 % Bildbreite je Bild Geschwindigkeitsaenderung",
                "rutschen": f"Kontaktpunkt am Boden (<= 1 cm), >= 3 Bilder, > {RUTSCH_GRENZE_M * 100:g} cm waagerecht", "sprung": f"> {SPRUNG_TEMPO:g} %/s und > {SPRUNG_NETTO * 100:g} % neuer Ausschnitt",
@@ -366,6 +521,15 @@ def main():
                "eintauchen": f"> {EINTAUCHEN_M * 100:g} cm unter dem Boden, >= 2 Bilder", "schweben": f"beide Fuesse > {SCHWEBEN_M * 100:g} cm, >= {SCHWEBEN_BILDER} Bilder",
                "mimik_starr": f"Gesicht >= {MIMIK_KOPF * 100:g} % Bildhoehe, {MIMIK_SEKUNDEN:g} s ohne Mimik- und Kopfbewegung",
                "kontakt_ton": f"Ton frueh > {TON_FRUEH[0] * 1000:g}/{TON_FRUEH[1] * 1000:g} ms, spaet > {TON_SPAET[0] * 1000:g}/{TON_SPAET[1] * 1000:g} ms (Hinweis/FEHLER)"}}
+    if A12:
+        bericht["regelstand"] = "a12"
+        bericht["kontakt_ohne_ton"] = aufsaetze_ohne_ton
+        bericht["schrittfolgen_ohne_ton"] = schrittfolgen_ohne_ton
+        bericht["kopfumriss_vermessen"] = umriss_vermessen > 0          # False: alte Vermessung ohne Kopfumriss – die Regel konnte nicht pruefen
+        bericht["schwellen"]["kopfumriss"] = (f"Kopf samt Kopfbedeckung, Haaren und Anbauten mehr als {UMRISS_UEBERSTAND_PX:g} Bildpunkte ueber dem oberen, "
+                                              "linken oder rechten Bildrand, Kopf selbst im Bild")
+        bericht["schwellen"]["kontakt_ton"] += (f"; Toene {', '.join(SCHRITT_TOENE_A12)}; eins zu eins je Fussaufsatz innerhalb ±{TON_SUCHE_S:g} s; "
+                                                 f"Schrittfolge = Aufsaetze einer Figur mit hoechstens {SCHRITTFOLGE_LUECKE_S:g} s Abstand")
     if aus:
         json.dump(bericht, open(aus, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     for e in einstellungen:
@@ -374,7 +538,14 @@ def main():
         rest = {k: v for k, v in x.items() if k not in ("art", "szene", "von_s", "bis_s", "urteil", "regel")}
         print(f"FUND {x['von_s']:6.2f}–{x['bis_s']:6.2f} s  {x['urteil']:7s} {x['art']:12s} {x['szene']:15s} {json.dumps(rest, ensure_ascii=False)}")
     for k in alle_kontakte:
-        print(f"KONTAKT {k['zeit_s']:6.2f} s  {k['szene']:15s} {k['ton']:9s} {k['figur']} {k['fuss']}  Ton {k['versatz_s'] * 1000:+.0f} ms gegen Fussaufsatz")
+        if k.get("versatz_s") is None:
+            print(f"KONTAKT {k['zeit_s']:6.2f} s  {k['szene']:15s} {k['ton']:9s} {k.get('status')}")
+            continue
+        print(f"KONTAKT {k['zeit_s']:6.2f} s  {k['szene']:15s} {k['ton']:9s} {k['figur']} {k['fuss']}  Ton {k['versatz_s'] * 1000:+.0f} ms gegen Fussaufsatz" + (f"  [{k['status']}]" if k.get("status") else ""))
+    for k in aufsaetze_ohne_ton:
+        print(f"AUFSATZ OHNE TON {k['zeit_s']:6.2f} s  {k['szene']:15s} {k['figur']} {k['fuss']}  [{k['status']}]")
+    if A12 and not umriss_vermessen:
+        print("HINWEIS: Die Vermessung enthaelt keinen Kopfumriss (aelter als Auftrag 12) – die Regel kopfumriss konnte nicht pruefen.")
     print(f"VIDEOANALYSE {urteil} | {bericht['fehler']} Fehler, {bericht['hinweise']} Hinweise")
     return 1 if fehler else 0
 

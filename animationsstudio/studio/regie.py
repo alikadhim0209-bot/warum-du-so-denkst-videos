@@ -132,7 +132,8 @@ def _schritt_toene(toene, rig, b0, b1, art, fps):
     for t in alt:
         toene.remove(t)
     for f in aufsaetze:
-        toene.append({"bild": f, "t": round((f - 1) / fps, 3), "art": alt[0]["art"] if alt else art, "quelle": "Fussaufsatz gemessen"})
+        toene.append({"bild": f, "t": round((f - 1) / fps, 3), "art": alt[0]["art"] if alt else art, "quelle": "Fussaufsatz gemessen",
+                      "figur": rig.name})                              # Auftrag 12: die Kontakt-Ton-Pruefung ordnet den Ton nur Aufsaetzen DIESER Figur zu
     return len(aufsaetze)
 
 
@@ -239,7 +240,8 @@ def baue_szene(sp, d, korrekturen=None, optionen=None):
                 for t in schritt:
                     toene.remove(t)
                 for f in aufsaetze:
-                    toene.append({"bild": f, "t": round((f - 1) / sc.render.fps, 3), "art": schritt[0]["art"] if schritt else "stampfen", "quelle": "Fussaufsatz gemessen"})
+                    toene.append(dict({"bild": f, "t": round((f - 1) / sc.render.fps, 3), "art": schritt[0]["art"] if schritt else "stampfen", "quelle": "Fussaufsatz gemessen"},
+                                      **({"figur": rig.name} if o["schritte_ton"] else {})))   # Figur nur mit OPTIONEN_A11 (Auftrag 12); der Standard A10 schreibt wie bisher
         elif a["art"] == "geste":
             if rig.get("studio_typ") == "figur":
                 bewegung.spiele(rig, a["name"], a["bild0"], halten=False)

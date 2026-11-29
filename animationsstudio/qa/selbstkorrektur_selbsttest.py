@@ -38,6 +38,13 @@ def welt(figuren, h0=4.0, cx0=0.0, cz0=1.6, extra=(), sprung=None):
             kopf = [(f["x0"] - links) / w, (oben - f["oben"]) / h, (f["x1"] - links) / w, (oben - f["unten"]) / h]
             eintrag["figuren"][f["name"]] = {"kopf": kopf}
             rand = [r for r, b in (("links", kopf[0] < 0), ("rechts", kopf[2] > 1), ("oben", kopf[1] < 0)) if b]
+            if "umriss" in f:                                        # Auftrag 12: Kopfumriss (x0, x1, oben) samt Hut, Bommel, Haaren – wie qa/videoanalyse.py
+                u = f["umriss"]
+                ku = [(u[0] - links) / w, (oben - u[2]) / h, (u[1] - links) / w, kopf[3]]
+                eintrag["figuren"][f["name"]]["kopfumriss"] = ku
+                ueber = [r for r, px in (("links", -ku[0] * 1080), ("rechts", (ku[2] - 1) * 1080), ("oben", -ku[1] * 1920)) if px > 2.0]
+                if ueber and not rand:
+                    funde.append({"regel": "kopfumriss_stehend", "urteil": "FEHLER", "figur": f["name"], "rand": ueber})
             if rand:
                 funde.append({"regel": "anschnitt_stehend", "urteil": "FEHLER", "figur": f["name"], "rand": rand})
             elif kopf[0] < 0.02 or kopf[2] > 0.98:
@@ -235,6 +242,44 @@ def main():
     a1 = neu_lauf([(1, "A", w1), (2, "A", w2)])[0].korrekturen()
     a2 = neu_lauf([(1, "A", w1), (2, "A", w2)])[0].korrekturen()
     test("gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)", a1 == a2, json.dumps(a1))
+
+    # ---- Auftrag 12: Kopfumriss (Muetze, Bommel, Hut) – erkannt von der neuen Regel, korrigiert von der Selbstkorrektur
+    # T9: wie die Testsequenz – der Kopf ist im Bild, der Bommel ragt oben hinaus (Bildoberkante bei 1,50 m, Bommel bis 1,62 m)
+    # ("fuss" in Bildhoehe: wie ein Kind im Bett oder eine halbnahe Einstellung – die Fuesse spielen in diesen Faellen keine Rolle)
+    w9 = welt([{"name": "A", "x0": -0.15, "x1": 0.15, "oben": 1.42, "unten": 1.12, "fuss": 0.9, "umriss": (-0.17, 0.17, 1.62)}], h0=1.4, cz0=0.80)
+    sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w9)])
+    b = sk.bericht()[0]
+    test("Kopfumriss oben (Bommel): als Befund erkannt, in einem Versuch geloest, am Ende kein Befund",
+         v[0]["fehler"] == 1 and b["status"] == "geloest" and b["versuche"] == 1 and not kontrolle, f"{b['status']}, {b['versuche']} Versuch(e), Verlauf {[x['fehler'] for x in v]}, Stand {b['bester_stand']}")
+    _, eintrag = w9(sk.bestand()["s1"]["1"])
+    test("Kopfumriss oben: nach der Korrektur mindestens 2,5 % Luft ueber dem Bommel", eintrag["figuren"]["A"]["kopfumriss"][1] >= 0.025, f"Luft {eintrag['figuren']['A']['kopfumriss'][1]:.3f} der Bildhoehe")
+    # T10: Hut ragt links aus dem Bild (linker Bildrand bei -0,39 m, Krempe bis -0,50 m), der Kopf selbst ist im Bild
+    w10 = welt([{"name": "A", "x0": -0.30, "x1": 0.00, "oben": 1.30, "unten": 1.00, "fuss": 0.9, "umriss": (-0.50, 0.20, 1.36)}], h0=1.4, cx0=0.0, cz0=0.95)
+    sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w10)])
+    b = sk.bericht()[0]
+    test("Kopfumriss seitlich (Hut): geloest durch Schieben zum Umriss, am Ende kein Befund",
+         v[0]["fehler"] == 1 and b["status"] == "geloest" and not kontrolle and b["bester_stand"]["dx"] < 0, f"{b['status']}, Stand {b['bester_stand']}, Verlauf {[(x['versuch'], x['angenommen']) for x in b['verlauf']]}")
+    # T11: kein neuer Anschnitt – die Korrektur fuer A (nach links schieben) wuerde den Hut der Nebenfigur B rechts anschneiden
+    w11 = welt([{"name": "A", "x0": -0.30, "x1": 0.00, "oben": 1.30, "unten": 1.00, "fuss": 0.9, "umriss": (-0.50, 0.20, 1.36)},
+                {"name": "B", "x0": 0.20, "x1": 0.34, "oben": 1.30, "unten": 1.10, "fuss": 0.9, "umriss": (0.10, 0.385, 1.36)}], h0=1.4, cx0=0.0, cz0=0.95)
+    sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w11)])
+    b = sk.bericht()[0]
+    abgelehnt = [x for x in b["verlauf"] if not x["angenommen"] and "neuer Anschnitt" in x["grund"]]
+    test("Kopfumriss: ein Versuch, der den Hut der Nebenfigur neu anschneidet, wird zurueckgenommen (zaehlt als Anschnitt)",
+         any("kopfumriss_stehend B" in x["grund"] for x in abgelehnt), json.dumps([(x["versuch"], x["angenommen"], x["grund"]) for x in b["verlauf"]], ensure_ascii=False))
+    test("Kopfumriss: am Ende ist kein Kopfumriss angeschnitten oder der Rest ist gemeldet (nicht verdeckt)",
+         not [f for f in kontrolle if f["regel"] == "kopfumriss_stehend"] or b["status"] == "nicht automatisch loesbar",
+         f"{b['status']}; Kontrolle {[(f['regel'], f['figur']) for f in kontrolle]}; Stand {b['bester_stand']}")
+
+    # T12: wie der echte Lauf der Testsequenz – erst ist der KOPF oben angeschnitten (alte Regel), nach dem Heben nur noch der Bommel
+    # (neue Regel). Das ist derselbe Anschnitt am Kopf, nur kleiner – kein "neuer Anschnitt". (Im ersten echten Lauf mit den neuen Regeln
+    # sperrte genau das die Loesung: 3 Versuche, alle wegen "neuer Anschnitt: kopfumriss_stehend" zurueckgenommen.)
+    w12 = welt([{"name": "A", "x0": -0.15, "x1": 0.15, "oben": 1.42, "unten": 1.12, "fuss": 0.9, "umriss": (-0.17, 0.17, 1.62)}], h0=1.4, cz0=0.66)
+    sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w12)])
+    b = sk.bericht()[0]
+    test("Kopf UND Bommel oben angeschnitten: geloest, am Ende kein Befund, kein Versuch als 'neuer Anschnitt' derselben Figur abgelehnt",
+         b["status"] == "geloest" and not kontrolle and not any("neuer Anschnitt" in x["grund"] for x in b["verlauf"]),
+         f"{b['status']}, {b['versuche']} Versuch(e), Stand {b['bester_stand']}, Verlauf {[(x['versuch'], x['angenommen'], x['grund']) for x in b['verlauf']]}")
 
     ok = all(t["ok"] for t in ERG)
     json.dump({"ergebnis": "bestanden" if ok else "durchgefallen", "tests": ERG}, open(os.path.join(HIER, "berichte", "selbstkorrektur_selbsttest.json"), "w", encoding="utf-8"),

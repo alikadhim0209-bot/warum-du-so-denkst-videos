@@ -25,14 +25,18 @@ Was anders ist als in Auftrag 10 (skripte/12, dort pendelten die Fehler 3 -> 1 -
      naechste Einstellung verschlechtern. Bewertet wird deshalb diese Einstellung plus die naechste; benachbarte Einstellungen werden
      nie in derselben Runde veraendert (sonst waere nicht zu erkennen, welche Aenderung was bewirkt hat).
 Bewegungs- und Tonbefunde (rutschen, eintauchen, kontakt_ton ...) werden nur gemeldet.
+Auftrag 12: Der Befund "kopfumriss_stehend" (Muetze, Bommel, Hut, Haare, Hoerner einer stehenden Figur angeschnitten – neue Regel in
+qa/videoanalyse.py) ist korrigierbar und zaehlt als Anschnitt. Die noetige Verschiebung wird aus dem groessten gemessenen Ueberstand
+des Kopfumrisses in der ganzen Einstellung berechnet (bei einem Push-in waechst er bis zum letzten Bild), plus 3 % Luft.
 Hinweis zur Regel aus Auftrag 10: Fuer eine angeschnittene Nebenfigur verschob skripte/12 die Kamera ZU ihr hin (sie kam ins Bild),
 obwohl der Kommentar "hinausschieben" sagt. Hier gibt es beides als getrennte Varianten mit richtigem Vorzeichen.
 """
 import copy
 
-KORRIGIERBAR = ("anschnitt_stehend", "schrift_auge", "kopffreiheit", "schrift_kopf", "fuesse_angeschnitten", "randluft")   # Reihenfolge = Vorrang
-RAHMEN_REGELN = set(KORRIGIERBAR) | {"silhouette", "gesicht_verdeckt"}
-ANSCHNITT = {"anschnitt_stehend", "fuesse_angeschnitten", "silhouette"}
+KORRIGIERBAR = ("anschnitt_stehend", "kopfumriss_stehend", "schrift_auge", "kopffreiheit", "schrift_kopf", "fuesse_angeschnitten", "randluft")   # Reihenfolge = Vorrang
+RAHMEN_REGELN = set(KORRIGIERBAR) | {"silhouette", "gesicht_verdeckt", "kopfumriss_auftritt"}
+ANSCHNITT = {"anschnitt_stehend", "kopfumriss_stehend", "fuesse_angeschnitten", "silhouette"}
+UMRISS_LUFT = 0.03          # so viel Luft (Anteil der Bildhoehe bzw. -breite) soll der Kopfumriss nach der Korrektur zum Rand haben
 GEWICHT = {"FEHLER": 10, "HINWEIS": 1}
 GRENZEN = {"faktor_max": 1.5, "dx_bildbreiten": 0.35, "dz_bildhoehen": 0.25, "versuche": 3}
 FPS = 30
@@ -76,18 +80,67 @@ class Selbstkorrektur:
 
     @staticmethod
     def _anschnitte(befunde):
-        return {(f["regel"], f.get("figur")) for f in befunde if f["regel"] in ANSCHNITT}
+        """Welche Figur wo angeschnitten ist. "anschnitt_stehend" (Kopf selbst) und "kopfumriss_stehend" (nur Muetze, Haare ...) sind
+        DERSELBE Anschnitt am Kopf: Wird aus einem angeschnittenen Kopf ein nur noch angeschnittener Bommel, ist das kein neuer
+        Anschnitt, sondern ein kleinerer (Auftrag 12 – sonst sperrte die Regel "keine neuen Anschnitte" den Weg zur Loesung)."""
+        return {(Selbstkorrektur._familie(f["regel"]), f.get("figur")) for f in befunde if f["regel"] in ANSCHNITT}
+
+    @staticmethod
+    def _familie(regel):
+        return "kopf" if regel in ("anschnitt_stehend", "kopfumriss_stehend") else regel
+
+    @staticmethod
+    def _anschnitt_text(befunde, neu):
+        """Die neuen Anschnitte mit dem Namen ihrer Regel (fuer den Bericht): z. B. "kopfumriss_stehend B"."""
+        return ", ".join(sorted({f"{f['regel']} {f.get('figur')}" for f in befunde if f["regel"] in ANSCHNITT and (Selbstkorrektur._familie(f["regel"]), f.get("figur")) in neu}))
 
     # -------------------------------------------------------------- Korrektur-Varianten je Befund
     @staticmethod
-    def _varianten(fund, eintrag, ist_ziel):
+    def _umriss_bedarf(fund, bilder):
+        """Wie weit (Meter auf der Spielebene) der Kopfumriss der Figur im Zeitraum des Befunds hoechstens ueber jede Bildkante ragt."""
+        a, e = int(round(fund["von_s"] * FPS)) + 1, int(round(fund.get("bis_s", fund["von_s"]) * FPS))
+        bedarf = {"oben": 0.0, "links": 0.0, "rechts": 0.0}
+        for b in bilder:
+            ku = (b["figuren"].get(fund.get("figur")) or {}).get("kopfumriss")
+            if not ku or not (a <= b["bild"] <= max(a, e)):
+                continue
+            h = b["kamera"][2]
+            bedarf["oben"] = max(bedarf["oben"], -ku[1] * h)
+            bedarf["links"] = max(bedarf["links"], -ku[0] * h * 1080 / 1920)
+            bedarf["rechts"] = max(bedarf["rechts"], (ku[2] - 1.0) * h * 1080 / 1920)
+        return bedarf
+
+    @staticmethod
+    def _varianten(fund, eintrag, ist_ziel, bilder=()):
         """Moegliche Aenderungen des Ausschnitts fuer einen Befund, in fester Reihenfolge (Meter auf der Spielebene / Faktor)."""
         cx, cz, h = eintrag["kamera"]
         breite = h * 1080 / 1920
         k = (eintrag["figuren"].get(fund.get("figur")) or {}).get("kopf")
         r = fund["regel"]
+        if r == "kopfumriss_stehend":                                    # Auftrag 12: Muetze, Bommel, Hut, Haare, Hoerner angeschnitten
+            bedarf = Selbstkorrektur._umriss_bedarf(fund, bilder or [eintrag])
+            rand = fund.get("rand", [])
+            if "oben" in rand and ist_ziel:
+                dz = bedarf["oben"] + UMRISS_LUFT * h
+                return [("hoeher bis ueber den Kopfumriss", {"dz": dz}), ("hoeher und weiter", {"dz": 0.6 * dz, "faktor": 1.10}), ("nur weiten", {"faktor": 1.18})]
+            seite = [s_ for s_ in ("links", "rechts") if s_ in rand]
+            if seite and ist_ziel:
+                dx = (bedarf["rechts"] + UMRISS_LUFT * breite) if "rechts" in seite else -(bedarf["links"] + UMRISS_LUFT * breite)
+                if len(seite) == 2:                                      # an beiden Seiten angeschnitten: nur weiten hilft
+                    return [("weiten", {"faktor": 1.15}), ("staerker weiten", {"faktor": 1.30})]
+                return [("zum Kopfumriss schieben", {"dx": dx}), ("schieben und weiten", {"dx": 0.6 * dx, "faktor": 1.10}), ("nur weiten", {"faktor": 1.18})]
+            if seite:                                                    # Nebenfigur: hinausschieben oder hereinholen
+                mitte = (k[0] + k[2]) / 2 if k else (0.0 if "links" in seite else 1.0)
+                weg = 0.3 * breite if mitte < 0.5 else -0.3 * breite
+                herein = (bedarf["rechts"] + UMRISS_LUFT * breite) if "rechts" in seite else -(bedarf["links"] + UMRISS_LUFT * breite)
+                return [("Nebenfigur hereinholen", {"dx": herein}), ("Nebenfigur hinausschieben", {"dx": weg}), ("weiten", {"faktor": 1.15})]
+            return [("hoeher und weiter", {"dz": bedarf["oben"] + UMRISS_LUFT * h, "faktor": 1.08}), ("nur weiten", {"faktor": 1.18})]
         if r == "anschnitt_stehend" and "oben" in fund.get("rand", []) and ist_ziel:      # Kopf oben angeschnitten: zuerst hoeher
-            return [("hoeher", {"dz": max(0.06, -k[1] + 0.06) * h if k else 0.10 * h}), ("hoeher und weiter", {"dz": 0.08 * h, "faktor": 1.10}),
+            dz = max(0.06, -k[1] + 0.06) * h if k else 0.10 * h
+            bedarf = Selbstkorrektur._umriss_bedarf(fund, bilder or [eintrag])["oben"]
+            if bedarf > 0:                                               # Auftrag 12: gleich bis ueber Muetze und Bommel heben, nicht nur bis ueber den Kopf
+                dz = max(dz, bedarf + UMRISS_LUFT * h)
+            return [("hoeher", {"dz": dz}), ("hoeher und weiter", {"dz": max(0.08 * h, 0.6 * dz), "faktor": 1.10}),
                     ("nur weiten", {"faktor": 1.18})]
         if r in ("anschnitt_stehend", "randluft") and k:
             mitte = (k[0] + k[2]) / 2
@@ -143,7 +196,7 @@ class Selbstkorrektur:
             besser = p < e["probe"]["punkte_vorher"] and not neu_an
             e["verlauf"].append({"runde": nr, "versuch": e["probe"]["name"], "stand": copy.deepcopy(e["stand"]), "punkte": p,
                                  "vorher": e["probe"]["punkte_vorher"], "angenommen": besser,
-                                 "grund": "" if besser else ("neuer Anschnitt: " + ", ".join(f"{r} {f}" for r, f in sorted(neu_an, key=str)) if neu_an else "nicht besser")})
+                                 "grund": "" if besser else ("neuer Anschnitt: " + self._anschnitt_text(bef, neu_an) if neu_an else "nicht besser")})
             if besser:
                 e["bester"] = {"stand": copy.deepcopy(e["stand"]), "punkte": self.punkte(je[key]), "befunde": je[key], "messung": self._messung(e, vermessungen)}
                 if nb:                                                  # der Sprung in die naechste Einstellung hat sich mit veraendert
@@ -181,7 +234,7 @@ class Selbstkorrektur:
             ist_ziel = f.get("figur") in ziele.get(e["szene"], {}).get(e["nr"], [])
             h = eintrag["kamera"][2]
             gewaehlt = None
-            for name, k in self._varianten(f, eintrag, ist_ziel):
+            for name, k in self._varianten(f, eintrag, ist_ziel, bilder):
                 kand = self._addiere(e["bester"]["stand"], k)
                 if _schluessel(kand) in e["tabu"]:
                     continue
