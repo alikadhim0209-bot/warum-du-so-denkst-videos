@@ -81,3 +81,6 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 - Nach dem Rendern das Video schicken mit dem Satz: „Bitte mit Vor-Versand-Check prüfen.“
 - Schickt Ali eine Zeile „Check … -> …“, **nur genau diese Fehler** reparieren, neu rendern, wieder schicken.
 - Bleibt bei Claude: Inhalt, Bild, Text, Figur-Mitte, Story.
+
+## Sicherung
+- Kopie dieser Anleitung liegt im Repo `warum-du-so-denkst-videos` unter `skills-backup/goat-news/SKILL.md`. Nach jeder Änderung an dieser Datei dorthin kopieren, committen und pushen.
