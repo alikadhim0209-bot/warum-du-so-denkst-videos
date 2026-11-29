@@ -369,7 +369,11 @@ Ausführliche Liste: `docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md`, Ab
 
    Erst ein menschliches Urteil zeigt, ob das, was die Messungen „bestanden“ nennen, gut aussieht und gut klingt.
 2. **Danach, mit deiner Freigabe (V10):** ein echter kurzer Film (etwa 30 s) durch die Kette, vollständig abgenommen. Erst das prüft die Kette an einer richtigen Geschichte.
-3. **Parallel, ohne Freigabe möglich:** den Zoom-Fehlalarm in `qa/videometrik.py` klären, Rennen mit Anlauf und Stopp, den Scheinwerfer als Fensterlicht statt rundem Fleck, eine zweite und dritte Testgeschichte (Rennen, Wetter, zwei Monster).
+3. **Parallel, ohne Freigabe möglich, weil sich dabei kein Standard ändert:**
+   - den Zoom-Fehlalarm in `qa/videometrik.py` klären;
+   - Rennen mit Anlauf und Stopp;
+   - in der Stufe `deutlich` Nebel, der sichtbar zieht, und den Scheinwerfer als Fensterlicht statt rundem Fleck – als Probeclips, über die du entscheidest;
+   - eine zweite und dritte Testgeschichte (Rennen, Wetter, zwei Monster).
 
 ---
 
