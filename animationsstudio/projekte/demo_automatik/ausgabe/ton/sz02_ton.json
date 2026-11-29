@@ -1,0 +1,48 @@
+{
+ "szene": "sz02",
+ "bild0": 536,
+ "bild1": 1006,
+ "ereignisse": [
+  {
+   "bild": 684,
+   "t": 22.767,
+   "art": "kette"
+  },
+  {
+   "bild": 744,
+   "t": 24.767,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 764,
+   "t": 25.433,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 785,
+   "t": 26.133,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 805,
+   "t": 26.8,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 826,
+   "t": 27.5,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 846,
+   "t": 28.167,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  }
+ ]
+}

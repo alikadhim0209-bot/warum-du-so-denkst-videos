@@ -1,0 +1,12 @@
+{
+ "szene": "sz03",
+ "bild0": 1007,
+ "bild1": 1452,
+ "ereignisse": [
+  {
+   "bild": 1137,
+   "t": 37.867,
+   "art": "klopfen"
+  }
+ ]
+}

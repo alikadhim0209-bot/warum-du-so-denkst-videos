@@ -1,0 +1,465 @@
+{
+ "format": "plan/1",
+ "fps": 30,
+ "stil": "STYLE_002",
+ "titel": "demo_automatik",
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "kornfeld_mittag",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "mittagsfrau"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 175,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 176,
+     "bild1": 350,
+     "groesse": "nah",
+     "ziel": "mittagsfrau",
+     "beat": 1,
+     "grund": "mittagsfrau erscheint",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 3,
+     "bild0": 351,
+     "bild1": 449,
+     "groesse": "halbnah",
+     "ziel": "mittagsfrau",
+     "beat": 2,
+     "grund": "mittagsfrau: geste",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 4,
+     "bild0": 450,
+     "bild1": 535,
+     "groesse": "halbtotale",
+     "ziel": "kind",
+     "beat": 3,
+     "grund": "Hauptfigur bewegt sich",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [
+    {
+     "art": "gehen",
+     "figur": "kind",
+     "richtung": "rechts",
+     "beat": 0,
+     "bild0": 1,
+     "bild1": 175
+    },
+    {
+     "figur": "mittagsfrau",
+     "art": "erscheinen",
+     "beat": 1,
+     "bild0": 182
+    },
+    {
+     "figur": "mittagsfrau",
+     "art": "geste",
+     "name": "Sichelschwung",
+     "beat": 2,
+     "bild0": 357
+    },
+    {
+     "figur": "mittagsfrau",
+     "art": "geste",
+     "name": "Lauern",
+     "beat": 2,
+     "bild0": 375
+    },
+    {
+     "art": "geste",
+     "name": "AN_Erschrecken",
+     "figur": "kind",
+     "beat": 3,
+     "bild0": 456
+    },
+    {
+     "art": "rennen",
+     "figur": "kind",
+     "richtung": "links",
+     "beat": 3,
+     "bild0": 468,
+     "bild1": 535
+    }
+   ],
+   "ausdruecke": [
+    {
+     "figur": "kind",
+     "ausdruck": "entsetzt",
+     "bild": 447,
+     "monster": false
+    }
+   ],
+   "ton": [
+    {
+     "bild": 357,
+     "t": 11.867,
+     "art": "sichel"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 175,
+     "text": "Es war ein heißer Mittag, und Mia lief allein durch das Kornfeld."
+    },
+    {
+     "bild0": 176,
+     "bild1": 350,
+     "text": "Plötzlich stand eine Frau in Weiß zwischen den Ähren – die Mittagsfrau."
+    },
+    {
+     "bild0": 351,
+     "bild1": 449,
+     "text": "Sie hob ihre Sichel und lauerte."
+    },
+    {
+     "bild0": 450,
+     "bild1": 535,
+     "text": "Mia erschrak und rannte davon."
+    }
+   ],
+   "bild1": 535
+  },
+  {
+   "id": "sz02",
+   "ort": "winterhof_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 536,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 536,
+     "bild1": 659,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 660,
+     "bild1": 733,
+     "groesse": "nah",
+     "ziel": "krampus",
+     "beat": 1,
+     "grund": "krampus erscheint",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 3,
+     "bild0": 734,
+     "bild1": 857,
+     "groesse": "halbnah",
+     "ziel": "krampus",
+     "beat": 2,
+     "grund": "krampus: bewegen",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 4,
+     "bild0": 858,
+     "bild1": 1006,
+     "groesse": "nah",
+     "ziel": "kind",
+     "beat": 3,
+     "grund": "Gefuehl der Hauptfigur (angst)",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [
+    {
+     "figur": "krampus",
+     "art": "erscheinen",
+     "beat": 1,
+     "bild0": 666
+    },
+    {
+     "figur": "krampus",
+     "art": "geste",
+     "name": "Kette_rasseln",
+     "beat": 1,
+     "bild0": 684
+    },
+    {
+     "figur": "krampus",
+     "art": "bewegen",
+     "richtung": "links",
+     "beat": 2,
+     "bild0": 734,
+     "bild1": 857
+    },
+    {
+     "figur": "krampus",
+     "art": "geste",
+     "name": "Bruellen",
+     "beat": 2,
+     "bild0": 740
+    },
+    {
+     "art": "geste",
+     "name": "AN_Ducken",
+     "figur": "kind",
+     "beat": 3,
+     "bild0": 864
+    },
+    {
+     "art": "geste",
+     "name": "AN_Zittern",
+     "figur": "kind",
+     "beat": 3,
+     "bild0": 882
+    }
+   ],
+   "ausdruecke": [
+    {
+     "figur": "krampus",
+     "ausdruck": "bruellen",
+     "bild": 731,
+     "monster": true
+    },
+    {
+     "figur": "kind",
+     "ausdruck": "angst",
+     "bild": 855,
+     "monster": false
+    }
+   ],
+   "ton": [
+    {
+     "bild": 684,
+     "t": 22.767,
+     "art": "kette"
+    },
+    {
+     "bild": 734,
+     "t": 24.433,
+     "art": "stampfen"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 536,
+     "bild1": 659,
+     "text": "In der Nacht schneite es auf dem Hof."
+    },
+    {
+     "bild0": 660,
+     "bild1": 733,
+     "text": "Ketten rasselten im Dunkeln."
+    },
+    {
+     "bild0": 734,
+     "bild1": 857,
+     "text": "Der Krampus stampfte durch den Schnee und brüllte."
+    },
+    {
+     "bild0": 858,
+     "bild1": 1006,
+     "text": "Mia duckte sich hinter den Zaun und zitterte vor Angst."
+    }
+   ],
+   "bild1": 1006
+  },
+  {
+   "id": "sz03",
+   "ort": "kinderzimmer_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "nachtkrapp"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 1007,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1007,
+     "bild1": 1130,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 1131,
+     "bild1": 1204,
+     "groesse": "halbnah",
+     "ziel": "beide",
+     "beat": 1,
+     "grund": "Grundregel",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 3,
+     "bild0": 1205,
+     "bild1": 1328,
+     "groesse": "nah",
+     "ziel": "nachtkrapp",
+     "beat": 2,
+     "grund": "nachtkrapp erscheint",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 4,
+     "bild0": 1329,
+     "bild1": 1452,
+     "groesse": "nah",
+     "ziel": "kind",
+     "beat": 3,
+     "grund": "Gefuehl der Hauptfigur (angst)",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [
+    {
+     "figur": "nachtkrapp",
+     "art": "erscheinen",
+     "beat": 2,
+     "bild0": 1211
+    },
+    {
+     "figur": "nachtkrapp",
+     "art": "geste",
+     "name": "Kopf_schief",
+     "beat": 2,
+     "bild0": 1229
+    },
+    {
+     "art": "geste",
+     "name": "AN_Zurueckweichen",
+     "figur": "kind",
+     "beat": 3,
+     "bild0": 1335
+    }
+   ],
+   "ausdruecke": [
+    {
+     "figur": "nachtkrapp",
+     "ausdruck": "lauern",
+     "bild": 1202,
+     "monster": true
+    },
+    {
+     "figur": "kind",
+     "ausdruck": "angst",
+     "bild": 1326,
+     "monster": false
+    }
+   ],
+   "ton": [
+    {
+     "bild": 1137,
+     "t": 37.867,
+     "art": "klopfen"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1007,
+     "bild1": 1130,
+     "text": "Später lag Mia in ihrem Zimmer im Bett."
+    },
+    {
+     "bild0": 1131,
+     "bild1": 1204,
+     "text": "Etwas klopfte ans Fenster."
+    },
+    {
+     "bild0": 1205,
+     "bild1": 1328,
+     "text": "Ein riesiger Rabe sah herein – der Nachtkrapp."
+    },
+    {
+     "bild0": 1329,
+     "bild1": 1452,
+     "text": "Mia hielt den Atem an und wich zurück."
+    }
+   ],
+   "bild1": 1452
+  }
+ ],
+ "stilwerte": {
+  "einstellung_dauer_median_s": 2.79,
+  "anteile": {
+   "statisch": 0.2385321100917431,
+   "push_in": 0.4128440366972477,
+   "schwenk": 0.34862385321100914
+  },
+  "push_in_pct_s": 2.65,
+  "schwenk_pct_s": 2.76,
+  "sprung_bilder": 14,
+  "anteil_abblenden": 0.68
+ },
+ "kennzahlen": {
+  "einstellungen": 12,
+  "dauer_s": 48.4,
+  "einstellung_dauer_median_s": 4.133333333333334,
+  "anteile_ist": {
+   "statisch": 0.25,
+   "push_in": 0.42,
+   "schwenk": 0.33
+  },
+  "anteile_soll": {
+   "statisch": 0.24,
+   "push_in": 0.41,
+   "schwenk": 0.35
+  },
+  "abblenden": 2,
+  "uebergaenge": 2
+ }
+}

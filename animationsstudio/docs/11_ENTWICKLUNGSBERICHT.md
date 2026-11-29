@@ -14,7 +14,7 @@ sind Messwerte. Es wurde **kein vollständiges Video produziert** (Arbeitsregel 
 |---|---|---|
 | 1 Charaktere & Animation | 14 statt 7 Ausdrücke, Monster-Mimik (10 Ausdrücke), 17 neue Gesten, Kopfbewegung mit Ausholen/Überschwingen, natürlicher Gang **mit Abrollen über Ferse und Ballen** (Fuß taucht 0,06 cm statt 3,6 cm ein, gleitet 0,0 cm), Krampus-Augenringe sichtbar (Kontrast 4,2 → 11,4) – alle Fingerabdrücke unverändert | 26/26 Tests (`skripte/09`), Selbsttest Szenenprüfung 30/30 |
 | 2 Umgebungen | neue Stufe `lebendig="voll"` und `wetter=` für alle 5 Schauplätze. **Jede Bewegung einzeln nachgewiesen:** in der Stufe voll sind je Schauplatz 6–8 Bewegungen im Bild sichtbar (Referenzen: 3–6). Alte Stufe dagegen: Gasse 0 von 2, Dorfstraße 1 von 3 sichtbar | `qa/berichte/umgebung_auftrag10.md`, `docs/bilder/10_umgebung_bewegungskarten.jpg` |
-| 3 Automatisierung | Kette **Geschichte → Drehbuch-JSON → Prüfung → Plan → Szenen → Prüfung → Selbstkorrektur → Storyboard** läuft durch (Demo mit 3 Szenen, 3 Monstern). Kein fertiges Video. | `projekte/demo_automatik/ausgabe/`, Selbsttest 27/27 |
+| 3 Automatisierung | Kette **Geschichte → Drehbuch-JSON → Prüfung → Plan → Szenen → Prüfung → Selbstkorrektur → Storyboard** läuft in rund 4 Minuten durch (Demo: 3 Szenen, 3 Monster, 12 Einstellungen). Fehler je Runde 3 → 1 → 3 → 1, ein Bildfehler (0,2 s) bleibt. Kein fertiges Video. | `projekte/demo_automatik/ausgabe/`, Selbsttest 27/27 |
 | 4 Qualitätssicherung | kalibrierte Toleranzen (Korn war 17-fach zu großzügig), 7 neue Regeln (Eintauchen, Schweben, erstarrte Mimik, Füße angeschnitten, Gesicht verdeckt, Schritt-Ton gegen Fußaufsatz, Szenenübergänge), Grenzwerte für Gesichtsdetails, zwei Fehlalarme alter Regeln behoben. **Fassung v2 fällt mit den strengeren Prüfungen in drei Punkten durch** (siehe 4.6) | Selbsttest Prüfwerkzeuge 49/49 |
 | 5 Stilbibliothek | drei unabhängige, maschinenlesbare Stilprofile aus den Messdaten, Stilwahl je Projekt, Endabnahme gegen einen Einzelstil; Untertitel-Akzentfarben erstmals gemessen | Selbsttest 18/18 |
 
@@ -101,7 +101,29 @@ dem Fenster nur 281 Punkte – messbar, im kleinen Probebild mit dem Auge kaum z
 | 6 Qualitätskontrolle | `skripte/12_geschichte_zu_storyboard.py` | Szenenprüfung, Bild-für-Bild-Vermessung, Videoanalyse mit Untertitelzeiten und Tonplan |
 | 7 Fehlererkennung und Selbstkorrektur | dasselbe | Befunde am Bildausschnitt → Korrektur der betroffenen Einstellung (zur Zielfigur hin verschieben/weiten, angeschnittene Nebenfigur hinausschieben, Kopf aus dem Schriftband heben), neu bauen, neu messen; Obergrenze je Einstellung, dann „nicht automatisch lösbar“. **Bewegungs- und Tonfehler werden gemeldet, nicht verdeckt** |
 
-{{DEMO}}
+### 3.1 Demo: `projekte/demo_automatik` (eigene Geschichte, 3 Absätze, 12 Sätze)
+
+Lauf: `blender -b --factory-startup -P skripte/12_geschichte_zu_storyboard.py -- projekte/demo_automatik --stil STYLE_002 --runden 4`
+(rund 4 Minuten auf 4 CPU-Kernen). Ergebnisse im Ordner `ausgabe/` (Plan, Vermessung, Tonplan, Videoanalyse je Runde, Bericht,
+Storyboard `ausgabe/storyboard.png`).
+
+| Schritt | Ergebnis (g) |
+|---|---|
+| Drehbuch | automatisch erzeugt (`drehbuch.json`): 3 Szenen – Kornfeld mit Mittagsfrau, Winterhof mit Krampus, Kinderzimmer mit Nachtkrapp –, Hauptfigur „Mia“, 12 Beats; Prüfung **ohne Meldung** |
+| Plan | 12 Einstellungen, 48,4 s; Kamerabewegung statisch/Push-in/Schwenk **25/42/33 %** (Stil Pocong 24/41/35 %); beide Szenenwechsel Abblenden (Stil: 68 % Abblenden) |
+| Szenenprüfung | alle 3 Szenen in allen Runden „bestanden mit Hinweisen“ |
+| Schritt-Töne | 6 Krampus-Stampfer auf die gemessenen Fußaufsätze gelegt – Versatz **0 ms** |
+| Selbstkorrektur | Fehler der Videoanalyse je Runde **3 → 1 → 3 → 1**, 24 Korrekturen; in Runde 4 keine neue mehr möglich |
+| Endstand | **1 Fehler bleibt:** Kopf des Kindes 0,2 s angeschnitten (Szene 2, 29,1 s, direkt nach einem Kamerasprung); 3 Einstellungen erreichten die Korrekturgrenze und bleiben als Hinweis stehen (Randluft, Füße angeschnitten). Ergebnis der Kette daher „durchgefallen“ – ehrlich gemeldet, nicht verdeckt |
+
+Was die Demo auf dem Weg aufgedeckt hat (jeweils behoben und erneut gemessen): Monster, die erst später auftreten, galten bei Bild 1
+als „ohne Augen“; die Proportionsprüfung maß den Mantel im Rennen zu breit; die Vermessung erfasste die Beine spät auftretender Monster
+nicht (Schritt-Töne galten als „ohne Fußaufsatz“) und vermerkte die Blickrichtung falsch (Wende galt als Rutschen); bei weiten Einstellungen
+lag der Kopf einer kleinen Figur im Untertitelband; ein Gang, der mitten im Schritt endete, hielt einen Fuß 2,7 cm in der Luft; die
+Selbstkorrektur pendelte zuerst (12 → 9 → 11 Fehler), weil Befunde zu Nebenfiguren die Kamera hin- und herzogen. Am Storyboard gesehen (s):
+In zwei Nahaufnahmen sitzt die Mütze des Kindes am oberen Rand; der Satz „Etwas klopfte ans Fenster“ zeigt das Kind statt des Fensters
+(die Planung kennt noch kein Ziel „Gegenstand/Ort“).
+
 
 Selbsttest `qa/automatik_selbsttest.py`: **27 von 27** (Sätze, Hauptfigur, Szenen und Orte der Demo, Monster je Szene, Reihenfolge der
 Aktionen, Wetter, Szenenwechsel mitten im Absatz, 7 kaputte Drehbücher mit genau benanntem Fehler, Planung für alle drei Stile:
@@ -205,9 +227,10 @@ Einzeltest sichtbar/unsichtbar).
 
 1. **v2 hat die gefundenen Mängel weiter** (Eintauchen, Korn, Krampus-Ringe) – keine Videoproduktion in diesem Auftrag.
 2. **Krampus-Stampfgang taucht weiter ein** (2,4–3,1 cm); das Abrollen gibt es bisher nur im Gang der Hauptfigur.
-2a. **Übergang Gehen → Stehen:** Die Regie lässt einen Gang jetzt auf ganzen Doppelschritten enden – der Standfuß springt dadurch nicht mehr
-   (vorher 11,7 cm in einem Bild, gemessen), der Schwungfuß setzt aber noch in einem Bild 4,7 cm versetzt auf. Ein weicher Übergang (Überblendung
-   der Aktionen) steht aus.
+2a. **Übergang Gehen → Stehen:** Die Regie lässt einen Gang jetzt beim Fersenaufsatz enden (beide Füße am Boden, gemessen); danach bleibt die
+   letzte Gangpose stehen, statt weich in die Stehpose überzugehen (Überblendung der Aktionen steht aus). Vorher: halber Zyklus → Füße sprangen
+   7–12 cm; ganze Zyklen → ein Fuß hing 2,7 cm in der Luft (beides gemessen).
+2b. **Demo-Storyboard:** ein Kopf 0,2 s angeschnitten, Mütze in zwei Nahaufnahmen am Rand, Satz über einen Gegenstand (Fenster) zeigt die Figur.
 3. **Helligkeitsleben** in Kornfeld (0,006) und Kinderzimmer (0,015) bleibt niedrig: dort gibt es keine flackernden Lichtquellen; die Bewegungen sind
    weich (Wolken, Schatten, Staub) und tragen kaum zu diesem Maß bei. Ob das Maß dort überhaupt gelten soll, ist offen.
 4. Das alte Nebelband und das alte Mond-/Laternenflackern bleiben in `lebendig=True` unsichtbar (bewusst unverändert für v1/v2).
@@ -265,4 +288,5 @@ Einzeltest sichtbar/unsichtbar).
 | Umgebungen (`skripte/10` + `qa/umgebung_messen.py`) | 11 Clips, Einzeltest je Bewegung, Tabelle 2.3 |
 | Wetter (3 Varianten) | Szenenprüfung ohne Fehler, Bewegung gemessen (2.3) |
 | Gang (Kontaktpunkt-Methode) | Eintauchen −0,06 cm, Gleiten 0,0 cm |
-| Demo Geschichte → Storyboard | Abschnitt 3 |
+| Demo Geschichte → Storyboard (`skripte/12`) | Drehbuch ohne Meldung, Szenenprüfung 3/3 bestanden, Schritt-Töne 0 ms, Videoanalyse am Ende 1 Fehler (Abschnitt 3.1) |
+| Kontrolle `lebendig=False` | Helligkeitsleben 0,000, bewegte Fläche 0 % (die Messung erzeugt kein Scheinleben) |

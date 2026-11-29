@@ -1,0 +1,1762 @@
+{
+ "projekt": "projekte/demo_automatik",
+ "schritte": [
+  {
+   "runde": 1,
+   "videoanalyse": "durchgefallen",
+   "fehler": 3,
+   "hinweise": 41,
+   "befunde": [
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 5.73,
+     "bis_s": 5.87
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 5.83,
+     "bis_s": 5.87
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.5
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.63
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.6
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 17.8,
+     "bis_s": 17.83
+    },
+    {
+     "regel": "schrift_kopf",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 22.13,
+     "bis_s": 22.27
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 22.97
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 23.3
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.0,
+     "bis_s": 23.1
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.13,
+     "bis_s": 23.23
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.27,
+     "bis_s": 23.37
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.33,
+     "bis_s": 23.4
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.4,
+     "bis_s": 23.47
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.5,
+     "bis_s": 23.53
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "schrift_kopf",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 24.73,
+     "bis_s": 24.77
+    },
+    {
+     "regel": "silhouette",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.93,
+     "bis_s": 28.6
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.97,
+     "bis_s": 25.03
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.07,
+     "bis_s": 33.53
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 33.53
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.33
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.3
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.37,
+     "bis_s": 29.43
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.47,
+     "bis_s": 29.5
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.53,
+     "bis_s": 29.57
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.6,
+     "bis_s": 29.63
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.67,
+     "bis_s": 29.7
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.73,
+     "bis_s": 29.77
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.8,
+     "bis_s": 29.83
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.87,
+     "bis_s": 29.9
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.93,
+     "bis_s": 29.97
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.0,
+     "bis_s": 30.03
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.07,
+     "bis_s": 30.1
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.13,
+     "bis_s": 30.17
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.2,
+     "bis_s": 30.27
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 38.17,
+     "bis_s": 40.17
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 38.17,
+     "bis_s": 40.17
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 44.77,
+     "bis_s": 48.4
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 44.9,
+     "bis_s": 48.4
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.17
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.13
+    }
+   ],
+   "neue_korrekturen": 9,
+   "szenenpruefung": {
+    "sz01": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz02": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz03": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    }
+   }
+  },
+  {
+   "runde": 2,
+   "videoanalyse": "durchgefallen",
+   "fehler": 1,
+   "hinweise": 44,
+   "befunde": [
+    {
+     "regel": "anschnitt_auftritt",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 0.2,
+     "bis_s": 1.4
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 1.4,
+     "bis_s": 1.57
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 5.83,
+     "bis_s": 5.87
+    },
+    {
+     "regel": "schrift_kopf",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 5.97,
+     "bis_s": 6.07
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.5
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.63
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.6
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 17.8,
+     "bis_s": 17.83
+    },
+    {
+     "regel": "schrift_kopf",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 22.17,
+     "bis_s": 22.27
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.47,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.47,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 22.97
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 23.3
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.0,
+     "bis_s": 23.1
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.13,
+     "bis_s": 23.23
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.27,
+     "bis_s": 23.37
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.33,
+     "bis_s": 23.4
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.4,
+     "bis_s": 23.47
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.5,
+     "bis_s": 23.53
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "silhouette",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.93,
+     "bis_s": 28.6
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.97,
+     "bis_s": 25.03
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.7
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.33
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.3
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.4,
+     "bis_s": 29.43
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.47,
+     "bis_s": 29.5
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.53,
+     "bis_s": 29.57
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.6,
+     "bis_s": 29.63
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.67,
+     "bis_s": 29.7
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.73,
+     "bis_s": 29.83
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.73,
+     "bis_s": 29.77
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.8,
+     "bis_s": 29.83
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.87,
+     "bis_s": 29.9
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.9,
+     "bis_s": 29.93
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.93,
+     "bis_s": 29.97
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.0,
+     "bis_s": 30.03
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.03,
+     "bis_s": 30.07
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.07,
+     "bis_s": 30.1
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.13,
+     "bis_s": 30.17
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.2,
+     "bis_s": 30.23
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.17
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.13
+    }
+   ],
+   "neue_korrekturen": 7,
+   "szenenpruefung": {
+    "sz01": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz02": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz03": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    }
+   }
+  },
+  {
+   "runde": 3,
+   "videoanalyse": "durchgefallen",
+   "fehler": 3,
+   "hinweise": 28,
+   "befunde": [
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 5.83,
+     "bis_s": 5.87
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 6.33,
+     "bis_s": 11.73
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 7.77,
+     "bis_s": 10.27
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.5
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.63
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.6
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 17.8,
+     "bis_s": 17.83
+    },
+    {
+     "regel": "schrift_kopf",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 22.23,
+     "bis_s": 22.27
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.47,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.47,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 22.97
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 23.03
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.0,
+     "bis_s": 23.1
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.07,
+     "bis_s": 23.13
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.13,
+     "bis_s": 23.23
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.2,
+     "bis_s": 23.27
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.27,
+     "bis_s": 23.37
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.33,
+     "bis_s": 23.4
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.4,
+     "bis_s": 23.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "silhouette",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.93,
+     "bis_s": 28.63
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.97,
+     "bis_s": 25.03
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.07,
+     "bis_s": 29.27
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.33
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.3
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.4,
+     "bis_s": 29.43
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.2,
+     "bis_s": 30.23
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.17
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.13
+    }
+   ],
+   "neue_korrekturen": 5,
+   "szenenpruefung": {
+    "sz01": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz02": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz03": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    }
+   }
+  },
+  {
+   "runde": 4,
+   "videoanalyse": "durchgefallen",
+   "fehler": 1,
+   "hinweise": 29,
+   "befunde": [
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 5.83,
+     "bis_s": 5.87
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.17,
+     "bis_s": 12.2
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.5
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Mittagsfrau",
+     "von_s": 12.3,
+     "bis_s": 12.47
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.63
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 15.57,
+     "bis_s": 15.6
+    },
+    {
+     "regel": "randluft",
+     "urteil": "HINWEIS",
+     "szene": "sz01",
+     "figur": "RG_Erzaehler",
+     "von_s": 17.8,
+     "bis_s": 17.83
+    },
+    {
+     "regel": "fuesse_angeschnitten",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.47,
+     "bis_s": 24.5
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.8,
+     "bis_s": 22.97
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.83,
+     "bis_s": 22.87
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 22.93,
+     "bis_s": 23.0
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.0,
+     "bis_s": 23.1
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.07,
+     "bis_s": 23.13
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.13,
+     "bis_s": 23.23
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.2,
+     "bis_s": 23.27
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.27,
+     "bis_s": 23.37
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.33,
+     "bis_s": 23.4
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.4,
+     "bis_s": 23.47
+    },
+    {
+     "regel": "kopffreiheit",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 23.73,
+     "bis_s": 24.5
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.5
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.43,
+     "bis_s": 24.47
+    },
+    {
+     "regel": "silhouette",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.93,
+     "bis_s": 28.63
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Krampus",
+     "von_s": 24.97,
+     "bis_s": 25.03
+    },
+    {
+     "regel": "anschnitt_stehend",
+     "urteil": "FEHLER",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.07,
+     "bis_s": 29.27
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.33
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.27,
+     "bis_s": 29.3
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 29.4,
+     "bis_s": 29.43
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz02",
+     "figur": "RG_Erzaehler",
+     "von_s": 30.2,
+     "bis_s": 30.23
+    },
+    {
+     "regel": "ruck",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.17
+    },
+    {
+     "regel": "tempo",
+     "urteil": "HINWEIS",
+     "szene": "sz03",
+     "figur": "RG_Erzaehler",
+     "von_s": 45.1,
+     "bis_s": 45.13
+    }
+   ],
+   "neue_korrekturen": 0,
+   "szenenpruefung": {
+    "sz01": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz02": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    },
+    "sz03": {
+     "ergebnis": "bestanden mit Hinweisen",
+     "fehler": []
+    }
+   }
+  }
+ ],
+ "drehbuch": "aus geschichte.txt erzeugt -> drehbuch.json",
+ "drehbuch_pruefung": [],
+ "plan": {
+  "einstellungen": 12,
+  "dauer_s": 48.4,
+  "einstellung_dauer_median_s": 4.133333333333334,
+  "anteile_ist": {
+   "statisch": 0.25,
+   "push_in": 0.42,
+   "schwenk": 0.33
+  },
+  "anteile_soll": {
+   "statisch": 0.24,
+   "push_in": 0.41,
+   "schwenk": 0.35
+  },
+  "abblenden": 2,
+  "uebergaenge": 2
+ },
+ "korrekturen": [
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 1,
+   "befund": "randluft",
+   "zeit_s": 5.73,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": 1.128,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": 1.128,
+    "dz": 0,
+    "faktor": 1.12
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 4,
+   "befund": "randluft",
+   "zeit_s": 17.8,
+   "figur": "RG_Erzaehler",
+   "korrektur": null,
+   "gesamt": {},
+   "hinweis": "Grenze erreicht – nicht automatisch loesbar, bleibt als Befund stehen"
+  },
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "schrift_kopf",
+   "zeit_s": 22.13,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": -0.304
+   },
+   "gesamt": {
+    "dx": 0,
+    "dz": -0.304,
+    "faktor": 1.0
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 3,
+   "befund": "schrift_kopf",
+   "zeit_s": 24.73,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": -0.347
+   },
+   "gesamt": {
+    "dx": 0,
+    "dz": -0.347,
+    "faktor": 1.0
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 4,
+   "befund": "anschnitt_stehend",
+   "zeit_s": 29.07,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": 0.167,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": 0.167,
+    "dz": 0,
+    "faktor": 1.12
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 4,
+   "befund": "kopffreiheit",
+   "zeit_s": 29.27,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": 0.114,
+    "faktor": 1.08
+   },
+   "gesamt": {
+    "dx": 0.167,
+    "dz": 0.114,
+    "faktor": 1.21
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz03",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "zeit_s": 38.17,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": 0.021,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": 0.021,
+    "dz": 0,
+    "faktor": 1.12
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz03",
+   "einstellung": 2,
+   "befund": "kopffreiheit",
+   "zeit_s": 38.17,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": 0.114,
+    "faktor": 1.08
+   },
+   "gesamt": {
+    "dx": 0.021,
+    "dz": 0.114,
+    "faktor": 1.21
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz03",
+   "einstellung": 4,
+   "befund": "kopffreiheit",
+   "zeit_s": 44.77,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": 0.119,
+    "faktor": 1.08
+   },
+   "gesamt": {
+    "dx": 0,
+    "dz": 0.119,
+    "faktor": 1.08
+   }
+  },
+  {
+   "runde": 1,
+   "szene": "sz03",
+   "einstellung": 4,
+   "befund": "anschnitt_stehend",
+   "zeit_s": 44.9,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": -0.099,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": -0.099,
+    "dz": 0.119,
+    "faktor": 1.21
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz01",
+   "einstellung": 1,
+   "befund": "randluft",
+   "zeit_s": 1.4,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": -1.496,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": -0.368,
+    "dz": 0,
+    "faktor": 1.254
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "schrift_kopf",
+   "zeit_s": 5.97,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": -0.395
+   },
+   "gesamt": {
+    "dx": 0,
+    "dz": -0.395,
+    "faktor": 1.0
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "schrift_kopf",
+   "zeit_s": 22.17,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": -0.29
+   },
+   "gesamt": {
+    "dx": 0,
+    "dz": -0.594,
+    "faktor": 1.0
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "zeit_s": 22.47,
+   "figur": "RG_Krampus",
+   "korrektur": {
+    "dx": -0.001,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": -0.001,
+    "dz": -0.594,
+    "faktor": 1.12
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "kopffreiheit",
+   "zeit_s": 22.47,
+   "figur": "RG_Krampus",
+   "korrektur": {
+    "dz": 0.121,
+    "faktor": 1.08
+   },
+   "gesamt": {
+    "dx": -0.001,
+    "dz": -0.473,
+    "faktor": 1.21
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 4,
+   "befund": "randluft",
+   "zeit_s": 29.27,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": -0.175,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": -0.008,
+    "dz": 0.114,
+    "faktor": 1.355
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 4,
+   "befund": "randluft",
+   "zeit_s": 29.73,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dx": -0.168,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": -0.176,
+    "dz": 0.114,
+    "faktor": 1.518
+   }
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 4,
+   "befund": "randluft",
+   "zeit_s": 29.9,
+   "figur": "RG_Erzaehler",
+   "korrektur": null,
+   "gesamt": {
+    "dx": -0.176,
+    "dz": 0.114,
+    "faktor": 1.518
+   },
+   "hinweis": "Grenze erreicht – nicht automatisch loesbar, bleibt als Befund stehen"
+  },
+  {
+   "runde": 3,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "kopffreiheit",
+   "zeit_s": 6.33,
+   "figur": "RG_Mittagsfrau",
+   "korrektur": {
+    "dz": 0.119,
+    "faktor": 1.08
+   },
+   "gesamt": {
+    "dx": 0,
+    "dz": -0.276,
+    "faktor": 1.08
+   }
+  },
+  {
+   "runde": 3,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "zeit_s": 7.77,
+   "figur": "RG_Mittagsfrau",
+   "korrektur": {
+    "dx": 0.027,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": 0.027,
+    "dz": -0.276,
+    "faktor": 1.21
+   }
+  },
+  {
+   "runde": 3,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "schrift_kopf",
+   "zeit_s": 22.23,
+   "figur": "RG_Erzaehler",
+   "korrektur": {
+    "dz": -0.25
+   },
+   "gesamt": {
+    "dx": -0.001,
+    "dz": -0.723,
+    "faktor": 1.21
+   }
+  },
+  {
+   "runde": 3,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "zeit_s": 22.47,
+   "figur": "RG_Krampus",
+   "korrektur": {
+    "dx": -0.0,
+    "faktor": 1.12
+   },
+   "gesamt": {
+    "dx": -0.001,
+    "dz": -0.723,
+    "faktor": 1.355
+   }
+  },
+  {
+   "runde": 3,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "kopffreiheit",
+   "zeit_s": 22.47,
+   "figur": "RG_Krampus",
+   "korrektur": {
+    "dz": 0.146,
+    "faktor": 1.08
+   },
+   "gesamt": {
+    "dx": -0.001,
+    "dz": -0.577,
+    "faktor": 1.463
+   }
+  },
+  {
+   "runde": 4,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "fuesse_angeschnitten",
+   "zeit_s": 22.47,
+   "figur": "RG_Krampus",
+   "korrektur": null,
+   "gesamt": {
+    "dx": -0.001,
+    "dz": -0.577,
+    "faktor": 1.463
+   },
+   "hinweis": "Grenze erreicht – nicht automatisch loesbar, bleibt als Befund stehen"
+  }
+ ],
+ "ergebnis": "durchgefallen",
+ "kontakt_ton": [
+  {
+   "szene": "sz02",
+   "zeit_s": 24.77,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 25.43,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 26.13,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 26.8,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 27.5,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 28.17,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0
+  }
+ ]
+}
