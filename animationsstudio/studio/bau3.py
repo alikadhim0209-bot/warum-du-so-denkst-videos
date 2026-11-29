@@ -427,16 +427,17 @@ def _effekte(sz, sc, info):
             gebaut.append({"id": x["id"], "art": art, "gebaut": True, "bilder": bilder, "lichter": len(lichter), "lichtformen": len(mats)})
         elif art == "wind":
             staerke = x.get("staerke", 1.0)
-            bl = kulisse.blaetter(f"{sz['id']}Wind", 7, konfig.TIEFE["vordergrund"] + 1.2)
-            leben.treibe_schraeg(bl, 2.6 * staerke, -8.0, hoehe=3.0, schwanken=0.18, schwank_periode=50, gruppe="Wind")
-            bl2 = kulisse.blaetter(f"{sz['id']}Wind2", 6, 0.7, seed=5)
-            leben.treibe_schraeg(bl2, 2.0 * staerke, -6.0, hoehe=3.4, schwanken=0.22, schwank_periode=64, gruppe="Wind")
-            for o in (bl, bl2):
+            # Blaetter, die der Wind durchs Bild treibt (zwei Tiefen), ab dem Satz, in dem der Wind genannt ist – wie die Spreu im Kornfeld
+            blaetter = kulisse.blaetter(f"{sz['id']}Wind", 5, konfig.TIEFE["vordergrund"] + 1.2, 0.10) + kulisse.blaetter(f"{sz['id']}WindHinten", 4, 0.7, 0.09, seed=5)
+            start_s = (x["bild0"] - 1) / sc.render.fps
+            for i, o in enumerate(blaetter):
+                leben.fliege(o, -6.0, 6.0, 0.35 + 0.42 * (i % 5), dauer_s=(3.4 - 0.25 * (i % 3)) / max(0.6, staerke), pause_s=0.5 + 0.3 * (i % 4), bogen=0.5 + 0.1 * (i % 3),
+                             start_s=start_s + 0.35 * i, schlag_s=0.0, drehen=1.5, gruppe="Wind")
                 for f, wert in ((sz["bild0"], True), (x["bild0"] - 1, True), (x["bild0"], False)):
                     o.hide_render = wert
                     o.keyframe_insert("hide_render", frame=f)
                 o.hide_render = False
-            gebaut.append({"id": x["id"], "art": art, "gebaut": True, "objekte": [bl.name, bl2.name]})
+            gebaut.append({"id": x["id"], "art": art, "gebaut": True, "objekte": [o.name for o in blaetter]})
         elif art in ("ferngewitter", "blitz"):
             himmel = next((o for o in bpy.data.objects if o.name.startswith("EN_Himmel")), None)
             leben.blitz(x["bilder"], 0.55 if art == "ferngewitter" else 1.6, himmel.material_slots[0].material if himmel else None, gruppe="Gewitter")

@@ -6,6 +6,26 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 
 > **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Seit Auftrag 11 läuft die Kette GESCHICHTE → VIDEO bis zum fertigen MP4. Getestet ist sie mit einer 13,7-s-Testgeschichte (gerendert) und seit Auftrag 12 mit drei weiteren (ohne Renderlauf) – dabei haben sich deutliche Fehler der Kette gezeigt, die dokumentiert, aber nicht behoben sind. Seit Master-Auftrag 13 gibt es einen Gesamtplan für das Studio und das Fundament dazu (`studio/kern`: ein Datenmodell, ein Register aller Entscheidungen, einheitliche Befunde, eine Steuerung mit Toren) – siehe [docs/15](docs/15_MASTERPLAN_ANIMATIONSSTUDIO.md). Ein ganzer Film (über 15 s) ist gesperrt, bis der Nutzer ihn freigibt – siehe [docs/13](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md) und [docs/14](docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md).
 
+## Von der Geschichte zum Film (Master-Auftrag 14)
+
+Eine Textdatei genügt: `projekte/<name>/geschichte.txt` schreiben, dann
+
+```bash
+python skripte/30_film.py projekte/<name> --bis 14        # verstehen, planen, bauen, vermessen, Ton – ohne zu rendern
+python skripte/30_film.py projekte/<name> --freigabe      # alle 21 Schritte bis zur fertigen MP4
+```
+
+Die Kette versteht, wer was wohin tut (Grammatikmodell), stellt die Figuren in einer Stellprobe, plant Bewegung, Kamera, Umgebung und Ton,
+baut und vermisst die Szenen in Blender, mischt den Ton, rendert, prüft den fertigen Film und schreibt Bericht und Produktionsmaterial.
+Anleitung: [docs/16_START_UND_PRODUKTIONSANLEITUNG.md](docs/16_START_UND_PRODUKTIONSANLEITUNG.md) ·
+Abschlussdokumentation: [docs/16_ABSCHLUSSDOKUMENTATION.md](docs/16_ABSCHLUSSDOKUMENTATION.md)
+
+**Referenzfilm „Heimweg“:** [▶ projekte/film_heimweg/ausgabe/film/film_heimweg_film.mp4](projekte/film_heimweg/ausgabe/film/film_heimweg_film.mp4) ·
+[Produktionsbericht](projekte/film_heimweg/ausgabe/film/produktionsbericht.md) ·
+[Produktionsmaterial](projekte/film_heimweg/ausgabe/film/produktionsmaterial/) – technisch geprüft, **von keinem Menschen angesehen oder angehört**.
+
+Die ältere Kette `skripte/13_geschichte_zu_video.py` und die Zwischenstufe `skripte/20_steuerung.py` bleiben nur als Vergleichsstände für die Tests erhalten.
+
 ## Erster Film: „Drei Wesen“ (30 s)
 
 **[▶ projekte/drei_wesen/video.mp4](projekte/drei_wesen/video.mp4)** · [so ist er gebaut](projekte/drei_wesen/LIES_MICH.md) · [Endabnahme](qa/berichte/drei_wesen_endabnahme.md)
@@ -48,6 +68,8 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 | [docs/15_ENTWICKLUNGSFAHRPLAN.md](docs/15_ENTWICKLUNGSFAHRPLAN.md) | Zehn Arbeitspakete mit Abhängigkeiten, Abnahmekriterien und Aufwandsschätzung |
 | [docs/15_UMSETZUNGSBERICHT.md](docs/15_UMSETZUNGSBERICHT.md) | Arbeitspaket 1 (Fundament): was gebaut wurde, Ergebnisse an fünf Geschichten, Tests, Nachweise der Produktionssperren |
 | [docs/15_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/15_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung des Master-Auftrags 13, zur Kontrolle durch eine andere KI |
+| [docs/16_ABSCHLUSSDOKUMENTATION.md](docs/16_ABSCHLUSSDOKUMENTATION.md) | **Master-Auftrag 14:** die Produktionskette mit 21 Schritten, Textverständnis, Stellprobe, neue Bewegungen, Kamera, Umgebung, Ton, Selbstkorrektur; der Film „Heimweg“ mit Abnahme; Tests; offene Probleme; was das Studio kann und was nicht |
+| [docs/16_START_UND_PRODUKTIONSANLEITUNG.md](docs/16_START_UND_PRODUKTIONSANLEITUNG.md) | Einrichten, ein neues Video aus einer eigenen Geschichte produzieren, wie man Geschichten schreibt, die das Studio versteht, Bericht lesen, Fehlerbehebung |
 | [docs/hoerpruefung/HOERPROTOKOLL.md](docs/hoerpruefung/HOERPROTOKOLL.md) | Hörpaket (MP3) und Protokoll zum Ausfüllen durch einen Menschen |
 
 ## Schnellstart

@@ -1,6 +1,6 @@
 {
- "bestanden": 140,
- "gesamt": 140,
+ "bestanden": 144,
+ "gesamt": 144,
  "tests": [
   {
    "test": "Beispiel 1 'Das Kind rannte nach links.': Bewegung rennen, Kind, Richtung links",
@@ -450,7 +450,7 @@
    "art": "funktion",
    "regel": "Inszenierung (studio/kern/inszenierung.py)",
    "fehlerart": "immer dieselbe Einstellung",
-   "info": "({'halbnah', 'totale', 'halbtotale', 'nah'}, {'statisch', 'push_in', 'schwenk', 'verfolgung'})"
+   "info": "({'totale', 'nah', 'halbtotale', 'halbnah'}, {'statisch', 'verfolgung', 'push_in', 'schwenk'})"
   },
   {
    "test": "Kamera: der Umgebungssatz (Nebel, Laterne) bekommt eine Einstellung auf den ORT, die zur Laterne schwenkt",
@@ -1160,6 +1160,42 @@
    "gruppe": "ton",
    "art": "logik",
    "regel": "ton.mischung",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Verstaendlichkeit: Mischung und rohe Stimme gleich gut verstanden (39 von 40): kein Befund",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "kein_fehlalarm",
+   "regel": "ton.verstaendlichkeit",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Verstaendlichkeit: die Mischung kostet 8 von 40 Woertern: Fehler (Begleitung ueberdeckt Sprache)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "erkennt_fehler",
+   "regel": "ton.verstaendlichkeit",
+   "fehlerart": "Musik ueberdeckt Sprache",
+   "info": ""
+  },
+  {
+   "test": "Verstaendlichkeit: seltene Woerter schon in der rohen Stimme nicht erkannt (33 von 40 in beiden): Hinweis, kein Fehler der Mischung",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "logik",
+   "regel": "ton.verstaendlichkeit",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "Verstaendlichkeit: genau 10 % Verlust (4 von 40): noch kein Fehler (Grenze)",
+   "ok": true,
+   "gruppe": "ton",
+   "art": "logik",
+   "regel": "ton.verstaendlichkeit",
    "fehlerart": "-",
    "info": ""
   },

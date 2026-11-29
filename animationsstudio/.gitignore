@@ -40,3 +40,10 @@ projekte/*/ausgabe/film/vorschau/
 projekte/*/ausgabe/film/ton.wav
 projekte/*/ausgabe/film/video.mp4
 projekte/*/ausgabe/film/render_*.log
+# Mehrfachtest der Kette an den Testgeschichten (Auftrag 14): Stimme und Bau-Vermessung lassen sich neu erzeugen
+projekte/test_*/ausgabe/film/stimme.wav
+projekte/demo_automatik/ausgabe/film/stimme.wav
+projekte/test_*/ausgabe/film/ton_*.wav
+projekte/*/ausgabe/film/ton_roh.wav
+projekte/*/ausgabe/film/ton_verdichtet.wav
+projekte/*/ausgabe/film/ton.wav.48k.wav

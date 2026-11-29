@@ -459,6 +459,13 @@ def test_ton():
     test("Spitzenpegel -1,0 dBFS: kein Befund (Grenze)", kette.ton_urteil({"lufs": -16.4, "spitze_dbfs": -1.0}, -16.4, 12.0) == [], L, R)
     test("Sprache nur 3 dB ueber der Begleitung: Fehler (Musik ueberdeckt Sprache)", regeln(kette.ton_urteil(gut, -16.4, 3.0)) == [R], F, R, "Musik ueberdeckt Sprache")
     test("Sprache 6 dB ueber der Begleitung: kein Befund (Grenze)", kette.ton_urteil(gut, -16.4, 6.0) == [], L, R)
+    V_ = "ton.verstaendlichkeit"
+    ber = lambda richtig: {"woerter": 40, "richtig_erkannt": richtig, "anteil": richtig / 40, "abweichungen": []}
+    test("Verstaendlichkeit: Mischung und rohe Stimme gleich gut verstanden (39 von 40): kein Befund", kette.verstaendlichkeit_urteil(ber(39), ber(39)) == [], A, V_)
+    test("Verstaendlichkeit: die Mischung kostet 8 von 40 Woertern: Fehler (Begleitung ueberdeckt Sprache)", regeln(kette.verstaendlichkeit_urteil(ber(31), ber(39)), "fehler") == [V_], F, V_, "Musik ueberdeckt Sprache")
+    test("Verstaendlichkeit: seltene Woerter schon in der rohen Stimme nicht erkannt (33 von 40 in beiden): Hinweis, kein Fehler der Mischung", regeln(kette.verstaendlichkeit_urteil(ber(33), ber(33)), "hinweis") == [V_] and
+         regeln(kette.verstaendlichkeit_urteil(ber(33), ber(33)), "fehler") == [], L, V_)
+    test("Verstaendlichkeit: genau 10 % Verlust (4 von 40): noch kein Fehler (Grenze)", regeln(kette.verstaendlichkeit_urteil(ber(35), ber(39)), "fehler") == [], L, V_)
     import numpy as np
     with tempfile.TemporaryDirectory() as tmp:
         def datei(name, pegel):

@@ -102,6 +102,22 @@ def ton_urteil(lautheit, soll_lufs, sprache_ueber_begleitung_db):
     return bef
 
 
+def verstaendlichkeit_urteil(mischung, stimme):
+    """mischung / stimme: Berichte von qa/verstaendlichkeit.py (woerter, richtig_erkannt, anteil, abweichungen) fuer die fertige Mischung und die rohe Stimme.
+    Fehler, wenn die Mischung mehr als 10 % der Woerter kostet (Begleitung ueberdeckt Sprache). Hinweis, wenn die Erkennung insgesamt unter 95 % bleibt."""
+    bef = []
+    verlust = max(0, stimme["richtig_erkannt"] - mischung["richtig_erkannt"]) / max(1, mischung["woerter"])
+    if verlust > 0.10:
+        bef.append(_neu("ton.verstaendlichkeit", "fehler", f"in der fertigen Mischung versteht die Spracherkennung {mischung['richtig_erkannt']} von {mischung['woerter']} Woertern, in der rohen Stimme "
+                        f"{stimme['richtig_erkannt']} – die Mischung kostet {verlust * 100:.0f} % der Woerter", messwert={"verlust": round(verlust, 3), "abweichungen": mischung.get("abweichungen", [])[:6]},
+                        grenze="hoechstens 10 % Verlust durch die Mischung", ursache="Musik oder Geraeusche ueberdecken die Sprache", quelle="qa/verstaendlichkeit.py"))
+    elif mischung["anteil"] < 0.95:
+        bef.append(_neu("ton.verstaendlichkeit", "hinweis", f"die Spracherkennung versteht in der Mischung {mischung['anteil'] * 100:.0f} % der Woerter (rohe Stimme: {stimme['anteil'] * 100:.0f} %); "
+                        f"Abweichungen: {mischung.get('abweichungen', [])[:4]}", messwert={"anteil_mischung": mischung["anteil"], "anteil_stimme": stimme["anteil"]}, grenze=">= 95 %",
+                        ursache="seltene Woerter oder Aussprache der Stimme – nicht die Mischung" if verlust <= 0.03 else "teils die Mischung", quelle="qa/verstaendlichkeit.py"))
+    return bef
+
+
 def lautheit(datei):
     """Integrierte Lautheit, Spitzenpegel und Lautheitsumfang einer Ton- oder Filmdatei (ffmpeg ebur128)."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", datei, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
@@ -396,18 +412,23 @@ class Kette:
                                 messwert={"anzahl": len(schwach)}, quelle="qa/tonsync.py"))
         else:
             bef.append(_neu("ton.sync", "fehler", "qa/tonsync.py hat keinen Bericht geschrieben: " + (r.stdout + r.stderr)[-300:]))
-        r = _lauf([PY, os.path.join(WURZEL, "qa", "verstaendlichkeit.py"), self.aus, "--ton", "ton.wav", "--name", name])
-        p = os.path.join(WURZEL, "qa", "berichte", name + "_verstaendlichkeit.json")
-        if os.path.exists(p):
-            vs = lies(p)
-            shutil.copyfile(p, self.pfad("qa", "verstaendlichkeit.json"))
-            info["verstaendlichkeit"] = {"woerter": vs["woerter"], "richtig_erkannt": vs["richtig_erkannt"], "anteil": vs["anteil"]}
-            if vs["anteil"] < 0.85:
-                bef.append(_neu("ton.verstaendlichkeit", "fehler", f"die Spracherkennung versteht in der fertigen Mischung nur {vs['anteil'] * 100:.0f} % der Woerter",
-                                messwert={"anteil": vs["anteil"], "abweichungen": vs["abweichungen"][:6]}, grenze=">= 85 %", ursache="Begleitung ueberdeckt die Sprache", quelle="qa/verstaendlichkeit.py"))
-            elif vs["anteil"] < 0.95:
-                bef.append(_neu("ton.verstaendlichkeit", "hinweis", f"die Spracherkennung versteht {vs['anteil'] * 100:.0f} % der Woerter; Abweichungen: {vs['abweichungen'][:4]}",
-                                messwert={"anteil": vs["anteil"]}, grenze=">= 95 %", quelle="qa/verstaendlichkeit.py"))
+        # Verstaendlichkeit: dieselbe Spracherkennung hoert die rohe Stimme UND die fertige Mischung. Massgeblich ist, was die Mischung KOSTET –
+        # Woerter, die die Erkennung schon in der rohen Stimme nicht versteht (seltene Namen, Aussprache der Stimme), sind kein Fehler der Mischung.
+        anteile = {}
+        for was, datei in (("mischung", "ton.wav"), ("stimme", "stimme.wav")):
+            _lauf([PY, os.path.join(WURZEL, "qa", "verstaendlichkeit.py"), self.aus, "--ton", datei, "--name", f"{name}_{was}"])
+            p = os.path.join(WURZEL, "qa", "berichte", f"{name}_{was}_verstaendlichkeit.json")
+            if os.path.exists(p):
+                anteile[was] = lies(p)
+                shutil.copyfile(p, self.pfad("qa", f"verstaendlichkeit_{was}.json"))
+        if "mischung" in anteile and "stimme" in anteile:
+            vs, roh = anteile["mischung"], anteile["stimme"]
+            verlust = max(0, roh["richtig_erkannt"] - vs["richtig_erkannt"]) / max(1, vs["woerter"])
+            info["verstaendlichkeit"] = {"woerter": vs["woerter"], "in_der_mischung_erkannt": vs["richtig_erkannt"], "in_der_rohen_stimme_erkannt": roh["richtig_erkannt"],
+                                         "anteil_mischung": vs["anteil"], "anteil_stimme": roh["anteil"], "verlust_durch_die_mischung": round(verlust, 3)}
+            bef += verstaendlichkeit_urteil(vs, roh)
+        else:
+            bef.append(_neu("ton.verstaendlichkeit", "fehler", "qa/verstaendlichkeit.py hat keinen Bericht geschrieben", quelle="qa/verstaendlichkeit.py"))
         return bef, info
 
     def s14(self, k):
