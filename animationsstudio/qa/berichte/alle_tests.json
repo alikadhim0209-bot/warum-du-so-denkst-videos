@@ -1,6 +1,6 @@
 {
- "zeitpunkt": "2026-11-29 19:20:18",
- "git_stand": "12f8ad4",
+ "zeitpunkt": "2026-11-29 19:30:44",
+ "git_stand": "aa05ded",
  "summe": {
   "tests_schritte": 14,
   "berechnungen": 1,
@@ -15,7 +15,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/05_pruefung_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "30 von 30",
-   "sekunden": 30.6,
+   "sekunden": 29.8,
    "status": "ausgefuehrt"
   },
   {
@@ -24,7 +24,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/09_figuren_und_mimik_pruefen.py -- --ohne-bilder",
    "rueckgabe": 0,
    "ergebnis": "26 von 26",
-   "sekunden": 11.3,
+   "sekunden": 12.3,
    "status": "ausgefuehrt"
   },
   {
@@ -33,7 +33,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/14_gang_pruefen.py",
    "rueckgabe": 0,
    "ergebnis": "33 von 33",
-   "sekunden": 3.7,
+   "sekunden": 3.4,
    "status": "ausgefuehrt"
   },
   {
@@ -42,7 +42,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/15_umgebung_fingerabdruck.py -- --aus qa/berichte/umgebung_fingerabdruck_aktuell.json --stufen True,voll,deutlich,probe12",
    "rueckgabe": 0,
    "ergebnis": "20 Fingerabdruecke geschrieben",
-   "sekunden": 6.9,
+   "sekunden": 6.2,
    "status": "ausgefuehrt"
   },
   {
@@ -60,7 +60,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/17_kopfumriss_pruefen.py -- --bilder",
    "rueckgabe": 0,
    "ergebnis": "25 von 25",
-   "sekunden": 42.3,
+   "sekunden": 28.8,
    "status": "ausgefuehrt"
   },
   {
@@ -69,7 +69,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/a10_demo_wiederholen.py",
    "rueckgabe": 0,
    "ergebnis": "17 von 17",
-   "sekunden": 294.9,
+   "sekunden": 288.2,
    "status": "ausgefuehrt"
   },
   {
@@ -78,7 +78,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/selbsttest_pruefwerkzeuge.py",
    "rueckgabe": 0,
    "ergebnis": "80 von 80",
-   "sekunden": 6.0,
+   "sekunden": 4.8,
    "status": "ausgefuehrt"
   },
   {
@@ -87,7 +87,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/kameramessung_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "21 von 22",
-   "sekunden": 75.0,
+   "sekunden": 74.5,
    "status": "ausgefuehrt"
   },
   {
@@ -96,7 +96,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/abstand_abgleich_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "19 von 19",
-   "sekunden": 0.8,
+   "sekunden": 0.7,
    "status": "ausgefuehrt"
   },
   {

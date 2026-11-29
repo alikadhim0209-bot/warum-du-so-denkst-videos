@@ -49,7 +49,7 @@ die Textanalyse überliest „Nebel“ und „hinter ihm“. Diese Fehler sind d
 ### 2.2 Kontakt-Ton (Auftrag 1.2)
 
 - **Neu:** `schritt_weich` wird geprüft. Jeder Ton wird genau einem Fußkontakt zugeordnet (eins zu eins). Synchron ist er nur am
-  Kontaktpunkt (bis 45 ms zu früh oder 125 ms zu spät; darüber Hinweis, ab 90 ms zu früh oder 185 ms zu spät FEHLER). Doppelter Ton:
+  Kontaktpunkt (bis 45 ms zu früh oder 125 ms zu spät; darüber Hinweis, über 90 ms zu früh oder über 185 ms zu spät FEHLER). Doppelter Ton:
   FEHLER. Fehlender Ton mitten in einer Schrittfolge: FEHLER, am Rand: Hinweis.
 - **Testfälle des Auftrags:** Kinderschritte links und rechts, Krampus-Stampfer, normale Schritte und Tritte, fehlende Geräusche,
   falscher Zeitpunkt (1, 2, 3 Bilder zu früh; 3, 5, 7 Bilder zu spät), doppelte Geräusche: **18 neue Fälle, alle bestanden.**
@@ -164,7 +164,7 @@ die Filme v1 und v2, die Testsequenzen aus Auftrag 11.
   Messung meldet einen Kamerasprung und einen Schwenk, die es nicht gibt. Das ist eine bekannte, ungelöste Grenze. Der Fall ist
   absichtlich im Test, zählt als nicht bestanden und ist als „bekannte Grenze“ ausgewiesen.
 - **Reproduzierbarkeit:** beide Läufe liefern für jeden der 373 Testfälle dasselbe Ergebnis; 13 von 14 Protokolldateien sind Byte für Byte gleich. Die eine Ausnahme war das Testinventar: gleicher Inhalt, wechselnde Reihenfolge –
-  behoben. 
+  behoben. Ein dritter Lauf auf dem eingecheckten Endstand (`aa05ded`, 19:30 Uhr) bestätigt das: 371 von 372 Testfällen.
 - **Außerhalb des Testlaufs ausgeführt:** die Kette `--ohne-render` für drei Geschichten; der Abgleich gemessene gegen gebaute
   Kamera an der Testsequenz und an einem Probeclip; die Nachmessung von acht Videos mit altem und neuem Verfahren; die Messung der
   Umgebungsproben.

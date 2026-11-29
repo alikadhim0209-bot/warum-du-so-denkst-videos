@@ -256,6 +256,9 @@ wurde (die Vermessung schreibt je Bild Ort und Bildhöhe der Kamera).
 | 331–410 | Push-in 2,71 %/s | – (ohne Messwert: letztes Bild, Schlussblende) | **Push-in 2,65 %/s** (direkt) |
 | **Anteil mit Zoomfahrt** | **0,50** (2 von 4) | **0,00** (0 von 2 messbaren) | **0,40** (2 von 5) |
 
+„Gebaut 2,74 %/s“ ist dieselbe Fahrt, die im Drehplan mit 2,65 %/s steht: Der Plan rechnet mit Zinseszins je Sekunde, das Messwerkzeug
+teilt die gesamte Vergrößerung durch die Dauer. Der Abgleich rechnet die gebaute Kamera in die Zählweise des Messwerkzeugs um.
+
 Die **Endabnahme** der unveränderten Testsequenz mit der neuen Messung (`qa/berichte/kette_test_kette_a12_endabnahme.md`):
 „bestanden mit Hinweisen“, 0 Fehler, 4 Hinweise – vorher „durchgefallen“ wegen des Fehlalarms. Zwei der vier Hinweise kommen vom
 falsch gezählten Sprung (3 Kamerasprünge statt 2, 5 Einstellungen statt 4).
@@ -694,7 +697,7 @@ Geprüft mit zwei vollständigen Läufen von `qa/alle_tests.py` hintereinander u
 
 - **Ergebnis: gleich.** Beide Läufe (19:12 und 19:20 Uhr) liefern für jeden der 373 Testfälle dasselbe Ergebnis, und jeder der 16 Schritte meldet dieselbe Zahl.
 - 13 von 14 Protokolldateien sind Byte für Byte gleich. Die eine Ausnahme war `testinventar.json`: gleicher Inhalt, aber Einträge mit gleicher Zahl standen in wechselnder Reihenfolge (Mengen sind in Python ungeordnet). Behoben – das Inventar sortiert jetzt eindeutig; dreimal nacheinander erzeugt, dreimal dieselbe Prüfsumme.
-- 
+- Ein dritter Lauf auf dem eingecheckten Endstand (`aa05ded`, 19:30 Uhr) bestätigt das: 371 von 372 Testfällen.
 
 Außerdem nachstellbar:
 
