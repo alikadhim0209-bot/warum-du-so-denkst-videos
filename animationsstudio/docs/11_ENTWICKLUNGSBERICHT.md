@@ -96,7 +96,7 @@ dem Fenster nur 281 Punkte – messbar, im kleinen Probebild mit dem Auge kaum z
 | 3 Charakterauswahl | `studio/geschichte.py` | Hauptfigur = häufigster Name; Monster über ihre Wörter; Auftritt im Satz der ersten Erwähnung; Krampus mit sichtbaren Augenringen |
 | – Aktionen/Ausdrücke/Töne | `studio/geschichte.py` | Verben → Gesten und Fortbewegung **in Satzreihenfolge** („erschrak und rannte davon“ = erst Erschrecken, dann Rennen); Gefühlswörter → Ausdruck/Mimik; Geräuschwörter → Effekte; Wetterwörter → `wetter`; jede Entscheidung mit Begründung im Beat |
 | 5 Kamera- und Animationsplanung | `studio/planung.py` | eine Einstellung je Satz (lange Sätze geteilt), Größe nach Inhalt (Totale zu Beginn, Nah bei Auftritt und Gefühl, Halbtotale bei Bewegung), **Bewegung und Übergänge nach den Anteilen des gewählten Stils**, Kamerasprünge mit Stil-Sprungdauer, Gesten zeitlich nach Satzbeginn, Fortbewegung nach den Gesten davor |
-| – Regie | `studio/regie.py` | baut Szenen aus dem Plan; Ausschnitt deckt die Zielfigur(en) über die ganze Einstellung ab und gleicht Push-in/Schwenk aus; Kopf nie tiefer als 68 % von oben (Untertitelband ab 75,5 %); Gänge enden auf ganzen Doppelschritten; **Schritt-Töne werden auf die gemessenen Fußaufsätze gelegt** |
+| – Regie | `studio/regie.py` | baut Szenen aus dem Plan; Ausschnitt deckt die Zielfigur(en) über die ganze Einstellung ab und gleicht Push-in/Schwenk aus; Kopf nie tiefer als 68 % von oben (Untertitelband ab 75,5 %); Gänge enden beim Fersenaufsatz (beide Füße am Boden); **Schritt-Töne werden auf die gemessenen Fußaufsätze gelegt** |
 | 4 Storyboard | `werkzeuge/storyboard_bogen.py` | ein Bild je Einstellung mit Zeit, Größe, Ziel, Bewegung, Satz und ggf. Korrekturvermerk |
 | 6 Qualitätskontrolle | `skripte/12_geschichte_zu_storyboard.py` | Szenenprüfung, Bild-für-Bild-Vermessung, Videoanalyse mit Untertitelzeiten und Tonplan |
 | 7 Fehlererkennung und Selbstkorrektur | dasselbe | Befunde am Bildausschnitt → Korrektur der betroffenen Einstellung (zur Zielfigur hin verschieben/weiten, angeschnittene Nebenfigur hinausschieben, Kopf aus dem Schriftband heben), neu bauen, neu messen; Obergrenze je Einstellung, dann „nicht automatisch lösbar“. **Bewegungs- und Tonfehler werden gemeldet, nicht verdeckt** |
@@ -123,7 +123,6 @@ lag der Kopf einer kleinen Figur im Untertitelband; ein Gang, der mitten im Schr
 Selbstkorrektur pendelte zuerst (12 → 9 → 11 Fehler), weil Befunde zu Nebenfiguren die Kamera hin- und herzogen. Am Storyboard gesehen (s):
 In zwei Nahaufnahmen sitzt die Mütze des Kindes am oberen Rand; der Satz „Etwas klopfte ans Fenster“ zeigt das Kind statt des Fensters
 (die Planung kennt noch kein Ziel „Gegenstand/Ort“).
-
 
 Selbsttest `qa/automatik_selbsttest.py`: **27 von 27** (Sätze, Hauptfigur, Szenen und Orte der Demo, Monster je Szene, Reihenfolge der
 Aktionen, Wetter, Szenenwechsel mitten im Absatz, 7 kaputte Drehbücher mit genau benanntem Fehler, Planung für alle drei Stile:
