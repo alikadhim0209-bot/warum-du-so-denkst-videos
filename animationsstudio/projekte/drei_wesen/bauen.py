@@ -1,13 +1,21 @@
 """Drei Wesen – Kurzfilm, 30 Sekunden: Mittagsfrau, Krampus und Nachtkrapp in Bewegung.
 
-    blender -b --factory-startup -P projekte/drei_wesen/bauen.py -- [--szene N] [--vorschau] [--render layout|entwurf|sendung|final]
+    blender -b --factory-startup -P projekte/drei_wesen/bauen.py -- [--fassung v2] [--szene N] [--vorschau] [--standbilder] [--render layout|entwurf|sendung|final]
 
 Ohne Schalter werden alle fuenf Szenen gebaut, gespeichert (szenen/*.blend) und geprueft (qa/berichte/drei_wesen_*.md).
 --vorschau   rendert je Szene jedes 6. Bild klein nach bilder_vorschau/ (schnelle Sichtkontrolle)
 --render Q   rendert alle Bilder der Szene(n) nach bilder_<Q>/b00001.png … (bereits vorhandene Bilder werden uebersprungen)
 
-Alle Zeiten kommen aus sprechzeiten.json (werkzeuge/stimme_piper.py): Schnitte, Gesten und Kamerasprünge haengen an den
-gesprochenen Woertern. Wird der Text neu gesprochen, verschiebt sich das Bild von selbst mit.
+Alle Zeiten kommen aus dem Bild-Zeitplan sprechzeiten_bild.json (falls vorhanden, sonst sprechzeiten.json): Schnitte, Gesten
+und Kamerasprünge haengen an den gesprochenen Woertern. sprechzeiten_bild.json ist der Zeitplan, nach dem das Bild gebaut wurde.
+Wird nur die Stimme getauscht (stimme_piper.py --zeitplan), bleibt er gleich – so laesst sich jede Fassung exakt nachbauen.
+
+Fassungen (Auftrag 09): ohne --fassung entsteht Fassung 1 unveraendert (szenen/, bilder_<Q>/, Berichte drei_wesen_*).
+--fassung v2 baut die korrigierte Fassung in eigene Ordner (szenen_v2/, bilder_v2_<Q>/, standbilder_v2/, Berichte drei_wesen_v2_*):
+    Mittagsfrau: weniger Zoom, keine Abwaertsfahrt – der Aehrenkranz wurde ab 7,4 s oben angeschnitten
+    Krampus:     dasselbe fuer die Hoerner (ab 11,9 s angeschnitten) und ein warmes Gesichtslicht (Falten deutlicher)
+    Nachtkrapp:  weiche Kopfbewegung statt hartem Ruck (Gasse), langsames Kopfneigen statt Zucken (Grossaufnahme)
+    Kinderzimmer: ruhige Einstellung ohne Zoom, damit der Kopf des Kindes nicht am linken Bildrand klebt (v1, 24,7–26,1 s: 0–3 % Abstand)
 Die Tonereignisse (Schritte, Klopfen, Einschlaege) schreibt das Skript nach ereignisse.json – daraus mischt ton.py die Effekte.
 """
 import json
@@ -18,7 +26,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(HIER, "..", "..", "skripte")))
 import _pfad  # noqa
 import bpy
-from studio import konfig, szene, kamera, figur, bewegung, monster, monsterbewegung as mb, schauplatz, render, pruefung
+from studio import konfig, szene, kamera, figur, bewegung, monster, monsterbewegung as mb, schauplatz, render, pruefung, licht
 
 # Bildaufbau (Referenz): Die Untertitel stehen bei 80,6 % der Bildhoehe, das untere Viertel bleibt ruhig. Deshalb liegt der Boden in
 # jeder Totale bei etwa 75 % der Bildhoehe (Kameramitte = 0,25 x Bildhoehe ueber dem Boden) – Figuren stehen ueber der Schrift.
@@ -27,7 +35,10 @@ from studio import konfig, szene, kamera, figur, bewegung, monster, monsterbeweg
 # die Endabnahme hat das als zu hektisch gemeldet. Deshalb hier: drei Spruenge, drei ruhige Einstellungen ohne Zoom.
 FPS = konfig.FPS
 DAUER_S = 30.0
-ZEITEN = json.load(open(os.path.join(HIER, "sprechzeiten.json"), encoding="utf-8"))
+ZEITPLAN = os.path.join(HIER, "sprechzeiten_bild.json") if os.path.exists(os.path.join(HIER, "sprechzeiten_bild.json")) else os.path.join(HIER, "sprechzeiten.json")
+ZEITEN = json.load(open(ZEITPLAN, encoding="utf-8"))
+V2 = "--fassung" in _pfad.argumente() and _pfad.argumente()[_pfad.argumente().index("--fassung") + 1] == "v2"
+NACH = "_v2" if V2 else ""                                             # Namenszusatz aller Ausgaben der Fassung
 SATZ = {s["marke"]: s for s in ZEITEN["saetze"]}
 P = kamera.PRESETS
 EREIGNISSE = []
@@ -74,7 +85,7 @@ S = {  # Schnittpunkte in Sekunden: das Bild wechselt kurz VOR dem Satz, der die
 def sz01_strasse(f0, f1):
     schauplatz.dorfstrasse_nacht()
     k = kind_bauen(-0.95)
-    gang = bewegung.laufe(k, -0.95, 0.20, f0, f1 + 1)                 # geht auf das Laternenlicht zu
+    gang = bewegung.laufe(k, -0.95, 0.20, f0, f1 + 1, aktion="AN_Gehen_Bodenkontakt" if V2 else "AN_Gehen")   # geht auf das Laternenlicht zu; v2: Standfuss rutscht nicht
     figur.ausdruck(k, "neutral", f0); figur.blick(k, 0.6, f0)
     cam = kamera.anlegen()
     kamera.halten(cam, f0, f1 + 1, 0.22, 1.36, 5.4, schwenk_x_pct_s=P["schwenk"]["schwenk_x_pct_s"])       # kein Zoom: die Kamera geht nur mit
@@ -106,7 +117,10 @@ def sz02_kornfeld(f0, f1):
     mb.geste(mf, "Kopfneigen", nah - 1)
     mb.blick(mf, 0.0, -0.12, nah + 5)                                # ... und sieht dann uns an
     cam = kamera.anlegen()
-    kamera.halten(cam, f0, sprung, -0.14, 0.95, 3.75, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
+    if V2:                                                           # Aehrenkranz behaelt >= 3 % Luft, Fuesse bleiben ueber dem Untertitelband
+        kamera.halten(cam, f0, sprung, -0.14, 0.94, 3.75, zoom_pct_s=1.8)
+    else:
+        kamera.halten(cam, f0, sprung, -0.14, 0.95, 3.75, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
     kamera.sprung(cam, sprung, 0.335, 2.27, 1.02, dauer=P["sprung"]["dauer"])
     kamera.halten(cam, nah, f1 + 1, 0.335, 2.27, 1.02)                # steht: das Gesicht bewegt sich, nicht die Kamera
     ton(f0, "atmo", name="mittag_feld"); ton(f0 + 4, "wind_auf")
@@ -122,7 +136,7 @@ def sz03_winterhof(f0, f1):
     kr = monster.baue_krampus("Krampus", 2.05, 0.30)
     mb.baue_alle(kr)
     an = B(SATZ["krampus"]["start"] + 0.95)
-    mb.bewege(kr, 2.05, 0.42, f0, an, zyklen=1.5, weich=False)       # drei schwere Schritte
+    mb.bewege(kr, 2.05, 0.42, f0, an, zyklen=1.5, weich=False, bodenkontakt=V2)   # drei schwere Schritte; v2: Standhuf bleibt stehen
     mb.ruhe(kr, an, f1 + 1)
     mb.blick(kr, -1.0, -0.6, f0, dauer=0)
     bewegung.spiele(k, "AN_Erschrecken", f0 + 30, halten="danach")
@@ -134,7 +148,11 @@ def sz03_winterhof(f0, f1):
     mb.blick(kr, 0.0, -0.25, nah + 2)
     mb.geste(kr, "Zungenschlag", B(SATZ["krampus"]["ende"] - 0.05))
     cam = kamera.anlegen()
-    kamera.halten(cam, f0, sprung, -0.10, 1.17, 4.7, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
+    if V2:                                                           # Hoerner behalten >= 3 % Luft; warmes Licht von vorn auf das Gesicht
+        kamera.halten(cam, f0, sprung, -0.10, 1.20, 4.7, zoom_pct_s=1.5)
+        licht.lampe("Gesicht_Krampus", 0.3, 2.35, tiefe=-1.4, hexfarbe="#ffb27a", helligkeit=1.0, reichweite=1.6)
+    else:
+        kamera.halten(cam, f0, sprung, -0.10, 1.17, 4.7, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
     kamera.sprung(cam, sprung, 0.20, 2.27, 2.2, dauer=P["sprung"]["dauer"])
     kamera.halten(cam, nah, f1 + 1, 0.20, 2.27, 2.2, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
     schritt = (an - f0) / 3.0
@@ -161,7 +179,7 @@ def sz04_gasse(f0, f1):
     mb.geste(nk, "Schwingen", schwingen)
     bewegung.spiele(k, "AN_Erschrecken", schwingen + 6, halten="danach")
     ruck = B(wort("nachtkrapp", "nachts") - 0.05)
-    mb.geste(nk, "Kopfruck", ruck)
+    mb.geste(nk, "Kopfruck_weich" if V2 else "Kopfruck", ruck)
     mb.blick(nk, 0.0, -0.2, ruck + 2)
     cam = kamera.anlegen()                                           # eine einzige Einstellung: der Rabe fuellt das Bild von selbst, die Nahaufnahme kommt am Fenster
     kamera.halten(cam, f0, f1 + 1, -0.12, 0.99, 3.95, zoom_pct_s=2.0, schwenk_z_pct_s=-0.55)
@@ -207,11 +225,14 @@ def sz05_zimmer(f0, f1):
     augen = sprung + P["sprung"]["dauer"]
     cam = kamera.anlegen()
     kamera.halten(cam, f0, weit - 1, info["figur_x"] + 0.10, 1.12, 1.75)
-    kamera.halten(cam, weit, sprung, fx - 0.41, 1.80, 4.25, zoom_pct_s=3.0, schwenk_z_pct_s=0.6)        # Kind und Fenster bleiben beide im Bild
+    if V2:                                                           # Kind (Kopf ab x = -1,08 m) und Fenster (bis x = 1,09 m) brauchen die ganze Breite: kein Zoom, nur Fahrt nach oben
+        kamera.halten(cam, weit, sprung, 0.0, 1.80, 4.25, schwenk_z_pct_s=0.6)
+    else:
+        kamera.halten(cam, weit, sprung, fx - 0.41, 1.80, 4.25, zoom_pct_s=3.0, schwenk_z_pct_s=0.6)        # Kind und Fenster bleiben beide im Bild
     kamera.sprung(cam, sprung, rx, 2.292, 1.0, dauer=P["sprung"]["dauer"])
     kamera.halten(cam, augen, f1 + 1, rx, 2.292, 1.0, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
     mb.blick(nk, 0.0, 0.0, augen + 5)                                # der Blick springt zu uns
-    mb.geste(nk, "Kopfzucken", augen + 26)                           # in der Grossaufnahme nur ein kleines Zucken – ein grosser Ruck wirkt hier wie ein Schnitt
+    mb.geste(nk, "Kopfneigen" if V2 else "Kopfzucken", augen + 26)   # Grossaufnahme: v1 kleines Zucken, v2 langsames Kopfneigen (kein Ruck)
     ton(f0, "atmo", name="zimmer_nacht"); ton(weit, "stille"); ton(sprung + 4, "einschlag_gross"); ton(augen + 28, "knacken")
     for i in range(5):
         ton(los + 16 * (i + 1), "landen_fern")
@@ -226,7 +247,7 @@ def main():
     arg = _pfad.argumente()
     nur = int(arg[arg.index("--szene") + 1]) if "--szene" in arg else None
     qual = arg[arg.index("--render") + 1] if "--render" in arg else None
-    os.makedirs(os.path.join(HIER, "szenen"), exist_ok=True)
+    os.makedirs(os.path.join(HIER, "szenen" + NACH), exist_ok=True)
     bericht = {}
     for nr, (name, bauen, von, bis) in enumerate(SZENEN, 1):
         if nur and nr != nur:
@@ -237,21 +258,22 @@ def main():
         EREIGNISSE.clear()
         bauen(f0, f1)
         sc.frame_set(f0)
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HIER, "szenen", name + ".blend"))
+        sc["fassung"] = "v2" if V2 else "v1"
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HIER, "szenen" + NACH, name + ".blend"))
         e = pruefung.pruefe(sc, "Animation")
-        pruefung.schreibe(e, konfig.WURZEL / "qa" / "berichte" / f"drei_wesen_{name}")
-        json.dump({"szene": name, "bild0": f0, "bild1": f1, "ereignisse": sorted(EREIGNISSE, key=lambda x: x["bild"])}, open(os.path.join(HIER, "szenen", name + "_ton.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        pruefung.schreibe(e, konfig.WURZEL / "qa" / "berichte" / f"drei_wesen{NACH}_{name}")
+        json.dump({"szene": name, "bild0": f0, "bild1": f1, "ereignisse": sorted(EREIGNISSE, key=lambda x: x["bild"])}, open(os.path.join(HIER, "szenen" + NACH, name + "_ton.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         bericht[name] = {"bilder": [f0, f1], "sekunden": round((f1 - f0 + 1) / FPS, 2), "pruefung": e["ergebnis"], "meldungen": [f"{p['titel'][:14]}: {m['text']}" for p in e["pruefungen"] for m in p["meldungen"]][:8]}
         if "--vorschau" in arg:
             render.einstellen(sc, None, "layout")
             sc.render.resolution_percentage = 25
-            ordner = os.path.join(HIER, "bilder_vorschau")
+            ordner = os.path.join(HIER, "bilder" + NACH + "_vorschau")
             os.makedirs(ordner, exist_ok=True)
             for f in range(f0, f1 + 1, 6):
                 render.bild(os.path.join(ordner, f"v{f:05d}.png"), sc, f)
         if "--standbilder" in arg:                                  # je ein Bild in Endqualitaet aus jeder Einstellung (Abnahme vor dem grossen Rendern)
             render.einstellen(sc, None, "final")
-            ordner = os.path.join(HIER, "standbilder")
+            ordner = os.path.join(HIER, "standbilder" + NACH)
             os.makedirs(ordner, exist_ok=True)
             zeiten = []
             for f in STANDBILDER.get(name, []):
@@ -260,7 +282,7 @@ def main():
             bericht[name]["standbild_s"] = zeiten
         if qual:
             render.einstellen(sc, None, qual)
-            bericht[name]["s_pro_bild"] = render.bildfolge(os.path.join(HIER, f"bilder_{qual}"), f0, f1, sc)
+            bericht[name]["s_pro_bild"] = render.bildfolge(os.path.join(HIER, f"bilder{NACH}_{qual}"), f0, f1, sc)
     print("DREI_WESEN " + json.dumps(bericht, ensure_ascii=False))
 
 

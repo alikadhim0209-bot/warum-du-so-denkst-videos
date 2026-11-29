@@ -124,7 +124,13 @@ def main():
     cfg = json.load(open(pfad, encoding="utf-8"))
     plan = None
     if "--zeitplan" in sys.argv:
-        plan = json.load(open(sys.argv[sys.argv.index("--zeitplan") + 1], encoding="utf-8"))["saetze"]
+        planpfad = sys.argv[sys.argv.index("--zeitplan") + 1]
+        plan = json.load(open(planpfad, encoding="utf-8"))["saetze"]
+        bildplan = os.path.join(ordner, "sprechzeiten_bild.json")
+        if not os.path.exists(bildplan):                               # Auftrag 09: der Zeitplan, nach dem das Bild gebaut ist, bleibt erhalten
+            import shutil
+            shutil.copyfile(planpfad, bildplan)
+            print("Bild-Zeitplan gesichert:", bildplan)
         if len(plan) != len(cfg["saetze"]):
             sys.exit(f"Der Zeitplan hat {len(plan)} Saetze, der Sprechtext {len(cfg['saetze'])} – so laesst sich die Stimme nicht einpassen.")
     from faster_whisper import WhisperModel

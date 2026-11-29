@@ -1,0 +1,391 @@
+{
+ "stimme": "de_DE-thorsten-high",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 25.08,
+ "sprechende_s": 24.58,
+ "woerter_gesamt": 56,
+ "woerter_pro_min": 139.5,
+ "woerter_von_der_erkennung_bestaetigt": 56,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Meine Großmutter hat mir von drei Wesen erzählt.",
+   "start": 0.5,
+   "ende": 3.071,
+   "pause_s": 0.7,
+   "marke": "hook",
+   "gehoert": "Meine Großmutter hat mir von drei Wesen erzählt.",
+   "woerter": [
+    {
+     "wort": "Meine",
+     "start": 0.5,
+     "ende": 0.66
+    },
+    {
+     "wort": "Großmutter",
+     "start": 0.66,
+     "ende": 1.32
+    },
+    {
+     "wort": "hat",
+     "start": 1.32,
+     "ende": 1.46
+    },
+    {
+     "wort": "mir",
+     "start": 1.46,
+     "ende": 1.66
+    },
+    {
+     "wort": "von",
+     "start": 1.66,
+     "ende": 1.86
+    },
+    {
+     "wort": "drei",
+     "start": 1.86,
+     "ende": 2.08
+    },
+    {
+     "wort": "Wesen",
+     "start": 2.08,
+     "ende": 2.4
+    },
+    {
+     "wort": "erzählt",
+     "start": 2.4,
+     "ende": 2.68
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Die Mittagsfrau.",
+   "start": 3.771,
+   "ende": 4.832,
+   "pause_s": 0.45,
+   "marke": "mittagsfrau_name",
+   "gehoert": "Die Mittagsfrau.",
+   "woerter": [
+    {
+     "wort": "Die",
+     "start": 3.771,
+     "ende": 3.891
+    },
+    {
+     "wort": "Mittagsfrau",
+     "start": 3.891,
+     "ende": 4.591
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Sie wartet mittags im Kornfeld, mit einer Sichel in der Hand.",
+   "start": 5.282,
+   "ende": 8.638,
+   "pause_s": 0.8,
+   "marke": "mittagsfrau",
+   "gehoert": "Sie wartet mittags im Kornfeld, mit einer Sichel in der Hand.",
+   "woerter": [
+    {
+     "wort": "Sie",
+     "start": 5.282,
+     "ende": 5.462
+    },
+    {
+     "wort": "wartet",
+     "start": 5.462,
+     "ende": 5.842
+    },
+    {
+     "wort": "mittags",
+     "start": 5.842,
+     "ende": 6.362
+    },
+    {
+     "wort": "im",
+     "start": 6.362,
+     "ende": 6.542
+    },
+    {
+     "wort": "Kornfeld",
+     "start": 6.542,
+     "ende": 7.222
+    },
+    {
+     "wort": "mit",
+     "start": 7.442,
+     "ende": 7.522
+    },
+    {
+     "wort": "einer",
+     "start": 7.522,
+     "ende": 7.682
+    },
+    {
+     "wort": "Sichel",
+     "start": 7.682,
+     "ende": 8.082
+    },
+    {
+     "wort": "in",
+     "start": 8.082,
+     "ende": 8.182
+    },
+    {
+     "wort": "der",
+     "start": 8.182,
+     "ende": 8.282
+    },
+    {
+     "wort": "Hand",
+     "start": 8.282,
+     "ende": 8.462
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Der Krampus.",
+   "start": 9.438,
+   "ende": 10.317,
+   "pause_s": 0.45,
+   "marke": "krampus_name",
+   "gehoert": "Der Krampus.",
+   "woerter": [
+    {
+     "wort": "Der",
+     "start": 9.438,
+     "ende": 9.598
+    },
+    {
+     "wort": "Krampus",
+     "start": 9.598,
+     "ende": 10.158
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Er kommt im Dezember, mit Kette und Rute.",
+   "start": 10.767,
+   "ende": 13.513,
+   "pause_s": 0.8,
+   "marke": "krampus",
+   "gehoert": "Er kommt im Dezember, mit Kette und Rute.",
+   "woerter": [
+    {
+     "wort": "Er",
+     "start": 10.767,
+     "ende": 10.907
+    },
+    {
+     "wort": "kommt",
+     "start": 10.907,
+     "ende": 11.187
+    },
+    {
+     "wort": "im",
+     "start": 11.187,
+     "ende": 11.407
+    },
+    {
+     "wort": "Dezember",
+     "start": 11.407,
+     "ende": 11.967
+    },
+    {
+     "wort": "mit",
+     "start": 12.287,
+     "ende": 12.387
+    },
+    {
+     "wort": "Kette",
+     "start": 12.387,
+     "ende": 12.787
+    },
+    {
+     "wort": "und",
+     "start": 12.787,
+     "ende": 12.967
+    },
+    {
+     "wort": "Rute",
+     "start": 12.967,
+     "ende": 13.307
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Und der Nachtkrapp.",
+   "start": 14.313,
+   "ende": 15.422,
+   "pause_s": 0.45,
+   "marke": "nachtkrapp_name",
+   "gehoert": "Und der Nachtkrapp.",
+   "woerter": [
+    {
+     "wort": "Und",
+     "start": 14.313,
+     "ende": 14.553
+    },
+    {
+     "wort": "der",
+     "start": 14.553,
+     "ende": 14.713
+    },
+    {
+     "wort": "Nachtkrapp",
+     "start": 14.713,
+     "ende": 15.393
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Er holt Kinder, die nachts noch draußen sind.",
+   "start": 15.872,
+   "ende": 18.487,
+   "pause_s": 0.85,
+   "marke": "nachtkrapp",
+   "gehoert": "Er holt Kinder, die nachts noch draußen sind.",
+   "woerter": [
+    {
+     "wort": "Er",
+     "start": 15.872,
+     "ende": 16.032
+    },
+    {
+     "wort": "holt",
+     "start": 16.032,
+     "ende": 16.432
+    },
+    {
+     "wort": "Kinder",
+     "start": 16.432,
+     "ende": 16.752
+    },
+    {
+     "wort": "die",
+     "start": 17.132,
+     "ende": 17.252
+    },
+    {
+     "wort": "nachts",
+     "start": 17.252,
+     "ende": 17.512
+    },
+    {
+     "wort": "noch",
+     "start": 17.512,
+     "ende": 17.652
+    },
+    {
+     "wort": "draußen",
+     "start": 17.652,
+     "ende": 17.952
+    },
+    {
+     "wort": "sind",
+     "start": 17.952,
+     "ende": 18.272
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Ich habe nie daran geglaubt.",
+   "start": 19.337,
+   "ende": 20.808,
+   "pause_s": 0.75,
+   "marke": "zweifel",
+   "gehoert": "Ich habe nie daran geglaubt.",
+   "woerter": [
+    {
+     "wort": "Ich",
+     "start": 19.337,
+     "ende": 19.497
+    },
+    {
+     "wort": "habe",
+     "start": 19.497,
+     "ende": 19.657
+    },
+    {
+     "wort": "nie",
+     "start": 19.657,
+     "ende": 19.837
+    },
+    {
+     "wort": "daran",
+     "start": 19.837,
+     "ende": 20.077
+    },
+    {
+     "wort": "geglaubt",
+     "start": 20.077,
+     "ende": 20.757
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Bis gestern Nacht etwas an mein Fenster geklopft hat.",
+   "start": 21.558,
+   "ende": 24.58,
+   "pause_s": 0.0,
+   "marke": "fenster",
+   "gehoert": "Bis gestern Nacht etwas an mein Fenster geklopft hat.",
+   "woerter": [
+    {
+     "wort": "Bis",
+     "start": 21.558,
+     "ende": 21.678
+    },
+    {
+     "wort": "gestern",
+     "start": 21.678,
+     "ende": 22.198
+    },
+    {
+     "wort": "Nacht",
+     "start": 22.198,
+     "ende": 22.478
+    },
+    {
+     "wort": "etwas",
+     "start": 22.478,
+     "ende": 22.818
+    },
+    {
+     "wort": "an",
+     "start": 22.818,
+     "ende": 23.118
+    },
+    {
+     "wort": "mein",
+     "start": 23.118,
+     "ende": 23.218
+    },
+    {
+     "wort": "Fenster",
+     "start": 23.218,
+     "ende": 23.658
+    },
+    {
+     "wort": "geklopft",
+     "start": 23.658,
+     "ende": 24.238
+    },
+    {
+     "wort": "hat",
+     "start": 24.238,
+     "ende": 24.418
+    }
+   ]
+  }
+ ]
+}

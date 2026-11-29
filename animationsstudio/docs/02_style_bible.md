@@ -7,6 +7,8 @@ Jede Regel nennt ihre Herkunft: **(g)** aus den Referenzen gemessen, **(s)** aus
 
 Die Regeln für Text und Erzählformel stehen weiterhin in `.claude/skills/horror/reference/stil-bibel.md` (8-Schritte-Aufbau, Wortzahl, Satzlängen, Titelkarte, Untertitel). Dieses Dokument ersetzt deren Abschnitte zu Bild, Kamera, Schnitt und Ton.
 
+> **Hinweis (Auftrag 09, 29.11.2026):** Dieses Dokument ist eine *gemeinsame* Style-Bible aus allen drei Referenzen (so im ursprünglichen Auftrag, Teil 2, verlangt). Einige Tabellen kombinieren Werte aus verschiedenen Referenzen – z. B. stammen in der Palette „Tag außen“ Himmel und Boden aus Referenz 1 (20 s), die Wandfarbe aus Referenz 2 (28 s). Eigenständige Beschreibungen je Referenz, ohne Vermischung: `docs/stile/STYLE_001_TekeTeke.md`, `STYLE_002_Pocong.md`, `STYLE_003_Hachishakusama.md`.
+
 ---
 
 ## Die Identität in sieben Sätzen

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Tonmischung eines Projekts: Stimme + Musikbett + Atmo + Effekte -> ton.wav (48 kHz Stereo, Endlautheit).
 
-    python werkzeuge/tonmischung.py projekte/<projekt> [--dauer 30]
+    python werkzeuge/tonmischung.py projekte/<projekt> [--dauer 30] [--szenen szenen] [--aus ton] [--spuren ORDNER [--nur-spuren]]
 
 Liest   stimme.wav, sprechzeiten.json   (werkzeuge/stimme_piper.py)
         szenen/*_ton.json               (Tonereignisse aus dem Bauskript: Schritte, Klopfen, Einschlaege, Atmo-Wechsel)
         tonplan.json (optional)         Spannungskurve des Musikbetts und Pegel-Korrekturen
-Schreibt ton.wav und ton_bericht.json.
+Schreibt ton.wav und ton_bericht.json (mit --aus NAME: NAME.wav und NAME_bericht.json – fuer eine weitere Fassung, ohne ton.wav zu ueberschreiben).
+--szenen ORDNER   Tonereignisse aus ORDNER/*_ton.json (Standard: szenen)
+--spuren ORDNER   schreibt zusaetzlich die Einzelspuren vor der Endbearbeitung: stimme.wav, musik.wav (Bett + Atmo), effekte.wav –
+                  Grundlage fuer qa/tonsync.py. Mit --nur-spuren werden ton.wav und ton_bericht.json NICHT geschrieben (nichts ueberschrieben).
 
 Gemischt wird nach den Messwerten der Referenzen (studio/stile/folklore_horror.json, Abschnitt ton):
     Stimme vorn und in der Mitte · Bett 6–10 dB darunter, 56–80 % seiner Energie unter 120 Hz, leise in ruhigen Passagen und
@@ -160,7 +163,9 @@ def main():
     plan = json.load(open(os.path.join(projekt, "tonplan.json"), encoding="utf-8")) if os.path.exists(os.path.join(projekt, "tonplan.json")) else {}
     dauer = float(arg[arg.index("--dauer") + 1]) if "--dauer" in arg else float(plan.get("dauer_s", zeiten["dauer_s"]))
     N = int(dauer * SR)
-    ereignisse = sorted((e for p in sorted(glob.glob(os.path.join(projekt, "szenen", "*_ton.json"))) for e in json.load(open(p, encoding="utf-8"))["ereignisse"]), key=lambda e: e["t"])
+    szenen_ordner = arg[arg.index("--szenen") + 1] if "--szenen" in arg else "szenen"
+    aus = arg[arg.index("--aus") + 1] if "--aus" in arg else "ton"
+    ereignisse = sorted((e for p in sorted(glob.glob(os.path.join(projekt, szenen_ordner, "*_ton.json"))) for e in json.load(open(p, encoding="utf-8"))["ereignisse"]), key=lambda e: e["t"])
     bericht = {"dauer_s": dauer, "effekte": {}, "atmo": []}
 
     # ---- Stimme (mono, Mitte)
@@ -216,14 +221,17 @@ def main():
 
     schnitte = [e["t"] for e in wechsel[1:]]
 
-    def setze(sig, t, db, bis_schnitt=False):
+    def setze(sig, t, db, bis_schnitt=False, szene_t=None):
         i = int(t * SR)
         if 0 <= i < N:
             sig = S.to_rms(sig, STIMME_DB - 4.0 + db)
             j = min(N, i + len(sig))
             stueck = sig[: j - i].copy()
             if bis_schnitt:                                          # Geraeusche einer Szene enden mit ihr (60 ms Ausblende auf dem Schnitt)
-                naechster = min((c for c in schnitte if c > t + 0.05), default=None)
+                # Ende der Szene, zu der das Ereignis gehoert (szene_t = Zeit im Bild). Frueher wurde vom vorgezogenen Startpunkt aus
+                # gesucht: ein Klang mit Vorlauf vor den Schnitt in seine Szene (wind_auf, -0,3 s) wurde dann auf diesem Schnitt
+                # abgeschnitten und war praktisch weg (Auftrag 09, gemessen mit qa/tonsync.py).
+                naechster = min((c for c in schnitte if c > (t if szene_t is None else szene_t) + 0.05), default=None)
                 if naechster is not None and int(naechster * SR) < j:
                     k = int(naechster * SR) - i
                     aus = int(0.06 * SR)
@@ -235,7 +243,7 @@ def main():
     for e in ereignisse:
         if e["art"] in EFFEKTE:
             erzeuger, db = EFFEKTE[e["art"]]
-            setze(erzeuger(), e["t"] + versatz.get(e["art"], 0.0), db + korr.get(e["art"], 0.0), e["art"] in KLINGT_NICHT_UEBER_DEN_SCHNITT)
+            setze(erzeuger(), e["t"] + versatz.get(e["art"], 0.0), db + korr.get(e["art"], 0.0), e["art"] in KLINGT_NICHT_UEBER_DEN_SCHNITT, szene_t=e["t"])
             bericht["effekte"][e["art"]] = bericht["effekte"].get(e["art"], 0) + 1
     setze(S.make("hit"), max(0.0, zeiten["saetze"][0]["start"] - 0.02), -6.0)                 # Einschlag auf dem ersten Wort
     gross = [e["t"] for e in ereignisse if e["art"] == "einschlag_gross"]
@@ -253,6 +261,14 @@ def main():
 
     # ---- Summe: Effekte treten unter der Stimme zurueck, Begleitspur fast mono, Schlussblende, Endlautheit
     fx *= (1 - plan.get("effekte_unter_stimme", 0.5) * sprech)[:, None]
+    if "--spuren" in arg:
+        spuren = os.path.abspath(arg[arg.index("--spuren") + 1])
+        os.makedirs(spuren, exist_ok=True)
+        for name, spur in (("stimme", stimme), ("musik", musik), ("effekte", fx)):
+            S.save(os.path.join(spuren, name + ".wav"), spur)
+        print("SPUREN", spuren)
+        if "--nur-spuren" in arg:
+            return
     begleit = musik + fx
     mitte, seite = begleit.mean(1), (begleit[:, 0] - begleit[:, 1]) / 2
     seite *= plan.get("stereobreite", 0.35)
@@ -270,10 +286,10 @@ def main():
                                              "woerter_unter_6_db": [list(x) for x in abstand if x[0] < 6.0]}
     summe = stimme + begleit
     summe *= np.clip((dauer - zeit) / plan.get("schlussblende_s", 0.7), 0, 1)[:, None]
-    roh_pfad, ziel_pfad = os.path.join(projekt, "ton_roh.wav"), os.path.join(projekt, "ton.wav")
+    roh_pfad, ziel_pfad = os.path.join(projekt, aus + "_roh.wav"), os.path.join(projekt, aus + ".wav")
     S.save(roh_pfad, summe * 0.8)
     kette_ = f"acompressor=threshold=-21dB:ratio={plan.get('verdichtung', 2.2)}:attack=15:release=220:makeup=1.5"
-    zwischen = os.path.join(projekt, "ton_verdichtet.wav")
+    zwischen = os.path.join(projekt, aus + "_verdichtet.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", roh_pfad, "-af", kette_, zwischen], check=True)
     S.loudnorm(zwischen, ziel_pfad, I=plan.get("lufs", -16.4), TP=-1.5)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ziel_pfad, "-ar", "48000", "-c:a", "pcm_s16le", ziel_pfad + ".48k.wav"], check=True)
@@ -286,7 +302,7 @@ def main():
     y = S.load(ziel_pfad)
     bericht.update({"lufs": wert("I:"), "lautheitsumfang_lu": wert("LRA:"), "spitze_dbtp": wert("Peak:"),
                     "stereo_korrelation": round(float(np.corrcoef(y[:, 0], y[:, 1])[0, 1]), 3), "effekte_gesamt": int(sum(bericht["effekte"].values()))})
-    json.dump(bericht, open(os.path.join(projekt, "ton_bericht.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(bericht, open(os.path.join(projekt, aus + "_bericht.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("TON " + json.dumps({k: bericht[k] for k in ("lufs", "lautheitsumfang_lu", "spitze_dbtp", "stereo_korrelation", "effekte_gesamt", "stimme_ueber_begleitung_db")}) + " bett " + json.dumps(bericht["bett"]["bassanteil_gemischt"]))
 
 

@@ -69,13 +69,24 @@ def main():
             ok = (ist == soll) or (name == "Dauer" and soll_dauer[0] <= meta.get("dauer_s", 0) <= soll_dauer[1]) or (name == "Bildrate" and meta.get("fps") in (30, 60))
             technik.append((name, ist, soll, "ok" if ok else "FEHLER")); stati.append("ok" if ok else "FEHLER")
     urteil = "durchgefallen" if any(s == "FEHLER" for s in stati) else ("bestanden mit Hinweisen" if any(s.startswith("Hinweis") or s == "fehlt" for s in stati) else "bestanden")
-    md = [f"# Qualitätsbericht – Stufe Endabnahme", "", f"- Video: `{os.path.basename(basis)}`", f"- Zeitpunkt: {time.strftime('%Y-%m-%d %H:%M:%S')}", f"- Stil: {regeln['stil']}", f"- **Ergebnis: {urteil}**", "",
+    # Strenge Zaehlung (Auftrag 09): wie viele Stilmerkmale liegen wirklich im Referenzbereich, wie viele nur in der Toleranz?
+    stil = [z[4] for z in zeilen if not str(z[4]).startswith("entfaellt")]
+    streng = {"merkmale": len(stil), "im_referenzbereich": stil.count("im Referenzbereich"), "nur_in_toleranz": stil.count("in Toleranz"),
+              "hinweis": sum(1 for x in stil if x.startswith("Hinweis")), "fehler": stil.count("FEHLER"), "fehlt": stil.count("fehlt"),
+              "entfaellt": len(zeilen) - len(stil)}
+    streng_text = (f"{streng['im_referenzbereich']} von {streng['merkmale']} Stilmerkmalen im Referenzbereich, {streng['nur_in_toleranz']} nur in Toleranz "
+                   f"(zählen als bestanden), {streng['hinweis']} Hinweis(e), {streng['fehler']} Fehler, {streng['fehlt']} fehlend, {streng['entfaellt']} entfallen")
+    md = [f"# Qualitätsbericht – Stufe Endabnahme", "", f"- Video: `{os.path.basename(basis)}`", f"- Zeitpunkt: {time.strftime('%Y-%m-%d %H:%M:%S')}", f"- Stil: {regeln['stil']}", f"- **Ergebnis: {urteil}**",
+          f"- Streng gezählt: {streng_text}", "",
           "## Technik", "", "| Merkmal | Ist | Soll | Status |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in technik] + \
          ["", "## Stilvergleich mit den Referenzen", "", "| Bereich | Merkmal | Ist | Referenzbereich (Toleranz) | Status |", "|---|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} | {e} |" for a, b, c, d, e in zeilen]
-    md += ["", "Lesehilfe: *im Referenzbereich* = zwischen kleinstem und größtem Wert der drei Referenzen; *in Toleranz* = knapp außerhalb; *Hinweis* = ansehen; *FEHLER* = deutlich außerhalb."]
+    md += ["", "Lesehilfe: *im Referenzbereich* = zwischen kleinstem und größtem Wert der drei Referenzen; *in Toleranz* = knapp außerhalb; *Hinweis* = ansehen; *FEHLER* = deutlich außerhalb.",
+           "", "Regel: Toleranz = max(min_tol, toleranz × Bereichsbreite) je Merkmal (qa/referenzbereiche.json). Bis ±1 Toleranz außerhalb des Bereichs = *in Toleranz* "
+           "(bestanden), bis ±2 Toleranzen = *Hinweis*, darüber = *FEHLER*. Ein fehlender Messwert ergibt einen Hinweis, keinen Fehler. "
+           "Die Lautheitsspitze (≤ −1 dBTP) ist eine Technik-Norm, kein Referenzwert – die drei Referenzen überschreiten sie selbst."]
     open(basis + "_endabnahme.md", "w", encoding="utf-8").write("\n".join(md) + "\n")
-    json.dump({"urteil": urteil, "technik": technik, "zeilen": zeilen}, open(basis + "_endabnahme.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print(urteil, "|", sum(1 for s in stati if s == "FEHLER"), "Fehler,", sum(1 for s in stati if s.startswith("Hinweis")), "Hinweise ->", basis + "_endabnahme.md")
+    json.dump({"urteil": urteil, "streng": streng, "technik": technik, "zeilen": zeilen}, open(basis + "_endabnahme.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(urteil, "|", sum(1 for s in stati if s == "FEHLER"), "Fehler,", sum(1 for s in stati if s.startswith("Hinweis")), "Hinweise | streng:", streng_text, "->", basis + "_endabnahme.md")
     return 0 if urteil != "durchgefallen" else 1
 
 

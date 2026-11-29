@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""videoanalyse.py – wertet die Bild-fuer-Bild-Vermessung eines Films aus (qa/szene_vermessen.py) und listet Auffaelligkeiten mit Zeitstempel.
+
+    python qa/videoanalyse.py VERMESSUNGSORDNER UNTERTITEL.ass [--aus BERICHT.json]
+
+Findet, jeweils mit Zeitraum im fertigen Video (Bild 1 = 0,000 s):
+    anschnitt     Kopf oder Gesicht teilweise ausserhalb des Bildes (sichtbar 2–98 %) – getrennt nach Auftritt (Figur bewegt sich) und Stand
+    kopffreiheit  Kopf beruehrt den oberen Bildrand (weniger als 1 % Luft)
+    randluft      Kopf beruehrt den linken oder rechten Bildrand (weniger als 1 % Luft), ist aber noch ganz im Bild (Auftrag 09)
+    silhouette    Monster ragt oben aus dem Bild (Hoerner, Hut, Kranz abgeschnitten) – ausser in Grossaufnahmen (Auftrag 09)
+    schrift       Kopf oder Monsterauge im Untertitel- oder Namensband, WAEHREND dort tatsaechlich Schrift steht (aus der .ass-Datei)
+    tempo         Teile bewegen sich schneller als 5 % der Bildbreite je Bild (ohne Kamerasprung)
+    ruck          Geschwindigkeit eines Teils aendert sich von einem Bild zum naechsten um mehr als 3 % der Bildbreite (ohne Kamerasprung)
+    rutschen      ein Fuss (Kontaktpunkt aus qa/szene_vermessen.py) steht mindestens 3 Bilder lang am Boden (hoechstens 1 cm ueber
+                  dem tiefsten Stand) und verschiebt sich dabei waagerecht um mehr als 2 cm – der Fuss gleitet ueber den Boden
+                  (Fehler nur, wenn der Fuss dabei im Bild ist; ausserhalb des Bildes: Hinweis)
+Dazu die Kameraeinstellungen je Szene. Kamerabewegungen ueber 25 % der Bildbreite je Sekunde sind entweder ein Kamerasprung
+(danach ein anderer Bildausschnitt: mehr als 5 % Bildbreite oder 5 % Zoom Unterschied) oder ein Wackler (die Kamera kehrt zum
+selben Ausschnitt zurueck). Sprungbilder werden nicht ausgewertet; Wacklerbilder schon (nur Tempo und Ruck nicht, dort bewegt
+die Kamera alles mit).
+
+Urteil (Auftrag 09, Regeln in URTEIL): FEHLER = Kopf einer stehenden Figur angeschnitten (ausser Grossaufnahmen, in denen der
+Kopf hoeher als 45 % des Bildes ist), Monsterauge unter Schrift, Fuss rutscht. HINWEIS = alles andere. Rueckgabewert 1 bei FEHLER.
+"""
+import glob
+import json
+import math
+import os
+import re
+import sys
+
+FPS = 30
+SPRUNG_TEMPO = 25.0                 # % der Bildbreite (bzw. Zoom) je Sekunde
+SPRUNG_NETTO = 0.05                 # so viel muss sich der Ausschnitt insgesamt aendern, sonst ist es ein Wackler
+RUTSCH_GRENZE_M = 0.02
+GROSSAUFNAHME_KOPF = 0.45           # Kopf hoeher als dieser Anteil der Bildhoehe: Anschnitt ist gewollt
+URTEIL = {"anschnitt_stehend": "FEHLER", "anschnitt_auftritt": "HINWEIS", "anschnitt_grossaufnahme": "OK", "schrift_auge": "FEHLER",
+          "schrift_kopf": "HINWEIS", "rutschen": "FEHLER", "rutschen_ausserhalb": "HINWEIS", "kopffreiheit": "HINWEIS", "randluft": "HINWEIS",
+          "silhouette": "HINWEIS", "tempo": "HINWEIS", "ruck": "HINWEIS"}
+BAND_UNTERTITEL = (0.775, 0.84)
+BAND_NAME = (0.765, 0.865)          # Namenstafel + Herkunftszeile reichen etwas weiter
+
+
+def zeit(bild):
+    return (bild - 1) / FPS
+
+
+def ass_fenster(pfad):
+    fenster = {"untertitel": [], "name": []}
+    for zeile in open(pfad, encoding="utf-8"):
+        if not zeile.startswith("Dialogue:"):
+            continue
+        teile = zeile.split(",", 9)
+        ebene, a, e, stil = int(teile[0].split(":")[1]), teile[1], teile[2], teile[3]
+        sek = lambda s: int(s.split(":")[0]) * 3600 + int(s.split(":")[1]) * 60 + float(s.split(":")[2])
+        fenster["untertitel" if stil == "Untertitel" else "name"].append((sek(a), sek(e)))
+    return fenster
+
+
+def aktiv(fenster, t):
+    return any(a - 1e-6 <= t < e for a, e in fenster)
+
+
+def strecken(bilder):
+    """Aufeinanderfolgende Bildnummern zu Zeitraeumen zusammenfassen."""
+    out = []
+    for b in sorted(bilder):
+        if out and b - out[-1][1] <= 1:
+            out[-1][1] = b
+        else:
+            out.append([b, b])
+    return out
+
+
+def main():
+    ordner, ass = sys.argv[1], sys.argv[2]
+    aus = sys.argv[sys.argv.index("--aus") + 1] if "--aus" in sys.argv else None
+    fenster = ass_fenster(ass)
+    funde, einstellungen = [], []
+    for pfad in sorted(glob.glob(os.path.join(ordner, "*.json"))):
+        d = json.load(open(pfad, encoding="utf-8"))
+        bilder = d["bilder"]
+        # Kameratempo je Bild (Prozent der Bildbreite bzw. Zoom je Sekunde)
+        tempo = {}
+        for a, b in zip(bilder, bilder[1:]):
+            (x0, z0, h0), (x1, z1, h1) = a["kamera"], b["kamera"]
+            tempo[b["bild"]] = max(abs(math.log(h0 / h1)), math.hypot(x1 - x0, z1 - z0) / (h0 * 1080 / 1920)) * 100 * FPS
+        tempo[bilder[0]["bild"]] = 0.0
+        schnell = {f for f, v in tempo.items() if v > SPRUNG_TEMPO}
+        kam = {b["bild"]: b["kamera"] for b in bilder}
+        sprung, wackler = set(), set()
+        laeufe = []                                                  # schnelle Bilder, die hoechstens 3 Bilder auseinander liegen, sind ein Ereignis
+        for a, e in strecken(schnell):
+            if laeufe and a - laeufe[-1][1] <= 4:
+                laeufe[-1][1] = e
+            else:
+                laeufe.append([a, e])
+        for a, e in laeufe:
+            vor, nach = kam.get(a - 1, kam[a]), kam.get(e + 1, kam[e])
+            netto = max(abs(math.log(vor[2] / nach[2])), math.hypot(nach[0] - vor[0], nach[1] - vor[1]) / (vor[2] * 1080 / 1920))
+            (sprung if netto > SPRUNG_NETTO else wackler).update(range(a, e + 1))
+        # Einstellungen: Abschnitte zwischen Kamerasprüngen
+        ruhig = [b for b in bilder if b["bild"] not in sprung]
+        for s in strecken([b["bild"] for b in ruhig]):
+            a = next(b for b in bilder if b["bild"] == s[0]); e = next(b for b in bilder if b["bild"] == s[1])
+            dauer = (s[1] - s[0] + 1) / FPS
+            zoom = (a["kamera"][2] / e["kamera"][2]) ** (1 / max(dauer, 1e-6)) - 1 if dauer > 0.2 else 0.0
+            einstellungen.append({"szene": d["szene"], "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2), "dauer_s": round(dauer, 2),
+                                  "bildhoehe_m": [a["kamera"][2], e["kamera"][2]], "zoom_pro_s_pct": round(zoom * 100, 1),
+                                  "wackler": len([w for w in laeufe if w[0] in wackler and s[0] <= w[0] <= s[1]])})
+        namen = sorted({n for b in bilder for n in b["figuren"]})
+        for n in namen:
+            reihe = [(b["bild"], b["figuren"][n]) for b in bilder if n in b["figuren"]]
+            # Anschnitt
+            angeschnitten = [f for f, x in reihe if x["kopf_sichtbar"] is not None and 0.02 < x["kopf_sichtbar"] < 0.98 and f not in sprung]
+            for s in strecken(angeschnitten):
+                teil = [x for f, x in reihe if s[0] <= f <= s[1]]
+                bewegt = abs(teil[-1]["wurzel_x"] - teil[0]["wurzel_x"]) > 0.05
+                kante = []
+                for x in teil:
+                    k = x["kopf"]
+                    if k[0] < 0: kante.append("links")
+                    if k[2] > 1: kante.append("rechts")
+                    if k[1] < 0: kante.append("oben")
+                    if k[3] > 1: kante.append("unten")
+                gross = max(x["kopf"][3] - x["kopf"][1] for x in teil) > GROSSAUFNAHME_KOPF
+                funde.append({"art": "anschnitt", "szene": d["szene"], "figur": n, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2),
+                              "bilder": s[1] - s[0] + 1, "kleinster_sichtbarer_anteil": min(x["kopf_sichtbar"] for x in teil),
+                              "rand": sorted(set(kante)), "figur_bewegt_sich": bewegt, "grossaufnahme": gross,
+                              "regel": "anschnitt_grossaufnahme" if gross else ("anschnitt_auftritt" if bewegt else "anschnitt_stehend")})
+            # Kopffreiheit oben
+            eng = [f for f, x in reihe if x["kopf"] and -0.5 < x["kopf"][1] < 0.01 and x["kopf_sichtbar"] and x["kopf_sichtbar"] > 0.5 and f not in sprung]
+            for s in strecken(eng):
+                funde.append({"art": "kopffreiheit", "szene": d["szene"], "figur": n, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2), "bilder": s[1] - s[0] + 1,
+                              "regel": "kopffreiheit"})
+            # Randluft links/rechts: Kopf ganz im Bild, aber am Rand
+            gross_f = lambda x: x["kopf"] and x["kopf"][3] - x["kopf"][1] > GROSSAUFNAHME_KOPF
+            eng = [f for f, x in reihe if x["kopf"] and x["kopf_sichtbar"] and x["kopf_sichtbar"] >= 0.98 and min(x["kopf"][0], 1 - x["kopf"][2]) < 0.01
+                   and not gross_f(x) and f not in sprung]
+            for s in strecken(eng):
+                funde.append({"art": "randluft", "szene": d["szene"], "figur": n, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2), "bilder": s[1] - s[0] + 1,
+                              "regel": "randluft"})
+            # Silhouette eines Monsters oben angeschnitten (nicht in Grossaufnahmen)
+            if reihe and reihe[0][1].get("typ") == "monster":
+                oben = [f for f, x in reihe if x["koerper"] and x["koerper"][1] < 0 and (x["koerper_sichtbar"] or 0) > 0.5 and not gross_f(x) and f not in sprung]
+                for s in strecken(oben):
+                    teil = [x for f, x in reihe if s[0] <= f <= s[1]]
+                    funde.append({"art": "silhouette", "szene": d["szene"], "figur": n, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2),
+                                  "bilder": s[1] - s[0] + 1, "ueber_rand_pct": round(-min(x["koerper"][1] for x in teil) * 100, 1), "regel": "silhouette"})
+            # Schrift ueber Kopf / Augen, nur wenn dort Schrift steht
+            for f, x in reihe:
+                t = zeit(f)
+                kaesten = ([("Kopf", x["kopf"])] if x["kopf"] else []) + [("Auge", a) for a in x["augen"]]
+                for was, k in kaesten:
+                    for band, fen, name in ((BAND_UNTERTITEL, fenster["untertitel"], "Untertitel"), (BAND_NAME, fenster["name"], "Namenstafel")):
+                        if not aktiv(fen, t):
+                            continue
+                        h = k[3] - k[1]
+                        ueberdeckt = max(0.0, min(k[3], band[1]) - max(k[1], band[0])) / h if h > 0 else 0.0
+                        sichtbar_x = k[2] > 0.05 and k[0] < 0.95
+                        if ueberdeckt > 0.10 and sichtbar_x:
+                            funde.append({"art": "schrift", "szene": d["szene"], "figur": n, "teil": was, "schrift": name, "bild": f, "zeit_s": round(t, 2), "ueberdeckt": round(ueberdeckt, 2)})
+            # Rutschen: Kontaktpunkt eines Fusses steht am Boden und verschiebt sich waagerecht (Meter auf der Buehne)
+            fuesse = [s for s in ("L", "R") if all(x.get("fuesse", {}).get(s) for _, x in reihe)]
+            if fuesse:
+                boden = min(x["fuesse"][s]["kontakt"][1] for _, x in reihe for s in fuesse)
+                def im_bild(f, x, s):
+                    cx, cz, h = kam[f]; fak = (12 + x["tiefe"]) / 12; k = x["fuesse"][s]["kontakt"]
+                    return 0 <= 0.5 + (k[0] - cx) / (h * fak * 1080 / 1920) <= 1 and 0 <= 0.5 - (k[1] - cz) / (h * fak) <= 1
+                for s in fuesse:
+                    unten = [(f, x["fuesse"][s]["kontakt"]) for f, x in reihe if x["fuesse"][s]["kontakt"][1] <= boden + 0.01]
+                    for a, e in strecken([f for f, _ in unten]):
+                        xs = [k[0] for f, k in unten if a <= f <= e]
+                        weg = max(xs) - min(xs)
+                        if e - a + 1 >= 3 and weg > RUTSCH_GRENZE_M:
+                            sichtbar = sum(im_bild(f, x, s) for f, x in reihe if a <= f <= e and f not in sprung)
+                            funde.append({"art": "rutschen", "szene": d["szene"], "figur": n, "fuss": s, "von_s": round(zeit(a), 2), "bis_s": round(zeit(e) + 1 / FPS, 2),
+                                          "bilder": e - a + 1, "davon_im_bild": sichtbar, "weg_cm": round(weg * 100, 1), "regel": "rutschen" if sichtbar else "rutschen_ausserhalb"})
+            # Tempo und Ruck der Teile im Bild (Bildbreite je Bild)
+            vorher, v_vorher = None, {}
+            for f, x in reihe:
+                if vorher is not None and not ({f, f - 1} & (sprung | wackler)):
+                    v = {}
+                    for teil, p in x["punkte"].items():
+                        q = vorher["punkte"].get(teil)
+                        if q:
+                            v[teil] = (p[0] - q[0], (p[1] - q[1]) * 1920 / 1080)     # beide Achsen in Bildbreiten
+                    if v:
+                        schnellstes = max(v, key=lambda k: math.hypot(*v[k]))
+                        tempo_max = math.hypot(*v[schnellstes])
+                        if tempo_max > 0.05:
+                            funde.append({"art": "tempo", "szene": d["szene"], "figur": n, "bild": f, "zeit_s": round(zeit(f), 2), "teil": schnellstes, "bildbreite_je_bild": round(tempo_max, 3)})
+                        rucke = {k: math.hypot(v[k][0] - v_vorher[k][0], v[k][1] - v_vorher[k][1]) for k in v if k in v_vorher}
+                        if rucke:
+                            k_max = max(rucke, key=rucke.get)
+                            if rucke[k_max] > 0.03:
+                                funde.append({"art": "ruck", "szene": d["szene"], "figur": n, "bild": f, "zeit_s": round(zeit(f), 2), "teil": k_max, "aenderung_bildbreite_je_bild": round(rucke[k_max], 3)})
+                    v_vorher = v
+                else:
+                    v_vorher = {}
+                vorher = x
+    funde.sort(key=lambda x: (x.get("von_s", x.get("zeit_s", 0)), x["art"]))
+    # Zusammenfassen: Tempo/Ruck/Schrift je Figur zu Zeitraeumen
+    zusammen = []
+    for art in ("tempo", "ruck", "schrift"):
+        gruppen = {}
+        for x in funde:
+            if x["art"] == art:
+                gruppen.setdefault((x["szene"], x["figur"], x.get("teil") if art == "schrift" else ""), []).append(x)
+        for (szene, figur, teil), xs in gruppen.items():
+            for s in strecken([x["bild"] for x in xs]):
+                block = [x for x in xs if s[0] <= x["bild"] <= s[1]]
+                wert = max(block, key=lambda x: x.get("bildbreite_je_bild", x.get("aenderung_bildbreite_je_bild", x.get("ueberdeckt", 0))))
+                zusammen.append({"art": art, "szene": szene, "figur": figur, "von_s": round(zeit(s[0]), 2), "bis_s": round(zeit(s[1]) + 1 / FPS, 2), "bilder": s[1] - s[0] + 1,
+                                 "spitze": {k: v for k, v in wert.items() if k not in ("art", "szene", "figur", "bild", "zeit_s")}})
+    for x in zusammen:
+        x["regel"] = {"tempo": "tempo", "ruck": "ruck"}.get(x["art"]) or ("schrift_auge" if x["spitze"].get("teil") == "Auge" else "schrift_kopf")
+    ergebnis = [x for x in funde if x["art"] in ("anschnitt", "kopffreiheit", "randluft", "silhouette", "rutschen")] + zusammen
+    for x in ergebnis:
+        x["urteil"] = URTEIL[x["regel"]]
+    ergebnis.sort(key=lambda x: (x["von_s"], x["art"]))
+    fehler = [x for x in ergebnis if x["urteil"] == "FEHLER"]
+    urteil = "durchgefallen" if fehler else ("bestanden mit Hinweisen" if any(x["urteil"] == "HINWEIS" for x in ergebnis) else "bestanden")
+    bericht = {"urteil": urteil, "fehler": len(fehler), "hinweise": sum(x["urteil"] == "HINWEIS" for x in ergebnis), "regeln": URTEIL,
+               "einstellungen": einstellungen, "funde": ergebnis, "schwellen": {"anschnitt": "Kopf 2–98 % sichtbar", "kopffreiheit": "< 1 % Luft oben",
+               "schrift": "> 10 % der Kopf-/Augenhoehe im Schriftband, waehrend Schrift steht", "tempo": "> 5 % Bildbreite je Bild", "ruck": "> 3 % Bildbreite je Bild Geschwindigkeitsaenderung",
+               "rutschen": f"Kontaktpunkt am Boden (<= 1 cm), >= 3 Bilder, > {RUTSCH_GRENZE_M * 100:g} cm waagerecht", "sprung": f"> {SPRUNG_TEMPO:g} %/s und > {SPRUNG_NETTO * 100:g} % neuer Ausschnitt",
+               "grossaufnahme": f"Kopf hoeher als {GROSSAUFNAHME_KOPF * 100:g} % des Bildes"}}
+    if aus:
+        json.dump(bericht, open(aus, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    for e in einstellungen:
+        print(f"EINSTELLUNG {e['szene']:15s} {e['von_s']:6.2f}–{e['bis_s']:6.2f} s  ({e['dauer_s']:.2f} s)  Bildhoehe {e['bildhoehe_m'][0]:.2f}→{e['bildhoehe_m'][1]:.2f} m  Zoom {e['zoom_pro_s_pct']:+.1f} %/s  Wackler {e['wackler']}")
+    for x in ergebnis:
+        rest = {k: v for k, v in x.items() if k not in ("art", "szene", "von_s", "bis_s", "urteil", "regel")}
+        print(f"FUND {x['von_s']:6.2f}–{x['bis_s']:6.2f} s  {x['urteil']:7s} {x['art']:12s} {x['szene']:15s} {json.dumps(rest, ensure_ascii=False)}")
+    print(f"VIDEOANALYSE {urteil} | {bericht['fehler']} Fehler, {bericht['hinweise']} Hinweise")
+    return 1 if fehler else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

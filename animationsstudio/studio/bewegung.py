@@ -5,7 +5,11 @@ Beine starr wie Pendel (ca. +-27 Grad), alles weich interpoliert mit vollen 30 B
 
 Aktionen (Bildzahlen bei 30 Bildern/s):
     AN_Stehen       90 Bilder, Schleife   leichtes Atmen
-    AN_Gehen        45 Bilder, Schleife   2 Schritte
+    AN_Gehen        45 Bilder, Schleife   2 Schritte (Pendelgang: Beine schwingen als Sinus um die feste Huefte)
+    AN_Gehen_Bodenkontakt  45 Bilder, Schleife   2 Schritte, gleiche Schrittlaenge und Schrittzahl wie AN_Gehen, aber der
+                    Standfuss bleibt am Boden stehen (Auftrag 09): Beinwinkel nach standbein_winkel(), die Huefte senkt
+                    sich mit, der Schwungfuss hebt leicht ab. Beim Pendelgang rutscht der Standfuss bei jedem Schritt
+                    etwa 5 cm zurueck und der Schwungfuss schleift ueber den Boden (gemessen in "Drei Wesen", Szene 1).
     AN_Rennen       20 Bilder, Schleife   2 Schritte, Oberkoerper vorgeneigt, Schal weht
     AN_Zeigen       12 Bilder, einmalig   vorderer Arm zeigt nach vorn
     AN_Erschrecken  14 Bilder, einmalig   Zusammenzucken mit kleinem Sprung
@@ -15,7 +19,7 @@ import bpy
 from . import figur, naming
 
 SCHRITT_GRAD = {"AN_Gehen": 27.0, "AN_Rennen": 42.0}
-BEINLAENGE = 0.23            # Anteil der Koerperhoehe (Huefte bis Sohle)
+BEINLAENGE = 0.23            # Anteil der Koerperhoehe, mit dem die Schrittlaenge des Pendelgangs angesetzt ist
 
 
 def _kurven(act, rig):
@@ -124,7 +128,76 @@ def baue_erschrecken(rig):
     return _beende(rig, act, 14, False)
 
 
-ALLE = {"AN_Stehen": baue_stehen, "AN_Gehen": baue_gehen, "AN_Rennen": baue_rennen, "AN_Zeigen": baue_zeigen, "AN_Erschrecken": baue_erschrecken}
+# ------------------------------------------------------------------ Gang mit festem Standfuss (Auftrag 09)
+def beinlaenge(rig, seite="L"):
+    """Hueftgelenk bis Unterkante Fuss in Skelett-Einheiten, gemessen an der gebauten Figur in Ruhehaltung (gilt auch fuer Monster)."""
+    arm = rig.data
+    alt = arm.pose_position
+    arm.pose_position = "REST"
+    bpy.context.view_layer.update()
+    try:
+        knochen = f"bein.{seite}"
+        huefte = (rig.matrix_world @ arm.bones[knochen].head_local).z
+        teile = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig and o.parent_type == "BONE" and o.parent_bone == knochen]
+        unten = min((o.matrix_world @ v.co).z for o in teile for v in o.data.vertices)
+    finally:
+        arm.pose_position = alt
+        bpy.context.view_layer.update()
+    return (huefte - unten) / abs(rig.matrix_world.to_scale().z)
+
+
+def standbein_winkel(u, grad):
+    """Beinwinkel in Grad fuer einen Gang ohne Rutschen. u = Phase (0 … 1) ab dem Aufsetzen dieses Fusses vorn.
+
+    0 … 0,5   Standphase: der Fuss steht, die Huefte zieht gleichmaessig darueber – sin(Winkel) faellt linear von +grad auf -grad.
+    0,5 … 1   Schwungphase: der Fuss schwingt nach vorn (kubische Hermite-Kurve). Sie beginnt und endet mit derselben
+              Geschwindigkeit wie die Standphase: der Fuss hebt ohne Ruck ab und setzt mit Geschwindigkeit null auf dem Boden auf
+              (schwingt dafuer knapp 5 % der Schrittlaenge ueber die vordere Stellung hinaus und zieht dann zurueck).
+    """
+    u %= 1.0
+    s = math.sin(math.radians(grad))
+    if u < 0.5:
+        return math.degrees(math.asin(s * (1.0 - 4.0 * u)))
+    w = (u - 0.5) * 2.0
+    x = -4.0 * w ** 3 + 6.0 * w ** 2 - w - 0.5                       # Fussposition vor der Huefte in Schrittlaengen: -0,5 … +0,5
+    return math.degrees(math.asin(max(-1.0, min(1.0, 2.0 * s * x))))
+
+
+def gang_mit_bodenkontakt(rig, f, u, grad, l, anheben):
+    """Setzt Beine und Huefte fuer Phase u (0 … 1 je Doppelschritt; linker Fuss setzt bei 0,25 auf, rechter bei 0,75 – wie beim Pendelgang).
+    l = Beinlaenge (Skelett-Einheiten), anheben = Hoehe des Schwungfusses in der Mitte des Schwungs (Skelett-Einheiten)."""
+    phase = {"L": (u - 0.25) % 1.0, "R": (u - 0.75) % 1.0}
+    winkel = {k: standbein_winkel(v, grad) for k, v in phase.items()}
+    steh = "L" if phase["L"] < 0.5 else "R"
+    figur.hebe(rig, "wurzel", l * (math.cos(math.radians(winkel[steh])) - 1.0), f)        # Huefte sinkt, der Standfuss bleibt am Boden
+    for k in ("L", "R"):
+        figur.drehe(rig, f"bein.{k}", winkel[k], f)
+        figur.hebe(rig, f"bein.{k}", anheben * math.sin(2.0 * math.pi * (phase[k] - 0.5)) if phase[k] > 0.5 else 0.0, f)
+
+
+def baue_gehen_bodenkontakt(rig, schritt=2 * BEINLAENGE * math.sin(math.radians(27.0)), L=45, arm=14.0, wippen=0.038, anheben=0.018, punkte=36):
+    """AN_Gehen_Bodenkontakt. schritt = Schrittlaenge als Anteil der Koerperhoehe (Standard: wie AN_Gehen, also gleiche Schrittzahl);
+    der Beinwinkel folgt aus der gemessenen Beinlaenge. wippen = gesamtes Auf und Ab des Oberkoerpers wie beim Pendelgang."""
+    H = rig["koerperhoehe"]
+    l = beinlaenge(rig)
+    grad = math.degrees(math.asin(min(0.95, schritt * H / (2.0 * l))))
+    extra = max(0.0, wippen * H - l * (1.0 - math.cos(math.radians(grad))))      # was die Huefte nicht schon an Wippen liefert
+    act = _beginne(rig, "AN_Gehen_Bodenkontakt")
+    for i in range(punkte + 1):
+        u = i / punkte; f = L * u; p = 2 * math.pi * u; s = math.sin(p)
+        gang_mit_bodenkontakt(rig, f, u, grad, l, anheben * H)
+        figur.drehe(rig, "arm.L", -arm * s, f)
+        figur.drehe(rig, "arm.R", arm * s, f)
+        figur.hebe(rig, "koerper", -extra * s * s, f)
+        figur.drehe(rig, "schal", 6.0 * math.sin(2 * p - 0.8), f)
+        figur.drehe(rig, "kopf", 1.5 * math.sin(2 * p), f)
+    act["schritt_m"] = schritt * H                 # Skelett-Einheiten je Schritt; laufe() rechnet mit der Groesse der Figur um
+    act["bein_grad"] = round(grad, 2)
+    return _beende(rig, act, L, True)
+
+
+ALLE = {"AN_Stehen": baue_stehen, "AN_Gehen": baue_gehen, "AN_Rennen": baue_rennen, "AN_Zeigen": baue_zeigen, "AN_Erschrecken": baue_erschrecken,
+        "AN_Gehen_Bodenkontakt": baue_gehen_bodenkontakt}
 
 
 def baue_alle(rig):
@@ -156,7 +229,10 @@ def spiele(rig, aktion, start=1, wiederholungen=1.0, tempo=1.0, halten=True, ueb
 
 
 def laufe(rig, x0, x1, bild0, bild1, aktion="AN_Gehen", tiefe=None):
-    """Laesst die Figur von x0 nach x1 gehen. Das Schritt-Tempo wird so gewaehlt, dass die Fuesse nicht rutschen."""
+    """Laesst die Figur von x0 nach x1 gehen. Das Schritt-Tempo wird so gewaehlt, dass die Schrittlaenge zur Strecke passt.
+
+    Beim Pendelgang AN_Gehen stimmt das nur im Mittel – innerhalb jedes Schritts rutscht der Standfuss vor und zurueck.
+    Mit aktion="AN_Gehen_Bodenkontakt" bleibt der Standfuss stehen (gleiche Schrittzahl)."""
     act = bpy.data.actions[aktion]
     H = rig["koerperhoehe"] * abs(rig.scale.z)
     figur.richtung(rig, 1 if x1 >= x0 else -1, bild0)
@@ -176,7 +252,10 @@ def laufe(rig, x0, x1, bild0, bild1, aktion="AN_Gehen", tiefe=None):
                 for kp in fc.keyframe_points:
                     if bild0 - 0.5 <= kp.co.x <= bild1 + 0.5:
                         kp.interpolation = "LINEAR"
-    schritt = 2 * BEINLAENGE * H * math.sin(math.radians(SCHRITT_GRAD.get(aktion, 27.0)))     # Meter pro Schritt
+    if "schritt_m" in act:                                                                    # an der Figur gemessene Schrittlaenge
+        schritt = act["schritt_m"] * abs(rig.scale.z)
+    else:
+        schritt = 2 * BEINLAENGE * H * math.sin(math.radians(SCHRITT_GRAD.get(aktion, 27.0)))     # Meter pro Schritt
     zyklen = abs(x1 - x0) / (2 * schritt)                                                    # 1 Zyklus = 2 Schritte
     L = act.get("laenge", 45)
     tempo = zyklen * L / max(1, bild1 - bild0)

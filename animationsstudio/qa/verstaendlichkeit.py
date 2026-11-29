@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """verstaendlichkeit.py – versteht eine Spracherkennung die Erzaehlstimme in der fertigen Mischung?
 
-    python qa/verstaendlichkeit.py projekte/<projekt> [--ton ton.wav | video.mp4]
+    python qa/verstaendlichkeit.py projekte/<projekt> [--ton ton.wav | video.mp4] [--name BERICHTSNAME]
 
 Laesst faster-whisper die fertige Tonspur hoeren (ohne den Text zu kennen) und vergleicht Wort fuer Wort mit sprechzeiten.json.
 Das ist kein Ersatz fuer menschliches Hoeren – aber ein Wort, das die Maschine in der Mischung nicht mehr erkennt, ist ein Warnzeichen
@@ -29,7 +29,8 @@ def main():
     richtig = sum(i1 - i0 for tag, i0, i1, j0, j1 in sm.get_opcodes() if tag == "equal")
     abweichungen = [{"soll": " ".join(soll[i0:i1]), "gehoert": " ".join(ist[j0:j1])} for tag, i0, i1, j0, j1 in sm.get_opcodes() if tag != "equal"]
     bericht = {"ton": os.path.relpath(ton, projekt), "woerter": len(soll), "richtig_erkannt": richtig, "anteil": round(richtig / len(soll), 3), "gehoert": gehoert, "abweichungen": abweichungen}
-    json.dump(bericht, open(os.path.join(HIER, "berichte", os.path.basename(projekt) + "_verstaendlichkeit.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    name = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else os.path.basename(projekt)
+    json.dump(bericht, open(os.path.join(HIER, "berichte", name + "_verstaendlichkeit.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("VERSTAENDLICHKEIT", f"{richtig} von {len(soll)} Woertern erkannt ({richtig / len(soll) * 100:.0f} %)", "| Abweichungen:", abweichungen)
     print("  gehoert:", gehoert)
 

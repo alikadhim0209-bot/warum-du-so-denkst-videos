@@ -1,0 +1,28 @@
+qa/videoanalyse.py
+  ok      fehlerfreie Szene: keine Funde, Rueckgabe 0  ([])
+  ok      Fuss gleitet 5 cm am Boden -> FEHLER rutschen  ([('rutschen', 'FEHLER')])
+  ok      Fuss wandert nur 1,4 cm -> kein Fund (Grenze 2 cm)  ([])
+  ok      Fuss bewegt sich in der Luft -> kein Rutschen  ([])
+  ok      Rutschen ausserhalb des Bildes -> nur HINWEIS  ([('rutschen_ausserhalb', 'HINWEIS')])
+  ok      Kopf einer stehenden Figur angeschnitten -> FEHLER  ([('anschnitt_stehend', 'FEHLER')])
+  ok      Auftritt (Figur bewegt sich ins Bild) -> HINWEIS  ([('anschnitt_auftritt', 'HINWEIS')])
+  ok      Grossaufnahme (Kopf 65 % der Bildhoehe) -> gewollt, kein Fehler  ([('anschnitt_grossaufnahme', 'OK')])
+  ok      Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft  ([('randluft', 'HINWEIS')])
+  ok      Monster ragt oben 3 % aus dem Bild -> HINWEIS silhouette  ([('silhouette', 'HINWEIS')])
+  ok      Monsterauge unter dem Untertitel -> FEHLER  ([('schrift_auge', 'FEHLER')])
+  ok      Auge im Band, aber keine Schrift sichtbar -> kein Fund  ([])
+  ok      Kopf unter dem Untertitel -> HINWEIS  ([('schrift_kopf', 'HINWEIS')])
+  ok      Wackler zerlegt die Einstellung nicht  ([{"szene": "test", "von_s": 0.0, "bis_s": 2.0, "dauer_s": 2.0, "bildhoehe_m": [4.0, 4.0], "zoom_pro_s_pct": 0.0, "wackler": 1}])
+  ok      Kamerasprung teilt in zwei Einstellungen  ([[0.0, 0.97], [1.43, 2.0]])
+qa/tonsync.py
+  ok      Klaenge an den Soll-Zeitpunkten -> bestanden  (ok=4, Median -0.005)
+  ok      ganze Effektspur 0,25 s zu spaet -> durchgefallen  (ok=0, fehlt=4)
+  ok      ein Klang fehlt -> genau dieses Ereignis FEHLT  (FEHLT bei [3.0])
+  ok      leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis  (schwach, Anstieg 5.4 dB)
+  ok      Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok  (ueberlagert)
+qa/stilvergleich.py
+  ok      ref1_pocong: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)  ([('ton', 'lautheit.true_peak_dbtp')])
+  ok      ref2_hachishakusama: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)  ([('ton', 'lautheit.true_peak_dbtp'), ('video', 'flimmern_helligkeit')])
+  ok      ref3_teketeke: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)  ([('ton', 'lautheit.true_peak_dbtp')])
+  ok      Endabnahme nennt die strenge Zaehlung  ({"merkmale": 22, "im_referenzbereich": 9, "nur_in_toleranz": 12, "hinweis": 1, "fehler": 0, "fehlt": 0, "entfaellt": 0})
+SELBSTTEST PRUEFWERKZEUGE 24 von 24 bestanden

@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""selbsttest_pruefwerkzeuge.py – Testfaelle fuer die Pruefregeln aus Auftrag 09 (ohne Blender, laeuft in Sekunden).
+
+    python qa/selbsttest_pruefwerkzeuge.py          (braucht numpy und ffmpeg)
+
+Jeder Test baut kuenstliche Eingaben mit genau einem eingebauten Fehler (oder ohne Fehler) und prueft, ob das Werkzeug ihn
+meldet – und ob es bei fehlerfreien Eingaben still bleibt (Fehlalarm). Geprueft werden:
+
+    qa/videoanalyse.py   Rutschen, Anschnitt einer stehenden Figur, Grossaufnahme (gewollter Anschnitt), Auge unter Schrift,
+                         Kopf unter Schrift, Wackler gegen Kamerasprung
+    qa/tonsync.py        Klang am Soll-Zeitpunkt, verschobene Spur, fehlender Klang, schwacher Klang, ueberlagerte Ereignisse
+    qa/stilvergleich.py  die drei Referenzvideos gegen ihre eigenen Bereiche (nur die dokumentierten Ausnahmen duerfen
+                         abweichen), strenge Zaehlung im Bericht
+
+Rueckgabewert 1, wenn ein Test scheitert.
+"""
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import wave
+
+import numpy as np
+
+QA = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+ERGEBNISSE = []
+
+
+def pruefe(name, bedingung, info=""):
+    ERGEBNISSE.append((name, bool(bedingung), info))
+    print(("  ok      " if bedingung else "  FEHLER  ") + name + (f"  ({info})" if info else ""))
+
+
+# ------------------------------------------------------------------ videoanalyse
+def bild(f, kamera=(0.0, 1.5, 4.0), kopf=(0.40, 0.20, 0.60, 0.32), augen=(), fuss_x=(0.0, 0.3), fuss_z=(0.0, 0.0), wurzel=0.0):
+    return {"bild": f, "kamera": list(kamera), "figuren": {"RG_Test": {
+        "typ": "monster", "wurzel_x": wurzel, "tiefe": 0.0, "kopf": list(kopf), "kopf_sichtbar": sichtbar(kopf),
+        "koerper": [0.3, 0.2, 0.7, 0.9], "koerper_sichtbar": 1.0, "augen": [list(a) for a in augen], "punkte": {"Kopf": [0.5, 0.26]},
+        "fuesse": {"L": {"kontakt": [fuss_x[0], fuss_z[0]], "tiefster": [fuss_x[0], fuss_z[0]]},
+                   "R": {"kontakt": [fuss_x[1], fuss_z[1]], "tiefster": [fuss_x[1], fuss_z[1]]}}}}}
+
+
+def sichtbar(k):
+    w, h = k[2] - k[0], k[3] - k[1]
+    return round(max(0.0, min(1.0, k[2]) - max(0.0, k[0])) * max(0.0, min(1.0, k[3]) - max(0.0, k[1])) / (w * h), 4)
+
+
+def analyse(bilder, ass_zeilen=()):
+    with tempfile.TemporaryDirectory() as d:
+        json.dump({"szene": "test", "bild0": bilder[0]["bild"], "bild1": bilder[-1]["bild"], "fps": 30, "bilder": bilder}, open(os.path.join(d, "test.json"), "w"))
+        ass = os.path.join(d, "u.ass")
+        open(ass, "w", encoding="utf-8").write("[Events]\n" + "".join(f"Dialogue: 0,{a},{e},{stil},,0,0,0,,text\n" for a, e, stil in ass_zeilen))
+        aus = os.path.join(d, "bericht.json")
+        r = subprocess.run([PY, os.path.join(QA, "videoanalyse.py"), d, ass, "--aus", aus], capture_output=True, text=True)
+        return r.returncode, json.load(open(aus, encoding="utf-8"))
+
+
+def regeln(bericht):
+    return sorted({(x["regel"], x["urteil"]) for x in bericht["funde"]})
+
+
+def teste_videoanalyse():
+    print("qa/videoanalyse.py")
+    grund = [bild(f) for f in range(1, 61)]
+    rc, b = analyse(grund)
+    pruefe("fehlerfreie Szene: keine Funde, Rueckgabe 0", rc == 0 and not b["funde"], str(regeln(b)))
+
+    # Rutschen: linker Fuss steht am Boden und wandert in 10 Bildern 5 cm
+    x = copy.deepcopy(grund)
+    for i, f in enumerate(range(20, 30)):
+        x[f - 1] = bild(f, fuss_x=(0.005 * i, 0.3))
+    rc, b = analyse(x)
+    pruefe("Fuss gleitet 5 cm am Boden -> FEHLER rutschen", rc == 1 and ("rutschen", "FEHLER") in regeln(b), str(regeln(b)))
+    x = copy.deepcopy(grund)
+    for i, f in enumerate(range(20, 30)):
+        x[f - 1] = bild(f, fuss_x=(0.0015 * i, 0.3))
+    rc, b = analyse(x)
+    pruefe("Fuss wandert nur 1,4 cm -> kein Fund (Grenze 2 cm)", rc == 0 and not b["funde"], str(regeln(b)))
+    x = copy.deepcopy(grund)
+    for i, f in enumerate(range(20, 30)):
+        x[f - 1] = bild(f, fuss_x=(0.05 * i, 0.3), fuss_z=(0.10, 0.0))       # Fuss in der Luft: Schwung, kein Rutschen
+    rc, b = analyse(x)
+    pruefe("Fuss bewegt sich in der Luft -> kein Rutschen", not any(r[0].startswith("rutschen") for r in regeln(b)), str(regeln(b)))
+    x = [bild(f, fuss_x=(5.0 + 0.005 * min(max(f - 20, 0), 9), 0.3)) for f in range(1, 61)]   # linker Fuss die ganze Zeit weit ausserhalb des Bildes
+    rc, b = analyse(x)
+    pruefe("Rutschen ausserhalb des Bildes -> nur HINWEIS", rc == 0 and ("rutschen_ausserhalb", "HINWEIS") in regeln(b), str(regeln(b)))
+
+    # Anschnitt: stehende Figur, Kopf 30 % ueber den linken Rand
+    x = [bild(f, kopf=(-0.06, 0.20, 0.14, 0.32)) if 20 <= f < 30 else bild(f) for f in range(1, 61)]
+    rc, b = analyse(x)
+    pruefe("Kopf einer stehenden Figur angeschnitten -> FEHLER", rc == 1 and ("anschnitt_stehend", "FEHLER") in regeln(b), str(regeln(b)))
+    x = [bild(f, kopf=(-0.06, 0.20, 0.14, 0.32), wurzel=0.01 * f) for f in range(1, 61)]
+    rc, b = analyse(x)
+    pruefe("Auftritt (Figur bewegt sich ins Bild) -> HINWEIS", rc == 0 and ("anschnitt_auftritt", "HINWEIS") in regeln(b), str(regeln(b)))
+    x = [bild(f, kopf=(-0.10, 0.05, 1.10, 0.70)) for f in range(1, 61)]
+    rc, b = analyse(x)
+    pruefe("Grossaufnahme (Kopf 65 % der Bildhoehe) -> gewollt, kein Fehler", rc == 0 and ("anschnitt_grossaufnahme", "OK") in regeln(b), str(regeln(b)))
+
+    # Randluft und Silhouette
+    x = [bild(f, kopf=(0.004, 0.20, 0.20, 0.32)) for f in range(1, 61)]
+    rc, b = analyse(x)
+    pruefe("Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft", rc == 0 and ("randluft", "HINWEIS") in regeln(b), str(regeln(b)))
+    x = copy.deepcopy(grund)
+    for f in range(20, 30):
+        x[f - 1]["figuren"]["RG_Test"]["koerper"] = [0.3, -0.03, 0.7, 0.9]
+    rc, b = analyse(x)
+    pruefe("Monster ragt oben 3 % aus dem Bild -> HINWEIS silhouette", rc == 0 and ("silhouette", "HINWEIS") in regeln(b), str(regeln(b)))
+
+    # Schrift: Untertitel 0,5–1,5 s; Auge bzw. Kopf im Untertitelband
+    auge = (0.45, 0.78, 0.52, 0.83)
+    x = [bild(f, augen=[auge]) for f in range(1, 61)]
+    rc, b = analyse(x, [("0:00:00.50", "0:00:01.50", "Untertitel")])
+    pruefe("Monsterauge unter dem Untertitel -> FEHLER", rc == 1 and ("schrift_auge", "FEHLER") in regeln(b), str(regeln(b)))
+    rc, b = analyse(x, [("0:00:02.50", "0:00:03.00", "Untertitel")])                     # Schrift erst nach dem Ende der Szene
+    pruefe("Auge im Band, aber keine Schrift sichtbar -> kein Fund", rc == 0 and not b["funde"], str(regeln(b)))
+    x = [bild(f, kopf=(0.40, 0.70, 0.60, 0.85)) for f in range(1, 61)]
+    rc, b = analyse(x, [("0:00:00.50", "0:00:01.50", "Untertitel")])
+    pruefe("Kopf unter dem Untertitel -> HINWEIS", rc == 0 and ("schrift_kopf", "HINWEIS") in regeln(b), str(regeln(b)))
+
+    # Kamera: Wackler (3 Bilder raus und zurueck) gegen Sprung (14 Bilder zu neuem Ausschnitt)
+    x = copy.deepcopy(grund)
+    for f in (30, 31, 32):
+        x[f - 1]["kamera"] = [0.08, 1.5, 4.0]
+    rc, b = analyse(x)
+    pruefe("Wackler zerlegt die Einstellung nicht", len(b["einstellungen"]) == 1 and b["einstellungen"][0]["wackler"] == 1, json.dumps(b["einstellungen"]))
+    x = copy.deepcopy(grund)
+    for i, f in enumerate(range(30, 61)):
+        k = min(1.0, (i + 1) / 14)
+        x[f - 1]["kamera"] = [0.0, 1.5 + 0.8 * k, 4.0 - 2.0 * k]
+    rc, b = analyse(x)
+    pruefe("Kamerasprung teilt in zwei Einstellungen", len(b["einstellungen"]) == 2, json.dumps([(e["von_s"], e["bis_s"]) for e in b["einstellungen"]]))
+
+
+# ------------------------------------------------------------------ tonsync
+def schreibe_wav(pfad, x, sr=48000):
+    y = np.clip(x, -1, 1)
+    with wave.open(pfad, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((y * 32767).astype("<i2").tobytes())
+
+
+def tonprojekt(d, ereignisse):
+    os.makedirs(os.path.join(d, "szenen"), exist_ok=True)
+    json.dump({"effekt_versatz_s": {}}, open(os.path.join(d, "tonplan.json"), "w"))
+    json.dump({"szene": "t", "bild0": 1, "bild1": 300, "ereignisse": [{"t": t, "bild": int(t * 30) + 1, "art": a} for t, a in ereignisse]},
+              open(os.path.join(d, "szenen", "t_ton.json"), "w"))
+
+
+def klang(dauer, sr=48000, ereignisse=(), pegel=0.3, grund=0.001, versatz=0.0, ohne=None):
+    rng = np.random.default_rng(1)
+    x = rng.normal(0, grund, int(dauer * sr))
+    for t, art in ereignisse:
+        if ohne is not None and abs(t - ohne) < 1e-6:
+            continue
+        i = int((t + versatz) * sr)
+        n = int(0.12 * sr)
+        x[i:i + n] += pegel * np.exp(-np.arange(n) / (0.03 * sr)) * rng.normal(0, 1, n)
+    return x
+
+
+def tonsync(d, wav):
+    r = subprocess.run([PY, os.path.join(QA, "tonsync.py"), d, wav, "--name", "_selbsttest"], capture_output=True, text=True)
+    bericht = json.load(open(os.path.join(QA, "berichte", "_selbsttest_tonsync.json"), encoding="utf-8"))
+    os.remove(os.path.join(QA, "berichte", "_selbsttest_tonsync.json"))
+    return r.returncode, bericht
+
+
+def teste_tonsync():
+    print("qa/tonsync.py")
+    ev = [(1.0, "klopfen"), (2.0, "landen"), (3.0, "stampfen"), (4.0, "knacken")]
+    with tempfile.TemporaryDirectory() as d:
+        tonprojekt(d, ev)
+        wav = os.path.join(d, "fx.wav")
+        schreibe_wav(wav, klang(5.0, ereignisse=ev))
+        rc, b = tonsync(d, wav)
+        pruefe("Klaenge an den Soll-Zeitpunkten -> bestanden", rc == 0 and b["ok"] == 4 and abs(b["einsatz_median_s"]) < 0.01, f"ok={b['ok']}, Median {b['einsatz_median_s']}")
+        schreibe_wav(wav, klang(5.0, ereignisse=ev, versatz=0.25))
+        rc, b = tonsync(d, wav)
+        pruefe("ganze Effektspur 0,25 s zu spaet -> durchgefallen", rc == 1 and b["ok"] == 0, f"ok={b['ok']}, fehlt={b['fehlt']}")
+        schreibe_wav(wav, klang(5.0, ereignisse=ev, ohne=3.0))
+        rc, b = tonsync(d, wav)
+        fehlt = [z["t_soll"] for z in b["zeilen"] if z["urteil"] == "FEHLT"]
+        pruefe("ein Klang fehlt -> genau dieses Ereignis FEHLT", rc == 1 and fehlt == [3.0], f"FEHLT bei {fehlt}")
+        schwach = klang(5.0, ereignisse=[e for e in ev if e[0] != 4.0])
+        i = int(4.0 * 48000)
+        schwach[i:i + int(0.12 * 48000)] += 0.0011 * np.sin(2 * np.pi * 1000 * np.arange(int(0.12 * 48000)) / 48000)   # Ton etwa 4,5 dB ueber dem Grundrauschen
+        # (tonsync liest mit 16 kHz: das Rauschen ueber 8 kHz faellt weg, der 1-kHz-Ton bleibt – daher 0,0011 statt 0,0019)
+        schreibe_wav(wav, schwach)
+        rc, b = tonsync(d, wav)
+        z = [z for z in b["zeilen"] if z["t_soll"] == 4.0][0]
+        pruefe("leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis", rc == 0 and z["urteil"] == "schwach", f"{z['urteil']}, Anstieg {z['anstieg_db']} dB")
+    with tempfile.TemporaryDirectory() as d:
+        ev2 = [(1.0, "stampfen"), (1.1, "glocken")]
+        tonprojekt(d, ev2)
+        wav = os.path.join(d, "fx.wav")
+        schreibe_wav(wav, klang(3.0, ereignisse=ev2[:1]))
+        rc, b = tonsync(d, wav)
+        z = [z for z in b["zeilen"] if z["art"] == "glocken"][0]
+        pruefe("Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok", z["urteil"] == "ueberlagert", z["urteil"])
+
+
+# ------------------------------------------------------------------ stilvergleich
+def teste_stilvergleich():
+    print("qa/stilvergleich.py")
+    sys.path.insert(0, QA)
+    from stilvergleich import hole, bewerte
+    r = json.load(open(os.path.join(QA, "referenzbereiche.json"), encoding="utf-8"))
+    erlaubt = {("ton", "lautheit.true_peak_dbtp"), ("video", "flimmern_helligkeit")}   # Technik-Norm bzw. Rundung der Bereichsgrenze (0,2224 > 0,222)
+    for ref in ("ref1_pocong", "ref2_hachishakusama", "ref3_teketeke"):
+        met = json.load(open(os.path.join(QA, "berichte", ref + "_metrik.json"), encoding="utf-8"))["zusammenfassung"]
+        aud = json.load(open(os.path.join(QA, "berichte", ref + "_audio.json"), encoding="utf-8"))
+        abweichend = {(g, k) for g, daten in (("video", met), ("ton", aud)) for k in r[g] if bewerte(hole(daten, k), r[g][k])[0] != "im Referenzbereich"}
+        pruefe(f"{ref}: alle Stilmerkmale im eigenen Referenzbereich (Ausnahmen dokumentiert)", abweichend <= erlaubt, str(sorted(abweichend)))
+    with tempfile.TemporaryDirectory() as d:
+        for teil in ("_metrik.json", "_audio.json"):
+            q = os.path.join(QA, "berichte", "drei_wesen" + teil)
+            if os.path.exists(q):
+                open(os.path.join(d, "film" + teil), "w").write(open(q, encoding="utf-8").read())
+        rc = subprocess.run([PY, os.path.join(QA, "stilvergleich.py"), os.path.join(d, "film"), "--soll-dauer", "29.5", "30.5"], capture_output=True, text=True)
+        b = json.load(open(os.path.join(d, "film_endabnahme.json"), encoding="utf-8"))
+        s = b.get("streng", {})
+        pruefe("Endabnahme nennt die strenge Zaehlung", s.get("merkmale") == s.get("im_referenzbereich", 0) + s.get("nur_in_toleranz", 0) + s.get("hinweis", 0) + s.get("fehler", 0) + s.get("fehlt", 0),
+               json.dumps(s))
+
+
+def main():
+    teste_videoanalyse()
+    teste_tonsync()
+    teste_stilvergleich()
+    n_ok = sum(1 for _, ok, _ in ERGEBNISSE if ok)
+    print(f"SELBSTTEST PRUEFWERKZEUGE {n_ok} von {len(ERGEBNISSE)} bestanden")
+    return 0 if n_ok == len(ERGEBNISSE) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

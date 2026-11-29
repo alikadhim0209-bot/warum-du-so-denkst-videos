@@ -1,0 +1,295 @@
+{
+ "projekt": "drei_wesen",
+ "spur": "spuren_v1/effekte.wav",
+ "regel": "ok >= 6 dB, schwach >= 3 dB Anstieg im Fenster -0,05 … +0,15 s (langsame Klaenge +0,35 s)",
+ "ereignisse": 35,
+ "ok": 27,
+ "schwach": 1,
+ "fehlt": 1,
+ "ueberlagert": 6,
+ "einsatz_median_s": -0.002,
+ "einsatz_max_s": 0.087,
+ "ergebnis": "durchgefallen",
+ "zeilen": [
+  {
+   "t_soll": 0.4,
+   "bild": 13,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 160.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 1.233,
+   "bild": 38,
+   "art": "schritt_weich",
+   "einsatz_s": 0.087,
+   "anstieg_db": 8.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.067,
+   "bild": 63,
+   "art": "schritt_weich",
+   "einsatz_s": -0.002,
+   "anstieg_db": 7.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.9,
+   "bild": 88,
+   "art": "schritt_weich",
+   "einsatz_s": -0.05,
+   "anstieg_db": 21.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.333,
+   "bild": 110,
+   "art": "wind_auf",
+   "einsatz_s": null,
+   "anstieg_db": 1.7,
+   "urteil": "FEHLT"
+  },
+  {
+   "t_soll": 7.233,
+   "bild": 218,
+   "art": "sichel",
+   "einsatz_s": -0.003,
+   "anstieg_db": 152.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 7.933,
+   "bild": 239,
+   "art": "einschlag",
+   "einsatz_s": -0.003,
+   "anstieg_db": 26.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 8.233,
+   "bild": 248,
+   "art": "knacken",
+   "einsatz_s": null,
+   "anstieg_db": 4.2,
+   "urteil": "schwach"
+  },
+  {
+   "t_soll": 9.567,
+   "bild": 288,
+   "art": "stampfen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 8.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 9.633,
+   "bild": 290,
+   "art": "glocken",
+   "einsatz_s": -0.048,
+   "anstieg_db": 10.7,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 10.433,
+   "bild": 314,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 21.0,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 10.5,
+   "bild": 316,
+   "art": "glocken",
+   "einsatz_s": -0.05,
+   "anstieg_db": 19.9,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 11.3,
+   "bild": 340,
+   "art": "stampfen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 22.3,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 11.367,
+   "bild": 342,
+   "art": "glocken",
+   "einsatz_s": -0.047,
+   "anstieg_db": 23.6,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 12.267,
+   "bild": 369,
+   "art": "kette",
+   "einsatz_s": 0.068,
+   "anstieg_db": 12.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 12.333,
+   "bild": 371,
+   "art": "rute",
+   "einsatz_s": 0.002,
+   "anstieg_db": 15.7,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 12.667,
+   "bild": 381,
+   "art": "einschlag",
+   "einsatz_s": -0.002,
+   "anstieg_db": 21.0,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 13.467,
+   "bild": 405,
+   "art": "fauchen",
+   "einsatz_s": 0.023,
+   "anstieg_db": 14.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 14.6,
+   "bild": 439,
+   "art": "landen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 14.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 15.133,
+   "bild": 455,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 18.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 15.667,
+   "bild": 471,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 20.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 16.2,
+   "bild": 487,
+   "art": "landen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 24.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 16.4,
+   "bild": 493,
+   "art": "fluegel",
+   "einsatz_s": 0.12,
+   "anstieg_db": 18.6,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 17.2,
+   "bild": 517,
+   "art": "knacken",
+   "einsatz_s": 0.0,
+   "anstieg_db": 29.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 18.533,
+   "bild": 557,
+   "art": "kraechzen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 155.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 22.633,
+   "bild": 680,
+   "art": "landen_fern",
+   "einsatz_s": -0.003,
+   "anstieg_db": 153.3,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 23.167,
+   "bild": 696,
+   "art": "landen_fern",
+   "einsatz_s": -0.002,
+   "anstieg_db": 67.0,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 23.7,
+   "bild": 712,
+   "art": "landen_fern",
+   "einsatz_s": -0.005,
+   "anstieg_db": 65.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 24.233,
+   "bild": 728,
+   "art": "landen_fern",
+   "einsatz_s": -0.003,
+   "anstieg_db": 69.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 24.767,
+   "bild": 744,
+   "art": "landen_fern",
+   "einsatz_s": -0.047,
+   "anstieg_db": 49.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 25.067,
+   "bild": 753,
+   "art": "klopfen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 28.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 25.567,
+   "bild": 768,
+   "art": "klopfen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 25.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 26.067,
+   "bild": 783,
+   "art": "klopfen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 16.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 26.267,
+   "bild": 789,
+   "art": "einschlag_gross",
+   "einsatz_s": -0.002,
+   "anstieg_db": 12.7,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 27.533,
+   "bild": 827,
+   "art": "knacken",
+   "einsatz_s": -0.003,
+   "anstieg_db": 10.8,
+   "urteil": "ok"
+  }
+ ]
+}

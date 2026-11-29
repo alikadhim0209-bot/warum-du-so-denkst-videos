@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29 07:34:45",
+ "erzeugt": "2026-11-29 09:03:27",
  "blender": "5.2.5 LTS",
  "stil": "folklore_horror",
  "materialien": {
@@ -122,6 +122,10 @@
    "laenge": 14,
    "schleife": false
   },
+  "AN_Gehen_Bodenkontakt": {
+   "laenge": 45,
+   "schleife": true
+  },
   "AN_Mittagsfrau_Schweben": {
    "laenge": 120,
    "schleife": true,
@@ -188,6 +192,18 @@
    "geste": true,
    "monster": "Nachtkrapp"
   },
+  "AN_Nachtkrapp_Kopfruck_weich": {
+   "laenge": 44,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Kopfneigen": {
+   "laenge": 40,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
   "AN_Nachtkrapp_Picken": {
    "laenge": 40,
    "schleife": false,
@@ -226,7 +242,7 @@
   ]
  },
  "fahrzeuge": [],
- "dauer_s": 0.6,
+ "dauer_s": 0.7,
  "monster": {
   "Mittagsfrau": {
    "herkunft": "Lausitz · Deutschland",

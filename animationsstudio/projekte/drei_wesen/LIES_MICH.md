@@ -36,6 +36,30 @@ Der erste Film aus dem Animationsstudio: Mittagsfrau, Krampus und Nachtkrapp in 
 
 **Zwei Fassungen.** Die erste Fassung fiel in der Endabnahme durch (5 Fehler, 5 Hinweise; `qa/berichte/drei_wesen_fassung1_endabnahme.md`): sechs harte Kamerasprünge, Zoom in jeder Einstellung, Ton in den Sprechpausen zu dicht. In der Endfassung ist die Kamera ruhiger, der Ton um die Stimme herum leiser, und der Rabe zuckt in der Großaufnahme nur noch – ein großer Kopfruck verschob dort das ganze Bild und wirkte wie ein Schnitt.
 
+## Fassung v2 (Auftrag 09)
+
+Die Qualitätsprüfung in Auftrag 09 hat in v1 sichtbare Fehler gemessen. Fassung v2 behebt sie, ohne v1 anzutasten: v2 hat eigene Szenen, Bilder, Mischung und eigenes Video. Ausführlich: `docs/09_QUALITAETSPRUEFUNG_UND_VERBESSERUNGEN_ZUSAMMENFASSUNG.md`.
+
+| Stelle | v1 | v2 |
+|---|---|---|
+| Dorfstraße 0–3,5 s | Füße rutschen bis 23,5 cm je Schritt; beim Schrittgeräusch schweben sie | Gang mit festem Standfuß (`AN_Gehen_Bodenkontakt`), Rutschweg ≤ 0,3 cm |
+| Kornfeld 6–7,8 s | Ährenkranz ragt oben aus dem Bild | ruhigerer Push-in (1,8 %/s), 4 % Luft |
+| Winterhof 9–12,6 s | Hufe gleiten bis 45 cm, Hörner oben abgeschnitten | Stampfen mit festem Huf, 4 % Luft über den Hörnern |
+| Winterhof 13–14 s | Gesicht dunkel | warmes Gesichtslicht: Helligkeit 60 → 71, Faltenkontrast 28 → 36 |
+| Gasse 17,8–18,5 s | Kopfruck springt | weicher Kopfruck |
+| Zimmer 21–26 s | Kopf des Kindes am linken Rand | feste Einstellung, 3,5 % Luft |
+| Zimmer 27,5–28,5 s | Kopfzucken in der Großaufnahme | langsames Kopfneigen |
+| Ton 3,3 s | Windstoß von einer Schnittregel abgeschnitten | Regel behoben (`ton_v2.wav`) |
+
+```bash
+B=/opt/blender/blender; PY=python
+$B -b --factory-startup -P projekte/drei_wesen/bauen.py -- --fassung v2 --render sendung     # nur fehlende Bilder
+$PY werkzeuge/tonmischung.py projekte/drei_wesen --szenen szenen_v2 --aus ton_v2            # ton.wav bleibt unberührt
+$PY werkzeuge/zusammenbau.py projekte/drei_wesen --bilder bilder_v2_sendung --ton ton_v2.wav --aus video_v2.mp4
+```
+
+Für v1 baut `bauen.py` ohne `--fassung` die Bilder genau wie geliefert: Der Bild-Zeitplan steht in `sprechzeiten_bild.json`, weil die Stimme nach dem Rendern getauscht wurde.
+
 ## Dateien
 
 | Datei | Inhalt | Entsteht durch |

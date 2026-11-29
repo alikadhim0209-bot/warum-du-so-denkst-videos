@@ -8,8 +8,13 @@ Zwei Arten von Aktionen (Bildzahlen bei 30 Bildern/s):
 
     Schleifen   AN_<Monster>_Stehen, _Schweben, _Stampfen, _Huepfen   – laufen nahtlos im Kreis; der Wechsel von einer
                 Schleife zur naechsten wird ueber einige Bilder weich ueberblendet (ruhe() nach bewege()).
-    Gesten      AN_<Monster>_Kopfneigen, _Sichelheben, _Drohen, _Zungenschlag, _Schwingen, _Kopfruck, _Kopfzucken (fuer Grossaufnahmen), _Picken
+    Gesten      AN_<Monster>_Kopfneigen, _Sichelheben, _Drohen, _Zungenschlag, _Schwingen, _Kopfruck, _Kopfzucken, _Picken;
+                weich (Auftrag 09): AN_Nachtkrapp_Kopfruck_weich, AN_Nachtkrapp_Kopfneigen (fuer Grossaufnahmen)
                 – werden UEBER eine Schleife gelegt (geste()): ihre Werte addieren sich, die Endhaltung bleibt stehen.
+
+Krampus mit festem Huf (Auftrag 09): bewege(krampus, ..., bodenkontakt=True) baut AN_Krampus_Stampfen_Bodenkontakt passend
+zur Strecke – der Standhuf bleibt stehen, der Schwunghuf hebt ab. Beim Sinus-Stampfen glitten die Hufe in "Drei Wesen"
+bis zu 37 cm ueber den Boden (qa/videoanalyse.py, Fund "rutschen").
 
 Der Blick (Iris und Pupille beider Augen) wird direkt gesetzt: blick(rig, x, z, bild).
 Die Augen bleiben dabei immer weit offen – es gibt bewusst kein Blinzeln (Stilregel und Referenz).
@@ -103,6 +108,9 @@ def _krampus(rig):
         D(rig, "arm.R", 1.6 * math.sin(3 * p), f)
         D(rig, "arm.L", 1.5 * math.sin(p - 0.8), f)
         D(rig, "glocken", 2.0 * math.sin(p - 1.0), f)
+        for k in ("bein.L", "bein.R"):                           # Beine stehen gerade und am Boden – auch nach einem Gang mit angehobenem Schwunghuf
+            D(rig, k, 0.0, f); H(rig, k, 0.0, f)
+        H(rig, "wurzel", 0.0, f)
 
     def stampfen(f, p):
         s = math.sin(p)
@@ -151,15 +159,41 @@ def _nachtkrapp(rig):
     # und wirkt wie ein harter Schnitt (gemessen in der ersten Endabnahme von "Drei Wesen").
     zucken = _geste(rig, "AN_Nachtkrapp_Kopfzucken", 36, {"kopf": [(0, 0), (2, 5), (13, 5), (15, -4), (26, -4), (28, 4), (36, 4)]})
     _hart(zucken, rig, "kopf")
+    # Weiche Fassungen (Auftrag 09): Die harten Rucke springen in der Grossaufnahme um 6 % der Bildbreite in einem Bild
+    # (gemessen mit qa/videoanalyse.py). Weich = gleiche Stellungen, aber mit Anlauf und Auslauf ueber 5 Bilder.
+    weich = _geste(rig, "AN_Nachtkrapp_Kopfruck_weich", 44, {"kopf": [(0, 0), (5, 15), (16, 15), (21, -11), (33, -11), (38, 13), (44, 13)]})
+    neigen = _geste(rig, "AN_Nachtkrapp_Kopfneigen", 40, {"kopf": [(0, 0), (16, 6), (40, 7)]})               # fuer Grossaufnahmen: langsam schief legen
     # drei Schnabelhiebe im Abstand von 15 Bildern: Treffer bei Bild 3, 18 und 33 (dort sitzt das Klopfgeraeusch)
     picken = _geste(rig, "AN_Nachtkrapp_Picken", 40, {("hebe", "kopf"): [(0, 0.0), (3, -0.075), (7, 0.0), (15, 0.0), (18, -0.075), (22, 0.0), (30, 0.0), (33, -0.075), (37, 0.0), (40, 0.0)],
                                                       "kopf": [(0, 0), (3, 5), (7, 0), (15, 0), (18, -4), (22, 0), (30, 0), (33, 5), (37, 0), (40, 0)]})
     _hart(picken, rig, "kopf")
     return [
-        stehen_act, huepfen_act, ruck, zucken, picken,
+        stehen_act, huepfen_act, ruck, zucken, weich, neigen, picken,
         _geste(rig, "AN_Nachtkrapp_Schwingen", 18, {"fluegel.L": [(0, 0), (9, 74), (13, 63), (18, 67)], "fluegel.R": [(0, 0), (9, -74), (13, -63), (18, -67)],
                                                     ("hebe", "koerper"): [(0, 0.0), (9, 0.07), (18, 0.04)], "schwanz": [(0, 0), (9, -8), (18, -4)]}),
     ]
+
+
+def baue_stampfen_bodenkontakt(rig, grad=17.0, anheben=0.10, punkte=40):
+    """AN_Krampus_Stampfen_Bodenkontakt: dieselben schweren Schritte wie AN_Krampus_Stampfen (40 Bilder, Auftritt bei einem Viertel
+    und drei Vierteln), aber der Standhuf bleibt am Boden und der Schwunghuf hebt ab (anheben = Anteil der Beinlaenge).
+    grad < 0 = Gang nach links (aus Kamerasicht)."""
+    l = bewegung.beinlaenge(rig)
+    act = bewegung._beginne(rig, "AN_Krampus_Stampfen_Bodenkontakt")
+    L = 40
+    for i in range(punkte + 1):
+        u = i / punkte; f = L * u; p = 2 * math.pi * u; s = math.sin(p)
+        bewegung.gang_mit_bodenkontakt(rig, f, u, grad, l, anheben * l)
+        H(rig, "koerper", -0.055 * s * s, f)                      # sackt bei jedem Auftritt ein (wie AN_Krampus_Stampfen)
+        D(rig, "koerper", 3.2 * math.sin(p - 0.3), f)
+        D(rig, "kopf", -2.6 * math.sin(p - 0.5), f)
+        D(rig, "arm.L", -9.0 * s, f)
+        D(rig, "arm.R", 6.0 * math.sin(p + 0.6), f)
+        D(rig, "glocken", 11.0 * math.sin(p - 0.9), f)
+        D(rig, "zunge", 12.0 * math.sin(p - 1.2), f)
+    act["schritt_m"] = 2 * l * abs(math.sin(math.radians(grad)))
+    act["bein_grad"] = round(grad, 2)
+    return bewegung._beende(rig, act, L, True)
 
 
 BAUER = {"Mittagsfrau": _mittagsfrau, "Krampus": _krampus, "Nachtkrapp": _nachtkrapp}
@@ -183,9 +217,24 @@ def ruhe(rig, bild0, bild1, ein=8):
     return bewegung.spiele(rig, act, bild0, max(0.01, (bild1 - bild0) / act["laenge"]), 1.0, halten=False, ein=ein)
 
 
-def bewege(rig, x0, x1, bild0, bild1, zyklen=None, weich=True):
-    """Bewegt das Monster in seiner Gangart von x0 nach x1. zyklen = Zahl der Schritte / Huepfer / Schwebe-Wellen (Standard: natuerliches Tempo)."""
+def bewege(rig, x0, x1, bild0, bild1, zyklen=None, weich=True, bodenkontakt=False):
+    """Bewegt das Monster in seiner Gangart von x0 nach x1. zyklen = Zahl der Schritte / Huepfer / Schwebe-Wellen (Standard: natuerliches Tempo).
+
+    bodenkontakt=True (nur Krampus): Stampfen mit festem Standhuf; der Beinwinkel wird so gewaehlt, dass zwei Schritte je Zyklus
+    genau die Strecke ergeben. Die Fahrt ist dann gleichmaessig (weich wird ignoriert), sonst rutscht der Huf beim Anfahren."""
     act = bpy.data.actions[GANGART[art(rig)]]
+    if bodenkontakt and art(rig) == "Krampus":
+        n = zyklen or max(1, round((bild1 - bild0) / act["laenge"]))
+        l = bewegung.beinlaenge(rig) * abs(rig.matrix_world.to_scale().z)
+        ad = rig.animation_data
+        vorher = (ad.action, getattr(ad, "action_slot", None)) if ad else (None, None)     # Bauen einer Aktion loest die aktive Aktion
+        richtung = 1.0 if x1 >= x0 else -1.0                      # Monster stehen frontal und werden nicht gespiegelt: nach links = Beine andersherum
+        act = baue_stampfen_bodenkontakt(rig, richtung * math.degrees(math.asin(min(0.9, abs(x1 - x0) / (2 * n) / (2 * l)))))
+        if vorher[0] is not None:
+            rig.animation_data.action = vorher[0]
+            if vorher[1] is not None:
+                rig.animation_data.action_slot = vorher[1]
+        weich = False
     y, z = rig.location.y, rig.location.z
     for f, x in ((bild0, x0), (bild1, x1)):
         rig.location = (x, y, z)

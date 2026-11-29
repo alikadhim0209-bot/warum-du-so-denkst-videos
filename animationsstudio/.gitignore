@@ -13,3 +13,7 @@ projekte/*/bilder_vorschau/
 projekte/*/szenen/*.blend
 projekte/*/ton.wav
 projekte/*/vorab_*.mp4
+# Weitere Fassungen (Auftrag 09): Szenendateien, Mischungen und Kontrollbilder lassen sich mit bauen.py --fassung / tonmischung.py --aus neu erzeugen
+projekte/*/szenen_*/*.blend
+projekte/*/ton_*.wav
+projekte/*/standbilder_*/

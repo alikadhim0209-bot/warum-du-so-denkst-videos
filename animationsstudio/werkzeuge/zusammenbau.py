@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Zusammenbau eines Films: gerenderte Bilder + Abblenden + Untertitel + Einblendungen + Ton -> video.mp4
 
-    python werkzeuge/zusammenbau.py projekte/<projekt> [--bilder bilder_sendung] [--aus video.mp4] [--bis BILD]
+    python werkzeuge/zusammenbau.py projekte/<projekt> [--bilder bilder_sendung] [--aus video.mp4] [--ton ton.wav] [--bis BILD]
 
 Liest   film.json                Akzentfarbe, Uebergaenge je Szene ("abblende" | "hart"), Schlussblende, Einblendungen (Monstername + Herkunft)
         sprechzeiten.json        Wortzeiten fuer die Untertitel
         szenen/*_ton.json        Bildbereiche der Szenen
-        ton.wav                  fertige Tonmischung
+        ton.wav                  fertige Tonmischung (--ton: eine andere Mischung derselben Fassung, z. B. ton_v2.wav)
 Schreibt untertitel.ass und das Video (H.264, 30 Bilder/s, AAC).
 
 Untertitel nach der Referenzmessung (Style-Bible, Abschnitt Untertitel): Source Sans 3 Bold, Textmitte bei 80,6 % der Bildhoehe,
@@ -139,7 +139,7 @@ def main():
         filter_.append(f"fade=t=out:st={dauer - sb:.3f}:d={sb:.3f}")
     filter_.append("format=yuv420p")
     ziel = os.path.join(projekt, opt("aus", "video.mp4"))
-    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", "1", "-i", os.path.join(bilder, "b%05d.png"), "-i", os.path.join(projekt, "ton.wav"),
+    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", "1", "-i", os.path.join(bilder, "b%05d.png"), "-i", os.path.join(projekt, opt("ton", "ton.wav")),
            "-frames:v", str(letztes), "-vf", ",".join(filter_), "-c:v", "libx264", "-preset", "slow", "-crf", str(film.get("crf", 17)), "-profile:v", "high",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "192k", "-t", f"{dauer:.3f}", "-movflags", "+faststart", ziel]
     subprocess.run(cmd, check=True)
