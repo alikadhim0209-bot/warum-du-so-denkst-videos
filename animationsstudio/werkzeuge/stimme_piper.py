@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Kostenlose Erzaehlstimme mit Piper (laeuft ohne Internet und ohne Konto) + Wortzeiten fuer Bild-Timing und Untertitel.
 
-    python werkzeuge/stimme_piper.py projekte/<projekt>/sprechtext.json
+    python werkzeuge/stimme_piper.py projekte/<projekt>/sprechtext.json [--zeitplan projekte/<projekt>/sprechzeiten.json]
+
+--zeitplan: Stimme tauschen, OHNE neu zu rendern. Jeder Satz wird auf die Laenge und den Startpunkt des angegebenen Zeitplans
+gebracht (Tempo je Satz um hoechstens rund 20 % angepasst). Das Bild bleibt gueltig; neu gemischt und zusammengebaut wird trotzdem,
+weil die Woerter innerhalb der Saetze etwas anders liegen.
 
 Eingabe  sprechtext.json:
     {"stimme": "de_DE-thorsten-high", "tempo": 1.25, "tonhoehe_halbtoene": -2.0, "vorlauf_s": 0.5,
@@ -51,11 +55,11 @@ def sprich(text, modell, tempo, sprecher, ziel):
     subprocess.run(cmd + ["--", text], check=True, capture_output=True)
 
 
-def bearbeite(quelle, ziel, halbtoene):
-    """Tiefer stellen (Tempo bleibt), Rumpeln weg, etwas Waerme und Praesenz, sanft verdichten, auf 48 kHz."""
+def bearbeite(quelle, ziel, halbtoene, tempo=1.0):
+    """Tiefer stellen (Tempo bleibt), Rumpeln weg, etwas Waerme und Praesenz, sanft verdichten, auf 48 kHz. tempo > 1 = schneller (Tonhoehe bleibt)."""
     f = []
-    if abs(halbtoene) > 0.01:
-        f.append(f"rubberband=pitch={2 ** (halbtoene / 12):.5f}:pitchq=quality")
+    if abs(halbtoene) > 0.01 or abs(tempo - 1.0) > 0.005:
+        f.append(f"rubberband=pitch={2 ** (halbtoene / 12):.5f}:tempo={tempo:.5f}:pitchq=quality")
     f += ["highpass=f=70", "bass=g=2.5:f=140:w=0.7", "equalizer=f=3200:t=q:w=1.2:g=2", "acompressor=threshold=-20dB:ratio=3:attack=8:release=140:makeup=2",
           f"aresample={SR}:resampler=soxr"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", quelle, "-af", ",".join(f), "-ac", "1", "-c:a", "pcm_s16le", ziel], check=True)
@@ -118,6 +122,11 @@ def main():
     pfad = os.path.abspath(sys.argv[1])
     ordner = os.path.dirname(pfad)
     cfg = json.load(open(pfad, encoding="utf-8"))
+    plan = None
+    if "--zeitplan" in sys.argv:
+        plan = json.load(open(sys.argv[sys.argv.index("--zeitplan") + 1], encoding="utf-8"))["saetze"]
+        if len(plan) != len(cfg["saetze"]):
+            sys.exit(f"Der Zeitplan hat {len(plan)} Saetze, der Sprechtext {len(cfg['saetze'])} – so laesst sich die Stimme nicht einpassen.")
     from faster_whisper import WhisperModel
     asr = WhisperModel(cfg.get("erkennung", "small"), device="cpu", compute_type="int8")
     sprache = cfg.get("sprache", "de")
@@ -131,6 +140,18 @@ def main():
             bearbeite(roh, fertig, cfg.get("tonhoehe_halbtoene", 0.0))
             sr, x = lies_wav(fertig)
             x = rand_stille(x, sr)
+            if plan:                                                   # auf Start und Laenge des alten Satzes bringen
+                soll = plan[i]["ende"] - plan[i]["start"]
+                faktor = (len(x) / sr) / soll
+                if not 0.8 <= faktor <= 1.25:
+                    print(f"  Hinweis: Satz {i + 1} muesste um den Faktor {faktor:.2f} gedehnt werden – klingt dann unnatuerlich; besser Tempo im Sprechtext anpassen.")
+                bearbeite(roh, fertig, cfg.get("tonhoehe_halbtoene", 0.0), tempo=max(0.7, min(1.4, faktor)))
+                sr, x = lies_wav(fertig)
+                x = rand_stille(x, sr)
+                luecke = int(round((plan[i]["start"] - t) * SR))
+                if luecke > 0:
+                    spur.append(np.zeros(luecke, dtype=np.float32))
+                t = max(t, plan[i]["start"])
             wz, erkannt, gehoert = wortzeiten(asr, x, sr, s["text"], sprache)
             erkannt_summe += erkannt
             for w in wz:
@@ -141,8 +162,9 @@ def main():
             d = len(x) / sr
             saetze.append({"nr": i + 1, "text": s["text"], "start": round(t, 3), "ende": round(t + d, 3), "pause_s": s.get("pause_s", 0.0), "marke": s.get("marke"), "gehoert": gehoert, "woerter": wz})
             alle_woerter += wz
-            spur += [x, np.zeros(int(s.get("pause_s", 0.0) * SR), dtype=np.float32)]
-            t += d + s.get("pause_s", 0.0)
+            pause = 0.0 if plan else s.get("pause_s", 0.0)             # mit Zeitplan ergeben sich die Pausen aus den Startpunkten
+            spur += [x, np.zeros(int(pause * SR), dtype=np.float32)]
+            t += d + pause
     spur.append(np.zeros(int(cfg.get("nachlauf_s", 0.0) * SR), dtype=np.float32))
     x = np.concatenate(spur)
     schreibe_wav(os.path.join(ordner, "stimme.wav"), x * (0.9 / max(1e-6, np.abs(x).max())))
