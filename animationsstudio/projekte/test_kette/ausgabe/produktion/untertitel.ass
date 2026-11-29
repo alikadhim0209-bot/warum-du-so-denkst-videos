@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Untertitel,Source Sans 3,104,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,0,0,1,4.5,3,5,40,40,0,1
+Style: Name,Source Sans 3 Black,116,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,2,0,1,5,4,5,40,40,0,1
+Style: Herkunft,Source Sans 3,46,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,3,0,1,3,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.44,0:00:00.76,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Mia {\c&HD0D0D0&}ging {\c&HD0D0D0&}langsam
+Dialogue: 2,0:00:00.76,0:00:01.04,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Mia {\c&H5AD0FF&}ging {\c&HD0D0D0&}langsam
+Dialogue: 2,0:00:01.04,0:00:01.36,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Mia {\c&HFFFFFF&}ging {\c&H5AD0FF&}langsam
+Dialogue: 2,0:00:01.36,0:00:01.62,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}über {\c&HD0D0D0&}den
+Dialogue: 2,0:00:01.62,0:00:01.72,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}über {\c&H5AD0FF&}den
+Dialogue: 2,0:00:01.72,0:00:02.24,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}verschneiten {\c&HD0D0D0&}Hof.
+Dialogue: 2,0:00:02.24,0:00:02.70,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}verschneiten {\c&H5AD0FF&}Hof.
+Dialogue: 2,0:00:03.41,0:00:03.61,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Da {\c&HD0D0D0&}stampfte {\c&HD0D0D0&}der
+Dialogue: 2,0:00:03.61,0:00:04.09,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Da {\c&H5AD0FF&}stampfte {\c&HD0D0D0&}der
+Dialogue: 2,0:00:04.09,0:00:04.21,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Da {\c&HFFFFFF&}stampfte {\c&H5AD0FF&}der
+Dialogue: 2,0:00:04.21,0:00:04.69,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}Krampus {\c&HD0D0D0&}heran
+Dialogue: 2,0:00:04.69,0:00:05.11,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Krampus {\c&H5AD0FF&}heran
+Dialogue: 2,0:00:05.11,0:00:05.43,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}und {\c&HD0D0D0&}brüllte.
+Dialogue: 2,0:00:05.43,0:00:06.15,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}und {\c&H5AD0FF&}brüllte.
+Dialogue: 2,0:00:07.31,0:00:07.83,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Später {\c&HD0D0D0&}lag {\c&HD0D0D0&}Mia
+Dialogue: 2,0:00:07.83,0:00:08.07,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Später {\c&H5AD0FF&}lag {\c&HD0D0D0&}Mia
+Dialogue: 2,0:00:08.07,0:00:08.39,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Später {\c&HFFFFFF&}lag {\c&H5AD0FF&}Mia
+Dialogue: 2,0:00:08.39,0:00:08.65,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}in {\c&HD0D0D0&}ihrem {\c&HD0D0D0&}Zimmer
+Dialogue: 2,0:00:08.65,0:00:08.85,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}in {\c&H5AD0FF&}ihrem {\c&HD0D0D0&}Zimmer
+Dialogue: 2,0:00:08.85,0:00:09.19,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}in {\c&HFFFFFF&}ihrem {\c&H5AD0FF&}Zimmer
+Dialogue: 2,0:00:09.19,0:00:09.37,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}im {\c&HD0D0D0&}Bett.
+Dialogue: 2,0:00:09.37,0:00:09.75,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}im {\c&H5AD0FF&}Bett.
+Dialogue: 2,0:00:10.43,0:00:10.83,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Etwas {\c&HD0D0D0&}klopfte
+Dialogue: 2,0:00:10.83,0:00:11.27,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Etwas {\c&H5AD0FF&}klopfte
+Dialogue: 2,0:00:11.27,0:00:11.45,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}ans {\c&HD0D0D0&}Fenster.
+Dialogue: 2,0:00:11.45,0:00:12.13,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}ans {\c&H5AD0FF&}Fenster.

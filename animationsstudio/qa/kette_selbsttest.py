@@ -82,6 +82,33 @@ def main():
     katalog = json.load(open(os.path.join(WURZEL, "studio", "katalog.json"), encoding="utf-8"))
     test("Toene: Katalog der Effekte = Effekte der Tonmischung", set(katalog["effekte"]) == set(tonmischung.EFFEKTE),
          f"nur Katalog {sorted(set(katalog['effekte']) - set(tonmischung.EFFEKTE))}, nur Mischung {sorted(set(tonmischung.EFFEKTE) - set(katalog['effekte']))}")
+    # Umgebungsstufe je Szene (Fehler aus Lauf 2 und 3: --lebendig deutlich blieb wirkungslos, weil das Drehbuch "voll" eintraegt)
+    from studio import drehbuch as db  # noqa: E402
+    st_d = produktion.lebendig_je_szene(d, "deutlich", ausdruecklich=True)
+    test("Umgebung: ausdruecklich --lebendig deutlich gilt fuer alle Szenen, obwohl das Drehbuch \"voll\" eintraegt",
+         all(sz.get("lebendig") == "voll" for sz in d["szenen"]) and all(v == {"lebendig": "deutlich", "quelle": "Aufruf --lebendig"} for v in st_d.values()),
+         json.dumps(st_d, ensure_ascii=False))
+    d_f = copy.deepcopy(d)
+    d_f["szenen"][0]["lebendig"] = False
+    del d_f["szenen"][-1]["lebendig"]
+    st_f = produktion.lebendig_je_szene(d_f)
+    test("Umgebung: ohne Angabe gilt das Drehbuch, False bleibt False (alte Regel 'oder' haette es ueberschrieben), fehlend = \"voll\"",
+         st_f[d_f["szenen"][0]["id"]] == {"lebendig": False, "quelle": "Drehbuch"} and st_f[d_f["szenen"][-1]["id"]] == {"lebendig": "voll", "quelle": "Standard"},
+         json.dumps(st_f, ensure_ascii=False))
+    try:
+        produktion.lebendig_je_szene(d, "stark", ausdruecklich=True)
+        test("Umgebung: unbekannte Stufe -> klarer Fehler", False)
+    except ValueError as e:
+        test("Umgebung: unbekannte Stufe -> klarer Fehler", True, str(e))
+    d_d = copy.deepcopy(d)
+    for sz in d_d["szenen"]:
+        sz["lebendig"] = "deutlich"
+    fehler_d = [m for m in db.pruefe(d_d) if m["stufe"] == "fehler"]
+    d_x = copy.deepcopy(d)
+    d_x["szenen"][0]["lebendig"] = "stark"
+    fehler_x = [m for m in db.pruefe(d_x) if m["stufe"] == "fehler" and m["pfad"].endswith(".lebendig")]
+    test("Drehbuch-Pruefung: \"deutlich\" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler", not fehler_d and len(fehler_x) == 1,
+         f"deutlich: {len(fehler_d)} Fehler, 'stark': {[m['text'] for m in fehler_x]}")
     ok = all(t["ok"] for t in ERG)
     json.dump({"ergebnis": "bestanden" if ok else "durchgefallen", "tests": ERG}, open(os.path.join(HIER, "berichte", "kette_selbsttest.json"), "w", encoding="utf-8"),
               indent=1, ensure_ascii=False)

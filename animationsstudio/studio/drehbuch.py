@@ -88,8 +88,8 @@ def pruefe(d, kat=None, stile=None):
         ids.add(s.get("id"))
         if s.get("ort") not in kat["orte"]:
             melde("fehler", f"{p}.ort", f"Ort '{s.get('ort')}' gibt es nicht – vorhanden: {', '.join(kat['orte'])}")
-        if s.get("lebendig", "voll") not in (False, True, "voll"):
-            melde("fehler", f"{p}.lebendig", "lebendig muss false, true oder \"voll\" sein")
+        if s.get("lebendig", "voll") not in (False, True, "voll", "deutlich"):     # "deutlich" seit Auftrag 11 (studio/schauplatz.py)
+            melde("fehler", f"{p}.lebendig", "lebendig muss false, true, \"voll\" oder \"deutlich\" sein")
         if s.get("wetter") not in (None,) + tuple(kat["wetter"]):
             melde("fehler", f"{p}.wetter", f"Wetter '{s.get('wetter')}' unbekannt – moeglich: {', '.join(kat['wetter'])}")
         figs = s.get("figuren") or []

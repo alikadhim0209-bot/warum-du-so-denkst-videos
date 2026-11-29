@@ -566,7 +566,8 @@ def natuerlicher_weg(rig, sekunden, aktion="AN_Gehen_Natur", weich=True):
     weich=True: mit Anlauf und Schlussschritt – beide brauchen die Zeit eines Schritts, legen aber nur einen halben zurueck,
     daher (Schritte - 1) * Schrittlaenge."""
     act = bpy.data.actions[aktion]
-    schritt = act["schritt_m"] * abs(rig.scale.z) if "schritt_m" in act else 2 * BEINLAENGE * rig["koerperhoehe"] * math.sin(math.radians(27.0))
+    schritt = act["schritt_m"] * abs(rig.scale.z) if "schritt_m" in act else \
+        2 * BEINLAENGE * rig["koerperhoehe"] * abs(rig.scale.z) * math.sin(math.radians(SCHRITT_GRAD.get(aktion, 27.0)))   # wie laufe() rechnet
     schritte = max(2, int(math.floor(SCHRITTE_PRO_S.get(aktion, 1.33) * sekunden + 0.5)))
     return schritt * (schritte - 1 if weich else schritte)
 

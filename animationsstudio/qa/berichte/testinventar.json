@@ -54,7 +54,7 @@
    "protokoll": "qa/berichte/gang_auftrag11.json",
    "prueft": "alte Gaenge unveraendert, neue Uebergaenge",
    "seit": "A11",
-   "stand": "32 von 32 bestanden"
+   "stand": "33 von 33 bestanden"
   },
   "korrektur": {
    "skript": "qa/selbstkorrektur_selbsttest.py",
@@ -70,7 +70,7 @@
    "protokoll": "qa/berichte/kette_selbsttest.json",
    "prueft": "Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre)",
    "seit": "A11",
-   "stand": "14 von 14 bestanden"
+   "stand": "18 von 18 bestanden"
   },
   "umgebung": {
    "skript": "skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py",
@@ -82,33 +82,33 @@
   }
  },
  "zaehlung": {
-  "testfaelle_gesamt": 238,
-  "bestanden": 238,
+  "testfaelle_gesamt": 243,
+  "bestanden": 243,
   "je_suite": {
    "pw": 49,
-   "gang": 32,
+   "gang": 33,
    "05": 31,
    "automatik": 27,
    "09": 26,
    "korrektur": 23,
+   "kette": 18,
    "stile": 18,
    "umgebung": 15,
-   "kette": 14,
    "profile": 3
   },
   "je_art": {
-   "erkennt_fehler": 74,
-   "funktion": 53,
-   "logik": 51,
+   "erkennt_fehler": 76,
+   "funktion": 54,
+   "logik": 53,
    "unveraendert": 29,
    "kein_fehlalarm": 24,
    "daten": 7
   },
   "bis_A10_fuenf_skripte": 151,
   "bis_A10_ohne_fehlerfreie_Ausgangsszene": 150,
-  "verschiedene_regeln": 143,
-  "fehlererkennungs_tests": 74,
-  "verschiedene_fehlerarten_die_erkannt_werden": 55
+  "verschiedene_regeln": 147,
+  "fehlererkennungs_tests": 76,
+  "verschiedene_fehlerarten_die_erkannt_werden": 56
  },
  "fehlerarten": {
   "Auge nicht weit offen": [
@@ -286,6 +286,10 @@
   "keine Lichtstimmung": [
    "05: Keine Lichtstimmung gesetzt"
   ],
+  "unbekannte Umgebungsstufe": [
+   "kette: Drehbuch-Pruefung: \"deutlich\" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler",
+   "kette: Umgebung: unbekannte Stufe -> klarer Fehler"
+  ],
   "uneinheitliches Licht": [
    "05: Zweite Szenenlicht-Gruppe (uneinheitliches Licht)"
   ],
@@ -406,6 +410,10 @@
    "automatik: STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze",
    "automatik: STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze",
    "automatik: STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze"
+  ],
+  "produktion.lebendig_je_szene: Vorrang Aufruf/Drehbuch": [
+   "kette: Umgebung: ausdruecklich --lebendig deutlich gilt fuer alle Szenen, obwohl das Drehbuch \"voll\" eintraegt",
+   "kette: Umgebung: ohne Angabe gilt das Drehbuch, False bleibt False (alte Regel 'oder' haette es ueberschrieben), fehlend = \"voll\""
   ],
   "produktion.render_grenze (Sperre ohne Freigabe)": [
    "kette: Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder)",
@@ -570,6 +578,15 @@
    "suiten": [
     "automatik",
     "stile"
+   ]
+  },
+  "unbekannte Umgebungsstufe": {
+   "regeln": [
+    "drehbuch.pruefe: lebendig",
+    "produktion.lebendig_je_szene: Stufe"
+   ],
+   "suiten": [
+    "kette"
    ]
   }
  },
@@ -2065,6 +2082,14 @@
    "fehlerart": "Objekt oder Figur schwebt"
   },
   {
+   "suite": "gang",
+   "test": "Rennen: natuerlicher Weg ergibt in laufe() den Takt 3.0 Schritte/s",
+   "ok": true,
+   "art": "funktion",
+   "regel": "bewegung.natuerlicher_weg: Takt Rennen",
+   "fehlerart": "falsches Tempo"
+  },
+  {
    "suite": "korrektur",
    "test": "einfacher Anschnitt: geloest, am Ende kein Befund",
    "ok": true,
@@ -2359,6 +2384,38 @@
    "art": "logik",
    "regel": "produktion: Toene",
    "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Umgebung: ausdruecklich --lebendig deutlich gilt fuer alle Szenen, obwohl das Drehbuch \"voll\" eintraegt",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion.lebendig_je_szene: Vorrang Aufruf/Drehbuch",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Umgebung: ohne Angabe gilt das Drehbuch, False bleibt False (alte Regel 'oder' haette es ueberschrieben), fehlend = \"voll\"",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion.lebendig_je_szene: Vorrang Aufruf/Drehbuch",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Umgebung: unbekannte Stufe -> klarer Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "produktion.lebendig_je_szene: Stufe",
+   "fehlerart": "unbekannte Umgebungsstufe"
+  },
+  {
+   "suite": "kette",
+   "test": "Drehbuch-Pruefung: \"deutlich\" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "drehbuch.pruefe: lebendig",
+   "fehlerart": "unbekannte Umgebungsstufe"
   },
   {
    "suite": "umgebung",

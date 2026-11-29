@@ -70,6 +70,26 @@
    "test": "Toene: Katalog der Effekte = Effekte der Tonmischung",
    "ok": true,
    "info": "nur Katalog [], nur Mischung []"
+  },
+  {
+   "test": "Umgebung: ausdruecklich --lebendig deutlich gilt fuer alle Szenen, obwohl das Drehbuch \"voll\" eintraegt",
+   "ok": true,
+   "info": "{\"sz01\": {\"lebendig\": \"deutlich\", \"quelle\": \"Aufruf --lebendig\"}, \"sz02\": {\"lebendig\": \"deutlich\", \"quelle\": \"Aufruf --lebendig\"}, \"sz03\": {\"lebendig\": \"deutlich\", \"quelle\": \"Aufruf --lebendig\"}}"
+  },
+  {
+   "test": "Umgebung: ohne Angabe gilt das Drehbuch, False bleibt False (alte Regel 'oder' haette es ueberschrieben), fehlend = \"voll\"",
+   "ok": true,
+   "info": "{\"sz01\": {\"lebendig\": false, \"quelle\": \"Drehbuch\"}, \"sz02\": {\"lebendig\": \"voll\", \"quelle\": \"Drehbuch\"}, \"sz03\": {\"lebendig\": \"voll\", \"quelle\": \"Standard\"}}"
+  },
+  {
+   "test": "Umgebung: unbekannte Stufe -> klarer Fehler",
+   "ok": true,
+   "info": "lebendig 'stark' unbekannt - moeglich: False, True, voll, deutlich"
+  },
+  {
+   "test": "Drehbuch-Pruefung: \"deutlich\" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler",
+   "ok": true,
+   "info": "deutlich: 0 Fehler, 'stark': ['lebendig muss false, true, \"voll\" oder \"deutlich\" sein']"
   }
  ]
 }

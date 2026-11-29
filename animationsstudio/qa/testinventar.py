@@ -203,6 +203,12 @@ def einordnen_a11(suite, name):
     if suite == "kette":
         if name.startswith("Sperre"):
             return (FU, "produktion.render_grenze (Sperre ohne Freigabe)", "-")
+        if name.startswith("Umgebung: unbekannte Stufe"):
+            return (F, "produktion.lebendig_je_szene: Stufe", "unbekannte Umgebungsstufe")
+        if name.startswith("Drehbuch-Pruefung"):
+            return (F, "drehbuch.pruefe: lebendig", "unbekannte Umgebungsstufe")
+        if name.startswith("Umgebung:"):
+            return (L, "produktion.lebendig_je_szene: Vorrang Aufruf/Drehbuch", "-")
         if "Fehler" in name:
             return (F, "produktion.zeitplan: Satzzahl", "Stimme passt nicht zum Drehbuch")
         return (L, "produktion: " + name.split(":")[0], "-")
@@ -217,6 +223,8 @@ def einordnen_gang(name):
     """skripte/14_gang_pruefen.py erzeugt seine Namen: 'alter Gang unveraendert: X' und '<szenario>: <kennzahl> <= <grenze>'."""
     if name.startswith("alter Gang unveraendert"):
         return (U, "alter Gang Bild fuer Bild = Basis", "-")
+    if name.startswith("Rennen: natuerlicher Weg"):
+        return (FU, "bewegung.natuerlicher_weg: Takt Rennen", "falsches Tempo")
     m = re.match(r"(.+): (\w+)_cm <= ", name)
     if m:
         art = {"eintauchen": "Fuss taucht ein", "rutschen": "Fuss rutscht", "gleiten": "Fuss rutscht", "ruck": "Pose springt (Plopp)", "schweben": "Objekt oder Figur schwebt"}[m.group(2)]

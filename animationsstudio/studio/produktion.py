@@ -8,6 +8,7 @@
     film(drehbuch, plan, profil, dauer)   film.json fuer werkzeuge/zusammenbau.py (Akzentfarbe des Stils, Uebergaenge aus dem Plan)
     render_grenze(bilder, sekunden, frei) Sperre: ohne Freigabe hoechstens `sekunden` rendern
     atmo_ereignis(szene)                  Atmo-Wechsel am Szenenanfang fuer werkzeuge/tonmischung.py
+    lebendig_je_szene(d, aufruf, ausdr.)  Stufe der Umgebungsbewegung je Szene und woher sie kommt (Aufruf oder Drehbuch)
 """
 import copy
 
@@ -16,6 +17,7 @@ ATMO = {"dorfstrasse_nacht": "nacht_dorf", "kornfeld_mittag": "mittag_feld", "wi
         "kinderzimmer_nacht": "zimmer_nacht"}
 STIMME = {"stimme": "de_DE-thorsten-medium", "sprache": "de", "tempo": 1.25, "tonhoehe_halbtoene": -2.0, "vorlauf_s": 0.5, "nachlauf_s": 0.8}
 SPERRE_SEKUNDEN = 15.0
+STUFEN_LEBENDIG = (False, True, "voll", "deutlich")      # wie studio/schauplatz.py; Standard bleibt "voll"
 
 
 def sprechtext(d, profil):
@@ -71,3 +73,23 @@ def render_grenze(bilder_gesamt, sekunden=SPERRE_SEKUNDEN, freigegeben=False):
 
 def atmo_ereignis(sp):
     return {"t": round((sp["bild0"] - 1) / FPS, 3), "bild": sp["bild0"], "art": "atmo", "name": ATMO[sp["ort"]]}
+
+
+def lebendig_je_szene(d, aufruf="voll", ausdruecklich=False):
+    """Stufe der Umgebungsbewegung je Szene: {szene: {"lebendig": stufe, "quelle": ...}}.
+
+    Ein AUSDRUECKLICH angegebenes --lebendig gilt fuer alle Szenen dieses Laufs. Ohne Angabe gilt der Wert der Szene im Drehbuch,
+    fehlt er, "voll". Ein Drehbuchwert False (keine Eigenbewegung) bleibt False.
+    Behobener Fehler (Auftrag 11, Lauf 2 und 3): Vorher galt `szene.get("lebendig") or aufruf`. Weil studio/geschichte.py in jede Szene
+    "voll" eintraegt, blieb --lebendig deutlich wirkungslos, und ein False im Drehbuch waere vom Aufruf ueberschrieben worden."""
+    if aufruf not in STUFEN_LEBENDIG:
+        raise ValueError(f"lebendig '{aufruf}' unbekannt - moeglich: {', '.join(str(x) for x in STUFEN_LEBENDIG)}")
+    out = {}
+    for sz in d["szenen"]:
+        if ausdruecklich:
+            out[sz["id"]] = {"lebendig": aufruf, "quelle": "Aufruf --lebendig"}
+        elif "lebendig" in sz:
+            out[sz["id"]] = {"lebendig": sz["lebendig"], "quelle": "Drehbuch"}
+        else:
+            out[sz["id"]] = {"lebendig": "voll", "quelle": "Standard"}
+    return out

@@ -13,12 +13,13 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.dirname(HIER)
 REPO = os.path.dirname(WURZEL)
 ZIEL = os.path.join(WURZEL, "docs", "hoerpruefung")
-SPUREN = "/tmp/hoerpruefung_spuren"
+SPUREN = os.path.join(tempfile.gettempdir(), "hoerpruefung_spuren")   # Einzelspuren, nur lokal (lassen sich jederzeit neu erzeugen)
 PY = sys.executable
 DW = os.path.join(WURZEL, "projekte", "drei_wesen")
 TK = os.path.join(WURZEL, "projekte", "test_kette", "ausgabe", "produktion")
@@ -32,11 +33,11 @@ QUELLEN = [  # (Datei relativ zum Repository, Rolle, Herkunft und Lizenz)
     ("animationsstudio/projekte/test_kette/ausgabe/produktion/stimme.wav", "Erzaehlstimme Testsequenz (Auftrag 11)", "Piper de_DE-thorsten-medium, CC0"),
     ("animationsstudio/projekte/test_kette/ausgabe/produktion/ton.wav", "Mischung Testsequenz", "werkzeuge/tonmischung.py (aus der Kette skripte/13)"),
     ("animationsstudio/projekte/test_kette/ausgabe/video_test.mp4", "Tonspur im Testvideo (AAC)", "werkzeuge/zusammenbau.py"),
-    ("horror-mittagsfrau-10s/voice.mp3", "Stimme Mittagsfrau-Demo (Stufe 1)", "ElevenLabs, Stimme 'Vincent Crowe' (kostenpflichtiges Konto des Nutzers)"),
+    ("horror-mittagsfrau-10s/voice.mp3", "Stimme Mittagsfrau-Demo (Stufe 1)", "ElevenLabs, Stimme 'Vincent Crowe'"),
     ("horror-mittagsfrau-10s/voice_paced.wav", "Stimme Mittagsfrau-Demo, getaktet (Stufe 1)", "aus voice.mp3"),
     ("horror-mittagsfrau-10s/mix.wav", "Mischung Mittagsfrau-Demo (Stufe 1)", "/horror-Befehl: Stimme + berechnete Klaenge"),
     ("horror-mittagsfrau-10s/video.mp4", "Tonspur Mittagsfrau-Demo (Stufe 1)", "/horror-Befehl"),
-    ("horror-mittagsfrau/mix.wav", "Mischung Mittagsfrau lang, ohne Stimme (Stufe 1)", "/horror-Befehl: nur Klaenge (ElevenLabs-Guthaben leer)"),
+    ("horror-mittagsfrau/mix.wav", "Mischung Mittagsfrau lang, ohne Stimme (Stufe 1)", "/horror-Befehl: nur Klaenge (ohne Stimme)"),
     ("horror-mittagsfrau/video.mp4", "Tonspur Mittagsfrau lang (Stufe 1)", "/horror-Befehl"),
 ]
 
@@ -80,6 +81,25 @@ def fragen_aus(ordner_szenen):
             elif e["art"] != "stille":
                 zeilen.append((e["t"], f"Szene {d['szene']}: Klang '{e['art']}'" + (" (auf dem gemessenen Fussaufsatz)" if e.get("quelle") else "") + " – zu hoeren? Passt er zeitlich zum Bild?"))
     return sorted(zeilen)
+
+
+def hinweise_testsequenz():
+    """Messhinweise zur Testsequenz aus den Berichten der Kette (qa/berichte/kette_test_kette_*), damit sie zum letzten Lauf passen."""
+    b = os.path.join(WURZEL, "qa", "berichte", "kette_test_kette_")
+    z = []
+    if os.path.exists(b + "verstaendlichkeit.json"):
+        v = json.load(open(b + "verstaendlichkeit.json", encoding="utf-8"))
+        ab = ", ".join(f"„{a['soll']}“ → „{a['gehoert']}“" for a in v["abweichungen"]) or "keine"
+        z.append(f"- Testsequenz: Die Spracherkennung versteht {v['richtig_erkannt']} von {v['woerter']} Wörtern (Abweichungen: {ab}).")
+    if os.path.exists(b + "tonsync.json"):
+        t = json.load(open(b + "tonsync.json", encoding="utf-8"))
+        auff = [f"{zeit(r['t_soll'])} '{r['art']}' {r['urteil']}" for r in t["zeilen"] if r["urteil"] != "ok"]
+        z.append(f"- Testsequenz, Ton-Bild-Prüfung: {t['ok']} von {t['ereignisse']} Klängen deutlich am richtigen Bild" +
+                 (f"; auffällig: {'; '.join(auff)} – bitte besonders darauf achten." if auff else "."))
+    if os.path.exists(b + "audio.json"):
+        a = json.load(open(b + "audio.json", encoding="utf-8"))["lautheit"]
+        z.append(f"- Testsequenz: Lautheit {a['lufs_integriert']} LUFS, Lautheitsumfang {a['lra_lu']} LU, Spitze {a['true_peak_dbtp']} dBTP (gemessen).")
+    return z
 
 
 def main():
@@ -136,7 +156,10 @@ def main():
           "- Drei Wesen v2, Ton-Bild-Prüfung (Auftrag 09): Windstoß und Knacken wurden als **schwach** gemessen – bitte besonders darauf achten.",
           "- Die Spracherkennung versteht in der Mischung von Drei Wesen 54 von 56 Wörtern („im“ → „in“, „Nachtkrapp“ → „Nachtgrab“) – ob das an der",
           "  Aussprache oder an der Erkennung liegt, kann nur ein Mensch beurteilen.",
+          "- In v2 meldet die Erkennung am Ende zusätzlich Wörter, die nicht im Text stehen („SWR 2020“). Das ist vermutlich eine Fehlerkennung in Musik",
+          "  oder Stille – bitte trotzdem hören, ob dort etwas Sprachähnliches zu hören ist.",
           "- Der Lautheitsumfang von v2 (3,0 LU) ist kleiner als bei den Referenzen (3,7–4,2 LU): möglicherweise klingt die Mischung gleichförmig.",
+          *hinweise_testsequenz(),
           "", "Bitte die ausgefüllte Datei (oder Stichworte) zurückgeben – erst dann gilt der Ton als geprüft."]
     open(os.path.join(ZIEL, "HOERPROTOKOLL.md"), "w", encoding="utf-8").write("\n".join(z) + "\n")
     print("HOERPRUEFUNG", len(liste), "Audiospuren gelistet,", len(erzeugt), "Dateien im Hoerpaket ->", ZIEL)

@@ -1,7 +1,7 @@
 {
  "ergebnis": "bestanden",
- "alt": "qa/referenz/umgebung_fingerabdruck_a10.json",
- "neu": "qa/referenz/umgebung_fingerabdruck_a11.json",
+ "alt": "/home/user/warum-du-so-denkst-videos/animationsstudio/qa/referenz/umgebung_fingerabdruck_a10.json",
+ "neu": "/home/user/warum-du-so-denkst-videos/animationsstudio/qa/referenz/umgebung_fingerabdruck_a11.json",
  "tests": [
   {
    "test": "Schauplatz unveraendert: dorfstrasse_nacht Stufe True",

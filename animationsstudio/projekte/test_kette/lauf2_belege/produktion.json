@@ -1,0 +1,232 @@
+{
+ "start": "2026-11-29 14:06:03",
+ "aufruf": {
+  "projekt": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/test_kette",
+  "stil": "STYLE_002",
+  "runden": 5,
+  "qualitaet": "sendung",
+  "bis_sekunden": 15.0,
+  "vollfilm": false,
+  "lebendig": "deutlich",
+  "render": true
+ },
+ "schritte": [
+  {
+   "nr": 1,
+   "name": "Geschichte analysieren",
+   "status": "uebersprungen",
+   "sekunden": 0.0,
+   "grund": "vorhandenes drehbuch.json benutzt (nicht ueberschrieben)"
+  },
+  {
+   "nr": 2,
+   "name": "Drehbuch-JSON pruefen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "meldungen": []
+  },
+  {
+   "nr": 3,
+   "name": "Stimme erzeugen",
+   "status": "uebersprungen",
+   "sekunden": 0.0,
+   "grund": "Sprechtext unveraendert, vorhandene Stimme benutzt"
+  },
+  {
+   "nr": 4,
+   "name": "Szenen planen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "einstellungen": 4,
+   "dauer_s": 13.7,
+   "abweichung_zur_stimme_s": 0.007,
+   "kamera_ist": {
+    "statisch": 0.25,
+    "push_in": 0.5,
+    "schwenk": 0.25
+   },
+   "kamera_stil": {
+    "statisch": 0.24,
+    "push_in": 0.41,
+    "schwenk": 0.35
+   }
+  },
+  {
+   "nr": 5,
+   "name": "Charaktere auswaehlen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "rollen": {
+    "kind": {
+     "vorlage": "Erzaehler",
+     "outfit": "klassik",
+     "name_im_text": "Mia"
+    },
+    "krampus": {
+     "monster": "Krampus",
+     "variante": "augenringe_deutlich"
+    }
+   },
+   "je_szene": {
+    "sz01": [
+     "kind",
+     "krampus"
+    ],
+    "sz02": [
+     "kind"
+    ]
+   },
+   "quelle": "studio/geschichte.py (Drehbuch)"
+  },
+  {
+   "nr": 6,
+   "name": "Animationen planen",
+   "status": "ok",
+   "sekunden": 17.8,
+   "optionen": {
+    "gang": "weich",
+    "krampus": "natur",
+    "tempo": "natuerlich",
+    "schritte_ton": true
+   },
+   "aktionen": {
+    "sz01": [
+     "kind:gehen@1",
+     "krampus:erscheinen@111",
+     "krampus:bewegen@123",
+     "krampus:Bruellen@129"
+    ],
+    "sz02": []
+   }
+  },
+  {
+   "nr": 7,
+   "name": "Kamera und Licht planen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "einstellungen": {
+    "sz01": [
+     "E1 totale/beide/push_in",
+     "E2 nah/krampus/schwenk"
+    ],
+    "sz02": [
+     "E1 totale/beide/statisch",
+     "E2 halbnah/kind/push_in"
+    ]
+   },
+   "licht": {
+    "sz01": {
+     "lebendig": "voll",
+     "wetter": null
+    },
+    "sz02": {
+     "lebendig": "voll",
+     "wetter": null
+    }
+   },
+   "hinweis": "Licht kommt aus dem Schauplatz (keine eigene Lichtplanung)"
+  },
+  {
+   "nr": 8,
+   "name": "Pruefen und korrigieren",
+   "status": "ok",
+   "sekunden": 0.0,
+   "runden": [
+    {
+     "runde": 1,
+     "videoanalyse": "durchgefallen",
+     "fehler": 1,
+     "hinweise": 2,
+     "punkte_rahmen": 11,
+     "angenommen": 0,
+     "zurueckgenommen": 0,
+     "neue_versuche": 1,
+     "szenenpruefung": {
+      "sz01": "bestanden mit Hinweisen",
+      "sz02": "bestanden"
+     },
+     "fingerabdruecke_unveraendert": true
+    },
+    {
+     "runde": 2,
+     "videoanalyse": "bestanden mit Hinweisen",
+     "fehler": 0,
+     "hinweise": 1,
+     "punkte_rahmen": 0,
+     "angenommen": 1,
+     "zurueckgenommen": 0,
+     "neue_versuche": 0,
+     "szenenpruefung": {
+      "sz01": "bestanden mit Hinweisen",
+      "sz02": "bestanden"
+     },
+     "fingerabdruecke_unveraendert": true
+    }
+   ],
+   "selbstkorrektur": [
+    {
+     "szene": "sz01",
+     "einstellung": 1,
+     "status": "ohne Befund",
+     "grund": "",
+     "versuche": 0,
+     "bester_stand": {},
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": []
+    },
+    {
+     "szene": "sz01",
+     "einstellung": 2,
+     "status": "ohne Befund",
+     "grund": "",
+     "versuche": 0,
+     "bester_stand": {},
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": []
+    },
+    {
+     "szene": "sz02",
+     "einstellung": 1,
+     "status": "ohne Befund",
+     "grund": "",
+     "versuche": 0,
+     "bester_stand": {},
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": []
+    },
+    {
+     "szene": "sz02",
+     "einstellung": 2,
+     "status": "geloest",
+     "grund": "",
+     "versuche": 1,
+     "bester_stand": {
+      "dx": 0.0,
+      "dz": 0.228,
+      "faktor": 1.0
+     },
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": [
+      {
+       "runde": 2,
+       "versuch": "hoeher wegen anschnitt_stehend",
+       "stand": {
+        "dx": 0.0,
+        "dz": 0.228,
+        "faktor": 1.0
+       },
+       "punkte": 0,
+       "vorher": 11,
+       "angenommen": true,
+       "grund": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

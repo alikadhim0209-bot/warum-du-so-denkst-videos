@@ -1,0 +1,103 @@
+{
+ "projekt": "kette_test_kette",
+ "spur": "spuren/effekte.wav",
+ "regel": "ok >= 6 dB, schwach >= 3 dB Anstieg im Fenster -0,05 … +0,15 s (langsame Klaenge +0,35 s)",
+ "ereignisse": 11,
+ "ok": 10,
+ "schwach": 1,
+ "fehlt": 0,
+ "ueberlagert": 0,
+ "einsatz_median_s": -0.003,
+ "einsatz_max_s": 0.005,
+ "ergebnis": "bestanden mit Hinweisen",
+ "zeilen": [
+  {
+   "t_soll": 0.733,
+   "bild": 23,
+   "art": "schritt_weich",
+   "einsatz_s": null,
+   "anstieg_db": 3.4,
+   "urteil": "schwach"
+  },
+  {
+   "t_soll": 1.4,
+   "bild": 43,
+   "art": "schritt_weich",
+   "einsatz_s": -0.05,
+   "anstieg_db": 11.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.1,
+   "bild": 64,
+   "art": "schritt_weich",
+   "einsatz_s": 0.005,
+   "anstieg_db": 8.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.767,
+   "bild": 84,
+   "art": "schritt_weich",
+   "einsatz_s": -0.047,
+   "anstieg_db": 18.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.333,
+   "bild": 101,
+   "art": "schritt_weich",
+   "einsatz_s": -0.003,
+   "anstieg_db": 14.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 4.733,
+   "bild": 143,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 156.3,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 5.367,
+   "bild": 162,
+   "art": "stampfen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 19.3,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 6.033,
+   "bild": 182,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 25.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 6.667,
+   "bild": 201,
+   "art": "stampfen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 19.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 7.333,
+   "bild": 221,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 16.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 10.7,
+   "bild": 322,
+   "art": "klopfen",
+   "einsatz_s": -0.005,
+   "anstieg_db": 162.7,
+   "urteil": "ok"
+  }
+ ]
+}

@@ -287,8 +287,7 @@
      }
     ],
     "ruck_bild": 79
-   },
-   "bildstreifen": "docs/bilder/13_gang_kind_natur_anlauf_stopp_rechts.jpg"
+   }
   },
   "kind_natur_anlauf_stopp_links": {
    "laufe": {
@@ -340,8 +339,7 @@
      }
     ],
     "ruck_bild": 79
-   },
-   "bildstreifen": "docs/bilder/13_gang_kind_natur_anlauf_stopp_links.jpg"
+   }
   },
   "kind_natur_nur_stopp": {
    "laufe": {
@@ -394,8 +392,7 @@
     ],
     "ruck_bild": 81,
     "bewertet_ab_bild": 70
-   },
-   "bildstreifen": "docs/bilder/13_gang_kind_natur_nur_stopp.jpg"
+   }
   },
   "krampus_natur_links": {
    "laufe": {
@@ -448,8 +445,7 @@
      }
     ],
     "ruck_bild": 46
-   },
-   "bildstreifen": "docs/bilder/13_gang_krampus_natur_links.jpg"
+   }
   },
   "krampus_natur_rechts": {
    "laufe": {
@@ -502,8 +498,14 @@
      }
     ],
     "ruck_bild": 64
-   },
-   "bildstreifen": "docs/bilder/13_gang_krampus_natur_rechts.jpg"
+   }
+  },
+  "rennen_natuerlicher_weg": {
+   "weg_m": 2.401,
+   "laufe": {
+    "schritte_pro_s": 3.0,
+    "tempo": 1.0
+   }
   }
  },
  "grenzen": {
@@ -673,6 +675,11 @@
    "test": "krampus_natur_rechts: schweben_cm <= 0.5",
    "ok": true,
    "info": "0.0"
+  },
+  {
+   "test": "Rennen: natuerlicher Weg ergibt in laufe() den Takt 3.0 Schritte/s",
+   "ok": true,
+   "info": "3.0 Schritte/s bei 2.40 m in 2 s"
   }
  ],
  "ergebnis": "bestanden"

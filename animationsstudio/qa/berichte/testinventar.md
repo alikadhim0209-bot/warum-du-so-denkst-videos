@@ -12,20 +12,20 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | stile | `qa/stile_selbsttest.py` | Python | Stilbibliothek | A10 | 18 von 18 bestanden |
 | automatik | `qa/automatik_selbsttest.py` | Python | Geschichte -> Drehbuch -> Plan | A10 | 27 von 27 bestanden |
 | profile | `werkzeuge/stilprofile_erzeugen.py --pruefen` | Python | Stilprofile = Messdaten | A10 | 3 von 3 bestanden |
-| gang | `skripte/14_gang_pruefen.py` | Blender | alte Gaenge unveraendert, neue Uebergaenge | A11 | 32 von 32 bestanden |
+| gang | `skripte/14_gang_pruefen.py` | Blender | alte Gaenge unveraendert, neue Uebergaenge | A11 | 33 von 33 bestanden |
 | korrektur | `qa/selbstkorrektur_selbsttest.py` | Python | Selbstkorrektur ohne Pendeln | A11 | 23 von 23 bestanden |
-| kette | `qa/kette_selbsttest.py` | Python | Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre) | A11 | 14 von 14 bestanden |
+| kette | `qa/kette_selbsttest.py` | Python | Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre) | A11 | 18 von 18 bestanden |
 | umgebung | `skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py` | Blender + Python | alte Umgebungsstufen unveraendert, neue Stufe deutlich | A11 | 15 von 15 bestanden |
 
 ## Zaehlung
 
-- Testfaelle insgesamt (alle Protokolle): **238**, davon bestanden 238
-- Je Skript: pw 49, gang 32, 05 31, automatik 27, 09 26, korrektur 23, stile 18, umgebung 15, kette 14, profile 3
-- Je Art: erkennt_fehler 74, funktion 53, logik 51, unveraendert 29, kein_fehlalarm 24, daten 7
+- Testfaelle insgesamt (alle Protokolle): **243**, davon bestanden 243
+- Je Skript: pw 49, gang 33, 05 31, automatik 27, 09 26, korrektur 23, kette 18, stile 18, umgebung 15, profile 3
+- Je Art: erkennt_fehler 76, funktion 54, logik 53, unveraendert 29, kein_fehlalarm 24, daten 7
 - Bis Auftrag 10 (fuenf Skripte 05, 09, pw, stile, automatik): 151 Faelle; ohne die fehlerfreie Ausgangsszene von 05, die das Protokoll nicht mitzaehlt: 150 (= 30 + 26 + 49 + 18 + 27 = 150)
-- Verschiedene gepruefte Regeln/Mechanismen: **143**
-- Tests, in denen ein Werkzeug einen eingebauten Fehler finden muss: 74
-- Verschiedene Fehlerarten, deren Erkennung getestet ist: **55**
+- Verschiedene gepruefte Regeln/Mechanismen: **147**
+- Tests, in denen ein Werkzeug einen eingebauten Fehler finden muss: 76
+- Verschiedene Fehlerarten, deren Erkennung getestet ist: **56**
 
 ## Verschiedene Fehlerarten (Erkennung getestet)
 
@@ -83,6 +83,7 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | falsches Bildformat | 1: 05: Querformat 1920×1080 |
 | geplanter Uebergang fehlt | 1: pw: geplanter harter Schnitt fehlt -> FEHLER |
 | keine Lichtstimmung | 1: 05: Keine Lichtstimmung gesetzt |
+| unbekannte Umgebungsstufe | 2: kette: Drehbuch-Pruefung: "deutlich" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler; kette: Umgebung: unbekannte Stufe -> klarer Fehler |
 | uneinheitliches Licht | 1: 05: Zweite Szenenlicht-Gruppe (uneinheitliches Licht) |
 | zu wenig Randluft | 1: pw: Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft |
 | zwei Muender sichtbar | 1: 05: Zwei Münder gleichzeitig sichtbar |
@@ -108,6 +109,7 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | planung: Anteile der Kamerabewegung | 3: automatik: STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben); automatik: STYLE_002: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben); automatik: STYLE_003: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben) |
 | planung: Totale am Szenenbeginn | 3: automatik: STYLE_001: erste Einstellung jeder Szene ist eine Totale; automatik: STYLE_002: erste Einstellung jeder Szene ist eine Totale; automatik: STYLE_003: erste Einstellung jeder Szene ist eine Totale |
 | planung: lueckenlose Bildfolge | 3: automatik: STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze; automatik: STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze; automatik: STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze |
+| produktion.lebendig_je_szene: Vorrang Aufruf/Drehbuch | 2: kette: Umgebung: ausdruecklich --lebendig deutlich gilt fuer alle Szenen, obwohl das Drehbuch "voll" eintraegt; kette: Umgebung: ohne Angabe gilt das Drehbuch, False bleibt False (alte Regel 'oder' haette es ueberschrieben), fehlend = "voll" |
 | produktion.render_grenze (Sperre ohne Freigabe) | 3: kette: Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder); kette: Sperre: mit Freigabe -> ganzer Film; kette: Sperre: kurze Testsequenz (10 s) wird ganz gerendert |
 | produktion: Sprechtext | 2: kette: Sprechtext: alle Saetze in Drehbuch-Reihenfolge; kette: Sprechtext: Pause nach dem Satz aus dem Stil, am Szenenende 0,5 s laenger |
 | produktion: Toene | 2: kette: Toene: jeder geplante Ton der Demo kann gemischt werden; kette: Toene: Katalog der Effekte = Effekte der Tonmischung |
@@ -138,3 +140,4 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | Korrektur verschlechtert das Bild | selbstkorrektur: Falle; selbstkorrektur: Grenze; selbstkorrektur: Nachbar; selbstkorrektur: Rutschen und Kontakt-Ton; selbstkorrektur: gegenlaeufige Befunde; selbstkorrektur: unloesbar | korrektur |
 | Objekt oder Figur schwebt | pruefung.monster: Schweben; pruefung.schweben: Objekt; videoanalyse.schweben | 05, pw |
 | Stil unbekannt | drehbuch.pruefe: Stil; stilprofil: Stil unbekannt | automatik, stile |
+| unbekannte Umgebungsstufe | drehbuch.pruefe: lebendig; produktion.lebendig_je_szene: Stufe | kette |

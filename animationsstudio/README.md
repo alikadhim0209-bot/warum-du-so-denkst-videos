@@ -4,7 +4,7 @@ Ein dauerhaftes, wiederverwendbares Produktionssystem für animierte Hochkant-Vi
 
 Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referenzvideos.
 
-> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Ein ganzes Video (175 s) auf Knopfdruck erzeugt das System noch nicht – siehe Stufenplan.
+> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Seit Auftrag 11 läuft die Kette GESCHICHTE → VIDEO bis zum fertigen MP4. Getestet ist sie mit einer einzigen 13,7-s-Testgeschichte; ein ganzer Film (über 15 s) ist gesperrt, bis der Nutzer ihn freigibt – siehe [docs/13](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md).
 
 ## Erster Film: „Drei Wesen“ (30 s)
 
@@ -73,7 +73,8 @@ python qa/stilvergleich.py qa/berichte/name                              # Endab
 Auftrag 11 – Geschichte → Video und Tests:
 
 ```bash
-$B -b --factory-startup -P skripte/13_geschichte_zu_video.py -- projekte/test_kette --stil STYLE_002 --lebendig deutlich   # ganze Kette, Sperre 15 s
+$B -b --factory-startup -P skripte/13_geschichte_zu_video.py -- projekte/test_kette --stil STYLE_002 --qualitaet sendung   # ganze Kette, Sperre 15 s
+$B -b --factory-startup -P skripte/13_geschichte_zu_video.py -- projekte/test_kette_deutlich --stil STYLE_002 --qualitaet sendung --lebendig deutlich
 $B -b --factory-startup -P skripte/14_gang_pruefen.py [-- --bilder]       # alte Gänge unverändert, neue ohne Springen/Schweben/Eintauchen
 python qa/alle_tests.py                                                   # alle Testskripte, Protokoll qa/berichte/alle_tests.md
 python qa/testinventar.py                                                 # welche Tests es gibt, Überschneidungen, Fehlerarten

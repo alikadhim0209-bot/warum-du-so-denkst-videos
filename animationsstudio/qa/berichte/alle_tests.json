@@ -1,0 +1,102 @@
+{
+ "zeitpunkt": "2026-11-29 15:23:25",
+ "git_stand": "18aab3c",
+ "tests": [
+  {
+   "test": "05 Szenenpruefung, 30 eingebaute Fehler",
+   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/05_pruefung_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "30 von 30",
+   "sekunden": 26.4,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "09 Figuren, Mimik, Gesten, Fingerabdruecke",
+   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/09_figuren_und_mimik_pruefen.py -- --ohne-bilder",
+   "rueckgabe": 0,
+   "ergebnis": "26 von 26",
+   "sekunden": 10.3,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "14 Gangarten (alt unveraendert, neu mit Grenzen)",
+   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/14_gang_pruefen.py",
+   "rueckgabe": 0,
+   "ergebnis": "33 von 33",
+   "sekunden": 3.2,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "15 Schauplatz-Fingerabdruecke (neuer Code)",
+   "befehl": "/opt/blender/blender -b --factory-startup -P skripte/15_umgebung_fingerabdruck.py -- --aus qa/referenz/umgebung_fingerabdruck_a11.json --stufen True,voll,deutlich",
+   "rueckgabe": 0,
+   "ergebnis": "15 Fingerabdruecke geschrieben",
+   "sekunden": 4.4,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Umgebung unveraendert (alt gegen neu)",
+   "befehl": "/root/.horror-venv/bin/python qa/umgebung_unveraendert.py qa/referenz/umgebung_fingerabdruck_a10.json qa/referenz/umgebung_fingerabdruck_a11.json",
+   "rueckgabe": 0,
+   "ergebnis": "15 von 15",
+   "sekunden": 0.0,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Pruefwerkzeuge",
+   "befehl": "/root/.horror-venv/bin/python qa/selbsttest_pruefwerkzeuge.py",
+   "rueckgabe": 0,
+   "ergebnis": "49 von 49",
+   "sekunden": 4.4,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Stilbibliothek",
+   "befehl": "/root/.horror-venv/bin/python qa/stile_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "18 von 18",
+   "sekunden": 0.5,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Automatik (Geschichte -> Plan)",
+   "befehl": "/root/.horror-venv/bin/python qa/automatik_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "27 von 27",
+   "sekunden": 0.0,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Selbstkorrektur",
+   "befehl": "/root/.horror-venv/bin/python qa/selbstkorrektur_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "23 von 23",
+   "sekunden": 0.0,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Produktionskette (Bausteine)",
+   "befehl": "/root/.horror-venv/bin/python qa/kette_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "18 von 18",
+   "sekunden": 0.2,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Stilprofile = Messdaten",
+   "befehl": "/root/.horror-venv/bin/python werkzeuge/stilprofile_erzeugen.py --pruefen",
+   "rueckgabe": 0,
+   "ergebnis": "3 von 3",
+   "sekunden": 0.2,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Testinventar",
+   "befehl": "/root/.horror-venv/bin/python qa/testinventar.py",
+   "rueckgabe": 0,
+   "ergebnis": "TESTINVENTAR 243 Faelle, 147 Regeln, 56 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0",
+   "sekunden": 0.2,
+   "status": "ausgefuehrt"
+  }
+ ]
+}

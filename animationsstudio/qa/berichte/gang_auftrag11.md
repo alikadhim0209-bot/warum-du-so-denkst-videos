@@ -1,6 +1,6 @@
 # Gangarten – Pruefung Auftrag 11
 
-Ergebnis: **bestanden** (32 von 32)
+Ergebnis: **bestanden** (33 von 33)
 
 | Test | ok | Wert |
 |---|---|---|
@@ -36,6 +36,7 @@ Ergebnis: **bestanden** (32 von 32)
 | krampus_natur_rechts: gleiten_cm <= 0.5 | ja | 0.22 |
 | krampus_natur_rechts: ruck_cm <= 5.0 | ja | 3.26 |
 | krampus_natur_rechts: schweben_cm <= 0.5 | ja | 0.0 |
+| Rennen: natuerlicher Weg ergibt in laufe() den Takt 3.0 Schritte/s | ja | 3.0 Schritte/s bei 2.40 m in 2 s |
 
 Kennzahlen der alten Aufrufe (zur Information, werden nicht bewertet – sie duerfen sich nur nicht veraendern):
 

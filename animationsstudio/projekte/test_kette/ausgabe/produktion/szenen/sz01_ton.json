@@ -1,0 +1,73 @@
+{
+ "szene": "sz01",
+ "bild0": 1,
+ "bild1": 221,
+ "ereignisse": [
+  {
+   "t": 0.0,
+   "bild": 1,
+   "art": "atmo",
+   "name": "winter_nacht"
+  },
+  {
+   "bild": 23,
+   "t": 0.733,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 43,
+   "t": 1.4,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 64,
+   "t": 2.1,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 84,
+   "t": 2.767,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 101,
+   "t": 3.333,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 143,
+   "t": 4.733,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 162,
+   "t": 5.367,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 182,
+   "t": 6.033,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 201,
+   "t": 6.667,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  },
+  {
+   "bild": 221,
+   "t": 7.333,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen"
+  }
+ ]
+}

@@ -284,6 +284,16 @@ def main():
             bildstreifen(name, rig, bilder, ziel, clip=(max(1, a - 15), min(160, ende + 20), os.path.join(WURZEL, "docs", "clips", f"13_gang_{name}.mp4")))
             ergebnis["neu"][name]["bildstreifen"] = os.path.relpath(ziel, WURZEL)
         print("NEU", name, json.dumps(k), flush=True)
+    # Rennen: natuerlicher_weg() muss mit derselben Schrittlaenge rechnen wie laufe() (Korrektur Auftrag 11: vorher 27 statt 42 Grad,
+    # das Kind waere mit 2,0 statt 3,0 Schritten/s gerannt). Rennen hat weiter keinen Anlauf und keinen Stopp.
+    neue_szene("n_rennen")
+    k = kind(-1.0, outfit="klassik")
+    weg = bewegung.natuerlicher_weg(k, 2.0, "AN_Rennen", weich=False)
+    r = bewegung.laufe(k, -1.0, -1.0 + weg, 10, 70, aktion="AN_Rennen")
+    soll = bewegung.SCHRITTE_PRO_S["AN_Rennen"]
+    ergebnis["neu"]["rennen_natuerlicher_weg"] = {"weg_m": round(weg, 3), "laufe": {kk: v for kk, v in r.items() if kk != "streifen"}}
+    tests.append({"test": f"Rennen: natuerlicher Weg ergibt in laufe() den Takt {soll} Schritte/s", "ok": abs(r["schritte_pro_s"] - soll) <= 0.05,
+                  "info": f"{r['schritte_pro_s']} Schritte/s bei {weg:.2f} m in 2 s"})
     ergebnis["tests"] = tests
     ok = all(t["ok"] for t in tests)
     ergebnis["ergebnis"] = "bestanden" if ok else "durchgefallen"

@@ -17,3 +17,11 @@ projekte/*/vorab_*.mp4
 projekte/*/szenen_*/*.blend
 projekte/*/ton_*.wav
 projekte/*/standbilder_*/
+# Kette Geschichte -> Video (Auftrag 11): Einzelbilder, Mischung, Einzelspuren und die Kopie des Testvideos lassen sich mit
+# skripte/13_geschichte_zu_video.py neu erzeugen (das Testvideo selbst liegt in ausgabe/, die Stimme bleibt fuer gleiche Zeiten im Repository)
+projekte/*/ausgabe/produktion/bilder_*/
+projekte/*/ausgabe/produktion/spuren/
+projekte/*/ausgabe/produktion/ton.wav
+projekte/*/ausgabe/produktion/video*.mp4
+# Testsequenz "deutlich": die Stimme ist eine Kopie aus projekte/test_kette (gleicher Sprechtext)
+projekte/test_kette_deutlich/ausgabe/produktion/stimme.wav

@@ -1,0 +1,99 @@
+{
+ "projekt": "projekte/test_kette",
+ "korrekturen": [
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "zur Figur schieben und weiten"
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "zur Figur schieben und weiten"
+  },
+  {
+   "runde": 3,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "zur Figur schieben und weiten"
+  }
+ ],
+ "ergebnis": "durchgefallen",
+ "kontrolle": {
+  "fehler": 1,
+  "hinweise": 2,
+  "befunde": [
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 4.6,
+    "bis_s": 4.67
+   },
+   {
+    "regel": "anschnitt_stehend",
+    "urteil": "FEHLER",
+    "szene": "sz02",
+    "figur": "RG_Erzaehler",
+    "von_s": 11.0,
+    "bis_s": 13.7
+   },
+   {
+    "regel": "kopffreiheit",
+    "urteil": "HINWEIS",
+    "szene": "sz02",
+    "figur": "RG_Erzaehler",
+    "von_s": 11.0,
+    "bis_s": 13.7
+   }
+  ]
+ },
+ "kontakt_ton": [
+  {
+   "szene": "sz01",
+   "zeit_s": 4.73,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.37,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.03,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.67,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 7.33,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0
+  }
+ ]
+}

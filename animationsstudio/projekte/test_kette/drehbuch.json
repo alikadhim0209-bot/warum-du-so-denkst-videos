@@ -1,0 +1,112 @@
+{
+ "format": "drehbuch/1",
+ "titel": "test_kette",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf",
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Mia"
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "beats": [
+    {
+     "text": "Mia ging langsam über den verschneiten Hof.",
+     "dauer_s": 3.72,
+     "aktionen": [
+      {
+       "art": "gehen",
+       "figur": "kind",
+       "richtung": "rechts"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort winterhof_nacht: winterhof_nacht 3",
+      "Mia: gehen (ging)"
+     ]
+    },
+    {
+     "text": "Da stampfte der Krampus heran und brüllte.",
+     "dauer_s": 3.72,
+     "aktionen": [
+      {
+       "figur": "krampus",
+       "art": "erscheinen"
+      },
+      {
+       "figur": "krampus",
+       "art": "bewegen",
+       "richtung": "links"
+      },
+      {
+       "figur": "krampus",
+       "art": "geste",
+       "name": "Bruellen"
+      }
+     ],
+     "ausdruecke": {
+      "krampus": "bruellen"
+     },
+     "ton": [
+      "stampfen"
+     ],
+     "begruendung": [
+      "Krampus erscheint: krampus",
+      "Krampus: bewegen (stampfte)",
+      "Krampus: Bruellen (brüllte, brüllt)",
+      "Krampus Mimik bruellen (brüllte)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sz02",
+   "ort": "kinderzimmer_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind"
+   ],
+   "beats": [
+    {
+     "text": "Später lag Mia in ihrem Zimmer im Bett.",
+     "dauer_s": 4.14,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort kinderzimmer_nacht: kinderzimmer_nacht 7"
+     ]
+    },
+    {
+     "text": "Etwas klopfte ans Fenster.",
+     "dauer_s": 2.47,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [
+      "klopfen"
+     ],
+     "begruendung": []
+    }
+   ]
+  }
+ ]
+}

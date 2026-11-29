@@ -41,6 +41,9 @@ def ergebnis(text):
     m = re.findall(r"(\d+)\s+von\s+(\d+)", text)
     if m:
         return f"{m[-1][0]} von {m[-1][1]}"
+    m = re.findall(r"^FINGERABDRUCK \S+ \S+ [0-9a-f]{16}", text, re.M)          # skripte/15: eine Zeile je Schauplatz und Stufe
+    if m:
+        return f"{len(m)} Fingerabdruecke geschrieben"
     m = re.findall(r"STYLE_\d{3}: stimmt mit den Messdaten", text)
     if m:
         return f"{len(m)} von 3"

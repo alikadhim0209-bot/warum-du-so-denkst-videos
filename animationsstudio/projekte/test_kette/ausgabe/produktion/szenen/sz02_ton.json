@@ -1,0 +1,18 @@
+{
+ "szene": "sz02",
+ "bild0": 222,
+ "bild1": 411,
+ "ereignisse": [
+  {
+   "t": 7.367,
+   "bild": 222,
+   "art": "atmo",
+   "name": "zimmer_nacht"
+  },
+  {
+   "bild": 322,
+   "t": 10.7,
+   "art": "klopfen"
+  }
+ ]
+}

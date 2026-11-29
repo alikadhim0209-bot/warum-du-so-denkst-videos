@@ -2,7 +2,10 @@
 jeder Schritt ruft ein bestehendes Modul oder Werkzeug auf und traegt Ergebnis, Dauer und Dateien in PROJEKT/ausgabe/produktion.json ein.
 
     blender -b --factory-startup -P skripte/13_geschichte_zu_video.py -- PROJEKT [--stil STYLE_002] [--runden 5] [--qualitaet entwurf]
-            [--bis-sekunden 15] [--vollfilm-freigegeben] [--lebendig voll] [--ohne-render]
+            [--bis-sekunden 15] [--vollfilm-freigegeben] [--lebendig voll|deutlich] [--ohne-render]
+
+--lebendig: ausdruecklich angegeben gilt die Stufe fuer ALLE Szenen dieses Laufs; ohne Angabe gilt der Wert je Szene im Drehbuch
+(Standard "voll"). Bis Lauf 3 von Auftrag 11 hatte der Drehbuchwert Vorrang, --lebendig deutlich blieb dadurch wirkungslos.
 
 SPERRE (Auftrag 11, Regel 7): Ohne --vollfilm-freigegeben werden hoechstens --bis-sekunden (Standard 15 s) gerendert und
 zusammengebaut – ein ganzer Film braucht die Freigabe des Nutzers. Das Ergebnis heisst dann video_test.mp4.
@@ -51,7 +54,7 @@ FPS = produktion.FPS
 def argumente():
     a = _pfad.argumente()
     out = {"projekt": os.path.abspath(a[0]), "stil": "STYLE_002", "runden": 5, "qualitaet": "entwurf", "bis_sekunden": produktion.SPERRE_SEKUNDEN,
-           "vollfilm": "--vollfilm-freigegeben" in a, "lebendig": "voll", "render": "--ohne-render" not in a}
+           "vollfilm": "--vollfilm-freigegeben" in a, "lebendig": "voll", "lebendig_ausdruecklich": "--lebendig" in a, "render": "--ohne-render" not in a}
     for k, typ in (("stil", str), ("runden", int), ("qualitaet", str), ("bis-sekunden", float), ("lebendig", str)):
         if f"--{k}" in a:
             out[k.replace("-", "_")] = typ(a[a.index(f"--{k}") + 1])
@@ -106,7 +109,8 @@ def baue_alle(plan, d, korr, aus, prod, render_bis=None, qualitaet="entwurf"):
         aussehen = [m for m in meldungen if "Fingerabdruck" in m or "Aussehen weicht" in m]
         szenen[sp["id"]] = {"pruefung": e["ergebnis"], "fehler": meldungen, "fingerabdruecke_unveraendert": not aussehen, "rigs": info["rigs"],
                             "toene": len(info["toene"]), "schritt_toene_gemessen": sum(1 for t in info["toene"] if t.get("quelle") == "Fussaufsatz gemessen"),
-                            "licht": info["ort"].get("licht") or info["ort"].get("stimmung"), "wetter": sp.get("wetter"), "lebendig": sp.get("lebendig")}
+                            "licht": info["ort"].get("licht") or info["ort"].get("stimmung"), "wetter": sp.get("wetter"), "lebendig": sp.get("lebendig"),
+                            "lebendig_quelle": sp.get("lebendig_quelle")}
         vermessungen[sp["id"]] = v
         rigs_je[sp["id"]] = info["rigs"]
         if render_bis is not None:                                  # Kontrollrunde: Storyboard und Bilder dieser Szene
@@ -177,8 +181,9 @@ def main():
     # 4 + 5 -----------------------------------------------------------------
     d_t = produktion.zeitplan(d, zeiten)
     plan = planung.plane(d_t, profil)
-    for sz, sp in zip(d_t["szenen"], plan["szenen"]):
-        sp["lebendig"] = sz.get("lebendig") or arg["lebendig"]
+    stufen = produktion.lebendig_je_szene(d_t, arg["lebendig"], arg["lebendig_ausdruecklich"])   # Fehler aus Lauf 2/3 behoben, siehe dort
+    for sp in plan["szenen"]:
+        sp["lebendig"], sp["lebendig_quelle"] = stufen[sp["id"]]["lebendig"], stufen[sp["id"]]["quelle"]
     json.dump(plan, open(os.path.join(aus, "plan.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     abw = round(plan["kennzahlen"]["dauer_s"] - zeiten["dauer_s"], 3)
     log.schritt(4, "Szenen planen", "ok", einstellungen=plan["kennzahlen"]["einstellungen"], dauer_s=plan["kennzahlen"]["dauer_s"],
@@ -208,7 +213,8 @@ def main():
                                                                                      for sp in plan["szenen"]})
     log.schritt(7, "Kamera und Licht planen", "ok", einstellungen={sp["id"]: [f"E{e['nr']} {e['groesse']}/{e['ziel']}/{e['bewegung']}" for e in sp["einstellungen"]]
                                                                 for sp in plan["szenen"]},
-                licht={k: {"lebendig": v["lebendig"], "wetter": v["wetter"]} for k, v in szenen.items()}, hinweis="Licht kommt aus dem Schauplatz (keine eigene Lichtplanung)")
+                licht={k: {"lebendig": v["lebendig"], "quelle": v["lebendig_quelle"], "wetter": v["wetter"]} for k, v in szenen.items()},
+                hinweis="Licht kommt aus dem Schauplatz (keine eigene Lichtplanung)")
     log.schritt(8, "Pruefen und korrigieren", "ok", runden=runden, selbstkorrektur=sk.bericht())
     # Kontrollrunde mit dem besten gemessenen Stand: bauen, messen, Storyboard, rendern ---------------------------------------
     gesamt = plan["szenen"][-1]["bild1"]
