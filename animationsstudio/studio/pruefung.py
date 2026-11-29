@@ -80,7 +80,11 @@ def pruefe_figuren(szene, stilname="folklore_horror"):
         if abs(abs(rig.scale.x) - rig.scale.z) > 1e-4 or abs(rig.scale.z - rig.scale.y) > 1e-4:
             m.append(("fehler", f"Figur {name}: ungleichmaessig skaliert {tuple(round(v, 3) for v in rig.scale)} (verzerrte Proportionen)"))
         teile = figur.teile(rig)
-        vorlage = manifest.get(rig.get("studio_vorlage", name))
+        eintrag = manifest.get(rig.get("studio_vorlage", name)) or {}
+        soll_fp = (eintrag.get("outfits") or {}).get(rig.get("outfit", ""), eintrag.get("fingerabdruck") if not eintrag.get("outfits") else None)
+        vorlage = {"fingerabdruck": soll_fp} if soll_fp else None
+        if rig.get("outfit") not in figur.KLEIDUNG:
+            m.append(("fehler", f"Figur {name}: Outfit '{rig.get('outfit')}' gibt es nicht im Kleiderschrank"))
         if vorlage:
             # Formvergleich im Ruhezustand: lokale Meshdaten und Farben, unabhaengig von Pose und Ort
             fp = bibliothek.fingerabdruck([_umbenannt(t, name, rig.get("studio_vorlage", name)) for t in teile])

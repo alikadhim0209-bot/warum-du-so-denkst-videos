@@ -39,6 +39,18 @@ Die Regeln für Text und Erzählformel stehen weiterhin in `.claude/skills/horro
 | Beine und Schuhe | zusammen 0,24 H | `#1f2638`, `#101010` | (g) |
 | Bodenschatten | weiche Ellipse | Schwarz, 35 % | (s) |
 
+**Kleidung – Vorgabe vom 29.11.2026:** Die Tabelle oben beschreibt Maße und das Outfit der Referenzen. Körper, Kopf und Gesicht bleiben für immer so. Die **Kleidung** der eigenen Hauptfigur ist eine andere und kommt aus dem Kleiderschrank (`studio/figur.py`, `KLEIDUNG`; Übersicht `bilder/B04_kleiderschrank.png`):
+
+| Kürzel | Outfit | Stand |
+|---|---|---|
+| `rotkapuze` | roter Kapuzenpulli, dunkles Wuschelhaar, dunkle Hose, helle Turnschuhe | **Standard** |
+| `regen` | petrolfarbene Regenjacke mit Kapuze, gelbe Gummistiefel | wählbar |
+| `ringel` | Ringelpulli mit Latzhose, rotes Haar | wählbar |
+| `kappe` | grüne Weste über grauem Kapuzenpulli, orange Schirmmütze | wählbar |
+| `klassik` | Bommelmütze, Schal, Mantel wie in den Referenzen | nur zum Vergleich |
+
+Innerhalb eines Videos wechselt die Kleidung nicht; die Szenenprüfung vergleicht jedes Outfit mit seinem Fingerabdruck.
+
 ### Nebenfiguren
 
 - Gleicher Baukasten, andere Kopfbedeckung, Hautfarbe und Kleidung. (s)
@@ -51,6 +63,8 @@ Die Regeln für Text und Erzählformel stehen weiterhin in `.claude/skills/horro
 - Überlang: 8–9 Köpfe hoch, lange dünne Arme und Finger. (s)
 - Eigene Fortbewegung je Monster (hüpfen, gleiten, kriechen). (s)
 - In der Großaufnahme bildfüllend, mit Staubpartikeln und Lichtschein. (s)
+- **Gesichtszüge immer ausgearbeitet (Vorgabe vom 29.11.2026):** Augenringe mit Tränensäcken, Stirn- und Zornesfalten, Falten von der Nase zum Mund, Fältchen am Augenwinkel. Dazu je Monster mindestens ein eigenes Merkmal – Narbe, Warzen, Risse, Zähne. Ein glattes Monstergesicht gilt als unfertig.
+- **Vorhandene Monster** (`studio/monster.py`, Übersicht `bilder/B05_monster_uebersicht.jpg`): Mittagsfrau, Krampus, Nachtkrapp.
 
 ## 2. Modellierungsstil
 

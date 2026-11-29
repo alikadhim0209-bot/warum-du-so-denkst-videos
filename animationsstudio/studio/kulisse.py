@@ -20,7 +20,7 @@ def _k():
 
 def boden(hexfarbe, name="Boden", licht_anteil=1.0):
     """Echter Buehnenboden (liegt flach). Lampen zeichnen darauf Lichtinseln, Figuren stehen darauf."""
-    mat = material.papier(f"Boden_{name}", hexfarbe, licht=licht_anteil, dunst=0.0)
+    mat = material.papier(f"Boden_{name}", hexfarbe, licht=licht_anteil, dunst=0.0, boden=1.0)
     v = -konfig.KAMERA_ABSTAND + 0.2
     return formen.bodenflaeche(naming.name("EN", "Boden", name), [(-300, v), (300, v), (300, 400), (-300, 400)], mat, 0.0, _k())
 
@@ -54,11 +54,21 @@ def sterne(anzahl=420, seed=7, hexfarbe="#dfe6f5"):
     return obj
 
 
-def mond(x=14.0, z=60.0, radius=4.0, hexfarbe="#e9edf2"):
+def mond(x=14.0, z=60.0, radius=4.0, hexfarbe="#e9edf2", scheinfarbe="#8fa3c8", schein_staerke=0.35, name="Mond"):
+    """Mond oder Sonne am Himmel (leuchtende Scheibe mit Schein)."""
     y = konfig.TIEFE["himmel"] - 2.0
-    obj = formen.flaeche("EN_Mond", formen.kreis(radius, 64), material.leucht("Mond", hexfarbe, 1.0), (x, y, z), _k())
+    obj = formen.flaeche(f"EN_{name}", formen.kreis(radius, 64), material.leucht(name, hexfarbe, 1.0), (x, y, z), _k())
     obj["schwebt_erlaubt"] = True
-    licht.schein("Mond", x, z, radius * 4.5, "#8fa3c8", 0.35, tiefe=y - 0.5, haerte=2.5)["schwebt_erlaubt"] = True
+    licht.schein(name, x, z, radius * 4.5, scheinfarbe, schein_staerke, tiefe=y - 0.5, haerte=2.5)["schwebt_erlaubt"] = True
+    return obj
+
+
+def flocken(name="Schnee", anzahl=160, tiefe=-1.0, breite=7.0, hoehe=6.0, radius=0.022, hexfarbe="#e6ecf6", seed=1):
+    """Schwebende Teilchen in einer Tiefenebene (Schnee, Staub, Glühwürmchen) als ein Objekt."""
+    rnd = random.Random(seed)
+    kreise = [formen.kreis(radius * rnd.uniform(0.5, 1.5), 16, rnd.uniform(-breite / 2, breite / 2), rnd.uniform(0.05, hoehe)) for _ in range(anzahl)]
+    obj = formen.flaechen(naming.name("FX", "Teilchen", name), kreise, material.leucht(f"Teilchen_{name}", hexfarbe, 0.9), (0.0, tiefe, 0.0), _szene.sammlung("COL_Effekte"))
+    obj["schwebt_erlaubt"] = True
     return obj
 
 
@@ -83,6 +93,25 @@ def silhouette(name, hexfarbe, tiefe, hoehe, art="huegel", seed=1, sockel=0.0, b
     pts.append((breite / 2, -0.5))
     mat = material.papier(f"Sil_{name}", hexfarbe, licht=0.0)
     return formen.flaeche(naming.name("EN", "Silhouette", name), pts[::-1], mat, (0.0, tiefe, 0.0), _k())
+
+
+def kornfeld(name, tiefe, hoehe=1.0, farbe="#d9b34c", farbe_dunkel="#b58e30", breite=None, abstand=0.055, seed=1):
+    """Getreidefeld als Ebene: dichter Sockel, darueber einzelne Halme mit Aehren."""
+    rnd = random.Random(seed)
+    k = (konfig.KAMERA_ABSTAND + tiefe) / konfig.KAMERA_ABSTAND
+    breite = breite or 9.5 * k
+    nm = lambda t: naming.name("EN", "Korn", name, teil=t)
+    sockel = formen.flaeche(nm("Sockel"), formen.rechteck(breite, hoehe * 0.70 + 0.5, 0.0, (hoehe * 0.70 - 0.5) / 2), material.papier(f"Korn_{name}_Sockel", farbe_dunkel), (0.0, tiefe, 0.0), _k())
+    halme, aehren = [], []
+    x = -breite / 2
+    while x < breite / 2:
+        neig, h = rnd.uniform(-0.09, 0.09) * hoehe, hoehe * rnd.uniform(0.80, 1.08)
+        halme.append(formen.band([(x, hoehe * 0.40), (x + neig * 0.45, h * 0.78), (x + neig, h)], 0.016, 0.009))
+        aehren.append(formen.blatt(0.17, 0.05, x + neig * 1.12, h + 0.055, 90 - neig / hoehe * 220))
+        x += abstand * k * rnd.uniform(0.7, 1.3)
+    licht._haenge_an(formen.flaechen(nm("Halme"), halme, material.papier(f"Korn_{name}_Halm", farbe_dunkel), (0.0, tiefe - 0.01, 0.0), _k()), sockel)
+    licht._haenge_an(formen.flaechen(nm("Aehren"), aehren, material.papier(f"Korn_{name}_Aehre", farbe), (0.0, tiefe - 0.02, 0.0), _k()), sockel)
+    return sockel
 
 
 def _teil(name, pts, mat, x, tiefe, z=0.0, eltern=None, versatz_y=0.0):

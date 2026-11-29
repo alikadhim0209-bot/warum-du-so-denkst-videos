@@ -5,3 +5,5 @@ projekte/*/render/
 qa/berichte/*.png
 # Standbilder aus fremden Referenzvideos bleiben lokal (oeffentliches Repository)
 docs/bilder_referenz/
+docs/bilder/M_*.png
+projekte/_stilprobe/*_cycles.png

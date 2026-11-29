@@ -10,6 +10,10 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 
 *Stilprobe: aus den Bibliotheken gebaut und in Blender gerendert (links Totale, rechts nach dem Kamerasprung). Ein Funktionsnachweis, noch kein fertiges Bild.*
 
+![Monster](docs/bilder/B05_monster_uebersicht.jpg)
+
+*Die ersten drei Monster: Mittagsfrau, Krampus und Nachtkrapp – oben mit der Hauptfigur als Maßstab, unten in der Großaufnahme. Standfiguren, noch ohne Bewegung.*
+
 ## Dokumentation
 
 | Datei | Inhalt |
@@ -34,6 +38,8 @@ $B -b --factory-startup -P skripte/02_figurenblatt.py                    # Figur
 $B -b --factory-startup -P skripte/03_stilprobe.py                       # Testszene bauen, prüfen, rendern
 $B -b --factory-startup -P skripte/05_pruefung_selbsttest.py             # prüft die Prüfung (18 eingebaute Fehler)
 $B -b projekte/_stilprobe/stilprobe.blend -P skripte/04_szene_pruefen.py -- --stufe Animation
+$B -b --factory-startup -P skripte/06_kleiderschrank.py                  # alle Outfits der Hauptfigur
+$B -b --factory-startup -P skripte/07_monsterblatt.py                    # Monster in Szene: Ganzkörper und Großaufnahme
 
 python qa/videometrik.py  VIDEO.mp4 --out qa/berichte --tag name         # fertiges Video vermessen
 python qa/audiometrik.py  VIDEO.mp4 --out qa/berichte --tag name
@@ -46,10 +52,10 @@ Die Messwerkzeuge brauchen Python 3 mit `numpy`, `opencv-python-headless` und `s
 
 | Bereich | Stand |
 |---|---|
-| Paket `studio/` | 14 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett und 7 Gesichtsausdrücken, 5 Bewegungen, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
-| Bibliotheken `bibliothek/` | 67 Materialien, Hauptfigur, 5 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge und Ton noch leer |
+| Paket `studio/` | 15 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett, 7 Gesichtsausdrücken und 5 Outfits, 3 Monster, 5 Bewegungen, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
+| Bibliotheken `bibliothek/` | Materialien, Hauptfigur mit Kleiderschrank, 3 Monster, 5 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge und Ton noch leer |
 | Qualitätssicherung `qa/` | Szenenprüfung (9 Prüfungen), Selbsttest 18 von 18, Endabnahme gegen Referenzbereiche |
-| Belege | [Figurenblatt](docs/bilder/B01_figurenblatt.png), [Bewegungstest](projekte/_stilprobe/bewegungstest.mp4), [Bildstreifen](docs/bilder/B03_bewegungstest_bildstreifen.jpg), [Farbskript](docs/bilder/A01_farbskript_referenzen_vs_bisher.png) |
+| Belege | [Kleiderschrank](docs/bilder/B04_kleiderschrank.png), [Monster](docs/bilder/B05_monster_uebersicht.jpg), [Figurenblatt](docs/bilder/B01_figurenblatt.png), [Bewegungstest](projekte/_stilprobe/bewegungstest.mp4), [Bildstreifen](docs/bilder/B03_bewegungstest_bildstreifen.jpg), [Farbskript](docs/bilder/A01_farbskript_referenzen_vs_bisher.png) |
 
 ## Verhältnis zum `/horror`-Befehl
 

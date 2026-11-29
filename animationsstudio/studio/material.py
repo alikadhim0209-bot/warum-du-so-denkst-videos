@@ -90,6 +90,7 @@ def papier_gruppe():
     _socket(g, "Licht", "INPUT", "NodeSocketFloat", 1.0)
     _socket(g, "Leuchten", "INPUT", "NodeSocketFloat", 0.0)
     _socket(g, "Dunst", "INPUT", "NodeSocketFloat", 1.0)
+    _socket(g, "Boden", "INPUT", "NodeSocketFloat", 0.0)
     N, L = g.nodes, g.links
     gi, go = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
     sl = N.new("ShaderNodeGroup"); sl.node_tree = licht
@@ -109,6 +110,11 @@ def papier_gruppe():
     k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; L.new(inv.outputs[0], k.inputs[0]); L.new(gi.outputs["Licht"], k.inputs[1])
     dcol = _mix_farbe(N, "MIX"); dcol.inputs[6].default_value = (0, 0, 0, 1); L.new(k.outputs[0], dcol.inputs[0]); L.new(gi.outputs["Farbe"], dcol.inputs[7])
     dif = N.new("ShaderNodeBsdfDiffuse"); dif.inputs["Roughness"].default_value = 1.0; L.new(dcol.outputs[2], dif.inputs["Color"])
+    # Feste Normale statt der Mesh-Normale: aufrechte Papierflaechen zeigen zur Kamera (-Y), der Boden nach oben (+Z).
+    # So bleibt das Lampenlicht gleichmaessig, auch wenn ein Umriss schmale Splitterdreiecke enthaelt.
+    nrm = N.new("ShaderNodeMix"); nrm.data_type = "VECTOR"; nrm.clamp_factor = True
+    nrm.inputs[4].default_value = (0.0, -1.0, 0.0); nrm.inputs[5].default_value = (0.0, 0.0, 1.0)
+    L.new(gi.outputs["Boden"], nrm.inputs[0]); L.new(nrm.outputs[1], dif.inputs["Normal"])
     # Eigenleuchten (Fenster, Displays, Monsteraugen): Farbe x Leuchten, unabhaengig vom Szenenlicht
     em2 = N.new("ShaderNodeEmission"); L.new(gi.outputs["Farbe"], em2.inputs["Color"]); L.new(_nur_kamera(N, L, gi.outputs["Leuchten"]), em2.inputs["Strength"])
     a1 = N.new("ShaderNodeAddShader"); L.new(em.outputs[0], a1.inputs[0]); L.new(dif.outputs[0], a1.inputs[1])
@@ -140,7 +146,7 @@ def _leeres_material(name):
     return m, True
 
 
-def papier(name, hexfarbe, licht=1.0, leuchten=0.0, dunst=1.0):
+def papier(name, hexfarbe, licht=1.0, leuchten=0.0, dunst=1.0, boden=0.0):
     """Mattes Papiermaterial MA_Papier_<Name>. `licht` = wie stark echte Lampen wirken, `leuchten` = Eigenleuchten."""
     voll = naming.name("MA", "Papier", name)
     alt = bpy.data.materials.get(voll)
@@ -156,8 +162,59 @@ def papier(name, hexfarbe, licht=1.0, leuchten=0.0, dunst=1.0):
         gr.inputs["Licht"].default_value = licht
         gr.inputs["Leuchten"].default_value = leuchten
         gr.inputs["Dunst"].default_value = dunst
+        gr.inputs["Boden"].default_value = boden
         m.diffuse_color = stil.farbe(hexfarbe)        # Farbe in der Arbeitsansicht (Workbench)
         m["stil_hex"] = hexfarbe
+    return m
+
+
+def _maske_uv(N, L, form, haerte, mitte=0.5):
+    """Maske 0..1 aus den UV-Koordinaten: 'kreis' (0 Mitte -> 1 Rand), 'hoch' (0 unten -> 1 oben), 'quer' (0 links -> 1 rechts)."""
+    tc = N.new("ShaderNodeTexCoord")
+    if form == "kreis":
+        sub = N.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"; sub.inputs[1].default_value = (0.5, mitte, 0.0); L.new(tc.outputs["UV"], sub.inputs[0])
+        ln = N.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; L.new(sub.outputs[0], ln.inputs[0])
+        r = N.new("ShaderNodeMath"); r.operation = "MULTIPLY"; r.use_clamp = True; r.inputs[1].default_value = 2.0; L.new(ln.outputs["Value"], r.inputs[0])
+        quelle = r.outputs[0]
+    else:
+        sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["UV"], sep.inputs[0])
+        kl = N.new("ShaderNodeMath"); kl.operation = "MINIMUM"; kl.use_clamp = True; kl.inputs[1].default_value = 1.0
+        L.new(sep.outputs["Y" if form == "hoch" else "X"], kl.inputs[0])
+        quelle = kl.outputs[0]
+    p = N.new("ShaderNodeMath"); p.operation = "POWER"; p.inputs[1].default_value = haerte; L.new(quelle, p.inputs[0])
+    return p.outputs[0]
+
+
+def verlauf(name, hex_a, hex_b, form="kreis", haerte=1.0, licht=1.0, leuchten=0.0, dunst=1.0, mitte=0.5):
+    """Papier mit Farbverlauf MA_Verlauf_<Name>: von hex_a (Mitte / unten / links) nach hex_b (Rand / oben / rechts)."""
+    voll = naming.name("MA", "Verlauf", name)
+    m, neu = _leeres_material(voll)
+    if neu:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        maske = _maske_uv(N, L, form, haerte, mitte)
+        mix = _mix_farbe(N, "MIX"); mix.inputs[6].default_value = stil.farbe(hex_a); mix.inputs[7].default_value = stil.farbe(hex_b); L.new(maske, mix.inputs[0])
+        gr = N.new("ShaderNodeGroup"); gr.node_tree = papier_gruppe(); gr.name = "Papier"
+        L.new(mix.outputs[2], gr.inputs["Farbe"])
+        gr.inputs["Licht"].default_value = licht; gr.inputs["Leuchten"].default_value = leuchten; gr.inputs["Dunst"].default_value = dunst
+        out = N.new("ShaderNodeOutputMaterial"); L.new(gr.outputs["Shader"], out.inputs["Surface"])
+        m.diffuse_color = stil.farbe(hex_a); m["stil_hex"] = f"{hex_a}>{hex_b}"
+    return m
+
+
+def fleck(name, hexfarbe, deckkraft=0.6, haerte=1.5):
+    """Weicher, halbdurchsichtiger Farbfleck MA_Fleck_<Name> (Augenhoehlen, Wangenschatten, Schmutz): Mitte deckend, Rand auslaufend."""
+    voll = naming.name("MA", "Fleck", name)
+    m, neu = _leeres_material(voll)
+    if neu:
+        N, L = m.node_tree.nodes, m.node_tree.links
+        maske = _maske_radial(N, L, haerte)
+        k = N.new("ShaderNodeMath"); k.operation = "MULTIPLY"; k.name = "Deckkraft"; k.inputs[1].default_value = deckkraft; L.new(maske, k.inputs[0])
+        gr = N.new("ShaderNodeGroup"); gr.node_tree = papier_gruppe(); gr.name = "Papier"
+        gr.inputs["Farbe"].default_value = stil.farbe(hexfarbe); gr.inputs["Licht"].default_value = 0.0
+        tr = N.new("ShaderNodeBsdfTransparent")
+        mix = N.new("ShaderNodeMixShader"); L.new(k.outputs[0], mix.inputs[0]); L.new(tr.outputs[0], mix.inputs[1]); L.new(gr.outputs["Shader"], mix.inputs[2])
+        out = N.new("ShaderNodeOutputMaterial"); L.new(mix.outputs[0], out.inputs["Surface"])
+        _durchsichtig(m); m["stil_hex"] = hexfarbe
     return m
 
 

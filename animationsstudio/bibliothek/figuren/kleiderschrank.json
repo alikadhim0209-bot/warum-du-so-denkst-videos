@@ -1,0 +1,87 @@
+{
+ "standard": "rotkapuze",
+ "outfits": {
+  "rotkapuze": {
+   "titel": "Roter Kapuzenpulli",
+   "kopf": "haare",
+   "hals": null,
+   "oberteil": "hoodie",
+   "schuhe": "sneaker",
+   "farben": {
+    "oberteil": "#c5362c",
+    "dunkel": "#9f2a22",
+    "aermel": "#b3312a",
+    "kordel": "#efe9dc",
+    "hose": "#27324a",
+    "schuh": "#ece7dc",
+    "sohle": "#a9a498",
+    "haar": "#3a2a20"
+   }
+  },
+  "regen": {
+   "titel": "Regenjacke mit Kapuze und Gummistiefeln",
+   "kopf": "kapuze",
+   "hals": null,
+   "oberteil": "regenjacke",
+   "schuhe": "stiefel",
+   "farben": {
+    "oberteil": "#1f6f78",
+    "dunkel": "#18565e",
+    "aermel": "#1b636b",
+    "knopf": "#efe9dc",
+    "hose": "#2a2f3a",
+    "schuh": "#e0b12e",
+    "sohle": "#b98f1f",
+    "haar": "#151515"
+   }
+  },
+  "ringel": {
+   "titel": "Ringelpulli mit Latzhose",
+   "kopf": "haare",
+   "hals": null,
+   "oberteil": "ringel",
+   "schuhe": "sneaker",
+   "farben": {
+    "oberteil": "#efe6d0",
+    "dunkel": "#27406e",
+    "aermel": "#efe6d0",
+    "latz": "#4a6a96",
+    "latz_dunkel": "#3b577d",
+    "knopf": "#e0b12e",
+    "hose": "#4a6a96",
+    "schuh": "#8a3b2b",
+    "sohle": "#e8e2d4",
+    "haar": "#b5562a"
+   }
+  },
+  "kappe": {
+   "titel": "Weste über Kapuzenpulli, Schirmmütze",
+   "kopf": "kappe",
+   "hals": null,
+   "oberteil": "weste",
+   "schuhe": "sneaker",
+   "farben": {
+    "oberteil": "#7b828c",
+    "dunkel": "#5f666f",
+    "aermel": "#747b85",
+    "kordel": "#efe9dc",
+    "weste": "#2f6b4f",
+    "weste_dunkel": "#25563f",
+    "kappe": "#d8782a",
+    "kappe_dunkel": "#b35f1c",
+    "hose": "#2b2f3a",
+    "schuh": "#ece7dc",
+    "sohle": "#a9a498",
+    "haar": "#151515"
+   }
+  },
+  "klassik": {
+   "titel": "Bommelmütze, Schal und Mantel (wie in den Referenzen)",
+   "kopf": "bommelmuetze",
+   "hals": "schal",
+   "oberteil": "mantel",
+   "schuhe": "schuh",
+   "farben": {}
+  }
+ }
+}

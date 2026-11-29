@@ -28,7 +28,7 @@ def kopf_groesser(sc, rig, cam):
     for n in ("CH_Erzaehler.Kopf", "CH_Erzaehler.Kopf_Kontur"):
         o = bpy.data.objects[n]; c = sum((v.co for v in o.data.vertices), o.data.vertices[0].co * 0) / len(o.data.vertices)
         for v in o.data.vertices: v.co = c + (v.co - c) * 1.15
-def mantel_umfaerben(sc, rig, cam): bpy.data.objects["CH_Erzaehler.Mantel"].data.materials[0] = material.papier("Falsch_Gruen", "#2f7a3c")
+def mantel_umfaerben(sc, rig, cam): bpy.data.objects["CH_Erzaehler.Oberteil"].data.materials[0] = material.papier("Falsch_Gruen", "#2f7a3c")
 def gesicht_veraendern(sc, rig, cam):
     for v in bpy.data.objects["FA_Erzaehler.Auge.L"].data.vertices: v.co.z += 0.03
 def verzerren(sc, rig, cam):
@@ -39,7 +39,7 @@ def kamera_kippen(sc, rig, cam): cam.rotation_euler = (math.radians(90), math.ra
 def glanzmaterial(sc, rig, cam):
     m = bpy.data.materials.new("MA_Papier_Glanz"); m.node_tree.nodes.clear()
     n = m.node_tree.nodes.new("ShaderNodeBsdfPrincipled"); o = m.node_tree.nodes.new("ShaderNodeOutputMaterial"); m.node_tree.links.new(n.outputs[0], o.inputs[0])
-    bpy.data.objects["CH_Erzaehler.Muetze"].data.materials[0] = m
+    bpy.data.objects["CH_Erzaehler.Oberteil"].data.materials[0] = m
 def schlagschatten(sc, rig, cam): [setattr(o.data, "use_shadow", True) for o in sc.objects if o.type == "LIGHT"]
 def querformat(sc, rig, cam): sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 def gleiten(sc, rig, cam):
@@ -52,18 +52,18 @@ def zwei_muender(sc, rig, cam):
     o = bpy.data.objects["FA_Erzaehler.Mund_O"]; o.hide_render = o.hide_viewport = False
 def keine_stimmung(sc, rig, cam): del sc["studio_stimmung"]
 def falscher_name(sc, rig, cam): bpy.data.objects["PR_Laterne_T.Mast"].name = "Cube.001"
-def flimmerlage(sc, rig, cam): bpy.data.objects["CH_Erzaehler.Arm_L"].location.y = bpy.data.objects["CH_Erzaehler.Mantel"].location.y
+def flimmerlage(sc, rig, cam): bpy.data.objects["CH_Erzaehler.Arm_L"].location.y = bpy.data.objects["CH_Erzaehler.Oberteil"].location.y
 def kamera_zu_weit(sc, rig, cam): cam.data.lens = 12.0; cam.data.animation_data_clear()
 
-FAELLE = [("Kopf 15 % größer (falsche Proportion)", kopf_groesser, "Figuren"), ("Mantel umgefärbt (Kleidung verändert)", mantel_umfaerben, "Figuren"),
+FAELLE = [("Kopf 15 % größer (falsche Proportion)", kopf_groesser, "Figuren"), ("Oberteil umgefärbt (Kleidung verändert)", mantel_umfaerben, "Figuren"),
           ("Auge verschoben (Gesicht verändert)", gesicht_veraendern, "Figuren"), ("Figur in die Höhe gezogen (verzerrt)", verzerren, "Figuren"),
           ("Laterne 40 cm angehoben (schwebt)", schweben, "Schwebende"), ("Bodenschatten gelöscht", schatten_weg, "Figuren"),
           ("Kamera 3 Grad gekippt", kamera_kippen, "Kamera"), ("Kamera viel zu weit (12 mm)", kamera_zu_weit, "Kamera"),
-          ("Glanz-Shader auf der Mütze", glanzmaterial, "Materialien"), ("Lampe wirft Schlagschatten", schlagschatten, "Licht"),
+          ("Glanz-Shader auf dem Oberteil", glanzmaterial, "Materialien"), ("Lampe wirft Schlagschatten", schlagschatten, "Licht"),
           ("Querformat 1920×1080", querformat, "Technik"), ("Figur gleitet ohne Gehbewegung", gleiten, "Bewegungen"),
           ("Bein um 95 Grad verdreht", gelenk, "Bewegungen"), ("Zweite Szenenlicht-Gruppe (uneinheitliches Licht)", doppeltes_licht, "Licht"),
           ("Zwei Münder gleichzeitig sichtbar", zwei_muender, "Figuren"), ("Keine Lichtstimmung gesetzt", keine_stimmung, "Licht"),
-          ("Objekt heißt 'Cube.001'", falscher_name, "Namenssystem"), ("Arm in gleicher Tiefe wie Mantel", flimmerlage, "Flimmergefahr")]
+          ("Objekt heißt 'Cube.001'", falscher_name, "Namenssystem"), ("Arm in gleicher Tiefe wie Oberteil", flimmerlage, "Flimmergefahr")]
 
 sc, rig, cam = baue()
 basis = pruefung.pruefe(sc, "Selbsttest")

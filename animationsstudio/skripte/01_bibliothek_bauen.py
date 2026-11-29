@@ -9,7 +9,7 @@ import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _pfad  # noqa
 import bpy
-from studio import konfig, stil, szene, material, figur, bewegung, kulisse, licht, kamera, bibliothek as bib
+from studio import konfig, stil, szene, material, figur, bewegung, kulisse, licht, kamera, monster, bibliothek as bib
 
 t0 = time.time()
 sc = szene.neue_szene("bibliothek")
@@ -48,9 +48,16 @@ bib.speichere("Materialien", alle_mats + gruppen)
 manifest["materialien"] = {m.name: m.get("stil_hex", "") for m in alle_mats}
 
 # ---------------------------------------------------------------- 2 Figuren + 3 Gesichter
+outfits = {}
+for o_name in figur.KLEIDUNG:                                  # jedes Outfit einmal bauen, Fingerabdruck merken, wieder entfernen
+    probe = figur.baue_hauptfigur("Erzaehler", outfit=o_name, mit_schatten=False)
+    outfits[o_name] = bib.fingerabdruck(figur.teile(probe))
+    for o in figur.teile(probe) + [probe]:
+        bpy.data.objects.remove(o)
 rig = figur.baue_hauptfigur("Erzaehler")
 teile = figur.teile(rig)
-manifest["figuren"] = {"Erzaehler": {"fingerabdruck": bib.fingerabdruck(teile), "masse": figur.masse(rig), "teile": len(teile), "ausdruecke": sorted(figur.AUSDRUECKE)}}
+manifest["figuren"] = {"Erzaehler": {"standard_outfit": figur.STANDARD_KLEIDUNG, "outfits": outfits, "masse": figur.masse(rig), "teile": len(teile), "ausdruecke": sorted(figur.AUSDRUECKE)}}
+json.dump({"standard": figur.STANDARD_KLEIDUNG, "outfits": figur.KLEIDUNG}, open(konfig.BIBLIOTHEK / "figuren" / "kleiderschrank.json", "w", encoding="utf-8") if (konfig.BIBLIOTHEK / "figuren").mkdir(parents=True, exist_ok=True) is None else None, indent=1, ensure_ascii=False)
 (konfig.BIBLIOTHEK / "gesichter").mkdir(parents=True, exist_ok=True)
 json.dump({"erklaerung": "Ein Ausdruck blendet eine feste Auswahl von Gesichtselementen ein. Wechsel erfolgen schlagartig (Referenz).", "elemente": sorted({t.name.split('.', 1)[1] for t in teile if t.name.startswith('FA_')}),
            "ausdruecke": figur.AUSDRUECKE}, open(konfig.BIBLIOTHEK / "gesichter" / "gesichter.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -62,8 +69,25 @@ for a in aktionen:
 bib.speichere("Bewegungen", aktionen)
 manifest["bewegungen"] = {a.name: {"laenge": a["laenge"], "schleife": bool(a["schleife"])} for a in aktionen}
 
-fig_col = als_sammlung("CH_Erzaehler", [rig], "Figuren", "Hauptfigur: gelbe Muetze mit Bommel, roter Schal, blauer Mantel. Hoehe 1,30 m.", ("hauptfigur",))
+fig_col = als_sammlung("CH_Erzaehler", [rig], "Figuren", "Hauptfigur im Standard-Outfit (roter Kapuzenpulli). Hoehe 1,30 m. Weitere Outfits: figur.KLEIDUNG.", ("hauptfigur",))
 bib.speichere("Figuren", [fig_col])
+
+# ---------------------------------------------------------------- 2b Monster (Standfiguren)
+mon_cols = []
+manifest["monster"] = {}
+for m_name, bauen in monster.MONSTER.items():
+    wurzel = bauen(m_name)
+    familie = [o for o in bpy.data.objects if o.parent == wurzel]
+    manifest["monster"][m_name] = {**monster.STECKBRIEF[m_name], "teile": len(familie), "fingerabdruck": bib.fingerabdruck(familie)}
+    col = bpy.data.collections.new(f"CH_{m_name}_Sammlung")
+    for o in [wurzel] + familie:
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        col.objects.link(o)
+    sc.collection.children.link(col)
+    bib.markiere(col, "Figuren", f"Monster {m_name}: {monster.STECKBRIEF[m_name]['kennzeichen']}", ("monster",))
+    mon_cols.append(col)
+bib.speichere("Monster", mon_cols)
 
 # ---------------------------------------------------------------- 5 Objekte
 lat = als_sammlung("PR_Laterne_Kalt", [kulisse.laterne("Kalt", 0.0, 0.0)], "Objekte", "Strassenlaterne mit Lichtkegel, Schein und Punktlicht", ("licht", "nacht"))
@@ -102,4 +126,4 @@ manifest["fahrzeuge"] = []
 manifest["dauer_s"] = round(time.time() - t0, 1)
 bib.schreibe_manifest(manifest)
 groessen = {str(p.relative_to(konfig.BIBLIOTHEK)): round(p.stat().st_size / 1024, 1) for p in sorted(konfig.BIBLIOTHEK.rglob("*")) if p.is_file()}
-print("BIBLIOTHEK " + json.dumps({"dateien_kb": groessen, "materialien": len(alle_mats), "aktionen": [a.name for a in aktionen], "fingerabdruck": manifest["figuren"]["Erzaehler"]["fingerabdruck"], "dauer_s": manifest["dauer_s"]}, ensure_ascii=False))
+print("BIBLIOTHEK " + json.dumps({"dateien_kb": groessen, "materialien": len(alle_mats), "aktionen": [a.name for a in aktionen], "outfits": list(outfits), "dauer_s": manifest["dauer_s"]}, ensure_ascii=False))

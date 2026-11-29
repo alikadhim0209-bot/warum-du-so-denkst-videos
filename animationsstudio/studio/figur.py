@@ -19,7 +19,8 @@ from mathutils import Matrix, Vector
 from . import konfig, formen, material, naming, licht, stil, szene as _szene
 
 # Reihenfolge der Papierlagen (Meter Richtung Kamera; kleine Schritte, damit nichts flimmert)
-LAGE = {"bein": 0.03, "schuh": 0.02, "mantel": 0.0, "schal_ende": -0.01, "arm": -0.02, "hand": -0.03, "schal": -0.04,
+LAGE = {"bein": 0.03, "sohle": 0.026, "stiefel": 0.024, "schuh": 0.02, "mantel": 0.0, "streifen": -0.006, "schal_ende": -0.01, "tasche": -0.012, "latz": -0.014, "traeger": -0.016, "knopf": -0.017,
+        "kordel": -0.018, "arm": -0.02, "buendchen": -0.025, "hand": -0.03, "schal": -0.04, "kapuze_unten": -0.042, "kapuze_hinten": -0.046,
         "kontur": -0.05, "kopf": -0.06, "haar": -0.07, "muetze": -0.08, "bund": -0.09, "bommel": -0.10, "gesicht": -0.12}
 
 AUSDRUECKE = {
@@ -56,10 +57,33 @@ def _binde(obj, rig, knochen):
     obj.matrix_parent_inverse = (b.matrix_local @ Matrix.Translation((0.0, b.length, 0.0))).inverted()
 
 
-def baue_hauptfigur(name="Erzaehler", hoehe=konfig.KOERPERHOEHE_KIND, farben=None, stilname="folklore_horror", mit_schatten=True):
-    """Baut die Hauptfigur (gelbe Muetze mit Bommel, roter Schal, blauer Mantel) und gibt das Skelett zurueck."""
+KLEIDUNG = {
+    "rotkapuze": {"titel": "Roter Kapuzenpulli", "kopf": "haare", "hals": None, "oberteil": "hoodie", "schuhe": "sneaker",
+                  "farben": {"oberteil": "#c5362c", "dunkel": "#9f2a22", "aermel": "#b3312a", "kordel": "#efe9dc", "hose": "#27324a", "schuh": "#ece7dc", "sohle": "#a9a498", "haar": "#3a2a20"}},
+    "regen": {"titel": "Regenjacke mit Kapuze und Gummistiefeln", "kopf": "kapuze", "hals": None, "oberteil": "regenjacke", "schuhe": "stiefel",
+              "farben": {"oberteil": "#1f6f78", "dunkel": "#18565e", "aermel": "#1b636b", "knopf": "#efe9dc", "hose": "#2a2f3a", "schuh": "#e0b12e", "sohle": "#b98f1f", "haar": "#151515"}},
+    "ringel": {"titel": "Ringelpulli mit Latzhose", "kopf": "haare", "hals": None, "oberteil": "ringel", "schuhe": "sneaker",
+               "farben": {"oberteil": "#efe6d0", "dunkel": "#27406e", "aermel": "#efe6d0", "latz": "#4a6a96", "latz_dunkel": "#3b577d", "knopf": "#e0b12e", "hose": "#4a6a96", "schuh": "#8a3b2b", "sohle": "#e8e2d4", "haar": "#b5562a"}},
+    "kappe": {"titel": "Weste über Kapuzenpulli, Schirmmütze", "kopf": "kappe", "hals": None, "oberteil": "weste", "schuhe": "sneaker",
+              "farben": {"oberteil": "#7b828c", "dunkel": "#5f666f", "aermel": "#747b85", "kordel": "#efe9dc", "weste": "#2f6b4f", "weste_dunkel": "#25563f", "kappe": "#d8782a", "kappe_dunkel": "#b35f1c",
+                         "hose": "#2b2f3a", "schuh": "#ece7dc", "sohle": "#a9a498", "haar": "#151515"}},
+    "klassik": {"titel": "Bommelmütze, Schal und Mantel (wie in den Referenzen)", "kopf": "bommelmuetze", "hals": "schal", "oberteil": "mantel", "schuhe": "schuh", "farben": {}},
+}
+STANDARD_KLEIDUNG = "rotkapuze"
+
+
+def baue_hauptfigur(name="Erzaehler", hoehe=konfig.KOERPERHOEHE_KIND, outfit=None, farben=None, stilname="folklore_horror", mit_schatten=True):
+    """Baut die Hauptfigur in einem Outfit aus dem Kleiderschrank (KLEIDUNG) und gibt das Skelett zurueck.
+
+    Koerper, Kopf und Gesicht sind immer gleich (Masse aus der Referenzvermessung); gewechselt wird nur die Kleidung.
+    """
     H = hoehe
-    F = dict(stil.lade(stilname)["farben"]["figur"]); F.update(farben or {})
+    outfit = outfit or STANDARD_KLEIDUNG
+    K = KLEIDUNG[outfit]
+    F = dict(stil.lade(stilname)["farben"]["figur"])
+    if outfit == "klassik":
+        F.update({"oberteil": F["mantel"], "dunkel": F["aermel"]})
+    F.update(K["farben"]); F.update(farben or {})
     col = _szene.sammlung("COL_Figuren")
     P = lambda key: material.papier(f"{name}_{key.title()}", F[key])
 
@@ -90,41 +114,116 @@ def baue_hauptfigur(name="Erzaehler", hoehe=konfig.KOERPERHOEHE_KIND, farben=Non
     rig.display_type = "WIRE"
     rig.hide_render = True
 
-    def teil(key, pts, mat, lage, knochen_name, prefix="CH", z=0.0, x=0.0):
-        o = formen.flaeche(naming.name(prefix, name, teil=key), pts, mat, (x * H, LAGE[lage], z * H), col)
-        _binde(o, rig, knochen_name)
-        return o
     S = lambda pts: [(px * H, pz * H) for px, pz in pts]          # Masse in H -> Meter
 
-    # ---------------------------------------------------------------- Koerper
-    for seite, sx in (("L", 1), ("R", -1)):
-        teil(f"Bein_{seite}", S(formen.rechteck(0.066, 0.19, sx * 0.047, 0.145)), P("hose"), "bein", f"bein.{seite}")
-        teil(f"Schuh_{seite}", S(formen.ellipse(0.058, 0.03, 32, sx * 0.047 + 0.018, 0.03)), P("schuh"), "schuh", f"bein.{seite}").location.y += 0.004 * sx
-    teil("Mantel", S(formen.rundrechteck(0.30, 0.30, 0.07, 8, 0.0, 0.385)), P("mantel"), "mantel", "koerper")
-    teil("Reissverschluss", S(formen.rechteck(0.008, 0.17, 0.0, 0.435)), P("reissverschluss"), "schal_ende", "koerper")
-    for seite, sx in (("L", 1), ("R", -1)):
-        teil(f"Arm_{seite}", S(formen.rundrechteck(0.085, 0.215, 0.04, 6, sx * 0.125, 0.39)), P("aermel"), "arm", f"arm.{seite}")
-        teil(f"Hand_{seite}", S(formen.kreis(0.036, 32, sx * 0.125, 0.285)), P("hand"), "hand", f"arm.{seite}")
-    teil("Schal", S(formen.rundrechteck(0.27, 0.066, 0.03, 6, 0.0, 0.555)), P("schal"), "schal", "koerper")
-    teil("Schal_Ende", S(formen.strich((-0.085, 0.555), (-0.195, 0.425), 0.055)), P("schal"), "schal_ende", "schal")
+    def teil(key, pts, mat, lage, knochen_name, prefix="CH"):
+        o = formen.flaeche(naming.name(prefix, name, teil=key), S(pts), mat, (0.0, LAGE[lage], 0.0), col)
+        _binde(o, rig, knochen_name)
+        return o
 
-    # ---------------------------------------------------------------- Kopf, Muetze
+    def teile_(key, liste, mat, lage, knochen_name):
+        o = formen.flaechen(naming.name("CH", name, teil=key), [S(u) for u in liste], mat, (0.0, LAGE[lage], 0.0), col)
+        _binde(o, rig, knochen_name)
+        return o
+
+    # ---------------------------------------------------------------- Beine und Schuhe
+    for seite, sx in (("L", 1), ("R", -1)):
+        teil(f"Bein_{seite}", formen.rechteck(0.066, 0.19, sx * 0.047, 0.145), P("hose"), "bein", f"bein.{seite}")
+        if K["schuhe"] == "stiefel":
+            teil(f"Stiefel_{seite}", formen.rundrechteck(0.078, 0.105, 0.02, 5, sx * 0.047, 0.075), P("schuh"), "stiefel", f"bein.{seite}")
+            teil(f"Stiefelrand_{seite}", formen.rechteck(0.082, 0.014, sx * 0.047, 0.122), P("sohle"), "sohle", f"bein.{seite}")
+        if K["schuhe"] == "sneaker":
+            teil(f"Sohle_{seite}", formen.rundrechteck(0.122, 0.02, 0.01, 4, sx * 0.047 + 0.018, 0.012), P("sohle"), "sohle", f"bein.{seite}")
+        teil(f"Schuh_{seite}", formen.ellipse(0.058, 0.03, 32, sx * 0.047 + 0.018, 0.03), P("schuh"), "schuh", f"bein.{seite}").location.y += 0.004 * sx
+
+    # ---------------------------------------------------------------- Oberteil
+    art = K["oberteil"]
+    if art == "regenjacke":
+        teil("Oberteil", formen.rundrechteck(0.31, 0.375, 0.07, 8, 0.0, 0.3475), P("oberteil"), "mantel", "koerper")
+        teil("Leiste", formen.rechteck(0.012, 0.34, 0.0, 0.345), P("dunkel"), "schal_ende", "koerper")
+        teile_("Knoepfe", [formen.kreis(0.013, 20, 0.026, z) for z in (0.475, 0.385, 0.295)], P("knopf"), "knopf", "koerper")
+        teile_("Taschenklappen", [formen.rundrechteck(0.075, 0.03, 0.012, 4, sx * 0.088, 0.262) for sx in (1, -1)], P("dunkel"), "tasche", "koerper")
+    else:
+        teil("Oberteil", formen.rundrechteck(0.30, 0.30, 0.07, 8, 0.0, 0.385), P("oberteil"), "mantel", "koerper")
+    if art == "mantel":
+        teil("Reissverschluss", formen.rechteck(0.008, 0.17, 0.0, 0.435), P("reissverschluss"), "schal_ende", "koerper")
+    if art in ("hoodie", "weste"):
+        teil("Kapuze_Unten", formen.ellipse(0.150, 0.058, 40, 0.0, 0.562), P("dunkel"), "kapuze_unten", "koerper")
+        teil("Bund", formen.rundrechteck(0.30, 0.04, 0.02, 5, 0.0, 0.255), P("dunkel"), "tasche", "koerper")
+        teile_("Kordeln", [formen.strich((sx * 0.020, 0.530), (sx * 0.030, 0.452), 0.008) for sx in (1, -1)] + [formen.kreis(0.008, 12, sx * 0.030, 0.448) for sx in (1, -1)], P("kordel"), "kordel", "koerper")
+    if art == "hoodie":
+        teil("Tasche", formen.rundrechteck(0.175, 0.085, 0.035, 6, 0.0, 0.318), P("dunkel"), "tasche", "koerper")
+    if art == "weste":
+        teile_("Weste", [formen.rundrechteck(0.112, 0.285, 0.05, 6, sx * 0.096, 0.392) for sx in (1, -1)], P("weste"), "tasche", "koerper")
+        teile_("Weste_Naehte", [formen.rechteck(0.105, 0.007, sx * 0.096, z) for sx in (1, -1) for z in (0.47, 0.41, 0.35, 0.29)], P("weste_dunkel"), "latz", "koerper")
+    if art == "ringel":
+        def halb(z, b=0.30, h=0.30, r=0.07, c=0.385):
+            d = max(0.0, abs(z - c) - (h / 2 - r))
+            return b / 2 - r + math.sqrt(max(0.0, r * r - d * d))
+        teile_("Streifen", [formen.rechteck(2 * halb(z) - 0.004, 0.026, 0.0, z) for z in (0.505, 0.455, 0.405)], P("dunkel"), "streifen", "koerper")
+        teil("Hosenbund", formen.rundrechteck(0.30, 0.13, 0.065, 8, 0.0, 0.30), P("latz"), "streifen", "koerper")
+        teil("Latz", formen.rundrechteck(0.165, 0.13, 0.02, 4, 0.0, 0.40), P("latz"), "latz", "koerper")
+        teile_("Traeger", [formen.strich((sx * 0.062, 0.455), (sx * 0.088, 0.535), 0.03) for sx in (1, -1)], P("latz"), "latz", "koerper")
+        teil("Latz_Tasche", formen.rundrechteck(0.08, 0.05, 0.012, 4, 0.0, 0.385), P("latz_dunkel"), "traeger", "koerper")
+        teile_("Latz_Knoepfe", [formen.kreis(0.012, 16, sx * 0.062, 0.448) for sx in (1, -1)], P("knopf"), "knopf", "koerper")
+
+    # ---------------------------------------------------------------- Arme
+    for seite, sx in (("L", 1), ("R", -1)):
+        teil(f"Arm_{seite}", formen.rundrechteck(0.085, 0.215, 0.04, 6, sx * 0.125, 0.39), P("aermel"), "arm", f"arm.{seite}")
+        if art == "ringel":
+            teile_(f"Arm_Streifen_{seite}", [formen.rechteck(0.085, 0.024, sx * 0.125, z) for z in (0.465, 0.42, 0.375, 0.33)], P("dunkel"), "buendchen", f"arm.{seite}")
+        if art in ("hoodie", "weste"):
+            teil(f"Buendchen_{seite}", formen.rundrechteck(0.087, 0.032, 0.014, 4, sx * 0.125, 0.303), P("dunkel"), "buendchen", f"arm.{seite}")
+        teil(f"Hand_{seite}", formen.kreis(0.036, 32, sx * 0.125, 0.285), P("hand"), "hand", f"arm.{seite}")
+    if K["hals"] == "schal":
+        teil("Schal", formen.rundrechteck(0.27, 0.066, 0.03, 6, 0.0, 0.555), P("schal"), "schal", "koerper")
+        teil("Schal_Ende", formen.strich((-0.085, 0.555), (-0.195, 0.425), 0.055), P("schal"), "schal_ende", "schal")
+
+    # ---------------------------------------------------------------- Kopf
     R = 0.205
     cz = 0.795
     kont = stil.lade(stilname)["figur_hauptfigur"]["kontur_kopf"]
-    teil("Kopf_Kontur", S(formen.kreis(R + kont, 72, 0.0, cz)), P("kontur"), "kontur", "kopf")
-    teil("Kopf", S(formen.kreis(R, 72, 0.0, cz)), P("kopf"), "kopf", "kopf")
-    # Haarband: waagerechter Streifen, seitlich vom Kopfkreis begrenzt
-    z0, z1 = -0.004, 0.036
-    a0, a1 = math.asin(z0 / R), math.asin(z1 / R)
-    rechts = [(R * math.cos(a0 + (a1 - a0) * i / 6), cz + R * math.sin(a0 + (a1 - a0) * i / 6)) for i in range(7)]
-    teil("Haarband", S(rechts + [(-px, pz) for px, pz in rechts[::-1]]), P("haar"), "haar", "kopf")
-    hut_unten = cz + 0.030
-    teil("Muetze", S(formen.kuppel(R * 2.06, 0.205, 40, 0.0, hut_unten, bauch=1.35)), P("muetze"), "muetze", "kopf")
-    teil("Muetze_Bund", S(formen.rundrechteck(R * 2.10, 0.052, 0.018, 5, 0.0, hut_unten + 0.022)), P("muetze_bund"), "bund", "kopf")
-    for i in range(-6, 7):
-        teil(f"Bund_Rippe_{i + 6:02d}", S(formen.rechteck(0.004, 0.040, i * 0.031, hut_unten + 0.022)), P("muetze"), "bommel", "kopf")
-    teil("Bommel", S(formen.kreis(0.05, 40, 0.0, hut_unten + 0.205 + 0.028)), P("bommel"), "bommel", "kopf")
+    kopfart = K["kopf"]
+    if kopfart == "kapuze":
+        teil("Kapuze_Hinten", formen.kreis(R * 1.17, 72, 0.0, cz + 0.012), P("oberteil"), "kapuze_hinten", "kopf")
+    teil("Kopf_Kontur", formen.kreis(R + kont, 72, 0.0, cz), P("kontur"), "kontur", "kopf")
+    teil("Kopf", formen.kreis(R, 72, 0.0, cz), P("kopf"), "kopf", "kopf")
+
+    def haarband(z0, z1):
+        a0, a1 = math.asin(z0 / R), math.asin(z1 / R)
+        rechts = [(R * math.cos(a0 + (a1 - a0) * i / 6), cz + R * math.sin(a0 + (a1 - a0) * i / 6)) for i in range(7)]
+        teil("Haarband", rechts + [(-px, pz) for px, pz in rechts[::-1]], P("haar"), "haar", "kopf")
+
+    if kopfart == "bommelmuetze":
+        haarband(-0.004, 0.036)
+        hut_unten = cz + 0.030
+        teil("Muetze", formen.kuppel(R * 2.06, 0.205, 40, 0.0, hut_unten, bauch=1.35), P("muetze"), "muetze", "kopf")
+        teil("Muetze_Bund", formen.rundrechteck(R * 2.10, 0.052, 0.018, 5, 0.0, hut_unten + 0.022), P("muetze_bund"), "bund", "kopf")
+        teile_("Bund_Rippen", [formen.rechteck(0.004, 0.040, i * 0.031, hut_unten + 0.022) for i in range(-6, 7)], P("muetze"), "bommel", "kopf")
+        teil("Bommel", formen.kreis(0.05, 40, 0.0, hut_unten + 0.205 + 0.028), P("bommel"), "bommel", "kopf")
+    elif kopfart == "haare":
+        haar_unten = cz + 0.062
+        stuecke = [formen.kuppel(R * 2.09, (cz + R * 1.045) - haar_unten, 36, 0.0, haar_unten, bauch=1.25)]       # Haarkappe
+        n_z = 7
+        for i in range(n_z):                                           # Pony: einzelne Zacken unter der Kappe
+            xa = -R * 1.03 + 2 * R * 1.03 * i / n_z
+            xb = xa + 2 * R * 1.03 / n_z
+            tief = cz + 0.010 + 0.014 * ((i * 5) % 3)
+            stuecke.append([(xa - 0.004, haar_unten + 0.004), (xb + 0.004, haar_unten + 0.004), ((xa + xb) / 2 + 0.006 * ((i % 2) * 2 - 1), tief)])
+        teile_("Haar", stuecke, P("haar"), "muetze", "kopf")
+        teile_("Haar_Wirbel", [formen.band([(0.00, cz + R * 1.00), (0.03, cz + R * 1.15), (0.085, cz + R * 1.20)], 0.05, 0.0),
+                               formen.band([(-0.04, cz + R * 1.00), (-0.045, cz + R * 1.12), (-0.015, cz + R * 1.19)], 0.04, 0.0)], P("haar"), "bund", "kopf")
+    elif kopfart == "kapuze":
+        haarband(0.030, 0.085)
+        unten = cz + 0.078
+        teil("Kapuze_Stirn", formen.kuppel(R * 2.14, (cz + R * 1.10) - unten, 40, 0.0, unten, bauch=1.6), P("oberteil"), "muetze", "kopf")
+        teil("Kapuze_Saum", formen.rundrechteck(R * 2.14, 0.016, 0.008, 4, 0.0, unten + 0.004), P("dunkel"), "bund", "kopf")
+    elif kopfart == "kappe":
+        haarband(-0.004, 0.050)
+        unten = cz + 0.045
+        teil("Kappe", formen.kuppel(R * 2.07, R * 0.86, 40, 0.0, unten, bauch=1.35), P("kappe"), "muetze", "kopf")
+        teil("Kappe_Schirm", formen.rundrechteck(R * 1.35, 0.034, 0.017, 6, R * 0.95, unten + 0.012), P("kappe_dunkel"), "bund", "kopf")
+        teil("Kappe_Knopf", formen.kreis(0.014, 16, 0.0, unten + R * 0.86), P("kappe_dunkel"), "bommel", "kopf")
 
     # ---------------------------------------------------------------- Gesicht
     gesicht = bpy.data.objects.new(naming.name("FA", name, teil="Gesicht"), None)
@@ -150,11 +249,12 @@ def baue_hauptfigur(name="Erzaehler", hoehe=konfig.KOERPERHOEHE_KIND, farben=Non
     gteil("Mund_Linie", formen.strich((-0.020, zm), (0.020, zm), 0.008), dunkel)
     gteil("Mund_Sorge", formen.bogen(0.030, 50, 130, 0.008, 16, 0.0, zm - 0.030), dunkel)
     gteil("Mund_Laecheln", formen.bogen(0.032, 230, 310, 0.008, 16, 0.0, zm + 0.028), dunkel)
-    gteil("Mund_O", formen.ellipse(0.022, 0.030, 32, 0.0, zm - 0.004), P("mund_offen"))
+    gteil("Mund_O", formen.ellipse(0.022, 0.030, 32, 0.0, zm - 0.004), P("mund_offen"), 0.004)
     gteil("Schweiss", formen.tropfen(0.024, 0.036, 24, -0.135, cz - 0.040), P("schweiss"))
 
     rig["studio_typ"] = "figur"
     rig["studio_figur"] = name
+    rig["outfit"] = outfit
     rig["koerperhoehe"] = H
     rig["achsen"] = _knochen_achsen(rig)
     rig["richtung"] = 1
@@ -270,7 +370,7 @@ def hebe(rig, knochen, meter, bild=None):
 
 
 def masse(rig):
-    """Misst die tatsaechlichen Proportionen der gebauten Figur (fuer die Qualitaetspruefung)."""
+    """Misst die tatsaechlichen Proportionen der gebauten Figur (fuer die Qualitaetspruefung) – unabhaengig von der Kleidung."""
     name, H = rig["studio_figur"], rig["koerperhoehe"]
     def bb(key, prefix="CH"):
         o = bpy.data.objects.get(naming.name(prefix, name, teil=key))
@@ -278,9 +378,8 @@ def masse(rig):
             return None
         pts = [o.matrix_world @ v.co for v in o.data.vertices]
         return min(p.x for p in pts), min(p.z for p in pts), max(p.x for p in pts), max(p.z for p in pts)
-    kopf, mantel, schuh, muetze = bb("Kopf"), bb("Mantel"), bb("Schuh_L"), bb("Muetze")
-    fuss = min(schuh[1], bb("Schuh_R")[1]) - rig.matrix_world.translation.z
-    oben = max(kopf[3], muetze[3]) - rig.matrix_world.translation.z
-    return {"koerperhoehe_soll": H, "hoehe_ist": round(oben - fuss, 4), "kopf_durchmesser": round((kopf[2] - kopf[0]) / H, 4),
-            "mantel_breite": round((mantel[2] - mantel[0]) / H, 4), "mantel_hoehe": round((mantel[3] - mantel[1]) / H, 4),
-            "beine_mit_schuhen": round((mantel[1] - schuh[1]) / H, 4), "fuss_ueber_boden_m": round(fuss, 4)}
+    kopf, ober, schuh, bein = bb("Kopf"), bb("Oberteil"), bb("Schuh_L"), bb("Bein_L")
+    boden = rig.matrix_world.translation.z
+    fuss = min(schuh[1], bb("Schuh_R")[1]) - boden
+    return {"koerperhoehe_soll": H, "hoehe_ist": round(kopf[3] - boden - fuss, 4), "kopf_durchmesser": round((kopf[2] - kopf[0]) / H, 4),
+            "mantel_breite": round((ober[2] - ober[0]) / H, 4), "beine_mit_schuhen": round((bein[3] - schuh[1]) / H, 4), "fuss_ueber_boden_m": round(fuss, 4)}

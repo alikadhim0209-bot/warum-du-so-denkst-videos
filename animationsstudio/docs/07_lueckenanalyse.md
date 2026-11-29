@@ -88,7 +88,7 @@ Das Fundament ist ein Anfang, kein fertiges Studio. Offen sind:
 
 1. **Detaildichte.** Die Stilprobe erreicht 2,3 % – besser als bisher (1,8 %), aber noch unter dem Referenzbereich (2,9–5,0 %). Es fehlen Kulissenteile und Kleinteile.
 2. **Eigenbewegungen der Kulisse** (Wedeln, Flackern, Rauch, Partikel) sind noch nicht gebaut.
-3. **Figuren-Feinschliff.** Die Hauptfigur trifft die Maße, aber noch nicht jede Form der Vorlage (Schalende, Schuhe, Ärmel). Nebenfiguren und Monster fehlen ganz.
+3. **Figuren.** Die Hauptfigur hat eigene Kleidung, drei Monster stehen als Standfiguren. Es fehlen Nebenfiguren sowie Skelett und Bewegung der Monster.
 4. **Fahrzeuge, Innenräume, Inserts, Legenden-Segment, Titelkarte, Untertitel** fehlen im Blender-System.
 5. **Ton** läuft weiter über den alten Klangerzeuger – mit den oben genannten Mängeln.
 6. **Die Automatik** von der Geschichte zum Video existiert noch nicht.

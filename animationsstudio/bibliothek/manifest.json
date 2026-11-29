@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29 03:01:24",
+ "erzeugt": "2026-11-29 03:54:45",
  "blender": "5.2.5 LTS",
  "stil": "folklore_horror",
  "materialien": {
@@ -73,17 +73,23 @@
  },
  "figuren": {
   "Erzaehler": {
-   "fingerabdruck": "28d48aabc0f80314",
+   "standard_outfit": "rotkapuze",
+   "outfits": {
+    "rotkapuze": "4413a1ad3501ef9c",
+    "regen": "a58cfb955ea69ae2",
+    "ringel": "c39ed0ebce3bc3b6",
+    "kappe": "4a521facb84bc5df",
+    "klassik": "ed9b4a5effdfed31"
+   },
    "masse": {
     "koerperhoehe_soll": 1.3,
-    "hoehe_ist": 1.339,
+    "hoehe_ist": 1.3,
     "kopf_durchmesser": 0.41,
     "mantel_breite": 0.3,
-    "mantel_hoehe": 0.3,
-    "beine_mit_schuhen": 0.235,
+    "beine_mit_schuhen": 0.24,
     "fuss_ueber_boden_m": 0.0
    },
-   "teile": 51,
+   "teile": 41,
    "ausdruecke": [
     "angst",
     "augen_zu",
@@ -142,5 +148,28 @@
   ]
  },
  "fahrzeuge": [],
- "dauer_s": 0.7
+ "dauer_s": 0.7,
+ "monster": {
+  "Mittagsfrau": {
+   "herkunft": "Lausitz · Deutschland",
+   "hoehe_m": 2.48,
+   "kennzeichen": "weisses Kleid, Aehrenkranz, rostige Sichel, kalkweisses Gesicht, weit offene Augen",
+   "teile": 67,
+   "fingerabdruck": "c895b601190dc040"
+  },
+  "Krampus": {
+   "herkunft": "Alpenraum · Oesterreich / Bayern",
+   "hoehe_m": 2.45,
+   "kennzeichen": "Hoerner, Zottelfell, Ziegenaugen, lange Zunge, Rute, Glocken, Kette",
+   "teile": 68,
+   "fingerabdruck": "9b612cc2108ab4db"
+  },
+  "Nachtkrapp": {
+   "herkunft": "Sueddeutschland · Oesterreich",
+   "hoehe_m": 2.5,
+   "kennzeichen": "Riesenrabe, zerrupftes Gefieder, langer Schnabel, Loecher statt Augen",
+   "teile": 54,
+   "fingerabdruck": "1ce4904dd321b11c"
+  }
+ }
 }

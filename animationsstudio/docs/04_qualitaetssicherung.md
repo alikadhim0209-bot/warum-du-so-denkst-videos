@@ -25,7 +25,7 @@ Grundsatz: **Geprüft wird gemessen, nicht nach Gefühl.** Jede Produktionsstufe
 |---|---|---|---|---|
 | 1 | Veränderte Charaktergesichter | Fingerabdruck über Form und Farbe aller Figurenteile gegen `bibliothek/manifest.json`; dazu Regeln: mindestens ein Auge sichtbar, genau ein Mund | Szenenprüfung „Figuren“ | getestet ✅ |
 | 2 | Inkonsistente Kleidung | derselbe Fingerabdruck (jede Umfärbung oder Formänderung ändert ihn) | Szenenprüfung „Figuren“ | getestet ✅ |
-| 3 | Falsche Körperproportionen | Kopf, Mantel, Beine werden an der Figur nachgemessen und mit dem Stilprofil verglichen; ungleichmäßige Skalierung wird abgelehnt | Szenenprüfung „Figuren“ | getestet ✅ |
+| 3 | Falsche Körperproportionen | Kopf, Oberteil, Beine werden an der Figur nachgemessen und mit dem Stilprofil verglichen; ungleichmäßige Skalierung wird abgelehnt | Szenenprüfung „Figuren“ | getestet ✅ |
 | 4 | Fehlerhafte Bewegungen | Gelenkwinkel über alle Bilder gegen Grenzwerte; Figur, die sich fortbewegt, ohne die Beine zu bewegen | Szenenprüfung „Bewegungen“ | getestet ✅ |
 | 5 | Schwebende Objekte | Unterkante jedes stehenden Objekts gegen den Boden (Toleranz 3 cm), auch eingesunkene Objekte | Szenenprüfung „Schwebende Objekte“ | getestet ✅ |
 | 6 | Unnatürliche Animationen | Schrittfrequenz wird aus Weg und Schrittlänge berechnet (Füße rutschen nicht); im fertigen Video: Kennzahlen gegen Referenz | `bewegung.laufe()`, Endabnahme | teilweise ✅ – Ruckeln und Beschleunigung noch nicht geprüft |
@@ -66,7 +66,7 @@ blender -b projekte/<projekt>/szenen/<szene>.blend -P skripte/04_szene_pruefen.p
 - fehlerfreie Ausgangsszene: **bestanden**
 - eingebaute Fehler erkannt: **18 von 18**
 
-Getestet wurden: Kopf vergrößert · Mantel umgefärbt · Auge verschoben · Figur verzerrt · Laterne angehoben · Schatten gelöscht · Kamera gekippt · Kamera zu weit · Glanz-Shader · Schlagschatten · Querformat · gleitende Figur · verdrehtes Bein · zweite Szenenlicht-Gruppe · zwei Münder · fehlende Lichtstimmung · falscher Name · Arm in gleicher Tiefe wie Mantel.
+Getestet wurden: Kopf vergrößert · Oberteil umgefärbt · Auge verschoben · Figur verzerrt · Laterne angehoben · Schatten gelöscht · Kamera gekippt · Kamera zu weit · Glanz-Shader · Schlagschatten · Querformat · gleitende Figur · verdrehtes Bein · zweite Szenenlicht-Gruppe · zwei Münder · fehlende Lichtstimmung · falscher Name · Arm in gleicher Tiefe wie Oberteil.
 
 Der Selbsttest wird nach jeder Änderung an Figur oder Prüfung wiederholt.
 

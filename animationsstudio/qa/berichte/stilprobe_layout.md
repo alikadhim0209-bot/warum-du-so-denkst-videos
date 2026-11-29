@@ -2,7 +2,7 @@
 
 - Szene: `sz010_dorfstrasse_nacht`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/_stilprobe/stilprobe.blend`
-- Zeitpunkt: 2026-11-29 03:01:25
+- Zeitpunkt: 2026-11-29 03:46:10
 - Blender: 5.2.5 LTS
 - Bildbereich: 1–105
 - **Ergebnis: bestanden**

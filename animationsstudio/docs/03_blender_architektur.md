@@ -59,7 +59,7 @@ Alle liegen unter `bibliothek/` und erscheinen im Asset-Browser von Blender, sob
 
 | # | Bibliothek | Datei | Inhalt heute | Stand |
 |---|---|---|---|---|
-| 1 | Charaktere | `figuren/figuren.blend` | Hauptfigur `CH_Erzaehler` (51 Teile, Skelett `RG_Erzaehler`) | Grundstein gelegt |
+| 1 | Charaktere | `figuren/figuren.blend`, `figuren/monster.blend`, `figuren/kleiderschrank.json` | Hauptfigur `CH_Erzaehler` (41 Teile, Skelett `RG_Erzaehler`) mit 5 Outfits; 3 Monster als Standfiguren ohne Skelett: Mittagsfrau (67 Teile), Krampus (68), Nachtkrapp (54) | Grundstein gelegt |
 | 2 | Gesichtsanimation | `gesichter/gesichter.json` (+ in der Figur) | 7 Ausdrücke aus 19 Gesichtselementen | Grundstein gelegt |
 | 3 | Bewegungen | `bewegungen/bewegungen.blend` | `AN_Stehen`, `AN_Gehen`, `AN_Rennen`, `AN_Zeigen`, `AN_Erschrecken` | Grundstein gelegt |
 | 4 | Objekte | `objekte/objekte.blend` | `PR_Laterne_Kalt`, `PR_Zaun_Holz` | Anfang |
@@ -86,7 +86,7 @@ animationsstudio/
 ├── studio/                       Python-Paket, läuft in Blender
 │   ├── konfig.py  naming.py  stil.py  stile/folklore_horror.json
 │   ├── formen.py  material.py  szene.py
-│   ├── figur.py  bewegung.py
+│   ├── figur.py  bewegung.py  monster.py
 │   ├── kamera.py  licht.py  kulisse.py
 │   └── bibliothek.py  render.py  pruefung.py
 ├── skripte/                      Einstiegspunkte: blender -b -P skripte/NN_name.py
@@ -95,7 +95,9 @@ animationsstudio/
 │   ├── 02_figurenblatt.py
 │   ├── 03_stilprobe.py
 │   ├── 04_szene_pruefen.py
-│   └── 05_pruefung_selbsttest.py
+│   ├── 05_pruefung_selbsttest.py
+│   ├── 06_kleiderschrank.py
+│   └── 07_monsterblatt.py
 ├── bibliothek/                   die zehn Bibliotheken (erzeugt von Skript 01)
 ├── qa/                           Messwerkzeuge und Berichte
 │   ├── videometrik.py  audiometrik.py  stilvergleich.py  referenzbereiche.json

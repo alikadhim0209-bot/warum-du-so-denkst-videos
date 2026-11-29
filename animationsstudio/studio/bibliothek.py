@@ -11,7 +11,7 @@ import bpy
 from . import konfig
 
 KATALOGE = ["Figuren", "Gesichter", "Bewegungen", "Objekte", "Fahrzeuge", "Kulissen", "Materialien", "Kamera", "Licht", "Ton"]
-DATEIEN = {"Figuren": "figuren/figuren.blend", "Gesichter": "gesichter/gesichter.json", "Bewegungen": "bewegungen/bewegungen.blend", "Objekte": "objekte/objekte.blend",
+DATEIEN = {"Figuren": "figuren/figuren.blend", "Monster": "figuren/monster.blend", "Gesichter": "gesichter/gesichter.json", "Bewegungen": "bewegungen/bewegungen.blend", "Objekte": "objekte/objekte.blend",
            "Fahrzeuge": "fahrzeuge/fahrzeuge.blend", "Kulissen": "kulissen/kulissen.blend", "Materialien": "materialien/materialien.blend",
            "Kamera": "kamera/kamerapresets.json", "Licht": "licht/licht.blend", "Ton": "ton/tonbibliothek.json"}
 

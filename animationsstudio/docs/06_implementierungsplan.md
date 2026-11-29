@@ -32,10 +32,17 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 
 **Ziel:** Alle Figurentypen der Referenzen lassen sich aus dem Baukasten bauen und sehen der Vorlage zum Verwechseln ähnlich.
 
+**Schon erledigt (29.11.2026):**
+
+- Kleiderschrank der Hauptfigur mit vier neuen Outfits; Standard ist der rote Kapuzenpulli (`skripte/06_kleiderschrank.py`).
+- Drei Monster als Standfiguren mit ausgearbeiteten Gesichtern: Mittagsfrau, Krampus, Nachtkrapp (`skripte/07_monsterblatt.py`).
+
+**Noch offen:**
+
 - Feinschliff der Hauptfigur gegen die Referenz-Ausschnitte (Schalende, Schuhe, Ärmel, Konturen).
 - Baukasten für Nebenfiguren: Erwachsene und Kinder, Hauttöne, Haare, Kopfbedeckungen, Kleidungsstücke, Brille.
 - Zusätzliche Haltungen: sitzen, liegen, knien, Rückenansicht.
-- Ein Monster als Musterfall: detaillierter Kopf mit Verläufen, lange Glieder, eigene Fortbewegung, Großaufnahme.
+- Skelett und eigene Fortbewegung für die drei Monster (schweben, stampfen, hüpfen), dazu Mimik: Blick, Kopfneigen, Maul.
 - Weitere Bewegungen: umdrehen, greifen, etwas halten, zurückweichen, nicken.
 
 **Abnahme:** Figurenblatt neben Referenz-Ausschnitten; Proportionen aller Figuren im Sollbereich; Selbsttest besteht weiter.

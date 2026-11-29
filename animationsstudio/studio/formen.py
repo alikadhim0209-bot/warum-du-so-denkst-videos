@@ -188,3 +188,148 @@ def text(name, inhalt, groesse=0.2, material=None, ort=(0.0, 0.0, 0.0), schrift=
         kurve.materials.append(material)
     (sammlung or bpy.context.scene.collection).objects.link(obj)
     return obj
+
+
+# ------------------------------------------------------------------ organische Formen (Monster, Haare, Stoff)
+def glatt(pts, teile=8, geschlossen=True):
+    """Legt eine weiche Kurve durch Stuetzpunkte (Catmull-Rom). Aus wenigen Punkten wird ein runder Umriss."""
+    n = len(pts)
+    out = []
+    bereich = range(n) if geschlossen else range(n - 1)
+    for i in bereich:
+        p0 = pts[(i - 1) % n] if (geschlossen or i > 0) else pts[0]
+        p1, p2 = pts[i], pts[(i + 1) % n]
+        p3 = pts[(i + 2) % n] if (geschlossen or i + 2 < n) else pts[-1]
+        for k in range(teile):
+            t = k / teile
+            t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[d]) + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3) for d in (0, 1)))
+    if not geschlossen:
+        out.append(tuple(pts[-1]))
+    return out
+
+
+def band(pts, w0, w1=None, teile=6):
+    """Band entlang einer Linie mit Breite w0 am Anfang und w1 am Ende (0 = Spitze). Fuer Straehnen, Finger, Hoerner, Zweige."""
+    w1 = w0 if w1 is None else w1
+    linie = glatt(pts, teile, geschlossen=False) if len(pts) > 2 else list(pts)
+    n = len(linie)
+    links, rechts = [], []
+    for i, (x, z) in enumerate(linie):
+        xa, za = linie[max(0, i - 1)]
+        xb, zb = linie[min(n - 1, i + 1)]
+        dx, dz = xb - xa, zb - za
+        l = math.hypot(dx, dz) or 1e-9
+        w = (w0 + (w1 - w0) * i / (n - 1)) / 2
+        links.append((x - dz / l * w, z + dx / l * w))
+        rechts.append((x + dz / l * w, z - dx / l * w))
+    if w1 == 0:
+        links = links[:-1]
+    return rechts + links[::-1]
+
+
+def spiegeln(pts):
+    return [(-x, z) for x, z in pts][::-1]
+
+
+def verschoben(pts, dx=0.0, dz=0.0, faktor=1.0):
+    return [(x * faktor + dx, z * faktor + dz) for x, z in pts]
+
+
+def gedreht(pts, grad, cx=0.0, cz=0.0):
+    c, s_ = math.cos(math.radians(grad)), math.sin(math.radians(grad))
+    return [(cx + (x - cx) * c - (z - cz) * s_, cz + (x - cx) * s_ + (z - cz) * c) for x, z in pts]
+
+
+def flaechen(name, umrisse, material=None, ort=(0.0, 0.0, 0.0), sammlung=None, uv_grenzen=None):
+    """Viele Umrisse in EINEM Objekt (z. B. alle Haarstraehnen einer Farbe). UV = gemeinsamer Rahmen aller Umrisse."""
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    alle = [p for u in umrisse for p in u]
+    x0, z0, x1, z1 = uv_grenzen or grenzen(alle)
+    uv = bm.loops.layers.uv.new("UVMap")
+    for u in umrisse:
+        if len(u) < 3:
+            continue
+        try:
+            face = bm.faces.new([bm.verts.new((x, 0.0, z)) for x, z in u])
+        except ValueError:
+            continue
+        face.normal_update()
+        if face.normal.y > 0:
+            face.normal_flip()
+        for loop in face.loops:
+            co = loop.vert.co
+            loop[uv].uv = ((co.x - x0) / ((x1 - x0) or 1.0), (co.z - z0) / ((z1 - z0) or 1.0))
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = ort
+    if material is not None:
+        mesh.materials.append(material)
+    (sammlung or bpy.context.scene.collection).objects.link(obj)
+    return obj
+
+
+def blatt(laenge, breite, cx=0.0, cz=0.0, grad=0.0):
+    """Spitzovale Form (Blatt, Feder, Aehrenkorn), Laengsachse entlang `grad`."""
+    l, b = laenge / 2, breite / 2
+    pts = glatt([(-l, 0.0), (-l * 0.45, b * 0.85), (l * 0.15, b), (l * 0.7, b * 0.55), (l, 0.0), (l * 0.7, -b * 0.55), (l * 0.15, -b), (-l * 0.45, -b * 0.85)], 3)
+    return verschoben(gedreht(pts, grad), cx, cz)
+
+
+def flaecheninhalt(pts):
+    return 0.5 * sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+
+
+def fell(pts, laenge=0.05, schritt=0.05, seed=1, haengen=0.5):
+    """Macht aus einem glatten Umriss einen zotteligen: setzt entlang der Kante Zacken nach aussen, die leicht nach unten haengen."""
+    import random as _r
+    rnd = _r.Random(seed)
+    if flaecheninhalt(pts) < 0:
+        pts = pts[::-1]
+    out = []
+    n = len(pts)
+    rest = 0.0
+    for i in range(n):
+        (x0, z0), (x1, z1) = pts[i], pts[(i + 1) % n]
+        dx, dz = x1 - x0, z1 - z0
+        l = math.hypot(dx, dz) or 1e-9
+        nx, nz = dz / l, -dx / l                              # Normale nach aussen (Umriss gegen den Uhrzeigersinn)
+        pos = rest
+        while pos < l:
+            t = pos / l
+            bx, bz = x0 + dx * t, z0 + dz * t
+            out.append((bx, bz))
+            k = laenge * rnd.uniform(0.55, 1.25)
+            t2 = min(1.0, (pos + schritt * 0.5) / l)
+            out.append((x0 + dx * t2 + nx * k, z0 + dz * t2 + nz * k - k * haengen))
+            pos += schritt * rnd.uniform(0.8, 1.2)
+        rest = pos - l
+    return out
+
+
+def linse(pts, w, teile=6):
+    """Strich, der an beiden Enden spitz auslaeuft (Falten, Risse, Narben)."""
+    if len(pts) == 2:
+        (x0, z0), (x1, z1) = pts
+        linie = [(x0 + (x1 - x0) * i / 8, z0 + (z1 - z0) * i / 8) for i in range(9)]
+    else:
+        linie = glatt(pts, teile, geschlossen=False)
+    n = len(linie)
+    links, rechts = [], []
+    for i, (x, z) in enumerate(linie):
+        xa, za = linie[max(0, i - 1)]
+        xb, zb = linie[min(n - 1, i + 1)]
+        dx, dz = xb - xa, zb - za
+        l = math.hypot(dx, dz) or 1e-9
+        ww = w * math.sin(math.pi * i / (n - 1)) / 2
+        links.append((x - dz / l * ww, z + dx / l * ww))
+        rechts.append((x + dz / l * ww, z - dx / l * ww))
+    return rechts + links[-2:0:-1]
+
+
+def bogenpunkte(cx, cz, rx, w0, w1, n=10, rz=None):
+    """Punkte auf einem Kreis- oder Ellipsenbogen (Winkel in Grad) – als Fuehrungslinie fuer band() und linse()."""
+    rz = rx if rz is None else rz
+    return [(cx + rx * math.cos(math.radians(w0 + (w1 - w0) * i / n)), cz + rz * math.sin(math.radians(w0 + (w1 - w0) * i / n))) for i in range(n + 1)]
