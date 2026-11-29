@@ -1,6 +1,6 @@
 {
- "bestanden": 137,
- "gesamt": 137,
+ "bestanden": 140,
+ "gesamt": 140,
  "tests": [
   {
    "test": "Beispiel 1 'Das Kind rannte nach links.': Bewegung rennen, Kind, Richtung links",
@@ -450,7 +450,7 @@
    "art": "funktion",
    "regel": "Inszenierung (studio/kern/inszenierung.py)",
    "fehlerart": "immer dieselbe Einstellung",
-   "info": "({'nah', 'totale', 'halbtotale', 'halbnah'}, {'schwenk', 'push_in', 'statisch', 'verfolgung'})"
+   "info": "({'halbnah', 'totale', 'halbtotale', 'nah'}, {'statisch', 'push_in', 'schwenk', 'verfolgung'})"
   },
   {
    "test": "Kamera: der Umgebungssatz (Nebel, Laterne) bekommt eine Einstellung auf den ORT, die zur Laterne schwenkt",
@@ -577,6 +577,33 @@
    "regel": "Inszenierung (studio/kern/inszenierung.py)",
    "fehlerart": "Umgebungsereignis fehlt",
    "info": "['wind', 'wetter_staerker', 'nebel', 'ferngewitter']"
+  },
+  {
+   "test": "Monster, das im Text nur verschwindet: steht von Anfang an im Bild (als Annahme), kein erfundener Auftritt; Plan ohne Fehler",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Handlung erfunden",
+   "info": "[{'id': 'm01', 'beat': 1, 'figur': 'krampus', 'art': 'bewegen', 'bild0': 108, 'bild1': 236, 'x0': 1.7, 'x1': 4.9, 'tiefe0': 0.45, 'tiefe1': 0.45, 'ereignis': 'e02', 'richtung': 'rechts', 'weise': None, 'abgang': True, 'verschwindet': 'haus'}]"
+  },
+  {
+   "test": "Weg um das Haus fuehrt an der Hauptfigur vorbei: das Monster geht stattdessen zur Seite ab – mit Hinweis, nicht durch die Figur",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "funktion",
+   "regel": "Inszenierung (studio/kern/inszenierung.py)",
+   "fehlerart": "Figuren stehen ineinander",
+   "info": "['krampus: der Weg um das Ding fuehrt an kind vorbei, dort ist kein Platz – die Figur geht stattdessen zur Seite aus dem Bild', 'krampus: der Weg in e02 ist in der Zeit des Satzes nicht ganz zu schaffen – er endet bei x = 4.9, Tiefe 0.45; das Ziel bleibt vorgemerkt']"
+  },
+  {
+   "test": "Geschichte mit Auftritt und Abgang des Monsters: Plan gueltig, ohne Fehler",
+   "ok": true,
+   "gruppe": "inszenierung",
+   "art": "kein_fehlalarm",
+   "regel": "planpruefung3",
+   "fehlerart": "-",
+   "info": "[]"
   },
   {
    "test": "Geschichte 'demo_automatik': Plan gueltig und ohne Planfehler",
@@ -927,7 +954,7 @@
    "art": "funktion",
    "regel": "sollist3.korrigiere",
    "fehlerart": "Selbstkorrektur aendert das Falsche",
-   "info": "{'sz01/6': {'faktor': 1.1, 'dx': 0.0, 'dz': 0.0}}"
+   "info": "{'sz01/5': {'faktor': 1.1, 'dx': 0.0, 'dz': 0.0}}"
   },
   {
    "test": "Korrektur hat eine feste Grenze (Faktor hoechstens 1,5) und endet als 'nicht loesbar' – keine Endlosschleife",

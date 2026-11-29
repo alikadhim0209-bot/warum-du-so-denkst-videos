@@ -232,6 +232,15 @@ def test_inszenierung():
     wt = plan(open(os.path.join(WURZEL, "projekte", "test_b_wetter", "geschichte.txt"), encoding="utf-8").read().strip())
     eff = [x["art"] for sz in wt["szenen"] for x in sz["umgebung"]["effekte"]]
     test("Geschichte B (Wetter): Wind, dichterer Schnee, Nebel und fernes Gewitter stehen als Effekte im Plan", all(x in eff for x in ("wind", "wetter_staerker", "nebel", "ferngewitter")), FU, R, "Umgebungsereignis fehlt", eff)
+    nur = plan("Jonas stand auf der Dorfstraße. Der Krampus verschwand hinter dem Haus.")
+    k_ = bew(nur, figur="krampus")
+    test("Monster, das im Text nur verschwindet: steht von Anfang an im Bild (als Annahme), kein erfundener Auftritt; Plan ohne Fehler", k_ and all(x["art"] != "auftritt" for x in k_) and
+         nur["szenen"][0]["stellprobe"]["krampus"]["sichtbar_ab"] == 1 and regeln(P3.pruefe(nur), "fehler") == [], FU, R, "Handlung erfunden", k_)
+    test("Weg um das Haus fuehrt an der Hauptfigur vorbei: das Monster geht stattdessen zur Seite ab – mit Hinweis, nicht durch die Figur", any("kein Platz" in h for h in nur["szenen"][0]["planhinweise"]) and
+         abs(k_[-1]["tiefe1"] - k_[-1]["tiefe0"]) < 0.01, FU, R, "Figuren stehen ineinander", nur["szenen"][0]["planhinweise"])
+    frei = plan("Jonas stand links auf der Dorfstraße. Der Krampus kam von rechts. Dann verschwand der Krampus hinter dem Haus.")
+    test("Geschichte mit Auftritt und Abgang des Monsters: Plan gueltig, ohne Fehler", modell.pruefe(frei) == [] and regeln(P3.pruefe(frei), "fehler") == [], A, "planpruefung3", "-",
+         [b_["text"] for b_ in P3.pruefe(frei) if b_["stufe"] == "fehler"][:2])
     for name in ("demo_automatik", "test_kette", "test_d_beispielsatz"):
         g = plan(open(os.path.join(WURZEL, "projekte", name, "geschichte.txt"), encoding="utf-8").read().strip())
         test(f"Geschichte '{name}': Plan gueltig und ohne Planfehler", modell.pruefe(g) == [] and regeln(P3.pruefe(g), "fehler") == [], A, "planpruefung3", "-",

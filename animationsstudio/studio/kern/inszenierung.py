@@ -258,6 +258,16 @@ def _stellprobe(m, v, sz, davor, reg):
                 hinweise.append(f"{r}: kein Durchlass von Tiefe {t0} nach {t1} – die Figur bleibt in ihrer Tiefe")
             else:
                 teile = ([("seite", x0, t0, xg, t0)] if abs(xg - x0) > 0.2 else []) + [("vor", xg, t0, xg, t1)] + ([("seite", xg, t1, x1, t1)] if abs(x1 - xg) > 0.2 else [])
+                im_weg = next((r2 for r2 in S if r2 != r and S[r2]["da"] and S[r2]["x"] is not None and abs(S[r2]["x"] - xg) < B.halb(f) + B.halb(figs[r2]) + 0.1
+                               and min(abs(S[r2]["tiefe"] - t0), abs(S[r2]["tiefe"] - t1)) < 0.5), None)
+                if im_weg:                                                     # im Durchlass steht eine andere Figur: nicht durch sie hindurch
+                    if mehr.get("abgang"):
+                        seite_ = 1 if x0 >= S[im_weg]["x"] else -1
+                        teile = [("seite", x0, t0, b["spiel"][1 if seite_ > 0 else 0] + seite_ * 1.4, t0)]
+                        hinweise.append(f"{r}: der Weg um das Ding fuehrt an {im_weg} vorbei, dort ist kein Platz – die Figur geht stattdessen zur Seite aus dem Bild")
+                    else:
+                        teile = [("seite", x0, t0, x0, t0)]
+                        hinweise.append(f"{r}: der Weg nach vorn fuehrt an {im_weg} vorbei, dort ist kein Platz – die Figur bleibt in ihrer Tiefe")
         zeit = lambda s: abs(s[3] - s[1]) / v_seit if s[0] == "seite" else abs(s[4] - s[2]) / v_vor
         rest, fertig = (bild1 - bild0) / FPS, []
         for s in teile:
@@ -273,12 +283,12 @@ def _stellprobe(m, v, sz, davor, reg):
             fertig = teile[:1]
         gekuerzt = len(fertig) < len(teile) or fertig[-1] != teile[len(fertig) - 1]
         ges = sum(zeit(s) for s in fertig) or 1.0
-        b, letzte = bild0, None
+        bb, letzte = bild0, None
         for i, s in enumerate(fertig):
-            b_ende = bild1 if i == len(fertig) - 1 else min(bild1 - 12, b + max(14, round((bild1 - bild0) * zeit(s) / ges)))
-            letzte = bewegung(e, r, art if i == 0 else "bewegen", b, b_ende, s[1], s[3], herkunft, grund + ("" if len(fertig) == 1 else f" (Teil {i + 1} von {len(fertig)}: {'seitlich' if s[0] == 'seite' else 'nach vorn durch den Durchlass'})"),
+            b_ende = bild1 if i == len(fertig) - 1 else min(bild1 - 12, bb + max(14, round((bild1 - bild0) * zeit(s) / ges)))
+            letzte = bewegung(e, r, art if i == 0 else "bewegen", bb, b_ende, s[1], s[3], herkunft, grund + ("" if len(fertig) == 1 else f" (Teil {i + 1} von {len(fertig)}: {'seitlich' if s[0] == 'seite' else 'nach vorn durch den Durchlass'})"),
                                tiefe0=s[2], tiefe1=s[4], weise="vor" if s[0] == "vor" else weise, **mehr)
-            b = b_ende + 1
+            bb = b_ende + 1
         st["tiefe_ziel"], st["x_ziel"] = (t1, x1) if gekuerzt else (None, None)
         if gekuerzt:
             hinweise.append(f"{r}: der Weg in {e['id'] if e else art} ist in der Zeit des Satzes nicht ganz zu schaffen – er endet bei x = {letzte['x1']}, Tiefe {letzte['tiefe1']}; das Ziel bleibt vorgemerkt")
@@ -502,7 +512,15 @@ def _stellprobe(m, v, sz, davor, reg):
             rest = max(24, b1 - t0 - frei)
             g = gegenueber(r, e)
             typ, art = e["typ"], e["art"]
-            if ist_m and not st["da"]:                                      # erster Auftritt des Monsters in dieser Szene
+            if ist_m and not st["da"] and typ == "abgang":
+                # der Text laesst das Monster nur gehen: dann stand es von Beginn der Szene an im Bild (Annahme), einen Auftritt gibt es nicht
+                s_ = seite_m[r]["seite"]
+                hx_ = S[haupt]["x"] if haupt and S[haupt]["x"] is not None else b["figur_x"]
+                x_da = max(b["spiel"][0] + 1.0, min(b["spiel"][1] - 1.0, hx_ + s_ * 2.3))
+                st.update(x=x_da, tiefe=0.45, da=True, blick=-s_)
+                sz["stellprobe"][r] = {"x": round(x_da, 3), "tiefe": 0.45, "blick": -s_, "sichtbar_ab": sz["bild0"], "seite": "rechts" if s_ > 0 else "links"}
+                reg(f"{p}.stellprobe.{r}.seite", sz["stellprobe"][r]["seite"], "annahme", "der Text laesst das Monster nur verschwinden – es steht von Beginn der Szene an im Bild", satz=e["satz"])
+            elif ist_m and not st["da"]:                                    # erster Auftritt des Monsters in dieser Szene
                 x = monster_auftritt(r, e, t0, max(b1 - frei, t0 + 45) if typ in ("auftritt", "bewegung") else t0 + 60)
                 if haupt and x is not None:                                 # zurueckhaltende Reaktion: die Hauptfigur sieht hin – und dreht sich um, wenn das Monster hinter ihr ist
                     hs = S[haupt]
@@ -648,6 +666,14 @@ def _stellprobe(m, v, sz, davor, reg):
                 continue
             # ---------------- Monster (ist schon auf der Buehne)
             mon = f.get("monster")
+            if typ == "abgang" and e["nach"]:                                      # "verschwand hinter dem Haus": um das Ding herum in die Deckung
+                d_ = B.ding(sz["ort"], e["nach"]["ding"], nahe_x=st["x"])
+                if d_ is not None and d_.get("verdeckt"):
+                    seite_ = 1 if d_["x"] > st["x"] else -1
+                    x_ziel = B.kante(d_, "links" if seite_ > 0 else "rechts") + seite_ * (B.halb(f) + 0.25)
+                    route(e, r, "bewegen", t0, t0 + rest, st["x"], st["tiefe"], x_ziel, d_["tiefe"] + 0.45, "text", f"Text: verschwindet {e['nach']['relation']} {e['nach']['ding']}",
+                          abgang=True, verschwindet=e["nach"]["ding"])
+                    continue
             if typ in ("bewegung", "abgang", "auftritt"):
                 bz = (e.get("bezug") or {}).get("relation") or ("hin" if art in ("naehern", "kommen") else None)
                 dauer = rest / FPS
@@ -973,8 +999,8 @@ def _umgebung_licht(m, v, sz, reg):
             eff.append({"art": "ferngewitter" if fern else "blitz", "bilder": [beat["bild0"] + 12] + ([beat["bild0"] + 70] if beat["bild1"] - beat["bild0"] > 100 else []), "ereignis": e["id"]})
         elif was in ("dunkel",) or art == "dunkler":
             eff.append({"art": "dunkler", "bild0": beat["bild0"], "bild1": beat["bild1"], "ereignis": e["id"]})
-        elif was == "rauch":
-            eff.append({"art": "rauch", "bild0": sz["bild0"], "bild1": sz["bild1"], "ereignis": e["id"]})
+        # Rauch, Feuer, Staub, Scheinwerfer: dafuer hat der Bau keinen Effekt – das Ereignis bleibt ohne Wirkung und wird von der Planpruefung als
+        # geschichte.ereignis_offen gemeldet (kein Effekt, der dann nicht gebaut wuerde).
         elif was in ("regen", "schnee", "schneetreiben") and art in ("staerker",):
             eff.append({"art": "wetter_staerker", "bild0": beat["bild0"], "bild1": sz["bild1"], "ereignis": e["id"]})
     for i, x in enumerate(eff):
