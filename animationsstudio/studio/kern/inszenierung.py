@@ -797,7 +797,7 @@ def _kamera(m, v, sz, profil, reg):
         k_fall = [x for x in bew if x["figur"] == haupt and x["art"] in ("fallen", "aufstehen", "springen")]
         m_geste = [x for x in bew if x["art"] == "geste" and figs[x["figur"]]["art"] == "monster"]
         k_gefuehl = [a for a in aus if not a["monster"]]
-        umg = [e for e in hier if e["typ"] in ("umgebung", "zustand")]
+        umg = [e for e in hier if e["typ"] == "umgebung"]                        # ein blosser Zustand ("Es war spaet") ist kein Bild fuer sich
         klang_ort = [e for e in hier if e["typ"] == "geraeusch" and e["wer"] is None and e.get("ort")]
         spricht = [e for e in hier if e["typ"] == "sprechen" and e["wer"] in sz["figuren"]]
         monster_da = [r for r in sz["figuren"] if figs[r]["art"] == "monster" and auf_buehne(r, b0 + 5)]
@@ -840,7 +840,20 @@ def _kamera(m, v, sz, profil, reg):
             da = [r for r in sz["figuren"] if auf_buehne(r, (e0 + e1) // 2)]
             if inhalt == "auftritt":
                 r = x["figur"]
-                neu(e0, e1, j, "halbtotale", r, [r], "push_in", push, f"{r} tritt auf: die Kamera zeigt den Ort des Auftritts und naehert sich (Enthuellung)", weg=True)
+                letzte = [y for y in bew if y["figur"] == r and y["art"] in ("auftritt", "bewegen")][-1]
+                hx = ort_von(haupt, e1) if haupt else None
+                fenster = B.ding(sz["ort"], "fenster") if x.get("weise") == "fenster" else None
+                if fenster is not None:
+                    ort = {"x0": round(fenster["x"] - 1.2, 2), "x1": round(fenster["x"] + 1.2, 2), "z0": round(fenster.get("unten", 0.0) - 0.5, 2), "z1": round(fenster["hoehe"] + 0.45, 2), "ding": "fenster"}
+                    mit = [haupt] if hx is not None and abs(hx - fenster["x"]) < 1.7 else []
+                    neu(e0, e1, j, "halbnah", "ort", mit, "push_in", push * 0.6, f"{r} erscheint draussen am Fenster: die Kamera zeigt das Fenster" + (" mit der Hauptfigur davor" if mit else ""),
+                        ort=ort, mit_figuren=bool(mit))
+                elif x.get("weise") == "seite" and haupt in da and hx is not None and abs(letzte["x1"] - hx) < 3.2:
+                    neu(e0, e1, j, "halbtotale", "beide", [haupt, r], "statisch", 0.0, f"{r} tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+                        weg=True, stich_ab=0.85)
+                else:
+                    neu(e0, e1, j, "halbtotale", r, [r], "push_in", push, f"{r} tritt auf: die Kamera zeigt den Ort, an dem die Figur ankommt, und naehert sich (Enthuellung)", weg=True,
+                        stich_ab=0.45 if x.get("weise") in ("hervor", "seite") else 0.0)
             elif inhalt == "monster_bewegt":
                 r = x["figur"]
                 hx = ort_von(haupt, e1) if haupt else None
@@ -899,10 +912,20 @@ def _kamera(m, v, sz, profil, reg):
                     halbe = max(1.6, (max(xs) - min(xs)) / 2 + 0.9) if xs else 1.8
                     ort = {"x0": round(mitte - halbe, 2), "x1": round(mitte + halbe, 2), "z0": 0.0, "z1": round(max(hoch + 0.5, 3.6), 2)}
                 was = ", ".join(sorted({e["objekt"] for e in umg if e.get("objekt")})) if inhalt == "umgebung" else "Schauplatz"
-                bewegt = "schwenk" if dinge and len(xs) > 1 else "push_in"
-                neu(e0, e1, j, "totale", "ort", [r for r in da], bewegt, (schwenk if bewegt == "schwenk" else push * 0.6),
-                    f"der Satz beschreibt die Umgebung ({was}): Totale, die sie zeigt" if inhalt == "umgebung" else "Beginn der Szene: der Schauplatz", ort=ort,
-                    schwenk_zu=round(dinge[0][1]["x"], 2) if dinge else None)
+                hx = ort_von(haupt, e0) if haupt and haupt in da else None
+                if dinge and hx is not None and abs(dinge[0][1]["x"] - hx) > 1.2 and not b.get("totale"):
+                    # Schwenk von der Hauptfigur zu dem Ding, von dem der Satz spricht – hochkant ist ein Bild, das beides zugleich zeigt, zu weit
+                    ziel_x = dinge[0][1]["x"]
+                    r_ = 1 if ziel_x > hx else -1
+                    start = hx + r_ * 0.5
+                    ende = ziel_x - r_ * 0.2
+                    ort = {"x0": round(start - 1.6, 2), "x1": round(start + 1.6, 2), "z0": 0.0, "z1": round(max(hoch + 0.5, 3.6), 2)}
+                    tempo = abs(ende - start) / 3.2 / max(1.0, (e1 - e0 - 16) / FPS) * 100.0
+                    neu(e0, e1, j, "totale", "ort", [r for r in da], "schwenk", tempo, f"der Satz beschreibt die Umgebung ({was}): die Kamera schwenkt von der Hauptfigur zu dem, was beschrieben wird",
+                        ort=ort, schwenk_zu=round(ende, 2), schwenk_von=round(start, 2))
+                else:
+                    neu(e0, e1, j, "totale", "ort", [r for r in da], "push_in", push * 0.6,
+                        f"der Satz beschreibt die Umgebung ({was}): Totale, die sie zeigt" if inhalt == "umgebung" else "Beginn der Szene: der Schauplatz", ort=ort)
             else:
                 ziel, rollen = ("beide", da) if len(da) > 1 else (haupt or da[0], [haupt or da[0]])
                 neu(e0, e1, j, "halbnah" if ziel != "beide" else "halbtotale", ziel, rollen, "statisch", 0.0, "kein eigenes Ereignis: ruhiges Bild der Anwesenden")

@@ -260,11 +260,13 @@ def _kamera(m, sz, rigs, sc, korrekturen, toene):
                 us = [umriss(rigs[r]) for r in e["ziel_rollen"] if r in rigs]
             x, z, bh = _ausschnitt_ort(e, kor, innen=b["innen"], umrisse=us)
             if e["bewegung"] == "schwenk" and e.get("schwenk_zu") is not None:
-                breite = bh * SEITEN
-                weg = min(tempo / 100.0 * breite * t, 0.5 * breite)
-                r_ = 1 if e["schwenk_zu"] >= x else -1
-                kamera.einstellung(cam, x - r_ * weg / 2, z, bh, b0, "LINEAR")
-                kamera.einstellung(cam, x + r_ * weg / 2, z, bh, b1, "LINEAR")
+                lo, hi = b["kamera"]
+                xa, xb = max(lo, min(hi, e.get("schwenk_von", x))), max(lo, min(hi, e["schwenk_zu"]))
+                kamera.einstellung(cam, xa, z, bh, b0, "BEZIER")                 # kurz stehen, weich losfahren, weich ankommen, kurz stehen
+                kamera.einstellung(cam, xa, z, bh, min(b0 + 6, b1), "BEZIER")
+                kamera.einstellung(cam, xb, z, bh, max(b0 + 7, b1 - 10), "BEZIER")
+                kamera.einstellung(cam, xb, z, bh, b1, "BEZIER")
+                eintrag.update({"x_von": round(xa, 3), "x_bis": round(xb, 3)})
             else:
                 zoom = tempo if e["bewegung"] == "push_in" else (-tempo if e["bewegung"] == "pull_out" else 0.0)
                 bh0 = bh * (1 + zoom / 100.0) ** t                                # der geplante Ausschnitt ist der ENGSTE (Ende des Push-in)
@@ -302,7 +304,8 @@ def _kamera(m, sz, rigs, sc, korrekturen, toene):
             kamera.einstellung(cam, max(lo, min(hi, glatt[-1] + vorhalt)), z, bh, b1, "LINEAR")
             eintrag.update({"z": round(z, 3), "bildhoehe": round(bh, 3), "x_von": round(glatt[0] + vorhalt, 3), "x_bis": round(glatt[-1] + vorhalt, 3)})
         else:
-            bilder = sorted({int(b0 + (b1 - b0) * q) for q in (0.0, 0.17, 0.33, 0.5, 0.67, 0.83, 1.0)})
+            ab = b0 + int((b1 - b0) * e.get("stich_ab", 0.0))                    # Auftritt: der Ausschnitt gilt dem Ort, an dem die Figur ankommt – sie tritt INS Bild
+            bilder = sorted({int(ab + (b1 - ab) * q) for q in (0.0, 0.17, 0.33, 0.5, 0.67, 0.83, 1.0)})
             us = _ziel_umrisse(e, rigs, sc, bilder, sichtbar_ab)
             us = {f: u for f, u in us.items() if u}
             if not us:                                                           # Ziel ist in der ganzen Einstellung nicht da: Platz der Stellprobe zeigen
