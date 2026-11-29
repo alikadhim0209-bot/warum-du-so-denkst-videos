@@ -1,0 +1,1205 @@
+{
+"lines": [
+0.3,
+2.7,
+9.9,
+15.3,
+19.2,
+25.4,
+31.7,
+39.3,
+53.3,
+56.7,
+60.4,
+66.9,
+75.3,
+81.0,
+89.4,
+95.0,
+103.3,
+106.4,
+113.1,
+118.4,
+129.3,
+131.7,
+153.4,
+157.15,
+159.65,
+162.15,
+164.65,
+169.8,
+178.4,
+181.6,
+185.9
+],
+"words": [
+{
+"line": 0,
+"chunk": 0,
+"t": 0.3,
+"end": 0.48,
+"w": "ES",
+"red": false
+},
+{
+"line": 0,
+"chunk": 0,
+"t": 0.48,
+"end": 0.72,
+"w": "FING",
+"red": false
+},
+{
+"line": 0,
+"chunk": 0,
+"t": 0.72,
+"end": 1.0,
+"w": "MIT",
+"red": false
+},
+{
+"line": 0,
+"chunk": 1,
+"t": 1.0,
+"end": 1.2,
+"w": "NUR",
+"red": false
+},
+{
+"line": 0,
+"chunk": 1,
+"t": 1.2,
+"end": 1.6,
+"w": "EINEM",
+"red": true
+},
+{
+"line": 0,
+"chunk": 1,
+"t": 1.6,
+"end": 1.92,
+"w": "AN.",
+"red": false
+},
+{
+"line": 1,
+"chunk": 0,
+"t": 2.7,
+"end": 2.84,
+"w": "ER",
+"red": false
+},
+{
+"line": 1,
+"chunk": 0,
+"t": 2.84,
+"end": 3.04,
+"w": "HATTE",
+"red": false
+},
+{
+"line": 1,
+"chunk": 0,
+"t": 3.04,
+"end": 3.36,
+"w": "FREUNDE.",
+"red": true
+},
+{
+"line": 2,
+"chunk": 0,
+"t": 9.9,
+"end": 10.06,
+"w": "ER",
+"red": false
+},
+{
+"line": 2,
+"chunk": 0,
+"t": 10.06,
+"end": 10.28,
+"w": "HATTE",
+"red": false
+},
+{
+"line": 2,
+"chunk": 0,
+"t": 10.28,
+"end": 11.14,
+"w": "SELBSTVERTRAUEN.",
+"red": true
+},
+{
+"line": 3,
+"chunk": 0,
+"t": 15.3,
+"end": 15.58,
+"w": "EINES",
+"red": false
+},
+{
+"line": 3,
+"chunk": 0,
+"t": 15.58,
+"end": 16.06,
+"w": "NACHTS",
+"red": false
+},
+{
+"line": 3,
+"chunk": 0,
+"t": 16.06,
+"end": 16.38,
+"w": "WAR",
+"red": false
+},
+{
+"line": 3,
+"chunk": 1,
+"t": 16.38,
+"end": 16.48,
+"w": "IHM",
+"red": false
+},
+{
+"line": 3,
+"chunk": 1,
+"t": 16.48,
+"end": 17.22,
+"w": "LANGWEILIG.",
+"red": true
+},
+{
+"line": 4,
+"chunk": 0,
+"t": 19.2,
+"end": 19.46,
+"w": "DANN",
+"red": false
+},
+{
+"line": 4,
+"chunk": 0,
+"t": 19.46,
+"end": 19.94,
+"w": "FAND",
+"red": false
+},
+{
+"line": 4,
+"chunk": 1,
+"t": 19.94,
+"end": 20.22,
+"w": "ER",
+"red": false
+},
+{
+"line": 4,
+"chunk": 1,
+"t": 20.22,
+"end": 20.38,
+"w": "ES.",
+"red": true
+},
+{
+"line": 5,
+"chunk": 0,
+"t": 25.4,
+"end": 25.54,
+"w": "ES",
+"red": false
+},
+{
+"line": 5,
+"chunk": 0,
+"t": 25.54,
+"end": 25.9,
+"w": "FÜHLTE",
+"red": false
+},
+{
+"line": 5,
+"chunk": 0,
+"t": 25.9,
+"end": 26.06,
+"w": "SICH",
+"red": false
+},
+{
+"line": 5,
+"chunk": 1,
+"t": 26.06,
+"end": 26.34,
+"w": "GUT",
+"red": true
+},
+{
+"line": 5,
+"chunk": 1,
+"t": 26.34,
+"end": 26.58,
+"w": "AN.",
+"red": false
+},
+{
+"line": 6,
+"chunk": 0,
+"t": 31.7,
+"end": 31.86,
+"w": "AM",
+"red": false
+},
+{
+"line": 6,
+"chunk": 0,
+"t": 31.86,
+"end": 32.08,
+"w": "NÄCHSTEN",
+"red": false
+},
+{
+"line": 6,
+"chunk": 0,
+"t": 32.08,
+"end": 32.5,
+"w": "TAG",
+"red": false
+},
+{
+"line": 6,
+"chunk": 1,
+"t": 32.5,
+"end": 32.78,
+"w": "KONNTE",
+"red": false
+},
+{
+"line": 6,
+"chunk": 1,
+"t": 32.78,
+"end": 33.0,
+"w": "ER",
+"red": false
+},
+{
+"line": 6,
+"chunk": 1,
+"t": 33.0,
+"end": 33.18,
+"w": "AN",
+"red": false
+},
+{
+"line": 6,
+"chunk": 2,
+"t": 33.18,
+"end": 33.48,
+"w": "NICHTS",
+"red": true
+},
+{
+"line": 6,
+"chunk": 2,
+"t": 33.48,
+"end": 33.96,
+"w": "ANDERES",
+"red": false
+},
+{
+"line": 6,
+"chunk": 2,
+"t": 33.96,
+"end": 34.32,
+"w": "DENKEN.",
+"red": false
+},
+{
+"line": 7,
+"chunk": 0,
+"t": 39.3,
+"end": 39.52,
+"w": "DEN",
+"red": false
+},
+{
+"line": 7,
+"chunk": 0,
+"t": 39.52,
+"end": 40.06,
+"w": "GANZEN",
+"red": false
+},
+{
+"line": 7,
+"chunk": 0,
+"t": 40.06,
+"end": 40.46,
+"w": "TAG.",
+"red": true
+},
+{
+"line": 8,
+"chunk": 0,
+"t": 53.3,
+"end": 53.56,
+"w": "DANN",
+"red": false
+},
+{
+"line": 8,
+"chunk": 0,
+"t": 53.56,
+"end": 54.14,
+"w": "JEDE",
+"red": false
+},
+{
+"line": 8,
+"chunk": 0,
+"t": 54.14,
+"end": 54.48,
+"w": "NACHT.",
+"red": true
+},
+{
+"line": 9,
+"chunk": 0,
+"t": 56.7,
+"end": 56.84,
+"w": "ER",
+"red": false
+},
+{
+"line": 9,
+"chunk": 0,
+"t": 56.84,
+"end": 57.22,
+"w": "SCHAUTE",
+"red": false
+},
+{
+"line": 9,
+"chunk": 0,
+"t": 57.22,
+"end": 58.14,
+"w": "STUNDENLANG.",
+"red": true
+},
+{
+"line": 10,
+"chunk": 0,
+"t": 60.4,
+"end": 60.58,
+"w": "ER",
+"red": false
+},
+{
+"line": 10,
+"chunk": 0,
+"t": 60.58,
+"end": 61.14,
+"w": "GIERTE",
+"red": true
+},
+{
+"line": 10,
+"chunk": 0,
+"t": 61.14,
+"end": 61.46,
+"w": "DANACH.",
+"red": false
+},
+{
+"line": 11,
+"chunk": 0,
+"t": 66.9,
+"end": 67.08,
+"w": "ES",
+"red": false
+},
+{
+"line": 11,
+"chunk": 0,
+"t": 67.08,
+"end": 67.4,
+"w": "FÜHLTE",
+"red": false
+},
+{
+"line": 11,
+"chunk": 0,
+"t": 67.4,
+"end": 67.58,
+"w": "SICH",
+"red": false
+},
+{
+"line": 11,
+"chunk": 1,
+"t": 67.58,
+"end": 67.96,
+"w": "WENIGER",
+"red": false
+},
+{
+"line": 11,
+"chunk": 1,
+"t": 67.96,
+"end": 68.32,
+"w": "GUT",
+"red": false
+},
+{
+"line": 11,
+"chunk": 1,
+"t": 68.32,
+"end": 68.56,
+"w": "AN.",
+"red": false
+},
+{
+"line": 11,
+"chunk": 2,
+"t": 69.04,
+"end": 69.4,
+"w": "ALSO",
+"red": false
+},
+{
+"line": 11,
+"chunk": 2,
+"t": 69.4,
+"end": 70.02,
+"w": "BRAUCHTE",
+"red": false
+},
+{
+"line": 11,
+"chunk": 3,
+"t": 70.02,
+"end": 70.14,
+"w": "ER",
+"red": false
+},
+{
+"line": 11,
+"chunk": 3,
+"t": 70.14,
+"end": 70.36,
+"w": "MEHR.",
+"red": true
+},
+{
+"line": 12,
+"chunk": 0,
+"t": 75.3,
+"end": 75.42,
+"w": "ER",
+"red": false
+},
+{
+"line": 12,
+"chunk": 0,
+"t": 75.42,
+"end": 75.56,
+"w": "GING",
+"red": false
+},
+{
+"line": 12,
+"chunk": 0,
+"t": 75.56,
+"end": 75.8,
+"w": "NICHT",
+"red": false
+},
+{
+"line": 12,
+"chunk": 1,
+"t": 75.8,
+"end": 75.98,
+"w": "MEHR",
+"red": false
+},
+{
+"line": 12,
+"chunk": 1,
+"t": 75.98,
+"end": 76.24,
+"w": "RAUS.",
+"red": true
+},
+{
+"line": 13,
+"chunk": 0,
+"t": 81.0,
+"end": 81.26,
+"w": "SEINE",
+"red": false
+},
+{
+"line": 13,
+"chunk": 0,
+"t": 81.26,
+"end": 81.64,
+"w": "FREUNDE",
+"red": false
+},
+{
+"line": 13,
+"chunk": 0,
+"t": 81.64,
+"end": 82.08,
+"w": "HÖRTEN",
+"red": false
+},
+{
+"line": 13,
+"chunk": 1,
+"t": 82.08,
+"end": 82.3,
+"w": "AUF",
+"red": false
+},
+{
+"line": 13,
+"chunk": 1,
+"t": 82.3,
+"end": 82.52,
+"w": "ZU",
+"red": false
+},
+{
+"line": 13,
+"chunk": 1,
+"t": 82.52,
+"end": 82.82,
+"w": "FRAGEN.",
+"red": true
+},
+{
+"line": 14,
+"chunk": 0,
+"t": 89.4,
+"end": 89.54,
+"w": "DAS",
+"red": false
+},
+{
+"line": 14,
+"chunk": 0,
+"t": 89.54,
+"end": 89.98,
+"w": "ECHTE",
+"red": false
+},
+{
+"line": 14,
+"chunk": 0,
+"t": 89.98,
+"end": 90.32,
+"w": "LEBEN",
+"red": false
+},
+{
+"line": 14,
+"chunk": 1,
+"t": 90.32,
+"end": 90.72,
+"w": "KAM",
+"red": false
+},
+{
+"line": 14,
+"chunk": 1,
+"t": 90.72,
+"end": 90.96,
+"w": "GEGEN",
+"red": false
+},
+{
+"line": 14,
+"chunk": 1,
+"t": 90.96,
+"end": 91.16,
+"w": "DEN",
+"red": false
+},
+{
+"line": 14,
+"chunk": 2,
+"t": 91.16,
+"end": 91.66,
+"w": "BILDSCHIRM",
+"red": true
+},
+{
+"line": 14,
+"chunk": 2,
+"t": 91.66,
+"end": 91.82,
+"w": "NICHT",
+"red": false
+},
+{
+"line": 14,
+"chunk": 2,
+"t": 91.82,
+"end": 92.06,
+"w": "AN.",
+"red": false
+},
+{
+"line": 15,
+"chunk": 0,
+"t": 95.0,
+"end": 95.6,
+"w": "NICHTS",
+"red": false
+},
+{
+"line": 15,
+"chunk": 0,
+"t": 95.6,
+"end": 95.94,
+"w": "FÜHLTE",
+"red": false
+},
+{
+"line": 15,
+"chunk": 0,
+"t": 95.94,
+"end": 96.08,
+"w": "SICH",
+"red": false
+},
+{
+"line": 15,
+"chunk": 1,
+"t": 96.08,
+"end": 96.3,
+"w": "MEHR",
+"red": false
+},
+{
+"line": 15,
+"chunk": 1,
+"t": 96.3,
+"end": 96.58,
+"w": "GENUG",
+"red": true
+},
+{
+"line": 15,
+"chunk": 1,
+"t": 96.58,
+"end": 96.84,
+"w": "AN.",
+"red": false
+},
+{
+"line": 16,
+"chunk": 0,
+"t": 103.3,
+"end": 103.44,
+"w": "ER",
+"red": false
+},
+{
+"line": 16,
+"chunk": 0,
+"t": 103.44,
+"end": 103.84,
+"w": "WUSSTE,",
+"red": false
+},
+{
+"line": 16,
+"chunk": 1,
+"t": 103.94,
+"end": 104.04,
+"w": "DASS",
+"red": false
+},
+{
+"line": 16,
+"chunk": 1,
+"t": 104.04,
+"end": 104.16,
+"w": "ER",
+"red": false
+},
+{
+"line": 16,
+"chunk": 2,
+"t": 104.16,
+"end": 104.62,
+"w": "AUFHÖREN",
+"red": true
+},
+{
+"line": 16,
+"chunk": 2,
+"t": 104.62,
+"end": 104.9,
+"w": "MUSSTE.",
+"red": false
+},
+{
+"line": 17,
+"chunk": 0,
+"t": 106.45,
+"end": 106.643,
+"w": "ER",
+"red": false
+},
+{
+"line": 17,
+"chunk": 0,
+"t": 106.643,
+"end": 107.172,
+"w": "SCHALTETE",
+"red": false
+},
+{
+"line": 17,
+"chunk": 1,
+"t": 107.172,
+"end": 107.365,
+"w": "ES",
+"red": false
+},
+{
+"line": 17,
+"chunk": 1,
+"t": 107.365,
+"end": 107.654,
+"w": "AUS.",
+"red": true
+},
+{
+"line": 18,
+"chunk": 0,
+"t": 113.1,
+"end": 113.42,
+"w": "30",
+"red": false
+},
+{
+"line": 18,
+"chunk": 0,
+"t": 113.42,
+"end": 113.76,
+"w": "MINUTEN",
+"red": false
+},
+{
+"line": 18,
+"chunk": 0,
+"t": 113.76,
+"end": 114.12,
+"w": "SPÄTER.",
+"red": true
+},
+{
+"line": 19,
+"chunk": 0,
+"t": 118.4,
+"end": 118.52,
+"w": "ER",
+"red": false
+},
+{
+"line": 19,
+"chunk": 0,
+"t": 118.52,
+"end": 118.86,
+"w": "SCHAUTE",
+"red": false
+},
+{
+"line": 19,
+"chunk": 0,
+"t": 118.86,
+"end": 119.2,
+"w": "TROTZDEM.",
+"red": true
+},
+{
+"line": 19,
+"chunk": 1,
+"t": 120.0,
+"end": 120.1,
+"w": "ER",
+"red": false
+},
+{
+"line": 19,
+"chunk": 1,
+"t": 120.1,
+"end": 120.38,
+"w": "KONNTE",
+"red": false
+},
+{
+"line": 19,
+"chunk": 2,
+"t": 120.38,
+"end": 120.64,
+"w": "NICHT",
+"red": false
+},
+{
+"line": 19,
+"chunk": 2,
+"t": 120.64,
+"end": 121.22,
+"w": "AUFHÖREN.",
+"red": false
+},
+{
+"line": 20,
+"chunk": 0,
+"t": 129.3,
+"end": 129.46,
+"w": "ES",
+"red": false
+},
+{
+"line": 20,
+"chunk": 0,
+"t": 129.46,
+"end": 129.62,
+"w": "HAT",
+"red": false
+},
+{
+"line": 20,
+"chunk": 0,
+"t": 129.62,
+"end": 129.78,
+"w": "IHM",
+"red": false
+},
+{
+"line": 20,
+"chunk": 1,
+"t": 129.78,
+"end": 130.04,
+"w": "NIE",
+"red": true
+},
+{
+"line": 20,
+"chunk": 1,
+"t": 130.04,
+"end": 130.32,
+"w": "ETWAS",
+"red": false
+},
+{
+"line": 20,
+"chunk": 1,
+"t": 130.32,
+"end": 130.68,
+"w": "GEGEBEN.",
+"red": false
+},
+{
+"line": 21,
+"chunk": 0,
+"t": 131.7,
+"end": 131.84,
+"w": "ES",
+"red": false
+},
+{
+"line": 21,
+"chunk": 0,
+"t": 131.84,
+"end": 132.0,
+"w": "HAT",
+"red": false
+},
+{
+"line": 21,
+"chunk": 1,
+"t": 132.0,
+"end": 132.26,
+"w": "NUR",
+"red": false
+},
+{
+"line": 21,
+"chunk": 1,
+"t": 132.26,
+"end": 132.66,
+"w": "GENOMMEN.",
+"red": true
+},
+{
+"line": 22,
+"chunk": 0,
+"t": 153.4,
+"end": 153.54,
+"w": "DA",
+"red": false
+},
+{
+"line": 22,
+"chunk": 0,
+"t": 153.54,
+"end": 153.7,
+"w": "WAR",
+"red": false
+},
+{
+"line": 22,
+"chunk": 1,
+"t": 153.7,
+"end": 153.86,
+"w": "NOCH",
+"red": false
+},
+{
+"line": 22,
+"chunk": 1,
+"t": 153.86,
+"end": 154.14,
+"w": "JEMAND.",
+"red": true
+},
+{
+"line": 23,
+"chunk": 0,
+"t": 157.15,
+"end": 157.31,
+"w": "DER",
+"red": false
+},
+{
+"line": 23,
+"chunk": 0,
+"t": 157.31,
+"end": 157.75,
+"w": "DRANG",
+"red": false
+},
+{
+"line": 23,
+"chunk": 1,
+"t": 157.75,
+"end": 157.93,
+"w": "KAM",
+"red": false
+},
+{
+"line": 23,
+"chunk": 1,
+"t": 157.93,
+"end": 158.29,
+"w": "ZURÜCK.",
+"red": true
+},
+{
+"line": 24,
+"chunk": 0,
+"t": 159.65,
+"end": 160.07,
+"w": "SCHWÄCHER.",
+"red": true
+},
+{
+"line": 25,
+"chunk": 0,
+"t": 162.15,
+"end": 162.49,
+"w": "JEDE",
+"red": false
+},
+{
+"line": 25,
+"chunk": 0,
+"t": 162.49,
+"end": 162.79,
+"w": "NACHT",
+"red": false
+},
+{
+"line": 25,
+"chunk": 0,
+"t": 162.79,
+"end": 163.19,
+"w": "WURDE",
+"red": false
+},
+{
+"line": 25,
+"chunk": 1,
+"t": 163.19,
+"end": 163.37,
+"w": "ER",
+"red": false
+},
+{
+"line": 25,
+"chunk": 1,
+"t": 163.37,
+"end": 163.79,
+"w": "LEISER.",
+"red": true
+},
+{
+"line": 26,
+"chunk": 0,
+"t": 164.65,
+"end": 164.83,
+"w": "ER",
+"red": false
+},
+{
+"line": 26,
+"chunk": 0,
+"t": 164.83,
+"end": 165.03,
+"w": "GAB",
+"red": false
+},
+{
+"line": 26,
+"chunk": 1,
+"t": 165.03,
+"end": 165.37,
+"w": "NICHT",
+"red": true
+},
+{
+"line": 26,
+"chunk": 1,
+"t": 165.37,
+"end": 165.73,
+"w": "NACH.",
+"red": false
+},
+{
+"line": 27,
+"chunk": 0,
+"t": 169.8,
+"end": 170.1,
+"w": "UND",
+"red": false
+},
+{
+"line": 27,
+"chunk": 0,
+"t": 170.1,
+"end": 170.56,
+"w": "ER",
+"red": false
+},
+{
+"line": 27,
+"chunk": 0,
+"t": 170.56,
+"end": 171.12,
+"w": "ZERBRACH.",
+"red": true
+},
+{
+"line": 28,
+"chunk": 0,
+"t": 178.4,
+"end": 178.54,
+"w": "DAS",
+"red": false
+},
+{
+"line": 28,
+"chunk": 0,
+"t": 178.54,
+"end": 178.94,
+"w": "ECHTE",
+"red": false
+},
+{
+"line": 28,
+"chunk": 0,
+"t": 178.94,
+"end": 179.3,
+"w": "LEBEN",
+"red": false
+},
+{
+"line": 28,
+"chunk": 1,
+"t": 179.3,
+"end": 179.7,
+"w": "WAR",
+"red": false
+},
+{
+"line": 28,
+"chunk": 1,
+"t": 179.7,
+"end": 180.26,
+"w": "LANGSAMER.",
+"red": true
+},
+{
+"line": 29,
+"chunk": 0,
+"t": 181.6,
+"end": 181.94,
+"w": "ABER",
+"red": false
+},
+{
+"line": 29,
+"chunk": 0,
+"t": 181.94,
+"end": 182.28,
+"w": "ES",
+"red": false
+},
+{
+"line": 29,
+"chunk": 1,
+"t": 182.28,
+"end": 182.46,
+"w": "WAR",
+"red": false
+},
+{
+"line": 29,
+"chunk": 1,
+"t": 182.46,
+"end": 182.66,
+"w": "ECHT.",
+"red": true
+},
+{
+"line": 30,
+"chunk": 0,
+"t": 185.9,
+"end": 186.36,
+"w": "WÄHL",
+"red": false
+},
+{
+"line": 30,
+"chunk": 0,
+"t": 186.36,
+"end": 186.56,
+"w": "DAS",
+"red": false
+},
+{
+"line": 30,
+"chunk": 0,
+"t": 186.56,
+"end": 187.0,
+"w": "ECHTE.",
+"red": true
+}
+]
+}

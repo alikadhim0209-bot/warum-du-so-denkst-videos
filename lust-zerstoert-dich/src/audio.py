@@ -138,15 +138,20 @@ PLACE = [  # (zeit, datei, gain, opts)
     (134.6, "fig_01", 1.0, DEM),  # nur einmal.
     (137.1, "fig_05", 1.0, DEM),  # noch eins.
     (139.5, "fig_06", 1.1, DEM),  # du brauchst mich.
-    (157.4, "fig_01", 0.8, DEM), (159.9, "fig_05", 0.6, DEM), (162.4, "fig_06", 0.45, DEM), (164.9, "fig_07", 0.3, DEM),
+    (158.6, "fig_01", 0.9, DEM), (161.1, "fig_05", 0.7, DEM), (164.05, "fig_06", 0.5, DEM), (166.1, "fig_07", 0.35, DEM),
     (12.2, "held_00", 0.9, {}),   # hey.
     (12.8, "lena_00", 0.9, {}),   # hey.
-    (32.4, "lehrer_00", 0.9, {}), # … und deshalb …
+    (32.4, "lehrer_00", 0.3, {}), # … und deshalb … (leise, unter dem Erzaehler)
     (35.9, "lehrer_01", 0.9, {}), # Hörst du zu?
     (88.1, "lena_01", 0.9, {}),   # hey!
     (109.7, "held_01", 0.9, {}),  # fertig. nie wieder.
     (124.1, "tim_00", 0.9, {}),   # wir vermissen dich, bro.
 ]
+# Erzaehler (Nils Parler), Startzeiten aus narr.py
+sys.path.insert(0, HERE)
+from narr import LINES as NARR
+for k, (t0, _, _) in enumerate(NARR):
+    PLACE.append((t0, f"erz_{k:02d}", 0.85, {"reverb": 0.12}))
 VDIR = os.path.join(HERE, "..", "stimmen")
 vox = np.zeros(N)
 if os.path.isdir(VDIR):
@@ -158,8 +163,8 @@ if os.path.isdir(VDIR):
 def norm(x): return x / (np.max(np.abs(x)) + 1e-9)
 if np.any(vox):
     import voicemix
-    duck = voicemix.duck_env(vox, SR, 0.55)
-    mix = 0.6 * norm(music) * duck + 0.5 * norm(sfx) * (0.5 + 0.5 * duck) + 0.9 * norm(vox)
+    duck = voicemix.duck_env(vox, SR, 0.75)
+    mix = 0.42 * norm(music) * duck + 0.38 * norm(sfx) * (0.4 + 0.6 * duck) + 1.0 * norm(vox)
 else:
     mix = 0.6 * norm(music) + 0.5 * norm(sfx)
 mix = np.tanh(mix * 1.1); mix = mix / np.max(np.abs(mix)) * 0.9

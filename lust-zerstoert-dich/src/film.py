@@ -84,7 +84,58 @@ def say(c, J, s, lt, a, b, col=WHITE, dy=-80):
     c.d.text((hx, y0 + 27), s, font=f, fill=mul((20, 20, 26), al), anchor="mm")
 
 def nar(c, lt, a, b, s, size=54):
-    caption(c, lt, a, b, s, size=size, y=TOP + 80)
+    pass  # Erzaehltext kommt jetzt als animierte Untertitel aus captions.json (siehe draw_caps)
+
+# ------------------------------------------------------------------ animierte Untertitel (Erzaehler)
+import json
+from PIL import ImageFilter, ImageFont
+_CAPF = os.path.join(HERE, "captions.json")
+CAPS = json.load(open(_CAPF))["words"] if os.path.exists(_CAPF) else []
+F_CAP = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
+GROUPS = {}
+for _w in CAPS:
+    GROUPS.setdefault((_w["line"], _w["chunk"]), []).append(_w)
+GLIST = sorted(GROUPS.values(), key=lambda g: g[0]["t"])
+for _i, _g in enumerate(GLIST):
+    nxt = GLIST[_i + 1][0]["t"] if _i + 1 < len(GLIST) else 1e9
+    end = _g[-1]["end"] + 0.45
+    _g[0]["show_until"] = min(end, nxt) if nxt - _g[-1]["end"] < 1.2 else end
+
+def draw_caps(img, t, cx, cy, size):
+    """1-3 Woerter, jedes ploppt beim Sprechen auf; Schluesselwort rot"""
+    grp = None
+    for g in GLIST:
+        if g[0]["t"] - 0.02 <= t < g[0]["show_until"]:
+            grp = g
+    if grp is None: return img
+    out_a = clamp((grp[0]["show_until"] - t) / 0.12)
+    f = ImageFont.truetype(F_CAP, size)
+    d = ImageDraw.Draw(img)
+    gap = size * 0.28
+    widths = [d.textlength(w["w"], font=f) for w in grp]
+    total = sum(widths) + gap * (len(grp) - 1)
+    x = cx - total / 2
+    glow = Image.new("RGB", img.size); dg = ImageDraw.Draw(glow)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    for w, ww in zip(grp, widths):
+        u = (t - w["t"]) / 0.14
+        if u < 0:
+            x += ww + gap; continue
+        sc = 1.0 + 0.14 * (1 - ease(min(1, u))) if u < 1 else 1.0
+        fs = ImageFont.truetype(F_CAP, max(8, int(size * sc)))
+        col = RED if w["red"] else (255, 255, 255)
+        a = int(255 * out_a * clamp(u * 2))
+        px = x + ww / 2; py = cy - (1 - ease(min(1, u))) * size * 0.12
+        dl.text((px, py), w["w"], font=fs, fill=col + (a,), anchor="mm", stroke_width=max(4, size // 11), stroke_fill=(0, 0, 0, a))
+        if w["red"]:
+            dg.text((px, py), w["w"], font=fs, fill=mul((200, 20, 20), out_a), anchor="mm")
+        x += ww + gap
+    base = np.asarray(img, np.float32)
+    small = glow.resize((img.size[0] // 4, img.size[1] // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
+    base = base + np.asarray(small.resize(img.size, Image.BILINEAR), np.float32) * 1.2
+    img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
+    img.paste(lay, (0, 0), lay)
+    return img
 
 # ------------------------------------------------------------------ Orte
 def court(c, night=False, lt=0.0):
@@ -433,7 +484,6 @@ def S19(c, lt):  # ausschalten, Decke ueber den Kopf
 
 def S20(c, lt):  # 30 Minuten spaeter
     if lt < 1.8:
-        text(c, W / 2, H / 2, "30 Minuten später …", font(F_SEMI, 60), WHITE, window(lt, 0.1, 1.7, 0.3), role="mid")
         c.bgblack = True
         return
     bedroom(c, moon=True)
@@ -529,7 +579,7 @@ def S25(c, lt):  # 30 Naechte
     else:
         J = sit_front(1020, 760, 1.0, 0.3, "knees"); hero(c, J, "angry", "flat", 0.6)
     text(c, 150, TOP + 70, tag, font(F_BLACK, 58), WHITE, 1.0, anchor="lm", role="day")
-    if w: redsay(c, u, 0.3, 2.2, w, 1560, 560, int(30 + 30 * s))
+    if w: redsay(c, u, 1.45, 2.45, w, 1560, 560, int(30 + 30 * s))
     c.fade = 0.35 + 0.65 * clamp(u / 0.12)
     caps = [(0.3, 2.4, "Der Drang kam zurück."), (2.8, 4.9, "Schwächer."), (5.3, 7.4, "Jede Nacht wurde er leiser."),
             (7.8, 9.9, "Er gab nicht nach."), (12.8, 14.8, "Und er zerbrach.")]
@@ -565,7 +615,7 @@ def S27(c, lt):  # Faustcheck auf der Bank
     hero(c, J, "happy", "smile", 0.8); friend(c, Jt, "tim", "happy", "smile", -0.8)
     if 0.8 < lt < 1.0: c.flash = 0.1
     al = fadein(lt, 1.0, 0.4)
-    text(c, W / 2, TOP + 150, "Wähl das Echte.", font(F_BLACK, 84), WHITE, al, role="cap")
+    pass
 
 def S28(c, lt):  # Abspann
     dust(c, lt, None, 0.6)
@@ -618,7 +668,9 @@ def render(t):
             img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
     out = np.array(img)
     if VERT:
-        return F.vertical(out, c, fn, lt, b - a)
+        v = F.vertical(out, c, fn, lt, b - a)
+        return np.array(draw_caps(Image.fromarray(v), t, F.VW / 2, F.PIC_Y + 200, 96))
+    out = np.array(draw_caps(Image.fromarray(out), t, W / 2, TOP + 95, 92))
     out[:BAR] = 0; out[H - BAR:] = 0
     return out
 
