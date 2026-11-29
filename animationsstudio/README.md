@@ -38,6 +38,10 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 | [docs/10_GESAMTZUSAMMENFASSUNG.md](docs/10_GESAMTZUSAMMENFASSUNG.md) | **Alles in einer Datei:** alle Aufträge seit dem ersten Upload, was entstanden ist, Prüfergebnisse, Fehler, offene Entscheidungen, Roadmap, Bewertung |
 | [docs/stile/](docs/stile/LIES_MICH.md) | eigenständige Style-Bibles je Referenz: STYLE_001 TekeTeke, STYLE_002 Pocong, STYLE_003 Hachishakusama |
 | [docs/11_ENTWICKLUNGSBERICHT.md](docs/11_ENTWICKLUNGSBERICHT.md) | **Auftrag 10:** Animation, lebendige Umgebungen, Automatisierung Geschichte → Storyboard, kalibrierte Prüfungen, Stilbibliothek – Änderungen, Tests, offene Probleme, Vorschläge zur Freigabe |
+| [docs/12_GESAMTZUSAMMENFASSUNG.md](docs/12_GESAMTZUSAMMENFASSUNG.md) | Gesamtzusammenfassung bis einschließlich Auftrag 10 |
+| [docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md) | **Auftrag 11:** neuer Gang mit Anlauf und Schlussschritt, Krampus-Stampfen, Kette Geschichte → Video (Testsequenz), Selbstkorrektur ohne Pendeln, sichtbare Umgebungen, Testinventar, Hörprüfung |
+| [docs/13_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/13_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung bis einschließlich Auftrag 11, zur Kontrolle durch eine andere KI |
+| [docs/hoerpruefung/HOERPROTOKOLL.md](docs/hoerpruefung/HOERPROTOKOLL.md) | Hörpaket (MP3) und Protokoll zum Ausfüllen durch einen Menschen |
 
 ## Schnellstart
 
@@ -64,6 +68,16 @@ python werkzeuge/zusammenbau.py projekte/drei_wesen                      # Bilde
 python qa/videometrik.py  VIDEO.mp4 --out qa/berichte --tag name         # fertiges Video vermessen
 python qa/audiometrik.py  VIDEO.mp4 --out qa/berichte --tag name
 python qa/stilvergleich.py qa/berichte/name                              # Endabnahme gegen die Referenzen (Kurzfilm: --soll-dauer 29.5 30.5)
+```
+
+Auftrag 11 – Geschichte → Video und Tests:
+
+```bash
+$B -b --factory-startup -P skripte/13_geschichte_zu_video.py -- projekte/test_kette --stil STYLE_002 --lebendig deutlich   # ganze Kette, Sperre 15 s
+$B -b --factory-startup -P skripte/14_gang_pruefen.py [-- --bilder]       # alte Gänge unverändert, neue ohne Springen/Schweben/Eintauchen
+python qa/alle_tests.py                                                   # alle Testskripte, Protokoll qa/berichte/alle_tests.md
+python qa/testinventar.py                                                 # welche Tests es gibt, Überschneidungen, Fehlerarten
+python werkzeuge/hoerpruefung.py                                          # Hörpaket und Hörprotokoll (docs/hoerpruefung)
 ```
 
 Die Werkzeuge außerhalb von Blender brauchen Python 3 mit `numpy`, `scipy`, `opencv-python-headless`, für die Stimme zusätzlich `piper-tts` und `faster-whisper` (siehe `docs/05_programme_und_erweiterungen.md`).

@@ -10,6 +10,11 @@ Je Schauplatz und Stufe (aus = lebendig=False · alt = lebendig=True, Stand bis 
   4. Einzeltest je Bewegungsgruppe: nur ihre Animation laeuft (alle anderen Kurven stumm, Kamera steht), 6 Bilder bei 0 / 0,5 / 5 / 15 /
      30 / 45 s. Aendert sich dabei das Bild, ist genau diese Bewegung sichtbar – unabhaengig davon, was sich sonst im Bild bewegt.
 Ergebnis: ORDNER/<ort>_<stufe>[_<wetter>]/ mit PNG-Bildern und info.json. Auswertung: qa/umgebung_messen.py ORDNER
+
+Auftrag 11: Stufe "deutlich" (schauplatz.DEUTLICH) und --fenster: je Bewegungsgruppe zusaetzlich vier Zeitfenster von 2 Sekunden
+(Beginn bei 0 / 5 / 15 / 30 s, Bilder w<gruppe>_<bild>.png) – fuer den strengeren Massstab "deutlich sichtbar" in qa/umgebung_messen.py:
+eine Bewegung muss INNERHALB VON 2 SEKUNDEN mindestens 0,5 % des Bildes um mehr als 10 Graustufen veraendern (eine Einstellung dauert
+in den Referenzen 2 bis 4 s; was nur ueber 45 s sichtbar wird, sieht der Zuschauer nicht). Vorhandene Stufen bauen wie bisher.
 """
 import json
 import os
@@ -27,23 +32,29 @@ ORTE = {"dorfstrasse": schauplatz.dorfstrasse_nacht, "kornfeld": schauplatz.korn
 # Winterhof etwas weiter, damit Laterne bzw. Schornstein im Bild sind.
 EINSTELLUNG = {"dorfstrasse": (0.4, 1.8, 6.0), "kornfeld": (-0.14, 0.94, 3.75), "winterhof": (-0.5, 2.2, 6.0),
                "gasse": (-0.12, 0.99, 3.95), "kinderzimmer": (0.0, 1.80, 4.25)}
-STUFEN = {"aus": False, "alt": True, "voll": "voll"}
+STUFEN = {"aus": False, "alt": True, "voll": "voll", "deutlich": "deutlich"}
+FENSTER_S = (0.0, 5.0, 15.0, 30.0)               # Auftrag 11: Beginn der 2-Sekunden-Fenster
 
 
 def argumente():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    out = {"ziel": None, "orte": list(ORTE), "stufen": ["alt", "voll"], "bilder": 72, "prozent": 25, "wetter": {}, "render": True}
+    out = {"ziel": None, "orte": list(ORTE), "stufen": ["alt", "voll"], "bilder": 72, "prozent": 25, "wetter": {}, "render": True, "fenster": False,
+           "clip": 0.0, "clip_prozent": 50}
     i = 0
     while i < len(a):
         k = a[i]
         if k == "--ohne-render":
             out["render"] = False; i += 1; continue
+        if k == "--fenster":
+            out["fenster"] = True; i += 1; continue
         v = a[i + 1]
         if k == "--ziel": out["ziel"] = v
         elif k == "--orte": out["orte"] = v.split(",")
         elif k == "--stufen": out["stufen"] = v.split(",")
         elif k == "--bilder": out["bilder"] = int(v)
         elif k == "--prozent": out["prozent"] = int(v)
+        elif k == "--clip": out["clip"] = float(v)                      # Auftrag 11: zusaetzlich ein Clip dieser Laenge (Sekunden) zum Ansehen
+        elif k == "--clip-prozent": out["clip_prozent"] = int(v)
         elif k == "--wetter":
             for paar in v.split(","):
                 ort, w = paar.split(":")
@@ -90,7 +101,7 @@ def alle_kurven():
     return out
 
 
-def einzeln_rendern(sc, gruppen, ordner, bilder):
+def einzeln_rendern(sc, gruppen, ordner, bilder, praefix="i", feld="einzeltest"):
     kurven = alle_kurven()
     for k, (name, g) in enumerate(gruppen.items()):
         for _, fc in kurven:
@@ -101,9 +112,9 @@ def einzeln_rendern(sc, gruppen, ordner, bilder):
         for key, fc in kurven:
             fc.mute = key not in eigene and not key.startswith("OB:CA_")
             stumm += fc.mute
-        g["einzeltest"] = {"index": k, "bilder": bilder, "eigene_kurven": len(kurven) - stumm}
+        g[feld] = {"index": k, "bilder": bilder, "eigene_kurven": len(kurven) - stumm}
         for f in bilder:
-            render.bild(os.path.join(ordner, f"i{k:02d}_{f:05d}.png"), sc, f)
+            render.bild(os.path.join(ordner, f"{praefix}{k:02d}_{f:05d}.png"), sc, f)
     for _, fc in kurven:
         fc.mute = False
 
@@ -152,6 +163,19 @@ def pruefe_ort(ort, stufe, arg):
             zeiten.append(render.bild(os.path.join(ordner, f"s_{f:04d}.png"), sc, f))
         info["sekunden_pro_bild"] = round(sum(zeiten) / len(zeiten), 2)
         einzeln_rendern(sc, gruppen, ordner, [1 + int(t * fps) for t in (0, 0.5, 5, 15, 30, 45)])
+        if arg["fenster"]:                                       # Auftrag 11: 2-Sekunden-Fenster je Gruppe (Anfang und Ende)
+            einzeln_rendern(sc, gruppen, ordner, [1 + int(t * fps) + d for t in FENSTER_S for d in (0, 2 * fps)], praefix="w", feld="fenster")
+        if arg["clip"]:                                          # Auftrag 11: Clip zum Ansehen (alle Bewegungen laufen)
+            sc.frame_end = max(sc.frame_end, int(arg["clip"] * fps))
+            sc.render.resolution_percentage = arg["clip_prozent"]
+            co = os.path.join(ordner, "clip")
+            os.makedirs(co, exist_ok=True)
+            for f in range(1, int(arg["clip"] * fps) + 1):
+                render.bild(os.path.join(co, f"c{f:05d}.png"), sc, f)
+            import subprocess
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(co, "c%05d.png"), "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", os.path.join(ordner, "clip.mp4")], check=True)
+            info["clip"] = {"sekunden": arg["clip"], "prozent": arg["clip_prozent"], "datei": "clip.mp4"}
     json.dump(info, open(os.path.join(ordner, "info.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"UMGEBUNG {tag}: Pruefung {e['ergebnis']}, {len(fehler)} Fehler, {len(warnungen)} Warnungen, {len(gruppen)} Bewegungsgruppen", flush=True)
     for f_ in fehler[:8]:

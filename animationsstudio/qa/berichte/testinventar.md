@@ -13,19 +13,19 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | automatik | `qa/automatik_selbsttest.py` | Python | Geschichte -> Drehbuch -> Plan | A10 | 27 von 27 bestanden |
 | profile | `werkzeuge/stilprofile_erzeugen.py --pruefen` | Python | Stilprofile = Messdaten | A10 | 3 von 3 bestanden |
 | gang | `skripte/14_gang_pruefen.py` | Blender | alte Gaenge unveraendert, neue Uebergaenge | A11 | 32 von 32 bestanden |
-| korrektur | `qa/selbstkorrektur_selbsttest.py` | Python | Selbstkorrektur ohne Pendeln | A11 | kein Protokoll |
-| kette | `qa/kette_selbsttest.py` | Python | Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre) | A11 | kein Protokoll |
-| umgebung11 | `skripte/15_umgebung_sichtbar.py` | Blender | Umgebungsbewegungen sichtbar (Stufe deutlich) | A11 | kein Protokoll |
+| korrektur | `qa/selbstkorrektur_selbsttest.py` | Python | Selbstkorrektur ohne Pendeln | A11 | 23 von 23 bestanden |
+| kette | `qa/kette_selbsttest.py` | Python | Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre) | A11 | 14 von 14 bestanden |
+| umgebung | `skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py` | Blender + Python | alte Umgebungsstufen unveraendert, neue Stufe deutlich | A11 | 15 von 15 bestanden |
 
 ## Zaehlung
 
-- Testfaelle insgesamt (alle Protokolle): **186**, davon bestanden 186
-- Je Skript: pw 49, gang 32, 05 31, automatik 27, 09 26, stile 18, profile 3
-- Je Art: erkennt_fehler 67, funktion 45, kein_fehlalarm 24, logik 24, unveraendert 19, daten 7
+- Testfaelle insgesamt (alle Protokolle): **238**, davon bestanden 238
+- Je Skript: pw 49, gang 32, 05 31, automatik 27, 09 26, korrektur 23, stile 18, umgebung 15, kette 14, profile 3
+- Je Art: erkennt_fehler 74, funktion 53, logik 51, unveraendert 29, kein_fehlalarm 24, daten 7
 - Bis Auftrag 10 (fuenf Skripte 05, 09, pw, stile, automatik): 151 Faelle; ohne die fehlerfreie Ausgangsszene von 05, die das Protokoll nicht mitzaehlt: 150 (= 30 + 26 + 49 + 18 + 27 = 150)
-- Verschiedene gepruefte Regeln/Mechanismen: **120**
-- Tests, in denen ein Werkzeug einen eingebauten Fehler finden muss: 67
-- Verschiedene Fehlerarten, deren Erkennung getestet ist: **53**
+- Verschiedene gepruefte Regeln/Mechanismen: **143**
+- Tests, in denen ein Werkzeug einen eingebauten Fehler finden muss: 74
+- Verschiedene Fehlerarten, deren Erkennung getestet ist: **55**
 
 ## Verschiedene Fehlerarten (Erkennung getestet)
 
@@ -62,6 +62,7 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | Knack am Schnitt | 1: pw: Knack im Ton am Schnitt -> HINWEIS |
 | Kopf angeschnitten | 1: pw: Kopf einer stehenden Figur angeschnitten -> FEHLER |
 | Kopf unter dem Untertitel | 2: 05: Kopf der Figur liegt im Untertitelband; pw: Kopf unter dem Untertitel -> HINWEIS |
+| Korrektur verschlechtert das Bild | 6: korrektur: Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen; korrektur: Grenze: gemeldet statt immer weiter verschoben; korrektur: Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen; korrektur: Rutschen und Kontakt-Ton: keine Kamerakorrektur, Lauf endet nach einer Runde; korrektur: gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet; korrektur: unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund |
 | Kulissenbewegung unsichtbar | 1: pw: Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar |
 | Monster ohne Augen | 1: 05: Monster ohne Augen (leere Höhlen) |
 | Monsteraugen zu klein | 1: 05: Monsteraugen 30 % kleiner |
@@ -78,6 +79,7 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | Stil fehlt im Drehbuch | 1: stile: Drehbuch {} ergibt einen klaren Fehler |
 | Stil unbekannt | 2: automatik: kaputtes Drehbuch (Stil) -> Fehler an stil; stile: Drehbuch {'stil': 'STYLE_009'} ergibt einen klaren Fehler |
 | Stil weicht ab | 3: stile: ref1_pocong gegen die fremden Stile: mehr Abweichungen als gegen den eigenen; stile: ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen; stile: ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen |
+| Stimme passt nicht zum Drehbuch | 1: kette: Zeitplan: falsche Satzzahl -> klarer Fehler |
 | falsches Bildformat | 1: 05: Querformat 1920×1080 |
 | geplanter Uebergang fehlt | 1: pw: geplanter harter Schnitt fehlt -> FEHLER |
 | keine Lichtstimmung | 1: 05: Keine Lichtstimmung gesetzt |
@@ -92,6 +94,8 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | Regel | Faelle |
 |---|---|
 | Fingerabdruck = Manifest | 9: 09: Fingerabdruck Hauptfigur, Outfit rotkapuze; 09: Fingerabdruck Hauptfigur, Outfit regen; 09: Fingerabdruck Hauptfigur, Outfit ringel; 09: Fingerabdruck Hauptfigur, Outfit kappe; 09: Fingerabdruck Hauptfigur, Outfit klassik; 09: Fingerabdruck Mittagsfrau (mit Mimik-Formschluesseln); 09: Fingerabdruck Krampus (mit Mimik-Formschluesseln); 09: Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln); 09: Krampus-Variante 'deutlich': stimmt mit dem Manifest |
+| Gegenprobe: Stufe deutlich baut anders | 5: umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht; umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: gasse_nacht; umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht; umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: kornfeld_mittag; umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht |
+| Schauplatz-Fingerabdruck = Stand vor Auftrag 11 | 10: umgebung: Schauplatz unveraendert: dorfstrasse_nacht Stufe True; umgebung: Schauplatz unveraendert: dorfstrasse_nacht Stufe voll; umgebung: Schauplatz unveraendert: gasse_nacht Stufe True; umgebung: Schauplatz unveraendert: gasse_nacht Stufe voll; umgebung: Schauplatz unveraendert: kinderzimmer_nacht Stufe True; umgebung: Schauplatz unveraendert: kinderzimmer_nacht Stufe voll; umgebung: Schauplatz unveraendert: kornfeld_mittag Stufe True; umgebung: Schauplatz unveraendert: kornfeld_mittag Stufe voll; umgebung: Schauplatz unveraendert: winterhof_nacht Stufe True; umgebung: Schauplatz unveraendert: winterhof_nacht Stufe voll |
 | alter Gang Bild fuer Bild = Basis | 7: gang: alter Gang unveraendert: selbsttest05_AN_Gehen; gang: alter Gang unveraendert: v1_AN_Gehen; gang: alter Gang unveraendert: v2_AN_Gehen_Bodenkontakt; gang: alter Gang unveraendert: pruefung09_AN_Gehen_Natur; gang: alter Gang unveraendert: regie_A10_AN_Gehen_Natur; gang: alter Gang unveraendert: v2_Krampus_Bodenkontakt; gang: alter Gang unveraendert: regie_A10_Krampus_Bodenkontakt |
 | geschichte: Reihenfolge der Aktionen | 2: automatik: 'erschrak und rannte davon': erst Erschrecken, dann Rennen; automatik: 'stampfte ... und bruellte': Krampus bewegt sich und bruellt |
 | mimik: Formschluessel, Augen unberuehrt | 3: 09: Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert; 09: Krampus: Mimik zorn, bruellen, lauern, schnauben angelegt, kein Augenteil veraendert; 09: Nachtkrapp: Mimik zorn, lauern, straeuben angelegt, kein Augenteil veraendert |
@@ -104,6 +108,16 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | planung: Anteile der Kamerabewegung | 3: automatik: STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben); automatik: STYLE_002: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben); automatik: STYLE_003: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben) |
 | planung: Totale am Szenenbeginn | 3: automatik: STYLE_001: erste Einstellung jeder Szene ist eine Totale; automatik: STYLE_002: erste Einstellung jeder Szene ist eine Totale; automatik: STYLE_003: erste Einstellung jeder Szene ist eine Totale |
 | planung: lueckenlose Bildfolge | 3: automatik: STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze; automatik: STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze; automatik: STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze |
+| produktion.render_grenze (Sperre ohne Freigabe) | 3: kette: Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder); kette: Sperre: mit Freigabe -> ganzer Film; kette: Sperre: kurze Testsequenz (10 s) wird ganz gerendert |
+| produktion: Sprechtext | 2: kette: Sprechtext: alle Saetze in Drehbuch-Reihenfolge; kette: Sprechtext: Pause nach dem Satz aus dem Stil, am Szenenende 0,5 s laenger |
+| produktion: Toene | 2: kette: Toene: jeder geplante Ton der Demo kann gemischt werden; kette: Toene: Katalog der Effekte = Effekte der Tonmischung |
+| produktion: Zeitplan | 3: kette: Zeitplan: das Drehbuch selbst bleibt unveraendert; kette: Zeitplan: jeder Satz beginnt im Bild seines gemessenen Anfangs (bildgenau); kette: Zeitplan: Plan so lang wie die Stimme (hoechstens 1 Bild) |
+| selbstkorrektur: Falle | 4: korrektur: Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen; korrektur: Falle: kein Stand wird zweimal gebaut (kein Pendeln); korrektur: Falle: am Ende kein Anschnitt mehr; korrektur: Falle: Punktzahl des besten Stands steigt nie |
+| selbstkorrektur: Grenze | 2: korrektur: Grenze: kein Stand jenseits der Grenzen gebaut; korrektur: Grenze: gemeldet statt immer weiter verschoben |
+| selbstkorrektur: Nachbar | 2: korrektur: Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen; korrektur: Nachbar: am Ende in keiner Einstellung ein Anschnitt |
+| selbstkorrektur: einfacher Anschnitt | 2: korrektur: einfacher Anschnitt: geloest, am Ende kein Befund; korrektur: einfacher Anschnitt: hoechstens 3 Runden |
+| selbstkorrektur: gegenlaeufige Befunde | 3: korrektur: gegenlaeufige Befunde: die alte Logik erzeugt in spaeteren Runden NEUE Befunde (wechselnde Fehler); korrektur: gegenlaeufige Befunde: die neue Logik nimmt keinen Stand an, der einen neuen Befund gegen einen alten tauscht; korrektur: gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet |
+| selbstkorrektur: unloesbar | 3: korrektur: unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund; korrektur: unloesbar: hoechstens 3 Versuche, Lauf endet von selbst; korrektur: unloesbar: Befund bleibt im Bericht stehen (nicht verdeckt) |
 | stilprofil: Dateien bleiben | 2: stile: Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht); stile: Originaldateien nach dem Kopietest unveraendert |
 | stilprofil: Pflichtfelder | 3: stile: STYLE_001 vollstaendig (Teke Teke); stile: STYLE_002 vollstaendig (Pocong); stile: STYLE_003 vollstaendig (Hachishakusama) |
 | stilprofile = Messdaten | 4: stile: Profile stimmen mit den Messdaten ihrer Referenz (Neuerzeugung und Vergleich); profile: STYLE_001: stimmt mit den Messdaten; profile: STYLE_002: stimmt mit den Messdaten; profile: STYLE_003: stimmt mit den Messdaten |
@@ -121,5 +135,6 @@ Erzeugt von `qa/testinventar.py` aus den letzten Testprotokollen. Jede Zahl ist 
 | Figur verzerrt | pruefung.figuren: Proportion Beine; pruefung.figuren: Proportion Kopf | 05 |
 | Fuss rutscht | videoanalyse.rutschen; videoanalyse.rutschen (Fusssprung); videoanalyse.rutschen_ausserhalb | pw |
 | Kopf unter dem Untertitel | pruefung.bildaufbau: Untertitelband; videoanalyse.schrift_kopf | 05, pw |
+| Korrektur verschlechtert das Bild | selbstkorrektur: Falle; selbstkorrektur: Grenze; selbstkorrektur: Nachbar; selbstkorrektur: Rutschen und Kontakt-Ton; selbstkorrektur: gegenlaeufige Befunde; selbstkorrektur: unloesbar | korrektur |
 | Objekt oder Figur schwebt | pruefung.monster: Schweben; pruefung.schweben: Objekt; videoanalyse.schweben | 05, pw |
 | Stil unbekannt | drehbuch.pruefe: Stil; stilprofil: Stil unbekannt | automatik, stile |

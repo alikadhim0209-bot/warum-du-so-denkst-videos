@@ -175,6 +175,13 @@ def main():
     test("Nachbar: am Ende in keiner Einstellung ein Anschnitt", not [f for f in kontrolle if f["regel"] == "anschnitt_stehend"],
          json.dumps([(f["regel"], f["figur"]) for f in kontrolle]))
 
+    # T2c: wie im ersten echten Lauf (projekte/test_kette): Kopf der Zielfigur OBEN angeschnitten – zuerst "hoeher"
+    w2c = welt([{"name": "A", "x0": -0.25, "x1": 0.15, "oben": 3.75, "unten": 3.35}])
+    sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w2c)])
+    b = sk.bericht()[0]
+    test("Kopf oben angeschnitten: erste Variante ist 'hoeher', danach kein Anschnitt", b["verlauf"] and b["verlauf"][0]["versuch"].startswith("hoeher")
+         and not [f for f in kontrolle if f["regel"] == "anschnitt_stehend"], json.dumps([(x["versuch"], x["angenommen"]) for x in b["verlauf"]], ensure_ascii=False))
+
     # T3: unloesbar – der Kopf ist breiter als jedes erlaubte Bild
     w3 = welt([{"name": "A", "x0": -2.0, "x1": 2.2, "oben": 1.6, "unten": 0.4}])
     sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w3)])
@@ -208,6 +215,21 @@ def main():
               extra=[{"regel": "randluft", "urteil": "HINWEIS", "figur": "A"}])
     sk, v, gesehen, kontrolle = neu_lauf([(1, "A", w7)], runden=20)
     test("nie besser: Lauf endet nach hoechstens 4 Runden", len(v) <= 4, f"{len(v)} Runden, Status {sk.bericht()[0]['status']}")
+
+    # T7b: nach einer Ruecknahme kommt eine ANDERE Variante (im echten Lauf wurde dieselbe dreimal versucht – Messung des verworfenen Versuchs)
+    wiederholt = []
+    for welt_, ziel in ((w2, "A"), (w3, "A"), (w2b, "beide"), (w7, "A")):
+        b = neu_lauf([(1, ziel, welt_)])[0].bericht()[0]
+        reihe = []
+        for x in b["verlauf"]:
+            if x["angenommen"]:
+                reihe = []
+                continue
+            name = x["versuch"].split(" wegen ")[0]
+            if name in reihe:
+                wiederholt.append(name)
+            reihe.append(name)
+    test("nach einer Ruecknahme wird keine Variante wiederholt (Vorschlag aus der Messung des besten Stands)", not wiederholt, str(wiederholt))
 
     # T8: mehrere Einstellungen unabhaengig, gleiche Eingabe -> gleiches Ergebnis
     a1 = neu_lauf([(1, "A", w1), (2, "A", w2)])[0].korrekturen()

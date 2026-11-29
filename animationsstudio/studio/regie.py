@@ -32,8 +32,10 @@ RAHMEN = {"totale": (None, "fuesse", 0.10), "halbtotale": (1.6, "fuesse", 0.10),
 SCHRITT_TOENE = ("stampfen", "schritt_weich")
 KOPF_HOECHSTENS = 0.68        # Kopfmitte hoechstens so weit unter dem oberen Bildrand – das Untertitelband beginnt bei 0,755
 BUEHNE_X = (-2.3, 2.3)
-OPTIONEN_A10 = {"gang": "a10", "krampus": "bodenkontakt", "tempo": "a10", "schritte_ton": False}
-OPTIONEN_A11 = {"gang": "weich", "krampus": "natur", "tempo": "natuerlich", "schritte_ton": True}
+OPTIONEN_A10 = {"gang": "a10", "krampus": "bodenkontakt", "tempo": "a10", "schritte_ton": False, "abstand": 0.0}
+OPTIONEN_A11 = {"gang": "weich", "krampus": "natur", "tempo": "natuerlich", "schritte_ton": True, "abstand": 0.9}
+# abstand (Auftrag 11): Mindestabstand Mitte zu Mitte zwischen zwei Figuren, wenn eine auf die andere zugeht oder zustampft. Im ersten Lauf
+# der Kette stampfte der Krampus bis direkt hinter das Kind (die Figuren ueberlappten, keine Pruefregel bemerkte es).
 
 
 def familie(o):
@@ -134,6 +136,15 @@ def _schritt_toene(toene, rig, b0, b1, art, fps):
     return len(aufsaetze)
 
 
+def _frei(x0, richtung, andere, abstand):
+    """Wie weit eine Figur von x0 in `richtung` gehen kann: bis zum Buehnenrand und bis `abstand` vor der naechsten Figur in dieser Richtung."""
+    rand = (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0])
+    for xa in andere:
+        if (xa - x0) * richtung > 0:
+            rand = min(rand, abs(xa - x0) - abstand)
+    return max(0.0, rand)
+
+
 def baue_szene(sp, d, korrekturen=None, optionen=None):
     korrekturen = korrekturen or {}
     o = dict(OPTIONEN_A10, **(optionen or {}))
@@ -177,8 +188,12 @@ def baue_szene(sp, d, korrekturen=None, optionen=None):
             dauer_s = (a["bild1"] - a["bild0"]) / sc.render.fps
             richtung = 1 if a.get("richtung", "rechts") == "rechts" else -1
             x0 = ort_x[a["figur"]]
-            frei = (BUEHNE_X[1] - x0) if richtung > 0 else (x0 - BUEHNE_X[0])
+            andere = [x for r_, x in ort_x.items() if r_ != a["figur"]]
             schritt = bpy.data.actions["AN_Gehen_Natur"]["schritt_m"] * abs(rig.scale.z)
+            frei = _frei(x0, richtung, andere, o["abstand"])
+            if frei < 2 * schritt and _frei(x0, -richtung, andere, o["abstand"]) > frei:   # kein Platz Richtung Monster: andersherum gehen
+                richtung = -richtung                                                        # (die Richtung steht nie im Text, geschichte.py setzt sie fest)
+                frei = _frei(x0, richtung, andere, o["abstand"])
             weg = bewegung.natuerlicher_weg(rig, dauer_s)                 # (Schritte - 1) * Schrittlaenge: ganze Schritte, passt zum Raster von gehe()
             if weg > frei:
                 weg = int(frei / schritt) * schritt                       # nicht ueber den Buehnenrand: ganze Schritte weniger
@@ -210,6 +225,11 @@ def baue_szene(sp, d, korrekturen=None, optionen=None):
         elif a["art"] == "bewegen":
             x0 = ort_x[a["figur"]]
             x1 = max(BUEHNE_X[0], min(BUEHNE_X[1], x0 + (-1.0 if a.get("richtung", "links") == "links" else 1.0)))
+            if o["abstand"]:                                          # Auftrag 11: nicht in eine andere Figur hineinstampfen
+                r_ = 1 if x1 >= x0 else -1
+                x1 = x0 + r_ * min(abs(x1 - x0), _frei(x0, r_, [x for k_, x in ort_x.items() if k_ != a["figur"]], o["abstand"]))
+                if abs(x1 - x0) < 0.25:                               # zu wenig Platz: stehen bleiben (Geste und Mimik laufen trotzdem)
+                    continue
             ist_krampus = rig.get("studio_vorlage", rig.get("studio_figur")) == "Krampus"
             mb.bewege(rig, x0, x1, a["bild0"], a["bild1"], bodenkontakt=("natur" if ist_krampus and o["krampus"] == "natur" else ist_krampus))
             ort_x[a["figur"]] = x1

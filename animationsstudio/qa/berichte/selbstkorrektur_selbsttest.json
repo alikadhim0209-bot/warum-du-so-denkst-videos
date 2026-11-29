@@ -14,7 +14,7 @@
   {
    "test": "Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
    "ok": true,
-   "info": "[[\"nur weiten wegen anschnitt_stehend\", \"\"], [\"zur Figur schieben und weiten wegen randluft\", \"neuer Anschnitt: anschnitt_stehend B\"], [\"zur Figur schieben und weiten wegen randluft\", \"\"]]"
+   "info": "[[\"nur weiten wegen anschnitt_stehend\", \"\"], [\"zur Figur schieben und weiten wegen randluft\", \"neuer Anschnitt: anschnitt_stehend B\"], [\"nur weiten wegen randluft\", \"\"]]"
   },
   {
    "test": "Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
@@ -44,22 +44,27 @@
   {
    "test": "gegenlaeufige Befunde: die neue Logik nimmt keinen Stand an, der einen neuen Befund gegen einen alten tauscht",
    "ok": true,
-   "info": "[[\"hoeher und weiter wegen kopffreiheit\", 1, 2, true], [\"Kopf aus dem Schriftband heben wegen schrift_kopf\", 10, 1, false], [\"Kopf aus dem Schriftband heben wegen schrift_kopf\", 1, 1, false]]"
+   "info": "[[\"hoeher und weiter wegen kopffreiheit\", 1, 2, true], [\"Kopf aus dem Schriftband heben wegen schrift_kopf\", 10, 1, false], [\"tiefer und weiter wegen schrift_kopf\", 0, 1, true]]"
   },
   {
    "test": "gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet",
    "ok": true,
-   "info": "nicht automatisch loesbar 3 Versuche ohne Verbesserung bzw. mit neuem Anschnitt; Runden 4; am Ende [('schrift_kopf', 'K')]"
+   "info": "geloest ; Runden 4; am Ende []"
   },
   {
    "test": "Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
    "ok": true,
-   "info": "[[\"nur weiten wegen anschnitt_stehend\", \"\"], [\"zur Figur schieben und weiten wegen randluft\", \"neuer Anschnitt: anschnitt_stehend C\"], [\"zur Figur schieben und weiten wegen randluft\", \"\"]]"
+   "info": "[[\"nur weiten wegen anschnitt_stehend\", \"\"], [\"zur Figur schieben und weiten wegen randluft\", \"neuer Anschnitt: anschnitt_stehend C\"], [\"nur weiten wegen randluft\", \"\"]]"
   },
   {
    "test": "Nachbar: am Ende in keiner Einstellung ein Anschnitt",
    "ok": true,
    "info": "[]"
+  },
+  {
+   "test": "Kopf oben angeschnitten: erste Variante ist 'hoeher', danach kein Anschnitt",
+   "ok": true,
+   "info": "[[\"hoeher wegen anschnitt_stehend\", true]]"
   },
   {
    "test": "unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
@@ -102,9 +107,14 @@
    "info": "3 Runden, Status nicht automatisch loesbar"
   },
   {
+   "test": "nach einer Ruecknahme wird keine Variante wiederholt (Vorschlag aus der Messung des besten Stands)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
    "test": "gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)",
    "ok": true,
-   "info": "{\"s1\": {\"1\": {\"dx\": 0.9, \"dz\": 0.0, \"faktor\": 1.322}, \"2\": {\"dx\": 0.184, \"dz\": 0.0, \"faktor\": 1.322}}}"
+   "info": "{\"s1\": {\"1\": {\"dx\": 0.9, \"dz\": 0.0, \"faktor\": 1.322}, \"2\": {\"dx\": 0.0, \"dz\": 0.0, \"faktor\": 1.392}}}"
   }
  ]
 }

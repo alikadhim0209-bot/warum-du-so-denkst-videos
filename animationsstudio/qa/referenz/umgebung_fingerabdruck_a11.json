@@ -1,0 +1,65 @@
+{
+ "wurzel": "/home/user/warum-du-so-denkst-videos/animationsstudio",
+ "orte": {
+  "dorfstrasse_nacht|True": {
+   "fingerabdruck": "20b7891129ac4a58",
+   "teile": 112
+  },
+  "dorfstrasse_nacht|voll": {
+   "fingerabdruck": "aa588daa38dfda09",
+   "teile": 134
+  },
+  "dorfstrasse_nacht|deutlich": {
+   "fingerabdruck": "dc73aba803664377",
+   "teile": 134
+  },
+  "kornfeld_mittag|True": {
+   "fingerabdruck": "514cb70f5c8f03fa",
+   "teile": 40
+  },
+  "kornfeld_mittag|voll": {
+   "fingerabdruck": "18b530323f5298b2",
+   "teile": 57
+  },
+  "kornfeld_mittag|deutlich": {
+   "fingerabdruck": "ee9288aabb07bf25",
+   "teile": 64
+  },
+  "winterhof_nacht|True": {
+   "fingerabdruck": "396a38caed27365f",
+   "teile": 50
+  },
+  "winterhof_nacht|voll": {
+   "fingerabdruck": "478940da57a99c8b",
+   "teile": 78
+  },
+  "winterhof_nacht|deutlich": {
+   "fingerabdruck": "32d718b6065b2d6e",
+   "teile": 78
+  },
+  "gasse_nacht|True": {
+   "fingerabdruck": "1e1b6295d0d524b2",
+   "teile": 48
+  },
+  "gasse_nacht|voll": {
+   "fingerabdruck": "106510711e3169b8",
+   "teile": 83
+  },
+  "gasse_nacht|deutlich": {
+   "fingerabdruck": "306838efbe49e77f",
+   "teile": 83
+  },
+  "kinderzimmer_nacht|True": {
+   "fingerabdruck": "b475e7b40baa0943",
+   "teile": 83
+  },
+  "kinderzimmer_nacht|voll": {
+   "fingerabdruck": "50fdd704dd0d8a78",
+   "teile": 96
+  },
+  "kinderzimmer_nacht|deutlich": {
+   "fingerabdruck": "d47d1ac490d70622",
+   "teile": 100
+  }
+ }
+}

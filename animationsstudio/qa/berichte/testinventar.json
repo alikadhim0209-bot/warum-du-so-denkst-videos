@@ -62,7 +62,7 @@
    "protokoll": "qa/berichte/selbstkorrektur_selbsttest.json",
    "prueft": "Selbstkorrektur ohne Pendeln",
    "seit": "A11",
-   "stand": "kein Protokoll"
+   "stand": "23 von 23 bestanden"
   },
   "kette": {
    "skript": "qa/kette_selbsttest.py",
@@ -70,42 +70,45 @@
    "protokoll": "qa/berichte/kette_selbsttest.json",
    "prueft": "Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre)",
    "seit": "A11",
-   "stand": "kein Protokoll"
+   "stand": "14 von 14 bestanden"
   },
-  "umgebung11": {
-   "skript": "skripte/15_umgebung_sichtbar.py",
-   "laeuft": "Blender",
-   "protokoll": "qa/berichte/umgebung_auftrag11.json",
-   "prueft": "Umgebungsbewegungen sichtbar (Stufe deutlich)",
+  "umgebung": {
+   "skript": "skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py",
+   "laeuft": "Blender + Python",
+   "protokoll": "qa/berichte/umgebung_unveraendert.json",
+   "prueft": "alte Umgebungsstufen unveraendert, neue Stufe deutlich",
    "seit": "A11",
-   "stand": "kein Protokoll"
+   "stand": "15 von 15 bestanden"
   }
  },
  "zaehlung": {
-  "testfaelle_gesamt": 186,
-  "bestanden": 186,
+  "testfaelle_gesamt": 238,
+  "bestanden": 238,
   "je_suite": {
    "pw": 49,
    "gang": 32,
    "05": 31,
    "automatik": 27,
    "09": 26,
+   "korrektur": 23,
    "stile": 18,
+   "umgebung": 15,
+   "kette": 14,
    "profile": 3
   },
   "je_art": {
-   "erkennt_fehler": 67,
-   "funktion": 45,
+   "erkennt_fehler": 74,
+   "funktion": 53,
+   "logik": 51,
+   "unveraendert": 29,
    "kein_fehlalarm": 24,
-   "logik": 24,
-   "unveraendert": 19,
    "daten": 7
   },
   "bis_A10_fuenf_skripte": 151,
   "bis_A10_ohne_fehlerfreie_Ausgangsszene": 150,
-  "verschiedene_regeln": 120,
-  "fehlererkennungs_tests": 67,
-  "verschiedene_fehlerarten_die_erkannt_werden": 53
+  "verschiedene_regeln": 143,
+  "fehlererkennungs_tests": 74,
+  "verschiedene_fehlerarten_die_erkannt_werden": 55
  },
  "fehlerarten": {
   "Auge nicht weit offen": [
@@ -208,6 +211,14 @@
    "05: Kopf der Figur liegt im Untertitelband",
    "pw: Kopf unter dem Untertitel -> HINWEIS"
   ],
+  "Korrektur verschlechtert das Bild": [
+   "korrektur: Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
+   "korrektur: Grenze: gemeldet statt immer weiter verschoben",
+   "korrektur: Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
+   "korrektur: Rutschen und Kontakt-Ton: keine Kamerakorrektur, Lauf endet nach einer Runde",
+   "korrektur: gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet",
+   "korrektur: unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund"
+  ],
   "Kulissenbewegung unsichtbar": [
    "pw: Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar"
   ],
@@ -263,6 +274,9 @@
    "stile: ref2_hachishakusama gegen die fremden Stile: mehr Abweichungen als gegen den eigenen",
    "stile: ref3_teketeke gegen die fremden Stile: mehr Abweichungen als gegen den eigenen"
   ],
+  "Stimme passt nicht zum Drehbuch": [
+   "kette: Zeitplan: falsche Satzzahl -> klarer Fehler"
+  ],
   "falsches Bildformat": [
    "05: Querformat 1920×1080"
   ],
@@ -293,6 +307,25 @@
    "09: Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
    "09: Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln)",
    "09: Krampus-Variante 'deutlich': stimmt mit dem Manifest"
+  ],
+  "Gegenprobe: Stufe deutlich baut anders": [
+   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
+   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: gasse_nacht",
+   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht",
+   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: kornfeld_mittag",
+   "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht"
+  ],
+  "Schauplatz-Fingerabdruck = Stand vor Auftrag 11": [
+   "umgebung: Schauplatz unveraendert: dorfstrasse_nacht Stufe True",
+   "umgebung: Schauplatz unveraendert: dorfstrasse_nacht Stufe voll",
+   "umgebung: Schauplatz unveraendert: gasse_nacht Stufe True",
+   "umgebung: Schauplatz unveraendert: gasse_nacht Stufe voll",
+   "umgebung: Schauplatz unveraendert: kinderzimmer_nacht Stufe True",
+   "umgebung: Schauplatz unveraendert: kinderzimmer_nacht Stufe voll",
+   "umgebung: Schauplatz unveraendert: kornfeld_mittag Stufe True",
+   "umgebung: Schauplatz unveraendert: kornfeld_mittag Stufe voll",
+   "umgebung: Schauplatz unveraendert: winterhof_nacht Stufe True",
+   "umgebung: Schauplatz unveraendert: winterhof_nacht Stufe voll"
   ],
   "alter Gang Bild fuer Bild = Basis": [
    "gang: alter Gang unveraendert: selbsttest05_AN_Gehen",
@@ -373,6 +406,52 @@
    "automatik: STYLE_001: Einstellungen lueckenlos, Dauer = Summe der Saetze",
    "automatik: STYLE_002: Einstellungen lueckenlos, Dauer = Summe der Saetze",
    "automatik: STYLE_003: Einstellungen lueckenlos, Dauer = Summe der Saetze"
+  ],
+  "produktion.render_grenze (Sperre ohne Freigabe)": [
+   "kette: Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder)",
+   "kette: Sperre: mit Freigabe -> ganzer Film",
+   "kette: Sperre: kurze Testsequenz (10 s) wird ganz gerendert"
+  ],
+  "produktion: Sprechtext": [
+   "kette: Sprechtext: alle Saetze in Drehbuch-Reihenfolge",
+   "kette: Sprechtext: Pause nach dem Satz aus dem Stil, am Szenenende 0,5 s laenger"
+  ],
+  "produktion: Toene": [
+   "kette: Toene: jeder geplante Ton der Demo kann gemischt werden",
+   "kette: Toene: Katalog der Effekte = Effekte der Tonmischung"
+  ],
+  "produktion: Zeitplan": [
+   "kette: Zeitplan: das Drehbuch selbst bleibt unveraendert",
+   "kette: Zeitplan: jeder Satz beginnt im Bild seines gemessenen Anfangs (bildgenau)",
+   "kette: Zeitplan: Plan so lang wie die Stimme (hoechstens 1 Bild)"
+  ],
+  "selbstkorrektur: Falle": [
+   "korrektur: Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
+   "korrektur: Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
+   "korrektur: Falle: am Ende kein Anschnitt mehr",
+   "korrektur: Falle: Punktzahl des besten Stands steigt nie"
+  ],
+  "selbstkorrektur: Grenze": [
+   "korrektur: Grenze: kein Stand jenseits der Grenzen gebaut",
+   "korrektur: Grenze: gemeldet statt immer weiter verschoben"
+  ],
+  "selbstkorrektur: Nachbar": [
+   "korrektur: Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
+   "korrektur: Nachbar: am Ende in keiner Einstellung ein Anschnitt"
+  ],
+  "selbstkorrektur: einfacher Anschnitt": [
+   "korrektur: einfacher Anschnitt: geloest, am Ende kein Befund",
+   "korrektur: einfacher Anschnitt: hoechstens 3 Runden"
+  ],
+  "selbstkorrektur: gegenlaeufige Befunde": [
+   "korrektur: gegenlaeufige Befunde: die alte Logik erzeugt in spaeteren Runden NEUE Befunde (wechselnde Fehler)",
+   "korrektur: gegenlaeufige Befunde: die neue Logik nimmt keinen Stand an, der einen neuen Befund gegen einen alten tauscht",
+   "korrektur: gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet"
+  ],
+  "selbstkorrektur: unloesbar": [
+   "korrektur: unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
+   "korrektur: unloesbar: hoechstens 3 Versuche, Lauf endet von selbst",
+   "korrektur: unloesbar: Befund bleibt im Bericht stehen (nicht verdeckt)"
   ],
   "stilprofil: Dateien bleiben": [
    "stile: Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht)",
@@ -457,6 +536,19 @@
    "suiten": [
     "05",
     "pw"
+   ]
+  },
+  "Korrektur verschlechtert das Bild": {
+   "regeln": [
+    "selbstkorrektur: Falle",
+    "selbstkorrektur: Grenze",
+    "selbstkorrektur: Nachbar",
+    "selbstkorrektur: Rutschen und Kontakt-Ton",
+    "selbstkorrektur: gegenlaeufige Befunde",
+    "selbstkorrektur: unloesbar"
+   ],
+   "suiten": [
+    "korrektur"
    ]
   },
   "Objekt oder Figur schwebt": {
@@ -1971,6 +2063,422 @@
    "art": "funktion",
    "regel": "neuer Gang haelt Grenze: schweben",
    "fehlerart": "Objekt oder Figur schwebt"
+  },
+  {
+   "suite": "korrektur",
+   "test": "einfacher Anschnitt: geloest, am Ende kein Befund",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: einfacher Anschnitt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "einfacher Anschnitt: hoechstens 3 Runden",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: einfacher Anschnitt",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: Falle",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Falle",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Falle: am Ende kein Anschnitt mehr",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Falle",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Falle: Punktzahl des besten Stands steigt nie",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Falle",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Vergleich in derselben Falle: alte Logik (A10) braucht nicht weniger Runden als die neue",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Vergleich in derselben Falle",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "gegenlaeufige Befunde: die alte Logik erzeugt in spaeteren Runden NEUE Befunde (wechselnde Fehler)",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: gegenlaeufige Befunde",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "gegenlaeufige Befunde: die neue Logik nimmt keinen Stand an, der einen neuen Befund gegen einen alten tauscht",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: gegenlaeufige Befunde",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "gegenlaeufige Befunde: Ergebnis gemeldet (geloest oder nicht automatisch loesbar), Lauf endet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: gegenlaeufige Befunde",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Nachbar: ein Versuch, der den Sprung in die naechste Einstellung verschlechtert, wird zurueckgenommen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: Nachbar",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Nachbar: am Ende in keiner Einstellung ein Anschnitt",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Nachbar",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Kopf oben angeschnitten: erste Variante ist 'hoeher', danach kein Anschnitt",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Kopf oben angeschnitten",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: unloesbar",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "unloesbar: hoechstens 3 Versuche, Lauf endet von selbst",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: unloesbar",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "unloesbar: Befund bleibt im Bericht stehen (nicht verdeckt)",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: unloesbar",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Grenze: kein Stand jenseits der Grenzen gebaut",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: Grenze",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Grenze: gemeldet statt immer weiter verschoben",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: Grenze",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "es entstehen nur Kamerawerte (dx, dz, faktor)",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: es entstehen nur Kamerawerte (dx, dz, faktor)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "Rutschen und Kontakt-Ton: keine Kamerakorrektur, Lauf endet nach einer Runde",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "selbstkorrektur: Rutschen und Kontakt-Ton",
+   "fehlerart": "Korrektur verschlechtert das Bild"
+  },
+  {
+   "suite": "korrektur",
+   "test": "nie besser: Lauf endet nach hoechstens 4 Runden",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: nie besser",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "nach einer Ruecknahme wird keine Variante wiederholt (Vorschlag aus der Messung des besten Stands)",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: nach einer Ruecknahme wird keine Variante wiederholt (Vorschlag aus der Messung des besten Stands)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "korrektur",
+   "test": "gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)",
+   "ok": true,
+   "art": "logik",
+   "regel": "selbstkorrektur: gleiche Eingabe, gleiches Ergebnis (keine Zufaelle)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Sprechtext: alle Saetze in Drehbuch-Reihenfolge",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Sprechtext",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Sprechtext: Pause nach dem Satz aus dem Stil, am Szenenende 0,5 s laenger",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Sprechtext",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Zeitplan: das Drehbuch selbst bleibt unveraendert",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Zeitplan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Zeitplan: jeder Satz beginnt im Bild seines gemessenen Anfangs (bildgenau)",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Zeitplan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Zeitplan: Plan so lang wie die Stimme (hoechstens 1 Bild)",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Zeitplan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Zeitplan: falsche Satzzahl -> klarer Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "produktion.zeitplan: Satzzahl",
+   "fehlerart": "Stimme passt nicht zum Drehbuch"
+  },
+  {
+   "suite": "kette",
+   "test": "Tonplan: Spannung steigt bis zum Schluss, Werte aus dem Stil",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Tonplan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "film.json: Akzentfarbe des gewaehlten Stils, Uebergang je Szenenwechsel aus dem Plan",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: film.json",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Sperre: 48-s-Film ohne Freigabe -> nur 15 s (450 Bilder)",
+   "ok": true,
+   "art": "funktion",
+   "regel": "produktion.render_grenze (Sperre ohne Freigabe)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Sperre: mit Freigabe -> ganzer Film",
+   "ok": true,
+   "art": "funktion",
+   "regel": "produktion.render_grenze (Sperre ohne Freigabe)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Sperre: kurze Testsequenz (10 s) wird ganz gerendert",
+   "ok": true,
+   "art": "funktion",
+   "regel": "produktion.render_grenze (Sperre ohne Freigabe)",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Atmo: jeder Schauplatz hat eine Atmo, die die Tonmischung kennt",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Atmo",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Toene: jeder geplante Ton der Demo kann gemischt werden",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Toene",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kette",
+   "test": "Toene: Katalog der Effekte = Effekte der Tonmischung",
+   "ok": true,
+   "art": "logik",
+   "regel": "produktion: Toene",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: dorfstrasse_nacht Stufe True",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: dorfstrasse_nacht Stufe voll",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: gasse_nacht Stufe True",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: gasse_nacht Stufe voll",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: kinderzimmer_nacht Stufe True",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: kinderzimmer_nacht Stufe voll",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: kornfeld_mittag Stufe True",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: kornfeld_mittag Stufe voll",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: winterhof_nacht Stufe True",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Schauplatz unveraendert: winterhof_nacht Stufe voll",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Schauplatz-Fingerabdruck = Stand vor Auftrag 11",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: gasse_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kinderzimmer_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: kornfeld_mittag",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "umgebung",
+   "test": "Gegenprobe: Stufe deutlich baut etwas anderes als voll: winterhof_nacht",
+   "ok": true,
+   "art": "funktion",
+   "regel": "Gegenprobe: Stufe deutlich baut anders",
+   "fehlerart": "-"
   }
  ]
 }

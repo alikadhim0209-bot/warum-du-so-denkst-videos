@@ -86,6 +86,9 @@ class Selbstkorrektur:
         breite = h * 1080 / 1920
         k = (eintrag["figuren"].get(fund.get("figur")) or {}).get("kopf")
         r = fund["regel"]
+        if r == "anschnitt_stehend" and "oben" in fund.get("rand", []) and ist_ziel:      # Kopf oben angeschnitten: zuerst hoeher
+            return [("hoeher", {"dz": max(0.06, -k[1] + 0.06) * h if k else 0.10 * h}), ("hoeher und weiter", {"dz": 0.08 * h, "faktor": 1.10}),
+                    ("nur weiten", {"faktor": 1.18})]
         if r in ("anschnitt_stehend", "randluft") and k:
             mitte = (k[0] + k[2]) / 2
             if not ist_ziel and "oben" not in fund.get("rand", []):
@@ -112,6 +115,12 @@ class Selbstkorrektur:
                 and abs(k["dz"]) <= self.g["dz_bildhoehen"] * h + 1e-9)
 
     # -------------------------------------------------------------- eine Runde
+    @staticmethod
+    def _messung(e, vermessungen):
+        """Die Bilder der Vermessung, die zu dieser Einstellung gehoeren – gemessen mit dem Stand, der gerade gebaut war."""
+        v = vermessungen.get(e["szene"])
+        return [b for b in (v or {}).get("bilder", []) if e["bild0"] <= b["bild"] <= e["bild1"]]
+
     def _nachbar(self, key):
         n = (key[0], key[1] + 1)
         return n if n in self.einst else None
@@ -123,7 +132,7 @@ class Selbstkorrektur:
         # 1. erste Messung festhalten bzw. die Versuche der letzten Runde bewerten (diese Einstellung + die naechste, wegen des Kamerasprungs)
         for key, e in self.einst.items():
             if e["bester"] is None:
-                e["bester"] = {"stand": copy.deepcopy(e["stand"]), "punkte": self.punkte(je[key]), "befunde": je[key]}
+                e["bester"] = {"stand": copy.deepcopy(e["stand"]), "punkte": self.punkte(je[key]), "befunde": je[key], "messung": self._messung(e, vermessungen)}
         for key, e in self.einst.items():
             if e["probe"] is None:
                 continue
@@ -136,10 +145,10 @@ class Selbstkorrektur:
                                  "vorher": e["probe"]["punkte_vorher"], "angenommen": besser,
                                  "grund": "" if besser else ("neuer Anschnitt: " + ", ".join(f"{r} {f}" for r, f in sorted(neu_an, key=str)) if neu_an else "nicht besser")})
             if besser:
-                e["bester"] = {"stand": copy.deepcopy(e["stand"]), "punkte": self.punkte(je[key]), "befunde": je[key]}
+                e["bester"] = {"stand": copy.deepcopy(e["stand"]), "punkte": self.punkte(je[key]), "befunde": je[key], "messung": self._messung(e, vermessungen)}
                 if nb:                                                  # der Sprung in die naechste Einstellung hat sich mit veraendert
                     n = self.einst[nb]
-                    n["bester"].update(punkte=self.punkte(je[nb]), befunde=je[nb])
+                    n["bester"].update(punkte=self.punkte(je[nb]), befunde=je[nb], messung=self._messung(n, vermessungen))
                     if n["status"] in ("geloest", "ohne Befund") and any(f["regel"] in KORRIGIERBAR for f in je[nb]):
                         n["status"] = "offen"                           # neuer Befund durch den Nachbarn: wieder pruefen
                 out["angenommen"].append(key)
@@ -163,9 +172,9 @@ class Selbstkorrektur:
                 continue
             offen.sort(key=lambda f: (-GEWICHT.get(f.get("urteil"), 0), KORRIGIERBAR.index(f["regel"])))
             f = offen[0]
-            v = vermessungen.get(e["szene"])
+            bilder = e["bester"].get("messung") or []
             bild = int(round(f["von_s"] * FPS)) + 1
-            eintrag = min(v["bilder"], key=lambda b: abs(b["bild"] - bild)) if v else None
+            eintrag = min(bilder, key=lambda b: abs(b["bild"] - bild)) if bilder else None
             if eintrag is None:
                 e["status"], e["grund"] = "nicht automatisch loesbar", "keine Vermessung"
                 continue

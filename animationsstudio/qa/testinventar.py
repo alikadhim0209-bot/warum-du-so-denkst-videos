@@ -34,7 +34,8 @@ SUITEN = {
     "gang": {"skript": "skripte/14_gang_pruefen.py", "laeuft": "Blender", "protokoll": "qa/berichte/gang_auftrag11.json", "prueft": "alte Gaenge unveraendert, neue Uebergaenge", "seit": "A11"},
     "korrektur": {"skript": "qa/selbstkorrektur_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/selbstkorrektur_selbsttest.json", "prueft": "Selbstkorrektur ohne Pendeln", "seit": "A11"},
     "kette": {"skript": "qa/kette_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/kette_selbsttest.json", "prueft": "Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre)", "seit": "A11"},
-    "umgebung11": {"skript": "skripte/15_umgebung_sichtbar.py", "laeuft": "Blender", "protokoll": "qa/berichte/umgebung_auftrag11.json", "prueft": "Umgebungsbewegungen sichtbar (Stufe deutlich)", "seit": "A11"},
+    "umgebung": {"skript": "skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py", "laeuft": "Blender + Python", "protokoll": "qa/berichte/umgebung_unveraendert.json",
+                 "prueft": "alte Umgebungsstufen unveraendert, neue Stufe deutlich", "seit": "A11"},
 }
 
 F, A, FU, U, D, L = "erkennt_fehler", "kein_fehlalarm", "funktion", "unveraendert", "daten", "logik"
@@ -192,6 +193,26 @@ for m, gs in {"Mittagsfrau": ("Sichelschwung", "Zeigen", "Lauern"), "Krampus": (
         E["09"][f"{m}: neue Bewegung {g} gebaut"] = (FU, "monsterbewegung: Geste gebaut", "-")
 
 
+def einordnen_a11(suite, name):
+    """Namen der neuen Selbsttests aus Auftrag 11 (selbstkorrektur, kette, umgebung) nach ihrem Muster einordnen."""
+    if suite == "korrektur":
+        art = F if ("zurueckgenommen" in name or "gemeldet" in name or "keine Kamerakorrektur" in name) else L
+        if "alte Logik" in name or "Vergleich" in name:
+            art = L
+        return (art, "selbstkorrektur: " + name.split(":")[0], "Korrektur verschlechtert das Bild" if art == F else "-")
+    if suite == "kette":
+        if name.startswith("Sperre"):
+            return (FU, "produktion.render_grenze (Sperre ohne Freigabe)", "-")
+        if "Fehler" in name:
+            return (F, "produktion.zeitplan: Satzzahl", "Stimme passt nicht zum Drehbuch")
+        return (L, "produktion: " + name.split(":")[0], "-")
+    if suite == "umgebung":
+        if name.startswith("Schauplatz unveraendert"):
+            return (U, "Schauplatz-Fingerabdruck = Stand vor Auftrag 11", "-")
+        return (FU, "Gegenprobe: Stufe deutlich baut anders", "-")
+    return None
+
+
 def einordnen_gang(name):
     """skripte/14_gang_pruefen.py erzeugt seine Namen: 'alter Gang unveraendert: X' und '<szenario>: <kennzahl> <= <grenze>'."""
     if name.startswith("alter Gang unveraendert"):
@@ -241,7 +262,7 @@ def main():
             continue
         suiten_stand[suite] = f"{sum(ok for _, ok in gelesen)} von {len(gelesen)} bestanden"
         for name, ok in gelesen:
-            e = E.get(suite, {}).get(name) or (einordnen_gang(name) if suite == "gang" else None) or (E.get("_dyn", {}).get(suite, lambda n: None)(name))
+            e = E.get(suite, {}).get(name) or (einordnen_gang(name) if suite == "gang" else None) or einordnen_a11(suite, name)
             if e is None:
                 fehlt_einordnung.append(f"{suite}: {name}")
                 continue

@@ -453,6 +453,43 @@ def schalte(material_wert, zeiten_s, an_wert, aus_wert=0.0, start_an=False, fps=
     merke(gruppe or getattr(block, "name", "Licht"), "schalte", list(objekte), f"{len(zeiten_s)} Wechsel", bloecke=[block])
 
 
+def wandere(obj, x0, x1, dauer_s=2.6, pause_s=9.0, start_s=1.0, wert=None, an=1.0, blende_s=0.35, laenge_s=150.0, fps=None, gruppe=None):
+    """Auftrag 11: ein Lichtfleck (z. B. Scheinwerfer eines vorbeifahrenden Autos) wandert in dauer_s von x0 nach x1, weich ein- und
+    ausgeblendet, und wiederholt das nach pause_s. wert = (block, sock) der Leuchtstaerke; ohne wert nur die Bewegung.
+    Zwischen zwei Durchgaengen ist der Fleck unsichtbar und springt (unsichtbar) an den Anfang zurueck."""
+    fps = _fps(fps)
+    n = int(laenge_s * fps)
+    t = start_s
+    while 1 + t * fps < n:
+        f0, f1, fb = int(1 + t * fps), int(1 + (t + dauer_s) * fps), max(1, int(blende_s * fps))
+        obj.location.x = x0
+        obj.keyframe_insert("location", index=0, frame=f0)
+        obj.location.x = x1
+        obj.keyframe_insert("location", index=0, frame=f1)
+        if wert is not None:
+            block, sock = wert
+            for f, v in ((f0, 0.0), (f0 + fb, an), (f1 - fb, an), (f1, 0.0)):
+                sock.default_value = v
+                sock.keyframe_insert("default_value", frame=f)
+        t += dauer_s + pause_s
+    fc = _kurve(obj, "location", 0)
+    if fc:
+        punkte = sorted(fc.keyframe_points, key=lambda k: k.co.x)
+        for a, b in zip(punkte, punkte[1:]):                          # nach dem Ende eines Durchgangs: stehen bleiben (unsichtbar)
+            a.interpolation = "CONSTANT" if abs(a.co[1] - x1) < 1e-6 and abs(b.co[1] - x0) < 1e-6 else "LINEAR"
+        fc.update()
+    if wert is not None:
+        fcw = _kurve(wert[0], wert[1].path_from_id("default_value"))
+        if fcw:
+            for kp in fcw.keyframe_points:
+                kp.interpolation = "BEZIER"
+                kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
+            fcw.update()
+    merke(gruppe or obj.name, "wandere", [obj], f"{x0:+.2f} -> {x1:+.2f} m in {dauer_s} s, alle {dauer_s + pause_s:.1f} s",
+          bloecke=[obj] + ([wert[0]] if wert is not None else []))
+    return obj
+
+
 def verdecke(wolken, licht_x, licht_r, ziele, dauer_s=150.0, daempfung=0.55, schritt=5, fps=None, gruppe=None, objekte=()):
     """Bewegter Schatten: zieht eine Wolke (Eintraege aus kulisse.wolken, mit ziehe() bewegt) vor Mond oder Sonne, wird deren
     Licht gedaempft – weich ein- und ausgeblendet. ziele = [(block, sock, pfad_wert)], z. B. Lampenenergie oder Schein-Staerke.

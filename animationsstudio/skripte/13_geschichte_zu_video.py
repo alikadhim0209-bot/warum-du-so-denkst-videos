@@ -116,9 +116,11 @@ def baue_alle(plan, d, korr, aus, prod, render_bis=None, qualitaet="entwurf"):
                 mitte = (ein["bild0"] + ein.get("sprung_bilder", 0) + ein["bild1"]) // 2
                 render.bild(os.path.join(aus, "storyboard", f"{sp['id']}_E{ein['nr']:02d}.png"), sc, mitte)
             if render_bis >= sp["bild0"]:
+                t_r = time.time()
                 render.einstellen(sc, None, qualitaet)
                 t = render.bildfolge(os.path.join(prod, f"bilder_{qualitaet}"), sp["bild0"], min(sp["bild1"], render_bis), sc)
                 szenen[sp["id"]]["sekunden_je_bild"] = t
+                szenen[sp["id"]]["render_s"] = round(time.time() - t_r, 1)
         print(f"  gebaut {sp['id']}: Szenenpruefung {e['ergebnis']}", flush=True)
     return vermessungen, rigs_je, szenen
 
@@ -221,7 +223,8 @@ def main():
                     "kontakt_ton": va.get("kontakt_ton_geprueft", [])})
     json.dump(bericht, open(os.path.join(aus, "bericht.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     venv(os.path.join(WURZEL, "werkzeuge", "storyboard_bogen.py"), aus)
-    log.schritt(9, "Storyboard", "ok", datei="ausgabe/storyboard.png", kontrollrunde={"videoanalyse": va["urteil"], "fehler": va["fehler"], "hinweise": va["hinweise"]})
+    log.schritt(9, "Storyboard", "ok", datei="ausgabe/storyboard.png", kontrollrunde={"videoanalyse": va["urteil"], "fehler": va["fehler"], "hinweise": va["hinweise"]},
+                hinweis="Die Zeit dieses Schritts enthaelt die Kontrollrunde (bauen, messen) und das Rendern der Bilder (Schritt 12)")
     # 10 + 11 ---------------------------------------------------------------
     json.dump(produktion.tonplan(plan, profil, zeiten["dauer_s"]), open(os.path.join(prod, "tonplan.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     venv(os.path.join(WURZEL, "werkzeuge", "tonmischung.py"), prod, "--dauer", zeiten["dauer_s"], "--spuren", os.path.join(prod, "spuren"))
@@ -233,8 +236,10 @@ def main():
     if not arg["render"]:
         log.schritt(12, "Video rendern", "uebersprungen", grund="--ohne-render")
         return 0
-    log.schritt(12, "Video rendern", "ok", bilder=bis, von=gesamt, sperre=("aktiv: nur Testsequenz bis " + f"{bis / FPS:.1f} s") if gesperrt else "Film vollstaendig (Freigabe)",
-                qualitaet=arg["qualitaet"], sekunden_je_bild={k: v.get("sekunden_je_bild") for k, v in szenen.items()})
+    sperre = (f"aktiv: nur die ersten {bis / FPS:.1f} s gerendert (ganzer Film braucht --vollfilm-freigegeben)" if gesperrt else
+              ("Freigabe erteilt: ganzer Film" if arg["vollfilm"] else f"Testsequenz ({gesamt / FPS:.1f} s) liegt unter der Sperre von {arg['bis_sekunden']:.0f} s"))
+    log.schritt(12, "Video rendern", "ok", bilder=bis, von=gesamt, sperre=sperre, qualitaet=arg["qualitaet"],
+                sekunden_je_bild={k: v.get("sekunden_je_bild") for k, v in szenen.items()}, render_sekunden=round(sum(v.get("render_s", 0) for v in szenen.values()), 1))
     # 13 + 14 ---------------------------------------------------------------
     name = "video" if not gesperrt and arg["vollfilm"] else "video_test"
     venv(os.path.join(WURZEL, "werkzeuge", "zusammenbau.py"), prod, "--bilder", f"bilder_{arg['qualitaet']}", "--ton", "ton.wav", "--aus", f"{name}.mp4",
