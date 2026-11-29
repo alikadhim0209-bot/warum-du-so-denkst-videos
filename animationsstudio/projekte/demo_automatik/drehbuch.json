@@ -1,0 +1,291 @@
+{
+ "format": "drehbuch/1",
+ "titel": "demo_automatik",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf",
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "kappe",
+   "name_im_text": "Mia"
+  },
+  "mittagsfrau": {
+   "monster": "Mittagsfrau"
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich"
+  },
+  "nachtkrapp": {
+   "monster": "Nachtkrapp"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "kornfeld_mittag",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "mittagsfrau"
+   ],
+   "beats": [
+    {
+     "text": "Es war ein heißer Mittag, und Mia lief allein durch das Kornfeld.",
+     "dauer_s": 5.82,
+     "aktionen": [
+      {
+       "art": "gehen",
+       "figur": "kind",
+       "richtung": "rechts"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort kornfeld_mittag: kornfeld_mittag 13",
+      "Mia: gehen (lief)"
+     ]
+    },
+    {
+     "text": "Plötzlich stand eine Frau in Weiß zwischen den Ähren – die Mittagsfrau.",
+     "dauer_s": 5.82,
+     "aktionen": [
+      {
+       "figur": "mittagsfrau",
+       "art": "erscheinen"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Mittagsfrau erscheint: mittagsfrau, frau in weiß"
+     ]
+    },
+    {
+     "text": "Sie hob ihre Sichel und lauerte.",
+     "dauer_s": 3.3,
+     "aktionen": [
+      {
+       "figur": "mittagsfrau",
+       "art": "geste",
+       "name": "Sichelschwung"
+      },
+      {
+       "figur": "mittagsfrau",
+       "art": "geste",
+       "name": "Lauern"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [
+      "sichel"
+     ],
+     "begruendung": [
+      "Mittagsfrau: Sichelschwung (sichel)",
+      "Mittagsfrau: Lauern (lauerte, lauert)"
+     ]
+    },
+    {
+     "text": "Mia erschrak und rannte davon.",
+     "dauer_s": 2.88,
+     "aktionen": [
+      {
+       "art": "geste",
+       "name": "AN_Erschrecken",
+       "figur": "kind"
+      },
+      {
+       "art": "rennen",
+       "figur": "kind",
+       "richtung": "links"
+      }
+     ],
+     "ausdruecke": {
+      "kind": "entsetzt"
+     },
+     "ton": [],
+     "begruendung": [
+      "Mia: AN_Erschrecken (erschrak)",
+      "Mia: rennen (rannte)",
+      "Mia Ausdruck entsetzt (erschrak)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sz02",
+   "ort": "winterhof_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "beats": [
+    {
+     "text": "In der Nacht schneite es auf dem Hof.",
+     "dauer_s": 4.14,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort winterhof_nacht: winterhof_nacht 5, dorfstrasse_nacht 2"
+     ]
+    },
+    {
+     "text": "Ketten rasselten im Dunkeln.",
+     "dauer_s": 2.47,
+     "aktionen": [
+      {
+       "figur": "krampus",
+       "art": "erscheinen"
+      },
+      {
+       "figur": "krampus",
+       "art": "geste",
+       "name": "Kette_rasseln"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [
+      "kette"
+     ],
+     "begruendung": [
+      "Krampus erscheint: ketten, kette",
+      "Krampus: Kette_rasseln (rasselte)"
+     ]
+    },
+    {
+     "text": "Der Krampus stampfte durch den Schnee und brüllte.",
+     "dauer_s": 4.14,
+     "aktionen": [
+      {
+       "figur": "krampus",
+       "art": "bewegen",
+       "richtung": "links"
+      },
+      {
+       "figur": "krampus",
+       "art": "geste",
+       "name": "Bruellen"
+      }
+     ],
+     "ausdruecke": {
+      "krampus": "bruellen"
+     },
+     "ton": [
+      "stampfen"
+     ],
+     "begruendung": [
+      "Krampus: bewegen (stampfte)",
+      "Krampus: Bruellen (brüllte, brüllt)",
+      "Krampus Mimik bruellen (brüllte)"
+     ]
+    },
+    {
+     "text": "Mia duckte sich hinter den Zaun und zitterte vor Angst.",
+     "dauer_s": 4.98,
+     "aktionen": [
+      {
+       "art": "geste",
+       "name": "AN_Ducken",
+       "figur": "kind"
+      },
+      {
+       "art": "geste",
+       "name": "AN_Zittern",
+       "figur": "kind"
+      }
+     ],
+     "ausdruecke": {
+      "kind": "angst"
+     },
+     "ton": [],
+     "begruendung": [
+      "Mia: AN_Ducken (duckte, duckt)",
+      "Mia: AN_Zittern (zitterte, zittert)",
+      "Mia Ausdruck angst (angst)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sz03",
+   "ort": "kinderzimmer_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "nachtkrapp"
+   ],
+   "beats": [
+    {
+     "text": "Später lag Mia in ihrem Zimmer im Bett.",
+     "dauer_s": 4.14,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort kinderzimmer_nacht: kinderzimmer_nacht 7"
+     ]
+    },
+    {
+     "text": "Etwas klopfte ans Fenster.",
+     "dauer_s": 2.47,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [
+      "klopfen"
+     ],
+     "begruendung": []
+    },
+    {
+     "text": "Ein riesiger Rabe sah herein – der Nachtkrapp.",
+     "dauer_s": 4.14,
+     "aktionen": [
+      {
+       "figur": "nachtkrapp",
+       "art": "erscheinen"
+      },
+      {
+       "figur": "nachtkrapp",
+       "art": "geste",
+       "name": "Kopf_schief"
+      }
+     ],
+     "ausdruecke": {
+      "nachtkrapp": "lauern"
+     },
+     "ton": [],
+     "begruendung": [
+      "Nachtkrapp erscheint: nachtkrapp, rabe",
+      "Nachtkrapp: Kopf_schief (sah herein)",
+      "Nachtkrapp Mimik lauern (sah herein)"
+     ]
+    },
+    {
+     "text": "Mia hielt den Atem an und wich zurück.",
+     "dauer_s": 4.14,
+     "aktionen": [
+      {
+       "art": "geste",
+       "name": "AN_Zurueckweichen",
+       "figur": "kind"
+      }
+     ],
+     "ausdruecke": {
+      "kind": "angst"
+     },
+     "ton": [],
+     "begruendung": [
+      "Mia: AN_Zurueckweichen (wich zurück)",
+      "Mia Ausdruck angst (atem an)"
+     ]
+    }
+   ]
+  }
+ ]
+}
