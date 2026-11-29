@@ -50,6 +50,8 @@ Antworte auf Deutsch, kurz, ohne Fachchinesisch. Der Nutzer arbeitet oft vom Han
   - Tonspuren über `sequence_editor.strips`.
   - Mix-Node-Sockets nach Typ wählen (`materials._in/_o`).
   - Kein Welt-Volumen (schluckt in Cycles Sonne und Himmel) → `lighting.haze()`.
+- **Bewegungen:** Spätere Aktionen ersetzen frühere im selben Zeitraum (`motion.clear_keys`). Drehen nur über `motion.turn`/`turn_to` (mit Schritten), sonst rutschen die Füße. Für Dialoge `camera.frame_group` statt `frame_character` nutzen.
+- **Erst prüfen, dann rendern:** `02_test_scene.py … --nur-qa` baut die Animation und prüft sie in Sekunden. Rendern erst bei 0 FEHLER. Vorschau-Renders mit `qa.run(..., preview=True)` prüfen.
 - **Nach jeder Änderung testen:**
   1. passender Test in `02_test_scene.py`
   2. QA (`studio.qa`, `pipeline/check_drehbuch.py`, `pipeline/qa_video.py`)

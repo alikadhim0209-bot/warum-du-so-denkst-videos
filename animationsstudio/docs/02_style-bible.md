@@ -98,6 +98,7 @@ Der Wiedererkennungswert entsteht aus genau diesem Kontrast: einfache Figuren, a
 | Armschwung | gegengleich zu den Beinen |
 | Füße | stehen fest (QA-Ziel: 0 mm Rutschen) |
 
+- **Drehen:** auf der Stelle mit zwei kleinen Schritten, die Füße bleiben stehen.
 - **Stehen:** Atmen (0,4 % der Höhe), Kopf wandert ±3°, Blinzeln alle 2–5 s.
 - **Sprechen:** Kopf nickt oder kippt bis ±5°, eine Geste etwa alle 1–2 Sätze.
 - **Grundregel [REF]:** Es steht **nie alles still**. Bewegt sich die Figur nicht, bewegt sich die Kamera.

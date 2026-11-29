@@ -150,12 +150,12 @@ produktionen/
 |---|---|---|---|---|
 | **Figuren** | `studio/character.py`, `bibliothek/figuren/*.json` | ✅ getestet | Steckbrief → Kopf, Rumpf (5 Formen), Haare (4 Typen), Hüte (6 Typen), Details (Knöpfe, Gürtel, Krawatte), Strichglieder, Hände, Füße, Kontur, Rig mit IK. 4 eigene Figuren | Kleidungsdetails als Textur, Brillen, Accessoires, Kinder/Tiere, 10+ Stammfiguren (2) |
 | **Gesichtsanimation** | `studio/face.py` | ✅ getestet | 4 Ebenen (16 Augen, 8 Brauen, 16 Münder, 4 Bärte), scharf gezeichnet, per Rig animierbar, Rhubarb-Mapping | Comic-Symbole (Schweiß, Dampf, Z), Wangenröte, Augen-Glanz, eigene Zeichnungen aus Krita (2) |
-| **Bewegung** | `studio/motion.py` | ✅ getestet (Gehen QA: 0 mm Rutschen) | Stehen/Atmen, Blinzeln, Gehen (Füße fest), Drehen, Sprechen, Winken, Zeigen, Arme hoch, Schulterzucken, Nicken, Kopfschütteln, Sprung, Umfallen, Blickrichtung, Ausdruckswechsel | Rennen, Sitzen, Hinlegen, Tragen, Schweben, Fahren, Reaktions-Sets; als Actions speichern (3) |
+| **Bewegung** | `studio/motion.py` | ✅ getestet (Gehen und Drehen, QA: 0 mm Rutschen) | Stehen/Atmen, Blinzeln, Gehen (Füße fest), Drehen mit Schritten, Ausrichten auf Punkte, Sprechen, Winken, Zeigen, Arme hoch, Schulterzucken, Nicken, Kopfschütteln, Sprung, Umfallen, Blickrichtung, Ausdruckswechsel | Rennen, Sitzen, Hinlegen, Tragen, Schweben, Fahren, Reaktions-Sets; als Actions speichern (3) |
 | **Objekte** | `studio/props.py` | ✅ | Handy, Tisch, Stuhl, Tür, Wanduhr mit Zeigern, Hängelampe (Licht nach unten), Kiste, Schild mit Text | Bildschirme mit Inhalt, Geld, Werkzeuge, Lebensmittel; CC0-Pakete importieren (2) |
 | **Fahrzeuge** | `studio/vehicles.py` | ✅ | Limousine, SUV, Sportwagen; `drive()` mit passender Raddrehung | Innenraum für Fahrer-POV, Bus/Zug/Rakete, CC0-Modelle (2) |
 | **Umgebung** | `studio/environment.py` | ✅ (Grundbausteine) | Boden, Straße mit Gehwegen und Markierung, Raum mit Fenster/Tür, Gebäude mit Fensterraster (Nacht: beleuchtete Fenster), Bäume, Streuen | Fertige Sets (Westernstadt, Büro, Wohnung, Labor, Weltraum, Markt) aus CC0-Assets; Tag- und Nacht-Varianten (2) |
 | **Materialien** | `studio/materials.py` | ✅ | Toon-System mit globaler Licht-Steuerung, Kontur, Linie; 19 prozedurale Umgebungsmaterialien | Bildtexturen aus Poly Haven/ambientCG (CC0) (2) |
-| **Kamera** | `studio/camera.py` | ✅ | 7 Einstellungsgrößen, 5 Winkel, automatische Platzierung im 9:16-Bild, Push-in, Pull-out, Bogenfahrt, Kran, Schwenk, Neigung, Rollen, Reißschwenk, Crash-Zoom, Wackeln, Tiefenschärfe | Übergänge über Schnitte hinweg (Match-Cut, Fahrt durch Objekt), POV-Rig, Dashcam-Look (3) |
+| **Kamera** | `studio/camera.py` | ✅ | 7 Einstellungsgrößen, 5 Winkel, automatische Platzierung im 9:16-Bild (eine Figur oder Gruppe), Push-in, Pull-out, Bogenfahrt, Kran, Schwenk, Neigung, Rollen, Reißschwenk, Crash-Zoom, Wackeln, Tiefenschärfe | Übergänge über Schnitte hinweg (Match-Cut, Fahrt durch Objekt), POV-Rig, Dashcam-Look (3) |
 | **Beleuchtung** | `studio/lighting.py` | ✅ | 7 Presets (Sonne, Abendrot, Nacht, Innen warm, Büro, Weltraum, bewölkt) inkl. Himmel, Dunst-Volumen, Toon-Reaktion | Regen, Gewitter, Feuer, Polizeilicht, Unterwasser (3) |
 | **Sound** | `bibliothek/sound/` | ⏳ Struktur | Ordner und Namensregeln | Geräusche (CC0), Musikbetten, synthetische Effekte, automatischer Mix (4) |
 
@@ -169,9 +169,9 @@ Jede Bibliotheksfunktion ist **deterministisch**: gleiche Eingabe, gleiches Erge
 |---|---|
 | `besetzung` | `character.build(id)` |
 | `sets.<name>.licht` | `lighting.apply(scene, preset)` |
-| `kamera.groesse/winkel` | `camera.frame_character(cam, figur, groesse, winkel)` |
+| `kamera.groesse/winkel` | `camera.frame_character(cam, figur, groesse, winkel)` bzw. `camera.frame_group(cam, [figuren])` |
 | `kamera.bewegung` | `camera.push_in / pull_out / orbit / crash_zoom …` |
-| `figuren[].aktion` | `motion.walk / talk / wave / point / arms_up …` |
+| `figuren[].aktion` | `motion.walk / turn_to / talk / wave / point / arms_up …` (spätere Aktionen ersetzen frühere im selben Zeitraum) |
 | `figuren[].ausdruck` | `motion.expression(figur, frame, augen=…, mund=…)` |
 | Sprecherzeile + Ton | `lipsync.from_audio(figur, wav, frame)` |
 | `uebergang` | Kamerafahrt/Schnitt im Schnittplan (Phase 5) |
