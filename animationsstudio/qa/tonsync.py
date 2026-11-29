@@ -27,7 +27,7 @@ import sys
 import numpy as np
 
 KEINE_EFFEKTE = {"atmo", "stille"}
-LANGSAM = {"wind_auf", "fluegel"}
+LANGSAM = {"wind_auf", "fluegel", "wind_heulen", "donner_fern", "auftritt"}      # Auftrag 14: weitere anschwellende Klaenge
 ANSTIEG_DB = 6.0
 SCHWACH_DB = 3.0
 ABSTAND_S = 0.30

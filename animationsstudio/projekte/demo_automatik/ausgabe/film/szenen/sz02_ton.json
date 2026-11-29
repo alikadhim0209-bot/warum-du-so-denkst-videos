@@ -1,0 +1,87 @@
+{
+ "szene": "sz02",
+ "ort": "winterhof_nacht",
+ "bild0": 467,
+ "bild1": 854,
+ "figuren": {
+  "kind": "RG_Erzaehler",
+  "krampus": "RG_Krampus"
+ },
+ "ereignisse": [
+  {
+   "id": "t01",
+   "beat": 0,
+   "bild": 467,
+   "t": 15.533,
+   "art": "atmo",
+   "name": "winter_nacht"
+  },
+  {
+   "id": "t02",
+   "beat": 1,
+   "bild": 556,
+   "t": 18.5,
+   "art": "kette",
+   "figur": null,
+   "leise": false,
+   "fern": false,
+   "ereignis": "e09"
+  },
+  {
+   "id": "t03",
+   "beat": 2,
+   "bild": 618,
+   "t": 20.567,
+   "art": "auftritt",
+   "figur": "krampus",
+   "quelle": "Auftritt eines Monsters"
+  },
+  {
+   "bild": 636,
+   "t": 21.167,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "id": "t04",
+   "beat": 2,
+   "bild": 638,
+   "t": 21.233,
+   "art": "bruellen",
+   "figur": "krampus",
+   "leise": false,
+   "fern": false,
+   "ereignis": "e12"
+  },
+  {
+   "bild": 653,
+   "t": 21.733,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 670,
+   "t": 22.3,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 688,
+   "t": 22.9,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  }
+ ]
+}

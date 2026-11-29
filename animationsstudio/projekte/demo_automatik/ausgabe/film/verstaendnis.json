@@ -1,0 +1,951 @@
+{
+ "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+ "saetze": [
+  {
+   "id": "s01",
+   "absatz": 0,
+   "text": "Es war ein heißer Mittag, und Mia lief allein durch das Kornfeld."
+  },
+  {
+   "id": "s02",
+   "absatz": 0,
+   "text": "Plötzlich stand eine Frau in Weiß zwischen den Ähren – die Mittagsfrau."
+  },
+  {
+   "id": "s03",
+   "absatz": 0,
+   "text": "Sie hob ihre Sichel und lauerte."
+  },
+  {
+   "id": "s04",
+   "absatz": 0,
+   "text": "Mia erschrak und rannte davon."
+  },
+  {
+   "id": "s05",
+   "absatz": 1,
+   "text": "In der Nacht schneite es auf dem Hof."
+  },
+  {
+   "id": "s06",
+   "absatz": 1,
+   "text": "Ketten rasselten im Dunkeln."
+  },
+  {
+   "id": "s07",
+   "absatz": 1,
+   "text": "Der Krampus stampfte durch den Schnee und brüllte."
+  },
+  {
+   "id": "s08",
+   "absatz": 1,
+   "text": "Mia duckte sich hinter den Zaun und zitterte vor Angst."
+  },
+  {
+   "id": "s09",
+   "absatz": 2,
+   "text": "Später lag Mia in ihrem Zimmer im Bett."
+  },
+  {
+   "id": "s10",
+   "absatz": 2,
+   "text": "Etwas klopfte ans Fenster."
+  },
+  {
+   "id": "s11",
+   "absatz": 2,
+   "text": "Ein riesiger Rabe sah herein – der Nachtkrapp."
+  },
+  {
+   "id": "s12",
+   "absatz": 2,
+   "text": "Mia hielt den Atem an und wich zurück."
+  }
+ ],
+ "wesen": {
+  "mittagsfrau": {
+   "art": "monster",
+   "monster": "Mittagsfrau",
+   "genus": "f",
+   "nennungen": 1
+  },
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "genus": "m",
+   "nennungen": 1
+  },
+  "nachtkrapp": {
+   "art": "monster",
+   "monster": "Nachtkrapp",
+   "genus": "m",
+   "nennungen": 2
+  },
+  "kind": {
+   "art": "mensch",
+   "name": "Mia",
+   "genus": null,
+   "nennungen": 5
+  }
+ },
+ "ereignisse": [
+  {
+   "id": "e01",
+   "satz": "s01",
+   "folge": 0,
+   "typ": "zustand",
+   "art": "zeit",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "tag",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     18,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "satz": "s01",
+   "folge": 1,
+   "typ": "bewegung",
+   "art": "gehen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     30,
+     33
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     46,
+     51
+    ],
+    [
+     56,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "e03",
+   "satz": "s02",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "stehen",
+   "wer": "mittagsfrau",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "zwischen",
+    "ding": "korn"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     10,
+     15
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     34,
+     42
+    ],
+    [
+     47,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "satz": "s03",
+   "folge": 0,
+   "typ": "geste",
+   "art": "heben",
+   "wer": "mittagsfrau",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "sichel",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     13,
+     19
+    ]
+   ]
+  },
+  {
+   "id": "e05",
+   "satz": "s03",
+   "folge": 1,
+   "typ": "haltung",
+   "art": "lauern",
+   "wer": "mittagsfrau",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     24,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "e06",
+   "satz": "s04",
+   "folge": 0,
+   "typ": "gefuehl",
+   "art": "entsetzt",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "e07",
+   "satz": "s04",
+   "folge": 1,
+   "typ": "bewegung",
+   "art": "rennen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": {
+    "relation": "weg",
+    "zu": null
+   },
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     17,
+     23
+    ],
+    [
+     24,
+     29
+    ]
+   ]
+  },
+  {
+   "id": "e08",
+   "satz": "s05",
+   "folge": 0,
+   "typ": "umgebung",
+   "art": "beginnen",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "schnee",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     13,
+     21
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "e09",
+   "satz": "s06",
+   "folge": 0,
+   "typ": "geraeusch",
+   "art": "kette",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "kette",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     16
+    ]
+   ],
+   "vermutlich": null
+  },
+  {
+   "id": "e10",
+   "satz": "s07",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "stampfen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "durch",
+    "ding": "boden"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     4,
+     11
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     31,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "e11",
+   "satz": "s07",
+   "folge": 1,
+   "typ": "sprechen",
+   "art": "bruellen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     42,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "e12",
+   "satz": "s07",
+   "folge": 1,
+   "typ": "geraeusch",
+   "art": "bruellen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     42,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "e13",
+   "satz": "s08",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "ducken",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "hinter",
+    "ding": "zaun"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "e14",
+   "satz": "s08",
+   "folge": 1,
+   "typ": "gefuehl",
+   "art": "angst",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     45,
+     48
+    ],
+    [
+     49,
+     54
+    ]
+   ]
+  },
+  {
+   "id": "e15",
+   "satz": "s08",
+   "folge": 1,
+   "typ": "gefuehl",
+   "art": "zittern",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     36,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "e16",
+   "satz": "s09",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "liegen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "in",
+    "ding": "bett"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     7,
+     10
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     31,
+     33
+    ],
+    [
+     34,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "e17",
+   "satz": "s10",
+   "folge": 0,
+   "typ": "geraeusch",
+   "art": "klopfen",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "an",
+    "ding": "fenster"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     18,
+     25
+    ]
+   ],
+   "vermutlich": "krampus"
+  },
+  {
+   "id": "e18",
+   "satz": "s11",
+   "folge": 0,
+   "typ": "wahrnehmung",
+   "art": "sehen",
+   "wer": "nachtkrapp",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "nachtkrapp",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     13,
+     17
+    ],
+    [
+     18,
+     21
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     35,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "e19",
+   "satz": "s12",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "anhalten",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     19,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "e20",
+   "satz": "s12",
+   "folge": 1,
+   "typ": "bewegung",
+   "art": "zurueck",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     26,
+     30
+    ],
+    [
+     31,
+     37
+    ]
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "satz": "s01",
+   "ort": "kornfeld_mittag",
+   "wort": "Mittag",
+   "stark": false,
+   "beleg": [
+    18,
+    24
+   ]
+  },
+  {
+   "satz": "s01",
+   "ort": "kornfeld_mittag",
+   "wort": "Kornfeld",
+   "stark": true,
+   "beleg": [
+    56,
+    64
+   ]
+  },
+  {
+   "satz": "s02",
+   "ort": "kornfeld_mittag",
+   "wort": "Ähren",
+   "stark": false,
+   "beleg": [
+    47,
+    52
+   ]
+  },
+  {
+   "satz": "s05",
+   "ort": "winterhof_nacht",
+   "wort": "Hof",
+   "stark": true,
+   "beleg": [
+    33,
+    36
+   ]
+  },
+  {
+   "satz": "s07",
+   "ort": "winterhof_nacht",
+   "wort": "Schnee",
+   "stark": false,
+   "beleg": [
+    31,
+    37
+   ]
+  },
+  {
+   "satz": "s08",
+   "ort": "dorfstrasse_nacht",
+   "wort": "Zaun",
+   "stark": false,
+   "beleg": [
+    27,
+    31
+   ]
+  },
+  {
+   "satz": "s09",
+   "ort": "kinderzimmer_nacht",
+   "wort": "Zimmer",
+   "stark": true,
+   "beleg": [
+    24,
+    30
+   ]
+  },
+  {
+   "satz": "s09",
+   "ort": "kinderzimmer_nacht",
+   "wort": "Bett",
+   "stark": true,
+   "beleg": [
+    34,
+    38
+   ]
+  },
+  {
+   "satz": "s10",
+   "ort": "kinderzimmer_nacht",
+   "wort": "Fenster",
+   "stark": false,
+   "beleg": [
+    18,
+    25
+   ]
+  }
+ ],
+ "zeit": "tag",
+ "offen": []
+}

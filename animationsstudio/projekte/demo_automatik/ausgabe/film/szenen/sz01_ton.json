@@ -1,0 +1,146 @@
+{
+ "szene": "sz01",
+ "ort": "kornfeld_mittag",
+ "bild0": 1,
+ "bild1": 466,
+ "figuren": {
+  "kind": "RG_Erzaehler",
+  "mittagsfrau": "RG_Mittagsfrau"
+ },
+ "ereignisse": [
+  {
+   "id": "t01",
+   "beat": 0,
+   "bild": 1,
+   "t": 0.0,
+   "art": "atmo",
+   "name": "mittag_feld"
+  },
+  {
+   "bild": 27,
+   "t": 0.867,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 49,
+   "t": 1.6,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 70,
+   "t": 2.3,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 91,
+   "t": 3.0,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 113,
+   "t": 3.733,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 134,
+   "t": 4.433,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 150,
+   "t": 4.967,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "id": "t02",
+   "beat": 1,
+   "bild": 155,
+   "t": 5.133,
+   "art": "auftritt",
+   "figur": "mittagsfrau",
+   "quelle": "Auftritt eines Monsters"
+  },
+  {
+   "bild": 406,
+   "t": 13.5,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m07"
+  },
+  {
+   "bild": 417,
+   "t": 13.867,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m07"
+  },
+  {
+   "bild": 428,
+   "t": 14.233,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m07"
+  },
+  {
+   "bild": 439,
+   "t": 14.6,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m07"
+  },
+  {
+   "bild": 450,
+   "t": 14.967,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m07"
+  },
+  {
+   "bild": 461,
+   "t": 15.333,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m07"
+  }
+ ]
+}

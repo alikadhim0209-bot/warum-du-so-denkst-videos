@@ -1,0 +1,29 @@
+{
+ "ton": "ton.wav",
+ "woerter": 33,
+ "richtig_erkannt": 27,
+ "anteil": 0.818,
+ "gehoert": "Tom ging durch die Innegasse. Vor ihm stampfte der Krampus heran und rasselte mit der Kette. Tom ließ zurück. Da flatterte hinter in der Nacht Grab auf die Mauer und starte ihn an.",
+ "abweichungen": [
+  {
+   "soll": "enge gasse",
+   "gehoert": "innegasse"
+  },
+  {
+   "soll": "wich",
+   "gehoert": "ließ"
+  },
+  {
+   "soll": "ihm",
+   "gehoert": "in"
+  },
+  {
+   "soll": "nachtkrapp",
+   "gehoert": "nacht grab"
+  },
+  {
+   "soll": "starrte",
+   "gehoert": "starte"
+  }
+ ]
+}

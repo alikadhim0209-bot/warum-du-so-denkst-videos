@@ -1,0 +1,30 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.8,
+ "saetze": [
+  {
+   "text": "Mia ging langsam über den verschneiten Hof.",
+   "pause_s": 0.79,
+   "marke": "s01"
+  },
+  {
+   "text": "Da stampfte der Krampus heran und brüllte.",
+   "pause_s": 1.29,
+   "marke": "s02"
+  },
+  {
+   "text": "Später lag Mia in ihrem Zimmer im Bett.",
+   "pause_s": 0.79,
+   "marke": "s03"
+  },
+  {
+   "text": "Etwas klopfte ans Fenster.",
+   "pause_s": 0.79,
+   "marke": "s04"
+  }
+ ]
+}

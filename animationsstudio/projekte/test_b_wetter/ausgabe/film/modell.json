@@ -1,0 +1,1383 @@
+{
+ "format": "film/3",
+ "titel": "test_b_wetter",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Lena stand im verschneiten Hof vor dem Stall. Der Wind heulte, und der Schnee fiel immer dichter.\n\nSpäter ging Lena durch die dunkle Gasse. Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Lena stand im verschneiten Hof vor dem Stall."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Der Wind heulte, und der Schnee fiel immer dichter."
+   },
+   {
+    "id": "s03",
+    "absatz": 1,
+    "text": "Später ging Lena durch die dunkle Gasse."
+   },
+   {
+    "id": "s04",
+    "absatz": 1,
+    "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter."
+   }
+  ]
+ },
+ "verstaendnis": {
+  "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+  "wesen": {
+   "kind": {
+    "art": "mensch",
+    "name": "Lena",
+    "genus": null,
+    "nennungen": 2
+   }
+  },
+  "ereignisse": [
+   {
+    "id": "e01",
+    "satz": "s01",
+    "folge": 0,
+    "typ": "haltung",
+    "art": "stehen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": {
+     "relation": "vor",
+     "ding": "haus"
+    },
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      0,
+      4
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      11,
+      13
+     ],
+     [
+      27,
+      30
+     ],
+     [
+      31,
+      34
+     ],
+     [
+      39,
+      44
+     ]
+    ]
+   },
+   {
+    "id": "e02",
+    "satz": "s02",
+    "folge": 0,
+    "typ": "umgebung",
+    "art": "wind",
+    "wer": null,
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": "wind",
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      4,
+      8
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "e03",
+    "satz": "s02",
+    "folge": 1,
+    "typ": "umgebung",
+    "art": "staerker",
+    "wer": null,
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": "schnee",
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      25,
+      31
+     ],
+     [
+      32,
+      36
+     ],
+     [
+      37,
+      42
+     ],
+     [
+      43,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "e04",
+    "satz": "s03",
+    "folge": 0,
+    "typ": "bewegung",
+    "art": "gehen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      7,
+      11
+     ],
+     [
+      12,
+      16
+     ],
+     [
+      17,
+      22
+     ],
+     [
+      34,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "e05",
+    "satz": "s04",
+    "folge": 0,
+    "typ": "umgebung",
+    "art": "ziehen",
+    "wer": null,
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": {
+     "relation": "über",
+     "ding": "boden"
+    },
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": "nebel",
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      0,
+      7
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      14,
+      17
+     ],
+     [
+      18,
+      22
+     ],
+     [
+      27,
+      35
+     ]
+    ]
+   },
+   {
+    "id": "e06",
+    "satz": "s04",
+    "folge": 1,
+    "typ": "umgebung",
+    "art": "donner",
+    "wer": null,
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": "gewitter",
+    "text": null,
+    "fern": true,
+    "belege": [
+     [
+      41,
+      43
+     ],
+     [
+      48,
+      53
+     ],
+     [
+      54,
+      61
+     ],
+     [
+      66,
+      74
+     ]
+    ]
+   }
+  ],
+  "orte": [
+   {
+    "satz": "s01",
+    "ort": "winterhof_nacht",
+    "wort": "verschneiten",
+    "stark": false,
+    "beleg": [
+     14,
+     26
+    ]
+   },
+   {
+    "satz": "s01",
+    "ort": "winterhof_nacht",
+    "wort": "Hof",
+    "stark": true,
+    "beleg": [
+     27,
+     30
+    ]
+   },
+   {
+    "satz": "s01",
+    "ort": "winterhof_nacht",
+    "wort": "Stall",
+    "stark": true,
+    "beleg": [
+     39,
+     44
+    ]
+   },
+   {
+    "satz": "s02",
+    "ort": "winterhof_nacht",
+    "wort": "Schnee",
+    "stark": false,
+    "beleg": [
+     25,
+     31
+    ]
+   },
+   {
+    "satz": "s03",
+    "ort": "gasse_nacht",
+    "wort": "Gasse",
+    "stark": true,
+    "beleg": [
+     34,
+     39
+    ]
+   },
+   {
+    "satz": "s04",
+    "ort": "gasse_nacht",
+    "wort": "Pflaster",
+    "stark": false,
+    "beleg": [
+     27,
+     35
+    ]
+   }
+  ],
+  "zeit": null,
+  "offen": [],
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 0,
+    "bis": 4,
+    "wort": "Lena",
+    "zweck": "haltung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 5,
+    "bis": 10,
+    "wort": "stand",
+    "zweck": "haltung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 11,
+    "bis": 13,
+    "wort": "im",
+    "zweck": "haltung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 27,
+    "bis": 30,
+    "wort": "Hof",
+    "zweck": "haltung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 31,
+    "bis": 34,
+    "wort": "vor",
+    "zweck": "haltung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 39,
+    "bis": 44,
+    "wort": "Stall",
+    "zweck": "haltung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s02",
+    "von": 4,
+    "bis": 8,
+    "wort": "Wind",
+    "zweck": "umgebung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 9,
+    "bis": 15,
+    "wort": "heulte",
+    "zweck": "umgebung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 25,
+    "bis": 31,
+    "wort": "Schnee",
+    "zweck": "umgebung",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s02",
+    "von": 32,
+    "bis": 36,
+    "wort": "fiel",
+    "zweck": "umgebung",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s02",
+    "von": 37,
+    "bis": 42,
+    "wort": "immer",
+    "zweck": "umgebung",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s02",
+    "von": 43,
+    "bis": 50,
+    "wort": "dichter",
+    "zweck": "umgebung",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s03",
+    "von": 7,
+    "bis": 11,
+    "wort": "ging",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s03",
+    "von": 12,
+    "bis": 16,
+    "wort": "Lena",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s03",
+    "von": 17,
+    "bis": 22,
+    "wort": "durch",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s03",
+    "von": 34,
+    "bis": 39,
+    "wort": "Gasse",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s04",
+    "von": 0,
+    "bis": 7,
+    "wort": "Dichter",
+    "zweck": "umgebung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 8,
+    "bis": 13,
+    "wort": "Nebel",
+    "zweck": "umgebung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 14,
+    "bis": 17,
+    "wort": "zog",
+    "zweck": "umgebung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 18,
+    "bis": 22,
+    "wort": "über",
+    "zweck": "umgebung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 27,
+    "bis": 35,
+    "wort": "Pflaster",
+    "zweck": "umgebung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 41,
+    "bis": 43,
+    "wort": "in",
+    "zweck": "umgebung",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s04",
+    "von": 48,
+    "bis": 53,
+    "wort": "Ferne",
+    "zweck": "umgebung",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s04",
+    "von": 54,
+    "bis": 61,
+    "wort": "grollte",
+    "zweck": "umgebung",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s04",
+    "von": 66,
+    "bis": 74,
+    "wort": "Gewitter",
+    "zweck": "umgebung",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s01",
+    "von": 14,
+    "bis": 26,
+    "wort": "verschneiten",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s01",
+    "von": 27,
+    "bis": 30,
+    "wort": "Hof",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s01",
+    "von": 39,
+    "bis": 44,
+    "wort": "Stall",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s02",
+    "von": 25,
+    "bis": 31,
+    "wort": "Schnee",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s03",
+    "von": 34,
+    "bis": 39,
+    "wort": "Gasse",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s04",
+    "von": 27,
+    "bis": 35,
+    "wort": "Pflaster",
+    "zweck": "ort"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 21,
+   "mit_wirkung": 20,
+   "anteil_mit_wirkung": 0.952,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s03",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 1,
+     "woerter_ohne_wirkung": [
+      "dunkle"
+     ]
+    },
+    {
+     "satz": "s04",
+     "inhaltswoerter": 7,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "kind": {
+   "art": "hauptfigur",
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Lena",
+   "hoehe_m": 1.3
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "effekte": [
+     {
+      "art": "wind",
+      "bild0": 114,
+      "bild1": 230,
+      "staerke": 1.0,
+      "ereignis": "e02",
+      "id": "u01"
+     },
+     {
+      "art": "wetter_staerker",
+      "bild0": 114,
+      "bild1": 230,
+      "ereignis": "e03",
+      "id": "u02"
+     }
+    ]
+   },
+   "licht": {
+    "stimmung": "nacht",
+    "innen": false
+   },
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 230,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "text": "Lena stand im verschneiten Hof vor dem Stall.",
+     "bild0": 1,
+     "bild1": 113,
+     "dauer_s": 3.767
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "text": "Der Wind heulte, und der Schnee fiel immer dichter.",
+     "bild0": 114,
+     "bild1": 230,
+     "dauer_s": 3.9
+    }
+   ],
+   "stellprobe": {
+    "kind": {
+     "x": -3.2,
+     "tiefe": 0.0,
+     "blick": 1,
+     "sichtbar_ab": 1
+    }
+   },
+   "bewegungen": [],
+   "ausdruecke": [],
+   "blicke": [],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 113,
+     "groesse": "totale",
+     "ziel": "ort",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": {
+      "x0": -4.8,
+      "x1": -1.6,
+      "z0": 0.0,
+      "z1": 3.6
+     },
+     "beat": 0,
+     "grund": "Beginn der Szene: der Schauplatz",
+     "bewegung": "push_in",
+     "tempo_pct_s": 1.59,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 114,
+     "bild1": 230,
+     "groesse": "totale",
+     "ziel": "ort",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": {
+      "x0": -4.8,
+      "x1": -1.6,
+      "z0": 0.0,
+      "z1": 3.6
+     },
+     "beat": 1,
+     "grund": "der Satz beschreibt die Umgebung (schnee, wind): Totale, die sie zeigt",
+     "bewegung": "push_in",
+     "tempo_pct_s": 1.59,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 0,
+     "bild": 1,
+     "t": 0.0,
+     "art": "atmo",
+     "name": "winter_nacht"
+    },
+    {
+     "id": "t02",
+     "beat": 1,
+     "bild": 118,
+     "t": 3.9,
+     "art": "wind_heulen",
+     "ereignis": "e02"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 113,
+     "text": "Lena stand im verschneiten Hof vor dem Stall."
+    },
+    {
+     "bild0": 114,
+     "bild1": 230,
+     "text": "Der Wind heulte, und der Schnee fiel immer dichter."
+    }
+   ],
+   "planhinweise": []
+  },
+  {
+   "id": "sz02",
+   "ort": "gasse_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "effekte": [
+     {
+      "art": "nebel",
+      "bild0": 231,
+      "bild1": 487,
+      "rampen": [
+       [
+        231,
+        348,
+        0.5,
+        0.7
+       ]
+      ],
+      "ereignis": "e05",
+      "id": "u01"
+     },
+     {
+      "art": "ferngewitter",
+      "bilder": [
+       330,
+       388
+      ],
+      "ereignis": "e06",
+      "id": "u02"
+     }
+    ]
+   },
+   "licht": {
+    "stimmung": "nacht",
+    "innen": false
+   },
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 231,
+   "bild1": 487,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s03",
+     "text": "Später ging Lena durch die dunkle Gasse.",
+     "bild0": 231,
+     "bild1": 317,
+     "dauer_s": 2.9
+    },
+    {
+     "id": "b02",
+     "satz": "s04",
+     "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+     "bild0": 318,
+     "bild1": 487,
+     "dauer_s": 5.667
+    }
+   ],
+   "stellprobe": {
+    "kind": {
+     "x": -1.407,
+     "tiefe": 0.0,
+     "blick": 1,
+     "sichtbar_ab": 231
+    }
+   },
+   "bewegungen": [
+    {
+     "id": "m01",
+     "beat": 0,
+     "figur": "kind",
+     "art": "gehen",
+     "bild0": 235,
+     "bild1": 317,
+     "x0": -1.407,
+     "x1": -0.593,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e04",
+     "richtung": "rechts",
+     "abgang": false,
+     "blick": 1,
+     "verschwindet": null
+    }
+   ],
+   "ausdruecke": [],
+   "blicke": [],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 231,
+     "bild1": 317,
+     "groesse": "totale",
+     "ziel": "kind",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": null,
+     "beat": 0,
+     "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+     "bewegung": "verfolgung",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 0,
+     "luft": 1.0
+    },
+    {
+     "nr": 2,
+     "bild0": 318,
+     "bild1": 487,
+     "groesse": "totale",
+     "ziel": "ort",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": {
+      "x0": -2.19,
+      "x1": 1.01,
+      "z0": 0.0,
+      "z1": 3.6
+     },
+     "beat": 1,
+     "grund": "der Satz beschreibt die Umgebung (gewitter, nebel): Totale, die sie zeigt",
+     "bewegung": "push_in",
+     "tempo_pct_s": 1.59,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 0,
+     "bild": 231,
+     "t": 7.667,
+     "art": "atmo",
+     "name": "nacht_gasse"
+    },
+    {
+     "id": "t02",
+     "beat": 1,
+     "bild": 340,
+     "t": 11.3,
+     "art": "donner_fern",
+     "ereignis": "e06"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 231,
+     "bild1": 317,
+     "text": "Später ging Lena durch die dunkle Gasse."
+    },
+    {
+     "bild0": 318,
+     "bild1": 487,
+     "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter."
+    }
+   ],
+   "planhinweise": []
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "dauer_s": 16.236,
+  "stimme": "de_DE-thorsten-medium",
+  "herkunft": {
+   "text": 8,
+   "vorgabe": 0,
+   "annahme": 3,
+   "stil": 0,
+   "regel": 17,
+   "korrektur": 0
+  }
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Mensch im Text: Lena",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.outfit",
+   "wert": "klassik",
+   "herkunft": "annahme",
+   "grund": "der Text beschreibt keine Kleidung; Outfit nach dem ersten Schauplatz",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ort",
+   "wert": "winterhof_nacht",
+   "herkunft": "text",
+   "grund": "Ortswort im Text (stark)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "regel",
+   "grund": "Produktionsstandard der Umgebungsbewegung",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].ort",
+   "wert": "gasse_nacht",
+   "herkunft": "text",
+   "grund": "Ortswort im Text (stark)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "regel",
+   "grund": "Produktionsstandard der Umgebungsbewegung",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.kind.x",
+   "wert": -3.2,
+   "herkunft": "text",
+   "grund": "Text: vor haus",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].stellprobe.kind.x",
+   "wert": -1.407,
+   "herkunft": "regel",
+   "grund": "Grundplatz der Hauptfigur auf diesem Schauplatz",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].bewegungen[m01].art",
+   "wert": "gehen",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].bewegungen[m01].richtung",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "Beginn der Szene: der Schauplatz",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "ort",
+   "herkunft": "regel",
+   "grund": "Beginn der Szene: der Schauplatz",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "Beginn der Szene: der Schauplatz (Tempo 1.6 %/s aus dem Stilprofil)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "der Satz beschreibt die Umgebung (schnee, wind): Totale, die sie zeigt",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "ort",
+   "herkunft": "regel",
+   "grund": "der Satz beschreibt die Umgebung (schnee, wind): Totale, die sie zeigt",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "der Satz beschreibt die Umgebung (schnee, wind): Totale, die sie zeigt (Tempo 1.6 %/s aus dem Stilprofil)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[1].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[1].bewegung",
+   "wert": "verfolgung",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[2].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "der Satz beschreibt die Umgebung (gewitter, nebel): Totale, die sie zeigt",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[2].ziel",
+   "wert": "ort",
+   "herkunft": "regel",
+   "grund": "der Satz beschreibt die Umgebung (gewitter, nebel): Totale, die sie zeigt",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[2].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "der Satz beschreibt die Umgebung (gewitter, nebel): Totale, die sie zeigt (Tempo 1.6 %/s aus dem Stilprofil)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].licht.stimmung",
+   "wert": "nacht",
+   "herkunft": "regel",
+   "grund": "Lichtstimmung des Schauplatzes",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d024",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].umgebung.effekte[u01].art",
+   "wert": "wind",
+   "herkunft": "text",
+   "grund": "Umgebungsereignis e02 im Text",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d025",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].umgebung.effekte[u02].art",
+   "wert": "wetter_staerker",
+   "herkunft": "text",
+   "grund": "Umgebungsereignis e03 im Text",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d026",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].licht.stimmung",
+   "wert": "nacht",
+   "herkunft": "regel",
+   "grund": "Lichtstimmung des Schauplatzes",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d027",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].umgebung.effekte[u01].art",
+   "wert": "nebel",
+   "herkunft": "text",
+   "grund": "Umgebungsereignis e05 im Text",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d028",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].umgebung.effekte[u02].art",
+   "wert": "ferngewitter",
+   "herkunft": "text",
+   "grund": "Umgebungsereignis e06 im Text",
+   "satz": "s04",
+   "ersetzt": null
+  }
+ ],
+ "musik": {
+  "spannung": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.05,
+    0.5
+   ],
+   [
+    7.67,
+    0.45
+   ],
+   [
+    16.24,
+    0.6
+   ]
+  ],
+  "erklaerung": "aus dem Inhalt: Auftritt, Naeherkommen, Drohung heben die Spannung; Stille vor einem Geraeusch ohne Quelle senkt sie"
+ },
+ "korrekturen": {
+  "bildausschnitt": {},
+  "verlauf": [
+   {
+    "runde": 1,
+    "fehler": 0,
+    "hinweise": 0,
+    "regeln": []
+   }
+  ]
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s03"
+   },
+   "text": "szenen[sz02].bewegungen[m01].art = gehen: der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "Zeit- oder Ursachenwort 'Später' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Später"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "ohne Wirkung: dunkle („Später ging Lena durch die dunkle Gasse.“)",
+   "messwert": {
+    "woerter": [
+     "dunkle"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "ton.verstaendlichkeit",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/verstaendlichkeit.py",
+   "ort": {},
+   "text": "die Spracherkennung versteht in der Mischung 92 % der Woerter (rohe Stimme: 86 %); Abweichungen: [{'soll': 'stall', 'gehoert': 'stahl'}, {'soll': 'dichter', 'gehoert': 'dicht der'}, {'soll': 'grollte', 'gehoert': 'kräute'}]",
+   "messwert": {
+    "anteil_mischung": 0.919,
+    "anteil_stimme": 0.865
+   },
+   "grenze": ">= 95 %",
+   "ursache": "seltene Woerter oder Aussprache der Stimme – nicht die Mischung",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "ton.hoerpruefung_fehlt",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "studio/kern/kette.py",
+   "ort": {},
+   "text": "kein Mensch hat Stimme, Musik und Geraeusche gehoert – Lautheit, Einsatz und Verstaendlichkeit sind gemessen, der Klang ist ungeprueft",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

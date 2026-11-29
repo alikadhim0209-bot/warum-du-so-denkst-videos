@@ -1,0 +1,298 @@
+{
+ "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+ "saetze": [
+  {
+   "id": "s01",
+   "absatz": 0,
+   "text": "Jonas ging abends allein die Dorfstraße entlang."
+  },
+  {
+   "id": "s02",
+   "absatz": 0,
+   "text": "Plötzlich trat der Krampus aus dem Schatten."
+  },
+  {
+   "id": "s03",
+   "absatz": 0,
+   "text": "Jonas erschrak und rannte davon."
+  },
+  {
+   "id": "s04",
+   "absatz": 0,
+   "text": "Erst an der Laterne blieb er stehen und keuchte."
+  }
+ ],
+ "wesen": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "genus": "m",
+   "nennungen": 1
+  },
+  "kind": {
+   "art": "mensch",
+   "name": "Jonas",
+   "genus": "m",
+   "nennungen": 2
+  }
+ },
+ "ereignisse": [
+  {
+   "id": "e01",
+   "satz": "s01",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "gehen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     40,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "satz": "s02",
+   "folge": 0,
+   "typ": "auftritt",
+   "art": "hervor",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": {
+    "relation": "aus",
+    "ding": "schatten"
+   },
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     10,
+     14
+    ],
+    [
+     19,
+     26
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     35,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "e03",
+   "satz": "s03",
+   "folge": 0,
+   "typ": "gefuehl",
+   "art": "entsetzt",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "satz": "s03",
+   "folge": 1,
+   "typ": "bewegung",
+   "art": "rennen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": {
+    "relation": "weg",
+    "zu": null
+   },
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     19,
+     25
+    ],
+    [
+     26,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "e05",
+   "satz": "s04",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "anhalten",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "an",
+    "ding": "laterne"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     5,
+     7
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     29,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "e06",
+   "satz": "s04",
+   "folge": 1,
+   "typ": "gefuehl",
+   "art": "keuchen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     40,
+     47
+    ]
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "satz": "s01",
+   "ort": "dorfstrasse_nacht",
+   "wort": "Dorfstraße",
+   "stark": true,
+   "beleg": [
+    29,
+    39
+   ]
+  },
+  {
+   "satz": "s04",
+   "ort": "dorfstrasse_nacht",
+   "wort": "Laterne",
+   "stark": false,
+   "beleg": [
+    12,
+    19
+   ]
+  }
+ ],
+ "zeit": "nacht",
+ "offen": []
+}

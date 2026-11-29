@@ -1,0 +1,45 @@
+{
+ "dauer_s": 13.99,
+ "tonart": "A",
+ "bett_db_unter_stimme": 9.0,
+ "bassanteil": 0.558,
+ "stereobreite": 0.55,
+ "lufs": -16.6,
+ "schlussblende_s": 0.7,
+ "spannung": [
+  [
+   0.0,
+   0.5
+  ],
+  [
+   0.05,
+   0.5
+  ],
+  [
+   2.33,
+   0.5
+  ],
+  [
+   2.93,
+   0.85
+  ],
+  [
+   5.77,
+   1.0
+  ],
+  [
+   8.33,
+   1.0
+  ],
+  [
+   8.93,
+   0.85
+  ],
+  [
+   13.99,
+   0.85
+  ]
+ ],
+ "erklaerung": "studio/kern/kette.py: Spannungskurve aus dem Inhalt (aus dem Inhalt: Auftritt, Naeherkommen, Drohung heben die Spannung; Stille vor einem Geraeusch ohne Quelle senkt sie)",
+ "effekt_db": {}
+}

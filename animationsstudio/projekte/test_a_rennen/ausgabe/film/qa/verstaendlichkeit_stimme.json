@@ -1,0 +1,13 @@
+{
+ "ton": "stimme.wav",
+ "woerter": 28,
+ "richtig_erkannt": 27,
+ "anteil": 0.964,
+ "gehoert": "Jonas ging abends allein die Dorfstraße entlang. Plötzlich trat der Krampoos aus dem Schatten. Jonas erschrak und rannte davon. Erst an der Laterne blieb er stehen und keuchte.",
+ "abweichungen": [
+  {
+   "soll": "krampus",
+   "gehoert": "krampoos"
+  }
+ ]
+}

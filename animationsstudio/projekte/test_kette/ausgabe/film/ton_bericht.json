@@ -1,0 +1,92 @@
+{
+ "dauer_s": 13.745,
+ "effekte": {
+  "schritt_weich": 4,
+  "auftritt": 1,
+  "stampfen": 4,
+  "bruellen": 1,
+  "klopfen": 1
+ },
+ "atmo": [
+  {
+   "t": 0.0,
+   "name": "winter_nacht"
+  },
+  {
+   "t": 7.467,
+   "name": "zimmer_nacht"
+  }
+ ],
+ "bett": {
+  "bassanteil_roh": 0.968,
+  "bassanteil_gemischt": 0.558,
+  "spannung": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.05,
+    0.5
+   ],
+   [
+    3.07,
+    0.5
+   ],
+   [
+    3.67,
+    0.85
+   ],
+   [
+    6.2,
+    1.0
+   ],
+   [
+    7.47,
+    0.45
+   ],
+   [
+    10.23,
+    0.45
+   ],
+   [
+    10.83,
+    0.85
+   ],
+   [
+    11.57,
+    0.3
+   ],
+   [
+    13.74,
+    0.6
+   ]
+  ]
+ },
+ "stimme_ueber_begleitung_db": {
+  "band": "300-3400 Hz, je Wort",
+  "median": 12.5,
+  "schwaechstes_wort": [
+   5.2,
+   "der",
+   4.125
+  ],
+  "woerter_unter_6_db": [
+   [
+    5.2,
+    "der",
+    4.125
+   ],
+   [
+    5.4,
+    "Krampus",
+    4.245
+   ]
+  ]
+ },
+ "lufs": -16.6,
+ "lautheitsumfang_lu": 2.8,
+ "spitze_dbtp": -1.5,
+ "stereo_korrelation": 0.982,
+ "effekte_gesamt": 11
+}

@@ -1,0 +1,186 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 13.745,
+ "sprechende_s": 12.155,
+ "woerter_gesamt": 26,
+ "woerter_pro_min": 133.8,
+ "woerter_von_der_erkennung_bestaetigt": 26,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Mia ging langsam über den verschneiten Hof.",
+   "start": 0.5,
+   "ende": 2.675,
+   "pause_s": 0.79,
+   "marke": "s01",
+   "gehoert": "Mia ging langsam über den verschneiten Hof.",
+   "woerter": [
+    {
+     "wort": "Mia",
+     "start": 0.5,
+     "ende": 0.76
+    },
+    {
+     "wort": "ging",
+     "start": 0.76,
+     "ende": 1.04
+    },
+    {
+     "wort": "langsam",
+     "start": 1.04,
+     "ende": 1.32
+    },
+    {
+     "wort": "über",
+     "start": 1.32,
+     "ende": 1.6
+    },
+    {
+     "wort": "den",
+     "start": 1.6,
+     "ende": 1.7
+    },
+    {
+     "wort": "verschneiten",
+     "start": 1.7,
+     "ende": 2.24
+    },
+    {
+     "wort": "Hof",
+     "start": 2.24,
+     "ende": 2.48
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Da stampfte der Krampus heran und brüllte.",
+   "start": 3.465,
+   "ende": 6.183,
+   "pause_s": 1.29,
+   "marke": "s02",
+   "gehoert": "Da stampfte der Krampus heran und brüllte.",
+   "woerter": [
+    {
+     "wort": "Da",
+     "start": 3.465,
+     "ende": 3.605
+    },
+    {
+     "wort": "stampfte",
+     "start": 3.605,
+     "ende": 4.125
+    },
+    {
+     "wort": "der",
+     "start": 4.125,
+     "ende": 4.245
+    },
+    {
+     "wort": "Krampus",
+     "start": 4.245,
+     "ende": 4.725
+    },
+    {
+     "wort": "heran",
+     "start": 4.725,
+     "ende": 5.165
+    },
+    {
+     "wort": "und",
+     "start": 5.165,
+     "ende": 5.485
+    },
+    {
+     "wort": "brüllte",
+     "start": 5.485,
+     "ende": 6.045
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Später lag Mia in ihrem Zimmer im Bett.",
+   "start": 7.473,
+   "ende": 9.792,
+   "pause_s": 0.79,
+   "marke": "s03",
+   "gehoert": "Später lag Mia in ihrem Zimmer im Bett.",
+   "woerter": [
+    {
+     "wort": "Später",
+     "start": 7.473,
+     "ende": 7.913
+    },
+    {
+     "wort": "lag",
+     "start": 7.913,
+     "ende": 8.173
+    },
+    {
+     "wort": "Mia",
+     "start": 8.173,
+     "ende": 8.473
+    },
+    {
+     "wort": "in",
+     "start": 8.473,
+     "ende": 8.713
+    },
+    {
+     "wort": "ihrem",
+     "start": 8.713,
+     "ende": 8.913
+    },
+    {
+     "wort": "Zimmer",
+     "start": 8.913,
+     "ende": 9.253
+    },
+    {
+     "wort": "im",
+     "start": 9.253,
+     "ende": 9.453
+    },
+    {
+     "wort": "Bett",
+     "start": 9.453,
+     "ende": 9.613
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Etwas klopfte ans Fenster.",
+   "start": 10.582,
+   "ende": 12.155,
+   "pause_s": 0.79,
+   "marke": "s04",
+   "gehoert": "Etwas klopfte ans Fenster.",
+   "woerter": [
+    {
+     "wort": "Etwas",
+     "start": 10.582,
+     "ende": 10.902
+    },
+    {
+     "wort": "klopfte",
+     "start": 10.902,
+     "ende": 11.342
+    },
+    {
+     "wort": "ans",
+     "start": 11.342,
+     "ende": 11.482
+    },
+    {
+     "wort": "Fenster",
+     "start": 11.482,
+     "ende": 11.942
+    }
+   ]
+  }
+ ]
+}

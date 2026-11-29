@@ -1,0 +1,33 @@
+{
+ "ton": "stimme.wav",
+ "woerter": 91,
+ "richtig_erkannt": 83,
+ "anteil": 0.912,
+ "gehoert": "Es war ein heißer Mittag und Mia lief allein durch das Kornfeld. Plötzlich stand eine Frau in Weiß zwischen den Ehren, die Mittagsfrau. Sie hob ihre Sichel und lauerte. Mia erschrak und rannte davon. In der Nacht schneide es auf dem Hof. Ketten rasselten im Dunkeln. Der Kramppos stampfte durch den Schnee und brüllte. Mia druckte sich hinter den Zaun und zitterte vor Angst. Später lag Mia in ihrem Zimmer im Bett, etwas klopfte ans Fenster. Eine riesige Rabbe sah herein, der Nachtgrab. Mia hielt den Atem an und wich zurück.",
+ "abweichungen": [
+  {
+   "soll": "ähren",
+   "gehoert": "ehren"
+  },
+  {
+   "soll": "schneite",
+   "gehoert": "schneide"
+  },
+  {
+   "soll": "krampus",
+   "gehoert": "kramppos"
+  },
+  {
+   "soll": "duckte",
+   "gehoert": "druckte"
+  },
+  {
+   "soll": "ein riesiger rabe",
+   "gehoert": "eine riesige rabbe"
+  },
+  {
+   "soll": "nachtkrapp",
+   "gehoert": "nachtgrab"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "ton": "stimme.wav",
+ "woerter": 17,
+ "richtig_erkannt": 17,
+ "anteil": 1.0,
+ "gehoert": "Der Krampus trat hinter dem Haus hervor. Das Kind bemerkte ihn und rannte panisch nach links davon.",
+ "abweichungen": []
+}

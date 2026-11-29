@@ -1,0 +1,365 @@
+{
+ "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+ "saetze": [
+  {
+   "id": "s01",
+   "absatz": 0,
+   "text": "Tom ging durch die enge Gasse."
+  },
+  {
+   "id": "s02",
+   "absatz": 0,
+   "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette."
+  },
+  {
+   "id": "s03",
+   "absatz": 0,
+   "text": "Tom wich zurück."
+  },
+  {
+   "id": "s04",
+   "absatz": 0,
+   "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an."
+  }
+ ],
+ "wesen": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "genus": "m",
+   "nennungen": 1
+  },
+  "nachtkrapp": {
+   "art": "monster",
+   "monster": "Nachtkrapp",
+   "genus": "m",
+   "nennungen": 1
+  },
+  "kind": {
+   "art": "mensch",
+   "name": "Tom",
+   "genus": "m",
+   "nennungen": 2
+  }
+ },
+ "ereignisse": [
+  {
+   "id": "e01",
+   "satz": "s01",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "gehen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     24,
+     29
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "satz": "s02",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "stampfen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": {
+    "relation": "hin",
+    "zu": "kind"
+   },
+   "lage": {
+    "relation": "vor",
+    "zu": "kind"
+   },
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     21,
+     28
+    ],
+    [
+     29,
+     34
+    ]
+   ]
+  },
+  {
+   "id": "e03",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "geste",
+   "art": "rasseln",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "kette",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     39,
+     47
+    ],
+    [
+     48,
+     51
+    ],
+    [
+     56,
+     61
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "geraeusch",
+   "art": "kette",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "kette",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     39,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "e05",
+   "satz": "s03",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "zurueck",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     9,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "e06",
+   "satz": "s04",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "fliegen",
+   "wer": "nachtkrapp",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": {
+    "relation": "hinter",
+    "zu": "kind"
+   },
+   "von": null,
+   "nach": {
+    "relation": "auf",
+    "ding": "haus"
+   },
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     3,
+     12
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     28,
+     38
+    ],
+    [
+     39,
+     42
+    ],
+    [
+     47,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "e07",
+   "satz": "s04",
+   "folge": 1,
+   "typ": "wahrnehmung",
+   "art": "starren",
+   "wer": "nachtkrapp",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "kind",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     57,
+     64
+    ],
+    [
+     65,
+     68
+    ],
+    [
+     69,
+     71
+    ]
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "satz": "s01",
+   "ort": "gasse_nacht",
+   "wort": "Gasse",
+   "stark": true,
+   "beleg": [
+    24,
+    29
+   ]
+  },
+  {
+   "satz": "s04",
+   "ort": "gasse_nacht",
+   "wort": "Mauer",
+   "stark": false,
+   "beleg": [
+    47,
+    52
+   ]
+  }
+ ],
+ "zeit": null,
+ "offen": []
+}

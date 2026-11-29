@@ -1,0 +1,343 @@
+{
+ "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+ "saetze": [
+  {
+   "id": "s01",
+   "absatz": 0,
+   "text": "Mia ging langsam über den verschneiten Hof."
+  },
+  {
+   "id": "s02",
+   "absatz": 0,
+   "text": "Da stampfte der Krampus heran und brüllte."
+  },
+  {
+   "id": "s03",
+   "absatz": 1,
+   "text": "Später lag Mia in ihrem Zimmer im Bett."
+  },
+  {
+   "id": "s04",
+   "absatz": 1,
+   "text": "Etwas klopfte ans Fenster."
+  }
+ ],
+ "wesen": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "genus": "m",
+   "nennungen": 1
+  },
+  "kind": {
+   "art": "mensch",
+   "name": "Mia",
+   "genus": null,
+   "nennungen": 2
+  }
+ },
+ "ereignisse": [
+  {
+   "id": "e01",
+   "satz": "s01",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "gehen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [
+    "langsam"
+   ],
+   "tempo": -1,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     39,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "satz": "s02",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "stampfen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": {
+    "relation": "hin",
+    "zu": null
+   },
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     3,
+     11
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     24,
+     29
+    ]
+   ]
+  },
+  {
+   "id": "e03",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "sprechen",
+   "art": "bruellen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     34,
+     41
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "geraeusch",
+   "art": "bruellen",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     34,
+     41
+    ]
+   ]
+  },
+  {
+   "id": "e05",
+   "satz": "s03",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "liegen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "in",
+    "ding": "bett"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     7,
+     10
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     31,
+     33
+    ],
+    [
+     34,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "e06",
+   "satz": "s04",
+   "folge": 0,
+   "typ": "geraeusch",
+   "art": "klopfen",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "an",
+    "ding": "fenster"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     18,
+     25
+    ]
+   ],
+   "vermutlich": "krampus"
+  }
+ ],
+ "orte": [
+  {
+   "satz": "s01",
+   "ort": "winterhof_nacht",
+   "wort": "verschneiten",
+   "stark": false,
+   "beleg": [
+    26,
+    38
+   ]
+  },
+  {
+   "satz": "s01",
+   "ort": "winterhof_nacht",
+   "wort": "Hof",
+   "stark": true,
+   "beleg": [
+    39,
+    42
+   ]
+  },
+  {
+   "satz": "s03",
+   "ort": "kinderzimmer_nacht",
+   "wort": "Zimmer",
+   "stark": true,
+   "beleg": [
+    24,
+    30
+   ]
+  },
+  {
+   "satz": "s03",
+   "ort": "kinderzimmer_nacht",
+   "wort": "Bett",
+   "stark": true,
+   "beleg": [
+    34,
+    38
+   ]
+  },
+  {
+   "satz": "s04",
+   "ort": "kinderzimmer_nacht",
+   "wort": "Fenster",
+   "stark": false,
+   "beleg": [
+    18,
+    25
+   ]
+  }
+ ],
+ "zeit": null,
+ "offen": []
+}

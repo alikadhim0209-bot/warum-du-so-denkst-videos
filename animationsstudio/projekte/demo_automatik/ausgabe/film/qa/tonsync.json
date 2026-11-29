@@ -1,0 +1,239 @@
+{
+ "projekt": "film_demo_automatik",
+ "spur": "spuren/effekte.wav",
+ "regel": "ok >= 6 dB, schwach >= 3 dB Anstieg im Fenster -0,05 … +0,15 s (langsame Klaenge +0,35 s)",
+ "ereignisse": 28,
+ "ok": 24,
+ "schwach": 2,
+ "fehlt": 0,
+ "ueberlagert": 2,
+ "einsatz_median_s": -0.002,
+ "einsatz_max_s": 0.065,
+ "ergebnis": "bestanden mit Hinweisen",
+ "zeilen": [
+  {
+   "t_soll": 0.867,
+   "bild": 27,
+   "art": "schritt_weich",
+   "einsatz_s": null,
+   "anstieg_db": 3.7,
+   "urteil": "schwach"
+  },
+  {
+   "t_soll": 1.6,
+   "bild": 49,
+   "art": "schritt_weich",
+   "einsatz_s": null,
+   "anstieg_db": 5.5,
+   "urteil": "schwach"
+  },
+  {
+   "t_soll": 2.3,
+   "bild": 70,
+   "art": "schritt_weich",
+   "einsatz_s": 0.0,
+   "anstieg_db": 6.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.0,
+   "bild": 91,
+   "art": "schritt_weich",
+   "einsatz_s": 0.0,
+   "anstieg_db": 14.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.733,
+   "bild": 113,
+   "art": "schritt_weich",
+   "einsatz_s": -0.003,
+   "anstieg_db": 18.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 4.433,
+   "bild": 134,
+   "art": "schritt_weich",
+   "einsatz_s": -0.003,
+   "anstieg_db": 27.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 4.967,
+   "bild": 150,
+   "art": "schritt_weich",
+   "einsatz_s": -0.002,
+   "anstieg_db": 157.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 5.133,
+   "bild": 155,
+   "art": "auftritt",
+   "einsatz_s": -0.048,
+   "anstieg_db": 140.3,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 13.5,
+   "bild": 406,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.005,
+   "anstieg_db": 153.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 13.867,
+   "bild": 417,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.002,
+   "anstieg_db": 57.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 14.233,
+   "bild": 428,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.003,
+   "anstieg_db": 58.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 14.6,
+   "bild": 439,
+   "art": "schritt_lauf",
+   "einsatz_s": 0.0,
+   "anstieg_db": 55.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 14.967,
+   "bild": 450,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.002,
+   "anstieg_db": 56.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 15.333,
+   "bild": 461,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.003,
+   "anstieg_db": 55.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 18.5,
+   "bild": 556,
+   "art": "kette",
+   "einsatz_s": 0.065,
+   "anstieg_db": 142.3,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 20.567,
+   "bild": 618,
+   "art": "auftritt",
+   "einsatz_s": -0.002,
+   "anstieg_db": 141.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 21.167,
+   "bild": 636,
+   "art": "stampfen",
+   "einsatz_s": -0.042,
+   "anstieg_db": 12.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 21.233,
+   "bild": 638,
+   "art": "bruellen",
+   "einsatz_s": -0.048,
+   "anstieg_db": 12.1,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 21.733,
+   "bild": 653,
+   "art": "stampfen",
+   "einsatz_s": 0.022,
+   "anstieg_db": 8.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 22.3,
+   "bild": 670,
+   "art": "stampfen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 11.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 22.9,
+   "bild": 688,
+   "art": "stampfen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 16.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 31.8,
+   "bild": 955,
+   "art": "klopfen",
+   "einsatz_s": -0.005,
+   "anstieg_db": 162.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 33.867,
+   "bild": 1017,
+   "art": "auftritt",
+   "einsatz_s": -0.002,
+   "anstieg_db": 141.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 37.967,
+   "bild": 1140,
+   "art": "schritt_weich",
+   "einsatz_s": -0.002,
+   "anstieg_db": 152.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 38.7,
+   "bild": 1162,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 153.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 39.4,
+   "bild": 1183,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 158.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 40.1,
+   "bild": 1204,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 159.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 40.9,
+   "bild": 1228,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 159.2,
+   "urteil": "ok"
+  }
+ ]
+}

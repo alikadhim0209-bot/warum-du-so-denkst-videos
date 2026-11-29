@@ -1,0 +1,13 @@
+{
+ "ton": "ton.wav",
+ "woerter": 26,
+ "richtig_erkannt": 24,
+ "anteil": 0.923,
+ "gehoert": "Mia ging langsam über den Verschneidenhof. Da stampfte der Krampus heran und brüllte. Später lag Mia in ihrem Zimmer im Bett. Etwas klopfte ans Fenster.",
+ "abweichungen": [
+  {
+   "soll": "verschneiten hof",
+   "gehoert": "verschneidenhof"
+  }
+ ]
+}

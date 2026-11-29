@@ -1,0 +1,599 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 41.026,
+ "sprechende_s": 39.436,
+ "woerter_gesamt": 91,
+ "woerter_pro_min": 140.2,
+ "woerter_von_der_erkennung_bestaetigt": 90,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Es war ein heißer Mittag, und Mia lief allein durch das Kornfeld.",
+   "start": 0.5,
+   "ende": 4.329,
+   "pause_s": 0.79,
+   "marke": "s01",
+   "gehoert": "Es war ein heißer Mittag, und Mia lief allein durch das Kornfeld.",
+   "woerter": [
+    {
+     "wort": "Es",
+     "start": 0.5,
+     "ende": 0.66
+    },
+    {
+     "wort": "war",
+     "start": 0.66,
+     "ende": 0.86
+    },
+    {
+     "wort": "ein",
+     "start": 0.86,
+     "ende": 1.02
+    },
+    {
+     "wort": "heißer",
+     "start": 1.02,
+     "ende": 1.5
+    },
+    {
+     "wort": "Mittag",
+     "start": 1.5,
+     "ende": 1.92
+    },
+    {
+     "wort": "und",
+     "start": 2.24,
+     "ende": 2.3
+    },
+    {
+     "wort": "Mia",
+     "start": 2.3,
+     "ende": 2.6
+    },
+    {
+     "wort": "lief",
+     "start": 2.6,
+     "ende": 2.92
+    },
+    {
+     "wort": "allein",
+     "start": 2.92,
+     "ende": 3.2
+    },
+    {
+     "wort": "durch",
+     "start": 3.2,
+     "ende": 3.4
+    },
+    {
+     "wort": "das",
+     "start": 3.4,
+     "ende": 3.56
+    },
+    {
+     "wort": "Kornfeld",
+     "start": 3.56,
+     "ende": 4.08
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Plötzlich stand eine Frau in Weiß zwischen den Ähren – die Mittagsfrau.",
+   "start": 5.119,
+   "ende": 8.787,
+   "pause_s": 0.79,
+   "marke": "s02",
+   "gehoert": "Plötzlich stand eine Frau in Weiß zwischen den Ähren – die Mittagsfrau.",
+   "woerter": [
+    {
+     "wort": "Plötzlich",
+     "start": 5.119,
+     "ende": 5.459
+    },
+    {
+     "wort": "stand",
+     "start": 5.459,
+     "ende": 5.659
+    },
+    {
+     "wort": "eine",
+     "start": 5.659,
+     "ende": 5.879
+    },
+    {
+     "wort": "Frau",
+     "start": 5.879,
+     "ende": 6.179
+    },
+    {
+     "wort": "in",
+     "start": 6.179,
+     "ende": 6.399
+    },
+    {
+     "wort": "Weiß",
+     "start": 6.399,
+     "ende": 6.739
+    },
+    {
+     "wort": "zwischen",
+     "start": 6.739,
+     "ende": 6.959
+    },
+    {
+     "wort": "den",
+     "start": 6.959,
+     "ende": 7.179
+    },
+    {
+     "wort": "Ähren",
+     "start": 7.179,
+     "ende": 7.539
+    },
+    {
+     "wort": "die",
+     "start": 7.879,
+     "ende": 7.959
+    },
+    {
+     "wort": "Mittagsfrau",
+     "start": 7.959,
+     "ende": 8.659
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Sie hob ihre Sichel und lauerte.",
+   "start": 9.577,
+   "ende": 11.378,
+   "pause_s": 0.79,
+   "marke": "s03",
+   "gehoert": "Sie hob ihre Sichel und lauerte.",
+   "woerter": [
+    {
+     "wort": "Sie",
+     "start": 9.577,
+     "ende": 9.757
+    },
+    {
+     "wort": "hob",
+     "start": 9.757,
+     "ende": 9.957
+    },
+    {
+     "wort": "ihre",
+     "start": 9.957,
+     "ende": 10.177
+    },
+    {
+     "wort": "Sichel",
+     "start": 10.177,
+     "ende": 10.597
+    },
+    {
+     "wort": "und",
+     "start": 10.597,
+     "ende": 10.817
+    },
+    {
+     "wort": "lauerte",
+     "start": 10.817,
+     "ende": 11.237
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Mia erschrak und rannte davon.",
+   "start": 12.168,
+   "ende": 14.252,
+   "pause_s": 1.29,
+   "marke": "s04",
+   "gehoert": "Mia erschrak und rannte davon.",
+   "woerter": [
+    {
+     "wort": "Mia",
+     "start": 12.168,
+     "ende": 12.388
+    },
+    {
+     "wort": "erschrak",
+     "start": 12.388,
+     "ende": 12.948
+    },
+    {
+     "wort": "und",
+     "start": 12.948,
+     "ende": 13.308
+    },
+    {
+     "wort": "rannte",
+     "start": 13.308,
+     "ende": 13.648
+    },
+    {
+     "wort": "davon",
+     "start": 13.648,
+     "ende": 13.948
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "In der Nacht schneite es auf dem Hof.",
+   "start": 15.542,
+   "ende": 17.376,
+   "pause_s": 0.79,
+   "marke": "s05",
+   "gehoert": "In der Nacht schneite es auf dem Hof.",
+   "woerter": [
+    {
+     "wort": "In",
+     "start": 15.542,
+     "ende": 15.662
+    },
+    {
+     "wort": "der",
+     "start": 15.662,
+     "ende": 15.762
+    },
+    {
+     "wort": "Nacht",
+     "start": 15.762,
+     "ende": 16.042
+    },
+    {
+     "wort": "schneite",
+     "start": 16.042,
+     "ende": 16.562
+    },
+    {
+     "wort": "es",
+     "start": 16.562,
+     "ende": 16.722
+    },
+    {
+     "wort": "auf",
+     "start": 16.722,
+     "ende": 16.882
+    },
+    {
+     "wort": "dem",
+     "start": 16.882,
+     "ende": 17.062
+    },
+    {
+     "wort": "Hof",
+     "start": 17.062,
+     "ende": 17.182
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Ketten rasselten im Dunkeln.",
+   "start": 18.166,
+   "ende": 19.786,
+   "pause_s": 0.79,
+   "marke": "s06",
+   "gehoert": "Ketten rasselten im Dunkeln.",
+   "woerter": [
+    {
+     "wort": "Ketten",
+     "start": 18.166,
+     "ende": 18.466
+    },
+    {
+     "wort": "rasselten",
+     "start": 18.466,
+     "ende": 19.026
+    },
+    {
+     "wort": "im",
+     "start": 19.026,
+     "ende": 19.146
+    },
+    {
+     "wort": "Dunkeln",
+     "start": 19.146,
+     "ende": 19.566
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Der Krampus stampfte durch den Schnee und brüllte.",
+   "start": 20.576,
+   "ende": 23.616,
+   "pause_s": 0.79,
+   "marke": "s07",
+   "gehoert": "Der Krampus stampfte durch den Schnee und brüllte.",
+   "woerter": [
+    {
+     "wort": "Der",
+     "start": 20.576,
+     "ende": 20.716
+    },
+    {
+     "wort": "Krampus",
+     "start": 20.716,
+     "ende": 21.376
+    },
+    {
+     "wort": "stampfte",
+     "start": 21.376,
+     "ende": 21.976
+    },
+    {
+     "wort": "durch",
+     "start": 21.976,
+     "ende": 22.096
+    },
+    {
+     "wort": "den",
+     "start": 22.096,
+     "ende": 22.256
+    },
+    {
+     "wort": "Schnee",
+     "start": 22.256,
+     "ende": 22.756
+    },
+    {
+     "wort": "und",
+     "start": 22.756,
+     "ende": 22.936
+    },
+    {
+     "wort": "brüllte",
+     "start": 22.936,
+     "ende": 23.496
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Mia duckte sich hinter den Zaun und zitterte vor Angst.",
+   "start": 24.406,
+   "ende": 27.166,
+   "pause_s": 1.29,
+   "marke": "s08",
+   "gehoert": "Mia druckte sich hinter den Zaun und zitterte vor Angst.",
+   "woerter": [
+    {
+     "wort": "Mia",
+     "start": 24.406,
+     "ende": 24.666
+    },
+    {
+     "wort": "duckte",
+     "start": 24.666,
+     "ende": 25.046
+    },
+    {
+     "wort": "sich",
+     "start": 25.046,
+     "ende": 25.186
+    },
+    {
+     "wort": "hinter",
+     "start": 25.186,
+     "ende": 25.346
+    },
+    {
+     "wort": "den",
+     "start": 25.346,
+     "ende": 25.506
+    },
+    {
+     "wort": "Zaun",
+     "start": 25.506,
+     "ende": 25.926
+    },
+    {
+     "wort": "und",
+     "start": 25.926,
+     "ende": 26.126
+    },
+    {
+     "wort": "zitterte",
+     "start": 26.126,
+     "ende": 26.526
+    },
+    {
+     "wort": "vor",
+     "start": 26.526,
+     "ende": 26.706
+    },
+    {
+     "wort": "Angst",
+     "start": 26.706,
+     "ende": 26.886
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Später lag Mia in ihrem Zimmer im Bett.",
+   "start": 28.456,
+   "ende": 30.692,
+   "pause_s": 0.79,
+   "marke": "s09",
+   "gehoert": "Später lag Mia in ihrem Zimmer im Bett.",
+   "woerter": [
+    {
+     "wort": "Später",
+     "start": 28.456,
+     "ende": 28.936
+    },
+    {
+     "wort": "lag",
+     "start": 28.936,
+     "ende": 29.156
+    },
+    {
+     "wort": "Mia",
+     "start": 29.156,
+     "ende": 29.436
+    },
+    {
+     "wort": "in",
+     "start": 29.436,
+     "ende": 29.636
+    },
+    {
+     "wort": "ihrem",
+     "start": 29.636,
+     "ende": 29.816
+    },
+    {
+     "wort": "Zimmer",
+     "start": 29.816,
+     "ende": 30.156
+    },
+    {
+     "wort": "im",
+     "start": 30.156,
+     "ende": 30.336
+    },
+    {
+     "wort": "Bett",
+     "start": 30.336,
+     "ende": 30.496
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Etwas klopfte ans Fenster.",
+   "start": 31.482,
+   "ende": 33.062,
+   "pause_s": 0.79,
+   "marke": "s10",
+   "gehoert": "Etwas klopfte ans Fenster.",
+   "woerter": [
+    {
+     "wort": "Etwas",
+     "start": 31.482,
+     "ende": 31.822
+    },
+    {
+     "wort": "klopfte",
+     "start": 31.822,
+     "ende": 32.242
+    },
+    {
+     "wort": "ans",
+     "start": 32.242,
+     "ende": 32.382
+    },
+    {
+     "wort": "Fenster",
+     "start": 32.382,
+     "ende": 32.842
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Ein riesiger Rabe sah herein – der Nachtkrapp.",
+   "start": 33.852,
+   "ende": 36.571,
+   "pause_s": 0.79,
+   "marke": "s11",
+   "gehoert": "Ein riesiger Rabe sah herein – der Nachtkrapp.",
+   "woerter": [
+    {
+     "wort": "Ein",
+     "start": 33.852,
+     "ende": 34.052
+    },
+    {
+     "wort": "riesiger",
+     "start": 34.052,
+     "ende": 34.552
+    },
+    {
+     "wort": "Rabe",
+     "start": 34.552,
+     "ende": 34.812
+    },
+    {
+     "wort": "sah",
+     "start": 34.812,
+     "ende": 34.972
+    },
+    {
+     "wort": "herein",
+     "start": 34.972,
+     "ende": 35.452
+    },
+    {
+     "wort": "der",
+     "start": 35.712,
+     "ende": 35.812
+    },
+    {
+     "wort": "Nachtkrapp",
+     "start": 35.812,
+     "ende": 36.432
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Mia hielt den Atem an und wich zurück.",
+   "start": 37.361,
+   "ende": 39.436,
+   "pause_s": 0.79,
+   "marke": "s12",
+   "gehoert": "Mia hielt den Atem an und wich zurück.",
+   "woerter": [
+    {
+     "wort": "Mia",
+     "start": 37.361,
+     "ende": 37.601
+    },
+    {
+     "wort": "hielt",
+     "start": 37.601,
+     "ende": 37.901
+    },
+    {
+     "wort": "den",
+     "start": 37.901,
+     "ende": 38.021
+    },
+    {
+     "wort": "Atem",
+     "start": 38.021,
+     "ende": 38.381
+    },
+    {
+     "wort": "an",
+     "start": 38.381,
+     "ende": 38.561
+    },
+    {
+     "wort": "und",
+     "start": 38.561,
+     "ende": 38.841
+    },
+    {
+     "wort": "wich",
+     "start": 38.841,
+     "ende": 39.001
+    },
+    {
+     "wort": "zurück",
+     "start": 39.001,
+     "ende": 39.201
+    }
+   ]
+  }
+ ]
+}

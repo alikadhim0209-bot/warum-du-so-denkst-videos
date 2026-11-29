@@ -1,0 +1,173 @@
+{
+ "szene": "sz01",
+ "ort": "dorfstrasse_nacht",
+ "bild0": 1,
+ "bild1": 259,
+ "figuren": {
+  "kind": "RG_Erzaehler",
+  "krampus": "RG_Krampus"
+ },
+ "ereignisse": [
+  {
+   "id": "t01",
+   "beat": 0,
+   "bild": 1,
+   "t": 0.0,
+   "art": "atmo",
+   "name": "nacht_dorf"
+  },
+  {
+   "id": "t02",
+   "beat": 0,
+   "bild": 1,
+   "t": 0.0,
+   "art": "auftritt",
+   "figur": "krampus",
+   "quelle": "Auftritt eines Monsters"
+  },
+  {
+   "bild": 20,
+   "t": 0.633,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 39,
+   "t": 1.267,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 57,
+   "t": 1.867,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 76,
+   "t": 2.5,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 94,
+   "t": 3.1,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 113,
+   "t": 3.733,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 163,
+   "t": 5.4,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 173,
+   "t": 5.733,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 183,
+   "t": 6.067,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 193,
+   "t": 6.4,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 204,
+   "t": 6.767,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 214,
+   "t": 7.1,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 224,
+   "t": 7.433,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 234,
+   "t": 7.767,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 245,
+   "t": 8.133,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 255,
+   "t": 8.467,
+   "art": "schritt_lauf",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  }
+ ]
+}

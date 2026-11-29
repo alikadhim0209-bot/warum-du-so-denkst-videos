@@ -1,0 +1,214 @@
+{
+ "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+ "saetze": [
+  {
+   "id": "s01",
+   "absatz": 0,
+   "text": "Der Krampus trat hinter dem Haus hervor."
+  },
+  {
+   "id": "s02",
+   "absatz": 0,
+   "text": "Das Kind bemerkte ihn und rannte panisch nach links davon."
+  }
+ ],
+ "wesen": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "genus": "m",
+   "nennungen": 1
+  },
+  "kind": {
+   "art": "mensch",
+   "name": null,
+   "genus": "n",
+   "nennungen": 1,
+   "umschreibung": "Kind"
+  }
+ },
+ "ereignisse": [
+  {
+   "id": "e01",
+   "satz": "s01",
+   "folge": 0,
+   "typ": "auftritt",
+   "art": "hervor",
+   "wer": "krampus",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": {
+    "relation": "hinter",
+    "ding": "haus"
+   },
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     4,
+     11
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     33,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "satz": "s02",
+   "folge": 0,
+   "typ": "wahrnehmung",
+   "art": "bemerken",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "krampus",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     4,
+     8
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     18,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "e03",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "gefuehl",
+   "art": "entsetzt",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     33,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "bewegung",
+   "art": "rennen",
+   "wer": "kind",
+   "richtung": "links",
+   "von_seite": null,
+   "seite": null,
+   "bezug": {
+    "relation": "weg",
+    "zu": null
+   },
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [
+    "panisch"
+   ],
+   "tempo": 2,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     26,
+     32
+    ],
+    [
+     33,
+     40
+    ],
+    [
+     41,
+     45
+    ],
+    [
+     46,
+     51
+    ],
+    [
+     52,
+     57
+    ]
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "satz": "s01",
+   "ort": "dorfstrasse_nacht",
+   "wort": "Haus",
+   "stark": false,
+   "beleg": [
+    28,
+    32
+   ]
+  }
+ ],
+ "zeit": null,
+ "offen": []
+}

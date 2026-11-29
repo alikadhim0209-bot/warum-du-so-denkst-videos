@@ -1,0 +1,151 @@
+{
+ "projekt": "film_test_d_beispielsatz",
+ "spur": "spuren/effekte.wav",
+ "regel": "ok >= 6 dB, schwach >= 3 dB Anstieg im Fenster -0,05 … +0,15 s (langsame Klaenge +0,35 s)",
+ "ereignisse": 17,
+ "ok": 17,
+ "schwach": 0,
+ "fehlt": 0,
+ "ueberlagert": 0,
+ "einsatz_median_s": -0.002,
+ "einsatz_max_s": 0.003,
+ "ergebnis": "bestanden",
+ "zeilen": [
+  {
+   "t_soll": 0.0,
+   "bild": 1,
+   "art": "auftritt",
+   "einsatz_s": 0.0,
+   "anstieg_db": 57.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 0.633,
+   "bild": 20,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 6.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 1.267,
+   "bild": 39,
+   "art": "stampfen",
+   "einsatz_s": 0.003,
+   "anstieg_db": 14.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 1.867,
+   "bild": 57,
+   "art": "stampfen",
+   "einsatz_s": -0.042,
+   "anstieg_db": 15.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.5,
+   "bild": 76,
+   "art": "stampfen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 17.0,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.1,
+   "bild": 94,
+   "art": "stampfen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 18.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.733,
+   "bild": 113,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 13.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 5.4,
+   "bild": 163,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.005,
+   "anstieg_db": 153.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 5.733,
+   "bild": 173,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.003,
+   "anstieg_db": 46.6,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 6.067,
+   "bild": 183,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.002,
+   "anstieg_db": 45.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 6.4,
+   "bild": 193,
+   "art": "schritt_lauf",
+   "einsatz_s": 0.0,
+   "anstieg_db": 46.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 6.767,
+   "bild": 204,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.002,
+   "anstieg_db": 58.0,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 7.1,
+   "bild": 214,
+   "art": "schritt_lauf",
+   "einsatz_s": 0.0,
+   "anstieg_db": 46.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 7.433,
+   "bild": 224,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.003,
+   "anstieg_db": 46.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 7.767,
+   "bild": 234,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.002,
+   "anstieg_db": 45.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 8.133,
+   "bild": 245,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.003,
+   "anstieg_db": 55.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 8.467,
+   "bild": 255,
+   "art": "schritt_lauf",
+   "einsatz_s": -0.002,
+   "anstieg_db": 45.6,
+   "urteil": "ok"
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "projekt": "film_test_c_zwei_monster",
+ "spur": "spuren/effekte.wav",
+ "regel": "ok >= 6 dB, schwach >= 3 dB Anstieg im Fenster -0,05 … +0,15 s (langsame Klaenge +0,35 s)",
+ "ereignisse": 32,
+ "ok": 18,
+ "schwach": 1,
+ "fehlt": 0,
+ "ueberlagert": 13,
+ "einsatz_median_s": -0.003,
+ "einsatz_max_s": 0.002,
+ "ergebnis": "bestanden mit Hinweisen",
+ "zeilen": [
+  {
+   "t_soll": 1.033,
+   "bild": 32,
+   "art": "schritt_weich",
+   "einsatz_s": null,
+   "anstieg_db": 4.2,
+   "urteil": "schwach"
+  },
+  {
+   "t_soll": 1.867,
+   "bild": 57,
+   "art": "schritt_weich",
+   "einsatz_s": -0.042,
+   "anstieg_db": 14.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.533,
+   "bild": 77,
+   "art": "schritt_weich",
+   "einsatz_s": -0.003,
+   "anstieg_db": 17.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 2.733,
+   "bild": 83,
+   "art": "auftritt",
+   "einsatz_s": null,
+   "anstieg_db": 3.2,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 3.4,
+   "bild": 103,
+   "art": "kette",
+   "einsatz_s": -0.04,
+   "anstieg_db": 9.4,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 3.433,
+   "bild": 104,
+   "art": "stampfen",
+   "einsatz_s": 0.007,
+   "anstieg_db": 9.4,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 4.133,
+   "bild": 125,
+   "art": "stampfen",
+   "einsatz_s": 0.002,
+   "anstieg_db": 10.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 4.833,
+   "bild": 146,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 21.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 5.533,
+   "bild": 167,
+   "art": "stampfen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 21.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 7.6,
+   "bild": 229,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 153.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 8.633,
+   "bild": 260,
+   "art": "schritt_weich",
+   "einsatz_s": -0.003,
+   "anstieg_db": 157.0,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 8.733,
+   "bild": 263,
+   "art": "auftritt",
+   "einsatz_s": -0.048,
+   "anstieg_db": 146.2,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 9.267,
+   "bild": 279,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 13.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 9.267,
+   "bild": 279,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 13.1,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 9.767,
+   "bild": 294,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 15.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 9.767,
+   "bild": 294,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 15.8,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 10.3,
+   "bild": 310,
+   "art": "landen",
+   "einsatz_s": -0.03,
+   "anstieg_db": 23.5,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 10.3,
+   "bild": 310,
+   "art": "landen",
+   "einsatz_s": -0.03,
+   "anstieg_db": 23.5,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 10.833,
+   "bild": 326,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 26.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 10.833,
+   "bild": 326,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 26.1,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 11.333,
+   "bild": 341,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 39.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 11.333,
+   "bild": 341,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 39.9,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 11.867,
+   "bild": 357,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 48.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 11.867,
+   "bild": 357,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 48.1,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 12.4,
+   "bild": 373,
+   "art": "landen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 66.3,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 12.4,
+   "bild": 373,
+   "art": "landen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 66.3,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 12.9,
+   "bild": 388,
+   "art": "landen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 55.9,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 12.9,
+   "bild": 388,
+   "art": "landen",
+   "einsatz_s": 0.0,
+   "anstieg_db": 55.9,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 13.433,
+   "bild": 404,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 63.8,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 13.433,
+   "bild": 404,
+   "art": "landen",
+   "einsatz_s": -0.003,
+   "anstieg_db": 63.8,
+   "urteil": "ueberlagert"
+  },
+  {
+   "t_soll": 13.967,
+   "bild": 420,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 62.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 13.967,
+   "bild": 420,
+   "art": "landen",
+   "einsatz_s": -0.002,
+   "anstieg_db": 62.1,
+   "urteil": "ueberlagert"
+  }
+ ]
+}

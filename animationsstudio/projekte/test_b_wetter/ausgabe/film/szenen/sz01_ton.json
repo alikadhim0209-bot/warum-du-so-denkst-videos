@@ -1,0 +1,27 @@
+{
+ "szene": "sz01",
+ "ort": "winterhof_nacht",
+ "bild0": 1,
+ "bild1": 230,
+ "figuren": {
+  "kind": "RG_Erzaehler"
+ },
+ "ereignisse": [
+  {
+   "id": "t01",
+   "beat": 0,
+   "bild": 1,
+   "t": 0.0,
+   "art": "atmo",
+   "name": "winter_nacht"
+  },
+  {
+   "id": "t02",
+   "beat": 1,
+   "bild": 118,
+   "t": 3.9,
+   "art": "wind_heulen",
+   "ereignis": "e02"
+  }
+ ]
+}

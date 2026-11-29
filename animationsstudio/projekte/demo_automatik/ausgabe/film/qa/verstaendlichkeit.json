@@ -1,0 +1,37 @@
+{
+ "ton": "ton.wav",
+ "woerter": 91,
+ "richtig_erkannt": 81,
+ "anteil": 0.89,
+ "gehoert": "Es war ein heißer Mittag und Mia lief allein durch das Kornfeld. Plötzlich stand eine Frau in Weiß zwischen den Ehren, die Mittagsfrau. Sie hob ihre Sichel und lauerte. Mia erschrak und rannte davon. In der Nacht schneide es auf dem Hof. Ketten raffelten im Dunkeln. Der Krampoß stampfte durch den Schnee und brüllte. Mia druckte sich hinter den Zaun und zitterte vor Angst. Später lag Mia in ihrem Zimmer im Bett. Etwas klopfte ans Fenster. Eine riesige Rabisa herein, der Nacht krabb. Mia hielt den Atem an und wich zurück.",
+ "abweichungen": [
+  {
+   "soll": "ähren",
+   "gehoert": "ehren"
+  },
+  {
+   "soll": "schneite",
+   "gehoert": "schneide"
+  },
+  {
+   "soll": "rasselten",
+   "gehoert": "raffelten"
+  },
+  {
+   "soll": "krampus",
+   "gehoert": "krampoß"
+  },
+  {
+   "soll": "duckte",
+   "gehoert": "druckte"
+  },
+  {
+   "soll": "ein riesiger rabe sah",
+   "gehoert": "eine riesige rabisa"
+  },
+  {
+   "soll": "nachtkrapp",
+   "gehoert": "nacht krabb"
+  }
+ ]
+}

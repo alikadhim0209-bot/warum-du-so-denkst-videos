@@ -1,0 +1,30 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.8,
+ "saetze": [
+  {
+   "text": "Lena stand im verschneiten Hof vor dem Stall.",
+   "pause_s": 0.79,
+   "marke": "s01"
+  },
+  {
+   "text": "Der Wind heulte, und der Schnee fiel immer dichter.",
+   "pause_s": 1.29,
+   "marke": "s02"
+  },
+  {
+   "text": "Später ging Lena durch die dunkle Gasse.",
+   "pause_s": 0.79,
+   "marke": "s03"
+  },
+  {
+   "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+   "pause_s": 0.79,
+   "marke": "s04"
+  }
+ ]
+}

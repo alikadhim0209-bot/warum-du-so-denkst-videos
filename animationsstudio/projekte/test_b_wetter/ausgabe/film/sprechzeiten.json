@@ -1,0 +1,241 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 16.236,
+ "sprechende_s": 14.646,
+ "woerter_gesamt": 37,
+ "woerter_pro_min": 156.9,
+ "woerter_von_der_erkennung_bestaetigt": 37,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Lena stand im verschneiten Hof vor dem Stall.",
+   "start": 0.5,
+   "ende": 2.985,
+   "pause_s": 0.79,
+   "marke": "s01",
+   "gehoert": "Lena stand im verschneiten Hof vor dem Stall.",
+   "woerter": [
+    {
+     "wort": "Lena",
+     "start": 0.5,
+     "ende": 0.86
+    },
+    {
+     "wort": "stand",
+     "start": 0.86,
+     "ende": 1.2
+    },
+    {
+     "wort": "im",
+     "start": 1.2,
+     "ende": 1.46
+    },
+    {
+     "wort": "verschneiten",
+     "start": 1.46,
+     "ende": 1.94
+    },
+    {
+     "wort": "Hof",
+     "start": 1.94,
+     "ende": 2.22
+    },
+    {
+     "wort": "vor",
+     "start": 2.22,
+     "ende": 2.46
+    },
+    {
+     "wort": "dem",
+     "start": 2.46,
+     "ende": 2.54
+    },
+    {
+     "wort": "Stall",
+     "start": 2.54,
+     "ende": 2.76
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Der Wind heulte, und der Schnee fiel immer dichter.",
+   "start": 3.775,
+   "ende": 6.361,
+   "pause_s": 1.29,
+   "marke": "s02",
+   "gehoert": "Der Wind heulte, und der Schnee fiel immer dichter.",
+   "woerter": [
+    {
+     "wort": "Der",
+     "start": 3.775,
+     "ende": 3.895
+    },
+    {
+     "wort": "Wind",
+     "start": 3.895,
+     "ende": 4.075
+    },
+    {
+     "wort": "heulte",
+     "start": 4.075,
+     "ende": 4.675
+    },
+    {
+     "wort": "und",
+     "start": 5.095,
+     "ende": 5.135
+    },
+    {
+     "wort": "der",
+     "start": 5.135,
+     "ende": 5.275
+    },
+    {
+     "wort": "Schnee",
+     "start": 5.275,
+     "ende": 5.535
+    },
+    {
+     "wort": "fiel",
+     "start": 5.535,
+     "ende": 5.675
+    },
+    {
+     "wort": "immer",
+     "start": 5.675,
+     "ende": 5.835
+    },
+    {
+     "wort": "dichter",
+     "start": 5.835,
+     "ende": 6.255
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Später ging Lena durch die dunkle Gasse.",
+   "start": 7.652,
+   "ende": 9.789,
+   "pause_s": 0.79,
+   "marke": "s03",
+   "gehoert": "Später ging Lena durch die dunkle Gasse.",
+   "woerter": [
+    {
+     "wort": "Später",
+     "start": 7.652,
+     "ende": 8.112
+    },
+    {
+     "wort": "ging",
+     "start": 8.112,
+     "ende": 8.351
+    },
+    {
+     "wort": "Lena",
+     "start": 8.351,
+     "ende": 8.652
+    },
+    {
+     "wort": "durch",
+     "start": 8.652,
+     "ende": 8.931
+    },
+    {
+     "wort": "die",
+     "start": 8.931,
+     "ende": 9.052
+    },
+    {
+     "wort": "dunkle",
+     "start": 9.052,
+     "ende": 9.372
+    },
+    {
+     "wort": "Gasse",
+     "start": 9.372,
+     "ende": 9.652
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+   "start": 10.579,
+   "ende": 14.646,
+   "pause_s": 0.79,
+   "marke": "s04",
+   "gehoert": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+   "woerter": [
+    {
+     "wort": "Dichter",
+     "start": 10.579,
+     "ende": 10.939
+    },
+    {
+     "wort": "Nebel",
+     "start": 10.939,
+     "ende": 11.279
+    },
+    {
+     "wort": "zog",
+     "start": 11.279,
+     "ende": 11.619
+    },
+    {
+     "wort": "über",
+     "start": 11.619,
+     "ende": 11.759
+    },
+    {
+     "wort": "das",
+     "start": 11.759,
+     "ende": 11.899
+    },
+    {
+     "wort": "Pflaster",
+     "start": 11.899,
+     "ende": 12.439
+    },
+    {
+     "wort": "und",
+     "start": 12.959,
+     "ende": 12.999
+    },
+    {
+     "wort": "in",
+     "start": 12.999,
+     "ende": 13.139
+    },
+    {
+     "wort": "der",
+     "start": 13.139,
+     "ende": 13.239
+    },
+    {
+     "wort": "Ferne",
+     "start": 13.239,
+     "ende": 13.559
+    },
+    {
+     "wort": "grollte",
+     "start": 13.559,
+     "ende": 13.979
+    },
+    {
+     "wort": "ein",
+     "start": 13.979,
+     "ende": 14.139
+    },
+    {
+     "wort": "Gewitter",
+     "start": 14.139,
+     "ende": 14.479
+    }
+   ]
+  }
+ ]
+}

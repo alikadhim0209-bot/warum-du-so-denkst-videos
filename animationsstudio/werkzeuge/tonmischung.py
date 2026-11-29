@@ -164,7 +164,7 @@ def auftritt():
 def wind_heulen():
     y = S.wind(3.6, center=430, whistle=True)
     t = S.tvec(3.6)
-    return y * (np.sin(np.pi * t / 3.6) ** 1.5)[:, None]
+    return y * (np.minimum(t / 0.3, 1.0) * np.minimum((3.6 - t) / 1.6, 1.0))[:, None]      # setzt in 0,3 s ein (messbar am Bild), klingt 1,6 s aus
 
 
 def donner(fern=False):

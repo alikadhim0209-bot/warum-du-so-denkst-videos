@@ -1,0 +1,39 @@
+{
+ "szene": "sz02",
+ "ort": "kinderzimmer_nacht",
+ "bild0": 225,
+ "bild1": 412,
+ "figuren": {
+  "kind": "RG_Erzaehler",
+  "krampus": "RG_Krampus"
+ },
+ "ereignisse": [
+  {
+   "id": "t01",
+   "beat": 0,
+   "bild": 225,
+   "t": 7.467,
+   "art": "atmo",
+   "name": "zimmer_nacht"
+  },
+  {
+   "id": "t02",
+   "beat": 1,
+   "bild": 348,
+   "t": 11.567,
+   "art": "stille",
+   "laenge": 0.45
+  },
+  {
+   "id": "t03",
+   "beat": 1,
+   "bild": 360,
+   "t": 11.967,
+   "art": "klopfen",
+   "figur": null,
+   "leise": false,
+   "fern": false,
+   "ereignis": "e06"
+  }
+ ]
+}

@@ -1,0 +1,311 @@
+{
+ "szene": "sz01",
+ "ort": "gasse_nacht",
+ "bild0": 1,
+ "bild1": 420,
+ "figuren": {
+  "kind": "RG_Erzaehler",
+  "krampus": "RG_Krampus",
+  "nachtkrapp": "RG_Nachtkrapp"
+ },
+ "ereignisse": [
+  {
+   "id": "t01",
+   "beat": 0,
+   "bild": 1,
+   "t": 0.0,
+   "art": "atmo",
+   "name": "nacht_gasse"
+  },
+  {
+   "bild": 32,
+   "t": 1.033,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 57,
+   "t": 1.867,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "bild": 77,
+   "t": 2.533,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m01"
+  },
+  {
+   "id": "t02",
+   "beat": 1,
+   "bild": 83,
+   "t": 2.733,
+   "art": "auftritt",
+   "figur": "krampus",
+   "quelle": "Auftritt eines Monsters"
+  },
+  {
+   "id": "t03",
+   "beat": 1,
+   "bild": 103,
+   "t": 3.4,
+   "art": "kette",
+   "figur": "krampus",
+   "leise": false,
+   "fern": false,
+   "ereignis": "e04"
+  },
+  {
+   "bild": 104,
+   "t": 3.433,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m02"
+  },
+  {
+   "bild": 125,
+   "t": 4.133,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m02"
+  },
+  {
+   "bild": 146,
+   "t": 4.833,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m02"
+  },
+  {
+   "bild": 167,
+   "t": 5.533,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus",
+   "rolle": "krampus",
+   "bewegung": "m02"
+  },
+  {
+   "bild": 229,
+   "t": 7.6,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "bild": 260,
+   "t": 8.633,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler",
+   "rolle": "kind",
+   "bewegung": "m04"
+  },
+  {
+   "id": "t04",
+   "beat": 3,
+   "bild": 263,
+   "t": 8.733,
+   "art": "auftritt",
+   "figur": "nachtkrapp",
+   "quelle": "Auftritt eines Monsters"
+  },
+  {
+   "bild": 279,
+   "t": 9.267,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 279,
+   "t": 9.267,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 294,
+   "t": 9.767,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 294,
+   "t": 9.767,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 310,
+   "t": 10.3,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 310,
+   "t": 10.3,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 326,
+   "t": 10.833,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 326,
+   "t": 10.833,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 341,
+   "t": 11.333,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 341,
+   "t": 11.333,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 357,
+   "t": 11.867,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 357,
+   "t": 11.867,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 373,
+   "t": 12.4,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 373,
+   "t": 12.4,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 388,
+   "t": 12.9,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 388,
+   "t": 12.9,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 404,
+   "t": 13.433,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 404,
+   "t": 13.433,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 420,
+   "t": 13.967,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  },
+  {
+   "bild": 420,
+   "t": 13.967,
+   "art": "landen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Nachtkrapp",
+   "rolle": "nachtkrapp",
+   "bewegung": "m05"
+  }
+ ]
+}

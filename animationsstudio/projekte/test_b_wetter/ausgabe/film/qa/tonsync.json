@@ -1,0 +1,63 @@
+{
+ "projekt": "film_test_b_wetter",
+ "spur": "spuren/effekte.wav",
+ "regel": "ok >= 6 dB, schwach >= 3 dB Anstieg im Fenster -0,05 … +0,15 s (langsame Klaenge +0,35 s)",
+ "ereignisse": 6,
+ "ok": 6,
+ "schwach": 0,
+ "fehlt": 0,
+ "ueberlagert": 0,
+ "einsatz_median_s": -0.005,
+ "einsatz_max_s": 0.11,
+ "ergebnis": "bestanden",
+ "zeilen": [
+  {
+   "t_soll": 3.9,
+   "bild": 118,
+   "art": "wind_heulen",
+   "einsatz_s": 0.11,
+   "anstieg_db": 18.7,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 8.5,
+   "bild": 256,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 153.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 9.2,
+   "bild": 277,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 153.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 9.9,
+   "bild": 298,
+   "art": "schritt_weich",
+   "einsatz_s": -0.005,
+   "anstieg_db": 159.2,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 10.433,
+   "bild": 314,
+   "art": "schritt_weich",
+   "einsatz_s": -0.003,
+   "anstieg_db": 158.1,
+   "urteil": "ok"
+  },
+  {
+   "t_soll": 11.3,
+   "bild": 340,
+   "art": "donner_fern",
+   "einsatz_s": -0.005,
+   "anstieg_db": 154.5,
+   "urteil": "ok"
+  }
+ ]
+}

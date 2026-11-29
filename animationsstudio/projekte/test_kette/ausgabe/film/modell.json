@@ -1,0 +1,1641 @@
+{
+ "format": "film/3",
+ "titel": "test_kette",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Mia ging langsam über den verschneiten Hof. Da stampfte der Krampus heran und brüllte.\n\nSpäter lag Mia in ihrem Zimmer im Bett. Etwas klopfte ans Fenster.",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Mia ging langsam über den verschneiten Hof."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Da stampfte der Krampus heran und brüllte."
+   },
+   {
+    "id": "s03",
+    "absatz": 1,
+    "text": "Später lag Mia in ihrem Zimmer im Bett."
+   },
+   {
+    "id": "s04",
+    "absatz": 1,
+    "text": "Etwas klopfte ans Fenster."
+   }
+  ]
+ },
+ "verstaendnis": {
+  "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+  "wesen": {
+   "krampus": {
+    "art": "monster",
+    "monster": "Krampus",
+    "genus": "m",
+    "nennungen": 1
+   },
+   "kind": {
+    "art": "mensch",
+    "name": "Mia",
+    "genus": null,
+    "nennungen": 2
+   }
+  },
+  "ereignisse": [
+   {
+    "id": "e01",
+    "satz": "s01",
+    "folge": 0,
+    "typ": "bewegung",
+    "art": "gehen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [
+     "langsam"
+    ],
+    "tempo": -1,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      17,
+      21
+     ],
+     [
+      39,
+      42
+     ]
+    ]
+   },
+   {
+    "id": "e02",
+    "satz": "s02",
+    "folge": 0,
+    "typ": "bewegung",
+    "art": "stampfen",
+    "wer": "krampus",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": {
+     "relation": "hin",
+     "zu": null
+    },
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      3,
+      11
+     ],
+     [
+      16,
+      23
+     ],
+     [
+      24,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "e03",
+    "satz": "s02",
+    "folge": 1,
+    "typ": "sprechen",
+    "art": "bruellen",
+    "wer": "krampus",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      34,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "e04",
+    "satz": "s02",
+    "folge": 1,
+    "typ": "geraeusch",
+    "art": "bruellen",
+    "wer": "krampus",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      34,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "e05",
+    "satz": "s03",
+    "folge": 0,
+    "typ": "haltung",
+    "art": "liegen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": {
+     "relation": "in",
+     "ding": "bett"
+    },
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      7,
+      10
+     ],
+     [
+      11,
+      14
+     ],
+     [
+      15,
+      17
+     ],
+     [
+      24,
+      30
+     ],
+     [
+      31,
+      33
+     ],
+     [
+      34,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "e06",
+    "satz": "s04",
+    "folge": 0,
+    "typ": "geraeusch",
+    "art": "klopfen",
+    "wer": null,
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": {
+     "relation": "an",
+     "ding": "fenster"
+    },
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      0,
+      5
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      14,
+      17
+     ],
+     [
+      18,
+      25
+     ]
+    ],
+    "vermutlich": "krampus"
+   }
+  ],
+  "orte": [
+   {
+    "satz": "s01",
+    "ort": "winterhof_nacht",
+    "wort": "verschneiten",
+    "stark": false,
+    "beleg": [
+     26,
+     38
+    ]
+   },
+   {
+    "satz": "s01",
+    "ort": "winterhof_nacht",
+    "wort": "Hof",
+    "stark": true,
+    "beleg": [
+     39,
+     42
+    ]
+   },
+   {
+    "satz": "s03",
+    "ort": "kinderzimmer_nacht",
+    "wort": "Zimmer",
+    "stark": true,
+    "beleg": [
+     24,
+     30
+    ]
+   },
+   {
+    "satz": "s03",
+    "ort": "kinderzimmer_nacht",
+    "wort": "Bett",
+    "stark": true,
+    "beleg": [
+     34,
+     38
+    ]
+   },
+   {
+    "satz": "s04",
+    "ort": "kinderzimmer_nacht",
+    "wort": "Fenster",
+    "stark": false,
+    "beleg": [
+     18,
+     25
+    ]
+   }
+  ],
+  "zeit": null,
+  "offen": [],
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 0,
+    "bis": 3,
+    "wort": "Mia",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 4,
+    "bis": 8,
+    "wort": "ging",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 9,
+    "bis": 16,
+    "wort": "langsam",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 17,
+    "bis": 21,
+    "wort": "über",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 39,
+    "bis": 42,
+    "wort": "Hof",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s02",
+    "von": 3,
+    "bis": 11,
+    "wort": "stampfte",
+    "zweck": "bewegung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 16,
+    "bis": 23,
+    "wort": "Krampus",
+    "zweck": "bewegung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 24,
+    "bis": 29,
+    "wort": "heran",
+    "zweck": "bewegung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 34,
+    "bis": 41,
+    "wort": "brüllte",
+    "zweck": "sprechen",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s02",
+    "von": 34,
+    "bis": 41,
+    "wort": "brüllte",
+    "zweck": "geraeusch",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s03",
+    "von": 7,
+    "bis": 10,
+    "wort": "lag",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s03",
+    "von": 11,
+    "bis": 14,
+    "wort": "Mia",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s03",
+    "von": 15,
+    "bis": 17,
+    "wort": "in",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s03",
+    "von": 24,
+    "bis": 30,
+    "wort": "Zimmer",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s03",
+    "von": 31,
+    "bis": 33,
+    "wort": "im",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s03",
+    "von": 34,
+    "bis": 38,
+    "wort": "Bett",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 0,
+    "bis": 5,
+    "wort": "Etwas",
+    "zweck": "geraeusch",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s04",
+    "von": 6,
+    "bis": 13,
+    "wort": "klopfte",
+    "zweck": "geraeusch",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s04",
+    "von": 14,
+    "bis": 17,
+    "wort": "ans",
+    "zweck": "geraeusch",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s04",
+    "von": 18,
+    "bis": 25,
+    "wort": "Fenster",
+    "zweck": "geraeusch",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s01",
+    "von": 26,
+    "bis": 38,
+    "wort": "verschneiten",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s01",
+    "von": 39,
+    "bis": 42,
+    "wort": "Hof",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s03",
+    "von": 24,
+    "bis": 30,
+    "wort": "Zimmer",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s03",
+    "von": 34,
+    "bis": 38,
+    "wort": "Bett",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s04",
+    "von": 18,
+    "bis": 25,
+    "wort": "Fenster",
+    "zweck": "ort"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 15,
+   "mit_wirkung": 15,
+   "anteil_mit_wirkung": 1.0,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s03",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s04",
+     "inhaltswoerter": 2,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "hoehe_m": 2.45,
+   "variante": "augenringe_deutlich",
+   "fingerabdruck_soll": "6a076a7599f60f44"
+  },
+  "kind": {
+   "art": "hauptfigur",
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Mia",
+   "hoehe_m": 1.3
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "effekte": []
+   },
+   "licht": {
+    "stimmung": "nacht",
+    "innen": false
+   },
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 224,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "text": "Mia ging langsam über den verschneiten Hof.",
+     "bild0": 1,
+     "bild1": 104,
+     "dauer_s": 3.467
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "text": "Da stampfte der Krampus heran und brüllte.",
+     "bild0": 105,
+     "bild1": 224,
+     "dauer_s": 4.0
+    }
+   ],
+   "stellprobe": {
+    "kind": {
+     "x": -1.686,
+     "tiefe": 0.0,
+     "blick": 1,
+     "sichtbar_ab": 1
+    },
+    "krampus": {
+     "x": 3.303,
+     "tiefe": 0.45,
+     "blick": -1,
+     "sichtbar_ab": 105,
+     "seite": "rechts"
+    }
+   },
+   "bewegungen": [
+    {
+     "id": "m01",
+     "beat": 0,
+     "figur": "kind",
+     "art": "gehen",
+     "bild0": 5,
+     "bild1": 104,
+     "x0": -1.686,
+     "x1": -0.872,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e01",
+     "richtung": "rechts",
+     "abgang": false,
+     "blick": 1,
+     "verschwindet": null
+    },
+    {
+     "id": "m02",
+     "beat": 1,
+     "figur": "krampus",
+     "art": "auftritt",
+     "bild0": 105,
+     "bild1": 180,
+     "x0": 3.303,
+     "x1": 1.428,
+     "tiefe0": 0.45,
+     "tiefe1": 0.45,
+     "ereignis": "e02",
+     "richtung": "links",
+     "weise": "seite"
+    },
+    {
+     "id": "m03",
+     "beat": 1,
+     "figur": "krampus",
+     "art": "geste",
+     "bild0": 181,
+     "bild1": 211,
+     "x0": 1.428,
+     "x1": 1.428,
+     "tiefe0": 0.45,
+     "tiefe1": 0.45,
+     "ereignis": "e03",
+     "name": "Bruellen"
+    }
+   ],
+   "ausdruecke": [
+    {
+     "id": "a01",
+     "beat": 1,
+     "figur": "krampus",
+     "ausdruck": "bruellen",
+     "bild": 178,
+     "monster": true,
+     "ereignis": "e03"
+    }
+   ],
+   "blicke": [
+    {
+     "figur": "kind",
+     "bild": 117,
+     "zu_x": 1.428,
+     "grund": "Reaktion auf den Auftritt von krampus (Annahme)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 104,
+     "groesse": "totale",
+     "ziel": "kind",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": null,
+     "beat": 0,
+     "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+     "bewegung": "verfolgung",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 0,
+     "luft": 1.0
+    },
+    {
+     "nr": 2,
+     "bild0": 105,
+     "bild1": 174,
+     "groesse": "halbtotale",
+     "ziel": "beide",
+     "ziel_rollen": [
+      "kind",
+      "krampus"
+     ],
+     "ziel_ort": null,
+     "beat": 1,
+     "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14,
+     "weg": true,
+     "stich_ab": 0.85
+    },
+    {
+     "nr": 3,
+     "bild0": 175,
+     "bild1": 224,
+     "groesse": "halbnah",
+     "ziel": "krampus",
+     "ziel_rollen": [
+      "krampus"
+     ],
+     "ziel_ort": null,
+     "beat": 1,
+     "grund": "krampus: Bruellen",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 0,
+     "bild": 1,
+     "t": 0.0,
+     "art": "atmo",
+     "name": "winter_nacht"
+    },
+    {
+     "id": "t02",
+     "beat": 1,
+     "bild": 105,
+     "t": 3.467,
+     "art": "auftritt",
+     "figur": "krampus",
+     "quelle": "Auftritt eines Monsters"
+    },
+    {
+     "id": "t03",
+     "beat": 1,
+     "bild": 125,
+     "t": 4.133,
+     "art": "bruellen",
+     "figur": "krampus",
+     "leise": false,
+     "fern": false,
+     "ereignis": "e04"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 104,
+     "text": "Mia ging langsam über den verschneiten Hof."
+    },
+    {
+     "bild0": 105,
+     "bild1": 224,
+     "text": "Da stampfte der Krampus heran und brüllte."
+    }
+   ],
+   "planhinweise": []
+  },
+  {
+   "id": "sz02",
+   "ort": "kinderzimmer_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "effekte": []
+   },
+   "licht": {
+    "stimmung": "innen_dunkel",
+    "innen": true
+   },
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 225,
+   "bild1": 412,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s03",
+     "text": "Später lag Mia in ihrem Zimmer im Bett.",
+     "bild0": 225,
+     "bild1": 317,
+     "dauer_s": 3.1
+    },
+    {
+     "id": "b02",
+     "satz": "s04",
+     "text": "Etwas klopfte ans Fenster.",
+     "bild0": 318,
+     "bild1": 412,
+     "dauer_s": 3.167
+    }
+   ],
+   "stellprobe": {
+    "kind": {
+     "x": -0.81,
+     "tiefe": 0.0,
+     "blick": 1,
+     "z": 0.2,
+     "sichtbar_ab": 225,
+     "haltung": "im_bett"
+    },
+    "krampus": {
+     "x": 2.1,
+     "tiefe": 1.6,
+     "blick": -1,
+     "sichtbar_ab": 318,
+     "verborgen_hinter": "wand",
+     "seite": "rechts",
+     "schemen": true
+    }
+   },
+   "bewegungen": [
+    {
+     "id": "m01",
+     "beat": 1,
+     "figur": "krampus",
+     "art": "auftritt",
+     "bild0": 320,
+     "bild1": 352,
+     "x0": 2.1,
+     "x1": 0.47,
+     "tiefe0": 1.6,
+     "tiefe1": 1.6,
+     "ereignis": "e06",
+     "richtung": "links",
+     "weise": "fenster",
+     "schemen": true
+    }
+   ],
+   "ausdruecke": [
+    {
+     "id": "a01",
+     "beat": 1,
+     "figur": "kind",
+     "ausdruck": "entsetzt",
+     "bild": 342,
+     "monster": false,
+     "ereignis": "e06"
+    }
+   ],
+   "blicke": [
+    {
+     "figur": "kind",
+     "bild": 340,
+     "zu_x": 0.35,
+     "grund": "Reaktion auf das Geraeusch (Annahme)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 225,
+     "bild1": 317,
+     "groesse": "totale",
+     "ziel": "ort",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": {
+      "x0": -1.62,
+      "x1": 1.08,
+      "z0": 0.0,
+      "z1": 3.1
+     },
+     "beat": 0,
+     "grund": "Beginn der Szene: der Schauplatz",
+     "bewegung": "push_in",
+     "tempo_pct_s": 1.59,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 318,
+     "bild1": 412,
+     "groesse": "halbnah",
+     "ziel": "ort",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": {
+      "x0": -0.85,
+      "x1": 1.55,
+      "z0": 0.95,
+      "z1": 3.2,
+      "ding": "fenster"
+     },
+     "beat": 1,
+     "grund": "ein Geraeusch am fenster: die Kamera zeigt das fenster mit der Hauptfigur davor und rueckt heran",
+     "bewegung": "push_in",
+     "tempo_pct_s": 1.59,
+     "sprung_bilder": 14,
+     "wackler_bei_ton": "klopfen",
+     "mit_figuren": true
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 0,
+     "bild": 225,
+     "t": 7.467,
+     "art": "atmo",
+     "name": "zimmer_nacht"
+    },
+    {
+     "id": "t02",
+     "beat": 1,
+     "bild": 348,
+     "t": 11.567,
+     "art": "stille",
+     "laenge": 0.45
+    },
+    {
+     "id": "t03",
+     "beat": 1,
+     "bild": 360,
+     "t": 11.967,
+     "art": "klopfen",
+     "figur": null,
+     "leise": false,
+     "fern": false,
+     "ereignis": "e06"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 225,
+     "bild1": 317,
+     "text": "Später lag Mia in ihrem Zimmer im Bett."
+    },
+    {
+     "bild0": 318,
+     "bild1": 412,
+     "text": "Etwas klopfte ans Fenster."
+    }
+   ],
+   "planhinweise": []
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "dauer_s": 13.745,
+  "stimme": "de_DE-thorsten-medium",
+  "herkunft": {
+   "text": 7,
+   "vorgabe": 0,
+   "annahme": 10,
+   "stil": 0,
+   "regel": 22,
+   "korrektur": 0
+  }
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "inszenierung",
+   "pfad": "figuren.krampus.monster",
+   "wert": "Krampus",
+   "herkunft": "text",
+   "grund": "Monster im Text: Krampus",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "inszenierung",
+   "pfad": "figuren.krampus.variante",
+   "wert": "augenringe_deutlich",
+   "herkunft": "regel",
+   "grund": "Krampus wird mit deutlichen Augenringen gebaut (Pruefung Auftrag 10: die Standardringe sind in der Grossaufnahme zu schwach)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Mensch im Text: Mia",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.outfit",
+   "wert": "klassik",
+   "herkunft": "annahme",
+   "grund": "der Text beschreibt keine Kleidung; Outfit nach dem ersten Schauplatz",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ort",
+   "wert": "winterhof_nacht",
+   "herkunft": "text",
+   "grund": "Ortswort im Text (stark)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "regel",
+   "grund": "Produktionsstandard der Umgebungsbewegung",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].ort",
+   "wert": "kinderzimmer_nacht",
+   "herkunft": "text",
+   "grund": "Ortswort im Text (stark)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "regel",
+   "grund": "Produktionsstandard der Umgebungsbewegung",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.kind.x",
+   "wert": -1.686,
+   "herkunft": "regel",
+   "grund": "so endet der erste Gang mit Abstand zum Auftrittsort des Monsters",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m01].art",
+   "wert": "gehen",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m01].richtung",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.krampus.seite",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Seite; das Monster kommt von rechts (dorthin blickt die Hauptfigur)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m02].art",
+   "wert": "auftritt",
+   "herkunft": "annahme",
+   "grund": "Auftritt von ausserhalb des Bildes",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m02].richtung",
+   "wert": "links",
+   "herkunft": "annahme",
+   "grund": "Auftritt von ausserhalb des Bildes",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m03].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Ereignis e03: sprechen/bruellen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m03].name",
+   "wert": "Bruellen",
+   "herkunft": "regel",
+   "grund": "Geste der Bibliothek, die zu diesem Ereignis passt",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ausdruecke[a01].ausdruck",
+   "wert": "bruellen",
+   "herkunft": "text",
+   "grund": "Ereignis e03: bruellen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].stellprobe.kind.x",
+   "wert": -0.81,
+   "herkunft": "text",
+   "grund": "Text: liegen im Bett",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].ausdruecke[a01].ausdruck",
+   "wert": "entsetzt",
+   "herkunft": "annahme",
+   "grund": "Reaktion der Hauptfigur auf das Geraeusch (klopfen) – der Text nennt keine",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].stellprobe.krampus.seite",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "der Text sagt nur 'etwas' (e06); als Schemen draussen am Fenster wird das Wesen der Geschichte gezeigt",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].bewegungen[m01].art",
+   "wert": "auftritt",
+   "herkunft": "annahme",
+   "grund": "Schemen tritt draussen vor das Fenster (der Text nennt nur 'etwas')",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].bewegungen[m01].richtung",
+   "wert": "links",
+   "herkunft": "annahme",
+   "grund": "Schemen tritt draussen vor das Fenster (der Text nennt nur 'etwas')",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d024",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d025",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "verfolgung",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d026",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "halbtotale",
+   "herkunft": "regel",
+   "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d027",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d028",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "statisch",
+   "herkunft": "regel",
+   "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d029",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[3].groesse",
+   "wert": "halbnah",
+   "herkunft": "regel",
+   "grund": "krampus: Bruellen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d030",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[3].ziel",
+   "wert": "krampus",
+   "herkunft": "regel",
+   "grund": "krampus: Bruellen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d031",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[3].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "krampus: Bruellen (Tempo 2.6 %/s aus dem Stilprofil)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d032",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "Beginn der Szene: der Schauplatz",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d033",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[1].ziel",
+   "wert": "ort",
+   "herkunft": "regel",
+   "grund": "Beginn der Szene: der Schauplatz",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d034",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[1].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "Beginn der Szene: der Schauplatz (Tempo 1.6 %/s aus dem Stilprofil)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d035",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[2].groesse",
+   "wert": "halbnah",
+   "herkunft": "regel",
+   "grund": "ein Geraeusch am fenster: die Kamera zeigt das fenster mit der Hauptfigur davor und rueckt heran",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d036",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[2].ziel",
+   "wert": "ort",
+   "herkunft": "regel",
+   "grund": "ein Geraeusch am fenster: die Kamera zeigt das fenster mit der Hauptfigur davor und rueckt heran",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d037",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].einstellungen[2].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "ein Geraeusch am fenster: die Kamera zeigt das fenster mit der Hauptfigur davor und rueckt heran (Tempo 1.6 %/s aus dem Stilprofil)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d038",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].licht.stimmung",
+   "wert": "nacht",
+   "herkunft": "regel",
+   "grund": "Lichtstimmung des Schauplatzes",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d039",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz02].licht.stimmung",
+   "wert": "innen_dunkel",
+   "herkunft": "regel",
+   "grund": "Lichtstimmung des Schauplatzes",
+   "satz": null,
+   "ersetzt": null
+  }
+ ],
+ "musik": {
+  "spannung": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.05,
+    0.5
+   ],
+   [
+    3.07,
+    0.5
+   ],
+   [
+    3.67,
+    0.85
+   ],
+   [
+    6.2,
+    1.0
+   ],
+   [
+    7.47,
+    0.45
+   ],
+   [
+    10.23,
+    0.45
+   ],
+   [
+    10.83,
+    0.85
+   ],
+   [
+    11.57,
+    0.3
+   ],
+   [
+    13.74,
+    0.6
+   ]
+  ],
+  "erklaerung": "aus dem Inhalt: Auftritt, Naeherkommen, Drohung heben die Spannung; Stille vor einem Geraeusch ohne Quelle senkt sie"
+ },
+ "korrekturen": {
+  "bildausschnitt": {},
+  "verlauf": [
+   {
+    "runde": 1,
+    "fehler": 0,
+    "hinweise": 0,
+    "regeln": []
+   }
+  ]
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 7,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s02"
+   },
+   "text": "szenen[sz01].stellprobe.krampus.seite = rechts: der Text nennt keine Seite; das Monster kommt von rechts (dorthin blickt die Hauptfigur)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 7,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s04"
+   },
+   "text": "szenen[sz02].stellprobe.krampus.seite = rechts: der Text sagt nur 'etwas' (e06); als Schemen draussen am Fenster wird das Wesen der Geschichte gezeigt",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s01"
+   },
+   "text": "szenen[sz01].bewegungen[m01].art = gehen: der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s02"
+   },
+   "text": "szenen[sz01].bewegungen[m02].art = auftritt: Auftritt von ausserhalb des Bildes",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s04"
+   },
+   "text": "szenen[sz02].bewegungen[m01].art = auftritt: Schemen tritt draussen vor das Fenster (der Text nennt nur 'etwas')",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Da' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Da"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "Zeit- oder Ursachenwort 'Später' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Später"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0008",
+   "regel": "ton.sync",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/tonsync.py",
+   "ort": {},
+   "text": "1 Effekte heben sich nur schwach ab (3–6 dB): schritt_weich",
+   "messwert": {
+    "anzahl": 1
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0009",
+   "regel": "ton.verstaendlichkeit",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/verstaendlichkeit.py",
+   "ort": {},
+   "text": "die Spracherkennung versteht in der Mischung 92 % der Woerter (rohe Stimme: 88 %); Abweichungen: [{'soll': 'verschneiten hof', 'gehoert': 'verschneidenhof'}]",
+   "messwert": {
+    "anteil_mischung": 0.923,
+    "anteil_stimme": 0.885
+   },
+   "grenze": ">= 95 %",
+   "ursache": "seltene Woerter oder Aussprache der Stimme – nicht die Mischung",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0010",
+   "regel": "ton.hoerpruefung_fehlt",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "studio/kern/kette.py",
+   "ort": {},
+   "text": "kein Mensch hat Stimme, Musik und Geraeusche gehoert – Lautheit, Einsatz und Verstaendlichkeit sind gemessen, der Klang ist ungeprueft",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

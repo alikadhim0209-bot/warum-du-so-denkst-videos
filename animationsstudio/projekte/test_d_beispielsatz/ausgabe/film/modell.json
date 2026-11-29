@@ -1,0 +1,923 @@
+{
+ "format": "film/3",
+ "titel": "test_d_beispielsatz",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Der Krampus trat hinter dem Haus hervor. Das Kind bemerkte ihn und rannte panisch nach links davon.",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Der Krampus trat hinter dem Haus hervor."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Das Kind bemerkte ihn und rannte panisch nach links davon."
+   }
+  ]
+ },
+ "verstaendnis": {
+  "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+  "wesen": {
+   "krampus": {
+    "art": "monster",
+    "monster": "Krampus",
+    "genus": "m",
+    "nennungen": 1
+   },
+   "kind": {
+    "art": "mensch",
+    "name": null,
+    "genus": "n",
+    "nennungen": 1,
+    "umschreibung": "Kind"
+   }
+  },
+  "ereignisse": [
+   {
+    "id": "e01",
+    "satz": "s01",
+    "folge": 0,
+    "typ": "auftritt",
+    "art": "hervor",
+    "wer": "krampus",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": {
+     "relation": "hinter",
+     "ding": "haus"
+    },
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      4,
+      11
+     ],
+     [
+      12,
+      16
+     ],
+     [
+      17,
+      23
+     ],
+     [
+      28,
+      32
+     ],
+     [
+      33,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "e02",
+    "satz": "s02",
+    "folge": 0,
+    "typ": "wahrnehmung",
+    "art": "bemerken",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": "krampus",
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      4,
+      8
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      18,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "e03",
+    "satz": "s02",
+    "folge": 1,
+    "typ": "gefuehl",
+    "art": "entsetzt",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      33,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "e04",
+    "satz": "s02",
+    "folge": 1,
+    "typ": "bewegung",
+    "art": "rennen",
+    "wer": "kind",
+    "richtung": "links",
+    "von_seite": null,
+    "seite": null,
+    "bezug": {
+     "relation": "weg",
+     "zu": null
+    },
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [
+     "panisch"
+    ],
+    "tempo": 2,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      26,
+      32
+     ],
+     [
+      33,
+      40
+     ],
+     [
+      41,
+      45
+     ],
+     [
+      46,
+      51
+     ],
+     [
+      52,
+      57
+     ]
+    ]
+   }
+  ],
+  "orte": [
+   {
+    "satz": "s01",
+    "ort": "dorfstrasse_nacht",
+    "wort": "Haus",
+    "stark": false,
+    "beleg": [
+     28,
+     32
+    ]
+   }
+  ],
+  "zeit": null,
+  "offen": [],
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 4,
+    "bis": 11,
+    "wort": "Krampus",
+    "zweck": "auftritt",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 12,
+    "bis": 16,
+    "wort": "trat",
+    "zweck": "auftritt",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 17,
+    "bis": 23,
+    "wort": "hinter",
+    "zweck": "auftritt",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 28,
+    "bis": 32,
+    "wort": "Haus",
+    "zweck": "auftritt",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 33,
+    "bis": 39,
+    "wort": "hervor",
+    "zweck": "auftritt",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s02",
+    "von": 4,
+    "bis": 8,
+    "wort": "Kind",
+    "zweck": "wahrnehmung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 9,
+    "bis": 17,
+    "wort": "bemerkte",
+    "zweck": "wahrnehmung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 18,
+    "bis": 21,
+    "wort": "ihn",
+    "zweck": "wahrnehmung",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 33,
+    "bis": 40,
+    "wort": "panisch",
+    "zweck": "gefuehl",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s02",
+    "von": 26,
+    "bis": 32,
+    "wort": "rannte",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s02",
+    "von": 33,
+    "bis": 40,
+    "wort": "panisch",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s02",
+    "von": 41,
+    "bis": 45,
+    "wort": "nach",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s02",
+    "von": 46,
+    "bis": 51,
+    "wort": "links",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s02",
+    "von": 52,
+    "bis": 57,
+    "wort": "davon",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s01",
+    "von": 28,
+    "bis": 32,
+    "wort": "Haus",
+    "zweck": "ort"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 10,
+   "mit_wirkung": 10,
+   "anteil_mit_wirkung": 1.0,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 6,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "hoehe_m": 2.45,
+   "variante": "augenringe_deutlich",
+   "fingerabdruck_soll": "6a076a7599f60f44"
+  },
+  "kind": {
+   "art": "hauptfigur",
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Kind",
+   "hoehe_m": 1.3
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "dorfstrasse_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "effekte": []
+   },
+   "licht": {
+    "stimmung": "nacht",
+    "innen": false
+   },
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 259,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "text": "Der Krampus trat hinter dem Haus hervor.",
+     "bild0": 1,
+     "bild1": 113,
+     "dauer_s": 3.767
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "text": "Das Kind bemerkte ihn und rannte panisch nach links davon.",
+     "bild0": 114,
+     "bild1": 259,
+     "dauer_s": 4.867
+    }
+   ],
+   "stellprobe": {
+    "kind": {
+     "x": -0.6,
+     "tiefe": 0.0,
+     "blick": 1,
+     "sichtbar_ab": 1
+    },
+    "krampus": {
+     "x": 2.6,
+     "tiefe": 3.45,
+     "blick": -1,
+     "sichtbar_ab": 1,
+     "verborgen_hinter": "haus",
+     "seite": "rechts"
+    }
+   },
+   "bewegungen": [
+    {
+     "id": "m01",
+     "beat": 0,
+     "figur": "krampus",
+     "art": "auftritt",
+     "bild0": 1,
+     "bild1": 113,
+     "x0": 2.6,
+     "x1": 0.25,
+     "tiefe0": 3.45,
+     "tiefe1": 3.45,
+     "ereignis": "e01",
+     "richtung": "links",
+     "weise": "hervor"
+    },
+    {
+     "id": "m02",
+     "beat": 1,
+     "figur": "kind",
+     "art": "geste",
+     "bild0": 128,
+     "bild1": 142,
+     "x0": -0.6,
+     "x1": -0.6,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e03",
+     "name": "AN_Erschrecken",
+     "schleife": false
+    },
+    {
+     "id": "m03",
+     "beat": 1,
+     "figur": "kind",
+     "art": "drehen",
+     "bild0": 143,
+     "bild1": 151,
+     "x0": -0.6,
+     "x1": -0.6,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e04",
+     "richtung": "links"
+    },
+    {
+     "id": "m04",
+     "beat": 1,
+     "figur": "kind",
+     "art": "rennen",
+     "bild0": 152,
+     "bild1": 259,
+     "x0": -0.6,
+     "x1": -4.63,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e04",
+     "richtung": "links",
+     "abgang": true,
+     "blick": -1,
+     "verschwindet": null
+    }
+   ],
+   "ausdruecke": [
+    {
+     "id": "a01",
+     "beat": 1,
+     "figur": "kind",
+     "ausdruck": "entsetzt",
+     "bild": 125,
+     "monster": false,
+     "ereignis": "e03"
+    }
+   ],
+   "blicke": [
+    {
+     "figur": "kind",
+     "bild": 13,
+     "zu_x": 0.25,
+     "grund": "Reaktion auf den Auftritt von krampus (Annahme)"
+    },
+    {
+     "figur": "kind",
+     "bild": 118,
+     "zu_x": 0.25,
+     "ereignis": "e02"
+    }
+   ],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 113,
+     "groesse": "halbtotale",
+     "ziel": "krampus",
+     "ziel_rollen": [
+      "krampus"
+     ],
+     "ziel_ort": null,
+     "beat": 0,
+     "grund": "krampus tritt auf: die Kamera zeigt den Ort, an dem die Figur ankommt, und naehert sich (Enthuellung)",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0,
+     "weg": true,
+     "stich_ab": 0.45
+    },
+    {
+     "nr": 2,
+     "bild0": 114,
+     "bild1": 259,
+     "groesse": "halbtotale",
+     "ziel": "kind",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": null,
+     "beat": 1,
+     "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+     "bewegung": "verfolgung",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 0,
+     "bild": 1,
+     "t": 0.0,
+     "art": "atmo",
+     "name": "nacht_dorf"
+    },
+    {
+     "id": "t02",
+     "beat": 0,
+     "bild": 1,
+     "t": 0.0,
+     "art": "auftritt",
+     "figur": "krampus",
+     "quelle": "Auftritt eines Monsters"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 113,
+     "text": "Der Krampus trat hinter dem Haus hervor."
+    },
+    {
+     "bild0": 114,
+     "bild1": 259,
+     "text": "Das Kind bemerkte ihn und rannte panisch nach links davon."
+    }
+   ],
+   "planhinweise": [
+    "krampus: der Weg in e01 ist in der Zeit des Satzes nicht ganz zu schaffen – er endet bei x = 0.25, Tiefe 3.45; das Ziel bleibt vorgemerkt"
+   ]
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "dauer_s": 8.628,
+  "stimme": "de_DE-thorsten-medium",
+  "herkunft": {
+   "text": 9,
+   "vorgabe": 0,
+   "annahme": 1,
+   "stil": 0,
+   "regel": 14,
+   "korrektur": 0
+  }
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "inszenierung",
+   "pfad": "figuren.krampus.monster",
+   "wert": "Krampus",
+   "herkunft": "text",
+   "grund": "Monster im Text: Krampus",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "inszenierung",
+   "pfad": "figuren.krampus.variante",
+   "wert": "augenringe_deutlich",
+   "herkunft": "regel",
+   "grund": "Krampus wird mit deutlichen Augenringen gebaut (Pruefung Auftrag 10: die Standardringe sind in der Grossaufnahme zu schwach)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Mensch im Text: Kind",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.outfit",
+   "wert": "klassik",
+   "herkunft": "annahme",
+   "grund": "der Text beschreibt keine Kleidung; Outfit nach dem ersten Schauplatz",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ort",
+   "wert": "dorfstrasse_nacht",
+   "herkunft": "text",
+   "grund": "Ortswort im Text",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "regel",
+   "grund": "Produktionsstandard der Umgebungsbewegung",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.kind.x",
+   "wert": -0.6,
+   "herkunft": "regel",
+   "grund": "Grundplatz der Hauptfigur auf diesem Schauplatz",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.krampus.seite",
+   "wert": "rechts",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur flieht spaeter nach links (e04) – das Monster kommt von der anderen Seite",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m01].art",
+   "wert": "auftritt",
+   "herkunft": "text",
+   "grund": "Ereignis e01: auftritt/hervor",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m01].richtung",
+   "wert": "links",
+   "herkunft": "text",
+   "grund": "Text: hinter haus hervor",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ausdruecke[a01].ausdruck",
+   "wert": "entsetzt",
+   "herkunft": "text",
+   "grund": "Ereignis e03: Gefuehl entsetzt",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m02].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Ereignis e03: gefuehl/entsetzt",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m02].name",
+   "wert": "AN_Erschrecken",
+   "herkunft": "regel",
+   "grund": "Geste der Bibliothek, die zu diesem Ereignis passt",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m03].art",
+   "wert": "drehen",
+   "herkunft": "regel",
+   "grund": "Umdrehen vor dem Richtungswechsel",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m03].richtung",
+   "wert": "links",
+   "herkunft": "regel",
+   "grund": "Umdrehen vor dem Richtungswechsel",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m04].art",
+   "wert": "rennen",
+   "herkunft": "text",
+   "grund": "Ereignis e04: bewegung/rennen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m04].richtung",
+   "wert": "links",
+   "herkunft": "text",
+   "grund": "Text: nach links",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "halbtotale",
+   "herkunft": "regel",
+   "grund": "krampus tritt auf: die Kamera zeigt den Ort, an dem die Figur ankommt, und naehert sich (Enthuellung)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "krampus",
+   "herkunft": "regel",
+   "grund": "krampus tritt auf: die Kamera zeigt den Ort, an dem die Figur ankommt, und naehert sich (Enthuellung)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "push_in",
+   "herkunft": "regel",
+   "grund": "krampus tritt auf: die Kamera zeigt den Ort, an dem die Figur ankommt, und naehert sich (Enthuellung) (Tempo 2.6 %/s aus dem Stilprofil)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "halbtotale",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "verfolgung",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d024",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].licht.stimmung",
+   "wert": "nacht",
+   "herkunft": "regel",
+   "grund": "Lichtstimmung des Schauplatzes",
+   "satz": null,
+   "ersetzt": null
+  }
+ ],
+ "musik": {
+  "spannung": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.05,
+    0.5
+   ],
+   [
+    0.1,
+    0.5
+   ],
+   [
+    0.2,
+    0.85
+   ],
+   [
+    5.23,
+    0.85
+   ],
+   [
+    8.63,
+    0.85
+   ]
+  ],
+  "erklaerung": "aus dem Inhalt: Auftritt, Naeherkommen, Drohung heben die Spannung; Stille vor einem Geraeusch ohne Quelle senkt sie"
+ },
+ "korrekturen": {
+  "bildausschnitt": {},
+  "verlauf": [
+   {
+    "runde": 1,
+    "fehler": 0,
+    "hinweise": 0,
+    "regeln": []
+   }
+  ]
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "raum.planhinweis",
+   "stufe": "hinweis",
+   "system": "E",
+   "schritt": 7,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "krampus: der Weg in e01 ist in der Zeit des Satzes nicht ganz zu schaffen – er endet bei x = 0.25, Tiefe 3.45; das Ziel bleibt vorgemerkt",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "ton.hoerpruefung_fehlt",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "studio/kern/kette.py",
+   "ort": {},
+   "text": "kein Mensch hat Stimme, Musik und Geraeusche gehoert – Lautheit, Einsatz und Verstaendlichkeit sind gemessen, der Klang ist ungeprueft",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

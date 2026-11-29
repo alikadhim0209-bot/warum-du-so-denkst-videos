@@ -1,0 +1,638 @@
+{
+ "format": "protokoll/2",
+ "start": "2026-11-29 23:12:57",
+ "projekt": "projekte/test_b_wetter",
+ "git_stand": "b1a98e2",
+ "steuerung": "studio/kern/kette.py (Auftrag 14: 21 Schritte)",
+ "aufruf": {
+  "stil": "STYLE_002",
+  "bis_schritt": 14,
+  "freigabe": false,
+  "qualitaet": "sendung",
+  "prozesse": 3,
+  "verfahren": "auto"
+ },
+ "schritte": [
+  {
+   "nr": 1,
+   "name": "Geschichte eingeben",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "PROJEKT/geschichte.txt",
+   "datei": "projekte/test_b_wetter/geschichte.txt",
+   "zeichen": 215,
+   "woerter": 37
+  },
+  {
+   "nr": 2,
+   "name": "Geschichte analysieren",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 2.2,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/verstehen.py: Grammatikmodell (spaCy), Rueckfall Wortlisten, Schnittstelle fuer eine externe Analyse",
+   "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+   "saetze": 4,
+   "wesen": {
+    "kind": "Lena"
+   },
+   "ereignisse": 6,
+   "orte": [
+    "gasse_nacht",
+    "winterhof_nacht"
+   ]
+  },
+  {
+   "nr": 3,
+   "name": "Ereignisse und Beziehungen verstehen",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Ereignisliste (wer, was, wo, Richtung, Bezug, Verneinung, Absicht, Zeitfolge); Lueckenpruefung studio/kern/abdeckung.py",
+   "nach_typ": {
+    "haltung": 1,
+    "umgebung": 4,
+    "bewegung": 1
+   },
+   "verneint": [],
+   "nur_beabsichtigt": [],
+   "mit_richtung": [],
+   "mit_bezug": [],
+   "zeitbeziehungen": []
+  },
+  {
+   "nr": 4,
+   "name": "Drehbuch erstellen",
+   "system": "B",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Sprechtext mit Rollen, Stimme (werkzeuge/stimme_piper.py), Zeitplan aus der gemessenen Stimme",
+   "stimme": "vorhandene Stimme wiederverwendet (Sprechtext unveraendert)",
+   "dauer_s": 16.236,
+   "saetze": 4,
+   "woerter_pro_min": 156.9,
+   "saetze_mit_rollenstimme": 0,
+   "zeitplan": "Satzanfaenge der gemessenen Stimme",
+   "hinweis": "die Stimme entsteht hier, weil ihre Satzlaengen den Zeitplan aller Bewegungen bestimmen; angehoert hat sie niemand"
+  },
+  {
+   "nr": 5,
+   "name": "Szenen planen",
+   "system": "B",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/inszenierung.py: Szenen aus den Orten des Textes, Beats aus den Saetzen",
+   "szenen": [
+    {
+     "id": "sz01",
+     "ort": "winterhof_nacht",
+     "bild": [
+      1,
+      230
+     ],
+     "saetze": 2,
+     "sekunden": 7.67
+    },
+    {
+     "id": "sz02",
+     "ort": "gasse_nacht",
+     "bild": [
+      231,
+      487
+     ],
+     "saetze": 2,
+     "sekunden": 8.57
+    }
+   ],
+   "dauer_s": 16.236
+  },
+  {
+   "nr": 6,
+   "name": "Figuren auswaehlen",
+   "system": "C",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Besetzung aus der Figurenbibliothek, Fingerabdruecke aus dem Manifest",
+   "figuren": {
+    "kind": {
+     "art": "hauptfigur",
+     "figur": "Erzaehler",
+     "outfit": "klassik",
+     "variante": null,
+     "name_im_text": "Lena"
+    }
+   },
+   "szenen": {
+    "sz01": [
+     "kind"
+    ],
+    "sz02": [
+     "kind"
+    ]
+   }
+  },
+  {
+   "nr": 7,
+   "name": "Raeumliche Stellprobe",
+   "system": "E",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Plaetze, Seiten, Wege um Hindernisse (studio/kern/buehne.py) – vor jeder Animation",
+   "stellprobe": {
+    "sz01": {
+     "kind": {
+      "x": -3.2,
+      "tiefe": 0.0,
+      "blick": 1,
+      "sichtbar_ab": 1
+     }
+    },
+    "sz02": {
+     "kind": {
+      "x": -1.407,
+      "tiefe": 0.0,
+      "blick": 1,
+      "sichtbar_ab": 231
+     }
+    }
+   }
+  },
+  {
+   "nr": 8,
+   "name": "Bewegungen planen",
+   "system": "D",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 1,
+   "befunde": [
+    "B0001"
+   ],
+   "dateien": {},
+   "modul": "je Ereignis eine Bewegung mit Bild, Ort und Tiefe; Reaktionen als Annahme gekennzeichnet",
+   "bewegungen": 1,
+   "nach_art": {
+    "gehen": 1
+   },
+   "ausdruecke": 0,
+   "blicke": 0,
+   "hinweis": "Bewegungen entstehen zusammen mit der Stellprobe (Schritt 7); hier ausgewertet"
+  },
+  {
+   "nr": 9,
+   "name": "Kamera planen",
+   "system": "F",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "je Beat ein bis zwei Einstellungen nach dem Inhalt",
+   "einstellungen": 4,
+   "groessen": {
+    "totale": 4
+   },
+   "bewegungen": {
+    "push_in": 3,
+    "verfolgung": 1
+   },
+   "ziele": {
+    "kind": 1,
+    "ort": 3
+   },
+   "mittlere_dauer_s": 4.06
+  },
+  {
+   "nr": 10,
+   "name": "Umgebung und Licht planen",
+   "system": "G",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Umgebungsereignisse des Textes als Effekte mit Zeitpunkt; Lichtstimmung des Schauplatzes",
+   "szenen": {
+    "sz01": {
+     "ort": "winterhof_nacht",
+     "licht": "nacht",
+     "wetter": null,
+     "effekte": [
+      {
+       "art": "wind",
+       "ereignis": "e02"
+      },
+      {
+       "art": "wetter_staerker",
+       "ereignis": "e03"
+      }
+     ]
+    },
+    "sz02": {
+     "ort": "gasse_nacht",
+     "licht": "nacht",
+     "wetter": null,
+     "effekte": [
+      {
+       "art": "nebel",
+       "ereignis": "e05"
+      },
+      {
+       "art": "ferngewitter",
+       "ereignis": "e06"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "nr": 11,
+   "name": "Audio planen",
+   "system": "H",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Geraeusche der Ereignisse, Atmo je Ort, Stille, Spannungskurve der Musik",
+   "geplante_toene": {
+    "atmo": 2,
+    "wind_heulen": 1,
+    "donner_fern": 1
+   },
+   "musik_spannung": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.05,
+     0.5
+    ],
+    [
+     7.67,
+     0.45
+    ],
+    [
+     16.24,
+     0.6
+    ]
+   ],
+   "hinweis": "Schritt-Toene kommen erst im Bau dazu: sie liegen auf den gemessenen Fussaufsaetzen"
+  },
+  {
+   "nr": 12,
+   "name": "Alle Plaene kontrollieren",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 2,
+   "befunde": [
+    "B0002",
+    "B0003"
+   ],
+   "dateien": {},
+   "modul": "studio/kern/modell.pruefe + studio/kern/planpruefung3.py",
+   "entscheidungen": 28,
+   "herkunft": {
+    "text": 8,
+    "vorgabe": 0,
+    "annahme": 3,
+    "stil": 0,
+    "regel": 17,
+    "korrektur": 0
+   },
+   "modell": "projekte/test_b_wetter/ausgabe/film/modell.json"
+  },
+  {
+   "nr": 13,
+   "name": "Szenen animieren",
+   "system": "D",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 1.8,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "skripte/31_bauen.py (studio/bau3.py), Vermessung, Soll-Ist (studio/kern/sollist3.py), Korrektur in Runden",
+   "runden": [
+    {
+     "runde": 1,
+     "fehler": 0,
+     "hinweise": 0,
+     "regeln": []
+    }
+   ],
+   "korrekturen": {},
+   "toene_nach_dem_bau": {
+    "atmo": 2,
+    "wind_heulen": 1,
+    "schritt_weich": 4,
+    "donner_fern": 1
+   },
+   "bauzeit_s": {
+    "sz01": 0.4,
+    "sz02": 0.7
+   },
+   "pruefung": "geometrisch an gemessenen Umrissen (jedes dritte Bild) – kein gerendertes Bild"
+  },
+  {
+   "nr": 14,
+   "name": "Audio erstellen und synchronisieren",
+   "system": "H",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 130.2,
+   "fehler": 0,
+   "hinweise": 2,
+   "befunde": [
+    "B0004",
+    "B0005"
+   ],
+   "dateien": {},
+   "modul": "werkzeuge/tonmischung.py; qa/tonsync.py, qa/verstaendlichkeit.py, Lautheit, Sprache gegen Musik",
+   "lautheit": {
+    "lufs": -16.6,
+    "spitze_dbfs": -1.5,
+    "lra": 2.1
+   },
+   "sprache_ueber_begleitung_db": 15.2,
+   "tonsync": {
+    "ereignisse": 6,
+    "ok": 6,
+    "schwach": 0,
+    "fehlt": 0,
+    "ueberlagert": 0,
+    "einsatz_median_s": -0.005,
+    "einsatz_max_s": 0.11
+   },
+   "verstaendlichkeit": {
+    "woerter": 37,
+    "in_der_mischung_erkannt": 34,
+    "in_der_rohen_stimme_erkannt": 32,
+    "anteil_mischung": 0.919,
+    "anteil_stimme": 0.865,
+    "verlust_durch_die_mischung": 0.0
+   },
+   "runden": [
+    {
+     "runde": 1,
+     "fehler": 0,
+     "effekte_ohne_einsatz": [],
+     "effekt_db": {}
+    }
+   ],
+   "tonplan": "projekte/test_b_wetter/ausgabe/film/tonplan.json",
+   "datei": "projekte/test_b_wetter/ausgabe/film/ton.wav"
+  },
+  {
+   "nr": 15,
+   "name": "Szenen rendern",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "gesperrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "Produktionssperre: Rendern und Export brauchen die Freigabe des Nutzers",
+   "modul": "skripte/31_bauen.py --von --bis in parallelen Prozessen; qa/bildfolge_pruefen.py"
+  },
+  {
+   "nr": 16,
+   "name": "Video zusammensetzen",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "werkzeuge/zusammenbau.py: Bilder, Abblenden, Untertitel, Ton"
+  },
+  {
+   "nr": 17,
+   "name": "Bild und Ton kontrollieren",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "Datei, Bildfolge, Schwarzbilder, Tonspur, Kontaktboegen aus dem fertigen Film"
+  },
+  {
+   "nr": 18,
+   "name": "Fehler korrigieren",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "Ursache -> verantwortliches Modul -> Korrektur (Bilder neu, Ton neu); feste Grenzen"
+  },
+  {
+   "nr": 19,
+   "name": "Erneut rendern, falls erforderlich",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "nur was die Korrektur betrifft; danach dieselbe Kontrolle wie Schritt 17"
+  },
+  {
+   "nr": 20,
+   "name": "Endprodukt exportieren",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "gesperrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "Produktionssperre: Rendern und Export brauchen die Freigabe des Nutzers",
+   "modul": "Filmdatei, Produktionsmaterial (studio/kern/unterlagen.py)"
+  },
+  {
+   "nr": 21,
+   "name": "Produktionsbericht",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/protokoll.py, studio/kern/unterlagen.py",
+   "bericht": "projekte/test_b_wetter/ausgabe/film/produktionsbericht.md",
+   "protokoll": "projekte/test_b_wetter/ausgabe/film/protokoll.json"
+  }
+ ],
+ "gesamturteil": "unvollstaendig",
+ "menschliche_abnahme": {
+  "sichtpruefung": "ausstehend",
+  "hoerpruefung": "ausstehend"
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s03"
+   },
+   "text": "szenen[sz02].bewegungen[m01].art = gehen: der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "Zeit- oder Ursachenwort 'Später' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Später"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "ohne Wirkung: dunkle („Später ging Lena durch die dunkle Gasse.“)",
+   "messwert": {
+    "woerter": [
+     "dunkle"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "ton.verstaendlichkeit",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/verstaendlichkeit.py",
+   "ort": {},
+   "text": "die Spracherkennung versteht in der Mischung 92 % der Woerter (rohe Stimme: 86 %); Abweichungen: [{'soll': 'stall', 'gehoert': 'stahl'}, {'soll': 'dichter', 'gehoert': 'dicht der'}, {'soll': 'grollte', 'gehoert': 'kräute'}]",
+   "messwert": {
+    "anteil_mischung": 0.919,
+    "anteil_stimme": 0.865
+   },
+   "grenze": ">= 95 %",
+   "ursache": "seltene Woerter oder Aussprache der Stimme – nicht die Mischung",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "ton.hoerpruefung_fehlt",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "studio/kern/kette.py",
+   "ort": {},
+   "text": "kein Mensch hat Stimme, Musik und Geraeusche gehoert – Lautheit, Einsatz und Verstaendlichkeit sind gemessen, der Klang ist ungeprueft",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ],
+ "zaehlung": {
+  "fehler": 0,
+  "hinweise": 5
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 13.99,
+ "sprechende_s": 12.4,
+ "woerter_gesamt": 33,
+ "woerter_pro_min": 166.4,
+ "woerter_von_der_erkennung_bestaetigt": 31,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Tom ging durch die enge Gasse.",
+   "start": 0.5,
+   "ende": 1.938,
+   "pause_s": 0.79,
+   "marke": "s01",
+   "gehoert": "Tom ging durch die enge Gasse.",
+   "woerter": [
+    {
+     "wort": "Tom",
+     "start": 0.5,
+     "ende": 0.72
+    },
+    {
+     "wort": "ging",
+     "start": 0.72,
+     "ende": 0.94
+    },
+    {
+     "wort": "durch",
+     "start": 0.94,
+     "ende": 1.1
+    },
+    {
+     "wort": "die",
+     "start": 1.1,
+     "ende": 1.24
+    },
+    {
+     "wort": "enge",
+     "start": 1.24,
+     "ende": 1.48
+    },
+    {
+     "wort": "Gasse",
+     "start": 1.48,
+     "ende": 1.74
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette.",
+   "start": 2.728,
+   "ende": 6.228,
+   "pause_s": 0.79,
+   "marke": "s02",
+   "gehoert": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette.",
+   "woerter": [
+    {
+     "wort": "Vor",
+     "start": 2.728,
+     "ende": 2.988
+    },
+    {
+     "wort": "ihm",
+     "start": 2.988,
+     "ende": 3.188
+    },
+    {
+     "wort": "stampfte",
+     "start": 3.188,
+     "ende": 3.748
+    },
+    {
+     "wort": "der",
+     "start": 3.748,
+     "ende": 3.888
+    },
+    {
+     "wort": "Krampus",
+     "start": 3.888,
+     "ende": 4.388
+    },
+    {
+     "wort": "heran",
+     "start": 4.388,
+     "ende": 4.808
+    },
+    {
+     "wort": "und",
+     "start": 4.808,
+     "ende": 5.108
+    },
+    {
+     "wort": "rasselte",
+     "start": 5.108,
+     "ende": 5.548
+    },
+    {
+     "wort": "mit",
+     "start": 5.548,
+     "ende": 5.688
+    },
+    {
+     "wort": "der",
+     "start": 5.688,
+     "ende": 5.768
+    },
+    {
+     "wort": "Kette",
+     "start": 5.768,
+     "ende": 6.068
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Tom wich zurück.",
+   "start": 7.018,
+   "ende": 7.937,
+   "pause_s": 0.79,
+   "marke": "s03",
+   "gehoert": "Tom wich zurück.",
+   "woerter": [
+    {
+     "wort": "Tom",
+     "start": 7.018,
+     "ende": 7.218
+    },
+    {
+     "wort": "wich",
+     "start": 7.218,
+     "ende": 7.458
+    },
+    {
+     "wort": "zurück",
+     "start": 7.458,
+     "ende": 7.698
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an.",
+   "start": 8.727,
+   "ende": 12.4,
+   "pause_s": 0.79,
+   "marke": "s04",
+   "gehoert": "Da flattete hinter ihm der Nachtkrapp auf die Mauer und startte ihn an.",
+   "woerter": [
+    {
+     "wort": "Da",
+     "start": 8.727,
+     "ende": 8.847
+    },
+    {
+     "wort": "flatterte",
+     "start": 8.847,
+     "ende": 9.287
+    },
+    {
+     "wort": "hinter",
+     "start": 9.287,
+     "ende": 9.507
+    },
+    {
+     "wort": "ihm",
+     "start": 9.507,
+     "ende": 9.727
+    },
+    {
+     "wort": "der",
+     "start": 9.727,
+     "ende": 9.867
+    },
+    {
+     "wort": "Nachtkrapp",
+     "start": 9.867,
+     "ende": 10.507
+    },
+    {
+     "wort": "auf",
+     "start": 10.507,
+     "ende": 10.627
+    },
+    {
+     "wort": "die",
+     "start": 10.627,
+     "ende": 10.787
+    },
+    {
+     "wort": "Mauer",
+     "start": 10.787,
+     "ende": 11.147
+    },
+    {
+     "wort": "und",
+     "start": 11.147,
+     "ende": 11.447
+    },
+    {
+     "wort": "starrte",
+     "start": 11.447,
+     "ende": 11.887
+    },
+    {
+     "wort": "ihn",
+     "start": 11.887,
+     "ende": 12.007
+    },
+    {
+     "wort": "an",
+     "start": 12.007,
+     "ende": 12.187
+    }
+   ]
+  }
+ ]
+}

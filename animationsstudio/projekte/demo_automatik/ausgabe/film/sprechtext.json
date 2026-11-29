@@ -1,0 +1,70 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.8,
+ "saetze": [
+  {
+   "text": "Es war ein heißer Mittag, und Mia lief allein durch das Kornfeld.",
+   "pause_s": 0.79,
+   "marke": "s01"
+  },
+  {
+   "text": "Plötzlich stand eine Frau in Weiß zwischen den Ähren – die Mittagsfrau.",
+   "pause_s": 0.79,
+   "marke": "s02"
+  },
+  {
+   "text": "Sie hob ihre Sichel und lauerte.",
+   "pause_s": 0.79,
+   "marke": "s03"
+  },
+  {
+   "text": "Mia erschrak und rannte davon.",
+   "pause_s": 1.29,
+   "marke": "s04"
+  },
+  {
+   "text": "In der Nacht schneite es auf dem Hof.",
+   "pause_s": 0.79,
+   "marke": "s05"
+  },
+  {
+   "text": "Ketten rasselten im Dunkeln.",
+   "pause_s": 0.79,
+   "marke": "s06"
+  },
+  {
+   "text": "Der Krampus stampfte durch den Schnee und brüllte.",
+   "pause_s": 0.79,
+   "marke": "s07"
+  },
+  {
+   "text": "Mia duckte sich hinter den Zaun und zitterte vor Angst.",
+   "pause_s": 1.29,
+   "marke": "s08"
+  },
+  {
+   "text": "Später lag Mia in ihrem Zimmer im Bett.",
+   "pause_s": 0.79,
+   "marke": "s09"
+  },
+  {
+   "text": "Etwas klopfte ans Fenster.",
+   "pause_s": 0.79,
+   "marke": "s10"
+  },
+  {
+   "text": "Ein riesiger Rabe sah herein – der Nachtkrapp.",
+   "pause_s": 0.79,
+   "marke": "s11"
+  },
+  {
+   "text": "Mia hielt den Atem an und wich zurück.",
+   "pause_s": 0.79,
+   "marke": "s12"
+  }
+ ]
+}

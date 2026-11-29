@@ -1,0 +1,666 @@
+{
+ "format": "protokoll/2",
+ "start": "2026-11-29 23:03:00",
+ "projekt": "projekte/test_a_rennen",
+ "git_stand": "b1a98e2",
+ "steuerung": "studio/kern/kette.py (Auftrag 14: 21 Schritte)",
+ "aufruf": {
+  "stil": "STYLE_002",
+  "bis_schritt": 14,
+  "freigabe": false,
+  "qualitaet": "sendung",
+  "prozesse": 3,
+  "verfahren": "auto"
+ },
+ "schritte": [
+  {
+   "nr": 1,
+   "name": "Geschichte eingeben",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "PROJEKT/geschichte.txt",
+   "datei": "projekte/test_a_rennen/geschichte.txt",
+   "zeichen": 175,
+   "woerter": 28
+  },
+  {
+   "nr": 2,
+   "name": "Geschichte analysieren",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 2.1,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/verstehen.py: Grammatikmodell (spaCy), Rueckfall Wortlisten, Schnittstelle fuer eine externe Analyse",
+   "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+   "saetze": 4,
+   "wesen": {
+    "krampus": "Krampus",
+    "kind": "Jonas"
+   },
+   "ereignisse": 6,
+   "orte": [
+    "dorfstrasse_nacht"
+   ]
+  },
+  {
+   "nr": 3,
+   "name": "Ereignisse und Beziehungen verstehen",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Ereignisliste (wer, was, wo, Richtung, Bezug, Verneinung, Absicht, Zeitfolge); Lueckenpruefung studio/kern/abdeckung.py",
+   "nach_typ": {
+    "bewegung": 2,
+    "auftritt": 1,
+    "gefuehl": 2,
+    "haltung": 1
+   },
+   "verneint": [],
+   "nur_beabsichtigt": [],
+   "mit_richtung": [],
+   "mit_bezug": [
+    "e04"
+   ],
+   "zeitbeziehungen": []
+  },
+  {
+   "nr": 4,
+   "name": "Drehbuch erstellen",
+   "system": "B",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Sprechtext mit Rollen, Stimme (werkzeuge/stimme_piper.py), Zeitplan aus der gemessenen Stimme",
+   "stimme": "vorhandene Stimme wiederverwendet (Sprechtext unveraendert)",
+   "dauer_s": 14.03,
+   "saetze": 4,
+   "woerter_pro_min": 140.7,
+   "saetze_mit_rollenstimme": 0,
+   "zeitplan": "Satzanfaenge der gemessenen Stimme",
+   "hinweis": "die Stimme entsteht hier, weil ihre Satzlaengen den Zeitplan aller Bewegungen bestimmen; angehoert hat sie niemand"
+  },
+  {
+   "nr": 5,
+   "name": "Szenen planen",
+   "system": "B",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/inszenierung.py: Szenen aus den Orten des Textes, Beats aus den Saetzen",
+   "szenen": [
+    {
+     "id": "sz01",
+     "ort": "dorfstrasse_nacht",
+     "bild": [
+      1,
+      421
+     ],
+     "saetze": 4,
+     "sekunden": 14.03
+    }
+   ],
+   "dauer_s": 14.03
+  },
+  {
+   "nr": 6,
+   "name": "Figuren auswaehlen",
+   "system": "C",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Besetzung aus der Figurenbibliothek, Fingerabdruecke aus dem Manifest",
+   "figuren": {
+    "krampus": {
+     "art": "monster",
+     "figur": "Krampus",
+     "outfit": null,
+     "variante": "augenringe_deutlich",
+     "name_im_text": null
+    },
+    "kind": {
+     "art": "hauptfigur",
+     "figur": "Erzaehler",
+     "outfit": "klassik",
+     "variante": null,
+     "name_im_text": "Jonas"
+    }
+   },
+   "szenen": {
+    "sz01": [
+     "kind",
+     "krampus"
+    ]
+   }
+  },
+  {
+   "nr": 7,
+   "name": "Raeumliche Stellprobe",
+   "system": "E",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Plaetze, Seiten, Wege um Hindernisse (studio/kern/buehne.py) – vor jeder Animation",
+   "stellprobe": {
+    "sz01": {
+     "kind": {
+      "x": -0.064,
+      "tiefe": 0.0,
+      "blick": -1,
+      "sichtbar_ab": 1
+     },
+     "krampus": {
+      "x": -5.65,
+      "tiefe": 0.45,
+      "blick": 1,
+      "sichtbar_ab": 123,
+      "seite": "links"
+     }
+    }
+   }
+  },
+  {
+   "nr": 8,
+   "name": "Bewegungen planen",
+   "system": "D",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 1,
+   "befunde": [
+    "B0001"
+   ],
+   "dateien": {},
+   "modul": "je Ereignis eine Bewegung mit Bild, Ort und Tiefe; Reaktionen als Annahme gekennzeichnet",
+   "bewegungen": 6,
+   "nach_art": {
+    "gehen": 1,
+    "auftritt": 1,
+    "geste": 2,
+    "drehen": 1,
+    "rennen": 1
+   },
+   "ausdruecke": 2,
+   "blicke": 1,
+   "hinweis": "Bewegungen entstehen zusammen mit der Stellprobe (Schritt 7); hier ausgewertet"
+  },
+  {
+   "nr": 9,
+   "name": "Kamera planen",
+   "system": "F",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "je Beat ein bis zwei Einstellungen nach dem Inhalt",
+   "einstellungen": 4,
+   "groessen": {
+    "halbtotale": 2,
+    "nah": 1,
+    "totale": 1
+   },
+   "bewegungen": {
+    "statisch": 2,
+    "verfolgung": 2
+   },
+   "ziele": {
+    "beide": 1,
+    "kind": 3
+   },
+   "mittlere_dauer_s": 3.51
+  },
+  {
+   "nr": 10,
+   "name": "Umgebung und Licht planen",
+   "system": "G",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Umgebungsereignisse des Textes als Effekte mit Zeitpunkt; Lichtstimmung des Schauplatzes",
+   "szenen": {
+    "sz01": {
+     "ort": "dorfstrasse_nacht",
+     "licht": "nacht",
+     "wetter": null,
+     "effekte": []
+    }
+   }
+  },
+  {
+   "nr": 11,
+   "name": "Audio planen",
+   "system": "H",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Geraeusche der Ereignisse, Atmo je Ort, Stille, Spannungskurve der Musik",
+   "geplante_toene": {
+    "atmo": 1,
+    "auftritt": 1
+   },
+   "musik_spannung": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.05,
+     0.5
+    ],
+    [
+     3.67,
+     0.5
+    ],
+    [
+     4.27,
+     0.85
+    ],
+    [
+     8.17,
+     0.85
+    ],
+    [
+     14.03,
+     0.85
+    ]
+   ],
+   "hinweis": "Schritt-Toene kommen erst im Bau dazu: sie liegen auf den gemessenen Fussaufsaetzen"
+  },
+  {
+   "nr": 12,
+   "name": "Alle Plaene kontrollieren",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 3,
+   "befunde": [
+    "B0002",
+    "B0003",
+    "B0004"
+   ],
+   "dateien": {},
+   "modul": "studio/kern/modell.pruefe + studio/kern/planpruefung3.py",
+   "entscheidungen": 35,
+   "herkunft": {
+    "text": 11,
+    "vorgabe": 0,
+    "annahme": 3,
+    "stil": 0,
+    "regel": 21,
+    "korrektur": 0
+   },
+   "modell": "projekte/test_a_rennen/ausgabe/film/modell.json"
+  },
+  {
+   "nr": 13,
+   "name": "Szenen animieren",
+   "system": "D",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 3.6,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "skripte/31_bauen.py (studio/bau3.py), Vermessung, Soll-Ist (studio/kern/sollist3.py), Korrektur in Runden",
+   "runden": [
+    {
+     "runde": 1,
+     "fehler": 0,
+     "hinweise": 0,
+     "regeln": []
+    }
+   ],
+   "korrekturen": {},
+   "toene_nach_dem_bau": {
+    "atmo": 1,
+    "schritt_weich": 5,
+    "auftritt": 1,
+    "stampfen": 4,
+    "schritt_lauf": 6
+   },
+   "bauzeit_s": {
+    "sz01": 2.8
+   },
+   "pruefung": "geometrisch an gemessenen Umrissen (jedes dritte Bild) – kein gerendertes Bild"
+  },
+  {
+   "nr": 14,
+   "name": "Audio erstellen und synchronisieren",
+   "system": "H",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 47.6,
+   "fehler": 0,
+   "hinweise": 3,
+   "befunde": [
+    "B0005",
+    "B0006",
+    "B0007"
+   ],
+   "dateien": {},
+   "modul": "werkzeuge/tonmischung.py; qa/tonsync.py, qa/verstaendlichkeit.py, Lautheit, Sprache gegen Musik",
+   "lautheit": {
+    "lufs": -16.6,
+    "spitze_dbfs": -1.5,
+    "lra": 1.1
+   },
+   "sprache_ueber_begleitung_db": 12.4,
+   "tonsync": {
+    "ereignisse": 16,
+    "ok": 14,
+    "schwach": 1,
+    "fehlt": 0,
+    "ueberlagert": 1,
+    "einsatz_median_s": -0.002,
+    "einsatz_max_s": 0.005
+   },
+   "verstaendlichkeit": {
+    "woerter": 28,
+    "in_der_mischung_erkannt": 26,
+    "in_der_rohen_stimme_erkannt": 27,
+    "anteil_mischung": 0.929,
+    "anteil_stimme": 0.964,
+    "verlust_durch_die_mischung": 0.036
+   },
+   "runden": [
+    {
+     "runde": 1,
+     "fehler": 0,
+     "effekte_ohne_einsatz": [],
+     "effekt_db": {}
+    }
+   ],
+   "tonplan": "projekte/test_a_rennen/ausgabe/film/tonplan.json",
+   "datei": "projekte/test_a_rennen/ausgabe/film/ton.wav"
+  },
+  {
+   "nr": 15,
+   "name": "Szenen rendern",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "gesperrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "Produktionssperre: Rendern und Export brauchen die Freigabe des Nutzers",
+   "modul": "skripte/31_bauen.py --von --bis in parallelen Prozessen; qa/bildfolge_pruefen.py"
+  },
+  {
+   "nr": 16,
+   "name": "Video zusammensetzen",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "werkzeuge/zusammenbau.py: Bilder, Abblenden, Untertitel, Ton"
+  },
+  {
+   "nr": 17,
+   "name": "Bild und Ton kontrollieren",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "Datei, Bildfolge, Schwarzbilder, Tonspur, Kontaktboegen aus dem fertigen Film"
+  },
+  {
+   "nr": 18,
+   "name": "Fehler korrigieren",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "Ursache -> verantwortliches Modul -> Korrektur (Bilder neu, Ton neu); feste Grenzen"
+  },
+  {
+   "nr": 19,
+   "name": "Erneut rendern, falls erforderlich",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "dieser Lauf endet nach Schritt 14",
+   "modul": "nur was die Korrektur betrifft; danach dieselbe Kontrolle wie Schritt 17"
+  },
+  {
+   "nr": 20,
+   "name": "Endprodukt exportieren",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "gesperrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "Produktionssperre: Rendern und Export brauchen die Freigabe des Nutzers",
+   "modul": "Filmdatei, Produktionsmaterial (studio/kern/unterlagen.py)"
+  },
+  {
+   "nr": 21,
+   "name": "Produktionsbericht",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/protokoll.py, studio/kern/unterlagen.py",
+   "bericht": "projekte/test_a_rennen/ausgabe/film/produktionsbericht.md",
+   "protokoll": "projekte/test_a_rennen/ausgabe/film/protokoll.json"
+  }
+ ],
+ "gesamturteil": "unvollstaendig",
+ "menschliche_abnahme": {
+  "sichtpruefung": "ausstehend",
+  "hoerpruefung": "ausstehend"
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s01"
+   },
+   "text": "szenen[sz01].bewegungen[m01].art = gehen: der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: abends, allein („Jonas ging abends allein die Dorfstraße entlang.“)",
+   "messwert": {
+    "woerter": [
+     "abends",
+     "allein"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Plötzlich' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Plötzlich"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Erst' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Erst"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "ton.sync",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/tonsync.py",
+   "ort": {},
+   "text": "1 Effekte heben sich nur schwach ab (3–6 dB): schritt_weich",
+   "messwert": {
+    "anzahl": 1
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "ton.verstaendlichkeit",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/verstaendlichkeit.py",
+   "ort": {},
+   "text": "die Spracherkennung versteht in der Mischung 93 % der Woerter (rohe Stimme: 96 %); Abweichungen: [{'soll': 'krampus', 'gehoert': 'krampoos'}, {'soll': 'laterne', 'gehoert': 'latene'}]",
+   "messwert": {
+    "anteil_mischung": 0.929,
+    "anteil_stimme": 0.964
+   },
+   "grenze": ">= 95 %",
+   "ursache": "teils die Mischung",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "ton.hoerpruefung_fehlt",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "studio/kern/kette.py",
+   "ort": {},
+   "text": "kein Mensch hat Stimme, Musik und Geraeusche gehoert – Lautheit, Einsatz und Verstaendlichkeit sind gemessen, der Klang ist ungeprueft",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ],
+ "zaehlung": {
+  "fehler": 0,
+  "hinweise": 7
+ }
+}

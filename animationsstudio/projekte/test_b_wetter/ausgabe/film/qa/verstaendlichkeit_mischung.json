@@ -1,0 +1,21 @@
+{
+ "ton": "ton.wav",
+ "woerter": 37,
+ "richtig_erkannt": 34,
+ "anteil": 0.919,
+ "gehoert": "Lena stand im verschneiten Hof vor dem Stahl. Der Wind heulte und der Schnee fiel immer dichter. Später ging Lena durch die dunkle Gasse. Dicht der Nebel zog über das Pflaster und in der ferne Kräute ein Gewitter.",
+ "abweichungen": [
+  {
+   "soll": "stall",
+   "gehoert": "stahl"
+  },
+  {
+   "soll": "dichter",
+   "gehoert": "dicht der"
+  },
+  {
+   "soll": "grollte",
+   "gehoert": "kräute"
+  }
+ ]
+}

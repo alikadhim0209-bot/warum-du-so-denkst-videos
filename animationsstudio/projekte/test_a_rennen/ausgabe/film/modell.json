@@ -1,0 +1,1357 @@
+{
+ "format": "film/3",
+ "titel": "test_a_rennen",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Jonas ging abends allein die Dorfstraße entlang. Plötzlich trat der Krampus aus dem Schatten. Jonas erschrak und rannte davon. Erst an der Laterne blieb er stehen und keuchte.",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Jonas ging abends allein die Dorfstraße entlang."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Plötzlich trat der Krampus aus dem Schatten."
+   },
+   {
+    "id": "s03",
+    "absatz": 0,
+    "text": "Jonas erschrak und rannte davon."
+   },
+   {
+    "id": "s04",
+    "absatz": 0,
+    "text": "Erst an der Laterne blieb er stehen und keuchte."
+   }
+  ]
+ },
+ "verstaendnis": {
+  "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+  "wesen": {
+   "krampus": {
+    "art": "monster",
+    "monster": "Krampus",
+    "genus": "m",
+    "nennungen": 1
+   },
+   "kind": {
+    "art": "mensch",
+    "name": "Jonas",
+    "genus": "m",
+    "nennungen": 2
+   }
+  },
+  "ereignisse": [
+   {
+    "id": "e01",
+    "satz": "s01",
+    "folge": 0,
+    "typ": "bewegung",
+    "art": "gehen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      0,
+      5
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      40,
+      47
+     ]
+    ]
+   },
+   {
+    "id": "e02",
+    "satz": "s02",
+    "folge": 0,
+    "typ": "auftritt",
+    "art": "hervor",
+    "wer": "krampus",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": {
+     "relation": "aus",
+     "ding": "schatten"
+    },
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      10,
+      14
+     ],
+     [
+      19,
+      26
+     ],
+     [
+      27,
+      30
+     ],
+     [
+      35,
+      43
+     ]
+    ]
+   },
+   {
+    "id": "e03",
+    "satz": "s03",
+    "folge": 0,
+    "typ": "gefuehl",
+    "art": "entsetzt",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      0,
+      5
+     ],
+     [
+      6,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "e04",
+    "satz": "s03",
+    "folge": 1,
+    "typ": "bewegung",
+    "art": "rennen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": {
+     "relation": "weg",
+     "zu": null
+    },
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      19,
+      25
+     ],
+     [
+      26,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "e05",
+    "satz": "s04",
+    "folge": 0,
+    "typ": "haltung",
+    "art": "anhalten",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": {
+     "relation": "an",
+     "ding": "laterne"
+    },
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      5,
+      7
+     ],
+     [
+      12,
+      19
+     ],
+     [
+      20,
+      25
+     ],
+     [
+      26,
+      28
+     ],
+     [
+      29,
+      35
+     ]
+    ]
+   },
+   {
+    "id": "e06",
+    "satz": "s04",
+    "folge": 1,
+    "typ": "gefuehl",
+    "art": "keuchen",
+    "wer": "kind",
+    "richtung": null,
+    "von_seite": null,
+    "seite": null,
+    "bezug": null,
+    "lage": null,
+    "von": null,
+    "nach": null,
+    "ort": null,
+    "weise": [],
+    "tempo": 0,
+    "verneint": false,
+    "modal": null,
+    "zeit": null,
+    "objekt": null,
+    "text": null,
+    "fern": false,
+    "belege": [
+     [
+      40,
+      47
+     ]
+    ]
+   }
+  ],
+  "orte": [
+   {
+    "satz": "s01",
+    "ort": "dorfstrasse_nacht",
+    "wort": "Dorfstraße",
+    "stark": true,
+    "beleg": [
+     29,
+     39
+    ]
+   },
+   {
+    "satz": "s04",
+    "ort": "dorfstrasse_nacht",
+    "wort": "Laterne",
+    "stark": false,
+    "beleg": [
+     12,
+     19
+    ]
+   }
+  ],
+  "zeit": "nacht",
+  "offen": [],
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 0,
+    "bis": 5,
+    "wort": "Jonas",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 6,
+    "bis": 10,
+    "wort": "ging",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s01",
+    "von": 40,
+    "bis": 47,
+    "wort": "entlang",
+    "zweck": "bewegung",
+    "ereignis": "e01"
+   },
+   {
+    "satz": "s02",
+    "von": 10,
+    "bis": 14,
+    "wort": "trat",
+    "zweck": "auftritt",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 19,
+    "bis": 26,
+    "wort": "Krampus",
+    "zweck": "auftritt",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 27,
+    "bis": 30,
+    "wort": "aus",
+    "zweck": "auftritt",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s02",
+    "von": 35,
+    "bis": 43,
+    "wort": "Schatten",
+    "zweck": "auftritt",
+    "ereignis": "e02"
+   },
+   {
+    "satz": "s03",
+    "von": 0,
+    "bis": 5,
+    "wort": "Jonas",
+    "zweck": "gefuehl",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s03",
+    "von": 6,
+    "bis": 14,
+    "wort": "erschrak",
+    "zweck": "gefuehl",
+    "ereignis": "e03"
+   },
+   {
+    "satz": "s03",
+    "von": 19,
+    "bis": 25,
+    "wort": "rannte",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s03",
+    "von": 26,
+    "bis": 31,
+    "wort": "davon",
+    "zweck": "bewegung",
+    "ereignis": "e04"
+   },
+   {
+    "satz": "s04",
+    "von": 5,
+    "bis": 7,
+    "wort": "an",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 12,
+    "bis": 19,
+    "wort": "Laterne",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 20,
+    "bis": 25,
+    "wort": "blieb",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 26,
+    "bis": 28,
+    "wort": "er",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 29,
+    "bis": 35,
+    "wort": "stehen",
+    "zweck": "haltung",
+    "ereignis": "e05"
+   },
+   {
+    "satz": "s04",
+    "von": 40,
+    "bis": 47,
+    "wort": "keuchte",
+    "zweck": "gefuehl",
+    "ereignis": "e06"
+   },
+   {
+    "satz": "s01",
+    "von": 29,
+    "bis": 39,
+    "wort": "Dorfstraße",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s04",
+    "von": 12,
+    "bis": 19,
+    "wort": "Laterne",
+    "zweck": "ort"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 16,
+   "mit_wirkung": 14,
+   "anteil_mit_wirkung": 0.875,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 2,
+     "woerter_ohne_wirkung": [
+      "abends",
+      "allein"
+     ]
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 3,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s03",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s04",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "krampus": {
+   "art": "monster",
+   "monster": "Krampus",
+   "hoehe_m": 2.45,
+   "variante": "augenringe_deutlich",
+   "fingerabdruck_soll": "6a076a7599f60f44"
+  },
+  "kind": {
+   "art": "hauptfigur",
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Jonas",
+   "hoehe_m": 1.3
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "dorfstrasse_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "effekte": []
+   },
+   "licht": {
+    "stimmung": "nacht",
+    "innen": false
+   },
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 421,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "text": "Jonas ging abends allein die Dorfstraße entlang.",
+     "bild0": 1,
+     "bild1": 122,
+     "dauer_s": 4.067
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "text": "Plötzlich trat der Krampus aus dem Schatten.",
+     "bild0": 123,
+     "bild1": 211,
+     "dauer_s": 2.967
+    },
+    {
+     "id": "b03",
+     "satz": "s03",
+     "text": "Jonas erschrak und rannte davon.",
+     "bild0": 212,
+     "bild1": 300,
+     "dauer_s": 2.967
+    },
+    {
+     "id": "b04",
+     "satz": "s04",
+     "text": "Erst an der Laterne blieb er stehen und keuchte.",
+     "bild0": 301,
+     "bild1": 421,
+     "dauer_s": 4.033
+    }
+   ],
+   "stellprobe": {
+    "kind": {
+     "x": -0.064,
+     "tiefe": 0.0,
+     "blick": -1,
+     "sichtbar_ab": 1
+    },
+    "krampus": {
+     "x": -5.65,
+     "tiefe": 0.45,
+     "blick": 1,
+     "sichtbar_ab": 123,
+     "seite": "links"
+    }
+   },
+   "bewegungen": [
+    {
+     "id": "m01",
+     "beat": 0,
+     "figur": "kind",
+     "art": "gehen",
+     "bild0": 5,
+     "bild1": 122,
+     "x0": -0.064,
+     "x1": -1.15,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e01",
+     "richtung": "links",
+     "abgang": false,
+     "blick": -1,
+     "verschwindet": null
+    },
+    {
+     "id": "m02",
+     "beat": 1,
+     "figur": "krampus",
+     "art": "auftritt",
+     "bild0": 123,
+     "bild1": 211,
+     "x0": -5.65,
+     "x1": -3.45,
+     "tiefe0": 0.45,
+     "tiefe1": 0.45,
+     "ereignis": "e02",
+     "richtung": "rechts",
+     "weise": "seite"
+    },
+    {
+     "id": "m03",
+     "beat": 2,
+     "figur": "kind",
+     "art": "geste",
+     "bild0": 216,
+     "bild1": 230,
+     "x0": -1.15,
+     "x1": -1.15,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e03",
+     "name": "AN_Erschrecken",
+     "schleife": false
+    },
+    {
+     "id": "m04",
+     "beat": 2,
+     "figur": "kind",
+     "art": "drehen",
+     "bild0": 231,
+     "bild1": 239,
+     "x0": -1.15,
+     "x1": -1.15,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e04",
+     "richtung": "rechts"
+    },
+    {
+     "id": "m05",
+     "beat": 2,
+     "figur": "kind",
+     "art": "rennen",
+     "bild0": 240,
+     "bild1": 300,
+     "x0": -1.15,
+     "x1": 0.865,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e04",
+     "richtung": "rechts",
+     "abgang": false,
+     "blick": 1,
+     "verschwindet": null
+    },
+    {
+     "id": "m06",
+     "beat": 3,
+     "figur": "kind",
+     "art": "geste",
+     "bild0": 305,
+     "bild1": 421,
+     "x0": 0.865,
+     "x1": 0.865,
+     "tiefe0": 0.0,
+     "tiefe1": 0.0,
+     "ereignis": "e06",
+     "name": "AN_Keuchen",
+     "schleife": true
+    }
+   ],
+   "ausdruecke": [
+    {
+     "id": "a01",
+     "beat": 2,
+     "figur": "kind",
+     "ausdruck": "entsetzt",
+     "bild": 213,
+     "monster": false,
+     "ereignis": "e03"
+    },
+    {
+     "id": "a02",
+     "beat": 3,
+     "figur": "kind",
+     "ausdruck": "sorge",
+     "bild": 302,
+     "monster": false,
+     "ereignis": "e06"
+    }
+   ],
+   "blicke": [
+    {
+     "figur": "kind",
+     "bild": 135,
+     "zu_x": -3.45,
+     "grund": "Reaktion auf den Auftritt von krampus (Annahme)"
+    }
+   ],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 122,
+     "groesse": "totale",
+     "ziel": "kind",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": null,
+     "beat": 0,
+     "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+     "bewegung": "verfolgung",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 0,
+     "luft": 1.0
+    },
+    {
+     "nr": 2,
+     "bild0": 123,
+     "bild1": 211,
+     "groesse": "halbtotale",
+     "ziel": "beide",
+     "ziel_rollen": [
+      "kind",
+      "krampus"
+     ],
+     "ziel_ort": null,
+     "beat": 1,
+     "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14,
+     "weg": true,
+     "stich_ab": 0.85
+    },
+    {
+     "nr": 3,
+     "bild0": 212,
+     "bild1": 300,
+     "groesse": "halbtotale",
+     "ziel": "kind",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": null,
+     "beat": 2,
+     "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+     "bewegung": "verfolgung",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 4,
+     "bild0": 301,
+     "bild1": 421,
+     "groesse": "nah",
+     "ziel": "kind",
+     "ziel_rollen": [
+      "kind"
+     ],
+     "ziel_ort": null,
+     "beat": 3,
+     "grund": "Gefuehl der Hauptfigur (sorge): nah",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 0,
+     "bild": 1,
+     "t": 0.0,
+     "art": "atmo",
+     "name": "nacht_dorf"
+    },
+    {
+     "id": "t02",
+     "beat": 1,
+     "bild": 123,
+     "t": 4.067,
+     "art": "auftritt",
+     "figur": "krampus",
+     "quelle": "Auftritt eines Monsters"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 122,
+     "text": "Jonas ging abends allein die Dorfstraße entlang."
+    },
+    {
+     "bild0": 123,
+     "bild1": 211,
+     "text": "Plötzlich trat der Krampus aus dem Schatten."
+    },
+    {
+     "bild0": 212,
+     "bild1": 300,
+     "text": "Jonas erschrak und rannte davon."
+    },
+    {
+     "bild0": 301,
+     "bild1": 421,
+     "text": "Erst an der Laterne blieb er stehen und keuchte."
+    }
+   ],
+   "planhinweise": []
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "dauer_s": 14.03,
+  "stimme": "de_DE-thorsten-medium",
+  "herkunft": {
+   "text": 11,
+   "vorgabe": 0,
+   "annahme": 3,
+   "stil": 0,
+   "regel": 21,
+   "korrektur": 0
+  }
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "inszenierung",
+   "pfad": "figuren.krampus.monster",
+   "wert": "Krampus",
+   "herkunft": "text",
+   "grund": "Monster im Text: Krampus",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "inszenierung",
+   "pfad": "figuren.krampus.variante",
+   "wert": "augenringe_deutlich",
+   "herkunft": "regel",
+   "grund": "Krampus wird mit deutlichen Augenringen gebaut (Pruefung Auftrag 10: die Standardringe sind in der Grossaufnahme zu schwach)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Mensch im Text: Jonas",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "inszenierung",
+   "pfad": "figuren.kind.outfit",
+   "wert": "klassik",
+   "herkunft": "annahme",
+   "grund": "der Text beschreibt keine Kleidung; Outfit nach dem ersten Schauplatz",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ort",
+   "wert": "dorfstrasse_nacht",
+   "herkunft": "text",
+   "grund": "Ortswort im Text (stark)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "regel",
+   "grund": "Produktionsstandard der Umgebungsbewegung",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.kind.x",
+   "wert": -0.064,
+   "herkunft": "regel",
+   "grund": "so endet der erste Gang mit Abstand zum Auftrittsort des Monsters",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m01].art",
+   "wert": "gehen",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m01].richtung",
+   "wert": "links",
+   "herkunft": "annahme",
+   "grund": "der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].stellprobe.krampus.seite",
+   "wert": "links",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur flieht spaeter zu einem Ding bei x = 1.25 (e04) – das Monster kommt von der anderen Seite",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m02].art",
+   "wert": "auftritt",
+   "herkunft": "text",
+   "grund": "Ereignis e02: auftritt/hervor",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m02].richtung",
+   "wert": "rechts",
+   "herkunft": "text",
+   "grund": "Auftritt aus dem Dunkel am Bildrand (Text: aus schatten)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ausdruecke[a01].ausdruck",
+   "wert": "entsetzt",
+   "herkunft": "text",
+   "grund": "Ereignis e03: Gefuehl entsetzt",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m03].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Ereignis e03: gefuehl/entsetzt",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m03].name",
+   "wert": "AN_Erschrecken",
+   "herkunft": "regel",
+   "grund": "Geste der Bibliothek, die zu diesem Ereignis passt",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m04].art",
+   "wert": "drehen",
+   "herkunft": "regel",
+   "grund": "Umdrehen vor dem Richtungswechsel",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m04].richtung",
+   "wert": "rechts",
+   "herkunft": "regel",
+   "grund": "Umdrehen vor dem Richtungswechsel",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m05].art",
+   "wert": "rennen",
+   "herkunft": "text",
+   "grund": "Ereignis e04: bewegung/rennen",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m05].richtung",
+   "wert": "rechts",
+   "herkunft": "text",
+   "grund": "Text: weg von krampus; Ziel ist das Ding, an dem die Figur danach anhaelt (e05)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].ausdruecke[a02].ausdruck",
+   "wert": "sorge",
+   "herkunft": "text",
+   "grund": "Ereignis e06: Gefuehl keuchen",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m06].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Ereignis e06: gefuehl/keuchen",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].bewegungen[m06].name",
+   "wert": "AN_Keuchen",
+   "herkunft": "regel",
+   "grund": "Geste der Bibliothek, die zu diesem Ereignis passt",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d024",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d025",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "verfolgung",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene: der Schauplatz mit der gehenden Hauptfigur, die Kamera faehrt ruhig mit",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d026",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "halbtotale",
+   "herkunft": "regel",
+   "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d027",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d028",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "statisch",
+   "herkunft": "regel",
+   "grund": "krampus tritt von der Seite ins Bild, die Hauptfigur steht schon darin: der Ausschnitt zeigt, wo beide am Ende stehen",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d029",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[3].groesse",
+   "wert": "halbtotale",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d030",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[3].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d031",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[3].bewegung",
+   "wert": "verfolgung",
+   "herkunft": "regel",
+   "grund": "die Hauptfigur rennt: die Kamera faehrt mit",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d032",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[4].groesse",
+   "wert": "nah",
+   "herkunft": "regel",
+   "grund": "Gefuehl der Hauptfigur (sorge): nah",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d033",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[4].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "Gefuehl der Hauptfigur (sorge): nah",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d034",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].einstellungen[4].bewegung",
+   "wert": "statisch",
+   "herkunft": "regel",
+   "grund": "Gefuehl der Hauptfigur (sorge): nah",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d035",
+   "modul": "inszenierung",
+   "pfad": "szenen[sz01].licht.stimmung",
+   "wert": "nacht",
+   "herkunft": "regel",
+   "grund": "Lichtstimmung des Schauplatzes; der Text nennt als Zeit: nacht",
+   "satz": null,
+   "ersetzt": null
+  }
+ ],
+ "musik": {
+  "spannung": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.05,
+    0.5
+   ],
+   [
+    3.67,
+    0.5
+   ],
+   [
+    4.27,
+    0.85
+   ],
+   [
+    8.17,
+    0.85
+   ],
+   [
+    14.03,
+    0.85
+   ]
+  ],
+  "erklaerung": "aus dem Inhalt: Auftritt, Naeherkommen, Drohung heben die Spannung; Stille vor einem Geraeusch ohne Quelle senkt sie"
+ },
+ "korrekturen": {
+  "bildausschnitt": {},
+  "verlauf": [
+   {
+    "runde": 1,
+    "fehler": 0,
+    "hinweise": 0,
+    "regeln": []
+   }
+  ]
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.annahme",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 8,
+   "quelle": "studio/kern/inszenierung.py",
+   "ort": {
+    "satz": "s01"
+   },
+   "text": "szenen[sz01].bewegungen[m01].art = gehen: der Text nennt keine Richtung; die Figur geht in Blickrichtung weiter",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: abends, allein („Jonas ging abends allein die Dorfstraße entlang.“)",
+   "messwert": {
+    "woerter": [
+     "abends",
+     "allein"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Plötzlich' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Plötzlich"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 12,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Erst' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Erst"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "ton.sync",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/tonsync.py",
+   "ort": {},
+   "text": "1 Effekte heben sich nur schwach ab (3–6 dB): schritt_weich",
+   "messwert": {
+    "anzahl": 1
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "ton.verstaendlichkeit",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "qa/verstaendlichkeit.py",
+   "ort": {},
+   "text": "die Spracherkennung versteht in der Mischung 93 % der Woerter (rohe Stimme: 96 %); Abweichungen: [{'soll': 'krampus', 'gehoert': 'krampoos'}, {'soll': 'laterne', 'gehoert': 'latene'}]",
+   "messwert": {
+    "anteil_mischung": 0.929,
+    "anteil_stimme": 0.964
+   },
+   "grenze": ">= 95 %",
+   "ursache": "teils die Mischung",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "ton.hoerpruefung_fehlt",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 14,
+   "quelle": "studio/kern/kette.py",
+   "ort": {},
+   "text": "kein Mensch hat Stimme, Musik und Geraeusche gehoert – Lautheit, Einsatz und Verstaendlichkeit sind gemessen, der Klang ist ungeprueft",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

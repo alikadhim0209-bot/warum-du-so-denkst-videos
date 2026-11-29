@@ -1,0 +1,361 @@
+{
+ "verfahren": "grammatik/1 (spaCy 3.8.18, de_core_news_md)",
+ "saetze": [
+  {
+   "id": "s01",
+   "absatz": 0,
+   "text": "Lena stand im verschneiten Hof vor dem Stall."
+  },
+  {
+   "id": "s02",
+   "absatz": 0,
+   "text": "Der Wind heulte, und der Schnee fiel immer dichter."
+  },
+  {
+   "id": "s03",
+   "absatz": 1,
+   "text": "Später ging Lena durch die dunkle Gasse."
+  },
+  {
+   "id": "s04",
+   "absatz": 1,
+   "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter."
+  }
+ ],
+ "wesen": {
+  "kind": {
+   "art": "mensch",
+   "name": "Lena",
+   "genus": null,
+   "nennungen": 2
+  }
+ },
+ "ereignisse": [
+  {
+   "id": "e01",
+   "satz": "s01",
+   "folge": 0,
+   "typ": "haltung",
+   "art": "stehen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "vor",
+    "ding": "haus"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     4
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     31,
+     34
+    ],
+    [
+     39,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "satz": "s02",
+   "folge": 0,
+   "typ": "umgebung",
+   "art": "wind",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "wind",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     4,
+     8
+    ],
+    [
+     9,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "e03",
+   "satz": "s02",
+   "folge": 1,
+   "typ": "umgebung",
+   "art": "staerker",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "schnee",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     25,
+     31
+    ],
+    [
+     32,
+     36
+    ],
+    [
+     37,
+     42
+    ],
+    [
+     43,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "e04",
+   "satz": "s03",
+   "folge": 0,
+   "typ": "bewegung",
+   "art": "gehen",
+   "wer": "kind",
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": null,
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     7,
+     11
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     34,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "e05",
+   "satz": "s04",
+   "folge": 0,
+   "typ": "umgebung",
+   "art": "ziehen",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": {
+    "relation": "über",
+    "ding": "boden"
+   },
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "nebel",
+   "text": null,
+   "fern": false,
+   "belege": [
+    [
+     0,
+     7
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     27,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "e06",
+   "satz": "s04",
+   "folge": 1,
+   "typ": "umgebung",
+   "art": "donner",
+   "wer": null,
+   "richtung": null,
+   "von_seite": null,
+   "seite": null,
+   "bezug": null,
+   "lage": null,
+   "von": null,
+   "nach": null,
+   "ort": null,
+   "weise": [],
+   "tempo": 0,
+   "verneint": false,
+   "modal": null,
+   "zeit": null,
+   "objekt": "gewitter",
+   "text": null,
+   "fern": true,
+   "belege": [
+    [
+     41,
+     43
+    ],
+    [
+     48,
+     53
+    ],
+    [
+     54,
+     61
+    ],
+    [
+     66,
+     74
+    ]
+   ]
+  }
+ ],
+ "orte": [
+  {
+   "satz": "s01",
+   "ort": "winterhof_nacht",
+   "wort": "verschneiten",
+   "stark": false,
+   "beleg": [
+    14,
+    26
+   ]
+  },
+  {
+   "satz": "s01",
+   "ort": "winterhof_nacht",
+   "wort": "Hof",
+   "stark": true,
+   "beleg": [
+    27,
+    30
+   ]
+  },
+  {
+   "satz": "s01",
+   "ort": "winterhof_nacht",
+   "wort": "Stall",
+   "stark": true,
+   "beleg": [
+    39,
+    44
+   ]
+  },
+  {
+   "satz": "s02",
+   "ort": "winterhof_nacht",
+   "wort": "Schnee",
+   "stark": false,
+   "beleg": [
+    25,
+    31
+   ]
+  },
+  {
+   "satz": "s03",
+   "ort": "gasse_nacht",
+   "wort": "Gasse",
+   "stark": true,
+   "beleg": [
+    34,
+    39
+   ]
+  },
+  {
+   "satz": "s04",
+   "ort": "gasse_nacht",
+   "wort": "Pflaster",
+   "stark": false,
+   "beleg": [
+    27,
+    35
+   ]
+  }
+ ],
+ "zeit": null,
+ "offen": []
+}
