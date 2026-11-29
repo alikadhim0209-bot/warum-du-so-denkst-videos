@@ -109,11 +109,15 @@ def draw_caps(img, t, cx, cy, size):
             grp = g
     if grp is None: return img
     out_a = clamp((grp[0]["show_until"] - t) / 0.12)
-    f = ImageFont.truetype(F_CAP, size)
     d = ImageDraw.Draw(img)
-    gap = size * 0.28
-    widths = [d.textlength(w["w"], font=f) for w in grp]
-    total = sum(widths) + gap * (len(grp) - 1)
+    maxw = img.size[0] - 80
+    while True:
+        f = ImageFont.truetype(F_CAP, size)
+        gap = size * 0.28
+        widths = [d.textlength(w["w"], font=f) for w in grp]
+        total = sum(widths) + gap * (len(grp) - 1)
+        if total <= maxw or size <= 40: break
+        size = int(size * 0.94)
     x = cx - total / 2
     glow = Image.new("RGB", img.size); dg = ImageDraw.Draw(glow)
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
@@ -360,8 +364,8 @@ def S09(c, lt):  # Klassenzimmer
     hero(c, J, "half" if lt < 5.2 else "wide", "flat" if lt < 5.2 else "o", 0.0)
     for x in (1050, 1300, 1550): desk_front(c, x)
     thought_ui(c, 1300, J["head"][1], lt, a=fadein(lt, 0.5, 0.6) * (1 - ease((lt - 5.2) / 0.2)))
-    say(c, Jt, "… und deshalb …", lt, 0.8, 3.2)
-    say(c, Jt, "Hörst du zu?", lt, 4.4, 6.6)
+    say(c, {"head": (Jt["head"][0] + 110, Jt["head"][1])}, "… und deshalb …", lt, 0.8, 3.2)
+    say(c, {"head": (Jt["head"][0] + 90, Jt["head"][1])}, "Hörst du zu?", lt, 4.4, 6.6)
     nar(c, lt, 0.4, 4.2, "Am nächsten Tag konnte er an nichts anderes denken.", size=46)
 
 def S10(c, lt):  # Strasse nachts
@@ -508,7 +512,7 @@ def S21(c, lt):  # Freund an der Tuer
         Jt = stand(270, 860); Jt = arm_to(Jt, "r", (330, Jt["neck"][1] + 70), 1.0)
         friend(c, Jt, "tim", "open", "smile", 0.8)
         ball(c, 342, Jt["neck"][1] + 90)
-        say(c, Jt, "wir vermissen dich, bro.", lt, 3.0, 7.6)
+        say(c, {"head": (Jt["head"][0] + 190, Jt["head"][1])}, "wir vermissen dich, bro.", lt, 3.0, 7.6)
     J = sit_front(1020, 760, 1.0, 0.8, "phone")
     F.TIRED[0] = True
     hero(c, J, "tired", "flat", -0.8 if lt > 2 else 0.0)
@@ -622,11 +626,11 @@ def S28(c, lt):  # Abspann
     J = stand(960, 860)
     J = arm_to(J, "r", (J["neck"][0] + 90, J["neck"][1] - 100), 0.5 + 0.5 * math.sin(lt * 5))
     hero(c, J, "happy", "smile", 0.0)
-    text(c, W / 2, TOP + 120, "Wenn dich das getroffen hat:", font(F_SEMI, 48), WHITE, fadein(lt, 0.4, 0.5))
-    text(c, W / 2, TOP + 190, "Like & abonnier.", font(F_BLACK, 64), RED, fadein(lt, 1.0, 0.5), glow=True)
+    text(c, W / 2, TOP + 120, "Wenn dich das getroffen hat:", font(F_SEMI, 48), WHITE, fadein(lt, 0.4, 0.5), role="o1")
+    text(c, W / 2, TOP + 190, "Like & abonnier.", font(F_BLACK, 64), RED, fadein(lt, 1.0, 0.5), glow=True, role="o2")
     text(c, W / 2, TOP + 280, "Kämpfst du auch dagegen? Du bist nicht allein. Schreib heute Abend einem Freund.",
-         font(F_SEMI, 34), (200, 200, 205), fadein(lt, 2.4, 0.6))
-    text(c, W / 2, BOT - 60, "Original: Day One Films · deutsche Fassung mit Erlaubnis", font(F_SEMI, 26), (150, 150, 155), fadein(lt, 3.0, 0.6))
+         font(F_SEMI, 34), (200, 200, 205), fadein(lt, 2.4, 0.6), role="o3")
+    text(c, W / 2, BOT - 60, "Original: Day One Films · deutsche Fassung mit Erlaubnis", font(F_SEMI, 26), (150, 150, 155), fadein(lt, 3.0, 0.6), role="o4")
     c.fade = clamp((DUR - 189 - lt) / 1.6)
 
 SHOTS = [  # (start, ende, hintergrund, funktion)
@@ -669,22 +673,52 @@ def render(t):
     out = np.array(img)
     if VERT:
         v = F.vertical(out, c, fn, lt, b - a)
-        return np.array(draw_caps(Image.fromarray(v), t, F.VW / 2, F.PIC_Y + 200, 96))
+        return np.array(draw_caps(Image.fromarray(v), t, F.VW / 2, F.PIC_Y / 2 + 10, 100))
     out = np.array(draw_caps(Image.fromarray(out), t, W / 2, TOP + 95, 92))
     out[:BAR] = 0; out[H - BAR:] = 0
     return out
 
 def focus_x(fn, lt):
-    if fn in (S01,): return 1250
-    if fn in (S02, S03, S27): return 960
-    if fn in (S04, S18): return 1100
-    if fn in (S05, S08, S11, S12, S14, S19, S21, S23, S25): return 1060
-    if fn is S20: return 1000
-    if fn is S09: return 1300
-    if fn is S16: return 1000
-    if fn is S26: return 1300 if lt < 3 else 1100
+    """Bildausschnitt (Mitte, x im 1920er-Bild) fuer das Hochformat, Breite CROP_W=900"""
+    if fn is S01: return 1180
+    if fn is S02: return 930
+    if fn in (S03, S27): return 960
+    if fn is S04: return 1060
+    if fn in (S05, S08, S11, S12, S14, S19, S20, S23, S25): return 945
+    if fn is S21: return 640
+    if fn is S09: return 760 + 490 * ease((lt - 3.0) / 1.0)
+    if fn is S16: return 1075
+    if fn is S18:
+        if lt < 6.0: return 1000
+        return max(450, 1000 - (lt - 6.0) * 70)
+    if fn is S26:
+        if lt < 1.6: return 900 + lt * 280
+        return 1350
     return 960
 F.focus_x = focus_x
+if VERT:
+    # Film als Band in der Mitte, Schrift nur in den schwarzen Bereichen oben/unten
+    F.CROP_W = 900
+    PH = int((BOT - TOP) * F.VW / F.CROP_W)                   # 1013 (nur der Bildbereich ohne Balken)
+    F.PIC_Y = (F.VH - PH) // 2                                # 453
+    PB = F.PIC_Y + PH                                         # 1466
+    _orig_vertical = F.vertical
+    def _vertical(out, c, fn, lt, sdur):
+        band = np.zeros_like(out); band[: BOT - TOP] = out[TOP:BOT]
+        # Original-Funktion schneidet x aus und skaliert; danach nach oben verschieben
+        return _orig_vertical(band, c, fn, lt, sdur)
+    F.vertical = _vertical
+    F.V_ROLE.update({
+        "day": (F.VW / 2, F.PIC_Y + 70, "mm", 1.0),
+        "red": (F.VW / 2, PB + 150, "mm", 1.25),
+        "cap": (F.VW / 2, PB + 150, "mm", 1.1),
+        "mid": (F.VW / 2, F.VH / 2, "mm", 1.0),
+        "big": (F.VW / 2, F.VH / 2, "mm", 0.7),
+        "o1": (F.VW / 2, F.PIC_Y - 200, "mm", 1.1),
+        "o2": (F.VW / 2, F.PIC_Y - 110, "mm", 1.2),
+        "o3": (F.VW / 2, PB + 120, "mm", 1.3),
+        "o4": (F.VW / 2, PB + 250, "mm", 1.2),
+    })
 
 if __name__ == "__main__":
     if sys.argv[1] == "still":
