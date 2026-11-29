@@ -1,0 +1,2367 @@
+{
+ "referenz_helligkeitsleben": [
+  0.164,
+  0.222
+ ],
+ "schwellen": {
+  "std": 1.0,
+  "spanne": 4.0
+ },
+ "clips": {
+  "dorfstrasse_deutlich": {
+   "ort": "dorfstrasse",
+   "stufe": "deutlich",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    0.4,
+    1.8,
+    6.0
+   ],
+   "sekunden_pro_bild": 1.77,
+   "helligkeitsleben": 0.2005,
+   "bewegte_flaeche": 0.2527,
+   "bewegte_flaeche_dicht": 0.1784,
+   "bewegte_flaeche_locker": 0.1511,
+   "helligkeit_mittel": 61.6,
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2534,
+      1.0,
+      0.4589
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Gras": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.117,
+      1.0,
+      0.2024
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 256,
+     "anteil": 0.00444,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0003,
+      0.0002,
+      0.0002
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Laterne": {
+     "arten": [
+      "flackere",
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.5318,
+      0.1988,
+      1.0,
+      0.8889
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2154,
+      1.0,
+      0.4722
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 7533,
+     "anteil": 0.13078,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0037,
+      0.0,
+      0.0,
+      0.0015
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Baum im Wind": {
+     "arten": [
+      "pendle",
+      "wiege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2689,
+      1.0,
+      0.9865
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 446,
+     "anteil": 0.00774,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0002,
+      0.0,
+      0.0006,
+      0.0007
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Boeen": {
+     "arten": [
+      "boe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.117,
+      1.0,
+      0.2024
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 256,
+     "anteil": 0.00444,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0003,
+      0.0002,
+      0.0002
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fenster": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.326,
+      1.0,
+      0.6071
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 435,
+     "anteil": 0.00755,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Staub im Laternenlicht": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.5217,
+      0.0,
+      1.0,
+      0.9068
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 273,
+     "anteil": 0.00474,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0005,
+      0.0006,
+      0.0003,
+      0.0004
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.744,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1477,
+     "anteil": 0.02564,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fledermaeuse": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7302,
+      1.0,
+      0.8672
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 85,
+     "anteil": 0.00148,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0003,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Sterne funkeln": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7521,
+      1.0,
+      1.0
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 15,
+     "anteil": 0.00026,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0001,
+      0.0,
+      0.0001
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 11,
+   "gruppen_deutlich": 0,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 8,
+   "anteil_deutlich_2s": 0.0045
+  },
+  "dorfstrasse_voll": {
+   "ort": "dorfstrasse",
+   "stufe": "voll",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    0.4,
+    1.8,
+    6.0
+   ],
+   "sekunden_pro_bild": 1.59,
+   "helligkeitsleben": 0.2027,
+   "bewegte_flaeche": 0.2162,
+   "bewegte_flaeche_dicht": 0.1262,
+   "bewegte_flaeche_locker": 0.1247,
+   "helligkeit_mittel": 60.8,
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2534,
+      1.0,
+      0.4589
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Gras": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.117,
+      1.0,
+      0.2024
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 256,
+     "anteil": 0.00444,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0003,
+      0.0002,
+      0.0002
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Laterne": {
+     "arten": [
+      "flackere",
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.5318,
+      0.1988,
+      1.0,
+      0.8889
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2154,
+      1.0,
+      0.4722
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 6686,
+     "anteil": 0.11608,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Baum im Wind": {
+     "arten": [
+      "pendle",
+      "wiege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2689,
+      1.0,
+      0.9865
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 449,
+     "anteil": 0.0078,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0002,
+      0.0,
+      0.0006,
+      0.0007
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Boeen": {
+     "arten": [
+      "boe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.117,
+      1.0,
+      0.2024
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 256,
+     "anteil": 0.00444,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0003,
+      0.0002,
+      0.0002
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fenster": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.326,
+      1.0,
+      0.6071
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 442,
+     "anteil": 0.00767,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Staub im Laternenlicht": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.5217,
+      0.0,
+      1.0,
+      0.9068
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 277,
+     "anteil": 0.00481,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0005,
+      0.0006,
+      0.0003,
+      0.0003
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.744,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1477,
+     "anteil": 0.02564,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fledermaeuse": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7302,
+      1.0,
+      0.8672
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 85,
+     "anteil": 0.00148,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0003,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Sterne funkeln": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7521,
+      1.0,
+      1.0
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 15,
+     "anteil": 0.00026,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0001,
+      0.0,
+      0.0001
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 11,
+   "gruppen_deutlich": 0,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 8,
+   "anteil_deutlich_2s": 0.0007
+  },
+  "gasse_deutlich": {
+   "ort": "gasse",
+   "stufe": "deutlich",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    -0.12,
+    0.99,
+    3.95
+   ],
+   "sekunden_pro_bild": 1.84,
+   "helligkeitsleben": 0.1617,
+   "bewegte_flaeche": 0.4338,
+   "bewegte_flaeche_dicht": 0.2868,
+   "bewegte_flaeche_locker": 0.3021,
+   "helligkeit_mittel": 69.8,
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2926,
+      1.0,
+      0.5649
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Mondlicht": {
+     "arten": [
+      "flackere"
+     ],
+     "bildbereich": [
+      0.8668,
+      0.7608,
+      1.0,
+      1.0
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2613,
+      1.0,
+      0.5871
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 13628,
+     "anteil": 0.2366,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0002,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7623,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 7712,
+     "anteil": 0.13389,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0147,
+      0.0235,
+      0.0207,
+      0.0165
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Wolkenschatten": {
+     "arten": [
+      "verdecke"
+     ],
+     "bildbereich": [
+      0.5497,
+      0.713,
+      1.0,
+      0.9925
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 5395,
+     "anteil": 0.09366,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fenster": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.4004,
+      0.2903,
+      0.8274
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1070,
+     "anteil": 0.01858,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wandlaterne": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2861,
+      0.62,
+      0.9191
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4107,
+     "anteil": 0.0713,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Ferne Lichter": {
+     "arten": [
+      "schalte"
+     ],
+     "bildbereich": [
+      0.3661,
+      0.4504,
+      1.0,
+      0.5788
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 98,
+     "anteil": 0.0017,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fledermaeuse": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7458,
+      1.0,
+      0.9253
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 40,
+     "anteil": 0.00069,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0001,
+      0.0,
+      0.0014,
+      0.0009
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Blaetter im Wind": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2862,
+      1.0,
+      0.6592
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 29,
+     "anteil": 0.0005,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0004,
+      0.0003,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 10,
+   "gruppen_deutlich": 1,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 8,
+   "anteil_deutlich_2s": 0.0159
+  },
+  "gasse_voll": {
+   "ort": "gasse",
+   "stufe": "voll",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    -0.12,
+    0.99,
+    3.95
+   ],
+   "sekunden_pro_bild": 1.93,
+   "helligkeitsleben": 0.1618,
+   "bewegte_flaeche": 0.3647,
+   "bewegte_flaeche_dicht": 0.2133,
+   "bewegte_flaeche_locker": 0.246,
+   "helligkeit_mittel": 68.6,
+   "gruppen": {
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2926,
+      1.0,
+      0.5649
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Mondlicht": {
+     "arten": [
+      "flackere"
+     ],
+     "bildbereich": [
+      0.8668,
+      0.7608,
+      1.0,
+      1.0
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2613,
+      1.0,
+      0.5871
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 10333,
+     "anteil": 0.17939,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7623,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 7712,
+     "anteil": 0.13389,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0147,
+      0.0235,
+      0.0207,
+      0.0165
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Wolkenschatten": {
+     "arten": [
+      "verdecke"
+     ],
+     "bildbereich": [
+      0.5497,
+      0.713,
+      1.0,
+      0.9925
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 5395,
+     "anteil": 0.09366,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fenster": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.4004,
+      0.2903,
+      0.8274
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1070,
+     "anteil": 0.01858,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wandlaterne": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2861,
+      0.62,
+      0.9191
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4111,
+     "anteil": 0.07137,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Ferne Lichter": {
+     "arten": [
+      "schalte"
+     ],
+     "bildbereich": [
+      0.3661,
+      0.4504,
+      1.0,
+      0.5788
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 98,
+     "anteil": 0.0017,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Fledermaeuse": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7458,
+      1.0,
+      0.9253
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 40,
+     "anteil": 0.00069,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0001,
+      0.0,
+      0.0014,
+      0.0009
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Blaetter im Wind": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2862,
+      1.0,
+      0.6592
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 28,
+     "anteil": 0.00049,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0004,
+      0.0003,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 10,
+   "gruppen_deutlich": 1,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 8,
+   "anteil_deutlich_2s": 0.0156
+  },
+  "kinderzimmer_deutlich_regen": {
+   "ort": "kinderzimmer",
+   "stufe": "deutlich",
+   "wetter": "regen",
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    0.0,
+    1.8,
+    4.25
+   ],
+   "sekunden_pro_bild": 1.75,
+   "helligkeitsleben": 0.0637,
+   "bewegte_flaeche": 0.9862,
+   "bewegte_flaeche_dicht": 0.4284,
+   "bewegte_flaeche_locker": 0.9439,
+   "helligkeit_mittel": 41.3,
+   "gruppen": {
+    "Vorhaenge": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.1667,
+      0.2209,
+      1.0,
+      0.7551
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 2470,
+     "anteil": 0.04288,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0031,
+      0.0044,
+      0.0035,
+      0.0032
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Gartenbaeume": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1979,
+      1.0,
+      0.5855
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 200,
+     "anteil": 0.00347,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.002,
+      0.0019,
+      0.0017,
+      0.0013
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Mondlicht": {
+     "arten": [
+      "flackere"
+     ],
+     "bildbereich": [
+      0.0893,
+      0.2947,
+      1.0,
+      0.808
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 50317,
+     "anteil": 0.87356,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.067,
+      0.0049,
+      0.0467
+     ],
+     "deutlich_in_fenstern": 2,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.6156,
+      1.0,
+      0.7523
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 613,
+     "anteil": 0.01064,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0066,
+      0.0029,
+      0.0015,
+      0.0048
+     ],
+     "deutlich_in_fenstern": 1,
+     "deutlich": "zeitweise deutlich"
+    },
+    "Wolkenschatten": {
+     "arten": [
+      "verdecke"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0657,
+      0.8888,
+      0.7247
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 54243,
+     "anteil": 0.94172,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.1413,
+      0.0472,
+      0.1177
+     ],
+     "deutlich_in_fenstern": 3,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Ast-Schatten": {
+     "arten": [
+      "wiege"
+     ],
+     "bildbereich": [
+      0.1565,
+      0.3723,
+      1.0,
+      0.7331
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1516,
+     "anteil": 0.02632,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0033,
+      0.0074,
+      0.0073,
+      0.0071
+     ],
+     "deutlich_in_fenstern": 3,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Ast-Schatten 2": {
+     "arten": [
+      "wiege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7479,
+      0.3254,
+      0.9594
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 406,
+     "anteil": 0.00705,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0002,
+      0.0002,
+      0.0001,
+      0.0002
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Scheinwerfer": {
+     "arten": [
+      "wandere"
+     ],
+     "bildbereich": [
+      0.0,
+      0.4453,
+      1.0,
+      0.7735
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.1162,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 1,
+     "deutlich": "zeitweise deutlich"
+    },
+    "Staub im Mondlicht": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      0.8832,
+      0.5845
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 138,
+     "anteil": 0.0024,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0003,
+      0.0004,
+      0.0007,
+      0.0007
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Sterne funkeln": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.3812,
+      0.5311,
+      0.903,
+      0.7638
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 69,
+     "anteil": 0.0012,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0003,
+      0.0,
+      0.0003,
+      0.0005
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Regen": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1374,
+     "anteil": 0.02385,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0061,
+      0.0072,
+      0.0094,
+      0.0065
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Tropfen an der Scheibe": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.4053,
+      0.1635,
+      0.8709,
+      0.9925
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1075,
+     "anteil": 0.01866,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0058,
+      0.0055,
+      0.0055,
+      0.0057
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    }
+   },
+   "gruppen_gesamt": 12,
+   "gruppen_deutlich": 5,
+   "gruppen_zeitweise": 2,
+   "gruppen_sichtbar": 11,
+   "anteil_deutlich_2s": 0.1228
+  },
+  "kinderzimmer_voll_regen": {
+   "ort": "kinderzimmer",
+   "stufe": "voll",
+   "wetter": "regen",
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    0.0,
+    1.8,
+    4.25
+   ],
+   "sekunden_pro_bild": 1.76,
+   "helligkeitsleben": 0.0182,
+   "bewegte_flaeche": 0.2598,
+   "bewegte_flaeche_dicht": 0.1085,
+   "bewegte_flaeche_locker": 0.2217,
+   "helligkeit_mittel": 42.4,
+   "gruppen": {
+    "Vorhaenge": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.1667,
+      0.2209,
+      1.0,
+      0.7551
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1935,
+     "anteil": 0.03359,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0039,
+      0.0059,
+      0.004,
+      0.0049
+     ],
+     "deutlich_in_fenstern": 1,
+     "deutlich": "zeitweise deutlich"
+    },
+    "Gartenbaeume": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1979,
+      1.0,
+      0.5855
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 218,
+     "anteil": 0.00378,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0024,
+      0.0023,
+      0.0021,
+      0.0017
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Mondlicht": {
+     "arten": [
+      "flackere"
+     ],
+     "bildbereich": [
+      0.0893,
+      0.2947,
+      1.0,
+      0.808
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 42769,
+     "anteil": 0.74252,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.6156,
+      1.0,
+      0.7523
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 553,
+     "anteil": 0.0096,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0056,
+      0.0049,
+      0.0002,
+      0.0043
+     ],
+     "deutlich_in_fenstern": 1,
+     "deutlich": "zeitweise deutlich"
+    },
+    "Wolkenschatten": {
+     "arten": [
+      "verdecke"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0657,
+      0.8888,
+      0.7247
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 48947,
+     "anteil": 0.84977,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Ast-Schatten": {
+     "arten": [
+      "wiege"
+     ],
+     "bildbereich": [
+      0.4026,
+      0.477,
+      1.0,
+      0.7074
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 729,
+     "anteil": 0.01266,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0016,
+      0.0027,
+      0.0027,
+      0.0026
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Staub im Mondlicht": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      0.8832,
+      0.5845
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 127,
+     "anteil": 0.0022,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0003,
+      0.0004,
+      0.0006,
+      0.0006
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Sterne funkeln": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.3812,
+      0.5311,
+      0.903,
+      0.7638
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 68,
+     "anteil": 0.00118,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0003,
+      0.0,
+      0.0003,
+      0.0005
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Regen": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 507,
+     "anteil": 0.0088,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0017,
+      0.0016,
+      0.0022,
+      0.0024
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 9,
+   "gruppen_deutlich": 0,
+   "gruppen_zeitweise": 2,
+   "gruppen_sichtbar": 9,
+   "anteil_deutlich_2s": 0.0158
+  },
+  "kornfeld_deutlich": {
+   "ort": "kornfeld",
+   "stufe": "deutlich",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    -0.14,
+    0.94,
+    3.75
+   ],
+   "sekunden_pro_bild": 1.65,
+   "helligkeitsleben": 0.0092,
+   "bewegte_flaeche": 0.5744,
+   "bewegte_flaeche_dicht": 0.4831,
+   "bewegte_flaeche_locker": 0.5375,
+   "helligkeit_mittel": 169.7,
+   "gruppen": {
+    "Korn wogt": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2577,
+      1.0,
+      0.6653
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 14048,
+     "anteil": 0.24389,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0759,
+      0.101,
+      0.0926,
+      0.0803
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Staub": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 255,
+     "anteil": 0.00443,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0004,
+      0.0005,
+      0.0009,
+      0.0008
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Boeen": {
+     "arten": [
+      "boe_welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2577,
+      1.0,
+      0.6653
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 14048,
+     "anteil": 0.24389,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0759,
+      0.101,
+      0.0926,
+      0.0803
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.8403,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 7735,
+     "anteil": 0.13429,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0001,
+      0.0008,
+      0.0012,
+      0.0002
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolkenschatten": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1381,
+      1.0,
+      0.6681
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 23097,
+     "anteil": 0.40099,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.1887,
+      0.1128,
+      0.2081,
+      0.2085
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Kraehen": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.8439,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 100,
+     "anteil": 0.00174,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0015,
+      0.0,
+      0.0015,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Spreu im Wind": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.4162,
+      1.0,
+      0.9125
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 173,
+     "anteil": 0.003,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0009,
+      0.0008,
+      0.0012,
+      0.0014
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 7,
+   "gruppen_deutlich": 3,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 7,
+   "anteil_deutlich_2s": 0.2427
+  },
+  "kornfeld_voll": {
+   "ort": "kornfeld",
+   "stufe": "voll",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    -0.14,
+    0.94,
+    3.75
+   ],
+   "sekunden_pro_bild": 1.72,
+   "helligkeitsleben": 0.0056,
+   "bewegte_flaeche": 0.5124,
+   "bewegte_flaeche_dicht": 0.3829,
+   "bewegte_flaeche_locker": 0.4713,
+   "helligkeit_mittel": 171.8,
+   "gruppen": {
+    "Korn wogt": {
+     "arten": [
+      "welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2577,
+      1.0,
+      0.6653
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 13293,
+     "anteil": 0.23078,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0613,
+      0.0687,
+      0.0777,
+      0.0756
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Staub": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 260,
+     "anteil": 0.00451,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0004,
+      0.0006,
+      0.001,
+      0.0008
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Boeen": {
+     "arten": [
+      "boe_welle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.2577,
+      1.0,
+      0.6653
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 13293,
+     "anteil": 0.23078,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0613,
+      0.0687,
+      0.0777,
+      0.0756
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Wolken": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.8403,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 7865,
+     "anteil": 0.13655,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Wolkenschatten": {
+     "arten": [
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1381,
+      1.0,
+      0.6681
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 21470,
+     "anteil": 0.37274,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0003,
+      0.0002,
+      0.0,
+      0.0003
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Kraehen": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.774,
+      1.0,
+      0.9113
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 55,
+     "anteil": 0.00095,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0012,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Spreu im Wind": {
+     "arten": [
+      "fliege"
+     ],
+     "bildbereich": [
+      0.0,
+      0.417,
+      1.0,
+      0.8546
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 35,
+     "anteil": 0.00061,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 7,
+   "gruppen_deutlich": 2,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 7,
+   "anteil_deutlich_2s": 0.0694
+  },
+  "winterhof_deutlich": {
+   "ort": "winterhof",
+   "stufe": "deutlich",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    -0.5,
+    2.2,
+    6.0
+   ],
+   "sekunden_pro_bild": 1.75,
+   "helligkeitsleben": 0.1826,
+   "bewegte_flaeche": 0.4542,
+   "bewegte_flaeche_dicht": 0.4097,
+   "bewegte_flaeche_locker": 0.1682,
+   "helligkeit_mittel": 87.8,
+   "gruppen": {
+    "Schnee": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4961,
+     "anteil": 0.08613,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0228,
+      0.0232,
+      0.0237,
+      0.0236
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1966,
+      1.0,
+      0.3621
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Feuerschein": {
+     "arten": [
+      "flackere",
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1812,
+      0.5831,
+      0.5654
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4062,
+     "anteil": 0.07052,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Rauch": {
+     "arten": [
+      "steige"
+     ],
+     "bildbereich": [
+      0.1506,
+      0.8677,
+      0.5095,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 348,
+     "anteil": 0.00604,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.003,
+      0.0032,
+      0.0032,
+      0.0031
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Schneetreiben": {
+     "arten": [
+      "boeen_treiben"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4961,
+     "anteil": 0.08613,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0228,
+      0.0232,
+      0.0237,
+      0.0236
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1923,
+      1.0,
+      0.3601
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 2831,
+     "anteil": 0.04915,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Sterne funkeln": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7734,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 27,
+     "anteil": 0.00047,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0002,
+      0.0,
+      0.0001
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 7,
+   "gruppen_deutlich": 2,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 6,
+   "anteil_deutlich_2s": 0.0258
+  },
+  "winterhof_voll": {
+   "ort": "winterhof",
+   "stufe": "voll",
+   "wetter": null,
+   "pruefung": "bestanden mit Hinweisen",
+   "fehler": [],
+   "einstellung": [
+    -0.5,
+    2.2,
+    6.0
+   ],
+   "sekunden_pro_bild": 2.17,
+   "helligkeitsleben": 0.1826,
+   "bewegte_flaeche": 0.4424,
+   "bewegte_flaeche_dicht": 0.4057,
+   "bewegte_flaeche_locker": 0.1501,
+   "helligkeit_mittel": 87.5,
+   "gruppen": {
+    "Schnee": {
+     "arten": [
+      "treibe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4963,
+     "anteil": 0.08616,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0228,
+      0.0233,
+      0.0237,
+      0.0236
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Nebelband": {
+     "arten": [
+      "pendle"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1966,
+      1.0,
+      0.3621
+     ],
+     "sichtbar": false,
+     "geaenderte_punkte": 0,
+     "anteil": 0.0,
+     "urteil": "nicht sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Feuerschein": {
+     "arten": [
+      "flackere",
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1812,
+      0.5831,
+      0.5654
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4062,
+     "anteil": 0.07052,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Rauch": {
+     "arten": [
+      "steige"
+     ],
+     "bildbereich": [
+      0.1506,
+      0.8677,
+      0.5095,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 348,
+     "anteil": 0.00604,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.003,
+      0.0032,
+      0.0032,
+      0.0031
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Schneetreiben": {
+     "arten": [
+      "boeen_treiben"
+     ],
+     "bildbereich": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 4963,
+     "anteil": 0.08616,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0228,
+      0.0233,
+      0.0237,
+      0.0236
+     ],
+     "deutlich_in_fenstern": 4,
+     "deutlich": "deutlich sichtbar"
+    },
+    "Nebelschwaden": {
+     "arten": [
+      "wabere",
+      "ziehe"
+     ],
+     "bildbereich": [
+      0.0,
+      0.1923,
+      1.0,
+      0.3601
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 1624,
+     "anteil": 0.02819,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    },
+    "Sterne funkeln": {
+     "arten": [
+      "flackere_wert"
+     ],
+     "bildbereich": [
+      0.0,
+      0.7734,
+      1.0,
+      1.0
+     ],
+     "sichtbar": true,
+     "geaenderte_punkte": 27,
+     "anteil": 0.00047,
+     "urteil": "sichtbar",
+     "fenster_anteile": [
+      0.0,
+      0.0002,
+      0.0,
+      0.0001
+     ],
+     "deutlich_in_fenstern": 0,
+     "deutlich": "schwach"
+    }
+   },
+   "gruppen_gesamt": 7,
+   "gruppen_deutlich": 2,
+   "gruppen_zeitweise": 0,
+   "gruppen_sichtbar": 6,
+   "anteil_deutlich_2s": 0.0258
+  }
+ }
+}

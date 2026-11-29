@@ -1,0 +1,11 @@
+{
+ "titel": "test_kette",
+ "akzent": "#ffd05a",
+ "dauer_s": 13.693,
+ "crf": 18,
+ "schlussblende_s": 0.5,
+ "uebergaenge": {
+  "sz02": "abblende"
+ },
+ "einblendungen": []
+}

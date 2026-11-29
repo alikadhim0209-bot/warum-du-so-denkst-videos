@@ -1,0 +1,270 @@
+{
+ "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/test_kette_deutlich/ausgabe/produktion/video_test.mp4",
+ "meta": {
+  "dauer_s": 13.7,
+  "breite": 1080,
+  "hoehe": 1920,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "video_profil": "High",
+  "pix_fmt": "yuv420p",
+  "video_kbps": 2651.6,
+  "gesamt_kbps": 2858.5,
+  "audio_codec": "aac",
+  "audio_profil": "LC",
+  "audio_hz": 48000,
+  "audio_kanaele": 2,
+  "audio_kbps": 197.1
+ },
+ "zusammenfassung": {
+  "szenen": 2,
+  "abblenden": 1,
+  "harte_schnitte": 0,
+  "szenendauer_median_s": 6.85,
+  "szenendauer_mittel_s": 6.85,
+  "szenendauer_min_s": 6.33,
+  "szenendauer_max_s": 7.37,
+  "abblende_dauer_bilder_median": 8.0,
+  "snaps": 2,
+  "snap_bilder_median": 14.5,
+  "einstellungen_gesamt": 4,
+  "einstellung_dauer_median_s": 2.82,
+  "drift_zoom_pct_s_median_abs": 0.03,
+  "anteil_einstellungen_mit_zoom": 0.0,
+  "anteil_push_in": 0.0,
+  "anteil_pull_out": 0.0,
+  "wackler": 1,
+  "helligkeit_mittel": 75.6,
+  "anteil_dunkler_bilder": 0.282,
+  "kantendichte_median": 0.0154,
+  "korn_std_median": 0.377,
+  "identische_folgebilder": 0.0,
+  "flimmern_helligkeit": 0.157
+ },
+ "uebergaenge": [
+  {
+   "f": 221,
+   "typ": "dip",
+   "f0": 217,
+   "f1": 224,
+   "tiefe": 0.254
+  }
+ ],
+ "szenen": [
+  {
+   "nr": 1,
+   "t0": 0.0,
+   "t1": 7.367,
+   "dauer": 7.367,
+   "rein": "start",
+   "raus": "dip",
+   "snaps": [
+    {
+     "t": 6.17,
+     "bilder": 16,
+     "f0": 185,
+     "f1": 200,
+     "zoom": 0.9993,
+     "dx_pct": -15.4,
+     "dy_pct": -0.26,
+     "rot_grad": -0.61,
+     "treffer": 240,
+     "band_dx_pct": {
+      "oben": -15.77,
+      "mitte": -15.63,
+      "unten": -11.81
+     }
+    }
+   ],
+   "halte": [
+    {
+     "t0": 0.0,
+     "dauer": 6.1,
+     "f0": 0,
+     "f1": 183,
+     "hell_mittel": 145.7,
+     "saettigung_mittel": 90.3,
+     "kantendichte": 0.0146,
+     "korn_std": 0.348,
+     "palette": [
+      {
+       "hex": "#a9a1c0",
+       "anteil": 0.301
+      },
+      {
+       "hex": "#575456",
+       "anteil": 0.287
+      },
+      {
+       "hex": "#0c1627",
+       "anteil": 0.2
+      },
+      {
+       "hex": "#e9c3c1",
+       "anteil": 0.125
+      },
+      {
+       "hex": "#ffbe61",
+       "anteil": 0.087
+      }
+     ]
+    },
+    {
+     "t0": 6.73,
+     "dauer": 0.43,
+     "f0": 202,
+     "f1": 215,
+     "zoom": 0.9998,
+     "zoom_pct_s": -0.05,
+     "pan_x_pct_s": -4.13,
+     "pan_y_pct_s": -2.91,
+     "dx_pct": -1.79,
+     "dy_pct": -1.26,
+     "band_dx_pct": {
+      "oben": -0.48,
+      "mitte": -1.32,
+      "unten": -2.93
+     },
+     "hell_mittel": 85.4,
+     "saettigung_mittel": 148.3,
+     "kantendichte": 0.0392,
+     "korn_std": 0.422,
+     "palette": [
+      {
+       "hex": "#081323",
+       "anteil": 0.448
+      },
+      {
+       "hex": "#3a2722",
+       "anteil": 0.247
+      },
+      {
+       "hex": "#9897ba",
+       "anteil": 0.214
+      },
+      {
+       "hex": "#775045",
+       "anteil": 0.064
+      },
+      {
+       "hex": "#f1ba76",
+       "anteil": 0.026
+      }
+     ]
+    }
+   ],
+   "wackler": [
+    {
+     "t": 4.23,
+     "bilder": 43,
+     "ampl_pct_breite": 1.34,
+     "wechsel": 6
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "t0": 7.367,
+   "t1": 13.7,
+   "dauer": 6.333,
+   "rein": "dip",
+   "raus": "ende",
+   "snaps": [
+    {
+     "t": 10.57,
+     "bilder": 13,
+     "f0": 317,
+     "f1": 329,
+     "zoom": 2.7154,
+     "dx_pct": -0.14,
+     "dy_pct": -55.33,
+     "rot_grad": -0.031,
+     "treffer": 21,
+     "band_dx_pct": {
+      "oben": -39.41,
+      "mitte": -6.15,
+      "unten": -0.01
+     }
+    }
+   ],
+   "halte": [
+    {
+     "t0": 7.53,
+     "dauer": 2.97,
+     "f0": 226,
+     "f1": 315,
+     "zoom": 1.0,
+     "zoom_pct_s": 0.0,
+     "pan_x_pct_s": 0.0,
+     "pan_y_pct_s": -0.0,
+     "dx_pct": 0.01,
+     "dy_pct": -0.0,
+     "band_dx_pct": {
+      "oben": 0.0,
+      "mitte": -0.0,
+      "unten": 0.0
+     },
+     "hell_mittel": 51.1,
+     "saettigung_mittel": 90.3,
+     "kantendichte": 0.0157,
+     "korn_std": 0.406,
+     "palette": [
+      {
+       "hex": "#151721",
+       "anteil": 0.717
+      },
+      {
+       "hex": "#262b40",
+       "anteil": 0.166
+      },
+      {
+       "hex": "#444d6f",
+       "anteil": 0.077
+      },
+      {
+       "hex": "#b8becc",
+       "anteil": 0.022
+      },
+      {
+       "hex": "#93611c",
+       "anteil": 0.019
+      }
+     ]
+    },
+    {
+     "t0": 11.03,
+     "dauer": 2.67,
+     "f0": 331,
+     "f1": 411,
+     "hell_mittel": 112.6,
+     "saettigung_mittel": 120.0,
+     "kantendichte": 0.0151,
+     "korn_std": 0.294,
+     "palette": [
+      {
+       "hex": "#242238",
+       "anteil": 0.564
+      },
+      {
+       "hex": "#455892",
+       "anteil": 0.17
+      },
+      {
+       "hex": "#b78c25",
+       "anteil": 0.122
+      },
+      {
+       "hex": "#bbcbee",
+       "anteil": 0.112
+      },
+      {
+       "hex": "#a13a2a",
+       "anteil": 0.033
+      }
+     ]
+    }
+   ],
+   "wackler": []
+  }
+ ]
+}

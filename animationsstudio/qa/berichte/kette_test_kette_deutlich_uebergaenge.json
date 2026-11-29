@@ -1,0 +1,20 @@
+{
+ "urteil": "bestanden",
+ "uebergaenge": [
+  {
+   "szene": "sz02",
+   "grenze_bild": 222,
+   "zeit_s": 7.37,
+   "geplant": "abblende",
+   "gemessen": "dip",
+   "bild": 221,
+   "laenge_bilder": 8,
+   "tiefe": 0.254,
+   "ton_knack_faktor": 0.18,
+   "ton_sprung_db": 0.5
+  }
+ ],
+ "funde": [],
+ "knack_grenze": 0.83657,
+ "soll_laenge_bilder": 6.0
+}

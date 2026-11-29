@@ -1,0 +1,23 @@
+{
+ "stufe": "Render",
+ "projekt": "kette_test_kette_deutlich",
+ "ordner": "bilder_sendung",
+ "zeit": "2026-11-29 16:10:12",
+ "bilder": [
+  1,
+  411
+ ],
+ "vorhanden": 411,
+ "helligkeit_mittel": 80.9,
+ "helligkeit_min_max": [
+  39.8,
+  126.0
+ ],
+ "bewegte_flaeche_median_pct": 1.66,
+ "szenenwechsel": [
+  222
+ ],
+ "ergebnis": "bestanden",
+ "fehler": [],
+ "hinweise": []
+}
