@@ -1,0 +1,26 @@
+{
+ "stufe": "Render",
+ "projekt": "drei_wesen_v2",
+ "ordner": "bilder_v2_sendung",
+ "zeit": "2026-11-29 09:29:52",
+ "bilder": [
+  1,
+  900
+ ],
+ "vorhanden": 900,
+ "helligkeit_mittel": 88.2,
+ "helligkeit_min_max": [
+  44.8,
+  197.6
+ ],
+ "bewegte_flaeche_median_pct": 0.89,
+ "szenenwechsel": [
+  106,
+  275,
+  423,
+  572
+ ],
+ "ergebnis": "bestanden",
+ "fehler": [],
+ "hinweise": []
+}

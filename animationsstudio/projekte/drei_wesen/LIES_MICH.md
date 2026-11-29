@@ -51,6 +51,16 @@ Die Qualitätsprüfung in Auftrag 09 hat in v1 sichtbare Fehler gemessen. Fassun
 | Zimmer 27,5–28,5 s | Kopfzucken in der Großaufnahme | langsames Kopfneigen |
 | Ton 3,3 s | Windstoß von einer Schnittregel abgeschnitten | Regel behoben (`ton_v2.wav`) |
 
+**Video:** [`video_v2.mp4`](video_v2.mp4) · 1080 × 1920, 30 Bilder/s, 30,0 s, 12,9 MB.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Bildfolge | bestanden, 900 Bilder |
+| Endabnahme | **bestanden ohne Hinweis**; streng 12 von 22 Stilmerkmalen im Referenzbereich (v1: 9) |
+| Bildanalyse | 0 Fehler (v1: 14) |
+| Ton-Bild | bestanden mit Hinweisen (Windstoß und Knacken schwach) |
+| Verständlichkeit | 54 von 56 Wörtern |
+
 ```bash
 B=/opt/blender/blender; PY=python
 $B -b --factory-startup -P projekte/drei_wesen/bauen.py -- --fassung v2 --render sendung     # nur fehlende Bilder

@@ -1,0 +1,21 @@
+{
+ "ton": "video_v2.mp4",
+ "woerter": 56,
+ "richtig_erkannt": 54,
+ "anteil": 0.964,
+ "gehoert": "Meine Großmutter hat mir von drei Wesen erzählt. Die Mittagsfrau. Sie wartet mittags im Kornfeld mit einer Sichel in der Hand. Der Krampus. Er kommt in Dezember mit Kette und Rute. Und der Nachtgrab. Er holt Kinder, die nachts noch draußen sind. Ich habe nie daran geglaubt. Bis gestern Nacht etwas an mein Fenster geklopft hat. SWR 2020",
+ "abweichungen": [
+  {
+   "soll": "im",
+   "gehoert": "in"
+  },
+  {
+   "soll": "nachtkrapp",
+   "gehoert": "nachtgrab"
+  },
+  {
+   "soll": "",
+   "gehoert": "swr 2020"
+  }
+ ]
+}

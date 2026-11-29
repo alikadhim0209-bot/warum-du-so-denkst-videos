@@ -16,7 +16,9 @@ Bezug: geprüftes Video aus Commit `c437f43`, Arbeitsbericht `docs/08_arbeitsber
 
 1. **Das gelieferte Video (v1) hat sichtbare Animationsfehler, die die bisherige Qualitätskontrolle nicht gefunden hat:** Die Füße des Kindes rutschen bei jedem Schritt (Standfuß 5–6 cm, Schwungfuß schleift 20–24 cm über den Boden), die Hufe des Krampus gleiten bis 45 cm, und bei jedem Schritt- und Stampfgeräusch hängt der Fuß 3,5–4,5 cm in der Luft (g). Dazu kommen ruckartige Kopfbewegungen des Nachtkrapp (g) und angeschnittene Silhouetten: der Ährenkranz der Mittagsfrau bei 7,4–7,8 s, die Hörner des Krampus bei 12,1–12,6 s (g).
 2. **Ton:** 27 von 29 einzeln prüfbaren Effekten setzen auf ±0,09 s genau an ihrem Bild ein (g). Der Windstoß bei 3,3 s fehlte technisch: Eine Schnittregel der Tonmischung hat ihn abgeschnitten (g, Fehler im Code gefunden und behoben).
-3. **Verbesserte Fassung v2** (eigene Dateien, v1 bleibt unverändert): neue Gangart mit festem Standfuß (Rutschweg ≤ 0,3 cm statt bis 45 cm), weiche Kopfbewegungen, ruhigere Kamera an den drei angeschnittenen Stellen, warmes Gesichtslicht für den Krampus (+29 % Faltenkontrast), behobene Tonmischung. Bildanalyse v2: **0 Fehler** statt 14 (g).
+3. **Verbesserte Fassung v2** (`projekte/drei_wesen/video_v2.mp4`, eigene Dateien, v1 bleibt unverändert): neue Gangart mit festem Standfuß (Rutschweg ≤ 0,3 cm statt bis 45 cm), weiche Kopfbewegungen, ruhigere Kamera an den drei angeschnittenen Stellen, warmes Gesichtslicht für den Krampus (+29 % Faltenkontrast), behobene Tonmischung. Ergebnisse (g):
+   - Bildanalyse v2: **0 Fehler** statt 14
+   - Endabnahme v2: **bestanden ohne Hinweis**, 12 statt 9 von 22 Stilmerkmalen im Referenzbereich
 4. **Qualitätskontrolle:** Die Toleranzregel ist erklärt und mit den Referenzen selbst nachgerechnet. Die Grenzwerte wurden nachweislich **nicht** nachträglich verändert (Git-Verlauf). Neu sind drei Prüfwerkzeuge (Bildanalyse mit Rutschen, Anschnitt, Randluft, Silhouette, Schrift; Ton-Bild-Synchronität; Gesichtsdetails). Sie sind mit 24 Testfällen abgesichert, alle bestanden (g).
 5. **Style-Bibles:** Bisher gab es nur eine gemeinsame Style-Bible, und sie mischt Werte verschiedener Referenzen. Neu: je eine eigenständige Style-Bible für STYLE_001 TekeTeke, STYLE_002 Pocong und STYLE_003 Hachishakusama, nur aus vorhandenen Messdaten und Übersichtsbögen.
 6. **Offen und freigabepflichtig:** Augenringe des Krampus bleiben kaum sichtbar (Kontrast 4–5 von 255). Eine Farbänderung würde seinen Fingerabdruck ändern; der Vorschlag mit Bild liegt bei. Ebenfalls zur Freigabe: Zeiten in Sekunden statt in Bildern (Voraussetzung für 60 fps) und Knöchelgelenke.
@@ -109,7 +111,7 @@ Zeiten im fertigen Video (Bild 1 = 0,00 s).
 | 17,77–18,47 s | Gasse | **Kopfruck des Nachtkrapp ruckartig:** Der Schopf springt ohne Anlauf | 4 Ruck-Funde, 3,2–3,4 % Bildbreite Geschwindigkeitswechsel je Bild (g) | S | behoben: weicher Kopfruck (5 Bilder An- und Auslauf), kein Fund (g) |
 | 25,17–26,17 s | Kinderzimmer | **Kopf des Kindes klebt am linken Bildrand** (Push-in) | 0,0 % Luft über 30 Bilder (g) | S | behoben: feste Einstellung, 3,5 % Luft (g) |
 | 27,50–28,47 s | Kinderzimmer | **Kopfzucken des Nachtkrapp in der Großaufnahme:** Der Schopf springt um 5,5–6,1 % der Bildbreite je Bild | 8 Funde (g) | S | behoben: langsames Kopfneigen 6–7°, kein Fund (g) |
-| ganzer Film | – | 10 Einstellungen; Referenzdichte 6,1–8,0 je 30 s | Hinweis der Endabnahme (g). Die Szenenvermessung zählt 9 geplante Einstellungen; der Unterschied ist nicht untersucht | V/T | unverändert |
+| 28,40 s | Kinderzimmer | **Bildmessung zählt einen harten Schnitt, der keiner ist:** Das Kopfzucken in der Großaufnahme verändert das Bild so stark wie ein Schnitt (Bild 852). Daher 10 statt der 9 geplanten Einstellungen; die Endabnahme gab dafür ihren einzigen Hinweis (Referenzdichte 6,1–8,0 je 30 s). | `qa/berichte/drei_wesen_metrik.json`, Übergang `cut` bei Bild 852 (g) | S/T | behoben: in v2 kein Schnitt mehr gemessen, 9 Einstellungen „in Toleranz“ (g) |
 | ganzer Film | – | „Helligkeitsleben“ ruhiger Einstellungen nur halb so hoch wie in den Referenzen: Das Bild wirkt ruhiger | 0,087 gegen 0,164–0,222; Grenze der Toleranz 0,084 (g) | V | nicht geändert |
 | ganzer Film | – | Musikbett in Sprechpausen näher an der Stimme als in den Referenzen; Stereo etwas schmaler; Lautheitsumfang kleiner | 5,2 dB (Ref 6,1–9,5), 0,977 (Ref 0,953–0,972), 3,0 LU (Ref 3,7–4,2) – alle „in Toleranz“ (g) | T | unverändert |
 | 0,5–24,6 s | Stimme | Spracherkennung versteht 54 von 56 Wörtern: „im Dezember“ → „in Dezember“, „Nachtkrapp“ → „Nachtgrab“ | (g) `qa/berichte/drei_wesen_verstaendlichkeit.json`. Ob Aussprache oder Erkennung schuld ist: **N** (nicht hörbar für mich) | N | unverändert (gleiche Stimme) |
@@ -264,6 +266,8 @@ Nur in Toleranz liegen:
 - Korn, Helligkeitsleben
 - Lautheitsumfang, Stereo, Bettabstand, Sprechtempo
 
+**v2** (g): 12 von 22 im Referenzbereich, 10 nur in Toleranz, 0 Hinweise. Szenen, harte Schnitte und Einstellungsdauer liegen jetzt im Bereich, vor allem weil der Scheinschnitt bei 28,4 s wegfällt.
+
 ### 5.3 Werden Fehler durch nachträgliche Grenzwerte verdeckt?
 
 **Git-Verlauf (g):** `qa/referenzbereiche.json` wurde nach dem ersten Commit `f5e0e56` (03:22 Uhr) nur einmal geändert, in `806207e` (05:38 Uhr):
@@ -364,9 +368,10 @@ Ein Fall zeigte einen echten Fehler **im Werkzeug**: Ein Wackler wurde doppelt g
 | Fingerabdrücke | Bibliothek neu gebaut | alle drei Monster unverändert |
 | ton.wav unangetastet | MD5 vor/nach der Spur- und v2-Mischung | gleich (`6891c5e7…`) |
 | 60 Bilder/s | `blender -b --factory-startup -P skripte/08_bildrate_test.py` | **nicht tauglich:** Geste 1,467 s → 0,733 s, Kamerasprung 0,467 s → 0,233 s |
-| Endabnahme v2 | `stilvergleich.py qa/berichte/drei_wesen_v2 --soll-dauer 29.5 30.5` | ⟪V2_ENDABNAHME⟫ |
-| Verständlichkeit v2 | `verstaendlichkeit.py projekte/drei_wesen --ton video_v2.mp4 --name drei_wesen_v2` | ⟪V2_VERSTAENDLICHKEIT⟫ |
-| Bildfolge v2 | `bildfolge_pruefen.py projekte/drei_wesen --bilder bilder_v2_sendung --name drei_wesen_v2` | ⟪V2_BILDFOLGE⟫ |
+| Endabnahme v2 | `stilvergleich.py qa/berichte/drei_wesen_v2 --soll-dauer 29.5 30.5` | **bestanden**, 0 Fehler, 0 Hinweise; streng 12 von 22 im Referenzbereich, 10 nur in Toleranz (`qa/berichte/drei_wesen_v2_endabnahme.md`) |
+| Verständlichkeit v2 | `verstaendlichkeit.py projekte/drei_wesen --ton video_v2.mp4 --name drei_wesen_v2` | 54 von 56 Wörtern (dieselben zwei wie v1). Am Ende erfindet die Erkennung „SWR 2020“; die Mischung enthält nur den Sprechtext, sonst synthetische Musik und Effekte – eine bekannte Halluzination der Erkennung auf Musik. Untertitel-Abgleich (0–25,5 s): Median −0,002 s, Mittel 0,037 s |
+| Bildfolge v2 | `bildfolge_pruefen.py projekte/drei_wesen --bilder bilder_v2_sendung --name drei_wesen_v2` | **bestanden**, 900 Bilder, 0 Fehler, 0 Hinweise |
+| Zusammenbau v2 ohne Folgen für v1 | MD5 von `video.mp4` vor/nach, `cmp` von `untertitel.ass` und `wortzeiten_messung.json` | `video.mp4` unverändert (`862bd571…`), Untertitel und Wortzeiten unverändert; `video_v2.mp4`: 1080 × 1920, 30 Bilder/s, 30,0 s, H.264/yuv420p + AAC, 12 889 764 Byte, MD5 `f411208ea484db369a940815b56b57d9` |
 
 ### 6.2 Visueller Testplan
 
@@ -467,7 +472,8 @@ Bildvergleich an sechs Stellen (oben v1, unten v2): `docs/bilder/09_v1_v2_vergle
 | Nachtkrapp-Kopf (Schopf): Ruck- und Tempo-Funde | 12 | 0 |
 | Windstoß bei 3,3 s in der Effektspur | 1,7 dB (praktisch weg) | 4,2 dB (vorhanden, schwach) |
 | Bildanalyse | 14 Fehler, 45 Hinweise | 0 Fehler, 26 Hinweise |
-| Endabnahme (Stil) | bestanden mit 1 Hinweis | ⟪V2_ENDABNAHME_KURZ⟫ |
+| Endabnahme (Stil) | bestanden mit 1 Hinweis; 9 von 22 im Referenzbereich | **bestanden ohne Hinweis**; 12 von 22 im Referenzbereich (Szenen, harte Schnitte und Einstellungsdauer jetzt im Bereich) |
+| gemessene Einstellungen / harte Schnitte | 10 / 3 (davon 1 Scheinschnitt) | 9 / 2 (= Plan) |
 
 **Für spätere Filme:**
 
@@ -492,9 +498,8 @@ Bildvergleich an sechs Stellen (oben v1, unten v2): `docs/bilder/09_v1_v2_vergle
 7. Insert-Einstellungen, Titelkarte mit Gefahrenleiste, Legenden-Segment im Blender-Studio.
 8. Fehlerklasse 10 (Ausdruck und Geste am Stichwort) und eine eigene Regel „Schweben“.
 9. Grenzwerte für Gesichtsdetails, Vergleich gegen einen einzelnen Stil, Neu-Eichung der großzügigen Toleranzen.
-10. Unterschied 10 gegen 9 Einstellungen klären (Bildmessung gegen Szenenplan).
-11. „Helligkeitsleben“ des Films erhöhen (0,087 gegen 0,164–0,222 der Referenzen) – mehr Eigenbewegung in den Kulissen.
-12. `AN_Rennen` hat dasselbe Rutschproblem wie `AN_Gehen` (Sinus-Pendel) – nicht behoben, weil im Film nicht benutzt.
+10. „Helligkeitsleben“ des Films erhöhen (v2: 0,091 gegen 0,164–0,222 der Referenzen) – mehr Eigenbewegung in den Kulissen.
+11. `AN_Rennen` hat dasselbe Rutschproblem wie `AN_Gehen` (Sinus-Pendel) – nicht behoben, weil im Film nicht benutzt.
 
 ---
 
@@ -577,12 +582,12 @@ Skala 1–10, eigene Einschätzung. Status: **getestet** = mit Messung oder Test
 |---|---|---|---|
 | Charakterdesign | 7 | getestet | Fingerabdrücke stabil, Augenregel erfüllt, Monster detailliert; Krampus-Augenringe kaum sichtbar, keine Monster-Mimik |
 | Animation | 5 | teilweise | v1 mit Rutschen und Rucken; v2 misst sauber, aber Füße ohne Knöchel, Gesten teils sehr schnell, keine Ausdrucksbibliothek |
-| Kameraarbeit | 6 | getestet | folgt der Referenzstatistik; v1 mit drei Anschnitt-Stellen (v2 behoben); etwas zu viele Einstellungen je 30 s |
+| Kameraarbeit | 6 | getestet | folgt der Referenzstatistik; v1 mit drei Anschnitt-Stellen und einem Scheinschnitt (v2 behoben); 9 Einstellungen je 30 s liegen noch über den Referenzen (6–8, in Toleranz) |
 | Beleuchtung | 6 | teilweise | Szenenlicht färbt Figuren wie in den Referenzen; Krampus-Gesicht in v2 besser, Dämmerung ungetestet, Bild wirkt ruhiger als Referenzen |
 | Umgebungen | 6 | teilweise | 5 Schauplätze mit Eigenbewegung; Detaildichte im Referenzbereich; Helligkeitsleben zu niedrig; nur ein Innenraum |
 | Materialien | 6 | getestet | flach, ohne Glanz, kein Flimmern; weniger Korn als die Referenzen (0,42 gegen 0,49–0,52) |
 | Sounddesign | 5 | teilweise (nicht gehört) | alle Tonmesswerte im Bereich oder in Toleranz, Effekte bildgenau; synthetische Klänge, ein Effekt war technisch weg; Hörprüfung fehlt |
-| Schnitt | 6 | getestet | Abblenden und Sprünge nach Referenz; Abblenden 8 statt 6–7 Bilder, Schnittdichte über den Referenzen |
+| Schnitt | 6 | getestet | Abblenden und Sprünge nach Referenz; in v2 Szenen und harte Schnitte im Referenzbereich; Abblenden 8 statt 6–7 Bilder |
 | Technische Qualität | 8 | getestet | Format, Bildrate, Codec, Lautheit, Spitze, vollständige Bildfolge; Rendern langsam |
 | Wiederverwendbarkeit | 7 | teilweise | Module für Figuren, Monster, Bewegung, Kamera, Licht, Ton; Bibliothek neu gebaut; Drehbuch noch Projekt-Code |
 | Automatisierungsgrad | 3 | teilweise | 7 von 21 Schritten automatisch; Geschichte, Drehbuch, Storyboard und Korrektur fehlen |
