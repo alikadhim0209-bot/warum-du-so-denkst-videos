@@ -11,7 +11,7 @@ Jede Produktionsstufe hat eine Prüfung. Automatische Prüfungen schreiben einen
 | Veränderte Gesichter | `figuren.gesicht`, `figuren.steckbrief` | Gesichter kommen nur aus den Atlanten. Fehlt ein Atlas → FEHLER. Steckbrief-Hash am Rig gegen die Datei: Wurde die Figur nach dem Bau geändert → WARNUNG | ✅ automatisch |
 | Inkonsistente Kleidung | `figuren.farbe` | Materialfarbe (`studio_farbe`) gegen den Steckbrief (Oberteil, Haare) | ✅ automatisch |
 | Falsche Proportionen | `figuren.skalierung`, `figuren.kopfgroesse` | Rig-Skalierung muss 1 sein. Kopfradius gegen Steckbrief (Toleranz 1 %) | ✅ automatisch |
-| Fehlerhafte Bewegungen | `animation.pop` | Sprünge in den Bahnen von Kopf, Händen und Körper (2. Ableitung > 6 cm/Frame²) | ✅ automatisch |
+| Fehlerhafte Bewegungen | `animation.pop` | Sprünge in den Bahnen von Kopf, Händen und Körper (Beschleunigung über 27 Figurhöhen/s², Hände 72 – unabhängig von 30/60 fps) | ✅ automatisch |
 | Schwebende Objekte | `boden.schweben`, `objekte.schwebt` | Fußsohle gegen Boden per Strahl nach unten (> 2 cm länger als 4 Frames). Requisiten mit Tag `studio_steht`. Marker `sprung` erlaubt Luft | ✅ automatisch |
 | Unnatürliche Animation | `boden.fuesse_rutschen`, `boden.einsinken` | Standfuß darf sich nicht verschieben (> 4 mm/Frame). Fuß nicht im Boden. Dazu Sichtprüfung im Kontaktbogen | ✅ automatisch + Sichtprüfung |
 | Fehlerhafte Kamerabewegung | `kamera.tempo`, `kamera.rollen` | Drehung > 6°/Frame nur an Marker `reissschwenk`. Rollen > 3° nur an Marker `dutch` | ✅ automatisch |
@@ -73,7 +73,7 @@ Alle Toleranzen stehen in `studio/qa.py` → `TOL` bzw. `pipeline/qa_video.py` �
 | Standfuß-Rutschen | 4 mm/Frame |
 | Kameradrehung | 6°/Frame |
 | Rollen | 3° |
-| Pop | 6 cm/Frame² |
+| Pop (Beschleunigung) | Kopf/Körper 27, Hände 72 Figurhöhen/s² |
 | Lip-Sync | 55 % offen bei Stimme / 75 % zu in Pausen |
 | Lautheit | −14 ± 1,5 LUFS |
 | Spitze | ≤ −1 dBTP |

@@ -33,7 +33,8 @@ TOL = {
     "fuss_rutschen_m": 0.004,        # Standfuß bewegt sich > 4 mm pro Frame = rutscht
     "kamera_grad_pro_frame": 6.0,    # schneller ist nur in 'reissschwenk'-Markern erlaubt
     "kamera_rollen_grad": 3.0,
-    "pop_beschleunigung_m": 0.06,    # Positionssprung (2. Ableitung) pro Frame
+    "pop_kopf_koerper": 27.0,        # max. Beschleunigung in Figurhöhen/s² (Kopf, Körper) – darüber "Pop"
+    "pop_hand": 72.0,                # Hände dürfen schneller (Cartoon-Gesten), Teleport-Sprünge liegen weit darüber
     "farbe_toleranz": 0.02,
     "lipsync_offen_min": 0.55,
     "lipsync_zu_min": 0.75,
@@ -82,15 +83,18 @@ def _near_marker(frame, markers, window=12):
 
 
 # ---------------------------------------------------------------------------------
-def check_technik(scene, rep):
+def check_technik(scene, rep, preview=False):
     r = scene.render
     ok = (r.resolution_x, r.resolution_y) == config.RESOLUTION and r.resolution_percentage == 100
-    rep.add("technik.aufloesung", "OK" if ok else "FEHLER", f"{r.resolution_x}x{r.resolution_y} @ {r.resolution_percentage}%")
+    if not ok and preview and (r.resolution_x, r.resolution_y) == config.RESOLUTION:
+        rep.add("technik.aufloesung", "WARNUNG", f"Vorschau mit {r.resolution_percentage} % – Endrender mit 100 %")
+    else:
+        rep.add("technik.aufloesung", "OK" if ok else "FEHLER", f"{r.resolution_x}x{r.resolution_y} @ {r.resolution_percentage}%")
     rep.add("technik.fps", "OK" if r.fps in config.FPS_OPTIONS and r.fps_base == 1.0 else "FEHLER", f"{r.fps} fps")
     vt = scene.view_settings.view_transform
     rep.add("technik.farbmanagement", "OK" if vt in (config.VIEW_TRANSFORM, config.VIEW_TRANSFORM_FALLBACK) else "WARNUNG", vt)
-    rep.add("technik.bewegungsunschaerfe", "OK" if r.use_motion_blur else "WARNUNG",
-            "an" if r.use_motion_blur else "aus (Reißschwenks wirken dann ruckelig)")
+    rep.add("technik.bewegungsunschaerfe", "OK" if (r.use_motion_blur or preview) else "WARNUNG",
+            "an" if r.use_motion_blur else ("aus (Vorschau)" if preview else "aus (Reißschwenks wirken dann ruckelig)"))
     rep.add("technik.kamera", "OK" if scene.camera else "FEHLER", scene.camera.name if scene.camera else "keine Kamera")
 
 
@@ -216,13 +220,16 @@ def check_boden_und_bewegung(scene, rep, step=1):
         rep.add("boden.fuesse_rutschen", "OK" if slide_cnt == 0 else ("WARNUNG" if slide_cnt < 5 else "FEHLER"),
                 f"{slide_cnt} Frames mit rutschendem Standfuß (max {worst_slide[0] * 1000:.1f} mm/Frame)", frame=worst_slide[1], obj=rig.name)
         pops = 0
+        fps = scene.render.fps
+        H = rig.get("studio_hoehe_m", 1.8)
         for b, pts in t["pop"].items():
+            lim = (TOL["pop_hand"] if b.startswith("hand") else TOL["pop_kopf_koerper"]) * H / (fps * fps)   # m/Frame²
             for i in range(1, len(pts) - 1):
                 acc = (pts[i + 1] - 2 * pts[i] + pts[i - 1]).length / (step * step)
-                if acc > TOL["pop_beschleunigung_m"]:
+                if acc > lim:
                     pops += 1
                     if pops <= 3:
-                        rep.add("animation.pop", "WARNUNG", f"Sprung in Bahn von {b} ({acc:.3f} m/Frame²)", frame=frames[i], obj=rig.name)
+                        rep.add("animation.pop", "WARNUNG", f"Sprung in Bahn von {b} ({acc:.3f} m/Frame², Grenze {lim:.3f})", frame=frames[i], obj=rig.name)
         if pops == 0:
             rep.add("animation.pop", "OK", "keine Sprünge in Kopf/Hand/Körper-Bahnen", obj=rig.name)
 
@@ -355,11 +362,12 @@ def check_namen(scene, rep):
     rep.add("namen", "OK" if not bad else "WARNUNG", "alle Objekte mit Studio-Präfix" if not bad else f"ohne Präfix: {', '.join(bad[:8])}")
 
 
-def run(scene=None, stage="Animation", out_dir=None, audio=None, lipsync_rig=None, frame_step=1):
+def run(scene=None, stage="Animation", out_dir=None, audio=None, lipsync_rig=None, frame_step=1, preview=False):
+    """preview=True: Vorschau-Renders (reduzierte Auflösung, ohne Bewegungsunschärfe) gelten nicht als Fehler."""
     sc = scene or bpy.context.scene
     keep = sc.frame_current
-    rep = Report(stage)
-    check_technik(sc, rep)
+    rep = Report(stage + (" (Vorschau)" if preview else ""))
+    check_technik(sc, rep, preview)
     check_figuren(sc, rep)
     check_boden_und_bewegung(sc, rep, frame_step)
     check_durchdringung(sc, rep)

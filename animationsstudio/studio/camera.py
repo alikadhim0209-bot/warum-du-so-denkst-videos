@@ -89,6 +89,41 @@ def frame_character(cam, char, size="HALBTOTALE", angle="AUGENHOEHE", yaw_deg=0.
     return cam.location.copy(), target
 
 
+def frame_group(cam, chars, frame=None, angle="LEICHT_UNTEN", yaw_deg=0.0, lens=28.0, margin=1.3, dof=True):
+    """Zwei oder mehr Figuren gemeinsam einrahmen (Dialog-Einstellung).
+    frame: Frame, an dem die Positionen gemessen werden (z.B. Ende eines Gangs).
+    yaw_deg: 0 = Kamera schaut nach +Y (von vorne auf Figuren, die nach -Y schauen).
+    margin: Luft um die Gruppe; 1,3 lässt Platz für einen Push-in von ca. 20 %."""
+    sc = bpy.context.scene
+    keep = sc.frame_current
+    if frame is not None:
+        sc.frame_set(frame)
+    pts = [c.rig.matrix_world @ c.rig.pose.bones["root"].head for c in chars]
+    if frame is not None:
+        sc.frame_set(keep)
+    H = max(c.m["H"] for c in chars)
+    center = sum(pts, Vector()) / len(pts)
+    yaw = math.radians(yaw_deg)
+    view = Vector((math.sin(yaw), math.cos(yaw), 0.0))
+    right = view.cross(Vector((0, 0, 1))).normalized()
+    xs = [(p - center).dot(right) for p in pts]
+    width = (max(xs) - min(xs)) + 0.40 * H                   # plus Körperbreite
+    height = 1.18 * H
+    cam.data.lens = lens
+    vf = vfov(cam)
+    hf = 2 * math.atan(math.tan(vf / 2) * 9 / 16)
+    dist = max(width * margin / (2 * math.tan(hf / 2)), height * margin / (2 * math.tan(vf / 2)))
+    target = center + right * ((max(xs) + min(xs)) / 2) + Vector((0, 0, 0.52 * H))
+    cam.location = target - view * dist + Vector((0, 0, ANGLES.get(angle, 0.55) * H - 0.52 * H))
+    cam.location = target + (cam.location - target).normalized() * dist
+    aim(cam, target)
+    if dof:
+        cam.data.dof.use_dof = True
+        cam.data.dof.aperture_fstop = 5.6
+        cam.data.dof.focus_distance = dist
+    return cam.location.copy(), target
+
+
 # ---------------------------------------------------------------------------------
 # Kamerabewegungen (alle mit weichem Ein-/Ausklang)
 # ---------------------------------------------------------------------------------

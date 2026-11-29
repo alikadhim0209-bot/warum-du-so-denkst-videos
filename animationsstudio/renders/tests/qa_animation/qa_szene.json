@@ -1,0 +1,166 @@
+{
+ "stufe": "Test Animation (Vorschau)",
+ "zusammenfassung": {
+  "OK": 21,
+  "WARNUNG": 1,
+  "FEHLER": 0
+ },
+ "befunde": [
+  {
+   "pruefung": "technik.aufloesung",
+   "status": "WARNUNG",
+   "detail": "Vorschau mit 50 % – Endrender mit 100 %",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.fps",
+   "status": "OK",
+   "detail": "30 fps",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.farbmanagement",
+   "status": "OK",
+   "detail": "Khronos PBR Neutral",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.bewegungsunschaerfe",
+   "status": "OK",
+   "detail": "aus (Vorschau)",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "technik.kamera",
+   "status": "OK",
+   "detail": "CAM_Haupt",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "figuren.kopfgroesse",
+   "status": "OK",
+   "detail": "0.223 m",
+   "frame": null,
+   "objekt": "GEO_ben_Kopf"
+  },
+  {
+   "pruefung": "figuren.steckbrief",
+   "status": "OK",
+   "detail": "ben geprüft",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "figuren.kopfgroesse",
+   "status": "OK",
+   "detail": "0.213 m",
+   "frame": null,
+   "objekt": "GEO_kaya_Kopf"
+  },
+  {
+   "pruefung": "figuren.steckbrief",
+   "status": "OK",
+   "detail": "kaya geprüft",
+   "frame": null,
+   "objekt": "RIG_kaya"
+  },
+  {
+   "pruefung": "boden.schweben",
+   "status": "OK",
+   "detail": "größte Luft unter den Füßen 0.0 cm",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "boden.fuesse_rutschen",
+   "status": "OK",
+   "detail": "0 Frames mit rutschendem Standfuß (max 0.0 mm/Frame)",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "animation.pop",
+   "status": "OK",
+   "detail": "keine Sprünge in Kopf/Hand/Körper-Bahnen",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "boden.schweben",
+   "status": "OK",
+   "detail": "größte Luft unter den Füßen 0.0 cm",
+   "frame": null,
+   "objekt": "RIG_kaya"
+  },
+  {
+   "pruefung": "boden.fuesse_rutschen",
+   "status": "OK",
+   "detail": "0 Frames mit rutschendem Standfuß (max 0.0 mm/Frame)",
+   "frame": null,
+   "objekt": "RIG_kaya"
+  },
+  {
+   "pruefung": "animation.pop",
+   "status": "OK",
+   "detail": "keine Sprünge in Kopf/Hand/Körper-Bahnen",
+   "frame": null,
+   "objekt": "RIG_kaya"
+  },
+  {
+   "pruefung": "durchdringung",
+   "status": "OK",
+   "detail": "keine Kopf-Durchdringung in Frames [1, 126, 252]",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "schatten",
+   "status": "OK",
+   "detail": "Lichter mit Schatten vorhanden",
+   "frame": null,
+   "objekt": null
+  },
+  {
+   "pruefung": "kamera.tempo",
+   "status": "OK",
+   "detail": "keine zu schnelle Drehung",
+   "frame": null,
+   "objekt": "CAM_Haupt"
+  },
+  {
+   "pruefung": "kamera.rollen",
+   "status": "OK",
+   "detail": "Horizont gerade",
+   "frame": null,
+   "objekt": "CAM_Haupt"
+  },
+  {
+   "pruefung": "lipsync.offen_bei_stimme",
+   "status": "OK",
+   "detail": "84 % der Sprech-Frames mit offenem Mund",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "lipsync.zu_in_pausen",
+   "status": "OK",
+   "detail": "100 % der Pausen-Frames mit geschlossenem Mund",
+   "frame": null,
+   "objekt": "RIG_ben"
+  },
+  {
+   "pruefung": "namen",
+   "status": "OK",
+   "detail": "alle Objekte mit Studio-Präfix",
+   "frame": null,
+   "objekt": null
+  }
+ ],
+ "datei": "",
+ "studio_version": "0.1.0"
+}
