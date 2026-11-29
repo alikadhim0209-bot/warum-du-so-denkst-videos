@@ -3,9 +3,11 @@
 
     python videometrik.py VIDEO --out qa/berichte --tag NAME
     python audiometrik.py VIDEO --out qa/berichte --tag NAME [--woerter wortzeiten.json]
-    python stilvergleich.py qa/berichte/NAME            ->  qa/berichte/NAME_endabnahme.md / .json
+    python stilvergleich.py qa/berichte/NAME [--soll-dauer 29 31]   ->  qa/berichte/NAME_endabnahme.md / .json
 
 Liest NAME_metrik.json und NAME_audio.json. Kein Blender noetig.
+--soll-dauer: erlaubte Laenge in Sekunden (Standard 172 178 wie die Referenzen). Bei einem Kurzfilm werden alle Zaehlwerte
+(Szenen, Schnitte, Kamerasprünge, Einstellungen, Wackler) auf seine Laenge umgerechnet – verglichen wird also die Dichte.
 """
 import json, os, sys, time
 
@@ -36,11 +38,14 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__); return 2
     basis = sys.argv[1]
+    soll_dauer = [float(x) for x in sys.argv[sys.argv.index("--soll-dauer") + 1: sys.argv.index("--soll-dauer") + 3]] if "--soll-dauer" in sys.argv else [172.0, 178.0]
     hier = os.path.dirname(os.path.abspath(__file__))
     regeln = json.load(open(os.path.join(hier, "referenzbereiche.json"), encoding="utf-8"))
     met = json.load(open(basis + "_metrik.json", encoding="utf-8")) if os.path.exists(basis + "_metrik.json") else None
     aud = json.load(open(basis + "_audio.json", encoding="utf-8")) if os.path.exists(basis + "_audio.json") else None
     zeilen, stati = [], []
+    dauer = (met or {}).get("meta", {}).get("dauer_s") or (aud or {}).get("dauer_s")
+    faktor = dauer / regeln.get("referenzdauer_s", 175.9) if dauer and not (172 <= dauer <= 178) else 1.0     # Kurzfilm: Zaehlwerte umrechnen
     mit_stimme = bool(aud and str(aud.get("sprache", {}).get("quelle", "")).startswith("Whisper"))
     for gruppe, daten, quelle in (("video", met["zusammenfassung"] if met else None, "Bild"), ("ton", aud, "Ton")):
         for key, regel in regeln[gruppe].items():
@@ -49,6 +54,9 @@ def main():
             if regel.get("nur_mit_stimme") and not mit_stimme:
                 zeilen.append((quelle, regel["was"], "–", f"{regel['ref'][0]} … {regel['ref'][1]}", "entfaellt (keine Stimme / keine Wortzeiten)")); continue
             wert = hole(daten, key)
+            if regel.get("zaehlwert") and faktor != 1.0:
+                regel = dict(regel, ref=[round(regel["ref"][0] * faktor, 1), round(regel["ref"][1] * faktor, 1)], min_tol=max(1.0, round(regel.get("min_tol", 0.0) * faktor, 1)),
+                             was=regel["was"] + f" – umgerechnet auf {dauer:g} s")
             status, tol = bewerte(wert, regel)
             if regel.get("vorlaeufig") and status in ("Hinweis", "FEHLER"):
                 status = "Hinweis (Grenzwert vorlaeufig)"
@@ -56,9 +64,9 @@ def main():
     meta = met["meta"] if met else {}
     technik = []
     if meta:
-        for name, ist, soll in (("Auflösung", f"{meta.get('breite')}×{meta.get('hoehe')}", "1080×1920"), ("Bildrate", f"{meta.get('fps'):g}", "30"), ("Dauer", f"{meta.get('dauer_s'):g} s", "172–178 s"),
+        for name, ist, soll in (("Auflösung", f"{meta.get('breite')}×{meta.get('hoehe')}", "1080×1920"), ("Bildrate", f"{meta.get('fps'):g}", "30"), ("Dauer", f"{meta.get('dauer_s'):g} s", f"{soll_dauer[0]:g}–{soll_dauer[1]:g} s"),
                                 ("Video-Codec", meta.get("video_codec"), "h264"), ("Pixel-Format", meta.get("pix_fmt"), "yuv420p")):
-            ok = (ist == soll) or (name == "Dauer" and 172 <= meta.get("dauer_s", 0) <= 178) or (name == "Bildrate" and meta.get("fps") in (30, 60))
+            ok = (ist == soll) or (name == "Dauer" and soll_dauer[0] <= meta.get("dauer_s", 0) <= soll_dauer[1]) or (name == "Bildrate" and meta.get("fps") in (30, 60))
             technik.append((name, ist, soll, "ok" if ok else "FEHLER")); stati.append("ok" if ok else "FEHLER")
     urteil = "durchgefallen" if any(s == "FEHLER" for s in stati) else ("bestanden mit Hinweisen" if any(s.startswith("Hinweis") or s == "fehlt" for s in stati) else "bestanden")
     md = [f"# Qualitätsbericht – Stufe Endabnahme", "", f"- Video: `{os.path.basename(basis)}`", f"- Zeitpunkt: {time.strftime('%Y-%m-%d %H:%M:%S')}", f"- Stil: {regeln['stil']}", f"- **Ergebnis: {urteil}**", "",

@@ -11,8 +11,8 @@ Grundsatz: **Geprüft wird gemessen, nicht nach Gefühl.** Jede Produktionsstufe
 | Werkzeug | Prüft | Braucht | Stand |
 |---|---|---|---|
 | `skripte/00_umgebung_pruefen.py` | Rechner: Blender-Version, Render-Engines mit Zeitmessung, ffmpeg, Schriften | Blender | ausgeführt ✅ |
-| `studio/pruefung.py` über `skripte/04_szene_pruefen.py` | eine Blender-Szene (10 Prüfungen, siehe unten) | Blender | ausgeführt ✅ |
-| `skripte/05_pruefung_selbsttest.py` | die Prüfung selbst: baut 29 Fehler ein und kontrolliert, ob sie gefunden werden | Blender | ausgeführt ✅ |
+| `studio/pruefung.py` über `skripte/04_szene_pruefen.py` | eine Blender-Szene (11 Prüfungen, siehe unten) | Blender | ausgeführt ✅ |
+| `skripte/05_pruefung_selbsttest.py` | die Prüfung selbst: baut 30 Fehler ein und kontrolliert, ob sie gefunden werden | Blender | ausgeführt ✅ |
 | `qa/videometrik.py` | fertiges Video: Schnitt, Kamera, Helligkeit, Detaildichte, Korn, Helligkeitsleben | Python, ffmpeg | ausgeführt ✅ |
 | `qa/audiometrik.py` | Tonspur: Lautheit, Stereo, Sprache, Musikbett, Stille-Löcher | Python, ffmpeg | ausgeführt ✅ |
 | `qa/stilvergleich.py` | Endabnahme: Messwerte gegen die Referenzbereiche (`qa/referenzbereiche.json`) | Python | ausgeführt ✅ |
@@ -26,10 +26,10 @@ Grundsatz: **Geprüft wird gemessen, nicht nach Gefühl.** Jede Produktionsstufe
 | 1 | Veränderte Charaktergesichter | Fingerabdruck über Form und Farbe aller Figurenteile gegen `bibliothek/manifest.json`; dazu Regeln: mindestens ein Auge sichtbar, genau ein Mund. Monster: derselbe Fingerabdruck, dazu die Augen- und Faltenregeln der Style-Bible | Szenenprüfung „Figuren“, „Monster“ | getestet ✅ |
 | 2 | Inkonsistente Kleidung | derselbe Fingerabdruck (jede Umfärbung oder Formänderung ändert ihn) | Szenenprüfung „Figuren“ | getestet ✅ |
 | 3 | Falsche Körperproportionen | Kopf, Oberteil, Beine werden an der Figur nachgemessen und mit dem Stilprofil verglichen; ungleichmäßige Skalierung wird abgelehnt | Szenenprüfung „Figuren“ | getestet ✅ |
-| 4 | Fehlerhafte Bewegungen | Gelenkwinkel über alle Bilder gegen Grenzwerte; Figur, die sich fortbewegt, ohne die Beine zu bewegen | Szenenprüfung „Bewegungen“ | getestet ✅ |
+| 4 | Fehlerhafte Bewegungen | Gelenkwinkel über alle Bilder gegen Grenzwerte (Monster bringen ihre Grenzen im Skelett mit); Figur, die sich über fünf Bilder fortbewegt, ohne die Beine zu bewegen | Szenenprüfung „Bewegungen“ | getestet ✅ |
 | 5 | Schwebende Objekte | Unterkante jedes stehenden Objekts gegen den Boden (Toleranz 3 cm, Monster 5 cm), auch eingesunkene Objekte | Szenenprüfung „Schwebende Objekte“, „Monster“ | getestet ✅ |
 | 6 | Unnatürliche Animationen | Schrittfrequenz wird aus Weg und Schrittlänge berechnet (Füße rutschen nicht); im fertigen Video: Kennzahlen gegen Referenz | `bewegung.laufe()`, Endabnahme | teilweise ✅ – Ruckeln und Beschleunigung noch nicht geprüft |
-| 7 | Fehlerhafte Kamerabewegungen | Kippen oder Drehen, Bildhöhe außerhalb der Grenzen, zu lange schnelle Fahrten, stehende Kamera; im fertigen Video: Zahl der Sprünge, Einstellungslängen, Zoomanteil | Szenenprüfung „Kamera“, Endabnahme | getestet ✅ |
+| 7 | Fehlerhafte Kamerabewegungen | Kippen oder Drehen, Bildhöhe außerhalb der Grenzen, zu lange schnelle Fahrten, stehende Kamera; Bildaufbau: kein Gesicht im Untertitelband; im fertigen Video: Zahl der Sprünge, Einstellungslängen, Zoomanteil | Szenenprüfung „Kamera“, „Bildaufbau“, Endabnahme | getestet ✅ |
 | 8 | Flackernde Materialien | verbotene Glanz-Shader; verschiedenfarbige Flächen in gleicher Tiefe übereinander; im fertigen Video: Helligkeitsleben ruhiger Einstellungen | Szenenprüfung „Materialien“, „Flimmergefahr“, Endabnahme | getestet ✅ – Video-Grenzwert vorläufig |
 | 9 | Fehlende Schatten | jede Figur und jedes Monster muss einen Bodenschatten haben; Lampen dürfen keine Schlagschatten werfen (Stilregel) | Szenenprüfung „Figuren“, „Monster“, „Licht“ | getestet ✅ |
 | 10 | Unsynchronisierte Lippenbewegungen | **Der Stil hat keinen Lippen-Sync** (gemessen, siehe `01`, Abschnitt 4.2). Die Prüfung wird ersetzt durch: Ausdruck und Geste sitzen höchstens 3 Bilder neben dem Stichwort | geplant für Stufe 5 (braucht Wortzeiten) | **offen** |
@@ -46,11 +46,14 @@ Grundsatz: **Geprüft wird gemessen, nicht nach Gefühl.** Jede Produktionsstufe
 | Figuren | Proportionen abweichen, die Figur verzerrt ist, der Fingerabdruck nicht stimmt, der Schatten fehlt, kein Auge oder nicht genau ein Mund sichtbar ist |
 | Monster | die Augen zu klein, nicht weit offen oder verdeckt sind, die Pupille zu groß oder nicht rund ist, Augen, Augenringe oder Falten fehlen, der Fingerabdruck nicht stimmt, der Schatten fehlt, das Monster schwebt oder verzerrt ist |
 | Schwebende Objekte | etwas mehr als 3 cm über oder 60 cm unter dem Boden steht |
-| Bewegungen | ein Gelenk seine Grenze überschreitet oder eine Figur gleitet |
+| Bewegungen | ein Gelenk seine Grenze überschreitet (Hauptfigur und Monster) oder die Hauptfigur gleitet. Monster dürfen gleiten und hüpfen – das ist ihre Gangart |
 | Kamera | sie gekippt ist, die Bildhöhe außerhalb 0,9–18 m liegt; Hinweis bei überlangen schnellen Fahrten oder völligem Stillstand |
+| Bildaufbau | der Kopf einer Figur oder ein Monsterauge länger als 8 Bilder im Untertitelband liegt (77,5–84 % der Bildhöhe); Hinweis, wenn in einer Totale die Füße unter dem Band stehen. Für Figurenblätter abschaltbar (`ohne_untertitel`) |
 | Licht | keine Lichtstimmung gesetzt ist, eine Lampe Schlagschatten wirft, mehr als eine Szenenlicht-Gruppe existiert |
 | Flimmergefahr | (Hinweis) verschiedenfarbige Teile in gleicher Tiefe übereinander liegen |
 | Technik | Auflösung, Bildrate oder Farbansicht vom Standard abweichen |
+
+**Monster in Bewegung.** Die Monsterprüfung misst nicht nur ein Bild, sondern bis zu 40 Bilder gleichmäßig über die Szene. So fällt auch ein Arm auf, der nur kurz vor ein Auge schwingt. Gemessen wird in den eigenen Achsen der Teile – ein geneigter Kopf verfälscht nichts. Für den Stand gilt: Irgendwann in der Szene muss das Monster den Boden berühren (ein Hüpfer ist erlaubt, Dauerschweben nur mit dem Kennzeichen `schwebt_erlaubt`, wie bei der Mittagsfrau).
 
 **Wie die Monsterprüfung misst.** Beim Bau kennzeichnet `monster.Bau.teil()` jedes Teil: Gesicht, Augapfel, Iris, Pupille, Augenring, Falten. Die Prüfung misst diese Teile in der Szene nach und vergleicht mit den Grenzwerten im Stilprofil (Abschnitt `monster`). Für „verdeckt“ legt sie 61 Messpunkte in jeden Augapfel und zählt, wie viele unter einem anderen deckenden Teil des Monsters liegen. Die Zahlen der drei vorhandenen Monster stehen in `02_style_bible.md`, Abschnitt Monster.
 
@@ -67,9 +70,9 @@ blender -b projekte/<projekt>/szenen/<szene>.blend -P skripte/04_szene_pruefen.p
 `skripte/05_pruefung_selbsttest.py` baut eine fehlerfreie Szene, fügt je **einen** Fehler ein und prüft, ob die zuständige Prüfung ihn meldet. Ergebnis vom 29.11.2026 (`qa/berichte/selbsttest.md`):
 
 - fehlerfreie Ausgangsszene (Hauptfigur, Laterne, Krampus): **bestanden**
-- eingebaute Fehler erkannt: **29 von 29**
+- eingebaute Fehler erkannt: **30 von 30**
 
-Getestet wurden: Kopf vergrößert · Oberteil umgefärbt · Auge verschoben · Figur verzerrt · Laterne angehoben · Schatten gelöscht · Kamera gekippt · Kamera zu weit · Glanz-Shader · Schlagschatten · Querformat · gleitende Figur · verdrehtes Bein · zweite Szenenlicht-Gruppe · zwei Münder · fehlende Lichtstimmung · falscher Name · Arm in gleicher Tiefe wie Oberteil.
+Getestet wurden: Kopf vergrößert · Oberteil umgefärbt · Auge verschoben · Figur verzerrt · Laterne angehoben · Schatten gelöscht · Kamera gekippt · Kamera zu weit · Glanz-Shader · Schlagschatten · Querformat · gleitende Figur · verdrehtes Bein · zweite Szenenlicht-Gruppe · zwei Münder · fehlende Lichtstimmung · falscher Name · Arm in gleicher Tiefe wie Oberteil · Kopf im Untertitelband.
 
 Dazu elf Fehler am Monster: Augen 30 % kleiner · Pupillen fast doppelt so groß · Schlitzpupillen · Auge halb geschlossen · Braue hängt über dem Auge · keine Augen · Augenringe gelöscht · Falten gelöscht · Nase verschoben · Schatten gelöscht · Monster angehoben. Bei diesen elf zählt nur die Meldung der passenden Regel als Treffer.
 
@@ -88,6 +91,8 @@ python qa/stilvergleich.py qa/berichte/NAME
 ```
 
 Bewertung je Merkmal: *im Referenzbereich* · *in Toleranz* · *Hinweis* · *FEHLER*.
+
+**Kurzfilme.** Die Referenzbereiche für Zählwerte (Szenen, harte Schnitte, Kamerasprünge, Einstellungen, Wackler) gelten für rund 175 Sekunden. Mit `--soll-dauer 29.5 30.5` rechnet die Endabnahme sie auf die Länge des Films um – verglichen wird dann die Dichte, nicht die Anzahl.
 
 **Eigene Ziele statt Referenzwert** gelten bei zwei Merkmalen: Auflösung (1080 × 1920 statt 720 × 1280) und Spitzenpegel (höchstens −1 dBTP; die Referenzen übersteuern teils). Deshalb „fallen“ die Referenzvideos in genau diesen zwei Punkten durch – das ist beabsichtigt.
 

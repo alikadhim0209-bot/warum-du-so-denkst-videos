@@ -7,6 +7,7 @@ Abgedeckte Fehlerklassen:
     schwebende Objekte                 -> Unterkante gegen Boden
     fehlerhafte Bewegungen             -> Gelenkwinkel, Fussrutschen, Figur unter/ueber dem Boden
     fehlerhafte Kamerabewegungen       -> Kippen, Zoomgrenzen, Fahrtempo, Sprungdauer
+    Bildaufbau                         -> kein Gesicht im Untertitelband, Fuesse in der Totale darueber
     flackernde Materialien             -> verbotene Glanz-Shader, Flaechen in gleicher Tiefe
     fehlende Schatten                  -> Bodenschatten je Figur und je Monster
     Monster-Regeln der Style-Bible     -> Augen riesig, weit offen und unverdeckt, Pupille klein und rund,
@@ -132,48 +133,59 @@ def _im_dreieck(px, pz, d):
     return not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0))
 
 
+def _lokal(o):
+    """Mitte und halbe Ausdehnung eines flachen Teils in seinen EIGENEN Achsen (unabhaengig davon, wie der Knochen gerade gedreht ist), im Weltmassstab."""
+    xs = [v.co.x for v in o.data.vertices]
+    zs = [v.co.z for v in o.data.vertices]
+    sx, _, sz = o.matrix_world.to_scale()
+    mitte = o.matrix_world @ Vector(((min(xs) + max(xs)) / 2, 0.0, (min(zs) + max(zs)) / 2))
+    return mitte, (max(xs) - min(xs)) / 2 * abs(sx), (max(zs) - min(zs)) / 2 * abs(sz)
+
+
 def monster_masse(wurzel):
-    """Misst ein Monster in der Szene nach (Weltkoordinaten, aktuelles Bild).
+    """Misst ein Monster in der Szene nach (aktuelles Bild).
 
     Liefert die halbe Gesichtsbreite, je Auge Groesse, Oeffnung, Iris- und Pupillenanteil, Rundheit der Pupille und den
     Anteil des Augapfels, den andere deckende Teile des Monsters verdecken, dazu die Zahl der Augenringe und Faltenlinien.
+    Groessen werden in den eigenen Achsen der Teile gemessen – ein geneigter Kopf aendert sie nicht.
     Grundlage sind die Kennzeichen studio_teilart / studio_auge, die monster.Bau.teil() setzt.
     """
     teile = [t for t in wurzel.children if t.type == "MESH" and not t.hide_render]
     kiste = {t.name: _bb(t) for t in teile}
     teile = [t for t in teile if kiste[t.name]]
     art = lambda a: [t for t in teile if t.get("studio_teilart") == a]
-    gesicht = [kiste[t.name] for t in art("gesicht")]
-    halb = max((b[3] - b[0]) / 2 for b in gesicht) if gesicht else None
+    halb = max((_lokal(t)[1] for t in art("gesicht")), default=None)
     deckend = [t for t in teile if any(s.material and s.material.name.startswith(DECKENDE_MATERIALIEN) for s in t.material_slots)]
     augen = {}
     for apfel in art("augapfel"):
         key = apfel.get("studio_auge") or apfel.name
         b = kiste[apfel.name]
-        cx, cz, a, c = (b[0] + b[3]) / 2, (b[2] + b[5]) / 2, (b[3] - b[0]) / 2, (b[5] - b[2]) / 2
+        mitte, a, c = _lokal(apfel)
+        m3 = apfel.matrix_world.to_3x3()
+        ex, ez = (m3 @ Vector((1, 0, 0))).normalized(), (m3 @ Vector((0, 0, 1))).normalized()
         e = {"radius": a, "offen": c / a if a else 0.0, "zu_gesicht": a / halb if halb else None, "iris": None, "rand": None, "pupille": None, "rund": None}
-        iris = [kiste[t.name] for t in art("iris") if t.get("studio_auge") == key]
-        pup = [kiste[t.name] for t in art("pupille") if t.get("studio_auge") == key]
+        iris = [t for t in art("iris") if t.get("studio_auge") == key]
+        pup = [t for t in art("pupille") if t.get("studio_auge") == key]
         if iris:
-            i = iris[0]
-            ri = max(i[3] - i[0], i[5] - i[2]) / 2
+            im, iw, ih = _lokal(iris[0])
+            ri = max(iw, ih)
+            d = im - mitte
             e["iris"] = ri / a
-            e["rand"] = min(i[0] - b[0], b[3] - i[3], i[2] - b[2], b[5] - i[5]) / a          # schmalste Stelle des sichtbaren Weiss um die Iris
+            e["rand"] = min(a - ri - abs(d.dot(ex)), c - ri - abs(d.dot(ez))) / a          # schmalste Stelle des sichtbaren Weiss um die Iris
             if pup and ri:
-                q = pup[0]
-                pw, ph = q[3] - q[0], q[5] - q[2]
-                e["pupille"] = max(pw, ph) / 2 / ri
+                _, pw, ph = _lokal(pup[0])
+                e["pupille"] = max(pw, ph) / ri
                 e["rund"] = min(pw, ph) / max(pw, ph) if max(pw, ph) else 0.0
         # verdeckter Anteil: Messpunkte im Augapfel gegen alle deckenden Teile, die davor liegen und nicht zum Auge gehoeren
         davor = [(t, _dreiecke(t)) for t in deckend if t.get("studio_auge") != key and kiste[t.name][1] < b[1] - 1e-5
                  and kiste[t.name][0] < b[3] and b[0] < kiste[t.name][3] and kiste[t.name][2] < b[5] and b[2] < kiste[t.name][5]]
-        punkte = [(cx, cz)] + [(cx + a * rho * math.cos(2 * math.pi * (k + 0.5 * j) / n), cz + c * rho * math.sin(2 * math.pi * (k + 0.5 * j) / n))
-                               for j, (rho, n) in enumerate(((0.25, 6), (0.5, 12), (0.75, 18), (0.95, 24))) for k in range(n)]
+        punkte = [mitte] + [mitte + ex * (a * rho * math.cos(2 * math.pi * (k + 0.5 * j) / n)) + ez * (c * rho * math.sin(2 * math.pi * (k + 0.5 * j) / n))
+                            for j, (rho, n) in enumerate(((0.25, 6), (0.5, 12), (0.75, 18), (0.95, 24))) for k in range(n)]
         treffer = {}
         zu = 0
-        for px, pz in punkte:
+        for q in punkte:
             for t, dreiecke in davor:
-                if any(_im_dreieck(px, pz, d) for d in dreiecke):
+                if any(_im_dreieck(q.x, q.z, d) for d in dreiecke):
                     treffer[t.name] = treffer.get(t.name, 0) + 1
                     zu += 1
                     break
@@ -185,50 +197,87 @@ def monster_masse(wurzel):
             "unten": min(k[2] for k in fest) if fest else None, "schatten": any(c.name.startswith("FX_Schatten") for c in wurzel.children)}
 
 
+def _stichbilder(szene, hoechstens=40):
+    """Bilder, an denen bewegte Dinge nachgemessen werden: bei einer Animation gleichmaessig ueber den Bildbereich verteilt."""
+    a, e = szene.frame_start, szene.frame_end
+    if e <= a:
+        return [szene.frame_current]
+    schritt = max(1, (e - a) // hoechstens)
+    return sorted(set(list(range(a, e + 1, schritt)) + [e]))
+
+
 def pruefe_monster(szene, stilname="folklore_horror"):
-    """Monster: Augenregel und Gesichtszuege der Style-Bible, Aussehen gegen die Bibliothek, Schatten, Stand auf dem Boden."""
+    """Monster: Augenregel und Gesichtszuege der Style-Bible, Aussehen gegen die Bibliothek, Schatten, Stand auf dem Boden.
+
+    Bei einer Animation wird ueber den ganzen Bildbereich gemessen – auch ein Arm, der nur kurz vor das Auge schwingt, faellt auf.
+    """
     m = []
+    wurzeln = [o for o in szene.objects if o.get("studio_typ") == "monster"]
+    if not wurzeln:
+        return m
     soll = stil.lade(stilname)["monster"]
     manifest = bibliothek.lies_manifest().get("monster", {})
-    for wurzel in [o for o in szene.objects if o.get("studio_typ") == "monster"]:
+    bilder = _stichbilder(szene)
+    merken = szene.frame_current
+    verlauf = {w.name: [] for w in wurzeln}
+    for f in bilder:
+        if len(bilder) > 1:
+            szene.frame_set(f)
+        for w in wurzeln:
+            verlauf[w.name].append((f, monster_masse(w)))
+    if len(bilder) > 1:
+        szene.frame_set(merken)
+    lo, hi = soll["pupille_zu_iris_grenzen"]
+    for wurzel in wurzeln:
         name = wurzel["studio_figur"]
         vorlage = wurzel.get("studio_vorlage", name)
-        ms = monster_masse(wurzel)
+        messungen = verlauf[wurzel.name]
+        ms = messungen[0][1]
+        wo = lambda f: f" (Bild {f})" if len(bilder) > 1 else ""
         if abs(abs(wurzel.scale.x) - wurzel.scale.z) > 1e-4 or abs(wurzel.scale.z - wurzel.scale.y) > 1e-4:
             m.append(("fehler", f"Monster {name}: ungleichmaessig skaliert {tuple(round(v, 3) for v in wurzel.scale)} (verzerrte Proportionen)"))
         if not ms["augen"]:
             m.append(("fehler", f"Monster {name}: kein Auge gefunden – leere Augenhoehlen sind nicht erlaubt (Regel: Augen immer riesig und weit offen)"))
         if ms["halbe_gesichtsbreite"] is None:
             m.append(("fehler", f"Monster {name}: kein Teil als Gesicht gekennzeichnet (art='gesicht') – Augengroesse nicht pruefbar"))
-        for key, e in sorted(ms["augen"].items()):
+        for key in sorted(ms["augen"]):
+            reihe = [(f, x["augen"][key]) for f, x in messungen if key in x["augen"]]
+            f, e = min(reihe, key=lambda t: t[1]["zu_gesicht"] if t[1]["zu_gesicht"] is not None else 9)
             if e["zu_gesicht"] is not None and e["zu_gesicht"] < soll["auge_zu_halber_gesichtsbreite_min"]:
-                m.append(("fehler", f"Monster {name}: {key} zu klein – Augenradius {e['zu_gesicht']:.2f} der halben Gesichtsbreite, mindestens {soll['auge_zu_halber_gesichtsbreite_min']} (Regel: Augen riesig)"))
+                m.append(("fehler", f"Monster {name}: {key} zu klein – Augenradius {e['zu_gesicht']:.2f} der halben Gesichtsbreite, mindestens {soll['auge_zu_halber_gesichtsbreite_min']} (Regel: Augen riesig){wo(f)}"))
+            f, e = min(reihe, key=lambda t: t[1]["offen"])
             if e["offen"] < soll["auge_hoehe_zu_breite_min"]:
-                m.append(("fehler", f"Monster {name}: {key} nicht weit offen – Hoehe/Breite {e['offen']:.2f}, mindestens {soll['auge_hoehe_zu_breite_min']}"))
-            if e["iris"] is None or e["pupille"] is None:
+                m.append(("fehler", f"Monster {name}: {key} nicht weit offen – Hoehe/Breite {e['offen']:.2f}, mindestens {soll['auge_hoehe_zu_breite_min']}{wo(f)}"))
+            if any(e["iris"] is None or e["pupille"] is None for _, e in reihe):
                 m.append(("fehler", f"Monster {name}: {key} ohne Iris oder Pupille"))
                 continue
+            f, e = min(reihe, key=lambda t: t[1]["rand"])
             if e["iris"] > soll["iris_zu_augapfel_max"] or e["rand"] < soll["weiss_um_iris_min"]:
-                m.append(("fehler", f"Monster {name}: {key} – Iris {e['iris']:.2f} des Augapfels, schmalster weisser Rand {e['rand']:.2f} (hoechstens {soll['iris_zu_augapfel_max']}, Rand mindestens {soll['weiss_um_iris_min']}): das Weisse muss rundum sichtbar sein"))
-            lo, hi = soll["pupille_zu_iris_grenzen"]
+                m.append(("fehler", f"Monster {name}: {key} – Iris {e['iris']:.2f} des Augapfels, schmalster weisser Rand {e['rand']:.2f} (hoechstens {soll['iris_zu_augapfel_max']}, Rand mindestens {soll['weiss_um_iris_min']}): das Weisse muss rundum sichtbar sein{wo(f)}"))
+            f, e = min(reihe, key=lambda t: t[1]["rund"])
+            f2, e2 = max(reihe, key=lambda t: t[1]["pupille"])
             if e["rund"] < soll["pupille_rundheit_min"]:
-                m.append(("fehler", f"Monster {name}: {key} – Pupille nicht rund (Schlitz- oder Querpupille, Seitenverhaeltnis {e['rund']:.2f}, mindestens {soll['pupille_rundheit_min']})"))
-            elif e["pupille"] > hi:
-                m.append(("fehler", f"Monster {name}: {key} – Pupille zu gross: {e['pupille']:.2f} des Irisradius, hoechstens {hi} (Regel: Pupille klein)"))
-            elif e["pupille"] < lo:
-                m.append(("fehler", f"Monster {name}: {key} – Pupille kaum sichtbar: {e['pupille']:.2f} des Irisradius, mindestens {lo}"))
+                m.append(("fehler", f"Monster {name}: {key} – Pupille nicht rund (Schlitz- oder Querpupille, Seitenverhaeltnis {e['rund']:.2f}, mindestens {soll['pupille_rundheit_min']}){wo(f)}"))
+            elif e2["pupille"] > hi:
+                m.append(("fehler", f"Monster {name}: {key} – Pupille zu gross: {e2['pupille']:.2f} des Irisradius, hoechstens {hi} (Regel: Pupille klein){wo(f2)}"))
+            elif min(x["pupille"] for _, x in reihe) < lo:
+                m.append(("fehler", f"Monster {name}: {key} – Pupille kaum sichtbar: {min(x['pupille'] for _, x in reihe):.2f} des Irisradius, mindestens {lo}"))
+            f, e = max(reihe, key=lambda t: t[1]["verdeckt"])
             if e["verdeckt"] > soll["augapfel_verdeckt_max"]:
-                m.append(("fehler", f"Monster {name}: {key} zu {e['verdeckt'] * 100:.0f} % verdeckt von '{e['verdeckt_von']}' (hoechstens {soll['augapfel_verdeckt_max'] * 100:.0f} %)"))
+                m.append(("fehler", f"Monster {name}: {key} zu {e['verdeckt'] * 100:.0f} % verdeckt von '{e['verdeckt_von']}' (hoechstens {soll['augapfel_verdeckt_max'] * 100:.0f} %){wo(f)}"))
         if ms["augen"] and ms["augenringe"] < len(ms["augen"]):
             m.append(("fehler", f"Monster {name}: Augenringe fehlen ({ms['augenringe']} fuer {len(ms['augen'])} Augen)"))
         if ms["faltenlinien"] < soll["faltenlinien_min"]:
             m.append(("fehler", f"Monster {name}: Gesicht zu glatt – {ms['faltenlinien']} Faltenlinien, mindestens {soll['faltenlinien_min']}"))
         if not ms["schatten"]:
             m.append(("fehler", f"Monster {name}: Bodenschatten fehlt"))
-        if ms["unten"] is not None and ms["unten"] > soll["bodenabstand_max_m"] and not wurzel.get("schwebt_erlaubt"):
-            m.append(("fehler", f"Monster {name}: schwebt {ms['unten'] * 100:.1f} cm ueber dem Boden (hoechstens {soll['bodenabstand_max_m'] * 100:.0f} cm; fuer schwebende Geister 'schwebt_erlaubt' setzen)"))
-        elif ms["unten"] is not None and ms["unten"] < -0.10:
-            m.append(("fehler", f"Monster {name}: steckt {-ms['unten'] * 100:.1f} cm im Boden"))
+        # Stand: irgendwann im Bildbereich muss das Monster den Boden beruehren (ein Huepfer ist erlaubt, Dauerschweben nicht)
+        tiefen = [x["unten"] for _, x in messungen if x["unten"] is not None]
+        if tiefen and not wurzel.get("schwebt_erlaubt"):
+            if min(tiefen) > soll["bodenabstand_max_m"]:
+                m.append(("fehler", f"Monster {name}: schwebt {min(tiefen) * 100:.1f} cm ueber dem Boden (hoechstens {soll['bodenabstand_max_m'] * 100:.0f} cm; fuer schwebende Geister 'schwebt_erlaubt' setzen)"))
+            elif min(tiefen) < -0.10:
+                m.append(("fehler", f"Monster {name}: steckt {-min(tiefen) * 100:.1f} cm im Boden"))
         eintrag = manifest.get(vorlage)
         if eintrag:
             fp = bibliothek.fingerabdruck([_umbenannt(t, name, vorlage, ueberall=True) for t in wurzel.children])
@@ -270,34 +319,41 @@ def pruefe_bewegung(szene):
     """Gelenkwinkel und Fussrutschen ueber den ganzen Bildbereich."""
     m = []
     grenzen = {"bein.L": 60, "bein.R": 60, "arm.L": 175, "arm.R": 175, "kopf": 25, "koerper": 20, "schal": 70}
-    rigs = [o for o in szene.objects if o.type == "ARMATURE" and o.get("studio_typ") == "figur"]
+    rigs = [o for o in szene.objects if o.type == "ARMATURE" and o.get("studio_typ") in ("figur", "monster")]
     if not rigs or szene.frame_end <= szene.frame_start:
         return m
     merken = szene.frame_current
     fps = szene.render.fps
     vorher = {}
+    still = {}
     schlimm = {}
     for f in range(szene.frame_start, szene.frame_end + 1):
         szene.frame_set(f)
         for rig in rigs:
-            H = rig["koerperhoehe"]
+            eigen = rig.get("gelenkgrenzen")                           # Monster bringen ihre Grenzen im Skelett mit
             for pb in rig.pose.bones:
                 i, s = rig["achsen"][pb.name]["tiefe"]
                 w = abs(math.degrees(pb.matrix_basis.to_euler("XYZ")[i]))
-                if w > grenzen.get(pb.name, 180) and (rig.name, pb.name) not in schlimm:
-                    schlimm[(rig.name, pb.name)] = (f, w)
+                grenze = (eigen.get(pb.name, 180) if eigen is not None else grenzen.get(pb.name, 180))
+                if w > grenze and (rig.name, pb.name) not in schlimm:
+                    schlimm[(rig.name, pb.name)] = (f, w, grenze)
+            if rig.get("studio_typ") != "figur":
+                continue                                               # Gleiten ohne Beinbewegung ist nur bei Papierfiguren ein Fehler
+            H = rig["koerperhoehe"]
             x = rig.matrix_world.translation.x
             bein = abs(math.degrees(rig.pose.bones["bein.L"].matrix_basis.to_euler("XYZ")[rig["achsen"]["bein.L"]["tiefe"][0]]))
             if rig.name in vorher:
                 v = abs(x - vorher[rig.name][0]) * fps / H                 # Koerperhoehen pro Sekunde
-                if v > 0.08 and bein < 2.0 and vorher[rig.name][1] < 2.0 and ("rutscht", rig.name) not in schlimm:
-                    schlimm[("rutscht", rig.name)] = (f, v)
+                # Gleiten = mehrere Bilder hintereinander Fortbewegung bei stehenden Beinen (beim Gehen kreuzen die Beine die Mitte nur kurz)
+                still[rig.name] = still.get(rig.name, 0) + 1 if (v > 0.08 and bein < 2.0) else 0
+                if still[rig.name] >= 5 and ("rutscht", rig.name) not in schlimm:
+                    schlimm[("rutscht", rig.name)] = (f - 4, v)
             vorher[rig.name] = (x, bein)
-    for key, (f, w) in schlimm.items():
+    for key, wert in schlimm.items():
         if key[0] == "rutscht":
-            m.append(("fehler", f"{key[1]}: gleitet ab Bild {f} mit {w:.2f} Koerperhoehen/s ueber den Boden, ohne die Beine zu bewegen"))
+            m.append(("fehler", f"{key[1]}: gleitet ab Bild {wert[0]} mit {wert[1]:.2f} Koerperhoehen/s ueber den Boden, ohne die Beine zu bewegen"))
         else:
-            m.append(("fehler", f"{key[0]}: Gelenk '{key[1]}' bei Bild {f} um {w:.0f} Grad gedreht (Grenze {grenzen[key[1]]})"))
+            m.append(("fehler", f"{key[0]}: Gelenk '{key[1]}' bei Bild {wert[0]} um {wert[1]:.0f} Grad gedreht (Grenze {wert[2]:.0f})"))
     szene.frame_set(merken)
     return m
 
@@ -344,6 +400,80 @@ def pruefe_kamera(szene, stilname="folklore_horror"):
     if werte and max(rate) < 0.05 and szene.frame_end - szene.frame_start > fps * 3:
         m.append(("warnung", "Kamera steht ueber die ganze Szene still (Referenz: 53–91 % der Einstellungen mit Fahrt)"))
     szene.frame_set(merken)
+    return m
+
+
+UNTERTITELBAND = (0.775, 0.84)          # Anteil der Bildhoehe von oben: dort steht die Schrift (Mitte 80,6 %, Style-Bible Abschnitt 7)
+
+
+def _im_bild(cam, punkt):
+    """Weltpunkt -> (x, y) als Anteil der Bildbreite / Bildhoehe (0,0 = links oben). Die Kamera blickt entlang +Y."""
+    c = cam.matrix_world.translation
+    abstand = max(1e-6, punkt.y - c.y)
+    hoehe = konfig.SENSOR_HOEHE / cam.data.lens * abstand
+    return 0.5 + (punkt.x - c.x) / (hoehe * konfig.BREITE / konfig.HOEHE), 0.5 - (punkt.z - c.z) / hoehe
+
+
+def pruefe_bildaufbau(szene):
+    """Kein Gesicht unter der Schrift: Koepfe der Figuren und Augen der Monster duerfen nicht im Untertitelband liegen.
+
+    In einer Totale (ganze Figur im Bild, hoechstens 70 % der Bildhoehe gross) sollen ausserdem die Fuesse ueber dem Band stehen –
+    das untere Viertel bleibt ruhig. Gezaehlt wird nur, was mindestens 8 Bilder anhaelt; ein Kamerasprung darf kurz durchs Band fahren.
+    """
+    m = []
+    cam = szene.camera
+    if cam is None or szene.get("ohne_untertitel"):                  # Figurenblaetter und Abnahmebilder tragen keine Schrift
+        return m
+    oben, unten = UNTERTITELBAND
+    ziele = []                                                        # (Skelett, Teil, Art, Grenze Hinweis, Grenze Fehler)
+    for o in szene.objects:
+        if o.type == "ARMATURE" and o.get("studio_typ") == "figur":
+            kopf = bpy.data.objects.get(naming.name("CH", o["studio_figur"], teil="Kopf"))
+            if kopf:
+                ziele.append((o, kopf, "Kopf", 0.12, 0.25))
+        elif o.get("studio_typ") == "monster":
+            ziele += [(o, t, "Gesicht", 0.35, 9.0) for t in o.children if t.get("studio_teilart") == "gesicht"]
+            ziele += [(o, t, t.get("studio_auge", "Auge"), 0.02, 0.05) for t in o.children if t.get("studio_teilart") == "augapfel"]
+    if not ziele:
+        return m
+    bilder = _stichbilder(szene)
+    schritt = (bilder[1] - bilder[0]) if len(bilder) > 1 else 1
+    merken = szene.frame_current
+    band, fuesse = {}, {}
+    for f in bilder:
+        if len(bilder) > 1:
+            szene.frame_set(f)
+        for rig, teil, art, hinweis, fehler in ziele:
+            b = _bb(teil)
+            if not b:
+                continue
+            x0, y_o = _im_bild(cam, Vector((b[0], b[1], b[5])))
+            x1, y_u = _im_bild(cam, Vector((b[3], b[1], b[2])))
+            if x1 < 0.05 or x0 > 0.95 or y_u < 0.0 or y_o > 1.0:
+                continue                                              # nicht (oder nur am Rand) im Bild
+            anteil = max(0.0, min(y_u, unten) - max(y_o, oben)) / max(1e-6, y_u - y_o)
+            if anteil > hinweis:
+                band.setdefault((rig.name, art, hinweis, fehler), []).append((f, anteil))
+            if art in ("Kopf", "Gesicht"):
+                _, y_f = _im_bild(cam, rig.matrix_world.translation)
+                vorn = abs(rig.matrix_world.translation.y) < 0.6        # nur Figuren auf der Spielebene; was dahinter steht, verdeckt meist die Kulisse
+                if vorn and y_o > 0.0 and y_f - y_o < 0.70 and oben + 0.005 < y_f < 1.0 and not rig.get("schwebt_erlaubt"):
+                    fuesse.setdefault(rig.name, []).append((f, y_f))
+    if len(bilder) > 1:
+        szene.frame_set(merken)
+    for (name, art, hinweis, fehler), treffer in band.items():
+        if len(treffer) * schritt < 8:
+            continue
+        f, anteil = max(treffer, key=lambda t: t[1])
+        dauer = len(treffer) * schritt
+        if sum(1 for _, a in treffer if a > fehler) * schritt >= 8:
+            m.append(("fehler", f"{name}: {art} liegt bis zu {anteil * 100:.0f} % im Untertitelband (rund {dauer} Bilder, z. B. Bild {f}) – die Schrift wuerde es verdecken"))
+        else:
+            m.append(("warnung", f"{name}: {art} ragt bis zu {anteil * 100:.0f} % ins Untertitelband (rund {dauer} Bilder, z. B. Bild {f})"))
+    for name, treffer in fuesse.items():
+        if len(treffer) * schritt >= 8:
+            f, y = max(treffer, key=lambda t: t[1])
+            m.append(("warnung", f"{name}: Fuesse bei {y * 100:.0f} % der Bildhoehe (rund {len(treffer) * schritt} Bilder, z. B. Bild {f}) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens {oben * 100:.0f} %)"))
     return m
 
 
@@ -403,7 +533,8 @@ def pruefe_technik(szene):
 
 PRUEFUNGEN = [("Namenssystem", pruefe_namen), ("Materialien", pruefe_materialien), ("Figuren (Gesicht, Kleidung, Proportionen, Schatten)", pruefe_figuren),
               ("Monster (Augen, Gesichtszuege, Aussehen, Schatten)", pruefe_monster),
-              ("Schwebende Objekte", pruefe_schweben), ("Bewegungen", pruefe_bewegung), ("Kamera", pruefe_kamera), ("Licht", pruefe_licht),
+              ("Schwebende Objekte", pruefe_schweben), ("Bewegungen", pruefe_bewegung), ("Kamera", pruefe_kamera), ("Bildaufbau (Gesichter frei von Schrift)", pruefe_bildaufbau),
+              ("Licht", pruefe_licht),
               ("Flimmergefahr", pruefe_flimmern), ("Technik", pruefe_technik)]
 
 

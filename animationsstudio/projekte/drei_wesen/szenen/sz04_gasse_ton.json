@@ -1,0 +1,48 @@
+{
+ "szene": "sz04_gasse",
+ "bild0": 423,
+ "bild1": 571,
+ "ereignisse": [
+  {
+   "t": 14.067,
+   "bild": 423,
+   "art": "atmo",
+   "name": "nacht_gasse"
+  },
+  {
+   "t": 14.6,
+   "bild": 439,
+   "art": "landen"
+  },
+  {
+   "t": 15.133,
+   "bild": 455,
+   "art": "landen"
+  },
+  {
+   "t": 15.667,
+   "bild": 471,
+   "art": "landen"
+  },
+  {
+   "t": 16.2,
+   "bild": 487,
+   "art": "landen"
+  },
+  {
+   "t": 16.4,
+   "bild": 493,
+   "art": "fluegel"
+  },
+  {
+   "t": 17.0,
+   "bild": 511,
+   "art": "einschlag"
+  },
+  {
+   "t": 17.333,
+   "bild": 521,
+   "art": "kraechzen"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Untertitel,Source Sans 3,104,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,0,0,1,4.5,3,5,40,40,0,1
+Style: Name,Source Sans 3 Black,116,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,2,0,1,5,4,5,40,40,0,1
+Style: Herkunft,Source Sans 3,46,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,3,0,1,3,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.44,0:00:00.66,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}Meine {\c&HD0D0D0&}Großmutter {\c&HD0D0D0&}hat
+Dialogue: 2,0:00:00.66,0:00:01.32,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Meine {\c&H64D2FD&}Großmutter {\c&HD0D0D0&}hat
+Dialogue: 2,0:00:01.32,0:00:01.46,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Meine {\c&HFFFFFF&}Großmutter {\c&H64D2FD&}hat
+Dialogue: 2,0:00:01.46,0:00:01.66,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}mir {\c&HD0D0D0&}von {\c&HD0D0D0&}drei
+Dialogue: 2,0:00:01.66,0:00:01.86,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}mir {\c&H64D2FD&}von {\c&HD0D0D0&}drei
+Dialogue: 2,0:00:01.86,0:00:02.08,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}mir {\c&HFFFFFF&}von {\c&H64D2FD&}drei
+Dialogue: 2,0:00:02.08,0:00:02.40,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}Wesen {\c&HD0D0D0&}erzählt.
+Dialogue: 2,0:00:02.40,0:00:02.90,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}Wesen {\c&H64D2FD&}erzählt.
+Dialogue: 2,0:00:05.22,0:00:05.46,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}Sie {\c&HD0D0D0&}wartet {\c&HD0D0D0&}mittags
+Dialogue: 2,0:00:05.46,0:00:05.84,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Sie {\c&H64D2FD&}wartet {\c&HD0D0D0&}mittags
+Dialogue: 2,0:00:05.84,0:00:06.36,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Sie {\c&HFFFFFF&}wartet {\c&H64D2FD&}mittags
+Dialogue: 2,0:00:06.36,0:00:06.54,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}im {\c&HD0D0D0&}Kornfeld,
+Dialogue: 2,0:00:06.54,0:00:07.44,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}im {\c&H64D2FD&}Kornfeld,
+Dialogue: 2,0:00:07.44,0:00:07.52,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}mit {\c&HD0D0D0&}einer {\c&HD0D0D0&}Sichel
+Dialogue: 2,0:00:07.52,0:00:07.68,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}mit {\c&H64D2FD&}einer {\c&HD0D0D0&}Sichel
+Dialogue: 2,0:00:07.68,0:00:08.08,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}mit {\c&HFFFFFF&}einer {\c&H64D2FD&}Sichel
+Dialogue: 2,0:00:08.08,0:00:08.18,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}in {\c&HD0D0D0&}der {\c&HD0D0D0&}Hand.
+Dialogue: 2,0:00:08.18,0:00:08.28,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}in {\c&H64D2FD&}der {\c&HD0D0D0&}Hand.
+Dialogue: 2,0:00:08.28,0:00:08.68,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}in {\c&HFFFFFF&}der {\c&H64D2FD&}Hand.
+Dialogue: 2,0:00:10.71,0:00:10.91,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}Er {\c&HD0D0D0&}kommt
+Dialogue: 2,0:00:10.91,0:00:11.19,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Er {\c&H64D2FD&}kommt
+Dialogue: 2,0:00:11.19,0:00:11.41,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}im {\c&HD0D0D0&}Dezember,
+Dialogue: 2,0:00:11.41,0:00:12.19,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}im {\c&H64D2FD&}Dezember,
+Dialogue: 2,0:00:12.23,0:00:12.39,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}mit {\c&HD0D0D0&}Kette
+Dialogue: 2,0:00:12.39,0:00:12.79,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}mit {\c&H64D2FD&}Kette
+Dialogue: 2,0:00:12.79,0:00:12.97,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}und {\c&HD0D0D0&}Rute.
+Dialogue: 2,0:00:12.97,0:00:13.53,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}und {\c&H64D2FD&}Rute.
+Dialogue: 2,0:00:15.81,0:00:16.03,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}Er {\c&HD0D0D0&}holt {\c&HD0D0D0&}Kinder,
+Dialogue: 2,0:00:16.03,0:00:16.43,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Er {\c&H64D2FD&}holt {\c&HD0D0D0&}Kinder,
+Dialogue: 2,0:00:16.43,0:00:16.97,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}Er {\c&HFFFFFF&}holt {\c&H64D2FD&}Kinder,
+Dialogue: 2,0:00:17.07,0:00:17.25,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}die {\c&HD0D0D0&}nachts {\c&HD0D0D0&}noch
+Dialogue: 2,0:00:17.25,0:00:17.51,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}die {\c&H64D2FD&}nachts {\c&HD0D0D0&}noch
+Dialogue: 2,0:00:17.51,0:00:17.65,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}die {\c&HFFFFFF&}nachts {\c&H64D2FD&}noch
+Dialogue: 2,0:00:17.65,0:00:17.95,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}draußen {\c&HD0D0D0&}sind.
+Dialogue: 2,0:00:17.95,0:00:18.49,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}draußen {\c&H64D2FD&}sind.
+Dialogue: 2,0:00:19.28,0:00:19.50,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}Ich {\c&HD0D0D0&}habe {\c&HD0D0D0&}nie
+Dialogue: 2,0:00:19.50,0:00:19.66,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Ich {\c&H64D2FD&}habe {\c&HD0D0D0&}nie
+Dialogue: 2,0:00:19.66,0:00:19.84,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Ich {\c&HFFFFFF&}habe {\c&H64D2FD&}nie
+Dialogue: 2,0:00:19.84,0:00:20.08,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}daran {\c&HD0D0D0&}geglaubt.
+Dialogue: 2,0:00:20.08,0:00:20.98,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}daran {\c&H64D2FD&}geglaubt.
+Dialogue: 2,0:00:21.50,0:00:21.68,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H64D2FD&}Bis {\c&HD0D0D0&}gestern {\c&HD0D0D0&}Nacht
+Dialogue: 2,0:00:21.68,0:00:22.20,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Bis {\c&H64D2FD&}gestern {\c&HD0D0D0&}Nacht
+Dialogue: 2,0:00:22.20,0:00:22.48,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Bis {\c&HFFFFFF&}gestern {\c&H64D2FD&}Nacht
+Dialogue: 2,0:00:22.48,0:00:22.82,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}etwas {\c&HD0D0D0&}an {\c&HD0D0D0&}mein
+Dialogue: 2,0:00:22.82,0:00:23.12,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}etwas {\c&H64D2FD&}an {\c&HD0D0D0&}mein
+Dialogue: 2,0:00:23.12,0:00:23.22,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}etwas {\c&HFFFFFF&}an {\c&H64D2FD&}mein
+Dialogue: 2,0:00:23.22,0:00:23.66,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H64D2FD&}Fenster {\c&HD0D0D0&}geklopft {\c&HD0D0D0&}hat.
+Dialogue: 2,0:00:23.66,0:00:24.24,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Fenster {\c&H64D2FD&}geklopft {\c&HD0D0D0&}hat.
+Dialogue: 2,0:00:24.24,0:00:24.64,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}Fenster {\c&HFFFFFF&}geklopft {\c&H64D2FD&}hat.
+Dialogue: 3,0:00:03.71,0:00:05.20,Name,,0,0,0,,{\pos(540,1532)\c&H64D2FD&\fad(110,160)\fscx114\fscy114\t(0,180,\fscx100\fscy100)\blur0.8}DIE MITTAGSFRAU
+Dialogue: 3,0:00:03.87,0:00:05.20,Herkunft,,0,0,0,,{\pos(540,1626)\c&H64D2FD&\fad(140,160)\blur0.6}[ LAUSITZ · DEUTSCHLAND ]
+Dialogue: 3,0:00:09.38,0:00:10.69,Name,,0,0,0,,{\pos(540,1532)\c&H64D2FD&\fad(110,160)\fscx114\fscy114\t(0,180,\fscx100\fscy100)\blur0.8}DER KRAMPUS
+Dialogue: 3,0:00:09.54,0:00:10.69,Herkunft,,0,0,0,,{\pos(540,1626)\c&H64D2FD&\fad(140,160)\blur0.6}[ ALPENRAUM · ÖSTERREICH / BAYERN ]
+Dialogue: 3,0:00:14.25,0:00:15.75,Name,,0,0,0,,{\pos(540,1532)\c&H64D2FD&\fad(110,160)\fscx114\fscy114\t(0,180,\fscx100\fscy100)\blur0.8}DER NACHTKRAPP
+Dialogue: 3,0:00:14.41,0:00:15.75,Herkunft,,0,0,0,,{\pos(540,1626)\c&H64D2FD&\fad(140,160)\blur0.6}[ SÜDDEUTSCHLAND · ÖSTERREICH ]

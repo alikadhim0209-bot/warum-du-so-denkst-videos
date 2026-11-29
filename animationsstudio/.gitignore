@@ -7,3 +7,8 @@ qa/berichte/*.png
 docs/bilder_referenz/
 docs/bilder/M_*.png
 projekte/_stilprobe/*_cycles.png
+# Zwischenstaende eines Films: lassen sich mit bauen.py / tonmischung.py jederzeit neu erzeugen
+projekte/*/standbilder/
+projekte/*/bilder_vorschau/
+projekte/*/szenen/*.blend
+projekte/*/ton.wav

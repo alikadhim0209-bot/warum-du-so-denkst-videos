@@ -22,7 +22,20 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 - Paket `studio` mit 14 Modulen; sechs Skripte, alle ausgeführt.
 - Bibliotheken angelegt: Materialien, Hauptfigur mit 7 Ausdrücken, 5 Bewegungen, erste Kulissen, Lampen, Kamerapresets.
 - Stilprobe: Szene aus der Bibliothek gebaut, zwei Standbilder in Endqualität, 3,5 s Bewegungstest.
-- Qualitätssicherung: Szenenprüfung, Selbsttest (29 von 29), Endabnahme.
+- Qualitätssicherung: Szenenprüfung, Selbsttest (30 von 30), Endabnahme.
+
+---
+
+### Vorgezogen: Kurzfilm „Drei Wesen“ (29.11.2026) – wird gerendert
+
+Auf deinen Wunsch entsteht vor dem Plan ein erster Film: 30 Sekunden, drei bewegliche Monster, kostenlose Stimme, Ton und Untertitel (`projekte/drei_wesen/video.mp4`). Er ist ein Längsschnitt durch alle Stufen und hat aus jeder ein Stück vorweggenommen:
+
+- **aus Stufe 2:** Skelett, Gangart, Gesten und beweglicher Blick für alle drei Monster.
+- **aus Stufe 3:** fünf fertige Schauplätze, darunter der erste Innenraum; Eigenbewegung der Kulisse.
+- **aus Stufe 5:** kostenlose Stimme mit Wortzeiten, Tonmischung nach Referenzwerten, Untertitel und Namenstafeln.
+- **aus Stufe 6:** fortsetzbares Rendern, Zusammenbau mit Abblenden, Endabnahme für Kurzfilme.
+
+**Was daran noch Handarbeit war:** das Bauskript des Films (`bauen.py`: wer wann wo steht, was die Kamera tut) und die Spannungskurve der Musik. Genau das automatisiert Stufe 4.
 
 ---
 
@@ -35,14 +48,15 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 **Schon erledigt (29.11.2026):**
 
 - Kleiderschrank der Hauptfigur mit vier neuen Outfits; Standard ist der rote Kapuzenpulli (`skripte/06_kleiderschrank.py`).
-- Drei Monster als Standfiguren mit ausgearbeiteten Gesichtern und riesigen, weit offenen Augen: Mittagsfrau, Krampus, Nachtkrapp (`skripte/07_monsterblatt.py`). Beide Vorgaben misst die Szenenprüfung bei jedem Monster nach.
+- Drei Monster mit ausgearbeiteten Gesichtern und riesigen, weit offenen Augen: Mittagsfrau, Krampus, Nachtkrapp (`skripte/07_monsterblatt.py`). Beide Vorgaben misst die Szenenprüfung bei jedem Monster nach.
+- Alle drei Monster sind beweglich (`studio/monsterbewegung.py`): Skelett mit 7–10 Knochen, eigene Gangart (gleiten, stampfen, hüpfen), sieben Gesten, Blick der Augen. Die Bewegungen liegen in der Bibliothek.
 
 **Noch offen:**
 
 - Feinschliff der Hauptfigur gegen die Referenz-Ausschnitte (Schalende, Schuhe, Ärmel, Konturen).
 - Baukasten für Nebenfiguren: Erwachsene und Kinder, Hauttöne, Haare, Kopfbedeckungen, Kleidungsstücke, Brille.
 - Zusätzliche Haltungen: sitzen, liegen, knien, Rückenansicht.
-- Skelett und eigene Fortbewegung für die drei Monster (schweben, stampfen, hüpfen), dazu Mimik: Blick, Kopfneigen, Maul.
+- Weitere Monster-Bewegungen: kriechen, greifen, Maul und Schnabel öffnen.
 - Weitere Bewegungen: umdrehen, greifen, etwas halten, zurückweichen, nicken.
 
 **Abnahme:** Figurenblatt neben Referenz-Ausschnitten; Proportionen aller Figuren im Sollbereich; Selbsttest besteht weiter.
@@ -52,8 +66,8 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 
 **Ziel:** Die Detaildichte erreicht den Referenzbereich (2,9–5,0 %), und jede Szene lebt.
 
-- Vier Musterschauplätze: Dorf am Tag, Straße bei Dämmerung, Außen bei Nacht, Innenraum.
-- Kulissenteile mit eingebauter Eigenbewegung: wedelnde Pflanzen, Rauch, flackernde Fenster, Partikel (Schnee, Glühwürmchen, Staub), Uhr, Blinklicht.
+- Vier Musterschauplätze: Dorf am Tag, Straße bei Dämmerung, Außen bei Nacht, Innenraum. **Schon erledigt:** fünf Schauplätze in `studio/schauplatz.py` (Dorfstraße bei Nacht, Kornfeld am Mittag, Winterhof, Gasse, Kinderzimmer). Offen: Dorf am Tag, Dämmerung, weitere Innenräume.
+- Kulissenteile mit eingebauter Eigenbewegung: wedelnde Pflanzen, Rauch, flackernde Fenster, Partikel (Schnee, Glühwürmchen, Staub), Uhr, Blinklicht. **Schon erledigt** (`studio/leben.py`): wogendes Korn und Gras, fallender Schnee, treibender Staub, ziehender Nebel, flackerndes Licht. Offen: Rauch, Uhr, Blinklicht.
 - Gegenstände und Inserts: Handy, Notizblatt, Kalender, Taschenlampe mit Kegel.
 - Fahrzeuge: Kleinbus (außen und innen), Zug – mit drehenden Rädern und Tempostreifen.
 
@@ -77,11 +91,11 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 
 **Ziel:** Stimme, Musik, Effekte und Untertitel sitzen wie in den Referenzen.
 
-- Stimme aufnehmen (ElevenLabs oder freie Alternative), Wortzeiten ermitteln, Animation daran ausrichten.
-- Musikbett mit Verlauf (leise in ruhigen Passagen, laut im Höhepunkt), fast mono, weniger Bass.
+- Stimme aufnehmen (ElevenLabs oder freie Alternative), Wortzeiten ermitteln, Animation daran ausrichten. **Erledigt** mit der freien Stimme Piper (`werkzeuge/stimme_piper.py`).
+- Musikbett mit Verlauf (leise in ruhigen Passagen, laut im Höhepunkt), fast mono, weniger Bass. **Erledigt** (`werkzeuge/tonmischung.py`); offen bleibt ein eigener Klangerzeuger im Studio.
 - Effekte aus den Skript-Marken; Prüfung: jede Marke hat ein Tonereignis ±0,15 s.
 - Prüfung „Ausdruck am Stichwort“ als Ersatz für Lippen-Sync.
-- Untertitel, Titelkarte und Legenden-Segment. Empfehlung: aus dem vorhandenen 2D-System übernehmen und im Schnitt über das Blender-Bild legen, weil sie dort bereits bis auf den Bildpunkt vermessen sind.
+- Untertitel und Namenstafel: **erledigt** (`werkzeuge/zusammenbau.py`). Offen: die volle Titelkarte mit Gefahrenleiste und das Legenden-Segment. Empfehlung: aus dem vorhandenen 2D-System übernehmen und im Schnitt über das Blender-Bild legen, weil sie dort bereits bis auf den Bildpunkt vermessen sind.
 
 **Abnahme:** Ton-Merkmale der Endabnahme im Referenzbereich.
 **Aufwand:** 2 Sitzungen.
@@ -90,8 +104,8 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 
 **Ziel:** Ein Video besteht die Endabnahme.
 
-- Rendersteuerung: Szene für Szene, fortsetzbar, erst Entwurf, dann Endqualität.
-- Schnitt mit ffmpeg: Abblenden (4 + 4 Bilder), harte Schnitte, Schlussblende, Lautheit.
+- Rendersteuerung: Szene für Szene, fortsetzbar, erst Entwurf, dann Endqualität. **Erledigt** im Bauskript des Kurzfilms; wird in Stufe 4 allgemein.
+- Schnitt mit ffmpeg: Abblenden (4 + 4 Bilder), harte Schnitte, Schlussblende, Lautheit. **Erledigt** (`werkzeuge/zusammenbau.py`).
 - Bildprüfung nach dem Rendern: fehlende oder schwarze Bilder, Vergleich gerenderter Gesichter mit dem Figurenblatt.
 - Zuerst ein 10-Sekunden-Testvideo, dann ein ganzes Video.
 
@@ -130,6 +144,6 @@ Stufe 2 und 3 sind unabhängig voneinander. Stufe 5 kann parallel zu Stufe 4 lau
 | 1 | **Papierpuppen auf 3D-Bühne** (wie die drei Referenzen) – oder plastische 3D-Figuren mit Volumen? | Papierpuppen. Nur so bleibt es der Stil der Referenzen. | alles ab Stufe 2 |
 | 2 | **Wo wird in Endqualität gerendert?** In der Cloud (langsam, aber ohne dein Zutun) oder auf deinem PC mit Grafikkarte? | Erst Cloud. Falls du einen PC mit Grafikkarte hast: Skript 00 dort laufen lassen und mir das Ergebnis schicken. | Stufe 6 |
 | 3 | **Die drei fehlenden Referenzvideos:** Sollen sie in denselben Stil einfließen oder ein eigenes Stilprofil bekommen? | Bitte hochladen; ich vermesse sie mit denselben Werkzeugen und sage dir dann, ob sie zum selben Stil gehören. | Style-Bible |
-| 4 | **Erzählstimme:** auf das ElevenLabs-Guthaben warten (24.12.), Guthaben aufladen oder eine freie Stimme testen? | Bis Stufe 5 ist Zeit; bis dahin stumm arbeiten. | Stufe 5 |
+| 4 | **Erzählstimme:** Für den Kurzfilm hast du die kostenlose Stimme gewählt (Piper, „Thorsten“). Bleibt sie – oder für ganze Videos zurück zu ElevenLabs? | Erst den Kurzfilm anhören. Wenn dir die freie Stimme zu gleichförmig ist: ElevenLabs ab 24.12., das Werkzeug dafür ist austauschbar. | Stufe 5 |
 
 Ohne Antwort arbeite ich mit meiner Empfehlung weiter.

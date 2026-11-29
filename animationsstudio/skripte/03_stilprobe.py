@@ -56,9 +56,9 @@ figur.blick(rig, 0.6, 1); figur.blick(rig, 0.6, 77); figur.blick(rig, 0.0, 79)
 
 # ---- Kamera: ruhiger Push-in, dann Sprung in die Nahaufnahme, kleiner Wackler
 cam = kamera.anlegen()
-kamera.halten(cam, 1, 77, 0.25, 2.55, 7.4, zoom_pct_s=kamera.PRESETS["push_in"]["zoom_pct_s"])
-kamera.sprung(cam, 78, -0.15, 0.98, 2.5, dauer=kamera.PRESETS["schock"]["dauer"])
-kamera.halten(cam, 88, 105, -0.15, 0.98, 2.5, zoom_pct_s=kamera.PRESETS["ruhig"]["zoom_pct_s"])
+kamera.halten(cam, 1, 77, 0.25, 1.80, 7.2, zoom_pct_s=kamera.PRESETS["push_in"]["zoom_pct_s"])       # Boden bei 75 % der Bildhoehe: die Figur steht ueber den Untertiteln
+kamera.sprung(cam, 78, -0.15, 0.70, 2.5, dauer=kamera.PRESETS["schock"]["dauer"])
+kamera.halten(cam, 88, 105, -0.15, 0.70, 2.5, zoom_pct_s=kamera.PRESETS["ruhig"]["zoom_pct_s"])
 kamera.wackler(cam, 79, kamera.PRESETS["wackler_leicht"]["dauer"], kamera.PRESETS["wackler_leicht"]["ausschlag_pct"])
 
 bpy.ops.wm.save_as_mainfile(filepath=str(aus / "stilprobe.blend"))

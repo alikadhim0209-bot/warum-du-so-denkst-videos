@@ -1,0 +1,63 @@
+{
+ "szene": "sz03_winterhof",
+ "bild0": 275,
+ "bild1": 422,
+ "ereignisse": [
+  {
+   "t": 9.133,
+   "bild": 275,
+   "art": "atmo",
+   "name": "winter_nacht"
+  },
+  {
+   "t": 9.567,
+   "bild": 288,
+   "art": "stampfen"
+  },
+  {
+   "t": 9.633,
+   "bild": 290,
+   "art": "glocken"
+  },
+  {
+   "t": 10.433,
+   "bild": 314,
+   "art": "stampfen"
+  },
+  {
+   "t": 10.5,
+   "bild": 316,
+   "art": "glocken"
+  },
+  {
+   "t": 11.3,
+   "bild": 340,
+   "art": "stampfen"
+  },
+  {
+   "t": 11.367,
+   "bild": 342,
+   "art": "glocken"
+  },
+  {
+   "t": 12.267,
+   "bild": 369,
+   "art": "kette"
+  },
+  {
+   "t": 12.333,
+   "bild": 371,
+   "art": "rute"
+  },
+  {
+   "t": 12.667,
+   "bild": 381,
+   "art": "einschlag"
+  },
+  {
+   "t": 13.467,
+   "bild": 405,
+   "art": "fauchen"
+  }
+ ]
+}

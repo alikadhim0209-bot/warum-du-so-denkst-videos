@@ -1,0 +1,33 @@
+{
+ "szene": "sz01_strasse",
+ "bild0": 1,
+ "bild1": 105,
+ "ereignisse": [
+  {
+   "t": 0.0,
+   "bild": 1,
+   "art": "atmo",
+   "name": "nacht_dorf"
+  },
+  {
+   "t": 0.4,
+   "bild": 13,
+   "art": "schritt_weich"
+  },
+  {
+   "t": 1.233,
+   "bild": 38,
+   "art": "schritt_weich"
+  },
+  {
+   "t": 2.067,
+   "bild": 63,
+   "art": "schritt_weich"
+  },
+  {
+   "t": 2.9,
+   "bild": 88,
+   "art": "schritt_weich"
+  }
+ ]
+}

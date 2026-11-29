@@ -59,16 +59,16 @@ Alle liegen unter `bibliothek/` und erscheinen im Asset-Browser von Blender, sob
 
 | # | Bibliothek | Datei | Inhalt heute | Stand |
 |---|---|---|---|---|
-| 1 | Charaktere | `figuren/figuren.blend`, `figuren/monster.blend`, `figuren/kleiderschrank.json` | Hauptfigur `CH_Erzaehler` (41 Teile, Skelett `RG_Erzaehler`) mit 5 Outfits; 3 Monster als Standfiguren ohne Skelett: Mittagsfrau (67 Teile), Krampus (74), Nachtkrapp (62) | Grundstein gelegt |
+| 1 | Charaktere | `figuren/figuren.blend`, `figuren/monster.blend`, `figuren/kleiderschrank.json` | Hauptfigur `CH_Erzaehler` (41 Teile, Skelett `RG_Erzaehler`) mit 5 Outfits; 3 Monster mit Skelett `RG_<Name>`: Mittagsfrau (67 Teile, 7 Knochen), Krampus (74, 10), Nachtkrapp (62, 9) – jedes mit Knochen für Kopf, Glieder und den Blick der Augen | Grundstein gelegt |
 | 2 | Gesichtsanimation | `gesichter/gesichter.json` (+ in der Figur) | 7 Ausdrücke aus 19 Gesichtselementen | Grundstein gelegt |
-| 3 | Bewegungen | `bewegungen/bewegungen.blend` | `AN_Stehen`, `AN_Gehen`, `AN_Rennen`, `AN_Zeigen`, `AN_Erschrecken` | Grundstein gelegt |
+| 3 | Bewegungen | `bewegungen/bewegungen.blend` | Hauptfigur: `AN_Stehen`, `AN_Gehen`, `AN_Rennen`, `AN_Zeigen`, `AN_Erschrecken`. Monster (12): Schweben, Kopfneigen, Sichelheben · Stehen, Stampfen, Drohen, Zungenschlag · Stehen, Hüpfen, Kopfruck, Picken, Schwingen | Grundstein gelegt |
 | 4 | Objekte | `objekte/objekte.blend` | `PR_Laterne_Kalt`, `PR_Zaun_Holz` | Anfang |
 | 5 | Fahrzeuge | `fahrzeuge/` | **leer** | geplant (Stufe 3) |
-| 6 | Umgebungen | `kulissen/kulissen.blend` | Haus (Tag, Nacht), Baum, Grasbüschel; dazu im Code: Boden, Himmel, Sterne, Mond, Silhouetten | Anfang |
+| 6 | Umgebungen | `kulissen/kulissen.blend`, `studio/schauplatz.py` | Haus (Tag, Nacht), Baum, Grasbüschel; im Code: Boden, Himmel, Sterne, Mond, Silhouetten, Kornfeld. Fünf fertige Schauplätze mit Licht und Eigenbewegung: Dorfstraße, Kornfeld, Winterhof, Gasse, Kinderzimmer | Grundstein gelegt |
 | 7 | Materialien | `materialien/materialien.blend` | 67 Materialien, Knotengruppen `NG_Szenenlicht`, `NG_Papier` | Grundstein gelegt |
 | 8 | Kamerapresets | `kamera/kamerapresets.json` | 10 Presets mit Messwerten, Bühnenmaße | Grundstein gelegt |
 | 9 | Beleuchtungspresets | `licht/licht.blend` + Stilprofil | 6 Lichtstimmungen, 2 Lampen, Schein, Kegel, Lichtinsel, Nebelband, Bodenschatten | Grundstein gelegt |
-| 10 | Sound | `ton/tonbibliothek.json` | **Platzhalter**: verweist auf den vorhandenen Klangerzeuger des `/horror`-Skills | geplant (Stufe 5) |
+| 10 | Sound | `ton/tonbibliothek.json`, `werkzeuge/tonmischung.py` | Mischung nach Referenzwerten; 16 Effekte, 5 Atmos, Musikbett. Die Klangerzeuger kommen weiter aus dem `/horror`-Skill (`sfx.py`), berechnet statt aufgenommen | Anfang |
 
 „Grundstein gelegt“ heißt: gebaut, gespeichert, aus der Bibliothek wieder geladen und gerendert (Stilprobe). Es heißt nicht: vollständig oder endgültig gestaltet.
 
@@ -86,8 +86,8 @@ animationsstudio/
 ├── studio/                       Python-Paket, läuft in Blender
 │   ├── konfig.py  naming.py  stil.py  stile/folklore_horror.json
 │   ├── formen.py  material.py  szene.py
-│   ├── figur.py  bewegung.py  monster.py
-│   ├── kamera.py  licht.py  kulisse.py
+│   ├── figur.py  bewegung.py  monster.py  monsterbewegung.py
+│   ├── kamera.py  licht.py  kulisse.py  schauplatz.py  leben.py
 │   └── bibliothek.py  render.py  pruefung.py
 ├── skripte/                      Einstiegspunkte: blender -b -P skripte/NN_name.py
 │   ├── 00_umgebung_pruefen.py
@@ -102,11 +102,32 @@ animationsstudio/
 ├── qa/                           Messwerkzeuge und Berichte
 │   ├── videometrik.py  audiometrik.py  stilvergleich.py  referenzbereiche.json
 │   └── berichte/
-├── werkzeuge/blender_installieren.sh
+├── werkzeuge/                    laufen ohne Blender
+│   ├── blender_installieren.sh
+│   ├── stimme_piper.py           kostenlose Erzählstimme + Wortzeiten
+│   ├── tonmischung.py            Stimme + Musikbett + Atmo + Effekte -> ton.wav
+│   └── zusammenbau.py            Bilder + Abblenden + Untertitel + Ton -> video.mp4
 └── projekte/                     je Video ein Ordner
     ├── _vorlage/                 geplantes Format für Drehbuch und Projektordner
-    └── _stilprobe/               die Testszene dieses Fundaments
+    ├── _stilprobe/               die Testszene dieses Fundaments
+    └── drei_wesen/               erster Kurzfilm (30 s): Mittagsfrau, Krampus, Nachtkrapp
 ```
+
+**So entsteht ein Film heute** (Beispiel `projekte/drei_wesen/`, alle Schritte ausgeführt):
+
+| Schritt | Befehl | Ergebnis |
+|---|---|---|
+| 1 Text sprechen | `python werkzeuge/stimme_piper.py projekte/drei_wesen/sprechtext.json` | `stimme.wav`, `sprechzeiten.json` (jedes Wort mit Zeit) |
+| 2 Szenen bauen und prüfen | `blender -b --factory-startup -P projekte/drei_wesen/bauen.py` | `szenen/*.blend`, Prüfbericht je Szene, Tonereignisse `szenen/*_ton.json` |
+| 3 Kontrollbilder | `… bauen.py -- --standbilder` | je Einstellung ein Bild in Endqualität |
+| 4 Rendern | `… bauen.py -- --render sendung` | `bilder_sendung/b00001.png …` (fortsetzbar) |
+| 5 Ton mischen | `python werkzeuge/tonmischung.py projekte/drei_wesen` | `ton.wav`, `ton_bericht.json` |
+| 6 Zusammenbauen | `python werkzeuge/zusammenbau.py projekte/drei_wesen` | `untertitel.ass`, `video.mp4` |
+| 7 Endabnahme | `videometrik.py`, `audiometrik.py`, `stilvergleich.py --soll-dauer 29.5 30.5` | `qa/berichte/drei_wesen_endabnahme.md` |
+
+Das Bild folgt dem Ton: Schnitte, Gesten und Kamerasprünge im Bauskript hängen an den gemessenen Wortzeiten. Wird der Text neu gesprochen, verschiebt sich alles von selbst. Umgekehrt meldet das Bauskript jeden Schritt, jedes Klopfen und jeden Kamerasprung als Tonereignis – daraus setzt die Tonmischung die Effekte.
+
+**Noch Handarbeit:** Das Bauskript eines Films (`bauen.py`) ist von Hand geschrieben. Die Automatik vom Drehbuch zur Szene ist Stufe 4.
 
 **Projektordner (ab Stufe 4):** `projekte/JJJJ-MM-TT_kurzname/` mit `skript.txt`, `drehbuch.json`, `ton/`, `szenen/szNNN_ort.blend`, `render/szNNN/`, `schnitt/`, `qa/`.
 

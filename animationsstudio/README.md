@@ -4,7 +4,15 @@ Ein dauerhaftes, wiederverwendbares Produktionssystem für animierte Hochkant-Vi
 
 Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referenzvideos.
 
-> **Stand 29.11.2026: Fundament.** Analyse, Style-Bible, Architektur, erste Bibliotheken und die Qualitätssicherung stehen und sind ausgeführt. Ein komplettes Video erzeugt dieses System noch nicht – siehe Stufenplan.
+> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist gebaut und geprüft, die 900 Bilder werden gerade gerendert: 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Ein ganzes Video (175 s) auf Knopfdruck erzeugt das System noch nicht – siehe Stufenplan.
+
+## Erster Film: „Drei Wesen“ (30 s)
+
+**Video folgt, sobald das Rendern fertig ist** · [so ist er gebaut](projekte/drei_wesen/LIES_MICH.md)
+
+![Einstellungen](projekte/drei_wesen/einstellungen.jpg)
+
+*Die elf Einstellungen: Dorfstraße – Mittagsfrau – Krampus – Nachtkrapp – Kinderzimmer mit dem Raben am Fenster.*
 
 ![Stilprobe](docs/bilder/B02_stilprobe_totale_und_nah.jpg)
 
@@ -12,7 +20,7 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 
 ![Monster](docs/bilder/B05_monster_uebersicht.jpg)
 
-*Die ersten drei Monster: Mittagsfrau, Krampus und Nachtkrapp – oben mit der Hauptfigur als Maßstab, unten in der Großaufnahme. Standfiguren, noch ohne Bewegung.*
+*Die ersten drei Monster: Mittagsfrau, Krampus und Nachtkrapp – links mit der Hauptfigur als Maßstab, rechts in der Großaufnahme. Alle drei haben ein Skelett, eine eigene Gangart, Gesten und einen beweglichen Blick.*
 
 ## Dokumentation
 
@@ -36,30 +44,38 @@ $B -b --factory-startup -P skripte/00_umgebung_pruefen.py                # Rechn
 $B -b --factory-startup -P skripte/01_bibliothek_bauen.py                # Bibliotheken neu aufbauen
 $B -b --factory-startup -P skripte/02_figurenblatt.py                    # Figurenblatt rendern
 $B -b --factory-startup -P skripte/03_stilprobe.py                       # Testszene bauen, prüfen, rendern
-$B -b --factory-startup -P skripte/05_pruefung_selbsttest.py             # prüft die Prüfung (29 eingebaute Fehler)
+$B -b --factory-startup -P skripte/05_pruefung_selbsttest.py             # prüft die Prüfung (30 eingebaute Fehler)
 $B -b projekte/_stilprobe/stilprobe.blend -P skripte/04_szene_pruefen.py -- --stufe Animation
 $B -b --factory-startup -P skripte/06_kleiderschrank.py                  # alle Outfits der Hauptfigur
 $B -b --factory-startup -P skripte/07_monsterblatt.py                    # Monster in Szene: Ganzkörper und Großaufnahme
 
+# ---- ein Film (Beispiel: projekte/drei_wesen)
+python werkzeuge/stimme_piper.py projekte/drei_wesen/sprechtext.json     # kostenlose Stimme sprechen lassen, Wortzeiten messen
+$B -b --factory-startup -P projekte/drei_wesen/bauen.py -- --standbilder # Szenen bauen, prüfen, je Einstellung ein Kontrollbild
+$B -b --factory-startup -P projekte/drei_wesen/bauen.py -- --render sendung   # alle Bilder rendern (fortsetzbar)
+python werkzeuge/tonmischung.py projekte/drei_wesen                      # Stimme + Musikbett + Atmo + Effekte
+python werkzeuge/zusammenbau.py projekte/drei_wesen                      # Bilder + Abblenden + Untertitel + Ton -> video.mp4
+
 python qa/videometrik.py  VIDEO.mp4 --out qa/berichte --tag name         # fertiges Video vermessen
 python qa/audiometrik.py  VIDEO.mp4 --out qa/berichte --tag name
-python qa/stilvergleich.py qa/berichte/name                              # Endabnahme gegen die Referenzen
+python qa/stilvergleich.py qa/berichte/name                              # Endabnahme gegen die Referenzen (Kurzfilm: --soll-dauer 29.5 30.5)
 ```
 
-Die Messwerkzeuge brauchen Python 3 mit `numpy`, `opencv-python-headless` und `scipy`.
+Die Werkzeuge außerhalb von Blender brauchen Python 3 mit `numpy`, `scipy`, `opencv-python-headless`, für die Stimme zusätzlich `piper-tts` und `faster-whisper` (siehe `docs/05_programme_und_erweiterungen.md`).
 
 ## Was vorhanden ist
 
 | Bereich | Stand |
 |---|---|
-| Paket `studio/` | 15 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett, 7 Gesichtsausdrücken und 5 Outfits, 3 Monster, 5 Bewegungen, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
-| Bibliotheken `bibliothek/` | Materialien, Hauptfigur mit Kleiderschrank, 3 Monster, 5 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge und Ton noch leer |
-| Qualitätssicherung `qa/` | Szenenprüfung (10 Prüfungen, darunter die Augenregel der Monster), Selbsttest 29 von 29, Endabnahme gegen Referenzbereiche |
+| Paket `studio/` | 18 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett, 7 Gesichtsausdrücken und 5 Outfits, 3 bewegliche Monster, 17 Bewegungen, 5 Schauplätze mit Eigenbewegung, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
+| Bibliotheken `bibliothek/` | Materialien, Hauptfigur mit Kleiderschrank, 3 Monster mit Skelett, 17 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge noch leer |
+| Werkzeuge `werkzeuge/` | kostenlose Erzählstimme mit Wortzeiten (Piper), Tonmischung nach Referenzwerten, Zusammenbau mit Untertiteln und Abblenden |
+| Qualitätssicherung `qa/` | Szenenprüfung (11 Prüfungen, darunter Augenregel der Monster und „kein Gesicht unter der Schrift“), Selbsttest 30 von 30, Endabnahme gegen Referenzbereiche – auch für Kurzfilme |
 | Belege | [Kleiderschrank](docs/bilder/B04_kleiderschrank.png), [Monster](docs/bilder/B05_monster_uebersicht.jpg), [Figurenblatt](docs/bilder/B01_figurenblatt.png), [Bewegungstest](projekte/_stilprobe/bewegungstest.mp4), [Bildstreifen](docs/bilder/B03_bewegungstest_bildstreifen.jpg), [Farbskript](docs/bilder/A01_farbskript_referenzen_vs_bisher.png) |
 
 ## Verhältnis zum `/horror`-Befehl
 
-Der vorhandene Befehl `/horror` (2D-System unter `.claude/skills/horror/`) bleibt unverändert benutzbar. Dieses Studio ist sein geplanter Nachfolger und übernimmt ab Stufe 7.
+Der vorhandene Befehl `/horror` (2D-System unter `.claude/skills/horror/`) bleibt unverändert benutzbar. Dieses Studio ist sein geplanter Nachfolger und übernimmt ab Stufe 7. Zwei Dinge teilen sich beide Systeme schon: die Schriften und den Klangerzeuger für Musikbett und Effekte (`sfx.py`).
 
 ## Hinweis zu den Referenzen
 

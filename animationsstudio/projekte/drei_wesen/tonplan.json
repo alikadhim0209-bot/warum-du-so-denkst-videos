@@ -1,0 +1,92 @@
+{
+ "dauer_s": 30.0,
+ "tonart": "A",
+ "bett_db_unter_stimme": 8.0,
+ "bassanteil": 0.68,
+ "stereobreite": 0.45,
+ "lufs": -16.4,
+ "schlussblende_s": 0.7,
+ "erklaerung": "spannung = Lautstaerke des Musikbetts ueber die Zeit [Sekunde, Faktor]: leise im Kinderzimmer, Hoehepunkt beim Blick durchs Fenster",
+ "spannung": [
+  [
+   0.0,
+   0.55
+  ],
+  [
+   3.3,
+   0.6
+  ],
+  [
+   3.6,
+   0.75
+  ],
+  [
+   7.9,
+   1.0
+  ],
+  [
+   9.1,
+   0.85
+  ],
+  [
+   9.3,
+   0.8
+  ],
+  [
+   12.6,
+   1.05
+  ],
+  [
+   14.0,
+   0.9
+  ],
+  [
+   14.2,
+   0.8
+  ],
+  [
+   17.0,
+   1.05
+  ],
+  [
+   19.0,
+   0.9
+  ],
+  [
+   19.3,
+   0.38
+  ],
+  [
+   21.2,
+   0.3
+  ],
+  [
+   23.0,
+   0.42
+  ],
+  [
+   24.9,
+   0.5
+  ],
+  [
+   26.0,
+   0.75
+  ],
+  [
+   26.63,
+   1.25
+  ],
+  [
+   30.0,
+   1.25
+  ]
+ ],
+ "effekt_db": {},
+ "verdichtung": 1.5,
+ "effekt_versatz_s": {
+  "kraechzen": 1.17,
+  "wind_auf": -0.3
+ },
+ "effekte_unter_stimme": 0.5,
+ "erklaerung_versatz": "Das Kraechzen sitzt in der Sprechpause nach 'draussen sind.', nicht auf den Worten."
+}

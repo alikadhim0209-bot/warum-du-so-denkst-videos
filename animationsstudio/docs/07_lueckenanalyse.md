@@ -75,7 +75,7 @@ Drei Angaben der alten Stil-Bibel waren falsch oder ungenau. Die neue Messung er
 |---|---|---|
 | keine Kamerasprünge | Sprung als Grundfunktion der Kamera (`kamera.sprung`), 14 Bilder wie gemessen | Bewegungstest der Stilprobe |
 | getrennte Einstellungen | eine Bühne je Szene, Einstellungen sind Kamera-Schlüsselbilder | `skripte/03_stilprobe.py` |
-| Figuren nach Augenmaß | Figur aus Messwerten gebaut, Prüfung vergleicht bei jeder Szene | Selbsttest 29 von 29 |
+| Figuren nach Augenmaß | Figur aus Messwerten gebaut, Prüfung vergleicht bei jeder Szene | Selbsttest 30 von 30 |
 | Figur passt nicht zur Lichtstimmung | zentrales Szenenlicht färbt alle Materialien | Stilprobe Nacht |
 | zu viel Korn | kein Korn im Material; Messung der Stilprobe: 0,40 | gleiche Messformel wie Referenz |
 | keine objektive Abnahme | Endabnahme gegen Referenzbereiche | `qa/stilvergleich.py` |
@@ -87,10 +87,10 @@ Drei Angaben der alten Stil-Bibel waren falsch oder ungenau. Die neue Messung er
 Das Fundament ist ein Anfang, kein fertiges Studio. Offen sind:
 
 1. **Detaildichte.** Die Stilprobe erreicht 2,3 % – besser als bisher (1,8 %), aber noch unter dem Referenzbereich (2,9–5,0 %). Es fehlen Kulissenteile und Kleinteile.
-2. **Eigenbewegungen der Kulisse** (Wedeln, Flackern, Rauch, Partikel) sind noch nicht gebaut.
-3. **Figuren.** Die Hauptfigur hat eigene Kleidung, drei Monster stehen als Standfiguren. Es fehlen Nebenfiguren sowie Skelett und Bewegung der Monster.
-4. **Fahrzeuge, Innenräume, Inserts, Legenden-Segment, Titelkarte, Untertitel** fehlen im Blender-System.
-5. **Ton** läuft weiter über den alten Klangerzeuger – mit den oben genannten Mängeln.
-6. **Die Automatik** von der Geschichte zum Video existiert noch nicht.
+2. **Eigenbewegungen der Kulisse** gibt es seit dem 29.11.2026 in vier Formen (`studio/leben.py`): wogendes Korn und Gras, fallender Schnee und treibender Staub, ziehender Nebel, flackerndes Licht. Es fehlen Rauch, Uhren, Blinklichter.
+3. **Figuren.** Die Hauptfigur hat eigene Kleidung; die drei Monster haben Skelett, eigene Gangart, Gesten und einen beweglichen Blick. Es fehlen Nebenfiguren (Erwachsene, weitere Kinder).
+4. **Fahrzeuge, Inserts, Legenden-Segment und die volle Titelkarte** fehlen im Blender-System. Vorhanden sind ein erster Innenraum (Kinderzimmer), Untertitel und eine einfache Namenstafel.
+5. **Ton.** Die neue Mischung (`werkzeuge/tonmischung.py`) behebt die gemessenen Mängel: Bassanteil des Betts 68 % statt 95 %, Stereo-Korrelation 0,96 statt 0,82, Bett mit Spannungsverlauf. Die Klänge selbst sind weiter berechnet, nicht aufgenommen.
+6. **Die Automatik** von der Geschichte zum Video existiert noch nicht: Stimme, Ton, Untertitel und Zusammenbau laufen als Werkzeuge, das Bauskript eines Films ist aber noch Handarbeit.
 
 Der Weg dorthin steht in `06_implementierungsplan.md`.

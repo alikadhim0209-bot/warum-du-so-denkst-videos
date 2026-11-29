@@ -61,7 +61,8 @@ Innerhalb eines Videos wechselt die Kleidung nicht; die Szenenprüfung vergleich
 
 - Detailliert statt schlicht: Verläufe, einzelne Haarsträhnen, Augen mit Iris und Adern. (s)
 - Überlang: 8–9 Köpfe hoch, lange dünne Arme und Finger. (s)
-- Eigene Fortbewegung je Monster (hüpfen, gleiten, kriechen). (s)
+- Eigene Fortbewegung je Monster (hüpfen, gleiten, kriechen). (s) Umgesetzt: Die Mittagsfrau gleitet und pendelt wie an einem Faden, der Krampus stampft, der Nachtkrapp hüpft und ruckt mit dem Kopf (`studio/monsterbewegung.py`).
+- Monster blinzeln nie. Ihr Blick springt ruckartig – erst zum Kind, dann zur Kamera.
 - In der Großaufnahme bildfüllend, mit Staubpartikeln und Lichtschein. (s)
 - **Augen immer riesig und weit aufgerissen, Pupille klein (Vorgabe vom 29.11.2026, Vorbild Mittagsfrau):** Der Augapfel ist rund um die Iris sichtbar, mit roten Adern. Keine Schlitzaugen, keine halb geschlossenen Lider, keine leeren Augenhöhlen, nichts hängt über dem Auge.
 - **Gesichtszüge immer ausgearbeitet (Vorgabe vom 29.11.2026):** Augenringe mit Tränensäcken, Stirn- und Zornesfalten, Falten von der Nase zum Mund, Fältchen am Augenwinkel. Dazu je Monster mindestens ein eigenes Merkmal – Narbe, Warzen, Risse, Zähne. Ein glattes Monstergesicht gilt als unfertig.
@@ -138,7 +139,7 @@ Gemessen wird am Teil, das als Gesicht gekennzeichnet ist. Beim Nachtkrapp zähl
 | Sprünge je Video | 7–18 | (g) |
 | Zoomfaktor eines Sprungs | bis 4-fach hinein, bis 0,2-fach heraus | (g) |
 | Wackler | 6–8 je Video, 0,3–1,8 % der Bildbreite, 5–24 Bilder | (g) |
-| Bildaufbau | Motiv mittig; Horizont 50–55 %, Füße 65–70 %; unteres Viertel frei für Untertitel | (s)/(g) |
+| Bildaufbau | Motiv mittig; Horizont 50–55 %, Füße 65–70 %; unteres Viertel frei für Untertitel. Faustregel für die Totale: Kameramitte = ein Viertel der Bildhöhe über dem Boden. Kein Gesicht im Untertitelband – das prüft die Szenenprüfung „Bildaufbau“ | (s)/(g) |
 
 Presets dazu: `bibliothek/kamera/kamerapresets.json`.
 

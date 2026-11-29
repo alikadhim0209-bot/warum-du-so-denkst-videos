@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29 04:32:14",
+ "erzeugt": "2026-11-29 05:05:24",
  "blender": "5.2.5 LTS",
  "stil": "folklore_horror",
  "materialien": {
@@ -121,6 +121,78 @@
   "AN_Erschrecken": {
    "laenge": 14,
    "schleife": false
+  },
+  "AN_Mittagsfrau_Schweben": {
+   "laenge": 120,
+   "schleife": true,
+   "geste": false,
+   "monster": "Mittagsfrau"
+  },
+  "AN_Mittagsfrau_Kopfneigen": {
+   "laenge": 20,
+   "schleife": false,
+   "geste": true,
+   "monster": "Mittagsfrau"
+  },
+  "AN_Mittagsfrau_Sichelheben": {
+   "laenge": 24,
+   "schleife": false,
+   "geste": true,
+   "monster": "Mittagsfrau"
+  },
+  "AN_Krampus_Stehen": {
+   "laenge": 90,
+   "schleife": true,
+   "geste": false,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Stampfen": {
+   "laenge": 40,
+   "schleife": true,
+   "geste": false,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Drohen": {
+   "laenge": 34,
+   "schleife": false,
+   "geste": true,
+   "monster": "Krampus"
+  },
+  "AN_Krampus_Zungenschlag": {
+   "laenge": 26,
+   "schleife": false,
+   "geste": true,
+   "monster": "Krampus"
+  },
+  "AN_Nachtkrapp_Stehen": {
+   "laenge": 96,
+   "schleife": true,
+   "geste": false,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Huepfen": {
+   "laenge": 16,
+   "schleife": true,
+   "geste": false,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Kopfruck": {
+   "laenge": 44,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Picken": {
+   "laenge": 40,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Schwingen": {
+   "laenge": 18,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
   }
  },
  "objekte": [

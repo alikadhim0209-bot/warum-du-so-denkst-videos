@@ -2,7 +2,7 @@
 
 Stand: 29.11.2026
 
-**Kurz:** Alles Nötige ist kostenlos. Kostenpflichtig ist nur die optionale Erzählstimme von ElevenLabs.
+**Kurz:** Alles Nötige ist kostenlos – seit dem 29.11.2026 auch die Erzählstimme (Piper). ElevenLabs bleibt eine kostenpflichtige Option für eine ausdrucksstärkere Stimme.
 
 ---
 
@@ -15,13 +15,24 @@ Stand: 29.11.2026
 | **ffmpeg / ffprobe** | Schnitt, Ton, Messwerkzeuge | kostenlos | vorhanden |
 | Python 3 mit `numpy`, `opencv-python-headless`, `scipy` | Messwerkzeuge in `qa/` | kostenlos | installiert |
 | faster-whisper | Wortzeiten der Sprachaufnahme | kostenlos | vorhanden (aus dem `/horror`-Skill) |
+| **Piper** (`piper-tts` 1.8) | kostenlose Erzählstimme, läuft ohne Internet und ohne Konto | kostenlos (Programm GPL-3, Stimme „Thorsten“ CC0) | installiert, im Kurzfilm „Drei Wesen“ benutzt |
 | Demucs | trennt Stimme von Musik – nur für die Referenzanalyse | kostenlos | einmalig benutzt |
 | Schriften Source Sans 3, Source Code Pro | Untertitel, Titelkarte | kostenlos (OFL) | liegen im Repository |
 | ElevenLabs | Erzählstimme „Vincent Crowe“ | **kostenpflichtig** (Credits) | Guthaben derzeit aufgebraucht, neu ab 24.12. |
 
 **LTS** heißt Langzeitversion: Blender 5.2 bekommt zwei Jahre lang Fehlerkorrekturen. Deshalb baut das Studio darauf und nicht auf der neuesten Version 5.3.
 
-**Kostenlose Alternative zur Stimme:** Es gibt freie Sprachprogramme, die ohne Internet laufen (zum Beispiel Piper). Ich habe keines davon getestet und kann zur Qualität nichts Belastbares sagen.
+**Kostenlose Stimme (Piper):** `werkzeuge/stimme_piper.py` spricht jeden Satz einzeln, stellt die Stimme etwas tiefer und misst die Wortzeiten nach. Benutzt wird die deutsche Stimme `de_DE-thorsten-high` (frei lizenziert, CC0 – auch für gewerbliche Videos). Vier weitere deutsche Stimmen sind geladen und stehen zur Auswahl (Thorsten mittel, Thorsten mit Gefühlslagen einschließlich Flüstern, Karlsson, Pavoque).
+
+Ehrliche Einordnung: Ich kann Ton nicht hören, nur messen. Gemessen ist: Jedes der 56 Wörter wird von der Spracherkennung richtig verstanden, das Tempo liegt bei 139,5 Wörtern pro Minute (Referenz 141,8–143,2), die Grundtonhöhe nach dem Tieferstellen bei rund 105 Hz. Wie lebendig die Stimme klingt, musst du beurteilen – freie Stimmen sind erfahrungsgemäß gleichförmiger als ElevenLabs.
+
+Einrichtung (einmal je Rechner oder Sitzung):
+
+```
+pip install piper-tts faster-whisper scipy
+mkdir -p ~/.piper-voices && cd ~/.piper-voices
+for e in onnx onnx.json; do curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.$e; done
+```
 
 ---
 

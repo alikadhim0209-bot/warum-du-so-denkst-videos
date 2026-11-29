@@ -9,7 +9,8 @@
    ],
    "toleranz": 0.5,
    "min_tol": 4,
-   "was": "Anzahl Szenen (durch Abblende oder Schnitt getrennt)"
+   "was": "Anzahl Szenen (durch Abblende oder Schnitt getrennt)",
+   "zaehlwert": true
   },
   "szenendauer_median_s": {
    "ref": [
@@ -27,7 +28,8 @@
    ],
    "toleranz": 0.5,
    "min_tol": 3,
-   "was": "harte Schnitte (Rest sind Abblenden)"
+   "was": "harte Schnitte (Rest sind Abblenden)",
+   "zaehlwert": true
   },
   "abblende_dauer_bilder_median": {
    "ref": [
@@ -45,7 +47,8 @@
    ],
    "toleranz": 0.3,
    "min_tol": 3,
-   "was": "Kamerasprünge innerhalb von Szenen"
+   "was": "Kamerasprünge innerhalb von Szenen",
+   "zaehlwert": true
   },
   "einstellungen_gesamt": {
    "ref": [
@@ -54,7 +57,8 @@
    ],
    "toleranz": 0.4,
    "min_tol": 5,
-   "was": "Kamera-Einstellungen insgesamt"
+   "was": "Kamera-Einstellungen insgesamt",
+   "zaehlwert": true
   },
   "einstellung_dauer_median_s": {
    "ref": [
@@ -81,7 +85,8 @@
    ],
    "toleranz": 1.0,
    "min_tol": 3,
-   "was": "Kamerawackler"
+   "was": "Kamerawackler",
+   "zaehlwert": true
   },
   "helligkeit_mittel": {
    "ref": [
@@ -207,5 +212,6 @@
    "was": "Pause nach Satzende (s)",
    "nur_mit_stimme": true
   }
- }
+ },
+ "referenzdauer_s": 175.9
 }

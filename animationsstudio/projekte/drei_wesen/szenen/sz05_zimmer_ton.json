@@ -1,0 +1,68 @@
+{
+ "szene": "sz05_zimmer",
+ "bild0": 572,
+ "bild1": 900,
+ "ereignisse": [
+  {
+   "t": 19.033,
+   "bild": 572,
+   "art": "atmo",
+   "name": "zimmer_nacht"
+  },
+  {
+   "t": 21.3,
+   "bild": 640,
+   "art": "stille"
+  },
+  {
+   "t": 22.633,
+   "bild": 680,
+   "art": "landen_fern"
+  },
+  {
+   "t": 23.167,
+   "bild": 696,
+   "art": "landen_fern"
+  },
+  {
+   "t": 23.7,
+   "bild": 712,
+   "art": "landen_fern"
+  },
+  {
+   "t": 24.233,
+   "bild": 728,
+   "art": "landen_fern"
+  },
+  {
+   "t": 24.767,
+   "bild": 744,
+   "art": "landen_fern"
+  },
+  {
+   "t": 25.067,
+   "bild": 753,
+   "art": "klopfen"
+  },
+  {
+   "t": 25.567,
+   "bild": 768,
+   "art": "klopfen"
+  },
+  {
+   "t": 26.067,
+   "bild": 783,
+   "art": "klopfen"
+  },
+  {
+   "t": 26.633,
+   "bild": 800,
+   "art": "einschlag_gross"
+  },
+  {
+   "t": 27.833,
+   "bild": 836,
+   "art": "knacken"
+  }
+ ]
+}

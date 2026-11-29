@@ -1,0 +1,33 @@
+{
+ "szene": "sz02_kornfeld",
+ "bild0": 106,
+ "bild1": 274,
+ "ereignisse": [
+  {
+   "t": 3.5,
+   "bild": 106,
+   "art": "atmo",
+   "name": "mittag_feld"
+  },
+  {
+   "t": 3.633,
+   "bild": 110,
+   "art": "wind_auf"
+  },
+  {
+   "t": 7.233,
+   "bild": 218,
+   "art": "sichel"
+  },
+  {
+   "t": 7.933,
+   "bild": 239,
+   "art": "einschlag"
+  },
+  {
+   "t": 8.233,
+   "bild": 248,
+   "art": "knacken"
+  }
+ ]
+}

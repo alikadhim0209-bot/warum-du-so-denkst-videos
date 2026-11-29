@@ -1,0 +1,69 @@
+{
+ "stufe": "Animation",
+ "szene": "sz01_strasse",
+ "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz01_strasse.blend",
+ "zeit": "2026-11-29 05:28:58",
+ "blender": "5.2.5 LTS",
+ "bildbereich": [
+  1,
+  105
+ ],
+ "pruefungen": [
+  {
+   "titel": "Namenssystem",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Materialien",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Schwebende Objekte",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Bewegungen",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Kamera",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Bildaufbau (Gesichter frei von Schrift)",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Licht",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Flimmergefahr",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Technik",
+   "status": "ok",
+   "meldungen": []
+  }
+ ],
+ "ergebnis": "bestanden"
+}

@@ -1,0 +1,269 @@
+"""Drei Wesen – Kurzfilm, 30 Sekunden: Mittagsfrau, Krampus und Nachtkrapp in Bewegung.
+
+    blender -b --factory-startup -P projekte/drei_wesen/bauen.py -- [--szene N] [--vorschau] [--render layout|entwurf|sendung|final]
+
+Ohne Schalter werden alle fuenf Szenen gebaut, gespeichert (szenen/*.blend) und geprueft (qa/berichte/drei_wesen_*.md).
+--vorschau   rendert je Szene jedes 6. Bild klein nach bilder_vorschau/ (schnelle Sichtkontrolle)
+--render Q   rendert alle Bilder der Szene(n) nach bilder_<Q>/b00001.png … (bereits vorhandene Bilder werden uebersprungen)
+
+Alle Zeiten kommen aus sprechzeiten.json (werkzeuge/stimme_piper.py): Schnitte, Gesten und Kamerasprünge haengen an den
+gesprochenen Woertern. Wird der Text neu gesprochen, verschiebt sich das Bild von selbst mit.
+Die Tonereignisse (Schritte, Klopfen, Einschlaege) schreibt das Skript nach ereignisse.json – daraus mischt ton.py die Effekte.
+"""
+import json
+import os
+import sys
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.normpath(os.path.join(HIER, "..", "..", "skripte")))
+import _pfad  # noqa
+import bpy
+from studio import konfig, szene, kamera, figur, bewegung, monster, monsterbewegung as mb, schauplatz, render, pruefung
+
+# Bildaufbau (Referenz): Die Untertitel stehen bei 80,6 % der Bildhoehe, das untere Viertel bleibt ruhig. Deshalb liegt der Boden in
+# jeder Totale bei etwa 75 % der Bildhoehe (Kameramitte = 0,25 x Bildhoehe ueber dem Boden) – Figuren stehen ueber der Schrift.
+FPS = konfig.FPS
+DAUER_S = 30.0
+ZEITEN = json.load(open(os.path.join(HIER, "sprechzeiten.json"), encoding="utf-8"))
+SATZ = {s["marke"]: s for s in ZEITEN["saetze"]}
+P = kamera.PRESETS
+EREIGNISSE = []
+
+
+def B(sek):
+    """Sekunde -> Bildnummer (Bild 1 beginnt bei 0,0 s)."""
+    return int(sek * FPS + 0.5) + 1
+
+
+def wort(marke, text, n=0):
+    """Beginn eines gesprochenen Wortes in Sekunden."""
+    return [w for w in SATZ[marke]["woerter"] if w["wort"].lower() == text.lower()][n]["start"]
+
+
+def ton(bild, art, **mehr):
+    EREIGNISSE.append({"t": round((bild - 1) / FPS, 3), "bild": int(bild), "art": art, **mehr})
+
+
+def wackle(cam, bild, bildhoehe, dauer, prozent, seed):
+    """Kamerazittern, bezogen auf den Ausschnitt, der in diesem Moment zu sehen ist."""
+    cam["bildhoehe"] = bildhoehe
+    kamera.wackler(cam, bild, dauer, prozent, seed=seed)
+
+
+def kind_bauen(x, z=0.0):
+    k = figur.baue_hauptfigur("Erzaehler")
+    bewegung.baue_alle(k)
+    k.location = (x, 0.0, z)
+    return k
+
+
+S = {  # Schnittpunkte in Sekunden: das Bild wechselt kurz VOR dem Satz, der die neue Szene benennt
+    "strasse": 0.0,
+    "kornfeld": SATZ["mittagsfrau_name"]["start"] - 0.27,
+    "winterhof": SATZ["krampus_name"]["start"] - 0.29,
+    "gasse": SATZ["nachtkrapp_name"]["start"] - 0.26,
+    "zimmer": SATZ["zweifel"]["start"] - 0.29,
+    "ende": DAUER_S,
+}
+
+
+# ============================================================================ 1 · Dorfstrasse bei Nacht (Aufhaenger)
+def sz01_strasse(f0, f1):
+    schauplatz.dorfstrasse_nacht()
+    k = kind_bauen(-0.95)
+    gang = bewegung.laufe(k, -0.95, 0.20, f0, f1 + 1)                 # geht auf das Laternenlicht zu
+    figur.ausdruck(k, "neutral", f0); figur.blick(k, 0.6, f0)
+    cam = kamera.anlegen()
+    kamera.halten(cam, f0, f1 + 1, 0.30, 1.36, 5.4, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_x_pct_s=1.2, schwenk_z_pct_s=-0.7)
+    zyklus = 45.0 / gang["tempo"]                                     # Bilder je Doppelschritt
+    f = f0 + 0.25 * zyklus
+    while f < f1:
+        ton(round(f), "schritt_weich"); f += zyklus / 2
+    ton(f0, "atmo", name="nacht_dorf")
+
+
+# ============================================================================ 2 · Kornfeld am Mittag (Mittagsfrau)
+def sz02_kornfeld(f0, f1):
+    schauplatz.kornfeld_mittag()
+    k = kind_bauen(-0.62)
+    bewegung.spiele(k, "AN_Stehen", f0, wiederholungen=3, halten=False)
+    figur.ausdruck(k, "staunen", f0); figur.blick(k, 0.75, f0)
+    mf = monster.baue_mittagsfrau("Mittagsfrau", 1.50, 0.30)
+    mb.baue_alle(mf)
+    mb.ruhe(mf, f0, f1 + 1, ein=0)                                   # sie schwebt die ganze Szene
+    an = B(SATZ["mittagsfrau"]["start"] + 1.25)
+    mb.gleite(mf, 1.50, 0.34, f0, an)
+    mb.blick(mf, -1.0, -0.45, f0, dauer=0)                           # starrt das Kind an
+    heben = B(wort("mittagsfrau", "mit") - 0.50)                    # die Sichel ist oben, wenn "mit einer Sichel" beginnt
+    mb.geste(mf, "Sichelheben", heben)
+    bewegung.spiele(k, "AN_Erschrecken", heben + 11, halten="danach")
+    figur.ausdruck(k, "angst", heben + 11)
+    sprung = B(SATZ["mittagsfrau"]["ende"] - 0.72)
+    mb.geste(mf, "Kopfneigen", sprung + 9)
+    mb.blick(mf, 0.0, -0.12, sprung + 15)                            # ... und sieht dann uns an
+    cam = kamera.anlegen()
+    kamera.halten(cam, f0, sprung, -0.14, 0.95, 3.75, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
+    kamera.sprung(cam, sprung, 0.335, 2.27, 1.02, dauer=P["schock"]["dauer"])
+    kamera.halten(cam, sprung + P["schock"]["dauer"], f1 + 1, 0.335, 2.27, 1.02, zoom_pct_s=P["push_in"]["zoom_pct_s"])
+    ton(f0, "atmo", name="mittag_feld"); ton(f0 + 4, "wind_auf")
+    ton(heben + 9, "sichel"); ton(sprung, "einschlag"); ton(sprung + 9, "knacken")
+
+
+# ============================================================================ 3 · Winterhof bei Nacht (Krampus)
+def sz03_winterhof(f0, f1):
+    schauplatz.winterhof_nacht()
+    k = kind_bauen(-0.86)
+    bewegung.spiele(k, "AN_Stehen", f0, wiederholungen=3, halten=False)
+    figur.ausdruck(k, "sorge", f0); figur.blick(k, 0.75, f0)
+    kr = monster.baue_krampus("Krampus", 2.05, 0.30)
+    mb.baue_alle(kr)
+    an = B(SATZ["krampus"]["start"] + 0.95)
+    mb.bewege(kr, 2.05, 0.42, f0, an, zyklen=1.5, weich=False)       # drei schwere Schritte
+    mb.ruhe(kr, an, f1 + 1)
+    mb.blick(kr, -1.0, -0.6, f0, dauer=0)
+    bewegung.spiele(k, "AN_Erschrecken", f0 + 30, halten="danach")
+    figur.ausdruck(k, "angst", f0 + 30)
+    drohen = B(wort("krampus", "Kette") - 0.25)
+    mb.geste(kr, "Drohen", drohen)
+    sprung = B(wort("krampus", "Rute") - 0.30)
+    mb.blick(kr, 0.0, -0.25, sprung + 12)
+    mb.geste(kr, "Zungenschlag", B(SATZ["krampus"]["ende"] - 0.05))
+    cam = kamera.anlegen()
+    kamera.halten(cam, f0, sprung, -0.10, 1.17, 4.7, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
+    kamera.sprung(cam, sprung, 0.20, 2.27, 2.2, dauer=P["schock"]["dauer"])
+    kamera.halten(cam, sprung + P["schock"]["dauer"], f1 + 1, 0.20, 2.27, 2.2, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
+    schritt = (an - f0) / 3.0
+    for i in range(3):                                               # Auftritt bei gespreizten Beinen: Viertel und Dreiviertel des Zyklus
+        f = round(f0 + (0.5 + i) * schritt)
+        wackle(cam, f, 4.7, P["wackler_leicht"]["dauer"], 0.7, i + 1)
+        ton(f, "stampfen"); ton(f + 2, "glocken")
+    ton(f0, "atmo", name="winter_nacht"); ton(drohen + 4, "kette"); ton(drohen + 6, "rute"); ton(sprung, "einschlag"); ton(B(SATZ["krampus"]["ende"] - 0.05), "fauchen")
+
+
+# ============================================================================ 4 · Gasse bei Nacht (Nachtkrapp)
+def sz04_gasse(f0, f1):
+    schauplatz.gasse_nacht()
+    k = kind_bauen(-0.74)
+    bewegung.spiele(k, "AN_Stehen", f0, wiederholungen=3, halten=False)
+    figur.ausdruck(k, "angst", f0); figur.blick(k, 0.75, f0)
+    nk = monster.baue_nachtkrapp("Nachtkrapp", 1.95, 0.30)
+    mb.baue_alle(nk)
+    an = f0 + 64                                                     # vier Huepfer zu je 16 Bildern
+    mb.bewege(nk, 1.95, 0.38, f0, an, zyklen=4, weich=False)
+    mb.ruhe(nk, an, f1 + 1)
+    mb.blick(nk, -1.0, -0.6, f0, dauer=0)
+    schwingen = max(an + 2, B(wort("nachtkrapp", "Kinder") - 0.10))
+    mb.geste(nk, "Schwingen", schwingen)
+    bewegung.spiele(k, "AN_Erschrecken", schwingen + 6, halten="danach")
+    sprung = B(wort("nachtkrapp", "nachts") - 0.25)
+    mb.geste(nk, "Kopfruck", sprung + 7)
+    mb.blick(nk, 0.0, -0.2, sprung + 9)
+    cam = kamera.anlegen()
+    kamera.halten(cam, f0, sprung, -0.12, 0.99, 3.95, zoom_pct_s=P["push_in"]["zoom_pct_s"], schwenk_z_pct_s=-0.7)
+    kamera.sprung(cam, sprung, 0.38, 2.06, 1.6, dauer=P["schock"]["dauer"])
+    kamera.halten(cam, sprung + P["schock"]["dauer"], f1 + 1, 0.38, 2.06, 1.6, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"], schwenk_z_pct_s=1.2)
+    for i in range(4):
+        ton(f0 + 16 * (i + 1), "landen")
+    ton(f0, "atmo", name="nacht_gasse"); ton(schwingen + 2, "fluegel"); ton(sprung, "einschlag"); ton(sprung + 10, "kraechzen")
+
+
+# ============================================================================ 5 · Kinderzimmer bei Nacht (Schluss)
+def sz05_zimmer(f0, f1):
+    info = schauplatz.kinderzimmer_nacht()
+    fx, fz = info["fenster"]
+    k = kind_bauen(info["figur_x"], info["figur_z"])
+    k["schwebt_erlaubt"] = True                                      # sitzt im Bett
+    bewegung.spiele(k, "AN_Stehen", f0, wiederholungen=5, halten=False)
+    figur.ausdruck(k, "neutral", f0); figur.blick(k, 0.0, f0)
+    figur.ausdruck(k, "laecheln", B(wort("zweifel", "nie") + 0.1))
+    figur.ausdruck(k, "sorge", B(SATZ["fenster"]["start"] + 0.1))
+    rx = info["scheibe_rechts"]                                      # der Rabe schaut durch die rechte Scheibe: kein Fensterkreuz vor den Augen
+    nk = monster.baue_nachtkrapp("Nachtkrapp", rx + 2.0, info["monster_tiefe"])
+    mb.baue_alle(nk)
+    los = B(wort("fenster", "Nacht") - 0.1)
+    an = los + 80                                                    # fuenf Huepfer bis vors Fenster
+    mb.bewege(nk, rx + 2.0, rx, los, an, zyklen=5, weich=False)
+    mb.ruhe(nk, an, f1 + 1)
+    mb.blick(nk, -0.6, -0.9, f0, dauer=0)                            # schaut hinunter zum Bett
+    klopfen = max(an + 6, B(SATZ["fenster"]["ende"] + 0.40))
+    mb.geste(nk, "Picken", klopfen)
+    for i in range(3):
+        ton(klopfen + 3 + 15 * i, "klopfen")
+    bewegung.spiele(k, "AN_Erschrecken", klopfen + 4, halten="danach")
+    figur.ausdruck(k, "angst", klopfen + 4)
+    figur.blick(k, 0.0, klopfen + 3); figur.blick(k, 1.0, klopfen + 6)
+    # Mondlicht wird schwaecher, wenn der Rabe vor dem Fenster steht
+    lampe = info["mondlicht"].data
+    voll = lampe.energy
+    for f, anteil in ((los + 30, 1.0), (an, 0.45)):
+        lampe.energy = voll * anteil
+        lampe.keyframe_insert("energy", frame=f)
+    # Kamera: Kind nah – Zimmer mit Fenster – Fenster – Augen
+    weit = B(SATZ["fenster"]["start"] - 0.26)
+    nah = klopfen + 12                                               # zwischen erstem und zweitem Schnabelhieb
+    augen = klopfen + 50
+    cam = kamera.anlegen()
+    kamera.halten(cam, f0, weit, info["figur_x"] + 0.10, 1.12, 1.75, zoom_pct_s=P["push_in"]["zoom_pct_s"])
+    kamera.sprung(cam, weit, fx - 0.36, 1.80, 4.25, dauer=P["sprung"]["dauer"])
+    kamera.halten(cam, weit + P["sprung"]["dauer"], nah, fx - 0.36, 1.80, 4.25, zoom_pct_s=1.6, schwenk_z_pct_s=0.5, schwenk_x_pct_s=0.6)
+    kamera.sprung(cam, nah, fx + 0.12, 2.14, 1.95, dauer=P["schock"]["dauer"])
+    kamera.halten(cam, nah + P["schock"]["dauer"], augen, fx + 0.12, 2.14, 1.95, zoom_pct_s=P["push_in"]["zoom_pct_s"])
+    kamera.sprung(cam, augen, rx, 2.292, 1.0, dauer=8)
+    kamera.halten(cam, augen + 8, f1 + 1, rx, 2.292, 1.0, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
+    for i in range(3):
+        wackle(cam, klopfen + 3 + 15 * i, 4.25 if i == 0 else 1.95, 6, 0.45, 7 + i)
+    mb.blick(nk, 0.0, 0.0, augen + 12)                               # der Blick springt zu uns
+    mb.geste(nk, "Kopfruck", augen + 34)
+    ton(f0, "atmo", name="zimmer_nacht"); ton(weit, "stille"); ton(augen, "einschlag_gross"); ton(augen + 36, "knacken")
+    for i in range(5):
+        ton(los + 16 * (i + 1), "landen_fern")
+
+
+STANDBILDER = {"sz01_strasse": [60], "sz02_kornfeld": [200, 268], "sz03_winterhof": [345, 410], "sz04_gasse": [500, 560], "sz05_zimmer": [600, 740, 790, 850]}
+SZENEN = [("sz01_strasse", sz01_strasse, "strasse", "kornfeld"), ("sz02_kornfeld", sz02_kornfeld, "kornfeld", "winterhof"), ("sz03_winterhof", sz03_winterhof, "winterhof", "gasse"),
+          ("sz04_gasse", sz04_gasse, "gasse", "zimmer"), ("sz05_zimmer", sz05_zimmer, "zimmer", "ende")]
+
+
+def main():
+    arg = _pfad.argumente()
+    nur = int(arg[arg.index("--szene") + 1]) if "--szene" in arg else None
+    qual = arg[arg.index("--render") + 1] if "--render" in arg else None
+    os.makedirs(os.path.join(HIER, "szenen"), exist_ok=True)
+    bericht = {}
+    for nr, (name, bauen, von, bis) in enumerate(SZENEN, 1):
+        if nur and nr != nur:
+            continue
+        f0, f1 = B(S[von]), B(S[bis]) - 1
+        sc = szene.neue_szene(name)
+        sc.frame_start, sc.frame_end = f0, f1
+        EREIGNISSE.clear()
+        bauen(f0, f1)
+        sc.frame_set(f0)
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HIER, "szenen", name + ".blend"))
+        e = pruefung.pruefe(sc, "Animation")
+        pruefung.schreibe(e, konfig.WURZEL / "qa" / "berichte" / f"drei_wesen_{name}")
+        json.dump({"szene": name, "bild0": f0, "bild1": f1, "ereignisse": sorted(EREIGNISSE, key=lambda x: x["bild"])}, open(os.path.join(HIER, "szenen", name + "_ton.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        bericht[name] = {"bilder": [f0, f1], "sekunden": round((f1 - f0 + 1) / FPS, 2), "pruefung": e["ergebnis"], "meldungen": [f"{p['titel'][:14]}: {m['text']}" for p in e["pruefungen"] for m in p["meldungen"]][:8]}
+        if "--vorschau" in arg:
+            render.einstellen(sc, None, "layout")
+            sc.render.resolution_percentage = 25
+            ordner = os.path.join(HIER, "bilder_vorschau")
+            os.makedirs(ordner, exist_ok=True)
+            for f in range(f0, f1 + 1, 6):
+                render.bild(os.path.join(ordner, f"v{f:05d}.png"), sc, f)
+        if "--standbilder" in arg:                                  # je ein Bild in Endqualitaet aus jeder Einstellung (Abnahme vor dem grossen Rendern)
+            render.einstellen(sc, None, "final")
+            ordner = os.path.join(HIER, "standbilder")
+            os.makedirs(ordner, exist_ok=True)
+            zeiten = []
+            for f in STANDBILDER.get(name, []):
+                f = min(f1, max(f0, f))
+                zeiten.append(render.bild(os.path.join(ordner, f"s{f:05d}.png"), sc, f))
+            bericht[name]["standbild_s"] = zeiten
+        if qual:
+            render.einstellen(sc, None, qual)
+            bericht[name]["s_pro_bild"] = render.bildfolge(os.path.join(HIER, f"bilder_{qual}"), f0, f1, sc)
+    print("DREI_WESEN " + json.dumps(bericht, ensure_ascii=False))
+
+
+main()

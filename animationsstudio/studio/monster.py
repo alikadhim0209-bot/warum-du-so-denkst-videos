@@ -2,37 +2,54 @@
 
 Monster sind der Gegenpol zu den schlichten Papierpuppen: ueberlang, detailliert, mit Verlaeufen,
 einzelnen Straehnen und ausgearbeiteten Augen (Style-Bible, Abschnitt Charakterstil).
-Jedes Monster ist eine Familie flacher Teile unter einem Wurzelobjekt CH_<Name>; alle Masse in Metern.
+Jedes Monster ist eine Familie flacher Teile CH_<Name>.<Teil>, die starr an den Knochen eines Skeletts RG_<Name>
+haengen (wie bei der Hauptfigur). Alle Masse in Metern.
 
 Vorhanden:  Mittagsfrau (Lausitz) · Krampus (Alpenraum) · Nachtkrapp (Sueddeutschland / Oesterreich)
-Stand: Standfiguren zur Gestaltungsabnahme – noch ohne Skelett und Bewegungen (Stufe 2).
+Knochen:    wurzel, koerper, kopf, blick (Iris und Pupille beider Augen) – dazu je Monster eigene:
+            Mittagsfrau  arm.L, arm.R (Sichel), haar
+            Krampus      bein.L, bein.R, arm.L, arm.R (Rute), glocken, zunge
+            Nachtkrapp   bein.L, bein.R, fluegel.L, fluegel.R, schwanz
+Bewegungen dazu: studio/monsterbewegung.py
 """
 import math
 import random
 import bpy
-from . import formen as F, material, naming, licht, szene as _szene
+from . import formen as F, material, naming, licht, figur, szene as _szene
 
 
 class Bau:
-    """Schichtet die Teile eines Monsters: jedes neue Teil liegt ein Stueck vor dem vorigen."""
+    """Schichtet die Teile eines Monsters (jedes neue Teil liegt ein Stueck vor dem vorigen) und haengt sie an ein Skelett.
+
+    Ablauf im Bauplan:  b.gelenk(...) legt Knochen an  ·  b.glied = "kopf" waehlt den Knochen fuer die folgenden Teile  ·
+    b.teil(...) baut ein Teil  ·  b.fertig(...) erzeugt das Skelett RG_<Name> und bindet alle Teile.
+    """
 
     def __init__(self, name, eigen=0.0, schritt=0.003):
         self.name, self.eigen, self.schritt, self.n = name, eigen, schritt, 0
         self.col = _szene.sammlung("COL_Figuren")
-        self.wurzel = bpy.data.objects.new(naming.name("CH", name), None)
-        self.wurzel.empty_display_size = 0.3
-        self.col.objects.link(self.wurzel)
-        self.wurzel["studio_typ"] = "monster"
-        self.wurzel["studio_figur"] = name
+        self.glied = "koerper"
+        self.gelenke = {"wurzel": ((0.0, 0.0), None)}
+        self.grenzen = {}
+        self.zuordnung = []
+        self.merkmale = {}
 
-    def teil(self, key, umrisse, mat, art=None, auge=None):
+    def gelenk(self, name, drehpunkt, eltern="koerper", grenze=None):
+        """Knochen mit Drehpunkt (x, z). Alle Knochen stehen senkrecht – so gelten fuer jeden dieselben Achsen.
+        grenze = groesster erlaubter Drehwinkel in Grad (prueft die Szenenpruefung)."""
+        self.gelenke[name] = (drehpunkt, eltern)
+        if grenze is not None:
+            self.grenzen[name] = float(grenze)
+
+    def teil(self, key, umrisse, mat, art=None, auge=None, glied=None):
         """art kennzeichnet, was das Teil ist ('gesicht', 'augapfel', 'iris', 'pupille', 'augenring', 'falten'),
-        auge nennt das Auge, zu dem es gehoert. Die Szenenpruefung misst daran die Monster-Regeln der Style-Bible nach."""
+        auge nennt das Auge, zu dem es gehoert. Die Szenenpruefung misst daran die Monster-Regeln der Style-Bible nach.
+        glied = Knochen, an dem das Teil haengt (Standard: der zuletzt mit b.glied gewaehlte)."""
         if umrisse and isinstance(umrisse[0][0], (int, float)):
             umrisse = [umrisse]
         self.n += 1
         o = F.flaechen(naming.name("CH", self.name, teil=key), umrisse, mat, (0.0, -self.schritt * self.n, 0.0), self.col)
-        o.parent = self.wurzel
+        self.zuordnung.append((o, glied or self.glied))
         if art:
             o["studio_teilart"] = art
         if auge:
@@ -49,10 +66,34 @@ class Bau:
         return material.fleck(f"{self.name}_{key}", hexfarbe, deckkraft, haerte)
 
     def fertig(self, x, tiefe, schatten_breite, schatten_tiefe):
-        licht.bodenschatten(self.name, schatten_breite, schatten_tiefe, eltern=self.wurzel, deckkraft=0.4)
-        self.wurzel.location = (x, tiefe, 0.0)
-        self.wurzel["teile"] = self.n
-        return self.wurzel
+        arm = bpy.data.armatures.new(naming.name("RG", self.name))
+        rig = bpy.data.objects.new(naming.name("RG", self.name), arm)
+        self.col.objects.link(rig)
+        bpy.context.view_layer.objects.active = rig
+        bpy.ops.object.mode_set(mode="EDIT")
+        for n, ((gx, gz), eltern) in self.gelenke.items():
+            kn = arm.edit_bones.new(n)
+            kn.head, kn.tail = (gx, 0.0, gz), (gx, 0.0, gz + 0.2)
+            kn.roll = 0.0
+            if eltern:
+                kn.parent = arm.edit_bones[eltern]
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for pb in rig.pose.bones:
+            pb.rotation_mode = "XYZ"
+        rig.display_type = "WIRE"
+        rig.hide_render = True
+        for o, knochen in self.zuordnung:
+            figur._binde(o, rig, knochen if knochen in self.gelenke else "koerper")
+        rig["studio_typ"] = "monster"
+        rig["studio_figur"] = self.name
+        rig["achsen"] = figur._knochen_achsen(rig)
+        rig["gelenkgrenzen"] = self.grenzen
+        rig["teile"] = self.n
+        for k, v in self.merkmale.items():
+            rig[k] = v
+        licht.bodenschatten(self.name, schatten_breite, schatten_tiefe, eltern=rig, deckkraft=0.4)
+        rig.location = (x, tiefe, 0.0)
+        return rig
 
 
 def auge(b, key, cx, cz, r, iris=("#e6d27a", "#6b5a1c"), sklera=("#f3efd9", "#b9ad8c"), pupille=0.3, form="rund", adern=5,
@@ -78,19 +119,21 @@ def auge(b, key, cx, cz, r, iris=("#e6d27a", "#6b5a1c"), sklera=("#f3efd9", "#b9
             ad.append(F.band([p1, (p1[0] + rnd.uniform(-1, 1) * r * 0.2, p1[1] + rnd.uniform(-1, 1) * r * 0.2)], r * 0.03, 0.0))
         b.teil(key + "_Adern", ad, b.mat("Ader", "#a8392f"), auge=key)
     ri = r * 0.56
-    b.teil(key + "_Iris", F.kreis(ri, 36, cx, cz), b.verlauf("Iris", iris[0], iris[1], "kreis", 2.6, leuchten=leuchten), art="iris", auge=key)
+    blick = "blick" if "blick" in b.gelenke else None                # Iris, Pupille und Glanz wandern mit dem Blick
+    b.merkmale["blick_max"] = min(b.merkmale.get("blick_max", 1.0), r * 0.30)
+    b.teil(key + "_Iris", F.kreis(ri, 36, cx, cz), b.verlauf("Iris", iris[0], iris[1], "kreis", 2.6, leuchten=leuchten), art="iris", auge=key, glied=blick)
     strahlen = [F.strich((cx + ri * 0.42 * math.cos(a), cz + ri * 0.42 * math.sin(a)), (cx + ri * 0.94 * math.cos(a), cz + ri * 0.94 * math.sin(a)), ri * 0.04)
                 for a in [2 * math.pi * i / 20 for i in range(20)]]
-    b.teil(key + "_Iris_Strahlen", strahlen, b.mat("Iris_Strahl", iris[1], leuchten=leuchten), auge=key)
+    b.teil(key + "_Iris_Strahlen", strahlen, b.mat("Iris_Strahl", iris[1], leuchten=leuchten), auge=key, glied=blick)
     if form == "quer":
         pup = F.rundrechteck(ri * 1.55, ri * 0.46, ri * 0.2, 5, cx, cz)
     elif form == "hoch":
         pup = F.ellipse(ri * 0.24, ri * 0.92, 24, cx, cz)
     else:
         pup = F.kreis(ri * pupille, 24, cx, cz)
-    b.teil(key + "_Pupille", pup, b.mat("Pupille", "#050505", leuchten=0.0, licht_anteil=0.0), art="pupille", auge=key)
+    b.teil(key + "_Pupille", pup, b.mat("Pupille", "#050505", leuchten=0.0, licht_anteil=0.0), art="pupille", auge=key, glied=blick)
     if glanz:
-        b.teil(key + "_Glanz", F.kreis(r * 0.085, 14, cx - r * 0.24, cz + r * 0.27), material.leucht(f"{b.name}_Glanz", "#ffffff", 1.0), auge=key)
+        b.teil(key + "_Glanz", F.kreis(r * 0.085, 14, cx - r * 0.24, cz + r * 0.27), material.leucht(f"{b.name}_Glanz", "#ffffff", 1.0), auge=key, glied=blick)
     if unterlid:
         b.teil(key + "_Unterlid", F.bogen(r * 1.10, 205, 335, r * 0.07, 14, cx, cz), b.mat("Unterlid", unterlid), auge=key)
 
@@ -137,10 +180,19 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     haut, haut_d = "#ece9dd", "#a7ac98"
     stroh, stroh_d = "#dcc77e", "#a58c46"
     rnd = random.Random(3)
+    b.gelenk("koerper", (0.0, 1.90), "wurzel", grenze=10)          # haengt wie an einem Faden: der Saum pendelt, der Kopf bleibt ruhig
+    b.gelenk("arm.L", (0.205, 1.93), grenze=70)
+    b.gelenk("arm.R", (-0.205, 1.93), grenze=110)
+    b.gelenk("kopf", (0.0, 2.10), grenze=28)
+    b.gelenk("haar", (0.0, 2.44), "kopf", grenze=20)
+    b.gelenk("blick", (0.0, 2.303), "kopf", grenze=1)
+    b.merkmale["schwebt_erlaubt"] = True                           # sie geht nicht, sie gleitet knapp ueber dem Boden
 
+    b.glied = "haar"
     b.teil("Haar_Hinten", F.glatt([(0, 2.50), (-0.15, 2.44), (-0.215, 2.22), (-0.25, 1.90), (-0.245, 1.55), (-0.19, 1.22), (-0.10, 1.33), (-0.02, 1.20), (0.07, 1.31),
                                    (0.16, 1.19), (0.245, 1.55), (0.25, 1.90), (0.215, 2.22), (0.15, 2.44)], 6), b.verlauf("Haar", stroh_d, stroh, "hoch", 0.8))
     # Hals
+    b.glied = "koerper"
     b.teil("Hals", F.band([(0.0, 2.15), (0.0, 1.90)], 0.082, 0.115), b.verlauf("Hals", haut, haut_d, "hoch", 1.2))
     b.teil("Hals_Schatten", F.ellipse(0.06, 0.05, 20, 0.0, 2.085), b.fleck("Kinnschatten", "#5f6355", 0.6, 1.2))
     b.teil("Hals_Linien", [F.band([(sx * 0.020, 2.07), (sx * 0.030, 1.99)], 0.006, 0.003) for sx in (1, -1)], b.mat("Hautlinie", "#949a86"))
@@ -157,6 +209,7 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     b.teil("Strick", [F.band([(-0.178, 1.388), (0.0, 1.365), (0.178, 1.388)], 0.03), F.band([(0.03, 1.37), (0.055, 1.20), (0.035, 1.00)], 0.018, 0.012),
                       F.band([(0.0, 1.37), (-0.025, 1.22), (0.0, 1.06)], 0.018, 0.012), F.kreis(0.027, 16, 0.014, 1.368)], b.mat("Strick", "#a3823b"))
     # linker Arm (im Bild rechts): haengt herab, lange Finger
+    b.glied = "arm.L"
     b.teil("Arm_L", F.band([(0.205, 1.95), (0.275, 1.52), (0.258, 1.03)], 0.075, 0.046), b.verlauf("Arm", haut_d, haut, "hoch", 0.7))
     finger = [F.band([(0.258 + dx, 0.975), (0.258 + dx * 1.5, 0.86), (0.258 + dx * 1.9 + 0.006, 0.955 - lang)], 0.017, 0.007) for dx, lang in ((-0.028, 0.22), (-0.010, 0.255), (0.008, 0.245), (0.026, 0.20))]
     finger.append(F.band([(0.228, 1.01), (0.205, 0.95), (0.198, 0.885)], 0.019, 0.008))
@@ -164,6 +217,7 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     b.teil("Naegel_L", [F.band([(0.258 + dx * 1.86 + 0.005, 0.985 - lang), (0.258 + dx * 1.9 + 0.006, 0.948 - lang)], 0.008, 0.0) for dx, lang in ((-0.028, 0.22), (-0.010, 0.255), (0.008, 0.245), (0.026, 0.20))],
            b.mat("Nagel", "#57524a"))
     # rechter Arm (im Bild links): haelt die Sichel
+    b.glied = "arm.R"
     b.teil("Arm_R", F.band([(-0.205, 1.95), (-0.315, 1.56), (-0.338, 1.21)], 0.075, 0.046), b.verlauf("Arm", haut_d, haut, "hoch", 0.7))
     b.teil("Sichel_Griff", F.band([(-0.345, 1.02), (-0.345, 1.35)], 0.034), b.mat("Holz", "#5a3d24"))
     kcx, kcz, kr, w0, w1, nk = -0.50, 1.50, 0.215, -52.0, 215.0, 30
@@ -181,6 +235,7 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     b.teil("Faust_R", [F.ellipse(0.04, 0.05, 20, -0.343, 1.175)] + [F.rundrechteck(0.062, 0.02, 0.009, 4, -0.345, z) for z in (1.135, 1.160, 1.185, 1.210)], b.mat("Haut", haut))
     b.teil("Faust_Linien", [F.strich((-0.372, z), (-0.318, z), 0.003) for z in (1.1475, 1.1725, 1.1975)], b.mat("Hautlinie", "#949a86"))
     # Kopf
+    b.glied = "kopf"
     kopf = F.glatt([(0, 2.075), (0.07, 2.10), (0.122, 2.18), (0.142, 2.29), (0.125, 2.40), (0.07, 2.462), (0, 2.478), (-0.07, 2.462), (-0.125, 2.40), (-0.142, 2.29), (-0.122, 2.18), (-0.07, 2.10)], 8)
     b.teil("Kopf_Kontur", F.versatz(kopf, 0.006), b.mat("Kontur", "#3d3c34"))
     b.teil("Kopf", kopf, b.verlauf("Gesicht", "#f6f4ea", "#a3a892", "kreis", 1.8, mitte=0.5), art="gesicht")
@@ -206,15 +261,15 @@ def baue_mittagsfrau(name="Mittagsfrau", x=0.0, tiefe=0.0):
     falten += [F.linse([(-0.036, 2.119), (0.0, 2.111), (0.036, 2.119)], 0.0045), F.linse([(-0.022, 2.098), (0.0, 2.093), (0.022, 2.098)], 0.0035)]        # Kinn
     falten += [F.linse([(mx, 2.153 + 0.02 * abs(mx)), (mx * 1.04, 2.166 + 0.02 * abs(mx))], 0.0028) for mx in (-0.058, -0.042, -0.026, -0.010, 0.006, 0.022, 0.038, 0.054)]   # Lippenfaeltchen
     b.teil("Falten", falten, b.mat("Faltenlinie", "#7f8274"), art="falten")
-    b.teil("Halsfalten", [F.linse([(-0.040, z), (0.0, z - 0.006), (0.040, z)], 0.0045) for z in (2.045, 2.012, 1.980)], b.mat("Hautlinie", "#949a86"))
+    b.teil("Halsfalten", [F.linse([(-0.040, z), (0.0, z - 0.006), (0.040, z)], 0.0045) for z in (2.045, 2.012, 1.980)], b.mat("Hautlinie", "#949a86"), glied="koerper")
     # Haar vorn: Mittelscheitel, lange Vorhaenge, lose Straehnen ueber dem Gesicht
     vorn = []
     for sx in (1, -1):
         for k, (aus, lang, breit) in enumerate(((0.165, 1.62, 0.075), (0.188, 1.80, 0.06), (0.150, 1.46, 0.05), (0.205, 1.93, 0.045))):
             vorn.append(F.band([(sx * 0.012, 2.476), (sx * (0.10 + 0.012 * k), 2.435), (sx * aus, 2.25), (sx * (aus + 0.022), 2.00), (sx * (aus + 0.006), lang)], breit, 0.0, 6))
-    b.teil("Haar_Vorn", vorn, b.verlauf("Haar_Vorn", stroh_d, stroh, "hoch", 0.9))
+    b.teil("Haar_Vorn", vorn, b.verlauf("Haar_Vorn", stroh_d, stroh, "hoch", 0.9), glied="haar")
     b.teil("Haar_Lose", [F.band([(0.02, 2.474), (0.062, 2.385), (0.097, 2.25), (0.103, 2.09)], 0.008, 0.0), F.band([(-0.03, 2.474), (-0.088, 2.36), (-0.112, 2.20), (-0.102, 2.01)], 0.007, 0.0),
-                         F.band([(-0.008, 2.474), (-0.032, 2.405), (-0.026, 2.335)], 0.006, 0.0), F.band([(0.15, 2.30), (0.175, 2.05), (0.16, 1.72)], 0.006, 0.0)], b.mat("Haar_Dunkel", stroh_d))
+                         F.band([(-0.008, 2.474), (-0.032, 2.405), (-0.026, 2.335)], 0.006, 0.0), F.band([(0.15, 2.30), (0.175, 2.05), (0.16, 1.72)], 0.006, 0.0)], b.mat("Haar_Dunkel", stroh_d), glied="haar")
     # Aehrenkranz mit Kornblumen und Mohn
     korn, grannen = [], []
     for i in range(24):
@@ -240,10 +295,21 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
     fd, fh = "#15110e", "#35281f"
     rnd = random.Random(7)
     fell_m = lambda: b.verlauf("Fell", fd, fh, "hoch", 1.0)
+    b.gelenk("koerper", (0.0, 1.05), "wurzel", grenze=14)
+    b.gelenk("bein.L", (0.20, 1.02), "wurzel", grenze=40)
+    b.gelenk("bein.R", (-0.20, 1.02), "wurzel", grenze=40)
+    b.gelenk("glocken", (0.0, 1.17), grenze=35)
+    b.gelenk("arm.L", (0.40, 1.95), grenze=70)
+    b.gelenk("arm.R", (-0.40, 1.95), grenze=110)
+    b.gelenk("kopf", (0.0, 1.95), grenze=28)
+    b.gelenk("zunge", (0.0, 1.975), "kopf", grenze=45)
+    b.gelenk("blick", (0.0, 2.228), "kopf", grenze=1)
     for s, sx in (("L", 1), ("R", -1)):
+        b.glied = f"bein.{s}"
         bein = F.glatt([(sx * 0.07, 1.10), (sx * 0.34, 1.08), (sx * 0.33, 0.70), (sx * 0.25, 0.42), (sx * 0.24, 0.24), (sx * 0.13, 0.24), (sx * 0.12, 0.45), (sx * 0.08, 0.75)], 5)
         b.teil(f"Bein_{s}", F.fell(bein, 0.06, 0.055, seed=11 + sx), fell_m())
         b.teil(f"Huf_{s}", [(sx * 0.115, 0.255), (sx * 0.255, 0.255), (sx * 0.290, 0.0), (sx * 0.195, 0.0), (sx * 0.188, 0.075), (sx * 0.180, 0.0), (sx * 0.085, 0.0)], b.verlauf("Huf", "#0c0b0a", "#403b36", "hoch", 1.0))
+    b.glied = "koerper"
     rumpf = F.glatt([(0, 0.93), (0.33, 1.02), (0.44, 1.40), (0.43, 1.82), (0.30, 2.08), (0, 2.15), (-0.30, 2.08), (-0.43, 1.82), (-0.44, 1.40), (-0.33, 1.02)], 6)
     b.teil("Rumpf", F.fell(rumpf, 0.075, 0.06, seed=5), fell_m())
     zotteln = []
@@ -257,8 +323,8 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
         gz = 1.215 - 0.065 * (1 - (gx / 0.43) ** 2) - 0.03
         glocken.append(F.glatt([(gx - 0.034, gz), (gx + 0.034, gz), (gx + 0.062, gz - 0.12), (gx + 0.080, gz - 0.155), (gx - 0.080, gz - 0.155), (gx - 0.062, gz - 0.12)], 3))
         kloeppel.append(F.kreis(0.022, 14, gx, gz - 0.165))
-    b.teil("Kloeppel", kloeppel, b.mat("Eisen", "#3a3a3d"))
-    b.teil("Glocken", glocken, b.verlauf("Messing", "#f0cf6a", "#8c6a1b", "quer", 1.0, leuchten=0.5))
+    b.teil("Kloeppel", kloeppel, b.mat("Eisen", "#3a3a3d"), glied="glocken")
+    b.teil("Glocken", glocken, b.verlauf("Messing", "#f0cf6a", "#8c6a1b", "quer", 1.0, leuchten=0.5), glied="glocken")
     kette, loecher = [], []
     for i in range(12):
         t = i / 11
@@ -269,11 +335,13 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
     b.teil("Kette", kette, b.mat("Kette", "#8d9096", leuchten=0.4))
     b.teil("Kette_Innen", loecher, b.mat("Fell_Dunkel", fd))
     # linker Arm (im Bild rechts) haengt, Klauenhand
+    b.glied = "arm.L"
     b.teil("Arm_L", F.fell(F.band([(0.40, 1.98), (0.56, 1.52), (0.50, 1.00)], 0.21, 0.13), 0.055, 0.05, seed=3), fell_m())
     b.teil("Hand_L", [F.ellipse(0.075, 0.085, 20, 0.50, 0.95)], b.mat("Haut_Dunkel", "#2a2019"))
     b.teil("Klauen_L", [F.band([(0.50 + dx, 0.90), (0.50 + dx * 1.4, 0.78), (0.50 + dx * 1.2 - 0.01, 0.66)], 0.034, 0.0) for dx in (-0.055, -0.02, 0.018, 0.052)] +
            [F.band([(0.435, 0.97), (0.40, 0.90), (0.405, 0.82)], 0.03, 0.0)], b.verlauf("Klaue", "#8f8369", "#e2d8bd", "hoch", 1.0))
     # rechter Arm (im Bild links) hebt die Rute
+    b.glied = "arm.R"
     hx, hz = -0.70, 1.98
     zweige = []
     for i in range(15):
@@ -287,6 +355,7 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
     b.teil("Hand_R", [F.ellipse(0.075, 0.08, 20, hx, hz)], b.mat("Haut_Dunkel", "#2a2019"))
     b.teil("Klauen_R", [F.band([(hx - 0.07, hz + dz), (hx - 0.01, hz + dz + 0.015), (hx + 0.065, hz + dz - 0.01)], 0.03, 0.0) for dz in (-0.045, -0.015, 0.015, 0.045)], b.verlauf("Klaue", "#8f8369", "#e2d8bd", "hoch", 1.0))
     # Kopf
+    b.glied = "kopf"
     maehne = F.glatt([(0, 1.78), (0.23, 1.85), (0.32, 2.10), (0.31, 2.36), (0.20, 2.51), (0, 2.56), (-0.20, 2.51), (-0.31, 2.36), (-0.32, 2.10), (-0.23, 1.85)], 5)
     b.teil("Maehne", F.fell(maehne, 0.075, 0.05, seed=8), fell_m())
     for s, sx in (("L", 1), ("R", -1)):
@@ -336,8 +405,8 @@ def baue_krampus(name="Krampus", x=0.0, tiefe=0.0):
         uz = 1.905 + 0.02 * (abs(k) / 3) ** 2
         zahn_u.append([(zx - 0.012, uz), (zx + 0.012, uz), (zx, uz + (0.05 if abs(k) == 3 else 0.028))])
     b.teil("Bart", [F.band([(dx, 1.875), (dx * 1.2, 1.78), (dx * 0.6 - 0.02, 1.66 - 0.03 * abs(i))], 0.06, 0.0) for i, dx in enumerate((-0.05, 0.0, 0.05))], b.mat("Fell_Dunkel", fd))
-    b.teil("Zunge", [F.band([(0.0, 1.975), (0.03, 1.86), (0.08, 1.66), (0.035, 1.49), (-0.03, 1.40)], 0.10, 0.0, 8), F.ellipse(0.05, 0.035, 20, 0.0, 1.975)], b.verlauf("Zunge", "#d1412f", "#7a1411", "hoch", 0.8, leuchten=0.35))
-    b.teil("Zunge_Rille", F.band([(0.0, 1.97), (0.03, 1.85), (0.075, 1.67), (0.035, 1.52)], 0.008, 0.0, 8), b.mat("Zunge_Dunkel", "#6a1210"))
+    b.teil("Zunge", [F.band([(0.0, 1.975), (0.03, 1.86), (0.08, 1.66), (0.035, 1.49), (-0.03, 1.40)], 0.10, 0.0, 8), F.ellipse(0.05, 0.035, 20, 0.0, 1.975)], b.verlauf("Zunge", "#d1412f", "#7a1411", "hoch", 0.8, leuchten=0.35), glied="zunge")
+    b.teil("Zunge_Rille", F.band([(0.0, 1.97), (0.03, 1.85), (0.075, 1.67), (0.035, 1.52)], 0.008, 0.0, 8), b.mat("Zunge_Dunkel", "#6a1210"), glied="zunge")
     b.teil("Zaehne_Unten", zahn_u, b.mat("Zahn", "#e6dcc0", leuchten=0.4))
     b.teil("Zaehne_Oben", zahn_o, b.mat("Zahn", "#e6dcc0", leuchten=0.4))
     b.teil("Atem", F.ellipse(0.26, 0.17, 24, 0.20, 1.86), b.fleck("Atem", "#dfe6f2", 0.22, 1.6))
@@ -349,15 +418,25 @@ def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
     """Riesiger Nachtrabe, der Kinder holt: zerzaustes Gefieder, langer Schnabel mit Zaehnen, riesige starre Augen mit winziger Pupille. Hoehe 2,5 m."""
     b = Bau(name, eigen=0.42)
     d0, d1, d2, d3 = "#0b0f18", "#172033", "#27334d", "#566a95"
+    b.gelenk("koerper", (0.0, 0.85), "wurzel", grenze=16)
+    b.gelenk("schwanz", (0.0, 0.85), grenze=30)
+    b.gelenk("bein.L", (0.13, 0.84), "wurzel", grenze=45)
+    b.gelenk("bein.R", (-0.13, 0.84), "wurzel", grenze=45)
+    b.gelenk("fluegel.L", (0.30, 1.86), grenze=110)
+    b.gelenk("fluegel.R", (-0.30, 1.86), grenze=110)
+    b.gelenk("kopf", (0.0, 2.04), grenze=35)
+    b.gelenk("blick", (0.0, 2.300), "kopf", grenze=1)
     b.teil("Randlicht", F.ellipse(0.78, 0.95, 40, 0.0, 1.55), material.schein(f"{name}_Randlicht", "#6f86c8", 0.32, "kreis", 1.6))
-    b.teil("Schwanz", [F.band([(k * 0.03, 0.85), (k * 0.10, 0.45), (k * 0.17, 0.05)], 0.15, 0.0) for k in (-2, -1, 0, 1, 2)], b.mat("Feder_Tief", d0))
+    b.teil("Schwanz", [F.band([(k * 0.03, 0.85), (k * 0.10, 0.45), (k * 0.17, 0.05)], 0.15, 0.0) for k in (-2, -1, 0, 1, 2)], b.mat("Feder_Tief", d0), glied="schwanz")
     for s, sx in (("L", 1), ("R", -1)):
+        b.glied = f"bein.{s}"
         b.teil(f"Bein_{s}", F.band([(sx * 0.13, 0.84), (sx * 0.15, 0.45), (sx * 0.16, 0.08)], 0.058, 0.042), b.mat("Lauf", "#565962"))
         b.teil(f"Bein_Ringe_{s}", [F.strich((sx * 0.15 - 0.027, z), (sx * 0.15 + 0.027, z - 0.008), 0.006) for z in (0.62, 0.52, 0.42, 0.32, 0.22, 0.13)], b.mat("Lauf_Dunkel", "#2c2e35"))
         zehen = [F.band([(sx * 0.16, 0.085), (sx * 0.16 + dx * 0.55, 0.045), (sx * 0.16 + dx, 0.018)], 0.04, 0.016) for dx in (-0.19, 0.0, 0.19)]
         b.teil(f"Zehen_{s}", zehen, b.mat("Lauf", "#565962"))
         b.teil(f"Krallen_{s}", [F.band([(sx * 0.16 + dx, 0.03), (sx * 0.16 + dx * 1.22, 0.035), (sx * 0.16 + dx * 1.36 + 0.0, 0.0)], 0.02, 0.0) for dx in (-0.19, 0.19)] +
                [F.band([(sx * 0.16 - 0.012, 0.03), (sx * 0.16, 0.012), (sx * 0.16 + 0.018, -0.004)], 0.02, 0.0)], b.mat("Kralle", "#14151a"))
+    b.glied = "koerper"
     profil = [(0.60, 0.0), (0.74, 0.27), (1.15, 0.40), (1.62, 0.38), (1.94, 0.25), (2.02, 0.0)]
     def halb(z):
         for (z0, w0), (z1, w1) in zip(profil, profil[1:]):
@@ -381,6 +460,7 @@ def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
     b.teil("Brustfedern_B", hell, b.mat("Feder_B", d2))
     b.teil("Brustfedern_Kiele", [F.band([(u[len(u) // 2][0], max(q[1] for q in u) - 0.02), (u[len(u) // 2][0] + 0.004, min(q[1] for q in u) + 0.015)], 0.006, 0.0) for u in dunkel + hell], b.mat("Federkante", d3))
     for s, sx in (("L", 1), ("R", -1)):
+        b.glied = f"fluegel.{s}"
         federn, kanten = [], []
         for k in range(8):
             if k == 5:
@@ -396,7 +476,9 @@ def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
         b.teil(f"Deckfedern_{s}", decken, b.mat("Feder_B", d2))
         b.teil(f"Deckfedern_Kanten_{s}", [F.band([(sx * (0.345 + 0.045 * i + 0.03 * r) + sx * 0.04, 1.86 - 0.15 * r - 0.035 * i), (sx * (0.345 + 0.045 * i + 0.03 * r) + sx * 0.05, 1.74 - 0.15 * r - 0.035 * i)], 0.006, 0.0)
                                            for r in range(3) for i in range(4 - r)], b.mat("Federkante", d3))
+    b.glied = "koerper"
     b.teil("Halskrause", F.fell(F.glatt([(0, 1.78), (0.25, 1.87), (0.28, 2.07), (0, 2.11), (-0.28, 2.07), (-0.25, 1.87)], 5), 0.10, 0.045, seed=4, haengen=0.9), b.mat("Feder_A", d1))
+    b.glied = "kopf"
     b.teil("Schopf", [F.band([(sx_ * 1.0, 2.42), (sx_ * 1.35, 2.52), (sx_ * 1.7 + 0.012, 2.60)], 0.055, 0.0) for sx_ in (-0.10, -0.035, 0.035, 0.10)], b.mat("Feder_A", d1))
     kopf = F.glatt([(0, 1.98), (0.15, 2.02), (0.225, 2.17), (0.21, 2.33), (0.12, 2.43), (0, 2.455), (-0.12, 2.43), (-0.21, 2.33), (-0.225, 2.17), (-0.15, 2.02)], 6)
     b.teil("Kopf", F.fell(kopf, 0.035, 0.04, seed=6, haengen=0.25), b.verlauf("Kopf", d2, d0, "kreis", 1.3), art="gesicht")
@@ -439,7 +521,7 @@ def baue_nachtkrapp(name="Nachtkrapp", x=0.0, tiefe=0.0):
     b.teil("Schnabel_Zaehne", zaehne, b.mat("Zahn", "#d6cfba", leuchten=0.45))
     b.teil("Schnabel_Scharten", [[(0.074, 2.08), (0.062, 2.062), (0.071, 2.045)], [(-0.058, 1.99), (-0.046, 1.975), (-0.054, 1.958)]], b.mat("Feder_Tief", d0))
     lose = [F.blatt(0.20, 0.07, -0.62, 1.22, 28), F.blatt(0.17, 0.06, 0.66, 0.52, -42), F.blatt(0.15, 0.055, -0.50, 0.33, 8)]
-    b.teil("Lose_Federn", lose, b.mat("Feder_A", d1))
+    b.teil("Lose_Federn", lose, b.mat("Feder_A", d1), glied="wurzel")
     return b.fertig(x, tiefe, 1.25, 0.6)
 
 

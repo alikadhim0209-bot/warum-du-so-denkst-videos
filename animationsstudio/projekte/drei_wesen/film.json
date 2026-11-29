@@ -1,0 +1,33 @@
+{
+ "titel": "Drei Wesen",
+ "akzent": "#fdd264",
+ "dauer_s": 30.0,
+ "crf": 17,
+ "schlussblende_s": 0.5,
+ "uebergaenge": {
+  "sz02_kornfeld": "abblende",
+  "sz03_winterhof": "abblende",
+  "sz04_gasse": "abblende",
+  "sz05_zimmer": "hart"
+ },
+ "einblendungen": [
+  {
+   "marke": "mittagsfrau_name",
+   "titel": "DIE MITTAGSFRAU",
+   "zeile": "[ LAUSITZ · DEUTSCHLAND ]",
+   "dauer_s": 1.5
+  },
+  {
+   "marke": "krampus_name",
+   "titel": "DER KRAMPUS",
+   "zeile": "[ ALPENRAUM · ÖSTERREICH / BAYERN ]",
+   "dauer_s": 1.5
+  },
+  {
+   "marke": "nachtkrapp_name",
+   "titel": "DER NACHTKRAPP",
+   "zeile": "[ SÜDDEUTSCHLAND · ÖSTERREICH ]",
+   "dauer_s": 1.5
+  }
+ ]
+}

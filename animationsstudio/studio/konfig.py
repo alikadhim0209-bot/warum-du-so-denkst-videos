@@ -36,6 +36,7 @@ TIEFE = {
 QUALITAET = {
     "layout":  {"prozent": 50,  "eevee_samples": 4,  "cycles_samples": 4},
     "entwurf": {"prozent": 50,  "eevee_samples": 8,  "cycles_samples": 12},
+    "sendung": {"prozent": 100, "eevee_samples": 8,  "cycles_samples": 16},   # volle Aufloesung, halbe Kantenglaettung – fuer Rechner ohne Grafikkarte
     "final":   {"prozent": 100, "eevee_samples": 16, "cycles_samples": 32},
 }
 

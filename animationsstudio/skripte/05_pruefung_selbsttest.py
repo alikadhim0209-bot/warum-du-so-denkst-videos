@@ -22,7 +22,7 @@ def baue():
     bewegung.laufe(rig, -0.8, -0.26, 1, 46)
     monster.baue_krampus("Krampus", 3.4, 0.30)
     cam = kamera.anlegen()
-    kamera.halten(cam, 1, 46, 0.2, 1.9, 6.0, zoom_pct_s=3.0)
+    kamera.halten(cam, 1, 46, 0.2, 1.5, 6.0, zoom_pct_s=3.0)          # Boden bei 75 % der Bildhoehe: Figuren stehen ueber den Untertiteln
     return sc, rig, cam
 
 def kopf_groesser(sc, rig, cam):
@@ -55,10 +55,13 @@ def keine_stimmung(sc, rig, cam): del sc["studio_stimmung"]
 def falscher_name(sc, rig, cam): bpy.data.objects["PR_Laterne_T.Mast"].name = "Cube.001"
 def flimmerlage(sc, rig, cam): bpy.data.objects["CH_Erzaehler.Arm_L"].location.y = bpy.data.objects["CH_Erzaehler.Oberteil"].location.y
 def kamera_zu_weit(sc, rig, cam): cam.data.lens = 12.0; cam.data.animation_data_clear()
+def kopf_unter_schrift(sc, rig, cam):
+    cam.animation_data_clear(); cam.data.animation_data_clear()
+    kamera.einstellung(cam, -0.5, 2.80, 6.0)                         # so hoch gehalten, dass der Kopf der Figur im Untertitelband liegt
 
 # ---- Monster: Eingriffe ueber Lage und Groesse der Teile, damit der Fingerabdruck gleich bleibt und wirklich die Regel selbst anschlagen muss
 def _monster(art=None, auge=None):
-    return [t for t in bpy.data.objects["CH_Krampus"].children if t.type == "MESH" and (art is None or t.get("studio_teilart") == art) and (auge is None or t.get("studio_auge") == auge)]
+    return [t for t in bpy.data.objects["RG_Krampus"].children if t.type == "MESH" and (art is None or t.get("studio_teilart") == art) and (auge is None or t.get("studio_auge") == auge)]
 def _um_mitte(teile, fx, fz):
     xs = [v.co.x for t in teile for v in t.data.vertices]; zs = [v.co.z for t in teile for v in t.data.vertices]
     cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
@@ -75,8 +78,8 @@ def monster_augenringe_weg(sc, rig, cam): _weg(_monster("augenring"))
 def monster_glatt(sc, rig, cam): _weg(_monster("falten"))
 def monster_veraendert(sc, rig, cam):
     for v in bpy.data.objects["CH_Krampus.Nase"].data.vertices: v.co.z += 0.02
-def monster_schatten_weg(sc, rig, cam): _weg([c for c in bpy.data.objects["CH_Krampus"].children if c.name.startswith("FX_Schatten")])
-def monster_schwebt(sc, rig, cam): bpy.data.objects["CH_Krampus"].location.z += 0.4
+def monster_schatten_weg(sc, rig, cam): _weg([c for c in bpy.data.objects["RG_Krampus"].children if c.name.startswith("FX_Schatten")])
+def monster_schwebt(sc, rig, cam): bpy.data.objects["RG_Krampus"].location.z += 0.4
 
 FAELLE = [("Kopf 15 % größer (falsche Proportion)", kopf_groesser, "Figuren"), ("Oberteil umgefärbt (Kleidung verändert)", mantel_umfaerben, "Figuren"),
           ("Auge verschoben (Gesicht verändert)", gesicht_veraendern, "Figuren"), ("Figur in die Höhe gezogen (verzerrt)", verzerren, "Figuren"),
@@ -87,6 +90,7 @@ FAELLE = [("Kopf 15 % größer (falsche Proportion)", kopf_groesser, "Figuren"),
           ("Bein um 95 Grad verdreht", gelenk, "Bewegungen"), ("Zweite Szenenlicht-Gruppe (uneinheitliches Licht)", doppeltes_licht, "Licht"),
           ("Zwei Münder gleichzeitig sichtbar", zwei_muender, "Figuren"), ("Keine Lichtstimmung gesetzt", keine_stimmung, "Licht"),
           ("Objekt heißt 'Cube.001'", falscher_name, "Namenssystem"), ("Arm in gleicher Tiefe wie Oberteil", flimmerlage, "Flimmergefahr"),
+          ("Kopf der Figur liegt im Untertitelband", kopf_unter_schrift, "Bildaufbau", "Untertitelband"),
           # Monster: der vierte Eintrag ist das Stichwort, das in der Meldung stehen muss – so zaehlt nur die passende Regel als Treffer
           ("Monsteraugen 30 % kleiner", monster_augen_klein, "Monster", "zu klein"), ("Monster-Pupillen fast doppelt so groß", monster_pupille_gross, "Monster", "Pupille zu gross"),
           ("Monster mit Schlitzpupillen", monster_schlitzpupille, "Monster", "nicht rund"), ("Monsterauge halb geschlossen", monster_auge_halb_zu, "Monster", "nicht weit offen"),

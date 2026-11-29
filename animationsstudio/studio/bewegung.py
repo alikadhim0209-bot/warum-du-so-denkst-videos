@@ -132,8 +132,12 @@ def baue_alle(rig):
 
 
 # ------------------------------------------------------------------ Anwenden
-def spiele(rig, aktion, start=1, wiederholungen=1.0, tempo=1.0, halten=True, ueberlagern=False):
-    """Legt eine Aktion als Streifen auf die Zeitleiste der Figur (NLA). tempo > 1 = schneller."""
+def spiele(rig, aktion, start=1, wiederholungen=1.0, tempo=1.0, halten=True, ueberlagern=False, ein=0, aus=0):
+    """Legt eine Aktion als Streifen auf die Zeitleiste der Figur (NLA). tempo > 1 = schneller.
+
+    halten: True = Anfangs- und Endhaltung bleiben stehen · "danach" = nur die Endhaltung bleibt stehen · False = nichts.
+    ein / aus: Bilder, ueber die der Streifen weich ein- bzw. ausgeblendet wird (Uebergang zwischen zwei Bewegungen).
+    """
     act = bpy.data.actions[aktion] if isinstance(aktion, str) else aktion
     rig.animation_data_create()
     spur = rig.animation_data.nla_tracks.new()
@@ -144,9 +148,10 @@ def spiele(rig, aktion, start=1, wiederholungen=1.0, tempo=1.0, halten=True, ueb
     st.action_frame_start, st.action_frame_end = 0, act.get("laenge", act.frame_range[1])
     st.repeat = max(0.01, wiederholungen)
     st.scale = 1.0 / tempo
-    st.extrapolation = "HOLD" if halten else "NOTHING"
+    st.extrapolation = "HOLD_FORWARD" if halten == "danach" else ("HOLD" if halten else "NOTHING")
     st.blend_type = "COMBINE" if ueberlagern else "REPLACE"
     st.use_auto_blend = False
+    st.blend_in, st.blend_out = float(ein), float(aus)
     return st
 
 

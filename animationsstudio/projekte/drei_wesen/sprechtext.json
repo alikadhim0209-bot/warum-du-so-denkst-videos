@@ -1,0 +1,19 @@
+{
+ "stimme": "de_DE-thorsten-high",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.5,
+ "saetze": [
+  {"marke": "hook", "text": "Meine Großmutter hat mir von drei Wesen erzählt.", "pause_s": 0.70},
+  {"marke": "mittagsfrau_name", "text": "Die Mittagsfrau.", "pause_s": 0.45},
+  {"marke": "mittagsfrau", "text": "Sie wartet mittags im Kornfeld, mit einer Sichel in der Hand.", "pause_s": 0.80},
+  {"marke": "krampus_name", "text": "Der Krampus.", "pause_s": 0.45},
+  {"marke": "krampus", "text": "Er kommt im Dezember, mit Kette und Rute.", "pause_s": 0.80},
+  {"marke": "nachtkrapp_name", "text": "Und der Nachtkrapp.", "pause_s": 0.45},
+  {"marke": "nachtkrapp", "text": "Er holt Kinder, die nachts noch draußen sind.", "pause_s": 0.85},
+  {"marke": "zweifel", "text": "Ich habe nie daran geglaubt.", "pause_s": 0.75},
+  {"marke": "fenster", "text": "Bis gestern Nacht etwas an mein Fenster geklopft hat.", "pause_s": 0.0}
+ ]
+}

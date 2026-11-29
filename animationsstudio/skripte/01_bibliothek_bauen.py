@@ -9,7 +9,7 @@ import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _pfad  # noqa
 import bpy
-from studio import konfig, stil, szene, material, figur, bewegung, kulisse, licht, kamera, monster, bibliothek as bib
+from studio import konfig, stil, szene, material, figur, bewegung, kulisse, licht, kamera, monster, monsterbewegung, bibliothek as bib
 
 t0 = time.time()
 sc = szene.neue_szene("bibliothek")
@@ -66,7 +66,6 @@ json.dump({"erklaerung": "Ein Ausdruck blendet eine feste Auswahl von Gesichtsel
 aktionen = bewegung.baue_alle(rig)
 for a in aktionen:
     bib.markiere(a, "Bewegungen", f"{a['laenge']} Bilder, {'Schleife' if a['schleife'] else 'einmalig'}", ("figur",))
-bib.speichere("Bewegungen", aktionen)
 manifest["bewegungen"] = {a.name: {"laenge": a["laenge"], "schleife": bool(a["schleife"])} for a in aktionen}
 
 fig_col = als_sammlung("CH_Erzaehler", [rig], "Figuren", "Hauptfigur im Standard-Outfit (roter Kapuzenpulli). Hoehe 1,30 m. Weitere Outfits: figur.KLEIDUNG.", ("hauptfigur",))
@@ -77,6 +76,11 @@ mon_cols = []
 manifest["monster"] = {}
 for m_name, bauen in monster.MONSTER.items():
     wurzel = bauen(m_name)
+    for a in monsterbewegung.baue_alle(wurzel):                      # eigene Gangart und Gesten des Monsters
+        art = "Geste (wird ueber eine Schleife gelegt)" if a.get("geste") else ("Schleife" if a["schleife"] else "einmalig")
+        bib.markiere(a, "Bewegungen", f"{m_name}: {a['laenge']} Bilder, {art}", ("monster", m_name.lower()))
+        manifest["bewegungen"][a.name] = {"laenge": a["laenge"], "schleife": bool(a["schleife"]), "geste": bool(a.get("geste")), "monster": m_name}
+        aktionen.append(a)
     familie = [o for o in bpy.data.objects if o.parent == wurzel]
     manifest["monster"][m_name] = {**monster.STECKBRIEF[m_name], "teile": len(familie), "fingerabdruck": bib.fingerabdruck(familie)}
     col = bpy.data.collections.new(f"CH_{m_name}_Sammlung")
@@ -88,6 +92,7 @@ for m_name, bauen in monster.MONSTER.items():
     bib.markiere(col, "Figuren", f"Monster {m_name}: {monster.STECKBRIEF[m_name]['kennzeichen']}", ("monster",))
     mon_cols.append(col)
 bib.speichere("Monster", mon_cols)
+bib.speichere("Bewegungen", aktionen)                                # Figur und Monster gemeinsam
 
 # ---------------------------------------------------------------- 5 Objekte
 lat = als_sammlung("PR_Laterne_Kalt", [kulisse.laterne("Kalt", 0.0, 0.0)], "Objekte", "Strassenlaterne mit Lichtkegel, Schein und Punktlicht", ("licht", "nacht"))

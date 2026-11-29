@@ -1,9 +1,9 @@
 # Selbsttest der Szenenprüfung
 
-- Zeitpunkt: 2026-11-29 04:33:14
+- Zeitpunkt: 2026-11-29 05:30:28
 - Blender: 5.2.5 LTS
 - Fehlerfreie Ausgangsszene: **bestanden**
-- Eingebaute Fehler erkannt: **29 von 29**
+- Eingebaute Fehler erkannt: **30 von 30**
 
 | Eingebauter Fehler | Zuständige Prüfung | erkannt | Meldung |
 |---|---|---|---|
@@ -25,11 +25,12 @@
 | Keine Lichtstimmung gesetzt | Licht | ja | keine Lichtstimmung gesetzt (licht.stimmung) |
 | Objekt heißt 'Cube.001' | Namenssystem | ja | Objekt 'Cube.001' folgt nicht dem Namenssystem |
 | Arm in gleicher Tiefe wie Oberteil | Flimmergefahr | ja | 'CH_Erzaehler.Oberteil' und 'CH_Erzaehler.Arm_L' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr |
-| Monsteraugen 30 % kleiner | Monster | ja | Monster Krampus: Auge_L zu klein – Augenradius 0.20 der halben Gesichtsbreite, mindestens 0.24 (Regel: Augen riesig) |
-| Monster-Pupillen fast doppelt so groß | Monster | ja | Monster Krampus: Auge_L – Pupille zu gross: 0.34 des Irisradius, hoechstens 0.27 (Regel: Pupille klein) |
-| Monster mit Schlitzpupillen | Monster | ja | Monster Krampus: Auge_L – Pupille nicht rund (Schlitz- oder Querpupille, Seitenverhaeltnis 0.30, mindestens 0.8) |
-| Monsterauge halb geschlossen | Monster | ja | Monster Krampus: Auge_L nicht weit offen – Hoehe/Breite 0.47, mindestens 0.85 |
-| Braue hängt über dem Monsterauge | Monster | ja | Monster Krampus: Auge_L zu 31 % verdeckt von 'CH_Krampus.Braue_L' (hoechstens 12 %) |
+| Kopf der Figur liegt im Untertitelband | Bildaufbau | ja | RG_Erzaehler: Kopf liegt bis zu 73 % im Untertitelband (rund 46 Bilder, z. B. Bild 18) – die Schrift wuerde es verdecken |
+| Monsteraugen 30 % kleiner | Monster | ja | Monster Krampus: Auge_L zu klein – Augenradius 0.20 der halben Gesichtsbreite, mindestens 0.24 (Regel: Augen riesig) (Bild 1) |
+| Monster-Pupillen fast doppelt so groß | Monster | ja | Monster Krampus: Auge_L – Pupille zu gross: 0.34 des Irisradius, hoechstens 0.27 (Regel: Pupille klein) (Bild 1) |
+| Monster mit Schlitzpupillen | Monster | ja | Monster Krampus: Auge_L – Pupille nicht rund (Schlitz- oder Querpupille, Seitenverhaeltnis 0.30, mindestens 0.8) (Bild 1) |
+| Monsterauge halb geschlossen | Monster | ja | Monster Krampus: Auge_L nicht weit offen – Hoehe/Breite 0.46, mindestens 0.85 (Bild 1) |
+| Braue hängt über dem Monsterauge | Monster | ja | Monster Krampus: Auge_L zu 31 % verdeckt von 'CH_Krampus.Braue_L' (hoechstens 12 %) (Bild 1) |
 | Monster ohne Augen (leere Höhlen) | Monster | ja | Monster Krampus: kein Auge gefunden – leere Augenhoehlen sind nicht erlaubt (Regel: Augen immer riesig und weit offen) |
 | Augenringe des Monsters gelöscht | Monster | ja | Monster Krampus: Augenringe fehlen (0 fuer 2 Augen) |
 | Falten des Monsters gelöscht (glattes Gesicht) | Monster | ja | Monster Krampus: Gesicht zu glatt – 0 Faltenlinien, mindestens 16 |
