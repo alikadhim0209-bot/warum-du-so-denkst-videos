@@ -1,25 +1,25 @@
 # Qualitaetsmatrix
 
-Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium nennt Definition, Messmethode, Grenze, je einen positiven, negativen und Grenzfall-Test und den Nachweis. Die Testverweise ('suite: Testname') werden von qa/qualitaetsmatrix_pruefen.py gegen das Testinventar geprüft – ein Verweis auf einen Test, den es nicht gibt oder der nicht besteht, lässt die Prüfung scheitern. null = dieser Test fehlt noch (im Feld 'luecke' begründet). 'automatisch' sagt, wie weit ein Programm das Kriterium beurteilen kann; 'mensch' nennt, was nur ein Mensch am fertigen Video beurteilen kann. Grenzen mit dem Zusatz 'vorlaeufig' sind gesetzt, aber nicht an Zuschauern kalibriert.
+Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium nennt Definition, Messmethode, Grenze, je einen positiven, negativen und Grenzfall-Test und den Nachweis. Die Testverweise ('suite: Testname') werden von qa/qualitaetsmatrix_pruefen.py gegen das Testinventar geprüft – ein Verweis auf einen Test, den es nicht gibt oder der nicht besteht, lässt die Prüfung scheitern. null = dieser Test fehlt noch (im Feld 'luecke' begründet). 'automatisch' sagt, wie weit ein Programm das Kriterium beurteilen kann; 'mensch' nennt, was nur ein Mensch am fertigen Video beurteilen kann. Grenzen mit dem Zusatz 'vorlaeufig' sind gesetzt, aber nicht an Zuschauern kalibriert. 'tests_decken' sagt, ob die drei Testfälle die ganze Definition abdecken ('ganz') oder nur einen Teil ('teil'); der Grund steht in 'tests_decken_grund'.
 
-**14 Kriterien: 11 vollstaendig belegt, 2 teilweise, 1 nicht belegt.** „Belegt“ heisst: der genannte Testfall steht im letzten Testprotokoll und ist bestanden. Es heisst NICHT, dass das Kriterium fuer einen Film erfuellt ist.
+**14 Kriterien: 11 haben alle drei Testfaelle – bei 3 davon decken sie die ganze Definition, bei 8 nur einen Teil; bei 2 fehlen Testfaelle, 1 hat keinen.** Ein vorhandener, bestandener Testfall heisst NICHT, dass das Kriterium fuer einen Film erfuellt ist.
 
 | Kriterium | System | automatisch pruefbar | positiver Test | negativer Test | Grenzfall | Stand |
 |---|---|---|---|---|---|---|
-| Geschichtenverständnis | A | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Drehbuchqualität | B | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Figurenkontinuität | C | ja | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Bewegungsqualität | D | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Räumliche Korrektheit | E | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Kameraqualität | F | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Bildkomposition | F | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Umgebungsqualität | G | teilweise | fehlt | bestanden | bestanden | teilweise belegt |
-| Beleuchtung | G | teilweise | bestanden | bestanden | fehlt | teilweise belegt |
-| Audioqualität | H | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Synchronisation | H | ja | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Renderqualität | I | teilweise | fehlt | fehlt | fehlt | nicht belegt |
-| Selbstkorrektur | Q | ja | bestanden | bestanden | bestanden | vollstaendig belegt |
-| Gesamtfilmqualität | Q | teilweise | bestanden | bestanden | bestanden | vollstaendig belegt |
+| Geschichtenverständnis | A | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Drehbuchqualität | B | teilweise | bestanden | bestanden | bestanden | drei Tests, ganze Definition |
+| Figurenkontinuität | C | ja | bestanden | bestanden | bestanden | drei Tests, ganze Definition |
+| Bewegungsqualität | D | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Räumliche Korrektheit | E | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Kameraqualität | F | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Bildkomposition | F | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Umgebungsqualität | G | teilweise | fehlt | bestanden | bestanden | Tests unvollstaendig |
+| Beleuchtung | G | teilweise | bestanden | bestanden | fehlt | Tests unvollstaendig |
+| Audioqualität | H | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Synchronisation | H | ja | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
+| Renderqualität | I | teilweise | fehlt | fehlt | fehlt | kein Test |
+| Selbstkorrektur | Q | ja | bestanden | bestanden | bestanden | drei Tests, ganze Definition |
+| Gesamtfilmqualität | Q | teilweise | bestanden | bestanden | bestanden | drei Tests, Teil der Definition |
 
 ## Geschichtenverständnis (System A)
 
@@ -32,6 +32,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/kern_selbsttest.json`, `projekte/test_*/ausgabe/kern/produktionsbericht.md (Abschnitt Textabdeckung)`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Erzählt der Film die Geschichte verständlich und richtig?
+- **Decken die Tests die Definition?** teil – Getestet ist die Lückenprüfung, nicht das Verständnis selbst.
 - **Luecke:** Die Prüfung findet Auslassungen, sie beweist kein Verständnis. Verben sind ohne Grammatikanalyse nicht von Eigenschaftswörtern zu trennen; Ereignislisten zum Vergleich gibt es noch nicht.
 
 ## Drehbuchqualität (System B)
@@ -45,6 +46,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/kern_selbsttest.json`, `qa/berichte/automatik_selbsttest.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Dramaturgie: Spannungsbogen, Rhythmus, ob die Szenenaufteilung der Geschichte dient.
+- **Decken die Tests die Definition?** ganz – Die drei Tests und die übrigen Tests des Modells decken alle Teile der Definition (Sätze, Bildbereiche, Baubarkeit, Register).
 - **Luecke:** Geprüft wird die Form des Drehbuchs, nicht seine erzählerische Güte.
 
 ## Figurenkontinuität (System C)
@@ -58,6 +60,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/figuren_mimik_auftrag10.json`, `qa/berichte/selbsttest.md`, `qa/berichte/kern_lauf_test.json`
 - **Automatisch pruefbar:** ja
 - **Nur ein Mensch kann beurteilen:** Wirkt die Figur in jeder Einstellung wie dieselbe Figur (Beleuchtung, Größe, Perspektive)?
+- **Decken die Tests die Definition?** ganz – Die Definition ist die Gleichheit des Fingerabdrucks; genau das prüfen die Tests.
 - **Luecke:** Es gibt nur eine Hauptfigur; Kontinuität zwischen mehreren menschlichen Figuren und Outfit-Wechsel innerhalb eines Films sind nicht geprüft, weil es sie noch nicht gibt.
 
 ## Bewegungsqualität (System D)
@@ -71,6 +74,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/gang_auftrag11.json`, `qa/berichte/selbsttest_pruefwerkzeuge.json`, `qa/berichte/kern_selbsttest.json`, `qa/berichte/kern_lauf_test.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Wirkt die Bewegung natürlich, hat sie Gewicht, passt sie zur Figur und zum Gefühl der Szene?
+- **Decken die Tests die Definition?** teil – Getestet sind Rutschen und Weg; Anlauf, Abschluss und Übergänge zwischen Bewegungen haben keine eigene Grenze.
 - **Luecke:** Rennen hat weder Anlauf noch Schlussschritt; viele Bewegungen des Baukastens fehlen (Springen, Fallen, Aufstehen, Schleichen, Drehen, Angreifen, Ausweichen, Auftritte). Übergänge zwischen Gesten sind nicht gemessen.
 
 ## Räumliche Korrektheit (System E)
@@ -84,6 +88,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/abstand_abgleich_selbsttest.json`, `qa/berichte/kern_selbsttest.json`, `qa/berichte/kern_lauf_test.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Ist die räumliche Beziehung der Figuren im Bild verständlich?
+- **Decken die Tests die Definition?** teil – Getestet sind Plätze und Abstand; ob die Anordnung dem Text entspricht, prüft kein Test.
 - **Luecke:** Es gibt keine Stellprobe (Schritt 6 fehlt): Plätze sind je Schauplatz fest. Raumbezüge aus dem Text (vor, hinter, neben) werden erkannt, aber nicht umgesetzt. Gemessen wird mit Kästen, nicht mit dem wirklichen Umriss; Hindernisse und Tiefe sind nicht Teil der Prüfung.
 
 ## Kameraqualität (System F)
@@ -97,6 +102,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/kameramessung_auftrag12.json`, `qa/berichte/kern_selbsttest.json`, `qa/berichte/kern_lauf_test.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Ist die Kamera filmisch: Blickführung, Spannung, Wechsel der Perspektive?
+- **Decken die Tests die Definition?** teil – Getestet ist, ob die geplante Bewegung gebaut und gemessen wird; ob sie zum Inhalt passt, nur an zwei einfachen Regeln.
 - **Luecke:** Die Kameraplanung kennt nur Figuren als Ziel – keine Umgebung, kein Gegenstand, kein Detail, keine Verfolgung, kein Pull-out. Bekannte Grenze der Messung: füllt eine bewegte Figur das Bild, wird ihr Gang als Kamerasprung gemessen (kamera: nah_krampus).
 
 ## Bildkomposition (System F)
@@ -110,6 +116,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/kopfumriss_auftrag12.json`, `qa/berichte/selbsttest_pruefwerkzeuge.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Bildwirkung: Gewichtung, Tiefe, ob das Wichtige sofort zu sehen ist.
+- **Decken die Tests die Definition?** teil – Die drei Tests betreffen den Kopfumriss; Schrift, Füße und Randluft haben eigene Tests im Inventar, Bildwirkung keinen.
 - **Luecke:** Die Regie setzt in der Totale die Füße bei 87–97 % der Bildhöhe, die Szenenprüfung verlangt höchstens 78 % – ein Widerspruch zwischen zwei eigenen Regeln, den erst die einheitlichen Befunde sichtbar gemacht haben (Auftrag 13). Offen: nah auf ein Monster mit Hörnern.
 
 ## Umgebungsqualität (System G)
@@ -123,6 +130,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/umgebung_auftrag12.md`, `qa/berichte/umgebung_unveraendert.json`, `qa/berichte/kern_selbsttest.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Stimmung und Glaubwürdigkeit; ob ein Effekt stört oder hilft.
+- **Decken die Tests die Definition?** teil – Kein Test mit Sollwert für die sichtbare Bewegung.
 - **Luecke:** Ein positiver Testfall fehlt: die Sichtbarkeit der Eigenbewegung steht in Messberichten (qa/berichte/umgebung_auftrag12.md), nicht in einem Test mit Sollwert. Wetter gibt es nur als vier feste Arten; Nebel, Rauch, Wind als eigene Ereignisse, Wetterwechsel innerhalb einer Szene und 'in der Ferne' fehlen. Die sichtbar bewegte Nebel-Probe (probe12) ist nicht freigegeben; im Standard 'voll' ist die Nebelbewegung mit 0,0 % nicht sichtbar.
 
 ## Beleuchtung (System G)
@@ -136,6 +144,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/selbsttest.md`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Wirkt das Licht stimmig und unheimlich; stimmt die Richtung von Licht und Schatten?
+- **Decken die Tests die Definition?** teil – Getestet ist nur, ob eine Lichtstimmung gesetzt und einheitlich ist; Plausibilität hat keine Grenze.
 - **Luecke:** Es gibt keine eigene Lichtplanung: das Licht ist fest im Schauplatz verbaut. Tageszeit aus dem Text ('abends') hat keine Wirkung. Ein Grenzfall-Test fehlt, weil es keine messbare Grenze für Plausibilität gibt.
 
 ## Audioqualität (System H)
@@ -149,6 +158,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/selbsttest_pruefwerkzeuge.json`, `qa/berichte/kette_test_kette_audio.json`, `docs/hoerpruefung/`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Hörprüfung: Klang der Stimme, Mischung, ob Geräusche glaubwürdig klingen. Bisher von niemandem durchgeführt.
+- **Decken die Tests die Definition?** teil – Getestet ist, ob jedes Geräusch vorhanden ist; Lautheit, Spitzenpegel und Verständlichkeit haben keinen Testfall mit eingebautem Fehler.
 - **Luecke:** Kein Mensch hat je einen Ton dieses Studios gehört. Lautheit und Pegel haben keine eigenen Testfälle mit eingebautem Fehler. Dialoge, mehrere Stimmen und fertige Musik gibt es nicht (ein errechnetes Musikbett).
 
 ## Synchronisation (System H)
@@ -162,6 +172,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/selbsttest_pruefwerkzeuge.json`, `qa/berichte/kern_selbsttest.json`
 - **Automatisch pruefbar:** ja
 - **Nur ein Mensch kann beurteilen:** Wirkt der Ton im Zusammenhang synchron (Hörprüfung am Video)?
+- **Decken die Tests die Definition?** teil – Getestet sind die Schritt-Töne; die Untertitel-Zeiten und Geräusche ohne Fußkontakt nicht.
 - **Luecke:** Landegeräusche und Geräusche von Gesten (Kette, Flügel) werden nicht gegen die Bewegung geprüft, nur Fußkontakte. Lippen gibt es nicht (Erzähler aus dem Off).
 
 ## Renderqualität (System I)
@@ -175,6 +186,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/kette_test_kette_bildfolge.json`, `qa/berichte/kette_test_kette_metrik.json`, `projekte/test_kette/ausgabe/video_test.mp4`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Sichtprüfung auf Bildfehler (Flimmern, Kanten, Farbbänder) am Zielgerät.
+- **Decken die Tests die Definition?** teil – Kein Testfall.
 - **Luecke:** Es gibt KEINEN Testfall für dieses Kriterium: qa/bildfolge_pruefen.py hat keinen Selbsttest mit eingebautem Fehler (fehlendes Bild, ungewolltes Schwarzbild), und das Format wird nur an fertigen Videos gemessen, nicht gegen einen Sollwert getestet. Der Nachweis sind die gemessenen Testvideos. Gerendert wurden bisher zwei 30-s-Filme und Testsequenzen bis 15 s; kein Film in Ziellänge.
 
 ## Selbstkorrektur (System Q)
@@ -188,6 +200,7 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/selbstkorrektur_selbsttest.json`, `qa/berichte/kern_selbsttest.json`
 - **Automatisch pruefbar:** ja
 - **Nur ein Mensch kann beurteilen:** –
+- **Decken die Tests die Definition?** ganz – Jeder Teil der Definition hat einen Testfall (lösen, zurücknehmen, nicht pendeln, Unlösbares melden, Sperre bei offenem Fehler).
 - **Luecke:** Korrigiert wird nur der Bildausschnitt. Fehler der Bewegung, des Raums, des Tons und des Textverständnisses werden gemeldet, nicht behoben. Die Ursache steht erst seit Auftrag 13 im Befund (Feld 'ursache') und wird noch von keiner Korrektur benutzt.
 
 ## Gesamtfilmqualität (System Q)
@@ -201,4 +214,5 @@ Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium 
 - **Nachweis:** `qa/berichte/kern_selbsttest.json`, `qa/berichte/kern_lauf_test.json`, `projekte/test_*/ausgabe/kern/protokoll.json`
 - **Automatisch pruefbar:** teilweise
 - **Nur ein Mensch kann beurteilen:** Die Endabnahme selbst: Wirkt das Video wie eine professionell produzierte Horror-Animation?
+- **Decken die Tests die Definition?** teil – Getestet ist die Berechnung des Urteils; die menschliche Abnahme kann kein Test ersetzen, und kein Film hat alle Schritte durchlaufen.
 - **Luecke:** Noch kein Film hat alle Schritte in der neuen Steuerung durchlaufen (13–19 sind nicht angebunden). Keine Sicht- oder Hörprüfung durch einen Menschen ist dokumentiert.

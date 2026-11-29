@@ -1,6 +1,6 @@
 {
  "format": "qualitaetsmatrix/1",
- "hinweis": "Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium nennt Definition, Messmethode, Grenze, je einen positiven, negativen und Grenzfall-Test und den Nachweis. Die Testverweise ('suite: Testname') werden von qa/qualitaetsmatrix_pruefen.py gegen das Testinventar geprüft – ein Verweis auf einen Test, den es nicht gibt oder der nicht besteht, lässt die Prüfung scheitern. null = dieser Test fehlt noch (im Feld 'luecke' begründet). 'automatisch' sagt, wie weit ein Programm das Kriterium beurteilen kann; 'mensch' nennt, was nur ein Mensch am fertigen Video beurteilen kann. Grenzen mit dem Zusatz 'vorlaeufig' sind gesetzt, aber nicht an Zuschauern kalibriert.",
+ "hinweis": "Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium nennt Definition, Messmethode, Grenze, je einen positiven, negativen und Grenzfall-Test und den Nachweis. Die Testverweise ('suite: Testname') werden von qa/qualitaetsmatrix_pruefen.py gegen das Testinventar geprüft – ein Verweis auf einen Test, den es nicht gibt oder der nicht besteht, lässt die Prüfung scheitern. null = dieser Test fehlt noch (im Feld 'luecke' begründet). 'automatisch' sagt, wie weit ein Programm das Kriterium beurteilen kann; 'mensch' nennt, was nur ein Mensch am fertigen Video beurteilen kann. Grenzen mit dem Zusatz 'vorlaeufig' sind gesetzt, aber nicht an Zuschauern kalibriert. 'tests_decken' sagt, ob die drei Testfälle die ganze Definition abdecken ('ganz') oder nur einen Teil ('teil'); der Grund steht in 'tests_decken_grund'.",
  "kriterien": [
   {
    "id": "geschichtenverstaendnis",
@@ -18,7 +18,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Erzählt der Film die Geschichte verständlich und richtig?",
-   "luecke": "Die Prüfung findet Auslassungen, sie beweist kein Verständnis. Verben sind ohne Grammatikanalyse nicht von Eigenschaftswörtern zu trennen; Ereignislisten zum Vergleich gibt es noch nicht."
+   "luecke": "Die Prüfung findet Auslassungen, sie beweist kein Verständnis. Verben sind ohne Grammatikanalyse nicht von Eigenschaftswörtern zu trennen; Ereignislisten zum Vergleich gibt es noch nicht.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet ist die Lückenprüfung, nicht das Verständnis selbst."
   },
   {
    "id": "drehbuch",
@@ -36,7 +38,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Dramaturgie: Spannungsbogen, Rhythmus, ob die Szenenaufteilung der Geschichte dient.",
-   "luecke": "Geprüft wird die Form des Drehbuchs, nicht seine erzählerische Güte."
+   "luecke": "Geprüft wird die Form des Drehbuchs, nicht seine erzählerische Güte.",
+   "tests_decken": "ganz",
+   "tests_decken_grund": "Die drei Tests und die übrigen Tests des Modells decken alle Teile der Definition (Sätze, Bildbereiche, Baubarkeit, Register)."
   },
   {
    "id": "figurenkontinuitaet",
@@ -55,7 +59,9 @@
    ],
    "automatisch": "ja",
    "mensch": "Wirkt die Figur in jeder Einstellung wie dieselbe Figur (Beleuchtung, Größe, Perspektive)?",
-   "luecke": "Es gibt nur eine Hauptfigur; Kontinuität zwischen mehreren menschlichen Figuren und Outfit-Wechsel innerhalb eines Films sind nicht geprüft, weil es sie noch nicht gibt."
+   "luecke": "Es gibt nur eine Hauptfigur; Kontinuität zwischen mehreren menschlichen Figuren und Outfit-Wechsel innerhalb eines Films sind nicht geprüft, weil es sie noch nicht gibt.",
+   "tests_decken": "ganz",
+   "tests_decken_grund": "Die Definition ist die Gleichheit des Fingerabdrucks; genau das prüfen die Tests."
   },
   {
    "id": "bewegung",
@@ -75,7 +81,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Wirkt die Bewegung natürlich, hat sie Gewicht, passt sie zur Figur und zum Gefühl der Szene?",
-   "luecke": "Rennen hat weder Anlauf noch Schlussschritt; viele Bewegungen des Baukastens fehlen (Springen, Fallen, Aufstehen, Schleichen, Drehen, Angreifen, Ausweichen, Auftritte). Übergänge zwischen Gesten sind nicht gemessen."
+   "luecke": "Rennen hat weder Anlauf noch Schlussschritt; viele Bewegungen des Baukastens fehlen (Springen, Fallen, Aufstehen, Schleichen, Drehen, Angreifen, Ausweichen, Auftritte). Übergänge zwischen Gesten sind nicht gemessen.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet sind Rutschen und Weg; Anlauf, Abschluss und Übergänge zwischen Bewegungen haben keine eigene Grenze."
   },
   {
    "id": "raum",
@@ -94,7 +102,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Ist die räumliche Beziehung der Figuren im Bild verständlich?",
-   "luecke": "Es gibt keine Stellprobe (Schritt 6 fehlt): Plätze sind je Schauplatz fest. Raumbezüge aus dem Text (vor, hinter, neben) werden erkannt, aber nicht umgesetzt. Gemessen wird mit Kästen, nicht mit dem wirklichen Umriss; Hindernisse und Tiefe sind nicht Teil der Prüfung."
+   "luecke": "Es gibt keine Stellprobe (Schritt 6 fehlt): Plätze sind je Schauplatz fest. Raumbezüge aus dem Text (vor, hinter, neben) werden erkannt, aber nicht umgesetzt. Gemessen wird mit Kästen, nicht mit dem wirklichen Umriss; Hindernisse und Tiefe sind nicht Teil der Prüfung.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet sind Plätze und Abstand; ob die Anordnung dem Text entspricht, prüft kein Test."
   },
   {
    "id": "kamera",
@@ -113,7 +123,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Ist die Kamera filmisch: Blickführung, Spannung, Wechsel der Perspektive?",
-   "luecke": "Die Kameraplanung kennt nur Figuren als Ziel – keine Umgebung, kein Gegenstand, kein Detail, keine Verfolgung, kein Pull-out. Bekannte Grenze der Messung: füllt eine bewegte Figur das Bild, wird ihr Gang als Kamerasprung gemessen (kamera: nah_krampus)."
+   "luecke": "Die Kameraplanung kennt nur Figuren als Ziel – keine Umgebung, kein Gegenstand, kein Detail, keine Verfolgung, kein Pull-out. Bekannte Grenze der Messung: füllt eine bewegte Figur das Bild, wird ihr Gang als Kamerasprung gemessen (kamera: nah_krampus).",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet ist, ob die geplante Bewegung gebaut und gemessen wird; ob sie zum Inhalt passt, nur an zwei einfachen Regeln."
   },
   {
    "id": "bildkomposition",
@@ -131,7 +143,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Bildwirkung: Gewichtung, Tiefe, ob das Wichtige sofort zu sehen ist.",
-   "luecke": "Die Regie setzt in der Totale die Füße bei 87–97 % der Bildhöhe, die Szenenprüfung verlangt höchstens 78 % – ein Widerspruch zwischen zwei eigenen Regeln, den erst die einheitlichen Befunde sichtbar gemacht haben (Auftrag 13). Offen: nah auf ein Monster mit Hörnern."
+   "luecke": "Die Regie setzt in der Totale die Füße bei 87–97 % der Bildhöhe, die Szenenprüfung verlangt höchstens 78 % – ein Widerspruch zwischen zwei eigenen Regeln, den erst die einheitlichen Befunde sichtbar gemacht haben (Auftrag 13). Offen: nah auf ein Monster mit Hörnern.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Die drei Tests betreffen den Kopfumriss; Schrift, Füße und Randluft haben eigene Tests im Inventar, Bildwirkung keinen."
   },
   {
    "id": "umgebung",
@@ -150,7 +164,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Stimmung und Glaubwürdigkeit; ob ein Effekt stört oder hilft.",
-   "luecke": "Ein positiver Testfall fehlt: die Sichtbarkeit der Eigenbewegung steht in Messberichten (qa/berichte/umgebung_auftrag12.md), nicht in einem Test mit Sollwert. Wetter gibt es nur als vier feste Arten; Nebel, Rauch, Wind als eigene Ereignisse, Wetterwechsel innerhalb einer Szene und 'in der Ferne' fehlen. Die sichtbar bewegte Nebel-Probe (probe12) ist nicht freigegeben; im Standard 'voll' ist die Nebelbewegung mit 0,0 % nicht sichtbar."
+   "luecke": "Ein positiver Testfall fehlt: die Sichtbarkeit der Eigenbewegung steht in Messberichten (qa/berichte/umgebung_auftrag12.md), nicht in einem Test mit Sollwert. Wetter gibt es nur als vier feste Arten; Nebel, Rauch, Wind als eigene Ereignisse, Wetterwechsel innerhalb einer Szene und 'in der Ferne' fehlen. Die sichtbar bewegte Nebel-Probe (probe12) ist nicht freigegeben; im Standard 'voll' ist die Nebelbewegung mit 0,0 % nicht sichtbar.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Kein Test mit Sollwert für die sichtbare Bewegung."
   },
   {
    "id": "beleuchtung",
@@ -167,7 +183,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Wirkt das Licht stimmig und unheimlich; stimmt die Richtung von Licht und Schatten?",
-   "luecke": "Es gibt keine eigene Lichtplanung: das Licht ist fest im Schauplatz verbaut. Tageszeit aus dem Text ('abends') hat keine Wirkung. Ein Grenzfall-Test fehlt, weil es keine messbare Grenze für Plausibilität gibt."
+   "luecke": "Es gibt keine eigene Lichtplanung: das Licht ist fest im Schauplatz verbaut. Tageszeit aus dem Text ('abends') hat keine Wirkung. Ein Grenzfall-Test fehlt, weil es keine messbare Grenze für Plausibilität gibt.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet ist nur, ob eine Lichtstimmung gesetzt und einheitlich ist; Plausibilität hat keine Grenze."
   },
   {
    "id": "audio",
@@ -186,7 +204,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Hörprüfung: Klang der Stimme, Mischung, ob Geräusche glaubwürdig klingen. Bisher von niemandem durchgeführt.",
-   "luecke": "Kein Mensch hat je einen Ton dieses Studios gehört. Lautheit und Pegel haben keine eigenen Testfälle mit eingebautem Fehler. Dialoge, mehrere Stimmen und fertige Musik gibt es nicht (ein errechnetes Musikbett)."
+   "luecke": "Kein Mensch hat je einen Ton dieses Studios gehört. Lautheit und Pegel haben keine eigenen Testfälle mit eingebautem Fehler. Dialoge, mehrere Stimmen und fertige Musik gibt es nicht (ein errechnetes Musikbett).",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet ist, ob jedes Geräusch vorhanden ist; Lautheit, Spitzenpegel und Verständlichkeit haben keinen Testfall mit eingebautem Fehler."
   },
   {
    "id": "synchronisation",
@@ -204,7 +224,9 @@
    ],
    "automatisch": "ja",
    "mensch": "Wirkt der Ton im Zusammenhang synchron (Hörprüfung am Video)?",
-   "luecke": "Landegeräusche und Geräusche von Gesten (Kette, Flügel) werden nicht gegen die Bewegung geprüft, nur Fußkontakte. Lippen gibt es nicht (Erzähler aus dem Off)."
+   "luecke": "Landegeräusche und Geräusche von Gesten (Kette, Flügel) werden nicht gegen die Bewegung geprüft, nur Fußkontakte. Lippen gibt es nicht (Erzähler aus dem Off).",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet sind die Schritt-Töne; die Untertitel-Zeiten und Geräusche ohne Fußkontakt nicht."
   },
   {
    "id": "render",
@@ -223,7 +245,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Sichtprüfung auf Bildfehler (Flimmern, Kanten, Farbbänder) am Zielgerät.",
-   "luecke": "Es gibt KEINEN Testfall für dieses Kriterium: qa/bildfolge_pruefen.py hat keinen Selbsttest mit eingebautem Fehler (fehlendes Bild, ungewolltes Schwarzbild), und das Format wird nur an fertigen Videos gemessen, nicht gegen einen Sollwert getestet. Der Nachweis sind die gemessenen Testvideos. Gerendert wurden bisher zwei 30-s-Filme und Testsequenzen bis 15 s; kein Film in Ziellänge."
+   "luecke": "Es gibt KEINEN Testfall für dieses Kriterium: qa/bildfolge_pruefen.py hat keinen Selbsttest mit eingebautem Fehler (fehlendes Bild, ungewolltes Schwarzbild), und das Format wird nur an fertigen Videos gemessen, nicht gegen einen Sollwert getestet. Der Nachweis sind die gemessenen Testvideos. Gerendert wurden bisher zwei 30-s-Filme und Testsequenzen bis 15 s; kein Film in Ziellänge.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Kein Testfall."
   },
   {
    "id": "selbstkorrektur",
@@ -241,7 +265,9 @@
    ],
    "automatisch": "ja",
    "mensch": "–",
-   "luecke": "Korrigiert wird nur der Bildausschnitt. Fehler der Bewegung, des Raums, des Tons und des Textverständnisses werden gemeldet, nicht behoben. Die Ursache steht erst seit Auftrag 13 im Befund (Feld 'ursache') und wird noch von keiner Korrektur benutzt."
+   "luecke": "Korrigiert wird nur der Bildausschnitt. Fehler der Bewegung, des Raums, des Tons und des Textverständnisses werden gemeldet, nicht behoben. Die Ursache steht erst seit Auftrag 13 im Befund (Feld 'ursache') und wird noch von keiner Korrektur benutzt.",
+   "tests_decken": "ganz",
+   "tests_decken_grund": "Jeder Teil der Definition hat einen Testfall (lösen, zurücknehmen, nicht pendeln, Unlösbares melden, Sperre bei offenem Fehler)."
   },
   {
    "id": "gesamtfilm",
@@ -260,7 +286,9 @@
    ],
    "automatisch": "teilweise",
    "mensch": "Die Endabnahme selbst: Wirkt das Video wie eine professionell produzierte Horror-Animation?",
-   "luecke": "Noch kein Film hat alle Schritte in der neuen Steuerung durchlaufen (13–19 sind nicht angebunden). Keine Sicht- oder Hörprüfung durch einen Menschen ist dokumentiert."
+   "luecke": "Noch kein Film hat alle Schritte in der neuen Steuerung durchlaufen (13–19 sind nicht angebunden). Keine Sicht- oder Hörprüfung durch einen Menschen ist dokumentiert.",
+   "tests_decken": "teil",
+   "tests_decken_grund": "Getestet ist die Berechnung des Urteils; die menschliche Abnahme kann kein Test ersetzen, und kein Film hat alle Schritte durchlaufen."
   }
  ]
 }

@@ -9,7 +9,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   },
   {
@@ -21,7 +21,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, ganze Definition",
    "automatisch": "teilweise"
   },
   {
@@ -33,7 +33,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, ganze Definition",
    "automatisch": "ja"
   },
   {
@@ -45,7 +45,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   },
   {
@@ -57,7 +57,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   },
   {
@@ -69,7 +69,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   },
   {
@@ -81,7 +81,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   },
   {
@@ -93,7 +93,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "teilweise belegt",
+   "stand": "Tests unvollstaendig",
    "automatisch": "teilweise"
   },
   {
@@ -105,7 +105,7 @@
     "negativ": "bestanden",
     "grenzfall": "fehlt"
    },
-   "stand": "teilweise belegt",
+   "stand": "Tests unvollstaendig",
    "automatisch": "teilweise"
   },
   {
@@ -117,7 +117,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   },
   {
@@ -129,7 +129,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "ja"
   },
   {
@@ -141,7 +141,7 @@
     "negativ": "fehlt",
     "grenzfall": "fehlt"
    },
-   "stand": "nicht belegt",
+   "stand": "kein Test",
    "automatisch": "teilweise"
   },
   {
@@ -153,7 +153,7 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, ganze Definition",
    "automatisch": "ja"
   },
   {
@@ -165,14 +165,15 @@
     "negativ": "bestanden",
     "grenzfall": "bestanden"
    },
-   "stand": "vollstaendig belegt",
+   "stand": "drei Tests, Teil der Definition",
    "automatisch": "teilweise"
   }
  ],
  "zaehlung": {
-  "vollstaendig belegt": 11,
-  "teilweise belegt": 2,
-  "nicht belegt": 1
+  "drei Tests, ganze Definition": 3,
+  "drei Tests, Teil der Definition": 8,
+  "Tests unvollstaendig": 2,
+  "kein Test": 1
  },
  "fehler": []
 }

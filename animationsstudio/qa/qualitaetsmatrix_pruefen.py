@@ -9,7 +9,11 @@ Die Matrix (qa/qualitaetsmatrix.json) nennt je Kriterium einen positiven, einen 
   - jeder genannte Test steht im Testinventar (qa/berichte/testinventar.json, also im letzten Protokoll seines Skripts) UND ist dort
     bestanden;
   - ein fehlender Test (null) ist nur erlaubt, wenn das Feld "luecke" ihn begruendet.
-Ausgabe je Kriterium: "vollstaendig belegt" (alle drei Tests vorhanden und bestanden), "teilweise belegt" oder "nicht belegt".
+Ausgabe je Kriterium – vier Staende, damit "drei Tests vorhanden" nicht wie "Kriterium erfuellt" klingt:
+    "drei Tests, ganze Definition"    alle drei Tests vorhanden und bestanden, und sie decken die ganze Definition ("tests_decken": "ganz")
+    "drei Tests, Teil der Definition" alle drei vorhanden und bestanden, aber sie pruefen nur einen Teil dessen, was die Definition verlangt
+    "Tests unvollstaendig"            ein oder zwei der drei Tests fehlen
+    "kein Test"
 """
 import json
 import os
@@ -17,7 +21,8 @@ import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HIER, "berichte")
-PFLICHT = ("id", "name", "system", "definition", "messung", "grenze", "nachweis", "automatisch", "mensch", "luecke")
+PFLICHT = ("id", "name", "system", "definition", "messung", "grenze", "nachweis", "automatisch", "mensch", "luecke", "tests_decken", "tests_decken_grund")
+STAENDE = ("drei Tests, ganze Definition", "drei Tests, Teil der Definition", "Tests unvollstaendig", "kein Test")
 ARTEN = ("positiv", "negativ", "grenzfall")
 
 
@@ -48,14 +53,17 @@ def main():
             else:
                 tests[art] = "bestanden"
         n = sum(v == "bestanden" for v in tests.values())
-        stand = "vollstaendig belegt" if n == 3 else ("teilweise belegt" if n else "nicht belegt")
+        if k.get("tests_decken") not in ("ganz", "teil"):
+            fehler.append(f"{k.get('id')}: 'tests_decken' muss ganz oder teil sein")
+        stand = (STAENDE[0] if k.get("tests_decken") == "ganz" else STAENDE[1]) if n == 3 else (STAENDE[2] if n else STAENDE[3])
         out.append({"id": k["id"], "name": k["name"], "system": k["system"], "tests": tests, "stand": stand, "automatisch": k.get("automatisch")})
         zeilen.append(k)
-    zahl = {s: sum(o["stand"] == s for o in out) for s in ("vollstaendig belegt", "teilweise belegt", "nicht belegt")}
+    zahl = {s: sum(o["stand"] == s for o in out) for s in STAENDE}
     json.dump({"kriterien": out, "zaehlung": zahl, "fehler": fehler}, open(os.path.join(B, "qualitaetsmatrix.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     z = ["# Qualitaetsmatrix", "", matrix["hinweis"], "",
-         f"**{len(out)} Kriterien: {zahl['vollstaendig belegt']} vollstaendig belegt, {zahl['teilweise belegt']} teilweise, {zahl['nicht belegt']} nicht belegt.** "
-         "„Belegt“ heisst: der genannte Testfall steht im letzten Testprotokoll und ist bestanden. Es heisst NICHT, dass das Kriterium fuer einen Film erfuellt ist.", "",
+         f"**{len(out)} Kriterien: {zahl[STAENDE[0]] + zahl[STAENDE[1]]} haben alle drei Testfaelle – bei {zahl[STAENDE[0]]} davon decken sie die ganze Definition, bei {zahl[STAENDE[1]]} "
+         f"nur einen Teil; bei {zahl[STAENDE[2]]} fehlen Testfaelle, {zahl[STAENDE[3]]} hat keinen.** Ein vorhandener, bestandener Testfall heisst NICHT, dass das Kriterium "
+         "fuer einen Film erfuellt ist.", "",
          "| Kriterium | System | automatisch pruefbar | positiver Test | negativer Test | Grenzfall | Stand |", "|---|---|---|---|---|---|---|"]
     for k, o in zip(zeilen, out):
         z.append(f"| {k['name']} | {k['system']} | {k['automatisch']} | {o['tests']['positiv']} | {o['tests']['negativ']} | {o['tests']['grenzfall']} | {o['stand']} |")
@@ -64,14 +72,14 @@ def main():
         for art, titel in zip(ARTEN, ("Positiver Test", "Negativer Test", "Grenzfall")):
             z.append(f"- **{titel}:** " + (f"`{k[art]}` – {o['tests'][art]}" if k.get(art) else "fehlt"))
         z += [f"- **Nachweis:** {', '.join('`' + n + '`' for n in k['nachweis'])}", f"- **Automatisch pruefbar:** {k['automatisch']}", f"- **Nur ein Mensch kann beurteilen:** {k['mensch']}",
-              f"- **Luecke:** {k['luecke']}"]
+              f"- **Decken die Tests die Definition?** {k['tests_decken']} – {k['tests_decken_grund']}", f"- **Luecke:** {k['luecke']}"]
     if fehler:
         z += ["", "## Fehler in der Matrix", ""] + [f"- {f}" for f in fehler]
     open(os.path.join(B, "qualitaetsmatrix.md"), "w", encoding="utf-8").write("\n".join(z) + "\n")
     for f in fehler:
         print("  FEHLER ", f)
-    print(f"QUALITAETSMATRIX {len(out)} Kriterien: {zahl['vollstaendig belegt']} vollstaendig belegt, {zahl['teilweise belegt']} teilweise, {zahl['nicht belegt']} nicht belegt; "
-          f"{len(fehler)} falsche Verweise")
+    print(f"QUALITAETSMATRIX {len(out)} Kriterien: {zahl[STAENDE[0]]} mit drei Tests fuer die ganze Definition, {zahl[STAENDE[1]]} fuer einen Teil, "
+          f"{zahl[STAENDE[2]]} unvollstaendig, {zahl[STAENDE[3]]} ohne Test; {len(fehler)} falsche Verweise")
     return 1 if fehler else 0
 
 

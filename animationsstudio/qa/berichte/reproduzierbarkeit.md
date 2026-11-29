@@ -1,10 +1,10 @@
 # Reproduzierbarkeit der Testlaeufe (Auftrag 12)
 
-Erzeugt von `qa/reproduzierbarkeit.py` aus zwei vollstaendigen Laeufen von `qa/alle_tests.py` (2026-11-29 19:12:26 und 2026-11-29 19:20:18).
+Erzeugt von `qa/reproduzierbarkeit.py` aus zwei vollstaendigen Laeufen von `qa/alle_tests.py` (2026-11-29 20:37:04 und 2026-11-29 20:50:59).
 
-Ergebnis: **beide Laeufe liefern fuer jeden der 373 Testfaelle dasselbe Ergebnis**.
+Ergebnis: **ABWEICHUNG**.
 
-| Skript | Faelle lauf1 | Faelle lauf2 | bestanden lauf1 | bestanden lauf2 | jeder Fall gleich |
+| Skript | Faelle a13_lauf1 | Faelle a13_lauf2 | bestanden a13_lauf1 | bestanden a13_lauf2 | jeder Fall gleich |
 |---|---|---|---|---|---|
 | 05 | 31 | 31 | 31 | 31 | ja |
 | 09 | 26 | 26 | 26 | 26 | ja |
@@ -20,10 +20,12 @@ Ergebnis: **beide Laeufe liefern fuer jeden der 373 Testfaelle dasselbe Ergebnis
 | kamera | 22 | 22 | 21 | 21 | ja |
 | a10demo | 17 | 17 | 17 | 17 | ja |
 | abstand | 19 | 19 | 19 | 19 | ja |
+| kern | 115 | 115 | 115 | 115 | ja |
+| kernlauf | 25 | 25 | 25 | 25 | ja |
 
 ## Schritte des Testlaufs
 
-| Schritt | Art | lauf1 | lauf2 | gleich |
+| Schritt | Art | a13_lauf1 | a13_lauf2 | gleich |
 |---|---|---|---|---|
 | 05 Szenenpruefung, 30 eingebaute Fehler | test | 30 von 30 | 30 von 30 | ja |
 | 09 Figuren, Mimik, Gesten, Fingerabdruecke | test | 26 von 26 | 26 von 26 | ja |
@@ -40,7 +42,10 @@ Ergebnis: **beide Laeufe liefern fuer jeden der 373 Testfaelle dasselbe Ergebnis
 | Selbstkorrektur | test | 29 von 29 | 29 von 29 | ja |
 | Produktionskette (Bausteine) | test | 18 von 18 | 18 von 18 | ja |
 | Stilprofile = Messdaten | test | 3 von 3 | 3 von 3 | ja |
-| Testinventar | auswertung | TESTINVENTAR 373 Faelle, 174 Regeln, 60 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0 | TESTINVENTAR 373 Faelle, 174 Regeln, 60 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0 | ja |
+| Kern: Fundament – Modell, Register, Adapter, Tore (Auftrag 13) | test | 115 von 115 | 115 von 115 | ja |
+| Kern: Steuerung mit echtem Bau, Geschichten A und C (Auftrag 13) | test | 25 von 25 | 25 von 25 | ja |
+| Testinventar | auswertung | TESTINVENTAR 513 Faelle, 259 Regeln, 108 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0 | TESTINVENTAR 513 Faelle, 259 Regeln, 108 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0 | ja |
+| Qualitaetsmatrix (Verweise auf Testfaelle pruefen) | auswertung | QUALITAETSMATRIX 14 Kriterien: 11 vollstaendig belegt, 2 teilweise, 1 nicht belegt; 0 falsche Verweise oder fehlende Fel | QUALITAETSMATRIX 14 Kriterien: 3 mit drei Tests fuer die ganze Definition, 8 fuer einen Teil, 2 unvollstaendig, 1 ohne T | **nein** |
 
 ## Dateien, die jeder Lauf neu schreibt (Pruefsumme MD5)
 
@@ -61,4 +66,6 @@ Gleich = Byte fuer Byte dieselbe Datei. Verschieden heisst nicht falsch: manche 
 | `qa/berichte/gang_auftrag11.json` | ja |
 | `qa/berichte/figuren_mimik_auftrag10.json` | ja |
 | `qa/berichte/a10_demo_wiederholung_a12.json` | ja |
-| `qa/berichte/testinventar.json` | nein |
+| `qa/berichte/testinventar.json` | ja |
+| `qa/berichte/kern_selbsttest.json` | ja |
+| `qa/berichte/kern_lauf_test.json` | ja |
