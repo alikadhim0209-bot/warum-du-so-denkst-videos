@@ -25,3 +25,5 @@ projekte/*/ausgabe/produktion/ton.wav
 projekte/*/ausgabe/produktion/video*.mp4
 # Testsequenz "deutlich": die Stimme ist eine Kopie aus projekte/test_kette (gleicher Sprechtext)
 projekte/test_kette_deutlich/ausgabe/produktion/stimme.wav
+# Kameraproben (Auftrag 12): die Einzelbilder lassen sich mit skripte/18_kameraproben.py neu erzeugen, im Repository liegen nur die Clips
+qa/kameraproben/_bilder/

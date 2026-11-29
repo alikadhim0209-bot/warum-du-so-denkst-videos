@@ -1,0 +1,443 @@
+{
+ "urteil": "durchgefallen",
+ "fehler": 1,
+ "hinweise": 16,
+ "regeln": {
+  "anschnitt_stehend": "FEHLER",
+  "anschnitt_auftritt": "HINWEIS",
+  "anschnitt_grossaufnahme": "OK",
+  "schrift_auge": "FEHLER",
+  "schrift_kopf": "HINWEIS",
+  "rutschen": "FEHLER",
+  "rutschen_ausserhalb": "HINWEIS",
+  "kopffreiheit": "HINWEIS",
+  "randluft": "HINWEIS",
+  "silhouette": "HINWEIS",
+  "tempo": "HINWEIS",
+  "ruck": "HINWEIS",
+  "eintauchen": "FEHLER",
+  "eintauchen_ausserhalb": "HINWEIS",
+  "schweben": "HINWEIS",
+  "mimik_starr": "HINWEIS",
+  "fuesse_angeschnitten": "HINWEIS",
+  "gesicht_verdeckt": "HINWEIS",
+  "kontakt_ton_hinweis": "HINWEIS",
+  "kontakt_ton": "FEHLER",
+  "kopfumriss_stehend": "FEHLER",
+  "kopfumriss_auftritt": "HINWEIS",
+  "kopfumriss_grossaufnahme": "OK",
+  "kontakt_ton_doppelt": "FEHLER",
+  "kontakt_ton_fehlt": "FEHLER",
+  "kontakt_ton_fehlt_rand": "HINWEIS"
+ },
+ "einstellungen": [
+  {
+   "szene": "sz01",
+   "von_s": 0.0,
+   "bis_s": 2.83,
+   "dauer_s": 2.83,
+   "bildhoehe_m": [
+    4.1474,
+    3.8422
+   ],
+   "zoom_pro_s_pct": 2.7,
+   "wackler": 0
+  },
+  {
+   "szene": "sz01",
+   "von_s": 3.23,
+   "bis_s": 7.2,
+   "dauer_s": 3.97,
+   "bildhoehe_m": [
+    3.413,
+    3.413
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz01",
+   "von_s": 7.63,
+   "bis_s": 8.87,
+   "dauer_s": 1.23,
+   "bildhoehe_m": [
+    3.0333,
+    3.0333
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz01",
+   "von_s": 9.33,
+   "bis_s": 14.17,
+   "dauer_s": 4.83,
+   "bildhoehe_m": [
+    1.5971,
+    1.4087
+   ],
+   "zoom_pro_s_pct": 2.6,
+   "wackler": 0
+  }
+ ],
+ "funde": [
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.6,
+   "bis_s": 3.63,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Klauen_L",
+    "aenderung_bildbreite_je_bild": 0.032
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.63,
+   "bis_s": 3.67,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Klauen_L",
+    "bildbreite_je_bild": 0.064
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.7,
+   "bis_s": 3.77,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Klauen_L",
+    "aenderung_bildbreite_je_bild": 0.061
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.73,
+   "bis_s": 3.8,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Klauen_L",
+    "bildbreite_je_bild": 0.059
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.8,
+   "bis_s": 3.87,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Klauen_L",
+    "aenderung_bildbreite_je_bild": 0.053
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.87,
+   "bis_s": 3.93,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Klauen_L",
+    "bildbreite_je_bild": 0.058
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 3.93,
+   "bis_s": 4.0,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Klauen_L",
+    "aenderung_bildbreite_je_bild": 0.049
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 4.0,
+   "bis_s": 4.07,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Klauen_L",
+    "bildbreite_je_bild": 0.056
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 4.1,
+   "bis_s": 4.13,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Klauen_L",
+    "aenderung_bildbreite_je_bild": 0.04
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schrift",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 7.43,
+   "bis_s": 8.03,
+   "bilder": 18,
+   "spitze": {
+    "teil": "Kopf",
+    "schrift": "Untertitel",
+    "ueberdeckt": 0.37
+   },
+   "regel": "schrift_kopf",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "fuesse_angeschnitten",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 7.63,
+   "bis_s": 8.87,
+   "bilder": 37,
+   "regel": "fuesse_angeschnitten",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "kopfumriss",
+   "szene": "sz01",
+   "figur": "RG_Krampus",
+   "von_s": 7.63,
+   "bis_s": 8.87,
+   "bilder": 37,
+   "rand": [
+    "rechts"
+   ],
+   "teil": "Ohr_L",
+   "ueberstand_px": 33.1,
+   "figur_bewegt_sich": false,
+   "grossaufnahme": false,
+   "regel": "kopfumriss_stehend",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 8.0,
+   "bis_s": 8.07,
+   "bilder": 2,
+   "spitze": {
+    "teil": "Hand_L",
+    "aenderung_bildbreite_je_bild": 0.156
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 8.0,
+   "bis_s": 8.03,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Hand_L",
+    "bildbreite_je_bild": 0.155
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schrift",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 8.77,
+   "bis_s": 9.03,
+   "bilder": 8,
+   "spitze": {
+    "teil": "Kopf",
+    "schrift": "Untertitel",
+    "ueberdeckt": 0.37
+   },
+   "regel": "schrift_kopf",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 9.67,
+   "bis_s": 10.37,
+   "bilder": 21,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "aenderung_bildbreite_je_bild": 0.176
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "tempo",
+   "szene": "sz01",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 9.67,
+   "bis_s": 10.33,
+   "bilder": 20,
+   "spitze": {
+    "teil": "Schwingen_Kanten_R",
+    "bildbreite_je_bild": 0.255
+   },
+   "regel": "tempo",
+   "urteil": "HINWEIS"
+  }
+ ],
+ "kontakt_ton_geprueft": [
+  {
+   "szene": "sz01",
+   "zeit_s": 0.7,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 1.4,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.1,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.6,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.0,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.63,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.27,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.87,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.5,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 7.13,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ],
+ "schwellen": {
+  "anschnitt": "Kopf 2–98 % sichtbar",
+  "kopffreiheit": "< 1 % Luft oben",
+  "schrift": "> 10 % der Kopf-/Augenhoehe im Schriftband, waehrend Schrift steht",
+  "tempo": "> 5 % Bildbreite je Bild",
+  "ruck": "> 3 % Bildbreite je Bild Geschwindigkeitsaenderung",
+  "rutschen": "Kontaktpunkt am Boden (<= 1 cm), >= 3 Bilder, > 2 cm waagerecht",
+  "sprung": "> 25 %/s und > 5 % neuer Ausschnitt",
+  "grossaufnahme": "Kopf hoeher als 45 % des Bildes",
+  "eintauchen": "> 1.5 cm unter dem Boden, >= 2 Bilder",
+  "schweben": "beide Fuesse > 3 cm, >= 8 Bilder",
+  "mimik_starr": "Gesicht >= 25 % Bildhoehe, 3 s ohne Mimik- und Kopfbewegung",
+  "kontakt_ton": "Ton frueh > 45/90 ms, spaet > 125/185 ms (Hinweis/FEHLER); Toene stampfen, schritt, tritt, schritt_weich; eins zu eins je Fussaufsatz innerhalb ±0.5 s; Schrittfolge = Aufsaetze einer Figur mit hoechstens 1.2 s Abstand",
+  "kopfumriss": "Kopf samt Kopfbedeckung, Haaren und Anbauten mehr als 2 Bildpunkte ueber dem oberen, linken oder rechten Bildrand, Kopf selbst im Bild"
+ },
+ "regelstand": "a12",
+ "kontakt_ohne_ton": [],
+ "schrittfolgen_ohne_ton": [
+  {
+   "szene": "sz01",
+   "figur": "RG_Nachtkrapp",
+   "von_s": 9.9,
+   "bis_s": 10.3,
+   "aufsaetze": 2
+  }
+ ],
+ "kopfumriss_vermessen": true
+}

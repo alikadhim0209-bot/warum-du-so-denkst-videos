@@ -1,0 +1,177 @@
+{
+ "projekt": "projekte/test_a_rennen",
+ "korrekturen": [
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher und weiter"
+  },
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 4,
+   "befund": "kopfumriss_stehend",
+   "variante": "zum Kopfumriss schieben"
+  },
+  {
+   "runde": 2,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "kopfumriss_stehend",
+   "variante": "nur weiten"
+  },
+  {
+   "runde": 2,
+   "szene": "sz01",
+   "einstellung": 4,
+   "befund": "kopfumriss_stehend",
+   "variante": "schieben und weiten"
+  }
+ ],
+ "ergebnis": "durchgefallen",
+ "kontrolle": {
+  "fehler": 3,
+  "hinweise": 6,
+  "befunde": [
+   {
+    "regel": "rutschen",
+    "urteil": "FEHLER",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 3.5,
+    "bis_s": 8.13
+   },
+   {
+    "regel": "rutschen",
+    "urteil": "FEHLER",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 4.1,
+    "bis_s": 8.13
+   },
+   {
+    "regel": "kopfumriss_stehend",
+    "urteil": "FEHLER",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 4.7,
+    "bis_s": 7.27
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 7.83,
+    "bis_s": 7.9
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 7.83,
+    "bis_s": 7.87
+   },
+   {
+    "regel": "schweben",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 8.87,
+    "bis_s": 9.63
+   },
+   {
+    "regel": "kontakt_ton_fehlt_rand",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 10.27,
+    "bis_s": 10.27
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 10.27,
+    "bis_s": 10.3
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 10.27,
+    "bis_s": 10.3
+   }
+  ]
+ },
+ "kontakt_ton": [
+  {
+   "szene": "sz01",
+   "zeit_s": 0.73,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 1.43,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.13,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.8,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 3.5,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.07,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 10.03,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ]
+}

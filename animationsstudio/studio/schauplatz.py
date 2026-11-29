@@ -33,6 +33,8 @@ T = konfig.TIEFE
 VOLL = "voll"
 DEUTLICH = "deutlich"                # Auftrag 11
 STUFEN_VOLL = (VOLL, DEUTLICH)
+PROBE12 = "probe12"             # Auftrag 12: NUR ZUR PROBE (kein Produktionsstandard, in der Kette nicht waehlbar). Wie "deutlich", aber mit
+                                # ziehendem Nebel (_nebel_ziehend) und einem Scheinwerfer, der durchs Fenster faellt (_scheinwerfer_durchs_fenster)
 WIND = 3.0                      # m/s: so schnell laeuft eine Boee ueber die Buehne (Versatz zwischen Gras, Baum, Busch)
 
 
@@ -82,6 +84,92 @@ def _schwaden(name, ebenen, farbe, staerke=1.0):
         leben.wabere(sw.material_slots[0].material, 0.02 + 0.01 * j, gruppe="Nebelschwaden", objekte=[sw])
         out.append(sw)
     return out
+
+
+def _nebel_ziehend(name, farbe, ebenen):
+    """Auftrag 12 (nur Probe): Nebel, dessen Bewegung innerhalb von zwei Sekunden klar zu sehen ist – kein Schleier.
+
+    Was gegenueber _schwaden anders ist (dort war eine Schwade groesser als das Bild und zog 0,1 bis 0,35 m/s: im Bild aenderte sich
+    in zwei Sekunden fast nichts):
+      einzelne Schwaden   Muster etwa 0,7 m hoch und 1,6 m breit (vorher rund 3 m), hoher Kontrast: zwischen den Schwaden ist die Sicht frei
+      Wind                alle Ebenen ziehen in dieselbe Richtung, die nahen schneller als die fernen (0,3 bis 0,6 m/s)
+      Tiefe               mehrere Ebenen, eine davon VOR der Spielebene: der Nebel zieht auch vor den Figuren vorbei
+      Verformen           die Schwaden veraendern beim Ziehen ihre Form (wabere, vier- bis fuenfmal so schnell wie bisher)
+    ebenen = (tiefe, hoehe, deckkraft, m/s, massstab)."""
+    out = []
+    for j, (tiefe, hoehe, deckkraft, tempo, massstab) in enumerate(ebenen):
+        sw = kulisse.nebelschwaden(f"{name}Zug{j}", farbe, hoehe, tiefe, deckkraft, massstab=massstab, kontrast=3.2, breite=140.0, haerte=1.1, unten_weich=0.25)
+        sw.scale.x = 2.2                                              # Schwaden breiter als hoch (das Muster liegt in Objektkoordinaten)
+        leben.ziehe(sw, tempo, gruppe="Nebel zieht")
+        leben.wabere(sw.material_slots[0].material, 0.10 + 0.03 * j, gruppe="Nebel zieht", objekte=[sw])
+        out.append(sw)
+    return out
+
+
+def _scheinwerfer_durchs_fenster(fx0, fx1, fz0, wy, dauer_s=2.6, pause_s=9.0, start_s=0.8, laenge_s=150.0, ausschlag=1.9):
+    """Auftrag 12 (nur Probe): Scheinwerfer eines vorbeifahrenden Autos, physikalisch plausibler als in der Stufe "deutlich".
+
+    Dort wanderte ein Lichtfleck ueber die Wand – auch ueber Scheibe und Mond, obwohl Licht von draussen die Innenseite der
+    Fensterwand nicht treffen kann. Hier:
+      Quelle draussen       nichts wird auf Wand, Scheibe oder Mond gemalt; oberhalb der Fensterbank gibt es kein Scheinwerferlicht
+      durch die Oeffnung    eine Lichtbahn beginnt in der Breite der Fensteroeffnung an der Fensterbank und reicht bis zum Boden
+      wandert               das Auto faehrt vorbei, der Einfallswinkel dreht sich: das untere Ende der Bahn und der helle Fleck am Boden
+                            wandern in Gegenrichtung von rechts nach links; die Bahn schwenkt dabei vor der Wand unter dem Fenster
+      beleuchtet            eine echte Lampe wandert mit dem Fleck und hellt Boden, Bett und Figur auf, solange das Auto vorbeifaehrt
+    Alle dauer_s + pause_s Sekunden ein Durchgang, weich ein- und ausgeblendet."""
+    fps = bpy.context.scene.render.fps
+    farbe = "#ffe3b0"
+    mitte = (fx0 + fx1) / 2
+    hoehe = fz0 - 0.16                                                # Unterkante des Fensterbretts bis zum Boden
+
+    def punkt(versatz):                                              # oben so breit wie die Oeffnung, nach unten aufgefaechert und seitlich versetzt
+        return lambda u, v: ((fx0 - mitte) + (fx1 - fx0) * u + (versatz + (u - 0.5) * 0.9) * v, -hoehe * v)
+    mat = material.schein("Kegel_Scheinwerfer", farbe, 0.0, "kegel", 0.8)
+    fx = _szene.sammlung("COL_Effekte")
+    bahn = formen.gitter(naming.name("FX", "Kegel", "Scheinwerfer"), punkt(ausschlag), 8, 16, mat, (mitte, wy - 0.092, hoehe), fx)
+    ziel = formen.gitter("tmp_Scheinwerfer", punkt(-ausschlag), 8, 16, None, (0.0, 0.0, 0.0), fx)
+    bahn.shape_key_add(name="Basis")
+    schwenk = bahn.shape_key_add(name="Schwenk")
+    for i, v in enumerate(ziel.data.vertices):
+        schwenk.data[i].co = v.co
+    netz = ziel.data
+    bpy.data.objects.remove(ziel)
+    bpy.data.meshes.remove(netz)
+    bahn.visible_shadow = False
+    bahn["schwebt_erlaubt"] = True
+    insel = licht.lichtinsel("Scheinwerfer", mitte + ausschlag, -0.45, 1.7, 0.9, farbe, 0.0)
+    lampe, _ = licht.lampe("Scheinwerfer", mitte + ausschlag, 0.75, tiefe=-0.9, hexfarbe=farbe, helligkeit=1.0, reichweite=1.5)
+    watt = lampe.data.energy
+    m_insel = insel.material_slots[0].material
+    st_bahn, st_insel = mat.node_tree.nodes["Staerke"].inputs[1], m_insel.node_tree.nodes["Staerke"].inputs[1]
+    blende = max(1, int(0.35 * fps))
+    t = start_s
+    while 1 + t * fps < laenge_s * fps:
+        f0, f1 = int(1 + t * fps), int(1 + (t + dauer_s) * fps)
+        for f, anteil in ((f0, 0.0), (f1, 1.0)):
+            schwenk.value = anteil
+            schwenk.keyframe_insert("value", frame=f)
+            for o in (insel, lampe):
+                o.location.x = mitte + ausschlag * (1.0 - 2.0 * anteil)
+                o.keyframe_insert("location", index=0, frame=f)
+        for f, an in ((f0, 0.0), (f0 + blende, 1.0), (f1 - blende, 1.0), (f1, 0.0)):
+            st_bahn.default_value = 0.42 * an
+            st_bahn.keyframe_insert("default_value", frame=f)
+            st_insel.default_value = 0.50 * an
+            st_insel.keyframe_insert("default_value", frame=f)
+            lampe.data.energy = watt * an
+            lampe.data.keyframe_insert("energy", frame=f)
+        t += dauer_s + pause_s
+    for block in (bahn.data.shape_keys, insel, lampe):               # gleichmaessig wandern; zwischen zwei Durchgaengen ist alles dunkel
+        for fc in leben._kurven(block):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+            fc.update()
+    schwenk.value = 0.0
+    lampe.data.energy = 0.0
+    leben.merke("Scheinwerfer", "wandere", [bahn, insel, lampe], f"Lichtbahn und Bodenfleck {ausschlag:+.1f} -> {-ausschlag:+.1f} m in {dauer_s} s, alle {dauer_s + pause_s:.1f} s",
+                bloecke=[bahn.data.shape_keys, insel, lampe, lampe.data, mat, m_insel])
+    return bahn, insel, lampe
 
 
 def _sterne_funkeln(seed, **kw):
@@ -138,6 +226,8 @@ def _wetter(wetter, innen=False, himmel=None, blitze_s=(3.5, 14.0, 29.0, 47.0, 6
 
 
 def dorfstrasse_nacht(lebendig=True, wetter=None):
+    probe = lebendig == PROBE12                                    # Auftrag 12, nur Probe: sonst wie "deutlich"
+    lebendig = DEUTLICH if probe else lebendig
     N = stil.lade()["farben"]["nacht"]
     himmel = kulisse.himmel(N["himmel_unten"], N["himmel_oben"], name="Nacht")
     kulisse.sterne(); kulisse.mond(-16.0, 44.0, 3.4)
@@ -160,7 +250,10 @@ def dorfstrasse_nacht(lebendig=True, wetter=None):
             if kind.type == "LIGHT":
                 leben.flackere(kind, 0.12, 1.6, seed=1.0, gruppe="Laterne")
     if lebendig in STUFEN_VOLL:
-        _schwaden("Dorf", ((T["mittelgrund"] - 0.6, 1.6, 0.34, 0.10, 0.28), (T["hinter_spiel"] - 0.35, 0.9, 0.22, 0.22, 0.40)), "#93a4c8", staerke=1.6 if lebendig == DEUTLICH else 1.0)
+        if probe:
+            _nebel_ziehend("Dorf", "#a9b8da", ((T["mittelgrund"] - 0.6, 1.7, 0.55, 0.30, 1.3), (T["hinter_spiel"] - 0.35, 1.2, 0.46, 0.42, 1.5), (T["vordergrund"] + 0.8, 0.8, 0.30, 0.58, 1.7)))
+        else:
+            _schwaden("Dorf", ((T["mittelgrund"] - 0.6, 1.6, 0.34, 0.10, 0.28), (T["hinter_spiel"] - 0.35, 0.9, 0.22, 0.22, 0.40)), "#93a4c8", staerke=1.6 if lebendig == DEUTLICH else 1.0)
         leben.wiege(baum, grad=0.5, periode_s=4.5, boe_grad=0.9, boe_dauer_s=3.0, versatz_s=baum.location.x / WIND, seed=2.0, gruppe="Baum im Wind")
         for i, krone in enumerate(baum.children):
             leben.pendle(krone, dx=0.035, dz=0.012, periode=70 + 13 * i, phase=i, gruppe="Baum im Wind")
@@ -181,6 +274,7 @@ def dorfstrasse_nacht(lebendig=True, wetter=None):
 
 
 def kornfeld_mittag(lebendig=True, wetter=None):
+    lebendig = DEUTLICH if lebendig == PROBE12 else lebendig       # Auftrag 12: die Probe-Stufe aendert im Kornfeld nichts (kein Nebel, kein Fenster)
     himmel = kulisse.himmel("#f1e2b4", "#86b0c8", "#bcd3d0", name="Mittag", verlauf_hoehe=48.0)
     kulisse.mond(-14.0, 52.0, 3.0, "#fffbe6", "#ffe9a8", 0.55, name="Sonne")
     kulisse.boden("#b08a3a", "Feld")
@@ -216,6 +310,8 @@ def kornfeld_mittag(lebendig=True, wetter=None):
 
 
 def winterhof_nacht(lebendig=True, wetter=None):
+    probe = lebendig == PROBE12                                    # Auftrag 12, nur Probe: sonst wie "deutlich"
+    lebendig = DEUTLICH if probe else lebendig
     himmel = kulisse.himmel("#16263a", "#060b18", name="Winternacht")
     kulisse.sterne(360, seed=3)
     kulisse.boden("#b9c4d8", "Schnee")
@@ -243,13 +339,18 @@ def winterhof_nacht(lebendig=True, wetter=None):
             leben.flackere_wert(m.node_tree, m.node_tree.nodes["Staerke"].inputs[1], 0.22, 1.0, 3.0, gruppe="Feuerschein", objekte=[insel])
         leben.boeen_treiben(hinten, 0.22, 3.5, seed=6.0, gruppe="Schneetreiben")
         leben.boeen_treiben(vorn, 0.30, 3.5, seed=6.0, gruppe="Schneetreiben")
-        _schwaden("Hof", ((T["mittelgrund"] - 0.7, 1.2, 0.30, 0.12, 0.30),), "#8fa0c2", staerke=1.6 if lebendig == DEUTLICH else 1.0)
+        if probe:
+            _nebel_ziehend("Hof", "#a6b4d2", ((T["mittelgrund"] - 0.7, 1.5, 0.52, 0.30, 1.3), (T["hinter_spiel"] - 0.35, 1.1, 0.44, 0.42, 1.5), (T["vordergrund"] + 0.8, 0.7, 0.28, 0.58, 1.7)))
+        else:
+            _schwaden("Hof", ((T["mittelgrund"] - 0.7, 1.2, 0.30, 0.12, 0.30),), "#8fa0c2", staerke=1.6 if lebendig == DEUTLICH else 1.0)
         _sterne_funkeln(51.0, anzahl=24, x_bereich=(-40.0, 40.0), z_bereich=(14.0, 40.0))
     _wetter(wetter, himmel=himmel.material_slots[0].material)
     return {"figur_x": -0.84, "monster_x": 0.30}
 
 
 def gasse_nacht(lebendig=True, wetter=None):
+    probe = lebendig == PROBE12                                    # Auftrag 12, nur Probe: sonst wie "deutlich"
+    lebendig = DEUTLICH if probe else lebendig
     himmel = kulisse.himmel("#141f33", "#05080f", name="Rabennacht")
     kulisse.sterne(300, seed=11)
     kulisse.mond(5.4, 12.6, 4.6, "#e8ecf2", "#8fa3c8", 0.45)
@@ -265,7 +366,10 @@ def gasse_nacht(lebendig=True, wetter=None):
         leben.pendle(nebel, dx=1.8, periode=400, gruppe="Nebelband")
         leben.flackere(mondlicht, 0.10, 0.4, seed=5.0, gruppe="Mondlicht")      # Wolken ziehen vor dem Mond vorbei
     if lebendig in STUFEN_VOLL:
-        _schwaden("Gasse", ((T["mittelgrund"] - 0.7, 1.4, 0.32, 0.09, 0.28), (T["hinter_spiel"] - 0.4, 0.8, 0.20, 0.20, 0.42)), "#7f8fb0", staerke=1.6 if lebendig == DEUTLICH else 1.0)
+        if probe:
+            _nebel_ziehend("Gasse", "#9aa9c8", ((T["mittelgrund"] - 0.7, 1.6, 0.55, 0.30, 1.3), (T["hinter_spiel"] - 0.4, 1.1, 0.46, 0.42, 1.5), (T["vordergrund"] + 0.8, 0.7, 0.30, 0.58, 1.7)))
+        else:
+            _schwaden("Gasse", ((T["mittelgrund"] - 0.7, 1.4, 0.32, 0.09, 0.28), (T["hinter_spiel"] - 0.4, 0.8, 0.20, 0.20, 0.42)), "#7f8fb0", staerke=1.6 if lebendig == DEUTLICH else 1.0)
         _, wolken = _wolkenzug("Gasse", 0.6, anzahl=7, z_bereich=(9.0, 17.0), breite_bereich=(7.0, 12.0), hexfarbe="#1b2438", deckkraft=0.78, x_bereich=(-70.0, 12.0), seed=5)
         ziele = [(mondlicht.data, mondlicht.data, "energy")]
         m = bpy.data.materials.get("MA_Schein_Mond")
@@ -293,6 +397,8 @@ def kinderzimmer_nacht(lebendig=True, fenster_x=0.35, wetter=None):
     Ebenen von hinten nach vorn: Himmel und Mond · Gartenbaeume · [Platz fuer das Monster bei Y = 1,6] · Wand mit Fensteroeffnung (Y = 1,0)
     · Rahmen, Vorhaenge, Regal · Bett mit Kopfteil und Kissen · [Figur bei Y = 0] · Bettdecke und Fussteil.
     """
+    probe = lebendig == PROBE12                                    # Auftrag 12, nur Probe: sonst wie "deutlich"
+    lebendig = DEUTLICH if probe else lebendig
     K = _szene.sammlung("COL_Kulisse")
     I = stil.lade()["farben"]["innen_nacht"]
     P = lambda name, hexfarbe, **kw: material.papier(f"Zimmer_{name}", hexfarbe, **kw)
@@ -400,11 +506,14 @@ def kinderzimmer_nacht(lebendig=True, fenster_x=0.35, wetter=None):
         if d:
             ast2 = kulisse.astschatten("Fenster2", fx0 - 0.20, fz1 + 0.35, wy - 0.094, laenge=1.6, grad=160.0, deckkraft=0.42, seed=9)
             leben.wiege(ast2, grad=3.5, periode_s=5.5, boe_grad=6.0, boe_dauer_s=3.5, versatz_s=0.7, seed=5.0, gruppe="Ast-Schatten 2")
-            # Scheinwerfer eines vorbeifahrenden Autos: ein warmer Lichtfleck wandert ueber Wand und Tapete (alle 11,6 s, 2,6 s lang)
-            sw = licht.schein("Scheinwerfer", fx0 - 2.6, 2.3, 0.75, "#ffe3b0", 0.0, tiefe=wy - 0.097, haerte=1.6)
-            m_sw = sw.material_slots[0].material
-            leben.wandere(sw, fx0 - 2.6, fx1 + 2.2, dauer_s=2.6, pause_s=9.0, start_s=0.8, wert=(m_sw.node_tree, m_sw.node_tree.nodes["Staerke"].inputs[1]),
-                          an=0.55, gruppe="Scheinwerfer")
+            if probe:
+                _scheinwerfer_durchs_fenster(fx0, fx1, fz0, wy)
+            else:
+                # Scheinwerfer eines vorbeifahrenden Autos: ein warmer Lichtfleck wandert ueber Wand und Tapete (alle 11,6 s, 2,6 s lang)
+                sw = licht.schein("Scheinwerfer", fx0 - 2.6, 2.3, 0.75, "#ffe3b0", 0.0, tiefe=wy - 0.097, haerte=1.6)
+                m_sw = sw.material_slots[0].material
+                leben.wandere(sw, fx0 - 2.6, fx1 + 2.2, dauer_s=2.6, pause_s=9.0, start_s=0.8, wert=(m_sw.node_tree, m_sw.node_tree.nodes["Staerke"].inputs[1]),
+                              an=0.55, gruppe="Scheinwerfer")
         staub = kulisse.staubfeld("Mondstaub", 60, wy - 0.10, fenster_x - 0.62, 0.0, 2.4, 1.6, 0.005,
                                   material.lichtstaub("Mondfenster", "#c9d6ff", 0.75, (fenster_x, fz0 - 0.16), -130.8, 1.91, 0.98, 0.98), seed=4)
         leben.treibe(staub, meter_pro_s=0.03, hoehe=1.6, schwanken=0.08, schwank_periode=190, gruppe="Staub im Mondlicht")

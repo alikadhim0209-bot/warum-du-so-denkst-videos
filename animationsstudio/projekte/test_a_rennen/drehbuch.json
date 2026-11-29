@@ -1,0 +1,105 @@
+{
+ "format": "drehbuch/1",
+ "titel": "test_a_rennen",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf",
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Jonas"
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "dorfstrasse_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "beats": [
+    {
+     "text": "Jonas ging abends allein die Dorfstraße entlang.",
+     "dauer_s": 3.72,
+     "aktionen": [
+      {
+       "art": "gehen",
+       "figur": "kind",
+       "richtung": "rechts"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort dorfstrasse_nacht: dorfstrasse_nacht 9",
+      "Jonas: gehen (ging)"
+     ]
+    },
+    {
+     "text": "Plötzlich trat der Krampus aus dem Schatten.",
+     "dauer_s": 3.72,
+     "aktionen": [
+      {
+       "figur": "krampus",
+       "art": "erscheinen"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Krampus erscheint: krampus"
+     ]
+    },
+    {
+     "text": "Jonas erschrak und rannte davon.",
+     "dauer_s": 2.88,
+     "aktionen": [
+      {
+       "art": "geste",
+       "name": "AN_Erschrecken",
+       "figur": "kind"
+      },
+      {
+       "art": "rennen",
+       "figur": "kind",
+       "richtung": "links"
+      }
+     ],
+     "ausdruecke": {
+      "kind": "entsetzt"
+     },
+     "ton": [],
+     "begruendung": [
+      "Jonas: AN_Erschrecken (erschrak)",
+      "Jonas: rennen (rannte)",
+      "Jonas Ausdruck entsetzt (erschrak)"
+     ]
+    },
+    {
+     "text": "Erst an der Laterne blieb er stehen und keuchte.",
+     "dauer_s": 4.56,
+     "aktionen": [
+      {
+       "art": "geste",
+       "name": "AN_Keuchen",
+       "figur": "kind"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Jonas: AN_Keuchen (keuchte, keucht)"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "name": "test_b_wetter",
+ "schwellen": {
+  "ineinander": "Abstand der Mitten < halbe Summe der Kopfbreiten",
+  "deckung_breite_hinweis": 0.1,
+  "deckung_kopf_fehler": 0.2,
+  "mindestdauer_s": 0.33
+ },
+ "paare": 0,
+ "fehler": 0,
+ "hinweise": 0,
+ "szenen": [
+  {
+   "szene": "sz01",
+   "bild0": 1,
+   "bild1": 230,
+   "figuren": [
+    "RG_Erzaehler"
+   ],
+   "paare": []
+  },
+  {
+   "szene": "sz02",
+   "bild0": 231,
+   "bild1": 488,
+   "figuren": [
+    "RG_Erzaehler"
+   ],
+   "paare": []
+  }
+ ],
+ "urteil": "bestanden"
+}

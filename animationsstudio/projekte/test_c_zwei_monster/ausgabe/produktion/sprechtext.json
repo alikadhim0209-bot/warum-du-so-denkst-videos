@@ -1,0 +1,30 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.8,
+ "saetze": [
+  {
+   "text": "Tom ging durch die enge Gasse.",
+   "pause_s": 0.79,
+   "marke": "sz01:0"
+  },
+  {
+   "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette.",
+   "pause_s": 0.79,
+   "marke": "sz01:1"
+  },
+  {
+   "text": "Tom wich zurück.",
+   "pause_s": 0.79,
+   "marke": "sz01:2"
+  },
+  {
+   "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an.",
+   "pause_s": 0.79,
+   "marke": "sz01:3"
+  }
+ ]
+}

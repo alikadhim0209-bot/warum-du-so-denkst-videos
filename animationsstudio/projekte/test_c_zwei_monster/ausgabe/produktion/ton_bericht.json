@@ -1,0 +1,78 @@
+{
+ "dauer_s": 14.163,
+ "effekte": {
+  "schritt_weich": 4,
+  "kette": 1,
+  "stampfen": 6,
+  "fluegel": 1
+ },
+ "atmo": [
+  {
+   "t": 0.0,
+   "name": "nacht_gasse"
+  }
+ ],
+ "bett": {
+  "bassanteil_roh": 0.968,
+  "bassanteil_gemischt": 0.558,
+  "spannung": [
+   [
+    0.0,
+    0.55
+   ],
+   [
+    2.3666666666666667,
+    0.62
+   ],
+   [
+    2.966666666666667,
+    0.85
+   ],
+   [
+    14.163,
+    1.0
+   ]
+  ]
+ },
+ "stimme_ueber_begleitung_db": {
+  "band": "300-3400 Hz, je Wort",
+  "median": 8.2,
+  "schwaechstes_wort": [
+   2.5,
+   "und",
+   4.889
+  ],
+  "woerter_unter_6_db": [
+   [
+    5.9,
+    "ihm",
+    3.029
+   ],
+   [
+    2.5,
+    "und",
+    4.889
+   ],
+   [
+    3.6,
+    "mit",
+    5.689
+   ],
+   [
+    4.6,
+    "wich",
+    7.35
+   ],
+   [
+    4.8,
+    "ihn",
+    12.045
+   ]
+  ]
+ },
+ "lufs": -16.6,
+ "lautheitsumfang_lu": 2.3,
+ "spitze_dbtp": -1.5,
+ "stereo_korrelation": 0.975,
+ "effekte_gesamt": 12
+}

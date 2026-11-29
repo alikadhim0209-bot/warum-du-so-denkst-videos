@@ -1,0 +1,258 @@
+{
+ "projekt": "projekte/test_c_zwei_monster",
+ "korrekturen": [
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "fuesse_angeschnitten",
+   "variante": "weiten und senken"
+  },
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 4,
+   "befund": "schrift_kopf",
+   "variante": "Kopf aus dem Schriftband heben"
+  },
+  {
+   "runde": 2,
+   "szene": "sz01",
+   "einstellung": 3,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher bis ueber den Kopfumriss"
+  },
+  {
+   "runde": 3,
+   "szene": "sz01",
+   "einstellung": 3,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher und weiter"
+  },
+  {
+   "runde": 4,
+   "szene": "sz01",
+   "einstellung": 3,
+   "befund": "kopfumriss_stehend",
+   "variante": "nur weiten"
+  },
+  {
+   "runde": 5,
+   "szene": "sz01",
+   "einstellung": 4,
+   "befund": "schrift_kopf",
+   "variante": "Kopf aus dem Schriftband heben"
+  }
+ ],
+ "ergebnis": "bestanden mit Hinweisen",
+ "kontrolle": {
+  "fehler": 0,
+  "hinweise": 14,
+  "befunde": [
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.6,
+    "bis_s": 3.63
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.63,
+    "bis_s": 3.67
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.7,
+    "bis_s": 3.77
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.73,
+    "bis_s": 3.8
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.8,
+    "bis_s": 3.87
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.87,
+    "bis_s": 3.93
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 3.93,
+    "bis_s": 4.0
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 4.0,
+    "bis_s": 4.07
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Krampus",
+    "von_s": 4.1,
+    "bis_s": 4.13
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 8.0,
+    "bis_s": 8.07
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 8.0,
+    "bis_s": 8.03
+   },
+   {
+    "regel": "schrift_kopf",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Erzaehler",
+    "von_s": 8.97,
+    "bis_s": 9.03
+   },
+   {
+    "regel": "ruck",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Nachtkrapp",
+    "von_s": 9.67,
+    "bis_s": 10.37
+   },
+   {
+    "regel": "tempo",
+    "urteil": "HINWEIS",
+    "szene": "sz01",
+    "figur": "RG_Nachtkrapp",
+    "von_s": 9.67,
+    "bis_s": 10.33
+   }
+  ]
+ },
+ "kontakt_ton": [
+  {
+   "szene": "sz01",
+   "zeit_s": 0.7,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 1.4,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.1,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 2.6,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.0,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.63,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.27,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.87,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.5,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 7.13,
+   "ton": "stampfen",
+   "figur": "RG_Krampus",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "start": "2026-11-29 17:34:21",
+ "aufruf": {
+  "projekt": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/test_a_rennen",
+  "stil": "STYLE_002",
+  "runden": 5,
+  "qualitaet": "entwurf",
+  "bis_sekunden": 15.0,
+  "vollfilm": false,
+  "lebendig": "voll",
+  "lebendig_ausdruecklich": false,
+  "render": false
+ },
+ "schritte": [
+  {
+   "nr": 1,
+   "name": "Geschichte analysieren",
+   "status": "ok",
+   "sekunden": 0.0,
+   "szenen": 1,
+   "saetze": 4,
+   "datei": "drehbuch.json"
+  },
+  {
+   "nr": 2,
+   "name": "Drehbuch-JSON pruefen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "meldungen": []
+  },
+  {
+   "nr": 3,
+   "name": "Stimme erzeugen",
+   "status": "ok",
+   "sekunden": 27.7,
+   "stimme": "de_DE-thorsten-medium",
+   "dauer_s": 14.228,
+   "woerter": 28,
+   "woerter_pro_min": 138.4,
+   "von_der_erkennung_bestaetigt": 28,
+   "hinweis": "Klang nicht angehoert (KI kann nicht hoeren)"
+  },
+  {
+   "nr": 4,
+   "name": "Szenen planen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "einstellungen": 4,
+   "dauer_s": 14.23,
+   "abweichung_zur_stimme_s": 0.002,
+   "kamera_ist": {
+    "statisch": 0.25,
+    "push_in": 0.5,
+    "schwenk": 0.25
+   },
+   "kamera_stil": {
+    "statisch": 0.24,
+    "push_in": 0.41,
+    "schwenk": 0.35
+   }
+  },
+  {
+   "nr": 5,
+   "name": "Charaktere auswaehlen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "rollen": {
+    "kind": {
+     "vorlage": "Erzaehler",
+     "outfit": "klassik",
+     "name_im_text": "Jonas"
+    },
+    "krampus": {
+     "monster": "Krampus",
+     "variante": "augenringe_deutlich"
+    }
+   },
+   "je_szene": {
+    "sz01": [
+     "kind",
+     "krampus"
+    ]
+   },
+   "quelle": "studio/geschichte.py (Drehbuch)"
+  },
+  {
+   "nr": 6,
+   "name": "Animationen planen",
+   "status": "ok",
+   "sekunden": 54.3,
+   "optionen": {
+    "gang": "weich",
+    "krampus": "natur",
+    "tempo": "natuerlich",
+    "schritte_ton": true,
+    "abstand": 0.9
+   },
+   "aktionen": {
+    "sz01": [
+     "kind:gehen@1",
+     "krampus:erscheinen@133",
+     "kind:AN_Erschrecken@224",
+     "kind:rennen@236",
+     "kind:AN_Keuchen@315"
+    ]
+   }
+  },
+  {
+   "nr": 7,
+   "name": "Kamera und Licht planen",
+   "status": "ok",
+   "sekunden": 0.0,
+   "einstellungen": {
+    "sz01": [
+     "E1 totale/beide/push_in",
+     "E2 nah/krampus/schwenk",
+     "E3 halbtotale/kind/statisch",
+     "E4 halbnah/beide/push_in"
+    ]
+   },
+   "licht": {
+    "sz01": {
+     "lebendig": "voll",
+     "quelle": "Drehbuch",
+     "wetter": null
+    }
+   },
+   "hinweis": "Licht kommt aus dem Schauplatz (keine eigene Lichtplanung)"
+  },
+  {
+   "nr": 8,
+   "name": "Pruefen und korrigieren",
+   "status": "ok",
+   "sekunden": 0.0,
+   "runden": [
+    {
+     "runde": 1,
+     "videoanalyse": "durchgefallen",
+     "fehler": 4,
+     "hinweise": 6,
+     "punkte_rahmen": 20,
+     "angenommen": 0,
+     "zurueckgenommen": 0,
+     "neue_versuche": 2,
+     "szenenpruefung": {
+      "sz01": "bestanden mit Hinweisen"
+     },
+     "fingerabdruecke_unveraendert": true
+    },
+    {
+     "runde": 2,
+     "videoanalyse": "durchgefallen",
+     "fehler": 5,
+     "hinweise": 7,
+     "punkte_rahmen": 31,
+     "angenommen": 0,
+     "zurueckgenommen": 2,
+     "neue_versuche": 2,
+     "szenenpruefung": {
+      "sz01": "bestanden mit Hinweisen"
+     },
+     "fingerabdruecke_unveraendert": true
+    },
+    {
+     "runde": 3,
+     "videoanalyse": "durchgefallen",
+     "fehler": 3,
+     "hinweise": 6,
+     "punkte_rahmen": 10,
+     "angenommen": 1,
+     "zurueckgenommen": 1,
+     "neue_versuche": 0,
+     "szenenpruefung": {
+      "sz01": "bestanden mit Hinweisen"
+     },
+     "fingerabdruecke_unveraendert": true
+    }
+   ],
+   "selbstkorrektur": [
+    {
+     "szene": "sz01",
+     "einstellung": 1,
+     "status": "ohne Befund",
+     "grund": "",
+     "versuche": 0,
+     "bester_stand": {},
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": []
+    },
+    {
+     "szene": "sz01",
+     "einstellung": 2,
+     "status": "nicht automatisch loesbar",
+     "grund": "Befund kopfumriss_stehend (FEHLER, RG_Krampus): alle Varianten versucht oder an der Grenze",
+     "versuche": 2,
+     "bester_stand": {},
+     "punkte_am_ende": 10,
+     "offene_befunde": [
+      {
+       "regel": "kopfumriss_stehend",
+       "urteil": "FEHLER",
+       "figur": "RG_Krampus",
+       "von_s": 4.7
+      }
+     ],
+     "verlauf": [
+      {
+       "runde": 2,
+       "versuch": "hoeher und weiter wegen kopfumriss_stehend",
+       "stand": {
+        "dx": 0.0,
+        "dz": 0.358,
+        "faktor": 1.1
+       },
+       "punkte": 10,
+       "vorher": 10,
+       "angenommen": false,
+       "grund": "nicht besser"
+      },
+      {
+       "runde": 3,
+       "versuch": "nur weiten wegen kopfumriss_stehend",
+       "stand": {
+        "dx": 0.0,
+        "dz": 0.0,
+        "faktor": 1.18
+       },
+       "punkte": 10,
+       "vorher": 10,
+       "angenommen": false,
+       "grund": "nicht besser"
+      }
+     ]
+    },
+    {
+     "szene": "sz01",
+     "einstellung": 3,
+     "status": "ohne Befund",
+     "grund": "",
+     "versuche": 0,
+     "bester_stand": {},
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": []
+    },
+    {
+     "szene": "sz01",
+     "einstellung": 4,
+     "status": "geloest",
+     "grund": "",
+     "versuche": 2,
+     "bester_stand": {
+      "dx": 0.136,
+      "dz": 0.0,
+      "faktor": 1.1
+     },
+     "punkte_am_ende": 0,
+     "offene_befunde": [],
+     "verlauf": [
+      {
+       "runde": 2,
+       "versuch": "zum Kopfumriss schieben wegen kopfumriss_stehend",
+       "stand": {
+        "dx": 0.226,
+        "dz": 0.0,
+        "faktor": 1.0
+       },
+       "punkte": 21,
+       "vorher": 10,
+       "angenommen": false,
+       "grund": "neuer Anschnitt: anschnitt_stehend RG_Erzaehler, kopfumriss_stehend RG_Erzaehler"
+      },
+      {
+       "runde": 3,
+       "versuch": "schieben und weiten wegen kopfumriss_stehend",
+       "stand": {
+        "dx": 0.136,
+        "dz": 0.0,
+        "faktor": 1.1
+       },
+       "punkte": 0,
+       "vorher": 10,
+       "angenommen": true,
+       "grund": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "name": "Storyboard",
+   "status": "ok",
+   "sekunden": 19.5,
+   "datei": "ausgabe/storyboard.png",
+   "kontrollrunde": {
+    "videoanalyse": "durchgefallen",
+    "fehler": 3,
+    "hinweise": 6
+   },
+   "hinweis": "Die Zeit dieses Schritts enthaelt die Kontrollrunde (bauen, messen) und das Rendern der Bilder (Schritt 12)"
+  },
+  {
+   "nr": 10,
+   "name": "Sounddesign",
+   "status": "ok",
+   "sekunden": 17.5,
+   "lufs": -16.6,
+   "spitze_dbtp": -1.5,
+   "lautheitsumfang_lu": 1.0,
+   "effekte": {
+    "schritt_weich": 7
+   },
+   "stimme_ueber_begleitung_db": 11.3,
+   "spuren": "ausgabe/produktion/spuren/{stimme,musik,effekte}.wav",
+   "hinweis": "nur gemessen, nicht angehoert"
+  },
+  {
+   "nr": 11,
+   "name": "Untertitel synchronisieren",
+   "status": "ok",
+   "sekunden": 0.0,
+   "bloecke": 11,
+   "quelle": "gemessene Wortzeiten",
+   "akzentfarbe": "#ffd05a"
+  },
+  {
+   "nr": 12,
+   "name": "Video rendern",
+   "status": "uebersprungen",
+   "sekunden": 0.0,
+   "grund": "--ohne-render"
+  }
+ ]
+}

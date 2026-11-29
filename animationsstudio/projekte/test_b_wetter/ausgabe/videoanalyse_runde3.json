@@ -1,0 +1,169 @@
+{
+ "urteil": "durchgefallen",
+ "fehler": 1,
+ "hinweise": 1,
+ "regeln": {
+  "anschnitt_stehend": "FEHLER",
+  "anschnitt_auftritt": "HINWEIS",
+  "anschnitt_grossaufnahme": "OK",
+  "schrift_auge": "FEHLER",
+  "schrift_kopf": "HINWEIS",
+  "rutschen": "FEHLER",
+  "rutschen_ausserhalb": "HINWEIS",
+  "kopffreiheit": "HINWEIS",
+  "randluft": "HINWEIS",
+  "silhouette": "HINWEIS",
+  "tempo": "HINWEIS",
+  "ruck": "HINWEIS",
+  "eintauchen": "FEHLER",
+  "eintauchen_ausserhalb": "HINWEIS",
+  "schweben": "HINWEIS",
+  "mimik_starr": "HINWEIS",
+  "fuesse_angeschnitten": "HINWEIS",
+  "gesicht_verdeckt": "HINWEIS",
+  "kontakt_ton_hinweis": "HINWEIS",
+  "kontakt_ton": "FEHLER",
+  "kopfumriss_stehend": "FEHLER",
+  "kopfumriss_auftritt": "HINWEIS",
+  "kopfumriss_grossaufnahme": "OK",
+  "kontakt_ton_doppelt": "FEHLER",
+  "kontakt_ton_fehlt": "FEHLER",
+  "kontakt_ton_fehlt_rand": "HINWEIS"
+ },
+ "einstellungen": [
+  {
+   "szene": "sz01",
+   "von_s": 0.0,
+   "bis_s": 3.77,
+   "dauer_s": 3.77,
+   "bildhoehe_m": [
+    4.2001,
+    3.8094
+   ],
+   "zoom_pro_s_pct": 2.6,
+   "wackler": 0
+  },
+  {
+   "szene": "sz01",
+   "von_s": 4.23,
+   "bis_s": 7.67,
+   "dauer_s": 3.43,
+   "bildhoehe_m": [
+    1.5644,
+    1.5644
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz02",
+   "von_s": 7.67,
+   "bis_s": 10.63,
+   "dauer_s": 2.97,
+   "bildhoehe_m": [
+    4.0,
+    4.0
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  },
+  {
+   "szene": "sz02",
+   "von_s": 11.1,
+   "bis_s": 16.27,
+   "dauer_s": 5.17,
+   "bildhoehe_m": [
+    1.6729,
+    1.4627
+   ],
+   "zoom_pro_s_pct": 2.6,
+   "wackler": 0
+  }
+ ],
+ "funde": [
+  {
+   "art": "kopfumriss",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 4.23,
+   "bis_s": 7.67,
+   "bilder": 103,
+   "rand": [
+    "oben"
+   ],
+   "teil": "Bommel",
+   "ueberstand_px": 31.6,
+   "figur_bewegt_sich": false,
+   "grossaufnahme": false,
+   "regel": "kopfumriss_stehend",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "fuesse_angeschnitten",
+   "szene": "sz02",
+   "figur": "RG_Erzaehler",
+   "von_s": 14.9,
+   "bis_s": 16.27,
+   "bilder": 41,
+   "regel": "fuesse_angeschnitten",
+   "urteil": "HINWEIS"
+  }
+ ],
+ "kontakt_ton_geprueft": [
+  {
+   "szene": "sz02",
+   "zeit_s": 8.43,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 9.17,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 9.87,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 10.47,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ],
+ "schwellen": {
+  "anschnitt": "Kopf 2–98 % sichtbar",
+  "kopffreiheit": "< 1 % Luft oben",
+  "schrift": "> 10 % der Kopf-/Augenhoehe im Schriftband, waehrend Schrift steht",
+  "tempo": "> 5 % Bildbreite je Bild",
+  "ruck": "> 3 % Bildbreite je Bild Geschwindigkeitsaenderung",
+  "rutschen": "Kontaktpunkt am Boden (<= 1 cm), >= 3 Bilder, > 2 cm waagerecht",
+  "sprung": "> 25 %/s und > 5 % neuer Ausschnitt",
+  "grossaufnahme": "Kopf hoeher als 45 % des Bildes",
+  "eintauchen": "> 1.5 cm unter dem Boden, >= 2 Bilder",
+  "schweben": "beide Fuesse > 3 cm, >= 8 Bilder",
+  "mimik_starr": "Gesicht >= 25 % Bildhoehe, 3 s ohne Mimik- und Kopfbewegung",
+  "kontakt_ton": "Ton frueh > 45/90 ms, spaet > 125/185 ms (Hinweis/FEHLER); Toene stampfen, schritt, tritt, schritt_weich; eins zu eins je Fussaufsatz innerhalb ±0.5 s; Schrittfolge = Aufsaetze einer Figur mit hoechstens 1.2 s Abstand",
+  "kopfumriss": "Kopf samt Kopfbedeckung, Haaren und Anbauten mehr als 2 Bildpunkte ueber dem oberen, linken oder rechten Bildrand, Kopf selbst im Bild"
+ },
+ "regelstand": "a12",
+ "kontakt_ohne_ton": [],
+ "schrittfolgen_ohne_ton": [],
+ "kopfumriss_vermessen": true
+}

@@ -1,0 +1,196 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 14.228,
+ "sprechende_s": 12.638,
+ "woerter_gesamt": 28,
+ "woerter_pro_min": 138.4,
+ "woerter_von_der_erkennung_bestaetigt": 28,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Jonas ging abends allein die Dorfstraße entlang.",
+   "start": 0.5,
+   "ende": 3.397,
+   "pause_s": 0.79,
+   "marke": "sz01:0",
+   "gehoert": "Jonas ging abends allein die Dorfstraße entlang.",
+   "woerter": [
+    {
+     "wort": "Jonas",
+     "start": 0.5,
+     "ende": 0.88
+    },
+    {
+     "wort": "ging",
+     "start": 0.88,
+     "ende": 1.12
+    },
+    {
+     "wort": "abends",
+     "start": 1.12,
+     "ende": 1.6
+    },
+    {
+     "wort": "allein",
+     "start": 1.6,
+     "ende": 1.84
+    },
+    {
+     "wort": "die",
+     "start": 1.84,
+     "ende": 2.1
+    },
+    {
+     "wort": "Dorfstraße",
+     "start": 2.1,
+     "ende": 2.8
+    },
+    {
+     "wort": "entlang",
+     "start": 2.8,
+     "ende": 3.18
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Plötzlich trat der Krampus aus dem Schatten.",
+   "start": 4.187,
+   "ende": 6.435,
+   "pause_s": 0.79,
+   "marke": "sz01:1",
+   "gehoert": "Plötzlich trat der Krampus aus dem Schatten.",
+   "woerter": [
+    {
+     "wort": "Plötzlich",
+     "start": 4.187,
+     "ende": 4.627
+    },
+    {
+     "wort": "trat",
+     "start": 4.627,
+     "ende": 4.907
+    },
+    {
+     "wort": "der",
+     "start": 4.907,
+     "ende": 5.047
+    },
+    {
+     "wort": "Krampus",
+     "start": 5.047,
+     "ende": 5.587
+    },
+    {
+     "wort": "aus",
+     "start": 5.587,
+     "ende": 5.787
+    },
+    {
+     "wort": "dem",
+     "start": 5.787,
+     "ende": 5.927
+    },
+    {
+     "wort": "Schatten",
+     "start": 5.927,
+     "ende": 6.247
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Jonas erschrak und rannte davon.",
+   "start": 7.225,
+   "ende": 9.476,
+   "pause_s": 0.79,
+   "marke": "sz01:2",
+   "gehoert": "Jonas erschrak und rannte davon.",
+   "woerter": [
+    {
+     "wort": "Jonas",
+     "start": 7.225,
+     "ende": 7.545
+    },
+    {
+     "wort": "erschrak",
+     "start": 7.545,
+     "ende": 8.125
+    },
+    {
+     "wort": "und",
+     "start": 8.125,
+     "ende": 8.525
+    },
+    {
+     "wort": "rannte",
+     "start": 8.525,
+     "ende": 8.925
+    },
+    {
+     "wort": "davon",
+     "start": 8.925,
+     "ende": 9.225
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Erst an der Laterne blieb er stehen und keuchte.",
+   "start": 10.266,
+   "ende": 12.638,
+   "pause_s": 0.79,
+   "marke": "sz01:3",
+   "gehoert": "Erst an der Laterne blieb er stehen und keuchte.",
+   "woerter": [
+    {
+     "wort": "Erst",
+     "start": 10.266,
+     "ende": 10.446
+    },
+    {
+     "wort": "an",
+     "start": 10.446,
+     "ende": 10.666
+    },
+    {
+     "wort": "der",
+     "start": 10.666,
+     "ende": 10.726
+    },
+    {
+     "wort": "Laterne",
+     "start": 10.726,
+     "ende": 11.246
+    },
+    {
+     "wort": "blieb",
+     "start": 11.246,
+     "ende": 11.486
+    },
+    {
+     "wort": "er",
+     "start": 11.486,
+     "ende": 11.606
+    },
+    {
+     "wort": "stehen",
+     "start": 11.606,
+     "ende": 11.846
+    },
+    {
+     "wort": "und",
+     "start": 11.846,
+     "ende": 12.046
+    },
+    {
+     "wort": "keuchte",
+     "start": 12.046,
+     "ende": 12.526
+    }
+   ]
+  }
+ ]
+}

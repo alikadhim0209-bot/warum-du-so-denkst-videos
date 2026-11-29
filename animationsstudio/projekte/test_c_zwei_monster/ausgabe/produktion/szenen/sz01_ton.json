@@ -1,0 +1,93 @@
+{
+ "szene": "sz01",
+ "bild0": 1,
+ "bild1": 425,
+ "ereignisse": [
+  {
+   "t": 0.0,
+   "bild": 1,
+   "art": "atmo",
+   "name": "nacht_gasse"
+  },
+  {
+   "bild": 22,
+   "t": 0.7,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 43,
+   "t": 1.4,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 64,
+   "t": 2.1,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 79,
+   "t": 2.6,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 102,
+   "t": 3.367,
+   "art": "kette"
+  },
+  {
+   "bild": 121,
+   "t": 4.0,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus"
+  },
+  {
+   "bild": 140,
+   "t": 4.633,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus"
+  },
+  {
+   "bild": 159,
+   "t": 5.267,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus"
+  },
+  {
+   "bild": 177,
+   "t": 5.867,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus"
+  },
+  {
+   "bild": 196,
+   "t": 6.5,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus"
+  },
+  {
+   "bild": 215,
+   "t": 7.133,
+   "art": "stampfen",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Krampus"
+  },
+  {
+   "bild": 290,
+   "t": 9.633,
+   "art": "fluegel"
+  }
+ ]
+}

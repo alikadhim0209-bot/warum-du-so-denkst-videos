@@ -1,0 +1,125 @@
+{
+ "format": "drehbuch/1",
+ "titel": "test_c_zwei_monster",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf",
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "rotkapuze",
+   "name_im_text": "Tom"
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich"
+  },
+  "nachtkrapp": {
+   "monster": "Nachtkrapp"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "gasse_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus",
+    "nachtkrapp"
+   ],
+   "beats": [
+    {
+     "text": "Tom ging durch die enge Gasse.",
+     "dauer_s": 3.3,
+     "aktionen": [
+      {
+       "art": "gehen",
+       "figur": "kind",
+       "richtung": "rechts"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort gasse_nacht: gasse_nacht 4",
+      "Tom: gehen (ging)"
+     ]
+    },
+    {
+     "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette.",
+     "dauer_s": 5.4,
+     "aktionen": [
+      {
+       "figur": "krampus",
+       "art": "erscheinen"
+      },
+      {
+       "figur": "krampus",
+       "art": "bewegen",
+       "richtung": "links"
+      },
+      {
+       "figur": "krampus",
+       "art": "geste",
+       "name": "Kette_rasseln"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [
+      "stampfen",
+      "kette"
+     ],
+     "begruendung": [
+      "Krampus erscheint: krampus, kette",
+      "Krampus: bewegen (stampfte)",
+      "Krampus: Kette_rasseln (rasselte)"
+     ]
+    },
+    {
+     "text": "Tom wich zurück.",
+     "dauer_s": 2.05,
+     "aktionen": [
+      {
+       "art": "geste",
+       "name": "AN_Zurueckweichen",
+       "figur": "kind"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Tom: AN_Zurueckweichen (wich zurück)"
+     ]
+    },
+    {
+     "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an.",
+     "dauer_s": 6.24,
+     "aktionen": [
+      {
+       "figur": "nachtkrapp",
+       "art": "erscheinen"
+      },
+      {
+       "figur": "nachtkrapp",
+       "art": "geste",
+       "name": "Fluegelschlag"
+      }
+     ],
+     "ausdruecke": {
+      "nachtkrapp": "lauern"
+     },
+     "ton": [
+      "fluegel"
+     ],
+     "begruendung": [
+      "Nachtkrapp erscheint: nachtkrapp",
+      "Nachtkrapp: Fluegelschlag (flatterte)",
+      "Nachtkrapp Mimik lauern (starrte)"
+     ]
+    }
+   ]
+  }
+ ]
+}

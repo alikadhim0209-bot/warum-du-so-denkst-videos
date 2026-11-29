@@ -1,0 +1,91 @@
+{
+ "projekt": "projekte/test_b_wetter",
+ "korrekturen": [
+  {
+   "runde": 1,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "hoeher"
+  },
+  {
+   "runde": 1,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "hoeher und weiter"
+  },
+  {
+   "runde": 2,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "anschnitt_stehend",
+   "variante": "hoeher und weiter"
+  },
+  {
+   "runde": 2,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher bis ueber den Kopfumriss"
+  },
+  {
+   "runde": 3,
+   "szene": "sz01",
+   "einstellung": 2,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher bis ueber den Kopfumriss"
+  },
+  {
+   "runde": 3,
+   "szene": "sz02",
+   "einstellung": 2,
+   "befund": "kopfumriss_stehend",
+   "variante": "hoeher und weiter"
+  }
+ ],
+ "ergebnis": "bestanden",
+ "kontrolle": {
+  "fehler": 0,
+  "hinweise": 0,
+  "befunde": []
+ },
+ "kontakt_ton": [
+  {
+   "szene": "sz02",
+   "zeit_s": 8.43,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 9.17,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 9.87,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz02",
+   "zeit_s": 10.47,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ]
+}

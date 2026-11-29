@@ -1,0 +1,28 @@
+{
+ "dauer_s": 16.271,
+ "tonart": "A",
+ "bett_db_unter_stimme": 9.0,
+ "bassanteil": 0.558,
+ "stereobreite": 0.55,
+ "lufs": -16.6,
+ "schlussblende_s": 0.7,
+ "erklaerung": "automatisch (studio/produktion.py): Bett leise bis zum ersten Monster, dann ansteigend bis zum Schluss",
+ "spannung": [
+  [
+   0.0,
+   0.55
+  ],
+  [
+   7.535500000000001,
+   0.62
+  ],
+  [
+   8.1355,
+   0.85
+  ],
+  [
+   16.271,
+   1.0
+  ]
+ ]
+}

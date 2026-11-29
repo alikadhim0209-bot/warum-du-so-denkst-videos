@@ -1,0 +1,195 @@
+{
+ "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/test_kette/ausgabe/produktion/video_test.mp4",
+ "dauer_s": 13.7,
+ "lautheit": {
+  "lufs_integriert": -16.6,
+  "lra_lu": 2.5,
+  "true_peak_dbtp": -1.5,
+  "spitze_dbfs": -1.49,
+  "rms_dbfs": -18.61
+ },
+ "stereo": {
+  "korrelation_lr": 0.978,
+  "seite_zu_mitte_db": -19.5
+ },
+ "sprache": {
+  "quelle": "Whisper-Wortzeiten (gemessen)",
+  "woerter": 26,
+  "erstes_wort_s": 0.5,
+  "letztes_wort_ende_s": 11.91,
+  "woerter_pro_min_gesamt": 136.7,
+  "woerter_pro_min_reine_sprechzeit": 194.5,
+  "pause_nach_satz_median_s": 0.99,
+  "pause_nach_komma_median_s": null,
+  "pausen_ueber_1s": 1,
+  "laengste_pause_s": 1.44,
+  "saetze": 4,
+  "sprechanteil": 0.589,
+  "stimme_setzt_ein_s": 0.05,
+  "grundton_hz_median": 105.3,
+  "grundton_messpunkte": 134,
+  "pegel_sprache_dbfs": -17.0
+ },
+ "bett": {
+  "anteil_zeit_ohne_sprache": 0.268,
+  "pegel_dbfs": -23.8,
+  "abstand_zur_sprache_db": 6.8,
+  "energieanteil_unter_120hz": 0.604,
+  "energieanteil_120_500hz": 0.308,
+  "energieanteil_500_2000hz": 0.086,
+  "energieanteil_ueber_2000hz": 0.001,
+  "staerkste_frequenz_hz": 53.8
+ },
+ "effekte": {
+  "sub_schlaege": 21,
+  "sub_schlaege_pro_10s": 15.33,
+  "hohe_einsaetze_ausserhalb_sprache": 2,
+  "hinweis": "Sub-Schlaege (25–80 Hz: Booms, Klopfen, Stampfen) sind auch unter Sprache messbar. Hohe Einsaetze (Klirren, Zischen) lassen sich innerhalb der Sprache nicht von Konsonanten trennen und werden nur in Sprechpausen gezaehlt.",
+  "sub_liste": [
+   {
+    "t": 0.51,
+    "band": "sub",
+    "staerke": 8.8,
+    "in_sprache": true
+   },
+   {
+    "t": 0.89,
+    "band": "sub",
+    "staerke": 6.5,
+    "in_sprache": true
+   },
+   {
+    "t": 1.3,
+    "band": "sub",
+    "staerke": 14.2,
+    "in_sprache": true
+   },
+   {
+    "t": 1.88,
+    "band": "sub",
+    "staerke": 9.2,
+    "in_sprache": true
+   },
+   {
+    "t": 2.28,
+    "band": "sub",
+    "staerke": 6.4,
+    "in_sprache": true
+   },
+   {
+    "t": 2.77,
+    "band": "sub",
+    "staerke": 16.6,
+    "in_sprache": false
+   },
+   {
+    "t": 3.31,
+    "band": "sub",
+    "staerke": 14.2,
+    "in_sprache": true
+   },
+   {
+    "t": 4.12,
+    "band": "sub",
+    "staerke": 10.1,
+    "in_sprache": true
+   },
+   {
+    "t": 4.5,
+    "band": "sub",
+    "staerke": 13.8,
+    "in_sprache": true
+   },
+   {
+    "t": 4.95,
+    "band": "sub",
+    "staerke": 10.9,
+    "in_sprache": true
+   },
+   {
+    "t": 5.57,
+    "band": "sub",
+    "staerke": 13.4,
+    "in_sprache": true
+   },
+   {
+    "t": 6.03,
+    "band": "sub",
+    "staerke": 14.1,
+    "in_sprache": true
+   },
+   {
+    "t": 6.65,
+    "band": "sub",
+    "staerke": 14.4,
+    "in_sprache": false
+   },
+   {
+    "t": 7.0,
+    "band": "sub",
+    "staerke": 12.7,
+    "in_sprache": false
+   },
+   {
+    "t": 7.51,
+    "band": "sub",
+    "staerke": 10.8,
+    "in_sprache": true
+   },
+   {
+    "t": 7.95,
+    "band": "sub",
+    "staerke": 8.3,
+    "in_sprache": true
+   },
+   {
+    "t": 9.42,
+    "band": "sub",
+    "staerke": 9.1,
+    "in_sprache": true
+   },
+   {
+    "t": 10.91,
+    "band": "sub",
+    "staerke": 10.6,
+    "in_sprache": true
+   },
+   {
+    "t": 11.58,
+    "band": "sub",
+    "staerke": 13.3,
+    "in_sprache": true
+   },
+   {
+    "t": 11.92,
+    "band": "sub",
+    "staerke": 8.5,
+    "in_sprache": true
+   },
+   {
+    "t": 12.63,
+    "band": "sub",
+    "staerke": 6.1,
+    "in_sprache": false
+   }
+  ],
+  "hoch_liste_ausserhalb_sprache": [
+   {
+    "t": 6.65,
+    "band": "hoch",
+    "staerke": 13.2,
+    "in_sprache": false
+   },
+   {
+    "t": 12.64,
+    "band": "hoch",
+    "staerke": 8.1,
+    "in_sprache": false
+   }
+  ]
+ },
+ "stille_loecher": [],
+ "ende": {
+  "ausblende_letzte_s_db": -4.1
+ }
+}

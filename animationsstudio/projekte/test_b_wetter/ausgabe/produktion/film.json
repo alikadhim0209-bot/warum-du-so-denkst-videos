@@ -1,0 +1,11 @@
+{
+ "titel": "test_b_wetter",
+ "akzent": "#ffd05a",
+ "dauer_s": 16.271,
+ "crf": 18,
+ "schlussblende_s": 0.5,
+ "uebergaenge": {
+  "sz02": "abblende"
+ },
+ "einblendungen": []
+}

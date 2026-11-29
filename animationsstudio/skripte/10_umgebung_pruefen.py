@@ -1,7 +1,7 @@
 """Stufe 10 – Auftrag 10: lebendige Umgebungen pruefen (laeuft in Blender; rendert kurze Probeclips OHNE Figuren).
 
     blender -b --factory-startup -P skripte/10_umgebung_pruefen.py -- --ziel ORDNER [--orte dorfstrasse,gasse] [--stufen aus,alt,voll]
-            [--bilder 72] [--prozent 25] [--wetter gasse:gewitter] [--ohne-render]
+            [--bilder 72] [--prozent 25] [--wetter gasse:gewitter] [--ohne-render] [--gruppen Nebel,Scheinwerfer]
 
 Je Schauplatz und Stufe (aus = lebendig=False · alt = lebendig=True, Stand bis Auftrag 09 · voll = lebendig="voll"):
   1. Szene bauen, Kamera in einer festen Totale (Tabelle EINSTELLUNG), Szenenpruefung (Namen, Materialien, Schweben, Flimmergefahr).
@@ -32,14 +32,14 @@ ORTE = {"dorfstrasse": schauplatz.dorfstrasse_nacht, "kornfeld": schauplatz.korn
 # Winterhof etwas weiter, damit Laterne bzw. Schornstein im Bild sind.
 EINSTELLUNG = {"dorfstrasse": (0.4, 1.8, 6.0), "kornfeld": (-0.14, 0.94, 3.75), "winterhof": (-0.5, 2.2, 6.0),
                "gasse": (-0.12, 0.99, 3.95), "kinderzimmer": (0.0, 1.80, 4.25)}
-STUFEN = {"aus": False, "alt": True, "voll": "voll", "deutlich": "deutlich"}
+STUFEN = {"aus": False, "alt": True, "voll": "voll", "deutlich": "deutlich", "probe12": "probe12"}       # probe12: Auftrag 12, nur zur Probe
 FENSTER_S = (0.0, 5.0, 15.0, 30.0)               # Auftrag 11: Beginn der 2-Sekunden-Fenster
 
 
 def argumente():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = {"ziel": None, "orte": list(ORTE), "stufen": ["alt", "voll"], "bilder": 72, "prozent": 25, "wetter": {}, "render": True, "fenster": False,
-           "clip": 0.0, "clip_prozent": 50}
+           "clip": 0.0, "clip_prozent": 50, "gruppen": None}
     i = 0
     while i < len(a):
         k = a[i]
@@ -55,6 +55,7 @@ def argumente():
         elif k == "--prozent": out["prozent"] = int(v)
         elif k == "--clip": out["clip"] = float(v)                      # Auftrag 11: zusaetzlich ein Clip dieser Laenge (Sekunden) zum Ansehen
         elif k == "--clip-prozent": out["clip_prozent"] = int(v)
+        elif k == "--gruppen": out["gruppen"] = v.split(",")           # Auftrag 12: Einzeltest und 2-Sekunden-Fenster nur fuer Gruppen, deren Name eines der Woerter enthaelt
         elif k == "--wetter":
             for paar in v.split(","):
                 ort, w = paar.split(":")
@@ -162,9 +163,11 @@ def pruefe_ort(ort, stufe, arg):
         for f in sparse:
             zeiten.append(render.bild(os.path.join(ordner, f"s_{f:04d}.png"), sc, f))
         info["sekunden_pro_bild"] = round(sum(zeiten) / len(zeiten), 2)
-        einzeln_rendern(sc, gruppen, ordner, [1 + int(t * fps) for t in (0, 0.5, 5, 15, 30, 45)])
+        einzeln = gruppen if not arg["gruppen"] else {n: g for n, g in gruppen.items() if any(w.lower() in n.lower() for w in arg["gruppen"])}
+        info["gruppen_einzeln_geprueft"] = sorted(einzeln)
+        einzeln_rendern(sc, einzeln, ordner, [1 + int(t * fps) for t in (0, 0.5, 5, 15, 30, 45)])
         if arg["fenster"]:                                       # Auftrag 11: 2-Sekunden-Fenster je Gruppe (Anfang und Ende)
-            einzeln_rendern(sc, gruppen, ordner, [1 + int(t * fps) + d for t in FENSTER_S for d in (0, 2 * fps)], praefix="w", feld="fenster")
+            einzeln_rendern(sc, einzeln, ordner, [1 + int(t * fps) + d for t in FENSTER_S for d in (0, 2 * fps)], praefix="w", feld="fenster")
         if arg["clip"]:                                          # Auftrag 11: Clip zum Ansehen (alle Bewegungen laufen)
             sc.frame_end = max(sc.frame_end, int(arg["clip"] * fps))
             sc.render.resolution_percentage = arg["clip_prozent"]

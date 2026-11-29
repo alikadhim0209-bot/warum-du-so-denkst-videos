@@ -1,0 +1,30 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.8,
+ "saetze": [
+  {
+   "text": "Jonas ging abends allein die Dorfstraße entlang.",
+   "pause_s": 0.79,
+   "marke": "sz01:0"
+  },
+  {
+   "text": "Plötzlich trat der Krampus aus dem Schatten.",
+   "pause_s": 0.79,
+   "marke": "sz01:1"
+  },
+  {
+   "text": "Jonas erschrak und rannte davon.",
+   "pause_s": 0.79,
+   "marke": "sz01:2"
+  },
+  {
+   "text": "Erst an der Laterne blieb er stehen und keuchte.",
+   "pause_s": 0.79,
+   "marke": "sz01:3"
+  }
+ ]
+}

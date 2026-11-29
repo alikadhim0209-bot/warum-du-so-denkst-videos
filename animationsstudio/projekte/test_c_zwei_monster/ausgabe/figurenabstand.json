@@ -1,0 +1,75 @@
+{
+ "name": "test_c_zwei_monster",
+ "schwellen": {
+  "ineinander": "Abstand der Mitten < halbe Summe der Kopfbreiten",
+  "deckung_breite_hinweis": 0.1,
+  "deckung_kopf_fehler": 0.2,
+  "mindestdauer_s": 0.33
+ },
+ "paare": 2,
+ "fehler": 0,
+ "hinweise": 2,
+ "szenen": [
+  {
+   "szene": "sz01",
+   "bild0": 1,
+   "bild1": 425,
+   "figuren": [
+    "RG_Erzaehler",
+    "RG_Krampus",
+    "RG_Nachtkrapp"
+   ],
+   "paare": [
+    {
+     "paar": [
+      "RG_Erzaehler",
+      "RG_Krampus"
+     ],
+     "bilder_gemeinsam": 59,
+     "urteil": "Hinweis",
+     "abstand_m_min": 0.9,
+     "abstand_m_min_bild": 218,
+     "abstand_m_median": 0.9,
+     "kern_m": 0.473,
+     "tiefe_unterschied_m": 0.3,
+     "deckung_breite_max": 0.969,
+     "deckung_flaeche_max": 0.945,
+     "deckung_kopf_max": 0.0,
+     "koepfe_ueberdeckt_s": [],
+     "ineinander_s": [],
+     "beruehrung_s": [
+      [
+       7.23,
+       9.03
+      ]
+     ]
+    },
+    {
+     "paar": [
+      "RG_Krampus",
+      "RG_Nachtkrapp"
+     ],
+     "bilder_gemeinsam": 154,
+     "urteil": "Hinweis",
+     "abstand_m_min": 0.935,
+     "abstand_m_min_bild": 272,
+     "abstand_m_median": 0.935,
+     "kern_m": 0.464,
+     "tiefe_unterschied_m": 0.0,
+     "deckung_breite_max": 0.614,
+     "deckung_flaeche_max": 0.489,
+     "deckung_kopf_max": 0.0,
+     "koepfe_ueberdeckt_s": [],
+     "ineinander_s": [],
+     "beruehrung_s": [
+      [
+       9.03,
+       14.17
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "urteil": "bestanden mit Hinweisen"
+}

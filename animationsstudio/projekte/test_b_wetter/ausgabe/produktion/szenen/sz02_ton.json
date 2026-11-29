@@ -1,0 +1,41 @@
+{
+ "szene": "sz02",
+ "bild0": 231,
+ "bild1": 488,
+ "ereignisse": [
+  {
+   "t": 7.667,
+   "bild": 231,
+   "art": "atmo",
+   "name": "nacht_gasse"
+  },
+  {
+   "bild": 254,
+   "t": 8.433,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 276,
+   "t": 9.167,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 297,
+   "t": 9.867,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 315,
+   "t": 10.467,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  }
+ ]
+}

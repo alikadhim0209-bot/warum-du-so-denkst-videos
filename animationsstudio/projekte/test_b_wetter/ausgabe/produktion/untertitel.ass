@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Untertitel,Source Sans 3,104,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,0,0,1,4.5,3,5,40,40,0,1
+Style: Name,Source Sans 3 Black,116,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,2,0,1,5,4,5,40,40,0,1
+Style: Herkunft,Source Sans 3,46,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,3,0,1,3,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.44,0:00:00.84,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Lena {\c&HD0D0D0&}stand {\c&HD0D0D0&}im
+Dialogue: 2,0:00:00.84,0:00:01.16,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Lena {\c&H5AD0FF&}stand {\c&HD0D0D0&}im
+Dialogue: 2,0:00:01.16,0:00:01.38,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Lena {\c&HFFFFFF&}stand {\c&H5AD0FF&}im
+Dialogue: 2,0:00:01.38,0:00:01.88,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}verschneiten {\c&HD0D0D0&}Hof {\c&HD0D0D0&}vor
+Dialogue: 2,0:00:01.88,0:00:02.16,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}verschneiten {\c&H5AD0FF&}Hof {\c&HD0D0D0&}vor
+Dialogue: 2,0:00:02.16,0:00:02.42,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}verschneiten {\c&HFFFFFF&}Hof {\c&H5AD0FF&}vor
+Dialogue: 2,0:00:02.42,0:00:02.52,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}dem {\c&HD0D0D0&}Stall.
+Dialogue: 2,0:00:02.52,0:00:02.94,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}dem {\c&H5AD0FF&}Stall.
+Dialogue: 2,0:00:03.66,0:00:03.86,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Der {\c&HD0D0D0&}Wind {\c&HD0D0D0&}heulte,
+Dialogue: 2,0:00:03.86,0:00:04.04,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Der {\c&H5AD0FF&}Wind {\c&HD0D0D0&}heulte,
+Dialogue: 2,0:00:04.04,0:00:04.86,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}Der {\c&HFFFFFF&}Wind {\c&H5AD0FF&}heulte,
+Dialogue: 2,0:00:04.96,0:00:05.06,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}und {\c&HD0D0D0&}der {\c&HD0D0D0&}Schnee
+Dialogue: 2,0:00:05.06,0:00:05.18,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}und {\c&H5AD0FF&}der {\c&HD0D0D0&}Schnee
+Dialogue: 2,0:00:05.18,0:00:05.48,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}und {\c&HFFFFFF&}der {\c&H5AD0FF&}Schnee
+Dialogue: 2,0:00:05.48,0:00:05.62,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}fiel {\c&HD0D0D0&}immer {\c&HD0D0D0&}dichter.
+Dialogue: 2,0:00:05.62,0:00:05.78,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}fiel {\c&H5AD0FF&}immer {\c&HD0D0D0&}dichter.
+Dialogue: 2,0:00:05.78,0:00:06.42,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}fiel {\c&HFFFFFF&}immer {\c&H5AD0FF&}dichter.
+Dialogue: 2,0:00:07.59,0:00:08.07,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Später {\c&HD0D0D0&}ging {\c&HD0D0D0&}Lena
+Dialogue: 2,0:00:08.07,0:00:08.31,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Später {\c&H5AD0FF&}ging {\c&HD0D0D0&}Lena
+Dialogue: 2,0:00:08.31,0:00:08.65,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Später {\c&HFFFFFF&}ging {\c&H5AD0FF&}Lena
+Dialogue: 2,0:00:08.65,0:00:08.93,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}durch {\c&HD0D0D0&}die
+Dialogue: 2,0:00:08.93,0:00:09.05,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}durch {\c&H5AD0FF&}die
+Dialogue: 2,0:00:09.05,0:00:09.37,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}dunkle {\c&HD0D0D0&}Gasse.
+Dialogue: 2,0:00:09.37,0:00:09.89,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}dunkle {\c&H5AD0FF&}Gasse.
+Dialogue: 2,0:00:10.54,0:00:10.94,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Dichter {\c&HD0D0D0&}Nebel {\c&HD0D0D0&}zog
+Dialogue: 2,0:00:10.94,0:00:11.30,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Dichter {\c&H5AD0FF&}Nebel {\c&HD0D0D0&}zog
+Dialogue: 2,0:00:11.30,0:00:11.68,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Dichter {\c&HFFFFFF&}Nebel {\c&H5AD0FF&}zog
+Dialogue: 2,0:00:11.68,0:00:11.82,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}über {\c&HD0D0D0&}das {\c&HD0D0D0&}Pflaster,
+Dialogue: 2,0:00:11.82,0:00:11.96,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}über {\c&H5AD0FF&}das {\c&HD0D0D0&}Pflaster,
+Dialogue: 2,0:00:11.96,0:00:12.74,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}über {\c&HFFFFFF&}das {\c&H5AD0FF&}Pflaster,
+Dialogue: 2,0:00:12.96,0:00:13.08,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}und {\c&HD0D0D0&}in {\c&HD0D0D0&}der
+Dialogue: 2,0:00:13.08,0:00:13.24,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}und {\c&H5AD0FF&}in {\c&HD0D0D0&}der
+Dialogue: 2,0:00:13.24,0:00:13.34,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}und {\c&HFFFFFF&}in {\c&H5AD0FF&}der
+Dialogue: 2,0:00:13.34,0:00:13.68,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}Ferne {\c&HD0D0D0&}grollte
+Dialogue: 2,0:00:13.68,0:00:14.04,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Ferne {\c&H5AD0FF&}grollte
+Dialogue: 2,0:00:14.04,0:00:14.20,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}ein {\c&HD0D0D0&}Gewitter.
+Dialogue: 2,0:00:14.20,0:00:14.74,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}ein {\c&H5AD0FF&}Gewitter.

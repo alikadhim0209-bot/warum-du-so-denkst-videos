@@ -1,0 +1,160 @@
+{
+ "format": "plan/1",
+ "fps": 30,
+ "stil": "STYLE_002",
+ "titel": "test_b_wetter",
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 112,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 113,
+     "bild1": 230,
+     "groesse": "halbnah",
+     "ziel": "kind",
+     "beat": 1,
+     "grund": "Grundregel",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [],
+   "ausdruecke": [],
+   "ton": [
+    {
+     "bild": 119,
+     "t": 3.933,
+     "art": "wind_auf"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 112,
+     "text": "Lena stand im verschneiten Hof vor dem Stall."
+    },
+    {
+     "bild0": 113,
+     "bild1": 230,
+     "text": "Der Wind heulte, und der Schnee fiel immer dichter."
+    }
+   ],
+   "bild1": 230,
+   "lebendig_quelle": "Drehbuch"
+  },
+  {
+   "id": "sz02",
+   "ort": "gasse_nacht",
+   "lebendig": "voll",
+   "wetter": "gewitter",
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 231,
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 231,
+     "bild1": 318,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 319,
+     "bild1": 488,
+     "groesse": "halbnah",
+     "ziel": "kind",
+     "beat": 1,
+     "grund": "Grundregel",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "aktionen": [
+    {
+     "art": "gehen",
+     "figur": "kind",
+     "richtung": "rechts",
+     "beat": 0,
+     "bild0": 231,
+     "bild1": 318
+    }
+   ],
+   "ausdruecke": [],
+   "ton": [],
+   "untertitel": [
+    {
+     "bild0": 231,
+     "bild1": 318,
+     "text": "Später ging Lena durch die dunkle Gasse."
+    },
+    {
+     "bild0": 319,
+     "bild1": 488,
+     "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter."
+    }
+   ],
+   "bild1": 488,
+   "lebendig_quelle": "Drehbuch"
+  }
+ ],
+ "stilwerte": {
+  "einstellung_dauer_median_s": 2.79,
+  "anteile": {
+   "statisch": 0.2385321100917431,
+   "push_in": 0.4128440366972477,
+   "schwenk": 0.34862385321100914
+  },
+  "push_in_pct_s": 2.65,
+  "schwenk_pct_s": 2.76,
+  "sprung_bilder": 14,
+  "anteil_abblenden": 0.68
+ },
+ "kennzahlen": {
+  "einstellungen": 4,
+  "dauer_s": 16.27,
+  "einstellung_dauer_median_s": 3.933333333333333,
+  "anteile_ist": {
+   "statisch": 0.25,
+   "push_in": 0.5,
+   "schwenk": 0.25
+  },
+  "anteile_soll": {
+   "statisch": 0.24,
+   "push_in": 0.41,
+   "schwenk": 0.35
+  },
+  "abblenden": 1,
+  "uebergaenge": 1
+ }
+}

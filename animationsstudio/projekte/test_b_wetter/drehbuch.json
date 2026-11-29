@@ -1,0 +1,83 @@
+{
+ "format": "drehbuch/1",
+ "titel": "test_b_wetter",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf",
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Lena"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind"
+   ],
+   "beats": [
+    {
+     "text": "Lena stand im verschneiten Hof vor dem Stall.",
+     "dauer_s": 4.14,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort winterhof_nacht: winterhof_nacht 7"
+     ]
+    },
+    {
+     "text": "Der Wind heulte, und der Schnee fiel immer dichter.",
+     "dauer_s": 4.56,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [
+      "wind_auf"
+     ],
+     "begruendung": []
+    }
+   ]
+  },
+  {
+   "id": "sz02",
+   "ort": "gasse_nacht",
+   "lebendig": "voll",
+   "wetter": "gewitter",
+   "figuren": [
+    "kind"
+   ],
+   "beats": [
+    {
+     "text": "Später ging Lena durch die dunkle Gasse.",
+     "dauer_s": 3.72,
+     "aktionen": [
+      {
+       "art": "gehen",
+       "figur": "kind",
+       "richtung": "rechts"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort gasse_nacht: gasse_nacht 3",
+      "Lena: gehen (ging)"
+     ]
+    },
+    {
+     "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+     "dauer_s": 6.24,
+     "aktionen": [],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": []
+    }
+   ]
+  }
+ ]
+}

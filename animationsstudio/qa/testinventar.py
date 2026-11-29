@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Testinventar (Auftrag 11): welche Tests es gibt, was jeder prueft, wo sie sich ueberschneiden, wie viele verschiedene Fehlerfaelle
-wirklich geprueft werden. Liest die Testfaelle aus den LETZTEN Protokollen (nicht aus dem Gedaechtnis) und ordnet jeden ein.
+"""Testinventar (Auftrag 11, erweitert in Auftrag 12): welche Tests es gibt, was jeder prueft, wo sie sich ueberschneiden, wie viele
+verschiedene Fehlerfaelle wirklich geprueft werden. Liest die Testfaelle aus den LETZTEN Protokollen (nicht aus dem Gedaechtnis) und
+ordnet jeden ein.
+
+Auftrag 12: (1) Jedes Protokoll schreibt der Test selbst. Bis Auftrag 11 kamen die 49 Faelle der Pruefwerkzeuge aus einer von Hand
+gespeicherten Konsolenausgabe von Auftrag 10 (die Zahl stimmte, die Quelle war aber nicht der aktuelle Lauf). (2) Neue Skripte:
+Kopfumriss, Kameramessung, Figurenabstand/Kamera-Abgleich. (3) Vergleich mit der Zaehlung von Auftrag 11 (243) je Skript.
+(4) Gleichnamige Testfaelle und Faelle, die dasselbe in mehreren Skripten pruefen, werden eigens ausgewiesen.
 
     python qa/testinventar.py      ->  qa/berichte/testinventar.md und .json; Rueckgabe 1, wenn ein Testfall nicht eingeordnet ist
 
@@ -27,16 +33,23 @@ VENV = "/root/.horror-venv/bin/python"
 SUITEN = {
     "05": {"skript": "skripte/05_pruefung_selbsttest.py", "laeuft": "Blender", "protokoll": "qa/berichte/selbsttest.md", "prueft": "Szenenpruefung (studio/pruefung.py) mit 30 eingebauten Fehlern", "seit": "A06"},
     "09": {"skript": "skripte/09_figuren_und_mimik_pruefen.py", "laeuft": "Blender", "protokoll": "qa/berichte/figuren_mimik_auftrag10.json", "prueft": "Figuren, Monster, Mimik, Gesten, Fingerabdruecke", "seit": "A10"},
-    "pw": {"skript": "qa/selbsttest_pruefwerkzeuge.py", "laeuft": "Python", "protokoll": "qa/berichte/selbsttest_pruefwerkzeuge_auftrag10.txt", "prueft": "Videoanalyse, Ton-Bild, Endabnahme, Gesichtsdetails, Uebergaenge, Toleranzen, Umgebungsmessung", "seit": "A09 (24) + A10 (25)"},
+    "pw": {"skript": "qa/selbsttest_pruefwerkzeuge.py", "laeuft": "Python", "protokoll": "qa/berichte/selbsttest_pruefwerkzeuge.json", "prueft": "Videoanalyse, Ton-Bild, Endabnahme, Gesichtsdetails, Uebergaenge, Toleranzen, Umgebungsmessung", "seit": "A09 (24) + A10 (25) + A12 (31)"},
     "stile": {"skript": "qa/stile_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/stile_selbsttest.json", "prueft": "Stilbibliothek", "seit": "A10"},
     "automatik": {"skript": "qa/automatik_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/automatik_selbsttest.json", "prueft": "Geschichte -> Drehbuch -> Plan", "seit": "A10"},
-    "profile": {"skript": "werkzeuge/stilprofile_erzeugen.py --pruefen", "laeuft": "Python", "protokoll": "(Konsole, wird hier ausgefuehrt)", "prueft": "Stilprofile = Messdaten", "seit": "A10"},
+    "profile": {"skript": "werkzeuge/stilprofile_erzeugen.py --pruefen", "laeuft": "Python", "protokoll": "(wird hier ausgefuehrt, Ergebnis in qa/berichte/stilprofile_pruefung.json)", "prueft": "Stilprofile = Messdaten", "seit": "A10"},
     "gang": {"skript": "skripte/14_gang_pruefen.py", "laeuft": "Blender", "protokoll": "qa/berichte/gang_auftrag11.json", "prueft": "alte Gaenge unveraendert, neue Uebergaenge", "seit": "A11"},
     "korrektur": {"skript": "qa/selbstkorrektur_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/selbstkorrektur_selbsttest.json", "prueft": "Selbstkorrektur ohne Pendeln", "seit": "A11"},
     "kette": {"skript": "qa/kette_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/kette_selbsttest.json", "prueft": "Produktionskette (Stimme, Dauer, Ton, Untertitel, Sperre)", "seit": "A11"},
     "umgebung": {"skript": "skripte/15_umgebung_fingerabdruck.py + qa/umgebung_unveraendert.py", "laeuft": "Blender + Python", "protokoll": "qa/berichte/umgebung_unveraendert.json",
-                 "prueft": "alte Umgebungsstufen unveraendert, neue Stufe deutlich", "seit": "A11"},
+                 "prueft": "alte Umgebungsstufen unveraendert (feste Vergleichswerte), Stufe deutlich, Probe-Stufe", "seit": "A11 (15) + A12 (10)"},
+    "kopfumriss": {"skript": "skripte/17_kopfumriss_pruefen.py --bilder", "laeuft": "Blender", "protokoll": "qa/berichte/kopfumriss_auftrag12.json",
+                   "prueft": "Bildrandregel fuer Muetze, Bommel, Hut, Haare, Hoerner an echten Figuren", "seit": "A12"},
+    "kamera": {"skript": "qa/kameramessung_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/kameramessung_auftrag12.json",
+               "prueft": "Kameramessung (qa/videometrik.py) an Clips mit bekannter Kamerabewegung", "seit": "A12"},
+    "abstand": {"skript": "qa/abstand_abgleich_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/abstand_abgleich_selbsttest.json",
+                "prueft": "Figurenabstand, Abgleich gemessene gegen gebaute Kamera", "seit": "A12"},
 }
+A11_ZAEHLUNG = {"pw": 49, "gang": 33, "05": 31, "automatik": 27, "09": 26, "korrektur": 23, "kette": 18, "stile": 18, "umgebung": 15, "profile": 3}   # Stand Ende Auftrag 11: 243
 
 F, A, FU, U, D, L = "erkennt_fehler", "kein_fehlalarm", "funktion", "unveraendert", "daten", "logik"
 
@@ -219,6 +232,38 @@ def einordnen_a11(suite, name):
     return None
 
 
+def einordnen_a12(suite, name):
+    """Testfaelle aus Auftrag 12 nach dem Muster ihres Namens einordnen (die Namen nennen das erwartete Ergebnis)."""
+    klein = name.lower()
+    meldet = any(w in name for w in ("-> FEHLER", "-> HINWEIS", ": FEHLER", "FEHLER kopfumriss", "FEHLER nach", "durchgefallen", "FALSCH", "weicht ab", "'uebersehen'",
+                                      "'falsch gemeldet'", "-> Hinweis", "'Zoomrate weicht ab'", "Hinweis (Auftritt"))
+    still = any(w in klein for w in ("kein befund", "kein fehlalarm", "synchron", "gewollt", "kein fehler", "-> bestanden", "-> ok", "stimmt ueberein", "-> passt",
+                                     "kein paar", "nicht geprueft", "kein absturz"))
+    if suite == "pw" and name.startswith("A12 "):
+        kopf = any(w in klein for w in ("muetze", "bommel", "hut ", "haare", "kopf", "umriss", "schirm", "anschnitt", "toleranz"))
+        regel = "videoanalyse.kopfumriss (a12)" if kopf else "videoanalyse.kontakt_ton (a12)"
+        art_fehler = "Kopfbedeckung oder Haare angeschnitten" if kopf else "Ton nicht am Fusskontakt"
+        if "Regelstand a11" in name:
+            return (U, "videoanalyse --regelstand a11 (alte Regeln nachstellbar)", "-")
+        if "alte Vermessung" in name or "gelistet" in name:
+            return (FU, regel + ": Sonderfall", "-")
+        return (F if meldet and not still else A, regel, art_fehler)
+    if suite == "kopfumriss":
+        if "Regelstand a11" in name:
+            return (U, "videoanalyse --regelstand a11 (alte Regeln nachstellbar)", "-")
+        if any(w in name for w in ("Voraussetzung", "gemessener Ueberstand", "im gerenderten Bild", "der Kopf selbst", "bewegt sich wirklich", "Durchscheinend oder deckend", "aeltere Regel")):
+            return (L, "Kopfumriss: Voraussetzung oder Messgenauigkeit des Falls", "-")
+        return (F if meldet and not still else A, "videoanalyse.kopfumriss an echter Figur (a12)", "Kopfbedeckung oder Haare angeschnitten")
+    if suite == "kamera":
+        return (FU, "videometrik: Kamerabewegung erkennen (" + name.split(": ", 1)[-1] + ")", "-")
+    if suite == "abstand":
+        if name.startswith("Abgleich: SOLL") or "zaehlen" in name:
+            return (L, "Messwerkzeug: Grundlage", "-")
+        ab = name.startswith("Abstand")
+        return (F if meldet and not still else A, "figurenabstand" if ab else "kamera_abgleich", "Figuren stehen ineinander" if ab else "Kameramessung weicht von der gebauten Kamera ab")
+    return None
+
+
 def einordnen_gang(name):
     """skripte/14_gang_pruefen.py erzeugt seine Namen: 'alter Gang unveraendert: X' und '<szenario>: <kennzahl> <= <grenze>'."""
     if name.startswith("alter Gang unveraendert"):
@@ -238,8 +283,10 @@ def lies(suite):
     pfad = os.path.join(WURZEL, s["protokoll"]) if not s["protokoll"].startswith("(") else None
     if suite == "profile":
         r = subprocess.run([VENV, os.path.join(WURZEL, "werkzeuge", "stilprofile_erzeugen.py"), "--pruefen"], capture_output=True, text=True)
-        return [(m.group(1) + ": stimmt mit den Messdaten", True) for m in re.finditer(r"(STYLE_\d{3}): stimmt mit den Messdaten", r.stdout)] + \
-               [(m.group(1) + ": stimmt mit den Messdaten", False) for m in re.finditer(r"(STYLE_\d{3}): (?!stimmt)", r.stdout)]
+        out = [(m.group(1) + ": stimmt mit den Messdaten", True) for m in re.finditer(r"(STYLE_\d{3}): stimmt mit den Messdaten", r.stdout)] + \
+              [(m.group(1) + ": stimmt mit den Messdaten", False) for m in re.finditer(r"(STYLE_\d{3}): (?!stimmt)", r.stdout)]
+        json.dump({"tests": [{"test": n, "ok": ok} for n, ok in out]}, open(os.path.join(B, "stilprofile_pruefung.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        return out
     if pfad is None or not os.path.exists(pfad):
         return None
     if suite == "05":
@@ -250,13 +297,10 @@ def lies(suite):
             if len(t) >= 4 and t[2] in ("ja", "nein") and t[0] != "Eingebauter Fehler":
                 out.append((t[0], t[2] == "ja"))
         return out
-    if suite == "pw":
-        out = []
-        for z in open(pfad, encoding="utf-8").read().splitlines():
-            m = re.match(r"  (ok|FEHLER) {2,6}(.*)$", z)
-            if m:
-                out.append((m.group(2).split("  (")[0].strip(), m.group(1) == "ok"))
-        return out
+    if suite == "kamera":                                           # ein Testfall je Clip (jeder besteht aus mehreren Einzelpruefungen)
+        d = json.load(open(pfad, encoding="utf-8"))
+        return [(f"{name}: {' -> '.join(e['art_soll'] for e in f.get('einstellungen', [])) or 'Messung'}" + (" [bekannte Grenze]" if f.get("grenze") else ""), bool(f["ok"]))
+                for name, f in d["faelle"].items()]
     d = json.load(open(pfad, encoding="utf-8"))
     return [(t["test"], bool(t["ok"])) for t in d.get("tests", [])]
 
@@ -270,7 +314,7 @@ def main():
             continue
         suiten_stand[suite] = f"{sum(ok for _, ok in gelesen)} von {len(gelesen)} bestanden"
         for name, ok in gelesen:
-            e = E.get(suite, {}).get(name) or (einordnen_gang(name) if suite == "gang" else None) or einordnen_a11(suite, name)
+            e = E.get(suite, {}).get(name) or (einordnen_gang(name) if suite == "gang" else None) or einordnen_a12(suite, name) or einordnen_a11(suite, name)
             if e is None:
                 fehlt_einordnung.append(f"{suite}: {name}")
                 continue
@@ -291,7 +335,16 @@ def main():
         suiten_a = sorted({f["suite"] for f in faelle if f["fehlerart"] == a and f["art"] == F})
         if len(regeln_a) > 1:
             mehrfach_art[a] = {"regeln": regeln_a, "suiten": suiten_a}
-    bis_a10 = [f for f in faelle if f["suite"] in ("05", "09", "pw", "stile", "automatik")]
+    bis_a10 = [f for f in faelle if f["suite"] in ("05", "09", "stile", "automatik")] + [f for f in faelle if f["suite"] == "pw" and not f["test"].startswith("A12 ")]
+    je_suite_jetzt = {k: sum(1 for f in faelle if f["suite"] == k) for k in SUITEN}
+    vergleich = {k: {"auftrag_11": A11_ZAEHLUNG.get(k, 0), "jetzt": je_suite_jetzt[k], "neu": je_suite_jetzt[k] - A11_ZAEHLUNG.get(k, 0)} for k in SUITEN}
+    namen_alle = [f["test"] for f in faelle]
+    gleichnamig = sorted({n for n in namen_alle if namen_alle.count(n) > 1})
+    bereich = lambda r: r.split(":")[0].split(" (")[0].split(" an echter")[0].strip()
+    bereiche = {}
+    for f in faelle:
+        bereiche.setdefault(bereich(f["regel"]), set()).add(f["suite"])
+    mehrere_skripte = {b_: sorted(v) for b_, v in sorted(bereiche.items()) if len(v) > 1}
     erg = {
         "suiten": {k: dict(v, stand=suiten_stand.get(k)) for k, v in SUITEN.items()},
         "zaehlung": {
@@ -302,7 +355,10 @@ def main():
             "verschiedene_regeln": len(regeln),
             "fehlererkennungs_tests": len(fehler_tests),
             "verschiedene_fehlerarten_die_erkannt_werden": len(fehlerarten),
+            "auftrag_11_gesamt": sum(A11_ZAEHLUNG.values()), "neu_seit_auftrag_11": len(faelle) - sum(A11_ZAEHLUNG.values()),
+            "vergleiche_mit_festen_werten": sum(1 for f in faelle if f["art"] == U),
         },
+        "vergleich_mit_auftrag_11": vergleich, "gleichnamige_testfaelle": gleichnamig, "derselbe_bereich_in_mehreren_skripten": mehrere_skripte,
         "fehlerarten": {a: sorted({f"{f['suite']}: {f['test']}" for f in fehler_tests if f["fehlerart"] == a}) for a in fehlerarten},
         "ueberschneidung_gleiche_regel": mehrfach_regel,
         "ueberschneidung_gleiche_fehlerart_mehrere_regeln": mehrfach_art,
@@ -319,6 +375,9 @@ def main():
            f"- Je Art: " + ", ".join(f"{k} {v}" for k, v in z["je_art"].items()),
            f"- Bis Auftrag 10 (fuenf Skripte 05, 09, pw, stile, automatik): {z['bis_A10_fuenf_skripte']} Faelle; ohne die fehlerfreie Ausgangsszene von 05, "
            f"die das Protokoll nicht mitzaehlt: {z['bis_A10_ohne_fehlerfreie_Ausgangsszene']} (= 30 + 26 + 49 + 18 + 27 = 150)",
+           f"- Davon Vergleiche mit festen Werten (Fingerabdruecke, alte Gaenge, alter Regelstand; Art 'unveraendert'): {z['vergleiche_mit_festen_werten']}. "
+           "Das BERECHNEN oder SCHREIBEN von Fingerabdruecken ist kein Testfall und wird nirgends mitgezaehlt.",
+           f"- Stand Ende Auftrag 11: {z['auftrag_11_gesamt']} Faelle; seither neu: {z['neu_seit_auftrag_11']}",
            f"- Verschiedene gepruefte Regeln/Mechanismen: **{z['verschiedene_regeln']}**",
            f"- Tests, in denen ein Werkzeug einen eingebauten Fehler finden muss: {z['fehlererkennungs_tests']}",
            f"- Verschiedene Fehlerarten, deren Erkennung getestet ist: **{z['verschiedene_fehlerarten_die_erkannt_werden']}**", "",
@@ -328,6 +387,14 @@ def main():
            "| Regel | Faelle |", "|---|---|"] + [f"| {r} | {len(v)}: " + "; ".join(v) + " |" for r, v in mehrfach_regel.items()]
     md += ["", "### Dieselbe Fehlerart von mehreren Regeln oder Werkzeugen erkannt (gewollte Doppelung auf verschiedenen Stufen)", "",
            "| Fehlerart | Regeln | Skripte |", "|---|---|---|"] + [f"| {a} | {'; '.join(v['regeln'])} | {', '.join(v['suiten'])} |" for a, v in mehrfach_art.items()]
+    md += ["", "## Vergleich mit der Zaehlung von Auftrag 11", "", "| Skript | Auftrag 11 | jetzt | neu |", "|---|---|---|---|"]
+    md += [f"| {k} | {v['auftrag_11']} | {v['jetzt']} | {v['neu']:+d} |" for k, v in vergleich.items()]
+    md += [f"| **Summe** | **{z['auftrag_11_gesamt']}** | **{z['testfaelle_gesamt']}** | **{z['neu_seit_auftrag_11']:+d}** |",
+           "", "## Derselbe Bereich in mehreren Skripten geprueft", "",
+           "Gewollt auf verschiedenen Stufen (z. B. die Kopfumriss-Regel an kuenstlichen Zahlen, an echten Figuren und in der Selbstkorrektur) – die Faelle "
+           "zaehlen einzeln, pruefen aber teilweise dasselbe.", "", "| Bereich | Skripte |", "|---|---|"]
+    md += [f"| {b_} | {', '.join(v)} |" for b_, v in mehrere_skripte.items()] or ["| – | – |"]
+    md += ["", "## Gleichnamige Testfaelle", ""] + ([f"- {n}" for n in gleichnamig] or ["- keine (jeder Testfall hat einen eigenen Namen)"])
     if fehlt_einordnung or fehlt_protokoll:
         md += ["", "## Unstimmigkeiten", ""] + [f"- nicht eingeordnet: {x}" for x in fehlt_einordnung] + [f"- eingeordnet, aber nicht im Protokoll: {x}" for x in fehlt_protokoll]
     open(os.path.join(B, "testinventar.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")

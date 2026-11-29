@@ -525,6 +525,9 @@ def main():
     teste_auftrag10()
     teste_auftrag12()
     n_ok = sum(1 for _, ok, _ in ERGEBNISSE if ok)
+    # Auftrag 12: das Protokoll schreibt der Test selbst (bis Auftrag 11 las das Testinventar eine von Hand gespeicherte Konsolenausgabe)
+    json.dump({"tests": [{"test": n, "ok": ok, "info": i} for n, ok, i in ERGEBNISSE], "bestanden": n_ok, "gesamt": len(ERGEBNISSE)},
+              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "berichte", "selbsttest_pruefwerkzeuge.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"SELBSTTEST PRUEFWERKZEUGE {n_ok} von {len(ERGEBNISSE)} bestanden")
     return 0 if n_ok == len(ERGEBNISSE) else 1
 
