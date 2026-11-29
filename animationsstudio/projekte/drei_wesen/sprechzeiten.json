@@ -1,18 +1,18 @@
 {
- "stimme": "de_DE-thorsten-high",
+ "stimme": "de_DE-thorsten-medium",
  "tempo": 1.25,
  "tonhoehe_halbtoene": -2.0,
- "dauer_s": 25.08,
- "sprechende_s": 24.58,
+ "dauer_s": 25.088,
+ "sprechende_s": 24.588,
  "woerter_gesamt": 56,
  "woerter_pro_min": 139.5,
- "woerter_von_der_erkennung_bestaetigt": 56,
+ "woerter_von_der_erkennung_bestaetigt": 55,
  "saetze": [
   {
    "nr": 1,
    "text": "Meine Großmutter hat mir von drei Wesen erzählt.",
    "start": 0.5,
-   "ende": 3.071,
+   "ende": 3.074,
    "pause_s": 0.7,
    "marke": "hook",
    "gehoert": "Meine Großmutter hat mir von drei Wesen erzählt.",
@@ -20,42 +20,42 @@
     {
      "wort": "Meine",
      "start": 0.5,
-     "ende": 0.66
+     "ende": 0.7
     },
     {
      "wort": "Großmutter",
-     "start": 0.66,
-     "ende": 1.32
+     "start": 0.7,
+     "ende": 1.4
     },
     {
      "wort": "hat",
-     "start": 1.32,
-     "ende": 1.46
+     "start": 1.4,
+     "ende": 1.52
     },
     {
      "wort": "mir",
-     "start": 1.46,
-     "ende": 1.66
+     "start": 1.52,
+     "ende": 1.68
     },
     {
      "wort": "von",
-     "start": 1.66,
-     "ende": 1.86
+     "start": 1.68,
+     "ende": 1.82
     },
     {
      "wort": "drei",
-     "start": 1.86,
-     "ende": 2.08
+     "start": 1.82,
+     "ende": 2.06
     },
     {
      "wort": "Wesen",
-     "start": 2.08,
-     "ende": 2.4
+     "start": 2.06,
+     "ende": 2.42
     },
     {
      "wort": "erzählt",
-     "start": 2.4,
-     "ende": 2.68
+     "start": 2.42,
+     "ende": 2.7
     }
    ]
   },
@@ -63,7 +63,7 @@
    "nr": 2,
    "text": "Die Mittagsfrau.",
    "start": 3.771,
-   "ende": 4.832,
+   "ende": 4.825,
    "pause_s": 0.45,
    "marke": "mittagsfrau_name",
    "gehoert": "Die Mittagsfrau.",
@@ -71,12 +71,12 @@
     {
      "wort": "Die",
      "start": 3.771,
-     "ende": 3.891
+     "ende": 3.911
     },
     {
      "wort": "Mittagsfrau",
-     "start": 3.891,
-     "ende": 4.591
+     "start": 3.911,
+     "ende": 4.611
     }
    ]
   },
@@ -97,51 +97,51 @@
     {
      "wort": "wartet",
      "start": 5.462,
-     "ende": 5.842
+     "ende": 5.862
     },
     {
      "wort": "mittags",
-     "start": 5.842,
-     "ende": 6.362
+     "start": 5.862,
+     "ende": 6.382
     },
     {
      "wort": "im",
-     "start": 6.362,
-     "ende": 6.542
+     "start": 6.382,
+     "ende": 6.522
     },
     {
      "wort": "Kornfeld",
-     "start": 6.542,
-     "ende": 7.222
+     "start": 6.522,
+     "ende": 7.202
     },
     {
      "wort": "mit",
-     "start": 7.442,
-     "ende": 7.522
+     "start": 7.462,
+     "ende": 7.562
     },
     {
      "wort": "einer",
-     "start": 7.522,
-     "ende": 7.682
+     "start": 7.562,
+     "ende": 7.722
     },
     {
      "wort": "Sichel",
-     "start": 7.682,
-     "ende": 8.082
+     "start": 7.722,
+     "ende": 8.102
     },
     {
      "wort": "in",
-     "start": 8.082,
+     "start": 8.102,
      "ende": 8.182
     },
     {
      "wort": "der",
      "start": 8.182,
-     "ende": 8.282
+     "ende": 8.302
     },
     {
      "wort": "Hand",
-     "start": 8.282,
+     "start": 8.302,
      "ende": 8.462
     }
    ]
@@ -150,7 +150,7 @@
    "nr": 4,
    "text": "Der Krampus.",
    "start": 9.438,
-   "ende": 10.317,
+   "ende": 10.321,
    "pause_s": 0.45,
    "marke": "krampus_name",
    "gehoert": "Der Krampus.",
@@ -163,7 +163,7 @@
     {
      "wort": "Krampus",
      "start": 9.598,
-     "ende": 10.158
+     "ende": 10.118
     }
    ]
   },
@@ -171,10 +171,10 @@
    "nr": 5,
    "text": "Er kommt im Dezember, mit Kette und Rute.",
    "start": 10.767,
-   "ende": 13.513,
+   "ende": 13.504,
    "pause_s": 0.8,
    "marke": "krampus",
-   "gehoert": "Er kommt im Dezember, mit Kette und Rute.",
+   "gehoert": "Er kommt in Dezember, mit Kette und Rute.",
    "woerter": [
     {
      "wort": "Er",
@@ -184,37 +184,37 @@
     {
      "wort": "kommt",
      "start": 10.907,
-     "ende": 11.187
+     "ende": 11.207
     },
     {
      "wort": "im",
-     "start": 11.187,
-     "ende": 11.407
+     "start": 11.207,
+     "ende": 11.387
     },
     {
      "wort": "Dezember",
-     "start": 11.407,
-     "ende": 11.967
+     "start": 11.387,
+     "ende": 11.907
     },
     {
      "wort": "mit",
-     "start": 12.287,
-     "ende": 12.387
+     "start": 12.207,
+     "ende": 12.307
     },
     {
      "wort": "Kette",
-     "start": 12.387,
-     "ende": 12.787
+     "start": 12.307,
+     "ende": 12.727
     },
     {
      "wort": "und",
-     "start": 12.787,
-     "ende": 12.967
+     "start": 12.727,
+     "ende": 13.007
     },
     {
      "wort": "Rute",
-     "start": 12.967,
-     "ende": 13.307
+     "start": 13.007,
+     "ende": 13.367
     }
    ]
   },
@@ -222,7 +222,7 @@
    "nr": 6,
    "text": "Und der Nachtkrapp.",
    "start": 14.313,
-   "ende": 15.422,
+   "ende": 15.421,
    "pause_s": 0.45,
    "marke": "nachtkrapp_name",
    "gehoert": "Und der Nachtkrapp.",
@@ -230,17 +230,17 @@
     {
      "wort": "Und",
      "start": 14.313,
-     "ende": 14.553
+     "ende": 14.513
     },
     {
      "wort": "der",
-     "start": 14.553,
-     "ende": 14.713
+     "start": 14.513,
+     "ende": 14.653
     },
     {
      "wort": "Nachtkrapp",
-     "start": 14.713,
-     "ende": 15.393
+     "start": 14.653,
+     "ende": 15.333
     }
    ]
   },
@@ -261,37 +261,37 @@
     {
      "wort": "holt",
      "start": 16.032,
-     "ende": 16.432
+     "ende": 16.372
     },
     {
      "wort": "Kinder",
-     "start": 16.432,
-     "ende": 16.752
+     "start": 16.372,
+     "ende": 16.672
     },
     {
      "wort": "die",
-     "start": 17.132,
-     "ende": 17.252
+     "start": 17.012,
+     "ende": 17.152
     },
     {
      "wort": "nachts",
-     "start": 17.252,
-     "ende": 17.512
+     "start": 17.152,
+     "ende": 17.452
     },
     {
      "wort": "noch",
-     "start": 17.512,
-     "ende": 17.652
+     "start": 17.452,
+     "ende": 17.612
     },
     {
      "wort": "draußen",
-     "start": 17.652,
+     "start": 17.612,
      "ende": 17.952
     },
     {
      "wort": "sind",
      "start": 17.952,
-     "ende": 18.272
+     "ende": 18.292
     }
    ]
   },
@@ -299,7 +299,7 @@
    "nr": 8,
    "text": "Ich habe nie daran geglaubt.",
    "start": 19.337,
-   "ende": 20.808,
+   "ende": 20.804,
    "pause_s": 0.75,
    "marke": "zweifel",
    "gehoert": "Ich habe nie daran geglaubt.",
@@ -312,22 +312,22 @@
     {
      "wort": "habe",
      "start": 19.497,
-     "ende": 19.657
+     "ende": 19.677
     },
     {
      "wort": "nie",
-     "start": 19.657,
-     "ende": 19.837
+     "start": 19.677,
+     "ende": 19.857
     },
     {
      "wort": "daran",
-     "start": 19.837,
-     "ende": 20.077
+     "start": 19.857,
+     "ende": 20.057
     },
     {
      "wort": "geglaubt",
-     "start": 20.077,
-     "ende": 20.757
+     "start": 20.057,
+     "ende": 20.777
     }
    ]
   },
@@ -335,7 +335,7 @@
    "nr": 9,
    "text": "Bis gestern Nacht etwas an mein Fenster geklopft hat.",
    "start": 21.558,
-   "ende": 24.58,
+   "ende": 24.588,
    "pause_s": 0.0,
    "marke": "fenster",
    "gehoert": "Bis gestern Nacht etwas an mein Fenster geklopft hat.",
@@ -348,42 +348,42 @@
     {
      "wort": "gestern",
      "start": 21.678,
-     "ende": 22.198
+     "ende": 22.218
     },
     {
      "wort": "Nacht",
-     "start": 22.198,
-     "ende": 22.478
+     "start": 22.218,
+     "ende": 22.498
     },
     {
      "wort": "etwas",
-     "start": 22.478,
+     "start": 22.498,
      "ende": 22.818
     },
     {
      "wort": "an",
      "start": 22.818,
-     "ende": 23.118
+     "ende": 23.078
     },
     {
      "wort": "mein",
-     "start": 23.118,
-     "ende": 23.218
+     "start": 23.078,
+     "ende": 23.198
     },
     {
      "wort": "Fenster",
-     "start": 23.218,
+     "start": 23.198,
      "ende": 23.658
     },
     {
      "wort": "geklopft",
      "start": 23.658,
-     "ende": 24.238
+     "ende": 24.258
     },
     {
      "wort": "hat",
-     "start": 24.238,
-     "ende": 24.418
+     "start": 24.258,
+     "ende": 24.398
     }
    ]
   }

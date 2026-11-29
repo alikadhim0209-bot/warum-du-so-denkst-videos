@@ -418,7 +418,8 @@ def pruefe_bildaufbau(szene):
     """Kein Gesicht unter der Schrift: Koepfe der Figuren und Augen der Monster duerfen nicht im Untertitelband liegen.
 
     In einer Totale (ganze Figur im Bild, hoechstens 70 % der Bildhoehe gross) sollen ausserdem die Fuesse ueber dem Band stehen –
-    das untere Viertel bleibt ruhig. Gezaehlt wird nur, was mindestens 8 Bilder anhaelt; ein Kamerasprung darf kurz durchs Band fahren.
+    das untere Viertel bleibt ruhig. Gemessen wird jedes zweite Bild; Bilder, in denen die Kamera springt (schneller als 25 % je Sekunde),
+    zaehlen nicht – waehrend eines Sprungs ist das Bild in Bewegung. Gemeldet wird, was mindestens 8 ruhige Bilder anhaelt.
     """
     m = []
     cam = szene.camera
@@ -436,12 +437,24 @@ def pruefe_bildaufbau(szene):
             ziele += [(o, t, t.get("studio_auge", "Auge"), 0.02, 0.05) for t in o.children if t.get("studio_teilart") == "augapfel"]
     if not ziele:
         return m
-    bilder = _stichbilder(szene)
+    bilder = _stichbilder(szene, hoechstens=max(40, (szene.frame_end - szene.frame_start) // 2 + 1))
     schritt = (bilder[1] - bilder[0]) if len(bilder) > 1 else 1
     merken = szene.frame_current
     band, fuesse = {}, {}
+    fps = szene.render.fps
+
+    def ausschnitt(f):
+        szene.frame_set(f)
+        return cam.matrix_world.translation.x, cam.matrix_world.translation.z, konfig.SENSOR_HOEHE * konfig.KAMERA_ABSTAND / cam.data.lens
+
     for f in bilder:
         if len(bilder) > 1:
+            x0_, z0_, h0_ = ausschnitt(max(szene.frame_start, f - 1))
+            x1_, z1_, h1_ = ausschnitt(min(szene.frame_end, f + 1))
+            dt = max(1, min(szene.frame_end, f + 1) - max(szene.frame_start, f - 1)) / fps
+            tempo = max(abs(math.log(h0_ / h1_)), math.hypot(x1_ - x0_, z1_ - z0_) / (h0_ * konfig.BREITE / konfig.HOEHE)) * 100 / dt
+            if tempo > 25.0:
+                continue                                              # Kamerasprung: zaehlt nicht
             szene.frame_set(f)
         for rig, teil, art, hinweis, fehler in ziele:
             b = _bb(teil)

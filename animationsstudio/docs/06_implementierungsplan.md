@@ -26,9 +26,9 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 
 ---
 
-### Vorgezogen: Kurzfilm „Drei Wesen“ (29.11.2026) – wird gerendert
+### Vorgezogen: Kurzfilm „Drei Wesen“ (29.11.2026) ✅
 
-Auf deinen Wunsch entsteht vor dem Plan ein erster Film: 30 Sekunden, drei bewegliche Monster, kostenlose Stimme, Ton und Untertitel (`projekte/drei_wesen/video.mp4`). Er ist ein Längsschnitt durch alle Stufen und hat aus jeder ein Stück vorweggenommen:
+Auf deinen Wunsch ist vor dem Plan ein erster Film entstanden: 30 Sekunden, drei bewegliche Monster, kostenlose Stimme, Ton und Untertitel (`projekte/drei_wesen/video.mp4`). Er besteht die Endabnahme gegen die Referenzen mit 0 Fehlern und 1 Hinweis; die erste Fassung war mit 5 Fehlern durchgefallen (zu hektisch geschnitten, Ton zu dicht). Er ist ein Längsschnitt durch alle Stufen und hat aus jeder ein Stück vorweggenommen:
 
 - **aus Stufe 2:** Skelett, Gangart, Gesten und beweglicher Blick für alle drei Monster.
 - **aus Stufe 3:** fünf fertige Schauplätze, darunter der erste Innenraum; Eigenbewegung der Kulisse.
@@ -144,6 +144,6 @@ Stufe 2 und 3 sind unabhängig voneinander. Stufe 5 kann parallel zu Stufe 4 lau
 | 1 | **Papierpuppen auf 3D-Bühne** (wie die drei Referenzen) – oder plastische 3D-Figuren mit Volumen? | Papierpuppen. Nur so bleibt es der Stil der Referenzen. | alles ab Stufe 2 |
 | 2 | **Wo wird in Endqualität gerendert?** In der Cloud (langsam, aber ohne dein Zutun) oder auf deinem PC mit Grafikkarte? | Erst Cloud. Falls du einen PC mit Grafikkarte hast: Skript 00 dort laufen lassen und mir das Ergebnis schicken. | Stufe 6 |
 | 3 | **Die drei fehlenden Referenzvideos:** Sollen sie in denselben Stil einfließen oder ein eigenes Stilprofil bekommen? | Bitte hochladen; ich vermesse sie mit denselben Werkzeugen und sage dir dann, ob sie zum selben Stil gehören. | Style-Bible |
-| 4 | **Erzählstimme:** Für den Kurzfilm hast du die kostenlose Stimme gewählt (Piper, „Thorsten“). Bleibt sie – oder für ganze Videos zurück zu ElevenLabs? | Erst den Kurzfilm anhören. Wenn dir die freie Stimme zu gleichförmig ist: ElevenLabs ab 24.12., das Werkzeug dafür ist austauschbar. | Stufe 5 |
+| 4 | **Erzählstimme:** Für den Kurzfilm hast du die kostenlose Stimme gewählt (Piper, „Thorsten medium“, CC0). Bleibt sie – oder für ganze Videos zurück zu ElevenLabs? | Erst den Kurzfilm anhören. Wenn dir die freie Stimme zu gleichförmig ist: ElevenLabs ab 24.12. Die Stimme lässt sich in jedem fertigen Film tauschen, ohne neu zu rendern. | Stufe 5 |
 
 Ohne Antwort arbeite ich mit meiner Empfehlung weiter.

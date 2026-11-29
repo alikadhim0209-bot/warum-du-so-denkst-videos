@@ -1,0 +1,404 @@
+{
+ "datei": "projekte/drei_wesen/video.mp4",
+ "dauer_s": 30.02,
+ "lautheit": {
+  "lufs_integriert": -16.4,
+  "lra_lu": 3.0,
+  "true_peak_dbtp": -1.5,
+  "spitze_dbfs": -1.45,
+  "rms_dbfs": -18.46
+ },
+ "stereo": {
+  "korrelation_lr": 0.977,
+  "seite_zu_mitte_db": -19.3
+ },
+ "sprache": {
+  "quelle": "Whisper-Wortzeiten (gemessen)",
+  "woerter": 56,
+  "erstes_wort_s": 0.5,
+  "letztes_wort_ende_s": 24.4,
+  "woerter_pro_min_gesamt": 140.6,
+  "woerter_pro_min_reine_sprechzeit": 205.9,
+  "pause_nach_satz_median_s": 0.86,
+  "pause_nach_komma_median_s": 0.3,
+  "pausen_ueber_1s": 2,
+  "laengste_pause_s": 1.07,
+  "saetze": 9,
+  "sprechanteil": 0.549,
+  "stimme_setzt_ein_s": 0.1,
+  "grundton_hz_median": 103.3,
+  "grundton_messpunkte": 255,
+  "pegel_sprache_dbfs": -16.8
+ },
+ "bett": {
+  "anteil_zeit_ohne_sprache": 0.276,
+  "pegel_dbfs": -22.0,
+  "abstand_zur_sprache_db": 5.2,
+  "energieanteil_unter_120hz": 0.698,
+  "energieanteil_120_500hz": 0.149,
+  "energieanteil_500_2000hz": 0.077,
+  "energieanteil_ueber_2000hz": 0.076,
+  "staerkste_frequenz_hz": 53.8
+ },
+ "effekte": {
+  "sub_schlaege": 53,
+  "sub_schlaege_pro_10s": 17.66,
+  "hohe_einsaetze_ausserhalb_sprache": 4,
+  "hinweis": "Sub-Schlaege (25–80 Hz: Booms, Klopfen, Stampfen) sind auch unter Sprache messbar. Hohe Einsaetze (Klirren, Zischen) lassen sich innerhalb der Sprache nicht von Konsonanten trennen und werden nur in Sprechpausen gezaehlt.",
+  "sub_liste": [
+   {
+    "t": 0.37,
+    "band": "sub",
+    "staerke": 6.5,
+    "in_sprache": true
+   },
+   {
+    "t": 0.74,
+    "band": "sub",
+    "staerke": 14.7,
+    "in_sprache": true
+   },
+   {
+    "t": 1.39,
+    "band": "sub",
+    "staerke": 12.7,
+    "in_sprache": true
+   },
+   {
+    "t": 1.93,
+    "band": "sub",
+    "staerke": 14.4,
+    "in_sprache": true
+   },
+   {
+    "t": 2.31,
+    "band": "sub",
+    "staerke": 11.4,
+    "in_sprache": true
+   },
+   {
+    "t": 2.84,
+    "band": "sub",
+    "staerke": 12.3,
+    "in_sprache": true
+   },
+   {
+    "t": 3.19,
+    "band": "sub",
+    "staerke": 8.9,
+    "in_sprache": false
+   },
+   {
+    "t": 4.09,
+    "band": "sub",
+    "staerke": 7.8,
+    "in_sprache": true
+   },
+   {
+    "t": 4.49,
+    "band": "sub",
+    "staerke": 12.8,
+    "in_sprache": true
+   },
+   {
+    "t": 5.49,
+    "band": "sub",
+    "staerke": 14.9,
+    "in_sprache": true
+   },
+   {
+    "t": 6.27,
+    "band": "sub",
+    "staerke": 10.8,
+    "in_sprache": true
+   },
+   {
+    "t": 6.97,
+    "band": "sub",
+    "staerke": 12.7,
+    "in_sprache": true
+   },
+   {
+    "t": 7.88,
+    "band": "sub",
+    "staerke": 15.8,
+    "in_sprache": true
+   },
+   {
+    "t": 8.28,
+    "band": "sub",
+    "staerke": 16.7,
+    "in_sprache": true
+   },
+   {
+    "t": 8.74,
+    "band": "sub",
+    "staerke": 14.1,
+    "in_sprache": false
+   },
+   {
+    "t": 9.32,
+    "band": "sub",
+    "staerke": 15.4,
+    "in_sprache": true
+   },
+   {
+    "t": 9.76,
+    "band": "sub",
+    "staerke": 15.7,
+    "in_sprache": true
+   },
+   {
+    "t": 10.43,
+    "band": "sub",
+    "staerke": 15.2,
+    "in_sprache": false
+   },
+   {
+    "t": 10.84,
+    "band": "sub",
+    "staerke": 13.0,
+    "in_sprache": true
+   },
+   {
+    "t": 11.4,
+    "band": "sub",
+    "staerke": 17.9,
+    "in_sprache": true
+   },
+   {
+    "t": 11.76,
+    "band": "sub",
+    "staerke": 10.8,
+    "in_sprache": true
+   },
+   {
+    "t": 12.34,
+    "band": "sub",
+    "staerke": 7.4,
+    "in_sprache": true
+   },
+   {
+    "t": 12.84,
+    "band": "sub",
+    "staerke": 14.8,
+    "in_sprache": true
+   },
+   {
+    "t": 13.26,
+    "band": "sub",
+    "staerke": 12.1,
+    "in_sprache": true
+   },
+   {
+    "t": 13.64,
+    "band": "sub",
+    "staerke": 17.8,
+    "in_sprache": false
+   },
+   {
+    "t": 14.04,
+    "band": "sub",
+    "staerke": 14.2,
+    "in_sprache": false
+   },
+   {
+    "t": 15.2,
+    "band": "sub",
+    "staerke": 10.5,
+    "in_sprache": true
+   },
+   {
+    "t": 15.66,
+    "band": "sub",
+    "staerke": 10.8,
+    "in_sprache": true
+   },
+   {
+    "t": 16.03,
+    "band": "sub",
+    "staerke": 12.6,
+    "in_sprache": true
+   },
+   {
+    "t": 16.65,
+    "band": "sub",
+    "staerke": 6.7,
+    "in_sprache": true
+   },
+   {
+    "t": 17.33,
+    "band": "sub",
+    "staerke": 11.4,
+    "in_sprache": true
+   },
+   {
+    "t": 17.76,
+    "band": "sub",
+    "staerke": 11.2,
+    "in_sprache": true
+   },
+   {
+    "t": 18.16,
+    "band": "sub",
+    "staerke": 12.0,
+    "in_sprache": true
+   },
+   {
+    "t": 19.17,
+    "band": "sub",
+    "staerke": 8.0,
+    "in_sprache": true
+   },
+   {
+    "t": 19.52,
+    "band": "sub",
+    "staerke": 15.3,
+    "in_sprache": true
+   },
+   {
+    "t": 20.29,
+    "band": "sub",
+    "staerke": 15.1,
+    "in_sprache": true
+   },
+   {
+    "t": 20.98,
+    "band": "sub",
+    "staerke": 8.0,
+    "in_sprache": true
+   },
+   {
+    "t": 21.78,
+    "band": "sub",
+    "staerke": 10.9,
+    "in_sprache": true
+   },
+   {
+    "t": 22.23,
+    "band": "sub",
+    "staerke": 6.7,
+    "in_sprache": true
+   },
+   {
+    "t": 22.62,
+    "band": "sub",
+    "staerke": 13.0,
+    "in_sprache": true
+   },
+   {
+    "t": 23.34,
+    "band": "sub",
+    "staerke": 11.9,
+    "in_sprache": true
+   },
+   {
+    "t": 23.74,
+    "band": "sub",
+    "staerke": 10.3,
+    "in_sprache": true
+   },
+   {
+    "t": 24.3,
+    "band": "sub",
+    "staerke": 19.8,
+    "in_sprache": true
+   },
+   {
+    "t": 25.07,
+    "band": "sub",
+    "staerke": 10.0,
+    "in_sprache": false
+   },
+   {
+    "t": 25.54,
+    "band": "sub",
+    "staerke": 15.3,
+    "in_sprache": false
+   },
+   {
+    "t": 25.95,
+    "band": "sub",
+    "staerke": 11.3,
+    "in_sprache": false
+   },
+   {
+    "t": 26.34,
+    "band": "sub",
+    "staerke": 15.4,
+    "in_sprache": false
+   },
+   {
+    "t": 27.05,
+    "band": "sub",
+    "staerke": 12.9,
+    "in_sprache": false
+   },
+   {
+    "t": 27.56,
+    "band": "sub",
+    "staerke": 22.3,
+    "in_sprache": false
+   },
+   {
+    "t": 27.91,
+    "band": "sub",
+    "staerke": 22.5,
+    "in_sprache": false
+   },
+   {
+    "t": 28.61,
+    "band": "sub",
+    "staerke": 19.6,
+    "in_sprache": false
+   },
+   {
+    "t": 29.02,
+    "band": "sub",
+    "staerke": 16.2,
+    "in_sprache": false
+   },
+   {
+    "t": 29.61,
+    "band": "sub",
+    "staerke": 6.7,
+    "in_sprache": false
+   }
+  ],
+  "hoch_liste_ausserhalb_sprache": [
+   {
+    "t": 25.04,
+    "band": "hoch",
+    "staerke": 36.0,
+    "in_sprache": false
+   },
+   {
+    "t": 25.54,
+    "band": "hoch",
+    "staerke": 32.6,
+    "in_sprache": false
+   },
+   {
+    "t": 26.04,
+    "band": "hoch",
+    "staerke": 34.1,
+    "in_sprache": false
+   },
+   {
+    "t": 27.5,
+    "band": "hoch",
+    "staerke": 34.6,
+    "in_sprache": false
+   }
+  ]
+ },
+ "stille_loecher": [
+  {
+   "t": 21.12,
+   "dauer_s": 0.44
+  }
+ ],
+ "ende": {
+  "ausblende_letzte_s_db": -8.3
+ }
+}

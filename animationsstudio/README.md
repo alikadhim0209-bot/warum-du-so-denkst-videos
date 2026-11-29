@@ -4,15 +4,15 @@ Ein dauerhaftes, wiederverwendbares Produktionssystem für animierte Hochkant-Vi
 
 Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referenzvideos.
 
-> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist gebaut und geprüft, die 900 Bilder werden gerade gerendert: 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Ein ganzes Video (175 s) auf Knopfdruck erzeugt das System noch nicht – siehe Stufenplan.
+> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Ein ganzes Video (175 s) auf Knopfdruck erzeugt das System noch nicht – siehe Stufenplan.
 
 ## Erster Film: „Drei Wesen“ (30 s)
 
-**Video folgt, sobald das Rendern fertig ist** · [so ist er gebaut](projekte/drei_wesen/LIES_MICH.md)
+**[▶ projekte/drei_wesen/video.mp4](projekte/drei_wesen/video.mp4)** · [so ist er gebaut](projekte/drei_wesen/LIES_MICH.md) · [Endabnahme](qa/berichte/drei_wesen_endabnahme.md)
 
 ![Einstellungen](projekte/drei_wesen/einstellungen.jpg)
 
-*Die elf Einstellungen: Dorfstraße – Mittagsfrau – Krampus – Nachtkrapp – Kinderzimmer mit dem Raben am Fenster.*
+*Bilder aus allen Einstellungen: Dorfstraße – Mittagsfrau – Krampus – Nachtkrapp – Kinderzimmer mit dem Raben am Fenster.*
 
 ![Stilprobe](docs/bilder/B02_stilprobe_totale_und_nah.jpg)
 
@@ -69,8 +69,8 @@ Die Werkzeuge außerhalb von Blender brauchen Python 3 mit `numpy`, `scipy`, `op
 |---|---|
 | Paket `studio/` | 18 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett, 7 Gesichtsausdrücken und 5 Outfits, 3 bewegliche Monster, 17 Bewegungen, 5 Schauplätze mit Eigenbewegung, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
 | Bibliotheken `bibliothek/` | Materialien, Hauptfigur mit Kleiderschrank, 3 Monster mit Skelett, 17 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge noch leer |
-| Werkzeuge `werkzeuge/` | kostenlose Erzählstimme mit Wortzeiten (Piper), Tonmischung nach Referenzwerten, Zusammenbau mit Untertiteln und Abblenden |
-| Qualitätssicherung `qa/` | Szenenprüfung (11 Prüfungen, darunter Augenregel der Monster und „kein Gesicht unter der Schrift“), Selbsttest 30 von 30, Endabnahme gegen Referenzbereiche – auch für Kurzfilme |
+| Werkzeuge `werkzeuge/` | kostenlose Erzählstimme mit Wortzeiten (Piper, CC0-Stimme; austauschbar ohne neues Rendern), Tonmischung nach Referenzwerten, Zusammenbau mit Untertiteln und Abblenden |
+| Qualitätssicherung `qa/` | Szenenprüfung (11 Prüfungen, darunter Augenregel der Monster und „kein Gesicht unter der Schrift“), Selbsttest 30 von 30, Prüfung der gerenderten Bilder, Verständlichkeit der Stimme, Endabnahme gegen Referenzbereiche – auch für Kurzfilme |
 | Belege | [Kleiderschrank](docs/bilder/B04_kleiderschrank.png), [Monster](docs/bilder/B05_monster_uebersicht.jpg), [Figurenblatt](docs/bilder/B01_figurenblatt.png), [Bewegungstest](projekte/_stilprobe/bewegungstest.mp4), [Bildstreifen](docs/bilder/B03_bewegungstest_bildstreifen.jpg), [Farbskript](docs/bilder/A01_farbskript_referenzen_vs_bisher.png) |
 
 ## Verhältnis zum `/horror`-Befehl

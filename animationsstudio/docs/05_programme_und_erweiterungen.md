@@ -15,23 +15,35 @@ Stand: 29.11.2026
 | **ffmpeg / ffprobe** | Schnitt, Ton, Messwerkzeuge | kostenlos | vorhanden |
 | Python 3 mit `numpy`, `opencv-python-headless`, `scipy` | Messwerkzeuge in `qa/` | kostenlos | installiert |
 | faster-whisper | Wortzeiten der Sprachaufnahme | kostenlos | vorhanden (aus dem `/horror`-Skill) |
-| **Piper** (`piper-tts` 1.8) | kostenlose Erzählstimme, läuft ohne Internet und ohne Konto | kostenlos (Programm GPL-3, Stimme „Thorsten“ CC0) | installiert, im Kurzfilm „Drei Wesen“ benutzt |
+| **Piper** (`piper-tts` 1.8) | kostenlose Erzählstimme, läuft ohne Internet und ohne Konto | kostenlos (Programm GPL-3; Stimme „Thorsten medium“ CC0, siehe unten) | installiert, im Kurzfilm „Drei Wesen“ benutzt |
 | Demucs | trennt Stimme von Musik – nur für die Referenzanalyse | kostenlos | einmalig benutzt |
 | Schriften Source Sans 3, Source Code Pro | Untertitel, Titelkarte | kostenlos (OFL) | liegen im Repository |
 | ElevenLabs | Erzählstimme „Vincent Crowe“ | **kostenpflichtig** (Credits) | Guthaben derzeit aufgebraucht, neu ab 24.12. |
 
 **LTS** heißt Langzeitversion: Blender 5.2 bekommt zwei Jahre lang Fehlerkorrekturen. Deshalb baut das Studio darauf und nicht auf der neuesten Version 5.3.
 
-**Kostenlose Stimme (Piper):** `werkzeuge/stimme_piper.py` spricht jeden Satz einzeln, stellt die Stimme etwas tiefer und misst die Wortzeiten nach. Benutzt wird die deutsche Stimme `de_DE-thorsten-high` (frei lizenziert, CC0 – auch für gewerbliche Videos). Vier weitere deutsche Stimmen sind geladen und stehen zur Auswahl (Thorsten mittel, Thorsten mit Gefühlslagen einschließlich Flüstern, Karlsson, Pavoque).
+**Kostenlose Stimme (Piper):** `werkzeuge/stimme_piper.py` spricht jeden Satz einzeln, stellt die Stimme etwas tiefer und misst die Wortzeiten nach. Mit `--zeitplan` lässt sich die Stimme eines fertigen Films tauschen, ohne neu zu rendern: Jeder Satz wird auf Anfang und Länge des alten Satzes gebracht.
 
-Ehrliche Einordnung: Ich kann Ton nicht hören, nur messen. Gemessen ist: Jedes der 56 Wörter wird von der Spracherkennung richtig verstanden, das Tempo liegt bei 139,5 Wörtern pro Minute (Referenz 141,8–143,2), die Grundtonhöhe nach dem Tieferstellen bei rund 105 Hz. Wie lebendig die Stimme klingt, musst du beurteilen – freie Stimmen sind erfahrungsgemäß gleichförmiger als ElevenLabs.
+**Welche Stimme – die Lizenz entscheidet** (geprüft am 29.11.2026 in den Modellkarten der Stimmen):
+
+| Stimme | Datensatz | weitertrainiert aus | für Videos mit Einnahmen |
+|---|---|---|---|
+| **`de_DE-thorsten-medium`** (Standard) | Thorsten-Voice, CC0 | „rdh“ (flämisch), CC0 | **ja** – alles CC0 |
+| `de_DE-thorsten_emotional-medium` (mit Flüstern, Wut, Schläfrigkeit …) | Thorsten-Voice, CC0 | Thorsten medium | ja – alles CC0 |
+| `de_DE-thorsten-high` | Thorsten-Voice, CC0 | „lessac“ (Englisch) – **Forschungslizenz** | unklar, nicht verwenden |
+| `de_DE-karlsson-low` | M-AILABS (eigene Lizenz) | „ryan“ (Englisch) | ungeprüft, nicht verwenden |
+| `de_DE-pavoque-low` | Pavoque, **CC BY-NC-SA** | „ryan“ (Englisch) | **nein** – nur nicht-kommerziell |
+
+Der erste Schnitt von „Drei Wesen“ war mit `thorsten-high` gesprochen. Nach der Lizenzprüfung ist die Stimme gegen `thorsten-medium` getauscht – mit `--zeitplan`, ohne neues Rendern.
+
+Ehrliche Einordnung: Ich kann Ton nicht hören, nur messen. Gemessen ist: In der fertigen Mischung versteht die Spracherkennung 54 von 56 Wörtern (`qa/verstaendlichkeit.py`), das Tempo liegt bei 140,6 Wörtern pro Minute (Referenz 141,8–143,2), der Grundton nach dem Tieferstellen bei 103 Hz. Wie lebendig die Stimme klingt, musst du beurteilen – freie Stimmen sind erfahrungsgemäß gleichförmiger als ElevenLabs.
 
 Einrichtung (einmal je Rechner oder Sitzung):
 
 ```
 pip install piper-tts faster-whisper scipy
 mkdir -p ~/.piper-voices && cd ~/.piper-voices
-for e in onnx onnx.json; do curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.$e; done
+for e in onnx onnx.json; do curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium/de_DE-thorsten-medium.$e; done
 ```
 
 ---

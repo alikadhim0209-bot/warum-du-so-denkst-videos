@@ -2,7 +2,7 @@
 
 - Szene: `sz02_kornfeld`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz02_kornfeld.blend`
-- Zeitpunkt: 2026-11-29 06:37:41
+- Zeitpunkt: 2026-11-29 07:31:31
 - Blender: 5.2.5 LTS
 - Bildbereich: 106–274
 - **Ergebnis: bestanden**

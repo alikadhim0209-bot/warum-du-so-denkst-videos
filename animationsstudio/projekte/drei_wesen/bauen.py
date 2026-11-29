@@ -211,7 +211,7 @@ def sz05_zimmer(f0, f1):
     kamera.sprung(cam, sprung, rx, 2.292, 1.0, dauer=P["sprung"]["dauer"])
     kamera.halten(cam, augen, f1 + 1, rx, 2.292, 1.0, zoom_pct_s=P["push_in_stark"]["zoom_pct_s"])
     mb.blick(nk, 0.0, 0.0, augen + 5)                                # der Blick springt zu uns
-    mb.geste(nk, "Kopfruck", augen + 26)
+    mb.geste(nk, "Kopfzucken", augen + 26)                           # in der Grossaufnahme nur ein kleines Zucken – ein grosser Ruck wirkt hier wie ein Schnitt
     ton(f0, "atmo", name="zimmer_nacht"); ton(weit, "stille"); ton(sprung + 4, "einschlag_gross"); ton(augen + 28, "knacken")
     for i in range(5):
         ton(los + 16 * (i + 1), "landen_fern")

@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-29 05:05:24",
+ "erzeugt": "2026-11-29 07:34:45",
  "blender": "5.2.5 LTS",
  "stil": "folklore_horror",
  "materialien": {
@@ -178,6 +178,12 @@
   },
   "AN_Nachtkrapp_Kopfruck": {
    "laenge": 44,
+   "schleife": false,
+   "geste": true,
+   "monster": "Nachtkrapp"
+  },
+  "AN_Nachtkrapp_Kopfzucken": {
+   "laenge": 36,
    "schleife": false,
    "geste": true,
    "monster": "Nachtkrapp"

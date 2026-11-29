@@ -94,3 +94,27 @@ Das Fundament ist ein Anfang, kein fertiges Studio. Offen sind:
 6. **Die Automatik** von der Geschichte zum Video existiert noch nicht: Stimme, Ton, Untertitel und Zusammenbau laufen als Werkzeuge, das Bauskript eines Films ist aber noch Handarbeit.
 
 Der Weg dorthin steht in `06_implementierungsplan.md`.
+
+---
+
+## 6. Gegenprobe: der erste Film aus dem neuen System
+
+Am 29.11.2026 ist mit dem Studio der Kurzfilm „Drei Wesen“ entstanden (30 s, `projekte/drei_wesen/`). Er wurde mit denselben Werkzeugen vermessen wie das alte Mittagsfrau-Video. Zählwerte (Schnitte, Sprünge) sind auf die Filmlänge umgerechnet, verglichen wird also ihre Dichte.
+
+| Merkmal | Mittagsfrau (alt) | Drei Wesen | Referenzen |
+|---|---|---|---|
+| Ergebnis der Endabnahme | durchgefallen: 5 Fehler, 7 Hinweise | **bestanden: 0 Fehler, 1 Hinweis** | – |
+| Kamerasprünge innerhalb von Szenen | 0 | 4 in 30 s | 7–18 in 175 s |
+| typische Dauer einer Einstellung | 5,0 s | 2,4 s | 2,7–3,5 s |
+| Korn in ruhigen Flächen | 1,85 | 0,42 | 0,49–0,52 |
+| mittlere Helligkeit | 111 | 86 | 65–94 |
+| Anteil dunkler Bilder | 10 % | 28 % | 21–66 % |
+| Detaildichte | 1,8 % | 4,3 % | 2,9–5,0 % |
+| Helligkeitsleben ruhiger Einstellungen | 0,02 | 0,09 | 0,16–0,22 |
+| Stereo-Korrelation | 0,82 | 0,98 | 0,95–0,97 |
+| Bassanteil des Musikbetts | 95 % | 70 % | 56–80 % |
+| Lautheitsumfang | 7,9 LU | 3,0 LU | 3,7–4,2 LU |
+
+**Was die Gegenprobe zeigt:** Die Lücken aus Abschnitt 1 sind im neuen System geschlossen oder deutlich kleiner. Am weitesten weg bleibt das Helligkeitsleben (0,09 statt 0,16–0,22). Es fehlen Rauch, flackernde Fenster und Partikel in den Innenräumen.
+
+**Was sie nicht zeigt:** Ein Kurzfilm von 30 s ist kein ganzes Video von 175 s. Ob das System auch über drei Minuten trägt – Legenden-Segment, Titelkarte, 30 Szenen –, ist erst nach Stufe 4 zu messen.

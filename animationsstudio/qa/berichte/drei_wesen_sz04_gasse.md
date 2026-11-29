@@ -2,7 +2,7 @@
 
 - Szene: `sz04_gasse`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen/sz04_gasse.blend`
-- Zeitpunkt: 2026-11-29 06:38:17
+- Zeitpunkt: 2026-11-29 07:31:38
 - Blender: 5.2.5 LTS
 - Bildbereich: 423–571
 - **Ergebnis: bestanden**

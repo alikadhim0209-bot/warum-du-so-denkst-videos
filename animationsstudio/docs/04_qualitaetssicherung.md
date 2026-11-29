@@ -15,7 +15,9 @@ Grundsatz: **Geprüft wird gemessen, nicht nach Gefühl.** Jede Produktionsstufe
 | `skripte/05_pruefung_selbsttest.py` | die Prüfung selbst: baut 30 Fehler ein und kontrolliert, ob sie gefunden werden | Blender | ausgeführt ✅ |
 | `qa/videometrik.py` | fertiges Video: Schnitt, Kamera, Helligkeit, Detaildichte, Korn, Helligkeitsleben | Python, ffmpeg | ausgeführt ✅ |
 | `qa/audiometrik.py` | Tonspur: Lautheit, Stereo, Sprache, Musikbett, Stille-Löcher | Python, ffmpeg | ausgeführt ✅ |
-| `qa/stilvergleich.py` | Endabnahme: Messwerte gegen die Referenzbereiche (`qa/referenzbereiche.json`) | Python | ausgeführt ✅ |
+| `qa/stilvergleich.py` | Endabnahme: Messwerte gegen die Referenzbereiche (`qa/referenzbereiche.json`); mit `--soll-dauer` auch für Kurzfilme | Python | ausgeführt ✅ |
+| `qa/bildfolge_pruefen.py` | gerenderte Einzelbilder vor dem Zusammenbau: fehlende, schwarze, einfarbige und stehende Bilder, Aussetzer (ein Bild weicht von beiden Nachbarn ab) | Python, OpenCV | ausgeführt ✅, mit eingebauten Fehlern getestet |
+| `qa/verstaendlichkeit.py` | Spracherkennung hört die fertige Mischung und vergleicht Wort für Wort mit dem Text – ein Wort, das in der Mischung verloren geht, zeigt zu laute Musik oder Effekte an | Python, faster-whisper | ausgeführt ✅ |
 
 ---
 
@@ -108,8 +110,10 @@ Bewertung je Merkmal: *im Referenzbereich* · *in Toleranz* · *Hinweis* · *FEH
 | 1 Bibliothek | `qa/berichte/selbsttest.md`, Figurenblatt `docs/bilder/B01_figurenblatt.png`, je Monster `qa/berichte/monster_<name>.md` | ja (alle drei Monster: bestanden) |
 | 4 Layout | `qa/berichte/stilprobe_layout.md` | ja (Stilprobe: bestanden) |
 | 5 Animation | `qa/berichte/stilprobe_animation.md` | ja (Stilprobe: bestanden) |
-| 8 Endabnahme | `qa/berichte/<name>_endabnahme.md` | ja (Referenzen und Mittagsfrau) |
-| 2 Drehbuch, 3 Stimme, 6 Render, 7 Ton | – | geplant, siehe `06_implementierungsplan.md` |
+| 6 Render | `qa/berichte/<name>_render.md` | ja (Drei Wesen: 900 Bilder, bestanden) |
+| 7 Ton | `projekte/<name>/ton_bericht.json`, `qa/berichte/<name>_verstaendlichkeit.json` | ja (Drei Wesen: −16,4 LUFS, 54 von 56 Wörtern verstanden) |
+| 8 Endabnahme | `qa/berichte/<name>_endabnahme.md` | ja: Referenzen, altes Mittagsfrau-Video (durchgefallen), Drei Wesen erste Fassung (durchgefallen, `drei_wesen_fassung1_endabnahme.md`) und Endfassung (**bestanden mit 1 Hinweis**) |
+| 2 Drehbuch | – | geplant, siehe `06_implementierungsplan.md` (Stufe 4) |
 
 ---
 

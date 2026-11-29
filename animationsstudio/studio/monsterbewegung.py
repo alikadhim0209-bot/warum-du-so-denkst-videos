@@ -8,7 +8,7 @@ Zwei Arten von Aktionen (Bildzahlen bei 30 Bildern/s):
 
     Schleifen   AN_<Monster>_Stehen, _Schweben, _Stampfen, _Huepfen   – laufen nahtlos im Kreis; der Wechsel von einer
                 Schleife zur naechsten wird ueber einige Bilder weich ueberblendet (ruhe() nach bewege()).
-    Gesten      AN_<Monster>_Kopfneigen, _Sichelheben, _Drohen, _Zungenschlag, _Schwingen, _Kopfruck, _Picken
+    Gesten      AN_<Monster>_Kopfneigen, _Sichelheben, _Drohen, _Zungenschlag, _Schwingen, _Kopfruck, _Kopfzucken (fuer Grossaufnahmen), _Picken
                 – werden UEBER eine Schleife gelegt (geste()): ihre Werte addieren sich, die Endhaltung bleibt stehen.
 
 Der Blick (Iris und Pupille beider Augen) wird direkt gesetzt: blick(rig, x, z, bild).
@@ -147,12 +147,16 @@ def _nachtkrapp(rig):
 
     ruck = _geste(rig, "AN_Nachtkrapp_Kopfruck", 44, {"kopf": [(0, 0), (3, 15), (16, 15), (19, -11), (33, -11), (36, 13), (44, 13)]})
     _hart(ruck, rig, "kopf")
+    # Fuer Grossaufnahmen: dieselbe Vogelbewegung, aber klein. Ein Ruck von 15 Grad verschiebt in der Grossaufnahme das ganze Bild
+    # und wirkt wie ein harter Schnitt (gemessen in der ersten Endabnahme von "Drei Wesen").
+    zucken = _geste(rig, "AN_Nachtkrapp_Kopfzucken", 36, {"kopf": [(0, 0), (2, 5), (13, 5), (15, -4), (26, -4), (28, 4), (36, 4)]})
+    _hart(zucken, rig, "kopf")
     # drei Schnabelhiebe im Abstand von 15 Bildern: Treffer bei Bild 3, 18 und 33 (dort sitzt das Klopfgeraeusch)
     picken = _geste(rig, "AN_Nachtkrapp_Picken", 40, {("hebe", "kopf"): [(0, 0.0), (3, -0.075), (7, 0.0), (15, 0.0), (18, -0.075), (22, 0.0), (30, 0.0), (33, -0.075), (37, 0.0), (40, 0.0)],
                                                       "kopf": [(0, 0), (3, 5), (7, 0), (15, 0), (18, -4), (22, 0), (30, 0), (33, 5), (37, 0), (40, 0)]})
     _hart(picken, rig, "kopf")
     return [
-        stehen_act, huepfen_act, ruck, picken,
+        stehen_act, huepfen_act, ruck, zucken, picken,
         _geste(rig, "AN_Nachtkrapp_Schwingen", 18, {"fluegel.L": [(0, 0), (9, 74), (13, 63), (18, 67)], "fluegel.R": [(0, 0), (9, -74), (13, -63), (18, -67)],
                                                     ("hebe", "koerper"): [(0, 0.0), (9, 0.07), (18, 0.04)], "schwanz": [(0, 0), (9, -8), (18, -4)]}),
     ]
