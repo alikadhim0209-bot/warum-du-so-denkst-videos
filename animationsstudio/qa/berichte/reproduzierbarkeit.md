@@ -1,10 +1,10 @@
 # Reproduzierbarkeit der Testlaeufe (Auftrag 12)
 
-Erzeugt von `qa/reproduzierbarkeit.py` aus zwei vollstaendigen Laeufen von `qa/alle_tests.py` (2026-11-29 20:37:04 und 2026-11-29 20:50:59).
+Erzeugt von `qa/reproduzierbarkeit.py` aus zwei vollstaendigen Laeufen von `qa/alle_tests.py` (2026-11-29 20:50:59 und 2026-11-29 21:04:07).
 
-Ergebnis: **ABWEICHUNG**.
+Ergebnis: **beide Laeufe liefern fuer jeden der 513 Testfaelle dasselbe Ergebnis**.
 
-| Skript | Faelle a13_lauf1 | Faelle a13_lauf2 | bestanden a13_lauf1 | bestanden a13_lauf2 | jeder Fall gleich |
+| Skript | Faelle a13_lauf2 | Faelle a13_lauf3 | bestanden a13_lauf2 | bestanden a13_lauf3 | jeder Fall gleich |
 |---|---|---|---|---|---|
 | 05 | 31 | 31 | 31 | 31 | ja |
 | 09 | 26 | 26 | 26 | 26 | ja |
@@ -25,7 +25,7 @@ Ergebnis: **ABWEICHUNG**.
 
 ## Schritte des Testlaufs
 
-| Schritt | Art | a13_lauf1 | a13_lauf2 | gleich |
+| Schritt | Art | a13_lauf2 | a13_lauf3 | gleich |
 |---|---|---|---|---|
 | 05 Szenenpruefung, 30 eingebaute Fehler | test | 30 von 30 | 30 von 30 | ja |
 | 09 Figuren, Mimik, Gesten, Fingerabdruecke | test | 26 von 26 | 26 von 26 | ja |
@@ -45,7 +45,7 @@ Ergebnis: **ABWEICHUNG**.
 | Kern: Fundament – Modell, Register, Adapter, Tore (Auftrag 13) | test | 115 von 115 | 115 von 115 | ja |
 | Kern: Steuerung mit echtem Bau, Geschichten A und C (Auftrag 13) | test | 25 von 25 | 25 von 25 | ja |
 | Testinventar | auswertung | TESTINVENTAR 513 Faelle, 259 Regeln, 108 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0 | TESTINVENTAR 513 Faelle, 259 Regeln, 108 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0 | ja |
-| Qualitaetsmatrix (Verweise auf Testfaelle pruefen) | auswertung | QUALITAETSMATRIX 14 Kriterien: 11 vollstaendig belegt, 2 teilweise, 1 nicht belegt; 0 falsche Verweise oder fehlende Fel | QUALITAETSMATRIX 14 Kriterien: 3 mit drei Tests fuer die ganze Definition, 8 fuer einen Teil, 2 unvollstaendig, 1 ohne T | **nein** |
+| Qualitaetsmatrix (Verweise auf Testfaelle pruefen) | auswertung | QUALITAETSMATRIX 14 Kriterien: 3 mit drei Tests fuer die ganze Definition, 8 fuer einen Teil, 2 unvollstaendig, 1 ohne T | QUALITAETSMATRIX 14 Kriterien: 3 mit drei Tests fuer die ganze Definition, 8 fuer einen Teil, 2 unvollstaendig, 1 ohne T | ja |
 
 ## Dateien, die jeder Lauf neu schreibt (Pruefsumme MD5)
 

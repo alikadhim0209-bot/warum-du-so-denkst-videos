@@ -1,11 +1,11 @@
 {
- "zeitpunkt": "2026-11-29 19:30:44",
- "git_stand": "aa05ded",
+ "zeitpunkt": "2026-11-29 21:04:07",
+ "git_stand": "f2e88a6",
  "summe": {
-  "tests_schritte": 14,
+  "tests_schritte": 16,
   "berechnungen": 1,
-  "bestanden": 371,
-  "gesamt": 372,
+  "bestanden": 511,
+  "gesamt": 512,
   "schritte_ohne_zaehlung": []
  },
  "tests": [
@@ -15,7 +15,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/05_pruefung_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "30 von 30",
-   "sekunden": 29.8,
+   "sekunden": 30.8,
    "status": "ausgefuehrt"
   },
   {
@@ -24,7 +24,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/09_figuren_und_mimik_pruefen.py -- --ohne-bilder",
    "rueckgabe": 0,
    "ergebnis": "26 von 26",
-   "sekunden": 12.3,
+   "sekunden": 11.7,
    "status": "ausgefuehrt"
   },
   {
@@ -33,7 +33,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/14_gang_pruefen.py",
    "rueckgabe": 0,
    "ergebnis": "33 von 33",
-   "sekunden": 3.4,
+   "sekunden": 3.5,
    "status": "ausgefuehrt"
   },
   {
@@ -42,7 +42,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/15_umgebung_fingerabdruck.py -- --aus qa/berichte/umgebung_fingerabdruck_aktuell.json --stufen True,voll,deutlich,probe12",
    "rueckgabe": 0,
    "ergebnis": "20 Fingerabdruecke geschrieben",
-   "sekunden": 6.2,
+   "sekunden": 5.6,
    "status": "ausgefuehrt"
   },
   {
@@ -60,7 +60,7 @@
    "befehl": "/opt/blender/blender -b --factory-startup -P skripte/17_kopfumriss_pruefen.py -- --bilder",
    "rueckgabe": 0,
    "ergebnis": "25 von 25",
-   "sekunden": 28.8,
+   "sekunden": 28.2,
    "status": "ausgefuehrt"
   },
   {
@@ -69,7 +69,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/a10_demo_wiederholen.py",
    "rueckgabe": 0,
    "ergebnis": "17 von 17",
-   "sekunden": 288.2,
+   "sekunden": 283.8,
    "status": "ausgefuehrt"
   },
   {
@@ -78,7 +78,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/selbsttest_pruefwerkzeuge.py",
    "rueckgabe": 0,
    "ergebnis": "80 von 80",
-   "sekunden": 4.8,
+   "sekunden": 5.3,
    "status": "ausgefuehrt"
   },
   {
@@ -87,7 +87,7 @@
    "befehl": "/root/.horror-venv/bin/python qa/kameramessung_selbsttest.py",
    "rueckgabe": 0,
    "ergebnis": "21 von 22",
-   "sekunden": 74.5,
+   "sekunden": 74.0,
    "status": "ausgefuehrt"
   },
   {
@@ -141,7 +141,25 @@
    "befehl": "/root/.horror-venv/bin/python werkzeuge/stilprofile_erzeugen.py --pruefen",
    "rueckgabe": 0,
    "ergebnis": "3 von 3",
+   "sekunden": 0.2,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Kern: Fundament – Modell, Register, Adapter, Tore (Auftrag 13)",
+   "art": "test",
+   "befehl": "/root/.horror-venv/bin/python qa/kern_selbsttest.py",
+   "rueckgabe": 0,
+   "ergebnis": "115 von 115",
    "sekunden": 0.1,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Kern: Steuerung mit echtem Bau, Geschichten A und C (Auftrag 13)",
+   "art": "test",
+   "befehl": "/root/.horror-venv/bin/python qa/kern_lauf_test.py",
+   "rueckgabe": 0,
+   "ergebnis": "25 von 25",
+   "sekunden": 308.8,
    "status": "ausgefuehrt"
   },
   {
@@ -149,8 +167,17 @@
    "art": "auswertung",
    "befehl": "/root/.horror-venv/bin/python qa/testinventar.py",
    "rueckgabe": 0,
-   "ergebnis": "TESTINVENTAR 373 Faelle, 174 Regeln, 60 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0",
+   "ergebnis": "TESTINVENTAR 513 Faelle, 259 Regeln, 108 Fehlerarten; nicht eingeordnet 0, nicht gefunden 0",
    "sekunden": 0.2,
+   "status": "ausgefuehrt"
+  },
+  {
+   "test": "Qualitaetsmatrix (Verweise auf Testfaelle pruefen)",
+   "art": "auswertung",
+   "befehl": "/root/.horror-venv/bin/python qa/qualitaetsmatrix_pruefen.py",
+   "rueckgabe": 0,
+   "ergebnis": "QUALITAETSMATRIX 14 Kriterien: 3 mit drei Tests fuer die ganze Definition, 8 fuer einen Teil, 2 unvollstaendig, 1 ohne T",
+   "sekunden": 0.0,
    "status": "ausgefuehrt"
   }
  ]
