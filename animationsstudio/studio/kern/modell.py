@@ -38,11 +38,16 @@ import re
 from . import befund
 
 FORMAT = "film/2"
+FORMAT_3 = "film/3"                 # Auftrag 14: Stellprobe, Bewegungen mit Ort und Tiefe, Kameraziel "ort", Umgebungseffekte, Tonplan
+FORMATE = (FORMAT, FORMAT_3)
 HERKUNFT = ("text", "vorgabe", "annahme", "stil", "regel", "korrektur")
 GESCHUETZT = ("text", "vorgabe")
 GROESSEN = ("totale", "halbtotale", "halbnah", "nah", "grossaufnahme")
 BEWEGUNGSARTEN = ("gehen", "rennen", "stehen", "geste", "bewegen", "erscheinen")
 FORTBEWEGUNG = ("gehen", "rennen", "bewegen")
+BEWEGUNGSARTEN_3 = ("gehen", "schnell_gehen", "rennen", "schleichen", "rueckwaerts", "drehen", "fallen", "aufstehen", "springen", "geste", "bewegen", "auftritt")
+FORTBEWEGUNG_3 = ("gehen", "schnell_gehen", "rennen", "schleichen", "rueckwaerts", "bewegen", "auftritt")
+KAMERABEWEGUNGEN = ("statisch", "push_in", "pull_out", "schwenk", "verfolgung")
 QUELLE = "studio/kern/modell.py"
 
 
@@ -147,6 +152,11 @@ def entscheidungspfade(m):
         for feld in ("lebendig", "wetter"):
             if sz.get("umgebung", {}).get(feld) is not None:
                 out.append((f"{p}.umgebung.{feld}", sz["umgebung"][feld]))
+        for x in sz.get("umgebung", {}).get("effekte", []) or []:
+            out.append((f"{p}.umgebung.effekte[{x['id']}].art", x.get("art")))
+        for rolle, sp in (sz.get("stellprobe") or {}).items():
+            if sp.get("seite") is not None:
+                out.append((f"{p}.stellprobe.{rolle}.seite", sp["seite"]))
         for b in sz.get("bewegungen", []):
             out.append((f"{p}.bewegungen[{b['id']}].art", b.get("art")))
             for feld in ("name", "richtung"):
@@ -168,9 +178,11 @@ def pruefe(m, schritt=None):
     def melde(regel, text, stufe="fehler", **ort):
         out.append(befund.neu(regel, stufe, text, schritt=schritt, quelle=QUELLE, ort=ort))
 
-    if m.get("format") != FORMAT:
-        melde("modell.format", f"Format '{m.get('format')}' – erwartet '{FORMAT}'")
+    if m.get("format") not in FORMATE:
+        melde("modell.format", f"Format '{m.get('format')}' – erwartet '{FORMAT}' oder '{FORMAT_3}'")
         return out
+    drei = m["format"] == FORMAT_3
+    arten = BEWEGUNGSARTEN_3 if drei else BEWEGUNGSARTEN
     for feld in ("stil", "quelle", "figuren", "szenen", "entscheidungen"):
         if not m.get(feld):
             melde("modell.format", f"Pflichtfeld '{feld}' fehlt oder ist leer")
@@ -209,7 +221,12 @@ def pruefe(m, schritt=None):
             b = e.get("bild1", b) + 1
             if e.get("groesse") not in GROESSEN:
                 melde("modell.format", f"Einstellungsgroesse '{e.get('groesse')}' unbekannt", szene=sid, einstellung=e.get("nr"))
-            if e.get("ziel") not in list(sz.get("figuren", [])) + ["beide"]:
+            if drei and e.get("bewegung") not in KAMERABEWEGUNGEN:
+                melde("modell.format", f"Kamerabewegung '{e.get('bewegung')}' unbekannt", szene=sid, einstellung=e.get("nr"))
+            if drei and e.get("ziel") == "ort":
+                if not e.get("ziel_ort"):
+                    melde("modell.format", "Kameraziel 'ort' ohne Bildausschnitt (ziel_ort)", szene=sid, einstellung=e.get("nr"))
+            elif e.get("ziel") not in list(sz.get("figuren", [])) + ["beide"]:
                 melde("modell.verweis", f"Kameraziel '{e.get('ziel')}' ist keine Figur dieser Szene", szene=sid, einstellung=e.get("nr"))
         if not sz.get("einstellungen"):
             melde("modell.format", "Szene ohne Einstellungen", szene=sid)
@@ -218,7 +235,7 @@ def pruefe(m, schritt=None):
         for x in sz.get("bewegungen", []):
             if x.get("figur") not in sz.get("figuren", []):
                 melde("modell.verweis", f"Bewegung {x.get('id')}: Figur '{x.get('figur')}' ist in dieser Szene nicht dabei", szene=sid)
-            if x.get("art") not in BEWEGUNGSARTEN:
+            if x.get("art") not in arten:
                 melde("modell.format", f"Bewegung {x.get('id')}: Art '{x.get('art')}' unbekannt", szene=sid)
             if not (sz.get("bild0", 0) <= x.get("bild0", -1) <= sz.get("bild1", 0)) or x.get("bild1", x.get("bild0", 0)) > sz.get("bild1", 0):
                 melde("modell.bildluecke", f"Bewegung {x.get('id')} liegt ausserhalb der Szene (Bild {x.get('bild0')}–{x.get('bild1')})", szene=sid)

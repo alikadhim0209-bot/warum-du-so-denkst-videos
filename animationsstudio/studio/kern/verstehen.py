@@ -152,6 +152,17 @@ class _Grammatik:
             rolle = "kind" if j == 0 else f"mensch{j + 1}"
             self.wesen[rolle] = {"art": "mensch", "name": n, "genus": None, "nennungen": namen[n]}
             self.alias[n.lower()] = rolle
+        for sid, doc in self.docs.items():                     # Nachtrag mit Gedankenstrich: "eine Frau in Weiss ... – die Mittagsfrau"
+            m_ = re.search(r"[–—-]\s*(?:der|die|das|ein|eine)\s+(\w+)\s*[.!]?\s*$", doc.text)
+            if m_ and m_.group(1).lower() in L.MONSTER:
+                rolle = L.MONSTER[m_.group(1).lower()].lower()
+                for t in doc:
+                    k = t.text.lower()
+                    if t.idx >= m_.start():
+                        break
+                    if t.pos_ in ("NOUN", "PROPN") and (k in L.MENSCHEN or k in L.UNBESTIMMT) and k not in FEIN and k not in self.alias:
+                        self.alias[k] = rolle
+                        break
         for sid, doc in self.docs.items():                     # Menschen ohne Namen ("das Kind", "die Mutter")
             for t in doc:
                 k = t.text.lower()
@@ -406,6 +417,8 @@ class _Grammatik:
             self._ort(s, t)
         subj = k["subjekt_tok"]
         wer = self._wer(subj, als_subjekt=True) if subj is not None else None
+        if k["expletiv"] and typ == "umgebung":
+            wer = None                                                 # "Es schneite": kein Wesen
         if subj is None and not k["expletiv"] and typ in ("bewegung", "haltung", "gefuehl", "geste", "auftritt", "abgang", "wahrnehmung", "sprechen", "angriff"):
             wer = self.subjekt_davor                                   # Satz ohne Subjekt: es geht um dasselbe Wesen weiter
         if subj is not None and not k["geerbt"]:
