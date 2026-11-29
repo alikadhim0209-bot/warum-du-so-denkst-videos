@@ -2,7 +2,7 @@
 
 - Szene: `sz03_winterhof`
 - Datei: `/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/drei_wesen/szenen_v2/sz03_winterhof.blend`
-- Zeitpunkt: 2026-11-29 08:44:29
+- Zeitpunkt: 2026-11-29 09:21:42
 - Blender: 5.2.5 LTS
 - Bildbereich: 275–422
 - **Ergebnis: bestanden**
