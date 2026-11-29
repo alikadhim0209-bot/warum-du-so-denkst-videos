@@ -1,0 +1,18 @@
+{
+ "szene": "sz01",
+ "bild0": 1,
+ "bild1": 230,
+ "ereignisse": [
+  {
+   "t": 0.0,
+   "bild": 1,
+   "art": "atmo",
+   "name": "winter_nacht"
+  },
+  {
+   "bild": 119,
+   "t": 3.933,
+   "art": "wind_auf"
+  }
+ ]
+}

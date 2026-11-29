@@ -1,0 +1,1310 @@
+{
+ "format": "film/2",
+ "titel": "test_a_rennen",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Jonas ging abends allein die Dorfstraße entlang. Plötzlich trat der Krampus aus dem Schatten. Jonas erschrak und rannte davon. Erst an der Laterne blieb er stehen und keuchte.\n",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Jonas ging abends allein die Dorfstraße entlang."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Plötzlich trat der Krampus aus dem Schatten."
+   },
+   {
+    "id": "s03",
+    "absatz": 0,
+    "text": "Jonas erschrak und rannte davon."
+   },
+   {
+    "id": "s04",
+    "absatz": 0,
+    "text": "Erst an der Laterne blieb er stehen und keuchte."
+   }
+  ],
+  "analyse": "automatisch aus Text (studio/geschichte.py) – Entwurf"
+ },
+ "verstaendnis": {
+  "verfahren": "Schluesselwoerter (studio/geschichte.py)",
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 0,
+    "bis": 5,
+    "wort": "Jonas",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s01",
+    "von": 6,
+    "bis": 10,
+    "wort": "ging",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s01",
+    "von": 29,
+    "bis": 39,
+    "wort": "Dorfstraße",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s02",
+    "von": 19,
+    "bis": 26,
+    "wort": "Krampus",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s03",
+    "von": 0,
+    "bis": 5,
+    "wort": "Jonas",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s03",
+    "von": 6,
+    "bis": 14,
+    "wort": "erschrak",
+    "zweck": "ausdruck"
+   },
+   {
+    "satz": "s03",
+    "von": 6,
+    "bis": 14,
+    "wort": "erschrak",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s03",
+    "von": 19,
+    "bis": 25,
+    "wort": "rannte",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s04",
+    "von": 12,
+    "bis": 19,
+    "wort": "Laterne",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s04",
+    "von": 40,
+    "bis": 47,
+    "wort": "keuchte",
+    "zweck": "bewegung"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 16,
+   "mit_wirkung": 10,
+   "anteil_mit_wirkung": 0.625,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 2,
+     "woerter_ohne_wirkung": [
+      "abends",
+      "allein"
+     ]
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 3,
+     "ohne_wirkung": 2,
+     "woerter_ohne_wirkung": [
+      "trat",
+      "Schatten"
+     ]
+    },
+    {
+     "satz": "s03",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s04",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 2,
+     "woerter_ohne_wirkung": [
+      "blieb",
+      "stehen"
+     ]
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Jonas",
+   "art": "hauptfigur"
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich",
+   "art": "monster",
+   "hoehe_m": 2.45,
+   "fingerabdruck_soll": "6a076a7599f60f44"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "dorfstrasse_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "lebendig_quelle": "Drehbuch"
+   },
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 427,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "bild0": 1,
+     "bild1": 126,
+     "text": "Jonas ging abends allein die Dorfstraße entlang.",
+     "dauer_s": 4.2,
+     "begruendung": [
+      "Ort dorfstrasse_nacht: dorfstrasse_nacht 9",
+      "Jonas: gehen (ging)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "bild0": 127,
+     "bild1": 217,
+     "text": "Plötzlich trat der Krampus aus dem Schatten.",
+     "dauer_s": 3.033333333333333,
+     "begruendung": [
+      "Krampus erscheint: krampus"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b03",
+     "satz": "s03",
+     "bild0": 218,
+     "bild1": 308,
+     "text": "Jonas erschrak und rannte davon.",
+     "dauer_s": 3.033333333333333,
+     "begruendung": [
+      "Jonas: AN_Erschrecken (erschrak)",
+      "Jonas: rennen (rannte)",
+      "Jonas Ausdruck entsetzt (erschrak)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b04",
+     "satz": "s04",
+     "bild0": 309,
+     "bild1": 427,
+     "text": "Erst an der Laterne blieb er stehen und keuchte.",
+     "dauer_s": 3.966666666666667,
+     "begruendung": [
+      "Jonas: AN_Keuchen (keuchte, keucht)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    }
+   ],
+   "bewegungen": [
+    {
+     "id": "m01",
+     "art": "gehen",
+     "figur": "kind",
+     "richtung": "rechts",
+     "beat": 0,
+     "bild0": 1,
+     "bild1": 126
+    },
+    {
+     "id": "m02",
+     "figur": "krampus",
+     "art": "erscheinen",
+     "beat": 1,
+     "bild0": 133
+    },
+    {
+     "id": "m03",
+     "art": "geste",
+     "name": "AN_Erschrecken",
+     "figur": "kind",
+     "beat": 2,
+     "bild0": 224
+    },
+    {
+     "id": "m04",
+     "art": "rennen",
+     "figur": "kind",
+     "richtung": "links",
+     "beat": 2,
+     "bild0": 236,
+     "bild1": 308
+    },
+    {
+     "id": "m05",
+     "art": "geste",
+     "name": "AN_Keuchen",
+     "figur": "kind",
+     "beat": 3,
+     "bild0": 315
+    }
+   ],
+   "ausdruecke": [
+    {
+     "id": "a01",
+     "beat": 2,
+     "figur": "kind",
+     "ausdruck": "entsetzt",
+     "bild": 215,
+     "monster": false
+    }
+   ],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 126,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 127,
+     "bild1": 217,
+     "groesse": "nah",
+     "ziel": "krampus",
+     "beat": 1,
+     "grund": "krampus erscheint",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 3,
+     "bild0": 218,
+     "bild1": 308,
+     "groesse": "halbtotale",
+     "ziel": "kind",
+     "beat": 2,
+     "grund": "Hauptfigur bewegt sich",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 4,
+     "bild0": 309,
+     "bild1": 427,
+     "groesse": "halbnah",
+     "ziel": "beide",
+     "beat": 3,
+     "grund": "Grundregel",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 126,
+     "text": "Jonas ging abends allein die Dorfstraße entlang."
+    },
+    {
+     "bild0": 127,
+     "bild1": 217,
+     "text": "Plötzlich trat der Krampus aus dem Schatten."
+    },
+    {
+     "bild0": 218,
+     "bild1": 308,
+     "text": "Jonas erschrak und rannte davon."
+    },
+    {
+     "bild0": 309,
+     "bild1": 427,
+     "text": "Erst an der Laterne blieb er stehen und keuchte."
+    }
+   ]
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "stilwerte": {
+   "einstellung_dauer_median_s": 2.79,
+   "anteile": {
+    "statisch": 0.2385321100917431,
+    "push_in": 0.4128440366972477,
+    "schwenk": 0.34862385321100914
+   },
+   "push_in_pct_s": 2.65,
+   "schwenk_pct_s": 2.76,
+   "sprung_bilder": 14,
+   "anteil_abblenden": 0.68
+  },
+  "kennzahlen": {
+   "einstellungen": 4,
+   "dauer_s": 14.23,
+   "einstellung_dauer_median_s": 3.966666666666667,
+   "anteile_ist": {
+    "statisch": 0.25,
+    "push_in": 0.5,
+    "schwenk": 0.25
+   },
+   "anteile_soll": {
+    "statisch": 0.24,
+    "push_in": 0.41,
+    "schwenk": 0.35
+   },
+   "abblenden": 0,
+   "uebergaenge": 0
+  },
+  "titel": "test_a_rennen"
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "geschichte",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Hauptfigur: haeufigster Name 'Jonas'",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "geschichte",
+   "pfad": "figuren.kind.outfit",
+   "wert": "klassik",
+   "herkunft": "annahme",
+   "grund": "Tabelle Outfit je Ort (erster Ort der Geschichte)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "geschichte",
+   "pfad": "figuren.krampus.monster",
+   "wert": "Krampus",
+   "herkunft": "text",
+   "grund": "Krampus erscheint: krampus",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "geschichte",
+   "pfad": "figuren.krampus.variante",
+   "wert": "augenringe_deutlich",
+   "herkunft": "annahme",
+   "grund": "in studio/geschichte.py fest eingetragen",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].ort",
+   "wert": "dorfstrasse_nacht",
+   "herkunft": "text",
+   "grund": "Ort dorfstrasse_nacht: dorfstrasse_nacht 9",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "produktion",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "annahme",
+   "grund": "Stufe der Umgebungsbewegung: Drehbuch (geschichte.py traegt immer 'voll' ein)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m01].art",
+   "wert": "gehen",
+   "herkunft": "text",
+   "grund": "Jonas: gehen (ging)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m01].richtung",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "studio/geschichte.py liest keine Richtung aus dem Text: Gehen immer nach rechts, Rennen nach links, sobald ein Monster da ist, Monster bewegen sich immer nach links",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m02].art",
+   "wert": "erscheinen",
+   "herkunft": "text",
+   "grund": "Aktion des Drehbuchs",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m03].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Jonas: AN_Erschrecken (erschrak)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m03].name",
+   "wert": "AN_Erschrecken",
+   "herkunft": "text",
+   "grund": "Jonas: AN_Erschrecken (erschrak)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m04].art",
+   "wert": "rennen",
+   "herkunft": "text",
+   "grund": "Jonas: rennen (rannte)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m04].richtung",
+   "wert": "links",
+   "herkunft": "annahme",
+   "grund": "studio/geschichte.py liest keine Richtung aus dem Text: Gehen immer nach rechts, Rennen nach links, sobald ein Monster da ist, Monster bewegen sich immer nach links",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].ausdruecke[a01].ausdruck",
+   "wert": "entsetzt",
+   "herkunft": "text",
+   "grund": "Jonas Ausdruck entsetzt (erschrak)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m05].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Jonas: AN_Keuchen (keuchte, keucht)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m05].name",
+   "wert": "AN_Keuchen",
+   "herkunft": "text",
+   "grund": "Jonas: AN_Keuchen (keuchte, keucht)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "push_in",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "nah",
+   "herkunft": "regel",
+   "grund": "krampus erscheint",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "krampus",
+   "herkunft": "regel",
+   "grund": "krampus erscheint",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "schwenk",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[3].groesse",
+   "wert": "halbtotale",
+   "herkunft": "regel",
+   "grund": "Hauptfigur bewegt sich",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d024",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[3].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "Hauptfigur bewegt sich",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d025",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[3].bewegung",
+   "wert": "statisch",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d026",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[4].groesse",
+   "wert": "halbnah",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d027",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[4].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d028",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[4].bewegung",
+   "wert": "push_in",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d029",
+   "modul": "selbstkorrektur",
+   "pfad": "korrekturen.sz01.4",
+   "wert": {
+    "dx": 0.136,
+    "dz": 0.0,
+    "faktor": 1.1
+   },
+   "herkunft": "korrektur",
+   "grund": "Bildausschnitt der Einstellung 4 nach gemessenem Befund verschoben/geweitet (studio/selbstkorrektur.py)",
+   "satz": null,
+   "ersetzt": null
+  }
+ ],
+ "altformat": {
+  "drehbuch": {
+   "format": "drehbuch/1",
+   "titel": "test_a_rennen",
+   "sprache": "de",
+   "stil": "STYLE_002",
+   "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf"
+  },
+  "szenen": {
+   "sz01": {
+    "felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren"
+    ],
+    "werte": {
+     "lebendig": "voll",
+     "wetter": null
+    },
+    "plan_felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren",
+     "uebergang_rein",
+     "bild0",
+     "einstellungen",
+     "aktionen",
+     "ausdruecke",
+     "ton",
+     "untertitel",
+     "bild1",
+     "lebendig_quelle"
+    ],
+    "beats": [
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ]
+    ]
+   }
+  }
+ },
+ "ist": {
+  "sz01": {
+   "bewegungen": {
+    "m01": {
+     "x0": -0.6,
+     "x1": -1.958,
+     "weg_m": 1.358,
+     "natur_weg_m": 1.3574,
+     "richtung_ist": "links",
+     "frei_bis_buehnenrand_m": 2.9,
+     "schritt_toene": 6
+    },
+    "m04": {
+     "x0": -1.958,
+     "x1": -2.3,
+     "weg_m": 0.342,
+     "natur_weg_m": 2.801,
+     "richtung_ist": "links",
+     "frei_bis_buehnenrand_m": 0.342,
+     "schritt_toene": 1
+    }
+   },
+   "einstellungen": {
+    "1": {
+     "zoom_pct_s": 2.65,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      4.226,
+      3.789
+     ]
+    },
+    "2": {
+     "zoom_pct_s": 0.0,
+     "schwenk_pct_s": -2.76,
+     "bildhoehe_m": [
+      1.47,
+      1.47
+     ]
+    },
+    "3": {
+     "zoom_pct_s": 0.0,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      2.137,
+      2.137
+     ]
+    },
+    "4": {
+     "zoom_pct_s": 2.65,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      7.655,
+      6.992
+     ]
+    }
+   }
+  }
+ },
+ "korrekturen": {
+  "sz01": {
+   "4": {
+    "dx": 0.136,
+    "dz": 0.0,
+    "faktor": 1.1
+   }
+  }
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: abends, allein („Jonas ging abends allein die Dorfstraße entlang.“)",
+   "messwert": {
+    "woerter": [
+     "abends",
+     "allein"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.ortsangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Ortsangabe „aus dem Schatten“ hat keine Entscheidung ausgeloest („Plötzlich trat der Krampus aus dem Schatten.“)",
+   "messwert": {
+    "woerter": [
+     "aus dem Schatten"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Plötzlich' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Plötzlich"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: trat („Plötzlich trat der Krampus aus dem Schatten.“)",
+   "messwert": {
+    "woerter": [
+     "trat"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "geschichte.richtung",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz01"
+   },
+   "text": "Richtungsangabe 'davon' hat keine Entscheidung ausgeloest („Jonas erschrak und rannte davon.“) – die Richtung von kind:rennen ist eine Annahme",
+   "messwert": {
+    "woerter": [
+     "davon"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Erst' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Erst"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: blieb, stehen („Erst an der Laterne blieb er stehen und keuchte.“)",
+   "messwert": {
+    "woerter": [
+     "blieb",
+     "stehen"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0008",
+   "regel": "animation.auftritt_fehlt",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 11,
+   "quelle": "studio/kern/planpruefung.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "krampus",
+    "satz": "s02"
+   },
+   "text": "krampus erscheint ohne Auftrittsbewegung – die Figur wird im Bild 133 eingeblendet",
+   "messwert": null,
+   "grenze": null,
+   "ursache": "es gibt keine Auftritts-Animation; 'erscheinen' schaltet nur die Sichtbarkeit",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0009",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.5,
+    "bis_s": 8.13,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss R, bilder 139, davon_im_bild 34, weg_cm 3.1)",
+   "messwert": {
+    "fuss": "R",
+    "bilder": 139,
+    "davon_im_bild": 34,
+    "weg_cm": 3.1
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0010",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.1,
+    "bis_s": 8.13,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss L, bilder 121, davon_im_bild 16, weg_cm 11.5)",
+   "messwert": {
+    "fuss": "L",
+    "bilder": 121,
+    "davon_im_bild": 16,
+    "weg_cm": 11.5
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0011",
+   "regel": "bild.kopfumriss_stehend",
+   "stufe": "fehler",
+   "system": "F",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.7,
+    "bis_s": 7.27,
+    "figur": "krampus"
+   },
+   "text": "kopfumriss_stehend (bilder 77, teil Horn_L, ueberstand_px 720.7)",
+   "messwert": {
+    "bilder": 77,
+    "rand": [
+     "links",
+     "oben",
+     "rechts"
+    ],
+    "teil": "Horn_L",
+    "ueberstand_px": 720.7,
+    "figur_bewegt_sich": false,
+    "grossaufnahme": false
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": true,
+   "status": "offen"
+  },
+  {
+   "id": "B0012",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 7.83,
+    "bis_s": 7.9,
+    "figur": "kind"
+   },
+   "text": "ruck (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Bommel",
+     "aenderung_bildbreite_je_bild": 0.117
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0013",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 7.83,
+    "bis_s": 7.87,
+    "figur": "kind"
+   },
+   "text": "tempo (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Bommel",
+     "bildbreite_je_bild": 0.12
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0014",
+   "regel": "bild.schweben",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 8.87,
+    "bis_s": 9.63,
+    "figur": "kind"
+   },
+   "text": "schweben (bilder 23, hoehe_cm 3.9)",
+   "messwert": {
+    "bilder": 23,
+    "hoehe_cm": 3.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0015",
+   "regel": "bild.kontakt_ton_fehlt_rand",
+   "stufe": "hinweis",
+   "system": "H",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 10.27,
+    "bis_s": 10.27,
+    "figur": "kind"
+   },
+   "text": "Fussaufsatz ohne Ton am Anfang oder Ende einer vertonten Schrittfolge (fuss L, ton -)",
+   "messwert": {
+    "fuss": "L",
+    "ton": "-",
+    "grund": "Fussaufsatz ohne Ton am Anfang oder Ende einer vertonten Schrittfolge"
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0016",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 10.27,
+    "bis_s": 10.3,
+    "figur": "kind"
+   },
+   "text": "ruck (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Bommel",
+     "aenderung_bildbreite_je_bild": 0.102
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0017",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 10.27,
+    "bis_s": 10.3,
+    "figur": "kind"
+   },
+   "text": "tempo (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Bommel",
+     "bildbreite_je_bild": 0.099
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0018",
+   "regel": "bewegung.richtung",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "studio/kern/sollist.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "kind",
+    "satz": "s01",
+    "von_s": 0.0,
+    "bis_s": 4.2
+   },
+   "text": "kind: gehen (Bewegung m01, 4.2 s): entschieden war 'rechts', gebaut wurde 'links' – die Richtung war eine Annahme; die Regie hat sie geaendert, ohne es zu protokollieren",
+   "messwert": {
+    "soll": "rechts",
+    "x0": -0.6,
+    "x1": -1.958
+   },
+   "grenze": null,
+   "ursache": "studio/regie.baue_szene(): 'kein Platz Richtung Monster: andersherum gehen'",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0019",
+   "regel": "bewegung.weg",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "studio/kern/sollist.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "kind",
+    "satz": "s03",
+    "von_s": 7.83,
+    "bis_s": 10.27
+   },
+   "text": "kind: rennen (Bewegung m04, 2.4 s): gebauter Weg 0.34 m = 12% des natuerlichen Wegs (2.80 m) – die Beine laufen viel schneller, als die Figur vorankommt (Laufen auf der Stelle)",
+   "messwert": {
+    "weg_m": 0.342,
+    "natur_weg_m": 2.801,
+    "anteil": 0.122
+   },
+   "grenze": "Fehler unter 50%, Hinweis unter 80% (vorlaeufig)",
+   "ursache": "Start bei x = -1.96 m, bis zum Buehnenrand in Planrichtung 0.34 m; die Regie kuerzt den Weg am Rand und an anderen Figuren",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0020",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Erzaehler: Fuesse bei 90 % der Bildhoehe (rund 202 Bilder, z. B. Bild 233) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

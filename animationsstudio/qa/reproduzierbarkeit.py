@@ -23,7 +23,8 @@ import testinventar as ti  # noqa: E402
 # Dateien, die jeder Lauf neu schreibt und die keinen Zeitstempel enthalten: sie muessen Byte fuer Byte gleich sein
 FEST = ("umgebung_fingerabdruck_aktuell.json", "umgebung_unveraendert.json", "kopfumriss_auftrag12.json", "selbsttest_pruefwerkzeuge.json", "kameramessung_auftrag12.json",
         "abstand_abgleich_selbsttest.json", "stile_selbsttest.json", "automatik_selbsttest.json", "selbstkorrektur_selbsttest.json", "kette_selbsttest.json",
-        "gang_auftrag11.json", "figuren_mimik_auftrag10.json", "a10_demo_wiederholung_a12.json", "testinventar.json")
+        "gang_auftrag11.json", "figuren_mimik_auftrag10.json", "a10_demo_wiederholung_a12.json", "testinventar.json",
+        "kern_selbsttest.json", "kern_lauf_test.json")                 # Auftrag 13
 
 
 def merken(name):

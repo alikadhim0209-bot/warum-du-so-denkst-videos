@@ -27,3 +27,8 @@ projekte/*/ausgabe/produktion/video*.mp4
 projekte/test_kette_deutlich/ausgabe/produktion/stimme.wav
 # Kameraproben (Auftrag 12): die Einzelbilder lassen sich mit skripte/18_kameraproben.py neu erzeugen, im Repository liegen nur die Clips
 qa/kameraproben/_bilder/
+# Neue Steuerung (Auftrag 13): Vermessung, Zwischenrunden und Hilfsdateien lassen sich mit skripte/20_steuerung.py neu erzeugen; im Repository
+# liegen Modell, Protokoll, Bericht, Bauinfo und die Bildanalyse der Kontrollrunde
+projekte/*/ausgabe/kern/bau/vermessung/
+projekte/*/ausgabe/kern/videoanalyse_runde*.json
+projekte/*/ausgabe/kern/korrekturen.json

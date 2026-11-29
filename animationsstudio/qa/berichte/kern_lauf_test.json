@@ -1,0 +1,206 @@
+{
+ "bestanden": 25,
+ "gesamt": 25,
+ "tests": [
+  {
+   "test": "A: Bildanalyse der gebauten Szenen = eingecheckte Bildanalyse der alten Kette (3 Fehler, 6 Hinweise, jeder Fund gleich)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "neue Steuerung baut dasselbe wie die alte Kette",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "A: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "protokoll.gesamturteil am echten Lauf",
+   "fehlerart": "Erfolgsmeldung trotz Fehler",
+   "info": "nicht bestanden"
+  },
+  {
+   "test": "A: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Produktionssperre am echten Lauf",
+   "fehlerart": "Film ohne Freigabe gerendert",
+   "info": "{1: 'bestanden', 2: 'nicht bestanden', 3: 'bestanden', 4: 'bestanden', 5: 'bestanden', 6: 'nicht vorhanden', 7: 'bestanden', 8: 'bestanden', 9: 'bestanden', 10: 'bestanden', 11: 'bestanden mit Hinweisen', 12: 'nicht bestanden', 13: 'nicht ausgefuehrt', 14: 'gesperrt', 15: 'nicht ausgefuehrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefuehrt', 18: 'nicht ausgefuehrt', 19: 'gesperrt', 20: 'bestanden'"
+  },
+  {
+   "test": "A: nichts gerendert und kein Ton gemischt (keine Bild-, Video- oder Tondatei im Ausgabeordner)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "kein Rendern im Entwicklungslauf",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "A: keine Datei des Projekts ausserhalb von ausgabe/kern veraendert (25 Dateien verglichen)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Projektordner unveraendert",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "A: das geschriebene Modell ist gueltig, enthaelt Soll-Ist-Werte und alle Befunde; jede Regel steht im Verzeichnis",
+   "ok": true,
+   "art": "daten",
+   "regel": "modell.json des echten Laufs",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "A: keine Fingerabdruck-Abweichung an den gebauten Figuren (studio/pruefung.py)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruecke der Figuren im echten Bau",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "A: 'Rennen auf der Stelle' steht als FEHLER mit Ursache im Protokoll (gebauter Weg unter 20 % des natuerlichen, Ursache: Buehnenrand)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.weg am echten Bau",
+   "fehlerart": "Laufen auf der Stelle",
+   "info": "[{'weg_m': 0.342, 'natur_weg_m': 2.801, 'anteil': 0.122}]"
+  },
+  {
+   "test": "A: die still umgedrehte Gehrichtung (geplant rechts, gebaut links) ist als Hinweis gemeldet – die Richtung war eine Annahme",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.richtung am echten Bau",
+   "fehlerart": "Richtung still geaendert",
+   "info": ""
+  },
+  {
+   "test": "A: 'rannte davon' – die Richtungsangabe ist als nicht verstanden gemeldet (Schritt 2 nicht bestanden)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.richtung am echten Lauf",
+   "fehlerart": "Richtung angenommen statt gelesen",
+   "info": ""
+  },
+  {
+   "test": "A: Hinweise der Szenenpruefung (studio/pruefung.py) erscheinen im Protokoll – die alte Kette las nur deren Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "befund.aus_szenenpruefung am echten Bau",
+   "fehlerart": "Warnung verschluckt",
+   "info": ""
+  },
+  {
+   "test": "A: gebaute Kamerabewegung = geplante in jeder Einstellung (kein kamera.bewegung), Push-in-Tempo auf 0,1 %/s genau",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera.bewegung am echten Bau",
+   "fehlerart": "Kamerabewegung nicht umgesetzt",
+   "info": "{'1': {'zoom_pct_s': 2.65, 'schwenk_pct_s': 0.0, 'bildhoehe_m': [4.226, 3.789]}, '2': {'zoom_pct_s': 0.0, 'schwenk_pct_s': -2.76, 'bildhoehe_m': [1.47, 1.47]}, '3': {'zoom_pct_s': 0.0, 'schwenk_pct_s': 0.0, 'bildhoehe_m': [2.137, 2.137]}, '4': {'zoom_pct_s': 2.65, 'schwenk_pct_s': 0.0, 'bildhoehe_m': [7.655, 6.992]}}"
+  },
+  {
+   "test": "A: zwei Laeufe liefern dieselben 20 Befunde (Kennung, Regel, Stufe, Text, Messwert) und dieselbe Vermessung (Byte fuer Byte)",
+   "ok": true,
+   "art": "daten",
+   "regel": "Lauf wiederholbar",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "C: Bildanalyse der gebauten Szenen = eingecheckte Bildanalyse der alten Kette (0 Fehler, 14 Hinweise, jeder Fund gleich)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "neue Steuerung baut dasselbe wie die alte Kette",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "C: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "protokoll.gesamturteil am echten Lauf",
+   "fehlerart": "Erfolgsmeldung trotz Fehler",
+   "info": "nicht bestanden"
+  },
+  {
+   "test": "C: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Produktionssperre am echten Lauf",
+   "fehlerart": "Film ohne Freigabe gerendert",
+   "info": "{1: 'bestanden', 2: 'nicht bestanden', 3: 'bestanden', 4: 'bestanden', 5: 'bestanden', 6: 'nicht bestanden', 7: 'bestanden', 8: 'bestanden', 9: 'bestanden', 10: 'bestanden', 11: 'bestanden mit Hinweisen', 12: 'bestanden mit Hinweisen', 13: 'nicht ausgefuehrt', 14: 'gesperrt', 15: 'nicht ausgefuehrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefuehrt', 18: 'nicht ausgefuehrt', 19: 'gesperrt', 20: 'be"
+  },
+  {
+   "test": "C: nichts gerendert und kein Ton gemischt (keine Bild-, Video- oder Tondatei im Ausgabeordner)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "kein Rendern im Entwicklungslauf",
+   "fehlerart": "-",
+   "info": "[]"
+  },
+  {
+   "test": "C: keine Datei des Projekts ausserhalb von ausgabe/kern veraendert (30 Dateien verglichen)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Projektordner unveraendert",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "C: das geschriebene Modell ist gueltig, enthaelt Soll-Ist-Werte und alle Befunde; jede Regel steht im Verzeichnis",
+   "ok": true,
+   "art": "daten",
+   "regel": "modell.json des echten Laufs",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "C: keine Fingerabdruck-Abweichung an den gebauten Figuren (studio/pruefung.py)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruecke der Figuren im echten Bau",
+   "fehlerart": "-",
+   "info": ""
+  },
+  {
+   "test": "C: zwei Monster, ein Platz – vor dem Bau als FEHLER gemeldet (Schritt 6 nicht bestanden)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "raum.plaetze am echten Lauf",
+   "fehlerart": "zwei Figuren am selben Platz",
+   "info": ""
+  },
+  {
+   "test": "C: 'Vor ihm' und 'hinter ihm' sind als nicht verstandene Raumbezuege gemeldet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.raumbezug am echten Lauf",
+   "fehlerart": "Figuren falsch angeordnet",
+   "info": ""
+  },
+  {
+   "test": "C: beide Beruehrungen (Kind/Krampus, Krampus/Nachtkrapp) stehen im Protokoll – der Figurenabstand ist Teil des Laufs",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "raum.beruehrung am echten Bau",
+   "fehlerart": "Figuren beruehren sich",
+   "info": "[('kind', 'krampus'), ('krampus', 'nachtkrapp')]"
+  },
+  {
+   "test": "Projekt ohne Geschichte: Schritt 1 'nicht bestanden' (geschichte.eingabe), die Schritte 2–12 laufen nicht, Urteil 'nicht bestanden'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.eingabe",
+   "fehlerart": "leere Eingabe laeuft durch",
+   "info": "{1: 'nicht bestanden', 2: 'nicht ausgefuehrt', 3: 'nicht ausgefuehrt', 4: 'nicht ausgefuehrt', 5: 'nicht ausgefuehrt', 6: 'nicht ausgefuehrt', 7: 'nicht ausgefuehrt', 8: 'nicht ausgefuehrt', 9: 'nicht ausgefuehrt', 10: 'nicht ausgefuehrt', 11: 'nicht ausgefuehrt', 12: 'nicht ausgefuehrt', 13: 'nicht ausgefuehrt', 14: 'gesperrt', 15: 'nicht ausgefuehrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefue"
+  },
+  {
+   "test": "nicht baubares Drehbuch (Ort gibt es nicht): Schritt 4 'nicht bestanden' (drehbuch.fehler), 5–12 laufen nicht – Blender wird gar nicht gestartet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: hartes Tor am echten Lauf",
+   "fehlerart": "nicht baubares Drehbuch wird gebaut",
+   "info": "{1: 'bestanden', 2: 'bestanden', 3: 'bestanden', 4: 'nicht bestanden', 5: 'nicht ausgefuehrt', 6: 'nicht ausgefuehrt', 7: 'nicht ausgefuehrt', 8: 'nicht ausgefuehrt', 9: 'nicht ausgefuehrt', 10: 'nicht ausgefuehrt', 11: 'nicht ausgefuehrt', 12: 'nicht ausgefuehrt', 13: 'nicht ausgefuehrt', 14: 'gesperrt', 15: 'nicht ausgefuehrt', 16: 'nicht ausgefuehrt', 17: 'nicht ausgefuehrt', 18: 'nicht ausgefu"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Untertitel,Source Sans 3,104,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,0,0,1,4.5,3,5,40,40,0,1
+Style: Name,Source Sans 3 Black,116,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,2,0,1,5,4,5,40,40,0,1
+Style: Herkunft,Source Sans 3,46,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,3,0,1,3,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.44,0:00:00.66,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Der {\c&HD0D0D0&}Krampus {\c&HD0D0D0&}trat
+Dialogue: 2,0:00:00.66,0:00:01.32,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Der {\c&H5AD0FF&}Krampus {\c&HD0D0D0&}trat
+Dialogue: 2,0:00:01.32,0:00:01.72,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Der {\c&HFFFFFF&}Krampus {\c&H5AD0FF&}trat
+Dialogue: 2,0:00:01.72,0:00:01.94,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}hinter {\c&HD0D0D0&}dem
+Dialogue: 2,0:00:01.94,0:00:02.16,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}hinter {\c&H5AD0FF&}dem
+Dialogue: 2,0:00:02.16,0:00:02.40,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}Haus {\c&HD0D0D0&}hervor.
+Dialogue: 2,0:00:02.40,0:00:02.98,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}Haus {\c&H5AD0FF&}hervor.
+Dialogue: 2,0:00:03.63,0:00:03.85,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Das {\c&HD0D0D0&}Kind {\c&HD0D0D0&}bemerkte
+Dialogue: 2,0:00:03.85,0:00:04.12,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Das {\c&H5AD0FF&}Kind {\c&HD0D0D0&}bemerkte
+Dialogue: 2,0:00:04.12,0:00:04.71,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Das {\c&HFFFFFF&}Kind {\c&H5AD0FF&}bemerkte
+Dialogue: 2,0:00:04.71,0:00:04.93,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}ihn {\c&HD0D0D0&}und {\c&HD0D0D0&}rannte
+Dialogue: 2,0:00:04.93,0:00:05.28,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}ihn {\c&H5AD0FF&}und {\c&HD0D0D0&}rannte
+Dialogue: 2,0:00:05.28,0:00:05.59,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}ihn {\c&HFFFFFF&}und {\c&H5AD0FF&}rannte
+Dialogue: 2,0:00:05.59,0:00:06.00,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}panisch {\c&HD0D0D0&}nach
+Dialogue: 2,0:00:06.00,0:00:06.17,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}panisch {\c&H5AD0FF&}nach
+Dialogue: 2,0:00:06.17,0:00:06.38,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}links {\c&HD0D0D0&}davon.
+Dialogue: 2,0:00:06.38,0:00:06.89,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}links {\c&H5AD0FF&}davon.

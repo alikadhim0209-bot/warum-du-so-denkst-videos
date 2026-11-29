@@ -4,7 +4,7 @@ Ein dauerhaftes, wiederverwendbares Produktionssystem für animierte Hochkant-Vi
 
 Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referenzvideos.
 
-> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Seit Auftrag 11 läuft die Kette GESCHICHTE → VIDEO bis zum fertigen MP4. Getestet ist sie mit einer 13,7-s-Testgeschichte (gerendert) und seit Auftrag 12 mit drei weiteren (ohne Renderlauf) – dabei haben sich deutliche Fehler der Kette gezeigt, die dokumentiert, aber nicht behoben sind. Ein ganzer Film (über 15 s) ist gesperrt, bis der Nutzer ihn freigibt – siehe [docs/13](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md) und [docs/14](docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md).
+> **Stand 29.11.2026: Fundament und erster Kurzfilm.** Analyse, Style-Bible, Architektur, Bibliotheken und Qualitätssicherung stehen und sind ausgeführt. Der erste Film ist fertig und besteht die Endabnahme gegen die Referenzen (0 Fehler, 1 Hinweis): 30 Sekunden mit drei beweglichen Monstern, kostenloser Stimme, Ton und Untertiteln. Seit Auftrag 11 läuft die Kette GESCHICHTE → VIDEO bis zum fertigen MP4. Getestet ist sie mit einer 13,7-s-Testgeschichte (gerendert) und seit Auftrag 12 mit drei weiteren (ohne Renderlauf) – dabei haben sich deutliche Fehler der Kette gezeigt, die dokumentiert, aber nicht behoben sind. Seit Master-Auftrag 13 gibt es einen Gesamtplan für das Studio und das Fundament dazu (`studio/kern`: ein Datenmodell, ein Register aller Entscheidungen, einheitliche Befunde, eine Steuerung mit Toren) – siehe [docs/15](docs/15_MASTERPLAN_ANIMATIONSSTUDIO.md). Ein ganzer Film (über 15 s) ist gesperrt, bis der Nutzer ihn freigibt – siehe [docs/13](docs/13_PRODUKTIONSINTEGRATION_UND_AUTOMATISIERUNG.md) und [docs/14](docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md).
 
 ## Erster Film: „Drei Wesen“ (30 s)
 
@@ -43,6 +43,11 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 | [docs/13_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/13_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung bis einschließlich Auftrag 11, zur Kontrolle durch eine andere KI |
 | [docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md](docs/14_QUALITAETSPRUEFUNG_UND_MEHRFACHTEST.md) | **Auftrag 12:** Prüflücken geschlossen (Kopfbedeckungen, Kontakt-Ton, Zoom-Fehlalarm der Kameramessung), drei Testgeschichten durch die Kette, Umgebungsproben (Nebel, Scheinwerfer), Fehlerbilanz und Testzählung bereinigt |
 | [docs/14_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/14_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung von Auftrag 12, zur Kontrolle durch eine andere KI |
+| [docs/15_MASTERPLAN_ANIMATIONSSTUDIO.md](docs/15_MASTERPLAN_ANIMATIONSSTUDIO.md) | **Master-Auftrag 13:** Ziel, Leitlinien, Zielarchitektur (neun Systeme und ein Fundament), die Pipeline mit 20 Schritten und Toren, die verbindliche Qualitätsmatrix, Testszenarien |
+| [docs/15_BESTANDSAUFNAHME_UND_ARCHITEKTUR.md](docs/15_BESTANDSAUFNAHME_UND_ARCHITEKTUR.md) | Was es wirklich gibt: jedes Modul mit Zustand, Lücken, Qualitätsproblemen und Kategorie; wo Entscheidungen verloren gehen; Datenmodell `film/2`; technische Risiken |
+| [docs/15_ENTWICKLUNGSFAHRPLAN.md](docs/15_ENTWICKLUNGSFAHRPLAN.md) | Zehn Arbeitspakete mit Abhängigkeiten, Abnahmekriterien und Aufwandsschätzung |
+| [docs/15_UMSETZUNGSBERICHT.md](docs/15_UMSETZUNGSBERICHT.md) | Arbeitspaket 1 (Fundament): was gebaut wurde, Ergebnisse an fünf Geschichten, Tests, Nachweise der Produktionssperren |
+| [docs/15_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md](docs/15_GESAMTZUSAMMENFASSUNG_FUER_CHATGPT.md) | Gesamtzusammenfassung des Master-Auftrags 13, zur Kontrolle durch eine andere KI |
 | [docs/hoerpruefung/HOERPROTOKOLL.md](docs/hoerpruefung/HOERPROTOKOLL.md) | Hörpaket (MP3) und Protokoll zum Ausfüllen durch einen Menschen |
 
 ## Schnellstart
@@ -96,6 +101,19 @@ $B -b --factory-startup -P skripte/19_kette_probeclip.py -- PROJEKT --von 7 --bi
 python qa/a10_demo_wiederholen.py                                         # der alte Weg (skripte/12) liefert die Demo aus Auftrag 10 unverändert
 python qa/reproduzierbarkeit.py vergleichen lauf1 lauf2                   # zwei Läufe von alle_tests.py --name ... vergleichen
 ```
+
+Master-Auftrag 13 – Fundament des Produktionssystems (**Entwicklungsbereich, kein Produktionsstandard**; die alte Kette `skripte/13` bleibt der Weg zum Video):
+
+```bash
+python skripte/20_steuerung.py projekte/test_a_rennen                     # neue Steuerung: Schritte 1–12 und 20 der Pipeline, ohne Rendern;
+                                                                          # Modell, Protokoll und Bericht in PROJEKT/ausgabe/kern/
+python qa/kern_selbsttest.py                                              # Fundament studio/kern: Modell, Entscheidungsregister, Adapter, Tore (ohne Blender)
+python qa/kern_lauf_test.py                                               # neue Steuerung mit echtem Bau in Blender, Vergleich mit der alten Kette
+python qa/qualitaetsmatrix_pruefen.py                                     # Qualitätsmatrix (qa/qualitaetsmatrix.json) gegen das Testinventar
+```
+
+Die neue Steuerung baut mit der unveränderten Regie dasselbe wie die alte Kette, misst aber jede Übergabe zwischen den Modulen, führt ein Register
+aller Entscheidungen mit ihrer Herkunft (aus dem Text, Annahme, Stil …) und berechnet das Urteil aus den Befunden. Sie rendert nicht.
 
 Die Werkzeuge außerhalb von Blender brauchen Python 3 mit `numpy`, `scipy`, `opencv-python-headless`, für die Stimme zusätzlich `piper-tts` und `faster-whisper` (siehe `docs/05_programme_und_erweiterungen.md`).
 

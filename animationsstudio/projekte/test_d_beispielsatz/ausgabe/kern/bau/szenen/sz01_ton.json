@@ -1,0 +1,69 @@
+{
+ "szene": "sz01",
+ "bild0": 1,
+ "bild1": 256,
+ "ereignisse": [
+  {
+   "t": 0.0,
+   "bild": 1,
+   "art": "atmo",
+   "name": "nacht_dorf"
+  },
+  {
+   "bild": 139,
+   "t": 4.6,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 143,
+   "t": 4.733,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 173,
+   "t": 5.733,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 177,
+   "t": 5.867,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 207,
+   "t": 6.867,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 211,
+   "t": 7.0,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 241,
+   "t": 8.0,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  },
+  {
+   "bild": 245,
+   "t": 8.133,
+   "art": "schritt_weich",
+   "quelle": "Fussaufsatz gemessen",
+   "figur": "RG_Erzaehler"
+  }
+ ]
+}

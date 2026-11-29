@@ -1,0 +1,20 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "sprache": "de",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "vorlauf_s": 0.5,
+ "nachlauf_s": 0.8,
+ "saetze": [
+  {
+   "text": "Der Krampus trat hinter dem Haus hervor.",
+   "pause_s": 0.79,
+   "marke": "sz01:0"
+  },
+  {
+   "text": "Das Kind bemerkte ihn und rannte panisch nach links davon.",
+   "pause_s": 0.79,
+   "marke": "sz01:1"
+  }
+ ]
+}

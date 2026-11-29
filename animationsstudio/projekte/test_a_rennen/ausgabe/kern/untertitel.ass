@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Untertitel,Source Sans 3,104,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,0,0,1,4.5,3,5,40,40,0,1
+Style: Name,Source Sans 3 Black,116,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,2,0,1,5,4,5,40,40,0,1
+Style: Herkunft,Source Sans 3,46,&H00FFFFFF,&H00FFFFFF,&H00181410,&H78000000,-1,0,0,0,100,100,3,0,1,3,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.44,0:00:00.88,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Jonas {\c&HD0D0D0&}ging {\c&HD0D0D0&}abends
+Dialogue: 2,0:00:00.88,0:00:01.12,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Jonas {\c&H5AD0FF&}ging {\c&HD0D0D0&}abends
+Dialogue: 2,0:00:01.12,0:00:01.60,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Jonas {\c&HFFFFFF&}ging {\c&H5AD0FF&}abends
+Dialogue: 2,0:00:01.60,0:00:01.84,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}allein {\c&HD0D0D0&}die
+Dialogue: 2,0:00:01.84,0:00:02.10,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}allein {\c&H5AD0FF&}die
+Dialogue: 2,0:00:02.10,0:00:02.80,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}Dorfstraße {\c&HD0D0D0&}entlang.
+Dialogue: 2,0:00:02.80,0:00:03.40,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}Dorfstraße {\c&H5AD0FF&}entlang.
+Dialogue: 2,0:00:04.13,0:00:04.63,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Plötzlich {\c&HD0D0D0&}trat {\c&HD0D0D0&}der
+Dialogue: 2,0:00:04.63,0:00:04.91,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Plötzlich {\c&H5AD0FF&}trat {\c&HD0D0D0&}der
+Dialogue: 2,0:00:04.91,0:00:05.05,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Plötzlich {\c&HFFFFFF&}trat {\c&H5AD0FF&}der
+Dialogue: 2,0:00:05.05,0:00:05.59,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}Krampus {\c&HD0D0D0&}aus
+Dialogue: 2,0:00:05.59,0:00:05.79,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Krampus {\c&H5AD0FF&}aus
+Dialogue: 2,0:00:05.79,0:00:05.93,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}dem {\c&HD0D0D0&}Schatten.
+Dialogue: 2,0:00:05.93,0:00:06.47,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}dem {\c&H5AD0FF&}Schatten.
+Dialogue: 2,0:00:07.17,0:00:07.54,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Jonas {\c&HD0D0D0&}erschrak {\c&HD0D0D0&}und
+Dialogue: 2,0:00:07.54,0:00:08.12,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Jonas {\c&H5AD0FF&}erschrak {\c&HD0D0D0&}und
+Dialogue: 2,0:00:08.12,0:00:08.53,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Jonas {\c&HFFFFFF&}erschrak {\c&H5AD0FF&}und
+Dialogue: 2,0:00:08.53,0:00:08.93,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}rannte {\c&HD0D0D0&}davon.
+Dialogue: 2,0:00:08.93,0:00:09.45,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}rannte {\c&H5AD0FF&}davon.
+Dialogue: 2,0:00:10.21,0:00:10.45,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(90,0)}{\c&H5AD0FF&}Erst {\c&HD0D0D0&}an {\c&HD0D0D0&}der
+Dialogue: 2,0:00:10.45,0:00:10.67,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Erst {\c&H5AD0FF&}an {\c&HD0D0D0&}der
+Dialogue: 2,0:00:10.67,0:00:10.73,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Erst {\c&HFFFFFF&}an {\c&H5AD0FF&}der
+Dialogue: 2,0:00:10.73,0:00:11.25,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}Laterne {\c&HD0D0D0&}blieb {\c&HD0D0D0&}er
+Dialogue: 2,0:00:11.25,0:00:11.49,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Laterne {\c&H5AD0FF&}blieb {\c&HD0D0D0&}er
+Dialogue: 2,0:00:11.49,0:00:11.61,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}Laterne {\c&HFFFFFF&}blieb {\c&H5AD0FF&}er
+Dialogue: 2,0:00:11.61,0:00:11.85,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&H5AD0FF&}stehen {\c&HD0D0D0&}und {\c&HD0D0D0&}keuchte.
+Dialogue: 2,0:00:11.85,0:00:12.05,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6}{\c&HFFFFFF&}stehen {\c&H5AD0FF&}und {\c&HD0D0D0&}keuchte.
+Dialogue: 2,0:00:12.05,0:00:12.75,Untertitel,,0,0,0,,{\pos(540,1548)\blur0.6\fad(0,110)}{\c&HFFFFFF&}stehen {\c&HFFFFFF&}und {\c&H5AD0FF&}keuchte.

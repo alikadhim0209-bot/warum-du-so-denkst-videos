@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fuehrt ALLE Testskripte nacheinander aus und protokolliert Befehl, Ergebnis, Rueckgabewert und Dauer (Auftrag 11, erweitert in Auftrag 12).
+"""Fuehrt ALLE Testskripte nacheinander aus und protokolliert Befehl, Ergebnis, Rueckgabewert und Dauer (Auftrag 11, erweitert in Auftrag 12 und 13).
 
     python qa/alle_tests.py [--ohne-blender] [--name NAME]    ->  qa/berichte/alle_tests.json und .md (mit --name: alle_tests_NAME.*)
 
@@ -43,7 +43,10 @@ TESTS = [
     ("Selbstkorrektur", [PY, "qa/selbstkorrektur_selbsttest.py"], False, "test"),
     ("Produktionskette (Bausteine)", [PY, "qa/kette_selbsttest.py"], False, "test"),
     ("Stilprofile = Messdaten", [PY, "werkzeuge/stilprofile_erzeugen.py", "--pruefen"], False, "test"),
+    ("Kern: Fundament – Modell, Register, Adapter, Tore (Auftrag 13)", [PY, "qa/kern_selbsttest.py"], False, "test"),
+    ("Kern: Steuerung mit echtem Bau, Geschichten A und C (Auftrag 13)", [PY, "qa/kern_lauf_test.py"], True, "test"),
     ("Testinventar", [PY, "qa/testinventar.py"], False, "auswertung"),
+    ("Qualitaetsmatrix (Verweise auf Testfaelle pruefen)", [PY, "qa/qualitaetsmatrix_pruefen.py"], False, "auswertung"),
 ]
 
 

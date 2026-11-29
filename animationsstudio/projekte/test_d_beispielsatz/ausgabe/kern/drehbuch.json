@@ -1,0 +1,64 @@
+{
+ "format": "drehbuch/1",
+ "titel": "test_d_beispielsatz",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf",
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": null
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "dorfstrasse_nacht",
+   "lebendig": "voll",
+   "wetter": null,
+   "figuren": [
+    "kind",
+    "krampus"
+   ],
+   "beats": [
+    {
+     "text": "Der Krampus trat hinter dem Haus hervor.",
+     "dauer_s": 3.72,
+     "aktionen": [
+      {
+       "figur": "krampus",
+       "art": "erscheinen"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Ort dorfstrasse_nacht: kein Ortswort – wie davor (dorfstrasse_nacht)",
+      "Krampus erscheint: krampus"
+     ]
+    },
+    {
+     "text": "Das Kind bemerkte ihn und rannte panisch nach links davon.",
+     "dauer_s": 4.98,
+     "aktionen": [
+      {
+       "art": "rennen",
+       "figur": "kind",
+       "richtung": "links"
+      }
+     ],
+     "ausdruecke": {},
+     "ton": [],
+     "begruendung": [
+      "Hauptfigur: rennen (rannte)"
+     ]
+    }
+   ]
+  }
+ ]
+}

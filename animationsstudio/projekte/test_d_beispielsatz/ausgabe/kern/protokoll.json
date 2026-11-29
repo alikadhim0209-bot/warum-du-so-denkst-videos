@@ -1,0 +1,1221 @@
+{
+ "format": "protokoll/2",
+ "start": "2026-11-29 20:23:53",
+ "projekt": "projekte/test_d_beispielsatz",
+ "git_stand": "d5cd5ff",
+ "steuerung": "studio/kern (Auftrag 13, Arbeitspaket 1 – Entwicklungsbereich)",
+ "aufruf": {
+  "stil": "STYLE_002",
+  "runden": 5,
+  "bis_schritt": 12,
+  "lebendig": null
+ },
+ "schritte": [
+  {
+   "nr": 1,
+   "name": "Geschichte eingeben",
+   "system": "A",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {
+    "geschichte.txt": "271fd9f7b353832b"
+   },
+   "modul": "projekt/geschichte.txt",
+   "saetze": 2,
+   "woerter": 17
+  },
+  {
+   "nr": 2,
+   "name": "Geschichte analysieren",
+   "system": "A",
+   "stand_des_moduls": "teilweise",
+   "zustand": "nicht bestanden",
+   "sekunden": 0.0,
+   "fehler": 4,
+   "hinweise": 3,
+   "befunde": [
+    "B0001",
+    "B0002",
+    "B0003",
+    "B0004",
+    "B0005",
+    "B0006",
+    "B0007"
+   ],
+   "dateien": {
+    "drehbuch.json": "6226ae80bb5a6e80"
+   },
+   "modul": "studio/geschichte.py (Wortlisten); Tor: studio/kern/abdeckung.py",
+   "quelle": "studio/geschichte.drehbuch_aus_text()",
+   "verfahren": "Schluesselwoerter (studio/geschichte.py)",
+   "inhaltswoerter": 10,
+   "mit_wirkung": 5,
+   "anteil_mit_wirkung": 0.5,
+   "herkunft_der_entscheidungen": {
+    "text": 3,
+    "vorgabe": 0,
+    "annahme": 6,
+    "stil": 2,
+    "regel": 4,
+    "korrektur": 0
+   }
+  },
+  {
+   "nr": 3,
+   "name": "Inhalt und Szenen strukturieren",
+   "system": "A",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Szenen aus Absaetzen und Ortswoertern (studio/geschichte.py)",
+   "szenen": [
+    {
+     "id": "sz01",
+     "ort": "dorfstrasse_nacht",
+     "saetze": 2,
+     "ort_herkunft": "annahme"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "name": "Drehbuch erstellen",
+   "system": "B",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "drehbuch/1 + studio/drehbuch.pruefe; Zeitplan aus der gemessenen Stimme",
+   "zeitplan": "aus der gemessenen Stimme",
+   "stimme": "vorhandene Stimme benutzt (Sprechtext unveraendert)",
+   "dauer_s": 8.534,
+   "woerter_pro_min": 158.3,
+   "hinweis": "die Stimme entsteht schon hier, weil ihre Satzlaengen den Zeitplan bestimmen; angehoert hat sie niemand"
+  },
+  {
+   "nr": 5,
+   "name": "Figuren auswaehlen",
+   "system": "C",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "eine Hauptfigur (5 Outfits), 3 Monster; Fingerabdruecke aus dem Manifest",
+   "rollen": {
+    "kind": {
+     "vorlage": "Erzaehler",
+     "outfit": "klassik",
+     "name_im_text": null
+    },
+    "krampus": {
+     "monster": "Krampus",
+     "variante": "augenringe_deutlich",
+     "fingerabdruck_soll": "6a076a7599f60f44"
+    }
+   },
+   "je_szene": {
+    "sz01": [
+     "kind",
+     "krampus"
+    ]
+   },
+   "hinweis": "Auswahl aus dem Drehbuch; ob das Aussehen stimmt, prueft Schritt 12 am gebauten Rig (Fingerabdruck)"
+  },
+  {
+   "nr": 6,
+   "name": "Figurenpositionen planen",
+   "system": "E",
+   "stand_des_moduls": "fehlt",
+   "zustand": "nicht vorhanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "keine Stellprobe: die Regie setzt feste Plaetze je Schauplatz – hier nur die Pruefung",
+   "plaetze_je_ort": {
+    "dorfstrasse_nacht": {
+     "figur_x": -0.6,
+     "monster_x": null
+    }
+   },
+   "hinweis": "es gibt keine Stellprobe; geprueft wird nur, ob die festen Plaetze des Schauplatzes reichen"
+  },
+  {
+   "nr": 7,
+   "name": "Bewegungen planen",
+   "system": "D",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/planung.py (Zeiten); Modell film/2",
+   "bewegungen": {
+    "sz01": [
+     "krampus:erscheinen@7",
+     "kind:rennen@112"
+    ]
+   },
+   "dauer_s": 8.53,
+   "entscheidungen": 15,
+   "herkunft": {
+    "text": 3,
+    "vorgabe": 0,
+    "annahme": 6,
+    "stil": 2,
+    "regel": 4,
+    "korrektur": 0
+   },
+   "adapter_verlustfrei": true
+  },
+  {
+   "nr": 8,
+   "name": "Kamera planen",
+   "system": "F",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/planung.py (Groesse, Ziel, Bewegung nach Stilprofil)",
+   "einstellungen": {
+    "sz01": [
+     "E1 totale/beide/push_in (erster Beat der Szene)",
+     "E2 halbtotale/kind/schwenk (Hauptfigur bewegt sich)"
+    ]
+   },
+   "kamera_ist": {
+    "statisch": 0.0,
+    "push_in": 0.5,
+    "schwenk": 0.5
+   },
+   "kamera_stil": {
+    "statisch": 0.24,
+    "push_in": 0.41,
+    "schwenk": 0.35
+   }
+  },
+  {
+   "nr": 9,
+   "name": "Umgebung und Licht planen",
+   "system": "G",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Ort -> Schauplatz; keine eigene Lichtplanung",
+   "je_szene": {
+    "sz01": {
+     "lebendig": "voll",
+     "wetter": null,
+     "lebendig_quelle": "Drehbuch",
+     "ort": "dorfstrasse_nacht"
+    }
+   },
+   "hinweis": "Licht und Eigenbewegung kommen fest aus dem Schauplatz; eine eigene Licht- und Wetterplanung gibt es nicht"
+  },
+  {
+   "nr": 10,
+   "name": "Audio planen",
+   "system": "H",
+   "stand_des_moduls": "teilweise",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "Toene aus Wortlisten, Atmo je Ort, Musikkurve (studio/produktion.py)",
+   "geplante_toene": {
+    "sz01": []
+   },
+   "atmo": {
+    "sz01": "nacht_dorf"
+   },
+   "musik_spannung": [
+    [
+     0.0,
+     0.55
+    ],
+    [
+     0.0,
+     0.62
+    ],
+    [
+     0.2,
+     0.85
+    ],
+    [
+     8.534,
+     1.0
+    ]
+   ],
+   "hinweis": "Schritt-Toene legt erst die Regie auf die gemessenen Fussaufsaetze (Schritt 12)"
+  },
+  {
+   "nr": 11,
+   "name": "Alle Szenen auf Fehler pruefen",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden mit Hinweisen",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 1,
+   "befunde": [
+    "B0008"
+   ],
+   "dateien": {},
+   "modul": "studio/kern/modell.pruefe + planpruefung",
+   "geprueft": "Auftritte, Einstellungsdauern; Struktur des Modells siehe Schritt 7"
+  },
+  {
+   "nr": 12,
+   "name": "Animation erstellen",
+   "system": "D",
+   "stand_des_moduls": "teilweise",
+   "zustand": "nicht bestanden",
+   "sekunden": 65.5,
+   "fehler": 11,
+   "hinweise": 11,
+   "befunde": [
+    "B0009",
+    "B0010",
+    "B0011",
+    "B0012",
+    "B0013",
+    "B0014",
+    "B0015",
+    "B0016",
+    "B0017",
+    "B0018",
+    "B0019",
+    "B0020",
+    "B0021",
+    "B0022",
+    "B0023",
+    "B0024",
+    "B0025",
+    "B0026",
+    "B0027",
+    "B0028",
+    "B0029",
+    "B0030"
+   ],
+   "dateien": {
+    "modell.json": "5ee04ff87ec64d32",
+    "videoanalyse_kontrolle.json": "df0b6938ab339a60"
+   },
+   "modul": "studio/regie.py in Blender, Vermessung, Bildanalyse, Soll-Ist, Figurenabstand",
+   "optionen_regie": "OPTIONEN_A11 (wie die alte Kette; der Standard OPTIONEN_A10 ist unveraendert)",
+   "runden": [
+    {
+     "runde": 1,
+     "bildanalyse": "durchgefallen",
+     "fehler": 11,
+     "hinweise": 7,
+     "neue_versuche": 1,
+     "angenommen": 0,
+     "zurueckgenommen": 0
+    },
+    {
+     "runde": 2,
+     "bildanalyse": "durchgefallen",
+     "fehler": 10,
+     "hinweise": 8,
+     "neue_versuche": 1,
+     "angenommen": 1,
+     "zurueckgenommen": 0
+    },
+    {
+     "runde": 3,
+     "bildanalyse": "durchgefallen",
+     "fehler": 10,
+     "hinweise": 8,
+     "neue_versuche": 1,
+     "angenommen": 0,
+     "zurueckgenommen": 1
+    },
+    {
+     "runde": 4,
+     "bildanalyse": "durchgefallen",
+     "fehler": 10,
+     "hinweise": 8,
+     "neue_versuche": 0,
+     "angenommen": 0,
+     "zurueckgenommen": 1
+    }
+   ],
+   "bildanalyse_kontrolle": "durchgefallen",
+   "bildanalyse_fehler": 10,
+   "bildanalyse_hinweise": 8,
+   "regelstand": "a12",
+   "selbstkorrektur": {
+    "sz01/E2": {
+     "dx": -0.802,
+     "dz": 0.0,
+     "faktor": 1.12
+    }
+   },
+   "szenenpruefung": {
+    "sz01": "bestanden mit Hinweisen"
+   },
+   "gerendert": "nichts"
+  },
+  {
+   "nr": 13,
+   "name": "Audio erstellen und synchronisieren",
+   "system": "H",
+   "stand_des_moduls": "teilweise",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "kann bisher nur die alte Kette (skripte/13_geschichte_zu_video.py); Anbindung an die Steuerung ist Arbeitspaket 6",
+   "modul": "werkzeuge/tonmischung.py – in der alten Kette vorhanden, hier noch nicht angebunden"
+  },
+  {
+   "nr": 14,
+   "name": "Video rendern",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "gesperrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "Produktionssperre: Rendern und Export brauchen die Freigabe des Nutzers",
+   "modul": "studio/render.py – in der alten Kette vorhanden; Produktionssperre"
+  },
+  {
+   "nr": 15,
+   "name": "Video analysieren",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "kann bisher nur die alte Kette (skripte/13_geschichte_zu_video.py); Anbindung an die Steuerung ist Arbeitspaket 6",
+   "modul": "qa/videometrik.py, audiometrik.py, bildfolge_pruefen.py – alte Kette"
+  },
+  {
+   "nr": 16,
+   "name": "Fehler korrigieren",
+   "system": "Q",
+   "stand_des_moduls": "teilweise",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "kann bisher nur die alte Kette (skripte/13_geschichte_zu_video.py); Anbindung an die Steuerung ist Arbeitspaket 6",
+   "modul": "studio/selbstkorrektur.py: nur der Bildausschnitt"
+  },
+  {
+   "nr": 17,
+   "name": "Erneut pruefen",
+   "system": "Q",
+   "stand_des_moduls": "teilweise",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "kann bisher nur die alte Kette (skripte/13_geschichte_zu_video.py); Anbindung an die Steuerung ist Arbeitspaket 6",
+   "modul": "Kontrollrunde der alten Kette"
+  },
+  {
+   "nr": 18,
+   "name": "Endabnahme",
+   "system": "Q",
+   "stand_des_moduls": "teilweise",
+   "zustand": "nicht ausgefuehrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "kann bisher nur die alte Kette (skripte/13_geschichte_zu_video.py); Anbindung an die Steuerung ist Arbeitspaket 6",
+   "modul": "qa/stilvergleich.py; die menschliche Abnahme ist kein Schritt eines Programms"
+  },
+  {
+   "nr": 19,
+   "name": "Export",
+   "system": "I",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "gesperrt",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "grund": "Produktionssperre: Rendern und Export brauchen die Freigabe des Nutzers",
+   "modul": "werkzeuge/zusammenbau.py – alte Kette"
+  },
+  {
+   "nr": 20,
+   "name": "Produktionsbericht",
+   "system": "Q",
+   "stand_des_moduls": "vorhanden",
+   "zustand": "bestanden",
+   "sekunden": 0.0,
+   "fehler": 0,
+   "hinweise": 0,
+   "befunde": [],
+   "dateien": {},
+   "modul": "studio/kern/protokoll.py",
+   "dateien_im_ordner": "projekte/test_d_beispielsatz/ausgabe/kern"
+  }
+ ],
+ "gesamturteil": "nicht bestanden",
+ "menschliche_abnahme": {
+  "sichtpruefung": "ausstehend",
+  "hoerpruefung": "ausstehend"
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.ortsangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "Ortsangabe „hinter dem Haus“ hat keine Entscheidung ausgeloest („Der Krampus trat hinter dem Haus hervor.“)",
+   "messwert": {
+    "woerter": [
+     "hinter dem Haus"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.richtung",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "Richtungsangabe 'hervor' hat keine Entscheidung ausgeloest („Der Krampus trat hinter dem Haus hervor.“)",
+   "messwert": {
+    "woerter": [
+     "hervor"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: trat („Der Krampus trat hinter dem Haus hervor.“)",
+   "messwert": {
+    "woerter": [
+     "trat"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.richtung",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Richtungsangabe 'links' hat keine Entscheidung ausgeloest („Das Kind bemerkte ihn und rannte panisch nach links davon.“) – die Richtung von kind:rennen ist eine Annahme",
+   "messwert": {
+    "woerter": [
+     "links"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "geschichte.richtung",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Richtungsangabe 'davon' hat keine Entscheidung ausgeloest („Das Kind bemerkte ihn und rannte panisch nach links davon.“) – die Richtung von kind:rennen ist eine Annahme",
+   "messwert": {
+    "woerter": [
+     "davon"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "geschichte.hauptwort_ungenutzt",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Hauptwort ohne Wirkung: Kind – ein Wesen, Gegenstand oder Ereignis der Geschichte kommt im Film nicht vor („Das Kind bemerkte ihn und rannte panisch nach links davon.“)",
+   "messwert": {
+    "woerter": [
+     "Kind"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: bemerkte, panisch („Das Kind bemerkte ihn und rannte panisch nach links davon.“)",
+   "messwert": {
+    "woerter": [
+     "bemerkte",
+     "panisch"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0008",
+   "regel": "animation.auftritt_fehlt",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 11,
+   "quelle": "studio/kern/planpruefung.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "krampus",
+    "satz": "s01"
+   },
+   "text": "krampus erscheint ohne Auftrittsbewegung – die Figur wird im Bild 7 eingeblendet",
+   "messwert": null,
+   "grenze": null,
+   "ursache": "es gibt keine Auftritts-Animation; 'erscheinen' schaltet nur die Sichtbarkeit",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0009",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 0.0,
+    "bis_s": 3.83,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss L, bilder 115, davon_im_bild 112, weg_cm 10.0)",
+   "messwert": {
+    "fuss": "L",
+    "bilder": 115,
+    "davon_im_bild": 112,
+    "weg_cm": 10.0
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0010",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 0.0,
+    "bis_s": 3.83,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss R, bilder 115, davon_im_bild 112, weg_cm 2.9)",
+   "messwert": {
+    "fuss": "R",
+    "bilder": 115,
+    "davon_im_bild": 112,
+    "weg_cm": 2.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0011",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.7,
+    "bis_s": 3.73,
+    "figur": "kind"
+   },
+   "text": "ruck (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Bommel",
+     "aenderung_bildbreite_je_bild": 0.037
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0012",
+   "regel": "bild.schrift_kopf",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.7,
+    "bis_s": 3.73,
+    "figur": "kind"
+   },
+   "text": "schrift_kopf (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Kopf",
+     "schrift": "Untertitel",
+     "ueberdeckt": 0.11
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": true,
+   "status": "offen"
+  },
+  {
+   "id": "B0013",
+   "regel": "bild.anschnitt_auftritt",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.2,
+    "bis_s": 5.33,
+    "figur": "kind"
+   },
+   "text": "anschnitt_auftritt (bilder 34, kleinster_sichtbarer_anteil 0.0679)",
+   "messwert": {
+    "bilder": 34,
+    "kleinster_sichtbarer_anteil": 0.0679,
+    "rand": [
+     "rechts"
+    ],
+    "figur_bewegt_sich": true,
+    "grossaufnahme": false
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0014",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.73,
+    "bis_s": 4.97,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss L, bilder 7, davon_im_bild 7, weg_cm 5.9)",
+   "messwert": {
+    "fuss": "L",
+    "bilder": 7,
+    "davon_im_bild": 7,
+    "weg_cm": 5.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0015",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.73,
+    "bis_s": 4.97,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss R, bilder 7, davon_im_bild 1, weg_cm 20.1)",
+   "messwert": {
+    "fuss": "R",
+    "bilder": 7,
+    "davon_im_bild": 1,
+    "weg_cm": 20.1
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0016",
+   "regel": "bild.schweben",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 5.27,
+    "bis_s": 5.57,
+    "figur": "kind"
+   },
+   "text": "schweben (bilder 9, hoehe_cm 3.9)",
+   "messwert": {
+    "bilder": 9,
+    "hoehe_cm": 3.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0017",
+   "regel": "bild.kopfumriss_auftritt",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 5.33,
+    "bis_s": 5.4,
+    "figur": "kind"
+   },
+   "text": "kopfumriss_auftritt (bilder 2, teil Kopf_Kontur, ueberstand_px 9.0)",
+   "messwert": {
+    "bilder": 2,
+    "rand": [
+     "rechts"
+    ],
+    "teil": "Kopf_Kontur",
+    "ueberstand_px": 9.0,
+    "figur_bewegt_sich": true,
+    "grossaufnahme": false
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0018",
+   "regel": "bild.randluft",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 5.33,
+    "bis_s": 5.43,
+    "figur": "kind"
+   },
+   "text": "randluft (bilder 3)",
+   "messwert": {
+    "bilder": 3
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": true,
+   "status": "offen"
+  },
+  {
+   "id": "B0019",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 5.87,
+    "bis_s": 6.1,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss L, bilder 7, davon_im_bild 7, weg_cm 20.0)",
+   "messwert": {
+    "fuss": "L",
+    "bilder": 7,
+    "davon_im_bild": 7,
+    "weg_cm": 20.0
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0020",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 5.87,
+    "bis_s": 6.1,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss R, bilder 7, davon_im_bild 7, weg_cm 5.9)",
+   "messwert": {
+    "fuss": "R",
+    "bilder": 7,
+    "davon_im_bild": 7,
+    "weg_cm": 5.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0021",
+   "regel": "bild.schweben",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 6.4,
+    "bis_s": 6.7,
+    "figur": "kind"
+   },
+   "text": "schweben (bilder 9, hoehe_cm 3.9)",
+   "messwert": {
+    "bilder": 9,
+    "hoehe_cm": 3.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0022",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 6.97,
+    "bis_s": 7.23,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss L, bilder 8, davon_im_bild 8, weg_cm 6.8)",
+   "messwert": {
+    "fuss": "L",
+    "bilder": 8,
+    "davon_im_bild": 8,
+    "weg_cm": 6.8
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0023",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 6.97,
+    "bis_s": 7.23,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss R, bilder 8, davon_im_bild 8, weg_cm 23.3)",
+   "messwert": {
+    "fuss": "R",
+    "bilder": 8,
+    "davon_im_bild": 8,
+    "weg_cm": 23.3
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0024",
+   "regel": "bild.schweben",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 7.53,
+    "bis_s": 7.83,
+    "figur": "kind"
+   },
+   "text": "schweben (bilder 9, hoehe_cm 3.9)",
+   "messwert": {
+    "bilder": 9,
+    "hoehe_cm": 3.9
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0025",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 8.1,
+    "bis_s": 8.37,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss L, bilder 8, davon_im_bild 8, weg_cm 23.3)",
+   "messwert": {
+    "fuss": "L",
+    "bilder": 8,
+    "davon_im_bild": 8,
+    "weg_cm": 23.3
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0026",
+   "regel": "bild.rutschen",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 8.1,
+    "bis_s": 8.37,
+    "figur": "kind"
+   },
+   "text": "rutschen (fuss R, bilder 8, davon_im_bild 8, weg_cm 6.8)",
+   "messwert": {
+    "fuss": "R",
+    "bilder": 8,
+    "davon_im_bild": 8,
+    "weg_cm": 6.8
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0027",
+   "regel": "bewegung.weg",
+   "stufe": "fehler",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "studio/kern/sollist.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "kind",
+    "satz": "s02",
+    "von_s": 3.7,
+    "bis_s": 8.53
+   },
+   "text": "kind: rennen (Bewegung m02, 4.8 s): gebauter Weg 1.70 m = 30% des natuerlichen Wegs (5.60 m) – die Beine laufen viel schneller, als die Figur vorankommt (Laufen auf der Stelle)",
+   "messwert": {
+    "weg_m": 1.7,
+    "natur_weg_m": 5.602,
+    "anteil": 0.303
+   },
+   "grenze": "Fehler unter 50%, Hinweis unter 80% (vorlaeufig)",
+   "ursache": "Start bei x = -0.60 m, bis zum Buehnenrand in Planrichtung 1.70 m; die Regie kuerzt den Weg am Rand und an anderen Figuren",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0028",
+   "regel": "raum.beruehrung",
+   "stufe": "hinweis",
+   "system": "E",
+   "schritt": 12,
+   "quelle": "qa/figurenabstand.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "kind",
+    "figur2": "krampus",
+    "von_s": 0.2,
+    "bis_s": 4.07
+   },
+   "text": "kind und krampus: Abstand der Mitten mindestens 1.2 m (Koerperkern 0.473 m), Kaesten ueberdeckt bis 46%",
+   "messwert": {
+    "abstand_m_min": 1.2,
+    "kern_m": 0.473,
+    "tiefe_unterschied_m": 0.3,
+    "deckung_breite_max": 0.464,
+    "deckung_kopf_max": 0.0
+   },
+   "grenze": "Fehler: Mitten naeher als der Koerperkern oder Koepfe > 20 % ueberdeckt; Hinweis: Kaesten > 10 % ueberdeckt (je > 0,33 s)",
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0029",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Erzaehler: Fuesse bei 92 % der Bildhoehe (rund 235 Bilder, z. B. Bild 112) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0030",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Krampus: Fuesse bei 91 % der Bildhoehe (rund 112 Bilder, z. B. Bild 112) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ],
+ "zaehlung": {
+  "fehler": 15,
+  "hinweise": 15
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "format": "qualitaetsmatrix/1",
+ "hinweis": "Verbindliche Qualitätsmatrix (Master-Auftrag 13, Abschnitt 9). Jedes Kriterium nennt Definition, Messmethode, Grenze, je einen positiven, negativen und Grenzfall-Test und den Nachweis. Die Testverweise ('suite: Testname') werden von qa/qualitaetsmatrix_pruefen.py gegen das Testinventar geprüft – ein Verweis auf einen Test, den es nicht gibt oder der nicht besteht, lässt die Prüfung scheitern. null = dieser Test fehlt noch (im Feld 'luecke' begründet). 'automatisch' sagt, wie weit ein Programm das Kriterium beurteilen kann; 'mensch' nennt, was nur ein Mensch am fertigen Video beurteilen kann. Grenzen mit dem Zusatz 'vorlaeufig' sind gesetzt, aber nicht an Zuschauern kalibriert.",
+ "kriterien": [
+  {
+   "id": "geschichtenverstaendnis",
+   "name": "Geschichtenverständnis",
+   "system": "A",
+   "definition": "Jede Angabe der Geschichte – wer, was, wo, wohin, wann, warum, Verneinung, Absicht – ist als Entscheidung mit Herkunft 'text' im Modell belegt oder ausdrücklich als nicht umsetzbar gemeldet. Nichts wird still übergangen, nichts ins Gegenteil verkehrt.",
+   "messung": "studio/kern/abdeckung.py: je Satz die Wörter ohne Wirkung, geordnet nach Wortklasse; Kennzahl 'Anteil der Inhaltswörter mit Wirkung'. Zielzustand (Arbeitspaket 2): Vergleich der erkannten Ereignisse mit einer von Hand geschriebenen Ereignisliste je Testgeschichte.",
+   "grenze": "Kein Fehler der Klassen Verneinung, Absicht, Reihenfolge, Richtung, Raumbezug, Hauptwort. Hinweise einzeln benannt. Ziel für Arbeitspaket 2: Übereinstimmung mit der Ereignisliste mindestens 90 % (vorläufig).",
+   "positiv": "kern: vollstaendig umgesetzter Text: keine Befunde, Abdeckung 100 %",
+   "negativ": "kern: 'rannte nicht davon' -> geschichte.verneinung (der Film liesse ihn rennen)",
+   "grenzfall": "kern: Grenzfall: 'wich zurück' ist als Ganzes belegt -> keine Richtungsmeldung",
+   "nachweis": [
+    "qa/berichte/kern_selbsttest.json",
+    "projekte/test_*/ausgabe/kern/produktionsbericht.md (Abschnitt Textabdeckung)"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Erzählt der Film die Geschichte verständlich und richtig?",
+   "luecke": "Die Prüfung findet Auslassungen, sie beweist kein Verständnis. Verben sind ohne Grammatikanalyse nicht von Eigenschaftswörtern zu trennen; Ereignislisten zum Vergleich gibt es noch nicht."
+  },
+  {
+   "id": "drehbuch",
+   "name": "Drehbuchqualität",
+   "system": "B",
+   "definition": "Jeder Satz der Geschichte steht in genau einem Beat; Szenen, Beats und Einstellungen decken die Bildfolge lückenlos; alles Genannte ist baubar; jede Entscheidung hat Modul, Grund und Herkunft.",
+   "messung": "studio/drehbuch.pruefe() gegen den Katalog; studio/kern/modell.pruefe() (Struktur, Verweise, Bildbereiche, Entscheidungsregister).",
+   "grenze": "0 Fehler. Keine stille Änderung, keine Entscheidung ohne Eintrag.",
+   "positiv": "kern: Modell aus einer Geschichte: keine Befunde",
+   "negativ": "kern: Satz der Geschichte in keinem Beat -> modell.satz_ohne_beat",
+   "grenzfall": "kern: Grenzfall: letzte Einstellung genau ein Bild lang -> keine Bildluecke",
+   "nachweis": [
+    "qa/berichte/kern_selbsttest.json",
+    "qa/berichte/automatik_selbsttest.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Dramaturgie: Spannungsbogen, Rhythmus, ob die Szenenaufteilung der Geschichte dient.",
+   "luecke": "Geprüft wird die Form des Drehbuchs, nicht seine erzählerische Güte."
+  },
+  {
+   "id": "figurenkontinuitaet",
+   "name": "Figurenkontinuität",
+   "system": "C",
+   "definition": "Jede gebaute Figur hat in jeder Szene den Fingerabdruck (Form und Material) ihres Eintrags in der Bibliothek; eine Figur ändert ihr Aussehen innerhalb eines Films nicht ungewollt.",
+   "messung": "studio/pruefung.py (Fingerabdruck gegen bibliothek/manifest.json) an jeder gebauten Szene; skripte/09_figuren_und_mimik_pruefen.py.",
+   "grenze": "Abweichung 0 (Prüfsumme gleich). Gewollte Varianten haben einen eigenen eingetragenen Fingerabdruck.",
+   "positiv": "09: Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
+   "negativ": "05: Auge verschoben (Gesicht verändert)",
+   "grenzfall": "09: Krampus-Variante 'deutlich': eigener Fingerabdruck",
+   "nachweis": [
+    "qa/berichte/figuren_mimik_auftrag10.json",
+    "qa/berichte/selbsttest.md",
+    "qa/berichte/kern_lauf_test.json"
+   ],
+   "automatisch": "ja",
+   "mensch": "Wirkt die Figur in jeder Einstellung wie dieselbe Figur (Beleuchtung, Größe, Perspektive)?",
+   "luecke": "Es gibt nur eine Hauptfigur; Kontinuität zwischen mehreren menschlichen Figuren und Outfit-Wechsel innerhalb eines Films sind nicht geprüft, weil es sie noch nicht gibt."
+  },
+  {
+   "id": "bewegung",
+   "name": "Bewegungsqualität",
+   "system": "D",
+   "definition": "Füße rutschen nicht, tauchen nicht ein, schweben nicht; keine Pose springt; der zurückgelegte Weg passt zur Schrittfrequenz; Fortbewegung hat Anlauf und Abschluss; jede geplante Bewegung wird gebaut.",
+   "messung": "qa/videoanalyse.py (rutschen, eintauchen, schweben, ruck, tempo) auf der Vermessung jedes Bildes; skripte/14_gang_pruefen.py (Grenzen je Gangart); studio/kern/sollist.py (bewegung.weg, bewegung.fehlt, bewegung.richtung).",
+   "grenze": "Rutschen und Eintauchen nach den Schwellen der Videoanalyse (Bericht, Feld 'schwellen'); neue Gänge höchstens 0,3 cm Rutschen; gebauter Weg mindestens 80 % des natürlichen Wegs, unter 50 % Fehler (vorläufig).",
+   "positiv": "gang: kind_natur_anlauf_stopp_rechts: rutschen_cm <= 0.3",
+   "negativ": "pw: Fuss gleitet 5 cm am Boden -> FEHLER rutschen",
+   "grenzfall": "kern: Rennen: gebauter Weg 51% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "nachweis": [
+    "qa/berichte/gang_auftrag11.json",
+    "qa/berichte/selbsttest_pruefwerkzeuge.json",
+    "qa/berichte/kern_selbsttest.json",
+    "qa/berichte/kern_lauf_test.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Wirkt die Bewegung natürlich, hat sie Gewicht, passt sie zur Figur und zum Gefühl der Szene?",
+   "luecke": "Rennen hat weder Anlauf noch Schlussschritt; viele Bewegungen des Baukastens fehlen (Springen, Fallen, Aufstehen, Schleichen, Drehen, Angreifen, Ausweichen, Auftritte). Übergänge zwischen Gesten sind nicht gemessen."
+  },
+  {
+   "id": "raum",
+   "name": "Räumliche Korrektheit",
+   "system": "E",
+   "definition": "Jede Figur hat einen eigenen Platz; Figuren stehen nicht ineinander; die Anordnung entspricht den räumlichen Angaben des Textes; für jede Fortbewegung ist genug Platz.",
+   "messung": "studio/kern/planpruefung.py (raum.plaetze) vor dem Bau; qa/figurenabstand.py auf der Vermessung (Abstand der Mitten gegen den Körperkern, Überdeckung der Kästen); studio/kern/sollist.py (Platz bis zum Bühnenrand).",
+   "grenze": "Fehler: Mitten näher als die halbe Summe der Kopfbreiten oder Köpfe über 20 % überdeckt, länger als 0,33 s. Hinweis: Körperkästen über 10 % überdeckt. Fehler: mehr Figuren als Plätze.",
+   "positiv": "abstand: Abstand: zwei Figuren 2 m auseinander -> bestanden, keine Deckung",
+   "negativ": "kern: zwei Monster in einer Szene -> raum.plaetze (FEHLER)",
+   "grenzfall": "abstand: Abstand: Figuren streifen sich (20 % der Breite) -> Hinweis, kein Fehler",
+   "nachweis": [
+    "qa/berichte/abstand_abgleich_selbsttest.json",
+    "qa/berichte/kern_selbsttest.json",
+    "qa/berichte/kern_lauf_test.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Ist die räumliche Beziehung der Figuren im Bild verständlich?",
+   "luecke": "Es gibt keine Stellprobe (Schritt 6 fehlt): Plätze sind je Schauplatz fest. Raumbezüge aus dem Text (vor, hinter, neben) werden erkannt, aber nicht umgesetzt. Gemessen wird mit Kästen, nicht mit dem wirklichen Umriss; Hindernisse und Tiefe sind nicht Teil der Prüfung."
+  },
+  {
+   "id": "kamera",
+   "name": "Kameraqualität",
+   "system": "F",
+   "definition": "Die Einstellung zeigt, wovon der Satz handelt; die geplante Kamerabewegung ist gebaut und im fertigen Video messbar; die Anteile der Bewegungsarten entsprechen dem Stil.",
+   "messung": "studio/kern/planpruefung.py (kamera.umgebungssatz, kamera.ziel_handelt_nicht); studio/kern/sollist.py (kamera.bewegung, kamera.ziel_unsichtbar, kamera.handlung_unsichtbar); qa/videometrik.py Verfahren a12 am gerenderten Video; qa/kamera_abgleich.py.",
+   "grenze": "Art der Bewegung wie geplant; Tempo höchstens 20 % (mindestens 0,3 %/s) daneben; Zielfigur in mindestens der Hälfte der Einstellung im Bild; Stilkennzahlen im Referenzbereich (qa/referenzbereiche.json).",
+   "positiv": "kamera: push_in: push_in",
+   "negativ": "kern: Push-in geplant, statisch gebaut -> kamera.bewegung (FEHLER)",
+   "grenzfall": "kern: Grenzfall: Push-in 10 % zu schnell (Toleranz 20 %) -> kein Befund",
+   "nachweis": [
+    "qa/berichte/kameramessung_auftrag12.json",
+    "qa/berichte/kern_selbsttest.json",
+    "qa/berichte/kern_lauf_test.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Ist die Kamera filmisch: Blickführung, Spannung, Wechsel der Perspektive?",
+   "luecke": "Die Kameraplanung kennt nur Figuren als Ziel – keine Umgebung, kein Gegenstand, kein Detail, keine Verfolgung, kein Pull-out. Bekannte Grenze der Messung: füllt eine bewegte Figur das Bild, wird ihr Gang als Kamerasprung gemessen (kamera: nah_krampus)."
+  },
+  {
+   "id": "bildkomposition",
+   "name": "Bildkomposition",
+   "system": "F",
+   "definition": "Kopf, Kopfbedeckung und Füße einer stehenden Figur sind nicht ungewollt angeschnitten; Gesichter sind frei von Schrift; Kopf und Körper haben Luft zum Bildrand.",
+   "messung": "qa/videoanalyse.py auf der Vermessung (anschnitt, kopfumriss, kopffreiheit, randluft, silhouette, fuesse_angeschnitten, schrift_auge, schrift_kopf, gesicht_verdeckt); studio/pruefung.py (Bildaufbau).",
+   "grenze": "Kopfumriss höchstens 2 Bildpunkte über dem Rand (stehende Figur: Fehler; Auftritt: Hinweis; Großaufnahme ab 45 % Kopfhöhe: gewollt). Schrift nie über einem Auge.",
+   "positiv": "kopfumriss: Muetze vollstaendig sichtbar: kein Befund",
+   "negativ": "kopfumriss: Bommel oben angeschnitten: FEHLER kopfumriss_stehend, Rand oben, Teil Bommel",
+   "grenzfall": "pw: A12 Grossaufnahme (Kopf 50 % der Bildhoehe), Muetze angeschnitten -> gewollt, kein Fehler",
+   "nachweis": [
+    "qa/berichte/kopfumriss_auftrag12.json",
+    "qa/berichte/selbsttest_pruefwerkzeuge.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Bildwirkung: Gewichtung, Tiefe, ob das Wichtige sofort zu sehen ist.",
+   "luecke": "Die Regie setzt in der Totale die Füße bei 87–97 % der Bildhöhe, die Szenenprüfung verlangt höchstens 78 % – ein Widerspruch zwischen zwei eigenen Regeln, den erst die einheitlichen Befunde sichtbar gemacht haben (Auftrag 13). Offen: nah auf ein Monster mit Hörnern."
+  },
+  {
+   "id": "umgebung",
+   "name": "Umgebungsqualität",
+   "system": "G",
+   "definition": "Schauplatz, Wetter und Umgebungsereignisse entsprechen dem Text; die Umgebung bewegt sich innerhalb einer Einstellung sichtbar; Effekte sind glaubwürdig und nicht überladen.",
+   "messung": "qa/umgebung_messen.py (Anteil der Bildfläche, der sich in 2 s um mehr als 10 Graustufen ändert); Fingerabdrücke der Schauplätze; studio/kern/abdeckung.py (Wetter- und Umgebungswörter ohne Wirkung).",
+   "grenze": "In 2 s ändern sich mindestens 0,5 % des Bildes um mehr als 10 Graustufen, in jedem von vier Zeitfenstern. Kein Hauptwort der Umgebung ohne Wirkung.",
+   "positiv": null,
+   "negativ": "kern: 'Dichter Nebel zog auf' -> geschichte.hauptwort_ungenutzt (Nebel)",
+   "grenzfall": "pw: Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar",
+   "nachweis": [
+    "qa/berichte/umgebung_auftrag12.md",
+    "qa/berichte/umgebung_unveraendert.json",
+    "qa/berichte/kern_selbsttest.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Stimmung und Glaubwürdigkeit; ob ein Effekt stört oder hilft.",
+   "luecke": "Ein positiver Testfall fehlt: die Sichtbarkeit der Eigenbewegung steht in Messberichten (qa/berichte/umgebung_auftrag12.md), nicht in einem Test mit Sollwert. Wetter gibt es nur als vier feste Arten; Nebel, Rauch, Wind als eigene Ereignisse, Wetterwechsel innerhalb einer Szene und 'in der Ferne' fehlen. Die sichtbar bewegte Nebel-Probe (probe12) ist nicht freigegeben; im Standard 'voll' ist die Nebelbewegung mit 0,0 % nicht sichtbar."
+  },
+  {
+   "id": "beleuchtung",
+   "name": "Beleuchtung",
+   "system": "G",
+   "definition": "Jede Szene hat genau eine Lichtstimmung und ein einheitliches Szenenlicht; Lichtquellen sind plausibel (Licht kommt von dort, wo die Quelle steht); Licht und Schatten passen zu Tageszeit und Ort des Textes.",
+   "messung": "studio/pruefung.py (Licht: Stimmung gesetzt, eine Szenenlicht-Gruppe; Flimmergefahr gleicher Tiefe). Zielzustand: Lichtplan je Szene im Modell und Abgleich mit dem Bau.",
+   "grenze": "0 Fehler der Szenenprüfung 'Licht'. Für Plausibilität gibt es noch keine Grenze.",
+   "positiv": "05: fehlerfreie Ausgangsszene",
+   "negativ": "05: Keine Lichtstimmung gesetzt",
+   "grenzfall": null,
+   "nachweis": [
+    "qa/berichte/selbsttest.md"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Wirkt das Licht stimmig und unheimlich; stimmt die Richtung von Licht und Schatten?",
+   "luecke": "Es gibt keine eigene Lichtplanung: das Licht ist fest im Schauplatz verbaut. Tageszeit aus dem Text ('abends') hat keine Wirkung. Ein Grenzfall-Test fehlt, weil es keine messbare Grenze für Plausibilität gibt."
+  },
+  {
+   "id": "audio",
+   "name": "Audioqualität",
+   "system": "H",
+   "definition": "Stereo 48 kHz; Lautheit und Spitzenpegel im Zielbereich; die Stimme liegt deutlich über Musik und Geräuschen und ist verständlich; keine Stille und keine Überlagerung an falscher Stelle.",
+   "messung": "qa/audiometrik.py (LUFS, dBTP, Lautheitsumfang, Stimme über Begleitung); qa/verstaendlichkeit.py (Spracherkennung auf der Endmischung); qa/tonsync.py (jedes Ereignis in der Effektspur vorhanden, nicht überlagert).",
+   "grenze": "-16,4 LUFS im Referenzbereich, Spitze höchstens -1,5 dBTP, Stimme 6–10 dB über dem Bett (Messwerte der Referenzen, qa/referenzbereiche.json).",
+   "positiv": "pw: Klaenge an den Soll-Zeitpunkten -> bestanden",
+   "negativ": "pw: ein Klang fehlt -> genau dieses Ereignis FEHLT",
+   "grenzfall": "pw: leiser Klang (3–6 dB ueber Grund) -> schwach, nur Hinweis",
+   "nachweis": [
+    "qa/berichte/selbsttest_pruefwerkzeuge.json",
+    "qa/berichte/kette_test_kette_audio.json",
+    "docs/hoerpruefung/"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Hörprüfung: Klang der Stimme, Mischung, ob Geräusche glaubwürdig klingen. Bisher von niemandem durchgeführt.",
+   "luecke": "Kein Mensch hat je einen Ton dieses Studios gehört. Lautheit und Pegel haben keine eigenen Testfälle mit eingebautem Fehler. Dialoge, mehrere Stimmen und fertige Musik gibt es nicht (ein errechnetes Musikbett)."
+  },
+  {
+   "id": "synchronisation",
+   "name": "Synchronisation",
+   "system": "H",
+   "definition": "Jedes Schritt- und Stampfgeräusch liegt am gemessenen Fußkontakt seiner Figur; kein Kontakt hat zwei Töne, keiner mitten in einer Schrittfolge fehlt; Untertitel folgen den gemessenen Wortzeiten.",
+   "messung": "qa/videoanalyse.py Regel kontakt_ton (Regelstand a12): jeder Ton wird genau einem Fußaufsatz zugeordnet; studio/kern/sollist.py (ton.geplant_fehlt, ton.schritte_fehlen); Untertitel aus werkzeuge/stimme_piper.py (Wortzeiten per Spracherkennung).",
+   "grenze": "Synchron: bis 45 ms zu früh oder 125 ms zu spät. Hinweis darüber; Fehler ab 90 ms zu früh oder 185 ms zu spät. Doppelter Ton: Fehler.",
+   "positiv": "pw: A12 Kinderschritte links und rechts (schritt_weich) genau auf dem Aufsatz -> 5 geprueft, alle synchron, kein Befund",
+   "negativ": "pw: Ton 233 ms spaet -> FEHLER",
+   "grenzfall": "pw: A12 Geraeusch mit falschem Zeitpunkt: 3 Bilder (100 ms) zu spaet -> synchron",
+   "nachweis": [
+    "qa/berichte/selbsttest_pruefwerkzeuge.json",
+    "qa/berichte/kern_selbsttest.json"
+   ],
+   "automatisch": "ja",
+   "mensch": "Wirkt der Ton im Zusammenhang synchron (Hörprüfung am Video)?",
+   "luecke": "Landegeräusche und Geräusche von Gesten (Kette, Flügel) werden nicht gegen die Bewegung geprüft, nur Fußkontakte. Lippen gibt es nicht (Erzähler aus dem Off)."
+  },
+  {
+   "id": "render",
+   "name": "Renderqualität",
+   "system": "I",
+   "definition": "1080 x 1920, 30 Bilder/s, H.264, Stereo 48 kHz; jede Szene vollständig; kein Bild fehlt, keines ist ungewollt schwarz; Länge von Bild und Ton stimmen.",
+   "messung": "qa/bildfolge_pruefen.py (lückenlose Bildfolge, Schwarzbilder); qa/videometrik.py und qa/audiometrik.py (Format, Dauer); werkzeuge/zusammenbau.py.",
+   "grenze": "Format genau wie gefordert; 0 fehlende Bilder; schwarze Bilder nur in geplanten Abblenden.",
+   "positiv": null,
+   "negativ": null,
+   "grenzfall": null,
+   "nachweis": [
+    "qa/berichte/kette_test_kette_bildfolge.json",
+    "qa/berichte/kette_test_kette_metrik.json",
+    "projekte/test_kette/ausgabe/video_test.mp4"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Sichtprüfung auf Bildfehler (Flimmern, Kanten, Farbbänder) am Zielgerät.",
+   "luecke": "Es gibt KEINEN Testfall für dieses Kriterium: qa/bildfolge_pruefen.py hat keinen Selbsttest mit eingebautem Fehler (fehlendes Bild, ungewolltes Schwarzbild), und das Format wird nur an fertigen Videos gemessen, nicht gegen einen Sollwert getestet. Der Nachweis sind die gemessenen Testvideos. Gerendert wurden bisher zwei 30-s-Filme und Testsequenzen bis 15 s; kein Film in Ziellänge."
+  },
+  {
+   "id": "selbstkorrektur",
+   "name": "Selbstkorrektur",
+   "system": "Q",
+   "definition": "Das System erkennt einen Fehler, bestimmt die Ursache, ändert begrenzt, misst erneut, vergleicht mit dem Stand davor, nimmt eine Verschlechterung zurück und meldet, was es nicht lösen kann. Keine Endlosschleife, kein zweiter Versuch desselben Stands, keine Erfolgsmeldung trotz offenem Fehler.",
+   "messung": "qa/selbstkorrektur_selbsttest.py (künstliche Befunde und Fallen); Protokoll der Runden im Lauf; studio/kern/steuerung.py (Rendern gesperrt, solange ein Fehler offen ist).",
+   "grenze": "Höchstens 3 Versuche je Einstellung, 5 Runden je Lauf; Ausschnitt höchstens 1,5-mal weiter, 35 % der Breite, 25 % der Höhe verschoben; kein Stand zweimal.",
+   "positiv": "korrektur: einfacher Anschnitt: geloest, am Ende kein Befund",
+   "negativ": "korrektur: unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
+   "grenzfall": "korrektur: Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
+   "nachweis": [
+    "qa/berichte/selbstkorrektur_selbsttest.json",
+    "qa/berichte/kern_selbsttest.json"
+   ],
+   "automatisch": "ja",
+   "mensch": "–",
+   "luecke": "Korrigiert wird nur der Bildausschnitt. Fehler der Bewegung, des Raums, des Tons und des Textverständnisses werden gemeldet, nicht behoben. Die Ursache steht erst seit Auftrag 13 im Befund (Feld 'ursache') und wird noch von keiner Korrektur benutzt."
+  },
+  {
+   "id": "gesamtfilm",
+   "name": "Gesamtfilmqualität",
+   "system": "Q",
+   "definition": "Alle 20 Schritte der Pipeline sind bestanden, kein Fehler ist offen, die Stilkennzahlen liegen im Referenzbereich, und ein Mensch hat Bild und Ton abgenommen. Erst dann gilt ein Film als fertig.",
+   "messung": "studio/kern/protokoll.gesamturteil() (berechnet aus den Zuständen der Schritte); qa/stilvergleich.py (Endabnahme gegen qa/referenzbereiche.json); Abnahmeprotokoll eines Menschen (Sicht- und Hörprüfung, eigener Schritt).",
+   "grenze": "Gesamturteil 'technisch bestanden' UND dokumentierte Sicht- und Hörprüfung. Ein Programm kann 'fertig' nicht melden.",
+   "positiv": "kern: alle Schritte bestanden, Freigabe erteilt -> 'technisch bestanden – menschliche Abnahme ausstehend'; das Protokoll kennt kein 'fertig' oder 'freigegeben'",
+   "negativ": "kern: Fehler in einem WEICHEN Schritt (2): Gesamturteil 'nicht bestanden', die Schritte 3–13 laufen weiter, Rendern (14) und Export (19) sind GESPERRT – trotz Freigabe",
+   "grenzfall": "kern: nur Hinweise -> Schritte 'bestanden mit Hinweisen', Gesamturteil nicht schlechter, Rendern nicht gesperrt",
+   "nachweis": [
+    "qa/berichte/kern_selbsttest.json",
+    "qa/berichte/kern_lauf_test.json",
+    "projekte/test_*/ausgabe/kern/protokoll.json"
+   ],
+   "automatisch": "teilweise",
+   "mensch": "Die Endabnahme selbst: Wirkt das Video wie eine professionell produzierte Horror-Animation?",
+   "luecke": "Noch kein Film hat alle Schritte in der neuen Steuerung durchlaufen (13–19 sind nicht angebunden). Keine Sicht- oder Hörprüfung durch einen Menschen ist dokumentiert."
+  }
+ ]
+}

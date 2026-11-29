@@ -1,0 +1,310 @@
+{
+ "sz01": {
+  "rigs": {
+   "kind": "RG_Erzaehler",
+   "krampus": "RG_Krampus"
+  },
+  "rahmen": {
+   "1": [
+    -1.383,
+    1.4651,
+    4.0
+   ],
+   "2": [
+    -0.2034,
+    1.6658,
+    3.4681
+   ]
+  },
+  "toene": [
+   {
+    "bild": 23,
+    "t": 0.733,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 43,
+    "t": 1.4,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 64,
+    "t": 2.1,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 84,
+    "t": 2.767,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 101,
+    "t": 3.333,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 143,
+    "t": 4.733,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 162,
+    "t": 5.367,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 182,
+    "t": 6.033,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 201,
+    "t": 6.667,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 221,
+    "t": 7.333,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   }
+  ],
+  "ort": {
+   "figur_x": -0.84,
+   "monster_x": 0.3
+  },
+  "szenenpruefung": {
+   "stufe": "Layout",
+   "szene": "sz01",
+   "datei": "(ungespeichert)",
+   "zeit": "2026-11-29 20:23:45",
+   "blender": "5.2.5 LTS",
+   "bildbereich": [
+    1,
+    221
+   ],
+   "pruefungen": [
+    {
+     "titel": "Namenssystem",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Materialien",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Schwebende Objekte",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bewegungen",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Kamera",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bildaufbau (Gesichter frei von Schrift)",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "RG_Erzaehler: Fuesse bei 88 % der Bildhoehe (rund 105 Bilder, z. B. Bild 105) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      },
+      {
+       "stufe": "warnung",
+       "text": "RG_Krampus: Fuesse bei 97 % der Bildhoehe (rund 103 Bilder, z. B. Bild 119) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      }
+     ]
+    },
+    {
+     "titel": "Licht",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Flimmergefahr",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Technik",
+     "status": "ok",
+     "meldungen": []
+    }
+   ],
+   "ergebnis": "bestanden mit Hinweisen"
+  },
+  "bewegungen": {
+   "m01": {
+    "natur_weg_m": 1.0859,
+    "dauer_s": 3.433
+   },
+   "m03": {
+    "natur_weg_m": 1.0,
+    "dauer_s": 3.267
+   }
+  },
+  "buehne_x": [
+   -2.3,
+   2.3
+  ],
+  "optionen": {
+   "gang": "weich",
+   "krampus": "natur",
+   "tempo": "natuerlich",
+   "schritte_ton": true,
+   "abstand": 0.9
+  }
+ },
+ "sz02": {
+  "rigs": {
+   "kind": "RG_Erzaehler"
+  },
+  "rahmen": {
+   "1": [
+    -0.81,
+    1.6662,
+    4.0
+   ],
+   "2": [
+    -0.81,
+    0.9411,
+    1.5644
+   ]
+  },
+  "toene": [
+   {
+    "bild": 322,
+    "t": 10.7,
+    "art": "klopfen"
+   }
+  ],
+  "ort": {
+   "figur_x": -0.8100000000000002,
+   "figur_z": 0.2,
+   "fenster": [
+    0.35,
+    2.1
+   ],
+   "scheibe_rechts": 0.685,
+   "monster_tiefe": 1.6
+  },
+  "szenenpruefung": {
+   "stufe": "Layout",
+   "szene": "sz02",
+   "datei": "(ungespeichert)",
+   "zeit": "2026-11-29 20:23:51",
+   "blender": "5.2.5 LTS",
+   "bildbereich": [
+    222,
+    411
+   ],
+   "pruefungen": [
+    {
+     "titel": "Namenssystem",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Materialien",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Schwebende Objekte",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bewegungen",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Kamera",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bildaufbau (Gesichter frei von Schrift)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Licht",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Flimmergefahr",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Technik",
+     "status": "ok",
+     "meldungen": []
+    }
+   ],
+   "ergebnis": "bestanden"
+  },
+  "bewegungen": {},
+  "buehne_x": [
+   -2.3,
+   2.3
+  ],
+  "optionen": {
+   "gang": "weich",
+   "krampus": "natur",
+   "tempo": "natuerlich",
+   "schritte_ton": true,
+   "abstand": 0.9
+  }
+ }
+}

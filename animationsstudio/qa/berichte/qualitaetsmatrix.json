@@ -1,0 +1,178 @@
+{
+ "kriterien": [
+  {
+   "id": "geschichtenverstaendnis",
+   "name": "Geschichtenverständnis",
+   "system": "A",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "drehbuch",
+   "name": "Drehbuchqualität",
+   "system": "B",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "figurenkontinuitaet",
+   "name": "Figurenkontinuität",
+   "system": "C",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "ja"
+  },
+  {
+   "id": "bewegung",
+   "name": "Bewegungsqualität",
+   "system": "D",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "raum",
+   "name": "Räumliche Korrektheit",
+   "system": "E",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "kamera",
+   "name": "Kameraqualität",
+   "system": "F",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "bildkomposition",
+   "name": "Bildkomposition",
+   "system": "F",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "umgebung",
+   "name": "Umgebungsqualität",
+   "system": "G",
+   "tests": {
+    "positiv": "fehlt",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "teilweise belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "beleuchtung",
+   "name": "Beleuchtung",
+   "system": "G",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "fehlt"
+   },
+   "stand": "teilweise belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "audio",
+   "name": "Audioqualität",
+   "system": "H",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "synchronisation",
+   "name": "Synchronisation",
+   "system": "H",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "ja"
+  },
+  {
+   "id": "render",
+   "name": "Renderqualität",
+   "system": "I",
+   "tests": {
+    "positiv": "fehlt",
+    "negativ": "fehlt",
+    "grenzfall": "fehlt"
+   },
+   "stand": "nicht belegt",
+   "automatisch": "teilweise"
+  },
+  {
+   "id": "selbstkorrektur",
+   "name": "Selbstkorrektur",
+   "system": "Q",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "ja"
+  },
+  {
+   "id": "gesamtfilm",
+   "name": "Gesamtfilmqualität",
+   "system": "Q",
+   "tests": {
+    "positiv": "bestanden",
+    "negativ": "bestanden",
+    "grenzfall": "bestanden"
+   },
+   "stand": "vollstaendig belegt",
+   "automatisch": "teilweise"
+  }
+ ],
+ "zaehlung": {
+  "vollstaendig belegt": 11,
+  "teilweise belegt": 2,
+  "nicht belegt": 1
+ },
+ "fehler": []
+}

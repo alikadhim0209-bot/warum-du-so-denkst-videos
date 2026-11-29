@@ -1,0 +1,1647 @@
+{
+ "format": "film/2",
+ "titel": "test_c_zwei_monster",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Tom ging durch die enge Gasse. Vor ihm stampfte der Krampus heran und rasselte mit der Kette. Tom wich zurück. Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an.\n",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Tom ging durch die enge Gasse."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette."
+   },
+   {
+    "id": "s03",
+    "absatz": 0,
+    "text": "Tom wich zurück."
+   },
+   {
+    "id": "s04",
+    "absatz": 0,
+    "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an."
+   }
+  ],
+  "analyse": "automatisch aus Text (studio/geschichte.py) – Entwurf"
+ },
+ "verstaendnis": {
+  "verfahren": "Schluesselwoerter (studio/geschichte.py)",
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 0,
+    "bis": 3,
+    "wort": "Tom",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s01",
+    "von": 4,
+    "bis": 8,
+    "wort": "ging",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s01",
+    "von": 24,
+    "bis": 29,
+    "wort": "Gasse",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s02",
+    "von": 8,
+    "bis": 16,
+    "wort": "stampfte",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s02",
+    "von": 8,
+    "bis": 16,
+    "wort": "stampfte",
+    "zweck": "ton"
+   },
+   {
+    "satz": "s02",
+    "von": 21,
+    "bis": 28,
+    "wort": "Krampus",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s02",
+    "von": 39,
+    "bis": 47,
+    "wort": "rasselte",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s02",
+    "von": 39,
+    "bis": 47,
+    "wort": "rasselte",
+    "zweck": "ton"
+   },
+   {
+    "satz": "s02",
+    "von": 56,
+    "bis": 61,
+    "wort": "Kette",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s02",
+    "von": 56,
+    "bis": 61,
+    "wort": "Kette",
+    "zweck": "ton"
+   },
+   {
+    "satz": "s03",
+    "von": 0,
+    "bis": 3,
+    "wort": "Tom",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s03",
+    "von": 4,
+    "bis": 15,
+    "wort": "wich zurück",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s04",
+    "von": 3,
+    "bis": 12,
+    "wort": "flatterte",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s04",
+    "von": 3,
+    "bis": 12,
+    "wort": "flatterte",
+    "zweck": "ton"
+   },
+   {
+    "satz": "s04",
+    "von": 28,
+    "bis": 38,
+    "wort": "Nachtkrapp",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s04",
+    "von": 47,
+    "bis": 52,
+    "wort": "Mauer",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s04",
+    "von": 57,
+    "bis": 64,
+    "wort": "starrte",
+    "zweck": "ausdruck"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 16,
+   "mit_wirkung": 15,
+   "anteil_mit_wirkung": 0.938,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 1,
+     "woerter_ohne_wirkung": [
+      "enge"
+     ]
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s03",
+     "inhaltswoerter": 3,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    },
+    {
+     "satz": "s04",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 0,
+     "woerter_ohne_wirkung": []
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "rotkapuze",
+   "name_im_text": "Tom",
+   "art": "hauptfigur"
+  },
+  "krampus": {
+   "monster": "Krampus",
+   "variante": "augenringe_deutlich",
+   "art": "monster",
+   "hoehe_m": 2.45,
+   "fingerabdruck_soll": "6a076a7599f60f44"
+  },
+  "nachtkrapp": {
+   "monster": "Nachtkrapp",
+   "art": "monster",
+   "hoehe_m": 2.5,
+   "fingerabdruck_soll": "190a171200484e48"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "gasse_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "lebendig_quelle": "Drehbuch"
+   },
+   "figuren": [
+    "kind",
+    "krampus",
+    "nachtkrapp"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 425,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "bild0": 1,
+     "bild1": 83,
+     "text": "Tom ging durch die enge Gasse.",
+     "dauer_s": 2.7666666666666666,
+     "begruendung": [
+      "Ort gasse_nacht: gasse_nacht 4",
+      "Tom: gehen (ging)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "bild0": 84,
+     "bild1": 215,
+     "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette.",
+     "dauer_s": 4.4,
+     "begruendung": [
+      "Krampus erscheint: krampus, kette",
+      "Krampus: bewegen (stampfte)",
+      "Krampus: Kette_rasseln (rasselte)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b03",
+     "satz": "s03",
+     "bild0": 216,
+     "bild1": 265,
+     "text": "Tom wich zurück.",
+     "dauer_s": 1.6666666666666667,
+     "begruendung": [
+      "Tom: AN_Zurueckweichen (wich zurück)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b04",
+     "satz": "s04",
+     "bild0": 266,
+     "bild1": 425,
+     "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an.",
+     "dauer_s": 5.333333333333333,
+     "begruendung": [
+      "Nachtkrapp erscheint: nachtkrapp",
+      "Nachtkrapp: Fluegelschlag (flatterte)",
+      "Nachtkrapp Mimik lauern (starrte)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    }
+   ],
+   "bewegungen": [
+    {
+     "id": "m01",
+     "art": "gehen",
+     "figur": "kind",
+     "richtung": "rechts",
+     "beat": 0,
+     "bild0": 1,
+     "bild1": 83
+    },
+    {
+     "id": "m02",
+     "figur": "krampus",
+     "art": "erscheinen",
+     "beat": 1,
+     "bild0": 90
+    },
+    {
+     "id": "m03",
+     "figur": "krampus",
+     "art": "bewegen",
+     "richtung": "links",
+     "beat": 1,
+     "bild0": 102,
+     "bild1": 215
+    },
+    {
+     "id": "m04",
+     "figur": "krampus",
+     "art": "geste",
+     "name": "Kette_rasseln",
+     "beat": 1,
+     "bild0": 108
+    },
+    {
+     "id": "m05",
+     "art": "geste",
+     "name": "AN_Zurueckweichen",
+     "figur": "kind",
+     "beat": 2,
+     "bild0": 222
+    },
+    {
+     "id": "m06",
+     "figur": "nachtkrapp",
+     "art": "erscheinen",
+     "beat": 3,
+     "bild0": 272
+    },
+    {
+     "id": "m07",
+     "figur": "nachtkrapp",
+     "art": "geste",
+     "name": "Fluegelschlag",
+     "beat": 3,
+     "bild0": 290
+    }
+   ],
+   "ausdruecke": [
+    {
+     "id": "a01",
+     "beat": 3,
+     "figur": "nachtkrapp",
+     "ausdruck": "lauern",
+     "bild": 263,
+     "monster": true
+    }
+   ],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 83,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 84,
+     "bild1": 215,
+     "groesse": "nah",
+     "ziel": "krampus",
+     "beat": 1,
+     "grund": "krampus erscheint",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 3,
+     "bild0": 216,
+     "bild1": 265,
+     "groesse": "halbnah",
+     "ziel": "beide",
+     "beat": 2,
+     "grund": "Grundregel",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 14
+    },
+    {
+     "nr": 4,
+     "bild0": 266,
+     "bild1": 425,
+     "groesse": "nah",
+     "ziel": "nachtkrapp",
+     "beat": 3,
+     "grund": "nachtkrapp erscheint",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 1,
+     "bild": 102,
+     "t": 3.367,
+     "art": "stampfen"
+    },
+    {
+     "id": "t02",
+     "beat": 1,
+     "bild": 102,
+     "t": 3.367,
+     "art": "kette"
+    },
+    {
+     "id": "t03",
+     "beat": 3,
+     "bild": 290,
+     "t": 9.633,
+     "art": "fluegel"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 83,
+     "text": "Tom ging durch die enge Gasse."
+    },
+    {
+     "bild0": 84,
+     "bild1": 215,
+     "text": "Vor ihm stampfte der Krampus heran und rasselte mit der Kette."
+    },
+    {
+     "bild0": 216,
+     "bild1": 265,
+     "text": "Tom wich zurück."
+    },
+    {
+     "bild0": 266,
+     "bild1": 425,
+     "text": "Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an."
+    }
+   ]
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "stilwerte": {
+   "einstellung_dauer_median_s": 2.79,
+   "anteile": {
+    "statisch": 0.2385321100917431,
+    "push_in": 0.4128440366972477,
+    "schwenk": 0.34862385321100914
+   },
+   "push_in_pct_s": 2.65,
+   "schwenk_pct_s": 2.76,
+   "sprung_bilder": 14,
+   "anteil_abblenden": 0.68
+  },
+  "kennzahlen": {
+   "einstellungen": 4,
+   "dauer_s": 14.17,
+   "einstellung_dauer_median_s": 4.4,
+   "anteile_ist": {
+    "statisch": 0.25,
+    "push_in": 0.5,
+    "schwenk": 0.25
+   },
+   "anteile_soll": {
+    "statisch": 0.24,
+    "push_in": 0.41,
+    "schwenk": 0.35
+   },
+   "abblenden": 0,
+   "uebergaenge": 0
+  },
+  "titel": "test_c_zwei_monster"
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "geschichte",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Hauptfigur: haeufigster Name 'Tom'",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "geschichte",
+   "pfad": "figuren.kind.outfit",
+   "wert": "rotkapuze",
+   "herkunft": "annahme",
+   "grund": "Tabelle Outfit je Ort (erster Ort der Geschichte)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "geschichte",
+   "pfad": "figuren.krampus.monster",
+   "wert": "Krampus",
+   "herkunft": "text",
+   "grund": "Krampus erscheint: krampus, kette",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "geschichte",
+   "pfad": "figuren.krampus.variante",
+   "wert": "augenringe_deutlich",
+   "herkunft": "annahme",
+   "grund": "in studio/geschichte.py fest eingetragen",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "geschichte",
+   "pfad": "figuren.nachtkrapp.monster",
+   "wert": "Nachtkrapp",
+   "herkunft": "text",
+   "grund": "Nachtkrapp erscheint: nachtkrapp",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].ort",
+   "wert": "gasse_nacht",
+   "herkunft": "text",
+   "grund": "Ort gasse_nacht: gasse_nacht 4",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "produktion",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "annahme",
+   "grund": "Stufe der Umgebungsbewegung: Drehbuch (geschichte.py traegt immer 'voll' ein)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m01].art",
+   "wert": "gehen",
+   "herkunft": "text",
+   "grund": "Tom: gehen (ging)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m01].richtung",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "studio/geschichte.py liest keine Richtung aus dem Text: Gehen immer nach rechts, Rennen nach links, sobald ein Monster da ist, Monster bewegen sich immer nach links",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m02].art",
+   "wert": "erscheinen",
+   "herkunft": "text",
+   "grund": "Aktion des Drehbuchs",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m03].art",
+   "wert": "bewegen",
+   "herkunft": "text",
+   "grund": "Krampus: bewegen (stampfte)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m03].richtung",
+   "wert": "links",
+   "herkunft": "annahme",
+   "grund": "studio/geschichte.py liest keine Richtung aus dem Text: Gehen immer nach rechts, Rennen nach links, sobald ein Monster da ist, Monster bewegen sich immer nach links",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m04].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Krampus: Kette_rasseln (rasselte)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m04].name",
+   "wert": "Kette_rasseln",
+   "herkunft": "text",
+   "grund": "Krampus: Kette_rasseln (rasselte)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m05].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Tom: AN_Zurueckweichen (wich zurück)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m05].name",
+   "wert": "AN_Zurueckweichen",
+   "herkunft": "text",
+   "grund": "Tom: AN_Zurueckweichen (wich zurück)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m06].art",
+   "wert": "erscheinen",
+   "herkunft": "text",
+   "grund": "Aktion des Drehbuchs",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m07].art",
+   "wert": "geste",
+   "herkunft": "text",
+   "grund": "Nachtkrapp: Fluegelschlag (flatterte)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].bewegungen[m07].name",
+   "wert": "Fluegelschlag",
+   "herkunft": "text",
+   "grund": "Nachtkrapp: Fluegelschlag (flatterte)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].ausdruecke[a01].ausdruck",
+   "wert": "lauern",
+   "herkunft": "text",
+   "grund": "Nachtkrapp Mimik lauern (starrte)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "push_in",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d024",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "nah",
+   "herkunft": "regel",
+   "grund": "krampus erscheint",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d025",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "krampus",
+   "herkunft": "regel",
+   "grund": "krampus erscheint",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d026",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "schwenk",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d027",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[3].groesse",
+   "wert": "halbnah",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d028",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[3].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d029",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[3].bewegung",
+   "wert": "statisch",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d030",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[4].groesse",
+   "wert": "nah",
+   "herkunft": "regel",
+   "grund": "nachtkrapp erscheint",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d031",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[4].ziel",
+   "wert": "nachtkrapp",
+   "herkunft": "regel",
+   "grund": "nachtkrapp erscheint",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d032",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[4].bewegung",
+   "wert": "push_in",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d033",
+   "modul": "selbstkorrektur",
+   "pfad": "korrekturen.sz01.2",
+   "wert": {
+    "dx": 0.0,
+    "dz": -0.155,
+    "faktor": 1.1
+   },
+   "herkunft": "korrektur",
+   "grund": "Bildausschnitt der Einstellung 2 nach gemessenem Befund verschoben/geweitet (studio/selbstkorrektur.py)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d034",
+   "modul": "selbstkorrektur",
+   "pfad": "korrekturen.sz01.3",
+   "wert": {
+    "dx": 0.0,
+    "dz": 0.0,
+    "faktor": 1.18
+   },
+   "herkunft": "korrektur",
+   "grund": "Bildausschnitt der Einstellung 3 nach gemessenem Befund verschoben/geweitet (studio/selbstkorrektur.py)",
+   "satz": null,
+   "ersetzt": null
+  }
+ ],
+ "altformat": {
+  "drehbuch": {
+   "format": "drehbuch/1",
+   "titel": "test_c_zwei_monster",
+   "sprache": "de",
+   "stil": "STYLE_002",
+   "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf"
+  },
+  "szenen": {
+   "sz01": {
+    "felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren"
+    ],
+    "werte": {
+     "lebendig": "voll",
+     "wetter": null
+    },
+    "plan_felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren",
+     "uebergang_rein",
+     "bild0",
+     "einstellungen",
+     "aktionen",
+     "ausdruecke",
+     "ton",
+     "untertitel",
+     "bild1",
+     "lebendig_quelle"
+    ],
+    "beats": [
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ]
+    ]
+   }
+  }
+ },
+ "ist": {
+  "sz01": {
+   "bewegungen": {
+    "m01": {
+     "x0": -0.7,
+     "x1": -1.514,
+     "weg_m": 0.815,
+     "natur_weg_m": 0.8145,
+     "richtung_ist": "links",
+     "frei_bis_buehnenrand_m": 3.0,
+     "schritt_toene": 4
+    },
+    "m03": {
+     "x0": 0.32,
+     "x1": -0.615,
+     "weg_m": 0.935,
+     "natur_weg_m": 1.0,
+     "richtung_ist": "links",
+     "frei_bis_buehnenrand_m": 2.62,
+     "schritt_toene": 6
+    }
+   },
+   "einstellungen": {
+    "1": {
+     "zoom_pct_s": 2.65,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      4.147,
+      3.861
+     ]
+    },
+    "2": {
+     "zoom_pct_s": 0.0,
+     "schwenk_pct_s": -2.76,
+     "bildhoehe_m": [
+      3.413,
+      3.413
+     ]
+    },
+    "3": {
+     "zoom_pct_s": 0.0,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      3.579,
+      3.579
+     ]
+    },
+    "4": {
+     "zoom_pct_s": 2.65,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      1.599,
+      1.409
+     ]
+    }
+   }
+  }
+ },
+ "korrekturen": {
+  "sz01": {
+   "2": {
+    "dx": 0.0,
+    "dz": -0.155,
+    "faktor": 1.1
+   },
+   "3": {
+    "dx": 0.0,
+    "dz": 0.0,
+    "faktor": 1.18
+   }
+  }
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: enge („Tom ging durch die enge Gasse.“)",
+   "messwert": {
+    "woerter": [
+     "enge"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.raumbezug",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "raeumliche Beziehung „Vor ihm“ zwischen Figuren hat keine Entscheidung ausgeloest („Vor ihm stampfte der Krampus heran und rasselte mit der Kette.“)",
+   "messwert": {
+    "woerter": [
+     "Vor ihm"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.richtung",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "Richtungsangabe 'heran' hat keine Entscheidung ausgeloest („Vor ihm stampfte der Krampus heran und rasselte mit der Kette.“) – die Richtung von krampus:bewegen ist eine Annahme",
+   "messwert": {
+    "woerter": [
+     "heran"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.raumbezug",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz01"
+   },
+   "text": "raeumliche Beziehung „hinter ihm“ zwischen Figuren hat keine Entscheidung ausgeloest („Da flatterte hinter ihm der Nachtkrapp auf die Mauer und starrte ihn an.“)",
+   "messwert": {
+    "woerter": [
+     "hinter ihm"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz01"
+   },
+   "text": "Zeit- oder Ursachenwort 'Da' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Da"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "raum.plaetze",
+   "stufe": "fehler",
+   "system": "E",
+   "schritt": 6,
+   "quelle": "studio/kern/planpruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "2 Monster (krampus, nachtkrapp) in einer Szene, der Schauplatz 'gasse_nacht' hat 1 Platz fuer Monster",
+   "messwert": {
+    "monster": [
+     "krampus",
+     "nachtkrapp"
+    ],
+    "plaetze": 1
+   },
+   "grenze": null,
+   "ursache": "studio/regie.baue_szene() stellt jedes Monster auf info['monster_x']; eine Stellprobe (Platz je Figur) gibt es noch nicht",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "animation.auftritt_fehlt",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 11,
+   "quelle": "studio/kern/planpruefung.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "nachtkrapp",
+    "satz": "s04"
+   },
+   "text": "nachtkrapp erscheint ohne Auftrittsbewegung – die Figur wird im Bild 272 eingeblendet",
+   "messwert": null,
+   "grenze": null,
+   "ursache": "es gibt keine Auftritts-Animation; 'erscheinen' schaltet nur die Sichtbarkeit",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0008",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.6,
+    "bis_s": 3.63,
+    "figur": "krampus"
+   },
+   "text": "ruck (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Klauen_L",
+     "aenderung_bildbreite_je_bild": 0.032
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0009",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.63,
+    "bis_s": 3.67,
+    "figur": "krampus"
+   },
+   "text": "tempo (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Klauen_L",
+     "bildbreite_je_bild": 0.064
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0010",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.7,
+    "bis_s": 3.77,
+    "figur": "krampus"
+   },
+   "text": "ruck (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Klauen_L",
+     "aenderung_bildbreite_je_bild": 0.061
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0011",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.73,
+    "bis_s": 3.8,
+    "figur": "krampus"
+   },
+   "text": "tempo (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Klauen_L",
+     "bildbreite_je_bild": 0.059
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0012",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.8,
+    "bis_s": 3.87,
+    "figur": "krampus"
+   },
+   "text": "ruck (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Klauen_L",
+     "aenderung_bildbreite_je_bild": 0.053
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0013",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.87,
+    "bis_s": 3.93,
+    "figur": "krampus"
+   },
+   "text": "tempo (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Klauen_L",
+     "bildbreite_je_bild": 0.058
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0014",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 3.93,
+    "bis_s": 4.0,
+    "figur": "krampus"
+   },
+   "text": "ruck (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Klauen_L",
+     "aenderung_bildbreite_je_bild": 0.049
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0015",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.0,
+    "bis_s": 4.07,
+    "figur": "krampus"
+   },
+   "text": "tempo (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Klauen_L",
+     "bildbreite_je_bild": 0.056
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0016",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 4.1,
+    "bis_s": 4.13,
+    "figur": "krampus"
+   },
+   "text": "ruck (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Klauen_L",
+     "aenderung_bildbreite_je_bild": 0.04
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0017",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 8.0,
+    "bis_s": 8.07,
+    "figur": "kind"
+   },
+   "text": "ruck (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Hand_L",
+     "aenderung_bildbreite_je_bild": 0.132
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0018",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 8.0,
+    "bis_s": 8.03,
+    "figur": "kind"
+   },
+   "text": "tempo (bilder 1)",
+   "messwert": {
+    "bilder": 1,
+    "spitze": {
+     "teil": "Hand_L",
+     "bildbreite_je_bild": 0.132
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0019",
+   "regel": "bild.schrift_kopf",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 8.97,
+    "bis_s": 9.03,
+    "figur": "kind"
+   },
+   "text": "schrift_kopf (bilder 2)",
+   "messwert": {
+    "bilder": 2,
+    "spitze": {
+     "teil": "Kopf",
+     "schrift": "Untertitel",
+     "ueberdeckt": 0.32
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": true,
+   "status": "offen"
+  },
+  {
+   "id": "B0020",
+   "regel": "bild.ruck",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 9.67,
+    "bis_s": 10.37,
+    "figur": "nachtkrapp"
+   },
+   "text": "ruck (bilder 21)",
+   "messwert": {
+    "bilder": 21,
+    "spitze": {
+     "teil": "Schwingen_Kanten_R",
+     "aenderung_bildbreite_je_bild": 0.176
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0021",
+   "regel": "bild.tempo",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "qa/videoanalyse.py (a12)",
+   "ort": {
+    "szene": "sz01",
+    "von_s": 9.67,
+    "bis_s": 10.33,
+    "figur": "nachtkrapp"
+   },
+   "text": "tempo (bilder 20)",
+   "messwert": {
+    "bilder": 20,
+    "spitze": {
+     "teil": "Schwingen_Kanten_R",
+     "bildbreite_je_bild": 0.255
+    }
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0022",
+   "regel": "bewegung.richtung",
+   "stufe": "hinweis",
+   "system": "D",
+   "schritt": 12,
+   "quelle": "studio/kern/sollist.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "kind",
+    "satz": "s01",
+    "von_s": 0.0,
+    "bis_s": 2.77
+   },
+   "text": "kind: gehen (Bewegung m01, 2.8 s): entschieden war 'rechts', gebaut wurde 'links' – die Richtung war eine Annahme; die Regie hat sie geaendert, ohne es zu protokollieren",
+   "messwert": {
+    "soll": "rechts",
+    "x0": -0.7,
+    "x1": -1.514
+   },
+   "grenze": null,
+   "ursache": "studio/regie.baue_szene(): 'kein Platz Richtung Monster: andersherum gehen'",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0023",
+   "regel": "raum.beruehrung",
+   "stufe": "hinweis",
+   "system": "E",
+   "schritt": 12,
+   "quelle": "qa/figurenabstand.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "kind",
+    "figur2": "krampus",
+    "von_s": 7.23,
+    "bis_s": 9.03
+   },
+   "text": "kind und krampus: Abstand der Mitten mindestens 0.9 m (Koerperkern 0.473 m), Kaesten ueberdeckt bis 97%",
+   "messwert": {
+    "abstand_m_min": 0.9,
+    "kern_m": 0.473,
+    "tiefe_unterschied_m": 0.3,
+    "deckung_breite_max": 0.969,
+    "deckung_kopf_max": 0.0
+   },
+   "grenze": "Fehler: Mitten naeher als der Koerperkern oder Koepfe > 20 % ueberdeckt; Hinweis: Kaesten > 10 % ueberdeckt (je > 0,33 s)",
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0024",
+   "regel": "raum.beruehrung",
+   "stufe": "hinweis",
+   "system": "E",
+   "schritt": 12,
+   "quelle": "qa/figurenabstand.py",
+   "ort": {
+    "szene": "sz01",
+    "figur": "krampus",
+    "figur2": "nachtkrapp",
+    "von_s": 9.03,
+    "bis_s": 14.17
+   },
+   "text": "krampus und nachtkrapp: Abstand der Mitten mindestens 0.935 m (Koerperkern 0.464 m), Kaesten ueberdeckt bis 61%",
+   "messwert": {
+    "abstand_m_min": 0.935,
+    "kern_m": 0.464,
+    "tiefe_unterschied_m": 0.0,
+    "deckung_breite_max": 0.614,
+    "deckung_kopf_max": 0.0
+   },
+   "grenze": "Fehler: Mitten naeher als der Koerperkern oder Koepfe > 20 % ueberdeckt; Hinweis: Kaesten > 10 % ueberdeckt (je > 0,33 s)",
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0025",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Erzaehler: Fuesse bei 92 % der Bildhoehe (rund 120 Bilder, z. B. Bild 230) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0026",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Krampus: Fuesse bei 95 % der Bildhoehe (rund 134 Bilder, z. B. Bild 110) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0027",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Flimmergefahr: 'CH_Krampus.Arm_L' und 'CH_Nachtkrapp.Brustfedern_A' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0028",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Flimmergefahr: 'CH_Krampus.Bein_L' und 'CH_Nachtkrapp.Randlicht' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

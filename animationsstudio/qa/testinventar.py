@@ -50,6 +50,10 @@ SUITEN = {
                 "prueft": "alter Weg (skripte/12, OPTIONEN_A10, Regelstand a11) = eingecheckte Demo aus Auftrag 10", "seit": "A12 (in A11 von Hand)"},
     "abstand": {"skript": "qa/abstand_abgleich_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/abstand_abgleich_selbsttest.json",
                 "prueft": "Figurenabstand, Abgleich gemessene gegen gebaute Kamera", "seit": "A12"},
+    "kern": {"skript": "qa/kern_selbsttest.py", "laeuft": "Python", "protokoll": "qa/berichte/kern_selbsttest.json",
+             "prueft": "Fundament studio/kern: Datenmodell, Entscheidungsregister, Adapter, Lueckenpruefung, Planpruefung, Soll-Ist, Befunde, Protokoll, Steuerung", "seit": "A13"},
+    "kernlauf": {"skript": "qa/kern_lauf_test.py", "laeuft": "Python + Blender", "protokoll": "qa/berichte/kern_lauf_test.json",
+                 "prueft": "neue Steuerung mit echtem Bau (Geschichten A und C): gleichwertig zur alten Kette, bekannte Fehler als Befunde, Sperren", "seit": "A13"},
 }
 A11_ZAEHLUNG = {"pw": 49, "gang": 33, "05": 31, "automatik": 27, "09": 26, "korrektur": 23, "kette": 18, "stile": 18, "umgebung": 15, "profile": 3}   # Stand Ende Auftrag 11: 243
 
@@ -268,6 +272,16 @@ def einordnen_a12(suite, name):
     return None
 
 
+def einordnen_a13(suite, name, _speicher={}):
+    """Die Tests aus Auftrag 13 tragen Art, Regel und Fehlerart selbst im Protokoll (kein Raten aus dem Namen)."""
+    if suite not in ("kern", "kernlauf"):
+        return None
+    if suite not in _speicher:
+        pfad = os.path.join(WURZEL, SUITEN[suite]["protokoll"])
+        _speicher[suite] = {t["test"]: (t["art"], t["regel"], t.get("fehlerart", "-")) for t in json.load(open(pfad, encoding="utf-8")).get("tests", [])} if os.path.exists(pfad) else {}
+    return _speicher[suite].get(name)
+
+
 def einordnen_gang(name):
     """skripte/14_gang_pruefen.py erzeugt seine Namen: 'alter Gang unveraendert: X' und '<szenario>: <kennzahl> <= <grenze>'."""
     if name.startswith("alter Gang unveraendert"):
@@ -318,7 +332,7 @@ def main():
             continue
         suiten_stand[suite] = f"{sum(ok for _, ok in gelesen)} von {len(gelesen)} bestanden"
         for name, ok in gelesen:
-            e = E.get(suite, {}).get(name) or (einordnen_gang(name) if suite == "gang" else None) or einordnen_a12(suite, name) or einordnen_a11(suite, name)
+            e = E.get(suite, {}).get(name) or (einordnen_gang(name) if suite == "gang" else None) or einordnen_a13(suite, name) or einordnen_a12(suite, name) or einordnen_a11(suite, name)
             if e is None:
                 fehlt_einordnung.append(f"{suite}: {name}")
                 continue

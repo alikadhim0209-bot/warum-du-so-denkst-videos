@@ -1,0 +1,119 @@
+{
+ "stimme": "de_DE-thorsten-medium",
+ "tempo": 1.25,
+ "tonhoehe_halbtoene": -2.0,
+ "dauer_s": 8.534,
+ "sprechende_s": 6.944,
+ "woerter_gesamt": 17,
+ "woerter_pro_min": 158.3,
+ "woerter_von_der_erkennung_bestaetigt": 17,
+ "saetze": [
+  {
+   "nr": 1,
+   "text": "Der Krampus trat hinter dem Haus hervor.",
+   "start": 0.5,
+   "ende": 2.905,
+   "pause_s": 0.79,
+   "marke": "sz01:0",
+   "gehoert": "Der Krampus trat hinter dem Haus hervor.",
+   "woerter": [
+    {
+     "wort": "Der",
+     "start": 0.5,
+     "ende": 0.66
+    },
+    {
+     "wort": "Krampus",
+     "start": 0.66,
+     "ende": 1.32
+    },
+    {
+     "wort": "trat",
+     "start": 1.32,
+     "ende": 1.72
+    },
+    {
+     "wort": "hinter",
+     "start": 1.72,
+     "ende": 1.94
+    },
+    {
+     "wort": "dem",
+     "start": 1.94,
+     "ende": 2.16
+    },
+    {
+     "wort": "Haus",
+     "start": 2.16,
+     "ende": 2.4
+    },
+    {
+     "wort": "hervor",
+     "start": 2.4,
+     "ende": 2.76
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Das Kind bemerkte ihn und rannte panisch nach links davon.",
+   "start": 3.695,
+   "ende": 6.944,
+   "pause_s": 0.79,
+   "marke": "sz01:1",
+   "gehoert": "Das Kind bemerkte ihn und rannte panisch nach links davon.",
+   "woerter": [
+    {
+     "wort": "Das",
+     "start": 3.695,
+     "ende": 3.855
+    },
+    {
+     "wort": "Kind",
+     "start": 3.855,
+     "ende": 4.115
+    },
+    {
+     "wort": "bemerkte",
+     "start": 4.115,
+     "ende": 4.715
+    },
+    {
+     "wort": "ihn",
+     "start": 4.715,
+     "ende": 4.935
+    },
+    {
+     "wort": "und",
+     "start": 4.935,
+     "ende": 5.275
+    },
+    {
+     "wort": "rannte",
+     "start": 5.275,
+     "ende": 5.595
+    },
+    {
+     "wort": "panisch",
+     "start": 5.595,
+     "ende": 5.995
+    },
+    {
+     "wort": "nach",
+     "start": 5.995,
+     "ende": 6.175
+    },
+    {
+     "wort": "links",
+     "start": 6.175,
+     "ende": 6.375
+    },
+    {
+     "wort": "davon",
+     "start": 6.375,
+     "ende": 6.675
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "urteil": "durchgefallen",
+ "fehler": 10,
+ "hinweise": 8,
+ "regeln": {
+  "anschnitt_stehend": "FEHLER",
+  "anschnitt_auftritt": "HINWEIS",
+  "anschnitt_grossaufnahme": "OK",
+  "schrift_auge": "FEHLER",
+  "schrift_kopf": "HINWEIS",
+  "rutschen": "FEHLER",
+  "rutschen_ausserhalb": "HINWEIS",
+  "kopffreiheit": "HINWEIS",
+  "randluft": "HINWEIS",
+  "silhouette": "HINWEIS",
+  "tempo": "HINWEIS",
+  "ruck": "HINWEIS",
+  "eintauchen": "FEHLER",
+  "eintauchen_ausserhalb": "HINWEIS",
+  "schweben": "HINWEIS",
+  "mimik_starr": "HINWEIS",
+  "fuesse_angeschnitten": "HINWEIS",
+  "gesicht_verdeckt": "HINWEIS",
+  "kontakt_ton_hinweis": "HINWEIS",
+  "kontakt_ton": "FEHLER",
+  "kopfumriss_stehend": "FEHLER",
+  "kopfumriss_auftritt": "HINWEIS",
+  "kopfumriss_grossaufnahme": "OK",
+  "kontakt_ton_doppelt": "FEHLER",
+  "kontakt_ton_fehlt": "FEHLER",
+  "kontakt_ton_fehlt_rand": "HINWEIS"
+ },
+ "einstellungen": [
+  {
+   "szene": "sz01",
+   "von_s": 0.0,
+   "bis_s": 3.73,
+   "dauer_s": 3.73,
+   "bildhoehe_m": [
+    6.1715,
+    5.6023
+   ],
+   "zoom_pro_s_pct": 2.6,
+   "wackler": 0
+  },
+  {
+   "szene": "sz01",
+   "von_s": 4.2,
+   "bis_s": 8.53,
+   "dauer_s": 4.33,
+   "bildhoehe_m": [
+    4.9778,
+    4.9778
+   ],
+   "zoom_pro_s_pct": 0.0,
+   "wackler": 0
+  }
+ ],
+ "funde": [
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 0.0,
+   "bis_s": 3.83,
+   "bilder": 115,
+   "davon_im_bild": 112,
+   "weg_cm": 10.0,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 0.0,
+   "bis_s": 3.83,
+   "bilder": 115,
+   "davon_im_bild": 112,
+   "weg_cm": 2.9,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "ruck",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 3.7,
+   "bis_s": 3.73,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Bommel",
+    "aenderung_bildbreite_je_bild": 0.037
+   },
+   "regel": "ruck",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "schrift",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 3.7,
+   "bis_s": 3.73,
+   "bilder": 1,
+   "spitze": {
+    "teil": "Kopf",
+    "schrift": "Untertitel",
+    "ueberdeckt": 0.11
+   },
+   "regel": "schrift_kopf",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "anschnitt",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 4.2,
+   "bis_s": 5.33,
+   "bilder": 34,
+   "kleinster_sichtbarer_anteil": 0.0679,
+   "rand": [
+    "rechts"
+   ],
+   "figur_bewegt_sich": true,
+   "grossaufnahme": false,
+   "regel": "anschnitt_auftritt",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 4.73,
+   "bis_s": 4.97,
+   "bilder": 7,
+   "davon_im_bild": 7,
+   "weg_cm": 5.9,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 4.73,
+   "bis_s": 4.97,
+   "bilder": 7,
+   "davon_im_bild": 1,
+   "weg_cm": 20.1,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 5.27,
+   "bis_s": 5.57,
+   "bilder": 9,
+   "hoehe_cm": 3.9,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "kopfumriss",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 5.33,
+   "bis_s": 5.4,
+   "bilder": 2,
+   "rand": [
+    "rechts"
+   ],
+   "teil": "Kopf_Kontur",
+   "ueberstand_px": 9.0,
+   "figur_bewegt_sich": true,
+   "grossaufnahme": false,
+   "regel": "kopfumriss_auftritt",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "randluft",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 5.33,
+   "bis_s": 5.43,
+   "bilder": 3,
+   "regel": "randluft",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 5.87,
+   "bis_s": 6.1,
+   "bilder": 7,
+   "davon_im_bild": 7,
+   "weg_cm": 20.0,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 5.87,
+   "bis_s": 6.1,
+   "bilder": 7,
+   "davon_im_bild": 7,
+   "weg_cm": 5.9,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 6.4,
+   "bis_s": 6.7,
+   "bilder": 9,
+   "hoehe_cm": 3.9,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 6.97,
+   "bis_s": 7.23,
+   "bilder": 8,
+   "davon_im_bild": 8,
+   "weg_cm": 6.8,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 6.97,
+   "bis_s": 7.23,
+   "bilder": 8,
+   "davon_im_bild": 8,
+   "weg_cm": 23.3,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "schweben",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "von_s": 7.53,
+   "bis_s": 7.83,
+   "bilder": 9,
+   "hoehe_cm": 3.9,
+   "regel": "schweben",
+   "urteil": "HINWEIS"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "von_s": 8.1,
+   "bis_s": 8.37,
+   "bilder": 8,
+   "davon_im_bild": 8,
+   "weg_cm": 23.3,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  },
+  {
+   "art": "rutschen",
+   "szene": "sz01",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "von_s": 8.1,
+   "bis_s": 8.37,
+   "bilder": 8,
+   "davon_im_bild": 8,
+   "weg_cm": 6.8,
+   "regel": "rutschen",
+   "urteil": "FEHLER"
+  }
+ ],
+ "kontakt_ton_geprueft": [
+  {
+   "szene": "sz01",
+   "zeit_s": 4.6,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 4.73,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.73,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 5.87,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 6.87,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 7.0,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 8.0,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "L",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  },
+  {
+   "szene": "sz01",
+   "zeit_s": 8.13,
+   "ton": "schritt_weich",
+   "figur": "RG_Erzaehler",
+   "fuss": "R",
+   "versatz_s": 0.0,
+   "status": "synchron"
+  }
+ ],
+ "schwellen": {
+  "anschnitt": "Kopf 2–98 % sichtbar",
+  "kopffreiheit": "< 1 % Luft oben",
+  "schrift": "> 10 % der Kopf-/Augenhoehe im Schriftband, waehrend Schrift steht",
+  "tempo": "> 5 % Bildbreite je Bild",
+  "ruck": "> 3 % Bildbreite je Bild Geschwindigkeitsaenderung",
+  "rutschen": "Kontaktpunkt am Boden (<= 1 cm), >= 3 Bilder, > 2 cm waagerecht",
+  "sprung": "> 25 %/s und > 5 % neuer Ausschnitt",
+  "grossaufnahme": "Kopf hoeher als 45 % des Bildes",
+  "eintauchen": "> 1.5 cm unter dem Boden, >= 2 Bilder",
+  "schweben": "beide Fuesse > 3 cm, >= 8 Bilder",
+  "mimik_starr": "Gesicht >= 25 % Bildhoehe, 3 s ohne Mimik- und Kopfbewegung",
+  "kontakt_ton": "Ton frueh > 45/90 ms, spaet > 125/185 ms (Hinweis/FEHLER); Toene stampfen, schritt, tritt, schritt_weich; eins zu eins je Fussaufsatz innerhalb ±0.5 s; Schrittfolge = Aufsaetze einer Figur mit hoechstens 1.2 s Abstand",
+  "kopfumriss": "Kopf samt Kopfbedeckung, Haaren und Anbauten mehr als 2 Bildpunkte ueber dem oberen, linken oder rechten Bildrand, Kopf selbst im Bild"
+ },
+ "regelstand": "a12",
+ "kontakt_ohne_ton": [],
+ "schrittfolgen_ohne_ton": [],
+ "kopfumriss_vermessen": true
+}

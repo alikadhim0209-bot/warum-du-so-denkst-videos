@@ -1,0 +1,1081 @@
+{
+ "format": "film/2",
+ "titel": "test_b_wetter",
+ "sprache": "de",
+ "stil": "STYLE_002",
+ "quelle": {
+  "text": "Lena stand im verschneiten Hof vor dem Stall. Der Wind heulte, und der Schnee fiel immer dichter.\n\nSpäter ging Lena durch die dunkle Gasse. Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.\n",
+  "saetze": [
+   {
+    "id": "s01",
+    "absatz": 0,
+    "text": "Lena stand im verschneiten Hof vor dem Stall."
+   },
+   {
+    "id": "s02",
+    "absatz": 0,
+    "text": "Der Wind heulte, und der Schnee fiel immer dichter."
+   },
+   {
+    "id": "s03",
+    "absatz": 1,
+    "text": "Später ging Lena durch die dunkle Gasse."
+   },
+   {
+    "id": "s04",
+    "absatz": 1,
+    "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter."
+   }
+  ],
+  "analyse": "automatisch aus Text (studio/geschichte.py) – Entwurf"
+ },
+ "verstaendnis": {
+  "verfahren": "Schluesselwoerter (studio/geschichte.py)",
+  "belege": [
+   {
+    "satz": "s01",
+    "von": 0,
+    "bis": 4,
+    "wort": "Lena",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s01",
+    "von": 27,
+    "bis": 30,
+    "wort": "Hof",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s01",
+    "von": 39,
+    "bis": 44,
+    "wort": "Stall",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s02",
+    "von": 4,
+    "bis": 8,
+    "wort": "Wind",
+    "zweck": "ton"
+   },
+   {
+    "satz": "s02",
+    "von": 25,
+    "bis": 31,
+    "wort": "Schnee",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s03",
+    "von": 7,
+    "bis": 11,
+    "wort": "ging",
+    "zweck": "bewegung"
+   },
+   {
+    "satz": "s03",
+    "von": 12,
+    "bis": 16,
+    "wort": "Lena",
+    "zweck": "figur"
+   },
+   {
+    "satz": "s03",
+    "von": 34,
+    "bis": 39,
+    "wort": "Gasse",
+    "zweck": "ort"
+   },
+   {
+    "satz": "s04",
+    "von": 66,
+    "bis": 74,
+    "wort": "Gewitter",
+    "zweck": "wetter"
+   }
+  ],
+  "abdeckung": {
+   "inhaltswoerter": 21,
+   "mit_wirkung": 9,
+   "anteil_mit_wirkung": 0.429,
+   "je_satz": [
+    {
+     "satz": "s01",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 2,
+     "woerter_ohne_wirkung": [
+      "stand",
+      "verschneiten"
+     ]
+    },
+    {
+     "satz": "s02",
+     "inhaltswoerter": 5,
+     "ohne_wirkung": 3,
+     "woerter_ohne_wirkung": [
+      "heulte",
+      "fiel",
+      "dichter"
+     ]
+    },
+    {
+     "satz": "s03",
+     "inhaltswoerter": 4,
+     "ohne_wirkung": 1,
+     "woerter_ohne_wirkung": [
+      "dunkle"
+     ]
+    },
+    {
+     "satz": "s04",
+     "inhaltswoerter": 7,
+     "ohne_wirkung": 6,
+     "woerter_ohne_wirkung": [
+      "Dichter",
+      "Nebel",
+      "zog",
+      "Pflaster",
+      "Ferne",
+      "grollte"
+     ]
+    }
+   ],
+   "hinweis": "Anteil der Inhaltswoerter, die irgendeine Entscheidung ausgeloest haben – eine Untergrenze fuer Auslassungen, kein Mass fuer Verstaendnis"
+  }
+ },
+ "figuren": {
+  "kind": {
+   "vorlage": "Erzaehler",
+   "outfit": "klassik",
+   "name_im_text": "Lena",
+   "art": "hauptfigur"
+  }
+ },
+ "szenen": [
+  {
+   "id": "sz01",
+   "ort": "winterhof_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": null,
+    "lebendig_quelle": "Drehbuch"
+   },
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "start",
+   "bild0": 1,
+   "bild1": 230,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s01",
+     "bild0": 1,
+     "bild1": 112,
+     "text": "Lena stand im verschneiten Hof vor dem Stall.",
+     "dauer_s": 3.7333333333333334,
+     "begruendung": [
+      "Ort winterhof_nacht: winterhof_nacht 7"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b02",
+     "satz": "s02",
+     "bild0": 113,
+     "bild1": 230,
+     "text": "Der Wind heulte, und der Schnee fiel immer dichter.",
+     "dauer_s": 3.933333333333333,
+     "begruendung": [],
+     "dauer_quelle": "gemessene Stimme"
+    }
+   ],
+   "bewegungen": [],
+   "ausdruecke": [],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 1,
+     "bild1": 112,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 113,
+     "bild1": 230,
+     "groesse": "halbnah",
+     "ziel": "kind",
+     "beat": 1,
+     "grund": "Grundregel",
+     "bewegung": "schwenk",
+     "tempo_pct_s": 2.76,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [
+    {
+     "id": "t01",
+     "beat": 1,
+     "bild": 119,
+     "t": 3.933,
+     "art": "wind_auf"
+    }
+   ],
+   "untertitel": [
+    {
+     "bild0": 1,
+     "bild1": 112,
+     "text": "Lena stand im verschneiten Hof vor dem Stall."
+    },
+    {
+     "bild0": 113,
+     "bild1": 230,
+     "text": "Der Wind heulte, und der Schnee fiel immer dichter."
+    }
+   ]
+  },
+  {
+   "id": "sz02",
+   "ort": "gasse_nacht",
+   "umgebung": {
+    "lebendig": "voll",
+    "wetter": "gewitter",
+    "lebendig_quelle": "Drehbuch"
+   },
+   "figuren": [
+    "kind"
+   ],
+   "uebergang_rein": "abblende",
+   "bild0": 231,
+   "bild1": 488,
+   "beats": [
+    {
+     "id": "b01",
+     "satz": "s03",
+     "bild0": 231,
+     "bild1": 318,
+     "text": "Später ging Lena durch die dunkle Gasse.",
+     "dauer_s": 2.933333333333333,
+     "begruendung": [
+      "Ort gasse_nacht: gasse_nacht 3",
+      "Lena: gehen (ging)"
+     ],
+     "dauer_quelle": "gemessene Stimme"
+    },
+    {
+     "id": "b02",
+     "satz": "s04",
+     "bild0": 319,
+     "bild1": 488,
+     "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.",
+     "dauer_s": 5.666666666666667,
+     "begruendung": [],
+     "dauer_quelle": "gemessene Stimme"
+    }
+   ],
+   "bewegungen": [
+    {
+     "id": "m01",
+     "art": "gehen",
+     "figur": "kind",
+     "richtung": "rechts",
+     "beat": 0,
+     "bild0": 231,
+     "bild1": 318
+    }
+   ],
+   "ausdruecke": [],
+   "einstellungen": [
+    {
+     "nr": 1,
+     "bild0": 231,
+     "bild1": 318,
+     "groesse": "totale",
+     "ziel": "beide",
+     "beat": 0,
+     "grund": "erster Beat der Szene",
+     "bewegung": "statisch",
+     "tempo_pct_s": 0.0,
+     "sprung_bilder": 0
+    },
+    {
+     "nr": 2,
+     "bild0": 319,
+     "bild1": 488,
+     "groesse": "halbnah",
+     "ziel": "kind",
+     "beat": 1,
+     "grund": "Grundregel",
+     "bewegung": "push_in",
+     "tempo_pct_s": 2.65,
+     "sprung_bilder": 14
+    }
+   ],
+   "ton": [],
+   "untertitel": [
+    {
+     "bild0": 231,
+     "bild1": 318,
+     "text": "Später ging Lena durch die dunkle Gasse."
+    },
+    {
+     "bild0": 319,
+     "bild1": 488,
+     "text": "Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter."
+    }
+   ]
+  }
+ ],
+ "planung": {
+  "fps": 30,
+  "stilwerte": {
+   "einstellung_dauer_median_s": 2.79,
+   "anteile": {
+    "statisch": 0.2385321100917431,
+    "push_in": 0.4128440366972477,
+    "schwenk": 0.34862385321100914
+   },
+   "push_in_pct_s": 2.65,
+   "schwenk_pct_s": 2.76,
+   "sprung_bilder": 14,
+   "anteil_abblenden": 0.68
+  },
+  "kennzahlen": {
+   "einstellungen": 4,
+   "dauer_s": 16.27,
+   "einstellung_dauer_median_s": 3.933333333333333,
+   "anteile_ist": {
+    "statisch": 0.25,
+    "push_in": 0.5,
+    "schwenk": 0.25
+   },
+   "anteile_soll": {
+    "statisch": 0.24,
+    "push_in": 0.41,
+    "schwenk": 0.35
+   },
+   "abblenden": 1,
+   "uebergaenge": 1
+  },
+  "titel": "test_b_wetter"
+ },
+ "entscheidungen": [
+  {
+   "id": "d001",
+   "modul": "geschichte",
+   "pfad": "figuren.kind.vorlage",
+   "wert": "Erzaehler",
+   "herkunft": "text",
+   "grund": "Hauptfigur: haeufigster Name 'Lena'",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d002",
+   "modul": "geschichte",
+   "pfad": "figuren.kind.outfit",
+   "wert": "klassik",
+   "herkunft": "annahme",
+   "grund": "Tabelle Outfit je Ort (erster Ort der Geschichte)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d003",
+   "modul": "geschichte",
+   "pfad": "szenen[sz01].ort",
+   "wert": "winterhof_nacht",
+   "herkunft": "text",
+   "grund": "Ort winterhof_nacht: winterhof_nacht 7",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d004",
+   "modul": "produktion",
+   "pfad": "szenen[sz01].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "annahme",
+   "grund": "Stufe der Umgebungsbewegung: Drehbuch (geschichte.py traegt immer 'voll' ein)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d005",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d006",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d007",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[1].bewegung",
+   "wert": "push_in",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s01",
+   "ersetzt": null
+  },
+  {
+   "id": "d008",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].groesse",
+   "wert": "halbnah",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d009",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d010",
+   "modul": "planung",
+   "pfad": "szenen[sz01].einstellungen[2].bewegung",
+   "wert": "schwenk",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s02",
+   "ersetzt": null
+  },
+  {
+   "id": "d011",
+   "modul": "geschichte",
+   "pfad": "szenen[sz02].ort",
+   "wert": "gasse_nacht",
+   "herkunft": "text",
+   "grund": "Ort gasse_nacht: gasse_nacht 3",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d012",
+   "modul": "produktion",
+   "pfad": "szenen[sz02].umgebung.lebendig",
+   "wert": "voll",
+   "herkunft": "annahme",
+   "grund": "Stufe der Umgebungsbewegung: Drehbuch (geschichte.py traegt immer 'voll' ein)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d013",
+   "modul": "geschichte",
+   "pfad": "szenen[sz02].umgebung.wetter",
+   "wert": "gewitter",
+   "herkunft": "text",
+   "grund": "Wetterwort im Absatz",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d014",
+   "modul": "geschichte",
+   "pfad": "szenen[sz02].bewegungen[m01].art",
+   "wert": "gehen",
+   "herkunft": "text",
+   "grund": "Lena: gehen (ging)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d015",
+   "modul": "geschichte",
+   "pfad": "szenen[sz02].bewegungen[m01].richtung",
+   "wert": "rechts",
+   "herkunft": "annahme",
+   "grund": "studio/geschichte.py liest keine Richtung aus dem Text: Gehen immer nach rechts, Rennen nach links, sobald ein Monster da ist, Monster bewegen sich immer nach links",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d016",
+   "modul": "planung",
+   "pfad": "szenen[sz02].einstellungen[1].groesse",
+   "wert": "totale",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d017",
+   "modul": "planung",
+   "pfad": "szenen[sz02].einstellungen[1].ziel",
+   "wert": "beide",
+   "herkunft": "regel",
+   "grund": "erster Beat der Szene",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d018",
+   "modul": "planung",
+   "pfad": "szenen[sz02].einstellungen[1].bewegung",
+   "wert": "statisch",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s03",
+   "ersetzt": null
+  },
+  {
+   "id": "d019",
+   "modul": "planung",
+   "pfad": "szenen[sz02].einstellungen[2].groesse",
+   "wert": "halbnah",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d020",
+   "modul": "planung",
+   "pfad": "szenen[sz02].einstellungen[2].ziel",
+   "wert": "kind",
+   "herkunft": "regel",
+   "grund": "Grundregel",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d021",
+   "modul": "planung",
+   "pfad": "szenen[sz02].einstellungen[2].bewegung",
+   "wert": "push_in",
+   "herkunft": "stil",
+   "grund": "Anteile der Kamerabewegungen des Stilprofils (groesster Rueckstand)",
+   "satz": "s04",
+   "ersetzt": null
+  },
+  {
+   "id": "d022",
+   "modul": "selbstkorrektur",
+   "pfad": "korrekturen.sz01.2",
+   "wert": {
+    "dx": 0.0,
+    "dz": 0.284,
+    "faktor": 1.1
+   },
+   "herkunft": "korrektur",
+   "grund": "Bildausschnitt der Einstellung 2 nach gemessenem Befund verschoben/geweitet (studio/selbstkorrektur.py)",
+   "satz": null,
+   "ersetzt": null
+  },
+  {
+   "id": "d023",
+   "modul": "selbstkorrektur",
+   "pfad": "korrekturen.sz02.2",
+   "wert": {
+    "dx": 0.0,
+    "dz": 0.29,
+    "faktor": 1.21
+   },
+   "herkunft": "korrektur",
+   "grund": "Bildausschnitt der Einstellung 2 nach gemessenem Befund verschoben/geweitet (studio/selbstkorrektur.py)",
+   "satz": null,
+   "ersetzt": null
+  }
+ ],
+ "altformat": {
+  "drehbuch": {
+   "format": "drehbuch/1",
+   "titel": "test_b_wetter",
+   "sprache": "de",
+   "stil": "STYLE_002",
+   "quelle": "automatisch aus Text (studio/geschichte.py) – Entwurf"
+  },
+  "szenen": {
+   "sz01": {
+    "felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren"
+    ],
+    "werte": {
+     "lebendig": "voll",
+     "wetter": null
+    },
+    "plan_felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren",
+     "uebergang_rein",
+     "bild0",
+     "einstellungen",
+     "aktionen",
+     "ausdruecke",
+     "ton",
+     "untertitel",
+     "bild1",
+     "lebendig_quelle"
+    ],
+    "beats": [
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ]
+    ]
+   },
+   "sz02": {
+    "felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren"
+    ],
+    "werte": {
+     "lebendig": "voll",
+     "wetter": "gewitter"
+    },
+    "plan_felder": [
+     "id",
+     "ort",
+     "lebendig",
+     "wetter",
+     "figuren",
+     "uebergang_rein",
+     "bild0",
+     "einstellungen",
+     "aktionen",
+     "ausdruecke",
+     "ton",
+     "untertitel",
+     "bild1",
+     "lebendig_quelle"
+    ],
+    "beats": [
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ],
+     [
+      "text",
+      "dauer_s",
+      "aktionen",
+      "ausdruecke",
+      "ton",
+      "begruendung",
+      "dauer_quelle"
+     ]
+    ]
+   }
+  }
+ },
+ "ist": {
+  "sz01": {
+   "bewegungen": {},
+   "einstellungen": {
+    "1": {
+     "zoom_pct_s": 2.65,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      4.2,
+      3.813
+     ]
+    },
+    "2": {
+     "zoom_pct_s": 0.0,
+     "schwenk_pct_s": 2.76,
+     "bildhoehe_m": [
+      1.564,
+      1.564
+     ]
+    }
+   }
+  },
+  "sz02": {
+   "bewegungen": {
+    "m01": {
+     "x0": -0.7,
+     "x1": 0.115,
+     "weg_m": 0.815,
+     "natur_weg_m": 0.8145,
+     "richtung_ist": "rechts",
+     "frei_bis_buehnenrand_m": 3.0,
+     "schritt_toene": 4
+    }
+   },
+   "einstellungen": {
+    "1": {
+     "zoom_pct_s": 0.0,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      4.0,
+      4.0
+     ]
+    },
+    "2": {
+     "zoom_pct_s": 2.65,
+     "schwenk_pct_s": 0.0,
+     "bildhoehe_m": [
+      1.842,
+      1.609
+     ]
+    }
+   }
+  }
+ },
+ "korrekturen": {
+  "sz01": {
+   "2": {
+    "dx": 0.0,
+    "dz": 0.284,
+    "faktor": 1.1
+   }
+  },
+  "sz02": {
+   "2": {
+    "dx": 0.0,
+    "dz": 0.29,
+    "faktor": 1.21
+   }
+  }
+ },
+ "befunde": [
+  {
+   "id": "B0001",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: stand, verschneiten („Lena stand im verschneiten Hof vor dem Stall.“)",
+   "messwert": {
+    "woerter": [
+     "stand",
+     "verschneiten"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0002",
+   "regel": "geschichte.satz_ohne_wirkung",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s01",
+    "szene": "sz01"
+   },
+   "text": "der Satz loest ausser Sprechtext und Einstellung nichts aus: „Lena stand im verschneiten Hof vor dem Stall.“",
+   "messwert": {
+    "woerter": []
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0003",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s02",
+    "szene": "sz01"
+   },
+   "text": "ohne Wirkung: heulte, fiel, dichter („Der Wind heulte, und der Schnee fiel immer dichter.“)",
+   "messwert": {
+    "woerter": [
+     "heulte",
+     "fiel",
+     "dichter"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0004",
+   "regel": "geschichte.zeitangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "Zeit- oder Ursachenwort 'Später' nicht ausgewertet – gezeigt wird die Reihenfolge des Textes",
+   "messwert": {
+    "woerter": [
+     "Später"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0005",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s03",
+    "szene": "sz02"
+   },
+   "text": "ohne Wirkung: dunkle („Später ging Lena durch die dunkle Gasse.“)",
+   "messwert": {
+    "woerter": [
+     "dunkle"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0006",
+   "regel": "geschichte.ortsangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz02"
+   },
+   "text": "Ortsangabe „über das Pflaster“ hat keine Entscheidung ausgeloest („Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.“)",
+   "messwert": {
+    "woerter": [
+     "über das Pflaster"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0007",
+   "regel": "geschichte.ortsangabe",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz02"
+   },
+   "text": "Ortsangabe „in der Ferne“ hat keine Entscheidung ausgeloest („Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.“)",
+   "messwert": {
+    "woerter": [
+     "in der Ferne"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0008",
+   "regel": "geschichte.hauptwort_ungenutzt",
+   "stufe": "fehler",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz02"
+   },
+   "text": "Hauptwort ohne Wirkung: Nebel – ein Wesen, Gegenstand oder Ereignis der Geschichte kommt im Film nicht vor („Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.“)",
+   "messwert": {
+    "woerter": [
+     "Nebel"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0009",
+   "regel": "geschichte.inhalt_ungenutzt",
+   "stufe": "hinweis",
+   "system": "A",
+   "schritt": 2,
+   "quelle": "studio/kern/abdeckung.py",
+   "ort": {
+    "satz": "s04",
+    "szene": "sz02"
+   },
+   "text": "ohne Wirkung: Dichter, zog, grollte („Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.“)",
+   "messwert": {
+    "woerter": [
+     "Dichter",
+     "zog",
+     "grollte"
+    ]
+   },
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0010",
+   "regel": "kamera.umgebungssatz",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 8,
+   "quelle": "studio/kern/planpruefung.py",
+   "ort": {
+    "szene": "sz01",
+    "einstellung": 2,
+    "satz": "s02"
+   },
+   "text": "Einstellung 2 (halbnah auf kind): der Satz „Der Wind heulte, und der Schnee fiel immer dichter.“ loest fuer keine Figur etwas aus – beschreibt er die Umgebung, zeigt die Kamera sie nicht",
+   "messwert": null,
+   "grenze": null,
+   "ursache": "studio/planung._groesse(): ohne Aktion gilt die Grundregel 'halbnah'",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0011",
+   "regel": "kamera.umgebungssatz",
+   "stufe": "hinweis",
+   "system": "F",
+   "schritt": 8,
+   "quelle": "studio/kern/planpruefung.py",
+   "ort": {
+    "szene": "sz02",
+    "einstellung": 2,
+    "satz": "s04"
+   },
+   "text": "Einstellung 2 (halbnah auf kind): der Satz „Dichter Nebel zog über das Pflaster, und in der Ferne grollte ein Gewitter.“ loest fuer keine Figur etwas aus – beschreibt er die Umgebung, zeigt die Kamera sie nicht",
+   "messwert": null,
+   "grenze": null,
+   "ursache": "studio/planung._groesse(): ohne Aktion gilt die Grundregel 'halbnah'",
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0012",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz01"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Erzaehler: Fuesse bei 88 % der Bildhoehe (rund 112 Bilder, z. B. Bild 112) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0013",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz02"
+   },
+   "text": "Bildaufbau (Gesichter frei von Schrift): RG_Erzaehler: Fuesse bei 87 % der Bildhoehe (rund 89 Bilder, z. B. Bild 231) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  },
+  {
+   "id": "B0014",
+   "regel": "szene.warnung",
+   "stufe": "hinweis",
+   "system": "C",
+   "schritt": 12,
+   "quelle": "studio/pruefung.py",
+   "ort": {
+    "szene": "sz02"
+   },
+   "text": "Flimmergefahr: 'FX_Nebel_Gasse1' und 'FX_Regen_W1' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr",
+   "messwert": null,
+   "grenze": null,
+   "ursache": null,
+   "korrigierbar": false,
+   "status": "offen"
+  }
+ ]
+}

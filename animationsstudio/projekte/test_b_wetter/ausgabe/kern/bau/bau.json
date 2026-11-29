@@ -1,0 +1,263 @@
+{
+ "sz01": {
+  "rigs": {
+   "kind": "RG_Erzaehler"
+  },
+  "rahmen": {
+   "1": [
+    -0.84,
+    1.4662,
+    4.0
+   ],
+   "2": [
+    -0.84,
+    0.7173,
+    1.5644
+   ]
+  },
+  "toene": [
+   {
+    "bild": 119,
+    "t": 3.933,
+    "art": "wind_auf"
+   }
+  ],
+  "ort": {
+   "figur_x": -0.84,
+   "monster_x": 0.3
+  },
+  "szenenpruefung": {
+   "stufe": "Layout",
+   "szene": "sz01",
+   "datei": "(ungespeichert)",
+   "zeit": "2026-11-29 20:20:21",
+   "blender": "5.2.5 LTS",
+   "bildbereich": [
+    1,
+    230
+   ],
+   "pruefungen": [
+    {
+     "titel": "Namenssystem",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Materialien",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Schwebende Objekte",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bewegungen",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Kamera",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bildaufbau (Gesichter frei von Schrift)",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "RG_Erzaehler: Fuesse bei 88 % der Bildhoehe (rund 112 Bilder, z. B. Bild 112) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      }
+     ]
+    },
+    {
+     "titel": "Licht",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Flimmergefahr",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Technik",
+     "status": "ok",
+     "meldungen": []
+    }
+   ],
+   "ergebnis": "bestanden mit Hinweisen"
+  },
+  "bewegungen": {},
+  "buehne_x": [
+   -2.3,
+   2.3
+  ],
+  "optionen": {
+   "gang": "weich",
+   "krampus": "natur",
+   "tempo": "natuerlich",
+   "schritte_ton": true,
+   "abstand": 0.9
+  }
+ },
+ "sz02": {
+  "rigs": {
+   "kind": "RG_Erzaehler"
+  },
+  "rahmen": {
+   "1": [
+    -0.2927,
+    1.461,
+    4.0
+   ],
+   "2": [
+    0.1145,
+    0.7217,
+    1.7209
+   ]
+  },
+  "toene": [
+   {
+    "bild": 254,
+    "t": 8.433,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 276,
+    "t": 9.167,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 297,
+    "t": 9.867,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 315,
+    "t": 10.467,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   }
+  ],
+  "ort": {
+   "figur_x": -0.7,
+   "monster_x": 0.32
+  },
+  "szenenpruefung": {
+   "stufe": "Layout",
+   "szene": "sz02",
+   "datei": "(ungespeichert)",
+   "zeit": "2026-11-29 20:20:23",
+   "blender": "5.2.5 LTS",
+   "bildbereich": [
+    231,
+    488
+   ],
+   "pruefungen": [
+    {
+     "titel": "Namenssystem",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Materialien",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Schwebende Objekte",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bewegungen",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Kamera",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bildaufbau (Gesichter frei von Schrift)",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "RG_Erzaehler: Fuesse bei 87 % der Bildhoehe (rund 89 Bilder, z. B. Bild 231) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      }
+     ]
+    },
+    {
+     "titel": "Licht",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Flimmergefahr",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "'FX_Nebel_Gasse1' und 'FX_Regen_W1' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr"
+      }
+     ]
+    },
+    {
+     "titel": "Technik",
+     "status": "ok",
+     "meldungen": []
+    }
+   ],
+   "ergebnis": "bestanden mit Hinweisen"
+  },
+  "bewegungen": {
+   "m01": {
+    "natur_weg_m": 0.8145,
+    "dauer_s": 2.9
+   }
+  },
+  "buehne_x": [
+   -2.3,
+   2.3
+  ],
+  "optionen": {
+   "gang": "weich",
+   "krampus": "natur",
+   "tempo": "natuerlich",
+   "schritte_ton": true,
+   "abstand": 0.9
+  }
+ }
+}

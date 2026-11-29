@@ -111,18 +111,36 @@
    "prueft": "Figurenabstand, Abgleich gemessene gegen gebaute Kamera",
    "seit": "A12",
    "stand": "19 von 19 bestanden"
+  },
+  "kern": {
+   "skript": "qa/kern_selbsttest.py",
+   "laeuft": "Python",
+   "protokoll": "qa/berichte/kern_selbsttest.json",
+   "prueft": "Fundament studio/kern: Datenmodell, Entscheidungsregister, Adapter, Lueckenpruefung, Planpruefung, Soll-Ist, Befunde, Protokoll, Steuerung",
+   "seit": "A13",
+   "stand": "115 von 115 bestanden"
+  },
+  "kernlauf": {
+   "skript": "qa/kern_lauf_test.py",
+   "laeuft": "Python + Blender",
+   "protokoll": "qa/berichte/kern_lauf_test.json",
+   "prueft": "neue Steuerung mit echtem Bau (Geschichten A und C): gleichwertig zur alten Kette, bekannte Fehler als Befunde, Sperren",
+   "seit": "A13",
+   "stand": "25 von 25 bestanden"
   }
  },
  "zaehlung": {
-  "testfaelle_gesamt": 373,
-  "bestanden": 372,
+  "testfaelle_gesamt": 513,
+  "bestanden": 512,
   "je_suite": {
+   "kern": 115,
    "pw": 80,
    "gang": 33,
    "05": 31,
    "korrektur": 29,
    "automatik": 27,
    "09": 26,
+   "kernlauf": 25,
    "kopfumriss": 25,
    "umgebung": 25,
    "kamera": 22,
@@ -133,21 +151,21 @@
    "profile": 3
   },
   "je_art": {
-   "erkennt_fehler": 105,
-   "funktion": 83,
-   "logik": 69,
-   "kein_fehlalarm": 55,
-   "unveraendert": 54,
-   "daten": 7
+   "erkennt_fehler": 172,
+   "funktion": 85,
+   "logik": 85,
+   "kein_fehlalarm": 81,
+   "unveraendert": 67,
+   "daten": 23
   },
   "bis_A10_fuenf_skripte": 151,
   "bis_A10_ohne_fehlerfreie_Ausgangsszene": 150,
-  "verschiedene_regeln": 174,
-  "fehlererkennungs_tests": 105,
-  "verschiedene_fehlerarten_die_erkannt_werden": 60,
+  "verschiedene_regeln": 259,
+  "fehlererkennungs_tests": 172,
+  "verschiedene_fehlerarten_die_erkannt_werden": 108,
   "auftrag_11_gesamt": 243,
-  "neu_seit_auftrag_11": 130,
-  "vergleiche_mit_festen_werten": 54
+  "neu_seit_auftrag_11": 270,
+  "vergleiche_mit_festen_werten": 67
  },
  "vergleich_mit_auftrag_11": {
   "05": {
@@ -219,6 +237,16 @@
    "auftrag_11": 0,
    "jetzt": 19,
    "neu": 19
+  },
+  "kern": {
+   "auftrag_11": 0,
+   "jetzt": 115,
+   "neu": 115
+  },
+  "kernlauf": {
+   "auftrag_11": 0,
+   "jetzt": 25,
+   "neu": 25
   }
  },
  "gleichnamige_testfaelle": [],
@@ -226,6 +254,10 @@
   "drehbuch.pruefe": [
    "automatik",
    "kette"
+  ],
+  "steuerung": [
+   "kern",
+   "kernlauf"
   ],
   "stilprofile = Messdaten": [
    "profile",
@@ -241,6 +273,12 @@
   ]
  },
  "fehlerarten": {
+  "Abbruch bleibt unbemerkt": [
+   "kern: ein Schritt bricht mit einem Programmfehler ab: 'nicht bestanden' mit kern.schritt_abgebrochen, der Lauf geht weiter, das Urteil ist 'nicht bestanden'"
+  ],
+  "Absicht als Tatsache gezeigt": [
+   "kern: 'wollte rennen' mit ausgeloester Handlung -> geschichte.absicht"
+  ],
   "Auge nicht weit offen": [
    "05: Monsterauge halb geschlossen"
   ],
@@ -254,6 +292,12 @@
    "05: Auge verschoben (Gesicht verändert)",
    "05: Monsternase verschoben (Aussehen verändert)",
    "05: Oberteil umgefärbt (Kleidung verändert)"
+  ],
+  "Aussehen veraendert / Warnung verschluckt": [
+   "kern: studio/pruefung: Fingerabdruck -> figur.fingerabdruck, sonst szene.fehler; Warnungen gehen NICHT verloren (szene.warnung)"
+  ],
+  "Bewegung nicht ausgefuehrt": [
+   "kern: Rennen geplant, gebauter Weg 2 cm -> bewegung.fehlt (FEHLER)"
   ],
   "Bodenschatten fehlt": [
    "05: Bodenschatten des Monsters gelöscht",
@@ -289,11 +333,32 @@
   "Effekte ueberlagert": [
    "pw: Ereignis 0,1 s nach einem anderen -> ueberlagert, nicht ok"
   ],
+  "Einstellung zu kurz": [
+   "kern: Einstellung von 14 Bildern (0.47 s) -> regie.einstellung_kurz"
+  ],
   "Einstellungsgroesse ausserhalb der Grenzen": [
    "05: Kamera viel zu weit (12 mm)"
   ],
+  "Entscheidung ohne Begruendung": [
+   "kern: Bewegung ohne Eintrag im Register -> modell.entscheidung_fehlt"
+  ],
+  "Entscheidung still ueberschrieben": [
+   "kern: Richtung direkt im Modell geaendert (am Register vorbei) -> modell.stille_aenderung"
+  ],
+  "Erfolgsmeldung trotz Fehler": [
+   "kern: Fehler in einem WEICHEN Schritt (2): Gesamturteil 'nicht bestanden', die Schritte 3–13 laufen weiter, Rendern (14) und Export (19) sind GESPERRT – trotz Freigabe",
+   "kern: Urteil: ein Fehler -> nicht bestanden, auch neben 20 Hinweisen",
+   "kernlauf: A: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet",
+   "kernlauf: C: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet"
+  ],
   "Falten fehlen": [
    "05: Falten des Monsters gelöscht (glattes Gesicht)"
+  ],
+  "Fehler geht unter": [
+   "kern: findet die Pruefung von Schritt 6 einen Fehler, ist der Zustand 'nicht bestanden' (der Fehler geht nicht im 'nicht vorhanden' unter)"
+  ],
+  "Figur fehlt": [
+   "kern: Rolle nicht gebaut -> figur.fehlt (FEHLER)"
   ],
   "Figur gleitet ohne Schritte": [
    "05: Figur gleitet ohne Gehbewegung"
@@ -302,9 +367,26 @@
    "05: Figur in die Höhe gezogen (verzerrt)",
    "05: Kopf 15 % größer (falsche Proportion)"
   ],
+  "Figur wird nur eingeblendet": [
+   "kern: Monster erscheint ohne Fortbewegung -> animation.auftritt_fehlt (Hinweis)"
+  ],
+  "Figuren beruehren sich": [
+   "kernlauf: C: beide Beruehrungen (Kind/Krampus, Krampus/Nachtkrapp) stehen im Protokoll – der Figurenabstand ist Teil des Laufs"
+  ],
+  "Figuren falsch angeordnet": [
+   "kern: 'Hinter ihm' -> geschichte.raumbezug",
+   "kern: 'neben dem Krampus' (Hauptwort ist eine Figur) -> geschichte.raumbezug",
+   "kernlauf: C: 'Vor ihm' und 'hinter ihm' sind als nicht verstandene Raumbezuege gemeldet"
+  ],
   "Figuren stehen ineinander": [
    "abstand: Abstand: Koepfe ueberdecken sich -> FEHLER",
-   "abstand: Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'"
+   "abstand: Abstand: Monster 0,3 m neben dem Kind (naeher als die halbe Summe der Kopfbreiten) -> FEHLER 'stehen ineinander'",
+   "kern: Figurenabstand: FEHLER -> raum.ineinander, Hinweis -> raum.beruehrung, ok -> nichts; Rollen statt Rig-Namen"
+  ],
+  "Film ohne Freigabe gerendert": [
+   "kern: ohne Freigabe: Rendern und Export 'gesperrt' (Produktionssperre), Gesamturteil 'unvollstaendig' – nicht 'bestanden'",
+   "kernlauf: A: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'",
+   "kernlauf: C: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'"
   ],
   "Flimmergefahr": [
    "05: Arm in gleicher Tiefe wie Oberteil"
@@ -323,6 +405,16 @@
   "Gelenk ueberdreht": [
    "05: Bein um 95 Grad verdreht"
   ],
+  "Geraeusch fehlt": [
+   "kern: geplanter Ton 'stampfen' fehlt im gebauten Tonplan -> ton.geplant_fehlt (FEHLER)"
+  ],
+  "Geschichte nicht vollstaendig verstanden": [
+   "kern: Beispiel aus dem Master-Auftrag: 'hervor', 'links', 'davon' und 'Kind' werden als nicht verstanden gemeldet, 'hinter dem Haus' als Ortsangabe"
+  ],
+  "Geschichte verfaelscht": [
+   "kern: Text-Entscheidung von Hand im Register ersetzt -> modell.text_ueberschrieben",
+   "kern: aendere() auf eine Entscheidung aus dem Text: abgelehnt (Gesperrt), Modell unveraendert"
+  ],
   "Gesicht verdeckt": [
    "pw: Kopf 20 Bilder hinter dem Koerper einer Figur weiter vorn -> HINWEIS gesicht_verdeckt"
   ],
@@ -332,8 +424,26 @@
   "Glanzmaterial (Plastik-Look)": [
    "05: Glanz-Shader auf dem Oberteil"
   ],
+  "Handlung nicht zu sehen": [
+   "kern: das Kind rennt ausserhalb des Bildes -> kamera.handlung_unsichtbar"
+  ],
+  "Inhalt der Geschichte doppelt": [
+   "kern: zwei Beats mit demselben Satz -> modell.satz_doppelt (und der andere fehlt)"
+  ],
+  "Inhalt der Geschichte fehlt": [
+   "kern: Satz der Geschichte in keinem Beat -> modell.satz_ohne_beat"
+  ],
   "Kamera gekippt": [
    "05: Kamera 3 Grad gekippt"
+  ],
+  "Kamera zeigt die falsche Figur": [
+   "kern: Einstellung zielt auf den Krampus, es handelt nur das Kind -> kamera.ziel_handelt_nicht"
+  ],
+  "Kamera zeigt nicht, wovon der Satz handelt": [
+   "kern: Satz ohne Figurenhandlung, Einstellung halbnah auf die Figur -> kamera.umgebungssatz"
+  ],
+  "Kamerabewegung nicht umgesetzt": [
+   "kern: Push-in geplant, statisch gebaut -> kamera.bewegung (FEHLER)"
   ],
   "Kameramessung weicht von der gebauten Kamera ab": [
    "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
@@ -342,6 +452,9 @@
    "abstand: Abgleich: Push-in als 'kein Zoom' gemessen -> Zoom-ART FALSCH",
    "abstand: Abgleich: Sprung nicht gemessen -> 'uebersehen', die Einstellung darueber hat keine SOLL-Einstellung",
    "abstand: Abgleich: zusaetzlicher Sprung gemessen, wo die Kamera steht -> 'falsch gemeldet'"
+  ],
+  "Kameratempo weicht ab": [
+   "kern: Push-in 30 % zu schnell gebaut -> kamera.bewegung (Hinweis)"
   ],
   "Knack am Schnitt": [
    "pw: Knack im Ton am Schnitt -> HINWEIS"
@@ -379,6 +492,20 @@
   "Kulissenbewegung unsichtbar": [
    "pw: Einzeltest: unbewegte Gruppe nicht sichtbar, Fleck sichtbar"
   ],
+  "Laufen auf der Stelle": [
+   "kern: Rennen: gebauter Weg 12% des natuerlichen Wegs -> bewegung.weg (fehler)",
+   "kern: Rennen: gebauter Weg 49% des natuerlichen Wegs -> bewegung.weg (fehler)",
+   "kern: Rennen: gebauter Weg 51% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "kern: Rennen: gebauter Weg 79% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "kernlauf: A: 'Rennen auf der Stelle' steht als FEHLER mit Ursache im Protokoll (gebauter Weg unter 20 % des natuerlichen, Ursache: Buehnenrand)"
+  ],
+  "Luecke im Bildbereich": [
+   "kern: Beat beginnt 3 Bilder zu spaet -> modell.bildluecke",
+   "kern: Einstellungen enden ein Bild vor der Szene -> modell.bildluecke"
+  ],
+  "Modell fehlerhaft": [
+   "kern: falsches Format -> modell.format"
+  ],
   "Monster ohne Augen": [
    "05: Monster ohne Augen (leere Höhlen)"
   ],
@@ -396,11 +523,34 @@
    "05: Monster 40 cm angehoben (schwebt)",
    "pw: beide Fuesse 12 Bilder 10 cm in der Luft -> HINWEIS schweben"
   ],
+  "Ortsangabe uebergangen": [
+   "kern: 'auf den Brunnen' -> geschichte.ortsangabe (Hinweis)"
+  ],
   "Pupille nicht rund": [
    "05: Monster mit Schlitzpupillen"
   ],
   "Pupille zu gross": [
    "05: Monster-Pupillen fast doppelt so groß"
+  ],
+  "Regel ohne Einordnung": [
+   "kern: unbekannte Regel wird nicht verschluckt -> kern.regel_unbekannt (FEHLER)"
+  ],
+  "Reihenfolge vertauscht": [
+   "kern: 'Bevor ...' -> geschichte.reihenfolge"
+  ],
+  "Richtung angenommen statt gelesen": [
+   "kern: 'nach links' -> geschichte.richtung",
+   "kernlauf: A: 'rannte davon' – die Richtungsangabe ist als nicht verstanden gemeldet (Schritt 2 nicht bestanden)"
+  ],
+  "Richtung gegen Text oder Vorgabe": [
+   "kern: Gehrichtung aus einer VORGABE umgekehrt gebaut -> bewegung.richtung als FEHLER"
+  ],
+  "Richtung still geaendert": [
+   "kern: Gehrichtung (eine Annahme) umgekehrt gebaut -> bewegung.richtung als HINWEIS: zulaessig, aber nicht protokolliert",
+   "kernlauf: A: die still umgedrehte Gehrichtung (geplant rechts, gebaut links) ist als Hinweis gemeldet – die Richtung war eine Annahme"
+  ],
+  "Satz ohne Bild und Ton": [
+   "kern: 'Es war still.' -> geschichte.satz_ohne_wirkung"
   ],
   "Scheinschnitt": [
    "pw: Schnitt mitten in der Szene ohne Kamerasprung -> FEHLER Scheinschnitt"
@@ -410,6 +560,13 @@
   ],
   "Schrift ueber Auge": [
    "pw: Monsterauge unter dem Untertitel -> FEHLER"
+  ],
+  "Schritt laeuft ohne Vorgaenger": [
+   "kern: Fehler in einem HARTEN Schritt (4): alles, was davon abhaengt (5–12), laeuft nicht",
+   "kern: was auf das gesperrte Rendern folgt (15–18), laeuft nicht; der Bericht (20) entsteht trotzdem"
+  ],
+  "Schritt ohne Geraeusch": [
+   "kern: Fortbewegung ohne gemessenen Schritt-Ton -> ton.schritte_fehlen (Hinweis)"
   ],
   "Schritt-Ton versetzt": [
    "pw: Ton 133 ms spaet -> HINWEIS",
@@ -444,14 +601,45 @@
    "pw: A12 fehlendes Geraeusch MITTEN in der Schrittfolge -> FEHLER kontakt_ton_fehlt am richtigen Aufsatz",
    "pw: A12 fehlendes Geraeusch am ENDE der Schrittfolge -> HINWEIS kontakt_ton_fehlt_rand"
   ],
+  "Verneinung uebergangen": [
+   "kern: 'rannte nicht davon' -> geschichte.verneinung (der Film liesse ihn rennen)"
+  ],
+  "Verweis ins Leere": [
+   "kern: Rolle der Szene nicht angelegt -> modell.verweis"
+  ],
+  "Vorgabe ueberschrieben": [
+   "kern: Richtung aus einer Vorgabe ist geschuetzt"
+  ],
+  "Warnung verschluckt": [
+   "kernlauf: A: Hinweise der Szenenpruefung (studio/pruefung.py) erscheinen im Protokoll – die alte Kette las nur deren Fehler"
+  ],
+  "Wesen, Gegenstand oder Ereignis fehlt im Film": [
+   "kern: 'Dichter Nebel zog auf' -> geschichte.hauptwort_ungenutzt (Nebel)"
+  ],
+  "Zeitangabe uebergangen": [
+   "kern: 'Plötzlich' -> geschichte.zeitangabe (Hinweis)"
+  ],
+  "Zielfigur nicht im Bild": [
+   "kern: Zielfigur (krampus) in 60 % der Einstellung nicht im Bild -> kamera.ziel_unsichtbar (FEHLER)"
+  ],
   "falsches Bildformat": [
    "05: Querformat 1920×1080"
+  ],
+  "fehlendes Modul gilt als bestanden": [
+   "kern: Schritt ohne Funktion: Stand 'fehlt' -> 'nicht vorhanden' (6), sonst 'nicht ausgefuehrt' (13); Gesamturteil 'unvollstaendig'",
+   "kern: heutige Schritt-Tabelle: das Modul fuer Schritt 6 (Positionen planen) fehlt – auch wenn seine Pruefung nichts findet, ist der Zustand 'nicht vorhanden' und das Gesamturteil 'unvollstaendig'"
   ],
   "geplanter Uebergang fehlt": [
    "pw: geplanter harter Schnitt fehlt -> FEHLER"
   ],
   "keine Lichtstimmung": [
    "05: Keine Lichtstimmung gesetzt"
+  ],
+  "leere Eingabe laeuft durch": [
+   "kernlauf: Projekt ohne Geschichte: Schritt 1 'nicht bestanden' (geschichte.eingabe), die Schritte 2–12 laufen nicht, Urteil 'nicht bestanden'"
+  ],
+  "nicht baubares Drehbuch wird gebaut": [
+   "kernlauf: nicht baubares Drehbuch (Ort gibt es nicht): Schritt 4 'nicht bestanden' (drehbuch.fehler), 5–12 laufen nicht – Blender wird gar nicht gestartet"
   ],
   "unbekannte Umgebungsstufe": [
    "kette: Drehbuch-Pruefung: \"deutlich\" ist erlaubt, eine unbekannte Stufe bleibt ein Fehler",
@@ -460,8 +648,15 @@
   "uneinheitliches Licht": [
    "05: Zweite Szenenlicht-Gruppe (uneinheitliches Licht)"
   ],
+  "unklarer Zustand 'ok'": [
+   "kern: das alte Wort 'ok' ist kein Zustand: wird abgelehnt"
+  ],
   "zu wenig Randluft": [
    "pw: Kopf klebt am linken Rand (0,4 % Luft) -> HINWEIS randluft"
+  ],
+  "zwei Figuren am selben Platz": [
+   "kern: zwei Monster in einer Szene -> raum.plaetze (FEHLER)",
+   "kernlauf: C: zwei Monster, ein Platz – vor dem Bau als FEHLER gemeldet (Schritt 6 nicht bestanden)"
   ],
   "zwei Muender sichtbar": [
    "05: Zwei Münder gleichzeitig sichtbar"
@@ -478,6 +673,10 @@
    "09: Fingerabdruck Krampus (mit Mimik-Formschluesseln)",
    "09: Fingerabdruck Nachtkrapp (mit Mimik-Formschluesseln)",
    "09: Krampus-Variante 'deutlich': stimmt mit dem Manifest"
+  ],
+  "Fingerabdruecke der Figuren im echten Bau": [
+   "kernlauf: A: keine Fingerabdruck-Abweichung an den gebauten Figuren (studio/pruefung.py)",
+   "kernlauf: C: keine Fingerabdruck-Abweichung an den gebauten Figuren (studio/pruefung.py)"
   ],
   "Gegenprobe: Stufe deutlich baut anders": [
    "umgebung: Gegenprobe: Stufe deutlich baut etwas anderes als voll: dorfstrasse_nacht",
@@ -506,6 +705,15 @@
   "Messwerkzeug: Grundlage": [
    "abstand: Abstand: Monster erst ab Bild 31 erschienen -> nur die gemeinsamen 30 Bilder zaehlen",
    "abstand: Abgleich: SOLL aus der Vermessung: 2 Einstellungen (Push-in, kein Zoom), 1 Sprung"
+  ],
+  "Projektordner unveraendert": [
+   "kernlauf: A: keine Datei des Projekts ausserhalb von ausgabe/kern veraendert (25 Dateien verglichen)",
+   "kernlauf: C: keine Datei des Projekts ausserhalb von ausgabe/kern veraendert (30 Dateien verglichen)"
+  ],
+  "Regelverzeichnis vollstaendig": [
+   "kern: alle 26 Regeln der Bildanalyse (Regelstand a12) stehen im Regelverzeichnis",
+   "kern: jede Regel, die ein Modul des Kerns meldet (34), steht im Regelverzeichnis",
+   "kern: jede Regel nennt ein System (A–I, Q) und ein Kriterium der Qualitaetsmatrix"
   ],
   "Schauplatz-Fingerabdruck = Stand vor Auftrag 11": [
    "umgebung: Schauplatz unveraendert: dorfstrasse_nacht Stufe True",
@@ -552,6 +760,41 @@
    "a10demo: ausgabe/bericht.json gleich bis auf das Feld 'projekt'",
    "a10demo: Storyboard: 12 Bilder Pixel fuer Pixel gleich"
   ],
+  "altformat: Herkunft der Entscheidungen": [
+   "kern: Herkunft: Gehrichtung ist eine ANNAHME, die Art 'gehen' stammt aus dem TEXT",
+   "kern: Herkunft: Ort 'Gasse' stammt aus dem Text, Outfit ist eine Annahme, Kamerabewegung folgt dem Stil",
+   "kern: von Hand geschriebenes Drehbuch: alles daraus ist 'vorgabe' (keine Annahme, kein 'text')",
+   "kern: Kameraangabe im Drehbuch -> Herkunft 'vorgabe' fuer Groesse und Ziel dieser Einstellung"
+  ],
+  "altformat: verlustfrei": [
+   "kern: demo_automatik: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "kern: test_a_rennen: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "kern: test_b_wetter: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "kern: test_c_zwei_monster: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "kern: test_kette: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "kern: test_kette_deutlich: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)"
+  ],
+  "animation.auftritt_fehlt": [
+   "kern: Monster erscheint und stampft im selben Satz -> kein animation.auftritt_fehlt",
+   "kern: Monster erscheint ohne Fortbewegung -> animation.auftritt_fehlt (Hinweis)"
+  ],
+  "befund.urteil": [
+   "kern: Urteil: keine Befunde -> bestanden",
+   "kern: Urteil: nur Hinweise -> bestanden mit Hinweisen",
+   "kern: Urteil: ein Fehler -> nicht bestanden, auch neben 20 Hinweisen",
+   "kern: Urteil: ein behobener Fehler zaehlt nicht mehr"
+  ],
+  "bewegung.richtung": [
+   "kern: Gehrichtung (eine Annahme) umgekehrt gebaut -> bewegung.richtung als HINWEIS: zulaessig, aber nicht protokolliert",
+   "kern: Gehrichtung aus einer VORGABE umgekehrt gebaut -> bewegung.richtung als FEHLER"
+  ],
+  "bewegung.weg": [
+   "kern: Rennen: gebauter Weg 12% des natuerlichen Wegs -> bewegung.weg (fehler)",
+   "kern: Rennen: gebauter Weg 49% des natuerlichen Wegs -> bewegung.weg (fehler)",
+   "kern: Rennen: gebauter Weg 51% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "kern: Rennen: gebauter Weg 79% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "kern: Rennen: gebauter Weg 81% des natuerlichen Wegs -> kein Befund (ueber der Grenze 80 %)"
+  ],
   "figurenabstand": [
    "abstand: Abstand: zwei Figuren 2 m auseinander -> bestanden, keine Deckung",
    "abstand: Abstand: breites Monster (Arme, Rute) 0,9 m neben dem Kind, Kaesten ueberdecken sich ganz -> Hinweis 'beruehren sich', kein FEHLER (die Koerperkerne sind getrennt)",
@@ -562,9 +805,47 @@
    "abstand: Abstand: zweite Figur ausserhalb des Bildes -> kein Paar, bestanden",
    "abstand: Abstand, echte Daten: Geschichte C (Krampus haelt 0,9 m Abstand, sein Arm liegt ueber dem Kind; beide Monster 0,94 m auseinander) -> zwei Hinweise, kein FEHLER"
   ],
+  "geschichte.absicht": [
+   "kern: 'wollte rennen' mit ausgeloester Handlung -> geschichte.absicht",
+   "kern: Grenzfall: 'wollte' ohne ausgeloeste Handlung -> kein geschichte.absicht"
+  ],
+  "geschichte.hauptwort_ungenutzt": [
+   "kern: 'Dichter Nebel zog auf' -> geschichte.hauptwort_ungenutzt (Nebel)",
+   "kern: Grenzfall (bekannte Grenze): Hauptwort am Satzanfang ist nicht entscheidbar -> nur Hinweis geschichte.inhalt_ungenutzt"
+  ],
+  "geschichte.ortsangabe": [
+   "kern: 'auf den Brunnen' -> geschichte.ortsangabe (Hinweis)",
+   "kern: 'durch die Gasse' (Hauptwort als Ort belegt) -> keine Ortsmeldung"
+  ],
+  "geschichte.raumbezug": [
+   "kern: 'Hinter ihm' -> geschichte.raumbezug",
+   "kern: 'neben dem Krampus' (Hauptwort ist eine Figur) -> geschichte.raumbezug",
+   "kern: Grenzfall: 'vor Angst' (Hauptwort als Gefuehl belegt) -> keine Raum- oder Ortsmeldung"
+  ],
+  "geschichte.richtung": [
+   "kern: 'nach links' -> geschichte.richtung",
+   "kern: Grenzfall: 'wich zurück' ist als Ganzes belegt -> keine Richtungsmeldung"
+  ],
   "geschichte: Reihenfolge der Aktionen": [
    "automatik: 'erschrak und rannte davon': erst Erschrecken, dann Rennen",
    "automatik: 'stampfte ... und bruellte': Krampus bewegt sich und bruellt"
+  ],
+  "kamera.bewegung": [
+   "kern: Push-in geplant, statisch gebaut -> kamera.bewegung (FEHLER)",
+   "kern: Push-in 30 % zu schnell gebaut -> kamera.bewegung (Hinweis)",
+   "kern: Grenzfall: Push-in 10 % zu schnell (Toleranz 20 %) -> kein Befund"
+  ],
+  "kamera.umgebungssatz": [
+   "kern: Satz ohne Figurenhandlung, Einstellung halbnah auf die Figur -> kamera.umgebungssatz",
+   "kern: Grenzfall: derselbe Satz als erster Beat (Totale) -> kein kamera.umgebungssatz"
+  ],
+  "kamera.ziel_handelt_nicht": [
+   "kern: Einstellung zielt auf den Krampus, es handelt nur das Kind -> kamera.ziel_handelt_nicht",
+   "kern: Einstellung zielt auf die handelnde Figur -> kein kamera.ziel_handelt_nicht"
+  ],
+  "kamera.ziel_unsichtbar": [
+   "kern: Zielfigur (krampus) in 60 % der Einstellung nicht im Bild -> kamera.ziel_unsichtbar (FEHLER)",
+   "kern: Grenzfall: Zielfigur in 40 % der Einstellung nicht im Bild -> kein kamera.ziel_unsichtbar"
   ],
   "kamera_abgleich": [
    "abstand: Abgleich: Messung trifft alles -> stimmt ueberein",
@@ -577,10 +858,32 @@
    "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a11 -> {'ohne_messwert': 2, 'uebersehen': 1, 'falsch': 1}",
    "abstand: Abgleich, echte Daten: Testsequenz, Messbericht a12 -> {'ohne_messwert': 0, 'uebersehen': 0, 'falsch': 1}, alle Einstellungen passen"
   ],
+  "kein Rendern im Entwicklungslauf": [
+   "kernlauf: A: nichts gerendert und kein Ton gemischt (keine Bild-, Video- oder Tondatei im Ausgabeordner)",
+   "kernlauf: C: nichts gerendert und kein Ton gemischt (keine Bild-, Video- oder Tondatei im Ausgabeordner)"
+  ],
   "mimik: Formschluessel, Augen unberuehrt": [
    "09: Mittagsfrau: Mimik grinsen, fauchen, starren angelegt, kein Augenteil veraendert",
    "09: Krampus: Mimik zorn, bruellen, lauern, schnauben angelegt, kein Augenteil veraendert",
    "09: Nachtkrapp: Mimik zorn, lauern, straeuben angelegt, kein Augenteil veraendert"
+  ],
+  "modell.bildluecke": [
+   "kern: Beat beginnt 3 Bilder zu spaet -> modell.bildluecke",
+   "kern: Einstellungen enden ein Bild vor der Szene -> modell.bildluecke",
+   "kern: Grenzfall: letzte Einstellung genau ein Bild lang -> keine Bildluecke"
+  ],
+  "modell.json des echten Laufs": [
+   "kernlauf: A: das geschriebene Modell ist gueltig, enthaelt Soll-Ist-Werte und alle Befunde; jede Regel steht im Verzeichnis",
+   "kernlauf: C: das geschriebene Modell ist gueltig, enthaelt Soll-Ist-Werte und alle Befunde; jede Regel steht im Verzeichnis"
+  ],
+  "modell.pruefe: gueltiges Modell": [
+   "kern: Modell aus einer Geschichte: keine Befunde",
+   "kern: demo_automatik: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "kern: test_a_rennen: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "kern: test_b_wetter: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "kern: test_c_zwei_monster: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "kern: test_kette: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "kern: test_kette_deutlich: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft"
   ],
   "monsterbewegung: Geste gebaut": [
    "09: Mittagsfrau: neue Bewegung Sichelschwung gebaut",
@@ -593,6 +896,10 @@
    "09: Nachtkrapp: neue Bewegung Fluegelschlag gebaut",
    "09: Nachtkrapp: neue Bewegung Kopf_schief gebaut",
    "09: Nachtkrapp: neue Bewegung Trippeln gebaut"
+  ],
+  "neue Steuerung baut dasselbe wie die alte Kette": [
+   "kernlauf: A: Bildanalyse der gebauten Szenen = eingecheckte Bildanalyse der alten Kette (3 Fehler, 6 Hinweise, jeder Fund gleich)",
+   "kernlauf: C: Bildanalyse der gebauten Szenen = eingecheckte Bildanalyse der alten Kette (0 Fehler, 14 Hinweise, jeder Fund gleich)"
   ],
   "neuer Gang haelt Grenze: eintauchen": [
    "gang: kind_natur_anlauf_stopp_rechts: eintauchen_cm <= 0.3",
@@ -628,6 +935,13 @@
    "gang: kind_natur_nur_stopp: schweben_cm <= 0.5",
    "gang: krampus_natur_links: schweben_cm <= 0.5",
    "gang: krampus_natur_rechts: schweben_cm <= 0.5"
+  ],
+  "planung.plane = eingecheckter Plan": [
+   "kern: test_a_rennen: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "kern: test_b_wetter: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "kern: test_c_zwei_monster: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "kern: test_kette: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "kern: test_kette_deutlich: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan"
   ],
   "planung: Anteile der Kamerabewegung": [
    "automatik: STYLE_001: Kamerabewegungen nahe am Stil (hoechstens 0,10 daneben)",
@@ -666,6 +980,23 @@
    "kette: Zeitplan: jeder Satz beginnt im Bild seines gemessenen Anfangs (bildgenau)",
    "kette: Zeitplan: Plan so lang wie die Stimme (hoechstens 1 Bild)"
   ],
+  "protokoll.gesamturteil": [
+   "kern: alle Schritte bestanden, Freigabe erteilt -> 'technisch bestanden – menschliche Abnahme ausstehend'; das Protokoll kennt kein 'fertig' oder 'freigegeben'",
+   "kern: Gesamturteil: Reihenfolge der Strenge (nicht bestanden vor unvollstaendig vor technisch bestanden)"
+  ],
+  "protokoll.gesamturteil am echten Lauf": [
+   "kernlauf: A: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet",
+   "kernlauf: C: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet"
+  ],
+  "raum.plaetze": [
+   "kern: ein Monster in der Szene -> kein raum.plaetze",
+   "kern: zwei Monster in einer Szene -> raum.plaetze (FEHLER)",
+   "kern: Grenzfall: zwei Monster in ZWEI Szenen -> kein raum.plaetze"
+  ],
+  "regie.einstellung_kurz": [
+   "kern: Einstellung von 14 Bildern (0.47 s) -> regie.einstellung_kurz",
+   "kern: Einstellung von 15 Bildern (0.50 s) -> kein Befund (Grenzfall genau 0,5 s)"
+  ],
   "selbstkorrektur: Falle": [
    "korrektur: Falle: der Versuch, der die Nebenfigur anschneidet, wird zurueckgenommen",
    "korrektur: Falle: kein Stand wird zweimal gebaut (kein Pendeln)",
@@ -697,6 +1028,15 @@
    "korrektur: unloesbar: gemeldet als 'nicht automatisch loesbar' mit Grund",
    "korrektur: unloesbar: hoechstens 3 Versuche, Lauf endet von selbst",
    "korrektur: unloesbar: Befund bleibt im Bericht stehen (nicht verdeckt)"
+  ],
+  "steuerung: Produktionssperre am echten Lauf": [
+   "kernlauf: A: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'",
+   "kernlauf: C: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'"
+  ],
+  "steuerung: fehlendes Modul": [
+   "kern: Schritt ohne Funktion: Stand 'fehlt' -> 'nicht vorhanden' (6), sonst 'nicht ausgefuehrt' (13); Gesamturteil 'unvollstaendig'",
+   "kern: heutige Schritt-Tabelle: das Modul fuer Schritt 6 (Positionen planen) fehlt – auch wenn seine Pruefung nichts findet, ist der Zustand 'nicht vorhanden' und das Gesamturteil 'unvollstaendig'",
+   "kern: findet die Pruefung von Schritt 6 einen Fehler, ist der Zustand 'nicht bestanden' (der Fehler geht nicht im 'nicht vorhanden' unter)"
   ],
   "stilprofil: Dateien bleiben": [
    "stile: Aendern im Speicher veraendert keine Stildatei (auch folklore_horror.json nicht)",
@@ -826,6 +1166,17 @@
     "05"
    ]
   },
+  "Erfolgsmeldung trotz Fehler": {
+   "regeln": [
+    "befund.urteil",
+    "protokoll.gesamturteil am echten Lauf",
+    "steuerung: Rendern nur fehlerfrei"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
+   ]
+  },
   "Figur verzerrt": {
    "regeln": [
     "pruefung.figuren: Proportion Beine",
@@ -833,6 +1184,36 @@
    ],
    "suiten": [
     "05"
+   ]
+  },
+  "Figuren falsch angeordnet": {
+   "regeln": [
+    "geschichte.raumbezug",
+    "geschichte.raumbezug am echten Lauf"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
+   ]
+  },
+  "Figuren stehen ineinander": {
+   "regeln": [
+    "figurenabstand",
+    "raum.ineinander / raum.beruehrung"
+   ],
+   "suiten": [
+    "abstand",
+    "kern"
+   ]
+  },
+  "Film ohne Freigabe gerendert": {
+   "regeln": [
+    "steuerung: Produktionssperre",
+    "steuerung: Produktionssperre am echten Lauf"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
    ]
   },
   "Fuss rutscht": {
@@ -843,6 +1224,15 @@
    ],
    "suiten": [
     "pw"
+   ]
+  },
+  "Geschichte verfaelscht": {
+   "regeln": [
+    "modell.aendere: Text geschuetzt",
+    "modell.text_ueberschrieben"
+   ],
+   "suiten": [
+    "kern"
    ]
   },
   "Kopf unter dem Untertitel": {
@@ -879,6 +1269,16 @@
     "korrektur"
    ]
   },
+  "Laufen auf der Stelle": {
+   "regeln": [
+    "bewegung.weg",
+    "bewegung.weg am echten Bau"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
+   ]
+  },
   "Objekt oder Figur schwebt": {
    "regeln": [
     "pruefung.monster: Schweben",
@@ -888,6 +1288,35 @@
    "suiten": [
     "05",
     "pw"
+   ]
+  },
+  "Richtung angenommen statt gelesen": {
+   "regeln": [
+    "geschichte.richtung",
+    "geschichte.richtung am echten Lauf"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
+   ]
+  },
+  "Richtung still geaendert": {
+   "regeln": [
+    "bewegung.richtung",
+    "bewegung.richtung am echten Bau"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
+   ]
+  },
+  "Schritt laeuft ohne Vorgaenger": {
+   "regeln": [
+    "steuerung: Abhaengigkeiten",
+    "steuerung: hartes Tor"
+   ],
+   "suiten": [
+    "kern"
    ]
   },
   "Stil unbekannt": {
@@ -907,6 +1336,16 @@
    ],
    "suiten": [
     "kette"
+   ]
+  },
+  "zwei Figuren am selben Platz": {
+   "regeln": [
+    "raum.plaetze",
+    "raum.plaetze am echten Lauf"
+   ],
+   "suiten": [
+    "kern",
+    "kernlauf"
    ]
   }
  },
@@ -3896,6 +4335,1126 @@
    "art": "erkennt_fehler",
    "regel": "kamera_abgleich",
    "fehlerart": "Kameramessung weicht von der gebauten Kamera ab"
+  },
+  {
+   "suite": "kern",
+   "test": "Modell aus einer Geschichte: keine Befunde",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "falsches Format -> modell.format",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.format",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "Rolle der Szene nicht angelegt -> modell.verweis",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.verweis",
+   "fehlerart": "Verweis ins Leere"
+  },
+  {
+   "suite": "kern",
+   "test": "Beat beginnt 3 Bilder zu spaet -> modell.bildluecke",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.bildluecke",
+   "fehlerart": "Luecke im Bildbereich"
+  },
+  {
+   "suite": "kern",
+   "test": "Einstellungen enden ein Bild vor der Szene -> modell.bildluecke",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.bildluecke",
+   "fehlerart": "Luecke im Bildbereich"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: letzte Einstellung genau ein Bild lang -> keine Bildluecke",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.bildluecke",
+   "fehlerart": "Luecke im Bildbereich"
+  },
+  {
+   "suite": "kern",
+   "test": "Satz der Geschichte in keinem Beat -> modell.satz_ohne_beat",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.satz_ohne_beat",
+   "fehlerart": "Inhalt der Geschichte fehlt"
+  },
+  {
+   "suite": "kern",
+   "test": "zwei Beats mit demselben Satz -> modell.satz_doppelt (und der andere fehlt)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.satz_doppelt",
+   "fehlerart": "Inhalt der Geschichte doppelt"
+  },
+  {
+   "suite": "kern",
+   "test": "Herkunft: Gehrichtung ist eine ANNAHME, die Art 'gehen' stammt aus dem TEXT",
+   "ok": true,
+   "art": "logik",
+   "regel": "altformat: Herkunft der Entscheidungen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Herkunft: Ort 'Gasse' stammt aus dem Text, Outfit ist eine Annahme, Kamerabewegung folgt dem Stil",
+   "ok": true,
+   "art": "logik",
+   "regel": "altformat: Herkunft der Entscheidungen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Richtung direkt im Modell geaendert (am Register vorbei) -> modell.stille_aenderung",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.stille_aenderung",
+   "fehlerart": "Entscheidung still ueberschrieben"
+  },
+  {
+   "suite": "kern",
+   "test": "Bewegung ohne Eintrag im Register -> modell.entscheidung_fehlt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.entscheidung_fehlt",
+   "fehlerart": "Entscheidung ohne Begruendung"
+  },
+  {
+   "suite": "kern",
+   "test": "aendere() auf eine Annahme: Wert geaendert, alter Eintrag bleibt, neuer nennt Modul und Grund, keine Befunde",
+   "ok": true,
+   "art": "funktion",
+   "regel": "modell.aendere: Annahme aenderbar",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "aendere() auf eine Entscheidung aus dem Text: abgelehnt (Gesperrt), Modell unveraendert",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.aendere: Text geschuetzt",
+   "fehlerart": "Geschichte verfaelscht"
+  },
+  {
+   "suite": "kern",
+   "test": "Text-Entscheidung von Hand im Register ersetzt -> modell.text_ueberschrieben",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.text_ueberschrieben",
+   "fehlerart": "Geschichte verfaelscht"
+  },
+  {
+   "suite": "kern",
+   "test": "von Hand geschriebenes Drehbuch: alles daraus ist 'vorgabe' (keine Annahme, kein 'text')",
+   "ok": true,
+   "art": "logik",
+   "regel": "altformat: Herkunft der Entscheidungen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Richtung aus einer Vorgabe ist geschuetzt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "modell.aendere: Vorgabe geschuetzt",
+   "fehlerart": "Vorgabe ueberschrieben"
+  },
+  {
+   "suite": "kern",
+   "test": "Kameraangabe im Drehbuch -> Herkunft 'vorgabe' fuer Groesse und Ziel dieser Einstellung",
+   "ok": true,
+   "art": "logik",
+   "regel": "altformat: Herkunft der Entscheidungen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Pfade: hole/setze ueber Kennungen, unbekannte Kennung -> KeyError",
+   "ok": true,
+   "art": "logik",
+   "regel": "modell: Pfade",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "demo_automatik: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "altformat: verlustfrei",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "demo_automatik: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "test_a_rennen: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "planung.plane = eingecheckter Plan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_a_rennen: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "altformat: verlustfrei",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_a_rennen: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "test_b_wetter: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "planung.plane = eingecheckter Plan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_b_wetter: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "altformat: verlustfrei",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_b_wetter: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "test_c_zwei_monster: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "planung.plane = eingecheckter Plan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_c_zwei_monster: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "altformat: verlustfrei",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_c_zwei_monster: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "test_kette: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "planung.plane = eingecheckter Plan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_kette: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "altformat: verlustfrei",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_kette: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "test_kette_deutlich: Planung aus Drehbuch und Stimme ergibt den eingecheckten Plan",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "planung.plane = eingecheckter Plan",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_kette_deutlich: hin und zurueck verlustfrei (drehbuch/1 und plan/1 identisch, Reihenfolge der Felder gleich)",
+   "ok": true,
+   "art": "daten",
+   "regel": "altformat: verlustfrei",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "test_kette_deutlich: Modell aus dem Bestand hat keine Befunde, jede Entscheidung hat eine Herkunft",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "modell.pruefe: gueltiges Modell",
+   "fehlerart": "Modell fehlerhaft"
+  },
+  {
+   "suite": "kern",
+   "test": "vollstaendig umgesetzter Text: keine Befunde, Abdeckung 100 %",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "abdeckung: alles belegt",
+   "fehlerart": "Inhalt uebergangen"
+  },
+  {
+   "suite": "kern",
+   "test": "'rannte nicht davon' -> geschichte.verneinung (der Film liesse ihn rennen)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.verneinung",
+   "fehlerart": "Verneinung uebergangen"
+  },
+  {
+   "suite": "kern",
+   "test": "'wollte rennen' mit ausgeloester Handlung -> geschichte.absicht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.absicht",
+   "fehlerart": "Absicht als Tatsache gezeigt"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: 'wollte' ohne ausgeloeste Handlung -> kein geschichte.absicht",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "geschichte.absicht",
+   "fehlerart": "Absicht als Tatsache gezeigt"
+  },
+  {
+   "suite": "kern",
+   "test": "'Bevor ...' -> geschichte.reihenfolge",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.reihenfolge",
+   "fehlerart": "Reihenfolge vertauscht"
+  },
+  {
+   "suite": "kern",
+   "test": "'nach links' -> geschichte.richtung",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.richtung",
+   "fehlerart": "Richtung angenommen statt gelesen"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: 'wich zurück' ist als Ganzes belegt -> keine Richtungsmeldung",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "geschichte.richtung",
+   "fehlerart": "Richtung angenommen statt gelesen"
+  },
+  {
+   "suite": "kern",
+   "test": "'Hinter ihm' -> geschichte.raumbezug",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.raumbezug",
+   "fehlerart": "Figuren falsch angeordnet"
+  },
+  {
+   "suite": "kern",
+   "test": "'neben dem Krampus' (Hauptwort ist eine Figur) -> geschichte.raumbezug",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.raumbezug",
+   "fehlerart": "Figuren falsch angeordnet"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: 'vor Angst' (Hauptwort als Gefuehl belegt) -> keine Raum- oder Ortsmeldung",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "geschichte.raumbezug",
+   "fehlerart": "Figuren falsch angeordnet"
+  },
+  {
+   "suite": "kern",
+   "test": "'auf den Brunnen' -> geschichte.ortsangabe (Hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.ortsangabe",
+   "fehlerart": "Ortsangabe uebergangen"
+  },
+  {
+   "suite": "kern",
+   "test": "'durch die Gasse' (Hauptwort als Ort belegt) -> keine Ortsmeldung",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "geschichte.ortsangabe",
+   "fehlerart": "Ortsangabe uebergangen"
+  },
+  {
+   "suite": "kern",
+   "test": "'Dichter Nebel zog auf' -> geschichte.hauptwort_ungenutzt (Nebel)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.hauptwort_ungenutzt",
+   "fehlerart": "Wesen, Gegenstand oder Ereignis fehlt im Film"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall (bekannte Grenze): Hauptwort am Satzanfang ist nicht entscheidbar -> nur Hinweis geschichte.inhalt_ungenutzt",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "geschichte.hauptwort_ungenutzt",
+   "fehlerart": "Wesen, Gegenstand oder Ereignis fehlt im Film"
+  },
+  {
+   "suite": "kern",
+   "test": "'Plötzlich' -> geschichte.zeitangabe (Hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.zeitangabe",
+   "fehlerart": "Zeitangabe uebergangen"
+  },
+  {
+   "suite": "kern",
+   "test": "'Es war still.' -> geschichte.satz_ohne_wirkung",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.satz_ohne_wirkung",
+   "fehlerart": "Satz ohne Bild und Ton"
+  },
+  {
+   "suite": "kern",
+   "test": "Beispiel aus dem Master-Auftrag: 'hervor', 'links', 'davon' und 'Kind' werden als nicht verstanden gemeldet, 'hinter dem Haus' als Ortsangabe",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "abdeckung: Beispiel aus dem Auftrag",
+   "fehlerart": "Geschichte nicht vollstaendig verstanden"
+  },
+  {
+   "suite": "kern",
+   "test": "Kennzahl: Anteil der Inhaltswoerter mit Wirkung liegt fuer dieses Beispiel bei 50 % (5 von 10)",
+   "ok": true,
+   "art": "logik",
+   "regel": "abdeckung: Kennzahl",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "die Befunde nennen Satz und Szene",
+   "ok": true,
+   "art": "logik",
+   "regel": "abdeckung: Ortsangabe im Befund",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "ein Monster in der Szene -> kein raum.plaetze",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "raum.plaetze",
+   "fehlerart": "zwei Figuren am selben Platz"
+  },
+  {
+   "suite": "kern",
+   "test": "zwei Monster in einer Szene -> raum.plaetze (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "raum.plaetze",
+   "fehlerart": "zwei Figuren am selben Platz"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: zwei Monster in ZWEI Szenen -> kein raum.plaetze",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "raum.plaetze",
+   "fehlerart": "zwei Figuren am selben Platz"
+  },
+  {
+   "suite": "kern",
+   "test": "Monster erscheint und stampft im selben Satz -> kein animation.auftritt_fehlt",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "animation.auftritt_fehlt",
+   "fehlerart": "Figur wird nur eingeblendet"
+  },
+  {
+   "suite": "kern",
+   "test": "Monster erscheint ohne Fortbewegung -> animation.auftritt_fehlt (Hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "animation.auftritt_fehlt",
+   "fehlerart": "Figur wird nur eingeblendet"
+  },
+  {
+   "suite": "kern",
+   "test": "Satz ohne Figurenhandlung, Einstellung halbnah auf die Figur -> kamera.umgebungssatz",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera.umgebungssatz",
+   "fehlerart": "Kamera zeigt nicht, wovon der Satz handelt"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: derselbe Satz als erster Beat (Totale) -> kein kamera.umgebungssatz",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera.umgebungssatz",
+   "fehlerart": "Kamera zeigt nicht, wovon der Satz handelt"
+  },
+  {
+   "suite": "kern",
+   "test": "Einstellung zielt auf den Krampus, es handelt nur das Kind -> kamera.ziel_handelt_nicht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera.ziel_handelt_nicht",
+   "fehlerart": "Kamera zeigt die falsche Figur"
+  },
+  {
+   "suite": "kern",
+   "test": "Einstellung zielt auf die handelnde Figur -> kein kamera.ziel_handelt_nicht",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera.ziel_handelt_nicht",
+   "fehlerart": "Kamera zeigt die falsche Figur"
+  },
+  {
+   "suite": "kern",
+   "test": "Einstellung von 14 Bildern (0.47 s) -> regie.einstellung_kurz",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "regie.einstellung_kurz",
+   "fehlerart": "Einstellung zu kurz"
+  },
+  {
+   "suite": "kern",
+   "test": "Einstellung von 15 Bildern (0.50 s) -> kein Befund (Grenzfall genau 0,5 s)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "regie.einstellung_kurz",
+   "fehlerart": "Einstellung zu kurz"
+  },
+  {
+   "suite": "kern",
+   "test": "alles gebaut wie geplant -> keine Befunde",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "sollist: Plan = Bau",
+   "fehlerart": "Bau weicht vom Plan ab"
+  },
+  {
+   "suite": "kern",
+   "test": "Rennen geplant, gebauter Weg 2 cm -> bewegung.fehlt (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.fehlt",
+   "fehlerart": "Bewegung nicht ausgefuehrt"
+  },
+  {
+   "suite": "kern",
+   "test": "Rennen: gebauter Weg 12% des natuerlichen Wegs -> bewegung.weg (fehler)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.weg",
+   "fehlerart": "Laufen auf der Stelle"
+  },
+  {
+   "suite": "kern",
+   "test": "Rennen: gebauter Weg 49% des natuerlichen Wegs -> bewegung.weg (fehler)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.weg",
+   "fehlerart": "Laufen auf der Stelle"
+  },
+  {
+   "suite": "kern",
+   "test": "Rennen: gebauter Weg 51% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.weg",
+   "fehlerart": "Laufen auf der Stelle"
+  },
+  {
+   "suite": "kern",
+   "test": "Rennen: gebauter Weg 79% des natuerlichen Wegs -> bewegung.weg (hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.weg",
+   "fehlerart": "Laufen auf der Stelle"
+  },
+  {
+   "suite": "kern",
+   "test": "Rennen: gebauter Weg 81% des natuerlichen Wegs -> kein Befund (ueber der Grenze 80 %)",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "bewegung.weg",
+   "fehlerart": "Laufen auf der Stelle"
+  },
+  {
+   "suite": "kern",
+   "test": "Gehrichtung (eine Annahme) umgekehrt gebaut -> bewegung.richtung als HINWEIS: zulaessig, aber nicht protokolliert",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.richtung",
+   "fehlerart": "Richtung still geaendert"
+  },
+  {
+   "suite": "kern",
+   "test": "Gehrichtung aus einer VORGABE umgekehrt gebaut -> bewegung.richtung als FEHLER",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.richtung",
+   "fehlerart": "Richtung gegen Text oder Vorgabe"
+  },
+  {
+   "suite": "kern",
+   "test": "Push-in geplant, statisch gebaut -> kamera.bewegung (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera.bewegung",
+   "fehlerart": "Kamerabewegung nicht umgesetzt"
+  },
+  {
+   "suite": "kern",
+   "test": "Push-in 30 % zu schnell gebaut -> kamera.bewegung (Hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera.bewegung",
+   "fehlerart": "Kameratempo weicht ab"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: Push-in 10 % zu schnell (Toleranz 20 %) -> kein Befund",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera.bewegung",
+   "fehlerart": "Kameratempo weicht ab"
+  },
+  {
+   "suite": "kern",
+   "test": "Zielfigur (krampus) in 60 % der Einstellung nicht im Bild -> kamera.ziel_unsichtbar (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera.ziel_unsichtbar",
+   "fehlerart": "Zielfigur nicht im Bild"
+  },
+  {
+   "suite": "kern",
+   "test": "Grenzfall: Zielfigur in 40 % der Einstellung nicht im Bild -> kein kamera.ziel_unsichtbar",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera.ziel_unsichtbar",
+   "fehlerart": "Zielfigur nicht im Bild"
+  },
+  {
+   "suite": "kern",
+   "test": "das Kind rennt ausserhalb des Bildes -> kamera.handlung_unsichtbar",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kamera.handlung_unsichtbar",
+   "fehlerart": "Handlung nicht zu sehen"
+  },
+  {
+   "suite": "kern",
+   "test": "Rolle nicht gebaut -> figur.fehlt (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "figur.fehlt",
+   "fehlerart": "Figur fehlt"
+  },
+  {
+   "suite": "kern",
+   "test": "geplanter Ton 'stampfen' fehlt im gebauten Tonplan -> ton.geplant_fehlt (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "ton.geplant_fehlt",
+   "fehlerart": "Geraeusch fehlt"
+  },
+  {
+   "suite": "kern",
+   "test": "Fortbewegung ohne gemessenen Schritt-Ton -> ton.schritte_fehlen (Hinweis)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "ton.schritte_fehlen",
+   "fehlerart": "Schritt ohne Geraeusch"
+  },
+  {
+   "suite": "kern",
+   "test": "Soll und Ist stehen danach im Modell (Weg, natuerlicher Weg, Richtung, Platz bis zum Buehnenrand)",
+   "ok": true,
+   "art": "logik",
+   "regel": "sollist: Ist-Werte im Modell",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Figurenabstand: FEHLER -> raum.ineinander, Hinweis -> raum.beruehrung, ok -> nichts; Rollen statt Rig-Namen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "raum.ineinander / raum.beruehrung",
+   "fehlerart": "Figuren stehen ineinander"
+  },
+  {
+   "suite": "kern",
+   "test": "Urteil: keine Befunde -> bestanden",
+   "ok": true,
+   "art": "logik",
+   "regel": "befund.urteil",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Urteil: nur Hinweise -> bestanden mit Hinweisen",
+   "ok": true,
+   "art": "logik",
+   "regel": "befund.urteil",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Urteil: ein Fehler -> nicht bestanden, auch neben 20 Hinweisen",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "befund.urteil",
+   "fehlerart": "Erfolgsmeldung trotz Fehler"
+  },
+  {
+   "suite": "kern",
+   "test": "Urteil: ein behobener Fehler zaehlt nicht mehr",
+   "ok": true,
+   "art": "logik",
+   "regel": "befund.urteil",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "unbekannte Regel wird nicht verschluckt -> kern.regel_unbekannt (FEHLER)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kern.regel_unbekannt",
+   "fehlerart": "Regel ohne Einordnung"
+  },
+  {
+   "suite": "kern",
+   "test": "Kennungen fortlaufend ab dem Startwert",
+   "ok": true,
+   "art": "logik",
+   "regel": "befund.einordnen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "unbekannte Stufe wird abgelehnt",
+   "ok": true,
+   "art": "logik",
+   "regel": "befund.neu",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "studio/drehbuch.pruefe: fehler -> drehbuch.fehler, warnung -> drehbuch.warnung (Hinweis)",
+   "ok": true,
+   "art": "daten",
+   "regel": "befund.aus_drehbuch",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "studio/pruefung: Fingerabdruck -> figur.fingerabdruck, sonst szene.fehler; Warnungen gehen NICHT verloren (szene.warnung)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "befund.aus_szenenpruefung",
+   "fehlerart": "Aussehen veraendert / Warnung verschluckt"
+  },
+  {
+   "suite": "kern",
+   "test": "qa/videoanalyse.py (echte Datei, Geschichte A): gleiche Zahl an Fehlern und Hinweisen, alle Regeln bekannt, Rollen statt Rig-Namen",
+   "ok": true,
+   "art": "daten",
+   "regel": "befund.aus_videoanalyse",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "alle 26 Regeln der Bildanalyse (Regelstand a12) stehen im Regelverzeichnis",
+   "ok": true,
+   "art": "daten",
+   "regel": "Regelverzeichnis vollstaendig",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "20 Schritte, fortlaufend nummeriert, jeder haengt nur von frueheren ab",
+   "ok": true,
+   "art": "logik",
+   "regel": "steuerung.SCHRITTE",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "alle Schritte bestanden, Freigabe erteilt -> 'technisch bestanden – menschliche Abnahme ausstehend'; das Protokoll kennt kein 'fertig' oder 'freigegeben'",
+   "ok": true,
+   "art": "funktion",
+   "regel": "protokoll.gesamturteil",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "nur Hinweise -> Schritte 'bestanden mit Hinweisen', Gesamturteil nicht schlechter, Rendern nicht gesperrt",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "steuerung: Hinweise sperren nicht",
+   "fehlerart": "Fehlalarm sperrt die Produktion"
+  },
+  {
+   "suite": "kern",
+   "test": "Fehler in einem WEICHEN Schritt (2): Gesamturteil 'nicht bestanden', die Schritte 3–13 laufen weiter, Rendern (14) und Export (19) sind GESPERRT – trotz Freigabe",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Rendern nur fehlerfrei",
+   "fehlerart": "Erfolgsmeldung trotz Fehler"
+  },
+  {
+   "suite": "kern",
+   "test": "was auf das gesperrte Rendern folgt (15–18), laeuft nicht; der Bericht (20) entsteht trotzdem",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Abhaengigkeiten",
+   "fehlerart": "Schritt laeuft ohne Vorgaenger"
+  },
+  {
+   "suite": "kern",
+   "test": "Fehler in einem HARTEN Schritt (4): alles, was davon abhaengt (5–12), laeuft nicht",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: hartes Tor",
+   "fehlerart": "Schritt laeuft ohne Vorgaenger"
+  },
+  {
+   "suite": "kern",
+   "test": "ein Schritt bricht mit einem Programmfehler ab: 'nicht bestanden' mit kern.schritt_abgebrochen, der Lauf geht weiter, das Urteil ist 'nicht bestanden'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "kern.schritt_abgebrochen",
+   "fehlerart": "Abbruch bleibt unbemerkt"
+  },
+  {
+   "suite": "kern",
+   "test": "ohne Freigabe: Rendern und Export 'gesperrt' (Produktionssperre), Gesamturteil 'unvollstaendig' – nicht 'bestanden'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Produktionssperre",
+   "fehlerart": "Film ohne Freigabe gerendert"
+  },
+  {
+   "suite": "kern",
+   "test": "Schritt ohne Funktion: Stand 'fehlt' -> 'nicht vorhanden' (6), sonst 'nicht ausgefuehrt' (13); Gesamturteil 'unvollstaendig'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: fehlendes Modul",
+   "fehlerart": "fehlendes Modul gilt als bestanden"
+  },
+  {
+   "suite": "kern",
+   "test": "heutige Schritt-Tabelle: das Modul fuer Schritt 6 (Positionen planen) fehlt – auch wenn seine Pruefung nichts findet, ist der Zustand 'nicht vorhanden' und das Gesamturteil 'unvollstaendig'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: fehlendes Modul",
+   "fehlerart": "fehlendes Modul gilt als bestanden"
+  },
+  {
+   "suite": "kern",
+   "test": "findet die Pruefung von Schritt 6 einen Fehler, ist der Zustand 'nicht bestanden' (der Fehler geht nicht im 'nicht vorhanden' unter)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: fehlendes Modul",
+   "fehlerart": "Fehler geht unter"
+  },
+  {
+   "suite": "kern",
+   "test": "Lauf bis Schritt 11: 12 'nicht ausgefuehrt', 20 laeuft",
+   "ok": true,
+   "art": "logik",
+   "regel": "steuerung: Teil-Lauf",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "das alte Wort 'ok' ist kein Zustand: wird abgelehnt",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "protokoll: feste Zustaende",
+   "fehlerart": "unklarer Zustand 'ok'"
+  },
+  {
+   "suite": "kern",
+   "test": "Protokoll wird nach jedem Schritt geschrieben und nennt die Pruefsumme jeder Datei (SHA-256, gleich bei gleichem Inhalt)",
+   "ok": true,
+   "art": "daten",
+   "regel": "protokoll: Pruefsummen",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "Gesamturteil: Reihenfolge der Strenge (nicht bestanden vor unvollstaendig vor technisch bestanden)",
+   "ok": true,
+   "art": "logik",
+   "regel": "protokoll.gesamturteil",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "jede Regel, die ein Modul des Kerns meldet (34), steht im Regelverzeichnis",
+   "ok": true,
+   "art": "daten",
+   "regel": "Regelverzeichnis vollstaendig",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "jede der 42 eigenen Regeln des Verzeichnisses wurde in diesem Lauf mindestens einmal ausgeloest (ausser geschichte.eingabe: prueft qa/kern_lauf_test.py)",
+   "ok": true,
+   "art": "daten",
+   "regel": "keine Regel ohne Negativtest",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kern",
+   "test": "jede Regel nennt ein System (A–I, Q) und ein Kriterium der Qualitaetsmatrix",
+   "ok": true,
+   "art": "daten",
+   "regel": "Regelverzeichnis vollstaendig",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: Bildanalyse der gebauten Szenen = eingecheckte Bildanalyse der alten Kette (3 Fehler, 6 Hinweise, jeder Fund gleich)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "neue Steuerung baut dasselbe wie die alte Kette",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "protokoll.gesamturteil am echten Lauf",
+   "fehlerart": "Erfolgsmeldung trotz Fehler"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Produktionssperre am echten Lauf",
+   "fehlerart": "Film ohne Freigabe gerendert"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: nichts gerendert und kein Ton gemischt (keine Bild-, Video- oder Tondatei im Ausgabeordner)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "kein Rendern im Entwicklungslauf",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: keine Datei des Projekts ausserhalb von ausgabe/kern veraendert (25 Dateien verglichen)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Projektordner unveraendert",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: das geschriebene Modell ist gueltig, enthaelt Soll-Ist-Werte und alle Befunde; jede Regel steht im Verzeichnis",
+   "ok": true,
+   "art": "daten",
+   "regel": "modell.json des echten Laufs",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: keine Fingerabdruck-Abweichung an den gebauten Figuren (studio/pruefung.py)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruecke der Figuren im echten Bau",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: 'Rennen auf der Stelle' steht als FEHLER mit Ursache im Protokoll (gebauter Weg unter 20 % des natuerlichen, Ursache: Buehnenrand)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.weg am echten Bau",
+   "fehlerart": "Laufen auf der Stelle"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: die still umgedrehte Gehrichtung (geplant rechts, gebaut links) ist als Hinweis gemeldet – die Richtung war eine Annahme",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "bewegung.richtung am echten Bau",
+   "fehlerart": "Richtung still geaendert"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: 'rannte davon' – die Richtungsangabe ist als nicht verstanden gemeldet (Schritt 2 nicht bestanden)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.richtung am echten Lauf",
+   "fehlerart": "Richtung angenommen statt gelesen"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: Hinweise der Szenenpruefung (studio/pruefung.py) erscheinen im Protokoll – die alte Kette las nur deren Fehler",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "befund.aus_szenenpruefung am echten Bau",
+   "fehlerart": "Warnung verschluckt"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: gebaute Kamerabewegung = geplante in jeder Einstellung (kein kamera.bewegung), Push-in-Tempo auf 0,1 %/s genau",
+   "ok": true,
+   "art": "kein_fehlalarm",
+   "regel": "kamera.bewegung am echten Bau",
+   "fehlerart": "Kamerabewegung nicht umgesetzt"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "A: zwei Laeufe liefern dieselben 20 Befunde (Kennung, Regel, Stufe, Text, Messwert) und dieselbe Vermessung (Byte fuer Byte)",
+   "ok": true,
+   "art": "daten",
+   "regel": "Lauf wiederholbar",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: Bildanalyse der gebauten Szenen = eingecheckte Bildanalyse der alten Kette (0 Fehler, 14 Hinweise, jeder Fund gleich)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "neue Steuerung baut dasselbe wie die alte Kette",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: Gesamturteil 'nicht bestanden' – berechnet, nicht behauptet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "protokoll.gesamturteil am echten Lauf",
+   "fehlerart": "Erfolgsmeldung trotz Fehler"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: Rendern (14) und Export (19) gesperrt; 13 und 15–18 'nicht ausgefuehrt' – nicht bestanden, nicht 'ok'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: Produktionssperre am echten Lauf",
+   "fehlerart": "Film ohne Freigabe gerendert"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: nichts gerendert und kein Ton gemischt (keine Bild-, Video- oder Tondatei im Ausgabeordner)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "kein Rendern im Entwicklungslauf",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: keine Datei des Projekts ausserhalb von ausgabe/kern veraendert (30 Dateien verglichen)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Projektordner unveraendert",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: das geschriebene Modell ist gueltig, enthaelt Soll-Ist-Werte und alle Befunde; jede Regel steht im Verzeichnis",
+   "ok": true,
+   "art": "daten",
+   "regel": "modell.json des echten Laufs",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: keine Fingerabdruck-Abweichung an den gebauten Figuren (studio/pruefung.py)",
+   "ok": true,
+   "art": "unveraendert",
+   "regel": "Fingerabdruecke der Figuren im echten Bau",
+   "fehlerart": "-"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: zwei Monster, ein Platz – vor dem Bau als FEHLER gemeldet (Schritt 6 nicht bestanden)",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "raum.plaetze am echten Lauf",
+   "fehlerart": "zwei Figuren am selben Platz"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: 'Vor ihm' und 'hinter ihm' sind als nicht verstandene Raumbezuege gemeldet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.raumbezug am echten Lauf",
+   "fehlerart": "Figuren falsch angeordnet"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "C: beide Beruehrungen (Kind/Krampus, Krampus/Nachtkrapp) stehen im Protokoll – der Figurenabstand ist Teil des Laufs",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "raum.beruehrung am echten Bau",
+   "fehlerart": "Figuren beruehren sich"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "Projekt ohne Geschichte: Schritt 1 'nicht bestanden' (geschichte.eingabe), die Schritte 2–12 laufen nicht, Urteil 'nicht bestanden'",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "geschichte.eingabe",
+   "fehlerart": "leere Eingabe laeuft durch"
+  },
+  {
+   "suite": "kernlauf",
+   "test": "nicht baubares Drehbuch (Ort gibt es nicht): Schritt 4 'nicht bestanden' (drehbuch.fehler), 5–12 laufen nicht – Blender wird gar nicht gestartet",
+   "ok": true,
+   "art": "erkennt_fehler",
+   "regel": "steuerung: hartes Tor am echten Lauf",
+   "fehlerart": "nicht baubares Drehbuch wird gebaut"
   }
  ]
 }

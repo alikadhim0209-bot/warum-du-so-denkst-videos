@@ -1,0 +1,225 @@
+{
+ "sz01": {
+  "rigs": {
+   "kind": "RG_Erzaehler",
+   "krampus": "RG_Krampus",
+   "nachtkrapp": "RG_Nachtkrapp"
+  },
+  "rahmen": {
+   "1": [
+    -1.1073,
+    1.461,
+    4.0
+   ],
+   "2": [
+    -0.1477,
+    1.5639,
+    3.413
+   ],
+   "3": [
+    -1.0614,
+    1.5164,
+    3.5792
+   ],
+   "4": [
+    0.3163,
+    2.0238,
+    1.5
+   ]
+  },
+  "toene": [
+   {
+    "bild": 22,
+    "t": 0.7,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 43,
+    "t": 1.4,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 64,
+    "t": 2.1,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 79,
+    "t": 2.6,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 102,
+    "t": 3.367,
+    "art": "kette"
+   },
+   {
+    "bild": 121,
+    "t": 4.0,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 140,
+    "t": 4.633,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 159,
+    "t": 5.267,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 177,
+    "t": 5.867,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 196,
+    "t": 6.5,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 215,
+    "t": 7.133,
+    "art": "stampfen",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Krampus"
+   },
+   {
+    "bild": 290,
+    "t": 9.633,
+    "art": "fluegel"
+   }
+  ],
+  "ort": {
+   "figur_x": -0.7,
+   "monster_x": 0.32
+  },
+  "szenenpruefung": {
+   "stufe": "Layout",
+   "szene": "sz01",
+   "datei": "(ungespeichert)",
+   "zeit": "2026-11-29 20:22:46",
+   "blender": "5.2.5 LTS",
+   "bildbereich": [
+    1,
+    425
+   ],
+   "pruefungen": [
+    {
+     "titel": "Namenssystem",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Materialien",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Schwebende Objekte",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bewegungen",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Kamera",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bildaufbau (Gesichter frei von Schrift)",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "RG_Erzaehler: Fuesse bei 92 % der Bildhoehe (rund 120 Bilder, z. B. Bild 230) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      },
+      {
+       "stufe": "warnung",
+       "text": "RG_Krampus: Fuesse bei 95 % der Bildhoehe (rund 134 Bilder, z. B. Bild 110) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      }
+     ]
+    },
+    {
+     "titel": "Licht",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Flimmergefahr",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "'CH_Krampus.Arm_L' und 'CH_Nachtkrapp.Brustfedern_A' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr"
+      },
+      {
+       "stufe": "warnung",
+       "text": "'CH_Krampus.Bein_L' und 'CH_Nachtkrapp.Randlicht' liegen in gleicher Tiefe uebereinander (Abstand 0.0 mm) – Flimmergefahr"
+      }
+     ]
+    },
+    {
+     "titel": "Technik",
+     "status": "ok",
+     "meldungen": []
+    }
+   ],
+   "ergebnis": "bestanden mit Hinweisen"
+  },
+  "bewegungen": {
+   "m01": {
+    "natur_weg_m": 0.8145,
+    "dauer_s": 2.733
+   },
+   "m03": {
+    "natur_weg_m": 1.0,
+    "dauer_s": 3.767
+   }
+  },
+  "buehne_x": [
+   -2.3,
+   2.3
+  ],
+  "optionen": {
+   "gang": "weich",
+   "krampus": "natur",
+   "tempo": "natuerlich",
+   "schritte_ton": true,
+   "abstand": 0.9
+  }
+ }
+}

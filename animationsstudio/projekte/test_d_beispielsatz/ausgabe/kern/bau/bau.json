@@ -1,0 +1,177 @@
+{
+ "sz01": {
+  "rigs": {
+   "kind": "RG_Erzaehler",
+   "krampus": "RG_Krampus"
+  },
+  "rahmen": {
+   "1": [
+    0.0026,
+    2.352,
+    5.88
+   ],
+   "2": [
+    -2.3117,
+    1.5368,
+    4.9778
+   ]
+  },
+  "toene": [
+   {
+    "bild": 139,
+    "t": 4.6,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 143,
+    "t": 4.733,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 173,
+    "t": 5.733,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 177,
+    "t": 5.867,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 207,
+    "t": 6.867,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 211,
+    "t": 7.0,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 241,
+    "t": 8.0,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   },
+   {
+    "bild": 245,
+    "t": 8.133,
+    "art": "schritt_weich",
+    "quelle": "Fussaufsatz gemessen",
+    "figur": "RG_Erzaehler"
+   }
+  ],
+  "ort": {
+   "figur_x": -0.6,
+   "laterne_x": 1.25
+  },
+  "szenenpruefung": {
+   "stufe": "Layout",
+   "szene": "sz01",
+   "datei": "(ungespeichert)",
+   "zeit": "2026-11-29 20:24:46",
+   "blender": "5.2.5 LTS",
+   "bildbereich": [
+    1,
+    256
+   ],
+   "pruefungen": [
+    {
+     "titel": "Namenssystem",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Materialien",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Figuren (Gesicht, Kleidung, Proportionen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Monster (Augen, Gesichtszuege, Aussehen, Schatten)",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Schwebende Objekte",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bewegungen",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Kamera",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Bildaufbau (Gesichter frei von Schrift)",
+     "status": "warnung",
+     "meldungen": [
+      {
+       "stufe": "warnung",
+       "text": "RG_Erzaehler: Fuesse bei 92 % der Bildhoehe (rund 235 Bilder, z. B. Bild 112) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      },
+      {
+       "stufe": "warnung",
+       "text": "RG_Krampus: Fuesse bei 91 % der Bildhoehe (rund 112 Bilder, z. B. Bild 112) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+      }
+     ]
+    },
+    {
+     "titel": "Licht",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Flimmergefahr",
+     "status": "ok",
+     "meldungen": []
+    },
+    {
+     "titel": "Technik",
+     "status": "ok",
+     "meldungen": []
+    }
+   ],
+   "ergebnis": "bestanden mit Hinweisen"
+  },
+  "bewegungen": {
+   "m02": {
+    "natur_weg_m": 5.602,
+    "dauer_s": 4.8
+   }
+  },
+  "buehne_x": [
+   -2.3,
+   2.3
+  ],
+  "optionen": {
+   "gang": "weich",
+   "krampus": "natur",
+   "tempo": "natuerlich",
+   "schritte_ton": true,
+   "abstand": 0.9
+  }
+ }
+}
