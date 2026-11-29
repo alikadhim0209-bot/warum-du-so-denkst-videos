@@ -32,6 +32,7 @@ def ffmpeg_stderr(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("--out", default=".")
+    ap.add_argument("--vorschau", action="store_true", help="Vorschau-Video (halbe Auflösung, kurz) – Format nur als Warnung")
     a = ap.parse_args()
     items = []
 
@@ -46,7 +47,10 @@ def main():
         add("format.video", "FEHLER", "keine Videospur")
     else:
         fps = eval(v["avg_frame_rate"]) if v["avg_frame_rate"] != "0/0" else 0  # noqa: S307 (nur Bruch aus ffprobe)
-        add("format.aufloesung", "OK" if (v["width"], v["height"]) == (ZIEL["breite"], ZIEL["hoehe"]) else "FEHLER", f"{v['width']}x{v['height']}")
+        ok_res = (v["width"], v["height"]) == (ZIEL["breite"], ZIEL["hoehe"])
+        vorschau_res = a.vorschau and v["width"] * 16 == v["height"] * 9
+        add("format.aufloesung", "OK" if ok_res else ("WARNUNG" if vorschau_res else "FEHLER"),
+            f"{v['width']}x{v['height']}" + (" (Vorschau, 9:16 korrekt)" if vorschau_res and not ok_res else ""))
         add("format.fps", "OK" if round(fps) in ZIEL["fps"] and abs(fps - round(fps)) < 0.01 else "FEHLER", f"{fps:.3f} fps")
         add("format.codec", "OK" if v["codec_name"] == "h264" and v.get("pix_fmt") == "yuv420p" else "WARNUNG", f"{v['codec_name']} {v.get('pix_fmt')}")
     if not au:

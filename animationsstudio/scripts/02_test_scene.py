@@ -180,14 +180,24 @@ def test_animation():
         out = str(OUT / "T05_animationstest.mp4")
         cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", str(frames_dir / "f_%04d.png")]
         if audio:
-            # Ton: verzögert an den Sprechbeginn, bis zum Bildende aufgefüllt, auf -14 LUFS / 48 kHz Stereo
+            # Ton: verzögert an den Sprechbeginn, bis zum Bildende aufgefüllt, exakt auf -14 LUFS / 48 kHz Stereo
             delay = int((speak0 - 1) / fps * 1000)
-            cmd += ["-i", audio, "-filter_complex",
-                    f"[1:a]adelay={delay}:all=1,apad,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo[a]",
+            cmd += ["-i", audio, "-filter_complex", f"[1:a]adelay={delay}:all=1,apad,{loudness_filter(audio)}[a]",
                     "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-shortest"]
         cmd += ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
         subprocess.run(cmd, check=True)
         shutil.rmtree(frames_dir, ignore_errors=True)
+
+
+def loudness_filter(audio, target=-14.0, peak_lin=0.84):
+    """ffmpeg-Filter: misst die integrierte Lautheit und verstärkt exakt auf das Ziel (-14 LUFS),
+    Begrenzer hält Spitzen unter ≈ -1,5 dBFS. (loudnorm ist bei kurzen Clips mit Stille ungenau.)"""
+    import re
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", audio, "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    measured = float(re.search(r"I:\s+(-?[\d.]+) LUFS", err[err.rfind("Summary:"):]).group(1))
+    gain = target - measured
+    return f"volume={gain:.2f}dB,alimiter=limit={peak_lin}:level=disabled,aresample=48000,aformat=channel_layouts=stereo"
 
 
 def _pad_audio(audio, offset_s):

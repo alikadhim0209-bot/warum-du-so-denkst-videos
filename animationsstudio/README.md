@@ -28,7 +28,7 @@ Ein dauerhaftes Blender-System für 9:16-Animationsvideos (YouTube Shorts, TikTo
 | Gezeichnete Gesichter (16 Augen, 8 Brauen, 16 Münder, 4 Bärte) | `T02_ausdruecke.jpg` | per Keyframe umschaltbar |
 | 7 Licht-Presets | `T03_licht_presets.jpg` | Mittag, Abendrot, Nacht, bewölkt (+ Innen, Büro, All) |
 | Gehen ohne Rutschen | `T04_gehen_kontaktbogen.jpg` + `qa_gehen/` | QA: 0 Frames Rutschen, 0 cm Schweben |
-| Lip-Sync (Rhubarb, Deutsch) + Kamera-Fahrt + Ton | `T05_animationstest.mp4` + `qa_animation/` | technischer 7-s-Test, keine Geschichte |
+| Gehen, Drehen mit Schritten, Winken, Sprechen mit Lip-Sync (Rhubarb, Deutsch), Gruppen-Kamera mit Push-in, Ton auf Ziel-Lautheit | `T05_animationstest.mp4` + `qa_animation/` | technischer 8-s-Test (keine Geschichte): Szenen-QA 0 Fehler, Video-QA 0 Fehler |
 | Szenen-QA, Drehbuch-QA, Video-QA | `scripts/03_qa_scene.py`, `pipeline/*.py` | Berichte als JSON + Markdown |
 
 ## Schnellstart
