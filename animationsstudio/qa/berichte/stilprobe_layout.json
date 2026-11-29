@@ -2,7 +2,7 @@
  "stufe": "Layout",
  "szene": "sz010_dorfstrasse_nacht",
  "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/_stilprobe/stilprobe.blend",
- "zeit": "2026-11-29 04:35:55",
+ "zeit": "2026-11-29 07:56:27",
  "blender": "5.2.5 LTS",
  "bildbereich": [
   1,
@@ -45,6 +45,16 @@
    "meldungen": []
   },
   {
+   "titel": "Bildaufbau (Gesichter frei von Schrift)",
+   "status": "warnung",
+   "meldungen": [
+    {
+     "stufe": "warnung",
+     "text": "RG_Erzaehler: Fuesse bei 78 % der Bildhoehe (rund 17 Bilder, z. B. Bild 105) – in der Totale sollen sie ueber dem Untertitelband stehen (hoechstens 78 %)"
+    }
+   ]
+  },
+  {
    "titel": "Licht",
    "status": "ok",
    "meldungen": []
@@ -60,5 +70,5 @@
    "meldungen": []
   }
  ],
- "ergebnis": "bestanden"
+ "ergebnis": "bestanden mit Hinweisen"
 }

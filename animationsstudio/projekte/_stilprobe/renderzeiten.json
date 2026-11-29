@@ -6,17 +6,17 @@
   "streifen": "AN_Gehen"
  },
  "EEVEE": {
-  "final_1080x1920_totale_s": 8.73,
-  "final_1080x1920_nah_s": 7.52,
+  "final_1080x1920_totale_s": 9.65,
+  "final_1080x1920_nah_s": 8.78,
   "entwurf_540x960_s_pro_bild": 1.73,
   "entwurf_bilder": 105,
-  "hochrechnung_175s_video_final_stunden": 11.8
+  "hochrechnung_175s_video_final_stunden": 13.4
  },
  "CYCLES": {
-  "final_1080x1920_totale_s": 26.32,
-  "final_1080x1920_nah_s": 23.35,
-  "entwurf_540x960_s_pro_bild": 3.09,
+  "final_1080x1920_totale_s": 32.24,
+  "final_1080x1920_nah_s": 26.32,
+  "entwurf_540x960_s_pro_bild": 2.8,
   "entwurf_bilder": 12,
-  "hochrechnung_175s_video_final_stunden": 36.2
+  "hochrechnung_175s_video_final_stunden": 42.7
  }
 }

@@ -108,8 +108,8 @@ Bewertung je Merkmal: *im Referenzbereich* · *in Toleranz* · *Hinweis* · *FEH
 |---|---|---|
 | 0 Umgebung | `qa/berichte/umgebung.md` | ja |
 | 1 Bibliothek | `qa/berichte/selbsttest.md`, Figurenblatt `docs/bilder/B01_figurenblatt.png`, je Monster `qa/berichte/monster_<name>.md` | ja (alle drei Monster: bestanden) |
-| 4 Layout | `qa/berichte/stilprobe_layout.md` | ja (Stilprobe: bestanden) |
-| 5 Animation | `qa/berichte/stilprobe_animation.md` | ja (Stilprobe: bestanden) |
+| 4 Layout | `qa/berichte/stilprobe_layout.md`, je Filmszene `qa/berichte/drei_wesen_sz0*.md` | ja (Stilprobe: bestanden mit 1 Hinweis; Drei Wesen: alle fünf Szenen bestanden) |
+| 5 Animation | `qa/berichte/stilprobe_animation.md` | ja (bestanden mit 1 Hinweis: Füße bei 78 % der Bildhöhe) |
 | 6 Render | `qa/berichte/<name>_render.md` | ja (Drei Wesen: 900 Bilder, bestanden) |
 | 7 Ton | `projekte/<name>/ton_bericht.json`, `qa/berichte/<name>_verstaendlichkeit.json` | ja (Drei Wesen: −16,4 LUFS, 54 von 56 Wörtern verstanden) |
 | 8 Endabnahme | `qa/berichte/<name>_endabnahme.md` | ja: Referenzen, altes Mittagsfrau-Video (durchgefallen), Drei Wesen erste Fassung (durchgefallen, `drei_wesen_fassung1_endabnahme.md`) und Endfassung (**bestanden mit 1 Hinweis**) |

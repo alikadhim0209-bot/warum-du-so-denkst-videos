@@ -2,7 +2,7 @@
  "stufe": "Bibliothek",
  "szene": "monster_nachtkrapp",
  "datei": "/home/user/warum-du-so-denkst-videos/animationsstudio/projekte/_stilprobe/monster_nachtkrapp.blend",
- "zeit": "2026-11-29 04:37:17",
+ "zeit": "2026-11-29 07:56:17",
  "blender": "5.2.5 LTS",
  "bildbereich": [
   1,
@@ -41,6 +41,11 @@
   },
   {
    "titel": "Kamera",
+   "status": "ok",
+   "meldungen": []
+  },
+  {
+   "titel": "Bildaufbau (Gesichter frei von Schrift)",
    "status": "ok",
    "meldungen": []
   },

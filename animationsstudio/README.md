@@ -32,7 +32,8 @@ Erster Stil: **Folklore-Horror im Papierpuppen-Look**, vermessen an drei Referen
 | [docs/04_qualitaetssicherung.md](docs/04_qualitaetssicherung.md) | Prüfungen für alle Fehlerklassen, Berichte je Stufe |
 | [docs/05_programme_und_erweiterungen.md](docs/05_programme_und_erweiterungen.md) | was installiert sein muss, manuelle Schritte |
 | [docs/06_implementierungsplan.md](docs/06_implementierungsplan.md) | Stufenplan und offene Entscheidungen |
-| [docs/07_lueckenanalyse.md](docs/07_lueckenanalyse.md) | warum das bisherige Ergebnis nicht gereicht hat |
+| [docs/07_lueckenanalyse.md](docs/07_lueckenanalyse.md) | warum das bisherige Ergebnis nicht gereicht hat – und die Gegenprobe mit dem ersten Film |
+| [docs/08_arbeitsbericht.md](docs/08_arbeitsbericht.md) | **Arbeitsbericht zur Prüfung:** alle Aufträge, was umgesetzt ist und was nicht, eigene Entscheidungen, Fehler, Messergebnisse |
 
 ## Schnellstart
 
@@ -67,8 +68,8 @@ Die Werkzeuge außerhalb von Blender brauchen Python 3 mit `numpy`, `scipy`, `op
 
 | Bereich | Stand |
 |---|---|
-| Paket `studio/` | 18 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett, 7 Gesichtsausdrücken und 5 Outfits, 3 bewegliche Monster, 17 Bewegungen, 5 Schauplätze mit Eigenbewegung, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
-| Bibliotheken `bibliothek/` | Materialien, Hauptfigur mit Kleiderschrank, 3 Monster mit Skelett, 17 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge noch leer |
+| Paket `studio/` | 18 Module: Bühne, Papier-Material mit Szenenlicht, Figur mit Skelett, 7 Gesichtsausdrücken und 5 Outfits, 3 bewegliche Monster, 18 Bewegungen, 5 Schauplätze mit Eigenbewegung, Kamera-Rig, Licht, Kulissen, Bibliothek, Render, Prüfung |
+| Bibliotheken `bibliothek/` | Materialien, Hauptfigur mit Kleiderschrank, 3 Monster mit Skelett, 18 Bewegungen, 2 Gegenstände, 4 Kulissenteile, 2 Lampen, 6 Lichtstimmungen, 10 Kamerapresets – Fahrzeuge noch leer |
 | Werkzeuge `werkzeuge/` | kostenlose Erzählstimme mit Wortzeiten (Piper, CC0-Stimme; austauschbar ohne neues Rendern), Tonmischung nach Referenzwerten, Zusammenbau mit Untertiteln und Abblenden |
 | Qualitätssicherung `qa/` | Szenenprüfung (11 Prüfungen, darunter Augenregel der Monster und „kein Gesicht unter der Schrift“), Selbsttest 30 von 30, Prüfung der gerenderten Bilder, Verständlichkeit der Stimme, Endabnahme gegen Referenzbereiche – auch für Kurzfilme |
 | Belege | [Kleiderschrank](docs/bilder/B04_kleiderschrank.png), [Monster](docs/bilder/B05_monster_uebersicht.jpg), [Figurenblatt](docs/bilder/B01_figurenblatt.png), [Bewegungstest](projekte/_stilprobe/bewegungstest.mp4), [Bildstreifen](docs/bilder/B03_bewegungstest_bildstreifen.jpg), [Farbskript](docs/bilder/A01_farbskript_referenzen_vs_bisher.png) |

@@ -61,7 +61,7 @@ Alle liegen unter `bibliothek/` und erscheinen im Asset-Browser von Blender, sob
 |---|---|---|---|---|
 | 1 | Charaktere | `figuren/figuren.blend`, `figuren/monster.blend`, `figuren/kleiderschrank.json` | Hauptfigur `CH_Erzaehler` (41 Teile, Skelett `RG_Erzaehler`) mit 5 Outfits; 3 Monster mit Skelett `RG_<Name>`: Mittagsfrau (67 Teile, 7 Knochen), Krampus (74, 10), Nachtkrapp (62, 9) – jedes mit Knochen für Kopf, Glieder und den Blick der Augen | Grundstein gelegt |
 | 2 | Gesichtsanimation | `gesichter/gesichter.json` (+ in der Figur) | 7 Ausdrücke aus 19 Gesichtselementen | Grundstein gelegt |
-| 3 | Bewegungen | `bewegungen/bewegungen.blend` | Hauptfigur: `AN_Stehen`, `AN_Gehen`, `AN_Rennen`, `AN_Zeigen`, `AN_Erschrecken`. Monster (12): Schweben, Kopfneigen, Sichelheben · Stehen, Stampfen, Drohen, Zungenschlag · Stehen, Hüpfen, Kopfruck, Picken, Schwingen | Grundstein gelegt |
+| 3 | Bewegungen | `bewegungen/bewegungen.blend` | Hauptfigur: `AN_Stehen`, `AN_Gehen`, `AN_Rennen`, `AN_Zeigen`, `AN_Erschrecken`. Monster (13): Schweben, Kopfneigen, Sichelheben · Stehen, Stampfen, Drohen, Zungenschlag · Stehen, Hüpfen, Kopfruck, Kopfzucken (für Großaufnahmen), Picken, Schwingen | Grundstein gelegt |
 | 4 | Objekte | `objekte/objekte.blend` | `PR_Laterne_Kalt`, `PR_Zaun_Holz` | Anfang |
 | 5 | Fahrzeuge | `fahrzeuge/` | **leer** | geplant (Stufe 3) |
 | 6 | Umgebungen | `kulissen/kulissen.blend`, `studio/schauplatz.py` | Haus (Tag, Nacht), Baum, Grasbüschel; im Code: Boden, Himmel, Sterne, Mond, Silhouetten, Kornfeld. Fünf fertige Schauplätze mit Licht und Eigenbewegung: Dorfstraße, Kornfeld, Winterhof, Gasse, Kinderzimmer | Grundstein gelegt |

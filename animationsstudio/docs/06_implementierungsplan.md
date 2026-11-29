@@ -19,7 +19,7 @@ Der Plan baut das Studio in Stufen auf. Jede Stufe endet mit einem messbaren Abn
 
 - Drei Referenzen vermessen (`01_referenzanalyse.md`, `messdaten/`).
 - Style-Bible und Stilprofil (`02_style_bible.md`, `studio/stile/folklore_horror.json`).
-- Paket `studio` mit 14 Modulen; sechs Skripte, alle ausgeführt.
+- Paket `studio` mit 14 Modulen (heute 18); sechs Skripte (heute acht), alle ausgeführt.
 - Bibliotheken angelegt: Materialien, Hauptfigur mit 7 Ausdrücken, 5 Bewegungen, erste Kulissen, Lampen, Kamerapresets.
 - Stilprobe: Szene aus der Bibliothek gebaut, zwei Standbilder in Endqualität, 3,5 s Bewegungstest.
 - Qualitätssicherung: Szenenprüfung, Selbsttest (30 von 30), Endabnahme.
