@@ -24,6 +24,7 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 - **Ton:** Stimme vorn, Effekte −4,3 dB, Ding −10 dB, Ducking, −14 LUFS. Musik nur Mixkit oder Pixabay, mit Hochpass 130 Hz (Bass ist auf dem Handy unhörbar). Abstand Musik zu Stimme **10–16 dB**. **Nie YevhenAstafiev** (Content-ID-Sperre).
 - **Jede Sekunde ein Ereignis** (Geräusch oder Einblendung). Erledigt das Ton-Skript automatisch über `extra.json` (Lücken > 0,9 s werden gefüllt).
 - **Goat exakt mittig** (x = 540), nichts abgeschnitten, Texte nicht über die Kopfzeile.
+- **Intro-Schrift (Ali 30.11.):** nichts darf aus dem Bild ragen und **nie gelb auf dem gelb-orangen Intro**. `Yel` ist deshalb weiß (Akzentzeile hellblau `#8ef0ff`), einzeilig und passt die Größe selbst an (`fitSize`). Kein Rot, kein Gelb im Intro. In Finanz-Fragen passt `FF.tsx` Titel und `ttl` ebenfalls automatisch ein. Nach dem Rendern Bild 0 und ~Sekunde 2 ansehen: Rand links/rechts frei?
 - **Upload:** Metricool, Marke **Trading.Goat `8356271`**, Europe/Berlin, Instagram REEL + TikTok + YouTube short, `autoPublish: true`. Vorher `getScheduledPosts` prüfen, nichts doppelt.
 
 ## Ablauf
