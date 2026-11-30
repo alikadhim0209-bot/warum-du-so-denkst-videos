@@ -95,3 +95,8 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
   4. `bash scripts/goatnews/ff_build.sh tN …` baut alles (vo_duo, lipsync, Ton aus der Beschreibung, Render, Mux, Bogen) und meldet Länge, Musikabstand, Spracherkennung. Danach Bögen ansehen.
 - Folgen t12 (Leerverkauf), t14–t27 (ETF, Dividende, Zinseszins, Inflation, Crash/Bärenmarkt, Stop-Loss, Dax, Hebel, Börsenwert, Aktiensplit, KGV, Zinsen & Aktien, Börsengang, Cost-Average) gibt es schon – Themen nicht doppeln.
 - Hochladen: YouTube-Kategorie `EDUCATION`, Titel = `hook` + ` #shorts`, Caption = `caption` + „Keine Anlageberatung.“ + Hashtags aus `tags`. Ali 29.11.: Finanzfragen **2 pro Tag, 18 und 20 Uhr**.
+
+## Disclaimer nie sprechen (Ali 30.11.2026, gilt für alle Videos)
+- „Keine Anlageberatung“ (und jeder ähnliche Hinweis wie „keine Finanzberatung“, „nur Unterhaltung“) wird in **keinem** Video **gesprochen** – weder vom Erzähler noch von einer Figur, auch nicht als letzter Satz.
+- Er darf und soll **geschrieben** stehen: als Text im Bild (Fußzeile/Endkarte) und in der Caption.
+- Vor dem Vertonen das Skript prüfen: kommt der Satz im gesprochenen Text vor, rausnehmen.
