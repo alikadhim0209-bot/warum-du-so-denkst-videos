@@ -1,6 +1,6 @@
 ---
 name: goat-news
-description: /goat-news – Baut für TradingGoat kurze Börsen-News-Shorts (≤25 s, 9:16) mit dem Goat-Moderator (gezeichnete Ziege im roten Anzug) im News-Look (weißes Studio, LIVE-Intro, Glas-Karten), Schock-Hook, Jones-Stimme von ElevenLabs (Moderator mit Gefühl), Mundsynchron, Thumbnail als erstes Bild, Clickbait-Titel, Upload über Metricool. Drei Wege: aktuelle krasse News („/goat-news 2“ = 2 Videos), eine Vorlage nachbauen („/goat-news <Instagram/TikTok/YouTube-Link>“), oder ein Thema („/goat-news Bitcoin“). Nutzen bei „/goat-news“, „mach ein TradingGoat-Video“, „krasse Börsen-News“, „das gleiche in meinem Stil“ mit Finanz-Link.
+description: /goat-news – Baut für TradingGoat kurze Börsen-News-Shorts (≤25 s, 9:16) mit dem Goat-Moderator (gezeichnete Ziege im roten Anzug) im News-Look (weißes Studio, LIVE-Intro, Glas-Karten), Schock-Hook, Jones-Stimme von ElevenLabs (Moderator mit Gefühl), Mundsynchron, Thumbnail als erstes Bild, Clickbait-Titel, Upload über Metricool. Dazu das Format „Finanz-Story“ (Finanzbegriff als Mini-Geschichte nach dem Stickman-Erzähl-Bauplan, max. 30 s, z. B. Ponzi, Bank Run; „erklär Finanzdinge“, „mach solche Videos“). Drei Wege: aktuelle krasse News („/goat-news 2“ = 2 Videos), eine Vorlage nachbauen („/goat-news <Instagram/TikTok/YouTube-Link>“), oder ein Thema („/goat-news Bitcoin“). Nutzen bei „/goat-news“, „mach ein TradingGoat-Video“, „krasse Börsen-News“, „das gleiche in meinem Stil“ mit Finanz-Link.
 ---
 
 ## Kanal „Ali.Clips“: verbindliche Content-Regeln (Ali 06.12.2026)
@@ -168,9 +168,53 @@ Ali: „Ab jetzt immer als Regel für alle Videos, die vertical hochgehen, solle
 - In Metricool immer setzen: `instagramData.isAiGenerated: true`, `tiktokData.isAigc: true`, `youtubeData.isAiGeneratedContent: true`.
 - Auch beim Ändern oder erneuten Hochladen eines Beitrags beibehalten und vor Abschluss prüfen.
 
-## Format „Finanz-Story“ (ein Goat erzählt, ab 06.12.2026)
-- Ali 06.12.: Finanzdinge erklären, aufgebaut wie bei /stickman-story (Erzähl-Bauplan: Tat als Hook, eine Regel, ein „du“, Wende mit „Dann“, kurze Sätze, Schlüsselwort erst im letzten Satz), Stil bleibt Goat-News-Look. **Höchstens 30 s** (58–62 Wörter, Jones mit atempo 1.12 ergibt 23–27 s).
-- Nach dem letzten Satz 3 s Nachlauf: Endfrage nur als Schrift + „Schreib's in die Kommentare“, Abo-Knopf mit Klick in der Mitte (links neben dem Goat, nur bei Zoom ≤ 0,9).
-- Baukasten: Folge in `scripts/goatnews/story_specs.py` eintragen (Szenen mit Wortankern, Titel, Caption, Kommentar), Skript nach `scripts/goatnews/tN.txt`, Jones-Stimme → `vo.wav`, `lipsync.py tN`, `python scripts/goatnews/story_specs.py` (prüft Anker), `bash scripts/goatnews/story_build.sh tN …`. Rahmen: `src/videos/goatnews/Story.tsx`.
-- ElevenLabs: Flow `hBlxN87TwPWlSW671x9r` geht nicht mehr („no access“); erste Generierung ohne flow_id, die übrigen mit der zurückgegebenen (06.12.: `2rQSe2dnW9MD9Dnq4gjH`).
-- Schon gemacht (nicht doppeln): t28 Ponzi, t29 Tulpen-Blase, t30 Bank Run (SVB), t31 Short Squeeze (GameStop), t32 Pump and Dump (Belfort), t33 Bitcoin-Pizza. Eingeplant 07./08.12. je 12, 17, 20 Uhr.
+## Format „Finanz-Story“ (ein Goat erzählt eine Mini-Geschichte, ab 06.12.2026)
+
+Ali 06.12.2026: „Ich will, dass du Finanzdinge erklärst. Es soll so aufgebaut werden wie bei /stickman-story. Aber Stil wie bei Goat. Also nicht den Stil ändern, sondern Text und Videoaufbau, mit Hook, damit es viral geht und Leute nicht skippen. Video max. 30 Sekunden.“ Danach: „Mach 6 solche Videos, plane für morgen 3 und übermorgen 3, mit ElevenLabs-Stimme.“
+
+**Auslöser:** „erklär Finanzdinge“, „Finanz-Story“, „so wie das Ponzi-Video“, „mach N solche Videos“.
+
+### Regeln
+- **Stil bleibt Goat-News-Look** (ShellNews: LIVE-Intro, Studio, Glas-Karten, Goat mittig, gelbes Wort über dem Kopf). Nur Text und Aufbau sind neu. Kopfzeile zeigt „BÖRSENNEWS Finanz-Story“.
+- **Länge: höchstens 30 s** (geht hier der 25-s-Regel vor). 58–62 Wörter; Jones mit `atempo=1.12` ergibt 19,5–23 s Stimme, plus 3 s Nachlauf und 1 s Abspann = 23–27 s.
+- **Ein echtes Ereignis erklärt einen Finanzbegriff.** Der Begriff oder der Name fällt erst im letzten Satz.
+- **Text-Aufbau (Erzähl-Bauplan aus stickman-story, `references/30_erzaehl_bauplan_dashcam_bruecke.md`, verkürzt):**
+  1. Hook = die Tat oder das absurde Ergebnis mit Zahl, Präsens, 2–3 kurze Sätze (≤ 5 s). Kein „Wusstest du“.
+  2. Die eine Regel, die alles erklärt (ein Satz).
+  3. Steigerung, mit „Denn / Deshalb / Aber / Also“ verbunden, nie „und dann“. Genau ein Mal „du/dein/dir“ in der Mitte.
+  4. Wende mit „Dann …“ (Hintergrund und Musik wechseln dort, Feld `turn`).
+  5. Auflösung in 2–3 immer kürzeren Sätzen.
+  6. Schlusssatz nennt Namen/Begriff („Das nennt man einen Bank Run.“). Danach **kein gesprochenes Wort**.
+- **Nachlauf 3 s nur Schrift:** Endfrage in zwei Zeilen (zum Diskutieren, kein reines Ja/Nein) + „💬 Schreib's in die Kommentare“, dann Endkarte „Keine Anlageberatung / Trading.Goat“. Disclaimer nie gesprochen.
+- **Abo-Knopf mit Klick** in der Steigerung (Feld `abo`: Start-Wort, Klick-Wort), links neben dem Goat. Nur in Szenen mit Zoom ≤ 0,9, er bleibt 2,6 s stehen.
+- **Stimme:** Jones (`ixLmwctSy5pm2K22a9tV`, `eleven_v4`, 1 Take). Tags: Hook `[excited]`/`[surprised]`, Regel `[confident]`, Wende `[serious]`, Schluss `[calm]`. Ali verlangte die 6 Videos direkt mit ElevenLabs; beim ersten Video eines neuen Themas sonst erst Gratis-Stimme zeigen.
+- **Fakten:** jede Zahl mit Quelle prüfen (WebSearch), bei Streit die vorsichtige Fassung nehmen (Ponzi: Quellen nennen 45 oder 90 Tage, genommen 90). Tageskurse mit Stand in Karte und Fußzeile. Schwierige Namen für die Stimme lautschriftlich ins Skript („Laslo Hanjetz“) und über `nums` richtig anzeigen.
+- **Einplanen:** 3 pro Tag um **12, 17, 20 Uhr**, YouTube `EDUCATION`, Titel + ` #shorts`, Caption = Titel + Erklärung + „Vereinfachte Erklärung. Keine Anlageberatung.“ + 5 Hashtags, erster Kommentar (`pin`) als `firstCommentText`, alle drei KI-Markierungen, kein Thumbnail/Cover.
+
+### Baukasten (so bauen, nicht von Hand)
+1. Skript nach `scripts/goatnews/tN.txt` (ohne Tags, Zahlen als Wörter).
+2. Folge in `scripts/goatnews/story_specs.py` eintragen: `slug, title, caption, pin, tags, label, introDate, ticker, intro` (2–3 Zeilen, erste ohne Anker), `introEnd` (erstes Wort nach dem Hook = Anker der ersten Szene), `bg` (zwei Hintergründe), `turn`, `footer`, `nums`, `abo`, `frage`, `scenes`. Je Szene `S(Anker, Pose, Zoom, …)` mit `E(Emoji)`, `T(Titel, Anker, size, col)`, `G(Schild, Anker, up=True grün / False rot / "ink" schwarz)`, `BIG(Titel, Zahl, Unterzeile, Anker)`, `CARD(Titel, Text, Anker)`. Anker = `"Wort"` oder `"Wort#n"` (n-tes Vorkommen; „Das/das“, „Die/die“, „Der/der“ zählen zusammen).
+3. Stimme: `creative_generate_speech` (erste ohne `flow_id`, die übrigen mit der zurückgegebenen; der alte Flow `hBlxN87TwPWlSW671x9r` meldet „no access“), `creative_get_flow_run_status`, MP3 per curl nach `out/goatnews/tN/jones_raw.mp3`, dann
+   `ffmpeg -i jones_raw.mp3 -af "silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration=0.22:stop_threshold=-40dB,atempo=1.12,adelay=150:all=1" -ar 48000 -ac 1 vo.wav` und `python scripts/goatnews/lipsync.py tN`.
+4. `python scripts/goatnews/story_specs.py` schreibt `src/videos/goatnews/story/tN.json` + Einstieg `src/entries/goatnews_tN.tsx`, setzt den 3-s-Nachlauf und prüft alle Anker (Reihenfolge, Anker in der richtigen Szene).
+5. `bash scripts/goatnews/story_build.sh tN …` (Ton aus der Beschreibung über `audio_news.py`/`from_story`, Render, Mux, Sekundenbogen `bogen_jones.jpg`). Ergebnis `out/goatnews/tN/goat_tN_jones.mp4`. Sechs Videos dauern zusammen einige Minuten: im Hintergrund starten.
+6. Bögen ansehen. Rahmen: `src/videos/goatnews/Story.tsx` (passt Schriftgrößen selbst an die Breite an).
+7. Hochladen wie sonst (`tradinggoat/<slug>/video.mp4`, Commit-URL), `createScheduledPost`.
+
+### Lehren (06.12.2026)
+- Eine Intro-Zeile, deren Anker kurz vor `introEnd` liegt, ist nur eine halbe Sekunde zu sehen: Hook auf 2 Zeilen verteilen.
+- Hintergrund `handelssaal` hat oben eine Kursleiste; kleine graue Titel sind dort schlecht lesbar. Für Schluss-Szenen `strasse`, `parkett` oder `notenbank` nehmen.
+- Ohne Nachlauf bleibt die Endkarte unter 1 s; deshalb `duration` = letztes Wort + 3 s (macht `story_specs.py`).
+
+### Schon gemacht (Themen nicht doppeln)
+| Folge | Thema | Begriff | Titel | geplant |
+|---|---|---|---|---|
+| t28 | Charles Ponzi, Boston 1920 | Ponzi-/Schneeballsystem | Er zahlte WIRKLICH 50 % Gewinn 😳 … bis einer nachrechnete | Mo 07.12. 12:00 |
+| t33 | Laszlo Hanyecz, 10.000 BTC für 2 Pizzen | Preis = was der Nächste zahlt | 2 Pizzen für 10.000 BITCOIN 🍕 Was sie heute wert wären | Mo 07.12. 17:00 |
+| t30 | Silicon Valley Bank 2023 | Bank Run | 42 Milliarden an EINEM Tag weg 😳 So stirbt eine Bank | Mo 07.12. 20:00 |
+| t31 | GameStop Januar 2021 | Short Squeeze | Von 20 auf 483 Dollar in 3 WOCHEN 🚀 Wer dafür zahlen musste | Di 08.12. 12:00 |
+| t32 | Jordan Belfort, Stratton Oakmont | Pump and Dump | Er versprach die CHANCE deines Lebens 📞 Die Masche dahinter | Di 08.12. 17:00 |
+| t29 | Tulpenmanie 1637 | Spekulationsblase | Eine Zwiebel so TEUER wie ein Haus 🌷 … dann kam kein Käufer | Di 08.12. 20:00 |
+
+Kosten: rund 400–460 Credits je Video (06.12.: 2.620 für sechs). Alis Urteil zu den sechs Videos stand am 06.12. noch aus.
+Ideen für weitere Folgen: Nick Leeson/Barings (ein Händler, eine Bank), LTCM, Soros und das Pfund 1992, Schwarzer Donnerstag 1929, Wirecard, FTX, Hyperinflation 1923.
