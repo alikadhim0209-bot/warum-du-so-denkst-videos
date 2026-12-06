@@ -3,6 +3,24 @@ name: goat-news
 description: /goat-news – Baut für TradingGoat kurze Börsen-News-Shorts (≤25 s, 9:16) mit dem Goat-Moderator (gezeichnete Ziege im roten Anzug) im News-Look (weißes Studio, LIVE-Intro, Glas-Karten), Schock-Hook, Jones-Stimme von ElevenLabs (Moderator mit Gefühl), Mundsynchron, Thumbnail als erstes Bild, Clickbait-Titel, Upload über Metricool. Drei Wege: aktuelle krasse News („/goat-news 2“ = 2 Videos), eine Vorlage nachbauen („/goat-news <Instagram/TikTok/YouTube-Link>“), oder ein Thema („/goat-news Bitcoin“). Nutzen bei „/goat-news“, „mach ein TradingGoat-Video“, „krasse Börsen-News“, „das gleiche in meinem Stil“ mit Finanz-Link.
 ---
 
+## Kanal „Ali.Clips“: verbindliche Content-Regeln (Ali 06.12.2026)
+Gilt für jedes Video, jeden Titel, jedes Skript und jeden Plan für den Kanal **Ali.Clips** (nur für diesen Kanal). Vorher lesen: `~/.claude/skills/ALI_CLIPS_CONTENT_REGELN.md`.
+- Shorts: **2 pro Tag, 12:00 und 19:00 Uhr**, 45–70 s, starker Hook in den ersten 2 s, alle 3–5 s neue Information oder Szene.
+- Fokus: Geschichte, Betrug, spannende Fakten, überraschende Wendungen.
+- Langvideos: 1–2 pro Woche, 6–9 min, erfolgreiche Short-Themen ausbauen. 75 % Zeit Shorts, 25 % Langvideos. Qualität vor Masse.
+- **Endfrage soll zum Diskutieren bringen, keine einfachen Fragen** (kein JA/NEIN, kein „A oder B?“ ohne Begründung); nur als Schrift.
+- Nach 30 Tagen: erfolgreichste Themen und Zuschauerbindung auswerten, gute Formate weiter, schlechte überarbeiten.
+
+
+## Kanal „Warum du so denkst“: verbindliche Content-Regeln (Ali 06.12.2026)
+Gilt für jedes Video, jeden Titel, jedes Skript und jeden Plan für den Kanal **„Warum du so denkst“** (nur für diesen Kanal). Vorher lesen: `~/.claude/skills/WARUM_DU_SO_DENKST_CONTENT_REGELN.md`.
+- **Produktions-Regeln (Ali 06.12.2026 abends, nur dieser Kanal):** ElevenLabs-Stimme immer voller Emotionen passend zum Video (jeder Satz mit Gefühls-Tag); ElevenLabs-Sätze zusammen höchstens rund 68 s, Film unter 70 s; Stimme nur `atempo` bis 1,15; Schlusssatz/Schlussfrage groß in der Bildmitte; Untertitel-auf-Gesicht-Meldung muss 0 sein; Plätze 11/16/20 Uhr. Vollständig: `~/.claude/skills/WARUM_DU_SO_DENKST_CONTENT_REGELN.md`, Abschnitt „Produktions-Regeln“; Vorbilder `stickman-story/vorbild_wurzeln/`.
+- Nur Psychologie, menschliches Verhalten, emotionale Geschichten.
+- **Kein Mitmach-Content:** keine Quizze, Tests, Challenges, Experimente, Abstimmungen, A/B-Auswahl, „Welcher Typ bist du?“, „Schreib JA oder NEIN“, Rätsel, keine künstlichen Kommentaraufforderungen. Endfrage erlaubt, aber nur natürlich und emotional (z. B. „Wann hast du zuletzt deine eigenen Bedürfnisse zurückgestellt?“), bei etwa jedem dritten Video; die anderen enden mit einem starken Gedanken. Nie „Typ A oder B?“, „Schreib JA oder NEIN“, „Wähle eine Zahl“, „Kommentiere, wenn du das kennst“. Abo-Knopf bleibt.
+- Shorts: 3 pro Tag (11:00 menschliche Psychologie, 16:00 emotionale Psychologie, 20:00 Phänomene oder Geschichten; lieber 2 starke als 3 mittelmäßige), 45–70 s; Hook 0–2 s, Konflikt bis 10 s, Entwicklung bis 30 s, Wendung bis 50 s, Auflösung bis 70 s; alle 3–5 s ein neuer Impuls.
+- Psychologie sachlich korrekt, nichts erfinden, keine Ferndiagnosen, keine Motivationssprüche. Vor Rendern und Veröffentlichen die 10 Prüffragen.
+
+
 
 # /goat-news – TradingGoat-Börsen-Short
 
@@ -100,3 +118,59 @@ Projekt: `C:\Users\Alika\OneDrive\Desktop\my-video`. Vorher `my-video/CLAUDE.md`
 - „Keine Anlageberatung“ (und jeder ähnliche Hinweis wie „keine Finanzberatung“, „nur Unterhaltung“) wird in **keinem** Video **gesprochen** – weder vom Erzähler noch von einer Figur, auch nicht als letzter Satz.
 - Er darf und soll **geschrieben** stehen: als Text im Bild (Fußzeile/Endkarte) und in der Caption.
 - Vor dem Vertonen das Skript prüfen: kommt der Satz im gesprochenen Text vor, rausnehmen.
+
+## Alis Regel: Kein Standbild (seit 01.12.2026)
+
+- Im Video steht nie ein Bild still.
+- Muss ein einzelnes Bild verwendet werden, bekommt es immer: `Slow cinematic camera push-in, subtle movement, 5 seconds.`
+- Bei KI-Video diesen Satz wörtlich in den Prompt setzen. Bei selbst gerenderten Videos (Remotion, Blender, ffmpeg) dasselbe umsetzen: 5 Sekunden langsam hineinfahren, dazu eine leichte Bewegung.
+- Neue Regeln von Ali immer an drei Stellen speichern: in den Slash-Befehlen, auf dem PC (Merkdatei) und als PDF.
+
+## Veröffentlichungs-Takt: nur alle 3 Stunden ein Video (Ali 01.12.2026, gilt für alle Slash-Befehle)
+- Ab jetzt wird je Konto/Kanal nur noch **alle 3 Stunden ein Video** veröffentlicht: zwischen zwei geplanten Beiträgen desselben Kontos mindestens 3 Stunden.
+- Beim Einplanen (Metricool) zuerst `getScheduledPosts` der Marke lesen und den nächsten freien Platz mit ≥ 3 h Abstand zu den Nachbar-Beiträgen nehmen; nie zwei Videos eines Kontos enger legen.
+- Mehrere fertige Videos werden hintereinander im 3-Stunden-Raster eingeplant (z. B. 10:00, 13:00, 16:00 …), nicht gebündelt.
+
+## Effizient arbeiten: verbessern statt neu bauen (Ali 03.12.2026, gilt für alle Slash-Befehle und alle Chats)
+
+- Fertiges nie komplett neu machen. Nur das verbessern, was bemängelt wurde; alles andere bleibt wie es ist.
+- Nur geänderte Szenen und Bilder neu rendern; unveränderte Render-Ergebnisse, Szenen, Stimmen und Dateien wiederverwenden (Szenen-Cache, inkrementelles Rendern, Teilstücke beim Schnitt).
+- Vor Änderungen die letzte Fassung sichern; neue Fassung unter neuem Namen speichern, alte nicht überschreiben.
+- Erst schnelle Vorschau/Testbilder, volle Qualität nur für die fertige Fassung. Qualität nie für Tempo senken.
+- Arbeit auf mehrere Agenten verteilen (starkes Modell für Schweres, schnelles für Einfaches); Agenten prüfen parallel, während gerendert wird.
+- Nach jeder Änderung automatisch prüfen (Bildvergleich alt/neu, Ton, Übergänge) und Zeitersparnis nur mit gemessenen Werten nennen.
+- Werkzeuge und Anleitung: `repos/warum-du-so-denkst-videos/horror-videos/nachtkrapp/build/PIPELINE.md` (sobald vorhanden).
+
+
+## Keine Thumbnails mehr (Ali 03.12.2026, geht allen älteren Thumbnail-Regeln vor)
+- Ab jetzt für **kein** Video mehr ein Thumbnail erstellen, bewerten, hochladen oder mitschicken (auch nicht als erstes Bild im Video).
+- Es gibt **nur noch Clickbait-Titel**.
+- Alle älteren Schritte und Sätze zu Thumbnails in diesem und anderen Befehlen sind damit aufgehoben.
+
+## Abo-Klick und Entweder-oder-Endfrage in jedem Video (Ali 04.12.2026)
+
+- Ali (sinngemäß): „Immer in jedes Video ein Abonnieren-Zeichen mit Mausklick-Geräusch mitten im Video einbauen, und am Ende eine Entweder-oder-Frage an die Zuschauer nur als Schrift. Beides dezent, eher im Hintergrund, nicht gesprochen.“
+- Abo-Zeichen: kleiner roter Knopf, Mauszeiger klickt, „ABONNIERT ✓“, ca. 2,5 s; nie auf Gesichtern oder Untertiteln, y 250–1450, rechts 150 px frei.
+- Endfrage nur als Schrift, nicht gesprochen; beides dezent.
+- Modul: `C:\Users\Alika\stickman-studio\pipeline\studio\abo_frage.py` (cairo-Overlays; ffmpeg-Weg für fertige Videos: `python abo_frage.py video.mp4 ziel.mp4 --start S --x 300 --y 360 --frage "A ODER B?" --frage-ab T`), Klick: `abo_klick.wav` daneben.
+
+## Abo-Knopf und Kommentar-Frage in jedem Video (Ali 04.12.2026)
+- Jedes Video bekommt einen YouTube-Abonnieren-Knopf mit Klick-Ton (rot „ABONNIEREN“, Mauszeiger klickt, grau „ABONNIERT“ mit Glocke).
+- Am Ende steht eine Frage mit der Aufforderung, die Antwort in die Kommentare zu schreiben.
+- Im sicheren Bereich (y 300–1400, rechts 150 px frei), nie auf Gesichtern.
+- Videos ohne Sprecher (/clipper-clips, /meme, /gta-clips): Frage nur als Text, nicht gesprochen.
+- Baustein: `~/.claude/skills/stickman-story/vorbild_meinung/szenen/sz_e.py`.
+
+
+## Jedes Video als KI markieren (Ali 04.12.2026, gilt immer, geht älteren Angaben vor)
+Ali: „Ab jetzt immer als Regel für alle Videos, die vertical hochgehen, sollen als KI markiert werden, damit ich keine Verstöße bekomme.“
+- Gilt für alle Kanäle und **jedes Video**, hochkant und quer (Reel, TikTok, Short, langes YouTube-Video).
+- In Metricool immer setzen: `instagramData.isAiGenerated: true`, `tiktokData.isAigc: true`, `youtubeData.isAiGeneratedContent: true`.
+- Auch beim Ändern oder erneuten Hochladen eines Beitrags beibehalten und vor Abschluss prüfen.
+
+## Format „Finanz-Story“ (ein Goat erzählt, ab 06.12.2026)
+- Ali 06.12.: Finanzdinge erklären, aufgebaut wie bei /stickman-story (Erzähl-Bauplan: Tat als Hook, eine Regel, ein „du“, Wende mit „Dann“, kurze Sätze, Schlüsselwort erst im letzten Satz), Stil bleibt Goat-News-Look. **Höchstens 30 s** (58–62 Wörter, Jones mit atempo 1.12 ergibt 23–27 s).
+- Nach dem letzten Satz 3 s Nachlauf: Endfrage nur als Schrift + „Schreib's in die Kommentare“, Abo-Knopf mit Klick in der Mitte (links neben dem Goat, nur bei Zoom ≤ 0,9).
+- Baukasten: Folge in `scripts/goatnews/story_specs.py` eintragen (Szenen mit Wortankern, Titel, Caption, Kommentar), Skript nach `scripts/goatnews/tN.txt`, Jones-Stimme → `vo.wav`, `lipsync.py tN`, `python scripts/goatnews/story_specs.py` (prüft Anker), `bash scripts/goatnews/story_build.sh tN …`. Rahmen: `src/videos/goatnews/Story.tsx`.
+- ElevenLabs: Flow `hBlxN87TwPWlSW671x9r` geht nicht mehr („no access“); erste Generierung ohne flow_id, die übrigen mit der zurückgegebenen (06.12.: `2rQSe2dnW9MD9Dnq4gjH`).
+- Schon gemacht (nicht doppeln): t28 Ponzi, t29 Tulpen-Blase, t30 Bank Run (SVB), t31 Short Squeeze (GameStop), t32 Pump and Dump (Belfort), t33 Bitcoin-Pizza. Eingeplant 07./08.12. je 12, 17, 20 Uhr.
