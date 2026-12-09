@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Anton";src:url("/fonts/anton.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Space Mono";src:url("/fonts/spacemono.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url("/fonts/inter400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url("/fonts/inter600.woff2") format("woff2");font-weight:500 700}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { W, H, drawBadge, drawVignette, drawSubtitle } from './engine.js';
+const name = new URLSearchParams(location.search).get('scene');
+const { SHOTS } = await import(`./${name}/scene.js`);
+const ctx = document.getElementById('c').getContext('2d');
+let TL;
+window.setup = (tl) => { TL = tl; };
+window.renderFrame = (t) => {
+  const s = TL.shots.find((x) => t >= x.t0 && t < x.t1) || TL.shots[TL.shots.length - 1];
+  const f = {}; for (const k in s.flags) if (t >= s.flags[k]) f[k] = s.flags[k];
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  ctx.save(); SHOTS[s.name](ctx, t, (t - s.t0) / (s.t1 - s.t0), t - s.t0, f); ctx.restore();
+  drawVignette(ctx);
+  const c = TL.chunks.find((x) => t >= x.t0 && t < x.end);
+  if (c) drawSubtitle(ctx, c.text, t - c.t0);
+  drawBadge(ctx);
+  const fade = Math.min(1, t / 0.4, (TL.duration - t) / 0.5);
+  if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - Math.max(0, fade)})`; ctx.fillRect(0, 0, W, H); }
+};
+await Promise.all(['400 96px "Anton"', '700 31px "Space Mono"', '400 30px "Inter"', '600 30px "Inter"'].map((f) => document.fonts.load(f)));
+window.pageReady = true;
+</script></body></html>

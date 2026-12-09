@@ -1,0 +1,27 @@
+{
+  "tempo": 1.2,
+  "chunks": [
+    ["JEMAND BRÄT", "hallTop"], ["*EIER* IN"], ["DEINER KÜCHE,"], ["MITTEN IN DER"], ["*NACHT.*"],
+    ["ES KLINGT WIE", "hallFar"], ["*LENA.*"], ["SIE SUMMT IHR"], ["*LIED.*", "photo"],
+    ["ABER LENA ARBEITET"], ["NACHTS AN DER"], ["*TANKSTELLE.*"], ["SIE IST NIE"],
+    ["VOR *SONNENAUFGANG* ZU", "hallFar"], ["HAUSE."],
+    ["DU SCHLEICHST ZUR", "hallWalk"], ["*TREPPE.*", "doorMid"], ["SIE STEHT AM"], ["HERD"], ["IN IHRER ROTEN"], ["*WESTE*"], ["MIT DEM *RÜCKEN*"],
+    ["ZU DIR.", "hallMid"], ["„DU BIST NOCH"], ["*WACH,*"], ["KLEINER."], ["*HUNGER?*“"],
+    ["DANN *VIBRIERT* DEIN", "phoneLock"], ["HANDY."], ["ES IST *LENA.*"], ["„ICH BIN AUF"], ["DER *ARBEIT.*"], ["JEMAND IST IM"], ["*HAUS.*"], ["*VERSTECK* DICH.“"],
+    ["LENA SCHREIBT IMMER", "phoneChat"], ["KLEIN,"], ["VOLLER *TIPPFEHLER.*", null, "typos"], ["DIESE NACHRICHT IST"], ["*PERFEKT.*"], ["JEDER *PUNKT* SITZT", null, "dots"],
+    ["UND LENA HAT", "hallMid"], ["DIR EINE *REGEL*"], ["GEGEBEN."], ["WENN JEMAND SAGT,"], ["ER SEI SIE,"], ["FRAG NACH DEM"], ["*PASSWORT.*"],
+    ["ALSO *FRAGST* DU:", "hallMidIn"], ["„LENA, WAS IST"], ["UNSER *PASSWORT?*“", "doorClose"],
+    ["DAS SUMMEN"], ["*VERSTUMMT.*"], ["„*ZITRONE.*“"], ["DAS *STIMMT.*"], ["NIEMAND SONST *KENNT*", "kitchen"], ["ES."],
+    ["SIE DREHT SICH"], ["IMMER NOCH NICHT"], ["*UM.*"], ["DIE PFANNE *ZISCHT*"],
+    ["WEITER.", "hallCall"], ["„KOMM *RUNTER,*"], ["KLEINER."], ["DEINE EIER"],
+    ["WERDEN *KALT.*“", "phoneChat2"], ["DEIN HANDY *VIBRIERT*"], ["WIEDER."], ["„GEH NICHT DIE", null, "msg2"], ["*TREPPE* RUNTER."],
+    ["DU HAST NIEMANDEM", "darkDoor"], ["GESAGT,"],
+    ["*WO* DU BIST.“", "phoneChat3"], ["DANN NOCH EINE"], ["*NACHRICHT.*", null, "photo"], ["EIN *FOTO*"], ["VON *DIR,*", null, "full"], ["OBEN AN DER"], ["TREPPE,"], ["AUFGENOMMEN DIREKT"], ["*HINTER* DIR."],
+    ["„KOMM *RUNTER*“,", "hallCall"], ["SAGT *LENA.*"], ["„*KLEINER,*", "hallBack"], ["WO *GEHST* DU"], ["HIN?“"],
+    ["ES IST LENAS", "reveal"], ["*GESICHT,*"], ["*FAST.*"], ["IN DIE LÄNGE"], ["*GEZOGEN,*"], ["DIE AUGEN ZU"], ["WEIT *AUSEINANDER*"],
+    ["UND IHR MUND", null, "mouth"], ["HÄNGT *OFFEN.*"], ["WEIT *OFFEN,*"], ["VIEL ZU *LANG.*"],
+    ["UND SIE RENNT", "runHall"], ["*LOS.*"],
+    ["DU *RENNST* AUCH.", "bedDoor"], ["DIE *TÜR.*"], ["DU *KNALLST* SIE"], ["ZU."],
+    ["DANN *STILLE.*", "bedClosed"]
+  ]
+}
