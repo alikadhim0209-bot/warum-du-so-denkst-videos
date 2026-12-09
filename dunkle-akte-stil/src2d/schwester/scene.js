@@ -448,8 +448,8 @@ function chatScreen(ctx, t, st, photoFn) {
   }
 }
 function phoneShot(ctx, t, bgCam, screenFn, raise = 1) {
-  drawHall(ctx, camAt(bgCam, bgCam, 0, t), t, { lena: 'back' });
-  ctx.fillStyle = 'rgba(8,10,14,0.55)'; ctx.fillRect(0, 0, W, H);
+  if (!globalThis.NOBG) drawHall(ctx, camAt(bgCam, bgCam, 0, t), t, { lena: 'back' });
+  ctx.fillStyle = globalThis.NOBG ? 'rgba(8,10,14,0.4)' : 'rgba(8,10,14,0.55)'; ctx.fillRect(0, 0, W, H);
   ctx.save();
   ctx.translate(wob(t, 5) * 6, (1 - easeOut(raise)) * 1500 + wob(t, 6) * 8);
   ctx.translate(W / 2, H / 2); ctx.rotate(wob(t, 7, 0.6) * 0.008 - 0.01); ctx.translate(-W / 2, -H / 2);
