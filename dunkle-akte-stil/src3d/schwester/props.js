@@ -16,7 +16,7 @@ export function buildCruiser(parent) {
   for (const s of [1, -1]) { for (const [x, tilt] of [[0.95, -0.5], [-0.15, 0], [-1.25, 0.45]]) { const b = box(g, 0.07, 0.62, 0.06, pil, x, 1.14, s * 0.84); b.rotation.z = tilt; } box(g, 2.4, 0.3, 0.05, navy, -0.15, 0.93, s * 0.9); box(g, 2.0, 0.04, 0.06, pil, -0.15, 1.44, s * 0.84); }
   C.roofF = box(g, 0.55, 0.05, 1.7, navy, 0.55, 1.45, 0); C.roofR = box(g, 0.75, 0.05, 1.7, navy, -0.78, 1.45, 0); C.roofM = box(g, 0.7, 0.05, 1.7, navy, -0.08, 1.45, 0);
   C.tear = grp(g, -0.08, 1.45, 0); for (let i = 0; i < 10; i++) { const s = i < 5 ? 1 : -1, t = add(C.tear, new THREE.ConeGeometry(0.1, 0.34, 3), navy, (i % 5 - 2) * 0.15, -0.08, s * (0.45 + rnd(i) * 0.25)); t.rotation.set(s * (2.2 + rnd(i * 3) * 0.5), 0, rnd(i * 7) - 0.5); } for (const s of [1, -1]) box(C.tear, 0.7, 0.05, 0.32, navy, 0, 0, s * 0.7); C.tear.visible = false;
-  const head = box(g, 2.1, 0.03, 1.66, 0x2a2f3a, -0.15, 1.42, 0, false); C.headliner = head;
+  box(g, 0.56, 0.03, 1.66, 0x2a2f3a, 0.55, 1.42, 0, false); box(g, 0.76, 0.03, 1.66, 0x2a2f3a, -0.81, 1.42, 0, false); C.headliner = box(g, 0.72, 0.03, 1.66, 0x2a2f3a, -0.08, 1.42, 0, false);
   // Lichtbalken
   box(g, 0.26, 0.07, 1.2, 0x1a1a1c, -0.05, 1.5, 0); C.red = new THREE.MeshStandardMaterial({ color: 0x551111, emissive: 0xff2020, emissiveIntensity: 0 }); C.blue = new THREE.MeshStandardMaterial({ color: 0x111855, emissive: 0x2050ff, emissiveIntensity: 0 });
   add(g, new THREE.BoxGeometry(0.24, 0.13, 0.5), C.red, -0.05, 1.59, -0.33); add(g, new THREE.BoxGeometry(0.24, 0.13, 0.5), C.blue, -0.05, 1.59, 0.33);
@@ -25,14 +25,25 @@ export function buildCruiser(parent) {
   for (const s of [1, -1]) { sph(g, 0.1, glowMat(0xfff2cc, 2.5), 2.28, 0.62, s * 0.62, 1); box(g, 0.05, 0.1, 0.3, glowMat(0xff2a2a, 1.2), -2.3, 0.66, s * 0.65, false); }
   C.beam = new THREE.SpotLight(0xfff0d0, 0, 60, 0.42, 0.7, 1.1); C.beam.position.set(2.2, 0.8, 0); C.beam.target.position.set(14, 0.2, 0); g.add(C.beam, C.beam.target);
   // ---------- innen ----------
-  const I = C.inside = grp(g), seat = 0x1b1d24;
+  const I = C.inside = grp(g), seat = 0x343846;
   box(I, 2.9, 0.05, 1.66, 0x111216, -0.15, 0.36, 0, false);
   for (const s of [-1, 1]) { box(I, 0.5, 0.14, 0.5, seat, 0.2, 0.62, s * 0.42); const b = box(I, 0.12, 0.62, 0.5, seat, -0.06, 0.98, s * 0.42); b.rotation.z = -0.12; box(I, 0.1, 0.2, 0.28, seat, -0.1, 1.33, s * 0.42); }
   box(I, 0.5, 0.14, 1.5, seat, -0.85, 0.6, 0); const rb = box(I, 0.12, 0.66, 1.5, seat, -1.14, 0.96, 0); rb.rotation.z = -0.15; box(I, 0.36, 0.06, 1.6, 0x14161b, -1.42, 1.0, 0);
-  box(I, 0.34, 0.3, 1.64, 0x17191f, 1.08, 0.92, 0); box(I, 0.5, 0.05, 1.64, 0x101116, 1.25, 1.06, 0);                 // Armaturenbrett
+  box(I, 0.34, 0.3, 1.64, 0x2a2d37, 1.08, 0.92, 0); box(I, 0.5, 0.05, 1.64, 0x1c1f27, 1.25, 1.06, 0);                 // Armaturenbrett
   C.dash = add(I, new THREE.PlaneGeometry(0.3, 0.1), glowMat(0x39d08a, 0.9), 0.905, 0.96, -0.42, false); C.dash.rotation.y = -Math.PI / 2;
   C.radio = add(I, new THREE.PlaneGeometry(0.22, 0.09), glowMat(0x3ddc84, 1.0), 0.905, 0.9, 0.05, false); C.radio.rotation.y = -Math.PI / 2;
-  C.wheel = grp(I, 0.8, 1.02, -0.42); C.wheel.rotation.z = -0.35; const rim = add(C.wheel, new THREE.TorusGeometry(0.19, 0.022, 6, 18), 0x0b0b0d); rim.rotation.y = Math.PI / 2; C.rim = rim; for (const a of [0, 2.1, 4.2]) { const sp = box(rim, 0.03, 0.19, 0.02, 0x0b0b0d, Math.sin(a) * 0.095, Math.cos(a) * 0.095, 0); sp.rotation.z = -a; } cyl(C.wheel, 0.03, 0.03, 0.3, 0x0b0b0d, 0.15, 0, 0, 6).rotation.z = Math.PI / 2;
+  // Lenkrad als richtiges Teil: dicker Kranz, Nabe, drei Speichen, Lenksaeule
+  C.wheel = grp(I, 0.8, 1.02, -0.42); C.wheel.rotation.z = -0.35; const rim = grp(C.wheel); C.rim = rim; C.rimR = 0.19;
+  { const wm = 0x30333c, t0 = add(rim, new THREE.TorusGeometry(0.19, 0.027, 8, 28), wm); t0.rotation.y = Math.PI / 2; const hub = cyl(rim, 0.06, 0.06, 0.05, 0x3a3d47, 0, 0, 0, 12); hub.rotation.z = Math.PI / 2; add(rim, new THREE.CircleGeometry(0.035, 10), 0x4a4e5a, -0.027, 0, 0, false).rotation.y = -Math.PI / 2;
+    for (const a of [Math.PI / 2, -Math.PI / 2, Math.PI]) { const sp = box(rim, 0.025, 0.17, 0.04, wm, 0, Math.cos(a) * 0.1, Math.sin(a) * 0.1); sp.rotation.x = a; } }
+  cyl(C.wheel, 0.035, 0.04, 0.34, 0x15161b, 0.17, 0, 0, 8).rotation.z = Math.PI / 2;
+  // Tacho, Mittelkonsole, Tuerverkleidung, Rueckspiegel, Scheibenrahmen
+  for (const z of [-0.5, -0.34]) { const d = add(I, new THREE.CircleGeometry(0.06, 16), glowMat(0x9fd8ff, 0.55), 0.9, 1.0, z, false); d.rotation.y = -Math.PI / 2; const nd = box(I, 0.004, 0.05, 0.008, glowMat(0xff5a3a, 1.2), 0.895, 1.02, z, false); nd.rotation.x = z * 3; }
+  box(I, 0.36, 0.16, 0.5, 0x262932, 1.02, 1.05, -0.42); box(I, 0.9, 0.3, 0.22, 0x20232b, 0.45, 0.7, 0); box(I, 0.05, 0.16, 0.05, 0x3a3d47, 0.5, 0.92, 0); sph(I, 0.035, 0x55585f, 0.5, 1.01, 0, 0);
+  for (const s2 of [1, -1]) { box(I, 1.1, 0.36, 0.05, 0x23262e, 0.35, 0.92, s2 * 0.86); box(I, 0.3, 0.04, 0.09, 0x3a3d47, 0.35, 1.0, s2 * 0.82); const ap = box(I, 0.07, 0.75, 0.07, 0x14171f, 1.0, 1.2, s2 * 0.84); ap.rotation.z = -0.62; }
+  box(I, 0.06, 0.05, 1.7, 0x14171f, 0.78, 1.42, 0); box(I, 0.03, 0.07, 0.24, 0x0c0d11, 0.72, 1.33, 0); add(I, new THREE.PlaneGeometry(0.22, 0.055), 0x5a6a8a, 0.703, 1.33, 0, false).rotation.y = -Math.PI / 2;
+  // dein Schoss auf dem Fahrersitz (nur aus der Fahrersicht sichtbar)
+  C.lap = grp(I); for (const s2 of [-1, 1]) { const th = box(C.lap, 0.46, 0.13, 0.15, 0x3b4252, 0.34, 0.8, -0.42 + s2 * 0.1); th.rotation.z = 0.18; const shn = box(C.lap, 0.12, 0.42, 0.13, 0x353b4a, 0.6, 0.58, -0.42 + s2 * 0.1); shn.rotation.z = -0.35; } C.lap.visible = false;
   // Gitter zwischen vorn und hinten
   C.cage = grp(I, -0.3, 0, 0); for (let i = 0; i < 9; i++) box(C.cage, 0.015, 0.62, 0.015, 0x3a3d44, 0, 1.12, -0.76 + i * 0.19, false); for (let j = 0; j < 4; j++) box(C.cage, 0.015, 0.015, 1.6, 0x3a3d44, 0, 0.84 + j * 0.19, 0, false);
   // Blutspritzer innen (Scheibe/Gitter), Einschussloch

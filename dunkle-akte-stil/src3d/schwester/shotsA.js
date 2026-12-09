@@ -78,8 +78,8 @@ export function shotsA(E) {
     // Im Schrank neben ihr: ihr Hals streckt sich in die Maentel
     closetLena: (t, p, u, f) => {
       const n = ease(k(f.neck, t, 2.6)), mo = ease(k(f.mouth, t, 1.4)); inside({ closet: 0.9, steam: 0 }); H.coats.forEach((c, i) => { c.visible = i < 1; });
-      const sp = u > 0.3 && u < 16.5 && Math.sin(u * 1.9) > -0.3; F.m2.at(4.42, UP, 3.02, PI).set({ ...POSE.stand(t), arms: n > 0.05 ? [[0.05, 0.12, 0.1], [0.05, 0.12, 0.1]] : [[0.5, 0.2, 0.9], [0.5, 0.2, 0.9]], n, mouth: Math.max(mo, sp && !n ? E.talk(t, 0.8) : 0), brow: n ? 0 : (u > 9 ? 0.7 : -0.5), head: [0, n ? 0 : -0.1, Math.sin(t * 0.8) * 0.03] });
-      E.pov(4.4, 1.86, 0, lerp(0.08, 0.5, n), { y: UP, h: 1.25, fov: lerp(46, 62, n), shake: mo * 0.008 }); E.dim = 0.05;
+      const sp = u > 0.3 && u < 16.5 && Math.sin(u * 1.9) > -0.3; F.m2.at(4.42, UP - n * 0.72, 3.02 - n * 0.25, PI).set({ ...POSE.stand(t), arms: n > 0.05 ? [[0.05, 0.12, 0.1], [0.05, 0.12, 0.1]] : [[0.5, 0.2, 0.9], [0.5, 0.2, 0.9]], n, mouth: Math.max(mo, sp && !n ? E.talk(t, 0.8) : 0), brow: n ? 0 : (u > 9 ? 0.7 : -0.5), head: [0, n ? 0 : -0.1, Math.sin(t * 0.8) * 0.03 + n * 0.3], neckBend: n * 0.5 });
+      E.pov(4.4, 1.86, 0, lerp(0.08, 0.3, n), { y: UP, h: 1.25, fov: lerp(46, 62, n), shake: mo * 0.008 }); E.dim = 0.05;
     },
     // Raus aus dem Schrank, umdrehen, Tueren zuschlagen
     burstOut: (t, p) => {
@@ -99,7 +99,7 @@ export function shotsA(E) {
     climbOut: (t, p) => {
       const fall = ease(seg(p, 0, 0.16)), op = easeOut(seg(p, 0.1, 0.28)) * 1.55, st = ease(seg(p, 0.25, 0.75)), mx = lerp(4.5, 3.2, st);
       inside({ c0: op, c1: op, closet: 1, steam: 0 });
-      F.m2.at(mx, UP, 2.5, -PI / 2).set({ ...(st > 0 && st < 1 ? POSE.walk(st * 7, 0.7) : POSE.stand(t)), n: 1, mouth: 1, lean: lerp(0.3, 0.75, ease(seg(p, 0.5, 1))), neckBend: -0.5, arms: [[0.9, 0.7, 0.4], [0.9, 0.7, 0.4]], head: [0, -0.5, 0] });
+      F.m2.at(mx, UP - 0.62, 2.5, -PI / 2).set({ ...(st > 0 && st < 1 ? POSE.walk(st * 7, 0.7) : POSE.stand(t)), n: 1, mouth: 1, lean: lerp(0.3, 0.75, ease(seg(p, 0.5, 1))), neckBend: 0.9, arms: [[0.9, 0.7, 0.4], [0.9, 0.7, 0.4]], head: [0, -0.5, 0.45] });
       const x = lerp(3.42, 2.4, fall); E.pov(x, 2.5, PI / 2, lerp(-0.04, 0.62, fall), { y: UP, h: lerp(1.3, 0.32, fall), fov: 72, roll: fall * 0.08, shake: (1 - seg(p, 0.16, 0.3)) * fall * 0.03 });
       E.hand(0, -0.3, -0.34, 0.3, [0.2, 0.6, 1], [0, 1, 0.4], E.POSES.FLAT);
     },

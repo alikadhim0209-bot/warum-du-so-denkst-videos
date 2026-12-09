@@ -61,13 +61,13 @@ export function shotsB(E) {
       const adv = ease(seg(u, 2, 9.5)), mp = [lerp(0.6, -1.3, adv), lerp(9.9, 11.6, adv)];
       const a1 = [lerp(-4.6, -2.9, ease(k(f.cops, t, 2.2))), lerp(15.0, 12.5, ease(k(f.cops, t, 2.2)))], a2 = [lerp(-5.8, -4.1, ease(k(f.cops, t, 2.6))), lerp(14.8, 13.4, ease(k(f.cops, t, 2.6)))];
       const step = f.shoot ? clamp((t - f.shoot) * 0.14, 0, 0.5) : 0; a1[0] += step; a2[0] += step;
-      const kick = (s) => (sh ? Math.max(0, Math.sin(t * (17 + s * 4) + s)) ** 4 : 0);
+      const bg = sh ? E.bang(t, [0, 0.35, 0.8, 1.5, 2.1].map((d) => f.shoot + d)) : { kick: 0, flash: false, idx: -1 }, kick = (s) => (bg.idx >= 0 && bg.idx % 2 === s ? bg.kick : 0), fl2 = (s) => bg.flash && bg.idx % 2 === s;
       if (att < 0) {
         pair(mp[0], mp[1], E.yawTo(mp[0], mp[1], a1[0], a1[1]) * turn + E.yawTo(0.6, 9.9, 1.3, 11.4) * (1 - turn), t, { run: adv > 0 && adv < 1 ? 0.5 : 0, blood: sh, mouth: 1, lean: 0.2 });
         if (sh) spray.set(t, mp[0], 1.3, mp[1], 0.6, 0.7);
         if (f.cops) { const w1 = k(f.cops, t, 2.2), w2 = k(f.cops, t, 2.6), mv = step > 0 && step < 0.5;
-          F.c1.at(a1[0], 0, a1[1], E.yawTo(a1[0], a1[1], mp[0], mp[1])).set(w1 < 1 ? { ...POSE.aim(0, w1 * 9), brow: -0.5 } : { ...POSE.aim(kick(0), mv ? t * 3 : null), mouth: sh ? 0.7 : 0.2, brow: -0.6 });
-          F.c2.at(a2[0], 0, a2[1], E.yawTo(a2[0], a2[1], mp[0], mp[1])).set(w2 < 1 ? { ...POSE.aim(0, w2 * 10 + 1), brow: -0.5 } : { ...POSE.aim(kick(1), mv ? t * 3 + 2 : null), mouth: sh ? 0.5 : 0, brow: -0.6 }); }
+          F.c1.at(a1[0], 0, a1[1], E.yawTo(a1[0], a1[1], mp[0], mp[1])).set(w1 < 1 ? { ...POSE.aim(0, w1 * 9), brow: -0.5 } : { ...POSE.aim(kick(0), mv ? t * 3 : null), mouth: sh ? 0.7 : 0.2, brow: -0.6, gun: true, flash: fl2(0) }); if (fl2(0)) E.flashAt(0, a1[0] + 0.5, 1.4, a1[1] - 0.3);
+          F.c2.at(a2[0], 0, a2[1], E.yawTo(a2[0], a2[1], mp[0], mp[1])).set(w2 < 1 ? { ...POSE.aim(0, w2 * 10 + 1), brow: -0.5 } : { ...POSE.aim(kick(1), mv ? t * 3 + 2 : null), mouth: sh ? 0.5 : 0, brow: -0.6, gun: true, flash: fl2(1) }); if (fl2(1)) E.flashAt(1, a2[0] + 0.5, 1.4, a2[1] - 0.3); }
       } else {
         const j = ease(clamp(att / 0.45)), mq = mixA(mp, [a1[0] + 0.5, a1[1] - 0.1], j);
         pair(mq[0], mq[1], -PI / 2, t, { run: att < 0.45 ? 1.5 : 0.8, blood: 1, flail: true, lean: 0.55, y: att < 0.45 ? Math.sin(att / 0.45 * PI) * 0.7 : 0 });

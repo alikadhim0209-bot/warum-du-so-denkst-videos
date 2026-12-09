@@ -45,6 +45,10 @@ export async function build(canvas) {
     cam.rotateZ((o.roll || 0) + Math.sin(d * 2.1) * 0.012 * b + (sh ? Math.sin(E.t * 57) * sh * 0.3 : 0)); cam.fov = o.fov || 68; cam.updateProjectionMatrix();
   };
   E.look = (pos, tgt, fov = 50, roll = 0) => { cam.position.set(...pos); cam.lookAt(...tgt); cam.rotateZ(roll); cam.fov = fov; cam.updateProjectionMatrix(); };
+  // Schuesse: Zeitpunkte sind dieselben wie im Ton (sfx.py)
+  E.bang = (t, times, dur = 0.1) => { let kick = 0, flash = false, idx = -1; times.forEach((ti, i) => { const d = t - ti; if (d >= 0) { kick = Math.exp(-d * 10); idx = i; flash = d < dur; } }); return { kick, flash, idx }; };
+  E.mz = [0, 1].map(() => { const l = new THREE.PointLight(0xffd27a, 0, 20, 1.5); scene.add(l); return l; });
+  E.flashAt = (i, x, y, z, k = 1) => { E.mz[i].position.set(x, y, z); E.mz[i].intensity = 90 * k; E.white = Math.max(E.white, 0.13 * k); };
   E.yawTo = (x0, z0, x1, z1) => Math.atan2(x1 - x0, z1 - z0);
   E.talk = (t, k = 1) => (0.12 + 0.3 * Math.abs(Math.sin(t * 9.5)) * (0.6 + 0.4 * Math.sin(t * 3.3))) * k;
   E.dim = 0; E.tint = null;
@@ -52,7 +56,7 @@ export async function build(canvas) {
   const TWO_D = new Set(['photo', 'theEnd']);
 
   return { frame(s, t, p, u, f) {
-    E.t = t; E.dim = 0; E.tint = null; E.over = null; E.exposure = 1.0;
+    E.t = t; E.white = 0; E.mz.forEach((l) => { l.intensity = 0; }); E.dim = 0; E.tint = null; E.over = null; E.exposure = 1.0;
     for (const k in E.F) E.F[k].root.visible = false;
     for (const h of E.hands) h.root.visible = false;
     for (const k in E.sets) E.sets[k].visible = false;
@@ -61,7 +65,7 @@ export async function build(canvas) {
     shots[s.name](t, p, u, f, s);
     cam.updateMatrixWorld(); for (const k in E.F) if (E.F[k].root.visible) E.F[k].update(cam, t);
     R.toneMappingExposure = E.exposure; R.render(scene, cam);
-    const dim = E.dim, tint = E.tint, over = E.over;
-    return (ctx) => { if (tint) { ctx.fillStyle = tint; ctx.fillRect(0, 0, 1080, 1920); } if (dim > 0) { ctx.fillStyle = `rgba(4,5,9,${clamp(dim)})`; ctx.fillRect(0, 0, 1080, 1920); } if (over) { globalThis.NOBG = 1; S2D[over](ctx, t, p, u, f); } };
+    const dim = E.dim, tint = E.tint, over = E.over, white = E.white;
+    return (ctx) => { if (white > 0) { ctx.fillStyle = `rgba(255,236,190,${white})`; ctx.fillRect(0, 0, 1080, 1920); } if (tint) { ctx.fillStyle = tint; ctx.fillRect(0, 0, 1080, 1920); } if (dim > 0) { ctx.fillStyle = `rgba(4,5,9,${clamp(dim)})`; ctx.fillRect(0, 0, 1080, 1920); } if (over) { globalThis.NOBG = 1; S2D[over](ctx, t, p, u, f); } };
   } };
 }
