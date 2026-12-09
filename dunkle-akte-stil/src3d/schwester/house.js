@@ -23,8 +23,8 @@ export function buildHouse(scene) {
   box(G, 1.3, 5.4, 0.1, C.wall, -2, 2.7, 5.0);                       // Suedwand Podest
   box(G, 1.5, 0.1, 7.0, 0x1f252d, -2, 5.4, 1.5, false);              // Decke
   // Wand zur Kueche mit Durchgang
-  box(G, 0.22, 5.4, 0.1, C.wall, -2.56, 2.7, -2.05); box(G, 0.22, 5.4, 0.1, C.wall, -1.44, 2.7, -2.05); box(G, 0.9, 3.3, 0.1, C.wall, -2, 3.75, -2.05);
-  box(G, 0.06, 2.1, 0.14, C.trim, -2.47, 1.05, -2.05); box(G, 0.06, 2.1, 0.14, C.trim, -1.53, 1.05, -2.05); box(G, 1.0, 0.06, 0.14, C.trim, -2, 2.13, -2.05);
+  box(G, 0.22, 5.4, 0.1, C.wall, -2.56, 2.7, -2.05); box(G, 0.22, 5.4, 0.1, C.wall, -1.44, 2.7, -2.05); box(G, 0.9, 2.9, 0.1, C.wall, -2, 3.95, -2.05);
+  box(G, 0.06, 2.5, 0.14, C.trim, -2.47, 1.25, -2.05); box(G, 0.06, 2.5, 0.14, C.trim, -1.53, 1.25, -2.05); box(G, 1.0, 0.06, 0.14, C.trim, -2, 2.53, -2.05);
   box(G, 0.04, 0.05, 3.9, 0x6b5a48, -2.62, UP - 1.2, 1.2).rotation.x = Math.atan2(STEP_H, STEP_D); // Handlauf
   // Bilder an der Wand
   for (const [z, y, c] of [[2.2, 4.1, 0x3d5a6a], [1.0, 3.3, 0x6a5a3d], [4.3, 4.3, 0x5a3d4a]]) { box(G, 0.03, 0.42, 0.34, 0x151515, -2.64, y, z, false); box(G, 0.035, 0.34, 0.26, c, -2.635, y, z, false); }
@@ -72,7 +72,7 @@ export function buildHouse(scene) {
   // Licht im Zimmer: Mond durchs Fenster
   H.moonIn = new THREE.SpotLight(0x9db4e8, 60, 12, 0.5, 0.7, 1.2); H.moonIn.position.set(2.6, 7.2, 8.5); H.moonIn.target.position.set(1.2, UP, 2.6); H.moonIn.castShadow = true; H.moonIn.shadow.mapSize.set(1024, 1024); H.moonIn.shadow.bias = -0.002; B.add(H.moonIn, H.moonIn.target);
   H.roomFill = new THREE.PointLight(0x6f86b8, 4, 8, 1.5); H.roomFill.position.set(1.4, UP + 2.2, 2.6); B.add(H.roomFill);
-  H.stairFill = new THREE.PointLight(0x5f76a8, 3.5, 9, 1.4); H.stairFill.position.set(-2, UP + 2.2, 3.4); G.add(H.stairFill);
+  H.stairFill = new THREE.PointLight(0x6f86b8, 7, 10, 1.3); H.stairFill.position.set(-2, UP + 2.2, 3.4); G.add(H.stairFill);
   H.closetGlow = new THREE.PointLight(0x7f96c8, 0, 3, 1.5); H.closetGlow.position.set(4.3, UP + 1.5, 2.5); B.add(H.closetGlow);
   // ---------- Aussen ----------
   const X = grp(G);
@@ -98,7 +98,7 @@ export function buildHouse(scene) {
   H.fight = new THREE.PointLight(0xffd27a, 0, 7, 1.5); H.fight.position.set(1.6, UP + 1.5, 3.5); B.add(H.fight);
   // Garten
   const lawn = canvasTex(256, 256, (g) => { g.fillStyle = '#1d3325'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { g.fillStyle = ['#244030', '#182a1f', '#2a4a36'][i % 3]; g.fillRect(rnd(i) * 256, rnd(i + 5) * 256, 2, 5); } }); lawn.wrapS = lawn.wrapT = THREE.RepeatWrapping; lawn.repeat.set(30, 12);
-  add(X, new THREE.PlaneGeometry(90, 18), new THREE.MeshStandardMaterial({ map: lawn, roughness: 1 }), 0, 0, 4, false).rotation.x = -Math.PI / 2;
+  add(X, new THREE.PlaneGeometry(90, 18), new THREE.MeshStandardMaterial({ map: lawn, roughness: 1 }), 0, -0.03, 4, false).rotation.x = -Math.PI / 2;
   box(X, 1.2, 0.04, 5.6, C.walk, 0, 0.02, 9.6); box(X, 90, 0.12, 1.4, C.walk, 0, 0.06, 13.1); box(X, 90, 0.1, 9, C.road, 0, 0.0, 18.3, false);
   for (let i = -12; i < 12; i++) box(X, 1.6, 0.012, 0.12, 0xb9b4a0, i * 3.6, 0.056, 18.3, false);
   // Grashalme in Kameranaehe (Landestelle)
@@ -109,7 +109,7 @@ export function buildHouse(scene) {
   const tree = (x, z, s) => { cyl(X, 0.16 * s, 0.22 * s, 3 * s, 0x1b1511, x, 1.5 * s, z, 6); sph(X, 1.6 * s, 0x18261e, x, 3.8 * s, z, 1); sph(X, 1.1 * s, 0x1c2d23, x + 0.7 * s, 4.7 * s, z + 0.3, 1); };
   tree(-7.5, 8, 1.1); tree(8.5, 10.5, 1.2); tree(-13, 3, 1.3); tree(14, 4, 1.2);
   for (let i = 0; i < 16; i++) { box(X, 0.06, 0.8, 0.02, 0xd8d8d2, 4.6 + i * 0.22, 0.4, 12.3); } box(X, 3.4, 0.05, 0.03, 0xd8d8d2, 6.2, 0.6, 12.31);
-  cyl(X, 0.04, 0.04, 1.0, 0x9a9a9a, -1.4, 0.5, 12.2, 6); box(X, 0.22, 0.2, 0.4, 0xd9dad6, -1.4, 1.08, 12.2);            // Briefkasten
+  cyl(X, 0.04, 0.04, 1.0, 0x9a9a9a, 3.9, 0.5, 12.2, 6); box(X, 0.22, 0.2, 0.4, 0xd9dad6, 3.9, 1.08, 12.2);            // Briefkasten
   // Laternen + Nachbarhaeuser
   H.lamps = [-9, 9].map((x) => { cyl(X, 0.06, 0.08, 5, 0x23262d, x, 2.5, 13.3, 6); box(X, 0.9, 0.06, 0.1, 0x23262d, x, 5, 13.7); sph(X, 0.13, glowMat(0xffe2a8, 3), x, 4.92, 14.1, 1); const l = new THREE.PointLight(0xffd9a0, 30, 22, 1.5); l.position.set(x, 4.8, 14.1); X.add(l); return l; });
   for (const [x, w, c, lit] of [[-16, 8, 0x3b4352, 1], [-6, 7, 0x4a4038, 0], [3, 8, 0x38424a, 1], [13, 7, 0x44384a, 0], [23, 8, 0x3b4352, 1]]) { box(X, w, 4.6, 7, c, x, 2.3, 28); const r = add(X, new THREE.CylinderGeometry(0.01, w * 0.72, 2, 4, 1), 0x1d2026, x, 5.6, 28); r.rotation.y = Math.PI / 4; add(X, new THREE.PlaneGeometry(1.1, 1.1), lit ? glowMat(0xd9b65a, 1.2) : mat(0x10141c), x - 1.6, 1.6, 24.45, false).rotation.y = Math.PI; add(X, new THREE.PlaneGeometry(1.1, 1.1), mat(0x10141c), x + 1.6, 1.6, 24.45, false).rotation.y = Math.PI; }
