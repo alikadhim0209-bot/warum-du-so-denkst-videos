@@ -6,7 +6,7 @@ import {
 } from '../engine.js';
 
 // ---------- Farben (andere Umgebung als die Vorlage: blaugruenes Haus, warme Kueche) ----------
-const C = {
+export const C = {
   wallL: '#22303a', wallR: '#1c2830', ceil: '#131a20', doorWall: '#19232a',
   tread: '#3b4149', riser: '#262b32', warm: '#a8854e', rug: '#1f4034', rugEdge: '#2c5a49',
   floorHall: '#2b2f35',
@@ -83,7 +83,7 @@ function drawKitchen(ctx, cam, t, o) {
 }
 
 // Lena von hinten (Einheit Meter, Ursprung an den Fuessen, y nach oben)
-function lenaBack(ctx, t, o) {
+export function lenaBack(ctx, t, o) {
   const sway = Math.sin(t * 1.7) * 0.012 * (o.hum == null ? 1 : o.hum);
   ctx.fillStyle = C.jeans;
   ctx.fillRect(-0.125, 0.03, 0.095, 0.86); ctx.fillRect(0.03, 0.03, 0.095, 0.86);
@@ -115,7 +115,7 @@ function lenaBack(ctx, t, o) {
 }
 
 // Lena von vorn als Wesen: n = Halslaenge 0..1, m = Mund 0..1
-function lenaFront(ctx, t, o) {
+export function lenaFront(ctx, t, o) {
   const n = o.neck || 0, m = o.mouth || 0, run = o.run || 0;
   const neckLen = 0.1 + n * 0.55;
   const armLen = 0.78 + n * 0.3;
@@ -207,7 +207,7 @@ function billboard(ctx, cam, pos, fn, t, o) {
 }
 
 // Kind von hinten (fuer das Foto)
-function kidBack(ctx) {
+export function kidBack(ctx) {
   ctx.fillStyle = '#20242c'; ctx.fillRect(-0.1, 0.02, 0.08, 0.55); ctx.fillRect(0.02, 0.02, 0.08, 0.55);
   ctx.fillStyle = C.hoodie;
   ctx.beginPath(); ctx.moveTo(-0.17, 1.02); ctx.lineTo(0.17, 1.02); ctx.lineTo(0.15, 0.52); ctx.lineTo(-0.15, 0.52); ctx.closePath(); ctx.fill();
@@ -527,7 +527,7 @@ function darkDoor(ctx, t, p) {
 }
 
 // Zimmertuer von innen. open: 1 = offen, 0 = zu
-function bedroomDoor(ctx, t, o) {
+export function bedroomDoor(ctx, t, o) {
   const open = o.open, shake = o.shake || 0;
   ctx.save(); ctx.translate(Math.sin(t * 90) * shake, Math.cos(t * 77) * shake);
   ctx.fillStyle = '#232c35'; ctx.fillRect(-40, -40, W + 80, H + 80);

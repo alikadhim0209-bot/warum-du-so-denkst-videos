@@ -1,4 +1,4 @@
-"""Sounddesign Akt 1 (alles synthetisch): Musikbett, Summen, Pfanne, Handy, Schock, Schritte, Tuer.
+"""Sounddesign ganzer Film (alles synthetisch): Musikbett, Summen, Pfanne, Handy, Schock, Schritte, Tuer.
 Aufruf: python3 sfx.py <buildDir>  -> mix.wav"""
 import json, sys
 import numpy as np, soundfile as sf
@@ -89,6 +89,106 @@ while tt0 < slam - 0.15:
 tt = np.arange(int(1.4 * SR)) / SR
 sl = np.sin(2 * np.pi * (60 * np.exp(-tt * 5) + 38) * tt) * np.exp(-tt * 4) + bp(rng.standard_normal(len(tt)), 200, 3000) * np.exp(-tt * 18) * 1.2
 add(out, sl.astype(np.float32), slam, 0.8)
+
+
+# ===== Akt 2-5 =====
+def sh(name): return [s for s in T["shots"] if s["name"] == name]
+def fl(name, flag, k=0): return sh(name)[k]["flags"][flag]
+S2 = shot("bedKnock")["t0"]; END = shot("theEnd")["t0"]
+# Bett kommt nach der Stille zurueck, Intensitaet je Einstellung
+INT = {"bedKnock": .5, "closetOpen": .6, "lenaPsst": .5, "slats": .7, "closetLena": .8, "burstOut": 1.6, "holdCloset": 1.5,
+       "climbOut": 1.0, "roomFight": 1.7, "windowJump": 1.6, "legsGrass": .9, "houseLook": .7, "houseCall": .7, "houseBurst": 1.5,
+       "fusedClose": 1.8, "streetLights": 1.6, "grabbed": 1.6, "rearWindow": 1.1, "carInside": 1.7, "underCar": 1.0, "seat": .8,
+       "drive": .8, "radio": .6, "driveCity": .9, "driveBridge": 1.0, "bridgeCall": 1.1, "bridgeBang": 1.5, "lenaReal": .7,
+       "bridgeLine": 1.4, "bridgeFire": 1.7, "embers": .5, "lenaEnd": .45, "theEnd": .3}
+lv = np.zeros(n, dtype=np.float32); tn = np.zeros(n, dtype=np.float32)
+for s_ in T["shots"]:
+    if s_["t0"] < S2 - 0.01: continue
+    g = INT.get(s_["name"], .8); i0, i1 = int(s_["t0"] * SR), min(n, int(s_["t1"] * SR))
+    lv[i0:i1] = g; tn[i0:i1] = max(0, g - 0.9)
+lv = lp(lv, 1.2); tn = lp(tn, 1.5)
+out += ((drone * 0.05 + air * 0.055) * lv * env(S2, D, 2.0, 2.5)).astype(np.float32)
+out += (ten * 0.016 * tn).astype(np.float32)
+
+def knock(t0, g=0.5):
+    tt = np.arange(int(0.3 * SR)) / SR
+    add(out, (np.sin(2 * np.pi * 140 * tt) * np.exp(-tt * 30) + bp(rng.standard_normal(len(tt)), 300, 1800) * np.exp(-tt * 45)).astype(np.float32), t0, g)
+def shotgun(t0, g=0.55):
+    tt = np.arange(int(0.9 * SR)) / SR
+    x = rng.standard_normal(len(tt)) * np.exp(-tt * 22) + lp(rng.standard_normal(len(tt)), 600) * np.exp(-tt * 5) * 0.8 + np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 9)
+    add(out, x.astype(np.float32), t0, g)
+def bedseg(x, t0, t1, g, a=0.4, r=0.4):
+    global out
+    out += (x * g * env(t0, t1, a, r)).astype(np.float32)
+def steps(t0, t1, dt=0.24, g=0.22):
+    k = 0; tt0 = t0
+    while tt0 < t1: thump(tt0, g * (1 if k % 2 else .8), 95 if k % 2 else 72); tt0 += dt; k += 1
+def click(t0, g=0.25):
+    tt = np.arange(int(0.08 * SR)) / SR
+    add(out, (bp(rng.standard_normal(len(tt)), 1500, 6000) * np.exp(-tt * 90)).astype(np.float32), t0, g)
+
+# Akt 2: Klopfen, Schrank, Kampf, Sprung
+b = shot("bedKnock"); [knock(b["t0"] + 0.5 + i * 0.32) for i in range(3)]; [knock(b["t0"] + 3.6 + i * 0.32, .4) for i in range(3)]
+ping(fl("closetOpen", "hand") - 0.1) if False else knock(fl("closetOpen", "hand"), .25)
+hit(fl("closetLena", "neck"), 0.3); hit(fl("closetLena", "mouth"), 0.42)
+bo = shot("burstOut"); scream(bo["t0"], 2.4, 0.1); knock(bo["t0"] + 2.2, .9)
+hc = shot("holdCloset"); tt0 = hc["t0"] + 0.3
+while tt0 < hc["t1"]: knock(tt0, .45 + .3 * (tt0 > fl("holdCloset", "strong"))); tt0 += 0.55 if tt0 < fl("holdCloset", "jump") else 0.3
+hit(fl("holdCloset", "eyes"), 0.22); hit(fl("holdCloset", "jump"), 0.3)
+rf = shot("roomFight"); knock(rf["t0"] + 0.3, .9); hit(fl("roomFight", "second"), 0.35)
+scream(fl("roomFight", "second") + .3, 5.5, 0.09); scream(fl("roomFight", "second") + 1.1, 5.0, 0.07)
+hit(fl("roomFight", "leap"), 0.4)
+wj = shot("windowJump"); shotgun(wj["t0"] + 0.5, .25); bedseg(bp(noise, 300, 2500), wj["t0"] + .6, wj["t1"], .12, .2, .1)
+lg = shot("legsGrass"); hit(lg["t0"], 0.4); click(fl("legsGrass", "crack"), .9); knock(fl("legsGrass", "crack"), .6)
+# Nachtluft/Grillen draussen
+cr = bp(noise, 3800, 5200) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 17 * t))) * (np.sin(2 * np.pi * 0.9 * t) > 0)
+bedseg(cr, lg["t0"], shot("carInside")["t0"], 0.02, 1.5, 1)
+# Akt 3: Notruf, Ausbruch, Polizei, Auto
+hc_ = shot("houseCall"); [bedseg(np.sin(2 * np.pi * 425 * t), fl("houseCall", "call") - 2.6 + i * 1.3, fl("houseCall", "call") - 2.0 + i * 1.3, .03, .02, .02) for i in range(2)]
+bedseg(bp(noise, 400, 3000), fl("houseCall", "call"), fl("houseCall", "still"), 0.015, .1, .1)
+hb = shot("houseBurst"); shotgun(hb["t0"] + 0.2, .4); hit(hb["t0"] + 0.2, .35); scream(hb["t0"] + .4, 4.5, .09); steps(fl("houseBurst", "runs"), hb["t1"], .2, .25)
+hit(shot("fusedClose")["t0"], .45)
+sl_ = shot("streetLights")
+sir = np.sin(2 * np.pi * np.cumsum(650 + 250 * np.sign(np.sin(2 * np.pi * 0.9 * t))) / SR)
+bedseg(lp(sir, 1800), sl_["t0"], fl("streetLights", "attack") + 1, 0.035, 2.5, 1.5)
+[shotgun(fl("streetLights", "shoot") + d_, .5) for d_ in (0, .35, .8, 1.5, 2.1)]
+hit(fl("streetLights", "attack"), .4); scream(fl("streetLights", "attack"), 3.5, .09)
+hit(shot("grabbed")["t0"], .35)
+rw = shot("rearWindow"); eng = lp(np.sign(np.sin(2 * np.pi * np.cumsum(48 + 6 * np.sin(2 * np.pi * .3 * t)) / SR)), 260) + lp(noise, 300) * 1.2
+bedseg(eng, rw["t0"], shot("carInside")["t0"] + 4.5, 0.05, .6, .3)
+hit(fl("rearWindow", "jump"), .4)
+ci = shot("carInside"); bedseg(bp(noise, 900, 3500), fl("carInside", "swerve"), fl("carInside", "swerve") + 2.2, .12, .1, 1.2)
+shotgun(fl("carInside", "shot"), .6); hit(fl("carInside", "claws"), .4); scream(fl("carInside", "claws"), 4, .09)
+hit(fl("carInside", "grab"), .3); shotgun(fl("carInside", "fire"), .7); shotgun(fl("carInside", "fire") + .5, .7); click(fl("carInside", "click"), .7)
+uc = sh("underCar"); steps(fl("underCar", "cop"), fl("underCar", "chase"), .3, .2); scream(fl("underCar", "chase"), 3.2, .08); hit(fl("underCar", "chase") + .2, .3)
+# Akt 4: unter dem Auto, Krallen, Flucht
+f4 = uc[1]["flags"]; hit(f4["m"], .3); hit(f4["claw1"], .35); hit(f4["claw2"], .35)
+[click(f4["claw1"] + d_, .5) for d_ in (0, .15, .3)]; [click(f4["claw2"] + d_, .5) for d_ in (0, .15, .3)]
+steps(f4["walk"], f4["bend"], .55, .2); hit(f4["near"], .4); shotgun(f4["cop2"], .55); shotgun(f4["cop2"] + .6, .55); scream(f4["cop2"] + .3, 2.5, .08)
+steps(f4["out"], uc[1]["t1"], .22, .22)
+se = shot("seat"); knock(se["t0"] + .4, .7); bedseg(lp(noise, 500) + eng * .3, se["t0"] + 2.5, se["t0"] + 4, .12, .2, .8)
+# Fahrt: Motor in jeder Fahr-/Funk-Einstellung, Funkrauschen
+D0 = se["t0"] + 3.5; D1 = shot("bridgeCall")["t0"] + 1.2
+eng2 = lp(np.sign(np.sin(2 * np.pi * np.cumsum(62 + 14 * np.clip((t - D0) / 40, 0, 1) + 3 * np.sin(2 * np.pi * .21 * t)) / SR)), 300) + lp(noise, 350) * 1.5
+bedseg(eng2, D0, D1, 0.04, 1.5, 1.0)
+for r_ in sh("radio"):
+    bedseg(bp(noise, 800, 3200), r_["t0"], r_["t1"], .03, .05, .05); click(r_["t0"], .35); click(r_["t1"] - .05, .3)
+dr = sh("drive"); f_s = [d_ for d_ in dr if "slip" in d_["flags"]][0]["flags"]["slip"]; bedseg(bp(noise, 900, 3500), f_s, f_s + 1.5, .1, .1, .9)
+f_r = [d_ for d_ in dr if "runner" in d_["flags"]][0]["flags"]; hit(f_r["runner"], .35); steps(f_r["runner"], f_r["gas"] + 1.5, .16, .16)
+ru = [r_ for r_ in sh("radio") if "unit4" in r_["flags"]][0]; [shotgun(ru["t0"] + .6 + d_, .22) for d_ in (0, .4, 1.1)]; scream(ru["t0"] + 1.6, 2.2, .05)
+# Akt 5: Bruecke, Feuer, Ende
+bc = shot("bridgeCall"); bedseg(bp(noise, 900, 3500), bc["t0"], bc["t0"] + 1.2, .1, .1, .8); hit(bc["t0"] + .2, .3)
+steps(fl("bridgeCall", "walk"), bc["t1"], .6, .18)
+bb = shot("bridgeBang"); [shotgun(bb["t0"] + d_, .6) for d_ in (.2, .6, 1.1)]; hit(fl("bridgeBang", "fall"), .35)
+bedseg(lp(sir, 1800), fl("bridgeBang", "cops"), shot("embers")["t0"], 0.02, 1.5, 3)
+bl = shot("bridgeLine"); [shotgun(fl("bridgeLine", "shoot") + d_, .45) for d_ in (0, .3, .7, 1.2, 1.6)]
+fire_t = fl("bridgeLine", "fire"); hit(fire_t, .45)
+fcr = bp(noise * (rng.random(n) > 0.97), 800, 6000) * 2.5 + lp(noise, 700) * 1.2
+bedseg(fcr, fire_t, shot("lenaEnd")["t1"], .09, .6, 4); 
+out += (fcr * 0.1 * env(fire_t, shot("embers")["t0"], .5, 2.5)).astype(np.float32)
+scream(fire_t + .3, 4.0, .1)
+bf = sh("bridgeFire"); f1 = bf[1]["flags"]; [shotgun(f1["shoot"] + d_, .45) for d_ in (0.3, .7, 1.3, 2.4, 3.6)]
+scream(f1["down"] + .5, 6, .08); hit(f1["climb"], .4); hit(bf[2]["t0"], .5); scream(bf[2]["t0"], 1.2, .1)
 
 # Ducking unter der Stimme, Mix
 e = lp(np.abs(voice), 6); duck = 1 - 0.45 * np.clip(e / 0.05, 0, 1)

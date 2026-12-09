@@ -1,0 +1,8 @@
+{"tempo":1.2,"marks":[
+["Kleiner, warum bist","bedKnock"],["Hinter dir knarrt","closetOpen"],["Eine Hand,",null,"hand"],
+["Kleiner, hier rein.","lenaPsst"],["Pst.",null,"psst"],["Du kletterst hinein.",null,"inside"],
+["Sie hält dich","slats"],["Draußen hört das",null,"quiet"],
+["Es ist weg. Die","closetLena"],["Ihr Hals streckt",null,"neck"],["und ihr Mund",null,"mouth"],
+["Du stürzt raus.","burstOut"],["Du hältst ihn","holdCloset"],["Mach die Tür auf, Kleiner.",null,"eyes"],["Lange Finger",null,"fingers"],["Die Tür springt",null,"jump"],["Und stärker.",null,"strong"],
+["Du fällst zu","climbOut"],["Du stehst auf","roomFight"],["Dann fliegt deine",null,"second"],["Eine Sekunde lang",null,"stare"],["und dann springen",null,"leap"],
+["reißt du das","windowJump"],["Du landest falsch.","legsGrass"],["Etwas in deinem",null,"crack"],["Nein, nein, nein,",null,"no"],["Da oben klingt","houseLook"]]}

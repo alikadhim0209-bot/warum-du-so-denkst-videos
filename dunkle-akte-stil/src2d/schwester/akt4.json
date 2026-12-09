@@ -1,0 +1,5 @@
+{"tempo":1.2,"marks":[
+["Du rührst dich","underCar"],["Warum hast du mir",null,"m"],["Etwas Schwarzes läuft",null,"wound"],["Sie packt eine",null,"claw1"],["Dann die nächste.",null,"claw2"],["Ihr Gesicht rutscht",null,"slip"],
+["Sie geht zum",null,"walk"],["und bückt sich.",null,"bend"],["Sie legt sich",null,"prone"],["und kriecht näher.",null,"near"],["Junge, Junge, ins",null,"cop2"],["Du kriechst raus.",null,"out"],
+["Du ziehst dich","seat"],["Hinter dir hören","drive"],["Einheit zwölf, Status?","radio"],["Sie sind tot.","drive"],["Okay, bleib dran.","radio"],["Mein Bein ist","drive"],["Du machst das","radio"],
+["Beide Hände ans","drive"],["Das Lenkrad rutscht",null,"slip"],["Die Tankstelle, da","drive"],["Etwas rennt neben",null,"runner"],["Du gibst Vollgas.",null,"gas"]]}

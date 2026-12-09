@@ -9,7 +9,7 @@ html,body{margin:0;background:#000}canvas{display:block}
 <script type="module">
 import { W, H, drawBadge, drawVignette, drawSubtitle } from './engine.js';
 const name = new URLSearchParams(location.search).get('scene');
-const { SHOTS } = await import(`./${name}/scene.js`);
+const { SHOTS } = await import(`./${name}/main.js`);
 const ctx = document.getElementById('c').getContext('2d');
 let TL;
 window.setup = (tl) => { TL = tl; };
