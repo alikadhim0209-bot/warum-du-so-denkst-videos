@@ -78,7 +78,7 @@ function slats(ctx, t, o) {
 // Lena im Schrank, Lichtstreifen der Lamellen. o:{neck, mouth}
 function closetLena(ctx, t, o) {
   ctx.fillStyle = '#0a0d10'; ctx.fillRect(0, 0, W, H);
-  const up = o.neck * 430;
+  const up = o.neck * 600;
   ctx.save(); ctx.translate(0, up);
   for (let i = 0; i < 6; i++) poly(ctx, [[-80 + i * 220, -900], [150 + i * 220, -900], [210 + i * 220, 420 - (i % 2) * 90], [-120 + i * 220, 420 - (i % 2) * 90]], ['#151d24', '#1c1519', '#131c18', '#1b1b22', '#16191d', '#1a1416'][i]);
   fig(ctx, lenaFront, W / 2 + wob(t, 2) * 4, 1980, 1050, t, o);
@@ -138,10 +138,10 @@ function roomFight(ctx, t, p, u, f) {
   if (sec) poly(ctx, [[120, 664], [40, 620], [40, 1560], [120, 1480]], '#3d2f24');
   poly(ctx, [[700, 1250], [W + 40, 1230], [W + 40, 1560], [700, 1520]], '#2b3d52'); poly(ctx, [[700, 1250], [W + 40, 1230], [W + 40, 1290], [700, 1310]], '#c8ccd0');
   poly(ctx, [[-60, 1640], [380, 1570], [600, 1720], [-60, 1900]], 'rgba(170,190,235,0.4)');
-  const s1 = lerp(520, 820, ease(seg(p, 0, 0.5)));
-  const x1 = lerp(lerp(640, 600, p), 470, leap), x2 = lerp(lerp(-200, 250, easeOut(sec)), 400, leap);
-  if (sec) fig(ctx, lenaFront, x2, 1640, 780, t, { neck: 1, mouth: 1, run: leap, rot: 0.12 + leap * 0.5 });
-  fig(ctx, lenaFront, x1, 1640 + (s1 - 520) * 0.3, s1, t, { neck: 1, mouth: 1, run: leap, flip: stare > 0.5, rot: -leap * 0.5 });
+  const s1 = lerp(470, 600, ease(seg(p, 0, 0.5)));
+  const x1 = lerp(lerp(620, 760, ease(clamp(sec))), 600, leap), x2 = lerp(lerp(-200, 300, easeOut(sec)), 460, leap);
+  if (sec) fig(ctx, lenaFront, x2, 1650, 600, t, { neck: 1, mouth: 1, run: leap || (sec < 1 ? 1 : 0), tilt: -stare * 0.35, rot: 0.04 + stare * 0.06 + leap * 0.5 });
+  fig(ctx, lenaFront, x1, 1640 + (s1 - 520) * 0.3, s1, t, { neck: 1, mouth: 1, run: leap || (p < 0.25 ? 1 : 0), tilt: stare * 0.35, rot: -stare * 0.06 - leap * 0.5 });
   if (leap > 0.6) for (let i = 0; i < 9; i++) { ctx.strokeStyle = i % 3 ? '#0f0f12' : '#6e1016'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(430 + rnd(i + Math.floor(t * 14)) * 200 - 100, 700 + rnd(i * 3 + Math.floor(t * 14)) * 700); ctx.lineTo(430 + rnd(i * 5 + Math.floor(t * 14)) * 300 - 150, 700 + rnd(i * 7 + Math.floor(t * 14)) * 700); ctx.stroke(); }
   ctx.restore(); dim(ctx, 0.3);
 }

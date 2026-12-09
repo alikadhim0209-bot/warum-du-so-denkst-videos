@@ -124,7 +124,7 @@ export function monsterHead(ctx, t, n, m, o = {}) {
 
 // ---------- Posen ----------
 export const POSE = {
-  stand: (t = 0, face = 'f') => ({ face, hip: [0, 0.975 + Math.sin(t * 1.7) * 0.004], lean: 0, feet: face === 's' ? [[-0.05, 0], [0.07, 0]] : [[-0.1, 0], [0.1, 0]], hands: [null, null] }),
+  stand: (t = 0, face = 'f') => ({ face, hip: [0, 1.005 + Math.sin(t * 1.7) * 0.004], lean: 0, feet: face === 's' ? [[-0.05, 0], [0.07, 0]] : [[-0.1, 0], [0.1, 0]], hands: [null, null] }),
   // ph: Schrittphase, amp 1 = gehen, 1.7 = rennen
   walk: (ph, face = 's', amp = 1) => {
     const feet = [], hands = [];
@@ -133,12 +133,14 @@ export const POSE = {
       if (face === 's') { feet.push([-0.2 * amp * Math.cos(a), up * 0.09 * amp]); hands.push([0.02 + 0.17 * amp * Math.cos(a), 0.93 + 0.05 * amp * Math.abs(Math.cos(a)) + (amp > 1.3 ? 0.12 : 0)]); }
       else { feet.push([(i ? 0.1 : -0.1), up * 0.08 * amp]); hands.push([(i ? 0.25 : -0.25) + (i ? -1 : 1) * 0.02 * Math.cos(a), 0.92 + 0.05 * amp * Math.cos(a) + (amp > 1.3 ? 0.12 : 0)]); }
     }
-    return { face, hip: [0, 0.955 + Math.abs(Math.sin(ph)) * 0.015 * amp], lean: face === 's' ? 0.02 + Math.max(0, amp - 1) * 0.13 : 0, feet, hands };
+    return { face, hip: [0, 0.985 + Math.abs(Math.sin(ph)) * 0.015 * amp], lean: face === 's' ? 0.02 + Math.max(0, amp - 1) * 0.13 : 0, feet, hands };
   },
   // Pistole im Anschlag (Seitenansicht), kick: Rueckstoss 0..1
-  aim: (t = 0, kick = 0, up = 0) => ({ face: 's', hip: [-0.01, 0.955], lean: 0.035, feet: [[-0.13, 0], [0.15, 0]], hands: [[0.5 - kick * 0.07, 1.44 + up * 0.5 + kick * 0.05 + Math.sin(t * 3) * 0.004], [0.52 - kick * 0.07, 1.45 + up * 0.5 + kick * 0.05 + Math.sin(t * 3) * 0.004]], gun: 1, gunAng: up * 0.9 }),
+  aim: (t = 0, kick = 0, up = 0) => ({ face: 's', hip: [-0.01, 1.0], lean: 0.035, feet: [[-0.13, 0], [0.15, 0]], hands: [[0.5 - kick * 0.07, 1.44 + up * 0.5 + kick * 0.05 + Math.sin(t * 3) * 0.004], [0.52 - kick * 0.07, 1.45 + up * 0.5 + kick * 0.05 + Math.sin(t * 3) * 0.004]], gun: 1, gunAng: up * 0.9 }),
   // von hinten, Waffe nach vorn
-  aimBack: (t = 0) => ({ face: 'b', hip: [0, 0.88], lean: 0, feet: [[-0.16, 0], [0.16, 0]], hands: [[-0.06, 1.3], [0.06, 1.3]] }),
+  // im Anschlag langsam vorruecken (kleine Schritte)
+  aimWalk: (ph, t = 0, kick = 0) => { const feet = []; for (let i = 0; i < 2; i++) { const a = ph + i * PI; feet.push([0.02 - 0.11 * Math.cos(a), Math.max(0, Math.sin(a)) * 0.05]); } return { face: 's', hip: [0, 0.995 + Math.abs(Math.sin(ph)) * 0.008], lean: 0.05, feet, hands: [[0.5 - kick * 0.06, 1.44 + kick * 0.04], [0.52 - kick * 0.06, 1.45 + kick * 0.04]], gun: 1, gunAng: 0 }; },
+  aimBack: (t = 0) => ({ face: 'b', hip: [0, 1.0], lean: 0, feet: [[-0.12, 0], [0.12, 0]], hands: [[-0.06, 1.3], [0.06, 1.3]] }),
   kneel: (face = 'f') => (face === 's' ? { face, hip: [0, 0.5], lean: 0.12, feet: [[-0.42, 0.0], [0.3, 0]], hands: [null, null] } : { face, hip: [0, 0.5], lean: 0, feet: [[-0.13, 0], [0.13, 0]], hands: [null, null], legK: 0.56 }),
 };
 
@@ -156,7 +158,8 @@ export function figure(ctx, P, L) {
   const leg = (i, shade) => {
     const hx = hip[0] + (i ? hw : -hw), hy = hip[1] - 0.02, f = feet[i];
     const bend = side ? 1 : (i ? 1 : -1) * (P.kneel ? 1 : 0.25) * (f[1] > 0.02 || P.kneel ? 1 : 0.4);
-    const k = ik(hx, hy, f[0], f[1] + 0.07, th, shn, side ? -bend : bend);
+    let k = ik(hx, hy, f[0], f[1] + 0.07, th, shn, side ? 1 : bend);
+    if (!side && !P.kneel && !P.legK) { const fy = f[1] + 0.07, lift = clamp(f[1] * 5); k = { jx: lerp(hx, f[0], 0.5) + (i ? 0.012 : -0.012), jy: lerp(hy, fy, 0.5) - lift * 0.05, ex: f[0], ey: fy }; }
     bone(ctx, hx, hy, k.jx, k.jy, 0.155, 0.115, col(L.leg, shade)); bone(ctx, k.jx, k.jy, k.ex, k.ey, 0.11, 0.08, col(L.leg, shade + 0.06));
     if (n > 0.4) ell(ctx, k.jx, k.jy, 0.045, 0.045, col('#8f8a7c', shade + 0.2)); // knochiges Knie
     const lift = clamp(f[1] * 6), fa2 = side ? -lift * 0.5 : 0;

@@ -72,15 +72,15 @@ function burning(ctx, g, x, z, t, P, o = {}) {
 function groundFires(ctx, g, t, n, a = 1) { for (let i = 0; i < n; i++) { const q = g((rnd(i * 3) - 0.5) * 7, 4 + rnd(i * 7) * 12); fireGlow(ctx, q.x, q.y, q.s * 1.6, 0.25 * a); flame(ctx, q.x, q.y, q.s * (0.35 + rnd(i) * 0.5) * a, t, i * 5); } }
 // Polizei-Posen
 const copAim = (t, fire, seed = 0) => { const kick = fire ? Math.max(0, Math.sin(t * (15 + seed * 3) + seed * 2)) ** 5 : 0; return { ...POSE.aim(t + seed, kick), t, flash: kick > 0.6, head: { brow: -0.7, open: fire ? 0.7 : 0.2 } }; };
-const copBang = (t, seed = 0) => { const b = Math.max(0, Math.sin(t * 9 + seed * 2)); return { face: 's', hip: [0, 0.955], lean: 0.04 + b * 0.06, feet: [[-0.13, 0], [0.15, 0]], hands: [[0.3, 1.08], [0.36, 1.82 - b * 0.75]], baton: 1, batonAng: 0.5 - b * 1.3, t, head: { brow: 0.6, open: 0.8 } }; };
+const copBang = (t, seed = 0) => { const b = Math.max(0, Math.sin(t * 9 + seed * 2)); return { face: 's', hip: [0, 1.0], lean: 0.04 + b * 0.06, feet: [[-0.13, 0], [0.15, 0]], hands: [[0.3, 1.08], [0.36, 1.82 - b * 0.75]], baton: 1, batonAng: 0.5 - b * 1.3, t, head: { brow: 0.6, open: 0.8 } }; };
 function line(ctx, g, t, o) { // Polizeilinie links und rechts
   const L = [[-3.3, 9.5], [-2.9, 6.3], [3.2, 8.6], [3.0, 5.6], [-3.5, 13], [3.5, 12]];
   for (let i = L.length - 1; i >= 0; i--) {
     if (o.skip && o.skip.includes(i)) continue;
     const [x, z] = L[i], left = x < 0, arrive = o.arrive == null ? 1 : clamp(o.arrive * 1.4 - i * 0.08);
     const zz = lerp(z + 14, z, ease(arrive));
-    const P = arrive < 1 ? { ...POSE.walk(t * 10 + i, 'f', 1.5), t, head: { brow: -0.5 } } : o.mode === 'bang' ? copBang(t, i) : o.mode === 'stand' ? { ...POSE.stand(t + i, 's'), t, head: { brow: -0.4 } } : copAim(t, o.mode === 'fire', i);
-    put(ctx, g, x, zz, P, i % 2 ? LOOK.cop2 : LOOK.cop, arrive >= 1 && (o.mode === 'bang' ? left : !left));
+    const P = arrive < 1 ? { ...POSE.walk(t * 10 + i, 'f', 1.5), t, head: { brow: -0.5 } } : o.mode === 'bang' ? copBang(t, i) : o.mode === 'stand' ? { ...POSE.stand(t + i, 's'), t, head: { brow: -0.4 } } : o.mode === 'fire' && o.adv > 0 && o.adv < 0.6 ? { ...copAim(t, true, i), ...(({ hip, lean, feet }) => ({ hip, lean, feet }))(POSE.aimWalk(t * 2.4 + i * 1.3)) } : copAim(t, o.mode === 'fire', i);
+    put(ctx, g, x + (o.mode === 'fire' ? (left ? 1 : -1) * (o.adv || 0) : 0), zz, P, i % 2 ? LOOK.cop2 : LOOK.cop, arrive >= 1 && (o.mode === 'bang' ? left : !left));
     if (arrive >= 1 && o.mode === 'bang') { const q = g(x + (left ? -0.9 : 0.9), zz), b = Math.max(0, Math.sin(t * 9 + i * 2)); if (b < 0.25) { ctx.strokeStyle = `rgba(255,255,255,${0.5 - b * 2})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(q.x, q.y - q.s * 1.05, q.s * (0.2 + (0.25 - b) * 2), 0, 7); ctx.stroke(); } }
   }
 }
@@ -126,7 +126,7 @@ export const SHOTSV2B = {
   } }); },
   // Es will zum Kind. Feuer frei. Verbrennt es.
   bridgeLine: (ctx, t, p, u, f) => { const fi = f.fire ? clamp((t - f.fire) / 0.8) : 0, z = lerp(7.5, 5.2, ease(clamp(p * 1.5))); bridge(ctx, t, { pov: 'legs', cars: true, fire: fi, fz: z, shake: (f.shoot ? 5 : 2) + fi * 8, draw: (g) => {
-    line(ctx, g, t, { mode: f.shoot ? 'fire' : 'aim', skip: [3] });
+    line(ctx, g, t, { mode: f.shoot ? 'fire' : 'aim', skip: [3], adv: f.shoot ? clamp((t - f.shoot) * 0.1, 0, 0.6) : 0 });
     lenaHeld(ctx, g, 1.0, 3.9, t, 1);
     if (fi > 0) { burning(ctx, g, 0, z, t, { ...POSE.walk(t * 9, 'f', 1.2), rawHands: true, hands: [[-0.7, 1.3 + Math.sin(t * 15) * 0.4], [0.7, 1.3 - Math.sin(t * 15) * 0.4]] }); const a = g(-2.9, 6.3), b = g(0, z); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,150,40,${0.7 * (1 - fi)})`; ctx.lineWidth = 60; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a.x + 70, a.y - a.s * 1.35); ctx.lineTo(b.x, b.y - b.s); ctx.stroke(); ctx.restore(); }
     else { const q = put(ctx, g, Math.sin(t * 3) * 0.2, z, { ...POSE.walk(t * 4, 'f', 0.9), t, neck: 1, mouth: 1, blood: 1, rawHands: true, hands: [[-0.35, 0.6], [0.3, 1.25]] }, LOOK.lena); if (f.shoot) for (let i = 0; i < 3; i++) if (rnd(i + Math.floor(t * 12)) > 0.5) splat(ctx, q.x + (rnd(i * 7 + Math.floor(t * 12)) - 0.5) * q.s * 0.4, q.y - q.s * (0.7 + rnd(i * 9 + Math.floor(t * 12)) * 0.6), q.s * 0.035, i, '#120a0c'); }
@@ -135,7 +135,7 @@ export const SHOTSV2B = {
   bridgeFire: (ctx, t, p, u, f) => { bridge(ctx, t, { pov: 'legs', cars: true, fire: 1, fz: 5.4, shake: f.dead ? 2 : 7, draw: (g) => {
     groundFires(ctx, g, t, f.dead ? 3 : 7);
     const thrown = f.down ? t - f.down : -1;
-    line(ctx, g, t, { mode: f.shoot ? 'fire' : 'aim', skip: f.down ? [3, 1] : [3] });
+    line(ctx, g, t, { mode: f.shoot ? 'fire' : 'aim', skip: f.down ? [3, 1] : [3], adv: 0.6 });
     lenaHeld(ctx, g, 1.0, 3.9, t, 1);
     if (f.down) { // Mann am Boden: fliegt, bleibt liegen, Blutlache
       const e = clamp(thrown / 0.9), q = g(lerp(-0.6, -2.3, e), lerp(5.4, 3.6, e)), air = Math.sin(e * Math.PI) * 420;

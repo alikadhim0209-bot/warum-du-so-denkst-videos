@@ -5,4 +5,5 @@ import { SHOTS4 } from './s4.js';
 import { TEST } from './rigtest.js';
 import { SHOTSV2A } from './v2a.js';
 import { SHOTSV2B } from './v2b.js';
-export const SHOTS = { ...TEST, ...S1, ...SHOTS2, ...SHOTS3, ...SHOTS4, ...SHOTSV2A, ...SHOTSV2B };
+import { SHOTSV3 } from './v3.js';
+export const SHOTS = { ...TEST, ...S1, ...SHOTS2, ...SHOTS3, ...SHOTS4, ...SHOTSV2A, ...SHOTSV2B, ...SHOTSV3 };

@@ -174,15 +174,15 @@ function street(ctx, t, f, p) {
   const car = g(-1.9, 10); cruiser(ctx, car.x, car.y, car.s, t, {});
   // Wesen kommt von links ueber den Rasen auf die Strasse
   const mx0 = lerp(-5, -0.9, ease(clamp(p * 1.35))), mz = 8.6;
-  const c1x = 0.7, c2x = 1.7;
+  const adv = f.cops ? clamp((t - f.cops - 1.4) * 0.12, 0, 0.7) : 0, c1x = 1.0 - adv, c2x = 1.9 - adv, mv = adv > 0 && adv < 0.7;
   const kick = sh ? Math.max(0, Math.sin(t * 21)) ** 4 : 0, kick2 = sh ? Math.max(0, Math.sin(t * 17 + 1)) ** 4 : 0;
   if (f.cops) {
-    const out = ease(k(f.cops, t, 1.0));
+    const out = k(f.cops, t, 1.4);
     // Beamtin 1 (vorn): wird ab "attack" zu Boden gerissen
     const a1 = g(lerp(-2.2, c1x, out), 9.2), a2 = g(lerp(-1.4, c2x, out), 8.4);
     if (att < 0) {
-      shadow(ctx, a1.x, a1.y, a1.s * 0.4); man(ctx, a1.x, a1.y, a1.s, out < 1 ? { ...POSE.walk(t * 9, 's', 1.5), t } : { ...POSE.aim(t, kick), t, flash: kick > 0.6, head: { brow: -0.8, open: sh ? 0.8 : 0.2 } }, LOOK.cop, out >= 1);
-      shadow(ctx, a2.x, a2.y, a2.s * 0.4); man(ctx, a2.x, a2.y, a2.s, out < 1 ? { ...POSE.walk(t * 9 + 1, 's', 1.5), t } : { ...POSE.aim(t + 1, kick2), t, flash: kick2 > 0.6, head: { brow: -0.8, open: sh ? 0.6 : 0 } }, LOOK.cop2, out >= 1);
+      shadow(ctx, a1.x, a1.y, a1.s * 0.4); man(ctx, a1.x, a1.y, a1.s, out < 1 ? { ...POSE.walk(t * 10, 's', 1.5), t } : { ...(mv ? POSE.aimWalk(t * 2.4, t, kick) : POSE.aim(t, kick)), t, flash: kick > 0.6, head: { brow: -0.8, open: sh ? 0.8 : 0.2 } }, LOOK.cop, out >= 1);
+      shadow(ctx, a2.x, a2.y, a2.s * 0.4); man(ctx, a2.x, a2.y, a2.s, out < 1 ? { ...POSE.walk(t * 10 + 1, 's', 1.5), t } : { ...(mv ? POSE.aimWalk(t * 2.4 + 2, t, kick2) : POSE.aim(t + 1, kick2)), t, flash: kick2 > 0.6, head: { brow: -0.8, open: sh ? 0.6 : 0 } }, LOOK.cop2, out >= 1);
       if (kick > 0.6) glow(ctx, a1.x - a1.s * 0.7, a1.y - a1.s * 1.4, 220, '255,225,150', 0.5);
     } else {
       const e = ease(clamp(att / 0.5));
@@ -370,7 +370,7 @@ export const SHOTSV2A = {
   houseLook: (ctx, t) => houseUp(ctx, t, { fight: 1, phone: 0 }),
   houseCall: (ctx, t, p, u, f) => houseUp(ctx, t, { fight: f.still ? 0 : 1, phone: clamp(u / 0.5), call: f.call ? t - f.call : 0 }),
   houseBurst: (ctx, t, p, u, f) => houseUp(ctx, t, { fight: 0, phone: 1, call: 20 + u, burst: clamp(u / 0.8), m: ease(k(f.runs, t, 2.6)) * 0.9, drop: k(f.drop, t, 0.7) }),
-  fusedClose: (ctx, t, p) => { ctx.save(); shakeCtx(ctx, t, 9); sky(ctx, '#060a17', '#141d36', 1500); stars(ctx, 30, 11, 900); ctx.fillStyle = '#17241c'; ctx.fillRect(-60, 1500, W + 120, 500); fused(ctx, W / 2, lerp(1760, 1960, p), lerp(640, 860, p), t, { blood: 0 }); ctx.restore(); dim(ctx, 0.18); },
+  fusedClose: (ctx, t, p) => { ctx.save(); shakeCtx(ctx, t, 9); sky(ctx, '#060a17', '#141d36', 1500); stars(ctx, 30, 11, 900); ctx.fillStyle = '#17241c'; ctx.fillRect(-60, 1500, W + 120, 500); fused(ctx, W / 2, lerp(1740, 1800, p), lerp(440, 540, p), t, { blood: 0 }); ctx.restore(); dim(ctx, 0.18); },
   streetLights: (ctx, t, p, u, f) => street(ctx, t, f, p),
   grabbed: (ctx, t, p) => grabbed(ctx, t, p),
   rearWindow: (ctx, t, p, u, f) => rearWindow(ctx, t, { d: f.small ? lerp(0.3, 1, ease(k(f.small, t, 2.6))) : lerp(0, 0.3, p), crouch: k(f.crouch, t, 0.8), jump: k(f.jump, t, 0.45), gone: f.jump && t - f.jump > 0.45 }),

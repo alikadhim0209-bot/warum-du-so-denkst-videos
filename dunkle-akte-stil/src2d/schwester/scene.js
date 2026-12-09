@@ -119,7 +119,7 @@ export function lenaBack(ctx, t, o) {
 export function lenaFront(ctx, t, o) {
   const run = o.run || 0, P = run ? POSE.walk(t * 16, 'f', 1.6) : POSE.stand(t, 'f');
   const hands = o.hands || (run ? [[-0.5 + Math.sin(t * 16) * 0.1, 0.8 + Math.cos(t * 16) * 0.2], [0.5 - Math.sin(t * 16) * 0.1, 0.8 - Math.cos(t * 16) * 0.2]] : P.hands);
-  figure(ctx, { ...P, t, neck: o.neck || 0, mouth: o.mouth || 0, blood: o.blood, burn: o.burn, head: o.head || { brow: -0.15 }, hands, rawHands: true }, LOOK.lena);
+  figure(ctx, { ...P, t, neck: o.neck || 0, mouth: o.mouth || 0, blood: o.blood, burn: o.burn, head: o.head || { brow: -0.15 }, tilt: o.tilt, hands, rawHands: true }, LOOK.lena);
 }
 export function lenaFrontOld(ctx, t, o) {
   const n = o.neck || 0, m = o.mouth || 0, run = o.run || 0;
