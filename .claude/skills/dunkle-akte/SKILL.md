@@ -9,6 +9,7 @@ argument-hint: "[Idee/Thema] [6min | shorts | demo]"
 Der Nutzer betreibt den Kanal **Dunkle_Akte** (youtube.com/@Dunkle_Akte0) und will neue Geschichten exakt in diesem Stil. Antworte auf Deutsch, kurz und ohne Fachchinesisch. Der Nutzer arbeitet oft vom Handy: Ergebnisse immer als Datei schicken (SendUserFile, `display: render`).
 
 ## 0. Zuerst lesen (Pflicht)
+0. **`dunkle-akte-stil/VORLAGE.md`: Hauptvorlage für JEDEN Text.** Jede neue Geschichte wird Satz für Satz danach gebaut (gleiche Reihenfolge, gleicher Satzbau, gleiche Länge, gleiches Ende). Nur einzelne Wörter werden getauscht, um die Handlung zu ändern. Die Vorlage hat Vorrang vor allen Text-Regeln unten und in `STIL.md`.
 1. `dunkle-akte-stil/STIL.md`: verbindliche Stil-Bibel (Format, Erzählweise, Untertitel, Overlays, Bild, Ton, Titel/Thumbnail, Abnahme-Checkliste).
 2. Referenz-Produktion `dunkle-akte-stil/src/demo-aufzug/`:
    - `story.json`
@@ -43,6 +44,7 @@ Der Nutzer betreibt den Kanal **Dunkle_Akte** (youtube.com/@Dunkle_Akte0) und wi
   - Ohne ElevenLabs: Edge-TTS `de-DE-ChristophNeural`, `rate +5%`, `pitch -5Hz` als Platzhalter, und das dem Nutzer sagen.
 
 ## 2. Geschichte schreiben (Regeln, siehe STIL.md §2)
+- **Zuerst gilt `dunkle-akte-stil/VORLAGE.md`** (vom Nutzer festgelegt, lief auf TikTok sehr gut): Text wortgleich übernehmen und nur die Wörter tauschen, die die Handlung ändern. Nichts kürzen, hinzufügen oder umstellen. Die Punkte unten gelten nur, wo sie der Vorlage nicht widersprechen (Länge, „alles Deutsch“ und 112 richten sich nach der Vorlage).
 - **Du-Perspektive, Präsens, kurze Sätze** (3–8 Wörter). Kein Intro, kein Outro. Satz 1 ist der Hook.
 - **In den ersten 10 s:** unheimliche Alltagssituation + Widerspruch.
 - **Bausteine:**
