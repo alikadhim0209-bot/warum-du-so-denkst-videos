@@ -1,4 +1,4 @@
-{"tempo":1.2,"marks":[
+{"tempo":1.0,"marks":[
 ["Du schleppst dich","houseCall"],["Notruf. Was ist",null,"call"],["Dann wird es",null,"still"],
 ["Die Haustür explodiert","houseBurst"],["Es rennt auf",null,"runs"],["und das Handy",null,"drop"],["Hallo? Hallo?","fusedClose"],
 ["Dann fluten rote","streetLights"],["Was zum Teufel",null,"cops"],["Schießt, schießt!",null,"shoot"],["Es zerfetzt sie,",null,"attack"],
