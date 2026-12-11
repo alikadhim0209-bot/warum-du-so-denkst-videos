@@ -83,6 +83,17 @@ ffmpeg -framerate 30 -i $B/frames/f_%04d.png -i $B/mix.wav -c:v libx264 -preset 
        -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart <ziel>.mp4
 ```
 
+### Figuren und Welt: Blender baut, Three.js rendert (Vorgabe seit 11.12.2026)
+
+- **Figuren und Räume entstehen in Blender** (headless, `pip install bpy`), nicht mehr aus Three.js-Grundkörpern in `scene.js`.
+- `blender/build_assets.py` baut Figur (Skelett, gehäutetes Mesh, Clips `Idle`, `Walk`, `TuerOeffnen`) und Welt (Flur, Tür mit Scharnier und Clip `TuerAuf`, Zimmer) und exportiert `assets/figur.glb` und `assets/welt.glb`.
+- **Three.js lädt nur die GLBs** (`GLTFLoader`), setzt Licht, Kamera und Ablauf und rendert. Vorlage: `demo-blender-tuer/scene.js`.
+- Lichter und Wegpunkte kommen als Blender-Empties (`Licht_*`, `Marker_*`) ins GLB. Der Renderer liest ihre Positionen.
+- Clips werden zu fester Zeit ausgewertet (`makeRig().set()`), nicht in Echtzeit abgespielt. So ist jedes Bild reproduzierbar.
+- Achsen: Blender Z oben, Figur schaut nach −Y. In Three.js Y oben, Figur schaut nach +Z.
+- Neue Bewegung = neue Posen-Funktion in `build_assets.py` plus `clip(...)`, danach Skript neu laufen lassen.
+
+
 - Rendern geht mit etwa 0,35 s pro Bild. 6 Minuten sind 10.800 Bilder, also in 3 Prozessen parallel rendern (siehe oben).
 - `scene.js` für lange Videos als Liste von Einstellungen aufbauen (jede mit eigener Kamera, Licht und Figuren). Zeitpunkte kommen nur aus `plan.json`. Bild und Ton bleiben so synchron.
 - Sound in `sfx.py` synthetisch, keine fremden Samples:
