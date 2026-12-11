@@ -1,0 +1,3 @@
+{ "name": "lang-fernseher-schlaf", "private": true, "version": "1.0.0",
+  "description": "Stickman-Erklaervideo: Blender baut Figur und Welt, Three.js rendert (Playwright)",
+  "dependencies": { "three": "0.170.0", "@fontsource/anton": "5.1.0", "@fontsource/inter": "5.1.0" } }
