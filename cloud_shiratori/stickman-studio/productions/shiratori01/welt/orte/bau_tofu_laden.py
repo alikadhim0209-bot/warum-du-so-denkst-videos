@@ -1,0 +1,21 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from baust import *
+"""Satz 27: Tofu-Laden der Tante – Verkaufstisch, Wasserbecken mit Tofu, Regale mit Schalen, Kisten, Ofen mit Glut, Fenster zur Straße, Schrein-Foto."""
+def bau():
+    boden('boden', 8, 7, '#7e6a52', rough=.95)
+    wand = M('#8a7658', .95)
+    box('wand_h', (0, 3.5, 1.7), (8, .2, 3.4), wand); box('wand_l', (-4, 0, 1.7), (.2, 7, 3.4), wand); box('wand_r', (4, 0, 1.7), (.2, 7, 3.4), wand); box('decke', (0, 0, 3.45), (8.2, 7.2, .15), M('#5a4230'))
+    for i in range(4): box(f'balken{i}', (0, -3 + i * 2, 3.3), (8, .22, .25), M(HOLZ_D))
+    box('vorwand', (-2.5, -3.5, 1.7), (3.0, .2, 3.4), wand); box('vorwand2', (2.5, -3.5, 1.7), (3.0, .2, 3.4), wand)
+    tisch('verkauf', (0, 1.0, 0), 3.2, 1.0, .95, '#8a6642'); regal('regal1', (-3.8, 2.2, 0), 2.2, 2.6, .4, 4, rotz=90, seed=2); regal('regal2', (3.8, 2.0, 0), 2.2, 2.6, .4, 4, rotz=-90, seed=5)
+    box('wasserbecken', (-1.6, 2.6, .5), (1.6, .9, .7), M('#6b6254', .8)); box('wasser', (-1.6, 2.6, .78), (1.45, .75, .03), M('#7fa0b0', .1, alpha=.85))
+    for i in range(7): box(f'tofu{i}', (-2.1 + i * .18, 2.6, .8), (.15, .15, .08), M('#f2ecd8', .9), bevel=.01)
+    for i in range(6): box(f'tofu_t{i}', (-.4 + i * .28, 1.0, 1.0), (.22, .22, .09), M('#f2ecd8', .9), bevel=.01)
+    for i in range(5): box(f'kiste{i}', (2.4 + (i % 2) * .6, -1.8 + (i // 2) * .6, .2 + (i % 2) * .3), (.5, .5, .4), M('#a58a60', .9))
+    box('ofen', (3.2, 3.0, .45), (.9, .9, .9), M('#3a3836', .6, metal=.5)); box('glut', (3.2, 2.52, .5), (.4, .03, .25), M('#ff8a3a', emit=3, name='glut')); lampe('glut_l', (3.0, 2.4, .6), '#ff8a3a', 15, .05)
+    fenster('fenster_str', (0, -3.38, 2.0), 2.2, 1.4, '#9fb3e6', .8, rotz=0)
+    laterne_papier('lat', (-2, 0, 2.6), .22, '#c0302a'); laterne_papier('lat2', (2, 0, 2.6), .22, '#e0a43a')
+    box('altar', (-3.7, -1.5, 1.3), (.3, .8, .05), M(HOLZ_D)); box('foto', (-3.82, -1.5, 1.6), (.03, .3, .4), M('#b9b29f')); kerze('kerze_altar', (-3.7, -1.3, 1.33))
+    npc('tante', (0, 1.9, 0), 'talk', notiz='steht hinter dem Verkaufstisch'); npc('doerfler', (0, -.3, 0), 'idle', notiz='Kunde'); npc('frau', (1.3, -.6, 0), 'idle', notiz='Kundin')
+    himmel('#3a3026'); sun_probe('#ffd9a0', .6, (60, 0, 20))
+bauen('07_tofu_laden', ((0, -3.2, 1.7), (0, 3, 1.1), 30), '#3a3026', bau, cam2=((3.0, -2.8, 1.9), (-1.2, 2.4, .9), 32))

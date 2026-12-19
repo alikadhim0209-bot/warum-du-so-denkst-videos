@@ -1,0 +1,122 @@
+{
+ "hinweis": "Schaetzung nach Augenschein (Einzelbilder und Uebersichtsboegen beider Tests, Vorschauen und Messungen nebeneinander). 4.2-Werte aus charakterdesign_v4_2/07_vergleich/bewertung.md, wo es das Kriterium gab (Laufanimation 7, Haende 7, Gegenstaende 7,5, Kamera 7,5, Lippen 7,5, Gesamt 7,5); die neuen 4.3-Kriterien fuer 4.2 nachtraeglich eingeschaetzt (Bewegungsstile 5, Natuerlichkeit 6,5, Arme/Beine 5, Umgebung 5 - in 4.2 gab es keine Bewegung in der Welt). Die Bewegung bei normaler Geschwindigkeit habe ich nicht angesehen.",
+ "kriterien": [
+  "Bewegungsstile (eigene je Figur)",
+  "Natürlichkeit der Abläufe",
+  "Gehen und Laufen",
+  "Arme, Beine, Knie, Ellbogen",
+  "Hände",
+  "Gegenstände (Greifen, Übergeben)",
+  "Lebendige Umgebung",
+  "Kameraführung",
+  "Lippensynchronisation",
+  "Gesamteindruck"
+ ],
+ "V42": [
+  5,
+  6.5,
+  7,
+  5,
+  7,
+  7.5,
+  5,
+  7.5,
+  7.5,
+  7.5
+ ],
+ "V43": [
+  7.5,
+  7.5,
+  7.5,
+  7,
+  7.5,
+  8,
+  7,
+  8,
+  7.5,
+  8
+ ],
+ "bilder": {
+  "gruppe42": 750,
+  "gruppe43": 1060,
+  "nah42": 540,
+  "nah43": 915,
+  "haende43": [
+   622,
+   700,
+   990
+  ],
+  "stile43": [
+   100,
+   300,
+   380,
+   545,
+   30
+  ],
+  "stile_text": [
+   "Brandt: aufrecht, gleichmäßig",
+   "Gerda: kleine Schritte, vorgebeugt",
+   "Max: rennt, ruft",
+   "Max: ganz vorsichtig",
+   "Lea: ruhig, trinkt"
+  ],
+  "ablaeufe43": [
+   150,
+   488,
+   597,
+   686,
+   995
+  ],
+  "ablaeufe_text": [
+   "Brandt setzt sich",
+   "Übergabe Gerda → Max",
+   "Max stellt ab",
+   "Brandt greift den Heber",
+   "Gerda steht auf"
+  ],
+  "leben43": [
+   370,
+   386,
+   880,
+   1030,
+   190
+  ],
+  "leben_text": [
+   "Tauben flattern auf, Passant schaut",
+   "Kübelpflanze im Wind",
+   "Taube landet am Kuchen",
+   "Taube fliegt davon",
+   "Taube und Passanten hinten"
+  ]
+ },
+ "begruendung": [
+  "Gemessen unterscheidet sich jedes Figurenpaar in 3 bis 7 Messwerten um mindestens 15 %: Max hat das schnellste Handtempo (3,2 m/s) und die meiste Kopfunruhe (38 Grad/s), Gerda geht am langsamsten (0,46 m/s, Takt 11 Bilder) und vorgebeugt (+7 Grad), Lea ist am ruhigsten (Kopf 4 Grad/s), Brandt geht aufrecht und gleichmäßig (Takt 9). In 4.2 bewegten sich alle mit denselben Werten.",
+  "Neu: Ausholen vor Gesten, Gewichtsverlagerung je Stil, Drehen mit vorauseilendem Kopf, Stolpern, Erschrecken und Lachen je Figur verschieden, Hinsetzen 'erst zurück, dann runter' und Aufstehen, Greifen mit offener Greifhand. Keine Einzelbild-Rucke (gemessen). Bei normaler Geschwindigkeit von mir nicht angesehen.",
+  "Gehen im eigenen Stil, jeder Schritt etwas anders (Dauer 6-12 Bilder, Länge schwankt, Hüftkurve 7-20 mm verschieden); vorsichtiges Tragen als eigene Gangart. Das Rennen ist der 4.2-Lauf: in der Mitte 10 von 17 Folgeschritten gleich (Takt 8).",
+  "Arme und Beine verjüngen sich (oben 1,12, unten 0,80 bzw. 0,82 der alten Dicke), Knie und Ellbogen haben eine kleine Verdickung und knicken sichtbar. Hausstil (schwarze Striche) erhalten.",
+  "10 statt 6 Handformen (neu: Winken, Daumen hoch, Zeigefinger, Greifen); die Zeichnung wächst mit dem Kameraabstand (gemessen: bei Gesten mindestens 23 Pixel, im Mittel 27-49 Pixel). Daumen und Winken bleiben aufrecht. Noch Zeichnungen ohne Fingerbewegung; der Tortenheber ist klein.",
+  "Gemessen im Moment des Wechsels: Becher abstellen 3,6 cm, Torte übergeben 8,1 cm (zwei Hände unter einem 33-cm-Teller), Torte abstellen 4,1 cm, Tortenheber greifen 2,3 cm. Alle Gegenstände in jedem Bild am Griffpunkt (4.1-Prüfung).",
+  "Gemessen sichtbar (mit Verdeckungsprüfung): zwei Tauben picken und flattern auf, als Max vorbeirennt; eine Diebes-Taube landet am Kuchen und fliegt davon; ein Passant sitzt auf der Bank und schaut Max nach; fallende Blätter vor der Cafétür (in vielen Bildern); die Kübelpflanze wiegt sich (Laufszene); Wolken ziehen (erste Einstellung). Nicht sichtbar: die vier Vögel am Himmel (hinter den Häusern) und die zwei Straßenbäume (in keiner Einstellung im Bild); der zweite Passant nur kurz am Bildrand. Alles klein und gedämpft; kein Verkehr, keine Geräusche dazu.",
+  "14 Einstellungen: Ranfahrt, Halbtotale, Zweier, Nah, zwei Mitfahrten, Gruppen. Gemessen: in keiner Einstellung ein Gesicht verdeckt (jetzt zählen alle Figuren als Verdecker), kein Achsensprung, kein Sprungschnitt, keine Kamerasprünge, keine Schrift länger angeschnitten. Gruppenbilder mit 33-36 % Figurenhöhe (vier Figuren nebeneinander im Hochformat).",
+  "Gleiche Methode wie 4.2 (Lautstärke, 1 Bild Vorlauf). Gemessen: Max 0,81, Brandt 0,85, Lea 0,80, Gerda 0,70 je Figur, 0,53-0,87 je Satz (4.2: 0,68-0,84 und 0,63-0,91) - etwa gleich, Gerdas 'Für mich das größte Stück!' am schwächsten. Alle 11 Sätze in der fertigen Mischung wortgenau erkannt (nach Korrektur eines abgeschnittenen 't' in 'Geschafft!'). Keine echte Lauterkennung; Ton nicht gehört.",
+  "Wirkt eher wie eine Zeichentrickfolge als wie eine Technikprobe: kleine Geschichte mit Pointe (die Taube), jede Figur reagiert auf ihre Art, die Straße lebt. Abstand zu den Originalen: Laufzyklus, Fingerspiel, Mundformen nach Lauten, Bewegung bei Tempo nicht von mir geprüft."
+ ],
+ "messung": {
+  "gruppe": "Gemessen: Schlussgruppe 4.2 Figuren 37-38 % der Bildhöhe, 4.3 33-36 % (Gruppe sitzt um einen Tisch, Max steht am Rand); Boden unter den Füßen 4-8 %. 4.3 zeigt dazu den Tisch mit Torte und Taube.",
+  "nah": "4.2: Nahaufnahmen einzelner Figuren. 4.3: Zweier-Einstellungen im Gespräch mit weichem Hintergrund (Blende 5,6), beide Gesichter frei (gemessen).",
+  "glieder": "Arme oben 1,12 / unten 0,80, Beine oben 1,14 / unten 0,82 der alten Dicke; Gelenkwulst 9 %; Knick an Knie und Ellbogen.",
+  "haende": "Gemessen im Test: Handfläche bei Gesten 23-49 Pixel breit (Mittel je Figur 27-49 Pixel), nie unter 14 Pixel; jede Hand in jedem Bild zur Kamera gedreht.",
+  "stile": "Gemessen (Gehen im eigenen Stil): Brandt Takt 9 Bilder, 0,65 m/s; Gerda Takt 11, 0,46 m/s, Haltung +7 Grad; Max Takt 8,5 (vorsichtiges Tragen), Handtempo 3,2 m/s, Kopfunruhe 38 Grad/s; Lea sitzt, Kopfunruhe 4 Grad/s.",
+  "ablaeufe": "Gemessen: Sitzende sitzen in jedem Bild auf der Sitzfläche (Abstand -0,6 bis +1,4 cm); keine Körper überschneiden sich, kein Bein unter der Tischplatte; Rumpfknochen bleibt in jedem Bild gleich lang.",
+  "leben": "Im Video gemessen sichtbar (jedes 3. Bild, Sichtstrahl von der Kamera): Blätter 92-132 Prüfbilder, Diebes-Taube 56, Tauben an der Bank 13-32, Kübelpflanze 7, Passant auf der Bank 6 (Kopf frei); Vögel am Himmel 0, zweiter Passant 0 (nur Körper am Bildrand).",
+  "einstellungen": "14 Einstellungen in 36,8 s, im Mittel 2,6 s; längste 3,2 s (Brandt geht zum Stuhl)."
+ },
+ "abstand": [
+  "Rennen: der regelmäßige 4.2-Zyklus (Takt 8) - die Originale übertreiben und variieren mehr.",
+  "Hände: gezeichnete Formen ohne Fingerbewegung; kleine Gegenstände (Tortenheber) sind schwer zu lesen.",
+  "Mund: nach Lautstärke, keine Mundformen nach Lauten.",
+  "Gruppenbilder im Hochformat bleiben bei gut einem Drittel der Bildhöhe.",
+  "Welt: lebendig, aber die Vögel am Himmel und die schwingenden Bäume sind in keiner Einstellung zu sehen; kein Verkehr, keine Geräusche der Tauben und Passanten.",
+  "Ob die Bewegungen bei normaler Geschwindigkeit natürlich wirken, ist nicht von mir geprüft (nur Einzelbilder und Messungen)."
+ ]
+}

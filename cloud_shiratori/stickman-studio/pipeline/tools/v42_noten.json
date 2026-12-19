@@ -1,0 +1,34 @@
+{
+ "hinweis": "Schaetzung nach Augenschein (Bilder beider Tests, Boegen, Messungen nebeneinander). 4.1-Werte wie in charakterdesign_v4_1/07_vergleich/bewertung.md, wo es das Kriterium gab (Gesicht 8, Haende 7, Animation 8, Kamera und Szene 7 - dort Kamera und Welt zusammen; hier getrennt: Kamera 6, Hintergrund 5, nach Alis Rueckmeldung zur Totale und zu den Fassaden). Laufen, Gegenstaende, Lippen und Gesamteindruck neu eingeschaetzt.",
+ "kriterien": ["Gesichter", "Körperbewegungen", "Laufanimation", "Hände", "Gegenstände", "Kameraführung", "Hintergründe", "Lippensynchronisation", "Gesamteindruck"],
+ "V41": [8, 8, 5, 7, 7, 6, 5, 7, 7],
+ "V42": [8.5, 8, 7, 7, 7.5, 7.5, 7, 7.5, 7.5],
+ "bilder": {"totale41": 650, "totale42": 640},
+ "begruendung": [
+  "Leas Ausdrücke sind jetzt auch aus der Ferne lesbar (gemessen: Abweichung vom neutralen Gesicht 5,4 → 7,4, 'überrascht' 1,8 → 8,7); ihre Brauen verschwanden bei Überraschung unter dem Haaransatz - behoben. Die anderen drei Gesichter unverändert.",
+  "Neue Handlungen: an der Tür rütteln, umdrehen, Taschen abklopfen, mit dem Finger zeigen, Faust schütteln, am Kopf kratzen, Freudensprung, Überholen. Gleiches Bewegungssystem wie 4.1; manche Gesten sind schnell (Leas Zeigegeste in 3 Bildern).",
+  "Gemessen: 3,75 statt 5 Schritte pro Sekunde, kein 2-Bilder-Wechsel beim Bremsen, Fuß setzt weich auf (19 statt 91 mm pro Bild), kein Hüpfer am Start. Noch ein regelmäßiger Zyklus aus Formeln; bei normaler Geschwindigkeit von mir nicht angesehen.",
+  "Gleiche Fäustlinge wie 4.1; mehr sichtbare Gesten (Zeigen, Faust, flache Hand, Greifen, Kratzen). In Totalen weiterhin klein.",
+  "Schlüssel groß genug, um ihn auch in der Totale zu erkennen; Übergabe jetzt in eigener Einstellung sichtbar (in der ersten Fassung lag sie hinter Max' Kopf); Becher, schwingender Koffer, Stock. Gemessen: alle vier Gegenstände in jedem Bild am Griffpunkt.",
+  "Gemessen: Totalen mit 37-38 % Figurenhöhe statt 26-27 %, Boden darunter 4-6 % statt 34-35 %; keine Schrift angeschnitten; kein Gesicht verdeckt (außer beim gewollten Überholen); 13 Einstellungen inkl. mitfahrender Laufszene; kein Achsensprung, kein Sprungschnitt.",
+  "Acht verschiedene Häuser (Fenster, Dächer, Balkon, Erker, Giebel, Läden, Gardinen), viele Kleinigkeiten, saubere Schilder. Noch ohne Passanten, Verkehr und Bewegung in der Welt.",
+  "Fehler aus 4.1 gefunden und behoben (Mund öffnete am Satzanfang bis zu 3 Bilder zu spät). Gemessen mit geplantem 1-Bild-Vorlauf: 0,68-0,84 je Figur, 0,63-0,91 je Satz. Keine echte Lauterkennung; Ton nicht gehört.",
+  "Lebendigere Geschichte mit Bewegung durch den Raum, Interaktionen und klarer Auflösung; sichtbar besserer Bildaufbau. Abstand zu den Originalen bleibt bei Welt-Lebendigkeit, Gliedmaßen und Lauf-Individualität."
+ ],
+ "messung": {
+  "totale": "Gemessen (gleiches Werkzeug): 4.1 Vierer-Totale Figuren 25,5-27,3 % der Bildhöhe, darunter 34-35 % leerer Gehweg; 4.2: 36,9-38,4 %, darunter 4-6 %. Köpfe größer (Radius im Mittel 78 → 101 Pixel).",
+  "schilder": "4.1: Blumenkästen verdeckten den Akzent des É und die Punkte des Ä. 4.2: 9 Schriften geprüft - alle mit Rand im Schild, nichts an der Fassade verdeckt sie, in keinem der 795 Bilder am Bildrand angeschnitten.",
+  "strasse": "4.1: gleiche Fenster, Kästen, Türen und Dächer an allen Häusern. 4.2: acht eigene Häuser, Schilder nach außen gerückt (schriftfreie Mitte für die Gruppe), Details von Fahrrad bis Kundenstopper.",
+  "lea": "Ferntest (Kopf so groß wie in der Totale auf dem Handy): Abweichung vom neutralen Gesicht 5,4 → 7,4; 'überrascht' 1,8 → 8,7; ähnlichstes Paar 4.1 'glücklich/stolz' 0,3 (praktisch gleich) → 4.2 'genervt/skeptisch' 0,9 (bewusst ähnlich).",
+  "lauf": "5,0 → 3,75 Schritte pro Sekunde; kürzester Fußwechsel 2 → 6 Bilder; Fuß beim Aufsetzen 91 → 19 mm pro Bild; Knie nie umgeklappt. Einzelheiten: 07_vergleich/lauf_41_42.jpg",
+  "einstellungen": "13 Einstellungen in 26,5 s: Totale der Straße, Zweier, Nahaufnahmen, mitfahrende Laufszene, Dreier, Übergabe-Zweier, zwei Vierer-Totalen."
+ },
+ "abstand": [
+  "Laufen: ein gleichmäßiger Zyklus aus Formeln - die Originale übertreiben und variieren mehr (Vorlage, Strecken und Stauchen).",
+  "Hände: einfache Fäustlinge mit 6 Formen; in Totalen klein.",
+  "Arme und Beine: gleich dicke Linien ohne Form an Ellbogen und Knien.",
+  "Welt: deutlich reicher als 4.1, aber ohne Passanten, Verkehr oder bewegte Dinge (Wind, Vögel).",
+  "Lippen: nach Lautstärke und Silbenkernen, keine echte Lauterkennung; Klang von mir nicht gehört.",
+  "Vierer-Totalen füllen gut ein Drittel der Bildhöhe; mehr ginge nur mit stärker gestaffelter Aufstellung (Figuren hintereinander) oder ohne volle Körper."
+ ]
+}

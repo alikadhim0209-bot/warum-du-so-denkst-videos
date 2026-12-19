@@ -1,0 +1,761 @@
+{
+ "version": "2026-12-02",
+ "quelle": "6 Original-Videos (eddie01, zahlen02, speer02, teleport02, rubbel02, zeitlupe02), je 27-42 Frames gemessen (messen.py) + Sichtung der Boegen",
+ "proportionen": {
+  "kopf_radius_m": [
+   0.26,
+   0.285
+  ],
+  "kopf_breite_zu_hoehe": [
+   1.0,
+   1.15
+  ],
+  "rumpf_hoehe_m": [
+   0.48,
+   0.55
+  ],
+  "rumpf_radius_unten_m": [
+   0.2,
+   0.235
+  ],
+  "rumpf_radius_oben_m": [
+   0.165,
+   0.2
+  ],
+  "bein_laenge_m": [
+   0.8,
+   1.05
+  ],
+  "bein_radius_m": 0.012,
+  "arm_laenge_m": 0.5,
+  "arm_radius_m": 0.0095,
+  "verhaeltnis_kopf_durchmesser_rumpf_beine": "1 : 1 : 2 (Kopf-Durchmesser ~0,52 m, Rumpf ~0,50 m, Beine ~1,0 m)",
+  "beine": "immer schwarze Tusche-Striche, keine Schuhe: Fuss = kurzer Strich 0,11 m nach vorn; keine Hosen sichtbar",
+  "arme": "duenne schwarze Strichaermchen mit kleinen hellen Haenden (Hand ~0,78-0,95 x), Ellbogen leicht gebogen"
+ },
+ "kopfform": {
+  "beschreibung": "Nie ein Kreis: leicht breiter als hoch, Ei mit etwas flachem, weiterem Kinn, engerem Hinterkopf/Scheitel, weiche Wangenwoelbung, dazu 3-9 sanfte Wellen (handgezeichnet, +-3-6 %). Je Ausdruck aendert sich die Form um +-3 mm. Kontur ist dick (~0,0125 m am Kopf) mit schwankender Strichstaerke (0,65-1,0).",
+  "messung_pro_video": {
+   "eddie01": {
+    "aspekt": 1.2392678651106563,
+    "fuellung": 0.6497823109686403,
+    "rmin": 0.6903648312602725,
+    "rmax": 1.3112676399094718,
+    "oben": 0.9593264077390943,
+    "unten": 0.9188852310180664,
+    "seite": 1.1086559976850237,
+    "harmonische": [
+     0.0493,
+     0.1581,
+     0.0736,
+     0.0396,
+     0.037,
+     0.0286,
+     0.0261,
+     0.0225,
+     0.0237
+    ]
+   },
+   "zahlen02": {
+    "aspekt": 1.151423234395357,
+    "fuellung": 0.7131882689738144,
+    "rmin": 0.7407618784345686,
+    "rmax": 1.3134615011513233,
+    "oben": 0.963604336604476,
+    "unten": 0.9870655201375484,
+    "seite": 1.0413751658052206,
+    "harmonische": [
+     0.0242,
+     0.1518,
+     0.0637,
+     0.058,
+     0.0248,
+     0.0307,
+     0.0216,
+     0.0184,
+     0.018
+    ]
+   },
+   "speer02": {
+    "aspekt": 1.1702993232573535,
+    "fuellung": 0.6759477882283378,
+    "rmin": 0.6189973137595437,
+    "rmax": 1.4666937698017468,
+    "oben": 0.9362065575339578,
+    "unten": 1.0120172879912637,
+    "seite": 1.0062337517738342,
+    "harmonische": [
+     0.0361,
+     0.2264,
+     0.0769,
+     0.0785,
+     0.0514,
+     0.0515,
+     0.0341,
+     0.0319,
+     0.0274
+    ]
+   },
+   "teleport02": {
+    "aspekt": 1.0070968653432828,
+    "fuellung": 0.7110559936942139,
+    "rmin": 0.5715596840569848,
+    "rmax": 1.4469533029355501,
+    "oben": 0.9805061597573129,
+    "unten": 1.080499463959744,
+    "seite": 0.9241725990646764,
+    "harmonische": [
+     0.0583,
+     0.196,
+     0.1217,
+     0.1042,
+     0.0603,
+     0.0501,
+     0.0378,
+     0.0302,
+     0.0233
+    ]
+   },
+   "rubbel02": {
+    "aspekt": 1.1192175182408548,
+    "fuellung": 0.6938865840457707,
+    "rmin": 0.6963452370393843,
+    "rmax": 1.3728059019361223,
+    "oben": 1.0087464494364602,
+    "unten": 0.964799872466496,
+    "seite": 1.0121494730313618,
+    "harmonische": [
+     0.0384,
+     0.1655,
+     0.0916,
+     0.0643,
+     0.0426,
+     0.0296,
+     0.0267,
+     0.0207,
+     0.0155
+    ]
+   },
+   "zeitlupe02": {
+    "aspekt": 0.975254599729376,
+    "fuellung": 0.6615193668749392,
+    "rmin": 0.64893917582537,
+    "rmax": 1.427049291761298,
+    "oben": 1.0015985714761835,
+    "unten": 0.9824330234213879,
+    "seite": 0.9548155100722062,
+    "harmonische": [
+     0.0662,
+     0.177,
+     0.102,
+     0.0766,
+     0.0477,
+     0.0444,
+     0.0289,
+     0.026,
+     0.0284
+    ]
+   }
+  },
+  "parameter": {
+   "ei": [
+    0.012,
+    0.045
+   ],
+   "wangen": [
+    0.006,
+    0.016
+   ],
+   "lappen_amp": [
+    0.01,
+    0.022
+   ],
+   "kinn_flach": [
+    0.0,
+    0.035
+   ],
+   "staerke": [
+    1.0,
+    2.0
+   ]
+  },
+  "hinweis": "Messung grob: Kopfmaske enthaelt Hut/Gesicht/Hintergrund-Reste; Harmonische k=2 (0,15-0,23) = Eiform/Breite, k=3-4 (0.04-0.12) = Wellen/Hut. Seitenverhaeltnis 0,98-1,24 (Mittel 1,11)."
+ },
+ "umriss": {
+  "farbe_tag": "#1A1626",
+  "farbe_nacht": "#0E1236",
+  "gemessen_dunkelste_pixel": {
+   "eddie01": "#281423",
+   "zahlen02": "#2D1E20",
+   "speer02": "#1C1017",
+   "teleport02": "#1A162C",
+   "rubbel02": "#181322",
+   "zeitlupe02": "#261816"
+  },
+  "regel": "Nie reines Schwarz: aubergine/blauviolettes Dunkel (#181322 .. #2D1E20). Kopf/Rumpf 0,0125-0,0135 m, Hut/Haare 0,010-0,011, Kleidungsteile 0,006-0,012, Requisiten 0,006-0,010. Umriss folgt dem Licht (Nacht: dunkelblau)."
+ },
+ "licht": {
+  "mittag": {
+   "haut_hell": "#FFFDF9",
+   "haut_mitte": "#FAF6F1",
+   "haut_schatten": "#DDD9E6",
+   "haut_rand": "#BDB9D3",
+   "eindruck": "warmes Weiss, kuehles Lavendelgrau unter Hut/links/unten; Himmel kraeftig blau"
+  },
+  "goldene_stunde": {
+   "haut_hell": "#FFF0D2",
+   "haut_mitte": "#FFDFB6",
+   "haut_schatten": "#E3B392",
+   "haut_rand": "#BE8870",
+   "eindruck": "Creme-Pfirsich (gemessen ~#FDD8B0), Schatten rosa-tan, Randlicht orange, lange blaue Schatten"
+  },
+  "innen_warm": {
+   "haut_hell": "#FFE8CE",
+   "haut_mitte": "#FBD6BA",
+   "haut_schatten": "#E2A894",
+   "haut_rand": "#C58B7F",
+   "eindruck": "Pfirsich/rosa, Lampenlicht oben, Kulisse bordeaux/braun"
+  },
+  "nacht_blau": {
+   "haut_hell": "#E4EAFA",
+   "haut_mitte": "#C4CEEC",
+   "haut_schatten": "#8E99CE",
+   "haut_rand": "#626DA4",
+   "eindruck": "blaugraues Weiss, Umriss dunkelblau, Fenster/Lampen gelb"
+  }
+ },
+ "haut": {
+  "basen": {
+   "creme_weiss": "#FFFAF0",
+   "elfenbein": "#FBF3E4",
+   "pfirsich_hell": "#FBE9D2",
+   "rosa_hell": "#F8E4DC",
+   "sand": "#F4E6CC",
+   "kuehl_weiss": "#F3EEE8",
+   "gruenlich_krank": "#DDEBC8",
+   "gebraeunt": "#F1D5AE"
+  },
+  "messung_pro_video": {
+   "eddie01": {
+    "cluster": [
+     [
+      "#F6EFE6",
+      0.15568891254900064
+     ],
+     [
+      "#FBE0C0",
+      0.3483037313071674
+     ],
+     [
+      "#D7B7A5",
+      0.1491070996467115
+     ],
+     [
+      "#B39985",
+      0.3469002564971205
+     ]
+    ],
+    "p50": "#E4C6A1"
+   },
+   "zahlen02": {
+    "cluster": [
+     [
+      "#F9ECDC",
+      0.35839722977986643
+     ],
+     [
+      "#E4D3C8",
+      0.3322780113776898
+     ],
+     [
+      "#CBB59F",
+      0.22077665100173138
+     ],
+     [
+      "#B19C8A",
+      0.08854810784071235
+     ]
+    ],
+    "p50": "#CBAB98"
+   },
+   "speer02": {
+    "cluster": [
+     [
+      "#FBF1E8",
+      0.1909778756824059
+     ],
+     [
+      "#E5C9C2",
+      0.3240589981802509
+     ],
+     [
+      "#C6B1B1",
+      0.3132841681831242
+     ],
+     [
+      "#A39B83",
+      0.17167895795421895
+     ]
+    ],
+    "p50": "#A8B480"
+   },
+   "teleport02": {
+    "cluster": [
+     [
+      "#F7F4EE",
+      0.13586555943196896
+     ],
+     [
+      "#E4D9CB",
+      0.41688369121910474
+     ],
+     [
+      "#C8BBB5",
+      0.16554469067859073
+     ],
+     [
+      "#A88688",
+      0.2817060586703356
+     ]
+    ],
+    "p50": "#A8A5A7"
+   },
+   "rubbel02": {
+    "cluster": [
+     [
+      "#F3EEEB",
+      0.44843574601005415
+     ],
+     [
+      "#F8E4BD",
+      0.2850309922397384
+     ],
+     [
+      "#DACEC7",
+      0.18165845087607985
+     ],
+     [
+      "#AD9E9F",
+      0.08487481087412758
+     ]
+    ],
+    "p50": "#B2AFAC"
+   },
+   "zeitlupe02": {
+    "cluster": [
+     [
+      "#F9F4EF",
+      0.14965751737052185
+     ],
+     [
+      "#F0E3D3",
+      0.4331542896565318
+     ],
+     [
+      "#DDD0B2",
+      0.3674173360272015
+     ],
+     [
+      "#B3A793",
+      0.04977085694574484
+     ]
+    ],
+    "p50": "#D7CEAD"
+   }
+  },
+  "regel": "Alle Koepfe sind helle Creme/Elfenbein-Toene (nie reinweiss flach, nie realistische Hauttoene). Hautbasis faerbt die Licht-Presets relativ zu #FFFAF0. Kranker/Geister-Look: gruenlich oder grau (rubbel02 Garbage, Geist teleport02). Haende = gleiche Hautfarbe wie Kopf (oder dunkler Handschuh #1A1626 beim Zielen)."
+ },
+ "schattierung": {
+  "kopf": "Kugelverlauf: Lichtseite hell, Rand dunkler (schwaecher auf Lichtseite), Unterseite/Kinn dunkler, weicher Hutschatten oben (lavendel bei Mittag), zwei rosa Wangenflecken nur frontal, kleines Glanzlicht, feine Koernung. Gesichtszeichnung bleibt flach und hart.",
+  "kleidung": "Flaechige Grundfarbe mit weichem Verlauf zur Schattenseite (Rand ~0,42 x Grundfarbe, Schatten ~0,55 x mit Lichtfarbe getoent, Licht ~1,10 x), Kinnschatten auf dem Rumpf, sanfte Stofffalten (Rauschstreifen), kein Glanz. Zierteile (Nieten, Knoepfe, Fransen) flach mit dunklem Rand.",
+  "hut": "Glanz klein (0,05), eigener Schatten auf dem Kopf, Band in Akzentfarbe, Krempe dunkel unterlaufen.",
+  "korn": "0,04-0,045 feines Korn; Post: leichte Randdunkelung (Vignette 0,45), gemalter Verlauf 0,85"
+ },
+ "gesicht": {
+  "augen": "runde weisse Augen mit schwarzem Ring und Pupille (Radius ~0,185 Kopfradius, Abstand +-0,34) ODER schwere Lider (Eddie: stur); Pupillen wandern (blick)",
+  "brauen": "dicke schwarze Striche, hoch bei Staunen, schraeg nach innen bei Wut",
+  "mund": "kleine Linie/Bogen, Zaehne-Gitter bei Wut/Schock, offener Kreis bei Schrei, Zunge raus bei Spott; Mund bei y = -0,46..-0,50 Kopfradius",
+  "nase": "keine Nase; Charakter kommt von Schnurrbart/Bart/Brille",
+  "ausdruecke": [
+   "stur",
+   "stur_blick",
+   "grinsen",
+   "wuetend",
+   "cool",
+   "schock",
+   "schweiss",
+   "schweiss_blick",
+   "entsetzt",
+   "schrei",
+   "wirbel",
+   "zunge",
+   "lachen",
+   "staunen",
+   "zittern",
+   "schmerz",
+   "ruhe",
+   "schlaf",
+   "kreis",
+   "ernst",
+   "frech",
+   "blitz"
+  ],
+  "wechsel": "harter Wechsel zwischen fertigen Zeichnungen (kein Morphing), Kopfform aendert sich minimal mit",
+  "ohren": "keine Ohren; Hinterkopf nie sichtbar gezeichnet"
+ },
+ "haare": {
+  "farben": {
+   "schwarz": "#15151C",
+   "dunkelbraun": "#2A1A12",
+   "braun": "#3A2216",
+   "kastanie": "#6A3A24",
+   "rotbraun": "#9A4A2A",
+   "blond": "#D9B25A",
+   "grau": "#B8B8C4",
+   "weiss": "#F2F2F4"
+  },
+  "typen": [
+   "schale",
+   "kappe",
+   "dutt",
+   "tolle",
+   "igel",
+   "glatze"
+  ],
+  "regel": "Haar = Kappe ueber dem oberen Kopf mit eigenem Umriss; Bart = flache Flaeche auf dem Gesicht (Hufeisen-Schnurrbart, Spitzbart, Vollbart weiss)"
+ },
+ "kleidung": {
+  "regel": "Rumpf = weicher Block in EINER kraeftigen Hauptfarbe; ein bis zwei Akzentfarben fuer Hemd/Krawatte/Gurt/Zier; Hut/Haare/Kappe in Kontrastfarbe; Beine bleiben schwarz.",
+  "bausteine": {
+   "hemd_streifen": "Hemd zwischen offener Jacke (Eddie tuerkis)",
+   "jackenkante": "Zierstiche an Jackenkanten",
+   "fransen": "Wildleder-Fransen unten",
+   "nieten": "Reihe senkrechter Stiche quer ueber der Brust (gelb auf rot)",
+   "knoepfe": "2-4 Knoepfe, dunkler Rand + helle Mitte",
+   "band": "Guertel/Ring um den Rumpf",
+   "patronen": "Patronengurt",
+   "gurte": "zwei Traeger Schulter-Gurt",
+   "schnalle": "runde Silberschnalle",
+   "holster": "Halfter mit Revolvergriff",
+   "krawatte": "Krawatte mit Streifen",
+   "rock": "langes Gewand/Kleid (Koenige, Oma)",
+   "umhang": "Umhang hinten",
+   "taschen": "Taschenstriche",
+   "blazer": "NEU: Sakko mit Revers, Hemd-V, Knopf, Taschenklappen (zahlen02 gelbes Sakko)",
+   "kittel": "NEU: Laborkittel, Kragen, Knopfleiste, Brusttasche mit Stiften (zeitlupe02)",
+   "overall": "NEU: Latzhose/Overall, Latz, Traeger, Nieten (zeitlupe02 Jumpsuit)",
+   "schuerze": "NEU: Schuerze mit Latz, Halsband, Bund, Tasche (Schmied)",
+   "mantel": "NEU: langer Mantel mit Revers, Guertel, Knoepfen",
+   "rollkragen": "NEU: Rollkragen/Kragenring",
+   "falten": "NEU: Faltenstriche (dunkler getoent, verjuengt) an Taille/Brust/Kragen"
+  }
+ },
+ "paletten": {
+  "western_rot": {
+   "haupt": "#E3372E",
+   "zweit": "#F3D36B",
+   "akzent": "#1D1D24",
+   "metall": "#C9CED6",
+   "hut": "#1D1D24",
+   "hut_band": "#E2B13C",
+   "haare": "#2A2018"
+  },
+  "wildleder": {
+   "haupt": "#8B5A33",
+   "zweit": "#35BFAE",
+   "akzent": "#E8A24A",
+   "metall": "#C9CED6",
+   "hut": "#F3E8C6",
+   "hut_band": "#B58A4E",
+   "haare": "#2E2218"
+  },
+  "buero_gelb": {
+   "haupt": "#EBA524",
+   "zweit": "#7A3A22",
+   "akzent": "#C98A52",
+   "metall": "#B8C0D0",
+   "hut": "#2A4AA0",
+   "hut_band": "#E8B93C",
+   "haare": "#3A2216"
+  },
+  "uniform_blau": {
+   "haupt": "#26397A",
+   "zweit": "#E8C050",
+   "akzent": "#14183A",
+   "metall": "#E8C050",
+   "hut": "#1E2C5E",
+   "hut_band": "#14183A",
+   "haare": "#15151C"
+  },
+  "lila_modern": {
+   "haupt": "#6B3FB4",
+   "zweit": "#E8B93C",
+   "akzent": "#3A2216",
+   "metall": "#D8D8E0",
+   "hut": "#2F5FD0",
+   "hut_band": "#F4F1EA",
+   "haare": "#4A2E1E"
+  },
+  "kittel_weiss": {
+   "haupt": "#F4F4F8",
+   "zweit": "#2A4AA0",
+   "akzent": "#B8C0D0",
+   "metall": "#B8C0D0",
+   "hut": "#D8362B",
+   "hut_band": "#F4F1EA",
+   "haare": "#2A1A12"
+  },
+  "overall_orange": {
+   "haupt": "#F08A2A",
+   "zweit": "#2A4AA0",
+   "akzent": "#D8362B",
+   "metall": "#E8E8F0",
+   "hut": "#D8362B",
+   "hut_band": "#F4F1EA",
+   "haare": "#6A3A24"
+  },
+  "gruene_weste": {
+   "haupt": "#3E9A4A",
+   "zweit": "#4E8A3A",
+   "akzent": "#E8E8F0",
+   "metall": "#E8C050",
+   "hut": "#2F5FD0",
+   "hut_band": "#F4F1EA",
+   "haare": "#3A2216"
+  },
+  "koenig_gold": {
+   "haupt": "#C8312B",
+   "zweit": "#E8B830",
+   "akzent": "#E8C060",
+   "metall": "#E8B830",
+   "hut": "#E8B830",
+   "hut_band": "#D8362B",
+   "haare": "#2A1A12"
+  },
+  "tuerkis_kuehl": {
+   "haupt": "#1F8C93",
+   "zweit": "#CBD3DE",
+   "akzent": "#3A6FD0",
+   "metall": "#CBD3DE",
+   "hut": "#CBD3DE",
+   "hut_band": "#3A6FD0",
+   "haare": "#F2F2F4"
+  },
+  "rosa_kleid": {
+   "haupt": "#EC8A9A",
+   "zweit": "#F4E8E0",
+   "akzent": "#B85A6E",
+   "metall": "#F4E8E0",
+   "hut": "#F4E8E0",
+   "hut_band": "#EC8A9A",
+   "haare": "#B8B8C4"
+  },
+  "ocker_schmied": {
+   "haupt": "#C98A2E",
+   "zweit": "#5A3A1E",
+   "akzent": "#7A4E1E",
+   "metall": "#8A8F9A",
+   "hut": "#E8E4D8",
+   "hut_band": "#5A8AD0",
+   "haare": "#2A1A12"
+  },
+  "violett_gelb": {
+   "haupt": "#8A5AB0",
+   "zweit": "#E8B82A",
+   "akzent": "#2A1A30",
+   "metall": "#E8C050",
+   "hut": "#1D1D24",
+   "hut_band": "#C8312B",
+   "haare": "#3A2216"
+  },
+  "himmelblau": {
+   "haupt": "#5A8AD0",
+   "zweit": "#F2C230",
+   "akzent": "#1E2C5E",
+   "metall": "#F2C230",
+   "hut": "#F2C230",
+   "hut_band": "#1E2C5E",
+   "haare": "#6A3A24"
+  },
+  "bordeaux_creme": {
+   "haupt": "#8E2B3A",
+   "zweit": "#F1E2C4",
+   "akzent": "#D9A441",
+   "metall": "#D9A441",
+   "hut": "#2A1A12",
+   "hut_band": "#D9A441",
+   "haare": "#2A1A12"
+  },
+  "smaragd_senf": {
+   "haupt": "#1F7A5A",
+   "zweit": "#E3B23C",
+   "akzent": "#14302A",
+   "metall": "#E3B23C",
+   "hut": "#E3B23C",
+   "hut_band": "#14302A",
+   "haare": "#15151C"
+  }
+ },
+ "messung_kleidungscluster": {
+  "eddie01": [
+   [
+    "#162C5F",
+    0.165
+   ],
+   [
+    "#C6864F",
+    0.163
+   ],
+   [
+    "#642A26",
+    0.128
+   ],
+   [
+    "#2186F6",
+    0.123
+   ],
+   [
+    "#905135",
+    0.119
+   ],
+   [
+    "#E9AE61",
+    0.093
+   ]
+  ],
+  "zahlen02": [
+   [
+    "#D58F60",
+    0.187
+   ],
+   [
+    "#885230",
+    0.179
+   ],
+   [
+    "#B77244",
+    0.176
+   ],
+   [
+    "#F7BB75",
+    0.145
+   ],
+   [
+    "#623620",
+    0.135
+   ],
+   [
+    "#E9A241",
+    0.065
+   ]
+  ],
+  "speer02": [
+   [
+    "#9F943F",
+    0.175
+   ],
+   [
+    "#19336A",
+    0.148
+   ],
+   [
+    "#876C32",
+    0.139
+   ],
+   [
+    "#8B3F26",
+    0.113
+   ],
+   [
+    "#DA9E59",
+    0.1
+   ],
+   [
+    "#325A9E",
+    0.09
+   ]
+  ],
+  "teleport02": [
+   [
+    "#20416B",
+    0.33
+   ],
+   [
+    "#1E2B51",
+    0.215
+   ],
+   [
+    "#385C87",
+    0.126
+   ],
+   [
+    "#4D76B0",
+    0.076
+   ],
+   [
+    "#8C6842",
+    0.065
+   ],
+   [
+    "#F4B274",
+    0.062
+   ]
+  ],
+  "rubbel02": [
+   [
+    "#152361",
+    0.182
+   ],
+   [
+    "#B9732F",
+    0.166
+   ],
+   [
+    "#8B5128",
+    0.162
+   ],
+   [
+    "#612E19",
+    0.155
+   ],
+   [
+    "#2A4D8C",
+    0.091
+   ],
+   [
+    "#E39B1D",
+    0.085
+   ]
+  ],
+  "zeitlupe02": [
+   [
+    "#193D72",
+    0.18
+   ],
+   [
+    "#2F83D7",
+    0.163
+   ],
+   [
+    "#61331E",
+    0.127
+   ],
+   [
+    "#F69021",
+    0.113
+   ],
+   [
+    "#B1894E",
+    0.102
+   ],
+   [
+    "#E0532E",
+    0.099
+   ]
+  ]
+ },
+ "messung_hinweis": "Cluster = gesaettigte Pixel des ganzen Bildes (enthalten auch Himmel/Kulisse); die kuratierten paletten stammen aus den Specs der Originalfiguren und wurden gegen die Cluster geprueft (Rot #C4312C, Gelb-Orange #E9A241, Blau #2186F6/#2F83D7, Orange #F69021, Braun #905135 treten tatsaechlich auf).",
+ "requisiten": {
+  "linie": "dicke dunkle Umrisshuelle 0,006-0,010 m, flache Farben + kleiner Glanzstreifen, Details: Messing-Patronen, Perlmuttgriff mit Maserung, Metall blaeulich #4A5F86, Griff dunkelbraun #2A1C16, Holzgriff mit Rillen; Waffen wirken gross (Cartoon-Revolver Lauf ~0,6 m)"
+ }
+}

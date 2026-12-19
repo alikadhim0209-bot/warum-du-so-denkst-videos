@@ -1,0 +1,26 @@
+{
+ "hinweis": "Schaetzung nach Augenschein (Boegen, Testvideos und Originale nebeneinander). V4-Werte wie in charakterdesign_v4/07_vergleich/bewertung.md; Haende und Kamera/Szene dort nicht einzeln bewertet, hier nachgetragen.",
+ "V4": {"noten": [7, 7, 7, 7, 7, 8, 4, 7, 6, 7], "bilder": [20, 160, 343, 385, 430, 470]},
+ "V41": {"noten": [8, 7, 7, 7, 7, 8, 7, 8, 7, 8], "bilder": [30, 190, 330, 410, 470, 640]},
+ "begruendung": [
+  "Muender, Pupillen, Lidaugen und Brauen gemessen naeher an den Originalen (siehe 01_analyse); 9 neue Ausdruecke (21 je Figur); eigene Mimik je Figur; im Ferntest besser lesbar.",
+  "unveraendert (Hausstil V4).",
+  "unveraendert; dazu weiche Knie im Stand.",
+  "unveraendert; Haende jetzt gezeichnet statt 3D.",
+  "unveraendert.",
+  "eigene Mimik macht die Figuren unterscheidbarer (Lea kuehl, Brandt grimmig, Gerda herzlich), Note bleibt 8.",
+  "gezeichnete Faeustlinge mit Daumen statt schwarzer Punkte, 6 Formen inkl. Halten, Gegenstaende gemessen in jedem Bild am Griffpunkt.",
+  "Kontrapost, Reaktionen mit Verzoegerung, Mitnicken, Lachen mit dem Koerper, Glaettung; Pruefung: keine Rucke an Kopf, Becken und Haenden.",
+  "Einstellungen aus den Positionen berechnet, 10 Einstellungen (auch Untersicht und Ranfahrt); gemessen: kein Kopf verdeckt ein Gesicht, jede sprechende Figur ist im Bild.",
+  "Gesichter und Haende naeher an den Originalen; Abstand bleibt bei Welt, Gliedmassen-Linien und Detailreichtum."
+ ],
+ "abstand": [
+  "Haende: noch einfache Umrisse mit 6 Formen; in sehr weiten Einstellungen klein.",
+  "Arme und Beine: gleich dicke Linien ohne Form an Ellbogen und Knien; in den Originalen etwas lebendiger.",
+  "Welt: dieselbe einfache Strasse wie in V3 und V4; die Originale haben reichere, detailliertere Welten.",
+  "Lippen: Mund nach Lautstaerke und Silbenkernen, keine echte Lauterkennung; einzelne Mundformen koennen vom Laut abweichen.",
+  "Stimmen: Chatterbox verspricht sich manchmal (Wiederholung, 'Breze'); erst die Auswahl aus mehreren Fassungen ergab acht wortgenaue Saetze. Klang von mir nicht gehoert.",
+  "Kamera: die Totale mit allen vier Figuren zeigt im Hochformat viel leeren Gehweg unten.",
+  "Lea ist absichtlich zurueckhaltend in der Mimik; ihre Gefuehle sind aus der Ferne schwaecher zu lesen als die der anderen."
+ ]
+}

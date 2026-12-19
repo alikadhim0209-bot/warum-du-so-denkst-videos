@@ -1,0 +1,1051 @@
+{
+ "_info": "Visual Quality Engine (12.12.2026). Zentrale Konfiguration. Nur aktiv mit ?qualitaet=PREVIEW|STANDARD|HIGH|CINEMATIC oder erstelleBuehne({ qualitaet }). Anleitung: LIESMICH.md, Abschnitt Visual Quality Engine.",
+ "version": 2,
+ "_version": "v2 (14.12.2026): Abschnitt v2 = Upgrade-Module, nur mit Schalter vq2 aktiv; alle v1-Werte unveraendert. Sicherung v1: visual_quality_engine/sicherung_kern_vorher/v1_14-12/",
+ "farbe": {
+  "_info": "AgX fuer alle Profile. agxAusgleich hebt die Belichtung so an, dass Mitteltoene etwa wie bisher (ACES) hell sind.",
+  "tonemapping": "AgX",
+  "agxAusgleich": 1.12,
+  "saettigung": 1.12,
+  "kontrast": 1.08
+ },
+ "profile": {
+  "PREVIEW": {
+   "_info": "schnelle Vorschau: Licht-Rig, Reflexionen klein, kein AO, kein Bloom, kein Korn",
+   "ssaa": 1,
+   "msaa": 0,
+   "schatten": {
+    "groesse": 1024,
+    "radius": 2,
+    "punktSchatten": 0,
+    "punktGroesse": 256
+   },
+   "ao": {
+    "an": false
+   },
+   "reflexion": {
+    "an": true,
+    "groesse": 64
+   },
+   "gi": {
+    "an": true
+   },
+   "welt": {
+    "verlauf": "stufen"
+   },
+   "bloom": {
+    "an": false
+   },
+   "post": {
+    "an": true,
+    "korn": 0,
+    "vignette": 0.2,
+    "ca": 0,
+    "schaerfe": 0
+   },
+   "atmosphaere": {
+    "lichtkegel": false
+   },
+   "dof": {
+    "an": false
+   }
+  },
+  "STANDARD": {
+   "_info": "gut und effizient: weiche Schatten, dezentes AO, Reflexionen, leichter Bloom",
+   "ssaa": 1,
+   "msaa": 4,
+   "schatten": {
+    "groesse": 2048,
+    "radius": 4,
+    "punktSchatten": 1,
+    "punktGroesse": 512
+   },
+   "ao": {
+    "an": true,
+    "samples": 12,
+    "radius": 0.45,
+    "staerke": 0.75,
+    "dicke": 1.0,
+    "entrauschen": 8
+   },
+   "reflexion": {
+    "an": true,
+    "groesse": 128
+   },
+   "gi": {
+    "an": true
+   },
+   "welt": {
+    "verlauf": "weich"
+   },
+   "bloom": {
+    "an": true,
+    "staerke": 0.3,
+    "radius": 0.35,
+    "schwelle": 1.8
+   },
+   "post": {
+    "an": true,
+    "korn": 0.008,
+    "vignette": 0.28,
+    "ca": 0.0,
+    "schaerfe": 0.05
+   },
+   "atmosphaere": {
+    "lichtkegel": true
+   },
+   "dof": {
+    "an": false
+   }
+  },
+  "HIGH": {
+   "_info": "hochwertig: grosse Schattenkarten, 2 Punktlicht-Schatten, AO 16 Samples, Reflexionen 256",
+   "ssaa": 1,
+   "msaa": 4,
+   "schatten": {
+    "groesse": 4096,
+    "radius": 6,
+    "punktSchatten": 2,
+    "punktGroesse": 1024
+   },
+   "ao": {
+    "an": true,
+    "samples": 16,
+    "radius": 0.5,
+    "staerke": 0.8,
+    "dicke": 1.0,
+    "entrauschen": 12
+   },
+   "reflexion": {
+    "an": true,
+    "groesse": 256
+   },
+   "gi": {
+    "an": true
+   },
+   "welt": {
+    "verlauf": "weich"
+   },
+   "bloom": {
+    "an": true,
+    "staerke": 0.35,
+    "radius": 0.4,
+    "schwelle": 1.8
+   },
+   "post": {
+    "an": true,
+    "korn": 0.01,
+    "vignette": 0.3,
+    "ca": 0.0006,
+    "schaerfe": 0.07
+   },
+   "atmosphaere": {
+    "lichtkegel": true
+   },
+   "dof": {
+    "an": true,
+    "blende": 0.0012,
+    "maxUnschaerfe": 0.006
+   }
+  },
+  "CINEMATIC": {
+   "_info": "finale Videos: 2x Supersampling, 3 Punktlicht-Schatten, AO 24 Samples, Reflexionen 512",
+   "ssaa": 2,
+   "msaa": 4,
+   "schatten": {
+    "groesse": 4096,
+    "radius": 7,
+    "punktSchatten": 3,
+    "punktGroesse": 1024
+   },
+   "ao": {
+    "an": true,
+    "samples": 24,
+    "radius": 0.5,
+    "staerke": 0.8,
+    "dicke": 1.0,
+    "entrauschen": 16
+   },
+   "reflexion": {
+    "an": true,
+    "groesse": 512
+   },
+   "gi": {
+    "an": true
+   },
+   "welt": {
+    "verlauf": "weich"
+   },
+   "bloom": {
+    "an": true,
+    "staerke": 0.38,
+    "radius": 0.42,
+    "schwelle": 1.8
+   },
+   "post": {
+    "an": true,
+    "korn": 0.012,
+    "vignette": 0.32,
+    "ca": 0.0008,
+    "schaerfe": 0.1
+   },
+   "atmosphaere": {
+    "lichtkegel": true
+   },
+   "dof": {
+    "an": true,
+    "blende": 0.0015,
+    "maxUnschaerfe": 0.008
+   }
+  }
+ },
+ "materialKlassen": {
+  "_info": "Erkennung ueber Material-/Objektnamen (erste passende Klasse gilt). rau = Standard-Rauheit, falls das GLB keine liefert. f0 = Grundreflexion, staerke = Anteil der Umgebungsspiegelung. metall/bevel (m)/klarlack nutzt die Blender-Hilfe vqe_material.py (gleiche Datei, keine zweite Liste).",
+  "spiegel": {
+   "muster": "spiegel(?!_flur$)|mirror",
+   "rau": 0.04,
+   "f0": 0.85,
+   "staerke": 1.0,
+   "box": true,
+   "metall": 1.0,
+   "bevel": 0.0,
+   "klarlack": 0
+  },
+  "glas": {
+   "muster": "glas|scheibe|fenster_glas|scherbe",
+   "rau": 0.05,
+   "f0": 0.06,
+   "staerke": 0.9,
+   "box": true,
+   "metall": 0.0,
+   "bevel": 0.0,
+   "klarlack": 0
+  },
+  "fliese": {
+   "muster": "fliese|kachel|tile",
+   "rau": 0.25,
+   "f0": 0.05,
+   "staerke": 0.55,
+   "box": true,
+   "metall": 0.0,
+   "bevel": 0.003,
+   "klarlack": 0.3
+  },
+  "keramik": {
+   "muster": "keramik|porzellan|waschbecken|toilette|badewanne|wanne",
+   "rau": 0.15,
+   "f0": 0.05,
+   "staerke": 0.5,
+   "box": true,
+   "metall": 0.0,
+   "bevel": 0.005,
+   "klarlack": 0.5
+  },
+  "metall": {
+   "muster": "chrom|metall|messing|blech|felge|stahl|metal",
+   "rau": 0.3,
+   "f0": 0.6,
+   "staerke": 0.6,
+   "box": true,
+   "metall": 0.85,
+   "bevel": 0.003,
+   "klarlack": 0
+  },
+  "lack": {
+   "muster": "auto_lack|lack_|_lack$|polizei",
+   "rau": 0.35,
+   "f0": 0.05,
+   "staerke": 0.35,
+   "box": false,
+   "metall": 0.0,
+   "bevel": 0.004,
+   "klarlack": 0.6
+  },
+  "nass": {
+   "muster": "nass|pfuetze|wasser|(^|_)eis(_|$)",
+   "rau": 0.2,
+   "f0": 0.04,
+   "staerke": 0.6,
+   "box": false,
+   "metall": 0.0,
+   "bevel": 0.0,
+   "klarlack": 0
+  },
+  "schnee": {
+   "muster": "schnee|snow",
+   "rau": 0.85,
+   "f0": 0.03,
+   "staerke": 0.18,
+   "box": false,
+   "metall": 0.0,
+   "bevel": 0.0,
+   "klarlack": 0
+  },
+  "holz": {
+   "muster": "holz|diele|parkett|rinde",
+   "rau": 0.7,
+   "f0": 0.03,
+   "staerke": 0.0,
+   "metall": 0.0,
+   "bevel": 0.005,
+   "klarlack": 0
+  },
+  "stein": {
+   "muster": "beton|stein|putz|pflaster|mauer|fassade",
+   "rau": 0.95,
+   "f0": 0.02,
+   "staerke": 0.0,
+   "metall": 0.0,
+   "bevel": 0.008,
+   "klarlack": 0
+  },
+  "stoff": {
+   "muster": "stoff|vorhang|laken|bettdecke|wolldecke|decke_bett|decke_lotte|kissen|teppich|sofa|handtuch|jacke|mantel|pulli|schal|muetze",
+   "rau": 0.95,
+   "f0": 0.02,
+   "staerke": 0.0,
+   "metall": 0.0,
+   "bevel": 0.0,
+   "klarlack": 0
+  }
+ },
+ "praktischeLichter": {
+  "_info": "Echte Lichter an leuchtenden Objekten (licht_*, blaulicht_*). auto = nur, wenn die Produktion dort nicht schon ein Licht hat (Abstand < abstandFrei). Staerke folgt dem Leuchten des Objekts (aus = 0).",
+  "modus": "auto",
+  "abstandFrei": 0.8,
+  "regeln": [
+   {
+    "muster": "fenster|scheinwerfer|ruecklicht|tv_standby|zeitring|zeitschalter|_bild$",
+    "art": "keins"
+   },
+   {
+    "muster": "blaulicht|rundumlicht",
+    "art": "punkt",
+    "staerke": 5,
+    "reichweite": 12,
+    "schatten": false
+   },
+   {
+    "muster": "laterne",
+    "art": "spot",
+    "staerke": 60,
+    "reichweite": 20,
+    "winkel": 62,
+    "kegel": true
+   },
+   {
+    "muster": "hasenlicht|nachtlicht",
+    "art": "punkt",
+    "staerke": 1.2,
+    "reichweite": 3.5
+   },
+   {
+    "muster": "nachttisch|stehlampe",
+    "art": "punkt",
+    "staerke": 3.2,
+    "reichweite": 6
+   },
+   {
+    "muster": "spiegel",
+    "art": "punkt",
+    "staerke": 2.5,
+    "reichweite": 4.5
+   },
+   {
+    "muster": "decke|pendel|flur|treppe|durchgang|hauseingang",
+    "art": "punkt",
+    "staerke": 5,
+    "reichweite": 7,
+    "kegel": false
+   },
+   {
+    "muster": ".",
+    "art": "punkt",
+    "staerke": 3,
+    "reichweite": 5
+   }
+  ]
+ },
+ "umgebungen": {
+  "_info": "Licht-Rig je Umgebung. Erkennen: GLB-Metadaten umgebung / umgebung_zonen, sonst Objektnamen (erkennen). Werte werden je Bild nach Kameraposition weich gemischt.",
+  "schlafzimmer": {
+   "erkennen": "^bett|nachttisch|kleiderschrank|bettdecke|decke_bett|kissen_hanna|kissen_deniz",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#28304a",
+    "boden": "auto",
+    "staerke": 0.2
+   },
+   "gi": 0.3,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 2700
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": 0.03,
+    "schatten": "#141c33",
+    "lichter": "#ffe1bd",
+    "tonung": 0.12
+   },
+   "reflexion": 1.0,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "kinderzimmer": {
+   "erkennen": "kinderbett|spielzeug|pluschhase|spielkiste|hasenlicht|zeichnung_",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#2a3150",
+    "boden": "auto",
+    "staerke": 0.2
+   },
+   "gi": 0.3,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 2600
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": 0.04,
+    "schatten": "#161c36",
+    "lichter": "#ffe4c0",
+    "tonung": 0.12
+   },
+   "reflexion": 0.8,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "bad": {
+   "erkennen": "badewanne|toilette|waschbecken|duschvorhang|fliesen_bad|boden_bad|spiegel_bad|handtuecher",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#3a4256",
+    "boden": "auto",
+    "staerke": 0.22
+   },
+   "gi": 0.35,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 4000
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": -0.02,
+    "schatten": "#172030",
+    "lichter": "#f4f6ff",
+    "tonung": 0.1
+   },
+   "reflexion": 1.15,
+   "bloom": 0.9,
+   "lichtkegel": false
+  },
+  "esszimmer": {
+   "erkennen": "esstisch|kuechenzeile|kuehlschrank|herd|teekanne|teetasse|stuhl_selin|kueche_pendel|wasserkocher",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#30354a",
+    "boden": "auto",
+    "staerke": 0.2
+   },
+   "gi": 0.3,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3000
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": 0.03,
+    "schatten": "#161b30",
+    "lichter": "#ffe6c4",
+    "tonung": 0.1
+   },
+   "reflexion": 0.9,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "wohnzimmer": {
+   "erkennen": "sofa|couchtisch|fernseher|lowboard|regal$|stehlampe",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#2a3048",
+    "boden": "auto",
+    "staerke": 0.2
+   },
+   "gi": 0.3,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 2800
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": 0.03,
+    "schatten": "#151b32",
+    "lichter": "#ffe3c0",
+    "tonung": 0.1
+   },
+   "reflexion": 0.9,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "flur": {
+   "erkennen": "garderobe|laeufer_flur|spiegel_flur|treppe|gelaender|treppenhaus|briefkaesten",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#2a3046",
+    "boden": "auto",
+    "staerke": 0.2
+   },
+   "gi": 0.3,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3200
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": 0.01,
+    "schatten": "#151a2e",
+    "lichter": "#fff0d8",
+    "tonung": 0.1
+   },
+   "reflexion": 0.9,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "innenhof": {
+   "erkennen": "innenhof|hof_pflaster|muelltonnen|kellerabgang|hof_baeume",
+   "innen": false,
+   "umgebungslicht": {
+    "himmel": "#1c2742",
+    "boden": "#141414",
+    "staerke": 0.2
+   },
+   "gi": 0.12,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3400
+   },
+   "belichtung": 1.0,
+   "nebel": 0.02,
+   "nebelFarbe": "#0d1220",
+   "grading": {
+    "temperatur": -0.03,
+    "schatten": "#101a30",
+    "lichter": "#ffe8c8",
+    "tonung": 0.14
+   },
+   "reflexion": 1.0,
+   "bloom": 1.1,
+   "lichtkegel": true
+  },
+  "winterhof": {
+   "erkennen": "schneeboden|hof_nachbar_schnee|spielplatz|schaukel|fussspuren",
+   "innen": false,
+   "ersetzt": [
+    "innenhof"
+   ],
+   "umgebungslicht": {
+    "himmel": "#2a3a63",
+    "boden": "#c8d2e6",
+    "staerke": 0.2
+   },
+   "gi": 0.12,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3200
+   },
+   "belichtung": 1.0,
+   "nebel": 0.022,
+   "nebelFarbe": "#121a2c",
+   "grading": {
+    "temperatur": -0.05,
+    "schatten": "#0e1a36",
+    "lichter": "#ffe3bf",
+    "tonung": 0.16
+   },
+   "reflexion": 1.0,
+   "bloom": 1.15,
+   "lichtkegel": true
+  },
+  "gasse": {
+   "erkennen": "gasse|aussen_strasse|strasse_nass|hinterhof|graffiti|container",
+   "innen": false,
+   "umgebungslicht": {
+    "himmel": "#1a2238",
+    "boden": "#101010",
+    "staerke": 0.2
+   },
+   "gi": 0.12,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3000
+   },
+   "belichtung": 1.0,
+   "nebel": 0.03,
+   "nebelFarbe": "#0b0f1a",
+   "grading": {
+    "temperatur": -0.02,
+    "schatten": "#0d1426",
+    "lichter": "#ffd9a8",
+    "tonung": 0.16
+   },
+   "reflexion": 1.2,
+   "bloom": 1.15,
+   "lichtkegel": true
+  },
+  "dorfstrasse": {
+   "erkennen": "dorf|fachwerk|kirche|brunnen|kopfstein|gasthaus",
+   "innen": false,
+   "umgebungslicht": {
+    "himmel": "#24304c",
+    "boden": "#1a1712",
+    "staerke": 0.2
+   },
+   "gi": 0.12,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 2900
+   },
+   "belichtung": 1.0,
+   "nebel": 0.018,
+   "nebelFarbe": "#111726",
+   "grading": {
+    "temperatur": 0.0,
+    "schatten": "#121a30",
+    "lichter": "#ffdcae",
+    "tonung": 0.14
+   },
+   "reflexion": 0.9,
+   "bloom": 1.0,
+   "lichtkegel": true
+  },
+  "kornfeld": {
+   "erkennen": "korn|aehre|weizen|feld|vogelscheuche|strohballen",
+   "innen": false,
+   "umgebungslicht": {
+    "himmel": "#2c3a5c",
+    "boden": "#3a3020",
+    "staerke": 0.2
+   },
+   "gi": 0.12,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3200
+   },
+   "belichtung": 1.0,
+   "nebel": 0.015,
+   "nebelFarbe": "#1a2236",
+   "grading": {
+    "temperatur": 0.02,
+    "schatten": "#141c30",
+    "lichter": "#ffe0b0",
+    "tonung": 0.14
+   },
+   "reflexion": 0.5,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "innen_allgemein": {
+   "erkennen": "",
+   "innen": true,
+   "umgebungslicht": {
+    "himmel": "#2a3048",
+    "boden": "auto",
+    "staerke": 0.2
+   },
+   "gi": 0.3,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3000
+   },
+   "belichtung": 1.0,
+   "nebel": 0.0,
+   "grading": {
+    "temperatur": 0.02,
+    "schatten": "#151b32",
+    "lichter": "#ffe6c4",
+    "tonung": 0.1
+   },
+   "reflexion": 0.9,
+   "bloom": 1.0,
+   "lichtkegel": false
+  },
+  "aussen_allgemein": {
+   "erkennen": "",
+   "innen": false,
+   "umgebungslicht": {
+    "himmel": "#22304e",
+    "boden": "#151515",
+    "staerke": 0.2
+   },
+   "gi": 0.12,
+   "praktisch": {
+    "staerke": 1.0,
+    "kelvin": 3200
+   },
+   "belichtung": 1.0,
+   "nebel": 0.015,
+   "nebelFarbe": "#0e1424",
+   "grading": {
+    "temperatur": -0.02,
+    "schatten": "#101a30",
+    "lichter": "#ffe3bf",
+    "tonung": 0.12
+   },
+   "reflexion": 1.0,
+   "bloom": 1.0,
+   "lichtkegel": true
+  }
+ },
+ "v2": {
+  "_info": "Upgrade v2 (14.12.2026). Nur aktiv mit ?vq2=licht,grading,material,dekor|alle oder erstelleBuehne({ vq2 }). Anleitung: visual_quality_engine/UPGRADE_14-12_ANLEITUNG.md",
+  "licht": {
+   "_info": "Fuelllicht (Hemisphere/Ambient der Produktion) schwaecher + kuehler, Hauptlicht (Directional) staerker + neutraler, Lampen etwas staerker mit Schatten (naechste K), AO auch in PREVIEW.",
+   "fuellFaktor": 0.5,
+   "fuellKuehl": 0.35,
+   "fuellFarbe": "#c3d3f2",
+   "hauptFaktor": 1.6,
+   "hauptNeutral": 0.5,
+   "hauptFarbe": "#fff6ea",
+   "blurSamples": 16,
+   "punktFaktor": 2.4,
+   "fuellPunktFaktor": 0.45,
+   "praktischAbstand": 0.45,
+   "produktionsSchatten": true,
+   "punktGroesse": 512,
+   "punktNah": 0.12,
+   "giFaktor": 1.2,
+   "belichtung": 1.1,
+   "schattenRadius": {
+    "PREVIEW": 4,
+    "STANDARD": 6,
+    "HIGH": 8,
+    "CINEMATIC": 9
+   },
+   "punktSchatten": {
+    "PREVIEW": 2,
+    "STANDARD": 2,
+    "HIGH": 2,
+    "CINEMATIC": 3
+   },
+   "ao": {
+    "PREVIEW": {
+     "samples": 8,
+     "radius": 0.5,
+     "staerke": 0.85,
+     "dicke": 1.0,
+     "entrauschen": 4
+    },
+    "STANDARD": {
+     "samples": 12,
+     "radius": 0.55,
+     "staerke": 0.9,
+     "dicke": 1.0,
+     "entrauschen": 8
+    },
+    "HIGH": {
+     "samples": 16,
+     "radius": 0.6,
+     "staerke": 0.92,
+     "dicke": 1.0,
+     "entrauschen": 12
+    },
+    "CINEMATIC": {
+     "samples": 24,
+     "radius": 0.6,
+     "staerke": 0.92,
+     "dicke": 1.0,
+     "entrauschen": 16
+    }
+   }
+  },
+  "grading": {
+   "_info": "Welt bekommt eigene Ausgabe (Tonemapping + Grading), Figuren ueber Maske exakt die v1-Kette. temperatur/tint: + waermer/magenta, - kuehler/gruen. Stimmung je Einstellung: vq.stimmung('abend').",
+   "tonemapping": "neutral",
+   "figurenWieV1": true,
+   "bloomFaktor": 0.55,
+   "standard": "neutral",
+   "stimmungen": {
+    "neutral": {
+     "temperatur": -0.06,
+     "tint": 0.0,
+     "belichtung": 1.0,
+     "kurve": 1.18,
+     "pivot": 0.45,
+     "vibrance": 0.3,
+     "saettigung": 1.0,
+     "schatten": "#7c8496",
+     "lichter": "#8a8476",
+     "tonung": 0.12,
+     "schwarz": 0.015,
+     "lichterWeich": 0.3
+    },
+    "tag": {
+     "temperatur": -0.05,
+     "tint": 0.0,
+     "belichtung": 1.08,
+     "kurve": 1.2,
+     "pivot": 0.45,
+     "vibrance": 0.35,
+     "saettigung": 1.02,
+     "schatten": "#78839a",
+     "lichter": "#8c8574",
+     "tonung": 0.14,
+     "schwarz": 0.015,
+     "lichterWeich": 0.3
+    },
+    "abend": {
+     "temperatur": 0.0,
+     "tint": 0.01,
+     "belichtung": 1.0,
+     "kurve": 1.2,
+     "pivot": 0.45,
+     "vibrance": 0.3,
+     "saettigung": 1.0,
+     "schatten": "#727c98",
+     "lichter": "#93836c",
+     "tonung": 0.18,
+     "schwarz": 0.02,
+     "lichterWeich": 0.35
+    },
+    "nacht": {
+     "temperatur": -0.08,
+     "tint": 0.0,
+     "belichtung": 1.0,
+     "kurve": 1.15,
+     "pivot": 0.42,
+     "vibrance": 0.2,
+     "saettigung": 0.95,
+     "schatten": "#6a7898",
+     "lichter": "#93866e",
+     "tonung": 0.2,
+     "schwarz": 0.02,
+     "lichterWeich": 0.35
+    },
+    "regen": {
+     "temperatur": -0.09,
+     "tint": -0.01,
+     "belichtung": 1.0,
+     "kurve": 1.16,
+     "pivot": 0.45,
+     "vibrance": 0.25,
+     "saettigung": 0.97,
+     "schatten": "#748098",
+     "lichter": "#8a8474",
+     "tonung": 0.14,
+     "schwarz": 0.015,
+     "lichterWeich": 0.3
+    }
+   }
+  },
+  "material": {
+   "_info": "Prozedurale Oberflaechen (kein Textur-Download). Erste passende Klasse gilt (Material- + Objektname). art: holz|putz|stoff|metall|glatt|stein. bump (mm-Skala), albedo (+/- Anteil), rau (Rauheits-Variation), achse = Faser-/Buerstrichtung (three: x,y,z). Materialien mit Bild-Textur bleiben unberuehrt.",
+   "mitTextur": false,
+   "klassen": {
+    "dielen": {
+     "muster": "diele|parkett|boden_holz|laminat",
+     "art": "holz",
+     "bump": 1.0,
+     "albedo": 0.45,
+     "rau": 0.06,
+     "achse": [
+      1,
+      0,
+      0
+     ]
+    },
+    "holz": {
+     "muster": "holz|tisch|stuhl|regal|rinde|brett",
+     "art": "holz",
+     "bump": 0.9,
+     "albedo": 0.42,
+     "rau": 0.05,
+     "achse": [
+      1,
+      0,
+      0
+     ]
+    },
+    "fliese": {
+     "muster": "fliese|kachel|tile",
+     "art": "glatt",
+     "bump": 0.2,
+     "albedo": 0.1,
+     "rau": 0.08
+    },
+    "stoff": {
+     "muster": "stoff|sofa|vorhang|kissen|teppich|decke_|laken|polster",
+     "art": "stoff",
+     "bump": 0.8,
+     "albedo": 0.3,
+     "rau": 0.0
+    },
+    "metall": {
+     "muster": "metall|chrom|stahl|blech|alu",
+     "art": "metall",
+     "bump": 0.12,
+     "albedo": 0.06,
+     "rau": 0.06,
+     "achse": [
+      1,
+      0,
+      0
+     ]
+    },
+    "stein": {
+     "muster": "beton|stein|asphalt|pflaster|mauer|fels",
+     "art": "stein",
+     "bump": 0.6,
+     "albedo": 0.18,
+     "rau": 0.04
+    },
+    "glanz": {
+     "muster": "glanz|lack|keramik|porzellan",
+     "art": "glatt",
+     "bump": 0.08,
+     "albedo": 0.03,
+     "rau": 0.05
+    },
+    "putz": {
+     "muster": "matt|putz|wand|tapete|farbe",
+     "art": "putz",
+     "bump": 0.6,
+     "albedo": 0.2,
+     "rau": 0.05,
+     "holzAusFarbe": {
+      "bump": 0.9,
+      "albedo": 0.42
+     }
+    }
+   }
+  },
+  "dekor": {
+   "_info": "Dunst = Tiefenstaffelung (innen leicht, aussen Luftperspektive), ueberschreibt nur, wenn staerker als der Nebel der Produktion. bibliothek = Requisiten-GLB aus visual_quality_engine/blender/vqe_requisiten.py.",
+   "bibliothek": "./vq_requisiten.glb",
+   "dunst": {
+    "innen": {
+     "nah": 4.0,
+     "fern": 70.0,
+     "farbe": "#c9d2de"
+    },
+    "aussen": {
+     "nah": 25.0,
+     "fern": 420.0,
+     "farbe": "#c4d3e6"
+    }
+   }
+  },
+  "presets": {
+   "_info": "Presets ueber v2 legen: Schalter 'alle+kino'. kino (14.12.): Kontrast wie Kino-Referenzen (Haupt:Fuell ~4:1), dunkle Ecken/Decke, gerichtetes Fensterlicht mit Schatten, kraeftige AO, Vignette nur auf der Welt, wenig Bloom. Figuren bleiben v1 (Maske).",
+   "kino": {
+    "licht": {
+     "fuellFaktor": 0.22,
+     "fuellKuehl": 0.45,
+     "hauptFaktor": 2.2,
+     "punktFaktor": 3.4,
+     "fuellPunktFaktor": 0.15,
+     "giFaktor": 0.6,
+     "belichtung": 1.05,
+     "ao": {
+      "PREVIEW": {
+       "samples": 8,
+       "radius": 0.8,
+       "staerke": 1.0,
+       "dicke": 1.0,
+       "entrauschen": 4
+      },
+      "STANDARD": {
+       "samples": 12,
+       "radius": 0.85,
+       "staerke": 1.0,
+       "dicke": 1.0,
+       "entrauschen": 8
+      },
+      "HIGH": {
+       "samples": 16,
+       "radius": 0.9,
+       "staerke": 1.0,
+       "dicke": 1.0,
+       "entrauschen": 12
+      },
+      "CINEMATIC": {
+       "samples": 24,
+       "radius": 0.9,
+       "staerke": 1.0,
+       "dicke": 1.0,
+       "entrauschen": 16
+      }
+     },
+     "fenster": {
+      "an": true,
+      "muster": "glas_fenster",
+      "staerke": {
+       "tag": 4.0,
+       "regen": 2.2,
+       "abend": 0.4,
+       "nacht": 0.25,
+       "neutral": 2.5
+      },
+      "farbe": {
+       "tag": "#fff2dc",
+       "regen": "#d2deef",
+       "abend": "#9aa8d8",
+       "nacht": "#8090c0",
+       "neutral": "#fff4e6"
+      },
+      "winkel": 0.6,
+      "weich": 0.8,
+      "groesse": 2048,
+      "hoch": 2.4,
+      "abstand": 4.5,
+      "tiefe": 3.0,
+      "seitlich": 0.35,
+      "reichweite": 12
+     },
+     "punktGroesse": 1024,
+     "punktRadius": 6
+    },
+    "grading": {
+     "bloomFaktor": 0.3,
+     "weltVignette": 0.4,
+     "kurveFaktor": 1.08
+    }
+   }
+  }
+ },
+ "qa": {
+  "_info": "Grenzen fuer render/visual_qa.mjs (Bildpruefung). Horror ist bewusst dunkel: Unterbelichtung erst bei sehr dunklen Bildern.",
+  "ueberbelichtet": {
+   "warnung": 0.03,
+   "fehler": 0.1
+  },
+  "unterbelichtet": {
+   "mittelWarnung": 0.035,
+   "mittelFehler": 0.012,
+   "schwarzAnteilFehler": 0.97
+  },
+  "flach": {
+   "spanneWarnung": 0.1
+  },
+  "bloom": {
+   "warnung": 0.18,
+   "fehler": 0.3
+  },
+  "rauschen": {
+   "warnung": 4.0,
+   "fehler": 7.0
+  },
+  "unschaerfe": {
+   "warnung": 0.00035
+  },
+  "farbstich": {
+   "warnung": 0.12
+  }
+ }
+}

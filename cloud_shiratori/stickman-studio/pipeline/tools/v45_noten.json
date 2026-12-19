@@ -1,0 +1,50 @@
+{
+ "hinweis": "Schätzung nach Augenschein (Einzelbilder und Übersichtsbögen beider Tests nebeneinander, dazu die Messungen). 4.4-Werte aus charakterdesign_v4_4/07_vergleich/bewertung.md, wo es das Kriterium gab; neue 4.5-Kriterien für 4.4 nachträglich eingeschätzt. Die Bewegung bei normaler Geschwindigkeit habe ich nicht angesehen und den Ton nicht gehört.",
+ "kriterien": [
+  "Hände in Ruhe und bei Gesten",
+  "Gesichter frei von Händen und Gegenständen",
+  "Körperbewegung (Drehen, Glieder, Phasen)",
+  "Kameraführung und Bildkomposition 9:16",
+  "Gruppenaufnahmen (Größe der Figuren)",
+  "Dialog: Nahaufnahmen, Blick, Reaktionen",
+  "Passanten und Hintergrund",
+  "Automatische Prüfung und Korrektur",
+  "Geschichte als Datei (Drehbuchsystem)",
+  "Lippen und Stimmen",
+  "Gesamteindruck"
+ ],
+ "V44": [6.5, 6.5, 7, 8, 7, 7.5, 6.5, 7.5, 5, 7.5, 8],
+ "V45": [8.5, 8.5, 8, 8.5, 9, 8, 7.5, 8.5, 8, 7.5, 8.5],
+ "gruende": [
+  "Helle Hände mit Rand statt schwarzer Flecken; im Sitzen liegen sie sichtbar auf den Knien; Zwei-Finger-Zeichen klar als Zwei. Hände 1,7–13,7 % der Bildhöhe (gemessen).",
+  "Gesichtsschutz misst am gerenderten Kopf-Ausschnitt und korrigiert: im Film 0 Verstöße in 37 gemessenen Bildern, größte ungewollte Verdeckung Augen 1,3 % (gemessen). In 4.4 lagen Stock und Hand vor Gesichtern.",
+  "Drehen als eigene Phase mit höchstens 10,5 Grad je Bild (4.4: bis 21); kein Bein, kein Arm über 98,5 % gestreckt (vorher bis 112 %). Bei normaler Geschwindigkeit nicht angesehen.",
+  "Zweier füllen 50–69 % der Bildhöhe statt die obere Bildhälfte über leerem Pflaster; Kamera wählt die Seite, von der die Sprecher zu sehen sind. Schwächen: Max spricht einen Satz von hinten, in Brandts Nahaufnahmen ragt Gerdas Haar ins Bild.",
+  "Vier Figuren 60 % der Bildhöhe (4.4: 36–39 %, gemessen): drei sitzen nebeneinander, der vierte steht dahinter, Kamera leicht von oben.",
+  "Nahaufnahmen mit Geste im Bild, Gegenschnitt auf die Zuhörerin, jede Figur reagiert zeitversetzt und anders (44 Reaktionen, keine zwei im selben Bild). Drei Sätze gehen an eine Figur hinter der Sprecherin.",
+  "Vier Passanten mit Tätigkeit (Gespräch, Bank, Schaufenster, Vorbeigehen), alle reagieren auf die Läufer; aber nur kurz im Bild: 4,4 s, 4,4 s, 1,0 s, 0,8 s (gemessen). In den engen Gesprächs-Einstellungen ist kein Platz für sie.",
+  "Acht neue Prüfungen; sie fanden einen Zusammenstoß, einen im Boden steckenden und einen plötzlich unsichtbaren Passanten. Den Rückenansichts-Satz und das Haar im Vordergrund melden sie, beheben sie aber nicht.",
+  "Die ganze Geschichte steht in einer Datei; Plätze, Wege, Zeiten, Gesten-Zeitpunkte, Reaktionen, Kamera und Ton-Pausen rechnet die Pipeline. Eine zweite Geschichte wurde fehlerfrei geplant (nur als Vorschau). Orte sind noch Koordinaten.",
+  "Gleiches Verfahren wie 4.4; alle 19 Sätze im fertigen Ton wortgenau erkannt, Lippen folgen der Lautstärke.",
+  "Sichtbar besser bei Händen, Gruppen und freien Gesichtern; etwa gleich bei der Kamera in den Laufszenen; Passanten besser, aber weiter die schwächste Stelle."
+ ],
+ "bilder": {
+  "gruppen": [
+   {"titel": "Hände in Ruhe (vergrößerter Ausschnitt)",
+    "v44": [{"bild": 150, "text": "schwarze Hände verschmelzen am Bauch mit den schwarzen Armen", "crop": [0, 700, 1080, 1180]}],
+    "v45": [{"bild": 2389, "text": "helle Hände mit Rand liegen sichtbar auf den Knien", "crop": [100, 1250, 1080, 1730]}]},
+   {"titel": "Zwei-Finger-Geste (vergrößerter Ausschnitt)",
+    "v44": [{"bild": 1350, "text": "schwarzes Zeichen berührt den Gesichtsrand", "crop": [40, 560, 760, 1040]}],
+    "v45": [{"bild": 2053, "text": "klar zwei Finger, vor der Brust, kein Gesicht verdeckt", "crop": [360, 1040, 1080, 1520]}]},
+   {"titel": "Gespräch zu zweit und Übergabe",
+    "v44": [{"bild": 611, "text": "Figuren in der oberen Bildhälfte, unten leeres Pflaster"}, {"bild": 812, "text": "Übergabe des Kuchens"}],
+    "v45": [{"bild": 760, "text": "Figuren füllen das Bild, Strauß schräg im Arm"}, {"bild": 1339, "text": "Übergabe an die sitzende Gerda, beide Gesichter frei"}]},
+   {"titel": "Gruppe und Nahaufnahme",
+    "v44": [{"bild": 1060, "text": "vier Figuren nebeneinander: 36–39 % der Bildhöhe"}],
+    "v45": [{"bild": 2053, "text": "drei sitzen, einer steht dahinter: 60 % der Bildhöhe"}, {"bild": 1915, "text": "Nahaufnahme mit Geste: Strauß ans Herz"}, {"bild": 2389, "text": "Schluss: alle lachen, jeder anders"}]},
+   {"titel": "Straße und Passanten",
+    "v44": [{"bild": 470, "text": "Lauf ohne Menschen im Hintergrund"}],
+    "v45": [{"bild": 60, "text": "Ortsaufnahme: zwei unterhalten sich"}, {"bild": 636, "text": "Passantin am Schaufenster, Brandt rennt vorbei"}, {"bild": 1135, "text": "Passant auf der Bank schaut Max nach"}]}
+  ]
+ }
+}
