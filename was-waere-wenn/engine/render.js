@@ -13,7 +13,8 @@ async function part(f0, f1, out, crf) {
   if (opt('part')) { const [a, b, o] = opt('part').split(','); return part(+a, +b, o, opt('crf', '18')); }
   const E = C.loadEpisode(ep), B = path.join(C.ROOT, 'build', ep), ch = opt('ch'); let from = +opt('from', 0), to = +opt('to', E.tl.total);
   if (ch) { const i = E.chapters.findIndex(c => c.id === ch); from = E.chapters[i].t0; to = i + 1 < E.chapters.length ? E.chapters[i + 1].t0 : E.tl.total; }
-  const out = opt('out', path.join(B, 'video.mp4')), jobs = +opt('jobs', 4), dir = path.join(B, 'parts_' + path.basename(out, '.mp4')); fs.mkdirSync(dir, { recursive: true });
+  const L3 = E.shots.filter(s => s.opt.fahrt && s.t1 > from - .1 && s.t0 < to + .1); if (L3.length) { process.env.JOBS = opt('jobs', '4'); await C.preload(E, L3); } // Fahrtbilder einmal vorab, nicht je Teil
+  const out = opt('out', path.join(B, process.env.V2 === '1' ? 'video_v2.mp4' : 'video.mp4')), jobs = +opt('jobs', 4), dir = path.join(B, 'parts_' + path.basename(out, '.mp4')); fs.mkdirSync(dir, { recursive: true });
   const F0 = Math.round(from * C.FPS), F1 = Math.round(to * C.FPS), step = Math.max(60, Math.min(900, Math.ceil((F1 - F0) / jobs))), L = []; for (let f = F0; f < F1; f += step) L.push([f, Math.min(F1, f + step)]);
   const t = Date.now(); let q = 0, done = 0; const one = async () => { while (q < L.length) { const i = q++, [a, b] = L[i], o = path.join(dir, `p${String(a).padStart(6, '0')}.mp4`); await new Promise((r, j) => { const p = spawn(process.execPath, [__filename, ep, '--part', `${a},${b},${o}.tmp.mp4`, '--crf', opt('crf', '18')], { stdio: 'inherit' }); p.on('close', c => c ? j(new Error('Teil ' + a)) : r()); }); fs.renameSync(o + '.tmp.mp4', o); done += b - a; console.log(`${done}/${F1 - F0} Bilder, ${(done / (Date.now() - t) * 1000).toFixed(1)}/s`); } };
   await Promise.all(Array.from({ length: jobs }, one));

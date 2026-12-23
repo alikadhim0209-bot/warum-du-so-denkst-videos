@@ -4,7 +4,7 @@ const INK = '#2a1468';
 const LW = 9;
 
 // ---------- Farben / Licht ----------
-const Look = { freeze: 0, amb: null }; // amb: [r,g,b] 0..1 Multiplikator
+const Look = { freeze: 0, amb: null, strich: 1 }; // strich: Faktor fuer Umrisse (Version 2, 1 = wie bisher); amb: [r,g,b] 0..1 Multiplikator
 const cache = new Map();
 function parse(c) {
   if (c[0] === '#') {
@@ -61,14 +61,14 @@ function shape(ctx, path, fill, o = {}) {
   if (lw) {
     ctx.beginPath(); path(ctx);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.strokeStyle = col(o.ink || INK); ctx.lineWidth = lw; ctx.stroke();
+    ctx.strokeStyle = col(o.ink || INK); ctx.lineWidth = lw * Look.strich; ctx.stroke();
   }
 }
 function line(ctx, pts, w, c = INK) {
   ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
   if (pts.length === 3) ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
   else for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col(c); ctx.lineWidth = w; ctx.stroke();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col(c); ctx.lineWidth = Look.strich === 1 ? w : c !== INK ? (w <= 5 ? w * (.4 + .6 * Look.strich) : w) : w >= 13 ? w * (.5 + .5 * Look.strich) : w * Look.strich; ctx.stroke();
 }
 const rr = (x, y, w, h, r) => c => c.roundRect(x, y, w, h, r);
 const ell = (x, y, a, b, rot = 0) => c => { c.ellipse(x, y, a, b === undefined ? a : b, rot, 0, 7); };
@@ -92,7 +92,7 @@ function tube(ctx, a, k, b, w, c, o = {}) { // Gliedmaße: a -> Knick k -> b
     ctx.lineTo(m1[0], m1[1]); ctx.quadraticCurveTo(k[0], k[1], m2[0], m2[1]); ctx.lineTo(b[0], b[1]);
   };
   ctx.lineCap = o.cap || 'round'; ctx.lineJoin = 'round';
-  p(); ctx.strokeStyle = col(INK); ctx.lineWidth = w + lw * 2 - 1; ctx.stroke();
+  p(); ctx.strokeStyle = col(INK); ctx.lineWidth = w + lw * 2 * Look.strich - 1; ctx.stroke();
   p(); ctx.strokeStyle = col(c); ctx.lineWidth = w; ctx.stroke();
   ctx.save(); ctx.translate(-w * 0.27, w * 0.05); p(); ctx.strokeStyle = col('rgba(52,16,130,0.20)'); ctx.lineWidth = w * 0.42; ctx.stroke(); ctx.restore();
   ctx.save(); ctx.translate(w * 0.22, -w * 0.1); p(); ctx.strokeStyle = col('rgba(255,255,255,0.20)'); ctx.lineWidth = w * 0.22; ctx.stroke(); ctx.restore();
@@ -218,7 +218,7 @@ function eye(ctx, type, x, y, w, look, o, t) {
       ctx.save(); ctx.beginPath(); ctx.rect(-60, lid, 120, 80); ctx.clip();
       ctx.beginPath(); ctx.ellipse(0, 2, 34, ry, 0, 0, 7); ctx.fillStyle = col('#ffffff'); ctx.fill();
       ball(px * 1.3, 4 + py * .5, 18);
-      ctx.beginPath(); ctx.ellipse(0, 2, 34, ry, 0, 0, 7); ctx.strokeStyle = col(INK); ctx.lineWidth = 6; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 2, 34, ry, 0, 0, 7); ctx.strokeStyle = col(INK); ctx.lineWidth = 6 * Look.strich; ctx.stroke();
       ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.rect(-60, -80, 120, 80 + lid); ctx.clip(); ctx.beginPath(); ctx.ellipse(0, 0, 36, 30, 0, 0, 7); ctx.fillStyle = col(o.lidC); ctx.fill(); ctx.restore();
       line(ctx, [[-37, lid + 1], [0, lid - 3], [37, lid + 1]], 9); lashes(lid); under();
@@ -228,7 +228,7 @@ function eye(ctx, type, x, y, w, look, o, t) {
       const wob = type === 'shine' ? Math.sin(t * 9) * 1.5 : 0, h = 34 * (1 - blink * .8);
       ctx.beginPath(); ctx.ellipse(0, 0, 34, h, 0, 0, 7); ctx.fillStyle = col('#ffffff'); ctx.fill();
       ctx.save(); ctx.clip(); ball(px * 1.3, py, 21); if (type === 'shine') { ctx.fillStyle = col('#ffffff'); ctx.beginPath(); ctx.ellipse(px + 8 + wob, py - 10, 9, 10, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(px - 9 - wob, py + 11, 6, 6, 0, 0, 7); ctx.fill(); ctx.fillStyle = col('rgba(140,210,255,.55)'); ctx.beginPath(); ctx.ellipse(0, h + 4, 34, 17, 0, 0, 7); ctx.fill(); } ctx.restore();
-      ctx.beginPath(); ctx.ellipse(0, 0, 34, h, 0, 0, 7); ctx.strokeStyle = col(INK); ctx.lineWidth = 6; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, 34, h, 0, 0, 7); ctx.strokeStyle = col(INK); ctx.lineWidth = 6 * Look.strich; ctx.stroke();
       line(ctx, [[-34, -h * .45], [0, -h * 1.42], [34, -h * .45]], 9); lashes(-h + 8); under();
       break;
     }
@@ -444,7 +444,7 @@ function head(ctx, sp, st, t) { // gezeichnet um (0,0) mit Radius 150
 // ---------- Hände ----------
 function hand(ctx, type, x, y, ang, side, s, skin) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang - Math.PI / 2); ctx.scale(side * s, s); // +y = Fingerrichtung
-  const F = (x1, y1, x2, y2, w = 19) => { ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = col(INK); ctx.lineWidth = w + 13; ctx.stroke(); ctx.strokeStyle = col(skin); ctx.lineWidth = w; ctx.stroke(); };
+  const F = (x1, y1, x2, y2, w = 19) => { ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = col(INK); ctx.lineWidth = w + 13 * Look.strich; ctx.stroke(); ctx.strokeStyle = col(skin); ctx.lineWidth = w; ctx.stroke(); };
   const palm = (a = 25, b = 24, yy = 8) => { shape(ctx, ell(0, yy, a, b), skin, { lw: 7, shW: 14, shC: 'rgba(130,40,80,.18)', hi: false }); };
   switch (type) {
     case 'open': F(-20, 14, -30, 44); F(-3, 20, -5, 56); F(14, 16, 22, 48); palm(); F(20, 0, 41, 14, 17); ctx.beginPath(); ctx.ellipse(6, 8, 17, 16, 0, 0, 7); ctx.fillStyle = col(skin); ctx.fill(); break;
@@ -568,6 +568,7 @@ function blendArm(a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), k
 
 /* st: {emo,yaw,pitch,look,talk,arms,arms2,armsK,legs,legs2,legsK,lean,tilt,rot,crouch,seat,freq,back,armL,armR,squash,held:{L,R},behind,front} */
 function drawChar(ctx, sp, st, t) {
+  if (st && st.v2) return require('./rig2').drawChar(ctx, sp, st, t); // Version 2: drehbare Figur
   const B = Object.assign({}, BUILDS[sp.build || 'teen'], sp.dims || {});
   st = Object.assign({ emo: 'neutral', yaw: 0, pitch: 0, look: [0, 0], talk: 0, arms: 'down', legs: 'stand', lean: 0, tilt: 0, rot: 0 }, st);
   const br = st.noidle ? 0 : Math.sin(t * 2.1 + (sp.seed || 1)) , skin = sp.skin || '#f3c6a0', pants = sp.pants || '#33336b';
@@ -668,4 +669,4 @@ function drawChar(ctx, sp, st, t) {
   return { head: hc, hip, neck, handL: aL.h, handR: aR.h, B };
 }
 
-module.exports = { INK, LW, Look, col, shade, shape, line, rr, ell, poly, smooth, tube, ik, BUILDS, ARMS, EMO, HAIR, unitsTall, drawChar, head, hand, drop, lerp };
+module.exports = { INK, LW, Look, col, shade, shape, line, rr, ell, poly, smooth, tube, ik, BUILDS, ARMS, EMO, HAIR, unitsTall, drawChar, head, hand, drop, lerp, intern: { eye, mouth, stache, shoe, hat, parse } };

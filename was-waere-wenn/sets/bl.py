@@ -578,3 +578,208 @@ def render(name, view, anchors, final=None, fg=None, samples=None, exposure=0.0)
             s.render.image_settings.color_mode = 'RGB'
         print('RENDER %s_%s %.1fs' % (name, view, time.time() - t), flush=True)
     json.dump({'anchors': A, 'fg': bool(fg)}, open(base + '.json', 'w'), indent=1)
+
+
+# ================================================================ Version 2: Kamerafahrten mit echter Tiefe
+# Aufruf:  python3 sets/<set>.py --fahrt <id|alle> [--view a] [--final]      (Fahrten stehen in sets/fahrten/<set>.py)
+FAHRTEN = os.path.join(ROOT, 'build', 'fahrten')
+
+
+def _durchsichtig(m):
+    if not m or not m.use_nodes:
+        return False
+    for n in m.node_tree.nodes:
+        if n.type == 'BSDF_PRINCIPLED':
+            a, t = n.inputs['Alpha'], n.inputs.get('Transmission Weight')
+            if (not a.is_linked and a.default_value < .9) or (t and not t.is_linked and t.default_value > .4):
+                return True
+        if n.type in ('BSDF_TRANSPARENT', 'BSDF_GLASS', 'BSDF_REFRACTION'):
+            return True
+    return False
+
+
+def _geometrie():
+    """Alle sichtbaren Dreiecke in Weltkoordinaten (ohne Glas) + Maske, was Schatten wirft."""
+    import numpy as np
+    dg = bpy.context.evaluated_depsgraph_get()
+    T, S, puffer = [], [], {}
+    for i in dg.object_instances:
+        o = i.object
+        if o.type not in ('MESH', 'CURVE', 'FONT', 'SURFACE', 'META') or not i.show_self or o.hide_render or not o.visible_camera:
+            continue
+        key = o.data.as_pointer() if o.type == 'MESH' else (o.original.as_pointer(), 0)
+        if key not in puffer:
+            me = o.to_mesh()
+            if me is None:
+                puffer[key] = None
+                continue
+            me.calc_loop_triangles()
+            n = len(me.loop_triangles)
+            v = np.empty(len(me.vertices) * 3, 'f4')
+            me.vertices.foreach_get('co', v)
+            t = np.empty(n * 3, 'i4')
+            me.loop_triangles.foreach_get('vertices', t)
+            mi = np.empty(n, 'i4')
+            me.loop_triangles.foreach_get('material_index', mi)
+            puffer[key] = (v.reshape(-1, 3), t.reshape(-1, 3), mi)
+            o.to_mesh_clear()
+        if puffer[key] is None or not len(puffer[key][1]):
+            continue
+        v, t, mi = puffer[key]
+        gl = [_durchsichtig(s.material) for s in o.material_slots] or [False]
+        ok = ~np.array(gl)[np.clip(mi, 0, len(gl) - 1)]
+        if not ok.any():
+            continue
+        M4 = np.array(i.matrix_world, 'f8')
+        w = (v @ M4[:3, :3].T + M4[:3, 3]).astype('f4')
+        t = w[t[ok]]
+        T.append(t)
+        S.append(np.full(len(t), bool(o.visible_shadow)))
+    return np.concatenate(T), np.concatenate(S)
+
+
+def gegenwand(y, b, h, farbe='#f3d9a4', sockel=None, sockelh=.9, leiste='#ffffff', tuer=None, bilder=()):
+    """Vierte Wand (hinter der alten Kamera) fuer Blicke nach -y. Wirft keinen Schatten und veraendert das Licht nicht.
+    tuer = (x, farbe), bilder = [(x, z, breite, hoehe, farbe), ...]"""
+    L = [box(0, y - .1, 0, b + .4, .2, h, farbe, 0)]
+    if sockel:
+        L += [box(0, y + .012, 0, b, .024, sockelh, sockel, 0), box(0, y + .03, sockelh, b, .07, .05, leiste, .012)]
+    L.append(box(0, y + .03, 0, b, .06, .13, leiste, .01))
+    if tuer:
+        x, c = tuer
+        L += [box(x, y + .03, 0, 1.02, .08, 2.12, leiste, .01), box(x, y + .06, 0, .86, .05, 2.03, c, .01)]
+        L += [box(x, y + .09, z, .6, .02, q, c, .02) for z, q in ((.2, .7), (1.05, .8))]
+        L.append(ball(x + .35, y + .13, 1.0, .035, mat('#e2ab3c', .3, .7), sub=3))
+    for x, z, w_, h_, c in bilder:
+        L += [box(x, y + .03, z, w_, .045, h_, '#8a4b24', .014), box(x, y + .055, z + .04, w_ - .08, .012, h_ - .08, c, 0)]
+    for o in L:
+        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+    return L
+
+
+def _stuetzbild(k, pfad, mass, bw, bh):
+    """Ein Stuetzbild rendern (k['felder']: nur diese Rechtecke). Gibt Sekunden zurueck."""
+    import numpy as np
+    s = bpy.context.scene
+    r = s.render
+    o = camera(k['pos'], k['ziel'], k['linse'] * 1920 * mass / bw)
+    with open(os.path.join(ROOT, 'build', 'render.lock'), 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        t = time.time()
+        if not k.get('felder'):
+            r.filepath = pfad
+            bpy.ops.render.render(write_still=True)
+        else:
+            from PIL import Image
+            B = Image.new('RGB', (bw, bh))
+            r.use_border, r.use_crop_to_border = True, True
+            for x0, y0, x1, y1 in k['felder']:
+                r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (x0 + .01) / bw, (x1 + .01) / bw, (bh - y1 + .01) / bh, (bh - y0 + .01) / bh
+                r.filepath = pfad + '.feld.png'
+                bpy.ops.render.render(write_still=True)
+                im = Image.open(r.filepath).convert('RGB')
+                if im.size != (x1 - x0, y1 - y0):
+                    print('  Feld', (x1 - x0, y1 - y0), 'gerendert', im.size)
+                B.paste(im, (x0, y0))
+                os.remove(r.filepath)
+            r.use_border = r.use_crop_to_border = False
+            B.save(pfad)
+    t = round(time.time() - t, 1)
+    bpy.data.objects.remove(o)
+    return t
+
+
+def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=None, rand=1.05, flicken=4):
+    """Kamerafahrt vorbereiten: build/fahrten/<name>_<id>/ (Stuetzbilder, Kamera) + Geometrie der Kulisse.
+    stuetzen: [{'pos': (x,y,z), 'ziel': (x,y,z), 'linse': 28, 'u': 0..1 (freiwillig)}, ...]  1 Bild = steht, 2 = gerade Fahrt, 3+ = weiche Kurve.
+    reserve:  weitere Standpunkte, die nur Verdecktes zeigen (fuellen Luecken, liegen nicht auf dem Weg).
+    flicken:  so oft wird geprueft, wo unterwegs etwas aufgedeckt wird, das kein Stuetzbild zeigt; nur diese Bildfelder werden nachgerendert.
+    Zwischenbilder rechnet engine/fahrt.py; dazu ruft die Node-Engine es selbst auf."""
+    import hashlib, numpy as np
+    want = sys.argv[sys.argv.index('--fahrt') + 1]
+    if want not in ('alle', id) and id not in want.split(','):
+        return
+    final = '--final' in sys.argv
+    s = bpy.context.scene
+    d = os.path.join(FAHRTEN, '%s_%s' % (name, id))
+    os.makedirs(d, exist_ok=True)
+    mass = 1.0 if final else .5
+    if exposure is not None:
+        s.view_settings.exposure = exposure
+    bw, bh = int(round(1920 * mass * rand / 2)) * 2, int(round(1080 * mass * rand / 2)) * 2
+    K = [dict(k) for k in stuetzen]
+    for i, k in enumerate(K):
+        k.setdefault('u', i / max(1, len(K) - 1))
+    K += [dict(k, u=-1, nur_bild=True) for k in reserve]
+    for k in K:
+        k.setdefault('linse', 28)
+        k['pos'], k['ziel'] = [float(v) for v in k['pos']], [float(v) for v in k['ziel']]
+    s.render.resolution_x, s.render.resolution_y = bw, bh
+    s.render.film_transparent = False
+    c = s.cycles
+    alt = (c.samples, s.render.use_persistent_data)
+    c.samples = samples or (8 if final else 3)
+    c.use_adaptive_sampling, c.adaptive_threshold = True, .04
+    c.denoising_prefilter, c.denoising_quality = 'ACCURATE', 'HIGH'
+    s.render.use_persistent_data = True
+    s.render.image_settings.file_format, s.render.image_settings.color_mode, s.render.image_settings.color_depth, s.render.image_settings.compression = 'PNG', 'RGB', '8', 30
+    zeiten = []
+    alt_kam = s.camera
+    for i, k in enumerate(K):
+        zeiten.append(_stuetzbild(k, os.path.join(d, 'neu%d.png' % i), mass, bw, bh))
+    T, S = _geometrie()
+    h = hashlib.md5(T.tobytes() + S.tobytes()).hexdigest()[:10]
+    for n, A in (('geo_', T), ('sol_', S)):
+        p = os.path.join(FAHRTEN, n + h + '.npy')
+        if not os.path.exists(p):
+            np.save(p + '.tmp.npy', A)
+            os.replace(p + '.tmp.npy', p)
+    if sonne is None:
+        L = [o for o in s.objects if o.type == 'LIGHT' and o.data.type == 'SUN' and not o.hide_render]
+        if L:
+            o = max(L, key=lambda o: o.data.energy)
+            sonne = [round(v, 5) for v in (o.matrix_world.to_3x3() @ Vector((0, 0, -1)))]
+    for i in range(len(K)):
+        os.replace(os.path.join(d, 'neu%d.png' % i), os.path.join(d, 'k%d.png' % i))
+    F = {'set': name, 'ansicht': ANSICHT, 'geo': 'geo_%s.npy' % h, 'mass': mass, 'stuetzen': K, 'sonne': list(sonne) if sonne else None, 'dreiecke': len(T), 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': zeiten, 'stand': hashlib.md5((h + str(K) + str(time.time())).encode()).hexdigest()[:8]}
+
+    def sichern():
+        F['stand'] = hashlib.md5((h + str(K) + str(time.time())).encode()).hexdigest()[:8]
+        json.dump(F, open(os.path.join(d, 'fahrt.json.tmp'), 'w'), indent=1)
+        os.replace(os.path.join(d, 'fahrt.json.tmp'), os.path.join(d, 'fahrt.json'))
+    sichern()
+    for n in range(flicken if len(stuetzen) > 1 else 0):
+        import subprocess
+        L = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, 'engine', 'fahrt.py'), '--luecken', '%s_%s' % (name, id)], stdout=subprocess.PIPE, check=True).stdout.splitlines()[-1])
+        print('  Luecken %s %%' % L['prozent'], flush=True)
+        F['luecken'] = L['prozent']
+        if L['max'] < .02 or not L['felder']:
+            break
+        k = {'pos': L['pos'], 'ziel': L['ziel'], 'linse': L['linse'], 'u': -1, 'nur_bild': True, 'felder': L['felder']}
+        i = len(K)
+        zeiten.append(_stuetzbild(k, os.path.join(d, 'k%d.png' % i), mass, bw, bh))
+        K.append(k)
+        sichern()
+    s.camera = alt_kam
+    c.samples, s.render.use_persistent_data = alt
+    print('FAHRT %s_%s: %d Bilder, %s s je Bild, %d Dreiecke' % (name, id, len(K), zeiten, len(T)), flush=True)
+
+
+ANSICHT, ANKER = None, {}
+if '--fahrt' in sys.argv:
+    def render(name, view, anchors, final=None, fg=None, samples=None, exposure=0.0):
+        """Fahrt-Betrieb: statt der Standbilder laufen die Fahrten aus sets/fahrten/<name>.py, sobald die Kulisse dieser Ansicht steht.
+        Dort gelten alle Namen aus bl.py und aus dem Set (Masse, Farben) sowie ANSICHT und ANKER."""
+        global ANSICHT, ANKER
+        if '--view' in sys.argv and sys.argv[sys.argv.index('--view') + 1] != view:
+            return
+        p = os.path.join(ROOT, 'sets', 'fahrten', name + '.py')
+        ANSICHT, ANKER = view, anchors
+        bpy.context.scene.view_settings.exposure = exposure
+        g = dict(globals())
+        g.update(sys._getframe(1).f_globals)
+        g.update(ANSICHT=view, ANKER=anchors, fahrt=fahrt, gegenwand=gegenwand)
+        exec(compile(open(p).read(), p, 'exec'), g)
+        if '--view' in sys.argv:
+            sys.stdout.flush()
+            os._exit(0)

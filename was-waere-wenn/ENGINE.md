@@ -1,5 +1,7 @@
 # Animations-Engine – Anleitung für Shot-Autoren
 
+**Vor dem Inszenieren `HUMOR.md` lesen (Humor, Erzählweise, Bild-Timing der Pointen).**
+
 2D-Figuren (dicke Indigo-Kontur) vor 3D-Kulissen. Alles hängt an der Sprachspur: Shots starten an Zeilen/Wörtern, nicht an Sekunden.
 Muster: `ep01-ein-bein/shots/02_wohnzimmer.js` (ansehen!). Quellcode: `engine/core.js` (Shot-Sprache), `engine/rig.js` (Figuren), `engine/props.js`, `engine/fx.js`. Figurenliste: `ep01-ein-bein/cast.js`.
 
@@ -54,3 +56,92 @@ Frei zeichnen: `k.draw((c, tt) => {...})`.
 - Bild zeigt genau, wovon der Satz spricht – im Moment des Wortes (`k.w`). Gags sichtbar zu Ende spielen.
 - Figuren groß genug (Kopf mind. 1/6 der Bildhöhe, nah 1/2), nichts Wichtiges am Rand oder verdeckt, Füße auf dem Boden, keine Figur schwebt ungewollt, Hände/Requisiten passen zusammen.
 - Links/rechts-Kontinuität innerhalb einer Szene. DU ist geschlechtsneutral; Alter je Kapitel: du1, du5, du6, du9, du10, du12, du13, du14.
+
+## Version 2: Figuren
+Drehbare Figuren und ruhiges Spiel (`engine/rig2.js`). Eingeschaltet, sobald `k.actor` **eine** der Optionen `dreh`, `kopf` oder `ruhig` bekommt; ohne sie zeichnet weiter die alte Figur, Bild fuer Bild gleich.
+
+| Option | Bedeutung |
+|---|---|
+| `dreh` | Grad, Keyframes wie alle Zahlen: 0 = zur Kamera, 90 = Profil nach rechts, -90 = Profil nach links, 180 = von hinten. Fehlt es, gilt `yaw * 85` (bei `back: true` 180). Ueber hinten herum einfach weiterzaehlen: `[[0, 150], [1, 210]]`. |
+| `kopf` | Grad **relativ zum Koerper** (Koerper 40, Kopf 75 zur Kamera -> `dreh: 40, kopf: 35`). Begrenzt auf +-100, natuerlich wirken bis etwa 70. |
+| `ruhig: true` | Leerlauf sehr klein, Armwechsel .38 s mit kurzem Vorholen und weichem Auslauf (kein Ueberschwingen), Beinwechsel .36 s, Ausdruck .24 s ueberblendet, kein Quetschen. Ohne `kopf` folgt der Kopf dem Blick (`look`) mit etwa .2 s Verzoegerung. Bei Keyframes in `dreh` geht der Blick voran, der Koerper kommt etwa .14 s nach. Lidschlag beim Drehen, bei Blickspruengen und beim Wechsel des Ausdrucks. |
+
+```js
+k.actor('du14', { at: 'mitte', ruhig: true, dreh: [[.6, 0], [1.5, 80]], emo: [[0, 'neutral'], [1.5, 'surprised']], arms: [[0, 'down'], [1.6, 'pointN']] });
+k.actor('papa', { at: [[0, [300, 960, 330], 'lin'], [2.4, [1500, 960, 330], 'lin']], ruhig: true, dreh: [[2.3, 90], [2.9, 10]], legs: [[0, 'walk'], [2.4, 'stand']], arms: [[0, 'walk'], [2.4, 'down']] });
+k.actor('opa', { at: 'mitte', ruhig: true, dreh: -50, kopf: 35, arms: 'armrest', wheel: [[0, 0], [2, -4]] });
+```
+
+- **Halten statt zappeln:** Posen mindestens 1 s stehen lassen; Abstand zweier Keyframes in `arms`/`legs` nicht unter .4 s, sonst wird die Ueberblendung gekuerzt.
+- **Drehtempo:** 90 Grad in .7-1 s; unter .4 s wirkt es wie ein Schnitt.
+- **Welche Hand?** `L`/`R` sind wie bisher Bildseiten in der Vorderansicht. Nach rechts gedreht ist `L` vorn, nach links `R`. Einseitige Posen gibt es deshalb auch als `pointN` (nahe Hand), `pointF` (ferne Hand) und `pointL` (fest gespiegelt), ebenso `waveN`, `phoneF`, `thinkL` ... Nach links zeigen: `dreh: -90, arms: 'pointN'`. Achtung: `hold: { R: ... }` bleibt an der festen Hand; mit `N`/`F` also die passende Seite nehmen. `k.actor(...)` liefert `nah` ('L' oder 'R').
+- **Gehen:** `legs: 'walk'` oder `'run'`, `arms: 'walk'`/`'run'`. Wandert `at` oder `dx` und fehlt `freq`, kommen die Schritte aus dem zurueckgelegten Weg: Die Fuesse rutschen nicht, gegen die Blickrichtung geht die Figur rueckwaerts. `dreh` muss zur Laufrichtung passen. Steht die Figur und zieht nur die Kulisse vorbei, `freq` angeben (1.8 = normal); passendes Kulissentempo in px/s: `k.actor(...).tempo`.
+- **Eigene Arme** `{ L: [seite, runter, hand, wackeln, 'front'] }` gelten weiter. Zusaetzlich Platz 7 (`[.2, .4, 'grip', 0, 'front', undefined, .5]`) = wie weit nach vorn (Anteil der Armlaenge).
+- **Rollstuhl** (`opa`) dreht mit; `wheel` rollt die Raeder, `crutches: true` haengt die Kruecken an die Lehne. Einzeln: `k.prop('wheelchair', { at, dreh: 60 })`.
+- **Lidschlag:** jede Figur blinzelt versetzt (aus `seed`), `blinz: <s>` verschiebt zusaetzlich. `noblink: true` in jeder Pointe und jeder Stille setzen, auch waehrend einer Drehung, die man sehen soll.
+- **Blick nach unten** ("sucht den Boden ab"): `look: [x, 1]` **und** `pitch` um 1, `emo: 'neutral'`. `curious` reisst die Augen auf und wirkt dann staunend.
+- **Requisite wandert in die Hand:** nicht umschalten, sondern ueberblenden, Vorbild `opa_kruecke` mit `von` in `shots3d/03_opa.js` (Lage im Regal aus `k.p3`).
+- **Haken:** `behind`, `mid`, `front` bekommen `dreh` im zweiten Argument (`(c, i) => i.dreh`); neu ist `nah` (vor dem Rumpf, zwischen den Armen). Dinge mit fester Vorderansicht (Decke, Kissen) drehen **nicht** von selbst mit.
+- **Neue Frisur oder neuer Hut:** Eintrag in `H2` bzw. `hut2` in `rig2.js`, sonst ist der Kopf kahl bzw. der Hut bleibt frontal.
+
+## Version 2: Kamera
+Echte Kamerafahrten durch die Blender-Kulisse. Aus 2 gerenderten Stuetzbildern und der Geometrie der Kulisse rechnet `engine/fahrt.py` fuer **jedes** Filmbild die richtige Perspektive samt Tiefe; Figuren stehen als senkrechte Tafeln in der Welt. Nur Shots mit `{ fahrt }` sind betroffen, alles andere laeuft wie bisher.
+
+**1. Fahrt anlegen** in `sets/fahrten/<set>.py` (Vorbild: `opazimmer.py`). Dort gelten alle Namen aus `bl.py` und aus dem Set sowie `ANSICHT` und `ANKER`. Masse in Metern: x = rechts, y = nach hinten, z = hoch.
+```py
+if ANSICHT == 'a':   # die Kulisse steht je Ansicht anders -> immer abfragen
+    fahrt('opazimmer', 'f1', [{'pos': (2.15, -3.0, 1.5), 'ziel': (-.25, .75, .98), 'linse': 27},
+                              {'pos': (1.05, -2.75, 1.38), 'ziel': (-.2, .75, .98), 'linse': 27}])
+```
+```
+python3 sets/opazimmer.py --fahrt f1 --view a            # Entwurf, ~10 s: Ausschnitt mit cli.js still/sheet pruefen
+python3 sets/opazimmer.py --fahrt f1 --view a --final    # fertig, ~1,5-2 min
+```
+- Ergebnis: `build/fahrten/opazimmer_f1/`. `--fahrt alle` rendert alle Fahrten der Ansicht in einem Lauf (Kulisse wird nur einmal gebaut). Neu rendern macht alte Zwischenbilder von selbst ungueltig.
+- Zwei Stuetzen reichen bis etwa 1,5 m Weg und 25 Grad Schwenk; sonst eine dritte dazwischen. Was dabei aufgedeckt wird, rendert `fahrt()` selbst als kleine Flicken nach. Die letzte Zeile `Luecken [...] %` soll ueberall unter 0,15 liegen, sonst Stuetze ergaenzen oder `flicken=9` (Fahrt dicht an einer Pflanze vorbei: `opazimmer_o1`).
+- **Winkel:** Die Sets sind nach vorn (-y) offen. Blicke bis etwa 50 Grad schraeg gehen direkt, Kamera im Raum lassen. Ueber die Schulter zurueck (Blick nach -y) braucht vorher `gegenwand(y, breite, hoehe, farbe, sockel=, tuer=, bilder=)`, siehe `f2`. Sie wirft keinen Schatten und aendert das Licht nicht. In Aussensets steht hinter der alten Kamera nichts: dort nur nach +y schauen.
+- Referenz-Machart: sehr langsam heran oder seitlich, 0,3-1,1 m in 3 s, Kamera auf 1,3-1,7 m, Linse 24-32.
+
+**2. Shot schreiben** in `ep01-ein-bein/shots3d/<nn_kapitel>.js`. Mit `V2=1` ersetzt die Datei das Kapitel gleichen Namens aus `shots/`; fehlende Kapitel kommen aus `shots/`. Ohne `V2=1` wird der Ordner nicht gelesen. (`SHOTS3D=<ordner>` nimmt zum Probieren einen anderen.)
+```js
+S(1, 'opazimmer_a', { fahrt: 'opazimmer_f1' }, k => {
+  k.weg([0, .8]); k.schaerfe(3.2, 5);
+  k.actor('opa', { welt: 'opa', zu: 'du', ruhig: true, arms: 'armrest' });
+  k.actor('papa', { welt: [[0, -1.2, 1.1], [2.4, 1.0, 1.1, 'lin']], blick: 0, ruhig: true, legs: [[0, 'walk'], [2.4, 'stand']], arms: [[0, 'walk'], [2.4, 'down']] });
+  k.prop('ball', { welt: [.1, -.55] });
+});
+```
+| Angabe | Bedeutung |
+|---|---|
+| `k.weg([u0, u1, ease])` | welcher Teil der Fahrt laeuft (0-1, auch rueckwaerts). Ohne Angabe 0->1 mit `sanft`. Weitere Kurven: `aus`, `an` und alle aus `EASE`. Keyframes `[[t, u, ease], ...]`; eine Zahl = Kamera steht (nur 1 Bild, sehr billig). |
+| `k.schaerfe(m, px)` | scharf bis `m` Meter Abstand, dahinter weich bis hoechstens `px`; dezent = 4-6. Gilt auch fuer Figuren dahinter. Vordergrund bleibt immer scharf. |
+| `welt` | Fusspunkt: `[x, y]`, `[x, y, z]` (z = Stufe, Podest), Anker der Kulisse, `'a>b@.4'` oder Keyframes `[[t, x, y, ease], ...]`. Groesse, Reihenfolge und Verdeckung ergeben sich daraus. |
+| `zu` | schaut zu `[x, y]` oder einem Anker, auch wenn die Kamera wandert. **Nicht** zu einer anderen Figur: deren `welt` angeben. |
+| `blick` | Welt-Grad: 0 = +x (rechts), 90 = nach hinten, -90 = nach vorn; Keyframes moeglich. Wird je Bild in `dreh` umgerechnet; `dreh` selbst (relativ zur Kamera) geht weiter. |
+| `schatten`, `schlag`, `breit` | Staerke aller Schatten (0 = aus), Schlagschatten (.44), Radius des Kontaktschattens in m (.3). |
+| `dick`, `tiefe`, `weich` | Dicke der Tafel fuer die Verdeckung (.14 m), Verschiebung nach hinten (+) oder vorn (-) in m, eigene Unschaerfe in px (0 = immer scharf). |
+| `strich` | Umrisslinien wachsen in Fahrten nur bis etwa 4,5 px mit der Figur, darueber mit 20 %. `strich: 1.3` = kraeftiger, `.8` = feiner. Eigene Requisiten: feste `lineWidth` mit `Look.strich` malnehmen. |
+| `licht` | `[x, y, farbe, staerke]` Lichtrand von der Fensterseite, z. B. nachts `[.03, .035, '#a9c4ff', .55]` (Versatz in Meter). |
+| `wand` (nur `prop`) | `[m rechts, m unten, staerke]` Schatten auf der Wand dicht dahinter (Dinge im Schrank): `[.045, .012, .42]`. |
+| `hoch` (nur `prop`) | Hoehe ueber `welt` in m, z. B. Ball in der Luft; der Schatten bleibt am Boden. |
+| `k.p3(x, y, z)` | Bildpunkt `{x, y, z, ppm}` eines Weltpunktes, fuer `fx`, `text`, `bubble`. |
+
+- **`zu` mit Keyframes** ueberblendet den Winkel, nicht den Ort: Die Figur dreht sich weich, auch wenn beide Ziele auf verschiedenen Seiten liegen.
+- **Nacht:** nur `tint` am Shot setzen, `amb` weglassen; `tint` faerbt Kulisse und Figuren gleich.
+- **Boden je Kulisse** (Schattenfarbe, Staerke, Grashoehe) steht in `BODEN` in `engine/fahrt.js`; neue Kulissen dort eintragen, sonst gilt der Standard. `gras` laesst Halme die Sohlen verdecken.
+- **Kamera mischen:** `sanft` in jeder Einstellung wirkt mechanisch. Etwa ein Drittel steht (`k.weg(.5)`), der Rest laeuft mit `'lin'` durch den Schnitt; je Szene eine lange Fahrt an etwas Nahem vorbei oder ein Schwenk zur Pointe (`garten_p5`).
+- **Gesichter frei halten:** Standorte so waehlen, dass kein Kopf den anderen schneidet; bei Ueber-Schulter nimmt der vordere Kopf hoechstens ein Fuenftel der Breite ein (`weich: 3.5`).
+
+`k.freeze`, `k.cam` (2D-Ausschnitt ueber der Fahrt, hoechstens 1,2, sonst wird es weich), `k.shake`, `fx` und `text` wirken wie bisher.
+
+**3. Pruefen und rendern** (immer mit `V2=1`)
+```
+V2=1 node engine/cli.js sheet ep01-ein-bein opa --shots 1-6 --n 3 --w 640 --out <scratch>/x.jpg   # rechnet nur die gezeigten Bilder; --grob nimmt das naechste Stuetzbild
+V2=1 node engine/cli.js check ep01-ein-bein opa
+V2=1 node engine/cli.js fahrten ep01-ein-bein opa       # Zwischenbilder vorab (sonst macht es render.js)
+V2=1 node engine/render.js ep01-ein-bein                # -> build/ep01-ein-bein/video_v2.mp4
+V2=1 node engine/cli.js fahrten ep01-ein-bein --aufraeumen   # loescht Zwischenbilder, die kein Shot DIESER Folge mehr braucht
+```
+**Zeiten (4 Kerne):** Stuetzbild rund 25 s, ganze Fahrt mit Flicken 1,5-2 min; Zwischenbilder 2,6-2,9 je s und rund 0,55 MB je Bild; Engine .12-.15 s je Bild und Kern. Stehende Kamera (`k.weg(.5)`) spart beides.
+
+**Grenzen:** Figuren sind flache Tafeln: Kamera nicht steiler als etwa 35 Grad von oben. Fuesse, die zwischen Moebelbeinen stehen, koennen knapp angeschnitten wirken (`tiefe: -.1`). Spiegelungen und Glanz wandern nicht mit. Geht eine Figur durch ein Moebel, sieht man das: Weg um Moebel herum legen.

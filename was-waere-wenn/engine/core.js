@@ -1,7 +1,7 @@
 // Kern: Zeitleiste + Kulissen + Kamera + Pause-Look + Shot-Sprache. Jedes Bild ist eine reine Funktion der Zeit.
 const fs = require('fs'), path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
-const R = require('./rig'), PROPS = require('./props'), FX = require('./fx');
+const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'); // F3: Version 2, echte Kamera
 const ROOT = path.join(__dirname, '..');
 const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = 30;
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/LilitaOne.ttf'), 'Lilita');
@@ -77,7 +77,8 @@ function loadEpisode(ep) {
   };
   const shots = [];
   chapters.forEach((c, ci) => {
-    const f = fs.readdirSync(path.join(ROOT, ep, 'shots')).find(f => f.replace(/^\d+_|\.js$/g, '') === c.id);
+    const suche = d => fs.existsSync(d) && fs.readdirSync(d).filter(f => f.endsWith('.js')).find(f => f.replace(/^\d+_|\.js$/g, '') === c.id), d1 = path.join(ROOT, ep, 'shots'), d3 = process.env.SHOTS3D || path.join(ROOT, ep, 'shots3d'), f3 = process.env.V2 === '1' && suche(d3); // V2=1: Kapitel aus shots3d/ gehen vor
+    const f = f3 || suche(d1), dir = f3 ? path.resolve(d3) : d1;
     const start = ci ? c.lines[0].t0 - .24 : 0; c.t0 = start;
     const add = [];
     if (f) {
@@ -89,7 +90,7 @@ function loadEpisode(ep) {
         if (opt.off) t += opt.off;
         add.push({ ch: c, line: ln, t0: t, set, opt, fn, id: `${c.id}#${add.length + 1}` });
       };
-      require(path.join(ROOT, ep, 'shots', f))(S, { ...R, P: PROPS, rnd, clamp, EASE, kf });
+      require(path.join(dir, f))(S, { ...R, P: PROPS, rnd, clamp, EASE, kf });
     }
     if (!add.length) add.push({ ch: c, line: 1, set: 'wohnzimmer_a', opt: {}, fn: k => k.text('(' + c.id + ')', { at: [960, 500], size: 90 }), id: c.id + '#0' });
     add[0].t0 = start;
@@ -127,6 +128,7 @@ class K {
   // --- Orte ---
   a(name) { // Anker: 'mitte' | 'mitte>rechts@.4' | [x,y] | [x,y,ppm] | {x,y,ppm}
     if (Array.isArray(name)) return { x: name[0], y: name[1], ppm: name[2] || 330 };
+    if (this.q3 && typeof name === 'string') { const p = this.p3(name); return { x: p.x, y: p.y, ppm: p.ppm }; }
     if (typeof name === 'object') return { ppm: 330, ...name };
     const m = name.match(/^(\w+)>(\w+)@([\d.]+)$/);
     if (m) { const p = this.a(m[1]), q = this.a(m[2]), u = +m[3]; return { x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u, ppm: 1 / (1 / p.ppm + (1 / q.ppm - 1 / p.ppm) * u) }; }
@@ -142,13 +144,18 @@ class K {
     }
     return this.a(at);
   }
+  // --- Version 2: Kamerafahrt (Shot-Option fahrt), siehe engine/fahrt.js ---
+  weg(v) { if (this.rec) this.rec.weg = v; }                              // Lauf der Kamera: [u0, u1, ease] oder [[t, u, ease], ...]
+  schaerfe(m, px = 6) { if (this.rec) this.rec.schaerfe = m ? [m, px] : null; } // scharf bei m Metern, Hintergrund bis px weich
+  p3(x, y, z) { if (!this.q3) throw new Error(this.shot.id + ': p3/welt nur in Shots mit { fahrt }'); return F3.projekt(this.q3.kam, x === undefined ? [0, 0, 0] : typeof x === 'string' || Array.isArray(x) ? F3.ortWelt(this, x, this.wt) : [x, y, z || 0]); } // Weltpunkt -> { x, y, z, ppm }
   // --- Figur ---
   actor(name, o = {}) {
     const sp = o.sp ? { ...this.E.cast[name], ...o.sp } : this.E.cast[name]; if (!sp) throw new Error('Figur fehlt in cast.js: ' + name);
     const free = o.free === undefined ? !!sp.free : o.free, tt = free ? this.t : this.wt, frozen = this.frozen && !free;
     const num = (v, d) => v === undefined ? d : isKf(v) ? kf(v, tt) : v;
     const disc = v => { if (!isKf(v)) return [v, null, 1, 1e9]; let i = 0; while (i + 1 < v.length && tt >= v[i + 1][0]) i++; return [v[i][1], i ? v[i - 1][1] : null, i ? clamp((tt - v[i][0]) / .2) : 1, tt - v[i][0]]; };
-    const p = this._at(o.at || [960, 940, 330], tt), dx = num(o.dx, 0), dy = num(o.dy, 0);
+    const p3 = this.q3 && o.welt !== undefined ? F3.stand(this, o, tt, 1.5) : null; if (p3 && (o.blick !== undefined || o.zu !== undefined)) o = { ...o, dreh: F3.drehung(this, o, p3, tt) };
+    const p = p3 || this._at(o.at || [960, 940, 330], tt), dx = num(o.dx, 0), dy = num(o.dy, 0);
     const B = Object.assign({}, R.BUILDS[sp.build || 'teen'], sp.dims || {}), s = (sp.h || B.h) * p.ppm / R.unitsTall(B) * num(o.s, 1);
     const [emo, , , ea] = disc(o.emo || 'neutral'), [arms, arms2, ak] = disc(o.arms || 'down'), [legs, legs2, lk] = disc(o.legs || (sp.chair ? 'amputeesit' : 'stand'));
     let talk = 0;
@@ -157,9 +164,20 @@ class K {
     const st = { emo, arms, arms2, armsK: EASE.out(ak), legs, legs2, legsK: EASE.io(lk), talk, back, yaw: num(o.yaw, 0), pitch: num(o.pitch, 0), look: isKf(o.look) ? kf(o.look, tt, 'out') : o.look || [0, 0],
       lean: num(o.lean, 0), tilt: num(o.tilt, 0), rot: num(o.rot, 0), crouch: num(o.crouch, 0), freq: num(o.freq, undefined), squash: num(o.squash, 0) + (ea < .16 && isKf(o.emo) ? Math.sin(ea / .16 * Math.PI) * .035 : 0),
       seat: o.seat, dangle: o.dangle, swing: o.swing, noidle: frozen || o.noidle, noblink: frozen || o.noblink, freezeFace: frozen, behind: o.behind, mid: o.mid, front: o.front, overHead: o.overHead };
+    const v2 = o.dreh !== undefined || o.kopf !== undefined || !!o.ruhig; // Version 2: siehe ENGINE.md
+    if (v2) st.nah = o.nah;
+    if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });
     const [hold] = disc(o.hold || null);
     if (hold) { st.held = {}; for (const side of ['L', 'R']) if (hold[side]) { const h = hold[side], nm = typeof h === 'string' ? h : h.p, ho = typeof h === 'string' ? {} : h; st.held[side] = { under: ho.under !== false, draw: (c, ang) => { c.save(); c.translate(ho.x || 0, ho.y || 0); if (ho.follow) c.rotate(ang - Math.PI / 2); if (ho.rot) c.rotate((isKf(ho.rot) ? kf(ho.rot, tt) : ho.rot) * Math.PI / 180); c.scale(ho.s || 1, ho.s || 1); PROPS.draw(c, nm, ho, tt); c.restore(); } }; } }
-    if (sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, f0 = st.front; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.chairBack(c, st.yaw, wa, o); if (b0) b0(c, i); }; st.front = (c, i) => { PROPS.chairFront(c, st.yaw, wa, o); if (f0) f0(c, i); }; }
+    if (v2 && sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, n0 = st.nah; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'hinten'); if (b0) b0(c, i); }; st.nah = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'vorn'); if (n0) n0(c, i); }; }
+    else if (sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, f0 = st.front; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.chairBack(c, st.yaw, wa, o); if (b0) b0(c, i); }; st.front = (c, i) => { PROPS.chairFront(c, st.yaw, wa, o); if (f0) f0(c, i); }; }
+    if (p3) { // Tafel in der Welt: Schatten, Verdeckung, Schaerfe macht F3.setzen
+      const keep = R.Look.freeze; let r; if (free) R.Look.freeze = 0; R.Look.strich = F3.strich(s, o.strich);
+      F3.setzen(this, p3, c => { c.save(); c.scale(s * (o.flip ? -1 : 1), s); r = R.drawChar(c, sp, st, tt + (o.phase || 0)); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: o.shadow === false ? 0 : num(o.schatten, 1), schlag: o.schlag, breit: o.breit || (sp.chair && o.chair !== false ? .42 : .3) * clamp((sp.h || B.h) / 1.7, .6, 1.3), dick: o.dick === undefined && sp.chair && o.chair !== false ? .4 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht }); R.Look.freeze = keep; R.Look.strich = 1;
+      if (!r) r = R.drawChar(createCanvas(4, 4).getContext('2d'), sp, st, tt + (o.phase || 0));
+      const cn = Math.cos(p3.nei), sn = Math.sin(p3.nei), W3 = q => { const a = q[0] * s * (o.flip ? -1 : 1), b = dy + q[1] * s * p3.ys; return [p.x + dx + a * cn - b * sn, p.y + a * sn + b * cn]; };
+      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh };
+    }
     const c = this.ctx; c.save();
     const keep = R.Look.freeze; if (free) R.Look.freeze = 0;
     if (o.alpha !== undefined) c.globalAlpha = num(o.alpha, 1);
@@ -168,11 +186,18 @@ class K {
     const r = R.drawChar(c, sp, st, tt + (o.phase || 0));
     c.restore(); R.Look.freeze = keep;
     const W2 = q => [p.x + dx + q[0] * s * (o.flip ? -1 : 1), p.y + dy + q[1] * s];
-    return { x: p.x + dx, y: p.y + dy, s, ppm: p.ppm, head: W2(r.head), hip: W2(r.hip), neck: W2(r.neck), handL: W2(r.handL), handR: W2(r.handR), top: p.y + dy - R.unitsTall(B) * s, r: B.hr * s };
+    return { x: p.x + dx, y: p.y + dy, s, ppm: p.ppm, head: W2(r.head), hip: W2(r.hip), neck: W2(r.neck), handL: W2(r.handL), handR: W2(r.handR), top: p.y + dy - R.unitsTall(B) * s, r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah };
   }
   // --- Requisite: k.prop('ball', {at, dx, dy, s, rot, flip, free, alpha, shadow, ...eigene Werte}) ; 400 Einheiten = 1 m am Ort `at`
   prop(name, o = {}) {
     const tt = o.free ? this.t : this.wt, num = (v, d) => v === undefined ? d : isKf(v) ? kf(v, tt) : v;
+    if (this.q3 && o.welt !== undefined) { // Requisite in der Welt; schatten: 0..1 (Standard 1), hoch = Meter ueber dem Punkt
+      const p = F3.stand(this, o, tt, 1), hoch = num(o.hoch, 0), s = p.ppm / 400 * num(o.s, 1), dx = num(o.dx, 0), dy = num(o.dy, 0) - hoch * p.ppm * p.ys, q = {}; for (const i in o) q[i] = isKf(o[i]) && i !== 'welt' && typeof o[i][0][1] === 'number' ? kf(o[i], tt) : o[i];
+      if (o.blick !== undefined || o.zu !== undefined) { const d = F3.drehung(this, o, p, tt); q.dreh = isKf(d) ? kf(d, tt) : d; }
+      const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; R.Look.strich = F3.strich(s, o.strich);
+      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, wand: o.wand }); R.Look.freeze = keep; R.Look.strich = 1;
+      return { x: p.x + dx, y: p.y + dy, z: p.z, s, ppm: p.ppm };
+    }
     const p = this._at(o.at || [960, 540, 400], tt), s = p.ppm / 400 * num(o.s, 1), c = this.ctx, dx = num(o.dx, 0), dy = num(o.dy, 0);
     const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0;
     c.save(); if (o.alpha !== undefined) c.globalAlpha = num(o.alpha, 1);
@@ -197,7 +222,7 @@ class K {
 function recOf(E, s) {
   if (s.rec) return s.rec;
   const k = new K(E, s); k.rec = { cam: null, freeze: [], fo: {}, shakes: [], sfx: [], flash: [], blur: s.opt.blur || 0, tint: s.opt.tint, amb: s.opt.amb };
-  k.ctx = createCanvas(8, 8).getContext('2d'); k.t = 0; k.wt = 0; k.T = s.t0; k.plate = plates.get(s.set) || { anchors: {}, name: s.set }; k.hud = []; k.frozen = false; k.rec0 = k.rec; E.active = null;
+  k.ctx = createCanvas(8, 8).getContext('2d'); k.t = 0; k.wt = 0; k.T = s.t0; k.plate = plates.get(s.set) || { anchors: {}, name: s.set }; if (s.opt.fahrt) k.q3 = F3.leer(s); k.hud = []; k.frozen = false; k.rec0 = k.rec; k.EASE = EASE; E.active = null;
   s.fn(k); return s.rec = k.rec;
 }
 function wtOf(rec, t) { let w = t; for (const [a, b] of rec.freeze) { const A = Math.max(0, a); if (t > A) w -= Math.min(t, b) - A; } return Math.max(0, w); }
@@ -212,10 +237,11 @@ function camAt(rec, t, d) {
 function world(E, s, ctx, t, frozen, hud) {
   const rec = s.rec, plate = plates.get(s.set), k = new K(E, s);
   k.t = t; k.T = s.t0 + t; k.wt = wtOf(rec, t); k.ctx = ctx; k.plate = plate; k.hud = hud; k.frozen = frozen; k.rec0 = rec; k.p = clamp(t / s.d);
-  const [cx, cy, z] = camAt(rec, t, s.d); k.camNow = [cx, cy, z];
+  const q3 = s.opt.fahrt ? k.q3 = F3.rahmen(s, s.t0 + t, module.exports) : null; k.EASE = EASE;
+  const [cx, cy, z] = q3 ? F3.kamera2d(module.exports, rec, t, s.d) : camAt(rec, t, s.d); k.camNow = [cx, cy, z];
   R.Look.freeze = frozen ? 1 : 0; R.Look.amb = rec.amb || null;
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy);
-  ctx.drawImage(variant(plate, 'bg', frozen, rec.blur, rec.tint), -OX, -OY);
+  if (q3) ctx.drawImage(F3.hintergrund(q3, frozen, rec.tint), 0, 0); else ctx.drawImage(variant(plate, 'bg', frozen, rec.blur, rec.tint), -OX, -OY);
   s.fn(k); ctx.restore(); R.Look.freeze = 0; R.Look.amb = null;
   if (frozen) FX.motes(ctx, k.t + s.t0);
   return k;
@@ -257,5 +283,10 @@ function frame(E, ctx, T) {
   }
   return s;
 }
-async function preload(E, shots) { for (const s of new Set((shots || E.shots).map(s => s.set))) await loadPlate(s); }
-module.exports = { W, H, FPS, loadEpisode, preload, frame, drawShot, recOf, loadPlate, plates, variant, kf, rnd, EASE, clamp, camAt, createCanvas, ROOT };
+// art: undefined = alle Fahrtbilder der Shots berechnen, { zeiten: [...] } = nur diese Sekunden, { grob: true } = nur Stuetzbild (Fehlertest), { ohne: true } = keine
+async function preload(E, shots, art = {}) {
+  const L = shots || E.shots; for (const s of new Set(L.filter(s => !s.opt.fahrt).map(s => s.set))) await loadPlate(s);
+  const L3 = L.filter(s => s.opt.fahrt); if (!L3.length || art.ohne) return;
+  if (art.grob) await F3.grobLaden(E, L3); else F3.vorbereiten(E, L3, module.exports, art.zeiten);
+}
+module.exports = { F3, W, H, FPS, loadEpisode, preload, frame, drawShot, recOf, loadPlate, plates, variant, kf, rnd, EASE, clamp, camAt, createCanvas, ROOT };
