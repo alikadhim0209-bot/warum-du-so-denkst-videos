@@ -1,0 +1,70 @@
+## cold | - | c
+@3d {"f":"tunnel","m":"kerzen","o":"nach den Aufnahmen vom Dezember 2023 nachgestellt","l":"GAZA, DEZEMBER 2023","amb":"raum"}
+[quietly] Ein Tunnel in Gaza, im Dezember zweitausenddreiundzwanzig. Sechs Menschen sitzen eng zusammen. Aus dem, was sie haben, bauen sie einen Leuchter. Sie zünden Kerzen an, und sie singen.
+@words {"t":["Acht Monate später","sind alle sechs tot."],"bg":["tunnel","leer",{}]}
+[sad] Acht Monate später sind alle ^sechs tot.
+@3d {"f":"ruinen","m":"soldaten","o":"nachgestellt","l":"RAFAH, AUGUST 2024","amb":"wind"}
+[tense] Als sie erschossen werden, sind israelische Soldaten ganz in der Nähe. Den genauen Ort kennen sie nach eigenen Angaben nicht.
+@words {"t":["Wer schoss?","Und warum jetzt?"],"bg":["tunnel","tuer",{}]}
+[ominous] Fast elf Monate lang haben sie durchgehalten. Warum sterben sie genau jetzt? [mysterious] Und warum entschuldigt sich die Armee Monate später bei den Familien?
+@title {"d":6.5,"a":"SECHS KERZEN","b":"Die Geiseln im Tunnel von Rafah","c":"August 2024","bg":["kerzen","reihe",{}]}
+## hinweis | - | c
+@hinweis {"i":["Die Szenen sind nachgestellt.","Die Tat selbst zeigen wir nicht.","Geiselvideos zeigen wir nicht.","Vieles stammt von Kriegsparteien."]}
+[calm, serious] Ein Hinweis vorab: Die Szenen sind ^nachgestellt. Die ^Tat selbst zeige ich nicht, und auch keine ^Videos der Hamas. Was im Tunnel geschah, wissen wir vor allem aus Israel und von der Hamas, also von zwei ^Kriegsparteien. Darum sage ich dazu, wer was sagt.
+## menschen | Sechs Menschen | b
+@3d {"f":"kerzen","m":"namen","o":"","amb":"raum"}
+[warm] Hersh Goldberg-Polin ist dreiundzwanzig und will auf Weltreise gehen. Er ist Fan von Werder Bremen. Eden Yerushalmi, vierundzwanzig, macht eine Ausbildung als Pilates-Lehrerin. Carmel Gat ist vierzig und Ergotherapeutin. Almog Sarusi, siebenundzwanzig, reist gern mit seiner Gitarre durchs Land. Alexander Lobanov ist dreiunddreißig. Sein zweites Kind kommt zur Welt, während er Geisel ist. Er hat es nie gesehen. [sad] Und Ori Danino, fünfundzwanzig, ist Soldat, aber an diesem Tag nicht im Dienst.
+@karte {"k":"k_gaza","von":[34.40,31.40,1.0],"bis":[34.38,31.385,1.35],"pk":[[34.4717,31.3978,"Nova-Festival",0,1],[34.4897,31.4239,"Be'eri",0,1],[34.2435,31.3090,"Rafah, Tel Sultan"]]}
+[serious] Am siebten Oktober zweitausenddreiundzwanzig greifen die Hamas und andere bewaffnete Gruppen Israel an. Rund zwölfhundert Menschen werden getötet, zweihunderteinundfünfzig verschleppt. Fünf der sechs werden beim ^Nova-Festival entführt, Carmel Gat aus dem Ort ^Be'eri.
+@words {"t":["Er war schon weg.","Und kehrte um."]}
+[warm] Ori Danino ist schon auf dem Weg nach draußen. Dann kehrt er ^um, um andere mitzunehmen. [quietly] Eden versteckt sich und telefoniert stundenlang mit ihren Schwestern. Und Hersh schreibt seinen Eltern morgens noch, dass er sie liebt.
+===
+## unten | Elf Monate unter der Erde | c
+@3d {"f":"tunnel","m":"gang","o":"nachgestellt, Ort und Zeit unbekannt","amb":"raum"}
+[tense] Der Krieg beginnt, und im Gazastreifen sterben Zehntausende Menschen. Die Geiseln werden immer wieder verlegt. Der letzte Tunnel liegt etwa zwanzig Meter tief. Er ist so niedrig, dass ein Erwachsener kaum aufrecht stehen kann. Kein Tageslicht, wenig Luft, keine Toilette.
+@3d {"f":"tunnel","m":"karten","o":"nach den Aufnahmen nachgestellt","amb":"raum"}
+[warm] Trotzdem spielen sie Karten, und sie schneiden sich gegenseitig die Haare. Das sieht man auf Aufnahmen, die erst zwei Jahre später bekannt werden. Gefilmt hat sie laut israelischer Armee die Hamas, als Propaganda.
+@words {"t":["Wer ein Warum hat,","erträgt fast jedes Wie."],"bg":["tunnel","leer",{}]}
+[quietly] Eli Sharabi war mit Hersh in einem Tunnel und kam später frei. Er erzählt, welchen Satz Hersh oft gesagt hat: Wer ein ^Warum zum Leben hat, erträgt fast jedes ^Wie.
+## tage | Die letzten Tage | d
+@3d {"f":"ruinen","m":"rettung","o":"nachgestellt","l":"27. AUGUST 2024","amb":"wind"}
+[serious] Am siebenundzwanzigsten August finden Soldaten in einem Tunnel in Rafah einen Mann. Er lebt. Qaid Farhan al-Qadi, auch er war eine Geisel. Danach stoppt die Armee nach eigenen Angaben für einen Tag, um die Lage neu zu prüfen.
+@zeit {"t":"Vier Tage im August","i":[["27. August","Eine Geisel wird lebend gefunden"],["29. August","wahrscheinlicher Todestag"],["31. August","Soldaten finden die sechs"]]}
+[tense] Ganz in der Nähe, je nach Angabe siebenhundert bis tausend Meter weiter, sind die sechs. Da leben sie wahrscheinlich noch. Wahrscheinlich am ^neunundzwanzigsten August, spätestens am Morgen danach, werden sie erschossen. Am ^einunddreißigsten finden Soldaten den Tunnel, und hinter einer schweren Tür die Toten.
+@3d {"f":"tunnel","m":"tuer","o":"nach Angaben der Armee nachgestellt","l":"31. AUGUST 2024","amb":"raum"}
+[sad] Die Untersuchung in Israel ergibt: Auf alle sechs wurde mehrmals geschossen, aus nächster Nähe. Mehr muss man darüber nicht erzählen.
+@summary {"a":"Das wissen wir","at":"Wo, wie und ungefähr wann sie starben.","b":"Das wissen wir nicht","bt":"Wer genau schoss, wer es befahl und was in der letzten Stunde geschah.","t":""}
+[firm] Kurz zusammengefasst: ^Wir wissen, wo sie starben, wie sie starben und ungefähr wann. ^Wir wissen nicht, wer genau schoss, wer es befahl und was in der letzten Stunde geschah.
+===
+## fragen | Vier offene Fragen | c
+@gegen {"t":"Was die Hamas sagte","h":["AM 1. SEPTEMBER","AM 2. SEPTEMBER"],"a":"Israelische Bomben haben sie getötet","b":"Bewacher haben neue Anweisungen, falls Soldaten kommen"}
+[serious] Erstens: Was sagt die Hamas? ^Zuerst heißt es, israelische Bomben hätten die sechs getötet. Das passt nicht zu den Schusswunden, und einen Beleg gibt es nicht. [ominous] Einen Tag ^später sagt ihr Militärsprecher: Die Bewacher haben neue Anweisungen, falls Soldaten näher kommen. Das klingt wie eine Andeutung. Ein offenes Geständnis ist es nicht.
+@punkt {"von":4,"n":2,"t":"Die Stimme","i":["Ein Geretteter hörte eine Frau Hebräisch sprechen"]}
+[mysterious] Zweitens: Der gerettete al-Qadi sagt, er habe Wochen vorher im Tunnel eine Frau ^Hebräisch sprechen hören. Den Familien sagt die Armee das erst Monate später, und sie entschuldigt sich dafür. Am Einsatz hätte es nach ihrer Darstellung nichts geändert. Ob es eine der sechs war, weiß niemand.
+@punkt {"von":4,"n":3,"t":"Der Einsatz","i":["Armee: Einfluss ja, Täter waren die Bewacher"]}
+[calm] Drittens: Hat das Vorrücken der Soldaten die Tat ausgelöst? Der Armeebericht vom Dezember zweitausendvierundzwanzig sagt: Geschossen haben die ^Bewacher. Aber der Einsatz habe ihre Entscheidung beeinflusst. Für viele Angehörige beweist das: Der militärische Druck hat ihre Kinder in Gefahr gebracht.
+@punkt {"von":4,"n":4,"t":"Das Abkommen","i":["Mindestens drei standen wohl auf einer Liste"]}
+[sad] Viertens: Hätte ein Abkommen sie gerettet? Mindestens drei der sechs standen laut Medien auf einer ^Liste für die erste Freilassung. Aber unterschrieben war nichts. Israel und die Hamas gaben sich gegenseitig die Schuld.
+@frage {"t":"Was hättest du getan?","u":"Schreib es in die Kommentare, bitte respektvoll"}
+[curious] Jetzt du: Verhandeln oder weiter vorrücken? Was hättest du ^getan? ^Schreib es in die Kommentare, aber bitte respektvoll.
+===
+## taeter | Wer war es? | c
+@sicht {"n":"NACH ALLEM, WAS BEKANNT IST","t":"Die Bewacher","u":"nie vor Gericht","bg":["tunnel","tuer",{}]}
+[ominous] Wer war es? Nach allem, was bekannt ist, die Bewacher.
+@waage {"n":"WER WAR ES?","t":"Die Bewacher der Hamas","pro":["Bericht der Armee","Amnesty International, 2025"],"con":["nie ein Prozess","die Hamas gesteht es nicht offen"]}
+[serious] Dafür spricht der ^Bericht der Armee. Und ^Amnesty International, das auch Israel scharf kritisiert, kommt zweitausendfünfundzwanzig zum selben Ergebnis: Kämpfer der Kassam-Brigaden haben sie getötet, das ist der bewaffnete Arm der Hamas. [calm] Aber: Es gab nie einen ^Prozess, und offen ^gestanden hat die Hamas die Tat nicht.
+@words {"t":["Zwei Bewaffnete.","Keine Namen."],"bg":["ruinen","leer",{}]}
+[firm] Am dreißigsten August erschießt die Armee in der Nähe zwei Bewaffnete. Sie hält sie mit hoher Wahrscheinlichkeit für die Täter. Ihre ^Namen habe ich nirgends gefunden. Und wer den Befehl gab, ist bis heute offen.
+@zitat {"t":"Das wäre ein Kriegsverbrechen.","u":"sinngemäß: UN-Menschenrechtsbüro, 3. September 2024"}
+[serious] Das Menschenrechtsbüro der Vereinten Nationen sagt: Sechs Geiseln ohne jedes Verfahren zu töten, das wäre ein Kriegsverbrechen. Es fordert eine unabhängige Untersuchung.
+## neu | Die Kommission | d
+@zeit {"t":"Was danach geschah","i":[["September 2024","Hunderttausende protestieren"],["Dezember 2025","Die Kerzen-Aufnahmen werden bekannt"],["Dezember 2026","Israel beschließt eine Kommission"]]}
+[tense] Im ^September zweitausendvierundzwanzig gehen in Israel laut Veranstaltern Hunderttausende auf die Straße. Sie wollen ein Abkommen für die anderen Geiseln. Im ^Dezember zweitausendfünfundzwanzig sieht die Welt zum ersten Mal die Aufnahmen mit den Kerzen. [curious] Und jetzt, am vierzehnten ^Dezember zweitausendsechsundzwanzig, beschließt die neue israelische Regierung eine staatliche Untersuchung. Sie soll auch prüfen, wie über die Geiseln entschieden wurde. Ob sie genau diesen Fall aufklärt, ist offen.
+## fazit | Was bleibt | d
+@3d {"f":"kerzen","m":"reihe","o":"Symbolszene","amb":"raum"}
+[sad] Sechs Menschen haben fast elf Monate lang gehofft, und draußen haben ihre Familien jeden Tag gekämpft. [warm] In diesem Krieg sind auf beiden Seiten sehr viele Unschuldige gestorben, die meisten von ihnen in Gaza. Kein Leid macht das andere kleiner. Aber wer Geiseln erschießt, dafür gibt es keine Entschuldigung. Das ist meine Meinung.
+@frage {"t":"Wird man je alles erfahren?","u":"Schreib es in die Kommentare, bitte respektvoll"}
+[curious] Glaubst du, dass man irgendwann ^alles erfährt? ^Schreib es mir, aber bitte ohne Hass gegen irgendwen.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["kerzen","reihe",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["kerzen","reihe",{}]}

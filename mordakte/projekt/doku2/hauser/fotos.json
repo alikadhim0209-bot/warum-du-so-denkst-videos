@@ -1,0 +1,54 @@
+{
+ "3": {
+  "fb": [
+   "geleit",
+   "kreul"
+  ],
+  "fk": 0.12
+ },
+ "7": {
+  "fb": "geleit",
+  "fk": 0.14
+ },
+ "12": "laminit",
+ "16": [
+  "laminit",
+  "feuerbach"
+ ],
+ "18": "kreul",
+ "23": "grab",
+ "27": "kreul",
+ "28": {
+  "fb": "geleit",
+  "fk": 0.14
+ },
+ "29": {
+  "fb": "geleit",
+  "fk": 0.14
+ },
+ "30": "laminit",
+ "31": "kreul",
+ "32": [
+  "spiegel",
+  "geleit"
+ ],
+ "33": "grab",
+ "34": {
+  "fb": "grab",
+  "fk": 0.05
+ },
+ "36": "grab",
+ "38": {
+  "fb": "geleit",
+  "fk": 0.14
+ },
+ "39": "kreul",
+ "41": "kreul",
+ "42": "laminit",
+ "43": "kreul",
+ "44": "grab",
+ "46": {
+  "fb": "grab",
+  "fk": 0.1
+ }
+}

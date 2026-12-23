@@ -1,0 +1,281 @@
+{
+ "djatlow": {
+  "kopf": "D J A T L O W - P A S S",
+  "n": "Djatlow-Pass",
+  "min": 14,
+  "s": [
+   [
+    0,
+    73.8,
+    "Das Zelt war von innen aufgeschnitten"
+   ],
+   [
+    77.2,
+    166.72,
+    "Zehn gehen los, einer kehrt um"
+   ],
+   [
+    170.12,
+    277.92,
+    "Der letzte Tag der Wanderer"
+   ],
+   [
+    281.32,
+    353.64,
+    "Die Nacht am Djatlow-Pass"
+   ],
+   [
+    357.04,
+    449.52,
+    "Die Suche: Neun Tote im Schnee"
+   ],
+   [
+    452.92,
+    546.76,
+    "Fünf Dinge, die nicht passen"
+   ],
+   [
+    550.16,
+    676.48,
+    "Lawine, Sturm oder Militär?"
+   ],
+   [
+    679.88,
+    808.56,
+    "Eine Schwester gibt nicht auf"
+   ],
+   [
+    811.96,
+    863.72,
+    "Was bleibt vom Djatlow-Pass?"
+   ]
+  ]
+ },
+ "flannan": {
+  "kopf": "F L A N N A N   I S L E S",
+  "n": "Flannan-Isles",
+  "min": 12,
+  "s": [
+   [
+    0,
+    79.6,
+    "Der Leuchtturm ist leer"
+   ],
+   [
+    83.0,
+    156.44,
+    "Drei Männer allein im Atlantik"
+   ],
+   [
+    159.84,
+    236.48,
+    "Die letzte Notiz, neun Uhr morgens"
+   ],
+   [
+    239.88,
+    351.64,
+    "Er steigt allein zum Turm hinauf"
+   ],
+   [
+    355.04,
+    457.76,
+    "Warum fehlte nur ein Mantel nicht?"
+   ],
+   [
+    461.16,
+    576.8,
+    "Riesenwelle oder Rettungsversuch?"
+   ],
+   [
+    580.2,
+    653.64,
+    "Das Logbuch war erfunden"
+   ],
+   [
+    657.04,
+    704.88,
+    "Das Licht brennt bis heute"
+   ]
+  ]
+ },
+ "somerton": {
+  "kopf": "D E R   M A N N   O H N E   N A M E N",
+  "n": "Somerton",
+  "min": 11,
+  "s": [
+   [
+    0,
+    79.48,
+    "Zwei Wörter in der Hosentasche"
+   ],
+   [
+    82.88,
+    213.44,
+    "Sieben Stunden, die niemand kennt"
+   ],
+   [
+    216.84,
+    306.72,
+    "Der Koffer ohne Etikett"
+   ],
+   [
+    310.12,
+    375.16,
+    "Der Code, den niemand lesen kann"
+   ],
+   [
+    378.56,
+    434.68,
+    "Warum fehlten die Etiketten?"
+   ],
+   [
+    438.08,
+    525.04,
+    "Spion, Mord oder stiller Abschied?"
+   ],
+   [
+    528.44,
+    614.52,
+    "Nach 74 Jahren fällt ein Name"
+   ],
+   [
+    617.92,
+    657.96,
+    "Ein Mann, den niemand vermisst hat?"
+   ]
+  ]
+ },
+ "zodiac": {
+  "kopf": "Z O D I A C",
+  "n": "Zodiac",
+  "min": 9,
+  "s": [
+   [
+    0,
+    66.36,
+    "Fuhren sie am Mörder vorbei?"
+   ],
+   [
+    69.76,
+    242.72,
+    "Vier Taten in zehn Monaten"
+   ],
+   [
+    246.12,
+    334.08,
+    "51 Jahre lang unlesbar"
+   ],
+   [
+    337.48,
+    457.84,
+    "Nie angeklagt, nie überführt"
+   ],
+   [
+    461.24,
+    555.12,
+    "Mein Name ist …"
+   ]
+  ]
+ },
+ "hauser": {
+  "kopf": "K A S P A R   H A U S E R",
+  "n": "Kaspar-Hauser",
+  "min": 10,
+  "s": [
+   [
+    0,
+    67.68,
+    "Ein Zettel in Spiegelschrift"
+   ],
+   [
+    71.08,
+    133.04,
+    "Der Junge aus dem Nichts"
+   ],
+   [
+    136.44,
+    232.12,
+    "Halb Nürnberg will ihn sehen"
+   ],
+   [
+    235.52,
+    359.16,
+    "Der letzte Tag im Hofgarten"
+   ],
+   [
+    362.56,
+    478.16,
+    "Mord, oder war er es selbst?"
+   ],
+   [
+    481.56,
+    591.32,
+    "War er ein Prinz?"
+   ]
+  ]
+ },
+ "geiseln": {
+  "kopf": "S E C H S   K E R Z E N",
+  "n": "Sechs-Kerzen",
+  "min": 8,
+  "s": [
+   [
+    0,
+    67.92,
+    "Sechs Kerzen im Tunnel"
+   ],
+   [
+    71.32,
+    147.04,
+    "Wer waren die sechs?"
+   ],
+   [
+    150.44,
+    265.52,
+    "Elf Monate unter der Erde"
+   ],
+   [
+    268.92,
+    364.52,
+    "Vier Fragen ohne sichere Antwort"
+   ],
+   [
+    367.92,
+    509.28,
+    "Wer war es, und wer klärt es auf?"
+   ]
+  ]
+ },
+ "rafah": {
+  "kopf": "D I E   1 5   H E L F E R",
+  "n": "15-Helfer",
+  "min": 9,
+  "s": [
+   [
+    0,
+    76.04,
+    "15 Helfer, eine Nacht, ein Handyvideo"
+   ],
+   [
+    79.44,
+    224.84,
+    "Ein Krankenwagen antwortet nicht mehr"
+   ],
+   [
+    228.24,
+    326.6,
+    "Ohne Licht, sagte die Armee"
+   ],
+   [
+    330.0,
+    453.72,
+    "Irrtum oder gezielt?"
+   ],
+   [
+    457.12,
+    546.04,
+    "Anderthalb Jahre später wird ermittelt"
+   ]
+  ]
+ }
+}

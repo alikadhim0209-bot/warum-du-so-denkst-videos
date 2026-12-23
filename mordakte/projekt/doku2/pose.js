@@ -1,0 +1,18 @@
+// Freie Haltung aus Richtungen (z. B. liegend). Achsen der Figur: X Seite, Y oben, Z vorn.
+import*as T from'three';const V=T.Vector3,Q=T.Quaternion,X=new V(1,0,0),Y=new V(0,1,0),Z=new V(0,0,1),DN=new V(0,-1,0),rad=Math.PI/180;
+const R=(a,g)=>new Q().setFromAxisAngle(a,g*rad),zu=(...d)=>new Q().setFromUnitVectors(DN,new V(...d).normalize());
+function init(a){const S=a.scene,pos=S.position.clone(),rot=S.quaternion.clone(),par=S.parent;par?.remove(S);S.position.set(0,0,0);S.quaternion.identity();a.mix.stopAllAction();S.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.pose()});S.updateMatrixWorld(true);const b={},q={},w={},bones=[];S.traverse(o=>{if(o.isBone){bones.push(o);b[o.name]=o;q[o.name]=o.getWorldQuaternion(new Q);w[o.name]=o.getWorldPosition(new V);o.userData.l0=o.quaternion.clone()}});
+ const auf=(v,n,z)=>new Q().setFromUnitVectors(w[n].clone().sub(w[v]).normalize(),z),A={};for(const s of['Left','Right']){A[s+'UpLeg']=auf(s+'UpLeg',s+'Leg',DN);A[s+'Leg']=auf(s+'Leg',s+'Foot',DN);A[s+'Arm']=auf(s+'Arm',s+'ForeArm',DN);A[s+'ForeArm']=auf(s+'ForeArm',s+'Hand',DN);const t=w[s+'ToeBase'].clone().sub(w[s+'Foot']);t.y=0;A[s+'Foot']=new Q().setFromUnitVectors(t.normalize(),Z)}
+ let pq=new Q(),n=b.Hips.parent;const k=[];while(n&&n!==S){k.unshift(n);n=n.parent}for(const e of k)pq.multiply(e.quaternion);const hm=b.Hips.parent.matrixWorld.clone().invert();par?.add(S);S.position.copy(pos);S.quaternion.copy(rot);return{b,q,w,A,bones,pq,hm,li:Math.sign(w.LeftUpLeg.x)}}
+// h: rechter Arm gehoben 0..1, kopf: Neigung
+export function liege(a,h=0,kopf=0){const r=a.li||(a.li=init(a));if(a.cur!=='liege'){a.mix.stopAllAction();a.cur='liege';for(const o of r.bones)o.quaternion.copy(o.userData.l0)}const{b,q,w,A,li}=r,D={};
+ [['Hips',-68],['Spine',-62],['Spine1',-54],['Spine2',-46],['Neck',-30],['Head',-14]].forEach(([n,g],i)=>D[n]=R(Y,i>3?7:0).multiply(R(X,g+(i>3?kopf:0))));for(const s of['Left','Right']){const e=s==='Left'?li:-li,re=s==='Right';D[s+'Shoulder']=D.Spine2;
+  const bein=re?[-e*.25,.02,1]:[-e*.02,-.02,1],un=re?[-e*.3,.0,1]:[-e*.02,-.03,1];D[s+'UpLeg']=zu(...bein).multiply(A[s+'UpLeg']);D[s+'Leg']=zu(...un).multiply(A[s+'Leg']);const f=R(Y,re?-e*12:e*14).multiply(R(X,-66));D[s+'Foot']=f.clone().multiply(A[s+'Foot']);D[s+'ToeBase']=f.clone().multiply(A[s+'Foot']);
+  const z=(u,v)=>u.map((x,i)=>x+(v[i]-x)*(re?h:0));const o=z([e*.3,-.8,.42],[e*.2,.95,.42]),t=z([e*.12,-.3,.9],[e*.08,1,.2]);D[s+'Arm']=zu(...o).multiply(A[s+'Arm']);D[s+'ForeArm']=zu(...t).multiply(A[s+'ForeArm']);D[s+'Hand']=zu(...z([e*.05,-.12,.95],[e*.1,1,.45])).multiply(A[s+'ForeArm'])}
+ const wq=new Map();for(const o of r.bones){const P=o.parent,pw=P.isBone?wq.get(P):r.pq,g=D[o.name]?D[o.name].clone().multiply(q[o.name]):null;if(g){o.quaternion.copy(pw.clone().invert().multiply(g));wq.set(o,g)}else wq.set(o,pw.clone().multiply(o.quaternion))}
+ b.Hips.position.copy(new V(0,.13,.62).applyMatrix4(r.hm));a.scene.updateMatrixWorld(true);return a.scene}
+// Einzelner Arm in feste Richtung, nach der Bewegung aufgerufen. seite 'Left'|'Right'; o Oberarm, u Unterarm, h Hand (x>0 = nach außen)
+export function armBereit(a){if(!a.li){a.li=init(a);a.cur=null}}
+export function arm(a,seite,o,u,h=u){const r=a.li,{b,q,A,li}=r,e=seite==='Left'?li:-li,iv=a.scene.getWorldQuaternion(new Q()).invert(),v=d=>zu(d[0]*e,d[1],d[2]);a.scene.updateMatrixWorld(true);
+ const setz=(n,g)=>{const p=iv.clone().multiply(b[n].parent.getWorldQuaternion(new Q()));b[n].quaternion.copy(p.invert().multiply(g).multiply(q[n]));b[n].updateMatrixWorld(true)};
+ setz(seite+'Arm',v(o).multiply(A[seite+'Arm']));setz(seite+'ForeArm',v(u).multiply(A[seite+'ForeArm']));setz(seite+'Hand',v(h).multiply(A[seite+'ForeArm']))}

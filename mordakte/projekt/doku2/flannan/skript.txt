@@ -1,0 +1,105 @@
+## cold | - | c
+@3d {"f":"treppe","m":"moore","o":"nach dem Bericht nachgestellt","l":"26. DEZEMBER 1900","amb":"see","snd":[["riser",2,0.1,3]]}
+[whispers] Zweiter Weihnachtstag neunzehnhundert, eine winzige Insel weit vor der Küste Schottlands. [tense] Ein Mann steigt allein die Stufen hinauf. Oben steht ein Leuchtturm. Drei Wärter sollten dort sein. Aber niemand hat auf das Schiff reagiert.
+@3d {"f":"kueche","m":"tuer","o":"Raum frei nachgebaut","amb":"raum","snd":[["door",0.8,0.25],["heart",2,0.2,6]]}
+[mysterious] Das Tor ist zu. Die Außentür auch. Drinnen steht die Küchentür offen. Der Kamin ist kalt. Die Uhr steht still.
+@3d {"f":"kueche","m":"betten","o":"Raum frei nachgebaut","amb":"raum"}
+[quietly] Er geht von Zimmer zu Zimmer. Die Betten sind leer.
+@words {"t":["Drei Wärter.","Eine Insel.","Keine Spur."],"bg":["turm","dunkel",{}]}
+[ominous] Drei Männer sind verschwunden, von einer Insel, von der man ohne Boot nicht wegkommt.
+@3d {"f":"kueche","m":"mantel","o":"nachgestellt","amb":"raum"}
+Zwei hatten ihre Stiefel und ihr Wetterzeug angezogen. [tense] Der dritte ließ seinen Mantel am Haken. Warum?
+@3d {"f":"brief","m":"lesen","o":"Symbolszene","amb":"raum"}
+Und wieso wird erst zweitausendsechsundzwanzig ein Brief ausgestellt, in dem steht, was der Mann an diesem Tag gesehen hat?
+@title {"d":6.5,"a":"FLANNAN ISLES","b":"Die verschwundenen Leuchtturmwärter","c":"Schottland, Dezember 1900","bg":["turm","dunkel",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach den Berichten von damals.","Gesichter sind frei erfunden.","Vermutung bleibt Vermutung."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, die ^Gesichter erfunden. Fast alles, was wir sicher wissen, steht in drei Schriftstücken von damals. [firm] Alles andere nenne ich ^Vermutung.
+## mensch | Die drei Wärter | b
+@karte {"k":"k_schott","von":[-4.6,57.0,1.15],"bis":[-7.0,58.15,2.6],"pk":[[-3.19,55.95,"Edinburgh"],[-6.55,58.2,"Insel Lewis"],[-7.5885,58.2881,"Flannan Isles",1,1]]}
+[calm] Ganz oben im Nordwesten von ^Schottland liegt die Insel ^Lewis. Und rund dreißig Kilometer weiter draußen, mitten im Atlantik, liegen die ^Flannan Isles. Bäume gibt es dort nicht. Nur Gras, Klippen und Wind.
+@foto {"f":"see","c":"Die Stufen auf Eilean Mòr","c2":"Aufnahme von 2012","zz":0.1}
+[calm] Der Leuchtturm steht auf der größten der Inseln, auf Eilean Mòr. Im Dezember neunzehnhundert ist er gerade einmal ein Jahr alt. Jeder Stein und jedes Fass Öl musste vom Boot aus die Klippen hinaufgezogen werden.
+@3d {"f":"treppe","m":"abschied","o":"nachgestellt","l":"7. DEZEMBER 1900","amb":"see"}
+[warm] Drei Männer haben Dienst. James Ducat ist vierundvierzig und der Chef. Er ist seit über zwanzig Jahren Leuchtturmwärter, zu Hause warten seine Frau und vier Kinder. Thomas Marshall ist Anfang dreißig und ledig. Und Donald McArthur ist eigentlich gar kein fester Wärter. Er springt nur ein, weil ein Kollege krank ist. Auch er hat Frau und zwei Kinder.
+@words {"t":["Der letzte","Händedruck"],"bg":["treppe","leer",{}]}
+[sad] Am siebten Dezember bringt ihr Vorgesetzter, Robert Muirhead, die Ablösung auf die Insel. Er gibt den dreien zum Abschied die Hand. Später schreibt er, er habe die traurige Erinnerung, der Letzte gewesen zu sein.
+===
+## tag | Der letzte Tag | c
+@zeit {"t":"Die letzten Tage","i":[["7. Dezember","Das Licht wird von Lewis aus gesehen"],["12. Dezember","Das Licht wird zum letzten Mal gesehen"],["13. Dezember","Letzter Eintrag im Dienstbuch"],["15. Dezember","Letzte Notiz, 9 Uhr"]]}
+[calm] Auf Lewis schaut ein Wildhüter regelmäßig hinaus, ob das Licht brennt. Am ^siebten sieht er es. Dann ist die Sicht oft schlecht, das ist hier normal. Am ^zwölften Dezember sieht er es noch einmal. Danach nicht mehr. Im Dienstbuch endet alles am ^dreizehnten. Weiter geht es nur noch mit Kreide, auf einer Schiefertafel. Die allerletzte Notiz ist vom ^fünfzehnten Dezember, neun Uhr morgens.
+@3d {"f":"kueche","m":"tafel","o":"nachgestellt","l":"15. DEZEMBER 1900, 9 UHR","amb":"raum"}
+[quietly] Ducat schreibt auf, was die Instrumente zeigen: Luftdruck, Temperatur, Wind. Ganz normale Arbeit. Um diese Jahreszeit ist es da oben um neun Uhr gerade erst hell geworden.
+@3d {"f":"turm","m":"tag","o":"nachgestellt","amb":"wind"}
+[calm] Danach machen sie ihre Aufgaben fertig. Die Lampe wird geputzt und mit Öl gefüllt, die Linse gereinigt, die Küche aufgeräumt. Alles ist bereit für den Abend.
+@words {"t":["Das Licht","bleibt","aus."],"bg":["turm","dunkel",{}]}
+[whispers] Aber an diesem Abend zündet offenbar niemand mehr die Lampe an.
+@3d {"f":"see","m":"schiff","o":"nach der Erklärung des Kapitäns","l":"NACHT ZUM 16. DEZEMBER","amb":"see"}
+[mysterious] In der Nacht fährt ein Dampfer vorbei, die Archtor, auf dem Weg von Philadelphia nach Schottland. Der Kapitän erwartet das Leuchtfeuer. Er sieht nichts. Nur Dunkelheit. Als diese Beobachtung bei der Behörde ankommt, ist es offenbar längst zu spät.
+## suche | Der leere Turm | d
+@3d {"f":"see","m":"tag","o":"nachgestellt","amb":"see"}
+[calm] Das Versorgungsschiff Hesperus soll um den zwanzigsten Dezember kommen, aber das Wetter lässt es nicht zu. Erst am sechsundzwanzigsten, gegen Mittag, liegt es vor der Insel. Keine Flagge, niemand winkt. Der Kapitän lässt die Pfeife ertönen, dann die Sirene. Dann schießt er eine Rakete ab. [tense] Nichts.
+@3d {"f":"turm","m":"ankunft","o":"nach dem Bericht nachgestellt","l":"26. DEZEMBER 1900","amb":"wind"}
+[tense] Joseph Moore ist der vierte Mann im Team, er kommt gerade aus der Pause an Land. Er geht hinauf und findet niemanden. Dann läuft er zurück zum Boot, holt Hilfe, und sie durchsuchen alles. Nichts.
+@3d {"f":"turm","m":"licht","o":"nachgestellt","amb":"wind"}
+[quietly] Und jetzt kommt etwas, das mich beeindruckt. Moore bleibt mit drei Seeleuten freiwillig auf dieser Insel. Und noch am selben Abend brennt das Licht wieder.
+@liste {"t":"Das Telegramm vom 26. Dezember 1900","i":["„Ein schreckliches Unglück …“","drei Wärter verschwunden","vor etwa einer Woche passiert"]}
+[serious] Am selben Tag schickt der Kapitän ein Telegramm nach Edinburgh. Ein ^schreckliches Unglück sei geschehen, die ^drei Wärter seien verschwunden. Die Uhren standen still. Es müsse vor etwa ^einer Woche passiert sein. Er vermutet, die armen Kerle wurden über die Klippen geweht oder ertranken.
+@foto {"f":"west","c":"Der westliche Landeplatz","c2":"Aufnahme von 2012","zz":0.1}
+[ominous] Ende Dezember untersucht Muirhead den Fall. Am östlichen Landeplatz ist alles in Ordnung. Aber am westlichen sieht es schlimm aus.
+@3d {"f":"west","m":"danach","o":"nach dem Bericht nachgebaut","amb":"see"}
+[tense] Eisengeländer sind verbogen und herausgerissen. Auf dem Weg liegt ein Felsblock, rund eine Tonne schwer. Und eine Kiste mit Seilen, die mehr als dreißig Meter über dem Meer in einer Felsspalte stand, ist einfach weg. Er schreibt, das sei kaum zu glauben, wenn man es nicht selbst gesehen hat.
+@summary {"a":"Das wissen wir","at":"Am 15. Dezember um 9 Uhr lebten sie noch.","b":"Das wissen wir nicht","bt":"Wann und warum sie hinausgingen.","t":""}
+[firm] Halten wir fest: ^Wir wissen, dass sie am fünfzehnten Dezember um neun Uhr noch lebten und ihre Arbeit gemacht haben. ^Wir wissen nicht, wann und warum sie danach hinausgingen.
+===
+## fragen | Fünf Ungereimtheiten | d
+@punkt {"n":1,"t":"Alle drei sind weg","i":["Das Licht durfte nie allein bleiben"]}
+[tense] Erstens: Nach den Regeln musste immer ^einer beim Licht bleiben. Warum fehlen dann alle drei? Eine einfache Erklärung wäre: Es war noch Tag. Und wenn einer in Not gerät, rennen die anderen los.
+@3d {"f":"kueche","m":"mantel","o":"nachgestellt","amb":"raum"}
+[mysterious] Zweitens: der Mantel. Ducat und Marshall waren für draußen angezogen, mit Seestiefeln und Wetterzeug. McArthurs Mantel hing noch da. Moore schloss daraus, dass er in Hemdsärmeln hinausging. Im Dezember, im Atlantik.
+@punkt {"n":3,"t":"Die geschlossenen Türen","i":["Wer rennt, macht der die Tür zu?"]}
+[curious] Drittens: Das Tor und die Außentür waren ^zu. Wer in Panik losrennt, schließt der noch die Tür? Vielleicht hat sie auch nur der Wind zugeschlagen. Das wissen wir nicht.
+@punkt {"n":4,"t":"Der Zeitpunkt der Schäden","i":["elf Tage zwischen Verschwinden und Fund"]}
+[serious] Viertens, und das ist für mich der wichtigste Punkt: Zwischen dem Verschwinden und dem Fund lagen ^elf Tage. In dieser Zeit soll es noch einmal schwer gestürmt haben. Die Schäden zeigen also, wie hoch das Meer dort steigen kann. Aber nicht, was am fünfzehnten passiert ist.
+@punkt {"n":5,"t":"Der gefährliche Weg","i":["Seile und Kiste wurden gebraucht"]}
+[calm] Und fünftens: Warum geht man bei so einem Seegang überhaupt da runter? Die ^Seile wurden für jede Landung gebraucht. Und es heißt, die Wärter seien schon einmal bestraft worden, weil Ausrüstung im Sturm verloren ging. Einen Beleg aus den Akten habe ich dafür aber nicht gefunden.
+@frage {"t":"Warum blieb der Mantel hängen?","u":"Schreib es, bevor du die Theorien hörst"}
+[curious] Jetzt du: ^Warum rennt ein Mann im Dezember ohne Mantel hinaus? ^Schreib deine Idee in die Kommentare, bevor wir zu den Theorien kommen.
+## theorien | Die Theorien | c
+@sicht {"n":"THEORIE EINS","t":"Die große Welle","u":"Robert Muirhead, 1901","bg":["west","leer",{}]}
+[firm] Theorie eins: die große Welle.
+@3d {"f":"west","m":"welle","o":"Theorie, nicht bewiesen","amb":"sturm","snd":[["riser",5,0.12,3]]}
+[tense] Das ist die Erklärung aus dem amtlichen Bericht. Alle drei gehen am Nachmittag hinunter, um die Kiste mit den Seilen zu sichern. Dann läuft eine unerwartet große Welle die Klippe hinauf, höher, als sie stehen. Das Wasser stürzt zurück und reißt sie mit.
+@waage {"n":"THEORIE EINS","t":"Die große Welle","pro":["zwei trugen Seestiefel","Kiste in 33 m Höhe weg","enge Schlucht drückt Wasser hoch"],"con":["kein Zeuge, keine Leichen","erklärt den Mantel nicht"]}
+[serious] Dafür spricht: Zwei trugen ^Seestiefel und Wetterzeug. Das Meer kam offenbar bis zur ^Kiste hinauf. Und die enge ^Felsschlucht dort drückt das Wasser nach oben. [calm] Dagegen spricht: Es gibt ^keinen Zeugen, und die drei wurden nie gefunden. Und sie erklärt nicht, warum McArthurs ^Mantel noch hing.
+@sicht {"n":"THEORIE ZWEI","t":"Der Rettungsversuch","u":"Walter Aldebert, Wärter in den 1950ern","bg":["turm","tag",{}]}
+[firm] Theorie zwei: der Rettungsversuch.
+@3d {"f":"hang","m":"rennen","o":"Theorie, nicht bewiesen","amb":"wind","snd":[["heart",0.5,0.25,8]]}
+[tense] Zwei Männer sind unten. Einer gerät ins Wasser. Der andere ruft um Hilfe, oder McArthur sieht von oben, was passiert. Er rennt los, so wie er ist. Und dann kommt die nächste Welle. Ein Mann, der in den fünfziger Jahren selbst dort Wärter war, hielt genau so etwas für möglich.
+@waage {"n":"THEORIE ZWEI","t":"Der Rettungsversuch","pro":["erklärt den Mantel","erklärt, warum alle fehlen"],"con":["Türen waren geschlossen","reine Rekonstruktion"]}
+[serious] Dafür spricht: Es erklärt den ^Mantel. Und es erklärt, warum ^alle drei fehlen. [calm] Dagegen sprechen die ^geschlossenen Türen. Und auch das hat ^niemand gesehen.
+@sicht {"n":"THEORIE DREI","t":"Streit oder Wahnsinn","u":"Spekulation","bg":["kueche","leer",{}]}
+[firm] Theorie drei: Streit oder Wahnsinn.
+@waage {"n":"THEORIE DREI","t":"Streit oder Wahnsinn","pro":["drei Männer, eng zusammen","niemand sonst war da"],"con":["keine Kampfspuren gemeldet","Station war aufgeräumt"]}
+[serious] Dafür spricht nur: ^drei Männer auf engem Raum, und ^niemand sonst war dabei. [calm] Dagegen spricht: In den Berichten, die ich kenne, steht nichts von ^Kampfspuren. Die Station war ^aufgeräumt, die Arbeit erledigt. [firm] Das ist reine Spekulation. Keinem der drei sollte man das einfach anhängen.
+===
+## irrtum | Das falsche Logbuch | b
+@gegen {"t":"Das unheimliche Logbuch","h":["ERZÄHLT WIRD","WAS MAN WEISS"],"a":"Weinende Männer, betende Männer","b":"Taucht erst 1929 in einem Heft auf"}
+[mysterious] Vielleicht kennst du die Geschichte vom ^Logbuch. Darin sollen die Männer geweint und gebetet haben, während draußen der Sturm tobte. Das klingt gruselig. [firm] Aber es ist ^erfunden. Der Historiker Mike Dash hat das untersucht. Die Einträge stehen in keinem Bericht von damals. Sie tauchen erst neunzehnhundertneunundzwanzig in einem amerikanischen Groschenheft auf.
+@gegen {"t":"Der umgeworfene Stuhl","h":["ERZÄHLT WIRD","IM BERICHT"],"a":"Halb gegessenes Essen, ein Stuhl am Boden","b":"Das Geschirr war sauber"}
+[calm] Und der umgeworfene ^Stuhl, das halb gegessene Essen? Das kommt aus einem Gedicht von neunzehnhundertzwölf. ^Moore schrieb dagegen, das Geschirr sei ganz sauber gewesen.
+## neu | Der Brief | b
+@3d {"f":"brief","m":"lesen","o":"Symbolszene","amb":"raum"}
+[calm] Zwei Tage nach dem Fund schreibt Joseph Moore alles auf, in einem Brief. Die leeren Betten, den kalten Kamin, die geputzte Lampe. Über hundertfünfundzwanzig Jahre liegt dieser Brief bei den Akten.
+@zahl {"n":"2026","t":"zum ersten Mal ausgestellt","u":"General Register House, Edinburgh","bg":["brief","lesen",{}]}
+[warm] Im August zweitausendsechsundzwanzig wird er in Edinburgh zum ersten Mal öffentlich ausgestellt. Sein Inhalt war schon länger bekannt. Er löst das Rätsel nicht. Aber plötzlich ist da keine Gruselgeschichte mehr, sondern der Brief eines Mannes, der seine Kollegen gesucht hat.
+## fazit | Was bleibt | b
+@3d {"f":"west","m":"leer","o":"nachgestellt","amb":"see"}
+[calm] Am besten passen für mich die ersten beiden Theorien zusammen: Zwei waren unten am Wasser, der dritte wollte helfen. [firm] Aber das ist meine Einordnung, kein Beweis. [sad] Im Sterberegister steht bei allen dreien: vermutlich ertrunken.
+@foto {"f":"turm","c":"Der Leuchtturm heute","c2":"Seit 1971 arbeitet er ohne Wärter","zz":0.1}
+[warm] Das Licht auf Eilean Mòr brennt bis heute. Aber Wärter gibt es dort seit neunzehnhunderteinundsiebzig nicht mehr.
+@frage {"t":"Welle, Rettung oder etwas anderes?","u":"Schreib es in die Kommentare"}
+[warm] Und du? ^Welle, Rettungsversuch oder etwas anderes? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["turm","licht",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["turm","licht",{}]}

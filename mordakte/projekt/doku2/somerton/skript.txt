@@ -1,0 +1,103 @@
+## cold | - | c
+@3d {"f":"strand","m":"abend","o":"nach Zeugenaussagen nachgestellt","l":"30. NOVEMBER 1948","amb":"see","snd":[["riser",2,0.1,3]]}
+[whispers] Ein Strand in Australien, an einem Abend im November neunzehnhundertachtundvierzig. [mysterious] Ein Mann im Anzug liegt an der Mauer, die Schuhe geputzt, die Füße gekreuzt. Zwei Paare kommen vorbei. Sie denken, er ist betrunken oder schläft.
+@3d {"f":"strand","m":"morgen","o":"nachgestellt","l":"1. DEZEMBER 1948","amb":"see"}
+[tense] Am nächsten Morgen ist er tot. Kein Ausweis. Keine Brieftasche. Keine Wunde.
+@3d {"f":"tisch","m":"zettel","o":"nachgestellt","amb":"raum","snd":[["heart",1,0.2,6]]}
+[ominous] Und Monate später findet ein Professor in seiner Hose, in einer kleinen, versteckten Tasche, ein winziges gerolltes Stück Papier. Darauf stehen zwei gedruckte Wörter: Tamám Shud.
+@words {"t":["Tamám","Shud."],"bg":["tisch","zettel",{}]}
+[whispers] Das ist Persisch und heißt: Es ist zu Ende.
+@words {"t":["Wer war","dieser Mann?"],"bg":["strand","nacht",{}]}
+[tense] Wer war dieser Mann? Über siebzig Jahre lang hatte er keinen Namen. Heute sagen Forscher, sie kennen ihn. Aber die Behörden haben das bis jetzt nicht bestätigt.
+@title {"d":6.5,"a":"DER MANN OHNE NAMEN","b":"Der Somerton-Fall","c":"Adelaide, Dezember 1948","bg":["strand","nacht",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach den Akten von damals.","Gesichter sind frei erfunden.","Es geht auch um möglichen Suizid."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, die ^Gesichter erfunden. Und eine der Theorien ist ein ^Suizid. Wenn dich das belastet, pass bitte auf dich auf. Hilfe findest du in der Beschreibung.
+## mensch | Der Unbekannte | b
+@karte {"k":"k_aus","von":[134.0,-27.0,1.0],"bis":[138.56,-34.95,2.6],"pk":[[144.96,-37.81,"Melbourne"],[138.6,-34.93,"Adelaide",0,1]]}
+[calm] Wir sind in ^Adelaide, im Süden von Australien. Der Krieg ist seit drei Jahren vorbei, der Kalte Krieg fängt gerade an.
+@akte {"f":"ort","t":"Der unbekannte Tote","u":"Polizei von Südaustralien","i":["etwa 40 bis 45 Jahre alt","rund 1,80 Meter groß","breite Schultern, gepflegte Hände","kein Name"]}
+[serious] Die Polizei schreibt auf, was sie sieht: ein Mann, etwa ^vierzig bis fünfundvierzig, rund ^eins achtzig groß. Breite ^Schultern, und Hände, die nicht nach schwerer Arbeit aussehen. Was fehlt, ist das Wichtigste: ein ^Name. [sad] Irgendwo war dieser Mann ein Sohn, vielleicht ein Bruder oder ein Ehemann. Aber niemand meldet sich, der ihn wirklich kennt.
+===
+## tag | Der letzte Tag | c
+@foto {"f":"bahnhof","c":"Der Bahnhof von Adelaide","c2":"Aufnahme von 1929","zz":0.1}
+[calm] Dienstag, der dreißigste November neunzehnhundertachtundvierzig. Die Polizei nimmt an, dass er morgens mit dem Zug in Adelaide ankommt. Bewiesen ist das nicht.
+@3d {"f":"bahnhof","m":"ankunft","o":"Annahme der Polizei","l":"30. NOVEMBER 1948, VORMITTAGS","amb":"raum"}
+[mysterious] Er hat eine Zugfahrkarte zu einem Strand namens Henley Beach. Die benutzt er nie.
+@3d {"f":"bahnhof","m":"koffer","o":"nachgestellt","l":"ZWISCHEN 11 UND 12 UHR","amb":"raum"}
+[calm] Zwischen elf und zwölf Uhr wird in der Gepäckaufbewahrung ein brauner Koffer abgegeben. Ziemlich sicher ist es seiner. Und gegen Viertel nach elf nimmt er wohl einen Bus Richtung Somerton, ans Meer. Die Fahrkarte hatte er noch in der Tasche.
+@words {"t":["7 Stunden.","Kein sicherer","Zeuge."],"bg":["strand","leer",{}]}
+[ominous] Und jetzt kommt das große Loch in dieser Geschichte. Über sieben Stunden lang gibt es keinen einzigen gesicherten Zeugen. Wo war er? Hat er jemanden getroffen? Niemand weiß es.
+@3d {"f":"strand","m":"arm","o":"nach der Aussage von John Lyons","l":"GEGEN 19 UHR","amb":"see"}
+[tense] Gegen neunzehn Uhr geht John Lyons mit seiner Frau am Strand spazieren. An der Mauer, direkt neben einer Treppe, liegt ein Mann. Er hebt den rechten Arm, so hoch er kann. Dann fällt der Arm schlaff zurück. Lyons glaubt, der Mann sei betrunken.
+@3d {"f":"strand","m":"oben","o":"nach Zeugenaussagen nachgestellt","l":"GEGEN 19:30 UHR","amb":"see"}
+[quietly] Etwa eine halbe Stunde später sitzt oben an der Treppe ein junges Paar. Sie sehen nur die Beine. Der Mann rührt sich nicht, nicht einmal wegen der Mücken. Sein Gesicht sieht an diesem Abend niemand.
+@3d {"f":"strand","m":"nacht","o":"nachgestellt","amb":"see"}
+[whispers] Dann wird es Nacht. Es ist Neumond, der Strand liegt fast im Dunkeln. Irgendwann in diesen Stunden stirbt er.
+## fund | Der Fund | d
+@3d {"f":"strand","m":"fund","o":"nachgestellt","l":"1. DEZEMBER 1948, GEGEN 6:30 UHR","amb":"see"}
+[tense] Am nächsten Morgen, gegen halb sieben, kommt derselbe John Lyons wieder an den Strand. Der Mann liegt noch genauso da wie am Abend. [sad] Diesmal ist er tot.
+@liste {"t":"In seinen Taschen","i":["eine unbenutzte Zugfahrkarte","eine Busfahrkarte","ein Kamm, Kaugummi, Zigaretten","kein Ausweis, kein Geld"]}
+[serious] In seinen Taschen findet die Polizei eine ^Zugfahrkarte, eine ^Busfahrkarte, einen ^Kamm, Kaugummi, Zigaretten und Streichhölzer. Von einem Ausweis oder ^Geld steht nichts in den Berichten.
+@3d {"f":"tisch","m":"labor","o":"Symbolszene","amb":"raum"}
+[ominous] Die Ärzte sind ratlos. Das Herz ist unauffällig, aber im Magen ist Blut, und die Milz ist etwa dreimal so groß wie normal. Sie vermuten Gift. Der Chemiker sucht danach und findet nichts.
+@3d {"f":"tisch","m":"koffer","o":"nachgestellt","l":"14. JANUAR 1949","amb":"raum"}
+[mysterious] Sechs Wochen später taucht am Bahnhof der braune Koffer auf. Das Etikett ist weg. Darin liegen ein Morgenmantel, Hausschuhe, Rasierzeug und Werkzeug. Und ein auffälliges orangefarbenes Garn. Mit genau so einem Garn war die Hosentasche des Toten geflickt.
+@foto {"f":"koffer","c":"Ermittler mit dem Koffer","c2":"Polizeifoto, Januar 1949","zz":0.06}
+[curious] Auf drei Sachen aus dem Koffer steht ein Name: Keane. Die Polizei sucht überall. Aber der Name führt zu niemandem.
+@summary {"a":"Das wissen wir","at":"Wo er lag und dass der Koffer wohl seiner war.","b":"Das wissen wir nicht","bt":"Wer er war, wie er starb, was er sieben Stunden lang tat.","t":""}
+[firm] Kurz zusammengefasst: ^Wir wissen, wo er lag, und dass der Koffer wohl ihm gehörte. ^Wir wissen nicht, wer er war, wie er starb und was er sieben Stunden lang gemacht hat.
+===
+## buch | Der Zettel und das Buch | d
+@foto {"f":"zettel","c":"Der echte Zettel","c2":"„Tamám Shud“, auf Deutsch: Es ist zu Ende","zz":0.08}
+[mysterious] Dann der Zettel. Er wurde aus einem Buch gerissen, aus der letzten Seite einer Sammlung persischer Gedichte. Die Polizei sucht öffentlich nach dem Buch.
+@3d {"f":"tisch","m":"buch","o":"nachgestellt","l":"JULI 1949","amb":"raum"}
+[tense] Und im Juli neunzehnhundertneunundvierzig bringt tatsächlich ein Mann genau dieses Buch. Er sagt, es habe in seinem Auto gelegen, ganz in der Nähe des Strandes. Er wisse nicht, wie es dort hineinkam. Die abgerissene Stelle passt.
+@foto {"f":"code","c":"Die Buchstaben aus dem Buch","c2":"Polizeifoto, 1949","zz":0.08}
+[whispers] Hinten im Buch findet die Polizei schwache Spuren: mehrere Zeilen mit Großbuchstaben, die wie ein Code aussehen. Bis heute hat sie niemand überzeugend entschlüsselt. [calm] Fachleute vom Verteidigungsministerium sagten später, es seien einfach zu wenige Zeichen. Vielleicht bedeuten sie gar nichts.
+@karte {"k":"k_strand","von":[138.52,-34.985,1.1],"bis":[138.512,-34.989,2.0],"pk":[[138.5117,-34.9922,"Fundort (ungefähr)",0,1],[138.5165,-34.9880,"ihre Adresse (ungefähr)"]]}
+[curious] Im Buch steht auch eine Telefonnummer. Sie gehört einer jungen Frau, die nur etwa vierhundert Meter vom ^Fundort entfernt wohnt. Sie sagt, sie ^kenne den Toten nicht. [serious] Ein Polizist erzählte später, sie habe sehr erschrocken gewirkt, als sie seine Büste sah. Mehr ist nicht belegt.
+## fragen | Vier Ungereimtheiten | c
+@punkt {"von":4,"n":1,"t":"Die fehlenden Etiketten","i":["Absicht oder gebrauchte Kleidung?"]}
+[serious] Erstens: Aus fast allen Kleidern waren die ^Etiketten entfernt. Das klingt nach einem Agenten. Aber nach dem Krieg trugen viele gebrauchte Kleidung, und alte Namensschilder nahm man da oft heraus.
+@punkt {"von":4,"n":2,"t":"Die sauberen Schuhe","i":["Schuhcreme lag im Koffer"]}
+[mysterious] Zweitens: Seine Schuhe waren wie frisch ^geputzt, nach einem ganzen Tag unterwegs. Das kann heißen, dass er gar nicht lange gelaufen ist. Oder dass er einfach ein ordentlicher Mensch war.
+@punkt {"von":4,"n":3,"t":"Gift ohne Spur","i":["vermutet, aber nie gefunden"]}
+[tense] Drittens: Die Ärzte glaubten an ^Gift. Aber es wurde nie eines gefunden, und Spuren von Erbrechen fehlten.
+@punkt {"von":4,"n":4,"t":"Der späte Zettel","i":["Monate lang übersehen"]}
+[curious] Viertens: Warum findet man den ^Zettel erst nach Monaten? Die Tasche war sehr klein und das Papier eng gerollt. Es kann also ganz banal sein.
+@frage {"t":"Zufall oder Absicht?","u":"Schreib deine Vermutung in die Kommentare"}
+[curious] Was denkst du bis hierhin: ^Zufall, oder wollte hier jemand Spuren verwischen? ^Schreib es kurz auf, bevor wir zu den Theorien kommen.
+===
+## theorien | Die Theorien | c
+@sicht {"n":"THEORIE EINS","t":"Der Spion","u":"Verdacht aus dem Kalten Krieg","bg":["bahnhof","leer",{}]}
+[firm] Theorie eins: Er war ein Spion.
+@waage {"n":"THEORIE EINS","t":"Der Spion","pro":["fehlende Etiketten","rätselhafte Buchstaben","Beginn des Kalten Krieges"],"con":["kein einziges Dokument","Buchstaben evtl. bedeutungslos"]}
+[serious] Dafür sprechen die fehlenden ^Etiketten, die rätselhaften ^Buchstaben und die Zeit, der beginnende ^Kalte Krieg. [calm] Dagegen spricht: Es gibt ^kein einziges Dokument, das ihn mit einem Geheimdienst verbindet. Und die Buchstaben können auch ^harmlose Notizen sein.
+@sicht {"n":"THEORIE ZWEI","t":"Eine fremde Tat","u":"nie festgestellt","bg":["strand","nacht",{}]}
+[firm] Theorie zwei: Jemand hat ihn getötet.
+@3d {"f":"strand","m":"schatten","o":"Zeugenaussage, nicht bewiesen","amb":"see","snd":[["heart",0.5,0.2,8]]}
+[ominous] Eine Zeugin sah an dem Abend einen Mann, der oben stand und auf ihn hinunterschaute. Und erst über zehn Jahre später sagte jemand, er habe nachts einen Mann gesehen, der einen anderen über den Strand trug.
+@waage {"n":"THEORIE ZWEI","t":"Eine fremde Tat","pro":["Ärzte vermuteten Gift","Zeugin sah einen Fremden"],"con":["keine Wunden, Sand unberührt","er lag abends schon dort"]}
+[serious] Dafür spricht: Die Ärzte hielten einen natürlichen Tod für ^unwahrscheinlich, und eine Zeugin sah einen ^Fremden. [calm] Dagegen: ^keine Wunden, und der Sand war nicht zerwühlt. Und am Abend lag dort offenbar ^derselbe Mann, in derselben Haltung.
+@sicht {"n":"THEORIE DREI","t":"Er wollte sterben","u":"möglich, nicht bewiesen","bg":["strand","leer",{}]}
+[sad] Theorie drei: Er wollte nicht mehr leben.
+@waage {"n":"THEORIE DREI","t":"Er wollte sterben","pro":["der Zettel: zu Ende","keine Spur von anderen"],"con":["kein Abschiedsbrief","kein Mittel gefunden"]}
+[quietly] Dafür spricht der ^Zettel mit den Worten: zu Ende. Und es gibt ^keine sichere Spur einer anderen Person. [calm] Dagegen: kein ^Abschiedsbrief, und es wurde ^nichts gefunden, was er genommen haben könnte. [firm] Auch der Untersuchungsrichter hat sich nie festgelegt. Und eine Krankheit ist nicht ganz ausgeschlossen.
+## neu | Ein Name nach 74 Jahren | b
+@foto {"f":"grab","c":"Das Grab in Adelaide","c2":"2021 wurde es geöffnet","zz":0.08}
+[mysterious] Zweitausendeinundzwanzig wird sein Grab geöffnet. Und ein Jahr später sagt der Professor Derek Abbott zusammen mit der Ahnenforscherin Colleen Fitzpatrick: Wir haben ihn.
+@3d {"f":"tisch","m":"haar","o":"Symbolszene","amb":"raum"}
+[tense] Ihr Beweis kommt aber nicht aus dem Grab, sondern aus Haaren. Die klebten noch in der Gipsbüste, die man neunzehnhundertneunundvierzig von ihm gemacht hatte. Über die DNA bauen sie einen Stammbaum mit rund viertausend Menschen. Am Ende bleibt ein Mann übrig, von dem niemand weiß, wann er starb.
+@liste {"t":"Carl „Charles“ Webb (nicht amtlich bestätigt)","i":["geboren 1905 in Melbourne","Instrumentenmacher","Ehe gescheitert","seit 1947 keine sichere Spur"]}
+[warm] Carl Webb, geboren ^neunzehnhundertfünf in Melbourne, das jüngste von sechs Kindern eines Bäckers aus Hamburg. Er war ^Instrumentenmacher. Seine ^Ehe ging in die Brüche. Und ab neunzehnhundertsiebenundvierzig verliert sich seine ^Spur. [curious] Seine Schwester hatte in eine Familie eingeheiratet, die Keane hieß. Genau der Name aus dem Koffer.
+@zahl {"n":"99,99 %","t":"so sicher ist sich der Forscher","u":"Amtliche Bestätigung: bis Dezember 2026 keine gefunden","bg":["tisch","haar",{}]}
+[serious] Abbott sagt, er sei sich zu neunundneunzig Komma neun neun Prozent sicher. Aber die Polizei prüft noch, und entscheiden muss der Untersuchungsrichter. Bis heute, im Dezember zweitausendsechsundzwanzig, habe ich keine amtliche Bestätigung gefunden. Und selbst wenn der Name stimmt: Woran er starb, wissen wir damit immer noch nicht.
+## fazit | Was bleibt | b
+@3d {"f":"strand","m":"leer","o":"nachgestellt","amb":"see"}
+[sad] Vielleicht war er also kein Agent und kein großes Geheimnis. Vielleicht war er ein einsamer Mann, den niemand vermisst hat. [firm] Das ist meine Einordnung, kein Beweis.
+@frage {"t":"Spion, fremde Tat oder ein stiller Abschied?","u":"Schreib es in die Kommentare"}
+[warm] Was glaubst du? ^Spion, fremde Tat oder ein stiller Abschied? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["strand","nacht",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["strand","nacht",{}]}

@@ -21,7 +21,7 @@ Außerdem:
 ## Feste Vorgaben
 - Stimme: ElevenLabs „Vincent Crowe“ (voice_id 18X2yBovneA0q06wd8E9), immer mit voller Emotion, nie neutral.
 - Musik: nur ruhige Krimi-Musik, keine epische Musik.
-- Echte Aufnahmen und echte Fotos, wo möglich, mit Quelle.
+- **Viele echte Fotos in jedem Video (sehr wichtig für Ali, soll realistisch wirken):** in jedem Kapitel mindestens ein echtes Foto oder Dokument (Orte, Akten, Zeitungen, Porträts), nur frei nutzbare Bilder, immer mit Quelle. Echte Aufnahmen, wo möglich.
 - Englischer Originalton: deutsche Übersetzung zeitgenau unten einblenden.
 - Shorts: im Bild „Ganze Doku auf YouTube – auf meinem Kanal“ plus Endkarte, dasselbe in der Beschreibung.
 - Kanal für Krimi-Dokus: Mordakte (Metricool-Brand 8891949).

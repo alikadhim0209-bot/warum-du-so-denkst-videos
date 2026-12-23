@@ -1,0 +1,81 @@
+## cold | - | c
+@3d {"f":"strasse","m":"kolonne","o":"nach dem Handyvideo nachgestellt","l":"RAFAH, 23. MÄRZ 2025, KURZ NACH FÜNF","amb":"motor"}
+[tense] Rafah, im Süden des Gazastreifens. Es ist kurz nach fünf Uhr früh und noch dunkel. Krankenwagen und ein Löschfahrzeug fahren hintereinander. Blaulicht an. Scheinwerfer an. Ein Sanitäter filmt das alles mit seinem Handy.
+@3d {"f":"strasse","m":"halt","o":"nach dem Handyvideo nachgestellt","amb":"nacht"}
+[quietly] Sie suchen Kollegen, die sich nicht mehr melden. Dann halten sie an, und Männer steigen aus.
+@words {"t":["Kurz darauf","fallen Schüsse."]}
+[whispers] Kurz darauf fallen ^Schüsse.
+@words {"t":["„Ohne Licht“,","sagt die Armee."],"bg":["strasse","leer",{}]}
+[ominous] Fünfzehn Helfer sind danach tot. Die israelische Armee sagt zuerst: Die Fahrzeuge kamen ohne Licht. [firm] Dann taucht dieses Handyvideo auf. Und fast anderthalb Jahre später ordnet die Militärstaatsanwaltschaft eine Ermittlung an.
+@title {"d":6.5,"a":"DIE 15 HELFER","b":"Eine Nacht. Ein Handyvideo.","c":"Rafah, 23. März 2025","bg":["strasse","leer",{}]}
+## hinweis | - | c
+@hinweis {"i":["Die Szenen sind nachgestellt.","Kein Gericht hat bisher geurteilt.","Vieles ist bis heute umstritten.","Es geht um getötete Helfer."]}
+[calm, serious] Ein Hinweis vorab: Die Szenen sind ^nachgestellt. Mein Kanal heißt Mordakte, aber ob das hier rechtlich ein Mord war, hat bis heute kein ^Gericht entschieden. Darum sage ich immer dazu, ^wer was behauptet. [sad] In diesem Krieg sind sehr viele Menschen gestorben, auf beiden Seiten. Hier geht es um ^fünfzehn von ihnen.
+## menschen | Die Menschen | b
+@liste {"t":"Roter Halbmond: acht Tote","i":["Mustafa Chafadscha, Essedin Schaath","Saleh Muammar, Rifaat Radwan","Mohammed Bahlul, Mohammed al-Hila","Aschraf Abu Labda, Raed al-Scharif"]}
+[calm] Acht von ihnen gehören zum Palästinensischen Roten Halbmond. Das ist dort das, was bei uns das Rote Kreuz ist. [warm] ^Mustafa Chafadscha ist fünfzig und hat einen Sohn. Essedin Schaath hat sechs Kinder, so berichtet es der Sender Al Jazeera. ^Rifaat Radwan ist der Mann mit dem Handy. Mohammed ^al-Hila ist erst dreiundzwanzig. Und ^Raed al-Scharif, fünfundzwanzig, fotografiert gern.
+@liste {"t":"Zivilschutz und Vereinte Nationen: sieben Tote","i":["Anwar al-Attar, Fuad al-Dschamal","Jussef Chalifa, Suhair al-Farra","Samir al-Bahabsa, Ibrahim al-Maghari","Kamal Schahtut, UN-Hilfswerk"]}
+[calm] ^Sechs gehören zum ^Zivilschutz. Das sind Feuerwehrleute und ^Retter. Und einer, ^Kamal Schahtut, arbeitet seit über zwanzig Jahren für das Hilfswerk der Vereinten Nationen.
+@foto {"f":"halbmond","c":"Krankenwagen des Roten Halbmonds","c2":"Symbolbild, Bethlehem 2014. Foto: Mark Nakasone, CC BY 2.0","zz":0.1}
+[serious] Zwei Sanitäter überleben diese Nacht: Munther Abed und Assad al-Nasasra. Was sie erzählen, hört ihr später.
+===
+## nacht | Die Nacht | c
+@karte {"k":"k_gaza","von":[34.38,31.42,1.0],"bis":[34.262,31.305,2.6],"pk":[[34.4667,31.5017,"Gaza-Stadt"],[34.2435,31.2968,"Tel al-Sultan, Rafah (ungefähr)",0,1]]}
+[serious] Fünf Tage vorher hat Israel den Krieg wieder aufgenommen, die Waffenruhe ist vorbei. In der Nacht zum dreiundzwanzigsten März rücken Bodentruppen in Tel al-Sultan vor, das gehört zu ^Rafah. Soldaten liegen an der Straße im Hinterhalt.
+@3d {"f":"strasse","m":"allein","o":"nachgestellt","l":"KURZ VOR 4 UHR","amb":"motor"}
+[tense] Kurz vor vier fährt ein Krankenwagen los. Dort soll es Verletzte geben. Der Wagen wird beschossen. Zwei Männer sterben, Munther Abed wird festgenommen. Die Armee sagt später: Man habe ihn für ein Fahrzeug der Hamas-Polizei gehalten.
+@3d {"f":"funk","m":"ruf","o":"Raum frei gestaltet","l":"DIE LEITSTELLE","amb":"raum","snd":[["tick",1,0.12,8]]}
+[quietly] In der Leitstelle meldet sich der Wagen nicht mehr. Also sollen andere ihn suchen. Erst ein Krankenwagen, dann noch einer, dann kommt auch der Zivilschutz dazu.
+@3d {"f":"strasse","m":"gehen","o":"nach dem Handyvideo nachgestellt","l":"GEGEN 5:09 UHR","amb":"nacht"}
+[tense] Kurz nach fünf finden sie den Krankenwagen am Straßenrand. In dem Video sieht man Blaulicht, und man sieht die Zeichen auf den Autos. Drei Männer in oranger Kleidung gehen auf den Wagen zu.
+@words {"t":["Fünfeinhalb","Minuten."]}
+[whispers] Dann fällt ein Schuss. [serious] Danach wird fast ^fünfeinhalb ^Minuten lang geschossen. Soldaten sieht man in dem Video nicht. [sad] Rifaat Radwan betet. Und er bittet seine Mutter um Verzeihung.
+@3d {"f":"strasse","m":"morgen","o":"nachgestellt","l":"AM MORGEN","amb":"wind"}
+[quietly] Später wird auch ein Fahrzeug der Vereinten Nationen beschossen. Kamal Schahtut stirbt. Wann genau und wodurch, dazu gibt es verschiedene Angaben.
+@liste {"t":"Zählung der israelischen Armee","i":["zuerst ein Krankenwagen: 2 Tote","dann die Kolonne: 12 Tote","zuletzt das UN-Fahrzeug: 1 Toter"]}
+[firm] Kurz zusammengefasst: Ein ^Krankenwagen verschwindet. Andere fahren los, um ihn zu ^suchen. Und auch sie kommen ^nicht zurück.
+===
+## suche | Unter Sand | d
+@3d {"f":"strasse","m":"sand","o":"nach den Berichten der UN nachgestellt","l":"30. MÄRZ 2025","amb":"wind"}
+[sad] Am siebenundzwanzigsten März wird der erste Tote geborgen, drei Tage später die vierzehn anderen. Sie liegen unter Sand, die Fahrzeuge sind zerdrückt. Ein Mitarbeiter der Vereinten Nationen erzählt, dass ein Blaulicht die Stelle markiert hat.
+@gegen {"t":"Warum der Sand?","h":["DIE ARMEE SAGT","KRITIKER SAGEN"],"a":"Schutz der Toten vor Tieren, die UN wusste Bescheid","b":"Hier sollte etwas versteckt werden"}
+[curious] Warum Sand? Die ^Armee sagt: um die Toten vor Tieren zu schützen, und die Vereinten Nationen habe man informiert. Der Rote Halbmond und andere ^Kritiker sagen: um etwas zu verstecken. [firm] Dass die Autos zerdrückt wurden, nennt auch die Armee einen Fehler.
+@3d {"f":"funk","m":"handy","o":"Symbolszene","amb":"raum"}
+[mysterious] Bei Rifaat Radwan findet man sein Handy. Am vierten April veröffentlicht die New York Times das Video.
+@zeit {"t":"Was die Armee sagt","i":[["31. März","ohne Licht, neun Kämpfer getötet"],["5. April","Angabe zum Licht war falsch"],["20. April","Fehler und Befehlsverstöße"]]}
+[serious] Noch am ^einunddreißigsten März sagt der Armeesprecher: Die Autos kamen verdächtig näher, ohne Licht, und man habe neun Kämpfer getötet. [firm] Nach dem Video ^nimmt die Armee das mit dem Licht zurück. Es beruhte auf Aussagen der Soldaten. Am ^zwanzigsten April kommt ihr eigener Bericht. Darin stehen Fehler, Verstöße gegen Befehle und eine unvollständige Meldung. Belege für Hinrichtungen sieht die Armee nicht. Ein stellvertretender Kommandeur wird abgesetzt, ein anderer Kommandeur bekommt einen Verweis.
+@summary {"a":"Das wissen wir","at":"Es wurde auf beleuchtete Rettungsfahrzeuge geschossen.","b":"Das wissen wir nicht","bt":"Was die Soldaten zu sehen glaubten und was ganz am Ende geschah.","t":""}
+[calm] ^Wir wissen: Die Fahrzeuge im Video hatten Licht an, und trotzdem wurde geschossen. ^Wir wissen nicht, was die Soldaten zu sehen glaubten und was ganz am Ende geschah.
+@frage {"t":"Wer soll das prüfen?","u":"Schreib es ruhig und respektvoll in die Kommentare"}
+[curious] Jetzt du: Wenn eine Armee ihren eigenen Fall ^untersucht, reicht dir das? Oder braucht es jemanden von außen? ^Schreib es in die Kommentare, bitte respektvoll.
+===
+## fragen | Vier offene Fragen | c
+@punkt {"von":4,"n":1,"t":"Wie nah waren sie?","i":["Armee: 20 bis 30 Meter. Andere: viel näher"]}
+[serious] Erstens: Wie nah waren die Schützen? Die Armee sagt, zwanzig bis dreißig ^Meter. Die BBC hat den Ton ausgewertet und kommt am Ende auf ungefähr zwölf. Die Gruppe Forensic Architecture sagt: Einige Schüsse fielen aus ein bis vier Metern. Das alles sind Berechnungen, keine Messung vor Ort.
+@punkt {"von":4,"n":2,"t":"Die Obduktion","i":["Nahschüsse: nicht sicher feststellbar"]}
+[calm] Zweitens: Vierzehn Tote wurden untersucht, elf hatten Schusswunden. Ob aus nächster Nähe geschossen wurde, ließ sich laut New York Times ^nicht sicher feststellen.
+@punkt {"von":4,"n":3,"t":"Der Hamas-Vorwurf","i":["behauptet, aber nicht belegt"]}
+[firm] Drittens: Die Armee sagt, sechs der Toten waren Mitglieder der Hamas. Öffentliche Belege dafür habe ich nicht gefunden. Der Rote Halbmond bestreitet es. Also: ^behauptet, aber nicht belegt. Und Sanitäter im Einsatz sind durch das Völkerrecht geschützt.
+@punkt {"von":4,"n":4,"t":"Die Überlebenden","i":["Beide berichten von Schlägen"]}
+[sad] Viertens: Assad al-Nasasra sagt, er lag unter einem sterbenden Kollegen und hörte, wie Soldaten aus der Nähe schossen. Danach war er siebenunddreißig Tage in Haft. Beide Überlebenden berichten von ^Schlägen. Ein Militärvertreter bestreitet, dass sie misshandelt wurden.
+## sichten | Zwei Darstellungen | c
+@sicht {"n":"DARSTELLUNG EINS","t":"Ein Irrtum","u":"so sah es die Armee 2025","bg":["strasse","leer",{}]}
+[calm] Darstellung eins: ein Irrtum im Gefecht.
+@waage {"n":"DARSTELLUNG EINS","t":"Ein Irrtum","pro":["dunkel, mitten im Vormarsch","laut Armee kein Feuer aus nächster Nähe"],"con":["Blaulicht und Zeichen im Video","kein Gegenfeuer belegt"]}
+[serious] Dafür spricht: Es war ^dunkel, mitten im Vormarsch, und die Armee ^bestreitet Schüsse aus nächster Nähe. [firm] Dagegen: Im Video sieht man das ^Blaulicht. Es wurde minutenlang geschossen, und dass jemand ^zurückschoss, ist nicht belegt.
+@sicht {"n":"DARSTELLUNG ZWEI","t":"Gezielt erschossen","u":"so sehen es der Rote Halbmond und andere","bg":["strasse","leer",{}]}
+[ominous] Darstellung zwei: Die Helfer wurden gezielt erschossen.
+@waage {"n":"DARSTELLUNG ZWEI","t":"Gezielt erschossen","pro":["Aussage eines Überlebenden","Auswertung der Tonaufnahmen"],"con":["Obduktion nicht eindeutig","die Armee bestreitet es"]}
+[serious] Dafür sprechen die Aussage des ^Überlebenden und die Auswertung der ^Tonaufnahmen. [calm] Dagegen: Die ^Obduktion konnte es nicht sicher belegen, und die Armee ^bestreitet es. Kein Gericht hat das bisher geprüft.
+===
+## neu | Die Ermittlung | d
+@zeit {"t":"Was 2026 passiert","i":[["19. August","Militärpolizei soll ermitteln"],["September","Ein Drohnenführer spricht, anonym"],["Dezember","keine Anklage gefunden"]]}
+[tense] Am neunzehnten ^August zweitausendsechsundzwanzig ändert sich etwas. Die israelische Militärstaatsanwaltschaft sieht den begründeten Verdacht einer Straftat. Die Militärpolizei soll ermitteln. Dem Roten Halbmond reicht das nicht, er will eine internationale Untersuchung. [mysterious] Im ^September erzählt ein Reserveoffizier der israelischen Zeitung Haaretz, er habe über eine Drohne zugesehen. Die Männer seien klar als Retter zu erkennen gewesen und hätten um ihr Leben gefleht. [firm] Er bleibt anonym, und ich kann das nicht prüfen. Stand ^Dezember: Eine Anklage oder ein Urteil habe ich nicht gefunden.
+## fazit | Was bleibt | d
+@3d {"f":"strasse","m":"lichter","o":"Symbolszene: 15 Lichter","amb":"wind"}
+[sad] Fünfzehn Menschen sind tot. Die meisten von ihnen waren losgefahren, um andere zu retten, und einige suchten nach ihren eigenen Kollegen. [warm] Ob es ein Verbrechen war und wer dafür verantwortlich ist, muss ein Gericht klären. Meine Meinung ist: Die Familien haben ein Recht auf diese Antwort.
+@frage {"t":"Wer sollte so etwas aufklären?","u":"Schreib es in die Kommentare, bitte respektvoll"}
+[curious] Was denkst du: Wer sollte so etwas ^aufklären? ^Schreib es mir, aber bitte ohne Hass gegen irgendwen.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["strasse","leer",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["strasse","leer",{}]}

@@ -1,0 +1,6 @@
+import http from'http';import fs from'fs';import{createRequire}from'module';const{chromium}=createRequire(import.meta.url)('playwright');
+const MT={js:'text/javascript',mjs:'text/javascript',html:'text/html',json:'application/json',png:'image/png',jpg:'image/jpeg'};
+const W='/home/user/doku';
+export async function open(seite='index.html'){const sv=http.createServer((q,r)=>{const f=W+decodeURIComponent(q.url.split('?')[0]).replace(/\.\./g,'');fs.readFile(f===W+'/'?f+'index.html':f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[f.split('.').pop()]||(f.endsWith('/')?'text/html':'application/octet-stream')});r.end(d)})});await new Promise(r=>sv.listen(0,'127.0.0.1',r));
+const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>{console.log('ERR',e.stack||e.message);process.exit(1)});p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))console.log('C',m.text().slice(0,300))});
+await p.goto(`http://127.0.0.1:${sv.address().port}/${seite}`);await p.waitForFunction(()=>window.READY);const TL=await p.evaluate(()=>window.READY);return{p,TL,close:async()=>{await br.close();sv.close()}}}
