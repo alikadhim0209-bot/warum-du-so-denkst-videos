@@ -586,15 +586,15 @@ if WILL in (None, 'c'):
     for i in range(26):     # Tannenzweig-Gesteck links auf der Bank
         a = random.uniform(-1.25, 1.25)
         L = random.uniform(.12, .24)
-        b0 = Vector((-.62 + random.uniform(-.12, .12), -.33, z0 + .08))
+        b0 = Vector((-.62 + random.uniform(-.12, .12), -.33, z0 + .15))
         b1 = b0 + Vector((math.sin(a) * L, random.uniform(-.09, .02), math.cos(a) * L * .55))
         o = cyl(0, 0, 0, .03, L * 1.3, mat(random.choice(['#2f7d46', '#3b8f55']), .9), r2=.004, seg=7)
         o.location = (b0 + b1) / 2
         o.rotation_euler = (b1 - b0).to_track_quat('Z', 'Y').to_euler()
     for i in range(6):
-        ball(-.62 + random.uniform(-.17, .17), -.41, z0 + .1 + random.uniform(0, .08), .026, mat('#ff4a3a', .4, emit=.15), sub=2)
-    cyl(-.62, -.35, z0 + .06, .036, .16, '#fff0d8'); ball(-.62, -.35, z0 + .25, .018, mat('#ffd060', emit=5), scale=(.8, .8, 1.7), sub=2)
-    point(-.62, -.45, z0 + .3, 3, '#ffb050', .05)
+        ball(-.62 + random.uniform(-.17, .17), -.41, z0 + .17 + random.uniform(0, .08), .026, mat('#ff4a3a', .4, emit=.15), sub=2)
+    cyl(-.62, -.35, z0 + .1, .036, .2, '#fff0d8'); ball(-.62, -.35, z0 + .33, .018, mat('#ffd060', emit=5), scale=(.8, .8, 1.7), sub=2)
+    point(-.62, -.45, z0 + .38, 3, '#ffb050', .05)
     flocken(-2.4, -1.9, 2.4, -.5, 3.2, 110, .009)
     bush(-2.0, -.6, .4, '#3f8a55', 4); haufen(-2.0, -.6, .46, .5, .36, .18)
     bush(1.95, -.6, .36, '#3f8a55', 4); haufen(1.95, -.6, .42, .46, .34, .17)

@@ -45,19 +45,19 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
     k.draw(c => { for (let i = 0; i < 16; i++) { const u = k.t - .5 - rnd(i) * .2; if (u < 0) continue; const X = 1300 + rnd(i + 4) * 560, a = u * 240; c.save(); c.translate(X + a, 560 + rnd(i + 8) * 100 - u * 160 + u * u * 420); c.rotate(u * 9 + i); c.fillStyle = col(FARBE[i % 6]); c.strokeStyle = col(INK); c.lineWidth = 4; c.beginPath(); c.moveTo(-14, -12); c.lineTo(14, -12); c.lineTo(0, 20); c.closePath(); c.fill(); c.stroke(); c.restore(); } });
   });
   // 4 Mitten durch die Luftballons
-  const BAL = [[520, 1000], [640, 930], [745, 1010], [850, 940], [960, 1015], [1075, 945], [1180, 1010], [1270, 950]];
+  const BAL = [[130, 1000], [240, 930], [345, 1010], [450, 940], [555, 1015], [665, 945], [770, 1010], [860, 950]]; // vor der Burg, damit der Laster sie erst danach erreicht
   S([1, 'mitten'], 'markt_g', k => {
-    k.cam([[0, 900, 600, 1.12], [k.d, 940, 610, 1.2]]); k.shake(.25, 1.1, 14); k.sfx('engine', 0, .8); k.sfx('rumble', 0, .8); burg(k);
-    const f = t => -800 + 1500 * (t / k.d), x = f(k.t), nase = x + 540 * TS * 200 / 400; lkw(k, x, 960, 200, { rot: Math.sin(k.t * 28) * 1.3 });
-    BAL.forEach(([bx, by], i) => { const tp = ((bx - 20 - 540 * TS * .5) + 800) / 1500 * k.d; k.sfx('balloon', tp, .8); if (k.t < tp) k.prop('balloon', { at: [bx, by - 40, 400], s: 1.25, color: FARBE[i % 6], seed: i, rot: k.kf([[tp - .25, 0], [tp, 12, 'in']]) }); else { k.fx('burst', { x: bx + 10, y: by - 300, t0: tp, n: 16, colors: [FARBE[i % 6], '#ffffff', FARBE[(i + 2) % 6]], v: 520 }); k.fx('impact', { x: bx + 10, y: by - 300, t0: tp, s: .9, dur: .22, color: FARBE[i % 6] }); } });
-    if (nase > 1000) k.fx('confetti', { n: 40 });
+    k.cam([[0, 860, 600, 1.12], [k.d, 850, 610, 1.17]]); k.shake(.25, 1.1, 14); k.sfx('engine', 0, .8); k.sfx('rumble', 0, .8); burg(k);
+    const f = t => -1080 + 1330 * (t / k.d), x = f(k.t), nase = x + 540 * TS * 200 / 400; lkw(k, x, 960, 200, { rot: Math.sin(k.t * 28) * 1.3 });
+    BAL.forEach(([bx, by], i) => { const tp = ((bx - 20 - 540 * TS * .5) + 1080) / 1330 * k.d; k.sfx('balloon', tp, .8); if (k.t < tp) k.prop('balloon', { at: [bx, by - 40, 400], s: 1.25, color: FARBE[i % 6], seed: i, rot: k.kf([[tp - .25, 0], [tp, 12, 'in']]) }); else { k.fx('burst', { x: bx + 10, y: by - 300, t0: tp, n: 16, colors: [FARBE[i % 6], '#ffffff', FARBE[(i + 2) % 6]], v: 520 }); k.fx('impact', { x: bx + 10, y: by - 300, t0: tp, s: .9, dur: .22, color: FARBE[i % 6] }); } });
+    if (nase > 700) k.fx('confetti', { n: 40 });
   });
   // 5 ... und bleibt in der leeren Huepfburg stecken
   const imBauch = (k, o = {}) => { // Laster steckt: Fuehrerhaus unter der Huelle
     const x0 = o.x === undefined ? 560 : o.x; const p = A(k, 'huepfburg', 150, 60); lkw(k, x0, p.y - 6, 178, { wheel: o.wheel || 0, rot: o.rot || 0 }); if (o.tuch !== 0) k.prop('danach_tuch', { at: { ...p, ppm: 165 }, dx: -20 + x0 - 560, s: 2.05, k: o.tuch || 1 }); burg(k, { sag: o.sag || 0, wob: o.wob || 0 }); };
   S([1, 'bleibt'], 'markt_g', k => {
     const h = .42; k.cam([[0, 960, 610, 1.08], [h, 980, 600, 1.12], [h + .15, 1000, 600, 1.22], [k.d, 1000, 600, 1.3]]); k.shake(h, .7, 34); k.sfx('engine', 0, .7); k.sfx('bigthud', h, 1); k.sfx('boing', h + .05, 1); k.sfx('squeak', h + .5, .7); k.sfx('boing', h + .6, .5);
-    const x = k.kf([[0, -300], [h, 610, 'lin'], [h + .22, 520, 'out'], [h + .45, 570], [h + .65, 555]]), w = k.t < h ? 0 : 5.5 * Math.exp(-(k.t - h) * 1.5);
+    const x = k.kf([[0, -20], [h, 610, 'lin'], [h + .22, 520, 'out'], [h + .45, 570], [h + .65, 555]]), w = k.t < h ? 0 : 5.5 * Math.exp(-(k.t - h) * 1.5);
     imBauch(k, { x, tuch: k.kf([[0, 0], [h, 0], [h + .12, 1.12, 'out'], [h + .35, 1]]), wob: w, wheel: k.t < h ? x / 60 : 10 + k.t * 5 * Math.exp(-(k.t - h) * 2), rot: k.t > h ? Math.sin((k.t - h) * 16) * 3 * Math.exp(-(k.t - h) * 2.6) : 0 });
     k.fx('impact', { x: 830, y: 700, t0: h, s: 3, dur: .4 }); k.fx('burst', { x: 900, y: 560, t0: h, n: 46, v: 900 }); for (let i = 0; i < 4; i++) k.fx('dust', { x: 640 + i * 200, y: 920, t0: h + i * .05, s: 3 });
     if (k.t > h + .8) k.fx('stars', { x: 1059, y: 330, r: 210 });
@@ -94,10 +94,10 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   // 11 Die Buergermeisterin redet zu Ende
   S([2, 'Die', 2], 'markt_e', { blur: 3 }, k => {
-    const e = k.w('Ende'); k.cam([[0, 960, 560, 1.22], [k.d, 975, 545, 1.36]]); const T = k.t < e + .1 ? .35 + .35 * Math.sin(k.t * 17) * Math.sin(k.t * 7 + 1) + .1 : 0;
-    k.actor('m8', { at: [545, 1090, 400], emo: 'tired', yaw: -.3, look: [-.6, .3], arms: 'crossed' }); k.actor('brandt', { at: [1500, 1110, 420], emo: 'deadpan', yaw: [[0, -.5], [e, -.5], [e + .3, .1]], arms: 'crossed' });
-    k.actor('buergermeisterin', { at: [1010, 1130, 460], yaw: [[0, -.2], [.5, .3], [1.1, -.2]], talk: Math.max(0, T), emo: [[0, 'smile'], [e + .1, 'proud']], pitch: [[e, 0], [e + .3, .4], [e + .6, 0]], lean: [[0, 0], [e, 0], [e + .25, 10], [e + .55, 0]],
-      arms: [[0, { L: [.05, .32, 'grip', 0, 'front'], R: [.9, .1, 'open', 0, 'front'] }], [.45, { L: [.05, .32, 'grip', 0, 'front'], R: [.6, -.62, 'pointup', 0, 'front'] }], [.95, { L: [.05, .32, 'grip', 0, 'front'], R: [.95, -.15, 'open', 0, 'front'] }], [e + .05, { L: [.05, .32, 'grip', 0, 'front'], R: [-.35, .45, 'open', 0, 'front'] }]], hold: { L: { p: 'danach_rolle', under: true, len: 330, y: -10 } } });
+    const e = k.w('Ende'); k.cam([[0, 975, 560, 1.2], [k.d, 990, 548, 1.3]]); const T = k.t < e + .1 ? .35 + .35 * Math.sin(k.t * 17) * Math.sin(k.t * 7 + 1) + .1 : 0;
+    k.actor('m8', { at: [530, 1090, 400], emo: 'tired', yaw: -.3, look: [-.6, .3], arms: 'crossed' }); k.actor('brandt', { at: [1505, 1110, 420], emo: 'deadpan', yaw: [[0, -.5], [e, -.5], [e + .3, .1]], arms: 'crossed' });
+    k.actor('buergermeisterin', { at: [955, 1130, 460], yaw: [[0, -.2], [.5, .3], [1.1, -.2]], talk: Math.max(0, T), emo: [[0, 'smile'], [e + .1, 'proud']], pitch: [[e, 0], [e + .3, .4], [e + .6, 0]], lean: [[0, 0], [e, 0], [e + .25, 10], [e + .55, 0]],
+      arms: [[0, { L: [.05, .32, 'grip', 0, 'front'], R: [.78, .2, 'open', 0, 'front'] }], [.45, { L: [.05, .32, 'grip', 0, 'front'], R: [.62, -.5, 'pointup', 0, 'front'] }], [.95, { L: [.05, .32, 'grip', 0, 'front'], R: [.78, .02, 'open', 0, 'front'] }], [e + .05, { L: [.05, .32, 'grip', 0, 'front'], R: [-.35, .45, 'open', 0, 'front'] }]], hold: { L: { p: 'danach_rolle', under: true, len: 330, y: -10 } } });
     k.sfx('paper', 0, .5); 
   });
   // 12 Jule im Beet
@@ -135,7 +135,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   // ---------- Bordstein ----------
   const opaHinten = (k, o = {}) => k.actor('opa', { at: o.at || [1235, 880, 252], free: false, yaw: -.35, crutches: true, emo: 'calm', hold: { R: { p: 'cup' } }, arms: { R: [-.3, .2, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }, ...o });
-  const ps = [[392, 990, 360], [755, 938, 330]];
+  const ps = [[392, 1026, 360], [752, 962, 330]]; // Fuesse auf der Strasse, Po auf der Bordsteinkante
   const paar = (k, d, j) => { jule(k, { at: ps[1], legs: 'sit', seat: 74, yaw: -.45, look: [-.7, 0], arms: { L: [-.15, .72, 'relax', 0, 'front'], R: [.55, .2, 'grip', 0, 'front'] }, ...j }); k.actor('du14', { at: ps[0], legs: 'sit', seat: 74, yaw: .45, look: [.7, 0], arms: 'lap', ...d }); };
   // 17 Das dauert laenger.
   S([6, 'Das'], 'markt_f', { blur: 2 }, k => {
@@ -145,15 +145,15 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   // 18 Du erzaehlst: Flamingo, Laster, Bein
   const ICON = [(c, t) => { c.save(); c.translate(2, 104); c.scale(.46, .46); P.draw(c, 'flamingo', { old: 1, leg: 1 }, t); c.restore(); }, (c, t) => { c.save(); c.translate(4, 62); c.rotate(-.06 + Math.sin(t * 20) * .02); c.scale(.2, .2); P.draw(c, 'truck', {}, t); c.restore(); }, (c, t) => { c.save(); c.translate(-6, 104); c.scale(.3, .3); const R = ICON.R; R.drawChar(c, ICON.sp, { legs: 'oneleg', arms: 'balance', emo: 'joy' }, t); c.restore(); }];
   S(7, 'markt_f', { blur: 2 }, k => {
-    const t1 = .62, t2 = 1.2; k.cam([[0, 710, 580, 1.26], [k.d, 700, 580, 1.32]]); opaHinten(k); ICON.R = k.R; ICON.sp = k.E.cast.du14; [0, t1, t2].forEach(q => k.sfx('pop', q + .04, .7)); k.sfx('laugh', k.w('lacht'), .8);
+    const t1 = .62, t2 = 1.2; k.cam([[0, 800, 610, 1.18], [k.d, 780, 612, 1.23]]); opaHinten(k); ICON.R = k.R; ICON.sp = k.E.cast.du14; [0, t1, t2].forEach(q => k.sfx('pop', q + .04, .7)); k.sfx('laugh', k.w('lacht'), .8);
     paar(k, { emo: [[0, 'joy'], [t1, 'shocked'], [t2, 'laugh']], arms: [[0, { L: [.75, -.5, 'open', 0, 'front'], R: [.3, .1, 'open', 0, 'front'] }], [t1, { L: [1, -.3, 'open', 0, 'front'], R: [.35, .3, 'open', 0, 'front'] }], [t2, { L: [.4, -.85, 'pointup', 0, 'front'], R: [.2, .3, 'open', 0, 'front'] }]], lean: [[0, -4], [t1, 5], [t2, -5]], talk: .3 + .3 * Math.sin(k.t * 19) },
       { emo: [[0, 'happy'], [k.w('lacht') - .05, 'laugh']], lean: [[.4, 0], [.6, 9], [.95, 2], [1.25, 11], [1.6, 4]], tilt: [[.4, 0], [.6, 7], [1, -3], [1.3, 7]], dy: [[.45, 0], [.6, -10], [.75, 0], [.9, -8], [1.05, 0]] });
-    const i = k.t < t1 ? 0 : k.t < t2 ? 1 : 2; k.bubble('', { at: [725, 292], to: [560, 430], t0: [0, t1, t2][i], w: 280, h: 230, draw: (c, w, h, t) => ICON[i](c, t) });
+    const i = k.t < t1 ? 0 : k.t < t2 ? 1 : 2; k.bubble('', { at: [735, 322], to: [560, 466], t0: [0, t1, t2][i], w: 280, h: 230, draw: (c, w, h, t) => ICON[i](c, t) });
   });
   // 19 Opa: zufrieden
   S([7, 'Stellen'], 'markt_f', { blur: 5 }, k => {
     const h = .55; k.cam([[0, 960, 560, 1.12], [k.d, 960, 545, 1.24]]); k.sfx('laugh', .1, .45); k.sfx('tick', h + .3, .4);
-    jule(k, { at: [705, 950, 300], legs: 'sit', seat: 74, yaw: -.45, emo: 'laugh', lean: 4 + 5 * Math.sin(k.t * 7), arms: { L: [-.15, .72, 'relax', 0, 'front'], R: [.55, .2, 'grip', 0, 'front'] } }); k.actor('du14', { at: [405, 995, 325], legs: 'sit', seat: 74, yaw: .45, emo: 'laugh', lean: 4 * Math.sin(k.t * 6 + 1), arms: [[0, 'up'], [.5, { L: [.8, -.3, 'open', 0, 'front'], R: [.4, .2, 'open', 0, 'front'] }], [1, { L: [.6, -.7, 'open', 0, 'front'], R: [.25, .35, 'open', 0, 'front'] }]] });
+    jule(k, { at: [705, 966, 300], legs: 'sit', seat: 74, yaw: -.45, emo: 'laugh', lean: 4 + 5 * Math.sin(k.t * 7), arms: { L: [-.15, .72, 'relax', 0, 'front'], R: [.55, .2, 'grip', 0, 'front'] } }); k.actor('du14', { at: [405, 1024, 325], legs: 'sit', seat: 74, yaw: .45, emo: 'laugh', lean: 4 * Math.sin(k.t * 6 + 1), arms: [[0, 'up'], [.5, { L: [.8, -.3, 'open', 0, 'front'], R: [.4, .2, 'open', 0, 'front'] }], [1, { L: [.6, -.7, 'open', 0, 'front'], R: [.25, .35, 'open', 0, 'front'] }]] });
     k.actor('opa', { at: [1270, 1130, 520], free: false, yaw: [[0, -.35], [h, -.1]], look: [[0, -.8, 0], [h, -.3, .2]], crutches: true, emo: [[0, 'smile'], [h, 'calm']], hold: { R: { p: 'cup' } }, arms: [[0, { R: [-.3, .34, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }], [h, { R: [-.3, .16, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }]] });
   });
 };

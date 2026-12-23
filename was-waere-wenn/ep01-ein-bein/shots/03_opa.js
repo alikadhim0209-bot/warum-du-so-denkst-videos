@@ -103,13 +103,13 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   });
   // 8 Zwei Kruecken
   S(6, 'opazimmer_b', k => {
-    const z = k.w('zwei') - .05; k.cam([[0, 980, 640, 1.42], [z, 1080, 590, 1.5], [k.d, 1090, 590, 1.58]]);
+    const z = k.w('zwei') - .05; k.cam([[0, 960, 640, 1.34], [z, 1050, 610, 1.4], [k.d, 1065, 605, 1.46]]);
     schrank(k, { fall: k.kf([[0, 0], [z + .1, 0], [z + .4, -5, 'in'], [z + .55, -3.4], [z + .7, -4.4]]) }); k.sfx('swish', 0, .5); k.sfx('tock', z + .4, .8); k.sfx('tock', z + .7, .4);
-    k.actor('du5', { at: 'davor', dx: -400, dy: -190, s: .86, yaw: .5, emo: [[0, 'curious'], [z + .45, 'surprised']], look: [1, -.2], arms: [[0, 'down'], [z, { L: [.2, .8, 'relax'], R: [.95, -.12, 'point', 0, 'front'] }]] });
+    k.actor('du5', { at: 'davor', dx: -400, dy: -190, s: .86, yaw: .5, emo: [[0, 'curious'], [z + .45, 'surprised']], look: [1, -.2], arms: [[0, 'down'], [z, { L: [.2, .8, 'relax'], R: [1.05, -.34, 'point', 0, 'front'] }]] });
   });
   // 9 "Die benutzt er auch nicht, sagt er."
   S([6, 'Die'], 'opazimmer_a', k => {
-    const n = k.w('nicht'), s = k.w('sagt'); k.cam([[0, 1030, 640, 1.42], [s - .1, 1040, 640, 1.48], [s + .35, 1200, 610, 1.85], [k.d, 1205, 605, 1.95]]);
+    const n = k.w('nicht'), s = k.w('sagt'); k.cam([[0, 1030, 640, 1.42], [s - .1, 1040, 640, 1.48], [s + .35, 1075, 615, 1.58], [k.d, 1085, 612, 1.64]]);
     k.actor('du5', { at: 'du', dx: -20, s: 1.12, yaw: .5, emo: [[0, 'happy'], [n + .15, 'confused']], look: [.9, -.3], lean: [[0, -6], [.35, 4, 'back'], [n, 4], [n + .3, -3]], arms: [[0, { L: [.3, .8, 'relax'], R: [.85, -.55, 'grip', 0, 'front'] }], [n + .2, { L: [.3, .8, 'relax'], R: [.88, -.3, 'grip', 0, 'front'] }]], hold: { R: { p: 'crutch', worn: 1, y: k.kf([[0, -70], [.3, 4, 'in'], [n, 4], [n + .3, -20]]), rot: 3, s: .92 } } });
     k.actor('opa', { at: 'opa', dx: 50, yaw: [[0, -.2], [.5, -.2], [n - .1, .28], [n + .15, -.28], [n + .4, .28], [s, .1]], emo: [[0, 'deadpan'], [s + .1, 'awkward'], [s + .75, 'smug']], hold: TASSE, look: [[0, -.8, 0], [s, -.8, 0], [s + .25, .9, -.5]], arms: [[0, HALT], [k.w('auch') - .1, { R: HALT.R, L: [.7, -.1, 'palm'] }], [s, HALT]], front: decke({}) });
     k.sfx('tock', .3, .8); k.sfx('swish', n - .1, .4); k.sfx('swish', n + .15, .4); k.sfx('sip', s + .7, .5);
@@ -127,11 +127,11 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   });
   // 11 Geburtstag: Torte, fuenf Kerzen
   S(7, 'garten_a', k => {
-    const g = k.w('Geburtstag'); k.trans('whip', .25); k.mood('froehlich'); k.cam([[0, 960, 600, 1.12], [k.d, 960, 620, 1.27]]);
+    const g = k.w('Geburtstag'); k.trans('whip', .25); k.mood('froehlich'); k.cam([[0, 960, 600, 1.12], [k.d, 960, 635, 1.22]]);
     k.actor('kiga2', { at: 'mitte', dx: -330, yaw: .3, sp: { hat: 'party', hatC: '#4db4ff' }, emo: 'joy', arms: HOCH, s: 1.35, dy: [[0, 0], [.2, -34, 'out'], [.4, 0, 'in'], [.6, -34, 'out'], [.8, 0, 'in'], [1, -34, 'out'], [1.2, 0, 'in']] });
     k.actor('kiga1', { at: 'mitte', dx: 330, yaw: -.3, sp: { hat: 'party', hatC: '#7ee08a' }, emo: 'laugh', arms: HOCH, s: 1.35, dy: [[0, -20], [.12, 0, 'in'], [.32, -34, 'out'], [.52, 0, 'in'], [.72, -34, 'out'], [.92, 0, 'in'], [1.12, -30, 'out'], [1.3, 0, 'in']] });
     k.actor('du5', { at: 'vorne', dy: -50, s: 1.42, sp: { hat: 'party', hatC: '#ff5d73' }, emo: [[0, 'star'], [g - .1, 'surprised']], squash: [[0, 0], [g - .1, .06], [g + .3, 0]], arms: [[0, HOCH], [g - .2, HUCH]], lean: [[0, 0], [g - .3, -5], [g, 5, 'back']] });
-    k.prop('cake', { at: 'vorne', dy: 8, s: 1.3, candles: 5 }); k.fx('burst', { x: 960, y: 500, t0: .1, n: 46, up: 1, v: 900 }); k.sfx('applause', 0, .5); k.sfx('tada', .15, .6);
+    k.prop('table', { at: 'vorne', dy: 125, w: 560, hh: 190, s: 1.1, cloth: '#fff1d6' }); k.prop('cake', { at: 'vorne', dy: -34, s: 1.2, candles: 5 }); k.fx('burst', { x: 960, y: 500, t0: .1, n: 46, up: 1, v: 900 }); k.sfx('applause', 0, .5); k.sfx('tada', .15, .6);
   });
   const PARTY = { hat: 'party', hatC: '#c58bff' };
   // 12 Frau Becker beugt sich runter
@@ -143,14 +143,14 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   });
   // 13 "Uropa!"
   S(8, 'garten_a', { blur: 4 }, k => {
-    const u = k.w('Uropa'); k.cam([[0, 960, 540, 1.12], [u - .1, 960, 540, 1.2], [k.d, 940, 545, 1.32]]);
+    const u = k.w('Uropa'); k.cam([[0, 960, 490, 1.03], [u - .1, 960, 485, 1.09], [k.d, 950, 470, 1.17]]);
     k.actor('opa', { at: [650, 1260, 600], sp: PARTY, yaw: .1, emo: [[0, 'awkward'], [u, 'deadpan']], look: [[0, .9, -.3], [u + .2, .9, -.3], [u + .4, 0, 0]], arms: 'armrest', tilt: [[0, -7], [u, -7], [u + .1, -14], [u + .2, -4], [u + .32, -13], [u + .45, -5]], front: decke({}) });
     k.actor('becker', { at: [1345, 1300, 610], yaw: -.45, lean: [[0, -12], [k.w('bestimmt'), -16], [u, -22]], emo: [[0, 'happy'], [k.w('bestimmt'), 'joy']], tilt: [[0, 0], [.4, -5], [.9, 4], [1.4, -4], [u, 6]], arms: [[0, { L: [.4, .3, 'open', 0, 'front'], R: [-.3, .4, 'open', 0, 'front'] }], [u - .15, { L: [1.05, -.52, 'open', 0, 'front'], R: [-.3, .4, 'open', 0, 'front'] }]], look: [-.8, .2] });
     k.sfx('boing', u + .1, .5); k.sfx('pop', u + .32, .4);
   });
   // 14 "Ich bin sechsundfuenfzig." – Kerze geht aus
   S(9, 'garten_a', { blur: 7 }, k => {
-    const e = k.we('sechsundfünfzig') - .05; k.cam([[0, 975, 500, 1.2], [e, 975, 500, 1.33], [k.d, 975, 500, 1.35]]); k.mood('keine');
+    const e = k.we('sechsundfünfzig') - .05; k.cam([[0, 975, 490, 1.2], [e, 975, 474, 1.3], [k.d, 975, 472, 1.32]]); k.mood('keine');
     const r = k.actor('opa', { at: [940, 1250, 560], sp: PARTY, yaw: 0, emo: 'deadpan', noblink: k.t > e - .3, arms: { L: [.3, .7, 'relax', 0, 'front'], R: [.62, .22, 'grip', 0, 'front'] }, hold: { R: { p: 'opa_muffin', y: -22, s: 1.1, f: k.kf([[0, 1], [e, 1], [e + .06, 1.25], [e + .22, 0, 'in']]), wind: k.kf([[0, 0], [e, 0], [e + .2, .7]]) } }, front: decke({}) });
     if (k.t > e + .18) k.prop('opa_rauch', { at: [r.handR[0] + 18, r.handR[1] - 270, 600], u: k.t - e - .18 });
     k.sfx('hiss', e + .05, .8);
@@ -162,7 +162,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   });
   // 16 Opa nicht.
   S([10, 'Opa'], 'garten_a', { blur: 7 }, k => {
-    k.cam([[0, 975, 500, 1.42], [k.d, 975, 500, 1.42]]);
+    k.cam([[0, 975, 460, 1.36], [k.d, 975, 460, 1.38]]);
     const r = k.actor('opa', { at: [940, 1250, 560], sp: PARTY, yaw: 0, emo: 'deadpan', noidle: 1, noblink: 1, arms: { L: [.3, .7, 'relax', 0, 'front'], R: [.62, .22, 'grip', 0, 'front'] }, hold: { R: { p: 'opa_muffin', y: -22, s: 1.1, f: 0 } }, front: decke({}) });
     const yn = r.head[1] + 30, y = k.kf([[0, 60], [.62, yn, 'lin']]), x = r.head[0] + (k.t < .62 ? Math.sin((.62 - k.t) * 8) * 90 : 0); k.draw(c => { c.translate(x, y); c.rotate(k.t < .62 ? k.t * 6 : .3); shape(c, rr(-26, -14, 52, 28, 4), '#ff5d73', { lw: 7, sh: false }); }); k.sfx('tick', .62, .6);
   });

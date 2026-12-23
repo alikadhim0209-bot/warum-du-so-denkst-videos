@@ -1,9 +1,23 @@
 """Krankenhaus um 1980 (Rueckblende). Ansicht a: Krankensaal mit Metallbetten, Vorhang, hohen Fenstern."""
 from bl import *
+import bl
 from mathutils import Matrix
 
 
 # ---------- Helfer dieses Sets ----------
+_box0, _nb = bl.box, [0]
+
+
+def box(x, y, z, sx, sy, sz, m, bevel=0.02, rot=0, seg=3):
+    """Wie bl.box, aber jede Kiste minimal anders gross: deckungsgleiche Flaechen wuerden sonst schwarz flimmern."""
+    _nb[0] += 1
+    k = (_nb[0] * 5 % 11) * .00016
+    return _box0(x, y, z, sx + (k if sx > .03 else 0), sy + (k if sy > .03 else 0), sz, m, bevel, rot, seg)
+
+
+bl.box = box
+
+
 def place(f, x=0, y=0, z=0, rot=0, s=1.0):
     """f() baut im Ursprung (Vorderseite -y); danach alles gemeinsam verschieben/drehen."""
     old = set(o.name for o in bpy.data.objects)
@@ -138,7 +152,7 @@ def ceiling(w, d, h, c='#fff3dc', trim='#ffffff'):
         setattr(o, a, False)
     box(0, d / 2 - .05, h - .12, w, .1, .12, trim, .03)
     for s in (-1, 1):
-        box(s * (w / 2 - .05), 0, h - .12, .1, d, .12, trim, .03)
+        box(s * (w / 2 - .05), 0, h - .1215, .1, d, .12, trim, .03)
 
 
 def sunpatch(rects, x, power, ang, c='#ffe2a6', slant=0, lim=99):
@@ -237,7 +251,7 @@ def metallbett(offen=False):
     dk, um = mat('#86c0a0', .98, noise=.1, noise_scale=14), mat('#fffaee', .95)
     if offen:
         box(.0, -.46, .43, .99, .98, .2, dk, .085); o = box(.06, .06, .53, .96, .42, .15, um, .07, 7)
-        box(.03, -.02, .57, .97, .3, .11, dk, .05, 7)
+        box(.03, -.02, .578, .97, .3, .11, dk, .05, 7)
     else:
         box(0, -.2, .43, .99, 1.5, .2, dk, .085); box(0, .42, .445, 1.0, .3, .2, um, .085)
     for i in range(2):
@@ -294,7 +308,7 @@ for i in range(8):
 box(.32, B - .1, .14, .72, .07, .04, '#fbf0d0', .01); tube([(.68, B - .1, .2), (.78, B - .06, .2), (.78, B - .06, 0)], .016, '#fbf0d0')
 clock(-.05, B, 2.62, .24, '#7a9a86')
 box(-.05, B - .02, 1.45, .56, .035, .72, mat('#c98746', wood=True), .012); box(-.05, B - .042, 1.49, .48, .01, .64, mat('#e8d9a8'), 0)
-box(-.05, B - .05, 1.72, .07, .006, .28, mat('#d8463c'), .002); box(-.05, B - .05, 1.825, .28, .006, .07, mat('#d8463c'), .002); text('RUHE', -.05, B - .05, 1.6, .13, '#3f6f58', extrude=.002)
+box(-.05, B - .05, 1.72, .07, .006, .28, mat('#d8463c'), .002); box(-.05, B - .0515, 1.825, .28, .006, .07, mat('#d8463c'), .002); text('RUHE', -.05, B - .05, 1.6, .13, '#3f6f58', extrude=.002)
 # Trennvorhang links an Schiene
 tube([(-2.75, B - .02, 2.45), (-2.75, .35, 2.45)], .02, mat('#cfd6e0', .3, .6)); 
 for y in (B - .1, .4):

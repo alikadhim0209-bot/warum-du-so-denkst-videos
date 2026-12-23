@@ -71,7 +71,7 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
   // ================= 1  Mit zehn ... Zeit =================
   S(1, 'kinderzimmer_a', k => {
     const f = k.w('Zeit') - .05; iris(k); k.mood('froehlich'); k.freeze([[f, 99]], { from: [870, 1010] });
-    k.cam([[0, 960, 580, 1.12], [f, 930, 580, 1.25], [k.d, 890, 610, 1.62]]); for (let i = 0; i < 4; i++) k.sfx('bell', .1 + i * .36, .35);
+    k.cam([[0, 960, 580, 1.12], [f, 930, 604, 1.25], [f + .5, 925, 606, 1.27], [k.d, 890, 610, 1.62]]); for (let i = 0; i < 4; i++) k.sfx('bell', .1 + i * .36, .35);
     k.actor('mama', { at: 'tuer', dx: 130, dy: 10, yaw: -.5, emo: 'annoyed', arms: 'pointL', lean: k.wkf([[0, -4], [.4, 5], [.8, -4], [1.2, 5], [1.6, -4]]), talk: k.wkf([[0, .2], [.2, .9], [.4, .2], [.6, .9], [.9, .2], [1.2, .8], [1.5, .3], [1.8, .9]]) });
     k.prop('schule_wecker', { at: 'schreibtisch', dx: -60, dy: k.wkf([[0, -300], [.5, -340], [.9, -300], [1.3, -350], [2, -330]]), rot: k.wkf([[0, -14], [.2, 14], [.4, -14], [.6, 14], [.8, -14], [1, 14], [1.2, -14], [1.4, 14], [1.8, -20]]), s: 1.3 });
     k.actor('du10', { at: 'mitte', dx: -90, dy: 0, s: 1.05, legs: [[0, 'stand'], [f - .08, 'high']], arms: [[0, { L: [.85, .3, 'open'], R: [.24, .95, 'relax'] }], [.5, { L: [.24, .95, 'relax'], R: [.85, .3, 'open'] }], [1, 'shrug'], [f - .1, 'balance'], [f + .7, 'crossed']], emo: [[0, 'scared'], [f, 'surprised'], [f + .5, 'smug']], yaw: [[0, .3], [.5, -.3], [1, .3], [f, 0]], dy: [[f - .3, 0], [f - .12, -26, 'out'], [f + .05, 0, 'in']], sp: { shoes: 'none' }, mid: (c, i) => fuesse(k, k.t < f - .02 ? 'stand' : 'high', 'sock', 'bare')(c, i) });
@@ -103,41 +103,41 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
     k.actor('du10', { at: 'pult', dy: -70, emo: [[0, 'worried'], [.8, 'awkward']], arms: { L: [.3, .6, 'fist', 0, 'front'], R: [-.3, .06, 'grip', 0, 'front'] }, hold: { R: { p: 'schule_stift', rot: 60, s: 1, y: -10 } }, look: [[0, -.6, .8], [.6, .6, .8], [1.1, 0, .9]], tilt: [[0, -7], [1.2, 6]] }); k.fg();
   });
   S([2, 'bei'], 'klasse_b', { blur: 9 }, k => {
-    const q = k.w('drei') - .28; k.cam([[0, 960, 520, 1.12], [k.w('Aufgabe'), 960, 540, 1.15], [k.w('Aufgabe') + .4, 950, 640, 1.5], [k.d, 960, 640, 1.62]]); k.draw(c => { c.fillStyle = col('#c98548'); c.fillRect(-200, -200, 2400, 1500); for (let i = 0; i < 8; i++) line(c, [[-200, 60 + i * 150], [960, 70 + i * 150 + (i % 2) * 18], [2300, 50 + i * 150]], 7, '#b87338'); });
+    const q = k.w('drei') - .28; k.cam([[0, 960, 520, 1.12], [k.w('Aufgabe'), 960, 540, 1.15], [k.w('Aufgabe') + .4, 950, 594, 1.42], [k.d, 960, 594, 1.5]]); k.draw(c => { c.fillStyle = col('#c98548'); c.fillRect(-200, -200, 2400, 1500); for (let i = 0; i < 8; i++) line(c, [[-200, 60 + i * 150], [960, 70 + i * 150 + (i % 2) * 18], [2300, 50 + i * 150]], 7, '#b87338'); });
     k.prop('schule_arbeit', { at: [960, 540, 400], rot: -3, frage: k.p01(q + .05, q + .6, 'lin') });
     const u = k.p01(q + .05, q + .6, 'lin'), hx = u > 0 && u < 1 ? 1140 + Math.sin(u * 5.2) * 48 + u * 24 : 1210, hy = u > 0 && u < 1 ? 640 + u * 100 : 690 + Math.sin(k.t * 7) * 12; k.sfx('swish', q + .05, .5);
     k.draw(c => { c.save(); c.translate(hx, hy); c.save(); c.translate(56, -26); c.rotate(.75); c.scale(1.5, 1.5); P.draw(c, 'schule_stift'); c.restore(); tube(c, [520, 520], [300, 200], [128, 40], 118, DUH, { lw: 11 }); hand(c, 'grip', 82, 6, Math.PI * 1.12, 1, 2.1, HAUT); c.restore(); });
   });
   S([2, 'Ahnung'], 'klasse_b', { blur: 5, off: .3 }, k => {
     k.cam([[0, 960, 480, 1.5], [k.d, 960, 470, 1.62]]); const g = .32; k.sfx('ding', g, .7);
-    k.actor('du10', { at: [960, 1210, 620], emo: [[0, 'scared'], [g, 'smug']], arms: [[0, 'shrug'], [g, { L: [.24, .95, 'relax'], R: [1.02, -.42, 'pointup', 0, 'front'] }]], look: [[0, -.8, 0], [.2, .8, 0], [g, 0, 0]], tilt: [[0, -6], [g - .1, 4], [g + .1, 0]] });
+    k.actor('du10', { at: [960, 1210, 620], emo: [[0, 'scared'], [g, 'smug']], arms: [[0, 'shrug'], [g, { L: [.24, .95, 'relax'], R: [.9, -.72, 'pointup', 0, 'back'] }]], look: [[0, -.8, 0], [.2, .8, 0], [g, 0, 0]], tilt: [[0, -6], [g - .1, 4], [g + .1, 0]] });
     k.fx('mark', { at: [700, 330], ch: '?', t0: .1, dur: g - .1, rot: -14 }); k.fx('mark', { at: [1230, 330], ch: '?', t0: .25, dur: g - .25, rot: 14 });
   });
   // Bein hoch, Buch holen
   S([2, 'Also'], 'klasse_a', k => {
     const f = k.w('Bein') - .1, b = k.w('Mathebuch'); k.freeze([[f, 99]], { from: [800, 1000] }); k.cam([[0, 900, 560, 1.15], [f + .1, 900, 570, 1.2], [b - .2, 1330, 600, 1.45], [k.d, 1340, 590, 1.6]]);
-    lehrer(k, { at: 'tafel', dx: -240, s: 1.12, yaw: .4, emo: 'annoyed', arms: { L: [.24, .95, 'relax'], R: [.42, -.72, 'pointup'] }, talk: k.wkf([[0, .2], [.3, .7], [.6, .2]]) });
+    lehrer(k, { at: 'tafel', dx: -240, s: 1.12, yaw: .4, emo: 'annoyed', arms: { L: [.24, .95, 'relax'], R: [.88, -.5, 'pointup'] }, talk: k.wkf([[0, .2], [.3, .7], [.6, .2]]) });
     k.actor('kind3', { at: [180, 1420, 520], back: true, yaw: .2, arms: 'up', shadow: false }); k.prop('schule_knuell', { at: [k.wkf([[0, 400], [1, 470, 'lin']]), k.wkf([[0, 620], [.5, 400, 'out'], [1, 470, 'in']]), 420] });
     if (k.t < b) k.sfx('hop', 0, .01); k.hopSfx(f + .2, b - .25, 2.8, .6); k.sfx('swish', b - .1, .6); k.sfx('pop', b, .6);
-    k.actor('du10', { at: [[0, 'mitte>rechts@.0'], [f + .2, 'mitte>rechts@.0'], [b - .3, 'mitte>rechts@.86', 'lin']], dx: -150, s: 1.12, legs: [[0, 'stand'], [f - .1, 'high'], [f + .25, 'hop'], [b - .25, 'high']], freq: 2.8, yaw: [[f, 0], [f + .3, .8], [b + .1, .8], [b + .35, 0]], arms: [[0, 'down'], [f - .1, 'balance'], [b - .3, 'reach'], [b, { L: [.24, .95, 'relax'], R: [.42, -.55, 'grip', 0, 'front'] }]], hold: [[0, null], [b - .02, { R: { p: 'schule_mathe', y: -46, s: 1.15 } }]], emo: [[0, 'determined'], [f + .1, 'smile'], [b, 'joy']], lean: [[b - .5, 0], [b - .2, 26], [b, 20], [b + .2, 0]] });
+    k.actor('du10', { at: [[0, 'mitte>rechts@.0'], [f + .2, 'mitte>rechts@.0'], [b - .3, 'mitte>rechts@.86', 'lin']], dx: -150, s: 1.12, legs: [[0, 'stand'], [f - .1, 'high'], [f + .25, 'hop'], [b - .25, 'high']], freq: 2.8, yaw: [[f, 0], [f + .3, .8], [b + .1, .8], [b + .35, 0]], arms: [[0, 'down'], [f - .1, 'balance'], [b - .3, 'reach'], [b, { L: [.24, .95, 'relax'], R: [1.02, -.1, 'grip', 0, 'front'] }]], hold: [[0, null], [b - .02, { R: { p: 'schule_mathe', y: -46, s: 1.15 } }]], emo: [[0, 'determined'], [f + .1, 'smile'], [b, 'joy']], lean: [[b - .5, 0], [b - .2, 26], [b, 20], [b + .2, 0]] });
   });
   // Lesen – Seiten fliegen
   const blatt = (k, rate) => (k.t * rate) % 1;
   const lesen = (k, o) => k.actor('du10', { legs: 'oneleg', arms: { L: [-.02, .5, 'grip', 0, 'front'], R: [-.02, .5, 'grip', 0, 'front'] }, hold: { L: { p: 'schule_buch', x: 55, y: -10, s: 1.1, f: blatt(k, o.rate || 3), dicke: o.dicke || 0 } }, ...o });
   const zaehler = (k, a, b, t1, pos) => { const n = Math.round(a + (b - a) * clamp(k.t / t1)); k.text('SEITE ' + n, { at: pos || [1560, 170], size: 96, color: '#ffd23e', rot: 4, style: 'none' }); };
   S([2, 'und'], 'klasse_a', { blur: 3 }, k => {
-    k.freeze(true); k.mood('schleich'); k.cam([[0, 960, 600, 1.4], [k.d, 960, 580, 1.56]]); lehrer(k, { at: 'tafel', dx: -150, s: 1.12, yaw: .4, emo: 'annoyed', arms: { L: [.24, .95, 'relax'], R: [.42, -.72, 'pointup'] }, talk: .5 }); k.prop('schule_knuell', { at: [1370, 640, 420] });
+    k.freeze(true); k.mood('schleich'); k.cam([[0, 960, 600, 1.4], [k.d, 960, 580, 1.56]]); lehrer(k, { at: 'tafel', dx: -150, s: 1.12, yaw: .4, emo: 'annoyed', arms: { L: [.24, .95, 'relax'], R: [.88, -.5, 'pointup'] }, talk: .5 }); k.prop('schule_knuell', { at: [1370, 640, 420] });
     lesen(k, { at: [960, 1050, 470], rate: 2.6, dicke: .1, emo: 'curious', look: [Math.sin(k.t * 9) * .9, .8], pitch: .25 }); for (let i = 0; i < 4; i++) k.sfx('paper', i * .38, .5); zaehler(k, 1, 38, k.d, [1500, 200]);
   });
   // Komplett: Zeitraffer in Posen (sitzen verboten)
   S([2, 'Komplett'], 'klasse_a', k => {
     k.freeze(true); const T = k.d / 3, i = Math.min(2, Math.floor(k.t / T)); const c = [[760, 590, 1.5], [1230, 600, 1.45], [520, 640, 1.45]]; k.cam([[0, ...c[0]], [T - .001, 770, 580, 1.56], [T, ...c[1], 'hold'], [2 * T - .001, 1240, 590, 1.5], [2 * T, ...c[2], 'hold'], [k.d, 530, 630, 1.52]]); for (let j = 0; j < 3; j++) { k.sfx('pop', j * T, .6); k.sfx('paper', j * T + .1, .6); }
-    lehrer(k, { at: 'tafel', dx: -60, dy: 40, s: 1.25, yaw: .4, emo: 'annoyed', arms: { L: [.24, .95, 'relax'], R: [.42, -.72, 'pointup'] }, talk: .5 });
+    lehrer(k, { at: 'tafel', dx: -60, dy: 40, s: 1.25, yaw: .4, emo: 'annoyed', arms: { L: [.24, .95, 'relax'], R: [.88, -.5, 'pointup'] }, talk: .5 });
     k.actor('kind2', { at: [1370, 985, 345], yaw: -.4, emo: 'think', arms: 'think', s: 1.05 });
     if (i === 0) lesen(k, { at: [920, 900, 300], s: 1.05, lean: -13, rate: 3, dicke: .3, emo: 'think', yaw: .3, look: [.2, .8] });       // lehnt an der Lehrerin
     if (i === 1) lesen(k, { at: [1130, 1000, 350], s: 1.05, legs: 'high', rate: 3, dicke: .55, emo: 'tired', yaw: -.3, tilt: -12, look: [0, .8] });
     if (i === 2) { k.actor('kind3', { at: [760, 985, 345], yaw: -.4, emo: 'curious', arms: 'crossed' }); lesen(k, { at: [420, 1000, 350], s: 1.05, rate: 3, dicke: .75, emo: 'tired', lean: 10, tilt: 14, yaw: .3, look: [0, .8] }); }
-    const n = Math.round([52, 96, 141][i] + (k.t % T) / T * 30); k.text('SEITE ' + n, { at: [1560, 170], size: 96, color: '#ffd23e', rot: 4, style: 'none' });
+    const n = Math.round([52, 96, 141][i] + (k.t % T) / T * 30); k.text('SEITE ' + n, { at: [1650, 170], size: 96, color: '#ffd23e', rot: 4, style: 'none' });
   });
   S([2, 'Alle'], 'klasse_a', { blur: 6 }, k => {
     k.freeze(true); const z = k.w('Seiten') + .15; k.cam([[0, 960, 540, 1.3], [k.d, 960, 520, 1.5]]);
@@ -148,7 +148,7 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
   });
   // Drei minus
   S(3, 'klasse_b', k => {
-    const g = k.w('Drei'); k.mood('froehlich'); k.cam([[0, 960, 520, 1.12], [g, 960, 540, 1.25], [g + .3, 1010, 520, 1.4], [k.d, 1010, 520, 1.46]]); k.sfx('suspense_hit', g, .6); k.sfx('swish', .1, .5); k.shake(g, .3, 14); klasse(k);
+    const g = k.w('Drei'); k.mood('froehlich'); k.cam([[0, 960, 520, 1.12], [g, 960, 540, 1.25], [g + .3, 1050, 530, 1.3], [k.d, 1055, 530, 1.34]]); k.sfx('suspense_hit', g, .6); k.sfx('swish', .1, .5); k.shake(g, .3, 14); klasse(k);
     k.actor('du10', { at: 'pult', dx: -190, dy: -90, emo: [[0, 'proud'], [.5, 'star'], [g + .2, 'surprised'], [g + .8, 'deadpan']], arms: [[0, 'hips'], [g, 'down']], yaw: [[0, 0], [g, .35]], look: [[0, .5, 0], [g, .8, .2]] }); k.fg();
     lehrer(k, { at: [1610, 1290, 520], yaw: -.7, emo: 'neutral', arms: { L: [.95, .1, 'grip', 0, 'front'], R: [-.02, .74, 'fist', 0, 'mid', 1] }, dx: [[0, 360], [.4, 0, 'out']], hold: { L: { p: 'schule_note', s: .8, x: -24, y: -110, rot: [[g, 3], [g + .1, -5], [g + .3, 3]], g: k.t > g - .05 ? 1 + .8 * (1 - k.p01(g - .05, g + .15, 'out')) : 0 } } });
   });
@@ -232,16 +232,16 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
     k.prop('schule_lineal', { at: [800, MY + 6, 560], s: 1.3 });
   });
   S(9, 'flur_b', { blur: 2 }, k => {
-    const s = k.w('Seit') - .1; k.cam([[0, 1180, 580, 1.2], [s, 1180, 580, 1.25], [s + .3, 1280, 590, 1.45], [k.d, 1285, 590, 1.5]]); marke(k, 1, MY); k.sfx('gasp', 0, .4);
+    const s = k.w('Seit') - .1; k.cam([[0, 1115, 580, 1.17], [s, 1110, 580, 1.2], [s + .3, 1105, 585, 1.27], [k.d, 1105, 585, 1.31]]); marke(k, 1, MY); k.sfx('gasp', 0, .4);
     k.actor('du10', { at: [640, 1400, 750], yaw: [[0, .1], [s, .5]], look: [[0, 0, 0], [s, .8, 0]], emo: [[0, 'smile'], [s, 'awkward']], arms: 'behind' });
     k.actor('jule10', { at: [1390, 1330, 750], yaw: -.35, emo: [[0, 'surprised'], [s, 'curious'], [k.w('denn'), 'confused']], arms: [[0, { L: [.8, -.4, 'grip', 0, 'front'], R: [.6, -.3, 'open'] }], [s, 'hips']], hold: { L: { p: 'schule_stift', rot: 80, s: 1.1 } }, look: [-.7, 0], lean: [[s, 0], [s + .2, -7]], dy: [[0, 0], [.2, -24, 'out'], [.4, 0, 'in']] });
   });
   S(10, 'flur_b', { blur: 5 }, k => {
-    const f = k.w('Freitag'); k.cam([[0, 760, 600, 1.42], [k.d, 755, 600, 1.54]]); marke(k, 1, MY); k.sfx('tick', k.we('Freitag') + .2, .5);
+    const f = k.w('Freitag'); k.cam([[0, 760, 575, 1.34], [k.d, 755, 578, 1.44]]); marke(k, 1, MY); k.sfx('tick', k.we('Freitag') + .2, .5);
     k.actor('du10', { at: [660, 1400, 750], yaw: .15, emo: 'deadpan', look: [[0, .7, 0], [f, 0, 0]], arms: 'behind' });
   });
   S(11, 'flur_b', { blur: 3 }, k => {
-    const z = k.w('Du') - .2; k.cam([[0, 1000, 600, 1.08], [z, 1000, 600, 1.12], [z + .5, 860, 590, 1.4], [k.d, 850, 590, 1.48]]); k.sfx('laugh', 0, .8);
+    const z = k.w('Du') - .2; k.cam([[0, 1000, 600, 1.08], [z, 1000, 600, 1.12], [z + .5, 890, 580, 1.32], [k.d, 885, 580, 1.38]]); k.sfx('laugh', 0, .8);
     const b = f => Math.abs(Math.sin(k.t * f)) * -14;
     k.actor('jule10', { at: [1360, 1370, 740], yaw: -.2, emo: 'laugh', arms: { L: [-.3, .5, 'open', 0, 'front'], R: [-.2, .6, 'open', 0, 'front'] }, lean: Math.sin(k.t * 9) * 5, tilt: Math.sin(k.t * 7) * 6, dy: b(11) });
     k.actor('du10', { at: [680, 1390, 740], yaw: [[z, .2], [z + .4, 0]], emo: [[0, 'laugh'], [z, 'smile'], [z + .5, 'sad']], arms: [[0, { L: [-.2, .6, 'open', 0, 'front'], R: [-.3, .5, 'open', 0, 'front'] }], [z, 'down']], lean: [[0, -4], [.3, 5], [.6, -4], [.9, 4], [z, 0]], look: [[z, 0, 0], [z + .2, .7, 0], [z + .8, .2, .9]], dy: k.t < z ? b(12) : 0 });
@@ -254,10 +254,10 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
   const still = k => { k.prop('schule_uhr', { at: [865, 330, 270], h: 8, m: 40, sek: 22 }); k.prop('schule_flieger', { at: [700, 520, 330], rot: -16 }); }; // steht!
   S(12, 'kinderzimmer_b', NACHT, k => {
     k.trans('fade', .5); k.mood('ruhig'); k.sfx('squeak', .7, .25); k.sfx('squeak', 1.5, .2); k.cam([[0, 940, 560, 1.5], [k.d, 1000, 545, 1.95]]);
-    still(k); const X = k.kf([[0, -190], [.3, -190], [1.9, -10, 'out']]); opaFlur(k, { dx: X, wheel: X / 60, yaw: [[0, .8], [1.8, .8], [2.2, .1]], emo: [[0, 'neutral'], [2, 'curious']], look: [[0, .3, 0], [1.6, -.6, .3]] });
+    still(k); const X = k.kf([[0, -190], [.3, -190], [1.9, -10, 'out']]); opaFlur(k, { dx: X, wheel: X / 60, yaw: [[0, .8], [1.8, .8], [2.2, .34]], emo: [[0, 'neutral'], [2, 'curious']], look: [[0, .3, 0], [1.6, .3, 0], [2, -.9, .3]] });
   });
   S([12, 'Du'], 'kinderzimmer_b', NACHT, k => {
-    k.cam([[0, 960, 560, 1.06], [2.2, 960, 570, 1.12], [2.6, 830, 580, 1.34], [k.d, 830, 580, 1.42]]); still(k); opaFlur(k, { dx: 10, yaw: -.2, emo: 'neutral', look: [-.8, .3] });
+    k.cam([[0, 960, 560, 1.06], [2.2, 960, 575, 1.12], [2.6, 830, 640, 1.32], [k.d, 830, 650, 1.4]]); still(k); opaFlur(k, { dx: 10, yaw: -.2, emo: 'neutral', look: [-.8, .3] });
     k.actor('du10', { at: 'mitte', dx: -330, s: 1.1, legs: 'oneleg', yaw: .35, look: [.9, -.5], emo: [[0, 'neutral'], [k.w('Nur'), 'tired']], arms: [[0, 'behind'], [k.w('Nur'), 'shrug'], [k.w('Aus') - .1, 'hipL']], sp: { top: '#5a6fc0', top2: '#8fa3e6', pants: '#5a6fc0', shoes: '#ffffff', outfit: 'tshirt', pattern: 'stripes' } });
   });
   S(13, 'kinderzimmer_b', { ...NACHT, blur: 1 }, k => {

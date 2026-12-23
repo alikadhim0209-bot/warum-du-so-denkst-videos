@@ -2,7 +2,15 @@
 const M = require('./_markt'); const CAST = require('../cast.js');
 module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK, drawChar, HAIR }) => {
   M.init({ P, shape, line, rr, ell, poly, smooth, tube, col, shade, INK });
-  const hinter = c => HAIR.wirbel.front(c, CAST.du14, 0, 0); // Haarschopf in der Rueckansicht
+  const HINTERKOPF = c => { // Wuschelkopf von hinten (Rig zeichnet nur eine Kugel)
+    c.beginPath(); c.arc(0, 0, 150, 0, 7); c.fillStyle = '#dfa67c'; c.fill(); // Nacken, kurze Seiten, wuscheliger Schopf
+    for (const d of [-1, 1]) shape(c, ell(d * 158, 14, 27, 40, d * .16), '#e9b48a', { shW: 12 });
+    shape(c, ell(0, 0, 150), '#e3ab80', { shW: 40 });
+    shape(c, k => { k.moveTo(-150, -20); k.quadraticCurveTo(-140, 62, -96, 76); k.quadraticCurveTo(-48, 98, 0, 88); k.quadraticCurveTo(48, 98, 96, 76); k.quadraticCurveTo(140, 62, 150, -20); k.quadraticCurveTo(0, -120, -150, -20); }, '#562a14', { shW: 20 });
+    shape(c, k => { k.moveTo(-140, -10); k.bezierCurveTo(-184, -50, -178, -110, -146, -118); k.bezierCurveTo(-150, -178, -104, -194, -78, -180); k.bezierCurveTo(-60, -230, 0, -232, 16, -204); k.bezierCurveTo(48, -238, 104, -220, 108, -182); k.bezierCurveTo(152, -184, 172, -136, 154, -108); k.bezierCurveTo(184, -78, 172, -26, 140, -8); k.bezierCurveTo(134, 30, 104, 40, 84, 18); k.bezierCurveTo(70, 56, 30, 60, 12, 30); k.bezierCurveTo(-6, 62, -48, 58, -58, 22); k.bezierCurveTo(-84, 46, -128, 34, -140, -10); }, '#7a3b1e', { shW: 30 });
+    for (const q of [[[-108, -150], [-128, -90], [-104, -40]], [[-50, -186], [-74, -110], [-48, -40]], [[20, -190], [-2, -120], [16, -34]], [[78, -176], [92, -104], [70, -36]], [[130, -120], [136, -74], [118, -36]]]) line(c, q, 7, '#4a2412'); };
+  const hinter = HINTERKOPF;
+  const JUBEL = { L: [.95, -.5, 'open'], R: [.95, -.5, 'open'], wob: .14, wf: 9 }; // Arme hoch, Gesicht frei (Kinderfiguren)
   const TS = 1.9; // Laster in echter Groesse (2,5 m breit)
   // ---------- eigene Requisiten ----------
   P.reg('stadtfest_kiste', (c) => { shape(c, rr(-62, -66, 124, 66, 8), '#ffd23e', { lw: 8, shW: 16 }); for (let i = 0; i < 4; i++) { shape(c, rr(-50 + i * 27, -100, 18, 42, 7), ['#3fae6a', '#ff8a3a'][i % 2], { lw: 6, sh: false }); shape(c, rr(-47 + i * 27, -110, 12, 12, 3), '#e8453c', { lw: 5, sh: false }); } shape(c, rr(-62, -66, 124, 66, 8), '#ffd23e', { lw: 8, shW: 16 }); shape(c, rr(-24, -50, 48, 16, 8), '#8a5a1a', { lw: 6, sh: false }); });
@@ -32,8 +40,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     if (o.truck) laster(k, o.truck, { amp: 2.5 });
     M.band(k, 'buehne', { gap: 1.15 }); lichter(k); k.fx('notes', { x: 350, y: 560, n: 5 });
     const h = (i, a) => -Math.abs(Math.sin(k.wt * 5.2 + i)) * a;
-    [['m3', 'hinten1', -90], ['m8', 'hinten1', 10], ['m13', 'hinten3', -70], ['buergermeisterin', 'hinten1', 110], ['m5', 'hinten2', 40], ['karussell', 'hinten2', 160], ['m16', 'hinten2', -60]].forEach(([n, a, dx], i) => k.actor(n, { at: a, dx, dy: h(i, 7), yaw: i % 2 ? .3 : -.4, emo: ['joy', 'laugh', 'happy'][i % 3], arms: ['cheer', 'down', 'wave', 'hips'][i % 4] }));
-    [['m2', 'links', -250], ['m7', 'links', -110], ['zwilling1', 'links', 30], ['zwilling2', 'links', 130], ['brandt', 'rechts', 40], ['m10', 'rechts', 190], ['m21', 'rechts', -110], ['m12', 'rechts', 320]].forEach(([n, a, dx], i) => k.actor(n, { at: a, dx, dy: -60 + (i % 2) * 34 + h(i + 3, 12), shadow: true, yaw: i < 4 ? .35 : -.35, emo: ['laugh', 'joy', 'happy', 'joy'][i % 4], arms: ['eat', 'cheer', 'wave', 'cheer', 'hips', 'thumb', 'down'][i % 7], hold: i === 1 ? { R: 'balloon' } : i === 5 ? { L: { p: 'balloon', color: '#4db4ff' } } : null }));
+    [['m3', 'hinten1', -90], ['m8', 'hinten1', 10], ['m13', 'hinten3', -70], ['buergermeisterin', 'hinten1', 110], ['m5', 'hinten2', 40], ['karussell', 'hinten2', 160], ['m16', 'hinten1', -190]].forEach(([n, a, dx], i) => k.actor(n, { at: a, dx, dy: h(i, 7), yaw: i % 2 ? .3 : -.4, emo: ['joy', 'laugh', 'happy'][i % 3], arms: ['cheer', 'down', 'wave', 'hips'][i % 4] }));
+    [['m2', 'links', -250], ['m7', 'links', -110], ['zwilling1', 'links', 30], ['zwilling2', 'links', 130], ['brandt', 'rechts', 40], ['m10', 'rechts', 190], ['m21', 'rechts', -110], ['m12', 'rechts', 320]].forEach(([n, a, dx], i) => k.actor(n, { at: a, dx, dy: -60 + (i % 2) * 34 + h(i + 3, 12), shadow: true, yaw: i < 4 ? .35 : -.35, emo: ['laugh', 'joy', 'happy', 'joy'][i % 4], arms: ['eat', 'cheer', 'wave', JUBEL, 'hips', 'thumb', 'down'][i % 7], hold: i === 1 ? { R: 'balloon' } : i === 5 ? { L: { p: 'balloon', color: '#4db4ff' } } : null }));
   };
   const cR = (k) => k.plate.anchors || {};
   const OP = 'opa>mitte@.4';
@@ -47,7 +55,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     const H = [0, 1, 2, 3, 4].map(i => ({ i, a: w + i * 1.2566 })).sort((p, q) => Math.sin(p.a) - Math.sin(q.a));
     const reiter = ['zwilling1', 'kind2', 'zwilling2', 'kind3', 'kind1'], kf = ['#ffffff', '#f7c98a', '#c9a6ff', '#ffb0c8', '#9fdcf0'], mf = ['#ff8fb1', '#a8442f', '#5a4b8c', '#e8453c', '#2f5aa8'];
     const pferd = h => { const s = Math.sin(h.a), x = Math.cos(h.a) * R, y = s * 72, q = .78 + .3 * (s + 1) / 2, b = Math.sin(tm * 4 + h.i * 2) * 26, d = s >= 0 ? -1 : 1; c.save(); c.translate(x, y); c.scale(q, q); line(c, [[0, 0], [0, -720 / q]], 22); line(c, [[0, 0], [0, -720 / q]], 10, '#ffd968'); c.translate(0, -130 + b); c.save(); c.scale(d * 1.15, 1.15); P.draw(c, 'stadtfest_pferd', { color: kf[h.i], maehne: mf[h.i] }, 0); c.restore();
-      c.save(); c.translate(0, 74); c.scale(.62, .62); drawChar(c, CAST[reiter[h.i]], { emo: ['laugh', 'joy', 'star'][h.i % 3], arms: h.i % 2 ? 'cheer' : { L: [-.2, .5, 'grip', 0, 'front'], R: [.42, -.9, 'open'] }, legs: 'sit', seat: 210, dangle: true, yaw: d * .45, lean: d * 5, tilt: Math.sin(tm * 4 + h.i) * 6 }, tm + h.i); c.restore(); c.restore(); };
+      c.save(); c.translate(0, 74); c.scale(.62, .62); drawChar(c, CAST[reiter[h.i]], { emo: ['laugh', 'joy', 'star'][h.i % 3], arms: h.i % 2 ? JUBEL : { L: [-.2, .5, 'grip', 0, 'front'], R: [.42, -.9, 'open'] }, legs: 'sit', seat: 210, dangle: true, yaw: d * .45, lean: d * 5, tilt: Math.sin(tm * 4 + h.i) * 6 }, tm + h.i); c.restore(); c.restore(); };
     H.filter(h => Math.sin(h.a) < 0).forEach(pferd);
     shape(c, rr(-105, -720, 210, 730, 10), '#e8453c', { shW: 40 }); for (let i = -1; i < 4; i++) { const u = ((i / 4 + tm * .28) % 1 + 1) % 1; shape(c, rr(-98 + u * 160, -640, 34, 560, 16), '#bfe6ff', { lw: 7, shW: 10 }); }
     H.filter(h => Math.sin(h.a) >= 0).forEach(pferd);
@@ -57,11 +65,11 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
 
   // ================= Das Fest =================
   S(1, 'markt_d', k => { // Trommelwirbel
-    k.trans('white', .25); k.mood('kapelle'); k.cam([[0, 990, 545, 2.2], [k.d, 1000, 540, 1.95]]); M.band(k, 'buehne', { gap: 1.05 }); k.fx('notes', { x: 1000, y: 420, n: 6 }); k.fx('burst', { x: 1000, y: 330, t0: .05, n: 60, v: 520, dur: 2 }); k.sfx('tada', .05, .7);
+    k.trans('white', .25); k.mood('kapelle'); k.cam([[0, 1243, 520, 2.2], [k.d, 1243, 520, 1.95]]); M.band(k, 'buehne', { gap: 1.05 }); k.fx('notes', { x: 1000, y: 420, n: 6 }); k.fx('burst', { x: 1243, y: 300, t0: .05, n: 60, v: 520, dur: 2 }); k.sfx('tada', .05, .7);
   });
   S([2, 'Samstag'], 'markt_a', k => {
     k.trans('whip', .2); k.cam([[0, 960, 560, 1.0], [k.d, 950, 610, 1.13]]); fest(k); duo(k, { du: { arms: 'cheer', emo: 'joy' } }); k.fx('confetti', { n: 45 }); k.sfx('applause', .1, .5); k.sfx('laugh', .8, .4);
-    k.prop('pigeon', { at: [[0, [300, 420, 260]], [k.d, [1500, 250, 260], 'lin']], fly: 1 });
+    k.prop('pigeon', { at: [[0, [560, 250, 230]], [k.d, [1560, 150, 230], 'lin']], fly: 1 });
   });
   // Bergstrasse: Ball kullert herunter (Vorahnung)
   S([2, 'Die'], 'markt_b', k => {
@@ -72,8 +80,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // Kapelle mit Taenzern
   S([2, 'unten'], 'markt_d', k => {
-    k.trans('whip', .18); k.cam([[0, 990, 560, 1.32], [k.d, 1000, 555, 1.45]]); M.band(k, 'buehne', { gap: 1.15 }); k.fx('notes', { x: 780, y: 480, n: 5 }); k.fx('notes', { x: 1230, y: 480, n: 4, color: '#ff9ec2' });
-    [['m4', 560], ['m11', 800], ['m14', 1240], ['m19', 1470]].forEach(([n, x], i) => k.actor(n, { at: [x, 1235, 345], back: true, dy: -Math.abs(Math.sin(k.t * 5.2 + i)) * 26, arms: i % 2 ? 'cheer' : 'wave', tilt: Math.sin(k.t * 5.2 + i) * 9 }));
+    k.trans('whip', .18); k.cam([[0, 1200, 560, 1.32], [k.d, 1225, 555, 1.45]]); M.band(k, 'buehne', { gap: 1.15 }); k.fx('notes', { x: 960, y: 480, n: 5 }); k.fx('notes', { x: 1530, y: 480, n: 4, color: '#ff9ec2' });
+    [['m4', 730], ['m11', 975], ['m14', 1430], ['m19', 1690]].forEach(([n, x], i) => k.actor(n, { at: [x, 1255, 345], back: true, dy: -Math.abs(Math.sin(k.t * 5.2 + i)) * 26, arms: i % 2 ? 'cheer' : 'wave', tilt: Math.sin(k.t * 5.2 + i) * 9 }));
   });
   S([2, 'daneben'], 'markt_a', { blur: 7 }, k => {
     k.trans('whip', .18); k.cam([[0, 960, 540, 1.0], [k.d, 960, 545, 1.1]]); karussell(k, 960, 930, .84, k.t + 1); k.sfx('ding', .3, .4); k.sfx('laugh', .8, .45); k.sfx('bell', 1.5, .3);
@@ -84,14 +92,14 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.prop('markt_huepfburg', { at: { x: H.x, y: H.y, ppm: H.ppm }, s: 1.75, wob: .5, shadow: 760 });
     const y = H.y + 170, seil = [H.x - 640, H.x + 640]; k.draw(c => { for (let x = seil[0]; x < seil[1] - 10; x += 320) line(c, [[x, y - 120], [x + 160, y - 62], [x + 320, y - 120]], 17); for (let x = seil[0]; x < seil[1] - 10; x += 320) line(c, [[x, y - 120], [x + 160, y - 62], [x + 320, y - 120]], 8, '#ff5d73'); for (let x = seil[0]; x <= seil[1]; x += 320) { shape(c, rr(x - 9, y - 140, 18, 140, 6), '#ffd23e', { lw: 7, shW: 8 }); shape(c, ell(x, y - 146, 15), '#ffe9a0', { lw: 6, sh: false }); } });
     const wa = k.w('macht'); k.prop('stadtfest_schild', { at: [H.x - 150, y + 40, 330], dy: 0, a: k.kf([[0, 0], [d - .15, 0], [d, .16], [d + .2, -.12], [d + .4, .08], [d + .6, 0]]), s: 1.0 });
-    k.actor('zwilling1', { at: [H.x + 130, y + 90, 300], yaw: [[0, -.2], [d, -.6]], emo: [[0, 'star'], [d, 'sad']], arms: [[0, 'cheer'], [d, 'down']], dy: k.t < d ? -Math.abs(Math.sin(k.t * 7)) * 36 : 0, crouch: [[d, 0], [d + .3, .2]] }); k.actor('zwilling2', { at: [H.x + 340, y + 95, 300], yaw: -.4, emo: [[0, 'star'], [d + .15, 'annoyed']], arms: [[0, 'cheer'], [d + .15, 'crossed']], dy: k.t < d + .15 ? -Math.abs(Math.sin(k.t * 7 + 1)) * 36 : 0 });
+    k.actor('zwilling1', { at: [H.x + 152, y + 90, 300], yaw: [[0, -.2], [d, -.6]], emo: [[0, 'star'], [d, 'sad']], arms: [[0, JUBEL], [d, 'down']], dy: k.t < d ? -Math.abs(Math.sin(k.t * 7)) * 36 : 0, crouch: [[d, 0], [d + .3, .2]] }); k.actor('zwilling2', { at: [H.x + 375, y + 95, 300], yaw: -.4, emo: [[0, 'star'], [d + .15, 'annoyed']], arms: [[0, JUBEL], [d + .15, 'crossed']], dy: k.t < d + .15 ? -Math.abs(Math.sin(k.t * 7 + 1)) * 36 : 0 });
     k.sfx('boing', .3, .4); k.sfx('boing', .9, .4); k.sfx('creak', d, .5); k.sfx('aww', d + .2, .5);
   });
   // Jule vorne mit Zuckerwatte
   S([2, 'Jule'], 'markt_d', { blur: 3 }, k => {
     const i = k.w('isst'); k.cam([[0, 960, 620, 1.12], [i, 1010, 560, 1.32], [k.d, 1030, 550, 1.42]]); M.band(k, 'buehne', { gap: 1.15 });
-    k.actor('du14', { at: 'mitte', dx: -330, dy: 130, s: 1.4, yaw: [[0, .1], [i, .55]], emo: [[0, 'happy'], [i + .5, 'joy']], arms: 'hips', dy: 130 });
-    k.actor('jule14', { at: 'jule', dx: 30, dy: 110, s: 1.42, yaw: -.12, emo: [[0, 'love'], [i, 'joy'], [i + .55, 'happy']], tilt: [[0, 0], [i, 8], [i + .4, -4], [k.d, 3]], arms: [[0, { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.95, .12, 'grip', 0, 'front'] }], [i - .05, { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.2, .2, 'grip', 0, 'front'] }], [i + .5, { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.95, .12, 'grip', 0, 'front'] }]], hold: { R: { p: 'markt_zuckerwatte', s: 1.35, y: -40, rot: [[0, 10], [i, -16], [i + .5, 8]] } }, overHead: c => { if (k.t > i + .5) for (const [x, y, r] of [[-22, 84, 16], [4, 92, 18], [28, 82, 13]]) shape(c, ell(x, y, r), '#ff9ed0', { lw: 5, sh: false }); } });
+    k.actor('du14', { at: 'mitte', dx: -425, s: 1.4, yaw: [[0, .1], [i, .55]], emo: [[0, 'happy'], [i + .5, 'joy']], arms: 'hips', dy: 130 });
+    k.actor('jule14', { at: 'jule', dx: 30, dy: 110, s: 1.42, yaw: -.12, emo: [[0, 'love'], [i, 'joy'], [i + .55, 'happy']], tilt: [[0, 0], [i, 8], [i + .4, -4], [k.d, 3]], arms: [[0, { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.95, .12, 'grip', 0, 'front'] }], [i - .05, { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.1, .34, 'grip', 0, 'front'] }], [i + .5, { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.95, .12, 'grip', 0, 'front'] }]], hold: { R: { p: 'markt_zuckerwatte', s: 1.35, y: -40, rot: [[0, 10], [i, -16], [i + .5, 8]] } }, overHead: c => { if (k.t > i + .5) for (const [x, y, r] of [[-22, 84, 16], [4, 92, 18], [28, 82, 13]]) shape(c, ell(x, y, r), '#ff9ed0', { lw: 5, sh: false }); } });
     k.sfx('munch', i + .1, .7); k.sfx('munch', i + .5, .4);
   });
 
@@ -108,35 +116,37 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     for (let i = 0; i < 4; i++) { const u = clamp((k.t - .1 - i * .22) / .9); if (u > 0 && u < 1) k.draw(c => { const x = 1720 - u * 540, y = 330 + i * 60 + Math.sin(u * 9 + i) * 40; c.translate(x, y); c.scale(1.9, 1.9); c.globalAlpha = Math.min(1, (1 - u) * 5); shape(c, ell(0, 0, 17, 13, -.4), '#ffd23e', { lw: 6, sh: false }); line(c, [[15, -4], [15, -58], [38, -46]], 9); }); } k.sfx('honk', .5, .2);
   });
   S(4, 'markt_c', { amb: SCH, blur: 7 }, k => {
-    const z = k.w('Augen') - .1; k.cam([[0, 960, 500, 1.02], [z, 960, 490, 1.14], [k.d, 965, 480, 1.22]]);
-    const o = opaC(k, { at: [940, 1460, 880], yaw: -.12, emo: [[0, 'annoyed'], [k.w('gut') + .15, 'smug'], [z, 'tired'], [z + .3, 'calm']], look: [[0, .7, -.1], [k.w('gut'), 0, 0]], tilt: [[0, 0], [z, 0], [z + .5, 9]], chair: undefined }); if (k.t > z + .35) k.fx('zzz', { x: o.head[0] + 300, y: o.head[1] - 20 }); k.sfx('snore', z + .35, .5);
+    const z = k.w('Augen') - .1; k.cam([[0, 960, 500, 1.02], [z, 960, 500, 1.1], [k.d, 965, 500, 1.15]]);
+    const o = opaC(k, { at: [940, 1505, 880], yaw: -.12, emo: [[0, 'annoyed'], [k.w('gut') + .15, 'smug'], [z, 'tired'], [z + .3, 'calm']], look: [[0, .7, -.1], [k.w('gut'), 0, 0]], tilt: [[0, 0], [z, 0], [z + .5, 9]], chair: undefined }); if (k.t > z + .35) k.fx('zzz', { x: o.head[0] + 420, y: o.head[1] - 60 }); k.sfx('snore', z + .35, .5);
   });
   // Kruecken hinten am Stuhl
   S(6, 'markt_c', { amb: SCH, blur: 6 }, k => {
     const r = k.w('Krücken'), Q = [960, 1500, 1050]; k.cam([[0, 960, 850, 1.3], [r - .5, 960, 800, 1.3], [r + .15, 960, 500, 1.08], [k.d, 960, 480, 1.16]]);
     const o = k.actor('opa', { at: Q, chair: false, seat: 168, back: true, legs: 'amputeesit', arms: 'armrest', free: false, tilt: 8, shadow: false }); k.prop('stadtfest_lehne', { at: Q, wackel: k.t > r - .1 && k.t < r + .4 ? 1 : 0 });
-    k.fx('zzz', { x: o.head[0] + 330, y: o.head[1] + 60 }); if (k.t > r) k.draw(c => { const u = clamp((k.t - r) / .5); c.globalAlpha = 1 - u; for (const X of [790, 1130]) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; line(c, [[X + Math.cos(a) * (90 + u * 80), 320 + Math.sin(a) * (70 + u * 80)], [X + Math.cos(a) * (140 + u * 110), 320 + Math.sin(a) * (120 + u * 110)]], 13, '#fff3b0'); } }); k.sfx('ding', r, .5); k.sfx('tock', r - .1, .4); k.sfx('snore', .3, .3);
+    k.fx('zzz', { x: o.head[0] + 440, y: o.head[1] + 80 }); if (k.t > r) k.draw(c => { const u = clamp((k.t - r) / .5); c.globalAlpha = 1 - u; for (const X of [790, 1130]) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; line(c, [[X + Math.cos(a) * (90 + u * 80), 320 + Math.sin(a) * (70 + u * 80)], [X + Math.cos(a) * (140 + u * 110), 320 + Math.sin(a) * (120 + u * 110)]], 13, '#fff3b0'); } }); k.sfx('ding', r, .5); k.sfx('tock', r - .1, .4); k.sfx('snore', .3, .3);
   });
   S([6, 'Die', 2], 'markt_c', { amb: SCH, blur: 5 }, k => {
-    const a = k.w('Angucken') - .15, s = k.w('sagt', 1) + .15, im = k.w('immer') - .1; k.cam([[0, 1010, 540, 1.05], [a, 1010, 540, 1.12], [a + .3, 1060, 490, 1.42], [k.d, 1060, 485, 1.5]]);
+    const a = k.w('Angucken') - .15, s = k.w('sagt', 1) + .15, im = k.w('immer') - .1; k.cam([[0, 1010, 540, 1.05], [a, 1010, 535, 1.1], [a + .3, 1040, 492, 1.21], [k.d, 1040, 492, 1.26]]);
     const kr = (c) => { for (const [x, r] of [[176, .1], [226, .17]]) { c.save(); c.translate(x, -480); c.rotate(r); P.draw(c, 'crutch', { worn: 1 }, 0); c.restore(); } };
-    opaC(k, { at: [900, 1330, 780], dy: 0, crutches: false, behind: kr, yaw: [[0, 0], [a, 0], [a + .25, .24], [s, .24], [s + .3, -.05]], emo: [[0, 'calm'], [a, 'curious'], [a + .4, 'touched'], [s + .15, 'calm']], look: [[0, 0, 0], [a, 1, -.1], [s, 1, -.1]], tilt: [[0, 7], [a, 0], [s, 0], [s + .4, 9]], arms: [[0, 'armrest'], [im - .1, { L: [.3, .7, 'relax', 0, 'front'], R: [.72, -.02, 'open', 0, 'front'] }], [im + .16, { L: [.3, .7, 'relax', 0, 'front'], R: [.72, .1, 'open', 0, 'front'] }], [im + .36, { L: [.3, .7, 'relax', 0, 'front'], R: [.72, -.02, 'open', 0, 'front'] }], [im + .9, 'armrest']] });
+    opaC(k, { at: [900, 1365, 780], dy: 0, crutches: false, behind: kr, yaw: [[0, 0], [a, 0], [a + .25, .24], [s, .24], [s + .3, -.05]], emo: [[0, 'calm'], [a, 'curious'], [a + .4, 'touched'], [s + .15, 'calm']], look: [[0, 0, 0], [a, 1, -.1], [s, 1, -.1]], tilt: [[0, 7], [a, 0], [s, 0], [s + .4, 9]], arms: [[0, 'armrest'], [im - .1, { L: [.3, .7, 'relax', 0, 'front'], R: [.72, -.02, 'open', 0, 'front'] }], [im + .16, { L: [.3, .7, 'relax', 0, 'front'], R: [.72, .1, 'open', 0, 'front'] }], [im + .36, { L: [.3, .7, 'relax', 0, 'front'], R: [.72, -.02, 'open', 0, 'front'] }], [im + .9, 'armrest']] });
     k.sfx('tock', im, .5); k.sfx('tock', im + .3, .5); k.sfx('squeak', a, .25);
   });
 
   // ================= Der Laster =================
+  const STP = [1275, 852, 330]; // Kistenstapel rechts hinter dem Laster
+  const schlaf = (k) => { const o = opaC(k, { emo: 'calm', tilt: 8 }); k.fx('zzz', { x: o.head[0] - 110, y: o.head[1] - 60 }); };
   const fahrer = (k, o = {}) => k.actor('fahrer', { at: 'fahrer', emo: 'happy', tilt: Math.sin(k.t * 8) * 7, ...o });
   S(7, 'markt_c', { amb: SCH }, k => {
-    const g = k.w('Getränkelaster'); k.cam([[0, 970, 700, 1.5], [g - .3, 990, 680, 1.45], [g + .35, 1110, 520, 1.12], [k.d, 1120, 510, 1.18]]); heck(k, 'laster', { offen: 1 }); const o = opaC(k, { emo: 'calm', tilt: 8 }); k.fx('zzz', { x: o.head[0] - 110, y: o.head[1] - 60 }); k.sfx('whoosh', g - .2, .5); k.sfx('honk', g + .1, .25);
+    const g = k.w('Getränkelaster'); k.cam([[0, 970, 700, 1.5], [g - .3, 990, 680, 1.45], [g + .35, 1070, 575, 1.12], [k.d, 1070, 580, 1.18]]); heck(k, 'laster', { offen: 1 }); const o = opaC(k, { emo: 'calm', tilt: 8 }); k.fx('zzz', { x: o.head[0] - 110, y: o.head[1] - 60 }); k.sfx('whoosh', g - .2, .5); k.sfx('honk', g + .1, .25);
   });
   S([7, 'Elf'], 'markt_c', { blur: 6, amb: SCH }, k => {
     const q = k.kf([[0, 0], [.1, -34, 'out'], [.24, 0, 'in'], [.36, -9], [.46, 0]]); k.cam([[0, 960, 560, 1.12], [k.d, 960, 550, 1.2]]); k.shake(.24, .4, 20); heck(k, [960, 1010, 390], { dy: q, s: TS * .82, leer: 1 }); k.fx('dust', { x: 700, y: 1000, t0: .24, s: 2 }); k.fx('dust', { x: 1220, y: 1000, t0: .24, s: 2 }); k.text('11 t', { at: [960, 440], size: 330, t0: .12, color: '#ffd23e', rot: -5, style: 'drop' }); k.sfx('bigthud', .24, .9); k.sfx('creak', .5, .5);
   });
   S([7, 'Der'], 'markt_c', { amb: SCH, blur: 1.5 }, k => {
-    k.cam([[0, 1130, 480, 1.35], [k.d, 1110, 500, 1.5]]); const u = k.w('lädt') + .1, b = k.w('ab') + .05; heck(k, 'laster', { offen: 1, kisten: k.t > .35 ? 2 : 3 }); const st = [905, 720]; for (let i = 0; i < 2; i++) k.prop('stadtfest_kiste', { at: [st[0], st[1] - i * 48, 290], shadow: i ? 0 : 80 });
-    const drin = k.t > .35 && k.t < b, F = [[0, [1190, 660, 240]], [.4, [1190, 660, 240]], [b - .25, [1010, 700, 262]], [k.d, [1010, 700, 262]]];
-    const a = fahrer(k, { at: F, yaw: [[0, .3], [.35, .3], [.6, -.6]], legs: [[0, 'stand'], [.42, 'walk'], [b - .25, 'stand']], lean: [[0, 6], [.4, -8], [b - .2, -8], [b, -20], [b + .3, 0]], emo: 'joy', arms: [[0, 'up'], [.35, { L: [-.1, .45, 'grip', 0, 'front'], R: [-.1, .45, 'grip', 0, 'front'] }], [b, 'thumb']], front: drin ? (c, i) => { c.save(); c.translate(i.neck[0], i.neck[1] + 170); c.scale(1.5, 1.5); P.draw(c, 'stadtfest_kiste', {}, 0); c.restore(); } : undefined });
-    if (k.t >= b) k.prop('stadtfest_kiste', { at: [st[0], st[1] - 96, 290], dy: k.kf([[b, -30], [b + .08, 0, 'in']]) }); k.fx('notes', { x: a.head[0] + 40, y: a.head[1] - 70, n: 3 }); k.sfx('metal', .35, .35); k.sfx('thud', b + .05, .7); k.sfx('crack', b + .06, .2);
+    k.cam([[0, 1110, 610, 1.3], [k.d, 1120, 640, 1.42]]); const u = k.w('lädt') + .1, b = k.w('ab') + .05; heck(k, 'laster', { offen: 1, kisten: k.t > .35 ? 2 : 3 }); for (let i = 0; i < 2; i++) k.prop('stadtfest_kiste', { at: [STP[0], STP[1] - i * 54, STP[2]], shadow: i ? 0 : 80 });
+    const drin = k.t > .35 && k.t < b, F = [[0, [1070, 838, 236]], [.4, [1070, 838, 236]], [b - .25, [1160, 848, 240]], [k.d, [1160, 848, 240]]];
+    const a = fahrer(k, { at: F, yaw: [[0, .1], [.35, .1], [.6, .6]], legs: [[0, 'stand'], [.42, 'walk'], [b - .25, 'stand']], lean: [[0, 4], [.4, -6], [b - .2, -4], [b, 16], [b + .3, 0]], emo: 'joy', arms: [[0, 'up'], [.35, { L: [-.1, .45, 'grip', 0, 'front'], R: [-.1, .45, 'grip', 0, 'front'] }], [b, 'thumb']], front: drin ? (c, i) => { c.save(); c.translate(i.neck[0], i.neck[1] + 170); c.scale(1.5, 1.5); P.draw(c, 'stadtfest_kiste', {}, 0); c.restore(); } : undefined });
+    if (k.t >= b) k.prop('stadtfest_kiste', { at: [STP[0], STP[1] - 108, STP[2]], dy: k.kf([[b, -30], [b + .08, 0, 'in']]) }); k.fx('notes', { x: a.head[0] + 40, y: a.head[1] - 70, n: 3 }); schlaf(k); k.sfx('metal', .35, .35); k.sfx('thud', b + .05, .7); k.sfx('crack', b + .06, .2);
   });
   S([7, 'Er'], 'markt_c', { amb: SCH, blur: 7 }, k => {
     k.cam([[0, 960, 480, 1.1], [k.d, 960, 460, 1.18]]); heck(k, [1330, 900, 330], { offen: 1, kisten: 2 }); const a = fahrer(k, { at: [820, 1290, 640], yaw: -.25, emo: [[0, 'joy']], tilt: Math.sin(k.t * 9) * 9, arms: { L: [.5, .1, 'fist'], R: [.45, .05 + Math.sin(k.t * 9) * .14, 'fist'] } }); k.fx('notes', { x: a.head[0] - 200, y: a.head[1] - 60, n: 4 }); k.fx('notes', { x: a.head[0] + 220, y: a.head[1] - 60, n: 4, color: '#8fe0c0' });
@@ -147,52 +157,52 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     const a = k.kf([[0, -58], [t1, -58], [t1 + .06, -44, 'out'], [t2, -44], [t2 + .06, -30, 'out'], [t3 - .08, -34], [t3 + .1, 4, 'in'], [t3 + .2, -2]]);
     k.draw(c => { // Armaturenbrett, Fenster, Lenkrad, Hebel
       const T = k.t; c.beginPath(); c.rect(-120, -120, 2160, 1400); rr(120, -40, 1680, 560, 60)(c); c.fillStyle = col('#4a5478'); c.fill('evenodd'); c.beginPath(); rr(120, -40, 1680, 560, 60)(c); c.strokeStyle = col(INK); c.lineWidth = 16; c.stroke();
-      shape(c, smooth([[-160, 560], [300, 470], [960, 450], [1620, 470], [2100, 560], [2100, 1300], [-160, 1300]]), '#5d6a94', { shW: 60, lw: 14 }); shape(c, rr(1180, 560, 420, 150, 24), '#2b2a4a', { lw: 10, shW: 20 }); c.font = '78px Lilita'; c.textAlign = 'center'; c.fillStyle = '#7dff8a'; c.fillText('14:29', 1390, 664);
+      shape(c, smooth([[-160, 560], [300, 470], [960, 450], [1620, 470], [2100, 560], [2100, 1300], [-160, 1300]]), '#5d6a94', { shW: 60, lw: 14 }); shape(c, rr(822, 556, 330, 150, 24), '#2b2a4a', { lw: 10, shW: 20 }); c.font = '78px Lilita'; c.textAlign = 'center'; c.fillStyle = '#7dff8a'; c.fillText('14:29', 987, 660);
       c.save(); c.translate(960, -20); c.rotate(Math.sin(T * 5) * .12 + (T > t3 ? .16 : 0)); line(c, [[0, 0], [0, 190]], 9); shape(c, poly([[0, 170], [64, 262], [30, 262], [80, 350], [-80, 350], [-30, 262], [-64, 262]]), '#7ee08a', { shW: 18 }); c.restore();
       c.save(); c.translate(420, 800); c.beginPath(); c.ellipse(0, 0, 340, 300, 0, 0, 7); c.strokeStyle = col(INK); c.lineWidth = 74; c.stroke(); c.strokeStyle = col('#2f2c55'); c.lineWidth = 50; c.stroke(); shape(c, ell(0, 20, 96, 84), '#3f3c6b', { shW: 24 }); for (const d of [-1, 1]) { line(c, [[d * 90, 20], [d * 310, -20]], 62); line(c, [[d * 90, 20], [d * 310, -20]], 40, '#3f3c6b'); } c.restore();
       shape(c, rr(960, 900, 300, 260, 40), '#2b2a4a', { shW: 30 }); c.save(); c.translate(1080, 960); c.rotate(a * Math.PI / 180); line(c, [[0, 0], [330, 0]], 84); line(c, [[0, 0], [330, 0]], 56, '#8b93ad'); shape(c, rr(240, -58, 270, 116, 52), '#e8453c', { shW: 34, lw: 13 }); for (let i = 0; i < 3; i++) line(c, [[320 + i * 46, -30], [320 + i * 46, 30]], 9, 'rgba(60,10,40,.45)'); shape(c, ell(512, 0, 26, 34), '#dfe4ee', { lw: 10, shW: 10 }); c.restore(); shape(c, rr(940, 960, 340, 200, 30), '#3b3f63', { shW: 30 }); c.save(); c.translate(1110, 1045); shape(c, ell(0, 0, 46), '#ffd23e', { lw: 9, shW: 12 }); c.font = '62px Lilita'; c.textAlign = 'center'; c.fillStyle = col(INK); c.fillText('P', 0, 22); c.restore(); });
     [[t1, 'KLACK', [1330, 150], 110], [t2, 'KLACK', [1600, 260], 130], [t3, 'KLACK!', [1400, 330], 230]].forEach(([t, s, at, z], i) => { k.text(s, { at, size: z, t0: t, t1: i < 2 ? t + .28 : undefined, color: i < 2 ? '#ffffff' : '#ff5d5d', rot: [-8, 6, -6][i] }); k.sfx('click', t, .8 + i * .1); }); k.sfx('metal', t3, .7); 
   });
   S([7, 'Handbremse'], 'markt_c', { off: .12, amb: SCH }, k => {
-    const j = .55; k.cam([[0, 1120, 500, 1.32], [k.d, 1130, 490, 1.45]]); heck(k, [[0, 'laster'], [j, 'laster'], [j + .14, [1262, 588, 170], 'in'], [k.d, [1215, 586, 152], 'lin']], { offen: 1, kisten: 2 }); for (let i = 0; i < 3; i++) k.prop('stadtfest_kiste', { at: [890, 720 - i * 48, 290], shadow: i ? 0 : 80 });
-    const a = fahrer(k, { at: [1040, 705, 265], yaw: -.35, emo: 'joy', arms: { L: [.5, .1, 'fist'], R: [.45, .05 + Math.sin(k.t * 9) * .14, 'fist'] } }); k.fx('notes', { x: a.head[0], y: a.head[1] - 70, n: 4 }); k.sfx('creak', j, .9); k.sfx('tock', j + .14, .5);
+    const j = .55; k.cam([[0, 1110, 620, 1.32], [k.d, 1100, 610, 1.42]]); heck(k, [[0, 'laster'], [j, 'laster'], [j + .12, 'laster>strasse@.07', 'in'], [j + .28, 'laster>strasse@.03', 'out'], [k.d, 'laster>strasse@.05']], { offen: 1, kisten: 2, rot: k.kf([[j, 0], [j + .1, 1.6], [j + .25, -1.1], [j + .42, .5], [j + .6, 0]]), dy: k.kf([[j, 0], [j + .1, -10, 'out'], [j + .2, 0, 'in']]) }); if (k.t > j) k.fx('dust', { x: 800, y: 780, t0: j + .08, s: 1 }); for (let i = 0; i < 3; i++) k.prop('stadtfest_kiste', { at: [STP[0], STP[1] - i * 54, STP[2]], shadow: i ? 0 : 80 });
+    const a = fahrer(k, { at: [1140, 848, 240], yaw: .2, emo: 'joy', arms: { L: [.5, .1, 'fist'], R: [.45, .05 + Math.sin(k.t * 9) * .14, 'fist'] } }); k.fx('notes', { x: a.head[0], y: a.head[1] - 70, n: 4 }); schlaf(k); k.sfx('creak', j, .9); k.sfx('tock', j + .14, .5);
   });
   // Rad kriecht los
   S(8, 'markt_b', { blur: 7, lead: .1 }, k => {
-    k.mood('spannung'); const r = k.w('rollt') - .1; k.cam([[0, 960, 560, 1.12], [k.d, 1000, 590, 1.26]]);
+    k.mood('spannung'); const r = k.w('rollt') - .1; k.cam([[0, 980, 560, 1.08], [k.d, 1090, 590, 1.2]]);
     const x = k.kf([[0, 0], [r, 0], [k.d, 190, 'in']]); k.draw(c => { c.fillStyle = col('#6e6a86'); c.fillRect(-120, 900, 2200, 320); for (let i = 0; i < 40; i++) shape(c, ell(-80 + (i % 14) * 160 + (i % 3) * 40, 930 + Math.floor(i / 14) * 84, 74, 32), ['#8a86a2', '#9a94ab', '#7b7896'][i % 3], { lw: 8, shW: 14 }); });
     k.prop('truck', { at: [150 + x, 925, 1520], wheel: x / 262 }); k.prop('stadtfest_dose', { at: [1735, 938, 900], platt: k.kf([[k.d - .22, 0], [k.d - .05, 1]]) }); if (k.t > r) k.fx('dust', { x: 1240 + x, y: 925, t0: r, s: 1.5 });
     k.sfx('creak', r, .8); k.sfx('rumble', r + .1, .45); k.sfx('crack', k.d - .12, .5);
   });
   // Erst ganz langsam: die Taube ist schneller
   S([8, 'Erst'], 'markt_c', { amb: SCH }, k => {
-    k.cam([[0, 1080, 560, 1.12], [k.d, 1060, 550, 1.24]]); const u = k.kf([[0, .12], [k.d, .5, 'lin']]); heck(k, `laster>strasse@${u.toFixed(4)}`, { offen: 1, kisten: 2 }); for (let i = 0; i < 3; i++) k.prop('stadtfest_kiste', { at: [1440, 690 - i * 48, 280], shadow: i ? 0 : 80 });
-    k.prop('pigeon', { at: [[0, [1400, 660, 300]], [k.d, [930, 610, 250], 'lin']], flip: true, dy: -14 - Math.abs(Math.sin(k.t * 11)) * 9, rot: Math.sin(k.t * 11) * 7, s: 1.1, shadow: 60 });
+    k.cam([[0, 1080, 560, 1.12], [k.d, 1060, 550, 1.24]]); const u = k.kf([[0, .12], [k.d, .5, 'lin']]); heck(k, `laster>strasse@${u.toFixed(4)}`, { offen: 1, kisten: 2 }); for (let i = 0; i < 3; i++) k.prop('stadtfest_kiste', { at: [STP[0], STP[1] - i * 54, STP[2]], shadow: i ? 0 : 80 }); { const a = fahrer(k, { at: [1140, 848, 240], yaw: .2, emo: 'joy', arms: { L: [.5, .1, 'fist'], R: [.45, .05 + Math.sin(k.t * 9) * .14, 'fist'] } }); k.fx('notes', { x: a.head[0] + 30, y: a.head[1] - 70, n: 3 }); }
+    k.prop('pigeon', { at: [[0, [1530, 985, 330]], [k.d, [1370, 800, 215], 'lin']], flip: true, dy: -14 - Math.abs(Math.sin(k.t * 11)) * 9, rot: Math.sin(k.t * 11) * 7, s: 1.1, shadow: 60 });
     const o = opaC(k, { emo: 'calm', tilt: 8 }); k.fx('zzz', { x: o.head[0] - 110, y: o.head[1] - 60 });
     for (let t = .2; t < k.d; t += .28) k.sfx('tick', t, .3); k.sfx('rumble', .1, .4); k.sfx('snore', .5, .3);
   });
   // Dann nicht mehr
   S([8, 'Dann'], 'markt_b', k => {
-    k.trans('whip', .12); k.cam([[0, 900, 600, 1.6], [k.d, 930, 640, 1.35]]); k.shake(0, k.d, 10); laster(k, [[0, 'lasteroben'], [k.d, [935, 930, 185], 'in']]); k.fx('speed', { a: .4, r: 620 }); k.sfx('rumble', 0, 1); k.sfx('whoosh2', .3, .7); k.sfx('metal', .5, .5);
+    k.trans('whip', .12); k.cam([[0, 900, 575, 1.5], [k.d, 930, 625, 1.32]]); k.shake(0, k.d, 10); laster(k, [[0, 'lasteroben'], [k.d, [935, 930, 185], 'in']]); k.fx('speed', { a: .4, r: 620 }); k.sfx('rumble', 0, 1); k.sfx('whoosh2', .3, .7); k.sfx('metal', .5, .5);
   });
 
   // ================= DU sieht ihn =================
   S(9, 'markt_d', { blur: 6 }, k => {
-    const s = k.w('siehst') + .05; k.cam([[0, 960, 540, 1.1], [s, 960, 520, 1.15], [s + .22, 960, 470, 1.6, 'out'], [k.d, 960, 465, 1.72]]);
+    const s = k.w('siehst') + .05; k.cam([[0, 960, 540, 1.1], [s, 960, 520, 1.15], [s + .22, 950, 505, 1.4, 'out'], [k.d, 950, 502, 1.48]]);
     const h = k.actor('du14', { at: [900, 1470, 680], yaw: [[0, -.25], [s - .1, -.2], [s + .1, .45, 'out']], emo: [[0, 'joy'], [s, 'surprised'], [s + .25, 'shocked']], look: [[0, -.5, 0], [s, .9, -.25]], arms: [[0, { L: [.24, .95, 'relax'], R: [.12, .1, 'grip', 0, 'front'] }], [s + .15, { L: [.3, .5, 'open'], R: [.3, .5, 'open'] }]], hold: [[0, { R: { p: 'cookie', s: 1.6, y: -10 } }], [s + .15, null]], tilt: [[s, 0], [s + .2, -5]] });
     if (k.t > s + .15) k.prop('cookie', { at: [1190, 720, 640], dy: [[s + .15, 0], [s + .55, 700, 'in']], rot: k.t * 400, s: 1.5 }); k.sfx('gasp', s + .05, .8); k.sfx('suspense_hit', s + .2, .8);
   });
-  const oben = (k, u, z = 1) => laster(k, [1850 - u * 130, 430 + u * 190, (54 + u * 56) * z], { amp: 2 }); // Laster auf der Strasse in Ansicht d
+  const oben = (k, u, z = 1) => laster(k, [1998 - u * 12, 470 + u * 200, (58 + u * 52) * z], { amp: 2 }); // Laster auf der Strasse in Ansicht d
   S([9, 'Du', 2], 'markt_d', k => {
-    k.trans('whip', .12); k.cam([[0, 1240, 510, 1.28], [k.d, 1290, 500, 1.36]]); oben(k, k.kf([[0, .1], [k.d, .55, 'lin']])); M.band(k, 'buehne', { gap: 1.15 }); k.fx('notes', { x: 1000, y: 470, n: 6 }); [['m4', 740], ['m14', 1040], ['m11', 1330]].forEach(([n, x], i) => k.actor(n, { at: [x, 1170, 330], back: true, dy: -Math.abs(Math.sin(k.t * 5.2 + i)) * 26, arms: i % 2 ? 'cheer' : 'wave' })); k.sfx('rumble', 0, .5);
+    k.trans('whip', .12); k.cam([[0, 1250, 520, 1.28], [k.d, 1345, 515, 1.45]]); oben(k, k.kf([[0, .1], [k.d, .8, 'lin']])); M.band(k, 'buehne', { gap: 1.15 }); k.fx('notes', { x: 1000, y: 470, n: 6 }); [['m4', 740], ['m14', 1040], ['m11', 1330]].forEach(([n, x], i) => k.actor(n, { at: [x, 1170, 330], back: true, dy: -Math.abs(Math.sin(k.t * 5.2 + i)) * 26, arms: i % 2 ? 'cheer' : 'wave' })); k.sfx('rumble', 0, .5);
   });
   S([9, 'Karussell'], 'markt_a', { blur: 7 }, k => { k.trans('whip', .1); k.cam([960, 660, 1.45]); karussell(k, 960, 905, .86, k.t + 3.1); k.sfx('laugh', 0, .6); });
   S([9, 'Jule'], 'markt_b', { blur: 3 }, k => {
-    k.trans('whip', .12); k.cam([[0, 960, 560, 1.05], [k.d, 980, 545, 1.2]]); laster(k, [[0, 'lastermitte'], [k.d, [915, 760, 132], 'in']]); k.actor('jule14', { at: [1250, 1480, 670], yaw: -.15, emo: 'laugh', tilt: Math.sin(k.t * 6) * 5, arms: { L: [.24, .95, 'relax'], R: [.8, .22, 'grip', 0, 'front'] }, hold: { R: { p: 'markt_zuckerwatte', s: 1.35, y: -36, rot: 8 } } }); k.sfx('laugh', .1, .5); k.sfx('rumble', 0, .7); k.sfx('heart', .5, .7);
+    k.trans('whip', .12); k.cam([[0, 960, 560, 1.05], [k.d, 980, 545, 1.2]]); laster(k, [[0, 'lastermitte'], [k.d, [880, 760, 132], 'in']]); k.actor('jule14', { at: [1265, 1480, 670], yaw: -.15, emo: 'laugh', tilt: Math.sin(k.t * 6) * 5, arms: { L: [.24, .95, 'relax'], R: [.8, .22, 'grip', 0, 'front'] }, hold: { R: { p: 'markt_zuckerwatte', s: 1.35, y: -36, rot: 8 } } }); k.sfx('laugh', .1, .5); k.sfx('rumble', 0, .7); k.sfx('heart', .5, .7);
   });
   S([9, 'Keiner'], 'markt_b', { blur: 1.5 }, k => {
     k.cam([[0, 940, 620, 1.12], [k.d, 940, 610, 1.22]]); k.shake(0, k.d, 5); laster(k, [[0, [912, 740, 126]], [k.d, [925, 830, 152], 'lin']]);
-    [['m1', 250, .3, 'laugh', 'down'], ['brandt', 500, .2, 'laugh', 'hips'], ['m15', 1300, -.2, 'joy', 'cheer'], ['m22', 1600, -.35, 'laugh', 'wave']].forEach(([n, x, y, e, a], i) => k.actor(n, { at: [x, 1330, 440], yaw: y, emo: e, arms: a, dy: -Math.abs(Math.sin(k.t * 5.2 + i)) * 24, tilt: Math.sin(k.t * 6 + i) * 6 })); k.sfx('laugh', 0, .8); k.sfx('rumble', 0, .6);
+    [['m1', 215, .3, 'laugh', 'down'], ['brandt', 515, .2, 'laugh', 'hips'], ['m15', 1270, -.2, 'joy', JUBEL], ['m22', 1610, -.35, 'laugh', 'wave']].forEach(([n, x, y, e, a], i) => k.actor(n, { at: [x, 1330, 440], yaw: y, emo: e, arms: a, dy: -Math.abs(Math.sin(k.t * 5.2 + i)) * 24, tilt: Math.sin(k.t * 6 + i) * 6 })); k.sfx('laugh', 0, .8); k.sfx('rumble', 0, .6);
   });
   S([9, 'das', 2], 'markt_d', { blur: 8 }, k => {
     k.mood('kapelle'); const l = k.w('lauter'), q = Math.sin(k.t * 9); k.cam([[0, 960, 600, 1.0], [l, 960, 610, 1.1], [k.d, 960, 620, 1.24]]); k.shake(l, .4, 14);
@@ -208,8 +218,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   S([10, 'Acht'], 'markt_b', k => {
     k.trans('whip', .1); const g = k.w('Meter'); k.cam([[0, 920, 690, 1.1], [k.d, 920, 700, 1.17]]); k.shake(0, k.d, 9); laster(k, [[0, [930, 800, 142]], [k.d, [935, 890, 172], 'lin']]);
     k.draw(c => { const y0 = k.kf([[0, 850], [k.d, 900]]), q = EASE.out(clamp(k.t / .22)), y1 = y0 + (1100 - y0) * q; for (const [w, f] of [[40, INK], [20, '#ffd23e']]) { line(c, [[935, y0 + 30], [935, y1]], w, f); line(c, [[860, y0 + 30], [1010, y0 + 30]], w * .8, f); line(c, [[790, y1], [1080, y1]], w * 1.2, f); } });
-    k.actor('m7', { at: [440, 1290, 400], yaw: .2, emo: 'laugh', arms: 'eat' }); k.actor('jule14', { at: [1500, 1330, 440], yaw: -.35, emo: 'joy', arms: { L: [.24, .95, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }, hold: { R: { p: 'markt_zuckerwatte', s: 1.15, y: -36, rot: 14 } } });
-    k.text('8 Meter', { at: [960, 115], size: 190, t0: .02, color: '#ff5d5d', rot: -3 }); k.sfx('drum', .02, 1); k.sfx('rumble', 0, .9);
+    k.actor('m7', { at: [440, 1290, 400], yaw: .2, emo: 'laugh', arms: 'eat' }); k.actor('jule14', { at: [1455, 1330, 440], yaw: -.35, emo: 'joy', arms: { L: [.24, .95, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }, hold: { R: { p: 'markt_zuckerwatte', s: 1.15, y: -36, rot: 14 } } });
+    k.text('8 Meter', { at: [960, 95], size: 165, t0: .02, color: '#ff5d5d', rot: -3 }); k.sfx('drum', .02, 1); k.sfx('rumble', 0, .9);
   });
 
   // ================= Die Entscheidung =================
@@ -232,6 +242,6 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   S([12, 'Fuß'], 'markt_b', { off: 1.12 }, k => {
     k.freeze(true); k.cam([[0, 940, 620, 1.0], [k.d, 930, 640, 1.08]]); laster(k, 'laster', { ruhig: 1, st: { s: 2.5 } }); k.prop('sparks', { at: [700, 1056, 420], s: 1.3 }); k.prop('sparks', { at: [1230, 1056, 420], s: 1.3 });
     k.actor('jule14', { at: [1540, 1105, 390], yaw: -.35, emo: 'laugh', arms: { L: [.24, .95, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }, hold: { R: { p: 'markt_zuckerwatte', s: 1.15, y: -36, rot: 14 } } });
-    k.actor('du14', { at: [370, 1085, 410], yaw: .35, legs: 'high', arms: 'balance', emo: [[0, 'strain'], [.35, 'scared']], look: [[0, 0, 0], [.35, 1, -.3]] });
+    k.actor('du14', { at: [405, 1085, 410], yaw: .35, legs: 'high', arms: 'balance', emo: [[0, 'strain'], [.35, 'scared']], look: [[0, 0, 0], [.35, 1, -.3]] });
   });
 };

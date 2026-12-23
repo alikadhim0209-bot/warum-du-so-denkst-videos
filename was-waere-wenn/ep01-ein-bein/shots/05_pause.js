@@ -22,7 +22,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   // 1 Keks in der Luft: die Welt bleibt von allein stehen, DU bedient sich
   S(1, 'kueche_b', { blur: 3 }, k => {
     const f = k.w('bleibt') + .1, g = k.w('stehen') - .18; k.trans('dissolve', .35); k.mood('neugierig'); k.freeze([[f, 99]], { from: [1700, -60] });
-    k.cam([[0, 960, 600, 1.12], [f, 960, 590, 1.18], [g, 960, 590, 1.24], [k.d, 960, 600, 1.34]]);
+    k.cam([[0, 960, 600, 1.12], [f, 960, 590, 1.18], [g, 960, 590, 1.24], [k.d, 960, 575, 1.3]]);
     k.prop('clock', { at: [480, 375, 760], s: 1.15, h: 12, m: 20 });
     for (let i = 0; i * .5 < f; i++) k.sfx(i % 2 ? 'tock' : 'tick', i * .5 + .05, .6);
     k.actor('du6', { at: [1010, 1230, 780], yaw: [[0, 0], [g - .1, .1], [g + .3, 0]], emo: [[0, 'joy'], [.55, 'surprised'], [f + .75, 'curious'], [f + 1.15, 'deadpan'], [g + .3, 'happy']], look: [[0, .3, -.3], [.6, .55, -1], [f + .75, .55, -1], [f + .95, .55, -1], [f + 1.15, 0, 0], [g - .1, 0, 0], [g, .6, -.8], [g + .3, 0, 0]], pitch: [[0, 0], [.6, -.35], [f + 1, -.35], [f + 1.2, 0]], lean: [[0, 0], [.5, -5], [.65, 6, 'back'], [1, 0]],
@@ -84,28 +84,27 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   });
   // 8 DU guckt runter
   S(4, 'strasse_b', { blur: 5 }, k => {
-    k.freeze(true); const r = k.w('runter') - .1; k.cam([[0, 960, 620, 1.18], [r, 960, 620, 1.22], [k.d, 960, 660, 1.36]]);
-    k.actor('du6', { at: [960, 1190, 760], yaw: 0, emo: [[0, 'confused'], [r + .25, 'curious']], look: [[0, 0, 0], [r, 0, 0], [r + .18, 0, 1]], pitch: [[0, 0], [r, -.1], [r + .22, .75]], lean: [[0, 0], [r + .25, 0]], tilt: [[0, 5], [r, 5], [r + .2, 0]], arms: [[0, HUCH], [r + .1, 'hips']] });
+    k.freeze(true); const r = k.w('runter') - .1; k.cam([[0, 960, 605, 1.18], [r, 960, 605, 1.2], [k.d, 960, 620, 1.29]]);
+    k.actor('du6', { at: [960, 1235, 760], yaw: 0, emo: [[0, 'confused'], [r + .25, 'curious']], look: [[0, 0, 0], [r, 0, 0], [r + .18, 0, 1]], pitch: [[0, 0], [r, -.1], [r + .22, .75]], lean: [[0, 0], [r + .25, 0]], tilt: [[0, 5], [r, 5], [r + .2, 0]], arms: [[0, HUCH], [r + .1, 'hips']] });
     k.sfx('swish', r, .4);
   });
   // 9 zwei Schuhe, beide am Boden
   S([4, 'Zwei'], 'strasse_b', { blur: 4 }, k => {
     k.freeze(true); const b = k.w('Füße') - .08, e = k.w('Boden'); k.cam([[0, 960, 790, 1.62], [k.d, 960, 800, 1.76]]);
     k.actor('du6', { at: [960, 895, 1500], yaw: 0, arms: HUCH, squash: [[0, 0], [e, 0], [e + .08, .06], [e + .25, 0]], emo: 'curious', look: [0, 1], pitch: .5 });
-    const zahl = (x, ch, t0) => k.fx('mark', { free: true, at: [x, 930], ch, t0, size: 170, rot: x < 960 ? -8 : 8, color: '#ffd23e' }); zahl(700, '1', .05); zahl(1220, '2', b); k.sfx('pop', .05, .8); k.sfx('pop', b, .8); k.sfx('thud', e, .5);
+    const zahl = (x, ch, t0) => k.fx('mark', { free: true, at: [x, 930], ch, t0, size: 170, rot: x < 960 ? -8 : 8, color: '#ffd23e' }); zahl(640, '1', .05); zahl(1295, '2', b); k.sfx('pop', .05, .8); k.sfx('pop', b, .8); k.sfx('thud', e, .5);
   });
   // 10 DU war das nicht
   S([4, 'Du', 2], 'strasse_b', { blur: 5 }, k => {
-    k.freeze(true); const n = k.w('nicht'); k.cam([[0, 960, 560, 1.3], [k.d, 960, 555, 1.42]]);
-    k.actor('du6', { at: [960, 1190, 760], yaw: [[0, 0], [.12, -.35], [.3, .35], [.48, -.35], [.64, 0]], emo: [[0, 'surprised'], [n, 'confused']], arms: [[0, { L: [.75, -.35, 'open'], R: [.75, -.35, 'open'] }], [n, 'shrug']], look: [0, 0] });
+    k.freeze(true); const n = k.w('nicht'); k.cam([[0, 960, 560, 1.3], [k.d, 960, 555, 1.37]]);
+    k.actor('du6', { at: [960, 1215, 760], yaw: [[0, 0], [.12, -.35], [.3, .35], [.48, -.35], [.64, 0]], emo: [[0, 'surprised'], [n, 'confused']], arms: [[0, { L: [.75, -.35, 'open'], R: [.75, -.35, 'open'] }], [n, 'shrug']], look: [0, 0] });
     k.sfx('swish', .1, .3); k.sfx('swish', .32, .3);
   });
   // 11 Ball holen
   S(5, 'strasse_b', k => {
     const g = k.w('Ball') - .05; szeneB(k, { ball: 0 }); k.cam([[0, 1420, 700, 1.5], [k.d, 1400, 680, 1.6]]);
-    if (k.t < g) k.prop('ball', { at: 'rechts', dx: -10, dy: -42, s: 1.2, rot: 40, shadow: 46, free: true });
-    k.actor('du6', { at: [[0, [1300, 905, 337]], [g - .15, [1470, 905, 337], 'out']], s: 1.06, yaw: [[0, .6], [g + .1, .6], [g + .35, 0]], legs: [[0, 'walk'], [g - .3, 'crouch'], [g + .12, 'stand']], freq: 2.6, lean: [[0, 4], [g - .1, 16], [g + .3, 0, 'back']], emo: [[0, 'curious'], [g + .1, 'happy']], look: [[0, .6, .6], [g + .2, 0, 0]], arms: [[0, 'walk'], [g - .3, { L: [.1, .8, 'open', 0, 'front'], R: [.7, .6, 'open', 0, 'front'] }], [g + .1, { L: [.0, .3, 'open', 0, 'front'], R: [.0, .5, 'open', 0, 'front'] }]], hold: [[0, null], [g, { R: { p: 'ball', s: 1.2, x: -34, y: 6 } }]] });
-    k.sfx('pop', g, .6);
+    k.actor('du6', { at: [[0, [1300, 905, 337]], [g - .15, [1448, 905, 337], 'out']], s: 1.06, yaw: [[0, .6], [g + .1, .6], [g + .35, 0]], legs: [[0, 'walk'], [g - .3, 'crouch'], [g + .12, 'stand']], freq: 2.6, lean: [[0, 4], [g - .1, 16], [g + .3, 0, 'back']], emo: [[0, 'curious'], [g + .1, 'happy']], look: [[0, .6, .6], [g + .2, 0, 0]], arms: [[0, 'walk'], [g - .3, { L: [.1, .8, 'open', 0, 'front'], R: [.7, .6, 'open', 0, 'front'] }], [g + .1, { L: [.0, .3, 'open', 0, 'front'], R: [.0, .5, 'open', 0, 'front'] }]], hold: [[0, null], [g, { R: { p: 'ball', s: 1.2, x: -34, y: 6 } }]] });
+    if (k.t < g) k.prop('ball', { at: 'rechts', dx: -10, dy: -36, s: 1.2, rot: 40, shadow: 46, free: true }); k.sfx('pop', g, .6);
   });
   // 12 zurueck auf den Gehweg, winken
   const unterm = { L: [.3, .85, 'relax'], R: [.3, .5, 'open', 0, 'front'] };
@@ -147,7 +146,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
     k.prop('pause_nudeln', { at: [640 - u * 210, 575 + u * u * 130, 500], k: .25 + u * 1.05, rot: -20 }); k.prop('pause_topf', { at: 'herdplatte', dx: -90 - u * 190, dy: 10 + u * u * 150, s: 1.25, rot: -42 - u * 62 });
   };
   S([7, 'mit'], 'kueche_b', k => {
-    k.cam([[0, 860, 560, 1.12], [k.d, 830, 590, 1.24]]); kippt(k, k.kf([[0, 0], [k.d, .92, 'in']]));
+    k.cam([[0, 860, 560, 1.12], [k.d, 830, 580, 1.2]]); kippt(k, k.kf([[0, 0], [k.d, .92, 'in']]));
     k.sfx('whoosh2', .2, .6); k.sfx('bubbles', .4, .7); k.sfx('metal', .05, .5);
   });
   // 17 DU hoert sie Luft holen
@@ -155,7 +154,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
     const L = k.w('Luft') - .05, F = L + .85; k.freeze([[F, 99]], { from: [1100, 700] }); k.cam([[0, 860, 700, 1.4], [L, 880, 700, 1.45], [k.d, 900, 690, 1.55]]);
     const r = k.actor('du6', { at: 'mitte', dx: -170, dy: -20, s: 1.12, legs: 'sitfloor', yaw: [[0, -.1], [L, -.1], [L + .15, .55]], emo: [[0, 'happy'], [L + .1, 'surprised'], [F + .3, 'curious']], look: [[0, 0, .6], [L, 0, .6], [L + .12, .9, -.3]], tilt: [[L, 0], [L + .15, 9, 'back']], arms: [[0, { L: [.1, .6, 'open', 0, 'front'], R: [.1, .6, 'open', 0, 'front'], wob: .12, wf: 8 }], [L + .1, { L: [.4, .8, 'relax'], R: [.84, -.62, 'open', 0, 'front'] }]] });
     k.prop('box', { at: 'mitte', dx: -330, dy: 30, w: 70, hh: 64, color: '#e8453c', tape: false }); k.prop('box', { at: 'mitte', dx: -330, dy: -34, w: 64, hh: 60, color: '#4db4ff', tape: false }); k.prop('box', { at: 'mitte', dx: -255, dy: 44, w: 66, hh: 62, color: '#ffd23e', tape: false });
-    k.bubble('HHHH...', { at: [1240, 500], to: [1105, 610], size: 74, t0: L + .02, t1: F + .12, rot: 3 });
+    k.bubble('HHHH...', { at: [1335, 520], to: [1130, 630], size: 68, t0: L + .02, t1: F + .12, rot: 3 });
     k.sfx('gasp', L, 1); k.sfx('tock', .1, .3); k.sfx('tock', .4, .3);
   });
   // 18 ... dann nichts
@@ -170,7 +169,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   S([8, 'geht'], 'kueche_a', k => {
     const u = k.w('weiter') - .15; k.freeze([[-9, u]]); k.cam([[0, 960, 640, 1.16], [u, 930, 640, 1.2], [k.d, 780, 640, 1.42]]);
     k.prop('pot', { at: 'herdplatte', dy: 4, s: 1.35, lid: 1 });
-    k.actor('du6', { at: [[0, 'tuer'], [.5, [1300, 905, 325], 'lin'], [u + .2, [1130, 960, 360], 'out']], s: 1.08, yaw: -.6, legs: [[0, 'run'], [u + .15, 'stand']], freq: 3.2, emo: [[0, 'worried'], [u + .1, 'surprised']], arms: [[0, 'run'], [u + .15, 'down']], lean: [[0, -8], [u + .1, -8], [u + .3, 6], [u + .5, 0]], look: [-.8, 0] });
+    k.actor('du6', { at: [[0, 'tuer'], [.5, [1300, 905, 325], 'lin'], [u + .2, [1195, 960, 360], 'out']], s: 1.08, yaw: -.6, legs: [[0, 'run'], [u + .15, 'stand']], freq: 3.2, emo: [[0, 'worried'], [u + .1, 'surprised']], arms: [[0, 'run'], [u + .15, 'down']], lean: [[0, -8], [u + .1, -8], [u + .3, 6], [u + .5, 0]], look: [-.8, 0] });
     k.actor('mama', { at: 'herd', dx: 285, dy: 60, free: false, s: 1.0, yaw: [[0, -.5], [.55, -.5], [.75, .1]], emo: [[0, 'shocked'], [.3, 'strain'], [.55, 'confused']], lean: [[0, -16], [.15, -24, 'out'], [.45, 6], [.7, 0]], arms: [[0, { L: [1, .15, 'open', 0, 'front'], R: [.4, .1, 'open', 0, 'front'] }], [.14, { L: [.35, .5, 'fist', 0, 'front'], R: [-.3, .45, 'fist', 0, 'front'] }], [.55, 'shrug']] });
     k.sfx('swish', u + .12, .7); k.sfx('squeak', u + .4, .3);
   });
@@ -185,7 +184,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
   });
   // 22 Mama
   S(9, 'kueche_a', { blur: 5 }, k => {
-    const n = k.w('nicht'); k.cam([[0, 960, 500, 1.3], [k.d, 950, 495, 1.42]]);
+    const n = k.w('nicht'); k.cam([[0, 960, 470, 1.26], [k.d, 950, 468, 1.36]]);
     k.prop('pot', { at: [430, 960, 760], s: 1.2, lid: 1 });
     k.actor('mama', { at: [960, 1330, 620], yaw: [[0, -.5], [n - .1, -.5], [n + .1, .1]], look: [[0, -.8, .5], [n, -.8, .5], [n + .15, 0, .9], [k.w('eben') + .2, 0, 0]], emo: [[0, 'confused'], [k.w('eben') + .3, 'awkward']], arms: [[0, { L: [.75, .1, 'point', 0, 'front'], R: [.24, .95, 'relax'] }], [n, { L: [.45, .3, 'palm', 0, 'front'], R: [.45, .3, 'palm', 0, 'front'] }]], tilt: [[n, 0], [n + .25, 8]] });
   });
@@ -212,14 +211,14 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, tube, col, shade, 
     const pust = Math.sin(k.t * 7.5);
     k.actor('mama', { at: 'hintertisch', dx: 268, dy: -10, yaw: -.4, emo: [[0, 'happy'], [s + .3, 'curious']], arms: { L: [-.1, .35, 'grip', 0, 'front'], R: [.2, .7, 'relax'] }, hold: { L: { p: 'fork', food: false, y: -20, s: 1.1 } }, look: [[0, -.3, .5], [s + .2, -.9, 0]] });
     k.actor('du6', { at: 'hintertisch', dx: -272, dy: 0, s: 1.22, yaw: .35, emo: [[0, 'joy'], [s + .3, 'curious']], look: [[0, .3, .5], [s + .2, .9, -.2]], arms: { L: [.2, .7, 'relax'], R: [-.15, .3, 'grip', 0, 'front'] }, hold: { R: { p: 'fork', food: false, y: -20, s: 1.1 } } });
-    const r = k.actor('opa', { at: 'hintertisch', dx: 8, dy: -28, s: 1.04, sp: ROT, yaw: 0, emo: [[0, 'tired'], [k.d - .1, 'tired']], talk: .35 + .35 * pust, crouch: 0, squash: pust * .022, dyx: 0, lean: pust * 2, tilt: [[0, -6], [g - .2, -6], [g + .1, 6]], arms: [[0, 'armrest'], [s + .35, { L: [.3, .7, 'relax', 0, 'front'], R: [.2 + Math.sin(k.t * 6) * .2, -.98, 'grip', 0, 'front'] }]], hold: [[0, null], [s + .35, { R: { p: 'pause_tuch', s: .85, y: -6 } }]] });
+    const r = k.actor('opa', { at: 'hintertisch', dx: 8, dy: -28, s: 1.04, sp: ROT, yaw: 0, emo: [[0, 'tired'], [k.d - .1, 'tired']], talk: .35 + .35 * pust, crouch: 0, squash: pust * .022, dyx: 0, lean: pust * 2, tilt: [[0, -6], [g - .2, -6], [g + .1, 6]], arms: [[0, 'armrest'], [s + .35, { L: [.42 + Math.sin(k.t * 6) * .1, -.95, 'grip', 0, 'front'], R: [.3, .7, 'relax', 0, 'front'] }]], hold: [[0, null], [s + .35, { L: { p: 'pause_tuch', s: .85, y: -6 } }]] });
     k.fx('sweatfly', { x: r.head[0], y: r.head[1] - 40, r: 92 }); k.fg();
     for (const [x, y] of [[1532, 712], [1664, 738], [1796, 708]]) k.prop('pause_teller', { at: [x, y, 330], s: .95 });
     for (let i = 0; i < 4; i++) k.sfx('snore', .2 + i * .84, .18); k.sfx('wind', s, .25); k.sfx('swish', s + .5, .3); k.sfx('swish', s + 1, .3);
   });
   // 26 "Das ist das Alter."
   S(12, 'kueche_a', { blur: 5 }, k => {
-    const a = k.w('Alter'); k.cam([[0, 990, 530, 1.18], [a - .1, 980, 530, 1.24], [a + .35, 790, 520, 1.5], [k.d, 785, 520, 1.55]]);
+    const a = k.w('Alter'); k.cam([[0, 990, 530, 1.18], [a - .1, 980, 530, 1.24], [a + .35, 905, 525, 1.35], [k.d, 900, 525, 1.4]]);
     const pt = k.kf([[0, 0], [.3, 0], [.42, 1], [.54, 0], [.66, 1], [.78, 0]]);
     k.actor('mama', { at: [1330, 1330, 590], yaw: -.45, emo: [[0, 'smile'], [a, 'smug']], look: [[0, -.8, .1], [a, 0, 0]], tilt: [[0, 0], [.3, -6], [a, 3]], arms: { L: [1.02, .02 + pt * .16, 'open', 0, 'front'], R: [-.02, .74, 'fist', 0, 'mid', 1] } });
     const pust = Math.sin(k.t * 7.5) * (k.t < a + .1 ? 1 : 0); const r = k.actor('opa', { at: [800, 1240, 590], sp: ROT, yaw: [[0, .1], [a + .1, 0]], emo: [[0, 'tired'], [a + .15, 'deadpan']], talk: k.t < a + .1 ? .3 + .3 * pust : 0, squash: pust * .02 + pt * .02, look: [[0, 0, 0], [a, .9, -.2], [a + .3, 0, 0]], noblink: k.t > a, arms: 'armrest' }); if (k.t < a + .1) k.fx('sweatfly', { x: r.head[0], y: r.head[1] - 60, r: 190 });

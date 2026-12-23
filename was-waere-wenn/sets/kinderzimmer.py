@@ -1,9 +1,23 @@
 """Kinderzimmer. Ansichten: a = Tag, b = Abend (Tuer offen, Flurlicht), c = Bad mit Standspiegel (Nacht), d = Fliesenboden nah."""
 from bl import *
+import bl
 from mathutils import Matrix
 
 
 # ---------- Helfer dieses Sets ----------
+_box0, _nb = bl.box, [0]
+
+
+def box(x, y, z, sx, sy, sz, m, bevel=0.02, rot=0, seg=3):
+    """Wie bl.box, aber jede Kiste minimal anders gross: deckungsgleiche Flaechen wuerden sonst schwarz flimmern."""
+    _nb[0] += 1
+    k = (_nb[0] * 5 % 11) * .00016
+    return _box0(x, y, z, sx + (k if sx > .03 else 0), sy + (k if sy > .03 else 0), sz, m, bevel, rot, seg)
+
+
+bl.box = box
+
+
 def place(f, x=0, y=0, z=0, rot=0, s=1.0):
     """f() baut im Ursprung (Vorderseite -y); danach alles gemeinsam verschieben/drehen."""
     old = set(o.name for o in bpy.data.objects)
@@ -138,7 +152,7 @@ def ceiling(w, d, h, c='#fff3dc', trim='#ffffff'):
         setattr(o, a, False)
     box(0, d / 2 - .05, h - .12, w, .1, .12, trim, .03)
     for s in (-1, 1):
-        box(s * (w / 2 - .05), 0, h - .12, .1, d, .12, trim, .03)
+        box(s * (w / 2 - .05), 0, h - .1215, .1, d, .12, trim, .03)
 
 
 def sunpatch(rects, x, power, ang, c='#ffe2a6', slant=0, lim=99):
@@ -424,10 +438,13 @@ def zimmer(night):
     place(zug, -2.15, .1, 0, 14, 1.15)
     for i, (x, y, z, c) in enumerate(((1.95, .25, 0, '#e8553c'), (2.12, .2, 0, '#5db04a'), (2.03, .23, .15, '#ffd23e'), (2.3, .0, 0, '#59b8e6'))):
         box(x, y, z, .15, .15, .15, mat(c), .016, i * 23)
-    # eine Socke (die andere ist weg)
-    sm = mat('#fff3dc', .95)
-    tube([(-.62, 1.2, .035), (-.48, 1.22, .035)], .034, mat('#e23b30', .95)); tube([(-.48, 1.22, .035), (-.40, 1.23, .035), (-.385, 1.13, .035)], .036, sm)
-    ball(-.385, 1.12, .035, .038, mat('#e23b30', .95), sub=3); ball(-.62, 1.2, .035, .034, mat('#e23b30', .95), sub=3)
+    # eine Socke haengt aus der Bettschublade (die andere ist weg)
+    q, yy, zz = -1.05, B - .54 - .53, .36
+    prism([(-.045, 0), (.045, 0), (.045, -.17), (.10, -.19), (.125, -.215), (.12, -.245), (.09, -.26), (-.01, -.26), (-.04, -.235), (-.045, -.2)], .03, mat('#e23b30', .95), (q, yy, zz), bevel=.008)
+    for i, z in enumerate((-.03, -.075, -.12)):
+        box(q, yy - .012, zz + z - .012, .094, .012, .022, '#fff3dc', .002)
+    ball(q + .095, yy - .004, zz - .226, .036, '#fff3dc', scale=(1, .5, 1), sub=3)
+    box(q, yy + .012, zz - .005, .1, .05, .016, mat('#e23b30', .95), .004)
 
 
 AA = {'mitte': (0, .1, 0), 'links': (-1.25, .2, 0), 'rechts': (1.2, .15, 0), 'bett': (-1.35, 1.1, 0), 'bettsitz': (-1.3, 1.45, .6), 'tuer': (.46, 1.75, 0), 'tuerlinks': (-.35, 1.7, 0),
@@ -485,14 +502,15 @@ def bad():
     for x in (-2.35, -1.15):
         ball(x, BB - .74, .05, .06, mat('#e0a83a', .3, .7), sub=3)
     tube([(-1.12, BB - .06, .8), (-1.12, BB - .2, .82), (-1.12, BB - .24, .74)], .022, mat('#d8dde6', .2, .8))
-    tube([(-2.6, BB - .86, 2.2), (-.92, BB - .86, 2.2), (-.92, BB - .02, 2.2)], .016, mat('#d8dde6', .2, .8))
-    curtain(-2.58, -2.0, .3, 2.2, mat('#ff8a6a', .9), 6, .045, BB - .86)
+    tube([(-2.6, BB - .905, 2.2), (-.92, BB - .905, 2.2), (-.92, BB - .02, 2.2)], .016, mat('#d8dde6', .2, .8))
+    curtain(-2.58, -2.0, .3, 2.2, mat('#ff8a6a', .9), 6, .045, BB - .905)
     # Gummi-Schiffchen
     prism([(-.11, .05), (.11, .05), (.07, 0), (-.07, 0)], .08, mat('#e23b30', .4), (-1.4, BB - .55, .575), bevel=.008); prism([(0, 0), (.08, 0), (0, .13)], .008, '#fff6e0', (-1.4, BB - .55, .64))
     # Fenster mit Mond ueber der Wanne
     place(lambda: outlook(.85, .8, True, e=.75), -1.55, BB - .03, 1.62)
     # Waschbecken
     cx = -.1
+    box(cx, BB - .27, 0, .95, .42, .11, mat('#8a5630', wood=True), .01)
     box(cx, BB - .3, .1, 1.05, .5, .62, mat('#c9824a', wood=True), .02)
     for s in (-1, 1):
         box(cx + s * .26, BB - .56, .16, .48, .03, .5, mat('#e0a062', wood=True), .012); ball(cx + s * .06, BB - .585, .45, .02, mat('#ffcf3a', .3, .5), sub=2)

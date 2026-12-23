@@ -1,9 +1,23 @@
 """Arztpraxis. Ansichten: a = Behandlungszimmer (Tag), b = Roentgenecke mit Leuchtkasten (dunkel)."""
 from bl import *
+import bl
 from mathutils import Matrix
 
 
 # ---------- Helfer dieses Sets ----------
+_box0, _nb = bl.box, [0]
+
+
+def box(x, y, z, sx, sy, sz, m, bevel=0.02, rot=0, seg=3):
+    """Wie bl.box, aber jede Kiste minimal anders gross: deckungsgleiche Flaechen wuerden sonst schwarz flimmern."""
+    _nb[0] += 1
+    k = (_nb[0] * 5 % 11) * .00016
+    return _box0(x, y, z, sx + (k if sx > .03 else 0), sy + (k if sy > .03 else 0), sz, m, bevel, rot, seg)
+
+
+bl.box = box
+
+
 def place(f, x=0, y=0, z=0, rot=0, s=1.0):
     """f() baut im Ursprung (Vorderseite -y); danach alles gemeinsam verschieben/drehen."""
     old = set(o.name for o in bpy.data.objects)
@@ -138,7 +152,7 @@ def ceiling(w, d, h, c='#fff3dc', trim='#ffffff'):
         setattr(o, a, False)
     box(0, d / 2 - .05, h - .12, w, .1, .12, trim, .03)
     for s in (-1, 1):
-        box(s * (w / 2 - .05), 0, h - .12, .1, d, .12, trim, .03)
+        box(s * (w / 2 - .05), 0, h - .1215, .1, d, .12, trim, .03)
 
 
 def sunpatch(rects, x, power, ang, c='#ffe2a6', slant=0, lim=99):
@@ -310,7 +324,7 @@ place(schrank, 1.18, B - .21, 0)
 plant(.98, B - .2, .42, '#ff8a4a')
 for o in list(bpy.context.scene.objects)[-10:]:
     o.location.z += 1.79
-box(1.42, B - .2, 1.79, .3, .24, .2, mat('#e23b30', .6), .03); box(1.42, B - .325, 1.86, .12, .006, .035, '#ffffff', 0); box(1.42, B - .325, 1.8175, .035, .006, .12, '#ffffff', 0)
+box(1.42, B - .2, 1.79, .3, .24, .2, mat('#e23b30', .6), .03); box(1.42, B - .325, 1.86, .12, .006, .035, '#ffffff', 0); box(1.42, B - .3265, 1.8175, .035, .006, .12, '#ffffff', 0)
 # Fenster, Schreibtisch mit Bildschirm
 place(lambda: (outlook(1.15, 1.25), tube([(-.88, -.14, 1.38), (.88, -.14, 1.38)], .018, mat('#c98746')), curtain(-.92, -.56, -.2, 1.38, mat('#ffb03a', .95), 4, .032, -.14), curtain(.56, .92, -.2, 1.38, mat('#ffb03a', .95), 4, .032, -.14)), 2.5, B - .01, 1.2)
 def tisch():
@@ -357,7 +371,7 @@ LK = (-.1, B - .13, LZ)
 # Leuchtkasten
 box(LK[0], B - .06, LZ - .56, 1.62, .12, 1.12, mat('#dfe6ec', .4), .035)
 box(LK[0], B - .125, LZ - .49, 1.48, .012, .98, mat('#3b4668', .4), .004)
-box(LK[0], B - .134, LZ - .46, 1.42, .008, .92, mat('#a4d8ff', emit=.8), 0)
+box(LK[0], B - .134, LZ - .46, 1.42, .008, .92, mat('#b0dcff', emit=.8), 0)
 box(LK[0], B - .15, LZ + .43, 1.46, .04, .045, mat('#cfd6e0', .3, .5), .008)
 for i in range(4):
     box(LK[0] - .54 + i * .36, B - .17, LZ + .41, .07, .02, .06, mat('#e23b30' if i % 2 else '#ffd23e', .5), .006)
@@ -429,7 +443,7 @@ import bl
 n = '#7fa8f0'
 bl._world(n, n, .3)
 bl._sun((50, 0, 34), .55, '#a9c0ff', 5)
-area(LK[0], B - .25, LZ, 1.2, 40, '#a8dcff', (90, 0, 0))
+area(LK[0], B - .25, LZ, 1.2, 30, '#a8dcff', (-90, 0, 0))
 for q in bpy.context.scene.objects:
     if q.type == 'LIGHT':
         q.visible_camera = False

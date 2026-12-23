@@ -78,7 +78,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // 6c Beide am Boden
   S([3, 'Beide'], 'markt_a', { blur: 8 }, k => {
-    k.freeze(true); const b = k.w('Boden'); k.cam([[0, 960, 530, 1.04], [k.d, 960, 520, 1.14]]); laster(k, [960, 800, 118]);
+    k.freeze(true); const b = k.w('Boden'); k.cam([[0, 960, 530, 1.04], [k.d, 960, 520, 1.14]]);
     du(k, { at: [960, 1370, 640], emo: [[0, 'worried'], [b, 'confused']], look: [[0, 0, 1], [b - .05, 0, 1], [b + .12, 0, 0]], pitch: [[0, .8], [b - .05, .8], [b + .15, 0]], tilt: [[0, 0], [b, 0], [b + .3, 8]], arms: [[0, 'down'], [b, 'shrug']] });
   });
   // 7a Marktplatz absuchen
@@ -98,23 +98,23 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     const o = { at: [1060, 1370, 620], arms: 'down' }; if (k.t < d + .2) du(k, { ...o, yaw: [[0, 0], [d - .1, -.1], [d + .2, 1, 'in']], look: [[0, 0, 0], [d - .1, .8, 0]], emo: [[0, 'deadpan'], [d - .15, 'curious']] }); else du(k, { ...o, back: true, yaw: [[d + .2, .5], [d + .55, 0, 'out']], tilt: [[d + .2, 6], [d + .6, 0]] }); k.sfx('swish', d, .5);
   });
   // 9 Oben am Brunnen: ein leerer Rollstuhl
-  const OX = 948, OY = 507, OP = 60; // Opas Platz oben an der Strasse
+  const OX = 968, OY = 409, OP = 52; // Opas Platz oben an der Strasse
   S(6, 'markt_b', k => {
-    k.freeze(true); const r = k.w('leerer') - .1; k.cam([[0, 960, 560, 1.0], [k.w('steht'), 940, 520, 1.25], [r + .7, 868, 476, 3.0], [k.d, 864, 476, 3.5]]);
-    k.prop('wheelchair', { at: 'rollstuhl', dx: -8, s: 1.1, yaw: .6, shadow: 150 }); fx(k, 'glow', { x: OX + 6, y: OY - 70, r: 66, rgb: '255,214,130', a: .8 }); fx(k, 'glow', { x: OX + 6, y: OY - 70, r: 190, rgb: '255,176,80', a: .38 });
+    k.freeze(true); const r = k.w('leerer') - .1; k.cam([[0, 960, 560, 1.0], [k.w('steht'), 940, 520, 1.25], [r + .7, 912, 372, 3.0], [k.d, 912, 370, 3.5]]);
+    k.prop('wheelchair', { at: 'rollstuhl', dx: -18, s: 1.1, yaw: .6, shadow: 150 }); fx(k, 'glow', { x: OX + 6, y: OY - 70, r: 66, rgb: '255,214,130', a: .8 }); fx(k, 'glow', { x: OX + 6, y: OY - 70, r: 190, rgb: '255,176,80', a: .38 });
     const g = k.kf([[0, 0], [k.w('steht'), 60], [r + .5, 900, 'in']]); laster(k, [440 - g * .7, 1080 + g * .4, 235]); du(k, { at: [1330, 1420, 600], dx: g, dy: g * .5, back: true, arms: 'down', tilt: [[0, 0], [.8, -4]] }); k.sfx('wind', .2, .35); k.sfx('creak', r + .5, .3);
   });
   // 10 Und daneben steht Opa: klein, im Licht
   const opaKlein = (k, o = {}) => M.opa(k, { at: [OX, OY, OP], shadow: false, emo: 'neutral', look: [0, .4], ...o });
   S(7, 'markt_b', { blur: 1 }, k => {
-    k.freeze(true); k.mood('gross'); const s = k.w('steht') - .1, o = k.w('Opa'); k.cam([[0, 864, 476, 3.5], [s, 868, 474, 3.45], [o, 922, 464, 3.4, 'io'], [k.d, 932, 461, 3.8]]);
-    k.prop('wheelchair', { at: 'rollstuhl', dx: -8, s: 1.1, yaw: .6, shadow: 150 }); strahlen(k, OX, OY - 64, 330, k.kf([[0, .1], [o, .26]])); fx(k, 'glow', { x: OX, y: OY - 62, r: 170, rgb: '255,176,80', a: .5 });
+    k.freeze(true); k.mood('gross'); const s = k.w('steht') - .1, o = k.w('Opa'); k.cam([[0, 912, 370, 3.5], [s, 914, 369, 3.45], [o, 946, 362, 3.5, 'io'], [k.d, 954, 360, 3.9]]);
+    k.prop('wheelchair', { at: 'rollstuhl', dx: -18, s: 1.1, yaw: .6, shadow: 150 }); strahlen(k, OX, OY - 64, 330, k.kf([[0, .1], [o, .26]])); fx(k, 'glow', { x: OX, y: OY - 62, r: 170, rgb: '255,176,80', a: .5 });
     saum(k, () => opaKlein(k), '255,232,176', 34, 1, k.kf([[0, 0], [s + .05, 0], [o + .1, 1, 'io']])); const h = k.kf([[0, 1], [s, 1], [o + .15, .0, 'io']]); if (h > .01) { fx(k, 'glow', { x: OX + 2, y: OY - 62, r: 74, rgb: '255,226,160', a: h }); fx(k, 'glow', { x: OX + 2, y: OY - 62, r: 54, rgb: '255,240,200', a: h }); } k.sfx('magic', s, .35);
   });
   // 11 Er steht: Held von unten
-  const HELD = [935, 612, 212];
+  const HELD = [935, 446, 212];
   S(8, 'markt_b', { blur: 5 }, k => {
-    k.freeze(true); k.cam([[0, 930, 585, 2.8], [.75, 922, 452, 2.32, 'out'], [k.d, 922, 450, 2.36]]); k.prop('wheelchair', { at: [722, 604, 200], s: 1.1, yaw: .6, shadow: 170 }); strahlen(k, 935, 400, 640, .24); fx(k, 'glow', { x: 935, y: 400, r: 300, rgb: '255,176,80', a: .55 });
+    k.freeze(true); k.cam([[0, 930, 400, 2.8], [.75, 922, 268, 2.2, 'out'], [k.d, 922, 266, 2.24]]); k.prop('wheelchair', { at: [722, 440, 200], s: 1.1, yaw: .6, shadow: 170 }); strahlen(k, 935, 234, 640, .24); fx(k, 'glow', { x: 935, y: 234, r: 300, rgb: '255,176,80', a: .55 });
     schatten(k, HELD[0], HELD[1] + 2, 78); saum(k, () => M.opa(k, { at: HELD, shadow: false, emo: 'neutral', look: [0, .5], yaw: .08, pitch: .15 })); k.sfx('wind', 0, .3);
   });
   // 12 Ein Bein, zwei Kruecken: Boden nah, dann hoch
@@ -124,7 +124,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // 13 Gegenschuss: Opa von hinten, unten klein DU vor dem Laster
   S([8, 'als'], 'markt_c', k => {
-    k.freeze(true); k.cam([[0, 960, 560, 1.0], [k.d, 950, 550, 1.12]]); k.prop('opasteht_heck', { at: [800, 560, 80], s: TS, shadow: 300 }); du(k, { at: [965, 575, 100], back: false, emo: 'shocked', arms: 'down', look: [.2, -1], pitch: -.5 });
+    k.freeze(true); k.cam([[0, 960, 560, 1.0], [k.d, 950, 550, 1.12]]); k.prop('opasteht_heck', { at: [814, 776, 108], s: TS, shadow: 300 }); du(k, { at: [1024, 770, 100], back: false, emo: 'shocked', arms: 'down', look: [.2, -1], pitch: -.5 });
     k.prop('wheelchair', { at: 'rechts', dx: 40, dy: 60, s: 1.15, yaw: -.6, shadow: 170 }); fx(k, 'glow', { x: 1340, y: 560, r: 560, rgb: '255,176,80', a: .4 }); schatten(k, 1340, 1082, 180); saum(k, () => M.opa(k, { at: [1340, 1080, 480], shadow: false, back: true, yaw: -.1, crouch: [[0, 0], [.9, 0], [1.05, .12, 'out'], [1.25, 0]], lean: [[0, 0], [.95, 0], [1.3, -4], [2, 0]], tilt: [[0, 0], [1, -5]] }), '255,214,140', 30); k.sfx('wind', .1, .25);
   });
   // 14 Setz dich hin, Kind.

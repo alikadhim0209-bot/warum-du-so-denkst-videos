@@ -42,7 +42,7 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
 
   // ================= Baeckerei =================
   S(1, 'baeckerei_a', k => {
-    iris(k); k.mood('gemuetlich'); k.sfx('ding', .2, .6); k.cam([[0, 760, 560, 1.12], [k.d, 780, 560, 1.24]]);
+    iris(k); k.mood('gemuetlich'); k.sfx('ding', .2, .6); k.cam([[0, 760, 575, 1.12], [k.d, 780, 598, 1.24]]);
     theke(k, { emo: 'happy', yaw: -.4, arms: [[0, 'wave'], [1, { L: [.8, .3, 'palm', 0, 'front'], R: [.24, .95, 'relax'] }]] });
     k.actor('du12', { at: 'mitte', dx: 90, dy: 6, yaw: .5, emo: [[0, 'happy'], [.8, 'star']], arms: [[0, 'down'], [.6, 'point']], look: [.7, .1] });
   });
@@ -51,7 +51,7 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
     theke(k, { emo: [[0, 'surprised'], [.4, 'shocked']], yaw: -.4, arms: [[0, 'balance'], [.5, 'up']], dy: Math.sin(k.t * 40) * 2 });
     k.actor('du12', { at: [[0, 'mitte'], [.4, 'mitte'], [.7, [330, 1010, 365], 'out']], yaw: .6, emo: [[0, 'surprised'], [m, 'annoyed']], arms: [[0, 'up'], [.8, 'crossed']] });
     k.actor('raeuber', { at: [[0, [40, 1000, 350]], [.75, 'raeuber', 'out']], dx: [[.75, 0], [1.2, 70]], legs: [[0, 'run'], [.7, 'wide']], yaw: .6, emo: 'angry', lean: [[0, 10], [.8, -4], [l - .2, 8]], arms: [[0, { L: [.3, .5, 'grip', 0, 'front'], R: [.98, -.1, 'point'] }], [l - .3, { L: [.1, .55, 'grip', 0, 'front'], R: [.9, .1, 'open'] }]], hold: { L: { p: 'zwoelf_sack', x: 40, y: 70, s: .82, geld: 5 * clamp((k.t - l) / .6) + 1 } } });
-    for (let i = 0; i < 9; i++) { const u = clamp((k.t - l + .1 - i * .11) / .5); if (u > 0 && u < 1) k.prop('zwoelf_schein', { at: [1130 - 330 * u, 560 + 190 * u - Math.sin(u * 3.14) * (20 + 70 * rnd(i)), 330], rot: u * 420 + i * 50 }); } for (let i = 0; i < 4; i++) k.sfx('paper', l + i * .2, .4);
+    for (let i = 0; i < 9; i++) { const u = clamp((k.t - l + .1 - i * .11) / .5); if (u > 0 && u < 1) k.prop('zwoelf_schein', { at: [1130 - 330 * u, 600 + 160 * u - Math.sin(u * 3.14) * (10 + 30 * rnd(i)), 330], rot: u * 420 + i * 50 }); } for (let i = 0; i < 4; i++) k.sfx('paper', l + i * .2, .4);
   });
   const starr = k => { k.actor('raeuber', { at: 'raeuber', dx: 70, legs: 'wide', yaw: .6, emo: 'angry', lean: 8, arms: { L: [.1, .55, 'grip', 0, 'front'], R: [.9, .1, 'open'] }, hold: { L: { p: 'zwoelf_sack', x: 40, y: 70, s: .82, geld: 6 } } }); };
   S([1, 'Bein'], 'baeckerei_a', k => {
@@ -62,17 +62,17 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
   // Sack nah: Geld raus
   const sackNah = (k, o) => { k.actor('raeuber', { at: [1330, 1330, 560], legs: 'wide', yaw: -.35, emo: 'angry', look: [.9, -.2], arms: { L: [.62, .5, 'grip', 0, 'front'], R: [.9, -.3, 'open'] } }); return k.prop('zwoelf_sack', { at: [930, 800, 700], s: 1, ...o }); };
   S([1, 'Du', 2], 'baeckerei_a', { blur: 4 }, k => {
-    k.freeze(true); k.mood('schleich'); k.cam([[0, 880, 560, 1.12], [k.d, 880, 570, 1.24]]); const z = [.35, .75, 1.1], n = z.filter(t => k.t > t).length; z.forEach(t => { k.sfx('paper', t, .7); k.sfx('swish', t + .1, .4); });
+    k.freeze(true); k.mood('schleich'); k.cam([[0, 870, 560, 1.12], [k.d, 815, 570, 1.2]]); const z = [.35, .75, 1.1], n = z.filter(t => k.t > t).length; z.forEach(t => { k.sfx('paper', t, .7); k.sfx('swish', t + .1, .4); });
     const hin = Math.max(...z.map(t => 1 - clamp(Math.abs(k.t - t) / .2)));
     k.actor('du12', { at: [430, 1260, 560], legs: 'oneleg', yaw: .5, emo: [[0, 'determined'], [.5, 'smile'], [1, 'joy']], look: [.7, .5], lean: 4 + hin * 6, arms: { L: [.82, .28, 'grip', 0, 'front'], R: [.62 + .36 * hin, .1, 'grip', 0, 'front'] }, hold: { L: n ? { p: 'zwoelf_buendel', y: -36, s: 1 + n * .12 } : null } });
-    sackNah(k, { geld: 6 - n * 2 }); z.forEach((t, i) => { const u = clamp((k.t - t) / .3); if (u > 0 && u < 1) k.prop('zwoelf_schein', { at: [890 - 640 * u, 690 + 200 * u - Math.sin(u * 3.14) * 60, 560], rot: -200 * u, free: true }); });
+    sackNah(k, { geld: 6 - n * 2 }); z.forEach((t, i) => { const u = clamp((k.t - t) / .3); if (u > 0 && u < 1) k.prop('zwoelf_schein', { at: [890 - 640 * u, 690 + 245 * EASE.out(clamp(u * 1.8)), 560], rot: -200 * u, free: true }); });
   });
   // Broetchen rein
   S([1, 'und'], 'baeckerei_a', { blur: 4 }, k => {
-    k.freeze(true); k.cam([[0, 880, 560, 1.24], [k.d, 900, 590, 1.42]]); const T = i => .12 + i * .145, n = Math.floor(clamp((k.t - T(0) - .22) / .145 + 1, 0, 9)); for (let i = 0; i < 9; i++) k.sfx('pop', T(i) + .22, .5);
+    k.freeze(true); k.cam([[0, 850, 565, 1.2], [k.d, 858, 580, 1.34]]); const T = i => .12 + i * .145, n = Math.floor(clamp((k.t - T(0) - .22) / .145 + 1, 0, 9)); for (let i = 0; i < 9; i++) k.sfx('pop', T(i) + .22, .5);
     k.actor('du12', { at: [430, 1260, 560], legs: 'oneleg', yaw: .5, emo: [[0, 'joy'], [1.3, 'smug']], look: [.7, .4], lean: 6, arms: { L: [.95, .05, 'open', 0, 'front'], R: [.7 + .28 * Math.sin(k.t * 43), -.1, 'open', 0, 'front'] } });
     sackNah(k); if (n) k.prop('zwoelf_brote', { at: [930, 800, 700], brot: n, free: true });
-    for (let i = 0; i < 9; i++) { const u = clamp((k.t - T(i)) / .24); if (u > 0 && u < 1) k.prop('roll', { at: [640 + 290 * u, 480 + 190 * u - Math.sin(u * 3.14) * 210, 620], rot: u * 360, free: true }); }
+    for (let i = 0; i < 9; i++) { const u = clamp((k.t - T(i)) / .24); if (u > 0 && u < 1) k.prop('roll', { at: [715 + 215 * u, 870 - 185 * u - Math.sin(u * 3.14) * 240, 620], rot: u * 360, free: true }); }
     if (n) k.text(String(n), { at: [960, 240], size: 170 + 14 * n, color: '#ffd23e', rot: n % 2 ? 4 : -4, style: 'none' });
   });
   // Flucht
@@ -94,7 +94,7 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
     k.actor('du12', { at: 'links', dx: 60, yaw: .4, emo: [[0, 'happy'], [1.2, 'joy']], arms: 'eat', hold: { R: { p: 'roll', y: -24, s: 1.2 } }, look: [.7, -.4] }); k.sfx('munch', .5, .5); k.sfx('munch', 1.2, .4);
   });
   S([3, 'Er', 2], 'baeckerei_b', { blur: 4 }, k => {
-    const w = k.w('was') - .05; k.cam([[0, 960, 480, 1.3], [k.d, 950, 470, 1.46]]); k.sfx('munch', k.le(3) + .25, .7);
+    const w = k.w('was') - .05; k.cam([[0, 975, 480, 1.27], [k.d, 1000, 474, 1.38]]); k.sfx('munch', k.le(3) + .25, .7);
     k.actor('raeuber', { at: [1500, 1290, 520], yaw: -.3, emo: 'confused', arms: [[0, 'down'], [w - .1, 'shrug']], look: [-.6, 0] });
     k.actor('polizist', { at: [860, 1310, 500], yaw: [[0, .3], [w, 0]], emo: [[0, 'confused'], [w + .2, 'deadpan']], look: [[0, .8, 0], [w, 0, 0]], arms: 'down' });
   });
@@ -128,7 +128,7 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
     const kn = k.w('knackt'), f = k.w('nichts') - .15; k.freeze([[f, 99]], { from: [-60, 620] }); k.cam([[0, 960, 580, 1.12], [kn, 900, 580, 1.2], [kn + .15, 780, 570, 1.42], [f, 780, 570, 1.45], [k.d, 850, 560, 1.25]]);
     k.sfx('crack', kn, 1); k.sfx('crack', kn + .22, .7); k.shake(kn, .3, 14); k.sfx('gasp', kn + .3, .7); k.sfx('swish', .3, .4); flocken(k, 30);
     k.actor('du12', { at: 'du', dx: -90, s: 1.12, legs: 'stand', yaw: [[0, .6], [kn, .6], [kn + .15, -.7]], emo: [[0, 'happy'], [kn, 'shocked'], [f + .8, 'surprised']], arms: [[0, { L: [.24, .95, 'relax'], R: [.9, -.15, 'open'] }], [.5, { L: [.24, .95, 'relax'], R: [.75, .15, 'open'] }], [.9, { L: [.24, .95, 'relax'], R: [.95, -.1, 'open'] }], [kn, 'balance'], [kn + .8, 'lap'], [f + .8, 'shrug']], dy: [[kn, 0], [kn + .12, -46, 'out'], [kn + .28, 0, 'in']], look: [[kn, 0, 0], [kn + .2, -.9, 0], [f + .7, -.9, 0], [f + 1, 0, -.8]], front: schal('#e8553c', '#ffd23e') });
-    k.text('KNACK!', { at: [330, 330], size: 170, color: '#ffd23e', rot: -10, t0: kn, t1: f - .1 });
+    k.text('KNACK!', { at: [390, 330], size: 170, color: '#ffd23e', rot: -10, t0: kn, t1: f - .1 });
   });
   S([7, 'Pause'], 'hauswinter_b', { ...WINTER, blur: 5 }, k => {
     k.freeze(true); k.cam([[0, 960, 520, 1.2], [k.d, 960, 515, 1.32]]); const u = .4; k.sfx('ding', u, .35); flocken(k, 16, { steht: 1, v: 300 });
@@ -144,13 +144,13 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
   S([8, 'Danke'], 'hauswinter_b', { ...WINTER, blur: 2 }, k => {
     k.freeze(true); const g = k.w('Günther') - .1; k.cam([[0, 980, 480, 1.3], [k.d, 990, 470, 1.4]]); flocken(k, 26, { steht: 1, v: 120 }); k.sfx('pop', g, .7); k.mood('neugierig');
     const p = k.actor('du12', { at: [760, 1190, 520], legs: 'stand', emo: [[0, 'neutral'], [g, 'smile']], arms: [[0, 'down'], [.12, 'shrug'], [k.d - .1, 'thumb']], look: [[0, 0, 0], [g, .8, -.7]], tilt: [[0, 0], [.3, 7]], front: schal('#e8553c', '#ffd23e') });
-    k.draw(() => k.bubble('', { at: [1260, 330], to: [p.head[0] + 130, p.head[1] - 90], think: true, free: true, w: 380, h: 350, t0: g, draw: (c, w, h, t) => { c.save(); c.beginPath(); c.roundRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16, 40); c.clip(); c.fillStyle = col('#c9efff'); c.fillRect(-w / 2, -h / 2, w, h); c.fillStyle = col('#7fc4ea'); c.fillRect(-w / 2, 96, w, 100); c.translate(-12, 128); c.scale(.66, .66); P.draw(c, 'flamingo', { old: 1, leg: 1 }, 0); c.restore(); } }), true);
+    k.draw(() => k.bubble('', { at: [1260, 330], to: [p.head[0] + 215, p.head[1] - 60], think: true, free: true, w: 380, h: 350, t0: g, draw: (c, w, h, t) => { c.save(); c.beginPath(); c.roundRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16, 40); c.clip(); c.fillStyle = col('#c9efff'); c.fillRect(-w / 2, -h / 2, w, h); c.fillStyle = col('#7fc4ea'); c.fillRect(-w / 2, 96, w, 100); c.translate(-12, 128); c.scale(.66, .66); P.draw(c, 'flamingo', { old: 1, leg: 1 }, 0); c.restore(); } }), true);
   });
   // Um die Ecke
   const karre = (k, o = {}) => { k.prop('zwoelf_karre', { at: o.at || 'schubkarre', teil: 'hinten', shadow: 260, s: o.s || 1 }); const r = k.actor('papa', { at: o.at || 'schubkarre', dy: -8 * (o.s || 1), s: (o.s || 1) * 1.08, legs: 'sit', seat: 190, dangle: 1, shadow: false, arms: 'lap', front: schal('#3f7fd1', '#ffffff'), ...o.papa }); return r; };
   const wrack = (k, o = {}) => { k.prop('zwoelf_leiter', { at: 'leiter', dx: 40, dy: 30, rot: 84, len: 1150, bruch: 1, s: .9, ...o }); };
   S(9, 'hauswinter_a', WINTER, k => {
-    const f = k.w('weiter') + .05; k.freeze([[0, f]]); k.cam([[0, 1420, 610, 1.6], [f - .3, 1370, 610, 1.6], [f + .1, 1330, 610, 1.6], [k.d, 1300, 620, 1.6]]); k.sfx('whoosh2', f, .6); k.sfx('bigthud', f + .3, 1); k.sfx('crash', f + .3, .6); k.shake(f + .3, .5, 24); k.sfx('snow', .3, .4); k.sfx('snow', .8, .4); k.sfx('snow', 1.3, .4); k.mood('froehlich');
+    const f = k.w('weiter') + .05; k.freeze([[0, f]]); k.cam([[0, 1420, 610, 1.6], [f - .3, 1370, 610, 1.6], [f + .15, 1270, 665, 1.42], [k.d, 1240, 670, 1.38]]); k.sfx('whoosh2', f, .6); k.sfx('bigthud', f + .3, 1); k.sfx('crash', f + .3, .6); k.shake(f + .3, .5, 24); k.sfx('snow', .3, .4); k.sfx('snow', .8, .4); k.sfx('snow', 1.3, .4); k.mood('froehlich');
     flocken(k, 26); const x = k.kf([[0, 1900], [f - .4, 1560, 'lin']]); wrack(k, { rot: k.kf([[0, 34], [f, 34], [f + .3, 84, 'in'], [f + .4, 79, 'out'], [f + .5, 84, 'in']]) });
     k.actor('du12', { at: [x, 1035, 300], s: 1.1, legs: [[0, 'walk'], [f - .4, 'stand']], freq: 2, yaw: -.7, emo: [[0, 'curious'], [f, 'shocked'], [f + .7, 'surprised']], arms: [[0, 'walk'], [f, 'balance'], [f + .8, 'shrug']], dy: [[f + .28, 0], [f + .38, -40, 'out'], [f + .53, 0, 'in']], front: schal('#e8553c', '#ffd23e') });
     for (let i = 0; i < 3; i++) k.fx('dust', { x: 980 + i * 170, y: 1010 - i * 10, t0: f + .3 + i * .05, s: 2.4 - i * .4, dur: 1, color: '#ffffff' });
@@ -169,19 +169,19 @@ module.exports = (S, { P, EASE, rnd, kf, clamp, shape, line, rr, ell, poly, smoo
     karre(k, { at: [960, 1150, 480], papa: { emo: 'calm', yaw: 0, dy: -40, arms: { L: [-.14, .62, 'relax', 0, 'front'], R: [-.24, .6, 'relax', 0, 'front'] } } }); k.prop('zwoelf_karre', { at: [960, 1150, 480], teil: 'vorne' });
   });
   S(10, 'hauswinter_a', { ...WINTER, blur: 4 }, k => {
-    const h = k.w('Hält') - .05; k.cam([[0, 960, 480, 1.55], [h, 960, 475, 1.62], [k.d, 960, 470, 1.72]]); flocken(k, 14); k.sfx('bass_drop', h + .5, .3);
+    const h = k.w('Hält') - .05; k.cam([[0, 1010, 490, 1.42], [h, 1020, 487, 1.45], [k.d, 1022, 484, 1.51]]); flocken(k, 14); k.sfx('bass_drop', h + .5, .3);
     k.actor('mama', { at: [1430, 1330, 470], yaw: -.5, emo: 'deadpan', look: [-.9, 0], arms: 'down', ...MW, front: schal('#e8a23a', '#ffffff') });
     karre(k, { at: [900, 1270, 520], papa: { emo: [[0, 'smug'], [h, 'proud'], [h + .45, 'smug']], yaw: [[0, .4], [h, 0]], look: [[0, .8, 0], [h, 0, 0]] } }); k.prop('zwoelf_karre', { at: [900, 1270, 520], teil: 'vorne' });
   });
   // Opa am Fenster
   S(11, 'hauswinter_c', k => {
     const t = k.w('trinkt'); k.trans('dissolve', .35); k.mood('ruhig'); k.cam([[0, 960, 540, 1.06], [k.d, 870, 555, 1.5]]); k.sfx('sip', t + .1, .8);
-    k.actor('opa', { at: 'fenster', dx: -115, dy: -110, s: 1.06, shadow: false, yaw: [[0, -.25], [t, 0]], emo: [[0, 'neutral'], [t, 'calm'], [t + .8, 'smile']], look: [-.5, .2], arms: [[0, { R: [-.3, .28, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }], [t - .15, { R: [-.44, -.1, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }], [t + .7, { R: [-.3, .28, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }]], hold: { R: { p: 'cup', steam: 1 } } }); k.fg(); flocken(k, 18);
+    k.actor('opa', { at: 'fenster', dx: -165, dy: 60, s: 1.06, shadow: false, yaw: [[0, -.25], [t, 0]], emo: [[0, 'neutral'], [t, 'calm'], [t + .8, 'smile']], look: [-.5, .2], arms: [[0, { R: [-.3, .28, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }], [t - .15, { R: [-.44, -.1, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }], [t + .7, { R: [-.3, .28, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }]], hold: { R: { p: 'cup', steam: 1 } } }); k.fg(); flocken(k, 18);
   });
   S([11, 'Auf'], 'wohnzimmer_b', { blur: 5, tint: '#c9b8e0', amb: [1, .95, .96] }, k => {
-    const m = k.w('schmilzt'); k.cam([[0, 1000, 560, 1.25], [m - .1, 1080, 590, 1.65], [k.d, 1090, 600, 1.85]]); k.sfx('drip', m + .75, .7); k.sfx('sip', .15, .3);
+    const m = k.w('schmilzt'); k.cam([[0, 1000, 545, 1.22], [m - .1, 1070, 530, 1.5], [k.d, 1085, 538, 1.6]]); k.sfx('drip', m + .75, .7); k.sfx('sip', .15, .3);
     const p = k.actor('opa', { at: 'opa', dx: -30, free: false, yaw: -.3, emo: [[0, 'calm'], [m, 'deadpan']], look: [-.7, .2], hold: { R: { p: 'cup', steam: 1 } }, arms: { R: [-.3, .3, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] } });
-    const X = p.neck[0] + 92, Y = p.neck[1] + 8, u = k.p01(m, m + 1.3, 'lin'); if (u < 1) k.prop('zwoelf_flocke', { at: [X, Y - 10 + u * 12, 400], s: 1 - u * .75, r: .3, alpha: 1 - u * u * .8 });
+    const X = p.neck[0] + 112, Y = p.neck[1] + 20, u = k.p01(m, m + 1.3, 'lin'); if (u < 1) k.prop('zwoelf_flocke', { at: [X, Y - 10 + u * 12, 400], s: 1 - u * .75, r: .3, alpha: 1 - u * u * .8 });
     if (u > .25) k.draw(c => { const v = clamp((u - .25) / .75); shape(c, ell(X, Y + 12, 34 * v, 9 * v), '#9fdcff', { lw: 5, sh: false }); const d = clamp((k.t - m - 1.1) / .8); if (d > 0) { c.translate(X + 26 + d * 14, Y + 20 + d * 70); shape(c, q => { q.moveTo(0, -17); q.bezierCurveTo(5, -5, 11, 0, 11, 7); q.arc(0, 7, 11, 0, Math.PI); q.bezierCurveTo(-11, 0, -5, -5, 0, -17); }, '#9fdcff', { lw: 5, shW: 7 }); } });
   });
 };

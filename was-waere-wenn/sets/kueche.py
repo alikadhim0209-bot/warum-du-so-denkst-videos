@@ -73,8 +73,8 @@ def tiles(x0, x1, y, z0, z1, c, skip=(), w=.2, h=.1):
     """Kacheln im Verband auf der Rueckwand; einzelne bunt."""
     n = int(round((z1 - z0) / h))
     a0, a1, a2 = skip[0][:3]
-    for a, b, zz in ((x0, a0 + .05, z1), (a1 - .05, x1, z1), (x0, x1, a2 + .05)):
-        box((a + b) / 2, y - .004, z0, b - a, .008, zz - z0, '#d9c9a6', 0)
+    for a, b, za, zz in ((x0, a0 + .05, a2 + .05, z1), (a1 - .05, x1, a2 + .05, z1), (x0, x1, z0, a2 + .05)):
+        box((a + b) / 2, y - .004, za, b - a, .008, zz - za, '#d9c9a6', 0)
     for j in range(n):
         x = x0 - (w / 2 if j % 2 else 0)
         while x < x1 - .01:
@@ -183,7 +183,7 @@ o = box(WX - 1.2, 7.4, -1, 14, .1, 8, mat('#7fc9ff', 1, emit=.75), 0)
 for i in range(7):
     ball(WX - 2.7 + i * .5, 4.6 + random.random() * .5, .9 + random.random() * .3, .75, mat('#66b545', .9, noise=.35, noise_scale=3, emit=.25), lumpy=.25, sub=3)
 for i in range(4):
-    ball(WX - 1.0 + i * .3, 6.8, 2.45 + (i % 2) * .1, .24, mat('#ffffff', 1, emit=.6), sub=3)
+    noshadow(ball(WX - 1.0 + i * .3, 6.8, 2.45 + (i % 2) * .1, .24, mat('#ffffff', 1, emit=.6), sub=3))
 
 # Kacheln
 tiles(-2.78, 1.12, YB, .92, 1.72, '#f7efdc', skip=[(WX - WW / 2 - .04, WX + WW / 2 + .04, WZ - .08, 3)])
@@ -192,7 +192,7 @@ box(-1.85, YB - .02, 1.72, 1.86, .04, .035, '#e8a85c', .01)
 # Fensterrahmen, Bank, Vorhaenge
 F = mat('#fff6e4', .5)
 for sx in (-1, 1):
-    box(WX + sx * (WW / 2), YB, WZ - .02, .09, .16, WH + .06, F, .015)
+    box(WX + sx * (WW / 2 + .03), YB, WZ - .02, .15, .16, WH + .06, F, .015)
     box(WX + sx * WW / 4, YB + .1, WZ + WH * .56, WW / 2, .04, .035, F, .008)
 box(WX, YB + .1, WZ, .06, .05, WH, F, .01)
 for zz in (WZ - .03, WZ + WH - .03):
@@ -326,7 +326,8 @@ drawing(-3.02, 1.775, .62, .9, '#fff6e4', 2)
 for i, (ch, c) in enumerate(zip('KIND', ('#e8432f', '#3f7fd1', '#3f9550', '#f0604d'))):
     text(ch, -3.3 + i * .1, 1.775, 1.36 + (i % 2) * .025, .1, mat(c, .4), extrude=.008)
 box(-3.12, 2.15, 1.92, .5, .4, .22, mat('#c98a4b', .9, noise=.2, noise_scale=30), .03)
-ball(-3.2, 2.1, 2.2, .1, mat('#e8a040', .6), sub=3)
+for i in range(4):                              # Brote
+    o = ball(-3.28 + i * .11, 2.12, 2.17, .1, mat('#dd9440' if i % 2 else '#c97a35', .7, noise=.15), (.55, 1.1, .75), sub=3); o.rotation_euler = (math.radians(35), 0, math.radians(-12 + i * 8))
 
 # ---------- Tuer + heller Flur dahinter ----------
 with cap() as FLUR:
@@ -393,9 +394,9 @@ plant(3.2, 2.15, 1.0, pot='#3f8fc9')
 box(3.475, 1.35, 1.62, .04, 1.0, .09, mat(OAK, wood=True), .01)
 for i in range(4):
     ball(3.43, .98 + i * .25, 1.66, .026, BRASS, sub=2)
-for w, z, h in ((.3, 1.32, .3), (.42, .86, .5)):               # Schuerze
-    box(3.44, 1.23, z, .03, w, h, mat('#f0604d', .95), .012)
-box(3.42, 1.23, .98, .03, .22, .16, mat('#ffc24a', .95), .01)
+for w, z, h, d in ((.3, 1.32, .3, .026), (.42, .86, .5, .04)):               # Schuerze
+    box(3.44, 1.23, z, d, w, h, mat('#f0604d', .95), .012)
+box(3.415, 1.23, .98, .03, .22, .16, mat('#ffc24a', .95), .01)
 tube([(3.44, 1.12, 1.6), (3.43, 1.23, 1.69), (3.44, 1.34, 1.6)], .008, mat('#ffc24a', .95))
 box(3.44, 1.73, 1.3, .03, .2, .34, mat('#5fb0d8', .95), .012)  # Handtuch
 box(3.435, 1.73, 1.36, .03, .2, .05, mat('#fff1d2', .95), .008)
@@ -430,6 +431,8 @@ with cap() as TA:
         ball(TX + .55 * math.cos(a), TY + .55 * math.sin(a), .615, .024, mat('#f0604d', .9), sub=2)
     for i in range(22):
         a, q = random.random() * 6.28, .5 * math.sqrt(random.random())
+        if math.hypot(q * math.cos(a) - .05, q * math.sin(a) - .05) < .17:
+            continue
         cyl(TX + q * math.cos(a), TY + q * math.sin(a), .743, .018, .004, mat(random.choice(('#f0604d', '#fff6e4', '#5fae8a')), .95), seg=12)
     cyl(TX, TY, 0, .05, .7, woodv('#b5703a'))
     cyl(TX, TY, 0, .26, .06, mat('#b5703a', wood=True), r2=.16, bevel=.012)

@@ -217,18 +217,21 @@ def hgrid(x0, x1, y0, y1, res, m, dz=0.0):
 
 
 # Pflasterstein-Vorlage: runder Quader
-def stone_tpl():
-    a = []
-    c = .30
-    ring = [(-.5, -.5 + c), (-.5 + c, -.5), (.5 - c, -.5), (.5, -.5 + c), (.5, .5 - c), (.5 - c, .5), (-.5 + c, .5), (-.5, .5 - c)]
-    for s, z in ((1, -.35), (1.0, -.08), (.86, .06), (.55, .12)):
-        a += [(x * s, y * s, z) for x, y in ring]
-    f = []
+def stone_tpl(n=14):
+    a, f = [], []
+    ring = []
+    for i in range(n):
+        t = (i + .5) / n * 2 * math.pi
+        c, q = math.cos(t), math.sin(t)
+        e = 2 / 3.2                         # Superellipse: weiches Viereck
+        ring.append((.5 * math.copysign(abs(c) ** e, c), .5 * math.copysign(abs(q) ** e, q)))
+    for k_, z in ((1, -.35), (1.0, -.08), (.9, .045), (.62, .11)):
+        a += [(x * k_, y * k_, z) for x, y in ring]
     for k in range(3):
-        for i in range(8):
-            j = (i + 1) % 8
-            f.append((k * 8 + i, k * 8 + j, (k + 1) * 8 + j, (k + 1) * 8 + i))
-    f.append(tuple(24 + i for i in range(8)))
+        for i in range(n):
+            j = (i + 1) % n
+            f.append((k * n + i, k * n + j, (k + 1) * n + j, (k + 1) * n + i))
+    f.append(tuple(3 * n + i for i in range(n)))
     return a, f
 
 
@@ -267,8 +270,8 @@ STR_COLS = ['#b8aaa4', '#a89c9e', '#c8b8a8', '#9d9396', '#bdab9c']
 grout = mat('#8a7264', 1, noise=.2)
 hgrid(-90, 90, -110, 110, 1.6, mat('#79b84a', 1, noise=.25, noise_scale=.25), -.12)
 hgrid(-15, 15, -20, 11.8, .8, grout, -.02)
-hgrid(-6, 6, 11, 34, .4, mat('#6f6468', 1, noise=.2), -.02)
-hgrid(-12, 12, 33.6, 50, .6, mat('#6f6468', 1, noise=.2), -.021)
+hgrid(-6, 6, 11, 34, .4, mat('#8c7d78', 1, noise=.2), -.02)
+hgrid(-12, 12, 33.6, 50, .6, mat('#8c7d78', 1, noise=.2), -.021)
 cobbles(-14.2, 14.2, -19.6, 9, lambda x, y: (y < 9) & (y > -19.4) & (np.abs(x) < 14) & ~((x > 11.6) & (y < 8.4) & (y > -9.2)), SQ_COLS)
 cobbles(-3.3, 3.3, 9, 34.4, lambda x, y: (np.abs(x) < ST - .02) & (y >= 9) & (y < 34.4), STR_COLS, s=.25, arc=.5, wl=6.6)
 cobbles(-11.5, 11.5, 34.4, 49.5, lambda x, y: (y >= 34.4), STR_COLS + SQ_COLS[:2], s=.25)
@@ -358,7 +361,7 @@ def win_mesh(w, h, sh, box_):
         for s in (-1, 1):       # Vorhaenge
             box(s * w * .34, -.028, h * .02, w * .26, .02, h * .96, mat('#ffe9c9', .9), 0)
         for s in (-1, 1):
-            box(s * w / 2, -.05, -.05, .09, .13, h + .1, fr, .015, seg=2)
+            box(s * w / 2, -.045, -.04, .09, .11, h + .08, fr, .015, seg=2)
         for z in (-.05, h - .04):
             box(0, -.05, z, w + .09, .13, .09, fr, .015, seg=2)
         box(0, -.05, 0, .055, .09, h, fr, .01, seg=1)
@@ -491,7 +494,7 @@ def markise(w, d, z, y, c1, c2='#fff2dc', drop=.55, n=None):
         o.location = (x, y - d / 2, z - drop / 2)
         o.rotation_euler = (a, 0, 0)
         box(x, y - d - .012, z - drop - .14, sw, .03, .16, m, 0)
-        cyl(x, y - d - .012, z - drop - .15 - .015, sw / 2, .03, m, seg=16, rot=(90, 0, 0)).location.z = z - drop - .14
+        cyl(x, y - d - .012, z - drop - .15 - .015, sw / 2, .022, m, seg=16, rot=(90, 0, 0)).location.z = z - drop - .14
 
 
 def schaufenster(x, y, w, h, c, z=.55):
@@ -505,7 +508,7 @@ def schaufenster(x, y, w, h, c, z=.55):
     for i in range(int(w / .36)):
         ball(x - w / 2 + .24 + i * .36, y - .06, z + h * .52 + .14, .1, mat(random.choice(['#e8553c', '#ffbf3a', '#3f7fd1', '#4da85c', '#ff8fb0'])), sub=2, scale=(1, .5, 1))
     for s in (-1, 1):
-        box(x + s * w / 2, y - .06, z - .05, .12, .16, h + .1, fr, .02)
+        box(x + s * w / 2, y - .055, z - .04, .12, .14, h + .08, fr, .02)
     box(x, y - .06, z - .08, w + .1, .18, .12, fr, .02)
     box(x, y - .06, z + h - .04, w + .1, .18, .12, fr, .02)
     box(x, y - .06, z - .55, w + .1, .1, .5, fr, .02)
@@ -886,7 +889,7 @@ def buehne():
             o.rotation_euler = (a * -sy, 0, 0)
             if sy < 0:
                 box(x, -dd - .01, zt - .16, sw, .04, .2, mat('#e8483c' if i % 2 == 0 else '#fff0d2', .85), 0)
-                cyl(x, -dd - .01, 0, sw / 2, .04, mat('#e8483c' if i % 2 == 0 else '#fff0d2', .85), seg=16, rot=(90, 0, 0)).location.z = zt - .16
+                cyl(x, -dd - .01, 0, sw / 2, .03, mat('#e8483c' if i % 2 == 0 else '#fff0d2', .85), seg=16, rot=(90, 0, 0)).location.z = zt - .16
     for sx in (-1, 1):
         with At(sx * (W / 2 + .1), 0, 0, 90):
             prism([(-D / 2 - .2, 0), (D / 2 + .1, 0), (0, .9)], .05, mat('#ffc02e', .8), (0, 0, zt + .02))
@@ -1024,7 +1027,7 @@ def karussell():
         c = mat(['#e8483c', '#fff0d2'][i % 2], .8)
         w = 2 * math.pi * (R + .28) / 24 + .01
         box(ca * (R + .28), sa * (R + .28), zt - .05, .05, w, .4, mat(['#2f6fb0', '#ffc02e'][i % 2], .6), .01, a, seg=1)
-        o = cyl(ca * (R + .28), sa * (R + .28), 0, w / 2, .05, mat(['#2f6fb0', '#ffc02e'][i % 2], .6), seg=16)
+        o = cyl(ca * (R + .28), sa * (R + .28), 0, w / 2, .038, mat(['#2f6fb0', '#ffc02e'][i % 2], .6), seg=16)
         o.rotation_euler = Euler((0, math.radians(90), math.radians(a)))
         o.location.z = zt - .05
         ball(ca * (R + .34), sa * (R + .34), zt + .15, .06, mat('#fff0b8', emit=2), sub=2)
@@ -1066,8 +1069,8 @@ def bude(w, c1, c2, name, ware, schildc):
         box(0, D / 2 - .16, z, w - .1, .28, .05, wd, .01)
     with At(0, 0, 0):
         markise(w + .5, D + .75, 2.95, D / 2 + .15, c1, c2, .7)
-    box(0, -D / 2 - .52, 2.42, w * .9, .07, .46, mat(schildc, .6), .08)
-    text(name, 0, -D / 2 - .57, 2.65, min(.36, w * 1.35 / len(name)), mat('#fff2dc'), extrude=.02)
+    box(0, -D / 2 - .72, 2.4, w * .9, .07, .5, mat(schildc, .6), .08)
+    text(name, 0, -D / 2 - .775, 2.65, min(.36, w * 1.35 / len(name)), mat('#fff2dc'), extrude=.02)
     ware(w, D)
 
 
@@ -1234,15 +1237,18 @@ def bierbank(x, y, rot=0, tc='#e8483c'):
 
 with At() as G_KLEIN:       # alles, was auf dem Platz herumsteht (bei Bedarf ausblendbar)
     fass(-9.9, .1); fass(-10.4, -.4, s=.95); topf(-9.9, .1, .84, .7)
-    ballons(-9.5, .5, 0, 11, 3.1, 1.15)
-    stehtisch(-7.0, -4.6)
+    stehtisch(-10.6, -4.6)
     topf(-12.9, -5.8, 0, 1.2); topf(-13.4, 1.4, .0, 1.2, GER[1:3])
     bierbank(-11.9, -.6, 82); bierbank(-11.7, -7.6, 88, '#2f9ad8'); bierbank(-9.0, -11.0, 80, '#ffc02e')
     fass(8.7, 7.6)
+with At() as G_BALLONS:
+    ballons(-9.5, .5, 0, 11, 3.1, 1.15)
 with At() as G_OST:         # Sachen vor der Hecke, in Ansicht e weg
     kiste(8.0, -4.4, 0, 10, fill='#e8483c'); kiste(8.6, -4.75, 0, -8, fill='#ffa02e'); kiste(8.3, -4.6, .36, 30, '#c27f44', fill='#8fd04a')
     stehtisch(9.7, 4.4, '#ffe2ac'); topf(8.2, -.9, 0, 1.1)
 with At() as G_ECKE:        # Rand der Huepfburg-Ecke
+    wimpel((14.9, -10.8, 5.7), (.9, -19.5, 6.0), 1.0)
+    lichter((15.0, -13.4, 5.2), (4.9, -19.5, 5.4), .7, .7)
     ballons(10.2, -9.7, 0, 13, 3.0, 1.2); ballons(2.3, -18.0, 0, 11, 3.0, 1.15)
     topf(9.4, -18.6, 0, 1.3); topf(1.55, -18.9, 0, 1.2, ['#ffffff', '#ff6fa3', '#8a5fd0'])
     bench(12.6, -13.0, -90); topf(12.6, -11.6, 0, 1.2); topf(12.7, -14.5, 0, 1.2, GER[1:3])
@@ -1341,8 +1347,11 @@ for z in range(5):
             if front:
                 FGFL += [q for q in o if q]
 for yy in (-8.2, -3.85):
-    with At(11.3, yy):
-        bush(0, 0, .45, '#4f9f38')
+    for bx, by, br in ((11.35, yy, .42), (11.0, yy + .12, .3), (11.6, yy - .2, .36)):
+        ball(bx, by, br * .75, br * .95, mat('#3f8c33', 1, noise=.3, noise_scale=4), lumpy=.15, sub=3)
+        v_ = sphere_pts(420)
+        v_ = v_[v_[:, 2] > -.6]
+        leaves(v_ * br * rs.uniform(.92, 1.08, (len(v_), 1)) + (bx, by, br * .75), v_, .1, HGR)
 
 def ring(r0, r1, z, h, m, n=8, bev=.035):
     """n-eckiger Ring (Brunnenrand)."""
@@ -1398,10 +1407,7 @@ def brunnen():
     gd = mat('#ffc02e', .3, .45)
     ball(0, 0, 2.86, .2, gd)
     cyl(0, 0, 3.0, .06, .12, gd)
-    for i in range(5):
-        a = i / 5 * 6.283 + math.pi / 2
-        ball(math.cos(a) * .13, 0, 3.22 + math.sin(a) * .13, .07, gd, sub=3)
-    ball(0, 0, 3.22, .11, gd)
+    prism([(math.sin(i * math.pi / 5) * (.34 if i % 2 == 0 else .15), math.cos(i * math.pi / 5) * (.34 if i % 2 == 0 else .15)) for i in range(10)], .12, gd, (0, 0, 3.36), (0, 0, -22.5), bevel=.02)
     jm = mat('#bfeeff', .1, emit=.35)
     for i in range(8):
         a = (i + .5) / 8 * 6.283
@@ -1450,7 +1456,7 @@ with At(-.3, 52.6, ZTOP):       # Kirche
         ball(0, 0, 15.45, .22, mat('#ffc02e', .3, .4))
         cyl(0, 0, 15.45, .04, .9, mat('#ffc02e', .3, .4))
 
-baum(-4.7, 36.4, ZTOP, 5.5, 1.7, dens=70, leaf=.17)       # grosse Linde oben links (von unten gesehen)
+baum(-4.7, 36.4, ZTOP, 6.5, 1.5, dens=170, leaf=.105)       # grosse Linde oben links (von unten gesehen)
 baum(8.0, 42.0, ZTOP, 6.0, 1.5)
 baum(-9.6, 46.5, ZTOP, 5.6, 1.4)
 baum(8.6, 49.5, ZTOP, 5.4, 1.3)
@@ -1489,7 +1495,7 @@ for i in range(150):
     put(wald[i % 3], x, y, H(y) if abs(x) < 40 else H(y) * .8, rs.uniform(0, 360), rs.uniform(.8, 1.5))
 for x in (-19, -12, -5, 3, 9, 16, 22):
     put(wald[int(x) % 3], x, -31 + rs.uniform(-1.5, 1.5), 0, rs.uniform(0, 360), 1.35)
-for x, y, z, s in ((-40, 120, 47, 5), (22, 130, 58, 5.5), (62, 110, 40, 4.5), (-80, 90, 45, 5), (-30, -120, 36, 5), (28, -130, 45, 5.5), (70, -90, 40, 5), (-75, -80, 42, 4.5), (110, 10, 42, 5), (100, -35, 36, 4), (105, 45, 40, 4), (-110, 0, 40, 5)):
+for x, y, z, s in ((-40, 120, 47, 5), (22, 130, 58, 5.5), (62, 110, 40, 4.5), (-80, 90, 45, 5), (-30, -120, 36, 5), (28, -130, 45, 5.5), (70, -90, 40, 5), (-75, -80, 42, 4.5), (110, 32, 42, 5), (100, -35, 36, 4), (105, 45, 40, 4), (-110, 0, 40, 5)):
     cloud(x, y, z, s)
 
 # ------------------------------------------------------------------ Licht und Ansichten
@@ -1501,6 +1507,19 @@ def sonne(el, rz, p=3.7, c='#ffdca4'):
     SUN.rotation_euler = (math.radians(90 - el), 0, math.radians(rz))
     SUN.data.energy = p
     SUN.data.color = rgb(c)[:3]
+
+
+def fuell(p, rz, c='#ffd9b0'):
+    """warmes, schattenloses Fuelllicht fuer Ansichten im Schatten"""
+    _sun = bpy.data.objects.get('fuell')
+    if not _sun:
+        l = bpy.data.lights.new('fuell', 'SUN')
+        l.use_shadow = False
+        _sun = bpy.data.objects.new('fuell', l)
+        bpy.context.scene.collection.objects.link(_sun)
+    _sun.data.color = rgb(c)[:3]
+    _sun.data.energy = p
+    _sun.rotation_euler = (math.radians(42), 0, math.radians(rz))
 
 
 def weg(*groups):
@@ -1558,17 +1577,21 @@ render('markt', 'b', {
 da(G_WIMPEL2, G_WIMPEL3)
 
 # c: oben am Brunnen im Schatten der Linde, Blick die Strasse hinunter auf den Platz
-sonne(45, -97)
+sonne(52, -97)
+fuell(.95, 165)
 kam((-.5, 43.0, ZTOP + 2.4), (-.5, 33, ZTOP + 1.12), 28)
 render('markt', 'c', {
     'brunnen': P(.3, 36.0), 'opa': P(-.15, 37.1), 'mitte': P(-.6, 36.9), 'links': P(.35, 37.5), 'rechts': P(-2.9, 37.3),
-    'laster': P(-1.7, 33.9), 'fahrer': P(-2.7, 36.3), 'strasse': P(0, 27), 'unten': (0, 7, 0)})
+    'laster': P(-.6, 33.6), 'fahrer': P(-2.5, 36.0), 'strasse': P(0, 27), 'unten': (0, 7, 0)})
 
 # d: Halbtotale auf dem Platz vor Buehne und Zuckerwattebude
 sonne(48, -24)
+fuell(0, 0)
+weg(G_BALLONS)
 kam((-1.9, -6.4, 1.3), (-7.0, 1.4, 1.42), 31, 5.2, 2.4)
 render('markt', 'd', {
-    'jule': (-4.6, -2.2, 0), 'mitte': (-4.5, -1.9, 0), 'links': (-5.7, -3.0, 0), 'rechts': (-3.3, -1.3, 0), 'buehne': buehne_pt(.2, -.9)})
+    'jule': (-4.6, -2.2, 0), 'mitte': (-4.5, -1.9, 0), 'links': (-5.7, -3.0, 0), 'rechts': (-3.3, -1.3, 0), 'buehne': buehne_pt(.2, -.9)}, exposure=.12)
+da(G_BALLONS)
 
 # e: Hecke mit freiem Streifen, Beet rechts. h1..h10 hintere Reihe, v1..v10 vordere Reihe
 sonne(38, -78)
@@ -1583,12 +1606,14 @@ da(G_KAR, BUD['brezel'], BUD['obst'], G_OST, G_WIMPEL2, G_WIMPEL3)
 
 # f: am Bordstein unten an der Bergstrasse, im Hausschatten; Blick auf den Platz mit Karussell
 sonne(36, -108)
+fuell(.8, -150)
 kam((-1.6, 14.0, 1.5), (3.75, 8.05, 1.36), 35, 5.6, 1.6)
 render('markt', 'f', {
     'bordstein': P(3.3, 10.6, .15), 'du': P(3.3, 10.6, .15), 'opa': P(1.25, 9.25), 'links': P(3.1, 10.6), 'rechts': P(1.15, 9.15), 'mitte': P(2.1, 9.9)}, exposure=.15)
 
 # g: Suedost-Ecke fuer die Huepfburg
 sonne(44, -122)
+fuell(0, 0)
 weg(G_WIMPEL3)
 kam((-.5, -6.6, 1.6), (6.6, -15.5, 1.75), 28)
 render('markt', 'g', {

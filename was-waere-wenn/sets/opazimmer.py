@@ -139,7 +139,7 @@ box(WX, 6.6, -2, 14, .1, 9, mat('#86ccff', 1, emit=.75), 0)
 for i in range(6):
     ball(WX - 2.0 + i * .8, 4.6 + (i % 2) * .4, .35 + random.random() * .35, .8, mat('#66b545', .9, noise=.35, noise_scale=3, emit=.22), lumpy=.25, sub=3)
 for i in range(4):
-    ball(WX - .5 + i * .3, 6.2, 2.05 + (i % 2) * .1, .26, mat('#ffffff', 1, emit=.5), sub=3)
+    noshadow(ball(WX + .95 + i * .28, 6.2, 2.2 + (i % 2) * .1, .24, mat('#ffffff', 1, emit=.5), sub=3))
 F = mat('#fbefd8', .5)
 for sx in (-1, 1):
     box(WX + sx * WW / 2, YB, WZ - .02, .09, .16, WH + .06, F, .015)
@@ -197,13 +197,15 @@ tube([(SX - SW / 2 + .04, SY, 1.68), (DIV, SY, 1.68)], .016, BRASS)
 def mantel(c, L=1.1, kragen='#6b3f22', w=.2):
     """Haengt an der Stange (z=0), schmal in x, von der Seite gesehen leicht gedreht."""
     m = mat(c, .95, noise=.12, noise_scale=9)
-    tube([(0, 0, .0), (0, 0, -.06)], .006, '#c9d3dc')
+    tube([(0, 0, .02), (0, 0, -.15)], .007, mat('#c9d3dc', .3, .6))
     o = cyl(0, 0, -.12 - L, 1.08, L - .09, m, r2=.94, seg=28); o.scale = (w, .1, 1)
     ball(0, 0, -.215, 1, m, (w * 1.02, .095, .085), sub=4)
     for s in (-1, 1):
-        a = cyl(s * w * 1.02, -.01, -.9, .054, .68, m, r2=.064, seg=20)
-        a.rotation_euler = (0, math.radians(s * 4), 0)
-        cyl(s * w * 1.15, -.01, -.925, .064, .06, mat(kragen, .9), seg=20)
+        a = cyl(s * w * 1.02, -.01, -.9, .054, .68, m, r2=.064, seg=24)
+        a.rotation_euler = (0, math.radians(-s * 4), 0)
+        ball(s * (w * 1.02 - .024), -.01, -.222, .0645, m, sub=3)
+        a = cyl(s * (w * 1.02 + .024), -.01, -.93, .061, .06, mat(kragen, .9), seg=24, bevel=.006)
+        a.rotation_euler = (0, math.radians(-s * 4), 0)
     k = mat(kragen, .95)
     for s in (-1, 1):
         prism([(0, 0), (s * .085, .03), (s * .06, .115), (s * .012, .125)], .03, k, (0, -.088, -.3), (-10, 0, 0), bevel=.006)
@@ -215,10 +217,10 @@ def mantel(c, L=1.1, kragen='#6b3f22', w=.2):
 
 
 for i, (c, L, k) in enumerate((('#3f6fa8', 1.12, '#28497a'), ('#c9502f', .98, '#8a2f1c'), ('#c99a4e', 1.2, '#7a5224'), ('#4f8a5a', 1.04, '#2f5c3a'))):
-    group(lambda: mantel(c, L, k, .165), SX - .665 + i * .19, SY - .02 - .05 * (i % 2), 1.69, (-24, 16, -14, 20)[i])
+    group(lambda: mantel(c, L, k, .165), SX - .665 + i * .19, SY + .09 - .17 * (i % 2), 1.69, (-8, 12, -6, 14)[i])
 # Schal ueber dem gelben Mantel
 for i in range(8):
-    box(SX - .235 + (i % 2) * .0, SY - .165, 1.0 + i * .06, .09, .02, .06, mat('#f3c24a' if i % 2 else '#d9573f', .95), .006)
+    box(SX - .235 + (i % 2) * .0, SY - .05, 1.0 + i * .06, .09, .02, .06, mat('#f3c24a' if i % 2 else '#d9573f', .95), .006)
 # unten links: Schuhe, Koffer
 def schuh(c='#6b3a1c'):
     m = mat(c, .3)
@@ -417,7 +419,7 @@ def pantoffel():
     o = cyl(0, .06, 0, 1, .025, mat('#f0c878', .95), seg=24); o.scale = (.058, .12, 1)
 
 
-group(pantoffel, 1.62, .62, .0, -20); group(pantoffel, 1.78, .58, .0, -35)
+group(pantoffel, 1.5, .72, .025, 62, 1.15); group(pantoffel, 1.56, .56, .025, 78, 1.15)
 # Zeitungskorb rechts, Pflanze links
 cyl(2.75, .75, 0, .16, .26, mat('#d9a25a', .9, noise=.3, noise_scale=30), r2=.2, bevel=.012)
 for i in range(4):

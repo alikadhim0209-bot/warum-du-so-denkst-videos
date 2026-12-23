@@ -2,6 +2,7 @@
 const CAST = require('../cast.js');
 module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK, drawChar, HAIR, hand }) => {
   const LANG = { dims: { leg: 214, th: 196 }, h: 1.87 }; // DU auf dem Foto: ein Kopf groesser als Jule
+  const JUBEL = { L: [.95, -.5, 'open'], R: [.95, -.5, 'open'], wob: .14, wf: 9 }; // Arme hoch, Gesicht frei (Kinderfiguren)
   const barthaare = c => { for (const [x, l, a] of [[-14, 25, -5], [3, 32, 2], [19, 23, 7]]) line(c, [[x, 128], [x + a * .4, 128 + l * .6], [x + a, 128 + l]], 6, '#4a2a18'); };
   // ---------- eigene Requisiten ----------
   P.reg('foto_roentgen', (c, o) => { // Ursprung Mitte, 300 x 380
@@ -47,7 +48,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   // 1 Garten: Papa sucht den Winkel
   S(1, 'garten_a', k => {
     const f = k.w('Papa'); k.trans('white', .35); k.mood('froehlich'); k.cam([[0, 960, 600, 1.12], [k.d, 900, 640, 1.34]]);
-    k.actor('mama', { at: 'tisch', dx: -330, dy: 12, yaw: -.2, emo: 'happy', arms: 'wave', s: 1.05 });
+    k.actor('mama', { at: 'tisch', dx: 215, dy: 12, yaw: -.35, emo: 'happy', arms: 'wave', s: 1.05 });
     k.prop('dog', { at: 'hinten', dx: [[0, -420], [k.d, -40, 'lin']], s: .8, mode: 'run' });
     paar(k, { x: 520, y: 985, ppm: 285 }, { du: 'smile', ju: 'laugh', stJ: { dy: k.kf([[0, 0], [.4, 0], [.55, -26, 'out'], [.7, 0, 'in'], [1.6, 0], [1.75, -24, 'out'], [1.9, 0, 'in']]) }, ja: { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.5, -.86, 'open'] } });
     k.actor('papa', { at: [[0, [1130, 1010, 300]], [f - .2, [1130, 1010, 300]], [f + .4, [1290, 1040, 312]], [k.d, [1290, 1040, 312]]], yaw: -.75, legs: [[0, 'stand'], [f - .2, 'walk'], [f + .4, 'lunge']], freq: 3, crouch: [[f + .3, 0], [f + .6, .55]], lean: [[f + .3, 0], [f + .6, -14]], emo: [[0, 'happy'], [f + .5, 'determined']], arms: [[0, { L: [.9, -.1, 'open'], R: [-.1, .5, 'grip', 0, 'front'] }], [f + .3, { L: [.1, -.05, 'grip', 0, 'front'], R: [-.72, -.1, 'grip', 0, 'front'] }]], hold: { R: { p: 'camera', s: .95, y: -14, under: false } } });
@@ -55,10 +56,10 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // 2 Durch den Sucher: Kopf passt nicht drauf, Arm in Arm, Blitz
   S([1, 'Du'], 'garten_b', k => {
-    const z = k.w('Arm') + .55; k.trans('whip', .18); k.cam([[0, 1060, 800, 1.35], [.38, 1060, 800, 1.35], [.78, 1010, 610, 1.17], [k.d, 1010, 605, 1.2]]); k.flash(z, .5, '#ffffff', 1); k.sfx('tick', .4, .5); k.sfx('tick', z - .3, .8); k.sfx('shutter', z);
+    const z = k.w('Arm') + .55; k.trans('whip', .18); k.cam([[0, 1060, 800, 1.35], [.38, 1060, 800, 1.35], [.78, 1010, 560, 1.14], [k.d, 1010, 558, 1.16]]); k.flash(z, .5, '#ffffff', 1); k.sfx('tick', .4, .5); k.sfx('tick', z - .3, .8); k.sfx('shutter', z);
     paar(k, { x: 800, y: 1290, ppm: 560 }, { du: k.t > .8 ? 'smile' : 'awkward', ju: 'joy', ja: k.t > .5 ? undefined : { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.86, -.42, 'open'] }, lookD: [0, 0] });
     k.screen(c => { const g = k.t > z - .3 && k.t < z; c.lineCap = 'round'; for (const [x, y, a, b] of [[120, 90, 1, 1], [1800, 90, -1, 1], [120, 990, 1, -1], [1800, 990, -1, -1]]) { c.beginPath(); c.moveTo(x + a * 130, y); c.lineTo(x, y); c.lineTo(x, y + b * 100); c.strokeStyle = 'rgba(42,20,104,.75)'; c.lineWidth = 22; c.stroke(); c.strokeStyle = '#ffffff'; c.lineWidth = 11; c.stroke(); }
-      c.strokeStyle = g ? '#7dff8a' : 'rgba(255,255,255,.9)'; c.lineWidth = 7; const q = clamp((k.t - .35) / .4), e = EASE.out(q); for (const [x, y] of [[565, 215], [925, 440]]) c.strokeRect(x + (1 - e) * 170, y - (1 - e) * 90, 265, 265); c.fillStyle = '#e8453c'; c.beginPath(); c.arc(200, 160, 16, 0, 7); c.fill(); });
+      c.strokeStyle = g ? '#7dff8a' : 'rgba(255,255,255,.9)'; c.lineWidth = 7; const q = clamp((k.t - .35) / .4), e = EASE.out(q); for (const [x, y] of [[585, 250], [925, 480]]) c.strokeRect(x + (1 - e) * 170, y - (1 - e) * 90, 265, 265); c.fillStyle = '#e8453c'; c.beginPath(); c.arc(200, 160, 16, 0, 7); c.fill(); });
   });
   // 3 Elf Minuten Unterschied: zwei gleich grosse Babys
   S(2, 'arzt_a', { blur: 9, tint: '#ffe6ee' }, k => {
@@ -66,7 +67,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     [[600, 'du1', undefined, '14:02', k.w('Elf'), 'happy'], [1320, 'jule10', J, '14:13', k.w('Minuten') + .12, 'joy']].forEach(([x, n, sp, uhr, t0, e], i) => {
       if (k.t < t0 - .05 && i) return; const y = i ? k.kf([[t0, -300, 'out'], [t0 + .28, 0, 'bounce']]) : 0;
       k.draw(c => { c.translate(0, y); shape(c, rr(x - 250, 560, 500, 330, 46), '#bfe3f2', { shW: 50 }); });
-      k.actor(n, { at: [x, 890, 640], dy: y, sp, legs: 'sitfloor', arms: i ? 'cheer' : 'lap', emo: e, shadow: false, tilt: i ? 6 : -4 });
+      k.actor(n, { at: [x, 890, 640], dy: y, sp, legs: 'sitfloor', arms: i ? JUBEL : 'lap', emo: e, shadow: false, tilt: i ? 6 : -4 });
       k.draw(c => { c.translate(0, y); shape(c, rr(x - 270, 740, 540, 210, 40), '#ffffff', { shW: 40 }); shape(c, rr(x - 150, 782, 300, 126, 22), i ? '#ffd3e6' : '#c9f0dc', { lw: 8, shW: 14 }); c.font = '96px Lilita'; c.textAlign = 'center'; c.fillStyle = col(INK); c.fillText(uhr, x, 880); });
     });
     k.sfx('pop', k.w('Elf')); k.sfx('boing', k.w('Minuten') + .15, .6);
@@ -83,15 +84,17 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   S(3, 'arzt_b', k => {
     k.trans('whip', .2); const a = k.w('röntgt') + .1, L = A(k, 'lichtkasten', [925, 380, 345]), q = L.ppm / 400; k.cam([[0, 1000, 560, 1.12], [k.d, 1010, 500, 1.3]]);
     k.sfx('squeak', a - .15, .35); k.sfx('click', a + .3, .9); k.sfx('hum', 9, 0);
-    k.prop('foto_roentgen', { at: { x: L.x, y: L.y, ppm: L.ppm }, dx: [[0, 420], [a, 0, 'out']], dy: [[0, 260], [a, 0, 'out']], rot: [[0, 40], [a, 0], [a + .2, 3], [a + .4, 0]], s: .88 });
+    const arzt = () => k.actor('aerztin', { at: A(k, 'aerztin', [1500, 1255, 505]), dx: [[0, 0], [a - .3, -190, 'io'], [a + .3, -190], [a + .75, 0]], yaw: [[0, -.5], [k.d, -.7]], emo: [[0, 'neutral'], [a + .5, 'surprised']], look: [-.7, -.2], arms: [[0, { L: [.9, -.1, 'grip', 0, 'front'], R: [.24, .95, 'relax'] }], [a - .15, { L: [.98, -.5, 'grip', 0, 'front'], R: [.24, .95, 'relax'] }], [a + .5, { L: [.95, -.2, 'point', 0, 'front'], R: [-.02, .74, 'fist', 0, 'mid', 1] }]], lean: [[0, 0], [a, -9], [a + .5, 0]] });
+    const H = arzt().handL, zu = k.kf([[a - .22, 0], [a, 1, 'io']]), fx = H[0] - 95, fy = H[1] - 95; // Bild haengt an der Hand, bis es am Leuchtkasten sitzt
+    k.prop('foto_roentgen', { at: { x: fx + (L.x - fx) * zu, y: fy + (L.y - fy) * zu, ppm: L.ppm }, rot: [[0, 12], [a - .2, 8], [a, 0], [a + .2, 3], [a + .4, 0]], s: .88 });
     if (k.t > a + .3 && !(k.t > a + .4 && k.t < a + .48)) k.fx('glow', { x: L.x, y: L.y, r: 330, rgb: '150,215,255', a: .5 });
     k.actor('du14', { at: A(k, 'du', [470, 1240, 482]), dx: 40, yaw: .55, emo: [[0, 'curious'], [a + .3, 'surprised'], [k.w('Hand') + .3, 'awkward']], look: [[0, .5, 0], [a + .3, .9, -.6]], arms: [[0, 'down'], [k.w('deine'), { L: [.24, .95, 'relax'], R: [.9, .0, 'open', 0, 'front'] }]], overHead: barthaare });
-    k.actor('aerztin', { at: A(k, 'aerztin', [1500, 1255, 505]), yaw: [[0, -.5], [k.d, -.7]], emo: [[0, 'neutral'], [a + .5, 'surprised']], look: [-.7, -.2], arms: [[0, { L: [.95, .1, 'grip', 0, 'front'], R: [.24, .95, 'relax'] }], [a, { L: [.95, -.45, 'grip', 0, 'front'], R: [.24, .95, 'relax'] }], [a + .5, { L: [.95, -.2, 'point', 0, 'front'], R: [-.02, .74, 'fist', 0, 'mid', 1] }]], lean: [[0, 0], [a, -5], [a + .5, 0]] });
+    arzt();
   });
   // 6 Drei schnelle Blicke: Bild, Akte
   const doc = (k, o) => k.actor('aerztin', { at: [960, 1430, 640], ...o });
   S([3, 'Sie'], 'arzt_b', { blur: 6 }, k => {
-    const b = k.w('Bild') - .1, a = k.w('Akte') - .1; k.cam([[0, 960, 500, 1.05], [k.d, 960, 495, 1.12]]);
+    const b = k.w('Bild') - .1, a = k.w('Akte') - .1; k.cam([[0, 990, 505, 1.0], [k.d, 992, 500, 1.05]]);
     doc(k, { yaw: [[0, 0], [b - .12, 0], [b + .06, -.85, 'out'], [a - .12, -.8], [a + .08, .85, 'out'], [k.d, .82]], look: [[0, 0, 0], [b, -1, .3], [a - .1, -1, .3], [a + .05, 1, .35]], pitch: [[0, 0], [b, .35], [a - .1, .35], [a, .4]], emo: [[0, 'neutral'], [b + .3, 'confused'], [a + .3, 'think']], tilt: [[b, 0], [b + .1, -5], [a, -4], [a + .12, 6]],
       arms: { L: [.68, .14, 'grip', 0, 'front'], R: [.68, .18, 'grip', 0, 'front'] }, hold: { L: { p: 'foto_bild', s: 1.02, y: -40, x: -128, rot: [[0, -5], [b, -5], [b + .15, 3], [b + .35, -5]] }, R: { p: 'foto_akte', s: 1.0, y: -20, x: 160, rot: [[0, 5], [a, 5], [a + .15, -3], [a + .35, 5]] } } });
     k.sfx('swish', b, .8); k.sfx('swish', a, .8); k.sfx('paper', a + .2, .5);
@@ -100,7 +103,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   S([3, 'Dann', 2], 'arzt_b', { blur: 5 }, k => {
     const d = k.w('dich') - .1; k.cam([[0, 960, 480, 1.08], [k.d, 960, 480, 1.14]]); k.sfx('swish', d, .9); k.sfx('gasp', d + .15, .35);
     k.actor('du14', { at: [560, 1390, 610], yaw: .55, emo: [[0, 'neutral'], [d + .15, 'awkward']], look: [[0, .2, .2], [d + .1, 1, 0]], arms: 'down', overHead: barthaare, tilt: [[d, 0], [d + .2, -5]] });
-    k.actor('aerztin', { at: [1370, 1420, 610], yaw: [[0, .7], [d - .06, .7], [d + .1, -.8, 'out']], look: [[0, 1, .4], [d, -1, 0]], emo: [[0, 'think'], [d, 'surprised']], lean: [[d, 0], [d + .15, -7, 'back']], arms: { L: [-.2, .6, 'grip', 0, 'front'], R: [.1, .5, 'grip', 0, 'front'] }, hold: { R: { p: 'foto_akte', s: .82, y: -20, x: 0, rot: 4 } } });
+    k.actor('aerztin', { at: [1370, 1420, 610], yaw: [[0, .7], [d - .06, .7], [d + .1, -.8, 'out']], look: [[0, 1, .4], [d, -1, 0]], emo: [[0, 'think'], [d, 'surprised']], lean: [[d, 0], [d + .15, -7, 'back']], arms: { L: [-.2, .6, 'grip', 0, 'front'], R: [.1, .5, 'grip', 0, 'front'] }, hold: { R: { p: 'foto_akte', s: .74, y: -46, x: 0, rot: 4 } } });
   });
   // 8 Laut Geburtsurkunde vierzehn
   S(4, 'arzt_b', { blur: 7 }, k => {
@@ -126,15 +129,15 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   };
   S(6, 'garten_a', k => {
     const b = k.w('Bein') + .05; k.trans('dissolve', .35); k.freeze([[b, 99]], { from: [760, 980] }); k.cam([[0, 900, 640, 1.2], [b, 900, 650, 1.32], [k.d, 910, 650, 1.25]]);
-    gast(k); k.actor('jule10', { at: [1060, 1000, 400], yaw: -.3, emo: 'laugh', arms: 'cheer', dy: k.wkf([[0, 0], [.3, -34, 'out'], [.6, 0, 'in'], [1.2, 0], [1.6, -44, 'out'], [2, 0, 'in']]) });
+    gast(k); k.actor('jule10', { at: [1100, 1000, 400], yaw: -.3, emo: 'laugh', arms: JUBEL, dy: k.wkf([[0, 0], [.3, -34, 'out'], [.6, 0, 'in'], [1.2, 0], [1.6, -44, 'out'], [2, 0, 'in']]) });
     k.actor('du10', { at: [760, 1000, 400], yaw: .15, emo: [[0, 'happy'], [b, 'smug']], legs: [[0, 'stand'], [b - .12, 'high']], arms: [[0, 'hips'], [b - .12, 'balance']], look: [.5, 0] });
   });
   // 12 Du nicht: du waechst in der Pause
   S([6, 'Du', 2], 'garten_a', k => {
-    k.freeze(true); const T = [k.w('nicht') + .12, k.w('einfach'), k.w('weiter') + .05, k.w('älter') + .05]; k.cam([[0, 900, 640, 1.3], [k.d, 890, 610, 1.27]]);
+    k.freeze(true); const T = [k.w('nicht') + .12, k.w('einfach'), k.w('weiter') + .05, k.w('älter') + .05]; k.cam([[0, 900, 640, 1.3], [k.d, 890, 575, 1.24]]);
     k.actor('papa', { at: 'rechts', dx: 60, yaw: -.4, emo: 'laugh', arms: 'overhead', dy: -30 }); k.prop('dog', { at: 'links', dx: -50, dy: -90, s: .95, mode: 'jump' }); k.prop('ball', { at: [1130, 330, 300] });
     for (let i = 0; i < 12; i++) { const u = ((k.t * .62 + i / 12) % 1), x = 1060 - u * 1000 + Math.sin(i * 3) * 40, y = 300 + rnd(i) * 420 - Math.sin(u * 3.1) * 130; if (k.t > T[0] - .2) k.prop('foto_blatt', { at: [x + 260, y, 400], s: .6 + rnd(i + 4) * .35, rot: k.t * 130 * (i % 2 ? 1 : -1) + i * 40, n: 1 + (i * 7) % 28, free: true, alpha: Math.min(1, u * 6, (1 - u) * 5) }); }
-    k.actor('jule10', { at: [1060, 1000, 400], yaw: -.3, emo: 'laugh', arms: 'cheer', dy: -30 });
+    k.actor('jule10', { at: [1100, 1000, 400], yaw: -.3, emo: 'laugh', arms: JUBEL, dy: -30 });
     const n = T.filter(q => k.t >= q).length, sp = [{}, { h: 1.5 }, { build: 'teen', h: 1.62 }, { build: 'teen', h: 1.72, bags: .8 }, { build: 'teen', ...LANG, bags: .9 }][n], z = n ? k.t - T[n - 1] : 9;
     k.actor('du10', { at: [760, 1000, 400], sp, yaw: .2, legs: 'oneleg', arms: z < .3 ? 'shrug' : 'balance', s: z < .35 ? 1 + Math.sin(z / .35 * Math.PI) * .07 : 1, emo: [[0, 'curious'], [T[0], 'surprised'], [T[1], 'worried'], [T[3], 'sad']], look: [[0, .4, .6], [T[1], .9, .5], [T[3], .6, .8]], overHead: n > 3 ? barthaare : undefined });
     T.forEach((q, i) => { k.sfx('pop', q, .7); k.sfx('tick', q + .15, .5); }); for (let q = T[0]; q < k.d; q += .22) k.sfx('paper', q, .18);
@@ -142,8 +145,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   // 13 Drei Torten ohne Gaeste
   S(7, 'garten_a', k => {
     k.freeze(true); const P0 = [.08, .5, .92], P1 = [k.w('Drei', 2) + .1, k.w('ganze') + .1, k.w('Jahre', 2) + .15], v = k.w('verbraucht'); k.cam([[0, 960, 610, 1.18], [v, 960, 590, 1.36], [k.d, 960, 580, 1.44]]);
-    k.actor('jule10', { at: 'links', dx: -20, dy: -20, yaw: .5, emo: 'laugh', arms: 'cheer' }); k.actor('papa', { at: 'rechts', dx: 40, dy: -20, yaw: -.5, emo: 'laugh', arms: 'cheer' }); k.actor('mama', { at: 'tisch', dx: 330, yaw: -.4, emo: 'joy', arms: 'wave' });
-    k.actor('du14', { at: [960, 1030, 400], yaw: 0, emo: [[0, 'curious'], [P1[0], 'worried'], [v, 'sad']], arms: { L: [.12, .55, 'relax'], R: [.12, .55, 'relax'] }, look: [[0, -.8, .8], [P0[1], 0, .9], [P0[2], .8, .8], [P1[0], -.8, .8], [P1[1], 0, .9], [P1[2], .8, .8], [v, 0, .9]], tilt: [[v, 0], [v + .5, -7]], overHead: barthaare });
+    k.actor('jule10', { at: 'links', dx: -20, dy: -20, yaw: .5, emo: 'laugh', arms: JUBEL }); k.actor('papa', { at: 'rechts', dx: 40, dy: -20, yaw: -.5, emo: 'laugh', arms: 'cheer' }); k.actor('mama', { at: 'tisch', dx: 330, yaw: -.4, emo: 'joy', arms: 'wave' });
+    k.actor('du14', { at: [960, 985, 400], yaw: 0, legs: 'oneleg', emo: [[0, 'curious'], [P1[0], 'worried'], [v, 'sad']], arms: { L: [.12, .55, 'relax'], R: [.12, .55, 'relax'] }, look: [[0, -.8, .8], [P0[1], 0, .9], [P0[2], .8, .8], [P1[0], -.8, .8], [P1[1], 0, .9], [P1[2], .8, .8], [v, 0, .9]], tilt: [[v, 0], [v + .5, -7]], overHead: barthaare });
     k.prop('table', { at: [960, 1050, 400], w: 860, hh: 215, cloth: '#fff1d6', free: true, shadow: 420 });
     [15, 16, 17].forEach((n, i) => { const x = 960 + (i - 1) * 278; if (k.t < P0[i] - .1) return; const y = k.kf([[P0[i] - .1, -430], [P0[i] + .1, 0, 'in']]), aus = k.t > P1[i], z = k.t - P0[i] - .1;
       k.prop('foto_torte', { at: [x, 834, 400], dy: y, n, s: 1.02 + (z > 0 && z < .25 ? Math.sin(z / .25 * 3.14) * .06 : 0), aus, weg: k.kf([[v + i * .12, 0], [v + .4 + i * .12, 1, 'in']]), color: ['#ffd08a', '#f7c98a', '#d9a878'][i], guss: ['#ff8fb1', '#8fd0ff', '#c9a6ff'][i], free: true });
@@ -156,9 +159,9 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     [['#8fb4d8', 'du10'], ['#a3a8dc', 'du10'], ['#8cc3cf', 'du13']].forEach(([bg, who], i) => {
       const t0 = T[i]; if (k.t < t0) return; const y = k.kf([[t0, 1150], [t0 + .26, 0, 'back']]), x0 = 60 + i * 610, cx = x0 + 290, c = k.ctx, lt = k.t - t0;
       c.save(); c.translate(0, y); c.save(); c.beginPath(); rr(x0, 60, 580, 960, 40)(c); c.clip(); c.fillStyle = bg; c.fillRect(x0, 60, 580, 960); c.fillStyle = 'rgba(255,255,255,.14)'; for (let j = 0; j < 12; j++) { c.beginPath(); c.moveTo(cx, 330); c.arc(cx, 330, 1200, j / 12 * 6.283 + k.t * .25, (j + .5) / 12 * 6.283 + k.t * .25); c.fill(); }
+      for (let j = 0; j < 5; j++) { const u = (lt * 1.1 + j / 5) % 1; k.prop('foto_blatt', { at: [x0 + 620 - u * 700, 180 + ((j * 137 + i * 60) % 330), 400], s: .85, rot: lt * 220 + j * 70, n: 1 + (j * 9 + i * 5) % 30 }); }
       k.prop('clock', { at: [cx, 250, 620], s: 1.05, free: true, h: k.t * 3, m: k.t * 30 });
       const zeiger = k.t * 14; k.draw(q => { q.translate(cx, 250); q.save(); q.beginPath(); q.arc(0, 0, 62, 0, 7); q.fillStyle = '#ffffff'; q.fill(); q.restore(); line(q, [[0, 0], [Math.cos(zeiger) * 72, Math.sin(zeiger) * 72]], 11); line(q, [[0, 0], [Math.cos(zeiger / 5) * 46, Math.sin(zeiger / 5) * 46]], 15); });
-      for (let j = 0; j < 5; j++) { const u = (lt * 1.1 + j / 5) % 1; k.prop('foto_blatt', { at: [x0 + 620 - u * 700, 180 + ((j * 137 + i * 60) % 330), 400], s: .85, rot: lt * 220 + j * 70, n: 1 + (j * 9 + i * 5) % 30 }); }
       const g = { at: [cx, 1100 + (i === 2 ? 40 : 0), i === 2 ? 440 : 480], shadow: false };
       if (i === 0) k.actor(who, { ...g, yaw: .15, emo: 'happy', look: [.6, .7], arms: { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [.1, .08, 'grip', 0, 'front'] }, hold: { R: { p: 'foto_socke', s: 1.15, y: 96, x: 6, rot: Math.sin(k.t * 8) * 8 } } });
       if (i === 1) k.actor(who, { ...g, yaw: 0, emo: 'tired', look: [Math.sin(k.t * 7) * .7, .9], arms: { L: [-.1, .4, 'grip', 0, 'front'], R: [-.1, .4, 'grip', 0, 'front'] }, front: (q, z) => { q.save(); q.translate(z.neck[0], z.neck[1] + 112); q.scale(1.1, 1.1); P.draw(q, 'foto_mathe', {}, 0); q.restore(); } });
@@ -172,7 +175,14 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   // ---------- Spiegel ----------
   const N = [.66, .72, 1], glas = c => smooth([[1452, 372], [1476, 326], [1590, 314], [1712, 306], [1738, 340], [1740, 640], [1741, 950], [1722, 986], [1590, 974], [1462, 952], [1440, 916], [1446, 640]])(c);
   const spiegelbild = (k, o) => { const c = k.ctx; c.save(); c.beginPath(); glas(c); c.clip(); c.fillStyle = col('#5f86c8'); c.fillRect(1400, 280, 380, 740); c.fillStyle = col('#4a6cae'); c.fillRect(1400, 760, 380, 300); k.actor('du14', { at: [1596, 1040, 362], shadow: false, yaw: -.3, overHead: barthaare, ...o }); c.fillStyle = 'rgba(220,240,255,.16)'; c.beginPath(); poly([[1560, 300], [1640, 300], [1500, 800], [1440, 800], [1440, 720]])(c); c.fill(); c.restore(); };
-  const hinter = c => HAIR.wirbel.front(c, CAST.du14, 0, 0);
+  const HINTERKOPF = c => { // Wuschelkopf von hinten (Rig zeichnet nur eine Kugel)
+    c.beginPath(); c.arc(0, 0, 150, 0, 7); c.fillStyle = '#dfa67c'; c.fill(); // Nacken, kurze Seiten, wuscheliger Schopf
+    for (const d of [-1, 1]) shape(c, ell(d * 158, 14, 27, 40, d * .16), '#e9b48a', { shW: 12 });
+    shape(c, ell(0, 0, 150), '#e3ab80', { shW: 40 });
+    shape(c, k => { k.moveTo(-150, -20); k.quadraticCurveTo(-140, 62, -96, 76); k.quadraticCurveTo(-48, 98, 0, 88); k.quadraticCurveTo(48, 98, 96, 76); k.quadraticCurveTo(140, 62, 150, -20); k.quadraticCurveTo(0, -120, -150, -20); }, '#562a14', { shW: 20 });
+    shape(c, k => { k.moveTo(-140, -10); k.bezierCurveTo(-184, -50, -178, -110, -146, -118); k.bezierCurveTo(-150, -178, -104, -194, -78, -180); k.bezierCurveTo(-60, -230, 0, -232, 16, -204); k.bezierCurveTo(48, -238, 104, -220, 108, -182); k.bezierCurveTo(152, -184, 172, -136, 154, -108); k.bezierCurveTo(184, -78, 172, -26, 140, -8); k.bezierCurveTo(134, 30, 104, 40, 84, 18); k.bezierCurveTo(70, 56, 30, 60, 12, 30); k.bezierCurveTo(-6, 62, -48, 58, -58, 22); k.bezierCurveTo(-84, 46, -128, 34, -140, -10); }, '#7a3b1e', { shW: 30 });
+    for (const q of [[[-108, -150], [-128, -90], [-104, -40]], [[-50, -186], [-74, -110], [-48, -40]], [[20, -190], [-2, -120], [16, -34]], [[78, -176], [92, -104], [70, -36]], [[130, -120], [136, -74], [118, -36]]]) line(c, q, 7, '#4a2412'); };
+  const hinter = HINTERKOPF;
   // 15 Abends vor dem Spiegel
   S(8, 'kinderzimmer_c', { amb: N }, k => {
     const s = k.w('Spiegel'); k.trans('dissolve', .5); k.cam([[0, 1080, 590, 1.08], [k.d, 1260, 600, 1.34]]); k.sfx('tock', .4, .3); k.sfx('tock', 1.4, .3); k.sfx('tock', 2.3, .3);
@@ -193,6 +203,6 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // 18 Und da bleiben sie
   S(9, 'kinderzimmer_d', { amb: N }, k => {
-    k.cam([[0, 960, 715, 1.46], [k.d, 960, 730, 1.66]]); fuesse(k, 860, 1500, { legs: 'stand' }); k.sfx('tock', .3, .35); k.sfx('tock', 1.3, .35);
+    k.cam([[0, 960, 715, 1.46], [k.d, 960, 730, 1.66]]); fuesse(k, 860, 1500, { legs: 'stand', crouch: [[0, 0], [.35, 0], [.6, .1], [1.0, 0], [1.25, 0], [1.5, .06], [1.9, 0]], dx: [[.35, 0], [.6, -5], [1.0, 0], [1.25, 0], [1.5, 5], [1.9, 0]] }); k.sfx('tock', .3, .35); k.sfx('tock', 1.3, .35);
   });
 };

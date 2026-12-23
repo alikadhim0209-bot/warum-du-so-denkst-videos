@@ -28,6 +28,13 @@ def rect(w, h, r, n=8):
     return P
 
 
+def entflimmern():
+    """Deckungsgleiche Flaechen (Rahmenecken) minimal versetzen, sonst schwarze Flecken."""
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith('b'):
+            o.location.x += random.uniform(-.0012, .0012); o.location.y += random.uniform(-.0025, .0025); o.location.z += random.uniform(-.0012, .0012)
+
+
 chrome = mat('#cdd8e4', .22, .75)
 gold = mat('#f3b63c', .35, .35)
 
@@ -290,13 +297,13 @@ placed(poster('#f4b942', '#7a4522', stil=0), -W / 2 + .03, -.35, 90, z=1.35)
 placed(poster('#8f5ad8', '#e2703a', stil=1), W / 2 - .03, .3, -90, z=1.45)
 plant(-3.25, 1.95, 1.2, pot='#f4b942'); plant(3.35, .15, .8, pot='#e23f45')
 # Besen, Haare am Boden
-cyl(1.72, 2.2, .1, .016, 1.3, mat('#e0a052', wood=True), seg=12, rot=(-8, 3, 0)); box(1.69, 2.1, .012, .34, .1, .12, mat('#f4b942', 1, noise=.3), .03)
+cyl(2.12, 2.27, .1, .017, .88, mat('#e0a052', wood=True), seg=12, rot=(-9, 5, 0)); box(2.08, 2.19, .012, .34, .1, .12, mat('#f4b942', 1, noise=.3), .03)
 hm = [mat('#7a4522', .9), mat('#9a5c2e', .9)]
 for i in range(46):
     a, r = random.random() * 6.28, random.uniform(.5, .98)
     x, y, b = SX + math.cos(a) * r, SY - .1 + math.sin(a) * r * .75, random.random() * 6.28
     q = random.uniform(.03, .06)
-    tube([(x + math.cos(b + t) * q, y + math.sin(b + t) * q, .037) for t in (0, .5, 1, 1.6, 2.2)], .0065, hm[i % 2])
+    tube([(x + math.cos(b + t) * q, y + math.sin(b + t) * q, .037) for t in (0, .5, 1, 1.6, 2.2)], .004, hm[i % 2])
 cyl(SX, SY, .006, .98, .014, mat('#3f7fd1', .9, noise=.1), seg=64); cyl(SX, SY, .008, .86, .016, mat('#ffe2ac', .9), seg=64); cyl(SX, SY, .01, .8, .018, mat('#3f7fd1', .9, noise=.1), seg=64)
 
 # Deckenlampen
@@ -304,6 +311,7 @@ for x, c in ((-1.75, '#e23f45'), (.1, '#f4b942'), (1.95, '#e23f45')):
     cyl(x, .8, 2.66, .008, .4, '#3b3f55', seg=8); ball(x, .8, 2.5, .17, mat('#fff0c8', .5, emit=1.0)); cyl(x, .8, 2.6, .1, .08, mat(c, .4), r2=.05, seg=28, bevel=.01)
     point(x, .8, 2.25, 8)
 
+entflimmern()
 light_room(sun=(50, 0, 32), power=2.2, ambient=.62, fill=36, h=2.85)
 camera((.05, -4.45, 1.42), (.05, 1, 1.2), 28)
 render('friseur', 'a', {'stuhl': (SX, SY - .1, 0), 'stuhlsitz': (SX, SY - .1, .7), 'links': (-1.35, .05, 0), 'rechts': (1.5, .05, 0), 'hinterstuhl': (.95, .95, 0), 'mitte': (0, -.4, 0), 'warten': (2.75, 1.05, .5), 'vorne': (0, -.9, 0)})

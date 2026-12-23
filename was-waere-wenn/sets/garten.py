@@ -258,10 +258,10 @@ def torte(x, y, z, kerzen=5, s=1.0):
 
 def geschenk(x, y, z, w, h, c, band, rot=0, d=None):
     d = d or w
-    box(x, y, z, w, d, h, mat(c, .6), .012, rot)
+    box(x, y, z, w, d, h * .93, mat(c, .6), .012, rot)
     box(x, y, z + h * .8, w + .02, d + .02, h * .2, mat(c, .5, noise=.05), .012, rot)
     box(x, y, z - .001, w * .16, d + .026, h + .008, mat(band, .5), .004, rot)
-    box(x, y, z - .001, w + .026, d * .16, h + .008, mat(band, .5), .004, rot)
+    box(x, y, z - .001, w + .026, d * .16, h + .0095, mat(band, .5), .004, rot)
     for s in (-1, 1):
         o = ball(x + s * w * .15, y, z + h + w * .08, w * .17, mat(band, .5), scale=(1, .4, .6), sub=3)
         o.rotation_euler = (0, -s * .45, math.radians(rot))
@@ -335,6 +335,28 @@ def steine(pts):
         o = cyl(x, y, -.01, .27, .085, mat(['#d9c3a0', '#cdb48e', '#e2cfae'][i % 3], .9, noise=.15), seg=9, bevel=.015)
         o.scale = (1.15, .8, 1)
         o.rotation_euler.z = random.random() * 3
+
+
+def vordergrund(name, view, fg):
+    """Vordergrund-Ebene, bei der Krone, Aeste und Gras das Verdeckte ausstanzen (Holdout) statt es freizulegen."""
+    s = bpy.context.scene
+    final = '--final' in sys.argv
+    behalten = set(o.name for o in fg)
+    for o in s.objects:
+        if o.type in ('MESH', 'CURVE', 'FONT') and o.name not in behalten:
+            o.is_holdout = True
+    s.render.film_transparent = True
+    s.render.image_settings.file_format = 'PNG'
+    s.render.image_settings.color_mode = 'RGBA'
+    base = os.path.join(OUT, '%s_%s' % (name, view))
+    s.render.filepath = base + ('_fg.png' if final else '_fg_prev.png')
+    with open(os.path.join(ROOT, 'build', 'render.lock'), 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        bpy.ops.render.render(write_still=True)
+    d = json.load(open(base + '.json'))
+    d['fg'] = True
+    json.dump(d, open(base + '.json', 'w'), indent=1)
+    print('RENDER %s_%s fg' % (name, view), flush=True)
 
 
 # ============ a: Geburtstagsfeier ============
@@ -513,4 +535,5 @@ if WILL in (None, 'c'):
     blumenwiese(-5, -2.4, 5, 3.6, 130, frei=((0, 0, 1.1), (-2.3, .5, .8), (1.4, .8, .5), (sx, sy, 1.4)))
     ball(1.15, .9, .16, .16, mat('#ffffff', .5)); b = cyl(1.15, .9, .145, .163, .03, '#f2473f'); b.rotation_euler = (.6, -.4, 0)
     kam = camera((0, -5.6, 1.4), (0, 0, 1.4), 31); kam.data.shift_y = .02
-    render('garten', 'c', {'mitte': (0, -.2, 0), 'baum': (1.7, 1.15, 0), 'busch': (-2.3, .45, 0), 'links': (-1.3, -.1, 0), 'rechts': (1.2, -.35, 0), 'hinten': (.2, 1.6, 0), 'schuppen': (sx, 1.85, 0)}, fg=vorn)
+    render('garten', 'c', {'mitte': (0, -.2, 0), 'baum': (1.7, 1.15, 0), 'busch': (-2.3, .45, 0), 'links': (-1.3, -.1, 0), 'rechts': (1.2, -.35, 0), 'hinten': (.2, 1.6, 0), 'schuppen': (sx, 1.85, 0)})
+    vordergrund('garten', 'c', vorn)

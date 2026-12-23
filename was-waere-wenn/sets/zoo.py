@@ -220,16 +220,26 @@ def lily(x, y, r=.2, flower=None):
         ball(x, y, WZ + .1, .03, '#ffd23e', sub=2)
 
 
+def blueten(balls, n, r, cols, top=-.2):
+    """Blueten direkt auf die Oberflaeche von Laubkugeln setzen (Seite zur Kamera)."""
+    k = 0
+    while k < n:
+        o = random.choice(balls)
+        v = random.choice(o.data.vertices)
+        p = Vector(o.location) + Vector([v.co[i] * o.scale[i] for i in range(3)])
+        k += 1
+        if v.normal.z > top and v.normal.y < .35 and all(q is o or sum(((p[i] - q.location[i]) / q.scale[i]) ** 2 for i in range(3)) > (q.dimensions[2] / q.scale[2] / 2.1) ** 2 for q in balls):
+            ball(p.x, p.y, p.z, r, mat(random.choice(cols)), sub=2)
+
+
 def shrub(x, y, r=.5, c='#5aa83c', n=4, fl=None):
     lm = mat(c, rough=.9, noise=.35, noise_scale=4, bump=.6)
     z = gz(x, y)
+    B = []
     for i in range(n):
-        ball(x + random.uniform(-r, r) * .8, y + random.uniform(-r, r) * .4, z + r * .5, r * random.uniform(.6, .85), lm, lumpy=.3)
+        o = ball(x + random.uniform(-r, r) * .8, y + random.uniform(-r, r) * .4, z + r * .5, r * random.uniform(.6, .85), lm, lumpy=.3); B.append(o)
     if fl:
-        for _ in range(int(26 * r / .5)):
-            a, e = random.random() * 6.28, random.uniform(.1, 1.3)
-            q = r * 1.15
-            ball(x + math.cos(a) * math.cos(e) * q * 1.25, y + math.sin(a) * math.cos(e) * q * .9, z + r * .5 + math.sin(e) * q * .75, .045, mat(fl), sub=2)
+        bpy.context.view_layer.update(); blueten(B, int(80 * r / .5), .042, [fl])
 
 
 # ---------- Gelaende ----------
@@ -340,10 +350,10 @@ def wall(x0, x1, y, h=1.5, z=.2):
 wall(-17, 17, 14.6)
 for x in range(-16, 17, 2):                  # Blumen/Efeu ueber die Mauer
     if random.random() < .7:
-        for i in range(5):
-            ball(x + random.uniform(-.6, .6), 14.42, 1.6 - random.random() * .55, random.uniform(.12, .24), mat('#4f9f3c', .9, noise=.35), scale=(1, .5, 1), lumpy=.3, sub=3)
-        for i in range(7):
-            ball(x + random.uniform(-.6, .6), 14.28, 1.65 - random.random() * .5, .05, mat(random.choice(['#ff7fb0', '#ffffff', '#ff5a8a'])), sub=2)
+        B = []
+        for i in range(6):
+            B.append(ball(x + random.uniform(-.45, .45), 14.42, 1.6 - random.random() * .55, random.uniform(.12, .24), mat('#4f9f3c', .9, noise=.35), scale=(1, .5, 1), lumpy=.3, sub=3))
+        bpy.context.view_layer.update(); blueten(B, 26, .042, ['#ff7fb0', '#ffffff', '#ff5a8a'], -.6)
 
 
 def hut():
@@ -399,7 +409,7 @@ for a in (.55, .8, 1.1, 1.75, 2.1, 2.45, 2.75, 3.3, 3.7, 5.85, 6.2, .2):
     x, y = shore(a, .955)
     reeds(x, y, 30, .55, random.uniform(.9, 1.25))
 for x, y, h in ((-5.6, 1.75, .75), (6.0, 1.8, .8), (-3.0, 1.55, .55), (3.4, 1.5, .5)):
-    reeds(x, y, 20, .4, h, 3)
+    reeds(x, y, 20, .4, h, 0)
 # Felsinsel und Seerosen am Rand (Mitte frei fuer Flamingos)
 rock(-7.4, 7.9, .75, '#a89c90', WZ - .1); rock(-6.7, 7.6, .42, '#b9ab9a', WZ - .05); rock(-7.9, 7.35, .35, '#c2ae95', WZ - .05)
 reeds(-7.6, 8.5, 26, .4, 1.1)
@@ -611,9 +621,9 @@ def muell():
 
 
 placed(muell, -3.25, -4.0, 0)
-lamp_post(-4.4, -4.3, 3.0, c='#2f6e68'); lamp_post(6.4, -4.9, 3.0, c='#2f6e68'); lamp_post(-11, -4.3, 3.0, c='#2f6e68')
-wimpel((6.4, -4.9, 3.0), (-4.4, -4.9, 3.0), 26, .45)
-wimpel((-4.4, -4.3, 2.95), (-11, -4.3, 2.95), 16, .4)
+lamp_post(-4.4, -4.3, 3.2, c='#2f6e68'); lamp_post(6.4, -4.9, 3.2, c='#2f6e68'); lamp_post(-11, -4.3, 3.2, c='#2f6e68')
+wimpel((6.4, -4.9, 3.2), (-4.4, -4.3, 3.2), 26, .14)
+wimpel((-4.4, -4.3, 3.2), (-11, -4.3, 3.2), 16, .35)
 
 
 def wegweiser():
@@ -648,9 +658,10 @@ for y in (-9, 1.5, 5, 9, 13):
 # ---------- Licht je Ansicht ----------
 light_day(sun=(46, 0, 32), power=3.5, sky='#5bb8f5', sky2='#c4ecff', ambient=.72)
 SUN = [o for o in bpy.data.objects if o.type == 'LIGHT'][0]
-F = [(-6.1, 9.1), (-4.6, 6.0), (-3.7, 8.2), (-2.6, 10.6), (-2.3, 6.3), (-1.2, 8.7), (.1, 6.7), (.35, 10.5), (1.6, 8.4), (2.3, 6.2), (3.9, 9.0), (4.5, 6.6), (5.7, 8.3), (-5.0, 10.7)]
+# links bleibt das Schild (x < 350 px) frei
+F = [(-4.0, 9.4), (-3.6, 5.7), (-3.0, 7.6), (-2.6, 10.6), (-2.3, 6.3), (-1.2, 8.7), (.1, 6.7), (.35, 10.5), (1.6, 8.4), (2.3, 6.2), (3.9, 9.0), (4.5, 6.6), (5.7, 8.3), (-5.0, 10.7)]
 an = {'mitte': (0, -1.1, 0), 'links': (-2.0, -1.0, 0), 'rechts': (1.75, -1.0, 0), 'mann': (2.7, -1.3, 0),
-      'teich': (0, 7.3, WZ), 'teichhinten': (3.0, 11.2, WZ), 'guenther': (3.0, 11.2, WZ), 'teichlinks': (-4.6, 7.4, WZ), 'teichrechts': (4.5, 7.6, WZ)}
+      'teich': (0, 7.3, WZ), 'teichhinten': (3.0, 11.2, WZ), 'guenther': (3.0, 11.2, WZ), 'teichlinks': (-4.1, 7.4, WZ), 'teichrechts': (4.5, 7.6, WZ)}
 an.update({'f%d' % (i + 1): (x, y, WZ) for i, (x, y) in enumerate(F)})
 HINTEN = [o for o in bpy.data.objects if o not in VORNE and o.type != 'LIGHT']
 for o in HINTEN:
@@ -659,22 +670,16 @@ camera((0, -7.0, 1.8), (0, 0, 1.42), 30)
 render('zoo', 'a', an)
 
 camera((1.75, 6.6, .85), (3.25, 11.2, .55), 32)
-render('zoo', 'b', {'guenther': (3.0, 11.2, WZ), 'teichlinks': (1.2, 10.4, WZ), 'teichrechts': (4.2, 9.9, WZ), 'vorne': (2.4, 9.2, WZ), 'hinten': (1.9, 11.6, WZ)})
+render('zoo', 'b', {'guenther': (3.0, 11.2, WZ), 'teichlinks': (1.72, 10.35, WZ), 'teichrechts': (4.2, 9.9, WZ), 'vorne': (2.4, 9.2, WZ), 'hinten': (1.9, 11.6, WZ)})
 
 for o in HINTEN:
     o.hide_render = False
-NR = len(RAIL)
-for o in SCH:
+for o in SCH:                                # Schild steht am Bildrand, wuerfe nur Schatten auf das Gelaender
     o.hide_render = True
-for x, y, h in ((-1.62, 2.3, 1.05), (1.6, 2.25, .95)):       # Schilf unten in den Ecken (nur Gegenschuss)
-    n0 = set(bpy.data.objects); reeds(x, y, 26, .34, h, 3)
-    RAIL += [o for o in bpy.data.objects if o not in n0]
 SUN.rotation_euler = [math.radians(a) for a in (46, 0, 215)]
 camera((0, 4.9, 1.3), (0, -1, 1.12), 30)
 render('zoo', 'c', {'mitte': (0, -.45, 0), 'links': (1.75, -.5, 0), 'rechts': (-1.75, -.5, 0), 'hintenlinks': (2.6, -2.6, 0), 'hintenrechts': (-2.6, -2.8, 0), 'halblinks': (.9, -.5, 0), 'halbrechts': (-.9, -.5, 0)}, fg=RAIL)
 
-for o in RAIL[NR:]:
-    o.hide_render = True
 for o in SCH:
     o.hide_render = False
 SUN.rotation_euler = [math.radians(a) for a in (46, 0, 62)]

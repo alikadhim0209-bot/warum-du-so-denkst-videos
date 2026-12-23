@@ -203,6 +203,24 @@ def tonne(x, y, c, rot=0):
         cyl(x + d, y + .24, .0, .08, .06, '#2a2f4a', rot=(0, 90, 0)).location.z = .08
 
 
+def window(x, y, z, w=1.1, h=1.3, frame='#ffffff', glass='#bfe6ff', rot=0, lit=False, cross=True, sill=True):
+    """Wie bl.window, aber ohne deckungsgleiche Flaechen (keine schwarzen Punkte an den Rahmenecken)."""
+    fm = mat('#fffaf0', .5)
+    box(x, y, z, w, .05, h, mat(glass, .12, emit=.22), 0)
+    prism([(-.05, 0), (.12, 0), (.42, h * .9), (.25, h * .9)], .004, mat('#d6f0ff', .2, emit=.4), (x - w * .3, y - .028, z + .05))
+    for dx in (-w / 2, w / 2):
+        box(x + dx, y - .03, z - .03, .09, .12, h + .06, fm, .015)
+    for zz in (z - .06, z + h - .03):
+        box(x, y - .034, zz, w + .1, .135, .09, fm, .015)
+    box(x, y - .03, z, .05, .08, h, fm, .01)
+    box(x, y - .034, z + h * .55, w, .09, .05, fm, .01)
+    box(x, y - .1, z - .12, w + .24, .24, .07, fm, .015)
+
+
+import bl
+bl.window = window
+
+
 # ---------- Boden, Strasse, Gehwege ----------
 terrain(420, 420, mat('#6fb944', .95, noise=.2, noise_scale=1.2), z=-.06, res=4)
 box(0, .4, -.1, 120, 5.0, .1, mat('#737a92', .95, color2='#656b83', noise=.1, noise_scale=1.4, bump=.12), 0)
@@ -247,8 +265,6 @@ cyl(-2.95, -2.75, .44, .32, .07, mat('#c95a2f', .8), bevel=.015)
 geranien(-3.2, -2.7, -2.75, .56, 16, ('#ffd23e', '#ff6f91', '#ffffff'))
 
 NURA = [o for o in bpy.data.objects if o.name not in vor]   # in b und c ausblenden
-for pts in ([(-2.6, -.5), (-2.2, -.38), (-1.95, -.5), (-1.5, -.32), (-1.3, -.36)], [(1.2, 1.3), (1.5, 1.42), (1.75, 1.3), (2.2, 1.5)], [(-4.4, 1.6), (-4.0, 1.5), (-3.7, 1.7)]):
-    tube([(x, y, .0) for x, y in pts], .012, '#555b72')      # Risse im Asphalt
 for _ in range(900):                                      # Splitt im Asphalt
     box(random.uniform(-5.5, 5), random.uniform(-1.85, 2.7), 0, .025, .018, .004, random.choice(['#8d93aa', '#5d637a', '#99a0b4']), 0, random.uniform(0, 90))
 
@@ -328,9 +344,9 @@ for i in range(34):
     z = random.uniform(.8, 5.1)
     x, y = VX + .12 * math.sin(z / .22 * .8) + random.gauss(0, .12), WY - .16
     ball(x, y, z, .055, '#ff8fae', scale=(1, .7, 1), sub=2); ball(x, y - .03, z, .03, '#e2557a', sub=2)
-cyl(HR - .5, WY - .1, 0, .05, HH, mat('#a8653f', .4, .3))
+cyl(HR - .5, WY - .2, 0, .05, HH, mat('#a8653f', .4, .3))
 for z in (1.2, 3.2, 5.0):
-    cyl(HR - .5, WY - .1, z, .062, .05, mat('#8a4f30', .4, .3))
+    cyl(HR - .5, WY - .2, z, .062, .05, mat('#8a4f30', .4, .3))
 # uebrige Fenster, Tuer
 for x, z, w, h in [(-1.1, Z0, 1.3, 1.45), (1.02, Z0, .8, 1.45), (-1.1, .95, 1.5, 1.4), (WX, .95, 1.7, 1.4)]:
     window(x, WY - .02, z, w, h, glass='#7fbbe0')
@@ -428,8 +444,8 @@ box(bx, 4.28, .85, .52, .36, .66, mat('#ffcf1f', .45), .05); box(bx, 4.08, 1.32,
 text('POST', bx, 4.09, 1.13, .15, '#2a2f4a')
 bike(-1.75, 4.62)
 tonne(5.35, 4.42, '#3f7fd1', 3); tonne(4.75, 4.42, '#4f9a45', -4)
-cyl(7.4, 3.3, .14, .035, 2.5, '#b9c0cf'); cyl(7.4, 3.25, 2.3, .33, .04, '#e2453a', rot=(90, 0, 0)); cyl(7.4, 3.22, 2.3, .26, .04, '#ffffff', rot=(90, 0, 0))
-text('30', 7.4, 3.19, 2.33, .27, '#2a2f4a')
+cyl(6.35, 3.3, .14, .035, 2.5, '#b9c0cf'); cyl(6.35, 3.25, 2.3, .33, .04, '#e2453a', rot=(90, 0, 0)); cyl(6.35, 3.22, 2.3, .26, .04, '#ffffff', rot=(90, 0, 0))
+text('30', 6.35, 3.19, 2.33, .27, '#2a2f4a')
 cyl(-2.85, 3.3, .14, .035, 2.6, '#b9c0cf'); box(-2.85, 3.26, 2.45, .95, .04, .24, mat('#2f6fd6', .5), .02); text('Ahornweg', -2.85, 3.23, 2.57, .17, '#ffffff')
 
 # ---------- Huegel, Wolken, Licht ----------
@@ -437,7 +453,7 @@ for ang, w, h, c in [(35, 60, 19, '#86c069'), (62, 56, 17, '#92c871'), (90, 60, 
     hill(ang, 125, w, h, c, lump=.2)
 for ang, w, h in [(50, 80, 30), (78, 70, 26), (104, 80, 32), (132, 80, 28)]:
     hill(ang, 190, w, h, '#8fb9b0', lump=.35)
-for ang, dist, z, s in [(112, 170, 66, 6), (86, 170, 80, 6), (66, 170, 64, 5), (124, 170, 86, 5), (99, 170, 56, 4)]:
+for ang, dist, z, s in [(110, 170, 59, 5), (66, 170, 60, 5), (124, 170, 80, 5)]:
     a = math.radians(ang)
     for i in range(7):
         k = i - 3

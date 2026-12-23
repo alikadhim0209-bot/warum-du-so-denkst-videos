@@ -17,6 +17,13 @@ def placed(fn, x, y, rot, z=0, s=1):
     return new
 
 
+def entflimmern():
+    """Deckungsgleiche Flaechen (Rahmenecken) minimal versetzen, sonst schwarze Flecken."""
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith('b'):
+            o.location.x += random.uniform(-.0012, .0012); o.location.y += random.uniform(-.0025, .0025); o.location.z += random.uniform(-.0012, .0012)
+
+
 def krume(c='#d98a3a', c2='#b5642a'):
     return mat(c, .65, noise=.0, noise_scale=9, color2=c2, bump=.12)
 
@@ -31,7 +38,7 @@ def laib(r=.13, c='#d98a3e'):
 def kasten(L=.3, c='#d58a3c'):
     box(0, 0, 0, L, .14, .13, krume(c, '#ad5f26'), .045)
     ball(0, 0, .115, .075, krume(c, '#ad5f26'), scale=(L * 6.2, .95, .62))
-    box(0, 0, .155, L * .7, .014, .012, mat('#f6d8a0', .9), .004)
+    ball(0, 0, .155, L * .26, mat('#f6d8a0', .9), scale=(1, .1, .13), sub=3)
 
 
 def baguette(L=.62):
@@ -47,7 +54,7 @@ def broetchen(c='#eeb05c', mohn=False, r=.055):
             a, q = random.random() * 6.28, random.random() ** .5 * r * .75
             ball(math.cos(a) * q, math.sin(a) * q, r * .6 + r * .75 * math.sqrt(max(0, 1 - (q / r) ** 2)), .005, '#2f2b45', sub=1)
     else:
-        box(0, 0, r * 1.22, r * 1.2, .009, .01, mat('#fae0ae', .9), .003)
+        ball(0, 0, r * 1.28, r * .5, mat('#fae0ae', .9), scale=(1, .16, .2), sub=2)
 
 
 def croissant(s=1.0):
@@ -346,6 +353,7 @@ if VIEW in (None, 'a'):
     for x, c in ((-1.75, '#e2453f'), (.55, '#2f9f97'), (1.75, '#f4b942'), (2.95, '#e2453f')):
         yy = .75
         cyl(x, yy, 2.72, .008, .3, '#3b3f55', seg=8); cyl(x, yy, 2.54, .19, .19, mat(c, .5), r2=.045, seg=36); ball(x, yy, 2.55, .07, mat('#fff1b8', emit=3), sub=3); point(x, yy, 2.4, 7)
+    entflimmern()
     light_room(sun=(50, 0, 32), power=2.2, ambient=.62, fill=34, h=2.85)
     camera((.05, -4.55, 1.45), (.05, 1, 1.24), 28)
     render('baeckerei', 'a', {'kunde': (-1.75, .0, 0), 'raeuber': (-.45, .1, 0), 'theke': (TX0 + .52, TY, 1.04), 'links': (-2.2, .4, 0), 'rechts': (2.2, -.35, 0), 'verkaeuferin': (1.62, 1.4, 0), 'mitte': (-.9, -.3, 0),
@@ -482,6 +490,7 @@ if VIEW in (None, 'b'):
     placed(rad, -2.55, 1.25, 6, z=.02, s=1.1)
     for x, y, z, s in ((-9, 26, 13, 1.3), (9, 26, 14, 1.4)):
         cloud(x, y, z, s)
+    entflimmern()
     light_day(sun=(48, 0, 28), power=3.3, sky='#5bb8f5', sky2='#c4ecff', ambient=.72)
     camera((.1, -4.6, 1.4), (.1, 1, 1.42), 28)
-    render('baeckerei', 'b', {'polizist': (.35, -.3, 0), 'links': (-1.35, -.2, 0), 'rechts': (2.0, -.2, 0), 'mitte': (.1, -.3, 0), 'tuer': (DX, 1.3, 0), 'vorne': (0, -1.0, 0)})
+    render('baeckerei', 'b', {'polizist': (.35, .2, 0), 'links': (-1.35, .25, 0), 'rechts': (2.0, .25, 0), 'mitte': (.1, .2, 0), 'tuer': (DX, 1.3, 0), 'vorne': (0, -1.0, 0)})

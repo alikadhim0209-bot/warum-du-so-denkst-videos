@@ -87,7 +87,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.freeze(true); k.cam([[0, 1200, 560, 1.0], [k.d, 1270, 600, 1.14]]);
     k.prop('truck', { at: [240, 1010, 330], s: 2.34, shadow: 640, door: 1 }); for (const x of [830, 860]) zart(k, .4, () => k.prop('sparks', { at: [x, 1012, 400], s: 1.5 }));
     const sl = [[0, 0], [.45, 0]], le = [[0, -8], [.3, 6], [.55, -24, 'out']], cr = [[0, 0], [.3, .5], [.55, 0]]; for (const a of schub) { sl.push([a - .28, 6], [a, 92, 'in'], [a + .2, 100], [a + .34, 0, 'out']); le.push([a - .28, -28], [a, -50, 'in'], [a + .2, -46], [a + .34, -26, 'out']); cr.push([a - .28, .1], [a, .75, 'in'], [a + .2, .8], [a + .34, 0, 'out']); }
-    const q = k.actor('du14', { at: [1590, 1010, 400], dx: sl, legs: 'oneleg', yaw: -.85, lean: le, crouch: cr, emo: [[0, 'determined'], [.5, 'strain']], look: [-1, .1], arms: { L: [.98, .05, 'open', 0, 'front'], R: [-.92, .12, 'open', 0, 'front'] } });
+    const q = k.actor('du14', { at: [1590, 1010, 400], dx: sl, legs: 'oneleg', yaw: -.85, lean: le, crouch: cr, emo: [[0, 'determined'], [.5, 'strain']], look: [-1, .1], arms: { L: [.98, .05, 'open', 0, 'front'], R: [-.62, .5, 'open', 0, 'front'] } });
     for (const a of schub) { fx(k, 'dust', { x: q.x - 10, y: 1006, t0: a - .1, s: 1.3 }); k.sfx('skid', a - .12, .5); } k.sfx('streng', .5, .8); k.sfx('streng', 1.9, .7);
     if (k.on(.6)) fx(k, 'sweatfly', { x: q.head[0] + 20, y: q.head[1] - 20, r: 130 });
   });
@@ -151,7 +151,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.sfx('creak', .02, .7); k.sfx('swish', u, .5); k.sfx('thud', s, .8); k.sfx('streng', s + .1, .9); k.sfx('crack', f + .15, .5);
     if (k.t < u) { const F = [1080, 1020, 350]; kipp(k, F, 0, k.kf([[0, 4], [.3, -34, 'out'], [.45, -30]]), () => m4(k, F)); k.actor('du14', { at: [560, 1030, 370], legs: 'oneleg', yaw: .7, lean: [[0, 6], [.3, -8, 'out']], emo: 'surprised', look: [.8, -.3], arms: { L: [-.7, .1, 'open', 0, 'front'], R: [.85, -.05, 'open', 0, 'front'] } }); }
     else if (k.t < s) { const F = [830, 1010, 370]; const w = Math.sin((k.t - u) * 9) * 5; k.actor('m4', { at: [1090, 1010, 350], ...PO[0][1], dy: -440, rot: 180 + w * 1.5, shadow: false }); k.actor('du14', { at: F, dx: w * 2, legs: 'oneleg', yaw: .5, lean: -7 + w, look: [.8, .3], emo: 'annoyed', arms: { L: [-.75, .25, 'grip', 0, 'front'], R: [.6, .35, 'grip', 0, 'front'] } }); }
-    else { const F = [960, 1030, 330], z = Math.sin(k.t * 44) * 3, d = k.kf([[s, 0], [f, .3], [f + .25, 1, 'in']]); const q = k.actor('du14', { at: F, dx: z, legs: 'oneleg', crouch: .25 + d * .75, squash: d * .2, emo: [[s, 'strain'], [f + .3, 'scared']], arms: { L: [.55, -.9, 'open'], R: [.55, -.9, 'open'] }, tilt: z }); k.actor('m4', { at: [890 + z, q.head[1] - q.r - 30 + 168 * .55, 330], ...PO[0][1], dy: 60, rot: 90, shadow: false, legs: 'wide' }); fx(k, 'sweatfly', { x: q.head[0], y: q.head[1], r: 190 }); }
+    else { const F = [960, 1030, 330], z = Math.sin(k.t * 44) * 3, d = k.kf([[s, 0], [f, .3], [f + .25, 1, 'in']]); const q = k.actor('du14', { at: F, dx: z, legs: 'oneleg', crouch: .25 + d * .75, squash: d * .2, emo: [[s, 'strain'], [f + .3, 'scared']], arms: { L: [.55, -.9, 'open'], R: [.55, -.9, 'open'] }, tilt: z }); k.actor('m4', { at: [890 + z, q.head[1] - q.r - 30 + 168 * .55, 330], ...PO[0][1], dy: 8, rot: 90, shadow: false, legs: 'wide' }); fx(k, 'sweatfly', { x: q.head[0], y: q.head[1], r: 190 }); }
   });
   // 5c Unter den Arm geklemmt und los
   S([5, 'Du'], 'markt_a', k => {
@@ -203,7 +203,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // 7b Nach zwanzig zittert es
   S([7, 'Nach', 2], 'markt_e', k => {
-    k.freeze(true); const z = k.w('zittert'); k.cam([[0, 960, 620, 1.0], [z - .1, 940, 640, 1.06], [z + .05, 760, 800, 1.9, 'out'], [k.d, 760, 800, 2.0]]); reihe(k, 20);
+    k.freeze(true); const z = k.w('zittert'); k.cam([[0, 960, 620, 1.0], [z - .1, 940, 640, 1.06], [z + .05, 760, 752, 1.74, 'out'], [k.d, 760, 748, 1.8]]); reihe(k, 20);
     const j = Math.sin(k.t * 52) * (k.t > z ? 7 : 3); k.actor('du14', DUZ(2, { at: [760, 1050, 330], dx: j, legs: 'oneleg', crouch: k.kf([[0, .1], [z, .2], [k.d, .4]]) + Math.sin(k.t * 47) * .06, lean: 9, emo: [[0, 'tired'], [z, 'scared']], arms: { L: [-.1, .85, 'grip', 0, 'front'], R: [.5, .5, 'open'] }, pitch: .3, look: [0, 1] }));
     if (k.on(z)) for (const d of [-1, 1]) k.draw(c => { for (let i = 0; i < 3; i++) { const x = 760 + d * (74 + i * 22), y = 900 + i * 8, q = 16 * Math.sin(k.t * 60 + i); c.globalAlpha = .9 - i * .25; line(c, [[x + q * .3, y - 40], [x + d * 12 + q * .3, y - 14], [x + q * .3, y + 12], [x + d * 12 + q * .3, y + 38]], 13); line(c, [[x + q * .3, y - 40], [x + d * 12 + q * .3, y - 14], [x + q * .3, y + 12], [x + d * 12 + q * .3, y + 38]], 6, '#ffffff'); } }, true);
     for (let i = 0; i < 7; i++) k.sfx('shiver', z + i * .17, .4); zahl(k, 20, 0, z + .02);
@@ -254,8 +254,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   // 11 Noch nicht! Bitte!
   S(11, 'markt_d', { blur: 10 }, k => {
-    k.freeze(true); const b = k.w('Bitte'), j = Math.sin(k.t * 43) * 3; k.cam([[0, 960, 540, 1.0], [b, 960, 530, 1.1], [k.d, 960, 520, 1.22]]);
-    const q = k.actor('du14', DUZ(3, { at: [900, 1560, 860], dx: j, dy: [[0, -60], [k.d, 60, 'lin']], legs: 'oneleg', yaw: .2, tilt: [[0, -6], [b, -12], [k.d, -16]], emo: [[0, 'scared'], [b - .05, 'worried']], look: [[0, .7, -.1], [b, .7, 0]], arms: { L: [.3, .8, 'relax'], R: [.9, -.1, 'open', 0, 'front'] } })); tropf(k, q.head[0], q.head[1], q.r, 7); k.sfx('heart', 0, .8); k.sfx('heart', .7, .8); k.sfx('heart', 1.4, .9);
+    k.freeze(true); const b = k.w('Bitte'), j = Math.sin(k.t * 43) * 3; k.cam([[0, 960, 505, 1.0], [b, 960, 480, 1.05], [k.d, 960, 470, 1.12]]);
+    const q = k.actor('du14', DUZ(3, { at: [900, 1600, 860], dx: j, dy: [[0, -60], [k.d, 60, 'lin']], legs: 'oneleg', yaw: .2, tilt: [[0, -6], [b, -12], [k.d, -16]], emo: [[0, 'scared'], [b - .05, 'worried']], look: [[0, .7, -.1], [b, .7, 0]], arms: { L: [.3, .8, 'relax'], R: [.9, -.1, 'open', 0, 'front'] } })); tropf(k, q.head[0], q.head[1], q.r, 7); k.sfx('heart', 0, .8); k.sfx('heart', .7, .8); k.sfx('heart', 1.4, .9);
   });
   // 11b Die Hand reicht nicht: Finger vor Jule
   S([11, 'Noch', 2], 'markt_d', { blur: 6 }, k => {

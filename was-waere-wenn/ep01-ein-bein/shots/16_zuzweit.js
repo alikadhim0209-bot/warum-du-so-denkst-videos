@@ -33,20 +33,26 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   const kapelle = (k, o = {}) => { if (o.trommel !== false && o.alle) M.band(k, 'buehne'); };
   const opaHinten = (k, o = {}) => M.opa(k, { at: 'hinten3', zitter: .25, emo: 'determined', ...o });
   const du = (k, o) => k.actor('du14', { emo: 'determined', ...o });
+  // Wer noch auf dem Platz steht (markt_a, Blick wie Einstellung 4); weg = Namen, die DU schon geholt hat oder gerade traegt
+  const REST = [['m19', 1190, 850, 'laugh', 'cheer'], ['zwilling1', 1300, 880, 'laugh', 'cheer'], ['zwilling2', 1395, 886, 'laugh', 'cheer'], ['brandt', 700, 850, 'annoyed', 'crossed'], ['m22', 565, 880, 'joy', 'wave'], ['m24', 420, 915, 'curious', 'eat'], ['m23', 1560, 935, 'star', 'up']];
+  const rest = (k, weg = []) => {
+    if (!weg.includes('kapelle')) M.band(k, 'buehne'); if (!weg.includes('karussell')) k.actor('karussell', { at: 'karussell', dx: -30, dy: -36, emo: 'joy', arms: 'wave', shadow: false });
+    REST.forEach(([n, x, y, emo, arms]) => { if (!weg.includes(n)) k.actor(n, { at: [x, y, 56.5 + (y - 705) / 2.02], emo, arms }); });
+    if (!weg.includes('jule14')) k.actor('jule14', { at: [250, 975, 190.2], yaw: .2, ...julePose }); };
   const steif = (k, n, o) => k.actor(n, { emo: 'joy', ...o });
   const julePose = { emo: 'laugh', arms: { L: [.24, .95, 'relax'], R: [.5, .1, 'grip', 0, 'front'] }, hold: { R: { p: 'markt_zuckerwatte', y: -24, s: 1.1 } } };
   const klappern = (k, t0, t1, v = .35, f = 7) => { for (let i = 0; t0 + i / f < t1; i++) k.sfx(i % 2 ? 'tick' : 'tock', t0 + i / f, v * (.7 + .3 * rnd(i))); };
 
   // 1 Du wischst dir uebers Gesicht
   S(1, 'markt_f', { blur: 6 }, k => {
-    k.mood('ruhig'); k.freeze(true); const p = A(k, 'bordstein'), g = k.w('Gesicht'); k.cam([[0, p.x + 50, p.y - 330, 1.8], [k.d, p.x + 45, p.y - 345, 1.98]]);
+    k.mood('ruhig'); k.freeze(true); const p = A(k, 'bordstein', 0, 42), g = k.w('Gesicht'); k.cam([[0, p.x + 50, p.y - 330, 1.8], [k.d, p.x + 45, p.y - 345, 1.98]]); // Fuesse auf der Strasse, Po auf der Kante
     k.sfx('swish', .3, .5); k.sfx('swish', g - .1, .5); k.sfx('shiver', 1.35, .3);
     du(k, { at: p, legs: 'sit', seat: 74, emo: [[0, 'cry'], [.75, 'tearsmile'], [1.55, 'determined']], yaw: [[0, -.1], [.3, .25], [.8, -.25], [1.3, .3]], pitch: [[0, .5], [1.2, 0]], crouch: 0, lean: [[0, 6], [1.3, 0]],
       arms: [[0, { L: [-.15, .72, 'relax', 0, 'front'], R: [-.85, -.42, 'fist', 0, 'front'] }], [.32, { L: [-.15, .72, 'relax', 0, 'front'], R: [-.2, -.5, 'fist', 0, 'front'] }], [.72, { L: [-.15, .72, 'relax', 0, 'front'], R: [-.8, -.46, 'fist', 0, 'front'] }], [1.05, { L: [-.15, .72, 'relax', 0, 'front'], R: [-.2, -.46, 'fist', 0, 'front'] }], [1.45, 'lap']] });
   });
   // 2 Aufstehen: erst aus Gewohnheit auf einem Bein
   S([1, 'Dann'], 'markt_f', k => {
-    k.freeze(true); const p = A(k, 'bordstein'), o = A(k, 'opa', -200); k.cam([[0, 840, 640, 1.24], [k.d, 840, 645, 1.32]]);
+    k.freeze(true); const p = A(k, 'bordstein', 0, 42), o = A(k, 'opa', -200); k.cam([[0, 840, 640, 1.24], [k.d, 840, 645, 1.32]]);
     k.sfx('streng', .15, .4); k.sfx('boing', .55, .4);
     M.opa(k, { at: o, yaw: -.5, emo: [[0, 'smile'], [1, 'curious']], zitter: .25, look: [-.6, .1], tilt: [[0, 0], [1.1, 5]] });
     du(k, { at: p, legs: [[0, 'sit'], [.22, 'crouch'], [.5, 'oneleg']], seat: 74, yaw: [[0, .1], [.5, .35]], arms: [[0, 'lap'], [.2, 'balance'], [1.1, 'fist'], [1.1, 'balance']], emo: [[0, 'determined'], [.95, 'surprised']], pitch: [[0, 0], [.9, 0], [1.15, .55]], look: [[0, .4, 0], [1.1, -.2, 1]], lean: [[0, 12], [.45, -4], [.8, 0]] });
@@ -60,9 +66,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   // 4 Zwoelf Leute: Blick ueber den Platz
   S(2, 'markt_a', k => {
     k.freeze(true); k.cam([[0, 960, 640, 1.08], [k.d, 960, 660, 1.2]]); k.sfx('suspense_hit', .1, .4); laster(k);
-    const auf = (x, y) => ({ x, y, ppm: 56.5 + (y - 705) / 2.02 }); M.band(k, 'buehne'); steif(k, 'karussell', { at: 'karussell', dx: -30, dy: -36, arms: 'wave', shadow: false });
-    steif(k, 'm19', { at: auf(1190, 850), arms: 'cheer', emo: 'laugh' }); steif(k, 'zwilling1', { at: auf(1300, 880), arms: 'cheer', emo: 'laugh' }); steif(k, 'zwilling2', { at: auf(1395, 886), arms: 'cheer', emo: 'laugh' }); steif(k, 'brandt', { at: auf(700, 850), emo: 'annoyed', arms: 'crossed' });
-    steif(k, 'm22', { at: auf(565, 880), arms: 'wave' }); steif(k, 'm24', { at: auf(420, 915), arms: 'eat', emo: 'curious' }); steif(k, 'm23', { at: auf(1560, 935), arms: 'up', emo: 'star' }); k.actor('jule14', { at: auf(250, 975), yaw: .2, ...julePose });
+    rest(k);
     M.opa(k, { at: [1130, 1120, 285], back: true, zitter: .2, tilt: k.kf([[0, 0], [.6, 0], [.85, -7], [1.1, 0]]) }); du(k, { at: [800, 1120, 285], back: true, arms: [[0, 'down'], [.6, 'hips']], tilt: [[0, -5], [.5, 5]] });
     Z.noch(k, 12); k.sfx('ding', 0, .4);
   });
@@ -76,17 +80,17 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   // 6 Doppelt so schnell: hin, her, hin
   S(3, 'markt_a', k => {
-    k.freeze(true); k.cam([[0, 960, 640, 1.18], [k.d, 960, 640, 1.24]]); laster(k);
+    k.freeze(true); k.cam([[0, 960, 640, 1.18], [k.d, 960, 640, 1.24]]); laster(k); rest(k, k.t < 1.5 ? ['m22'] : ['m22', 'm24']); // m24 verschwindet, waehrend DU vor ihm vorbeirennt
     const a = .92, b = 1.02, c = 1.62, d = 1.7; [0, b, d].forEach(q => k.sfx('whoosh2', q + .1, .7)); for (let i = 0; i < 14; i++) k.sfx('thud', i * .175, .16); k.sfx('plopp', a, .5); k.sfx('plopp', 2.4, .5);
     const x = k.kf([[0, 120], [a, 1880, 'lin'], [b, 1880], [c, 60, 'lin'], [d, 60], [k.d + .02, 1850, 'lin']]);
     opaHinten(k, { s: 1.25, yaw: k.kf([[0, -.7], [a, .7, 'lin'], [b, .7], [c, -.7, 'lin'], [d, -.7], [k.d, .7, 'lin']]), emo: 'smile' });
-    const at = [x, 1030, 300]; if (k.t < a) Z.trag(k, 'm19', at, { who: { arms: 'cheer', emo: 'laugh' }, st: { legs: 'run', freq: 4.4, lean: 12, emo: 'determined' } }); else if (k.t < d) { if (k.t > b) du(k, { at, legs: 'run', freq: 4.8, yaw: -.8, lean: -14, arms: 'run', emo: 'determined' }); } else Z.trag(k, 'm24', at, { who: { arms: 'eat', emo: 'curious' }, st: { legs: 'run', freq: 4.4, lean: 12, emo: 'determined' } });
+    const at = [x, 1030, 300]; if (k.t < a) Z.trag(k, 'm22', at, { who: { arms: 'wave' }, st: { legs: 'run', freq: 4.4, lean: 12, emo: 'determined' } }); else if (k.t < d) { if (k.t > b) du(k, { at, legs: 'run', freq: 4.8, yaw: -.8, lean: -14, arms: 'run', emo: 'determined' }); } else Z.trag(k, 'm24', at, { who: { arms: 'eat', emo: 'curious' }, st: { legs: 'run', freq: 4.4, lean: 12, emo: 'determined' } });
     if (k.t < a || k.t > b) { const r = k.t > b && k.t < d; k.fx('whoosh', { x: x + (r ? 170 : -270), y: 830, ang: r ? 180 : 0, len: 230, n: 4, gap: 52, free: true }); }
     Z.noch(k, 12, 11, a);
   });
   // 7 Der Karussellmann
   S([3, 'Der'], 'markt_a', { blur: 2 }, k => {
-    k.freeze(true); const p = { ...A(k, 'karussell', -190, 150), ppm: 262 }, h = .42; k.cam([[0, p.x + 40, p.y - 215, 1.62], [k.d, p.x + 95, p.y - 225, 1.7]]); k.sfx('streng', h, .6); k.sfx('swish', h + .1, .5); k.hopSfx(.9, k.d, 3, .2);
+    k.freeze(true); const p = { ...A(k, 'karussell', -190, 150), ppm: 262 }, h = .42; k.cam([[0, p.x + 40, p.y - 215, 1.62], [k.d, p.x + 95, p.y - 225, 1.7]]); k.sfx('streng', h, .6); k.sfx('swish', h + .1, .5); k.hopSfx(.9, k.d, 3, .2); rest(k, ['m22', 'm24', 'm23', 'karussell', 'zwilling1', 'zwilling2']);
     const u = EASE.io(Math.min(1, Math.max(0, (k.t - h) / .4)));
     if (k.t < h) { steif(k, 'karussell', { at: { ...p, x: p.x + 135 }, arms: 'wave' }); du(k, { at: p, dx: [[0, -420], [.3, 0, 'out']], legs: [[0, 'run'], [.3, 'stand']], freq: 4, yaw: .7, arms: [[0, 'run'], [.24, 'reach']], emo: 'curious' }); }
     else Z.trag(k, 'karussell', { ...p, x: p.x + k.kf([[.85, 0], [1.7, 420, 'in']]) }, { u, sx: 190, who: { arms: 'wave' }, st: { legs: k.t > .85 ? 'walk' : 'wide', freq: 3 } });
@@ -94,20 +98,20 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   // 8 Die Zwillinge: einer links, einer rechts
   S([3, 'Die', 1], 'markt_a', { blur: 2 }, k => {
-    k.freeze(true); k.cam([[0, 960, 640, 1.3], [k.d, 960, 620, 1.36]]); k.sfx('squeak', .1, .4); k.hopSfx(0, k.d, 3, .25); laster(k);
+    k.freeze(true); k.cam([[0, 960, 640, 1.3], [k.d, 960, 620, 1.36]]); k.sfx('squeak', .1, .4); k.hopSfx(0, k.d, 3, .25); laster(k); rest(k, ['m22', 'm24', 'karussell', 'zwilling1', 'zwilling2']);
     const R = k.R, rel = (1.2 / R.unitsTall(R.BUILDS.kid)) / (1.7 / R.unitsTall(R.BUILDS.teen)), z = (c, n, d) => { const kp = R.Look.freeze; R.Look.freeze = 1; c.save(); c.translate(d * 66, -92); c.scale(rel, rel); R.drawChar(c, k.E.cast[n], { emo: 'joy', arms: 'up', rot: d * 90, noidle: true, noblink: true, freezeFace: true }, 0); c.restore(); R.Look.freeze = kp; };
     du(k, { at: [[0, [960, 930, 250]], [k.d, [960, 1150, 400], 'lin']], legs: 'walk', freq: 3, tilt: Math.sin(k.t * 9.4) * 4, emo: [[0, 'proud'], [.7, 'smug']], arms: { L: [.12, .42, 'fist', 0, 'front'], R: [.12, .42, 'fist', 0, 'front'] }, mid: c => { z(c, 'zwilling1', -1); z(c, 'zwilling2', 1); } });
     Z.noch(k, 9, 7, .35);
   });
   // 9 Herr Brandt
   S([3, 'Herr'], 'markt_a', { blur: 3 }, k => {
-    k.freeze(true); k.cam([[0, 1130, 560, 1.3], [k.d, 1120, 640, 1.5]]); k.sfx('knock', .05, .3);
+    k.freeze(true); k.cam([[0, 1130, 560, 1.3], [k.d, 1120, 640, 1.5]]); k.sfx('knock', .05, .3); rest(k, ['m22', 'm24', 'karussell', 'zwilling1', 'zwilling2', 'brandt', 'm19']);
     steif(k, 'brandt', { at: [1240, 1080, 400], emo: 'annoyed', arms: 'crossed', yaw: -.15 });
     du(k, { at: [870, 1080, 400], dx: [[0, -160], [.3, 0, 'out']], legs: [[0, 'walk'], [.3, 'stand']], freq: 4, yaw: .6, pitch: [[0, -.5], [.45, -.5], [.7, .6]], look: [[0, .6, -.6], [.5, .6, -.6], [.7, .5, 1]], emo: [[0, 'neutral'], [.5, 'smug']], arms: 'hips' });
   });
   // 10 ... die Schnuersenkel laesst du in Ruhe
   S([3, 'Schnürsenkel'], 'markt_a', { blur: 7 }, k => {
-    k.freeze(true); const l = k.w('lässt') + .1; k.cam([[0, 960, 560, 1.1], [k.d, 975, 550, 1.18]]); k.sfx('suspense_hit', .05, .4); k.sfx('swish', l, .5); k.sfx('squeak', .3, .25);
+    k.freeze(true); const l = k.w('lässt') + .1; k.cam([[0, 960, 540, 1.06], [k.d, 975, 540, 1.1]]); k.sfx('suspense_hit', .05, .4); k.sfx('swish', l, .5); k.sfx('squeak', .3, .25);
     k.prop('zuzweit_schuhe', { at: [600, 960, 420], s: 1.15, shadow: 330 });
     du(k, { at: [1330, 1010, 560], legs: 'crouch', yaw: [[0, -.55], [l + .3, -.55], [l + .55, 0]], pitch: [[0, .3], [l + .3, .2], [l + .6, 0]], look: [[0, -1, .7], [l + .3, -1, .7], [l + .5, 0, 0]], emo: [[0, 'star'], [l - .05, 'worried'], [l + .35, 'smug']], tilt: [[l, 0], [l + .15, 6], [l + .3, -6], [l + .45, 0]],
       arms: [[0, { L: [.95, .42, 'open', 0, 'front'], R: [.1, .75, 'relax'] }], [.25, { L: [1.02, .5, 'grip', 0, 'front'], R: [.1, .75, 'relax'] }], [.42, { L: [.98, .42, 'open', 0, 'front'], R: [.1, .75, 'relax'] }], [l, { L: [-.15, .1, 'fist', 0, 'front'], R: [-.15, .1, 'fist', 0, 'front'] }]] });
@@ -119,7 +123,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
     du(k, { at: { ...p, x: p.x - 330 }, legs: [[0, 'lunge'], [n, 'stand']], yaw: .6, lean: [[0, 8], [.4, 14], [.8, 6], [n, 0]], arms: { L: [-1.1, .3, 'open', 0, 'front'], R: [.95, .3, 'open', 0, 'front'] }, emo: [[0, 'strain'], [n - .1, 'surprised']], look: [[0, .5, .4], [n - .1, 1, -.1]] });
     M.opa(k, { at: o, yaw: -.5, emo: 'deadpan', zitter: .25, look: [[0, -.9, .1], [n + .2, -.4, 0]] }); Z.noch(k, 3);
   });
-  S(5, 'markt_d', { blur: BL }, k => { k.freeze(true); k.cam([[0, 960, 470, 1.35], [k.d, 960, 465, 1.45]]); k.sfx('gasp', 0, .3);
+  S(5, 'markt_d', { blur: BL }, k => { k.freeze(true); k.cam([[0, 960, 466, 1.3], [k.d, 960, 460, 1.37]]); k.sfx('gasp', 0, .3);
     steif(k, 'akkordeon', { at: [1530, 1330, 620], emo: 'laugh', yaw: -.2 }); du(k, { at: [900, 1330, 640], yaw: .45, look: [.7, 0], emo: [[0, 'shocked'], [.3, 'annoyed']], lean: [[0, -8], [.2, 6]], arms: 'hips' }); });
   S(6, 'markt_d', { blur: BL }, k => { k.freeze(true); k.cam([[0, 960, 480, 1.36], [k.d, 960, 470, 1.5]]); const e = k.le(6); k.sfx('tick', e + .1, .3);
     M.opa(k, { at: [960, 1330, 640], yaw: [[0, -.35], [e - .1, -.35], [e + .1, .1]], look: [[0, -.7, 0], [e - .1, -.7, 0], [e + .12, .8, -.5]], emo: [[0, 'deadpan'], [e - .3, 'smug']], zitter: .3 }); });
@@ -131,7 +135,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   S([7, 'seine'], 'markt_a', { blur: 8 }, k => { k.freeze(true); k.cam([[0, 960, 640, 1.25], [k.d, 960, 660, 1.4]]); klappern(k, 0, k.d, .6, 9); k.sfx(ZITTER, .2, .5);
     M.opa(k, { at: [960, 930, 800], zitter: 1.5, yaw: 0 }); for (const d of [-1, 1]) k.draw(c => { for (let i = 0; i < 3; i++) { const q = 26 + i * 20, a = Math.sin(k.t * 40 + i) * 3; line(c, [[960 + d * (300 + q + a), 900 - i * 26], [960 + d * (326 + q + a), 915 - i * 26]], 9, '#ffffff'); } }, true); });
-  S(8, 'markt_a', { blur: BL }, k => { k.freeze(true); k.cam([[0, 960, 470, 1.35], [k.d, 960, 460, 1.45]]);
+  S(8, 'markt_a', { blur: BL }, k => { k.freeze(true); k.cam([[0, 960, 464, 1.28], [k.d, 960, 460, 1.35]]);
     Z.trag(k, 'tuba', [980, 1330, 640], { kopf: -1, x: 40, ty: -150, who: { emo: 'happy' }, st: { legs: 'stand', yaw: .4, emo: 'worried', look: [.8, .2], lean: 0 } }); });
   S(9, 'markt_a', { blur: BL }, k => { k.freeze(true); k.cam([[0, 960, 480, 1.45], [k.d, 960, 470, 1.55]]); klappern(k, 0, k.d, .3, 8);
     const o = M.opa(k, { at: [960, 1330, 640], yaw: -.3, look: [-.6, 0], zitter: 1, emo: [[0, 'strain'], [k.le(9) - .1, 'deadpan']] }); k.fx('sweatfly', { x: o.head[0] + 40, y: o.head[1] - 90, r: 190, free: true }); });
@@ -150,15 +154,20 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   // 21 Sie lacht noch
   S([12, 'Sie'], 'markt_d', { blur: 6 }, k => {
-    k.freeze(true); k.cam([[0, 1000, 480, 1.3], [k.d, 1040, 470, 1.42]]); k.hopSfx(.2, k.d, 1.6, .12);
+    k.freeze(true); k.cam([[0, 1000, 470, 1.27], [k.d, 1040, 462, 1.34]]); k.hopSfx(.2, k.d, 1.6, .12);
     Z.trag(k, 'jule14', [[0, [800, 1230, 600]], [k.d, [900, 1230, 600], 'lin']], { rot: 66, ty: -180, x: 0, who: julePose, st: { freq: 1.8, legs: 'walk', yaw: .45, emo: 'touched', look: [.8, .6], pitch: .2, lean: -4 } });
   });
   // 22 Ganz vorsichtig ins Blumenbeet
   S([12, 'Du', 2], 'markt_e', k => {
     k.freeze(true); const b = A(k, 'beet', 0, 4), s = k.w('vorsichtig') + .35, z = k.w('Blumenbeet'); k.cam([[0, b.x - 170, b.y - 175, 1.7], [k.d, b.x - 60, b.y - 190, 2.05]]); k.sfx('swish', s - .1, .25); k.sfx('ding', z, .4); Z.reihen(k); const v = { x: b.x - 165, y: b.y + 82, ppm: 220 }; // DU steht vor der Beetkante
     const u = 1 - EASE.io(Math.min(1, Math.max(0, (k.t - s + .55) / .6)));
-    if (k.t < s + .1) { k.fg(); Z.trag(k, 'jule14', { ...v, x: v.x + k.kf([[0, -170], [s - .5, 0]]) }, { u, rot: 72, sx: 240, x: -20, who: julePose, st: { legs: k.t < s - .5 ? 'walk' : 'stand', freq: 1.8, yaw: .5, emo: 'touched', look: [.7, .4] } }); }
-    else { k.actor('jule14', { at: b, ...julePose }); k.fg(); du(k, { at: v, dx: [[s, 0], [s + .5, -50]], yaw: .5, emo: 'touched', look: [.7, 0], arms: [[0, { L: [-.4, .5, 'open', 0, 'front'], R: [.95, .1, 'open', 0, 'front'] }], [s + .45, 'behind']] }); }
+    const h0 = s + .05, h1 = z + .06; // aufrecht -> ueber die Kante -> ins Beet
+    if (k.t < h0) { k.fg(); Z.trag(k, 'jule14', { ...v, x: v.x + k.kf([[0, -170], [s - .5, 0]]) }, { u, rot: 72, sx: 240, x: -20, who: julePose, st: { legs: k.t < s - .5 ? 'walk' : 'stand', freq: 1.8, yaw: .5, emo: 'touched', look: [.7, .4] } }); }
+    else {
+      const R = k.R, ds = v.ppm * 1.7 / R.unitsTall(R.BUILDS.teen), q = EASE.io(Math.min(1, (k.t - h0) / (h1 - h0))), j = { x: v.x + 240 * ds + (b.x - v.x - 240 * ds) * q, y: v.y + (b.y - v.y) * q - Math.sin(q * Math.PI) * 78, ppm: v.ppm + (b.ppm - v.ppm) * q }, jule = () => k.actor('jule14', { at: j, ...julePose, shadow: q >= 1 });
+      if (q > .55) { jule(); k.fg(); } else { k.fg(); jule(); }
+      du(k, { at: v, dx: [[h1 + .05, 0], [h1 + .4, -50]], yaw: .5, emo: 'touched', look: [.7, 0], lean: [[h0, 0], [h0 + .2, 7], [h1 + .25, 0]], arms: [[0, { L: [-.4, .5, 'open', 0, 'front'], R: [.95, .1, 'open', 0, 'front'] }], [h1 + .1, 'behind']] });
+    }
   });
   // 23 Durchzaehlen
   S([12, 'zählst'], 'markt_e', { off: -.15 }, k => {
@@ -196,7 +205,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   // 28 Der Stuhl kommt
   const stuhl = (k, x, o = {}) => k.prop('wheelchair', { at: [x, 1000, 400], yaw: .8, wheel: o.wheel || 0, shadow: 170, free: true });
   S([13, 'Du', 2], 'markt_e', { blur: 3 }, k => {
-    k.freeze(true); const a = .85, x = k.kf([[0, -150], [a, 890, 'out']]); k.cam([[0, 960, 640, 1.2], [k.d, 850, 625, 1.32]]); k.sfx('whoosh', 0, .6); k.sfx('skid', .45, .5); k.sfx('thud', a, .4); klappern(k, 0, k.d, .35, 8); Z.reihen(k);
+    k.freeze(true); const a = .85, x = k.kf([[0, -150], [a, 890, 'out']]); k.cam([[0, 960, 640, 1.2], [k.d, 850, 622, 1.26]]); k.sfx('whoosh', 0, .6); k.sfx('skid', .45, .5); k.sfx('thud', a, .4); klappern(k, 0, k.d, .35, 8); Z.reihen(k);
     M.opa(k, { at: [1130, 1015, 400], yaw: [[0, .5], [.35, -.6], [1.2, -.5]], zitter: 1.3, emo: [[0, 'strain'], [.4, 'surprised'], [1.1, 'smile']], look: [[0, 0, 0], [.4, -.9, 0]] });
     du(k, { at: [x - 362, 1000, 400], legs: [[0, 'run'], [a - .1, 'lunge'], [a + .4, 'stand']], freq: 4.4, yaw: .8, lean: [[0, 16], [a, -10], [a + .35, 4]], arms: { L: [.12, .86, 'relax', 0, 'mid'], R: [.8, -.5, 'fist', 0, 'front'] }, emo: [[0, 'determined'], [a + .4, 'tired']] }); stuhl(k, x, { wheel: x / 118 });
     k.fx('dust', { x: x - 60, y: 1000, t0: a - .3, s: 1.5, free: true });
@@ -205,7 +214,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   S([13, 'Du', 3], 'markt_e', { blur: 9 }, k => {
     k.freeze(true); const a = k.w('an') + .02, b = k.w('Zweimal') + .22, u = k.kf([[0, 0], [a - .14, 0], [a, 1, 'in'], [b - .3, 1], [b - .16, .72], [b, 1.12, 'in'], [b + .1, 1]]); k.cam([[0, 960, 540, 1.04], [b - .1, 980, 500, 1.2], [b, 980, 500, 1.26], [k.d, 980, 500, 1.3]]); k.sfx('click', a, 1); k.sfx('metal', a, .3); k.sfx('click', b, 1); k.sfx('metal', b, .4); k.shake(a, .14, 7); k.shake(b, .16, 10);
     k.prop('zuzweit_bremse', { at: [900, 760, 400], k: u, free: true });
-    k.draw(c => { const an = -.62 + 1.12 * u, off = k.kf([[0, 260], [.35, 0, 'out'], [9, 0]]), hx = 900 + 300 + Math.sin(an) * 330 + off, hy = 760 - 240 - Math.cos(an) * 330 - off * .3; tube(c, [2080, 60], [1720, 60 + hy * .2], [hx + 96, hy - 26], 150, '#1f9d8f'); c.save(); c.translate(hx, hy); c.scale(2.7, 2.7); hand(c, 'grip', 0, 0, Math.PI - .25, 1, 1.15, '#e9b48a'); c.restore(); }, true);
+    k.draw(c => { const an = -.62 + 1.12 * u, off = k.kf([[0, -300], [.35, 0, 'out'], [9, 0]]), hx = 900 + 300 + Math.sin(an) * 330 + off, hy = 760 - 240 - Math.cos(an) * 330 + off * .3; tube(c, [-120, -40], [420, -60 + hy * .3], [hx - 96, hy - 26], 150, '#1f9d8f'); c.save(); c.translate(hx, hy); c.scale(2.7, 2.7); hand(c, 'grip', 0, 0, .25, -1, 1.15, '#e9b48a'); c.restore(); }, true);
     for (const [q, m] of [[a, 1], [b, 1.35]]) k.draw(c => { const v = (k.t - q) / .26; if (v < 0 || v > 1) return; for (let i = 0; i < 7; i++) { const w = -1.9 + i * .52, r0 = (90 + v * 60) * m, r1 = r0 + 60 * m * (1 - v); line(c, [[1165 + Math.cos(w) * r0, 660 + Math.sin(w) * r0], [1165 + Math.cos(w) * r1, 660 + Math.sin(w) * r1]], 22, INK); line(c, [[1165 + Math.cos(w) * r0, 660 + Math.sin(w) * r0], [1165 + Math.cos(w) * r1, 660 + Math.sin(w) * r1]], 11, '#ffd23e'); } }, true);
   });
   // 30 Setz dich hin, Opa.
@@ -215,7 +224,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
     du(k, { at: [488, 1050, 460], yaw: .5, look: [.8, 0], emo: 'touched', arms: { L: [.12, .86, 'relax', 0, 'mid'], R: [.8, -.5, 'fist', 0, 'front'] } }); k.prop('wheelchair', { at: [905, 1050, 460], yaw: .8, free: true, shadow: 170 });
   });
   S(14, 'markt_e', { blur: 10, off: 1.5 }, k => { k.freeze(true); k.cam([[0, 960, 480, 1.5], [k.d, 960, 475, 1.56]]); k.sfx('heart', .15, .4); M.opa(k, { at: [980, 1330, 640], yaw: -.3, look: [-.6, -.1], zitter: .8, emo: 'surprised' }); });
-  S(15, 'markt_e', { blur: 10 }, k => { k.freeze(true); k.cam([[0, 960, 470, 1.4], [k.d, 960, 465, 1.48]]); du(k, { at: [940, 1330, 640], yaw: .3, look: [.6, .05], emo: [[0, 'touched'], [k.w('gemütlicher'), 'tearsmile']], tilt: [[0, 0], [.5, 5]] }); });
+  S(15, 'markt_e', { blur: 10 }, k => { k.freeze(true); k.cam([[0, 960, 464, 1.32], [k.d, 960, 460, 1.38]]); du(k, { at: [940, 1330, 640], yaw: .3, look: [.6, .05], emo: [[0, 'touched'], [k.w('gemütlicher'), 'tearsmile']], tilt: [[0, 0], [.5, 5]] }); });
   S(15, 'markt_e', { blur: 10, off: 1.25 }, k => { k.freeze(true); k.cam([[0, 960, 480, 1.5], [k.d, 960, 470, 1.62]]); k.sfx('heart', .1, .4); k.sfx('heart', .7, .4); M.opa(k, { at: [980, 1330, 640], yaw: [[0, -.3], [.8, -.15]], look: [[0, -.6, -.1], [.8, -.3, .3]], zitter: .5, emo: [[0, 'touched'], [.4, 'tearsmile']] }); });
   // 34 Noch einmal ueber den stillen Platz
   S(16, 'markt_a', k => {
@@ -233,7 +242,7 @@ module.exports = (S, { P, EASE, rnd, shape, line, rr, ell, poly, smooth, tube, c
   });
   // 36 Und setzt sich
   S(17, 'markt_e', { blur: 3 }, k => {
-    k.freeze(true); const e = k.d; k.cam([[0, 800, 600, 1.2], [e, 800, 578, 1.35]]); Z.reihen(k); k.sfx('creak', .5, .35);
+    k.freeze(true); const e = k.d; k.cam([[0, 800, 610, 1.18], [e, 800, 606, 1.25]]); Z.reihen(k); k.sfx('creak', .5, .35);
     du(k, { at: [480, 1010, 420], yaw: .5, look: [.8, .3], emo: 'touched', arms: { L: [.12, .86, 'relax', 0, 'mid'], R: [.8, -.5, 'fist', 0, 'front'] } });
     k.draw(c => { c.translate(860, 1010); c.scale(1.05, 1.05); P.chairBack(c, .8, 0, {}); }, true);
     const q = 420 / 400, sit = e - .16; M.opa(k, { at: [860, 1010, 420], dx: [[0, 190], [.25, 190], [sit, 26, 'io']], legs: [[0, 'amputee'], [sit - .1, 'amputeesit']], seat: 168, crouch: [[0, 0], [.3, 0], [sit - .1, .6]], lean: [[0, 0], [.7, 17], [sit, 6]], yaw: .7, emo: [[0, 'smile'], [.6, 'strain'], [sit - .5, 'calm']], zitter: k.t < 1 ? .8 : .3 });

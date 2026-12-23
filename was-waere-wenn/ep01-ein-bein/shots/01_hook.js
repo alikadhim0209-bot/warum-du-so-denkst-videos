@@ -8,7 +8,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     shape(c, ell(0, 0, 21, 19), ROT, { lw: 8, shW: 10 }); c.restore(); };
   P.reg('hook_schuhe', (c, o) => { // zwei riesige Turnschuhe von vorn; o.eigen = eigene Schleifen dran
     for (const d of [-1, 1]) { c.save(); c.translate(d * 190, 0); c.rotate(d * .05 + (o.kipp || 0) * d);
-      shape(c, rr(-92, -620, 184, 420, 26), '#2e9e57', { shW: 34 }); c.fillStyle = col('#ffffff'); c.fillRect(d > 0 ? 44 : -66, -614, 22, 400); shape(c, rr(-100, -236, 200, 44, 18), '#247c45', { lw: 8, shW: 12 });
+      shape(c, rr(-92, -960, 184, 760, 26), '#2e9e57', { shW: 34 }); c.fillStyle = col('#ffffff'); c.fillRect(d > 0 ? 44 : -66, -954, 22, 740); shape(c, rr(-100, -236, 200, 44, 18), '#247c45', { lw: 8, shW: 12 });
       shape(c, smooth([[-128, -8], [-134, -78], [-104, -160], [-72, -214], [0, -226], [72, -214], [104, -160], [134, -78], [128, -8], [0, 6]]), '#ffffff', { shW: 40 });
       shape(c, smooth([[-46, -110], [-52, -226], [-30, -262], [30, -262], [52, -226], [46, -110]]), '#dfe6f2', { lw: 8, shW: 16 });
       shape(c, smooth([[-124, -14], [-104, -86], [0, -122], [104, -86], [124, -14], [0, 4]]), '#eef1f8', { lw: 8, shW: 26 });
@@ -33,7 +33,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   };
   const schuetze = (k, e = {}) => k.actor('kind3', { at: [330, 900, 235], yaw: .8, lean: -16, legs: 'high', arms: { L: [.9, .1, 'fist'], R: [.7, -.4, 'fist'] }, emo: 'determined', ...e });
   const taubeOben = (k, o = {}) => k.prop('hook_taube', { at: [1330, 250, 150], ...o });
-  const eis = (k, ohneBall) => { hinten(k); taubeOben(k); tor(k); schuetze(k); if (!ohneBall) k.prop('ball', { at: [...BALL, M * 1.15] }); };
+  const eis = (k, ohneBall) => { hinten(k); taubeOben(k, { dy: -95 }); tor(k); schuetze(k); if (!ohneBall) k.prop('ball', { at: [...BALL, M * 1.15] }); };
   // Einzelhuepfer: Liste [[start, dauer, hoehe], ...] -> dy + Hocke
   const huepf = (list) => { const dy = [[0, 0]], cr = [[0, 0]]; for (const [a, d, h] of list) { dy.push([a, 0], [a + d * .45, -h, 'out'], [a + d, 0, 'in']); cr.push([a - .16, 0], [a - .02, .9], [a + .06, 0], [a + d, 0], [a + d + .08, .8, 'out'], [a + d + .25, 0]); } return { dy, crouch: cr }; };
   const haken = (k, x, y, s, ok, t0) => { const u = k.t - t0; if (u < 0) return; k.draw(c => { c.translate(x, y); const q = Math.min(1, u / .15); c.scale(s * q, s * q); }, true); };
@@ -56,7 +56,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 3 Totale in Superzeitlupe: wer steht wo
   S([1, 'auf'], 'sportplatz_a', k => {
-    k.cam([[0, 900, 570, 1.1], [k.d, 900, 610, 1.27]]); k.sfx('suspense_hit', 0, .9); k.sfx('heart', .5, .8); k.sfx('heart', 1.0, .8);
+    k.cam([[0, 900, 570, 1.1], [k.d, 900, 582, 1.25]]); k.sfx('suspense_hit', 0, .9); k.sfx('heart', .5, .8); k.sfx('heart', 1.0, .8);
     const u = k.t / k.d; hinten(k); taubeOben(k, { dy: -u * 14 }); tor(k, { dy: -120 - 85 * u, rot: 40 + 34 * u, dx: -40 + 40 * u }); schuetze(k, { lean: -10 - 6 * u });
     brandt(k, { emo: 'furious', dx: 0 });
     const bx = k.kf([[0, 420], [k.d, BALL[0] - 40, 'lin']]), by = k.kf([[0, 800], [k.d, BALL[1] + 14, 'lin']]);
@@ -82,7 +82,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   S(3, 'sportplatz_a', { blur: 2 }, k => {
     const h = k.w('Fuß') + .34, l = k.w('hebst') + .1; k.freeze([[h, 99]], { from: [X - 8, Y] });
     k.cam([[0, X + 10, 890, 3.1], [h - .1, X + 10, 885, 3.3], [h + .5, X + 40, 640, 1.5], [k.d, X + 50, 630, 1.38]]); k.sfx('slide_up', l, .5); k.shake(h, .3, 10);
-    hinten(k); taubeOben(k); tor(k); schuetze(k); brandt(k);
+    hinten(k); taubeOben(k, { dy: -95 }); tor(k); schuetze(k); brandt(k);
     k.prop('ball', { at: [BALL[0] - 40, BALL[1] + 12, M * 1.15], dx: k.wkf([[0, 0], [h, 40, 'lin']]), dy: k.wkf([[0, 0], [h, -12, 'lin']]), spin: k.wt * 2 });
     k.actor('du10', { at: [X, Y, M], yaw: [[0, -.7], [h + .6, -.7]], legs: [[0, 'stand'], [l + .15, 'oneleg'], [h - .12, 'high']], arms: [[0, { L: [.7, -.35, 'open'], R: [.8, -.3, 'open'] }], [l, 'balance']], emo: [[0, 'scared'], [l, 'determined'], [h + .1, 'scared'], [h + .55, 'curious']], look: [-1, .1], lean: [[0, 10], [h, 0]] });
   });
@@ -92,20 +92,20 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     k.prop('ball', { at: [600, 540, 1080] });
     const f = k.kf([[0, 0], [a - .16, 0], [a, 1, 'in'], [a + .16, .3], [b, 1, 'in'], [b + .2, .4], [k.d, .4]]);
     k.actor('du10', { at: [1200, 1460, 900], yaw: -.75, legs: 'oneleg', emo: [[0, 'surprised'], [b, 'curious'], [b + .3, 'smug']], look: [-1, .1], lean: [[0, 4], [a, -3], [k.d, -5]], tilt: [[b, 0], [b + .3, -7]], arms: { L: [.62 + f * .4, .1 - f * .66, 'point', 0, 'front'], R: [.9, .2, 'open'] } });
-    if (k.t > a) k.fx('impact', { x: 716, y: 590, t0: a, s: .5, dur: .25, free: true, color: '#ffffff' }); if (k.t > b) k.fx('impact', { x: 716, y: 590, t0: b, s: .5, dur: .25, free: true, color: '#ffffff' });
+    if (k.t > a) k.fx('impact', { x: 655, y: 640, t0: a, s: .5, dur: .25, free: true, color: '#ffffff' }); if (k.t > b) k.fx('impact', { x: 655, y: 640, t0: b, s: .5, dur: .25, free: true, color: '#ffffff' });
   });
   // 8 Torwart haengt waagerecht
   S(5, 'sportplatz_b', { blur: 2 }, k => {
     k.freeze(true); const h = k.w('hängt'); k.cam([[0, 960, 540, 1.03], [k.d, 980, 540, 1.16]]);
     k.actor('torwart', { at: [820, 1010, 420], dy: -420, rot: -78, yaw: .3, legs: 'fly', arms: { L: [.35, -.95, 'open'], R: [.3, -.95, 'open'] }, emo: 'strain', shadowA: 1.3 });
     const p = huepf([[.15, .4, 90], [.62, .4, 90]]); k.sfx('hop', .15, .6); k.sfx('hop', .62, .6);
-    k.actor('du10', { at: [[0, [1760, 1040, 440]], [.15, [1760, 1040, 440]], [.55, [1580, 1040, 440], 'lin'], [.62, [1580, 1040, 440]], [1.02, [1400, 1040, 440], 'lin']], ...p, yaw: -.6, legs: 'oneleg', arms: [[0, 'balance'], [1.05, 'think']], emo: [[0, 'curious'], [1.2, 'surprised']], look: [-1, -.4], tilt: [[1.1, 0], [1.4, -26], [k.d, -30]] });
+    k.actor('du10', { at: [[0, [1730, 975, 420]], [.15, [1730, 975, 420]], [.55, [1560, 975, 420], 'lin'], [.62, [1560, 975, 420]], [1.02, [1390, 975, 420], 'lin']], ...p, yaw: -.6, legs: 'oneleg', arms: [[0, 'balance'], [1.05, 'think']], emo: [[0, 'curious'], [1.2, 'surprised']], look: [-1, -.4], tilt: [[1.1, 0], [1.4, -26], [k.d, -30]] });
   });
   // 9 Taube auch
   S([5, 'Eine'], 'sportplatz_a', { blur: 7 }, k => {
     k.freeze(true); k.cam([[0, 960, 500, 1.05], [k.d, 960, 510, 1.14]]); k.sfx('flap', 0, .5); k.sfx('chirp', .35, .6);
-    k.prop('hook_taube', { at: [960, 262, 500] });
-    k.actor('du10', { at: [960, 1640, 760], legs: 'oneleg', yaw: 0, dy: [[0, 260], [.3, 0, 'back']], emo: [[0, 'curious'], [.45, 'deadpan']], look: [[0, 0, -1], [.4, 0, -1], [.55, 0, 0]] });
+    k.prop('hook_taube', { at: [960, 215, 430] });
+    k.actor('du10', { at: [960, 1370, 630], legs: 'oneleg', yaw: 0, dy: [[0, 260], [.3, 0, 'back']], emo: [[0, 'curious'], [.45, 'deadpan']], look: [[0, 0, -1], [.4, 0, -1], [.55, 0, 0]] });
   });
   // 10 Schritt zur Seite, noch einer: die Flugbahn zeigt jetzt auf Herrn Brandt
   S(6, 'sportplatz_a', k => {
@@ -146,7 +146,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 14 Fuss runter -> weiter
   S(9, 'sportplatz_c', { blur: 4 }, k => {
-    const r = k.w('runter') + .3; k.freeze([[-9, r]], { from: [1100, 980] }); k.cam([[0, 1100, 880, 2.5], [r, 1100, 890, 2.9], [r + .28, 1100, 700, 1.4], [k.d, 1100, 690, 1.36]]); k.sfx('thud', r, .8); k.sfx('slide_down', r - .3, .5);
+    const r = k.w('runter') + .3; k.freeze([[-9, r]], { from: [1100, 980] }); k.cam([[0, 1100, 880, 2.5], [r, 1100, 890, 2.9], [r + .28, 1100, 680, 1.32], [k.d, 1100, 675, 1.29]]); k.sfx('thud', r, .8); k.sfx('slide_down', r - .3, .5);
     k.actor('du10', { at: [1100, 975, 420], legs: [[0, 'high'], [r - .16, 'stand']], arms: [[0, 'balance'], [r + .15, 'behind']], emo: [[0, 'smug'], [r + .1, 'proud'], [r + .7, 'smug']], yaw: [[0, 0], [r + .2, 0], [r + .5, .4]], look: [[0, 0, 1], [r + .3, 0, 0], [r + .5, 1, 0]], squash: [[r - .05, 0], [r + .05, .06], [r + .2, 0]] });
     k.fx('dust', { x: 1120, y: 975, t0: r, s: 1, free: true });
   });
@@ -194,8 +194,8 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     const g = k.w('gucken'); k.cam([[0, 960, 520, 1.03], [g + .1, 960, 520, 1.06], [g + .3, 955, 520, 1.12], [k.d, 950, 510, 1.14]]); k.sfx('swish', g, .9); k.sfx('creak', g + .55, .4);
     const yw = d => [[0, d], [g + d * .04, d], [g + .16 + d * .04, -.85, 'out']], lk = [[0, 0, 0], [g, 0, 0], [g + .12, -1, 0, 'out']];
     const o = (d, e2) => ({ yaw: yw(d), look: lk, emo: [[0, 'confused'], [g + .1, e2]], tilt: [[0, 4 * d], [g, 4 * d], [g + .2, 0]] });
-    k.actor('torwart', { at: [1590, 1200, 530], ...o(.4, 'surprised'), arms: 'hips' }); k.actor('kind2', { at: [300, 1200, 530], ...o(.3, 'shocked') });
-    k.actor('kind3', { at: [700, 1310, 590], ...o(.6, 'deadpan') }); k.actor('kind1', { at: [1190, 1310, 600], ...o(-.3, 'deadpan'), arms: 'crossed' });
+    k.actor('torwart', { at: [1625, 1200, 530], ...o(.4, 'surprised'), arms: 'hips' }); k.actor('kind2', { at: [300, 1200, 530], ...o(.3, 'shocked') });
+    k.actor('kind3', { at: [690, 1310, 590], ...o(.6, 'deadpan') }); k.actor('kind1', { at: [1155, 1310, 600], ...o(-.3, 'deadpan'), arms: 'crossed' });
   });
   // 20 Ganz weit hinten: DU
   S([12, 'Du'], 'sportplatz_a', k => {
@@ -207,7 +207,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 21 Beide Fuesse am Boden, unschuldig pfeifend
   S([12, 'und'], 'sportplatz_c', { blur: 4 }, k => {
-    const f = k.w('Füße'); k.cam([[0, 1100, 880, 2.6], [f + .25, 1100, 890, 2.8], [f + .75, 1100, 640, 1.75], [k.d, 1100, 630, 1.8]]); k.sfx('tick', f - .1, .8); k.sfx('tick', f + .12, .8); k.sfx('chirp', f + .8, .5);
+    const f = k.w('Füße'); k.cam([[0, 1100, 880, 2.6], [f + .25, 1100, 890, 2.8], [f + .75, 1100, 655, 1.42], [k.d, 1100, 650, 1.45]]); k.sfx('tick', f - .1, .8); k.sfx('tick', f + .12, .8); k.sfx('chirp', f + .8, .5);
     k.actor('du10', { at: [1100, 975, 440], legs: 'stand', yaw: [[0, 0], [f + .6, .1]], emo: 'surprised', talk: 0, look: [[0, 0, 0], [f + .5, -1, -1], [f + 1.1, 1, -.9]], arms: 'behind', dy: 0, tilt: [[0, -4], [f + 1, 5]] });
     k.draw(c => { for (const [d, t0] of [[-1, f - .1], [1, f + .12]]) { const u = (k.t - t0) / .2; if (u < 0) continue; const s = EASE.back(Math.min(1, u)); c.save(); c.translate(1100 + d * 150, 930); c.scale(s, s); for (const [w, q] of [[30, INK], [15, '#5fe07a']]) line(c, [[-26, 0], [-6, 22]], w, q), line(c, [[-6, 22], [32, -28]], w, q); c.restore(); } });
     if (k.t > f + .4) k.fx('notes', { x: 1330, y: 560, n: 3 });
@@ -221,7 +221,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   S(14, 'sportplatz_a', { blur: 8 }, k => {
     const p = k.w('Problem'), l = p + .95; k.cam([[0, 960, 560, 1.02], [p, 960, 540, 1.1], [p + .12, 960, 560, 1.2], [l - .5, 960, 560, 1.18], [l - .1, 960, 520, 1.05], [k.d, 960, 520, 1.07]]); k.shake(p, .45, 18); k.sfx('streng', p, .4); k.sfx('flap', l - .4, .7); k.sfx('plopp', l, .7);
     const b = k.kf([[0, 0], [l - .02, 0], [l + .06, 1, 'out'], [l + .25, 0]]);
-    k.actor('brandt', { at: [960, 1780, 760], yaw: [[0, -.35], [p, 0]], emo: [[0, 'furious'], [l + .02, 'annoyed']], tilt: [[0, -5], [p, 6], [l, 0]], crouch: b * .5, look: [[0, 0, 0], [l + .1, 0, 0], [l + .25, 0, -1]], arms: [[0, { L: [.95, -.1, 'point'], R: [-.02, .74, 'fist', 0, 'mid', 1] }], [p - .1, 'up'], [l + .1, 'down']] });
-    const py = k.kf([[0, -400], [l - .55, -400], [l, 172 + b * 24, 'out'], [k.d, 172]]); k.prop('pigeon', { at: [985, py, 800], fly: k.t < l, s: 1 });
+    const r = k.actor('brandt', { at: [960, 1780, 760], yaw: [[0, -.35], [p, 0]], emo: [[0, 'furious'], [l + .02, 'annoyed']], tilt: [[0, -5], [p, 6], [l, 0]], crouch: b * .5, look: [[0, 0, 0], [l + .1, 0, 0], [l + .25, 0, -1]], arms: [[0, { L: [.95, -.1, 'point'], R: [-.02, .74, 'fist', 0, 'mid', 1] }], [p - .1, 'up'], [l + .1, 'down']] });
+    const py = k.kf([[0, -400], [l - .55, -400], [l, 172, 'out']]) + (k.t > l ? (r.head[1] - 586) * 1.3 : 0); k.prop('pigeon', { at: [985, py, 800], fly: k.t < l, s: 1 });
   });
 };

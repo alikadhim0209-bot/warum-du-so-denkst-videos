@@ -45,7 +45,7 @@ module.exports = (S, { P, EASE, rnd, clamp, kf, shape, line, rr, ell, poly, smoo
     licht(k, 10, [780, 380, 700]);
     steht(k, 'm14', { at: 'hinten', dx: -110, yaw: .4, emo: 'joy', arms: { L: [.3, .9, 'relax'], R: [.8, -.2, 'open'] } }); steht(k, 'm11', { at: 'hinten', dx: 40, yaw: -.4, emo: 'laugh', arms: { L: [.8, -.2, 'open'], R: [.3, .9, 'relax'] } });
     steht(k, 'm20', { at: 'links', dx: -190, dy: -30, yaw: .4, legs: 'walk', emo: 'smile', arms: 'carry' });
-    const K = steht(k, 'kiga2', { at: 'rechts', dx: -40, dy: -10, yaw: -.35, legs: 'run', emo: 'joy', arms: { L: [.3, -.9, 'fist', 0, 'front'], R: [.6, .4, 'open'] }, dy0: 0 }); ding(k, 'balloon', K.handL[0], K.handL[1] + 4, 330, { color: '#ff5d73' });
+    const K = steht(k, 'kiga2', { at: 'rechts', dx: -40, dy: -10, yaw: -.35, legs: 'run', emo: 'joy', arms: { L: [.92, -.5, 'fist', 0, 'front'], R: [.6, .4, 'open'] } }); ding(k, 'balloon', K.handL[0], K.handL[1] + 4, 330, { color: '#ff5d73' });
     steht(k, 'm18', { at: 'rechts', dx: 210, dy: 10, yaw: -.4, legs: 'walk', emo: 'happy' });
     for (const [x, y, f, s] of [[640, 300, 0, 0], [1180, 250, 1, 1.2], [1290, 330, 1, 2.1]]) ding(k, 'pigeon', x, y, 210, { fly: 1, flip: f, seed: s });
     for (const [x, y, r] of [[520, 560, 20], [860, 480, -30], [1120, 640, 50], [1420, 520, 10]]) ding(k, 'still_blatt', x, y, 300, { rot: r });
@@ -65,7 +65,7 @@ module.exports = (S, { P, EASE, rnd, clamp, kf, shape, line, rr, ell, poly, smoo
     k.trans('dissolve', .8); const f = 1.35; k.cam([[0, 960, 620, 1.12], [k.d, 950, 620, 1.34, 'lin']]); tapp(k, f); licht(k, 8, [720, 330, 700]);
     for (const [x, y, fl, s] of [[1250, 260, 1, 0], [1330, 300, 1, 1], [1180, 320, 1, 2]]) ding(k, 'pigeon', x, y, 140, { fly: 1, flip: fl, seed: s, color: '#7a6a90' });
     gruppe(k); blasen(k, BL, 260);
-    const G = gang(k, { x: 0, y: 0, ppm: 300, f }), p = clamp(G.u / 3.4), q = EASE.io(clamp((p - .5) / .5)), y = 1000 - 150 * Math.min(1, p / .6) - 50 * q, m = 200 + (y - 800) * .56, x = 985 + 25 * p + 135 * q, rh = Math.sin((k.t * f % 1) * Math.PI * 2) * .07;
+    const G = gang(k, { x: 0, y: 0, ppm: 300, f }), p = clamp(G.u / 3.4), q = EASE.io(clamp((p - .5) / .5)), y = 1000 - 150 * Math.min(1, p / .6) - 50 * q, m = 200 + (y - 800) * .56, x = 1112 - 12 * p - 16 * q, rh = Math.sin((k.t * f % 1) * Math.PI * 2) * .07; k.fg();
     du(k, { at: [x, y, m], dy: G.dy, back: true, overHead: HINTERKOPF, lean: Math.sin(k.t * f * Math.PI) * 2, arms: { L: [.44, .74 - rh, 'fist', 0, 'front'], R: [.44, .74 - rh, 'fist', 0, 'front'] } }); licht(k, 26);
   });
   // 4 Sie lacht gerade
@@ -131,6 +131,6 @@ module.exports = (S, { P, EASE, rnd, clamp, kf, shape, line, rr, ell, poly, smoo
     k.trans('dissolve', 1); const n = k.w('keiner'); k.cam([[0, 960, 600, 1.34], [k.d, 960, 540, .93, 'io']]); licht(k, 10, [720, 330, 800]);
     for (const [x, y, f, s] of [[1250, 260, 1, 0], [1330, 300, 1, 1], [1180, 320, 1, 2]]) ding(k, 'pigeon', x, y, 130, { fly: 1, flip: f, seed: s, color: '#7a6a90' });
     gruppe(k, .84); blasen(k, BL.map(([x, y, r]) => [x, y + 40, r * .8]), 230);
-    du(k, { at: [1165, 788, 172], yaw: [[0, -.35], [n, -.35], [n + .8, 0]], emo: [[0, 'sad'], [n, 'sad']], look: [[0, -.8, .4], [n + .6, 0, .6]], pitch: [[0, 0], [n, 0], [n + 1, .5]] }); licht(k, 30);
+    k.fg(); du(k, { at: [1066, 788, 172], yaw: [[0, -.35], [n, -.35], [n + .8, 0]], emo: [[0, 'sad'], [n, 'sad']], look: [[0, -.8, .4], [n + .6, 0, .6]], pitch: [[0, 0], [n, 0], [n + 1, .5]] }); licht(k, 30);
   });
 };

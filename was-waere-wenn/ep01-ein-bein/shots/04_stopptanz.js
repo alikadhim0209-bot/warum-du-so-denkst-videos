@@ -50,14 +50,15 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
 
   // 1 Alle tanzen
   S(1, 'kindergarten_a', k => {
-    k.mood('froehlich'); if (k.t < .5) k.screen(c => { const q = EASE.out(k.t / .5) * 1130 + 1; c.beginPath(); c.rect(0, 0, 1920, 1080); c.moveTo(960 + q, 540); c.arc(960, 540, q, 0, Math.PI * 2, true); c.closePath(); c.fillStyle = '#1d1050'; c.fill('evenodd'); }); // eigene Iris: k.trans('iris') zeichnet einen Keil k.cam([[0, 960, 600, 1.05], [k.d, 960, 620, 1.2]]); k.hopSfx(.2, k.d, 2.29, .35); k.sfx('applause', .1, .2);
+    k.mood('froehlich'); if (k.t < .5) k.screen(c => { const q = EASE.out(k.t / .5) * 1130 + 1; c.beginPath(); c.rect(0, 0, 1920, 1080); c.moveTo(960 + q, 540); c.arc(960, 540, q, 0, Math.PI * 2, true); c.closePath(); c.fillStyle = '#1d1050'; c.fill('evenodd'); }); // eigene Iris: k.trans('iris') zeichnet einen Keil
+    k.cam([[0, 960, 600, 1.05], [k.d, 960, 620, 1.2]]); k.hopSfx(.2, k.d, 2.29, .35); k.sfx('applause', .1, .2);
     uhr(k); erz(k, { r: { an: true, play: 1 }, emo: 'joy', tilt: Math.sin(k.t * 7) * 6, lean: Math.sin(k.t * 7) * 3 }); kind(k, 'kiga4', 1); kind(k, 'kiga3', 1); kind(k, 'kiga1', 1); kind(k, 'kiga2', 1);
     k.actor('du5', { at: [DUX - 40, DUY, DUM], ...duTanz(k), emo: 'joy' }); k.fx('notes', { x: 1600, y: 560, n: 5 }); k.fx('notes', { x: 420, y: 480, n: 4, color: '#7ee08a' });
     k.text('5 JAHRE ALT', { at: [960, 140], size: 120, t0: .35, t1: 1.9, color: '#ffd23e', rot: -3 }); k.sfx('pop', .35);
   });
   // 2 Stopptaste
   S([1, 'Die'], 'kindergarten_b', { blur: 5 }, k => {
-    const a = k.w('aus') + .06; k.cam([[0, 960, 540, 1.02], [a, 960, 570, 1.1], [a + .1, 960, 600, 1.2], [k.d, 960, 600, 1.23]]); k.sfx('click', a, 1); k.sfx('fail', a + .02, .25); k.shake(a, .15, 8);
+    const a = k.w('aus') + .06; k.cam([[0, 960, 540, 1.02], [a, 960, 545, 1.08], [a + .1, 960, 548, 1.15], [k.d, 960, 548, 1.17]]); k.sfx('click', a, 1); k.sfx('fail', a + .02, .25); k.shake(a, .15, 8);
     const an = k.t < a, d = k.kf([[0, 0], [a - .14, 0], [a, 1, 'in'], [k.d, .8]]);
     k.actor('erzieherin', { at: [960, 1290, 640], emo: [[0, 'joy'], [a - .25, 'smug']], look: [[0, 0, 0], [a - .3, 0, 1], [a + .15, 0, 1], [a + .3, 0, 0]], tilt: an ? Math.sin(k.t * 8) * 5 : 3, arms: { L: [.02, .52, 'grip', 0, 'front'], R: [.19, .08 + .13 * d, 'point', 0, 'front'] },
       mid: (c, i) => { c.save(); c.translate(i.hip[0] + 6, i.hip[1] - 24); c.scale(1.02, 1.02); P.draw(c, 'stopp_rekorder', { an, stop: d, play: an ? 1 : 0 }, Math.min(k.t, a)); c.restore(); } });
@@ -70,13 +71,15 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     erz(k, { at: [1560, 850, 262], r: { stop: 1 }, emo: [[0, 'smile'], [b + .1, 'deadpan']], arms: [[0, { L: [.02, .5, 'grip', 0, 'front'], R: [.02, .5, 'grip', 0, 'front'] }], [f - .16, { L: [.95, -.35, 'point', 0, 'front'], R: [.02, .5, 'grip', 0, 'front'] }]], look: [-1, .3] });
     const wk = k.on(b, f) ? Math.sin((k.t - b) * 30) * 13 : 0, u = Math.max(0, (k.t - f) / .8);
     k.actor('du5', { at: [900, 1000, 372], legs: 'stand', arms: { L: [.8, -.5, 'open'], R: [.5, .6, 'fist'] }, lean: -6, emo: [[0, 'smile'], [b + .1, 'surprised'], [f + .1, 'shocked']], look: k.t < f ? [1, 0] : [Math.max(-1, 1 - u * 2.2), -.6], yaw: [[0, .3], [f + .1, .3], [f + .5, -.4]] });
-    if (u < 1.05) k.actor('kiga4', { at: [1190, 985, 372], dx: -640 * u, dy: -(1900 * u - 300 * u * u), rot: -760 * u, lean: wk || 12, tilt: wk ? -wk : 8, emo: [[0, 'strain'], [b, 'scared'], [f, 'shocked']], arms: [[0, { L: [.95, .2, 'palm'], R: [.5, -.85, 'palm'] }], [b, 'balance'], [f, 'up']], legs: [[0, 'oneleg'], [b, 'stand'], [f, 'jump']], s: 1 - u * .25, noblink: true });
+    if (u < 1.05) k.actor('kiga4', { at: [1190, 985, 372], dx: -640 * u * u * (1.6 - .6 * u), dy: -(1900 * u - 300 * u * u), rot: 760 * u, lean: wk || 12, tilt: wk ? -wk : 8, emo: [[0, 'strain'], [b, 'scared'], [f, 'shocked']], arms: [[0, { L: [.95, .2, 'palm'], R: [.5, -.85, 'palm'] }], [b, 'balance'], [f, 'up']], legs: [[0, 'oneleg'], [b, 'stand'], [f, 'jump']], s: 1 - u * .25, noblink: true });
     if (k.t > f) k.fx('dust', { x: 1190, y: 985, t0: f, s: 1.5 });
   });
   // 4 DU auf einem Bein
   S(2, 'kindergarten_a', { blur: 2 }, k => {
     const b = k.w('einem') - .08, h = k.w('Bein') + .28; k.freeze([[h, 99]], { from: [DUX - 10, DUY] }); k.cam([[0, 960, 690, 1.5], [h, 960, 720, 1.72], [k.d, 960, 700, 1.6]]); k.sfx('click', b - .1, .7); k.sfx('slide_up', b, .5);
-    const m = k.wkf([[0, 1], [b - .1, 1], [b + .15, 0, 'out']]); alle(k, m); const q = duTanz(k);
+    const m = k.wkf([[0, 1], [b - .1, 1], [b + .15, 0, 'out']]), q = duTanz(k);
+    uhr(k); erz(k, { r: { an: m > .5, stop: m > .5 ? 0 : 1, play: m > .5 ? 1 : 0 } }); kind(k, 'kiga3', m); kind(k, 'kiga1', m); // kiga2 springt genau in die Pause hinein
+    kind(k, 'kiga2', m, k.wt < h - .32 ? { dy: -Math.abs(Math.sin(k.wt * 7.2 + 1.6)) * 74 * m, legs: 'stand' } : { dy: k.wkf([[h - .32, 0], [h, -150, 'out']]) }); raus(k);
     k.actor('du5', { at: [DUX, DUY, DUM], ...(k.t < b ? q : { arms: 'balance', dy: 0, lean: 0 }), legs: [[0, 'stand'], [b, 'high']], emo: [[0, 'joy'], [b, 'determined']], tilt: 0 });
   });
   // 5 Alle eingefroren, DU staunt
@@ -96,7 +99,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     k.freeze(true); const p = k.w('wackelt') + .05; k.cam([[0, 960, 560, 1.02], [k.d, 930, 540, 1.12]]); k.sfx('swish', .05, .4); k.sfx('swish', .22, .4); k.sfx('boing', p, .5); k.sfx('boing', p + .4, .5);
     kind(k, 'kiga1', 0, { at: [620, 1290, 860] });
     const st = k.kf([[0, 0], [p - .12, 0], [p, 1, 'in'], [p + .15, .5], [p + .28, .5], [p + .4, 1, 'in'], [p + .55, .6]]);
-    k.actor('du5', { at: [1370, 1350, 880], legs: 'oneleg', yaw: -.6, look: [-1, 0], lean: -4 - 5 * st, tilt: -4, emo: [[0, 'curious'], [p, 'determined'], [p + .45, 'surprised']], arms: k.t < p - .14 ? { L: [.85 + .3 * Math.sin(k.t * 24), -.55, 'open', 0, 'front'], R: [.9, .1, 'open'] } : { L: [.75 + .55 * st, -.42 - .06 * st, 'point', 0, 'front'], R: [.9, .1, 'open'] } });
+    k.actor('du5', { at: [1370, 1350, 880], legs: 'oneleg', yaw: -.6, look: [-1, 0], lean: -4 - 5 * st, tilt: -4, emo: [[0, 'curious'], [p, 'determined'], [p + .45, 'surprised']], arms: k.t < p - .14 ? { L: [1.04, -.3 + .22 * Math.sin(k.t * 24), 'open', 0, 'front'], R: [.9, .1, 'open'] } : { L: [.75 + .55 * st, -.42 - .06 * st, 'point', 0, 'front'], R: [.9, .1, 'open'] } });
   });
   // 8 Keiner blinzelt: Starrduell
   S([3, 'Keiner', 2], 'kindergarten_b', { blur: 9 }, k => {
@@ -109,7 +112,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     k.freeze(true); const c0 = [0, .42, .84, 1.24], i = k.t < c0[1] ? 0 : k.t < c0[2] ? 1 : k.t < c0[3] ? 2 : 3; for (const t of c0) { k.sfx('tick', t + .02, .9); k.flash(t, .1, '#dff4ff', .5); } k.sfx('bell', c0[3] + .05, .3);
     k.cam([[0, 960, 690, 1.5], [c0[1] - .01, 960, 690, 1.52], [c0[1], 960, 680, 1.62], [c0[2] - .01, 960, 680, 1.64], [c0[2], 960, 670, 1.75], [c0[3] - .01, 960, 670, 1.77], [c0[3], 960, 680, 1.95], [k.d, 960, 680, 2.0]]); alle(k);
     const wk = Math.sin(k.t * 15) * 2, q = [{ emo: 'sleep', arms: { L: [.85, -.6, 'fist'], R: [.85, -.6, 'fist'] }, tilt: 10, talk: .95 }, { emo: 'think', arms: { L: [.24, .95, 'relax'], R: [.34, -.95 + wk * .05, 'fist', 0, 'front'] }, tilt: -9, look: [1, -1] }, { emo: 'confused', arms: { L: [-.25, .28, 'peace', 0, 'front'], R: [-.55, .2, 'point', 0, 'front'] }, look: [0, 1], pitch: .2 }, { emo: 'tired', arms: { L: [.2, .98, 'relax'], R: [.2, .98, 'relax'] }, tilt: 16, lean: 9 }][i];
-    k.actor('du5', { at: [DUX, DUY, DUM], legs: 'oneleg', lean: wk, noblink: true, ...q }); k.text(['10 MIN', '20 MIN', '30 MIN', '40 MINUTEN'][i], { at: i === 3 ? [470, 170] : [400, 170], size: i === 3 ? 150 : 130, t0: c0[i], color: i === 3 ? '#ffd23e' : '#ffffff', rot: i % 2 ? 3 : -3 });
+    k.actor('du5', { at: [DUX, DUY, DUM], legs: 'oneleg', lean: wk, noblink: true, ...q }); k.text(['10 MIN', '20 MIN', '30 MIN', '40 MINUTEN'][i], { at: i === 3 ? [440, 170] : [400, 170], size: 130, t0: c0[i], color: i === 3 ? '#ffd23e' : '#ffffff', rot: i % 2 ? 3 : -3 });
   });
   // 10 Blick zur Uhr: die steht
   S([4, 'dass'], 'kindergarten_a', { blur: 3 }, k => {
@@ -143,7 +146,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 14 "Du hast gewackelt."
   S([6, 'Du', 2], 'kindergarten_a', { blur: 8 }, k => {
-    const g = k.w('gewackelt'); k.cam([[0, 960, 540, 1.02], [k.d, 960, 520, 1.14]]); k.sfx('squeak', g + .75, .3);
+    const g = k.w('gewackelt'); k.cam([[0, 960, 540, 1.02], [k.d, 960, 500, 1.12]]); k.sfx('squeak', g + .75, .3);
     const pat = Math.max(0, Math.sin(k.t * 9)) * (k.t < 1.1 ? 1 : 0), z = k.t > g + .75 && k.t < g + 1.15 ? Math.sin(k.t * 60) * .5 + .5 : 0;
     k.actor('du5', { at: [960, 1440, 1100], emo: [[0, 'shocked'], [.35, 'deadpan']], squash: pat * .05, tilt: z * 2, look: [[0, 0, -.6], [.35, 0, -.4], [g + .2, 0, 0]], arms: 'down',
       overHead: c => { if (z) { line(c, [[31, 34], [54, 40 + z * 5], [78, 34]], 7); } } });
@@ -159,13 +162,13 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   // 16 Bein hoch: Pause
   S([7, 'Bein'], 'kindergarten_a', k => {
     const h = k.w('hoch') + .22; k.freeze([[h, 99]], { from: [DUX, DUY] }); k.cam([[0, 960, 660, 1.3], [h, 960, 670, 1.36], [k.d, 960, 650, 1.22]]); k.sfx('slide_up', h - .3, .7); k.hopSfx(.1, h, 2.29, .35); k.sfx('pop', k.w('Pause'), .7);
-    alle(k, 1); k.actor('du5', { at: [DUX, DUY, DUM], legs: [[0, 'stand'], [h - .2, 'high']], arms: [[0, HUEFT], [h - .22, 'balance'], [h + 1.2, HUEFT]], emo: [[0, 'smug'], [h, 'star'], [h + 1.2, 'smug']], look: [[0, 0, 0], [h + .2, -1, 0], [h + .7, 1, 0], [h + 1.2, 0, 0]] }); zeichen(k, 'pause', k.w('Pause'), { x: 960, y: 175, s: .95 });
+    alle(k, 1); k.actor('du5', { at: [DUX, DUY, DUM], legs: [[0, 'stand'], [h - .2, 'high']], arms: [[0, HUEFT], [h - .22, 'balance'], [h + 1.2, HUEFT]], emo: [[0, 'smug'], [h, 'star'], [h + 1.2, 'smug']], look: [[0, 0, 0], [h + .2, -1, 0], [h + .7, 1, 0], [h + 1.2, 0, 0]] }); zeichen(k, 'pause', k.w('Pause'), { x: 1290, y: 175, s: .95 });
   });
   // 17 Bein runter: weiter
   S([7, 'Bein', 2], 'kindergarten_a', k => {
     const r = k.w('runter') + .2, q = k.w('weiter') - .02; k.freeze([[-9, r]]); k.cam([[0, 970, 925, 3.0], [r, 970, 930, 3.2], [r + .22, 960, 640, 1.22], [k.d, 960, 640, 1.3]]); k.sfx('slide_down', r - .25, .7); k.sfx('thud', r, .7); k.hopSfx(r + .1, k.d, 2.29, .4); k.sfx('pop', q, .7);
     alle(k, 1); k.actor('du5', { at: [DUX, DUY, DUM], legs: [[0, 'high'], [r - .18, 'stand']], arms: [[0, 'balance'], [r, JUBEL]], emo: [[0, 'smug'], [r, 'joy']], dy: [[r + .15, 0], [r + .3, -50, 'out'], [r + .45, 0, 'in'], [r + .6, -50, 'out'], [r + .75, 0, 'in'], [r + .9, -50, 'out'], [r + 1.05, 0, 'in']] });
-    k.fx('dust', { x: DUX + 26, y: DUY, t0: r, s: .8 }); zeichen(k, 'play', q, { x: 960, y: 175, s: .95 }); if (k.t > r) k.fx('notes', { x: 1590, y: 560, n: 5 });
+    k.fx('dust', { x: DUX + 26, y: DUY, t0: r, s: .8 }); zeichen(k, 'play', q, { x: 1290, y: 175, s: .95 }); if (k.t > r) k.fx('notes', { x: 1590, y: 560, n: 5 });
   });
   // 18 Genau ein Fuss am Boden
   S(8, 'kindergarten_a', { blur: 6 }, k => {
@@ -213,7 +216,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   // 25 Alles laeuft los
   S([8, 'läuft'], 'kindergarten_a', k => {
     const t1 = .42; k.cam([[0, 960, 640, 1.2], [t1, 960, 660, 1.34], [k.d, 960, 640, 1.26]]); k.shake(t1, .4, 24); k.sfx('gasp', 0, .5); k.sfx('boing', t1, .9); k.sfx('thud', t1, 1); k.sfx('thud', t1 + .46, .8); uhr(k); erz(k, { r: { an: true, play: 1 }, emo: 'joy', tilt: Math.sin(k.t * 7) * 6 }); raus(k, { emo: 'laugh', arms: JUBEL });
-    const u = Math.max(0, k.t - t1), F = .46, q = Math.min(1, u / F), a = k.actor('du5', { at: [DUX, 1040, DUM], dy: -780 * q * (1 - q), rot: q * 360, legs: u >= F ? 'sitfloor' : u ? 'jump' : 'stand', emo: [[0, 'shocked'], [t1, 'ko'], [t1 + F, 'dizzy']], arms: u >= F ? 'down' : JUBEL, yaw: 0 });
+    const u = Math.max(0, k.t - t1), F = .46, q = Math.min(1, u / F), a = k.actor('du5', { at: [DUX, 1040, DUM], dy: -1760 * q * (1 - q), rot: q * 360, legs: u >= F ? 'sitfloor' : u ? 'jump' : 'stand', emo: [[0, 'shocked'], [t1, 'ko'], [t1 + F, 'dizzy']], arms: u >= F ? 'down' : JUBEL, yaw: 0 });
     const o = (d) => ({ legs: k.t < t1 ? 'run' : 'stand', freq: 3, yaw: d * .7, emo: k.t < t1 ? 'laugh' : 'joy' }); const X = (a, b) => [[0, a, 'lin'], [t1, b, 'lin'], [t1 + .3, [b[0] + (a[0] - b[0]) * .22, b[1], b[2]], 'out']];
     kind(k, 'kiga3', 1, { at: X([300, 990, 380], [760, 960, 370]), ...o(1) }); kind(k, 'kiga1', 1, { at: X([120, 1060, 400], [640, 1040, 395]), ...o(1) }); kind(k, 'kiga2', 1, { at: X([1700, 1010, 385], [1220, 1000, 385]), ...o(-1) }); k.fx('impact', { x: 960, y: 830, t0: t1, s: 1.9, dur: .24 }); if (u > F) k.fx('stars', { x: a.head[0], y: a.top + 40, r: 120 });
   });
@@ -223,11 +226,11 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     kind(k, 'kiga1', 1, { at: [330, 1020, 520] }); kind(k, 'kiga2', 1, { at: [1630, 1030, 520] });
     const u = Math.max(0, Math.min(1, (k.t - s0) / (e - s0))), z = Math.sin(k.t * 42) * 9 * u * u * (k.t < e ? 1 : 0);
     const a = k.actor('du5', { at: [900, 1010, 590], dx: z, lean: z * .9, legs: [[0, 'stand'], [s0 - .18, 'high'], [e - .15, 'stand']], arms: [[0, 'down'], [s0 - .18, 'balance'], [e, 'down']], emo: [[0, 'smile'], [s0, 'smug'], [s0 + 1.2, 'worried'], [s0 + 2.1, 'strain'], [e, 'dizzy']], look: [[0, 0, 0], [s0 + .8, .9, -.6], [e, 0, 0]] }); if (u > .55 && u < 1) k.fx('sweatfly', { x: a.head[0], y: a.head[1], r: 190, free: true });
-    k.prop('stopp_uhr', { at: [1310, 360, 400], rest: 1 - u, s: k.kf([[0, 0], [.25, 1, 'back']]) * (1 + (u > .7 && u < 1 ? Math.abs(Math.sin(k.t * 12)) * .08 : 0)), rot: u > .7 && u < 1 ? Math.sin(k.t * 40) * 4 : 0, free: true });
+    k.prop('stopp_uhr', { at: [1350, 360, 400], rest: 1 - u, s: k.kf([[0, 0], [.25, 1, 'back']]) * (1 + (u > .7 && u < 1 ? Math.abs(Math.sin(k.t * 12)) * .08 : 0)), rot: u > .7 && u < 1 ? Math.sin(k.t * 40) * 4 : 0, free: true });
   });
   // 27 Wie lange schaffst DU das?
   S(10, 'kindergarten_b', { blur: 8 }, k => {
-    const d = k.w('du'), p = k.kf([[0, 0], [d - .2, 0], [d, 1, 'back']]); k.mood('neugierig'); k.cam([[0, 960, 540, 1.0], [d - .1, 960, 530, 1.05], [d + .1, 960, 520, 1.16], [k.d, 960, 515, 1.2]]); k.sfx('pop', d - .1, .8); k.sfx('swish', 0, .4);
+    const d = k.w('du'), p = k.kf([[0, 0], [d - .2, 0], [d, 1, 'back']]); k.mood('neugierig'); k.cam([[0, 960, 540, 1.0], [d - .1, 960, 530, 1.05], [d + .1, 960, 500, 1.13], [k.d, 960, 492, 1.16]]); k.sfx('pop', d - .1, .8); k.sfx('swish', 0, .4);
     k.actor('du5', { at: [850, 1420, 1080], yaw: 0, emo: [[0, 'curious'], [d, 'smug']], tilt: [[0, 0], [.5, 7], [d, -5]], look: [0, 0], arms: { L: [.24, .95, 'relax'], R: [.6, .95, 'relax'] } });
     if (p > 0) k.draw(c => { c.translate(1420, 800 + 420 * (1 - p)); c.rotate(-.12); c.scale(1.5 * p, 1.5 * p); tube(c, [90, 420], [60, 250], [30, 120], 150, '#1f9d8f', { lw: 12 }); shape(c, rr(-70, 60, 180, 60, 20), '#1b8a7e', { shW: 16 }); shape(c, smooth([[-96, 20], [-104, -56], [-40, -100], [60, -96], [112, -40], [100, 40], [20, 80], [-60, 70]]), HAUT, { shW: 34 }); for (const [x, y] of [[64, -34], [70, 10], [44, 44]]) line(c, [[x - 34, y], [x + 22, y + 4]], 9); shape(c, smooth([[-104, 30], [-60, 4], [0, 22], [-4, 58], [-60, 74]]), HAUT, { lw: 9, shW: 14 }); shape(c, ell(-22, -44, 58, 60), HAUT, { shW: 24 }); c.beginPath(); c.arc(-26, -48, 26, .4, 4.6); c.strokeStyle = 'rgba(120,60,60,.35)'; c.lineWidth = 7; c.stroke(); });
   });
@@ -263,6 +266,6 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     const th = k.t < f - .38 ? Math.sin(k.t * 22) * 7 : k.kf([[f - .38, 6], [f, -88, 'in'], [f + .08, -82, 'out'], [f + .17, -88, 'in']]), H = 1.78 * m * 214 / (214 + 206 + 144 * 1.86), r = th * Math.PI / 180;
     const e = k.actor('erzieherin', { at: [x0, y0, m], rot: th, dx: Math.sin(r) * H, dy: H * (1 - Math.cos(r)) - Math.abs(Math.sin(r)) * .13 * m, legs: [[0, 'high'], [f, 'stand']], emo: [[0, 'scared'], [f, 'ko'], [g, 'awkward']], arms: [[0, 'balance'], [f + .1, 'down']], yaw: -.2 }); k.fx('dust', { x: x0 - 330, y: y0 + 8, t0: f, s: 2, n: 11, dur: .8 }); void e;
     k.actor('du5', { at: [1510, 1010, 390], yaw: [[0, -.5], [f + .5, 0]], look: [[0, -1, 0], [f, -1, .6], [f + .45, 0, 0]], emo: [[0, 'curious'], [f - .1, 'surprised'], [f + .4, 'deadpan']], arms: [[0, 'down'], [f + .35, 'shrug']], dy: [[f, 0], [f + .1, -40, 'out'], [f + .22, 0, 'in']] });
-    k.bubble('2 Sekunden.', { at: [800, 540], to: [720, 850], size: 84, t0: g });
+    k.bubble('2 Sekunden.', { at: [600, 560], to: [720, 850], size: 84, t0: g });
   });
 };

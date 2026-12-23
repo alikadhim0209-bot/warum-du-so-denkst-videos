@@ -81,7 +81,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   S(2, 'treppe_a', { off: .02 }, k => { // Glas heil. DU nicht.
     const b = k.w('gebrochen'); k.cam([[0, 650, 700, 1.4], [b - .1, 650, 710, 1.45], [b + .2, 670, 780, 1.8], [k.d, 670, 780, 1.85]]);
-    k.fg(); const a = k.actor('du13', { at: 'unten', dy: -50, s: 1.2, legs: 'sitfloor', yaw: 0, tilt: [[0, 14], [b, 10]], emo: [[0, 'dizzy'], [b - .1, 'strain'], [b + .6, 'ko']], arms: { L: [.3, .7, 'open'], R: [.86, -.55, 'grip', 0, 'front'] }, hold: { R: { p: 'gips_gurken', y: -64, s: 1.1, under: true } } });
+    k.fg(); const a = k.actor('du13', { at: 'unten', dy: -14, s: 1.2, legs: 'sitfloor', yaw: 0, tilt: [[0, 14], [b, 10]], emo: [[0, 'dizzy'], [b - .1, 'strain'], [b + .6, 'ko']], arms: { L: [.3, .7, 'open'], R: [.86, -.55, 'grip', 0, 'front'] }, hold: { R: { p: 'gips_gurken', y: -64, s: 1.1, under: true } } });
     k.fx('stars', { x: a.head[0], y: a.head[1] - 95, r: 100 }); k.fx('dust', { x: a.x, y: a.y, t0: -.25, s: 2.4, dur: .9 }); k.sfx('ding', .15, .8); k.sfx('crack', b, 1);
     if (k.t < .9) k.draw(c => { const [x, y] = a.handR, u = clamp(k.t / .9); c.globalAlpha = 1 - u; for (let i = 0; i < 8; i++) { const w = i * .785 + .3; line(c, [[x + Math.cos(w) * (80 + u * 30), y - 52 + Math.sin(w) * (80 + u * 30)], [x + Math.cos(w) * (105 + u * 45), y - 52 + Math.sin(w) * (105 + u * 45)]], 10, '#fff3a0'); } });
     if (k.t > b) k.draw(c => { const u = k.t - b, p = 1 + .12 * Math.sin(u * 14); c.translate(a.x + 80 * a.s, a.y - 76); c.scale(p, p); for (const [x, y, r] of [[34, -62, .5], [74, -24, 1.2], [78, 22, 1.8]]) { c.save(); c.translate(x, y); c.rotate(r); shape(c, poly([[-7, -26], [11, -26], [3, -6], [14, -6], [-9, 30], [-3, 4], [-13, 4]]), '#ff4d4d', { lw: 6, sh: false }); c.restore(); } });
@@ -99,7 +99,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     if (k.t > kn && k.t < kn + .5) k.draw(c => { const x = d[0] + 108 * g, y = d[1] - 90 * g; for (let i = 0; i < 3; i++) { const w = -.9 + i * .9; line(c, [[x + Math.cos(w) * 20, y + Math.sin(w) * 20], [x + Math.cos(w) * 48, y + Math.sin(w) * 48]], 12, '#ffd23e'); } });
   });
   S([2, 'Sechs'], 'arzt_a', { blur: 5 }, k => { // Kalender: sechs Wochen
-    k.cam([[0, 960, 540, 1.12], [k.d, 960, 540, 1.2]]); const n = k.kf([[.1, 0], [k.w('auftreten'), 6, 'lin']]); for (let i = 0; i < 6; i++) k.sfx('zip', .12 + i * (k.w('auftreten') - .1) / 6, .4);
+    k.cam([[0, 960, 522, 1.08], [k.d, 960, 520, 1.15]]); const n = k.kf([[.1, 0], [k.w('auftreten'), 6, 'lin']]); for (let i = 0; i < 6; i++) k.sfx('zip', .12 + i * (k.w('auftreten') - .1) / 6, .4);
     k.actor('du13', { at: [560, 1180, 640], yaw: .4, legs: 'sit', seat: 150, emo: [[0, 'surprised'], [k.w('nicht'), 'worried'], [k.w('auftreten') + .1, 'deadpan']], look: [[0, .9, -.4], [k.w('auftreten'), .9, .5], [k.w('auftreten') + .25, 0, 0]], arms: { L: [-.35, .62, 'grip', 0, 'front'], R: [-.5, .5, 'grip', 0, 'front'] }, front: (c, i) => { c.translate((i.aL.h[0] + i.aR.h[0]) / 2, i.aL.h[1] - 30); P.draw(c, 'gips_gurken', {}); } });
     k.prop('gips_kalender', { at: [1270, 560, 640], rot: [[0, 8], [.25, -3, 'back'], [k.d, 1]], n }); k.sfx('paper', 0, .8);
     k.draw(c => { for (const d of [-1, 1]) { const x = 1270 + d * 262, y = 700; tube(c, [x + d * 260, y + 330], [x + d * 170, y + 120], [x + d * 26, y + 20], 74, '#ffffff'); shape(c, ell(x - d * 14, y, 46, 38, d * .2), '#9a6440', { shW: 14 }); for (let i = 0; i < 3; i++) shape(c, rr(x - d * 50 - 24, y - 30 + i * 22, 48, 20, 10), '#9a6440', { lw: 6, sh: false }); } });
@@ -122,9 +122,9 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.sfx('pop', k.w('einem'), .8); k.sfx('fail', n, .6);
   });
   S(5, 'arzt_a', { blur: 6, off: -.35 }, k => { // Oh nein.
-    k.freeze(true); k.cam([[0, 900, 500, 1.12], [k.d, 890, 495, 1.24]]);
-    k.actor('arzt', { at: [1420, 1330, 640], yaw: -.6, emo: 'laugh', look: [-.8, .1], arms: { L: [.75, -.3, 'palm', 0, 'front'], R: [.2, .9, 'relax'] } });
-    k.actor('du13', { at: [820, 1290, 780], legs: 'cast', arms: 'crutch', hold: METALL(), yaw: [[0, .55], [.2, .55], [.32, 0]], emo: [[0, 'surprised'], [.3, 'deadpan']], look: [[0, 1, -.1], [.2, 1, -.1], [.32, 0, 0]] });
+    k.freeze(true); k.cam([[0, 900, 490, 1.08], [k.d, 890, 486, 1.18]]);
+    k.actor('arzt', { at: [1420, 1375, 640], yaw: -.6, emo: 'laugh', look: [-.8, .1], arms: { L: [.75, -.3, 'palm', 0, 'front'], R: [.2, .9, 'relax'] } });
+    k.actor('du13', { at: [820, 1370, 780], legs: 'cast', arms: 'crutch', hold: METALL(), yaw: [[0, .55], [.2, .55], [.32, 0]], emo: [[0, 'surprised'], [.3, 'deadpan']], look: [[0, 1, -.1], [.2, 1, -.1], [.32, 0, 0]] });
   });
 
   // ---------- 3 Montage ----------
@@ -173,7 +173,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     const E = [{ emo: 'happy', yaw: -.5, look: [-1, 0] }, { emo: 'curious', yaw: -.3, look: [-1, .1], arms: { L: [-.35, .1, 'fist', 0, 'front'], R: [.42, .74, 'fist', 0, 'front'] }, one: 1 }, { emo: 'sleep', tilt: 24, yaw: .1, lean: 6 }, { emo: 'deadpan', yaw: 0 }][i];
     k.actor('du13', { at: [960, 1120, 540], legs: 'cast', arms: 'crutch', hold: E.one ? { R: { p: 'gips_kruecke', len: 156, rot: -6 } } : METALL(), squash: .05 * Math.max(0, 1 - u / .15), ...E, one: undefined });
     if (i === 2) k.fx('zzz', { x: 790, y: 330, free: true });
-    [['10 min', 0], ['35 min', 1], ['60 min', 2]].forEach(([s, j]) => k.text(s, { at: [1610, 260], size: 125, t0: T[j], t1: j === 2 ? 99 : T[j + 1], color: '#ffd23e', rot: 3 })); for (let j = 0; j < 3; j++) k.sfx('tick', T[j], .8);
+    [['10 min', 0], ['35 min', 1], ['60 min', 2]].forEach(([s, j]) => k.text(s, { at: [1690, 170], size: 125, t0: T[j], t1: j === 2 ? 99 : T[j + 1], color: '#ffd23e', rot: 3 })); for (let j = 0; j < 3; j++) k.sfx('tick', T[j], .8);
   });
   S(8, 'bushalt_a', { off: .1 }, k => { // setzt sich -> Welt laeuft -> Bus kommt
     const z = k.w('hin') + .05, b = k.w('Bus'); k.freeze([[0, z]]); k.cam([[0, 1130, 600, 1.4], [z, 1160, 600, 1.45], [b - .3, 960, 590, 1.12], [k.d, 940, 590, 1.1]]);
@@ -193,14 +193,14 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   const tuer = [560, 1190, 640]; // Bus nah: Tuer liegt bei x+312..512 (Einheiten 1/400 m)
   S([9, 'Der'], 'bushalt_a', { blur: 4, off: -.05 }, k => { // vor der Tuer: laecheln, winken
-    k.freeze(true); const f = k.w('stehen'); k.cam([[0, 1010, 600, 1.02], [k.d, 1040, 590, 1.12]]); bus(k, { at: [240, 1200, 640], ab: 2, fahrer: { emo: 'smile', look: [1, 0] } });
-    k.actor('du13', { at: [1560, 1230, 620], legs: 'cast', yaw: -.55, emo: [[0, 'joy'], [f, 'happy'], [f + .5, 'awkward']], look: [-1, -.2], arms: { R: [.42, .74, 'fist', 0, 'front'], L: [.75, k.t < f + .4 ? -.35 + .12 * Math.sin(k.t * 13) : -.1, 'open', 0, 'front'] }, hold: { R: { p: 'gips_kruecke', len: 156, rot: -6 } } }); k.sfx('knock', .2, .4);
+    k.freeze(true); const f = k.w('stehen'); k.cam([[0, 1010, 590, 1.02], [k.d, 1030, 580, 1.1]]); bus(k, { at: [240, 1200, 640], ab: 2, fahrer: { emo: 'smile', look: [1, 0] } });
+    k.actor('du13', { at: [1560, 1230, 620], legs: 'cast', yaw: -.55, emo: [[0, 'joy'], [f, 'happy'], [f + .5, 'awkward']], look: [-1, -.2], arms: { R: [.42, .74, 'fist', 0, 'front'], L: [.95, k.t < f + .4 ? -.12 + .12 * Math.sin(k.t * 13) : .05, 'open', 0, 'front'] }, hold: { R: { p: 'gips_kruecke', len: 156, rot: -6 } } }); k.sfx('knock', .2, .4);
   });
   S([9, 'Die'], 'bushalt_a', { blur: 5, off: -.05 }, k => { // Tueren zu: hebeln, nichts
-    k.freeze(true); const n = k.w('zu'), h = [.25, .6]; k.cam([[0, 960, 560, 1.06], [n, 960, 540, 1.12], [n + .15, 960, 525, 1.24], [k.d, 960, 525, 1.27]]); for (const q of h) k.shake(q, .16, 9);
+    k.freeze(true); const n = k.w('zu'), h = [.25, .6]; k.cam([[0, 960, 560, 1.06], [n, 980, 550, 1.1], [n + .15, 1060, 552, 1.15], [k.d, 1062, 552, 1.18]]); for (const q of h) k.shake(q, .16, 9);
     bus(k, { at: [-140, 1330, 860], ab: 3 });
     const zug = k.kf([[0, 0], [.25, 1, 'back'], [.5, .3], [.75, 1, 'back'], [n - .15, .6], [n, 0]]);
-    k.actor('du13', { at: [1420, 1420, 830], legs: 'cast', yaw: [[0, -.55], [n - .02, -.45], [n + .12, 0]], lean: 10 * zug, emo: [[0, 'strain'], [n - .02, 'deadpan']], look: [[0, -1, .1], [n, -1, .1], [n + .12, 0, 0]], arms: [[0, { L: [.92, .12, 'fist', 0, 'front'], R: [-.75, .25, 'fist', 0, 'front'] }], [n, 'crutch']], hold: [[0, { L: { p: 'gips_kruecke', len: 120, rot: 78 } }], [n, METALL()]] });
+    k.actor('du13', { at: [1420, 1550, 830], legs: 'cast', yaw: [[0, -.55], [n - .02, -.45], [n + .12, 0]], lean: 10 * zug, emo: [[0, 'strain'], [n - .02, 'deadpan']], look: [[0, -1, .1], [n, -1, .1], [n + .12, 0, 0]], arms: [[0, { L: [.92, .12, 'fist', 0, 'front'], R: [-.75, .25, 'fist', 0, 'front'] }], [n, 'crutch']], hold: [[0, { L: { p: 'gips_kruecke', len: 120, rot: 78 } }], [n, METALL()]] });
     for (const q of h) k.sfx('metal', q, .5); k.sfx('streng', .15, .5); k.sfx('creak', .6, .5);
   });
 
@@ -214,18 +214,18 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.actor('du13', { ...G, emo: 'annoyed', look: [.8, 0] });
   });
   S([10, 'Für'], 'strasse_a', k => { // fuer alle anderen: sofort da
-    const p = k.w('sofort') - .05; k.cam([[0, 960, 640, 1.35], [p, 970, 650, 1.35], [p + .15, 950, 690, 1.4], [k.d, 950, 690, 1.45]]); k.shake(p, .2, 8); const M = [1190, 985, 330], D = [760, 1000, 350];
-    k.actor('mama', { at: M, yaw: [[0, .35], [p + .12, .35], [p + .3, -.6]], dy: [[p + .15, 0], [p + .3, -44, 'out'], [p + .45, 0, 'in']], emo: [[0, 'happy'], [p + .18, 'shocked']], talk: [[0, .4], [.2, .1], [.4, .5], [.55, .1], [.7, .5], [p, .3], [p + .1, 0]], arms: [[0, { R: [.62, -.42, 'grip', 0, 'front'], L: [-.02, .74, 'fist', 0, 'mid', 1] }], [p + .18, { R: [.62, -.42, 'grip', 0, 'front'], L: [.9, -.1, 'open'] }]], hold: { R: { p: 'gips_handy', s: 1.3, rot: 14, x: -8 } } });
+    const p = k.w('sofort') - .05; k.cam([[0, 960, 640, 1.35], [p, 970, 650, 1.35], [p + .15, 950, 675, 1.38], [k.d, 950, 675, 1.42]]); k.shake(p, .2, 8); const M = [1190, 985, 330], D = [760, 1000, 350];
+    k.actor('mama', { at: M, yaw: [[0, .35], [p + .12, .35], [p + .3, -.6]], dy: [[p + .15, 0], [p + .3, -44, 'out'], [p + .45, 0, 'in']], emo: [[0, 'happy'], [p + .18, 'shocked']], talk: [[0, .4], [.2, .1], [.4, .5], [.55, .1], [.7, .5], [p, .3], [p + .1, 0]], arms: [[0, { R: [.96, -.12, 'grip', 0, 'front'], L: [-.02, .74, 'fist', 0, 'mid', 1] }], [p + .18, { R: [.96, -.12, 'grip', 0, 'front'], L: [.9, -.1, 'open'] }]], hold: { R: { p: 'gips_handy', s: 1.3, rot: 14, x: -8 } } });
     if (k.t > p) { k.actor('du13', { at: D, legs: 'sitfloor', yaw: .1, tilt: 10, emo: [[p, 'ko'], [p + .5, 'tired']], arms: { L: [.8, .7, 'open'], R: [.5, .8, 'open'] }, mid: gipsSitz(18) }); k.prop('gips_kruecke', { at: D, dx: -190, dy: -14, rot: 82 }); k.fx('sweatfly', { x: D[0], y: D[1] - 330, r: 130 }); }
     k.fx('burst', { x: D[0], y: D[1] - 180, t0: p, n: 26, colors: ['#ffffff', '#cdeeff'], v: 520, r: 9 }); k.fx('impact', { x: D[0], y: D[1] - 170, t0: p, s: 1.9, color: '#ffffff', dur: .28 }); k.sfx('pop', p, 1); k.sfx('gasp', p + .3, .7);
   });
   P.reg('gips_handy', c => { shape(c, rr(-20, -46, 40, 78, 9), '#3b3f55', { lw: 7, shW: 9 }); shape(c, rr(-13, -36, 26, 50, 4), '#8fd6ff', { lw: 4, sh: false }); });
-  const jogger = (k, x, y, ppm) => k.actor('m8', { at: [x, y, ppm], dy: -58, legs: 'run', phase: .22, freq: 2.4, yaw: -.7, emo: 'determined', arms: 'run', sp: { outfit: 'tshirt', top: '#ff5d73', pattern: undefined, shorts: 1, pants: '#3f7fd1', hat: undefined, build: 'adult' } });
+  const jogger = (k, x, y, ppm) => k.actor('m8', { at: [x, y, ppm], dy: -58, legs: 'run', phase: .22, freq: 2.4, yaw: -.7, emo: 'determined', arms: 'run', sp: { outfit: 'tshirt', top: '#ff5d73', pattern: undefined, shorts: 1, pants: '#3f7fd1', hat: undefined, glasses: undefined, beard: undefined, build: 'adult' } });
   S([10, 'Für', 2], 'gehweg_b', k => { // zwei Stunden, Jogger in der Luft
     k.freeze(true); const G = gang(k, { x: 520, y: 1010, ppm: 410, dir: 1, f: 2.1, A: 19 }); quietsch(k, { f: 2.1 }); k.cam([[0, 860, 600, 1.12], [k.d, 930, 610, 1.18]]);
     k.prop('pigeon', { at: [960, 330, 240], fly: 1 }); k.prop('pigeon', { at: [1130, 270, 200], fly: 1, seed: 2 }); jogger(k, 1390, 940, 285);
     const a = k.actor('du13', { ...G, emo: 'tired', look: [.6, .4] }); k.fx('sweatfly', { x: a.head[0], y: a.head[1], r: 90 });
-    k.text('2 STUNDEN', { at: [1350, 118], size: 115, t0: k.w('zwei') - .05, color: '#ffd23e', rot: -2 }); k.sfx('fail', k.w('zwei'), .4);
+    k.text('2 STUNDEN', { at: [1470, 118], size: 115, t0: k.w('zwei') - .05, color: '#ffd23e', rot: -2 }); k.sfx('fail', k.w('zwei'), .4);
   });
   S(11, 'gehweg_a', { blur: 4, off: .02 }, k => { // Quietschen, nah
     k.freeze(true); const f = 2.2, G = gang(k, { x: 640, y: 1010, ppm: 470, dir: 1, f, A: 17 }); quietsch(k, { f }); k.cam([[0, 800, 610, 1.14], [k.d, 1040, 610, 1.18]]);
@@ -249,12 +249,12 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.actor('du13', { ...G, emo: [[0, 'curious'], [.55, 'happy'], [n / f, 'proud']], look: [[0, .3, .8], [.6, 0, 0]] });
   });
   S([11, 'Nur'], 'opazimmer_a', { blur: 8, off: -.08 }, k => { // nah: neu gegen abgelaufen
-    k.freeze(true); k.mood('ruhig'); const a = k.w('abgelaufen') - .1; k.cam([[0, 960, 560, 1.02], [a, 1040, 580, 1.14], [k.d, 1090, 590, 1.24]]);
+    k.freeze(true); k.mood('ruhig'); const a = k.w('abgelaufen') - .1; k.cam([[0, 960, 560, 1.02], [a, 1010, 580, 1.12], [k.d, 1040, 590, 1.2]]);
     k.draw(c => { const g = c.createLinearGradient(0, 820, 0, 1100); g.addColorStop(0, 'rgba(60,20,90,0)'); g.addColorStop(1, 'rgba(60,20,90,.35)'); c.fillStyle = g; c.fillRect(-200, 820, 2400, 400); });
-    k.actor('du13', { at: [900, 1330, 600], legs: 'cast', emo: [[0, 'curious'], [.9, 'confused'], [a, 'think']], yaw: [[0, -.35], [.5, -.35], [.85, .35]], look: [[0, -1, .5], [.5, -1, .5], [.8, 1, .6]] });
-    k.prop('gips_gummi', { at: [440, 940, 520], s: 1.3, free: true, rot: 3, shadow: 100 });
-    k.prop('gips_gummi', { at: [1380, 960, 600], s: 1.45, worn: 1, free: true, rot: [[0, -5], [.8, 4], [a, -4], [k.d, -2]], shadow: 100 });
-    if (k.t > a) k.draw(c => { const u = clamp((k.t - a) / .3), s = EASE.back(u); c.translate(1376, 806); c.scale(s, s); c.beginPath(); c.ellipse(0, 0, 220, 120, .28, 0, 7); c.strokeStyle = INK; c.lineWidth = 24; c.stroke(); c.strokeStyle = '#ffd23e'; c.lineWidth = 11; c.stroke(); }, true); k.sfx('pop', a, .6); k.sfx('creak', .5, .4);
+    k.prop('gips_gummi', { at: [540, 950, 520], s: 1.3, free: true, rot: 3, shadow: 100 });
+    k.prop('gips_gummi', { at: [1275, 965, 600], s: 1.45, worn: 1, free: true, rot: [[0, -5], [.8, 4], [a, -4], [k.d, -2]], shadow: 100 });
+    k.actor('du13', { at: [900, 1330, 600], legs: 'cast', emo: [[0, 'curious'], [.9, 'confused'], [a, 'think']], yaw: [[0, -.35], [.5, -.35], [.85, .35]], look: [[0, -1, .5], [.5, -1, .5], [.8, 1, .6]], arms: { L: [.88, -.8, 'grip', 0, 'back'], R: [.88, -.8, 'grip', 0, 'back'] } }); // haelt beide Kruecken hoch
+    if (k.t > a) k.draw(c => { const u = clamp((k.t - a) / .3), s = EASE.back(u); c.translate(1271, 811); c.scale(s, s); c.beginPath(); c.ellipse(0, 0, 220, 120, .28, 0, 7); c.strokeStyle = INK; c.lineWidth = 24; c.stroke(); c.strokeStyle = '#ffd23e'; c.lineWidth = 11; c.stroke(); }, true); k.sfx('pop', a, .6); k.sfx('creak', .5, .4);
   });
 
   // ---------- 7 Fenster ----------
@@ -262,13 +262,13 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   const DUS = [470, 1262, 660]; // sitzt links neben Opa
   const duSitz = (k, o = {}) => { k.prop('gips_hocker', { at: DUS }); return k.actor('du13', { at: DUS, legs: 'sit', seat: 150, mid: gipsSitz(150), arms: { L: [.34, .42, 'fist', 0, 'front'], R: [-.3, .72, 'relax', 0, 'front'] }, hold: { L: { p: 'crutch', worn: 1, len: 130, rot: 7 } }, ...o }); };
   S(12, 'wohnzimmer_b', { off: .05 }, k => { // setzt sich zu Opa -> Farbe
-    const z = k.w('dich') + .35; k.freeze([[0, z]]); k.cam([[0, 800, 600, 1.08], [z, 790, 610, 1.14], [k.d, 780, 610, 1.2]]);
-    k.actor('opa', { at: 'opa', dx: 150, ...OPA, yaw: [[0, .35], [.5, .35], [.9, -.2]], emo: [[0, 'calm'], [.6, 'neutral']], look: [[0, .3, .3], [.6, .3, .3], [.9, -.9, .1]] });
+    const z = k.w('dich') + .35; k.freeze([[0, z]]); k.cam([[0, 800, 572, 1.06], [z, 790, 572, 1.1], [k.d, 785, 568, 1.15]]);
+    k.actor('opa', { at: 'opa', dx: 150, ...OPA, yaw: [[0, .28], [.5, .28], [.9, -.2]], emo: [[0, 'calm'], [.6, 'neutral']], look: [[0, .3, .3], [.6, .3, .3], [.9, -.9, .1]] });
     if (k.t < z - .06) { k.prop('gips_hocker', { at: DUS, free: true }); k.actor('du13', { at: DUS, legs: 'cast', arms: 'crutch', hold: HOLZ(), yaw: .4, emo: 'curious', look: [1, .1], dy: [[z - .3, 0], [z - .15, -18, 'out']] }); } else duSitz(k, { yaw: [[z, .2], [z + .4, .4]], emo: 'smile', look: [.9, 0], squash: .06 * Math.max(0, 1 - (k.t - z) / .18) });
     k.sfx('plopp', z, .6);
   });
   S(13, 'wohnzimmer_b', { blur: 2 }, k => { // DU fragt
-    const n = k.w('benutzt'); k.cam([[0, 640, 520, 1.42], [k.d, 660, 515, 1.52]]);
+    const n = k.w('benutzt'); k.cam([[0, 745, 500, 1.26], [k.d, 750, 500, 1.34]]);
     k.actor('opa', { at: 'opa', dx: 150, ...OPA, yaw: [[0, -.2], [n, -.2], [n + .5, .25]], emo: [[0, 'neutral'], [n, 'deadpan']], look: [[0, -.9, .1], [n + .2, -.8, .5], [n + .6, 0, .8]] });
     duSitz(k, { yaw: .3, tilt: [[0, 0], [n, 7]], emo: [[0, 'curious'], [n, 'think']], look: [[0, -.7, .7], [.55, -.7, .7], [.8, .9, 0]], arms: { L: [.4, k.kf([[0, .42], [.4, .22], [k.d, .3]]), 'fist', 0, 'front'], R: [-.3, .72, 'relax', 0, 'front'] } });
   });

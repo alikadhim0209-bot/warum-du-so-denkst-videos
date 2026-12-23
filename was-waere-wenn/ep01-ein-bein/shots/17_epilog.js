@@ -61,19 +61,19 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   // 5 Er steht: ganz im Bild, auf zwei Beinen
   const kueche = (k, o = {}) => { if (o.du !== false) k.actor('du14', { at: [890, 935, 345], yaw: .55, ...o.du }); return opa(k, { at: [1270, 925, 345], yaw: -.35, ...o.opa }); };
   S(3, 'kueche_a', k => {
-    const n = k.w('steht'); k.cam([[0, 1100, 650, 1.35], [k.d, 1105, 645, 1.5]]);
+    const n = k.w('steht'); k.cam([[0, 1100, 625, 1.28], [k.d, 1105, 622, 1.36]]);
     kueche(k, { du: { emo: 'shocked', arms: 'down', look: [.5, .6] }, opa: { emo: 'smile', lean: [[0, 0], [n + .3, 2], [n + .7, -2], [n + 1.1, 0]], arms: { L: [.27, .92, 'relax'], R: [.27, .92, 'relax'] } } }); k.sfx('heart', n, .7);
   });
   // 6 Und der Wasserhahn tropft weiter
   S([3, 'Und'], 'kueche_c', { blur: 9 }, k => {
-    k.cam([[0, 960, 540, 1.02], [k.d, 940, 560, 1.12]]); k.prop('clock', { at: [330, 330, 640], start: 3 }); k.prop('epilog_hahn', { at: [1010, 440, 400], u: k.t + .1 }); tropfen(k, -.1); for (let i = 0; i < 3; i++) k.sfx(i % 2 ? 'tock' : 'tick', .1 + i * .5, .5);
+    k.cam([[0, 960, 540, 1.02], [k.d, 940, 560, 1.12]]); k.prop('clock', { at: [330, 330, 640], h: 9, m: 60 }); k.prop('epilog_hahn', { at: [1010, 440, 400], u: k.t + .1 }); tropfen(k, -.1); for (let i = 0; i < 3; i++) k.sfx(i % 2 ? 'tock' : 'tick', .1 + i * .5, .5);
   });
   S([3, 'weiter'], 'kueche_a', { blur: 6 }, k => {
     k.cam([[0, 610, 540, 1.3], [k.d, 610, 538, 1.42]]); k.actor('du14', { at: headAt(k, 'du14', 610, 555, 182), yaw: [[0, -.45], [.55, -.45], [.8, .45]], look: [[0, -.9, 0], [.55, -.9, 0], [.8, .8, 0]], emo: [[0, 'confused'], [.8, 'shocked']], arms: 'down' }); k.sfx('drip', .3, .7); k.sfx('gasp', .8, .6);
   });
   // 7 Mama laesst die Kanne fallen
   S(4, 'kueche_c', k => {
-    const a = k.w('lässt') + .1, b = k.w('fallen') + .05, e = k.d; k.cam([[0, 1450, 560, 1.5], [b, 1400, 590, 1.55], [e, 1180, 480, 1.4]]); k.shake(b, .25, 12);
+    const a = k.w('lässt') + .1, b = k.w('fallen') + .05, e = k.d; k.cam([[0, 1430, 545, 1.42], [b, 1390, 560, 1.46], [e, 1180, 480, 1.36]]); k.shake(b, .25, 12);
     const m = k.actor('mama', { at: 'mama', dx: -50, yaw: -.5, emo: [[0, 'surprised'], [a, 'shocked']], arms: [[0, { L: [.55, .12, 'grip', 0, 'front'], R: [.24, .9, 'relax'] }], [a, { L: [.7, -.12, 'open'], R: [.85, -.2, 'open'] }]], hold: [[0, { L: { p: 'jug', y: -30, s: 1.1 } }], [a, null]], look: [[0, -.7, 0], [a + .2, -.7, .7], [b + .3, -.8, -.6]], lean: [[a, 0], [a + .3, 7]] });
     k.fg();
     if (k.t >= a) { k.prop('jug', { at: [1352, 800, 370], dx: [[a, 0], [b, 0], [b + .5, -90, 'out'], [b + 1.1, -190, 'lin']], dy: [[a, -200], [b, -40, 'in'], [b + .5, -330, 'out'], [b + 1.1, -260, 'in']], rot: [[a, 0], [b, -40], [b + 1.1, -290, 'lin']], s: 1.1 });
@@ -121,16 +121,16 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   S([9, 'wenn'], 'kueche_a', { blur: 2 }, k => { // die, die da sind
     k.cam([[0, 900, 470, 1.45], [k.d, 900, 460, 1.55]]);
     k.actor('papa', { at: [1190, 965, 360], yaw: .35, emo: 'touched', arms: { L: [.24, .95, 'relax'], R: [.1, .3, 'grip', 0, 'front'] }, hold: { R: { p: 'fork', y: -40, s: 1.25 } }, overHead: nass, look: [.8, 0] });
-    k.actor('mama', { at: [640, 965, 360], yaw: .5, emo: 'tearsmile', arms: { L: [-.42, .22, 'open', 0, 'front'], R: [-.42, .26, 'open', 0, 'front'] }, look: [.8, 0] });
+    k.actor('mama', { at: [600, 965, 360], yaw: .5, emo: 'tearsmile', arms: { L: [-.42, .22, 'open', 0, 'front'], R: [-.42, .26, 'open', 0, 'front'] }, look: [.8, 0] });
     k.actor('du14', { at: [915, 990, 380], yaw: .45, emo: [[0, 'touched'], [.6, 'tearsmile']], arms: 'down', look: [.8, -.1] }); k.sfx('heart', .3, .6);
   });
   S([9, 'seid'], 'kueche_a', { off: .42 }, k => { // Umarmung
-    k.cam([[0, 1010, 600, 1.35], [k.d, 1010, 590, 1.55]]); const w = Math.sin(k.t * 7) * 2 * Math.max(0, 1 - k.t);
-    k.actor('mama', { at: [640, 895, 325], yaw: .5, emo: 'tearsmile', arms: { L: [-.42, .22, 'open', 0, 'front'], R: [-.42, .26, 'open', 0, 'front'] } });
+    k.cam([[0, 1005, 600, 1.33], [k.d, 1005, 592, 1.45]]); const w = Math.sin(k.t * 7) * 2 * Math.max(0, 1 - k.t);
+    k.actor('mama', { at: [575, 895, 325], yaw: .5, emo: 'tearsmile', arms: { L: [-.42, .22, 'open', 0, 'front'], R: [-.42, .26, 'open', 0, 'front'] } });
     k.actor('papa', { at: [1450, 900, 325], yaw: -.5, emo: 'touched', overHead: nass, arms: { L: [.24, .95, 'relax'], R: [.24, .95, 'relax'] } });
     const X = k.kf([[0, 780], [.32, 868, 'out']]);
     k.actor('du14', { at: [X, 948, 355], yaw: .5, lean: [[.2, 0], [.4, 4, 'out']], tilt: [[.3, 0], [.6, 6 + w]], emo: 'calm', legs: [[0, 'run'], [.32, 'stand']], arms: { L: [-.62, .34, 'open', 0, 'front'], R: [.8, .2, 'open'] } });
-    opa(k, { at: [1122, 940, 355], yaw: -.4, lean: [[.25, 0], [.4, 6, 'out'], [.75, -1]], tilt: [[.4, 0], [.75, -5]], emo: [[0, 'surprised'], [.5, 'calm']], arms: [[0, { L: [.6, .1, 'open'], R: [.24, .95, 'relax'] }], [.35, { L: [.86, .2, 'open', 0, 'front'], R: [-.4, .42, 'open', 0, 'front'] }]] });
+    opa(k, { at: [1140, 940, 355], yaw: -.4, lean: [[.25, 0], [.4, 6, 'out'], [.75, -1]], tilt: [[.4, 0], [.75, -5]], emo: [[0, 'surprised'], [.5, 'calm']], arms: [[0, { L: [.6, .1, 'open'], R: [.24, .95, 'relax'] }], [.35, { L: [.86, .2, 'open', 0, 'front'], R: [-.4, .42, 'open', 0, 'front'] }]] });
     k.sfx('boing', .3, .3); k.sfx('heart', .5, .7); k.sfx('aww', .5, .3);
   });
   const gang = (k, q) => { const u = Math.sin(k.t * 1.9 * Math.PI + q); return { L: [.26 + .08 * u, .9 - .1 * Math.max(0, u), 'relax'], R: [.26 - .08 * u, .9 - .1 * Math.max(0, -u), 'relax'] }; };
@@ -142,9 +142,9 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     for (let i = 0; i < 5; i++) k.sfx('tock', .2 + i * .5, .25); k.sfx('chirp', .4, .5); k.sfx('chirp', 1.6, .4);
   });
   S([10, 'Zu'], 'zoo_d', { blur: 5 }, k => {
-    k.cam([[0, 900, 660, 1.1], [k.d, 1020, 660, 1.1]]); const x = k.t * 190;
-    k.actor('du14', { at: [620 + x, 890, 820], legs: 'walk', arms: 'walk', freq: 1.9, yaw: .7 }); 
-    opa(k, { at: [1110 + x, 900, 820], legs: 'walk', metall: false, arms: 'walk', freq: 1.9, phase: .3, yaw: .7 });
+    k.cam([[0, 880, 660, 1.1], [k.d, 940, 660, 1.1]]); const x = k.t * 190;
+    k.actor('du14', { at: [500 + x, 890, 820], legs: 'walk', arms: 'walk', freq: 1.9, yaw: .7 }); 
+    opa(k, { at: [975 + x, 900, 820], legs: 'walk', metall: false, arms: 'walk', freq: 1.9, phase: .3, yaw: .7 });
     k.sfx('tock', .1, .4); k.sfx('metal', .5, .15); k.sfx('tock', .62, .4);
   });
   // 14 Ganz hinten steht Guenther
@@ -156,7 +156,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   // 15 Er sieht euch, hebt ein Bein, das Wasser steht
   S([10, 'Er'], 'zoo_b', k => {
     const s = k.w('sieht') - .1, h = k.w('hebt') - .05, h2 = k.w('Bein') + .25, f = k.w('bleibt') - .1, j = f - .52; k.freeze([[f, 99]], { from: [915, 900] });
-    k.cam([[0, 960, 560, 1.4], [h, 955, 600, 1.45], [h2, 950, 650, 1.5], [f, 1000, 635, 1.38], [k.d, 1010, 620, 1.3]]);
+    k.cam([[0, 960, 560, 1.4], [h, 955, 600, 1.45], [h2, 950, 628, 1.47], [f, 1000, 635, 1.38], [k.d, 1010, 620, 1.3]]);
     k.prop('flamingo', { at: 'hinten', dx: -190, s: 1.2, seed: 5, leg: 1 }); k.prop('flamingo', { at: 'hinten', dx: 60, dy: 16, s: 1.25, seed: 2, color: '#ff8fae', leg: 1, flip: true });
     k.prop('zoo_guenther', { at: 'guenther', dx: 60, dy: 34, s: 1.5, free: true, chew: k.t < s ? 1 : 0, turn: [[s, 0], [s + .25, .4], [s + .5, 1, 'back']], leg: [[h, 0], [h + .3, .1], [h2, 1]], lid: [[s, .42], [s + .55, .42], [s + .65, 1], [s + .8, .4]] });
     k.prop('flamingo', { at: 'teichrechts', dx: 90, dy: -40, s: 1.25, seed: 8, leg: 1, flip: true, color: '#ff8fae' });

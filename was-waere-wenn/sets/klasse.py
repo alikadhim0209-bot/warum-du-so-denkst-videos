@@ -1,9 +1,23 @@
 """Klassenzimmer. Ansichten: a = Blick zur Tafel (Totale), b = Pult mit Mathearbeit von vorn (Pult = fg)."""
 from bl import *
+import bl
 from mathutils import Matrix
 
 
 # ---------- Helfer dieses Sets ----------
+_box0, _nb = bl.box, [0]
+
+
+def box(x, y, z, sx, sy, sz, m, bevel=0.02, rot=0, seg=3):
+    """Wie bl.box, aber jede Kiste minimal anders gross: deckungsgleiche Flaechen wuerden sonst schwarz flimmern."""
+    _nb[0] += 1
+    k = (_nb[0] * 5 % 11) * .00016
+    return _box0(x, y, z, sx + (k if sx > .03 else 0), sy + (k if sy > .03 else 0), sz, m, bevel, rot, seg)
+
+
+bl.box = box
+
+
 def place(f, x=0, y=0, z=0, rot=0, s=1.0):
     """f() baut im Ursprung (Vorderseite -y); danach alles gemeinsam verschieben/drehen."""
     old = set(o.name for o in bpy.data.objects)
@@ -138,7 +152,7 @@ def ceiling(w, d, h, c='#fff3dc', trim='#ffffff'):
         setattr(o, a, False)
     box(0, d / 2 - .05, h - .12, w, .1, .12, trim, .03)
     for s in (-1, 1):
-        box(s * (w / 2 - .05), 0, h - .12, .1, d, .12, trim, .03)
+        box(s * (w / 2 - .05), 0, h - .1215, .1, d, .12, trim, .03)
 
 
 def sunpatch(rects, x, power, ang, c='#ffe2a6', slant=0, lim=99):

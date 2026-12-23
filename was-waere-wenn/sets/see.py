@@ -4,6 +4,31 @@ from mathutils import noise as _mn
 
 
 # ---------- Zusatzteile (nur fuer dieses Set) ----------
+import bl
+
+
+def window(x, y, z, w=1.1, h=1.3, frame='#ffffff', glass='#bfe6ff', rot=0, lit=False, cross=True, sill=True):
+    """Wie bl.window, aber mit gestaffelten Leistentiefen (keine deckungsgleichen Flaechen an den Ecken)."""
+    a = math.radians(rot)
+
+    def P(dx, dy):
+        return x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)
+    g = mat('#ffd98a', emit=1.6) if lit else mat(glass, rough=.12, emit=.25)
+    box(*P(0, 0), z, w, .05, h, g, 0, rot)
+    for dx in (-w / 2, w / 2):
+        box(*P(dx, -.03), z - .03, .09, .12, h + .06, frame, .015, rot)
+    for zz in (z - .06, z + h - .03):
+        box(*P(0, -.036), zz, w + .102, .142, .092, frame, .015, rot)
+    if cross:
+        box(*P(0, -.03), z, .05, .085, h, frame, .01, rot)
+        box(*P(0, -.03), z + h * .55, w, .07, .05, frame, .01, rot)
+    if sill:
+        box(*P(0, -.11), z - .125, w + .24, .25, .07, frame, .015, rot)
+
+
+bl.window = window      # house() nutzt damit ebenfalls die eigenen Fenster
+
+
 def _mesh(verts, faces, mats, idx=None, smooth=False, loc=(0, 0, 0)):
     me = bpy.data.meshes.new('q')
     me.from_pydata(verts, [], faces)
@@ -50,7 +75,7 @@ def curb(x0, x1, y, c='#d9cdbb', w=.2, z=-.12, h=.14, L=.9):
         box(x0 + (i + .5) * L, y, z, L - .02, w, h, mat(c, .85, noise=.1), .025)
 
 
-def ridge(x0, x1, y, h, c, c2=None, depth=14, seed=0, scale=.05, base=.45, z=-.3, noise=.22, noise_scale=.35, rough=.95):
+def ridge(x0, x1, y, h, c, c2=None, depth=14, seed=0, scale=.05, base=.45, z=-.3, noise=.22, noise_scale=.35, rough=.95, taper=0):
     """Huegelkette von x0 bis x1, vorne bei y beginnend."""
     nx, ny = 120, 14
     V, F = [], []
@@ -58,6 +83,8 @@ def ridge(x0, x1, y, h, c, c2=None, depth=14, seed=0, scale=.05, base=.45, z=-.3
         for i in range(nx + 1):
             x = x0 + (x1 - x0) * i / nx
             k = base + (1 - base) * (.5 + .5 * _mn.noise(Vector((x * scale, seed * 7.3, .5))) * 1.7) + .12 * _mn.noise(Vector((x * scale * 3.3, seed * 3.1, 2.5)))
+            if taper:
+                k *= math.sin(min(1, (x - x0) / taper, (x1 - x) / taper) * math.pi / 2) ** 1.2
             t = j / ny
             V.append((x, y + depth * t, z + h * max(k, .05) * math.sin(t * math.pi * .5) ** .8))
     for j in range(ny):
@@ -384,7 +411,7 @@ for j in range(ny):
         II.append(1 if z < -.17 else 0)
 _mesh(VV, FF, [mat('#86ad3a', .95, noise=.35, noise_scale=.9), mat('#d9a468', .95, noise=.2, noise_scale=3)], II, smooth=True)
 # Wasser bis zum Horizont
-terrain(700, 420, mat('#d98a5a', .09, noise=.25, noise_scale=.05, color2='#c9786a', bump=.13), 0, 195, WZ, res=4)
+terrain(700, 420, mat('#c98068', .09, noise=.25, noise_scale=.05, color2='#8a6fa0', bump=.13), 0, 195, WZ, res=4)
 
 
 def tuft(cols, n, x0, x1, y0, y1, h, wd=.02):
@@ -457,14 +484,16 @@ def laterne(x, y, z, s=1.0, p=16):
         point(x, y - .16, z + .16 * s, p, '#ffb35e', .12)
 
 
+vor0 = set(bpy.data.objects)
 for yy in (-6.6, -4.5, -2.4):
     for s in (-1.08, 1.08):
         pfosten(s, yy, .42 if yy > -6 else .3)
 for s in (-1, 1):
+    laterne(s * 1.08, -2.4, .45, 1.0, 12)
+VORN = [o for o in set(bpy.data.objects) - vor0 if o.type in ('MESH', 'CURVE')]      # liegt vor den Figuren auf der Plattform
+for s in (-1, 1):
     pfosten(s * (PX + .02), -.42, 2.25)
     pfosten(s * (PX + .02), 1.92, 2.25)
-    pfosten(s * 1.08, -4.5, .42)
-    laterne(s * 1.08, -2.4, .45, 1.0, 12)
 # Lichterkette rund um die Plattform
 cor = [(-PX, -.42), (-PX, 1.92), (PX, 1.92), (PX, -.42)]
 for k, (a, b) in enumerate(zip(cor, cor[1:])):
@@ -550,7 +579,7 @@ def schilf(x, y, n, r, h=1.5, z=-.7):
 schilf(-3.3, -1.0, 60, .7, 1.7)
 schilf(-4.5, .4, 80, 1.0, 1.9)
 schilf(-6.3, 2.2, 90, 1.3, 2.0)
-schilf(2.75, -3.75, 40, .45, 1.15)
+schilf(3.0, -3.8, 40, .45, 1.05)
 schilf(5.7, .4, 80, 1.0, 1.8)
 schilf(7.4, 1.8, 80, 1.4, 1.9)
 for i in range(20):
@@ -569,8 +598,8 @@ tree(-10.8, 5.2, 5.5, '#8aa83a', s=1.5)
 tree(10.4, 3.5, 5.6, '#8aa83a', s=1.5)
 
 # ---------- anderes Ufer ----------
-ridge(-230, 90, 170, 7.5, '#a8687c', seed=3, scale=.028, z=-1.2, noise=.08, noise_scale=.05)
-ridge(14, 230, 165, 13, '#9a6078', seed=12, scale=.03, z=-1.2, noise=.08, noise_scale=.05)
+ridge(-230, 90, 170, 7.5, '#a8687c', seed=3, taper=60, scale=.028, z=-1.2, noise=.08, noise_scale=.05)
+ridge(8, 230, 165, 13, '#9a6078', seed=12, taper=60, scale=.03, z=-1.2, noise=.08, noise_scale=.05)
 ridge(-260, 260, 215, 15, '#cf8086', seed=9, scale=.02, z=-1.2, noise=.08, noise_scale=.05)
 ridge(-330, 330, 270, 33, '#eca08a', seed=8, scale=.016, z=-1.2, base=.3, noise=.08, noise_scale=.05)
 woods(-160, -30, 160, -1.4, 40, 3.2, ('#7a4f68', '#86586c', '#6d4862'), 2)
@@ -596,7 +625,7 @@ cyl(sx, sy, .4, .06, 7.2, '#8a5a3a')
 R = 320
 dx, dy = math.sin(math.radians(SUN_AZ)), math.cos(math.radians(SUN_AZ))
 sunball(dx * R, dy * R, math.tan(math.radians(SUN_EL)) * R, 12.5, '#fff3b8', 1.0)
-clouds([(62, 300, 78, 9.5), (128, 300, 52, 8), (-20, 310, 96, 6), (-128, 310, 62, 7.5)], '#ffb08a', .5)
+clouds([(62, 300, 78, 9.5), (128, 300, 52, 8), (-128, 310, 62, 7.5)], '#ffb08a', .5)
 EVE = [(0, '#ffd27a'), (.07, '#ffb266'), (.17, '#ff8f68'), (.30, '#d9789a'), (.55, '#7a6fc4')]
 sky(EVE, .95, (dx * R, dy * R, math.tan(math.radians(SUN_EL)) * R), '#fff0a0', 60, .9)
 spot_sun(SUN_AZ, 13, 6.0, '#ffa552', 1.2)
@@ -630,7 +659,31 @@ cx, cy = .7, -8.8
 glitzer(cx, cy, 1760)
 camera((cx, cy, 1.68), (.1, 1, 1.18), 30)
 render('see', 'a', {'steg': (.15, -1.5, 0), 'stegende': (-.1, 1.5, 0), 'links': (-1.75, .5, 0), 'rechts': (1.75, .5, 0), 'ufer': (-2.25, -2.75, gz(-2.25, -2.75)),
-                    'sitz1': (-1.6, 1.62, 0), 'sitz2': (-.85, 1.62, 0), 'sitz3': (-.1, 1.62, 0), 'sitz4': (.65, 1.62, 0), 'sitz5': (1.4, 1.62, 0), 'stegvorn': (.1, -3.4, 0)})
+                    'sitz1': (-1.6, 1.62, 0), 'sitz2': (-.85, 1.62, 0), 'sitz3': (-.1, 1.62, 0), 'sitz4': (.65, 1.62, 0), 'sitz5': (1.4, 1.62, 0), 'stegvorn': (.1, -3.4, 0)}, fg=VORN)
+
+
+def fg_maske(name):
+    """Vordergrund-PNG: nur behalten, was in der Kulisse wirklich sichtbar ist (Pfostenteile hinter Planken und unter Wasser weg)."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    e = '' if '--final' in sys.argv else '_prev'
+    p = os.path.join(OUT, '%s_fg%s.png' % (name, e))
+    b = np.asarray(Image.open(os.path.join(OUT, '%s%s.jpg' % (name, e))).convert('RGB')).astype(float)
+    im = Image.open(p).convert('RGBA')
+    f = np.asarray(im).astype(float)
+    d = np.abs(b - f[..., :3]).max(axis=2)
+    k = Image.fromarray(((d < 40) * 255).astype('uint8')).filter(ImageFilter.MedianFilter(9 if not e else 5))
+    al = np.asarray(im.getchannel('A')).astype(float)
+    edge = (al > 0) & (al < 250)          # weiche Kanten behalten, wenn daneben Sichtbares liegt
+    near = np.asarray(k.filter(ImageFilter.MaxFilter(5)))
+    m = np.where(edge, near, np.asarray(k)) / 255
+    m[:int(m.shape[0] * .79)] = 1         # Laternen liegen komplett frei
+    im.putalpha(Image.fromarray((al * m).astype('uint8')))
+    im.save(p)
+
+
+if '--view' not in sys.argv or sys.argv[sys.argv.index('--view') + 1] == 'a':
+    fg_maske('see_a')
 cx, cy = .25, -3.75
 glitzer(cx, cy, 1760, 420)
 camera((cx, cy, 1.3), (.05, 1, 1.14), 30)
