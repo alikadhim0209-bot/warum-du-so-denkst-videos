@@ -189,6 +189,27 @@ def wache():       # Zusatzfigur fuers Video: Beamter in der Leitstelle
     for p, q in zip(M, M[1:]): d = q - p; l = np.linalg.norm(d); x = d/l; z = np.cross(x, [0, 1, 0]); z /= np.linalg.norm(z); f.an('Head', quader(l + .03, .05, .05, (p + q)/2, '#16171c', np.array([x, np.cross(z, x), z]).T), name='headset')
     f.an('Head', quader(.16, .11, .11, M[-1], '#0c0d10'), name='headset'); return f
 
+@figur
+def mara():        # Film "Einmal Hawaii": die Entfuehrte
+    f = Figur(dict(name='Mara', makro=dict(gender=0, age=.47, muscle=.4, weight=.36, height=.5), form={**GROSS, 'head/head-oval': .7}, strecken=dict(Neck=1.2), farben=dict(haut='#e0c6b2', lippe='#a8505a', wange='#cf8f84', ringstark=.7, ring='#7a5560')))
+    f.striche_gesicht(ringe=2, wimpern=4, form='angst', brauen=.045, braue='#3a211a'); traenen(f); f.augen(rp=.12, ri=.38, iris='#4d7a4a').mund()
+    f.haar(dict(pony=16, seite=-26, hinten=-46, langvorn=1.8, lang=1.2, farbe='#7a3320', breite=17, wild=1.2, dicke=.11, scheitel=-18))
+    return f.kleid('toigo_wool_pants', ['#33415a']).kleid('shoes05', ['#d6d2c8', '#9aa0a8']).kleid('toigo_fisherman_sweater', ['#d39a3c'], lift=.05, falten=.05)
+
+@figur
+def entfuehrer():  # Film "Einmal Hawaii"
+    f = Figur(dict(name='Der Entführer', makro=dict(gender=1, age=.6, muscle=.75, weight=.5, height=.64), form={**GROSS, 'head/head-square': .9, 'cheek/l-cheek-volume-decr': .7, 'cheek/r-cheek-volume-decr': .7}, farben=dict(haut='#c2a58d', ringstark=1., ring='#3f3440')))
+    f.striche_gesicht(form='boese', falten=2, ringe=3, stirn=2, brauen=.08, braue='#17120f').augen(rp=.09, ri=.27, iris='#a8b4b0').mund(zahn='#cfc096', gross=1.1)
+    f.haar(dict(stirn=46, pony=40, seite=-4, hinten=-30, dicke=.05, farbe='#17120f', reihen=2, breite=12)); bart(f, '#211a17')
+    f.kleid('toigo_wool_pants', ['#1c1d22']).kleid('shoes03', ['#0f0e10']).kleid('toigo_fisherman_sweater', ['#23242b'], lift=.12, falten=.05); return kapuze(f, '#23242b', '#121318')
+
+@figur
+def polizist():    # Film "Einmal Hawaii"
+    f = Figur(dict(name='Polizist', makro=dict(gender=1, age=.5, muscle=.7, weight=.45, height=.55), form={**GROSS, 'head/head-square': .5}, farben=dict(haut='#d3b196', ringstark=.45)))
+    f.striche_gesicht(falten=1, ringe=1, brauen=.06, braue='#5a3d22').augen(rp=.12, ri=.36, iris='#4a6f8f').mund(zahn='#ece6d6')
+    f.haar(dict(pony=30, seite=-6, hinten=-30, farbe='#6b4726', wild=.4, dicke=.08, reihen=2, stirn=44)).kleid('toigo_fisherman_sweater', ['#22335c'], lift=.04).kleid('toigo_wool_pants', ['#1b2338']).kleid('shoes03', ['#101014'])
+    hut(f, [(1.03, -.14), (1.05, .12), (1.30, .40), (1.26, .55), (0, .62)], ['#e8e6df', '#1b2849', '#16213d', '#1b2849'], e=28); schirm(f, '#0c0b0f'); return f
+
 # ------------------------------------------------------------------ Zubehoer
 def mantel(f, farbe, ab, bis, weite, saum=None, mu=None):
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6), ab, farbe, saum=saum, falten=.03, glatt=5, mu=mu); rock(f, bis, weite, farbe, saum=saum, kante=1., mu=mu); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*ab*.6

@@ -1,23 +1,17 @@
-"""Zeitplan fuer "Kasse 1": schneidet die Stimmen in Zeilen, setzt sie auf die Zeitachse, Untertitel + Lippen.
-Aufruf: python3 plan.py <build-ordner>   -> plan.json, stimme.wav (trocken), stimme_*.wav"""
+"""Zeitplan: schneidet die Stimmen in Zeilen, setzt sie auf die Zeitachse, Untertitel + Lippen.
+Aufruf: python3 plan.py <build-ordner> [hawaii|kasse]   -> plan.json, stimme.wav (trocken), stimme_*.wav"""
 import json, sys, os, subprocess, numpy as np, soundfile as sf
-H = os.path.dirname(os.path.abspath(__file__)); B = sys.argv[1]; os.makedirs(B, exist_ok=True); SR = 48000; FPS = 24; TEMPO = 1.08
-# (Sprecher, Zeile, Pause davor)
-FOLGE = [('jonas', 0, .45), ('nadine', 0, .25), ('krause', 0, .15), ('nadine', 1, .35), ('jonas', 1, .30), ('krause', 1, .10), ('nadine', 2, .45), ('krause', 2, .20), ('nadine', 3, .45),
-  ('wache', 0, .75), ('nadine', 4, .25), ('wache', 1, .25), ('nadine', 5, .25), ('wache', 2, .30), ('nadine', 6, .15), ('wache', 3, .20), ('nadine', 7, .25), ('wache', 4, .20), ('krause', 3, .15), ('nadine', 8, .10), ('nadine', 9, .45),
-  ('wache', 5, .50), ('wache', 6, .70), ('nadine', 10, 1.10), ('jonas', 2, .55), ('ZETTEL', 0, .15), ('krause', 4, .25), ('krause', 5, .35), ('wache', 7, .45), ('wache', 8, .35), ('nadine', 11, .90), ('DUNKEL', 0, .35),
-  ('jonas', 3, .55), ('nadine', 12, .45), ('krause', 6, .10), ('nadine', 13, .55), ('wache', 9, .35), ('nadine', 14, .75), ('DRUCK', 0, .30), ('nadine', 15, .25), ('wache', 10, .35)]
-EXTRA = {'ZETTEL': 3.1, 'DUNKEL': 2.3, 'DRUCK': 1.9}
-FILTER = {'nadine': 'highpass=f=95,equalizer=f=3200:t=q:w=1:g=2', 'jonas': 'highpass=f=110,equalizer=f=3000:t=q:w=1:g=3', 'krause': 'highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=2800:t=q:w=1:g=3', 'wache': 'highpass=f=85,equalizer=f=3000:t=q:w=1:g=2'}
+H = os.path.dirname(os.path.abspath(__file__)); B = sys.argv[1]; os.makedirs(B, exist_ok=True); SR = 48000; FPS = 24
+sys.path.insert(0, H); BUCH = __import__(sys.argv[2] if len(sys.argv) > 2 else 'hawaii'); FOLGE, EXTRA, FILTER, NACH, PRAE = BUCH.FOLGE, BUCH.EXTRA, BUCH.FILTER, getattr(BUCH, 'NACH', 4.8), getattr(BUCH, 'PRAE', ''); TEMPO = getattr(BUCH, 'TEMPO', 1.08)
 def zeilen(n):
-    W = json.load(open(f'{H}/stimme/{n}.json')); L = []; c = []
+    W = json.load(open(f'{H}/stimme/{PRAE}{n}.json')); L = []; c = []
     for w in W: w['start'] /= TEMPO; w['end'] /= TEMPO
     for w in W:
         if w['text'] == 'pause]':
             if c: L.append(c); c = []
         elif not (w['text'].startswith('[') or w['text'].endswith(']')): c.append(w)
     if c: L.append(c)
-    w = f'{B}/roh_{n}.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/stimme/{n}.mp3', '-af', f'atempo={TEMPO},' + FILTER[n], '-ar', str(SR), '-ac', '1', w], check=True); x = sf.read(w)[0]
+    w = f'{B}/roh_{n}.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/stimme/{PRAE}{n}.mp3', '-af', f'atempo={TEMPO},' + FILTER[n], '-ar', str(SR), '-ac', '1', w], check=True); x = sf.read(w)[0]
     k = np.convolve(x**2, np.ones(960)/960, 'same'); out = []
     for i, l in enumerate(L):   # Schnitt an der leisesten Stelle zwischen den Zeilen
         lo = L[i-1][-1]['end'] - .05 if i else 0; hi = L[i+1][0]['start'] + .02 if i+1 < len(L) else len(x)/SR
@@ -33,7 +27,7 @@ t = 0; plan = dict(fps=FPS, zeilen={}, unter=[]); spur = {n: [] for n in FILTER}
 for n, i, p in FOLGE:
     t += p; key = f'{n[0].upper()}{i}' if n in Z else n
     if n not in Z: plan['zeilen'][key] = dict(a=round(t, 3), b=round(t + EXTRA[n], 3)); t += EXTRA[n]; continue
-    s, a0, W = Z[n][i]; d = len(s)/SR; spur[n].append((t, s)); ws = [dict(t=w['text'], a=round(t + max(0, w['start'] - a0), 3), b=round(t + min(d, w['end'] - a0), 3)) for w in W if w['text'] != '…']
+    s, a0, W = Z[n][i]; d = len(s)/SR; spur[n].append((t, np.tanh(s*getattr(BUCH, 'LAUT', {}).get(key, 1)*1.2)/1.2)); ws = [dict(t=w['text'], a=round(t + max(0, w['start'] - a0), 3), b=round(t + min(d, w['end'] - a0), 3)) for w in W if w['text'] != '…']
     plan['zeilen'][key] = dict(a=round(t, 3), b=round(t + d, 3), wer=n, w=ws)
     # Untertitel: Haeppchen bis 4 Woerter / Satzende
     c = []
@@ -51,7 +45,7 @@ for n, i, p in FOLGE:
     t += d
 U = plan['unter']
 for a, b in zip(U, U[1:]): a['b'] = b['a'] if b['a'] - a['b'] < .45 else a['b'] + .22
-U[-1]['b'] += .1; plan['ende'] = round(t, 3); plan['dauer'] = round(t + 4.8, 3)
+U[-1]['b'] += .1; plan['ende'] = round(t, 3); plan['dauer'] = round(t + NACH, 3)
 tot = np.zeros(int(plan['dauer']*SR) + SR)
 for n, L in spur.items():
     y = np.zeros_like(tot)
