@@ -1,0 +1,8 @@
+<body style="margin:0;background:#8ab"><canvas id=a width=6000 height=1500></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import {drawFigure} from './figure.js';import {LOOK} from './cast.js';
+const x=a.getContext('2d');const o=document.createElement('canvas');o.width=1000;o.height=1500;const c=o.getContext('2d');
+const P=[[LOOK.dale,{headTilt:.12,face:{eyes:"half",mouth:"grin",brow:-.1,look:[.2,0]}}],[LOOK.kid,{sweat:-1,hair:"kidside",face:{eyes:"dot",open:.8,brow:-.6,look:[-.8,-.3]},armL:[[-190,-170],[-150,-330]],armR:[[190,-170],[150,-330]]}],[LOOK.dale,{sweat:-1,headTilt:.1,face:{eyes:"half",mouth:"smirk",look:[.4,0]},armL:[[-190,60],[-300,-60]]}],[LOOK.dale,{sweat:-1,face:{eyes:"squint",mouth:"cry"}}],[LOOK.kid,{sweat:1,face:{eyes:"wide",mouth:"teeth",brow:-.8}}],[LOOK.boss,{face:{eyes:"half",mouth:"smirk"}}]];
+P.forEach((p,i)=>{drawFigure(c,...p);x.drawImage(o,i*1000,0)});window.pageReady=1;
+</script>

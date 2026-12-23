@@ -1,0 +1,12 @@
+<body style="margin:0"><style>@font-face{font-family:"Libre Franklin";font-weight:900;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-900-normal.woff2)}</style><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three';import {Engine} from './engine.js';import {makeCar} from './car.js';import * as W from './world.js';import {Figure} from './figure.js';import {LOOK} from './cast.js';
+await document.fonts.load('900 20px "Libre Franklin"');
+const q=new URLSearchParams(location.search);const E=new Engine(1080,1920);document.body.append(E.r.domElement);const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(50,1080/1920,.05,2000);
+if(q.get('s')=='h'){const m=q.get('m')||'day';const k=W.sky(S,m,E.r);E.look(k.M.look);const H=W.highway(m);S.add(H);H.userData.gantry(60,['DEARBORN','2 MILES'],['DETROIT','EXIT 12']);
+const a=makeCar('coupe',0xf00a24,{plate:'WHPLSH'});a.position.set(0,0,0);const b=makeCar('rover',0xf4f4f0);b.position.set(-9,0,-3.7);const c=makeCar('box80',0x2f8fd8);c.position.set(9,0,3.7);S.add(a,b,c);
+if(q.get('c')=='2'){cam.position.set(-9,2.0,-1.5);cam.lookAt(12,1.4,1.5)}else{c.visible=false;cam.position.set(7.6,1.55,2.4);cam.lookAt(-1.4,1.42,-.6)}}
+else{const k=W.sky(S,'rain',E.r,{clouds:34});E.look(k.M.look);const G=W.station();S.add(G);const a=makeCar('sedan',0xc9d3da,{lights:true,tankSide:1});a.position.set(.2,0,-2.0);S.add(a);const r=W.rain();S.add(r);
+const f=new Figure(LOOK.jim,{tint:k.M.fig});f.pose({wet:1,t:.4,face:{eyes:'wide',mouth:'teeth',brow:.6}});f.g.position.set(1.4,0,1.2);S.add(f.g);cam.position.set(2.6,1.7,6.2);cam.lookAt(.3,1.75,-1);f.faceCam(cam);r.userData.tick(.4,cam)}
+const t=performance.now();E.render(S,cam);E.render(S,cam);console.log('ms',(performance.now()-t)/2);window.pageReady=1;
+</script>

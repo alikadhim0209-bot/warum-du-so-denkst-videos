@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Libre Franklin";font-weight:900;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-900-normal.woff2)}@font-face{font-family:"Libre Franklin";font-weight:700;src:url(node_modules/@fontsource/libre-franklin/files/libre-franklin-latin-700-normal.woff2)}body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
+<canvas id=c width=1080 height=1920></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import {Engine} from './engine.js';
+const q=new URLSearchParams(location.search);const w=+(q.get('w')||1080),h=Math.round(w*16/9);
+await Promise.all([document.fonts.load('900 20px "Libre Franklin"'),document.fonts.load('700 20px "Libre Franklin"')]);
+const E=new Engine(w,h);const M=await (await import('./'+(q.get('scene')||'nachbau')+'.js')).build(E.r);E.look(M.look);
+let caps=[];try{caps=await (await fetch((q.get('scene')||'nachbau')+'.captions.json')).json()}catch(e){}
+const c=document.getElementById('c'),x=c.getContext('2d');
+window.dur=M.duration;
+window.frame=(t,sub=true)=>{for(const [n,a] of M.frames(t)){const [s,cam]=M.shot(n,t);E.render(s,cam);x.globalAlpha=a;x.imageSmoothingQuality='high';x.drawImage(E.r.domElement,0,0,1080,1920)}x.globalAlpha=1;
+ const k=sub&&caps.find(k=>t>=k.t&&t<k.e);if(k){x.font='900 74px "Libre Franklin"';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';const y=1376;x.save();x.translate(540,0);x.scale(1.045,1);x.translate(-540,0);x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=8;x.shadowOffsetY=5;x.strokeStyle='#000';x.lineWidth=17;x.strokeText(k.s,540,y);x.restore();x.fillStyle='#fff';x.fillText(k.s,540,y);x.lineWidth=1.5;x.strokeStyle='#fff';x.strokeText(k.s,540,y);x.restore()}};
+window.pageReady=1;
+</script>

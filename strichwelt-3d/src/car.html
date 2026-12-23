@@ -1,0 +1,13 @@
+<body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as THREE from 'three';import {Engine,mat,mesh} from './engine.js';import {makeCar} from './car.js';import * as W from './world.js';
+import {Figure} from './figure.js';import {LOOK} from './cast.js';
+const E=new Engine(1600,1200);document.body.append(E.r.domElement);const S=new THREE.Scene();S.background=new THREE.Color(0x3a9bee);
+const K=W.sky(S,'day',E.r);E.look(K.M.look);
+S.add(mesh(new THREE.PlaneGeometry(60,60),mat(0x777b86),{r:[-Math.PI/2,0,0]}));
+const a=makeCar('coupe',0xf00a24,{plate:'WHPLSH'});const b=makeCar('rover',0xf4f4f0);b.position.set(-1,0,-3.4);const c=makeCar('box80',0x2f66c8,{lights:true});c.position.set(-1.5,0,3.6);c.rotation.y=Math.PI;S.add(a,b,c);
+for(const k of [a,b,c]){const f=new Figure(LOOK.dale,{scale:.66});f.pose({legs:false,face:{eyes:'half',mouth:'smile'}});f.plane.position.y=-(1500-1050)*.00136+.0;f.g.position.copy(k.userData.seat);k.add(f.g);f.g.rotation.y=k===c?-Math.PI/2-.8+.0:.9}
+const cam=new THREE.PerspectiveCamera(38,4/3,.05,300);cam.position.set(7.5,3.1,8.5);cam.lookAt(-.5,.6,0);
+if(location.search.includes('r')){cam.position.set(-6.5,2.2,7.5);cam.lookAt(-.5,.6,0)}
+const t=performance.now();E.render(S,cam);console.log('ms',performance.now()-t);window.pageReady=1;
+</script>
