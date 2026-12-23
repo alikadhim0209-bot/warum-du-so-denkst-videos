@@ -24,9 +24,9 @@ export function praegung(T, x, y, b, zeilen, dreh = 0) {
   m.position.set(x, y, 0); m.rotation.z = dreh; m.renderOrder = T.ebene * 1e6 + 7e5; T.gr.add(m); return m;
 }
 
-function finger(gr, x, y, laenge, dicke, winkel, ebene, nagel = true, knick = 0.12) {
+export function finger(gr, x, y, laenge, dicke, winkel, ebene, nagel = true, knick = 0.12, H = F) {
   const g = gruppe(gr, x, y); g.rotation.z = winkel; const d = dicke / 2, L = laenge, k = L * knick;
-  const T = teil(g, [[-d, -2], [-d * 1.08 + k * .4, L * .45], [-d * .8 + k, L * .9], [k, L], [d * .8 + k, L * .9], [d * 1.08 + k * .4, L * .45], [d, -2]], { farbe: F.haut, ebene, kontur: 2.1, schatten: [1.6, 1], schattenFarbe: F.hautS });
+  const T = teil(g, [[-d, -2], [-d * 1.08 + k * .4, L * .45], [-d * .8 + k, L * .9], [k, L], [d * .8 + k, L * .9], [d * 1.08 + k * .4, L * .45], [d, -2]], { farbe: H.haut, ebene, kontur: 2.1, schatten: [1.6, 1], schattenFarbe: H.hautS });
   linie(T, [[-d * .6 + k * .3, L * .36], [d * .7 + k * .3, L * .36]], { b: .8, farbe: '#7A4227' }); linie(T, [[-d * .6 + k * .7, L * .67], [d * .7 + k * .7, L * .67]], { b: .8, farbe: '#7A4227' });
   if (nagel) teil(g, oval(k, L * .87, d * .5, d * .62), { fertig: true, farbe: '#F8DCC4', ebene, kontur: 0 });
   return g;

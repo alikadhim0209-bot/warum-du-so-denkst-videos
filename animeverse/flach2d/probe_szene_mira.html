@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Mira in Glockenfels: lauscht dem Glöckchen (Augen zu), schaut dann auf – „Du lügst.“ (Braue hoch)
+import { THREE, kamera } from './form2d.js'; import { erstelleMira } from './figur_mira.js'; import { baueGlockenfels } from './welt_glockenfels.js';
+const r = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true }); r.setPixelRatio(2); r.setSize(1080, 1920); document.body.append(r.domElement);
+const sz = new THREE.Scene(), k = kamera(), w = baueGlockenfels(sz), f = erstelleMira(sz, { x: 440, y: 1085, s: 1.52 });
+w.vorn.traverse(m => { if (m.isMesh) m.renderOrder += 100e6; }); // Mira nutzt Ebenen bis 90 -> Vordergrund darüber
+const glatt = a => { a = Math.min(1, Math.max(0, a)); return a * a * (3 - 2 * a); };
+window.zeichne = t => {
+  let cx, cy, b; if (t < 1.7) { b = 1080; cx = 505 + t * 14; cy = 960; } else if (t < 3.7) { b = 700; cx = 490 + (t - 1.7) * 9; cy = 960; } else { b = 1080; cx = 575 - (t - 3.7) * 16; cy = 960; }
+  k.left = cx - b / 2; k.right = cx + b / 2; k.top = cy - b * 8 / 9; k.bottom = cy + b * 8 / 9; k.updateProjectionMatrix();
+  const d = cx - 540; w.himmel.position.x = d * .85; w.fern.position.x = d * .6; w.mitte.position.x = d * .3; w.vorn.position.x = -d * .3;
+  const auf = glatt((t - 2.5) / .35); // hört zu -> schaut auf
+  f.laeuten = 1 - .85 * glatt((t - 2.3) / 1.2); f.pose.kopf = .12 - .1 * auf; f.pose.aR = -1.5 + .1 * auf; f.pose.aL = .2 + .05 * auf;
+  f.aktualisiere(t); if (t > .5 && t < 2.62) f.kopf.lider(t < .58 || t > 2.54 ? .5 : 1);
+  f.kopf.blick(...(auf < .5 ? [9, 1] : t < 3.7 ? [-3, 1] : [-9, -2])); f.kopf.br[0].position.y = -254 - 12 * auf; f.kopf.br[1].position.y = -254 + 5 * auf;
+  f.kopf.mund(t < 2.7 ? 'zu' : t < 3.7 ? 'laecheln' : 'grinsen');
+  sz.updateMatrixWorld(true); w.aktualisiere(t, 1e3, 0, 0); r.render(sz, k);
+}; window.zeichne(0); window.fertig = true;
+</script>

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// ansicht=ganz | kopf | paar (Größenvergleich mit Juro) ; mund=laecheln|grinsen|offen|schrei|zu ; t=Sekunde
+import { THREE, teil, kamera } from './form2d.js'; import { erstelleMira } from './figur_mira.js'; import { erstelleJuro } from './figur_juro.js';
+const q = new URLSearchParams(location.search), a = q.get('ansicht') ?? 'ganz';
+const r = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true }); r.setPixelRatio(2); r.setSize(1080, 1920); r.setClearColor('#F1EBDB'); document.body.append(r.domElement);
+const sz = new THREE.Scene(), k = kamera(); if (a !== 'kopf') teil(sz, [[-10, 1730, 1], [1090, 1730, 1], [1090, 1930, 1], [-10, 1930, 1]], { farbe: '#E4DDCF', ebene: 0, kontur: 0 });
+const f = a === 'kopf' ? erstelleMira(sz, { x: 500, y: 1900, s: 6.4 }) : a === 'paar' ? erstelleMira(sz, { x: 250, y: 1160, s: 1.55, ebene: 100 }) : erstelleMira(sz, { x: 500, y: 790, s: 2.52 });
+const j = a === 'paar' ? erstelleJuro(sz, { x: 690, y: 1160, s: 1.55 }) : null;
+if (q.get('mund')) f.kopf.mund(q.get('mund'));
+window.zeichne = t => { f.aktualisiere(t); j?.aktualisiere(t); r.render(sz, k); }; window.zeichne(0); window.fertig = true;
+</script>
