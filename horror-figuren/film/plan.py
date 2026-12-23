@@ -28,12 +28,14 @@ for n, i, p in FOLGE:
     t += p; key = f'{n[0].upper()}{i}' if n in Z else n
     if n not in Z: plan['zeilen'][key] = dict(a=round(t, 3), b=round(t + EXTRA[n], 3)); t += EXTRA[n]; continue
     s, a0, W = Z[n][i]; d = len(s)/SR; spur[n].append((t, np.tanh(s*getattr(BUCH, 'LAUT', {}).get(key, 1)*1.2)/1.2)); ws = [dict(t=w['text'], a=round(t + max(0, w['start'] - a0), 3), b=round(t + min(d, w['end'] - a0), 3)) for w in W if w['text'] != '…']
+    for w, x in zip(ws, ws[1:]):   # Zeitmarken der Stimme sind manchmal verdreht
+        if w['b'] <= w['a']: w['b'] = x['a']
     plan['zeilen'][key] = dict(a=round(t, 3), b=round(t + d, 3), wer=n, w=ws)
     # Untertitel: Haeppchen bis 4 Woerter / Satzende
     c = []
     for q, w in enumerate(ws):
         c.append(w); txt = ' '.join(x['t'] for x in c); nx = ws[q+1] if q+1 < len(ws) else None
-        if nx is None or w['t'][-1] in '.?!' or len(c) >= 4 or len(txt) + len(nx['t']) > 21 or nx['a'] - w['b'] > .35: plan['unter'].append(dict(a=c[0]['a'], b=w['b'], t=txt, wer=n)); c = []
+        if nx is None or w['t'][-1] in '.?!' or w['b'] - c[0]['a'] > .3 and (len(c) >= 4 or len(txt) + len(nx['t']) > (27 if q + 2 == len(ws) else 21) or nx['a'] - w['b'] > .35): plan['unter'].append(dict(a=c[0]['a'], b=w['b'], t=txt, wer=n)); c = []
     # Lippen
     N = int(d*FPS) + 2; o = np.zeros(N); za = np.zeros(N); env = np.array([np.sqrt(np.sum(s[max(0, int((k/FPS-.03)*SR)):int((k/FPS+.045)*SR)]**2)/3600 + 1e-9) for k in range(N)]); env = np.clip(env/.12, 0, 1.25)
     for w in ws:

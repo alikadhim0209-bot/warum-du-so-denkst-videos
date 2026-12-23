@@ -105,6 +105,7 @@ export class Spieler {
     const W = K.map(([z0, n, k = 1, d = .38]) => { const e = EMO[n]; if (!e) throw new Error('Gefuehl? ' + n); return [z0, e, k, d * Math.sqrt(this.art.tempo)]; }), x = {}, alle = new Set(); let p = [0, 0, 0], auf = 0, sch = 0, vor = 0; W.forEach(([, e]) => { for (const q in (e.voll ||= grenzen(mische({}, e.m)))) alle.add(q); });
     const lag = (q) => (q[0] === 'b' && q[1] === '_' ? -.03 : /^(auf|lid|kneif)/.test(q) ? 0 : .05) + (q.endsWith('_r') ? .025 : 0);
     for (const q of alle) { let y = (W[0][1].voll[q] || 0) * W[0][2]; for (let i = 1; i < W.length; i++) { const u = (t - W[i][0] - lag(q)) / W[i][3]; if (u <= 0) break; y = mix(y, (W[i][1].voll[q] || 0) * W[i][2], zug(u, .06)); } x[q] = y; }
+    if (alle.has('traene')) { let z = 0; W.forEach(([z0, e, k, d], i) => { if (t > z0 && e.voll.traene) z = Math.max(z, e.voll.traene * k * zug((t - z0) / d, .06) * (1 - weich((t - (W[i + 1]?.[0] ?? 1e9) - 1.2) / 3.5))); }); x.traene = z; }   // Traenen trocknen langsam
     const KP = (e, k) => [...e.p.map((q) => q * k), (e.auf ?? AUFR[e.name] ?? .2) * k, (SCHU[e.name] || 0) * k, (VOR[e.name] || 0) * k], r = spur(W.map(([z0, e, k, d]) => [z0 + .05, KP(e, k), d * 1.5]), t, mv, .5, .05); p = r.slice(0, 3); auf = r[3]; sch = r[4]; vor = r[5];
     let sl = 0; for (let i = 0; i < W.length; i++) if (t > W[i][0] && t < (W[i + 1]?.[0] ?? 1e9)) sl = W[i][1].name === 'Schluchzen' || W[i][1].name === 'Weinen' ? 1 : 0;
     return { m: x, p, auf: cl(auf, 0, 1.2), sch, vor, nicken: sl * Math.max(0, sin(t * 11)) * 1.6 * weich(ns(t * .8, 4) * 2 + .5), schuetteln: 0 };
@@ -142,7 +143,7 @@ export const HALT = {
   knie: (p, s, sg) => { const k = p.k[s + 'Leg'].getWorldPosition(new V3()), h = p.k[s + 'UpLeg'].getWorldPosition(new V3()), m = h.lerp(k, .62); return { p: m.add(v(-sg * .01, .105, 0)), F: v(-sg * .28, -.18, 1), N: v(0, -1, -.1), pol: v(sg, -.15, -.5), fi: 'locker' }; },
   pulli: (p, s, sg) => ({ p: p.brust(sg * .085, .015, .215), F: p.dir(-sg * .75, .55, .10), N: p.dir(-sg * .15, 0, -1), pol: v(sg * .9, -1, .1), fi: 'faust' }),
   brust: (p, s, sg) => ({ p: p.brust(sg * .115, .03, .20), F: p.dir(-sg * .9, .40, .05), N: p.dir(-sg * .1, -.05, -1), pol: v(sg, -.9, .1), fi: 'flach' }),
-  mund: (p, s, sg) => { const F = p.dir(-sg * .86, .50, -.10, 'Head').normalize(); return { p: p.mundP(sg * .012, -.012, .030).addScaledVector(F, -.115), F, N: p.dir(-sg * .1, .05, -1, 'Head'), pol: v(sg * .7, -1, .25), fi: { f: [[10, 14, 8], [10, 16, 10], [12, 18, 10], [14, 20, 12]], d: [2, 6], s: 1 } }; },
+  mund: (p, s, sg, t, o) => { const F = p.dir(-sg * .86, .50, -.10, 'Head').normalize(); return { p: p.mundP(sg * .012, -.012 + (o.y || 0), .034).addScaledVector(F, -.115), F, N: p.dir(-sg * .1, .05, -1, 'Head'), pol: v(sg * .7, -1, .25), fi: { f: [[10, 14, 8], [10, 16, 10], [12, 18, 10], [14, 20, 12]], d: [2, 6], s: 1 } }; },
   wange: (p, s, sg, t) => { const w = sin(t * 5) * .012, z = p.gesichtsZ(sg * .045, -.03), q = p.kopfP(sg * .085, -.125 + w, z + .045); return { p: q, F: p.dir(-sg * .38, .92, -.10, 'Head'), N: p.dir(-sg * .45, .05, -.9, 'Head'), pol: v(sg, -.9, .3), fi: 'locker' }; },
   stirn: (p, s, sg, t) => { const w = sin(t * 4) * .02; return { p: p.kopfP(sg * (.13 + w), -.01, p.gesichtsZ(0, .05) + .035), F: p.dir(-sg * .8, .6, -.12, 'Head'), N: p.dir(-sg * .1, .1, -1, 'Head'), pol: v(sg, -.4, .4), fi: 'flach' }; },
   bart: (p, s, sg, t) => { const F = p.dir(-sg * .55, .80, .10, 'Head').normalize(), y = p.kinnY * .36 + sin(t * 3.4) * .006; return { p: p.mundP(sg * .02, y, .012).addScaledVector(F, -.125), F, N: p.dir(-sg * .3, .1, -1, 'Head'), pol: v(sg * .7, -1, .3), fi: 'pinzette' }; },
@@ -150,7 +151,7 @@ export const HALT = {
   abwehr: (p, s, sg) => ({ p: p.brust(sg * .27, -.04, .31), F: p.dir(-sg * .05, 1, .14), N: p.dir(-sg * .2, .1, 1), pol: v(sg, -1, -.1), fi: 'gespreizt' }),
   schutz: (p, s, sg) => ({ p: p.kopfP(sg * .10, .02, .20), F: p.dir(-sg * .75, .65, .05, 'Head'), N: p.dir(-sg * .1, .1, 1, 'Head'), pol: v(sg * .9, -.7, .4), fi: 'gespreizt' }),
   offen: (p, s, sg) => ({ p: p.brust(sg * .27, -.12, .27), F: p.dir(sg * .25, .15, 1), N: p.dir(-sg * .35, 1, -.05), pol: v(sg * .7, -1, -.4), fi: 'tragen', takt: 1.8 }),
-  erklaeren: (p, s, sg) => ({ p: p.brust(sg * .20, -.03, .30), F: p.dir(-sg * .15, .45, 1), N: p.dir(-sg, .1, .1), pol: v(sg * .8, -1, -.2), fi: 'locker', takt: 2.4 }),
+  erklaeren: (p, s, sg, t, o) => ({ p: p.brust(sg * .20, o.y ?? -.03, .30), F: p.dir(-sg * .15, .45, 1), N: p.dir(-sg, .1, .1), pol: v(sg * .8, -1, -.2), fi: 'locker', takt: 2.4 }),
   zahl: (p, s, sg) => ({ p: p.brust(sg * .21, .05, .27), F: p.dir(-sg * .05, 1, .22), N: p.dir(-sg * .55, .1, .8), pol: v(sg * .7, -1, -.2), fi: 'zeigen', takt: 2.0 }),
   ruhig: (p, s, sg, t) => ({ p: p.brust(sg * .19, -.05 + .018 * sin(t * 4.4), .33), F: p.dir(-sg * .15, .25, 1), N: p.dir(0, -1, .25), pol: v(sg * .9, -.8, -.2), fi: 'flach', takt: 1.2 }),
   zeigen: (p, s, sg, t, o) => ({ p: p.brust(sg * (o.x ?? .22), o.y ?? .10, o.z ?? .40), F: o.F ? v(o.F) : p.dir(-sg * .1, .05, 1), N: v(0, -1, 0), pol: v(sg, -.8, -.2), fi: 'zeigen', takt: 1.5 }),
