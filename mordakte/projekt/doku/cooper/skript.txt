@@ -1,0 +1,153 @@
+## cold | - | c
+@3d {"f":"flug","m":"treppe","o":"Rekonstruktion, niemand hat es gesehen","l":"24. NOVEMBER 1971","amb":"jet","snd":[["heart",1,0.2,9]]}
+[calm, ominous] Es ist der vierundzwanzigste November neunzehnhunderteinundsiebzig. Über den dunklen Wäldern im Nordwesten der USA fliegt eine Passagiermaschine durch die Nacht. Drei Kilometer hoch, das Fahrwerk draußen, und hinten ist die Treppe offen.
+@3d {"f":"kabine","m":"allein","o":"nach FBI-Akten","amb":"jet"}
+[tense] In der Kabine ist nur noch ein einziger Passagier. Dunkler Anzug, vor sich zweihunderttausend Dollar in bar, neben sich Fallschirme. [whispers] Ein paar Stunden später landet das Flugzeug. Und der Mann ist nicht mehr da.
+@foto {"f":"ticket","c":"Das echte Ticket","c2":"FBI","zz":0.1}
+[mysterious] Auf seinem Ticket steht ein Name: Dan Cooper. Das hier ist es wirklich. Den Menschen dazu hat man nie gefunden.
+@words {"t":["Wer war er?","Hat er überlebt?"],"bg":["flug","weit",{}]}
+[serious] Wer war dieser Mann? Und hat er diesen Sprung überlebt? Das FBI hat fast fünfundvierzig Jahre lang danach gesucht.
+@3d {"f":"buero","m":"schirm","o":"Symbolszene","amb":"raum"}
+[tense] Und vor Kurzem gab das FBI laut einem Medienbericht einen Fallschirm zurück, von dem manche glaubten, er löst diesen Fall. Was wirklich dran ist, klären wir am Ende.
+@title {"d":6.5,"a":"D. B. COOPER","b":"Der Mann, der aus dem Flugzeug verschwand","c":"Flug 305, 24. November 1971","bg":["flug","weit",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach FBI-Akten und Zeugenaussagen.","Gesichter sind frei erfunden.","Keinem Verdächtigen wurde die Tat bewiesen."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, nach FBI-Akten und Zeugenaussagen. Die ^Gesichter sind frei erfunden, die echten Bilder zeige ich dir extra. Und in diesem Fall sind schon sehr viele Namen genannt worden. ^Keinem von ihnen wurde die Tat je bewiesen.
+## mensch | Ein ganz normaler Flug | b
+@karte {"k":"k_nw","von":[-122.5,46.4,1.05],"bis":[-122.4,46.5,1.55],"pk":[[-122.6,45.59,"Portland",0,1],[-122.31,47.45,"Seattle"]]}
+[calm] ^Portland, im Bundesstaat Oregon. Es ist der Mittwoch vor Thanksgiving, einem der wichtigsten Familienfeste in Amerika. Viele sind unterwegs nach Hause. Flug dreihundertfünf soll hinauf nach ^Seattle gehen. Das dauert normalerweise nur ungefähr eine halbe Stunde.
+@3d {"f":"halle","m":"schalter","o":"Rekonstruktion","l":"NACHMITTAG, FLUGHAFEN PORTLAND","amb":"raum","snd":[["geh",0.5,0.12,5]]}
+[calm] Am Nachmittag steht ein Mann am Schalter von Northwest Orient Airlines. Er kauft ein einfaches Ticket, zahlt zwanzig Dollar in bar und nennt sich Dan Cooper. [serious] D. B. Cooper hat er sich nie genannt. Das war ein Fehler der Presse, und der ist einfach hängen geblieben.
+@akte {"f":"skizze_a","t":"„Dan Cooper“","u":"Phantombild des FBI","i":["Mitte vierzig","ungefähr 1,80 Meter","dunkler Anzug, schwarze Krawatte","Aktenkoffer und Papiertüte"]}
+[calm] So hat ihn ein Zeichner des FBI nach den Zeugen gezeichnet. ^Mitte vierzig, ungefähr ^einen Meter achtzig groß, dunkler ^Anzug, Mantel und schwarze Krawatte. Dabei hat er einen ^Aktenkoffer und eine Papiertüte.
+@zahl {"n":"1973","t":"werden Kontrollen Pflicht","u":"in den USA, für alle Passagiere","bg":["halle","leer",{}]}
+[serious] Und warum schaut niemand in diesen Koffer? Weil das damals kaum jemand macht. Passagiere und Gepäck werden in den USA noch nicht allgemein durchsucht. ^Pflicht wird das erst im Januar neunzehnhundertdreiundsiebzig.
+@3d {"f":"kabine","m":"crew","o":"Symbolszene","amb":"jet"}
+[calm] Sechs Menschen arbeiten an Bord. Im Cockpit Kapitän William Scott, sein Copilot Bill Rataczak und der Bordingenieur Harold Anderson. In der Kabine Alice Hancock, Florence Schaffner und Tina Mucklow. [warm] Tina Mucklow ist zweiundzwanzig. Sie wird heute stundenlang neben einem Mann sitzen, der sagt, er hat eine Bombe.
+@summary {"a":"Das ist sicher","at":"Ein Mann zahlt bar und steigt mit einem Koffer ein.","b":"Das ist unbekannt","bt":"Wer er wirklich war."}
+[firm] ^Sicher ist also: Ein Mann hat bar bezahlt und ist mit einem Koffer eingestiegen. ^Unbekannt ist, wer er war. Denn der Name auf dem Ticket war sehr wahrscheinlich falsch.
+===
+## tag | Flug 305 | d
+@3d {"f":"kabine","m":"zettel","o":"nach Aussage der Flugbegleiterin","l":"GEGEN 14:50 UHR","amb":"jet"}
+[mysterious] Gegen zehn vor drei startet die Maschine. Der Mann sitzt ganz hinten. Rund um den Start reicht er der Flugbegleiterin Florence Schaffner einen Zettel. Sie denkt, es ist seine Telefonnummer, und steckt ihn ein, ohne ihn zu lesen. [whispers] Da beugt er sich zu ihr. Sie soll sich den Zettel besser ansehen. Er hat eine Bombe.
+@words {"t":["Den Zettel","nimmt er","wieder mit."]}
+[serious] Den genauen Wortlaut kennt heute niemand mehr. Denn diesen Zettel hat er wieder an sich genommen. Vielleicht dachte er schon da an die Spuren.
+@3d {"f":"kabine","m":"koffer","o":"nach Aussage der Flugbegleiterin","amb":"jet","snd":[["boom",3,0.3]]}
+[tense] Sie setzt sich neben ihn, und er öffnet den Aktenkoffer. Darin sieht sie rote Stangen, Drähte und eine große Batterie. [calm] Ob das eine echte Bombe war oder nur eine Attrappe, weiß man bis heute nicht. Ermittler vermuteten später, es könnten auch einfache Leuchtfackeln gewesen sein.
+@liste {"t":"Seine Forderungen","i":["200.000 Dollar in bar","vier Fallschirme","ein Tankwagen in Seattle"],"bg":["kabine","koffer",{},6]}
+[serious] Dann sagt er, was er will. ^Zweihunderttausend Dollar in bar. Das wären heute mehr als eineinhalb Millionen. Dazu ^vier Fallschirme, zwei für den Rücken und zwei für die Brust. Und einen ^Tankwagen, der in Seattle schon wartet. [mysterious] Warum gleich vier Schirme? Eine Vermutung ist: Alle sollten glauben, dass er vielleicht eine Geisel mitnimmt. Dann traut sich niemand, ihm kaputte Schirme zu geben.
+@3d {"f":"flug","m":"schleife","o":"Rekonstruktion","l":"ÜBER DEM PUGET SOUND","amb":"jet"}
+[calm] Zwei Stunden lang kreist die Maschine vor Seattle, während am Boden Geld und Fallschirme besorgt werden. Den Passagieren sagt man nur, es gibt ein kleines technisches Problem.
+@3d {"f":"kabine","m":"warte","o":"nach Aussage von Tina Mucklow","amb":"jet"}
+[mysterious] Tina Mucklow sitzt jetzt neben ihm. Er trägt eine Sonnenbrille, raucht und hat einen Bourbon bestellt. Später beschreibt sie ihn als ruhig und höflich. Einmal schaut er aus dem Fenster und erkennt unten die Stadt Tacoma. Er scheint die Gegend also zu kennen. [whispers] Sie fragt ihn, warum gerade diese Fluglinie. Er sagt sinngemäß: Er hat keinen Groll gegen die Fluggesellschaft. Er hat einfach einen Groll.
+@3d {"f":"bahn","m":"landung","o":"Rekonstruktion","l":"GEGEN 17:45 UHR, SEATTLE","amb":"wind","snd":[["whoosh",1,0.3]]}
+[tense] Gegen Viertel vor sechs landet Flug dreihundertfünf in Seattle. Es ist schon dunkel. Die Maschine bleibt weit abseits stehen, und alle müssen sitzen bleiben, bis das Geld da ist.
+@3d {"f":"kabine","m":"geld","o":"nach Aussage von Tina Mucklow","amb":"jet","snd":[["geh",0.4,0.16,7]]}
+[serious] Tina Mucklow muss es selbst holen. Sie trägt den schweren Beutel durch den ganzen Gang, vorbei an Menschen, von denen die meisten immer noch nicht wissen, was hier passiert.
+@zahl {"n":"10.000","t":"Scheine zu je 20 Dollar","u":"alle Nummern auf Mikrofilm","bg":["kabine","allein",{}]}
+[calm] Es sind ^zehntausend Scheine zu je zwanzig Dollar, zusammen ungefähr acht bis neun Kilo schwer. Und jede einzelne Seriennummer ist auf Mikrofilm festgehalten. Merk dir das, das wird noch wichtig.
+@3d {"f":"bahn","m":"aussteigen","o":"Rekonstruktion","amb":"wind","snd":[["geh",0.4,0.14,8]]}
+[warm] Dann dürfen die fünfunddreißig anderen Passagiere gehen. Mucklow holt noch die Fallschirme, dreimal läuft sie hinaus und dreimal kommt sie zurück. Auch ihre beiden Kolleginnen dürfen aussteigen. [sad] Tina Mucklow muss bleiben.
+@3d {"f":"kabine","m":"schirm","o":"nach FBI-Akten","amb":"jet"}
+[mysterious] Und er weiß genau, wie dieses Flugzeug fliegen soll. Richtung Mexiko-Stadt, höchstens drei Kilometer hoch, das Fahrwerk draußen, die Klappen auf fünfzehn Grad, kein Druck in der Kabine. Also langsam und tief. Weil der Treibstoff so nicht reicht, einigt man sich auf einen Tankstopp in Reno.
+@foto {"f":"treppe","c":"Boeing 727 mit offener Hecktreppe","c2":"gleicher Typ, gleiche Fluglinie, 1975","zz":0.1}
+[serious] Und die Boeing siebenhundertsiebenundzwanzig hat etwas Besonderes: eine Treppe unter dem Heck. Auf diesem Foto siehst du sie, an einer Maschine derselben Fluglinie. Man konnte sie damals auch in der Luft öffnen. Und vom Cockpit aus ließ sich das nicht verhindern.
+===
+## sprung | Der Sprung | c
+@3d {"f":"bahn","m":"start","o":"Rekonstruktion","l":"GEGEN 19:40 UHR","amb":"wind","snd":[["whoosh",2,0.4]]}
+[tense] Gegen zwanzig vor acht hebt die Maschine wieder ab. An Bord sind nur noch fünf Menschen: drei Männer im Cockpit, Tina Mucklow und er.
+@3d {"f":"kabine","m":"vorhang","o":"nach Aussage von Tina Mucklow","amb":"jet"}
+[whispers] Schon nach wenigen Minuten schickt er sie nach vorn. Am Vorhang sieht sie ihn noch einmal. Er steht im Gang und hat sich eine Schnur um die Hüfte gebunden. [sad] Sie ist der letzte Mensch, von dem man weiß, dass er ihn gesehen hat.
+@3d {"f":"cockpit","m":"lampe","o":"Rekonstruktion","l":"GEGEN 20 UHR","amb":"jet","snd":[["boom",[0],0.35]]}
+[tense] Im Cockpit ^leuchtet eine Warnlampe auf. Die Treppe ist offen. Über das Bordtelefon fragen sie ihn, ob er Hilfe braucht. Er antwortet mit einem einzigen Wort: Nein. Es ist das Letzte, was man von ihm hört.
+@3d {"f":"flug","m":"sprung","o":"Rekonstruktion, niemand hat es gesehen","l":"GEGEN 20:12 UHR","amb":"jet","snd":[["boom",[0],0.5]]}
+[ominous] Gegen zwölf nach acht spürt die Crew plötzlich einen Druckstoß, und das Heck ^hebt sich kurz. [whispers] Vermutlich ist das der Moment, in dem er springt. Auf die Minute genau weiß es niemand. [serious] Denn gesehen hat es keiner. Auch nicht die Militärflugzeuge, die der Maschine folgen.
+@zahl {"n":"−7 °C","t":"und eisiger Fahrtwind","u":"rund 300 km/h, leichter Regen, Wolken","s":230,"bg":["flug","weit",{}]}
+[ominous] Draußen sind es ungefähr minus ^sieben Grad. Die Maschine fliegt ungefähr dreihundert Kilometer pro Stunde, dazu Wolken und leichter Regen, und darunter nur Dunkelheit. [serious] Und er trägt, soweit man weiß, Anzug, Mantel und normale Straßenschuhe.
+@3d {"f":"bahn","m":"reno","o":"Rekonstruktion","l":"GEGEN 23 UHR, RENO","amb":"wind","snd":[["whoosh",1,0.35]]}
+[tense] Fast drei Stunden später landet die Maschine in Reno. Die Treppe schleift über die Landebahn, und die Funken sprühen.
+@3d {"f":"kabine","m":"leer","o":"nach FBI-Akten","amb":"jet"}
+[whispers] Kapitän Scott schaut vorsichtig in die Kabine. Sie ist leer. Kein Cooper, kein Koffer, kein Geld.
+@zeit {"t":"Der Abend in vier Zeiten","i":[["ca. 17:45","Landung in Seattle"],["ca. 19:40","Start mit fünf Menschen"],["ca. 20:12","Druckstoß, vermutlich der Sprung"],["ca. 23:00","Landung in Reno: Kabine leer"]],"bg":["flug","weit",{}]}
+[calm] Noch einmal kurz der Ablauf. Gegen ^Viertel vor sechs die Landung in Seattle. Gegen ^zwanzig vor acht der neue Start. Gegen ^zwölf nach acht vermutlich der Sprung. Und gegen ^elf die Landung in Reno, mit leerer Kabine.
+@frage {"t":"Hat er den Sprung überlebt?","u":"Schreib es jetzt und vergleiche am Ende"}
+[mysterious] Was sagt dein Gefühl: Ist er ^lebend unten angekommen? ^Schreib es jetzt in die Kommentare, und schau am Ende, ob du noch dabei bleibst.
+===
+## suche | Die Suche | a
+@3d {"f":"buero","m":"krawatte","o":"Symbolszene","amb":"raum"}
+[serious] Ein paar Dinge hat er im Flugzeug gelassen. Auf Platz achtzehn E liegt eine schwarze Ansteckkrawatte. Dazu acht Zigarettenstummel und viele Fingerabdrücke, von denen man keinen sicher ihm zuordnen kann. Und zwei der vier Fallschirme.
+@words {"t":["Ein Schirm","war zugenäht."],"bg":["kabine","schirm",{}]}
+[shocked] Und jetzt kommt etwas Unglaubliches. Einer der beiden Schirme, die fehlen, war nur ein Übungsschirm. Er war zugenäht und ließ sich gar nicht öffnen. [calm] Er war aus Versehen mitgeliefert worden.
+@karte {"k":"k_col","von":[-122.6,45.75,1.0],"bis":[-122.55,45.9,1.35],"pk":[[-122.6,45.59,"Portland",1],[-122.555,45.957,"Lake Merwin",0,1],[-122.74,45.865,"Lewis River",1]],"t":"Das erste Suchgebiet","u":"Lage ungefähr"}
+[calm] Gesucht wird zuerst nördlich von ^Portland, im Bergland rund um den ^Lake Merwin und den ^Lewis River. Dort, glaubt man anfangs, muss er heruntergekommen sein.
+@3d {"f":"wald","m":"suche","o":"Symbolszene","l":"FRÜHJAHR 1972","amb":"wind","snd":[["geh",0.4,0.12,9]]}
+[serious] Man sucht zu Fuß, mit Booten und mit Hubschraubern. Im Frühjahr helfen ungefähr zweihundert Soldaten, insgesamt sechsunddreißig Tage. Dichter Wald, steile Hänge, nasser Boden.
+@foto {"f":"sr71","c":"SR-71","c2":"Symbolbild, aufgenommen 1981"}
+[mysterious] Sogar dieses Spionageflugzeug kommt zum Einsatz, die SR einundsiebzig. Fünfmal fliegt sie über das Gebiet. Aber die Sicht ist zu schlecht, es gibt keine brauchbaren Bilder.
+@words {"t":["Kein Schirm.","Kein Koffer.","Kein Mann."],"bg":["wald","leer",{}]}
+[sad] Gefunden wird von ihm: nichts. Erst neunzehnhundertachtundsiebzig entdeckt ein Jäger im Wald ein kleines Schild mit der Anleitung für so eine Hecktreppe. Es liegt nahe der Flugroute, und vielleicht stammt es aus genau diesem Flugzeug.
+@3d {"f":"ufer","m":"kind","o":"Rekonstruktion","l":"10. FEBRUAR 1980, COLUMBIA RIVER","amb":"see"}
+[warm] Und dann kommt der zehnte Februar neunzehnhundertachtzig. Eine Familie macht einen Ausflug an den Columbia River. Der achtjährige Brian will Platz für ein Lagerfeuer machen und schiebt den Sand zur Seite. [shocked] Und da liegen Geldscheine.
+@foto {"f":"geld","c":"Der Fund von Tena Bar","c2":"FBI, 1980","zz":0.12}
+[serious] Das sind sie wirklich. Drei Bündel, zusammen fünftausendachthundert Dollar, halb verrottet, noch mit Gummibändern. Und weil damals jede Nummer festgehalten wurde, kann das FBI es prüfen: Ja, das ist sein Geld.
+@zahl {"n":"290","t":"von 10.000 Scheinen gefunden","u":"kein weiterer ist je aufgetaucht","bg":["ufer","geld",{}]}
+[mysterious] Zweihundertneunzig Scheine von zehntausend. Von allen anderen ist bis heute kein ^einziger aufgetaucht. Nicht in einem Laden, nicht in einer Bank, nirgends.
+@summary {"a":"Das wissen wir","at":"Ein kleiner Teil des Geldes kam am Boden an.","b":"Das wissen wir nicht","bt":"Ob auch der Mann lebend ankam."}
+[firm] ^Was wir also wissen: Ein kleiner Teil des Geldes ist unten angekommen. ^Was wir nicht wissen: ob er das auch ist, jedenfalls lebend.
+===
+## fragen | Fünf Ungereimtheiten | d
+@punkt {"n":1,"von":5,"t":"Der Fundort","i":["gesucht wurde am Lewis River","das Geld lag weiter flussaufwärts"],"bg":["ufer","geld",{}]}
+[mysterious] Erstens, der Fundort. Gesucht hatte man am ^Lewis River. Aber der mündet erst unterhalb der Fundstelle in den Columbia. Von dort hätte das Geld also ^flussaufwärts schwimmen müssen. Das passt nicht. Später vermutete man den Absprung weiter östlich.
+@punkt {"n":2,"von":5,"t":"Die Algen","i":["Untersuchung aus dem Jahr 2020","Spuren von Frühling, nicht von November"],"bg":["ufer","geld",{},7]}
+[serious] Zweitens, die Algen. ^Zweitausendzwanzig untersuchen Forscher winzige Algen auf den Scheinen. Es sind Arten, die eher im ^Frühling und Sommer wachsen, nicht im November. Das Geld kam also wohl erst Monate nach dem Sprung ins Wasser. Und warum, weiß niemand.
+@punkt {"n":3,"von":5,"t":"Profi oder Laie?","i":["kannte Treppe, Klappen und Schirme","nahm aber den zugenähten Schirm mit"],"bg":["kabine","schirm",{},5]}
+[tense] Drittens: War er ein Profi? Er ^kannte die Treppe und die richtige Stellung der Klappen, und mit den Fallschirmen ging er sicher um. Aber er nahm ausgerechnet den ^zugenähten Schirm mit, und einen genauen Absprungort hat er der Crew nie genannt. Oder brauchte er vielleicht nur die Hülle, für das Geld?
+@punkt {"n":4,"von":5,"t":"Die Krawatte","i":["Zettel und Koffer nahm er mit","die Krawatte ließ er liegen"],"bg":["buero","krawatte",{}]}
+[calm] Viertens, die Krawatte. Den ^Zettel hat er zurückverlangt, der Koffer ist weg. Aber seine Krawatte ^lässt er einfach liegen. Vergessen? Oder Absicht? Das ist völlig offen.
+@punkt {"n":5,"von":5,"t":"Die Zigaretten","i":["acht Stummel, vielleicht mit DNA","im FBI-Büro vernichtet"],"bg":["buero","krawatte",{},8]}
+[sad] Und fünftens, die Zigaretten. ^Acht Stummel, an denen vielleicht seine DNA war. Damals konnte man das noch nicht untersuchen. Und als man es endlich konnte, waren sie weg. ^Vernichtet, in einem Büro des FBI. [serious] Vielleicht war das die beste Spur in diesem Fall.
+===
+## theorien | Vier Theorien | a
+@words {"t":["Über 1.000 Namen.","Kein Beweis."],"bg":["buero","akten",{}]}
+[serious] Mehr als tausend Menschen hat das FBI überprüft. Keinem wurde die Tat nachgewiesen. Die drei Männer, die ich dir gleich nenne, leben alle nicht mehr. Und auch bei ihnen bleibt es bei Vermutungen.
+@sicht {"n":"THEORIE EINS","t":"Er hat den Sprung nicht überlebt","u":"so dachten mehrere Ermittler","bg":["wald","leer",{}]}
+[firm] Theorie eins: Er hat den Sprung nicht überlebt.
+@waage {"n":"THEORIE EINS","t":"Er starb in dieser Nacht","pro":["Nacht, Kälte, dichter Wald","Anzug und Straßenschuhe","kein weiterer Schein tauchte auf"],"con":["keine Leiche, kein Fallschirm","fünf Nachahmer überlebten"]}
+[serious] Dafür sprechen die ^Nacht, die Kälte und der Wald. Dafür spricht seine ^Kleidung. Und vor allem, dass vom übrigen ^Geld nie ein Schein aufgetaucht ist. [calm] Dagegen spricht: Man hat ^nichts von ihm gefunden, keinen Körper und keinen Schirm. Und schon neunzehnhundertzweiundsiebzig machten ihm ^fünf Männer den Sprung aus dem Flugzeug nach. Alle fünf haben ihn überlebt.
+@sicht {"n":"THEORIE ZWEI","t":"Richard McCoy","u":"1942 bis 1974","bg":["flug","weit",{}]}
+[firm] Theorie zwei: Es war Richard McCoy.
+@foto {"f":"mccoy","c":"Richard Floyd McCoy","c2":"FBI, 1972","bw":900}
+[mysterious] Einer dieser Nachahmer war nämlich er. Im April neunzehnhundertzweiundsiebzig, keine fünf Monate später, entführt Richard McCoy auch eine siebenhundertsiebenundzwanzig, bekommt fünfhunderttausend Dollar und springt über Utah ab. Nach zwei Tagen wird er gefasst. Neunzehnhundertvierundsiebzig bricht er aus dem Gefängnis aus und stirbt bei einem Schusswechsel mit dem FBI.
+@waage {"n":"THEORIE ZWEI","t":"Richard McCoy","pro":["fast die gleiche Methode","seine Kinder glauben daran"],"con":["erst 28 Jahre alt","die Flugbegleiterinnen schlossen ihn aus","war am Tattag wohl in Las Vegas"]}
+[serious] Dafür spricht die ^Methode, sie ist fast gleich. Und seine eigenen ^Kinder haben öffentlich gesagt, dass sie es glauben. [calm] Dagegen spricht: Er war erst ^achtundzwanzig. Die drei ^Flugbegleiterinnen schlossen ihn nach Fotos aus. Und es gibt Hinweise, dass er am Tag der Tat in ^Las Vegas war.
+@sicht {"n":"THEORIE DREI","t":"Kenneth Christiansen","u":"1926 bis 1994","bg":["halle","leer",{}]}
+[firm] Theorie drei: Kenneth Christiansen.
+@waage {"n":"THEORIE DREI","t":"Kenneth Christiansen","pro":["früher Fallschirmjäger","arbeitete bei derselben Fluglinie"],"con":["kleiner und leichter als beschrieben","keine direkten Beweise"]}
+[serious] Dafür spricht: Er war früher ^Fallschirmjäger und arbeitete ausgerechnet bei ^derselben Fluglinie. [calm] Dagegen spricht: Er war deutlich ^kleiner und leichter, als die Zeugen es beschrieben haben. Und ^direkte Beweise gibt es nicht. Das FBI sah in ihm keinen Hauptverdächtigen.
+@sicht {"n":"THEORIE VIER","t":"Duane Weber","u":"1924 bis 1995","bg":["buero","akten",{}]}
+[firm] Und Theorie vier: Duane Weber.
+@waage {"n":"THEORIE VIER","t":"Duane Weber","pro":["„Ich bin Dan Cooper“, laut seiner Frau"],"con":["Fingerabdrücke passten nicht","DNA passte nicht"]}
+[whispers] Kurz vor seinem Tod soll er zu seiner Frau gesagt haben: ^Ich bin Dan Cooper. So hat sie es erzählt. [serious] Aber seine ^Fingerabdrücke passen nicht zu den Spuren, und seine ^DNA passt auch nicht. Wobei man fairerweise sagen muss: Ob diese Spuren überhaupt von Cooper sind, ist selbst nicht sicher.
+===
+## neu | Der Fallschirm | c
+@zahl {"n":"2016","t":"beendet das FBI die Suche","u":"offiziell ungelöst","bg":["buero","akten",{},5]}
+[calm] Im Juli zweitausendsechzehn hört das FBI auf, aktiv zu ermitteln. Der Fall ist offiziell ^ungelöst. Nur wer Fallschirme oder das Geld findet, soll sich noch melden.
+@3d {"f":"buero","m":"krawatte","o":"Symbolszene","amb":"raum"}
+[mysterious] Schon vorher hatten private Forscher die Krawatte untersucht. Sie fanden winzige Metallteilchen, darunter Titan. Daraus entsteht die Idee, dass er in der Flugzeugindustrie gearbeitet hat. [serious] Eine neue Studie von zweitausendsechsundzwanzig konnte eine besondere Legierung, auf die viele gesetzt hatten, aber nicht bestätigen. Und ob die Teilchen überhaupt von ihm stammen, kann niemand beweisen.
+@3d {"f":"buero","m":"schirm","o":"Symbolszene","amb":"raum"}
+[tense] Und jetzt zu dem Fallschirm vom Anfang. Zweitausendvierundzwanzig zeigt ein YouTuber einen alten Schirm aus dem Besitz der Familie McCoy. Er sagt, das FBI habe ihn zur Untersuchung mitgenommen. Und Ende zweitausendfünfundzwanzig, so berichtet es eine Zeitung aus Wyoming, kommt der Schirm zurück. [whispers] Ohne eine Erklärung.
+@gegen {"t":"Ist der Fall gelöst?","h":["BEHAUPTET WIRD","WAS MAN WEISS"],"a":"Der Schirm beweist: Es war McCoy","b":"Das FBI hat kein Ergebnis veröffentlicht"}
+[serious] Behauptet wird, dieser Schirm beweist, dass es McCoy war. ^Aber das FBI hat dazu kein Ergebnis veröffentlicht. [firm] Der Fall ist nicht gelöst, auch wenn man das manchmal liest.
+@3d {"f":"buero","m":"akten","o":"Symbolszene","amb":"raum"}
+[calm] Außerdem wurden zuletzt hunderte Seiten alter FBI-Akten veröffentlicht. Ein entscheidender Beweis ist nicht dabei.
+===
+## fazit | Was bleibt | b
+@foto {"f":"klappe","c":"Die „Cooper-Klappe“","c2":"sie sperrt die Hecktreppe im Flug","zz":0.1}
+[calm] Eine Sache hat er auf jeden Fall verändert. Flugzeuge dieses Typs bekamen danach eine kleine Klappe, die die Hecktreppe in der Luft sperrt. Sie ist nach ihm benannt.
+@3d {"f":"kabine","m":"frau","o":"Symbolszene","amb":"jet"}
+[warm] In manchen Filmen und Liedern ist er ein Held. Aber neben ihm saß eine junge Frau von zweiundzwanzig Jahren, die nicht wusste, ob sie diesen Abend überlebt. [serious] Und wer er war, ob er unten ankam und wie das Geld in den Sand kam: Das alles weiß bis heute niemand.
+@frage {"t":"Tot im Wald oder entkommen?","u":"Schreib mir deine Meinung"}
+[warm] Bleibst du bei deiner Antwort von vorhin: ^Tot im Wald, oder entkommen? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["flug","weit",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["flug","weit",{}]}

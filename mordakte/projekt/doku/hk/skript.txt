@@ -1,0 +1,195 @@
+## cold | - | c
+@3d {"f":"hof","m":"spur","o":"nach Aussage des Nachbarn","l":"30. MÄRZ 1922","amb":"wind","snd":[["riser",2,0.1,3]]}
+[whispers] Oberbayern, Ende März neunzehnhundertzweiundzwanzig. In der Nacht hat es geschneit. [tense] Am Morgen entdeckt ein Bauer Spuren im frischen Schnee. Sie kommen auf seinen Hof zu und führen bis an das Haus heran.
+@3d {"f":"hof","m":"spurmann","o":"nach Aussage des Nachbarn","amb":"wind","snd":[["heart",1,0.22,6]]}
+[ominous] Er sucht nach der Spur, die wieder wegführt. Er findet keine.
+@3d {"f":"hof","m":"luftnacht","o":"Hof frei nachgebaut","amb":"nacht"}
+[serious] Er erzählt es noch einem Nachbarn. Zur Polizei geht er nicht. [pause] Fünf Tage später findet man auf diesem Hof sechs Tote. Zwei davon sind Kinder.
+@words {"t":["Mehr als","hundert Jahre.","Kein Täter."],"bg":["boden","leer",{}]}
+[mysterious] Das ist über hundert Jahre her. Und bis heute weiß niemand, wer es war.
+@3d {"f":"boden","m":"schritte","o":"Symbolszene","amb":"raum","snd":[["geh",0.3,0.16,8]]}
+[tense] Ein Ermittler hat sich jahrzehntelang mit diesem Fall beschäftigt. Am Ende schrieb er auf, zu welchem Schluss er gekommen ist. Neun Seiten. Nach Medienberichten liegen sie verschlossen in einem Archiv. Warum, dazu kommen wir noch.
+@title {"d":6.5,"a":"HINTERKAIFECK","b":"Spuren, die nicht zurückführten","c":"Der Sechsfachmord vom 31. März 1922","bg":["hof","luftnacht",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Akten und Zeugenaussagen.","Gesichter und Räume sind frei erfunden.","Aussage bleibt Aussage. Vermutung bleibt Vermutung."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen in diesem Video sind ^nachgestellt. ^Gesichter und Räume sind frei erfunden. Über diesen Fall wird viel erzählt, was so nie bewiesen wurde. [firm] Deshalb sage ich dir ^jedes Mal dazu, was in den Akten steht, was jemand nur ausgesagt hat und was reine Vermutung ist.
+## mensch | Die Menschen vom Hof | b
+@karte {"k":"k_bay","von":[11.45,48.42,1.25],"bis":[11.33,48.57,2.5],"pk":[[11.576,48.137,"München"],[11.42,48.766,"Ingolstadt",1],[11.26,48.56,"Schrobenhausen",1],[11.3181,48.5945,"Hinterkaifeck",0,1]]}
+[calm] Der Hof liegt knapp siebzig Kilometer nördlich von ^München, zwischen ^Ingolstadt und ^Schrobenhausen. Er gehört zum kleinen Weiler Gröbern. Die Leute nennen ihn ^Hinterkaifeck, weil er abseits liegt, nah am Wald, nur wenige hundert Meter von den nächsten Nachbarn entfernt.
+@foto {"f":"hof","c":"Der Hof Hinterkaifeck","c2":"aufgenommen am 5. April 1922","zz":0.14}
+[serious] Das ist er wirklich. Dieses Foto entstand am fünften April neunzehnhundertzweiundzwanzig, einen Tag nach dem Fund der Toten. In der Mitte das Wohnhaus, daran der Stall, und rechts, im rechten Winkel, der Stadel, also die Scheune. [ominous] Alles hängt zusammen. Man kann vom Stadel durch den Stall bis in die Küche gehen, ohne einmal ins Freie zu treten. Und auch der Dachboden läuft über das ganze Gebäude. Merk dir das. Es wird noch wichtig.
+@3d {"f":"stube","m":"alter","o":"Symbolszene","amb":"raum"}
+[warm] Auf dem Hof leben fünf Menschen. Andreas Gruber ist dreiundsechzig, seine Frau Cäzilia zweiundsiebzig. Der Hof gehört aber nicht mehr ihnen. Er gehört ihrer Tochter Viktoria.
+@3d {"f":"stube","m":"abend","o":"Symbolszene","amb":"raum"}
+[sad] Viktoria Gabriel ist fünfunddreißig und Kriegerwitwe. Ihr Mann Karl ist im Dezember neunzehnhundertvierzehn in Frankreich gefallen. Vier Wochen nach seinem Tod kam die gemeinsame Tochter zur Welt. Sie heißt Cäzilia wie die Großmutter, alle sagen Cilli, und sie ist sieben Jahre alt. Und dann ist da noch der kleine Josef, zwei Jahre alt.
+@akte {"f":"sterbebild","t":"Sechs Opfer","u":"Sterbebild der Familie, 1922","i":["Andreas Gruber, 63","Cäzilia Gruber, 72","Viktoria Gabriel, 35","Cilli, 7","Josef, 2","Maria Baumgartner, Mitte 40"]}
+[serious] So stehen sie später zusammen auf einem Sterbebild: ^Andreas, ^Cäzilia, ^Viktoria, ^Cilli und ^Josef. ^Maria Baumgartner, die neue Magd. Sie war erst am Tag der Tat angekommen.
+@3d {"f":"hof","m":"luft","o":"Hof frei nachgebaut","amb":"wind"}
+[calm] Der Nachbar Lorenz Schlittenbauer beschreibt die Familie in seiner Vernehmung als fleißig, sparsam und verschlossen. Sie bleiben gern für sich.
+@words {"t":["Mai 1915.","Ein Urteil gegen","Vater und Tochter."]}
+[serious] Und über dieser Familie liegt ein Schatten. Im Mai neunzehnhundertfünfzehn verurteilt das Landgericht Neuburg an der Donau Andreas Gruber zu einem Jahr Zuchthaus und Viktoria zu einem Monat Gefängnis. Es geht um Inzest zwischen Vater und Tochter. [sad] Wie viel davon Zwang war, ist nicht überliefert. Deshalb sollte man über Viktoria auch nicht urteilen.
+@3d {"f":"hof","m":"leer","o":"Symbolszene","amb":"wind"}
+[calm] Um das Kriegsende neunzehnhundertachtzehn hat Viktoria eine Beziehung mit dem verwitweten Nachbarn Schlittenbauer. Als Josef geboren wird, gibt es Streit. Schlittenbauer zeigt Vater und Tochter an, wieder geht es um Inzest. Er zieht zurück, erkennt den Jungen als sein Kind an und belastet die beiden später wieder. Dieses zweite Verfahren endet mit einem Freispruch. [serious] Wer wirklich Josefs Vater war, weiß man bis heute nicht.
+@summary {"a":"Das ist sicher","at":"Eine Familie, die für sich lebt. Ein Streit mit dem Nachbarn.","b":"Das ist nur geschätzt","bt":"Wie viel Geld auf dem Hof lag.","t":""}
+[firm] Halten wir kurz fest: ^Sicher ist, dass die Familie zurückgezogen lebte und dass es mit dem Nachbarn einen alten Streit gab. ^Wie viel Geld auf dem Hof lag, weiß dagegen niemand genau. Der Nachbar sprach von etwa hunderttausend Mark, aber das war nur seine Schätzung.
+===
+## vorher | Schritte über dem Kopf | d
+@3d {"f":"hof","m":"fremder","warm":0,"o":"Symbolszene, Täter unbekannt","amb":"nacht","snd":[["heart",0.5,0.22,7]]}
+[whispers] Die Nacht vom neunundzwanzigsten auf den dreißigsten März. Jemand macht sich am Hof zu schaffen.
+@3d {"f":"hof","m":"spurmann","o":"nach Schlittenbauers Protokoll, 5.4.1922","l":"DONNERSTAG, 30. MÄRZ, GEGEN 11 UHR","amb":"wind"}
+[tense] Am Donnerstagvormittag, gegen elf Uhr, ruft Andreas Gruber seinem Nachbarn auf dem Feld etwas zu. Er erzählt von den Spuren im Schnee. Hin zum Haus, aber keine zurück. Das Schloss am Motorenhaus sei aufgerissen, an einer Tür seien Spuren von Werkzeug. Gestohlen sei nichts.
+@akte {"f":"protokoll","t":"Das Protokoll","u":"Vernehmung Schlittenbauer, 5. April 1922","i":["Spuren führen zum Haus","keine führen zurück","Schloss am Motorenhaus aufgerissen"]}
+[serious] Das ist keine Legende. Es steht in diesem Protokoll, aufgenommen nur sechs Tage später: ^Spuren zum Haus, ^keine zurück, ein ^aufgerissenes Schloss. Viele Erzählungen legen das auf den Tag der Tat. Nach dem Protokoll war es der Tag davor.
+@3d {"f":"boden","m":"lager","o":"Symbolszene","amb":"raum","snd":[["geh",1,0.14,7]]}
+[whispers] Und es gibt noch mehr. Ein anderer Nachbar sagt aus, Gruber habe nachts Schritte auf dem Dachboden gehört. Er sei mit Licht hinaufgegangen und habe niemanden gefunden. Hilfe habe er abgelehnt.
+@3d {"f":"hof","m":"dach","o":"Symbolszene","amb":"nacht"}
+[mysterious] Dazu kommt ein fehlender Hausschlüssel. Und eine fremde Zeitung aus München, die niemand bestellt hatte. [serious] Aber Vorsicht: Der Schlüssel fehlt je nach Aussage seit einem, seit zwei oder seit fünf Tagen. Und von der Zeitung erzählt nur der Postbote, dreißig Jahre später.
+@gegen {"t":"Warum ging die frühere Magd?","h":["AUSSAGE 1922","AUSSAGE 1952"],"a":"Belästigung und Drohungen","b":"Geräusche und Spuk in der Nacht","q":"Kreszenz Rieger, frühere Magd"}
+[calm] Bestimmt hast du auch schon gehört, dass die frühere Magd gekündigt hat, weil es auf dem Hof spukte. Gleich nach der Tat, neunzehnhundertzweiundzwanzig, erzählt sie aber von ^Belästigung und Drohungen durch einen Mann aus der Gegend. Der ^Spuk taucht erst dreißig Jahre später in ihrer Aussage auf.
+@3d {"f":"hof","m":"leer","o":"Symbolszene","amb":"wind"}
+[serious] Und da ist noch das Geld in der Kirche. Der Pfarrer von Waidhofen soll in seinem Beichtstuhl siebenhundert Goldmark gefunden haben, und Viktoria soll sie dort hingelegt haben. Wollte sie etwas in Sicherheit bringen? [calm] Auch diese Geschichte gibt es in mehreren Fassungen, und das genaue Datum kennt niemand.
+@words {"t":["Warum geht er","nicht zur Polizei?"],"bg":["hof","leer",{}]}
+[tense] Sicher ist: Andreas Gruber erzählt anderen davon. Und trotzdem holt er keine Hilfe. Warum, ist nicht überliefert.
+## tag | Der letzte Tag | c
+@3d {"f":"hof","m":"ankunft","o":"nach Angaben der Schwester","l":"FREITAG, 31. MÄRZ 1922","amb":"wind"}
+[calm, ominous] Freitag, der einunddreißigste März neunzehnhundertzweiundzwanzig. Es ist nasskalt. Zwei Frauen laufen auf den Hof zu. Eine von ihnen ist Maria Baumgartner, Mitte vierzig, mit einem Rucksack. Sie soll hier heute als Magd anfangen. Ihre Schwester hat sie begleitet.
+@3d {"f":"hof","m":"abschied","o":"nach Angaben der Schwester","amb":"wind"}
+[sad] Die Schwester bleibt nur kurz. Dann verabschiedet sie sich und geht allein zurück. Sie ist, soweit man weiß, die Letzte, die mit den Menschen auf diesem Hof gesprochen hat und davon erzählen konnte.
+@zeit {"t":"Freitag, 31. März 1922","i":[["Nachmittag","Maria kommt mit ihrer Schwester an"],["kurz danach","Die Schwester geht wieder"],["18:42","Die Sonne geht unter"],["Abend","Vermutlich die Tat"]],"bg":["hof","leer",{}]}
+[serious] Am ^Nachmittag kommt Maria an. ^Kurz danach geht die Schwester. Um ^achtzehn Uhr zweiundvierzig geht die Sonne unter. Und ^irgendwann danach, vermutlich noch an diesem Abend, geschieht die Tat.
+@3d {"f":"hof","m":"luftnacht","warm":1,"o":"Symbolszene","amb":"nacht","snd":[["heart",2,0.2,8]]}
+[whispers] Genauer weiß man es nicht. Die Quellen nennen Zeiten zwischen neunzehn und dreiundzwanzig Uhr. Cilli und ihr Großvater trugen schon Nachtwäsche, die Frauen waren noch angezogen. Und Marias Rucksack war noch gepackt.
+@3d {"f":"hof","m":"licht","o":"Symbolszene","amb":"nacht","snd":[["boomtail",[0],0.5]]}
+[ominous] Was dann passiert, hat niemand überlebt, der davon berichten könnte. In diesem Haus geht für sechs Menschen das ^Licht aus.
+@3d {"f":"stube","m":"dunkel","herd":1,"o":"Symbolszene","amb":"raum"}
+[serious] Vier von ihnen sterben im Stadel: Andreas, Cäzilia, Viktoria und Cilli. Maria stirbt in ihrer Kammer, der kleine Josef in seinem Kinderwagen. Alle durch Schläge mit einem Werkzeug. [sad] Mehr muss man darüber nicht erzählen.
+@words {"t":["Einzeln in den","Stadel gelockt?","Nur eine Theorie."],"bg":["hof","tor",{}]}
+[calm] Oft heißt es, sie seien nacheinander in den Stadel gelockt worden. Das klingt logisch, wenn man sieht, wo sie lagen. Aber gesehen hat es niemand. Es ist eine Rekonstruktion.
+===
+## tage | Vier Tage Stille | d
+@3d {"f":"hof","m":"rauch","o":"Symbolszene","l":"SAMSTAG, 1. APRIL","amb":"wind"}
+[tense] Und jetzt kommt der Teil, der diesen Fall so unheimlich macht. Denn vier Tage lang merkt niemand etwas.
+@3d {"f":"hof","m":"zwei","o":"in der Gegend, nicht am Hof","l":"SAMSTAG, 1. APRIL, GEGEN 3 UHR NACHTS","amb":"nacht","snd":[["heart",1,0.22,8]]}
+[whispers] Schon in der Nacht zum Samstag, gegen drei Uhr, will ein Mann namens Simon Reißländer auf dem Heimweg zwei Gestalten an einem Waldrand gesehen haben. Nicht am Hof, sondern in der Gegend von Brunnen, einige Kilometer entfernt. So sagt er es gut eine Woche später aus. [calm] Wer das war und ob es mit der Tat zu tun hatte, blieb offen.
+@3d {"f":"hof","m":"klopfen","o":"nach Aussage der Händler, 5.4.1922","amb":"wind","snd":[["door",1.5,0.3],["thud",4,0.3],["thud",4.5,0.3],["thud",5,0.3]]}
+[calm] Samstagmittag. Zwei Kaffeehändler kommen auf den Hof. Sie klopfen, sie schauen durch die Fenster. Niemand macht auf. Alles ist verschlossen, nur das Tor zum Motorenhaus steht offen. Sie wundern sich, erzählen es im Dorf und ziehen weiter.
+@words {"t":["Cilli fehlt","in der Schule."]}
+[sad] An diesem Samstag bleibt in der Schule ein Platz leer. Cilli kommt nicht.
+@3d {"f":"hof","m":"ofen","o":"nur aus zweiter Hand überliefert","l":"SAMSTAG, SPÄT AM ABEND","amb":"nacht","snd":[["heart",1,0.25,9],["riser",[0,-2],0.1,3]]}
+[whispers] Am späten Samstagabend geht ein Mann namens Michael Plöckl am Hof vorbei. Er soll gesehen haben, dass im Backofen Feuer brennt. Dann sei jemand auf ihn zugekommen und habe ihn mit einer ^Lampe geblendet. Er sei weggelaufen.
+@3d {"f":"hof","m":"fremdersteht","warm":0,"o":"Symbolszene, Täter unbekannt","amb":"nacht"}
+[serious] Wenn das stimmt, dann war einen Tag nach der Tat jemand auf dem Hof. Aber Plöckls eigene Aussage ist verloren gegangen. Wir kennen sie nur aus Berichten anderer.
+@zeit {"t":"Niemand schaut nach","i":[["Sa, 1. April","Händler klopfen vergeblich"],["So, 2. April","Die Familie fehlt in der Kirche"],["Mo, 3. April","Der Postbote sieht niemanden"],["Di, 4. April","Ein Monteur kommt auf den Hof"]],"bg":["hof","leer",{}]}
+[calm] Am ^Samstag klopfen die Händler vergeblich. Am ^Sonntag fehlt die ganze Familie im Gottesdienst. Am ^Montag trifft der Postbote niemanden an. Und am ^Dienstag kommt ein Mann, der mehrere Stunden allein auf diesem Hof verbringt.
+@3d {"f":"schuppen","m":"monteur","o":"nach Hofners Aussage von 1925","l":"DIENSTAG, 4. APRIL, VORMITTAG","amb":"raum","snd":[["tick",3,0.2],["tick",5,0.2],["tick",8,0.2]]}
+[tense] Der Monteur Albert Hofner soll den Motor reparieren. Er kommt mit dem Fahrrad, wartet ungefähr eine Stunde und macht sich dann einfach an die Arbeit. Viereinhalb Stunden lang. Er hört die Tiere. Er hört einen Hund. Menschen sieht er keine.
+@3d {"f":"hof","m":"hund","o":"nach Hofners Aussage von 1925","amb":"wind","snd":[["door",1,0.35]]}
+[ominous] Als er fertig ist, so sagt er später, ist der Hund plötzlich vor der Haustür angebunden. Vorher habe er ihn nur aus dem Haus gehört. Und das Tor zum Stadel steht offen. Ob es vorher schon offen war, ist nicht sicher.
+@frage {"t":"War noch jemand da?","u":"Schreib es in die Kommentare"}
+[mysterious] Wenn seine Erinnerung stimmt, dann war außer ihm noch jemand auf dem Hof. Was meinst du: War ^jemand da? Oder hat er sich geirrt? ^Schreib es in die Kommentare.
+@zahl {"n":"3 Jahre","t":"bis der Monteur förmlich vernommen wird","u":"Aussage vom 15. Mai 1925","bg":["amt","akten",{}]}
+[serious] Eins muss man dazu wissen: Förmlich befragt wird Hofner erst ^drei Jahre später. So lange hat sich offenbar niemand richtig für diesen Zeugen interessiert.
+===
+## fund | Der Fund | c
+@3d {"f":"hof","m":"suche","o":"nach Schlittenbauers Protokoll, 5.4.1922","l":"DIENSTAG, 4. APRIL, GEGEN 17 UHR","amb":"wind"}
+[tense] Der Monteur sagt im Weiler Bescheid. Schlittenbauer schickt zuerst zwei Jungen hinüber. Sie sehen niemanden, hören aber das Vieh. Gegen siebzehn Uhr gehen drei Männer los: Lorenz Schlittenbauer, Michael Pöll und Jakob Sigl.
+@3d {"f":"hof","m":"tor","o":"nach Schlittenbauers Protokoll","amb":"wind","snd":[["thud",1.2,0.4],["door",2,0.4]]}
+[tense] Die Türen sind verschlossen. Nur das Motorenhaus ist offen. Von dort kommen sie an das Stadeltor. Es ist von innen mit einer Stange verriegelt. Sie reißen es auf.
+@words {"t":["„Da ist ja","ein Fuß.“"],"z0":1,"snd":[["boomtail",0.6,0.4]]}
+[whispers] Drinnen ist es fast dunkel. Schlittenbauer stolpert im Heu. Und Pöll sagt: [shocked] „Da ist ja ein Fuß.“
+@3d {"f":"stube","m":"leer","o":"Symbolszene","amb":"raum"}
+[sad] Unter dem Heu liegen vier Tote. Schlittenbauer sucht nach dem kleinen Josef, den er als seinen Sohn anerkannt hat. Er geht allein weiter, durch den Stall bis ins Wohnhaus, und öffnet den anderen die Tür von innen. Dort finden sie auch Josef und Maria.
+@3d {"f":"hof","m":"luft","o":"Hof frei nachgebaut","amb":"wind"}
+[serious] Dieser Gang allein durch das Haus wird Schlittenbauer sein Leben lang verfolgen. Dazu kommen wir gleich.
+@akte {"f":"meldung","t":"18:15 Uhr","u":"Vormerkung der Polizei München, 4. April 1922","i":["Meldung aus Waidhofen","Gendarmerie sichert den Hof","Kripo fährt am Abend los"]}
+[calm] Um ^achtzehn Uhr fünfzehn geht die Meldung bei der Polizei in München ein. Das hier ist der Eintrag von damals. Zuerst ist die ^Gendarmerie aus Hohenwart da. Am späten Abend fährt die ^Münchner Mordkommission mit dem Auto los.
+@3d {"f":"hof","m":"kripo","o":"nach Polizeibericht","l":"MITTWOCH, 5. APRIL, GEGEN 6 UHR","amb":"wind"}
+[serious] Am Mittwochmorgen gegen sechs Uhr steht Kriminaloberinspektor Georg Reingruber auf dem Hof. Ein Fotograf baut seine Kamera auf. Aber da ist schon viel verloren.
+@liste {"t":"Was am Tatort schiefging","i":["Schaulustige am Tatort","Tote und Gegenstände wurden bewegt","keine brauchbaren Fingerabdrücke","Spürhunde finden nichts","die Tatwaffe wird übersehen"],"bg":["hof","leer",{}]}
+[firm] ^Schaulustige waren schon am Tatort. ^Tote und Gegenstände wurden bewegt. Verwertbare ^Fingerabdrücke gibt es nicht. Die ^Spürhunde finden nach Regen und Schnee keine Fährte. Und die ^Tatwaffe, die noch im Haus liegt, übersehen sie.
+@3d {"f":"amt","m":"steht","o":"Symbolszene","amb":"raum"}
+[calm] Am sechsten und siebten April werden die Toten auf dem Hof untersucht, im Freien. Die Köpfe der Toten werden für die Ermittlungen zurückbehalten. Sogar Hellseherinnen sollen damals helfen. [sad] Am achten April werden die sechs in Waidhofen beerdigt, in einem gemeinsamen Grab. Tausende Menschen kommen.
+@akte {"f":"plakat","t":"100.000 Mark","u":"8. April 1922, Altersangaben darauf teils falsch","i":["Belohnung für die Ergreifung der Täter","verurteilt wird nie jemand"],"z0":1}
+[serious] Am selben Tag setzen die Behörden eine Belohnung aus: ^hunderttausend Mark. So sieht das Plakat aus. Verurteilt wird trotzdem ^nie jemand.
+@summary {"a":"Das wissen wir","at":"Vier im Stadel, zwei im Haus. Vier Tage unentdeckt.","b":"Das wissen wir nicht","bt":"Die genaue Uhrzeit. Und ob der Täter geblieben ist."}
+[firm] Halten wir fest. ^Sicher ist: Vier Menschen lagen im Stadel, zwei im Haus, und fast vier Tage lang hat niemand etwas bemerkt. ^Nicht sicher sind die genaue Uhrzeit und ob der Täter danach noch auf dem Hof war.
+===
+## ung | Fünf Dinge, die nicht passen | a
+@punkt {"n":1,"t":"Die Spuren","i":["Sie führten zum Haus","Keine führte zurück"],"bg":["hof","spur",{}]}
+[mysterious] Erstens, die Spuren. Sie ^führten zum Haus, und Gruber fand ^keine, die zurückführte. War da schon jemand im Gebäude? Oben auf dem Dachboden, über den Köpfen der Familie? [serious] Das ist möglich. Bewiesen ist es nicht.
+@3d {"f":"boden","m":"lager","o":"Symbolszene","amb":"raum"}
+[calm] Die Ermittler finden dort oben tatsächlich Mulden im Heu, als hätte jemand gelegen. Und verschobene Dachziegel. Manche glauben, das war ein Beobachtungsposten. Aber auch das ist eine Vermutung.
+@punkt {"n":2,"t":"Die Tiere","i":["Das Vieh wirkte nicht verhungert","aber es war schwach und durstig"],"bg":["hof","rauch",{"n":1}]}
+[tense] Zweitens, die Tiere. Viele erzählen, der Mörder habe tagelang auf dem Hof gelebt, gegessen und das Vieh gefüttert. Dafür spricht: Das Vieh ^wirkte nicht verhungert. Dagegen spricht: Es war ^schwach und trank gierig. Ein Bericht von neunzehnhundertachtundvierzig sagt klar, dass echte Beweise fehlen.
+@punkt {"n":3,"t":"Das Geld","i":["Gold- und Silbermünzen lagen noch da","das Papiergeld war wohl weg"],"bg":["stube","leer",{}]}
+[serious] Drittens, das Geld. ^Gold- und Silbermünzen lagen noch im Haus, auch Wertpapiere. Aber eine Brieftasche war leer, das ^Papiergeld fehlte wahrscheinlich. War es also Raub? Oder sollte es nur so aussehen?
+@punkt {"n":4,"t":"Der Kalender","i":["Abgerissen bis zum 1. April","Wer hat das Blatt entfernt?"],"bg":["stube","dunkel",{}]}
+[whispers] Viertens, der Kalender. In der Küche hing ein Abreißkalender, und er soll den ^ersten April gezeigt haben. Den Tag nach der Tat. [mysterious] ^Wer das Blatt abgerissen hat und wann, weiß niemand.
+@punkt {"n":5,"t":"Das Versteck","i":["Die Waffe blieb im Haus","fast elf Monate lang unentdeckt"],"bg":["schuppen","brett",{}]}
+[tense] Fünftens, das Versteck. Im Februar neunzehnhundertdreiundzwanzig wird der Hof abgerissen. Und da taucht sie auf, versteckt in einem Zwischenboden ^oben im Haus, unter den Dielen: eine Reuthaue, eine schwere Hacke für die Feldarbeit. ^Fast elf Monate lang hatte sie dort niemand gesehen.
+@foto {"f":"haue","c":"Reuthaue","c2":"Ausstellungsstück, nicht die echte Tatwaffe","bw":1300}
+[calm] So ein Werkzeug sah ungefähr so aus. Das hier ist ein Ausstellungsstück. Die echte Hacke gehörte zum Hof, Andreas Gruber soll sie selbst repariert haben. An ihr fand man Menschenblut. Sie ist heute verschollen, wahrscheinlich im Krieg verbrannt.
+@words {"t":["Wer kannte","dieses Versteck?"],"bg":["schuppen","brett",{}]}
+[mysterious] Wer so ein Versteck findet, hat vielleicht gewusst, wo er suchen muss. Vielleicht hatte er aber auch einfach viel Zeit.
+@summary {"a":"Das wissen wir","at":"Die Waffe kam vom Hof. Und sie blieb dort.","b":"Das wissen wir nicht","bt":"Wer es war. Wie viele es waren."}
+[firm] Was wissen wir also? ^Sechs Menschen wurden mit einem Werkzeug vom eigenen Hof getötet, und die Waffe blieb im Haus. ^Was wir nicht wissen: wer es war und ob es überhaupt nur einer war.
+===
+## mythos | Was nicht stimmt | c
+@words {"t":["Wahr oder","nur gut erzählt?"],"bg":["boden","leer",{}]}
+[mysterious] Bevor wir zu den Verdächtigen kommen, müssen wir aufräumen. Denn über Hinterkaifeck wird seit hundert Jahren erzählt, und jedes Mal wird die Geschichte ein bisschen gruseliger.
+@gegen {"t":"Der Mörder und der Hof","h":["ERZÄHLT WIRD","IN DEN AKTEN"],"a":"Er lebte tagelang dort und fütterte die Tiere","b":"Möglich, aber nie bewiesen"}
+[serious] Der Mörder habe noch ^tagelang auf dem Hof gelebt. Das hast du sicher schon gehört. Möglich ist es, es gibt Aussagen dazu. ^Bewiesen ist es nicht.
+@gegen {"t":"Der Ehemann","h":["ERZÄHLT WIRD","IN DEN AKTEN"],"a":"Karl Gabriels Leiche wurde nie gefunden","b":"Gefallen und beerdigt"}
+[serious] Karl Gabriels Leiche sei nie ^gefunden worden. Ein Schreiben der Münchner Polizei von neunzehnhundertdreiundzwanzig sagt etwas anderes: ^gefallen und beerdigt.
+@gegen {"t":"Die Zeitung am Fenster","h":["ERZÄHLT WIRD","AUSSAGE 1952"],"a":"Die alte Zeitung steckte noch am Fenster","b":"Der Postbote bestritt es"}
+[serious] Am Montag habe noch die alte ^Zeitung am Fenster gesteckt. Der Postbote selbst ^bestreitet das neunzehnhundertzweiundfünfzig.
+@gegen {"t":"Der Roman","h":["TANNÖD","HINTERKAIFECK"],"a":"ein Roman mit erfundenen Figuren","b":"ein echter Fall mit echten Opfern"}
+[calm] Und viele kennen den Fall durch ^Tannöd. Das ist ein Roman. Er erzählt von einem ähnlichen Hof, aber mit veränderten Personen. Was dort steht, ist ^kein Beweis für den echten Fall.
+@3d {"f":"stube","m":"leer","o":"Symbolszene","amb":"raum"}
+[sad] Und je mehr dazu erfunden wird, desto leichter vergisst man, dass hier wirklich eine Familie am Tisch gesessen hat.
+===
+## theo | Die Verdächtigen | b
+@words {"t":["Über 100","Verfahren.","Kein Beweis."],"bg":["amt","wand",{}]}
+[serious] Bis neunzehnhundertdreißig gibt es über hundert Ermittlungsverfahren. Keines führt zu einem Täter. Ich nenne dir jetzt die bekanntesten Namen. [firm] Und bitte denk daran: Keinem dieser Menschen wurde die Tat jemals nachgewiesen. Sie haben Nachfahren, die heute noch leben.
+@sicht {"n":"THEORIE EINS","t":"Der Nachbar","u":"Lorenz Schlittenbauer, Fundzeuge","bg":["amt","verhoer",{}]}
+[firm] Theorie eins: der Nachbar, Lorenz Schlittenbauer.
+@waage {"n":"THEORIE EINS","t":"Der Nachbar","pro":["Streit um Vaterschaft und Geld","ging allein durch das Haus","sprach später an der Ruine"],"con":["suchte das Kind","galt als gutmütig und hilfsbereit","Inspektor: sehr unwahrscheinlich"]}
+[serious] Dafür spricht: Es gab den ^Streit um Vaterschaft und Geld. Er ging am Tag des Fundes ^allein durch das Haus. Und Jahre später traf ihn ein Lehrer ^an der Ruine und berichtete, er habe dort von einem Loch gesprochen, in dem man die Toten habe vergraben wollen. [calm] Dagegen spricht: Er sagte, er habe nach dem ^Kind gesucht, das er als seinen Sohn anerkannt hatte. Ein Bericht nennt ihn harmlos, ^gutmütig und stets hilfsbereit. Und neunzehnhunderteinunddreißig hält ein ^Kriminalinspektor seine Täterschaft für sehr unwahrscheinlich.
+@3d {"f":"hof","m":"leer","o":"Symbolszene","amb":"wind"}
+[sad] Angeklagt wurde Schlittenbauer nie. Trotzdem hielten ihn viele im Ort bis zu seinem Tod neunzehnhunderteinundvierzig für den Mörder. Er wehrte sich dagegen, auch vor Gericht.
+@sicht {"n":"THEORIE ZWEI","t":"Der gefallene Ehemann","u":"Karl Gabriel, gefallen im Dezember 1914"}
+[firm] Theorie zwei klingt wie aus einem Film: der tote Ehemann, der zurückkehrt.
+@waage {"n":"THEORIE ZWEI","t":"Der gefallene Ehemann","pro":["Einzelne wollen ihn gesehen haben"],"con":["Tod steht in den Akten","Kameraden waren dabei"]}
+[mysterious] Dafür sprechen nur Gerüchte. ^Einzelne Zeugen wollten Karl Gabriel später noch lebend getroffen haben. [serious] Dagegen spricht: Sein ^Tod im Dezember neunzehnhundertvierzehn steht in den Akten. Und ^Kameraden, die an diesem Tag dabei waren, haben ihn bestätigt. Diese Theorie ist praktisch widerlegt.
+@sicht {"n":"THEORIE DREI","t":"Raubmörder von außen","u":"die erste Annahme der Polizei","bg":["hof","fremder",{"warm":1}]}
+[firm] Theorie drei: Fremde, die Geld suchten. So dachte die Polizei am Anfang.
+@waage {"n":"THEORIE DREI","t":"Raubmörder von außen","pro":["Einbruchsversuch kurz vorher","leere Brieftasche","Zeit der Not nach dem Krieg"],"con":["Münzen blieben liegen","auch Kinder wurden getötet","Waffe sorgfältig versteckt"]}
+[serious] Dafür spricht der ^Einbruchsversuch, nur zwei Nächte vorher. Dafür spricht die leere ^Brieftasche. Und die ^Not nach dem Krieg, in der viele Banden unterwegs waren. [calm] Dagegen spricht: Die ^Münzen blieben liegen. Auch die ^Kinder mussten sterben. Und die ^Waffe wurde sorgfältig versteckt.
+@liste {"t":"Weitere Namen in den Akten","i":["Anton Gump: 1952 verhaftet, dann entlassen","Josef Bärtl: gesucht, nie gefasst","Brüder Schreyer: hatten ein Alibi","Andreas Gruber selbst: Außenseiterthese"],"bg":["amt","akten",{}]}
+[calm] Und es gibt weitere Namen. Die Brüder ^Gump: Nach einem der beiden wird schon wenige Tage nach der Tat gesucht. Eine Schwester soll die beiden später auf dem Sterbebett beschuldigt haben. Die Ermittler erfahren davon erst rund dreißig Jahre nach der Tat. Einer wird neunzehnhundertzweiundfünfzig verhaftet und nach rund drei Wochen entlassen. Der Bäcker Josef ^Bärtl, aus einer Anstalt entflohen: Er wird mit Plakat gesucht, aber nie gefasst. Die Brüder ^Schreyer: Sie wurden neunzehnhundertzweiundzwanzig verhaftet, hatten aber ein Alibi. Fast fünfzig Jahre später tauchte ein Brief auf, der sie wegen eines Taschenmessers belastete, aber die Schreiberin wusste es nur vom Hörensagen. Und ein Autor glaubt sogar, dass ^Andreas Gruber selbst der Täter war. Dagegen spricht, dass die Waffe versteckt war und er unter den Toten lag.
+@words {"t":["Viele Namen.","Kein Beweis."],"bg":["amt","wand",{}]}
+[firm] Viele Namen. Und zu keinem einzigen gibt es einen Beweis.
+===
+## neu | Der verschlossene Umschlag | d
+@3d {"f":"amt","m":"akten","o":"Symbolszene","amb":"raum"}
+[mysterious] Kommen wir zu dem Mann vom Anfang. Aber der Weg dorthin ist lang, denn dieser Fall verliert mit den Jahren immer mehr von dem, was man bräuchte, um ihn zu lösen.
+@zeit {"t":"Ein Fall löst sich auf","i":[["1923","Der Hof wird abgerissen"],["1944","Akten verbrennen in Augsburg"],["1955","Die Akten werden geschlossen"],["1986","Die letzten Zeugen werden befragt"],["2007","Junge Polizisten prüfen alles neu"]]}
+[serious] ^Neunzehnhundertdreiundzwanzig verschwindet der Hof. ^Neunzehnhundertvierundvierzig verbrennen in Augsburg große Teile der Akten. ^Neunzehnhundertfünfundfünfzig wird der Fall geschlossen. ^Neunzehnhundertsechsundachtzig werden die letzten Zeugen befragt. Und ^zweitausendsieben schauen sich fünfzehn angehende Kommissare aus Fürstenfeldbruck alles noch einmal an.
+@words {"t":["Ein Name.","Sie nennen","ihn nicht."]}
+[tense] Ihr Ergebnis überrascht. Mit letzter Sicherheit könne man den Fall nicht mehr lösen, dafür fehlen die Spuren. Aber sie einigen sich auf einen Hauptverdächtigen. [whispers] Und sie nennen seinen Namen nicht, aus Rücksicht auf die Nachfahren.
+@3d {"f":"amt","m":"wand","o":"Symbolszene","amb":"raum"}
+[serious] Man liest oft, der Fall sei damit gelöst. Das stimmt nicht. Die Leiterin des Projekts hat das Ergebnis Jahre später selbst angezweifelt.
+@zahl {"n":"9 Seiten","t":"verschlossen im Archiv","u":"nach Medienberichten von 2026","bg":["amt","steht",{}]}
+[mysterious] Und dann ist da Konrad Müller, ein Kriminalbeamter, der auch im Ruhestand nicht aufgehört hat. Jahrzehntelang sammelt er alles zu diesem Fall. Zweitausendachtzehn übergibt er dem Bayerischen Polizeimuseum zwölf Ordner. Und nach Medienberichten auch ^neun Seiten mit seiner persönlichen Schlussfolgerung. Verschlossen.
+@3d {"f":"boden","m":"fremder","o":"Symbolszene, Täter unbekannt","amb":"raum"}
+[serious] Steht dort ein Name? Öffentlich legt er sich nicht fest. Und Beweise fehlen bis heute. [calm] Selbst wenn jemand diesen Umschlag öffnet, wäre das also keine Lösung. Es wäre die Meinung eines Mannes, der sehr lange darüber nachgedacht hat.
+## fazit | Was bleibt | a
+@foto {"f":"gedenk","c":"Der Gedenkort heute","c2":"seit März 2025","zz":0.1}
+[sad, low voice] Vom Hof ist nichts mehr übrig. Dort, wo er stand, ist heute Feld. In der Nähe erinnert seit zweitausendfünfundzwanzig ein neuer Gedenkort an die Toten.
+@3d {"f":"hof","m":"heute","o":"Symbolszene","amb":"wind"}
+[sad] An Andreas, Cäzilia, Viktoria und Maria. Und an zwei Kinder, Cilli und Josef, die mit all dem Streit der Erwachsenen nichts zu tun hatten.
+@frage {"t":"Fremder oder Bekannter?","u":"Schreib mir deine Meinung"}
+[warm] Was glaubst du: War es ein ^Fremder oder jemand, der den Hof kannte? ^Schreib es in die Kommentare, und bleib bitte respektvoll.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["hof","heutew",{}]}
+[calm] Wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["hof","heutew",{}]}

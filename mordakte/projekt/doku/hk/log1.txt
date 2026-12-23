@@ -1,0 +1,23 @@
+hk/teile/001.mp4 300 1517ms/Bild
+hk/teile/015.mp4 600 983ms/Bild
+hk/teile/016.mp4 900 927ms/Bild
+hk/teile/021.mp4 1200 804ms/Bild
+hk/teile/022.mp4 1500 669ms/Bild
+hk/teile/023.mp4 1800 739ms/Bild
+hk/teile/026.mp4 2100 650ms/Bild
+hk/teile/027.mp4 2400 619ms/Bild
+hk/teile/029.mp4 2700 661ms/Bild
+hk/teile/034.mp4 3000 715ms/Bild
+hk/teile/037.mp4 3300 761ms/Bild
+hk/teile/040.mp4 3600 750ms/Bild
+hk/teile/043.mp4 3900 776ms/Bild
+hk/teile/046.mp4 4200 824ms/Bild
+hk/teile/053.mp4 4500 806ms/Bild
+hk/teile/054.mp4 4800 831ms/Bild
+hk/teile/060.mp4 5100 820ms/Bild
+hk/teile/062.mp4 5400 811ms/Bild
+hk/teile/066.mp4 5700 828ms/Bild
+hk/teile/082.mp4 6000 792ms/Bild
+hk/teile/096.mp4 6300 784ms/Bild
+hk/teile/119.mp4 6600 789ms/Bild
+FERTIG 1

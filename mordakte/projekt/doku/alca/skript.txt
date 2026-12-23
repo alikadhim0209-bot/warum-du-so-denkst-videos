@@ -1,0 +1,177 @@
+## cold | - | c
+@3d {"f":"zelle","m":"zaehlung","o":"nach Akten des FBI","l":"12. JUNI 1962, KURZ NACH 7 UHR","amb":"raum","snd":[["geh",0.3,0.16,6]]}
+[calm, ominous] Alcatraz, am Morgen des zwölften Juni neunzehnhundertzweiundsechzig. Die Wärter zählen die Gefangenen. In einer Zelle bleibt ein Mann einfach liegen.
+@3d {"f":"zelle","m":"kopf","o":"nach Akten des FBI","amb":"raum","snd":[["boom",[0],0.5],["thud",[0],0.5]]}
+[tense] Ein Wärter ruft. Keine Antwort. Er greift durch die Gitterstäbe nach dem Kissen. [shocked] Da ^rollt der Kopf vom Bett und fällt auf den Boden.
+@foto {"f":"kopf1","c":"Einer der selbst gebauten Köpfe","c2":"FBI, 1962","zz":0.12}
+[whispers] Er ist nicht echt. Das hier ist einer dieser Köpfe, fotografiert vom FBI. Selbst gemacht, bemalt, mit echten Menschenhaaren.
+@3d {"f":"bucht","m":"nacht","o":"Rekonstruktion, niemand hat es gesehen","amb":"see","snd":[["heart",1,0.22,9]]}
+[serious] Drei Männer sind weg. Verschwunden von der Insel, von der angeblich niemand entkommt. Mit einem Floß, das sie aus gestohlenen Regenmänteln gebaut haben.
+@words {"t":["Haben sie","es geschafft?"],"bg":["bucht","weit",{}]}
+[mysterious] Haben sie es geschafft? Seit mehr als sechzig Jahren gibt es darauf keine sichere Antwort.
+@foto {"f":"luft","c":"Alcatraz","c2":"San Francisco, Kalifornien"}
+[tense] Und gerade erst, im Dezember zweitausendsechsundzwanzig, sorgt eine alte Postkarte für neue Schlagzeilen. Was da wirklich dran ist, schauen wir uns am Ende genau an.
+@title {"d":6.5,"a":"ALCATRAZ","b":"Drei Männer verschwinden","c":"Die Flucht vom 11. Juni 1962","bg":["bucht","weit",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Akten und Zeugenaussagen.","Gesichter sind frei erfunden.","Vieles weiß man nur von einem einzigen Zeugen."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, nach Akten und Zeugenaussagen. Die ^Gesichter sind frei erfunden, die echten Fotos zeige ich dir extra. Und vieles aus dieser Nacht weiß man nur von ^einem einzigen Mann. Ob er immer die Wahrheit gesagt hat, ist eine andere Frage.
+## mensch | Die Insel und vier Männer | b
+@karte {"k":"k_bay","von":[-122.42,37.80,1.0],"bis":[-122.425,37.835,2.7],"pk":[[-122.4230,37.8267,"Alcatraz",0,1],[-122.416,37.799,"San Francisco"],[-122.432,37.862,"Angel Island",1],[-122.4783,37.8199,"Golden Gate Bridge",1]]}
+[calm] ^Alcatraz ist ein Felsen in der Bucht von ^San Francisco. Bis zur Stadt sind es ungefähr zwei Kilometer, bis nach ^Angel Island im Norden etwas mehr. Im Westen liegt die ^Golden Gate Bridge, und dahinter nur noch der offene Pazifik.
+@foto {"f":"insel62","c":"Alcatraz im März 1962","c2":"drei Monate vor der Flucht","zz":0.12}
+[serious] Dieses Farbfoto ist echt. Es entstand im März neunzehnhundertzweiundsechzig, nur drei Monate vor der Flucht. Seit neunzehnhundertvierunddreißig ist die Insel ein Bundesgefängnis, für Männer, die anderswo zu oft Ärger gemacht haben oder ausgebrochen sind.
+@zahl {"n":"10–13 °C","t":"kaltes Wasser, starke Strömung","u":"Haie sind laut Gefängnisbehörde ein Mythos","s":230,"bg":["bucht","weit",{}]}
+[ominous] Was die Männer hier festhält, sind nicht nur die Mauern. Es ist das Wasser. Zehn bis dreizehn Grad ^kalt, mit starker Strömung. Die menschenfressenden Haie, von denen viele erzählen, sind laut der Gefängnisbehörde ein Mythos. Die Kälte ist es nicht.
+@akte {"f":"morris","t":"Frank Morris","u":"35 Jahre, Nr. 1441","i":["aufgewachsen in Heimen","mehrfach ausgebrochen","auf Alcatraz seit Januar 1960"]}
+[calm] Frank Morris ist fünfunddreißig. Er ist in ^Heimen und Pflegefamilien aufgewachsen und saß schon als Jugendlicher ein. Er ist schon ^mehrmals ausgebrochen. In seiner Gefängnisakte soll ein Intelligenzquotient von hundertdreiunddreißig stehen. Seit ^Januar neunzehnhundertsechzig sitzt er auf Alcatraz.
+@akte {"f":"john","t":"John Anglin","u":"32 Jahre, Nr. 1476","i":["aus einer Familie von Erntehelfern","Banküberfall im Januar 1958","mit dabei: sein Bruder Clarence"]}
+[warm] John Anglin ist zweiunddreißig. Er kommt aus einer großen, armen Familie von ^Erntehelfern im Süden der USA. Neunzehnhundertachtundfünfzig ^überfällt er eine Bank in Alabama, nach eigener Aussage mit einer Spielzeugpistole. ^Mit dabei ist sein jüngerer Bruder.
+@akte {"f":"clarence","t":"Clarence Anglin","u":"31 Jahre, Nr. 1485","i":["ein Jahr jünger als John","beide gelten als gute Schwimmer","auf Alcatraz: Zellen nebeneinander"]}
+[calm] Clarence Anglin, einunddreißig. Die ^Brüder kennen sich ihr ganzes Leben. In der Familie erzählt man, dass sie als Kinder sogar im eiskalten Lake Michigan ^geschwommen sind. Auf Alcatraz bekommen sie ^Zellen direkt nebeneinander.
+@3d {"f":"zelle","m":"sitzt","o":"Symbolszene","amb":"raum"}
+[serious] Und dann ist da der vierte Mann: Allen West, dreiunddreißig, wegen Autodiebstahls verurteilt. Seine Zelle liegt neben der von Morris. West wird der Einzige sein, der diese Geschichte später erzählen kann. Denn er kommt nicht mit.
+@summary {"a":"Das ist sicher","at":"Vier Männer, deren Zellen paarweise nebeneinander liegen.","b":"Das ist umstritten","bt":"Wer der Kopf der Gruppe war."}
+[firm] ^Sicher ist: Vier Männer, je zwei Zellen nebeneinander, alle mit Erfahrung im Ausbrechen. ^Umstritten ist, wer den Plan hatte. West sagte: er selbst. Die meisten Beamten glaubten: Morris.
+===
+## vorher | Die Insel ohne Ausweg | a
+@foto {"f":"luft34","c":"Alcatraz aus der Luft","c2":"1934, das Jahr der Eröffnung als Bundesgefängnis"}
+[calm] Um zu verstehen, warum diese Flucht so berühmt ist, muss man wissen, was vorher war. Denn versucht haben es andere auch.
+@zahl {"n":"14","t":"Fluchtversuche in 29 Jahren","u":"34 Männer, zwei davon versuchten es zweimal","bg":["bucht","weit",{}]}
+[serious] In neunundzwanzig Jahren gab es ^vierzehn Fluchtversuche. Vierunddreißig Männer waren daran beteiligt, zwei davon sogar zweimal. Die meisten wurden gefasst. Sechs wurden erschossen, und mindestens zwei sind ertrunken.
+@zeit {"t":"Vor 1962","i":[["1936","Joseph Bowers wird am Zaun erschossen"],["1937","Cole und Roe verschwinden im Nebel"],["1946","Die Schlacht von Alcatraz: fünf Tote"],["1958","Aaron Burgett ertrinkt"]],"bg":["bucht","leer",{}]}
+[ominous] ^Neunzehnhundertsechsunddreißig klettert Joseph Bowers auf einen Zaun und wird erschossen. ^Neunzehnhundertsiebenunddreißig verschwinden Theodore Cole und Ralph Roe an einem Nebeltag im Wasser. Man findet sie nie. ^Neunzehnhundertsechsundvierzig nehmen Häftlinge Wärter als Geiseln, und am Ende sind fünf Menschen tot. Und ^neunzehnhundertachtundfünfzig springt Aaron Burgett ins Wasser. Seine Leiche wird dreizehn Tage später nahe der Insel gefunden.
+@words {"t":["Die drei von 1962","waren nicht","die ersten."],"bg":["bucht","leer",{}]}
+[firm] Es stimmt also nicht, dass vor den drei Männern noch nie jemand spurlos verschwunden ist. Aber niemand hat sich so lange und so genau vorbereitet wie sie.
+@foto {"f":"waerter","c":"Wärter auf Alcatraz","c2":"Archivfoto, genaues Jahr unbekannt","bw":1300}
+[calm] Der Alltag ist auf die Minute geplant. Aufstehen, zählen, essen, arbeiten, zählen. Jeder Mann hat eine eigene Zelle, ungefähr anderthalb mal zweisiebzig Meter. Ein Bett, ein kleiner Tisch, ein Waschbecken, eine Toilette.
+@3d {"f":"zelle","m":"sitzt","o":"Symbolszene","amb":"raum"}
+[whispers] Ehemalige Gefangene haben später erzählt, dass man bei gutem Wind sogar die Silvesterfeiern drüben in der Stadt hören konnte. San Francisco liegt so nah, dass man die Lichter sieht. Nah, und trotzdem unerreichbar.
+===
+## plan | Der Plan | d
+@3d {"f":"zelle","m":"gitter","o":"Rekonstruktion","l":"AB DEZEMBER 1961","amb":"raum"}
+[mysterious] Nach Darstellung des FBI beginnt alles im Dezember neunzehnhunderteinundsechzig. Einer der Männer findet alte Sägeblätter. Und sie entdecken eine Schwachstelle, unten an der Rückwand jeder Zelle, unter dem Waschbecken: ein kleines Lüftungsgitter.
+@3d {"f":"zelle","m":"loeffel","o":"Rekonstruktion","amb":"raum","snd":[["tick",1,0.2],["tick",1.6,0.2],["tick",2.3,0.2],["tick",3.1,0.2],["tick",4,0.2],["tick",5,0.2]]}
+[whispers] Der Beton ist alt und vom Salzwasser mürbe. Also fangen sie an zu kratzen. Mit Löffeln, mit Sägeblättern und mit selbst gebauten Bohrern. Ein Loch neben dem anderen, Abend für Abend, bis sich das Wandstück herausnehmen lässt.
+@foto {"f":"loch","c":"Die Öffnung unter dem Waschbecken","c2":"so sieht sie heute im Museum aus"}
+[serious] So sieht so eine Öffnung heute aus. Kaum größer als ein Blatt Papier. Und da musste ein erwachsener Mann durch.
+@punkt {"n":1,"von":4,"t":"Der Lärm","i":["Bohrer aus einem Staubsaugermotor","aber: zu laut und kaum brauchbar"],"bg":["zelle","loeffel",{}]}
+[tense] Problem eins: der Lärm. West repariert im Gefängnis Staubsauger, und aus einem ^Motor bauen sie sich einen Bohrer. In vielen Filmen ist das die Wunderwaffe. In Wahrheit war er ^zu laut und half kaum. Gearbeitet wurde meist mit der Hand, auch während der Musikstunde, wenn die Akkordeons im ganzen Block zu hören waren.
+@punkt {"n":2,"von":4,"t":"Die Tarnung","i":["falsche Gitter aus bemaltem Karton","hinter Koffern versteckt"],"z0":1,"fb":"gitter"}
+[calm] Problem zwei: das Loch. Sie malen sich ^falsche Gitter aus Karton, in genau der blassgrünen Farbe der Wand. Dieses hier ist erhalten. ^Davor stellen sie, was gerade in der Zelle steht.
+@3d {"f":"gang","m":"schieben","o":"Rekonstruktion","amb":"raum","snd":[["thud",2,0.15],["thud",5,0.15]]}
+[whispers] Hinter der Wand liegt ein Versorgungsgang, nicht einmal einen Meter breit, voller Rohre. Hier patrouilliert niemand. Und an den Rohren kann man nach oben klettern, drei Etagen hoch.
+@foto {"f":"gang","c":"Der Versorgungsgang","c2":"mit zwei der aufgebrochenen Öffnungen"}
+[serious] Das ist dieser Gang wirklich. Unten siehst du die Löcher, durch die sie gekrochen sind.
+@3d {"f":"werk","m":"naehen","o":"Rekonstruktion","l":"FRÜHJAHR 1962","amb":"raum"}
+[tense] Ganz oben, auf dem Dach des Zellenblocks, direkt unter der Gefängnisdecke, richten sie sich eine Werkstatt ein. Verdeckt hinter Tüchern. Unter ihnen laufen die Wärter ihre Runden, und über deren Köpfen wird genäht.
+@punkt {"n":3,"von":4,"t":"Das Wasser","i":["mehr als 50 gestohlene Regenmäntel","Floß: 1,80 mal 4,30 Meter"],"bg":["werk","naht",{}]}
+[mysterious] Problem drei: das Wasser. Sie sammeln und stehlen mehr als ^fünfzig Regenmäntel. Daraus nähen und kleben sie Schwimmwesten und ein ^Floß, ungefähr so lang wie ein Auto. Die Nähte dichten sie an heißen Dampfrohren ab. Zum Aufpumpen bauen sie eine kleine Ziehharmonika um.
+@punkt {"n":4,"von":4,"t":"Die Zählung","i":["mehr als ein Dutzend Mal am Tag","auch nachts wird kontrolliert"],"bg":["zelle","zaehlung",{}]}
+[tense] Und Problem vier: die Zählung. Die Gefangenen werden mehr als ein ^Dutzend Mal am Tag gezählt, und auch ^nachts schaut jemand in die Zellen. Wer fehlt, wird sofort gesucht.
+@foto {"f":"koepfe","c":"Vier Köpfe","c2":"FBI, 1962","bw":1500}
+[ominous] Deshalb bauen sie diese Köpfe. Aus Gips oder einer Masse aus Seife, Papier und Zement, da sind sich die Quellen nicht einig. Die Haare sind echt, vom Boden der Gefängnisfriseure. [whispers] Es sind vier Köpfe. Einer für jeden. Auch für West.
+@3d {"f":"zelle","m":"attrappe","o":"Rekonstruktion","amb":"raum"}
+[serious] Im Halbdunkel, unter einer Decke, sieht das aus wie ein schlafender Mann. Und genau das muss es, nur für ein paar Stunden.
+@frage {"t":"Hättest du dich getraut?","u":"Schreib es in die Kommentare"}
+[mysterious] Kaltes Wasser, eine starke Strömung, ein Boot aus Regenmänteln. Mal ehrlich: ^Hättest du dich getraut? ^Schreib es in die Kommentare.
+===
+## nacht | Die Nacht | c
+@zeit {"t":"Montag, 11. Juni 1962","i":[["20:32","Die Sonne geht unter"],["ca. 21:30","Das Licht geht aus"],["21:37","West sieht Morris zum letzten Mal"],["unbekannt","Das Floß legt ab"]],"bg":["dach","leer",{}]}
+[calm, ominous] Montag, der elfte Juni neunzehnhundertzweiundsechzig. Um ^zwanzig Uhr zweiunddreißig geht die Sonne unter. Gegen ^halb zehn geht im Zellenblock das Licht aus. Um ^einundzwanzig Uhr siebenunddreißig sieht West seinen Nachbarn Morris zum letzten Mal. Und ^wann das Floß ablegt, weiß niemand.
+@3d {"f":"zelle","m":"attrappe","o":"nach Aussage von Allen West","amb":"raum","snd":[["heart",0.5,0.2,8]]}
+[whispers] Morris bringt die Köpfe herunter und sagt: Heute Nacht geht es los. So erzählt es West.
+@3d {"f":"zelle","m":"west","o":"nach Aussage von Allen West","l":"21:37 UHR","amb":"raum","snd":[["tick",3,0.2],["tick",3.6,0.2],["tick",4.3,0.2]]}
+[tense] Die drei kriechen durch ihre Öffnungen. Aber West kommt nicht durch. Sein Loch ist zu eng. Morris hilft ihm noch, dann geht er weg, um einen der Brüder zu holen. [sad] Er kommt nicht wieder.
+@words {"t":["Warum blieb","West zurück?"],"bg":["zelle","west",{}]}
+[serious] Warum? Einmal heißt es, er habe das Loch mit Zement ausgebessert, und der sei hart geworden. Ein anderes Mal, er sei einfach nicht fertig geworden. Manche Beamte vermuteten, er habe Angst bekommen. Das ist aber nur eine Vermutung.
+@3d {"f":"gang","m":"klettern","o":"Rekonstruktion","amb":"raum","snd":[["thud",1,0.15],["thud",2,0.15],["thud",3.2,0.15]]}
+[tense] Die anderen drei klettern im Gang nach oben, vorbei an ihrer Werkstatt, bis zu einem Lüftungsschacht im Dach. Die Bolzen hatten sie vorher gelöst und durch Attrappen aus Seife ersetzt.
+@3d {"f":"dach","m":"laufen","o":"Rekonstruktion","amb":"wind","snd":[["heart",0.5,0.25,9]]}
+[whispers] Dann stehen sie draußen. Der Mond ist in dieser Nacht mehr als halb voll, im Süden liegt San Francisco. Ob der Himmel klar war, weiß man nicht. Geduckt laufen sie über das Dach, mit dem Floß, den Westen und den Paddeln.
+@foto {"f":"insel_n","c":"Der Norden der Insel","c2":"mit dem Wasserturm","zz":0.12}
+[serious] An einem großen Rohr rutschen sie an der Außenwand nach unten, ungefähr fünfzehn Meter tief. Dann über den Zaun und den steilen Hang hinunter, zum Ufer im Nordosten. Diese Stelle konnten die Wachtürme schlecht einsehen.
+@3d {"f":"ufer","m":"pumpen","o":"so war es laut West geplant","amb":"see","snd":[["heart",2,0.22,9]]}
+[tense] Hier, zwischen den Felsen, pumpen sie das Floß auf. So war es jedenfalls geplant, sagt West. Gesehen hat es niemand.
+@3d {"f":"bucht","m":"ablegen","o":"Rekonstruktion, niemand hat es gesehen","amb":"see"}
+[ominous] Irgendwann in dieser Nacht schieben sie sich sehr wahrscheinlich hinaus aufs Wasser. Und hier endet, was man über Frank Morris, John Anglin und Clarence Anglin weiß.
+@3d {"f":"dach","m":"west","o":"nach Aussage von Allen West","amb":"wind"}
+[sad] Und West? Er bekommt sein Loch später in der Nacht doch noch auf. Er steigt bis aufs Dach. Aber da ist niemand mehr. Er schaut auf das schwarze Wasser, klettert zurück und legt sich in sein Bett.
+===
+## suche | Die Suche | d
+@3d {"f":"zelle","m":"kopf","o":"nach Akten des FBI","l":"DIENSTAG, 12. JUNI, KURZ NACH 7 UHR","amb":"raum","snd":[["thud",[0],0.5]]}
+[tense] Erst am Morgen, bei der Zählung, fliegt alles auf. Ein ^Kopf fällt auf den Boden, und plötzlich wissen alle Bescheid.
+@foto {"f":"plakat","c":"Gesucht vom FBI","c2":"Fahndungsblatt vom Juni 1962"}
+[serious] Es beginnt eine der größten Suchaktionen dieser Zeit. FBI, Küstenwache, Armee und Polizei. Mit Booten, aus der Luft und zu Fuß auf Angel Island. Ungefähr zehn Tage lang.
+@karte {"k":"k_bay","von":[-122.45,37.835,2.2],"bis":[-122.47,37.835,2.0],"pk":[[-122.4230,37.8267,"Alcatraz",1,1],[-122.4480,37.8620,"Paddel",1],[-122.4095,37.8335,"Päckchen der Brüder"],[-122.5385,37.8310,"Schwimmweste",0],[-122.4185,37.8205,"zweite Weste"]],"t":"Die Funde im Wasser","u":"Lage ungefähr, Quellen weichen ab"}
+[mysterious] Von ^Alcatraz aus finden sie nur Bruchstücke. Bei Angel Island treibt ein selbst gebautes ^Paddel. Östlich der Insel schwimmen wasserdichte ^Päckchen, darin Fotos und Briefe der Brüder Anglin. Außerhalb der Bucht, an der Küste, liegt eine ^Schwimmweste. Und nicht weit von Alcatraz treibt eine ^zweite.
+@words {"t":["Kein Floß.","Keine Leiche."],"bg":["bucht","leer",{}]}
+[ominous] Was sie nicht finden: das Floß. Und einen Körper.
+@3d {"f":"bucht","m":"fern","o":"Symbolszene","l":"17. JULI 1962","amb":"see"}
+[serious] Fünf Wochen später sieht die Besatzung eines norwegischen Frachters draußen auf dem Pazifik einen Toten treiben. Sie kann ihn nicht bergen und meldet es erst viel später. Ob es einer der drei war, konnte nie geklärt werden.
+@zahl {"n":"17 Jahre","t":"ermittelt das FBI","u":"Akte geschlossen am 31. Dezember 1979","bg":["bucht","leer",{}]}
+[calm] ^Siebzehn Jahre lang ermittelt das FBI. Am einunddreißigsten Dezember neunzehnhundertneunundsiebzig schließt es die Akte und übergibt den Fall an die US Marshals.
+@summary {"a":"Das wissen wir","at":"Sie kamen aus dem Gebäude und sehr wahrscheinlich ins Wasser.","b":"Das wissen wir nicht","bt":"Wann sie ablegten. Wie weit sie kamen. Ob jemand half."}
+[firm] Halten wir fest. ^Sicher ist, sie sind aus dem Gebäude gekommen und sehr wahrscheinlich auch ins Wasser. ^Nicht sicher ist, wann sie ablegten, wie weit sie kamen und ob ihnen jemand geholfen hat.
+===
+## ung | Was nicht zusammenpasst | a
+@punkt {"n":1,"t":"Die Uhrzeit","i":["West: 21:37 Uhr war Morris noch da","Wann das Floß ablegte: unbekannt"],"bg":["dach","leer",{}]}
+[mysterious] Erstens, die Uhrzeit. Oft liest man, um einundzwanzig Uhr siebenunddreißig seien sie losgefahren. Das ist so nicht belegt. Um diese Zeit will West Morris zum ^letzten Mal gesehen haben. ^Wann das Floß ablegte, weiß niemand. Und ausgerechnet diese Uhrzeit könnte über Leben und Tod entschieden haben. Dazu gleich mehr.
+@punkt {"n":2,"t":"Angel Island","i":["Fernschreiben erwähnen ein Floß","gesichert wurde nie eins"],"bg":["bucht","leer",{}]}
+[tense] Zweitens, Angel Island. Jahrzehnte später tauchen alte Fernschreiben auf. Darin ist von einem ^Floß die Rede, das man dort gefunden haben soll, sogar von Fußspuren. Aber der Ermittler, der diese Schreiben kennt, sagt selbst: Ein Floß wurde ^nie gesichert. Es gibt nur diese Meldung.
+@punkt {"n":3,"t":"Der blaue Chevrolet","i":["am 12. Juni als gestohlen gemeldet","ein Zusammenhang ist nie bewiesen"],"bg":["bucht","weit",{}]}
+[serious] Drittens, ein Auto. Am zwölften Juni wird auf der Nordseite der Bucht ein ^blauer Chevrolet als gestohlen gemeldet. Und am nächsten Tag soll jemand drei Männer in so einem Wagen gesehen haben. Ein ^Zusammenhang wurde nie bewiesen.
+@punkt {"n":4,"t":"Das helle Boot","i":["gesehen kurz vor Mitternacht","ohne Licht, vor der Küste"],"bg":["bucht","boot",{}]}
+[whispers] Viertens, ein Boot. Kurz vor Mitternacht will ein Polizist, der gerade frei hat, vor San Francisco ein ^helles Boot ohne Licht gesehen haben. Dann ein Lichtstrahl aufs Wasser, dann fuhr es davon. [serious] Mehr als ^seine Aussage gibt es dazu nicht.
+@punkt {"n":5,"t":"Die Päckchen","i":["Fotos und Adressen der Familie","verloren oder absichtlich weggeworfen?"],"bg":["ufer","leer",{}]}
+[calm] Und fünftens, die Päckchen. Darin waren die wichtigsten ^Erinnerungen und Kontakte der Brüder. Das FBI sagt: So etwas ^wirft man nicht freiwillig weg. Andere sagen: Genau das sollte die Polizei glauben. Aber dafür gibt es keinen Beleg.
+===
+## theo | Drei Theorien | b
+@sicht {"n":"THEORIE EINS","t":"Sie sind ertrunken","u":"davon ging das FBI eher aus","bg":["bucht","leer",{}]}
+[firm] Theorie eins: Sie haben es nicht geschafft.
+@waage {"n":"THEORIE EINS","t":"Sie sind ertrunken","pro":["eiskaltes Wasser, starke Strömung","ihre Sachen trieben in der Bucht","keine glaubhafte Spur danach"],"con":["keine Leiche wurde identifiziert","Tote werden oft gefunden"]}
+[serious] Dafür spricht das ^eiskalte Wasser mit der starken Strömung. Dafür sprechen ihre ^Sachen, die in der Bucht trieben. Und in siebzehn Jahren fand das FBI ^keine glaubhafte Spur eines Überlebenden. [calm] Dagegen spricht: ^Keine Leiche wurde je einem der drei zugeordnet. Und ein Ermittler sagt, von den ^Vermissten in dieser Bucht tauchen die meisten irgendwann wieder auf.
+@sicht {"n":"THEORIE ZWEI","t":"Sie kamen aus eigener Kraft an Land","bg":["bucht","nacht",{}]}
+[firm] Theorie zwei: Sie sind bis ans Ufer gekommen. Und dafür gibt es eine wirklich spannende Berechnung.
+@delft {"t":"Wann mussten sie los?","u":"vereinfacht nach einer Simulation aus Delft, 2014"}
+[mysterious] Zweitausendvierzehn lassen Forscher aus den Niederlanden am Computer viele kleine Boote ablegen, mit den Strömungen genau dieser Nacht. Wer ^vor dreiundzwanzig Uhr startet, wird hinaus auf den Pazifik gezogen. Wer ^gegen halb zwölf startet, hat gute Chancen, am Nordende der Golden Gate Bridge an Land zu kommen. Und wer ^später losfährt, treibt zurück in die Bucht.
+@waage {"n":"THEORIE ZWEI","t":"Aus eigener Kraft an Land","pro":["möglich bei Start gegen 23:30 Uhr","ein Fernsehteam schaffte es 2003","ein Häftling schwamm im Dezember 1962 an Land"],"con":["möglich heißt nicht bewiesen","das Fernsehteam kannte die Strömung"]}
+[serious] Dafür spricht also: Es war ^möglich, wenn sie zur richtigen Zeit losfuhren. Ein ^Fernsehteam hat es zweitausenddrei mit einem ähnlichen Floß geschafft. Und nur ein halbes Jahr nach der Flucht ^schwimmt ein anderer Häftling, John Paul Scott, tatsächlich bis nach San Francisco. Er wird völlig unterkühlt gefunden und sofort gefasst. [calm] Dagegen spricht: ^Möglich heißt nicht bewiesen. Und das ^Fernsehteam kannte die Strömung vorher. Die drei Männer kannten sie vielleicht nicht.
+@sicht {"n":"THEORIE DREI","t":"Jemand hat ihnen geholfen","bg":["bucht","boot",{}]}
+[firm] Theorie drei: Draußen hat jemand gewartet.
+@waage {"n":"THEORIE DREI","t":"Jemand hat ihnen geholfen","pro":["das helle Boot vor Mitternacht","mehrere Männer behaupteten es später"],"con":["die Geständnisse widersprechen sich","kein einziges ist bestätigt"]}
+[mysterious] Dafür spricht das ^helle Boot. Und Jahrzehnte später melden sich ^mehrere Männer, die geholfen haben wollen oder davon wissen. [serious] Aber ihre Geschichten ^widersprechen einander. Einer erzählt von einem Auto Richtung Mexiko, ein anderer davon, dass die drei ermordet wurden. ^Bestätigt wurde nichts davon.
+===
+## neu | Post von einem Toten? | d
+@words {"t":["Ein Brief.","Ein Foto.","Eine Postkarte."]}
+[tense] Und damit sind wir bei den Lebenszeichen. Drei davon musst du kennen.
+@3d {"f":"brief","m":"brief","o":"Symbolszene","amb":"raum"}
+[whispers] Zweitausenddreizehn bekommt die Polizei in San Francisco einen Brief. Angeblich von John Anglin. Alle drei hätten es in jener Nacht geschafft, aber nur knapp. Er sei jetzt dreiundachtzig und schwer krank.
+@liste {"t":"Der Brief im Labor","i":["Handschrift: nicht eindeutig","DNA: nicht eindeutig","Fingerabdrücke: nicht eindeutig","US Marshals: keine brauchbare Spur"],"bg":["brief","brief",{}]}
+[serious] Das FBI untersucht ihn. ^Handschrift, ^DNA, ^Fingerabdrücke: nichts davon ist eindeutig. Die ^Marshals halten den Brief für wertlos.
+@karte {"k":"k_am","von":[-60,5,1.0],"bis":[-52,-14,1.7],"pk":[[-51,-14,"Brasilien",0,1]],"t":"Das Foto von 1975"}
+[mysterious] Dann das Foto. Zwei Männer mit Sonnenbrillen, neunzehnhundertfünfundsiebzig in ^Brasilien. Die Familie Anglin glaubt, dass es die Brüder sind. [serious] Ein Gutachter hält das für sehr wahrscheinlich. Der Gutachter der Marshals sagt dagegen, die Maße passen nicht. Ich zeige dir das Bild nicht, weil die Rechte bei der Familie liegen.
+@3d {"f":"brief","m":"karte","o":"Symbolszene","amb":"raum"}
+[tense] Und jetzt die Postkarte. Im Dezember zweitausendsechsundzwanzig zeigt eine Sendung im amerikanischen Fernsehen eine Karte aus Kanada, abgestempelt neunzehnhundertdreiundsiebzig, adressiert an eine Schwester der Anglins. An der Briefmarke soll die DNA eines nahen männlichen Verwandten kleben.
+@gegen {"t":"Was heißt das wirklich?","h":["BEHAUPTET WIRD","WAS MAN WEISS"],"a":"John oder Clarence hat die Karte geschickt","b":"Es könnte auch ein anderer Verwandter sein"}
+[firm] Die Sendung sagt: Das muss ^John oder Clarence gewesen sein. Aber ein naher ^männlicher Verwandter kann auch ein anderer Bruder sein. Dass die anderen es nicht waren, sagt nur die Familie. Eine unabhängige Prüfung habe ich nicht gefunden, eine Bestätigung vom FBI oder den Marshals auch nicht.
+@3d {"f":"bucht","m":"weit","o":"Symbolszene","amb":"see"}
+[calm] Das heißt nicht, dass es falsch ist. Es heißt nur: Es ist eine Behauptung. Noch kein Beweis.
+## mythos | Film und Wirklichkeit | a
+@words {"t":["Der Film","und die","Wirklichkeit."],"bg":["werk","naht",{}]}
+[calm] Viele kennen die Geschichte aus dem Film mit Clint Eastwood von neunzehnhundertneunundsiebzig. Ein guter Film. Aber eben ein Film.
+@gegen {"t":"Der vierte Mann","h":["IM FILM","WIRKLICHKEIT"],"a":"ein ängstlicher Neuling","b":"Allen West, seit 1957 auf Alcatraz"}
+[serious] Im Film ist der vierte Mann ein ängstlicher ^Neuling. In Wirklichkeit war ^Allen West schon seit neunzehnhundertsiebenundfünfzig auf der Insel, und er sagte sogar, der Plan sei von ihm.
+@gegen {"t":"Der Direktor","h":["IM FILM","WIRKLICHKEIT"],"a":"ein grausamer Gegenspieler","b":"in dieser Nacht war er im Urlaub"}
+[calm] Der grausame ^Direktor ist erfunden. Der echte, Olin Blackwell, war in dieser Nacht gar nicht da. Er war im ^Urlaub.
+@gegen {"t":"Das Ende von Alcatraz","h":["OFT ERZÄHLT","WIRKLICHKEIT"],"a":"Wegen der Flucht wurde geschlossen","b":"vor allem Kosten und Bauschäden"}
+[serious] Und oft heißt es, Alcatraz sei wegen dieser ^Flucht geschlossen worden. Vor allem war das Gefängnis aber zu ^teuer, und das Salzwasser zerfraß die Gebäude. Über die Schließung wurde schon vorher gesprochen.
+## fazit | Was bleibt | a
+@foto {"f":"insel08","c":"Alcatraz im Jahr 2008","c2":"geschlossen seit dem 21. März 1963"}
+[calm] Neun Monate nach der Flucht schließt Alcatraz. Heute ist die Insel ein Museum, und Besuchern zeigt man dort Nachbildungen der Köpfe.
+@3d {"f":"bucht","m":"nacht","o":"Rekonstruktion","amb":"see"}
+[serious] Das meiste spricht dafür, dass sie ertrunken sind. Aber unmöglich war es nicht. Und genau deshalb lässt diese Nacht bis heute niemanden los.
+@frage {"t":"Ertrunken oder entkommen?","u":"Schreib mir deine Meinung"}
+[warm] Was glaubst du: ^Ertrunken oder entkommen? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["bucht","weit",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["bucht","weit",{}]}

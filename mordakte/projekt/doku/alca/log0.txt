@@ -1,0 +1,27 @@
+alca/teile/025.mp4 300 693ms/Bild
+alca/teile/031.mp4 600 700ms/Bild
+alca/teile/035.mp4 900 586ms/Bild
+alca/teile/037.mp4 1200 605ms/Bild
+alca/teile/040.mp4 1500 628ms/Bild
+alca/teile/045.mp4 1800 597ms/Bild
+alca/teile/048.mp4 2100 617ms/Bild
+alca/teile/051.mp4 2400 633ms/Bild
+alca/teile/055.mp4 2700 651ms/Bild
+alca/teile/057.mp4 3000 652ms/Bild
+alca/teile/063.mp4 3300 647ms/Bild
+alca/teile/067.mp4 3600 647ms/Bild
+alca/teile/070.mp4 3900 648ms/Bild
+alca/teile/073.mp4 4200 647ms/Bild
+alca/teile/078.mp4 4500 613ms/Bild
+alca/teile/079.mp4 4800 584ms/Bild
+alca/teile/081.mp4 5100 559ms/Bild
+alca/teile/083.mp4 5400 535ms/Bild
+alca/teile/084.mp4 5700 515ms/Bild
+alca/teile/086.mp4 6000 515ms/Bild
+alca/teile/091.mp4 6300 497ms/Bild
+alca/teile/092.mp4 6600 489ms/Bild
+alca/teile/095.mp4 6900 474ms/Bild
+alca/teile/096.mp4 7200 461ms/Bild
+alca/teile/097.mp4 7500 449ms/Bild
+alca/teile/100.mp4 7800 450ms/Bild
+FERTIG 0

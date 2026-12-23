@@ -1,0 +1,3 @@
+// node probe.mjs aus.jpg '[["hof",t,d,"m",{p}],…]' spalten breite : 3D-Orte direkt ansehen
+import fs from'fs';import{open}from'./web.mjs';const{p,close}=await open('probe.html?d='+process.argv[2]);const L=JSON.parse(process.argv[4]),c=+(process.argv[5]||3),k=+(process.argv[6]||640);
+const r=await p.evaluate(([L,c,k])=>{const h=k*9/16|0,o=document.createElement('canvas');o.width=k*c;o.height=h*Math.ceil(L.length/c);const x=o.getContext('2d'),m=[];L.forEach(([f,t,d,q,z],i)=>{const a=performance.now();x.drawImage(ORT[f](t,d,q,z),i%c*k,(i/c|0)*h,k,h);x.getImageData(0,0,1,1);m.push(performance.now()-a|0)});return[o.toDataURL('image/jpeg',.9),m]},[L,c,k]);fs.writeFileSync(process.argv[3],Buffer.from(r[0].slice(23),'base64'));console.log(r[1].join(' '));await close();

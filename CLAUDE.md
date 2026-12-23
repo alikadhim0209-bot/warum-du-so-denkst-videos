@@ -26,6 +26,15 @@ Außerdem:
 - Shorts: im Bild „Ganze Doku auf YouTube – auf meinem Kanal“ plus Endkarte, dasselbe in der Beschreibung.
 - Kanal für Krimi-Dokus: Mordakte (Metricool-Brand 8891949).
 
+## 3D-Stil (Pflicht für alle Dokus, Vorbild: Anfang der Lars-Mittank-Doku)
+- Nachgestellte Szenen immer als echte 3D-Szene mit realistischen Menschen, groß im Bild, mit filmischer Kamera: verfolgen, seitlich mitlaufen, Froschperspektive, Umkreisen, Luftaufnahme.
+- Keine flachen 2D-Figuren oder Draufsichten mit Menschen mehr. Karten, Schrift, Fotos und Grafiken ohne Figuren bleiben erlaubt.
+- Mehrere solche Szenen über das ganze Video verteilen, nicht nur am Anfang.
+- Rennen: immer der berechnete Sprint aus `sprint.js` (Körper nach vorn, Knie hoch, Arme angewinkelt, Fäuste), nie der steife Standard-Lauf.
+- Gesichter allgemein halten, nie das echte Gesicht nachbauen. Immer „REKONSTRUKTION“ einblenden. Gewalt nur andeuten.
+- Vor dem Rendern prüfen: Kamera fährt durch keine Figur, Füße rutschen nicht, Köpfe nicht angeschnitten.
+- Baukasten: `/home/user/lars/` (halle.js, welt.js, sprint.js, mensch/backen.mjs).
+
 ## Erster Kommentar (Pflicht bei jedem Video, alle Kanäle und Themen)
 - Unter jedes Video kommt ein erster Kommentar von Ali. Bei Metricool ins Feld `firstCommentText`, zusätzlich in die Beschreibungsdatei schreiben.
 - Inhalt: bitte liken, teilen, kommentieren, abonnieren (Glocke). Kurz sagen, warum: Es hilft wirklich, YouTube sieht, dass Mühe in den Videos steckt, und die Projekte können weiterlaufen. Ali freut sich darüber und bedankt sich.
