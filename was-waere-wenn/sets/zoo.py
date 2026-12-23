@@ -490,7 +490,7 @@ def schild(txt, x, y, z, w=1.5, h=.42, c='#ff7fa6', rot=0):
     return f
 
 
-placed(schild('FLAMINGOS', 0, 0, .95, 1.55, .42), -3.55, .85, 4, z=-.1)
+SCH = placed(schild('FLAMINGOS', 0, 0, .95, 1.55, .42), -3.55, .85, 4, z=-.1)
 
 # ---------- Gegenseite (Ansicht c / d) ----------
 VORNE = set(bpy.data.objects)
@@ -579,10 +579,14 @@ for x, y, h, c in ((-3.2, -13, 4.6, '#5fae3c'), (.4, -15.5, 5.2, '#4a9638'), (4.
                    (-14, -7.8, 4.6, '#4f9e35'), (-9.6, -7.2, 4.0, '#68b840'), (-19, -6.6, 5.4, '#4a9638'), (12.5, -7.5, 4.4, '#68b840')):
     tree(x, y, h, c, s=1.2)
 hedge(-16, -17.5, 16, -17.5, 1.8, 1.0)
-for x, y, z, s in ((-14, -40, 12.5, 1.6), (3, -46, 14.5, 1.7), (19, -40, 12, 1.3), (-42, -13, 13, 1.6), (-46, 6, 14.5, 1.5), (-44, 17, 11.5, 1.4)):
+for x, y, z, s in ((-14, -40, 12.5, 1.6), (3, -46, 14.5, 1.7), (19, -40, 12, 1.3)):
     cloud(x, y, z, s)
 for x, y, r in ((-20, -50, 16), (12, -56, 18), (-56, -14, 17), (-60, 14, 19)):
     ball(x, y, -8, r, hm, scale=(1.3, 1.3, .85), sub=5); waldhuegel(x, y, r, (1.3, 1.3, .85))
+
+
+for x, y, z, s in ((-42, -15, 13, 1.6), (-46, 4, 15, 1.5), (-44, 20, 11.5, 1.5)):
+    placed(lambda: cloud(0, 0, 0, s), x, y, 90, z=z)
 
 
 def beet(x0, x1, y, n=60):
@@ -631,19 +635,14 @@ def tor():
         box(s * 2.5, 0, 0, .8, .8, 3.0, mat('#f0a95c', noise=.08), .06); box(s * 2.5, 0, 3.0, 1.0, 1.0, .2, '#fff1d6', .05)
         ball(s * 2.5, 0, 3.5, .34, '#ff6f7d')
     pts = [(math.cos(t) * 2.5, 2.7 + math.sin(t) * 1.1) for t in [i / 16 * 3.1416 for i in range(17)]]
-    prism(pts + [(p[0] * .92, p[1] - .42) for p in reversed(pts)], .16, mat('#2f9d97'), (0, 0, 0))
-    text('ZOO', 0, -.14, 3.52, .62, '#ffe27a', extrude=.04)
+    prism(pts + [(p[0] * .92, p[1] - .62) for p in reversed(pts)], .16, mat('#2f9d97'), (0, 0, 0))
+    text('ZOO', 0, -.14, 3.47, .78, '#ffe27a', extrude=.05)
 
 
 placed(tor, -17.2, -2.1, 90)
 hedge(-18, -8.5, -18, -4.8, 1.8, .9); hedge(-18, .6, -18, 3, 1.8, .9)
 for y in (-9, 1.5, 5, 9, 13):
     tree(-21.5 + random.uniform(-1, 1), y, 5.2, random.choice(['#4f9e35', '#5fae3c', '#68b840']), s=1.4)
-
-
-for x, y, h in ((-2.75, 2.15, .8), (2.9, 2.2, .75)):          # Schilf unten im Gegenschuss
-    n0 = set(bpy.data.objects); reeds(x, y, 22, .32, h, 3)
-    RAIL += [o for o in bpy.data.objects if o not in n0]
 
 
 # ---------- Licht je Ansicht ----------
@@ -664,10 +663,20 @@ render('zoo', 'b', {'guenther': (3.0, 11.2, WZ), 'teichlinks': (1.2, 10.4, WZ), 
 
 for o in HINTEN:
     o.hide_render = False
+NR = len(RAIL)
+for o in SCH:
+    o.hide_render = True
+for x, y, h in ((-1.62, 2.3, 1.05), (1.6, 2.25, .95)):       # Schilf unten in den Ecken (nur Gegenschuss)
+    n0 = set(bpy.data.objects); reeds(x, y, 26, .34, h, 3)
+    RAIL += [o for o in bpy.data.objects if o not in n0]
 SUN.rotation_euler = [math.radians(a) for a in (46, 0, 215)]
 camera((0, 4.9, 1.3), (0, -1, 1.12), 30)
 render('zoo', 'c', {'mitte': (0, -.45, 0), 'links': (1.75, -.5, 0), 'rechts': (-1.75, -.5, 0), 'hintenlinks': (2.6, -2.6, 0), 'hintenrechts': (-2.6, -2.8, 0), 'halblinks': (.9, -.5, 0), 'halbrechts': (-.9, -.5, 0)}, fg=RAIL)
 
+for o in RAIL[NR:]:
+    o.hide_render = True
+for o in SCH:
+    o.hide_render = False
 SUN.rotation_euler = [math.radians(a) for a in (46, 0, 62)]
 camera((5.0, -1.45, 1.4), (0, -1.15, 1.12), 30)
 render('zoo', 'd', {'opa': (0, -.75, 0), 'du': (.1, -1.85, 0), 'links': (0, -2.75, 0), 'rechts': (0, -.1, 0), 'mitte': (0, -1.3, 0), 'bank': (-1.5, -3.6, 0), 'teich': (-3.0, 4.2, WZ), 'hinten': (-5, -1.6, 0)})

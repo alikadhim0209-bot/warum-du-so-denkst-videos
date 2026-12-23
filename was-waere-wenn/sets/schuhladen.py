@@ -260,7 +260,7 @@ def ausblick(w, h, frame='#fff3df', blumen=True):
         box(s * w / 2, -.057, -.04, .1, .15, h + .06, frame, .02)
     for z in (-.05, h - .05):
         box(0, -.06, z, w + .1, .15, .1, frame, .02)
-    box(0, -.055, 0, .05, .08, h, frame, .012); box(0, -.055, h * .66, w, .08, .05, frame, .012)
+    box(0, -.055, 0, .05, .08, h, frame, .012); box(0, -.051, h * .66, w, .08, .05, frame, .012)
     for i in range(2):
         o = box(0, 0, 0, .05 + .05 * i, .006, h * .5, mat('#ffffff', .3, emit=.4, alpha=.28), 0)
         o.location = (-w * .3 + i * .1, -.05, h * .4); o.rotation_euler = (0, .5, 0)
@@ -273,7 +273,7 @@ tube([(FX - 1.0, D / 2 - .16, 2.52), (FX + .95, D / 2 - .16, 2.52)], .022, mat('
 for s in (-1, 1):
     for i in range(4):
         cyl(FX + s * (.72 + i * .062), D / 2 - .16, .95, .05, 1.56, mat(['#e2557a', '#d8486e'][i % 2], .95), r2=.042, seg=18)
-    ball(FX + s * .82, D / 2 - .2, 1.42, .05, '#ffd23e', scale=(1.5, 1, .7), sub=3)
+    box(FX + s * .82, D / 2 - .17, 1.4, .27, .13, .045, '#ffd23e', .02)
 pair(FX - .35, D / 2 - .22, .99, -60, 'sneaker', '#e8463c', '#ffd23e', 1.2)
 pair(FX + .32, D / 2 - .22, .99, -120, 'ballerina', '#3a5fd0', '#ffd23e', 1.25)
 
@@ -341,7 +341,7 @@ def messen():
     box(0, .2, .02, .2, .03, .09, '#ffd23e', .01); box(0, -.02, .034, .22, .035, .035, '#ffd23e', .01)
 
 
-placed(messen, 1.45, -.28, 25)
+placed(messen, 1.45, -.28, 25, z=.03)
 
 # linke Seitenwand: Taschen/Bord, Plakat; rechte Seitenwand: Plakat, Pflanze
 box(-W / 2 + .16, .9, 1.35, .3, 1.7, .05, mat('#b8743c', .7, wood=True), .012)

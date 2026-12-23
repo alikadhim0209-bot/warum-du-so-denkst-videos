@@ -329,25 +329,30 @@ box(-3.12, 2.15, 1.92, .5, .4, .22, mat('#c98a4b', .9, noise=.2, noise_scale=30)
 ball(-3.2, 2.1, 2.2, .1, mat('#e8a040', .6), sub=3)
 
 # ---------- Tuer + heller Flur dahinter ----------
-FL = mat('#ffe7b0', noise=.04)
-for i in range(14):
-    box(1.1 + i * .3, 4.0, -.13, .292, 2.7, .1, mat(random.choice(('#d99a5c', '#cf8f52', '#c98748')), .5, wood=True), .004)
-box(DX, YB + .1, -.05, DW, .22, .055, mat('#a8683a', wood=True), .01)
-box(DX + 1.1, 4.95, 0, 4.2, .1, H, FL, 0)
-box(.95, 3.85, 0, .1, 2.3, H, FL, 0)
-box(DX + 1.1, 4.88, 0, 4.2, .03, 1.0, mat('#3f8fb0', noise=.05), 0)
-box(DX + 1.1, 4.86, 1.0, 4.2, .05, .05, '#fff6e4', .01)
-box(DX + 1.1, 4.86, 0, 4.2, .05, .12, '#fff6e4', .01)
-noshadow(box(DX + 1.1, 3.8, H, 4.2, 2.4, .1, '#fff0cf', 0))
-picture(DX - .08, 4.88, 1.42, .52, .44, '#8fd0ff', '#ffe28a', frame='#c98748')
-box(DX + .32, 4.7, 0, .34, .3, .72, mat('#fbe3c0', .6), .02)
-box(DX + .32, 4.68, .72, .4, .36, .04, mat(OAK, wood=True), .01)
-cyl(DX + .32, 4.68, .76, .05, .16, mat('#5fb0d8', .3), r2=.035, bevel=.01)
-for i in range(7):
-    a = i * .9
-    ball(DX + .32 + .08 * math.cos(a), 4.68 + .05 * math.sin(a), 1.02 + .05 * (i % 3), .04, mat(('#ff7f9d', '#ffd23e', '#f0604d')[i % 3], .8), sub=2)
-    tube([(DX + .32, 4.68, .9), (DX + .32 + .08 * math.cos(a), 4.68 + .05 * math.sin(a), 1.0 + .05 * (i % 3))], .006, '#4d9a3a')
-cyl(DX, 4.0, .0, 1, .015, mat('#d9573f', 1, noise=.1), seg=48).scale = (.42, .85, 1)
+with cap() as FLUR:
+    FL = mat('#ffe7b0', noise=.04)
+    for i in range(14):
+        box(1.1 + i * .3, 4.0, -.13, .292, 2.7, .1, mat(random.choice(('#d99a5c', '#cf8f52', '#c98748')), .5, wood=True), .004)
+    box(DX, YB + .1, -.05, DW, .22, .055, mat('#a8683a', wood=True), .01)
+    box(DX + 1.1, 4.95, 0, 4.2, .1, H, FL, 0)
+    box(.95, 3.85, 0, .1, 2.3, H, FL, 0)
+    box(DX + 1.1, 4.88, 0, 4.2, .03, 1.0, mat('#3f8fb0', noise=.05), 0)
+    box(DX + 1.1, 4.86, 1.0, 4.2, .05, .05, '#fff6e4', .01)
+    box(DX + 1.1, 4.86, 0, 4.2, .05, .12, '#fff6e4', .01)
+    noshadow(box(DX + 1.1, 3.8, H, 4.2, 2.4, .1, '#fff0cf', 0))
+    picture(DX - .08, 4.88, 1.42, .52, .44, '#8fd0ff', '#ffe28a', frame='#c98748')
+    box(DX + .32, 4.7, 0, .34, .3, .72, mat('#fbe3c0', .6), .02)
+    box(DX + .32, 4.68, .72, .4, .36, .04, mat(OAK, wood=True), .01)
+    cyl(DX + .32, 4.68, .76, .05, .16, mat('#5fb0d8', .3), r2=.035, bevel=.01)
+    for i in range(7):
+        a = i * .9
+        ball(DX + .32 + .08 * math.cos(a), 4.68 + .05 * math.sin(a), 1.02 + .05 * (i % 3), .04, mat(('#ff7f9d', '#ffd23e', '#f0604d')[i % 3], .8), sub=2)
+        tube([(DX + .32, 4.68, .9), (DX + .32 + .08 * math.cos(a), 4.68 + .05 * math.sin(a), 1.0 + .05 * (i % 3))], .006, '#4d9a3a')
+    cyl(DX, 4.0, .0, 1, .015, mat('#d9573f', 1, noise=.1), seg=48).scale = (.42, .85, 1)
+    box(DX + 1.1, 3.9, -.2, 4.4, 2.6, .08, '#7a4a28', 0)
+with cap() as GARTEN2:                          # nur fuer Ansicht b (schraeger Blick aus dem Fenster)
+    for i in range(6):
+        ball(1.1 + i * .55, 4.9, .9 + random.random() * .3, .75, mat('#66b545', .9, noise=.35, noise_scale=3, emit=.25), lumpy=.25, sub=3)
 # Rahmen
 for sx in (-1, 1):
     box(DX + sx * (DW / 2 + .04), YB - .01, 0, .12, .06, DH + .1, F, .015)
@@ -525,16 +530,18 @@ def dof(cam, dist, f):
     cam.data.dof.aperture_fstop = f
 
 
-vis(TC.o, False)
+vis(TC.o, False); vis(GARTEN2.o, False)
 camera((0, -4.35, 1.5), (0, 1.2, 1.12), 30)
 render('kueche', 'a', {
     'mitte': (.1, .2, 0), 'herd': (HX, 1.45, 0), 'herdplatte': (HX - .02, 2.12, .925), 'tisch': (1.15, .55, 0), 'hintertisch': (2.0, 1.25, 0),
     'tuer': (DX, 2.35, 0), 'links': (-1.7, .3, 0), 'rechts': (1.1, .1, 0), 'spuele': (WX, 1.5, 0), 'vorne': (0, -.9, 0)}, fg=TA.o)
 
+vis(FLUR.o, False); vis(GARTEN2.o, True)
 camera((HX + .3, -1.6, 1.5), (HX + .22, 2.2, 1.16), 32)
 render('kueche', 'b', {
     'herd': (HX, 1.45, 0), 'herdplatte': (HX, 2.14, .925), 'rechts': (HX + .98, 1.4, 0), 'links': (HX - .72, 1.4, 0), 'boden': (HX, 1.5, 0)})
 
+vis(FLUR.o, True); vis(GARTEN2.o, False)
 vis(TA.o, False); vis(CA.o, False); vis(L1.o, False)
 vis(TC.o, True)
 camera((1.0, -4.2, 1.6), (1.0, 1, 1.12), 32)

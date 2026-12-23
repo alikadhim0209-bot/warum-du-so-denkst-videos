@@ -32,7 +32,8 @@ fz = np.zeros(N, np.float32)
 for a, b in E['freeze']:
     i, j = int(a * SR), min(N, int(b * SR)); r = int(.18 * SR); fz[i:j] = 1
     k = min(r, j - i); fz[i:i + k] = np.maximum(fz[i:i + k] * np.linspace(0, 1, k), 0); m = min(int(.12 * SR), N - j); fz[j:j + m] = np.maximum(fz[j:j + m], np.linspace(1, 0, m))
-music = np.zeros((N, 2), np.float32)
+music = np.zeros((N, 2), np.float32); klar = np.zeros((N, 2), np.float32); still = np.zeros((N, 2), np.float32); frei = np.zeros(N, np.float32)
+KLAR = ('ruhig', 'gross', 'traurig', 'ende')  # tragen auch durch die Pause
 M = sorted(E['mood']); cache = {}
 for i, (t, name, sid) in enumerate(M):
     f = os.path.join(ROOT, 'audio/musik', name + '.wav')
@@ -45,12 +46,13 @@ for i, (t, name, sid) in enumerate(M):
     t1 = M[j][0] if j < len(M) else E['total']
     x = cache.setdefault(name, rd(f)); a, b = int(t * SR), min(N, int((t1 + .9) * SR)); n = b - a
     off = 26 * SR if name == 'gross' and n < 45 * SR else 0; y = np.tile(x, ((n + off) // len(x) + 1, 1))[off:off + n].copy(); k = min(int(.5 * SR), n // 2); y[:k] *= np.linspace(0, 1, k)[:, None]; k = min(int((2.2 if j >= len(M) else .9) * SR), n // 2); y[-k:] *= np.linspace(1, 0, k)[:, None]
-    music[a:b] += y
+    (klar if name in KLAR else still if name == 'pause' else music)[a:b] += y
+    if name in KLAR: r = np.ones(n, np.float32); k = min(int(.8 * SR), n // 2); r[:k] = np.linspace(0, 1, k); r[-k:] = np.linspace(1, 0, k); frei[a:b] = np.maximum(frei[a:b], r)
 low = sosfilt(butter(2, 500, 'low', fs=SR, output='sos'), music, axis=0).astype(np.float32)
-music = music * (1 - fz)[:, None] + low * (fz * db(-13))[:, None]
+music = music * (1 - fz)[:, None] + low * (fz * db(-13))[:, None] + klar + still * (1 - fz)[:, None]
 pf = os.path.join(ROOT, 'audio/musik/pause.wav')
 if os.path.exists(pf):
-    x = rd(pf); music += np.tile(x, (N // len(x) + 1, 1))[:N] * (fz * db(-2))[:, None]
+    x = rd(pf); music += np.tile(x, (N // len(x) + 1, 1))[:N] * (fz * (1 - frei * .85) * db(-2))[:, None]
 music *= (db(MUSIK_DB) * (1 - duck * (1 - db(-9))))[:, None]
 # --- Geraeusche
 sfx = np.zeros((N, 2), np.float32); S = {}; miss = set()

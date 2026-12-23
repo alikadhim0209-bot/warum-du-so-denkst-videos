@@ -4,6 +4,31 @@ from mathutils import noise as _mn
 
 
 # ---------- Zusatzteile (nur fuer dieses Set) ----------
+import bl
+
+
+def window(x, y, z, w=1.1, h=1.3, frame='#ffffff', glass='#bfe6ff', rot=0, lit=False, cross=True, sill=True):
+    """Wie bl.window, aber mit gestaffelten Leistentiefen (keine deckungsgleichen Flaechen an den Ecken)."""
+    a = math.radians(rot)
+
+    def P(dx, dy):
+        return x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)
+    g = mat('#ffd98a', emit=1.6) if lit else mat(glass, rough=.12, emit=.25)
+    box(*P(0, 0), z, w, .05, h, g, 0, rot)
+    for dx in (-w / 2, w / 2):
+        box(*P(dx, -.03), z - .03, .09, .12, h + .06, frame, .015, rot)
+    for zz in (z - .06, z + h - .03):
+        box(*P(0, -.036), zz, w + .102, .142, .092, frame, .015, rot)
+    if cross:
+        box(*P(0, -.03), z, .05, .085, h, frame, .01, rot)
+        box(*P(0, -.03), z + h * .55, w, .07, .05, frame, .01, rot)
+    if sill:
+        box(*P(0, -.11), z - .125, w + .24, .25, .07, frame, .015, rot)
+
+
+bl.window = window      # house() nutzt damit ebenfalls die eigenen Fenster
+
+
 def _mesh(verts, faces, mats, idx=None, smooth=False, loc=(0, 0, 0)):
     me = bpy.data.meshes.new('q')
     me.from_pydata(verts, [], faces)
@@ -361,7 +386,7 @@ if 'a' in V:   # ---------- Kleinstadtgasse, Sonne tief ueber den Daechern -----
     box(0, 34, -.16, 120, 20.4, .1, mat('#c79c80', noise=.1), 0)
     # Haeuser links (Front nach +x) und rechts (Front nach -x)
     L = [(1.0, 5.4, 5.0, '#f7b08c', '#a8482f', None, True), (6.8, 5.6, 4.6, '#ffd98f', '#c65a3a', '#c9566f', False), (12.6, 5.4, 5.2, '#a9cfc4', '#8f4a5a', None, True), (18.4, 5.6, 4.7, '#f3a878', '#b3533a', '#fff3dc', False)]
-    R = [(-.6, 5.4, 4.8, '#ffdf9e', '#b3533a', '#2f7f78', False), (5.2, 5.4, 5.2, '#e9a0a0', '#8f4a5a', None, True), (11.0, 5.6, 4.5, '#fbe3b8', '#c65a3a', '#3f7fa8', False), (16.8, 5.4, 5.0, '#b9d49a', '#a8482f', None, True)]
+    R = [(-.6, 5.6, 4.8, '#ffdf9e', '#b3533a', '#2f7f78', False), (5.2, 5.4, 5.2, '#e9a0a0', '#8f4a5a', None, True), (11.0, 5.6, 4.5, '#fbe3b8', '#c65a3a', '#3f7fa8', False), (16.8, 5.4, 5.0, '#b9d49a', '#a8482f', None, True)]
     for sgn, row in ((-1, L), (1, R)):
         for (yy, w, h, wc, rc, sh, tb) in row:
             house(sgn * 8.0, yy, w, 5.4, h, wc, rc, rot=90 if sgn < 0 else -90, cols=3, shutters=sh, timber=tb, lit=.62)

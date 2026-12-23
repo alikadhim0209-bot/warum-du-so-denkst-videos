@@ -62,7 +62,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.freeze(true); const h = k.w('bleibt') - .1; k.cam([[0, 960, 500, 1.02], [k.d, 930, 480, 1.14]]);
     const w = k.kf([[h, 0], [h + .1, 9, 'out'], [h + .35, -4], [h + .55, 0]]);
     sit(k, { at: [1230, 1230, 720], yaw: -.45, look: [[0, -1, -.2], [k.w('ist'), -1, -.2], [k.w('ist') + .3, 0, 0]], emo: [[0, 'curious'], [h + .15, 'surprised'], [k.w('ist'), 'deadpan']], arms: [[0, { L: [.35, .5, 'point', 0, 'front'], R: KR }], [h - .25, { L: [1.02, -.12, 'point', 0, 'front'], R: KR }], [h + .3, { L: [.5, .3, 'point', 0, 'front'], R: KR }]] });
-    k.prop('pigeon', { at: [500, 815, 820], fly: 1, seed: 2, rot: w }); k.sfx('squeak', h, .45);
+    k.prop('pigeon', { at: [468, 822, 820], fly: 1, seed: 2, rot: w }); k.sfx('squeak', h, .45);
   });
   S([1, 'Opa'], 'markt_b', k => { // Bergstrasse: Opa huepft herunter
     k.freeze(true); k.cam([[0, 700, 455, 2.3], [.7, 690, 480, 2.0], [k.d, 780, 590, 1.12]]);
@@ -137,10 +137,10 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   const kh = (k, n) => A(k, { mitte: 'bett', schw: 'schwester', kante: 'bettkante' }[n], KH[n]);
   const schwester = (k, o = {}) => { const r = k.actor('schwester', { emo: 'neutral', yaw: -.3, look: [-.4, .1], arms: { L: [-.25, .42, 'grip', 0, 'front'], R: [.66, .02, 'pointup', 0, 'front'] }, hold: { L: { p: 'sheet', rot: -8, y: -20, s: 1.15 } }, ...o }); return r; };
   S([7, 'Ich', 2], 'krankenhaus_a', { tint: '#ffe6bd' }, k => { // aufstehen, wackeln, Pause
-    k.trans('dissolve', .35); const a = k.w('aufgestanden') + .1, p = k.a(kh(k, 'mitte')), g = k.a(kh(k, 'schw')); k.freeze([[a + .35, 99]], { from: [p.x, p.y] });
-    k.cam([[0, p.x + 130, p.y - 340, 1.2], [k.d, p.x + 150, p.y - 340, 1.3]]);
+    k.trans('dissolve', .35); const a = k.w('aufgestanden') + .1, p = k.a(kh(k, 'mitte')), g = k.a(kh(k, 'schw')), K = k.a(kh(k, 'kante')), KB = [K.x - 205, K.y + .6 * K.ppm + 6, K.ppm * 1.08]; k.freeze([[a + .35, 99]], { from: [p.x, p.y] });
+    k.cam([[0, 850, 640, 1.16], [a - .2, 860, 640, 1.18], [k.d, 960, 660, 1.34]]);
     schwester(k, { at: g, arms: { L: [-.25, .42, 'grip', 0, 'front'], R: [.66, .02 + Math.sin(k.wt * 9) * .12, 'pointup', 0, 'front'] }, talk: k.wt < a + .3 ? .25 + .25 * Math.sin(k.wt * 17) : 0 });
-    k.actor('opa19', { at: p, legs: [[0, 'amputeesit'], [a - .25, 'amputee']], seat: 130, crouch: [[a - .25, 1], [a + .1, 0, 'back']], lean: [[0, 4], [a - .35, 16], [a + .1, -8, 'out'], [a + .4, 6], [a + .7, 0]], arms: [[0, { L: [.35, .66, 'fist', 0, 'front'], R: [.35, .66, 'fist', 0, 'front'] }], [a - .1, 'balance']], emo: [[0, 'determined'], [a - .3, 'strain'], [a + .25, 'joy'], [a + .7, 'surprised']], yaw: .3, look: [[0, .5, .3], [a + .5, .7, 0]] });
+    k.actor('opa19', { shadow: k.t > a - .1 ? undefined : false, at: [[0, KB], [a - .28, KB], [a + .02, [p.x, p.y, p.ppm], 'out']], legs: [[0, 'amputeesit'], [a - .25, 'amputee']], seat: 212, dangle: 1, crouch: [[a - .3, 0], [a - .24, .7], [a + .1, 0, 'back']], lean: [[0, 4], [a - .35, 16], [a + .1, -8, 'out'], [a + .4, 6], [a + .7, 0]], arms: [[0, { L: [.35, .66, 'fist', 0, 'front'], R: [.35, .66, 'fist', 0, 'front'] }], [a - .1, 'balance']], emo: [[0, 'determined'], [a - .3, 'strain'], [a + .25, 'joy'], [a + .7, 'surprised']], yaw: .3, look: [[0, .5, .3], [a + .5, .7, 0]] });
     k.sfx('streng', a - .3, .4); k.sfx('ding', a + .2, .3);
   });
   S([7, 'die'], 'krankenhaus_a', { tint: '#ffe6bd' }, k => { // er redet, winkt, wartet hoeflich
@@ -282,7 +282,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.freeze(true); const p = k.a('leiter'), z = k.w('drunterschiebt') + .3; k.cam([[0, 960, 700, 1.36], [z, 880, 710, 1.5], [k.d, 870, 710, 1.56]]);
     k.prop('gespraech_leiter', { at: 'leiter', dx: 190, rot: 34, s: 1, hh: 1300 });
     const X = k.kf([[0, 640, 'lin'], [z, 50, 'out']]), g = 252;
-    const o = k.actor('opasteht', { at: [p.x + X + 230, p.y + 40, g], free: true, talk: false, yaw: -.7, legs: k.t < z ? 'amputeehop' : 'amputee', freq: 4.2, lean: [[0, -14], [z, -14], [z + .3, -4]], emo: [[0, 'determined'], [z + .1, 'smile']], look: [-.8, 0], arms: { L: [.62, .56, 'grip', 0, 'front'], R: [-.25, .62, 'grip', 0, 'front'] }, sp: { outfit: 'cardigan' } });
+    const o = k.actor('opasteht', { at: [p.x + X + 230, p.y + 40, g], free: true, talk: false, yaw: -.7, legs: k.t < z ? 'amputeehop' : 'amputee', freq: 4.2, lean: [[0, -14], [z, -14], [z + .3, -4]], emo: [[0, 'determined'], [z + .1, 'smile']], look: [-.8, 0], arms: { L: [.3, .66, 'grip', 0, 'front'], R: [-.7, .62, 'grip', 0, 'front'] }, sp: { outfit: 'cardigan' } });
     k.prop('gespraech_schubkarre', { at: [p.x + X, p.y + 44, 200], s: 1.12, wheel: X / 30, free: true, shadow: 190 });
     papaH(k, { ...p, x: p.x + 60 }, { dy: -310, arms: 'up' });
     k.hopSfx(0, z, 4.2, .4); k.sfx('squeak', .3, .35); k.sfx('squeak', .8, .35); k.sfx('snow', .1, .4); if (k.t < z) k.fx('dust', { x: p.x + X + 230, y: p.y + 40, t0: Math.floor(k.t * 2.1) / 2.1, dur: .45, s: .8, color: '#ffffff', free: true });
@@ -369,7 +369,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   S([25, 'Aber'], 'markt_a', k => { // zwei Farbtupfer, und sonst keiner
     k.freeze(true); const p = k.a('strasse'); k.cam([[0, p.x - 40, p.y - 40, 3], [.35, p.x - 40, p.y - 40, 2.85], [k.d, 960, 560, 1.03, 'io']]);
     k.prop('truckfront', { at: 'strasse', dx: 20, dy: -10, s: 1.9, shadow: 330 }); M.band(k, 'buehne');
-    M.opa(k, { at: 'strasse', dx: -90, dy: 14, talk: false }); k.actor('du14', { at: 'strasse', dx: -150, dy: 12, legs: 'crouch', crouch: .55, arms: KNIE, yaw: .3 });
+    M.opa(k, { at: 'strasse', dx: -90, dy: 14, talk: false }); k.actor('du14', { at: 'strasse', dx: -164, dy: 12, legs: 'crouch', crouch: .55, arms: KNIE, yaw: .3 });
   });
   S([25, 'dem'], 'markt_d', k => { // Jule lacht. Man koennte ihr alles erzaehlen.
     k.freeze(true); const p = k.a(A(k, 'jule', [1093, 1081, 373])); k.cam([[0, p.x - 20, p.y - 370, 1.5], [k.d, p.x - 10, p.y - 400, 1.95]]);

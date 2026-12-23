@@ -4,6 +4,31 @@ from mathutils import noise as _mn
 
 
 # ---------- Zusatzteile (nur fuer dieses Set) ----------
+import bl
+
+
+def window(x, y, z, w=1.1, h=1.3, frame='#ffffff', glass='#bfe6ff', rot=0, lit=False, cross=True, sill=True):
+    """Wie bl.window, aber mit gestaffelten Leistentiefen (keine deckungsgleichen Flaechen an den Ecken)."""
+    a = math.radians(rot)
+
+    def P(dx, dy):
+        return x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)
+    g = mat('#ffd98a', emit=1.6) if lit else mat(glass, rough=.12, emit=.25)
+    box(*P(0, 0), z, w, .05, h, g, 0, rot)
+    for dx in (-w / 2, w / 2):
+        box(*P(dx, -.03), z - .03, .09, .12, h + .06, frame, .015, rot)
+    for zz in (z - .06, z + h - .03):
+        box(*P(0, -.036), zz, w + .102, .142, .092, frame, .015, rot)
+    if cross:
+        box(*P(0, -.03), z, .05, .085, h, frame, .01, rot)
+        box(*P(0, -.03), z + h * .55, w, .07, .05, frame, .01, rot)
+    if sill:
+        box(*P(0, -.11), z - .125, w + .24, .25, .07, frame, .015, rot)
+
+
+bl.window = window      # house() nutzt damit ebenfalls die eigenen Fenster
+
+
 def _mesh(verts, faces, mats, idx=None, smooth=False, loc=(0, 0, 0)):
     me = bpy.data.meshes.new('q')
     me.from_pydata(verts, [], faces)
@@ -401,11 +426,11 @@ flowers(-13, 2.75, 13, 3.0, 70, h=.16)
 for x_, r_ in ((-3.6, .5), (3.9, .55), (-.9, .4)):
     bush(x_, 4.1, r_)
 # Haeuser
-house(-9.6, 12.5, 5.4, 5, 4.3, '#f7b8a0', '#a8482f', cols=3, shutters='#fff3dc', floors=2)
+house(-9.6, 12.5, 5.6, 5, 4.3, '#f7b8a0', '#a8482f', cols=3, shutters='#fff3dc', floors=2)
 house(-3.6, 13.2, 5.0, 5, 4.5, '#ffe09a', '#c65a3a', cols=3, timber=True, floors=2)
-house(2.1, 12.6, 5.2, 5, 4.2, '#a9d8d0', '#b3533a', cols=3, shutters='#e8705a', floors=2)
+house(2.1, 12.6, 5.6, 5, 4.2, '#a9d8d0', '#b3533a', cols=3, shutters='#e8705a', floors=2)
 house(7.9, 13.0, 5.0, 5, 4.6, '#fbe3b8', '#8f4a5a', cols=3, timber=True, floors=2)
-house(13.8, 12.6, 5.4, 5, 4.2, '#f2a878', '#c65a3a', cols=3, shutters='#3f8f88', floors=2)
+house(13.8, 12.6, 5.6, 5, 4.2, '#f2a878', '#c65a3a', cols=3, shutters='#3f8f88', floors=2)
 for x_ in (-10.5, -2.6, 3.4, 9.3):
     box(x_, 13.4, 5.0, .5, .5, 1.3, mat('#b5654a', noise=.2), .02)
     box(x_, 13.4, 6.3, .62, .62, .12, '#8a4a36', .02)

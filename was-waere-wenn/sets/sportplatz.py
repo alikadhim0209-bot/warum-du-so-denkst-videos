@@ -80,7 +80,8 @@ def line(x0, y0, x1, y1, w=.1):
     """Kreidelinie auf dem Rasen."""
     a, b, c, d = min(x0, x1) - w / 2, max(x0, x1) + w / 2, min(y0, y1) - w / 2, max(y0, y1) + w / 2
     LINES.append((a, b, c, d))
-    mesh([(a, c, .012), (b, c, .012), (b, d, .012), (a, d, .012)], [(0, 1, 2, 3)], mat('#f7f8ee', .9, noise=.1, noise_scale=20))
+    z = .008 + len(LINES) * .0007
+    mesh([(a, c, z), (b, c, z), (b, d, z), (a, d, z)], [(0, 1, 2, 3)], mat('#f7f8ee', .9, noise=.1, noise_scale=20))
 
 
 def lawn(x0, y0, x1, y1, per=130, h=.05, cols=('#6cbd38', '#97d64c', '#4fa233')):
@@ -212,7 +213,8 @@ cyl(-1.9, 5.5, .0, .13, .013, '#f7f8ee')
 box(-20, 20.4, -.03, 70, 5.2, .05, mat('#d9583a', .9, noise=.1, noise_scale=4), 0)
 for i in range(5):
     box(-20, 18 + i * 1.2, .02, 70, .07, .006, '#fff3e6', 0)
-lawn(-6.5, -4.2, 6.5, 7.5, 150)
+lawn(-6.5, -4.2, 6.5, 1.0, 330, .045)
+lawn(-6.5, 1.0, 6.5, 7.5, 170)
 lawn(-3, 7.5, 9, 13, 60)
 
 # ---------- Tor ----------
@@ -222,6 +224,10 @@ for y in (GY0, GY1):
     tube([(GX, y, GH), (GX + .55, y, GH - .03), (GX + 1.55, y, .05), (GX, y, .05)], .025, mat('#dfe5f0', .4))
 tube([(GX, GY0 - .06, GH), (GX, GY1 + .06, GH)], .06, wh)
 tube([(GX + 1.55, GY0, .05), (GX + 1.55, GY1, .05)], .025, mat('#dfe5f0', .4))
+
+
+for y in (GY0, GY1):
+    ball(GX, y, GH, .064, wh)
 
 
 def back(u, v):
@@ -258,13 +264,13 @@ longhouse(28, -5, 9, 7, 5.4, '#f7b59a', '#a9483a', 2, 3, -90, '#ffffff')
 longhouse(30, 21, 9, 7, 5.6, '#bfe0d4', '#d1573a', 2, 3, -90, '#c65a3a')
 
 # ---------- Hinter der Bahn (Norden): Banden, Hecke, Baeume, Schule ----------
-bands = [('BÄCKEREI KRÜMEL', '#ffcf3f', '#8a3b1f'), ('TSV BERGHEIM', '#2f6fd6', '#ffffff'), ('EIS & SCHNEE', '#ff8fae', '#ffffff'), ('RADHAUS', '#32a07a', '#fff2b8'), ('BUCH-ECKE', '#7a55c7', '#ffffff'),
+bands = [('BÄCKEREI KRÜMEL', '#ffcf3f', '#7a2f16'), ('TSV BERGHEIM', '#2f6fd6', '#ffffff'), ('EIS & SCHNEE', '#ff8fae', '#ffffff'), ('RADHAUS', '#32a07a', '#fff2b8'), ('BUCH-ECKE', '#7a55c7', '#ffffff'),
          ('OPTIK BLICK', '#ff8a3a', '#ffffff')]
 for i in range(16):
     s, c, c2 = bands[i % 6]
     x = 12 - i * 3.5
     box(x, 24, .12, 3.36, .1, .92, c, .03)
-    text(s, x, 23.93, .58, .42 if len(s) < 13 else .35, c2)
+    text(s, x, 23.94, .58, .44 if len(s) < 13 else .38, c2, extrude=.003)
     for d in (-1.3, 1.3):
         box(x + d, 24.1, 0, .08, .08, .3, '#555c74', 0)
 FERN += made(hedge, -44, 26.4, 14, 26.4, 1.7, 1.0, '#3f8a33')
@@ -301,16 +307,16 @@ for ang, w, h in [(-30, 50, 15), (-8, 60, 17), (16, 52, 14), (42, 60, 19), (66, 
     hill(ang, 125, w, h, random.choice(['#86c069', '#7ab765', '#92c871']), lump=.2)
 for ang, w, h in [(-20, 54, 24), (4, 60, 28), (28, 56, 23), (55, 60, 27), (77, 54, 24), (100, 64, 29), (124, 60, 25), (148, 60, 28)]:
     hill(ang, 190, w * 1.2, h * 1.15, random.choice(['#8fb9b0', '#86b0b4', '#9cc0b4']), lump=.35)
-for ang, dist, z, s in [(108, 170, 62, 5.5), (92, 170, 78, 7), (72, 170, 60, 6), (120, 170, 80, 5), (-9, 170, 66, 6), (12, 170, 74, 6), (20, 170, 54, 4), (84, 170, 50, 3.4)]:
+for ang, dist, z, s in [(108, 170, 56, 5.5), (93, 170, 63, 5), (71, 170, 52, 6), (121, 170, 70, 5), (-9, 170, 66, 6), (12, 170, 74, 6), (20, 170, 54, 4), (84, 170, 50, 3.4)]:
     a = math.radians(ang)
     for i in range(7):
         k = i - 3
         ball(math.cos(a) * dist + k * math.sin(a) * s * .8, math.sin(a) * dist - k * math.cos(a) * s * .8, z + random.uniform(0, .3) * s,
-             s * (1.05 - abs(k) * .17) * random.uniform(.85, 1.1), mat('#ffffff', 1, emit=.5), lumpy=.1, sub=3)
+             s * (1.05 - abs(k) * .17) * random.uniform(.85, 1.1), mat('#ffffff', 1, emit=.5), lumpy=.1, sub=4)
 
 # ---------- Trainerzone ----------
 line(CX - 9, 1.55, CX + 9, 1.55)
-lawn(CX - 5.5, -3.2, CX + 5.5, 5, 150)
+lawn(CX - 5.5, -3.2, CX + 5.5, 5, 260)
 # Unterstand mit Bank
 BX, BY = CX - 1.45, 3.0
 sh = mat('#2f6fd6', .5)
@@ -396,12 +402,15 @@ for x0, y0, x1, y1, n in [(-6, 9, 4, 16, 60), (6.4, -2, 9.2, 12, 160)]:
 bench(-6.5, 7.6, 62, c='#e0893f', w=1.9)
 box(-6.45, 7.0, .5, .3, .42, .3, mat('#e2453a', .8), .09, 62)
 box(-5.75, 6.6, 0, .34, .5, .32, mat('#2f6fd6', .8), .1, 30)
+box(-5.84, 6.44, .06, .24, .08, .17, mat('#ffcf3f', .8), .03, 30)
+tube([(-5.86, 6.5, .3), (-5.8, 6.52, .44), (-5.7, 6.64, .44), (-5.64, 6.7, .3)], .018, '#1f4c9c')
+tube([(-6.55, 6.86, .76), (-6.5, 6.92, .92), (-6.42, 7.08, .92), (-6.36, 7.14, .76)], .018, '#7d1f22')
 football(-5.2, 7.2, c='#ffd23e'); football(-5.45, 7.75); football(-5.0, 7.7, c='#ff8a3a', c2='#ffffff')
 # Banden am Fangzaun
 for i in range(5):
     s, c, c2 = bands[(i * 2 + 1) % 6]
     box(9.3, -1.6 + i * 3.6, .1, 3.45, .09, .8, c, .03, 90)
-    text(s, 9.24, -1.6 + i * 3.6, .5, .42 if len(s) < 13 else .34, c2, rot=(90, 0, -90))
+    text(s, 9.24, -1.6 + i * 3.6, .5, .42 if len(s) < 13 else .34, c2, rot=(90, 0, -90), extrude=.003)
 
 light_day(sun=(50, 0, -38), power=3.5, sky='#5db4f5', sky2='#cfeaff', ambient=.7, soft=1.5)
 

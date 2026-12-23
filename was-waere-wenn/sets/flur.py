@@ -134,7 +134,7 @@ for a, z in jule:
 for a, z in du:
     strich(JX - .07, z, .1, PB, random.uniform(-3, 3))
     zahl(str(a), JX - .06, z + .027, PB, .046, random.uniform(-6, 6))
-for z in (1.51, 1.532, 1.557, 1.578, 1.606):          # "in den Ferien schon wieder"
+for z in (1.54, 1.561, 1.584, 1.604, 1.632):          # "in den Ferien schon wieder"
     strich(JX - .066 + random.uniform(-.006, .006), z, random.uniform(.065, .11), PB, random.uniform(-4, 4))
 zahl('DU', JX - .065, .795, PB, .066, -4)
 zahl('JULE', JX + .06, .79, PR, .052, 5)
@@ -327,4 +327,4 @@ cam.data.dof.use_dof = True
 cam.data.dof.focus_distance = 2.55
 cam.data.dof.aperture_fstop = 2.2
 render('flur', 'b', {'tuerrahmen': (JX, 1.38, 0), 'links': (JX - .72, 1.0, 0), 'rechts': (JX + .72, 1.0, 0), 'marke_du': (JX - .05, FY, 1.475), 'marke_jule': (JX + .06, FY, 1.375),
-                         'marke_neu': (JX - .05, FY, 1.606)})
+                         'marke_neu': (JX - .05, FY, 1.632)})

@@ -554,11 +554,7 @@ render('kinderzimmer', 'c', {'spiegel': (.5, .15, 0), 'mitte': (-.35, .3, 0), 'l
 # d: Fuesse auf Fliesen
 for o in MATTE:
     o.location.x += .72; o.location.y -= .3
-def schlappen():
-    for s in (-1, 1):
-        ball(s * .07, 0, .014, .1, mat('#fff0d2', .9), scale=(.5, 1.45, .14), sub=4); ball(s * .07, 0, .028, .098, mat('#2f62b8', .95), scale=(.48, 1.4, .13), sub=4)
-        ball(s * .07, -.058, .034, .06, mat('#ff8a4a', .95, noise=.1, noise_scale=40), scale=(.92, 1.4, .85), sub=4); ball(s * .07, -.10, .085, .02, '#fff0d2', sub=3)
-place(schlappen, .62, .28, 0, -22)
+point(.9, .3, 1.5, 9, '#ffb060', .12)
 # Mondlicht als Fensterfleck
 sunpatch([(-.42, 1.5, .42, 2.45)], -2.6, 3.4, 36, '#b4ccff', slant=-.1, lim=-9)
 camera((0, -1.55, .92), (0, .12, .16), 38)

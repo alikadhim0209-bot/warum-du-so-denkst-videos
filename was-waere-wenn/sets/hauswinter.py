@@ -12,6 +12,7 @@ def window(*a, **k):
     _fenster_roh(*a, **k)
     for i, o in enumerate(q for q in bpy.context.scene.objects if q.name not in alt):
         o.location.y -= i * .002
+        o.scale.x *= 1 + .005 * i
 
 
 bl.window = window
@@ -155,7 +156,7 @@ def lichterkette(pts, abstand=.24, r=.045, kabel='#24523f', leucht=None, start=0
             q = a.lerp(b, rest / L)
             cyl(q.x, q.y, q.z - .045, .017, .05, kabel, seg=12)
             c = LICHT[i % len(LICHT)]
-            ball(q.x, q.y, q.z - .045 - r * 1.05, r, mat(c, .4, emit=2.6), scale=(1, 1, 1.35), sub=3)
+            ball(q.x, q.y, q.z - .045 - r * 1.05, r, mat(c, .4, emit=1.25), scale=(1, 1, 1.35), sub=3)
             i += 1
             rest += abstand
         rest -= L
@@ -205,7 +206,7 @@ def fenster(x, z, w, h, y=FY, laden='#3f8f88', vorhang='#f2635a', kasten=False, 
                 box(x + s * (w / 2 + .25), y - .08, z + .08 + k * (h - .1) / 6, .27, .03, .05, mat('#58aaa2', .7), .01)
     box(x, y - .06, z, .05, .04, h, '#fff2dc', .01)
     box(x, y - .063, z + h * .58, w, .04, .05, '#fff2dc', .01)
-    schneekante(x - w / 2 - .08, y - .13, x + w / 2 + .08, y - .13, z - .03, .07)
+    schneewulst(x - w / 2 - .11, x + w / 2 + .11, y - .13, z - .05, .22, .11)
     if licht:
         area(x, y - .22, z + h * .4, w * .8, 14, '#ffb65c', rot=(-62, 0, 0))
 
@@ -250,7 +251,7 @@ def daemmerung(p=1.35, rot=(58, 0, -38), amb=.62):
 def flocken(x0, y0, x1, y1, zmax, n=260, r=.018):
     m = mat('#ffffff', emit=.5)
     for _ in range(n):
-        ball(random.uniform(x0, x1), random.uniform(y0, y1), random.uniform(.2, zmax), r * random.uniform(.6, 1.3), m, sub=1)
+        ball(random.uniform(x0, x1), random.uniform(y0, y1), random.uniform(.2, zmax), r * random.uniform(.6, 1.3), m, sub=2).visible_shadow = False
 
 
 def huegel_hinten(y=16):
@@ -294,7 +295,7 @@ if WILL in (None, 'a'):
     tuer(1.35)
     # Dachrinne, Fallrohr, Schneewulst, Eiszapfen
     tube([(-HW / 2 - .42, TY - .05, TZ - .02), (HW / 2 + .42, TY - .05, TZ - .02)], .07, mat('#8a5a48', .5))
-    schneekante(-HW / 2 - .38, TY + .02, HW / 2 + .38, TY + .02, TZ + .14, .13)
+    schneewulst(-HW / 2 - .46, HW / 2 + .46, TY + .06, TZ + .1, .42, .2)
     for i in range(26):
         xx = random.uniform(-HW / 2 - .35, HW / 2 + .35)
         if -3.6 < xx < .7:
@@ -336,7 +337,7 @@ if WILL in (None, 'a'):
         tl.append((-5.5 + math.cos(a) * rr, -1.6 + math.sin(a) * rr, .62 + k * 3.35))
     for i, p in enumerate(tl):
         if p[1] < -1.5:
-            ball(*p, .055, mat(LICHT[i % 6], .4, emit=2.6), sub=3)
+            ball(*p, .055, mat(LICHT[i % 6], .4, emit=1.25), sub=3)
     point(-5.2, -3.3, 1.6, 26, '#ffb75a', .5)
     zaun(-9.5, -4.3, -2.75); zaun(4.3, 9.5, -2.75)
     # Briefkasten, Schlitten, Laterne im Schnee
@@ -429,7 +430,7 @@ def schuppen(x, y, w=2.2, d=1.7, h=1.95):
     window(x + .55, f, 1.0, .52, .52, frame='#fff0dc', glass='#ffc866')
     box(x + .55, f - .03, 1.0, .5, .012, .5, mat('#ffb850', emit=.7), 0)
     box(x + .55, f - .04, 1.0, .04, .04, .52, weiss, 0); box(x + .55, f - .04, 1.25, .52, .04, .04, weiss, 0)
-    schneekante(x + .25, f - .12, x + .85, f - .12, .95, .055)
+    schneewulst(x + .24, x + .86, f - .12, .94, .2, .1)
     tube([(x + .1, f, 1.86), (x + .1, f - .2, 1.86)], .015, '#2f3550')
     box(x + .1, f - .2, 1.6, .13, .13, .19, mat('#ffd98a', emit=2.6), .02); cyl(x + .1, f - .2, 1.79, .1, .07, '#2f3550', r2=.02)
     point(x + .1, f - .42, 1.65, 26, '#ffb75a', .12)
@@ -458,7 +459,7 @@ if WILL in (None, 'b'):
     for i in range(9):
         box(HW / 2 - (.17 if i % 2 else .12) + .035, FY + (.12 if i % 2 else .17) - .055, .44 + i * .42, .34 if i % 2 else .24, .24 if i % 2 else .34, .36, mat('#e8bd84', .9, noise=.08), .02)
     tube([(-HW / 2 - .42, TY - .05, TZ - .02), (HW / 2 + .42, TY - .05, TZ - .02)], .07, mat('#8a5a48', .5))
-    schneekante(0, TY + .02, HW / 2 + .38, TY + .02, TZ + .14, .13)
+    schneewulst(0, HW / 2 + .46, TY + .06, TZ + .1, .42, .2)
     for i in range(16):
         L = random.uniform(.12, .3)
         cyl(random.uniform(0, HW / 2 + .35), TY - .05, TZ - .07 - L, .003, L, mat('#cfe6ff', .15, emit=.15), r2=.022, seg=8)

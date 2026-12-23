@@ -224,7 +224,7 @@ if VIEW in (None, 'a'):
             box(s * w / 2, -.057, -.04, .1, .15, h + .06, frame, .02)
         for z in (-.05, h - .05):
             box(0, -.06, z, w + .1, .15, .1, frame, .02)
-        box(0, -.055, 0, .05, .08, h, frame, .012); box(0, -.055, h * .66, w, .08, .05, frame, .012)
+        box(0, -.055, 0, .05, .08, h, frame, .012); box(0, -.051, h * .66, w, .08, .05, frame, .012)
         box(0, -.17, -.12, w + .3, .36, .08, frame, .02)
     placed(lambda: ausblick(1.3, 1.25), -2.62, D / 2 - .02, 0, z=1.1)
     for i in range(9):                        # Scheibengardine
@@ -251,7 +251,7 @@ if VIEW in (None, 'a'):
         def sack():
             m = mat('#f1dcb4', 1, noise=.1, bump=.25)
             ball(0, 0, .27, .25, m, scale=(1, .8, 1.12), lumpy=.12); cyl(0, 0, .5, .09, .1, m, r2=.16, seg=20); cyl(0, 0, .5, .1, .025, '#c8453c', bevel=.008)
-            text('MEHL', 0, -.235, .27, .12, '#a8653a', extrude=.004)
+            text('MEHL', 0, -.25, .27, .12, '#a8653a', extrude=.004)
         placed(sack, x, y, r)
 
     def bagkorb():

@@ -262,8 +262,8 @@ def cobbles(x0, x1, y0, y1, inside, cols, s=.25, arc=.42, wl=3.2, dz=0.0):
     return multi(tv, tf, R, loc, c, vmat(.72, .1, 9))
 
 
-SQ_COLS = ['#c9ab86', '#b99a7c', '#d3b792', '#ab9384', '#bfa58f', '#a88f86']
-STR_COLS = ['#a59c9e', '#968f98', '#b3a8a2', '#8b8792', '#a39a94']
+SQ_COLS = ['#d6b68d', '#c8a684', '#e0c39a', '#ba9f8c', '#ceb196', '#b89c90']
+STR_COLS = ['#b8aaa4', '#a89c9e', '#c8b8a8', '#9d9396', '#bdab9c']
 grout = mat('#8a7264', 1, noise=.2)
 hgrid(-90, 90, -110, 110, 1.6, mat('#79b84a', 1, noise=.25, noise_scale=.25), -.12)
 hgrid(-15, 15, -20, 11.8, .8, grout, -.02)
@@ -1157,10 +1157,10 @@ def w_limo(w, D):
 
 
 BUD = {}
-for key, x, y, r, a in (('zucker', -10.6, -3.6, 78, (2.6, '#ff7fae', '#fff2dc', 'ZUCKERWATTE', w_zucker, '#c23a72')),
-                        ('obst', -10.7, -7.6, 88, (2.8, '#43a84f', '#fff2dc', 'OBST', w_obst, '#2f7a3f')),
+for key, x, y, r, a in (('zucker', -8.5, -1.9, 70, (2.6, '#ff7fae', '#fff2dc', 'ZUCKERWATTE', w_zucker, '#c23a72')),
+                        ('obst', 9.3, -2.6, -72, (2.8, '#43a84f', '#fff2dc', 'OBST', w_obst, '#2f7a3f')),
                         ('brezel', 10.4, 7.0, -14, (2.7, '#ffb02e', '#fff2dc', 'BREZELN', w_brezel, '#a8502a')),
-                        ('limo', -11.2, -12.2, 95, (2.6, '#2f9ad8', '#fff2dc', 'LIMO', w_limo, '#2f6fb0'))):
+                        ('limo', .3, -17.0, 197, (2.6, '#2f9ad8', '#fff2dc', 'LIMO', w_limo, '#2f6fb0'))):
     with At(x, y, 0, r) as g:
         bude(*a)
     BUD[key] = g
@@ -1233,15 +1233,22 @@ def bierbank(x, y, rot=0, tc='#e8483c'):
 
 
 with At() as G_KLEIN:       # alles, was auf dem Platz herumsteht (bei Bedarf ausblendbar)
-    kiste(-9.1, -5.7, 0, 10, fill='#e8483c'); kiste(-9.15, -6.2, 0, -8, fill='#ffa02e'); kiste(-9.5, -5.9, .36, 30, '#c27f44', fill='#8fd04a')
-    fass(-9.0, -1.6); fass(-9.65, -1.35, s=.95); topf(-9.0, -1.6, .84, .7)
-    stehtisch(-8.2, -2.5) ; stehtisch(9.4, 4.6, '#ffe2ac')
-    topf(-9.3, -9.6, 0, 1.2); topf(-13.4, 1.4, .0, 1.2, GER[1:3]); topf(-13.4, -5.8, 0, 1.2)
-    ballons(-9.2, -4.9, 0, 11, 3.1, 1.15)
-    fass(8.6, 7.6); kiste(12.2, 6.3, 0, 20, fill='#ffd23e')
-    bierbank(-11.7, .7, 82)
+    fass(-9.9, .1); fass(-10.4, -.4, s=.95); topf(-9.9, .1, .84, .7)
+    ballons(-9.5, .5, 0, 11, 3.1, 1.15)
+    stehtisch(-7.0, -4.6)
+    topf(-12.9, -5.8, 0, 1.2); topf(-13.4, 1.4, .0, 1.2, GER[1:3])
+    bierbank(-11.9, -.6, 82); bierbank(-11.7, -7.6, 88, '#2f9ad8'); bierbank(-9.0, -11.0, 80, '#ffc02e')
+    fass(8.7, 7.6)
+with At() as G_OST:         # Sachen vor der Hecke, in Ansicht e weg
+    kiste(8.0, -4.4, 0, 10, fill='#e8483c'); kiste(8.6, -4.75, 0, -8, fill='#ffa02e'); kiste(8.3, -4.6, .36, 30, '#c27f44', fill='#8fd04a')
+    stehtisch(9.7, 4.4, '#ffe2ac'); topf(8.2, -.9, 0, 1.1)
+with At() as G_ECKE:        # Rand der Huepfburg-Ecke
+    ballons(10.2, -9.7, 0, 13, 3.0, 1.2); ballons(2.3, -18.0, 0, 11, 3.0, 1.15)
+    topf(9.4, -18.6, 0, 1.3); topf(1.55, -18.9, 0, 1.2, ['#ffffff', '#ff6fa3', '#8a5fd0'])
+    bench(12.6, -13.0, -90); topf(12.6, -11.6, 0, 1.2); topf(12.7, -14.5, 0, 1.2, GER[1:3])
+    kiste(-1.6, -16.2, 0, 12, fill='#ffd23e'); fass(-1.7, -17.0)
 for s in (-1, 1):
-    laterne(s * 4.6, 9.5, .14)
+    laterne(s * 4.85, 10.5, .14)
     laterne(s * 4.7, 24.0, H(24.0) + .12)
     laterne(s * 12.6, -9.8 if s > 0 else -.6, 0)
     for yy in (18.3, 22.4, 24.6, 28.6, 30.6):
@@ -1264,30 +1271,31 @@ with At() as G_WIMPEL:
     for yy, z in ((17.4, 5.6), (23.2, 5.6), (29.2, 5.4)):
         wimpel((-5.2, yy, H(yy) + z), (5.2, yy, H(yy) + z), 1.0)
 with At() as G_WIMPEL2:
-    M_ = (.2, -1.0, 5.6)
-    wimpel((-13.9, 1.4, 6.3), (-5.2, 10.6, 6.9), .9)
-    wimpel((-14.0, -5.6, 6.4), (5.2, 10.6, 6.7), 2.2)
-    wimpel((5.2, 10.6, 6.9), (18.0, 3.2, 6.2), 1.3)
-    lichter((-14.0, -5.8, 5.6), (-5.2, 10.6, 5.6), 1.2, .7)
+    wimpel((-14.0, 5.0, 8.0), (-5.2, 10.7, 7.9), .9)
+    wimpel((5.2, 10.7, 7.4), (18.0, 6.6, 7.2), 1.2)
+    lichter((-14.0, 1.8, 6.0), (-5.2, 10.6, 6.6), .7, .7)
+with At() as G_WIMPEL3:
+    wimpel((-14.0, -4.6, 7.2), (.2, -4.2, 6.7), .8, .4, .5)
+    wimpel((.2, -4.2, 6.7), (14.6, -6.0, 7.2), .8, .4, .5)
 
 # Konfetti
 n = 900
 cx, cyv = rs.uniform(-9, 9, n), rs.uniform(-15, 8.5, n)
-R = rotz(rs.uniform(0, 6.28, n), .028, .04, 1)
+R = rotz(rs.uniform(0, 6.28, n), .045, .06, 1)
 multi([(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [(0, 1, 2, 3)], R, np.stack([cx, cyv, np.full(n, .012)], 1), pick(FEST, n), vmat(.8, 0), False)
 
 # ------------------------------------------------------------------ Hecke + Beet im Osten
 HX = 12.1
 hgrid(11.7, 18.4, -9.2, 8.5, .6, mat('#7dbb4a', 1, noise=.25, noise_scale=1.2), .0)
 with At() as G_HECKE:
-    heckenblock(HX, HX + 1.0, -9.0, 8.2, 1.75)
+    heckenblock(HX, HX + 1.0, -9.0, 8.2, 2.0)
     for yy in np.arange(-9.2, 8.6, .62):                   # Rasenkante aus Stein
         box(11.62, yy, -.05, .16, .6, .16, mat(random.choice(['#cfc4bb', '#c2b6ae', '#d8cdc2']), .9, noise=.1), .03, seg=2)
 grass(11.7, -5, 12.15, 8.2, 700, h=.1)
 for yy in (-6.2, 1.8, 8.9):
     baum(15.0, yy, 0, 5.4 + rs.uniform(-.4, .5), 1.25)
 # Beet: halbrund vor der Hecke, y -9.2 .. -4.6
-BY0, BY1, BX0 = -9.2, -4.7, 9.6
+BY0, BY1, BX0 = -7.9, -4.0, 9.6
 erd = mat('#7a4a30', 1, noise=.35, noise_scale=7, bump=.6)
 bm_pts = []
 for i in range(41):
@@ -1319,7 +1327,7 @@ px, py = rs.uniform(BX0, HX, n), rs.uniform(BY0, BY1, n)
 k = in_beet(px, py)
 px, py = px[k], py[k]
 # Freiraum um die Figur
-k = np.hypot((px - BEETX) / .33, (py + 6.6) / .55) > 1
+k = np.hypot((px - BEETX) / .33, (py + 5.95) / .5) > 1
 px, py = px[k], py[k]
 FC = [['#ff4d5e', '#ff6fa3'], ['#ffd23e', '#ff9a2e'], ['#ffffff', '#ffe28a'], ['#8a5fd0', '#b48af0'], ['#ff6fa3', '#ffc4de']]
 zone = (np.floor((py - BY0) / .75).astype(int)) % 5
@@ -1332,12 +1340,35 @@ for z in range(5):
             o = blumen(P, .36 if front else .62, FC[z], .085)
             if front:
                 FGFL += [q for q in o if q]
-for yy in (-9.0, -4.9):
+for yy in (-8.2, -3.85):
     with At(11.3, yy):
         bush(0, 0, .45, '#4f9f38')
 
+def ring(r0, r1, z, h, m, n=8, bev=.035):
+    """n-eckiger Ring (Brunnenrand)."""
+    V, F = [], []
+    for i in range(n):
+        a = i / n * 2 * math.pi
+        for q, zz in ((r1, z), (r1, z + h), (r0, z + h), (r0, z)):
+            V.append((math.cos(a) * q, math.sin(a) * q, zz))
+    for i in range(n):
+        j = (i + 1) % n
+        for k in range(4):
+            F.append((i * 4 + k, j * 4 + k, j * 4 + (k + 1) % 4, i * 4 + (k + 1) % 4))
+    bm = bmesh.new()
+    vs = [bm.verts.new(v) for v in V]
+    for f in F:
+        bm.faces.new([vs[k] for k in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bev, segments=3, profile=.5, affect='EDGES')
+    me = bpy.data.meshes.new('ring')
+    bm.to_mesh(me)
+    bm.free()
+    return _mylink(bpy.data.objects.new('ring', me), m)
+
+
 # ------------------------------------------------------------------ Oben: Brunnen, Linde, Kirche
-BRX, BRY = 2.5, 38.6
+BRX, BRY = 2.5, 36.7
 
 
 def brunnen():
@@ -1349,13 +1380,13 @@ def brunnen():
     for i in range(n):
         a = (i + .5) / n * 2 * math.pi
         w = 2 * R * math.tan(math.pi / n) + .12
-        box(math.cos(a) * R, math.sin(a) * R, .15, .24, w, .62, st, .04, math.degrees(a))
-        box(math.cos(a) * (R + .02), math.sin(a) * (R + .02), .75, .42, w + .1, .13, st2, .05, math.degrees(a))
-        box(math.cos(a) * (R + .13), math.sin(a) * (R + .13), .28, .05, w * .6, .34, st2, .03, math.degrees(a))
+        box(math.cos(a) * (R + .055), math.sin(a) * (R + .055), .28, .07, w * .6, .34, st2, .03, math.degrees(a))
         a2 = i / n * 2 * math.pi
-        cyl(math.cos(a2) * R * 1.09, math.sin(a2) * R * 1.09, .15, .14, .66, st2, seg=16)
+        cyl(math.cos(a2) * (R + .16), math.sin(a2) * (R + .16), .15, .13, .62, st2, seg=16)
+    ring(R - .12, R + .2, .1, .68, st)
+    ring(R - .2, R + .36, .75, .15, st2, bev=.05)
     wa = mat('#3fb0dc', .08, emit=.12, noise=.18, noise_scale=3, bump=.15)
-    cyl(0, 0, .3, R - .05, .34, wa, seg=48)
+    cyl(0, 0, .3, R - .02, .34, wa, seg=8)
     cyl(0, 0, .15, .42, .75, st2, r2=.3, bevel=.02)
     cyl(0, 0, .9, .2, .75, st, r2=.16)
     cyl(0, 0, 1.6, .2, .2, st2, r2=.78)
@@ -1379,19 +1410,19 @@ def brunnen():
             t = k / 9
             r = .72 + t * .62
             pts.append((math.cos(a) * r, math.sin(a) * r, 1.9 + .32 * t - 1.55 * t * t))
-        tube(pts, .028, jm)
+        tube(pts, .022, jm)
         ball(math.cos(a) * 1.34, math.sin(a) * 1.34, .67, .12, jm, scale=(1, 1, .3), sub=2, lumpy=.3)
     for i in range(8):
         a = (i) / 8 * 6.283
         if i % 2:
-            with At(math.cos(a) * 1.75, math.sin(a) * 1.75, .88):
+            with At(math.cos(a) * 1.74, math.sin(a) * 1.74, .9):
                 topf(0, 0, 0, .55)
 
 
 with At(BRX, BRY, ZTOP, 22.5) as G_BRUNNEN:
     brunnen()
 
-with At(-1.4, 52.6, ZTOP):       # Kirche
+with At(-.3, 52.6, ZTOP):       # Kirche
     wm = mat('#fbe3b8', .9, noise=.08, noise_scale=1.5)
     sm = mat('#cfa67f', .9, noise=.15)
     prism([(-4.2, 0), (4.2, 0), (4.2, 5.2), (0, 9.4), (-4.2, 5.2)], 12, wm, (0, 6, 0))
@@ -1414,24 +1445,22 @@ with At(-1.4, 52.6, ZTOP):       # Kirche
     beam(0, 6.6, -.2, 7.24, -3.32, .07, mat('#2f3550'), .03)
     for s in (-1, 1):
         prism([(-.32, 0), (.32, 0), (.32, 1.1), (0, 1.5), (-.32, 1.1)], .1, mat('#5a3a34'), (s * .62, -3.2, 8.1))
-    kegel(2.35, 10.2, 5.6, 8, '#c24b33', '#cf5a3e', prof=((0, 1), (.35, .52), (.7, .16), (1, 0)))
-    ball(0, -0, 15.9, .22, mat('#ffc02e', .3, .4))
-    cyl(0, 0, 15.9, .04, 1.0, mat('#ffc02e', .3, .4))
-# Turmspitze sitzt ueber dem Turm (y=-1.4)
-for o in bpy.context.scene.collection.objects[-4:]:
-    o.location.y -= 1.4
+    with At(0, -1.4, 0, 22.5):
+        kegel(2.55, 10.2, 5.2, 8, '#c24b33', '#cf5a3e', prof=((0, 1), (.35, .52), (.7, .16), (1, 0)))
+        ball(0, 0, 15.45, .22, mat('#ffc02e', .3, .4))
+        cyl(0, 0, 15.45, .04, .9, mat('#ffc02e', .3, .4))
 
-baum(-5.6, 39.4, ZTOP, 6.6, 1.75, dens=70, leaf=.17)       # grosse Linde oben links (von unten gesehen)
+baum(-4.7, 36.4, ZTOP, 5.5, 1.7, dens=70, leaf=.17)       # grosse Linde oben links (von unten gesehen)
 baum(8.0, 42.0, ZTOP, 6.0, 1.5)
 baum(-9.6, 46.5, ZTOP, 5.6, 1.4)
 baum(8.6, 49.5, ZTOP, 5.4, 1.3)
 hgrid(-14, -9.5, 34, 52, 1, mat('#79b84a', 1, noise=.25), .02)
-with At(-5.6, 39.4, ZTOP):
+with At(-4.7, 36.4, ZTOP):
     cyl(0, 0, 0, .95, .42, mat('#c98548', .7, wood=True), seg=8, smooth=False)       # Rundbank
     cyl(0, 0, .42, 1.05, .07, mat('#d99a5c', .6, wood=True), seg=8, smooth=False)
     cyl(0, 0, .45, .6, .1, erd, seg=8)
-topf(5.4, 36.0, ZTOP, 1.3); topf(-3.9, 35.4, ZTOP, 1.2, ['#ffffff', '#ff6fa3', '#8a5fd0'])
-laterne(5.0, 40.8, ZTOP)
+topf(5.6, 37.4, ZTOP, 1.3); topf(-3.6, 34.5, ZTOP, 1.2, ['#ffffff', '#ff6fa3', '#8a5fd0'])
+laterne(5.4, 39.6, ZTOP)
 wimpel((-5.4, 34.4, ZTOP + 5.0), (5.4, 34.4, ZTOP + 5.0), .8)
 with At(-9.3, 36.5, ZTOP, 90):
     haus(6, 5, 1, '#ffd98f', BRN, T1, '#2f7f78', False, 3)
@@ -1464,7 +1493,7 @@ for x, y, z, s in ((-40, 120, 47, 5), (22, 130, 58, 5.5), (62, 110, 40, 4.5), (-
     cloud(x, y, z, s)
 
 # ------------------------------------------------------------------ Licht und Ansichten
-light_day(sun=(52, 0, -48), power=3.7, sky='#4fb0f2', sky2='#cfeeff', ambient=.62, warm='#ffdca4', soft=1.6)
+light_day(sun=(52, 0, -48), power=3.7, sky='#4fb0f2', sky2='#cfeeff', ambient=.85, warm='#ffdca4', soft=1.6)
 SUN = bpy.data.objects['sun']
 
 
@@ -1499,56 +1528,68 @@ def P(x, y, dz=0):
     return (x, y, H(y) + dz)
 
 
+if '--layout' in sys.argv:
+    def render(name, view, anchors, **k):
+        c = bpy.context.scene.camera
+        bpy.context.view_layer.update()
+        s_ = bpy.context.scene
+        s_.render.resolution_x, s_.render.resolution_y = PLATE_W, PLATE_H
+        print('LAY', view)
+        for n_, p in anchors.items():
+            q = world_to_camera_view(s_, c, Vector(p))
+            print('LAY   %-12s x %5d y %5d ppm %4d' % (n_, q.x * PLATE_W - 96, (1 - q.y) * PLATE_H - 54, c.data.lens / 36 * PLATE_W / q.z))
+
+
 # a: Totale von Sueden ueber den Platz auf Buehne, Karussell und Bergstrasse
-sonne(40, -52)
-kam((.2, -13.6, 2.05), (.2, 0, 2.55), 27)
+sonne(46, -34)
+kam((.2, -14.9, 2.0), (.2, 0, 2.55), 25)
 render('markt', 'a', {
-    'mitte': (0, -5.6, 0), 'links': (-2.7, -5.4, 0), 'rechts': (2.8, -5.4, 0), 'buehne': buehne_pt(.2, -.9), 'buehne2': buehne_pt(-1.3, -.7), 'buehne3': buehne_pt(1.5, -.7),
-    'karussell': (KX - .4, KY - 3.4, 0), 'vorne1': (-3.0, -7.2, 0), 'vorne2': (.1, -7.3, 0), 'vorne3': (3.0, -7.2, 0),
-    'hinten1': (-2.6, -.6, 0), 'hinten2': (2.0, -.4, 0), 'hinten3': (-.4, 1.5, 0), 'strasse': (0, 11, H(11)), 'brunnen': P(.8, 34.6)}, exposure=-.1)
+    'mitte': (.1, -7.8, 0), 'links': (-2.4, -7.7, 0), 'rechts': (2.7, -7.7, 0), 'buehne': buehne_pt(.2, -.9), 'buehne2': buehne_pt(-1.3, -.7), 'buehne3': buehne_pt(1.5, -.7),
+    'karussell': (KX - .5, KY - 3.5, 0), 'vorne1': (-3.3, -8.3, 0), 'vorne2': (.2, -8.4, 0), 'vorne3': (3.5, -8.3, 0),
+    'hinten1': (-3.0, -2.2, 0), 'hinten2': (2.2, -1.8, 0), 'hinten3': (-.4, .5, 0), 'strasse': (0, 11, H(11)), 'brunnen': P(-.2, 34.4)})
 
 # b: vom Platz die Bergstrasse hinauf
 sonne(42, -40)
-weg(G_WIMPEL2)
-kam((-.5, 3.4, 1.45), (.15, 14, 2.75), 30)
+weg(G_WIMPEL2, G_WIMPEL3)
+kam((-.4, 2.2, 1.6), (0, 12, 2.0), 26)
 render('markt', 'b', {
-    'mitte': (-.2, 8.4, 0), 'links': (-2.2, 8.6, 0), 'rechts': (2.0, 8.6, 0), 'unten': (0, 8.0, 0), 'laster': P(0, 11.6), 'lastermitte': P(0, 20),
-    'lasteroben': P(-.7, 33.2), 'brunnen': P(1.6, 34.3), 'rollstuhl': P(-.4, 34.0)}, exposure=-.1)
-da(G_WIMPEL2)
+    'mitte': (-.2, 8.0, 0), 'links': (-2.0, 8.1, 0), 'rechts': (1.8, 8.1, 0), 'unten': (0, 7.7, 0), 'laster': P(0, 10.8), 'lastermitte': P(0, 20),
+    'lasteroben': P(-.9, 33.4), 'brunnen': P(.4, 34.3), 'rollstuhl': P(-.1, 34.2)})
+da(G_WIMPEL2, G_WIMPEL3)
 
-# c: oben am Brunnen, Blick die Strasse hinunter auf den Platz
-sonne(44, -128)
-kam((.4, 43.4, ZTOP + 2.35), (-.25, 30, ZTOP - .9), 28)
+# c: oben am Brunnen im Schatten der Linde, Blick die Strasse hinunter auf den Platz
+sonne(45, -97)
+kam((-.5, 43.0, ZTOP + 2.4), (-.5, 33, ZTOP + 1.12), 28)
 render('markt', 'c', {
-    'brunnen': P(1.0, 37.6), 'opa': P(.25, 38.3), 'mitte': P(-.4, 38.0), 'links': P(1.0, 39.3), 'rechts': P(-2.2, 38.6),
-    'laster': P(-1.9, 34.6), 'fahrer': P(-.4, 36.2), 'strasse': P(0, 27), 'unten': (0, 7, 0)}, exposure=-.05)
+    'brunnen': P(.3, 36.0), 'opa': P(-.15, 37.1), 'mitte': P(-.6, 36.9), 'links': P(.35, 37.5), 'rechts': P(-2.9, 37.3),
+    'laster': P(-1.7, 33.9), 'fahrer': P(-2.7, 36.3), 'strasse': P(0, 27), 'unten': (0, 7, 0)})
 
-# d: Halbtotale auf dem Platz vor Buehne und Buden
-sonne(40, -52)
-kam((-1.6, -6.6, 1.4), (-5.6, 1.4, 1.5), 30, 5.2, 2.0)
+# d: Halbtotale auf dem Platz vor Buehne und Zuckerwattebude
+sonne(48, -24)
+kam((-1.9, -6.4, 1.3), (-7.0, 1.4, 1.42), 31, 5.2, 2.4)
 render('markt', 'd', {
-    'jule': (-3.4, -2.2, 0), 'mitte': (-3.75, -2.0, 0), 'links': (-5.0, -3.0, 0), 'rechts': (-2.3, -1.6, 0), 'buehne': buehne_pt(.2, -.9)}, exposure=-.1)
+    'jule': (-4.6, -2.2, 0), 'mitte': (-4.5, -1.9, 0), 'links': (-5.7, -3.0, 0), 'rechts': (-3.3, -1.3, 0), 'buehne': buehne_pt(.2, -.9)})
 
-# e: Hecke mit freiem Streifen, Beet rechts
+# e: Hecke mit freiem Streifen, Beet rechts. h1..h10 hintere Reihe, v1..v10 vordere Reihe
 sonne(38, -78)
-weg(G_KAR, BUD['brezel'], G_WIMPEL2)
-kam((3.3, -1.55, 1.5), (12, -1.55, 1.42), 26)
-A = {'hecke': (11.0, .2, 0), 'mitte': (9.6, -1.0, 0), 'beet': (BEETX, -6.6, .13), 'jule': (BEETX, -6.6, .13)}
-A['beet'] = (BEETX, -6.6, .13)
+weg(G_KAR, BUD['brezel'], BUD['obst'], G_OST, G_WIMPEL2, G_WIMPEL3)
+kam((2.4, -1.5, 1.5), (12, -1.5, 1.88), 25)
+A = {'hecke': (11.0, .2, 0), 'mitte': (9.4, -1.2, 0), 'beet': (BEETX, -5.95, .13), 'jule': (BEETX, -5.95, .13)}
 for i in range(10):
-    A['h%d' % (i + 1)] = (11.15, 3.7 - i * .9, 0)
-    A['v%d' % (i + 1)] = (10.2, 3.3 - i * .82, 0)
-render('markt', 'e', A, fg=FGFL + [o for o in RAND if o.location.x < BEETX - .1], exposure=-.1)
-da(G_KAR, BUD['brezel'], G_WIMPEL2)
+    A['h%d' % (i + 1)] = (11.15, 3.5 - i * .76, 0)
+    A['v%d' % (i + 1)] = (10.15, 3.05 - i * .7, 0)
+render('markt', 'e', A, fg=FGFL + [o for o in RAND if o.location.x < BEETX - .1])
+da(G_KAR, BUD['brezel'], BUD['obst'], G_OST, G_WIMPEL2, G_WIMPEL3)
 
-# f: am Bordstein unten an der Bergstrasse, im Schatten; Blick auf den Platz
-sonne(40, -62)
-kam((-.6, 15.6, H(15.6) + 1.15), (-2.3, 9, 1.0), 32, 4.4, .9)
+# f: am Bordstein unten an der Bergstrasse, im Hausschatten; Blick auf den Platz mit Karussell
+sonne(36, -108)
+kam((-1.6, 14.0, 1.5), (3.75, 8.05, 1.36), 35, 5.6, 1.6)
 render('markt', 'f', {
-    'bordstein': P(-3.25, 11.6, .15), 'du': P(-3.25, 11.6, .15), 'opa': P(-1.9, 11.4), 'links': P(-1.4, 11.6), 'rechts': P(-3.6, 11.9, .14), 'mitte': P(-2.4, 11.4)})
+    'bordstein': P(3.3, 10.6, .15), 'du': P(3.3, 10.6, .15), 'opa': P(1.25, 9.25), 'links': P(3.1, 10.6), 'rechts': P(1.15, 9.15), 'mitte': P(2.1, 9.9)}, exposure=.15)
 
 # g: Suedost-Ecke fuer die Huepfburg
-sonne(42, -125)
-kam((-.5, -6.6, 1.6), (6.6, -15.5, 1.9), 28)
+sonne(44, -122)
+weg(G_WIMPEL3)
+kam((-.5, -6.6, 1.6), (6.6, -15.5, 1.75), 28)
 render('markt', 'g', {
-    'huepfburg': (6.3, -14.6, 0), 'mitte': (3.3, -11.0, 0), 'links': (5.6, -9.9, 0), 'rechts': (1.6, -12.6, 0), 'laster': (4.6, -12.6, 0)}, exposure=-.1)
+    'huepfburg': (6.3, -14.6, 0), 'mitte': (3.2, -11.0, 0), 'links': (5.4, -9.9, 0), 'rechts': (1.4, -12.0, 0), 'laster': (4.6, -12.6, 0)})

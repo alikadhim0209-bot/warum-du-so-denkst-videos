@@ -442,7 +442,7 @@ for ang, dist, z, s in [(112, 170, 66, 6), (86, 170, 80, 6), (66, 170, 64, 5), (
     for i in range(7):
         k = i - 3
         ball(math.cos(a) * dist + k * math.sin(a) * s * .8, math.sin(a) * dist - k * math.cos(a) * s * .8, z + random.uniform(0, .3) * s,
-             s * (1.05 - abs(k) * .17) * random.uniform(.85, 1.1), mat('#ffffff', 1, emit=.5), lumpy=.1, sub=3)
+             s * (1.05 - abs(k) * .17) * random.uniform(.85, 1.1), mat('#ffffff', 1, emit=.5), lumpy=.1, sub=4)
 light_day(sun=(50, 0, -38), power=3.4, sky='#5db4f5', sky2='#cfeaff', ambient=.68, soft=1.5)
 
 EX = -.15

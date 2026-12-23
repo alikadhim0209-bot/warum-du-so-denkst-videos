@@ -4,6 +4,31 @@ from mathutils import noise as _mn
 
 
 # ---------- Zusatzteile (nur fuer dieses Set) ----------
+import bl
+
+
+def window(x, y, z, w=1.1, h=1.3, frame='#ffffff', glass='#bfe6ff', rot=0, lit=False, cross=True, sill=True):
+    """Wie bl.window, aber mit gestaffelten Leistentiefen (keine deckungsgleichen Flaechen an den Ecken)."""
+    a = math.radians(rot)
+
+    def P(dx, dy):
+        return x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a)
+    g = mat('#ffd98a', emit=1.6) if lit else mat(glass, rough=.12, emit=.25)
+    box(*P(0, 0), z, w, .05, h, g, 0, rot)
+    for dx in (-w / 2, w / 2):
+        box(*P(dx, -.03), z - .03, .09, .12, h + .06, frame, .015, rot)
+    for zz in (z - .06, z + h - .03):
+        box(*P(0, -.036), zz, w + .102, .142, .092, frame, .015, rot)
+    if cross:
+        box(*P(0, -.03), z, .05, .085, h, frame, .01, rot)
+        box(*P(0, -.03), z + h * .55, w, .07, .05, frame, .01, rot)
+    if sill:
+        box(*P(0, -.11), z - .125, w + .24, .25, .07, frame, .015, rot)
+
+
+bl.window = window      # house() nutzt damit ebenfalls die eigenen Fenster
+
+
 def _mesh(verts, faces, mats, idx=None, smooth=False, loc=(0, 0, 0)):
     me = bpy.data.meshes.new('q')
     me.from_pydata(verts, [], faces)
@@ -359,7 +384,7 @@ if 'a' in V:   # ---------- Ladenstrasse am Nachmittag ----------
     o = box(-5.55, 2.575, .1, .5, .02, .74, '#31443f', .005)
     o.rotation_euler = (math.radians(-15), 0, 0)
     for i, (tx, tz) in enumerate((('Brezel', .66), ('1 Euro', .45))):
-        o = text(tx, -5.55, 2.5 + (.0 if i == 0 else .055) * -1 + .035, tz, .15, mat('#ffe28a' if i == 0 else '#ffffff', emit=.2), extrude=.003, rot=(75, 0, 0))
+        o = text(tx, -5.55, 2.610 if i == 0 else 2.555, tz, .15, mat('#ffe28a' if i == 0 else '#ffffff', emit=.2), extrude=.003, rot=(75, 0, 0))
     cone_tree(-.55, 3.45, 2.0)
     cone_tree(6.25, 3.45, 2.0)
     bench(-7.6, 3.0, 0, w=1.6)
@@ -375,8 +400,8 @@ if 'a' in V:   # ---------- Ladenstrasse am Nachmittag ----------
     bin_(-1.6, 3.15)
     bike(8.7, 3.05, '#3f9f8a', 3)
     # Wimpelkette
-    for x0_, x1_ in ((-6.2, -1.1), (-1.1, 4.0)):
-        P_ = [(x0_ + (x1_ - x0_) * i / 14, 2.75, 3.7 - .5 * (1 - (i / 7 - 1) ** 2) + (.25 if x0_ < -2 and i < 1 else 0)) for i in range(15)]
+    for x0_, x1_ in ((-6.2, -1.1), (-1.1, 3.8)):
+        P_ = [(x0_ + (x1_ - x0_) * i / 14, 2.75 + (1.12 * (i / 14) ** 3 if x0_ > -2 else 0), 3.7 - .5 * (1 - (i / 7 - 1) ** 2) + (.25 if x0_ < -2 and i < 1 else 0)) for i in range(15)]
         if x0_ > -2 or True:
             tube(P_, .008, '#fff6e0')
             for i in range(1, 14):
@@ -475,8 +500,8 @@ if 'b' in V:   # ---------- Landstrasse mit Bruecke am Ortsrand ----------
         text(tx, 4.5 + sg * .08, 1.845, zz, .19, '#2f7f5f', extrude=.004)
     # Dorf links im Hintergrund, Baeume, Huegel
     house(-13.5, 21, 5, 5, 3.8, '#ffe09a', '#c65a3a', cols=3, timber=True)
-    house(-19.5, 24, 5, 5, 3.9, '#f7b8a0', '#a8482f', cols=3, shutters='#fff3dc')
-    house(-7.6, 26, 5, 5, 3.8, '#fbe3b8', '#b3533a', cols=3, shutters='#3f8f88')
+    house(-19.5, 24, 5.6, 5, 3.9, '#f7b8a0', '#a8482f', cols=3, shutters='#fff3dc')
+    house(-7.6, 26, 5.6, 5, 3.8, '#fbe3b8', '#b3533a', cols=3, shutters='#3f8f88')
     house(-12.6, 33, 5.2, 5, 4.6, '#a9d8d0', '#8f4a5a', cols=3)
     box(-9.6, 38, 0, 2.6, 2.6, 8.4, mat('#f3dcb0', noise=.08), .03)
     cyl(-9.6, 38, 8.4, 2.15, 4.6, mat('#a8482f', noise=.2), r2=.02, seg=4, rot=(0, 0, 45), smooth=False)
