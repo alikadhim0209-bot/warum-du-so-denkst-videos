@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import { THREE, teil, gruppe, kamera } from './form2d.js'; import { erstelleJuro } from './figur_juro.js';
+const q = new URLSearchParams(location.search), kopf = q.get('ansicht') === 'kopf';
+const r = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true }); r.setPixelRatio(2); r.setSize(1080, 1920); r.setClearColor('#F1EBDB'); document.body.append(r.domElement);
+const sz = new THREE.Scene(), k = kamera(); if (!kopf) teil(sz, [[-10, 1730, 1], [1090, 1730, 1], [1090, 1930, 1], [-10, 1930, 1]], { farbe: '#E4DDCF', ebene: 0, kontur: 0 });
+const f = kopf ? erstelleJuro(sz, { x: 540, y: 2500, s: 6.4 }) : erstelleJuro(sz, { x: 490, y: 965, s: 2.05 });
+if (q.get('mund')) f.kopf.mund(q.get('mund'));
+window.zeichne = t => { f.aktualisiere(t); r.render(sz, k); }; window.zeichne(0); window.fertig = true;
+</script>
