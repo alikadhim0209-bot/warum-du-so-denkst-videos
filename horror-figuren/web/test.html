@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#222}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as M from '/maschine.js'; const {THREE}=M; window.M=M; window.THREE=THREE;
+let ma; window.start=(w,h,ss)=>{ ma=window.ma=new M.Maschine(document.getElementById('c'),{w,h,ss,erhalten:true}); ma.look({}); };
+window.studio=async(name,o={})=>{
+  const s=new THREE.Scene(); s.userData.himmel=new THREE.Color('#59606e');
+  const f=await M.ladeFigur('/modelle/'+name+'.glb'); s.add(f.obj); 
+  s.add(new THREE.HemisphereLight('#aab4d0','#40363c',o.amb??.9)); const d=new THREE.DirectionalLight('#fff2e0',2.4); d.position.set(...(o.licht||[2,3,4])); d.castShadow=true; d.shadow.mapSize.set(2048,2048); d.shadow.camera.left=d.shadow.camera.bottom=-1.5;d.shadow.camera.right=1.5;d.shadow.camera.top=2.5;d.shadow.bias=-.002;d.shadow.normalBias=.02; s.add(d);
+  f.pose(o.pose||{}).mimik(o.mimik||{}); f.obj.rotation.y=(o.dreh||0)*Math.PI/180; const hy=f.info.augenhoehe||1.6;
+  const c=new THREE.PerspectiveCamera(o.fov||26,innerWidth/innerHeight,.1,60); const z=o.zoom||1; const ty=o.ty??(hy-.02); c.position.set(0,ty,z); c.lookAt(0,ty,0); 
+  if(o.look) ma.look(o.look); ma.zeichne(s,c,0); };
+window.bereit=true;
+</script>

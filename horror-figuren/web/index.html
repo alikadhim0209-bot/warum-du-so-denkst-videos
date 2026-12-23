@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Horror-Baukasten</title>
+<meta name="claude:search" content="Ein 3D-Baukasten für Gruselfiguren. Man wählt eine von 20 Figuren, einen von 20 Orten, einen von 20 Zeichenstilen, dazu Gesicht und Haltung, dreht die Szene mit dem Finger und speichert ein Bild. Look: dicke Tuschelinien wie in einem Horror-Comic. Auch: Character Creator, Szenen-Mixer, Horror Character Maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--grund:#e2ab5c;--tinte:#17110c;--rot:#b9231d;--hell:#fbeed3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font:500 16px/1.4 Barlow,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+main{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px);grid-template-rows:minmax(0,1fr)}
+#buehne{position:relative;background:var(--tinte);overflow:hidden;touch-action:none;cursor:grab}
+#buehne:active{cursor:grabbing}
+canvas{display:block;width:100%;height:100%}
+#warten{position:absolute;inset:auto 16px 16px;color:var(--hell);font-weight:700;text-shadow:0 0 6px #000,0 0 2px #000;pointer-events:none}
+#warten i{display:block;height:6px;margin-top:6px;background:var(--rot);width:0}
+aside{display:flex;flex-direction:column;border-left:4px solid var(--tinte)}
+header{padding:20px 18px 12px}
+h1{font:400 34px/1.05 "Alfa Slab One",Rockwell,Georgia,serif;margin:0 0 6px}
+#jetzt{margin:0;min-height:1.4em}
+nav{display:flex;border-block:4px solid var(--tinte);background:var(--tinte);gap:3px}
+button{font:700 16px/1.2 Barlow,Arial,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid var(--rot);outline-offset:-3px}
+nav button{flex:1;background:var(--grund);padding:8px 2px}
+nav button[aria-selected=true]{background:var(--rot);color:#fff}
+#wahl{flex:1;overflow-y:auto;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content}
+#wahl button{background:var(--hell);border:3px solid var(--tinte);padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column}
+#wahl button span{padding:6px 7px;font-size:14px}
+#wahl button b{display:block;aspect-ratio:4/5;background-size:500% 400%;border-bottom:3px solid var(--tinte)}
+#wahl button.text{justify-content:center;min-height:56px}
+#wahl button.text span{font-size:16px;padding:8px 10px}
+#wahl button[aria-pressed=true]{background:var(--rot);color:#fff;box-shadow:0 0 0 3px var(--rot)}
+footer{display:flex;gap:10px;padding:12px 18px;border-top:4px solid var(--tinte)}
+footer button{flex:1;background:var(--tinte);color:var(--hell);padding:10px 8px}
+footer button#zufall{background:var(--rot);color:#fff}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ aside{border-left:0;border-top:4px solid var(--tinte)}
+ header{padding:8px 16px;display:flex;align-items:baseline;gap:12px}h1{font-size:19px;margin:0;flex:none}#jetzt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ nav button{font-size:14px}
+ #wahl{display:flex;overflow-x:auto;overflow-y:hidden;padding:10px 16px;scroll-snap-type:x proximity}
+ #wahl button{flex:0 0 92px;scroll-snap-align:start}#wahl button b{aspect-ratio:1}#wahl button.text{flex-basis:auto;white-space:nowrap}
+ #wahl button span{font-size:13px;padding:4px 6px}
+ footer{padding:8px 16px 12px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><main>
+<section id="buehne" aria-label="3D-Szene, mit dem Finger oder der Maus drehen"><canvas id="c"></canvas><div id="warten" role="status"><span>Der Baukasten wird geladen …</span><i></i></div></section>
+<aside><header><h1>Horror-Baukasten</h1><p id="jetzt">20 Figuren, 20 Orte, 20 Stile</p></header>
+<nav role="tablist" aria-label="Was ändern?"></nav><div id="wahl"></div>
+<footer><button id="zufall">Zufall</button><button id="passend">Passend</button><button id="bild" hidden>Bild speichern</button></footer></aside>
+</main><script type="module" src="./baukasten.js"></script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#222}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as M from '/maschine.js'; import {WELTEN,baueWelt} from '/welten.js'; import {PAARE,LOOKS,HAENGEN} from '/paare.js'; const {THREE}=M; let ma;
+window.start=(w,h,ss)=>{ ma=window.ma=new M.Maschine(document.getElementById('c'),{w,h,ss,erhalten:true}); ma.look({}); };
+window.szene=async(i,o={})=>{ const p={...(typeof i==='number'?PAARE[i]:PAARE.find(q=>q.f===i)||{}),...o}; const w=baueWelt(p.o); if(p.f){ const f=await M.ladeFigur('/modelle/'+p.f+'.glb'); w.s.add(f.obj); f.pose(p.pose||HAENGEN).mimik(p.mimik||{}); }
+  w.zeit(o.t??1.3); const k=p.cam||w.cam; const c=new THREE.PerspectiveCamera(k.fov,innerWidth/innerHeight,.1,120); c.position.set(...k.p); c.lookAt(...k.z);
+  const {name,...l}=LOOKS[p.l]; ma.look(l); const t0=performance.now(); ma.zeichne(w.s,c,1.3); const g=ma.r.getContext(); g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4)); console.log(p.o,Math.round(performance.now()-t0)+'ms'); };
+window.bereit=true;
+</script>
