@@ -17,6 +17,32 @@ MIMIK = {
     'schrei': {'mouth-open': 1.35, 'mouth-pursing': .35, 'mouth-depression': .4},
     'traurig': {'mouth-depression': 1.2, 'mouth-elevation': .5},
 }
+# Einzelne Gesichtsmuskeln fuer web/mimik.js. Dateiname mit * = linke und rechte Datei, mit Endung |: Form wird in der Mitte geteilt -> _l und _r
+MUSKELN = {
+    'lid*': {'eye-*-closure': 1.28}, 'auf*': {'eye-*-opened-up': 1}, 'kneif*': {'eye-*-slit': 1},
+    'b_innen*': {'eyebrows-*-inner-up': 1}, 'b_aussen*': {'eyebrows-*-extern-up': 1}, 'b_hoch*': {'eyebrows-*-up': 1}, 'b_runter*': {'eyebrows-*-down': 1},
+    'n_blaeh*': {'nose-*-dilatation': 1}, 'n_hoch*': {'nose-*-elevation': 1}, 'n_kraus': {'nose-compression': 1},
+    'laecheln|': {'mouth-corner-puller': 1}, 'breit|': {'mouth-retraction': 1}, 'ecke_runter|': {'mouth-depression-retraction': 1}, 'oberlippe|': {'mouth-upward-retraction': 1},
+    'unterlippe': {'mouth-depression': 1}, 'kinn_hoch': {'mouth-elevation': 1}, 'spalt': {'mouth-parling': 1}, 'press': {'mouth-compression': 1}, 'spitz': {'mouth-pursing': 1},
+    'vor': {'mouth-protusion': 1}, 'stuelp': {'mouth-eversion': 1}, 'kiefer': {'mouth-open': 1}, 'hals': {'neck-platysma': 1},
+}
+def muskeln():
+    x = base()[0][:, 0]; li = 1/(1 + np.exp(-x/.07)); out = {}
+    for k, v in MUSKELN.items():
+        if '*' in k:
+            for a, b in (('_l', 'left'), ('_r', 'right')): out[k.replace('*', a)] = sum(w*target(EXPR + e.replace('*', b)) for e, w in v.items())
+        elif '|' in k:
+            d = sum(w*target(EXPR + e) for e, w in v.items()); out[k.replace('|', '_l')] = d*li[:, None]; out[k.replace('|', '_r')] = d*(1 - li)[:, None]
+        else: out[k] = sum(w*target(EXPR + e) for e, w in v.items())
+    # Brauen, Wangen: eigene Verschiebungen dazu, damit man das Gefuehl auch auf dem Handy liest
+    V = base()[0]; W = weights(); vorn = (V[:, 2] > .55)*W[1][:, W[0].index('mixamorig:Head')]
+    def beule(cx, cy, rx, ry, d): q = np.exp(-(((V[:, 0]-cx)/rx)**2 + ((V[:, 1]-cy)/ry)**2)*1.2)*vorn; return q[:, None]*np.array(d)
+    for a, g in (('_l', 1), ('_r', -1)):
+        out['b_innen'+a] += beule(.17*g, 7.61, .17, .15, (.008*g, .062, 0)); out['b_aussen'+a] += beule(.45*g, 7.60, .16, .13, (0, .085, 0))
+        out['b_hoch'+a] += beule(.29*g, 7.61, .30, .15, (0, .095, 0)); out['b_runter'+a] += beule(.13*g, 7.56, .16, .11, (-.030*g, -.075, .012))
+        out['laecheln'+a] += beule(.44*g, 6.98, .20, .16, (.01*g, .045, .05))
+    out['kiefer'] = out['kiefer'] + beule(0, 6.28, .42, .24, (0, -.13, 0)); out['traene'] = np.zeros_like(V); out['schminke'] = np.zeros_like(V)
+    return out
 
 @lru_cache(None)
 def koerper():
@@ -48,13 +74,15 @@ def kurve(P, n):
 
 class Striche:
     """Sammelt Tuschestriche (Baender auf der Haut)."""
-    def __init__(s): s.I = []; s.B = []; s.T = []; s.C = []; s.H = []; s.n = 0
-    def strich(s, P, dicke=.012, farbe='#0b090c', n=None, form='mitte', beide=False, heben=.012):
-        if beide: s.strich([(-x, y) for x, y in P], dicke, farbe, n, form, False, heben)
+    def __init__(s): s.I = []; s.B = []; s.T = []; s.C = []; s.H = []; s.n = 0; s.G = []
+    def strich(s, P, dicke=.012, farbe='#0b090c', n=None, form='mitte', beide=False, heben=.012, wachs=None):
+        """wachs = {Muskel: Anteil}: der Strich ist in Ruhe unsichtbar und waechst mit dem Muskel. * wird zu l (x>0) oder r."""
+        if beide: s.strich([(-x, y) for x, y in P], dicke, farbe, n, form, False, heben, wachs)
         n = n or max(8, 6*len(P)); K = kurve(P, n); t = np.linspace(0, 1, n)
         g = np.gradient(K, axis=0); g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9); q = np.stack([-g[:, 1], g[:, 0]], 1)
         w = {'mitte': np.sin(np.pi*np.clip(t, .02, .98))**.6, 'ende': (1-t)**.6*np.minimum(1, t*8+.3), 'anfang': t**.6*np.minimum(1, (1-t)*8+.3), 'voll': np.minimum(1, np.minimum(t, 1-t)*10+.5)}[form]
         r = (dicke/2*w)[:, None]; E = np.vstack([K + q*r, K, K - q*r]); I, B = anheften(E); o = s.n
+        if wachs: I2, B2 = I, B; I, B = anheften(np.vstack([K, K, K])); sd = 'l' if K[:, 0].mean() > 0 else 'r'; s.G.append((o, I2, B2, {k.replace('*', sd): v for k, v in wachs.items()}))
         s.I.append(I); s.B.append(B); s.C.append(np.tile(hexc(farbe), (3*n, 1))); s.H.append(np.full(3*n, heben)); s.n += 3*n
         for j in range(n-1):
             for k in (0, 1): a, b = o+k*n+j, o+(k+1)*n+j; s.T += [(a, b, a+1), (a+1, b, b+1)]
@@ -67,7 +95,11 @@ class Striche:
         if not s.n: return None
         I, B, H = np.vstack(s.I), np.vstack(s.B)[..., None], np.concatenate(s.H)[:, None]; f = lambda X: (X[I]*B).sum(1)
         nn = f(N); nn /= np.linalg.norm(nn, axis=1, keepdims=True)
-        return Teil(f(V) + nn*H*skal, s.T, np.vstack(s.C), f(W), {k: f(v) for k, v in M.items()}, nn, 'tusche', 0)
+        P = f(V); MM = {k: f(v) for k, v in M.items()}
+        for o, I2, B2, w in s.G:
+            d = (V[I2]*B2[..., None]).sum(1) - P[o:o+len(I2)]
+            for k, a in w.items(): MM[k][o:o+len(I2)] += d*a
+        return Teil(P + nn*H*skal, s.T, np.vstack(s.C), f(W), MM, nn, 'tusche', 0)
 
 # ------------------------------------------------------------------ Haare
 class Kopfform:
@@ -198,10 +230,19 @@ class Figur:
         V = V + h*(V - c)*(ks - 1); J['mixamorig:Head'][1] = c + (J['mixamorig:Head'][1] - c)*ks
         s.V, s.J = V, J; s.ks = ks
         s.M = {k: sum(w*target(EXPR + e) for e, w in v.items())*ks*sp.get('mimikstaerke', {}).get(k, 1) for k, v in MIMIK.items()}
-        s.Nk = normalen(V, koerper()); s.bones = None; s.teile = {}; s.weg = set(); s.st = Striche()
+        s.M.update({k: v*ks for k, v in muskeln().items()})
+        s.Nk = normalen(V, koerper()); s.Ng = s.glatte_normalen(); s.bones = None; s.teile = {}; s.weg = set(); s.st = Striche()
         s.W = np.hstack([W, np.zeros((len(W), 2))]); s.kn = names + ['Auge_L', 'Auge_R']
         for i, g_ in enumerate(('helper-l-eye', 'helper-r-eye')): J['Auge_LR'[:5] + 'LR'[i]] = [V[gruppe(g_)].mean(0)]*2
         s.haut(); 
+    def glatte_normalen(s):
+        """Gesicht: beruhigte Normalen, damit der harte Comic-Schatten saubere Kanten bekommt statt Flecken."""
+        T = koerper(); N = s.Nk.copy(); E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); deg = np.zeros(len(N)); np.add.at(deg, E.ravel(), 1); A0 = N.copy()
+        for _ in range(26): A = np.zeros_like(N); np.add.at(A, E[:, 0], N[E[:, 1]]); np.add.at(A, E[:, 1], N[E[:, 0]]); N = .4*N + .6*A/np.maximum(deg, 1)[:, None]; N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        V0 = base()[0]; w = s.W0[:, s.names.index('mixamorig:Head')]*(abs(V0[:, 0]) < .80)*(V0[:, 2] > .15)
+        # Kugelanteil: Gesicht wie ein weiches Ei beleuchten
+        c = np.array([0, 7.1, .35]); K = (V0 - c)/np.array([.72, 1.05, .95]); K /= np.maximum(np.linalg.norm(K, axis=1, keepdims=True), 1e-9); N = .45*N + .55*K; N = A0*(1 - w[:, None]*.92) + N*w[:, None]*.92
+        return N/np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
     def dazu(s, name, t): s.teile.setdefault(name, []).append(t); return t
     def nur(s, knochen): w = np.zeros(len(s.kn)); w[s.kn.index(knochen if knochen in s.kn else 'mixamorig:' + knochen)] = 1; return w
     def an(s, knochen, vtc, art='stoff', kante=1., name=None):
@@ -259,6 +300,24 @@ class Figur:
         if g['falten'] > 2:
             S.strich([(.50, 7.02), (.55, 6.85), (.52, 6.66)], .013, ink, 14, 'mitte', True); S.strich([(.24, 6.50), (.27, 6.38), (.25, 6.27)], .013, ink, 10, 'mitte', True); S.strich([(.03, 7.46), (.045, 7.53), (.03, 7.62)], .014, ink, 8, 'mitte', True)
         for i in range(g['stirn']): y = 7.80 + .085*i; S.strich([(-.30 + .03*i, y), (-.12, y + .025), (.10, y - .005), (.31 - .04*i, y + .02)], .012, ink, 24, 'mitte')
+        # Traenen (wachsen mit 'traene')
+        for sg in (1, -1):
+            for x0, l, d in ((.265, .60, .042), (.435, .40, .032)):
+                w = {'traene': 1}; P = lambda dx, u: (sg*(x0 + dx + .035*np.sin(u*2.4)), 7.205 - l*u)
+                S.strich([P(0, u) for u in (0, .3, .6, .9)], d, '#8fc6e6', 22, 'voll', False, .022, w); S.strich([P(-.006, u) for u in (.05, .35, .7)], d*.35, '#ffffff', 16, 'mitte', False, .030, w)
+                y = 7.205 - l*1.0; x = P(0, 1.)[0]; S.strich([(x, y + .085), (x, y + .02), (x, y - .055)], d*2.1, '#8fc6e6', 16, 'mitte', False, .024, w); S.strich([(x - .012, y + .02), (x - .013, y - .025)], d*.55, '#ffffff', 8, 'mitte', False, .034, w)
+            S.strich([(sg*.20, 7.212), (sg*.31, 7.19), (sg*.45, 7.225)], .026, '#bfe2f4', 18, 'mitte', False, .024, {'traene': 1})
+        # Falten, die erst mit dem Gefuehl entstehen
+        st = lambda P, d, w, form='mitte', beide=True, n=16: S.strich(P, d, ink, n, form, beide, wachs=w)
+        for i, y in enumerate((7.80, 7.89, 7.98)): st([(.03, y + .012), (.16, y + .03), (.30, y + .01 - .01*i)], .017 - .002*i, {'b_hoch_*': .8, 'b_innen_*': .55, 'angst': .7, 'brauen_hoch': .8}, n=18)
+        st([(.045, 7.44), (.062, 7.52), (.048, 7.62)], .022, {'b_runter_*': .8, 'wut': 1.0, 'b_innen_*': .25}); st([(.105, 7.47), (.118, 7.53), (.11, 7.59)], .013, {'b_runter_*': .7, 'wut': .9})
+        st([(-.05, 7.40), (0, 7.415), (.05, 7.40)], .015, {'n_kraus': .8, 'wut': .5}, beide=False)
+        for y in (7.20, 7.13): st([(.075, y + .03), (.115, y), (.13, y - .045)], .013, {'n_kraus': .7, 'n_hoch_*': .5, 'oberlippe_*': .5})
+        if g['falten'] < 1: st([(.175, 6.97), (.27, 6.85), (.345, 6.70), (.352, 6.61)], .018, {'laecheln_*': .6, 'oberlippe_*': .7, 'n_hoch_*': .3, 'grinsen': .8, 'breit_*': .25}, n=18)
+        st([(.41, 6.78), (.445, 6.66), (.425, 6.54)], .014, {'laecheln_*': .5, 'grinsen': .7})
+        st([(.24, 7.135), (.34, 7.10), (.45, 7.135)], .013, {'laecheln_*': .5, 'kneif_*': .6, 'grinsen': .5})
+        if g['falten'] < 2: st([(.565, 7.31), (.61, 7.34), (.645, 7.385)], .012, {'laecheln_*': .5, 'kneif_*': .7, 'grinsen': .5}, 'ende'); st([(.565, 7.255), (.615, 7.25), (.66, 7.262)], .012, {'laecheln_*': .5, 'kneif_*': .7, 'grinsen': .5}, 'ende')
+        st([(.315, 6.55), (.335, 6.47), (.315, 6.39)], .015, {'ecke_runter_*': .8, 'traurig': .7}); st([(-.09, 6.335), (0, 6.36), (.09, 6.335)], .015, {'kinn_hoch': .7, 'traurig': .4}, beide=False)
         if g['krank']:
             for P in [[(.60, 7.15), (.66, 7.02), (.62, 6.90), (.68, 6.78)], [(.62, 7.02), (.56, 6.94), (.58, 6.86)], [(.57, 7.62), (.60, 7.74), (.55, 7.86)], [(-.60, 7.56), (-.64, 7.70), (-.58, 7.80), (-.60, 7.92)], [(-.50, 6.62), (-.56, 6.50), (-.50, 6.40)]]: S.strich(P, .012, '#4b3a55', 14, 'ende')
         return s
@@ -350,14 +409,14 @@ class Figur:
         if hasattr(s, 'falsch'): T = T[~s.falsch]
         # Mundhoehle nach innen ziehen, damit sie beim Oeffnen nicht durch die Wange stoesst
         if len(getattr(s, 'hinten', [])):
-            for k, e in (('schrei', 1.), ('offen', .45), ('zaehne', .4), ('grinsen', .6)):
+            for k, e in (('schrei', 1.), ('offen', .45), ('zaehne', .4), ('grinsen', .6), ('kiefer', .75), ('spalt', .3), ('laecheln_l', .2), ('laecheln_r', .2), ('breit_l', .2), ('breit_r', .2)):
                 if k in s.M: s.M[k] = s.M[k].copy(); x = s.V[s.hinten, 0]; s.M[k][s.hinten] += np.stack([-x*.42*e, 0*x, -(.10 + .25*np.abs(x))*e], 1)
         T = T[~weg[T].all(1)]
         if sichtbar is not None: T = T[sichtbar(s.V)[T].all(1)]
         c = s.V[T].mean(1); hy = s.g('Neck')[1]; kopf = np.isin(T, np.where(s.W0[:, s.names.index('mixamorig:Head')] > .3)[0]).any(1); out = []
         for nm, q, mm in (('kopf', T[kopf], s.M), ('koerper', T[~kopf], {})):
             if not len(q): continue
-            u, inv = np.unique(q, return_inverse=True); out.append((nm, Teil(s.V[u], inv.reshape(-1, 3), s.hautfarbe[u], s.W[u], {k: v[u] for k, v in mm.items()}, s.Nk[u]), {'art': 'stoff', 'kante': 1, 'gid': 7}))
+            u, inv = np.unique(q, return_inverse=True); out.append((nm, Teil(s.V[u], inv.reshape(-1, 3), s.hautfarbe[u], s.W[u], {k: v[u] for k, v in mm.items()}, (s.Ng if nm == 'kopf' else s.Nk)[u]), {'art': 'stoff', 'kante': 1, 'gid': 7}))
         t = s.st.teil(s.V, s.Nk, s.W, s.M, s.kopf)
         if t: s.teile['tusche'] = [t]
         for nm, L in s.teile.items():

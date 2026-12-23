@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Pruefseite: zeichnet eine Figur mit Mimik/Pose als Einzelbild. zelle({f, m, pose, emo, w, h, cam:[p,z,fov]})
+import * as M from '/maschine.js'; import { Welt } from '/bausteine.js'; const { THREE } = M; let mimik = {}; try { mimik = await import('/mimik.js'); } catch (e) { console.log('ohne mimik.js', e.message); }
+const c = document.getElementById('c'), ma = new M.Maschine(c, { w: 480, h: 600, erhalten: true }), kam = new THREE.PerspectiveCamera(24, .8, .05, 60), F = {}, w = new Welt(); let W = 0, H = 0;
+w.flaeche(9, 6, 0, 1.5, -1.6, '#5b6675', {}); w.grund('#ffffff', '#6a6460', 1.25); w.sonne('#fff4e4', 2.3, [-1.6, 3.4, 3.4], [0, 1.5, 0], 1.4); ma.look({ vig: .3, linie: 2.4, korn: .015 });
+window.zelle = async (o) => { const f = F[o.f] ||= await M.ladeFigur('/modelle/' + o.f + '.glb'); for (const k in F) F[k].obj.visible = false; f.obj.visible = true; w.s.add(f.obj); const ow = o.w || 480, oh = o.h || 600; if (ow !== W || oh !== H) { ma.groesse(W = ow, H = oh); kam.aspect = W / H; }
+  let p = { LeftArm: [4, 0, -42], RightArm: [4, 0, 42], ...(o.pose || {}) }, m = o.m || {}; if (o.emo) { const e = mimik.gesicht(o.emo, o.staerke ?? 1); m = { ...e.m, ...m }; for (const k in e.pose) p[k] = e.pose[k].map((x, i) => x + (o.pose?.[k]?.[i] || 0)); }
+  f.pose(p); f.mimik(m); const y = f.info.augenhoehe, q = o.cam || [[.12, y - .02, 1.35], [0, y - .045, 0], 19]; kam.position.set(...q[0]); kam.lookAt(...q[1]); kam.fov = q[2]; kam.updateProjectionMatrix(); w.zeit(0); ma.zeichne(w.s, kam, o.t || 0); return c.toDataURL('image/jpeg', .93).slice(23); };
+window.emotionen = mimik.EMO ? Object.fromEntries(Object.entries(mimik.EMO).map(([k, v]) => [k, v.name])) : {}; window.bereit = true;
+</script>

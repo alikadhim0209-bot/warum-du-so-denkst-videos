@@ -250,7 +250,7 @@ def glb(pfad, meshes, bones, extras):
         pr = {'attributes': a, 'indices': add(t.T.ravel().astype('<u4'), 5125, 'SCALAR', 34963), 'material': len(G['materials'])}
         me = {'name': name, 'primitives': [pr], 'extras': dict(mx)}
         if t.M:
-            ks = sorted(t.M); pr['targets'] = [{'POSITION': sparse(t.M[q]), 'NORMAL': sparse(np.where(np.abs(t.M[q]).max(1, keepdims=True) > 1e-5, normalen(t.V + t.M[q], t.T) - normalen(t.V, t.T), 0))} for q in ks]
+            ks = sorted(t.M); pr['targets'] = [{'POSITION': sparse(t.M[q]), 'NORMAL': sparse(np.where(np.abs(t.M[q]).max(1, keepdims=True) > 1e-5, normalen(t.V + t.M[q], t.T) - normalen(t.V, t.T), 0)*(.22 if name == 'kopf' else 1))} for q in ks]
             me['extras']['targetNames'] = ks; me['weights'] = [0]*len(ks)
         G['materials'].append({'name': mx.get('art', name), 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}, 'doubleSided': True})
         nodes.append({'name': name, 'mesh': len(G['meshes']), 'skin': 0, 'extras': dict(mx)}); root.append(len(nodes) - 1); G['meshes'].append(me)

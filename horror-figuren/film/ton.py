@@ -76,7 +76,7 @@ for o in (.0, .5): t = zeit(.4); leg(fx, a('KLINGEL') + o, hall((np.sin(2*np.pi*
 leg(fx, a('KLINGEL'), schlag(40, 1.6, .6), .45)
 # Kuechenlaerm: Topf, Geschirr, Stimmengewirr aus Rauschen; im Keller durchs Handy
 lt0, lt1 = w('W11', 5) - .05, e('W12', .05); lm_ = np.zeros((int((lt1 - lt0)*SR) + SR, )); tt = 0.
-while tt < lt1 - lt0 - .1: f = R.choice([523, 610, 742, 1180, 1530]); x = sum(ton(f*q, .5, 8 + 5*i)*.6/(i + 1) for i, q in enumerate((1, 2.31, 3.87, 5.1))); i = int(tt*SR); lm_[i:i+len(x)] += x*(.5 + .5*R.random()); tt += .5*np.pi/13*(1 if R.random() < .7 else 2)
+while tt < lt1 - lt0 - .1: f = R.choice([523, 610, 742, 1180, 1530]); x = sum(ton(f*q, .5, 8 + 5*i)*.6/(i + 1) for i, q in enumerate((1, 2.31, 3.87, 5.1))); i = int(tt*SR); lm_[i:i+len(x)] += x*(.5 + .5*R.random()); tt += .25   # Takt der Schlaege = SCHLAG in film-hawaii.js
 leg(fx, lt0, hall(lm_, .5, 6000, .25), .085, .35)
 z = filt(R.standard_normal(int((lt1 - lt0)*SR)), 900, 6500); leg(fx, lt0, z*np.minimum(1, zeit(len(z)/SR)*6)[:len(z)], .022, -.4)
 leg(fx, e('W12', .08), schlag(36, 2.2, .2), .28)

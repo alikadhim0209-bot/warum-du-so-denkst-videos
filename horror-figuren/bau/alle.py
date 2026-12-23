@@ -177,11 +177,11 @@ def nadine():      # 20 Kassiererin
     return f.an('Spine2', quader(.62, .26, .04, [p[0], p[1], z + .42], '#f1ead8', rotx(-14)), name='schild') and f
 
 @figur
-def wache():       # Zusatzfigur fuers Video: Beamter in der Leitstelle
-    f = Figur(dict(name='Leitstelle', makro=dict(gender=1, age=.52, muscle=.55, weight=.42), form={**GROSS, 'head/head-square': .5}, farben=dict(haut='#c9ab92', ringstark=.55)))
-    f.striche_gesicht(falten=1, ringe=2, brauen=.06).augen(rp=.12, ri=.36, iris='#4a5f78').mund(zahn='#ece6d6')
-    f.haar(dict(pony=22, seite=-6, hinten=-26, farbe='#2a2422', wild=.5, dicke=.10, scheitel=24))
-    f.kleid('toigo_fisherman_sweater', ['#26324a'], lift=.05).kleid('toigo_wool_pants', ['#1c2230']).kleid('shoes03', ['#121014']); K = f.kf
+def wache():       # Film: Beamter in der Leitstelle – aelter, rundlich, Glatze, grauer Schnauzer
+    f = Figur(dict(name='Herr Brandt', makro=dict(gender=1, age=.68, muscle=.42, weight=.86, height=.42), form={**GROSS, 'head/head-round': 1.0, 'head/head-fat-incr': .9, 'neck/neck-double-incr': .9, 'nose/nose-volume-incr': .9, 'nose/nose-point-width-incr': .8, 'lr:cheek/cheek-volume-incr': .8, 'lr:eyes/eye-bag-incr': .7, 'lr:ears/ear-scale-incr': .6}, farben=dict(haut='#dfb49a', lippe='#b0705f', wange='#cf7f6c', ringstark=.5, ring='#9a6a62')))
+    f.striche_gesicht(falten=1, ringe=2, brauen=.085, braue='#8d8880', stirn=2).augen(rp=.12, ri=.36, iris='#5a7fa8').mund(zahn='#ece6d6')
+    halbglatze(f, '#8f8a82'); schnauzer(f, '#9c968c')
+    f.kleid('toigo_male_suit_tie_and_jacket', ['#4d5f7c', '#a8433c', '#e8edf2', '#b8503f'], teile=False).kleid('shoes03', ['#121014']); K = f.kf
     B = [K.p(np.radians(a), np.radians(e), .10) for a, e in [(90, 0), (90, 25), (90, 50), (90, 75)]] + [K.p(np.radians(-90), np.radians(e), .10) for e in (75, 50, 25, 0)]
     for p, q in zip(B, B[1:]): c = (p + q)/2; d = q - p; f.an('Head', quader(np.linalg.norm(d) + .04, .07, .16, c, '#16171c', rotz(np.degrees(np.arctan2(d[1], d[0])))), name='headset')
     for sx in (1, -1): f.an('Head', dreh([(0, -.12), (.27, -.12), (.30, 0), (.27, .12), (0, .12)], p=K.p(np.radians(90*sx), 0, .10), farbe='#1d1f26', rot=rotz(90)), name='headset')
@@ -190,25 +190,32 @@ def wache():       # Zusatzfigur fuers Video: Beamter in der Leitstelle
     f.an('Head', quader(.16, .11, .11, M[-1], '#0c0d10'), name='headset'); return f
 
 @figur
-def mara():        # Film "Einmal Hawaii": die Entfuehrte
-    f = Figur(dict(name='Mara', makro=dict(gender=0, age=.47, muscle=.4, weight=.36, height=.5), form={**GROSS, 'head/head-oval': .7}, strecken=dict(Neck=1.2), farben=dict(haut='#e0c6b2', lippe='#a8505a', wange='#cf8f84', ringstark=.7, ring='#7a5560')))
-    f.striche_gesicht(ringe=2, wimpern=4, form='angst', brauen=.045, braue='#3a211a'); traenen(f); f.augen(rp=.12, ri=.38, iris='#4d7a4a').mund()
-    f.haar(dict(pony=16, seite=-26, hinten=-46, langvorn=1.8, lang=1.2, farbe='#7a3320', breite=17, wild=1.2, dicke=.11, scheitel=-18))
-    return f.kleid('toigo_wool_pants', ['#33415a']).kleid('shoes05', ['#d6d2c8', '#9aa0a8']).kleid('toigo_fisherman_sweater', ['#d39a3c'], lift=.05, falten=.05)
+def kollegin():    # Film: Kollegin in der Leitstelle – blonde Locken, runde rote Brille
+    f = Figur(dict(name='Frau Sommer', makro=dict(gender=0, age=.6, muscle=.4, weight=.68, height=.45), form={**GROSS, 'head/head-round': .7, 'head/head-fat-incr': .4, 'chin/chin-height-decr': .6, 'nose/nose-point-up': .8, 'nose/nose-scale-vert-decr': .6, 'mouth/mouth-scale-horiz-incr': .9, 'lr:cheek/cheek-bones-incr': .7}, farben=dict(haut='#eac3ab', lippe='#c2283a', wange='#e0897c', ringstark=.25)))
+    f.striche_gesicht(ringe=1, wimpern=4, brauen=.05, braue='#8a5a2a').augen(rp=.12, ri=.38, iris='#6b4a2c').mund()
+    f.haar(dict(pony=30, seite=-22, hinten=-44, langvorn=.55, lang=.5, farbe='#d9a441', wild=3.2, dicke=.26, breite=20, bausch=1.3)); brille(f, '#c22733')
+    return f.kleid('toigo_female_suit_2', ['#2f9a8c', '#f1ead8']).kleid('toigo_flats', ['#7a2230'])
 
 @figur
-def entfuehrer():  # Film "Einmal Hawaii"
-    f = Figur(dict(name='Der Entführer', makro=dict(gender=1, age=.6, muscle=.75, weight=.5, height=.64), form={**GROSS, 'head/head-square': .9, 'cheek/l-cheek-volume-decr': .7, 'cheek/r-cheek-volume-decr': .7}, farben=dict(haut='#c2a58d', ringstark=1., ring='#3f3440')))
-    f.striche_gesicht(form='boese', falten=2, ringe=3, stirn=2, brauen=.08, braue='#17120f').augen(rp=.09, ri=.27, iris='#a8b4b0').mund(zahn='#cfc096', gross=1.1)
-    f.haar(dict(stirn=46, pony=40, seite=-4, hinten=-30, dicke=.05, farbe='#17120f', reihen=2, breite=12)); bart(f, '#211a17')
-    f.kleid('toigo_wool_pants', ['#1c1d22']).kleid('shoes03', ['#0f0e10']).kleid('toigo_fisherman_sweater', ['#23242b'], lift=.12, falten=.05); return kapuze(f, '#23242b', '#121318')
+def mara():        # Film: die Entfuehrte – jung, Sommersprossen, rote Haare
+    f = Figur(dict(name='Mara', makro=dict(gender=0, age=.40, muscle=.4, weight=.36, height=.5), form={**GROSS, 'head/head-oval': .7, 'nose/nose-point-up': .5, 'nose/nose-scale-horiz-decr': .5, 'chin/chin-width-decr': .5, 'mouth/mouth-lowerlip-volume-incr': .4}, strecken=dict(Neck=1.2), farben=dict(haut='#e8cdb8', lippe='#b8565c', wange='#dc9482', ringstark=.4, ring='#a8707a')))
+    sommersprossen(f); f.striche_gesicht(ringe=1, wimpern=4, form='angst', brauen=.058, braue='#5a2a1c'); schminke(f); f.augen(rp=.12, ri=.40, iris='#4f8a4c').mund()
+    f.haar(dict(pony=16, seite=-26, hinten=-46, langvorn=1.8, lang=1.2, farbe='#8c3a20', breite=17, wild=1.4, dicke=.12, scheitel=-18))
+    return f.kleid('toigo_wool_pants', ['#33415a']).kleid('shoes05', ['#d6d2c8', '#9aa0a8']).kleid('toigo_fisherman_sweater', ['#d39a3c'], lift=.12, falten=.05)
 
 @figur
-def polizist():    # Film "Einmal Hawaii"
-    f = Figur(dict(name='Polizist', makro=dict(gender=1, age=.5, muscle=.7, weight=.45, height=.55), form={**GROSS, 'head/head-square': .5}, farben=dict(haut='#d3b196', ringstark=.45)))
-    f.striche_gesicht(falten=1, ringe=1, brauen=.06, braue='#5a3d22').augen(rp=.12, ri=.36, iris='#4a6f8f').mund(zahn='#ece6d6')
-    f.haar(dict(pony=30, seite=-6, hinten=-30, farbe='#6b4726', wild=.4, dicke=.08, reihen=2, stirn=44)).kleid('toigo_fisherman_sweater', ['#22335c'], lift=.04).kleid('toigo_wool_pants', ['#1b2338']).kleid('shoes03', ['#101014'])
-    hut(f, [(1.03, -.14), (1.05, .12), (1.30, .40), (1.26, .55), (0, .62)], ['#e8e6df', '#1b2849', '#16213d', '#1b2849'], e=28); schirm(f, '#0c0b0f'); return f
+def entfuehrer():  # Film: gross, hager, lange fettige Haare, krumme Nase, Narbe ueber dem trueben Auge
+    f = Figur(dict(name='Der Entführer', makro=dict(gender=1, age=.62, muscle=.6, weight=.22, height=.66), form={**GROSS, 'head/head-rectangular': 1.0, 'head/head-fat-decr': .8, 'head/head-scale-vert-incr': .5, 'nose/nose-hump-incr': 1.3, 'nose/nose-scale-vert-incr': .6, 'nose/nose-point-down': .7, 'nose/nose-trans-in': .25, 'lr:cheek/cheek-volume-decr': 1.2, 'lr:cheek/cheek-bones-incr': 1.2, 'chin/chin-prominent-incr': .8, 'chin/chin-height-incr': .6, 'mouth/mouth-scale-horiz-incr': .7}, strecken=dict(Neck=1.25), farben=dict(haut='#cfc3b2', lippe='#8a6a66', ringstark=1.1, ring='#4a3a4c')))
+    f.striche_gesicht(form='boese', falten=2, ringe=2, stirn=1, brauen=.075, braue='#0f0c0e'); narbe(f); f.augen(rp=.10, ri=.28, iris='#8a7a3a').mund(zahn='#c9b56a', gross=1.1); truebes_auge(f)
+    f.haar(dict(stirn=62, pony=58, seite=-24, hinten=-44, langvorn=1.0, lang=1.7, dicke=.06, farbe='#121015', reihen=2, breite=11, wild=1.3, luecke=30, scheitel=0)); bart(f, '#1d1a1c')
+    return f.kleid('male_casualsuit05', ['#1e1c21', '#262a33', '#5e1a20']).kleid('toigo_ankle_boots_male', ['#0f0e10'])
+
+@figur
+def polizist():    # Film: jung, dunkle Haut, weisse Muetze, gelbe Warnweste
+    f = Figur(dict(name='Wagen sieben', makro=dict(gender=1, age=.44, muscle=.74, weight=.55, height=.53, african=1), form={**GROSS, 'head/head-square': .7, 'chin/chin-width-incr': .8, 'chin/chin-cleft-incr': .8, 'lr:ears/ear-wing-incr': .5}, farben=dict(haut='#74503e', lippe='#6b3d38', wange='#84503e', ringstark=.35, ring='#4c2c26')))
+    f.striche_gesicht(ringe=0, brauen=.07, braue='#140d0c').augen(weiss='#f4efe6', rp=.13, ri=.38, iris='#3a2214').mund(zahn='#f4efe2')
+    f.haar(dict(pony=40, seite=-2, hinten=-26, farbe='#120e0f', wild=.3, dicke=.05, reihen=2, stirn=46)).kleid('toigo_fisherman_sweater', ['#1f2c4d'], lift=.04).kleid('toigo_wool_pants', ['#1a2136']).kleid('shoes03', ['#101014']); weste(f)
+    hut(f, [(1.03, -.14), (1.05, .12), (1.30, .40), (1.26, .55), (0, .62)], ['#1b2849', '#f2efe6', '#e4e0d4', '#f2efe6'], e=28); schirm(f, '#0c0b0f'); return f
 
 # ------------------------------------------------------------------ Zubehoer
 def mantel(f, farbe, ab, bis, weite, saum=None, mu=None):
@@ -270,6 +277,49 @@ def bart(f, farbe):
         if abs(x) > .33 and y < 6.12 + (abs(x)-.33)*1.3: continue
         f.st.strich([(x, y), (x*1.01, y-.03), (x*1.03, y-.055)], .011, farbe, 4, 'ende')
     return f
+
+def schminke(f):
+    """leicht verlaufene Wimperntusche, waechst mit 'schminke'"""
+    for sx in (1, -1):
+        for x, l, d in ((.27, .20, .020), (.35, .28, .024), (.42, .15, .016)): f.st.strich([(sx*x, 7.195), (sx*(x+.012), 7.19-l*.5), (sx*(x+.004), 7.19-l)], d, '#4a3a40', 16, 'ende', heben=.013, wachs={'schminke': 1})
+    return f
+
+def sommersprossen(f):
+    rng = np.random.default_rng(4)
+    for i in range(34):
+        x = rng.uniform(.03, .56)*(1 if i % 2 else -1); y = 7.03 + rng.normal(0, .065) - abs(x)*.05; d = rng.uniform(.014, .024); f.st.strich([(x - d*.5, y), (x, y + .002), (x + d*.5, y)], d, '#b97a58', 8, 'mitte', heben=.007)
+
+def narbe(f):
+    P = [(-.20, 7.86), (-.27, 7.66), (-.30, 7.47), (-.33, 7.18), (-.37, 6.98), (-.36, 6.84)]
+    f.st.strich(P, .040, '#a5605c', 34, 'mitte', heben=.013); f.st.strich([(x + .012, y) for x, y in P], .012, '#3a1a1e', 34, 'mitte', heben=.016)
+    for x, y in ((-.235, 7.76), (-.285, 7.60), (-.35, 7.09), (-.37, 6.93)): f.st.strich([(x - .045, y + .012), (x + .045, y - .012)], .013, '#3a1a1e', 8, 'mitte', heben=.017)
+
+def truebes_auge(f):
+    """rechtes Auge milchig"""
+    t = f.teile['augen'][1]; C = t.C; dunkel = C.max(1) < .55; t.C = C.copy(); t.C[dunkel] = hexc('#b9c4c2')
+
+def schnauzer(f, farbe):
+    for sx in (1, -1):
+        for k in range(26):
+            x = .012 + .30*k/25; y = 6.80 - .05*(k/25)**2; f.st.strich([(sx*x, y + .035), (sx*(x + .02), y - .03), (sx*(x + .045), y - .115 - .03*(k/25))], .040, ['#9c968c', '#b8b2a6', '#7c766d'][k % 3], 7, 'ende', heben=.030 + .010*(k % 3))
+    return f
+
+def halbglatze(f, farbe):
+    """Haarkranz an den Seiten und hinten"""
+    if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    K = f.kf; D = np.radians; V = []; T = []; na, ne = 44, 8; rng = np.random.default_rng(2)
+    for i in range(na + 1):
+        a = D(74 + 212*i/na); u = abs(i/na - .5)*2; e0 = -34 + 26*u**2; e1 = 30 + 4*np.sin(i*1.3)
+        for j in range(ne + 1): V.append(K.p(a, D(e0 + (e1 - e0)*j/ne), .02 + .13*np.sin(np.pi*min(1, j/ne*.8 + .15)) + .02*rng.uniform(-1, 1)))
+    for i in range(na):
+        for j in range(ne): a, b = i*(ne+1)+j, (i+1)*(ne+1)+j; T += [(a, b, a+1), (a+1, b, b+1)]
+    f.dazu('haare', Teil(np.array(V), T, hexc(farbe), np.tile(f.nur('Head'), (len(V), 1)), kante=.6)); return f
+
+def weste(f):
+    """gelbe Warnweste mit Leuchtstreifen"""
+    h = f.g('Hips')[1]; o = f.g('Neck')[1]
+    def saum(P, C): y = P[:, 1]; C = C.copy(); m = ((y > h + .95) & (y < h + 1.45)) | ((y > h + 2.2) & (y < h + 2.7)); C[m] = hexc('#e9eef0'); return C
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', ab=.55) & (V[:, 1] > h - .35) & (V[:, 1] < o - .02) & (abs(V[:, 0]) < 1.95), .30, '#e6e23a', saum=saum, glatt=5, falten=.02, weg=False)
 
 def traenen(f):
     for sx in (1, -1):
