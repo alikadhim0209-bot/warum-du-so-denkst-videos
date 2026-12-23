@@ -376,10 +376,10 @@ if 'a' in V:   # ---------- Kleinstadtgasse, Sonne tief ueber den Daechern -----
     house(-5.6, 32, 5.2, 5, 3.2, '#d98f7a', '#8f4a4a', cols=3, lit=.8)
     house(5.9, 33, 5.4, 5, 3.4, '#d9a07a', '#7f4050', cols=3, lit=.8)
     house(.3, 37, 5.0, 5, 2.4, '#c98a80', '#7f4458', cols=3, lit=.8)
-    box(-3.6, 44, 0, 2.8, 2.8, 8.6, mat('#c98f80', noise=.08), .03)
-    cyl(-3.6, 44, 8.6, 2.3, 5.2, mat('#7a4a66', noise=.2), r2=.02, seg=4, rot=(0, 0, 45), smooth=False)
-    ridge(-80, 80, 62, 8.5, '#a8627a', seed=3, scale=.05)
-    ridge(-120, 120, 90, 15, '#c9788a', seed=6, scale=.04)
+    box(4.6, 44, 0, 2.8, 2.8, 8.6, mat('#c98f80', noise=.08), .03)
+    cyl(4.6, 44, 8.6, 2.3, 5.2, mat('#7a4a66', noise=.2), r2=.02, seg=4, rot=(0, 0, 45), smooth=False)
+    ridge(-80, 80, 62, 6.5, '#a8627a', seed=3, scale=.05, noise=.08)
+    ridge(-120, 120, 90, 11, '#d08488', seed=6, scale=.04, noise=.08)
     # Brunnen auf der Gasse
     bx, by = -.2, 10.5
     sm = mat('#d9bfa0', .85, noise=.15, noise_scale=3)
@@ -416,9 +416,9 @@ if 'a' in V:   # ---------- Kleinstadtgasse, Sonne tief ueber den Daechern -----
             flat(ball(P_[i][0], y_, P_[i][2] - .08, .065, mat('#ffdc8a', emit=2.2), sub=2))
     d = spot_sun(-7, 11, 7.0, '#ffa04e', 1.0)
     spot_sun(-150, 32, .55, '#ffb6a8', 40)
-    sunball(-13.6, 120, 16.5, 5.4, '#fff3b8', 1.0)
-    clouds([(-34, 110, 38, 3.6), (18, 112, 36, 3.6), (32, 115, 26, 3), (-3, 118, 46, 3)], '#ffb08a', .55)
-    sky(EVE, .95, (-13.6, 126, 15), '#fff0a0', 60, .9)
+    sunball(-10.5, 120, 19.0, 5.6, '#fff3b8', 1.0)
+    clouds([(-34, 110, 38, 3.6), (18, 112, 36, 3.6), (32, 115, 26, 3), (-3, 118, 52, 3)], '#ffb08a', .55)
+    sky(EVE, .95, (-10.8, 126, 18), '#fff0a0', 60, .9)
     camera((.35, -7.6, 1.55), (.1, 5, 1.62), 30)
     render('stadtabend', 'a', {'mitte': (.1, 0, -.02), 'links': (-1.9, .1, -.02), 'rechts': (2.2, .1, -.02), 'brunnen': (-.2, 8.2, -.02), 'hinten': (1.7, 5, -.02)})
 
@@ -446,7 +446,7 @@ if 'b' in V:   # ---------- Wiesenweg zum See bei Sonnenuntergang ----------
             FF.append((a, a + 1, a + nx + 2, a + nx + 1))
             xm = (VV[a][0] + VV[a + 1][0]) / 2
             II.append(1 if abs(xm - px(VV[a][1])) < .86 else 0)
-    _mesh(VV, FF, [mat('#93b53c', .95, noise=.35, noise_scale=.8), mat('#e0b070', .95, noise=.2, noise_scale=2.5, bump=.15)], II, smooth=True)
+    _mesh(VV, FF, [mat('#8fc23e', .95, noise=.3, noise_scale=.8), mat('#e0b070', .95, noise=.2, noise_scale=2.5, bump=.15)], II, smooth=True)
     # Grasbueschel, Blumen, Steine am Wegrand
 
     def tuft(cols, n, x0, x1, y0, y1, h, wd=.02):
@@ -465,8 +465,8 @@ if 'b' in V:   # ---------- Wiesenweg zum See bei Sonnenuntergang ----------
                     v += [(x + ox - math.cos(a) * wd, y + oy - math.sin(a) * wd, z), (x + ox + math.cos(a) * wd, y + oy + math.sin(a) * wd, z), (x + ox + random.uniform(-.08, .08), y + oy, z + q)]
                     f.append((k, k + 1, k + 2))
             _mesh(v, f, [mat(c, .9)])
-    tuft(['#a6c544', '#8ab03a', '#c9c84e'], 3600, -11, 11, -5, 18, .2)
-    tuft(['#7da33a', '#e0c05a'], 500, -9, 9, -3, 12, .42, .014)
+    tuft(['#a9d048', '#8fc040', '#c4d650'], 3600, -11, 11, -5, 18, .2)
+    tuft(['#86b83e', '#c9d058'], 420, -9, 9, -3, 12, .42, .014)
     for _ in range(330):
         y = -4 + 20 * random.random() ** 1.4
         x = random.uniform(-9, 9)
@@ -499,7 +499,7 @@ if 'b' in V:   # ---------- Wiesenweg zum See bei Sonnenuntergang ----------
         for o in set(bpy.data.objects) - ob0:
             o.location.z += gz(x_, y_)
     # See mit Steg, Bootshaus, Huegeln und Lichtern am anderen Ufer
-    terrain(160, 75, mat('#ef9a5c', .10, noise=.12, noise_scale=.3, color2='#d9788a', bump=.10), 0, 62, -1.42, res=4)
+    terrain(160, 75, mat('#f0a05c', .10, noise=.12, noise_scale=.05, color2='#e58a62', bump=.12), 0, 62, -1.42, res=4)
     for i in range(130):
         t = random.random()
         y = 27 + 55 * t
@@ -517,10 +517,10 @@ if 'b' in V:   # ---------- Wiesenweg zum See bei Sonnenuntergang ----------
         tube([(x, y, -1.5), (x + random.uniform(-.1, .1), y, -.9 + random.uniform(.2, .8))], .03, mat('#7f8f36', .9))
         if i % 2:
             cyl(x, y, -.35 + random.uniform(0, .3), .07, .3, '#7a4526', seg=10)
-    ridge(-90, 100, 92, 9, '#a86a78', seed=3, scale=.05, z=-1.6)
-    ridge(-140, 140, 115, 17, '#c97f88', seed=9, scale=.035, z=-1.6)
-    ridge(-200, 200, 160, 34, '#dd9a94', seed=4, scale=.03, z=-1.6, base=.3)
-    woods(-60, 70, 91, -1, 44, 1.8, ('#8a5a5a', '#96655a', '#7a5060'), 1)
+    ridge(-90, 100, 92, 6, '#a86a78', seed=3, scale=.05, z=-1.6, noise=.08)
+    ridge(-140, 140, 115, 11, '#c97f88', seed=9, scale=.035, z=-1.6, noise=.08)
+    ridge(-200, 200, 160, 24, '#e39e8c', seed=4, scale=.03, z=-1.6, base=.3, noise=.08)
+    woods(-60, 70, 91, -1.6, 70, 1.25, ('#8a5a5a', '#96655a', '#7a5060'), 1)
     for i in range(16):
         x = random.uniform(16, 44)
         house_c = random.choice(['#ffe0a0', '#ffc890', '#f7b0a0'])
@@ -530,9 +530,9 @@ if 'b' in V:   # ---------- Wiesenweg zum See bei Sonnenuntergang ----------
             for q in (-.5, .5):
                 box(18 + i * 3 + q, 87.95 + (i % 3), -.6, .4, .06, .5, mat('#ffe59a', emit=2.5), 0)
     d = spot_sun(-4, 9, 6.5, '#ffa552', 1.0)
-    spot_sun(-150, 35, .8, '#ffb9a0', 40)
+    spot_sun(-150, 35, 1.5, '#ffd0a8', 40)
     sunball(-9.5, 150, 16.5, 6.5, '#fff3b8', 1.0)
-    clouds([(-48, 140, 38, 4.2), (24, 142, 41, 4.4), (48, 145, 29, 3.6), (-14, 148, 52, 3.8)], '#ffb48c', .55)
+    clouds([(-48, 140, 38, 4.2), (24, 142, 41, 4.4), (48, 145, 29, 3.6), (-14, 148, 60, 3.8)], '#ffb48c', .55)
     sky(EVE, .95, (-9.5, 150, 15), '#fff0a0', 60, .9)
     camera((.3, -7.0, 1.65), (.35, 3, 1.55), 30)
     render('stadtabend', 'b', {'mitte': (px(.4), .4, -.02), 'links': (-1.75, .2, gz(-1.75, .2)), 'rechts': (2.3, .1, gz(2.3, .1)), 'weghinten': (px(7), 7, gz(px(7), 7)), 'wegmitte': (px(3.5), 3.5, gz(px(3.5), 3.5))})

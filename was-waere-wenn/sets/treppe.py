@@ -41,7 +41,7 @@ def tiles(x0, x1, y0, y1, s, c1, c2, grout='#8a8f9a', gap=.012, rough=.35):
             (A if (i + j) % 2 else B).append(r)
     quads(A, .003, mat(c1, rough, noise=.08, noise_scale=1.2))
     quads(B, .003, mat(c2, rough, noise=.08, noise_scale=1.2))
-    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1, grout, 0)
+    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1015, grout, 0)
 
 
 def walltiles(x0, x1, z0, z1, s, sz, y, c, grout, n=0):
@@ -103,7 +103,11 @@ def curtain(x0, x1, z0, z1, m, folds=6, amp=.04, y=0, gather=0.0):
 
 def outlook(w, h, night=False, frame='#ffffff', cross=2, e=.75):
     """Fenster (Mitte x=0, Unterkante z=0) mit Aussicht: Himmel, Wolken, Huegel, Baeume."""
-    window(0, 0, 0, w, h, frame=frame, glass='#bfe6ff', cross=False)
+    for dx in (-w / 2, w / 2):
+        box(dx, -.03, -.03, .09, .12, h + .06, frame, .015)
+    for zz in (-.06, h - .03):
+        box(0, -.034, zz, w + .1, .135, .09, frame, .015)
+    box(0, -.11, -.12, w + .24, .26, .07, frame, .015)
     sky, hill, hill2, cl = ('#1d2b6b', '#142050', '#0f1a45', '#ffe9a8') if night else ('#8fd2ff', '#8fcf6a', '#62b04e', '#ffffff')
     box(0, -.03, 0, w, .01, h, mat(sky, emit=e, color2='#2a3d8c' if night else '#c4ebff', noise_scale=1.2), 0)
 
@@ -252,6 +256,8 @@ wall, low, tr = mat('#f0b45e', noise=.05, noise_scale=1.4), mat('#c9603f', noise
 box(0, B + .1, 0, W + .4, .2, H, wall, 0)
 for s in (-1, 1):
     box(s * (W / 2 + .1), B - D / 2, 0, .2, D + 3, H, wall, 0)
+for y0, y1, z0, h, c, t in ((-3, B, 0, 1.0, low, .03), (-3, B, 1.0, .07, tr, .07), (-3, B, 0, .15, tr, .07)):
+    box(-W / 2 + t / 2, (y0 + y1) / 2, z0, t, y1 - y0, h, c, 0)
 n = 24
 for i in range(n):
     c = random.choice([0, .06, .12, .17])
@@ -300,7 +306,7 @@ def kass(pts):
     c = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
     prism([(c[0] + (p[0] - c[0]) * .86, c[1] + (p[1] - c[1]) * .86) for p in pts], .02, pn, (0, YF - .014, 0), bevel=.006)
 sl = lambda x: (x - SX) * RISE / RUN - .3
-kass([(.05, .2), (.68, .2), (.68, sl(.68)), (.05, sl(.05))])
+kass([(.12, .19), (.7, .19), (.7, sl(.7))])
 kass([(2.42, .2), (3.05, .2), (3.05, 1.48), (2.42, 1.48)]); kass([(3.15, .2), (3.8, .2), (3.8, 1.48), (3.15, 1.48)])
 dr = [(.82, .14), (1.72, .14), (1.72, sl(1.72)), (.82, sl(.82))]
 prism(dr, .05, mat('#3f8f88', .6), (0, YF - .012, 0), bevel=.012)
@@ -361,13 +367,10 @@ box(-2.0, -.75, .0, 2.9, .9, .02, mat('#3f8f88', 1, noise=.14, noise_scale=20), 
 box(-2.0, -.75, .003, 2.66, .7, .02, mat('#ffe0a0', 1, noise=.1), .008); box(-2.0, -.75, .006, 2.5, .56, .02, mat('#3f8f88', 1, noise=.14, noise_scale=20), .008)
 for i in range(5):
     prism([(-.17, 0), (0, .17), (.17, 0), (0, -.17)], .02, mat('#ffb03a', 1), (-3.0 + i * .5, -.75, .019), (90, 0, 0))
-lift = lambda f: f()
 cyl(-1.75, -.1 + .2, 3.05, .3, .26, mat('#ffe2a0', emit=1.1), r2=.17); tube([(-1.75, .1, 3.3), (-1.75, .1, H)], .012, '#5a3a22')
 plant(3.75, .72, 1.0, '#3f7fd1')
 for o in list(bpy.context.scene.objects)[-10:]:
     o.location.z += TOP
-# Fenster hoch oben ueber dem Flur
-place(lambda: outlook(1.0, 1.0, cross=2, e=.8), -1.75, B - .01, 2.32) if False else None
 # Gelaender vorn (fg)
 old = set(o.name for o in bpy.data.objects)
 rw, bl_ = mat('#a5602c', .4, wood=True), mat('#fff3dc', .5)

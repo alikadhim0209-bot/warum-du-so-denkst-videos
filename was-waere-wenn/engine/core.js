@@ -188,7 +188,7 @@ class K {
   // Text im Bild (Bildschirmkoordinaten, ohne Kamera)
   text(str, o = {}) { const t = this.t; this.hud.push(c => FX.text(c, str, o, t)); }
   // Text in der Welt (Schild, Sprechblase): mit Kamera
-  bubble(str, o = {}) { FX.bubble(this.ctx, str, o, this.t); }
+  bubble(str, o = {}) { const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; FX.bubble(this.ctx, str, o, this.t); R.Look.freeze = keep; }
   screen(fn) { this.hud.push(c => { c.save(); fn(c, this.t); c.restore(); }); }
   fx(name, o = {}) { const tt = o.free === false ? this.wt : (o.free || !this.frozen ? this.t : this.wt), c = this.ctx; if (!FX[name]) throw new Error('FX fehlt: ' + name); const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; c.save(); FX[name](c, o, tt, this); c.restore(); R.Look.freeze = keep; }
 }
@@ -248,7 +248,7 @@ function frame(E, ctx, T) {
     const u = t / tr[1];
     if (tr[0] === 'fade') { ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#0d0a24'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     else if (tr[0] === 'white') { ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-    else if (tr[0] === 'iris') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(960, 540, EASE.out(u) * 1130 + 1, 0, 7, true); ctx.fillStyle = '#1d1050'; ctx.fill('evenodd'); ctx.restore(); }
+    else if (tr[0] === 'iris') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); const ir = EASE.out(u) * 1130 + 1; ctx.moveTo(960 + ir, 540); ctx.arc(960, 540, ir, 0, Math.PI * 2, true); ctx.closePath(); ctx.fillStyle = '#1d1050'; ctx.fill('evenodd'); ctx.restore(); }
     else { // whip | up | dissolve: letztes Bild des vorigen Shots
       if (!tmp) tmp = createCanvas(W, H); const x = tmp.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); drawShot(E, E.shots[i - 1], x, E.shots[i - 1].d - .01);
       if (tr[0] === 'dissolve') { ctx.save(); ctx.globalAlpha = 1 - EASE.io(u); ctx.drawImage(tmp, 0, 0); ctx.restore(); }

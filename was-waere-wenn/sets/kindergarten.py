@@ -105,16 +105,16 @@ def stuhl(x, y, c, rot=0, s=1.0):
     for dx in (-.14, .14):
         for dy in (-.13, .14):
             cyl(*P(dx, dy), 0, .02 * s, .32 * s, holz)
-        cyl(*P(dx, .15), .3 * s, .018 * s, .34 * s, holz)
+        cyl(*P(dx, .155), .3 * s, .014 * s, .31 * s, holz)
     box(*P(0, 0), .31 * s, .36 * s, .35 * s, .045 * s, mat(c, .5), .02, rot)
-    box(*P(0, .15), .47 * s, .36 * s, .04 * s, .17 * s, mat(c, .5), .018, rot)
+    box(*P(0, .15), .47 * s, .37 * s, .052 * s, .17 * s, mat(c, .5), .018, rot)
 
 
 def kiste(x, y, z, w, d, h, c, zeichen=None):
     m = mat(c, .7, noise=.06)
-    box(x, y, z, w, d, .03, m, .008)
+    box(x, y, z + .006, w - .02, d - .02, .03, m, 0)
     for s in (-1, 1):
-        box(x + s * (w / 2 - .015), y, z, .03, d, h, m, .008)
+        box(x + s * (w / 2 - .018), y, z + .002, .03, d - .012, h - .004, m, .008)
         box(x, y + s * (d / 2 - .015), z, w, .03, h, m, .008)
     box(x, y - d / 2 - .004, z + h * .72, w * .34, .012, h * .14, '#3b2f45', .004)
     if zeichen == 'stern':
@@ -144,7 +144,7 @@ room(W, D, 3.1, wall='#ffd27a', floor='#e3a968', wall2='#3fb0a4')
 
 # --- Wandbild: Regenbogen mit Wolken und Sonne ---
 for i, c in enumerate(['#ef4b42', '#ff9a2e', '#ffd93e', '#4db85a', '#2f8fdc', '#8d5bd0']):
-    bogen(.05, Y - .012, 1.2, 1.38 - i * .12 - .12, 1.38 - i * .12, mat(c, .9), d=.02)
+    bogen(.05, Y - .012, 1.3, 1.38 - i * .12 - .12, 1.38 - i * .12, mat(c, .9), d=.02)
 wo = mat('#fff4e4', .95)
 for sx in (-1, 1):
     for k, (dx, dz, r) in enumerate(((-.27, .0, .16), (0, .1, .23), (.27, .0, .17), (0, -.03, .19))):
@@ -177,12 +177,12 @@ for i, c in enumerate(['#ef7a3c', '#f2c33e', '#5a8fe0']):   # Toepfe auf der Fen
 # --- Regal hinten rechts mit Plattenspieler, Kisten in den Faechern ---
 rx, rw, rh = 2.1, 2.6, .74
 hz = mat('#e6b071', .6, wood=True)
-box(rx, Y - .28, 0, rw, .46, .06, hz, .01)
+box(rx, Y - .28, 0, rw - .02, .44, .06, hz, .01)
 box(rx, Y - .28, rh - .05, rw + .06, .5, .05, hz, .012)
 box(rx, Y - .07, .04, rw, .03, rh - .08, '#b97a42', 0)
 box(rx, Y - .28, rh / 2 - .015, rw, .44, .03, hz, .006)
 for i in range(5):
-    box(rx - rw / 2 + .02 + i * (rw - .04) / 4, Y - .28, .03, .04, .46, rh - .06, hz, .008)
+    box(rx - rw / 2 + .02 + i * (rw - .04) / 4, Y - .28, .004, .04, .46, rh - .034, hz, .008)
 cw = (rw - .04) / 4
 for i, (c, z) in enumerate([('#f2473f', 'stern'), ('#2f8fdc', 'kreis'), ('#ffb52e', None), ('#9a5fd6', 'stern')]):
     kiste(rx - rw / 2 + .02 + (i + .5) * cw, Y - .3, .06, cw - .1, .36, .23, c, z)
@@ -217,21 +217,21 @@ tube([(kx - .2, Y - .3, rh + .28), (kx - .2, Y - .3, rh + .4), (kx + .2, Y - .3,
 tube([(kx + .24, Y - .25, rh + .3), (kx + .42, Y - .22, rh + .72)], .006, mat('#cfd3dc', .3, .6))
 # Schallplatten im Staender, Becher mit Stiften
 for i, c in enumerate(['#9a5fd6', '#37a86b', '#ffb52e', '#ff7fab']):
-    o = box(1.02 + i * .05, Y - .26, rh, .018, .28, .28, c, .003); o.rotation_euler.y = .16
+    o = box(1.0 + i * .05, Y - .26, rh - .002, .02, .28, .28, c, .003); o.rotation_euler.y = .16
 cyl(3.05, Y - .3, rh, .05, .11, '#ff7fab')
 for i in range(5):
     cyl(3.02 + i * .014, Y - .3 + (i % 2) * .03, rh + .05, .008, .16, BUNT[i], rot=(random.uniform(-9, 9), random.uniform(-12, 12), 0))
 
 # --- Zeichnungen ueber dem Regal ---
-tube([(1.55, Y - .02, 2.42), (2.6, Y - .03, 2.36), (3.75, Y - .02, 2.42)], .008, '#8a5a33')
+tube([(1.55 + i * .11, Y - .025, 2.42 - .07 * math.sin(i / 20 * math.pi)) for i in range(21)], .008, '#8a5a33')
 arts = [('haus', 1.86, 2.12, -4), ('sonne', 2.5, 2.07, 3), ('rakete', 3.08, 2.09, -3), ('baum', 3.62, 2.12, 4), ('blume', 2.12, 1.56, 3), ('hand', 2.78, 1.52, -3), ('boot', 3.44, 1.55, 3)]
 for i, (a, zx, zz, dr) in enumerate(arts):
     zeichnung(zx, Y, zz, .54 if a not in ('blume', 'rakete') else .42, .44 if a not in ('blume', 'rakete') else .54, a, ['#fff6e0', '#dff1ff', '#ffe9ef', '#eaf8dc'][i % 4], dr)
 # Notenschluessel-Deko: bunte Noten links vom Regenbogen, Sterne
-for i, (nx, nz) in enumerate([(-1.7, 1.42), (-1.45, 1.8)]):
+for i, (nx, nz) in enumerate([(-1.42, 2.28), (-1.47, 1.72)]):
     note(nx, Y - .02, nz, .9, ['#e8453c', '#2f8fdc'][i])
 for sx, sz, r, c in ((.05, 2.42 + .37, .1, '#fff0b8'),):
-    stern(sx, Y - .02, sz - .05, r, c)
+    stern(sx, Y - .02, sz + .02, r, c)
 
 # --- Instrumente hinten Mitte ---
 for (tx, ty, r, h, c) in ((-1.35, 2.35, .2, .34, '#e8453c'), (-.98, 2.42, .15, .5, '#2f8fdc')):
@@ -264,8 +264,8 @@ for i, (s, c) in enumerate([(.24, '#2f8fdc'), (.2, '#ffb52e'), (.17, '#f2473f'),
     box(-3.35, 1.25, z, s, s, s, mat(c, .6), .02, i * 17); z += s
 prism([(-.09, 0), (.09, 0), (0, .15)], .13, mat('#9a5fd6'), (-3.35, 1.25, z), (0, 0, 30), .01)
 box(-3.0, 1.0, 0, .17, .17, .17, mat('#ff7fab', .6), .02, 30)
-ball(-3.62, .75, .17, .17, mat('#ff8a2e', .5))
-bnd = cyl(-3.62, .75, .16, .172, .03, '#fff3dc'); bnd.rotation_euler = (.6, .3, 0)
+ball(-3.45, .7, .17, .17, mat('#ff8a2e', .5))
+bnd = cyl(-3.45, .7, .16, .172, .03, '#fff3dc'); bnd.rotation_euler = (.6, .3, 0)
 
 # --- rechts: niedriger Tisch mit Stuehlen, Pflanze ---
 cyl(3.3, .75, .44, .5, .05, mat('#ffd65a', .5), bevel=.015)
@@ -313,4 +313,4 @@ render('kindergarten', 'a', {
     'mitte': (0, .1, 0), 'links': (-1.75, .35, 0), 'rechts': (1.55, .3, 0), 'hinten': (-.55, 1.45, 0),
     'erzieherin': (2.1, 1.6, 0), 'vorne': (0, -1.0, 0), 'vornelinks': (-1.5, -.8, 0), 'vornerechts': (1.5, -.8, 0), 'plattenspieler': (1.6, 2.05, 0)}, exposure=-.05)
 camera((1.35, -2.0, 1.2), (1.75, 2.7, 1.2), 31)
-render('kindergarten', 'b', {'mitte': (1.6, 1.5, 0), 'links': (.55, 1.45, 0), 'rechts': (2.65, 1.5, 0), 'davor': (1.5, .6, 0)}, exposure=-.05)
+render('kindergarten', 'b', {'mitte': (1.45, 1.5, 0), 'links': (.5, 1.45, 0), 'rechts': (2.35, 1.5, 0), 'davor': (1.5, .6, 0)}, exposure=-.05)

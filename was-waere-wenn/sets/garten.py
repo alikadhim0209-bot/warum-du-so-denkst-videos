@@ -2,6 +2,20 @@
 from bl import *
 from mathutils import Matrix, noise as mn
 
+import bl
+_fenster_roh = bl.window
+
+
+def window(*a, **k):
+    """wie bl.window, aber deckungsgleiche Rahmenflaechen minimal versetzt (sonst schwarze Ecken)."""
+    alt = set(o.name for o in bpy.context.scene.objects)
+    _fenster_roh(*a, **k)
+    for i, o in enumerate(q for q in bpy.context.scene.objects if q.name not in alt):
+        o.location.y -= i * .002
+
+
+bl.window = window
+
 BUNT = ['#f2473f', '#ffc23e', '#37a86b', '#2f8fdc', '#9a5fd6', '#ff7fab']
 WILL = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else None
 HOLZ = dict(rough=.8, wood=True)
@@ -101,7 +115,45 @@ def halme(x0, y0, x1, y1, n):
         grass(x0, y0, x1, y1, n // 3, c, .075)
 
 
-def baum(x, y, h=4.6, s=1.3, c='#58aa3a', r=.2, bl=None, zweige=True):
+def laub(ks, n, cols=('#7fcb4e', '#5fae3d', '#458f33'), r=.075, vorn=-1.0, flach=1.0):
+    """Blattbueschel auf den Kugeln ks = [(x,y,z,r)] verteilen (nur sichtbare Seite)."""
+    ms = []
+    for c in cols:
+        me = bpy.data.meshes.new('lb')
+        bm = bmesh.new()
+        for i in range(5):
+            a = i * 1.257
+            T = Matrix.Rotation(a, 4, 'Z') @ Matrix.Translation((r * .75, 0, r * .12)) @ Matrix.Rotation(-.45, 4, 'Y') @ Matrix.Diagonal((1, .48, .1, 1))
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r, matrix=T)
+        bm.to_mesh(me)
+        bm.free()
+        for p in me.polygons:
+            p.use_smooth = True
+        me.materials.append(mat(c, .85))
+        ms.append(me)
+    ob = []
+    for _ in range(n):
+        x, y, z, rr = random.choice(ks)
+        v = Vector((random.uniform(-1, 1), random.uniform(vorn, .25), random.uniform(-.8, 1))).normalized()
+        o = _instanz(random.choice(ms), x + v.x * rr * .97, y + v.y * rr * .97, z + v.z * rr * .97 * flach, random.uniform(.7, 1.35))
+        o.rotation_euler = (v + Vector((random.uniform(-.4, .4), random.uniform(-.4, .4), .3))).to_track_quat('Z', 'Y').to_euler()
+        ob.append(o)
+    return ob
+
+
+def hecke(x0, x1, y, h=1.15, t=.45, n=700, c='#4a9a3a'):
+    ks = []
+    k = int((x1 - x0) / .36)
+    for i in range(k + 1):
+        for z in (h * .25, h * .66):
+            ks.append((x0 + i * (x1 - x0) / k, y, z, t * random.uniform(.9, 1.1)))
+    ms = [mat(c, .9, noise=.35, noise_scale=5, bump=.7), mat('#5aa83e', .9, noise=.35, noise_scale=5, bump=.7)]
+    for i, (a, b, z, r) in enumerate(ks):
+        ball(a, b, z, r, ms[i % 5 == 1], lumpy=.25, sub=3)
+    laub(ks, n, r=.06)
+
+
+def baum(x, y, h=4.6, s=1.3, c='#58aa3a', r=.2, bl=None, zweige=True, blatt=950):
     """Runder Laubbaum mit Wurzelansatz, optional Blueten im Laub."""
     st = mat('#8a5a36', .9, noise=.35, noise_scale=9, bump=.5)
     cyl(x, y, 0, r, h * .62, st, r2=r * .62, seg=24)
@@ -120,9 +172,10 @@ def baum(x, y, h=4.6, s=1.3, c='#58aa3a', r=.2, bl=None, zweige=True):
     ks.append((0, 0, h * .84 + s * .55, .7 * s))
     for i, (dx, dy, z, rr) in enumerate(ks):
         ball(x + dx, y + dy, z, rr, ms[i % 3 == 2], lumpy=.3)
+    laub([(x + a, y + b, z, q) for a, b, z, q in ks], blatt, r=.072 * s)
     if bl:
         me = [bluetenmesh(k, r=.075) for k in bl]
-        for _ in range(110):
+        for _ in range(260):
             dx, dy, z, rr = random.choice(ks)
             v = Vector((random.uniform(-1, 1), random.uniform(-1, .1), random.uniform(-1, 1))).normalized()
             _instanz(random.choice(me), x + dx + v.x * rr, y + dy + v.y * rr, z + v.z * rr, random.uniform(.8, 1.4), 0, 0).rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
@@ -137,6 +190,7 @@ def busch(x, y, r=.6, c='#4f9f3a', n=6, bl=None, h=1.0):
         ks.append((x + math.cos(a) * r * .7, y + math.sin(a) * r * .4, r * random.uniform(.38, .62) * h, r * random.uniform(.5, .66)))
     for i, (bx, by, bz, br) in enumerate(ks):
         ob.append(ball(bx, by, bz, br, ms[i % 3 == 1], lumpy=.32, scale=(1, 1, h)))
+    ob += laub(ks, int(260 * r), r=.05, flach=h)
     if bl:
         me = [bluetenmesh(k, r=.06) for k in bl]
         for _ in range(int(60 * r)):
@@ -148,7 +202,7 @@ def busch(x, y, r=.6, c='#4f9f3a', n=6, bl=None, h=1.0):
     return ob
 
 
-def bluetenhecke(x0, x1, y, h=1.6, cols=('#ff7fab', '#ffd0df', '#f2527d'), n=420, c='#4a9a3a'):
+def bluetenhecke(x0, x1, y, h=1.6, cols=('#ff7fab', '#ffd0df', '#f2527d'), n=620, c='#4a9a3a'):
     ms = [mat(c, .9, noise=.35, noise_scale=5, bump=.7), mat('#5fae42', .9, noise=.35, noise_scale=5, bump=.7)]
     ks = []
     k = int((x1 - x0) / .42)
@@ -158,7 +212,8 @@ def bluetenhecke(x0, x1, y, h=1.6, cols=('#ff7fab', '#ffd0df', '#f2527d'), n=420
     for i, (a, b, z, r) in enumerate(ks):
         ball(a, b, z, r, ms[i % 4 == 1], lumpy=.3, sub=3)
     if n:
-        me = [bluetenmesh(q, r=.07) for q in cols]
+        laub(ks, 1300, r=.055)
+        me = [bluetenmesh(q, r=.055) for q in cols]
         for _ in range(n):
             a, b, z, r = random.choice(ks)
             v = Vector((random.uniform(-.8, .8), -1, random.uniform(-.7, .9))).normalized()
@@ -269,7 +324,7 @@ def sonne():
 
 def steine(pts):
     for i, (x, y) in enumerate(pts):
-        o = cyl(x, y, -.01, .27, .045, mat(['#d9c3a0', '#cdb48e', '#e2cfae'][i % 3], .9, noise=.15), seg=9, bevel=.015)
+        o = cyl(x, y, -.01, .27, .085, mat(['#d9c3a0', '#cdb48e', '#e2cfae'][i % 3], .9, noise=.15), seg=9, bevel=.015)
         o.scale = (1.15, .8, 1)
         o.rotation_euler.z = random.random() * 3
 
@@ -286,7 +341,7 @@ if WILL in (None, 'a'):
     huegel()
     for cx, cy, cz, cs in ((-1, 34, 12.5, 1.5), (9.5, 36, 14.0, 1.9), (-15, 36, 14.5, 1.8)):
         cloud(cx, cy, cz, cs)
-    hedge(-10, 5.4, 10, 5.4, 1.15, .7, '#4a9a3a')
+    hecke(-8, 8, 5.4, 1.15, .45, 800)
     # Blumenbeet vor der Hecke
     box(0, 4.75, 0, 9.4, .55, .07, mat('#7a4a2c', .95, noise=.3, noise_scale=14), .03)
     blumenwiese(-4.6, 4.55, 4.6, 4.95, 130, ('#ff5f7f', '#ffd23e', '#ffffff', '#b98cf0', '#ff9a3e'), .34)
@@ -331,7 +386,7 @@ if WILL in (None, 'b'):
     bluetenhecke(-5.4, 5.4, 2.6, 1.75)
     baum(-3.0, 2.3, 4.3, 1.25, c='#58aa3a', r=.2, bl=('#ffd0df', '#ffffff', '#ff9fc0'))
     baum(3.9, 4.4, 4.8, 1.4)
-    baum(0.6, 7.5, 5.0, 1.6, c='#4f9e35'); baum(-6, 7, 5.2, 1.6)
+    baum(-6, 7, 5.2, 1.6)
     house(-2.6, 12.5, 6.5, 5, 4.6, wall='#f7dca4', roof='#cf5f3c', cols=3, shutters='#3f8f88')
     huegel()
     cloud(2.8, 34, 10.5, 1.4); cloud(-13, 36, 12, 1.5)
@@ -365,7 +420,7 @@ if WILL in (None, 'c'):
     sonne()
     halme(-5, -3.5, 5, 4, 4600)
     lattenzaun(-8, 8, 4.3, 1.05)
-    hedge(-9, 5.6, 9, 5.6, 1.5, .8, '#4a9a3a')
+    hecke(-8, 8, 5.6, 1.45, .55, 700)
     baum(-4.6, 6.6, 5.2, 1.6); baum(1.4, 7.2, 5.4, 1.7, c='#4f9e35'); baum(6.5, 6.8, 5, 1.6)
     house(-1.9, 14, 6, 5, 4.8, wall='#f7dca4', roof='#cf5f3c', cols=3, shutters='#3f8f88', door=False)
     huegel(); cloud(-9, 34, 12, 1.5); cloud(6, 36, 13.5, 1.6)
@@ -436,6 +491,7 @@ if WILL in (None, 'c'):
     for i in range(13):
         aa = i * .5
         ball(bx + math.cos(aa) * 1.75, by + math.sin(aa) * 1.1, 3.75 + random.uniform(-.25, .3), random.uniform(.75, 1.0), mat(['#58aa3a', '#6fbf45', '#4a9a35'][i % 3], .9, noise=.32, noise_scale=3, bump=.6), lumpy=.32)
+    laub([(bx + math.cos(i * .5) * 1.75, by + math.sin(i * .5) * 1.1, 3.75, .9) for i in range(13)], 900, r=.1)
     ball(bx, by, 4.4, 1.7, mat('#58aa3a', .9, noise=.32, noise_scale=3, bump=.6), lumpy=.3)
     for i in range(4):      # Pilze am Stamm
         px, py = bx - .75 + i * .13, by - .72 + (i % 2) * .1

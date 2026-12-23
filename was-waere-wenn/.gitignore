@@ -2,3 +2,5 @@ node_modules/
 build/
 __pycache__/
 vorschau/*.mp4
+audio/sfx/
+audio/musik/

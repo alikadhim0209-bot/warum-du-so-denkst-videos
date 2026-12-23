@@ -41,7 +41,7 @@ def tiles(x0, x1, y0, y1, s, c1, c2, grout='#8a8f9a', gap=.012, rough=.35):
             (A if (i + j) % 2 else B).append(r)
     quads(A, .003, mat(c1, rough, noise=.08, noise_scale=1.2))
     quads(B, .003, mat(c2, rough, noise=.08, noise_scale=1.2))
-    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1, grout, 0)
+    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1015, grout, 0)
 
 
 def walltiles(x0, x1, z0, z1, s, sz, y, c, grout, n=0):
@@ -103,7 +103,11 @@ def curtain(x0, x1, z0, z1, m, folds=6, amp=.04, y=0, gather=0.0):
 
 def outlook(w, h, night=False, frame='#ffffff', cross=2, e=.75):
     """Fenster (Mitte x=0, Unterkante z=0) mit Aussicht: Himmel, Wolken, Huegel, Baeume."""
-    window(0, 0, 0, w, h, frame=frame, glass='#bfe6ff', cross=False)
+    for dx in (-w / 2, w / 2):
+        box(dx, -.03, -.03, .09, .12, h + .06, frame, .015)
+    for zz in (-.06, h - .03):
+        box(0, -.034, zz, w + .1, .135, .09, frame, .015)
+    box(0, -.11, -.12, w + .24, .26, .07, frame, .015)
     sky, hill, hill2, cl = ('#1d2b6b', '#142050', '#0f1a45', '#ffe9a8') if night else ('#8fd2ff', '#8fcf6a', '#62b04e', '#ffffff')
     box(0, -.03, 0, w, .01, h, mat(sky, emit=e, color2='#2a3d8c' if night else '#c4ebff', noise_scale=1.2), 0)
 
@@ -337,9 +341,9 @@ place(lambda: stool('#ffd23e'), -.85, 1.35)
 rug(.1, -.05, 1.15, .62, '#ff8f5a', '#fff0c9')
 clock(1.18, B, 2.52, .19, '#ff8a4a')
 light_room(sun=(50, 0, -34), power=2.0, ambient=.55, fill=46, h=2.8, y=-.3)
-sunpatch([(-1.3, 1.1, -.2, 2.5)], -W / 2, 3.2, 32, slant=.12, lim=-W / 2 + .3 + 99)
+sunpatch([(-1.3, 1.1, -.2, 2.5)], -W / 2, 3.2, 32, slant=.12, lim=W / 2 - .3)
 camera((0, -4.35, 1.38), (0, 1, 1.24), 30)
-render('arzt', 'a', {'liege': (-1.75, 1.15, 0), 'liegesitz': (-1.75, 1.5, .62), 'arzt': (.75, .3, 0), 'du': (-.7, .2, 0), 'mitte': (0, .1, 0), 'links': (-1.5, .1, 0), 'rechts': (1.6, .1, 0)}, exposure=-.05)
+render('arzt', 'a', {'liege': (-1.75, 1.15, 0), 'liegesitz': (-1.75, 1.5, .62), 'arzt': (.75, .3, 0), 'du': (-.7, .2, 0), 'mitte': (0, .1, 0), 'links': (-1.5, .1, 0), 'rechts': (1.6, .1, 0)}, exposure=.1)
 
 # ================= b: Roentgenecke =================
 reset(13)
@@ -353,7 +357,7 @@ LK = (-.1, B - .13, LZ)
 # Leuchtkasten
 box(LK[0], B - .06, LZ - .56, 1.62, .12, 1.12, mat('#dfe6ec', .4), .035)
 box(LK[0], B - .125, LZ - .49, 1.48, .012, .98, mat('#3b4668', .4), .004)
-box(LK[0], B - .134, LZ - .46, 1.42, .008, .92, mat('#bfe6ff', emit=1.05, color2='#d8f0ff', noise_scale=1.0), 0)
+box(LK[0], B - .134, LZ - .46, 1.42, .008, .92, mat('#a4d8ff', emit=.8), 0)
 box(LK[0], B - .15, LZ + .43, 1.46, .04, .045, mat('#cfd6e0', .3, .5), .008)
 for i in range(4):
     box(LK[0] - .54 + i * .36, B - .17, LZ + .41, .07, .02, .06, mat('#e23b30' if i % 2 else '#ffd23e', .5), .006)
@@ -425,9 +429,12 @@ import bl
 n = '#7fa8f0'
 bl._world(n, n, .3)
 bl._sun((50, 0, 34), .55, '#a9c0ff', 5)
-area(LK[0], B - .25, LZ, 1.3, 34, '#a8dcff', (90, 0, 0))
+area(LK[0], B - .25, LZ, 1.2, 40, '#a8dcff', (90, 0, 0))
+for q in bpy.context.scene.objects:
+    if q.type == 'LIGHT':
+        q.visible_camera = False
 area(0, -1.2, 2.75, 2.5, 12, '#9fb8ff')
-point(LK[0] + .62, B - .47, .98, 7, '#ffb35c', .06)
-point(2.3, -.3, 2.3, 16, '#ffb870', .3)
-camera((0, -3.55, 1.4), (0, 1, 1.3), 30)
-render('arzt', 'b', {'aerztin': (1.05, .15, 0), 'du': (-1.05, .1, 0), 'links': (-1.6, .1, 0), 'rechts': (1.6, .1, 0), 'mitte': (0, .0, 0), 'lichtkasten': (LK[0], B - .138, LZ), 'lk_links': (LK[0] - .71, B - .138, LZ - .46), 'lk_rechts': (LK[0] + .71, B - .138, LZ + .46)}, exposure=.05)
+point(LK[0] + .62, B - .47, .98, 12, '#ffb35c', .06)
+point(2.3, -.3, 2.3, 24, '#ffb870', .3)
+camera((0, -4.05, 1.42), (0, 1, 1.32), 30)
+render('arzt', 'b', {'aerztin': (1.05, .15, 0), 'du': (-1.05, .1, 0), 'links': (-1.6, .1, 0), 'rechts': (1.6, .1, 0), 'mitte': (0, .0, 0), 'lichtkasten': (LK[0], B - .138, LZ), 'lk_links': (LK[0] - .71, B - .138, LZ - .46), 'lk_rechts': (LK[0] + .71, B - .138, LZ + .46)}, exposure=.3)

@@ -38,7 +38,9 @@ def leafify(objs, size=.09, per=1.0, cols=('#5fb53a', '#8ed04b', '#3d8f34')):
         area = 3.14 * (ext[0] * ext[1] + ext[0] * ext[2] + ext[1] * ext[2]) / 3
         k = int(area / (size * size) * .62 * per)
         idx = rng.integers(0, n, k)
-        p = co[idx] + rng.normal(0, ext.mean() * .02, (k, 3)) + no[idx] * size * rng.uniform(.1, .5, (k, 1))
+        jit = rng.normal(0, ext.mean() * (.075 if n < 200 else .035), (k, 3))
+        jit -= no[idx] * (jit * no[idx]).sum(1, keepdims=True) * .8
+        p = co[idx] + jit + no[idx] * size * rng.uniform(.1, .5, (k, 1))
         nn = no[idx] + rng.normal(0, .42, (k, 3))
         nn /= np.linalg.norm(nn, axis=1, keepdims=True)
         t = np.cross(nn, rng.normal(0, 1, (k, 3))); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-9
@@ -69,7 +71,7 @@ def made(fn, *a, **k):
     """Laubkugeln zurueckgeben, die fn erzeugt."""
     old = set(bpy.data.objects.keys())
     fn(*a, **k)
-    return [o for o in bpy.data.objects if o.name not in old and o.type == 'MESH' and len(o.data.vertices) in (642, 2562)]
+    return [o for o in bpy.data.objects if o.name not in old and o.type == 'MESH' and len(o.data.vertices) in (162, 642)]
 
 
 def lines3d(polys, r, m):
@@ -233,6 +235,7 @@ for _ in range(46):                                       # Laub
     o.rotation_euler = (0, 0, random.random() * 6)
 # Vordergrund rechts: Hydrant, links: Blumenkuebel
 HX, HY = 2.72, -2.62
+vor = set(o.name for o in bpy.data.objects)
 rd = mat('#e2453a', .4)
 cyl(HX, HY, .14, .13, .05, '#8f2a26'); cyl(HX, HY, .18, .095, .46, rd); cyl(HX, HY, .6, .12, .05, rd, bevel=.01)
 ball(HX, HY, .66, .1, rd, scale=(1, 1, .75)); cyl(HX, HY, .72, .03, .05, '#ffcf3f')
@@ -242,6 +245,12 @@ cyl(HX, HY - .11, .4, .06, .08, '#ffcf3f', rot=(90, 0, 0))
 cyl(-2.95, -2.75, .14, .24, .36, mat('#d9693a', .8, noise=.08), r2=.31, bevel=.02)
 cyl(-2.95, -2.75, .44, .32, .07, mat('#c95a2f', .8), bevel=.015)
 geranien(-3.2, -2.7, -2.75, .56, 16, ('#ffd23e', '#ff6f91', '#ffffff'))
+
+NURA = [o for o in bpy.data.objects if o.name not in vor]   # in b und c ausblenden
+for pts in ([(-2.6, -.5), (-2.2, -.38), (-1.95, -.5), (-1.5, -.32), (-1.3, -.36)], [(1.2, 1.3), (1.5, 1.42), (1.75, 1.3), (2.2, 1.5)], [(-4.4, 1.6), (-4.0, 1.5), (-3.7, 1.7)]):
+    tube([(x, y, .0) for x, y in pts], .012, '#555b72')      # Risse im Asphalt
+for _ in range(900):                                      # Splitt im Asphalt
+    box(random.uniform(-5.5, 5), random.uniform(-1.85, 2.7), 0, .025, .018, .004, random.choice(['#8d93aa', '#5d637a', '#99a0b4']), 0, random.uniform(0, 90))
 
 # ---------- Garten ----------
 NAH, FERN = [], []
@@ -421,7 +430,7 @@ bike(-1.75, 4.62)
 tonne(5.35, 4.42, '#3f7fd1', 3); tonne(4.75, 4.42, '#4f9a45', -4)
 cyl(7.4, 3.3, .14, .035, 2.5, '#b9c0cf'); cyl(7.4, 3.25, 2.3, .33, .04, '#e2453a', rot=(90, 0, 0)); cyl(7.4, 3.22, 2.3, .26, .04, '#ffffff', rot=(90, 0, 0))
 text('30', 7.4, 3.19, 2.33, .27, '#2a2f4a')
-cyl(-2.85, 3.3, .14, .035, 2.6, '#b9c0cf'); box(-2.85, 3.26, 2.45, .95, .04, .24, mat('#2f6fd6', .5), .02); text('Bergstraße', -2.85, 3.23, 2.57, .155, '#ffffff')
+cyl(-2.85, 3.3, .14, .035, 2.6, '#b9c0cf'); box(-2.85, 3.26, 2.45, .95, .04, .24, mat('#2f6fd6', .5), .02); text('Ahornweg', -2.85, 3.23, 2.57, .17, '#ffffff')
 
 # ---------- Huegel, Wolken, Licht ----------
 for ang, w, h, c in [(35, 60, 19, '#86c069'), (62, 56, 17, '#92c871'), (90, 60, 20, '#7ab765'), (118, 58, 17, '#92c871'), (145, 60, 19, '#86c069')]:
@@ -441,7 +450,40 @@ camera((0.2, -8.1, 1.6), (0.2, 2, 1.68), 28)
 render('strasse', 'a', {
     'strasse': (.35, .1, 0), 'gehweg': (-1.6, -2.55, .14), 'gehwegrechts': (1.75, -2.55, .14), 'auto': (-3.3, .75, 0), 'haus': (1.6, 4.0, .14),
     'fensteroben': (WX, WY, Z0), 'gehweghinten': (-1.6, 3.7, .14), 'gartentor': (1.6, 4.4, .14)}, exposure=EX)
-camera((-1.5, -4.7, .95), (-1.5, 2, 1.1), 28)
-render('strasse', 'b', {'mitte': (-1.2, .2, 0), 'links': (-3.1, .5, 0), 'rechts': (.4, .4, 0), 'auto': (-3.5, .8, 0), 'gehweg': (-.6, 3.6, .14)}, exposure=EX)
-camera((WX - .22, 3.75, 4.02), (WX + .02, WY, 4.2), 35)
+for o in NURA:
+    o.hide_render = True
+camera((-1.5, -4.15, .92), (-1.5, 2, 1.06), 28)
+render('strasse', 'b', {'mitte': (-1.2, .75, 0), 'links': (-3.0, .9, 0), 'rechts': (.35, .9, 0), 'auto': (-3.4, 1.1, 0), 'gehweg': (-.6, 3.6, .14)}, exposure=EX)
+SCHEIBE = [o for o in vorn if o.data.materials and o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value < 1]
+for o in SCHEIBE:                                         # Glas kommt unten rauschfrei in die fg-Ebene
+    o.hide_render = True
+vorn = [o for o in vorn if o not in SCHEIBE]
+cam = camera((WX - .22, 3.75, 4.0), (WX + .02, WY, 4.13), 33)
 render('strasse', 'c', {'fenster': (WX, WY + .3, FLOOR1), 'fensterbrett': (WX, WY, Z0)}, fg=vorn, exposure=EX)
+
+
+def glas(fin):
+    """Spiegelstreifen und leichter Glasschimmer hinter Rahmen und Blumen, vor der Figur."""
+    from PIL import Image, ImageDraw
+    f = os.path.join(OUT, 'strasse_c_fg.png' if fin else 'strasse_c_fg_prev.png')
+    im = Image.open(f).convert('RGBA')
+    k = 3
+    a = Image.new('L', (im.width * k, im.height * k), 0)
+    d = ImageDraw.Draw(a)
+
+    def px(x, z):
+        q = world_to_camera_view(bpy.context.scene, cam, Vector((x, WY + .03, z)))
+        return q.x * a.width, (1 - q.y) * a.height
+    l, r, b, t, q = W0 + .05, W1 - .05, Z0 + .05, Z1 - .05, 4.67
+    d.polygon([px(l, b), px(r, b), px(r, t), px(l, t)], fill=16)
+    for x, w, al in ((WX - .44, .2, 52), (WX - .17, .07, 46), (WX + .5, .1, 40)):
+        for z0, z1 in ((b, q), (q, t)):
+            m = lambda z: (z - b) * .42
+            d.polygon([px(x - w / 2 + m(z0), z0), px(x + w / 2 + m(z0), z0), px(x + w / 2 + m(z1), z1), px(x - w / 2 + m(z1), z1)], fill=al)
+    g = Image.new('RGBA', im.size, (226, 243, 255, 0))
+    g.putalpha(a.resize(im.size, Image.LANCZOS))
+    Image.alpha_composite(g, im).save(f)
+
+
+if '--view' not in sys.argv or sys.argv[sys.argv.index('--view') + 1] == 'c':
+    glas('--final' in sys.argv)

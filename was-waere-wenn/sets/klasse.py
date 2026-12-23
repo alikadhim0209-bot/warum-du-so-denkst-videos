@@ -41,7 +41,7 @@ def tiles(x0, x1, y0, y1, s, c1, c2, grout='#8a8f9a', gap=.012, rough=.35):
             (A if (i + j) % 2 else B).append(r)
     quads(A, .003, mat(c1, rough, noise=.08, noise_scale=1.2))
     quads(B, .003, mat(c2, rough, noise=.08, noise_scale=1.2))
-    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1, grout, 0)
+    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1015, grout, 0)
 
 
 def walltiles(x0, x1, z0, z1, s, sz, y, c, grout, n=0):
@@ -103,7 +103,11 @@ def curtain(x0, x1, z0, z1, m, folds=6, amp=.04, y=0, gather=0.0):
 
 def outlook(w, h, night=False, frame='#ffffff', cross=2, e=.75):
     """Fenster (Mitte x=0, Unterkante z=0) mit Aussicht: Himmel, Wolken, Huegel, Baeume."""
-    window(0, 0, 0, w, h, frame=frame, glass='#bfe6ff', cross=False)
+    for dx in (-w / 2, w / 2):
+        box(dx, -.03, -.03, .09, .12, h + .06, frame, .015)
+    for zz in (-.06, h - .03):
+        box(0, -.034, zz, w + .1, .135, .09, frame, .015)
+    box(0, -.11, -.12, w + .24, .26, .07, frame, .015)
     sky, hill, hill2, cl = ('#1d2b6b', '#142050', '#0f1a45', '#ffe9a8') if night else ('#8fd2ff', '#8fcf6a', '#62b04e', '#ffffff')
     box(0, -.03, 0, w, .01, h, mat(sky, emit=e, color2='#2a3d8c' if night else '#c4ebff', noise_scale=1.2), 0)
 

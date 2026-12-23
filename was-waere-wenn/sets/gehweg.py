@@ -469,10 +469,10 @@ if 'b' in V:   # ---------- Landstrasse mit Bruecke am Ortsrand ----------
     text('Unterberg', -3.35, 2.01, 1.55, .27, '#2b2b38', extrude=.004)
     text('Kreis Oberberg', -3.35, 2.01, 1.24, .13, '#2b2b38', extrude=.004)
     # Wegweiser rechts
-    cyl(5.15, 2.0, 0, .05, 2.3, wd)
-    for zz, tx, sg, cc in ((1.85, 'See 3 km', 1, '#fff3dc'), (1.5, 'Stadt', -1, '#fff3dc')):
-        prism([(-.62, -.14), (.5, -.14), (.72, 0), (.5, .14), (-.62, .14)] if sg > 0 else [(.62, -.14), (-.5, -.14), (-.72, 0), (-.5, .14), (.62, .14)], .05, mat(cc, .7), (5.15 + sg * .1, 1.93, zz), bevel=.01)
-        text(tx, 5.15 + sg * .08, 1.895, zz, .19, '#2f7f5f', extrude=.004)
+    cyl(4.5, 1.95, 0, .05, 2.55, wd)
+    for zz, tx, sg, cc in ((2.25, 'See 3 km', 1, '#fff3dc'), (1.88, 'Stadt', -1, '#fff3dc')):
+        prism([(-.62, -.14), (.5, -.14), (.72, 0), (.5, .14), (-.62, .14)] if sg > 0 else [(.62, -.14), (-.5, -.14), (-.72, 0), (-.5, .14), (.62, .14)], .05, mat(cc, .7), (4.5 + sg * .1, 1.88, zz), bevel=.01)
+        text(tx, 4.5 + sg * .08, 1.845, zz, .19, '#2f7f5f', extrude=.004)
     # Dorf links im Hintergrund, Baeume, Huegel
     house(-13.5, 21, 5, 5, 3.8, '#ffe09a', '#c65a3a', cols=3, timber=True)
     house(-19.5, 24, 5, 5, 3.9, '#f7b8a0', '#a8482f', cols=3, shutters='#fff3dc')
@@ -481,6 +481,8 @@ if 'b' in V:   # ---------- Landstrasse mit Bruecke am Ortsrand ----------
     box(-9.6, 38, 0, 2.6, 2.6, 8.4, mat('#f3dcb0', noise=.08), .03)
     cyl(-9.6, 38, 8.4, 2.15, 4.6, mat('#a8482f', noise=.2), r2=.02, seg=4, rot=(0, 0, 45), smooth=False)
     cyl(-9.6, 36.65, 6.7, .75, .08, '#fff8e6', rot=(90, 0, 0))
+    box(-9.6, 36.55, 6.74, .1, .04, .55, '#3b2b2b', 0)
+    box(-9.4, 36.55, 6.7, .42, .04, .1, '#3b2b2b', 0)
     hedge(-20, 16, -5.5, 17, 1.0)
     tree(-8.2, 13, 4.2, '#58a83a')
     tree(-3.2, 17, 4.0, '#6bb040')

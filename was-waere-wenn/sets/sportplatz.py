@@ -37,7 +37,9 @@ def leafify(objs, size=.09, per=1.0, cols=('#5fb53a', '#8ed04b', '#3d8f34')):
         area = 3.14 * (ext[0] * ext[1] + ext[0] * ext[2] + ext[1] * ext[2]) / 3
         k = int(area / (size * size) * .62 * per)
         idx = rng.integers(0, n, k)
-        p = co[idx] + rng.normal(0, ext.mean() * .02, (k, 3)) + no[idx] * size * rng.uniform(.1, .5, (k, 1))
+        jit = rng.normal(0, ext.mean() * (.075 if n < 200 else .035), (k, 3))
+        jit -= no[idx] * (jit * no[idx]).sum(1, keepdims=True) * .8
+        p = co[idx] + jit + no[idx] * size * rng.uniform(.1, .5, (k, 1))
         nn = no[idx] + rng.normal(0, .42, (k, 3))
         nn /= np.linalg.norm(nn, axis=1, keepdims=True)
         t = np.cross(nn, rng.normal(0, 1, (k, 3))); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-9
@@ -68,7 +70,7 @@ def made(fn, *a, **k):
     """Laubkugeln zurueckgeben, die fn erzeugt."""
     old = set(bpy.data.objects.keys())
     fn(*a, **k)
-    return [o for o in bpy.data.objects if o.name not in old and o.type == 'MESH' and len(o.data.vertices) in (642, 2562)]
+    return [o for o in bpy.data.objects if o.name not in old and o.type == 'MESH' and len(o.data.vertices) in (162, 642)]
 
 
 LINES = []
@@ -317,7 +319,7 @@ for s in (-1, 1):
     prism([(-.55, .1), (.62, .1), (.62, 2.1), (-.35, 2.1)], .07, sh, (BX + s * 1.75, BY, 0), (0, 0, 90), .015)
 o = box(BX, BY + .1, 2.06, 3.75, 1.35, .1, sh, .04)
 box(BX, BY - .56, 1.98, 3.75, .06, .24, '#ffffff', .02)
-text('HEIM', BX, BY - .615, 2.1, .2, '#2f6fd6')
+text('HEIM', BX, BY - .615, 2.1, .23, '#2f6fd6')
 box(BX, BY + .05, 0, 3.4, 1.3, .06, mat('#c9b28c', noise=.1), .02)
 box(BX, BY + .575, 1.42, 3.44, .02, .1, '#ffffff', 0); box(BX, BY + .575, 1.3, 3.44, .02, .05, '#ffcf3f', 0)
 prism([(-.3, .1), (0, -.18), (.3, .1), (.3, .5), (-.3, .5)], .03, '#ffffff', (BX, BY + .57, 1.32), bevel=.01)

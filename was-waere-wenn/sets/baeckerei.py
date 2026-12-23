@@ -221,7 +221,7 @@ if VIEW in (None, 'a'):
         for x, r in ((-.42, .1), (-.16, .085), (.17, .1), (.41, .09)):
             box(x * w, -.04, 0, .02 * w + .01, .01, h * .2, E('#8a5a33'), 0); ball(x * w, -.045, h * .24, r * w, E('#4fa53e'), scale=(1, .02, 1.05), lumpy=.18, sub=3)
         for s in (-1, 1):
-            box(s * w / 2, -.06, -.04, .1, .15, h + .08, frame, .02)
+            box(s * w / 2, -.057, -.04, .1, .15, h + .06, frame, .02)
         for z in (-.05, h - .05):
             box(0, -.06, z, w + .1, .15, .1, frame, .02)
         box(0, -.055, 0, .05, .08, h, frame, .012); box(0, -.055, h * .66, w, .08, .05, frame, .012)
@@ -358,7 +358,7 @@ if VIEW in (None, 'b'):
     for j in range(6):
         x = -9 + (j % 2) * .3
         while x < 9:
-            box(x + .3, 1.9 - j * .6, -.05, .585, .585, .07, mat(random.choice(['#d9c3a4', '#cfb793', '#e2cdae', '#d4bd9c']), .85, noise=.1), .014, seg=2); x += .6
+            box(x + .3, 1.9 - j * .6, -.05, .585, .585, .07, mat(random.choice(['#e6c493', '#dcb681', '#f0d2a4', '#e0bd8a']), .85, noise=.1), .014, seg=2); x += .6
     box(0, .4, -.1, 19, 4.4, .09, '#a18a6c', 0)
     for i in range(20):
         box(-9.2 + i * .95, -1.52, -.16, .93, .22, .2, mat('#c9c0b6', .9, noise=.12), .03)
@@ -377,7 +377,7 @@ if VIEW in (None, 'b'):
             box(X0 + (i + .5) * w, FY - .03, j * .24, w - .02, .08, .225, mat(random.choice(['#c98a5c', '#bd7d50', '#d39768']), .9, noise=.12), .025)
     # Laden innen (warm beleuchtet)
     sm = (SX0 + SX1) / 2; sw = SX1 - SX0
-    box(sm, FY + 1.35, 0, sw + .3, .05, 2.6, mat('#ffc987', .9, emit=.18), 0); box(sm, FY + .75, SZ0 - .08, sw + .3, 1.3, .07, mat('#e0a35e', .6, wood=True), 0)
+    box(sm, FY + 1.35, 0, sw + .3, .05, 2.6, mat('#ffd79a', .9, emit=.3), 0); box(sm, FY + .75, SZ0 - .08, sw + .3, 1.3, .07, mat('#e0a35e', .6, wood=True), 0)
     for s in (SX0 - .1, SX1 + .1):
         box(s, FY + .8, 0, .05, 1.2, 2.6, mat('#ffc987', .9, emit=.1), 0)
     box(sm, FY + .8, 2.4, sw + .3, 1.2, .05, mat('#ffe2b4', .9), 0)
@@ -392,7 +392,7 @@ if VIEW in (None, 'b'):
         cyl(SX0 + .5 + i * 1.18, FY + .52, SZ0 - .01, .1, .16, '#fff6e6', r2=.045); placed(lambda: torte(*t), SX0 + .5 + i * 1.18, FY + .52, 0, z=SZ0 + .14, s=1.15)
     placed(lambda: [placed(brezel, (k - 1) * .2, 0, 0, z=.02 * (k % 2), s=1.1) for k in range(3)] and box(0, 0, -.02, .7, .32, .02, '#c98a4d', .006), SX0 + 1.09, FY + .5, 0, z=SZ0 + .01)
     placed(korb_mit(broetchen, 9), SX0 + 2.27, FY + .5, 0, z=SZ0, s=1.15)
-    area(sm, FY + .75, 2.36, 1.2, 26, '#ffdc9c')
+    area(sm, FY + .75, 2.36, 1.2, 48, '#ffe6b8')
     # Fensterrahmen + Glanz
     for x in (SX0, SX1):
         box(x, FY - .02, SZ0 - .05, .12, .16, SZ1 - SZ0 + .1, teal, .025)
@@ -403,7 +403,7 @@ if VIEW in (None, 'b'):
     box(sm, FY - .12, SZ0 - .13, sw + .4, .3, .07, cr, .02)
     box(sm, FY + .0, SZ0, sw, .006, SZ1 - SZ0, mat('#dff6ff', .06, alpha=.08), 0)
     for i in range(6):
-        o = box(0, 0, 0, .1 if i % 2 else .035, .004, 1.1, mat('#ffffff', .4, emit=.3, alpha=.22), 0); o.location = (SX0 + .42 + (i // 2) * sw / 3 + (i % 2) * .14, FY - .012, 1.38); o.rotation_euler = (0, .5, 0)
+        o = box(0, 0, 0, .1 if i % 2 else .035, .004, 1.1, mat('#ffffff', .4, emit=.3, alpha=.13), 0); o.location = (SX0 + .42 + (i // 2) * sw / 3 + (i % 2) * .14, FY - .012, 1.38); o.rotation_euler = (0, .5, 0)
     # Blumenkasten
     box(sm, FY - .3, .36, sw - .1, .26, .2, brown, .03)
     for s in (-1, 1):
@@ -422,7 +422,7 @@ if VIEW in (None, 'b'):
     for z in (.9, 2.03):
         box(DX, FY - .14, z, .79, .05, .05, cr, .01)
     box(DX - .43, FY - .19, .95, .035, .04, .34, mat('#e8b04a', .3, .5), .012)
-    box(DX, FY - .16, 1.42, .46, .02, .22, '#ffd23e', .03); text('OFFEN', DX, FY - .175, 1.53, .12, '#c8453c', extrude=.002)
+    box(DX, FY - .16, 1.42, .5, .02, .24, mat('#ffd23e', .7, emit=.35), .03); text('OFFEN', DX, FY - .175, 1.53, .12, '#c8453c', extrude=.002)
     box(DX, FY - .35, 0, 1.35, .62, .12, mat('#cbbfb0', .9, noise=.1), .03)
     # Markise
     MZ, MY, tl = 2.98, FY - .02, .56
@@ -433,7 +433,7 @@ if VIEW in (None, 'b'):
         o = box(0, 0, 0, mw / nn - .003, L, .04, m, .012); xx = mx0 + (i + .5) * mw / nn
         o.location = (xx, MY - L / 2 * math.cos(tl), MZ - L / 2 * math.sin(tl)); o.rotation_euler = (tl, 0, 0)
         yf, zf = MY - L * math.cos(tl), MZ - L * math.sin(tl)
-        box(xx, yf, zf - .13, mw / nn - .003, .03, .15, m, .008); cyl(xx, yf, zf - .13 - .015, mw / nn / 2 - .002, .03, m, seg=20, rot=(90, 0, 0))
+        box(xx, yf, zf - .13, mw / nn - .003, .03, .15, m, .008); cyl(xx, yf, zf - .13 - .015, mw / nn / 2 - .004, .024, m, seg=20, rot=(90, 0, 0))
     # Ladenschild
     SM = (X0 + X1) / 2
     box(SM, FY - .06, 3.12, 4.4, .12, .74, brown, .07); box(SM, FY - .11, 3.18, 4.26, .06, .62, mat('#8a4424', .7, wood=True), .06)
@@ -445,8 +445,6 @@ if VIEW in (None, 'b'):
         window(x, FY - .02, 4.2, 1.0, 1.4, glass='#8fd0f0')
         for s in (-1, 1):
             box(x + s * .76, FY - .05, 4.15, .38, .06, 1.5, teal, .02)
-    # Haengende Brezel als Ausleger
-    tube([(X0 + .12, FY, 3.0), (X0 + .12, FY - .75, 3.0)], .022, '#3b3f55'); 
     # Nachbarhaeuser
     house(-6.3, FY + 2.6, 6.2, 5, 5.6, wall='#a9d8c8', roof='#b8503a', cols=4, shutters='#fff1d6')
     house(6.7, FY + 2.6, 6.2, 5, 5.2, wall='#f7a98c', roof='#7a4a5e', cols=4, shutters='#fff1d6')
@@ -463,7 +461,7 @@ if VIEW in (None, 'b'):
     def kugelbaum():
         cyl(0, 0, 0, .19, .34, '#e07a3f', r2=.24, bevel=.015); cyl(0, 0, .3, .03, .5, '#7a4f2e'); ball(0, 0, 1.02, .33, mat('#4f9f3c', .9, noise=.35, noise_scale=5, bump=.6), lumpy=.18)
     placed(kugelbaum, 3.28, 1.72, 0, z=.02); placed(kugelbaum, X0 + .3, 1.72, 0, z=.02)
-    lamp_post(-3.55, 1.0, 3.3, c='#2f6e68')
+    lamp_post(-3.5, 1.75, 3.3, c='#2f6e68')
 
     def rad():
         g, dk = mat('#e8504a', .4), mat('#3b3f55', .6)

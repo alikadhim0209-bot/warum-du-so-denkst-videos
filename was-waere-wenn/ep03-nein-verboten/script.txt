@@ -1,0 +1,377 @@
+# In dieser Stadt darf niemand NEIN sagen
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: In dieser Stadt darf niemand Nein sagen. [p0.4]
+N: Deshalb hältst du gerade ein Krokodil.
+N: Kein großes. Einen Meter zwanzig. Frau Obst aus der Zoohandlung hat nämlich gefragt.
+OBST: Hältst du das mal kurz? [p0.3]
+N: Das war im März. Jetzt ist Mai. [p0.4]
+N: In vier Minuten musst du beim Bäcker sein, in sechs bei der Post. Und am Donnerstag stehst du im Tor. In beiden.
+N: Ein Mann mit Hut bleibt stehen.
+MANN: Beißt der?
+DU: Ja.
+MANN: Darf ich ihn trotzdem streicheln? [p0.4]
+DU: Ja. [p0.3]
+MANN: Aua! [p0.4]
+MANN: Darf ich nochmal?
+DU: Ja.
+N: Neben dir steht deine kleine Schwester Lotte.
+OBST: Lotte, hältst du mal kurz die Schlange?
+LOTTE: Ja.
+N: Und dabei zieht sie sich ihre gelbe Mütze über die Nase.
+N: Du siehst es nicht. Du bist schon auf dem Weg zum Bäcker. [p0.6]
+
+## 02 regel
+N: Willkommen in Obernicken. Achthundert Einwohner, ein Marktplatz, ein Turm. Und in dem Turm hängt eine Glocke.
+N: Sobald jemand Nein sagt, läutet sie. Von ganz alleine. Bis zum Ortsschild hört sie jedes Wort. [p0.3]
+N: Dann rennen alle in die Häuser. Tür zu, Läden zu. Und wer es gesagt hat, steht alleine da.
+N: Was passiert, wenn man nicht rennt, weiß keiner. Es sind ja immer alle gerannt.
+N: Also sagt man Ja. Zu jeder Frage. Vielleicht gilt als Ja. Später gilt als Ja. Nö hat der Postbote mal probiert.
+FILZ: Sie hat gezuckt. [p0.3]
+FILZ: Ganz kurz.
+N: Kopfschütteln geht auch nicht. Da kommt sofort der Arzt. Wer gar nichts sagt, wird noch mal gefragt. Bis er Ja sagt.
+N: Und was du zugesagt hast, das machst du. Nur wann, das steht nirgends.
+N: So, und jetzt du. Lässt du mal kurz ein Abo da? [p1.6]
+N: Überleg dir gut, was du sagst. [p0.4]
+
+## 03 tafel
+N: Montagmittag. Unten am Turm hält Mama eine Rede. Sie ist Dachdeckerin. Vor vier Jahren hat jemand gefragt, ob sie mal kurz Bürgermeisterin sein kann.
+MAMA: Am Samstag ist Ja-Fest! Mit dem größten Ja der Welt!
+N: Das ist ein Ballon aus zwei Buchstaben. Neun Meter hoch, voll mit Gas. Damit er nicht wegfliegt, braucht es zwölf Leute an zwölf Seilen.
+MAMA: Hältst du auch eins?
+DU: Ja.
+N: Hoch über ihr hängt eine alte Tafel. Mama liest sie vor, wie jedes Jahr. Nur bei dem einen Wort hustet sie.
+MAMA: Wenn einer, hm hm, sagt, läute ich. Dann rennt.
+LOTTE: Wohin?
+N: Das letzte Wort steht hinter einem Kasten mit Geranien. Aber jeder hier weiß, wie es heißt: hinein. Dann rennt hinein.
+N: Das sagt hier nur keiner laut. Hör mal genau hin. Hi. Nein. [p0.5]
+LOTTE: Und wo ist der Punkt?
+MAMA: Auch hinter den Geranien, Schatz.
+N: Lotte ist sechs und lernt gerade lesen. Punkte kann sie schon.
+N: Gegossen werden die Geranien nie. Elf Leute haben es zugesagt. Zum Glück tropft die Regenrinne. Die hängt nur noch an einer Schraube.
+FILZ: Machst du die noch fest?
+MAMA: Ja.
+N: Das fragt Herr Filz sie seit vier Jahren. [p0.4]
+
+## 04 zuhause
+N: Ihr wohnt gleich neben dem Turm. Mama, Lotte, du. Und neunzehn andere.
+N: Sie haben alle gefragt, ob sie mal kurz reinkommen dürfen.
+N: In deinem Bett liegt ein Ehepaar. Du schläfst im Schrank, zusammen mit elf Haustieren. Und im Flur steht ein Chor.
+SAENGER: Stört es dich, wenn wir singen?
+DU: Ja!
+N: Endlich mal eine Frage, bei der das hilft. [p0.4]
+N: Sie singen trotzdem. Alle vier Strophen. [p0.4]
+N: Das Badezimmer im ersten Stock ist besetzt. Von Herrn Kubitschek. Er wollte nur mal kurz. [p0.3]
+N: Vor sechs Jahren.
+DU: Herr Kubitschek? Sind Sie bald fertig?
+KUBITSCHEK: Ja! [p0.5]
+
+## 05 muetze
+N: Aber Lotte und du, ihr habt einen Trick. Den hat sie sich ausgedacht, da war sie vier. Es gab Rosenkohl.
+MAMA: Schmeckt es dir, Lotte?
+LOTTE: Ja.
+N: Und dabei hat sie sich die Mütze über die Nase gezogen. Ganz langsam. [p0.3]
+N: Du hast es sofort kapiert. Und ihren Rosenkohl gegessen. Vierzehn Stück.
+N: Seitdem heißt Mütze runter: das Wort mit N. Die Glocke hört es nicht. Keiner weiß davon, nur du. Und wenn du es siehst, dann kommst du.
+N: Heute Abend steht Lotte vor deinem Schrank.
+LOTTE: Ich kann fast Handstand. Guckst du mal?
+DU: Ja. Gleich.
+N: Du trägst es in dein Ja-Heft ein. Da steht alles drin, was du irgendwem versprochen hast. Heute sind es einundvierzig Sachen.
+N: Lotte steht ganz oben. [p0.3]
+N: Da steht sie seit Februar. [p0.6]
+
+## 06 zahnarzt
+N: Dienstag, acht Uhr. Beim Zahnarzt sollst du nur mal kurz die Lampe halten. Dann muss der Zahnarzt mal kurz telefonieren.
+N: Jetzt hältst du den Bohrer. [p0.3]
+PATIENT: Machen Sie das schon lange?
+DU: Ja.
+PATIENT: Und Sie wissen, welcher Zahn es ist?
+DU: Ja.
+PATIENT: Wird das wehtun?
+DU: Ja. [p0.4]
+N: Eine von drei Antworten stimmt. [p0.5]
+
+## 07 schule
+N: Um zehn sitzt du in der Schule. Das Krokodil sitzt neben dir. Es ist inzwischen angemeldet. [p0.3]
+LEHRERIN: Habt ihr das alle verstanden?
+ALLE: Ja!
+LEHRERIN: Soll ich es noch mal erklären?
+ALLE: Ja!
+N: Ihr seid seit zwei Jahren auf Seite neun. [p0.4]
+
+## 08 kuchen
+N: Dienstagnachmittag, das Café am Marktplatz. Davor parkt ein graues Auto. Der Mann dazu sitzt an Tisch drei. Er wollte nur nach dem Weg fragen.
+FAHRER: Geht's da lang zur Autobahn?
+DU: Ja.
+N: Er zeigt in die andere Richtung.
+FAHRER: Oder da lang?
+DU: Ja. [p0.3]
+N: Er ist seit gestern hier.
+N: Da kommt die Wirtin mit dem Tablett.
+WIRTIN: Noch ein Stück Kuchen?
+FAHRER: Nein, danke. [p1.0]
+N: Irgendwo fällt eine Gabel runter. [p0.6]
+N: Und dann läutet die Glocke.
+N: Achthundert Leute rennen. Der Bäcker rennt, der Chor rennt, der Zahnarzt rennt und telefoniert immer noch.
+N: Vor jedem Haus gibt es Stau. In Obernicken gehen nämlich alle Haustüren nach außen auf. Wer rein will, muss erst mal drei Schritte zurück.
+SAENGER: Geht ihr mal kurz alle zurück?
+ALLE: Ja!
+N: Keiner geht zurück. [p0.4]
+N: Irgendwann knallen vierzig Türen zu. Dann vierzig Fensterläden.
+N: Und mitten auf dem Marktplatz sitzt ein Mann mit einer Gabel.
+FAHRER: Hallo? Ist was mit dem Kuchen?
+ALLE: Ja! [p0.5]
+N: Die Glocke läutet eine halbe Stunde. Dann kommt ein Dackel über den Platz und setzt sich neben ihn.
+N: Und die Glocke hört auf. Einfach so. [p0.5]
+N: Ihr wartet noch eine Minute. Das macht man so. Dann gehen die Läden wieder auf, und Obernicken zieht den einzig logischen Schluss. [p0.4]
+N: Der Dackel kommt zur Feuerwehr. [p0.3]
+N: Er heißt Herbert. Er kriegt einen Helm. [p0.4]
+
+## 09 post
+N: Mittwoch. Du trägst die Briefe aus, weil Herr Filz keine Zeit hat. Herr Filz ist verlobt. [p0.3]
+N: Mit vier Frauen.
+FILZ: Die haben alle so nett gefragt.
+DU: Und die wissen voneinander?
+FILZ: Ja. [p0.4]
+N: Er guckt dabei über die Schulter. Über beide. [p0.4]
+N: An der Ecke hält das graue Auto.
+FAHRER: Autobahn? Hier runter?
+DU: Ja.
+N: Er gibt Gas. Am Ende der Straße ist ein Ententeich. [p0.4]
+FAHRER: Ist das bei euch immer so?
+DU: Ja. [p0.4]
+N: Als du nach Hause kommst, ist es dunkel. Lotte sitzt im Schlafanzug auf der Treppe.
+LOTTE: Guckst du jetzt?
+DU: Ja. Morgen.
+N: Sie nickt. Das Wort kennt sie schon. [p0.6]
+
+## 10 spiel
+N: Donnerstag, Sportplatz. Obernicken Rot gegen Obernicken Grün. Beide haben dich gefragt, ob du im Tor stehst.
+N: Dein Trikot ist links rot und rechts grün. Zwischen den Toren liegen neunzig Meter.
+N: Grün schießt. Du hältst. Du rennst. Rot schießt. Du hältst. Du rennst. Ein Schiedsrichter wird überholt.
+TRAINER: Bist du für uns?
+DU: Ja!
+TRAINERIN: Und für uns?
+DU: Ja!
+N: Dreiunddreißig Mal rennst du über den ganzen Platz. Am Ende steht es null zu null, und beide Mannschaften jubeln.
+N: Sie heben dich hoch und tragen dich vom Platz. [p0.3]
+N: In verschiedene Richtungen. [p0.5]
+N: Achthundert Leute rufen deinen Namen. So beliebt war in dieser Stadt noch niemand. [p0.3]
+N: Hinterm Tor steht eine gelbe Mütze und ruft nicht. [p0.6]
+
+## 11 frage
+N: An Lottes Händen klebt Gras.
+LOTTE: Hast du meinen Handstand gesehen?
+DU: Ja! Der war super! [p0.4]
+LOTTE: Ich hab ihn noch gar nicht gemacht. [p1.0]
+N: Auf dem Platz singen sie immer noch.
+LOTTE: Du sagst zu allen Ja.
+N: Sie zupft sich einen Halm vom Finger.
+LOTTE: Sagst du zu mir auch nur Ja, weil du musst? [p0.9]
+N: Darauf gibt es genau eine richtige Antwort. Sie hat vier Buchstaben. [p0.4]
+N: Über den Dächern steht der Turm. [p0.6]
+DU: Ja. [p1.0]
+N: Lotte nickt. Dann zieht sie sich die Mütze über die Nase. [p0.7]
+N: Diesmal siehst du es. [p0.6]
+TRAINER: Kommst du mal kurz? [p0.6]
+N: Und du gehst mit. [p1.0]
+
+## 12 ohren
+N: Freitag setzt du dir Ohrenschützer auf. Die dicken, von Mamas Baustelle. Wer die Frage nicht hört, muss nicht Ja sagen.
+N: Es klappt. Frau Obst redet auf dich ein. Der Zahnarzt. Der ganze Chor. Du lächelst und gehst weiter. Elf Fragen, kein einziges Ja.
+N: Die zwölfte war von Lotte. [p0.5]
+N: Das merkst du erst, als sie schon um die Ecke ist. [p0.8]
+
+## 13 schild
+N: Am Abend gehst du bis zum Ortsschild. Und dann noch drei Schritte weiter. Hier hört dich die Glocke nicht. Hier steht nur eine Kuh.
+N: Du holst tief Luft.
+DU: Ne... [p0.4]
+DU: Nett hier. [p0.4]
+N: Die Kuh kaut.
+N: Vierzehn Jahre lang hast du das Wort nur gedacht. Dein Mund weiß gar nicht, wie das geht. Erst beim siebten Versuch kommt es raus.
+DU: Nein. [p0.8]
+N: Nichts läutet. Keiner rennt weg. Nicht mal die Kuh.
+DU: Nein! Nein, ich hab keine Zeit! Nein, ich bin kein Zahnarzt! Nein, das ist nicht mein Krokodil! [p0.4]
+N: Die Kuh hört auf zu kauen. [p0.5]
+N: Dann sagst du es noch einmal. Ganz leise. So, wie du es Lotte sagen würdest. [p0.4]
+DU: Nein. Nicht, weil ich muss. [p0.8]
+N: Morgen nach dem Fest nimmst du sie mit hierher. Dann kriegt sie ihre Antwort. [p0.3]
+N: Morgen.
+N: Du gehst drei Schritte zurück. Da steht Herr Filz.
+FILZ: Machst du morgen mal kurz den Brötchenstand?
+DU: Ja. [p0.6]
+
+## 14 fest
+N: Samstag, zehn vor drei. Vor dem Turm liegt das größte Ja der Welt und wird langsam dick.
+N: Frau Obst steht an der Gasflasche. Zwölf Leute stehen an zwölf Seilen, und du hast das erste. Noch zieht es nicht. Es ist erst halb voll.
+LOTTE: Gestern hattest du die Ohren zu. Ich kann den Handstand jetzt. Hast du nachher Zeit?
+DU: Ja.
+N: Und zum ersten Mal seit Februar stimmt das. [p0.4]
+FILZ: Kommst du mal kurz? Die Brötchen!
+N: Du guckst auf dein Seil. Du guckst auf Lotte.
+DU: Hältst du mal kurz? [p0.7]
+LOTTE: Ja.
+N: Du rennst schon los. Was sie mit ihrer Mütze macht, siehst du nicht mehr. [p0.8]
+
+## 15 seile
+N: Lotte hält also ein Seil. Und wer schon eins hält, kann auch zwei.
+TRAINER: Lotte, hältst du mal kurz?
+LOTTE: Ja.
+FILZ: Nimmst du meins auch? Ich muss zu einer Verlobten.
+LOTTE: Ja.
+FILZ: Und dann noch zu drei anderen.
+N: Der Bäcker muss dringend zu dir an den Stand. Da fragen nämlich alle, ob die Brötchen umsonst sind.
+N: Vier Seile. Acht. Zwölf. Lotte hat nur zwei Hände. Also macht sie einen dicken Knoten und setzt sich drauf, wie auf eine Schaukel. Sehr ordentlich.
+OBST: Soll ich voll aufdrehen?
+ALLE: Ja!
+N: Zwölf Seile. Ein Kind. [p0.6]
+N: Das große Ja richtet sich auf. Neun Meter hoch. Alle gucken nach oben und klatschen.
+N: Keiner guckt nach unten. Da sitzt Lotte und zieht sich die Mütze über die Nase. So weit es geht. [p0.7]
+N: Keiner kommt. [p0.6]
+N: Dann heben ihre Schuhe vom Boden ab.
+LOTTE: Nein. [p1.0]
+N: Sie sagt es nicht mal laut. [p0.4]
+N: Aber die Glocke hört jedes Wort. [p0.6]
+
+## 16 drinnen
+N: Achthundert Leute rennen. Jeder guckt nur auf seine Haustür. [p0.3]
+N: Du auch. [p0.5]
+N: Deine Beine machen das von alleine. Drei Schritte zurück, Tür auf, rein, Tür zu. Dunkel. Neben dir atmet ein Chor.
+N: Drüben im Rathaus ruft Mama durchs Megafon. Hinter geschlossenen Läden. So ist die Vorschrift.
+MAMA: Sind alle drin?
+ALLE: Ja!
+MAMA: Ist Lotte bei euch?
+ALLE: Ja! [p0.9]
+N: Mama macht einen Haken auf ihre Liste. [p0.5]
+N: Du siehst nach. Unter der Treppe. Im Schrank. Oben am Bad.
+DU: Herr Kubitschek, ist Lotte da drin?
+KUBITSCHEK: Ja! [p0.6]
+N: Du drückst dein Auge an den Spalt im Fensterladen. Der Marktplatz ist leer.
+N: Nur in der Luft hängt jemand. Mit einer gelben Mütze über der Nase. [p1.0]
+
+## 17 draussen
+N: Du wirfst dich gegen die Haustür. Sie fliegt auf. Nach außen. Ganz leicht, als wäre sie genau dafür gemacht. [p0.4]
+SAENGER: Kommst du bitte wieder rein?
+N: Diesmal hast du keine Ohrenschützer auf. Du hörst jedes Wort. [p0.4]
+N: Und du antwortest nicht. [p0.5]
+N: Lotte hängt fünf Meter über dem Boden. Höher geht es gerade nicht. Das große Ja hat sich oben in der Regenrinne verhakt. Die mit der einen Schraube. Mit jedem Glockenschlag dreht sie sich ein Stück weiter raus.
+N: Unter ihr sitzt Herbert mit seinem Helm. Er ist im Dienst. Aber er kommt nicht ran, und die Glocke läutet weiter.
+N: Die Seilenden liegen unten auf dem Pflaster. Du ziehst an einem. Nichts. An zweien. Nichts. Dafür braucht es zwölf.
+N: Du drehst dich um. Vierzig Häuser. Alle Läden zu.
+DU: Kann mir mal kurz jemand helfen?
+ALLE: Ja! [p1.0]
+N: Keine Tür geht auf. [p0.5]
+FILZ: Morgen! [p1.3]
+
+## 18 klettern
+N: Also kletterst du. Beim Sport bist du am Seil nie höher gekommen als einen Meter. Da hing aber auch nie Lotte oben.
+N: Zwei Meter. Drei. Deine Hände brennen. Über dir quietscht die Schraube. Vier.
+N: Dann bist du neben ihr. Du hältst dich mit einem Arm fest und schiebst ihr mit der anderen Hand die Mütze hoch.
+DU: Ich bin da. [p0.5]
+N: Und die Glocke hört auf. [p1.3]
+LOTTE: Ich hab das Zeichen gemacht.
+DU: Ich weiß. [p0.4]
+DU: Ich hab nicht hingeguckt. [p0.7]
+LOTTE: Da hab ich's halt gesagt. [p0.7]
+LOTTE: Kommt noch jemand?
+DU: Sie haben alle Ja gesagt.
+LOTTE: Also nicht. [p0.9]
+
+## 19 punkt
+N: Eine Minute. So lange bleiben die Läden noch zu.
+N: Ihr hängt neben der alten Tafel. Von hier oben kann man hinter die Geranien gucken.
+LOTTE: Da ist ja das letzte Wort.
+N: Sie liest es vor. Buchstabe für Buchstabe.
+LOTTE: H. I. N. [p0.5]
+DU: Und dann?
+LOTTE: Dann kommt der Punkt. [p1.0]
+N: Du guckst selbst. [p0.5]
+N: Da steht nicht hinein. Da steht hin. [p0.7]
+N: Wenn einer Nein sagt, läute ich. [p0.5]
+N: Dann rennt hin. [p1.3]
+N: Du guckst runter auf eure Haustür. Sie steht noch offen. Nach außen. [p0.6]
+N: Du guckst auf den Dackel mit dem Helm. [p0.5]
+LOTTE: Beim Kuchen hat sie aufgehört, als Herbert kam. [p0.5]
+LOTTE: Und eben, als du kamst. [p0.9]
+N: Die Glocke hat nie geschimpft. Sie hat gerufen. [p0.5]
+N: Und ihr seid weggerannt. Jedes Mal. [p1.1]
+
+## 20 antwort
+N: Du stemmst den Fuß gegen den Blumenkasten und drückst. Er kracht auf Mamas Rednerpult.
+N: Da gehen die Läden auf. Vierzig Fenster. In jedem steht jemand, sieht euch, sieht die Tafel und bewegt die Lippen. [p0.5]
+N: Im Rathaus fällt Mama das Megafon aus der Hand. Bevor es unten ankommt, ist ihr Fenster schon leer. [p0.6]
+N: Die Schraube steckt nur noch mit der Spitze in der Wand. Ein Glockenschlag, und sie ist draußen. [p0.4]
+N: Lotte guckt nicht nach oben. Sie guckt dich an.
+LOTTE: Bist du jetzt auch nur da, weil du musst? [p1.0]
+N: Das Ja liegt dir schon auf der Zunge. Vierzehn Jahre Übung. [p0.5]
+N: Du schluckst es runter. [p0.6]
+DU: Nein. [p1.3]
+N: Und über euch holt die Glocke aus. [p0.8]
+
+## 21 hin
+N: Der erste Schlag haut die Schraube aus der Wand. Das große Ja reißt sich los. Sechs Meter. Sieben. Unten schleifen nur noch die Seilenden übers Pflaster. [p0.3]
+N: Und vierzig Türen gehen auf. Nach außen. [p0.3]
+N: Kein Stau. [p0.3]
+N: Achthundert Leute rennen. Wie immer. Nur diesmal zu euch. [p0.6]
+N: Herbert springt und beißt in ein Seil. Er wiegt neun Kilo. Er fliegt jetzt mit.
+N: Eins: der Mann mit dem grauen Auto. Er kommt gerade zum neunten Mal vorbei. Zwei: Mama. Drei und vier: deine beiden Trainer, zum ersten Mal auf derselben Seite. Fünf: Herr Filz. Sechs bis neun: seine Verlobten.
+N: Zehn: Frau Obst. Und Nummer elf kommt aus eurer Haustür, ist einen Meter zwanzig lang und beißt zu. Diesmal sagt keiner Aua.
+N: Elf Seile sind stramm. Das große Ja steigt nicht mehr. Aber es kippt. Auf einer Seite hält noch keiner.
+N: Das zwölfte Seil hängt drüben an eurem Haus. Erster Stock. Genau vor dem Badezimmerfenster. [p0.7]
+N: Das Fenster geht auf. [p0.5]
+KUBITSCHEK: So. Fertig. [p0.5]
+N: Er trägt ein Handtuch und greift zu. [p0.4]
+N: Zwölf. [p0.8]
+
+## 22 boden
+N: Ganz langsam kommt das größte Ja der Welt runter. Lottes Schuhe berühren das Pflaster. Und die Glocke ist still.
+N: Mama hält euch beide fest. Sie hat nur noch einen Schuh an. [p0.4]
+MAMA: Ich hab doch gefragt, ob du drin bist. Alle haben Ja gesagt.
+LOTTE: Das sagen die immer. [p0.8]
+N: Achthundert Leute stehen da und schnaufen. So weit ist hier noch nie jemand gekommen.
+N: Der Mann mit dem grauen Auto räuspert sich und zeigt nach links.
+FAHRER: Geht's da lang zur Autobahn? [p0.5]
+N: Achthundert Leute holen Luft.
+ALLE: Nein! [p0.5]
+N: Die Glocke läutet. Keiner rennt. Es sind ja schon alle da. [p0.4]
+FAHRER: Danke. Vielen, vielen Dank. [p0.6]
+
+## 23 sonntag
+N: Am Sonntag läutet die Glocke siebenunddreißig Mal, und jedes Mal kommen alle gerannt. Ganz Obernicken hat Muskelkater.
+N: Herr Filz fragt seine vier Verlobten, ob sie ihn wirklich heiraten wollen. Drei sagen Nein. Sehr erleichtert. [p0.3]
+N: Die vierte überlegt lange. Dann sagt sie Ja.
+FILZ: Echt? [p0.4]
+N: Der Chor zieht aus.
+SAENGER: Hat es dich eigentlich gestört?
+DU: Ja.
+N: Mama macht die Regenrinne fest, mit acht Schrauben. In der Haustür steht Herr Kubitschek mit Koffer.
+KUBITSCHEK: Darf ich noch mal kurz ins Bad?
+ALLE: Nein! [p0.4]
+N: Dann kommt Frau Obst.
+OBST: Soll ich das Krokodil wieder mitnehmen?
+N: Du guckst das Krokodil an. Das Krokodil guckt dich an.
+DU: Nein. [p0.4]
+N: Die Glocke läutet, alle kommen gerannt und graben euch einen Teich. [p0.5]
+
+## 24 handstand
+N: Am Abend sitzt du im Garten. In deinem Ja-Heft sind vierzig Zeilen durchgestrichen. Eine steht noch da. Ganz oben.
+LOTTE: Guckst du?
+N: Über dem Zaun taucht Herr Filz auf.
+FILZ: Kannst du mal kurz?
+DU: Nein. [p0.6]
+N: Die Glocke läutet. Vierzig Türen gehen auf. Eine Minute später steht die ganze Stadt in eurem Garten, vorne Herbert mit Helm.
+MAMA: Was ist passiert?
+N: Lotte guckt sie alle an. [p0.4]
+LOTTE: Handstand. [p0.7]
+N: Achthundert Leute werden still.
+N: Lotte setzt die Hände ins Gras. Ihre Beine gehen hoch. Die Mütze fällt runter. [p0.5]
+N: Es dauert anderthalb Sekunden. [p0.8]
+N: Dann plumpst sie neben dich. Die Mütze lässt sie liegen. [p0.6]
+LOTTE: Nochmal? [p0.8]
+DU: Ja. [p1.6]
+
+# Titel 1: In dieser Stadt darf niemand NEIN sagen
+# Titel 2: Was wäre, wenn du NIE WIEDER Nein sagen darfst?
+# Titel 3: Wer in dieser Stadt NEIN sagt, steht ganz allein da
+# Thumbnail: Du hängst mit einem Krokodil unterm Arm links an einem Seil, in der Mitte ein riesiges gelbes JA als Ballon, darunter Lotte mit der gelben Mütze über der Nase und rechts hinter Fensterläden viele erschrockene Augen; ein gelber Pfeil zeigt auf die Mütze.

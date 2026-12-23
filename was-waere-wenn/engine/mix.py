@@ -7,7 +7,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP = sys.argv[1]; B = os.path.join(ROOT, 'build', EP)
 SR = 48000; E = json.load(open(B + '/events.json')); N = int(E['total'] * SR) + SR
-MUSIK_DB = float(os.environ.get('MUSIK_DB', '-9'))
+MUSIK_DB = float(os.environ.get('MUSIK_DB', '-5'))
 
 
 def rd(f):
@@ -44,7 +44,7 @@ for i, (t, name, sid) in enumerate(M):
     while j < len(M) and M[j][1] == name: j += 1
     t1 = M[j][0] if j < len(M) else E['total']
     x = cache.setdefault(name, rd(f)); a, b = int(t * SR), min(N, int((t1 + .9) * SR)); n = b - a
-    y = np.tile(x, (n // len(x) + 1, 1))[:n].copy(); k = min(int(.5 * SR), n // 2); y[:k] *= np.linspace(0, 1, k)[:, None]; k = min(int((2.2 if j >= len(M) else .9) * SR), n // 2); y[-k:] *= np.linspace(1, 0, k)[:, None]
+    off = 26 * SR if name == 'gross' and n < 45 * SR else 0; y = np.tile(x, ((n + off) // len(x) + 1, 1))[off:off + n].copy(); k = min(int(.5 * SR), n // 2); y[:k] *= np.linspace(0, 1, k)[:, None]; k = min(int((2.2 if j >= len(M) else .9) * SR), n // 2); y[-k:] *= np.linspace(1, 0, k)[:, None]
     music[a:b] += y
 low = sosfilt(butter(2, 500, 'low', fs=SR, output='sos'), music, axis=0).astype(np.float32)
 music = music * (1 - fz)[:, None] + low * (fz * db(-13))[:, None]
@@ -54,11 +54,20 @@ if os.path.exists(pf):
 music *= (db(MUSIK_DB) * (1 - duck * (1 - db(-9))))[:, None]
 # --- Geraeusche
 sfx = np.zeros((N, 2), np.float32); S = {}; miss = set()
-ev = list(E['sfx']) + [dict(name='freeze', t=a - .05, vol=.8) for a, b in E['freeze'] if a > .1] + [dict(name='unfreeze', t=b - .1, vol=.6) for a, b in E['freeze'] if b < E['total'] - .5]
+
+
+def ausgleich(x):  # gleiche Spitze klingt nicht gleich laut: auf aehnliche empfundene Lautheit bringen (hoechstens -11/+5 dB)
+    y = sosfilt(butter(2, [180, 7000], 'band', fs=SR, output='sos'), x[:, 0]); w = 4800; e = np.sqrt(np.convolve(y ** 2, np.ones(w) / w, 'full').max() + 1e-9)
+    return x * db(np.clip(-19 - 20 * np.log10(e), -11, 5))
+
+
+
+ev = list(E['sfx']) + [dict(name='freeze', t=a - .3, vol=.8) for a, b in E['freeze'] if a > .1] + [dict(name='unfreeze', t=b - .245, vol=.6) for a, b in E['freeze'] if b < E['total'] - .5]
 for v in ev:
+    if not v['vol']: continue
     f = os.path.join(ROOT, 'audio/sfx', v['name'] + '.wav')
     if not os.path.exists(f): miss.add(v['name']); continue
-    x = S.setdefault(v['name'], rd(f)); a = max(0, int(v['t'] * SR)); b = min(N, a + len(x)); p = v.get('pan', 0)
+    x = S[v['name']] if v['name'] in S else S.setdefault(v['name'], ausgleich(rd(f))); a = max(0, int(v['t'] * SR)); b = min(N, a + len(x)); p = v.get('pan', 0)
     if b > a: sfx[a:b] += x[:b - a] * v['vol'] * db(-8) * np.array([1 - max(0, p), 1 + min(0, p)], np.float32)
 if miss: print('Geraeusche fehlen:', sorted(miss))
 sfx *= (1 - duck * (1 - db(-3)))[:, None]

@@ -257,7 +257,7 @@ def ausblick(w, h, frame='#fff3df', blumen=True):
         ball(x * w, -.045, h * .24, r * w, E('#4fa53e'), scale=(1, .02, 1.05), lumpy=.18, sub=3)
     ball(-w * .22, -.02, h * .8, w * .08, E('#ffffff'), scale=(1.7, .02, .8), lumpy=.2, sub=3); ball(w * .25, -.02, h * .7, w * .06, E('#ffffff'), scale=(1.9, .02, .8), lumpy=.2, sub=3)
     for s in (-1, 1):
-        box(s * w / 2, -.06, -.04, .1, .15, h + .08, frame, .02)
+        box(s * w / 2, -.057, -.04, .1, .15, h + .06, frame, .02)
     for z in (-.05, h - .05):
         box(0, -.06, z, w + .1, .15, .1, frame, .02)
     box(0, -.055, 0, .05, .08, h, frame, .012); box(0, -.055, h * .66, w, .08, .05, frame, .012)

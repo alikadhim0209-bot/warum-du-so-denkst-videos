@@ -94,7 +94,7 @@ def awning(x, y, z, w, d=.95, drop=.42, c1='#e8553c', c2='#fff2dc'):
         o.location.z = z - drop / 2
         o.rotation_euler = (math.radians(ang), 0, 0)
         box(x - w / 2 + (i + .5) * s, y - d, z - drop - .12, s, .025, .13, m, 0)
-        cyl(x - w / 2 + (i + .5) * s, y - d, z - drop - .12 - .0125, s / 2, .025, m, seg=20, rot=(90, 0, 0))
+        cyl(x - w / 2 + (i + .5) * s, y - d, z - drop - .12 - .009, s / 2 * .97, .018, m, seg=20, rot=(90, 0, 0))
 
 
 def striproof(x, y, z, w, d, rh, c, over=.35):
@@ -114,7 +114,7 @@ def striproof(x, y, z, w, d, rh, c, over=.35):
 
 
 def shop(x, y, w, sign, goods, wall='#f3c98a', trim='#2f7f78', awn=('#e8553c', '#fff2dc'), roof='#c65a3a', h1=2.95, h2=2.55,
-         shut=None, door='r', lit=0.0, fb=True, d=6, timber=False, rh=2.0, glass='#fff0c4', glow=.35):
+         shut=None, door='r', lit=0.0, fb=True, d=6, timber=False, rh=2.0, glass='#f7c877', glow=.22):
     """Ladenhaus, Vorderkante der Wand bei y, Blick nach -y."""
     h = h1 + h2
     box(x, y + d / 2, 0, w, d, h, mat(wall, noise=.07, noise_scale=1.5), .02)
@@ -162,13 +162,15 @@ def shop(x, y, w, sign, goods, wall='#f3c98a', trim='#2f7f78', awn=('#e8553c', '
                 ball(gx, gy, z0 + .27, .09, random.choice(['#ff9fbf', '#fff0c0', '#a7e0b0', '#8a4a2a']), sub=3)
             else:
                 ball(gx, gy, z0 + .11, .1, random.choice(['#ff5a4a', '#ffb43a', '#8ac34a', '#ff8a3a']), sub=3)
-    box(wx, y - .33, .53, ww, .012, 1.85, mat('#ffffff', .05, alpha=.10), 0)
+    box(wx, y - .33, .53, ww, .012, 1.85, mat('#ffffff', .3, alpha=.05), 0)
     # Tuer
     box(dx, y - .03, 0, 1.05, .14, 2.32, mat(trim, .6), .02)
     box(dx, y - .09, .08, .85, .08, 2.14, mat('#8a4b2d', wood=True), .02)
     box(dx, y - .13, .85, .6, .03, 1.2, mat(glass, emit=glow), .01)
-    box(dx, y - .15, 1.3, .34, .015, .2, '#ffffff', .01, 0)
-    text('OFFEN', dx, y - .165, 1.4, .1, '#e8553c', extrude=.004)
+    box(dx, y - .148, 1.44, .6, .02, .035, mat('#8a4b2d'), 0)
+    box(dx, y - .148, .85, .035, .02, 1.2, mat('#8a4b2d'), 0)
+    box(dx, y - .165, 1.3, .36, .015, .2, '#ffffff', .01, 0)
+    text('OFFEN', dx, y - .178, 1.4, .1, '#e8553c', extrude=.004)
     ball(dx - s * .34, y - .17, 1.05, .04, mat('#ffd23e', .3, .6), sub=2)
     box(dx, y - .3, 0, 1.15, .5, .1, mat('#c9b79f', noise=.1), .02)
     if awn:
@@ -416,7 +418,12 @@ tree(-7.4, 4.6, 3.6, '#66ad3c', s=.8)
 # Kirchturm, Huegel
 box(-.8, 27, 0, 2.6, 2.6, 9.0, mat('#f3dcb0', noise=.08), .03)
 cyl(-.8, 27, 9.0, 2.15, 4.2, mat('#5b7f8f', noise=.2), r2=.02, seg=4, rot=(0, 0, 45), smooth=False)
-cyl(-.8, 25.65, 7.2, .75, .08, '#fff8e6', rot=(90, 0, 0))
+cyl(-.8, 25.65, 7.2, .82, .08, '#8a5a33', rot=(90, 0, 0))
+cyl(-.8, 25.6, 7.2, .7, .08, '#fff8e6', rot=(90, 0, 0))
+for i in range(12):
+    box(-.8 + math.sin(i / 12 * 6.283) * .56, 25.54, 7.24 + math.cos(i / 12 * 6.283) * .56 - .05, .07, .03, .1, '#3b2b2b', 0)
+box(-.8, 25.52, 7.2, .08, .03, .48, '#3b2b2b', 0)
+box(-.62, 25.52, 7.2, .38, .03, .08, '#3b2b2b', 0)
 ridge(-70, 70, 34, 11, '#86c25a', seed=2, scale=.05)
 ridge(-90, 90, 55, 18, '#7fb39a', seed=5, scale=.045)
 woods(-34, 34, 33, 1.5, 34, 1.7)

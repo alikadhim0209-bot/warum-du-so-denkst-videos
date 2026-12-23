@@ -113,8 +113,8 @@ def hash_(s):
 
 
 class Piece:
-    def __init__(s, name, bpm, bars, bpb=4, swing=0., tempo=None, dyn=None, room=(1.3, 5000, .012), tail=6., verb=1.):
-        s.name, s.bpb, s.beats, s.swing, s.tail, s.room, s.verb = name, bpb, bars * bpb, swing, tail, room, verb; s.tr = []
+    def __init__(s, name, bpm, bars, bpb=4, swing=0., tempo=None, dyn=None, room=(1.3, 5000, .012), tail=6., verb=1., ride=0.):
+        s.name, s.bpb, s.beats, s.swing, s.tail, s.room, s.verb, s.ride = name, bpb, bars * bpb, swing, tail, room, verb, ride; s.tr = []
         f = np.ones(s.beats * 4); q = tempo or []                       # tempo: (von_schlag, bis_schlag, faktor): sanftes Rubato
         for a, b, k in q: x = np.arange(int(a * 4), int(b * 4)); f[x] = 1 + (k - 1) * np.sin(np.pi * (x - a * 4 + .5) / ((b - a) * 4)) ** 2
         s.grid = np.concatenate([[0], np.cumsum(15 / (bpm * f))]); s.L = s.grid[-1]; s.N = int(round(s.L * gm.SR)); s._dyn = dyn
@@ -137,6 +137,9 @@ class Piece:
         wet = gm.cfilt(wet, lambda f: 1 / np.sqrt(1 + (180 / np.maximum(f, 1e-3)) ** 4))
         x = dry + s.verb * gm.cconv(wet, gm.ir(*s.room))
         x = gm.cfilt(x, lambda f: (f > 1) / np.sqrt(1 + (32 / np.maximum(f, 1e-3)) ** 6))
+        if s.ride:                                                   # langsamer Regler (ca. 5 s, zirkulaer): leise Teile bleiben unter der Stimme hoerbar
+            p = np.maximum(gm.cconv(np.repeat((x ** 2).mean(1, keepdims=True), 2, 1), np.repeat(np.hanning(5 * gm.SR)[:, None], 2, 1) / (2.5 * gm.SR))[:, 0], 1e-9); p = np.roll(p, -int(2.5 * gm.SR))
+            x = x * (10 ** (-s.ride * (10 * np.log10(p) - 10 * np.log10(p.mean())) / 20))[:, None]
         for _ in range(3): x = gm.soft(x * 10 ** ((target - gm.lufs(np.vstack([x, x[:gm.SR]]))) / 20), .55, .8)
         gm.save(os.path.join(HERE, 'musik', s.name + '.wav'), x)
         print(f'{s.name:11} {s.L:6.2f} s  Peak {20 * np.log10(np.abs(x).max()):6.2f} dB  {gm.lufs(x):6.2f} LUFS  ' + ' '.join(f'{a}:{b}' for a, b in info), flush=True)
@@ -151,7 +154,7 @@ def grid(txt, bpb=4, b0=0):
     o = []
     for i, b in enumerate(bars(txt)):
         for j, c in enumerate(b): o.append((b0 + i * bpb + j * bpb / len(b), bpb / len(b), c))
-    return o
+    grid.last = o; return o
 
 
 # ------------------------------------------------------------------ Stuecke
@@ -159,21 +162,21 @@ def gemuetlich():
     P = Piece('gemuetlich', 100, 28, swing=.05, tempo=[(60, 64, .95), (108, 112, .95)], dyn=[(0, 1), (30, 1), (34, 1.05), (62, 1.02), (66, .92), (94, 1), (98, .9), (111, .95)])
     H = 'C | Em7 | Dm7 | G7 | C/E | F | Dm7 G7 | C | C | G/B | Dm/A | G7 | Am7 | F | Dm7 G7 | C C7 | F | F#dim7 | C/G | A7 | Dm7 | G7 | Em7 A7 | Dm7 G7 | C6 | A7 | Dm7 | G7'
     T = -7; g = grid(H); cl = P.t('Klarinette', 71, -20, -.15, .3, breath=True, hi=7000); pz = P.t('Pizz', 45, -23.5, .25, .3); mz = P.t('PizzMelodie', 45, -21, .1, .3); tu = P.t('Tuba', 58, -25, -.05, .2, hi=2500, late=-.02)
-    fg = P.t('Fagott', 70, -21.5, .3, .28, breath=True, hi=6000); br = P.t('Besen', 40, -33, .1, .2, drums=True); gl = P.t('Glocken', 9, -30, -.35, .4); st = P.t('Streicher', 49, -31, 0, .5, hi=4500)
+    fg = P.t('Fagott', 70, -21.5, .3, .28, breath=True, hi=6000); br = P.t('Besen', 40, -30.5, .1, .2, drums=True); gl = P.t('Glocken', 9, -30, -.35, .4); st = P.t('Streicher', 49, -31, 0, .5, hi=4500)
     cl.mel(-1 + 112, 'G4:1', 66, T); cl.mel(0, THEMA, 76, T, .9); cl.mel(31, 'r:1 | r:.5 G4:.5. A4:.5. B4:.5. C5:1. r:1', 66, T)
     # A2: Pizzicato umspielt das Thema, Klarinette singt die Gegenstimme
     mz.mel(31, 'G4:1 | E5:1. r:.5 D5:.5 C5:.5 D5:.5 C5:.5 A4:.5 | G4:1. r:.5 D5:.5 G4:1. G4:1 | F5:1. r:.5 E5:.5 D5:.5 E5:.5 D5:.5 A4:.5 | B4:1. D5:.5 F5:.5 B4:1. G4:1 | G5:1. r:.5 F5:.5 E5:.5 F5:.5 E5:.5 C5:.5 | A4:1. C5:.5 F5:.5 A5:1. C5:1 | F5:1. r:.5 E5:.5 D5:.5 E5:.5 D5:.5 B4:.5 | C5:1. G4:1. C5:1.', 84, T + 12)
     cl.mel(36, 'D5:2 C5:1 B4:1 | A4:3 r:1 | r:2 B4:1 D5:1 | C5:2 E5:2 | F5:3 E5:1 | D5:2 F5:1 D5:1 | E5:2.5', 62, T)
     # B: Fagott erzaehlt, Klarinette kichert dazwischen
     fg.mel(63.5, 'G3:.5 | C4:1. A3:1. F3:1. A3:1. | C4:.5 D#4:.5 F#4:1. r:2 | E4:1. C4:1. G3:1. C4:1. | E4:.5 C#4:.5 A3:1. r:2 | D4:1. F4:1. A3:1. D4:1. | F4:.5 D4:.5 B3:1. r:2 | G4:1.5 E4:.5 C#4:1 A3:1 | D4:1. F4:1. B3:1. r:1', 80, T)
-    cl.mel(70, 'A5:.5. F#5:.5. D#5:1.', 64, T - 12 + 7 + 5 - 0); cl.mel(78, 'E5:.5. C#5:.5. G4:1.', 64, T); cl.mel(86, 'D5:.5. B4:.5. F4:1.', 64, T)
+    cl.mel(70, 'A5:.5. F#5:.5. D#5:1.', 64, T); cl.mel(78, 'E5:.5. C#5:.5. G4:1.', 64, T); cl.mel(86, 'D5:.5. B4:.5. F4:1.', 64, T)
     # Anhang: Glockenspiel wirft den Themenkopf herein, Rueckfuehrung
-    gl.mel(47, 'r:1 | r:2 E6:.5 G6:.5 r:1 | r:4 | r:4 | r:3 G5:1 | E6:1.5 D6:.5 C6:1 A5:1 | G5:2 r:2', 60, T); gl.mel(95, 'G5:1 | E6:1.5 D6:.5 C6:1 A5:1 | G5:2 r:2', 66, T); cl.mel(104, 'r:1 A4:.5 C5:.5 F5:1 D5:1 | B4:1. D5:1. r:1', 64, T)
+    gl.mel(47, 'r:1 | r:2 E6:.5 G6:.5 r:1 | r:4 | r:4 | r:2.5 C6:.5 A5:1 | r:4 | r:4 | r:1 C6:.5 E6:.5 G6:1 r:1', 60, T); gl.mel(95, 'G5:1 | E6:1.5 D6:.5 C6:1 A5:1 | G5:2 r:2', 66, T); cl.mel(104, 'r:1 A4:.5 C5:.5 F5:1 D5:1 | B4:1. D5:1. r:1', 64, T)
     v = lead([c for *_, c in g], 3, 55, 72, T)
     for i, ((b, d, c), ch) in enumerate(zip(g, v)):
-        bs = chord(c, T)[1]; r = near(bs, 41); pcs = chord(c, T)[0]; f = near(pcs[2], r - 3 if r > 40 else r + 6)
+        bs = chord(c, T)[1]; r = near(bs, 40); pcs = chord(c, T)[0]; f = near(pcs[2], r - 3 if r > 40 else r + 6)
         tu.add(b, .55, r, 78)
-        if d > 2: tu.add(b + 2, .5, f if f != r else r - 12, 68)
+        if d > 2: tu.add(b + 2, .5, f if f != r else r + 12, 68)
         if d > 2 and i % 8 == 7: tu.add(b + 3, .4, near(chord(g[(i + 1) % len(g)][2], T)[1], r) + (1 if i % 2 else 2), 62)
         for o in ([1, 3] if d > 2 else [1]): pz.chord(b + o, .4, ch, 66 + 4 * (o == 3), .012)
         if 64 <= b < 96 and d > 2: pz.add(b + 3.5, .3, ch[-1], 52)
@@ -217,8 +220,8 @@ def froehlich():
     P = Piece('froehlich', 120, 32, room=(.9, 6000, .01), swing=.02, dyn=[(0, .95), (32, 1), (62, 1.03), (64, .88), (94, 1), (96, 1.05), (127, 1)])
     H = 'C | C | F | F | C | Am | Dm7 | G7 | C | C | F | F | C | Am | Dm7 G7 | C | F | G | Em7 | Am | F | G | C C7 | F G7 | C | E7 | F | F | C/G | Am | Dm7 G7 | C G7'
     g = grid(H); T = 2                                                   # klingt in D-Dur, liegt gut auf der Ukulele
-    uk = P.t('Ukulele', 24, -22.5, .28, .18, bank=8, hum=.006); ny = P.t('Nylon', 24, -25, -.3, .2); ba = P.t('Bass', 32, -24, 0, .08, hi=3000); wh = P.t('Pfeifen', 78, -22, -.1, .35, breath=True, vib=30, hi=8000); gl = P.t('Glocken', 9, -27, .2, .35)
-    cp = P.t('Klatschen', 0, -28, 0, .35, drums=True); pc = P.t('Schuettel', 0, -36, .35, .15, drums=True); mr = P.t('Marimba', 12, -26, -.2, .25); kk = P.t('Trommel', 40, -30, 0, .12, drums=True, hi=3000)
+    uk = P.t('Ukulele', 24, -22.5, .28, .18, bank=8, hum=.006); ny = P.t('Nylon', 24, -25, -.3, .2); ba = P.t('Bass', 32, -24, 0, .08, hi=3000); wh = P.t('Pfeifen', 78, -23, -.1, .35, breath=True, vib=30, hi=8000); gl = P.t('Glocken', 9, -27, .2, .35)
+    cp = P.t('Klatschen', 0, -28, 0, .35, drums=True); pc = P.t('Schuettel', 0, -33, .35, .15, drums=True); mr = P.t('Marimba', 12, -26, -.2, .25); kk = P.t('Trommel', 40, -30, 0, .12, drums=True, hi=3000)
     A = 'E5:.5. G5:.5. G5:1 A5:.5 G5:.5 E5:1 | D5:.5 E5:.5 D5:.5 C5:.5 G4:1. r:1 | A4:.5. C5:.5. C5:1 D5:.5 C5:.5 A4:1 | C5:2.5 r:1.5 | E5:.5. G5:.5. G5:1 A5:.5 G5:.5 E5:1 | C6:1.5 B5:.5 A5:1 E5:1 | F5:.5 A5:.5 G5:.5 F5:.5 D5:1. F5:1. | '
     wh.mel(0, A + 'E5:.5 D5:.5 B4:.5 D5:.5 G4:1. r:1', 78, T, .92); wh.mel(32, A.rsplit('|', 2)[0] + '| F5:.5 A5:.5 G5:.5 F5:.5 B4:1. D5:1. | C5:1. G5:1. C6:1. r:1', 80, T, .92)
     gl.mel(33, 'r:3 | r:2 G5:.5 E5:.5 C5:1 | r:4 | r:1 F5:.5 A5:.5 C6:1 A5:1 | r:4 | r:2 E5:.5 A5:.5 C6:1 | r:4 | r:1 E5:1. G5:1. r:1', 70, T); gl.mel(12, 'r:3 C6:.5 A5:.5', 60, T)
@@ -226,7 +229,7 @@ def froehlich():
     mr.mel(64, 'A4:.5 C5:.5 F5:1. r:1 E5:.5 F5:.5 | G5:1. D5:1. B4:1. r:1 | G4:.5 B4:.5 E5:1. r:1 D5:.5 E5:.5 | C5:1. A4:1. E4:1. r:1 | A4:.5 C5:.5 F5:1. r:1 G5:.5 A5:.5 | B5:1. G5:1. D5:1. r:1 | E5:.5 C5:.5 E5:.5 G5:.5 Bb5:1. G5:1. | A5:1. F5:1. D5:1. B4:1.', 78, T)
     gl.mel(64, 'r:3 r:1 | r:3 G5:.5 B5:.5 | r:4 | r:2.5 A5:.5 C6:.5 E6:.5 | r:4 | r:3 D6:.5 B5:.5 | r:4 | r:4', 66, T)
     A3 = 'E5:.5. G5:.5. G5:1 A5:.5 G5:.5 E5:1 | D5:.5 E5:.5 G#5:.5 B5:.5 E5:1. r:1 | A5:.5. C6:.5. C6:1 D6:.5 C6:.5 A5:1 | C6:1.5 A5:.5 F5:1 A5:1 | G5:.5. E5:.5. G5:1 C6:1 G5:1 | A5:1.5 B5:.5 C6:1 E5:1 | F5:.5 A5:.5 G5:.5 F5:.5 B4:.5 D5:.5 F5:1. | E5:.5 D5:.5 C5:1. r:2'
-    wh.mel(96, A3, 82, T, .92); gl.mel(96, A3, 70, T + 0, .9)
+    wh.mel(96, A3, 82, T, .92); gl.mel(96, A3, 70, T, .9)
     v = lead([c for *_, c in g], 4, 64, 81, T); vn = lead([c for *_, c in g], 4, 50, 68, T)
     for i, ((b, d, c), ch, cn) in enumerate(zip(g, v, vn)):
         r = near(chord(c, T)[1], 40); f = near(chord(c, T)[0][2], r + 5)
@@ -272,7 +275,7 @@ def neugierig():
 
 def pause():
     P = Piece('pause', 60, 16, room=(4.2, 7000, .03), tail=12, verb=1.35)
-    pd = P.t('Glas', 92, -23, 0, .7, hum=.0, hi=6500); wm = P.t('Flaeche', 89, -25, 0, .5, hum=0, hi=2200); ce = P.t('Celesta', 8, -26, .2, .9, hum=.02); vl = P.t('Geige', 49, -27, -.3, .9, breath=True, hum=.02, vib=15, hi=5000, lo=300); cr = P.t('Kristall', 98, -33, .35, .9, hi=9000); sb = P.t('Tief', 89, -29, 0, .2, hi=220, hum=0)
+    pd = P.t('Glas', 92, -24, 0, .8, hum=.0, hi=9000, lo=220); wm = P.t('Flaeche', 89, -30, 0, .5, hum=0, hi=2200); ce = P.t('Celesta', 8, -23, .2, .9, hum=.02); vl = P.t('Geige', 49, -26, -.3, .9, breath=True, hum=.02, vib=15, hi=5000, lo=300); cr = P.t('Kristall', 98, -31, .35, .9, hi=9000); sb = P.t('Tief', 89, -34, 0, .2, hi=220, hum=0)
     A = [(0, 'C3 G3 D4 E4 B4'), (16, 'Ab2 Eb3 G3 D4 C5'), (32, 'F2 C3 A3 E4 G4'), (48, 'Db3 Ab3 F4 G4 C5')]
     for i, (b, s) in enumerate(A):
         ps = [pitch(x) for x in s.split()]
@@ -289,8 +292,8 @@ def pause():
 
 
 def traurig():
-    P = Piece('traurig', 60, 16, room=(2.6, 4500, .02), tail=9, tempo=[(13, 16, .88), (28, 32, .84), (45, 48, .9), (59, 64, .8)], dyn=[(0, .85), (16, .95), (24, 1), (31, .85), (36, .95), (44, 1.08), (52, .95), (63, .75)])
-    H = 'Am | C/G | Dm6/F | E7 | Am/C | F | Bm7b5 E7 | Am | F | C/E | Dm7 | Am/C | F | Dm6 | E7sus4 E7 | Am'.replace('E7sus4', 'E7sus4')
+    P = Piece('traurig', 60, 16, ride=.25, room=(2.6, 4500, .02), tail=9, tempo=[(13, 16, .88), (28, 32, .84), (45, 48, .9), (59, 64, .8)], dyn=[(0, .85), (16, .95), (24, 1), (31, .85), (36, .95), (44, 1.08), (52, .95), (63, .75)])
+    H = 'Am | C/G | Dm6/F | E7 | Am/C | F | Bm7b5 E7 | Am | F | C/E | Dm7 | Am/C | F | Dm6 | E7sus4 E7 | Am'
     g = grid(H); pn = P.t('Klavier', 0, -20, .05, .45, hum=.012, hi=4500); lh = P.t('KlavierLinks', 0, -25, -.1, .4, hum=.012, hi=3500); vc = P.t('Cello', 42, -23, .25, .5, breath=True, hum=.015, vib=45, hi=4500); st = P.t('Streicher', 49, -31, -.1, .6, hi=3000)
     pn.mel(63, 'E4:1', 58); pn.mel(0, MOLL, 72, 0, 1.0)
     pn.mel(31, 'r:1 | r:1 A4:1 C5:1 F5:1 | E5:3 r:1 | r:1 F4:1 A4:1 D5:1 | C5:3 r:1 | r:1 A4:1 C5:1 A5:1 | G#5:1 F5:1 D5:1 B4:1 | A4:2 G#4:2 | A4:3', 66, 0, 1.02)
@@ -299,12 +302,12 @@ def traurig():
     for i, ((b, d, c), ch) in enumerate(zip(g, v)):
         r = near(chord(c)[1], 41); lh.add(b, d * 1.0, r, 60)
         for o, p in zip([1, 2, 3] if d > 2 else [1], ch): lh.add(b + o, d - o + .1, p, 48 - 2 * o)
-        if b >= 16: st.chord(b, d * .99, lead([c], 3, 55, 72)[0] if 0 else ch, 44)
+        if b >= 16: st.chord(b, d * .99, ch, 44)
     return P
 
 
 def spannung():
-    P = Piece('spannung', 126, 32, room=(1.8, 5000, .015), dyn=[(0, .72), (32, .82), (64, .92), (112, 1.12), (123, 1.15), (124, .8), (127.9, .75)])
+    P = Piece('spannung', 126, 32, ride=.3, room=(1.8, 5000, .015), dyn=[(0, .72), (32, .82), (64, .92), (112, 1.12), (123, 1.15), (124, .8), (127.9, .75)])
     H = 'Dm | Dm | Bb/D | Dm | Dm | Dm | Gm/D | Edim7/D | Dm | F | Bb | Gm | Dm | Edim7 | A7 | A7 | Dm | F | Bb | C | Gm | Dm/F | Edim7 | A7 | Dm | Bb | Gm | Edim7 | Bb | Edim7 | A7 | A7'
     g = grid(H); vc = P.t('Ostinato', 48, -21, -.2, .2, hum=.004, lo=70); kb = P.t('Kontrabass', 43, -24, 0, .15, hum=.004, hi=2500); ti = P.t('Pauke', 47, -25, .1, .35, lo=0); tm = P.t('Tremolo', 44, -26, .15, .45, hum=0); hn = P.t('Hoerner', 60, -24, .3, .45, breath=True, vib=10); tk = P.t('Ticken', 0, -34, .35, .3, drums=True, hum=.003); vl = P.t('Hoch', 48, -27, -.3, .45, breath=True); tb = P.t('Posaunen', 57, -28, .2, .35, hi=3500); sn = P.t('Orchestertrommel', 48, -31, -.1, .4, drums=True)
     v = lead([c for *_, c in g], 3, 57, 76)
@@ -315,11 +318,11 @@ def spannung():
             if end and q > 3: continue
             if i < 4 and q in (1, 5): continue
             vc.add(b + q * .5, .3, p + 12, 92 if q in (0, 3, 6) else 66)
-            if i >= 16 and not end: vc.add(b + q * .5, .28, p + 24 if q % 2 == 0 else p + 12, 60)
+            if i >= 16 and not end: q % 2 or vc.add(b + q * .5, .28, p + 24, 60)
         kb.add(b, .5 if i < 8 else 1.2, r - 12 if r > 39 else r, 84)
         if i >= 4: kb.add(b + 1.5, .4, r - 12 if r > 39 else r, 70); kb.add(b + 3, .4, f - 12 if f > 43 else f, 66)
         tr = near(pcs[0], 43)
-        if i % 4 == 0 and i > 0: ti.add(b, 1.5, tr, 92)
+        if i == 4: ti.add(b, 1.5, tr, 92)
         if i >= 8: ti.add(b, .8, tr, 82); ti.add(b + 1.5, .5, tr, 62)
         if i >= 16: ti.add(b + 3, .5, tr, 72); ti.add(b + 3.5, .4, near(pcs[2], tr + 3), 66)
         if i >= 6: tm.chord(b, 3.95, ch if i >= 16 else ch[1:], 60 + i)
@@ -327,7 +330,7 @@ def spannung():
             if i >= 2: tk.add(b + q * .5, .1, 76 if q % 4 == 0 else 77, 62 if q % 4 == 0 else 34)
         if i in (24, 28): sn.add(b, 2, 36, 100); sn.add(b, 2, 49, 60)
         if i >= 24 and not end: tb.chord(b, 1.2, [near(p, 53) for p in pcs[:3]], 84); tb.chord(b + 2.5, .8, [near(p, 53) for p in pcs[:3]], 74)
-    for q in range(16): ti.add(124 + q * .25 - (4 if 0 else 0), .3, 45, 70 - q * 1.6)                    # Wirbel, faellt in den Anfang zurueck
+    for q in range(16): ti.add(124 + q * .25, .3, 45, 70 - q * 1.6)                    # Wirbel, faellt in den Anfang zurueck
     for q in range(16): ti.add(120 + q * .25, .3, 45, 50 + q * 3)
     hn.mel(32, 'D4:3 A4:1 | C5:2 A4:2 | Bb4:4 | G4:2 D4:2 | A4:4 | G4:3 E4:1 | C#4:4 | E4:2 A3:1.5', 78)
     vl.mel(64, 'A5:4 | C6:3 A5:1 | D6:4 | E6:2 C6:2 | D6:3 Bb5:1 | A5:4 | G5:2 Bb5:2 | C#6:4 | D6:4 | F6:3 D6:1 | G6:2 D6:2 | E6:2 G6:2 | F6:4 | G6:2 Bb6:2 | A6:4', 80); hn.mel(96, 'D4:1 A4:3 | Bb4:4 | D5:2 Bb4:2 | C#5:4 | D5:4 | E5:2 C#5:2 | A4:4', 86)
@@ -336,13 +339,13 @@ def spannung():
 
 
 def ruhig():
-    P = Piece('ruhig', 80, 27, bpb=3, room=(2.2, 5000, .02), tail=9, tempo=[(21, 24, .9), (45, 48, .92), (69, 72, .9), (77, 81, .84)], dyn=[(0, .9), (24, .97), (36, 1.03), (47, .95), (60, 1.08), (72, .92), (80, .8)])
+    P = Piece('ruhig', 80, 27, ride=.3, bpb=3, room=(2.2, 5000, .02), tail=9, tempo=[(21, 24, .9), (45, 48, .92), (69, 72, .9), (77, 81, .84)], dyn=[(0, .9), (24, .97), (36, 1.03), (47, .95), (60, 1.08), (72, .92), (80, .8)])
     H = 'F | C/E | Dm7 | Am/C | Bb | F/A | Gm7 | C7sus4 | F | A7/E | Dm7 | F7/C | Bb | F/A | Gm7 C7 | F | Bb | C/Bb | Am7 | Dm7 | Gm7 | Bbm6 | F/C | C7 | F | Bbmaj7/F | F'
     g = grid(H, 3); pn = P.t('Klavier', 0, -20, .08, .4, hum=.011, hi=5500); lh = P.t('KlavierLinks', 0, -24.5, -.12, .35, hum=.01, hi=4000); st = P.t('Streicher', 49, -27, 0, .55, hi=4200); vc = P.t('Cello', 42, -26, .3, .5, breath=True, hum=.012, hi=4000); cl = P.t('Klarinette', 71, -26, -.25, .5, breath=True, hi=5000)
     pn.mel(0, 'A4:2 C5:1 | G4:3 | F4:2 A4:1 | E4:3 | D4:1 F4:1 Bb4:1 | A4:2 F4:1 | Bb4:2 A4:1 | G4:3 | A4:2 C5:1 | E5:1.5 D5:.5 C#5:1 | D5:2 A4:1 | C5:2 Eb5:1 | D5:1.5 C5:.5 Bb4:1 | C5:2 A4:1 | Bb4:1 G4:1 E4:1 | F4:3', 72, 0, 1.02)
     # Mittelteil: Themenkopf im Dreiertakt
     pn.mel(47, 'F4:1 | D5:1.5 C5:.5 Bb4:.5 G4:.5 | E4:2 G4:1 | E5:1.5 D5:.5 C5:.5 A4:.5 | F4:2 A4:1 | F5:1.5 D5:.5 Bb4:1 | Db5:1.5 Bb4:.5 G4:1 | A4:2 C5:1 | Bb4:1 G4:2 | F4:3 | r:1 A4:1 D5:1 | C5:3', 74, 0, 1.0)
-    vc.mel(24, 'F3:3 | E3:2 G3:1 | F3:2 D3:1 | Eb3:3 | D3:2 F3:1 | A3:3 | G3:1.5 C3:1.5 | F3:3 | Bb3:2 F3:1 | G3:2 E3:1 | A3:2 G3:1 | F3:2 D3:1 | Bb3:3 | Bb3:1.5 Db4:1.5 | C4:3 | C4:2 Bb3:1 | A3:3', 66, 0, 1.0); cl.mel(63, 'r:1 D5:1 F5:1 | E5:2 C5:1 | r:3 | C5:3 | D5:2 E5:1 | F5:3 | r:3 | C5:3', 56) if 0 else cl.mel(57, 'C5:3 | F5:2 D5:1 | r:3 | F5:2 Db5:1 | C5:3 | E5:2 D5:1 | C5:3', 58)
+    vc.mel(24, 'F3:3 | E3:2 G3:1 | F3:2 D3:1 | Eb3:3 | D3:2 F3:1 | A3:3 | G3:1.5 C3:1.5 | F3:3 | Bb3:2 F3:1 | G3:2 E3:1 | A3:2 G3:1 | F3:2 D3:1 | Bb3:3 | Bb3:1.5 Db4:1.5 | C4:3 | C4:2 Bb3:1 | A3:3', 66, 0, 1.0); cl.mel(57, 'C5:3 | F5:2 D5:1 | F5:2 Db5:1 | C5:3 | E5:2 D5:1 | C5:3', 58)
     v = lead([c for *_, c in g], 3, 53, 69); s4 = lead([c for *_, c in g], 4, 53, 74)
     for i, ((b, d, c), ch, s) in enumerate(zip(g, v, s4)):
         r = near(chord(c)[1], 41); lh.add(b, d, r, 62)
@@ -384,12 +387,11 @@ def kapelle():
 
 
 def gross():
-    P = Piece('gross', 74, 22, room=(2.8, 5500, .025), tail=10, tempo=[(6, 8, .93), (36, 40, .88), (70, 73, .88), (82, 88, .84)], dyn=[(0, .72), (8, .8), (24, .9), (39, .85), (41, 1.05), (64, 1.15), (72, 1.12), (76, .85), (87, .7)])
-    H = 'D | Gmaj7/D | D | A/C# | Bm7 | F#m/A | D/F# | G | Em7 A7 | Dadd9 D | D/F# | Bm7 | Em7 | A7 | D/F# D7/F# | G | Em7 A7 | Bm Bm7 | G | A7 | Gm6 | D'   # C-Dur-Thema -> D
+    P = Piece('gross', 74, 22, ride=.5, room=(2.8, 5500, .025), tail=10, tempo=[(6, 8, .93), (36, 40, .88), (70, 73, .88), (82, 88, .84)], dyn=[(0, .72), (8, .8), (24, .9), (39, .85), (41, 1.05), (64, 1.15), (72, 1.12), (76, .85), (87, .7)])
     H = 'D | Gmaj7 | ' + 'D | F#m7 | Em7 | A7 | D/F# | G | Em7 A7 | D A7/C# | ' + 'Bm7 | D/A | Em7/G | A7 | D/F# D7 | G | Em7/G A7 | Bm Bm7/A | Gmaj7 | Em7 A7sus4 | D | Gm6/D'
     g = grid(H); T = 2; pn = P.t('Klavier', 0, -21, .05, .4, hum=.011); lh = P.t('KlavierLinks', 0, -25, -.1, .35, hum=.01, hi=5000); st = P.t('Streicher', 48, -25, 0, .5, hi=6500, hum=.015); vm = P.t('GeigenMelodie', 48, -22.5, -.3, .5, breath=True, hum=.012, vib=30); vc = P.t('Celli', 42, -25.5, .3, .45, breath=True, hum=.012); hn = P.t('Horn', 60, -24.5, .35, .55, breath=True, vib=12); kb = P.t('Kontrabass', 43, -27, .15, .3, hi=2000); ti = P.t('Pauke', 47, -31, 0, .5); be = P.t('Becken', 48, -36, .1, .6, drums=True); hf = P.t('Harfe', 46, -30, -.35, .5)
     pn.mel(0, 'r:2 F#5:1 A5:1 | F#5:2 D5:1 A4:1', 64, 0, 1.05); pn.mel(8, THEMA, 76, T, 1.02)
-    pn.mel(39, 'A4:1', 80); pn.mel(40, THEMA.replace('C5:3', 'C5:1 E5:1 G5:1 E5:1'), 84, T + 12 - 0, 1.0); pn.mel(40, THEMA.replace('C5:3', 'C5:4'), 76, T, 1.0); vm.mel(39, 'A4:1', 70); vm.mel(40, THEMA.replace('C5:3', 'C5:4'), 86, T, 1.02); vm.mel(56, 'A5:1.5 G5:.5 F#5:1 D5:1 | B4:3 D5:1 | G5:1.5 F#5:.5 E5:1 C#5:1 | D5:4', 60, 12, 1.0)
+    pn.mel(39, 'A4:1', 80); pn.mel(40, THEMA.replace('C5:3', 'C5:1 E5:1 G5:1 E5:1'), 84, T + 12, 1.0); pn.mel(40, THEMA.replace('C5:3', 'C5:4'), 76, T, 1.0); vm.mel(39, 'A4:1', 70); vm.mel(40, THEMA.replace('C5:3', 'C5:4'), 86, T, 1.02); vm.mel(56, 'A5:1.5 G5:.5 F#5:1 D5:1 | B4:3 D5:1 | G5:1.5 F#5:.5 E5:1 C#5:1 | D5:4', 60, 12, 1.0)
     vm.mel(72, 'F#5:2 G5:1 A5:1 | B5:2 A5:1 E5:1 | F#5:4 | E5:2 D5:2', 74, 0, 1.03); pn.mel(76, 'r:1 E5:1 G5:1 B5:1 | A5:4 | Bb5:2 G5:1 E5:.95', 62, 0, 1.0)
     vc.mel(24, 'A3:2 D4:2 | B3:2 D4:1 B3:1 | G3:2 A3:2 | F#3:2 E3:2 | D4:2 C#4:1 B3:1 | A3:2 D3:2 | G3:2 B3:2 | C#4:2 E4:1 C#4:1 | D4:2 C4:2 | B3:3 D4:1 | B3:2 A3:2 | F#3:2 A3:2 | B3:2 D4:2 | G3:2 A3:2 | F#3:4 | Bb3:2 G3:2', 76, 0, 1.02)
     hn.mel(43, 'r:1 | D4:1 F#4:1 A4:2 | r:1 G4:1 B4:1 G4:1 | E4:3 r:1 | F#4:2 F#4:1 A4:1 | G4:3 G4:1 | B4:2 A4:1 G4:1 | F#4:3 F#4:1 | D4:2 F#4:2 | E4:2 D4:2 | A3:4', 80, 0, 1.0)
@@ -410,13 +412,13 @@ def gross():
 
 
 def ende():
-    P = Piece('ende', 92, 24, room=(1.4, 6000, .015), swing=.02, tempo=[(30, 32, .96), (62, 64, .95), (92, 96, .93)], dyn=[(0, .9), (32, 1), (62, 1.02), (64, 1.05), (90, 1.05), (95, .9)])
+    P = Piece('ende', 92, 24, ride=.25, room=(1.4, 6000, .015), swing=.02, tempo=[(30, 32, .96), (62, 64, .95), (92, 96, .93)], dyn=[(0, .9), (32, 1), (62, 1.02), (64, 1.05), (90, 1.05), (95, .9)])
     H = 'C | Em7 | Dm7 | G7 | C/E | F | Dm7 G7 | C | F | G/F | Em7 | Am7 | Dm7 | G7 | C/E Fm6 | C/G G7 | C | G/B | Dm/A | G7 | C/E C7 | F | Dm7 G7 | C G7sus4'
-    g = grid(H); T = -5; gt = P.t('Gitarre', 25, -23, .25, .25, hum=.007, hi=7000); ny = P.t('Nylon', 24, -22.5, -.2, .28, hum=.009); ba = P.t('Bass', 32, -25, 0, .08, hi=2500); cl = P.t('Klarinette', 71, -20.5, -.1, .35, breath=True, hi=7000); st = P.t('Streicher', 49, -28, 0, .5, hi=5000); gl = P.t('Glocken', 9, -30, .35, .4); pc = P.t('Shaker', 0, -38, .3, .15, drums=True); fl = P.t('Floete', 73, -25, -.3, .4, breath=True, vib=28); uk = P.t('Ukulele', 24, -28, .4, .2, bank=8); br = P.t('Besen', 40, -35, -.1, .2, drums=True)
+    g = grid(H); T = -5; gt = P.t('Gitarre', 25, -23, .25, .25, hum=.007, hi=7000); ny = P.t('Nylon', 24, -22.5, -.2, .28, hum=.009); ba = P.t('Bass', 32, -25, 0, .08, hi=2500); cl = P.t('Klarinette', 71, -20.5, -.1, .35, breath=True, hi=7000); st = P.t('Streicher', 49, -28, 0, .5, hi=5000); gl = P.t('Glocken', 9, -30, .35, .4); pc = P.t('Shaker', 0, -35, .3, .15, drums=True); fl = P.t('Floete', 73, -25, -.3, .4, breath=True, vib=28); uk = P.t('Ukulele', 24, -28, .4, .2, bank=8); br = P.t('Besen', 40, -31, -.1, .2, drums=True)
     cl.mel(95, 'G4:1', 66, T); cl.mel(0, THEMA, 76, T, .97)
     ny.mel(32, 'A4:.5 C5:.5 F5:1.5 E5:.5 D5:.5 C5:.5 | B4:1 D5:1 G5:2 | G4:.5 B4:.5 E5:1.5 D5:.5 C5:.5 B4:.5 | C5:1 E5:1 A5:2 | F5:1 A5:.5 G5:.5 F5:1 D5:1 | B4:1.5 C5:.5 D5:1 F5:1 | E5:1.5 G5:.5 F5:1 D5:1 | E5:1 C5:1 D5:1 r:1', 82, T, 1.1)
     fl.mel(37, 'r:1 G5:1 F5:1 | r:4 | r:2 E5:1 C5:1 | r:4 | r:2 D5:.5 E5:.5 F5:.5 G5:.5 | r:2 Ab5:2 | G5:2 F5:1 r:1', 64, T)
-    cl.mel(63, 'G4:1', 72, T); cl.mel(64, THEMA.replace('C5:3', 'C5:3'), 82, T, .97); fl.mel(64, 'G5:3 r:1 | D5:2 B4:1 r:1 | A5:3 F5:1 | D5:3 r:1 | C5:2 E5:1 G5:1 | F5:3 A5:1 | A5:2 G5:1 F5:1 | E5:3', 66, T)
+    cl.mel(63, 'G4:1', 72, T); cl.mel(64, THEMA, 82, T, .97); fl.mel(64, 'G5:3 r:1 | D5:2 B4:1 r:1 | A5:3 F5:1 | D5:3 r:1 | C5:2 E5:1 G5:1 | F5:3 A5:1 | A5:2 G5:1 F5:1 | E5:3', 66, T)
     gl.mel(80, 'r:.5 G5:.5 C6:.5 E6:.5 G6:2 | r:1 C6:.5 F6:.5 A6:2 | r:4 | r:1 E6:.5 G6:.5 C7:1 r:1', 60, T); gl.mel(28, 'r:1 G5:.5 E5:.5 C5:1 r:1', 60, T + 12); gl.mel(64, 'E6:1 r:3 | r:4 | F6:1 r:3', 54, T)
     v = lead([c for *_, c in g], 4, 50, 67, T); u = lead([c for *_, c in g], 4, 64, 79, T)
     for i, ((b, d, c), ch, uu) in enumerate(zip(g, v, u)):

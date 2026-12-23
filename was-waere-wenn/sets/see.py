@@ -384,7 +384,7 @@ for j in range(ny):
         II.append(1 if z < -.17 else 0)
 _mesh(VV, FF, [mat('#86ad3a', .95, noise=.35, noise_scale=.9), mat('#d9a468', .95, noise=.2, noise_scale=3)], II, smooth=True)
 # Wasser bis zum Horizont
-terrain(700, 420, mat('#2a7fa3', .09, noise=.25, noise_scale=.35, color2='#2b5f94', bump=.16), 0, 195, WZ, res=4)
+terrain(700, 420, mat('#d98a5a', .09, noise=.25, noise_scale=.05, color2='#c9786a', bump=.13), 0, 195, WZ, res=4)
 
 
 def tuft(cols, n, x0, x1, y0, y1, h, wd=.02):
@@ -537,7 +537,7 @@ def schilf(x, y, n, r, h=1.5, z=-.7):
         bx, by = x + math.cos(a) * q, y + math.sin(a) * q * .6
         hh = h * random.uniform(.6, 1.15)
         lx, ly = random.uniform(-.28, .28) * h * .6, random.uniform(-.1, .1)
-        if i % 3 == 0:
+        if i % 7 == 0:
             tube([(bx, by, z), (bx + lx * .2, by, z + hh * .6), (bx + lx * .45, by + ly, z + hh)], .012, mat('#8f9a40', .9))
             o = cyl(bx + lx * .45, by + ly, z + hh - .03, .038, .24, mat('#7a4526', .95), bevel=.02, seg=14)
         else:
@@ -550,8 +550,8 @@ def schilf(x, y, n, r, h=1.5, z=-.7):
 schilf(-3.3, -1.0, 60, .7, 1.7)
 schilf(-4.5, .4, 80, 1.0, 1.9)
 schilf(-6.3, 2.2, 90, 1.3, 2.0)
-schilf(2.7, -3.35, 46, .55, 1.45)
-schilf(5.4, -.6, 80, 1.0, 1.8)
+schilf(2.75, -3.75, 40, .45, 1.15)
+schilf(5.7, .4, 80, 1.0, 1.8)
 schilf(7.4, 1.8, 80, 1.4, 1.9)
 for i in range(20):
     x, y = (random.uniform(-4.6, -2.9), random.uniform(1.4, 4.5)) if i < 12 else (random.uniform(3.2, 5.4), random.uniform(1.6, 4.6))
@@ -564,15 +564,15 @@ for i in range(20):
             o.rotation_euler = (math.sin(a) * -.6, math.cos(a) * .6, 0)
         ball(x, y, WZ + .08, .035, '#ffd23e', sub=2)
 tree(6.6, -1.0, 5.4, '#7fa038', s=1.45)
-tree(-8.3, 1.8, 5.6, '#7fa038', s=1.5)
+tree(-7.7, 1.8, 5.6, '#7fa038', s=1.5)
 tree(-10.8, 5.2, 5.5, '#8aa83a', s=1.5)
 tree(10.4, 3.5, 5.6, '#8aa83a', s=1.5)
 
 # ---------- anderes Ufer ----------
-ridge(-230, 90, 170, 13, '#9a6480', seed=3, scale=.028, z=-1.2)
-ridge(20, 230, 165, 15, '#8f5d7c', seed=12, scale=.03, z=-1.2)
-ridge(-260, 260, 215, 25, '#c47a88', seed=9, scale=.02, z=-1.2)
-ridge(-330, 330, 270, 50, '#e09a90', seed=5, scale=.016, z=-1.2, base=.25)
+ridge(-230, 90, 170, 7.5, '#a8687c', seed=3, scale=.028, z=-1.2, noise=.08, noise_scale=.05)
+ridge(14, 230, 165, 13, '#9a6078', seed=12, scale=.03, z=-1.2, noise=.08, noise_scale=.05)
+ridge(-260, 260, 215, 15, '#cf8086', seed=9, scale=.02, z=-1.2, noise=.08, noise_scale=.05)
+ridge(-330, 330, 270, 33, '#eca08a', seed=8, scale=.016, z=-1.2, base=.3, noise=.08, noise_scale=.05)
 woods(-160, -30, 160, -1.4, 40, 3.2, ('#7a4f68', '#86586c', '#6d4862'), 2)
 woods(25, 150, 158, -1.4, 40, 3.0, ('#7a4f68', '#86586c', '#6d4862'), 2)
 for i in range(11):
@@ -596,11 +596,11 @@ cyl(sx, sy, .4, .06, 7.2, '#8a5a3a')
 R = 320
 dx, dy = math.sin(math.radians(SUN_AZ)), math.cos(math.radians(SUN_AZ))
 sunball(dx * R, dy * R, math.tan(math.radians(SUN_EL)) * R, 12.5, '#fff3b8', 1.0)
-clouds([(-150, 300, 92, 9), (62, 300, 78, 9.5), (128, 300, 52, 8), (-30, 310, 122, 9), (-118, 310, 58, 6.5)], '#ffb08a', .5)
+clouds([(62, 300, 78, 9.5), (128, 300, 52, 8), (-20, 310, 96, 6), (-128, 310, 62, 7.5)], '#ffb08a', .5)
 EVE = [(0, '#ffd27a'), (.07, '#ffb266'), (.17, '#ff8f68'), (.30, '#d9789a'), (.55, '#7a6fc4')]
 sky(EVE, .95, (dx * R, dy * R, math.tan(math.radians(SUN_EL)) * R), '#fff0a0', 60, .9)
 spot_sun(SUN_AZ, 13, 6.0, '#ffa552', 1.2)
-spot_sun(155, 36, .85, '#ffb9a8', 40)
+spot_sun(155, 36, 1.15, '#ffb9a8', 40)
 
 GL = []
 
@@ -637,5 +637,5 @@ camera((cx, cy, 1.3), (.05, 1, 1.14), 30)
 render('see', 'b', {'steg': (0, .9, 0), 'jule': (-.95, 1.2, 0), 'du': (.75, .85, 0), 'links': (-1.75, 1.0, 0), 'rechts': (1.8, 1.0, 0)})
 cx, cy = .15, -2.2
 glitzer(cx, cy, 1877, 420)
-camera((cx, cy, 1.22), (-.28, 1, 1.22), 32)
+camera((cx, cy, 1.05), (-.28, 1, 1.15), 32)
 render('see', 'c', {'jule': (-1.0, 1.0, 0), 'du': (.45, .85, 0), 'mitte': (-.28, .95, 0)})

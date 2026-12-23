@@ -471,22 +471,22 @@ def torte():
 
 def tafel(x0, x1, y0, y1, z=.75):
     cx, cy, w, d = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
-    C = mat('#fbe9c8', .95)
+    C = mat('#7fbdd8', .95, noise=.05, noise_scale=8)
     box(cx, cy, z - .03, w, d, .03, C, .012)
     box(cx, y1, z - .3, w, .015, .29, C, .005)
     box(cx, y0, z - .3, w, .015, .29, C, .005)
     for s in (x0, x1):
         box(s, cy, z - .3, .015, d, .29, C, .005)
     for yy in (y0 + .07, y1 - .07):
-        box(cx, yy, z - .001, w - .1, .035, .004, mat('#f0604d', .95), 0)
+        box(cx, yy, z - .001, w - .1, .035, .004, mat('#fff3dc', .95), 0)
     n = 0
     while n < 110:                              # Streublumen
         x, y = random.uniform(x0 + .1, x1 - .1), random.uniform(y0 + .15, y1 - .13)
-        c = random.choice(('#f0604d', '#ff9a3c', '#fff8ea'))
+        c = random.choice(('#f0604d', '#ffd23e', '#fff3dc', '#fff3dc'))
         for k in range(5):
             a = k * 1.2566
             cyl(x + .016 * math.cos(a), y + .016 * math.sin(a), z, .011, .0022, mat(c, .95), seg=10)
-        cyl(x, y, z, .009, .003, mat('#4da85c', .95), seg=10)
+        cyl(x, y, z, .009, .003, mat('#ff9a3c', .95), seg=10)
         n += 1
     for sx in (x0 + .12, x1 - .12):
         for sy in (y0 + .1, y1 - .1):

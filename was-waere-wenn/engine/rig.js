@@ -363,6 +363,10 @@ const HAIR = {
     }
   },
   wirbel: { // eigene Hauptfigur: wuscheliger Schopf zur Seite, kurze Seiten
+    hinten(ctx, sp) { const h = sp.hairC, sk = sp.skin || '#f3c6a0'; for (const d of [-1, 1]) shape(ctx, ell(d * 154, 14, 28, 40, d * .16), sk, { shW: 12 }); shape(ctx, ell(0, 0, 150), sk, { shW: 40 });
+    const k = shade(h, -.38), tuft = q => { q.moveTo(-150, -40); q.bezierCurveTo(-186, -96, -158, -166, -112, -168); q.bezierCurveTo(-116, -212, -50, -232, -24, -204); q.bezierCurveTo(4, -246, 76, -238, 80, -206); q.bezierCurveTo(126, -222, 174, -176, 152, -146); q.bezierCurveTo(186, -120, 178, -60, 152, -34); q.bezierCurveTo(140, 4, 112, 26, 96, 6); q.bezierCurveTo(78, 44, 40, 48, 26, 22); q.bezierCurveTo(4, 56, -36, 50, -44, 20); q.bezierCurveTo(-64, 40, -104, 30, -108, -2); q.bezierCurveTo(-134, 10, -150, -14, -150, -40); };
+    shape(ctx, smooth([[-154, -40], [0, -150], [154, -40], [150, 40], [122, 86], [70, 104], [0, 98], [-70, 104], [-122, 86], [-150, 40]]), shade(h, -.28), { shW: 24 }); shape(ctx, tuft, h, { shW: 34 });
+    for (const l of [[[-4, -104], [30, -122], [36, -88]], [[36, -88], [26, -58], [-8, -72]], [[-64, -172], [-112, -120], [-112, -54]], [[-26, -196], [-68, -140], [-60, -60]], [[84, -196], [128, -140], [120, -62]], [[60, -84], [84, -46], [74, -10]], [[-20, -44], [-14, -14], [-24, 14]]]) line(ctx, l, 8, k); },
     front(ctx, sp, y) { const s = y * 20, c = sp.hairC;
       shape(ctx, k => { k.arc(0, 0, 154, Math.PI + .02, -.02); k.lineTo(138 + s, -44); k.quadraticCurveTo(110 + s, -92, 0 + s, -98); k.quadraticCurveTo(-110 + s, -92, -138 + s, -44); k.closePath(); }, shade(c, -.28), { shW: 16 });
       shape(ctx, k => { k.moveTo(-132, -76); k.bezierCurveTo(-176, -128, -138, -178, -100, -172); k.bezierCurveTo(-108, -214, -44, -232, -20, -204); k.bezierCurveTo(4, -246, 74, -238, 78, -206); k.bezierCurveTo(124, -224, 172, -178, 150, -148); k.bezierCurveTo(186, -128, 168, -82, 142 + s, -72); k.bezierCurveTo(128 + s, -96, 112 + s, -92, 100 + s, -62); k.bezierCurveTo(84 + s, -92, 62 + s, -98, 40 + s, -70); k.bezierCurveTo(22 + s, -102, -6 + s, -108, -30 + s, -82); k.bezierCurveTo(-48 + s, -106, -84 + s, -108, -132, -76); }, c, { shW: 26 });
@@ -417,6 +421,7 @@ function head(ctx, sp, st, t) { // gezeichnet um (0,0) mit Radius 150
   if (sp.headS) ctx.scale(sp.headS[0], sp.headS[1]);
   const ears = () => { if (sp.ears === 0) return; const e = sp.ears || 1; for (const d of [-1, 1]) { const x = d * (150 + 4 * e) - y * 26, w = 27 * e * (1 - .35 * Math.max(0, d * y)); shape(ctx, ell(x, 14, w, 37 * e, d * .16), skin, { shW: 12, shC: 'rgba(120,30,70,.2)' }); line(ctx, [[x + d * w * .1, -6], [x + d * w * .55, 12], [x - d * w * .05, 28]], 5, 'rgba(90,30,60,.55)'); if (sp.earring) shape(ctx, ell(x + d * 3, 14 + 40 * e, 8), '#ffd23e', { lw: 5, sh: false }); } };
   if (st.back) {
+    if (H.hinten) { H.hinten(ctx, sp, 0, t); if (sp.hat) hat(ctx, sp, 0, t); return; }
     shape(ctx, ell(0, 0, 150), sp.hair && !['none', 'tuft', 'bald', 'oldpart'].includes(sp.hair) ? sp.hairC : skin, { shW: 52, shC: 'rgba(90,50,190,.16)' });
     if (H.back) H.back(ctx, sp, 0, t);
     if (sp.hair === 'tuft') H.front(ctx, sp, 0, t);

@@ -159,12 +159,12 @@ def stange(h=.95, r=.115):
     vs, fs, mi = [], [], []
     for j in range(S + 1):
         for i in range(N):
-            a = i / N * 6.2832
+            a = i / N * 6.2832 - j / S * 9.4
             vs.append((math.cos(a) * r, math.sin(a) * r, h * j / S))
     for j in range(S):
         for i in range(N):
             a = j * N + i; b = j * N + (i + 1) % N
-            fs.append((a, b, b + N, a + N)); mi.append([0, 0, 0, 1, 0, 0, 0, 2][int(((i / N + j / S * 1.5) * 8 % 8))])
+            fs.append((a, b, b + N, a + N)); mi.append([0, 1, 0, 2][i * 4 // N % 4])
     me.from_pydata(vs, [], fs)
     for c in ('#fff6e6', '#e23f45', '#2f6fd0'):
         me.materials.append(mat(c, .3, emit=.12))
@@ -199,7 +199,7 @@ def ausblick(w, h, frame='#fff3df'):
         box(x * w, -.04, 0, .02 * w + .01, .01, h * .2, E('#8a5a33'), 0)
         ball(x * w, -.045, h * .24, r * w, E('#4fa53e'), scale=(1, .02, 1.05), lumpy=.18, sub=3)
     for s in (-1, 1):
-        box(s * w / 2, -.06, -.04, .1, .15, h + .08, frame, .02)
+        box(s * w / 2, -.057, -.04, .1, .15, h + .06, frame, .02)
     for z in (-.05, h - .05):
         box(0, -.06, z, w + .1, .15, .1, frame, .02)
     box(0, -.055, h * .7, w, .08, .05, frame, .012)
@@ -290,13 +290,13 @@ placed(poster('#f4b942', '#7a4522', stil=0), -W / 2 + .03, -.35, 90, z=1.35)
 placed(poster('#8f5ad8', '#e2703a', stil=1), W / 2 - .03, .3, -90, z=1.45)
 plant(-3.25, 1.95, 1.2, pot='#f4b942'); plant(3.35, .15, .8, pot='#e23f45')
 # Besen, Haare am Boden
-cyl(2.05, 2.2, .1, .016, 1.35, mat('#e0a052', wood=True), seg=12, rot=(-7, 4, 0)); box(2.0, 2.12, .012, .34, .1, .12, mat('#f4b942', 1, noise=.3), .03)
+cyl(1.72, 2.2, .1, .016, 1.3, mat('#e0a052', wood=True), seg=12, rot=(-8, 3, 0)); box(1.69, 2.1, .012, .34, .1, .12, mat('#f4b942', 1, noise=.3), .03)
 hm = [mat('#7a4522', .9), mat('#9a5c2e', .9)]
 for i in range(46):
-    a, r = random.random() * 6.28, random.uniform(.5, .85)
+    a, r = random.random() * 6.28, random.uniform(.5, .98)
     x, y, b = SX + math.cos(a) * r, SY - .1 + math.sin(a) * r * .75, random.random() * 6.28
     q = random.uniform(.03, .06)
-    tube([(x + math.cos(b + t) * q, y + math.sin(b + t) * q, .02) for t in (0, .5, 1, 1.6, 2.2)], .006, hm[i % 2])
+    tube([(x + math.cos(b + t) * q, y + math.sin(b + t) * q, .037) for t in (0, .5, 1, 1.6, 2.2)], .0065, hm[i % 2])
 cyl(SX, SY, .006, .98, .014, mat('#3f7fd1', .9, noise=.1), seg=64); cyl(SX, SY, .008, .86, .016, mat('#ffe2ac', .9), seg=64); cyl(SX, SY, .01, .8, .018, mat('#3f7fd1', .9, noise=.1), seg=64)
 
 # Deckenlampen

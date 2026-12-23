@@ -1,0 +1,342 @@
+# Was wäre, wenn du jeden Morgen deine LAUTSTÄRKE wählen könntest?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn du jeden Morgen deine Lautstärke wählen könntest?
+N: Heute hast du hundertvierzig Dezibel gewählt. So laut wie ein Düsenjet.
+N: Und jetzt sitzt du in der Mathearbeit. Mit einem Keks im Mund. [p0.5]
+N: Seit neun Minuten. Dein Blatt ist leer. Schon der Bleistift wäre zu laut. Wenn du jetzt kaust, hört man das bis ins Nachbardorf.
+N: Noch sechsunddreißig Minuten bis zur Pause. Du lutschst. Andere Kekse werden weich. Aber der ist von Tante Irmi. [p0.3]
+N: Dein Zahn rutscht ab. [p0.6]
+N: Knack. [p0.9]
+N: Alle Fenster fliegen raus. Die Tafel fällt um. Draußen im Park steigen zweihundert Tauben auf.
+N: Mittendrin sitzt Tante Irmi auf ihrer Bank und streut weiter Krümel. [p0.4]
+N: Frau Wittkamp pustet sich die Kreide von der Brille.
+WITTKAMP: Hast du auch für alle was dabei? [p0.6]
+
+## 02 wecker
+N: Angefangen hat es elf Tage vorher, an einem Sonntag.
+N: Du hast diese Woche dreimal verschlafen. Einmal davon nachmittags. [p0.3]
+N: Tante Irmi ist neunundsiebzig und wohnt bei euch im Gartenhaus. Sie stellt dir einen alten Radiowecker hin. Mit einem dicken Drehknopf, von null bis zweihundert.
+IRMI: Schenk ich dir. Der ist kaputt.
+DU: Und was soll ich dann damit?
+IRMI: Bei mir klingelt der seit Jahren nicht mehr. Vielleicht ja bei dir. [p0.4]
+N: Unterm Arm hat sie ihre Thermoskanne. Silber, blitzblank, zwei Becher im Deckel.
+IRMI: Dafür fährst du mal mit mir Schwan. Das sind die großen Tretboote am See. Aber nur Nummer sieben.
+DU: Warum denn die sieben? Die ist uralt.
+IRMI: Da sitzt man sich gegenüber.
+N: Du kriechst schon unters Bett und suchst die Steckdose.
+IRMI: Guck mich an, wenn du mit mir redest.
+DU: Morgen, Irmi. Versprochen. [p0.4]
+
+## 03 kueche
+N: Montag, sieben Uhr. Der Wecker klingelt, dass die Gardine wackelt.
+N: Du willst Musik. Also drehst du den Knopf auf hundertzehn. Das Radio bleibt still. [p0.4]
+N: Du nicht. [p0.3]
+N: In der Küche sitzt Mama. Sie fährt Nachtbus und hat gerade Feierabend. Sie möchte Kaffee und kein Geräusch.
+DU: Guten Morgen! [p0.7]
+N: Der Kaffee ist jetzt an der Wand. Der Toast auch.
+MAMA: Nicken hätte gereicht. [p0.4]
+N: Du willst zurückdrehen. Der Knopf klemmt. Du ziehst. Du drückst. Du bittest ihn. Davon fällt das Regal um. [p0.3]
+N: Erst am nächsten Morgen kapierst du es.
+N: Einmal am Tag darfst du drehen. Danach klemmt der Knopf, bis der Wecker wieder klingelt. Um sieben.
+N: Sechzig ist normal. Und alles an dir ist so laut wie die Zahl. Reden, gehen, kauen. Sogar das, was du in der Hand hast. Bei hundertzehn ist auch ein Joghurt laut. [p0.3]
+N: Je lauter du bist, desto dicker die Ringe in der Luft.
+N: Nur Atmen ist umsonst. Schnarchen nicht. [p0.3]
+N: Das Gemeine ist: Du selbst hörst dich ganz normal. Du merkst es nur an den Gesichtern der anderen.
+N: Welche Zahl würdest du nehmen? Schreib sie in die Kommentare. Ich weiß es schon. Du nimmst zweihundert. [p0.6]
+
+## 04 fluestern
+N: Dienstag nimmst du zur Sicherheit zehn. So laut fällt ein Blatt auf den Teppich.
+N: Erdkunde. Frau Wittkamp zeigt auf dich.
+WITTKAMP: Die Hauptstadt von Norwegen?
+DU: Oslo. [p0.3]
+WITTKAMP: Na?
+DU: Oslo! [p0.3]
+N: Beim dritten Mal stehst du dafür sogar auf.
+WITTKAMP: Raten wäre wenigstens ein Versuch gewesen. [p0.4]
+N: Zu Hause schläft Mama. Du isst eine ganze Tüte Chips, einen Meter neben ihrem Kopf. Sie lässt die Augen zu.
+MAMA: Paprika. Das sind meine. [p0.5]
+
+## 05 abendbrot
+N: Beim Abendbrot sitzt Tante Irmi dir gegenüber. Immer. Ist da besetzt, trägt sie ihren Stuhl um den Tisch, bis es passt.
+N: Dann knipst sie die Lampe an und dreht sie dir ins Gesicht. Wie bei der Polizei.
+IRMI: Und? Was war in der Schule?
+N: Du stehst immer noch auf zehn. Der Kühlschrank ist lauter als du.
+DU: Ich hab dreimal Oslo gesagt! Oslo war richtig!
+IRMI: Dreimal? Dann muss die Frau Wittkamp mal zum Ohrenarzt. [p0.4]
+N: Endlich mal jemand mit guten Ohren. [p0.3]
+N: Aus dem Flur ruft Mama.
+MAMA: Irmi, willst du noch Suppe?
+N: Du guckst zur Tür. Tante Irmi guckt auch hin. Über der Tür hängt die Uhr. [p0.3]
+IRMI: Zwanzig nach sechs!
+MAMA: Die hört auch nur, was sie will. [p0.4]
+N: Mama erzählt vom neuen Fahrplan. Das dauert. Tante Irmi macht mit den Lippen ein Wort. Ganz ohne Ton. [p0.5]
+N: Nachtisch. [p0.3]
+N: Das macht sie, seit du vier bist. Du holst dann zwei Löffel.
+
+## 06 pelin
+N: Am Mittwoch erzählst du alles Pelin. Die sitzt in der Schule neben dir und verkauft Taschentücher. Einzeln.
+PELIN: Also bist du ein Lautsprecher.
+DU: Ich bin ein Mensch.
+PELIN: Ein Lautsprecher mit Beinen. Ich nehm zehn Prozent.
+DU: Wovon denn?
+PELIN: Fünfzehn. [p0.4]
+N: Am Freitag ist im Bahnhof die Ansage kaputt. Du stellst dich mit hundert Dezibel auf Gleis zwei.
+DU: Der Zug hat vierzig Minuten Verspätung!
+N: Zum ersten Mal haben alle die Durchsage verstanden. Alle sind sauer. Vorher hatten sie noch Hoffnung. [p0.4]
+
+## 07 startschuss
+N: Den Donnerstag danach kennst du schon. Hundertvierzig, der Keks, die Fenster.
+N: Zur Schule hat dich Pelin gezogen. Auf einem Handwagen, in vier Paar Socken. Vorm Schultor hat dir Tante Irmi noch schnell den Keks in den Mund gesteckt. Ausspucken wäre auch laut. [p0.3]
+DU: Ich wollte doch nur beim Sportfest den Startschuss machen! Von Mathe hat keiner was gesagt!
+N: Jetzt fällt noch der Schrank um.
+WITTKAMP: Das stand drei Wochen an der Tafel. Als wir noch eine hatten. [p0.4]
+N: Nachmittags, Sportplatz. Acht Läufer knien auf der Bahn.
+DU: Los! [p0.6]
+N: Alle acht laufen los. In acht Richtungen. [p0.4]
+
+## 08 schnarchen
+N: Abends legst du dich ins Bett. [p0.5]
+N: Der Knopf steht noch auf hundertvierzig. Bis sieben. [p0.4]
+N: Um Viertel nach elf schläfst du ein. Am Montag klang dein Schnarchen noch nach Moped. Heute sucht die Feuerwehr in eurem Garten ein Gewitter.
+N: Nebenan steht Herr Quast im Schlafanzug am Fenster. Er führt ein Lärmprotokoll.
+QUAST: Dreiundzwanzig Uhr sechzehn. Einatmen. [p0.6]
+QUAST: Dreiundzwanzig Uhr sechzehn. Ausatmen. [p0.5]
+N: Am Morgen stehen vierzig Nachbarn vor eurer Tür. Alle mit Augenringen, keiner mehr mit Fensterscheiben. Tante Irmi kommt aus dem Gartenhaus und streckt sich.
+IRMI: Herrliche Nacht. So schön ruhig. Nur gezogen hat's ein bisschen. [p0.4]
+N: Das Gartenhaus muss sehr dicke Wände haben.
+
+## 09 katzen
+N: An lauten Tagen schläfst du ab jetzt im Keller. Unter drei Matratzen.
+N: Samstag. Frau Sommer vermisst ihre Katze. Hundertzwanzig, einmal rufen, fertig.
+DU: Mimi! [p0.6]
+N: Es kommen einundvierzig Katzen. Und Mimi Schröder aus der Parallelklasse. [p0.4]
+PELIN: Suchen Sie sich eine aus, Frau Sommer. Macht zwanzig Euro. [p0.4]
+
+## 10 reiher
+N: Sonntag am See. Tante Irmi guckt durch ihr Fernglas auf einen Reiher. Wie jeden Sonntag.
+N: Du tippst sie an. Sie setzt das Fernglas ab und guckt zu dir.
+DU: Und was macht er?
+IRMI: Nichts. Wie jeden Sonntag. [p0.4]
+IRMI: Frau Sommer will ihren Mann verlassen.
+DU: Woher weißt du das denn?
+IRMI: Vom Vögelgucken. [p0.5]
+N: Am anderen Ufer steht Frau Sommer mit der Postbotin. So klein wie zwei Streichhölzer.
+IRMI: Und jetzt? Schwan?
+N: Dein Handy brummt. Pelin hat drei neue Aufträge.
+DU: Morgen, ja? [p0.4]
+N: Sie schraubt die Thermoskanne auf und nimmt einen Becher. Den zweiten lässt sie drin. [p0.5]
+
+## 11 null
+N: Am Dienstag nimmst du zum ersten Mal die Null.
+N: Fantastisch. Keine Ringe. Du hörst dich, sonst keiner. Du rülpst in der Bücherei. Keiner guckt hoch. [p0.3]
+N: Nach der Schule bringst du die Karte von Norwegen in den Kartenraum. Die Tür fällt zu. Die Klinke ist nur außen. Dein Handy auch.
+DU: Hallo? Ich bin hier drin!
+N: Du klopfst. Du singst alle vier Lieder, die du kennst.
+N: Vor der Tür fegt der Hausmeister. Einen Meter weiter. Dann geht er nach Hause. [p0.6]
+N: Nach sechs Stunden geht die Tür auf. Elternabend. Frau Wittkamp braucht Norwegen.
+WITTKAMP: Warum sagst du denn nichts?
+N: Du erklärst es ihr. Eine ganze Minute lang.
+WITTKAMP: Na gut. Dann eben nicht. [p0.4]
+N: Als du heimkommst, schläft Tante Irmi schon. An deiner Tür klebt ein Zettel. [p0.3]
+N: Morgen? [p0.6]
+
+## 12 hecke
+N: Am Montag darauf wartet Herr Quast an der Hecke. Mit elf vollen Heften.
+QUAST: Sieben Uhr, Wecker. Vierzig Minuten lang. Jeden Morgen, seit neun Jahren.
+DU: Ich hab den erst seit drei Wochen.
+QUAST: Das sagen sie alle. [p0.5]
+DU: Und warum haben Sie nie bei uns geklingelt?
+QUAST: Hab ich. Deine Mutter schläft mit Ohrstöpseln. Und du verschläfst alles. [p0.4]
+QUAST: Bei deiner Tante hab ich mich dreihundertmal beschwert. Höflich, durch die Hecke. Und nie kam eine Antwort.
+DU: Vielleicht mag sie Sie nicht.
+N: Er blättert nach.
+QUAST: Das steht hier auch. [p0.4]
+QUAST: Und am Sonntag ist Schweigeangeln. Wer redet, fliegt raus.
+DU: Ich angel gar nicht.
+QUAST: Schön. Dann mach das bitte leise. [p0.4]
+
+## 13 auftrag
+N: Mittwoch, alte Ziegelei. Vor dem Schornstein steht ein trauriger Sprengmeister.
+SPRENGMEISTER: Achtzig Meter hoch. Samstag um drei soll er umfallen. Aber mein Dynamit kommt erst im Herbst.
+PELIN: Wir hätten da was auf Lager.
+N: Sie zeigt auf dich. Du isst gerade ein Brötchen.
+SPRENGMEISTER: Ist das gefährlich?
+PELIN: Nur beim Kauen. [p0.4]
+N: Zweihundert Dezibel. Mehr hat der Knopf nicht. [p0.4]
+
+## 14 kopfhoerer
+N: Freitagabend bringst du Tante Irmi ihren Teller rüber. Sie guckt Fußball. Ohne Ton.
+IRMI: Der Trainer hat gerade ein ganz schlimmes Wort gesagt.
+DU: Du hast doch den Ton aus.
+IRMI: Ja, zum Glück. [p0.4]
+N: Eine Stunde später steht sie in deiner Tür. Die Thermoskanne ist frisch poliert.
+IRMI: Morgen um drei? Da gucken alle nach dem Schornstein. Dann haben wir den See für uns.
+N: Du sitzt mit dem Rücken zu ihr. Kopfhörer halb auf den Ohren. Du nickst im Takt.
+DU: Morgen geht's nicht, Irmi! [p0.5]
+N: Als du dich umdrehst, lächelt sie noch. Dann macht sie leise die Tür zu. [p0.4]
+N: Nimmt sie gut auf, denkst du. Und nickst weiter. [p0.7]
+
+## 15 schornstein
+N: Samstag. Zweihundert.
+N: Ein Schritt, und die Straße hat ein Loch. Also zieht Pelin dich wieder auf dem Handwagen durch die Stadt. Diesmal auf drei Matratzen.
+N: Reden geht auch nicht. Dafür gibt es Karten. Aus Filz, weil Papier raschelt.
+PELIN: Ja. Nein. Abstand halten. Und: Rechnung kommt. Mehr braucht kein Mensch. [p0.4]
+N: Alle Fenster stehen offen, damit sie ganz bleiben. Viertausend Leute tragen Ohrenschützer. Acht Euro das Paar, von Pelin.
+N: Du hast lange überlegt, welches Wort. Punkt drei machst du den Mund auf. [p0.6]
+DU: Bitte. [p1.2]
+N: Ein riesiger Ring läuft über die Wiese. Der Schornstein steht noch eine Sekunde. Dann verbeugt er sich. Und liegt da. [p0.4]
+N: Viertausend Leute jubeln und wollen dich umarmen. Du hältst eine Karte hoch. [p0.3]
+N: Abstand halten. [p0.6]
+N: Drüben über dem See platzt vor Schreck eine Wolke. Es fängt an zu regnen. [p0.8]
+
+## 16 karten
+N: Abends rollt Pelin dich in eure Küche. Am Tisch sitzt Tante Irmi. Aus ihrem Mantel tropft es. Vor ihr steht die Thermoskanne. [p0.6]
+IRMI: Ich war am Steg. [p0.7]
+IRMI: Von drei bis halb sieben. [p0.8]
+N: Du darfst nichts sagen. Ein Wort, und das Haus ist weg.
+IRMI: Du hast doch genickt. [p0.7]
+N: Du blätterst durch deine Karten. Und hältst ihr eine hin. [p0.4]
+N: Nein. [p0.9]
+N: Sie liest. Ziemlich lange, für vier Buchstaben.
+IRMI: Ach so. [p0.5]
+IRMI: Dann hab ich nicht richtig hingeguckt. [p1.0]
+N: Du suchst weiter. Ja. Abstand halten. Rechnung kommt. [p0.6]
+N: Entschuldigung ist nicht dabei. [p0.9]
+N: Sie steht auf. Und zum ersten Mal, seit du denken kannst, macht sie die Lampe aus. [p1.2]
+
+## 17 nacht
+N: In dieser Nacht darfst du nicht schlafen. Gegen zweihundert helfen auch drei Matratzen nicht. Einmal schnarchen, und das Dach ist weg.
+N: Du sitzt in der dunklen Küche. Vor dir steht der Wecker. Ein Uhr. Drei Uhr. Fünf Uhr.
+N: Du guckst in den Deckel der Thermoskanne. Zwei Becher. Einer ist benutzt. [p1.4]
+N: Um sieben klingelt es. Du drehst bis zum Anschlag. Auf null.
+N: Heute machst du nichts kaputt. Dann malst du eine neue Karte. Entschuldigung. [p0.6]
+
+## 18 schweigeangeln
+N: Sonntag, zehn Uhr. Vierundsechzig Angler sitzen am Ufer. Herr Quast hält dir einen Eimer hin.
+QUAST: Handys hier rein. Und dann kein Mucks. Versprochen?
+DU: Versprochen!
+N: Er hört nichts. Er ist sehr zufrieden. [p0.4]
+N: Mama kommt jedes Jahr mit. Zum Schlafen. Im Klappstuhl, mit Ohrstöpseln.
+PELIN: Decke? Zwei Euro die Stunde. [p0.3]
+N: Ganz vorne sitzt Tante Irmi und guckt durchs Fernglas auf ihren Reiher. Sonst guckt sie keinen an. [p0.4]
+N: Du könntest einfach hingehen. Aber du willst sie abholen. [p0.4]
+N: Mit dem Schwan.
+
+## 19 schwan
+N: Die Schwäne liegen am anderen Ufer. Der Verleih hat zu. Du legst Geld hin und steigst in Nummer sieben. Am Hals hängt ein Schild. Auf deiner Seite ist es leer. Wird nicht wichtig sein.
+N: Neben dir steht die Thermoskanne, frisch gefüllt. Der Platz gegenüber ist noch frei.
+N: Du trittst los. Der Schwan gleitet über den See, und keiner hört ihn. [p0.3]
+N: Mitten auf dem Wasser dreht der Wind das Schild um. [p0.5]
+N: Defekt. [p0.7]
+N: Das Pedal bricht durch den Boden. Dein Fuß auch. Er steckt fest. Und durch das Loch kommt der See. [p0.7]
+
+## 20 winken
+N: Du ziehst. Du drehst. Du zerrst. Nichts.
+N: Bis zu den Anglern sind es achtzig Meter. So weit kann jeder rufen. [p0.4]
+DU: Hilfe! [p0.7]
+N: Kein Ring in der Luft. Kein Kopf dreht sich.
+DU: Hilfe! Ich stecke fest! [p0.9]
+N: Also winkst du. Mit beiden Armen. [p0.4]
+N: Vierundsechzig Angler winken zurück. [p0.8]
+N: Unterm Sitz liegt eine Trillerpfeife für Notfälle. Du pfeifst, bis dir die Ohren klingeln. Nur dir. [p0.4]
+N: Das Wasser steht am Knie. Der Schwan taucht hinten ein. Ein Angler zeigt drauf und lächelt. Das machen Schwäne so.
+N: Dir bleibt nur die Karte. Du reißt sie hoch. [p0.5]
+N: Entschuldigung. [p0.5]
+N: Vierundsechzig Angler nicken. Schon gut. [p0.5]
+N: Pelin hält auch eine Karte hoch. Rechnung kommt. [p0.8]
+N: Der Knopf klemmt noch zwanzig Stunden. Der Schwan hat noch fünf Minuten. [p1.0]
+
+## 21 irmi
+N: Ganz vorne sitzt Tante Irmi. Auf einmal fällt dir ihr Satz von gestern ein. [p0.4]
+IRMI: Dann hab ich nicht richtig hingeguckt. [p0.6]
+N: Hingeguckt. Wer sagt denn so was? [p0.6]
+N: Ein Wecker, der bei ihr nie klingelt. Und bei Herrn Quast jeden Morgen.
+N: Zweihundert Tauben fliegen auf, und sie streut weiter Krümel.
+N: Die ganze Straße ist wach, und sie hat herrlich geschlafen. [p0.4]
+N: Tante Irmi hört nicht schlecht. Sie hört gar nichts. [p0.8]
+N: Aber Oslo hat sie verstanden. Bei zehn Dezibel. Dir gegenüber, mit der Lampe in deinem Gesicht. [p0.5]
+IRMI: Guck mich an, wenn du mit mir redest. [p0.8]
+N: Sie liest dir alles vom Mund ab. [p1.0]
+N: Das Wasser steht dir am Bauch. Du paddelst mit beiden Händen und drehst den Schwan, bis du sie genau vor dir hast.
+N: Blöd nur: Du hast die Sonne im Rücken. Dein Gesicht ist dunkel. Und Irmi guckt auf den Reiher. [p0.5]
+N: Da schwimmt die Thermoskanne vorbei. Silber. Blitzblank. [p0.4]
+N: Du hältst die Kanne in die Sonne. Ein heller Fleck springt übers Wasser. Genau in ihr Fernglas. [p0.6]
+N: Das Fernglas zuckt. Es dreht sich. Zu dir.
+N: Du kippst die Kanne. Jetzt fällt das Licht auf dein Gesicht. Wie die Lampe in der Küche. [p0.6]
+DU: Irmi. [p0.5]
+DU: Mein Fuß klemmt. Der Schwan geht unter. [p0.5]
+DU: Hilf mir. [p1.0]
+N: Achtzig Meter. Null Dezibel. [p0.7]
+N: Tante Irmi nickt. [p0.4]
+N: Und zwar nicht im Takt. [p0.7]
+
+## 22 auswerfen
+N: Dann steht sie auf, holt Luft und brüllt. Beim Schweigeangeln.
+IRMI: Aufstehen! Alle! Das Kind steckt fest, und der Schwan säuft ab!
+N: Herr Quast legt den Finger auf den Mund.
+QUAST: Irmgard. Da hat keiner gerufen.
+IRMI: Doch! Die ganze Zeit! Jetzt guck halt hin! [p0.5]
+N: Herr Quast guckt hin. [p0.5]
+N: Er klappt sein Heft zu.
+QUAST: Auswerfen! Alle auf den Schwan!
+N: Vierundsechzig Haken in der Luft. Du ziehst den Kopf ein. Fünfzig treffen den Schwan. Dreizehn treffen sich gegenseitig. Einer trifft den Hut von Herrn Quast. [p0.3]
+QUAST: Einholen!
+N: Der Schwan schießt los. So schnell war der noch nie.
+N: Das Wasser steht dir am Kinn. Noch zwanzig Meter. Noch zehn. Dann steckt der Schwan im Schlamm. [p0.5]
+N: Tante Irmi marschiert in den See, im guten Mantel, greift tief unter Wasser und zieht. [p0.6]
+N: Dein Schuh bleibt im Schwan. Du nicht. [p1.0]
+
+## 23 ufer
+N: Pelin wickelt euch in eine Decke. Du suchst in der nassen Hosentasche nach Geld.
+PELIN: Lass stecken. [p0.5]
+N: Mama nimmt einen Ohrstöpsel raus.
+MAMA: War was? [p0.4]
+N: Dann steckt sie ihn wieder rein. [p0.3]
+N: Tante Irmi setzt sich dir gegenüber. Natürlich.
+DU: Seit wann hörst du nichts mehr?
+IRMI: Schlecht schon lange. Gar nichts seit neun Jahren.
+DU: Und ein Hörgerät?
+IRMI: Das macht alles lauter. Aber nichts in laut ist immer noch nichts. [p0.4]
+QUAST: Mit wem redet sie denn da?
+PELIN: Psst! [p0.5]
+DU: Wer weiß das alles?
+IRMI: Bis eben keiner. [p0.5]
+IRMI: Wenn man das erzählt, fangen alle an zu brüllen. Und wer brüllt, macht ein böses Gesicht. [p0.7]
+IRMI: Ich hab von euch doch nur noch die Gesichter. [p1.3]
+N: Du guckst runter auf deinen einen Schuh und murmelst was.
+IRMI: Guck mich an, wenn du mit mir redest. [p0.6]
+N: Du hebst den Kopf.
+DU: Ich hab dir am Freitag gesagt, dass ich nicht kann. Mit dem Rücken zu dir.
+IRMI: Dein Hinterkopf spricht sehr undeutlich. [p0.6]
+DU: Und gestern durfte ich keinen Ton machen.
+IRMI: Den Ton hätt ich nicht gebraucht. [p0.9]
+DU: Entschuldigung. [p0.6]
+N: Diesmal ohne Karte. [p0.8]
+N: Sie guckt dich lange an. Dann macht sie mit den Lippen ein Wort. Ganz ohne Ton. Wie vor neun Jahren, als du vier warst. [p0.7]
+N: Nachtisch. [p1.2]
+
+## 24 epilog
+N: Am Abend erzählt sie es auch Mama. Mama ist eine Weile still. Dann trägt sie ihren Stuhl um den Tisch und dreht die Lampe. Auf ihr eigenes Gesicht.
+MAMA: Irmi, willst du noch Suppe?
+IRMI: Gern. [p0.3]
+MAMA: Das frag ich dich seit neun Jahren!
+IRMI: Ja. Aus dem Flur. [p0.5]
+N: In Herrn Quasts Heft steht für diesen Sonntag nur eine Zeile.
+QUAST: Elf Uhr sieben. Geschrei. [p0.5]
+QUAST: Berechtigt. [p0.7]
+N: Nächster Sonntag, drei Uhr. Nummer sieben hat ein neues Pedal und fünfzig kleine Löcher im Hals.
+N: Tante Irmi sitzt dir gegenüber. Zwei Becher Kakao. Beide benutzt. Du hast wieder die Null genommen. Für zwei Leute reicht das.
+N: Ihr redet den ganzen Nachmittag. Am Ufer hört man nur eine alte Frau, die mitten auf dem See lacht. [p0.9]
+IRMI: Sag mal, was macht eigentlich mein kaputter Wecker?
+DU: Der war nie kaputt. Der hat jeden Morgen geklingelt. Neun Jahre lang.
+IRMI: Und da hat keiner was gesagt?
+DU: Doch. Herr Quast. Dreihundertmal. Durch die Hecke. [p0.5]
+N: Tante Irmi nimmt einen Schluck Kakao. [p0.7]
+IRMI: Dann soll er mich angucken, wenn er mit mir redet. [p1.6]
+
+# Titel 1: Was wäre, wenn du jeden Morgen deine LAUTSTÄRKE wählen könntest?
+# Titel 2: Du kannst jeden Morgen einstellen, wie LAUT du bist (0 bis 200 Dezibel)
+# Titel 3: Was wäre, wenn dich an deinem NULL-DEZIBEL-Tag niemand schreien hört?
+# Thumbnail: Links du mit prallen Backen und Keks im Mund, in der Mitte ein riesiger Drehknopf mit gelber „200" und rotem Zeiger, rechts wegfliegende Fenster und Tante Irmi, die seelenruhig Kakao trinkt; gelber Pfeil auf Irmi.

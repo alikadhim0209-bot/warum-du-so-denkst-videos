@@ -61,7 +61,7 @@ for s in (-1, 1):
     box(s * (RW - .03), -1.2, 0, .06, 5.8, .14, CR, .012)
 noshadow(box(0, -1.2, H, 6.8, 6.2, .1, '#fbe9c8', 0))
 box(0, YB - .035, H - .1, 2 * RW, .07, .1, CR, .015)
-RB = .2                                              # Breite des Rahmens
+RB = .26                                             # Breite des Rahmens
 for a, b in ((-RW, x0 - RB), (x1 + RB, RW)):         # Vertaefelung
     box((a + b) / 2, YB - .012, 0, b - a, .024, .92, BL, 0)
     box((a + b) / 2, YB - .032, .92, b - a, .064, .06, CR, .012)
@@ -116,7 +116,7 @@ JX = DX - DW / 2 - RB / 2 + .01                       # Mitte des linken Rahmens
 PB, PR, PG = mat('#2456c4', .8), mat('#dc3f2e', .8), mat('#5a6070', .8)
 
 
-def strich(x, z, L, m, tilt=0.0, d=.0075):
+def strich(x, z, L, m, tilt=0.0, d=.01):
     o = box(x, FY, z - d / 2, L, .004, d, m, 0)
     o.rotation_euler = (0, math.radians(tilt), 0)
 
@@ -129,31 +129,32 @@ def zahl(s, x, z, m, size=.036, tilt=0):
 jule = [(2, .86), (3, .945), (4, 1.02), (5, 1.085), (6, 1.15), (7, 1.21), (8, 1.268), (9, 1.325), (10, 1.375)]
 du = [(2, .87), (3, .95), (4, 1.035), (5, 1.105), (6, 1.175), (7, 1.245), (8, 1.315), (9, 1.395), (10, 1.475)]
 for a, z in jule:
-    strich(JX + .062, z, .062, PR, random.uniform(-3, 3))
-    zahl(str(a), JX + .044, z + .022, PR, .034, random.uniform(-6, 6))
+    strich(JX + .078, z, .08, PR, random.uniform(-3, 3))
+    zahl(str(a), JX + .07, z + .026, PR, .043, random.uniform(-6, 6))
 for a, z in du:
-    strich(JX - .052, z, .078, PB, random.uniform(-3, 3))
-    zahl(str(a), JX - .036, z + .022, PB, .036, random.uniform(-6, 6))
+    strich(JX - .07, z, .1, PB, random.uniform(-3, 3))
+    zahl(str(a), JX - .06, z + .027, PB, .046, random.uniform(-6, 6))
 for z in (1.51, 1.532, 1.557, 1.578, 1.606):          # "in den Ferien schon wieder"
-    strich(JX - .05 + random.uniform(-.006, .006), z, random.uniform(.05, .085), PB, random.uniform(-4, 4))
-zahl('DU', JX - .046, .795, PB, .05, -4)
-zahl('JULE', JX + .05, .79, PR, .038, 5)
-strich(JX - .046, .765, .07, PB, -3); strich(JX + .05, .762, .08, PR, 3)
+    strich(JX - .066 + random.uniform(-.006, .006), z, random.uniform(.065, .11), PB, random.uniform(-4, 4))
+zahl('DU', JX - .065, .795, PB, .066, -4)
+zahl('JULE', JX + .06, .79, PR, .052, 5)
+strich(JX - .065, .756, .09, PB, -3); strich(JX + .062, .754, .1, PR, 3)
 # Massband-Punkte + Herzchen
 for i in range(3):
-    ball(JX + .06, FY, 1.47 + i * .034, .006, PR, (1, .3, 1), sub=1)
+    ball(JX + .075, FY, 1.45 + i * .034, .007, PR, (1, .3, 1), sub=1)
 # Bleistift an der Schnur
-tube([(x0 - RB + .035, YB - .075, 1.79), (x0 - RB + .02, YB - .085, 1.7), (x0 - RB + .012, YB - .085, 1.62)], .003, mat('#d9573f', .9))
-o = cyl(x0 - RB + .012, YB - .088, 1.48, .009, .14, mat('#f3b92e', .5), seg=6)
-cyl(x0 - RB + .012, YB - .088, 1.455, .001, .026, mat('#f0d2a0', .7), r2=.009, seg=6)
-cyl(x0 - RB + .012, YB - .088, 1.62, .0095, .018, mat('#e88a9a', .6), seg=10)
-ball(x0 - RB + .035, YB - .075, 1.79, .009, BRASS, sub=2)
+PX = x0 - RB - .1
+tube([(PX + .01, YB - .02, 1.72), (PX - .004, YB - .022, 1.6), (PX, YB - .022, 1.5)], .003, mat('#d9573f', .9))
+o = cyl(PX, YB - .024, 1.34, .011, .16, mat('#f3b92e', .5), seg=6)
+cyl(PX, YB - .024, 1.31, .001, .03, mat('#f0d2a0', .7), r2=.011, seg=6)
+cyl(PX, YB - .024, 1.5, .0115, .018, mat('#e88a9a', .6), seg=10)
+ball(PX + .01, YB - .015, 1.72, .012, BRASS, sub=2)
 # rechter Rahmen: ein paar alte Striche (Mama frueher, Hund)
 RX = DX + DW / 2 + RB / 2 - .01
 for z, m, s in ((.52, PG, 'Hund'), (.98, PG, ''), (1.12, PG, ''), (1.3, PG, ''), (1.62, PG, 'Mama'), (1.84, PG, 'Papa')):
-    strich(RX, z, .1, m, random.uniform(-3, 3))
+    strich(RX, z, .14, m, random.uniform(-3, 3))
     if s:
-        zahl(s, RX, z + .024, m, .04, random.uniform(-4, 4))
+        zahl(s, RX, z + .03, m, .052, random.uniform(-4, 4))
 
 # ---------- Garderobe links ----------
 GX = -1.62
@@ -169,15 +170,15 @@ for x in HK:
 
 def jacke(c, c2, L=.62, w=.17, kap=True):
     m, k = mat(c, .9, noise=.1, noise_scale=9), mat(c2, .9)
-    o = cyl(0, 0, -.1 - L, 1.12, L, m, r2=.72, seg=28, bevel=.0); o.scale = (w, .085, 1)
-    ball(0, 0, -.13, 1, m, (w * .78, .08, .1), sub=3)
+    o = cyl(0, 0, -.1 - L, 1.12, L, m, r2=.95, seg=28); o.scale = (w, .085, 1)
+    ball(0, 0, -.115, 1, m, (w * 1.03, .083, .07), sub=4)
     ball(0, -.0, -.1 - L, 1, m, (w * 1.1, .084, .02), sub=3)
     for s in (-1, 1):
-        a = cyl(s * w * .98, -.01, -.1 - L * .86, .05, L * .74, m, r2=.06, seg=20); a.rotation_euler = (0, math.radians(s * 7), 0)
-        a = cyl(s * w * 1.24, -.01, -.1 - L * .88, .055, .05, k, seg=20)
-        box(s * w * .5, -.1, -.1 - L * .72, .1, .02, .09, k, .01)
+        a = cyl(s * w * 1.03, -.01, -.1 - L * .84, .048, L * .74, m, r2=.058, seg=20); a.rotation_euler = (0, math.radians(s * 5), 0)
+        a = cyl(s * w * 1.03 + s * L * .034, -.01, -.1 - L * .87, .055, .05, k, seg=20)
+        box(s * w * .52, -.094, -.1 - L * .74, .085, .02, .075, k, .008)
     if kap:
-        ball(0, -.045, -.12, 1, k, (w * .55, .06, .1), sub=3)
+        ball(0, -.04, -.1, 1, k, (w * .62, .062, .075), sub=4)
     box(0, -.095, -.1 - L + .01, .016, .016, L - .12, k, .004)
 
 
@@ -321,7 +322,7 @@ point(LXX, .75, 2.0, 6)
 camera((.0, -3.9, 1.45), (.0, 1, 1.12), 30)
 render('flur', 'a', {'tuerrahmen': (JX - .02, 1.3, 0), 'links': (-1.55, .3, 0), 'rechts': (1.7, .3, 0), 'mitte': (.1, .3, 0), 'tuer': (DX, 1.75, 0),
                      'wohnzimmer': (DX, 3.0, 0), 'vor_rahmen': (JX - .55, 1.0, 0)})
-cam = camera((JX - .12, -.95, 1.28), (JX - .1, 1.7, 1.2), 33)
+cam = camera((JX - .1, -.85, 1.3), (JX - .08, 1.7, 1.22), 35)
 cam.data.dof.use_dof = True
 cam.data.dof.focus_distance = 2.55
 cam.data.dof.aperture_fstop = 2.2

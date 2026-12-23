@@ -41,7 +41,7 @@ def tiles(x0, x1, y0, y1, s, c1, c2, grout='#8a8f9a', gap=.012, rough=.35):
             (A if (i + j) % 2 else B).append(r)
     quads(A, .003, mat(c1, rough, noise=.08, noise_scale=1.2))
     quads(B, .003, mat(c2, rough, noise=.08, noise_scale=1.2))
-    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1, grout, 0)
+    box((x0 + x1) / 2, (y0 + y1) / 2, -.1, x1 - x0 + 1, y1 - y0 + 1, .1015, grout, 0)
 
 
 def walltiles(x0, x1, z0, z1, s, sz, y, c, grout, n=0):
@@ -103,7 +103,11 @@ def curtain(x0, x1, z0, z1, m, folds=6, amp=.04, y=0, gather=0.0):
 
 def outlook(w, h, night=False, frame='#ffffff', cross=2, e=.75):
     """Fenster (Mitte x=0, Unterkante z=0) mit Aussicht: Himmel, Wolken, Huegel, Baeume."""
-    window(0, 0, 0, w, h, frame=frame, glass='#bfe6ff', cross=False)
+    for dx in (-w / 2, w / 2):
+        box(dx, -.03, -.03, .09, .12, h + .06, frame, .015)
+    for zz in (-.06, h - .03):
+        box(0, -.034, zz, w + .1, .135, .09, frame, .015)
+    box(0, -.11, -.12, w + .24, .26, .07, frame, .015)
     sky, hill, hill2, cl = ('#1d2b6b', '#142050', '#0f1a45', '#ffe9a8') if night else ('#8fd2ff', '#8fcf6a', '#62b04e', '#ffffff')
     box(0, -.03, 0, w, .01, h, mat(sky, emit=e, color2='#2a3d8c' if night else '#c4ebff', noise_scale=1.2), 0)
 
@@ -356,9 +360,9 @@ def zimmer(night):
     yb = B + 1.45
     box(.5, yb + .05, 0, 5, .1, H, mat('#f2b866', noise=.05), 0)
     box(.5, yb - .02, 0, 5, .03, .95, mat('#c9713e'), 0); box(.5, yb - .03, .95, 5, .05, .05, tr, .01)
-    box(.5, B + .8, -.1, 5, 1.5, .1, mat('#b5713c', wood=True), 0)
+    box(.5, B + .87, -.1, 5, 1.5, .1, mat('#b5713c', wood=True), 0)
     box(.5, B + .8, .0, 4, .8, .015, mat('#c23f4a', 1, noise=.15, noise_scale=20), .005)
-    box(.5, B + .8, H - .15, 5, 1.6, .1, '#ffe9c0', 0)
+    box(.5, B + .95, H - .15, 5, 1.6, .1, '#ffe9c0', 0)
     picture(.36, yb, 1.35, .42, .52, '#8fd0ff', '#ffe28a')
     # Tuerblatt
     ang = 74 if night else 0
@@ -403,7 +407,7 @@ def zimmer(night):
     place(lambda: (box(0, 0, 0, .95, .48, .42, mat('#59b8e6', wood=True), .03), box(0, 0, .42, 1.0, .52, .08, mat('#ffd23e'), .03),
                    [prism([(math.cos(k / 10 * 6.283 + 1.57) * .09 * (.45 if k % 2 else 1), math.sin(k / 10 * 6.283 + 1.57) * .09 * (.45 if k % 2 else 1)) for k in range(10)], .012, mat('#fff0c9'), (q, -.243, .22)) for q in (-.28, 0, .28)]), W / 2 - .3, .55, 0, -90)
     ball(W / 2 - .3, .7, .62, .13, mat('#ff6f91', .5)); 
-    place(lambda: poster(0, 0, 0, .8, .6, '#7cc65c'), W / 2, .7, 1.45, -90)
+    place(lambda: (poster(0, 0, 0, .85, .62, '#ffcf5a'), ball(-.18, -.02, .36, .14, mat('#ff8a4a'), scale=(1, .06, 1), sub=3), disc(-.18, -.03, .36, .235, mat('#e8553c'), .004, 1, .22), ball(.2, -.02, .2, .09, mat('#59b8e6'), scale=(1, .06, 1), sub=3), ball(.24, -.02, .47, .05, mat('#8a5fd0'), scale=(1, .06, 1), sub=3)), W / 2, .7, 1.42, -90)
     # Teppich und Spielzeug
     rug(-.1, .0, 1.55, .85, '#ff8a4a', '#fff0c9')
     football(1.55, .75, .125)
@@ -456,13 +460,16 @@ render('kinderzimmer', 'b', AA, exposure=.15)
 
 
 # ================= c, d: Bad bei Nacht =================
+MATTE = []
+
+
 def bad():
     global BB
     bw, bd, bh = 5.2, 3.6, 2.8
     BB = bd / 2
     room(bw, bd, bh, wall='#4f8fb8', floor='#8a8f9a', planks=False)
     ceiling(bw, bd, bh, '#a9c8dc')
-    tiles(-3, 3, -3.2, BB, .3, '#e9e2cf', '#7fb6c4', '#6a8a99')
+    tiles(-3, 3, -3.2, BB, .3, '#f1e8d2', '#74b4c6', '#8fb0ba')
     walltiles(-bw / 2, bw / 2, 0, 1.38, .22, .115, BB - .04, '#a8d8dc', '#6f9fb0', 1)
     box(0, BB - .05, 1.38, bw, .06, .05, '#fff3dc', .015)
     for s in (-1, 1):
@@ -527,8 +534,8 @@ def bad():
     place(spiegel, 1.52, .72, 0, -36)
     # Waeschekorb, Badematte, Hausschuhe
     cyl(2.3, 1.45, 0, .2, .55, mat('#d9a35e', 1, noise=.3, noise_scale=30, bump=.6), r2=.25); ball(2.3, 1.45, .55, .2, mat('#59b8e6', .98), lumpy=.5, scale=(1, 1, .6))
-    box(-1.6, .55, .0, 1.05, .6, .03, mat('#ff8fb0', 1, noise=.25, noise_scale=40, bump=.8), .014)
-    box(-1.6, .55, .004, .85, .4, .03, mat('#fff0d2', 1, noise=.15, noise_scale=40, bump=.8), .014)
+    MATTE[:] = [box(-1.6, .55, .0, 1.05, .6, .03, mat('#ff8fb0', 1, noise=.25, noise_scale=40, bump=.8), .014),
+    box(-1.6, .55, .004, .85, .4, .03, mat('#fff0d2', 1, noise=.15, noise_scale=40, bump=.8), .014)]
 
 
 def nachtlicht():
@@ -543,16 +550,16 @@ reset(21)
 bad()
 nachtlicht()
 camera((0, -3.5, 1.36), (0, 1, 1.22), 30)
-render('kinderzimmer', 'c', {'spiegel': (.5, .15, 0), 'mitte': (-.35, .3, 0), 'links': (-1.35, .1, 0), 'boden': (.1, -.2, 0), 'spiegelglas': (1.5, .69, 1.05), 'waschbecken': (-.1, .9, 0)}, exposure=.1)
+render('kinderzimmer', 'c', {'spiegel': (.5, .15, 0), 'mitte': (-.35, .3, 0), 'links': (-1.35, .1, 0), 'boden': (.1, -.2, 0), 'spiegelglas': (1.5, .69, 1.05), 'waschbecken': (-.1, .9, 0)}, exposure=.22)
 # d: Fuesse auf Fliesen
-box(-.95, .3, .0, .9, .6, .03, mat('#ff8fb0', 1, noise=.25, noise_scale=40, bump=.8), .014, 8)
-box(-.95, .3, .005, .72, .42, .03, mat('#fff0d2', 1, noise=.15, noise_scale=40, bump=.8), .014, 8)
+for o in MATTE:
+    o.location.x += .72; o.location.y -= .3
 def schlappen():
     for s in (-1, 1):
-        ball(s * .075, 0, .015, .1, mat('#3f7fd1', .9), scale=(.55, 1.35, .16), sub=3); ball(s * .075, -.04, .05, .075, mat('#59a0ea', .95), scale=(.78, 1, .62), sub=3)
-        ball(s * .075, -.085, .092, .018, '#fff0d2', sub=2)
-place(schlappen, .78, .32, 0, -28)
+        ball(s * .07, 0, .014, .1, mat('#fff0d2', .9), scale=(.5, 1.45, .14), sub=4); ball(s * .07, 0, .028, .098, mat('#2f62b8', .95), scale=(.48, 1.4, .13), sub=4)
+        ball(s * .07, -.058, .034, .06, mat('#ff8a4a', .95, noise=.1, noise_scale=40), scale=(.92, 1.4, .85), sub=4); ball(s * .07, -.10, .085, .02, '#fff0d2', sub=3)
+place(schlappen, .62, .28, 0, -22)
 # Mondlicht als Fensterfleck
-sunpatch([(-.35, .75, .35, 1.75)], -2.6, 2.6, 34, '#a9c4ff', slant=-.1, lim=-9)
+sunpatch([(-.42, 1.5, .42, 2.45)], -2.6, 3.4, 36, '#b4ccff', slant=-.1, lim=-9)
 camera((0, -1.55, .92), (0, .12, .16), 38)
-render('kinderzimmer', 'd', {'boden': (0, -.05, 0), 'links': (-.35, 0, 0), 'rechts': (.35, 0, 0)}, exposure=.1)
+render('kinderzimmer', 'd', {'boden': (0, -.05, 0), 'links': (-.35, 0, 0), 'rechts': (.35, 0, 0)}, exposure=.3)

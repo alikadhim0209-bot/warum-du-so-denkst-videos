@@ -267,10 +267,7 @@ def tuerblatt(spiegel):
         cyl(.0, -.01, z, .016, .12, BRASS, bevel=.004)
     if spiegel:
         o = cyl(w / 2, -.033, 1.12, 1, .012, BRASS, rot=(90, 0, 0), seg=48); o.scale = (.215, .47, 1)
-        o = cyl(w / 2, -.042, 1.12, 1, .012, mat('#bfe0e8', .08, .35), rot=(90, 0, 0), seg=48); o.scale = (.185, .44, 1)
-        for i in range(3):
-            q = box(w / 2 - .06 + i * .07, -.05, .98 + i * .02, .022, .004, .46, mat('#f2fbff', .4, alpha=.45), 0)
-            q.rotation_euler = (0, math.radians(24), 0)
+        o = cyl(w / 2, -.042, 1.12, 1, .012, mat('#a9d3dd', .32, .3), rot=(90, 0, 0), seg=48); o.scale = (.185, .44, 1)
         tube([(.16, -.07, .56), (w - .16, -.07, .56)], .01, BRASS)
         for i, c in enumerate(('#d9573f', '#4f8fc0', '#f3c24a', '#4f8a5a')):
             prism([(-.028, 0), (.028, 0), (.036, -.27), (0, -.32), (-.036, -.27)], .014, mat(c, .9), (.22 + i * .135, -.075, .575))
