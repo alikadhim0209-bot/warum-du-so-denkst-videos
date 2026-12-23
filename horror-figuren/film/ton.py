@@ -1,5 +1,6 @@
-"""Ton fuer "Einmal Hawaii": alles synthetisch (keine fremden Samples). python3 ton.py <build> -> mix.wav"""
-import json, sys, numpy as np, soundfile as sf
+"""Ton fuer "Einmal Hawaii": Stimmen + selbst erzeugte Geraeusche + (falls vorhanden) Musik/Effekte aus Dateien.
+KLAENGE=<ordner> python3 ton.py <build> -> roh.wav   Ordner mit unten/doppel/jagd/steigend/spannung/knarz/trailer/schreck/klopf.wav (48 kHz stereo); ohne Ordner: Musik synthetisch"""
+import json, os, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(7)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i]['a']
@@ -117,6 +118,39 @@ def puls(von, bis, schritt, g):
     while tp < bis: i = int(tp*SR); x = filt(np.sin(2*np.pi*73.4*zeit(.3))*np.exp(-zeit(.3)*14) + .3*np.sin(2*np.pi*146.8*zeit(.3))*np.exp(-zeit(.3)*24), 50, 900)[:N - i]; y[i:i+len(x)] += x; tp += schritt
     return y*g
 mus += ((puls(a('W4'), a('E6', -.4), .5, .055) + puls(a('W10', -.2), a('E6', -.4), .25, .05) + puls(a('KLINGEL'), e('W12'), .25, .07) + puls(a('P1'), a('E9'), .5, .055))*np.clip(stk, .6, 1.4))[:, None]
+# ---- Musik und Effekte aus Dateien (vom Auftraggeber geliefert)
+KL = os.environ.get('KLAENGE')
+if KL:
+    mu = np.zeros((N, 2)); _k = {}
+    def datei(n, von, d, tempo=1.):
+        if n not in _k: _k[n] = sf.read(f'{KL}/{n}.wav')[0]
+        x = _k[n][int(von*SR):int((von + d*tempo)*SR)]
+        return x if tempo == 1 else np.stack([np.interp(np.arange(0, len(x) - 1, tempo), np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+    def musik(n, von, t0, t1, laut, auf=.6, ab=.6, kurve_=None):   # laut = Effektivwert; Sprachbereich leicht abgesenkt
+        x = datei(n, von, t1 - t0).copy(); x = np.stack([filt(x[:, c], 35) for c in (0, 1)], 1); x -= .42*np.stack([filt(x[:, c], 900, 3600) for c in (0, 1)], 1); x *= laut/np.sqrt((x**2).mean() + 1e-9)
+        u = np.arange(len(x))/SR; g = np.clip(u/max(auf, .003), 0, 1)*np.clip((len(x)/SR - u)/max(ab, .003), 0, 1)
+        if kurve_: q = np.array(kurve_); g *= np.interp(u/(t1 - t0), q[:, 0], q[:, 1])
+        i = int(t0*SR); x = x[:N - i]; mu[i:i+len(x)] += x*g[:len(x), None]
+    def treffer(n, von, t0, d, spitze, ab=.3, tempo=1.):   # Schlag mit fester Spitze, beginnt genau bei t0
+        x = datei(n, von, d, tempo).copy(); x *= spitze/np.abs(x).max(); k = int(ab*SR); x[-k:] *= np.linspace(1, 0, k)[:, None]; x[:96] *= np.linspace(0, 1, 96)[:, None]; i = int(t0*SR); x = x[:N - i]; fx[i:i+len(x)] += x
+    still0, tdun = a('E6', -.33), a('DUNKEL', .03)
+    musik('unten', 0, 0, tg, .042, .05, .5); treffer('trailer', .55, 0, 1.6, .30, .8)
+    treffer('trailer', 8.9, a('M5', -.2), 2.2, .34, 1.2); treffer('schreck', 67.3, a('E3', .28), 1.8, .26, 1.0)
+    treffer('trailer', 27.75, tg, 2.6, .46, 1.6); musik('doppel', 96, tg, a('W10', -.2), .034, .5, .3)
+    musik('jagd', 44, a('W10', -.2), still0, .036, .15, .02)
+    musik('spannung', 1.0, a('E6', .75), a('E6', 7.6), .022, .3, 1.5); musik('unten', 62, a('M9'), a('KLINGEL'), .034, 1.2, .03)
+    musik('jagd', 21.3, a('KLINGEL'), e('W12', .07), .085, .004, .02)
+    musik('doppel', 250, a('E8', .4), a('E9', -.4), .042, 1.6, .8)
+    musik('steigend', 124 - (tdun - a('W14')), a('W14'), tdun, .085, 1.0, .01, [[0, .28], [.22, .30], [.48, .34], [.52, .65], [.80, .60], [.83, .24], [.965, .24], [1, 1.7]])
+    treffer('klopf', 0, a('KLOPFEN', .05), .9, .30, .2, .8)
+    treffer('schreck', 2.65, a('DUNKEL', .42), 1.1, .62, .35); treffer('schreck', 31.85, tb, 2.4, .72, 1.2); musik('jagd', 23, tb + .1, a('W15', .3), .050, .1, 1.2)
+    musik('unten', 96, a('W15'), tx, .020, 1.0, .6); treffer('knarz', .8, tx - 2.7, 7.0, .15, 1.5); treffer('schreck', 67.3, tx, 2.5, .30, 1.2)
+    musik('unten', 104, a('SPAETER', -.6), a('W18', -.1), .030, .8, .6)
+    musik('steigend', 124 - (schwarz - a('W18', -.3)), a('W18', -.3), schwarz, .090, 1.0, .01, [[0, .25], [.40, .40], [.52, .75], [.56, .28], [.88, .28], [.90, 1.1], [1, 1.6]])
+    treffer('schreck', 10.45, tq, max(.4, schwarz - tq), .60, .03); treffer('trailer', 56.9, schwarz, 3.2, .50, 2.2)
+    mus = mu + mus*.10
 m = st*.92 + (mus*duck[:, None]) + r*(.55 + .45*duck[:, None]) + fx*(.62 + .38*duck[:, None]); m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
 m = np.tanh(m*1.5)/1.5; sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT'); q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Stimme %.1f dB, Musik+Raum %.1f, Effekte %.1f, Spitze %.2f' % (q(st), q(mus + r), q(fx), np.abs(m).max()))
+sb = lambda x: filt(filt(x.mean(1), 300), None, 4000); s1, s2 = sb(st*.92), sb(mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.62 + .38*duck[:, None]))   # Abstand Stimme zu allem anderen (Sprachbereich)
+print('Abstand Stimme dB:', ' '.join(f"{k}:{q(s1[int(z['a']*SR):int(z['b']*SR)]) - q(s2[int(z['a']*SR):int(z['b']*SR)]):.0f}" for k, z in Z.items() if z.get('w')))
