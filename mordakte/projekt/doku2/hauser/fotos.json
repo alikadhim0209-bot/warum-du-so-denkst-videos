@@ -16,7 +16,7 @@
   "feuerbach"
  ],
  "18": "kreul",
- "23": "grab",
+ "23": "stein",
  "27": "kreul",
  "28": {
   "fb": "geleit",
@@ -46,9 +46,19 @@
  "41": "kreul",
  "42": "laminit",
  "43": "kreul",
- "44": "grab",
+ "44": "orangerie",
  "46": {
   "fb": "grab",
   "fk": 0.1
+ },
+ "35": "stein",
+ "17": {
+  "s": "foto",
+  "p": {
+   "f": "stanhope",
+   "c": "Lord Stanhope, der Pflegevater",
+   "c2": "Stich von S. W. Reynolds, gemeinfrei",
+   "zz": 0.08
+  }
  }
 }
