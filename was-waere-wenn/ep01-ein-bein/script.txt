@@ -1,0 +1,266 @@
+# Was wäre, wenn die ZEIT STEHEN BLEIBT, sobald du auf EINEM BEIN stehst?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn die Zeit stehen bleibt, sobald du auf einem Bein stehst?
+N: Ein Fußball ist noch dreißig Zentimeter von deinem Gesicht entfernt.
+N: Du hebst den linken Fuß. [p0.7]
+N: Und der Ball bleibt in der Luft hängen.
+N: Der Torwart hängt daneben. Eine Taube auch.
+N: Du hüpfst einen Schritt zur Seite. Dann noch einen.
+N: Und weil du gerade Zeit hast, bindest du deinem Sportlehrer die Schnürsenkel zusammen.
+N: Er hat gesagt, du sollst dich mehr bewegen.
+N: Fuß runter. [p0.5]
+N: Der Ball trifft Herrn Brandt. Herr Brandt macht einen Schritt. Es bleibt der einzige.
+BRANDT: Wer war das?
+N: Alle gucken dich an. Du stehst zwölf Meter weiter weg als eben und hast beide Füße am Boden.
+DU: Ich hab mich nicht bewegt.
+BRANDT: Das ist ja das Problem! [p0.5]
+
+## 02 wohnzimmer
+N: Angefangen hat das alles, da warst du eins. Was es dich kostet, merkst du erst mit vierzehn. [p0.3]
+N: Sonntag, Wohnzimmer. Mama balanciert die Milchkanne, Papa eine viel zu volle Gabel, und Opa sitzt mit seinem Kaffee am Fenster.
+N: Du ziehst dich am Sofa hoch. Du stehst. Zum allerersten Mal.
+MAMA: Das Kind steht! Guckt mal, das Kind steht!
+N: Du bist so stolz, dass du ein Bein hebst. [p0.8]
+N: Und es wird sehr, sehr still.
+N: Die Milch hängt in der Luft. Der Hund auch. Du hüpfst einmal quer durchs Zimmer, bis zum Keksteller, und setzt dich auf den Hintern. [p0.3]
+N: Die Milch landet auf Papa. Der Hund landet auf der Torte.
+PAPA: Saß das Kind nicht eben noch da drüben?
+N: Nur Opa wundert sich nicht. Er hebt seine Kaffeetasse. Zwei Zentimeter. Nur für dich.
+OPA: Setz dich hin, Kind. Ist gemütlicher. [p0.3]
+N: Das ist das Erste, was er je zu dir sagt. Ab jetzt sagt er es jeden Tag.
+
+## 03 opa
+N: Dazu musst du wissen: Opa hat nur ein Bein. Das andere hat er mit neunzehn verloren.
+DU: Wo denn?
+OPA: Wenn ich das wüsste, hätt ich's ja wieder. [p0.3]
+N: Er sitzt im Rollstuhl. Immer. Im Schrank liegt eine Prothese, noch in der Folie.
+OPA: Die drückt.
+N: Daneben lehnen zwei Krücken. Die benutzt er auch nicht, sagt er. Keiner in deiner Familie hat Opa jemals stehen sehen.
+N: An deinem fünften Geburtstag beugt sich die Nachbarin zu ihm runter.
+BECKER: Und Sie sind bestimmt der Uropa!
+OPA: Ich bin sechsundfünfzig. [p0.4]
+N: Sie lacht. Opa nicht.
+
+## 04 stopptanz
+N: Im Kindergarten spielt ihr Stopptanz. Die Musik geht aus, und wer sich bewegt, fliegt raus.
+N: Du stehst auf einem Bein.
+N: Alle sind gut heute. Richtig gut. Keiner wackelt. Keiner blinzelt.
+N: Nach vierzig Minuten fällt dir auf, dass die Runde ganz schön lange dauert. [p0.3]
+N: Du setzt den Fuß ab. Die Musik geht wieder an.
+ERZIEHERIN: Du bist raus, Schatz. Du hast gewackelt. [p0.3]
+N: Da kapierst du es. Bein hoch: Die Welt macht Pause. Bein runter: Es geht weiter.
+N: Es muss genau ein Fuß am Boden sein. Hüpfen geht. Hinsetzen nicht. Normales Gehen zählt nicht, da ist der andere Fuß ja schon unterwegs. Und getauscht wird auch nicht: Sobald der andere Fuß den Boden berührt, läuft alles los.
+N: Heißt: Du hast immer genau so viel Zeit, wie du auf einem Bein stehen kannst.
+N: Wie lange schaffst du das? Los, steh auf. Ich warte. [p2.6]
+N: Schreib deine Sekunden in die Kommentare. Wer umfällt, schreibt auch.
+
+## 05 pause
+N: Das Komische ist nur: Manchmal bleibt die Welt auch von ganz alleine stehen.
+N: Du bist sechs. Dein Ball rollt auf die Straße, du rennst hinterher. Von links kommt ein Auto. [p0.3]
+N: Und bleibt stehen. Einen Meter vor dir. Einfach so. Der Vogel darüber auch.
+N: Du guckst runter. Zwei Füße am Boden. Du warst das nicht.
+N: Du holst deinen Ball, gehst zurück auf den Bürgersteig und winkst dem Fahrer.
+N: Er winkt nicht zurück. Unhöflich. [p0.4]
+N: Ein andermal kippt Mama der Topf mit den Nudeln vom Herd. Du hörst sie noch Luft holen. Dann nichts.
+N: Bis du in der Küche bist, geht es schon weiter, und der Topf steht wieder oben. Deckel drauf.
+MAMA: Hab ich den nicht eben...?
+N: Du nennst das die Pause. Du denkst, das hat jeder.
+N: Beim Essen schnauft Opa, als hätte er selbst gekocht.
+MAMA: Das ist das Alter. [p0.4]
+
+## 06 zoo
+N: Mit neun stehst du im Zoo vor den Flamingos. Sechzig Stück. Neunundfünfzig auf einem Bein. Nur der ganz hinten, der alte, steht auf zweien.
+N: Du willst mal wissen, wie sich das in der Gruppe anfühlt. Bein hoch. [p0.4]
+N: Alles steht. Das Wasser. Die Eiswaffel von dem Mann. Neunundfünfzig Flamingos.
+N: Aber der alte dreht den Kopf. Er guckt dich an. Und hebt ein Bein. [p0.6]
+N: Vor Schreck stellst du den Fuß ab. Beide Füße am Boden. Und alles steht immer noch.
+N: Moment. Das kennst du. Das ist die Pause. Nur siehst du diesmal, wer sie macht.
+N: Der Flamingo guckt. Du guckst. Dann stellt er ganz langsam sein zweites Bein ins Wasser. [p0.4]
+N: Und dem Mann fällt die Eiswaffel runter.
+N: Damit ist der Fall gelöst. Das Auto, der Topf: alles der Flamingo. [p0.4]
+DU: Entschuldigung, was ist mit dem da hinten?
+WAERTER: Der Günther? Der steht hier seit neunzehnhunderteinundachtzig.
+DU: Und sonst macht der nichts?
+WAERTER: Er hat's nicht eilig. [p0.4]
+
+## 07 schule
+N: Mit zehn entdeckst du, was man mit Zeit so alles machen kann. Du suchst deine zweite Socke. Du pellst ein Ei in Ruhe.
+N: In der Mathearbeit hast du bei Aufgabe drei keine Ahnung. Also hebst du ein Bein, holst dir das Mathebuch und liest es durch. Komplett. Alle zweihundert Seiten.
+N: Du kriegst eine Drei minus. An der Zeit lag's nicht. [p0.4]
+N: Das Ganze hat Nebenwirkungen. Dein rechtes Bein trägt dich jeden Tag. Es sieht inzwischen aus wie das von einem Radprofi. Dein linkes ist zehn.
+VERKAEUFER: Welche Größe hat das Kind?
+MAMA: Rechts oder links? [p0.4]
+N: Und noch was. Du musst dauernd zum Friseur. Dreimal im März.
+N: Jule ist deine beste Freundin. Ihr seid am selben Tag geboren, im selben Krankenhaus, sie elf Minuten nach dir. Sie misst am Türrahmen nach.
+JULE: Du bist ja schon wieder gewachsen! Seit wann denn das?
+DU: Seit Freitag. [p0.4]
+N: Ihr lacht beide. Du ein bisschen kürzer.
+N: Abends rollt Opa an deinem Zimmer vorbei. Du stehst schon wieder auf einem Bein. Nur so. Aus Gewohnheit.
+OPA: Setz dich hin, Kind.
+DU: Ist gemütlicher, ich weiß.
+N: Er hebt seine Kaffeetasse. Zwei Zentimeter. [p0.4]
+
+## 07b zwoelf
+N: Mit zwölf stehst du in der Bäckerei, als ein Mann mit Skimaske die Kasse leer macht. Bein hoch. Du nimmst das Geld aus seiner Tasche und füllst sie mit Mohnbrötchen auf.
+N: Er flieht mit neun Stück. Und einem Kassenzettel.
+POLIZIST: Er hat alles gestanden. Er weiß nur nicht, was. [p0.4]
+N: Im Dezember hängt Papa die Lichterkette ans Dach. Auf einer Leiter, die er selbst repariert hat.
+MAMA: Hält die?
+PAPA: Die hält.
+N: Du bist hinterm Haus, als es knackt. Und dann nichts mehr. Pause. [p0.3]
+N: Du guckst runter. Zwei Füße. Danke, Günther. [p0.4]
+N: Als du um die Ecke kommst, geht es gerade weiter. Die Leiter liegt im Schnee. Papa sitzt in der Schubkarre. Ganz ordentlich, die Hände im Schoß.
+PAPA: Siehst du? Hält. [p0.3]
+N: Opa sitzt drinnen am Fenster und trinkt Kaffee. Auf seiner Schulter schmilzt eine Schneeflocke. [p0.6]
+
+## 08 gips
+N: Mit dreizehn rettest du auf der Treppe ein Glas Gurken und vergisst dabei die Treppe. [p0.3]
+N: Linkes Bein gebrochen. Gips bis zum Knie. Sechs Wochen nicht auftreten.
+N: Der Arzt gibt dir Krücken und sagt, du sollst mal aufstehen. Du stehst auf. [p0.6]
+N: Auf einem Bein. Krücken zählen nicht. [p0.5]
+DU: Oh nein.
+N: Sechs Wochen lang bleibt die Welt jedes Mal stehen, sobald du aufstehst. Und du kannst es nicht ausschalten.
+N: Du gehst zur Bushaltestelle und wartest auf den Bus. Im Stehen. Er kommt nicht.
+N: Nach einer Stunde setzt du dich hin. Da kommt der Bus.
+N: Du stehst auf, um einzusteigen. Der Bus bleibt stehen. Die Türen sind noch zu. [p0.4]
+N: Du gehst zu Fuß. Für alle anderen bist du sofort da. Für dich sind es zwei Stunden.
+N: Und deine Krücken quietschen. Also holst du die von Opa aus dem Schrank. Die quietschen nicht. Nur die Gummis unten sind ganz abgelaufen.
+N: Du setzt dich damit zu Opa ans Fenster.
+DU: Ich dachte, die benutzt du nie.
+N: Opa guckt lange in seinen Kaffee.
+OPA: Bleib sitzen, Kind. [p0.7]
+
+## 09 still
+N: An einem Abend im Juni gehst du mit seinen Krücken durch die ganze Stadt. Die Sonne geht nicht unter. Sie kann ja nicht.
+N: Am See sitzt Jule mit den anderen auf dem Steg. Sie lacht gerade. Du setzt dich nicht dazu. Wenn du dich setzt, ist der Moment vorbei.
+N: Also bleibst du stehen und erzählst ihr alles. Das mit dem Bein. Das mit der Milch. Das mit Günther.
+N: Du brauchst über eine Stunde. Jule lacht. [p0.6]
+N: Aber sie hat auch schon vorher gelacht. [p0.9]
+N: Es ist der schönste Abend des Jahres. Und außer dir ist keiner da. [p0.8]
+
+## 10 foto
+N: An eurem vierzehnten Geburtstag macht Papa ein Foto. Du und Jule, Arm in Arm.
+N: Elf Minuten Unterschied. Auf dem Foto siehst du aus, als hättest du das Sorgerecht. [p0.3]
+N: Die Kinderärztin röntgt deine Hand. Sie guckt auf das Bild. Dann in die Akte. Dann auf dich.
+AERZTIN: Laut Geburtsurkunde vierzehn. Laut Knochen siebzehn. [p0.7]
+N: Da fängst du an zu rechnen.
+N: Die Welt macht Pause, wenn du ein Bein hebst. Du nicht. Du wirst einfach weiter älter.
+N: Drei Jahre. Drei ganze Jahre hast du schon verbraucht. Für Socken, ein Mathebuch und ein Glas Gurken. [p0.6]
+N: An dem Abend stellst du dich vor den Spiegel. Rechter Fuß. Linker Fuß. Beide auf den Boden.
+N: Und da bleiben sie. [p0.7]
+
+## 11 stadtfest
+N: Bis zum Stadtfest.
+N: Samstag, Marktplatz. Die Bergstraße geht steil nach oben, unten spielt eine Kapelle, daneben dreht sich ein Karussell. Die Hüpfburg dahinter macht erst um drei auf. Jule steht ganz vorne und isst Zuckerwatte.
+N: Opa parkt oben am Brunnen, im Schatten. Er mag die Kapelle nicht.
+OPA: Ich hör sie von hier schon zu gut.
+N: Er macht die Augen zu.
+N: Hinten an seinem Rollstuhl stecken die Krücken. Die hat er neuerdings immer dabei. Zum Angucken, sagt er.
+N: Hinter ihm steht ein Getränkelaster. Elf Tonnen. Der Fahrer lädt gerade Kisten ab. Er merkt nicht, dass das Klacken hinter ihm die Handbremse war. [p0.4]
+N: Der Laster rollt. Erst ganz langsam. Dann nicht mehr.
+N: Du siehst ihn. Du siehst die Kapelle, das Karussell, Jule. Keiner hört was, das Akkordeon ist lauter.
+N: Dreiundvierzig Menschen. Acht Meter.
+N: Du hast dir geschworen, dass du es nie wieder machst. [p0.4]
+N: Du hebst den Fuß. [p1.2]
+
+## 12 tragen
+N: Stille.
+N: Der Laster steht. Unter den Reifen hängen Funken in der Luft.
+N: Du probierst erst mal, ihn wegzuschieben. Auf einem Bein. Elf Tonnen. Dann greifst du durchs Fenster und ziehst die Handbremse. Jetzt hast du sie in der Hand. [p0.4]
+N: Dann eben die Leute.
+N: Eingefrorene Menschen sind wie Schaufensterpuppen. Steif, unpraktisch und schwerer, als sie aussehen. Du klemmst dir den ersten unter den Arm und hüpfst los. Dreißig Hüpfer bis zur Hecke. Dreißig zurück.
+N: Eins. Zwei. Drei. Nummer vier ist die Bürgermeisterin, mit Amtskette. Dein Knie zählt sie doppelt. Fünf. Sechs.
+N: Nach zwölf Leuten brennt dein Bein. Nach zwanzig zittert es. Du hast Durst, aber die Limo fließt nicht aus dem Hahn.
+N: Neunundzwanzig. Dreißig. Einunddreißig.
+N: Zwölf fehlen noch. Jule fehlt noch.
+N: Du hüpfst auf sie zu. Dein Knie knickt weg.
+DU: Noch nicht! Bitte! Noch nicht! [p0.4]
+N: Dein linker Fuß berührt den Boden. [p1.0]
+
+## 13 opasteht
+N: Du kneifst die Augen zu und wartest auf den Knall. [p1.6]
+N: Nichts. [p0.6]
+N: Du machst ein Auge auf. Der Laster steht. Die Taube steht. Du guckst auf deine Füße. Zwei Stück. Beide am Boden.
+N: Du suchst den Marktplatz nach einem Flamingo ab. [p0.8]
+N: Du drehst dich um.
+N: Oben am Brunnen steht ein leerer Rollstuhl. [p0.7]
+N: Und daneben steht Opa. [p0.6]
+N: Er steht. Auf seinem einen Bein, die Krücken unter den Armen, als hätte er nie was anderes gemacht.
+OPA: Setz dich hin, Kind. [p0.7]
+OPA: Ich halt das so lange. [p1.0]
+
+## 14 gespraech
+N: Du setzt dich auf den Bordstein. Einfach so. Und alles bleibt, wie es ist. Opa kommt die Bergstraße runter. Auf einem Bein ist er schneller als du auf zwei.
+DU: Da fehlen noch zwölf!
+OPA: Verschnauf erst mal. Der Laster läuft nicht weg. [p0.3]
+DU: Und warum kommst du erst jetzt?
+OPA: Die Kapelle war endlich still. Da bin ich eingenickt. Dann hab ich dich mit deinem Bein schimpfen hören. [p0.5]
+DU: Seit wann kannst du das?
+OPA: Seit ich neunzehn bin. Ich bin im Krankenhaus aufgestanden, und die Schwester hat nicht mehr geantwortet. Ich dachte erst, sie ist beleidigt. [p0.4]
+DU: Aber du warst doch immer eingefroren.
+OPA: Ich hab stillgesessen. Kann ich gut. [p0.3]
+DU: Und seit wann weißt du es von mir?
+OPA: Seit der Milchkanne. Alle waren still. Deine Mutter, dein Vater, der Hund. Nur du nicht. Du hast mich angeguckt und gelacht. [p0.7]
+N: Und auf einmal siehst du alles noch mal.
+N: Den Abend an deiner Zimmertür. Du auf einem Bein, die ganze Welt steht. Und Opa rollt einfach vorbei.
+N: Das Auto, einen Meter vor dir. Und am Fenster Opa, auf einem Bein, die Hand an der Scheibe.
+N: Der Topf in der Luft. Und Opa, der ihn auffängt und zurückstellt. Deckel drauf.
+N: Papa, waagerecht über dem Schnee. Und Opa, der die Schubkarre drunterschiebt und ihm die Hände in den Schoß legt. [p0.5]
+DU: Wie alt bist du, Opa?
+OPA: Fünfundsechzig.
+DU: Und in echt? [p0.5]
+OPA: Och. Vierundachtzig, ungefähr. Ein paar Jahre hab ich nicht mitgeschrieben. [p0.7]
+N: Neunzehn Jahre. So lange hat er in dieser Stille gestanden, damit bei euch kein Topf runterfällt. [p0.4]
+DU: Warum hast du nie was gesagt?
+OPA: Hab ich doch. Jeden Tag. [p0.8]
+N: Setz dich hin, Kind. [p0.9]
+OPA: Hier drin kann man alles schaffen. Aber es ist halt keiner da, dem man's erzählen kann. [p0.7]
+OPA: Was glaubst du denn, warum ich nie aufstehe? [p1.0]
+OPA: Wenn ich sitze, seid ihr da. [p1.4]
+
+## 15 zuzweit
+N: Du wischst dir übers Gesicht. Dann stehst du auf. Auf beiden Beinen.
+N: Zwölf Leute. Du trägst, Opa hält.
+N: Auf zwei Beinen geht das doppelt so schnell. Der Karussellmann. Die Zwillinge. Herr Brandt, die Schnürsenkel lässt du diesmal in Ruhe.
+OPA: Den mit dem Akkordeon kannst du stehen lassen.
+DU: Opa!
+OPA: War nur ein Vorschlag. [p0.4]
+N: Beim vorletzten siehst du, dass seine Krücken zittern.
+DU: Wie lange kannst du noch?
+OPA: Fünf Minuten.
+DU: Das hast du vor einer halben Stunde auch gesagt.
+OPA: Da hat's auch gestimmt. [p0.4]
+N: Jule trägst du als Letzte. Sie lacht noch. Du stellst sie ganz vorsichtig ins Blumenbeet und zählst nach. Dreiundvierzig.
+N: Dann rennst du die Bergstraße hoch und holst den Rollstuhl. Opa wartet bei den anderen an der Hecke. Sein Bein zittert jetzt so, dass die Krücken klappern. Du stellst den Stuhl hinter ihn. Du ziehst die Bremse an. Zweimal.
+DU: Setz dich hin, Opa. [p0.7]
+DU: Ist gemütlicher. [p1.0]
+N: Er guckt noch einmal über den Platz. Dann hebt er die Hand. Zwei Zentimeter.
+N: Und setzt sich. [p1.0]
+
+## 16 danach
+N: Der Laster donnert über den leeren Marktplatz, knapp am Karussell vorbei, mitten durch die Luftballons, und bleibt in der leeren Hüpfburg stecken. Sie pfeift. Bis in den Abend.
+N: Zweiundvierzig Leute stehen in Zweierreihen vor einer Hecke und wissen nicht, warum. Die Kapelle spielt weiter. Die Bürgermeisterin redet zu Ende.
+JULE: Warum stehe ich im Blumenbeet?
+N: Du könntest jetzt ein Bein heben und dir in Ruhe eine gute Antwort überlegen. [p0.6]
+N: Du lässt beide Füße unten.
+DU: Setz dich hin. Das dauert länger.
+N: Und diesmal lacht sie an den richtigen Stellen. [p0.8]
+
+## 17 epilog
+N: Am Sonntag deckst du mit Mama den Kaffeetisch. Der Wasserhahn tropft. Da geht die Tür auf.
+N: In der Tür steht Opa. [p0.5]
+N: Er steht. Und der Wasserhahn tropft weiter. [p0.6]
+N: Mama lässt die Milchkanne fallen. Und keiner von euch beiden hebt ein Bein. [p0.4]
+N: Die Milch landet auf Papa. Er kennt das schon.
+N: Du guckst runter. Ein Schuh links. Ein Schuh rechts. An dem einen Knie klebt noch ein Stück Folie.
+DU: Ich dachte, die drückt.
+OPA: Tut sie auch. [p0.3]
+OPA: Aber ich wollt auch mal stehen, wenn ihr da seid. [p1.0]
+N: Nachmittags geht ihr in den Zoo. Zu Fuß. Ganz hinten steht Günther. Er sieht euch, hebt ganz langsam ein Bein, und das Wasser bleibt stehen.
+N: Er guckt Opa an. Opa guckt ihn an. Dann nickt der Flamingo. [p0.5]
+N: Und Opa nickt zurück. [p0.4]
+DU: Ihr kennt euch?
+OPA: Seit einundachtzig. [p0.5]
+OPA: Der schuldet mir noch zwanzig Minuten. [p1.6]
