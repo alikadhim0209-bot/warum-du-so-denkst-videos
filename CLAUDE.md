@@ -1,0 +1,35 @@
+# Regeln für Alis True-Crime-Dokus (Deutsch, „Kurz. Ehrlich.“)
+
+## Aufbau jeder Doku (Muster aus der Insolito-Analyse, 1:1 übernehmen)
+1. **Cold Open, 20–40 s:** der stärkste Moment bzw. das Rätsel des Falls (am liebsten echte Aufnahme), danach Musik und Titel.
+2. **Mensch vorstellen:** Herkunft, Familie, Charakter (Opfer bzw. Hauptperson).
+3. **Der letzte Tag:** chronologisch, mit Uhrzeiten.
+4. **Suche und Fund** bzw. Verschwinden.
+5. **Ungereimtheiten.** Danach 2 Sätze: Was wissen wir jetzt, was nicht?
+6. **Theorien oder Verdächtige:** jede mit „dafür“ und „dagegen“. Spekulation immer als solche benennen.
+7. **Neue Entwicklung:** Zeuge, Interview, Urteil. Früh anteasern (bis zu 3-mal), kurz halten, eigene Einordnung dazwischen.
+8. **Fazit, Frage an die Zuschauer, Abo:** kurz, höchstens ca. 30 s.
+
+Außerdem:
+- Eine Zuschauerfrage in der Mitte, nicht nur am Ende.
+- Nach jedem großen Datenblock eine kurze Zwischen-Zusammenfassung.
+- Musik trennt die Kapitel.
+- Lange, ruhige, mündliche Sätze, sachlich und mitfühlend.
+- Bei Verdächtigungen gegen echte Personen und bei Details zu Kindern zurückhaltend bleiben.
+- Nur den Aufbau übernehmen, keine Texte, Bilder oder Formulierungen von Insolito.
+
+## Feste Vorgaben
+- Stimme: ElevenLabs „Vincent Crowe“ (voice_id 18X2yBovneA0q06wd8E9), immer mit voller Emotion, nie neutral.
+- Musik: nur ruhige Krimi-Musik, keine epische Musik.
+- Echte Aufnahmen und echte Fotos, wo möglich, mit Quelle.
+- Englischer Originalton: deutsche Übersetzung zeitgenau unten einblenden.
+- Shorts: im Bild „Ganze Doku auf YouTube – auf meinem Kanal“ plus Endkarte, dasselbe in der Beschreibung.
+- Kanal für Krimi-Dokus: Mordakte (Metricool-Brand 8891949).
+
+## Erster Kommentar (Pflicht bei jedem Video, alle Kanäle und Themen)
+- Unter jedes Video kommt ein erster Kommentar von Ali. Bei Metricool ins Feld `firstCommentText`, zusätzlich in die Beschreibungsdatei schreiben.
+- Inhalt: bitte liken, teilen, kommentieren, abonnieren (Glocke). Kurz sagen, warum: Es hilft wirklich, YouTube sieht, dass Mühe in den Videos steckt, und die Projekte können weiterlaufen. Ali freut sich darüber und bedankt sich.
+- Jedes Mal neu formulieren und an Thema, Ton, Sprache und Plattform des Videos anpassen (auf TikTok/Instagram nicht „YouTube“ schreiben). Mit einer passenden Frage zum Video verbinden.
+- Persönlich in Ich-Form, 3 bis 5 kurze Sätze, ehrlich, kein Druck, keine Versprechen oder Gewinnspiele.
+- Bei echten Fällen mit Opfern oder Vermissten: zuerst der Mensch, dann die Bitte. Ruhiger Ton, höchstens ein Emoji.
+- Nach dem Posten Ali erinnern, den Kommentar anzupinnen.
