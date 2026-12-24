@@ -1,0 +1,138 @@
+## cold | - | c
+@3d {"f":"flug","m":"daemmer","o":"nachgestellt","l":"8. MÄRZ 2014, 7:24 UHR","amb":"jet","snd":[["riser",3,0.1,3]]}
+[quiet, tense] Samstagmorgen, sieben Uhr vierundzwanzig. Eine Fluggesellschaft gibt bekannt: Der Kontakt zu einem ihrer Flugzeuge ist VERLOREN. An Bord sind zweihundertneununddreißig Menschen.
+@3d {"f":"satellit","m":"ping","o":"schematisch, nicht maßstäblich","amb":"nacht","snd":[["ping",2,0.35],["ping",5.2,0.25]]}
+[mysterious] Aber hoch über der Erde bekommt ein Satellit noch Antwort. Von genau diesem Flugzeug. Fast eine STUNDE lang.
+@3d {"f":"flug","m":"verfolgen","o":"nachgestellt","amb":"jet"}
+[awed, slower] Während die Welt die Nachricht liest, ist die Maschine also sehr wahrscheinlich … noch in der Luft.
+@words {"t":["Wohin flog","MH370?"],"bg":["flug","leer",{}],"snd":[["boom",0.4,0.25]]}
+[urgent whisper] Wohin fliegt sie? Und warum?
+@3d {"f":"schiff","m":"front","o":"Schiff allgemein nachgebaut","amb":"see"}
+[intrigued] Und warum fährt mehr als zwölf Jahre später wieder ein Schiff hinaus, um sie zu finden?
+@title {"d":6.5,"a":"MH370","b":"Der Flug, der nie ankam","c":"Kuala Lumpur – Peking, 8. März 2014","bg":["flug","stern",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen,","Gesichter sind frei erfunden.","Uhrzeiten in Malaysia-Zeit.","Vermutung bleibt Vermutung."]}
+[calm, serious] Kurz vorab: Die Szenen sind ^nachgestellt, die ^Gesichter erfunden, alle ^Uhrzeiten Malaysia-Zeit. [firm] Offiziell gilt der Fall als Unfall. Eine ^Vermutung nenne ich auch so.
+## mensch | Die Menschen an Bord | b
+@3d {"f":"terminal","m":"gehen","o":"nachgestellt","l":"7. MÄRZ 2014, SPÄTER ABEND","amb":"raum"}
+[warm] Freitagabend, Flughafen Kuala Lumpur. Zweihundertsiebenundzwanzig Passagiere warten auf den Nachtflug nach Peking. Rund zwei Drittel von ihnen kommen aus China.
+@3d {"f":"terminal","m":"warten","o":"Symbolszene, erfundene Personen","amb":"raum"}
+[warm, gentle] Unter ihnen ist nach Medienberichten der Kalligraf Meng Gaosheng. Er war mit einer Künstlergruppe hier, zu einer Ausstellung. [softly] Jetzt wollen sie nach Hause.
+@3d {"f":"terminal","m":"fenster","o":"Symbolszene, erfundene Personen","amb":"raum"}
+[gentle] Auch Chandrika Sharma aus Indien fliegt mit. Sie setzt sich für kleine Fischer ein und will zu einer Konferenz in die Mongolei. Dazu kommen Ingenieure, ein Stuntman, auch Kinder.
+@3d {"f":"terminal","m":"crew","o":"nachgestellt","amb":"raum"}
+[respectful] Zwölf Besatzungsmitglieder sind im Dienst, alle aus Malaysia. Der Kapitän heißt Zaharie Ahmad Shah. Er ist Anfang fünfzig und hat laut Bericht mehr als achtzehntausend Flugstunden.
+@3d {"f":"cockpit","m":"boden","o":"nachgestellt","amb":"raum"}
+[warm] Neben ihm sitzt Fariq Abdul Hamid, siebenundzwanzig Jahre alt. Er ist noch in der Ausbildung auf diesem Flugzeug und hat schon mehrere Flüge damit hinter sich.
+@words {"t":["239","Menschen."],"bg":["terminal","fenster",{}]}
+[sad, slower] Bitte behalte sie im Kopf, wenn es gleich um Radar und Theorien geht. [intrigued] Und bleib dran: Die Suche nach ihnen ist gerade erst wieder losgegangen.
+===
+## tag | Die letzte Nacht | c
+@zeit {"t":"Die Nacht im Überblick","i":[["22:50","Der Kapitän meldet sich zum Dienst"],["23:15","Der Erste Offizier meldet sich zum Dienst"],["0:42","Start in Kuala Lumpur"],["ca. 6:30","Geplante Landung in Peking"]]}
+[calm] Um ^zweiundzwanzig Uhr fünfzig meldet sich der Kapitän zum Dienst, um ^dreiundzwanzig Uhr fünfzehn der Erste Offizier. Kurz nach Mitternacht geht es ^los. Und gegen ^sechs Uhr dreißig wären sie in Peking.
+@3d {"f":"start","m":"abheben","o":"nachgestellt","l":"8. MÄRZ 2014, 0:42 UHR","amb":"jet","snd":[["whoosh",5.6,0.3]]}
+[building tension] Zweiundvierzig Minuten nach Mitternacht. Die Boeing beschleunigt … und hebt AB. Es ist eine dunkle Nacht, der Mond ist gerade untergegangen.
+@3d {"f":"start","m":"steigen","o":"nachgestellt","amb":"jet"}
+[calm] Der Weg führt nach Nordosten, über das Südchinesische Meer. Schlechtes Wetter ist nicht angesagt.
+@3d {"f":"kabine","m":"gang","o":"so könnte es gewesen sein","amb":"jet"}
+[softly] Wie es in der Kabine aussah, wissen wir nicht. Wahrscheinlich so wie auf jedem Nachtflug: Das Licht geht aus, jemand geht noch einmal durch die Reihen.
+@3d {"f":"kabine","m":"schlaf","o":"so könnte es gewesen sein","amb":"jet"}
+[whispers] Und die meisten versuchen zu schlafen.
+@3d {"f":"cockpit","m":"funk","o":"nachgestellt","l":"1:19 UHR","amb":"jet"}
+[tense] Um ein Uhr neunzehn verlässt der Flug den Bereich von Malaysia. Gleich soll Vietnam übernehmen. Aus dem Cockpit kommt ein kurzer Gruß.
+@zitat {"t":"„Good night Malaysian Three Seven Zero.“","u":"Letzter Funkspruch, 1:19 Uhr · Gute Nacht, Malaysian 370","bg":["flug","seite",{}]}
+[quietly] ^Good night, Malaysian Three Seven Zero. [pause] Laut Bericht sprach das sehr wahrscheinlich der Kapitän. Ruhig und ganz normal. [ominous] Es sind die letzten Worte, die wir kennen.
+## weg | Das Verschwinden | d
+@3d {"f":"radar","m":"nah","o":"schematisch","l":"1:21 UHR","amb":"raum","snd":[["ping",1,0.2],["ping",4,0.2]]}
+[tense whisper] Rund eine Minute später verschwindet das Zeichen vom Radarschirm. [shocked] Einfach WEG. Und zwar genau an der Grenze, wo eine Flugsicherung aufhört und die nächste anfängt.
+@3d {"f":"flug","m":"kurve","o":"nachgestellt","amb":"jet","snd":[["riser",2,0.12,4]]}
+[urgent] Aber das Flugzeug ist nicht abgestürzt. Es dreht UM. Nach links, zurück in Richtung Malaysia.
+@karte {"k":"k_meer","von":[101.6,4.6,1.1],"bis":[99.8,4.9,1.18],"weg":[[[101.71,2.745],[102.4,4.6],[103.585,6.937]],[[103.585,6.937],[103.78,7.1],[103.6,6.75],[102.3,6.2],[100.3,5.2],[99.2,5.6],[96.3,6.65]]],"wz":[[0.4,3.4],[4,12]],"wc":["#ffffff","#ffc53a"],"wd":1,"pk":[[101.71,2.745,"Kuala Lumpur"],[103.585,6.937,"Umkehr",1,1],[100.3,5.4,"Penang"],[96.3,6.65,"2:22 Uhr",1,1]],"l":"WEG LAUT RADARDATEN, SCHEMATISCH"}
+[tense] Der Start in ^Kuala Lumpur. ^Hier die Umkehr. Dann quer über das Land zurück, an der Insel ^Penang vorbei und hinaus aufs offene Meer. Um zwei Uhr zweiundzwanzig sieht sie das Militär ein ^letztes Mal.
+@3d {"f":"radar","m":"militaer","o":"nachgestellt","l":"MILITÄRRADAR","amb":"raum"}
+[serious] Denn das Militärradar hat diesen Weg aufgezeichnet. Das Ziel wurde aber als freundlich eingestuft. [disbelief] Niemand schlägt Alarm.
+@3d {"f":"satellit","m":"ringe","o":"schematisch, nicht maßstäblich","l":"2:25 UHR","amb":"nacht","snd":[["ping",1,0.3],["ping",4.4,0.25]]}
+[surprised] Und drei Minuten später passiert etwas Seltsames. Die Satellitenanlage an Bord war längere Zeit still. Jetzt meldet sie sich von selbst ZURÜCK. [tense] Vom Boden ruft jemand an. Keiner hebt ab.
+@3d {"f":"flug","m":"stern","o":"nachgestellt","amb":"nacht"}
+[quiet, haunting] Danach fragt der Satellit etwa jede Stunde: Bist du noch da? Und das Gerät an Bord antwortet automatisch. Ja. … Ja. … Ja.
+@3d {"f":"flug","m":"morgen","o":"Darstellung, Wetter unbekannt","l":"8:19 UHR","amb":"jet"}
+[slow, sad] Die Sonne geht auf. Um acht Uhr neunzehn kommt das allerletzte Signal. Seit dem letzten Funkspruch sind da genau SIEBEN Stunden vergangen.
+===
+## suche | Die Suche | d
+@3d {"f":"radar","m":"telefon","o":"nachgestellt","l":"5:30 UHR","amb":"raum","snd":[["telefon_alt",0.3,0.12]]}
+[frustrated] Am Boden geht in dieser Nacht vieles schief. Erst um fünf Uhr dreißig wird die Rettungsleitstelle aktiviert. Über VIER Stunden nach dem letzten Kontakt.
+@karte {"k":"k_asien","von":[105,4.5,1.6],"bis":[107,13,1.0],"weg":[[[101.71,2.745],[103.585,6.937],[116.6,40.1]]],"wz":[[0.5,5]],"wc":["#ffffff"],"pk":[[101.71,2.745,"Kuala Lumpur"],[116.6,40.1,"Peking"],[105.6,7.6,"Suche ab 8. März",0,1]],"l":"GEPLANTER WEG, SCHEMATISCH"}
+[serious] Von ^Kuala Lumpur nach ^Peking, das war der Plan. Also sucht man zuerst vor allem ^hier, im Südchinesischen Meer. [regretful] Auf der FALSCHEN Seite.
+@3d {"f":"satellit","m":"bogen","o":"schematisch","amb":"nacht","snd":[["ping",1,0.2],["ping",3,0.2]]}
+[fascinated] Dann rechnen Experten die Satellitendaten durch. Die Signale verraten vor allem den ABSTAND zum Satelliten. So entstehen sieben Bögen. Und die Frequenz zeigt: Es ging nach Süden. [firm] Irgendwo am siebten Bogen war die Maschine beim letzten Signal.
+@karte {"k":"k_sued","von":[100,-10,1.3],"bis":[102,-24,1.2],"weg":[[[108.89, -5.26], [108.62, -7.35], [108.28, -9.44], [107.85, -11.5], [107.34, -13.55], [106.74, -15.58], [106.04, -17.59], [105.26, -19.56], [104.38, -21.5], [103.39, -23.41], [102.3, -25.27], [101.1, -27.08], [99.78, -28.84], [98.35, -30.54], [96.79, -32.18], [95.1, -33.75], [93.29, -35.23], [91.34, -36.63]]],"wz":[[0.6,6]],"wc":["#ffc53a"],"pk":[[115.86,-31.95,"Perth"],[101.71,2.745,"Kuala Lumpur"],[93.2,-35,"Siebter Bogen",0,1]],"l":"SIEBTER BOGEN, SCHEMATISCH"}
+[ominous] Dieser Bogen führt weit in den Süden, in den Indischen Ozean, westlich von ^Perth in Australien. Tausende Kilometer von ^Kuala Lumpur entfernt. Am ^vierundzwanzigsten März gibt Malaysia bekannt: Dort hat der Flug geendet.
+@foto {"f":"p8perth","c":"Suche aus der Luft","c2":"US-Seefernaufklärer in Perth, 2. April 2014 · Foto: COMSEVENTHFLT, CC BY-SA 2.0","zz":0.1,"amb":"jet"}
+[serious] Flugzeuge und Schiffe aus vielen Ländern suchen mit. Tag für Tag, über einem riesigen, leeren Meer.
+@foto {"f":"p8suche","c":"Nichts zu sehen","c2":"Pilot über dem Indischen Ozean, 12. April 2014 · Foto: COMSEVENTHFLT, CC BY-SA 2.0","zz":0.1,"amb":"jet"}
+[sad] Aber von der Maschine finden sie KEINE Spur.
+@words {"t":["Eine","Nachricht","auf dem Handy."],"bg":["flug","ruhig",{}]}
+[sad, quiet] Manche Familien erfahren das nach Medienberichten per SMS. [pause] Ihr Mensch sei nicht mehr am Leben. Ohne Wrack. Ohne Abschied.
+@3d {"f":"strand","m":"finder","o":"nachgestellt","l":"LA RÉUNION, 29. JULI 2015","amb":"see","snd":[["schritte_kies",0.2,0.25]]}
+[curious] Mehr als ein Jahr lang findet man nichts. Dann geht auf der Insel La Réunion ein Mann am Ufer entlang. Eigentlich sucht er nur einen Stein.
+@3d {"f":"strand","m":"fund","o":"nachgestellt","amb":"see"}
+[amazed] Und da liegt es. Ein Stück von einem Flügel. Im September bestätigt die Pariser Staatsanwaltschaft: Es gehört zu MH370.
+@zahl {"n":"27","t":"Teile hat der Bericht von 2018 geprüft","u":"3 bestätigt · 15 fast sicher oder sehr wahrscheinlich","bg":["strand","teil",{}]}
+[serious] Laut Bericht wurden insgesamt ^siebenundzwanzig Teile geprüft. Drei stammen sicher von der Maschine, fünfzehn weitere fast sicher oder sehr wahrscheinlich. [sad] Einen Menschen hat man nie gefunden.
+@3d {"f":"grund","m":"drohne","o":"Tauchroboter allgemein nachgebaut","amb":"motor"}
+[calm, heavy] Bis Januar zweitausendsiebzehn werden hundertzwanzigtausend Quadratkilometer Meeresboden abgesucht. Danach sucht eine private Firma noch einmal, auf ähnlich großer Fläche.
+@3d {"f":"grund","m":"leer","o":"Tauchroboter allgemein nachgebaut","amb":"motor"}
+[whispers] Steine. Schlamm. Alte Schiffswracks. [sad] Aber kein Flugzeug.
+===
+## fragen | Fünf Ungereimtheiten | d
+@punkt {"n":1,"t":"Das Zeichen verschwindet","i":["genau zwischen zwei Flugsicherungen"]}
+[tense] Erstens: Das Radarzeichen verschwindet genau an der ^Grenze zwischen zwei Ländern. Abgeschaltet oder ausgefallen? Das konnte niemand beweisen.
+@3d {"f":"cockpit","m":"blick","o":"nachgestellt","amb":"jet"}
+[quietly] Zweitens: Es gab keinen Notruf. Kein Wort über Feuer, Rauch oder einen Defekt. [ominous] Einfach nur Stille.
+@punkt {"n":3,"t":"Die Umkehr","i":["laut Bericht wahrscheinlich von Hand geflogen","wer steuerte, ist unbekannt"]}
+[serious] Drittens: die Kurve. Laut Bericht wurde sie wahrscheinlich ^von Hand geflogen. [firm] Aber ^wer da steuerte, das weiß niemand.
+@punkt {"n":4,"t":"Zurück nach der Stille","i":["2:25 Uhr: Die Satellitenanlage ist wieder da"]}
+[mysterious] Viertens: Warum ist die ^Satellitenanlage erst weg und dann plötzlich wieder da? Vermutlich war der Strom unterbrochen, sagen australische Ermittler. Den Grund kennt niemand.
+@gegen {"t":"Der Heimsimulator","h":["GEFUNDEN","ABER"],"a":"Sieben Punkte, die Richtung Süden zeigen","b":"Unklar, ob sie zusammengehören. Kein Beweis."}
+[careful] Und fünftens: Im Heimsimulator des Kapitäns fand man sieben ^Punkte. Verbunden führen sie in den südlichen Indischen Ozean. [firm] ABER: Laut Bericht ist unklar, ob sie überhaupt ^zusammengehören. Und die Polizei fand sonst nichts Ungewöhnliches. Das ist also KEIN Beweis.
+@summary {"a":"Das wissen wir","at":"Das Flugzeug kehrte um. Signale kamen noch rund 7 Stunden.","b":"Das wissen wir nicht","bt":"Wer oder was es auf diesen Weg brachte.","t":""}
+[firm] Halten wir fest: ^Wir wissen, dass das Flugzeug umkehrte und noch rund sieben Stunden lang Signale kamen. ^Wir wissen nicht, wer oder was es auf diesen Weg brachte.
+@frage {"t":"Kein Notruf oder das Signal nach der Stille?","u":"Schreib es, bevor du die Theorien hörst"}
+[curious] Jetzt du: Was wiegt schwerer? ^Dass es keinen Notruf gab? Oder dass sich das Flugzeug nach langer Stille wieder meldete? ^Schreib es in die Kommentare.
+===
+## theorien | Die Theorien | c
+@3d {"f":"flug","m":"frosch","o":"Symbolszene","amb":"jet"}
+[serious] Das Folgende sind Theorien. Bewiesen ist KEINE davon.
+@sicht {"n":"THEORIE EINS","t":"Absicht","u":"Jemand an Bord änderte bewusst den Kurs","bg":["flug","kurve",{}]}
+[firm] Theorie eins: Jemand an Bord hat den Kurs mit Absicht geändert.
+@waage {"n":"THEORIE EINS","t":"Absicht","pro":["Kontakt bricht an der Grenze ab","Kurve wohl von Hand geflogen","mehrere Kursänderungen"],"con":["kein bekanntes Motiv, keine Aufnahme","Bericht nennt niemanden"]}
+[serious] Dafür spricht: Der Kontakt bricht genau an der ^Grenze ab. Die Kurve wurde wahrscheinlich ^von Hand geflogen. Und es gab ^mehrere Kursänderungen. [calm] Dagegen spricht: Es gibt ^kein bekanntes Motiv und keine Aufnahme. Und der Bericht nennt ^niemanden.
+@3d {"f":"cockpit","m":"seite","o":"nachgestellt","amb":"jet"}
+[respectful, firm] Im Netz wird oft der Kapitän beschuldigt. Ihm wurde NIE etwas nachgewiesen. Der Bericht fand bei beiden Piloten keine Auffälligkeiten, und seine Familie weist den Verdacht zurück.
+@sicht {"n":"THEORIE ZWEI","t":"Ein Defekt","u":"Feuer, Stromausfall oder Sauerstoffmangel","bg":["kabine","leer",{}]}
+[firm] Theorie zwei: ein Defekt an Bord.
+@waage {"n":"THEORIE ZWEI","t":"Ein Defekt","pro":["mehrere Systeme in kurzer Zeit weg","würde die lange Stille erklären"],"con":["kein Hinweis auf passenden Defekt","flog noch rund sieben Stunden"]}
+[serious] Dafür spricht: Mehrere Systeme waren ^in kurzer Zeit weg, warum, ist offen. Und zu wenig Sauerstoff würde die lange ^Stille erklären. [calm] Dagegen spricht: Der Bericht fand ^keinen Defekt, der die Umkehr erklärt. Und nach einem schweren Feuer noch ^sieben Stunden fliegen? Das kann ich mir schwer vorstellen.
+@sicht {"n":"THEORIE DREI","t":"Ein Eingriff von außen","u":"Jemand Drittes übernahm die Kontrolle","bg":["flug","fluegel",{}]}
+[firm] Theorie drei: Jemand anderes hat eingegriffen.
+@waage {"n":"THEORIE DREI","t":"Ein Eingriff von außen","pro":["Bericht schließt es nicht aus"],"con":["keine Forderung","kein Beleg für einen Fremden"]}
+[serious] Dafür spricht: Der Bericht schließt das ausdrücklich ^nicht aus. [calm] Dagegen spricht: Es gab nie eine glaubhafte ^Forderung. Einen ^Beleg für einen Fremden am Steuer fand der Bericht nicht. [firm] Das ist aber KEIN Beweis gegen die Piloten.
+@liste {"t":"Was im Netz steht, aber nicht stimmt","i":["„2026 wurde das Wrack gefunden“","Video mit leuchtenden Kugeln","„Der Co-Pilot rief um Hilfe“"]}
+[exasperated] Und dann die Märchen. Das Wrack ^heimlich gefunden? Dafür gibt es keine seriöse Quelle. Das Video mit den leuchtenden ^Kugeln? Aus fertigen Effekten gebaut. Der ^Hilferuf vom Co-Piloten? Sein Handy meldete sich nur bei einem Funkmast. Ein Anruf ist nicht belegt.
+## neu | Die neue Suche | b
+@3d {"f":"schiff","m":"luft","o":"Schiff allgemein nachgebaut","amb":"see"}
+[hopeful] Und jetzt zu dem Schiff vom Anfang. Die Firma Ocean Infinity hat mit Malaysia vereinbart: Kein Fund, kein Geld. Findet sie das Wrack, bekommt sie siebzig Millionen US-Dollar. [regretful] Aber auch Anfang zweitausendsechsundzwanzig fand sie nichts.
+@3d {"f":"grund","m":"sonar","o":"Tauchroboter allgemein nachgebaut","amb":"motor","snd":[["ping",1.5,0.2],["ping",5,0.2]]}
+[fascinated] Roboter tauchen dafür tausende Meter tief. In völliger Dunkelheit tasten sie den Boden mit Schall ab, Streifen für Streifen.
+@3d {"f":"schiff","m":"fahrt","o":"Schiff allgemein nachgebaut","l":"STAND: DEZEMBER 2026","amb":"see"}
+[urgent, warm] Stand: Dezember zweitausendsechsundzwanzig. Seit dem sechsten Dezember läuft die neue Suche, geplant sind insgesamt sechzig Tage. Nach einer Woche musste das Schiff erst einmal weg. [serious] Bis Heiligabend wurde kein Wrack gemeldet.
+@3d {"f":"schiff","m":"abend","o":"Schiff allgemein nachgebaut","amb":"see"}
+[thoughtful] Vielleicht klappt es. Vielleicht wird es wieder nichts. Aber irgendwo dort unten müssten auch die Flugschreiber liegen. Und am ehesten könnten sie noch erzählen, was in dieser Nacht passiert ist.
+## fazit | Was bleibt | b
+@3d {"f":"flug","m":"ruhig","o":"Darstellung","amb":"see"}
+[sad, warm] MH370 ging im Indischen Ozean verloren. Warum, weiß bis heute niemand. [softly] Und die Familien von zweihundertneununddreißig Menschen warten noch immer auf eine Antwort.
+@frage {"t":"Was glaubst du, was passiert ist?","u":"Bitte respektvoll, es geht um echte Menschen"}
+[gentle] Was glaubst ^du, was passiert ist? Schreib es mir, und bitte ^respektvoll.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["flug","leer",{}]}
+[warm] Wenn du solche Fälle ehrlich erzählt haben willst, abonniere den Kanal. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["flug","leer",{}]}

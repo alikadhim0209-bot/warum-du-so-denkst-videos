@@ -1,0 +1,426 @@
+{
+ "hinweis": "Nichts heruntergeladen, kein Bild gesehen: jedes vor dem Einbau ansehen. Beat-Nummern = Index in plan.json (T), Stand 24.12.2026; nach Änderungen am Skript neu prüfen. Keine Bilder von Toten, nie blind aus Commons-Kategorien laden. Bei CC BY-SA Name, Lizenz und Link in die Beschreibung.",
+ "kapitel_ohne_foto": [
+  "cold",
+  "hinweis"
+ ],
+ "fotos": [
+  {
+   "nr": "R1",
+   "beats": [
+    8,
+    25
+   ],
+   "szenen": [
+    "frauen: markt gang 3d",
+    "doppelnacht: hof smith 3d"
+   ],
+   "datei": "Descriptive map of London poverty, 1889. Wellcome L0074439.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Descriptive_map_of_London_poverty,_1889._Wellcome_L0074439.jpg",
+   "urheber": "Charles Booth / Wellcome Collection",
+   "lizenz": "CC BY 4.0",
+   "datum": "1889",
+   "motiv": "Booths Armutskarte, Nordostblatt mit Whitechapel (6272×5748)",
+   "credit": "Bild: Charles Booth / Wellcome Collection, CC BY 4.0, Wikimedia Commons",
+   "hinweis": "Ausschnitt Whitechapel, langsam hineinzoomen. Auf Wortlaut von Booths Farblegende verzichten."
+  },
+  {
+   "nr": "R2",
+   "beats": [
+    8,
+    9
+   ],
+   "szenen": [
+    "frauen: markt gang 3d",
+    "frauen:  zahl"
+   ],
+   "datei": "Wentworth st, Whitechapel Wellcome L0000878.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Wentworth_st,_Whitechapel_Wellcome_L0000878.jpg",
+   "urheber": "Gustave Doré / Wellcome",
+   "lizenz": "CC BY 4.0",
+   "datum": "1872",
+   "motiv": "Wentworth Street, Whitechapel (Stich)",
+   "credit": "Bild: Gustave Doré / Wellcome, CC BY 4.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R3",
+   "beats": [
+    9,
+    17
+   ],
+   "szenen": [
+    "frauen:  zahl",
+    "naechte: kueche polly 3d"
+   ],
+   "datei": "The Illustrated London News - October 13, 1888 - Outcast Sleeping in Sheds in Whitechapel.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Illustrated_London_News_-_October_13,_1888_-_Outcast_Sleeping_in_Sheds_in_Whitechapel.jpg",
+   "urheber": "P. Naumann nach Maynard Brown",
+   "lizenz": "gemeinfrei (PD-old-100, PD-US)",
+   "datum": "13.10.1888",
+   "motiv": "Obdachlose in Schuppen, Whitechapel (Illustrated London News)",
+   "credit": "Bild: P. Naumann nach Maynard Brown, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Zeichnung, zeigt Obdachlose, keine Opfer."
+  },
+  {
+   "nr": "R4",
+   "beats": [
+    14,
+    42
+   ],
+   "szenen": [
+    "frauen:  words",
+    "kelly: gasse fenster 3d"
+   ],
+   "datei": "Dorset-street-1902.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Dorset-street-1902.jpg",
+   "urheber": "Jack London",
+   "lizenz": "gemeinfrei (PD-old, PD-US)",
+   "datum": "1902",
+   "motiv": "Dorset Street (Annies und Marys Straße)",
+   "credit": "Bild: Jack London, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Aufnahme von 1902, also 14 Jahre später: Jahr einblenden."
+  },
+  {
+   "nr": "R5",
+   "beats": [
+    10,
+    19
+   ],
+   "szenen": [
+    "frauen:  zitat",
+    "naechte: gasse fuhrmann 3d"
+   ],
+   "datei": "Mary Ann Nichols grave marker at City of London Cemetery and Crematorium 1.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Mary_Ann_Nichols_grave_marker_at_City_of_London_Cemetery_and_Crematorium_1.jpg",
+   "urheber": "Acabashi",
+   "lizenz": "CC BY-SA 4.0",
+   "datum": "7.5.2018",
+   "motiv": "Grabplatte Mary Ann Nichols",
+   "credit": "Bild: Acabashi, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": "In Beat 19 erst nach dem Satz zum Fund."
+  },
+  {
+   "nr": "R6",
+   "beats": [
+    11,
+    21
+   ],
+   "szenen": [
+    "frauen: markt annie 3d",
+    "naechte: markt morgen 3d"
+   ],
+   "datei": "Annie Chapman gravestone 01.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Annie_Chapman_gravestone_01.jpg",
+   "urheber": "Roding Rover",
+   "lizenz": "CC BY-SA 4.0",
+   "datum": "21.10.2024",
+   "motiv": "Grabstein Annie Chapman",
+   "credit": "Bild: Roding Rover, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": "Ersatz für das Ehefoto von 1869, dessen Rechte unklar sind."
+  },
+  {
+   "nr": "R7",
+   "beats": [
+    12,
+    27
+   ],
+   "szenen": [
+    "frauen: kueche kaffee 3d",
+    "doppelnacht: hof rennen 3d"
+   ],
+   "datei": "Elizabeth Stride grave.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Elizabeth_Stride_grave.jpg",
+   "urheber": "Maciupeq",
+   "lizenz": "CC BY-SA 4.0",
+   "datum": "24.12.2014",
+   "motiv": "Grab Elizabeth Stride",
+   "credit": "Bild: Maciupeq, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R8",
+   "beats": [
+    13,
+    34,
+    67
+   ],
+   "szenen": [
+    "frauen: kent weg 3d",
+    "doppelnacht:  karte",
+    "neu:  gegen"
+   ],
+   "datei": "Catherine Eddowes grave marker at City of London Cemetery and Crematorium 2.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Catherine_Eddowes_grave_marker_at_City_of_London_Cemetery_and_Crematorium_2.jpg",
+   "urheber": "Acabashi",
+   "lizenz": "CC BY-SA 4.0",
+   "datum": "3.5.2020",
+   "motiv": "Grabplatte Catherine Eddowes",
+   "credit": "Bild: Acabashi, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R9",
+   "beats": [
+    50
+   ],
+   "szenen": [
+    "jagd: buero brief 3d"
+   ],
+   "datei": "DearBossletterJacktheRipper.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:DearBossletterJacktheRipper.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD-old, PD-US)",
+   "datum": "25.9.1888",
+   "motiv": "„Dear Boss“, Seite 1 (MEPO 3/142)",
+   "credit": "Bild: Urheber unbekannt, 25.9.1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Beim Satz „Dear Boss“. Text nicht vorlesen."
+  },
+  {
+   "nr": "R10",
+   "beats": [
+    51
+   ],
+   "szenen": [
+    "jagd: buero lesen 3d"
+   ],
+   "datei": "Dear Boss pt2.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Dear_Boss_pt2.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD-old)",
+   "datum": "25.9.1888",
+   "motiv": "„Dear Boss“, Seite 2 mit Unterschrift und DAGONET-Zeile (Zeilenende abgeschnitten)",
+   "credit": "Bild: Urheber unbekannt, 25.9.1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Nur Unterschrift zeigen, am Zeilenende abgeschnitten."
+  },
+  {
+   "nr": "R11",
+   "beats": [
+    52
+   ],
+   "szenen": [
+    "jagd: buero stapel 3d"
+   ],
+   "datei": "Saucy jacky back.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Saucy_jacky_back.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD-old, PD-US)",
+   "datum": "1.10.1888",
+   "motiv": "„Saucy Jacky“, Rückseite",
+   "credit": "Bild: Urheber unbekannt, 1.10.1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R12",
+   "beats": [
+    52
+   ],
+   "szenen": [
+    "jagd: buero stapel 3d"
+   ],
+   "datei": "FromHellLetter.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:FromHellLetter.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (Crown copyright erloschen)",
+   "datum": "Oktober 1888",
+   "motiv": "„From Hell“ (Text drastisch, nur Kopfzeile zeigen)",
+   "credit": "Bild: Urheber unbekannt, Oktober 1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": "NUR die Kopfzeile „From hell“ zeigen, der übrige Text ist drastisch."
+  },
+  {
+   "nr": "R13",
+   "beats": [
+    46
+   ],
+   "szenen": [
+    "jagd: gasse tuer 3d"
+   ],
+   "datei": "Police Notice to the Occupier (Whitechapel murders), 30th September 1888.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Police_Notice_to_the_Occupier_(Whitechapel_murders),_30th_September_1888.jpg",
+   "urheber": "Metropolitan Police",
+   "lizenz": "gemeinfrei (PD-old-70)",
+   "datum": "30.9.1888",
+   "motiv": "Handzettel der Polizei an die Haushalte",
+   "credit": "Bild: Metropolitan Police, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Handzettel, passt genau zum Satz."
+  },
+  {
+   "nr": "R14",
+   "beats": [
+    37
+   ],
+   "szenen": [
+    "schrift: wand schrift 3d"
+   ],
+   "datei": "The Juwes are the men that Will not be Blamed for nothing.JPG",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Juwes_are_the_men_that_Will_not_be_Blamed_for_nothing.JPG",
+   "urheber": "Polizei",
+   "lizenz": "gemeinfrei (PD-old-70)",
+   "datum": "1888",
+   "motiv": "Abschrift der Goulston-Street-Schrift aus Warrens Bericht",
+   "credit": "Bild: Polizei, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Klein (unter 600 px): als Einblendung. Zeigt nur EINE der überlieferten Fassungen, das dazuschreiben. Enthält antijüdische Aussage, sachlich einordnen."
+  },
+  {
+   "nr": "R15",
+   "beats": [
+    38
+   ],
+   "szenen": [
+    "schrift: wand schwamm 3d"
+   ],
+   "datei": "The Illustrated Police News - 20 October 1888 - Sir Charles Warren viewing handwriting on wall.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Illustrated_Police_News_-_20_October_1888_-_Sir_Charles_Warren_viewing_handwriting_on_wall.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD UK, PD-US)",
+   "datum": "20.10.1888",
+   "motiv": "Warren vor der Wandschrift (Illustrated Police News)",
+   "credit": "Bild: Urheber unbekannt, 20.10.1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Klein: als Einblendung."
+  },
+  {
+   "nr": "R16",
+   "beats": [
+    38
+   ],
+   "szenen": [
+    "schrift: wand schwamm 3d"
+   ],
+   "datei": "Charles Warren, Vanity Fair, 1886-02-06.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Charles_Warren,_Vanity_Fair,_1886-02-06.jpg",
+   "urheber": "Carlo Pellegrini („Ape“)",
+   "lizenz": "gemeinfrei (PD-old-100)",
+   "datum": "6.2.1886",
+   "motiv": "Sir Charles Warren, Vanity Fair (hohe Auflösung)",
+   "credit": "Bild: Carlo Pellegrini („Ape“), gemeinfrei, Wikimedia Commons",
+   "hinweis": "Porträt zu „Polizeichef Charles Warren“."
+  },
+  {
+   "nr": "R17",
+   "beats": [
+    45,
+    70
+   ],
+   "szenen": [
+    "jagd: buero karte 3d",
+    "fazit:  zitat"
+   ],
+   "datei": "Frederick Abberline.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Frederick_Abberline.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD UK, PD-US)",
+   "datum": "7.1.1888",
+   "motiv": "Frederick Abberline, Zeitschrift *Toby*",
+   "credit": "Bild: Urheber unbekannt, 7.1.1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Porträt Abberline."
+  },
+  {
+   "nr": "R18",
+   "beats": [
+    46,
+    58
+   ],
+   "szenen": [
+    "jagd: gasse tuer 3d",
+    "verdacht: gasse streife 3d"
+   ],
+   "datei": "The Illustrated London News - September 22nd, 1888 - Sketches with the Police at the East End.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Illustrated_London_News_-_September_22nd,_1888_-_Sketches_with_the_Police_at_the_East_End.jpg",
+   "urheber": "H. C. Seppings Wright",
+   "lizenz": "gemeinfrei (PD-old-80, PD-US)",
+   "datum": "22.9.1888",
+   "motiv": "Polizeiskizzen aus dem East End (Illustrated London News)",
+   "credit": "Bild: H. C. Seppings Wright, gemeinfrei, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R19",
+   "beats": [
+    47
+   ],
+   "szenen": [
+    "jagd: gasse buerger 3d"
+   ],
+   "datei": "Vigilancecommittee.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Vigilancecommittee.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD UK, PD-US)",
+   "datum": "27.10.1888",
+   "motiv": "Vigilance Committee (Illustrated Police News)",
+   "credit": "Bild: Urheber unbekannt, 27.10.1888, gemeinfrei, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R20",
+   "beats": [
+    54
+   ],
+   "szenen": [
+    "raetsel:  liste"
+   ],
+   "datei": "Blind-man's buff - Punch (22 September 1888), 139 - BL.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Blind-man's_buff_-_Punch_(22_September_1888),_139_-_BL.jpg",
+   "urheber": "John Tenniel / British Library",
+   "lizenz": "CC0 1.0",
+   "datum": "22.9.1888",
+   "motiv": "„Blind-man's buff“, Punch-Karikatur zur Polizei",
+   "credit": "Bild: John Tenniel / British Library, CC0 1.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "R21",
+   "beats": [
+    55
+   ],
+   "szenen": [
+    "raetsel: gasse nebel 3d"
+   ],
+   "datei": "John Tenniel - Punch - The Nemesis of Neglect.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:John_Tenniel_-_Punch_-_The_Nemesis_of_Neglect.jpg",
+   "urheber": "John Tenniel",
+   "lizenz": "gemeinfrei (PD-old-100, PD-US)",
+   "datum": "29.9.1888",
+   "motiv": "„The Nemesis of Neglect“, Punch",
+   "credit": "Bild: John Tenniel, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Karikatur zum Mythos; vor dem Einbau ansehen."
+  },
+  {
+   "nr": "R22",
+   "beats": [
+    59,
+    60
+   ],
+   "szenen": [
+    "verdacht:  waage",
+    "verdacht:  waage"
+   ],
+   "datei": "Macnaghten memorandum.JPG",
+   "seite": "https://commons.wikimedia.org/wiki/File:Macnaghten_memorandum.JPG",
+   "urheber": "Melville Macnaghten",
+   "lizenz": "gemeinfrei (PD-old-70, PD-US)",
+   "datum": "1894",
+   "motiv": "Macnaghten-Vermerk, Seite mit „Kosminski“",
+   "credit": "Bild: Melville Macnaghten, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Klein: als Einblendung. Seite nennt Kosminski; „nur Vermutung“ muss sichtbar bleiben."
+  },
+  {
+   "nr": "R23",
+   "beats": [
+    42,
+    71
+   ],
+   "szenen": [
+    "kelly: gasse fenster 3d",
+    "fazit: kent hinten 3d"
+   ],
+   "datei": "The Ten Bells.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Ten_Bells.jpg",
+   "urheber": "Mlanni98",
+   "lizenz": "CC BY-SA 4.0",
+   "datum": "23.5.2018",
+   "motiv": "Pub „The Ten Bells“ heute",
+   "credit": "Bild: Mlanni98, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": "Heutiges Foto, Jahr 2018 einblenden."
+  }
+ ]
+}

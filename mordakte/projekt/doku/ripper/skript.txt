@@ -1,0 +1,146 @@
+## cold | - | c
+@3d {"f":"hof","m":"einfahrt","o":"nach Aussagen nachgestellt","l":"LONDON, 30. SEPTEMBER 1888, GEGEN 1 UHR","amb":"nacht","snd":[["schritte_kies",0.5,0.25]]}
+[hushed, tense] London, im Herbst achtzehnhundertachtundachtzig. Gegen ein Uhr nachts lenkt ein Mann sein Pony durch ein dunkles Tor in der Berner Street.
+@3d {"f":"hof","m":"pony","o":"nach Aussagen nachgestellt","amb":"nacht","snd":[["heart",3.4,0.25,6]]}
+[urgent whisper] Plötzlich SCHEUT das Tier. Es weicht zur Seite aus … Da liegt etwas im Dunkeln.
+@3d {"f":"wache","m":"gruss","o":"nachgestellt","l":"ZUR SELBEN ZEIT, WACHE BISHOPSGATE","amb":"raum","snd":[["door",0.4,0.3]]}
+[warm] Etwa zur selben Minute lässt die Polizei auf einer Wache eine Frau nach Hause gehen. Sie dreht sich noch einmal um und grüßt fröhlich.
+@3d {"f":"gasse","m":"weg","n":"v2","h":1,"n0":5,"o":"nachgestellt","amb":"nacht"}
+[quietly, sad] Keine Stunde später … findet man auch SIE.
+@title {"d":6.5,"a":"JACK THE RIPPER","b":"Fünf Frauen und ein erfundener Name","c":"London, Herbst 1888","bg":["mitre","leer",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Aussagen und Berichten von 1888.","Gesichter sind frei erfunden.","Verurteilt wurde nie jemand."]}
+[calm, serious] Ein ^Hinweis: Die Szenen sind nachgestellt, nach ^Aussagen und Berichten von damals. Die ^Gesichter sind erfunden. [firm] Und ^verurteilt wurde NIE jemand.
+@3d {"f":"labor","m":"tuch","o":"Symbolszene","l":"HEUTE","amb":"raum"}
+[curious] Trotzdem liest man oft: Der Fall ist GELÖST, durch die DNA auf einem alten Schal. [mysterious] Was daran stimmt, erzähle ich dir am Ende. Zuerst geht es um die, die fast immer vergessen werden.
+## frauen | Fünf Frauen | b
+@3d {"f":"markt","m":"gang","o":"nachgestellt","l":"WHITECHAPEL, 1888","amb":"nacht"}
+[calm] Whitechapel, im armen Osten von London. Tagsüber Markt und Gedränge. Und abends die Frage, wo man schläft.
+@zahl {"n":"8.500","t":"Menschen schliefen hier jede Nacht in einer Massenunterkunft","u":"233 solcher Häuser zählte man in Whitechapel","bg":["kueche","feuer",{}]}
+[serious] Rund ^achttausendfünfhundert Menschen schlafen in billigen Unterkünften. Ein Bett kostet vier Pence. Wer die nicht hat, steht auf der STRASSE.
+@zitat {"t":"a quiet woman","u":"„eine ruhige Frau“, Emily Holland über Polly Nichols","bg":["gasse","polly",{}]}
+[warm] Mary Ann Nichols, genannt Polly, dreiundvierzig. Eine ^ruhige Frau, sagt eine Freundin. Im Frühling hat sie endlich eine Stelle als Dienstmädchen und schreibt es stolz ihrem Vater. [sad, slower] Im Sommer ist die Stelle wieder weg.
+@3d {"f":"markt","m":"annie","o":"nachgestellt","amb":"nacht"}
+[gentle] Annie Chapman, siebenundvierzig, verkauft Blumen und Häkelarbeiten. Eine Tochter ist gestorben, die Ehe zerbrochen, und seit auch der Mann tot ist, fehlt das Geld. [sad] In diesem September ist sie schwer krank.
+@3d {"f":"kueche","m":"kaffee","o":"nachgestellt","amb":"raum"}
+[warm] Elizabeth Stride, vierundvierzig, stammt aus der Nähe von Göteborg in Schweden. In London hatte sie mit ihrem Mann einmal ein kleines KAFFEEHAUS. Jetzt wohnt sie in einer Unterkunft und putzt Zimmer.
+@3d {"f":"kent","m":"weg","o":"nachgestellt","l":"HOPFENFELDER IN KENT, SEPTEMBER 1888","amb":"wind"}
+[bright, warm] Catherine Eddowes, sechsundvierzig, ist fröhlich und singt gern. Mit ihrem Partner hilft sie im September bei der Hopfenernte in Kent. [softly] Dann kommen sie zurück … fast ohne Geld.
+@words {"t":["Ihren Namen","kennen Millionen."],"bg":["gasse","fenster",{}]}
+[quietly] Und Mary Jane Kelly, etwa fünfundzwanzig. Ihren Namen kennen Millionen. [mysterious] Ob es ihr RICHTIGER war, wissen wir nicht.
+@gegen {"t":"Was man über sie schrieb","h":["DIE LEGENDE","WAS BELEGT IST"],"a":"„Alle fünf waren Prostituierte“","b":"Polly und Annie fehlten ein paar Pence für ein Bett","bg":["markt","luft",{}]}
+[firm] ^Zeitungen und Polizei machten aus allen fünf Prostituierte. So pauschal ist das nicht belegt, darüber streiten Forscher bis heute. [sad] ^Belegt ist: Polly und Annie fehlten in ihrer letzten Nacht ein paar Pence … für ein BETT.
+===
+## naechte | Die letzten Stunden | c
+@3d {"f":"kueche","m":"polly","o":"nachgestellt","l":"31. AUGUST 1888, NACH 1 UHR","amb":"raum"}
+[gentle] Der einunddreißigste August. Polly muss die Unterkunft verlassen, ihr fehlen die vier Pence. [amused, warm] Sie lacht und zeigt auf ihre neue schwarze Haube. Das Geld habe sie bald zusammen.
+@3d {"f":"gasse","m":"holland","o":"nachgestellt","l":"2:30 UHR","amb":"nacht","snd":[["kirchenglocke",0.5,0.35]]}
+[quietly] Um halb drei trifft sie ihre Freundin Emily Holland. Die Kirchturmuhr schlägt gerade. Polly erzählt, sie habe ihr Bettgeld heute schon DREIMAL gehabt und wieder ausgegeben. [sad, slower] Dann geht sie allein weiter.
+@3d {"f":"gasse","m":"fuhrmann","h":3,"n0":40,"o":"nachgestellt","l":"BUCK'S ROW, GEGEN 3:40 UHR","amb":"nacht","snd":[["heart",5,0.25,7]]}
+[tense] Gut eine Stunde danach geht der Fuhrmann Charles Cross zur Arbeit. Vor einem Stalltor sieht er etwas liegen … und bleibt stehen. [grave] Polly wurde getötet.
+@3d {"f":"kueche","m":"annie","o":"nachgestellt","l":"8. SEPTEMBER 1888, NACH 1:30 UHR","amb":"raum"}
+[gentle] Acht Tage später isst Annie in einer anderen Küche noch eine Kartoffel. Auch ihr fehlt das Geld. Sie bittet, ihr Bett FREIZUHALTEN. Sie sei gleich zurück.
+@3d {"f":"markt","m":"morgen","o":"nachgestellt","l":"GEGEN 6 UHR","amb":"nacht"}
+[sad] Gegen sechs Uhr früh findet ein Hausbewohner sie in einem Hinterhof der Hanbury Street.
+@zeit {"t":"Wann starb Annie?","i":[["vor 4:30","sagt der Arzt"],["5:15 bis 5:30","hört ein Nachbar etwas am Zaun"],["gegen 5:30","will eine Zeugin sie gesehen haben"]],"bg":["gasse","leer",{}]}
+[curious] Wann sie starb, ist umstritten. Der ^Arzt meint: spätestens gegen halb fünf. Ein ^Nachbar hört irgendwann zwischen Viertel nach fünf und halb sechs etwas am Zaun. Und eine ^Zeugin will sie um halb sechs noch lebend gesehen haben.
+@karte {"k":"k_white","q":"EIGENE SCHEMATISCHE KARTE, LAGE UNGEFÄHR","von":[-0.0694,51.5168,1.05],"bis":[-0.0668,51.5180,1.28],"pk":[[-0.0606,51.5199,"Buck's Row, 31.8.",0,1],[-0.0728,51.5204,"Hanbury Street, 8.9.",0,1]]}
+[tense] Zwei Frauen in acht Tagen, das ganze Viertel hat ANGST. Und dann kommt die Nacht, in der es zweimal passiert.
+===
+## doppelnacht | Eine Nacht, zwei Orte | c
+@3d {"f":"hof","m":"smith","o":"nach Aussage von PC Smith","l":"30. SEPTEMBER 1888, GEGEN 0:30 UHR","amb":"nacht"}
+[quietly] Der dreißigste September. Der Regen hat aufgehört, die Straßen glänzen noch. Gegen halb eins sieht ein Polizist Elizabeth in der Berner Street. An ihrer Jacke steckt eine rote Rose. Neben ihr steht ein Mann.
+@3d {"f":"hof","m":"streichholz","o":"nachgestellt","l":"GEGEN 1 UHR","amb":"nacht","snd":[["fire",4.4,0.25]]}
+[urgent whisper] Eine halbe Stunde später scheut das Pony. Louis Diemschütz, der Mann auf dem Wagen, zündet ein Streichholz an … [sad] und sieht sie.
+@3d {"f":"hof","m":"rennen","o":"nachgestellt","amb":"nacht","snd":[["schritte_kies",0.2,0.4]]}
+[breathless] Männer rennen los und rufen nach der POLIZEI. Doch Elizabeth ist tot.
+@3d {"f":"wache","m":"zelle","o":"nachgestellt","l":"WACHE BISHOPSGATE, 0:55 UHR","amb":"raum","snd":[["tuer_knarrt",0.9,0.35]]}
+[calm] Zur selben Zeit in Bishopsgate. Constable George Hutt schließt eine Zelle auf. Catherine war am Abend betrunken aufgegriffen worden, und jetzt ist sie wieder nüchtern.
+@zitat {"t":"Good night, old cock.","u":"Catherine Eddowes zu Constable Hutt, gegen 1 Uhr","bg":["wache","pult",{}]}
+[warm, smiling] ^Gute Nacht, alter Knabe, sagt sie zum Abschied. [softly] Wo sie in der nächsten halben Stunde ist, weiß niemand.
+@3d {"f":"mitre","m":"runde","o":"nachgestellt","l":"MITRE SQUARE, 1:30 UHR","amb":"nacht","snd":[["schritte_kies",0.4,0.25]]}
+[hushed] Halb zwei. Constable Edward Watkins geht seine Runde über den Mitre Square. Seine Laterne wandert über die Mauern. [whispers] Der Platz ist LEER.
+@3d {"f":"gasse","m":"drei","h":1,"n0":35,"o":"nach Aussage von Joseph Lawende","l":"GEGEN 1:35 UHR","amb":"nacht"}
+[tense] Fünf Minuten danach gehen drei Männer an einem Durchgang zum Platz vorbei. Dort steht eine Frau mit einem Mann. Vielleicht ist es Catherine. Ihr Gesicht sah der Zeuge nicht.
+@3d {"f":"mitre","m":"halt","o":"nachgestellt","l":"1:44 UHR","amb":"nacht","snd":[["heart",4,0.3,7]]}
+[whispers] Vierzehn Minuten nach seiner letzten Runde kommt Watkins zurück. Sein Licht gleitet in die dunkelste Ecke … und BLEIBT dort stehen.
+@3d {"f":"mitre","m":"pfiff","o":"nachgestellt","amb":"nacht"}
+[urgent] Er selbst hat keine Pfeife. Er holt den Nachtwächter aus dem Lagerhaus nebenan, und der pfeift um HILFE.
+@karte {"k":"k_white","q":"EIGENE SCHEMATISCHE KARTE, LAGE UNGEFÄHR","von":[-0.0700,51.5145,1.45],"bis":[-0.0706,51.5143,1.7],"pk":[[-0.0657,51.5137,"Berner Street, gegen 1:00"],[-0.078,51.5138,"Mitre Square, 1:44",0,1]],"weg":[[[-0.0657,51.5137],[-0.0660,51.5147],[-0.0714,51.5157],[-0.0742,51.5145],[-0.0757,51.5139],[-0.0777,51.5143],[-0.078,51.5138]]]}
+[sad, slower] Rund zwölf Minuten Fußweg liegen zwischen den beiden Orten. Zwei Frauen, getötet in EINER Nacht.
+===
+## schrift | Die Schrift an der Wand | d
+@3d {"f":"wand","m":"fund","o":"nachgestellt","l":"GOULSTON STREET, GEGEN 2:55 UHR","amb":"nacht"}
+[mysterious] Kurz vor drei leuchtet ein Constable in einen Hauseingang. Dort liegt ein Stück von Catherines Schürze. Und darüber … steht etwas mit KREIDE an der Wand.
+@3d {"f":"wand","m":"schrift","o":"Schrift absichtlich unleserlich","amb":"nacht"}
+[curious] Die Polizisten schreiben den Satz verschieden ab. Sinngemäß ging es um Juden und um Schuld. Ob das der Täter schrieb, ist völlig offen.
+@3d {"f":"wand","m":"schwamm","o":"nachgestellt","l":"GEGEN MORGEN","amb":"nacht"}
+[tense] Polizeichef Charles Warren fürchtet, dass die Menge auf jüdische Nachbarn losgeht. Er lässt die Schrift ABWISCHEN, ohne ein einziges Foto.
+@frage {"t":"Hättest du sie abwischen lassen?","u":"Schreib es jetzt in die Kommentare"}
+[curious] Jetzt bist du dran: ^Hättest du das auch getan, um Menschen zu schützen? Oder die Spur gesichert? ^Schreib es mir gern jetzt schon.
+## kelly | Miller's Court | d
+@3d {"f":"gasse","m":"regen","h":1,"n0":0,"o":"nachgestellt","l":"9. NOVEMBER 1888, GEGEN 1 UHR","amb":"nacht"}
+[quietly] Fast sechs Wochen bleibt es still. In der Nacht zum neunten November regnet es. Eine Nachbarin hört Mary Jane Kelly in ihrem Zimmer SINGEN, ein altes Lied über ein Veilchen.
+@3d {"f":"gasse","m":"fenster","o":"nachgestellt","l":"MILLER'S COURT 13","amb":"nacht"}
+[whispers] Gegen vier Uhr hören zwei Frauen einen Ruf. Niemand reagiert, solche Rufe gibt es hier oft. [sad, slower] Am Vormittag soll jemand die Miete holen. Er findet Mary Jane tot.
+@3d {"f":"markt","m":"trauer","o":"nachgestellt","l":"NOVEMBER 1888","amb":"nacht","snd":[["kirchenglocke",0.3,0.3]]}
+[soft, sad] Zu ihrer Beerdigung kommen Tausende. Von ihrer Familie kommt NIEMAND.
+===
+## jagd | Die Jagd | b
+@3d {"f":"buero","m":"karte","o":"nachgestellt","l":"HERBST 1888","amb":"raum"}
+[determined] Vor Ort führt Inspector Frederick Abberline die Detektive. Er kennt das Viertel seit vielen Jahren.
+@3d {"f":"gasse","m":"tuer","o":"nachgestellt","amb":"nacht","snd":[["papier",1.2,0.3]]}
+[serious] Die Polizei verteilt nach eigenen Angaben achtzigtausend Handzettel, befragt rund zweitausend Menschen und überprüft mehr als dreihundert.
+@3d {"f":"gasse","m":"buerger","o":"nachgestellt","amb":"nacht","snd":[["schritte_kies",0.3,0.35]]}
+[tense] Bürger bezahlen eigene Streifen, die NACHTS durch die Straßen laufen, mit Pfeife und Stock.
+@liste {"t":"Was der Polizei 1888 fehlte","i":["Fingerabdrücke: Scotland Yard erst ab 1901","DNA: fast hundert Jahre später","Fotos vom Tatort: kaum üblich"],"bg":["gasse","leer",{}]}
+[firm] Man muss fair sein: ^Fingerabdrücke nutzt Scotland Yard erst ab neunzehnhunderteins. ^DNA kommt fast hundert Jahre später. Und ^Fotos vom Tatort sind kaum üblich.
+@3d {"f":"markt","m":"zeitung","o":"nachgestellt","amb":"nacht","snd":[["papier",0.8,0.3]]}
+[energetic] Die Zeitungen haben jeden Tag eine neue GESCHICHTE. Und Ende September bekommt eine Nachrichtenagentur einen Brief in roter Tinte.
+@3d {"f":"buero","m":"brief","o":"nachgestellt, Text unleserlich","amb":"raum","snd":[["papier",0.4,0.3]]}
+[ominous] „Lieber Chef“ steht darüber, auf Englisch „Dear Boss“. Und darunter ein Name, den vorher niemand kannte: JACK THE RIPPER.
+@3d {"f":"buero","m":"lesen","n":"v5b","o":"nachgestellt","amb":"raum"}
+[serious] Geschrieben hat ihn vermutlich ein Journalist, bewiesen ist das nicht. [firm] Vielleicht hat also gar nicht der Mörder diesen Namen erfunden … sondern die PRESSE.
+@3d {"f":"buero","m":"stapel","o":"nachgestellt","amb":"raum","snd":[["papier",0.6,0.3],["papier",4,0.3]]}
+[calm] Hunderte Briefe folgen. Einem, überschrieben mit „Aus der Hölle“, liegt ein Stück Niere bei. Ob es ein grausamer Streich war, konnte nie geklärt werden.
+===
+## raetsel | Was nicht zusammenpasst | d
+@liste {"t":"Was nicht zusammenpasst","i":["Nur vierzehn Minuten am Mitre Square","Das Stück Schürze: um 2:20 nicht gesehen","Elizabeth Stride: derselbe Täter?"],"bg":["mitre","allein",{}]}
+[curious] Vieles bleibt rätselhaft. ^Vierzehn Minuten zwischen zwei Streifen sind sehr knapp. Das Stück ^Schürze will der Constable um zwanzig nach zwei noch nicht gesehen haben. Und bei ^Elizabeth ist unsicher, ob es derselbe Täter war.
+@3d {"f":"gasse","m":"nebel","o":"erst der Mythos, dann die Akte","amb":"nacht"}
+[mysterious] Und dann das Bild, das wir alle im Kopf haben: ein Herr mit Zylinder und Umhang, im dichten Nebel. [firm] Aber in KEINER dieser Nächte ist Nebel belegt. Und Zeugen sprachen meist von einer einfachen Schirmmütze oder einem Filzhut.
+@summary {"a":"DAS WISSEN WIR","at":"Wo und wann sie gefunden wurden","b":"DAS WISSEN WIR NICHT","bt":"Wem sie begegneten und ob es immer derselbe war","bg":["gasse","leer",{}]}
+[calm] ^Wir wissen, wo und wann die Frauen gefunden wurden. Und dass nie jemand verurteilt wurde. ^Wir wissen nicht, wem sie begegneten, und nicht einmal sicher, ob es immer derselbe war.
+## verdacht | Die Verdächtigen | c
+@3d {"f":"gasse","m":"streife","o":"nachgestellt","amb":"nacht","snd":[["schritte_kies",0.4,0.25]]}
+[serious] Viele Namen wurden genannt, angeklagt wurde nie jemand. Alles, was jetzt kommt, ist VERMUTUNG.
+@waage {"n":"NUR VERMUTUNG","t":"Aaron Kosminski","pro":["Name in Polizeinotizen","wohnte in der Gegend"],"con":["Notizen passen nur teilweise","galt als harmlos"]}
+[curious] Aaron Kosminski, Friseur. Dafür: Sein ^Nachname steht in Notizen hoher Polizisten, und er ^wohnte in der Gegend. [firm] Dagegen: ^Manches passt nicht. In den Notizen heißt es, er sei bald gestorben, aber er lebte bis neunzehnhundertneunzehn. In der Anstalt galt er als ^harmlos. Beim Schal kommt er wieder vor.
+@waage {"n":"NUR VERMUTUNG","t":"Montague Druitt","pro":["1894 in einem Polizeivermerk"],"con":["Fehler bei Alter und Beruf","spielte am 8. September Cricket"]}
+[calm] Montague Druitt, Anwalt. Dafür: Ein hoher Beamter ^nannte ihn später in einem Vermerk. [firm] Dagegen: Der macht ihn ^fälschlich zum Arzt. Und wenige Stunden nach dem Mord an Annie stand Druitt auf dem ^Cricketplatz.
+@waage {"n":"NUR VERMUTUNG","t":"Charles Cross","pro":["fand Polly Nichols","hieß eigentlich Lechmere"],"con":["meldete den Fund selbst"]}
+[mysterious] Auch der Fuhrmann Charles Cross wird heute verdächtigt. Dafür: Er ^fand Polly und hieß eigentlich ^Lechmere. [firm] Dagegen: Er ^meldete den Fund selbst, und Cross war der Name seines Stiefvaters.
+@gegen {"t":"George Chapman, nur Vermutung","h":["DAFÜR","DAGEGEN"],"a":"Abberlines Favorit, 1903 als Giftmörder verurteilt","b":"Gift ist eine völlig andere Methode","bg":["gasse","leer",{}]}
+[serious] Und George Chapman, mit Annie nicht verwandt. ^Dafür: Neunzehnhundertdrei wurde er wegen eines Giftmords verurteilt, zwei weitere werden ihm zugeschrieben. Und Abberline verdächtigte ihn. ^Dagegen: Gift ist eine völlig andere Methode.
+@words {"t":["Und das Königshaus?","Ein Mythos."],"bg":["markt","gang",{}]}
+[amused, dry] Und die Verschwörung im Königshaus? Ein Mythos. Der Mann, von dem die Geschichte stammt, nannte sie neunzehnhundertachtundsiebzig selbst einen SCHWINDEL.
+===
+## neu | Gelöst durch DNA? | d
+@3d {"f":"labor","m":"tuch","v":1,"o":"Symbolszene, nicht das echte Tuch","l":"DER SCHAL","amb":"raum"}
+[tense] Und jetzt zum Schal. Er soll Catherine gehört haben. Zweitausendneunzehn erscheint dazu eine Studie, und die Spur führt angeblich zu Kosminski.
+@3d {"f":"labor","m":"kurve","o":"Symbolszene","amb":"raum"}
+[curious] Das klingt nach einem BEWEIS. Aber untersucht wurde eine Art von DNA, die sehr viele Menschen gemeinsam haben. Sie kann jemanden ausschließen, aber nicht überführen.
+@gegen {"t":"Der Schal","h":["DAS WIRD BEHAUPTET","DAS SPRICHT DAGEGEN"],"a":"Er lag am Mitre Square","b":"Er fehlt in der Liste ihrer Sachen","bg":["labor","tuch",{}]}
+[firm] Dass er am ^Mitre Square lag, ist nicht belegt. In der Liste ihrer Sachen ^fehlt er. [serious] Und zweitausendvierundzwanzig warnte die Fachzeitschrift selbst: Die Bedenken gegen die Ergebnisse ließen sich nicht ausräumen.
+@words {"t":["Neue Untersuchung?","Stand: Dezember 2026"],"bg":["buero","ende",{}]}
+[calm] Stand Dezember zweitausendsechsundzwanzig: Nachfahren fordern seit zweitausendfünfundzwanzig eine neue gerichtliche Untersuchung, ein früherer Generalstaatsanwalt lehnte ab. Eine neue Entscheidung ist mir nicht bekannt.
+## fazit | Was bleibt | b
+@zitat {"t":"… really no wiser on the subject than it was fifteen years ago.","u":"Frederick Abberline, Pall Mall Gazette, 31. März 1903","bg":["buero","ende",{}]}
+[calm] Scotland Yard sei ^kein bisschen klüger als vor fünfzehn Jahren, sagte Abberline neunzehnhundertdrei.
+@3d {"f":"kent","m":"hinten","o":"nachgestellt","amb":"wind"}
+[warm, slowly] Der Name Jack ist wohl erfunden. Echt waren diese fünf: Polly. Annie. Elizabeth. Catherine. Mary Jane.
+@frage {"t":"Ein Täter oder mehrere?","u":"Schreib es in die Kommentare"}
+[curious] War es ^einer, oder waren es mehrere? ^Schreib es mir.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["gasse","leer",{}]}
+[calm] Wenn du Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["gasse","leer",{}]}

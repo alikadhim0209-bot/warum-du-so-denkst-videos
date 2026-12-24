@@ -1,0 +1,74 @@
+{
+ "3": "luft",
+ "6": "krankenwagen",
+ "7": "krankenwagen",
+ "8": "luft",
+ "9": {
+  "s": "foto",
+  "p": {
+   "f": "krankenwagen",
+   "c": "Krankenwagen in Gaza",
+   "c2": "Symbolbild von 2012 · Foto: Gigi Ibrahim, CC BY 2.0",
+   "zz": 0.1
+  }
+ },
+ "10": "luft",
+ "15": "luft",
+ "17": "krankenwagen",
+ "18": "luft",
+ "20": "luft",
+ "22": [
+  "luft",
+  "krankenwagen"
+ ],
+ "23": "luft",
+ "24": "krankenwagen",
+ "25": "krankenwagen",
+ "26": "luft",
+ "27": "luft",
+ "28": "krankenwagen",
+ "29": "luft",
+ "30": "luft",
+ "32": "luft",
+ "34": "krankenwagen",
+ "35": "krankenwagen",
+ "36": [
+  "luft",
+  "krankenwagen"
+ ],
+ "37": "luft",
+ "39": "krankenwagen",
+ "11": {
+  "s": "karte",
+  "p": {
+   "k": "k_gaza",
+   "von": [
+    34.36,
+    31.36,
+    1.15
+   ],
+   "bis": [
+    34.262,
+    31.305,
+    2.6
+   ],
+   "pk": [
+    [
+     34.4667,
+     31.5017,
+     "Gaza-Stadt"
+    ],
+    [
+     34.2435,
+     31.2968,
+     "Tel al-Sultan, Rafah (ungefähr)",
+     0,
+     1
+    ]
+   ],
+   "z": [
+    12.15
+   ]
+  }
+ }
+}

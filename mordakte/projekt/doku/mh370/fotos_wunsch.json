@@ -1,0 +1,341 @@
+{
+ "hinweis": "Nichts heruntergeladen. Beat-Nummern = Index in plan.json (T), Stand 24.12.2026; nach Änderungen am Skript neu prüfen.",
+ "kapitel_ohne_foto": "Theorien (49-58): kein passendes freies Foto außer Wiederholung von B6/B17.",
+ "fotos": [
+  {
+   "nr": "B1",
+   "beats": [
+    2,
+    7
+   ],
+   "datei": "Malaysia_Airlines_B777-200ER(9M-MRO)_(3780278171).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Malaysia_Airlines_B777-200ER(9M-MRO)_(3780278171).jpg",
+   "urheber": "Kentaro Iemoto",
+   "lizenz": "CC BY-SA 2.0",
+   "motiv": "Die echte 9M-MRO, Tokio-Narita, 2.8.2009",
+   "credit": "Foto: Kentaro Iemoto, CC BY-SA 2.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B2",
+   "beats": [
+    5,
+    16
+   ],
+   "datei": "9M-MRO_Boeing_777_Malaysia_Airlines_October_2013.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:9M-MRO_Boeing_777_Malaysia_Airlines_October_2013.jpg",
+   "urheber": "Paul Rowbotham",
+   "lizenz": "CC BY-SA 2.0",
+   "motiv": "Die echte 9M-MRO, Start in Los Angeles, 28.10.2013",
+   "credit": "Foto: Paul Rowbotham, CC BY-SA 2.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B3",
+   "beats": [
+    17,
+    22
+   ],
+   "datei": "Boeing_777-200ER_Malaysia_AL_(MAS)_9M-MRO_-_MSN_28420_404_(9272090094).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Boeing_777-200ER_Malaysia_AL_(MAS)_9M-MRO_-_MSN_28420_404_(9272090094).jpg",
+   "urheber": "Laurent Errera",
+   "lizenz": "CC BY-SA 2.0",
+   "motiv": "Die echte 9M-MRO, Start in Paris, 26.12.2011",
+   "credit": "Foto: Laurent Errera, CC BY-SA 2.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B4",
+   "beats": [
+    8,
+    14
+   ],
+   "datei": "Inside_KUL_Airport_Satellite_Terminal,_July_2014_(1).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Inside_KUL_Airport_Satellite_Terminal,_July_2014_(1).jpg",
+   "urheber": "Sunnya343",
+   "lizenz": "CC BY-SA 4.0",
+   "motiv": "Satellitenterminal des Flughafens Kuala Lumpur, 4.7.2014",
+   "credit": "Foto: Sunnya343, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B5",
+   "beats": [
+    18,
+    19
+   ],
+   "datei": "9M-MRO_Business_Class.png",
+   "seite": "https://commons.wikimedia.org/wiki/File:9M-MRO_Business_Class.png",
+   "urheber": "ÄM.203",
+   "lizenz": "CC0 1.0",
+   "motiv": "Echte Business-Class-Sitze der 9M-MRO, 24.2.2010",
+   "credit": "Foto: ÄM.203, CC0 1.0, Wikimedia Commons",
+   "hinweis": "klein: 872×581"
+  },
+  {
+   "nr": "B6",
+   "beats": [
+    12,
+    43
+   ],
+   "datei": "Boeing_777-200ER_cockpit.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Boeing_777-200ER_cockpit.jpg",
+   "urheber": "Bill Abbott",
+   "lizenz": "CC BY-SA 2.0",
+   "motiv": "Cockpit einer Boeing 777-200ER, 23.2.2008",
+   "credit": "Foto: Bill Abbott, CC BY-SA 2.0, Wikimedia Commons",
+   "hinweis": "Im Bild dazuschreiben: Vergleichsbild, nicht MH370"
+  },
+  {
+   "nr": "B7",
+   "beats": [
+    30,
+    31
+   ],
+   "datei": "P-3C_of_VP-46_and_P-8A_of_VP-16_at_Kuala_Lumpur_in_March_2014.JPG",
+   "seite": "https://commons.wikimedia.org/wiki/File:P-3C_of_VP-46_and_P-8A_of_VP-16_at_Kuala_Lumpur_in_March_2014.JPG",
+   "urheber": "MC2 Eric A. Pastor, U.S. Navy",
+   "lizenz": "gemeinfrei (US-Bundeswerk)",
+   "motiv": "US-Suchflugzeuge in Kuala Lumpur, 17.3.2014",
+   "credit": "Foto: MC2 Eric A. Pastor, U.S. Navy, gemeinfrei (US-Bundeswerk), Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B8",
+   "beats": [
+    32
+   ],
+   "datei": "U.S._Navy_helps_search_for_Malaysia_Airlines_flight_MH370.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:U.S._Navy_helps_search_for_Malaysia_Airlines_flight_MH370.jpg",
+   "urheber": "MC2 Eric A. Pastor, U.S. Navy",
+   "lizenz": "gemeinfrei (US-Bundeswerk)",
+   "motiv": "Besatzung im Suchflugzeug, 16.3.2014",
+   "credit": "Foto: MC2 Eric A. Pastor, U.S. Navy, gemeinfrei (US-Bundeswerk), Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B9",
+   "beats": [
+    39
+   ],
+   "datei": "Navy_Towed_Pinger_Locator.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Navy_Towed_Pinger_Locator.jpg",
+   "urheber": "U.S. Navy",
+   "lizenz": "gemeinfrei (US-Bundeswerk)",
+   "motiv": "Schleppgerät zur Ortung der Flugschreiber, veröffentlicht 24.3.2014",
+   "credit": "Foto: U.S. Navy, gemeinfrei (US-Bundeswerk), Wikimedia Commons",
+   "hinweis": "Aufnahme evtl. von 2011: kein Aufnahmedatum behaupten"
+  },
+  {
+   "nr": "B10",
+   "beats": [
+    39
+   ],
+   "datei": "Ocean_Shield_deploys_the_Bluefin_21_underwater_vehicle.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Ocean_Shield_deploys_the_Bluefin_21_underwater_vehicle.jpg",
+   "urheber": "MC1 Peter D. Blair, U.S. Navy",
+   "lizenz": "gemeinfrei (US-Bundeswerk)",
+   "motiv": "Tauchroboter Bluefin-21 auf der Ocean Shield, 14.4.2014",
+   "credit": "Foto: MC1 Peter D. Blair, U.S. Navy, gemeinfrei (US-Bundeswerk), Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B11",
+   "beats": [
+    40
+   ],
+   "datei": "Fugro_Discovery_encounters_rough_conditions_in_the_Southern_Indian_Ocean_as_the_search_for_MH370_continues_through_the_winter_months_(1).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Fugro_Discovery_encounters_rough_conditions_in_the_Southern_Indian_Ocean_as_the_search_for_MH370_continues_through_the_winter_months_(1).jpg",
+   "urheber": "John Draves, ATSB",
+   "lizenz": "CC BY 4.0",
+   "motiv": "Suchschiff Fugro Discovery in schwerer See, 4.6.2015",
+   "credit": "Foto: John Draves, ATSB, CC BY 4.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B12",
+   "beats": [
+    40
+   ],
+   "datei": "Fugro_Equator_operating_in_the_search_area_in_the_southern_Indian_Ocean_(1).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Fugro_Equator_operating_in_the_search_area_in_the_southern_Indian_Ocean_(1).jpg",
+   "urheber": "Justin Baulch, ATSB",
+   "lizenz": "CC BY 4.0",
+   "motiv": "Suchschiff Fugro Equator im Suchgebiet, 8.9.2015",
+   "credit": "Foto: Justin Baulch, ATSB, CC BY 4.0, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "B13",
+   "beats": [
+    40
+   ],
+   "datei": "Fugro_Discovery,_Fremantle,_2016_(03).JPG",
+   "seite": "https://commons.wikimedia.org/wiki/File:Fugro_Discovery,_Fremantle,_2016_(03).JPG",
+   "urheber": "Bahnfrend",
+   "lizenz": "CC BY-SA 4.0",
+   "motiv": "Fugro Discovery verlässt Fremantle, 20.2.2016",
+   "credit": "Foto: Bahnfrend, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": "Ersatz für B11/B12"
+  },
+  {
+   "nr": "B14",
+   "beats": [
+    40,
+    61
+   ],
+   "datei": "A_shipwreck_discovered_in_December_2015.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:A_shipwreck_discovered_in_December_2015.jpg",
+   "urheber": "ATSB",
+   "lizenz": "CC BY 4.0",
+   "motiv": "Sonarbild eines alten Schiffswracks aus der MH370-Suche, Dezember 2015",
+   "credit": "Foto: ATSB, CC BY 4.0, Wikimedia Commons",
+   "hinweis": "Im Bild dazuschreiben: altes Schiff, nicht MH370"
+  },
+  {
+   "nr": "B15",
+   "beats": [
+    36
+   ],
+   "datei": "Côte-bordant-Colosse.JPG",
+   "seite": "https://commons.wikimedia.org/wiki/File:Côte-bordant-Colosse.JPG",
+   "urheber": "Thierry Caro",
+   "lizenz": "CC BY-SA 3.0",
+   "motiv": "Küste bei Saint-André, La Réunion, 31.7.2007",
+   "credit": "Foto: Thierry Caro, CC BY-SA 3.0, Wikimedia Commons",
+   "hinweis": "Gleiche Gemeinde, nicht die genaue Fundstelle"
+  },
+  {
+   "nr": "B16",
+   "beats": [
+    37
+   ],
+   "datei": "Boeing_777_Wing_Flaperon_(Part_No._657_BB).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Boeing_777_Wing_Flaperon_(Part_No._657_BB).jpg",
+   "urheber": "Bruce C. Cooper",
+   "lizenz": "gemeinfrei (vom Urheber)",
+   "motiv": "Flaperon einer Boeing 777, 22.7.2013",
+   "credit": "Foto: Bruce C. Cooper, gemeinfrei (vom Urheber), Wikimedia Commons",
+   "hinweis": "Im Bild dazuschreiben: Vergleichsteil, nicht von MH370"
+  },
+  {
+   "nr": "B17",
+   "beats": [
+    38
+   ],
+   "datei": "Debris_washed_ashore_in_Mozambique_(1).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Debris_washed_ashore_in_Mozambique_(1).jpg",
+   "urheber": "ATSB",
+   "lizenz": "CC BY 4.0",
+   "motiv": "Trümmerteil in Mosambik, 28.2.2016",
+   "credit": "Foto: ATSB, CC BY 4.0, Wikimedia Commons",
+   "hinweis": "Nur: könnte zu MH370 gehören"
+  },
+  {
+   "nr": "B18",
+   "beats": [
+    60
+   ],
+   "datei": "Seabed_Constructor.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Seabed_Constructor.jpg",
+   "urheber": "Argentina.gob.ar",
+   "lizenz": "CC BY-SA 2.5 AR",
+   "motiv": "Schiff Seabed Constructor, 1.10.2018",
+   "credit": "Foto: Argentina.gob.ar, CC BY-SA 2.5 AR, Wikimedia Commons",
+   "hinweis": "Suchschiff von 2018, nicht das heutige; klein: 971×445"
+  },
+  {
+   "nr": "B19",
+   "beats": [
+    13,
+    65
+   ],
+   "datei": "Messages_of_Hope_and_Pray_for_MH370.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Messages_of_Hope_and_Pray_for_MH370.jpg",
+   "urheber": "مانفی (Manfi)",
+   "lizenz": "CC BY-SA 3.0",
+   "motiv": "Zettel mit Wünschen für MH370, Malaysia, 2.4.2014",
+   "credit": "Foto: مانفی (Manfi), CC BY-SA 3.0, Wikimedia Commons",
+   "hinweis": "Vorher prüfen, ob private Namen lesbar sind"
+  },
+  {
+   "nr": "B20",
+   "beats": [
+    65
+   ],
+   "datei": "Lahad-Datu_Sabah_Pray-for-MH370-at-Tower-of-Heaven-01.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lahad-Datu_Sabah_Pray-for-MH370-at-Tower-of-Heaven-01.jpg",
+   "urheber": "CEphoto, Uwe Aranas",
+   "lizenz": "CC BY-SA 3.0",
+   "motiv": "„Pray for MH370“, Lahad Datu, Sabah, 23.5.2014",
+   "credit": "Foto: CEphoto, Uwe Aranas, CC BY-SA 3.0, Wikimedia Commons",
+   "hinweis": "Namensnennung genau so"
+  },
+  {
+   "nr": "D1",
+   "beats": [
+    21,
+    42
+   ],
+   "datei": "Malaysia_Airlines_Flight_MH370_cockpit_transcript_(official_1_April_2014).pdf",
+   "seite": "https://commons.wikimedia.org/wiki/File:Malaysia_Airlines_Flight_MH370_cockpit_transcript_(official_1_April_2014).pdf",
+   "urheber": "Regierung Malaysia",
+   "lizenz": "gemeinfrei laut Commons (keine Schöpfungshöhe)",
+   "motiv": "Amtliches Funkprotokoll, 1.4.2014",
+   "credit": "Regierung Malaysia, gemeinfrei laut Commons (keine Schöpfungshöhe), Wikimedia Commons",
+   "hinweis": "PDF, 2 Seiten: als Bild umwandeln"
+  },
+  {
+   "nr": "D2",
+   "beats": [
+    25
+   ],
+   "datei": "Malaysia_Airlines_Flight_370_Known_Flight_Path_de.svg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Malaysia_Airlines_Flight_370_Known_Flight_Path_de.svg",
+   "urheber": "Andrew Heneen / Furfur",
+   "lizenz": "CC BY 3.0",
+   "motiv": "Bekannte Flugroute, deutsch",
+   "credit": "Andrew Heneen / Furfur, CC BY 3.0, Wikimedia Commons",
+   "hinweis": "SVG umwandeln"
+  },
+  {
+   "nr": "D3",
+   "beats": [
+    33
+   ],
+   "datei": "MH370_BTO_final_arc_RJN.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:MH370_BTO_final_arc_RJN.jpg",
+   "urheber": "Ashton, Bruce, Colledge, Dickinson (Inmarsat)",
+   "lizenz": "CC BY 3.0",
+   "motiv": "Bogen des sechsten Satellitenkontakts",
+   "credit": "Ashton, Bruce, Colledge, Dickinson (Inmarsat), CC BY 3.0, Wikimedia Commons",
+   "hinweis": "NICHT als siebten Bogen beschriften"
+  },
+  {
+   "nr": "D4",
+   "beats": [
+    34
+   ],
+   "datei": "MH370_SearchAreaMap_October_2014.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:MH370_SearchAreaMap_October_2014.jpg",
+   "urheber": "ATSB",
+   "lizenz": "CC BY 3.0 AU",
+   "motiv": "Karte des Suchgebiets, 3.10.2014",
+   "credit": "ATSB, CC BY 3.0 AU, Wikimedia Commons",
+   "hinweis": ""
+  },
+  {
+   "nr": "D5",
+   "beats": [
+    38
+   ],
+   "datei": "Reunion_debris_compared_to_MH370_flight_path_and_underwater_search_area.svg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Reunion_debris_compared_to_MH370_flight_path_and_underwater_search_area.svg",
+   "urheber": "Andrew Heneen",
+   "lizenz": "CC BY 4.0",
+   "motiv": "Fundort Réunion, Flugroute und Suchgebiet, 2015",
+   "credit": "Andrew Heneen, CC BY 4.0, Wikimedia Commons",
+   "hinweis": "SVG umwandeln"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+# Baukasten: neue Doku bauen (Ordner /home/user/doku/<film>/)
+
+Alle Befehle laufen in `/home/user/doku`. Gemeinsame Dateien (lib.js, bau.js, figur.js, szenen.js, main.js, plan.py, render.mjs, sprint.js, pose.js, mensch/backen.mjs) NICHT ändern, andere Filme hängen daran. Nur im eigenen Ordner `<film>/` schreiben, dazu `mensch/figuren_<film>.mjs` und `karte_<kürzel>.py`.
+
+## Dateien eines Films
+- `DOSSIER.md` Faktenlage. Nichts ins Skript, was dort nicht belegt ist.
+- `skript.txt` Text und Szenen. Vorbilder: `flannan/skript.txt`, `hauser/skript.txt`, `zodiac/skript.txt` (ganz lesen!).
+- `orte.js` die 3D-Orte. Vorbilder: `flannan/orte.js`, `cooper/orte.js` (Flugzeug, Kabine, Cockpit), `hauser/orte.js`, `hk/orte.js`.
+- `fotos.json` echte Fotos je Beat-Nummer, `bilder/<name>.jpg`, `bilder/quellen.json` {"name":"Foto: X, CC BY 4.0"}.
+- `plan.json` entsteht mit `python3 plan.py <film> probe` (geschätzte Sprechzeiten, solange es keine Stimme gibt).
+
+## skript.txt
+`## id | Kapiteltitel oder - | musik a-d`, dann `@szene {json}`, darunter der gesprochene Text. `^wort` = Zeitmarke (füllt p.z der Reihe nach; bei Listen/Waage/Zeit genau eine Marke je Punkt). `===` trennt Stimmteile, jeder Teil höchstens 4500 Zeichen. Zahlen im Sprechtext als Wörter schreiben (Untertitel machen Ziffern daraus). `{"d":5}` = Szene ohne Text.
+Vor jeden Satz eine passende Regie-Angabe für ElevenLabs v3: [quietly] [tense] [ominous] [sad] [warm] [whispers] [shocked] [curious] [firm] [mysterious] …, wichtige Wörter GROSS, Pausen mit „…“. Lebendig, nie leiernd, bei Opfern ruhig.
+Szenen (Felder siehe szenen.js): 3d, foto, akte, sicht, words, title, hinweis, karte, zahl, zeit, gegen, liste, summary, frage, punkt, waage, zitat, end. `bg:["ort","modus",{}]` legt eine 3D-Szene abgedunkelt dahinter. Kapitelkarten („card“) entstehen von selbst.
+`amb`: wind nacht raum see jet sturm motor. `snd`: [["door",0.6,0.3]] = Geräusch, Sekunde, Lautstärke (boom heart riser tick whoosh thud door car ping type shutter wind swipe fire schritte_kies schritte_schnee schritte_holz tuer_knarrt papier telefon_alt kirchenglocke).
+
+## orte.js
+```js
+import*as T from'three';import{W,H,cl,mix,ss,eio,noise,rnd,cv}from'/lib.js';import{K,WALK}from'/figur.js';
+import{S,PI,D3,mat,glow,add,box,zyl,tex,flat,himmel,sonne,folge,spot,pkt,ort,bild,flocken,falle,see,welle,...}from'/bau.js';
+export const FIG=['f1','f2'];                       // Figuren dieses Films, 4 bis 8 Stück
+export const KARTEN={k_meer:[west,sued,ost,nord]};  // Grenzen der Kartenbilder in bilder/
+export function strand(t,d,m,p={}){const o=ort('strand',()=>{ /* einmal bauen, Objekte zurückgeben */ return{...}});
+  /* alles nur aus t berechnen, kein Zufall ohne rnd(i), kein Zustand zwischen Bildern */
+  K.put('f1',x,z,drehung,'walk',t); K.look(kx,ky,kz, zx,zy,zz, brennweite, t, wackeln); return bild(belichtung)}
+```
+- `t` = Sekunde in der Szene, `d` = Dauer, `m` = Modus. Ein Ort hat mehrere Modi (Kameras/Handlungen), das spart Bauzeit.
+- `import{S}` ist lebendig: gilt nur während `ort(...)`. Schatten, Nebel (`S.fog`), Himmel, Lichter dort anlegen.
+- Gehen: `walk` mit Weg = WALK (1,32 m/s) × t, sonst rutschen die Füße. Rennen nur mit `sprint(a,t)` aus sprint.js (TEMPO m/s). Freie Arm-/Liegehaltung: pose.js.
+- Animationen je Figur sind nur die beim Backen gewählten. Liste: `node -e` über die GLB oder die Tabelle in mensch/backen.mjs (dort steht auch jede vorhandene Figur).
+- Neue Figuren: `mensch/figuren_<film>.mjs` mit `export default ({S,M,F})=>({x1:[{...M,age:.6,skin:'middleage_caucasian_male',hair:'short02',top:'suit_shirt_tie',jacket:'suit_jacket',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{suit_jacket:S('solid','#2b3340')}},['idle','walk','sit_idle','look_around']]})`, dann `FILM=<film> node mensch/backen.mjs x1,x2` (nur die eigenen Namen angeben!). Zutaten: catalog.json in mensch/daten und die Beispiele in backen.mjs. Je Figur etwa 12 MB; höchstens 6 neue.
+
+## Prüfen
+- 3D direkt: `node probe.mjs <film> /tmp/claude-0/s/319560874565/scratchpad/<film>_x.jpg '[["strand",2,10,"leer",{}],["strand",6,10,"leer",{}]]' 3 640`, danach das Bild mit Read ansehen.
+- Beats: `node neu.mjs <film> aus.jpg '[[0,0.2],[0,0.8],[3,0.5]]' 4 480`.
+- Neue Datei `probe.mjs`-Ausgaben nur in den Scratchpad. Rechner hat 4 Kerne: höchstens EIN Browser-Lauf gleichzeitig, jeder Lauf unter 1 Minute (6 bis 9 Bilder).
+- Ziel: höchstens 900 ms je Bild bei 1920×1080, sonst Schatten/Geometrie sparen (InstancedMesh, weniger Lichter mit Schatten).
+
+## Qualität (Ali: „Animier die super“)
+- Große, lebendige Menschen, filmische Kamera: verfolgen, seitlich mitlaufen, Froschperspektive, Umkreisen, Luftaufnahme. In jeder Szene bewegt sich etwas: Kamera UND Figur UND Umgebung (Nebel, Regen, Gras, Rauch, Wellen, Licht, Vögel).
+- Klares Licht: ein Hauptlicht, ein Gegenlicht für die Kante, sichtbare Lichtquelle. Vorder-, Mittel- und Hintergrund. Gesichter erkennbar beleuchtet, nichts versinkt im Schwarz.
+- Kamera fährt durch nichts hindurch, Köpfe nicht angeschnitten, Füße auf dem Boden, Hände nicht im Tisch. Bei jeder Szene Anfang, Mitte und Ende ansehen.
+- Gesichter allgemein, nie echte Personen nachbauen. Gewalt nur andeuten, keine Leichen, kein Blut. „NACHGESTELLTE SZENE“ blendet die Szene selbst ein.
+- Etwa 45 bis 60 % der Zeit 3D, dazwischen Karten, echte Fotos/Dokumente, Zitate, Waagen, Zeitstrahl. Kein Bild steht länger als etwa 20 s ohne Wechsel.

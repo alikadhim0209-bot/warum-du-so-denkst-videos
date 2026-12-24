@@ -131,11 +131,19 @@ def main():
             if mk:p['z']=[round(w[a+j][1]-c0+lead,2) for j in mk]
             VO[str(len(T))]=y[int(c0*SR):int(c1*SR)];T.append(dict(s=b['s'],p=p,t=t,d=d,k=k['id'],m=k['m'],x=' '.join(tok),w=[[round(q[1]-c0+lead,2),round(q[2]-c0+lead,2)] for q in w[a:e]],lead=lead));t+=d
     assert all(pos[i]==len(W[i]) for i in range(len(P)))
+    # fotos.json: {"beat": "foto" | ["foto","foto"] | {"s":"foto","p":{...}}} = echte Fotos als Hintergrund oder statt der Szene
+    fj=json.load(open(D+'/fotos.json')) if os.path.exists(D+'/fotos.json') else {}
+    for i,v in fj.items():
+        b=T[int(i)]
+        if isinstance(v,dict) and 's' in v:z=b['p'].get('z');alt=b['p'];b['s']=v['s'];b['p']=dict(v['p']);b['p'].update({q:alt[q] for q in('amb','snd') if q in alt})
+        elif isinstance(v,dict):b['p'].pop('bg',None);b['p'].update(v)
+        else:b['p'].pop('bg',None);b['p']['fb']=v
     t=0
     for b in T:
         b['d']=round(b['d']*F)/F;b['t']=round(t,3);t+=b['d'];p=b['p']
         for q in('f','fb','k'):
-            if (q!='f' or b['s'] in('foto','akte')) and isinstance(p.get(q),str) and p[q] not in bil:bil.append(p[q])
+            for u in (p[q] if isinstance(p.get(q),list) else [p.get(q)]):
+                if (q!='f' or b['s'] in('foto','akte')) and isinstance(u,str) and u not in bil:bil.append(u)
         for q in p.get('bilder',[]):
             if q not in bil:bil.append(q)
     Q=json.load(open(D+'/bilder/quellen.json')) if os.path.exists(D+'/bilder/quellen.json') else {}

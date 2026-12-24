@@ -1,0 +1,157 @@
+## cold | - | c
+@3d {"f":"funk","m":"uhr","o":"Raum frei nachgebaut","l":"2. JULI 1937, 7:42 UHR","amb":"raum","snd":[["tick",0.6,0.3],["tick",1.6,0.25],["riser",3,0.1,3]]}
+[quietly] Zweiter Juli neunzehnhundertsiebenunddreißig, ein Schiff mitten im Pazifik. [tense] Seit Stunden warten die Männer im Funkraum auf ein Flugzeug.
+@3d {"f":"funk","m":"lauscht","o":"nach dem Funkprotokoll nachgestellt","amb":"raum","snd":[["ping",0.5,0.2]]}
+[urgent whisper] Und dann ist sie da. Laut und deutlich.
+@3d {"f":"cockpit","m":"sie","o":"nach dem Funkprotokoll nachgestellt","amb":"motor","g":"“We must be on you …”","g2":"Funkprotokoll, 7:42 Uhr"}
+[tense, breathless] „Wir ^müssen über euch sein, aber wir können euch nicht sehen. Der Treibstoff wird knapp.“
+@words {"t":["Sie hören sie.","Sie hört","sie nicht."],"bg":["funk","ruf",{}]}
+[shocked] Die Männer antworten, wieder und wieder. [sad] Aber sie … hört sie nicht.
+@3d {"f":"luft","m":"fern","o":"nachgestellt","amb":"motor"}
+[ominous] Eine Stunde später ist die Stimme weg. Für immer. [sad] Zwei Menschen sind verschwunden.
+@3d {"f":"tiefe","m":"boot","o":"Symbolszene","amb":"see"}
+[curious] Und erst vor wenigen Wochen glaubte ein Team, ihr Flugzeug gefunden zu haben.
+@title {"d":6.5,"a":"AMELIA EARHART","b":"Der letzte Funkspruch","c":"Pazifik, 2. Juli 1937","bg":["luft","verfolger",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Protokollen und Berichten.","Gesichter sind frei erfunden.","Vermutung bleibt Vermutung."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, die ^Gesichter erfunden. [firm] Und was nicht belegt ist, nenne ich ^Vermutung.
+## mensch | Zwei Menschen, ein Plan | b
+@3d {"f":"lazarett","m":"gang","o":"Saal frei nachgebaut","l":"TORONTO, 1918","amb":"raum","snd":[["schritte_holz",0.3,0.2]]}
+[warm] Bevor sie fliegt, hilft sie. Amelia Earhart kommt aus Kansas, geboren achtzehnhundertsiebenundneunzig.
+@3d {"f":"lazarett","m":"saal","o":"Saal frei nachgebaut","amb":"raum"}
+[serious] Weihnachten neunzehnhundertsiebzehn sieht sie in Toronto verwundete Soldaten.
+@3d {"f":"lazarett","m":"bett","o":"Saal frei nachgebaut","amb":"raum"}
+[gently] Sie wird Pflegehelferin im Militärkrankenhaus. Später arbeitet sie in Boston als Sozialarbeiterin. [warm] Und dazwischen entdeckt sie das Fliegen.
+@zeit {"t":"Amelia Earhart","i":[["Ende 1920","Zum ersten Mal im Flugzeug"],["1928","Über den Atlantik, als Passagierin"],["1932","Allein über den Atlantik"],["1935","Allein von Hawaii nach Kalifornien"]]}
+[excited] Ende neunzehnhundert^zwanzig fliegt sie zum ersten Mal mit, zehn Minuten lang. [calm] Neunzehnhundert^achtundzwanzig überquert sie als erste Frau den Atlantik im Flugzeug, aber nur als Passagierin. [firm] ^Vier Jahre später fliegt sie selbst. Und ^neunzehnhundertfünfunddreißig allein von Hawaii nach Kalifornien.
+@karte {"k":"k_atlantik","von":[-45,49,1.5],"bis":[-20,52,1.25],"pk":[[-53.2,47.7,"Harbour Grace"],[-7.3,55.05,"Culmore"]],"weg":[[[-53.2,47.7],[-7.3,55.05]]],"bogen":150,"wz":[[1.5,9]],"l":"20./21. MAI 1932"}
+[proud] Von ^Neufundland bis nach ^Nordirland, in knapp fünfzehn Stunden. Ganz allein.
+@3d {"f":"kabine","m":"karte","o":"Kabine frei nachgebaut","amb":"motor"}
+[calm] Und dann ist da der Mann, den fast alle vergessen. Fred Noonan ist vierundvierzig. Mit siebzehn geht er zur See, wird Kapitän und später Navigator bei der Fluglinie Pan Am.
+@3d {"f":"kabine","m":"stange","o":"Kabine frei nachgebaut","amb":"motor"}
+[warm] Er hilft, die ersten Flugrouten über den Pazifik aufzubauen. Und er ist frisch verheiratet.
+@gegen {"t":"War Fred Noonan betrunken?","h":["DAS GERÜCHT","DIE BELEGE"],"a":"Der trinkende Navigator","b":"Gedruckt erst 1966","bg":["kabine","tisch",{}]}
+[skeptical] Oft heißt es, er sei ^betrunken gewesen. [firm] Gedruckt taucht das offenbar erst ^neunzehnhundertsechsundsechzig auf. [calm] Er trank wohl gern mal ein Glas. Aber ein Augenzeuge schrieb, er sei am Startmorgen nüchtern gewesen. Ein Beleg für das Gegenteil ist nicht bekannt.
+===
+## flug | - | b
+@karte {"k":"k_welt","von":[546,28,3.0],"bis":[546,24,3.4],"pk":[[597.7,37.8,"Oakland",1,1],[562.1,21.3,"Hawaii",0,1]],"weg":[[[597.7,37.8],[562.1,21.3]]],"wz":[[4.5,8]],"t":"Der erste Versuch","u":"März 1937"}
+[excited] Neunzehnhundertsiebenunddreißig wollen die beiden um die ganze Welt. Im März starten sie in ^Oakland. [tense] Auf ^Hawaii bricht die Maschine beim Start aus und rutscht auf dem Bauch über die Bahn. Niemand wird ernsthaft verletzt. [ominous] Aber der beste Funker im Team steigt danach aus.
+@karte {"k":"k_welt","von":[300,18,1.35],"bis":[470,8,1.45],"pk":[[279.8,25.8,"Miami"],[427,24.9,"Karatschi"],[507,-6.7,"Lae",0,1]],"weg":[[[237.7,37.8],[279.8,25.8],[294,18.4],[304.8,5.8],[324.8,-5.8],[343.5,16],[342.5,14.7],[359.96,16.3],[375,12.1],[392.5,15.6],[399.5,15.6],[427,24.9],[448.4,22.6],[456,16.8],[460.5,13.7],[463.8,1.3],[467.6,-6.9],[490.8,-12.5],[507,-6.7]]],"wz":[[0.5,15]],"l":"20. MAI BIS 29. JUNI 1937"}
+[determined] Im Mai starten sie neu, jetzt nach Osten: von ^Miami über Afrika nach ^Karatschi und weiter. Ende Juni landen sie in ^Lae, auf Neuguinea. [proud] Fünfunddreißigtausend Kilometer sind geschafft. [tense] Elftausend fehlen noch, und davor liegt der Pazifik.
+## tag | Der letzte Tag | c
+@3d {"f":"lae","m":"warten","o":"nachgestellt","l":"LAE, 30. JUNI 1937","amb":"wind"}
+[calm] Am dreißigsten Juni können sie nicht los. Der Wetterbericht fehlt, und Noonan bekommt kein genaues Zeitsignal.
+@3d {"f":"lae","m":"karte","o":"nachgestellt","amb":"wind"}
+[serious] Das braucht er, um sich nach den Sternen zu richten.
+@3d {"f":"cockpit","m":"hinten","o":"nach dem Bericht aus Lae nachgestellt","l":"1. JULI 1937, TESTFLUG","amb":"motor","ruft":0}
+[tense] Am ersten Juli ein Testflug. Earhart probiert das Gerät aus, das ihr am Ende die Richtung zur Insel zeigen soll.
+@3d {"f":"luft","m":"front","o":"nachgestellt","amb":"motor"}
+[whispers] Es gelingt nicht. [ominous] Am nächsten Morgen starten sie trotzdem.
+@karte {"k":"k_pazifik","von":[158,-3,1.6],"bis":[167,-1,1.35],"pk":[[147,-6.73,"Lae",0,1],[183.38,0.81,"Howland",1,1]],"weg":[[[147,-6.73],[183.38,0.81]]],"wz":[[1.2,6]]}
+[awed] Von ^Lae bis zur Insel ^Howland sind es rund viertausendeinhundert Kilometer. Zwanzig Stunden Flug, fast nur über Wasser.
+@3d {"f":"howland","m":"flug","o":"Insel nachgebaut, 1937","amb":"wind"}
+[tense] Und Howland ist WINZIG. Gut zwei Kilometer lang, flach und fast kahl.
+@3d {"f":"lae","m":"rollen","o":"nachgestellt","l":"LAE, 2. JULI 1937, 10:00 UHR","amb":"motor"}
+[tense] Zweiter Juli, zehn Uhr morgens. Die Graspiste ist etwa neunhundert Meter lang. Dahinter kommt das Meer.
+@3d {"f":"lae","m":"abheben","o":"nach einem Augenzeugen nachgestellt","amb":"motor","snd":[["riser",0.3,0.12,4]]}
+[breathless] Ein Augenzeuge schreibt später: Fünfundvierzig Meter vor dem Ende war sie immer noch am Boden.
+@3d {"f":"lae","m":"wasser","o":"nach einem Augenzeugen nachgestellt","amb":"motor"}
+[relieved] Dann, ganz knapp … ist sie in der Luft.
+@karte {"k":"k_pazifik","von":[156,-4,2.0],"bis":[163,-2.5,1.7],"pk":[[147,-6.73,"Lae"],[159.7,-4.33,"Letzte genaue Position",0,1],[183.38,0.81,"Howland",1]],"weg":[[[147,-6.73],[159.7,-4.33]]],"wz":[[0.6,3.5]]}
+[calm] Stunden später erreicht ^Lae noch einmal ihre ^Position. Die beiden sind auf Kurs nach ^Howland.
+@3d {"f":"luft","m":"nacht","o":"nachgestellt","amb":"motor"}
+[mysterious] Dann wird es dunkel. Eine ganze Nacht lang nur Wolken, Sterne und Wasser.
+@3d {"f":"kabine","m":"sterne","o":"Kabine frei nachgebaut","amb":"motor"}
+[quietly] Vermutlich sucht Fred Noonan hinten nach Sternen. [curious] Und weil sie über die Datumsgrenze fliegen, ist am nächsten Morgen noch einmal der zweite Juli.
+===
+## morgen | Der Morgen und die Suche | d
+@3d {"f":"funk","m":"ruf","o":"nach dem Funkprotokoll nachgestellt","l":"AN BORD DER ITASCA, 2:45 UHR","amb":"raum","u":[2,45]}
+[quietly] Vor Howland wartet ein Schiff der Küstenwache, die Itasca. Um Viertel vor drei hören die Funker sie zum ersten Mal. [frustrated] Aber das Rauschen ist zu stark.
+@3d {"f":"funk","m":"tippt","o":"nach dem Funkprotokoll nachgestellt","l":"6:14 UHR","amb":"raum","u":[6,14],"snd":[["type",0.4,0.25],["type",3.4,0.25],["type",7,0.2]]}
+[tense] Um kurz nach sechs meldet sie: noch ungefähr zweihundert Meilen. Das Schiff soll sie anpeilen, sie will dafür ins Mikrofon pfeifen.
+@3d {"f":"luft","m":"oben","o":"nachgestellt","amb":"motor"}
+[tense] Eine halbe Stunde später sind es noch hundert.
+@3d {"f":"howland","m":"rauch","o":"nach Berichten nachgestellt","amb":"see"}
+[hopeful] Die Itasca macht dichten, schwarzen Rauch, als Wegweiser.
+@3d {"f":"howland","m":"warten","o":"nachgestellt","l":"INSEL HOWLAND","amb":"wind"}
+[quietly] Auf der Insel sind extra Landebahnen angelegt. [tense] Aber am Himmel ist nichts.
+@zitat {"t":"“We must be on you but cannot see you but gas is running low.”","u":"Funkprotokoll der Itasca, 7:42 Uhr","bg":["cockpit","sie",{}]}
+[urgent] Sieben Uhr zweiundvierzig: „Wir ^müssen über euch sein, können euch aber nicht sehen. Aber der Treibstoff wird knapp. Konnten euch über Funk nicht erreichen.“
+@3d {"f":"cockpit","m":"beide","o":"nach dem Funkprotokoll nachgestellt","l":"8:00 UHR","amb":"motor"}
+[hopeful] Um acht Uhr hört sie endlich etwas: Signale vom Schiff! [frustrated] Aber ihr Gerät zeigt ihr nicht, aus welcher Richtung sie kommen.
+@zitat {"t":"“We are on the line 157 337.”","u":"Funkprotokoll der Itasca, 8:43 Uhr","bg":["luft","seite",{}]}
+[tense, fading] Acht Uhr dreiundvierzig: „Wir sind auf der ^Linie eins fünf sieben, drei drei sieben.“ [quietly] Sie will das gleich noch einmal senden, auf einer anderen Frequenz.
+@3d {"f":"funk","m":"warten","o":"nachgestellt","amb":"raum","u":[8,50],"snd":[["heart",1.5,0.22,6]]}
+[whispers] Die Männer lauschen. Eine Minute. Noch eine. [sad] Es kommt nichts mehr.
+@karte {"k":"k_howland","von":[183.4,0.6,2.0],"bis":[183.4,0.4,1.7],"pk":[[183.38,0.81,"Howland",0,1],[182.62,2.6,"337°",1],[184.1,-0.89,"157°"]],"weg":[[[181.9,4.3],[184.9,-2.8]]],"wz":[[1.5,5]]}
+[calm] Diese Zahlen sind keine Koordinaten. Sie beschreiben eine ^Linie, von ^Nordnordwest nach ^Südsüdost. Vermutlich wusste Noonan durch die aufgehende Sonne: Auf dieser Linie liegt Howland. [tense] Aber nicht, in welcher Richtung.
+@frage {"t":"Links oder rechts?","u":"Schreib es, bevor du weiterhörst"}
+[curious] Jetzt du: Wärst du ^links oder rechts die Linie entlanggeflogen? ^Schreib es in die Kommentare.
+## suche | - | d
+@3d {"f":"howland","m":"deck","o":"nachgestellt","l":"NOCH AM VORMITTAG","amb":"see"}
+[urgent] Noch am Vormittag sucht die Itasca. Dann kommt ein Schlachtschiff dazu.
+@3d {"f":"luft","m":"staffel","o":"Flugzeugtyp vereinfacht","amb":"motor"}
+[serious] Und schließlich ein Flugzeugträger, mit rund sechzig Flugzeugen.
+@3d {"f":"riff","m":"suche","o":"nach dem Bericht des Piloten nachgestellt","l":"9. JULI 1937, GARDNER ISLAND","amb":"motor"}
+[mysterious] Neunter Juli: Suchflugzeuge über Gardner Island, weit südlich von Howland. Ein Pilot notiert Spuren, als hätte dort vor kurzem jemand gelebt.
+@3d {"f":"riff","m":"atoll","o":"Insel frei nachgebaut","amb":"wind"}
+[quietly] Aber niemand winkt zurück. [whispers] Merk dir diese Insel.
+@zahl {"n":"650.000 km²","t":"fast das Doppelte von Deutschland","u":"Suche bis zum 18. Juli 1937","bg":["luft","leer",{}]}
+[sad] Am achtzehnten Juli endet die Suche. Rund ^sechshundertfünfzigtausend Quadratkilometer, und nicht ein Wrackteil. Anderthalb Jahre später wird Amelia Earhart für tot erklärt.
+@summary {"a":"Das wissen wir","at":"Funk und Peilung versagten. Sie war Howland wohl sehr nah.","b":"Das wissen wir nicht","bt":"Wohin sie nach 8:43 Uhr flog. Und mit wie viel Treibstoff.","t":""}
+[firm] ^Wir wissen, dass Funk und Peilung versagten, und die Signalstärke spricht dafür, dass sie Howland sehr nahe kam. ^Wir wissen nicht, wohin sie danach flog und wie viel Treibstoff sie noch hatte.
+===
+## fragen | Vier Ungereimtheiten | d
+@punkt {"n":1,"von":4,"t":"Laut, aber unsichtbar","i":["Höchste Signalstärke, leerer Himmel"],"bg":["howland","himmel",{}]}
+[tense] Erstens: Ihre Stimme kam mit der höchsten ^Signalstärke an. Trotzdem sah niemand das Flugzeug, und sie sah weder die Insel noch den Rauch. [calm] Vielleicht lag es an Dunst und tiefer Sonne. Das ist eine Vermutung.
+@liste {"t":"2. Warum fanden sie sich nicht?","i":["Ihre Frequenz konnte das Schiff nicht anpeilen","Das Schiffssignal war zu hoch für ihr Gerät","Morsen konnten beide kaum","Die Uhren lagen eine halbe Stunde auseinander"],"bg":["funk","ruf",{"u":[8,0]}]}
+[frustrated] Zweitens: der Funk. Das Schiff konnte ihre ^Frequenz nicht anpeilen. Das Schiffssignal war für ihr ^Gerät zu hoch. Beide konnten kaum ^morsen. Und ihre Uhren lagen eine ^halbe Stunde auseinander.
+@punkt {"n":3,"von":4,"t":"Ein übertipptes Wort","i":["Kreisen sie, oder treiben sie ab?"],"bg":["funk","blatt",{"u":[8,0]}]}
+[mysterious] Drittens: ein einziges Wort. Kurz vor acht steht im Protokoll: Wir ^kreisen. Aber dieses Wort wurde über ein anderes getippt. Vielleicht hieß es: Wir treiben ab.
+@punkt {"n":4,"von":4,"t":"Der Treibstoff","i":["Niemand weiß, wie viel noch da war"],"bg":["cockpit","tank",{}]}
+[serious] Viertens: der ^Treibstoff. Niemand weiß, wie viel noch da war. [firm] Und genau daran hängt jede Theorie.
+## theorien | Drei Theorien | c
+@sicht {"n":"THEORIE EINS","t":"Absturz im Meer","u":"Die Mehrheit der Fachleute","bg":["luft","fern",{}]}
+[firm] Theorie eins: Sie stürzen nahe Howland ins Meer.
+@3d {"f":"tiefe","m":"tiefsee","o":"Suchgerät, Symbolszene","amb":"raum"}
+[ominous] Der Treibstoff ist leer, die Maschine versinkt. Dort ist der Pazifik rund fünftausend Meter tief.
+@waage {"n":"THEORIE EINS","t":"Absturz im Meer","pro":["sehr lautes Funksignal","Treibstoff wurde knapp","Mehrheit der Fachleute"],"con":["kein einziges Wrackteil","mehrere Suchen ohne Fund"]}
+[serious] Dafür sprechen das laute ^Signal und der knappe ^Treibstoff. Die meisten ^Fachleute halten das für am wahrscheinlichsten. [calm] Dagegen spricht: Es gibt kein einziges ^Wrackteil. Mehrere ^Suchen fanden nichts.
+@sicht {"n":"THEORIE ZWEI","t":"Die andere Insel","u":"Nikumaroro, früher Gardner Island","bg":["riff","atoll",{}]}
+[firm] Theorie zwei: Sie erreichen eine andere Insel.
+@karte {"k":"k_howland","von":[184.2,-2.2,1.65],"bis":[184.4,-2.5,1.5],"pk":[[183.38,0.81,"Howland",0,1],[185.48,-4.67,"Nikumaroro",0,1]],"weg":[[[183.38,0.81],[185.48,-4.67]]],"wz":[[1.5,6]]}
+[mysterious] Folgt man der Linie von ^Howland nach Süden, kommt man in die Nähe von ^Nikumaroro, damals Gardner Island. [whispers] Genau: die Insel mit den Spuren.
+@3d {"f":"riff","m":"leer","o":"Theorie, nicht bewiesen","amb":"see"}
+[curious] Manche glauben, sie sei dort auf dem flachen Riff gelandet.
+@3d {"f":"archiv","m":"blatt","o":"Symbolszene","amb":"raum","snd":[["papier",0.5,0.25]]}
+[quietly] Neunzehnhundertvierzig meldet ein britischer Beamter von dort ein Skelett, Reste von Schuhen und den Kasten eines Sextanten.
+@3d {"f":"riff","m":"wrack","o":"Wrack nachgebaut","l":"WRACK DER NORWICH CITY","amb":"see"}
+[calm] Aber auf demselben Riff liegt auch das Wrack eines Frachters von neunzehnhundertneunundzwanzig. [sad] Elf Menschen starben damals.
+@waage {"n":"THEORIE ZWEI","t":"Die andere Insel","pro":["Linie führt in die Gegend","Skelett und Sextantenkasten","Studie von 2018"],"con":["Arzt 1941: ein Mann","Knochen sind verschollen","könnten vom Wrack stammen"]}
+[serious] Dafür sprechen die ^Linie und das ^Skelett. Eine ^Studie von zweitausendachtzehn sagt: Die Knochen passen recht gut zu Earhart. [firm] Ein Beweis ist das nicht. [calm] Dagegen spricht: Ein ^Arzt hielt die Knochen für männlich. Heute sind sie ^verschollen. Und sie könnten vom ^Wrack stammen.
+@karte {"k":"k_pazifik","von":[171,7,1.5],"bis":[167,9,1.35],"pk":[[183.38,0.81,"Howland",1,1],[170.5,6.5,"Marshallinseln",0,1],[145.75,15.2,"Saipan",0,1]],"weg":[[[183.38,0.81],[170.5,6.5]],[[183.38,0.81],[145.75,15.2]]],"wz":[[3,5],[5.5,8]],"wc":["#7fb0d6","#7fb0d6"],"t":"Theorie drei: Gefangen in Japan?"}
+[skeptical] Theorie drei: Japan habe sie gefangen genommen. Aber von ^Howland bis zu den ^Marshallinseln sind es rund dreizehnhundert Kilometer. Und bis ^Saipan über viertausend.
+@waage {"n":"THEORIE DREI","t":"Gefangen in Japan?","pro":["spätere Zeugenaussagen"],"con":["wohl zu weit entfernt","kein Dokument, kein Fund","„Beweisfoto“ von 1935"]}
+[serious] Dafür sprechen nur spätere ^Aussagen von Inselbewohnern. [firm] Dagegen spricht: Es war wohl zu ^weit, und es gibt kein ^Dokument. Und das angebliche ^Beweisfoto? Es stand schon neunzehnhundertfünfunddreißig in einem Reisebuch. [amused] Zwei Jahre VOR dem Flug.
+===
+## neu | Fast gefunden | b
+@3d {"f":"tiefe","m":"fels","o":"Symbolszene","l":"JANUAR 2024","amb":"raum","snd":[["ping",0.6,0.3],["ping",3.2,0.25],["ping",5.8,0.2]]}
+[excited] Januar zweitausendvierundzwanzig: Ein Sonarbild vom Meeresgrund sieht aus wie ein Flugzeug! [disappointed] Zehn Monate später ist klar: Es ist ein Felsen.
+@3d {"f":"archiv","m":"stapel","o":"Symbolszene","l":"NOVEMBER 2025","amb":"raum","snd":[["papier",0.8,0.3]]}
+[calm] Ende zweitausendfünfundzwanzig geben die USA Tausende Seiten Akten frei. Den Fall lösen sie nicht.
+@3d {"f":"tiefe","m":"boot","o":"Lagune frei nachgebaut","l":"OKTOBER 2026","amb":"see"}
+[hopeful] Und dann, im Oktober zweitausendsechsundzwanzig, reisen siebzehn Menschen nach Nikumaroro. In der Lagune liegt etwas, das sie für das Flugzeug halten.
+@3d {"f":"tiefe","m":"holz","o":"Fundstelle frei nachgebaut","amb":"see"}
+[whispers] Sie sehen nach. Und finden … [sad] sehr wahrscheinlich nur große, alte Bäume, überzogen mit einer Kruste aus Kalk.
+@liste {"t":"Stand: Dezember 2026","i":["Stahlrohr aus der Lagune: noch ungeklärt","Vierte und letzte Suche vor Howland geplant","Es fehlen 8 bis 10 Millionen Dollar","Noch kein Starttermin"],"bg":["luft","leer",{}]}
+[serious] Stand Dezember zweitausendsechsundzwanzig: Ein ^Stahlrohr aus der Lagune ist noch ungeklärt, bisher ohne Verbindung zum Flugzeug. Und die Firma Nauticos plant eine letzte ^Suche vor Howland. Dafür fehlen noch acht bis zehn ^Millionen Dollar und ein ^Termin.
+## fazit | Was bleibt | b
+@3d {"f":"luft","m":"verfolger","o":"nachgestellt","amb":"motor"}
+[calm] Am besten passt für mich der Absturz nahe Howland. Beweisen kann das niemand.
+@3d {"f":"howland","m":"leer","o":"Insel nachgebaut, heute unbewohnt","amb":"wind"}
+[sad] Zwei Menschen waren wohl ganz nah am Ziel, und sie konnten es nicht sehen.
+@frage {"t":"Meer oder Insel?","u":"Schreib es in die Kommentare"}
+[warm] Was glaubst du: ^Meer oder Insel? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["luft","leer",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["luft","leer",{}]}

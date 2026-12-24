@@ -1,0 +1,39 @@
+{
+ "2": "plakat",
+ "6": "see1",
+ "9": {
+  "fb": "tuer",
+  "fk": 0.14
+ },
+ "16": {
+  "s": "akte",
+  "p": {
+   "f": "tuer",
+   "t": "Die Autotür",
+   "u": "Lake Berryessa, 27. September 1969",
+   "i": [
+    "das gleiche Zeichen",
+    "darunter die Daten der Taten"
+   ],
+   "z": [
+    1.0,
+    5.0
+   ]
+  }
+ },
+ "18": "plakat",
+ "19": "akte22",
+ "25": {
+  "fb": "seite1",
+  "fk": 0.14
+ },
+ "26": "plakat",
+ "27": "plakat",
+ "28": "akte22",
+ "29": "see1",
+ "30": "seite1",
+ "31": "seite1",
+ "37": "seite1",
+ "41": "see1",
+ "43": "see1"
+}

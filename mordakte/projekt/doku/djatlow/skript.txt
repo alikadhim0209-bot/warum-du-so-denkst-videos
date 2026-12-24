@@ -1,0 +1,115 @@
+## cold | - | c
+@3d {"f":"hang","m":"fund","o":"nach Angaben der Sucher","l":"26. FEBRUAR 1959","amb":"wind","snd":[["riser",2,0.1,3]]}
+[whispers] Der nördliche Ural, Ende Februar neunzehnhundertneunundfünfzig. [tense] Zwei Studenten suchen nach einer vermissten Wandergruppe. Auf einem kahlen Hang ragt etwas aus dem Schnee. Es ist ein Zelt.
+@3d {"f":"hang","m":"zeltnah","o":"Zelt frei nachgebaut","amb":"wind","snd":[["heart",1,0.22,6]]}
+[ominous] Es ist halb eingefallen, und es ist leer. Fast alle Schuhe sind noch da. Und viele warme Sachen auch. [serious] Und die Zeltwand ist aufgeschnitten. Von innen.
+@3d {"f":"hang","m":"spuren","o":"nachgestellt","amb":"wind"}
+[mysterious] Vom Zelt führen Fußspuren den Berg hinunter. Von Menschen in Socken. Manche mit nur einem Schuh.
+@words {"t":["Neun Menschen.","Keiner","kam zurück."],"bg":["hang","leer",{}]}
+[serious] Neun junge, erfahrene Wanderer sind in dieser Nacht gestorben. [tense] Was bringt sie dazu, ihr eigenes Zelt aufzuschneiden und fast ohne Schuhe in die Kälte zu gehen? Und warum meldet sich jetzt, im Dezember zweitausendsechsundzwanzig, eine der Familien mit einem neuen Verdacht?
+@title {"d":6.5,"a":"DJATLOW-PASS","b":"Neun Menschen und ein leeres Zelt","c":"Die Nacht vom 1. auf den 2. Februar 1959","bg":["hang","nacht",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Akten und Aussagen.","Gesichter sind frei erfunden.","Vermutung bleibt Vermutung."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, die ^Gesichter frei erfunden. Fast alles, was wir wissen, stammt aus einer einzigen Ermittlungsakte. [firm] Wo es nur eine ^Vermutung gibt, sage ich das dazu.
+## mensch | Die Menschen | b
+@karte {"k":"k_ural","von":[60.4,56.95,1.3],"bis":[59.9,61.1,1.45],"pk":[[60.6,56.84,"Swerdlowsk"],[60.43,60.69,"Iwdel"],[59.44,61.76,"Djatlow-Pass",0,1]]}
+[calm] Die Geschichte beginnt in ^Swerdlowsk, das heute Jekaterinburg heißt. Von dort geht es mit dem Zug nach Norden, bis nach ^Iwdel, und dann noch weiter, in den fast menschenleeren ^Ural.
+@foto {"f":"djatlow","c":"Igor Djatlow","c2":"Januar 1958, ein Jahr vorher","zz":0.12}
+[warm] Das ist Igor Djatlow. Er ist dreiundzwanzig, studiert Funktechnik und leitet die Gruppe. Das Bild ist ein Jahr älter, es entstand auf einer früheren Winterwanderung.
+@liste {"t":"Die Gruppe","i":["Igor Djatlow, 23","Sinaida Kolmogorowa, 22","Ljudmila Dubinina, 20","Juri Doroschenko, 21","Alexander Kolewatow, 24","Georgi Kriwonischtschenko, 23","Rustem Slobodin, 23","Nikolai Tibo-Brinjol, 23","Semjon Solotarjow, 37"]}
+[warm] ^Mit ihm gehen ^Sinaida Kolmogorowa, die alle Sina nennen, und ^Ljudmila Dubinina, mit zwanzig die Jüngste. Dazu ^Juri Doroschenko, ^Alexander Kolewatow, ^Georgi Kriwonischtschenko, ^Rustem Slobodin und ^Nikolai Tibo-Brinjol. Und ^Semjon Solotarjow, ein Wanderführer, der schon im Krieg war. Am zweiten Februar wäre er achtunddreißig geworden.
+@foto {"f":"zelt58","c":"Zeltaufbau auf Skiern","c2":"Januar 1958, eine frühere Tour","zz":0.12}
+[calm] Die meisten studieren an derselben Hochschule oder haben dort studiert. Sie kennen sich aus mit Schnee, Kälte und Zelten. Ihr Ziel ist ein Berg namens Otorten, rund dreihundert Kilometer Weg, auf Skiern, mitten im Winter.
+@3d {"f":"tal","m":"abschied","o":"nachgestellt","l":"28. JANUAR 1959","amb":"wind"}
+[sad] Am Anfang sind sie zu zehnt. Aber am achtundzwanzigsten Januar hat Juri Judin so starke Schmerzen, dass er umkehren muss. Er verabschiedet sich von seinen Freunden. [quietly] Er sieht sie nie wieder. Juri Judin wird fünfundsiebzig Jahre alt, und die Frage, was passiert ist, lässt ihn sein Leben lang nicht los.
+===
+## tag | Der letzte Tag | c
+@3d {"f":"tal","m":"ski","o":"nachgestellt","l":"31. JANUAR 1959","amb":"wind"}
+[calm] Zu neunt gehen sie weiter. Am einunddreißigsten Januar kommen sie an den Rand des Hochlands. Sie versuchen es über den Pass, aber der Wind ist zu stark, und sie kehren in den Wald zurück. An diesem Tag schreiben sie zum letzten Mal in ihr gemeinsames Tagebuch.
+@foto {"f":"auspija","c":"Das Tal der Auspija","c2":"Aufnahme von 2015","zz":0.12}
+[calm] Hier unten, im Tal der Auspija, legen sie ein Lager mit Vorräten an. Damit die Rucksäcke leichter werden.
+@3d {"f":"hang","m":"kolonne","o":"nachgestellt","l":"1. FEBRUAR 1959, NACHMITTAG","amb":"sturm"}
+[tense] Am ersten Februar versuchen sie es noch einmal. Neun Menschen auf Skiern, der Wind von der Seite, kaum Sicht. Am Nachmittag bleiben sie stehen. Nicht unten im Wald, sondern oben, auf dem offenen Hang eines Berges, den die Mansen Cholat Sjachl nennen.
+@3d {"f":"hang","m":"graben","o":"nachgestellt, Uhrzeit geschätzt","l":"GEGEN 17 UHR","amb":"sturm"}
+[serious] Gegen siebzehn Uhr, so schätzen es die Ermittler nach den letzten Fotos, graben sie eine waagerechte Stufe in den Schnee und stellen darauf ihr Zelt. Merk dir diese Stufe. Sie wird noch wichtig.
+@karte {"k":"k_pass","von":[59.442,61.7612,1.15],"bis":[59.440,61.7612,1.45],"pk":[[59.4225,61.7550,"Cholat Sjachl"],[59.4294,61.7586,"Zelt",0,1],[59.4550,61.7648,"Waldrand",1]]}
+[mysterious] Unterhalb des ^Gipfels, ungefähr hier, steht das ^Zelt. Der schützende ^Wald ist etwa anderthalb Kilometer entfernt. Warum bleiben sie oben? Juri Judin vermutete später: Djatlow wollte die Höhe nicht wieder verlieren. Oder das Übernachten am Hang üben.
+@3d {"f":"hang","m":"abend","o":"nachgestellt","amb":"wind"}
+[quietly] Kurz nach siebzehn Uhr geht die Sonne unter. Zwei Stunden später ist es völlig dunkel, nach meiner Berechnung ohne Mond. Niemand hat dort oben die Temperatur gemessen. Wahrscheinlich waren es zwischen minus fünfzehn und minus dreißig Grad. Dazu starker Wind.
+@words {"t":["Dann","passiert","etwas."],"bg":["hang","nacht",{}]}
+[whispers] Und dann passiert etwas. Was genau und wann genau, weiß niemand.
+## nacht | Die Nacht | d
+@3d {"f":"hang","m":"gehen","o":"nach den Fußspuren nachgestellt","l":"NACHT ZUM 2. FEBRUAR","amb":"sturm"}
+[tense] Neun Menschen verlassen das Zelt, durch einen Schnitt in der Wand. Oft wird erzählt, sie seien in Panik davongerannt. Aber die Spuren zeigen etwas anderes. [serious] Sie zeigen Menschen, die gehen. Dicht beieinander, bergab, in Richtung Wald.
+@3d {"f":"baum","m":"feuer","o":"nach dem Fundort nachgestellt","amb":"wind","snd":[["fire",0.5,0.2,8]]}
+[serious] Unter einem großen Nadelbaum machen sie ein kleines Feuer. An dem Baum fehlen später Äste bis in etwa fünf Meter Höhe. Jemand muss hinaufgeklettert sein, mitten in der Nacht.
+@3d {"f":"baum","m":"zurueck","o":"Deutung der Ermittler","amb":"sturm"}
+[tense] Drei von ihnen machen sich offenbar noch einmal auf den Weg. Zurück nach oben, gegen den Wind, zum Zelt. So deuten es die Ermittler. [sad] Keiner von ihnen kommt an.
+@3d {"f":"schlucht","m":"bau","o":"nach dem Fundort nachgestellt","amb":"wind"}
+[quietly] Vier andere suchen Schutz in einer kleinen Schlucht. Sie legen Zweige auf den Schnee, damit niemand auf dem eisigen Boden sitzen muss. Und sie tragen Kleidung von Freunden, die schon gestorben sind.
+@words {"t":["Kein Chaos.","Sie halfen","einander."]}
+[warm] Für mich ist das der wichtigste Punkt in dieser ganzen Geschichte. Diese neun Menschen haben bis zuletzt überlegt gehandelt. Und sie haben einander geholfen.
+===
+## suche | Suche und Fund | c
+@zeit {"t":"Die Suche","i":[["12. Februar","Das Telegramm kommt nicht"],["20. Februar","Die Suche wird beschlossen"],["26. Februar","Das Zelt wird gefunden"],["27. Februar","Die ersten vier Toten"]]}
+[calm] Bis zum ^zwölften Februar sollte ein Telegramm kommen. Es kommt keins. Zuerst wartet man ab, denn Djatlow hatte gesagt, es könne später werden. Am ^zwanzigsten Februar, auf Drängen der Familien, beginnt die Suche. Am ^sechsundzwanzigsten finden zwei Studenten das Zelt. Die Fußspuren kann man nur ein Stück weit verfolgen, nach etwa fünfhundert Metern sind sie zugeschneit. Und ^einen Tag später findet man die ersten Toten.
+@karte {"k":"k_pass","von":[59.440,61.7612,1.5],"bis":[59.443,61.7622,1.75],"pk":[[59.4294,61.7586,"Zelt",0,1],[59.4550,61.7648,"Baum",1],[59.4498,61.7632,"Djatlow"],[59.4484,61.7622,"Slobodin"],[59.4449,61.7621,"Kolmogorowa",1],[59.4539,61.7651,"Schlucht"]]}
+[serious] Vom ^Zelt sind es rund anderthalb Kilometer bis zum ^Baum. Dort liegen Juri Doroschenko und Georgi Kriwonischtschenko. Auf dem Weg zurück nach oben findet man Igor ^Djatlow, dreihundert Meter vom Baum entfernt, dann Rustem ^Slobodin, und am weitesten oben Sina ^Kolmogorowa. Die letzten vier liegen in der ^Schlucht, unter etwa vier Metern Schnee. Sie werden erst Anfang Mai gefunden.
+@akte {"f":"akte1","t":"Die Akte","u":"Eröffnung des Verfahrens, 26. Februar 1959","i":["Sechs sind erfroren","Drei hatten schwere Verletzungen","Schluss 1959: eine „Naturgewalt“"]}
+[serious] So beginnt die Akte. Das Ergebnis der Ärzte: ^Sechs Menschen sind erfroren. ^Drei sind an schweren Verletzungen gestorben, an Brustkorb und Kopf. [ominous] Und nach nur drei Monaten wird das Verfahren eingestellt. Die Ursache, heißt es, sei eine ^Naturgewalt gewesen, die die Gruppe nicht überwinden konnte. Welche, steht da nicht.
+@summary {"a":"Das wissen wir","at":"Wo sie starben und woran.","b":"Das wissen wir nicht","bt":"Was sie aus dem Zelt trieb.","t":""}
+[firm] Halten wir fest: ^Wir wissen, wo sie starben und woran. ^Was sie aus dem Zelt getrieben hat, wissen wir nicht.
+## fragen | Fünf Ungereimtheiten | d
+@punkt {"n":1,"t":"Das aufgeschnittene Zelt","i":["von innen geschnitten"]}
+[tense] Erstens: das Zelt. Eine Gutachterin stellte fest, dass die Schnitte von ^innen kamen. Das zeigt, dass es schnell gehen musste. Einen Angreifer beweist es nicht.
+@punkt {"n":2,"t":"Die fehlenden Schuhe","i":["fast alle Schuhe blieben zurück"]}
+[mysterious] Zweitens: die Kleidung. Im Zelt schläft man ohne Schuhe. Aber warum hat sie später ^niemand geholt? Ein Staatsanwalt sagte dazu: Sie haben das Zelt im Dunkeln einfach nicht mehr gefunden.
+@punkt {"n":3,"t":"Die Verletzungen","i":["innen schwer, außen kaum sichtbar"]}
+[ominous] Drittens: die Verletzungen. ^Innen schwer, außen fast nichts zu sehen. Der Gerichtsmediziner verglich die Kraft mit einem schnell fahrenden Auto. Schläge durch einen Menschen hielt er für zu schwach.
+@punkt {"n":4,"t":"Die Toten aus der Schlucht","i":["drei Monate in Schnee und Wasser"]}
+[calm, serious] Viertens: Bei zwei Toten aus der Schlucht fehlten Augen, bei einer Frau auch die Zunge. Daraus wurden viele Gruselgeschichten. Aber sie lagen ^drei Monate im Schnee und zuletzt im fließenden Wasser. Die Natur erklärt das wahrscheinlich ganz ohne Täter.
+@punkt {"n":5,"t":"Radioaktive Kleidung","i":["nur einzelne Kleidungsstücke","teils abwaschbar"]}
+[mysterious] Und fünftens: An ^einzelnen Kleidungsstücken fand man Radioaktivität. Ein Teil davon war ^abwaschbar. Naheliegend, aber nicht bewiesen: Kriwonischtschenko arbeitete in einer Atomanlage, in der es neunzehnhundertsiebenundfünfzig einen schweren Unfall gab. Und seine Kleidung trugen später andere.
+@frage {"t":"Was trieb sie hinaus?","u":"Schreib es, bevor du die Theorien hörst"}
+[curious] Jetzt du: ^Was hat diese neun Menschen aus dem Zelt getrieben? ^Schreib deine erste Vermutung in die Kommentare, bevor wir zu den Theorien kommen.
+===
+## theorien | Die Theorien | c
+@sicht {"n":"THEORIE EINS","t":"Das Schneebrett","u":"Gaume und Puzrin, 2021","bg":["hang","nacht",{}]}
+[firm] Theorie eins: ein Schneebrett.
+@3d {"f":"hang","m":"brett","o":"Modell nach Gaume und Puzrin, nicht bewiesen","amb":"sturm","snd":[["riser",3,0.1,3]]}
+[tense] Zwei Forscher von Schweizer Hochschulen haben das am Computer berechnet. Die Gruppe schneidet eine Stufe in den Hang. Der Wind weht immer mehr Schnee darüber. Stunden später bricht eine harte Platte ab, vielleicht fünf Meter groß, und rutscht auf das Zelt.
+@waage {"n":"THEORIE EINS","t":"Das Schneebrett","pro":["könnte die Eile erklären","könnte Verletzungen erklären","2022 frische Schneebretter in der Nähe"],"con":["keine Lawinenspuren beim Fund","Schwerverletzte 1,5 km bergab?"]}
+[serious] Dafür spricht: Es könnte die ^Eile erklären und die ^Verletzungen. Und zweitausendzweiundzwanzig wurden nicht weit entfernt ^frische Schneebretter dokumentiert. [calm] Dagegen spricht: Die Sucher sahen ^keine Spuren einer Lawine. Und wie sollen ^Schwerverletzte anderthalb Kilometer weit gekommen sein? Die Forscher sagen selbst: Es ist möglich. Bewiesen ist es nicht.
+@sicht {"n":"THEORIE ZWEI","t":"Der Sturm","u":"schwedisch-russische Expedition 2019","bg":["hang","leer",{}]}
+[firm] Theorie zwei: ein plötzlicher Fallwind.
+@waage {"n":"THEORIE ZWEI","t":"Der Sturm","pro":["braucht keine Lawine","ähnlicher Fall 1978 in Schweden"],"con":["erklärt die Verletzungen nicht","das Zelt stand zum Teil noch"]}
+[serious] Dafür spricht: Er braucht ^keine Lawine. Und in Schweden starben neunzehnhundertachtundsiebzig ^acht von neun Skiwanderern in so einem Sturm. [calm] Dagegen spricht: Wind allein erklärt die ^gebrochenen Knochen nicht. Und das Zelt ^stand zum Teil noch.
+@sicht {"n":"THEORIE DREI","t":"Militär oder Rakete","u":"Spekulation","bg":["hang","nacht",{}]}
+[firm] Theorie drei: ein geheimer Test des Militärs.
+@waage {"n":"THEORIE DREI","t":"Militär oder Rakete","pro":["Kalter Krieg, Akte lange geheim","Leuchten am Himmel gemeldet"],"con":["Leuchten erst Wochen später","kein Dokument, keine Explosionsspuren"]}
+[serious] Dafür spricht: Es war ^Kalter Krieg, und die Akte blieb lange unter Verschluss. Außerdem sahen Zeugen ein ^Leuchten am Himmel, und der Ermittler von damals sagte neunzehnhundertneunzig, er habe das weglassen müssen. [calm] Dagegen spricht: Gut belegt ist dieses Leuchten nur für Mitte Februar und Ende März. ^Da waren die neun längst tot. Und es gibt ^kein Dokument und keine Spuren einer Explosion.
+@gegen {"t":"Wurden sie überfallen?","h":["ERZÄHLT WIRD","IN DER AKTE"],"a":"Die Mansen hätten sie angegriffen","b":"Keine fremden Spuren, kein Kampf"}
+[firm] Und noch etwas zur Fairness. Oft ^heißt es, die Mansen, die dort lebten, hätten die Gruppe angegriffen. Das wurde schon neunzehnhundertneunundfünfzig geprüft: ^keine fremden Spuren, kein Kampf. Die Mansen haben sogar bei der Suche geholfen.
+## irrtum | Was nicht stimmt | b
+@gegen {"t":"Der Name des Berges","h":["ERZÄHLT WIRD","WAS MAN WEISS"],"a":"Er heißt so wegen der neun Toten","b":"Der Name ist älter als das Unglück"}
+[calm] Über diesen Fall wird viel erzählt, was so nicht stimmt. Zum Beispiel, der Berg heiße ^wegen der neun Toten toter Berg. ^Aber den Namen gab es schon vorher. Oft wird er so gedeutet, dass es dort kein Wild gibt.
+@gegen {"t":"Der Aktendeckel","h":["ERZÄHLT WIRD","SAGT DIE BEHÖRDE"],"a":"6. Februar: Man wusste es vorher","b":"Das Datum stammt vom ältesten Blatt"}
+[mysterious] Oder der Aktendeckel. Auf ihm steht der ^sechste Februar, fast drei Wochen vor dem Fund. Wusste also jemand Bescheid? Die ^Staatsanwaltschaft sagt, der Deckel trägt einfach das Datum des ältesten Blattes. Der Beschluss, mit dem das Verfahren beginnt, ist vom sechsundzwanzigsten Februar. [serious] Kritiker überzeugt das nicht. Ein Beweis für eine Vertuschung ist es aber auch nicht.
+@gegen {"t":"Gelöst seit 2021?","h":["SCHLAGZEILE","SAGEN DIE FORSCHER"],"a":"„Das Rätsel ist gelöst“","b":"Es ist möglich, nicht bewiesen"}
+[firm] Und nach der Studie von zweitausendeinundzwanzig hieß es oft, das Rätsel sei ^gelöst. Das behaupten nicht einmal die ^Forscher selbst.
+## neu | Die Schwester | b
+@zeit {"t":"Der Fall heute","i":[["2020","Staatsanwalt: Es war eine Lawine"],["Juni 2026","Familien fordern neue Ermittlungen"],["Dezember 2026","Verdacht: giftiges Gas"]]}
+[calm] ^Zweitausendzwanzig erklärt ein hoher russischer Staatsanwalt, es sei eine Lawine gewesen. Die Gruppe habe sich zu einem Steinrücken gerettet und das Zelt bei der schlechten Sicht nicht wiedergefunden. Er nennt es einen heldenhaften Kampf, ohne Panik. Viele Angehörige überzeugt das nicht. Im ^Juni zweitausendsechsundzwanzig fordern sie neue Ermittlungen, darunter Tatjana Perminowa, die Schwester von Igor Djatlow. Und jetzt, im ^Dezember, kommt ihr Anwalt mit einem neuen Verdacht: Stickstoffdioxid. Ein giftiges Gas, nach einem missglückten Raketenstart.
+@3d {"f":"buero","m":"akten","o":"Symbolszene","amb":"raum"}
+[serious] Wie sicher ist das? Nach Berichten widersprechen Fachleute. Sie sehen in den Obduktionsberichten keine Anzeichen dafür. Und einen Beleg für einen Raketenstart in dieser Nacht habe ich nicht gefunden. [sad] Aber man muss sich das mal vorstellen: Siebenundsechzig Jahre später sucht eine Schwester immer noch nach einer Antwort.
+===
+## fazit | Was bleibt | b
+@3d {"f":"hang","m":"leer","o":"nachgestellt","amb":"wind"}
+[calm] Was bleibt? Am schlüssigsten finde ich eine Kette: Schnee oder Sturm trifft das Zelt. Sie gehen geordnet hinaus, finden nicht zurück und kämpfen stundenlang ums Überleben. [firm] Aber das ist meine Einordnung, kein Beweis.
+@foto {"f":"djatlow","c":"Igor Djatlow","c2":"Der Pass trägt heute seinen Namen","zz":0.1}
+[warm] Der Pass in der Nähe trägt heute den Namen von Igor Djatlow. Und acht seiner Freunde gehören zu diesem Namen dazu.
+@frage {"t":"Schneebrett, Sturm oder etwas anderes?","u":"Schreib mir deine Meinung"}
+[warm] Bleibst du bei deiner Vermutung von vorhin? ^Schneebrett, Sturm oder etwas anderes? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["hang","nacht",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["hang","nacht",{}]}

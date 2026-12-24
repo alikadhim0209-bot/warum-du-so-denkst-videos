@@ -1,0 +1,44 @@
+{
+ "3": [
+  "anfahrt",
+  "klippe"
+ ],
+ "8": "anfahrt",
+ "12": "ost",
+ "13": "turm",
+ "14": [
+  "klippe",
+  "see"
+ ],
+ "19": "klippe",
+ "23": [
+  "ost",
+  "anfahrt"
+ ],
+ "26": "stufen",
+ "27": "schlucht",
+ "28": "klippe",
+ "30": "turm",
+ "31": "schlucht",
+ "32": [
+  "west",
+  "ost"
+ ],
+ "33": "klippe",
+ "34": "west",
+ "37": "west",
+ "40": "stufen",
+ "42": "turm",
+ "43": {
+  "fb": "karte",
+  "fk": 0.12
+ },
+ "44": {
+  "fb": "karte",
+  "fk": 0.08
+ },
+ "45": "turm",
+ "46": "anfahrt",
+ "49": "see",
+ "52": "anfahrt"
+}

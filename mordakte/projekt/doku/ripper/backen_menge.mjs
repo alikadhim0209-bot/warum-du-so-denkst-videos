@@ -1,0 +1,8 @@
+// node ripper/menge/backen_menge.mjs : leichte Fassungen von v1..v6 (weniger Dreiecke) für Menschenmengen -> ripper/menge/l1..l6.glb
+import http from'http';import fs from'fs';import{createRequire}from'module';import fig from'../../mensch/figuren_ripper.mjs';const{chromium}=createRequire('/home/user/lars/mensch/backen.mjs')('playwright');
+const S=(pattern,color,color2)=>({pattern,color,...(color2?{color2}:{})}),M={gender:1,african:0,asian:0,caucasian:1,outfit:'none',accessories:[]},F={...M,gender:0};const P=fig({S,M,F});
+const MT={js:'text/javascript',html:'text/html',json:'application/json',png:'image/png',jpg:'image/jpeg'};
+const sv=http.createServer((q,r)=>fs.readFile('/home/user/lars'+decodeURIComponent(q.url.split('?')[0]).replace(/\.\./g,''),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[q.url.split('?')[0].split('.').pop()]||'application/octet-stream'});r.end(d)}));await new Promise(r=>sv.listen(0,'127.0.0.1',r));
+const br=await chromium.launch(),p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${sv.address().port}/mensch/index.html`);await p.waitForFunction(()=>window.OK);
+for(let i=1;i<7;i++){const[a]=P['v'+i],an=['idle','walk','look_around',...(i===4?[]:['sit_idle']),'talk_gestures',...(i===6?['push']:[])];const u=await p.evaluate(async([a,an])=>{const g=await A.createCharacterGLB({name:'x',...a},{assetsUrl:location.origin+'/mensch/daten/',animations:an,detail:'low'});let s='';for(let i=0;i<g.length;i+=32768)s+=String.fromCharCode(...g.subarray(i,i+32768));return btoa(s)},[a,an]);fs.writeFileSync(`/home/user/doku/ripper/menge/l${i}.glb`,Buffer.from(u,'base64'));console.log('l'+i,(u.length*.75/1e6).toFixed(1))}
+await br.close();sv.close();
