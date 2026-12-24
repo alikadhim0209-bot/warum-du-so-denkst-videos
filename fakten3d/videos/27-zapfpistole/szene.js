@@ -4,6 +4,7 @@ import * as W from 'welt';
 import {pistole,ziehe,halbring,luft,luftKurve,strahl,spritMat,auslauf,wegPunkt,laufBei,LAUF,LV,LG,LOCH,XM,YM,XV,BW,BERN} from './pistole.js';
 import {tankstelle,imAuto,STUTZEN,saeule} from './tankstelle.js';
 import {gesichtPistole} from './gesicht.js';
+import {hook} from './hook.js';
 const MANN={gesicht:'Tariq',outfit:'hemd',farben:{hemd:'#3f6f8f',hose:'#343a44',schuhe:'#6b4a30',guertel:'#4a3222'}};
 const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
 // Linke Hand am Griff der Pistole g: Handfläche oben, Finger greifen vorn herum zum Hebel
@@ -24,8 +25,9 @@ function spiegel(b,r,mat,e){const g=new T.CircleGeometry(r,72);const ring=new T.
 const klackZeit=(b)=>b.zeit(1,'klack')+.02;
 
 export default{stimmung:'neugier',look:'neugier',szenen:[
- {name:'Tanken und Handy',ab:{satz:0},bau(b){const o=tanken(b);
-   return t=>{o.saeule.zahl.setze(31.2+t*4.3);o.g.stelle({zug:1});const m=o.m;m.stehen(t,{beugen:.13,drehen:-.12});greife(m,o.g);const H=o.h(t);m.schau(H.position.toArray(),.8);m.mimik('schmunzeln',.75,{t:t+.4,kopf:false});const e=raus(t/1.6);b.fokus(m.kopf,{blende:1});b.kamera(mix([.62,.86,2.35],[.04,1.30,1.42],e).map((v,i)=>v+(i===0?-.03*t:0)),mix([.05,1.02,-.4],[.05,1.265,-.33],e),lerp(46,40,e),{t})}}},
+ {name:'Gleich läuft es über',ab:{satz:0},bau(b){return einstieg(b,false)}},
+ {name:'Tanken und Handy',ab:{satz:0,wort:'Handy'},bau(b){const o=tanken(b);
+   return t=>{o.saeule.zahl.setze(31.2+t*4.3);o.g.stelle({zug:1});const m=o.m;m.stehen(t,{beugen:.13,drehen:-.12});greife(m,o.g);const H=o.h(t);m.schau(H.position.toArray(),.8);m.mimik('schmunzeln',.75,{t:t+.4,kopf:false});const e=.45+.55*raus(t/.7);b.fokus(m.kopf,{blende:1});b.kamera(mix([.62,.86,2.35],[.04,1.30,1.42],e).map((v,i)=>v+(i===0?-.03*t:0)),mix([.05,1.02,-.4],[.05,1.265,-.33],e),lerp(46,40,e),{t})}}},
  {name:'Sprit steigt',ab:{satz:1},bau(b){b.umgebung('studio',{staerke:.7});b.hintergrund('#0b1016');b.licht({sonne:[1.6,6,2.4],farbe:'#ffe9c8',staerke:3.4,weite:2,ziel:[0,-1,0],umgebung:.6,kante:0});
    const wand=b.stoff('blech',{meter:3,farbe:'#8a929a'});wand.side=T.DoubleSide;const pr=[];for(let i=0;i<=40;i++){const y=-6+i*.17,x=1+.035*Math.sin(y*9)*(y<-1.2?1:0)+(y>.35?(y-.35)*.35:0);pr.push([x,y])}b.dreh(pr,wand,null,null,{seg:90});b.netz(new T.TorusGeometry(1.15,.09,16,80),b.mat('#17191c',{rau:.6}),[0,.86,0],[Math.PI/2,0,0]);
    const g=pistole(b);g.scale.setScalar(2.6);g.rotation.z=-(Math.PI/2-BW);const [tx,ty]=auslauf(LG),tp=V(tx,ty,0).multiplyScalar(2.6).applyQuaternion(g.quaternion);g.position.set(-.34,-.62,-.28).sub(tp);
@@ -58,7 +60,8 @@ export default{stimmung:'neugier',look:'neugier',szenen:[
  {name:'Ohne Elektronik',ab:{satz:8},bau(b){return zerlegt(b)}},
  {name:'Strohhalm',ab:{satz:9},bau(b){return schluerfer(b,0)}},
  {name:'Pfui Benzin',ab:{satz:9,wort:'und'},bau(b){return schluerfer(b,1)}},
- {name:'Einhängen',ab:{satz:9,wort:'macht'},bau(b){return einhaengen(b)}}
+ {name:'Einhängen',ab:{satz:9,wort:'macht'},bau(b){return einhaengen(b)}},
+ {name:'Nächster Tank',ab:{satz:9,wort:'dicht',versatz:.12},bau(b){return einstieg(b,true)}}
  ],
  ton:[{sfx:'motor',ab:0,vol:.22},{sfx:'spritz',ab:0,vol:.3,versatz:.05},{sfx:'whoosh',ab:{satz:1},vol:.4,versatz:-.05},{sfx:'blubb',ab:{satz:1},vol:.55,versatz:.15},{sfx:'blubb',ab:{satz:1,wort:'überläuft'},vol:.6},{sfx:'klack',ab:{satz:1,wort:'klack'},vol:.9},{sfx:'whoosh',ab:{satz:2},vol:.45},{sfx:'ding',ab:{satz:3,wort:'Loch'},vol:.45},{sfx:'tick',ab:{satz:3},vol:.3,versatz:.1},
   {sfx:'whoosh',ab:{satz:4},vol:.55},{sfx:'spritz',ab:{satz:4,wort:'rauscht'},vol:.45},{sfx:'zisch',ab:{satz:4,wort:'Engstelle'},vol:.4},{sfx:'wind',ab:{satz:5},vol:.4},{sfx:'blubb',ab:{satz:6,wort:'zudeckt'},vol:.7},{sfx:'plopp',ab:{satz:6,wort:'keine'},vol:.4},{sfx:'spannung',ab:{satz:7},vol:.4},{sfx:'tick',ab:{satz:7,wort:'Griff'},vol:.6,versatz:-.05},{sfx:'metall',ab:{satz:7,wort:'knallt'},vol:.8},{sfx:'wumms',ab:{satz:7,wort:'knallt'},vol:.7},
@@ -72,9 +75,9 @@ function hals(b,{NE=-.42,blech=true}={}){const D=x=>V(x[0],x[1],0).applyAxisAngl
   const lm=b.mat(BERN,{rau:.12,lack:.9});lm.side=T.DoubleSide;lm.emissive=new T.Color(BERN);lm.emissiveIntensity=.2;const U={uY:{value:0},uT:{value:0}};lm.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vQ;uniform float uY,uT;').replace('#include <color_fragment>',`#include <color_fragment>
 float ob=uY+.016*sin(vQ.x*13.+uT*11.)+.010*sin(vQ.x*29.-uT*17.);if(vQ.y>ob)discard;float ti=ob-vQ.y;diffuseColor.rgb*=mix(1.1,.58,smoothstep(0.,1.7,ti));diffuseColor.rgb+=vec3(1.,.85,.5)*(smoothstep(.030,.0,ti)*.8);float wi=sin(vQ.x*8.+sin(vQ.y*5.+uT*4.)*1.7+vQ.y*2.);diffuseColor.rgb+=vec3(.20,.12,.02)*wi*.4;`)};lm.customProgramCacheKey=()=>'hals27';
   const vf=new T.Color('#fff'),sk=halbring(0,0,.357,false,vf,vf);const fl=b.netz(ziehe(sk,ba,0,1,160),lm);fl.position.z=-.045;fl.castShadow=false;
-  const am=spritMat({glut:.3}),T1=D(auslauf(LG-.04)),ps=[T1];for(let i=1;i<9;i++)ps.push(T0.clone().addScaledVector(dir,i*.22).add(V(0,-.028*i*i,0)));const L=new T.CatmullRomCurve3(ps).getLength();strahl(b,b.s,ps.map(p=>[p.x,p.y,-.005]),u=>.086-.012*u,am);
+  const am=spritMat({glut:.3}),T1=D(auslauf(LG-.04)),ps=[T1];for(let i=1;i<9;i++)ps.push(T0.clone().addScaledVector(dir,i*.22).add(V(0,-.028*i*i,0)));const L=new T.CatmullRomCurve3(ps).getLength();const sr=strahl(b,b.s,ps.map(p=>[p.x,p.y,-.005]),u=>.086-.012*u,am);
   const bl2=b.viele(150,new T.SphereGeometry(1,12,9),new T.MeshPhysicalMaterial({color:'#ffe9bb',roughness:.06,clearcoat:1,transparent:true,opacity:.7}),(i,z)=>{const [t,y]=z||[0,-9],k=(t*(.7+zufall(i,4)*.8)+zufall(i,1))%1,tief=(1-k)*.95*zufall(i,3),yy=y-tief+.010;let best=null;for(let s=.25;s<1;s+=.02){const p=c.getPointAt(s);if(p.y<yy){best=p;break}}if(!best)return null;const u=zufall(i,2)*2-1;return{p:[best.x+u*.31+.015*Math.sin(t*9+i),yy,-.02+.03*zufall(i,7)],s:(.006+.019*zufall(i,5)**2)*Math.min(1,k*5)}},{schatten:false});
-  return{g,H,dir,T0,setze(t,y,z){U.uY.value=y;U.uT.value=t;const u=am.userData.u;u.uZ.value=u.uZo.value=z;let k=ps.length-1;for(let i=0;i<ps.length;i++)if(ps[i].y<y-.05){k=Math.max(0,i-1+clamp((ps[Math.max(0,i-1)].y-y+.05)/Math.max(.01,ps[Math.max(0,i-1)].y-ps[i].y)));break}u.uBis.value=LAUF+k/(ps.length-1)*L*.45-(k<.1?.2:0);bl2.setze([t,y])}}}
+  return{g,H,dir,T0,strahl:sr,setze(t,y,z){U.uY.value=y;U.uT.value=t;const u=am.userData.u;u.uZ.value=u.uZo.value=z;let k=ps.length-1;for(let i=0;i<ps.length;i++)if(ps[i].y<y-.05){k=Math.max(0,i-1+clamp((ps[Math.max(0,i-1)].y-y+.05)/Math.max(.01,ps[Math.max(0,i-1)].y-ps[i].y)));break}u.uBis.value=LAUF+k/(ps.length-1)*L*.45-(k<.1?.2:0);bl2.setze([t,y])}}}
 function halsSchnitt(b){const h=hals(b),{g,H}=h;labor(b,{ziel:[H.x,H.y,0],weite:1.7});const td=b.zeit(6,'zudeckt'),ts=b.zeit(6,'sobald');const yb=t=>kf(t,[[0,H.y-1.25],[ts,H.y-.85],[td,H.y-.02],[td+.7,H.y+.13]],u=>u);let tz=td;for(let t=0;t<b.dauer+.5;t+=.01)if(yb(t)>H.y-.03){tz=t;break}
   const lu=luft(b,g,{n:135,r:.0155,v:1.35,ab:tz});
   return t=>{g.stelle({zug:1,zeit:6+t*1.5,glut:.6});h.setze(t,yb(t),6+t*1.5);lu.setze(t);const u=stufe(ts-.2,td+.1,t);b.fokus(null,{blende:.3});b.kamera([H.x+lerp(-.8,.25,u),H.y+lerp(.55,.25,u),lerp(3.9,1.75,u)],[H.x+lerp(-.05,-.04,u),H.y-lerp(.38,.16,u),0],34,{t})}}
@@ -106,3 +109,9 @@ function schluerfer(b,teil){const o=tankstelle(b,{nah:true});o.auto.visible=fals
 // Schluss: Pistole zurück in die Säule, anerkennendes Nicken
 function einhaengen(b){const o=tankstelle(b,{nah:true});o.saeule.zahl.setze(50);const m=new Mensch(MANN);b.add(m);m.position.set(.20,0,-1.36);m.rotation.y=1.42;b.aufheller(.5);const g=pistole(b);g.scale.setScalar(.1);b.s.updateMatrixWorld(true);const S=o.saeule,Z=S.localToWorld(V(0,1.06,.30)),qy=new T.Quaternion().setFromEuler(S.rotation);
   return t=>{const e=raus(t/.45);g.quaternion.copy(qy).multiply(new T.Quaternion().setFromEuler(new T.Euler(0,Math.PI/2,0))).multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),1.75-.35*(1-e)));g.position.copy(Z).add(V(-.10*(1-e),.03*(1-e),.16*(1-e)));g.stelle({zug:0});g.updateMatrixWorld(true);const k=stufe(.55,.8,t),nick=Math.sin(clamp((t-.75)/.7)*Math.PI*2)*.0+.16*Math.sin(clamp((t-.70)/.55)*Math.PI);m.stehen(t,{beugen:.10*(1-k)+nick*.35});const p=g.localToWorld(V(-.95,.02,0)),w=p.clone().add(V(-.078-.07*k,-.01-.05*k,.036+.05*k));m.hand('r',w,{finger:[.95,.08,-.28],flaeche:[-.28,0,-.95],ellbogen:[-.5,-1,.4]}).finger('r',lerp(.62,.22,k),{dau:lerp(.6,.2,k)});m.schau([p.x,p.y+.15,p.z],.72);m.k.kopf.rotation.x+=nick;m.k.kopf.updateMatrixWorld(true);m.mimik('schmunzeln',.8,{t,kopf:false});b.fokus(m.kopf,{blende:.7});b.kamera([lerp(.62,.50,t/1.7),1.40,lerp(.42,.85,t/1.7)],[.42,1.22,-1.2],40,{t})}}
+
+// Erstes Bild und Schleife: Stutzen im Schnitt vorn, dahinter der Mann mit Handy. ende=true: neue Tankfüllung, letztes Bild = erstes Bild
+function einstieg(b,ende){const o=tanken(b),m=o.m,vor=new Set(b.s.children),h=hals(b,{NE:-.30,blech:false}),G=new T.Group();for(const c of [...b.s.children])if(!vor.has(c))G.add(c);b.add(G);const k=.115;G.scale.setScalar(k);const O=V(.065,1.165,.62);G.position.set(O.x-h.H.x*k,O.y-h.H.y*k,O.z);const pi=h.g,p0=pi.position.clone(),D=b.dauer;b.punkt([.12,1.35,1.1],'#fff1dc',.5,1);const hk=ende?null:hook(b,['Stoppt ganz','ohne Elektronik'],{gelb:['ohne','Elektronik'],y:.10,bis:D-.14});
+  return t=>{const z=ende?t-D:t,hoch=z<0?-.36+1.9*z*(1+.0*z):-.36+.26*(z/Math.max(.6,D));o.g.stelle({zug:1});o.saeule.zahl.setze(ende?Math.max(0,31.2+z*4.3):31.2+z*4.3);m.stehen(z+9,{beugen:.13,drehen:-.12});greife(m,o.g);const H=o.h(z+9);m.schau(H.position.toArray(),.8);m.mimik('schmunzeln',.75,{t:z+9,kopf:false});
+    const rein=ende?1-raus(clamp(t/(D*.55))):0;pi.position.copy(p0).addScaledVector(h.dir,-1.5*rein);pi.stelle({zug:1,zeit:20+z*1.5,glut:.6,bis:ende?LAUF*clamp((t-D*.30)/(D*.35))*1.2+.01:99});h.setze(z+9,h.H.y+hoch,20+z*1.5);h.strahl.visible=!ende||t>D*.62;
+    b.fokus([O.x,O.y,O.z],{blende:.45});b.kamera([.05-.02*z,1.27,1.50-.05*z],[.012,1.27,.4],44,{t:z+9,wackeln:.003,schuettel:ende?0:.0008});hk&&hk(t)}}
