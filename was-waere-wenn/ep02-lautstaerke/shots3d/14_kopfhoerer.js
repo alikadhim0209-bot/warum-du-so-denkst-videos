@@ -113,7 +113,7 @@ module.exports = (S, L) => {
   // 16 "Du nickst im Takt": was Irmi sieht
   S([7, 'Du', 2], 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2c_kh2', off: -.08 }, k => { k.weg([.45, .75, 'lin']); k.cam([950, 480, 1.12]); held(k, { n: 1.7 }); irmi(k, { x: .02, y: 2.7, weich: 2 }); });
   // 17 Sein Mund, nur fuer uns. Irmi wartet hinter ihm auf die Antwort
-  S(8, 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2c_kh1', off: -.1 }, k => { k.mood('pause'); k.weg(.55); irmi(k, { emo: 'curious', noblink: true }); held(k, { emo: 'neutral' }); });
+  S(8, 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2c_kh1', off: -.1 }, k => { k.mood('pause'); k.weg(.55); held(k, { emo: 'neutral' }); irmi(k, { emo: 'curious', noblink: true }); }); // Irmi zuletzt: Ringe laufen hinter ihr, nicht ueber ihr Gesicht
   // 18 Von der Tuer aus: kein Mund, nur ein Nicken
   S([8, 'Irmi'], 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2c_kh2', off: -.04 }, k => { k.weg([.75, 1, 'lin']); k.cam([960, 470, 1.2]); held(k, { n: 1.8 }); irmi(k, { x: .02, y: 2.7, weich: 2 }); });
   // 19 Sie sieht das Nicken und freut sich
