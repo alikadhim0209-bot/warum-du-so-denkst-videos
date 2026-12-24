@@ -37,3 +37,9 @@ F = {
 }
 if NAME == 'e7_strasse':
     fahrten('e7_strasse', F[ANSICHT])
+# Teil D: dieselbe Strecke wie d_renn, aber alle 1,5 m eine Stuetze (d_renn hat zwischen seinen drei Stuetzen Loecher)
+if NAME == 'e7_strasse' and ANSICHT == 'b':
+    fahrten('e7_strasse', {'d_e7d_renn': ([((17 - 1.5 * _i, .7, 1.3), (16 - 1.5 * _i, 4.4, 1.05), 28) for _i in range(9)], [])})
+# Teil D: t_lang und d_lang mit fuenf Stuetzen und mehr Flicken (gleicher Weg), damit die Fahrt in der Mitte keine Luecken hat
+if NAME == 'e7_strasse' and ANSICHT in 'ab':
+    fahrten('e7_strasse', {('t' if ANSICHT == 'a' else 'd') + '_e7d_lang': ([((-4.5 + .35 * _i, 3.9, 1.5), (8 + .35 * _i, 3.9, 1.3), 28) for _i in range(5)], [], {'flicken': 6})})
