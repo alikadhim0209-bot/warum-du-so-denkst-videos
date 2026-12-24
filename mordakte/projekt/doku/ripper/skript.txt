@@ -15,7 +15,9 @@
 [curious] Trotzdem liest man oft: Der Fall ist GELÖST, durch die DNA auf einem alten Schal. [mysterious] Was daran stimmt, erzähle ich dir am Ende. Zuerst geht es um die, die fast immer vergessen werden.
 ## frauen | Fünf Frauen | b
 @3d {"f":"markt","m":"gang","o":"nachgestellt","l":"WHITECHAPEL, 1888","amb":"nacht"}
-[calm] Whitechapel, im armen Osten von London. Tagsüber Markt und Gedränge. Und abends die Frage, wo man schläft.
+[calm] Whitechapel, im armen Osten von London.
+@foto {"f":"dore","c":"Wentworth Street, Whitechapel","c2":"Stich von Gustave Doré, 1872 · Wellcome Collection, gemeinfrei","zz":0.12,"amb":"nacht"}
+[calm] Tagsüber Markt und Gedränge. Und abends die Frage, wo man schläft.
 @zahl {"n":"8.500","t":"Menschen schliefen hier jede Nacht in einer Massenunterkunft","u":"233 solcher Häuser zählte man in Whitechapel","bg":["kueche","feuer",{}]}
 [serious] Rund ^achttausendfünfhundert Menschen schlafen in billigen Unterkünften. Ein Bett kostet vier Pence. Wer die nicht hat, steht auf der STRASSE.
 @zitat {"t":"a quiet woman","u":"„eine ruhige Frau“, Emily Holland über Polly Nichols","bg":["gasse","polly",{}]}
@@ -68,6 +70,8 @@
 [urgent] Er selbst hat keine Pfeife. Er holt den Nachtwächter aus dem Lagerhaus nebenan, und der pfeift um HILFE.
 @karte {"k":"k_white","q":"EIGENE SCHEMATISCHE KARTE, LAGE UNGEFÄHR","von":[-0.0700,51.5145,1.45],"bis":[-0.0706,51.5143,1.7],"pk":[[-0.0657,51.5137,"Berner Street, gegen 1:00"],[-0.078,51.5138,"Mitre Square, 1:44",0,1]],"weg":[[[-0.0657,51.5137],[-0.0660,51.5147],[-0.0714,51.5157],[-0.0742,51.5145],[-0.0757,51.5139],[-0.0777,51.5143],[-0.078,51.5138]]]}
 [sad, slower] Rund zwölf Minuten Fußweg liegen zwischen den beiden Orten. Zwei Frauen, getötet in EINER Nacht.
+@foto {"f":"z_spalte","c":"„Ganz London ist entsetzt“","c2":"Waterbury Evening Democrat, USA, 1. Oktober 1888 · Library of Congress","zz":0.1,"amb":"nacht","snd":[["papier",0.4,0.3]]}
+[shocked] Schon am nächsten Tag steht es sogar in Amerika auf der Titelseite: GANZ London ist entsetzt.
 ===
 ## schrift | Die Schrift an der Wand | d
 @3d {"f":"wand","m":"fund","o":"nachgestellt","l":"GOULSTON STREET, GEGEN 2:55 UHR","amb":"nacht"}
@@ -83,6 +87,8 @@
 [quietly] Fast sechs Wochen bleibt es still. In der Nacht zum neunten November regnet es. Eine Nachbarin hört Mary Jane Kelly in ihrem Zimmer SINGEN, ein altes Lied über ein Veilchen.
 @3d {"f":"gasse","m":"fenster","o":"nachgestellt","l":"MILLER'S COURT 13","amb":"nacht"}
 [whispers] Gegen vier Uhr hören zwei Frauen einen Ruf. Niemand reagiert, solche Rufe gibt es hier oft. [sad, slower] Am Vormittag soll jemand die Miete holen. Er findet Mary Jane tot.
+@foto {"f":"z_karte","c":"Das Viertel, gedruckt am 9. November 1888","c2":"The Evening World, New York · Library of Congress","zz":0.12,"amb":"nacht","snd":[["papier",0.4,0.3]]}
+[grave] Noch am SELBEN Tag druckt eine Zeitung in New York diese Karte vom Viertel.
 @3d {"f":"markt","m":"trauer","o":"nachgestellt","l":"NOVEMBER 1888","amb":"nacht","snd":[["kirchenglocke",0.3,0.3]]}
 [soft, sad] Zu ihrer Beerdigung kommen Tausende. Von ihrer Familie kommt NIEMAND.
 ===
@@ -96,9 +102,15 @@
 @liste {"t":"Was der Polizei 1888 fehlte","i":["Fingerabdrücke: Scotland Yard erst ab 1901","DNA: fast hundert Jahre später","Fotos vom Tatort: kaum üblich"],"bg":["gasse","leer",{}]}
 [firm] Man muss fair sein: ^Fingerabdrücke nutzt Scotland Yard erst ab neunzehnhunderteins. ^DNA kommt fast hundert Jahre später. Und ^Fotos vom Tatort sind kaum üblich.
 @3d {"f":"markt","m":"zeitung","o":"nachgestellt","amb":"nacht","snd":[["papier",0.8,0.3]]}
-[energetic] Die Zeitungen haben jeden Tag eine neue GESCHICHTE. Und Ende September bekommt eine Nachrichtenagentur einen Brief in roter Tinte.
+[energetic] Die Zeitungen haben jeden Tag eine neue GESCHICHTE.
+@foto {"f":"z_fiend","c":"„Ist er der Unhold?“","c2":"The Evening World, New York, 1. Oktober 1888 · Library of Congress","zz":0.12,"amb":"raum"}
+[skeptical] Ein Fremder wird verhaftet, und schon fragt ein Blatt: Ist ER es? Verurteilt wurde dafür nie jemand.
+@3d {"f":"buero","m":"stapel","o":"nachgestellt","amb":"raum"}
+[tense] Und Ende September bekommt eine Nachrichtenagentur einen Brief in roter Tinte.
 @3d {"f":"buero","m":"brief","o":"nachgestellt, Text unleserlich","amb":"raum","snd":[["papier",0.4,0.3]]}
 [ominous] „Lieber Chef“ steht darüber, auf Englisch „Dear Boss“. Und darunter ein Name, den vorher niemand kannte: JACK THE RIPPER.
+@foto {"f":"z_boss","c":"„Dear Boss … Jack, the Ripper“","c2":"Waterbury Evening Democrat, 1. Oktober 1888 · Library of Congress","zz":0.1,"amb":"raum","snd":[["papier",0.4,0.3]]}
+[amazed] Am ersten Oktober steht dieser Name schon in der Zeitung. Hier siehst du den echten Druck von damals.
 @3d {"f":"buero","m":"lesen","n":"v5b","o":"nachgestellt","amb":"raum"}
 [serious] Geschrieben hat ihn vermutlich ein Journalist, bewiesen ist das nicht. [firm] Vielleicht hat also gar nicht der Mörder diesen Namen erfunden … sondern die PRESSE.
 @3d {"f":"buero","m":"stapel","o":"nachgestellt","amb":"raum","snd":[["papier",0.6,0.3],["papier",4,0.3]]}
