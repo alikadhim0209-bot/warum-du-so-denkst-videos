@@ -117,7 +117,7 @@ if ANSICHT == 'b' and any(_w.startswith('e2c_kh') for _w in sys.argv[sys.argv.in
         for x in (DX0 - .045, DX1 + .045):
             box(x, B + .14, 0, .1, .05, DH + .05, '#c9ab84', .012)
         box((DX0 + DX1) / 2, B + .14, DH, DX1 - DX0 + .19, .05, .1, '#c9ab84', .012)
-    _neu(_laibung)
+    LAIB = _neu(_laibung)
     SPALT = box((DX0 + DX1) / 2, B - .03, .008, DX1 - DX0 - .04, .03, .008, mat('#ffb65e', 1, emit=2.5), 0)      # Licht unter der geschlossenen Tuer
     FLURWAND = [_o for _o in bpy.data.objects if _o.type in ('MESH', 'CURVE') and _o.matrix_world.translation.y > 3.7]
     area(-.6, -2.3, 1.7, 1.2, 9, '#ffd9a8', rot=(70, 0, 0))    # weicher Lampenschein ins Gesicht des Helden
@@ -150,7 +150,16 @@ if ANSICHT == 'b' and any(_w.startswith('e2c_kh') for _w in sys.argv[sys.argv.in
     KH('e2c_kh4', ((1.95, -1.9, 1.26), (-.45, -1.2, 1.1), 32), ((1.68, -1.9, 1.25), (-.45, -1.2, 1.12), 32))      # Held nah, seitlich
     for _o in FLURWAND:                                         # die Kamera steht hinter der Flurwand
         _o.visible_camera = False
+    _spot = [_o for _o in bpy.context.scene.objects if _o.type == 'LIGHT' and _o.data.type == 'SPOT' and _o.location.y > 3]
+    _emp = bpy.data.collections.new('ohne_flurwand')              # der Lichtkeil steht neben der Kamera: er soll die Flurseite der Wand nicht ausbrennen
+    for _o in bpy.context.scene.objects:
+        if _o.type != 'LIGHT' and _o not in LAIB:
+            _emp.objects.link(_o)
+    for _o in _spot:
+        _o.light_linking.receiver_collection = _emp
     KH('e2c_kh2', ((1.06, 4.3, 1.95), (-.04, -.6, 1.12), 31), ((.98, 4.0, 1.9), (-.06, -.6, 1.1), 31))            # ueber Irmis Schulter auf den Hinterkopf
+    for _o in _spot:
+        _o.light_linking.receiver_collection = None
     for _o in FLURWAND:
         _o.visible_camera = True
     _wand(False)

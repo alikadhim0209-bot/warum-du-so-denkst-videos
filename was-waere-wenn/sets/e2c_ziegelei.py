@@ -428,13 +428,13 @@ def fleck(x, y, rx, ry, m, z, n=60, zack=.06):
     return mesh([(*q, z) for q in P], [tuple(range(n))], m)
 
 
-def rasen(n, wo, h=.065, cols=('#6cbd38', '#97d64c', '#4fa233')):
-    """Halme; wo() liefert einen Zufallspunkt."""
+def rasen(n, wo, h=.075, br=.019, cols=('#6cbd38', '#97d64c', '#4fa233')):
+    """Halme; wo() liefert einen Zufallspunkt. Lieber wenige breite Halme (br = halbe Breite): duenne machen Luecken in den Fahrten."""
     V, F, I = [], [], []
     for _ in range(n):
         x, y = wo(); c = random.choice((0, 0, 1, 2))
         for _ in range(3):
-            a, q = random.random() * 6.28, random.uniform(.5, 1.3) * h; dx, dy = math.cos(a) * .011, math.sin(a) * .011; ox, oy = x + random.uniform(-.05, .05), y + random.uniform(-.05, .05); i = len(V)
+            a, q = random.random() * 6.28, random.uniform(.5, 1.3) * h; dx, dy = math.cos(a) * br, math.sin(a) * br; ox, oy = x + random.uniform(-.05, .05), y + random.uniform(-.05, .05); i = len(V)
             V += [(ox - dx, oy - dy, 0), (ox + dx, oy + dy, 0), (ox + random.uniform(-.03, .03), oy + random.uniform(-.03, .03), q)]; F.append((i, i + 1, i + 2)); I.append(c)
     return mesh(V, F, [mat(c, .9) for c in cols], idx=I)
 
@@ -452,9 +452,9 @@ def kulisse(view):
             mesh([(i * 9 - 2.2, -34, .003), (i * 9 + 2.2, -34, .003), (i * 9 + 2.2, 82, .003), (i * 9 - 2.2, 82, .003)], [(0, 1, 2, 3)], mat('#7ccc4b', .95, color2='#8fd95b', noise_scale=.2))
     # Halme
     if fest:
-        rasen(48000, lambda: (random.gauss(0, 7.5), random.gauss(0, 7.5))); rasen(62000, lambda: (random.gauss(0, 18), random.gauss(0, 18)), .08)
+        rasen(15000, lambda: (random.gauss(0, 7.5), random.gauss(0, 7.5))); rasen(16000, lambda: (random.gauss(0, 18), random.gauss(0, 18)), .095, .028)
     else:
-        rasen(26000, lambda: (random.uniform(-58, 2), random.uniform(70, 88)), .1); rasen(16000, lambda: (random.uniform(-46, -16), 92.6 - abs(random.gauss(0, 3.2))), .085); rasen(16000, lambda: (random.uniform(-45, 20), random.uniform(30, 70)), .13)
+        rasen(9000, lambda: (random.uniform(-58, 2), random.uniform(68, 88)), .11, .028); rasen(8500, lambda: (random.uniform(-46, -16), 92.6 - abs(random.gauss(0, 3.2))), .085, .021); rasen(7000, lambda: (random.uniform(-45, 20), random.uniform(30, 68)), .13, .032)
     global FENSTER
     FENSTER = [buendel(bogenfenster, i) for i in range(3)]
     halle(-80, 121, 46, 17, 8.5, art0=0); GELB = ('#eec982', '#e2b566', '#fbe9bd'); halle(-22, 133, 46, 15, 10, art0=1, dach='#4fa095', stein=GELB); halle(32, 136, 36, 14, 7.5, art0=2, dach='#c9705a', stein=('#f3d9a8', '#e6c589', '#fff3d6'))
@@ -565,7 +565,7 @@ def kulisse(view):
     for i, (x, y) in enumerate(((-50, 58), (-47, 72), (-58, 80), (57, 82), (66, 62), (71, 50), (-44, -14), (47, -14))):   # Fahnenmasten
         mast(x, y, 8.5); V = [(x + q * .3, y + .12 * math.sin(q * 1.1), z) for q in range(9) for z in (6.3, 8.2)]; mesh(V, [(2 * q, 2 * q + 2, 2 * q + 3, 2 * q + 1) for q in range(8)], [mat(WIMPEL[i % 4], .8), mat('#fff6e6', .8)], glatt=True, idx=[0, 0, 0, 1, 1, 0, 0, 0])
     flowers(-11.5, -11.5, 11.5, 11.5, 150, h=.11); flowers(-30, -26, 30, 20, 220, h=.12)
-    rasen(16000, lambda: (random.uniform(18, 64), 95.5 - abs(random.gauss(0, 5))), .09)
+    rasen(8000, lambda: (random.uniform(18, 64), 95.5 - abs(random.gauss(0, 5))), .1, .024)
     for x, y, r in ((-31, 48, 1.1), (-28, 62, 1.), (50, 50, 1.1), (48, 66, 1.2), (52, 78, 1.1), (-48, 81, 1.2)):
         setze(BUSCH[int(abs(x)) % 2], x, y, -.05, x * 30, r)
     for x, y in ((-31, -20), (31, -20), (12, -32), (-47, 5), (58, 3), (-52, 37)):
