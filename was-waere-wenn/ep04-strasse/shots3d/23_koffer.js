@@ -41,6 +41,6 @@ module.exports = (S, T) => {
   Z(15, 'p.ek1', k => { A(k, 'petersen0', [1.24, .2], 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'surprised', noblink: true }); H.schlaf(k, 'du4', [[0, -.9, -1.6], [2.6, -.62, -.6, 'lin']], 60, { legs: 'walk' }); k.sfx('bling', .3, .5); k.sfx('bling', 1.2, .4); }, { weg: [.4, .8, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
   Z([15, 'Im'], 'p.ek3', k => { A(k, 'du4', [-.62, .2], -20, { legs: 'sit', seat: H.duSitz(4, .46), emo: 'sleep', arms: 'lap' }); }, { weg: [.2, .6, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
   Z([15, 'Und', 2], 'p.ek2', k => { A(k, 'petersen0', [1.24, .2], -155, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: [[0, 'surprised'], [.9, 'calm']], noblink: true, look: [-.2, .3] }); }, { weg: [.2, .6, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
-  Z(16, 'x.sk2', k => { k.mood('ruhig'); P(k, { emo: 'calm', look: [.4, 0] }); }, { weg: [.6, .8, 'lin'], amb: HELL });
-  Z(17, 'x.sk1', k => { P(k, { emo: [[0, 'calm'], [1.6, 'neutral']], noblink: true, look: [[0, .4, 0], [1.4, -.4, -.3]] }); ST(k, { emo: 'touched', noblink: true }); }, { weg: [.6, 1, 'lin'], amb: HELL });
+  Z(16, 'x.sk1', k => { k.mood('ruhig'); P(k, { emo: 'neutral', look: [.4, 0] }); ST(k, { emo: 'touched', noblink: true }); }, { weg: [.6, .9, 'lin'], amb: HELL });
+  Z(17, 'x.sk2', k => { const e = k.we('weg'); P(k, { noblink: k.t < e + 1.2, emo: [[0, 'neutral'], [e + 1.1, 'calm']], look: [.4, .05] }); }, { weg: [.7, 1, 'lin'], amb: HELL, cam: [[0, 1010, 470, 1.12], [3.4, 1015, 440, 1.3, 'io']] }); // lange auf seinem Gesicht bleiben
 };
