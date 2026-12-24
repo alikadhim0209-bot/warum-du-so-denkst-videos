@@ -8,15 +8,20 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, col, INK, Look, rn
   P.reg('e4b_se_drei', (c, o) => { // Hand mit drei Fingern, Ursprung = Handgelenk, Finger nach oben
     const h = o.haut || '#8a5636', F = (x1, y1, x2, y2, w) => { c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = col(INK); c.lineWidth = w + 13 * Look.strich; c.stroke(); c.strokeStyle = col(h); c.lineWidth = w; c.stroke(); };
     F(-15, -26, -27, -74, 18); F(2, -28, 2, -84, 18); F(18, -24, 31, -70, 18); shape(c, ell(0, -12, 28, 27), h, { lw: 7, shW: 14, shC: 'rgba(130,40,80,.18)', hi: false }); F(-22, -10, 6, -2, 15); });
+  const finger = (c, f, h) => { const z = (w, s) => { c.lineCap = 'round'; c.strokeStyle = s; c.lineWidth = w; for (const [a, b, d, e] of f) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); } }; z(18 + 13 * Look.strich, col(INK)); z(18, col(h)); };
+  const SPITZEN = [[-46, -62], [-17, -84], [14, -84], [43, -64]]; // Fingerspitzen von e4b_se_fuenf
+  P.reg('e4b_se_fuenf', (c, o) => { finger(c, [...SPITZEN.map(([x, y]) => [x * .4, -22, x, y]), [20, -4, 56, -20]], o.haut); shape(c, ell(0, -6, 33, 32), o.haut, { lw: 7, shW: 14, shC: 'rgba(130,40,80,.18)', hi: false }); c.beginPath(); c.ellipse(2, -10, 24, 23, 0, 0, 7); c.fillStyle = col(o.haut); c.fill(); }); // offene Hand, Finger gespreizt nach oben
+  P.reg('e4b_se_zeige', (c, o) => { finger(c, [[-8, 8, -48, 48]], o.haut); shape(c, ell(2, 0, 34, 32), o.haut, { lw: 7, shW: 14, shC: 'rgba(130,40,80,.18)', hi: false }); for (const [x, y] of [[4, 16], [15, 8]]) line(c, [[x, y], [x + 1, y + 12]], 6); }); // Zeigehand, Finger nach unten links
+  P.reg('e4b_se_tellerhand', (c, o) => { // Kalles Hand am Tellerrand, Ursprung = Handballen; o.arm = [x, y] wo der Unterarm herkommt, o.daumen = nur der Daumen (vor dem Teller) bis zum Rand o.rand, o.zu = 1 greift .. 0 los
+    if (o.daumen) { if (o.zu > .02) finger(c, [[0, 0, o.rand[0] * o.zu, o.rand[1] * o.zu]], o.haut); return; }
+    const [x, y] = o.arm, n = Math.hypot(x, y) || 1, a = [x / n * 22, y / n * 22]; line(c, [[x, y], a], 54 + 13 * Look.strich, INK); line(c, [[x, y], a], 54, o.armel); finger(c, [[-14, -8, -10, -34], [4, -10, 8, -36]], o.haut); shape(c, ell(0, 0, 30, 27), o.haut, { lw: 7, shW: 12, hi: false }); });
   P.reg('e4b_se_sohle', (c, o) => { // nackter Fuss von unten, Ursprung = Ferse, Zehen oben; o.wink = Zehenwackeln in Grad
     const h = '#e9b48a', s = '#2b2532'; for (const [x, y, r] of [[-27, -118, 17], [-2, -128, 12], [17, -122, 11], [33, -111, 10], [46, -97, 9]]) { c.save(); c.translate(x, y + 22); c.rotate((o.wink || 0) * Math.PI / 180 * (x < -20 ? 1.6 : .8)); shape(c, ell(0, -22, r, r * 1.15), h, { lw: 8, sh: false }); c.beginPath(); c.ellipse(0, -21, r * .66, r * .78, 0, 0, 7); c.fillStyle = col(s); c.fill(); c.restore(); }
     const f = smooth([[-26, -4], [0, 8], [26, -4], [30, -34], [46, -72], [44, -98], [14, -112], [-22, -108], [-44, -88], [-36, -56], [-30, -32]]); shape(c, f, h, { lw: 9, shW: 12, hi: false });
     c.fillStyle = col(s); c.beginPath(); c.ellipse(1, -18, 21, 19, 0, 0, 7); c.fill(); c.beginPath(); smooth([[-36, -84], [-18, -100], [14, -104], [37, -92], [38, -74], [16, -64], [-10, -66], [-30, -70]])(c); c.fill(); c.globalAlpha = .75; c.beginPath(); smooth([[10, -70], [32, -74], [22, -30], [8, -28]])(c); c.fill(); c.globalAlpha = 1; });
   P.reg('e4b_se_schuh', (c, o) => { shape(c, k => { k.moveTo(-30, -50); k.lineTo(24, -50); k.quadraticCurveTo(38, -34, 66, -28); k.quadraticCurveTo(78, -20, 74, -8); k.lineTo(-32, -8); k.closePath(); }, o.f || '#ff7a3d', { shW: 16, lw: 8 }); shape(c, ell(-3, -50, 27, 8), '#5a2f2a', { lw: 7, sh: false }); shape(c, rr(-36, -14, 116, 14, 7), '#ffffff', { lw: 7, sh: false }); });
-  P.reg('e4b_se_kuchen', (c, o) => { // Teller mit einem Stueck Kuchen, Ursprung = Teller Mitte; o.hand = Hautfarbe der Hand, die ihn haelt
-    if (o.hand) shape(c, ell(-84, 16, 34, 24), o.hand, { lw: 8, shW: 12 });
-    shape(c, ell(0, 0, 96, 18), '#ffffff', { lw: 8, shW: 12 }); shape(c, poly([[-58, -8], [54, -8], [54, -62], [-58, -50]]), '#f0b868', { lw: 8, shW: 14 }); line(c, [[-52, -30], [48, -34]], 9, '#c8453f'); shape(c, poly([[-62, -50], [54, -62], [58, -80], [-58, -70]]), '#ffe9c4', { lw: 7, sh: false }); for (let i = 0; i < 6; i++) shape(c, ell(-46 + i * 19, -73 - i * 1.4 - (i % 2) * 5, 9, 7), '#e0a04e', { lw: 5, sh: false });
-    if (o.hand) shape(c, rr(-104, -16, 46, 22, 11), o.hand, { lw: 7, sh: false }); });
+  P.reg('e4b_se_kuchen', (c, o) => { // Teller mit einem Stueck Kuchen, Ursprung = Unterkante Teller
+    c.translate(0, -18); shape(c, ell(0, 0, 96, 18), '#ffffff', { lw: 8, shW: 12 }); shape(c, poly([[-58, -8], [54, -8], [54, -62], [-58, -50]]), '#f0b868', { lw: 8, shW: 14 }); line(c, [[-52, -30], [48, -34]], 9, '#c8453f'); shape(c, poly([[-62, -50], [54, -62], [58, -80], [-58, -70]]), '#ffe9c4', { lw: 7, sh: false }); for (let i = 0; i < 6; i++) shape(c, ell(-46 + i * 19, -73 - i * 1.4 - (i % 2) * 5, 9, 7), '#e0a04e', { lw: 5, sh: false }); });
   P.reg('e4b_se_heft', (c, o) => { // Schulheft, aufgeschlagen von hinten (Umschlag zum Betrachter), Ursprung = Mitte
     shape(c, poly([[-92, -64], [0, -56], [0, 66], [-92, 58]]), '#3f7fd1', { lw: 8, shW: 14 }); shape(c, poly([[92, -64], [0, -56], [0, 66], [92, 58]]), '#5a96de', { lw: 8, shW: 14 }); shape(c, rr(24, -34, 48, 30, 5), '#ffffff', { lw: 6, sh: false }); });
   P.reg('e4b_se_seite', (c, o) => { // Heftseite gross: jeden Tag dieselbe Aufgabe, ein Haken nach dem anderen; o.n = Haken (Bruchteil = wird gerade gezogen)
@@ -37,11 +42,14 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, col, INK, Look, rn
   S(1, ST, g('sea'), k => { k.mood('neugierig'); k.weg([0, 1, 'lin']); const x = k.kf([[0, -30.4], [k.d + .1, -28.5, 'lin']]);
     [...REIHE].reverse().forEach(([n, X]) => tuer(k, n, X, { zu: [x, 3.7], dreh: undefined, emo: 'neutral', arms: n === 'n3' ? 'crossed' : HAENGT, noblink: true }));
     du(k, { sp: RANZEN, welt: [x, 3.75, GW], blick: -4, legs: 'walk', arms: 'walk' }); });
+  const HF = 1.35, LX = -.2, LY = .76; // Kalles offene Hand (Groesse, aussen, unten in Armlaengen)
   // 2 "Alle sind ganz schlecht in Mathe." Kalle rechnet an den Fingern, kommt auf nichts, guckt seine Hand an.
-  S([1, 'Alle'], ST, g('seb'), k => { const s = k.w('schlecht'); k.weg([0, .8, 'lin']); k.schaerfe(3.1, 5);
-    tuer(k, 'kalle', -29, { blick: -84, emo: [[0, 'think'], [s, 'confused']], look: [[0, -.3, .7], [s + .3, -.6, .2]], arms: [[0, { L: [.02, .28, 'open', 0, 'front'], R: [-.05, .3, 'point', 0, 'front'] }], [s + .3, { L: [.02, .28, 'fist', 0, 'front'], R: [.24, .95, 'relax'] }]], noblink: true }); });
+  S([1, 'Alle'], ST, g('seb'), k => { const s = k.w('schlecht') + .32, q = Math.min(3.99, Math.max(0, (k.t - .1) / .26)), n = Math.floor(q), u = q - n, tipp = Math.sin(Math.min(1, u / .7) * Math.PI), ab = Math.min(1, u / .3), T2 = SPITZEN[Math.max(0, n - 1)], T3 = SPITZEN[n], x = T2[0] + (T3[0] - T2[0]) * ab, y = T2[1] + (T3[1] - T2[1]) * ab, haut = CAST.kalle.skin; k.weg([0, .8, 'lin']); k.schaerfe(3.1, 5);
+    const offen = [LX, LY, 'fist', 0, 'front', undefined, .45], m = (43 - x) / 89, zx = ((x + 48) * HF - 160 + 26 * m) / 181 - LX, zy = LY + ((y - 48) * HF + 26 * m - (1 - tipp) * 22) / 256, tiefer = k.kf([[s, 0], [s + .35, 1, 'io']]);
+    tuer(k, 'kalle', -29, { blick: -84, emo: [[0, 'think'], [s, 'confused']], look: [[0, -.2, .75], [s + .25, -.2, .75]], pitch: .15, arms: { L: offen, R: [zx + tiefer * (.24 - zx), zy + tiefer * (.95 - zy), 'fist', 0, 'front', undefined, .45 - tiefer * .35] },
+      hold: { L: { p: 'e4b_se_fuenf', haut, under: false, s: HF }, ...(tiefer < .5 ? { R: { p: 'e4b_se_zeige', haut, under: false, s: HF } } : {}) }, noblink: true }); });
   // 3 Kalle beugt sich runter: "Zwei mal drei?" Viel zu wichtig.
-  S(2, ST, g('sec'), k => { k.weg([0, 1, 'lin']); k.schaerfe(3.2, 4);
+  S(2, ST, g('sec'), k => { k.weg([0, 1, 'lin']); k.schaerfe(3.2, 4); tuer(k, 'n1', -31, { zu: [-29.9, 3.7], noblink: true, weich: 2.5 });
     tuer(k, 'kalle', -28.85, { zu: [-29.9, 3.7], lean: [[0, -3], [.5, -12]], emo: 'worried', look: [-.4, .7], arms: { L: [.05, .72, 'fist', 0, 'front'], R: [.05, .72, 'fist', 0, 'front'] }, noblink: true });
     du(k, { sp: RANZEN, welt: [-30.12, 4.1, GW], blick: 44, look: [.3, -.6] }); });
   // 4 DU: "Sechs!" Nebenbei, wie "Morgen!".
@@ -51,15 +59,16 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, col, INK, Look, rn
     tuer(k, 'marquardt', -25.05, { zu: [-24.0, 3.7], lean: [[0, 3], [.6, 11]], emo: 'worried', look: [.4, .7], arms: HERZ, noblink: true });
     du(k, { sp: RANZEN, welt: [-23.68, 4.1, GW], blick: 132, look: [-.3, -.6] }); });
   // 6 DU, schon im Weitergehen, ohne hinzusehen: "Sechs!"
-  S(5, ST, { ...g('sef'), lead: .06 }, k => { k.weg([0, .8, 'lin']); k.schaerfe(2, 6); tuer(k, 'marquardt', -25, { zu: [-24, 3.7], emo: 'worried', arms: HERZ, noblink: true });
-    du(k, { sp: RANZEN, welt: [k.kf([[0, -25.35], [k.d + .05, -24.55, 'lin']]), 3.75, GW], blick: -22, legs: 'walk', arms: 'walk', emo: 'deadpan', noblink: true }); });
+  S(5, ST, { ...g('sef'), lead: .06 }, k => { k.weg([0, .8, 'lin']); k.schaerfe(2, 6); const x = k.kf([[0, -24.3], [k.d + .05, -23.6, 'lin']]); tuer(k, 'n4', -23, { zu: [x, 3.7], noblink: true, weich: 1.5 });
+    tuer(k, 'marquardt', -25, { zu: [x - .3, 3.4], look: [-.5, .7], emo: 'worried', arms: { L: [.24, .95, 'relax'], R: [-.36, .36, 'open', 0, 'front', undefined, .34] }, noblink: true });
+    du(k, { sp: RANZEN, welt: [x, 3.3, GW], blick: 14, kopf: -14, legs: 'walk', arms: 'walk', emo: 'deadpan', noblink: true }); });
   // 7 "So geht das jeden Morgen, an jeder Haustuer." Fahrt an der Reihe entlang: jeder beugt sich genau dann vor, wenn DU vorbeikommt.
   S(6, ST, g('seg'), k => { k.weg([.08, .86, 'lin']); const x = -29.35 + 3.51 * Math.min(1, k.t / k.d);
     REIHE.forEach(([n, X]) => { const v = Math.max(0, 1 - Math.abs(X - x) / 1.0); tuer(k, n, X, { zu: [x, 3.9], lean: (X < x ? 1 : -1) * 12 * v, emo: 'worried', look: [X < x ? .4 : -.4, .7], arms: n === 'marquardt' ? HERZ : HAENGT }); });
     du(k, { sp: RANZEN, welt: [x, 3.85, GW], blick: -8, legs: 'walk', arms: 'walk', freq: 1.8, emo: 'neutral' }); });
-  // 8 "Und jedes Mal atmen alle auf." Fuenf Tueren halten die Luft an, dann sacken fuenf Paar Schultern gleichzeitig. Dann Stille.
-  S([6, 'Und'], ST, g('seh'), k => { const a = k.w('alle') - .15; k.weg([0, .8, 'lin']); k.sfx('wind', a, .3); const h = auf(k, a);
-    REIHE.forEach(([n, X]) => tuer(k, n, X, { zu: [-22.4, 2.6], crouch: Math.max(0, h) * .16, dy: Math.min(0, h) * 22, lean: Math.max(0, h) * 3, emo: [[0, 'worried'], [a + .3, 'calm']], arms: n === 'marquardt' ? HERZ : HAENGT, noblink: true })); });
+  // 8 "Und jedes Mal atmen alle auf." Fuenf Tueren halten die Luft an, dann sacken fuenf Paar Schultern, leicht versetzt. Dann Stille.
+  S([6, 'Und'], ST, g('seh'), k => { const a = k.w('alle') - .15; k.weg([0, .8, 'lin']); k.sfx('wind', a, .3);
+    REIHE.forEach(([n, X], i) => { const v = [.05, 0, .12, .07, .16][i], h = auf(k, a + v), H = Math.max(0, h); tuer(k, n, X, { zu: [-22.4, 2.6], crouch: H * .32, squash: Math.min(0, h) * .05 + H * .03, lean: H * 6, pitch: H * .25, emo: [[0, 'worried'], [a + v + .3, 'calm']], arms: n === 'marquardt' ? HERZ : HAENGT, noblink: true }); }); });
   // 9 "Dabei ist Frau Zoellner" Sie steht im Gartentor, streng, Heft aufgeschlagen, guckt DU ueber die Brille nach.
   S([6, 'Dabei'], ST, g('sei'), k => { k.weg([0, 1, 'lin']); k.schaerfe(3, 4);
     k.actor('zoellner', { welt: [-7.6, 4.75, GW], blick: -84, ruhig: true, kopf: [[0, -14], [.5, -14], [1.0, 6]], look: [[0, -.5, .1], [.5, -.5, .1], [.8, 0, .7]], emo: 'deadpan', arms: { L: [-.05, .42, 'grip', 0, 'front'], R: [-.1, .5, 'grip', 0, 'front'] }, hold: { L: { p: 'e4b_se_heft', under: false, x: 40, y: -10, s: .9 } }, noblink: true }); });
@@ -70,21 +79,22 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, col, INK, Look, rn
   // =====================================================================================================================
   // SZENE B, Kindergarten. DU D = (0,-.1), Erzieherin hockt rechts. Achse: DU links, sie rechts.
   const KG = 'e4b_kindergarten_a', f = id => ({ fahrt: 'e4b_kindergarten_' + id }), D = [0, -.1], E = [.92, -.02], HAUT = CAST.erzieherin.skin, SCHUH = CAST.du4.shoes;
-  const drei = (o = {}) => ({ R: { p: 'e4b_se_drei', haut: HAUT, under: false, s: 1.05, ...o } });
+  const drei = (o = {}) => ({ R: { p: 'e4b_se_drei', haut: HAUT, under: false, s: 1.12, x: -8, y: 12, ...o } });
   const erz = (k, o) => k.actor('erzieherin', { welt: E, zu: D, ruhig: true, legs: 'crouch', emo: 'smile', arms: { R: [.02, .1, 'fist', 0, 'front', undefined, .92], L: [.05, .8, 'relax', 0, 'front', undefined, .3] }, hold: drei(), ...o });
   const kinder = (k, o = {}) => { // sitzen hinten auf dem Boden; im Totalen rechts und links von DU, nie hinter einem Kopf
     k.actor('g2', { welt: [1.75, 1.55], blick: -170, ruhig: true, legs: 'sitfloor', emo: 'neutral', look: [-.2, .7], arms: 'front', ...o }); k.actor('g4', { welt: [-2.0, .55], blick: -150, ruhig: true, legs: 'sitfloor', emo: 'neutral', look: [.2, .7], arms: 'front', ...o }); };
   // Kalle draussen am Fenster: hoch = 0 (unter der Fensterbank) .. 1 (steht). Nur im Glas sichtbar.
-  const kalle = (k, hoch, o = {}) => glas(k, () =>
-    k.actor('kalle', { welt: [-2.6, 2.69, -.02 - 1.3 * (1 - hoch)], zu: [.5, -1.7], ruhig: true, noblink: true, emo: 'deadpan', schatten: 0, dick: .3, tiefe: -.1, ...o }), true);
-
-  // Kuchenteller vor Kalle, h = 0 (unter der Fensterbank) .. .3 (steht drauf) .. 1 (vor der Brust)
-  const glas = (k, fn, toepfe) => { // toepfe: die drei Blumentoepfe innen auf der Fensterbank bleiben vor ihm
-    const q = [[-3.52, 2.38], [-1.98, 2.38], [-1.98, 1.005], [-3.52, 1.005]].map(([x, z]) => k.p3(x, 2.7, z)), c = k.ctx; c.save(); c.beginPath(); q.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.clip();
-    if (toepfe) for (const X of [-3.25, -2.75, -2.25]) { const p = (x, z) => k.p3(X + x, 2.6399999999999997, z), a = p(-.085, 1.0), b = p(.085, 1.05), m = p(0, 1.12), f = p(0, 1.24), e = p(.085, 1.12), u = p(0, 1.215), R = Math.hypot(e.x - m.x, e.y - m.y), F = R * .5; c.beginPath(); c.rect(-200, -200, 2320, 1480); c.rect(Math.min(a.x, b.x), b.y, Math.abs(b.x - a.x), Math.abs(a.y - b.y) + 60); c.clip('evenodd');
-      c.beginPath(); c.rect(-200, -200, 2320, 1480); c.ellipse(m.x, m.y, R, Math.abs(u.y - m.y), 0, 0, 7); c.clip('evenodd'); c.beginPath(); c.rect(-200, -200, 2320, 1480); c.arc(f.x, f.y, F, 0, 7); c.clip('evenodd'); }
-    fn(); c.restore(); };
-  const teller = (k, h, hinten) => { hinten(); glas(k, () => k.prop('e4b_se_kuchen', { welt: [-2.5, 2.66, 1.0], hoch: h < .3 ? -.3 + h * 1.35 : .105 + (h - .3) * .06, s: .85, schatten: 0, tiefe: -.12, hand: h > .3 && CAST.kalle.skin })); };
+  // glas: zeichnet fn nur in der Scheibe. Was in der Kulisse vor der Scheibe steht (Toepfe, Blaetter, Blueten), bleibt punktgenau davor: dafuer wird die Tiefe der Scheibe kurz ersetzt. unten = Hoehe der Unterkante
+  const glas = (k, fn, unten = [2.7, 1.005]) => { const q3 = k.q3, c = k.ctx, W = 1920, H = 1080, Q = [[-3.52, 2.7, 2.38], [-1.98, 2.7, 2.38], [-1.98, ...unten], [-3.52, ...unten]].map(p => k.p3(...p)); let alt = null, x0, x1, y0, y1;
+    if (q3.tiefe) { q3.tiefe(); if (!k.zb) { k.zb = q3.zb || (q3.zb = new Float32Array(W * H)); k.zb.set(q3.z); } const K = q3.kam, f = 1 / K[12], g = (v, a, b) => Math.max(a, Math.min(b, v)); alt = k.zb.slice();
+      x0 = g(Math.floor(Math.min(...Q.map(p => p.x))) - 4, 0, W); x1 = g(Math.ceil(Math.max(...Q.map(p => p.x))) + 4, 0, W); y0 = g(Math.floor(Math.min(...Q.map(p => p.y))) - 4, 0, H); y1 = g(Math.ceil(Math.max(...Q.map(p => p.y))) + 4, 0, H);
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const j = y * W + x, z = q3.z[j], wy = K[1] + z * (K[4] * (x + .5 - W / 2) * f + K[7] * (y + .5 - H / 2) * f + K[10]); k.zb[j] = alt[j] < z - .02 || (wy < 2.668 && K[2] + z * (K[5] * (x + .5 - W / 2) * f + K[8] * (y + .5 - H / 2) * f + K[11]) > .945) ? .01 : 1e6; } }
+    c.save(); c.beginPath(); Q.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.clip(); fn(); c.restore(); if (alt) k.zb.set(alt); };
+  const kalle = (k, hoch, o = {}) => glas(k, () => k.actor('kalle', { welt: [-2.6, 2.69, -.02 - 1.3 * (1 - hoch)], zu: [.5, -1.7], ruhig: true, noblink: true, emo: 'deadpan', schatten: 0, ...o }));
+  // Kuchenteller: p = [x, y, z] Unterkante. Kalles Hand haelt ihn am linken Rand von hinten.
+  const TS = .7, BANK = [-2.5, 2.63, .932], VOR = [-2.5, 2.66, 1.14], griff = (p, u = 0) => [p[0] - .12, 2.69, p[2] + .02 + .1 * u];
+  const teller = (k, p, o) => k.prop('e4b_se_kuchen', { welt: p, s: TS, schatten: 0, tiefe: -.1, ...o });
+  const hand = (k, h, p, zu) => { const a = k.p3(...h), b = k.p3(-2.62, 2.69, .7), d = k.p3(p[0] - .135, p[1], p[2] + .03), s = a.ppm / 400 * TS; k.prop('e4b_se_tellerhand', { welt: h, s: TS, schatten: 0, tiefe: -.2, haut: CAST.kalle.skin, armel: CAST.kalle.top, arm: [(b.x - a.x) / s, (b.y - a.y) / s], rand: [(d.x - a.x) / s + 14, (d.y - a.y) / s], daumen: zu !== undefined, zu }); };
 
   // 11 Totale: Raum, Kinder, die Erzieherin geht vor DU in die Hocke
   S(7, KG, f('k1'), k => { k.mood('gemuetlich'); k.weg([0, .7, 'lin']); kinder(k);
@@ -112,12 +122,17 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, col, INK, Look, rn
   S([10, 'Ich'], KG, f('k5'), k => { const h = k.we('warte') + .1; k.weg([0, .4, 'lin']); k.cam([960, 430, 1.2]); k.schaerfe(2.6, 4); k.mood('keine'); kalle(k, k.kf([[h, 0], [h + .9, 1, 'io']])); sitzt(k, { ohne: true }); });
   // 18 Stille, Totale: Alle warten auf dich. Keiner ruehrt sich.
   S([10, 'warte'], KG, { ...f('k1'), off: 1.35 }, k => { k.weg(.7); k.sfx('tick', .3, .35); k.sfx('tock', .95, .35); const zu = [2.05, -3.4]; kinder(k, { zu, blick: undefined, look: [0, 0], emo: 'neutral', arms: 'lap', noblink: true }); kalle(k, 1, { zu });
-    erz(k, { welt: [.95, .5], zu, emo: 'deadpan', noblink: true, arms: { R: [.66, -.12, 'fist', 0, 'front', undefined, .3], L: [.05, .8, 'relax', 0, 'front'] } }); sitzt(k, { zu }); });
+    erz(k, { welt: [.95, .5], zu, look: [[0, 0, 0], [.55, 0, 0], [.63, 1, .1], [.92, 1, .1], [1.0, 0, 0]], blinz: -.02, emo: 'deadpan', noblink: k.t < .5 || k.t > .9, arms: { R: [.66, -.12, 'fist', 0, 'front', undefined, .3], L: [.05, .8, 'relax', 0, 'front'] } }); sitzt(k, { zu }); });
   // 19 "Schwarz?" Zwei schwarze Sohlen, dahinter DU. Ein Zeh zuckt.
-  S(11, KG, f('k5'), k => { k.mood('gemuetlich'); k.weg([.6, 1, 'lin']); k.schaerfe(2.4, 5); const z = k.w('Schwarz') + .5; kalle(k, 1); sitzt(k, { wink: 14 * Math.max(0, Math.sin(Math.min(1, Math.max(0, (k.t - z) / .5)) * Math.PI * 2)), look: [[0, 0, .8], [z - .1, 0, .8], [z + .05, 0, 0]], pitch: [[0, .5], [z - .1, .5], [z + .2, 0]] }); });
+  S(11, KG, f('k5'), k => { k.mood('gemuetlich'); k.weg([.6, 1, 'lin']); k.schaerfe(2.4, 5); const z = k.w('Schwarz') + .42; kalle(k, 1); sitzt(k, { wink: 28 * Math.abs(Math.sin(Math.min(1, Math.max(0, (k.t - z) / .46)) * Math.PI * 2)), look: [[0, 0, .8], [z - .1, 0, .8], [z + .05, 0, 0]], pitch: [[0, .5], [z - .1, .5], [z + .2, 0]] }); });
   // 20 "Dann schreib in die Kommentare," DU dreht den Kopf zum Fenster. Kalle hebt schweigend einen Teller.
-  S([11, 'Dann'], KG, f('k7'), k => { const b = k.w('schreib'); k.weg([0, .7, 'lin']); k.schaerfe(2.6, 3); teller(k, k.kf([[0, 0], [b, 0], [b + .5, 1]]), () => kalle(k, 1, { zu: SITZ }));
-    sitzt(k, { zu: undefined, blick: -62, kopf: [[0, 0], [.1, 0], [.75, -82, 'io']], look: [[0, 0, 0], [.1, 0, 0], [.25, -.5, -.3]] }); });
+  S([11, 'Dann'], KG, f('k7'), k => { const b = k.w('schreib'); k.weg([0, .7, 'lin']); k.schaerfe(2.6, 3); kalle(k, 1, { zu: SITZ }); const p = [VOR[0], VOR[1], VOR[2] - .42 * (1 - k.kf([[b, 0], [b + .5, 1, 'io']]))]; glas(k, () => { hand(k, griff(p), p); teller(k, p); hand(k, griff(p), p, 1); });
+    sitzt(k, { ohne: true, zu: undefined, blick: -62, kopf: [[0, 0], [.1, 0], [.75, -82, 'io']], look: [[0, 0, 0], [.1, 0, 0], [.25, -.5, -.3]] }); });
   // 21 "was deine Nachbarn dazu sagen." Ein Nachbar. Er sagt: Kuchen. Stellt ihn auf die Fensterbank und taucht ab, der Teller bleibt.
-  S([11, 'was'], KG, f('k6'), k => { const n = k.w('Nachbarn'), a = k.le(11) + .06; k.weg([0, .6, 'lin']); k.sfx('click', n + .42, .35); teller(k, k.kf([[0, 1], [n, 1], [n + .45, .3, 'io']]), () => kalle(k, k.kf([[0, 1], [a, 1], [a + .5, 0, 'in']]), { look: [0, .1] })); });
+  S([11, 'was'], KG, f('k6'), k => { const n = k.w('Nachbarn'), a = k.le(11) + .06, ab = n + .42, los = ab + .1; k.weg([0, .6, 'lin']); k.sfx('click', ab, .35);
+    const u = k.kf([[n, 0], [ab, 1, 'io']]), p = VOR.map((v, i) => v + (BANK[i] - v) * u + (i === 2 ? Math.sin(u * Math.PI) * .03 : 0)), G = griff(p, u); // erst abstellen, dann die Hand anheben und hinter der Bank nach unten wegziehen
+    const h = [G[0], G[1], G[2] + k.kf([[los, 0], [los + .16, .05, 'io'], [los + .55, -.36, 'io']])];
+    kalle(k, k.kf([[0, 1], [a, 1], [a + .5, 0, 'in']]), { look: [[0, 0, .1], [n + .1, .2, .8], [los + .3, .2, .8], [los + .45, 0, .1]] }); if (k.t < los + .56) glas(k, () => hand(k, h, p));
+    if (u > .4) k.draw(c => { const m = k.p3(BANK[0], BANK[1], BANK[2]), e = Math.abs(k.p3(BANK[0], BANK[1] - .05, BANK[2]).y - k.p3(BANK[0], BANK[1] + .05, BANK[2]).y); c.globalAlpha = (u - .4) / .6 * .5; c.filter = `blur(${(.008 * m.ppm).toFixed(1)}px)`; c.fillStyle = 'rgb(70,24,50)'; c.beginPath(); c.ellipse(m.x + .015 * m.ppm, m.y + .1 * e, .165 * m.ppm, Math.max(.022 * m.ppm, e * .45), 0, 0, 7); c.fill(); c.filter = 'none'; });
+    teller(k, p); if (k.t < los + .15) glas(k, () => hand(k, h, p, 1 - k.kf([[los, 0], [los + .12, 1]])), [2.62, .93]); });
 };
