@@ -1,1364 +1,173 @@
 [
-{
-"name": "stadtbett",
-"von": 0,
-"bis": 13.4
-},
-{
-"name": "vogelzwitschern",
-"von": 13.4,
-"bis": 16.3
-},
-{
-"name": "stadtbett",
-"von": 19.2,
-"bis": 20.75
-},
-{
-"name": "stadtbett",
-"von": 20.75,
-"bis": 29.3
-},
-{
-"name": "grillen",
-"von": 22.4,
-"bis": 23.2
-},
-{
-"name": "grillen",
-"von": 29.3,
-"bis": 31.2
-},
-{
-"name": "stadtbett",
-"von": 31.0,
-"bis": 36.05,
-"fern": 0.6
-},
-{
-"name": "stadtbett",
-"von": 36.05,
-"bis": 39.1
-},
-{
-"name": "regen",
-"von": 39.0,
-"bis": 57.4,
-"optionen": {
-"art": "strasse",
-"staerke": 0.8
-}
-},
-{
-"name": "regen",
-"von": 57.4,
-"bis": 59.6,
-"laut": -32
-},
-{
-"name": "stadtbett",
-"von": 57.4,
-"bis": "ende",
-"laut": -33
-},
-{
-"name": "vogelzwitschern",
-"von": 59.5,
-"bis": "ende"
-},
-{
-"t": 0.05,
-"name": "reifenquietschen",
-"dauer": 0.75,
-"pan": 0.2
-},
-{
-"t": 0.3,
-"name": "sirene",
-"dauer": 2.0,
-"fern": 0.6,
-"pan": -0.4
-},
-{
-"t": 0.95,
-"name": "aufprall",
-"optionen": {
-"art": "leicht"
-},
-"laut": -8,
-"pan": 0.1
-},
-{
-"t": 1.0,
-"name": "tuer_auf",
-"laut": -10,
-"pan": 0.2
-},
-{
-"t": 1.45,
-"name": "reifenquietschen",
-"dauer": 0.4,
-"laut": -13,
-"pan": -0.4
-},
-{
-"t": 1.5,
-"name": "tuer_zu",
-"laut": -13,
-"pan": 0.2
-},
-{
-"t": 1.75,
-"name": "schritte",
-"dauer": 0.6,
-"laut": -13,
-"optionen": {
-"n": 4
-}
-},
-{
-"t": 2.28,
-"name": "glasbruch",
-"vorn": true,
-"pan": 0.3
-},
-{
-"t": 2.77,
-"name": "glasbruch",
-"seed": 4,
-"pan": -0.3,
-"laut": -6
-},
-{
-"t": 3.35,
-"name": "wusch",
-"laut": -14
-},
-{
-"t": 3.6,
-"name": "wasserstrahl",
-"dauer": 2.3,
-"laut": -15
-},
-{
-"t": 4.4,
-"name": "papier",
-"laut": -13
-},
-{
-"t": 4.8,
-"name": "papier",
-"optionen": {
-"art": "knuellen"
-},
-"laut": -9
-},
-{
-"t": 5.2,
-"name": "kuss",
-"laut": -10
-},
-{
-"t": 5.72,
-"name": "wusch",
-"laut": -11
-},
-{
-"t": 5.95,
-"name": "aufprall",
-"optionen": {
-"art": "dumpf"
-},
-"laut": -14
-},
-{
-"t": 6.0,
-"name": "motor",
-"dauer": 2.4,
-"optionen": {
-"art": "sport",
-"drehzahl": [
-[
-0,
-1000
-],
-[
-0.4,
-4800
-],
-[
-2.4,
-3000
-]
-]
-},
-"laut": -11
-},
-{
-"t": 6.12,
-"name": "reifenquietschen",
-"dauer": 0.45,
-"laut": -11
-},
-{
-"t": 6.14,
-"name": "wusch",
-"laut": -15,
-"pan": -0.2
-},
-{
-"t": 6.24,
-"name": "aufprall",
-"optionen": {
-"art": "blech"
-},
-"laut": -9,
-"pan": 0.2
-},
-{
-"t": 6.26,
-"name": "platschen",
-"laut": -9,
-"pan": 0.2
-},
-{
-"t": 6.28,
-"name": "wasserstrahl",
-"dauer": 2.2,
-"laut": -14,
-"pan": 0.2
-},
-{
-"t": 7.26,
-"name": "aufprall",
-"optionen": {
-"art": "schwer"
-},
-"laut": -14,
-"pan": 0.3
-},
-{
-"t": 7.55,
-"name": "papier",
-"optionen": {
-"art": "flattern"
-},
-"laut": -7
-},
-{
-"t": 8.6,
-"name": "reifenquietschen",
-"dauer": 0.55,
-"laut": -11,
-"pan": -0.3
-},
-{
-"t": 8.65,
-"name": "garagentor",
-"dauer": 0.5,
-"laut": -15,
-"pan": 0.4
-},
-{
-"t": 8.95,
-"name": "sirene",
-"dauer": 1.2,
-"optionen": {
-"art": "heul"
-},
-"laut": -13,
-"pan": 0.3
-},
-{
-"t": 9.78,
-"name": "reifenquietschen",
-"dauer": 0.45,
-"laut": -9,
-"pan": 0.2
-},
-{
-"t": 9.98,
-"name": "hund",
-"laut": -14,
-"pan": 0.3
-},
-{
-"t": 10.15,
-"name": "hupe",
-"optionen": {
-"art": "lkw"
-},
-"laut": -9,
-"dauer": 0.45
-},
-{
-"t": 10.5,
-"name": "motor",
-"dauer": 1.55,
-"optionen": {
-"art": "sport",
-"drehzahl": [
-[
-0,
-1200
-],
-[
-0.4,
-3800
-],
-[
-1.5,
-3200
-]
-]
-},
-"laut": -14
-},
-{
-"t": 10.6,
-"name": "motor",
-"dauer": 1.2,
-"optionen": {
-"art": "lkw",
-"drehzahl": [
-[
-0,
-900
-],
-[
-0.6,
-1800
-],
-[
-1.2,
-1500
-]
-]
-},
-"laut": -16,
-"pan": [
-0.2,
--0.4
-]
-},
-{
-"t": 10.95,
-"name": "reifenquietschen",
-"dauer": 0.35,
-"laut": -12,
-"pan": 0.2
-},
-{
-"t": 11.3,
-"name": "papier",
-"optionen": {
-"art": "flattern"
-},
-"laut": -14
-},
-{
-"t": 12.03,
-"name": "aufprall",
-"optionen": {
-"art": "blech"
-},
-"laut": -7,
-"vorn": true
-},
-{
-"t": 12.1,
-"name": "vorbeifahrt",
-"dauer": 1.0,
-"laut": -14,
-"optionen": {
-"art": "lkw"
-}
-},
-{
-"t": 12.45,
-"name": "zischen",
-"laut": -14
-},
-{
-"t": 12.65,
-"name": "gemurmel",
-"dauer": 0.6,
-"laut": -16
-},
-{
-"t": 13.1,
-"name": "zischen",
-"laut": -14
-},
-{
-"t": 13.38,
-"name": "wusch",
-"laut": -8
-},
-{
-"t": 13.42,
-"name": "garagentor",
-"dauer": 0.75,
-"laut": -14
-},
-{
-"t": 14.25,
-"name": "klick",
-"laut": -9
-},
-{
-"t": 14.3,
-"name": "klingeln",
-"optionen": {
-"f": 1800,
-"n": 1
-},
-"laut": -13
-},
-{
-"t": 14.52,
-"name": "hupe",
-"laut": -11,
-"dauer": 0.22
-},
-{
-"t": 14.74,
-"name": "hupe",
-"laut": -10,
-"dauer": 0.25
-},
-{
-"t": 15.22,
-"name": "wusch",
-"laut": -8
-},
-{
-"t": 15.95,
-"name": "klingeln",
-"optionen": {
-"f": 2100,
-"n": 2
-},
-"laut": -13
-},
-{
-"t": 16.7,
-"name": "papier",
-"optionen": {
-"art": "auf_tisch"
-},
-"laut": -12
-},
-{
-"t": 17.4,
-"name": "papier",
-"optionen": {
-"art": "auf_tisch"
-},
-"laut": -11,
-"seed": 3
-},
-{
-"t": 18.18,
-"name": "plopp",
-"laut": -10
-},
-{
-"t": 18.62,
-"name": "klick",
-"laut": -11
-},
-{
-"t": 19.2,
-"name": "motor",
-"dauer": 1.5,
-"optionen": {
-"art": "lkw",
-"drehzahl": [
-[
-0,
-1200
-],
-[
-1.5,
-1700
-]
-]
-},
-"laut": -12
-},
-{
-"t": 19.25,
-"name": "kette",
-"dauer": 1.3,
-"laut": -13,
-"pan": [
--0.4,
-0.1
-]
-},
-{
-"t": 19.3,
-"name": "rueckfahrpiepen",
-"dauer": 1.3,
-"laut": -20
-},
-{
-"t": 20.72,
-"name": "wusch",
-"laut": -11
-},
-{
-"t": 21.1,
-"name": "schritte",
-"dauer": 0.8,
-"laut": -13,
-"optionen": {
-"n": 5
-}
-},
-{
-"t": 21.98,
-"name": "kofferraum",
-"optionen": {
-"art": "auf"
-},
-"vorn": true,
-"laut": -5
-},
-{
-"t": 23.35,
-"name": "wusch",
-"laut": -17
-},
-{
-"t": 23.9,
-"name": "plopp",
-"laut": -11
-},
-{
-"t": 24.98,
-"name": "stempel",
-"laut": -13
-},
-{
-"t": 25.35,
-"name": "stempel",
-"laut": -12
-},
-{
-"t": 25.75,
-"name": "schritte",
-"dauer": 0.8,
-"laut": -12,
-"optionen": {
-"n": 6
-},
-"pan": 0.4
-},
-{
-"t": 26.73,
-"name": "aufprall",
-"optionen": {
-"art": "dumpf"
-},
-"laut": -8
-},
-{
-"t": 26.8,
-"name": "kasse",
-"vorn": true,
-"laut": -6
-},
-{
-"t": 27.3,
-"name": "plopp",
-"optionen": {
-"hoehe": 0.7
-},
-"laut": -12
-},
-{
-"t": 27.45,
-"name": "kofferraum",
-"optionen": {
-"art": "zu"
-},
-"laut": -10
-},
-{
-"t": 27.5,
-"name": "motor",
-"dauer": 0.75,
-"optionen": {
-"art": "sport",
-"drehzahl": [
-[
-0,
-1500
-],
-[
-0.3,
-5200
-],
-[
-0.7,
-2600
-]
-]
-},
-"laut": -13
-},
-{
-"t": 28.2,
-"name": "kofferraum",
-"optionen": {
-"art": "auf"
-},
-"laut": -8
-},
-{
-"t": 28.72,
-"name": "klingeln",
-"optionen": {
-"f": 2600,
-"n": 3
-},
-"laut": -8
-},
-{
-"t": 29.55,
-"name": "telefon",
-"dauer": 0.8,
-"optionen": {
-"art": "amt"
-},
-"laut": -16
-},
-{
-"t": 29.6,
-"name": "rueckfahrpiepen",
-"dauer": 0.8,
-"laut": -15
-},
-{
-"t": 29.7,
-"name": "motor",
-"dauer": 1.3,
-"optionen": {
-"art": "lkw",
-"drehzahl": [
-[
-0,
-1000
-],
-[
-0.7,
-800
-],
-[
-1.3,
-850
-]
-]
-},
-"laut": -18
-},
-{
-"t": 30.62,
-"name": "kette",
-"laut": -17
-},
-{
-"t": 31.32,
-"name": "tuer_auf",
-"laut": -15
-},
-{
-"t": 31.55,
-"name": "stoppuhr",
-"dauer": 1.2,
-"laut": -19
-},
-{
-"t": 33.12,
-"name": "klavier",
-"optionen": {
-"f": 523
-},
-"laut": -12
-},
-{
-"t": 33.4,
-"name": "papier",
-"optionen": {
-"art": "blatt"
-},
-"laut": -17,
-"pan": -0.4
-},
-{
-"t": 33.72,
-"name": "klavier",
-"optionen": {
-"f": 659
-},
-"laut": -14
-},
-{
-"t": 35.46,
-"name": "stempel",
-"laut": -5,
-"vorn": true
-},
-{
-"t": 35.7,
-"name": "klavier",
-"optionen": {
-"f": 2093
-},
-"laut": -8,
-"vorn": true
-},
-{
-"t": 35.92,
-"name": "wusch"
-},
-{
-"t": 36.3,
-"name": "hupe",
-"laut": -12,
-"pan": -0.6
-},
-{
-"t": 36.62,
-"name": "hupe",
-"dauer": 0.5,
-"optionen": {
-"art": "lkw"
-},
-"laut": -14,
-"pan": 0.5
-},
-{
-"t": 37.05,
-"name": "hupe",
-"optionen": {
-"art": "klein",
-"mal": 2
-},
-"laut": -14,
-"pan": 0.1
-},
-{
-"t": 37.95,
-"name": "rueckfahrpiepen",
-"dauer": 1.0,
-"laut": -14
-},
-{
-"t": 38.0,
-"name": "motor",
-"dauer": 1.1,
-"optionen": {
-"art": "lkw",
-"drehzahl": [
-[
-0,
-900
-],
-[
-1.1,
-2200
-]
-]
-},
-"laut": -18
-},
-{
-"t": 38.55,
-"name": "donner",
-"optionen": {
-"fern": 0.4
-},
-"laut": -7
-},
-{
-"t": 39.05,
-"name": "donner",
-"laut": -11,
-"seed": 4
-},
-{
-"t": 39.62,
-"name": "reifenquietschen",
-"dauer": 0.35,
-"laut": -12
-},
-{
-"t": 39.9,
-"name": "platschen",
-"laut": -9
-},
-{
-"t": 40.67,
-"name": "tuer_auf",
-"laut": -12
-},
-{
-"t": 41.2,
-"name": "geige",
-"dauer": 0.9,
-"optionen": {
-"f": 440
-},
-"fern": 0.9,
-"laut": -20
-},
-{
-"t": 41.24,
-"name": "tuer_zu",
-"laut": -13
-},
-{
-"t": 42.0,
-"name": "tuer_auf",
-"laut": -13
-},
-{
-"t": 42.09,
-"name": "aufprall",
-"optionen": {
-"art": "blech"
-},
-"laut": -11
-},
-{
-"t": 42.35,
-"name": "schritte",
-"optionen": {
-"n": 7,
-"tempo": 2.4,
-"boden": "nass"
-},
-"laut": -15
-},
-{
-"t": 44.75,
-"name": "schritte",
-"optionen": {
-"n": 2,
-"tempo": 3,
-"boden": "nass"
-},
-"laut": -14
-},
-{
-"t": 45.98,
-"name": "aufprall",
-"optionen": {
-"art": "dumpf"
-},
-"laut": -15
-},
-{
-"t": 46.32,
-"name": "klingeln",
-"optionen": {
-"f": 3000,
-"n": 1
-},
-"laut": -14
-},
-{
-"t": 46.64,
-"name": "klick",
-"laut": -5,
-"vorn": true
-},
-{
-"t": 46.88,
-"name": "klick",
-"laut": -5,
-"seed": 3,
-"vorn": true
-},
-{
-"t": 47.1,
-"name": "geige",
-"dauer": 1.7,
-"optionen": {
-"f": 392
-},
-"laut": -13
-},
-{
-"t": 49.4,
-"name": "wusch",
-"laut": -14
-},
-{
-"t": 49.66,
-"name": "aufprall",
-"dauer": 0.6,
-"optionen": {
-"art": "schwer"
-},
-"laut": -12
-},
-{
-"t": 50.3,
-"name": "metallklaue",
-"vorn": true,
-"laut": -5
-},
-{
-"t": 50.4,
-"name": "schritte",
-"optionen": {
-"n": 3,
-"tempo": 6,
-"boden": "nass"
-},
-"laut": -15
-},
-{
-"t": 50.72,
-"name": "aufprall",
-"optionen": {
-"art": "leicht"
-},
-"laut": -8
-},
-{
-"t": 50.75,
-"name": "klick",
-"laut": -3,
-"vorn": true
-},
-{
-"t": 51.55,
-"name": "tuer_auf",
-"laut": -10
-},
-{
-"t": 52.2,
-"name": "tuer_zu",
-"laut": -9
-},
-{
-"t": 52.5,
-"name": "motorstart",
-"dauer": 0.4,
-"optionen": {
-"klappt": true
-},
-"laut": -14
-},
-{
-"t": 52.74,
-"name": "motor",
-"dauer": 1.3,
-"optionen": {
-"art": "sport",
-"drehzahl": [
-[
-0,
-1500
-],
-[
-0.15,
-6200
-],
-[
-0.3,
-4200
-],
-[
-0.42,
-6800
-],
-[
-0.6,
-4600
-],
-[
-0.82,
-7000
-],
-[
-1.0,
-5200
-],
-[
-1.12,
-7200
-],
-[
-1.28,
-1800
-]
-],
-"last": 1
-},
-"laut": -7
-},
-{
-"t": 52.93,
-"name": "aufprall",
-"optionen": {
-"art": "schwer"
-},
-"laut": -9
-},
-{
-"t": 52.94,
-"name": "metallklaue",
-"laut": -14,
-"seed": 21
-},
-{
-"t": 53.29,
-"name": "aufprall",
-"optionen": {
-"art": "schwer"
-},
-"laut": -7
-},
-{
-"t": 53.3,
-"name": "metallklaue",
-"laut": -12,
-"seed": 22
-},
-{
-"t": 53.68,
-"name": "aufprall",
-"optionen": {
-"art": "schwer"
-},
-"laut": -6
-},
-{
-"t": 53.69,
-"name": "metallklaue",
-"laut": -11,
-"seed": 23
-},
-{
-"t": 53.96,
-"name": "aufprall",
-"optionen": {
-"art": "schwer"
-},
-"laut": -2,
-"vorn": true
-},
-{
-"t": 53.97,
-"name": "metallklaue",
-"laut": -7,
-"seed": 2
-},
-{
-"t": 54.2,
-"name": "tropfen",
-"laut": -13
-},
-{
-"t": 54.91,
-"name": "klingeln",
-"optionen": {
-"f": 1500,
-"n": 1
-},
-"laut": -5,
-"vorn": true
-},
-{
-"t": 55.44,
-"name": "klingeln",
-"optionen": {
-"f": 1250,
-"n": 1
-},
-"laut": -10
-},
-{
-"t": 56.19,
-"name": "klingeln",
-"optionen": {
-"f": 1050,
-"n": 1
-},
-"laut": -7,
-"vorn": true
-},
-{
-"t": 56.2,
-"name": "metallklaue",
-"laut": -14,
-"seed": 7
-},
-{
-"t": 56.6,
-"name": "aufprall",
-"optionen": {
-"art": "leicht"
-},
-"laut": -13
-},
-{
-"t": 57.28,
-"name": "papier",
-"optionen": {
-"art": "auf_tisch"
-},
-"laut": -6
-},
-{
-"t": 57.42,
-"name": "wusch"
-},
-{
-"t": 57.5,
-"name": "stoppuhr",
-"dauer": 0.85,
-"optionen": {
-"rate": 9
-},
-"laut": -11
-},
-{
-"t": 57.95,
-"name": "hupe",
-"optionen": {
-"art": "klein",
-"mal": 1
-},
-"laut": -19,
-"pan": -0.5
-},
-{
-"t": 58.42,
-"name": "kofferraum",
-"optionen": {
-"art": "auf"
-},
-"laut": -6
-},
-{
-"t": 58.95,
-"name": "klavier",
-"optionen": {
-"f": 2349
-},
-"laut": -3,
-"vorn": true
-},
-{
-"t": 59.25,
-"name": "wusch",
-"laut": -13
-},
-{
-"t": 59.5,
-"name": "papier",
-"optionen": {
-"art": "flattern"
-},
-"laut": -13
-},
-{
-"t": 59.95,
-"name": "kasse",
-"laut": -13,
-"seed": 1
-},
-{
-"t": 60.12,
-"name": "klingeln",
-"optionen": {
-"f": 2600,
-"n": 1
-},
-"laut": -12
-},
-{
-"t": 60.42,
-"name": "kasse",
-"laut": -13.7,
-"seed": 2
-},
-{
-"t": 60.8,
-"name": "kasse",
-"laut": -14.4,
-"seed": 3
-},
-{
-"t": 61.1,
-"name": "kasse",
-"laut": -15.1,
-"seed": 4
-},
-{
-"t": 61.45,
-"name": "papier",
-"optionen": {
-"art": "flattern"
-},
-"laut": -13,
-"pan": [
--0.3,
-0.4
-]
-},
-{
-"t": 62.6,
-"name": "tropfen",
-"laut": -12
-},
-{
-"t": 63.05,
-"name": "tropfen",
-"laut": -13,
-"seed": 2
-},
-{
-"t": 63.42,
-"name": "klingeln",
-"optionen": {
-"f": 1568,
-"n": 1
-},
-"laut": -11,
-"pan": 0
-},
-{
-"t": 63.43,
-"name": "metallklaue",
-"laut": -12,
-"seed": 10,
-"pan": 0
-},
-{
-"t": 63.51,
-"name": "klingeln",
-"optionen": {
-"f": 1760,
-"n": 1
-},
-"laut": -11,
-"pan": -0.4
-},
-{
-"t": 63.6,
-"name": "klingeln",
-"optionen": {
-"f": 1976,
-"n": 1
-},
-"laut": -11,
-"pan": 0.5
-},
-{
-"t": 63.61,
-"name": "metallklaue",
-"laut": -16,
-"seed": 12,
-"pan": -0.5
-},
-{
-"t": 63.66,
-"name": "wusch",
-"laut": -10
-},
-{
-"t": 63.69,
-"name": "klingeln",
-"optionen": {
-"f": 2093,
-"n": 1
-},
-"laut": -11,
-"pan": -0.2
-},
-{
-"t": 63.78,
-"name": "klingeln",
-"optionen": {
-"f": 2349,
-"n": 1
-},
-"laut": -11,
-"pan": 0.6
-},
-{
-"t": 63.79,
-"name": "metallklaue",
-"laut": -16,
-"seed": 14,
-"pan": -0.6
-},
-{
-"t": 63.87,
-"name": "klingeln",
-"optionen": {
-"f": 2637,
-"n": 1
-},
-"laut": -11,
-"pan": -0.5
-},
-{
-"t": 63.96,
-"name": "klingeln",
-"optionen": {
-"f": 2793,
-"n": 1
-},
-"laut": -11,
-"pan": 0.2
-},
-{
-"t": 63.97,
-"name": "metallklaue",
-"laut": -16,
-"seed": 16,
-"pan": -0.2
-},
-{
-"t": 64.05,
-"name": "klingeln",
-"optionen": {
-"f": 3136,
-"n": 1
-},
-"laut": -11,
-"pan": -0.6
-},
-{
-"t": 64.2,
-"name": "geige",
-"dauer": 0.16,
-"optionen": {
-"f": 392
-},
-"laut": -9
-},
-{
-"t": 64.33,
-"name": "geige",
-"dauer": 0.2,
-"optionen": {
-"f": 294
-},
-"laut": -9
-},
-{
-"t": 64.5,
-"name": "tropfen",
-"laut": -7
-}
+{"name": "stadtbett", "von": 0, "bis": 13.4},
+{"name": "vogelzwitschern", "von": 13.4, "bis": 16.3},
+{"name": "stadtbett", "von": 19.2, "bis": 20.75},
+{"name": "stadtbett", "von": 20.75, "bis": 29.3},
+{"name": "grillen", "von": 22.4, "bis": 23.2},
+{"name": "grillen", "von": 29.3, "bis": 31.2},
+{"name": "stadtbett", "von": 31.0, "bis": 36.05, "fern": 0.6},
+{"name": "stadtbett", "von": 36.05, "bis": 39.1},
+{"name": "regen", "von": 39.0, "bis": 57.4, "optionen": {"art": "strasse", "staerke": 0.8}},
+{"name": "regen", "von": 57.4, "bis": 59.6, "laut": -32},
+{"name": "stadtbett", "von": 57.4, "bis": "ende", "laut": -33},
+{"name": "vogelzwitschern", "von": 59.5, "bis": "ende"},
+{"t": 0.05, "name": "reifenquietschen", "dauer": 0.75, "pan": 0.2},
+{"t": 0.3, "name": "sirene", "dauer": 2.0, "fern": 0.6, "pan": -0.4},
+{"t": 0.95, "name": "aufprall", "optionen": {"art": "leicht"}, "laut": -8, "pan": 0.1},
+{"t": 1.0, "name": "tuer_auf", "laut": -10, "pan": 0.2},
+{"t": 1.45, "name": "reifenquietschen", "dauer": 0.4, "laut": -13, "pan": -0.4},
+{"t": 1.5, "name": "tuer_zu", "laut": -13, "pan": 0.2},
+{"t": 1.75, "name": "schritte", "dauer": 0.6, "laut": -13, "optionen": {"n": 4}},
+{"t": 2.28, "name": "glasbruch", "vorn": true, "pan": 0.3},
+{"t": 2.77, "name": "glasbruch", "seed": 4, "pan": -0.3, "laut": -6},
+{"t": 3.35, "name": "wusch", "laut": -14},
+{"t": 3.6, "name": "wasserstrahl", "dauer": 2.3, "laut": -15},
+{"t": 4.4, "name": "papier", "laut": -13},
+{"t": 4.8, "name": "papier", "optionen": {"art": "knuellen"}, "laut": -9},
+{"t": 5.2, "name": "kuss", "laut": -10},
+{"t": 5.72, "name": "wusch", "laut": -11},
+{"t": 5.95, "name": "aufprall", "optionen": {"art": "dumpf"}, "laut": -14},
+{"t": 6.0, "name": "motor", "dauer": 2.4, "optionen": {"art": "sport", "drehzahl": [[0, 1000], [0.4, 4800], [2.4, 3000]]}, "laut": -11},
+{"t": 6.12, "name": "reifenquietschen", "dauer": 0.45, "laut": -11},
+{"t": 6.14, "name": "wusch", "laut": -15, "pan": -0.2},
+{"t": 6.24, "name": "aufprall", "optionen": {"art": "blech"}, "laut": -9, "pan": 0.2},
+{"t": 6.26, "name": "platschen", "laut": -9, "pan": 0.2},
+{"t": 6.28, "name": "wasserstrahl", "dauer": 2.2, "laut": -14, "pan": 0.2},
+{"t": 7.26, "name": "aufprall", "optionen": {"art": "schwer"}, "laut": -14, "pan": 0.3},
+{"t": 7.55, "name": "papier", "optionen": {"art": "flattern"}, "laut": -7},
+{"t": 8.6, "name": "reifenquietschen", "dauer": 0.55, "laut": -11, "pan": -0.3},
+{"t": 8.65, "name": "garagentor", "dauer": 0.5, "laut": -15, "pan": 0.4},
+{"t": 8.95, "name": "sirene", "dauer": 1.2, "optionen": {"art": "heul"}, "laut": -13, "pan": 0.3},
+{"t": 9.78, "name": "reifenquietschen", "dauer": 0.45, "laut": -9, "pan": 0.2},
+{"t": 9.98, "name": "hund", "laut": -14, "pan": 0.3},
+{"t": 10.15, "name": "hupe", "optionen": {"art": "lkw"}, "laut": -9, "dauer": 0.45},
+{"t": 10.5, "name": "motor", "dauer": 1.55, "optionen": {"art": "sport", "drehzahl": [[0, 1200], [0.4, 3800], [1.5, 3200]]}, "laut": -14},
+{"t": 10.6, "name": "motor", "dauer": 1.2, "optionen": {"art": "lkw", "drehzahl": [[0, 900], [0.6, 1800], [1.2, 1500]]}, "laut": -16, "pan": [0.2, -0.4]},
+{"t": 10.95, "name": "reifenquietschen", "dauer": 0.35, "laut": -12, "pan": 0.2},
+{"t": 11.3, "name": "papier", "optionen": {"art": "flattern"}, "laut": -14},
+{"t": 12.03, "name": "aufprall", "optionen": {"art": "blech"}, "laut": -7, "vorn": true},
+{"t": 12.1, "name": "vorbeifahrt", "dauer": 1.0, "laut": -14, "optionen": {"art": "lkw"}},
+{"t": 12.45, "name": "zischen", "laut": -14},
+{"t": 12.65, "name": "gemurmel", "dauer": 0.6, "laut": -16},
+{"t": 13.1, "name": "zischen", "laut": -14},
+{"t": 13.38, "name": "wusch", "laut": -8},
+{"t": 13.42, "name": "garagentor", "dauer": 0.75, "laut": -14},
+{"t": 14.25, "name": "klick", "laut": -9},
+{"t": 14.3, "name": "klingeln", "optionen": {"f": 1800, "n": 1}, "laut": -13},
+{"t": 14.52, "name": "hupe", "laut": -11, "dauer": 0.22},
+{"t": 14.74, "name": "hupe", "laut": -10, "dauer": 0.25},
+{"t": 15.22, "name": "wusch", "laut": -8},
+{"t": 15.95, "name": "klingeln", "optionen": {"f": 2100, "n": 2}, "laut": -13},
+{"t": 16.7, "name": "papier", "optionen": {"art": "auf_tisch"}, "laut": -12},
+{"t": 17.4, "name": "papier", "optionen": {"art": "auf_tisch"}, "laut": -11, "seed": 3},
+{"t": 18.18, "name": "plopp", "laut": -10},
+{"t": 18.62, "name": "klick", "laut": -11},
+{"t": 19.2, "name": "motor", "dauer": 1.5, "optionen": {"art": "lkw", "drehzahl": [[0, 1200], [1.5, 1700]]}, "laut": -12},
+{"t": 19.25, "name": "kette", "dauer": 1.3, "laut": -13, "pan": [-0.4, 0.1]},
+{"t": 19.3, "name": "rueckfahrpiepen", "dauer": 1.3, "laut": -20},
+{"t": 20.72, "name": "wusch", "laut": -11},
+{"t": 21.1, "name": "schritte", "dauer": 0.8, "laut": -13, "optionen": {"n": 5}},
+{"t": 21.98, "name": "kofferraum", "optionen": {"art": "auf"}, "vorn": true, "laut": -5},
+{"t": 23.35, "name": "wusch", "laut": -17},
+{"t": 23.9, "name": "plopp", "laut": -11},
+{"t": 24.98, "name": "stempel", "laut": -13},
+{"t": 25.35, "name": "stempel", "laut": -12},
+{"t": 25.75, "name": "schritte", "dauer": 0.8, "laut": -12, "optionen": {"n": 6}, "pan": 0.4},
+{"t": 26.73, "name": "aufprall", "optionen": {"art": "dumpf"}, "laut": -8},
+{"t": 26.8, "name": "kasse", "vorn": true, "laut": -6},
+{"t": 27.12, "name": "wusch", "laut": -15},
+{"t": 27.45, "name": "aufprall", "optionen": {"art": "dumpf"}, "laut": -15},
+{"t": 27.5, "name": "motor", "dauer": 0.75, "optionen": {"art": "sport", "drehzahl": [[0, 1500], [0.3, 5200], [0.7, 2600]]}, "laut": -13},
+{"t": 28.2, "name": "kofferraum", "optionen": {"art": "auf"}, "laut": -8},
+{"t": 28.72, "name": "klingeln", "optionen": {"f": 2600, "n": 3}, "laut": -8},
+{"t": 29.55, "name": "telefon", "dauer": 0.8, "optionen": {"art": "amt"}, "laut": -16},
+{"t": 29.6, "name": "rueckfahrpiepen", "dauer": 0.8, "laut": -15},
+{"t": 29.7, "name": "motor", "dauer": 1.3, "optionen": {"art": "lkw", "drehzahl": [[0, 1000], [0.7, 800], [1.3, 850]]}, "laut": -18},
+{"t": 30.62, "name": "kette", "laut": -17},
+{"t": 31.32, "name": "tuer_auf", "laut": -15},
+{"t": 31.55, "name": "stoppuhr", "dauer": 1.2, "laut": -19},
+{"t": 33.12, "name": "klavier", "optionen": {"f": 523}, "laut": -12},
+{"t": 33.4, "name": "papier", "optionen": {"art": "blatt"}, "laut": -17, "pan": -0.4},
+{"t": 33.72, "name": "klavier", "optionen": {"f": 659}, "laut": -14},
+{"t": 35.46, "name": "stempel", "laut": -5, "vorn": true},
+{"t": 35.7, "name": "klavier", "optionen": {"f": 2093}, "laut": -8, "vorn": true},
+{"t": 35.92, "name": "wusch"},
+{"t": 36.3, "name": "hupe", "laut": -12, "pan": -0.6},
+{"t": 36.62, "name": "hupe", "dauer": 0.5, "optionen": {"art": "lkw"}, "laut": -14, "pan": 0.5},
+{"t": 37.05, "name": "hupe", "optionen": {"art": "klein", "mal": 2}, "laut": -14, "pan": 0.1},
+{"t": 37.95, "name": "rueckfahrpiepen", "dauer": 1.0, "laut": -14},
+{"t": 38.0, "name": "motor", "dauer": 1.1, "optionen": {"art": "lkw", "drehzahl": [[0, 900], [1.1, 2200]]}, "laut": -18},
+{"t": 38.55, "name": "donner", "optionen": {"fern": 0.4}, "laut": -7},
+{"t": 39.05, "name": "donner", "laut": -11, "seed": 4},
+{"t": 39.62, "name": "reifenquietschen", "dauer": 0.35, "laut": -12},
+{"t": 39.9, "name": "platschen", "laut": -9},
+{"t": 40.67, "name": "tuer_auf", "laut": -12},
+{"t": 41.2, "name": "geige", "dauer": 0.9, "optionen": {"f": 440}, "fern": 0.9, "laut": -20},
+{"t": 41.24, "name": "tuer_zu", "laut": -13},
+{"t": 42.0, "name": "tuer_auf", "laut": -13},
+{"t": 42.09, "name": "aufprall", "optionen": {"art": "blech"}, "laut": -11},
+{"t": 42.35, "name": "schritte", "optionen": {"n": 7, "tempo": 2.4, "boden": "nass"}, "laut": -15},
+{"t": 44.75, "name": "schritte", "optionen": {"n": 2, "tempo": 3, "boden": "nass"}, "laut": -14},
+{"t": 45.98, "name": "aufprall", "optionen": {"art": "dumpf"}, "laut": -15},
+{"t": 46.32, "name": "klingeln", "optionen": {"f": 3000, "n": 1}, "laut": -14},
+{"t": 46.64, "name": "klick", "laut": -5, "vorn": true},
+{"t": 46.88, "name": "klick", "laut": -5, "seed": 3, "vorn": true},
+{"t": 47.1, "name": "geige", "dauer": 1.7, "optionen": {"f": 392}, "laut": -13},
+{"t": 49.4, "name": "wusch", "laut": -14},
+{"t": 49.66, "name": "aufprall", "dauer": 0.6, "optionen": {"art": "schwer"}, "laut": -12},
+{"t": 50.3, "name": "metallklaue", "vorn": true, "laut": -5},
+{"t": 50.4, "name": "schritte", "optionen": {"n": 3, "tempo": 6, "boden": "nass"}, "laut": -15},
+{"t": 50.72, "name": "aufprall", "optionen": {"art": "leicht"}, "laut": -8},
+{"t": 50.75, "name": "klick", "laut": -3, "vorn": true},
+{"t": 51.55, "name": "tuer_auf", "laut": -10},
+{"t": 52.2, "name": "tuer_zu", "laut": -9},
+{"t": 52.5, "name": "motorstart", "dauer": 0.4, "optionen": {"klappt": true}, "laut": -14},
+{"t": 52.74, "name": "motor", "dauer": 1.3, "optionen": {"art": "sport", "drehzahl": [[0, 1500], [0.15, 6200], [0.3, 4200], [0.42, 6800], [0.6, 4600], [0.82, 7000], [1.0, 5200], [1.12, 7200], [1.28, 1800]], "last": 1}, "laut": -7},
+{"t": 52.93, "name": "aufprall", "optionen": {"art": "schwer"}, "laut": -9},
+{"t": 52.94, "name": "metallklaue", "laut": -14, "seed": 21},
+{"t": 53.29, "name": "aufprall", "optionen": {"art": "schwer"}, "laut": -7},
+{"t": 53.3, "name": "metallklaue", "laut": -12, "seed": 22},
+{"t": 53.68, "name": "aufprall", "optionen": {"art": "schwer"}, "laut": -6},
+{"t": 53.69, "name": "metallklaue", "laut": -11, "seed": 23},
+{"t": 53.96, "name": "aufprall", "optionen": {"art": "schwer"}, "laut": -2, "vorn": true},
+{"t": 53.97, "name": "metallklaue", "laut": -7, "seed": 2},
+{"t": 54.2, "name": "tropfen", "laut": -13},
+{"t": 54.91, "name": "klingeln", "optionen": {"f": 1500, "n": 1}, "laut": -5, "vorn": true},
+{"t": 55.44, "name": "klingeln", "optionen": {"f": 1250, "n": 1}, "laut": -10},
+{"t": 56.19, "name": "klingeln", "optionen": {"f": 1050, "n": 1}, "laut": -7, "vorn": true},
+{"t": 56.2, "name": "metallklaue", "laut": -14, "seed": 7},
+{"t": 56.6, "name": "aufprall", "optionen": {"art": "leicht"}, "laut": -13},
+{"t": 57.28, "name": "papier", "optionen": {"art": "auf_tisch"}, "laut": -6},
+{"t": 57.42, "name": "wusch"},
+{"t": 57.5, "name": "stoppuhr", "dauer": 0.85, "optionen": {"rate": 9}, "laut": -11},
+{"t": 57.95, "name": "hupe", "optionen": {"art": "klein", "mal": 1}, "laut": -19, "pan": -0.5},
+{"t": 58.42, "name": "kofferraum", "optionen": {"art": "auf"}, "laut": -6},
+{"t": 58.95, "name": "klavier", "optionen": {"f": 2349}, "laut": -3, "vorn": true},
+{"t": 59.25, "name": "wusch", "laut": -13},
+{"t": 59.5, "name": "papier", "optionen": {"art": "flattern"}, "laut": -13},
+{"t": 59.95, "name": "kasse", "laut": -13, "seed": 1},
+{"t": 60.12, "name": "klingeln", "optionen": {"f": 2600, "n": 1}, "laut": -12},
+{"t": 60.42, "name": "kasse", "laut": -13.7, "seed": 2},
+{"t": 60.8, "name": "kasse", "laut": -14.4, "seed": 3},
+{"t": 61.1, "name": "kasse", "laut": -15.1, "seed": 4},
+{"t": 61.45, "name": "papier", "optionen": {"art": "flattern"}, "laut": -13, "pan": [-0.3, 0.4]},
+{"t": 62.6, "name": "tropfen", "laut": -12},
+{"t": 63.05, "name": "tropfen", "laut": -13, "seed": 2},
+{"t": 63.42, "name": "klingeln", "optionen": {"f": 1568, "n": 1}, "laut": -11, "pan": 0},
+{"t": 63.43, "name": "metallklaue", "laut": -12, "seed": 10, "pan": 0},
+{"t": 63.51, "name": "klingeln", "optionen": {"f": 1760, "n": 1}, "laut": -11, "pan": -0.4},
+{"t": 63.6, "name": "klingeln", "optionen": {"f": 1976, "n": 1}, "laut": -11, "pan": 0.5},
+{"t": 63.61, "name": "metallklaue", "laut": -16, "seed": 12, "pan": -0.5},
+{"t": 63.66, "name": "wusch", "laut": -10},
+{"t": 63.69, "name": "klingeln", "optionen": {"f": 2093, "n": 1}, "laut": -11, "pan": -0.2},
+{"t": 63.78, "name": "klingeln", "optionen": {"f": 2349, "n": 1}, "laut": -11, "pan": 0.6},
+{"t": 63.79, "name": "metallklaue", "laut": -16, "seed": 14, "pan": -0.6},
+{"t": 63.87, "name": "klingeln", "optionen": {"f": 2637, "n": 1}, "laut": -11, "pan": -0.5},
+{"t": 63.96, "name": "klingeln", "optionen": {"f": 2793, "n": 1}, "laut": -11, "pan": 0.2},
+{"t": 63.97, "name": "metallklaue", "laut": -16, "seed": 16, "pan": -0.2},
+{"t": 64.05, "name": "klingeln", "optionen": {"f": 3136, "n": 1}, "laut": -11, "pan": -0.6},
+{"t": 64.2, "name": "geige", "dauer": 0.16, "optionen": {"f": 392}, "laut": -9},
+{"t": 64.33, "name": "geige", "dauer": 0.2, "optionen": {"f": 294}, "laut": -9},
+{"t": 64.5, "name": "tropfen", "laut": -7},
+{"t": 50.95, "name": "klick", "laut": -10, "pan": 0.2}
 ]
