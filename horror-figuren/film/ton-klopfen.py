@@ -4,7 +4,7 @@ import json, os, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 sys.argv += [os.environ.get('KLANG', '')]*(3 - len(sys.argv)); sys.argv += [sys.argv[2]]
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(13)
-a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i]['a']; schwarz = next(t for t, o in SZ if o == 'schwarz')
+a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i].get('roh', [Z[k]['w'][i]['a']])[0]; schwarz = next(t for t, o in SZ if o == 'schwarz')
 def filt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x)
     if hi: x = sosfilt(butter(o, hi, 'low', fs=SR, output='sos'), x)
@@ -41,7 +41,7 @@ def teppich(n, von, bis, saat):   # lange Aufnahme mit weichen Uebergaengen an w
     x = KL.setdefault(n, sf.read(f'{sys.argv[2]}/{n}.wav')[0]); g = np.random.default_rng(saat); y = np.zeros((N + 30*SR, 2)); t = 0; u = 2*SR
     while t < N: l = int(g.uniform(9, 15)*SR); s0 = int(g.uniform(von, bis - l/SR)*SR); q = x[s0:s0+l].copy(); q[:u] *= np.sin(np.linspace(0, np.pi/2, u))[:, None]; q[-u:] *= np.cos(np.linspace(0, np.pi/2, u))[:, None]; y[t:t+l] += q; t += l - u
     y = y[:N]; return y/np.sqrt((y**2).mean())
-W = lambda k, wort, d=0: next(q['a'] for q in Z[k]['w'] if q['t'].strip('.,!?') == wort) + d
+W = lambda k, wort, d=0: next(q.get('roh', [q['a']])[0] for q in Z[k]['w'] if q['t'].strip('.,!?') == wort) + d
 TPACK, TSCHL, TLOS, TAUS = a('E1', .28), W('E1', 'bricht', -.25), a('SCHLEUD', 2.25), a('E3', .55); ENDE = e('HAND', .05); RHY = (0, .27, .80); K1, K1b, K2 = a('KLOPF1', .20), a('KLOPF1', 1.52), a('KLOPF2', .35)
 # ---- Fahrt: Motor nur bis zum Aussetzen, danach leiser Nachtwind; Regen dumpf auf dem Dach
 fahrt = glatt(kurve([[0, .3], [.8, .8], [TSCHL, .85], [TSCHL + .4, 1], [TLOS, .9], [a('E2'), .55], [a('E3'), .6], [TAUS, .5], [TAUS + .35, 0], [D, 0]]), 200); nacht = kurve([[0, .25], [TAUS, .25], [a('STILLE', 1.0), .8], [a('KLOPF1', -.3), .8], [a('KLOPF1'), .5], [a('E12'), .6], [a('NACHT'), .12], [ENDE, .12], [ENDE + .05, 0], [D, 0]])
