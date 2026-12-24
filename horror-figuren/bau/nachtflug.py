@@ -42,6 +42,14 @@ def nf_neun():       # Mann in Reihe neun: rundes Gesicht, Schnauzer, gruenes He
     return f.kleid('toigo_wool_pants', ['#3b3630']).kleid('shoes03', ['#2a1c16']).kleid('namuhekam_male_polo_shirt', ['#3f7f56', '#e4dcc4'], 2, lift=.06)
 
 # Mitreisende: jede Figur anders (Alter, Gestalt, Haut, Haare, Kleidung)
+def stoppeln(f):
+    """kurzer grauer Bart nur vorn an Kinn und Oberlippe; am Kieferrand wuerden die Striche lang gezogen"""
+    rng = np.random.default_rng(11)
+    for i in range(420):
+        x = rng.uniform(-.27, .27); y = rng.uniform(6.24, 6.90)
+        if (abs(x) < .25 and 6.46 < y < 6.75) or (y < 6.46 and abs(x) > .10 + (y - 6.24)*.65) or (y > 6.75 and abs(x) > .22): continue
+        f.st.strich([(x, y), (x*1.01, y - .025), (x*1.02, y - .050)], .016, ['#5e5953', '#7d776f', '#8f8a82'][i % 3], 4, 'ende')
+    return f
 def gast(name, makro, form, haut, lippe, haar, oben, hose, schuh=('shoes03', ['#1b1714']), st={}, extra=None, kopfhaar=True, mu=None, strecken=None):
     def bau_():
         f = Figur(dict(name=name, makro=makro, form={**GROSS, **form}, farben=dict(haut=haut, lippe=lippe, ringstark=.4), **({'strecken': strecken} if strecken else {}))); f.striche_gesicht(**{'ringe': 1, 'brauen': .05, **st}).augen().mund()
@@ -59,7 +67,7 @@ gast('nf_g3', dict(gender=0, age=.45, muscle=.4, weight=.4, height=.45, asian=1)
 gast('nf_g4', dict(gender=1, age=.80, muscle=.35, weight=.5, height=.5), {'nose/nose-volume-incr': .9, 'lr:ears/ear-scale-incr': .6}, '#e2b8a2', '#a86a60', {}, ('toigo_male_suit_tie_and_jacket', ['#5a5f68', '#8a3a34', '#ece6da', '#8a3a34']), '#3a3d44', st=dict(falten=3, stirn=2, brauen=.08, braue='#cfcac2'), extra=lambda f: halbglatze(f, '#cfcac2'), kopfhaar=False)
 gast('nf_g5', dict(gender=1, age=.42, muscle=.4, weight=.3, height=.8), {'head/head-oval': .9}, '#efd3c2', '#c07a70', dict(pony=14, seite=-24, hinten=-40, farbe='#c5632c', dicke=.13, wild=1.4, breite=16), '#2f6f8f', '#39404e', schuh=('shoes05', ['#d6d2c8', '#9aa0a8']))
 gast('nf_g6', dict(gender=0, age=.58, muscle=.4, weight=.82, height=.45, african=1), {'head/head-round': .9}, '#8a5a3e', '#7a3a38', dict(pony=34, seite=8, hinten=-20, farbe='#1d1514', dicke=.24, wild=1.2, breite=12, bausch=.9), '#d98a2f', '#3a2c33', mu=['punkte', '#8e2f2a', 2.4])
-gast('nf_g7', dict(gender=1, age=.66, muscle=.5, weight=.9, height=.55), {'head/head-fat-incr': .9, 'neck/neck-double-incr': .9}, '#d9a78c', '#a5655a', dict(stirn=52, pony=48, seite=-4, hinten=-30, dicke=.07, farbe='#8b8580', reihen=2, wild=.6), '#8a3b34', '#2f3a4a', st=dict(falten=1, stirn=1), mu=['karo', '#d8b36a', 2.4], extra=lambda f: vollbart(f))
+gast('nf_g7', dict(gender=1, age=.66, muscle=.5, weight=.9, height=.55), {'head/head-fat-incr': .9, 'neck/neck-double-incr': .9}, '#d9a78c', '#a5655a', dict(stirn=52, pony=48, seite=-4, hinten=-30, dicke=.07, farbe='#8b8580', reihen=2, wild=.6), '#8a3b34', '#2f3a4a', st=dict(falten=1, stirn=1), mu=['karo', '#d8b36a', 2.4], extra=lambda f: stoppeln(f))
 gast('nf_g8', dict(gender=0, age=.47, muscle=.4, weight=.35, height=.65), {'head/head-oval': .6}, '#f0d8c8', '#c25a62', dict(pony=22, seite=-28, hinten=-46, langvorn=2.2, lang=2.6, farbe='#d8b25e', breite=16, wild=.8, dicke=.12), '#4f8a78', '#c9bfae', schuh=('toigo_flats', ['#8a5a3a']))
 gast('nf_g9', dict(gender=1, age=.55, muscle=.5, weight=.5, height=.6, asian=1), {'head/head-square': .4}, '#dcb48c', '#a5605a', dict(pony=26, seite=-4, hinten=-34, farbe='#1a171c', dicke=.10, wild=.6, breite=15), ('toigo_male_suit_3', ['#2c2f3b', '#dfe4ea', '#2c2f3b']), '#2c2f3b')
 gast('nf_g10', dict(gender=0, age=.72, muscle=.4, weight=.6, height=.45), {'nose/nose-hump-incr': .5}, '#c79a78', '#9a5048', dict(pony=30, seite=-20, hinten=-40, langvorn=.6, lang=.5, farbe='#5c5458', breite=16, wild=.5, dicke=.13), '#b9a24a', '#40352f', st=dict(falten=2))

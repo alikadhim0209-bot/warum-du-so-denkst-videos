@@ -4,6 +4,8 @@ Auftrag des Nutzers, wörtlich: „weitere Horrorvideos auf TikTok, die du bitte
 
 Machart: unser gezeichneter 3D-Stil (`FILMREGELN.md`), 9:16, 1080 × 1920, 24 Bilder/s. *Kursiv* = Bild oder Geräusch, [eckig] = Regie (nicht gesprochen). „Du“ ist die Zuschauerin oder der Zuschauer: **Ich-Kamera mit eigenen Händen**, wo es dasteht. Große Untertitel, 1 bis 3 Wörter, das wichtige Wort farbig. Kein Blut, keine Wunden: Gewalt nur als Schatten, Geräusch oder Schnitt.
 
+> **Neu und verbindlich (Nutzer, 24.12.):** Jede Figur einzigartig in Kopf, Gesicht und Körper und nie in zwei Filmen, Monster extrem verstörend, Zähne als festes Gebiss, alles Erzählte ist zu sehen. Einzelheiten und Pflichtprüfungen stehen in `FILMREGELN.md`, Abschnitt „Figuren“ (`bau/koepfe.py`, `bau/monster.py`, `film/vergleich.py`, `film/mundtest.py`).
+
 ## So wird gebaut (gilt für alle fünf)
 
 1. **Zuerst lesen:** `FILMREGELN.md` (verbindlich), dann `FILMAUFTRAG.md` ab „Ablauf“, Punkt 3 bis 6. Vorlage im Code: `film/schaffner.py`, `film/ton-schaffner.py`, `web/film-schaffner.js`, `web/bewegung.js`.

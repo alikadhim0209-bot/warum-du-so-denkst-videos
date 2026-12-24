@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c></canvas>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type=module>
-// Pruefseite fuer Bewegung: eine Figur, ein Zeitpunkt, freie Kamera. zelle({f, t, o:{ort,weg,emo,blick,...}, L, R, reden:[{a,b,l,s}], art, w, h, cam:[pos, ziel, fov], folgt})
+// Pruefseite fuer Bewegung: eine Figur, ein Zeitpunkt, freie Kamera. zelle({f, t, o:{ort,weg,emo,blick,...}, L, R, reden:[{a,b,l,s}], art, w, h, cam:[pos, ziel, fov], folgt, mund:[seite, abstand, fov, hoch] = Nahaufnahme vom Mund})
 import * as M from '/maschine.js'; import { Welt } from '/bausteine.js'; import * as B from '/bewegung.js'; const { THREE } = M;
 const c = document.getElementById('c'), ma = new M.Maschine(c, { w: 480, h: 600, erhalten: true }), kam = new THREE.PerspectiveCamera(24, .8, .05, 60), F = {}, S = {}, w = new Welt(); let W = 0, H = 0;
 w.flaeche(14, 8, 0, 1.5, -4, '#5b6675', {}); w.flaeche(14, 14, 0, 0, 0, '#7b7468', { rx: -Math.PI / 2 }); w.grund('#ffffff', '#6a6460', 1.25); w.sonne('#fff4e4', 2.3, [-1.6, 3.4, 3.4], [0, 1, 0], 3); ma.look({ vig: .3, linie: 2.4, korn: .015 });
@@ -9,6 +9,7 @@ const K = (x) => x && x.map((q) => (Array.isArray(q[1]) && typeof q[1][0] === 'n
 window.spieler = async (o) => { const f = F[o.f] ||= await M.ladeFigur('/modelle/' + o.f + '.glb'); for (const k in F) F[k].obj.visible = false; if (!f.obj.parent) w.s.add(f.obj); const key = o.f + JSON.stringify(o.art || {}), p = S[key] ||= (f.nm ||= o.f, f.pose({}), new B.Spieler(f, o.art || {}, [])); p.reden = o.reden || []; return p; };
 window.stelle = async (o) => { const p = await spieler(o), q = { ...(o.o || {}) }; q.blick = K(q.blick); p.koerper(o.t || 0, q); p.arme(o.t || 0, o.L, o.R); p.gesicht(o.t || 0); return p; };
 window.zelle = async (o) => { const p = await stelle(o), ow = o.w || 480, oh = o.h || 600; if (ow !== W || oh !== H) { ma.groesse(W = ow, H = oh); kam.aspect = W / H; }
-  const q = o.cam || [[0, 1.1, 4.2], [0, .95, 0], 28], d = o.folgt ? p.k.Hips.getWorldPosition(new THREE.Vector3()).setY(0) : o.hand ? p.k[o.hand + 'Hand' + (o.glied || 'Middle1')].getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); kam.position.set(...q[0]).add(d); kam.lookAt(B.v(q[1]).add(d)); kam.fov = q[2]; kam.updateProjectionMatrix(); w.zeit(0); ma.zeichne(w.s, kam, 0); return c.toDataURL('image/jpeg', .93).slice(23); };
+  const q = o.cam || [[0, 1.1, 4.2], [0, .95, 0], 28], d = o.folgt ? p.k.Hips.getWorldPosition(new THREE.Vector3()).setY(0) : o.hand ? p.k[o.hand + 'Hand' + (o.glied || 'Middle1')].getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(); kam.position.set(...q[0]).add(d); kam.lookAt(B.v(q[1]).add(d)); kam.fov = q[2];
+  if (o.mund) { const [seite, ab, fov, hoch] = o.mund, h = p.k.Head, au = new THREE.Vector3(0, p.ruhe.Auge_L.y - .067, p.ruhe.Auge_L.z).applyMatrix4(h.matrixWorld), G = Math.PI / 180, r = new THREE.Vector3(Math.sin(seite * G) * Math.cos((hoch || 0) * G), Math.sin((hoch || 0) * G), Math.cos(seite * G) * Math.cos((hoch || 0) * G)).applyQuaternion(h.getWorldQuaternion(new THREE.Quaternion())); kam.position.copy(au).addScaledVector(r, ab); kam.lookAt(au); kam.fov = fov; } kam.updateProjectionMatrix(); w.zeit(0); ma.zeichne(w.s, kam, 0); return c.toDataURL('image/jpeg', .93).slice(23); };
 window.B = B; window.THREE = THREE; window.bereit = true;
 </script>
