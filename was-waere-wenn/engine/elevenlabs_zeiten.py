@@ -76,7 +76,14 @@ def stuecke(x, luecke=16):
 
 
 L = parse(); G = {}
-for l in L: G.setdefault('N_' + l['ch'] if l['sp'] == 'N' else l['sp'], []).append(l)
+# austausch.json: {"PAPA_neu": ["schritt.5", ...]} -> diese Zeilen kommen aus der neueren Aufnahme; die alte Aufnahme wird weiter ganz ausgerichtet, damit ihre uebrigen Zeilen stimmen
+A = os.path.join(SRC, 'austausch.json'); A = json.load(open(A)) if os.path.exists(A) else {}
+NEU = {i: k for k, v in A.items() for i in v}; ALT = []
+for l in L:
+    g = 'N_' + l['ch'] if l['sp'] == 'N' else l['sp']
+    if l['id'] in NEU: c = dict(l); ALT.append(c); G.setdefault(g, []).append(c); g = NEU[l['id']]
+    G.setdefault(g, []).append(l)
+assert not NEU.keys() - {l['id'] for l in L}, 'austausch.json: unbekannte Zeile'
 AUD, warn = {}, []
 if os.environ.get('NUR'):  # nur abhoeren, Teil i von n: NUR=0/2
     i, n = map(int, os.environ['NUR'].split('/')); [hoeren(k) for k in sorted(G)[i::n]]; sys.exit()
@@ -115,7 +122,8 @@ for key, Z in G.items():
         tr2[0][0] = A
         for u in range(1, len(tr2)): tr2[u][0] = max(tr2[u][0], tr2[u - 1][0] + .04)
         if ok < len(ws) * .6: warn.append('%s: nur %d/%d Woerter gehoert: "%s" | gehoert: %s' % (l['id'], ok, len(ws), l['text'][:50], ' '.join(w[0] for w in W if A - .1 < w[1] < E + .1)))
-        l['_a'] = a0; l['_w'] = tr2; AUD[l['id']] = x[int(a0 * SR):int(e0 * SR)].copy()
+        l['_a'] = a0; l['_w'] = tr2
+        if not any(l is c for c in ALT): AUD[l['id']] = x[int(a0 * SR):int(e0 * SR)].copy()
 t, prev, tr = .35, None, []
 for l in L:
     x = AUD[l['id']]; act = np.abs(x)[np.abs(x) > .01]; x *= .11 / max(1e-4, np.sqrt((act ** 2).mean())); n = int(.008 * SR); x[:n] *= np.linspace(0, 1, n); n = int(.04 * SR); x[-n:] *= np.linspace(1, 0, n)
