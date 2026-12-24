@@ -1,13 +1,13 @@
 // Fahrt 1 (0 bis "So the next week"): EINE Fahrt. Aus der Hoehe die Hauptstrasse hinunter, Dale schwingt vor den Hydranten, Loeschzug,
 // Scheiben, Schlauch durch den Wagen, Strafzettel als Serviette, Hechtsprung durchs Fenster, Wegfahrt die Strassenflucht hinunter.
 import { THREE, V, Kamera, stoss, stadt, Scherben, Schlauch, Ding, LOOKS, imWagen, bewegung, effekt, weich, misch, klemm, fall, limo, Fahrzeug, Buehne, gang, amWagen, spur, posenspur, raeume, baumweg } from './kralle_hilfe.js';
-import { fliege, weg, leute, querverkehr, fernverkehr } from './kralle_a1.js';
+import { fliege, weg, leute, querverkehr, fernverkehr, welt } from './kralle_a1.js';
 
 export const szenen = (plan) => [{ id: 'block', ab: 0, bau: block }];
 const ENDX = -2.62, Z0 = 5.3;
 
 function block(R, plan) {
-  const w = (s, n) => plan.an(s, n), o = stadt(R, { stimmung: 'tag', schatten: 30 }), P = o.punkte, cam = new Kamera(52), B = new Buehne(o, 'tag');
+  const w = (s, n) => plan.an(s, n), o = stadt(R, { stimmung: 'tag', schatten: 30 }), P = o.punkte, cam = new Kamera(52), B = new Buehne(o, 'tag'); welt(o, 'stadt', [[-24, 14, -9.6, 9.6]], { gasse: true }).reaktion(plan.an('smash') - 0.05, [-2, 1, 4]);
   o.fokusWeite = 9;
   const a = B.neu(limo()), dale = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' }), D = B.fig('dale'), F1 = B.fig('feuerwehr1'), F2 = B.fig('feuerwehr2'), C = B.fig('polizist'), C2 = B.fig('polizist2');
   const lz = B.neu(new Fahrzeug('feuerwehr', { umlicht: 10, glasFront: 0.35, glasSeite: 0.4 }));
