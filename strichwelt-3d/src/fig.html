@@ -1,8 +1,36 @@
-<body style="margin:0;background:#8ab"><canvas id=a width=6000 height=1500></canvas>
-<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
-<script type=module>
-import {drawFigure} from './figure.js';import {LOOK} from './cast.js';
-const x=a.getContext('2d');const o=document.createElement('canvas');o.width=1000;o.height=1500;const c=o.getContext('2d');
-const P=[[LOOK.dale,{headTilt:.12,face:{eyes:"half",mouth:"grin",brow:-.1,look:[.2,0]}}],[LOOK.kid,{sweat:-1,hair:"kidside",face:{eyes:"dot",open:.8,brow:-.6,look:[-.8,-.3]},armL:[[-190,-170],[-150,-330]],armR:[[190,-170],[150,-330]]}],[LOOK.dale,{sweat:-1,headTilt:.1,face:{eyes:"half",mouth:"smirk",look:[.4,0]},armL:[[-190,60],[-300,-60]]}],[LOOK.dale,{sweat:-1,face:{eyes:"squint",mouth:"cry"}}],[LOOK.kid,{sweat:1,face:{eyes:"wide",mouth:"teeth",brow:-.8}}],[LOOK.boss,{face:{eyes:"half",mouth:"smirk"}}]];
-P.forEach((p,i)=>{drawFigure(c,...p);x.drawImage(o,i*1000,0)});window.pageReady=1;
-</script>
+<!doctype html><meta charset="utf-8" />
+<body style="margin: 0; background: #a8a7b0">
+  <canvas id="a"></canvas>
+  <script type="importmap">
+    { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+  </script>
+  <script type="module">
+    // Pruefseite der Puppen ohne 3D: ?bild=unfall&t=7.0,7.5&kasten=140,470,540,530&z=1&farbecht=1
+    import * as P from './puppe.js';
+    import * as S from './posen.js';
+    const q = new URLSearchParams(location.search),
+      t = (q.get('t') || '7.5').split(',').map(Number),
+      [x, y, w, h] = (q.get('kasten') || '140,470,540,530').split(',').map(Number),
+      z = +(q.get('z') || 1);
+    P.setzeStufe({ sat: 1, con: 1, lift: [0, 0, 0] });
+    a.width = t.length * w * z;
+    a.height = h * z;
+    const g = a.getContext('2d');
+    t.forEach((v, i) => {
+      const o = document.createElement('canvas');
+      o.width = w * z;
+      o.height = h * z;
+      const c = o.getContext('2d');
+      c.setTransform(z, 0, 0, z, -x * z, -y * z);
+      S[q.get('bild') || 'unfall'](c, v, z);
+      g.drawImage(o, i * w * z, 0);
+    });
+    // Materialhelligkeit der Folie nachrechnen
+    const d = g.getImageData(0, 0, a.width, a.height),
+      L = new Uint8ClampedArray(256);
+    for (let i = 0; i < 256; i++) L[i] = P.vorschau(i);
+    for (let i = 0; i < d.data.length; i++) if (i % 4 < 3) d.data[i] = L[d.data[i]];
+    g.putImageData(d, 0, 0);
+    window.pageReady = 1;
+  </script>
+</body>

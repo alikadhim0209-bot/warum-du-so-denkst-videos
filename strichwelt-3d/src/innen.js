@@ -1,100 +1,1831 @@
 // Gemalter Innenraum als gestaffelte Ebenen (2.5D). Koordinaten = Pixel im 720x1280-Bild
-import { canvasTex, rng } from './engine.js';
-const M = 110, S = 1.6; export const LAYER = { M, S, w: 720 + 2 * M, h: 1280 + 2 * M };
-const layer = (fn) => canvasTex(LAYER.w * S, LAYER.h * S, (c) => { c.scale(S, S); c.translate(M, M); fn(c); });
-function path(c, p, r = 0) { c.beginPath(); if (!r) p.forEach((q, i) => (i ? c.lineTo(...q) : c.moveTo(...q))); else { const n = p.length; const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; c.moveTo(...m(p[n - 1], p[0])); for (let i = 0; i < n; i++) { const e = m(p[i], p[(i + 1) % n]); c.arcTo(p[i][0], p[i][1], e[0], e[1], r); c.lineTo(...e); } } c.closePath(); }
-function grad(c, a, b, cols) { const g = c.createLinearGradient(...a, ...b); cols.forEach((k, i) => g.addColorStop(i / (cols.length - 1), k)); return g; }
-function shape(c, p, fill, { r = 0, edge = 'rgba(8,6,16,.85)', w = 2.5, hi, lo = 'rgba(0,0,20,.35)', sh = 0 } = {}) { c.save(); if (sh) { c.shadowColor = 'rgba(0,0,15,.7)'; c.shadowBlur = sh; c.shadowOffsetY = sh * .4; } path(c, p, r); c.fillStyle = fill; c.fill(); c.restore(); c.save(); path(c, p, r); c.clip(); if (lo) { c.save(); c.translate(-7, -9); path(c, p, r); c.strokeStyle = lo; c.lineWidth = 26; c.filter = 'blur(9px)'; c.stroke(); c.restore(); } if (hi) { c.save(); c.translate(3, 4); path(c, p, r); c.strokeStyle = hi; c.lineWidth = 4; c.filter = 'blur(1.6px)'; c.stroke(); c.restore(); } c.restore(); if (w) { path(c, p, r); c.strokeStyle = edge; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); } }
-function grain(c, p, r, n, a = .06, sd = 1) { c.save(); path(c, p, r); c.clip(); const R = rng(sd); const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); for (let i = 0; i < n; i++) { c.fillStyle = R() < .5 ? `rgba(255,255,255,${a})` : `rgba(0,0,10,${a * 1.4})`; c.fillRect(x0 + R() * (x1 - x0), y0 + R() * (y1 - y0), 1 + R() * 2.4, 1 + R() * 1.4); } c.restore(); }
-function beam(c, p, a, col = '255,190,120') { c.save(); path(c, p); c.fillStyle = `rgba(${col},${a})`; c.filter = 'blur(5px)'; c.fill(); c.restore(); }
-function dashline(c, pts, col, w, d) { c.save(); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(d); c.lineCap = 'round'; c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]; c.quadraticCurveTo(...pts[i], ...(i === pts.length - 2 ? pts[i + 1] : m)); } c.stroke(); c.restore(); }
+import { canvasTex, rng, lerp, clamp, ss } from './engine.js';
+import { Raum, flaeche, fleck, linie, kurve } from './mal.js';
+import { T, EB, BAHN, NACH } from './innenmasse.js';
+import { scheibenblick } from './scheibenblick.js';
+import { dach, lampen, halter, blende, spiegel } from './innenoben.js';
+import { aussen, wolkenbank, saeuleA, rahmen, vorbei, himmelende, saeulenfuss, rahmendunst } from './innendraussen.js';
+import { schwenk, schwenktuer, endfenster, endsaeule, endheck } from './innenschwenk.js';
+import { hinten, saeuleC, clips, kopfstuetze, lehne, lehnenschatten, wange, wangenlicht, fond } from './innenlehne.js';
+import { instrumente, zeigerlage, dash, dashhinten, stegrot } from './innenpult.js';
+import { tafel, konsole, knopf1, knopf2 } from './innenkonsole.js';
+import { dachende } from './innendachende.js';
+import { rad, saeule, saeulenschatten, kasten, ring } from './innenlenkrad.js';
+import { vordersitz, handy, handyrand, handyschatten, schein, faden } from './innenvorn.js';
+import { sitz, schale, hebel } from './innensitz.js';
+import { tuer, tuersaum, tuerschwelle, tuerlicht, tuerbogen, tuerfuss, fusswand, tuerluft } from './innentuer.js';
+const M = 110,
+  S = 1.6;
+export const LAYER = { M, S, w: 720 + 2 * M, h: 1280 + 2 * M };
+export const layer = (fn) =>
+  canvasTex(LAYER.w * S, LAYER.h * S, (c) => {
+    c.scale(S, S);
+    c.translate(M, M);
+    fn(c);
+  });
+export function path(c, p, r = 0) {
+  c.beginPath();
+  if (!r) p.forEach((q, i) => (i ? c.lineTo(...q) : c.moveTo(...q)));
+  else {
+    const n = p.length;
+    const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    c.moveTo(...m(p[n - 1], p[0]));
+    for (let i = 0; i < n; i++) {
+      const e = m(p[i], p[(i + 1) % n]);
+      c.arcTo(p[i][0], p[i][1], e[0], e[1], r);
+      c.lineTo(...e);
+    }
+  }
+  c.closePath();
+}
+export function grad(c, a, b, cols) {
+  const g = c.createLinearGradient(...a, ...b);
+  cols.forEach((k, i) => g.addColorStop(i / (cols.length - 1), k));
+  return g;
+}
+export function shape(c, p, fill, { r = 0, edge = 'rgba(8,6,16,.85)', w = 2.5, hi, lo = 'rgba(0,0,20,.35)', sh = 0 } = {}) {
+  c.save();
+  if (sh) {
+    c.shadowColor = 'rgba(0,0,15,.7)';
+    c.shadowBlur = sh;
+    c.shadowOffsetY = sh * 0.4;
+  }
+  path(c, p, r);
+  c.fillStyle = fill;
+  c.fill();
+  c.restore();
+  c.save();
+  path(c, p, r);
+  c.clip();
+  if (lo) {
+    c.save();
+    c.translate(-7, -9);
+    path(c, p, r);
+    c.strokeStyle = lo;
+    c.lineWidth = 26;
+    c.filter = 'blur(9px)';
+    c.stroke();
+    c.restore();
+  }
+  if (hi) {
+    c.save();
+    c.translate(3, 4);
+    path(c, p, r);
+    c.strokeStyle = hi;
+    c.lineWidth = 4;
+    c.filter = 'blur(1.6px)';
+    c.stroke();
+    c.restore();
+  }
+  c.restore();
+  if (w) {
+    path(c, p, r);
+    c.strokeStyle = edge;
+    c.lineWidth = w;
+    c.lineJoin = 'round';
+    c.stroke();
+  }
+}
+export function grain(c, p, r, n, a = 0.06, sd = 1) {
+  c.save();
+  path(c, p, r);
+  c.clip();
+  const R = rng(sd);
+  const xs = p.map((q) => q[0]),
+    ys = p.map((q) => q[1]);
+  const x0 = Math.min(...xs),
+    x1 = Math.max(...xs),
+    y0 = Math.min(...ys),
+    y1 = Math.max(...ys);
+  for (let i = 0; i < n; i++) {
+    c.fillStyle = R() < 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,10,${a * 1.4})`;
+    c.fillRect(x0 + R() * (x1 - x0), y0 + R() * (y1 - y0), 1 + R() * 2.4, 1 + R() * 1.4);
+  }
+  c.restore();
+}
+export function beam(c, p, a, col = '255,190,120') {
+  c.save();
+  path(c, p);
+  c.fillStyle = `rgba(${col},${a})`;
+  c.filter = 'blur(5px)';
+  c.fill();
+  c.restore();
+}
+export function dashline(c, pts, col, w, d) {
+  c.save();
+  c.strokeStyle = col;
+  c.lineWidth = w;
+  c.setLineDash(d);
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(...pts[0]);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
+    c.quadraticCurveTo(...pts[i], ...(i === pts.length - 2 ? pts[i + 1] : m));
+  }
+  c.stroke();
+  c.restore();
+}
 
-// Hinten: Tuer, Dach, A-Saeule, Boden
-export const back = () => layer((c) => {
-  // Boden
-  const fl = [[-110, 700], [260, 780], [470, 800], [640, 850], [830, 900], [830, 1400], [-110, 1400]]; shape(c, fl, grad(c, [100, 800], [600, 1300], ['#1d1614', '#43342c', '#55412f', '#2c211c']), { w: 0, lo: null }); grain(c, fl, 0, 9000, .05, 2);
-  const mat = [[180, 992], [600, 1118], [640, 1105], [565, 862], [430, 815], [300, 840]]; path(c, mat, 24); c.fillStyle = 'rgba(38,24,18,.45)'; c.fill(); c.strokeStyle = 'rgba(170,120,80,.55)'; c.lineWidth = 2; c.stroke();
-  const side = [[600, 850], [830, 740], [830, 1230], [710, 1205], [655, 1150]]; shape(c, side, grad(c, [600, 850], [760, 1200], ['#85706a', '#63524d', '#41342f']), { r: 20, edge: '#2a1a16' }); beam(c, [[640, 1010], [720, 960], [760, 1120], [700, 1170]], .18);
-  beam(c, [[330, 1130], [560, 1010], [610, 1100], [470, 1290], [380, 1290]], .10); beam(c, [[520, 880], [600, 875], [625, 1010], [560, 960]], .12);
-  // Tuer
-  shape(c, [[180, 470], [830, 505], [830, 800], [660, 850], [430, 800], [180, 720]], grad(c, [300, 480], [560, 820], ['#362b2e', '#5f4e4b', '#74605a', '#4b3e3b']), { w: 0 }); grain(c, [[180, 470], [830, 505], [830, 800], [430, 800]], 0, 3500, .04, 3);
-  shape(c, [[290, 500], [560, 528], [557, 584], [350, 566], [300, 560]], grad(c, [300, 500], [560, 590], ['#7d0d1f', '#c81f2e', '#a9152a']), { r: 6, hi: 'rgba(255,190,170,.6)' });
-  shape(c, [[180, 446], [545, 466], [545, 512], [180, 492]], grad(c, [0, 446], [0, 512], ['#3c3f58', '#1c1a2a', '#33232a']), { w: 2, hi: 'rgba(255,200,130,.55)' }); dashline(c, [[300, 503], [420, 512], [548, 524]], '#e8b060', 2.4, []);
-  shape(c, [[360, 600], [470, 606], [650, 650], [655, 700], [640, 730], [440, 690], [350, 650]], grad(c, [360, 600], [640, 720], ['#4d4040', '#7b6a66', '#5a4b48']), { r: 14, hi: 'rgba(255,215,180,.35)' }); shape(c, [[382, 606], [455, 610], [462, 626], [395, 624]], '#57443f', { r: 6 });
-  for (const [x, y, r] of [[497, 668, 42], [497, 724, 36]]) { c.strokeStyle = '#2f211e'; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y, r * .72, r * .24, .08, 0, 7); c.stroke(); } dashline(c, [[430, 764], [540, 780], [645, 800]], '#b32a55', 2.5, []); c.strokeStyle = '#33221e'; c.lineWidth = 3; c.beginPath(); c.moveTo(646, 740); c.lineTo(646, 830); c.stroke();
-  beam(c, [[455, 570], [500, 580], [560, 780], [500, 770]], .16); beam(c, [[560, 700], [630, 710], [640, 800], [590, 790]], .14); shape(c, [[560, 548], [612, 553], [610, 567], [562, 562]], '#c9b9a6', { r: 5, w: 2 });
-  // Dachhimmel
-  shape(c, [[-110, -110], [420, -110], [402, 60], [414, 150], [412, 262], [330, 266], [200, 236], [70, 252], [-110, 256]], grad(c, [0, 0], [330, 260], ['#7f7b6c', '#a49d88', '#bdb39a', '#968e7b']), { edge: '#231c1a', w: 3 }); grain(c, [[-110, -110], [420, -110], [412, 262], [-110, 256]], 0, 5000, .045, 4);
-  shape(c, [[-110, -110], [128, -110], [212, 158], [206, 184], [40, 188], [-110, 230]], grad(c, [0, 0], [200, 180], ['#d9d4c6', '#efe9d8', '#9d957f']), { r: 10 }); shape(c, [[-110, -110], [88, -110], [176, 150], [170, 162], [50, 170], [-110, 112]], grad(c, [0, -50], [100, 170], ['#1660ac', '#2a83cb', '#4aa0dd']), { r: 8, edge: '#1a2030', w: 5 }); shape(c, [[-110, 96], [-40, 100], [72, 182], [-110, 196]], grad(c, [-40, 100], [40, 190], ['#efeadb', '#b5ac96']), { w: 2 });
-  shape(c, [[80, -110], [252, -110], [262, 40], [310, 92], [292, 118], [238, 128], [150, 40]], grad(c, [100, 0], [300, 110], ['#0c1024', '#1b2547', '#141a33']), { w: 3 }); c.strokeStyle = 'rgba(220,230,255,.75)'; c.lineWidth = 2; c.beginPath(); c.moveTo(150, 6); c.lineTo(214, 66); c.stroke(); shape(c, [[220, -10], [262, 0], [272, 40], [240, 30]], '#0a0a12', { r: 6 });
-  shape(c, [[290, -30], [396, -30], [392, 88], [330, 96], [300, 84]], grad(c, [290, 0], [390, 90], ['#b8af9a', '#d8cfb8', '#8c836f']), { r: 14, edge: '#241d1a', w: 3 }); shape(c, [[290, 30], [350, 30], [358, 80], [302, 80]], '#ffffff', { r: 14, edge: '#15121a', w: 6, lo: 'rgba(120,130,170,.4)' }); shape(c, [[328, 92], [398, 86], [400, 108], [330, 110]], '#5e0f16', { w: 2 }); shape(c, [[372, 82], [396, 78], [398, 104], [376, 108]], '#e9e4da', { r: 7, w: 2 });
-  // Scheibenrahmen dunkel, A-Saeule
-  c.save(); c.lineCap = 'butt'; c.strokeStyle = '#1a1a24'; c.lineWidth = 58; c.beginPath(); c.moveTo(438, -110); c.bezierCurveTo(436, 60, 442, 170, 426, 262); c.stroke(); c.strokeStyle = 'rgba(120,130,170,.45)'; c.lineWidth = 3; c.beginPath(); c.moveTo(463, -110); c.bezierCurveTo(462, 60, 466, 170, 448, 262); c.stroke(); c.restore();
-  shape(c, [[344, 262], [408, 262], [500, 322], [612, 392], [600, 408], [560, 398], [470, 340], [388, 282], [350, 276]], grad(c, [350, 262], [600, 400], ['#e6e2da', '#ffffff', '#ece8e0']), { edge: '#191824', w: 4 }); c.strokeStyle = '#14141e'; c.lineWidth = 7; c.beginPath(); c.moveTo(352, 280); c.lineTo(392, 290); c.lineTo(556, 402); c.stroke();
-  // Sonnenblende
-  const v = [[230, 114], [378, 110], [400, 128], [414, 250], [404, 264], [300, 226], [236, 178]]; shape(c, v, grad(c, [230, 110], [410, 260], ['#e8dfc8', '#d3c8ac', '#b3a88e']), { r: 16, edge: '#2a2320', w: 3, hi: 'rgba(255,255,255,.7)' }); c.save(); c.translate(348, 199); c.rotate(.12); c.fillStyle = '#e4dbbd'; c.strokeStyle = '#2f2820'; c.lineWidth = 2; c.fillRect(-38, -26, 76, 54); c.strokeRect(-38, -26, 76, 54); c.fillStyle = '#cfb047'; c.fillRect(-38, -26, 26, 54); c.fillStyle = '#2f2820'; c.font = '900 9px "Libre Franklin"'; c.save(); c.translate(-22, 22); c.rotate(-Math.PI / 2); c.fillText('CAUTION', 0, 0); c.restore(); c.lineWidth = 2.6; c.beginPath(); c.arc(6, -10, 11, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-2, -18); c.lineTo(14, -2); c.stroke(); for (let i = 0; i < 4; i++) c.fillRect(-4, 7 + i * 5, 34 - i * 4, 1.8); c.restore();
-});
+// ---------- Dales Auto von innen (Szene A) ----------
+// Jede Lage wird in den Bildkoordinaten ihres Referenzbildes gemalt und liegt als Flaeche im Raum.
 
-// Armaturen: Lenksaeule, Instrumente, Mittelkonsole
-export const dash = (gauge) => layer((c) => {
-  shape(c, [[398, 522], [440, 520], [590, 612], [668, 640], [664, 738], [596, 726], [560, 706], [470, 640], [410, 566]], grad(c, [420, 520], [620, 720], ['#2a2c38', '#5a5d70', '#41434f', '#262833']), { r: 18, hi: 'rgba(190,205,250,.5)' }); shape(c, [[576, 574], [650, 574], [672, 606], [664, 700], [650, 736], [588, 716], [580, 640]], grad(c, [576, 574], [660, 730], ['#3a4058', '#68708c', '#363a50']), { r: 18, hi: 'rgba(200,215,255,.45)' }); c.strokeStyle = '#1b1c2a'; c.lineWidth = 4; c.beginPath(); c.moveTo(430, 560); c.quadraticCurveTo(520, 640, 582, 690); c.stroke(); shape(c, [[404, 540], [428, 545], [444, 575], [424, 590], [406, 566]], '#20222f', { r: 8 });
-  c.fillStyle = '#c98f3e'; c.beginPath(); c.arc(638, 636, 15, 0, 7); c.fill(); c.fillStyle = '#4a4f66'; c.beginPath(); c.arc(638, 636, 10, 0, 7); c.fill(); shape(c, [[652, 616], [684, 616], [686, 656], [654, 656]], grad(c, [652, 616], [684, 656], ['#a9c6f0', '#5b74a8', '#2b3350']), { r: 9 });
-  // Instrumententraeger
-  shape(c, [[540, 412], [592, 390], [690, 388], [722, 404], [760, 410], [760, 520], [640, 560], [560, 545], [524, 520]], grad(c, [540, 390], [700, 540], ['#5f4a3c', '#3d302b', '#1f1a1c']), { r: 18, edge: '#120c10', w: 4, hi: 'rgba(255,200,130,.7)' }); dashline(c, [[546, 420], [596, 398], [690, 396], [730, 410]], '#e0a868', 2, [5, 4]); shape(c, [[546, 436], [700, 416], [716, 470], [700, 516], [560, 522], [532, 494]], '#0b0a12', { r: 16, edge: '#050409', w: 3 });
-  c.save(); c.beginPath(); c.rect(500, 380, 260, 160); c.clip(); c.save(); c.translate(560, 473); c.transform(1, -.10, -.22, 1, 0, 0); c.scale(.66, 1); gauge(c, 0, 0, 41, ['0', '1', '2', '3', '4', '5', '6', '7'], .62, 'x1000'); c.restore(); c.save(); c.translate(648, 472); c.transform(1, -.10, -.22, 1, 0, 0); c.scale(.74, 1); gauge(c, 0, 0, 52, ['0', '20', '40', '60', '80', '100', '120', '140'], .52, 'MPH'); c.restore(); c.fillStyle = '#ff3a2c'; c.font = '900 17px "Libre Franklin"'; c.fillText('▮', 592, 484); c.fillStyle = '#ffdca0'; c.font = '700 9px "Libre Franklin"'; c.fillText('42 mi', 584, 502); for (const [x, y, r] of [[560, 473, 42], [648, 472, 54]]) { c.save(); c.strokeStyle = '#ffb45a'; c.shadowColor = '#ff9a3a'; c.shadowBlur = 12; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y, r * .7, r, .16, 2.4, 4.4); c.stroke(); c.restore(); } c.restore();
-}); export const stack = () => layer((c) => {
-  shape(c, [[668, 486], [830, 452], [830, 880], [716, 836], [676, 700], [682, 600]], grad(c, [668, 500], [760, 820], ['#4a5168', '#2a2e42', '#3f4660', '#1e202e']), { r: 26, hi: 'rgba(210,225,255,.6)' }); dashline(c, [[660, 474], [700, 466], [760, 456]], '#d0285a', 3, []); for (let i = 0; i < 4; i++) { c.strokeStyle = i % 2 ? '#9fb0d8' : '#171925'; c.lineWidth = 3; c.beginPath(); c.moveTo(682, 502 + i * 8); c.lineTo(760, 494 + i * 8); c.stroke(); } for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) shape(c, [[688 + j * 17, 588 + i * 0 + j * -2], [701 + j * 17, 586 - j * 2], [701 + j * 17, 612 - j * 2], [688 + j * 17, 614 - j * 2]], '#14182a', { r: 3, edge: '#7f9de0', w: 1.5 }); shape(c, [[682, 632], [760, 624], [760, 690], [684, 694]], '#0c0f1c', { r: 8 }); c.fillStyle = '#e8f0ff'; c.font = '900 20px "Libre Franklin"'; c.fillText('72', 690, 666); c.fillStyle = '#ffb45a'; c.beginPath(); c.arc(724, 706, 22, 0, 7); c.fill(); c.fillStyle = '#9fb7e6'; c.beginPath(); c.arc(728, 704, 18, 0, 7); c.fill();
-  // Schwarzer Bogen
-  c.strokeStyle = '#0b0a10'; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.moveTo(556, 980); c.bezierCurveTo(630, 992, 700, 960, 800, 880); c.stroke(); c.strokeStyle = 'rgba(200,190,220,.6)'; c.lineWidth = 3; c.beginPath(); c.moveTo(566, 971); c.bezierCurveTo(632, 981, 700, 948, 796, 872); c.stroke();
-});
+const baeume = (c) => {
+  // Baumreihe: Kronen aus vielen kleinen Blattflecken, unten im Dunst, dazwischen schmale Zypressen
+  const R = rng(21);
+  const krone = (x, y, r, h, col, a, n = 70) => {
+    c.save();
+    c.filter = 'blur(3px)';
+    c.globalAlpha = a * 0.75;
+    c.fillStyle = col[1];
+    c.beginPath();
+    c.ellipse(x, y - h * 0.5, r * 0.82, h * 0.46, 0, 0, 7);
+    c.fill();
+    c.restore();
+    for (let i = 0; i < n; i++) {
+      const u = R() * 6.28,
+        v = Math.sqrt(R()),
+        px = x + Math.cos(u) * v * r,
+        py = y - h * 0.52 + Math.sin(u) * v * h * 0.5,
+        hell = clamp((y - py) / h + (px - x) / r / 4);
+      const q = 1.2 + R() * r * 0.13;
+      fleck(
+        c,
+        [
+          [px - q, py + q * 0.3],
+          [px - q * 0.2, py - q * 0.8],
+          [px + q, py - q * 0.1],
+          [px + q * 0.3, py + q * 0.8],
+        ],
+        col[Math.min(col.length - 1, Math.floor((1 - hell) * col.length + R() * 0.9))],
+        a * (0.3 + 0.4 * R()),
+        0.9,
+      );
+    }
+  };
+  const gr = ['#a3d8a8', '#8fcb9e', '#7dbc98', '#69a892'],
+    fern = ['#b4dfda', '#95cbc4', '#7fb8b2', '#73aaa6'];
+  for (let x = 205; x < 885; x += 15) krone(x, 489, 13 + R() * 6, 20 + R() * 17, fern, 0.55, 18);
+  for (const [x, r, h] of [
+    [250, 20, 32],
+    [338, 17, 36],
+    [380, 17, 54],
+    [429, 19, 54],
+    [447, 13, 47],
+    [475, 15, 34],
+    [585, 40, 62],
+    [612, 28, 50],
+    [648, 24, 40],
+    [702, 38, 58],
+    [735, 24, 44],
+    [778, 30, 46],
+  ])
+    krone(x, 487, r, h, gr, 0.72);
+  // Zypressen
+  for (const [x, h, w] of [
+    [356, 47, 3.6],
+    [366, 34, 3],
+    [403, 55, 4],
+    [409, 44, 3.4],
+    [446, 46, 3],
+    [730, 48, 4.4],
+  ]) {
+    fleck(
+      c,
+      [
+        [x - w, 487],
+        [x - w * 1.05, 487 - h * 0.35],
+        [x - w * 0.5, 487 - h * 0.75],
+        [x, 487 - h],
+        [x + w * 0.6, 487 - h * 0.7],
+        [x + w, 487 - h * 0.3],
+        [x + w, 487],
+      ],
+      '#5b9797',
+      0.78,
+      0.9,
+    );
+    for (let i = 0; i < 12; i++)
+      fleck(
+        c,
+        [[x - w + R() * w, 486 - R() * h * 0.7]].flatMap(([p, q]) => [
+          [p, q],
+          [p + 2, q - 2.6],
+          [p + 2.6, q],
+        ]),
+        i % 2 ? '#447f86' : '#7ab0a8',
+        0.5,
+        0.4,
+      );
+  }
+  // dunkles Gebuesch am Fuss der Haeuser
+  for (let x = 205; x < 885; x += 4.4)
+    fleck(
+      c,
+      [
+        [x, 487],
+        [x + 1, 480 - R() * 6],
+        [x + 4, 479 - R() * 5],
+        [x + 7, 487],
+      ],
+      ['#6fa79c', '#86bba8', '#5f978f', '#9dccb4'][(R() * 4) | 0],
+      0.5,
+      0.8,
+    );
+};
+const haeuser = (c) => {
+  // Siedlung am Horizont: helle Kaesten unterschiedlicher Hoehe, davor Wiese mit Sonnenstreifen
+  flaeche(c, T.wiese, { weich: 1.5 });
+  const R = rng(5);
+  for (let x = 206; x < 880;) {
+    const w = 8 + R() * 17,
+      h = 4 + R() * R() * 9;
+    c.globalAlpha = 0.94;
+    c.fillStyle = R() < 0.3 ? '#d6dfe0' : '#f0f1ec';
+    c.fillRect(x, 492 - h, w, h);
+    c.globalAlpha = 0.7;
+    c.fillStyle = '#7f979a';
+    c.fillRect(x, 492 - h, w, 0.8);
+    c.fillStyle = '#6d8890';
+    for (let i = 2; i < w - 2; i += 3.4 + R() * 3) c.fillRect(x + i, 494 - h + R(), 1.2, 1.7);
+    c.fillStyle = '#9fb4b0';
+    c.fillRect(x + w * 0.7, 492 - h, w * 0.3, h);
+    c.globalAlpha = 1;
+    x += w + (R() < 0.35 ? 3 + R() * 9 : 0.4);
+  }
+  linie(
+    c,
+    [
+      [200, 492.6],
+      [880, 497],
+    ],
+    '#8eaa8a',
+    1.4,
+    { a: 0.7 },
+  );
+  for (let i = 0; i < 60; i++) {
+    const x = 200 + R() * 680,
+      y = 495 + R() * 22;
+    fleck(
+      c,
+      [
+        [x, y],
+        [x + 20 + R() * 40, y + 1],
+        [x + 14 + R() * 30, y + 3],
+        [x + 4, y + 2.4],
+      ],
+      ['#e6e6a6', '#cfdc9a', '#a9c98a', '#e9ecc4'][(R() * 4) | 0],
+      0.45,
+      1.6,
+    );
+  }
+};
+// Strommast, zieht draussen vorbei
+const mast = (c) => {
+  linie(
+    c,
+    [
+      [-1, 346],
+      [0, 420],
+      [1, 490],
+    ],
+    '#75626a',
+    2.9,
+    { a: 0.95, kappe: 'butt' },
+  );
+  linie(
+    c,
+    [
+      [-1.9, 346],
+      [-0.9, 420],
+      [0, 490],
+    ],
+    '#b39a9c',
+    0.9,
+    { a: 0.85, kappe: 'butt' },
+  );
+  linie(
+    c,
+    [
+      [-4, 350],
+      [3.4, 352.6],
+    ],
+    '#4a4048',
+    1.5,
+  );
+};
 
-export const seat = () => layer((c) => {
-  c.save(); c.fillStyle = 'rgba(6,5,16,.75)'; c.filter = 'blur(14px)'; path(c, [[-110, 690], [60, 760], [350, 900], [300, 985], [-110, 960]]); c.fill(); c.restore();
-  shape(c, [[-110, 238], [40, 262], [100, 290], [98, 356], [60, 368], [-110, 350]], grad(c, [0, 250], [80, 360], ['#2c1024', '#48132e', '#220d1c']), { r: 18, hi: 'rgba(255,150,160,.35)' });
-  shape(c, [[8, 356], [92, 368], [150, 470], [186, 690], [140, 744], [60, 700]], grad(c, [20, 380], [170, 700], ['#3c1030', '#5c1236', '#76143a', '#4b1034']), { r: 14, hi: 'rgba(255,140,160,.3)' }); c.strokeStyle = 'rgba(40,0,24,.55)'; c.lineWidth = 3; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(36 + i * 15, 430 + i * 58); c.lineTo(150 + i * 10, 416 + i * 60); c.stroke(); } dashline(c, [[20, 372], [60, 520], [132, 730]], '#e05a80', 1.6, [5, 4]);
-  shape(c, [[-110, 330], [4, 352], [26, 380], [70, 540], [134, 724], [130, 750], [40, 776], [-110, 740]], grad(c, [-20, 380], [90, 720], ['#101116', '#2f323c', '#1d1f27', '#101116']), { r: 26, hi: 'rgba(170,185,230,.45)' }); beam(c, [[24, 480], [60, 500], [70, 560], [40, 540]], .22, '200,180,190');
-  shape(c, [[120, 742], [176, 690], [330, 676], [400, 684], [418, 700], [412, 800], [380, 790], [330, 756], [210, 742]], grad(c, [130, 700], [410, 760], ['#451038', '#6c123e', '#9c1838', '#e2322c']), { r: 14, hi: 'rgba(255,170,150,.5)' }); c.strokeStyle = 'rgba(70,0,30,.55)'; c.lineWidth = 2.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(196 + i * 44, 690 - i * 2); c.lineTo(230 + i * 46, 742); c.stroke(); }
-  shape(c, [[44, 806], [320, 856], [344, 880], [330, 930], [70, 868], [44, 850]], grad(c, [50, 800], [320, 930], ['#191b22', '#272a33', '#0d0e13']), { r: 14, hi: 'rgba(150,165,220,.35)' });
-  shape(c, [[44, 768], [128, 734], [330, 752], [384, 784], [398, 850], [372, 876], [300, 864], [60, 812]], grad(c, [60, 740], [380, 870], ['#2a2c36', '#42454f', '#25272f', '#121319']), { r: 26, hi: 'rgba(200,212,250,.55)' }); beam(c, [[352, 776], [380, 790], [394, 850], [376, 864]], .35, '255,180,110');
-  c.strokeStyle = '#0e0f17'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(108, 822); c.lineTo(136, 778); c.lineTo(174, 757); c.stroke(); c.strokeStyle = '#59617d'; c.lineWidth = 6; c.stroke();
-});
+// Boden: Teppich mit Trittmatte; Schlagschatten wandern, weil der Wagen dreht (eigene Lage)
+const boden = (c) => {
+  fleck(
+    c,
+    [
+      [-300, 640],
+      [900, 640],
+      [900, 780],
+      [-300, 780],
+    ],
+    '#3a2c2e',
+    1,
+    0,
+    0,
+  );
+  flaeche(
+    c,
+    {
+      p: [
+        [-500, 720],
+        [1300, 720],
+        [1300, 1900],
+        [-500, 1900],
+      ],
+      f: [
+        [150, 860, '#2c2a30'],
+        [250, 860, '#3f3638'],
+        [330, 900, '#4a3a34'],
+        [340, 940, '#483934'],
+        [420, 900, '#57423a'],
+        [430, 960, '#574137'],
+        [480, 1000, '#54403a'],
+        [410, 1000, '#4f3e36'],
+        [480, 1040, '#513b34'],
+        [400, 1100, '#403230'],
+        [380, 1200, '#33262f'],
+        [500, 1200, '#35282f'],
+        [600, 1200, '#33272c'],
+        [600, 1260, '#30232a'],
+        [430, 870, '#52402f'],
+        [440, 850, '#4f3e34'],
+        [530, 820, '#48382f'],
+        [520, 800, '#443630'],
+        [560, 900, '#5c4233'],
+        [580, 950, '#5c402e'],
+        [540, 960, '#61422d'],
+        [500, 960, '#614132'],
+        [560, 990, '#5c4030'],
+        [620, 1040, '#47322b'],
+        [680, 1060, '#3b2d2c'],
+        [700, 1000, '#3f302e'],
+        [650, 1230, '#2f2229'],
+        [560, 850, '#54402f'],
+        [480, 780, '#4a3a38'],
+        [350, 1290, '#251c26'],
+        [700, 1290, '#30242c'],
+        [200, 1000, '#403234'],
+        [200, 1250, '#1c1520'],
+      ],
+    },
+    { rund: 0, n: 110 },
+  );
+  // Schweller hinten
+  fleck(
+    c,
+    [
+      [180, 1174],
+      [240, 1188],
+      [300, 1203],
+      [352, 1219],
+      [450, 1238],
+      [600, 1266],
+      [760, 1300],
+      [760, 1500],
+      [180, 1500],
+    ],
+    '#1b1521',
+    0.75,
+    7,
+    0.1,
+  );
+  fleck(
+    c,
+    [
+      [180, 1176],
+      [240, 1190],
+      [300, 1205],
+      [352, 1221],
+      [352, 1500],
+      [180, 1500],
+    ],
+    '#04030e',
+    1,
+    1,
+    0,
+  );
+  linie(
+    c,
+    [
+      [200, 1177],
+      [241, 1187.5],
+      [300, 1202],
+      [352, 1218],
+      [380, 1225],
+    ],
+    '#7a7f92',
+    1.4,
+    { a: 0.7 },
+  );
+  linie(
+    c,
+    [
+      [340, 1262],
+      [420, 1268],
+      [520, 1284],
+      [660, 1310],
+    ],
+    '#4a4052',
+    9,
+    { a: 0.35, bl: 5 },
+  );
+};
+// Schlagschatten auf dem Teppich zwischen den gemessenen Zeiten 0, 14/30 und 32/30 s
+const zw = (t, z, P) => {
+  let j = 0;
+  while (j < z.length - 2 && z[j + 1] <= t) j++;
+  const u = clamp((t - z[j]) / (z[j + 1] - z[j]));
+  return P[j].map((p, i) => [lerp(p[0], P[j + 1][i][0], u), lerp(p[1], P[j + 1][i][1], u)]);
+};
+const Z3 = [0, 14 / 30, 32 / 30];
+const SCH = {
+  // Schatten des Vordersitzes
+  sitz: [
+    [
+      [200, 960],
+      [310, 962],
+      [340, 966],
+      [362, 972],
+      [376, 984],
+      [385, 1003],
+      [386, 1030],
+      [380, 1070],
+      [370, 1110],
+      [360, 1160],
+      [354, 1222],
+      [200, 1190],
+    ],
+    [
+      [200, 960],
+      [310, 968],
+      [345, 972],
+      [368, 980],
+      [382, 994],
+      [389, 1012],
+      [390, 1040],
+      [385, 1080],
+      [378, 1120],
+      [370, 1165],
+      [360, 1224],
+      [200, 1190],
+    ],
+    [
+      [200, 960],
+      [320, 968],
+      [360, 974],
+      [388, 984],
+      [403, 1000],
+      [410, 1025],
+      [410, 1050],
+      [407, 1090],
+      [402, 1130],
+      [396, 1170],
+      [388, 1230],
+      [200, 1190],
+    ],
+  ],
+  // langer Streifen der A-Saeule quer ueber den Boden
+  band: [
+    [
+      [400, 884],
+      [418, 889],
+      [440, 898],
+      [456, 906],
+      [470, 940],
+      [500, 952],
+      [560, 975],
+      [600, 1000],
+      [650, 1040],
+      [700, 1080],
+      [900, 1230],
+      [900, 1360],
+      [720, 1180],
+      [640, 1110],
+      [560, 1050],
+      [500, 1000],
+      [458, 960],
+      [430, 920],
+    ],
+    [
+      [376, 876],
+      [400, 880],
+      [440, 898],
+      [470, 920],
+      [500, 936],
+      [540, 950],
+      [580, 972],
+      [610, 1000],
+      [650, 1045],
+      [700, 1090],
+      [900, 1260],
+      [900, 1390],
+      [720, 1200],
+      [650, 1125],
+      [590, 1070],
+      [530, 1010],
+      [470, 960],
+      [420, 910],
+    ],
+    [
+      [376, 872],
+      [420, 868],
+      [440, 880],
+      [470, 900],
+      [510, 914],
+      [545, 918],
+      [575, 945],
+      [610, 990],
+      [660, 1030],
+      [700, 1062],
+      [900, 1230],
+      [900, 1390],
+      [720, 1130],
+      [650, 1062],
+      [590, 1010],
+      [550, 972],
+      [490, 946],
+      [440, 902],
+    ],
+  ],
+  // unter dem Sitz
+  unten: [
+    [
+      [60, 780],
+      [470, 770],
+      [486, 790],
+      [482, 812],
+      [452, 818],
+      [444, 846],
+      [430, 868],
+      [400, 880],
+      [360, 872],
+      [300, 878],
+      [180, 876],
+      [60, 882],
+    ],
+    [
+      [60, 780],
+      [470, 770],
+      [490, 800],
+      [480, 830],
+      [462, 850],
+      [440, 862],
+      [410, 880],
+      [370, 876],
+      [300, 866],
+      [240, 862],
+      [180, 860],
+      [60, 866],
+    ],
+    [
+      [60, 780],
+      [470, 770],
+      [490, 800],
+      [496, 840],
+      [500, 862],
+      [480, 880],
+      [440, 888],
+      [420, 879],
+      [360, 880],
+      [290, 868],
+      [180, 860],
+      [60, 866],
+    ],
+  ],
+  pedal: [
+    [
+      [470, 872],
+      [480, 862],
+      [500, 850],
+      [520, 858],
+      [584, 858],
+      [584, 869],
+      [540, 872],
+      [548, 900],
+      [540, 920],
+      [500, 936],
+      [476, 944],
+      [470, 930],
+    ],
+    [
+      [466, 900],
+      [500, 880],
+      [520, 868],
+      [540, 872],
+      [556, 880],
+      [560, 896],
+      [556, 914],
+      [540, 930],
+      [510, 946],
+      [480, 954],
+      [470, 950],
+      [462, 930],
+    ],
+    [
+      [466, 940],
+      [500, 910],
+      [530, 896],
+      [548, 890],
+      [556, 896],
+      [566, 906],
+      [570, 920],
+      [570, 930],
+      [540, 950],
+      [500, 956],
+      [480, 954],
+      [470, 950],
+    ],
+  ],
+};
+const bodenschatten = (c, t) => {
+  const s = (k) => zw(t, Z3, SCH[k]);
+  // unter dem Sitz fast schwarz
+  const U = s('unten');
+  const v = c.createLinearGradient(180, 0, 480, 0);
+  v.addColorStop(0, 'rgba(6,5,12,.97)');
+  v.addColorStop(0.3, 'rgba(10,8,14,.9)');
+  v.addColorStop(0.55, 'rgba(32,20,16,.86)');
+  v.addColorStop(1, 'rgba(56,34,20,.7)');
+  fleck(c, U, v, 1, 0.8, 0.15);
+  const b = c.createLinearGradient(420, 900, 720, 1160);
+  b.addColorStop(0, 'rgba(58,36,20,.8)');
+  b.addColorStop(0.35, 'rgba(66,34,14,.82)');
+  b.addColorStop(0.65, 'rgba(48,24,16,.86)');
+  b.addColorStop(1, 'rgba(22,12,14,.9)');
+  fleck(c, s('band'), b, 1, 0.7, 0.12);
+  fleck(c, s('pedal'), '#48260f', 0.72, 1, 0.3);
+  // Schatten des angehobenen Fusses, solange nicht gebremst wird
+  const h = 1 - ss(0.2, 0.3, t);
+  if (h > 0) {
+    fleck(
+      c,
+      [
+        [418, 858],
+        [428, 855],
+        [433, 864],
+        [444, 866],
+        [447, 876],
+        [440, 884],
+        [431, 882],
+        [429, 872],
+        [421, 868],
+      ],
+      '#38200f',
+      0.75 * h,
+      1.2,
+      0.3,
+    );
+  }
+  const d = c.createLinearGradient(0, 960, 0, 1200);
+  d.addColorStop(0, 'rgba(46,32,30,.86)');
+  d.addColorStop(0.4, 'rgba(32,20,22,.92)');
+  d.addColorStop(1, 'rgba(12,8,16,.97)');
+  fleck(c, s('sitz'), d, 1, 0.9, 0.35);
+  // Schwarze Luecke hinter dem Vordersitz
+  fleck(
+    c,
+    [
+      [150, 836],
+      [200, 838],
+      [210, 900],
+      [204, 960],
+      [150, 960],
+    ],
+    '#04040c',
+    lerp(0, 0.0, t),
+    2,
+  );
+};
+const matte = (c) => {
+  // Trittmatte: feine Kante mit Gluehen
+  const p = [
+    [180, 892],
+    [240, 903],
+    [300, 915],
+    [360, 926],
+    [420, 936],
+    [470, 946],
+    [520, 955],
+    [560, 962],
+    [580, 966],
+    [592, 964],
+    [600, 956],
+    [602, 944],
+  ];
+  linie(c, p, '#1d120e', 2.6, { a: 0.7 });
+  linie(
+    c,
+    p.map(([x, y]) => [x, y - 0.9]),
+    '#8f745c',
+    1.1,
+    { a: 0.75, strich: [7, 1.2] },
+  );
+  linie(
+    c,
+    [
+      [480, 946.6],
+      [520, 954],
+      [560, 961],
+    ],
+    '#c9a880',
+    1.2,
+    { a: 0.55 },
+  );
+  linie(
+    c,
+    [
+      [602, 944],
+      [599, 925],
+      [592, 905],
+      [586, 890],
+    ],
+    '#2a1a16',
+    1.6,
+    { a: 0.7 },
+  );
+};
+const tunnelblau = (c) => {
+  // beschattete Unterseite der Konsole neben dem Tunnel
+  const g = c.createLinearGradient(660, 1200, 800, 1290);
+  g.addColorStop(0, '#514c68');
+  g.addColorStop(0.55, '#464868');
+  g.addColorStop(0.7, '#283262');
+  g.addColorStop(1, '#222c58');
+  fleck(
+    c,
+    [
+      [650, 1184],
+      [784, 1256],
+      [930, 1339],
+      [1010, 1385],
+      [1010, 1560],
+      [916, 1474],
+      [800, 1330],
+      [694, 1232],
+      [658, 1198],
+    ],
+    g,
+    1,
+    0.6,
+    0,
+  );
+};
+const tunnel = (c) => {
+  flaeche(c, T.tunnel, { rund: 0.02, n: 60 });
+  c.save();
+  kurve(c, T.tunnel.p, true, 0.02);
+  c.clip();
+  // Schatten der Konsole oben, Sonnenflecken links und unten, Teppichkorn
+  fleck(
+    c,
+    [
+      [600, 846],
+      [680, 800],
+      [1010, 740],
+      [1010, 960],
+      [860, 960],
+      [740, 920],
+      [650, 880],
+    ],
+    '#5a3f42',
+    0.45,
+    12,
+  );
+  fleck(
+    c,
+    [
+      [560, 852],
+      [584, 850],
+      [604, 882],
+      [612, 900],
+      [590, 902],
+      [574, 884],
+    ],
+    '#9a7f82',
+    0.2,
+    7,
+    0.1,
+  );
+  fleck(
+    c,
+    [
+      [590, 930],
+      [612, 946],
+      [626, 990],
+      [644, 1014],
+      [650, 1060],
+      [660, 1096],
+      [690, 1112],
+      [724, 1140],
+      [752, 1166],
+      [770, 1210],
+      [782, 1268],
+      [650, 1194],
+      [636, 1112],
+      [612, 1038],
+    ],
+    '#947a80',
+    0.72,
+    2.2,
+    0.08,
+  );
+  fleck(
+    c,
+    [
+      [668, 1060],
+      [760, 1100],
+      [900, 1180],
+      [1010, 1260],
+      [1010, 1395],
+      [800, 1270],
+      [760, 1190],
+      [700, 1120],
+    ],
+    '#84584f',
+    0.35,
+    10,
+  );
+  const R = rng(77);
+  for (let i = 0; i < 420; i++) {
+    const x = 560 + R() * 440,
+      y = 800 + R() * 560,
+      l = 2 + R() * 5;
+    linie(
+      c,
+      [
+        [x, y],
+        [x + l, y + l * 0.6],
+      ],
+      R() < 0.5 ? '#a98888' : '#4a3032',
+      0.9,
+      { a: 0.1 + R() * 0.16 },
+    );
+  }
+  c.restore();
+  linie(
+    c,
+    [
+      [566, 850],
+      [580, 896],
+      [595, 936],
+      [606, 984],
+      [618, 1038],
+      [640, 1112],
+      [658, 1194],
+    ],
+    '#2e1d1c',
+    1.6,
+    { rund: 0.2, a: 0.7 },
+  );
+  linie(
+    c,
+    [
+      [658, 1195],
+      [784, 1266],
+      [930, 1349],
+    ],
+    '#120e18',
+    1.7,
+    { rund: 0, a: 0.8 },
+  );
+  linie(
+    c,
+    [
+      [658, 1193],
+      [784, 1264],
+      [930, 1347],
+    ],
+    '#c9b6bd',
+    0.8,
+    { rund: 0, a: 0.6 },
+  );
+};
+const schlauch = (c) => {
+  const p = [
+    [548, 986],
+    [580, 988],
+    [620, 984],
+    [660, 972],
+    [690, 957],
+    [718, 938],
+    [742, 914],
+    [764, 884],
+    [782, 850],
+    [796, 812],
+  ];
+  linie(c, p, '#03040b', 26, { kappe: 'butt' });
+  linie(
+    c,
+    p.map(([x, y], i) => [x - i * 1.1, y - 12.4 + i * 0.35]),
+    '#fff3dc',
+    3,
+    { a: 0.95 },
+  );
+  linie(
+    c,
+    p.map(([x, y], i) => [x - i * 1.1, y - 10.6 + i * 0.35]),
+    '#6b5a4a',
+    1,
+    { a: 0.7 },
+  );
+};
+// Stueck hinter der Bremsplatte, nur zu sehen, solange sie angehoben ist
+const schlauchrest = (c) => {
+  const p = [
+    [514, 981],
+    [530, 984],
+    [550, 986.2],
+  ];
+  linie(c, p, '#03040b', 26, { kappe: 'butt' });
+  linie(
+    c,
+    p.map(([x, y]) => [x, y - 12.6]),
+    '#fff3dc',
+    3,
+    { a: 0.95, kappe: 'butt' },
+  );
+};
+// Pedale: Trittflaeche mit Rillen; r = [x1, y1, x2, y2] je Rille
+const pedal = (c, block, flaechen, rillen, col, w) => {
+  fleck(c, block, '#12131b', 1, 0.3, 0.25);
+  for (const [p, f] of flaechen) fleck(c, p, f, 1, 0.5, 0.2);
+  for (const [x1, y1, x2, y2] of rillen) {
+    linie(
+      c,
+      [
+        [x1 + w, y1],
+        [x2 + w, y2],
+      ],
+      '#0c0b12',
+      w * 1.1,
+      { a: 0.85 },
+    );
+    linie(
+      c,
+      [
+        [x1, y1],
+        [x2, y2],
+      ],
+      col,
+      w,
+      { a: 0.95 },
+    );
+  }
+};
+const rille = (n, a, b) => Array.from({ length: n }, (_, i) => a.map((v, j) => lerp(v, b[j], i / (n - 1))));
+const gaspedal = (c) => {
+  // Klotz: Stirn fast schwarz, rechte Seite etwas heller; darauf die graublaue Trittflaeche mit verwaschenen Rillen
+  const P = (t) => t.split(' ').map((q) => q.split(',').map(Number));
+  fleck(c, P('398,864 420,857 446,846 468,834 478,824 480,807 488,809 491,832 493,884 470,882 440,874 412,868'), '#231a18', 1, 1, 0.06);
+  fleck(c, P('404,864 440,850 466,836 462,870 440,872 412,867'), '#150f10', 0.8, 2.4, 0.06);
+  fleck(c, P('481,808 488,810 491,832 488,846 478,838 480,824'), '#3f363a', 0.9, 1.6, 0.06);
+  flaeche(c, T.pedalA, { rund: 0.25 });
+  fleck(c, T.pedalA.p, '#3b3842', 0.6, 1.2, 0.25);
+  fleck(c, P('398,846 414,842 436,846 420,856 400,864'), '#1f2429', 0.6, 4);
+  linie(c, P('436,850.6 456,842.6 470,835 478,828 481,814'), '#9c8c96', 1.1, { a: 0.75, bl: 0.4 });
+  linie(c, P('402,863 420,857 436,850.6'), '#343a44', 1.2, { a: 0.8 });
+  const R = rng(51);
+  for (const [x1, y1, x2, y2] of [
+    [410, 836, 404, 859],
+    [419, 832, 413, 855],
+    [428, 829, 423, 850],
+    [437, 826, 432, 847],
+    [446, 820, 442, 842],
+    [455, 815, 452, 838],
+    [464, 810, 462, 834],
+    [472, 807, 472, 829],
+  ]) {
+    linie(
+      c,
+      [
+        [x1 + 2, y1],
+        [x2 + 2, y2],
+      ],
+      '#1b1924',
+      2,
+      { a: 0.75, bl: 0.5 },
+    );
+    const m = [lerp(x1, x2, 0.5) + (R() - 0.5), lerp(y1, y2, 0.5)];
+    linie(c, [[x1, y1], m, [x2, y2]], '#a7a3b4', 1.5, { a: 0.55 + R() * 0.35, bl: 0.5 });
+  }
+};
+// Obere Platte des Bremspedals: eigene Karte 40x70, weil sie sich beim Tritt nach unten legt
+const bremsplatte = (c) => {
+  fleck(
+    c,
+    [
+      [2, 1],
+      [30, 1],
+      [38, 6],
+      [39.4, 56],
+      [30, 64],
+      [5, 69],
+      [1, 64],
+    ],
+    '#45444f',
+    1,
+    0.4,
+    0.14,
+  );
+  fleck(
+    c,
+    [
+      [1, 1],
+      [29, 1],
+      [30, 54],
+      [4, 63],
+      [1, 62],
+    ],
+    '#24222c',
+    1,
+    0.5,
+    0.06,
+  );
+  fleck(
+    c,
+    [
+      [31, 3],
+      [38, 8],
+      [39, 55],
+      [32, 60],
+    ],
+    '#55535f',
+    0.9,
+    1,
+  );
+  fleck(
+    c,
+    [
+      [4, 62],
+      [30, 54],
+      [38, 56],
+      [29, 65],
+      [6, 69],
+    ],
+    '#545a68',
+    0.9,
+    1,
+  );
+  for (let i = 0; i < 7; i++) {
+    const x = 3 + i * 4;
+    linie(
+      c,
+      [
+        [x + 1.8, 3],
+        [x + 2, 60 - i * 1.3],
+      ],
+      '#0c0b12',
+      1.7,
+    );
+    linie(
+      c,
+      [
+        [x, 2.6],
+        [x + 0.2, 60 - i * 1.3],
+      ],
+      '#efebf2',
+      1.9,
+    );
+  }
+};
+const bremse = (c) => {
+  fleck(
+    c,
+    [
+      [456, 1037],
+      [470, 1026],
+      [500, 1008],
+      [530, 990],
+      [548, 976],
+      [560, 977],
+      [565, 985],
+      [567, 1010],
+      [559, 1025],
+      [540, 1041],
+      [510, 1061],
+      [480, 1081],
+      [472, 1089],
+      [464, 1085],
+      [456, 1077],
+    ],
+    '#17161e',
+    1,
+    0.5,
+    0.25,
+  );
+  fleck(
+    c,
+    [
+      [466, 1030],
+      [500, 1009],
+      [544, 981],
+      [552, 984],
+      [551, 1008],
+      [540, 1026],
+      [500, 1052],
+      [470, 1074],
+    ],
+    '#2a2932',
+    1,
+    1,
+    0.2,
+  );
+  fleck(
+    c,
+    [
+      [472, 1072],
+      [500, 1054],
+      [540, 1028],
+      [554, 1010],
+      [562, 1010],
+      [554, 1026],
+      [510, 1057],
+      [476, 1080],
+    ],
+    '#3d3e4a',
+    0.9,
+    1.4,
+    0.2,
+  );
+  fleck(
+    c,
+    [
+      [549, 981],
+      [559, 980],
+      [564, 990],
+      [565, 1008],
+      [557, 1020],
+      [551, 1010],
+    ],
+    '#4c4a56',
+    1,
+    1.2,
+  );
+  fleck(
+    c,
+    [
+      [457.6, 1040],
+      [464, 1036],
+      [464, 1074],
+      [458.6, 1074],
+    ],
+    '#6a4c46',
+    0.9,
+    0.7,
+    0.1,
+  );
+  fleck(
+    c,
+    [
+      [458, 1074],
+      [472, 1072],
+      [482, 1072],
+      [474, 1088],
+      [464, 1085],
+    ],
+    '#08070b',
+    0.95,
+    1.2,
+  );
+  linie(
+    c,
+    [
+      [457, 1040],
+      [456.6, 1072],
+    ],
+    '#0a0a10',
+    1.4,
+  );
+  for (const [x1, y1, x2, y2] of rille(12, [475, 1033, 476, 1070], [541, 984, 545, 1019])) {
+    linie(
+      c,
+      [
+        [x1 + 1.9, y1],
+        [x2 + 1.9, y2],
+      ],
+      '#0a0910',
+      1.8,
+    );
+    linie(
+      c,
+      [
+        [x1, y1],
+        [x2, y2],
+      ],
+      '#dcd8e0',
+      1.9,
+    );
+  }
+};
 
-export const pedals = (press) => layer((c) => { const ped = (x, y, w, h, a) => { c.save(); c.translate(x, y); c.rotate(a); shape(c, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], grad(c, [-w / 2, -h / 2], [w / 2, h / 2], ['#4f4642', '#2f2a2c', '#1b181c']), { r: 7, sh: 12, hi: 'rgba(255,225,190,.5)' }); c.strokeStyle = '#a4968a'; c.lineWidth = 4.2; c.lineCap = 'round'; const n = Math.floor(h / 10); for (let i = 1; i < n; i++) { c.beginPath(); c.moveTo(-w / 2 + 7, -h / 2 + i * h / n); c.lineTo(w / 2 - 7, -h / 2 + i * h / n); c.stroke(); } c.restore(); }; ped(442, 832, 44, 96, 1.2); });
-export const pedal2 = () => layer((c) => { c.save(); c.translate(514, 1014); c.rotate(.62); shape(c, [[-26, -72], [26, -72], [30, 72], [-30, 72]], grad(c, [-26, -72], [26, 72], ['#6a5a50', '#3a3234', '#221d22']), { r: 7, sh: 14, hi: 'rgba(255,225,190,.6)' }); c.rotate(Math.PI / 2); c.strokeStyle = '#b3a598'; c.lineWidth = 4.4; c.lineCap = 'round'; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-62, -20 + i * 8); c.lineTo(62, -20 + i * 8); c.stroke(); } c.restore(); });
-export const wheelL = () => layer((c) => { c.save(); c.translate(402, 538); c.rotate(.50); const ell = (rx, ry, w, s) => { c.lineWidth = w; c.strokeStyle = s; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 7); c.stroke(); }; c.lineCap = 'round'; c.strokeStyle = '#232838'; c.lineWidth = 16; c.beginPath(); c.moveTo(-10, -70); c.lineTo(8, 0); c.lineTo(-8, 80); c.stroke(); ell(24, 112, 27, '#0e0c12'); ell(24, 112, 20, grad(c, [-30, -110], [30, 110], ['#4a4858', '#24232d', '#3a3240', '#15141b'])); ell(27, 114, 3, 'rgba(190,190,220,.45)'); c.restore(); });
+// ---------- Armaturen ----------
 
-export const front = () => layer((c) => { const L = [[-110, 950], [60, 966], [214, 1008], [276, 1060], [300, 1190], [292, 1400], [-110, 1400]]; shape(c, L, grad(c, [0, 960], [260, 1280], ['#5f5355', '#74676a', '#463a3d', '#292126']), { r: 44, edge: '#140d10', w: 4, hi: 'rgba(255,225,215,.5)' }); grain(c, L, 44, 5200, .06, 5); beam(c, [[230, 1020], [268, 1050], [294, 1180], [276, 1180]], .3, '255,170,90'); const r2 = [[-110, 1090], [40, 1104], [150, 1140], [206, 1200], [240, 1400], [-110, 1400]]; shape(c, r2, grad(c, [0, 1100], [200, 1300], ['#a30f3a', '#7d0c36', '#560a2c']), { r: 40, w: 3 }); grain(c, r2, 40, 1800, .05, 6); dashline(c, [[-100, 1080], [50, 1096], [170, 1130], [226, 1190], [262, 1400]], '#ff3f62', 3.6, [8, 6]); dashline(c, [[-100, 1116], [36, 1130], [136, 1164], [186, 1216], [214, 1400]], '#ff3f62', 3, [7, 6]); });
+// ---------- Mittelkonsole ----------
+const glut = (c) => {
+  // Spiegelung der Sonne in der Zierleiste: weisser Kern, goldbrauner Hof, links unten ein gestreckter Glanz auf der Kante
+  const P = (t) => t.split(' ').map((q) => q.split(',').map(Number)),
+    g = c.createRadialGradient(42, 40, 1, 40, 40, 39);
+  for (const [q, col] of [
+    [0, 'rgba(255,255,252,1)'],
+    [0.22, 'rgba(255,254,242,1)'],
+    [0.36, 'rgba(252,238,196,.92)'],
+    [0.52, 'rgba(196,158,88,.62)'],
+    [0.74, 'rgba(124,90,44,.3)'],
+    [1, 'rgba(100,72,40,0)'],
+  ])
+    g.addColorStop(q, col);
+  c.fillStyle = g;
+  c.fillRect(0, 0, 80, 80);
+  linie(c, P('16,44 24,53 34,63'), '#5a4210', 3, { a: 0.55, bl: 1.4 });
+  linie(c, P('14,48 22,55 31,64'), '#fdeeb0', 2, { a: 0.95, bl: 0.5 });
+};
+// Letzte zwei Bilder: der Wagen reisst herum, Armaturenbrett und Konsole stehen fast hochkant.
+// Diese Ansicht ist eigens gemalt (Bildpunkte 720x1280), weil die Flaechen dann von oben zu sehen sind.
+// ---------- letztes Bild des Schwenks ----------
+// Dach aus der starken Schraegsicht, in Bildkoordinaten gemalt
+// Sonne auf der Frontscheibe im selben Bild
+const blendung = (c) => {
+  const p = [
+    [-10, 0],
+    [60, 42],
+    [160, 118],
+    [272, 204],
+    [374, 282],
+    [430, 372],
+    [500, 412],
+    [620, 486],
+    [730, 556],
+    [730, -10],
+    [-10, -10],
+  ];
+  c.save();
+  c.beginPath();
+  p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.clip();
+  const g = c.createLinearGradient(0, 0, 0, 560);
+  for (const [q, col] of [
+    [0, '#5fb9f1'],
+    [0.18, '#76dcf8'],
+    [0.42, '#9dfcff'],
+    [0.62, '#d9ffff'],
+    [0.8, 'rgba(240,255,252,.6)'],
+    [1, 'rgba(240,255,240,.4)'],
+  ])
+    g.addColorStop(q, col);
+  c.fillStyle = g;
+  c.fillRect(-10, -10, 740, 580);
+  fleck(
+    c,
+    [
+      [-10, -10],
+      [120, -10],
+      [220, 80],
+      [170, 120],
+      [60, 44],
+    ],
+    '#8df3f6',
+    0.7,
+    26,
+  );
+  fleck(
+    c,
+    [
+      [180, -10],
+      [548, -10],
+      [560, 50],
+      [420, 90],
+      [300, 60],
+    ],
+    '#4fa8ee',
+    0.6,
+    30,
+  );
+  fleck(
+    c,
+    [
+      [300, 150],
+      [560, 90],
+      [610, 250],
+      [520, 330],
+      [420, 330],
+    ],
+    '#b4ffff',
+    0.8,
+    34,
+  );
+  // blauer Himmel rechts neben dem Lichtstreifen
+  const b = c.createLinearGradient(640, 0, 640, 340);
+  for (const [q, col] of [
+    [0, '#2f74cf'],
+    [0.35, '#3c84e4'],
+    [0.75, '#5aa4ec'],
+    [1, '#9fd4f6'],
+  ])
+    b.addColorStop(q, col);
+  fleck(
+    c,
+    [
+      [546, -10],
+      [552, 44],
+      [586, 70],
+      [604, 140],
+      [616, 210],
+      [634, 250],
+      [634, 310],
+      [650, 340],
+      [740, 330],
+      [740, -10],
+    ],
+    b,
+    0.95,
+    5,
+  );
+  fleck(
+    c,
+    [
+      [690, -10],
+      [740, -10],
+      [740, 24],
+    ],
+    '#1c57ae',
+    0.7,
+    6,
+  );
+  // Wolke
+  fleck(
+    c,
+    [
+      [540, 372],
+      [566, 338],
+      [600, 330],
+      [640, 336],
+      [672, 328],
+      [700, 346],
+      [740, 346],
+      [740, 400],
+      [560, 400],
+    ],
+    '#fbffff',
+    0.95,
+    4,
+  );
+  fleck(
+    c,
+    [
+      [448, 366],
+      [500, 380],
+      [560, 420],
+      [520, 416],
+      [470, 392],
+    ],
+    '#7cc4ee',
+    0.6,
+    8,
+  );
+  c.restore();
+  fleck(
+    c,
+    [
+      [404, 318],
+      [450, 350],
+      [462, 384],
+      [440, 384],
+      [420, 356],
+    ],
+    '#8b96a8',
+    0.65,
+    4,
+  );
+};
+// hintere Seitenscheibe neben der Kopfstuetze, nur im letzten Bild zu sehen
+// ---------- Fahrersitz ----------
 
-// ---------- Cockpit des SUV ----------
-export const cockBack = () => layer((c) => {
-  shape(c, [[-110, -110], [830, -110], [830, 180], [560, 174], [260, 170], [-110, 169]], grad(c, [0, -60], [0, 178], ['#a79d8c', '#c3b9a8', '#d3cabb', '#c4baa9']), { w: 0, lo: null }); grain(c, [[-110, -110], [830, -110], [830, 178], [-110, 168]], 0, 6000, .012, 9);
-  shape(c, [[-110, 168], [260, 169], [560, 173], [830, 179], [830, 198], [600, 204], [260, 214], [-110, 228]], grad(c, [0, 168], [0, 224], ['#3b3a42', '#26262e']), { w: 0, lo: null });
-  // Motorhaube
-  const h = [[-60, 720], [24, 672], [66, 640], [118, 590], [140, 576], [250, 553], [400, 542], [560, 549], [730, 561], [830, 572], [830, 760], [-60, 760]]; shape(c, h, grad(c, [0, 545], [0, 680], ['#f6f4f0', '#efece8', '#dcd8d8', '#c9c5ca']), { edge: 'rgba(40,40,60,.55)', w: 1.6, lo: null });
-  c.strokeStyle = 'rgba(70,70,95,.5)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(66, 662); c.quadraticCurveTo(104, 628, 118, 590); c.stroke(); beam(c, [[150, 600], [420, 575], [560, 585], [520, 600], [300, 605]], .10, '60,60,110'); beam(c, [[60, 655], [540, 640], [540, 662], [60, 675]], .22, '60,60,90');
-  c.fillStyle = '#17171d'; for (const [a, b, d, e, w] of [[208, 641, 545, 620, 8], [410, 652, 545, 643, 7]]) { c.beginPath(); c.moveTo(a, b - 3); c.quadraticCurveTo((a + d) / 2, (b + e) / 2 - 7, d, e - w / 2); c.lineTo(d, e + w / 2); c.quadraticCurveTo((a + d) / 2, (b + e) / 2 + 3, a, b + 4); c.fill(); }
-  shape(c, [[-110, 640], [-10, 648], [24, 690], [20, 712], [-110, 790]], grad(c, [-60, 650], [20, 700], ['#e9e2d4', '#cfc7b8']), { w: 2 });
-});
-export const cockDash = (cl) => layer((c) => {
-  shape(c, [[-110, 700], [34, 694], [150, 664], [260, 654], [540, 654], [830, 650], [830, 1400], [-110, 1400]], grad(c, [0, 655], [0, 745], ['#34353e', '#41424d', '#4a4b57']), { w: 0, lo: null }); c.fillStyle = '#1d1e27'; for (let i = 0; i < 24; i++) c.fillRect(258 + i * 11.8, 655 + (i % 2), 8, 6);
-  shape(c, [[-110, 742], [36, 735], [150, 722], [500, 724], [830, 720], [830, 794], [-110, 798]], grad(c, [0, 724], [0, 796], ['#9b9ca6', '#a9aab4', '#878893', '#6d6e79']), { w: 0, lo: null }); beam(c, [[500, 735], [830, 728], [830, 760], [500, 765]], .25, '235,235,245');
-  shape(c, [[-110, 796], [830, 793], [830, 1400], [-110, 1400]], grad(c, [0, 796], [0, 1100], ['#2a2b34', '#1d1e26', '#14141a']), { w: 0, lo: null }); c.strokeStyle = '#2f62d8'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(-110, 797); c.lineTo(140, 796); c.moveTo(496, 794); c.lineTo(830, 792); c.stroke();
-  shape(c, [[-110, 830], [40, 880], [88, 960], [92, 1140], [-110, 1240]], grad(c, [-60, 860], [90, 1100], ['#30313a', '#23242c', '#191a20']), { w: 2, lo: null }); shape(c, [[560, 985], [830, 960], [830, 1400], [640, 1400], [600, 1120]], grad(c, [560, 990], [800, 1200], ['#101118', '#17181f', '#0d0e13']), { w: 2, lo: null }); c.strokeStyle = 'rgba(120,130,170,.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(600, 1020); c.quadraticCurveTo(610, 1120, 640, 1200); c.stroke();
-  const vent = (x, y, w, h) => { shape(c, [[x, y], [x + w, y], [x + w - 6, y + h], [x + 6, y + h]], '#0c0d13', { r: 7, edge: '#3c69c9', w: 2 }); for (let i = 1; i < 4; i++) { c.strokeStyle = i % 2 ? '#5c6273' : '#474c5c'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + 9, y + h * i / 4); c.lineTo(x + w - 9, y + h * i / 4); c.stroke(); } }; vent(78, 818, 74, 40); vent(536, 818, 98, 36); vent(664, 818, 110, 36);
-  shape(c, [[556, 858], [830, 858], [830, 932], [541, 932]], grad(c, [556, 858], [560, 932], ['#1c1e2a', '#0d0e15']), { r: 9, edge: '#565c6c', w: 2 }); c.fillStyle = '#c9d2e6'; c.textAlign = 'center'; c.font = '700 9px "Libre Franklin"'; 'A/C MAX FRONT REAR MODE'.split(' ').forEach((t, i) => c.fillText(t, 580 + i * 30, 884)); c.font = '700 14px "Libre Franklin"'; c.fillText('72', 581, 908); c.fillText('72', 686, 908); c.font = '700 9px "Libre Franklin"'; c.fillText('AUTO', 634, 906); for (const x of [577, 630, 683]) { shape(c, [[x - 13, 912], [x + 13, 912], [x + 13, 934], [x - 13, 934]], grad(c, [x - 13, 0], [x + 13, 0], ['#5d6472', '#dfe6f2', '#7b8392', '#30343e']), { r: 7, w: 1.5 }); }
-  // Bildschirm
-  shape(c, [[540, 588], [792, 584], [796, 706], [540, 702]], '#10131f', { r: 9, edge: '#5b5f70', w: 3 }); shape(c, [[545, 593], [787, 589], [791, 701], [545, 697]], grad(c, [545, 590], [780, 700], ['#1a2440', '#121a30']), { r: 6, w: 0, lo: null }); c.fillStyle = '#e8eefc'; c.font = '700 11px "Libre Franklin"'; c.fillText('FM 101.3', 640, 603); shape(c, [[553, 616], [601, 616], [601, 661], [553, 661]], grad(c, [553, 616], [601, 661], ['#6cc4ff', '#2b77d6']), { w: 0, lo: null }); c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '900 13.5px "Libre Franklin"'; c.fillText('Morning Drive', 607, 630); c.font = '700 10px "Libre Franklin"'; c.fillStyle = '#c4d2ee'; c.fillText('101.3 The Road', 607, 644); c.fillStyle = '#6b7ba6'; c.fillRect(607, 653, 150, 2.6); c.fillStyle = '#fff'; c.fillRect(607, 653, 60, 2.6); c.fillStyle = '#dbe5fb'; c.textAlign = 'center'; c.font = '700 9.5px "Libre Franklin"'; 'HOME AUDIO MAP PHONE APPS'.split(' ').forEach((t, i) => c.fillText(t, 565 + i * 37, 691));
-  // Instrumente
-  shape(c, [[142, 700], [176, 690], [456, 690], [490, 700], [497, 840], [478, 868], [160, 868], [138, 842]], grad(c, [0, 690], [0, 868], ['#565863', '#3b3c46', '#2a2b33']), { r: 34, edge: '#14151b', w: 3, hi: 'rgba(200,205,225,.55)' }); shape(c, [[158, 712], [474, 712], [480, 850], [154, 850]], '#090a10', { r: 26, w: 2, lo: null }); c.save(); c.translate(217, 782); cl(c, 0, 0, 56, ['0', '1', '2', '3', '4', '5', '6', '7', '8'], .12, 'x1000'); c.restore(); c.save(); c.translate(418, 775); cl(c, 0, 0, 56, ['0', '20', '40', '60', '80', '100', '120', '140'], .02, 'MPH'); c.restore();
-  c.textAlign = 'center'; c.fillStyle = '#ff3427'; c.font = '900 14px "Libre Franklin"'; c.fillText('▲  ▲', 317, 735); c.fillStyle = '#dfe5f0'; c.font = '700 11px "Libre Franklin"'; c.fillText('P R N D', 318, 755); shape(c, [[279, 762], [357, 762], [357, 795], [279, 795]], grad(c, [0, 762], [0, 795], ['#7c0f14', '#c81f22', '#8d1218']), { r: 3, w: 1, lo: null }); c.fillStyle = '#fff'; c.font = '900 7.4px "Libre Franklin"'; c.fillText('CHECK AIRBAG SYSTEM', 318, 789, 72); c.fillStyle = '#ff6a50'; c.beginPath(); c.moveTo(318, 766); c.lineTo(324, 777); c.lineTo(312, 777); c.fill(); c.fillStyle = '#c4cbd9'; c.font = '700 7.6px "Libre Franklin"'; c.fillText('74°F    48,213 mi', 318, 808); c.fillStyle = '#ffc21f'; c.beginPath(); c.arc(285, 831, 5.5, 0, 7); c.fill(); c.strokeStyle = '#5a6274'; c.lineWidth = 1.6; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(303 + i * 17, 829, 4.6, 0, 7); c.stroke(); }
-});
-export const cockWheel = () => layer((c) => {
-  c.save(); c.translate(331, 1076); c.lineWidth = 45; c.strokeStyle = '#0b0b10'; c.beginPath(); c.ellipse(0, 0, 214, 212, 0, 0, 7); c.stroke(); c.lineWidth = 40; c.strokeStyle = grad(c, [-150, -200], [150, 200], ['#33343f', '#1d1e26', '#24252e', '#101117']); c.beginPath(); c.ellipse(0, 0, 214, 212, 0, 0, 7); c.stroke(); c.save(); c.filter = 'blur(4px)'; c.lineWidth = 7; c.strokeStyle = 'rgba(150,156,185,.42)'; c.beginPath(); c.ellipse(0, 0, 222, 220, 0, -2.7, -.45); c.stroke(); c.restore(); c.strokeStyle = '#6a6c7c'; c.lineWidth = 1.4; c.setLineDash([4, 4]); for (const a of [-2.45, -.69]) { c.beginPath(); c.moveTo(Math.cos(a) * 194, Math.sin(a) * 192); c.lineTo(Math.cos(a) * 234, Math.sin(a) * 232); c.stroke(); } c.setLineDash([]); c.restore();
-  c.lineCap = 'round'; c.strokeStyle = '#0f1016'; c.lineWidth = 14; c.beginPath(); c.moveTo(148, 1028); c.lineTo(512, 1022); c.stroke(); c.strokeStyle = '#5c5e6a'; c.lineWidth = 8; c.beginPath(); c.moveTo(150, 1026); c.lineTo(510, 1020); c.stroke();
-  shape(c, [[132, 1080], [268, 1066], [268, 1112], [140, 1118]], grad(c, [0, 1066], [0, 1118], ['#30313b', '#191a21']), { r: 12, w: 2 }); shape(c, [[392, 1064], [524, 1072], [522, 1112], [392, 1110]], grad(c, [0, 1066], [0, 1118], ['#30313b', '#191a21']), { r: 12, w: 2 });
-  shape(c, [[290, 942], [366, 940], [378, 1012], [282, 1014]], grad(c, [290, 940], [372, 1010], ['#676873', '#4a4b56', '#30313a']), { r: 14, w: 2, hi: 'rgba(210,214,230,.4)' }); shape(c, [[266, 1012], [394, 1008], [392, 1038], [268, 1042]], grad(c, [0, 1008], [0, 1040], ['#73747f', '#4d4e59']), { r: 9, w: 2, hi: 'rgba(225,228,240,.5)' }); shape(c, [[272, 1040], [390, 1038], [390, 1200], [274, 1200]], grad(c, [0, 1040], [0, 1180], ['#0c0c12', '#15161d']), { r: 8, w: 2, lo: null });
-  const bt = (x, y, l) => { shape(c, [[x, y], [x + 76, y - 2], [x + 76, y + 36], [x, y + 38]], '#141b30', { r: 6, edge: '#4a7be0', w: 2.2, lo: null }); c.fillStyle = '#c9d8ff'; c.textAlign = 'center'; c.font = '700 10px "Libre Franklin"'; l.forEach((t, i) => c.fillText(t, x + 38, y + 14 + i * 14, 66)); }; bt(176, 1076, ['☎     ◁))', '◂  +  ▸']); bt(408, 1074, ['◠  CANCEL', 'RES+  SET−']);
-  // Airbag
-  const a = () => { c.beginPath(); c.moveTo(-110, 1158); c.bezierCurveTo(10, 1132, 80, 1124, 160, 1134); c.bezierCurveTo(210, 1140, 250, 1136, 270, 1146); c.bezierCurveTo(286, 1160, 276, 1190, 300, 1212); c.bezierCurveTo(322, 1236, 350, 1236, 366, 1208); c.bezierCurveTo(382, 1182, 382, 1160, 388, 1148); c.bezierCurveTo(440, 1136, 520, 1152, 600, 1148); c.bezierCurveTo(650, 1144, 690, 1140, 700, 1160); c.bezierCurveTo(714, 1200, 712, 1290, 706, 1400); c.lineTo(-110, 1400); c.closePath(); };
-  c.save(); c.shadowColor = 'rgba(0,0,10,.6)'; c.shadowBlur = 16; a(); c.fillStyle = grad(c, [0, 1130], [0, 1320], ['#d9d6da', '#c9c5cb', '#aaa6b0']); c.fill(); c.restore(); a(); c.strokeStyle = 'rgba(40,38,60,.8)'; c.lineWidth = 2; c.stroke(); c.save(); a(); c.clip(); beam(c, [[296, 1190], [330, 1240], [370, 1190], [350, 1400], [300, 1400]], .16, '60,55,90'); beam(c, [[690, 1150], [720, 1150], [720, 1400], [676, 1400]], .3, '50,45,80'); beam(c, [[-110, 1150], [250, 1140], [240, 1165], [-110, 1180]], .5, '255,255,255'); c.restore(); shape(c, [[318, 1160], [344, 1160], [343, 1179], [319, 1179]], '#3f8cf0', { r: 3, w: 1.5, lo: null });
-});
+// ---------- Vordersitz unten links ----------
+
+// ---------- Handy und Geldschein ----------
+// Metallgriff neben dem Sitz
+const griff = (c) => {
+  // Chromhebel am Ruecksitz: links gruengrau, rechts violett gespiegelt, scharfe weisse Kante
+  const P = (t) => t.split(' ').map((q) => q.split(',').map(Number)),
+    g = c.createLinearGradient(4, 0, 70, 0);
+  for (const [q, col] of [
+    [0, '#474a4a'],
+    [0.45, '#575c58'],
+    [0.7, '#6d6d7e'],
+    [0.85, '#4a4868'],
+    [1, '#2c2a44'],
+  ])
+    g.addColorStop(q, col);
+  const form = P('1,11 20,5 46,1.6 61,1 68,8 71,19 63,29 44,35 20,38 2,38');
+  fleck(c, form, g, 1, 0.5, 0.12);
+  fleck(c, P('4,28 30,27 56,24 66,22 60,30 40,36 4,39'), '#26262a', 0.65, 3);
+  fleck(c, P('22,10 44,6 58,7 56,16 36,18 20,17'), '#8c8f98', 0.55, 4);
+  linie(c, P('1,11 20,5 46,1.6 61,1 68,8 71,19'), '#e9ebee', 1.3, { rund: 0.12, a: 0.95 });
+  fleck(c, P('54,9 58,9 58,13 54,13'), '#ffffff', 0.95, 0.8);
+};
+
+// ---------- eigene Bahnen (am Original je Bild abgelesen, Bildpunkte 720x1280) ----------
+// Handy: Bildschirmecken links oben, rechts oben, rechts unten, links unten
+const HANDY = [
+  [0, [41, 853], [124, 822], [145, 940], [37, 998]],
+  [3, [33, 871], [121, 837], [139.5, 960], [23, 1026]],
+  [6, [16, 900], [110, 863], [126, 1008], [1, 1082]],
+  [9, [-11, 929], [90, 891], [105, 1065], [-28, 1141]],
+  [11, [-30, 951], [76, 909], [87, 1105], [-47, 1178]],
+  [13, [-37, 975], [73, 931], [88, 1144], [-52, 1225]],
+  [15, [-33, 1000], [81, 953], [101, 1183], [-45, 1273]],
+  [17, [-19, 1026], [99, 972], [126, 1226.8], [-32.5, 1335.9]],
+  [18, [-5, 1036], [110, 983], [142.6, 1255], [-17.6, 1367.8]],
+  [19, [11, 1046], [127, 994], [166.2, 1276], [-0.7, 1393.7]],
+  [20, [31, 1055], [143, 1002], [195.9, 1300.1], [19.1, 1425.4]],
+  [21, [55, 1067], [168, 1011], [237.9, 1327.3], [49.5, 1464.4]],
+  [22, [83, 1079], [194, 1025], [281.4, 1364.2], [83, 1511.4]],
+  [23, [100, 1105], [218, 1040], [318, 1396.8], [112.5, 1550.1]],
+  [24, [127, 1136], [252, 1062], [360, 1425], [132, 1594]],
+  [25, [208, 1179], [335, 1112], [452, 1475], [211, 1628]],
+  [26, [353, 1249], [476, 1211], [590, 1590], [370, 1690]],
+];
+// Geldschein, haengt am Faden vom Innenspiegel und pendelt beim Bremsen nach vorn
+const SCHEIN = [
+  [0, [158, 212], [214, 194], [214, 227], [158, 243]],
+  [4, [152, 205], [210, 186], [210, 221], [152, 238]],
+  [6, [147, 200], [206, 180], [206, 216], [147, 233]],
+  [8, [142, 195], [203, 174], [203, 210], [142, 230]],
+  [10, [136, 168], [195, 142], [195, 181], [136, 202]],
+  [12, [137, 162], [198, 131], [203, 172], [141, 201]],
+  [14, [156, 176], [218, 119], [232, 157], [167, 211]],
+  [16, [186, 185], [240, 102], [263, 133], [207, 211]],
+  [18, [207, 180], [256, 92], [285, 116], [232, 206]],
+  [20, [215, 180], [265, 92], [294, 116], [240, 205]],
+  [22, [211, 181], [267, 99], [293, 127], [234, 208]],
+  [24, [185, 115], [255, 27], [279, 57], [209, 145]],
+  [26, [192, 105], [257, 10], [280, 37], [214, 130]],
+  [28, [212, 136], [266, 35], [296, 61], [240, 161]],
+  [30, [232, 162], [278, 65], [310, 85], [261, 183]],
+  [32, [242, 176], [287, 80], [318, 100], [272, 198]],
+  [34, [241, 206], [287, 115], [316, 136], [268, 227]],
+  [35, [237, 249], [283, 169], [311, 188], [262, 271]],
+  [36, [228, 320], [269, 247], [295, 269], [252, 339]],
+  [37, [213, 395], [248, 334], [271, 350], [235, 410]],
+];
+// Sonnenglanz auf der Zierleiste der Konsole: x, y, Radius, Staerke
+const GLUT = [
+  [0, 640, 660, 9, 0],
+  [5, 652, 664, 10, 0],
+  [6, 658, 667, 11, 0.8],
+  [8, 673, 677, 14, 1],
+  [10, 700, 678, 27, 1],
+  [12, 715, 685, 35, 1],
+  [14, 717, 700, 35, 1],
+  [17, 720, 727, 30, 1],
+  [20, 720, 748, 25, 0.9],
+  [22, 722, 755, 18, 0.7],
+  [24, 724, 740, 14, 0],
+  [29, 724, 752, 14, 0],
+  [30, 720, 757, 18, 0.8],
+  [32, 717, 760, 20, 1],
+  [34, 712, 772, 22, 1],
+  [35, 704, 797, 20, 1],
+  [36, 622, 869, 12, 0.7],
+  [37, 600, 900, 8, 0],
+];
+const MAST = [
+  [0, 1000],
+  [8, 713],
+  [11, 661],
+  [14, 609],
+  [17, 557],
+  [20, 510],
+  [24, 453],
+  [28, 405],
+  [32, 357],
+  [34, 335],
+  [35, 322],
+  [36, 310],
+  [37, 296],
+];
+// Bremsplatte: links oben, rechts oben, rechts unten, links unten; ab Bild 9 liegt sie auf dem Pedal
+const BREMSE = [
+  [0, [468, 819], [497, 793], [502, 843], [470, 869]],
+  [4, [473, 833], [502, 806], [508, 857], [475, 886]],
+  [7, [479, 849], [508, 821], [514, 877], [480, 906]],
+  [8, [492, 861], [522, 852], [530, 897], [495, 929]],
+  [9, [505, 881], [533, 868], [544, 915], [509, 943]],
+  [10, [510, 884], [539, 872], [549, 920], [513, 947]],
+  [14, [512, 907], [542, 896], [553, 944], [515, 969]],
+  [17, [508, 921], [537, 913], [548, 962], [513, 990]],
+  [20, [504, 931], [534, 922], [545, 974], [510, 1002]],
+  [24, [527, 937], [556, 929], [567, 971], [533, 990]],
+  [28, [522, 944], [551, 936], [562, 975], [530, 996]],
+  [32, [512, 958], [543, 949], [554, 1000], [516, 1016]],
+  [34, [512, 967], [541, 960], [550, 990], [517, 1013]],
+  [35, [508, 985], [536, 979], [546, 1016], [512, 1034]],
+  [36, [500, 1010], [527, 1004], [538, 1050], [503, 1062]],
+  [37, [480, 1028], [506, 1022], [510, 1062], [482, 1070]],
+];
+const BANK = [
+  [0, 47],
+  [8, 43],
+  [14, 31],
+  [17, 26],
+  [20, 19],
+  [24, 17],
+  [28, 16],
+  [32, 14],
+  [34, 9],
+  [35, 5],
+  [36, 1],
+  [37, -2],
+];
+const BAUM = [
+  [0, 130],
+  [8, 112],
+  [14, 82],
+  [17, 58],
+  [20, 34],
+  [24, 20],
+  [28, 8],
+  [32, 0],
+  [36, -8],
+  [37, -10],
+];
+// Griff neben dem Sitz unten links: Spitze x, y, Groesse
+const GRIFF = [
+  [0, 80, 808, 1],
+  [4, 69.3, 826, 1.04],
+  [8, 51, 858.6, 1.12],
+  [12, 25.6, 886, 1.2],
+  [16, 19.5, 913.5, 1.25],
+  [20, 14, 921.5, 1.25],
+  [22, 0, 920, 1.25],
+  [24, -14, 916, 1.2],
+  [29, -14, 914, 1.2],
+  [32, 15.6, 920, 1.2],
+  [35, 27.6, 944, 1.2],
+  [36, 40, 959, 1.1],
+  [37, 55.6, 944, 0.95],
+];
+// Tasche hinter dem Griff, kommt am Ende ins Bild: Spitze x, y
+const TASCHE = [
+  [0, -20, 880],
+  [24, 2, 880],
+  [30, 19, 882],
+  [33, 28, 883],
+  [34, 35, 887],
+  [35, 46, 893],
+  [36, 64, 902],
+  [37, 95, 898],
+];
+const spur = (S, f) => {
+  let j = 0;
+  while (j < S.length - 2 && S[j + 1][0] <= f) j++;
+  const u = clamp((f - S[j][0]) / (S[j + 1][0] - S[j][0]));
+  return S[j].slice(1).map((v, i) => (Array.isArray(v) ? v.map((w, k) => lerp(w, S[j + 1][i + 1][k], u)) : lerp(v, S[j + 1][i + 1], u)));
+};
+
+// ---------- Zusammenbau ----------
+// Lagen von hinten nach vorn; die Figur hat renderOrder 17
+export function dalesAuto(look) {
+  const R = new Raum(BAHN, look, NACH);
+  const E = EB;
+  R.lage('aussen', E.aussen, [60, -100, 820, 720], 1, aussen);
+  R.lage('wolkenbank', E.aussen, [420, 320, 470, 90], 1.05, wolkenbank, { schub: (t) => [0, spur(BANK, t * 30)[0]] });
+  R.lage('himmelende', E.aussen, [300, 60, 520, 460], 1.06, himmelende, { lebt: true, stell: 'aussen' });
+  R.lage('baeume', E.aussen, [200, 400, 690, 90], 1.08, baeume, { schub: (t) => [spur(BAUM, t * 30)[0], 0] });
+  R.lage('haeuser', E.aussen, [200, 470, 690, 160], 1.12, haeuser);
+  R.lage('boden', E.boden3, [-300, 700, 1200, 820], 2, boden, { S: 1.5 });
+  R.lage('bodenschatten', E.boden3, [50, 750, 720, 520], 2.1, bodenschatten, { S: 1.2, lebt: true, stell: 'boden' });
+  R.lage('matte', E.boden3, [170, 880, 450, 100], 2.2, matte, { S: 2.4, stell: 'boden' });
+  R.lage('tuer', E.tuer_oben, [120, 390, 600, 460], 3, tuer, { S: 2.4 });
+  R.lage('tuerlicht', E.tuer_oben, [490, 670, 100, 140], 3.05, tuerlicht, { stell: 'tuer', schub: (t) => [lerp(2, 10, ss(0.36, 1.0, t)), 0] });
+  R.lage('tuersaum', E.tuer_oben, [230, 500, 170, 70], 3.02, tuersaum, { S: 3, lebt: true, stell: 'tuer' });
+  R.lage('tuerbogen', E.tuer_oben, [464, 716, 70, 34], 3.07, tuerbogen, { S: 3, stell: 'tuer' });
+  R.lage('tuerluft', E.tuer_oben, [370, 575, 90, 30], 3.2, tuerluft, { S: 3, stell: 'tuer' });
+  R.lage('tuerfuss', E.tuer_oben, [230, 750, 430, 110], 3.1, tuerfuss, { stell: 'tuer' });
+  R.lage('fusswand', E.tuer_oben, [480, 806, 146, 104], 4.02, fusswand, { stell: 'tuer' });
+  R.lage('tunnelblau', E.tunnel, [640, 1170, 380, 400], 3.9, tunnelblau, { S: 1 });
+  R.lage('tunnel', E.tunnel, [540, 730, 480, 680], 4, tunnel);
+  R.lage('tuerschwelle', E.tuer_oben, [560, 726, 134, 120], 4.05, tuerschwelle, { S: 2.4, stell: 'tuer' });
+  R.lage('gaspedal', E.pedal1, [380, 780, 130, 120], 5, gaspedal, { S: 2.4 });
+  R.karte('vorbei', 170, 44, 1.2, vorbei, { S: 2.4 });
+  R.karte('bremsplatte', 40, 70, 5.5, bremsplatte, { S: 4 });
+  R.lage('schlauch', E.schlauch, [500, 790, 320, 220], 5.4, schlauch, { S: 2.4 });
+  R.lage('schlauchrest', E.schlauch, [500, 950, 70, 60], 5.39, schlauchrest, { S: 2.4, stell: 'schlauch' });
+  R.lage('bremse', E.pedal3, [444, 960, 140, 140], 5.6, bremse, { S: 2.6 });
+  R.lage('saeule', E.saeule, [380, 520, 226, 210], 6, saeule, { S: 2.4 });
+  R.lage('saeulenschatten', E.saeule, [380, 520, 130, 150], 6.1, saeulenschatten, { S: 2.4, lebt: true, stell: 'saeule' });
+  R.lage('kasten', E.kasten, [566, 560, 116, 200], 6.2, kasten, { S: 2.4 });
+  R.lage('ring', E.ring, [618, 624, 46, 48], 6.4, ring, { S: 3 });
+  R.lage('instrumente', E.instr, [500, 390, 280, 220], 7, instrumente, { S: 3.4 });
+  R.lage('zeiger', E.instr, [530, 430, 160, 100], 7.2, zeigerlage, { S: 3, lebt: true, stell: 'instrumente' });
+  R.lage('rad', E.rad, [316, 428, 160, 234], 7.6, rad, { S: 2.4 });
+  R.lage('dach', E.dach, [-300, -420, 780, 720], 10, dach);
+  R.lage('rahmen', E.rahmen, [300, -420, 200, 730], 11, rahmen, { S: 3 });
+  R.lage('rahmendunst', E.rahmen, [390, -420, 90, 720], 11.1, rahmendunst, { stell: 'rahmen' });
+  R.lage('saeuleA', E.saeuleA, [-420, 220, 1060, 230], 6.9, saeuleA, { S: 1.8 });
+  R.lage('saeulenfuss', E.saeuleA, [530, 350, 230, 190], 6.88, saeulenfuss, { stell: 'saeuleA' });
+  R.lage('lampen', E.lampen, [160, -40, 250, 310], 13, lampen, { S: 2.4 });
+  R.lage('halter', E.lampen, [255, 30, 145, 225], 13.1, halter, { S: 3, lebt: true, stell: 'lampen' });
+  R.lage('blende', E.blende, [250, 110, 180, 170], 14, blende, { S: 3 });
+  R.lage('spiegel', E.spiegel, [90, 130, 210, 165], 15, spiegel, { S: 2.4 });
+  // Konsole rechts
+  R.lage('tafel', E.tablet, [600, 40, 210, 370], 7.8, tafel);
+  R.lage('konsole', E.kplatte, [590, 440, 420, 460], 8, konsole, { S: 2.4, lebt: true });
+  R.lage('dashhinten', E.lueftung, [620, 400, 350, 170], 7.9, dashhinten, { stell: 'dash' });
+  R.lage('dash', E.lueftung, [590, 180, 390, 330], 8.2, dash, { S: 2.4 });
+  R.lage('stegrot', E.lueftung, [655, 415, 20, 42], 8.25, stegrot, { S: 3, lebt: true, stell: 'dash' });
+  R.lage('knopf1', E.knopf1, [600, 536, 56, 64], 8.4, knopf1, { S: 3, lebt: true });
+  R.lage('knopf2', E.knopf2, [646, 556, 66, 76], 8.5, knopf2, { S: 3, lebt: true });
+  R.karte('blendung', 720, 560, 1.3, blendung, { S: 1 });
+  R.karte('dachende', 440, 390, 10.5, dachende, { S: 2 });
+  R.karte('schwenk', 220, 980, 8.7, schwenk, { S: 1.6, lebt: true });
+  R.karte('schwenktuer', 260, 300, 6.3, schwenktuer, { S: 2.4, lebt: true });
+  R.karte('endfenster', 490, 260, 1.35, endfenster, { S: 2.4 });
+  R.karte('endsaeule', 400, 240, 6.95, endsaeule, { S: 2.4 });
+  // Sitz
+  R.lage('hinten', E.wange, [-260, 220, 470, 920], 15.1, hinten, { S: 1.4, stell: 'wange' });
+  R.lage('saeuleC', E.wange, [-160, 200, 200, 270], 15.14, saeuleC, { stell: 'wange' });
+  R.lage('clips', E.wange, [-24, 226, 80, 50], 15.15, clips, { S: 2.4, stell: 'wange' });
+  R.lage('schale', E.schale, [20, 780, 370, 180], 15.2, schale);
+  R.lage('lehne', E.wange, [-20, 330, 290, 430], 15.4, lehne, { stell: 'wange' });
+  R.lage('lehnenschatten', E.wange, [-20, 330, 290, 430], 15.5, lehnenschatten, { S: 1, lebt: true, stell: 'wange' });
+  R.lage('sitz', E.sitz, [50, 670, 380, 220], 15.7, sitz);
+  R.lage('wange', E.wange, [-160, 320, 310, 500], 15.8, wange, { stell: 'wange' });
+  R.lage('wangenlicht', E.wange, [-20, 370, 130, 190], 15.9, wangenlicht, { lebt: true, stell: 'wange' });
+  R.lage('fond', E.wange, [-260, 340, 330, 600], 15.95, fond, { S: 1.4, lebt: true, stell: 'wange' });
+  R.lage('kopf', E.wange, [-80, 240, 210, 150], 16, kopfstuetze, { stell: 'wange' });
+  R.lage('hebel', E.sitz, [84, 740, 106, 110], 16.2, hebel, { S: 2.4, stell: 'sitz' });
+  // vor der Figur
+  R.lage('vordersitz', E.vorn0, [-200, 800, 530, 560], 18, vordersitz);
+  R.karte('heckscheibe', 150, 490, 15.146, endheck, { S: 2 });
+  R.karte(
+    'tasche',
+    100,
+    100,
+    15.12,
+    (c) =>
+      fleck(
+        c,
+        [
+          [0, 0],
+          [40, 0],
+          [100, 42],
+          [55, 78],
+          [0, 98],
+        ],
+        '#22212b',
+        1,
+        1,
+      ),
+    { S: 1.6 },
+  );
+  R.karte('griff', 72, 40, 15.97, griff, { S: 2.4 });
+  R.karte('handyschatten', 120, 190, 18.9, handyschatten, { S: 1 });
+  R.karte('handyrand', 100, 172, 19, handyrand, { S: 3 });
+  R.karte('handy', 100, 172, 19.1, handy, { S: 4, lebt: true });
+  R.karte('faden', 60, 6, 19.4, faden, { S: 3 });
+  R.karte('schein', 100, 52, 19.5, schein, { S: 4 });
+  R.karte('glut', 80, 80, 8.8, glut, { S: 2 });
+  R.lage('mast', E.aussen, [-6, 330, 14, 156], 1.1, mast, { S: 3, schub: (t) => [spur(MAST, t * 30)[0], 0] });
+  const blickZurueck = scheibenblick(R);
+  const zeit = R.zeit.bind(R);
+  R.zeit = (t) => {
+    zeit(t);
+    const f = t * 30;
+    // Geldschein am Faden
+    const S = spur(SCHEIN, f);
+    R.stelle('schein', S);
+    const a = R.punkt('spiegel', 215, 252),
+      b = [(S[0][0] + S[1][0]) / 2, (S[0][1] + S[1][1]) / 2],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
+      n = [(-(b[1] - a[1]) / l) * 1.6, ((b[0] - a[0]) / l) * 1.6];
+    R.stelle('faden', [
+      [a[0] - n[0], a[1] - n[1]],
+      [b[0] - n[0], b[1] - n[1]],
+      [b[0] + n[0], b[1] + n[1]],
+      [a[0] + n[0], a[1] + n[1]],
+    ]);
+    // Handy: Bildschirm, darunter das Gehaeuse und sein Schatten
+    const H = spur(HANDY, f),
+      g = Math.hypot(H[1][0] - H[0][0], H[1][1] - H[0][1]) / 90,
+      am = f < 26.4 ? 1 : 0;
+    R.stelle('handy', H);
+    R.stelle('handyrand', [
+      [H[0][0] - 3.4 * g, H[0][1] - g],
+      [H[1][0] + 3 * g, H[1][1] - 1.6 * g],
+      [H[2][0] + 6 * g, H[2][1] + 5 * g],
+      [H[3][0] - 3 * g, H[3][1] + 13 * g],
+    ]);
+    R.stelle('handyschatten', [
+      [H[0][0] - 4 * g, H[0][1] + 6 * g],
+      [H[1][0] + 16 * g, H[1][1] + 10 * g],
+      [H[2][0] + 20 * g, H[2][1] + 14 * g],
+      [H[3][0] - 2 * g, H[3][1] + 24 * g],
+    ]);
+    for (const k of ['handy', 'handyrand', 'handyschatten']) R.deck(k, am);
+    const [gx, gy, gr, ga] = spur(GLUT, f);
+    R.stelle('glut', [
+      [gx - gr, gy - gr],
+      [gx + gr, gy - gr],
+      [gx + gr, gy + gr],
+      [gx - gr, gy + gr],
+    ]);
+    R.deck('glut', ga);
+    // Wagen, der draussen vorbeifaehrt (Bild 3 bis 5)
+    const vx = 433 - 152 * (f - 3),
+      vy = 430 + 2.4 * (f - 3);
+    R.stelle('vorbei', [
+      [vx, vy - 9],
+      [vx + 170, vy - 6],
+      [vx + 170, vy + 38],
+      [vx, vy + 35],
+    ]);
+    R.deck('vorbei', f > 2.5 && f < 5.5 ? 1 : 0);
+    // Bremsplatte
+    R.stelle('bremsplatte', spur(BREMSE, f));
+    R.deck('schlauchrest', f < 12 ? 1 : 0);
+    // Schwenk am Schluss
+    const sw = f > 35.4 ? 1 : 0;
+    const feld = (name, x, y, w, h) =>
+      R.stelle(name, [
+        [x, y],
+        [x + w, y],
+        [x + w, y + h],
+        [x, y + h],
+      ]);
+    feld('schwenktuer', 340, 540, 260, 300);
+    feld('endfenster', 240, 340, 490, 260);
+    feld('endsaeule', 330, 360, 400, 240);
+    R.deck('schwenktuer', sw);
+    for (const k of ['saeule', 'saeulenschatten']) R.deck(k, 1 - sw);
+    R.stelle('schwenk', [
+      [500, 300],
+      [720, 300],
+      [720, 1280],
+      [500, 1280],
+    ]);
+    R.deck('schwenk', sw);
+    // letztes Bild: Dach und Frontscheibe aus der Schraegsicht
+    const ende = f > 36.5 ? 1 : 0;
+    R.stelle('blendung', [
+      [0, 0],
+      [720, 0],
+      [720, 560],
+      [0, 560],
+    ]);
+    R.stelle('dachende', [
+      [0, 0],
+      [440, 0],
+      [440, 390],
+      [0, 390],
+    ]);
+    R.stelle('heckscheibe', [
+      [0, 0],
+      [150, 0],
+      [150, 490],
+      [0, 490],
+    ]);
+    for (const k of ['blendung', 'dachende', 'heckscheibe', 'endfenster', 'endsaeule']) R.deck(k, ende);
+    R.deck('saeuleA', 1 - ende);
+    for (const k of ['dach', 'rahmen', 'lampen', 'halter', 'blende', 'spiegel']) R.deck(k, 1 - ende);
+    R.deck('kasten', 1 - sw);
+    for (const k of ['dash', 'dashhinten', 'stegrot', 'konsole', 'knopf1', 'knopf2', 'tafel', 'glut', 'ring'])
+      if (sw) R.deck(k, 0);
+      else if (k !== 'glut') R.deck(k, 1);
+    // Bild 38: die Kamera ist draussen
+    const draussen = f > 37.5 ? 1 : 0;
+    blickZurueck(draussen);
+    for (const k of ['vordersitz', 'schein']) R.deck(k, 1 - draussen);
+    R.deck('baeume', clamp((f - 6) / 7));
+    const [tx, ty] = spur(TASCHE, f);
+    R.stelle('tasche', [
+      [tx - 100, ty - 42],
+      [tx, ty - 42],
+      [tx, ty + 58],
+      [tx - 100, ty + 58],
+    ]);
+    R.deck('clips', f > 32.6 && f < 36.5 ? 1 : 0);
+    R.deck('saeuleC', f > 34.5 && f < 36.5 ? 1 : 0);
+    R.deck('himmelende', f > 32.5 ? 1 : 0);
+    R.deck('wolkenbank', f > 32.5 ? 0 : 1);
+    R.deck('saeulenfuss', f > 32.5 && f < 36.5 ? 1 : 0);
+    R.deck('fond', 1);
+    R.deck('rahmendunst', f > 35.5 && f < 36.5 ? 1 : 0);
+    R.deck('faden', f < 34.5 ? 1 : 0);
+    const [x, y, k] = spur(GRIFF, f);
+    R.stelle('griff', [
+      [x - 66 * k, y - 4 * k],
+      [x - 8 * k, y - 22 * k],
+      [x + 6 * k, y + 8 * k],
+      [x - 54 * k, y + 28 * k],
+    ]);
+  };
+  return R;
+}

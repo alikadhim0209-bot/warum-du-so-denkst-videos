@@ -1,113 +1,968 @@
 // 1:1-Nachbau der ersten 10,4 s: Innenraum -> Vollbremsung -> Aufprall -> Cockpit-Blick -> Unfallstelle
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mat, glow, mesh, canvasTex, rng, lerp, clamp, ss } from './engine.js';
-import { makeCar, rollWheels } from './car.js';
+import { rollWheels } from './car.js';
+import { makeSuv, makeBlau, makeFern, stelle, amWagen, bahn, lageAusKasten, setGrad } from './auto_suv.js';
+import {
+  SUV_B,
+  SUV_B2,
+  SUV_D,
+  BLAU_D,
+  KOMBI_B2,
+  PRITSCHE_B2,
+  FERN_B,
+  FERN_D,
+  QUALM_B,
+  WOLKE_B,
+  UNTER_B,
+  HELL_B,
+  STAUB_B2,
+  SUVDUNST_B2,
+  DAMPF_D,
+  STAUB_C,
+  HECKDUNST_C,
+  BAUMDUNST_C,
+} from './auto_suv_bahn.js';
+import { Schwaden } from './schwaden.js';
+import { makeRot, stelle as stelleRot } from './auto_rot.js';
+import { Folie, punkttiefe, setzeStufe } from './puppe.js';
+import * as PO from './posen.js';
 import * as W from './world.js';
+import { Blick, farbkorrektur, materialfarbe } from './himmel.js';
+import { landstrasse, autobahn, TC } from './kulissen.js';
+import { glasriss } from './strasse.js';
+import { RISS_SCHEIBE } from './umrisse.js';
 import * as IN from './innen.js';
-import { Figure, PX, local } from './figure.js';
-import { LOOK } from './cast.js';
-const V3 = THREE.Vector3; const RB = (x, y, z, r = .04) => new RoundedBoxGeometry(x, y, z, 4, r);
+import * as CO from './cockpit.js';
+const V3 = THREE.Vector3;
 // Kamerafahrt: Schluesselbilder [t, px,py,pz, lx,ly,lz, fov], weich verbunden
-export function track(K, t) { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], p = K[Math.max(0, i - 1)], n = K[Math.min(K.length - 1, i + 2)]; const h = b[0] - a[0], u = clamp((t - a[0]) / h), u2 = u * u, u3 = u2 * u; return a.map((_, k) => { const ma = i ? (b[k] - p[k]) / (b[0] - p[0]) * h : b[k] - a[k], mb = i < K.length - 2 ? (n[k] - a[k]) / (n[0] - a[0]) * h : b[k] - a[k]; return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * ma + (-2 * u3 + 3 * u2) * b[k] + (u3 - u2) * mb; }); }
-function setCam(cam, k, ox = 0) { cam.position.set(k[1] + ox, k[2], k[3]); cam.lookAt(k[4] + ox, k[5], k[6]); cam.fov = k[7]; cam.updateProjectionMatrix(); }
-function camYP(cam, k, ox, oz) { cam.position.set(k[1] + ox, k[2], k[3] + oz); const c = Math.cos(k[5]); cam.up.set(0, 1, 0); cam.lookAt(k[1] + ox + c * Math.cos(k[4]) * 10, k[2] + Math.sin(k[5]) * 10, k[3] + oz + c * Math.sin(k[4]) * 10); cam.rotateZ(-(k[7] || 0)); cam.fov = k[6]; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
-function driver(car, look) { const f = new Figure(look, { scale: 1.0, shadow: false, tint: look === LOOK.dale ? 0xc3c9ee : 0xdfe2f6 }); f.plane.renderOrder = 4; f.mat.fog = true; f.g.position.copy(car.userData.seat); f.g.position.x += .12; f.g.position.y -= car.userData.T.mod === 2 ? .36 : .60; car.add(f.g); return f; }
-const DR = (face, o = {}) => ({ legs: false, belt: true, armL: [[-150, 40], [-40, 60]], armR: [[150, 40], [50, 60]], face, ...o });
-const gauge = (c, x, y, r, max, val, lab) => { c.save(); c.translate(x, y); c.fillStyle = '#070a14'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.lineWidth = r * .07; c.strokeStyle = '#2f8dff'; c.shadowColor = '#3aa0ff'; c.shadowBlur = 16; c.stroke(); c.shadowBlur = 0; c.strokeStyle = '#eaf3ff'; c.fillStyle = '#eaf3ff'; c.textAlign = 'center'; c.textBaseline = 'middle'; const n = max.length - 1; for (let i = 0; i <= n * 4; i++) { const a = Math.PI * .75 + i / (n * 4) * Math.PI * 1.5; c.lineWidth = i % 4 ? 3 : 7; c.beginPath(); c.moveTo(Math.cos(a) * r * .90, Math.sin(a) * r * .90); c.lineTo(Math.cos(a) * r * (i % 4 ? .82 : .76), Math.sin(a) * r * (i % 4 ? .82 : .76)); c.stroke(); } c.font = `700 ${r * .19}px "Libre Franklin"`; max.forEach((m, i) => { const a = Math.PI * .75 + i / n * Math.PI * 1.5; c.fillText(m, Math.cos(a) * r * .58, Math.sin(a) * r * .58); }); c.font = `700 ${r * .1}px "Libre Franklin"`; c.fillText(lab, 0, -r * .26); const a = Math.PI * .75 + val * Math.PI * 1.5; c.strokeStyle = '#ff5a1f'; c.lineWidth = r * .06; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * r * .74, Math.sin(a) * r * .74); c.stroke(); c.fillStyle = '#1a1e2b'; c.beginPath(); c.arc(0, 0, r * .13, 0, 7); c.fill(); c.lineWidth = 4; c.strokeStyle = '#5b6680'; c.stroke(); c.restore(); };
-const cluster = () => canvasTex(1200, 560, (c) => { c.fillStyle = '#0c0e16'; c.beginPath(); c.roundRect(0, 0, 1200, 560, 90); c.fill(); gauge(c, 275, 285, 215, ['0', '1', '2', '3', '4', '5', '6', '7', '8'], .12, 'x1000'); gauge(c, 925, 285, 215, ['0', '20', '40', '60', '80', '100', '120', '140'], .02, 'MPH'); c.fillStyle = '#ff3a2c'; c.font = '900 46px "Libre Franklin"'; c.textAlign = 'center'; c.fillText('▲  ▲!', 600, 82); c.fillStyle = '#e8eef8'; c.font = '900 42px "Libre Franklin"'; c.fillText('P R N D', 600, 158); c.fillStyle = '#b31a1a'; c.beginPath(); c.roundRect(488, 190, 224, 190, 12); c.fill(); c.fillStyle = '#fff'; c.font = '900 24px "Libre Franklin"'; c.fillText('CHECK', 600, 300); c.fillText('AIRBAG', 600, 334); c.font = '900 24px "Libre Franklin"'; c.fillText('74°F   49,213 mi', 600, 430); c.fillStyle = '#ffb21f'; c.beginPath(); c.arc(505, 506, 15, 0, 7); c.fill(); c.strokeStyle = '#4b566c'; c.lineWidth = 5; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(565 + i * 52, 506, 14, 0, 7); c.stroke(); } });
-
+export function track(K, t) {
+  let i = 0;
+  while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const a = K[i],
+    b = K[i + 1],
+    p = K[Math.max(0, i - 1)],
+    n = K[Math.min(K.length - 1, i + 2)];
+  const h = b[0] - a[0],
+    u = clamp((t - a[0]) / h),
+    u2 = u * u,
+    u3 = u2 * u;
+  return a.map((_, k) => {
+    const ma = i ? ((b[k] - p[k]) / (b[0] - p[0])) * h : b[k] - a[k],
+      mb = i < K.length - 2 ? ((n[k] - a[k]) / (n[0] - a[0])) * h : b[k] - a[k];
+    return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * ma + (-2 * u3 + 3 * u2) * b[k] + (u3 - u2) * mb;
+  });
+}
+function camYP(cam, k, ox, oz) {
+  cam.position.set(k[1] + ox, k[2], k[3] + oz);
+  const c = Math.cos(k[5]);
+  cam.up.set(0, 1, 0);
+  cam.lookAt(k[1] + ox + c * Math.cos(k[4]) * 10, k[2] + Math.sin(k[5]) * 10, k[3] + oz + c * Math.sin(k[4]) * 10);
+  cam.rotateZ(-(k[7] || 0));
+  cam.fov = k[6];
+  cam.updateProjectionMatrix();
+  cam.updateMatrixWorld();
+}
 export async function build(R) {
   // ---------- Aussenwelt ----------
-  const S = new THREE.Scene(); const K = W.sky(S, 'day', R, { seed: 4 }); const H = W.highway('day'); S.add(H); const { lw } = H.userData.dim; const LZ = -lw;           // Unfallspur = linke Spur
-  const gantry = H.userData.gantry(95, ['Columbus', '1 MILE'], ['Dayton', 'EXIT 24']);
-  const red = makeCar('coupe', 0xf20820, { plate: 'WHPLSH', interior: 0x8a1c30 }), suv = makeCar('rover', 0xf7f6f0, { interior: 0x2d2d48 }), blue = makeCar('rover', 0x62b4e2, { interior: 0x34406a }); red.userData.damage(); suv.userData.damage(); S.add(red, suv, blue);
-  const far = [['rover', 0x7d96b4, 1], ['coupe', 0x8ba4c0, 0], ['rover', 0xe8ebee, 1], ['rover', 0x55606f, 0], ['coupe', 0xcfd6dd, 1], ['rover', 0x3a4250, 0]].map(([t, c, l], i) => { const k = makeCar(t, c); k.rotation.y = Math.PI; k.position.z = -lw * 3 - 6.2 + (l ? 1.9 : -1.9) + 1.8; k.userData.x0 = i * 37 + 11; S.add(k); return k; });
-  const follow = [['coupe', 0xdfe6ec, 0, 60], ['rover', 0x8ea3b6, lw, 85], ['coupe', 0x3d4a5c, 0, 120], ['rover', 0xf0f0ee, LZ, 95]].map(([t, c, z, d]) => { const k = makeCar(t, c); k.position.z = z; k.userData.d = d; S.add(k); return k; });
-  const dale = driver(red, LOOK.dale), kid = driver(suv, LOOK.kid), mad = driver(blue, LOOK.dale);
-  const fDale = new Figure(LOOK.dale), fKid = new Figure(LOOK.kid); S.add(fDale.g, fKid.g);
-  const door = new THREE.Group(); { const m = red.userData.paint; const d = mesh(RB(1.05, .62, .07, .03), m, { p: [-.52, .30, 0] }); door.add(d, mesh(RB(1.0, .56, .03, .02), mat(0x15151c), { p: [-.52, .31, .05] })); }
-  door.position.set(.78, .32, -.93); red.add(door);
-  const smoke = new W.Smoke(46); S.add(smoke.g);
-  const shR = rng(5); const shards = Array.from({ length: 15 }, () => { const s = mesh(new THREE.TetrahedronGeometry(.018 + shR() * .02), mat(shR() < .75 ? 0xf01030 : 0xf4f4f8, { side: THREE.DoubleSide, emissive: 0x400008 }), { kind: 'noink' }); s.castShadow = false; s.scale.set(1.4, .25, .9); s.userData.v = [(shR() - .62) * 3.4, 1.4 + shR() * 3, .5 + shR() * 3.6, shR() * 6]; S.add(s); return s; });
-  const box = mesh(RB(.42, .20, .15, .02), mat(0xc4141c), { cast: true }); S.add(box); box.visible = false;
-
+  const S = new THREE.Scene();
+  // Licht und Umgebungsspiegelung kommen aus world.js, das sichtbare Bild dahinter aus den gemalten Kulissen
+  const K = W.sky(S, 'day', R, { seed: 4, clouds: 0 });
+  K.dome.visible = false;
+  farbkorrektur(K.M.look, R);
+  const LAND = landstrasse(),
+    BAHN = autobahn();
+  S.add(LAND.fern.g, LAND.nah.g, BAHN.k.g);
+  // Wagen und Figuren bringen gemalte Bodenschatten mit; die Schattenebene ist nur fuer Wagen ohne eigenen Schatten da
+  const boden = new THREE.Mesh(
+    new THREE.PlaneGeometry(60, 12).rotateX(-Math.PI / 2),
+    new THREE.ShadowMaterial({ color: materialfarbe(0x1e3a74), opacity: 0.96, fog: false }),
+  );
+  boden.receiveShadow = true;
+  boden.userData.kind = 'noink';
+  boden.renderOrder = -20;
+  boden.visible = false;
+  S.add(boden);
+  const lw = 3.7,
+    LZ = -lw; // Unfallspur = linke Spur
+  const red = makeRot({ plate: 'WHPLSH' }),
+    suv = makeSuv(),
+    blue = makeBlau();
+  setGrad(K.M.look);
+  red.userData.damage();
+  S.add(red, suv, blue);
+  // Kleine Wagen links hinter der Leitwand in B: Bild, dann Kasten x0, x1, y0, y1 im 720x1280-Raster
+  const FERN_LINKS = [
+      [
+        [53, 53, 71, 584.5, 595],
+        [55, 49, 66, 583.5, 594.5],
+        [58, 40, 61, 582.4, 594],
+        [61, 31, 50, 581.8, 593],
+        [64, 21, 41, 581, 592.5],
+        [67, 10, 30, 579.8, 591.5],
+        [70, -2, 18, 579, 590],
+        [73, -14, 6, 577.6, 589],
+        [75, -22, -2, 577, 588],
+      ],
+      [
+        [49, 25, 40, 580.4, 588.5],
+        [52, 18, 39, 585.7, 594.5],
+        [55, 15, 35, 585.7, 594],
+        [58, 9, 27, 585, 593.5],
+        [61, 4, 22, 584, 593],
+        [64, -3, 14, 582.6, 591.5],
+        [67, -13, 5, 581.5, 590.5],
+      ],
+      [
+        [49, 0, 14, 580, 588],
+        [52, -2, 12, 586, 594],
+        [55, -9, 7, 586, 594],
+        [58, -16, 0, 585, 593],
+      ],
+      [
+        [72, 93, 110, 581, 592.5],
+        [73, 89, 107, 580.4, 592.5],
+        [76, 76, 97, 578.7, 592],
+        [79, 65.5, 87.5, 577.6, 592],
+        [82, 57, 78, 577, 591.5],
+        [85, 48, 70, 576, 590.5],
+        [88, 36, 59, 574.7, 589],
+        [91, 30.5, 54.5, 574.7, 588.5],
+        [94, 26, 50, 574.7, 588.5],
+        [97, 23, 46.5, 575, 588.5],
+        [99.5, 21, 45, 575.3, 588.5],
+      ],
+    ],
+    DUNST_LINKS = [
+      [
+        [49, 0.3],
+        [55, 0.35],
+        [60, 0.5],
+        [64, 0.6],
+        [70, 0.78],
+        [75, 0.86],
+      ],
+      [
+        [72, 0.9],
+        [76, 0.82],
+        [82, 0.78],
+        [88, 0.6],
+        [91, 0.45],
+        [94, 0.28],
+        [99, 0.2],
+      ],
+    ];
+  // die beiden nahen Wagen der Gegenfahrbahn in B2
+  const kombi = makeFern('kombi', 0x7690b3, { ppm: 0.9, lampeEinseitig: true, hell: '#94b6e4', heck: '#1c3464' }),
+    pritsche = makeFern('pritsche', 0x657082, { ppm: 0.9, hell: '#8298c2', glasH: '#0c1e4c' }),
+    // ferne Wagen mit gemessenem Kasten im Bild: [Wagen, Bahn, Gier, Dunst]
+    // (Dunst als Zahl oder als Verlauf [Bild, Staerke]; dazu die Farbe des Dunstes)
+    bilder = (B) => B.map(([f, ...q]) => [f / 30, ...q]),
+    fernB = [
+      [makeFern('kombi', 0x33446a, { heck: '#2a3760' }), FERN_B[0], 1.95, 0.12],
+      [makeFern('kombi', 0x5d6480, { heck: '#4b5170' }), bilder(FERN_LINKS[0]), 1.95, bilder(DUNST_LINKS[0]), '#f0e9e6'],
+      [makeFern('limousine', 0x8a94a8, { heck: '#6c7690' }), bilder(FERN_LINKS[1]), 1.95, bilder(DUNST_LINKS[0]), '#f0e9e6'],
+      [makeFern('limousine', 0x4e5a70, { heck: '#4b5570' }), bilder(FERN_LINKS[2]), 1.95, bilder(DUNST_LINKS[0]), '#f0e9e6'],
+      [makeFern('limousine', 0x8488a4, { heck: '#5c5f7c' }), bilder(FERN_LINKS[3]), 1.95, bilder(DUNST_LINKS[1]), '#f0e9e6'],
+    ],
+    fernD = [
+      [makeFern('kombi', 0xdfe3ea, { heck: '#c3c9d8' }), FERN_D[0], 1.84, 0.1],
+      [makeFern('kombi', 0x4d5d78, { heck: '#3d4a68' }), FERN_D[1], 1.88, 0.2],
+      [makeFern('limousine', 0x61728c, { heck: '#4e5c78' }), FERN_D[2], 1.86, 0.25],
+      [makeFern('kombi', 0xe6e8ee, { heck: '#c6cbd9' }), FERN_D[3], 1.79, 0],
+      [makeFern('limousine', 0x6f8098, { heck: '#5b6a86' }), FERN_D[4], 1.88, 0.35],
+      [makeFern('limousine', 0x8a98ac, { heck: '#6b7890' }), FERN_D[5], 1.88, 0.45],
+      [makeFern('kombi', 0x8a98ac, { heck: '#6b7890' }), FERN_D[6], 1.88, 0.5],
+    ],
+    nahverkehr = [
+      [kombi, KOMBI_B2],
+      [pritsche, PRITSCHE_B2],
+    ];
+  S.add(kombi, pritsche, ...[...fernB, ...fernD].map((f) => f[0]));
+  const fernZug = (F, cam, t, lage, weite) =>
+    F.forEach(([k, b, gier, d, ton = '#d3def0']) => {
+      k.visible = t >= b[0][0] && t <= b[b.length - 1][0];
+      if (!k.visible) return;
+      stelle(k, cam, lageAusKasten(cam, bahn(b, t), gier, lage[1]), weite);
+      k.userData.dunst(ton, d.length ? track(d, t)[1] : d, 0.3, 1, 1);
+    });
+  const door = red.userData.tuer;
+  // zerrissene Schwaden in Bildkoordinaten: hinter dem roten Wagen und vor allem
+  const qualm = new Schwaden(6),
+    schleier = new Schwaden(9),
+    gischt = new Schwaden(9.5);
+  S.add(qualm.m, schleier.m, gischt.m);
+  // Weisse Striche leuchten auch im Wagenschatten hellblau durch: dieselben Flaechen noch einmal auf die Strasse gelegt,
+  // aufhellend gemischt, damit sie in der Sonne unveraendert bleiben. Punkte [x,z] der Kulisse
+  const imSchatten = (P, farbe) => {
+    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    const m = new THREE.Mesh(
+      g,
+      new THREE.MeshBasicMaterial({
+        color: materialfarbe(farbe),
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        toneMapped: false,
+        transparent: true,
+        blending: THREE.CustomBlending,
+        blendEquation: THREE.MaxEquation,
+        blendSrc: THREE.OneFactor,
+        blendDst: THREE.OneFactor,
+      }),
+    );
+    m.userData.kind = 'noink';
+    m.renderOrder = 0.25;
+    m.frustumCulled = false;
+    const v = new V3(),
+      o = new V3();
+    m.userData.lege = (cam, von) => {
+      von.updateWorldMatrix(true, false);
+      o.setFromMatrixPosition(cam.matrixWorld);
+      P.forEach(([x, z], i) => {
+        v.set(x, 0, z).applyMatrix4(von.matrixWorld).sub(o);
+        v.multiplyScalar((o.y - 0.03) / -v.y).add(o);
+        g.attributes.position.setXYZ(i, v.x, v.y, v.z);
+      });
+      g.attributes.position.needsUpdate = true;
+    };
+    S.add(m);
+    return m;
+  };
+  const strichD = [
+    imSchatten(
+      [
+        [11.6, -1.995],
+        [14.5, -1.995],
+        [14.5, -1.85],
+        [11.6, -1.85],
+      ],
+      0x578fe4,
+    ),
+    imSchatten(
+      [
+        [12.38, -3.56],
+        [12.38, -4.7],
+        [12.58, -4.7],
+        [12.6, -3.62],
+      ],
+      0x97a6c4,
+    ),
+  ];
+  const schwade = (K, t, o, f = 1) => {
+    const [ax, ay, ra, bx, by, rb, k] = bahn(K, t);
+    return { a: [ax, ay, ra], b: [bx, by, rb], k: k * f, ...o };
+  };
   // ---------- Innenraum Dale: gemalte Ebenen in Kamerakoordinaten ----------
-  const I = new THREE.Scene(); const AF = 60; const UA = (px, py, d) => { const h = Math.tan(AF * Math.PI / 360) * d; return [(px - 360) / 640 * h, (640 - py) / 640 * h, -d]; };
-  W.sky(I, 'day', R, { seed: 11, clouds: 60 }); { const M = W.MOODS.day; void M; }
-  const IL = {}; const addL = (n, tex, d, ro) => { const h = Math.tan(AF * Math.PI / 360) * d; const m = new THREE.Mesh(new THREE.PlaneGeometry(IN.LAYER.w / 640 * h, IN.LAYER.h / 640 * h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: false, depthWrite: false, depthTest: false })); m.position.z = -d; m.renderOrder = ro; m.userData.kind = 'noink'; IG.add(m); IL[n] = m; return m; }; const IG = new THREE.Group(); I.add(IG);
-  addL('back', IN.back(), 2.3, 10); addL('dash', IN.dash(gauge), 1.9, 11); addL('ped', IN.pedals(), 1.8, 12); addL('stack', IN.stack(), 1.45, 18); addL('seat', IN.seat(), 1.6, 13); addL('wheel', IN.wheelL(), 1.62, 14); addL('ped2', IN.pedal2(), 1.6, 15); addL('front', IN.front(), 1.1, 20);
-  const cash = canvasTex(420, 190, (c) => { c.fillStyle = '#3fa79a'; c.fillRect(0, 0, 420, 190); c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(0, 0, 420, 60); c.strokeStyle = '#123c40'; c.lineWidth = 9; c.strokeRect(8, 8, 404, 174); c.beginPath(); c.arc(210, 95, 52, 0, 7); c.stroke(); c.fillStyle = '#123c40'; c.font = '900 60px "Libre Franklin"'; c.fillText('$', 40, 116); c.fillText('$', 344, 116); c.lineWidth = 4; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(286, 60 + i * 20); c.lineTo(330, 60 + i * 20); c.stroke(); } });
-  const flat = (tex, wpx, hpx, d, ro) => { const h = Math.tan(AF * Math.PI / 360) * d; const m = new THREE.Mesh(new THREE.PlaneGeometry(wpx / 640 * h, hpx / 640 * h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, side: THREE.DoubleSide, fog: false })); m.renderOrder = ro; m.userData.kind = 'noink'; IG.add(m); return m; };
-  const iCash = flat(cash, 112, 50, 1.7, 16);
-  const ph = canvasTex(300, 600, (c) => { const g = c.createLinearGradient(0, 0, 200, 600); g.addColorStop(0, '#4a3fd0'); g.addColorStop(.55, '#a35fd8'); g.addColorStop(1, '#ff8f7a'); c.fillStyle = '#0c0c14'; c.beginPath(); c.roundRect(0, 0, 300, 600, 40); c.fill(); c.fillStyle = g; c.beginPath(); c.roundRect(12, 12, 276, 576, 32); c.fill(); c.fillStyle = 'rgba(255,150,170,.5)'; c.beginPath(); c.arc(90, 480, 80, 0, 7); c.arc(230, 420, 60, 0, 7); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '700 22px "Libre Franklin"'; c.fillText('Friday, November 7', 150, 84); c.font = '900 92px "Libre Franklin"'; c.fillText('10:24', 150, 172); c.fillStyle = 'rgba(255,255,255,.62)'; c.beginPath(); c.roundRect(28, 216, 244, 74, 16); c.fill(); c.fillStyle = '#4a3f70'; c.fillRect(46, 238, 150, 9); c.fillRect(46, 260, 190, 7); });
-  const iPh = flat(ph, 112, 212, 1.0, 21);
-  const iDale = new Figure({ ...LOOK.dale, bx: 58 }, { shadow: false }); iDale.mat.depthTest = false; iDale.plane.renderOrder = 17; IG.add(iDale.g); { const d = 1.55, k = Math.tan(AF * Math.PI / 360) * d / 640; iDale.k = k; iDale.d = d; }
+  const I = new THREE.Scene();
+  const AF = 60;
+  // Der Innenraum ist gemalt und liegt als Flaechen im Raum (innen.js, mal.js)
+  const DA = IN.dalesAuto(K.M.look);
+  I.add(DA.g);
+  // Figuren: gezeichnete Puppen auf Folien parallel zum Bild (Posen in posen.js, Zeichnung in puppe.js)
+  setzeStufe(W.MOODS.day.look);
+  const fahrer = {
+    dale: { car: red, malen: PO.daleHinterGlas },
+    kind: { car: suv, malen: PO.kindHinterGlas },
+    wut: { car: blue, malen: PO.wuetendHinterGlas },
+  };
+  for (const f of Object.values(fahrer)) {
+    f.folie = new Folie(400, f === fahrer.dale ? 560 : 400, { res: 2, ordnung: 7, stufen: true }); // vor den Scheiben (5): der Glaston ist schon gemalt
+    S.add(f.folie.g);
+  }
+  // Kopf hinter der Scheibe: Bildort aus der Spur, Tiefe vom Sitz des Wagens
+  const sitz = new V3();
+  function zeigeFahrer(name, t) {
+    const { car, malen, folie } = fahrer[name],
+      k = PO.fahrerkopf[name](t);
+    car.updateMatrixWorld();
+    // seat = Sitzflaeche oder schon Kopfmitte; der Kopf liegt 0.12 m vor der Lehne
+    const hoch = clamp(1.25 - car.userData.seat.y, 0, 0.6),
+      tiefe = punkttiefe(cam, sitz.copy(car.userData.seat).applyMatrix4(car.matrixWorld)) - 0.12;
+    // passt die Spur nicht zum Wagen (andere Fahrt), sitzt der Kopf am Sitz statt am gemessenen Ort
+    const m = 640 / Math.tan((cam.fov * Math.PI) / 360) / tiefe,
+      s = sitz.project(cam),
+      sx = (s.x + 1) * 360,
+      sy = (1 - s.y) * 640 - hoch * m,
+      u = clamp((Math.hypot(k.x - sx, k.y - sy) / m - 0.6) / 0.4);
+    k.x = lerp(k.x, sx, u);
+    k.y = lerp(k.y, sy, u);
+    k.r = lerp(k.r, 0.27 * m, u);
+    folie.zeige(cam, k.x - 1.5 * k.r, k.y - 1.3 * k.r, tiefe, (c, res) => malen(c, t, res, k), 3 * k.r);
+  }
+  const folieA = new Folie(560, 890, { res: 1.9, ordnung: 17, tiefentest: false }), // haengt in der Innenraum-Szene I
+    folieC = new Folie(160, 240, { res: 4, ordnung: 2, tiefentest: false }),
+    folieD = new Folie(640, 540, { res: 2.2, ordnung: 8, tiefentest: false });
+  S.add(folieC.g, folieD.g);
+  // auto_rot.js richtet beim Setzen auch einen Fahrer aus; den zeichnet hier schon die Puppe, deshalb ein Platzhalter
+  const attrappe = { g: new THREE.Group(), plane: new THREE.Mesh(new THREE.PlaneGeometry(1, 1)), mat: new THREE.MeshBasicMaterial() };
+  // alle Figuren eines Bildes; laeuft nach shot(), wenn Kamera und Wagen stehen
+  function figuren(name, t) {
+    for (const f of [folieC, folieD, ...Object.values(fahrer).map((f) => f.folie)]) f.g.visible = false;
+    if (name === 'A') folieA.zeige(cam, 20, 160, 1.55, (c, res) => (t > 1.25 ? PO.daleHinterScheibe : PO.daleFaehrt)(c, t, res));
+    if (name === 'B' && t < 2.45) zeigeFahrer('dale', t);
+    if ((name === 'B' && t > 1.48) || name === 'B2') zeigeFahrer('kind', t);
+    if (name === 'C' && t > 4.95) {
+      const o = PO.ortC(t);
+      folieC.zeige(cam, o.x - 80, o.y - 60, 1.5, (c, res) => PO.daleSteigtAus(c, t, res));
+    }
+    if (name === 'D') {
+      if (t > 9.32) zeigeFahrer('wut', t);
+      folieD.zeige(cam, 50, 465, 1.5, (c, res) => PO.unfall(c, t, res));
+    }
+  }
+  I.add(folieA.g);
 
   // ---------- Cockpit des SUV (Kinder-Perspektive), in Kamerakoordinaten ----------
-  const P = new THREE.Group(); const FOV = 62.5; const U = (px, py, d) => { const h = Math.tan(FOV * Math.PI / 360) * d; return [(px - 360) / 640 * h, (640 - py) / 640 * h, -d]; }; const PW = (px, d) => px / 640 * Math.tan(FOV * Math.PI / 360) * d;
-  { const at = (m, px, py, d) => { m.position.set(...U(px, py, d)); P.add(m); return m; };
-    const add = (tex, d, ro) => { const h = Math.tan(FOV * Math.PI / 360) * d; const m = new THREE.Mesh(new THREE.PlaneGeometry(IN.LAYER.w / 640 * h, IN.LAYER.h / 640 * h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, fog: false, depthWrite: false, depthTest: false })); m.position.z = -d; m.renderOrder = ro; m.userData.kind = 'noink'; P.add(m); return m; };
-    P.userData.L = [add(IN.cockBack(), 1.5, 30), add(IN.cockDash(gauge), 1.0, 31), add(IN.cockWheel(), .72, 32)];
-    // Riss in der Scheibe
-    const cr = canvasTex(512, 512, (c) => { c.strokeStyle = 'rgba(255,255,255,.85)'; const q = rng(6); for (let i = 0; i < 13; i++) { const a = i / 13 * 6.28 + q() * .3; c.lineWidth = 2.5; c.beginPath(); c.moveTo(256, 256); let r = 0; while (r < 130 + q() * 110) { r += 26; c.lineTo(256 + Math.cos(a + (q() - .5) * .2) * r, 256 + Math.sin(a + (q() - .5) * .2) * r); } c.stroke(); } for (const r of [22, 44, 74]) { c.beginPath(); for (let i = 0; i <= 13; i++) { const a = i / 13 * 6.28; c.lineTo(256 + Math.cos(a) * r * (.8 + q() * .4), 256 + Math.sin(a) * r * (.8 + q() * .4)); } c.stroke(); } }); const cm = mesh(new THREE.PlaneGeometry(.17, .17), new THREE.MeshBasicMaterial({ map: cr, transparent: true, depthWrite: false }), { kind: 'noink' }); cm.renderOrder = 7; cm.material.depthTest = false; cm.material.fog = false; at(cm, 523, 331, 1.1); }
-  S.add(P); P.visible = false;
+  const P = new THREE.Group();
+  const FOV = 62.5;
+  const U = (px, py, d) => {
+    const h = Math.tan((FOV * Math.PI) / 360) * d;
+    return [((px - 360) / 640) * h, ((640 - py) / 640) * h, -d];
+  };
+  {
+    const at = (m, px, py, d) => {
+      m.position.set(...U(px, py, d));
+      P.add(m);
+      return m;
+    };
+    P.userData.L = CO.cockpit(K.M.look);
+    P.add(...P.userData.L);
+    // Riss in der Scheibe (Umrisse abgemessen, siehe umrisse.js)
+    const cr = canvasTex(1000, 700, (c) => {
+      c.translate(500, 350);
+      c.scale(6, 6);
+      glasriss(c, RISS_SCHEIBE);
+    });
+    const cm = mesh(new THREE.PlaneGeometry(1000 / 6, 700 / 6), new THREE.MeshBasicMaterial({ map: cr, transparent: true, depthWrite: false }), {
+      kind: 'noink',
+    });
+    cm.renderOrder = 7;
+    cm.material.depthTest = false;
+    cm.material.fog = false;
+    cm.material.color.setScalar(1.55);
+    P.userData.riss = cm;
+    at(cm, 523, 331, 1.1);
+  }
+  S.add(P);
+  P.visible = false;
 
   // ---------- Ablauf ----------
-  const cam = new THREE.PerspectiveCamera(50, 9 / 16, .03, 2000); S.add(cam);
-  const SH = { A: [0, 1.27], B: [1.27, 3.32], B2: [3.32, 4.62], C: [4.62, 7.0], D: [7.0, 10.6] };
+  const cam = new THREE.PerspectiveCamera(50, 9 / 16, 0.03, 2000);
+  S.add(cam);
+  // Schnitte liegen zwischen zwei Bildern (30 Bilder/s); B2 -> C blendet ueber (Deckkraft im Original gemessen)
+  const SH = { A: 1.28, B: 3.32, B2: 4.72, C: 6.98 };
+  const BLENDE = [
+    [4.7, 0],
+    [4.733, 0.015],
+    [4.767, 0.08],
+    [4.8, 0.2],
+    [4.833, 0.41],
+    [4.867, 0.64],
+    [4.9, 0.86],
+    [4.933, 0.97],
+    [4.967, 1],
+    [5.0, 1],
+  ];
   const xr = (t) => 17.9 * (1 - Math.pow(1 - clamp((t - 1.27) / 2.0), 3));
-  const gapK = [[1.27, 32], [1.8, 18.4], [2.6, 7.95], [3.0, 5.5], [3.07, 5.0], [3.33, 5.0]]; const gap = (t) => track(gapK, clamp(t, 1.27, 3.33))[1];
   // aus dem Original zurueckgerechnet: t, x,y,z (rel. rotes Auto), Gier, Neigung, Bildwinkel, Rollen
-  const KB = [[1.27, 3.55, 1.53, 1.62, -2.47, -.236, 74.5, -.034], [1.4, 3.84, 1.53, 1.73, -2.499, -.224, 73.4, -.034], [1.8, 12.5, 1.25, 5.05, -2.791, -.030, 51.2, -.007], [2.6, 4.75, 1.25, 3.5, -2.817, -.037, 57.5, .010], [3.0, 3.7, 1.50, 3.75, -2.767, -.080, 61.4, .02], [3.33, 3.2, 1.55, 3.8, -2.76, -.085, 61.5, .02]];
-  const KB2 = [[3.33, 5.75, 2.10, 2.66, -2.862, -.205, 26.6, .045], [3.45, 5.40, 2.10, 2.61, -2.860, -.209, 26.3, .045], [3.9, 3.9, 2.18, 2.56, -2.83, -.218, 25.4, .04], [4.6, 2.44, 2.28, 2.53, -2.788, -.229, 24.5, .035], [4.8, 2.3, 2.29, 2.53, -2.785, -.229, 24.5, .035]];
-  const KD = [[7.0, 1.78, .86, 2.97, -2.764, -.024, 41.2, .015], [7.6, 1.69, .87, 2.95, -2.772, -.029, 41.4, .015], [8.4, 2.90, 1.50, 3.22, -2.808, -.072, 42.6, .04], [9.1, 2.0, 1.72, 2.92, -2.84, -.13, 52, .02], [9.9, 1.13, 1.86, 2.61, -2.869, -.195, 61.9, 0], [10.6, 1.08, 1.90, 2.60, -2.872, -.20, 62.4, 0]];
-  const iK = [[0, 226, 664, -.30, 138, 378, 150, 484, 268, 520, 340, 480, 288, 556, 390, 672, 300, 640, 400, 640, 418, 758], [.15, 228, 664, -.28, 145, 385, 152, 482, 270, 520, 352, 476, 292, 552, 392, 680, 300, 640, 400, 640, 420, 760], [.38, 246, 680, .02, 222, 356, 182, 490, 196, 590, 352, 560, 400, 720, 440, 880, 326, 664, 412, 676, 420, 800], [.6, 243, 684, .02, 218, 350, 184, 488, 194, 592, 352, 562, 402, 742, 486, 940, 326, 664, 412, 676, 418, 800], [1.05, 240, 686, 0, 215, 342, 186, 486, 194, 592, 356, 562, 402, 748, 488, 944, 328, 666, 412, 676, 418, 800], [1.27, 240, 687, 0, 214, 340, 186, 486, 194, 592, 356, 562, 402, 748, 490, 946, 328, 666, 412, 676, 418, 800]];
-  // Unfallstelle: [t, Rumpf unten x,y, Bodenlinie y, Pixel je Einheit, Neigung, Kopf x,y, Hand1, Ellbogen1, Hand2, Ellbogen2, Knie1, Fuss1, Knie2, Fuss2]
-  const dK = [[7.0, 505, 880, 973, .455, .10, 533, 650, 366, 728, 414, 784, 604, 640, 646, 740, 367, 912, 249, 948, 452, 912, 430, 970], [7.2, 501, 885, 973, .455, .10, 529, 654, 366, 729, 414, 784, 604, 640, 644, 740, 367, 914, 249, 950, 452, 914, 430, 972], [7.6, 482, 890, 973, .44, .06, 499, 658, 340, 761, 392, 812, 598, 660, 632, 760, 360, 916, 238, 945, 446, 916, 419, 972], [8.0, 462, 904, 973, .405, .20, 492, 704, 336, 820, 392, 838, 566, 700, 590, 786, 362, 918, 222, 942, 380, 930, 352, 972], [8.4, 441, 912, 972, .375, .30, 485, 742, 340, 868, 396, 846, 543, 740, 552, 806, 330, 918, 222, 944, 346, 930, 322, 974], [9.1, 468, 912, 969, .34, .32, 514, 750, 380, 865, 430, 842, 566, 752, 574, 812, 376, 916, 266, 938, 392, 928, 356, 970], [9.9, 508, 911, 965, .307, .32, 552, 756, 430, 862, 472, 836, 597, 766, 604, 818, 424, 908, 330, 932, 440, 918, 408, 963], [10.6, 516, 908, 960, .30, .32, 560, 756, 440, 858, 482, 832, 604, 766, 610, 816, 434, 904, 342, 928, 450, 914, 418, 959]];
-  // Kind: [t, x, Fusslinie y, Pixel je Einheit, Beinlaenge]
-  const kK = [[7.0, 230, 920, .45, 288], [7.2, 225, 918, .446, 288], [7.6, 214, 918, .42, 288], [8.4, 243, 890, .36, 385], [9.1, 296, 876, .325, 405], [9.9, 353, 862, .294, 418], [10.6, 360, 858, .288, 418]];
-  const wall = (x) => { H.userData.wallG.position.x = x + 26; };
-  function hideAll() { P.visible = fDale.g.visible = fKid.g.visible = box.visible = door.visible = false; smoke.p.forEach((p) => { p.visible = false; }); shards.forEach((s) => { s.visible = false; }); suv.visible = red.visible = true; blue.visible = false; far.forEach((k) => { k.visible = true; }); if (red.userData.flap) red.userData.flap.visible = true; }
-  function traffic(t, X) { far.forEach((k, i) => { k.position.x = X + ((k.userData.x0 * 1.0 - 120 + t * 27 * -1 * -1 - X * 0 + 400) % 222) - 150; }); }
-  // Fernverkehr faehrt in -x
-  function farCars(t, X, off = 0) { far.forEach((k) => { const u = (((k.userData.x0 + off - t * 24) % 240) + 240) % 240; k.position.x = X - 170 + u; rollWheels(k, -t * 24); }); follow.forEach((k) => { k.position.x = X - k.userData.d - Math.max(0, 3.2 - t) * 6; }); }
+  const KB = [
+    // Reissschwenk: Drehung nach dem Mast im Original (4,5 Grad je Bild)
+    [1.2667, 3.84, 1.53, 1.73, -2.179, -0.236, 74.5, -0.034],
+    [1.3, 3.84, 1.53, 1.73, -2.267, -0.233, 74.2, -0.034],
+    [1.3333, 3.84, 1.53, 1.73, -2.347, -0.23, 73.9, -0.034],
+    [1.3667, 3.84, 1.53, 1.73, -2.426, -0.227, 73.7, -0.034],
+    [1.4, 3.84, 1.53, 1.73, -2.499, -0.224, 73.4, -0.034],
+    [1.8, 12.5, 1.25, 5.05, -2.791, -0.03, 51.2, -0.007],
+    [2.6, 4.75, 1.25, 3.5, -2.817, -0.037, 57.5, 0.01],
+    [3.0, 3.7, 1.5, 3.75, -2.767, -0.08, 61.4, 0.02],
+    [3.33, 3.2, 1.55, 3.8, -2.76, -0.085, 61.5, 0.02],
+  ];
+  const KB2 = [
+    [3.33, 5.75, 2.1, 2.66, -2.862, -0.205, 26.6, 0.045],
+    [3.45, 5.4, 2.1, 2.61, -2.86, -0.209, 26.3, 0.045],
+    [3.9, 3.9, 2.18, 2.56, -2.83, -0.218, 25.4, 0.04],
+    [4.6, 2.44, 2.28, 2.53, -2.788, -0.229, 24.5, 0.035],
+    [4.8, 2.3, 2.29, 2.53, -2.785, -0.229, 24.5, 0.035],
+  ];
+  const KD = [
+    [7.0, 1.78, 0.86, 2.97, -2.764, -0.024, 41.2, 0.015],
+    [7.6, 1.69, 0.87, 2.95, -2.772, -0.029, 41.4, 0.015],
+    [8.4, 2.9, 1.5, 3.22, -2.808, -0.072, 42.6, 0.04],
+    [9.1, 2.0, 1.72, 2.92, -2.84, -0.13, 52, 0.02],
+    [9.9, 1.13, 1.86, 2.61, -2.869, -0.195, 61.9, 0],
+    [10.6, 1.08, 1.9, 2.6, -2.872, -0.2, 62.4, 0],
+  ];
+  // Hintergrundkameras, aus dem Original zurueckgerechnet: t, x,y,z, Gier, Neigung, Rollen, Brennweite (Bildpunkte bei 720 Breite)
+  const P0 = [15.8246, 1.4532, -1.7803];
+  const HB = [
+    [38, -2.17, -0.233, 0.027, 575],
+    [39, -2.2757, -0.2178, 0.0248, 614.2],
+    [40, -2.3742, -0.1999, 0.0199, 651.5],
+    [41, -2.4581, -0.1795, 0.0156, 696.6],
+    [42, -2.5335, -0.1591, 0.0118, 745.7],
+    [43, -2.5987, -0.1397, 0.0079, 794.8],
+    [44, -2.6515, -0.121, 0.0049, 843.6],
+    [45, -2.6915, -0.103, 0.0051, 890.2],
+    [46, -2.7201, -0.0874, 0.0036, 931.9],
+    [47, -2.7396, -0.0741, 0.0025, 968.2],
+    [48, -2.7521, -0.0638, 0.0019, 998.5],
+    [49, -2.7599, -0.0566, 0.0008, 1019.8],
+    [50, -2.7642, -0.0526, 0.0005, 1032.2],
+    [55, -2.7668, -0.0508, 0, 1052.5],
+    [60, -2.7669, -0.0505, 0, 1077.2],
+    [65, -2.7669, -0.0505, 0, 1113.9],
+    [70, -2.7669, -0.0505, 0, 1161.1],
+    [75, -2.7669, -0.0505, 0, 1207.3],
+    [80, -2.7669, -0.0505, 0, 1245],
+    [85, -2.7669, -0.0505, 0, 1272.1],
+    [90, -2.7669, -0.0505, 0, 1302.6],
+    [99, -2.7669, -0.0505, 0, 1301],
+  ].map(([f, ...k]) => [f / 30, ...P0, ...k]);
+  // In Szene B liegt die eigene Fahrbahn auf einer naeheren Ebene mit eigener Fahrt: Bild, x, y, z
+  const HBnah = [
+    [38, -21, 1.06, -2.6],
+    [40, -16.5, 1.06, -2.35],
+    [42, -12.6, 1.06, -2.05],
+    [43, -10.6, 1.07, -1.85],
+    [44, -8.6, 1.07, -1.65],
+    [45, -6.7, 1.07, -1.35],
+    [46, -4.96, 1.06, -1.15],
+    [47, -3.2, 1.17, -0.72],
+    [48, -1.8, 1.24, -0.375],
+    [49, -0.955, 1.24, -0.17],
+    [50, -0.5, 1.235, -0.05],
+    [51, -0.23, 1.221, 0.04],
+    [54, -0.03, 1.266, 0.126],
+    [58, 0, 1.284, 0.1446],
+    [99, 0, 1.284, 0.1446],
+  ].map(([f, ...k]) => [f / 30, ...k]);
+  const HB2 = [
+    [100, 61.76, 2.083, 0.08, -2.8595, -0.1661, 0, 3832],
+    [116, 61.66, 2.09, 0.104, -2.8591, -0.1665, 0, 3824],
+    [120, 61.749, 2.0884, 0.0941, -2.8595, -0.1661, 0, 3835],
+    [122, 61.826, 2.09, 0.105, -2.8597, -0.1653, 0, 3865],
+    [124, 61.796, 2.0905, 0.1065, -2.8598, -0.1639, 0, 3923],
+    [126, 61.586, 2.0758, 0.0429, -2.8602, -0.1615, 0, 4014],
+    [128, 61.18, 2.0515, -0.067, -2.8606, -0.159, 0, 4121],
+    [130, 60.69, 2.0242, -0.1836, -2.8607, -0.1565, 0, 4225],
+    [132, 60.384, 2.0048, -0.272, -2.861, -0.1546, 0, 4314],
+    [133, 60.343, 2.001, -0.2863, -2.8611, -0.1539, 0, 4347],
+    [143, 60.0, 1.98, -0.34, -2.8614, -0.15, 0, 4450],
+  ].map(([f, ...k]) => [f / 30, ...k]);
+  const HC = [
+    [139, 0.044, -0.47, 562],
+    [146, 0.0457, -0.4614, 575.1],
+    [150, 0.0467, -0.4551, 584.4],
+    [155, 0.0488, -0.4443, 601.8],
+    [160, 0.05, -0.4346, 620],
+    [165, 0.0519, -0.4258, 639],
+    [170, 0.0534, -0.4183, 657.9],
+    [175, 0.0551, -0.4118, 677.5],
+    [180, 0.0567, -0.4065, 697.2],
+    [185, 0.0578, -0.4029, 713.3],
+    [190, 0.0586, -0.401, 723],
+    [195, 0.0588, -0.4006, 725.6],
+    [211, 0.0588, -0.4006, 725.6],
+  ].map(([f, g, n, b]) => [f / 30, 0, 1.3723, -3.9583, g, n, 0, b]);
+  const HD = [
+    [7.0, 19.64, 0.79, -0.088, -2.588, -0.039],
+    [7.3, 19.64, 0.79, -0.088, -2.588, -0.039],
+    [7.43, 19.684, 0.804, -0.097, -2.596, -0.04],
+    [7.57, 19.794, 0.836, -0.123, -2.618, -0.042],
+    [7.7, 19.957, 0.885, -0.168, -2.649, -0.045],
+    [7.83, 20.127, 0.936, -0.226, -2.683, -0.049],
+    [7.97, 20.3, 0.987, -0.292, -2.716, -0.052],
+    [8.1, 20.473, 1.037, -0.368, -2.75, -0.055],
+    [8.23, 20.649, 1.087, -0.451, -2.783, -0.059],
+    [8.37, 20.8, 1.132, -0.532, -2.812, -0.062],
+    [8.5, 20.887, 1.157, -0.579, -2.829, -0.063],
+    [8.7, 20.907, 1.164, -0.592, -2.833, -0.064],
+    [9.03, 20.914, 1.171, -0.592, -2.834, -0.065],
+    [9.17, 20.966, 1.226, -0.587, -2.842, -0.074],
+    [9.3, 21.094, 1.362, -0.576, -2.863, -0.096],
+    [9.43, 21.232, 1.51, -0.564, -2.884, -0.12],
+    [9.57, 21.372, 1.657, -0.553, -2.906, -0.144],
+    [9.7, 21.485, 1.777, -0.546, -2.924, -0.163],
+    [9.83, 21.515, 1.808, -0.544, -2.929, -0.168],
+    [10.6, 21.515, 1.808, -0.544, -2.929, -0.168],
+  ].map((k) => [...k, 0, 1386]);
+  const blick = (T, t, p) => {
+    const [, x, y, z, gier, neigung, roll, f] = track(T, clamp(t, T[0][0], T[T.length - 1][0]));
+    return new Blick({ p: p ?? [x, y, z], gier, neigung, roll, f });
+  };
+  // Hoehe der Mittelwand in Szene B (Anteil der vollen Hoehe)
+  const WANDHOEHE = [
+    [38, 0.87],
+    [41, 0.866],
+    [43, 0.885],
+    [44, 0.884],
+    [46, 0.868],
+    [47, 0.975],
+    [48, 1.056],
+    [51, 1.045],
+    [56, 1.08],
+  ].map(([f, h]) => [f / 30, h]);
+  // Asphaltkorn in D: Zeit, Bildzeile, ab der es sichtbar wird, und Staerke
+  const KORN_D = [
+    [7.0, 940, 1.3],
+    [7.27, 940, 1.2],
+    [7.5, 950, 1.12],
+    [7.77, 957, 1.16],
+    [8.0, 968, 1.18],
+    [8.4, 985, 1.18],
+    [8.75, 985, 1.22],
+    [9.3, 988, 1.14],
+    [10.1, 973, 1.14],
+  ];
+  // Staub auf der Fahrbahn in B: Bild, Dichte bei x = -9, -12, -15, -18, -21, -25, -30, -36, -42 (siehe strasse.js)
+  const STAUBDECKE = [
+    [44, 0, 0, 0, 0.05, 0.2, 0.3, 0.4, 0.5, 0.5],
+    [48, 0, 0, 0.12, 0.54, 0.93, 0.97, 0.97, 0.95, 0.98],
+    [55, 0, 0.02, 0.27, 0.64, 0.89, 0.9, 0.92, 0.97, 0.98],
+    [60, 0, 0.1, 0.35, 0.59, 0.78, 0.83, 0.96, 0.97, 0.97],
+    [65, 0, 0.27, 0.4, 0.58, 0.67, 0.86, 0.96, 0.97, 0.97],
+    [75, 0.17, 0.48, 0.5, 0.58, 0.67, 0.68, 0.74, 0.83, 0.85],
+    [85, 0.27, 0.42, 0.42, 0.48, 0.49, 0.49, 0.56, 0.62, 0.65],
+    [95, 0.36, 0.38, 0.39, 0.39, 0.38, 0.26, 0.3, 0.34, 0.36],
+    [99, 0.38, 0.38, 0.4, 0.35, 0.29, 0.2, 0.22, 0.24, 0.26],
+  ].map(([f, ...q]) => [f / 30, ...q]);
+  const MASTLAUF = [
+    [43, 1.6],
+    [45, 0.84],
+    [46, 0.6],
+    [48, 0.21],
+    [50, 0],
+    [99, 0],
+  ].map(([f, x]) => [f / 30, x]);
+  // Feinlage der gemalten Hintergrundtafeln: Bild, Versatz x, y (Tafelpunkte), Dehnung x, y (Prozent), Bezugspunkt
+  const TAFELN = Object.fromEntries(
+    Object.entries({
+      w1: [
+        [40, 17.9, 35.6, -3.9, -6.3, -240, 10],
+        [42, 30.4, 39.3, -4.62, -9.37, -240, 10],
+        [43, 23.7, 37.1, -4.18, -9.05, -240, 10],
+        [44, 19.2, 32.1, -3.6, -7.38, -240, 10],
+        [45, 14.4, 26.7, -2.87, -6.16, -240, 10],
+        [46, 10.3, 20.6, -2.34, -4.55, -240, 10],
+        [47, 4.9, 15.3, -1.58, -3.21, -240, 10],
+        [48, 0.9, 12, -1.06, -2.29, -240, 10],
+        [49, -1.7, 8.9, -0.73, -1.47, -240, 10],
+        [50, -5.2, 6.7, -0.33, -0.9, -240, 10],
+        [56, -6.7, 5.9, -0.25, -0.75, -240, 10],
+        [84, -7.1, 6.1, -0.27, -0.85, -240, 10],
+        [90, -5.6, 7.1, -0.41, -0.95, -240, 10],
+        [99, -3.9, 8.6, -0.6, -1.28, -240, 10],
+        [210, -9, 0.9, 0.35, 0.09, -240, 10],
+        [225, -5.5, 0.6, 0.24, 0, -240, 10],
+        [240, 0, 0, 0, 0, -240, 10],
+        [272, 0, 0, 0, 0, -240, 10],
+        [285, -0.8, -3, 0.18, 0.24, -240, 10],
+        [297, -1.6, -7.2, 0.06, 0.79, -240, 10],
+      ],
+      hain: [
+        [42, -6, 4, 0, 0, 0, 350],
+        [43, -4, 3, 0, 0, 0, 350],
+        [44, -2, 1.5, 0, 0, 0, 350],
+        [47, -0.5, 0, 0, 0, 0, 350],
+        [51, 0, 0, 0, 0, 0, 350],
+        [99, 0, 0, 0, 0, 0, 350],
+      ],
+      w2: [
+        [38, -17.4, -4.6, 1.52, -1.36, 1791, 340],
+        [39, 2.6, 5.4, 1.42, -1.16, 1618, 340],
+        [40, -0.4, 5, 1.75, -1.75, 1485, 340],
+        [41, -2.1, 2, 0.16, -1.08, 1379, 340],
+        [42, 0, 0, 0, 0, 1289, 340],
+        [43, 3.6, -3.3, 0.97, 1.75, 1214, 340],
+        [44, 8.5, -7, 0.89, 2.88, 1153, 340],
+      ],
+      vorfeld: [
+        [38, -11.5, -8, 0.52, -1.36, 1797, 590],
+        [39, 3.3, 1.4, 1.28, -1.91, 1623, 590],
+        [40, 1.7, 1.2, 0.99, -1.08, 1489, 590],
+        [41, 1.2, 0, 0.19, -0.55, 1383, 590],
+        [42, 0, 0, 0, 0, 1294, 590],
+        [43, -0.6, -0.2, -0.47, 0.63, 1218, 590],
+        [44, 0.1, -0.6, -1.59, 1.19, 1157, 590],
+      ],
+      weit: [
+        [38, -11.5, -8, 0.52, -1.36, 1797, 590],
+        [39, 3.3, 1.4, 1.28, -1.91, 1623, 590],
+        [40, 1.7, 1.2, 0.99, -1.08, 1489, 590],
+        [41, 1.2, 0, 0.19, -0.55, 1383, 590],
+        [42, 0, 0, 0, 0, 1294, 590],
+        [43, -0.6, -0.2, -0.47, 0.63, 1218, 590],
+        [44, 0.1, -0.6, -1.59, 1.19, 1157, 590],
+      ],
+      holzmast: [
+        [38, 63, 0, 0, 0, 1745, 250],
+        [39, 43, 0, 0, 0, 1745, 250],
+        [40, 0, 0, 0, 0, 1745, 250],
+        [41, -48, 0, 0, 0, 1745, 250],
+        [42, -100, 0, 0, 0, 1745, 250],
+      ],
+    }).map(([k, z]) => [k, z.map(([f, ...q]) => [f / 30, ...q])]),
+  );
+  function hintergrund(name, t) {
+    const land = name !== 'C';
+    LAND.fern.g.visible = LAND.nah.g.visible = land;
+    BAHN.k.g.visible = !land;
+    boden.position.set(cam.position.x - 8, 0, LZ + 3);
+    if (!land) {
+      const b = blick(HC, t);
+      BAHN.k.stelle(cam, b);
+      // der Riss klebt am Bild dahinter und waechst mit ihm
+      const [x, y] = b.bild(TC.strahl(1267, 292)),
+        d = 1.1,
+        k = (Math.tan((cam.fov * Math.PI) / 360) * d) / 640;
+      P.userData.riss.position.set((x - 360) * k, (640 - y) * k, -d);
+      P.userData.riss.scale.setScalar((k * b.f) / 725.6);
+      return;
+    }
+    const b = blick({ B: HB, B2: HB2, D: HD }[name], t);
+    LAND.fern.stelle(cam, b);
+    LAND.nah.stelle(cam, name === 'B' ? blick(HB, t, track(HBnah, t).slice(1)) : b);
+    // die Mastreihe steht naeher als der Wald: im Ausrollen des Schwenks laeuft sie ihm noch etwas nach
+    LAND.masten.position.set(0.41, 0, -0.91).multiplyScalar(name === 'B' ? track(MASTLAUF, t)[1] : 0);
+    LAND.wand.scale.y = name === 'B' ? track(WANDHOEHE, t)[1] : 1;
+    LAND.wand.userData.tiefe.value = name === 'B' ? 150 : 0;
+    for (const k in TAFELN) {
+      const [, dx, dy, sx, sy, ...mitte] = track(TAFELN[k], t);
+      LAND.tafeln[k].userData.lage(dx, dy, 1 + sx / 100, 1 + sy / 100, mitte);
+    }
+    LAND.eigen.userData.strich(
+      0,
+      name === 'B' ? { periode: 12.2, start: -7.45, lang: 3.1 } : { periode: 10.98, start: 11.6, lang: name === 'D' ? 2.9 : 0 },
+    );
+    LAND.gegen.userData.strich(1, name === 'B2' ? { start: 26.41, lang: 3.04 } : { start: -11.1, lang: 2.6 });
+    LAND.gegen.userData.strich(2, name === 'B2' ? { start: 15.15, lang: 2.9 } : { start: -10.8, lang: 2.4 });
+    LAND.eigen.userData.kornAb.value =
+      name === 'B2'
+        ? lerp(1006, 1026, ss(4.05, 4.4, t))
+        : name === 'D'
+          ? track(KORN_D, t)[1]
+          : lerp(935, 1004, ss(1.42, 1.62, t)) + 24 * ss(2.2, 2.9, t);
+    LAND.wiese.userData.weit.set(...(name === 'B2' ? [300, 600] : [38, 100]));
+    LAND.wiese.userData.rand.set(...(name === 'B2' ? [800, 900] : [60, 74]));
+    LAND.gras.forEach((g) => {
+      g.visible = name !== 'B2';
+    });
+    LAND.pfosten.visible = name === 'D' || (name === 'B' && t > 1.57);
+    LAND.tafeln.vorfeld.visible = name === 'B' && t < 1.57;
+    LAND.masten.visible = LAND.tafeln.holzmast.visible = name !== 'B2';
+    LAND.pfosten.position.x = name === 'D' ? 7.1 : 0;
+    LAND.rain.visible = name === 'B2';
+    LAND.eigen.userData.kornKraft.value = 0.86 * { B: lerp(1.2, 1.15, ss(1.9, 2.5, t)), B2: 0.72, D: track(KORN_D, t)[2] }[name];
+    LAND.eigen.userData.unten.value = { B: -7 * ss(2.2, 2.8, t), B2: lerp(15, 20, ss(4.05, 4.4, t)), D: lerp(-4, 1, ss(7.8, 8.7, t)) }[name];
+    if (name === 'B2')
+      LAND.eigen.userData.kornAnlauf.set(
+        lerp(0.62, 0.36, ss(3.75, 4.3, t)) + 0.26 * ss(4.38, 4.58, t),
+        lerp(120, 240, ss(3.75, 4.3, t)) - 90 * ss(4.38, 4.58, t),
+      );
+    else if (name === 'D') LAND.eigen.userData.kornAnlauf.set(lerp(0.9, 0.55, ss(7.5, 8, t)), 100);
+    else LAND.eigen.userData.kornAnlauf.set(lerp(1, 0.7, ss(1.5, 1.75, t)), lerp(100, 140, ss(1.9, 2.5, t)));
+    LAND.eigen.userData.kornForm.set(...(name === 'B2' ? [0.98, 1.26] : name === 'D' ? [0.92, 0.92] : [1.05, 1.1]));
+    LAND.eigen.userData.aufhellung.set(
+      ...(name === 'B2'
+        ? [1, 1, 0.9].map((v) => v * lerp(15, 7, ss(4.05, 4.4, t)))
+        : [1, 1, 1].map((v) => v * (7 * ss(2.2, 2.8, t) - 5 * ss(2.7, 3.0, t)))),
+    );
+    if (name === 'D') LAND.eigen.userData.aufhellung.setScalar(3 + 4.5 * ss(7.8, 8.7, t));
+    LAND.eigen.userData.schraeg.set(...(name === 'B' ? [0.0155, -6, 0.035] : [0, 0, 0]));
+    LAND.decke.visible = name === 'B';
+    LAND.decke.userData.zeit.value = t;
+    if (name === 'B') track(STAUBDECKE, t).forEach((v, i) => i && (LAND.decke.userData.dichte[i - 1] = v));
+    LAND.decke.userData.kante.value = -1.7 - 1.1 * (1 - ss(1.65, 1.85, t));
+    LAND.quer.visible = name === 'D' && t > 9.4;
+    LAND.schall.userData.nah.value = { B: 0, B2: 1, D: 0.35 }[name];
+    LAND.wiese.userData.farben(...(name === 'B2' ? [0xc4e2a5, 0xb0d293, 0.2] : [0xc4e892, 0xb3dc80]));
+    // Randlinie: nur dicht vor der Kamera gelb, sonst ausgeblichen
+    LAND.eigen.userData.tonung(1, 0xf8f4d4, 0xf6f25e, name === 'D' ? 0.75 * ss(9.5, 9.85, t) : 1 - ss(1.86, 2.05, t));
+    LAND.staub.userData.staerke.value =
+      name === 'B'
+        ? track(
+            [
+              [1.7, 0],
+              [1.87, 0.55],
+              [2.0, 0.85],
+              [2.4, 0.82],
+              [2.8, 0.7],
+              [3.0, 0.55],
+              [3.2, 0.4],
+              [3.32, 0.36],
+            ],
+            t,
+          )[1]
+        : 0;
+    LAND.staub.visible = name === 'B';
+    LAND.staub.userData.zeit.value = t;
+    LAND.splitter.userData.zeige(name === 'B' || name === 'B2' ? t : -1, name === 'B' ? 1.5 : 5);
+    LAND.schall.position.x = name === 'B2' ? 100.8 : 0;
+    for (const n in LAND.spuren)
+      LAND.spuren[n].forEach((m) => {
+        m.visible = n === name;
+      });
+  }
+  // Dampfstrahl ueber dem Kuehler und Reste des Reifenstaubs nach dem Aufprall
+  function staubB2(t) {
+    const p = amWagen(suv, 2.58, 1.07, 0.035),
+      q = amWagen(suv, 2.62, 0.88, 0.0),
+      r = amWagen(suv, 2.5, 1.35, 0.06),
+      ort = (o) => {
+        const k = sitz.set(o[0], o[1], o[2]).project(cam);
+        return [360 + 360 * k.x, 640 - 640 * k.y];
+      },
+      a = ort(p),
+      b = ort(q),
+      c = ort(r),
+      d = ss(3.45, 4.0, t),
+      w = ss(4.05, 4.4, t);
+    qualm.zeige(cam, punkttiefe(cam, sitz.set(p[0], p[1], p[2])) - 0.35, t, [
+      {
+        // Faecher: am Zeichen schmal, an der Haubenkante breit
+        a: [a[0] - 9 * w, a[1] + 10, lerp(46, 82, w)],
+        b: [b[0] - 7 * w, b[1] - 6, lerp(24, 28, w)],
+        k: lerp(0.4, 0.43, w) * d,
+        riss: 0.3,
+        mass: 30,
+        zug: -30,
+        lang: 0.5,
+        kern: 0.05,
+        straehnen: 0.35,
+        farbe: '#b6b9cf',
+      },
+      {
+        a: [a[0], a[1], 26],
+        b: [c[0], c[1], 60],
+        k: 0.22 * d,
+        riss: 0.6,
+        mass: 40,
+        zug: 40,
+        lang: 0.4,
+        kern: 0.05,
+        straehnen: 0.5,
+        farbe: '#f0eff4',
+      },
+    ]);
+    // Staub liegt hinter dem Hinterrad des roten Wagens, davor schwebt nur ein Hauch
+    schleier.zeige(cam, punkttiefe(cam, sitz.set(-1.6, 0.4, 0.9).applyMatrix4(red.matrixWorld)) + 0.35, t, [
+      schwade(STAUB_B2[0], t, { farbe: '#cfcdd0', mass: 90, zug: -30, lang: 0.4, riss: 0.5, kern: 0.2, straehnen: 0.4 }),
+      schwade(STAUB_B2[2], t, { farbe: '#d6d5da', mass: 80, zug: -20, lang: 0.5, riss: 0.5, kern: 0.1, straehnen: 0.4 }),
+    ]);
+    gischt.zeige(cam, 1.2, t, [schwade(STAUB_B2[1], t, { farbe: '#c9c7cc', mass: 70, zug: -40, lang: 0.4, riss: 0.6, kern: 0.2, straehnen: 0.5 })]);
+  }
+  // Lage des roten Wagens schon jetzt: Staubtiefen richten sich danach, sonst gaelte die des vorigen Bildes
+  function rotVorab(name, t) {
+    cam.updateMatrixWorld();
+    stelleRot(red, name, t, cam, attrappe);
+    red.updateMatrixWorld(true);
+  }
+  function hideAll(name) {
+    P.visible = door.visible = false;
+    qualm.weg();
+    schleier.weg();
+    gischt.weg();
+    strichD.forEach((m) => (m.visible = false));
+    suv.visible = red.visible = true;
+    blue.visible = kombi.visible = pritsche.visible = false;
+    [...fernB, ...fernD].forEach((f) => {
+      f[0].visible = false;
+    });
+    if (red.userData.flap) red.userData.flap.visible = true;
+  }
   function shot(name, t) {
-    if (name === 'A') { const br = ss(.26, .44, t), rel = ss(.62, .85, t), j = br * (1 - ss(.45, 1.0, t));
-      cam.position.set(Math.sin(t * 70) * .010 * j - .012 * br + .004 * t, Math.sin(t * 91) * .010 * j, .02 - .05 * br + .03 * rel); cam.rotation.set(0, 0, 0); cam.rotation.z = .03 * j; cam.fov = AF; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); IG.position.set(0, 0, 0);
-      const bg = I.children[0]; bg.position.set(0, 45, 0); bg.rotation.y = 2.2 + t * .02;
-      // Figur: alle Gelenke als Bildpunkte aus dem Original [t, Rumpf unten x,y, Neigung, Kopf x,y, Schulter, Ellbogen, Hand, Knie1, Fuss1, Huefte2, Knie2, Fuss2]
-      const q = track(iK, t), sc = .695, B = [q[1], q[2]], ln = q[3], Lq = local(B, sc, ln); const k = iDale.k / PX * sc; iDale.g.scale.setScalar(k); const p = UA(B[0], B[1], iDale.d); iDale.plane.position.y = 0; iDale.g.position.set(p[0], p[1] - (1500 - 1027.5) * PX * k, p[2]); iDale.g.rotation.y = 0; const hd = Lq(q[4], q[5]);
-      const f = t < .24 ? { eyes: 'half', mouth: 'pout', brow: .8, look: [.1, .2] } : t < .78 ? { eyes: 'closedflat', mouth: 'teeth', brow: .5, look: [.12, .3] } : { eyes: 'half', mouth: 'grin', brow: -.15, look: [.1, .25] };
-      iDale.pose({ px: 1, lean: ln, headTilt: -ln + lerp(-.16, .04, br) + .03 * rel, headX: hd[0], headY: hd[1] - (-167.5 - 178 * .8), armL0: Lq(q[6], q[7]), armL: [Lq(q[8], q[9]), Lq(q[10], q[11])], armR0: [90, -60], armR: [[60, -20], [50, 10]], legL0: Lq(B[0] + 2, B[1] - 14), legL: [Lq(q[12], q[13]), Lq(q[14], q[15])], legR0: Lq(q[16], q[17]), legR: [Lq(q[18], q[19]), Lq(q[20], q[21])], frontLeg: true, footDir: 1, legW: 24, backArm: 'R', elbow: true, sideBelt: true, face: f });
-      const press = br; IL.ped2.position.x = -.045 + .012 * press; IL.ped2.position.y = -.010 * press; const ck = track([[0, 178, 214, .10], [.15, 180, 208, .16], [.5, 212, 160, .95], [1.05, 280, 137, 1.15], [1.27, 288, 134, 1.2]], t); iCash.position.set(...UA(ck[1], ck[2], 1.7)); iCash.rotation.set(0, 0, ck[3] + Math.sin(t * 9) * .05); iCash.scale.setScalar(lerp(.55, 1, ss(.1, .5, t)));
-      const pk = track([[0, 68, 930, .13], [.15, 75, 960, .13], [.5, 62, 1090, .14], [.8, 205, 1195, .26], [1.0, 290, 1420, .34]], clamp(t, 0, 1)); iPh.position.set(...UA(pk[1], pk[2], 1.0)); iPh.rotation.set(0, 0, -pk[3]); iPh.visible = t < 1; const fo = 1 - ss(.1, .95, t); IL.front.position.y = .100 * fo; IL.front.scale.setScalar(1 + .10 * fo); IL.stack.position.x = -.105 * (1 - ss(.15, .8, t)) + .02; return [I, cam]; }
-    hideAll(); const X = xr(t); red.position.set(X, 0, LZ); suv.position.set(X - gap(t), 0, LZ + .05); red.rotation.z = suv.rotation.z = 0; suv.rotation.y = red.rotation.y = 0;
-    wall(lerp(xr(3.0) - 175, xr(3.0) - 82, ss(1.42, 1.72, t))); farCars(t, X); rollWheels(red, X * .5); rollWheels(suv, (X - gap(t)) * .5); dale.faceCam(cam); kid.faceCam(cam);
-    H.userData.dashes.forEach((d) => { d.position.x = name === 'D' ? -4.8 : name === 'B2' ? -6 : 0; }); if (name === 'B') { far.forEach((k) => { k.visible = k.position.x < X - 60; }); const k = track(KB, t); camYP(cam, k, X, LZ); cam.position.y += Math.sin(t * 60) * .006; const hit = ss(3.05, 3.12, t); red.rotation.z = -.030 * (1 - hit) + .02 * hit * (1 - ss(3.12, 3.32, t)); suv.rotation.z = -.035; if (red.userData.flap) red.userData.flap.visible = t > 3.06; K.focus(X - 6, 0, LZ);
-      for (let i = 0; i < 40; i++) { const age = ((t * 1.6 + i / 40 * 1.0) % 1), born = t - age / 1.6; if (born < 1.15) { smoke.set(i, 0, 0, 0, 1, 0); continue; } const bx = xr(born) - 1.5; const side = i % 2 ? 1 : -1; smoke.set(i, bx - age * 1.2, .25 + age * .75, LZ + side * .9 + Math.sin(i * 3.1) * .5, 1.0 + age * 3.2, .20 * (1 - age) * Math.min(1, age * 6) * (1 - .5 * ss(2.6, 3.2, t)), i); } if (t > 3.05) debris(t - 3.05, X - 2.5); dale.pose(DR({ eyes: 'half', mouth: 'grin', brow: .2, look: [.1, .2] })); kid.pose(DR(t < 2.3 ? { eyes: 'half', mouth: 'flat', look: [0, .8] } : { eyes: 'wide', open: .7, brow: -.9 })); dale.faceCam(cam); kid.faceCam(cam); return [S, cam]; }
-    if (name === 'B2') { const X2 = X + .55 * ss(3.32, 3.9, t); red.position.x = X2; const k = track(KB2, t); suv.position.x = X2 - lerp(5.0, 7.2, ss(3.33, 4.6, t)) - .9 * ss(3.33, 3.45, t); suv.position.z = LZ - .25 * ss(3.4, 4.6, t); camYP(cam, k, X2, LZ); wall(X2 + 90); const sh = Math.exp(-(t - 3.32) * 6) * .05; cam.position.y += Math.sin(t * 80) * sh; cam.position.z += Math.sin(t * 63) * sh; K.focus(X - 4, 0, LZ); red.rotation.z = .03 * Math.exp(-(t - 3.32) * 4) * Math.cos((t - 3.32) * 16); suv.rotation.z = -.04 * Math.exp(-(t - 3.32) * 4) * Math.cos((t - 3.32) * 15); debris(t - 3.05, X - 2.4); { far.forEach((k) => { k.visible = k === far[1]; }); const c1 = far[1], gx = 655 - (t - 4.3) * 260; cam.updateMatrixWorld(); const d = new V3(gx / 360 - 1, 1 - 205 / 640, .5).unproject(cam).sub(cam.position).normalize(); c1.position.copy(cam.position).addScaledVector(d, -cam.position.y / d.y); c1.position.y = 0; c1.visible = t > 3.95; }
-      for (let i = 0; i < 14; i++) { const a = (t * .55 + i / 14) % 1; smoke.set(i, suv.position.x + 2.35 - a * .3, 1.0 + a * 1.9, LZ + Math.sin(i * 2.4) * .55, .35 + a * .8, .12 * (1 - a) * Math.min(1, a * 5) * ss(3.4, 4.0, t), i); } kid.pose(DR({ eyes: 'wide', open: t < 3.75 ? .55 : .15, mouth: 'flat', brow: -1 })); dale.pose(DR({ eyes: 'half', mouth: 'grin' })); dale.faceCam(cam); kid.faceCam(cam); return [S, cam]; }
-    const XE = xr(99) + .55; red.position.x = XE; suv.position.x = XE - 5.25;
-    if (name === 'C') { suv.visible = false; P.visible = true; door.visible = true; door.rotation.y = -.95; const u = (t - 4.62) / 2.38; camYP(cam, [0, -9.93 + .10 * u, 1.37, -.44, -.036, -.252 - .010 * u, FOV, 0], XE, LZ); P.position.copy(cam.position); P.quaternion.copy(cam.quaternion); { const q = track([[4.62, 18, -26, 0, -38], [5.2, 18, -24, 0, -34], [5.6, 0, 0, 0, 0], [6.2, -50, 19, -23, 53], [6.6, -30, 39, -20, 80], [7.0, -30, 42, -20, 84]], t), L = P.userData.L, f = (m, x, y) => { const k = Math.tan(FOV * Math.PI / 360) * -m.position.z / 640; m.position.x = x * k; m.position.y = -y * k; }; f(L[1], q[1], q[2]); f(L[2], q[3], q[4]); } K.focus(XE, 0, LZ); gantry.position.x = XE + 85; far.forEach((k, i) => { k.position.x = XE + 200 - ((t * 24 + i * 41) % 230); }); follow.forEach((k, i) => { k.position.x = XE + 50 + i * 26 + t * 8; k.position.z = i % 2 ? 0 : lw; });
-      const c = ss(4.7, 5.35, t), li = ss(6.0, 6.4, t); const st = Math.sin((t - 6) * 9); fDale.g.visible = true; const cq = track([[4.62, 328, 520, .120], [5.2, 322, 524, .127], [5.6, 302, 526, .145], [6.2, 270, 545, .165], [6.6, 263, 546, .172], [7.0, 252, 552, .178]], t); fDale.put(cam, cq[1], cq[2], cq[3], 1027.5 + 416); fDale.pose({ lean: -.16 * (1 - c) + .10 * li * st, headTilt: -.15 + .1 * li, sweat: 0, armR: [[190, -40], [140, -170]], armL: li > .3 ? [[-170, 20], [-150, 130]] : [[-190, -40], [-140, -170]], legL: [[-60 - 20 * li, 300], [-70 - 30 * li * st, 455]], legR: [[70, 280 + 20 * st * li], [60 + 30 * li * st, 455 - 26 * li * Math.max(0, st)]], face: t < 5.9 ? { eyes: t < 5.2 ? 'half' : 'squint', mouth: 'sad' } : { eyes: 'squint', mouth: 'cry' } }); fDale.faceCam(cam); return [S, cam]; }
+    if (name === 'A') {
+      const br = ss(0.26, 0.44, t),
+        rel = ss(0.62, 0.85, t),
+        j = br * (1 - ss(0.45, 1.0, t));
+      cam.position.set(Math.sin(t * 70) * 0.01 * j - 0.012 * br + 0.004 * t, Math.sin(t * 91) * 0.01 * j, 0.02 - 0.05 * br + 0.03 * rel);
+      cam.rotation.set(0, 0, 0);
+      cam.rotation.z = 0.03 * j;
+      cam.fov = AF;
+      cam.updateProjectionMatrix();
+      cam.updateMatrixWorld();
+      DA.zeit(t);
+      return [I, cam];
+    }
+    hideAll(name);
+    const X = xr(t);
+    red.position.set(X, 0, LZ);
+    red.rotation.z = 0;
+    red.rotation.y = 0;
+    rollWheels(red, X * 0.5);
+    if (name === 'B') {
+      const k = track(KB, t);
+      camYP(cam, k, X, LZ);
+      cam.position.y += Math.sin(t * 60) * 0.006;
+      const hit = ss(3.05, 3.12, t);
+      red.rotation.z = -0.03 * (1 - hit) + 0.02 * hit * (1 - ss(3.12, 3.32, t));
+      suv.userData.zustand(t < 3.07 ? 'B' : 'B2');
+      // Reihenfolge in die Tiefe: Leitwand, weisser Wagen, Qualm, rotes Auto
+      rotVorab(name, t);
+      const heck = Math.max(...[-0.9, 0.9].map((z) => punkttiefe(cam, sitz.set(-2.5, 0.5, z).applyMatrix4(red.matrixWorld)))) + 0.2;
+      stelle(suv, cam, bahn(SUV_B, t), heck + 7);
+      suv.userData.dunst(
+        '#a5a3a4',
+        track(
+          [
+            [1.4, 0.95],
+            [2.5, 0.93],
+            [2.9, 0.84],
+            [3.1, 0.72],
+            [3.32, 0.66],
+          ],
+          t,
+        )[1],
+        0.6,
+        1.06,
+        0.06,
+        0.85,
+      );
+      suv.userData.hell(1.06);
+      suv.userData.lage(
+        'staub',
+        track(
+          [
+            [1.6, 0.16],
+            [2.1, 0.12],
+            [2.45, 0],
+            [2.95, 0.02],
+            [3.1, 0.15],
+            [3.2, 0.32],
+            [3.3, 0.45],
+          ],
+          t,
+        )[1],
+      );
+      suv.userData.schatten.material.uniforms.k.value = lerp(0.12, 0.42, ss(2.5, 3.0, t));
+      fernZug(fernB, cam, t, bahn(SUV_B, t), 170);
+      if (red.userData.flap) red.userData.flap.visible = t > 3.06;
+      K.focus(X - 6, 0, LZ);
+      // Reifenqualm: lange zerrissene Schwade zum Hinterrad des roten Wagens, dazu Staub vor der Schuerze
+      const v = 0.6 * (1 - ss(1.9, 2.45, t)),
+        r = lerp(0.62, 0.26, ss(1.75, 2.5, t)),
+        zug = {
+          farbe: '#dfdedd',
+          mass: lerp(34, 60, ss(1.6, 2.4, t)),
+          zug: -60,
+          lang: 0.4,
+          riss: r,
+          kern: 0.62,
+          straehnen: 0.35 * (1 - ss(2.6, 3.1, t)),
+        };
+      const da = ss(1.47, 1.8, t);
+      // hinter dem weissen Wagen die ganze Schwade, davor ein heller Schleier und Staub an den Raedern
+      qualm.zeige(cam, heck + 12, t, [schwade(QUALM_B, t, zug, da)]);
+      schleier.zeige(cam, heck + 3.4, t, [
+        schwade(HELL_B, t, { farbe: '#f3f2f3', mass: 60, zug: -30, lang: 0.6, riss: 0.5, kern: -0.2, straehnen: 0.35 }),
+        schwade(UNTER_B, t, { farbe: '#a4a2a8', mass: 40, zug: -10, lang: 0.4, riss: 0.3, kern: 0.5, straehnen: 0.15 }),
+        schwade(WOLKE_B, t, { farbe: '#e4e3e1', mass: 22, zug: -40, riss: 0.8, kern: 0.3, straehnen: 0.5 }, lerp(0.45, 1.2, v) * da),
+      ]);
+      hintergrund('B', t);
+      return [S, cam];
+    }
+    if (name === 'B2') {
+      const X2 = X + 0.55 * ss(3.32, 3.9, t);
+      red.position.x = X2;
+      const k = track(KB2, t);
+      camYP(cam, k, X2, LZ);
+      const sh = Math.exp(-(t - 3.32) * 6) * 0.05;
+      cam.position.y += Math.sin(t * 80) * sh;
+      cam.position.z += Math.sin(t * 63) * sh;
+      K.focus(X - 4, 0, LZ);
+      red.rotation.z = 0.03 * Math.exp(-(t - 3.32) * 4) * Math.cos((t - 3.32) * 16);
+      suv.userData.zustand('B2');
+      stelle(suv, cam, bahn(SUV_B2, t));
+      suv.userData.lage('staub', 0.3 * (1 - ss(3.4, 3.95, t)));
+      suv.userData.dunst('#97989d', bahn(SUVDUNST_B2, t)[0], 0.35, 1.0, 0, 0.3);
+      suv.userData.hell(1);
+      suv.userData.schatten.material.uniforms.k.value = bahn(SUVDUNST_B2, t)[1];
+      nahverkehr.forEach(([k, b]) => {
+        k.visible = t >= b[0][0];
+        if (k.visible) stelle(k, cam, bahn(b, t), k === kombi ? 42 : 30);
+      });
+      rotVorab(name, t);
+      staubB2(t);
+      hintergrund('B2', t);
+      return [S, cam];
+    }
+    const XE = xr(99) + 0.55;
+    red.position.x = XE;
+    if (name === 'C') {
+      suv.visible = false;
+      P.visible = true;
+      door.visible = true;
+      door.rotation.y = -0.95;
+      const u = (t - 4.62) / 2.38;
+      camYP(cam, [0, -9.93 + 0.1 * u, 1.37, -0.44, -0.036, -0.252 - 0.01 * u, FOV, 0], XE, LZ);
+      P.position.copy(cam.position);
+      P.quaternion.copy(cam.quaternion);
+      CO.cockMove(P.userData.L, t);
+      // Staub zieht rechts neben dem roten Wagen vorbei, anfangs liegt er auch noch vor dessen Heck
+      schleier.zeige(cam, 3.6, t, [
+        schwade(STAUB_C, t, { farbe: '#e4e3e8', mass: 90, zug: -14, lang: 0.4, riss: 0.4, kern: 0.35, straehnen: 0.4 }),
+        schwade(BAUMDUNST_C, t, { farbe: '#dfe4e6', mass: 80, zug: -14, lang: 0.4, riss: 0.4, kern: 0.2, straehnen: 0.4 }),
+        schwade(HECKDUNST_C, t, { farbe: '#bdbcc4', mass: 60, zug: -20, lang: 0.4, riss: 0.35, kern: 0.35, straehnen: 0.3 }),
+      ]);
+      K.focus(XE, 0, LZ);
+      BAHN.verkehr.zeige(t);
+      hintergrund('C', t);
+      return [S, cam];
+    }
     // D
-    const k = track(KD, t); camYP(cam, k, XE, LZ); wall(XE - lerp(95, 50, ss(7.8, 9.9, t))); K.focus(XE - 4, 0, LZ + 1); { const m = track([[7.0, -11.8, -.05, .43], [7.6, -11.75, -.07, .43], [8.4, -10.2, -1.15, .10], [9.9, -8.77, -1.05, -.21], [10.6, -8.77, -1.05, -.21]], t); suv.position.set(XE + m[1], 0, LZ + m[2]); suv.rotation.y = m[3]; } farCars(t, XE, 30); gantry.position.x = -900;
-    const bl = 1 - Math.pow(1 - clamp((t - 9.14) / .62), 3); blue.visible = t > 9.14; blue.rotation.y = .5 * (1 - bl) - .07 * bl; blue.position.set(XE - 6.85 - 5.5 * (1 - bl), 0, LZ + 2.06 + 4.6 * (1 - bl)); blue.rotation.z = -.03 * (1 - bl) * ss(0, .3, bl); rollWheels(blue, blue.position.x); mad.pose(DR({ eyes: 'half', mouth: 'sad', brow: 1.6 })); mad.faceCam(cam);
-    for (let i = 0; i < 16; i++) { const a = (t * .35 + i / 16) % 1; smoke.set(i, suv.position.x + 2.2 - a * .4, 1.1 + a * 3.4, LZ + .1 + Math.sin(i * 2.4) * .4 + a * .5, .6 + a * 1.7, .20 * (1 - a) * Math.min(1, a * 5) * (1 - .8 * ss(8, 9.4, t)), i); } far.forEach((k) => { k.visible = k.position.x < XE - 55; });
-    fDale.g.visible = fKid.g.visible = true; kid.g.visible = false; const talk = (s) => .25 + .55 * Math.abs(Math.sin(t * s));
-    const zo = ss(9.0, 9.8, t), dx = XE - lerp(1.60, 1.78, zo), dz = LZ + lerp(1.42, 1.38, zo); fDale.g.scale.setScalar(.80); fKid.g.scale.setScalar(.86);
-    const cry = { eyes: 'squint', mouth: 'cry' }, sly = { eyes: 'half', mouth: 'smirk', brow: -.4, look: [.35, 0] }; const slyT = (t > 7.45 && t < 7.8) || t > 9.8; const drop = ss(7.75, 8.6, t);
-    // Dale rutscht am Auto herunter
-    { const q = track(dK, t), sc = q[4], ln = q[5] + Math.sin(t * 8) * .012, B = [q[1], q[2]], Lq = local(B, sc, ln), hd = Lq(q[6], q[7]); fDale.pull = lerp(1, .80, drop); fDale.put(cam, q[1], q[3], sc, 1027.5 + (q[3] - q[2]) / sc, 610); const L = (i) => Lq(q[i], q[i + 1]);
-      fDale.pose({ px: 1, body: [110, 0], lean: ln, headTilt: -ln + lerp(.10, .16, drop) + Math.sin(t * 8) * .02, headX: hd[0], headY: hd[1] - (-167.5 - 178 * .8), sweat: -1, armL: [L(10), L(8)], armR: [L(14), L(12)], backArm: 'both', legL: [L(16), L(18)], legR: [L(20), L(22)], footDir: -1, legW: 24, face: slyT ? { ...sly, mouth: t < 8 ? 'grin' : 'smirk' } : cry }); fDale.faceCam(cam); }
-    // Kind: Haende am Kopf -> hebt Stossstange auf
-    const pick = ss(7.95, 8.2, t) * (1 - ss(8.3, 8.6, t)), hold = ss(8.2, 8.35, t); const kq = track(kK, t), kl = kq[4], kw = Math.sin(t * 6) * 8, kt = ss(7.24, 7.4, t); fKid.put(cam, kq[1], kq[2], kq[3], 860 + 167 + kl, 440);
-    fKid.pose({ body: [-60, 0], lean: -.05 + .24 * pick, headTilt: -.06 + .16 * pick + .03 * Math.sin(t * 5), headY: 26 * pick, hair: t > 7.4 && t < 7.8 ? 'kidside' : 'kid', sweat: t > 7.4 && t < 7.8 ? -1 : 1, armL: hold > .5 ? [[-160, 30], [-118 - 40 * ss(8.65, 9, t), lerp(62, -30, ss(8.65, 9, t))]] : t < 7.8 && t > 7.35 ? [[-185, -190], [-140, -330]] : [[-150, 60], [-120, 150]], armR: hold > .5 ? [[160, 30], [118 - 30 * ss(8.65, 9, t), lerp(62, -70, ss(8.65, 9, t))]] : t < 7.8 ? [[lerp(280, 185, kt), lerp(-110, -190, kt)], [lerp(476, 140, kt), lerp(-162, -330, kt)]] : [[150, 60], [170, 160]], legL: [[-62, 167 + kl * .5], [-95 + kw, 167 + kl]], legR: [[62, 167 + kl * .5], [78, 167 + kl]], prop: hold > .5 ? (c) => { c.save(); { const u = ss(8.65, 9.0, t); c.translate(-50 * u, lerp(62, -52, u)); c.rotate(.04 - .18 * u); } c.fillStyle = '#c3161d'; c.strokeStyle = '#24100f'; c.lineWidth = 12; c.beginPath(); c.moveTo(-165, -42); c.lineTo(168, -36); c.lineTo(166, 46); c.lineTo(-160, 52); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#6d0a12'; c.beginPath(); c.moveTo(-150, -12); c.lineTo(40, -8); c.lineTo(150, -26); c.lineTo(150, 10); c.lineTo(-150, 14); c.fill(); c.strokeStyle = '#ffd9cf'; c.lineWidth = 6; c.beginPath(); c.moveTo(-120, 34); c.lineTo(90, 28); c.moveTo(-140, -28); c.lineTo(120, -24); c.stroke(); c.fillStyle = '#24100f'; for (const x of [-118, 118]) { c.beginPath(); c.arc(x, 4, 21, 0, 7); c.fill(); } c.restore(); } : null, face: t < 7.35 ? { eyes: 'half', open: talk(11) * .6 + .1, brow: -.6, look: [.3, .1] } : t < 7.8 ? { eyes: 'dot', open: .7, brow: -.8, look: [-.7, -.3] } : t < 8.2 ? { eyes: 'half', open: .35, brow: -.7, look: [.3, .4] } : t < 9.25 ? { eyes: 'wide', mouth: 'flat', open: .1, brow: -.9, look: [.3, .5] } : { eyes: 'wide', mouth: 'teeth', brow: -1, look: [.5, .3] } }); fKid.faceCam(cam); if (hold <= .5) { box.visible = true; box.position.set(XE - 2.42, .06, LZ + 1.86); box.scale.setScalar(.34); box.rotation.set(.3, .4, .15 + pick * .5); }
-    return [S, cam]; }
-  function debris(a, x) { shards.forEach((s, i) => { const [vx, vy, vz, r] = s.userData.v; const tf = (vy + Math.sqrt(vy * vy + 2 * 9.8 * .55)) / 9.8, q = Math.min(a, tf); s.visible = true; s.position.set(x - .1 + vx * q * 1.1, Math.max(.03, .55 + vy * q - 4.9 * q * q), LZ + .7 + vz * q * .8); s.rotation.set(r + q * 9, r * 2 + q * 7, a > tf ? 0 : q * 11); if (a > tf) s.rotation.x = s.rotation.z = 0; }); }
-  const FX = [[4.62, .16], [7.0, .0]];
-  return { duration: 10.1667, look: K.M.look,
+    const k = track(KD, t);
+    camYP(cam, k, XE, LZ);
+    K.focus(XE - 4, 0, LZ + 1);
+    suv.userData.zustand('D');
+    stelle(suv, cam, bahn(SUV_D, t));
+    suv.userData.dunst('#ffffff', 0);
+    suv.userData.hell(1);
+    suv.userData.schatten.material.uniforms.k.value = 1;
+    blue.visible = t > 9.09;
+    if (blue.visible) stelle(blue, cam, bahn(BLAU_D, t));
+    blue.userData.zustand(t < 9.517 ? 'D1' : 'D');
+    // von vorn schauen die Raeder kaum unter der Schuerze hervor
+    for (const w of blue.userData.wheels) w.position.y = blue.userData.D.radV[1] + (t < 9.517 ? 0 : 0.085);
+    // Schatten kippt mit dem Bildwechsel um 9,5 s; kurz davor zieht er sich schon zusammen
+    blue.userData.schatten.material.uniforms.wahl.value = t < 9.55 ? 0 : 1;
+    blue.userData.schatten.scale.x = t < 9.55 ? lerp(1, 0.9, ss(9.47, 9.533, t)) : 1;
+    // Durchsicht der Scheibe wandert mit dem Blick: drei Zeichnungen, weich ueberblendet
+    suv.userData.lage('mitte', ss(7.7, 8.05, t));
+    suv.userData.lage('dampf', 0.75 * ss(8.0, 8.8, t));
+    suv.userData.lage('spaet', ss(9.36, 9.58, t));
+    fernZug(fernD, cam, t, bahn(SUV_D, t), 19);
+    // Dampf ueber dem weissen Wagen: aufrechte, weiche Saeule
+    qualm.zeige(cam, 24, t, [schwade(DAMPF_D, t, { farbe: '#d6ecff', mass: 95, zug: 25, lang: 0.35, riss: 0.45, kern: -0.6, straehnen: 0.3 }, 1.1)]);
+    hintergrund('D', t);
+    strichD.forEach((m) => {
+      m.visible = t > 9.09;
+      if (m.visible) m.userData.lege(cam, LAND.quer);
+    });
+    return [S, cam];
+  }
+  return {
+    duration: 10.1667,
+    look: K.M.look,
     // liefert [ [szene,kamera,deckkraft], ... ] ; Ueberblendung B2 -> C
-    frames(t) { if (t < SH.A[1]) return [['A', 1]]; if (t < SH.B[1]) return [['B', 1]]; if (t < 4.55) return [['B2', 1]]; if (t < 4.78) return [['B2', 1], ['C', ss(4.55, 4.78, t)]]; if (t < SH.C[1]) return [['C', 1]]; return [['D', 1]]; }, shot };
+    frames(t) {
+      if (t < SH.A) return [['A', 1]];
+      if (t < SH.B) return [['B', 1]];
+      if (t < SH.B2) return [['B2', 1]];
+      if (t < 4.98)
+        return [
+          ['B2', 1],
+          ['C', clamp(track(BLENDE, t)[1])],
+        ];
+      if (t < SH.C) return [['C', 1]];
+      return [['D', 1]];
+    },
+    // Reihenfolge ist wichtig: Kamera + Wagen, dann das rote Auto an seiner gemessenen Lage, dann die Figuren davor
+    shot(name, t) {
+      const r = shot(name, t);
+      stelleRot(red, name, t, cam, attrappe);
+      figuren(name, t);
+      return r;
+    },
+  };
 }
