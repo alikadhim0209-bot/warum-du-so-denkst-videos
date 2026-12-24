@@ -4,11 +4,11 @@ from alle import *
 alle.F.clear()
 
 @figur
-def albers():      # Lehrerin: warmherzig, rundlich, graublonder Dutt, gruene Strickjacke, Kette
+def albers():      # Lehrerin: warmherzig, rundlich, graublonder Dutt, senfgelber Pullover
     f = Figur(dict(name='Frau Albers', makro=dict(gender=0, age=.74, muscle=.38, weight=.60, height=.42), form={**GROSS, 'head/head-round': .8, 'nose/nose-point-up': .4, 'nose/nose-volume-incr': .4, 'lr:cheek/cheek-volume-incr': .5, 'chin/chin-height-decr': .4, 'mouth/mouth-scale-horiz-incr': .9}, strecken=dict(Neck=1.1), farben=dict(haut='#ecd0bc', lippe='#b8505a', wange='#e09a8c', ringstark=.3, ring='#a88088'), mimikstaerke=dict(grinsen=1.2)))
     f.striche_gesicht(falten=2, stirn=1, ringe=1, wimpern=3, brauen=.045, braue='#8f7a5e').augen(rp=.12, ri=.38, iris='#4d86a8').mund(zahn='#f4eedf')
     f.haar(dict(pony=36, seite=-8, hinten=-34, farbe='#c9b184', dicke=.13, wild=.45, reihen=2, stirn=42, scheitel=16)); dutt(f, '#c9b184', .70, 56); brille(f, '#7a2f3c')
-    f.kleid('toigo_wool_pants', ['#4a4450']).kleid('toigo_flats', ['#5a2f36']).kleid('toigo_fisherman_sweater', ['#3f7f6a'], lift=.12, falten=.04); return kragenring(f, '#f0e6cf', .30, 0, .44, .62)
+    f.kleid('toigo_wool_pants', ['#4a4450']).kleid('toigo_flats', ['#5a2f36']).kleid('toigo_fisherman_sweater', ['#b8742c'], lift=.12, falten=.04); return kragenring(f, '#f0e6cf', .30, 0, .44, .62)
 
 @figur
 def falscher():    # der Mann: gross, glatt, dunkles zurueckgekaemmtes Haar, Dreitagebart, Lederjacke
@@ -22,7 +22,7 @@ def vater():       # Mias echter Vater: schmal, rotblond, Vollbart, sanft, Stric
     f = Figur(dict(name='Mias Vater', makro=dict(gender=1, age=.55, muscle=.4, weight=.36, height=.58), form={**GROSS, 'head/head-oval': .8, 'nose/nose-scale-vert-incr': .4, 'nose/nose-point-up': .3, 'lr:ears/ear-wing-incr': .5}, farben=dict(haut='#efcfb8', lippe='#b56a60', wange='#dc9480', ringstark=.7, ring='#96666e')))
     sommersprossen(f); f.striche_gesicht(falten=1, ringe=2, stirn=1, brauen=.065, braue='#8a4a22', form='angst').augen(rp=.12, ri=.36, iris='#4f86b0').mund()
     f.haar(dict(pony=22, seite=-10, hinten=-40, farbe='#b5622c', wild=1.3, dicke=.13, breite=18)); f.kleid('toigo_wool_pants', ['#3a4458']).kleid('shoes05', ['#cfc8ba', '#7a7f88'])
-    return kragenring(f.kleid('toigo_fisherman_sweater', ['#d8c9a4'], lift=.12, falten=.05), '#d8c9a4', .26, 0, .42, .56)
+    return f.kleid('toigo_fisherman_sweater', ['#5f8fb0'], lift=.12, falten=.05)
 
 @figur
 def beamtin():     # Kommissarin: dunkle Haut, kurzes schwarzes Haar, dunkelblauer Anzug, Marke
