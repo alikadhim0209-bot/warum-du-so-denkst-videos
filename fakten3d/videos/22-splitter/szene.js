@@ -7,7 +7,7 @@ import * as M from './mikro.js';
 import {hookText} from './hooktext.js';
 
 // ================= Figuren
-const FRAU={gesicht:55,haar:'langpony',barfuss:true,teile:[{schnitt:'shorts',farbe:'#3f6a86'},{schnitt:'hemdkurz',farbe:'#e9b33c',muster:'streifen',farbe2:'#f6e3b4',rein:true}]};
+const FRAU={gesicht:55,haar:'langpony',barfuss:true,teile:[{schnitt:'shorts',farbe:'#3f6a86'},{schnitt:'polo',dick:.007,farbe:'#e9b33c',muster:'streifen',farbe2:'#f6e3b4',rein:true}]};
 const BAUER={gesicht:32,teile:['schnuerstiefel',{schnitt:'hemdkurz',farbe:'#8c5a48',muster:'vichy',farbe2:'#eadfcf'},{schnitt:'latzhose',farbe:'#4d5f74'}]};
 const handHaut=m=>['haut','hand_l','hand_r'].map(n=>m.teile[n]?.material).filter(Boolean);
 // Fuß frei in den Raum legen: Knöchel, Zehenrichtung, Sohlenrichtung, Knierichtung (Weltmaß)
