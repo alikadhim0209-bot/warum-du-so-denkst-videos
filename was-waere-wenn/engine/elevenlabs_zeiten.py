@@ -38,8 +38,9 @@ def hoeren(key):
     c = H + '/' + key + '.json'; f = os.path.join(SRC, key + '.mp3')
     if not os.path.exists(c) or os.path.getmtime(c) < os.path.getmtime(f):
         if MODEL is None:
-            from faster_whisper import WhisperModel; MODEL = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4)
-        s, _ = MODEL.transcribe(f, language='de', word_timestamps=True, beam_size=3, condition_on_previous_text=False)
+            from faster_whisper import WhisperModel; MODEL = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('KERNE', 4)))
+        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
+        s, _ = MODEL.transcribe(a, language='de', word_timestamps=True, beam_size=3, condition_on_previous_text=False)
         json.dump([[w.word.strip(), round(w.start, 3), round(w.end, 3)] for q in s for w in q.words], open(c, 'w'), ensure_ascii=False)
     return json.load(open(c))
 
@@ -75,6 +76,8 @@ def stuecke(x, luecke=16):
 L = parse(); G = {}
 for l in L: G.setdefault('N_' + l['ch'] if l['sp'] == 'N' else l['sp'], []).append(l)
 AUD, warn = {}, []
+if os.environ.get('NUR'):  # nur abhoeren, Teil i von n: NUR=0/2
+    i, n = map(int, os.environ['NUR'].split('/')); [hoeren(k) for k in sorted(G)[i::n]]; sys.exit()
 for key, Z in G.items():
     x = load(os.path.join(SRC, key + '.mp3')); W = hoeren(key); st = stuecke(x)
     S = [(i, w) for i, l in enumerate(Z) for w in l['text'].split()]
