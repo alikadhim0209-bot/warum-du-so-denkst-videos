@@ -19,10 +19,11 @@ module.exports = (S, L) => {
   const mama = (k, o = {}) => { const r = O.mama(k, { welt: vor(k, 2.6, .05), dreh: 38, sp: { hat: 'helmet', hatC: '#ffa02e' }, emo: 'neutral', arms: { L: [.55, -.12, 'grip', 0, 'front', undefined, .5], R: [.2, .5, 'grip', 0, 'front'] }, hold: { L: { p: 'ob_megafon', s: .8, x: 8, y: -26, under: false } }, ...o }); return r; };
   S([4, 'Hinter'], 'arzt_b', { fahrt: 'arzt_buero' }, k => { k.weg([0, .6, 'lin']); mama(k, { welt: vor(k, 3.2, .1, .3), arms: { L: [.4, .6, 'grip', 0, 'front'], R: [.2, .5, 'grip', 0, 'front'] } }); });
   S([4, 'So'], 'arzt_b', { fahrt: 'arzt_buero' }, k => { k.weg(.7); k.schaerfe(3, 4); mama(k, { welt: vor(k, 2.4, .05, .7), dreh: 8, emo: 'proud', noblink: true, arms: { L: [.4, .6, 'grip', 0, 'front'], R: [.4, -.05, 'pointup', 0, 'front'] }, hold: {} }); });
-  S(5, 'arzt_b', { fahrt: 'arzt_buero' }, k => { k.weg(.4); mama(k); k.sfx('squeak', 0, .3); });
-  const alleJa = (k, o = {}) => { [['patient', -1.95, 4.0], ['obst', -1.05, 4.4], ['chor3', .95, 4.3], ['wirtin', 1.95, 4.0], ...(o.nur ? [] : [['saenger', 1.45, 3.4], ['chor2', -1.5, 3.4]])].forEach(([n, x, d], i) => O.fig(k, n, { welt: vor(k, d, x, .5), dreh: -x * 10, emo: 'smile', talk: k.t < .7 ? .4 + .4 * O.S_(k.t * 18 + i) : 0 })); };
+  const RUF = { arms: { L: [.2, .5, 'relax', 0, 'front'], R: [.42, -.3, 'grip', 0, 'front', undefined, .5] }, hold: { R: { p: 'ob_megafon', s: .8, x: 8, y: -26, under: false } } };
+  S(5, 'arzt_b', { fahrt: 'arzt_buero' }, k => { k.weg(.4); mama(k, RUF); k.sfx('squeak', 0, .3); });
+  const alleJa = (k, o = {}) => { [['patient', -1.95, 4.0], ['obst', -.78, 3.75], ['chor3', .95, 4.3], ['wirtin', 1.95, 4.0], ...(o.nur ? [] : [['saenger', 1.45, 3.4], ['chor2', -1.5, 3.4]])].forEach(([n, x, d], i) => O.fig(k, n, { welt: vor(k, d, x, .5), dreh: -x * 10, emo: 'smile', talk: k.t < .7 ? .4 + .4 * O.S_(k.t * 18 + i) : 0 })); };
   S(6, 'flur_a', DUNKEL, k => { k.weg(.6); alleJa(k); O.du(k, { welt: vor(k, 3.0, .05, .5), dreh: 0, emo: 'deadpan', talk: k.t < .6 ? .5 : 0 }); });
-  S(7, 'arzt_b', { fahrt: 'arzt_buero' }, k => { k.weg([.4, .8, 'lin']); k.schaerfe(3, 4); mama(k, { welt: vor(k, 2.25, .05), emo: 'worried', noblink: true }); });
+  S(7, 'arzt_b', { fahrt: 'arzt_buero' }, k => { k.weg([.4, .8, 'lin']); k.schaerfe(3, 4); mama(k, { ...RUF, welt: vor(k, 2.25, .05), emo: 'worried', noblink: true }); });
   S(8, 'flur_a', DUNKEL, k => { k.weg([.5, .8, 'lin']); alleJa(k); O.du(k, { welt: vor(k, 2.9, .05, .5), dreh: 0, emo: [[0, 'deadpan'], [.9, 'worried']], noblink: true, talk: 0, look: [[.7, 0, 0], [1.0, -.8, .1], [1.5, .8, .1]], kopf: [[.7, 0], [1.05, -35, 'io'], [1.35, -35], [1.75, 35, 'io']] }); });
   // 9 Haken
   S(9, 'arzt_b', { fahrt: 'arzt_buero' }, k => { const h = k.w('Haken') - .2; k.weg(.5); k.schaerfe(.5, 7); k.prop('dri_liste', { at: [960, 540, 400], s: .92, rot: -2, u: k.p01(h, h + .55) }); k.sfx('paper', .05, .4); k.sfx('swish', h, .7); });
