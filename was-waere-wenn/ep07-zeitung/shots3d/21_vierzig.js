@@ -39,10 +39,11 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, F, finger
   const jule = (k, { welt = JW, ...o } = {}) => H.jule(k, welt, JB, { sp: LANG, noblink: true, arms: { L: JUH, R: RUHE }, ...o });
   // Jule bis zur Hoehe h (m) wirklich da, darueber noch der helle Umriss in genau derselben Haltung (REGIE 2.6, von unten nach oben)
   const EINH = T.unitsTall(H.mass('jule14z').B) / cast.jule14z.h;
+  const weg = (c, form, f) => { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = f; c.beginPath(); form(c); c.fill('evenodd'); c.restore(); }; // wegradieren statt clip: sonst bleiben Haarlinien an der Kante
   const werdend = (k, h) => { const u = h * EINH; if (h < 1.7) { const r = jule(k, { alpha: .55, schatten: 0, weich: 4, extra: { pflaster: 0 }, front: c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = '#fff6df'; c.fillRect(-50, -50, 4000, 4000); c.restore(); } }), x = (r.handL[0] - r.x) / r.s, y = (r.handL[1] - r.y) / r.s;
-      jule(k, { schatten: 0, tiefe: -.02, behind: c => { c.beginPath(); c.rect(x - 52, y - 19, 160, 96); c.clip(); } }); } // die Hand war zuerst da
+      jule(k, { schatten: 0, tiefe: -.02, front: c => { weg(c, q => { q.rect(-3000, -3000, 6000, 6000); poly([[x - 90, y - 10], [x - 34, y - 27], [x + 4, y - 45], [x + 110, y - 45], [x + 110, y + 85], [x - 90, y + 85]])(q); }, '#000'); const g = c.createLinearGradient(x - 80, 0, x - 30, 0); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); weg(c, q => q.rect(-3000, -3000, 6000, 6000), g); } }); } // die Hand war zuerst da
     if (h > .005) { const p = k.p3(JW[0] + .03, JW[1] - .03, JW[2]); k.draw(c => { c.filter = `blur(${(.018 * p.ppm).toFixed(1)}px)`; c.fillStyle = `rgba(24,16,48,${.55 * clamp(h / .1)})`; c.beginPath(); c.ellipse(p.x - .02 * p.ppm, p.y - .045 * p.ppm, .2 * p.ppm, .045 * p.ppm, .06, 0, 7); c.fill(); c.filter = 'none'; }); } // Schatten dicht an den Sohlen
-    if (h > .005) jule(k, { emo: 'sleep', schatten: clamp(h / .1), breit: .2, tiefe: -.01, behind: c => { c.beginPath(); c.rect(-900, -u, 1800, u + 300); c.clip(); } }); };
+    if (h > .005) jule(k, { emo: 'sleep', schatten: clamp(h / .1), breit: .2, tiefe: -.01, front: c => weg(c, q => q.rect(-3000, -3000, 6000, 3000 - u), '#000') }); };
   // Nur ein Auge auf: ueber dem anderen liegt noch das Lid (Seite d in der Vorderansicht)
   const lid = d => function (c) { const w = R2.gesicht((this.dreh || 0) + (this.kopf || 0)), g = new R2.Wickel(c, R2.kugel(w, 150)), y = 2 + (this.pitch || 0) * 26; fl(g, ell(d * 54, y - 4, 43, 40), cast.jule14z.skin); line(g, [[d * 54 - 33, y - 2], [d * 54 - 16, y + 8], [d * 54, y + 11], [d * 54 + 16, y + 8], [d * 54 + 33, y - 2]], 9); };
 
@@ -78,17 +79,17 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, F, finger
   // 8 Sechs
   Z(8, 'TO.d_tot', k => { grund(k); du(k, { look: [0, .3] }); klappe(k); const t = k.w('Sechs'); H.schlag(k, 6, t, { ton: 0, dauer: .85 }); k.sfx('bell', t, .95); H.welle(k, t + .12, { klapp: 0 }); }, { weg: .3, mood: 'keine', cam: [[0, 860, 560, 1.12], [9, 860, 560, 1.12]] });
   // 8b Nachhall
-  Z(8, 'TO.d_tot', k => { grund(k); du(k, { look: [0, .3], noidle: true }); klappe(k); }, { off: 1.0, weg: .3, cam: [[0, 1040, 640, 1.2], [9, 1040, 640, 1.2]] });
+  Z(8, 'TO.d_tot', k => { grund(k); du(k, { look: [0, .3], noidle: true }); klappe(k); }, { off: 1.0, weg: .3, cam: [[0, 1034, 634, 1.17], [1.15, 1040, 640, 1.2, 'lin']] });
   // 9 Neben DUs Finger: noch eine Hand. Sie ist einfach da
   nah(9, [[0, 1120, 620, 1.5], [.45, 1120, 620, 1.5], [1.9, 900, 640, 1.42, 'io'], [9, 900, 640, 1.42]], { klappe: W0, du: 1, platt: 1, jule: 1 });
   // 9b Beide Haende unter einer Klappe
-  nah([9, 'Mit'], [[0, 960, 590, 1.02], [1.3, 960, 592, 1.05, 'io'], [9, 960, 592, 1.05]], { klappe: W0, du: 1, platt: 1, jule: 1 });
+  nah([9, 'Mit'], [[0, 960, 590, 1.02], [2.2, 960, 592, 1.055, 'lin']], { klappe: W0, du: 1, platt: 1, jule: 1 });
   // 10 Zwei Schuhe auf dem Fleck
   Z(10, 'TO.d_boden', k => { grund(k); const z = k.w('zwei'), s = k.w('Schuhe'), d = k.w('Darüber'); werdend(k, k.kf([[0, 0], [z - .1, 0], [s + .15, .17, 'io'], [d, .2, 'lin'], [k.d, .44, 'io']])); du(k, {}); klappe(k); }, { weg: .5, mood: 'ruhig', tint: null, cam: [[0, 1040, 645, 1.14], [1.8, 1060, 630, 1.2, 'lin'], [3.4, 1080, 450, 1.2, 'io']] });
   // 10b Tuerkise Jacke
   Z([10, 'türkise'], 'TO.d_nah', k => { grund(k); const j = k.w('Jacke'), d = k.w('Darüber'), h = k.w('Jule'); du(k, { crouch: .1, pitch: -.25, look: [0, .35] }); werdend(k, k.kf([[0, .46], [j + .35, .86, 'io'], [d, .88, 'lin'], [h, 1.75, 'io']])); klappe(k); }, { weg: .5, tint: null, cam: [[0, 860, 620, 1.2], [.9, 850, 600, 1.2], [1.9, 850, 470, 1.2, 'io']] });
   // 10c DU guckt sie an. Zum ersten Mal
-  Z([10, 'Jule'], 'TO.d_prof', k => { grund(k); du(k, { emo: 'neutral', kopf: k.kf([[0, -2], [.18, -2], [.6, 8, 'io']]), look: [[0, .1, .5], [.14, .1, .5], [.5, 0, 0]] }); jule(k, { welt: JW2, front: (c, i) => { i.aL.eb = 'vorn'; }, emo: 'sleep', sp: LANG2, arms: { L: JUH2, R: RUHE } }); klappe(k); }, { off: .32, weg: 0, tint: null, cam: [[0, 960, 510, 1.1], [9, 960, 510, 1.1]] });
+  Z([10, 'Jule'], 'TO.d_prof', k => { grund(k); du(k, { emo: 'neutral', kopf: k.kf([[0, -6], [.12, -6], [.45, 5, 'io']]), look: [[0, .1, .75], [.1, .1, .75], [.34, -.7, 0]] }); jule(k, { welt: JW2, front: (c, i) => { i.aL.eb = 'vorn'; }, emo: 'sleep', sp: LANG2, arms: { L: JUH2, R: RUHE } }); klappe(k); }, { off: .32, weg: 0, tint: null, cam: [[0, 960, 510, 1.1], [9, 960, 510, 1.1]] });
   // 11 Sie zieht den Kopf ein
   Z(11, 'TO.d_profr', k => { grund(k); const a = k.w('zieht'); jule(k, { emo: [[0, 'sleep'], [a + .1, 'v21_biss']], pitch: k.kf([[0, 0], [a, 0], [a + .4, .12, 'io']]), crouch: k.kf([[0, 0], [a, 0], [a + .4, .16, 'io']]), arms: [[0, { L: JUH, R: RUHE }], [a, { L: JUH, R: [.3, .5, 'fist', 0, 'front', undefined, .3] }]] }); du(k, { look: [0, 0] }); klappe(k); }, { weg: [.4, .6, 'lin'], tint: null, cam: [[0, 860, 500, 1.18], [9, 860, 500, 1.18]] });
   // 11b wartet
@@ -102,5 +103,5 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, F, finger
   // 13 Du haeltst ja die Klappe
   Z(13, 'TO.d_profr', k => { grund(k); jule(k, { emo: 'tired', pitch: -.3, look: [0, 0] }); du(k, { look: [0, 0] }); klappe(k); }, { weg: [.3, .5, 'lin'], tint: null, cam: [[0, 840, 490, 1.15], [9, 840, 490, 1.15]] });
   // 13b Halten
-  Z(13, 'TO.d_nah', k => { grund(k); du(k, { crouch: .1, pitch: -.25, look: [0, 0] }); jule(k, { emo: 'smile', look: [0, 0] }); klappe(k); }, { off: 1.6, weg: .5, tint: null, cam: [[0, 960, 540, 1], [9, 960, 540, 1]] });
+  Z(13, 'TO.d_nah', k => { grund(k); du(k, { crouch: .1, pitch: -.25, look: [0, 0] }); jule(k, { emo: 'smile', look: [0, 0], arms: { L: zum('jule14z', JW, JB, [.43, 4.53, .99], 'L', 'drei'), R: RUHE } }); klappe(k); }, { off: 1.6, weg: .5, tint: null, cam: [[0, 960, 540, 1], [9, 960, 540, 1]] });
 };
