@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Ansicht eines einzelnen Ortes (nur zum Pruefen): film/ort.js ruft window.zeig auf
+import * as M from '/maschine.js'; const q = new URLSearchParams(location.search), W = await import('/welten-' + q.get('film') + '.js'); const L = Object.values(W).find((x) => x && Object.values(x)[0]?.bau);
+const ma = new M.Maschine(document.getElementById('c'), { w: 1080, h: 1920, erhalten: true }), kam = new M.THREE.PerspectiveCamera(40, 1080 / 1920, .04, 260); ma.look(W.LOOK || {});
+const welten = {}, fig = {};
+window.zeig = async (ort, o) => { const w = welten[ort] ||= W.baueOrt(ort); for (const k in fig) fig[k].obj.visible = false;
+  if (o.fig) { const [n, x, z, ry, y = 0] = o.fig, f = fig[n] ||= await M.ladeFigur('/modelle/' + n + '.glb'); w.s.add(f.obj); f.obj.visible = true; f.obj.position.set(x, y, z); f.obj.rotation.y = ry; f.pose({ LeftArm: [0, 0, -68], RightArm: [0, 0, 68] }); }
+  if (o.js) new Function('w', o.js)(w); w.zeit(o.t || 0); kam.fov = o.fov || 40; kam.position.set(...o.p); kam.lookAt(...o.z); kam.updateProjectionMatrix(); const t0 = performance.now(); ma.zeichne(w.s, kam, 1); const u = document.getElementById('c').toDataURL('image/jpeg', .9); return [u.split(',')[1], Math.round(performance.now() - t0), ma.r.info.render.triangles]; };
+window.bereit = true;
+</script>
