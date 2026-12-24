@@ -107,7 +107,7 @@ module.exports = ({ P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tube, 
     // offene Hand auf Bauchhoehe zum Gegenueber (statt 'palm', das im Profil das Gesicht verdeckt)
     BITTE: { L: [.45, .42, 'palm', 0, 'front', undefined, .75], R: [.45, .42, 'palm', 0, 'front', undefined, .75] },
     // Krokodil unterm Arm (Option front fuer DU): O.unterm({ maul, kopf ... })
-    unterm: (o = {}) => (c, i) => { c.save(); const d = i.dreh || 0, m = Math.abs(d) > 95 ? -1 : 1; c.translate(i.neck[0] - 74 * m + S_(d * Math.PI / 180) * 30, i.neck[1] + 165); c.rotate((o.w === undefined ? -.12 : o.w) * m); c.scale(.92 * m * (o.flip ? -1 : 1), .92); P.draw(c, 'ob_kroko', { haengt: 1, ...o }, o.t || 0); c.restore();
+    unterm: (o = {}) => (c, i) => { c.save(); const d = i.dreh || 0, m = o.seite || (Math.abs(d) > 95 ? -1 : 1); c.translate(i.neck[0] - 74 * m + S_(d * Math.PI / 180) * 30, i.neck[1] + 165); c.rotate((o.w === undefined ? -.12 : o.w) * m); c.scale(.92 * m * (o.flip ? -1 : 1), .92); P.draw(c, 'ob_kroko', { haengt: 1, ...o }, o.t || 0); c.restore();
       // Arm noch einmal darueber: das Tier klemmt sichtbar darunter
       const a = m > 0 ? i.aL : i.aR; if (!a || o.arm === 0) return; const w = i.B.aw, f = o.aermel || '#1f9d8f'; tube(c, a.s, a.k, a.h, w, f); c.save(); c.translate(a.h[0], a.h[1]); c.rotate(a.ang); shape(c, rr(-6, -w * .54, 18, w * 1.08, 7), shade(f, -.12), { lw: 7, shW: 8 }); c.restore();
       require('../../engine/rig').hand(c, a.type, a.h[0] + Math.cos(a.ang) * 16, a.h[1] + Math.sin(a.ang) * 16, a.ang, -m, w / 54 * 1.02, o.haut || '#e9b48a'); },

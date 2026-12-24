@@ -22,7 +22,7 @@ module.exports = (S, L) => {
   S(5, K, { fahrt: 'obernicken_a_zoo' , tint: '#c9d6ff' }, k => { k.weg(.35); du(k, vor(k, 3.0, 0, .35), { dreh: 8, emo: 'neutral' }); k.fx('snow', {}); k.sfx('wind', 0, .4); });
   S([5, 'Jetzt'], K, { fahrt: 'obernicken_a_zoo' }, k => { k.weg(.35); du(k, vor(k, 3.0, 0, .35), { dreh: 8, noblink: true, kroko: { lid: .95 } }); k.prop('pigeon', { welt: vor(k, 3.0, 0, .35), hoch: 1.78, s: .55, schatten: 0, tiefe: -.05 }); k.sfx('chirp', .1, .5); });
   // 6 Termine
-  S(6, K, { fahrt: 'obernicken_a_gang' }, k => { k.weg([0, .7, 'lin']); const a = vor(k, 3.6, -.5, 0), b = vor(k, 3.6, -.9, .7); du(k, [[0, ...a], [k.d, ...b, 'lin']], { blick: 0, legs: 'walk', emo: 'tired' }); O.leute(k, 5, [-6, 4, 2.6, 6.5], () => ({ blick: -90, arms: 'wave' }), 5); O.glocke(k); });
+  S(6, K, { fahrt: 'obernicken_a_gang' }, k => { k.weg([0, .7, 'lin']); const a = vor(k, 3.6, -.5, 0), b = vor(k, 3.6, -.9, .7); du(k, [[0, ...a], [k.d, ...b, 'lin']], { blick: 0, legs: 'walk', emo: 'tired', kroko: { seite: 1 } }); O.leute(k, 5, [-6, 4, 2.6, 6.5], () => ({ blick: -90, arms: 'wave' }), 5); O.glocke(k); });
   S([6, 'Und'], K, { fahrt: 'obernicken_a_zoon' }, k => { k.weg([.5, .9, 'lin']); k.schaerfe(3, 5); du(k, vor(k, 2.3, -.2, .7), { dreh: 26, emo: 'tired', look: [.4, -.2] }); });
   S([6, 'In', 3], K, { fahrt: 'obernicken_a_zoo' }, k => { k.weg(.9); k.schaerfe(3, 6); du(k, vor(k, 1.75, .1, .9), { dreh: -6, noblink: true }); });
   // 7 Der Mann mit Hut

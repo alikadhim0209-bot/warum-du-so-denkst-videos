@@ -3,8 +3,10 @@ module.exports = (S, L) => {
   const O = require('./_ob')(L), { P } = L, K = 'obernicken_a', vor = O.vor, cl = O.cl;
   const PALM = { L: [.5, .2, 'palm', 0, 'front', undefined, .5], R: [.12, .85, 'relax'] };
   const F = n => ({ fahrt: 'obernicken_a_' + n });
-  const ohren = (y = 0) => c => { c.save(); c.translate(0, y - 6); P.draw(c, 'ob_ohren', {}, 0); c.restore(); };
-  const du = (k, o) => O.du(k, { emo: 'smile', overHead: ohren(), ...o });
+  // Gehoerschutz dreht mit dem Kopf (sp.gehoer); beim Aufsetzen schwebt er noch als Einzelteil
+  const R2 = require('../../engine/rig2'), GH = { c: '#ffa02e', c2: '#e8781c', band: '#3b3f55' };
+  const ohren = (y = 0) => c => { c.save(); c.translate(0, y); R2.gehoer(c, GH, -10, null); c.restore(); };
+  const du = (k, o) => O.du(k, { emo: 'smile', ...o, sp: { gehoer: GH, ...o.sp } });
   const REDE = [[0, .1], [.12, .8], [.26, .3], [.4, .9], [.55, .2], [.7, .75], [.85, .15], [1, .85], [1.15, .3], [1.3, .9], [1.45, .2], [1.6, .7], [1.8, .1], [2, .8], [2.2, .2], [2.4, .8], [2.6, .1]];
   const taub = (k, t0) => k.sfx('heart', t0 || .1, .15);
 

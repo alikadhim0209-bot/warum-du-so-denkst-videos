@@ -9,7 +9,8 @@ module.exports = (S, L) => {
   S([1, 'Sie'], F, f('tuer'), k => { k.weg([.2, .6, 'lin']); tuer(k, [[0, .0], [.35, 1.12, 'out'], [.6, .95], [.8, 1]]); O.renn(k, 'du14', [5.9, 7.7], [5.1, 6.1], .12, .6, { emo: 'surprised' }); k.sfx('door', .05, .9); k.sfx('creak', .3, .4); O.laeuten(k, .4, .5); });
   S([1, 'Ganz'], F, f('tuer'), k => { k.weg(.7); tuer(k, [[0, 1], [.5, .92], [1.4, 1]]); O.du(k, { welt: vor(k, 2.9, .62, .7), dreh: [[0, -60], [.8, -150]], emo: 'neutral', noblink: true }); O.laeuten(k, .3, .4); k.sfx('squeak', .5, .3); });
   S(2, F, f('tuer'), k => { k.weg(.9); tuer(k); CHORIN(k, { lean: 10, emo: 'worried', arms: O.BITTE }); O.du(k, { welt: vor(k, 2.5, -.85, .9), dreh: 150, noblink: true }); });
-  S(3, F, f('boden'), k => { const h = k.w('hörst'); k.weg([0, .5, 'lin']); k.schaerfe(3, 5); O.du(k, { welt: vor(k, 2.2, 0, .3), dreh: -14, emo: 'neutral', noblink: true, look: [[h, 0, 0], [h + .3, .7, 0]], arms: [[0, 'down'], [.6, { L: [.12, .9, 'relax'], R: [.32, -.5, 'point', 0, 'front'] }], [2.0, 'down']] }); O.laeuten(k, .4); });
+  S(3, F, f('boden'), k => { k.weg([0, .5, 'lin']); k.schaerfe(3, 5); O.du(k, { welt: vor(k, 2.2, 0, .3), dreh: -14, emo: 'neutral', noblink: true, arms: [[0, 'down'], [.6, { L: [.12, .9, 'relax'], R: [.32, -.5, 'point', 0, 'front'] }], [2.0, 'down']] }); O.laeuten(k, .4); });
+  S([3, 'Du', 2], F, f('tuer'), k => { k.weg(.5); k.cam([[0, 960, 560, 1.3], [k.d, 960, 555, 1.36, 'lin']]); tuer(k); CHORIN(k, { lean: 8, emo: 'sad', arms: O.BITTE, noblink: true }); O.laeuten(k, .4, .52); });
   S(4, F, f('tuer'), k => { k.weg(.5); tuer(k); CHORIN(k, { emo: 'sad' }); O.du(k, { welt: [[0, 5.0, 6.2], [k.d, 4.0, 5.2, 'lin']], blick: 225, legs: 'walk', arms: 'walk', emo: 'determined', noblink: true }); });
   // 5 Lotte haengt
   S(5, F, f('lotte'), k => { k.weg([0, .6, 'lin']); Z.oben(k); Z.lotte(k); O.du(k, { welt: vor(k, 2.9, .95, .2), dreh: 160, pitch: -.6, emo: 'worried' }); O.laeuten(k, .5); });
