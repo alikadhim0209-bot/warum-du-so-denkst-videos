@@ -8,7 +8,7 @@ if ANSICHT == 'a':
         fahrt('e4b_kindergarten', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **{'flicken': 4 if '--final' in sys.argv else 0, **k})
     F('k1', ((2.5, -3.35, 1.5), (-.45, .7, .85), 26), ((2.0, -3.45, 1.42), (-.5, .7, .85), 26))        # Totale schraeg, Fenster links, Kinder
     F('k2', ((.66, -2.0, .93), (.4, -.1, .93), 33), ((.36, -1.95, .9), (.38, -.1, .92), 33))            # Profil: Finger vor der Nase
-    F('k3', ((-.62, -1.2, 1.02), (.92, .08, 1.04), 28), ((-.4, -1.3, 1.0), (.92, .08, 1.04), 28))       # ueber DUs Schulter auf die Erzieherin
+    F('k3', ((-.8, -1.95, 1.08), (1.15, -.38, .98), 33), ((-.68, -2.0, 1.06), (1.22, -.4, .98), 33))       # ueber DUs Schulter auf die Erzieherin
     F('k4', ((1.2, -1.95, .92), (-.2, .3, .8), 29), ((.95, -1.6, .84), (-.2, .3, .78), 29))             # DU schaut in die Kamera, Fenster dahinter
     F('k5', ((.62, -1.95, .62), (-.42, .4, .66), 29), ((.5, -1.68, .56), (-.42, .4, .64), 29))          # tief, DU sitzt: Warten, Sohlen
     F('k6', ((-2.2, .55, 1.42), (-2.7, 2.7, 1.55), 30), ((-2.35, .85, 1.42), (-2.7, 2.7, 1.55), 30))    # Fenster nah
