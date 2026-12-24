@@ -21,7 +21,7 @@
 
 **Vor jedem neuen Film `FILMREGELN.md` lesen** (feste Regeln aus dem Feedback).
 
-Prüfen (jeweils `NODE_PATH=$(npm root -g) node film/<datei> <build-ordner>`, je rund 3 Sekunden, für andere Filme `FILM=zimmer13` davor): `pruefe.js` findet ruckartige Bewegungen und Hände im Kopf, `griffpruefe.js` findet Finger im Handy (Soll: 0 Bilder), `griff.js` berechnet den Griff neu.
+Prüfen (jeweils `NODE_PATH=$(npm root -g) node film/<datei> <build-ordner>`, je rund 3 Sekunden, für andere Filme `FILM=zimmer13` davor): `pruefe.js` findet ruckartige Bewegungen und Hände im Kopf, `griffpruefe.js` findet Finger im Handy (Soll: 0 Bilder), `griff.js` berechnet den Griff neu. `durchdringung.js <build> 4` prüft, ob Hände oder das Telefonkabel durch Kleidung, Körper, Möbel oder Türen gehen (gewollt sind nur der Griff in den Vorhang und an die Lampenkette).
 
 Eigene Musik und Effekte: als WAV (48 kHz, stereo) in einen Ordner legen und `KLAENGE=<ordner>` vor den Aufruf setzen; Namen und Einsatzstellen stehen in `film/ton.py`. Ohne Ordner wird die Musik künstlich erzeugt.
 
