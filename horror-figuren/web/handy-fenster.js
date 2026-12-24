@@ -1,7 +1,7 @@
 // Handy von Du: Gehaeuse (7,2 x 15,0 x 0,85 cm, Metallrahmen, Tasten, Kamerainsel) mit gezeichneter Anzeige.
 // const h = handyBauen(); welt.s.add(h); h.zeige('nachricht', {...}) zeichnet nur bei Aenderung neu. Ursprung = Mitte, +y oben, +z Bildschirmseite. h.licht beleuchtet Finger.
 import * as THREE from 'three'; import { mat } from '/maschine.js';
-const BR = 756, HO = 1596, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), SB = .0675, SH = .1425;
+export const BR = 756, HO = 1596, SB = .0675, SH = .1425; const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const rr = (b, h, r) => { const s = new THREE.Shape(), x = b / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
 export function handyBauen() {
   const g = new THREE.Group(), dazu = (geo, m, x = 0, y = 0, z = 0) => { const n = new THREE.Mesh(geo, m); n.position.set(x, y, z); n.castShadow = true; n.receiveShadow = true; g.add(n); return n; };
