@@ -33,7 +33,7 @@ for n in ('timo', 'frau', 'mann', 'notruf'):
 huelle = glatt(np.sqrt(filt(st.mean(1)**2, None, 12).clip(0)), 60); duck = 1 - .62*np.clip(huelle/.06, 0, 1)
 # ---- Raumton: Kuehlschrank und Neonroehre innen, Nachtluft und Rauschen auf dem Kamerabild
 rs = lambda lo, hi: filt(R.standard_normal(N), lo, hi)
-tk = a('KLACK', .55); stille = kurve([[0, 1], [a('T14', -.12), 1], [a('T14', -.05), .35], [a('M2'), .8], [e('T15'), .8], [e('T15', .15), .12], [tk + .1, .12], [tk + 1.2, .5], [schwarz, .5], [schwarz + .02, 0], [D, 0]])
+tk = a('KLACK', 1.45); stille = kurve([[0, 1], [a('T14', -.12), 1], [a('T14', -.05), .35], [a('M2'), .8], [e('T15'), .8], [e('T15', .15), .12], [tk + .1, .12], [tk + 1.2, .5], [schwarz, .5], [schwarz + .02, 0], [D, 0]])
 brumm = sum(np.sin(2*np.pi*f*T + f)*g for f, g in [(50, .30), (100, .42), (150, .10), (200, .16), (300, .07), (400, .04)])*(1 + .06*np.sin(2*np.pi*.7*T)) + rs(120, 700)*.35 + rs(3000, 7000)*.03
 nacht = rs(80, 420)*(.7 + .3*np.sin(2*np.pi*.13*T)) + rs(700, 2600)*.10; r_ = (brumm*.013*(1 - kamz) + (nacht*.020 + rs(2500, 7000)*.004 + np.sin(2*np.pi*100*T)*.003)*kamz)*stille
 r = np.stack([r_, np.roll(r_, 620)], 1); fx = np.zeros((N, 2))
@@ -67,8 +67,12 @@ for o in (0, .16): leg(fx, a('T2', -.25) + o, np.sign(np.sin(2*np.pi*780*zeit(.1
 t = SZ[9][0] if SZ[9][1] == 'kam' else a('T3', -.35); leg(fx, t, schlag(38, 1.8, .3), .38); legs(t, streich([311, 330, 349], e('T3') - t + .6, 1.2, .5, .007), .055)
 # Drucker: Rattern, dann Klemmen
 def drucker(t0, d, g): z = zeit(d); leg(fx, t0, filt(R.standard_normal(len(z))*(.25 + .75*(np.sin(2*np.pi*23*z) > .2)), 700, 4600)*np.minimum(1, np.minimum(z*30, (d - z)*30)) + np.sin(2*np.pi*310*z)*.10*np.minimum(1, (d - z)*30), g, -.25)
-drucker(a('T4', -.45), .45, .16); leg(fx, a('T4', .02), klack(500, .08), .34, -.25); drucker(a('T4', .5), .22, .10); drucker(e('T4', .08), .75, .15); leg(fx, e('T4', .84), filt(R.standard_normal(2600)*np.exp(-zeit(2600/SR)*40), 1500, 8000), .22, -.2)
-leg(fx, a('T5', -.40), filt(R.standard_normal(18000)*np.hanning(18000), 1500, 6500), .10); treff(a('BON', -.05), 40, .5); legs(a('BON', -.05), streich([208, 220, 233, 311], 2.7, .08, 1.5, .005, 3400), .09)
+drucker(a('T4', -.45), .45, .13); schritte(a('T4', -.05), e('T4', -.15), .36, .15, .2, 1300); leg(fx, a('T4', -.02), klack(500, .08), .30, .3)
+papier = lambda d, hell=6500: filt(R.standard_normal(int(d*SR))*np.hanning(int(d*SR))*(.35 + .65*(np.sin(2*np.pi*31*zeit(d)) > .1)), 1300, hell)
+leg(fx, a('DRUCK', .02), klack(420, .07), .26, .2)
+for o in (.45, 1.0): leg(fx, a('DRUCK', o), papier(.40), .20, .2); leg(fx, a('DRUCK', o + .20), klack(360, .08), .34, .2); drucker(a('DRUCK', o + .02), .24, .09)
+leg(fx, a('DRUCK', 1.72), papier(.42, 9000), .42, .2); leg(fx, a('DRUCK', 1.98), klack(1500, .06), .30, .2); schritte(e('DRUCK', -.25), a('T5', -.55), .36, .15, .1, 1300)
+leg(fx, a('T5', -.45), filt(R.standard_normal(16000)*np.hanning(16000), 1500, 6500), .10); treff(a('BON', -.05), 40, .5); legs(a('BON', -.05), streich([208, 220, 233, 311], 2.7, .08, 1.5, .005, 3400), .09)
 schloss(a('SCHLUSS', .55)); schritte(a('SCHLUSS', -.9), a('SCHLUSS', .1), .30, .10, .2, 1500)
 # Notruf: Waehltoene, Freizeichen, Knacken in der Leitung
 for k, (f1, f2) in enumerate(((697, 1209), (697, 1209), (941, 1336))): z = zeit(.10); leg(fx, a('T8', -.62) + k*.15, (np.sin(2*np.pi*f1*z) + np.sin(2*np.pi*f2*z))*.4*np.minimum(1, np.minimum(z, .10 - z)*300), .075, -.15)
@@ -90,7 +94,7 @@ leg(fx, a('F9', -.2), schlag(40, 1.6, .2), .24)
 tk2 = a('KAMERA', -.08); treff(tk2 + .55, 36, .62); legs(tk2, streich([233, 247, 311, 330], 2.9, 1.0, .3, .006, 4200), .12)
 treff(a('M2', -.1), 34, .60); legs(a('M2', -.1), streich([494, 523, 932, 988], 1.5, .01, .9, .012, 6500), .13)
 legs(a('T15', -.1), streich([98, 104, 147], e('T15') - a('T15') + .2, .8, .2, .004, 1800), .09)
-schloss(tk, 1.15); leg(fx, tk, schlag(32, 2.6, .3), .55); leg(fx, a('KLACK', 1.42), hall(np.pad(ton(3100, .2, 26) + .6*ton(4300, .2, 30), (0, 9000)), .6, 9000, .3), .05, .2)
+schloss(tk, 1.15); leg(fx, tk, schlag(32, 2.6, .3), .55); leg(fx, a('KLACK', 2.25), hall(np.pad(ton(3100, .2, 26) + .6*ton(4300, .2, 30), (0, 9000)), .6, 9000, .3), .05, .2)
 for o in (0, .11, .19): leg(fx, a('F11', -.25) + o, hall(np.pad(ton(3300 + 700*o*5, .16, 30), (0, 9000)), .6, 9000, .3), .035, -.4)
 tq = e('F11', .02); dq = schwarz - tq; leg(fx, tq, riser(max(dq, .3)), .30); treff(tq, 34, .55); legs(tq, streich([466, 494, 523, 554, 988, 1047], max(dq, .3), .3, .01, .012, 7000), .26)
 leg(fx, schwarz, schlag(32, 3.0, .7), .95); schloss(schwarz + .02, .7); glocke(schwarz + .80, .10)

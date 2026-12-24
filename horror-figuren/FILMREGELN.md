@@ -7,6 +7,8 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - Dasselbe gilt für alles, was gehalten wird (Funkgerät, Schlüssel, Becher, Zapfhahn): gerade, mit geschlossenen Fingern, wie ein Mensch es hielte.
 - Handy richtig in der Hand, kein Finger geht hindurch (`film/griffpruefe.js`: 0 Bilder). Es geht nie durch Kopf oder Haare.
 - Freie Hände weg vom Handy, sonst wirken sie wie zusätzliche Finger. Handwechsel nur außerhalb des Bildes.
+- Wer ein Gerät bedient (Drucker, Kasse, Schloss), geht wirklich hin und fasst es sichtbar an. Kein Herumwedeln in der Luft.
+- Schlüssel: Finger greifen den Schlüsselkopf, Hand und Schlüssel drehen gemeinsam, erst gerade herausziehen, dann heben. Danach hängt er am Ring nach unten.
 - Hände versinken nicht in Schultern, Kleidung, Kartons oder Tischen.
 
 ## Figuren

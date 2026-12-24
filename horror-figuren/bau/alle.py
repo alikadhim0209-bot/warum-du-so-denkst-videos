@@ -231,7 +231,7 @@ def frau():        # Film Saeule vier: freundliche Kundin um die 45 – dunkler 
     f = Figur(dict(name='Die Kundin', makro=dict(gender=0, age=.60, muscle=.42, weight=.42, height=.58), form={**GROSS, 'head/head-oval': .5, 'lr:cheek/cheek-bones-incr': .9, 'nose/nose-scale-horiz-decr': .4, 'chin/chin-height-decr': .3, 'mouth/mouth-scale-horiz-incr': 1.0, 'mouth/mouth-angles-up': .5}, strecken=dict(Neck=1.15), farben=dict(haut='#efcfb8', lippe='#a8303a', wange='#dd8f80', ringstark=.25)))
     f.striche_gesicht(ringe=0, wimpern=4, form='duenn', brauen=.042, braue='#3a2420').augen(rp=.12, ri=.38, iris='#6a4526').mund(zahn='#f6f1e6')
     f.haar(dict(pony=20, seite=-30, hinten=-44, langvorn=1.5, lang=1.6, farbe='#4a2a26', wild=.35, dicke=.13, breite=18, scheitel=22, bausch=.45))
-    f.kleid('toigo_wool_pants', ['#b8945f'], lift=.02).kleid('toigo_ankle_boots_female', ['#2a1c1a']); mantel(f, '#c9a878', .14, 4.2, .12); kragenring(f, '#a8283a', h=.50, auf=4, r0=.64, r1=.88); return f
+    f.kleid('toigo_wool_pants', ['#b8945f'], lift=.02).kleid('toigo_ankle_boots_female', ['#2a1c1a']); mantel(f, '#c9a878', .14, 4.2, .12); b0 = f.V[:, 1].min(); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Hips', ab=.6) & (V[:, 1] > b0 + 9.35) & (V[:, 1] < b0 + 11.0), .50, '#6b2230', glatt=5, weg=False); kragenring(f, '#a8283a', h=.50, auf=4, r0=.64, r1=.88); return f
 
 @figur
 def mann():        # Film Saeule vier: Mann vom Ruecksitz – bullig, kahl, Stoppeln, gebrochene Nase, dunkle Jacke
