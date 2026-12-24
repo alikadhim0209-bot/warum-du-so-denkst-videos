@@ -241,3 +241,7 @@ if ANSICHT == 'a' and _S4:
     )
     for _k, _v in _C.items():
         P(_A + _k, *_v, samples=5 if _FIN else 3)
+
+# Folge 4, Teil D: eigene Fahrten auf derselben Strasse (Namen sn_d*, sl_d*), stehen in sets/fahrten/e4d_strasse.py
+if ANSICHT == 'a' and _S4 and os.path.exists(os.path.join(ROOT, 'sets', 'fahrten', 'e4d_strasse.py')):
+    exec(compile(open(os.path.join(ROOT, 'sets', 'fahrten', 'e4d_strasse.py')).read(), 'e4d_strasse.py', 'exec'))
