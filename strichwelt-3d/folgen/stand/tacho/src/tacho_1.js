@@ -98,11 +98,11 @@ export function s34(R, plan, S) {
     a.g.position.set(-3.4, 0.03, xx); a.zeige({ ...LACK, geist: 0.6, strecke: xx, kofferraum: t > tKof ? 0.75 * auf : 0, fensterFL: 1, federn: 0.05 + 0.03 * stoss(t, tKof, 0.6, 4), nick: 0.03 + 0.01 * stoss(t, tHalt, 0.6, 3), zittern: 0 }, t);
     for (const m of sp) m.visible = t < tT - 0.02;
     // Kamera: Schwenk mit der Kaeuferin, durchs Fenster zum Zaehler, zurueck an die Tuer, am Wagen entlang
-    if (!drinnen && t < t4) cam.stelle([[S.ab, [1.6, 1.35, 9.6], [-2.4, 1.1, 5.6], 50], [tB + 0.6, [1.55, 1.42, 9.8], [-2.2, 1.12, 8.7], 48], [tT - 0.05, [1.05, 1.45, 10.0], [-2.4, 1.15, 9.9], 47], [tT + 0.36, [-1.7, 1.42, 10.1], [-3.4, 1.05, 10.6], 55, 'rein']], t, { schlag: 0.5 * stoss(t, tHalt, 0.4, 6) + 0.12 * Math.sin(t * 26) * (t < tHalt ? 1 : 0) });
+    if (!drinnen && t < t4) cam.stelle([[S.ab, [1.6, 1.35, 9.6], [-2.4, 1.1, 5.6], 50], [tB + 0.62, [1.7, 1.42, 10.0], [-2.2, 1.14, 9.3], 50], [tT - 0.08, [1.2, 1.42, 10.5], [-2.4, 1.16, 10.45], 48], [tT + 0.2, [0.7, 1.42, 10.5], [-2.6, 1.14, 10.5], 47], [tT + 0.36, [-1.4, 1.42, 10.0], [-3.4, 1.02, 10.7], 52, 'rein']], t, { schlag: 0.5 * stoss(t, tHalt, 0.4, 6) + 0.12 * Math.sin(t * 26) * (t < tHalt ? 1 : 0) });
     else if (drinnen) cam.stelle([[tT + 0.36, w(-0.36, 1.2, 0.42), w(-0.33, 1.0, -0.55), 62], [t9 + 0.1, w(-0.3, 1.13, 0.16), w(-0.292, 0.955, -0.55), 56], [t9 + 0.45, w(-0.29, 1.08, -0.02), w(-0.292, 0.945, -0.55), 56], [t4 - 0.05, w(-0.285, 1.07, -0.08), w(-0.292, 0.945, -0.55), 56, 'linear'], [t4 + 0.12, w(-0.4, 1.2, 0.2), w(-0.7, 1.1, -0.3), 66, 'rein']], t, { schlag: 0.5 * tap(tT + 0.55) + 0.5 * tap(tT + 0.85) });
-    else cam.stelle([[t4 + 0.12, [-1.2, 1.25, 10.3], [-3.4, 0.95, 10.3], 60], [t4 + 0.4, [1.0, 1.25, 10.0], [-3.0, 0.98, 9.9], 48, 'raus'], [tKof, [1.15, 1.25, 9.4], [-2.8, 0.98, 9.3], 48], [tKof + 0.45, [1.2, 1.2, 8.4], [-2.8, 0.92, 8.35], 48], [S.bis + 0.1, [1.15, 1.2, 8.1], [-2.8, 0.92, 8.05], 47]], t, { schlag: 0.4 * stoss(t, tKof, 0.4, 7) });
+    else cam.stelle([[t4 + 0.12, [-0.6, 1.25, 10.2], [-3.4, 0.98, 10.2], 58], [t4 + 0.4, [1.35, 1.25, 9.9], [-3.0, 1.0, 9.8], 49, 'raus'], [tKof, [1.4, 1.25, 9.6], [-2.8, 1.0, 9.45], 49], [tKof + 0.45, [1.6, 1.2, 8.8], [-2.8, 0.95, 8.7], 50], [S.bis + 0.1, [1.5, 1.2, 8.6], [-2.8, 0.95, 8.5], 49]], t, { schlag: 0.4 * stoss(t, tKof, 0.4, 7) });
     // Kaeuferin stampft herein, Lenkrad in der Hand
-    const fz = mi(4.6, 8.55, raus(t, S.ab - 0.35, tHalt)), da = t > tHalt; frau.g.position.set(-1.35, 0.05, fz); const st = Math.abs(Math.sin((fz - 4.6) / 0.62 * PI));
+    const fz = mi(4.6, 9.05, raus(t, S.ab - 0.35, tHalt)), da = t > tHalt; frau.g.position.set(-1.5, 0.05, fz); const st = Math.abs(Math.sin((fz - 4.6) / 0.62 * PI));
     frau.zeige(!da ? { haltung: 'geht', richtung: -0.8, laufphase: (fz - 4.6) / 1.24, gesicht: 'wut', roetung: 0.7, versatz: [0, 0.06 * st], neigung: -0.12, haelt: { l: { was: 'lenkrad', gross: 1.5 } }, hand: { l: [-0.6, 1.25 + 0.08 * st] }, wind: 0.7 }
       : { haltung: 'steht', richtung: -0.7, gesicht: { augen: 'wuetend', brauen: 'wuetend', mund: 'schrei' }, roetung: 0.85, haelt: { l: { was: 'lenkrad', gross: 1.5, winkel: 0.3 * Math.sin(t * 20) } }, hand: { l: [-0.55, 1.35 + 0.09 * Math.sin(t * 20)], r: [0.34, 0.75] }, sprechen: 0.6 + 0.4 * Math.sin(t * 23), sichtbar: t < t4 }, cam, t);
     frau.g.visible = t < tT + 0.4;
@@ -111,14 +111,14 @@ export function s34(R, plan, S) {
     // Dale: Hand aufs Herz, lehnt sich ins Fenster, Spiegel faellt ab
     const tippt = t > tT - 0.12, d4 = t > t4 - 0.1, G = dale.g.position;
     if (!d4) {
-      const u = sm(t, tHalt - 0.25, tHalt), v = sm(t, tT - 0.35, tT); G.set(mi(-1.75, -1.95, v), 0.05, mi(mi(13.2, 11.3, u), 11.0, v)); const hf = new V(-2.35, 1.0, 10.2);
+      const u = sm(t, tHalt - 0.25, tHalt), v = sm(t, tT - 0.35, tT); G.set(mi(-1.75, -1.95, v), 0.05, mi(mi(13.0, 11.45, u), 11.25, v)); const hf = new V(-2.45, 1.2 - 0.03 * Math.max(tap(tT + 0.02), tap(tT + 0.26)), 10.62);
       const faengt = t > tT + 0.1;
       dale.zeige(!tippt ? { haltung: 'aufsherz', richtung: 0.5, gesicht: 'schreck', brauen: 'hoch', stoss: 0.3 * stoss(t, tHalt, 0.5, 5) } : { haltung: 'beugtvor', richtung: 0.55, neigung: 0.12, gesicht: 'unschuld', hand: { r: { ziel: hf, form: 'finger' }, l: faengt ? { ziel: [-0.32, 1.28 + 0.02 * Math.sin(t * 20)], form: 'faust' } : [-0.4, 0.8] }, haelt: faengt ? { l: { was: 'spiegel', gross: 1.1 } } : null }, cam, t);
       const s = an(t, tT - 0.02, tT + 0.1), sv = a.punkt('spiegelL').getWorldPosition(new V()); mir.g.position.set(mi(sv.x, -1.5, s), mi(sv.y, 0.95, s * s), mi(sv.z, 11.2, s)); mir.zeige({ sichtbar: t > tT - 0.02 && t <= tT + 0.1, dreh: s * 5 }, cam, t);
     } else {
       // 4: lehnt laessig, Hand klebt am I, Koffer rutscht heraus, er schiebt ihn mit dem Fuss drunter
       mir.zeige({ sichtbar: false }, cam, t); const u = sm(t, tKof + 0.14, tKof + 0.42), i = new V(-2.4, 0.62, 10.12), schub = sm(t, tKof + 0.5, tKof + 0.72), ab = t > tKof + 0.2; G.set(-1.9, 0.05, mi(9.55, 8.55, u));
-      dale.zeige(!ab ? { haltung: 'lehnt', richtung: -0.35, dreh: -0.1, gesicht: t > tKof ? 'ertappt' : 'frech', schaut: t > tKof ? k : cam, hand: { l: { ziel: i, form: 'offen' }, r: [0.3, 0.72] }, brille: null }
+      dale.zeige(!ab ? { haltung: 'lehnt', richtung: -0.35, dreh: -0.1, gesicht: t > tKof ? 'ertappt' : 'frech', ...(t > tKof ? { gier: 0.75, blick: [1, 0.3] } : { schaut: cam }), hand: { l: { ziel: i, form: 'offen' }, r: [0.3, 0.72] }, brille: null }
         : { haltung: 'steht', richtung: 0.3, gesicht: schub > 0.3 ? 'unschuld' : 'schreck', schweiss: 1, hand: { l: { ziel: [-0.62, 1.15 + 0.05 * Math.sin(t * 26)], form: 'offen' }, r: [0.45, 0.95] }, haelt: { l: klebt }, fuss: { r: [mi(0.25, 0.05, 0) + 0.32 * Math.sin(schub * PI), 0.1 * Math.sin(schub * PI)] }, neigung: -0.15 * Math.sin(schub * PI) }, cam, t);
     }
     dale.g.visible = !drinnen;
@@ -126,7 +126,7 @@ export function s34(R, plan, S) {
     if (drinnen) { const q = Math.max(tap(tT + 0.55), tap(tT + 0.85)), zi = new V(...w(-0.4, 1.005, -0.50 - 0.02 * q)).add(new V(0, 0.035 * (1 - q), 0)), geht = sm(t, t9 + 0.15, t9 + 0.45); drin.g.position.set(...w(-0.98 - 0.25 * geht, -0.12, -0.5)); drin.zeige({ haltung: 'steht', richtung: 0.7, neigung: 0.24, gesicht: { augen: 'halb', brauen: 'frech', mund: 'grinsen' }, blick: [0.8, 0.6], schaut: t > tT + 0.95 ? cam : undefined, hand: { r: { ziel: zi, form: 'finger', zeig: -1.0, vor: true } } }, cam, t); }
     drin.g.visible = drinnen;
     // Koffer: springt aus dem Kofferraum, rutscht auf die Einfahrt, verschwindet unter dem Wagen
-    const kz = raus(t, tKof + 0.05, tKof + 0.36), sch = sm(t, tKof + 0.55, tKof + 0.75); k.visible = t > tKof + 0.03; k.position.set(mi(-3.0, -1.75, kz) - 0.95 * sch, mi(0.62, 0.05, kz) + 0.5 * Math.sin(kz * PI) * (1 - kz) + 0.12 * sch, mi(7.75, 7.75, kz) + 0.35 * sch); k.rotation.set(0, PI / 2, 0.2 * (1 - kz) - 1.45 * sm(t, tKof + 0.5, tKof + 0.66));
+    const kz = raus(t, tKof + 0.05, tKof + 0.36), sch = sm(t, tKof + 0.55, tKof + 0.75); k.visible = t > tKof + 0.03; k.position.set(mi(-3.0, -1.75, kz) - 0.95 * sch, mi(0.62, 0.05, kz) + 0.5 * Math.sin(kz * PI) * (1 - kz) + 0.12 * sch, mi(7.75, 8.02, kz) + 0.3 * sch); k.rotation.set(0, PI / 2, 0.2 * (1 - kz) - 1.45 * sm(t, tKof + 0.5, tKof + 0.66));
     c.zeige(t, cam, { tempo: 0, km: 9000, pendel: [0, 0], hub: 0.03 }); c.gruppe.position.x = -3.4;
     o.zeige(t, cam);
   } };

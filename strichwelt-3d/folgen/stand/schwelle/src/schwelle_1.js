@@ -77,7 +77,7 @@ const haustuer = (plan) => ({ id: 'haustuer', ab: plan.an('An') - 0.05, bau(R, p
   const ware = requisite('briefkasten', { farbe: 0xf6f6f2, pfosten: false, nummer: 22 }), koffer = requisite('koffer', { art: 'muster', farbe: 0xc9762f }), stuhl = requisite('klappstuhl'); o.scene.add(ware, koffer, stuhl);
   koffer.scale.setScalar(1.5); koffer.position.set(2.75, 0.34, 17.0); koffer.rotation.y = Math.PI - 0.35; stuhl.visible = false;
   const klein = [0, 1, 2].map((i) => { const k = requisite('briefkasten', { farbe: [0x2c4a86, 0xd8323c, 0xf6f6f2][i], pfosten: false, nummer: 10 + i * 3 }); k.scale.setScalar(0.52); k.position.set((i - 1) * 0.18, 0.05, 0.1); k.rotation.y = 0.2 - i * 0.2; koffer.add(k); return k; });
-  const L = limo(o, null, li, { kasten: true }); L.g.position.set(3.3, 0.05, 8.4); L.g.rotation.y = -Math.PI / 2 - 0.5; L.a.zeige({ lenk: -0.35 });
+  const L = limo(o, null, li, { kasten: true }); L.g.position.set(4.35, 0.05, 8.6); L.g.rotation.y = -Math.PI / 2 - 0.35; L.a.zeige({ lenk: -0.35 });
   const blatt = H.malflaeche(0.62, 0.78, (c, w, h) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, h); H.schreibe(c, 'WANTED', w / 2, h * 0.12, h * 0.15, { max: w * 0.86 }); c.strokeStyle = '#181420'; c.lineWidth = 5; c.strokeRect(w * 0.07, h * 0.22, w * 0.86, h * 0.6); H.schreibe(c, 'HAVE YOU SEEN THIS CAR?', w / 2, h * 0.9, h * 0.058, { max: w * 0.86 });
     c.strokeStyle = '#e0202c'; c.lineCap = 'round'; for (let i = 0; i < 9; i++) { c.lineWidth = 9 - (i % 4); c.globalAlpha = 0.85; c.beginPath(); c.moveTo(w * (0.1 + 0.02 * (i % 3)), h * (0.5 + i * 0.011)); c.bezierCurveTo(w * 0.35, h * (0.46 + i * 0.012), w * 0.6, h * (0.53 + i * 0.01), w * (0.9 - 0.03 * (i % 4)), h * (0.47 + i * 0.012)); c.stroke(); } c.globalAlpha = 1; }, { doppel: true, leucht: 0.25 }); blatt.userData.male(1); o.scene.add(blatt);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
@@ -98,7 +98,7 @@ const haustuer = (plan) => ({ id: 'haustuer', ab: plan.an('An') - 0.05, bau(R, p
       koffer.visible = false; const nein = weich(tW - 0.1, tW + 0.1, t); ware.visible = koffer.visible = false;
       dale.zeige({ haltung: nein > 0.5 ? 'aufsherz' : 'verschraenkt', richtung: -0.35, gier: nein > 0 ? 0.35 * Math.sin((t - tW) * 17) * Math.exp(-(t - tW) * 1.2) - 0.1 : -0.3, blick: t < tW ? [-0.6, 0.3] : [0, 0], gesicht: nein > 0.3 ? { augen: 'offen', brauen: 'traurig', mund: 'traurig' } : 'unschuld', schweiss: 0.5 }, cam, t);
       const zeigt = weich(tZ, tZ + 0.22, t), ab = weich(tW - 0.02, tW + 0.22, t); frau.zeige({ haltung: 'steht', nach: [2.1, 0, 17], hand: { r: H.misch2([0.2, 0.9], [0.5, 1.32], zeigt) }, gesicht: 'streng' }, cam, t);
-      const p = H.misch3([1.45, 0.9, 19.0], [1.28, 1.5, 19.35], zeigt); blatt.visible = zeigt > 0.02; blatt.position.set(...p); blatt.position.y -= 0.75 * ab; blatt.position.x += -0.2 * ab; blatt.lookAt(cam.position); blatt.rotateZ(0.05 * Math.sin(t * 7) + 0.1 - 0.05 * zeigt); blatt.scale.setScalar(0.6 + 0.4 * zeigt - 0.25 * ab);
+      const p = H.misch3([1.45, 0.9, 19.0], [1.46, 1.46, 19.2], zeigt); blatt.visible = zeigt > 0.02; blatt.position.set(...p); blatt.position.y -= 0.75 * ab; blatt.position.x += -0.2 * ab; blatt.lookAt(cam.position); blatt.rotateZ(0.05 * Math.sin(t * 7) + 0.1 - 0.05 * zeigt); blatt.scale.setScalar(0.5 + 0.34 * zeigt - 0.2 * ab);
     }
     o.fokus = new V(1, 0, 14); o.zeige(t, cam);
   } };

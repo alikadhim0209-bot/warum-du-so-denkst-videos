@@ -111,7 +111,7 @@ export const einstellung = (L, T) => { let r = L[0]; for (const e of L) if (T >=
 export const gang = (weg, rennt = false, g = 1) => weg / ((rennt ? 1.9 : 0.96) * g);
 // Weltpunkt im Fahrzeugsystem
 export const amWagen = (a, x, y, z) => { a.g.updateWorldMatrix(true, false); return new V(x, y, z).applyMatrix4(a.g.matrixWorld); };
-export { buero, wohnzimmer, cockpit, zeichne, teile } from './orte_innen.js';
+export { buero, wohnzimmer, cockpit, zeichne, teile, holzstempel, liste } from './orte_innen.js';
 // Kamerastand [ort, ziel, fov] aus dem Koordinatensystem einer Gruppe (z. B. Cockpit) in die Welt
 export const ausGruppe = (g, K) => { g.updateWorldMatrix(true, false); const f = (p) => new V(...p).applyMatrix4(g.matrixWorld).toArray(); return [f(K[0]), f(K[1]), K[2]]; };
 // Gedeckter Tisch: runder Tisch mit Tuch, Pfannkuchenturm, Kanne; Ursprung Boden Mitte
@@ -130,3 +130,30 @@ export function luftbild(art = 'tv', { b = 120, h = 72 } = {}) {
     c.setLineDash([]); if (Z.u > 0.98) { c.font = '900 34px "Libre Franklin"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = '#1a1420'; c.strokeText('MY TV', 0, 0); c.fillStyle = '#ffffff'; c.fillText('MY TV', 0, 0); }
   }; was.raum = Math.max(b, h) + 20; const d = new Ding({ was }, { licht: 'tag' }); d.Z = Z; return d;
 }
+// Musiknoten fuer das Pfeifen: Ding, das aufsteigt
+export function note(licht = 'nacht') { const was = (c, z) => { const w = z.w * 1.1; linie(c, [[5, 10], [5, -14], [15, -9]], 5.4); linie(c, [[5, 10], [5, -14], [15, -9]], 2.4, '#ffe27a'); kreis(c, 0, 11, 6.4, '#ffe27a', 4.8, w); }; was.raum = 30; return new Ding({ was }, { licht }); }
+// Buehneneingang des Konzerthauses mit Limousine, die ihn blockiert. Gemeinsamer Aufbau fuer Einstellung 12 bis 19
+export const KX = 4.2, KZ = 8.1, RAD = [5.65, 0.51, 7.3];
+// Wortzeit: erstes Vorkommen nach der Filmzeit t0 (statt abzuzaehlen, das wievielte es ist)
+export const wort = (plan, s, t0 = 0) => { for (let n = 1; n < 40; n++) { const t = plan.an(s, n); if (t >= t0) return t; } throw new Error('Wort fehlt: ' + s); };
+// ---------- Papierbahn aus Strafzetteln (Einstellung 18) ----------
+const bahnTex = () => { const T = canvasTex(256, 1600, (c) => { [['#fff2a8', '$40'], ['#ffd0d4', '$110'], ['#fff2a8', '$60'], ['#ffe08a', '$110']].forEach(([grund, betrag], i) => { c.save(); c.translate(0, i * 400); zettelBild(c, 256, 400, { grund, betrag, seed: i + 3 }); c.fillStyle = 'rgba(120,90,60,.5)'; c.fillRect(0, 396, 256, 4); c.restore(); }); }); T.wrapS = T.wrapT = THREE.RepeatWrapping; return T; };
+// P: Punkte [x,y]; Breite laeuft in z. setze(m) schiebt die Zettel um m Meter weiter
+export function papierbahn(P, { b = 0.56, z = 0, wellen = 0 } = {}) {
+  const K = new THREE.CatmullRomCurve3(P.map((p) => new V(p[0], p[1], z)), false, 'centripetal'), n = 160, L = K.getLength(), pos = [], uv = [], ix = []; for (let i = 0; i <= n; i++) { const p = K.getPointAt(i / n); for (const s of [-1, 1]) { pos.push(p.x, p.y + wellen * Math.sin(i * 0.9 + s), p.z + (s * b) / 2); uv.push(s < 0 ? 1 : 0, (i / n) * L); } if (i < n) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); const T = bahnTex(), l4 = b * (1600 / 256); T.repeat.set(1, 1 / l4);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T, side: THREE.DoubleSide, roughness: 0.95, emissive: 0xffffff, emissiveMap: T, emissiveIntensity: 0.18 })); m.castShadow = m.receiveShadow = true; m.userData.setze = (s) => { T.offset.y = -s / l4; }; m.userData.id = newId(); return m;
+}
+export function papierrolle({ r = 0.8, b = 0.6 } = {}) {
+  const g = new THREE.Group(), T = bahnTex(); T.rotation = 0; const u = (2 * Math.PI * r) / (b * 6.25); const c = new THREE.CylinderGeometry(r, r, b, 56, 1, true).rotateX(Math.PI / 2), q = c.attributes.uv; for (let i = 0; i < q.count; i++) q.setXY(i, 1 - q.getY(i), q.getX(i) * u); const f = new THREE.Mesh(c, new THREE.MeshStandardMaterial({ map: T, roughness: 0.95, emissive: 0xffffff, emissiveMap: T, emissiveIntensity: 0.15 })); f.castShadow = true; g.add(f);
+  const S = canvasTex(512, 512, (x) => { x.fillStyle = '#fff0c0'; x.fillRect(0, 0, 512, 512); x.strokeStyle = '#c99a5a'; x.lineWidth = 3; x.beginPath(); for (let a = 0; a < 6.283 * 17; a += 0.1) { const R = 40 + a * 1.98; x.lineTo(256 + R * Math.cos(a), 256 + R * Math.sin(a)); } x.stroke(); x.fillStyle = '#5a3420'; x.beginPath(); x.arc(256, 256, 34, 0, 7); x.fill(); }); for (const s of [-1, 1]) { const d = new THREE.Mesh(new THREE.CircleGeometry(r, 56), new THREE.MeshStandardMaterial({ map: S, roughness: 0.95, emissive: 0xffffff, emissiveMap: S, emissiveIntensity: 0.15 })); d.position.z = (s * b) / 2; if (s < 0) d.rotation.y = Math.PI; g.add(d); } return g;
+}
+// Der gerahmte erste Strafzettel samt Bilderlampe
+export function rahmenlampe(titel = 'MY FIRST ONE') {
+  const g = new THREE.Group(), holz = mat(0x2a1c18, { roughness: 0.4 }), gold = mat(0xe0b040, { roughness: 0.3, metalness: 0.5 }); const k = mesh(new THREE.BoxGeometry(0.46, 0.66, 0.04), holz, {}); g.add(k); const t = canvasTex(400, 600, (c) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, 400, 600); c.save(); c.translate(56, 36); c.scale(1.12, 1.12); zettelBild(c, 256, 400, { betrag: '$40' }); c.restore(); c.fillStyle = '#c0862a'; c.font = '900 40px "Libre Franklin"'; c.textAlign = 'center'; c.fillText(titel, 200, 560); });
+  for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.6), new THREE.MeshBasicMaterial({ map: t })); b.position.z = 0.022 * s; if (s < 0) b.rotation.y = Math.PI; g.add(b); const l = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 14).rotateZ(Math.PI / 2), gold, {}); l.position.set(0, 0.42, 0.1 * s); g.add(l); const e = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.02, 0.03), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.0, 1.2) })); e.position.set(0, 0.39, 0.1 * s); g.add(e); }
+  return g;
+}
+// Zusammengelegter Pelzmantel als Figurenrequisite (Ding/haelt), Einheit cm
+export const pelzbuendel = (c, z) => { const w = (z && z.w) || 1.6, P = []; for (let i = 0; i < 44; i++) { const a = (i / 44) * 6.283, R = (i % 2 ? 1 : 1.12), x = Math.cos(a), y = Math.sin(a); P.push([30 * R * Math.sign(x) * Math.abs(x) ** 0.6, 12 * R * Math.sign(y) * Math.abs(y) ** 0.7]); } flaeche(c, P, '#8a5a38', w * 1.1, { ecke: 0.2 }); for (const [x, y] of [[-16, -3], [-6, 3], [5, -4], [14, 2], [20, -3], [-22, 4]]) linie(c, [[x, y], [x + 3, y + 5]], w * 0.7); };
+pelzbuendel.raum = 90;

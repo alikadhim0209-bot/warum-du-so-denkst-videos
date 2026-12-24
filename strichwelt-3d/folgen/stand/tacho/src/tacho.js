@@ -4,6 +4,7 @@ import * as A from './tacho_1.js';
 import * as B from './tacho_2.js';
 import * as C from './tacho_3.js';
 import * as D from './tacho_4.js';
+import * as E from './tacho_5.js';
 export async function build(R, plan, q) {
   const v = 2 / 30, P = (w, n) => plan.an(w, n) - v;
   return folge(R, plan, [
@@ -18,5 +19,8 @@ export async function build(R, plan, q) {
     { id: 's10', ab: P('Then the DMV'), bau: C.s10 },
     { id: 'nacht', ab: P("She's"), bau: C.nacht },
     { id: 'regen', ab: P('On a wet'), bau: D.regen },
+    { id: 's16', ab: P('Out comes'), rein: { art: 'reisshoch', dauer: 0.22 }, bau: E.s16 },
+    { id: 's17', ab: P('The numbers'), bau: E.s17 },
+    { id: 'regen', ab: P('Apparently'), bau: D.regen },
   ]);
 }
