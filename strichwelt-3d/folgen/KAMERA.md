@@ -1,4 +1,5 @@
 # KAMERA – neue Leitlinie fuer alle vier Folgen (geht vor, wo sie REGIE.md widerspricht)
+(Verweise auf scratchpad/ und v4/ meinen die alte Arbeitsumgebung und liegen nicht im Projekt. Bilder: Stilbuch-PDF, Beispiele: stand/.)
 Rueckmeldung des Kanalinhabers nach den Vorschauen: "Fehler beheben ... die Kamerafahrten sind [im Original] mehr weltlich, dass man eine grosse, schoene Welt sieht in diesem Stickman-Stil."
 
 ## Messung Original gegen unsere Vorschauen
@@ -28,7 +29,7 @@ Der Fehler stand in REGIE.md ("Figur 35-60 %"): GILT NICHT MEHR. Unsere Welt ist
 - `fliege(cam, [[t,[pos],[ziel],fov], ...], t)` weiche Bahn durch alle Punkte, faehrt schon beim ersten Bild und noch beim letzten (`{ruheAn:true}`/`{ruheAus:true}` zum Abbremsen)
 - `anAuto(cam, {p:[x,0,z], r}, [[t,[vor,hoch,rechts],[vor,hoch,rechts],fov], ...], t)` Kamera faehrt mit; `ORIGINAL.vorndrauf(t0,laenge)`, `.seite`, `.ankunft` sind am Original abgemessen
 - `umkreise(cam, [x,z], [[t,winkel,abstand,hoehe,zielhoehe,fov,seitversatz], ...], t)`
-- `kran(cam, [x,y,z], t, {t0,t1,richtung,dreh,nah,weit,tief,hoch,rueckwaerts})` von der Figur hinauf, die Welt geht auf (rueckwaerts: aus der Hoehe hinab zur Figur). Endblick pruefen: keine Baumkrone im Vordergrund, sonst richtung/dreh aendern.
+- `kran(cam, [x,y,z], t, {t0,t1,richtung,dreh,nah,weit,tief,hoch,blickweit:60,rueckwaerts})` (blickweit 60 bis 90, sonst schaut er am Ende steil nach unten) von der Figur hinauf, die Welt geht auf (rueckwaerts: aus der Hoehe hinab zur Figur). Endblick pruefen: keine Baumkrone im Vordergrund, sonst richtung/dreh aendern.
 3-5 Punkte je Fahrt, grosszuegige Wege (6-40 m), Dauer 3-9 s. Faustregel Abstand: ganze Figur 35 % der Bildhoehe = Kamera ca. 5,5 m entfernt bei fov 50.
 Alles Aussenleben, das neu dazukommt: `src/fernwelt.js`, `src/leben.js` (entstehen gerade parallel, Anleitung doc_welt.md; in den letzten Runden einbauen, wenn vorhanden).
 

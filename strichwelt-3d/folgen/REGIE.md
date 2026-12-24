@@ -1,4 +1,5 @@
-# Regieanweisung fuer die vier neuen Folgen
+# Regieanweisung fuer neue Folgen
+Stand: KAMERA.md geht vor. Verweise auf v4/, f/ und scratchpad/ meinen die alte Arbeitsumgebung, diese Vorbilder liegen nicht im Projekt; als Vorbild dienen die fertigen Folgen in stand/ und die Bilder im Stilbuch.
 Messlatte: Das virale Dashcam-Original (v4/FORMAT.md, Uebersichten v4/b_1.jpg..b_4.jpg, Einzelbilder v4/alle/s_%04d.jpg = 5 je Sekunde). Die Folge soll wirken wie aus derselben Produktion. Der Kanalinhaber hat frueher bemaengelt: "nicht gut genug", "ich will es gleich". Also nicht nur funktionierend, sondern schoen.
 
 ## Grundlagen
@@ -13,14 +14,14 @@ Lies KIT.md, doc_figur.md, doc_auto.md, doc_aussen.md, doc_innen.md, doc_wirk.md
 ## Bildsprache (vom Original abgeschaut)
 - Sofort Aktion in Bild 1, Knall in den ersten 3 Sekunden.
 - In jedem Moment bewegt sich etwas Sichtbares UND die Kamera (langsame Fahrt, Schwenk, Verfolgung, leichtes Wackeln). Nie ein stehendes Bild. Figuren atmen, blinzeln, gestikulieren, reagieren aufeinander; Nebenfiguren tun etwas.
-- Figuren gross im Bild: Hauptfigur meist 35-60 % der Bildhoehe, Gesichter lesbar auch am Handy. Koepfe nie von Untertiteln oder Bildrand abgeschnitten, ausser gewollt.
+- UEBERHOLT (siehe KAMERA.md: Kopf 10-15 %, ganze Figur 25-42 % der Bildhoehe): Hauptfigur 35-60 %. Weiter gueltig: Gesichter lesbar auch am Handy. Koepfe nie von Untertiteln oder Bildrand abgeschnitten, ausser gewollt.
 - Hochformat ausnutzen: Vordergrund, Mitte, Hintergrund gestaffelt; oberes Drittel nicht leer (Himmel mit Wolken, Schild, Baum, Giebel).
 - Satte Farben, klare Lichtrichtung, Schatten. Tageszeit wechselt wie im Drehbuch.
 - Uebergaenge abwechseln: harter Schnitt, Reissschwenk, Blende, Gegenstand wischt durchs Bild, Durchfahrt. Hoechstens zwei gleiche hintereinander.
 - Die Gags aus dem Drehbuch muessen ohne Ton verstaendlich sein: Schilder gross genug, Pause zum Lesen (mind. 0,5 s).
 - Anschluss: Rote Limousine, gelbes Hemd, Sonnenbrille usw. bleiben von Einstellung zu Einstellung gleich.
 - Physik glaubhaft: Raeder drehen sich passend zur Strecke, Autos nicken beim Bremsen, Fuesse rutschen nicht, nichts schwebt oder steckt ineinander.
-- Texte auf Schildern Englisch, keine echten Marken/Personen. Kein Portraet des wirklichen Erfinders.
+- Texte auf Schildern in der Sprache der Folge (die ersten vier wurden englisch gebaut und ueber schilder_de.json uebersetzt), keine echten Marken/Personen. Kein Portraet des wirklichen Erfinders.
 
 ## Ton
 src/<folge>.ton.json nach doc_wirk.md/mischen.py: jeder sichtbare Vorgang bekommt sein Geraeusch auf das Bild genau, dazu je Ort ein leises Umgebungsbett. Stimme bleibt immer klar vorn. Danach python3 ton/mischen.py <folge> laufen lassen und Kennwerte pruefen.

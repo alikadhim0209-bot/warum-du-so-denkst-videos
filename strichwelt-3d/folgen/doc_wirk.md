@@ -61,7 +61,7 @@ Nachts: bei Papier `glimm: 0` (sonst leuchten Scheine), bei Rauch/Wasser `licht:
 |---|---|
 | `stempel({text:'PAID', t0:.5, ort:[0,0,0], normale:[0,1,0], w:.6, dreh:-.2})` | Stempelgeraet knallt auf eine Flaeche, Abdruck bleibt, Staub. `geraet:false` nur Abdruck |
 | `stempel({art:'bild', text:'SOLD', t0, x:540, y:760, w:760, t1})` | Abdruck knallt ins Bild (Bildpunkte 1080x1920). `e.ruck(t)` (-1..1) mal 0.02 auf die Kamera legen |
-| `wurf({objekt:'briefkasten', opt:{}, von:[x,y,z], t0, v:[2,4,0] /* oder nach:[..], dauer:1 */, dreh:[0,0,6], boden:0, prall:2, feder:.3, liegt:'seite'})` | Gegenstand auf Wurfbahn, Drehung in rad/s, prallt, bleibt liegen (seite, steht, ruecken). `objekt` Name oder eigenes Object3D. `prall:0` mit `nach` = landet genau dort. `e.ort(t)`, `e.erster` (erster Aufschlag, fuer Staub und Ton), `e.ruhe`. `vorher:false` = vor t0 unsichtbar |
+| `wurf({objekt:'briefkasten', opt:{}, von:[x,y,z], t0, v:[2,4,0] /* oder nach:[..], dauer:1 */, dreh:[0,0,6], boden:0, prall:2, feder:.3, liegt:'seite'})` | Gegenstand auf Wurfbahn, Drehung in rad/s, prallt, bleibt liegen (seite, steht, ruecken). `objekt` Name oder eigenes Object3D. `prall:0` mit `nach` und `boden:` = Hoehe des Ziels landet genau dort (ohne `boden` fliegt es bis y=0 weiter). `e.ort(t)`, `e.erster` (erster Aufschlag, fuer Staub und Ton), `e.ruhe`. `vorher:false` = vor t0 unsichtbar |
 | `wirbel({ort, r:.3})`, `schweiss({ort, art:'spritz'\|'perle'})` | Sterne/Spiralen um den Kopf, Schweiss (perle = einzelner Tropfen, orig 55.4) |
 
 ### Bildfeste Ebenen (Bildpunkte 1080x1920, Ursprung oben links)

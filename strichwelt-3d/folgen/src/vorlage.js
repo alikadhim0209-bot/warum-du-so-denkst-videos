@@ -45,7 +45,7 @@ function fussgaenger(R, plan, S) {
   return { scene: o.scene, look: o.look, cam, zeige(tFilm) {
     const t = tFilm - S.ab, x = -9.5 + 1.25 * t;                                      // folge() gibt die FILMZEIT, t = Zeit in der Szene
     dale.g.position.set(x, gehweg, 7.7);
-    kran(cam, [x, 1.1, 7.7], t, { t0: 0.6, t1: 3.2, richtung: -12, dreh: -20, nah: 5.0, weit: 27, tief: 1.7, hoch: 13 }); // von vorn auf dem Gehweg hinauf ueber die Strasse
+    kran(cam, [x, 1.1, 7.7], t, { t0: 0.6, t1: 3.2, richtung: -12, dreh: -20, nah: 5.0, weit: 27, tief: 1.7, hoch: 11, blickweit: 60 }); // von vorn auf dem Gehweg hinauf; blickweit 60 haelt den Horizont im Bild
     dale.zeige({ haltung: 'geht', nach: 0, laufphase: x / SCHRITT.geht, gesicht: 'betroffen' }, cam, t); // Weg bestimmt die Schritte: Fuesse rutschen nicht
     o.zeige(t, cam);
   } };

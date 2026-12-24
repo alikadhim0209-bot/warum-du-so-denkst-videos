@@ -69,7 +69,7 @@ Lichterketten am Haus: `const k = hauslichter(o, 4)` (Haus 0..8; Optionen `{bunt
 
 Gute Blicke `[pos],[ziel],fov`: Einfahrt wie im Original `[8,1.35,11.6],[-10,2.35,12.8],45` · Haus `[2.2,1.5,6.4],[-1.6,3.2,16],50` · Giebel `[-1.6,1.2,8.6],[-3.6,3.1,16],50` · Strasse `[-34,1.9,1.5],[0,2.4,0],50` · von oben `[-46,9,-3],[0,.5,2],50` · Haustuer `[1.6,1.75,12.4],[1.55,1.75,19],45` · aus dem Flur hinaus `[1.55,1.95,21.6],[1.5,1.75,12],58`.
 
-## 2 stadt(R, {seite:'laeden'|'konzert', geparkt:true, verkehr:0, beet:true})
+## 2 stadt(R, {seite:'laeden'|'konzert', geparkt:true, verkehr:0, beet:true, parkuhren:true})
 Strasse laengs x, Fahrbahn z -5.2..5.2, eigene Spur z=1.6 (nach +x), Gegenspur -1.6, Parkstreifen z=4.15, Gehweg z 5.4–9.6 auf y=0.14, Hausfronten z=9.6 und z=-9.6. `verkehr:1` = fahrende Autos.
 - `hydrant` (0,.14,5.95), Parkplatz davor (0,0,4.15) ist frei. Backstube dahinter. `laeden[]` `{name,x0,x1,tuer,fenster}`: HATS & CO., BOOKSHOP, FLOWERS, RADIO & TV, CAKES, BAKERY, BOOKS & MAPS (x -46..14).
 - `wache.tor(u)`, `.tor2(u)`: Feuerwache x 14..28, Tor 1 bei x=18 (4.7 breit, 4.1 hoch), innen `wache.innen` (18,0,16.1), Vorplatz (18,0,4.15), KEEP CLEAR auf der Fahrbahn.
