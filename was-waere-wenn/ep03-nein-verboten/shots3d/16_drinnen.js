@@ -36,5 +36,6 @@ module.exports = (S, L) => {
   // 13 Der Spalt
   S(13, 'flur_a', DUNKEL, k => { k.mood('traurig'); k.weg([.7, 1, 'lin']); const s = k.w('Spalt'); O.du(k, { welt: vor(k, 2.0, .05, .8), dreh: [[0, 30], [s - .2, 70]], lean: [[0, 0], [s, 10]], emo: 'worried', noblink: true }); k.screen(c => { const g = c.createLinearGradient(1300, 0, 1920, 0); g.addColorStop(0, 'rgba(255,226,150,0)'); g.addColorStop(1, 'rgba(255,226,150,.85)'); c.globalAlpha = O.cl((k.t - s + .5) * 2); c.beginPath(); c.moveTo(1920, 470); c.lineTo(700, 420); c.lineTo(700, 560); c.lineTo(1920, 530); c.closePath(); c.fillStyle = g; c.fill(); }); k.sfx('creak', s - .3, .4); });
   S([13, 'Der'], F, f('f_volk'), k => { k.weg([.2, .6, 'lin']); O.spalt(k, { y: 330, h: 380 }); O.laeuten(k, .3, .2); });
-  S(14, F, f('f_spalt'), k => { const m = k.w('Mit'); k.weg(.5); k.cam([[0, 960, 540, 1.02], [m, 960, 520, 1.03], [m + 1.2, 940, 470, 1.2, 'io']]); Z.oben(k); Z.lotte(k); O.spalt(k, { y: 120, h: 640 }); O.laeuten(k, .3, .5); });
+  S(14, F, f('f_spalt'), k => { k.weg(.5); k.cam([[0, 960, 540, 1.02], [k.d, 960, 530, 1.05, 'lin']]); Z.oben(k); Z.lotte(k); O.spalt(k, { y: 120, h: 640 }); O.laeuten(k, .3, .5); });
+  S([14, 'Mit'], F, f('f_spalt'), k => { k.weg(.5); k.cam([[0, 940, 440, 1.36], [k.d, 940, 430, 1.5, 'lin']]); Z.oben(k); Z.lotte(k); O.spalt(k, { y: 120, h: 640 }); O.laeuten(k, .3, .84); });
 };
