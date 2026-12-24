@@ -1,0 +1,37 @@
+// Folge 4, Kapitel "epilog": Donnerstag. Deiner. Und das Gloeckchen wandert.
+module.exports = (S, T) => {
+  const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H, K = [.92, .84, .82];
+  const SITZ = (k, n, o = {}) => A(k, n, [1.24, .2], 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'neutral', ...o });
+  const SD = (k, o = {}) => A(k, 'du14p', [-.62, .2], 0, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: 'neutral', ...o });
+  const TA = k => { k.prop('tasse', { welt: [.1, .1, .755], art: 'ente', dampf: 1 }); k.prop('tasse', { welt: [.75, .1, .755], art: 'anker', dampf: 1 }); };
+  Z(1, 's.snw1', k => { k.mood('warm'); k.text('Sechs Wochen später', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); k.sfx('snore', .8, .4); }, { weg: [0, .4, 'lin'] });
+  Z([1, 'Du'], 'z.sz1', k => { k.sfx('snore', .3, .4); A(k, 'du14p', [-1.2, 1.25, .56], -58, { legs: 'sitfloor', arms: 'lap', emo: 'sleep' }); }, { weg: [0, .5, 'lin'], tint: '#7f8bd0' });
+  Z([1, 'Seit'], 's.snn9', k => { k.sfx('wind', 0, .3); }, { weg: [0, .8, 'lin'] });
+  Z([1, 'Kalle'], 's.sdn9', k => { A(k, 'kalle0', [-.15, .65], -72, { emo: 'happy' }); }, { weg: [0, .4, 'lin'] });
+  Z([1, 'Man'], 's.sdm2', k => { A(k, 'kalle0', [.5, 1.0], 190, { emo: 'happy', arms: 'wave' }); A(k, 'marquardt', [-.9, 1.0], -20, { emo: 'confused', noblink: true, look: [.2, -.2], arms: 'think' }); }, { weg: [.4, .8, 'lin'] });
+  Z([1, 'Timo'], 't.gt1', k => { const x = k.kf([[0, -1.3], [3, -.3, 'lin']]); k.prop('maeher', { welt: [x + .75, .1] }); A(k, 'timo', [x, .1], 0, { emo: 'tired', legs: 'walk', arms: { L: [.0, .4, 'grip', 0, 'front', undefined, .95], R: [.0, .4, 'grip', 0, 'front', undefined, .95] } }); k.sfx('engine', 0, .5); }, { weg: [.1, .5, 'lin'] });
+  Z([1, 'Und'], 't.gn1', k => { const d = k.kf([[0, 1.6], [2.4, .7, 'lin']]); k.prop('dachs', { welt: [d, -.3], s: 1.1 }); A(k, 'papab', [-1.0, .3], -20, { emo: 'shocked', noblink: true, look: [.3, .7], arms: { L: [.2, .9, 'relax'], R: [.05, .3, 'point', 0, 'front', undefined, .9] } }); k.sfx('munch', .6, .3); }, { weg: [.2, .6, 'lin'] });
+  Z([1, 'aber'], 's.sdm2', k => { A(k, 'papa', [0, .8], -85, { emo: 'worried', arms: { L: [.5, .35, 'palm', 0, 'front'], R: [.5, .35, 'palm', 0, 'front'] } }); A(k, 'mama', [-1.1, .95], -45, { emo: 'deadpan', noblink: true }); A(k, 'zoellner', [1.1, .95], -135, { emo: 'deadpan', noblink: true }); }, { weg: [.5, .8, 'lin'] });
+  Z(2, 's.sdz0', k => { k.prop('plan', { welt: [-1.0, 3.55], hoch: 1.2, s: 1.2, letzt: 1 }); k.sfx('paper', .3, .4); }, { weg: [0, .6, 'lin'] });
+  Z([2, 'Donnerstag'], 's.sdz0', k => { k.prop('plan', { welt: [-1.0, 3.55], hoch: 1.2, s: 1.7, letzt: 1 }); }, { weg: 1 });
+  Z([2, 'Deiner'], 's.sdn9', k => { A(k, 'du14', [-.12, .5], -72, { emo: [[0, 'neutral'], [.8, 'calm']], noblink: true }); }, { weg: [.4, .6, 'lin'] });
+  Z(3, 'z.sz2', k => { const w = .2; k.prop('wecker', { welt: [-.75, 1.05, .58], s: 1.1, klingel: Math.sin(k.t * 60), zeit: '3:12' }); A(k, 'du14p', [-1.35, 1.35, .56], -62, { legs: 'sitfloor', arms: 'lap', emo: [[0, 'sleep'], [1.0, 'tired']] }); H.uhr(k, '3:12', .3); k.sfx('ding', w, .5); k.sfx('ding', w + .4, .5); k.sfx('ding', w + .8, .5); }, { weg: [.2, .5, 'lin'], tint: '#8a94d8' });
+  Z([3, 'Du'], 's.snm2', k => { H.gang(k, 'du14p', [.9, 2.7], [-.6, .3], 0, 3, { emo: 'calm' }); for (let i = 0; i < 6; i++) k.sfx('tap', .2 + i * .42, .3); }, { weg: [.1, .5, 'lin'] });
+  Z([3, 'Hinter'], 's.slw1', k => { A(k, 'du14p', [[0, -.3, -.2], [4, -.9, -2.3, 'lin']], -105, { legs: 'walk' }); }, { weg: [.1, .4, 'lin'] });
+  Z([3, 'Nur'], 'k.st1', k => { A(k, 'kalle0', [.45, 1.25], 60, { emo: 'calm', arms: HALTEN('R', .3), hold: { R: { p: 'tasse', art: 'anker', dampf: 1 } } }); A(k, 'mamab', [-.5, 1.3], 60, { emo: 'calm', arms: HALTEN('R', .3), hold: { R: { p: 'tasse', dampf: 1 } } }); }, { weg: [.3, .6, 'lin'], tint: '#7f8bd0' });
+  Z(4, 'p.nv2', k => { const an = k.w('rein') + .1; k.prop('stuhl', { welt: [0, -.72, .48] }); A(k, 'du14p', [0, -.75, .94], 85, { emo: 'neutral', look: [0, -.8], pitch: -.4, arms: { L: [.2, .9, 'relax'], R: [.1, -.85, 'grip', 0, 'front', undefined, .3] } }); k.sfx('squeak', .9, .5); k.sfx('squeak', 1.5, .5); }, { weg: [.2, .5, 'lin'] });
+  Z([4, 'neue'], 'p.ev4', k => { const a = Math.max(0, 1 - k.t * 3); if (a > 0) k.draw(c => { c.fillStyle = `rgba(25,20,60,${a * .7})`; c.fillRect(-60, -60, 2040, 1200); }); H.schein(k, 0, -.42, 2.72, 1.5, .5); k.sfx('tick', .1, .9); }, { weg: .5 });
+  Z([4, 'Und', 2], 'p.ev2', k => { k.prop('stuhl', { welt: [.62, -.85, .48] }); A(k, 'petersen', [.12, -.6, .48], -85, { emo: 'neutral', look: [-.2, .7], pitch: .4 }); A(k, 'du14p', [-.62, -.95, .32], 35, { emo: 'determined', look: [.2, .2], arms: { L: [.0, .3, 'grip', 0, 'front', undefined, .95], R: [.0, .28 + .05 * Math.sin(k.t * 6), 'grip', 0, 'front', undefined, .95] } }); }, { weg: [.4, .8, 'lin'], amb: K });
+  Z(5, 'p.ev3', k => { A(k, 'petersenG', [-.05, -.6, .48], -70, { emo: 'neutral', look: [[0, 0, .8], [.7, .3, 0]], noblink: true }); k.sfx('bling', .1, .5); }, { weg: [.6, .8, 'lin'], amb: K });
+  Z(6, 'p.ev2', k => { A(k, 'petersenG', [.35, -.6, .48], -100, { emo: 'neutral' }); A(k, 'du14p', [-.5, -.85, .48], -62, { emo: 'deadpan', noblink: true }); }, { weg: [.8, 1, 'lin'], amb: K });
+  Z(7, 'p.ev3', k => { A(k, 'petersenG', [-.05, -.6, .48], -70, { emo: 'confused', noblink: true, look: [.3, 0] }); }, { weg: [.8, 1, 'lin'], amb: K });
+  Z(8, 'p.ev2', k => { A(k, 'petersenG', [.35, -.6, .48], -100, { emo: 'confused' }); A(k, 'du14p', [-.5, -.85, .48], -62, { emo: 'smug', noblink: true }); }, { weg: 1, amb: K });
+  Z(9, 'p.xk4', k => { }, { weg: [0, .7, 'lin'] });
+  Z([9, 'Er'], 'p.xk7', k => { }, { weg: .5 });
+  Z(10, 'p.ek5', k => { const s = k.w('schiebst'); A(k, 'du14p', [-.62, .2], 0, { emo: 'neutral', arms: 'lap', seat: H.duSitz(14), legs: [[0, 'sit'], [s - .1, 'sitkick'], [s + 1.0, 'sit']] }); k.sfx('creak', s + .05, .8); }, { weg: .5, amb: K });
+  Z([10, 'Mit'], 'p.xk1', k => { TA(k); SD(k); A(k, 'petersenG', [1.75, -.5], 160, { emo: 'calm', noblink: true }); }, { weg: [0, .3, 'lin'], amb: K });
+  Z([10, 'Zwei'], 'p.ek6', k => { k.prop('tasse', { welt: [.1, .25, .755], art: 'ente', dampf: 1, s: 1.3 }); k.prop('tasse', { welt: [.65, .25, .755], art: 'anker', dampf: 1, s: 1.3 }); }, { weg: [.2, .7, 'lin'] });
+  Z([10, 'Und'], 'p.ev1', k => { H.schein(k, 0, -.5, 2.6, 2.6, .35); k.sfx('chirp', .4, .2); }, { weg: [.2, .7, 'lin'] });
+  Z(11, 'p.ek2', k => { TA(k); A(k, 'petersenG', [1.24, .2], -155, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'neutral', noblink: true }); }, { weg: [.4, .7, 'lin'], amb: K });
+  Z(12, 'p.ek3', k => { TA(k); A(k, 'du14p', [-.62, .2], -25, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: [[0, 'deadpan'], [1.6, 'smug']], noblink: true }); }, { weg: [.4, .8, 'lin'], amb: K, off: -.35 });
+};
