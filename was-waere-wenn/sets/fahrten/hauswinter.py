@@ -1,3 +1,4 @@
+import os
 """Kamerafahrten am Haus im Schnee (Version 2). a: Vorderseite (Front y -2.7, Traufe y -3.2 z 3.79, Leiter -1.2/-3.5), b: Garten, c: Opas Fenster."""
 _FIN = '--final' in sys.argv
 
@@ -24,7 +25,7 @@ def group(fn, x, y, z=0, rot=0, s=1.0):
 
 
 def L(id, *P, **k):
-    fahrt('hauswinter', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **{'flicken': 2 if _FIN else 0, 'samples': 4 if _FIN else None, **k})
+    fahrt('hauswinter', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **{'flicken': int(os.environ.get('FAHRT_FLICKEN', 2)) if _FIN else 0, 'samples': 4 if _FIN else None, **k})
 
 
 bpy.context.scene.view_settings.exposure = .42

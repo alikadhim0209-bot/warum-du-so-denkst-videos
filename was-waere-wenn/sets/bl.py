@@ -703,7 +703,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     s = bpy.context.scene
     d = os.path.join(FAHRTEN, '%s_%s' % (name, id))
     os.makedirs(d, exist_ok=True)
-    mass = float(os.environ.get('FAHRT_MASS', 1)) if final else .5
+    mass = float(os.environ.get('FAHRT_MASS', 1.0 if final else .5))
     if exposure is not None:
         s.view_settings.exposure = exposure
     bw, bh = int(round(1920 * mass * rand / 2)) * 2, int(round(1080 * mass * rand / 2)) * 2
@@ -725,8 +725,14 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     s.render.image_settings.file_format, s.render.image_settings.color_mode, s.render.image_settings.color_depth, s.render.image_settings.compression = 'PNG', 'RGB', '8', 30
     zeiten = []
     alt_kam = s.camera
-    for i, k in enumerate(K):
-        zeiten.append(_stuetzbild(k, os.path.join(d, 'neu%d.png' % i), mass, bw, bh))
+    alt_f = os.path.join(d, 'fahrt.json')
+    if os.environ.get('FAHRT_WEITER') and os.path.exists(alt_f):              # FAHRT_WEITER=1: fertige Stuetzbilder gleicher Groesse behalten, nur weiter flicken
+        A = json.load(open(alt_f))
+        if A['mass'] == mass and json.dumps(A['stuetzen'][:len(K)]) == json.dumps(K):
+            K, zeiten = A['stuetzen'], list(A['sekunden'])
+    fertig = len(zeiten)
+    for i, k in enumerate(K[fertig:]):
+        zeiten.append(_stuetzbild(k, os.path.join(d, 'neu%d.png' % (fertig + i)), mass, bw, bh))
     T, S = _geometrie()
     h = hashlib.md5(T.tobytes() + S.tobytes()).hexdigest()[:10]
     for n, A in (('geo_', T), ('sol_', S)):
@@ -739,7 +745,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
         if L:
             o = max(L, key=lambda o: o.data.energy)
             sonne = [round(v, 5) for v in (o.matrix_world.to_3x3() @ Vector((0, 0, -1)))]
-    for i in range(len(K)):
+    for i in range(fertig, len(K)):
         os.replace(os.path.join(d, 'neu%d.png' % i), os.path.join(d, 'k%d.png' % i))
     F = {'set': name, 'ansicht': ANSICHT, 'geo': 'geo_%s.npy' % h, 'mass': mass, 'stuetzen': K, 'sonne': list(sonne) if sonne else None, 'dreiecke': len(T), 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': zeiten, 'stand': hashlib.md5((h + str(K) + str(time.time())).encode()).hexdigest()[:8]}
 

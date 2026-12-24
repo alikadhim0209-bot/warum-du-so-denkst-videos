@@ -1,3 +1,4 @@
+import os
 """Kamerafahrten in und vor der Baeckerei (Version 2). a: Raum x -3.7..3.7, y -2.5..2.5, Theke x .1..3.68, y .2..1.04 (Platte z 1.04), Tuer links (y .7). b: Gehweg y -1.4..2, Fassade y 2.2."""
 _FIN = '--final' in sys.argv
 
@@ -24,7 +25,7 @@ def group(fn, x, y, z=0, rot=0, s=1.0):
 
 
 def L(id, *P, **k):
-    fahrt('baeckerei', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **{'flicken': 2 if _FIN else 0, 'samples': 4 if _FIN else None, **k})
+    fahrt('baeckerei', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **{'flicken': int(os.environ.get('FAHRT_FLICKEN', 2)) if _FIN else 0, 'samples': 4 if _FIN else None, **k})
 
 
 if ANSICHT == 'a':
