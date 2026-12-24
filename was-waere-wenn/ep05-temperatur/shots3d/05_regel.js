@@ -25,7 +25,7 @@ module.exports = (S, T) => {
     for (let i = 0; i < 60; i++) { const a = i * 6 * D, r = i % 5 ? 158 : 146; line(c, [[Math.sin(a) * r, -Math.cos(a) * r], [Math.sin(a) * 164, -Math.cos(a) * 164]], i % 5 ? 3 : 9); } z(240 + m * .5, 84, 17, INK); z(m * 6, 132, 11, INK); z(num(o.sek, t, 0), 140, 5, '#e8432f'); fl(c, ell(0, 0, 13), '#f0604d', 6); });
   P.reg('regel_schneefall', (c, o, t) => { for (let i = 0; i < 46; i++) { const u = (t * (.16 + rnd(i) * .1) + rnd(i + 200)) % 1; c.beginPath(); c.arc((rnd(i + 40) - .5) * 640 + Math.sin(t * .8 + i) * 22, -1150 + u * 1150, 5 + rnd(i + 90) * 6, 0, 7); c.fillStyle = col('#f4f8ff'); c.fill(); } });
   P.reg('regel_schneehand', (c, o, t) => { const s = 1 - .75 * num(o.weg, t, 0); c.scale(s, s); q(c, smooth([[-44, 6], [-40, -20], [-16, -38], [14, -40], [38, -22], [46, 6], [0, 14]]), '#ffffff', 6, 16); });
-  P.reg('regel_pizza', (c, o, t) => { q(c, poly(o.biss ? [[-34, -78], [34, -78], [15, -12], [8, -20], [0, -13], [-8, -20], [-15, -12]] : [[-34, -78], [34, -78], [4, 24], [-4, 24]]), '#f2b53a', 6, 8); q(c, rr(-42, -94, 84, 24, 12), '#c98542', 6, 6); for (const [x, y] of [[-12, -52], [12, -40], [0, -16]].slice(0, o.biss ? 2 : 3)) fl(c, ell(x, y, 9, 8), '#c0392b', 3); for (let i = 0; i < 3; i++) { const u = (t * .5 + i / 3) % 1; c.save(); c.globalAlpha *= Math.sin(u * Math.PI) * .6; oh(c, ell(-14 + i * 14 + Math.sin(u * 5) * 8, -96 - u * 80, 8 + u * 12), '#ffffff'); c.restore(); } });
+  P.reg('regel_pizza', (c, o, t) => { q(c, poly(o.biss ? [[-34, -78], [34, -78], [15, -12], [8, -20], [0, -13], [-8, -20], [-15, -12]] : [[-34, -78], [34, -78], [4, 24], [-4, 24]]), '#f2b53a', 6, 8); q(c, rr(-42, -94, 84, 24, 12), '#c98542', 6, 6); for (const [x, y] of [[-12, -52], [12, -40], [0, -16]].slice(0, o.biss ? 2 : 3)) fl(c, ell(x, y, 9, 8), '#c0392b', 3); for (let i = 0; i < 3; i++) { const u = (t * .5 + i / 3) % 1; c.save(); c.globalAlpha *= Math.sin(u * Math.PI) * .35; oh(c, ell(-14 + i * 14 + Math.sin(u * 5) * 8, 30 + u * 46, 7 + u * 9), '#ffffff'); c.restore(); } });
 
   // ---------- Bausteine ----------
   const O = { du: [1.2, .35], papa: [2.05, 1.35], mama: [2.76, .58] }, LAMPE = { hell: .9 };
@@ -75,10 +75,10 @@ module.exports = (S, T) => {
     alle(k, { arms: h1('L', .1, .2, 'grip', .62), hold: { L: { p: 'regel_toast', s: 1.15, y: -14, stufe: 2 } }, look: [.3, 0] }, { look: [-.45, .7], tilt: -3 }, { look: [.2, .3] });
   }, { weg: [.55, .85, 'lin'], cam: [1000, 470, 1.4] });
   // ===== 3 umdrehen =====
-  H.S(3, 'kueche.a3', k => { const u = k.w('um') - .15, w = k.kf([[0, 1], [u - .35, 1], [u + .2, -1, 'io']]), b = Math.max(.05, Math.abs(w)); k.sfx('swish', u - .3, .3); k.sfx('click', u + .2, .5);
-    tisch(k, { aus: 't' }); papa(k, { look: [.1, .5] });
-    k.draw(c => { c.translate(960, 560); c.scale(b, 1); c.scale(2.1, 2.1); P.draw(c, 'regel_thermo', { wert: 200, seite: w < 0 ? 'hinten' : 'vorn' }, k.t); }, true);
-    H.gross(k, 'e5_handruecken', { ...PH, seite: 'L', x: 960 - 200 - 130 * b, y: 760, s: 1.15, rot: 38, beug: [.2, .55, .6, .65, .6] }); H.gross(k, 'e5_handruecken', { ...PH, x: 960 + 200 + 130 * b, y: 760, s: 1.15, rot: -38, beug: [.2, .55, .6, .65, .6] });
+  H.S(3, 'kueche.a3', k => { const u = k.w('um') - .15, w = k.kf([[0, 1], [u - .35, 1], [u + .2, -1, 'io']]), b = Math.max(.05, Math.abs(w)), dy = 10 - 16 * k.t; k.sfx('swish', u - .3, .3); k.sfx('click', u + .2, .5);
+    tisch(k, { aus: 't' }); mama(k, { look: [-.4, .1] }); papa(k, { look: [.1, .5] });
+    k.draw(c => { c.translate(960, 560 + dy); c.scale(b, 1); c.scale(2.1, 2.1); P.draw(c, 'regel_thermo', { wert: 200, seite: w < 0 ? 'hinten' : 'vorn' }, k.t); }, true);
+    H.gross(k, 'e5_handruecken', { ...PH, seite: 'L', x: 960 - 200 - 130 * b, y: 760 + dy, s: 1.15, rot: 38, beug: [.2, .55, .6, .65, .6] }); H.gross(k, 'e5_handruecken', { ...PH, x: 960 + 200 + 130 * b, y: 760 + dy, s: 1.15, rot: -38, beug: [.2, .55, .6, .65, .6] });
   }, NAH);
   // ===== 4 Anleitung =====
   H.S(4, 'kueche.a_e5a3', k => { const a = k.w('erst') - .1;
@@ -86,25 +86,25 @@ module.exports = (S, T) => {
     papa(k, { arms: [[0, PT], [a - .3, PT], [a + .1, { L: [.66, -.66, 'pointup', 0, 'front', undefined, .1], R: PR }]], emo: 'proud', look: [-.2, -.05], tilt: 3 });
   }, { weg: [.85, .2, 'lin'] });
   // ===== 5 Hinten ist eingeritzt =====
-  H.S(5, 'kueche.a3', k => { tisch(k, { aus: 't' });
+  H.S(5, 'kueche.a3', k => { tisch(k, { aus: 't' }); mama(k, { look: [-.4, .1] });
     const y = [[0, 40], [.35, 0, 'out'], [1.5, -14, 'lin']]; H.gross(k, 'e5_handruecken', { ...PH, x: 905, y: [[0, 1060], [.35, 1020, 'out'], [1.5, 1006, 'lin']], s: 1.35, rot: 8, beug: [0, .5, .55, .55, .5] });
     gThermo(k, { seite: 'hinten', s: 2.15, y: y.map(([t, v, e]) => [t, v + 485, e]), rot: -3 });
   }, NAH);
   H.S([5, 'Deine'], 'kueche.a4', k => { tisch(k);
     du(k, { blick: -8, arms: h1('R', .05, -.06, 'open', .45), zahl: 'R', zahlG: 1.25, look: [-.3, .15], tilt: 3 });
   }, { weg: .5, cam: [[0, 960, 470, 1.26], [1.7, 960, 470, 1.34, 'lin']] });
-  H.S([5, 'die', 2], 'kueche.a3', k => { const e = k.w('einstellst'); k.sfx('tick', e, .4); tisch(k, { aus: 't' });
+  H.S([5, 'die', 2], 'kueche.a3', k => { const e = k.w('einstellst'); k.sfx('tick', e, .4); tisch(k, { aus: 't' }); mama(k, { look: [-.4, .1] });
     H.gross(k, 'e5_thermo', { x: 1330, y: 560, s: [[0, 2.2], [e, 2.2], [e + .12, 2.36, 'out'], [e + .32, 2.25]], wert: 200 }); H.gross(k, 'e5_handruecken', { ...DH, x: 600, y: [[0, 760], [.3, 600, 'out']], s: [[0, 1.35], [e, 1.35], [e + .12, 1.42, 'out'], [e + .32, 1.35]], rot: -4 });
   }, NAH);
-  H.S([5, 'bis'], 'kueche.a3', k => { const m = k.w('einschläfst'); tisch(k, { aus: 't' });
+  H.S([5, 'bis'], 'kueche.a3', k => { const m = k.w('einschläfst'); tisch(k, { aus: 't' }); mama(k, { look: [-.4, .1] });
     gThermo(k, { seite: 'hinten', s: [[0, 5], [1.2, 5.3, 'lin']], x: 770, y: 1010 }); finger(k, [[0, 1330], [m - .25, 1290], [m, 1075, 'out']], [[0, 860], [m - .25, 830], [m, 610, 'out']], { ...PH, s: 1.5, rot: -30 });
   }, NAH);
   // ===== 6 Und darunter =====
   H.S(6, 'kueche.a_e5a3', k => { tisch(k, { seite: 'hinten', aus: 'd', thermo: [1.78, .72, Z] }); mama(k, { look: [-.5, .3] });
-    papa(k, { arms: h1('R', .08, .47, 'point', .7, PR), look: [-.1, .8], pitch: .3 });
+    papa(k, { arms: h1('R', .08, .41, 'point', .7, PR), look: [-.1, .8], pitch: .3 });
   }, { weg: [.7, .95, 'lin'] });
-  H.S([6, 'Wer'], 'kueche.a3', k => { const n = k.w('nicht'), s = k.w('bleibt'); k.sfx('click', s, .4); tisch(k, { aus: 't' });
-    gThermo(k, { seite: 'hinten', s: 3.7, x: 940, y: [[0, 330], [.4, 300]], wackel: [[s - .02, 0], [s + .06, 1.2], [s + .2, 0]] });
+  H.S([6, 'Wer'], 'kueche.a3', k => { const n = k.w('nicht'), s = k.w('bleibt'); k.sfx('click', s, .4); tisch(k, { aus: 't' }); mama(k, { look: [-.4, .1] });
+    gThermo(k, { seite: 'hinten', s: [[0, 3.7], [2.25, 3.84, 'lin']], x: 940, y: [[0, 330], [.4, 300]], wackel: [[s - .02, 0], [s + .06, 1.2], [s + .2, 0]] });
     finger(k, [[0, 1000], [n - .1, 760, 'io'], [n + .5, 1000, 'io'], [s - .15, 1000], [s, 1125, 'out']], [[0, 900], [n - .1, 700, 'io'], [n + .5, 470, 'io'], [s - .15, 470], [s, 610, 'out']], { ...PH, s: 1.4, rot: -34 });
   }, NAH);
   // ===== 7, 8 Ist das schon mal einem passiert? =====
@@ -122,17 +122,17 @@ module.exports = (S, T) => {
   }, { weg: .5 });
   // ===== 10 behalten, schlafen =====
   H.S(10, 'kueche.a_e5a3', k => { const b = k.w('behalten') - .2; k.sfx('swish', b, .15); const g = k.p01(b, b + .45);
-    tisch(k, { thermo: [1.92 - .16 * g, .92 - .16 * g, Z] }); mama(k, { look: [-.4, .1] }); papa(k, { arms: [[0, h1('R', .05, .33, 'point', .55, PR)], [b, h1('R', .05, .33, 'point', .55, PR)], [b + .42, h1('R', .05, .48, 'point', .84, PR)]], look: [[0, -.1, .7], [b + .5, -.2, .1]] });
+    tisch(k, { thermo: [1.92 - .16 * g, .92 - .16 * g, Z] }); mama(k, { look: [-.4, .1] }); papa(k, { arms: [[0, h1('R', .05, .37, 'point', .5, PR)], [b, h1('R', .05, .42, 'point', .84, PR)]], look: [[0, -.1, .7], [b + .5, -.2, .1]] });
   }, { weg: [.3, .9, 'lin'] });
-  H.S([10, 'Aber'], 'kueche.a_e5a3', k => { tisch(k, { thermo: [1.76, .76, Z] }); papa(k, { arms: h1('R', .05, .42, 'point', .9, PR), look: [-.2, 0], tilt: [[0, 0], [k.w('Jede'), 0], [k.w('Jede') + .3, 5]] });
-  }, { weg: [.25, 0, 'lin'], cam: [700, 450, 1.38] });
+  H.S([10, 'Aber'], 'kueche.a_e5a3', k => { tisch(k, { thermo: [1.76, .76, Z] }); mama(k, { look: [-.4, .1] }); papa(k, { arms: h1('R', .05, .42, 'point', .9, PR), look: [-.2, 0], tilt: [[0, 0], [k.w('Jede'), 0], [k.w('Jede') + .3, 5]] });
+  }, { weg: [.25, 0, 'lin'], cam: [920, 450, 1.28] });
   H.S([10, 'Bevor'], 'kueche.a2', k => { alle(k, { look: [.3, 0] }, { arms: TISCHHAND, kopf: [[0, 0], [.08, 0], [.45, -55]], look: [[0, 0, 0], [.1, -.8, -.1]] }, { look: [0, 0] });
   }, { weg: .5, cam: [700, 430, 1.36] });
   // ===== 11 Raedchen sitzt fest, alles nimmt die Temperatur an =====
   H.S(11, 'kueche.a4', k => { k.mood('neugierig'); tisch(k, { aus: 't' });
     du(k, { blick: -4, arms: { L: [-.08, .4, 'grip', 0, 'front', undefined, .55], R: [-.1, .3, 'grip', 0, 'front', undefined, .55] }, hold: { L: { p: 'e5_thermo', s: .36, wert: 200, y: -36 } }, look: [0, .75], pitch: .2 });
   }, { weg: .5, cam: [960, 520, 1.2] });
-  H.S([11, 'sitzt'], 'kueche.a3', k => { k.sfx('streng', .1, .4); k.sfx('click', k.w('fest'), .5); tisch(k, { aus: 't' }); const z = Math.sin(k.t * 34) * (k.t < k.w('fest') + .1 ? 1 : 0), y = 400 + z * 5;
+  H.S([11, 'sitzt'], 'kueche.a3', k => { k.sfx('streng', .1, .4); k.sfx('click', k.w('fest'), .5); tisch(k, { aus: 't' }); mama(k, { look: [-.4, .1] }); const z = Math.sin(k.t * 34) * (k.t < k.w('fest') + .1 ? 1 : 0), y = 400 + z * 5;
     H.gross(k, 'e5_handruecken', { ...DH, seite: 'L', x: 560, y: 800, s: 1.35, rot: 46, beug: [.1, .3, .35, .4, .4] });
     gThermo(k, { x: 900, y: 560, s: 2.5, wackel: z * .7, rad: z * 5 }); finger(k, 1215 , y + 60, { ...DH, s: 1.35, rot: -58, beug: [.25, 0, .9, 1, 1] });
   }, NAH);
