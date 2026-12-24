@@ -1,7 +1,8 @@
 // Teil E, gemeinsame Bausteine fuer 21 irmi, 22 auswerfen, 23 ufer, 24 epilog: Orte, Angler, Requisiten, Schnuere, Lichtfleck.
 const fs = require('fs'), path = require('path'), O = JSON.parse(fs.readFileSync(path.join(__dirname, '../e2d_see.json')));
 const D = Math.PI / 180;
-module.exports = (S, { P, EASE, kf, rnd, shape, line, rr, ell, poly, smooth, tube, col, shade, INK, Look }) => {
+module.exports = (S, H) => { const { P, EASE, kf, rnd, shape, line, rr, ell, poly, smooth, tube, col, shade, INK, Look } = H;
+  const See = require('../e2d_see')({ clamp: (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ...H }); // Helfer von Teil D (angler, schwan, spur, wellen, schild ...)
   // ---------- Orte ----------
   const WZ = O.orte.wasser, A = O.angler, ort = O.orte;
   // Punkt im Boot (x zum Schnabel, y links, z ueber Wasserlinie) -> Welt; wie sets/e2d_see.py: Rz(kurs) Ry(-nick) Rx(roll)
@@ -11,9 +12,7 @@ module.exports = (S, { P, EASE, kf, rnd, shape, line, rr, ell, poly, smooth, tub
   const reg = (n, f) => { if (!P.names().includes(n)) P.reg(n, f); };
   // Thermoskanne: Silber, blitzblank; Ursprung = Boden. o.glanz 0..1 = Sonne auf dem Bauch, o.zu=false: ohne Deckel
   reg('e_kanne', (c, o, t) => {
-    shape(c, rr(-29, -118, 58, 118, 13), '#cfd6e2', { shW: 20 }); c.save(); rr(-26, -115, 52, 112, 11)(c); c.fillStyle = col('rgba(255,255,255,.85)'); c.fillRect(-18, -110, 10, 100); c.fillStyle = col('rgba(90,105,140,.35)'); c.fillRect(12, -110, 9, 102); c.restore();
-    line(c, [[-28, -100], [28, -100]], 6, '#8d97ab'); line(c, [[-28, -18], [28, -18]], 5, '#8d97ab');
-    if (o.zu !== false) { shape(c, rr(-25, -158, 50, 44, 11), '#e8ecf3', { shW: 14 }); line(c, [[-24, -138], [24, -138]], 5, '#9aa3b6'); }
+    P.draw(c, 'e2d_kanne', { deckel: o.zu === false ? 0 : 1 }, t); // dieselbe Kanne wie in Kapitel 19/20
     if (o.glanz) { const g = o.glanz, q = c.createRadialGradient(-6, -70, 0, -6, -70, 150 * g); q.addColorStop(0, 'rgba(255,255,240,1)'); q.addColorStop(.18, 'rgba(255,248,200,.9)'); q.addColorStop(1, 'rgba(255,236,150,0)'); c.fillStyle = q; c.beginPath(); c.arc(-6, -70, 150 * g, 0, 7); c.fill(); c.save(); c.translate(-6, -70); c.rotate((t || 0) * .25); c.fillStyle = '#fffdf0'; for (let i = 0; i < 4; i++) { c.rotate(Math.PI / 2); c.beginPath(); c.moveTo(-7 * g, 0); c.lineTo(0, -210 * g * (i % 2 ? .62 : 1)); c.lineTo(7 * g, 0); c.fill(); } c.restore(); }
   });
   // Becher aus dem Deckel; o.voll 0..1 Kakao, o.dampf
@@ -45,11 +44,8 @@ module.exports = (S, { P, EASE, kf, rnd, shape, line, rr, ell, poly, smooth, tub
   const R2 = require('../../engine/rig2'), R1 = require('../../engine/rig'); if (!R1.ARMS.glas) { R1.ARMS.glas = { L: [.1, -.6, 'grip', 0, 'front'], R: [.1, -.6, 'grip', 0, 'front'] }; R2.A3.glas = { k: [88, 34] }; }
   const glas = (o = {}) => (c, i) => { c.save(); c.translate(0, 4); P.draw(c, 'e_glas', { w: i ? i.w : 0, ...o }, 0); c.restore(); };
   // 64 Angler auf ihren Hockern. o.nur(a, i) filtert, o.emo/o.arms/o.blick/o.mehr(a, i) je Figur. Ueberspringt alles ausserhalb des Bildes.
-  const NAMEN = Array.from({ length: 24 }, (_, i) => 'm' + (i + 1)).filter(n => !['m5', 'm10', 'm15', 'm20'].includes(n));
   const RUTE = { L: [.1, .56, 'grip', 0, 'front', undefined, .5], R: [-.1, .62, 'grip', 0, 'front', undefined, .55] };
-  const angler = (k, o = {}) => { const L = [];
-    A.forEach((a, i) => { if (o.nur && !o.nur(a, i)) return; const p = k.p3(a.x, a.y, a.z + .8); if (p.z < .7 || p.z > (o.weit || 60) || p.x < -160 || p.x > 2080 || p.y < -200 || p.y > 1280) return; L.push([p.z, a, i]); });
-    L.sort((a, b) => b[0] - a[0]); for (const [z, a, i] of L) { const n = NAMEN[(i * 7) % NAMEN.length], f = v => typeof v === 'function' ? v(a, i) : v; k.actor(n, { welt: [a.x, a.y, a.z], blick: a.blick, legs: 'sit', seat: sitzE(k, n, .43), ruhig: true, noblink: z > 14, emo: ['neutral', 'deadpan', 'tired', 'neutral'][i % 4], arms: RUTE, tiefe: -.08, schatten: z > 22 ? 0 : 1, ...(o.emo ? { emo: f(o.emo) } : {}), ...(o.arms ? { arms: f(o.arms) } : {}), ...(o.blick !== undefined ? { blick: f(o.blick) } : {}), ...(o.mehr ? o.mehr(a, i) : {}) }); } };
+  const angler = (k, o = {}) => See.angler(k, (i, a) => { if (o.nur && !o.nur(a, i)) return null; const p = k.p3(a.x, a.y, a.z); if (p.z > (o.weit || 90)) return null; const f = v => typeof v === 'function' ? v(a, i) : v, q = { emo: ['neutral', 'deadpan', 'tired', 'neutral'][i % 4], arms: RUTE, noblink: p.z > 14 }; for (const n of ['emo', 'arms', 'blick', 'look']) if (o[n] !== undefined) q[n] = f(o[n]); return { ...q, ...(o.mehr ? o.mehr(a, i) : {}) }; }); // gleiche 16 Anglertypen wie in Kapitel 18-20
   // DU im Schwan (Bank am Heck), v = Ansicht; Fuss klemmt
   const duBoot = (k, v, o = {}) => { k.nass = 1; const b = boot(v), s = O.schwan[v], sitz = b(-.76, .34, .45); return k.actor('du', { welt: [sitz[0], sitz[1], sitz[2] - .43 + (o.hoeher === undefined ? v === 'm4' ? .3 : 0 : o.hoeher)], blick: s.kurs, legs: 'sit', seat: sitzE(k, 'du', .43), ruhig: true, schatten: 0, tiefe: -.06, emo: 'worried', arms: 'lap', ...o }); };
 
@@ -64,5 +60,5 @@ module.exports = (S, { P, EASE, kf, rnd, shape, line, rr, ell, poly, smooth, tub
   const decke = (f = '#4f8fd0') => (c, i) => { const s = Math.sin((i && i.dreh || 0) * D); shape(c, smooth([[-96 + s * 10, -176], [-60, -206], [60, -206], [96 + s * 10, -176], [118, -60], [112, 34], [0, 48], [-112, 34], [-118, -60]]), f, { shW: 34 }); line(c, [[s * 40, -196], [s * 46 + 6, -80], [s * 40, 40]], 7, shade(f, -.3)); for (const y of [-120, -40]) line(c, [[-108, y], [108, y]], 6, shade(f, .3)); };
   // Wort nur mit den Lippen: Mundoeffnung als talk-Keyframes ab t0
   const lippen = (t0, silben = 2, je = .34) => { const L = [[0, 0]]; for (let i = 0; i < silben; i++) L.push([t0 + i * je, 0], [t0 + i * je + je * .4, .75, 'io'], [t0 + i * je + je * .85, .05, 'io']); return L; };
-  return { O, ort, A, WZ, boot, irmi, IRMI, glas, angler, RUTE, duBoot, schnur, fleck, saum, decke, lippen, sitzE, stuhlSitz, SITZ };
+  return { See, O, ort, A, WZ, boot, irmi, IRMI, glas, angler, RUTE, duBoot, schnur, fleck, saum, decke, lippen, sitzE, stuhlSitz, SITZ };
 };
