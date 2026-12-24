@@ -13,7 +13,7 @@
 //         auf (Rumpf, 99), bar:false = mit Schuhen, arme, kopfzu, kopfneig wie oben
 // SCHLAF  k.actor('du14s', D.schlafgang(k, { welt:[[0,-2,0],[4,1,0,'lin']], blick:0 }))      bar:false = mit Schuhen;
 //         ohne Weg: freq = Schritte je Sekunde. Schritt passt sich dem Weg an.
-// BARFUSS k.actor('du14s', D.barfuss({ welt:[0,0], dreh:0 }))      sauber: sp: D.BARSAUBER   (sonst schwarz: D.BARFUSS)
+// BARFUSS k.actor('du14s', D.barfuss({ welt:[0,0], dreh:0 }))      nur fuer Figuren OHNE eigene Zehen (du..p); du..s bringt sie aus cast.js mit. sauber: sp: D.BARSAUBER
 //         k.prop('e4d_fuesse', { at:[960,560,1300], ansicht:'oben' })  oben|vorn, sauber, hose (Farbe), wackel 0..1, g
 // SCHATTEN D.bodenschatten(k, [x,y], [x,y], breite, staerke, 'r,g,b')
 // LAMPE   const L = D.lampe(k, { welt:[0,3.75,2.9], an:1, flacker:true })     VOR den Figuren aufrufen. Gibt { an, p, welt }.
@@ -63,7 +63,7 @@ function fuss3(c, r, A, t, n, sp, s, bar) {
   const platte = (h, e = 0) => { const o = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, x = Math.cos(a), y = Math.sin(a), X = x > 0 ? 38 + (vorn - 38 - e) * x : -6 + (30 - e) * x, b = x > 0 ? 29 : 25; o.push(P(X, y * (b - e) * (.92 + .08 * Math.abs(x)), h)); } return o; };
   const ob = platte(3), un = platte(bar ? 12 : 16), ring = []; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; ring.push(P(-4 + Math.cos(a) * 27, Math.sin(a) * 23, -36), P(44 + Math.cos(a) * 20, Math.sin(a) * 19, -14)); }
   const nn = r.nah3(n), sohle = () => { shape(c, poly(huelle(ob.concat(un))), so, { lw: 7, sh: false }); if (nn > .3) shape(c, poly(platte(bar ? 12 : 16, 7)), bar ? shade(so, .14) : shade(f, -.3), { lw: 0, sh: false }); };
-  const zehen = () => { for (let i = 0; i < 5; i++) { const g = [15, 11, 10, 9, 8][i], p = P(vorn + 2 - i * i * 1.1, (r.innen || 1) * (-20 + i * 10.5), 2); shape(c, ell(p[0], p[1], g * s), nn > .3 ? shade(so, .14) : f, { lw: 5, sh: false }); } };
+  const zehen = () => { for (let i = 0; i < 5; i++) { const g = [15, 11, 10, 9, 8][i], p = P(vorn + 2 - i * i * 1.1, (r.innen || 1) * (-20 + i * 10.5), 2); shape(c, ell(p[0], p[1], g * s), nn > .3 ? shade(so, .14) : shade(f, .16), { lw: 5, sh: false }); } };
   if (nn < -.1) sohle(); shape(c, poly(huelle(ob.concat(ring))), f, { shW: 16, lw: 8 }); if (bar) zehen(); if (nn >= -.1) sohle();
 }
 // Knie im Raum: a = Huefte, b = Knoechel, l1/l2 = Laengen, h = Richtung, in die es zeigt
@@ -111,7 +111,7 @@ D.liegt = (k, o = {}) => {
   if (an.emo === undefined) an.emo = 'neutral'; if (an.breit === undefined) an.breit = .34; return an;
 };
 D.kniet = (k, o = {}) => {
-  const sp = figur(k, o.figur || 'du14s', { ...(o.bar === false ? {} : D.BARFUSS), ...(o.sp || {}) }), r = raum(k, o, sp), { B, dreh } = r, s = Math.sin(dreh * G), nah = s >= 0 ? -1 : 1, L = B.leg, S = d => d < 0 ? 'L' : 'R', bar = o.bar !== false;
+  const sp = figur(k, o.figur || 'du14s', { ...(o.sp || {}) }), r = raum(k, o, sp), { B, dreh } = r, s = Math.sin(dreh * G), nah = s >= 0 ? -1 : 1, L = B.leg, S = d => d < 0 ? 'L' : 'R', bar = o.bar !== false;
   const l1 = L * .56, l2 = L * .5, lw = B.lw / 2, beine = {}, halb = o.hocke !== 'fersen', sitz = halb ? L * .62 : L * .5, auf = zahl(k, o.auf, 99);
   const unten = (d, vor) => ({ knie: [vor, d * B.tw * .27, lw], fuss: [vor - l2 - 10, d * B.tw * .24, 34], zehe: [-.75, 0, -.66], sohle: [-.66, 0, .75], fusshinten: true });
   const steht = d => ({ fuss: [L * .42, d * B.tw * .3, 26], l1: L * .56, l2: L * .56, hoch: [1, d * .25, .7], zehe: [1, d * .15, 0], sohle: [0, 0, -1] });
@@ -141,7 +141,7 @@ D.schlafgang = (k, o = {}) => {
   const sp = figur(k, o.figur || 'du14s', o.sp), B = Object.assign({}, RIG.BUILDS[sp.build || 'teen'], sp.dims || {}), geht = isKf(o.welt) || isKf(o.dx) || o.freq !== undefined;
   let ph = (o.freq || 0) * k.wt / 2; if (k.q3 && isKf(o.welt)) { let weg = 0; const U = (sp.h || B.h) / RIG.unitsTall(B); let p = F3.ortWelt(k, o.welt, 0); const n = Math.ceil(k.wt * 30); for (let i = 1; i <= n; i++) { const q = F3.ortWelt(k, o.welt, Math.min(k.wt, i / 30)); weg += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } ph = weg / U / (B.leg * 1.2667); }
   const w = geht ? Math.cos(ph * Math.PI * 2) * .13 : 0;
-  const a = { ruhig: true, emo: 'sleep', noblink: true, legs: geht ? 'walk' : 'stand', arms: { L: [.15, .96, 'relax', 0, 'mid', undefined, .05 - w], R: [.15, .96, 'relax', 0, 'mid', undefined, .05 + w] }, tilt: Math.sin(k.wt * .8) * 1.2 + 3, pitch: .25, kopf: 0, ...o }; delete a.figur; delete a.bar; return o.bar === false ? a : D.barfuss(a);
+  const a = { ruhig: true, emo: 'sleep', noblink: true, legs: geht ? 'walk' : 'stand', arms: { L: [.15, .96, 'relax', 0, 'mid', undefined, .05 - w], R: [.15, .96, 'relax', 0, 'mid', undefined, .05 + w] }, tilt: Math.sin(k.wt * .8) * 1.2 + 3, pitch: .25, kopf: 0, ...o }; delete a.figur; delete a.bar; return a;
 };
 
 // ================= Licht =================

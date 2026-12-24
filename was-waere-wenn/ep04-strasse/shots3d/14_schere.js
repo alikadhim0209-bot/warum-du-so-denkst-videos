@@ -24,7 +24,7 @@ module.exports = (S, T) => {
   B([1, 'Dann'], 's2', k => {
     const s = k.w('ab') - .1, f = k.p01(s + .04, s + .3, 'in'), ab = k.t >= s;
     const d = A(k, ab ? 'du14p' : 'du14g', DU, 90, { emo: 'determined', noblink: true, look: [0, .9], pitch: .6, arms: { L: [-.06, .56, 'palm', 0, 'front', undefined, .6], R: [.02, .2, 'grip', 0, 'front', undefined, .7] }, hold: { R: { p: 'schere', s: 1, rot: -62, auf: k.kf([[0, .38], [s - .12, .38], [s, .03], [s + .5, .03]]) } } });
-    if (ab) fein(k, .5, c => { const a = [d.neck[0], d.neck[1] + 14], z = [d.handL[0], d.handL[1] - 46 * d.s], x = a[0] + (z[0] - a[0]) * f, y = a[1] + (z[1] - a[1]) * f; c.translate(x, y); c.scale(d.s * 1.15, d.s * 1.15); P.draw(c, 'gloeckchen', { schwung: f < 1 ? 20 * Math.sin(k.t * 22) : 0 }); });
+    if (ab) fein(k, .5, c => { const a = [d.neck[0], d.neck[1] + 14], z = [d.handL[0] + 46 * d.s, d.handL[1] - 50 * d.s], x = a[0] + (z[0] - a[0]) * f, y = a[1] + (z[1] - a[1]) * f; c.translate(x, y); c.scale(d.s * 1.15, d.s * 1.15); P.draw(c, 'gloeckchen', { schwung: f < 1 ? 20 * Math.sin(k.t * 22) : 0 }); });
     k.sfx('squeak', s, .5); k.sfx('bling', s + .3, .7); }, { weg: [.45, 1, 'lin'], scharf: [1.1, 5] });
   // 4  Mama steht in der Tuer
   B(2, 's3', k => { A(k, 'mamab', MA, 150, { emo: 'shocked', noblink: true, arms: [[0, 'down'], [.12, { L: [.2, .85, 'relax'], R: [.5, .12, 'palm', 0, 'front'] }]] }); paar(k, 'du14p', DU, 90, { emo: 'deadpan', noblink: true, look: [.4, 0], arms: { R: [.2, .85, 'relax'], L: [.05, .5, 'palm', 0, 'front', undefined, .6] }, hold: { L: { p: 'gloeckchen', s: 1, y: -34 } } }); }, { weg: [.2, .6, 'lin'] });

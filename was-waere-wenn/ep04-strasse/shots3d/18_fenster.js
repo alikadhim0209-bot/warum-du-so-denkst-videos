@@ -6,8 +6,8 @@ module.exports = (S, T) => {
   const N = { amb: [.86, .9, 1] }, ER = '#cfc4ee', HAENGT = { L: [.2, .94, 'relax'], R: [.2, .94, 'relax'] };
   // Fadenrest am Kragen: hier hing das Gloeckchen
   const faden = o => { const m = o.mid; return { ...o, mid: (c, i) => { if (m) m(c, i); const a = i.dreh * Math.PI / 180, s = Math.sin(a), z = Math.cos(a); if (z < .1) return; c.save(); c.translate(i.neck[0] + s * i.B.tw * .42, i.neck[1] + 40); for (const p of [[[0, 0], [-5, 12], [-2, 24]], [[1, 0], [8, 9], [13, 20]]]) { line(c, p, 7); line(c, p, 3, '#ff5d73'); } c.restore(); } }; };
-  const du = (k, welt, o) => k.actor('du14s', D.barfuss(faden({ welt, ruhig: true, emo: 'neutral', noblink: true, arms: HAENGT, licht: L_, ...o })));   // wach
-  const geh = (k, welt, blick, o = {}) => k.actor('du14s', D.schlafgang(k, faden({ figur: 'du14s', welt, blick, licht: L_, ...o })));                     // Augen zu
+  const du = (k, welt, o) => k.actor('du14s', faden({ welt, ruhig: true, emo: 'neutral', noblink: true, arms: HAENGT, licht: L_, ...o }));   // wach
+  const geh = (k, welt, blick, o = {}) => k.actor('du14s', D.schlafgang(k, faden({ figur: 'du14s', bar: false, welt, blick, licht: L_, ...o })));                     // Augen zu
   const DA = [1.5, -2.62], L_ = [.016, .02, '#cfe0ff', .5], LAT = [-4.35, 2.95], DR = [-3.0, -9]; // Standort an der Laterne; Blick hinueber zu Petersen
   const erinnern = k => k.screen(c => { const g = c.createRadialGradient(960, 540, 620, 960, 540, 1180); g.addColorStop(0, 'rgba(226,232,255,0)'); g.addColorStop(1, 'rgba(226,232,255,.8)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });
   const M = (at, off, set, id, fn, tint = ER) => S(at, set, { fahrt: id, off, tint }, k => { k.trans('dissolve', .45); fn(k); erinnern(k); });                       // Erinnerung: weich ueberblendet, heller Rand
@@ -53,7 +53,7 @@ module.exports = (S, T) => {
   // 13 "Drueben" Hinter DU: die Strasse, gegenueber das dunkle Haus
   S(6, 'strasse_a', { fahrt: 'strasse_sn_df1', off: -.45, ...N }, k => { k.trans('dissolve', .4); k.mood('traurig'); k.weg([0, .7, 'lin']); du(k, [-3.95, 1.7], { zu: [-1.2, -9], kopf: [[0, -45], [.3, -45], [1.2, 0, 'io']] }); });
   // 14 "Die brennt sonst immer." Die Lampe ueber seiner Tuer, aus
-  S([6, 'Die'], 'petersen_b', { fahrt: 'petersen_nv1', off: -.15, ...N }, k => { k.weg([0, 1, 'lin']); du(k, [-1.5, -7.0], { zu: [.05, -.5], pitch: -.2, weich: 2 }); });
+  S([6, 'Die'], 'petersen_b', { fahrt: 'petersen_nv1', off: -.15, ...N }, k => { k.weg([0, 1, 'lin']); k.cam([1000, 349, 1.55]); du(k, [-1.3, -7.0], { zu: [.05, -.5], pitch: -.2, weich: 2 }); });
 
   // ================= Der Weg mit geschlossenen Augen =================
   // 15 "Du siehst fast nichts." Gesicht, Augen weit im Dunkeln
@@ -73,11 +73,11 @@ module.exports = (S, T) => {
   // 22 "Das Gartentor. Es quietscht nicht." Geht lautlos auf
   S([8, 'Das'], 'petersen_b', { fahrt: 'petersen_nqf1', off: -.12, ...N }, k => { const g = k.w('Gartentor') + .1; k.weg([0, .8, 'lin']); tor(k, k.kf([[g, 180], [g + 1.4, 100, 'io']])); geh(k, [[0, -.05, -5.2], [g + .5, -.05, -5.15], [k.d + .3, 0, -4.2, 'lin']], 88, { arms: [[0, HAENGT], [g - .3, { L: [.2, .94, 'relax'], R: [.1, .5, 'palm', 0, 'front', undefined, .8] }], [g + 1.3, HAENGT]] }); });
   // 23 "Irgendwer hat es all die Jahre geoelt." Kalle mit dem Kaennchen
-  M([8, 'Irgendwer'], -.2, 'petersen_b', 'petersen_tv1', k => { k.weg([.5, 1, 'lin']); k.cam([[0, 1000, 600, 1.1], [k.d, 1000, 610, 1.15]]); A(k, 'kalle', [1.15, -5.5], 165, { legs: 'crouch', emo: 'tired', look: [.2, .3], arms: { L: [.2, .9, 'relax'], R: [.05, .35, 'grip', 0, 'front', undefined, 1] }, hold: { R: { p: 'kanne18', s: .8 } } }); k.sfx('drip', .9, .25); });
+  M([8, 'Irgendwer'], -.2, 'petersen_b', 'petersen_tv1', k => { k.weg([.5, 1, 'lin']); k.cam([[0, 1000, 600, 1.1], [k.d, 1000, 610, 1.15]]); A(k, 'kalle', [1.15, -5.5], 165, { legs: 'crouch', emo: 'tired', look: [.2, .3], arms: { L: [.2, .9, 'relax'], R: [.05, .35, 'grip', 0, 'front', undefined, 1] } }); k.prop('kanne18', { welt: [.5, -5.75], hoch: .62, s: 1.5, schatten: 0 }); k.sfx('drip', .9, .25); });
 
   // ================= Der Fund =================
   // 24 "stoesst dein Fuss an etwas aus Holz"
-  S(9, 'petersen_b', { fahrt: 'petersen_nqf2', off: -.15, ...N }, k => { const s = k.w('stößt') + .15; k.trans('dissolve', .3); k.mood('keine'); k.weg(.2); geh(k, [[0, 1.42, -3.1], [s, 1.56, -2.32, 'lin']], 80, { legs: [[0, 'walk'], [s, 'stand']] }); k.sfx('tock', s, .8); });
+  S(9, 'petersen_b', { fahrt: 'petersen_nqf2', off: -.15, ...N }, k => { const s = k.w('stößt') + .15; k.trans('dissolve', .3); k.mood('keine'); k.weg(.2); geh(k, [[0, 2.45, -2.2], [s, 1.83, -1.88, 'lin']], 150, { legs: [[0, 'walk'], [s, 'stand']] }); k.sfx('tock', s, .8); });
   // 25 "Du machst die Augen auf."
   S([9, 'Du'], 'petersen_b', { fahrt: 'petersen_nqf3', off: -.2, ...N }, k => { const a = k.w('Augen') + .15; k.weg([.1, .6, 'lin']); k.schaerfe(3, 4); du(k, DA, { blick: 118, emo: [[0, 'sleep'], [a, 'neutral']], look: [[0, 0, 0], [a + .4, 0, 0], [a + .55, .1, .8]] }); });
   // 26 Der Stuhl, umgekippt
