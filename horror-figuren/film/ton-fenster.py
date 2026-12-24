@@ -101,6 +101,12 @@ def musik(name, t0, t1, von, g, ein=1, aus=1.2):
     x = K(name, von, von + t1 - t0, ein=ein, aus=aus); x /= np.sqrt((x**2).mean()) + 1e-6; leg(mu, t0, x*.1, g)
 musik('Suspense_Sound', a('E4'), a('T0'), 14, .30, 3, .6); musik('Suspense_Sound', w('E7', 8), a('N0'), 50, .42, 1, 1.5); musik('The_Sound_From', a('M6'), b('UMRISS', -.7), 20, .25, 2, .3)
 musik('Horror_Chase', a('M7', -.1), w('E14', 2), 22.5, .50, .1, .8); musik('The_Sound_From', a('E15'), a('E16'), 44, .36, 2, .2); musik('Horror_Chase', w('E16', 2), a('TASER'), 64, .48, .1, .05); musik('Doppelg', w('E20', 0), P['ende'] + .1, 46, .34, 2.5, .3)
-mu *= .42 + .58*frei
+mu *= .30 + .52*frei
+# je Satz nachregeln: Musik mindestens 18 dB unter der Stimme dieses Satzes, weiche Uebergaenge
+_r = lambda x: np.sqrt((x**2).mean()) + 1e-9; mk = np.ones(len(mu), F4)
+for z in Z.values():
+    i, j = int(z['a']*SR), min(int(z['b']*SR), len(mu)); s_ = st[i:j]; m_ = s_.max(1) > .02
+    if m_.any(): i0 = max(0, i - int(.25*SR)); mk[i0:j + int(.15*SR)] = np.minimum(mk[i0:j + int(.15*SR)], min(1, _r(s_[m_])*10**(-18.8/20)/_r(mu[i:j])))
+_n = int(.3*SR); _c = np.cumsum(np.concatenate([np.full(_n, mk[0]), mk, np.full(_n, mk[-1])])); mk = ((_c[_n:] - _c[:-_n])/_n)[_n//2:_n//2 + len(mu)]; mu *= mk[:, None].astype(F4)
 y = st + fx*(.62 + .38*frei) + mu; y[int((P['ende'] + .15)*SR):] *= 0; i = int((P['ende'] + .15)*SR); n = int(.12*SR); y[i - n:i] *= np.linspace(1, 0, n)[:, None]; leg(y, P['ende'] + .15, schlag(2.6, 700), .30)
 y = y[:int(DA*SR)]; m = np.abs(y).max(); sf.write(B + '/roh.wav', y/max(1, m/.98), SR); eff = lambda q: 20*np.log10(np.sqrt((q[st[:len(q)].max(1) > .02]**2).mean()) + 1e-9); print('Spitze', round(float(m), 2), 'Stimme', round(eff(st[:len(y)]), 1), 'Musik', round(eff(mu[:len(y)]), 1), 'Geraeusche', round(eff(fx[:len(y)]), 1))
