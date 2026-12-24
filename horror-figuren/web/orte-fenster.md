@@ -26,3 +26,13 @@ Weltmaße, y = 0 ist der Hof. Sims: 30 cm tief, Oberkante y = 33,6, Brüstung de
 - **Punkte:** `taeterB`, `frauB` (Zimmer drüben), `simsStart`, `simsEcke`, `simsNachbar`, `haustuerA`, `haustuerB`, `wegMitte`.
 - **Kameras:** `start` (Mann im Fenster, Tele), `startWeit` (dunkle Front, ein Licht), `zwillinge` (beide Häuser), `sims`, `ecke`, `seite` (Richtung Nachbar), `tief` (Blick nach unten), `vogel`, `unten`, `hof` (Hof auf Augenhöhe).
 - Rechenzeit: 0,5 bis 0,8 s je Bild bei 1080 × 1920.
+
+## 2. `wohnzimmer`: Wohnzimmer der Mutter, 12. Stock
+Ursprung = Fußboden unter der Fenstermitte an der Außenkante der Fassade, Fenster nach +z. Raum x −2,4 bis 2,4, z −4,9 bis −0,3, Höhe 2,5. In Weltmaße: + (−4 / 33,6 / 0). Draußen liegen derselbe Hof, das Haus gegenüber und der Sims wie in `hof`.
+
+- **Fenster:** 1,8 × 1,5 m, Brüstung 0,8 m, zwei Flügel nach innen. **Wohnungstür:** Rückwand, Mitte x = −1,5, 0,9 × 2,03 m, geht nach innen auf (Band links, Klinke bei x = −1,11, y = 1,05). Dahinter 4 m Hausflur.
+- **Laufweg:** Tür (−1,5 / −4,05) → über den Teppich → Fenster (0 / −0,95). Der Tisch steht rechts (1,22 / −1,85, Ø 0,95, Höhe 0,745), das Sofa links an der Wand. Der Weg in der Mitte ist frei. Aus dem Fenster: Stuhl 2 (Sitz 0,46) → Fensterbank (0,8) → Sims (z = 0,16).
+- **Schalter:** `vorhang(zu, spalt, mitte)` 0 offen, 1 bis auf den Spalt zu (Breite und Ort des Spalts in Metern, Vorgabe .05 und .42), `fenster(l, r)`, `wehen(k)` Schnee weht herein, `tasse(k)` 0 steht, 0–1 fällt vom Tisch (rund 0,4 s), 1–2 zerspringt, `lampe(k)`, `uhr(h, m)`, `klinke(k)`, `tuer(k)` (bis .07 hält die Kette, sie spannt sich mit), `kette(1/0)` vorgelegt oder hängend, `bruch(k)` Splitter an Schloss und Zarge, `spalt(licht, fuesse, dx)` Licht unter der Tür mit zwei Fußschatten, `flurlicht(k)`, `lichtB.setze(licht, vorhang)`, `treppeB(stock)`.
+- **Punkte:** `mutterFenster`, `duFenster`, `tisch`, `tasse1`, `tasse2` (fällt), `vorTuer`, `hinterTuer`, `fensterbank`, `sims`, `taeterB` (im Zimmer gegenüber), `klinke`, `stuhl1`, `stuhl2`.
+- **Kameras:** `totale`, `fenster`, `spalt` (Tele durch den Vorhangspalt auf das helle Fenster, dazu `vorhang(1, .12)`), `tisch`, `tassen`, `tuer`, `kette`, `tuerspalt`, `vonTuer` (aus dem Flur, dazu `tuer(1)`), `hinunter` (aus dem offenen Fenster in die Tiefe), `boden` (Scherben, dazu `tasse(2)`).
+- Rechenzeit: 1,1 bis 1,6 s je Bild bei 1080 × 1920.
