@@ -169,7 +169,7 @@ function setzen(k, p, male, o = {}) {
   const M = new Uint8Array(w * h), gras = bodenVon(k).gras || 0, boden = p.P[2] + (gras ? .014 : .045);
   for (let y = 0, i = 0; y < h; y++) {
     const Y = y + y0, hoch = (p.y + dy - Y) * jeH, zf = zs + p.dz * hoch, gr = zf - dick, vy = (Y + .5 - H / 2) * f, wz0 = K[8] * vy + K[11], wzx = K[5] * f; let j = Y * W + x0;
-    for (let x = 0; x < w; x++, i++, j++) { if (!a[i * 4 + 3]) continue; const z = zb[j]; if (z < (gras ? zf - .03 : gr)) { const wh = K[2] + z * (wz0 + wzx * (x + x0 + .5 - W / 2)); if (wh > boden && (z < gr || wh < P2 + gras)) { M[i] = 1; n++; } } if (M[i]) continue; if (a[i * 4 + 3] > 140 && z > zf - dick) zb[j] = zf; }
+    for (let x = 0; x < w; x++, i++, j++) { if (!a[i * 4 + 3]) { if (k.nass) { const z = zb[j]; if (z < gr && K[2] + z * (wz0 + wzx * (x + x0 + .5 - W / 2)) > boden) M[i] = 1; } continue; } const z = zb[j]; if (z < (gras ? zf - .03 : gr)) { const wh = K[2] + z * (wz0 + wzx * (x + x0 + .5 - W / 2)); if (wh > boden && (z < gr || wh < P2 + gras)) { M[i] = 1; n++; } } if (M[i]) continue; if (a[i * 4 + 3] > 140 && z > zf - dick) zb[j] = zf; }
   }
   if (n) {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!a[i * 4 + 3]) continue; let m = M[i], u = m, z = 1; // Kante ueber 3x3 glaetten
