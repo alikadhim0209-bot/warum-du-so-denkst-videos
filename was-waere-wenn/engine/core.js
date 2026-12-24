@@ -71,8 +71,8 @@ function loadEpisode(ep) {
   const chapters = []; for (const l of tl.lines) { let c = chapters.find(c => c.id === l.ch); if (!c) chapters.push(c = { id: l.ch, lines: [] }); c.lines.push(l); }
   const norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
   const find = (c, from, word, n = 1) => { // from: Startzeit (global)
-    const q = norm(word); let hits = [], k = n;
-    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && norm(w[0]).startsWith(q)) { hits.push(w); if (--k === 0) return w; }
+    const genau = word[0] === '=', roh = w => w.replace(/[^A-Za-zÄÖÜäöüß0-9]/g, ''), q = genau ? roh(word) : norm(word); let hits = [], k = n; // '=Wort': ganzes Wort, Gross/Klein genau
+    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && (genau ? roh(w[0]) === q : norm(w[0]).startsWith(q))) { hits.push(w); if (--k === 0) return w; }
     throw new Error(`Wort "${word}" (${n}.) nicht gefunden in ${c.id} ab ${from.toFixed(2)}`);
   };
   const shots = [];
