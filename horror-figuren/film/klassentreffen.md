@@ -474,3 +474,6 @@ Acht Teile wie oben, 60 bis 80 Sekunden, jeder Teil einzeln gebaut, geprüft, ge
 - [ ] Rendern in drei Teilen: `bash film/teil-klassentreffen.sh <1|2|3> <build-ordner>` (Teil 1: Hauptchat, Teile 2 und 3: Helfer, je eigener Branch `claude/klassentreffen-teil2` und `-teil3`). Alle aus demselben Commit, danach nichts mehr am Bild ändern.
 - [ ] Ton `film/ton-klassentreffen.py` (Katalog aus dem privaten Repo, höchstens 25 neue Geräusche)
 - [ ] Zusammensetzen, mischen, ganz prüfen, dann an den zentralen Chat melden (nichts hochladen)
+- Ton: Zeitliste fertig (`film/klassentreffen-tonplan.json`, `film/klassentreffen-szenen.json`, erzeugt mit `schritte.js` + `tonplan-klassentreffen.py`). Mischen macht der Ton-Chat mit `ton-klassentreffen.py` (Zweig `claude/langfilm-klassentreffen-ton`).
+- Rendern läuft aus Commit c994ac8: Teil 1 hier, Teil 2 Orte-Chat (`claude/klassentreffen-teil2`), Teil 3 Ton-Chat (`claude/klassentreffen-teil3`).
+- Danach neu rendern (nur Teil 1): Flur, Bilder 3481 bis 4136, weil dort alle im Gleichschritt gingen (behoben in `spiel-klassentreffen.js`).
