@@ -3,7 +3,7 @@
 // Rueckblenden: Tint NACHT, Jule allein; nur die Matten-Bilder um sieben Uhr frueh in FRUEH. Pflaster und Augenringe wie im damaligen Kapitel (DAMALS).
 module.exports = (S, T) => {
   const H = require('./_h')(S, T, 18), { Z } = H, { P, shape, line, rr, ell, poly, smooth, shade, rnd } = T, F = H.F;
-  const NACHT = '#8f9ad8', FRUEH = '#dfe0fa', D = Math.PI / 180, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), es = u => { u = cl(u); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
+  const NACHT = '#8f9ad8', FRUEH = '#dfe0fa', BUSCH = '#a9b4e6', TUCH = '#cc9fa6', D = Math.PI / 180, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), es = u => { u = cl(u); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
   const DAMALS = { matten: { pflaster: 1, ringe: .4 }, kohle: { pflaster: 1, ringe: .5 }, rathaus: { pflaster: 2, ringe: .8 }, hocker: { pflaster: 3, ringe: 1 } };
   const jule = (k, wann, welt, blick, o = {}) => H.jule(k, welt, blick, { ...o, extra: { ...DAMALS[wann], ...(o.extra || {}) } });
 
@@ -54,41 +54,41 @@ module.exports = (S, T) => {
   // 3 Wegen der Vorderseite
   nah([1, 'Wegen'], 0, k => ({ emo: 'neutral', tilt: [[0, 0], [.35, 0], [.85, 5]], look: [[0, .3, .6], [.4, .3, .6], [.7, -.5, .5]] }), { weg: [0, .3, 'lin'] });
   // 4 Fuenfzehn Knicke
-  Z(2, 'KN.tisch', k => { tisch(k, 0); ruhe(k); H.einblend(k, '15', .1, 1, { at: [960, 130] }); k.sfx('click', .1, .3); }, { weg: .5, cam: [960, 600, 1.16] });
+  Z(2, 'KN.tisch', k => { tisch(k, 0); ruhe(k); H.einblend(k, '15', .03, 1.2, { at: [960, 130] }); k.sfx('click', .1, .3); }, { weg: .5, cam: [960, 600, 1.16] });
   // 5 Eine Ecke nah: zigmal glatt gestrichen, der Knick ist noch da
-  H.bild([2, 'unten'], k => { H.voll(k, 'e7_zeitung', { x: 480, y: -140, s: 9.4, rot: -3, fein: 1, seite: 'v', glatt: 1 }); H.voll(k, 'e7_hand', { wer: 'du14p', art: 'flach', x: [[0, 800], [.2, 800], [.75, 1120]], y: [[0, 640], [.2, 640], [.75, 800]], s: .95 }); k.sfx('swish', .3, .12); }, { grund: 'holz' });
+  H.bild([2, 'unten'], k => { H.voll(k, 'e7_zeitung', { x: 480, y: -140, s: 9.4, rot: -3, fein: 1, seite: 'v', glatt: 1 }); H.voll(k, 'e7_hand', { wer: 'du14p', art: 'flach', x: [[0, 800], [.2, 800], [.75, 1120]], y: [[0, 640], [.2, 640], [.75, 800]], s: .95 }); k.sfx('swish', .3, .12); }, { grund: TUCH, off: .12 });
   // 6 Der Schulzettel aus Kapitel 06
   H.bild(3, k => { H.voll(k, 'e7_schulzettel', { seite: 'v', ecke: 1, x: 960, y: 540, s: [[0, 1.2], [1.3, 1.26, 'lin']], rot: -4 }); }, { grund: 'creme' });
   // 7 Dreh um. DU nah, Halten
-  nah([3, 'Dreh'], 0, k => ({ emo: [[0, 'neutral'], [.55, 'curious']], look: [[0, .2, .75], [.35, .2, .75], [.7, .35, .55]], noblink: true }), { weg: .4, cam: [900, 500, 1.18] });
+  nah([3, 'Dreh'], 0, k => ({ emo: 'neutral', look: [[0, .2, .8], [.4, .2, .8], [.75, .3, .35]], noblink: true }), { weg: .4, cam: [900, 500, 1.18] });
   // 8 Die erste geknickte wird umgedreht
   Z(4, 'KN.ueber', k => { const g = es((k.t - .3) / .75); tisch(k, g); ueber(k, g); k.sfx('paper', .35, .4); }, { weg: [0, .3, 'lin'], cam: [1120, 600, 1.2] });
   // 9 Rueckseite, Blick wandert nach unten
-  H.bild([4, 'Ganz'], k => { H.voll(k, 'e7_rueckseite', { alt: 'aus', neu: 'leicht', ecke: 1, y: 520, rot: -2, schwenk: [[0, 900], [.25, 900], [1.7, 0]] }); }, { grund: 'holz' });
+  H.bild([4, 'Ganz'], k => { H.voll(k, 'e7_rueckseite', { alt: 'aus', neu: 'leicht', ecke: 1, y: 520, rot: -2, schwenk: [[0, 900], [.25, 900], [1.7, 0]] }); }, { grund: TUCH });
   // 10 aus -> leicht, nur Bleistift auf Papier
-  H.bild([4, 'Berichtigung'], k => { const a = k.w('aus') - .1, b = k.w('leicht') - .75; H.voll(k, 'e7_rueckseite', { alt: 'aus', neu: 'leicht', ecke: 1, y: 520, s: [[0, 1], [3, 1.05, 'lin']], rot: -2, strich: [[0, 0], [a, 0], [a + .5, 1, 'lin']], rein: [[0, 0], [b, 0], [b + .3, 1, 'lin']] }); k.sfx('swish', a, .15); }, { grund: 'holz' });
+  H.bild([4, 'Berichtigung'], k => { const a = 1.43, b = 1.78; H.voll(k, 'e7_rueckseite', { alt: 'aus', neu: 'leicht', ecke: 1, y: 520, s: [[0, 1], [3, 1.05, 'lin']], rot: -2, strich: [[0, 0], [a, 0], [a + .3, 1, 'lin']], rein: [[0, 0], [b, 0], [b + .25, 1, 'lin']] }); k.sfx('swish', a, .15); }, { grund: TUCH });
   // 11 DUs Lippen lesen mit
-  nah([4, 'leicht'], 1, k => ({ look: [.25, .75], talk: [[0, 0], [.12, .45], [.24, .1], [.36, .35], [.5, 0]], noblink: true }), { weg: [.3, .6, 'lin'], cam: [900, 500, 1.1] });
+  nah([4, 'leicht'], 1, k => ({ look: [.25, .75], talk: [[0, 0], [.12, .45], [.24, .1], [.36, .35], [.5, 0]], noblink: true }), { off: .22, weg: [.3, .6, 'lin'], cam: [900, 500, 1.1] });
   // 12 Dieselbe Schrift
-  H.bild(5, k => { H.voll(k, 'e7_rueckseite', { alt: 'aus', neu: 'leicht', strich: 1, rein: 1, stift: 0, x: 960, y: 760, s: .86, rot: 1.5 }); H.voll(k, 'e7_schulzettel', { seite: 'v', ecke: 1, x: [[0, 1500], [.15, 1500], [.75, 960, 'out']], y: [[0, -200], [.15, -200], [.75, 262, 'out']], s: .84, rot: [[0, 9], [.75, -3]] }); k.sfx('paper', .2, .3); }, { grund: 'holz' });
+  H.bild(5, k => { H.voll(k, 'e7_rueckseite', { alt: 'aus', neu: 'leicht', strich: 1, rein: 1, stift: 0, x: 960, y: 760, s: .86, rot: 1.5 }); H.voll(k, 'e7_schulzettel', { seite: 'v', ecke: 1, x: [[0, 1500], [.15, 1500], [.75, 960, 'out']], y: [[0, -200], [.15, -200], [.75, 262, 'out']], s: .84, rot: [[0, 9], [.75, -3]] }); k.sfx('paper', .2, .3); }, { grund: TUCH });
   // 13 Zeitung um Zeitung
   Z(6, 'KN.tisch', k => { const g = stufen(k.t, 1, 5, .1, k.d); tisch(k, g); hand(k, g, 5); for (let i = 0; i < 4; i++) k.sfx('paper', .12 + i * (k.d - .1) / 4, .22); }, { weg: .5, mood: 'neugierig', cam: [960, 590, 1.04] });
   // 14 schneller, DU liest mit
-  Z([6, 'Spät'], 'KN.du', k => { const g = stufen(k.t, 5, 9, 0, k.d), q = Math.sin((g % 1) * Math.PI); du(k, { blick: -30, look: [[0, .3, .8], [.8, .3, .8], [1.1, .55, .7]], arms: { L: [-.05, .56, 'relax', 0, 'front', undefined, .66], R: [.12, .5 - .16 * q, 'grip', 0, 'front', undefined, .85] }, emo: 'neutral', noblink: true }); tisch(k, g); k.sfx('paper', .1, .25); k.sfx('paper', .9, .25); }, { scharf: [2, 6], weg: [.2, .5, 'lin'], cam: [980, 540, 1.02] });
+  Z([6, 'Spät'], 'KN.du', k => { const g = stufen(k.t, 5, 8, 0, k.d), q = Math.sin((g % 1) * Math.PI); du(k, { blick: -30, look: [[0, .3, .8], [.8, .3, .8], [1.1, .55, .7]], arms: { L: [-.05, .56, 'relax', 0, 'front', undefined, .66], R: [.12, .5 - .16 * q, 'grip', 0, 'front', undefined, .85] }, emo: 'neutral', noblink: true }); tisch(k, g); k.sfx('paper', .1, .25); k.sfx('paper', .9, .25); }, { scharf: [2, 6], weg: [.2, .5, 'lin'], cam: [980, 540, 1.02] });
   // 15 Zwei Reihen liegen schon
-  Z([6, 'Weg'], 'KN.tisch', k => { const g = stufen(k.t, 9, 13, 0, k.d); tisch(k, g); hand(k, g, 13); k.sfx('paper', .1, .22); k.sfx('paper', .85, .22); }, { weg: .5, cam: [960, 660, 1.16] });
-  // 16 gelaunt
-  H.bild([6, 'Drauf'], k => { const b = k.w('gelaunt') - .2; H.voll(k, 'e7_rueckseite', { alt: 'drauf', neu: 'gelaunt', ecke: 1, y: 520, rot: 2, strich: [[0, 0], [.25, 0], [.55, 1, 'lin']], rein: [[0, 0], [b, 0], [b + .25, 1, 'lin']], stift: 0 }); k.sfx('paper', .05, .3); }, { grund: 'holz' });
-  // 17 Sechzehn Rueckseiten
-  Z([6, 'Sechzehn'], 'KN.tisch', k => { const g = stufen(k.t, 15, 16, -.3, .4); tisch(k, g); ruhe(k); H.einblend(k, '16', .45, 1, { at: [960, 130] }); k.sfx('paper', .1, .25); }, { weg: .5, cam: [960, 600, 1.1] });
+  Z([6, 'Weg'], 'KN.tisch', k => { const g = stufen(k.t, 8, 11, 0, k.d); tisch(k, g); hand(k, g, 11); k.sfx('paper', .1, .22); k.sfx('paper', .7, .22); }, { off: -.35, weg: .5, cam: [960, 660, 1.16] });
+  // 16 drauf -> gelaunt: beide Woerter stehen je 1,2 s frei
+  H.bild([6, 'Drauf'], k => { H.voll(k, 'e7_rueckseite', { alt: 'drauf', neu: 'gelaunt', ecke: 1, y: 520, rot: 2, strich: [[0, 0], [1.2, 0], [1.4, 1, 'lin']], rein: [[0, 0], [1.4, 0], [1.6, 1, 'lin']], stift: 0 }); k.sfx('paper', .05, .3); }, { grund: TUCH, off: -.85 });
+  // 17 Sechzehn Rueckseiten liegen da
+  Z([6, 'Sechzehn'], 'KN.tisch', k => { tisch(k, 16); ruhe(k); H.einblend(k, '16', .03, 1.2, { at: [960, 130] }); }, { off: .2, weg: .5, cam: [960, 600, 1.1] });
 
   // ---------- Was Jule getan hat ----------
   // 18 Zwoelf Matten auf einem Fahrrad, sie kommt schraeg auf uns zu
-  const fahren = (k, t, x0, y0, ab = 0, o = {}) => radlerin(k, [x0 - t * .55, y0 - t * .56, 0], -122, (ab + t) * 3.4, Math.sin((ab + t) * 2.6), o);
+  const fahren = (k, t, x0, y0, ab = 0, o = {}) => { H.uhr(k, [62.1, -1.5, 14.18], 7, 0, 1.42, { art: 'zeiger' }); return radlerin(k, [x0 - t * .55, y0 - t * .56, 0], -122, (ab + t) * 3.4, Math.sin((ab + t) * 2.6), o); }; // Turmuhr sieben
   Z(7, 'ST.d_lang', k => { fahren(k, k.t, 1.7, 2.7); k.sfx('squeak', .3, .14); k.sfx('squeak', 1.35, .12); }, { tint: FRUEH, mood: 'traurig', weg: 0, cam: [[0, 1040, 520, 1.12], [2.2, 1180, 540, 1.12, 'lin']] });
   // 19 Die letzte Matte gerade ruecken, glatt klopfen
   Z([7, 'Zwölf'], 'K7.busch', k => { const a = .85, b = 1.45, u = es((k.t - .15) / .55), auf = [.42, .5, 'open', 0, 'front', undefined, .72], ab = [.42, .74, 'open', 0, 'front', undefined, .72], R = [.2, .8, 'relax', 0, 'front', undefined, .4];
-    k.prop('e7c_rueckseite_reihen', { welt: [-.25, .75, 0], u, schatten: 0 }); jule(k, 'matten', [1.72, .3, 0], 200, { legs: 'crouch', tiefe: -.5, emo: 'tired', lean: 8, look: [.2, .8], arms: [[0, { L: ab, R }], [a - .42, { L: auf, R }], [a, { L: ab, R }], [b - .3, { L: auf, R }], [b, { L: ab, R }]] }); k.sfx('thud', a, .15); k.sfx('thud', b, .12); }, { tint: FRUEH, weg: [0, .5, 'lin'], cam: [1090, 640, 1.2] });
+    k.prop('e7c_rueckseite_reihen', { welt: [-.25, .75, 0], u, schatten: 0 }); jule(k, 'matten', [1.72, .3, 0], 200, { legs: 'crouch', tiefe: -.5, emo: 'tired', lean: 8, look: [.2, .8], arms: [[0, { L: ab, R }], [a - .42, { L: auf, R }], [a, { L: ab, R }], [b - .3, { L: auf, R }], [b, { L: ab, R }]] }); k.sfx('thud', a, .15); k.sfx('thud', b, .12); }, { tint: BUSCH, weg: [0, .5, 'lin'], cam: [1090, 640, 1.2] });
   // 20 Das Bild aus 01: Jule gaehnt
   const GAEHNT = v => ({ mundteil: c => { if (v > .05) { shape(c, ell(0, 6 + 14 * v, 15 + 15 * v, 8 + 32 * v), '#6d1036', { lw: 8, sh: false }); H.fl(c, ell(0, 10 + 32 * v, 13 + 6 * v, 9 * v), '#ff6f91'); } } });
   const gaehn = (t, t0) => es((t - t0) / .45) * (1 - es((t - t0 - 1.6) / .5));
@@ -116,19 +116,19 @@ module.exports = (S, T) => {
   Z(10, 'KN.tisch', k => { tisch(k, 16); ruhe(k); }, { weg: .5, mood: 'pause', cam: [[0, 1040, 660, 1.1], [1.9, 1090, 700, 1.2, 'lin']] });
   // 28 Vorne steht der Satz mit Jule
   const SATZ = ['Jule', 'kann', 'mir', 'ab', 'heute', 'wirklich', 'gestohlen', 'bleiben'];
-  H.bild([10, 'Vorne'], k => { H.voll(k, 'e7_zeitung', { fein: 1, seite: 'v', satz: SATZ, hand: 'DU', fest: 1, x: 1090, y: [[0, -285], [1.7, -302, 'lin']], s: 11, rot: -1.5 }); }, { grund: 'holz' });
-  // 29 DU zoegert, dreht um
-  Z([10, 'Du'], 'KN.tisch', k => { const u = es((k.t - .6) / .5), h = es((k.t - .15) / .35), [x, y] = ORT[16]; tisch(k, 16 + u); arm(k, k.p3(mix(x - .34, x - .1 * Math.cos(u * Math.PI), h) - .05 * (1 - h), y - .03, .77 + Math.sin(u * Math.PI) * .09), [-160, 1000]); k.sfx('paper', .65, .35); }, { weg: .5, cam: [1130, 730, 1.2] });
-  // 30 hinter -> zu
-  H.bild(11, k => { const b = k.w('zu') - .3; H.voll(k, 'e7_rueckseite', { alt: 'hinter', neu: 'zu', y: 520, rot: -2, strich: [[0, 0], [.2, 0], [.65, 1, 'lin']], rein: [[0, 0], [b - .3, 0], [b, 1, 'lin']] }); k.sfx('swish', .2, .15); }, { grund: 'holz' });
+  H.bild([10, 'Vorne'], k => { H.voll(k, 'e7_zeitung', { fein: 1, seite: 'v', satz: SATZ, hand: 'DU', fest: 1, x: 1090, y: [[0, -285], [1.7, -302, 'lin']], s: 11, rot: -1.5 }); }, { grund: TUCH });
+  // 29 DU zoegert, dreht um: die Hand kommt von vorn unten und fasst nur die untere Kante, damit man das Blatt drehen sieht
+  Z([10, 'Du'], 'KN.tisch', k => { const u = es((k.t - .48) / .42), h = es((k.t - .05) / .25), [x, y] = ORT[16]; tisch(k, 16 + u); const m = k.p3(x - .085 * Math.cos(u * Math.PI), y - .1 - .07 * (1 - h), .76 + Math.sin(u * Math.PI) * .09); arm(k, m, [m.x - 560, 1330], m.ppm / 1900); k.sfx('paper', .5, .35); }, { off: -.15, weg: .5, cam: [1130, 730, 1.2] });
+  // 30 hinter -> zu: "zu" steht 1,3 s frei
+  H.bild(11, k => { H.voll(k, 'e7_rueckseite', { alt: 'hinter', neu: 'zu', y: 520, rot: -2, strich: [[0, 0], [.35, 0], [.65, 1, 'lin']], rein: [[0, 0], [.65, 0], [.88, 1, 'lin']] }); k.sfx('swish', .35, .15); }, { grund: TUCH, off: -.29 });
   // 31 DU nah
-  nah([11, 'zu'], 17, k => ({ emo: 'sad', look: [.25, .6], noblink: true }), { weg: .6, cam: [890, 490, 1.2] });
+  nah([11, 'zu'], 17, k => ({ emo: 'sad', look: [.25, .6], noblink: true }), { off: .25, weg: .6, cam: [890, 490, 1.2] });
   // 32 Jule nachts auf dem Hocker: die Zeitung mit dem Satz auf den Knien, der Stapel daneben. 33 Bleistift, sie faengt trotzdem an
-  const hocker = (k, hinten, o = {}) => { k.prop('e7_stapel', { welt: [.98, .3, .95], s: .8, n: 40, schatten: .5 }); const m = H.mass('jule14z').U;
-    return H.sitz(k, 'jule14z', H.PL.DR.HOCKER, { blick: -122, ...o, extra: { ...DAMALS.hocker, ...(o.extra || {}) }, nah: (c, i) => { c.save(); c.translate(i.hip[0] - 26, i.hip[1] + 24); c.rotate(-.05); c.scale(1.6 * m, .85 * m); c.rotate(Math.PI); P.draw(c, 'e7_zeitung', { seite: hinten ? 'h' : 'v', ecke: 0 }); c.restore(); } }); };
+  const hocker = (k, hinten, o = {}, spur = 0) => { k.prop('e7_stapel', { welt: [.98, .3, .95], s: .8, n: 40, schatten: .5 }); const m = H.mass('jule14z').U;
+    return H.sitz(k, 'jule14z', H.PL.DR.HOCKER, { blick: -122, ...o, extra: { ...DAMALS.hocker, ...(o.extra || {}) }, nah: (c, i) => { c.save(); c.translate(i.hip[0] - 26, i.hip[1] + (hinten ? 44 : 24)); c.rotate(-.05); c.scale(1.6 * m, .85 * m); c.rotate(Math.PI); P.draw(c, 'e7_zeitung', { seite: hinten ? 'h' : 'v', ecke: 0, berichtigt: hinten ? false : undefined }); if (hinten) { const p = []; for (let x = 12; x > mix(4, -39, spur); x -= 1.5) p.push([-x, 66 + 3.2 * Math.sin(x * 1.7)]); if (p.length > 1) line(c, p, 3, F.BLEI); } c.restore(); } }); };
   const HAELT = { L: [.26, .74, 'relax', 0, 'front', undefined, .55], R: [.2, .74, 'relax', 0, 'front', undefined, .55] };
   Z(12, 'DR.hocker', k => { hocker(k, 0, { emo: 'tired', arms: HAELT, look: [[0, -.1, .8], [1.8, .1, .8, 'lin']], noblink: true }); }, { tint: NACHT, weg: [.1, .5, 'lin'] });
-  Z([12, 'Satz'], 'DR.hocker', k => { const q = k.t; hocker(k, 1, { emo: 'tired', arms: { L: [-.12 + .05 * Math.sin(q * 5), .6 + .02 * Math.sin(q * 17), 'grip', 0, 'front', undefined, .66], R: HAELT.R }, hold: { L: H.halt('jule14z', 'e7c_rueckseite_stift', { under: false, s: 1.3 }) }, look: [0, .8], noblink: true, extra: { stift: 0 } }); k.sfx('zip', .5, .1); }, { tint: NACHT, weg: .6, cam: [1180, 600, 1.2] });
+  Z([12, 'Satz'], 'DR.hocker', k => { const q = cl(k.t / 1.36); hocker(k, 1, { emo: 'tired', pitch: .1, tilt: -4, arms: { L: [mix(-.3, .1, q), .52 + .014 * Math.sin(k.t * 26), 'grip', 0, 'front', undefined, .66], R: HAELT.R }, hold: { L: H.halt('jule14z', 'e7c_rueckseite_stift', { under: false, s: 1.3 }) }, look: [-.7, 1.7], noblink: true, extra: { stift: 0 } }, q); k.sfx('zip', .4, .1); }, { tint: NACHT, weg: .6, cam: [1180, 600, 1.2] });
   // 34 Schlussbild: DU klein unter der Lampe
   Z([12, 'Vierzigmal'], 'KN.tot', k => { du(k, { noblink: true, look: [.2, .8] }); tisch(k, 17); }, { weg: .15 });
 
