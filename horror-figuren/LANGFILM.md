@@ -15,7 +15,11 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Abschnitt 2 (Vorgaben)
 - In Teilen von 60 bis 90 Sekunden bauen, prüfen und rendern, jeden Teil sofort committen, damit bei einer Unterbrechung nichts verloren geht. Langes Rendern im Hintergrund, 4 Prozesse.
-- **Schneller fertig werden (Wunsch des Nutzers, 24.12.):** Erst baut der Film-Chat allein alle Figuren, Orte und Requisiten und prüft ein Testbild jeder Einstellung. Dann Stand committen und `@parent` melden: Der startet zwei Helfer-Chats, die nur rendern. Jeder der drei Chats rendert ein Drittel der Bilder vom selben Commit und legt sein Stück als Videodatei ohne Ton auf einen eigenen Zweig. Der Film-Chat fügt zusammen, legt den Ton darunter und prüft den ganzen Film.
+- **Drei Chats je Film (Wunsch des Nutzers, 24.12.: so schnell wie möglich).** Jeder pusht nur auf seinen eigenen Zweig und ändert nur seine eigenen Dateien; Stände werden mit `git fetch` und `git merge` geholt.
+  - **Haupt-Chat** (`claude/langfilm-<name>`): Figuren, Zeitplan, Kamera, Bewegung, Mimik, Griffe, Zusammenbau, Abnahme, Abgabe.
+  - **Chat Orte** (`claude/langfilm-<name>-orte`): alle Orte mit Möbeln und Licht in `web/welten-<name>.js`, exportiert als `WELTEN_<NAME>` in derselben Form wie `WELTEN` in `web/welten.js` (1 Einheit = 1 Meter, Boden y = 0). Bewegliches (Türen, Lampen, Klappen) als benannte Griffe an der Welt (`w.teile.<name>`) mit Drehpunkt an der richtigen Stelle. Je Ort oben als Kommentar: Maße, Standplätze der Figuren, bewegliche Teile.
+  - **Chat Ton und Requisiten** (`claude/langfilm-<name>-ton`): alle Gegenstände, die in die Hand genommen werden oder groß im Bild sind, in `web/requisiten-<name>.js` (je Gegenstand eine Funktion, die eine `THREE.Group` liefert; Ursprung am Greifpunkt; Maße und Greifpunkt als Kommentar), dazu Musik, Geräusche und Mischung in `film/ton-<name>.py`.
+  - **Rendern zu dritt:** Meldet der Haupt-Chat „bereit zum Rendern“ mit Commit und Bildbereich, rendert jeder ein Drittel vom selben Commit und legt sein Stück ohne Ton als Videodatei (unter 90 MB) auf seinen Zweig. Der Haupt-Chat fügt zusammen, legt den Ton darunter und prüft den ganzen Film.
 - Stimmen: je Figur wenige Aufnahmen, nie wiederholen, vorher Guthaben prüfen. Reicht es nicht für den ganzen Film, mit Platzhalter-Stimme fertig bauen und auf das Nachfüllen durch den Nutzer warten; so nie hochladen.
 - Fertige Datei unter 95 MB ins Repo (Grenze von GitHub: 100 MB), Bildqualität dabei ansehen.
 - Nichts hochladen oder einplanen ohne Ja des Nutzers.

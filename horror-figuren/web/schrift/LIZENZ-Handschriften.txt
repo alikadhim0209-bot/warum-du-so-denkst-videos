@@ -1,0 +1,1 @@
+Caveat (gruene Handschrift von Tobias) und Patrick Hand (blaue Handschrift von Lena): SIL Open Font License 1.1, Quelle: @fontsource/caveat, @fontsource/patrick-hand (npm).
