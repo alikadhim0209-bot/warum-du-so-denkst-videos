@@ -7,7 +7,7 @@ import { Fahrzeug } from './fahrzeuge.js';
 const V = THREE.Vector3;
 
 // Sonnenscheibe mit Hof und Strahlen; az in Grad von +x nach +z, el Hoehe in Grad. Haengt am Himmel und wandert mit der Kamera.
-export function sonnenscheibe(o, { az = 10, el = 6, gross = 1, farbe = 0xfff0c4, hof = 0xffb45c, strahlen = 0.5 } = {}) {
+export function sonnenscheibe(o, { az = 10, el = 6, gross = 1, farbe = 0xfff0c4, hof = 0xffb45c, strahlen = 0.5, vorn = 0 } = {}) {
   const g = new THREE.Group(), a = (az * Math.PI) / 180, e = (el * Math.PI) / 180, d = 760; g.position.set(Math.cos(a) * Math.cos(e) * d, Math.sin(e) * d, Math.sin(a) * Math.cos(e) * d); g.lookAt(0, 0, 0);
   const U = { c: { value: new THREE.Color(farbe) }, h: { value: new THREE.Color(hof) }, k: { value: 1 }, s: { value: strahlen }, t: { value: 0 } };
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).scale(900 * gross, 900 * gross, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: U,
@@ -15,7 +15,9 @@ export function sonnenscheibe(o, { az = 10, el = 6, gross = 1, farbe = 0xfff0c4,
     fragmentShader: `varying vec2 v; uniform vec3 c,h; uniform float k,s,t; void main(){ float r=length(v), w=atan(v.y,v.x); float sch=smoothstep(.082,.076,r);
  float st=pow(.5+.5*sin(w*9.+t*.07),3.)*.6+pow(.5+.5*sin(w*5.+1.7-t*.05),4.)*.7; float hf=.62*exp(-r*7.5)+.28*exp(-r*2.6)*(1.-smoothstep(.55,1.,r)); hf+=s*st*exp(-r*3.2)*(1.-smoothstep(.5,1.,r))*.45; hf*=smoothstep(1.,.7,r);
  vec3 q=h*hf*k; q=mix(q,c*1.55,sch*k); gl_FragColor=vec4(q,max(sch,hf*.35)*k); }` })); m.userData.kind = 'noink'; m.renderOrder = -9; m.frustumCulled = false; g.add(m); o.K.g.add(g);
-  return { g, zeige(t, k = 1) { U.k.value = k; U.t.value = t; g.visible = k > 0.01; } };
+  // Gegenlicht, das sich ueber Huegel und Daecher legt
+  const W = { h: { value: new THREE.Color(hof) }, k: { value: vorn } }, w = new THREE.Mesh(m.geometry, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: false, blending: THREE.AdditiveBlending, uniforms: W, vertexShader: 'varying vec2 v; void main(){ v=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; uniform vec3 h; uniform float k; void main(){ float r=length(v); gl_FragColor=vec4(h*k*(.75*exp(-r*5.)+.3*exp(-r*1.8))*smoothstep(1.,.5,r),1.); }' })); w.userData.kind = 'noink'; w.renderOrder = 30; w.frustumCulled = false; w.visible = vorn > 0; w.scale.setScalar(1.25); g.add(w);
+  return { g, zeige(t, k = 1) { U.k.value = k; U.t.value = t; W.k.value = vorn * k; g.visible = k > 0.01; } };
 }
 
 // Fuelllicht ohne Schatten: hellt die Gegenlichtseite warm auf

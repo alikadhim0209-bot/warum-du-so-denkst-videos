@@ -8,16 +8,19 @@ import { requisite } from './requisiten.js';
 import { Fahrzeug } from './fahrzeuge.js';
 import { imWagen } from './helfer.js';
 import { huegel } from './schwelle_5.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import * as BW from './schwelle_b.js';
 import * as H from './schwelle_hilfe.js';
 import { LOOKS, BRILLE, VERKAEUFER, RUHIGER, Figur, V, THREE, an, weich, klemm, feder, limo, licht, stoss } from './schwelle_hilfe.js';
 
-export const XF = -30, XS = 60, ZS = 4.7, SONNE = { az: 12.5, el: 5 };
+export const XF = -30, XS = 60, ZS = 4.7, SONNE = { az: 17, el: 8, vorn: 0.55 };
 const FARBEN = [0xf6f6f2, 0x3f7fc0, 0xf2c43a, 0xf6f6f2, 0x3f9a5a, 0xe0483a, 0xf6f6f2, 0x3f7fc0];
 
 const flug = (plan) => ({ id: 'flug', ab: plan.ende('drop') + 0.1, rein: { art: 'schnitt' }, bau(R, plan, S) {
   const st = 'morgen', az = (SONNE.az * Math.PI) / 180, o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: true, schatten: 40, sonne: [Math.cos(az) * 10, 3.6, Math.sin(az) * 10] }), P = o.punkte, cam = new Kamera(50), li = licht(o, st, { ton: '#fff0e2', rand: '#ffd08a' }), sonne = BW.sonnenscheibe(o, SONNE); BW.fuell(o, [-1, 0.9, -0.5]);
   const T5 = plan.an('fifty', 2) - 0.03, tL = plan.an('leave') - 0.06, tH = plan.an('And here'), tN = plan.an('ninety', 2), tI = plan.an('This time') - 0.2, tB = plan.an('flying', 2) + 0.14, tHm = tB + 0.3, tP = tHm + 0.18, tE = plan.an("And that's"), tV = plan.an('speed bump') + 0.12, tW = plan.an('bump') + 0.06;
+  fernwelt(o, { ort: 'vorstadt' }); const L0 = leben(o, { ort: 'vorstadt', autos: 0, raeder: 0, sperre: [[XF - 3, XF + 38, 3, 9], [XF - 2, XF + 6, -8, 0], [XS - 5, XS + 8, 2, 9], [-130, 130, -4, 4]] }); L0.reaktion?.(tB, [XS, 0, ZS]);
   // Baeume, die der Kamera oder dem Wagen im Weg stehen
   o.wald[0].aus.push([54, 61, 3, 8], [-21, -10, 3, 8], [6, 12, 3, 8], [-31, -23, -8, -3]);
   P.tonnen.forEach((k) => k.zeige(false)); P.zwerge.forEach((k) => k.zeige(false)); P.schwellen.forEach((q) => q.hoch(0));
@@ -48,9 +51,9 @@ const flug = (plan) => ({ id: 'flug', ab: plan.ende('drop') + 0.1, rein: { art: 
   const XP = (j) => XS + 14 + j * 8.5, TP = (j) => tW + j * 0.085, HS = Array.from({ length: 13 }, (_, j) => { const h = huegel(o); h.g.position.set(XP(j), 0, 0); return h; }), pl = HS.slice(0, 6).map((_, j) => { const e = effekt.staub({ ort: () => [XP(j), 0.1, 0], t0: TP(j), groesse: 1.6 }); o.scene.add(e.g); return e; });
   const q3 = (dx, y, z) => [XF + dx, y, z], beim = (dt, c, z, f) => { const p = ort(tI + dt); return [tI + dt, [p.x + c[0], p.y + c[1], c[2]], [p.x + z[0], p.y + z[1], p.z + z[2]], f]; };
   const FAHRT = [
-    [S.ab, q3(10.2, 3.2, -0.7), q3(0.8, 1.05, -3.3), 47], [T5 + 1.0, q3(7.0, 1.75, -2.1), q3(1.0, 1.06, -3.45), 47], [tH - 0.05, q3(6.5, 1.6, -2.45), q3(0.6, 1.1, -3.0), 47],
-    [tN, q3(8.4, 1.7, -2.8), q3(-6, 1.55, -0.7), 51], [tI, q3(12.6, 1.8, -3.2), q3(0, 1.9, 1.7), 55], beim(0.42, [9.0, -1.0, -4.4], [0.0, -0.4, 0.3], 58), beim(0.82, [4.8, -4.6, -5.6], [0.2, -2.3, 0.3], 60), beim(1.2, [-1.2, -5.0, -6.4], [0.3, -3.0, 0.2], 61),
-    beim(1.62, [-8.2, 0.8, -5.0], [0.9, -0.4, -0.4], 60), beim(2.0, [-10.8, 2.9, -1.6], [1.4, -0.3, -1.1], 59), beim(2.36, [-10.4, 3.2, -0.8], [1.3, -0.5, -0.9], 57), beim(2.7, [-9.4, 2.6, -0.8], [0.8, -0.2, -0.4], 54), [tB + 0.28, q3(82.8, 2.4, -0.9), q3(90.2, 1.15, 3.7), 51],
+    [S.ab, q3(10.2, 3.2, -0.7), q3(0.8, 1.05, -3.3), 47], [T5 + 1.0, q3(7.0, 1.75, -2.1), q3(1.0, 1.06, -3.45), 47], [tH - 0.1, q3(6.5, 1.6, -2.45), q3(0.6, 1.1, -3.0), 47],
+    [tN, q3(7.7, 1.7, -3.0), q3(-5, 1.55, -0.2), 51], [tI, q3(9.8, 1.8, -3.7), q3(0, 1.9, 2.0), 55], beim(0.42, [5.4, -1.0, -4.8], [0.0, -0.4, 0.3], 59), beim(0.82, [1.9, -4.6, -5.8], [0.2, -2.3, 0.3], 60), beim(1.2, [-2.6, -5.0, -6.4], [0.3, -3.0, 0.2], 61),
+    beim(1.62, [-6.8, 0.4, -5.4], [0.8, -0.6, -0.1], 60), beim(2.0, [-10.2, 2.9, -2.4], [1.4, -0.3, -1.0], 59), beim(2.36, [-10.4, 3.2, -0.8], [1.3, -0.5, -0.9], 57), beim(2.7, [-9.4, 2.6, -0.8], [0.8, -0.2, -0.4], 54), [tB + 0.28, q3(82.8, 2.4, -0.9), q3(90.2, 1.15, 3.7), 51],
     [tE + 0.02, q3(83.0, 2.5, -1.0), q3(91, 1.2, 3.2), 50], [tV + 0.05, q3(79.6, 4.3, -0.9), q3(91, 1.5, 2.6), 51], [tV + 0.65, q3(75.6, 8.6, 0.1), q3(98, 2.6, 2.2), 54], [S.bis, q3(70.5, 13.6, 0.6), q3(99, 5.0, 1.9), 56]];
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const p = ort(t), nach = t >= tB, luft = t >= tI && !nach, d = ort(t + 0.01).sub(ort(t - 0.01)), steig = Math.atan2(d.y, Math.hypot(d.x, d.z)), gier = -Math.atan2(d.z, d.x);

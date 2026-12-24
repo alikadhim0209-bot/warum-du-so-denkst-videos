@@ -1,5 +1,5 @@
 // Gemeinsames fuer die langen Fahrten der ersten Haelfte: Strassenleben, Wartehaeuschen mit Einfahrt von rechts, Weg entlang von Punkten
-import { THREE, V, Bau, tafel, LOOKS, PASSANTEN, gang, klemm, misch, weich, canvasTex, Fahrzeug } from './kralle_hilfe.js';
+import { THREE, V, Bau, raeume, tafel, LOOKS, PASSANTEN, gang, klemm, misch, weich, canvasTex, Fahrzeug } from './kralle_hilfe.js';
 import { Verkehr } from './aussen_verkehr.js';
 import { fernwelt } from './fernwelt.js';
 import { leben } from './leben.js';
@@ -31,6 +31,6 @@ export function sonnenschirm(W, farben = [0xffffff, 0xf0483a]) {
 }
 // Fernwelt und Strassenleben; sperre = Handlungsorte [[x0,x1,z0,z1]]. gasse: haelt die Strassenflucht in +x frei (Haeusermeer der Stadt stellt sonst ein Haus quer)
 export const welt = (o, ort, sperre, { fern, gasse, ...q } = {}) => {
-  const f = fernwelt(o, { ort, ...fern }), M = new THREE.Matrix4(), v = new V(); if (gasse) f.gruppe.traverse((m) => { if (!m.isInstancedMesh) return; let neu = false; for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M); v.setFromMatrixPosition(M); if (v.x > 90 && v.x < 900 && Math.abs(v.z) < 13 + v.x * 0.03) { M.makeScale(0, 0, 0); m.setMatrixAt(i, M); neu = true; } } if (neu) m.instanceMatrix.needsUpdate = true; });
+  const f = fernwelt(o, { ort, ...fern }), M = new THREE.Matrix4(), v = new V(); if (gasse) raeume(o, [136, 164, -1, 200, -17, 5]); if (gasse) f.gruppe.traverse((m) => { if (!m.isInstancedMesh) return; let neu = false; for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M); v.setFromMatrixPosition(M); if (v.x > 90 && v.x < 900 && Math.abs(v.z) < 13 + v.x * 0.03) { M.makeScale(0, 0, 0); m.setMatrixAt(i, M); neu = true; } } if (neu) m.instanceMatrix.needsUpdate = true; });
   return leben(o, { ort, autos: 0, raeder: 0, sperre, ...q });
 };

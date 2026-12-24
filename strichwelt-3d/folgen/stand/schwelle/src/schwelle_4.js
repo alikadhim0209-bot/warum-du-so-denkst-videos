@@ -7,6 +7,8 @@ import { effekt } from './effekte.js';
 import { requisite } from './requisiten.js';
 import { Fahrzeug } from './fahrzeuge.js';
 import { fliege } from './fahrten.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import * as BW from './schwelle_b.js';
 import * as H from './schwelle_hilfe.js';
 import { LOOKS, BRILLE, VERKAEUFER, RUHIGER, Figur, V, THREE, an, weich, klemm, feder, limo, licht, stoss } from './schwelle_hilfe.js';
@@ -19,6 +21,7 @@ const schraube = () => { const g = new THREE.Group(), m = H.mat(0xc9ced8, { roug
 const klingel = (plan) => ({ id: 'klingel', ab: plan.an('Then one foggy') - 0.05, rein: { art: 'blende', dauer: 0.3 }, bau(R, plan, S) {
   const st = 'nebelabend', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false, schatten: 30 }), P = o.punkte, H8 = P.haeuser[8], cam = new Kamera(48), li = licht(o, st), tK = plan.an('rings') + 0.04, tL = plan.an('last') + 0.12, tA = plan.ende('doorbell') - 0.3, tI = plan.an('The quiet guy inside'), tW = [plan.an('inside') - 0.06, plan.an('want') - 0.1, plan.an('mailbox', 3)], tF = plan.an('He just') - 0.05, tZ = plan.an('that car') - 0.02, tN = plan.an('Ninety') - 0.08;
   P.tonnen.forEach((k) => k.zeige(false)); const kasten = P.briefkaesten[8]; kasten.zeige(false); kasten.pfosten.visible = false; o.wald[0].aus.push([53, 61, 3, 8]);
+  fernwelt(o, { ort: 'vorstadt' }); leben(o, { ort: 'vorstadt', autos: 0, raeder: 0, nacht: true, sperre: [[TX - 12, TX + 14, 3, 18], [-130, 130, -4, 4]] });
   const heil = H.briefkasten(o.W, { c: 0xf6f6f2, nummer: 26 }), sr = schraube(); heil.gruppe.position.set(TX - 1.7, 0.05, 8.6); heil.gruppe.rotation.y = Math.PI / 2 + 0.5; heil.gruppe.scale.setScalar(1.15); sr.scale.setScalar(1.35); sr.position.set(0, 0.8, 0.055); heil.gruppe.add(sr); o.scene.add(heil.gruppe);
   const kombi = new Fahrzeug('kombi', { schild: 'E=MC2' }); o.scene.add(kombi.g); kombi.g.position.set(TX - 8.8, 0.03, 12.4); kombi.g.rotation.y = Math.PI / 2; const L = limo(o, null, li, { zwerg: true }); L.g.position.set(TX - 4.6, 0.05, 11.6); L.g.rotation.y = -0.5; BW.einfahrten(o, [[6, 'stufe', 0x3f7fc0], [5, 'gelaende', 0xe8e6e2], [4, 'kombi', 0x4f9a5a], [3, 'stufe', 0xd9a23a], [7, 'stufe', 0x8a4fa0]]);
   const dale = new Figur(BRILLE, { licht: { ...li, ton: '#f4e2e4' } }), er = new Figur(RUHIGER, { licht: { ...li, ton: '#ffe9d2' } }), koffer = requisite('koffer', { art: 'muster', farbe: 0xc9762f }); o.scene.add(dale.g, er.g, koffer); koffer.scale.setScalar(1.15);
@@ -29,10 +32,10 @@ const klingel = (plan) => ({ id: 'klingel', ab: plan.an('Then one foggy') - 0.05
   const grau = new THREE.Color(0x6f8a9c), Z = H.rng(6), nebelF = new THREE.Fog(0x4c6476, 8, 90); o.scene.fog = nebelF;
   const BA = Array.from({ length: 16 }, (_, i) => [TX + 6 - i * 7.5, 0.7 + 0.5 * Z(), (i % 2 ? -1 : 1) * (2 + 8 * Z()), 16, 1.8 + 1.2 * Z(), 0.42, Math.PI / 2 + (Z() - 0.5) * 0.5]), bank = nebelbank(BA, grau); bank.children.forEach((m, i) => { m.userData.z = m.position.z; m.userData.v = (i % 2 ? -1 : 1) * (0.3 + 0.4 * Z()); m.renderOrder = 9; }); o.scene.add(bank);
   const hof = effektScheine([[TX - 2.95, 0.72, 13.45, 1.0], [TX - 2.3, 0.72, 12.3, 1.0]], { farbe: 0xfff2d8, k: 0.5 }); o.scene.add(hof);
-  const FAHRT = [[S.ab, [TX + 27, 13.5, -3.2], [TX - 14, 1.0, 4.5], 52], [S.ab + 0.8, [TX + 17.0, 7.2, 3.0], [TX - 5, 1.2, 10], 50], [tK, [TX + 4.6, 2.3, 10.6], [TX - 0.3, 1.6, 17.8], 46], [tA + 0.12, [TX + 4.3, 1.95, 11.2], [TX - 0.2, 1.5, 17.8], 44], [tW[0] + 0.45, [TX + 7.6, 1.7, 12.9], [TX - 0.6, 1.12, 14.75], 45], [tW[2] + 0.3, [TX + 7.7, 1.62, 13.5], [TX - 0.8, 1.12, 14.5], 45], [tF + 0.6, [TX + 7.6, 1.6, 13.7], [TX - 0.9, 1.12, 14.4], 45], [tZ + 0.35, [TX + 7.3, 1.55, 13.9], [TX - 1.2, 1.1, 14.15], 45], [tN + 0.05, [TX + 5.9, 1.6, 14.0], [TX - 1.2, 1.25, 13.65], 43], [S.bis, [TX + 5.3, 1.55, 13.9], [TX - 1.0, 1.3, 13.75], 42]];
+  const FAHRT = [[S.ab, [TX + 27, 13.5, -3.2], [TX - 14, 1.0, 4.5], 52], [S.ab + 0.75, [TX + 16.5, 7.0, 3.4], [TX - 3.4, 1.2, 11.2], 51], [tK, [TX + 4.6, 2.3, 10.6], [TX - 0.3, 1.6, 17.8], 46], [tA + 0.12, [TX + 4.3, 1.95, 11.2], [TX - 0.2, 1.5, 17.8], 44], [tW[0] + 0.45, [TX + 7.6, 1.7, 12.9], [TX - 0.6, 1.12, 14.75], 45], [tW[2] + 0.3, [TX + 7.7, 1.62, 13.5], [TX - 0.8, 1.12, 14.5], 45], [tF + 0.6, [TX + 7.6, 1.6, 13.7], [TX - 0.9, 1.12, 14.4], 45], [tZ + 0.35, [TX + 7.3, 1.55, 13.9], [TX - 1.2, 1.1, 14.15], 45], [tN + 0.05, [TX + 5.9, 1.6, 14.0], [TX - 1.2, 1.25, 13.65], 43], [S.bis, [TX + 5.3, 1.55, 13.9], [TX - 1.0, 1.3, 13.75], 42]];
   return { scene: o.scene, look: { ...o.look, sat: (o.look.sat ?? 1.2) * 1.02 }, cam, zeige(t) {
     const auf = weich(tA - 0.02, tA + 0.32, t), hoehe = 1 - weich(S.ab + 0.4, tK + 0.2, t); fliege(cam, FAHRT, t, { wackeln: 0.004 });
-    nebelF.near = 7 + 14 * hoehe; nebelF.far = 62 + 70 * hoehe; H8.tuer(auf); tuerlicht.intensity = 3 + 9 * auf; bank.children.forEach((m) => { m.position.z = m.userData.z + m.userData.v * (t - S.ab - 3); }); hof.visible = true;
+    H8.tuer(auf); tuerlicht.intensity = 3 + 9 * auf; bank.children.forEach((m) => { m.position.z = m.userData.z + m.userData.v * (t - S.ab - 3); }); hof.visible = true;
     // Dale: Weg hinauf, klingelt zweimal, weicht mit dem Musterkoffer auf den Rasen zurueck
     const run = klemm((t - S.ab + 0.2) / (tK - 0.16 - S.ab + 0.2)), zurueck = weich(tA + 0.3, tW[0] + 0.3, t), zHin = 13.6 + 4.75 * run, zD = zHin + (14.15 - zHin) * zurueck, xD = TX - 0.1 - 0.2 * zurueck, geht = run < 0.999 || (zurueck > 0.02 && zurueck < 0.98), yD = zD > 17.2 ? 0.34 : 0.05 + 0.29 * weich(16.3, 17.2, zD);
     const kl = Math.max(weich(tK - 0.14, tK, t) * (1 - weich(tK + 0.16, tK + 0.26, t)), weich(tL + 0.02, tL + 0.12, t) * (1 - weich(tL + 0.3, tL + 0.42, t))), i = t < tW[0] ? -1 : t < tW[1] ? 0 : t < tW[2] ? 1 : 2, hub = i >= 0 ? feder(an(tW[i] - 0.1, tW[i] + 0.24, t)) : 0, weg = weich(tF - 0.05, tF + 0.2, t), stolz = weich(tN, tN + 0.16, t), WH = i >= 0 ? hub * (1 - weg) : 0, nein = weich(tW[2] + 0.16, tW[2] + 0.26, t) * (1 - weich(tW[2] + 0.72, tW[2] + 0.84, t));
@@ -46,7 +49,7 @@ const klingel = (plan) => ({ id: 'klingel', ab: plan.an('Then one foggy') - 0.05
     const raus = weich(tA + 0.45, tW[1] + 0.25, t), gehtR = raus > 0.02 && raus < 0.98, zR = 19.75 - 4.3 * raus, zeigt = weich(tF + 0.28, tF + 0.5, t) * (1 - weich(tN + 0.05, tN + 0.25, t)), notiz = weich(tN + 0.1, tN + 0.32, t); er.g.position.set(TX + 0.02, 0.05 + 0.29 * weich(16.2, 17.1, zR), zR);
     er.zeige({ sichtbar: auf > 0.1, haltung: gehtR ? 'geht' : 'steht', laufphase: zR / 0.9, nach: new V(xD, 0, zD), gier: nein > 0.02 ? 0.75 * nein * Math.sin((t - tW[2]) * 19) : undefined, gesicht: 'gleichgueltig', haelt: notiz > 0.4 ? { l: 'notizblock', r: 'stift' } : { l: 'tasse' }, hand: { l: [-0.14, 1.02], ...(zeigt > 0.05 ? { r: { ziel: new V(TX + 0.2, 0.75 + 0.5 * zeigt, zR - 0.75 * zeigt - 0.1), form: 'finger' } } : notiz > 0.05 ? { r: [0.02 + 0.03 * Math.sin(t * 34), 1.06] } : {}) }, blick: notiz > 0.4 ? [0, 0.8] : zeigt > 0.5 ? [0.45, 0.2] : [0, 0.1], sprechen: t > tF ? H.redet(plan, t, tF, tZ + 0.7) * 0.6 : 0 }, cam, t);
     L.a.zeige({ licht: 1.2 }, t); kombi.zeige({ licht: 0 }, t);
-    const f = cam.getWorldDirection(new V()); o.fokus = new V(cam.position.x + f.x * 9, 0, cam.position.z + f.z * 9); o.zeige(t, cam);
+    const f = cam.getWorldDirection(new V()); o.fokus = new V(cam.position.x + f.x * 9, 0, cam.position.z + f.z * 9); o.zeige(t, cam); nebelF.near = 7 + 16 * hoehe; nebelF.far = 62 + 90 * hoehe;
   } };
 } });
 
@@ -59,7 +62,7 @@ const notizbuch = (plan) => ({ id: 'notizbuch', ab: plan.an('The guy writes') - 
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const ts = plan.ende('physics') - 0.35;
     fliege(cam, [[S.ab, [0.12, 1.42, 1.68], [0.0, 0.76, 0.93], 44], [tSe - 0.35, [0.08, 1.46, 1.84], [0.0, 0.82, 0.82], 44], [tM + 0.4, [-0.2, 1.62, 3.0], [-0.08, 1.36, 0], 46], [tN - 0.42, [-0.1, 1.6, 2.95], [-0.02, 1.34, 0], 46], [tN + 0.2, [0.56, 1.24, 1.7], [0.45, H0 + 0.05, 0.92], 38], [S.bis, [0.6, 1.13, 1.48], [0.46, H0 + 0.05, 0.93], 37]], t, { wackeln: 0.002, ruheAn: 0.1 });
-    const nipp = weich(tM + 0.2, tM + 0.5, t) * (1 - weich(tM + 0.95, tM + 1.15, t)), TO = [0.12 - 0.05 * nipp, 1.08 + 0.1 * nipp, 0.42], hoch = 1 - weich(tN + 0.3, tN + 0.62, t), us = an(tS, tSe, t), vh = hoch * hoch * (3 - 2 * hoch), los = weich(tN + 0.7, tN + 0.95, t), tz = t > tN + 0.12 && los < 0.98;
+    const nipp = weich(tM + 0.2, tM + 0.5, t) * (1 - weich(tM + 0.95, tM + 1.15, t)), TO = [0.12 - 0.05 * nipp, 1.08 + 0.1 * nipp, 0.42], hoch = 1 - weich(tN + 0.52, tN + 0.86, t), us = an(tS, tSe, t), vh = hoch * hoch * (3 - 2 * hoch), los = weich(tN + 0.95, tN + 1.2, t), tz = t > tN + 0.12 && los < 0.98;
     const griff = new V(0.46 + (TO[0] - 0.46) * vh + 0.05 + 0.05 * los, H0 + 0.09 + (TO[1] - H0 - 0.01) * vh + 0.1 * los, 0.94 + (TO[2] - 0.94) * vh - 0.02 - 0.4 * los), stift = new V(-0.075 + 0.13 * us + 0.012 * Math.sin(us * 40) - 0.1 * weich(tSe - 0.05, tSe + 0.2, t), H0 + 0.045, 0.95 + 0.012 * Math.cos(us * 40) - 0.45 * weich(tSe - 0.05, tSe + 0.2, t)), schr = t < tSe + 0.2;
     // Oberarm malt die Figur, den Unterarm ueber dem Tisch die Handebene: beide treffen sich am Ellbogen
     er.zeige({ haltung: 'schreibt', kippt: 0, haelt: null, hand: { r: tz ? [0.36, 0.86] : hoch > 0.6 ? new V(TO[0] + 0.062, TO[1] - 0.004, TO[2]) : [0.3, 0.8], l: schr ? [-0.3, 0.9] : [-0.34, 0.8] }, sitzhoehe: 0.5, richtung: t > tM ? 0 : 0.1, gesicht: t > tM ? 'zufrieden' : 'gleichgueltig', blick: [0, t < tM ? 0.9 : 0.2] }, cam, t);

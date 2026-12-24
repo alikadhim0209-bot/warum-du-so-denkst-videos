@@ -79,7 +79,7 @@
  {"wort": "thirty", "nr": 2, "versatz": 0.05, "name": "klingeln", "laut": -8, "pan": 0.3, "optionen": {"f": 2600, "n": 1}},
  {"t": 47.96, "name": "tropfen", "laut": -6},
  {"wort": "nods", "versatz": 0.1, "name": "plopp", "laut": -12, "optionen": {"hoehe": 0.6}},
- {"wort": "hands", "versatz": 0.0, "name": "papier", "dauer": 0.35, "laut": -6, "pan": 0.3, "optionen": {"art": "flattern"}},
+ {"wort": "nods", "versatz": 0.2, "name": "papier", "dauer": 0.35, "laut": -6, "pan": 0.3, "optionen": {"art": "flattern"}},
  {"t": 49.98, "name": "donner", "dauer": 2.4, "laut": -12, "fern": 0.8},
  {"wort": "first", "versatz": 0.1, "name": "aufprall", "laut": -2, "optionen": {"art": "dumpf"}},
  {"wort": "clock", "versatz": -0.02, "name": "klick", "laut": 0},

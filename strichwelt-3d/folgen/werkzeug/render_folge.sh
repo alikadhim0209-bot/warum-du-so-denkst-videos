@@ -3,7 +3,7 @@
 # Setzt die Quellen zusammen (src + stand/FOLGE), rendert alle Bilder in Paketen (setzt nach Abbruch fort), prueft und legt den Film mit Ton nach filme/.
 # Mehrfach aufrufbar: schon gerenderte Bilder derselben Fassung bleiben. Fortschritt: arbeit/FOLGE_ART/stand.txt
 set -u; K=$1; ART=${2:-vorschau}; L=${3:-}; KL=$K${L:+.$L}; [ -n "$L" ] && export Q="lang=$L"; Z=$(cd "$(dirname "$0")/.." && pwd); A=$Z/arbeit/${KL}_$ART; mkdir -p $A/quelle $A/bilder $Z/filme
-cp -r $Z/src $Z/ton $A/quelle/; [ -d $Z/stand/$K ] && cp -r $Z/stand/$K/. $A/quelle/
+cp -r $Z/src $Z/ton $A/quelle/; for o in src ton; do find $Z/stand/$K/$o -maxdepth 1 -type f -name "$K*" -exec cp {} $A/quelle/$o/ \; 2>/dev/null; done
 neu=$(cd $A/quelle && find src ton -type f -not -path '*/node_modules/*' | sort | xargs cat | sha1sum | cut -c1-12); [ -f $A/fassung ] && [ "$(cat $A/fassung)" != "$neu" ] && rm -f $A/bilder/*.jpg; echo $neu > $A/fassung
 cd $A/quelle/src; [ -d node_modules/three ] || npm install --no-audit --no-fund --silent
 python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow --break-system-packages

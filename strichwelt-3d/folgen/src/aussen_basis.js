@@ -19,7 +19,7 @@ export class Ort {
   farbe(hex) { return bildfarbe(hex, this.M.look); }
   dazu(...o) { this.gruppe.add(...o); return o[0]; }
   wiese(flaechen, o = {}) { const nacht = this.nacht; const r = new Rasen(flaechen, { nass: this.nass, wind: this.nass ? 1.8 : 1, ...o }); this.rasen.push(r); this.dazu(r.g); return r; }
-  pflanze(liste, o = {}) { const w = new Wald(this.M, liste, { ton: this.nacht ? new THREE.Color(1.5, 1.75, 2.0) : this.nass ? 0x9fb6b4 : this.dunkel ? new THREE.Color(1.4, 1.58, 1.14) : 0xffffff, schattenradius: this.K.sun.shadow.camera.right * 1.1, ...o }); this.wald.push(w); this.dazu(w.g); return w; }
+  pflanze(liste, o = {}) { const w = new Wald(this.M, liste, { ton: this.nacht ? new THREE.Color(0.72, 0.98, 1.4) : this.nass ? new THREE.Color(0.55, 0.70, 0.84) : this.dunkel ? new THREE.Color(0.98, 1.36, 0.92) : 0xffffff, schattenradius: this.K.sun.shadow.camera.right * 1.1, ...o }); this.wald.push(w); this.dazu(w.g); return w; }
   spiegelboden(b, t, o = {}) { const s = naesse(b, t, o); this.spiegel.push(s); this.dazu(s); return s; }
   licht(p, { farbe = 0xffdca0, k = 20, weite = 14, abfall = 1.7 } = {}) { const l = new THREE.PointLight(farbe, k, weite, abfall); l.position.set(...p); l.userData.k = k; this.dazu(l); return l; }
   strahler(p, ziel, { farbe = 0xffe6bc, k = 60, winkel = 0.75, weich = 0.6, weite = 22, abfall = 1.5, schatten = false } = {}) { const l = new THREE.SpotLight(farbe, k, weite, winkel, weich, abfall); l.position.set(...p); l.target.position.set(...ziel); l.userData.k = k; if (schatten) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.001; l.shadow.normalBias = 0.03; } this.dazu(l, l.target); return l; }
