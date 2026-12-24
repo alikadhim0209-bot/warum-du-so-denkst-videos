@@ -46,8 +46,8 @@ def stoppel(f, farben, n=520, lang=.026):
 
 @sm
 def frau():        # Mitte 20, kastanienbraune lange Wellen, grosse Augen, weinroter Wollmantel, senfgelber Schal
-    f = Figur(dict(name='Die Frau', makro=dict(gender=0, age=.44, muscle=.4, weight=.36, height=.50), form={**GROSS, 'head/head-oval': .7, 'lr:eyes/eye-scale-incr': .7, 'nose/nose-scale-horiz-decr': .3, 'chin/chin-width-decr': .4, 'mouth/mouth-lowerlip-volume-incr': .6, 'mouth/mouth-upperlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .6}, strecken=dict(Neck=1.10), farben=dict(haut='#e8c0a6', lippe='#b0504f', wange='#d98a78', ringstark=.45, ring='#8a5f66', nagel='#eec4b4', nagelrand='#f6e6da')))
-    f.striche_gesicht(ringe=1, wimpern=5, form='angst', brauen=.055, braue='#33201a').augen(rp=.125, ri=.40, iris='#6f8f6a').mund(zahn='#f6f1e6')
+    f = Figur(dict(name='Die Frau', makro=dict(gender=0, age=.44, muscle=.4, weight=.36, height=.50), form={**GROSS, 'head/head-oval': .7, 'lr:eyes/eye-scale-incr': .7, 'nose/nose-scale-horiz-decr': .3, 'chin/chin-width-decr': .4, 'mouth/mouth-lowerlip-volume-incr': .6, 'mouth/mouth-upperlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .6}, strecken=dict(Neck=1.10), farben=dict(haut='#e8c0a6', lippe='#c0706a', wange='#d98a78', ringstark=.18, ring='#8a5f66', nagel='#eec4b4', nagelrand='#f6e6da')))
+    f.striche_gesicht(jung=1, wimpern=5, form='angst', brauen=.055, braue='#33201a').augen(rp=.125, ri=.40, iris='#6f8f6a').mund(zahn='#f6f1e6')
     f.haar(dict(pony=27, seite=-14, hinten=-44, langvorn=1.75, lang=1.9, farbe='#4a2a1c', breite=15, wild=.22, dicke=.15, bausch=.2, scheitel=22, stirn=42)); feinhaar(f, '#4a2a1c')
     f.kleid('toigo_wool_pants', ['#2f3442']).kleid('toigo_ankle_boots_female', ['#3a2620']); vor = set(f.weg); n0 = len(f.teile['kleidung']); mantel(f, '#7d1f33', .17, 4.2, .17)
     for t in f.teile['kleidung'][n0:]:
