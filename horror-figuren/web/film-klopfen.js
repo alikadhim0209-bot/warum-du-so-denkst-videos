@@ -177,8 +177,10 @@ function ziehen(t) { const r = Math.atan2(ZIEH.von[0] - ZIEH.nach[0], ZIEH.von[1
   // Oberarme nach aussen gehalten, Unterarme strecken sich zum Wagen
   const zer = (t, s, sp) => ({ p: PO(sp, s + 'Arm').add(sp.rd(sp.hand[s].sg * .33, -.02 + .03 * sin(t * 6 + (s === 'Left' ? 1 : 0)), .30)), F: sp.rd(-sp.hand[s].sg * .1, .45, 1), N: sp.rd(0, -1, .5), pol: sp.rd(sp.hand[s].sg, -.55, -.5), fi: 'gespreizt', fest: true }); X5.arme(t, [[0, zer]], [[0, zer]]); X5.gesicht(t); ohneKleber(MI);
   for (const [i, d] of P) { const sp = SP[i], a = d > 0 ? 'Left' : 'Right', nahS = a === 'Left' ? 'Right' : 'Left', A = PO(X5, a + 'Arm'), B_ = PO(X5, a + 'ForeArm'), ax = B_.clone().sub(A).normalize();
-    const halt = (u, N) => (t, s_, q_) => { const M_ = A.clone().lerp(B_, u), z = umStab(M_, ax, N(q_), q_.rd(q_.hand[s_].sg, -1, -.3))(t, s_, q_); z.p.addScaledVector(z.N, -.020); z.fi = { f: [[46, 62, 38], [50, 64, 40], [53, 65, 40], [56, 64, 38]], d: [40, 34], s: 0 }; return z; };
-    const K_ = { [nahS]: [[0, halt(.42, (q_) => q_.rd(-q_.hand[nahS].sg * .2, -.15, 1))]], [a]: [[0, halt(.92, (q_) => q_.rd(0, -.2, -1))]] }; sp.arme(tr, K_.Left, K_.Right); sp.gesicht(tr); ohneKleber(sp.f); }
+    // Griff von oben um den Oberarm: Handballen hinten oben, Finger klappen vorn sichtbar herunter
+    const vn = vor.clone().addScaledVector(ax, -vor.dot(ax)).normalize(), ob = nul().crossVectors(ax, vn).normalize(); if (ob.y < 0) ob.negate();
+    const halt = (u, q) => (t, s_, q_) => { const M_ = A.clone().lerp(B_, u), F = vn.clone().multiplyScalar(.92).addScaledVector(ob, -.30).addScaledVector(ax, q).normalize(), N = ob.clone().multiplyScalar(-1).addScaledVector(vn, -.35); return { p: M_.addScaledVector(ob, .082).addScaledVector(vn, -.048), F, N, pol: q_.rd(q_.hand[s_].sg, -.6, -.2), fi: { f: [[48, 46, 24], [52, 48, 26], [54, 48, 26], [56, 46, 24]], d: [20, 24], s: 3 }, fest: true }; };
+    const K_ = { [nahS]: [[0, halt(.16, .10)]], [a]: [[0, halt(.74, -.25)]] }; sp.arme(tr, K_.Left, K_.Right); sp.gesicht(tr); ohneKleber(sp.f); }
   for (const [i, von, nach] of [[1, [1.7, 5.6], [-1.5, 11.6]], [2, [-1.75, 5.4], [-1.9, 11.8]]]) frei(i, t, { weg: { ...ZIEH, von, nach }, rumpf: [[0, [16, 0, 0, 0, -.06, 0]]], blick: [[0, () => X5.kopfW]] }); }
 // Auf dem Dach: liegt baeuchlings, Kopf nach vorn, rutscht nach hinten hinunter
 const TFALL = w0('E1', 'etwas', .15);
@@ -207,7 +209,7 @@ function wesen(t) {
   if (t >= D('E4', -.4) && t < D('E5', -.35)) { const l = t < w0('E4', 'Zwei', 0) + 3 ? .1 : .3; frei(0, t, { ort: [-.62, -8.2, zuAuto(-.62, -8.2)], rumpf: [[0, [10, 0, 8, 0, 0, 0]]] }); frei(2, t, { ort: [0.45, -9.4, zuAuto(0.45, -9.4)], rumpf: [[0, [16, 0, -6, 0, 0, 0]]] }); frei(1, t, { ort: [1.15, 6.9, zuAuto(1.15, 6.9)], rumpf: [[0, [8, 0, -7, 0, 0, 0]]] }); frei(3, t, { ort: [-.62, 8.4, zuAuto(-.62, 8.4)], rumpf: [[0, [14, 0, 9, 0, 0, 0]]] }); for (const i of [0, 1, 2, 3]) SP[i].f.obj.visible = true; }
   else if (t >= D('E5', -.35) && t < TAN_ - .02) { const g = (i, von, nach) => { frei(i, t, { weg: { t0: D('E5', -1.2), t1: TAN_ + 2.2, von, nach, art: 'gehen' }, rumpf: [[0, [12, 0, 0, 0, -.05, 0]]] }); SP[i].f.obj.visible = true; }; g(0, [-1.7, -3.4], [-1.6, .1]); g(1, [1.9, 4.2], [1.7, .6]); g(2, [.6, -4.9], [.2, -2.8]); g(3, [-1.2, 5.0], [-1.0, 2.7]); }
   else if (t >= TAN_ - .02 && t < TWEG) { for (let i = 0; i < 4; i++) { amFenster(i, t); SP[i].f.obj.visible = true; } }
-  if (t >= TKR - .3 && t < TWEG) { milo(t); MI.obj.visible = true; }
+  if (t >= D('E8', -.32) && t < TWEG) { milo(t); MI.obj.visible = true; }
   if (t >= w0('E11', 'Aber', -.15) && t < D('WAHL', -.10)) { for (const [i, x, z] of [[0, -4.75, 7.55], [3, -5.45, 6.35]]) { frei(i, t, { ort: [x, z, zuAuto(x, z)], rumpf: [[0, [12, 0, i ? 5 : -5, 0, 0, 0]]] }); SP[i].f.obj.visible = true; } }
   if (t >= D('E14', -.35) && t < ENDE) { const x = 2.95, z = 2.9; frei(1, t, { ort: [x, z, zuAuto(x, z)], rumpf: [[0, [14, 0, -8, 0, 0, 0]]] }); H2.obj.visible = true; }
   if (t >= TWEG && t < D('E11')) { ziehen(t); for (const i of [0, 1, 2, 3]) SP[i].f.obj.visible = true; MI.obj.visible = true; }
