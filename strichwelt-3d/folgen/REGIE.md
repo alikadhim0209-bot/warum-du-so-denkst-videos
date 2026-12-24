@@ -30,3 +30,12 @@ src/<folge>.ton.json nach doc_wirk.md/mischen.py: jeder sichtbare Vorgang bekomm
 - Je Einstellung mindestens zwei Runden: bauen, ansehen, verbessern. Danach einmal die ganze Folge in 0,5-s-Schritten durchsehen (in Teilen), dabei fragen: Versteht man die Handlung ohne Ton? Wo sieht es leerer, flacher oder haesslicher aus als im Original?
 - Fehler im Baukasten: lieber umgehen; wenn noetig, in einer eigenen Datei <folge>_hilfe.js erweitern. Baukastendateien nur bei echten Fehlern minimal aendern und im Bericht nennen.
 - Regelmaessig committen (git -c user.name=x -c user.email=x@x commit).
+
+## Vom Hauptentwickler geprueft (Zusammenspiel der Teile, Beispiel: src/verbund_probe.js)
+- Figur im Fahrzeug: `import { imWagen, bewegung } from './helfer.js'` (NICHT insAuto, das ist fuer die alten makeCar-Autos). `const f = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' }); f.zeige({ gesicht: 'dreist', lenk: .2 }, cam, t)`: passt sich dem Dach an, Haende am Lenkrad, faehrt mit.
+- `bewegung(x, t)` leitet aus der Wegfunktion Nicken, Tempo und Bremslicht ab.
+- Fahrzeuge mit sichtbaren Insassen IMMER mit `glasFront: .35, glasSeite: .4` bauen, sonst ist der Kopf blau verdeckt.
+- Fahrerseite ist z < 0 (bei Fahrt nach +x von der Strassenmitte aus sichtbar). Kamera also dort hinstellen, wo man das Gesicht sieht: schraeg vorn links.
+- Reihenfolge je Bild: Fahrzeuge setzen, a.zeige, cam.stelle, Figuren.zeige, o.zeige zuletzt.
+- folge() gibt zeige() die FILMZEIT; t = tFilm - S.ab.
+- Nie ein Programm starten, das auf Eingabe wartet; bei bild.py `</dev/null` anhaengen und `timeout 100` davorsetzen.

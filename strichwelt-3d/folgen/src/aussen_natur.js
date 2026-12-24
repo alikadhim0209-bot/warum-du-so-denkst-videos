@@ -124,8 +124,8 @@ function hochbaum(sd, fern) {
 function kiefer(sd, fern) {
   const R = rng(sd * 13), T = [ast([0, 0, 0], [0, 3, 0], 0.2, 0.14, 6, 0x4e3527)], h = 10.5 + R() * 3, n = fern ? 8 : 17;
   for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), r = lerp(1.55, 0.14, Math.pow(t, 0.85)) * (0.9 + R() * 0.2), y = 1.1 + t * (h - 1.6), zack = fern ? 9 : 26, P = [], C = [];
-    const spitze = [0, y + 1.35 * (1 - t * 0.35), 0], c1 = new THREE.Color(0x1d4f3d).lerp(new THREE.Color(0x2f7a4c), t * 0.6 + R() * 0.25), c2 = c1.clone().multiplyScalar(1.55);
+    const t = i / (n - 1), r = lerp(fern ? 2.1 : 1.75, fern ? 0.42 : 0.2, Math.pow(t, 0.85)) * (0.9 + R() * 0.2), y = 1.1 + t * (h - 1.6), zack = fern ? 9 : 26, P = [], C = [];
+    const spitze = [0, y + Math.max(1.35 * (1 - t * 0.35), ((h - 1.6) / (n - 1)) * 1.75), 0], c1 = new THREE.Color(0x1d4f3d).lerp(new THREE.Color(0x2f7a4c), t * 0.6 + R() * 0.25), c2 = c1.clone().multiplyScalar(1.55);
     for (let k = 0; k < zack; k++) { const a = (k / zack) * 6.283 + R() * 0.1, b = ((k + 1) / zack) * 6.283, m = (a + b) / 2, rr = r * (0.78 + R() * 0.45), ab = y - 0.15 - R() * 0.35; const p = [spitze, [Math.cos(b) * r * 0.62, y + 0.18, Math.sin(b) * r * 0.62], [Math.cos(a) * r * 0.62, y + 0.18, Math.sin(a) * r * 0.62], [Math.cos(a) * r * 0.62, y + 0.18, Math.sin(a) * r * 0.62], [Math.cos(b) * r * 0.62, y + 0.18, Math.sin(b) * r * 0.62], [Math.cos(m) * rr, ab, Math.sin(m) * rr]]; p.forEach((q, j) => { P.push(...q); const c = j === 5 ? c2 : j === 0 ? c1.clone().multiplyScalar(0.7) : c1; C.push(c.r, c.g, c.b); }); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); const N = g.attributes.normal, Q = g.attributes.position; for (let k = 0; k < N.count; k++) { const a = Math.atan2(Q.getZ(k), Q.getX(k)); N.setXYZ(k, Math.cos(a) * 0.8, 0.6, Math.sin(a) * 0.8); } g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); T.push(laub(g, 0.35, 1 + i));
   }
