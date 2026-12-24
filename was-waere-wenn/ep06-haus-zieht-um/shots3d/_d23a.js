@@ -26,12 +26,12 @@ module.exports = (S, T) => {
     A(k, 'mattir', [.05, -1.0], -165, { emo: 'deadpan', arms: H.SCHNUR(.35, 'R') }); });
   // ---------- 2: einundfuenfzig ----------
   Z(2, 'rast_d_profil', k => { H.zaehler(k, 51, .1); auf(k); const w = Math.sin(k.t * 21) * clamp((k.t - .35) / .2) * clamp((1.25 - k.t) / .3);
-    A(k, 'mattir', [.15, -.7], -138, { emo: 'tired', noblink: true, arms: { L: RUHE, R: [.36 + w * .07, .8 + w * .05, 'relax'] }, lean: -2 }); }, { weg: .5 });
+    A(k, 'mattir', [.15, -.7], -138, { emo: 'tired', noblink: true, arms: { L: RUHE, R: [.42 + w * .16, .74 + w * .1, 'relax'] }, lean: -2 }); }, { weg: .5 });
   // ---------- 3: Papa zaehlt ----------
   Z(3, 'rast_d_papa', k => { auf(k); zeiger(k, 58);
     A(k, 'du13o', D.du, -140); A(k, 'mattir', D.matti, -130, { look: [-.5, -.5] });
     A(k, 'papas', D.papa, -50, { emo: 'neutral', noblink: true, kopf: [[0, 5], [.45, 5], [.75, -62]], look: [[0, .5, .4], [.35, .9, .1], [.5, .9, .1], [.7, -.5, 0]], arms: [[0, 'down'], [.1, { L: RUHE, R: [.42, .02, 'point', 0, 'front', undefined, .4] }]] }); }, { weg: .5 });
-  Z(4, 'rast_d_uhr', k => { zeiger(k, 59); H.uhr(k, '5:59', .5); k.sfx('tick', 1.4, .6); k.sfx('tick', 2.4, .6); });
+  Z(4, 'rast_d_uhr', k => { zeiger(k, 59); H.uhr(k, '5:59', .5); k.sfx('tick', 1.4, .6); k.sfx('tick', 2.4, .6); }, { cam: [[0, 960, 540, 1], [3, 960, 520, 1.12, 'lin']] });
   // ---------- 5: zwei Schritte zurueck ----------
   Z(5, 'rast_d_papa', k => { k.sfx('tick', .1, .5); auf(k); zeiger(k, 59); const u = [[0, 0], [.15, 0], [.95, 1, 'lin']], y = k.kf(u) * .55, geht = [[0, 'stand'], [.15, 'walk'], [.95, 'stand']];
     A(k, 'du13o', [.75, -1.05 - y], -140, { noblink: true, legs: geht, freq: 1.6 });
@@ -46,10 +46,10 @@ module.exports = (S, T) => {
   Z(8, 'rast_h_stoss', k => { A(k, 'mattir', [-4.5, -1.0], -70, { ...H.KNAPP }); }, { weg: .5 });
   Z(9, 'rast_h_stoss', k => { A(k, 'papas', [-4.35, -.95], -50, { arms: HUEFTE, emo: 'deadpan', noblink: true, look: [.5, -.9], pitch: -.6 }); }, { weg: [.2, .9, 'lin'] });
   // ---------- 10: Mama ----------
-  Z(10, 'rast_h_tuernz', k => {}, { weg: .5 });
+  Z(10, 'rast_h_tuernz', k => {}, { weg: .5, cam: [[0, 960, 540, 1.05], [1.4, 960, 540, 1, 'lin']] });
   Z([10, 'auf'], 'rast_h_tuern', k => { k.shake(0, .18, 8); k.sfx('door', 0, .8);
     A(k, 'mamam', [[0, -.06, 1.3, .3], [.45, -.12, .75, .3, 'out']], -80, { tiefe: -.6, emo: [[0, 'worried'], [1.2, 'tired']], legs: [[0, 'walk'], [.45, 'stand']], noblink: true, look: [[0, 0, 0], [.7, 0, 0], [.9, -.5, .3]] }); }, { weg: .5 });
-  Z([10, 'Seit'], 'rast_h_tuer', k => { A(k, 'mamam', 'tuer', -75, { emo: 'touched', noblink: true, look: [-.3, .5] }); }, { weg: .5 });
+  Z([10, 'Seit'], 'rast_h_tuer', k => { A(k, 'mamam', 'tuer', -75, { emo: 'touched', noblink: true, look: [-.3, .5] }); }, { weg: .5, cam: [[0, 960, 540, 1], [1.4, 900, 520, 1.05, 'lin']] });
   Z([10, 'Sie'], 'rast_h_tuer', k => { const a = k.w('dich') - .25, b = k.w('Matti') - .2; // DU rechts hinter Mamas Arm, Matti links davor
     A(k, 'du13o', [[0, 1.55, -1.35], [a, 1.55, -1.35], [a + .4, 1.0, -1.35, 'out']], -170, { emo: [[0, 'neutral'], [a + .5, 'calm']], noblink: true, tilt: [[0, 0], [a + .2, 0], [a + .6, -8]] });
     A(k, 'mamam', [.12, -1.4], -112, { emo: 'touched', noblink: true, kopf: [[0, 25], [b, 25], [b + .5, -12]], arms: [[0, 'down'], [Math.max(.05, a - .1), { L: RUHE, R: [.72, .34, 'open', 0, 'front', undefined, .3] }], [Math.max(.5, b - .05), { L: [.62, .52, 'open', 0, 'front', undefined, .3], R: [.72, .34, 'open', 0, 'front', undefined, .3] }]] });
@@ -67,7 +67,7 @@ module.exports = (S, T) => {
     k.prop('e6_hausschuhe', { welt: [1.16, -1.22], hoch: [[0, .4], [t, 0, 'in']] }); }, { weg: 0 });
   Z([12, 'rückt'], 'rast_h_boden', k => { const u = k.kf([[0, 0], [.25, 0], [.7, 1, 'io']]), w = k.kf([[0, 0], [.95, 0], [1.35, 1, 'in']]);
     A(k, 'papas', [.24, -1.3], -40, { noblink: true });
-    k.prop('e6_hausschuhe', { welt: [.16, -1.66], einzeln: 1 }); const q = k.prop('e6_hausschuhe', { welt: [.18 + .12 * (1 - u), -1.84], einzeln: 1, rot: 9 * (1 - u) });
+    k.prop('e6_hausschuhe', { welt: [.16, -1.66], einzeln: 1, schlag: 0, breit: .2, dy: 34 }); const q = k.prop('e6_hausschuhe', { welt: [.18 + .12 * (1 - u), -1.84], einzeln: 1, schlag: 0, breit: .2, dy: 34, rot: 9 * (1 - u) });
     k.prop('e6d_zweifinger', { at: [q.x + 92 + w * 1100, q.y - 40 - w * 900, 620], schatten: 0 }); });
   // ---------- 13 bis 16: Einmal Margherita ----------
   Z(13, 'rast_h_tuer', k => { const t = k.w('klingelt'); k.sfx('ding', t, .7);
