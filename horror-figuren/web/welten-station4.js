@@ -54,6 +54,8 @@ const S = {   // die Stoffe der Station
   glas: einmal((f = '#9fb4b4', d = .16) => stoff(f, { rau: .05, glanz: 1.2, deck: d })),
 };
 
+export { S as STOFFE };
+
 // ================================================================ Formen (alles mit gerundeten Kanten, Texturen in Metern)
 const box3 = (g, x = 0, y = 0, z = 0) => { const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const a = Math.abs(n.getX(i)), b = Math.abs(n.getY(i)), c = Math.abs(n.getZ(i)); if (b > a && b > c) u.setXY(i, p.getX(i) + x, p.getZ(i) + z); else if (a > c) u.setXY(i, p.getZ(i) + z, p.getY(i) + y); else u.setXY(i, p.getX(i) + x, p.getY(i) + y); } return g; };
 class Haus extends Welt {
