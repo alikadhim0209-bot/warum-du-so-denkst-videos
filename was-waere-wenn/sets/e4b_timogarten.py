@@ -10,15 +10,22 @@ _geometrie_roh = bl._geometrie
 
 
 def _geometrie():
-    """Halme und Einzelblaetter sind duenner als ein Bildpunkt und reissen in Fahrten lauter Mini-Luecken:
-    fuer die Tiefe zaehlen nur Boden und Laubkugeln, gezeichnet werden sie natuerlich trotzdem."""
+    """Halme sind duenner als ein Bildpunkt und reissen in Fahrten lauter Mini-Luecken:
+    fuer die Tiefe zaehlt nur der Boden, gezeichnet werden sie trotzdem."""
     weg = [o for o in bpy.context.scene.objects if o.name.split('.')[0] in OHNE_TIEFE]
     for o in weg:
         o.visible_camera = False
+    # Leuchten in der Tiefe etwas groesser: ihr heller Rand gehoert zur Lampe, sonst bleiben in Fahrten Geisterringe stehen
+    hell = [(o, o.scale.copy(), 1.6 if o.name.startswith('birne') else 1.12) for o in bpy.context.scene.objects if o.name.startswith(('birne', 'kopf'))]
+    for o, q, f in hell:
+        o.scale = q * f
     bpy.context.view_layer.update()
     r = _geometrie_roh()
     for o in weg:
         o.visible_camera = True
+    for o, q, f in hell:
+        o.scale = q
+    bpy.context.view_layer.update()
     return r
 
 
@@ -387,11 +394,11 @@ def laterne(x, y, h=3.6, an=True, p=60):
     """Strassenlaterne mit Schaumstoff-Pulli (Kapitel "laterne")."""
     f = mat('#3b4770', .5)
     cyl(x, y, 0, .055, h, f)
-    dreh([(.12, 0), (.11, .06), (.125, .1), (.125, 1.72), (.1, 1.78), (.05, 1.78)], x, y, .04, mat('#f0d9a2', .95, noise=.12, noise_scale=14, bump=.3), 24)
+    dreh([(.12, 0), (.11, .06), (.125, .1), (.125, 1.72), (.1, 1.78), (.05, 1.78)], x, y, .04, mat('#62b57e', .95, noise=.12, noise_scale=14, bump=.3), 24)
     for z in (.32, .95, 1.55):
         cyl(x, y, z, .13, .06, mat('#d9dde8', .5), seg=24)
     cyl(x, y, h - .02, .07, .06, f, r2=.17)
-    ball(x, y, h + .17, .17, mat('#ffe3a0', emit=5), sub=3).visible_shadow = False
+    o = ball(x, y, h + .17, .17, mat('#ffe3a0', emit=5), sub=3); o.visible_shadow = False; o.name = 'kopf'
     cyl(x, y, h + .3, .21, .11, f, r2=.03)
     if p:
         point(x, y, h + .1, p, '#ffd08a', .2)
@@ -688,7 +695,7 @@ def garten(an):
     for i in range(1, 27):
         q = A.lerp(B, i / 27); q.z -= .42 * 4 * (i / 27) * (1 - i / 27)
         cyl(q.x, q.y, q.z - .045, .016, .045, '#2f4a4a', seg=10)
-        ball(q.x, q.y, q.z - .075, .038, mat(['#ffd27a', '#ffb05a', '#ffe6b0'][i % 3], emit=5) if an else mat(['#d9c39a', '#c9a48a', '#dcd2bc'][i % 3], .25), scale=(1, 1, 1.25), sub=2).visible_shadow = False
+        o = ball(q.x, q.y, q.z - .075, .038, mat(['#ffd27a', '#ffb05a', '#ffe6b0'][i % 3], emit=5) if an else mat(['#d9c39a', '#c9a48a', '#dcd2bc'][i % 3], .25), scale=(1, 1, 1.25), sub=2); o.visible_shadow = False; o.name = 'birne'
     if an:
         for i in (6, 13, 20):
             q = A.lerp(B, i / 27)
@@ -731,4 +738,4 @@ for v in ('a', 'b', 'c'):
     TAG = v == 'c'
     garten(v == 'b')
     camera((2.7, -4.9, 1.85), (-.75, 1.1, .95), 25)
-    render('e4b_timogarten', v, ANKERPUNKTE, exposure=.3)
+    render('e4b_timogarten', v, ANKERPUNKTE, exposure=.3 if v == 'b' else .5)
