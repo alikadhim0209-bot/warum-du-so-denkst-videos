@@ -6,7 +6,7 @@ R = 'ringstark'
 def k(gesicht, striche={}, farben={}, **w): return dict(form=form(**gesicht), striche=striche, farben={R: .06, **farben}, **w)
 KOEPFE = {
  # ---- Der Rettungswagen kam zu frueh
- 'nadel.frau': k(dict(kopf=('dreieck', .8), kiefer=('spitz', .7), augen='mandel', nase=[('schmal', .7), ('lang', .4)], mund=('voll', .7), ohr='klein', wange=('hoch', .8), koerper='schmal'),
+ 'nadel.frau': k(dict(kopf=('dreieck', .8), kiefer=('spitz', .7), augen='mandel', nase=[('schmal', .7), ('lang', .4)], mund=('voll', .4), ohr='klein', wange=('hoch', .8), koerper='schmal'),
     dict(jung=1, lidform='mandel', form='bogen', brauen=.042, braue='#7a5a34', nase='fluegel', wimpern=3, ecken=0, kinn=0), dict(haut='#f0cfb4', lippe='#b8525e', wange='#e39a86'), augen=dict(rp=.13, ri=.42, iris='#4f7d8c'), haar=dict(farbe='#a87c42', pony=30, lang=.35, langvorn=.55, wild=.5, scheitel=-26)),
  'nadel.mann': k(dict(kopf='hager', stirn='wulst', augen=['vorstehend', ('eng', .7)], nase='schief', kiefer='kantig', wange='hohl', koerper='v'),
     dict(form='tief', brauen=.03, braue='#1a1416', ringe=2, lidform='rund', falten=1, nase='schief'), dict(haut='#b8aa9c', ringstark=.75, ring='#5b1f24'), augen=dict(weiss='#e8d6c2', rp=.045, ri=.17, iris='#c9b98a', adern=True)),
@@ -41,7 +41,7 @@ KOEPFE = {
  'nf_g9': k(dict(kopf='flach', kiefer=('breit', .7), augen=['epikanthus', 'schmal'], nase=('flach', .8), mund='breit', ohr=('gross', .7), koerper='kurzhals'), dict(form='tief', brauen=.055, braue='#1a171c', lidform='zart', nase='breit', ecken=0)),
  'nf_g10': k(dict(kopf=('hager', .8), kiefer='vor', augen='tief', nase='haken', mund='duenn', ohr='lang', wange='hoch'), dict(form='spitz', brauen=.045, braue='#5c5458', falten=2, nase='haken', hohl=1, kinn=0)),
  'nf_g11': k(dict(kopf=('dreieck', 1.), kiefer='weich', augen=['schlupf', 'weit'], nase=('breit', .7), mund=('voll', .5), ohr='abstehend', koerper='schmal'), dict(jung=1, form='kurz', brauen=.055, braue='#1a1311', lidform='schlupf', nase='breit', ecken=0, kinn=0)),
- 'nf_g12': k(dict(kopf='schmal', kiefer='spitz', augen='schmal', nase='spitz', mund=['klein', 'runter'], ohr='spitz', wange='hohl', koerper='schwanenhals'), dict(form='hoch', brauen=.025, braue='#7a2f22', lidform='mandel', nase='fluegel', hohl=1, ecken='runter', kinn=0)),
+ 'nf_g12': k(dict(kopf='schmal', kiefer='spitz', augen='schmal', nase='spitz', mund=['klein', 'runter'], ohr='spitz', wange='hohl', koerper='schwanenhals'), dict(form='hoch', brauen=.025, braue='#7a2f22', lidform='mandel', nase='fluegel', hohl=1, ecken='runter', kinn=0), mund=dict(bogen=.76)),
  # ---- Sein Klopfen
  'klopfen.bruder': k(dict(kopf=('dreieck', .7), kiefer=('grube', .9), augen=('gross', .8), nase='schief', mund=('normal', 1), ohr=('abstehend', .5), wange=('hoch', .5), koerper=('v', .5)), dict(jung=1, form='angst', brauen=.075, braue='#1c1412', nase='schief', kinn='grube', ecken=0)),
  'klopfen.milodamals': k(dict(kopf=('oval', 1.), kiefer=('weich', .6), augen=['mittel', 'weit'], nase=('stups', .8), mund=('breit', .7), ohr=('gross', .8), wange=('pausbacken', .4)), dict(jung=1, form='bogen', brauen=.045, braue='#b08a44', nase='stups', ecken='hoch', kinn=0)),
