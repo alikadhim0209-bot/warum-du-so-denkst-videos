@@ -151,7 +151,7 @@ def naegelmaul(f, rng):
         for idx in [np.concatenate(R[i:i + 2]) for R in reihen for i in range(lage, len(R) - 1, 2)]:   # ein Nagel ist so breit wie anderthalb Zaehne, das liest sich als Nagel
             q = V[idx]; m = q.mean(0); unten = np.abs(st['kiefer'][idx]).max() > 1e-6; r = np.array([m[0], 0, m[2] - (mz - .30*k[2])]); r /= max(np.linalg.norm(r), 1e-6); tg = np.array([r[2], 0, -r[0]]); br = np.ptp(q @ tg); ho = np.ptp(q[:, 1]); d = 1 if unten else -1
             if m[2] < mz - .34*k[2]: continue
-            br = br*(.97 if not lage else .85); la = ho*(rng.uniform(1.18, 1.38) if not lage else rng.uniform(1.35, 1.65)); w = np.array([m[0], q[:, 1].min() if unten else q[:, 1].max(), m[2]]) + r*(-.016*k[2] - lage*.055*k[2]) + tg*(lage*br*.5) + np.array([0, d*ho*.10, 0])
+            br = br*(.97 if not lage else .85); la = ho*(rng.uniform(1.18, 1.38) if not lage else rng.uniform(1.35, 1.65)); w = np.array([m[0], q[:, 1].min() if unten else q[:, 1].max(), m[2]]) + r*(-.030*k[2] - lage*.055*k[2]) + tg*(lage*br*.5) + np.array([0, d*ho*(.12 if unten else .26), 0])
             v, tt, c = nagel(w, np.array([0, d, 0]) + tg*rng.normal(0, .07 + .05*lage) + r*rng.uniform(-.03, .07), r, br, la, rng=rng); c = c*(1 if not lage else .62)*rng.uniform(.93, 1.04)
             if unten: A = np.c_[V, np.ones(len(V))]; un = np.abs(st['kiefer']).max(1) > 1e-6; M = {n: np.c_[v, np.ones(len(v))] @ np.linalg.lstsq(A[un], x[un], rcond=None)[0] for n, x in st.items()}
             else: M = {}
