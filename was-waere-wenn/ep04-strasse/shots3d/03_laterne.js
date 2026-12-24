@@ -2,14 +2,14 @@
 module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H;
   T.P.reg('schaumrolle', c => { T.shape(c, T.rr(-34, -150, 68, 150, 22), '#5fb0a0', { lw: 8, shW: 18 }); T.shape(c, T.ell(0, -146, 34, 11), '#8fd0c4', { lw: 6, sh: false }); });
-  const KA = (k, o = {}) => A(k, 'kalle', [-5.1, 3.55], -22, { emo: 'tired', ...o }), DU = (k, o = {}) => A(k, 'du4', [-3.55, 2.95], 165, { emo: 'curious', ...o });
+  const KA = (k, o = {}) => A(k, 'kalle', [-5.05, 2.75], -22, { emo: 'tired', ...o }), DU = (k, o = {}) => A(k, 'du4', [-3.55, 2.95], 165, { emo: 'curious', ...o });
   Z(1, 's.sdw1', k => { k.mood('froehlich'); A(k, 'kalle', [-3.95, 3.5], 175, { arms: BEIDE(.25, .9), emo: 'determined' }); A(k, 'du4', [-2.9, 3.5], 180); k.sfx('chirp', .3, .4); }, { weg: [0, .5, 'lin'] });
   Z([1, 'dicken'], 's.sdk5', k => { const w = Math.sin(k.t * 3.4); KA(k, { emo: 'strain', arms: { L: [.15, .15 + .08 * w, 'palm', 0, 'front', undefined, 1.1], R: [.1, .45 - .08 * w, 'palm', 0, 'front', undefined, 1.1] } }); k.prop('schaumrolle', { welt: [-5.55, 3.75], s: .9 }); k.sfx('rumble', .3, .15); }, { weg: [0, .7, 'lin'] });
   Z([1, 'Straße'], 's.sdr4', k => { A(k, 'du4', [2.6, 1.5], 100, { look: [0, -.5] }); }, { weg: [.1, .6, 'lin'] });
   Z(2, 's.sdk5', k => { KA(k, { look: [.4, .5], arms: 'down' }); DU(k, { look: [.3, -.8], arms: { L: [.15, .9, 'relax'], R: [.7, .15, 'point', 0, 'front'] } }); }, { weg: [.2, .8, 'lin'] });
-  Z(3, 's.sdk5', k => { A(k, 'kalle', [-3.75, 2.25], -72, { emo: 'deadpan', noblink: true, look: [-.4, .5] }); }, { weg: .8 });
+  Z(3, 's.sdk5', k => { A(k, 'kalle', [-3.75, 3.0], -72, { emo: 'deadpan', noblink: true, look: [-.4, .5] }); }, { weg: .8 });
   Z(4, 's.sdk5', k => { A(k, 'du4', [-3.8, 2.65], -58, { emo: 'confused', look: [-.5, -.8], arms: [[0, 'down'], [.5, 'shrug']] }); }, { weg: .5 });
-  Z(5, 's.sdk5', k => { A(k, 'kalle', [-3.75, 2.25], -72, { emo: 'deadpan', noblink: true, look: [[0, -.4, .5], [.5, -.4, .5], [.65, .8, 0]] }); }, { weg: .8 });
+  Z(5, 's.sdk5', k => { A(k, 'kalle', [-3.75, 3.0], -72, { emo: 'deadpan', noblink: true, look: [[0, -.4, .5], [.5, -.4, .5], [.65, .8, 0]] }); }, { weg: .8 });
   Z(6, 's.sdf7', k => { A(k, 'zoellner', [[0, -3.25, 3.35], [2.6, -3.6, 3.35, 'lin']], -165, { legs: 'kneel', emo: 'determined', arms: { L: [.2, .8, 'relax'], R: [.15, .72 + .06 * Math.sin(k.t * 6), 'grip', 0, 'front', undefined, .9] }, hold: { R: { p: 'pinsel' } } }); k.sfx('squeak', .3, .12); }, { weg: .5 });
   Z([6, 'weiße'], 's.sdn9', k => { A(k, 'zoellner', [-.55, 3.25], -60, { legs: 'kneel', emo: 'determined', look: [0, 1], pitch: 1, arms: { L: [.15, .75, 'relax'], R: [.15, .62 + .05 * Math.sin(k.t * 6), 'grip', 0, 'front', undefined, .9] }, hold: { R: { p: 'pinsel' } } }); k.prop('farbtopf', { welt: [.15, 3.2], s: 1.1 }); }, { weg: [0, .6, 'lin'] });
   Z([6, 'ganze'], 's.sdr4', k => { A(k, 'du4', [2.9, 1.1], 168); }, { weg: [0, .8, 'lin'] });
