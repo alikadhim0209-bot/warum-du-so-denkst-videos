@@ -91,7 +91,7 @@ for t, q, wer, w, g, hi in RUECK: z = satz(q); a = z['w'][w]['a'] - .04; x = rau
 h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.sum(), 'same')); duck = 1 - np.clip(h/.055, 0, 1); duck = np.interp(np.arange(N), np.arange(len(duck))*48, duck).astype(F4)[:, None]   # 1 = niemand spricht
 # ---------------------------------------------------------------- Grundton der Orte
 LEISE = .38   # Raum deutlich unter den Stimmen (Wunsch des Nutzers: Hintergrund war zu laut)
-GR = {'aula': [('regen_fenster', .070, 200, 6000), ('wind', .030, 80, 700)], 'morgen': [('wind', .030, 80, 900)], 'flur': [('regen_fenster', .042, 150, 2600), ('wind', .050, 80, 800)], 'klasse': [('regen_fenster', .055, 200, 4500), ('neonroehre', .012, 90, 5000)], 'treppe': [('keller_raumton', .05, 40, 3000), ('wind', .030, 60, 400)], 'gang': [('keller_raumton', .070, 40, 5000)], 'keller': [('keller_raumton', .075, 40, 5000)], 'schwarz': []}
+GR = {'aula': [('wind', .030, 80, 380)], 'morgen': [('wind', .030, 80, 380)], 'flur': [('wind', .040, 80, 380)], 'klasse': [('wind', .026, 80, 380)], 'treppe': [('keller_raumton', .05, 40, 500)], 'gang': [('keller_raumton', .070, 40, 500)], 'keller': [('keller_raumton', .075, 40, 500)], 'schwarz': []}   # kein Dauerregen: klang fuer den Nutzer nach Rauschen
 def endlos(name, d, start, lo, hi):   # lange Flaeche aus einer Aufnahme, weich ueberblendet, jedes Mal anderer Einstieg
     x = K(name, lo=lo, hi=hi, ein=0, aus=0); x = x/np.sqrt((x**2).mean() + 1e-12)*.25; n = int(d*SR); u = int(1.5*SR); y = np.zeros(n + u, F4); i = 0; q = int(start*SR) % max(1, len(x) - 4*u)
     while i < n:
@@ -108,7 +108,6 @@ for i, ((t0, o), (t1, _)) in enumerate(zip(sz, sz[1:])):
 def G(t, x, g, pan=0, nass=1, ort=None): leg(fx, t, x, g, pan, ort or wo(max(0, t)), nass)
 def schlag(f=44, d=1.8, hart=.35): return .75*K('schlag_tief', 0, d*f/42, hi=300 + 5000*hart, ein=.001, aus=min(.5, d*.4), tempo=f/42)   # tiefer Schlag, Aufnahme, Tonhoehe ueber das Tempo
 w0 = satz('Moment. Wenn')['a']; G(0, K('wein_eingiessen', .45, max(1.0, min(2.9, w0 + .1 + .45)), hi=5000, ein=.35, aus=.5), .13, -.05, .4)
-for t, d in ((0, 14.), (e('MIRIAM_TUER', 3), 13.)): G(t, K('kerzen_flackern', 0, d, lo=200, ein=1.5, aus=2), .012, .2, .3)
 G(e('KARTE'), K('papier', .2, 1.1), .10, .1); G(e('MIRIAM_TUER'), K('tuer_knarrt', 0, 2.6, aus=.4), .22, .25, 1.4); G(e('MIRIAM_TUER', .5), K('wind', 4, 8, ein=.6, aus=1.5), .16, .25); G(e('MIRIAM_TUER', .8), K('kerzen_flackern', 0, 4, ein=.1, aus=1), .16, -.1, .3); G(satz('Entschuldigt')['b'] + .15, K('tuer_zu'), .22, .25, 1.4)
 G(e('MIRIAM_STUHL'), K('stuhl_1'), .20, .1); G(e('MIRIAM_STUHL', .5), K('stoff', 0, .8), .07)
 for i, t in enumerate(E['WEIN2'] if len(E['WEIN2']) > 1 else [e('WEIN2'), e('WEIN2', 2.4)]): G(t, K('wein_eingiessen', .5 + .9*(i % 2), 1.9 + .9*(i % 2), aus=.2, tempo=1 + .05*(i % 3 - 1)), .20, -.2 + .2*(i % 3), .5)

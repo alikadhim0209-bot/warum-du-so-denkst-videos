@@ -55,6 +55,7 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - Ton rund −14 bis −16 LUFS, Spitze unter −1 dBTP, Sprache immer gut verständlich.
 - **Nur Klänge von ElevenLabs (`klaenge/`) oder aus den Dateien des Nutzers (`klaenge-nutzer/`), beide im privaten Repo.** Nichts selbst erzeugen: keine Sinustöne, kein Rauschen, keine berechnete Musik. Erlaubt ist nur Nachbearbeitung echter Aufnahmen (Hall, Filter, Blenden, Tonhöhe). Vorlage: `film/ton-klassentreffen.py`.
 - **Hintergrund leise:** Musik und Raum mindestens 18 dB unter den Stimmen, in Sprechpausen mindestens 14 dB darunter. Die ersten 15 Sekunden besonders ruhig und weich eingeblendet. Laut dürfen nur gewollte Schreckmomente sein.
+- **Kein durchlaufendes Rauschen:** Regen, Meer, Wind und Funk nur kurz und wenn das Bild sie zeigt, nicht als Teppich unter den Gesprächen.
 
 ## Abnahme
 1. Testbild jeder Einstellung ansehen, bevor der ganze Film gerendert wird.
