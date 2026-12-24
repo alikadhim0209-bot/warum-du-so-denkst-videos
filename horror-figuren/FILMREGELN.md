@@ -1,5 +1,7 @@
 # Feste Regeln für alle Filme
 
+> **Veröffentlichen:** Welche Fassung auf welche Plattform kommt, Teile 1 bis 3, Titelbild, Titel und Beschreibung stehen in `VEROEFFENTLICHEN.md` (verbindlich).
+
 Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abgabe jeden Punkt prüfen.
 
 ## Hände und Gegenstände

@@ -1,0 +1,30 @@
+# Veröffentlichen: feste Regeln (Nutzer, 24.12., gelten immer)
+
+Kanal in Metricool: **Dunkle.Akte** (`blogId` 8356396), Zeitzone Europe/Berlin. Ziel: **5 Videos am Tag**. Vor jedem Einplanen in Metricool nachsehen, damit nichts doppelt läuft.
+
+Der Nutzer wörtlich: „Bei langen Videos, weil TikTok und Insta und YouTube Shorts es nicht annehmen, machst du bitte das als teilig, also 3 Teile am besten immer. Dann schreibst du auch Teil 1, 2 und 3. YouTube lädt Longformat hoch mit Thumbnail, aber richtig Clickbait-Thumbnail und richtig geile Titel jedes Mal. Die gute Beschreibung, Tags und alles drum und dran. In der Beschreibung oben Tags, die wichtig sind, bei YouTube Longformat nur. TikTok: wenn das Video passt, 3 Teile plus ein komplettes Video.“ – „Diese Regeln bitte auch für die Zukunft merken, das machst du immer so.“
+
+## Welcher Film kommt wohin
+| Film | TikTok | Instagram | YouTube |
+|---|---|---|---|
+| **Kurz** (bis 3 Minuten) | ganzer Film | ganzer Film (Reel) | ganzer Film als Short |
+| **Lang** (über 3 Minuten) | Teil 1, 2, 3 **und** der ganze Film, wenn er unter 10 Minuten bleibt | Teil 1, 2, 3 (Reels) | Teil 1, 2, 3 als Shorts **und** der ganze Film als normales Video |
+
+## Die drei Teile
+- Jeder Teil höchstens 2:58 Minuten (Grenze für Shorts: 3 Minuten).
+- Schnitt an der spannendsten Stelle, nie mitten im Satz. Teil 1 beginnt mit dem Anfang des Films, Teil 2 und 3 beginnen mit einem Satz, der sofort packt.
+- „TEIL 1“, „TEIL 2“, „TEIL 3“ gut lesbar im Bild, dazu im Titel und im Text. Am Ende von Teil 1 und 2: „Teil 2 folgt“ bzw. „Teil 3 folgt“. Nichts verdeckt Gesicht oder Untertitel.
+- Reihenfolge einhalten: Teil 1 vor Teil 2 vor Teil 3, der ganze Film danach.
+
+## Der ganze Film auf YouTube
+- **Titelbild** 1280 × 720, unter 2 MB: ein einziges starkes Motiv aus dem Film, großes erschrockenes Gesicht oder das Wesen, höchstens 4 Wörter, riesige Schrift, starker Hell-Dunkel-Kontrast. Auf dem Handy in Daumengröße ansehen. Neugierig machen, aber nur zeigen, was im Film wirklich vorkommt. Kein Blut.
+- **Titel:** höchstens 70 Zeichen, das Unheimliche zuerst, Widerspruch oder offene Frage, verrät das Ende nicht.
+- **Beschreibung:** ganz oben die 3 wichtigsten Hashtags, dann 2 packende Sätze, die Geschichte ohne Ende, eine Frage an die Zuschauer, Bitte um ein Abo, „Erfundene Geschichte, mit KI-Hilfe erstellt.“
+- **Tags:** 10 bis 15, vom genauen Thema zum allgemeinen (Horrorgeschichte, Gruselgeschichte, Creepypasta deutsch, Dunkle Akte).
+- YouTube bekommt dafür einen eigenen Eintrag in Metricool, weil Beschreibung und Titelbild nur dort gelten.
+
+## Gilt für alles
+- **Kein Video geht ohne ElevenLabs-Stimmen online.** Reicht das Guthaben nicht: fertig bauen, warten, bis der Nutzer nachgefüllt hat.
+- Kennzeichnung als KI-Inhalt überall einschalten, „nicht für Kinder“, öffentlich.
+- Erster Kommentar kurz, mit einer echten Frage zur Geschichte.
+- Jeden fertigen Film vorher im zentralen Chat schicken.
