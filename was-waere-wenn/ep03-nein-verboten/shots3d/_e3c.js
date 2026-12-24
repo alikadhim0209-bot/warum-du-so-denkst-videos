@@ -28,15 +28,15 @@ TIERE
 KLEINES (Ursprung = Mitte, gehen auch in hold)
   'e3c_brief' { farbe, rueck, herz, n: 3 = Faecher }   'e3c_posttasche' { farbe }   'e3c_heft' { farbe }   'e3c_ohrenschuetzer' { dreh }   'e3c_ball' { spin, platt }   'e3c_halm' { farbe, l, bieg }
 AUSSEHEN (sp) und Zusaetze
-  k.actor('du', { sp: E3.SP.ohren, ... })     Gehoerschutz auf dem Kopf (sp.gehoer), alle Winkel
-  k.actor('du', { sp: E3.SP.trikot, ... })    Torwart: Bild-links rot, Bild-rechts gruen, Rueckennummer, Handschuhe
+  k.actor('du14', { sp: E3.SP.ohren, ... })     Gehoerschutz auf dem Kopf (sp.gehoer), alle Winkel
+  k.actor('du14', { sp: E3.SP.trikot, ... })    Torwart: Bild-links rot, Bild-rechts gruen, Rueckennummer, Handschuhe
   k.actor('lotte', { sp: E3.SP.schlafanzug, ... })
-  k.actor('du', { ...E3.tasche(), ... })      Umhaengetasche (belegt behind + mid); { seite: 'L' | 'R', farbe, briefe }
+  k.actor('du14', { ...E3.tasche(), ... })      Umhaengetasche (belegt behind + mid); { seite: 'L' | 'R', farbe, briefe }
   mehrere sp mischen: sp: { ...E3.SP.trikot, ...E3.SP.ohren }
 MUETZE UEBER DIE NASE
   k.actor('lotte', { welt, ruhig: true, ...E3.muetzeZug(k, t0, dauer = 1, { name: 'lotte', arme: 'down', sp }) })
-    liefert arms (Haende gehen ab t0 - .45 an den Rand, ziehen t0..t0+dauer, sinken) und sp { muetze, dims }. Eigenes arms/sp danach NICHT mehr angeben (sp als Zusatz oben mitgeben).
-    { zurueck: true } schiebt sie wieder hoch. Fester Zustand: sp: { muetze: 1 }. sp.bommel (Radius, Vorgabe 28) macht den Bommel groesser.
+    liefert arms (Haende gehen ab t0 - .45 an den Rand, ziehen t0..t0+dauer, sinken) und sp { muetze, runter, dims }. Eigenes arms/sp danach NICHT mehr angeben (sp als Zusatz oben mitgeben).
+    { zurueck: true } schiebt sie wieder hoch. Fester Zustand: sp: { runter: 1 } (Muetze der Leitung). sp.bommel (Radius, Vorgabe 28) macht den Bommel groesser.
 PUBLIKUM
   E3.menge(k, { x0, x1, y, z, reihen, stufe, tiefe, dichte, jubel, blick })   zuerst zeichnen, danach die Figuren davor
     Reihe 0 steht bei y auf Hoehe z, jede weitere tiefe m dahinter (+y) und stufe m hoeher; dichte = Abstand in m (.55); jubel 0..1 (0 ruhig, 1 Arme hoch, auch Keyframes)
@@ -267,7 +267,7 @@ function muetzeWert(t, t0, dauer = 1, zurueck) { const u = cl((t - t0) / dauer),
 function muetzeZug(k, t0, dauer = 1, o = {}) {
   const t = k.wt === undefined ? k : k.wt, m = muetzeWert(t, t0, dauer, o.zurueck), n = o.name || 'lotte', c = { ...((k.E && k.E.cast[n]) || { build: 'toddler' }), ...(o.sp || {}) }, B = { ...R.BUILDS[c.build || 'teen'], ...(c.dims || {}) }, ende = t0 + dauer + (o.halten === undefined ? .25 : o.halten);
   const noetig = B.hr * 1.36, lang = Math.max(1, noetig / (B.arm[0] + B.arm[1])), g = Math.min(st01(t, t0 - .45, t0 - .08), 1 - st01(t, ende, ende + .34)), q = lerp(1, lang, g); // kurze Kinderarme strecken sich ein wenig, sonst kaemen die Haende nicht an die Muetze
-  return { sp: { ...(o.sp || {}), muetze: m, dims: { ...(c.dims || {}), arm: B.arm.map(v => v * q) } }, arms: [[-9, o.arme || 'down'], [t0 - .45, 'e3c_zug' + Math.round(m * STUFEN)], [ende, o.danach || o.arme || 'down']] };
+  return { sp: { ...(o.sp || {}), muetze: m, runter: m, dims: { ...(c.dims || {}), arm: B.arm.map(v => v * q) } }, arms: [[-9, o.arme || 'down'], [t0 - .45, 'e3c_zug' + Math.round(m * STUFEN)], [ende, o.danach || o.arme || 'down']] };
 }
 
 // ======================================================= MENGE =======================================================
