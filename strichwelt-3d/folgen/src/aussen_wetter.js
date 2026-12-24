@@ -55,27 +55,29 @@ void main(){ float D=length(e); vec2 q=u.xy/u.w; float pu=smoothstep(.62-pf*.3,.
   return rf;
 }
 
+// staerke(s) gehoert der Szene, anteil(a) dem Ueberblenden der Stimmung (Ort.mische); beides wird multipliziert
+function regler(m, k, sicht) { let s0 = 1, a0 = 1; const setze = () => { m.material.uniforms.k.value = k * s0 * a0; }; m.userData.staerke = (s) => { s0 = s; if (sicht) m.visible = s > 0.01; setze(); }; m.userData.anteil = (a) => { a0 = a; setze(); }; }
 // Lichtkegel (additiv): Spitze oben, Oeffnung unten. a Spitze, b Mitte unten, r unterer Halbmesser
 export function kegel(a, b, r, { farbe = 0xffe2ac, k = 0.34, r0 = 0.08, weich = false } = {}) { // weich: beide Enden ausgeblendet (Sonnenstrahl statt Lampe)
   const A = new V(...a), d = new V(...b).sub(A), L = d.length(), g = new THREE.CylinderGeometry(r0, r, L, 28, 1, true).translate(0, -L / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V(0, -1, 0), d.normalize()));
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false, uniforms: { c: { value: new THREE.Color(farbe) }, k: { value: k } },
     vertexShader: 'varying float h; varying vec3 n,e; void main(){ h=uv.y; vec4 p=modelViewMatrix*vec4(position,1.); n=normalMatrix*normal; e=-p.xyz; gl_Position=projectionMatrix*p; }',
     fragmentShader: `varying float h; varying vec3 n,e; uniform vec3 c; uniform float k; void main(){ float r=abs(dot(normalize(n),normalize(e))); float a=${weich ? 'smoothstep(0.,.4,h)*smoothstep(1.,.45,h)' : 'pow(h,1.6)'}*pow(r,${weich ? '2.4' : '1.5'})*k; gl_FragColor=vec4(c*a,1.); }` }));
-  m.position.copy(A); m.userData.kind = 'noink'; m.renderOrder = 7; m.userData.staerke = (s) => { m.material.uniforms.k.value = k * s; };
+  m.position.copy(A); m.userData.kind = 'noink'; m.renderOrder = 7; regler(m, k);
   return m;
 }
 // Weicher Lichtfleck auf dem Boden (multipliziert nicht, sondern addiert): viele auf einmal instanziert. L: [[x,z,r,k?]]
 export function lichtflecken(L, { farbe = 0xffd9a0, k = 0.3, y = 0.03 } = {}) {
   const I = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, uniforms: { c: { value: new THREE.Color(farbe) }, k: { value: k } },
     vertexShader: 'varying vec2 v; void main(){ v=position.xz; gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; uniform vec3 c; uniform float k; void main(){ float r=length(v); gl_FragColor=vec4(c*k*pow(max(0.,1.-r),1.35),1.); }' }), L.length), M = new THREE.Matrix4();
-  L.forEach(([x, z, r], i) => I.setMatrixAt(i, M.makeScale(r, 1, r).setPosition(x, y, z))); I.frustumCulled = false; I.userData.kind = 'noink'; I.renderOrder = 3; I.userData.staerke = (s) => { I.material.uniforms.k.value = k * s; I.visible = s > 0.01; };
+  L.forEach(([x, z, r], i) => I.setMatrixAt(i, M.makeScale(r, 1, r).setPosition(x, y, z))); I.frustumCulled = false; I.userData.kind = 'noink'; I.renderOrder = 3; regler(I, k, true);
   return I;
 }
 // Runder Schein um Lampen (Tafel zur Kamera). L: [[x,y,z,r]]
 export function scheine(L, { farbe = 0xffd9a0, k = 0.5 } = {}) {
   const I = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, uniforms: { c: { value: new THREE.Color(farbe) }, k: { value: k } },
     vertexShader: 'varying vec2 v; void main(){ v=position.xy; vec4 p=modelViewMatrix*vec4(instanceMatrix[3].xyz,1.); p.xy+=position.xy*length(instanceMatrix[0].xyz); p.z+=.12; gl_Position=projectionMatrix*p; }', fragmentShader: 'varying vec2 v; uniform vec3 c; uniform float k; void main(){ float r=length(v); float a=pow(max(0.,1.-r),2.6)+.35*pow(max(0.,1.-r*3.),2.); gl_FragColor=vec4(c*a*k,1.); }' }), L.length), M = new THREE.Matrix4();
-  L.forEach(([x, y, z, r], i) => I.setMatrixAt(i, M.makeScale(r, r, r).setPosition(x, y, z))); I.frustumCulled = false; I.userData.kind = 'noink'; I.renderOrder = 7; I.userData.staerke = (s) => { I.material.uniforms.k.value = k * s; I.visible = s > 0.01; };
+  L.forEach(([x, y, z, r], i) => I.setMatrixAt(i, M.makeScale(r, r, r).setPosition(x, y, z))); I.frustumCulled = false; I.userData.kind = 'noink'; I.renderOrder = 7; regler(I, k, true);
   return I;
 }
 // Nebelbank: stehende weiche Bahnen laengs x in mehreren Tiefen. L: [[x,y,z,breite,hoehe,deckung,dreh?]]

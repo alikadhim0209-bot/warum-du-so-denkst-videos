@@ -17,6 +17,7 @@ export function bruecke(A) {
 export function schilder(W = {}, folge = '') {
   const P = CanvasRenderingContext2D.prototype, S = (window.schriften = new Set()), de = (s) => W[folge + ':' + s] ?? (Object.hasOwn(W, s) ? W[s] : /^\D{0,3}\d{1,3}(,\d{3})+\D{0,3}$/.test(s) ? s.replace(/,/g, '.') : s), mess = P.measureText; let gemessen = null;
   P.measureText = function (s) { gemessen = String(s); return mess.call(this, de(gemessen)); };
+  globalThis.uebersetzt = de; // fuer Texte, die Buchstabe fuer Buchstabe gemalt werden
   for (const f of ['fillText', 'strokeText']) {
     const alt = P[f];
     P[f] = function (s, x, y, max) {
