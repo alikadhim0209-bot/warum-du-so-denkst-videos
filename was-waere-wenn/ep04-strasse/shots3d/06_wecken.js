@@ -29,6 +29,8 @@ module.exports = (S, T) => {
   const timo = (k, o = {}) => F(k, 'timob', TI, { zu: 'du', emo: 'neutral', ...o });
   const zeigt = n => ({ L: [.24, .95, 'relax'], R: [.62, -.42, n, 0, 'front', undefined, .1] });
 
+  const TELLER = { arms: { R: [.24, .95, 'relax'], L: [-.05, .5, 'palm', 0, 'front', undefined, .6] }, hold: { L: { p: 'e4b_teller', sorte: 2, under: false, y: -22, s: .95 } } }; // Timo haelt den rosa Kuchen von 17 bis 21
+
   // ================= Tag: Timo zieht ein =================
   // 1 Totale: Timo traegt Kartons ueber die Strasse
   Z(1, 's.sdw1', k => { k.trans('fade', .3); k.mood('froehlich');
@@ -88,12 +90,12 @@ module.exports = (S, T) => {
   // 18 "Der Doktor sagt ..." vertraulich
   G(7, 'weczoe', k => { gruppe(k, ['petersenp', 'marquardtb', 'n6']); F(k, 'zoellnerb', [1.2, .1], { zu: TI, emo: 'neutral', lean: [[0, 0], [.6, -6, 'io']], look: [[0, 0, 0], [.9, 0, 0]], arms: [[0, 'down'], [.1, { L: [.24, .95, 'relax'], R: [-.05, .1, 'palm', 0, 'front', undefined, .6] }]] }); }, { weg: [.6, 1, 'lin'], scharf: [3, 3] });
   // 19 "... nie wieder einzuschlafen." Alle Augenringe auf einmal
-  G([7, 'nie'], 'totale', k => { const e = k.w('einzuschlafen'); gruppe(k, ohne('mamab', 'papab'), (n, i) => ({ zu: n === 'zoellnerb' ? TI : [.62, .42], tilt: n === 'kalleb' ? [[e, 0], [e + 1, 9, 'io']] : 0, emo: n === 'kalleb' ? 'sleep' : 'tired' })); F(k, 'mamab', [2.1, -1.0], { zu: DU }); F(k, 'papab', [2.9, -.9], { zu: DU }); du(k, { weg: .7 }); timo(k); k.sfx('snore', e, .25); }, { weg: [.5, .9, 'lin'] });
+  G([7, 'nie'], 'totale', k => { const e = k.w('einzuschlafen'); gruppe(k, ohne('mamab', 'papab'), (n, i) => ({ zu: n === 'zoellnerb' ? TI : [.62, .42], tilt: n === 'kalleb' ? [[e, 0], [e + 1, 9, 'io']] : 0, emo: n === 'kalleb' ? 'sleep' : 'tired' })); F(k, 'mamab', [2.1, -1.0], { zu: DU }); F(k, 'papab', [2.9, -.9], { zu: DU }); du(k, { weg: .7 }); timo(k, TELLER); k.sfx('snore', e, .25); }, { weg: [.5, .9, 'lin'] });
   // 20 "Und woher wissen Sie, dass es schlaeft?" DU haelt ihm eine Wurst hin
-  G(8, 'zwei', k => { const e = k.w('dass'); F(k, 'zoellnerb', [1.35, .5], { zu: [-.95, .2], emo: 'deadpan' }); du(k, { talk: 0, weg: 0, blick: 184, zu: undefined, arms: [[0, HALT], [e, { L: [.2, .7, 'relax'], R: [0, .18, 'grip', 0, 'front', undefined, .98] }]] }); timo(k, { welt: [-.98, .2], emo: 'curious', look: [[0, 0, -.1], [e + .25, 0, -.1], [e + .35, .2, .8]], noblink: true, arms: [[0, 'down'], [.5, { L: [.05, .45, 'palm', 0, 'front', undefined, .7], R: [.24, .95, 'relax'] }]] }); }, { weg: [0, .8, 'lin'] });
+  G(8, 'zwei', k => { const e = k.w('dass'); F(k, 'zoellnerb', [1.35, .5], { zu: [-.95, .2], emo: 'deadpan' }); du(k, { talk: 0, weg: 0, blick: 184, zu: undefined, arms: [[0, HALT], [e, { L: [.2, .7, 'relax'], R: [0, .18, 'grip', 0, 'front', undefined, .98] }]] }); timo(k, { welt: [-.98, .2], emo: 'curious', look: [[0, 0, -.1], [e + .25, 0, -.1], [e + .35, .2, .8]], noblink: true, ...TELLER }); }, { weg: [0, .8, 'lin'] });
   // 21 "Frau Zoellner beugt sich zu dir runter."
   const ZN = [1.28, -.3], DB = -55; // Zoellner steht jetzt vor DU, DU ist zu ihr gedreht
-  G(9, 'schulter', k => { du(k, { zu: undefined, blick: DB, talk: 0, weg: .7, arms: HALT }); F(k, 'timob', [-1.45, .15], { zu: DU, weich: 1.5 }); F(k, 'zoellnerb', ZN, { zu: DU, emo: 'neutral', lean: [[0, 0], [.35, 0], [1.4, -17, 'io']], crouch: [[0, 0], [.35, 0], [1.4, .7, 'io']], arms: 'behind' }); k.sfx('creak', .6, .3); }, { weg: [.4, .8, 'lin'] });
+  G(9, 'schulter', k => { du(k, { zu: undefined, blick: DB, talk: 0, weg: .7, arms: HALT }); F(k, 'timob', [-1.45, .15], { zu: DU, weich: 1.5, ...TELLER }); F(k, 'zoellnerb', ZN, { zu: DU, emo: 'neutral', lean: [[0, 0], [.35, 0], [1.4, -17, 'io']], crouch: [[0, 0], [.35, 0], [1.4, .7, 'io']], arms: 'behind' }); k.sfx('creak', .6, .3); }, { weg: [.4, .8, 'lin'] });
   // 22 "Zwei mal drei?"
   const nase = (k, o = {}, d = {}) => { du(k, { zu: undefined, blick: DB, talk: 0, weg: .7, arms: HALT, ...d }); F(k, 'zoellnerb', ZN, { zu: DU, emo: 'curious', lean: -15, crouch: .75, noblink: true, arms: 'behind', ...o }); };
   G(10, 'wecnase', k => nase(k), { weg: .5 });
