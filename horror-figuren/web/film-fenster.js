@@ -16,7 +16,7 @@ const ALLE = [ma, mm, ta, na, po, fr]; const handy = handyBauen(); handy.visible
 
 // ------------------------------------------------------------ Orte. Figuren stehen immer auf y = 0; der Hof wird fuer Bilder im 12. Stock um 33,6 m abgesenkt (hof12)
 const VAR = { hof12: ['hof', {}, Y12] }; const O = {}, fehlt = new Set();
-const ort = async (name, bau, o, ab = 0) => { if (O[name]) return O[name]; if (!ORTNAMEN.includes(bau)) { fehlt.add(bau); return null; } const w = await baueFenster(bau, o); const g = new THREE.Group(); g.add(...[...w.s.children]); w.s.add(g); g.position.y = -ab; w.s.updateMatrixWorld(true); w.ab = w.ab0 = ab; w.gr = g; return (O[name] = w); };
+const ort = async (name, bau, o, ab = 0) => { if (O[name]) return O[name]; if (!ORTNAMEN.includes(bau)) { fehlt.add(bau); return null; } const w = await baueFenster(bau, o); const g = new THREE.Group(); g.add(...[...w.s.children]); w.s.add(g); g.position.y = -ab; w.s.updateMatrixWorld(true); w.ab = w.ab0 = ab; w.gr = g; w.fuell = new THREE.PointLight('#9fb2dc', 0, 4, 1.2); w.s.add(w.fuell); return (O[name] = w); };
 
 // ------------------------------------------------------------ Spielhilfen
 let welt = null, jetzt = 0; const da = { L: [] };
@@ -60,11 +60,11 @@ function uhr(t) { const z = [...UHR].reverse().find((q) => q[0] <= t), q = t - z
 
 // ------------------------------------------------------------ Bild
 const mitte = {}, wo = (t) => { let i = SCH.length - 1; while (i > 0 && SCH[i][0] > t + 1e-4) i--; return i; }, ENDE = plan.ende + .15; let letzter = '';
-const stelle = (e, t, a, b) => { welt = O[e.ort]; jetzt = t; aus(welt); const hb = e.ab ?? welt.ab0; if (welt.ab !== hb) { welt.ab = hb; welt.gr.position.y = -hb; welt.gr.updateMatrixWorld(true); } const X = e.stell?.(t, cl((t - a) / (b - a)), t - a, welt) || {}; return X; };
+const stelle = (e, t, a, b) => { welt = O[e.ort]; jetzt = t; aus(welt); const hb = (typeof e.ab === 'function' ? e.ab(t) : e.ab) ?? welt.ab0; if (welt.ab !== hb) { welt.ab = hb; welt.gr.position.y = -hb; welt.gr.updateMatrixWorld(true); } const X = e.stell?.(t, cl((t - a) / (b - a)), t - a, welt) || {}; return X; };
 function malWelt(e, i, t, a, b, ziel) { const w = O[e.ort]; if (!w) { G.fillStyle = '#20242c'; G.fillRect(0, 0, W, H); text('ORT FEHLT: ' + e.ort, W / 2, 900, 60, '#fff'); return {}; }
   if (!mitte[i]) { const m = (a + b) / 2; stelle(e, m, a, b); mitte[i] = Object.fromEntries(ALLE.map((p) => [p.f.nm, [p.kopfW.clone(), p.f.obj.position.clone()]])); }
   const st = stelle(e, t, a, b), r = e.bild(t, cl((t - a) / (b - a)), t - a, Object.fromEntries(ALLE.map((p) => { const [h, o] = mitte[i][p.f.nm]; return [p.f.nm, h.clone().add(p.f.obj.position).sub(o)]; })), w, st) || {}; kamera = r.isCamera ? r : r.kam || kam; if (kamera === KAM) { KAM.far = 260; KAM.updateProjectionMatrix(); }
-  const p = kamera.position; w.auge?.([p.x, p.y + w.ab, p.z]); w.zeit(t); const lk = e.look || 'nacht'; if (lk !== letzter) { ma_.look(LOOK[lk]); letzter = lk; } ma_.zeichne(w.s, kamera, t); return r; }
+  const p = kamera.position; w.fuell.intensity = e.fuell || 0; w.fuell.position.copy(p); w.fuell.position.y += .35; w.fuell.color.set(e.fuellF || '#9fb2dc'); w.auge?.([p.x, p.y + w.ab, p.z]); w.zeit(t); const lk = e.look || 'nacht'; if (lk !== letzter) { ma_.look(LOOK[lk]); letzter = lk; } ma_.zeichne(w.s, kamera, t); return r; }
 const teilbild = {};
 window.spieler = { a: ich.sp, k: ich.sp, e: ma, m: mm, t: ta, n: na, p: po };
 window.probe = (nr) => { const t = nr / plan.fps, i = wo(t), e = SCH[i][1], b = SCH[i + 1]?.[0] ?? plan.dauer; if (e.schwarz || t >= ENDE || !O[e.ort]) return [i]; window.telAb = null; stelle(e, t, SCH[i][0], b); return [i, Object.entries(window.spieler).filter(([, q]) => q.f.obj.visible), handy.visible ? handy : null]; };
