@@ -20,6 +20,7 @@ def raute(x, ein=.004, aus=.03):
     if a: x[:a] *= np.linspace(0, 1, a)
     if b: x[-b:] *= np.linspace(1, 0, b)
     return x
+ANFANG = {'schritt_kies_2': 2.28, 'schaufel_erde_4': 1.39, 'lichtschalter_4': .38}   # hier liegt der eigentliche Klang erst spaeter in der Aufnahme
 _k = {}; BENUTZT = set(); RUHIG = {'summen': (-24, .02), 'pfanne': (-23, .12)}   # Schwelle dB unter Spitze 1, Rest
 def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
     """Aufnahme, einkanalig, Spitze 1, Ausschnitt in Sekunden"""
@@ -32,6 +33,7 @@ def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
         if name in RUHIG:   # leise aufgenommen: Grundrauschen zwischen den Toenen sanft wegnehmen, sonst hebt das Angleichen es mit an
             sch, tief = RUHIG[name]; n = 960; m = len(x)//n; h = np.sqrt((x[:m*n].reshape(m, n)**2).mean(1)); h = np.maximum(np.maximum(h, np.r_[h[1:], 0]), np.r_[0, h[:-1]]); g = np.clip(h/10**(sch/20), tief, 1)**1.5; g = np.convolve(np.pad(g, 2, 'edge'), np.ones(5)/5, 'valid'); x = x*np.interp(np.arange(len(x)), np.arange(m)*n + n/2, g).astype(F4)
         _k[name] = x
+    if von < .05 and name in ANFANG: von += ANFANG[name]; bis = bis and bis + ANFANG[name]
     x = _k[name][int(von*SR):None if bis is None else int(bis*SR)]
     if tempo != 1: x = np.interp(np.arange(0, len(x), tempo), np.arange(len(x)), x)
     return raute(filt(x, lo, hi) if lo or hi else x, ein, aus)
@@ -175,7 +177,8 @@ s, t = alle('schlingern'); G(s, K('reifen', 1.6, 4.4, hi=3000, aus=.2), .22, -.3
 for a, w in ((.9, 2.4), (2.4, 3.45), (4.3, 2.4)): G(s + a, K('blech', w, w + .5, aus=.15), .20, .1)
 for n, t in enumerate(alle('deckenschuesse')): schuss(t, .50, 4200, .15, .8)
 kr = e('krallen')
-for n, (a, w) in enumerate(((0, 2.38), (.42, 3.43), (.95, 4.35))): G(kr + a, K('blech', w, w + (.75 if n == 2 else .4), aus=.1, tempo=1 - .04*n), (.62, .5, .55)[n], -.25 + .2*n); G(kr + a, schlag(64, .35, .3), .18)
+spitze = lambda x: x/max(np.abs(x).max(), .03)
+for n, (a, w) in enumerate(((0, .97), (.42, 3.43), (.95, 4.35))): G(kr + a, spitze(K('blech', w, w + (.75 if n == 2 else .4), aus=.1, tempo=(1.3, .96, .92)[n])), (.32, .24, .28)[n], -.25 + .2*n); G(kr + a, schlag(64, .35, .3), .18)
 G(e('dach_reisst'), K('blech', 5.55, 7.5, aus=.4, tempo=.95), .55, .1); G(e('cop2_weg', 0, -.15), K('stoff', 0, 1.0, tempo=1.2), .16, .15); G(e('cop2_weg'), K('wind', 6, 7.4, 150, 1500, ein=.1, aus=.6), .16, .1); bruell(e('cop2_weg', 0, .1), 0, .16, 1400, .8, 1.6)
 for n, t in enumerate(alle('schuss_dach')): schuss(t, .55, 4800, 0, .8)
 s, t = alle('bremst'); G(s, K('reifen', 4.25 - (t - s), 4.3, hi=3200, ein=.15, aus=.06), .30); G(e('steht'), schlag(58, .6, .1), .16); G(e('tuer_auf_raus'), K('autotuer_4'), .30, .2)
