@@ -103,6 +103,7 @@ class Striche:
         g = np.gradient(K, axis=0); g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9); q = np.stack([-g[:, 1], g[:, 0]], 1)
         w = {'mitte': np.sin(np.pi*np.clip(t, .02, .98))**.6, 'ende': (1-t)**.6*np.minimum(1, t*8+.3), 'anfang': t**.6*np.minimum(1, (1-t)*8+.3), 'voll': np.minimum(1, np.minimum(t, 1-t)*10+.5)}[form]
         r = (dicke/2*w)[:, None]; E = np.vstack([K + q*r, K, K - q*r]); I, B = anheften(E); o = s.n
+        if n <= 4 and np.ptp((base()[0][I][..., 2]*B).sum(1)) > .034: return   # Bartstoppel an der steilen Kieferkante wuerde zum Fleck
         if wachs: I2, B2 = I, B; I, B = anheften(np.vstack([K, K, K])); sd = 'l' if K[:, 0].mean() > 0 else 'r'; s.G.append((o, I2, B2, {k.replace('*', sd): v for k, v in wachs.items()}))
         s.I.append(I); s.B.append(B); s.C.append(np.tile(hexc(farbe), (3*n, 1))); s.H.append(np.full(3*n, heben)); s.n += 3*n
         for j in range(n-1):
@@ -240,6 +241,12 @@ def kluster(tex, uv, k, seed=0):
 
 class Figur:
     def __init__(s, sp):
+        import koepfe; sp = dict(sp); s.K = koepfe.such(sp) or {}   # eigenes Gesicht aus dem Register (bau/koepfe.py)
+        if s.K:
+            sp['form'] = s.K['form']
+            for q in ('makro', 'farben'): sp[q] = {**sp.get(q, {}), **s.K.get(q, {})}
+            for q in ('strecken', 'kopf', 'kopfform', 'mimikstaerke'):
+                if q in s.K: sp[q] = s.K[q]
         s.sp = sp; V0 = base()[0]; names, W = weights(); s.names = names; s.W0 = W
         V = V0 + makro(**sp.get('makro', {}))
         for k, v in sp.get('form', {}).items():
@@ -272,14 +279,15 @@ class Figur:
     def g(s, n, k=0): return s.J['mixamorig:' + n][k]
 
     def haut(s):
-        sp, V, V0 = s.sp, s.V, base()[0]; f = dict(haut='#d9cdbf', lippe='#a8776c', ring='#7a5f66', ringstark=.55, wange=None, mund='#2a0a0e'); f.update(sp.get('farben', {})); n = len(V)
+        sp, V, V0 = s.sp, s.V, base()[0]; f = dict(haut='#d9cdbf', lippe='#a8776c', ring='#7a5f66', ringstark=.10, wange=None, mund='#2a0a0e'); f.update(sp.get('farben', {})); n = len(V)
         C = np.tile(hexc(f['haut']), (n, 1)); mix = lambda C, c, a: C*(1-a[:, None]) + hexc(c)*a[:, None]
         for sx in (1, -1):
             ex = V[gruppe('helper-l-eye' if sx > 0 else 'helper-r-eye')].mean(0); d = (V - ex)/(s.ks*1.); q = np.sqrt((d[:, 0]/.30)**2 + ((d[:, 1]+.05)/.22)**2 + (np.minimum(0, d[:, 2])/.5)**2)
             C = mix(C, f['ring'], np.clip(1.25 - q, 0, 1)*f['ringstark'])
             if f['wange']: q = np.linalg.norm((V0 - np.array([.48*sx, 6.95, 1.25]))/np.array([.22, .2, .3]), axis=1); C = mix(C, f['wange'], np.clip(1.4-q, 0, 1)*.6)
-        lip = np.linalg.norm(target('mouth/mouth-lowerlip-volume-incr'), axis=1) + np.linalg.norm(target('mouth/mouth-upperlip-volume-incr'), axis=1)
-        C = mix(C, f['lippe'], np.clip((lip/lip.max() - .22)*5, 0, 1)*(V0[:, 2] > 1.35))
+        # Lippenrot genau auf den Lippen: oben Amorbogen, unten voller, spitz zu den Mundwinkeln; reicht innen bis zum Mundrand
+        q = np.clip(1 - (V0[:, 0]/.285)**2, 0, 1); o = 6.612 + .088*q**.75 - .014*np.exp(-(V0[:, 0]/.035)**2); u = 6.600 - .108*q**.62; k = np.where(V0[:, 1] > 6.606, o - V0[:, 1], V0[:, 1] - u)
+        C = mix(C, f['lippe'], np.clip(k/.016 + .6, 0, 1)*(q > 0)*(V0[:, 2] > 1.3))
         # Mundhoehle: Punkte hinter der Gesichtsflaeche
         T = koerper(); kand = np.where((abs(V0[:, 0]) < .42) & (V0[:, 1] > 6.15) & (V0[:, 1] < 6.98) & (V0[:, 2] > .2))[0]; kand = kand[np.isin(kand, T)]
         I, B = anheften(V0[kand, :2]); z = (V0[I][..., 2]*B).sum(1); tief = set(kand[(z - V0[kand, 2]) > .05].tolist())
@@ -291,30 +299,44 @@ class Figur:
             for j in nb.get(Q.pop(), []):
                 if j not in da: da.add(j); Q.append(j)
         tief = np.array(sorted(da)); C[tief] = hexc(f['mund']); s.hinten = tief
+        # Mundhoehle bleibt immer hinter der Haut (fliehendes Kinn, kurze Kiefer)
+        I, B = anheften(V0[tief, :2]); l0 = (V0[I][..., 2]*B).sum(1) - V0[tief, 2]; zh = (V[I][..., 2]*B).sum(1); g = np.clip((V0[tief, 2] - .75)/.3, 0, 1); V[tief, 2] = np.minimum(V[tief, 2], V[tief, 2]*(1 - g) + g*(zh - np.maximum(l0*.9, .02)*s.ks[2]))
         s.hautfarbe = C; s.f = f
 
     def striche_gesicht(s, **o):
         """Tuschestriche im Grundgesicht. Augenmitte (.31,7.28), Mundwinkel (.27,6.61), Nasenspitze (0,6.95)."""
-        S = s.st; g = dict(braue='#17131a', brauen=.055, form='normal', lid=.030, unter=.012, ringe=2, nase=1, falten=0, mund=.016, narbe=0, stirn=0, wimpern=0, krank=0, jung=0); g.update(o); ink = '#0b090c'; g['ink'] = ink; jung = g['jung']  # jung=1: Figur unter etwa 35, Gefuehl zeichnet nur zarte Linien (sonst wirkt ein Laecheln wie sechzig)
+        o = {**{q: o[q] for q in ('braue',) if q in o}, **s.K['striche']} if s.K else o; S = s.st; g = dict(braue='#17131a', brauen=.055, form='normal', lid=.030, unter=.012, ringe=0, nase=1, falten=0, mund=.016, ecken=1, kinn=1, lidform='normal', hohl=0, narbe=0, stirn=0, wimpern=0, krank=0, jung=0); g.update(o); ink = '#0b090c'; g['ink'] = ink; jung = g['jung']  # jung=1: Figur unter etwa 35, Gefuehl zeichnet nur zarte Linien (sonst wirkt ein Laecheln wie sechzig)
         # Oberlid / Unterlid
-        S.strich([(.165, 7.265), (.215, 7.33), (.30, 7.362), (.39, 7.352), (.47, 7.30), (.515, 7.262)], g['lid'], ink, 26, 'anfang', True)
-        S.strich([(.20, 7.415), (.30, 7.44), (.41, 7.42), (.49, 7.36)], g['unter'], ink, 20, 'mitte', True)
-        if g['unter']: S.strich([(.21, 7.222), (.30, 7.198), (.40, 7.208), (.47, 7.245)], g['unter'], ink, 18, 'mitte', True)
+        # lidform: normal | rund (offen, ohne Schwung) | schlupf (schwere Falte haengt) | mandel (schmal, Ecke hoch) | haengend (Ecke faellt) | zart (keine Falte)
+        lf = g['lidform']; ob = {'rund': [(.175, 7.25), (.215, 7.33), (.30, 7.365), (.39, 7.35), (.455, 7.29)], 'mandel': [(.155, 7.245), (.215, 7.325), (.31, 7.362), (.40, 7.355), (.48, 7.325), (.55, 7.325)], 'haengend': [(.17, 7.275), (.22, 7.345), (.31, 7.36), (.40, 7.335), (.475, 7.27), (.52, 7.215)]}.get(lf, [(.165, 7.265), (.215, 7.33), (.30, 7.362), (.39, 7.352), (.47, 7.30), (.515, 7.262)])
+        S.strich(ob, g['lid'], ink, 26, 'mitte' if lf in ('rund', 'zart') else 'anfang', True)
+        if lf == 'schlupf': S.strich([(.18, 7.385), (.29, 7.405), (.41, 7.385), (.50, 7.31), (.54, 7.24)], .020, ink, 22, 'anfang', True)
+        elif lf != 'zart' and g['unter']: S.strich([(.20, 7.415), (.30, 7.44), (.41, 7.42), (.49, 7.36)], g['unter'], ink, 20, 'mitte', True)
+        if g['unter'] and lf not in ('zart', 'mandel'): S.strich([(.21, 7.222), (.30, 7.198), (.40, 7.208), (.47, 7.245)], g['unter'], ink, 18, 'mitte', True)
         for i in range(0 if jung else g['ringe']): d = .05*i; S.strich([(.17 + d*.4, 7.17 - d), (.25, 7.115 - d*1.1), (.36, 7.10 - d), (.45 - d*.6, 7.13 - d*.6)], .013 - .002*i, ink, 18, 'mitte', True)
         if g['wimpern']:
             for x, y, dx, dy in [(.42, 7.345, .06, .07), (.47, 7.31, .075, .055), (.51, 7.27, .075, .03), (.35, 7.362, .035, .075), (.27, 7.36, 0, .07)][:g['wimpern']]: S.strich([(x, y), (x + dx*.6, y + dy*.4), (x + dx, y + dy)], .014, ink, 6, 'ende', True)
         # Brauen
-        b = {'normal': [(.10, 7.555), (.22, 7.60), (.36, 7.615), (.50, 7.55)], 'boese': [(.075, 7.50), (.20, 7.57), (.36, 7.65), (.51, 7.61)], 'angst': [(.11, 7.63), (.22, 7.62), (.36, 7.585), (.50, 7.49)], 'duenn': [(.10, 7.60), (.22, 7.66), (.36, 7.67), (.50, 7.58)]}.get(g['form'])
-        if b and g['brauen']: S.strich(b, g['brauen'], g['braue'], 24, 'ende', True)
+        b = {'normal': [(.10, 7.555), (.22, 7.60), (.36, 7.615), (.50, 7.55)], 'boese': [(.075, 7.50), (.20, 7.57), (.36, 7.65), (.51, 7.61)], 'angst': [(.11, 7.63), (.22, 7.62), (.36, 7.585), (.50, 7.49)], 'duenn': [(.10, 7.60), (.22, 7.66), (.36, 7.67), (.50, 7.58)], 'gerade': [(.085, 7.545), (.22, 7.555), (.36, 7.56), (.49, 7.545)], 'bogen': [(.12, 7.56), (.21, 7.66), (.33, 7.70), (.45, 7.64), (.52, 7.53)], 'kurz': [(.16, 7.585), (.25, 7.62), (.36, 7.61)], 'spitz': [(.10, 7.545), (.24, 7.61), (.37, 7.685), (.43, 7.655), (.53, 7.545)], 'tief': [(.07, 7.475), (.20, 7.505), (.36, 7.525), (.52, 7.48)], 'hoch': [(.13, 7.67), (.24, 7.74), (.36, 7.75), (.48, 7.68)]}.get(g['form'])
+        if b and g['brauen']: S.strich(b, g['brauen'], g['braue'], 24, {'kurz': 'mitte', 'gerade': 'voll', 'tief': 'voll'}.get(g['form'], 'ende'), True)
         # Nase: eine Seite als Schattenlinie, Nasenloecher
         if g['nase']:
-            S.strich([(.055, 7.36), (.045, 7.20), (.058, 7.08), (.085, 7.00)], .014, ink, 16, 'mitte')
-            S.strich([(.125, 6.99), (.155, 6.945), (.135, 6.895)], .017, ink, 10, 'mitte', True)
-            S.strich([(.035, 6.885), (.07, 6.90), (.10, 6.885)], .024, ink, 10, 'mitte', True)
+            n = g['nase']; loch = lambda x0=.035, d=.024, y=6.885: S.strich([(x0, y), (x0 + .035, y + .015), (x0 + .065, y)], d, ink, 10, 'mitte', True); fl = lambda x=.125, d=.017, h=.0: S.strich([(x, 6.99 + h), (x + .03, 6.945), (x + .01, 6.895)], d, ink, 10, 'mitte', True)
+            if n == 'punkte': loch(.045, .020)
+            elif n == 'stups': S.strich([(-.05, 6.965), (0, 6.985), (.055, 6.965)], .011, ink, 10, 'mitte'); loch(.04, .022, 6.89)
+            elif n == 'knolle': S.strich([(-.095, 7.02), (-.105, 6.95), (-.06, 6.90), (0, 6.885), (.06, 6.90), (.105, 6.95), (.095, 7.02)], .014, ink, 26, 'mitte'); fl(.15, .016, .01)
+            elif n == 'haken': S.strich([(.05, 7.40), (.075, 7.26), (.05, 7.12), (.035, 7.02), (.05, 6.93), (.0, 6.865)], .017, ink, 26, 'mitte'); fl(.12, .015); loch(.045, .016)
+            elif n == 'breit': fl(.15, .022, .02); loch(.04, .032); S.strich([(-.05, 7.03), (0, 7.045), (.05, 7.03)], .010, ink, 10, 'mitte')
+            elif n == 'gerade': S.strich([(.075, 7.45), (.05, 7.30), (.05, 7.10), (.07, 6.95)], .013, ink, 18, 'anfang'); loch(.035, .018)
+            elif n == 'fluegel': fl(.12, .019); loch(.04, .018)
+            elif n == 'schief': S.strich([(.03, 7.40), (.075, 7.27), (.02, 7.17), (.05, 7.05), (.09, 6.97)], .016, ink, 22, 'mitte'); fl(); loch()
+            else:
+                S.strich([(.055, 7.36), (.045, 7.20), (.058, 7.08), (.085, 7.00)], .014, ink, 16, 'mitte'); fl(); loch()
         # Mund
-        if g['mund']:
-            S.strich([(.285, 6.655), (.305, 6.615), (.30, 6.575)], g['mund'], ink, 8, 'mitte', True)
-            S.strich([(-.10, 6.44), (0, 6.425), (.10, 6.44)], g['mund']*.9, ink, 12, 'mitte')
+        if g['mund'] and g['ecken']: S.strich([(.285, 6.655), (.305, 6.615), (.30, 6.575)] if g['ecken'] == 1 else [(.27, 6.625), (.305, 6.60), (.325, 6.555)] if g['ecken'] == 'runter' else [(.275, 6.60), (.31, 6.635), (.325, 6.68)], g['mund'], ink, 8, 'mitte', True)
+        if g['mund'] and g['kinn'] in (1, 'doppel'): S.strich([(-.10, 6.44), (0, 6.425), (.10, 6.44)], g['mund']*.9, ink, 12, 'mitte')
+        if g['kinn'] == 'grube': S.strich([(0, 6.31), (.006, 6.26), (0, 6.205)], .013, ink, 10, 'mitte')
+        if g['hohl']: S.strich([(.60, 6.99), (.52, 6.90), (.45, 6.76)], .012*g['hohl'], ink, 16, 'anfang', True)      # hohle Wange unter dem Jochbein
         if g['falten'] > 0: S.strich([(.175, 6.97), (.27, 6.85), (.345, 6.70), (.355, 6.58)], .018, ink, 18, 'mitte', True)
         if g['falten'] > 1:
             S.strich([(.40, 6.75), (.445, 6.60), (.42, 6.45)], .014, ink, 14, 'mitte', True); S.strich([(.56, 7.31), (.62, 7.36), (.66, 7.43)], .012, ink, 8, 'ende', True); S.strich([(.56, 7.26), (.63, 7.25), (.69, 7.27)], .012, ink, 8, 'ende', True)
@@ -349,6 +371,7 @@ class Figur:
         return s
 
     def augen(s, weiss='#f0ece4', iris='#4a4038', pupille='#08070a', ri=.40, rp=.17, rand='#0c0a0e', adern=False, glanz=True, r=1.0, art='auge', schiel=(0, 0)):
+        if s.K.get('augen'): a = s.K['augen']; weiss, iris, pupille, ri, rp, rand, adern = (a.get(q, v) for q, v in (('weiss', weiss), ('iris', iris), ('pupille', pupille), ('ri', ri), ('rp', rp), ('rand', rand), ('adern', adern)))
         for sd, grp in (('L', 'helper-l-eye'), ('R', 'helper-r-eye')):
             P = s.V[gruppe(grp)]; c = P.mean(0); rad = (np.ptp(P[:, 0])/2)*r; V = []; T = []; C = []
             ringe = [(0, pupille), (rp, pupille), (rp, iris), (ri*.86, iris), (ri*.86, rand), (ri, rand), (ri, weiss)] + [(a, weiss) for a in np.linspace(ri + .1, 2.4, 10)]; n = 28
@@ -373,17 +396,49 @@ class Figur:
         return s
 
     def mund(s, zahn='#e6dfc9', fleisch='#7c2f33', form='teeth_base', zunge='#8e3a3f', spitz=0, gross=1.):
-        c = clo(form); F = lambda V: c.fit(V); P = F(s.V)
-        if gross != 1.: mm = P.mean(0); P = mm + (P-mm)*np.array([1.0, gross, 1.0])
-        T = dreiecke(c.F); tex = textur(c); uv = c.T[[t[0] for f in c.FT for t in [f]*(len(f)-2)]]
-        if tex is not None: L = kluster(tex, uv, 2); g = [tex[np.clip(((1-uv[L == i][:, 1] % 1)*511).astype(int), 0, 511), np.clip(((uv[L == i][:, 0] % 1)*511).astype(int), 0, 511)] for i in (0, 1)]; hell = int(g[1].mean(0)[1] > g[0].mean(0)[1])
-        else: L = np.zeros(len(T), int); hell = 0
-        M = {k: F(s.V + v) - F(s.V) for k, v in s.M.items() if np.abs(v[c.i]).max() > 1e-4}; W = np.hstack([c.skin(s.W0), np.zeros((len(P), 2))]); N = normalen(P, T)
-        for i, col in ((hell, zahn), (1-hell, fleisch)):
-            q = T[L == i]; 
-            if len(q): u, inv = np.unique(q, return_inverse=True); s.dazu('mund', Teil(P[u], inv.reshape(-1, 3), hexc(col), W[u], {k: v[u] for k, v in M.items()}, N[u], kante=.6))
+        """Gebiss wie im echten Schaedel: fest, verformt sich nie. Obere Reihe sitzt starr am Kopf, untere Reihe und Zunge drehen sich starr mit dem Kiefer.
+        Keine Mimik ausser kiefer/offen/schrei. Nach hinten und zum Zahnfleisch hin dunkler (Schatten in der Mundhoehle)."""
+        a = s.K.get('mund', {}); zahn, gross, zunge, fleisch = a.get('zahn', zahn), a.get('gross', gross), a.get('zunge', zunge), a.get('fleisch', fleisch)
+        c = clo(form); B = base()[0]; P0 = c.fit(B); T = dreiecke(c.F); hexm = hexc(s.f['mund'])
+        eltern = np.arange(len(P0))
+        def wurzel(i):
+            while eltern[i] != i: eltern[i] = eltern[eltern[i]]; i = eltern[i]
+            return i
+        for t in T: a, b, d = map(wurzel, t); eltern[b] = a; eltern[wurzel(d)] = a
+        w = np.array([wurzel(i) for i in range(len(P0))]); mitte = {r: P0[w == r] for r in np.unique(w)}
+        fl = max(mitte, key=lambda r: len(mitte[r])); art = np.zeros(len(P0), int)           # 0 = Zahnfleisch, 1 = oben, 2 = unten
+        o_, u_ = gruppe('helper-upper-teeth'), gruppe('helper-lower-teeth'); ym = lambda q: 6.62 + (1.43 - q[..., 2])*.25   # Kauebene steigt nach hinten an
+        for r, q in mitte.items(): art[w == r] = 1 if q[:, 1].mean() > ym(q.mean(0)) else 2
+        unten = art == 2
+        if len(mitte[fl]) > 200: i = w == fl; art[i] = 0; unten[i] = P0[i, 1] < ym(P0[i])
+        # Lage im Gesicht dieser Figur: Breite des Zahnbogens und Hoehe der Lippenspalte, sonst nur Verschiebung und Groesse (keine Verformung)
+        k = s.ks; li = [493, 523, 474, 520]; br = np.clip(np.ptp(s.V[o_][:, 0])/np.ptp(B[o_][:, 0])/k[0], .92, 1.08); sk = np.array([br*.93, 1., br*.97])*k
+        y0 = B[li, 1].mean(); z0 = B[li, 2].mean(); ziel = s.V[li].mean(0); g = 1 + (gross - 1)*.35
+        def lage(P, u):
+            Q = P - np.array([0, y0, z0]); Q = Q*np.array([1, g, 1]); Q[:, 1] += np.where(u, -.030, -.020); Q[:, 2] += np.where(u, -.020, -.016); return Q*sk + ziel*[0, 1, 1]
+        h = np.abs(P0[:, 1] - ym(P0)); P0 = P0.copy(); P0[:, 2] -= np.clip((h - .06)/.10, 0, 1.4)*np.where(art == 0, .085, .03) + (art == 0)*.012   # Zahnfleisch liegt hinter den Zaehnen und nie vor der Lippe
+        P = lage(P0, unten)
+        # Kiefergelenk: starre Drehung, aus der Bewegung von Unterkiefer und Unterlippe bestimmt (kleinste Quadrate)
+        kp = np.concatenate([u_, np.repeat([557, 574, 591, 608], 12)]); X, D = s.V[kp], s.M['kiefer'][kp]; n = len(kp)
+        A = np.zeros((2*n, 3)); A[:n, 0] = -X[:, 2]; A[:n, 1] = 1; A[n:, 0] = X[:, 1]; A[n:, 2] = 1; th, by, bz = np.linalg.lstsq(A, np.concatenate([D[:, 1], D[:, 2]]), rcond=None)[0]
+        def dreh(P): return np.stack([0*P[:, 0], -th*P[:, 2] + by, th*P[:, 1] + bz], 1)
+        W = np.tile(s.nur('Head'), (len(P), 1)); N = normalen(P, T); stark = {'kiefer': 1., 'offen': .6, 'schrei': 1.35}; J = dreh(P)*unten[:, None]
+        tief = np.where(unten, P[unten, 2].max() if unten.any() else 0, P[~unten, 2].max()) - P[:, 2]; tief = tief/k[2]; sch = np.where(unten, np.clip((tief - .03)/.13, 0, 1)*.97, np.clip((tief - .05)/.15, 0, 1)*.94)   # Backenzaehne liegen im Dunkeln
+        for nr, col in ((1, zahn), (0, fleisch)):
+            q = T[(art[T[:, 0]] > 0) == (nr == 1)]
+            if not len(q): continue
+            u, inv = np.unique(q, return_inverse=True); C = np.tile(hexc(col), (len(u), 1)); a = sch[u]
+            if nr == 1:   # Zahnhals im Schatten der Lippe
+                h = np.zeros(len(u))
+                for r in np.unique(w[u]): i = w[u] == r; y = P[u][i, 1]; f = (y - y.min())/max(np.ptp(y), 1e-6); h[i] = f if not unten[u][i][0] else 1 - f
+                a = np.maximum(a, np.clip((h - .55)/.45, 0, 1)*.35)
+            else: a = np.maximum(a, .45)
+            C = C*(1 - a[:, None]) + hexm*a[:, None]
+            s.dazu('mund', Teil(P[u], inv.reshape(-1, 3), C, W[u], {k_: J[u]*v for k_, v in stark.items()}, N[u], kante=.22 if nr else .1))
         if zunge:
-            c = clo('tongue01'); P = c.fit(s.V); T = dreiecke(c.F); s.dazu('mund', Teil(P, T, hexc(zunge), np.hstack([c.skin(s.W0), np.zeros((len(P), 2))]), {k: c.fit(s.V+v) - P for k, v in s.M.items() if np.abs(v[c.i]).max() > 1e-4}, kante=.5))
+            c = clo('tongue01'); Z0 = c.fit(B); T = dreiecke(c.F); Q = (Z0 - np.array([0, y0, z0]))*np.array([.86, .8, .92]) + np.array([0, -.075, -.075]); Q = Q*sk + ziel*[0, 1, 1]
+            a = np.clip((Q[:, 2].max() - Q[:, 2])/k[2]/.5, 0, 1)*.8; C = hexc(zunge)*(1 - a[:, None]) + hexm*a[:, None]
+            s.dazu('mund', Teil(Q, T, C, np.tile(s.nur('Head'), (len(Q), 1)), {k_: dreh(Q)*v for k_, v in stark.items()}, kante=.3))
         return s
 
     def kleid(s, name, farben, k=None, weg=True, name2='kleidung', lift=0., nur=None, falten=0., kante=1., muster=None, teile=False, ueber=None, teilung=None, mu=None):
@@ -424,6 +479,7 @@ class Figur:
         t = s.dazu(name, Teil(P, t, col, W, kante=kante)); t.mu = mu; return s
 
     def haar(s, o, seed=1):
+        o = {**o, **s.K.get('haar', {})}
         if not hasattr(s, 'kf'): s.kf = Kopfform(s.V, s.J, s.kopf*s.masst())
         s.dazu('haare', haare(s.kf, s.nur('Head'), o, seed)); return s
     def masst(s):  # Kopfgroesse relativ zum Grundkopf (Kinder!)
@@ -431,12 +487,13 @@ class Figur:
         return h(s.V)/h(V0)/s.ks[1]
 
     def fertig(s, pfad, extras=None, sichtbar=None):
+        if s.K.get('ekel'): import monster; monster.ekel(s, **s.K['ekel'])
         T = koerper(); weg = np.zeros(len(s.V), bool); weg[list(s.weg)] = True; weg &= s.W0[:, s.names.index('mixamorig:Neck')] < .12
         if hasattr(s, 'falsch'): T = T[~s.falsch]
         # Mundhoehle nach innen ziehen, damit sie beim Oeffnen nicht durch die Wange stoesst
         if len(getattr(s, 'hinten', [])):
             for k, e in (('schrei', 1.), ('offen', .45), ('zaehne', .4), ('grinsen', .6), ('kiefer', .75), ('spalt', .3), ('laecheln_l', .2), ('laecheln_r', .2), ('breit_l', .2), ('breit_r', .2)):
-                if k in s.M: s.M[k] = s.M[k].copy(); x = s.V[s.hinten, 0]; s.M[k][s.hinten] += np.stack([-x*.42*e, 0*x, -(.10 + .25*np.abs(x))*e], 1)
+                if k in s.M: s.M[k] = s.M[k].copy(); x = s.V[s.hinten, 0]; s.M[k][s.hinten] += np.stack([-x*.30*e, 0*x, -(.10 + .25*np.abs(x))*e], 1)
         T = T[~weg[T].all(1)]
         if sichtbar is not None: T = T[sichtbar(s.V)[T].all(1)]
         # Fingernaegel als eigene Flaechen: heller und rosiger als die Haut, heller Rand vorn. farben: nagel, nagelrand (z. B. Nagellack); nagel=None laesst sie weg

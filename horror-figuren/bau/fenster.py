@@ -41,14 +41,7 @@ def mutterm():     # auf der Flucht: roter Wollmantel ueber dem Pulli, Umhaenget
 @fe
 def taeter():      # gross, hager, sauber gescheitelt, wachsblass, freundliches Laecheln, langer schwarzer Mantel, grauer Rollkragen
     f = Figur(dict(name='Der Mann von gegenüber', makro=dict(gender=1, age=.66, muscle=.45, weight=.24, height=.60), form={**GROSS, 'head/head-rectangular': .7, 'head/head-fat-decr': .8, 'head/head-scale-vert-incr': .4, 'nose/nose-scale-vert-incr': .5, 'nose/nose-hump-incr': .4, 'nose/nose-scale-horiz-decr': .5, 'lr:cheek/cheek-volume-decr': 1.1, 'lr:cheek/cheek-bones-incr': 1.1, 'chin/chin-prominent-incr': .5, 'mouth/mouth-scale-horiz-incr': 1.3}, strecken=dict(Neck=1.22, ForeArm=1.05), farben=dict(haut='#d3cdbd', lippe='#b49f96', ringstark=1.15, ring='#4b4056'), mimikstaerke=dict(grinsen=1.45)))
-    K = type(f.st); alt = K.strich   # Laechelfalte endet ueber dem Mundwinkel, sonst reisst sie beim breiten Laecheln
-    def kurz(S, P, d, *a, **k):
-        if tuple(P[0]) == (.175, 6.97): P, d = [(.175, 6.97), (.225, 6.915), (.275, 6.845)], .013
-        return alt(S, P, d, *a, **k)
-    K.strich = kurz
-    try: f.striche_gesicht(falten=0, ringe=3, stirn=0, form='duenn', brauen=.036, braue='#26232a', mund=0)
-    finally: K.strich = alt
-    S = f.st; S.strich([(.47, 6.98), (.505, 6.84), (.485, 6.70)], .012, '#0b090c', 14, 'mitte', True); S.strich([(-.09, 6.40), (0, 6.385), (.09, 6.40)], .014, '#0b090c', 12, 'mitte')
+    f.striche_gesicht(falten=0, ringe=3, stirn=0, form='duenn', brauen=.036, braue='#26232a', mund=0)
     f.augen(weiss='#f1ede0', rp=.07, ri=.26, iris='#a8b8b4').mund(zahn='#d9d2bb', fleisch='#4a1f24', zunge='#4f2429', gross=1.35)
     f.haar(dict(pony=46, seite=2, hinten=-32, farbe='#5c5a62', wild=.12, dicke=.07, reihen=2, stirn=50, scheitel=26))
     f.kleid('toigo_wool_pants', ['#1d1d24']).kleid('shoes03', ['#0e0d11']); rolli(f, '#6b707c'); return mantel(f, '#1a1b24', .17, 2.6, .14)
@@ -56,7 +49,7 @@ def taeter():      # gross, hager, sauber gescheitelt, wachsblass, freundliches 
 def nachbar():     # Anfang 60, rundlich, Glatze mit weissem Kranz, Schnauzer, Brille, gestreifter Schlafanzug, gruener Morgenmantel
     f = Figur(dict(name='Der Nachbar', makro=dict(gender=1, age=.80, muscle=.4, weight=.84, height=.42), form={**GROSS, 'head/head-round': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-width2-incr': .6, 'neck/neck-double-incr': .7, 'lr:cheek/cheek-volume-incr': .8, 'lr:ears/ear-scale-incr': .6}, farben=dict(haut='#e9b79c', lippe='#ad665c', wange='#db8270', ringstark=.45, ring='#9a6a68')))
     f.striche_gesicht(falten=2, stirn=2, ringe=2, brauen=.10, braue='#cfc9c0').augen(rp=.12, ri=.36, iris='#5a7fa0').mund(zahn='#efe6d2'); halbglatze(f, '#d9d4cb'); schnauzer(f, '#e3ded4'); brille(f, '#6b3f22')
-    f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', ab=.6), .15, '#a9c0da', falten=.05, glatt=4, mu=['streifen', '#5f7fa8', 3.2]).kleid('shoes05', ['#6b4a38', '#d8cbb4']); rolli(f, '#a9c0da', .10); mantel(f, '#3d6b4a', .20, 4.2, .14); return f
+    f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', ab=.6), .15, '#a9c0da', falten=.05, glatt=4, mu=['streifen', '#5f7fa8', 3.2]).kleid('shoes05', ['#6b4a38', '#d8cbb4']); rolli(f, '#a9c0da', .10); mantel(f, '#3d6b4a', .34, 4.2, .30); return f
 @fe
 def polizist():    # Mitte 30, kraeftig, kurzer rotblonder Vollbart, dunkelblaue Uniform, Weste POLIZEI
     f = Figur(dict(name='Polizist', makro=dict(gender=1, age=.52, muscle=.78, weight=.55, height=.60), form={**GROSS, 'head/head-square': .8, 'chin/chin-width-incr': .7, 'nose/nose-volume-incr': .3, 'lr:cheek/cheek-bones-incr': .4}, farben=dict(haut='#e2b698', lippe='#a8645a', wange='#cf8570', ringstark=.4, ring='#8d6466')))
