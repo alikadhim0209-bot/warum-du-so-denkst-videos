@@ -122,7 +122,7 @@ const SR = [[0, amLenk(28)], [TPACK - .30, packen, .34], [TLOS - .3, amLenk(28),
 const zuF = (i, dy = 0) => () => SP[i].kopfW.clone().add(v(0, dy, 0)), vorn = v(.5, .75, 14), handL = () => PO(T, 'LeftHand'), sp_ = v(MX, MY, MZ), fensL = v(1.0, 1.18, .42), waldR = v(-4, 1.2, 8);
 const RT = {
   emo: [[0, 'angst', .8], [.6, 'erstaunt', .8], [w0('E0', 'Aber'), 'angst', 1], [TPACK, 'panik', .7, .15], [D('E2', -.2), 'angst', .5], [w0('E2', 'Dein'), 'traurig', .9], [w0('E2', 'Abgeschlossen'), 'nervoes', .8], [D('E3', .2), 'verwirrt', .8], [D('E4'), 'erstaunt', .9, .25], [D('E4', 2), 'angst', 1], [D('E5'), 'angst', 1], [K1 - .05, 'schreck', .9, .12], [D('E6', .3), 'erstaunt', .9], [w0('E6', 'geklopft'), 'traurig', 1], [D('M0'), 'schreck', .8, .2], [D('E7'), 'panik', .6], [D('E8'), 'angst', 1], [D('E9'), 'erstaunt', 1, .3], [w0('E9', 'Genau'), 'traurig', .9], [D('M1'), 'flehen', .8], [D('E10'), 'angst', .8], [w0('E10', 'ziehen'), 'verzweifelt', 1], [D('E11'), 'traurig', 1], [w0('E11', 'Ein'), 'flehen', .9], [w0('E11', 'Aber'), 'angst', 1], [D('E12'), 'angst', .9], [D('KLOPF2'), 'schreck', .9, .12], [D('E13'), 'panik', .7]],
-  blick: [[0, handL], [w0('E0', 'Aber', .2), vorn], [w0('E0', 'bewegst'), handL], [w0('E1', 'Der'), vorn], [w0('E1', 'etwas'), sp_], [D('SCHLEUD', 1.7), vorn], [D('E2', .2), sp_], [D('E2', 3), vorn], [D('E3', .3), v(.38, .9, .87)], [D('E4', -.1), sp_], [D('E4', 1.4), vorn], [D('E5'), vorn], [w0('E5', 'legen', .3), zuF(1)], [K1 + .1, zuF(1)], [K1b, zuF(3)], [D('E6'), zuF(1)], [w0('E6', 'So'), v(.3, .9, 3)], [THEB + .5, handL], [D('M0'), zuF(1)], [D('M0', 1.1), zuF(3)], [D('E7', .3), handL], [D('E8'), v(.38, .9, 2.4)], [w0('E8', 'Er'), () => X5.kopfW], [D('E9', 1), () => X5.kopfW], [D('E10'), zuF(3)], [w0('E10', 'drehen'), () => X5.kopfW], [D('E11'), waldR], [w0('E11', 'Ein'), handL], [w0('E11', 'Aber'), waldR], [D('WAHL', .6), handL], [D('E12'), v(.1, 1.0, 6)], [D('NACHT', .5), waldR], [K2 + .05, v(.9, 1.1, .5)], [D('E13', .3), handL]],
+  blick: [[0, handL], [w0('E0', 'Aber', .2), vorn], [w0('E0', 'bewegst'), handL], [w0('E1', 'Der'), vorn], [w0('E1', 'etwas'), sp_], [D('SCHLEUD', 1.7), vorn], [D('E2', .2), sp_], [D('E2', 3), vorn], [D('E3', .3), v(.38, .9, .87)], [D('E4', -.1), sp_], [D('E4', 1.4), vorn], [D('E5'), vorn], [w0('E5', 'legen', .3), zuF(1)], [K1 + .1, zuF(1)], [K1b, zuF(3)], [D('E6'), zuF(1)], [w0('E6', 'So'), v(.3, .9, 3)], [THEB + .5, handL], [D('M0'), zuF(1)], [D('M0', 1.1), zuF(3)], [D('E7', .3), handL], [D('E8'), v(.38, .9, 2.4)], [w0('E8', 'Er'), () => X5.kopfW], [D('E9', 1), () => X5.kopfW], [D('E10'), zuF(3)], [w0('E10', 'drehen'), () => X5.kopfW], [D('E11'), waldR], [w0('E11', 'Ein'), handL], [w0('E11', 'Aber'), waldR], [D('WAHL', .6), handL], [D('E12'), v(.1, 1.0, 6)], [D('NACHT', .5), waldR], [K2 + .05, v(.54, 1.10, .80)], [D('E13', .3), v(.60, .84, .76)]],
   rumpf: [[0, [6, 10, 0, 0, 0, 0]], [TPACK - .1, [10, 6, 3, 0, 0, 0], .3], [TSCHL, [6, -4, -7, 0, 0, 0], .4], [TLOS, [7, 0, 0, 0, 0, 0]], [D('E3'), [10, 0, 0, 0, 0, 0]], [D('E4'), [2, 0, 0, 0, 0, 0]], [K1 - .05, [-2, -8, -3, 0, 0, 0], .25], [D('E6'), [2, 0, 0, 0, 0, 0]], [TG, [4, 0, 0, 0, 0, 0]], [D('E8'), [2, 0, 0, 0, 0, 0]], [w0('E10', 'ziehen'), [9, -6, 0, 0, 0, 0]], [D('E11'), [4, 4, 0, 0, 0, 0]], [TSTILL, [0, 0, 0, 0, 0, 0]], [K2, [-3, 0, 0, 0, 0, 0], .2]],
   zittern: (t) => (t > TPACK && t < TLOS ? 1.4 : t > K1 ? .9 : .5) };
 const _nah = { LeftHand: 1 };
@@ -241,7 +241,7 @@ A(K1b - .30, (t, u) => { cam([mix(.62, .52, u), 1.62, mix(5.0, 4.8, u)], [0, .92
 // 18 Erinnerung
 A(D('E6', -.12), (t, u) => { nah(T.kopfW, [-.20, .02, .72], [-.15, .01, .62], u, [0, -.03, 0], 34, .6); return {}; });
 A(w0('E6', 'geklopft', .30), (t, u) => { cam([mix(.12, .10, u), 1.02, mix(.62, .68, u)], [.045, .945, .925], 32, .5); return { foto: 1 }; });
-A(THEB - .15, (t, u) => { const h = v(HALT_T); cam([mix(.30, .32, u), 1.10, .10], [h.x, h.y + .005, h.z], 34, .5); ohneKopf(); return { pov: 1, gegen: 'L' }; });
+A(THEB - .15, (t, u) => { const h = v(HALT_T); cam([mix(.32, .34, u), 1.14, .245], [h.x, h.y - .01, h.z], 48, .5); ohneKopf(); return { pov: 1, gegen: 'L', hk: 1 }; });
 // 19 Vier Muender
 A(D('M0', -.25), (t, u) => { const h = SP[1].kopfW; cam([.36, 1.17, .24], [h.x, h.y - .075, h.z], mix(43, 39, u), .5); return { gegen: 'L', pov: 1, ohneFahrer: 1 }; });
 A(w0('M0', 'Ich', -.08), (t, u) => ({ vier: 1, u })); SCH[SCH.length - 1][1].vier = 1;
@@ -265,7 +265,7 @@ A(D('E12', -.20), (t, u) => { nah(T.kopfW, [-.16, 0, .70], [-.13, 0, .62], u, [0
 A(D('NACHT', -.10), (t, u) => { cam([mix(3.9, 3.7, u), 2.3, 7.4], [0, .5, 0], 36, .3); return {}; }, 'aussen');
 A(D('KLOPF2', -.15), (t, u) => { nah(T.kopfW, [-.04, 0, .74], [-.04, 0, .66], u, [0, -.045, 0], 33, .3); return { eng: 1 }; });
 A(D('E13', -.10), (t, u) => { nah(T.kopfW, [-.04, 0, .62], [-.04, .01, .56], u, [0, -.045, 0], 33, .3); return { eng: 1 }; });
-A(D('E14', -.35), (t, u) => { const k = HK(); cam([mix(.42, .47, u), 1.19, .19], [k.x - .01, k.y - .01, k.z - .01], mix(38, 34, u), .25); ohneKopf(); return { pov: 1, gegen: 'L', hk: 1 }; });
+A(D('E14', -.35), (t, u) => { const k = HK(); cam([mix(.42, .47, u), 1.19, .19], [k.x - .01, k.y - .035, k.z - .01], mix(43, 40, u), .25); ohneKopf(); return { pov: 1, gegen: 'L', hk: 1 }; });
 SCH.push([ENDE, null]);
 const K_ = (i) => PO(SP[i], WO[i].k[0] + 'HandMiddle2');
 
