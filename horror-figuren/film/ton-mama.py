@@ -183,17 +183,21 @@ s, t = alle('bremst'); G(s, K('reifen', 4.25 - (t - s), 4.3, hi=3200, ein=.15, a
 s, t = alle('motor_laeuft'); flaeche(s, t, 'auto_innen', .034, 35, 170, 6, 1.0, .5)
 for a in (0, .8, 1.5): G(e('kind_unter', 0, a), K('schaufel_erde_%d' % (1 + int(a*2) % 4), 0, .6, hi=2400, aus=.2), .11)
 for t in alle('schuesse_draussen'): schuss(t, .28, 1900, .2, 1)
-galopp(e('jagt'), e('jagt', 1), .42, .24, lambda q: .1 + .6*q, 1700, laut=lambda q: 1 - .8*q)
+# Der Polizist dreht sich um und rennt weg, das Wesen springt auf und hinterher
+G(301.4, K('stoff', .3, .8), .10, .1); t = 301.78; n = 0
+while t < 304.6: tritt(t, 'kies', .16*(1 - (t - 301.7)/3.4), .1 + .5*(t - 301.7)/3, 2600); t += .27 + .01*(n % 3); n += 1
+G(e('jagt', 0, .55), K('koerper_faellt_2', hi=1500), .16, .15); galopp(e('jagt', 0, .75), e('jagt', 1), .42, .24, lambda q: .1 + .6*q, 1700, laut=lambda q: 1 - .8*q)
 for n, t in enumerate(alle('schuesse_wald') + [e('letzter_schuss')]): schuss(t, .15 - .02*n, 1000, .45, 3)
 # Sie kommt: ein Fuss schlurft, einer tritt auf
 w0, w1 = alle('wesen_kommt'); t = w0; n = 0
 while t < w1: q = (t - w0)/(w1 - w0); (tritt(t, 'kies', .07 + .13*q, .25 - .25*q, 2600) if n % 2 == 0 else G(t, K('station4_schlurfen', (n*1.7) % 9, (n*1.7) % 9 + .7, hi=2400, ein=.05, aus=.25), .07 + .10*q, .25 - .25*q)); t += (.62, .86)[n % 2]; n += 1
 for n, t in enumerate((e('kralle1'), e('kralle2'))): G(t - .75, K('diele_knarrt', .1, .6, 200, 3000, tempo=1.25), .10, .1); G(t - .38, K('tuer_knarrt', 3.0, 3.5, 200, 3000, tempo=1.2), .10, .1); G(t, K('diele_knarrt', .88, 1.3, 200, 4200, tempo=1.1 + .1*n), .26, .1)
-G(e('kralle_faellt'), K('schluessel_faellt', 0, .5, hi=2600, tempo=.8, aus=.3) if os.path.exists(KD[0] + '/klassentreffen_schluessel_faellt.ogg') else K('muenzen_1', 0, .4), .08, .1); G(e('kralle2', 0, .6), K('muenzen_2', 0, .35, hi=2200, tempo=.75, aus=.2), .06, .1)
+G(e('kralle_faellt'), K('schluessel_faellt', 0, .5, hi=2600, tempo=.8, aus=.3) if os.path.exists(KD[0] + '/klassentreffen_schluessel_faellt.ogg') else K('muenzen_1', 0, .4), .08, .1); G(e('kralle2', 0, 1.7), K('muenzen_2', 0, .35, hi=2200, tempo=.75, aus=.2), .06, .1)
 s, t = alle('gesicht_rutscht'); G(s, K('stoff', .3, 1.4, 100, 1500, tempo=.62), .13); s, t = alle('gesicht_hoch'); G(s, K('stoff', 1.2, 2.2, 100, 1900, tempo=.75), .14); G(t - .1, K('diele_knarrt', .9, 1.15, 200, 2500, tempo=1.5), .08)
 G(e('bueckt'), K('diele_knarrt', 0, .8, 120, 1800, tempo=.75), .11); G(e('bueckt', 0, .4), K('atem_mann', 0, 2.4, hi=2000, tempo=.75, aus=.5), .09); G(e('legt_sich', 0, .5), K('koerper_faellt_2', hi=1600), .18); G(e('legt_sich', 0, .2), K('stoff', 0, 1.4), .09)
-s, t = alle('kriecht'); n = 0
+s, t = alle('kriecht'); t = min(t, 358.2); n = 0
 while s < t: G(s, K(('schaufel_erde_1', 'kratzen_1', 'schaufel_erde_4')[n % 3], .0 if n % 3 != 1 else 2 + n*.4, (.5 if n % 3 != 1 else 2.6 + n*.4), hi=2400, ein=.03, aus=.2), .11, .15*(-1)**n); s += (.8, .55, .7)[n % 3]; n += 1
+galopp(358.4, 361.3, .42, .20, lambda q: .2 + .4*q, 1700, laut=lambda q: 1 - .85*q)   # sie springt auf und verschwindet im Wald
 for t in np.arange(e('schuss_ablenkung'), e('schuss_ablenkung', 1), .75): schuss(t, .20, 1500, .4, 2)
 for a in (0, .7, 1.4): G(e('kind_raus', 0, a), K('schaufel_erde_%d' % (2 + int(a > 1)), 0, .6, hi=2600, aus=.2), .11)
 s, t = alle('einsteigen'); G(s, K('stoff', 0, 1.6), .11); G(s + 1.4, K('station4_schlurfen', 2, 3.2, hi=2600, aus=.4), .09); G(e('tuer_zu_fahrer'), K('autotuer_2', tempo=.97), .36, -.15, .8)
