@@ -2,7 +2,7 @@
 import json, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(22)
-a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i]['a']; schwarz = next(t for t, o in SZ if o == 'schwarz')
+a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i]['a']; schwarz = e('ENDE'); ganz = e('STILL'); K18 = a('STILL', 2.5); KN = a('KNALL', .15)
 def filt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x)
     if hi: x = sosfilt(butter(o, hi, 'low', fs=SR, output='sos'), x)
@@ -47,7 +47,7 @@ stop = AUS + .9; L = np.interp(T, [0, AUS, stop, D], [0, AUS, AUS + .42, AUS + .
 org = np.stack([np.interp(I, np.arange(N), org[:, c]) for c in (0, 1)], 1)*kurve([[0, 1], [AUS + .5, 1], [stop, 0], [D, 0]])[:, None]
 org = np.stack([hall(filt(org[:, c], 260, 1500), 1.6, 1900, .5) for c in (0, 1)], 1); org *= .016/np.sqrt((org[:int(AUS*SR)]**2).mean())
 mm = np.stack([filt(np.random.default_rng(s).standard_normal(N), 260, 900)*(1 + .5*np.sin(2*np.pi*.23*T + s) + .4*np.sin(2*np.pi*.71*T + 2*s)) for s in (1, 2)], 1)*.012
-fern = kurve([[0, 1.5], [1.6, 1.1], [a('LEGT'), .8], [NEIN, .8], [NEIN + .1, .25], [a('T4'), .5], [a('T5'), .9], [a('T7'), .7], [UM, .45], [a('T8'), .9], [a('S10'), .6], [a('S12'), .4], [a('ZEIGT'), .45], [a('UHR'), .7], [a('AUS'), 1.6], [AUS, 1.9], [stop, 1.2], [D, 1.2]])
+fern = kurve([[0, 1.5], [1.6, 1.1], [a('LEGT'), .8], [NEIN, .8], [NEIN + .1, .25], [a('T4'), .5], [a('T5'), .9], [UM - .1, .7], [UM, .45], [a('T8'), .9], [a('S10'), .6], [a('S12'), .4], [a('ZEIGT'), .45], [a('UHR'), .7], [a('AUS'), 1.6], [AUS, 1.9], [stop, 1.2], [D, 1.2]])
 r = (org + mm*kurve([[0, 1], [AUS + .2, 1], [AUS + 1.6, 0], [D, 0]])[:, None])*fern[:, None]
 for o, f, g in ((9.0, 900, .02), (39.5, 1000, .02), (61.5, 850, .022), (75.5, 950, .018)):   # ferne Juchzer aus den Fahrgeschaeften
     d = 1.3; t = zeit(d); x = filt(sum(np.sin(2*np.pi*np.cumsum(f*q*(1 + .25*np.sin(np.pi*t/d) - .15*t/d + .02*np.sin(2*np.pi*7*t + q)))/SR) for q in (1, 1.19, .87))*np.sin(np.pi*t/d)**1.5, 500, 2200); leg(o, hall(lang(x, 1.2), 1.8, 2200, .6), g*.5, .4, r)
@@ -62,7 +62,7 @@ leg(w('S0', 6), stoff(.7), .13, .1); leg(a('LEGT', .1), stoff(.5), .10, -.2); le
 leg(w('S2', 5), schlag(42, 1.8, .2), .30); leg(w('S2', 5), streich([110, 117, 165], 2.8, .7, 1.4, .004, 2200), .070, 0, mus)
 leg(w('S3', 5), streich([466, 494, 523], NEIN - w('S3', 5), 1.0, .05, .010, 5200), .085, 0, mus); leg(NEIN - .02, schlag(38, 2.4, .8), .60); leg(NEIN, streich([622, 659, 932], 1.0, .008, .7, .012, 6500), .10, 0, mus); leg(NEIN, stoff(.4), .24, -.2); leg(NEIN + .15, glas(2300, 1.2), .012)
 leg(w('S4', 1), papier(.6), .15, -.1); leg(w('S4', 1), stoff(.7), .10)
-leg(a('S5', -.12), schlag(46, 1.2, .5), .34); leg(a('S5', -.1), stoff(.35), .2, -.2); leg(a('S6', -.2), schlag(42, 1.8, .15), .24); leg(a('T7', -.1), schlag(40, 1.8, .1), .22)
+leg(a('S5', -.12), schlag(46, 1.2, .5), .34); leg(a('S5', -.1), stoff(.35), .2, -.2); leg(w('T6', 5), schlag(42, 1.8, .15), .24)
 leg(UM - .2, hall(lang(blatt(), .5), .8, 5200, .35), .55, -.25); leg(UM, schlag(38, 2.0, .2), .34)
 leg(w('S7', 1) - .05, streich([98, 104, 147, 156], 4.2, .5, 2.0, .004, 2200), .100, 0, mus); leg(w('S7', 1) - .05, schlag(36, 2.4, .3), .40)
 leg(a('S9', -.2), schlag(42, 1.6, .1), .20); leg(w('S11', 1), schlag(42, 1.8, .15), .26)
@@ -73,23 +73,41 @@ for o, g in ((0, 1), (.42, .7), (.70, .7), (.97, .6), (1.3, .5)): leg(AUS + o, h
 t = zeit(2.0); leg(AUS, filt(np.sign(np.sin(2*np.pi*np.cumsum(110*np.exp(-t*1.1))/SR))*np.exp(-t*1.4), 50, 500), .10); leg(AUS + .1, schlag(34, 3.0, .4), .55)
 for k in range(9): leg(AUS + 1.2 + k*.33 + .1*R.random(), glas(3100 + 500*R.random(), .3), .006 + .002*k)   # Kristallkugel zittert
 leg(a('HAND', .2), stoff(.6), .14); leg(a('HAND', .9), schlag(44, 1.4, .1), .24)
-tb = a('HAND'); db = schwarz - tb; t = zeit(db); leg(tb, filt(rausch(db), 28, 110)*(t/db)**2, .75); leg(tb, streich([104, 110, 466, 494, 988], db, db*.85, .01, .010, 6500), .150, 0, mus)   # Grollen waechst
-for k in range(4): leg(a('ENDE', .05) + k*.40, klack(1500, .05), .10 + .03*k, -.1)
-leg(schwarz - .55, hall(lang(blatt(1.3), .2), .5, 5200, .3), .75); leg(schwarz, hall(lang(filt(rausch(.2)*np.exp(-zeit(.2)*30), 60, 1800)*1.2, 1.6), 1.8, 2400, .5), .50); leg(schwarz, schlag(32, 3.2, .6), .78)
-for o, m in ((1.0, 67), (1.5, 71), (2.0, 74), (2.75, 66)): leg(schwarz + o, hall(lang(filt(pfeife(m, .7), 250, 2200), 1.0), 1.8, 2600, .6), .030)   # letzter, verstimmter Rest der Drehorgel
+leg(a('HAND', 1.5), stoff(.4), .12, -.2)
+def kreisch(d, f0, f1, g=1.):   # berstender Stahl: unruhige, scharfe Obertoene
+    t = zeit(d); f = np.interp(t, [0, d], [f0, f1])*(1 + .10*np.sin(2*np.pi*3.1*t) + .05*np.sin(2*np.pi*11*t)); ph = 2*np.pi*np.cumsum(f)/SR; rau = .55 + .45*np.sign(np.sin(2*np.pi*(17 + 9*np.sin(2*np.pi*.9*t))*t)); x = sum(np.sin(ph*h + h)*q for h, q in ((1, 1), (1.47, .7), (2.76, .5), (4.1, .3)))*rau; return filt(x*np.minimum(1, np.minimum(t*30, (d - t)*6)), 250, 6000)*g
+def dong(f, d=1.4): t = zeit(d); return sum(np.sin(2*np.pi*f*h*t)*q*np.exp(-t*k) for h, q, k in ((1, 1, 3), (2.3, .7, 5), (3.9, .5, 8), (6.1, .3, 13))) + 1.2*filt(rausch(d)*np.exp(-t*40), 200, 5000)
+leg(KN - .02, schlag(30, 2.8, 1.), 1.0); leg(KN, hall(lang(dong(92), .8), 1.8, 4000, .5), .45, .2); leg(KN + .05, hall(lang(kreisch(1.1, 520, 300), .5), 1.4, 5000, .4), .10, .25); leg(KN + .1, glas(2500, 1.2), .03)
+leg(KN, streich([233, 247, 466, 494, 698], 1.6, .01, 1.0, .012, 6500), .15, 0, mus)
+for o, f, g in ((.1, 120, .30), (.55, 78, .34), (1.0, 140, .26), (1.35, 66, .36), (1.8, 105, .34), (2.4, 84, .34), (2.95, 130, .34), (3.4, 60, .42), (3.85, 97, .42), (4.3, 72, .5)): leg(a('RAD') + o, hall(lang(dong(f), .5), 1.5, 4200, .4), g, .4*np.sin(o*5))
+leg(a('RAD', .2), hall(lang(kreisch(2.2, 260, 150), .5), 1.5, 4500, .4), .13, .2); leg(a('BLICK', .1), hall(lang(kreisch(1.6, 340, 190), .4), 1.5, 4500, .4), .12, -.1); leg(a('NAH'), hall(lang(kreisch(1.7, 420, 760), .3), 1.3, 6000, .4), .16)
+for o, f in ((.35, 760), (.6, 980), (.95, 690), (1.5, 1080), (2.0, 850)):   # Menge draussen schreit auf
+    d = 1.7; t = zeit(d); x = filt(sum(np.sin(2*np.pi*np.cumsum(f*q*(1 + .18*np.sin(np.pi*t/d) + .025*np.sin(2*np.pi*6.5*t + q*5)))/SR + np.sin(2*np.pi*f*q*.5*t)) for q in (1, 1.13, .81))*np.sin(np.pi*t/d)**.8, 500, 2600); leg(a('RAD') + o, hall(lang(x, 1), 1.8, 2400, .7), .020, .5*np.sin(o*9))
+tb = a('KNALL', .2); db = schwarz - tb; t = zeit(db); leg(tb, filt(rausch(db), 28, 130)*(.15 + .85*(t/db)**1.6), 1.15); leg(tb, filt(rausch(db), 200, 1800)*(t/db)**2.4, .16); tq = a('BLICK'); dq = schwarz - tq; leg(tq, streich([104, 110, 466, 494, 988, 1047], dq, dq*.8, .01, .012, 7000), .20, 0, mus)
+krach = lambda d: filt(rausch(d)*np.exp(-zeit(d)*2.6), 40, 5000) + .8*filt(rausch(d)*np.exp(-zeit(d)*5), 30, 160)*3
+leg(schwarz, hall(lang(krach(1.6), .8), 2.0, 3500, .5), .42)
+for o, f in ((.0, 55), (.09, 88), (.21, 70), (.38, 123), (.62, 64)): leg(schwarz + o, hall(lang(dong(f, 1.2), .5), 1.8, 3600, .5), .42*(1 - o), np.sin(o*20)*.5)
+# Stille danach: Staub rieselt, Kugel rollt aus, Uhr klappt weiter, Toms Lachen als fernes Echo
+t = zeit(ganz - schwarz); leg(schwarz, filt(rausch(ganz - schwarz), 90, 420)*np.clip((t - .8)*1.2, 0, 1), .055); leg(schwarz + .7, filt(rausch(2.4)*(R.random(int(2.4*SR)) > .985), 1200, 8000)*np.exp(-zeit(2.4)*.8), .20)
+d = 2.0; t = zeit(d); leg(a('STILL', .2), filt(rausch(d), 200, 1500)*(1 - t/d)**1.2*(.6 + .4*np.sin(2*np.pi*np.cumsum(7*(1 - t/d) + 1)/SR)), .11, -.3); leg(a('STILL', 2.15), glas(1900, .6), .03, -.2)
+leg(K18 - .2, hall(lang(blatt(1.2), .5), 1.2, 5200, .5), .75); leg(K18, schlag(36, 1.8, .1), .30)
+q0 = a('T8', -.05); lach = sf.read(f'{B}/spur_tom.wav')[0][int(q0*SR):int((w('T8', 0) - .03)*SR)]; lach = lach*np.minimum(1, np.minimum(np.arange(len(lach))/600, np.arange(len(lach))[::-1]/600)); lach = np.concatenate([lach, lach*.7])
+leg(K18 + .35, hall(lang(filt(lach, 300, 2600), 2.0), 2.4, 2600, 1.0), .55, .1)
+leg(schwarz - .55, hall(lang(blatt(1.3), .2), .5, 5200, .3), .75); leg(schwarz, schlag(32, 3.2, .6), .78)
+for o, m in ((1.0, 67), (1.5, 71), (2.0, 74), (2.75, 66)): leg(ganz + o - .5, hall(lang(filt(pfeife(m, .7), 250, 2200), 1.0), 1.8, 2600, .6), .030)   # letzter, verstimmter Rest der Drehorgel
 # ---- Herzschlag
 def herz(v, b, s0, s1, g0, g1):
     t = v
     while t < b - .2: q = (t - v)/(b - v); [leg(t + o, np.sin(2*np.pi*(52*zeit(.22) + 1.2*(1 - np.exp(-zeit(.22)*30))))*np.exp(-zeit(.22)*17), g*(g0 + (g1 - g0)*q)) for o, g in ((0, 1), (.19, .7))]; t += s0 + (s1 - s0)*q
-herz(w('S3', 5), a('S4'), .9, .7, .16, .32); herz(a('T7'), a('T8', -.5), .95, .85, .16, .26); herz(a('S12'), a('UHR'), .92, .66, .18, .42); herz(a('S14', -.3), schwarz - .3, .74, .46, .32, .56)
+herz(w('S3', 5), a('S4'), .9, .7, .16, .32); herz(w('T6', 5), a('T8', -.5), .95, .85, .16, .26); herz(a('S12'), a('UHR'), .92, .66, .18, .42); herz(a('S14', -.3), KN, .74, .60, .32, .50); herz(a('BLICK'), schwarz - .3, .42, .32, .40, .55)
 # ---- Musikbett: dunkler Klang + Spieluhr
-stk = kurve([[0, .55], [a('LEGT'), .7], [a('S2'), .9], [a('T3'), 1.0], [NEIN - .05, 1.2], [NEIN + .1, .5], [a('T4'), .9], [a('T5'), .6], [a('S5'), 1.0], [a('T6'), .7], [a('S6'), .9], [a('T7'), 1.0], [UM - .1, .5], [a('S7'), 1.1], [a('T8'), .6], [a('S8'), .9], [a('T9'), .7], [a('S10'), .9], [a('S11'), 1.0], [a('S12'), 1.2], [a('S13'), 1.2], [a('UHR'), .9], [AUS, .6], [AUS + .2, 1.1], [a('S14'), 1.1], [schwarz - .02, 1.5], [schwarz, 0], [D, 0]])
+stk = kurve([[0, .55], [a('LEGT'), .7], [a('S2'), .9], [a('T3'), 1.0], [NEIN - .05, 1.2], [NEIN + .1, .5], [a('T4'), .9], [a('T5'), .6], [a('S5'), 1.0], [a('T6'), .7], [UM - .1, .5], [a('S7'), 1.1], [a('T8'), .6], [a('S8'), .9], [a('T9'), .7], [a('S10'), .9], [a('S11'), 1.0], [a('S12'), 1.2], [a('S13'), 1.2], [a('UHR'), .9], [AUS, .6], [AUS + .2, 1.1], [a('S14'), 1.1], [schwarz - .02, 1.5], [schwarz, 0], [D, 0]])
 def drone(s): return sum(np.sin(2*np.pi*f*(1 + .0012*s)*T + s*2 + 2.2*np.sin(2*np.pi*v*T + s))*g for f, v, g in [(36.7, .05, 1), (55, .07, .6), (73.4, .09, .5), (77.8, .11, .28), (110, .13, .20), (116.5, .06, .13), (174.6, .10, .07)])
 mus += np.stack([(np.tanh(drone(s)*.8) + filt(np.random.default_rng(s + 9).standard_normal(N), 380, 900)*(.5 + .5*np.sin(2*np.pi*.08*T + s))*.3)*stk*.050 for s in (0, 1)], 1)
 def puls(v, b, s, g):
     t = v
     while t < b: x = filt(np.sin(2*np.pi*73.4*zeit(.3))*np.exp(-zeit(.3)*14) + .3*np.sin(2*np.pi*146.8*zeit(.3))*np.exp(-zeit(.3)*24), 50, 900); leg(t, x, g, 0, mus); t += s
-puls(a('S5'), a('T7'), .5, .06); puls(a('S10'), a('S12'), .5, .06); puls(a('S12'), a('ZEIGT'), .5, .085)
+puls(a('S5'), UM - .4, .5, .06); puls(a('S10'), a('S12'), .5, .06); puls(a('S12'), a('ZEIGT'), .5, .085)
 def spieluhr(t, g, tempo=1.):
     for f, o in ((587, 0), (698, .5), (880, 1.0), (831, 1.5), (698, 2.25), (554, 2.75)): x = sum(ton(f*h, 1.6, 3 + 2*h)*q for h, q in ((1, 1), (2.01, .35), (4.03, .12))); leg(t + o*tempo, hall(lang(x, .6), 1.6, 5200, .4), g, .25, mus)
 spieluhr(a('S1', -.2), .028); spieluhr(a('S2', -.2), .026); spieluhr(a('S8', -.3), .028); spieluhr(a('S10', -.2), .028); spieluhr(a('S13', -.2), .030, 1.1); spieluhr(a('S14', -.6), .030, 1.2)
