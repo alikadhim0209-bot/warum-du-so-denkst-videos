@@ -102,6 +102,7 @@ export function streifenwagen(o = {}) {
   const T = material(), g = new THREE.Group(), kar = G(g), innen = G(g), scheiben = G(g), unter = G(g), dachG = G(g), teile = { tuer: {}, raeder: [], wischer: [], dachG }, fein = !o.einfach, nummer = o.nummer || '12';
   const lampen = { rot: [], blau: [] }, naht = (gr, P, r = .004, m = T.glatt) => N(gr, rohr(P, r, 36, 5), m, 0, 0, 0, [0, 0, 0], false);
 
+  const gurtLeiste = (sg, p, q, f = (r) => r) => gitter(feld(p, q, 12).map((z) => [[sg * .80, GUERTEL + .004, z], [sg * .872, GUERTEL + .002, z], [sg * .889, GUERTEL - .012, z]].map(f)), uvZY);
   // ---- Aussenhaut
   const V = randV(), H = randH(); for (const q of [...zweimal(V), ...zweimal(H)]) N(kar, q, T.schwarz);
   N(kar, deckel(V, .045, (x, z) => .016 * wei((.46 - abs(x)) / .06) - .004), T.schwarz); N(kar, deckel(H, .028), T.schwarz);
@@ -111,7 +112,7 @@ export function streifenwagen(o = {}) {
     N(kar, rohr([[sg * .855, 1.07, 1.10], [sg * .81, 1.31, .83], [sg * .728, 1.545, .52]], .034, 14, 8), T.weiss);                              // A-Saeule
     N(kar, gitter([[sg * .872, 1.075, -1.05, sg * .738, 1.55, -1.03], [sg * .868, 1.082, -1.35, sg * .738, 1.556, -1.13], [sg * .845, 1.085, -1.72, sg * .700, 1.556, -1.24]].map((q) => feld(0, 1, 8).map((v) => [mix(q[0], q[3], v) + sg * .014 * sin(PI * v), mix(q[1], q[4], v), mix(q[2], q[5], v)])), uvZY), T.weiss);   // C-Saeule
     N(kar, gitter([[-1.085, -1.075], [-1.30, -1.10]].flatMap(([a, b]) => [feld(.07, .90, 6).map((v) => { const p = glasP(sg, mix(a, b, v), v); return [p[0] + sg * .006, p[1], p[2]]; })]), uvZY), T.glasD);
-    N(kar, gitter(feld(-1.70, 1.05, 26).map((z) => [[sg * .80, GUERTEL + .004, z], [sg * .872, GUERTEL + .002, z], [sg * .889, GUERTEL - .012, z]]), uvZY), T.gummi);
+    for (const [p, q] of [[-1.70, TZ[2]], [TZ[0], 1.05]]) N(kar, gurtLeiste(sg, p, q), T.gummi);   // das Stueck ueber den Tueren haengt an der Tuer (tuerBau)
     for (const z of RZ) { const s = []; for (let i = 0; i <= 26; i++) { const a = -.22 + (PI + .44) * i / 26; s.push(seite(sg, RAD + BOG * sin(a), z + BOG * cos(a), .001)); } N(kar, rohr(s, .013, 50, 6), T.gummi, 0, 0, 0, [0, 0, 0], false); const h = []; for (let i = 0; i <= 18; i++) { const a = -.18 + (PI + .36) * i / 18; h.push([[sg * .55, RAD + BOG * sin(a), z + BOG * cos(a)], [sg * .92, RAD + BOG * sin(a), z + BOG * cos(a)]]); } N(kar, gitter(h, uvZY), T.gummi); N(kar, new THREE.CircleGeometry(BOG, 24), T.gummi, sg * .55, RAD, z, [0, sg * PI / 2, 0]); }
     N(kar, rbox(.02, .04, .10, .008), T.gummi, sg * .955, .62, 2.02); naht(kar, feld(.42, 1.05, 9).map((y) => seite(sg, y, 1.003)));
     naht(kar, feld(1.12, 2.30, 12).map((z) => { const a = blech(umX(z), z, obenY(z), obenY(z)); return [sg * (a[0] - .045), obenY(z) + .010, z]; }), .0035); naht(kar, feld(-1.76, -2.36, 8).map((z) => { const a = blech(umX(z), z, obenY(z), obenY(z)); return [sg * (a[0] - .05), obenY(z) + .008, z]; }), .0035);
@@ -153,6 +154,7 @@ export function streifenwagen(o = {}) {
   // ---- Tueren (Scharnier vorn)
   const tuerBau = (sg, z0, z1, name) => { const X = .90, t = G(g, sg * X, 0, z0), v = (p) => [p[0] - sg * X, p[1], p[2] - z0], hin = z0 > .5, zz = feld(z0 - .006, z1 + .006, 22); teile.tuer[name] = t;
     N(t, gitter(zz.map((z) => YS(.39, GUERTEL, 14).map((y) => v(seite(sg, y, z)))), uvZY), T.weiss); klebe(t, sg, sg > 0 ? z0 - .008 : z1 + .008, sg > 0 ? z1 + .008 : z0 - .008, .47, .93, polT, sg > 0 ? (TZ[0] - z0 + .008) / 2.02 : (z1 + .008 - TZ[2]) / 2.02, sg > 0 ? (TZ[0] - z1 - .008) / 2.02 : (z0 - .008 - TZ[2]) / 2.02, sg * X, z0);
+    N(t, gurtLeiste(sg, z1, z0, v), T.gummi);
     // Fensterrahmen und Scheibe
     const zu = (q) => (hin ? mix(.985, .485, q) : z0 - .012), zb = () => z1 + .012, F = []; for (const q of feld(0, 1, 6)) F.push(v(glasP(sg, zu(q), q))); for (const q of feld(0, 1, 5).slice(1)) F.push(v(glasP(sg, mix(zu(1), zb(), q), 1))); for (const q of feld(1, 0, 6).slice(1)) F.push(v(glasP(sg, zb(), q))); N(t, rohr(F, .017, 60, 6), T.glatt); const gl = N(t, gitter(feld(0, 1, 10).map((q) => feld(0, 1, 8).map((s) => v(glasP(sg, mix(zu(s), zb(), q), s)))), (p, i, j) => [i, j * .5]), o.einfach ? T.glasD : T.glas); gl.name = 'glas'; const na = N(t, gitter(feld(0, 1, 6).map((q) => feld(0, 1, 5).map((s) => { const p = v(glasP(sg, mix(zu(s), zb(), q), s)); return [p[0] + sg * .003, p[1], p[2]]; })), (p, i, j) => [i, j * .5]), T.nass); na.name = 'nass'; if (hin) N(t, rohr([v(glasP(sg, .74, 0)), v(glasP(sg, .74, .47))], .010, 6), T.glatt);
     const gz = z1 + .17, p = v(seite(sg, .965, gz)); N(t, rbox(.016, .062, .20, .006), T.glatt, p[0] - sg * .004, .965, p[2]); N(t, rohr([[p[0], .965, p[2] + .085], [p[0] + sg * .034, .97, p[2] + .06], [p[0] + sg * .036, .97, p[2] - .06], [p[0], .965, p[2] - .085]], .011, 20, 8), T.schwarz); N(t, zyl(.011, .011, .012, 14), T.chrom, p[0] + sg * .010, .93, p[2] - .13, [0, 0, PI / 2]);
