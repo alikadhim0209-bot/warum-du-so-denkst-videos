@@ -143,7 +143,7 @@ P('SCHUBLADE', T2, [[.02, 1.60, 2.15], [.08, 1.55, 1.95]], [.38, 1.16, -.15], 46
 PAPO('L6-.12', T2); N('L6#8', T2, 'lena', [-20, -26], [1.12, 1.04]);
 N('V9-.12', T2, 'vera', [22, 18], [1.05, .98]);
 PAPO('L7-.1', T2, { dz: .055 }); N('L7#7', T2, 'lena', [-36, -28], [1.15, 1.05]);
-N('LAECHELN', T2, 'vera', [8, 3], [.98, .66], { w: .3 });
+N('LAECHELN', T2, 'vera', [8, 3], [.98, .66], { w: .3, fuell: 2.6 });
 E_('ZUMAUFZUG', T2f, (t) => { const z = vera.zk.z, x = vera.zk.x; cam.hoch = 40; cam([x + .72, .24, z - .95], [x, .20, z + .05], 42, .6); }, { key: .8 });
 N('ZUMAUFZUG+2.7', T2f, 'vera', [24, 20], [2.95, 2.8], { y: -.72, h: .15, fov: 44, folge: 1 });
 N('L8-.12', T2f, 'lena', [-20, -14], [1.25, 1.15], { y: -.08 });
@@ -200,7 +200,7 @@ P('WASSER+4.6', T4w, [[.30, 1.42, .38], [.22, 1.42, .34]], [-1.45, 1.22, -.25], 
 P('WASSER+6.02', T4w, [[-2.35, 1.42, -.45], [-2.40, 1.38, -.55]], [-2.55, .98, -1.45], 40, { w: 1.6, weg: ['lena'], key: .9 });
 N('WASSER+7.4', T4w, 'lena', [14, 8], [1.10, .92], { w: 1.4 });
 P('HAHN-.3', T4w, [[-3.02, 1.34, -.75], [-2.98, 1.30, -.82]], [-2.52, .95, -1.42], 38, { key: .9 });
-N('HAHN+2.3', T4w, 'lena', [66, 58], [1.0, .92]);
+N('HAHN+2.3', T4w, 'lena', [68, 66], [1.0, .95], { fuell: 1.0 });
 N('L14-.12', T4, 'lena', [18, 14], [1.05, .96]); sprK('T7-.08', T4); N('L15-.1', T4, 'lena', [30, 24], [1.05, .98]);
 TUERK('T8-.1', T4, { art: 1, weg: ['lena'] }); N('T8#6', T4, 'lena', [10, 4], [1.0, .78]);
 P('KRACH-.05', T4, [[-.68, 1.40, -5.55], [-.62, 1.40, -5.65]], [.28, 1.30, -8], 44, { w: 2.4 });
@@ -346,7 +346,7 @@ function zustand(ort, t, fn) {
 }
 const KEY = { sz: 6.5, fl: 5.5, z9: 5 }, FARBE = { sz: '#ffe2b8', fl: '#eef6e6', z9: '#ffdcae' };
 function hauptlicht(ort, t, fn) { if (ort === 'z9' && kam.position.z > v(cam.ziel).z) ORT.z9.strahl.visible = false; const T = ORT[ort], p = kam.position, z = v(cam.ziel), d = p.clone().sub(z).setY(0), ab = d.length(); d.normalize(); const s = v(d.z, 0, -d.x), sd = fn.seite || 1, R_ = [...RAUM[ort]], m = Math.min(1.15, Math.max(.75, ab)), q = z.clone().addScaledVector(d, m).addScaledVector(s, sd * .62); q.y = Math.min(2.42, z.y + .72); R_[0] = Math.min(R_[0], p.x - .3); R_[1] = Math.max(R_[1], p.x + .3); R_[2] = Math.min(R_[2], p.z - .3); R_[3] = Math.max(R_[3], p.z + .3); q.x = Math.min(R_[1], Math.max(R_[0], q.x)); q.z = Math.min(R_[3], Math.max(R_[2], q.z));
-  T.key.position.copy(q); T.key.target.position.copy(z); const L = ort === 'fl' ? lampen(t).reduce((a, b) => a + b, 0) / 6 : 1, dk = ort === 'sz' && dunkel(t) || ort === 'fl' && L < .55; T.key.color.set(dk ? '#a9bdf0' : FARBE[ort]); T.key.intensity = KEY[ort] * (dk ? .5 : 1) * (fn.key ?? 1); T.extra.intensity = 1.1 * (fn.key ?? 1); T.extra.position.copy(z).addScaledVector(d, -.7).addScaledVector(s, -sd * .8); T.extra.position.y = z.y + .4; }
+  T.key.position.copy(q); T.key.target.position.copy(z); const L = ort === 'fl' ? lampen(t).reduce((a, b) => a + b, 0) / 6 : 1, dk = ort === 'sz' && dunkel(t) || ort === 'fl' && L < .55; T.key.color.set(dk ? '#a9bdf0' : FARBE[ort]); T.key.intensity = KEY[ort] * (dk ? .5 : 1) * (fn.key ?? 1); T.extra.intensity = 1.1 * (fn.key ?? 1); T.extra.position.copy(z).addScaledVector(d, -.7).addScaledVector(s, -sd * .8); T.extra.position.y = z.y + .4; T.extra.color.set(fn.fuell ? (ort === 'fl' ? '#d3def6' : FARBE[ort]) : '#9db8ff'); if (fn.fuell) { T.extra.intensity = fn.fuell; T.extra.position.copy(z).addScaledVector(d, .75).addScaledVector(s, -sd * (fn.fuellS ?? .45)); T.extra.position.y = z.y - .12; } }
 
 // ------------------------------------------------------------ Bild zeichnen
 const UF = { lena: '#ffffff', vera: '#8ff0dc', tobias: '#ffc861', wolff: '#a9c8ff' }; let letzter = '';
