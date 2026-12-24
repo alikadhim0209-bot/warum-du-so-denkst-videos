@@ -5,7 +5,7 @@ module.exports = (S, L) => {
   P.reg('post_innen', c => { shape(c, rr(-330, -640, 640, 420, 60), '#4a4560', { lw: 10, sh: false }); shape(c, rr(120, -560, 110, 330, 40), '#6b6480', { lw: 8, shW: 16 }); });
   P.reg('post_tuer', c => { shape(c, k => { k.moveTo(-900, -300); k.lineTo(900, -300); k.lineTo(900, -60); k.lineTo(-900, -60); k.closePath(); }, G, { shW: 60 }); shape(c, rr(-400, -330, 780, 52, 18), shade(G, -.14), { lw: 9, sh: false }); shape(c, k => { k.moveTo(-560, -300); k.lineTo(-330, -690); k.quadraticCurveTo(-300, -730, -240, -730); k.lineTo(300, -730); k.lineTo(420, -300); k.lineTo(330, -300); k.lineTo(270, -640); k.lineTo(-250, -640); k.lineTo(-420, -300); k.closePath(); }, G, { shW: 20 }); shape(c, rr(150, -240, 120, 30, 12), '#dfe4ee', { lw: 8, sh: false }); line(c, [[-400, -280], [-380, -70]], 7, shade(G, -.4)); line(c, [[350, -280], [340, -70]], 7, shade(G, -.4)); });
   // Auto bis zur Tuerkante im Teich
-  P.reg('post_teichauto', (c, o, t) => { const w = Math.sin(t * 1.4) * 5; c.save(); c.beginPath(); c.rect(-1200, -1100, 2400, 1102); c.clip(); c.translate(0, 150 + w); c.rotate(.05); c.scale(2.6, 2.6); P.draw(c, 'car', { color: G }, t); c.restore(); for (const [x, b] of [[0, 900], [0, 1010]]) { c.beginPath(); c.ellipse(x, 4, b, 26 + w * .5, 0, 0, 7); c.strokeStyle = col('#e4f7ff'); c.lineWidth = 9; c.stroke(); } });
+  P.reg('post_teichauto', (c, o, t) => { const w = Math.sin(t * 1.4) * 5; c.save(); c.beginPath(); c.rect(-1200, -1100, 2400, 1102); c.clip(); c.translate(0, 400 + w); c.rotate(.05); c.scale(2.6, 2.6); P.draw(c, 'car', { color: G }, t); c.restore(); for (const [x, b] of [[0, 900], [0, 1010]]) { c.beginPath(); c.ellipse(x, 4, b, 26 + w * .5, 0, 0, 7); c.strokeStyle = col('#e4f7ff'); c.lineWidth = 9; c.stroke(); } });
   // dasselbe Auto von hinten (Ursprung = Boden, 400 = 1 m). o.tief: steht bis zur Stossstange im Wasser
   P.reg('post_heck', (c, o, t) => { c.save(); if (o.tief) { c.beginPath(); c.rect(-600, -900, 1200, 902); c.clip(); c.translate(0, 190 + Math.sin(t * 1.4) * 5); c.rotate(-.05); }
     for (const x of [-250, 170]) shape(c, rr(x, -130, 80, 130, 22), '#2f3246', { lw: 9, sh: false });
@@ -47,7 +47,7 @@ module.exports = (S, L) => {
   S(11, K, { fahrt: 'e3c_strasse_po6' }, k => { k.weg([0, .4, 'lin']); teich(k); k.sfx('drip', .2, .4); k.sfx('quack', k.d - .3, .5); });
   S(12, K, { fahrt: 'e3c_strasse_po6' }, k => { k.weg(.5); k.schaerfe(2.8, 4); teich(k); du(k, { welt: vor(k, 2.2, -.95, .5), dreh: 18, emo: 'deadpan', noblink: true }); });
   // 13-16 Lotte auf der Treppe
-  const ST = [-.5, .86, .18], F0 = [-1.75, .1], li = [.025, .03, '#ffcf8a', .5];
+  const ST = [-.6, .86, .18], F0 = [-1.75, .1], li = [.025, .03, '#ffcf8a', .5];
   const lotte = (k, o = {}) => O.lotte(k, { welt: ST, legs: 'sit', seat: 96, schatten: .4, dick: .3, dreh: -20, emo: 'tired', arms: 'lap', licht: li, sp: { top: '#cfe0f5', top2: '#8fb4e6', over: '#cfe0f5', outfit: 'shirt', pants: '#cfe0f5', shoes: '#ffb3c8' }, ...o });
   S(13, T, { fahrt: 'treppe_n3', tint: NA }, k => { k.trans('fade', .4); k.mood('ruhig'); k.weg([0, .5, 'lin']); const a = [-3.05, .75], b = [-1.95, .1]; k.sfx('door', .1, .5); du(k, { welt: [[.5, ...a], [k.d, ...b, 'lin']], blick: -30, legs: [[0, 'stand'], [.5, 'walk']], emo: 'tired', licht: li }); });
   S([13, 'Lotte'], T, { fahrt: 'treppe_n2', tint: NA }, k => { k.weg([0, .5, 'lin']); lotte(k, { look: [[0, 0, .7], [1.2, 0, .7], [1.5, -.3, -.2]], pitch: [[0, .3], [1.5, 0]] }); });
