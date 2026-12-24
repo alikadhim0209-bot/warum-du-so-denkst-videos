@@ -1,0 +1,7 @@
+// Eigene Helfer von Teil C (Kapitel 14 bis 20). Aufruf: const C = require('./_teil_c')(S, T, H)
+module.exports = (S, T, H) => {
+  const { P, col } = T;
+  // Zwei Fuesse, die hinter der Tuer im Lichtstreifen stehen: nur der Schatten, das Licht gehoert zur Kulisse. x = Versatz in m, a = Deckkraft
+  P.reg('e10c_fuesse', (c, o) => { const x = (o.x || 0) * 400; c.save(); c.globalAlpha *= o.a === undefined ? 1 : o.a; for (const [d, h] of [[-44, o.links || 0], [44, o.rechts || 0]]) { c.fillStyle = col('#3a2436'); c.beginPath(); c.roundRect(x + d - 32, -14 - h, 64, 15, 4); c.fill(); const g = c.createLinearGradient(0, 0, 0, 130); g.addColorStop(0, 'rgba(50,30,60,.62)'); g.addColorStop(1, 'rgba(50,30,60,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(x + d - 32, 0); c.lineTo(x + d + 32, 0); c.lineTo(x + d * 1.4 + 48, 130); c.lineTo(x + d * 1.4 - 48, 130); c.closePath(); c.fill(); } c.restore(); });
+  return {};
+};
