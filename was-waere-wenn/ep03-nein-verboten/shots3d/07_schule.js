@@ -13,7 +13,7 @@ module.exports = (S, L) => {
 
   S(1, 'klasse_b', { fahrt: 'klasse_n2' }, k => { k.trans('fade', .25); k.mood('gemuetlich'); k.weg([0, .4, 'lin']); kinder(k); du(k); kroko(k); });
   S([1, 'Das'], 'klasse_b', { fahrt: 'klasse_n3' }, k => { k.weg([0, .6, 'lin']); kinder(k); const q = k.w('neben'); du(k, { dreh: 24, look: [[q, 0, 0], [q + .3, .9, 0], [q + 1.0, .9, 0], [q + 1.2, 0, 0]], noblink: true }); kroko(k); });
-  S([1, 'Es'], 'klasse_b', { fahrt: 'klasse_n2' }, k => { k.weg(1); const q = k.w('angemeldet'); k.cam([[0, 1180, 520, 1.2]]); kinder(k); du(k, { noblink: true }); kroko(k, { lid: [[0, .5], [q, .5], [q + .2, .3]], blick: [[q, 0], [q + .3, .6]] }); k.sfx('thud', q, .4); });
+  S([1, 'Es'], 'klasse_b', { fahrt: 'klasse_n2' }, k => { k.weg(.7); const q = k.w('angemeldet'); k.cam([[0, 1180, 520, 1.2]]); kinder(k); du(k, { noblink: true }); kroko(k, { lid: [[0, .5], [q, .5], [q + .2, .3]], blick: [[q, 0], [q + .3, .6]] }); k.sfx('thud', q, .4); });
   const lehr = (k, u, d, o) => O.fig(k, 'lehrerin', { welt: vor(k, d, -.1, u), ...o });
   S(2, 'klasse_a', { fahrt: 'klasse_n1' }, k => { k.weg([0, .6, 'lin']); k.schaerfe(3.2, 4); lehr(k, .3, 2.75, { dreh: 14, emo: 'neutral', hold: { R: { p: 'bookopen', s: .8, y: -10 } }, arms: { L: [.62, .12, 'palm', 0, 'front', undefined, .3], R: [.05, .35, 'grip', 0, 'front', undefined, .6] } }); });
   S(3, 'klasse_b', { fahrt: 'klasse_n2' }, k => { k.weg(.5); kinder(k, { talk: JA }); du(k, { talk: JA, noblink: true }); kroko(k, { maul: [[0, 0], [.12, .7], [.4, .7], [.55, 0]] }); });

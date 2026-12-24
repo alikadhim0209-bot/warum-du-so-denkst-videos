@@ -22,14 +22,14 @@ module.exports = (S, L) => {
   // 8 Die Frage: ganz nah, steht
   S(8, K, F('n3'), k => { k.mood('traurig'); k.weg(.7); k.schaerfe(2.6, 6); O.lotte(k, { welt: vor(k, 1.7, .02, .7), dreh: -18, emo: 'neutral', look: [[0, 0, .5], [.35, -.2, -.5]], pitch: [[0, .3], [.4, -.2]], noblink: true }); });
   // 9 DU, von unten: Lottes Blick
-  S(9, K, F('n4'), k => { k.weg([.2, .8, 'lin']); k.schaerfe(2.8, 6); du(k, { welt: vor(k, 2.45, .08, .5), dreh: 20, emo: [[0, 'neutral'], [3, 'worried']], look: [[0, 0, .7], [3.0, .5, .1], [4.2, 0, .7]], pitch: .3, noblink: true }); });
-  S(10, 'obernicken_a', { fahrt: 'obernicken_a_hoch' }, k => { k.weg([0, .7, 'lin']); O.glocke(k, { a: 0 }); k.sfx('wind', .1, .4); });
-  S(11, K, F('n4'), k => { k.weg(.8); k.schaerfe(2.8, 6); du(k, { welt: vor(k, 2.45, .08, .5), dreh: 20, emo: 'sad', look: [[0, 0, .7], [.9, -.4, .9]], pitch: [[0, .3], [1, .55]], noblink: true }); });
+  S(9, K, F('n4'), k => { k.weg([.2, .8, 'lin']); k.schaerfe(2.8, 6); du(k, { welt: vor(k, 2.6, .08, .5), dreh: 20, emo: [[0, 'neutral'], [3, 'worried']], look: [[0, 0, .7], [3.0, .5, .1], [4.2, 0, .7]], pitch: .3, noblink: true }); });
+  S(10, 'obernicken_a', { fahrt: 'obernicken_a_hoch' }, k => { k.weg([0, .7, 'lin']); k.sfx('wind', .1, .4); });
+  S(11, K, F('n4'), k => { k.weg(.8); k.schaerfe(2.8, 6); du(k, { welt: vor(k, 2.6, .08, .5), dreh: 20, emo: 'sad', look: [[0, 0, .7], [.9, -.4, .9]], pitch: [[0, .3], [1, .55]], noblink: true }); });
   // 12 Muetze
   S(12, K, F('n3'), k => { const n = k.w('nickt'), z = k.w('zieht'), e = k.w('Nase') + .75; k.weg([.7, 1, 'lin']); k.schaerfe(2.6, 6); O.lotte(k, { welt: vor(k, 1.85, .02, .8), dreh: -12, emo: 'sad', noblink: true, look: [0, .2], pitch: [[n - .1, 0], [n + .25, .5], [n + .55, 0]], runter: [[z, 0], [e, 1, 'io']], arms: [[0, 'down'], [z - .45, O.ZIEH]] }); k.sfx('creak', z + .1, .15); });
   // 13 Diesmal sieht DU es
   S(13, K, F('n3'), k => { const [d, l] = paar(k); k.weg([1, .6, 'lin']); du(k, { welt: d, zu: l, emo: 'sad', look: [.2, .6], pitch: .4, noblink: true }); O.lotte(k, { welt: l, zu: d, kopf: 30, runter: 1, noblink: true, arms: 'down' }); });
   // 14 Kommst du mal kurz? 15 Und DU geht mit
-  S(14, K, F('n4'), k => { k.weg(.8); k.schaerfe(3.4, 5); O.fig(k, 'trainer', { welt: vor(k, 4.4, 1.0, .8), dreh: -30, emo: 'smile', arms: { L: [.7, -.45, 'open', .06, 'front'], R: [.1, .9, 'relax'] } }); du(k, { welt: vor(k, 2.4, -.35, .8), dreh: [[.5, 20], [1.4, 60]], emo: 'sad', look: [[0, 0, .7], [.7, .7, 0]], noblink: true }); });
+  S(14, K, F('n4'), k => { k.weg(.8); k.schaerfe(3.4, 5); O.fig(k, 'trainer', { welt: vor(k, 4.4, 1.6, .8), dreh: -30, emo: 'smile', arms: { L: [.7, -.45, 'open', .06, 'front'], R: [.1, .9, 'relax'] } }); du(k, { welt: vor(k, 2.4, -.35, .8), dreh: [[.5, 20], [1.4, 60]], emo: 'sad', look: [[0, 0, .7], [.7, .7, 0]], noblink: true }); });
   S(15, K, F('n3'), k => { const g = k.w('gehst') - .3, [d, l] = paar(k), a = [d[0] - 1.0, d[1] + 5.4]; k.weg(.6); O.fig(k, 'trainer', { welt: [[g, a[0] - .3, a[1] - 2.2], [g + 2.6, a[0] - .6, a[1] + 1, 'lin']], blick: 95, legs: 'walk', arms: 'walk' }); du(k, { welt: [[g, ...d], [g + 2.6, ...a, 'lin']], blick: [[0, -20], [g + .1, 100]], legs: [[0, 'stand'], [g, 'walk']], arms: [[0, 'down'], [g, 'walk']], emo: 'sad' }); O.lotte(k, { welt: l, dreh: -14, runter: 1, noblink: true, arms: 'down' }); });
 };

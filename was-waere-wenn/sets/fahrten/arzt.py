@@ -34,4 +34,4 @@ if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('
     N('n1', ((1.55, -2.1, 1.4), (.0, 1.2, .98), 28), ((1.2, -2.2, 1.38), (.0, 1.2, .98), 28))             # Stuhl schraeg von rechts
     N('n2', ((-1.05, -1.75, 1.35), (.25, 1.2, 1.08), 29), ((-.8, -1.65, 1.32), (.25, 1.2, 1.08), 29))     # von links: Patient, DU
 if ANSICHT == 'b' and 'buero' in sys.argv[sys.argv.index('--fahrt') + 1].split(','):      # Buero im Rathaus (drinnen)
-    fahrt('arzt', 'buero', [{'pos': (-.9, -2.7, 1.42), 'ziel': (.35, 1, 1.3), 'linse': 28}, {'pos': (-.4, -2.7, 1.4), 'ziel': (.35, 1, 1.3), 'linse': 28}], flicken=2 if '--final' in sys.argv else 0, samples=5 if '--final' in sys.argv else 3)
+    fahrt('arzt', 'buero', [{'pos': (-.3, -2.6, 1.42), 'ziel': (1.35, 1, 1.3), 'linse': 28}, {'pos': (.1, -2.6, 1.4), 'ziel': (1.45, 1, 1.3), 'linse': 28}], flicken=2 if '--final' in sys.argv else 0, samples=5 if '--final' in sys.argv else 3)

@@ -1,6 +1,6 @@
 // Kapitel 9 - Mittwoch: Post austragen, vier Verlobte, der Ententeich, Lotte auf der Treppe.
 module.exports = (S, L) => {
-  const O = require('./_ob')(L), { P, shape, line, rr, ell, poly, smooth, shade, col, INK } = L, vor = O.vor, K = 'strasse_a', T = 'treppe_a', G = '#9aa3ad', NA = '#8f93d8';
+  const O = require('./_ob')(L), { P, shape, line, rr, ell, poly, smooth, shade, col, INK } = L, vor = O.vor, K = 'strasse_a', T = 'treppe_a', G = '#9aa3ad', NA = '#b2b4ee';
   // Autotuer nah: hinten = Innenraum, vorn = Blech mit offenem Fenster. Ursprung = Boden unter der Fenstermitte
   P.reg('post_innen', c => { shape(c, rr(-330, -640, 640, 420, 60), '#4a4560', { lw: 10, sh: false }); shape(c, rr(120, -560, 110, 330, 40), '#6b6480', { lw: 8, shW: 16 }); });
   P.reg('post_tuer', c => { shape(c, k => { k.moveTo(-900, -300); k.lineTo(900, -300); k.lineTo(900, -60); k.lineTo(-900, -60); k.closePath(); }, G, { shW: 60 }); shape(c, rr(-400, -330, 780, 52, 18), shade(G, -.14), { lw: 9, sh: false }); shape(c, k => { k.moveTo(-560, -300); k.lineTo(-330, -690); k.quadraticCurveTo(-300, -730, -240, -730); k.lineTo(300, -730); k.lineTo(420, -300); k.lineTo(330, -300); k.lineTo(270, -640); k.lineTo(-250, -640); k.lineTo(-420, -300); k.closePath(); }, G, { shW: 20 }); shape(c, rr(150, -240, 120, 30, 12), '#dfe4ee', { lw: 8, sh: false }); line(c, [[-400, -280], [-380, -70]], 7, shade(G, -.4)); line(c, [[350, -280], [340, -70]], 7, shade(G, -.4)); });

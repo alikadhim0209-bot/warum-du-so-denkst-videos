@@ -1,21 +1,21 @@
 // Kapitel 5 - Der Muetzen-Trick (Rosenkohl, Lotte 4) und das Ja-Heft.
 module.exports = (S, L) => {
-  const O = require('./_haus')(L), { P, shape, line, rr, ell, smooth, shade, INK } = L, vor = O.vor, Kue = 'kueche_a', Z = 'kinderzimmer_a', ALT = '#ffeccb', AB = '#a9a6e0';
+  const O = require('./_haus')(L), { P, shape, line, rr, ell, smooth, shade, INK } = L, vor = O.vor, Kue = 'kueche_a', Z = 'kinderzimmer_a', ALT = '#ffeccb', AB = '#c2c0f2';
   P.reg('muetze_kohl', (c, o) => { shape(c, ell(0, 0, 118, 24), '#ffffff', { lw: 8, shW: 8 }); shape(c, ell(0, -4, 84, 14), '#e6eaf4', { lw: 0, sh: false }); const n = o.n === undefined ? 14 : Math.round(o.n), Q = [[-64, 0], [-32, 5], [0, 7], [32, 5], [64, 0], [-48, -24], [-16, -20], [16, -20], [48, -24], [-32, -46], [0, -44], [32, -46], [-16, -68], [16, -68]]; for (let i = 0; i < n; i++) { const [x, y] = Q[i]; c.save(); c.translate(x, y - 12); shape(c, ell(0, 0, 21, 20), i % 3 ? '#8cc04a' : '#79ae3e', { lw: 6, shW: 8 }); line(c, [[-10, 8], [-2, -4], [-4, -14]], 4, '#5b8a2c'); line(c, [[-2, -4], [10, -8]], 4, '#5b8a2c'); c.restore(); } });
   P.reg('muetze_gabel', (c, o) => { P.draw(c, 'ob_gabel', {}, 0); if (o.voll) shape(c, ell(0, -52, 22, 21), '#8cc04a', { lw: 6, shW: 8 }); });
   P.reg('muetze_stift', c => { c.rotate(.5); shape(c, rr(-7, -60, 14, 78, 4), '#e2362c', { lw: 6, sh: false }); });
   const klein = { h: 1.0 }, TI = [1.98, .62], ST = [2.7, 1.35], tint = ALT;   // Tisch, Lottes Platz dahinter
-  const l4 = (k, o = {}) => O.lotte(k, { welt: ST, legs: 'sit', seat: 190, sp: klein, dreh: 0, schatten: 0, ...o });
-  const kohl = (k, n) => k.prop('muetze_kohl', { welt: [2.0, .5, .745], s: .85, n, breit: .16, schlag: .2 });
+  const l4 = (k, o = {}) => O.lotte(k, { welt: ST, legs: 'sit', seat: 225, sp: klein, dreh: 0, schatten: 0, ...o });
+  const kohl = (k, n) => k.prop('muetze_kohl', { welt: [1.82, .56, .745], s: .72, n, breit: .16, schlag: .2 });
 
   // 1 Der Trick
-  S(1, Z, { fahrt: 'kinderzimmer_n3', tint: '#fff1dc' }, k => { k.trans('fade', .3); k.mood('neugierig'); k.weg([0, .4, 'lin']); const a = vor(k, 3.05, -.45, .2), b = vor(k, 2.85, .5, .2), q = k.w('Trick'); O.du(k, { welt: a, zu: [[0, vor(k, 0, 0, .2)], [q - .2, b]], emo: [[0, 'neutral'], [q, 'smug']] }); O.lotte(k, { welt: b, zu: [[0, vor(k, 0, 0, .2)], [q, a]], emo: [[0, 'neutral'], [q, 'smile']], arms: 'behind' }); });
+  S(1, Z, { fahrt: 'kinderzimmer_n3', tint: '#fff1dc' }, k => { k.trans('fade', .3); k.mood('neugierig'); k.weg([0, .4, 'lin']); const a = vor(k, 3.0, .1, .2), b = vor(k, 2.8, .95, .2), q = k.w('Trick'); O.du(k, { welt: a, zu: [[0, vor(k, 0, 0, .2)], [q - .2, b]], emo: [[0, 'neutral'], [q, 'smug']] }); O.lotte(k, { welt: b, zu: [[0, vor(k, 0, 0, .2)], [q, a]], emo: [[0, 'neutral'], [q, 'smile']], arms: 'behind' }); });
   S([1, 'Den'], Kue, { fahrt: 'kueche_n1', tint }, k => { k.trans('dissolve', .4); k.weg([0, .7, 'lin']); l4(k, { emo: 'neutral', look: [0, .8], pitch: .3, arms: 'lap' }); kohl(k); });
   S([1, 'Es'], Kue, { fahrt: 'kueche_n1', tint }, k => { k.weg(1); k.cam([[0, 1040, 560, 1.16], [k.d, 1040, 560, 1.2, 'lin']]); l4(k, { emo: 'sad', look: [0, 1], pitch: .5, noblink: true, arms: 'lap' }); kohl(k); k.sfx('plopp', k.w('Rosenkohl'), .5); });
   // 2-4 Schmeckt es dir
   S(2, Kue, { fahrt: 'kueche_n2', tint }, k => { k.weg([0, .5, 'lin']); k.schaerfe(2.6, 5); O.mama(k, { welt: vor(k, 2.55, -.4, .3), dreh: 34, emo: 'smile', arms: 'hips', look: [.5, .5], pitch: .2 }); kohl(k); });
-  S(3, Kue, { fahrt: 'kueche_n1', tint }, k => { k.weg(.8); l4(k, { emo: 'deadpan', noblink: true, look: [-.6, -.2], arms: 'lap' }); kohl(k); });
-  S(4, Kue, { fahrt: 'kueche_n1', tint }, k => { const a = k.w('gezogen') - 1.4, b = k.w('langsam') + .5; k.mood('ruhig'); k.weg([.5, 1, 'lin']); l4(k, { emo: 'sad', noblink: true, look: [0, .3], runter: [[a, 0], [b, 1, 'io']], arms: [[0, 'lap'], [a - .5, O.ZIEH]] }); kohl(k); k.sfx('creak', a + .1, .25); });
+  S(3, Kue, { fahrt: 'kueche_n1', tint }, k => { k.weg(.8); k.cam([1080, 540, 1.2]); l4(k, { emo: 'deadpan', noblink: true, look: [-.6, -.2], arms: 'lap' }); kohl(k); });
+  S(4, Kue, { fahrt: 'kueche_n1', tint }, k => { const a = k.w('gezogen') - 1.4, b = k.w('langsam') + .5; k.mood('ruhig'); k.weg([.5, 1, 'lin']); k.cam([1090, 540, 1.2]); l4(k, { emo: 'sad', noblink: true, look: [0, .3], runter: [[a, 0], [b, 1, 'io']], arms: [[0, 'lap'], [a - .5, O.ZIEH]] }); kohl(k); k.sfx('creak', a + .1, .25); });
   // 5 Du hast es kapiert
   const du10 = { h: 1.44 };
   S(5, Kue, { fahrt: 'kueche_n2', tint }, k => { k.weg(.6); k.schaerfe(2.4, 5); const q = k.w('kapiert'); O.du(k, { welt: vor(k, 2.0, -.25, .6), sp: du10, dreh: 32, emo: [[0, 'neutral'], [q - .1, 'surprised'], [q + .55, 'neutral']], look: [[0, .5, .6], [q, .6, .3]], noblink: true }); kohl(k); k.sfx('ding', q, .4); });
@@ -24,7 +24,7 @@ module.exports = (S, L) => {
   // 6 Die Bedeutung
   S(6, Z, { fahrt: 'kinderzimmer_n3', tint: '#fff1dc' }, k => { const a = k.w('Mütze'), n = k.w('Wort'); k.trans('dissolve', .3); k.mood('neugierig'); k.weg([.2, .6, 'lin']); O.lotte(k, { welt: vor(k, 2.1, -.1, .4), dreh: 8, noblink: true, emo: 'deadpan', runter: [[a - .1, 0], [a + .7, 1], [k.d - .3, 1]], arms: [[0, 'down'], [a - .5, O.ZIEH], [n + .3, 'down']] }); });
   S([6, 'Die'], 'obernicken_a', { fahrt: 'obernicken_a_glocke' }, k => { k.weg([0, .5, 'lin']); O.glocke(k, { a: 0 }); k.prop('pigeon', { welt: [-.75, 7.72, 12.62], s: .8, schatten: 0, tiefe: -.3 }); k.sfx('wind', 0, .3); });
-  S([6, 'Keiner'], Z, { fahrt: 'kinderzimmer_n3', tint: '#fff1dc' }, k => { k.weg([.5, .8, 'lin']); const a = vor(k, 2.85, -.5, .6), b = vor(k, 3.0, .45, .6); O.lotte(k, { welt: a, dreh: 16, runter: 1, noblink: true, arms: 'behind' }); O.du(k, { welt: b, dreh: -20, emo: 'deadpan', noblink: true, look: [[0, 0, 0], [.7, 0, 0], [.9, -.8, .5]] }); });
+  S([6, 'Keiner'], Z, { fahrt: 'kinderzimmer_n3', tint: '#fff1dc' }, k => { k.weg([.5, .8, 'lin']); const a = vor(k, 2.75, .05, .6), b = vor(k, 3.0, .95, .6); O.lotte(k, { welt: a, dreh: 16, runter: 1, noblink: true, arms: 'behind' }); O.du(k, { welt: b, dreh: -20, emo: 'deadpan', noblink: true, look: [[0, 0, 0], [.7, 0, 0], [.9, -.8, .5]] }); });
   S([6, 'Und'], Kue, { fahrt: 'kueche_n2' }, k => { k.weg([.2, .6, 'lin']); const q = k.w('siehst'), g = k.w('dann') - .1, l = [.9, .5]; O.lotte(k, { welt: l, dreh: 24, runter: 1, noblink: true, arms: 'down' }); O.du(k, { welt: [[0, -1.3, 1.1], [g, -1.3, 1.1], [g + .9, .3, .75, 'io']], blick: [[0, -70], [q, -20]], emo: [[0, 'neutral'], [q, 'curious'], [g + .9, 'calm']], legs: [[0, 'stand'], [g, 'run'], [g + .9, 'stand']], arms: [[0, 'down'], [g, 'run'], [g + .9, { L: [.7, .1, 'palm', 0, 'front', undefined, .3], R: [.1, .9, 'relax'] }]] }); k.sfx('whoosh2', g, .35); });
   // 7-9 Heute Abend vor dem Schrank
   const tiere = (k, o) => O.tiere(k, { lid: .75, ...o }, i => i < 9), sl = { hat: 'zug' };
