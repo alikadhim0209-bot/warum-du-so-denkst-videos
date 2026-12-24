@@ -467,7 +467,7 @@ Acht Teile wie oben, 60 bis 80 Sekunden, jeder Teil einzeln gebaut, geprüft, ge
 
 ## Baustand
 - [x] Drehbuch, Stimmen, sieben Figuren, Requisiten und Orte, Zeitplan (9:32), Spiel und Kamera (213 Einstellungen)
-- [x] Gerendert in drei Teilen (`film/teil-klassentreffen.sh`): Teil 1 hier, Teil 2 auf `claude/langfilm-klassentreffen-orte` (e5583023), Teil 3 auf `claude/langfilm-klassentreffen-ton` (230bb9c0). Bildstand: ef0dda5; danach die Filmbilder 9045 bis 9278 und 12985 bis 13077 aus c93165f neu gerechnet und beim Zusammensetzen eingesetzt (Ordner `neu`)
+- [x] Gerendert in drei Teilen (`film/teil-klassentreffen.sh`): Teil 1 hier, Teil 2 auf `claude/langfilm-klassentreffen-orte` (e5583023), Teil 3 auf `claude/langfilm-klassentreffen-ton` (230bb9c0). Bildstand: ef0dda5; danach die Filmbilder 9045 bis 9278 und 12985 bis 13077 aus c93165f neu gerechnet und beim Zusammensetzen eingesetzt (Ordner `neu`). Am 25.12. ebenso ersetzt: 7955 bis 8105 (Miriams Füße auf der Treppe), 9047 bis 9189 (Hand am Schlüssel, Kellertür, kein sichtbarer Lampenkegel), 10770 bis 10853 (Dennis an der Tür, ohne Kegel und Handschatten)
 - [x] Ton: `film/ton-klassentreffen.py`, fertig gemischt als `klassentreffen-ton.m4a` auf `claude/langfilm-klassentreffen-ton`. 18 neue Geräusche, Namen und Nummern in `KATALOG-klassentreffen.json` im privaten Repo
 - [x] Prüfungen ohne Rendern: Hände und Ellbogen im Körper `film/rumpfpruefe.js`, Kamera zu nah an Figuren `film/kamerapruefe.js`, Sprünge `pruefe.js`
 - [x] Zusammengesetzt mit `film/zusammen-klassentreffen.sh` zu `klassentreffen.mp4`
