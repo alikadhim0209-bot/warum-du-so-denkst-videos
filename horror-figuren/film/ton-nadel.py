@@ -50,7 +50,7 @@ for i, (t, _) in enumerate(S['tritte']['frau']):
     if t < C['ruf'] or C['geht'] <= t < C['uhr'] or C['beide'] <= t < C['blau'] or C['kommt'] <= t: G(t, schritt('schritt_absatz_%d' % (i % 4 + 1), i), .085*(.85 + .3*R.random()), -.05)
 for i, (t, _) in enumerate(S['tritte']['mann']):   # seine Schritte: leiser am Anfang, deutlich sobald der Erzaehler sie nennt
     g = .03 if t < C['geht'] else .045 if t < C['uhr'] else .07 if t < C['hinten'] else .13 if t < C['fall'] else .15; G(t, schritt('schritt_stein_%d' % (i % 4 + 1), i), g*(.88 + .24*R.random()), .28, .30)
-G(.30, K('stoff', 0, .7, aus=.3), .13, .3); G(.62, K('stoff', 1.2, 1.7, aus=.25), .16, .2); G(2.35, K('stoff', 2.0, 2.6, aus=.3), .08)
+G(.30, K('stoff', 0, .7, aus=.3), .13, .3); G(C['rempel'] + .22, K('stoff', 1.2, 1.7, aus=.25), .16, .2); G(C['nah'] + .22, K('stoff', 2.0, 2.6, aus=.3), .10)
 for i, t in enumerate(S['tasten']): G(t, K('lichtschalter_%d' % (2 if i % 2 else 4), 0, .06, lo=900, hi=6000, aus=.03), .05, 0, .02)
 G(S['tasten'][3] + .16, K('freiton_1', .25, .95, lo=300, hi=3400, aus=.1), .05, -.1, .03)
 G(S['LANDE'] - .16, K('nadel_handy_pfuetze', 0, 1.2, aus=.5), .30, .1)
