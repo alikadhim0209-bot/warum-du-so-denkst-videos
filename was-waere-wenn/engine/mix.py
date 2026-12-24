@@ -65,6 +65,12 @@ def ausgleich(x):  # gleiche Spitze klingt nicht gleich laut: auf aehnliche empf
 
 
 ev = list(E['sfx']) + [dict(name='freeze', t=a - .3, vol=.8) for a, b in E['freeze'] if a > .1] + [dict(name='unfreeze', t=b - .245, vol=.6) for a, b in E['freeze'] if b < E['total'] - .5]
+zuletzt = -9; weg = []  # Glockenschlaege, die an einem Schnitt keine 0,6 s nach dem vorigen kommen, entfallen
+for v in sorted((v for v in ev if v['name'] == 'bell' and v['vol']), key=lambda v: v['t']):
+    if v['t'] - zuletzt < .6: weg.append(id(v))
+    else: zuletzt = v['t']
+ev = [v for v in ev if id(v) not in weg]
+if weg: print('doppelte Glockenschlaege entfallen:', len(weg))
 stopps = [v for v in ev if v['name'] == 'stopp']  # k.sfx('stopp', t, 1, { was: 'bell' }) daempft dieses Geraeusch ab t sofort ab
 for v in ev:
     if not v['vol'] or v['name'] == 'stopp': continue
