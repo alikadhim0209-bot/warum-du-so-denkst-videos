@@ -5,7 +5,7 @@ const C = require('../engine/core'), T = require('../engine/thumbkit'), fs = req
 const { W, H, neu, INK, ebene, schrift, pfeil, schreck, tropfen, boden, strahlen, F, ruhe } = T, E = C.loadEpisode('ep03-nein-verboten'), P = require('../engine/props'), R = require('../engine/rig'), O = require('./shots3d/_ob')({ ...C, ...R, P });
 const G = { L: [.98, -.4, 'grip', 0, 'front'], R: [.98, -.4, 'grip', 0, 'front'] };
 const seil = (k, x0, y0, x1, y1, w = 20) => k.draw(c => { for (const [b, f] of [[w + 13, INK], [w, '#ffe9b8']]) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.lineWidth = b; c.lineCap = 'round'; c.strokeStyle = f; c.stroke(); } }, true);
-const ja = (k, x, y, s) => ebene(k, { rand: 12, farbe: '#fff', leuchten: 50 }, () => k.prop('ob_ja', { at: [x, y, s], voll: 1, free: true, schatten: 0 }));
+const ja = (k, x, y, s) => ebene(k, { rand: 12, farbe: '#fff', leuchten: 50 }, () => k.prop('ob_ja', { at: [x, y, s], voll: 1, free: true, schatten: 0, ohneKnoten: 1 }));
 const lotte = (k, x, y, s, o = {}) => { for (const d of [-1, 0, 1]) seil(k, x + d * s * .2, y - s * .5, x + d * 60 + 30, -40, 15); return ebene(k, F, () => k.actor('lotte', { at: [x, y, s], ...ruhe, dreh: -8, arms: G, legs: 'sit', seat: 60, sp: { runter: 1 }, emo: 'worried', ...o })); };
 // Fensterladen mit Augen im Dunkeln
 const laden = (k, x, y, w, h, f, n, g = -1) => k.draw(c => { c.save(); c.translate(x, y); c.fillStyle = '#1b0f3f'; c.strokeStyle = INK; c.lineWidth = 16; c.fillRect(0, 0, w, h); c.strokeRect(0, 0, w, h);
@@ -14,7 +14,7 @@ const laden = (k, x, y, w, h, f, n, g = -1) => k.draw(c => { c.save(); c.transla
 const B = {
   1: { bg: 'obernicken_f_turm', teile: [{ fn: k => { strahlen(k, 960, 560, 'rgba(255,240,120,.26)');
     laden(k, 1560, 330, 250, 520, '#2fa197', 3); ja(k, 960, 1010, 88);
-    seil(k, 172, 1090, 205, -30); ebene(k, F, () => k.actor('du14', { at: [440, 1180, 560], ...ruhe, dreh: 22, legs: 'crouch', emo: 'shocked', arms: { L: [.98, -.4, 'grip', 0, 'front'], R: [.42, .5, 'grip', 0, 'front', undefined, .55] }, look: [.9, .1], front: O.unterm({}) }));
+    ebene(k, F, () => k.actor('du14', { at: [440, 1180, 560], ...ruhe, dreh: 22, legs: 'crouch', emo: 'shocked', arms: { L: O.ARMK.L, R: [.98, -.4, 'grip', 0, 'front'] }, look: [.9, .1], front: O.unterm({}) }));
     lotte(k, 1330, 1010, 520); } }],
     text: x => { schrift(x, [['NEIN', '#fff'], [' VERBOTEN!', '#ffe11f']], 960, 112, 168, { rot: -2, rand: '#d8141f', aussen: '#fff' }); pfeil(x, [1720, 940], [1640, 640], [1450, 610], { w: 30 }); } },
   2: { bg: 'obernicken_a_zoo', bg2: 'obernicken_f_turm', teile: [{ fn: k => { strahlen(k, 480, 560, 'rgba(255,240,120,.24)'); boden(k, 480, 1060, 340);
