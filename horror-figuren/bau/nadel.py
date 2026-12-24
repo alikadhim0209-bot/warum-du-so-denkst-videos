@@ -1,0 +1,169 @@
+"""Figuren fuer den Film "Sechs Minuten". Aufruf: python3 nadel.py [name ...]  ->  web/modelle/nd-<name>.glb
+Baut nur auf alle.py/figur.py auf. Blau gibt es im ganzen Film nur an den Handschuhen (und am Blaulicht)."""
+import sys, os
+from alle import *
+FM = {}
+def fig(fn): FM[fn.__name__] = fn; return fn
+HAND = [x + n for x in ('',) for n in ('Hand',)] + [f'{n}{i}' for n in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb') for i in (1, 2, 3)]
+NITRIL = '#1f8fe8'
+def handschuhe(f, farbe=NITRIL):
+    """Einmalhandschuhe: duenne Huelle ueber der ganzen Hand, Rollrand am Handgelenk"""
+    f.huelle(lambda V: region(f, *HAND, ab=.35), .030, farbe, glatt=0, name='handschuh', kante=1.); t = f.teile['handschuh'][-1]
+    for s in ('Left', 'Right'):
+        h, e = f.g(s + 'Hand'), f.g(s + 'ForeArm'); d = (h - e)/np.linalg.norm(h - e); c = h - d*.10; q = np.cross(d, [0, 0, 1.]); q /= np.linalg.norm(q); r = np.cross(d, q); V = []; T = []; n = 24; P = f.V[region(f, s + 'ForeArm', s + 'Hand', ab=.5)]; u = (P - c) @ d; P = P[abs(u) < .22] - c; rq = np.abs(P @ q).max() + .05; rr = np.abs(P @ r).max() + .05; pr = [(-.42, .99), (-.40, 1.06), (-.34, 1.09), (-.28, 1.05), (.10, 1.0), (.22, .93)]
+        for a_, k in pr:
+            for i in range(n): w = 2*np.pi*i/n; V.append(c + d*a_ + (q*np.cos(w)*rq + r*np.sin(w)*rr)*k)
+        for i in range(len(pr) - 1):
+            for j in range(n): a, b = i*n + j, i*n + (j+1) % n; T += [(a, b, a+n), (b, b+n, a+n), (a, a+n, b), (b, a+n, b+n)]
+        f.an(s + 'ForeArm', (np.array(V), np.array(T), np.tile(hexc(farbe), (len(V), 1))), name='handschuhrand', kante=.8)
+    return f
+def ohrenschuetzer(f, farbe='#1b1c22', polster='#8a2f2c'):
+    K = f.kf; B = [K.p(np.radians(a), np.radians(e), .16) for a, e in [(90, 0), (90, 20), (90, 40), (90, 60), (90, 80)]] + [K.p(np.radians(-90), np.radians(e), .16) for e in (80, 60, 40, 20, 0)]; B = kurve(B, 4) if 0 else B
+    for p, q in zip(B, B[1:]): c = (p + q)/2; d = q - p; f.an('Head', quader(np.linalg.norm(d) + .05, .09, .26, c, farbe, rotz(np.degrees(np.arctan2(d[1], d[0])))), name='kopfhoerer')
+    for sx in (1, -1):
+        f.an('Head', dreh([(0, -.10), (.40, -.10), (.44, -.02), (.42, .06), (0, .06)], 24, p=K.p(np.radians(90*sx), 0, .10), farbe=polster, rot=rotz(-90*sx)), name='kopfhoerer')
+        f.an('Head', dreh([(0, 0), (.34, 0), (.36, .10), (.30, .20), (.12, .23), (0, .23)], 24, p=K.p(np.radians(90*sx), 0, .16), farbe=farbe, rot=rotz(-90*sx)), name='kopfhoerer')
+    return f
+from PIL import Image, ImageDraw, ImageFont
+def schrift(gr):
+    for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
+        if os.path.exists(p): return ImageFont.truetype(p, gr)
+    return ImageFont.load_default(gr)
+def rechtecke(im, gmax=10):
+    """Bild (RGBA) in gleichfarbige Rechtecke zerlegen -> [(x0,y0,x1,y1,farbe)]; Durchsichtiges faellt weg"""
+    A = np.asarray(im.convert('RGBA')).astype(int); h, w = A.shape[:2]; frei = A[..., 3] > 127; R = []
+    for y in range(h):
+        for x in range(w):
+            if not frei[y, x]: continue
+            c = A[y, x, :3]; x1 = x
+            while x1 < w and x1 - x < gmax and frei[y, x1] and (A[y, x1, :3] == c).all(): x1 += 1
+            y1 = y + 1
+            while y1 < h and y1 - y < gmax and frei[y1, x:x1].all() and (A[y1, x:x1, :3] == c).all(): y1 += 1
+            frei[y:y1, x:x1] = False; R.append((x, y, x1, y1, '#%02x%02x%02x' % tuple(c)))
+    return R
+def druck(f, im, lage, W, name='druck'):
+    """Aufdruck: lage(u, v) -> Punkt, u,v in 0..1 (v von oben). W = Gewichtszeile oder Funktion der Punkte"""
+    w, h = im.size; V = []; T = []; C = []
+    for x0, y0, x1, y1, c in rechtecke(im):
+        o = len(V); V += [lage(x/w, y/h) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]; T += [(o, o+2, o+1), (o, o+3, o+2)]; C += [hexc(c)]*4
+    V = np.array(V); f.dazu(name, Teil(V, T, np.array(C), W(V) if callable(W) else np.tile(W, (len(V), 1)), art='tusche', kante=0)); return f
+def flaeche_auf(f, x0, y0, b, h, vorn=True, heben=.05, quelle='kleidung'):
+    """glatte Flaeche auf der Kleidung: liefert z(x, y) als Ausgleichsflaeche 2. Grades"""
+    P = np.vstack([t.V for t in f.teile[quelle]]); m = (abs(P[:, 0] - x0) < b*.6) & (abs(P[:, 1] - y0) < h*.8) & ((P[:, 2] > 0) if vorn else (P[:, 2] < .2)); q = P[m]
+    G = {}
+    for p in q: k = (round(p[0]/.18), round(p[1]/.18)); G[k] = p if k not in G or (p[2] > G[k][2]) == vorn else G[k]
+    q = np.array(list(G.values())); a, c = q[:, 0] - x0, q[:, 1] - y0; A = np.stack([a*0 + 1, a, c, a*a, c*c, a*c], -1); k = np.linalg.lstsq(A, q[:, 2], rcond=None)[0]; r = q[:, 2] - A @ k; e = r.max() if vorn else r.min(); e = np.clip(e, -.12, .12)
+    return lambda x, y: float(np.array([1, x-x0, y-y0, (x-x0)**2, (y-y0)**2, (x-x0)*(y-y0)]) @ k + e*.6 + (heben if vorn else -heben))
+
+def schneide(t, w, c):
+    """Netz an der Linie w = c sauber teilen (w = ein Wert je Punkt). Gibt die neuen Werte zurueck"""
+    V, C, W, N, T, w = list(t.V), list(np.broadcast_to(t.C, (len(t.V), 3))), list(t.W), list(t.N), [], list(w); da = {}
+    def mitte(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in da:
+            u = (c - w[a])/(w[b] - w[a]); da[k] = len(V); V.append(V[a]*(1-u) + V[b]*u); C.append(C[a]*(1-u) + C[b]*u); W.append(W[a]*(1-u) + W[b]*u); N.append(N[a]*(1-u) + N[b]*u); w.append(c)
+        return da[k]
+    for tr in t.T.tolist():
+        s = [w[i] > c for i in tr]
+        if sum(s) in (0, 3) or np.ptp([w[i] for i in tr]) > 20: T.append(tr); continue
+        i = s.index(True) if sum(s) == 1 else s.index(False); a, b, d = tr[i], tr[(i+1) % 3], tr[(i+2) % 3]; p, q = mitte(a, b), mitte(a, d); T += [[a, p, q], [p, b, d], [p, d, q]]
+    t.V, t.C, t.W, t.N, t.T = np.array(V), np.array(C), np.array(W), np.array(N), np.array(T); return np.array(w)
+def band(f, t, w, lo, hi, farbe=None, name='kleidung'):
+    """Streifen lo..hi aus dem Kleidungsstueck t schneiden und einfaerben (farbe None = wegwerfen)"""
+    w = schneide(t, w, lo); w = schneide(t, w, hi); m = w[t.T]; d = (m.min(1) >= lo - 1e-6) & (m.max(1) <= hi + 1e-6); q = t.T[d]; t.T = t.T[~d]
+    if farbe and len(q): u, inv = np.unique(q, return_inverse=True); f.dazu(name, Teil(t.V[u] + t.N[u]*.012, inv.reshape(-1, 3), np.tile(hexc(farbe), (len(u), 1)), t.W[u], N=t.N[u], kante=.7))
+    return w
+def lauf(f, t):
+    """Wert je Punkt: Rumpf = Hoehe, Aermel = 100 + Anteil vom Ellbogen zur Hand (Unterarm)"""
+    kn = {n: i for i, n in enumerate(f.kn)}; w = t.V[:, 1].copy()
+    for s in ('Left', 'Right'):
+        A = t.W[:, [kn['mixamorig:' + s + x] for x in ('Arm', 'ForeArm', 'Hand')]].sum(1) > .5; e, h = f.g(s + 'ForeArm'), f.g(s + 'Hand'); d = h - e; w[A] = 100 + ((t.V[A] - e) @ d)/(d @ d)
+    return w
+def schal(f, farbe, r=.30, R=.62, y=.10):
+    """dicker Schal: zwei verdrehte Wuelste um den Hals, ein Ende haengt vorn"""
+    c = f.g('Neck') + np.array([0, y, .02]); V = []; T = []; C = []; na, ne = 48, 12
+    for k in range(2):
+        o = len(V)
+        for i in range(na + 1):
+            a = 2*np.pi*i/na; q = r*(.92 + .12*np.sin(a*5 + k*2)); m = c + np.array([np.sin(a)*(R + k*.05), k*.30 - .10*np.cos(a) + .06*np.sin(a*2 + k), np.cos(a)*(R*.98 + k*.02)])
+            for j in range(ne): b = 2*np.pi*j/ne; V.append(m + np.array([np.sin(a)*np.cos(b)*q, np.sin(b)*q*.78, np.cos(a)*np.cos(b)*q])); C.append(hexc(farbe)*(1 - .10*(np.sin(a*9 + b*2) > .55)))
+        for i in range(na):
+            for j in range(ne): a, b, d, e = o + i*ne + j, o + i*ne + (j+1) % ne, o + (i+1)*ne + j, o + (i+1)*ne + (j+1) % ne; T += [(a, d, b), (b, d, e)]
+    V = np.array(V); u = f.nur('Spine2')*.65 + f.nur('Neck')*.35; f.dazu('schal', Teil(V, T, np.array(C), np.tile(u, (len(V), 1)), kante=.9)); return f
+def guertel(f, y, farbe, schnalle, h=.30):
+    P = np.vstack([t.V for t in f.teile['kleidung']]); P = P[(abs(P[:, 1] - y) < .25)]; P = P[abs(P[:, 0]) < 1.75]; z0 = (P[:, 2].max() + P[:, 2].min())/2; rx, rz = np.abs(P[:, 0]).max() + .05, np.ptp(P[:, 2])/2 + .05; n = 48; V = []; T = []
+    for r_, yy in ((-.10, -h/2), (.03, -h/2), (.05, -h/2 + .04), (.05, h/2 - .04), (.03, h/2), (-.10, h/2)):
+        for i in range(n): a = 2*np.pi*i/n; e = (np.abs(np.sin(a))**2.6 + np.abs(np.cos(a))**2.6)**(-1/2.6); V.append([np.sin(a)*e*(rx + r_), y + yy, z0 + np.cos(a)*e*(rz + r_)])
+    for i in range(5):
+        for j in range(n): a, b = i*n + j, i*n + (j+1) % n; T += [(a, b, a+n), (b, b+n, a+n)]
+    V = np.array(V); f.an('Hips' if 0 else 'Spine', (V, np.array(T), np.tile(hexc(farbe), (len(V), 1))), name='guertel'); f.an('Spine', quader(.34, h*1.12, .06, [0, y, z0 + rz + .07], schnalle), name='schnalle', kante=.8); return f
+
+def naht(f): return f.teile['kleidung'][-1].V[:, 1].max() - .12
+def jacke(f, farbe, ab):
+    """lange Jacke bis ueber die Huefte, Saum sauber waagerecht, Bund und Reissverschluss"""
+    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.6) & (V[:, 1] > hy - 1.0), ab, farbe, glatt=5, falten=.03); t = f.teile['kleidung'][-1]; w = lauf(f, t)
+    w = band(f, t, w, hy - 9, hy - .62); w = band(f, t, w, hy - .62, hy - .36, dunkler(farbe)); band(f, t, w, 100.90, 100.99, dunkler(farbe))
+    ys = np.linspace(hy - .55, ny - .25, 26); z = np.array([(lambda q: q[:, 2].max() if len(q) else np.nan)(t.V[(abs(t.V[:, 1] - y) < .28) & (abs(t.V[:, 0]) < .4)]) for y in ys]); g_ = ~np.isnan(z); z = np.interp(ys, ys[g_], z[g_]) + .03; V = []; T = []; W = []
+    for y, zz in zip(ys, z):
+        u = np.clip((y - hy)/2, 0, 1)
+        for x in (-.03, .03): V.append((x, y, zz)); W.append(f.nur('Hips')*(1-u) + f.nur('Spine1')*u)
+    for i in range(25): a = 2*i; T += [(a, a+1, a+2), (a+1, a+3, a+2)]
+    f.dazu('leiste', Teil(np.array(V), T, hexc('#0b090c'), np.array(W), art='tusche', kante=0)); return t
+def dunkler(h, d=.72): return '#' + ''.join('%02x' % int(int(h[i:i+2], 16)*d) for i in (1, 3, 5))
+
+@fig
+def frau():       # Anfang dreissig, dunkelbraune schulterlange Haare, weinroter Mantel, heller Schal, dunkle Jeans, Stiefeletten
+    f = Figur(dict(name='Die Frau', makro=dict(gender=0, age=.46, muscle=.42, weight=.40, height=.52), form={**GROSS, 'head/head-oval': .8, 'nose/nose-point-up': .4, 'nose/nose-scale-horiz-decr': .4, 'chin/chin-width-decr': .4, 'mouth/mouth-lowerlip-volume-incr': .6, 'mouth/mouth-upperlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .6}, strecken=dict(Neck=1.15), farben=dict(haut='#e9c6ae', lippe='#b4545a', wange='#dc8f80', ringstark=.35, ring='#94646c', nagel='#8e2f3c')))
+    f.striche_gesicht(ringe=1, wimpern=4, form='normal', brauen=.055, braue='#33201a').augen(rp=.13, ri=.41, iris='#5b7a46').mund(zahn='#f6f1e6')
+    f.haar(dict(pony=26, seite=-24, hinten=-44, langvorn=1.25, lang=1.0, farbe='#3a2219', breite=18, wild=.8, dicke=.13, bausch=.35, scheitel=22, stirn=40))
+    f.kleid('toigo_wool_pants', ['#2a2c36']).kleid('toigo_ankle_boots_female', ['#3b2219'])
+    mantel(f, '#8c2231', .19, 5.2, .22); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*.14; guertel(f, naht(f), '#3b2219', '#c9a550'); return schal(f, '#e6dcc4')
+
+@fig
+def mann():       # der Verfolger: gross, dunkle Kapuzenjacke, schwarzes Tuch vor Mund und Nase, blaue Handschuhe
+    f = Figur(dict(name='Der Mann', makro=dict(gender=1, age=.60, muscle=.62, weight=.42, height=.68), form={**GROSS, 'lr:eyes/eye-scale-incr': .9, 'head/head-rectangular': .8, 'nose/nose-hump-incr': .6}, farben=dict(haut='#a99a8e', ringstark=1.2, ring='#2c2630', nagel=None)))
+    f.striche_gesicht(form='boese', falten=1, ringe=3, brauen=.08, braue='#0d0b0c').augen(rp=.09, ri=.30, iris='#6d7a72').mund()
+    f.haar(dict(pony=34, seite=0, hinten=-26, farbe='#141114', dicke=.05, wild=.3, reihen=2, breite=12)); maske(f, '#17171b')
+    f.kleid('toigo_wool_pants', ['#1d1e23']).kleid('culturalibre_male_boots' if 0 else 'toigo_ankle_boots_male', ['#0d0d10'])
+    jacke(f, '#2c2e35', .32); schal(f, '#1b1c21', .34, .66, -.12); kapuze(f, '#2c2e35', '#17181d'); return handschuhe(f)
+
+@fig
+def sani():       # der falsche Sanitaeter: Mitte vierzig, freundlich, kurzer dunkler Bart, rote Einsatzjacke mit Leuchtstreifen, blaue Handschuhe
+    f = Figur(dict(name='Der Sanitäter', makro=dict(gender=1, age=.60, muscle=.55, weight=.55, height=.60), form={**GROSS, 'head/head-round': .5, 'nose/nose-volume-incr': .4, 'mouth/mouth-scale-horiz-incr': .9, 'lr:cheek/cheek-volume-incr': .5, 'lr:cheek/cheek-bones-incr': .5}, farben=dict(haut='#dcae90', lippe='#a8655a', wange='#cf8069', ringstark=.35, ring='#8a5f58', nagel=None), mimikstaerke=dict(grinsen=1.2)))
+    f.striche_gesicht(ringe=1, falten=1, brauen=.08, braue='#3a261b').augen(rp=.12, ri=.37, iris='#6a4a2c').mund(zahn='#f6f2e6', gross=1.15); bart(f, '#4a3226')
+    f.haar(dict(pony=34, seite=2, hinten=-26, farbe='#3a261b', dicke=.09, wild=.5, reihen=2, stirn=44, breite=14, scheitel=26))
+    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; b = f.V[:, 1].min(); f.kleid('cortu_cargo_pants', ['#8e1f22']).kleid('toigo_ankle_boots_male', ['#111217'])
+    t = jacke(f, '#c42a2a', .36); w = lauf(f, t)
+    for lo, hi in ((hy + .45, hy + .72), (ny - 1.95, ny - 1.68), (100.42, 100.56)): w = band(f, t, w, lo, hi, '#e9eef0')
+    kragenring(f, '#2a2b33', .34, 0, .56, .80); f.teile['probe'] = [Teil(t.V, t.T, t.C, t.W)]
+    im = Image.new('RGBA', (190, 30), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.fontmode = '1'; s_ = schrift(26); d.text((95 - d.textlength('RETTUNG', font=s_)/2, 0), 'RETTUNG', font=s_, fill='#f4f6f7'); x1, y1, b1, h1 = .72, ny - 1.36, .92, .15; z = flaeche_auf(f, x1, y1, b1, .3, True, .05, 'probe'); druck(f, im, lambda u, v: (x1 + (u - .5)*b1, y1 + (.5 - v)*h1, z(x1 + (u - .5)*b1, y1 + (.5 - v)*h1)), f.nur('Spine2'), 'aufdruck')
+    del f.teile['probe']; return handschuhe(f)
+
+@fig
+def kioskmann():  # Verkaeufer: Ende fuenfzig, rundlich, Halbglatze, olivgruene Strickweste, grosse Kopfhoerer
+    f = Figur(dict(name='Der Verkäufer', makro=dict(gender=1, age=.72, muscle=.4, weight=.78, height=.40), form={**GROSS, 'head/head-round': .9, 'nose/nose-volume-incr': .8, 'neck/neck-double-incr': .6}, farben=dict(haut='#cf9f82', lippe='#995e50', wange='#c07560', ringstark=.6, ring='#7a5650')))
+    f.striche_gesicht(ringe=2, falten=2, brauen=.09, braue='#6e6962').augen(rp=.12, ri=.35, iris='#4a3a2a').mund(); f.haar(dict(pony=40, seite=2, hinten=-30, farbe='#6e6962', dicke=.06, wild=.6, reihen=2, stirn=50, breite=12))
+    f.kleid('toigo_wool_pants', ['#4a4038']).kleid('shoes03', ['#1b1714']).kleid('toigo_fisherman_sweater', ['#5f6b38'], lift=.10, falten=.04); return ohrenschuetzer(f)
+
+@fig
+def pass1():      # Passant: Mann im grauen Mantel
+    f = Figur(dict(name='Passant 1', makro=dict(gender=1, age=.66, muscle=.45, weight=.5, height=.6), form={**GROSS, 'head/head-square': .6}, farben=dict(haut='#d8b096', lippe='#9d665a', ringstark=.5)))
+    f.striche_gesicht(ringe=2, falten=1, brauen=.07, braue='#5a5048').augen(rp=.12, ri=.35, iris='#4d5b46').mund(); f.haar(dict(pony=36, seite=0, hinten=-26, farbe='#7d766c', dicke=.07, wild=.4, reihen=2, breite=13)); f.kleid('toigo_wool_pants', ['#2f2c2a']).kleid('shoes03', ['#141216']); return mantel(f, '#75706a', .18, 4.8, .12)
+@fig
+def pass2():      # Passantin: gruener Regenmantel
+    f = Figur(dict(name='Passantin 2', makro=dict(gender=0, age=.62, muscle=.4, weight=.55, height=.42), form={**GROSS, 'head/head-round': .6}, farben=dict(haut='#8d6146', lippe='#7a413c', ringstark=.4, ring='#5a3a30')))
+    f.striche_gesicht(ringe=1, wimpern=3, brauen=.05, braue='#17110f').augen(rp=.13, ri=.38, iris='#3a2214').mund(); f.haar(dict(pony=30, seite=-10, hinten=-34, langvorn=.4, lang=.3, farbe='#1b1413', wild=1.4, dicke=.16, breite=18, bausch=.6)); f.kleid('toigo_wool_pants', ['#3b3440']).kleid('toigo_ankle_boots_female', ['#1f1a18']); return mantel(f, '#3f7a52', .19, 4.4, .20)
+@fig
+def pass3():      # Passant: junger Mann, senfgelber Pulli, dunkle Weste
+    f = Figur(dict(name='Passant 3', makro=dict(gender=1, age=.46, muscle=.5, weight=.35, height=.55), form={**GROSS, 'head/head-oval': .6}, farben=dict(haut='#e6c4ab', lippe='#b06a5e', ringstark=.4)))
+    f.striche_gesicht(ringe=1, brauen=.06, braue='#6b4424').augen(rp=.12, ri=.38, iris='#6b4a2c').mund(); f.haar(dict(pony=22, seite=-8, hinten=-34, farbe='#8a5a30', wild=.9, dicke=.1, breite=16)); f.kleid('toigo_wool_pants', ['#33302e']).kleid('shoes05', ['#d6d2c8', '#8a4a3a']); return f.kleid('toigo_fisherman_sweater', ['#b98f2c'], lift=.12, falten=.05)
+
+def baum(n): p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web', 'modelle', f'nd-{n}.glb'); FM[n]().fertig(p); return n, os.path.getsize(p)//1024
+if __name__ == '__main__':
+    from concurrent.futures import ProcessPoolExecutor
+    L = sys.argv[1:] or list(FM)
+    with ProcessPoolExecutor(4) as ex:
+        for n, q in [(n, ex.submit(baum, n)) for n in L]:
+            try: print(*q.result(), 'KB', flush=True)
+            except Exception as e:
+                import traceback; print('FEHLER', n, ''.join(traceback.format_exception(e))[-1500:])
