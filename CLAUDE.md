@@ -61,7 +61,9 @@ Außerdem:
 
 ## Thumbnails (Pflicht bei jedem langen Video, immer im Stil von Alis eigenen Thumbnails)
 - Vorbild: Lars Mittank, Hinterkaifeck, Alcatraz, D. B. Cooper, Der Jäger. Baukasten: `/home/user/doku/thumb/` (`liste.mjs` = Texte und Bilder, `node bau.mjs <name>`), 1280×720.
-- Aufbau: dunkle, bläuliche Szene. Rotes Pinselfeld mit dem Fall-Namen, große weiße Schrift, gelbes Pinselfeld mit schwarzer Schrift. Roter Pfeil mit weißem Rand, roter Kreis um das Rätsel, echtes Foto mit rauem Rand und Büroklammer.
+- **Nur echte Fotos und Dokumente** (Vorgabe von Ali): keine KI-Bilder und keine 3D-Szenen im Thumbnail, auch nicht als Hintergrund. Symbolbilder oder Fotos von einem anderen Zeitpunkt klein beschriften, Fotograf in die Beschreibung.
+- Gelb immer hell (`#fff75a`).
+- Aufbau: echtes Foto als dunkler, bläulicher Hintergrund. Rotes Pinselfeld mit dem Fall-Namen, große weiße Schrift, gelbes Pinselfeld mit schwarzer Schrift. Roter Pfeil mit weißem Rand, roter Kreis um das Rätsel, echtes Foto mit rauem Rand und Büroklammer.
 - Höchstens etwa 8 Wörter, ohne Fehler, nur was der Film belegt. Schrift nie über Gesichtern.
 - Echte Personen nur auf echten Fotos, nie ein erfundenes Gesicht als echt zeigen. Bei Krieg und Opfern ruhig: kein Blut, keine Gewalt.
 - Bei Metricool ins Feld `videoThumbnailUrl` und Ali das Bild schicken.
