@@ -36,7 +36,7 @@ module.exports = (S, T) => {
   Z([6, 'Bis'], 'linde_n_weit', k => { schein(k, 32.6, -3.4); A(k, 'mattir', [32.6, -3.4, .14], 180, { nah: blatt(), arms: { L: GR, R: GR } }); for (const t of [.2, 1.2]) k.sfx('tick', t, .5); }, { cam: [[0, 960, 540, 1.08], [2.1, 940, 520, 1.16, 'lin']] });
   Z([6, 'Und'], 'flur_a_schloss', k => { H.klack(k, 99, { zittert: 1, ton: 0, wackel: 0 }); k.sfx('tick', .3, .7); k.sfx('tick', 1.1, .7); });
   // 7 Schwelle, Mama
-  Z(7, 'linde_n_tuer', k => { du(k, [-.18, -.64, .3], -60, { schlag: .15 }); }, { weg: 1, scharf: [3.4, 5], cam: [[0, 975, 905, 2.5], [2.2, 980, 908, 2.62, 'lin']] });
+  Z(7, 'linde_n_tuer', k => { du(k, [-.18, -.64, .3], -60, { schlag: 0 }); }, { fahrt: 'e6c_linde_n_fuss', weg: .5, cam: [[0, 960, 560, 1.02], [2.2, 960, 580, 1.09, 'lin']] });
   const MB = Object.assign({}, BUILDS[H.C.mama.build || 'teen'], H.C.mama.dims || {});
   const mama = (k, u = 0, o = {}) => { paare(k); return A(k, 'mama', 'stufe1', 205, { noblink: true, look: [-.3, 0], sp: { dims: { ...(H.C.mama.dims || {}), th: MB.th * (1 + .085 * u), tw: MB.tw * (1 + .03 * u) } }, dy: 16, arms: { L: [.18 + .05 * u, .93 - .05 * u, 'relax'], R: [.42, .4, 'relax', 0, 'front', undefined, .3] }, ...o }); };
   Z([7, '=Auf'], 'flur_a_treppe', k => { mama(k, k.kf([[0, 0], [.7, 0], [1.35, 1], [1.75, 1], [2.3, .25]]), { pitch: [[0, .1], [.7, .1], [1.35, -.12], [2.2, .05]] }); }, { cam: [[0, 960, 508, .97], [2.3, 955, 508, .985, 'lin']] });
@@ -49,5 +49,5 @@ module.exports = (S, T) => {
   // 10 Luecke
   const platt = k => k.draw(c => { const q = [[-.3, 2.7], [.5, 2.55], [1.5, 2.75], [1.6, 3.7], [.6, 3.85], [-.35, 3.6]].map(([x, y]) => k.p3(x, y, .01)); c.beginPath(); q.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.fillStyle = '#6f6492'; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(42,20,104,.7)'; c.stroke(); }); // Frau Beckers Decke, plattgedrueckt
   Z(10, 'linde_l_tot', k => { platt(k); du(k, [-.75, -1.35, 0], [[0, -40], [.35, -40], [1.0, 60]]); k.sfx('wind', 0, .3); }, { mood: 'keine' });
-  Z([10, 'Fußmatte'], 'linde_l_matte', k => { du(k, [.05, -1.3, 0], -90, { arms: { L: [.15, .5, 'relax'], R: [.15, .5, 'relax'] } }); }, { fahrt: 'e6c_linde_l_fersen', weg: 1, cam: [[0, 1070, 794, 1.6], [1.6, 1066, 796, 1.66, 'lin']] });
+  Z([10, 'Fußmatte'], 'linde_l_matte', k => { du(k, [.05, -1.3, 0], -90, { schlag: .2, arms: { L: [.15, .5, 'relax'], R: [.15, .5, 'relax'] } }); }, { fahrt: 'e6c_linde_l_fersennah', weg: .5, cam: [[0, 960, 540, 1.01], [1.6, 960, 545, 1.05, 'lin']] });
 };
