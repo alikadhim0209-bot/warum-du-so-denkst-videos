@@ -1,6 +1,6 @@
 # Fertige Drehbücher (5 Kurzfilme)
 
-Die Stimmen dazu sind schon aufgenommen: `film/stimme/<name>-<figur>.mp3`, Wort-Zeiten in der `.json` daneben. **Keine neuen Stimmen erzeugen, Wortlaut nicht ändern.** Jede Figur spricht ihre Zeilen in dieser Reihenfolge in einer Aufnahme, mit Pausen dazwischen: an den Wort-Zeiten schneiden. *Kursiv* = Bild oder Geräusch, [eckig] = Regie (wird nicht gesprochen).
+Die Stimmen dazu sind schon aufgenommen (am 24.12. neu, mit natürlicheren Stimmen): `film/stimme/<name>-<figur>.mp3`, Wort-Zeiten in der `.json` daneben. **Keine neuen Stimmen erzeugen, Wortlaut nicht ändern.** Jede Figur spricht ihre Zeilen in dieser Reihenfolge in einer Aufnahme, mit Pausen dazwischen: an den Wort-Zeiten schneiden. *Kursiv* = Bild oder Geräusch, [eckig] = Regie (wird nicht gesprochen).
 
 ## Drei Personen (`fahrstuhl`)
 
