@@ -785,9 +785,12 @@ if '--fahrt' in sys.argv:
         g = dict(globals())
         g.update(sys._getframe(1).f_globals)
         g.update(ANSICHT=view, ANKER=anchors, fahrt=fahrt, gegenwand=gegenwand)
-        exec(compile(open(p).read(), p, 'exec'), g)
+        if os.path.exists(p):
+            exec(compile(open(p).read(), p, 'exec'), g)
         import glob
-        for q in sorted(glob.glob(os.path.join(ROOT, 'sets', 'fahrten', name + '_e2b_*.py'))):      # Folge 2, Teil B: je Kapitel eine eigene Datei
+        FD = os.path.join(ROOT, 'sets', 'fahrten')
+        # Fahrten einzelner Teile: <kulisse>_e2b_*.py (je Kapitel) und e2c_<kulisse>.py (Folge+Teil im Namen)
+        for q in sorted(glob.glob(os.path.join(FD, name + '_e2b_*.py'))) + sorted(glob.glob(os.path.join(FD, 'e[0-9][a-z]_' + name + '.py'))):
             exec(compile(open(q).read(), q, 'exec'), g)
         if '--view' in sys.argv:
             sys.stdout.flush()
