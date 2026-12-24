@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Pruefseite: window.zeig(ort, kamera | 'name', { tu:'JS mit w', t, figuren:[[name,{ort,schau}]], w, h, mess }) . Aufruf ueber film/ort-fenster.js
+import * as M from '/maschine.js'; import { baueFenster } from '/orte-fenster.js'; const { THREE } = M, F = {}, WE = {}; let ma, gr = '';
+window.zeig = async (ort, cam, o = {}) => { const W = o.w || 540, H = o.h || 960; ma ||= new M.Maschine(document.getElementById('c'), { w: W, h: H, erhalten: true }); if (gr !== W + 'x' + H) ma.groesse(W, H); gr = W + 'x' + H;
+  let bau = performance.now(); const neu = !WE[ort]; const w = WE[ort] ||= await baueFenster(ort, o.bau); bau = performance.now() - bau; if (o.tu) await new Function('w', 'THREE', 'return (async()=>{' + o.tu + '})()')(w, THREE);
+  for (const k in F) F[k].obj.removeFromParent(); for (const [n, q] of o.figuren || []) { const f = F[n] ||= await M.ladeFigur('/modelle/' + n + '.glb'); (q.in ? w.teile[q.in] : w.s).add(f.obj); f.obj.position.set(...q.ort); f.obj.rotation.y = q.schau || 0; f.pose({ LeftArm: [0, 0, -68], RightArm: [0, 0, 68], ...(q.pose || {}) }); }
+  const c = typeof cam === 'string' ? w.kameras[cam] : cam, k = new THREE.PerspectiveCamera(c.fov, W / H, c.near || .05, c.far || 260); k.position.set(...c.p); k.lookAt(...c.z); if (c.roll) k.rotateZ(c.roll); w.auge?.(c.p); w.zeit(o.t || 0); ma.look({ kontrast: 1.04, vig: .72, linie: 2.7, ...(o.look || {}) });
+  const gl = ma.r.getContext(), px = new Uint8Array(4), mal = () => { const a = performance.now(); ma.zeichne(w.s, k, o.t || 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return Math.round(performance.now() - a); }; ma.r.info.autoReset = false; ma.r.info.reset(); const ms = [mal()], rufe = ma.r.info.render.calls, dreiecke = ma.r.info.render.triangles; if (o.mess) ms.push(mal(), mal());
+  return { bau: neu ? Math.round(bau) : 0, ms, rufe, dreiecke }; };
+window.namen = async (ort, bau) => Object.keys((WE[ort] ||= await baueFenster(ort, bau)).kameras);
+window.bereit = true;
+</script>
