@@ -7,7 +7,7 @@ module.exports = (S, L) => {
   S(1, K, { fahrt: 'obernicken_a_turm' }, k => {
     k.trans('fade', .25); k.mood('schleich'); k.weg([0, .5, 'lin']); O.glocke(k);
     O.leute(k, 9, [-6, 7, 1.5, 6.8], (i, x, y) => i % 2 ? { blick: i % 4 === 1 ? 10 : 170, legs: 'walk', arms: 'walk', welt: [[0, x, y], [k.d, x + (i % 4 === 1 ? 1.8 : -1.8), y, 'lin']] } : { blick: -60, arms: 'hips' }, 2);
-    const a = vor(k, 5.0, -.75, .2), b = vor(k, 5.0, .45, .2), n = k.w('niemand'); O.fig(k, 'filz', { welt: a, zu: b, arms: [[0, 'down'], [.2, 'palm']], emo: 'curious' }); O.fig(k, 'baecker', { welt: b, zu: a, emo: 'smile', pitch: [[n, 0], [n + .2, .5], [n + .4, 0], [n + .6, .5], [n + .8, 0]] });
+    const a = vor(k, 5.0, -.75, .2), b = vor(k, 5.0, .45, .2), n = k.w('niemand'); O.fig(k, 'filz', { welt: a, zu: b, arms: [[0, 'down'], [.2, O.BITTE]], emo: 'curious' }); O.fig(k, 'baecker', { welt: b, zu: a, emo: 'smile', pitch: [[n, 0], [n + .2, .5], [n + .4, 0], [n + .6, .5], [n + .8, 0]] });
     k.sfx('chirp', .2, .3);
   });
   // 2 Deshalb das Krokodil

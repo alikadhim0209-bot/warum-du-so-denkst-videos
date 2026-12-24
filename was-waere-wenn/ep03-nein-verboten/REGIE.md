@@ -13,6 +13,8 @@ Vom Originalkanal nur die Machart, nie Figuren, Saetze, Gags, Logo.
 **Aufstellen – immer relativ zur Kamera:** `O.vor(k, abstand, rechts, u)` gibt den Bodenpunkt `abstand` Meter vor der Kamera und `rechts` Meter seitlich (u = Weganteil, zu dem es gilt). Person 1,7 m: 2,0–2,3 = nah (Kopf fuellt halbe Bildhoehe), 2,8–3,2 = halbnah (zwei Personen: rechts ±.65), 4–5 = ganz, 6+ = Totale. Der Kopf ist fast halb so hoch wie der Koerper. Fuer Lotte (1,16 m) tiefe Kameras (z .9–1.0). Schulterblick: vordere Figur 1,7 / -.95, hintere 2,4 / .4.
 Drehung: `dreh` 0 = zur Kamera, 90 = nach rechts; oder `zu: <Bodenpunkt>` des Gegenuebers.
 
+`arms: 'palm'` verdeckt im Profil das eigene Gesicht -> `O.BITTE` nehmen.
+
 **Pruefen**
 - `V2=1 node engine/cli.js info ep03-nein-verboten <kapitel>` Zeilen mit Wortzeiten; `… check …` Fehlertest
 - `bash <scratch>/gitter.sh <kapitel> <scratch>/x.jpg 5` = ein Bild je Shot als Gitter aus groben Stuetzbildern (1–2 s) -> mit Read ansehen. Mit `--shots 3-6` einzelne.
