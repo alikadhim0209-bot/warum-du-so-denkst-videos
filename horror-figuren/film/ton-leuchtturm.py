@@ -137,7 +137,7 @@ def herz(h0, h1, g0, g1, s0, s1):
         u = (t - h0)/(h1 - h0); y = zeit(.22); x = rand(np.sin(2*np.pi*(52*y + 1.2*(1 - np.exp(-y*30))))*np.exp(-y*17)); [leg(fx, t + o, x, g*(g0 + (g1 - g0)*u)) for o, g in ((0, 1), (.19, .7))]; t += s0 + (s1 - s0)*u
 herz(a('WARTEN', 1.5), a('ATMET'), .10, .26, 1.05, .8); herz(a('SPUREN', 1), a('ENDE5'), .12, .24, 1, .8); herz(a('STILL9'), a('SIEHT9', 1), .22, .16, .85, 1.1); herz(a('SEITE10', .5), a('AUS'), .12, .32, 1, .62)
 # ---- Mischung
-d2 = (duck*stufen([(0, 1), (a('WEICHT', 2.0), .55), (e('S1', .1), 1)], .3))[:, None]; rest = mus*d2 + raum*(.42 + .58*d2) + fx*(.5 + .5*d2)
+d2 = (duck*stufen([(0, 1), (a('WEICHT', 2.0), .3), (e('S1', .1), 1)], .3))[:, None]; rest = mus*d2 + raum*(.42 + .58*d2) + fx*(.5 + .5*d2)
 i = int(a('AUS')*SR); rest[i:] *= kurve([(0, 1), (a('AUS'), 1), (a('AUS', 2.6), 0), (D, 0)], .1)[i:, None]
 m = filt(st*1.0 + rest, 28); m = np.tanh(m*1.4)/1.4; sf.write(B + '/roh.wav', (m/max(1, np.abs(m).max())).astype('f4'), SR, subtype='FLOAT')
 print('Spitze %.2f, Rest %.1f dB' % (np.abs(m).max(), q(rest))); print('Sekunden-Pegel je Ort:', {o: round(np.median([q(raum[int(t*SR):int((t + 1)*SR)]) for t in np.arange(1, D - 8) if ort(t) == o]), 1) for o in RAUM})
