@@ -1,6 +1,6 @@
 // Kapitel 19 schwan (Teil D): Nummer sieben, das leere Schild, der leere Platz, Defekt, das Loch.
 // Fahrten: sets/fahrten/e2d_see_db.py (db1-db19). DU ist lautlos: nur Umgebung klingt. Hals steht aussen im Bild immer rechts.
-const DU = 'du13', IRMI = 'irmimantel', QUAST = 'quastangel', PELIN = 'pelin', MAMA = 'mamabus';
+const DU = 'du13';
 module.exports = (S, R) => {
   const { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK } = R;
   const See = require('../e2d_see')(R), WZ = See.WZ, sin = Math.sin, V = 'e2d_see_', im = See.im;
@@ -19,15 +19,28 @@ module.exports = (S, R) => {
     tube(c, [38, -218], [96, -300], [H[0] - 6 * q, H[1] + 8], 24, '#dfe6ee'); c.save(); c.translate(H[0], H[1]); line(c, [[-16 * b, -6], [-74 * b, 12]], 9);
     shape(c, poly([[18 * b, -8], [104 * b, 10], [18 * b, 14]]), '#e8a93c', { lw: 7, sh: false }); shape(c, ell(0, 0, 26, 22), '#f2f5f8', { lw: 8, sh: false }); line(c, [[-24 * b, -14], [14 * b, -14]], 8);
     for (const d of Math.abs(q) < .5 ? [-1, 1] : [0]) { c.fillStyle = col(INK); c.beginPath(); c.arc(10 * b + d * 9, -1, 4.5, 0, 7); c.fill(); } c.restore(); });
-  // Kleine Quelle im Loch: h = Hoehe 0..1
-  P.reg('e2d_db_quell', (c, o, t) => { const h = (o.h || 0) * (1 + sin(t * 7) * .1); if (h < .03) return; c.save(); c.globalAlpha = .9; const H = 130 * h, w = 16 + 8 * h;
-    shape(c, smooth([[-w * 1.7, 4], [-w * .8, -H * .5], [-w * 1.1, -H * .92], [0, -H - 8 + sin(t * 11) * 5], [w * 1.1, -H * .9], [w * .8, -H * .5], [w * 1.7, 4]]), '#9fe0ef', { lw: 7, shW: 9 }); c.restore();
-    for (let i = 0; i < 9; i++) { const u = (t * 1.7 + rnd(i + 11)) % 1, s = i % 2 ? 1 : -1, x = s * (8 + u * (26 + rnd(i) * 44)), y = -H * (1 - u * u) - (30 + 60 * rnd(i + 5)) * (.4 + h) * 4 * u * (1 - u); shape(c, ell(x, y, 7, 9), '#c8f1fa', { lw: 5, sh: false }); } });
+  // Sprudel im Loch: h = Staerke 0..1; teil 'hinten' (hinter dem Bein) oder 'vorn'. Zungen, die nach aussen kippen, Schaum am Fuss, Tropfen
+  P.reg('e2d_db_quell', (c, o, t) => { const h = clamp(o.h || 0); if (h < .03) return; const vorn = o.teil === 'vorn', B = 46 + 26 * h;
+    for (const [x, w, g, i] of vorn ? [[-34, -62, .5, 1], [30, 58, .58, 2]] : [[-30, -84, .85, 3], [34, 92, .9, 4], [-12, -30, 1.15, 5], [16, 34, 1.05, 6]]) {
+      const H = (34 + 150 * h) * g * (1 + sin(t * 9 + i * 2.1) * .16), W = w * (.6 + .5 * h) * (1 + sin(t * 6 + i) * .08), q = Math.sign(w), d = 9 + 9 * h;
+      shape(c, smooth([[x - d * 1.3, 8], [x + W * .22 - q * d * .7, -H * .55], [x + W * .6, -H * .98], [x + W * 1.02, -H * .82], [x + W * 1.12, -H * .58], [x + W * .8, -H * .7], [x + W * .5 + q * d * .4, -H * .42], [x + d * 1.3, 8]]), '#a5e3f2', { lw: 7, shW: 8 });
+      line(c, [[x, -H * .12], [x + W * .3, -H * .6], [x + W * .62, -H * .84]], 5, '#f4fdff'); }
+    const F = Array.from({ length: 7 }, (_, i) => { const a = (vorn ? 0 : Math.PI) + (i + .5) / 7 * Math.PI, r = (8 + 7 * rnd(i + 3)) * (.7 + .5 * h) * (1 + sin(t * 8 + i * 1.9) * .18); return [Math.cos(a) * B * 1.15, sin(a) * B * .42 + 12, r]; });
+    for (const [f, e] of [[INK, 4], ['#f4fdff', 0]]) { c.fillStyle = col(f); for (const [x, y, r] of F) { c.beginPath(); c.arc(x, y, r + e, 0, 7); c.fill(); } }
+    for (let i = 0; i < 5; i++) { const u = (t * 1.5 + rnd(i + (vorn ? 11 : 31))) % 1, q = i % 2 ? 1 : -1, x = q * (30 + u * (40 + rnd(i) * 70) * (.6 + h)), y = -(40 + 150 * h) * 3.4 * u * (1 - u) * (.6 + .5 * rnd(i + 5)) + 10 * u, r = 8 * (1 - u * .4); shape(c, ell(x, y, r * 1.2, r * 1.5), '#d8f5fc', { lw: 3, sh: false }); } });
+  const sprudel = (k, h, teil) => { const q = k.p3(...im('m1', [-.12, .35, .06])), c = k.ctx; c.save(); c.translate(q.x, q.y); c.scale(q.ppm / 400, q.ppm / 400); P.draw(c, 'e2d_db_quell', { h, teil }, k.t); c.restore(); };
   // Schuh und Hosenbein stecken im Loch: vom Knie bis zur Bohle (in der Welt gerechnet). ruck = m
   const bein = (k, a0, ruck = 0) => { const sp = k.E.cast[DU], a = im('m1', [-.38, .42, .46 + ruck]), b = im('m1', [-.13, .35, .05]), A = k.p3(...a), B = k.p3(...b), f = B.ppm / 400, c = k.ctx, u = p => [(p.x - B.x) / f, (p.y - B.y) / f], q = u(A), h = u(k.p3(...im('m1', [-.70, .46, .43])));
     const zacken = L => { for (const [x, y, w] of L) { c.save(); c.translate(x, y); c.rotate(w * Math.PI / 180); shape(c, poly([[-15, 8], [0, -30], [15, 8]]), '#a98a5c', { lw: 6, sh: false }); c.restore(); } };
     c.save(); c.translate(B.x, B.y); c.scale(f, f);
     zacken([[-44, -8, -24], [-14, -20, -8], [22, -20, 10], [48, -8, 22]]); tube(c, h, q, [0, 10], 62, sp.pants || '#3b3f63'); zacken([[-52, 14, -30], [-28, 26, 12], [8, 30, -8], [40, 20, 24]]); c.restore(); };
+  // Freies Bein in der Welt gerechnet: Huefte -> Knie -> Schuh. F = Sohle unterm Ballen, w = Neigung des Schuhs (Grad)
+  const beinFrei = (k, v, H, K, F, w = 0) => { const sp = k.E.cast[DU], A = k.p3(...im(v, H)), Q = k.p3(...im(v, K)), Z = k.p3(...im(v, F)), f = Z.ppm / 400, c = k.ctx, g = w * Math.PI / 180, u = p => [(p.x - Z.x) / f, (p.y - Z.y) / f], an = [-34 * Math.cos(g) + 44 * sin(g), -34 * sin(g) - 44 * Math.cos(g)];
+    c.save(); c.translate(Z.x, Z.y); c.scale(f, f); tube(c, u(A), u(Q), an, 60, sp.pants || '#3b3f63'); c.rotate(g); c.translate(-34, -16);
+    shape(c, q => { q.moveTo(-30, -34); q.lineTo(24, -34); q.quadraticCurveTo(38, -18, 66, -12); q.quadraticCurveTo(78, -4, 74, 8); q.lineTo(-32, 8); q.closePath(); }, sp.shoes || '#ff7a3c', { shW: 16, lw: 8 }); shape(c, rr(-36, 2, 114, 14, 7), sp.sole || '#ffffff', { lw: 7, sh: false }); c.restore(); };
+  // Figur ohne ihre eigenen Beine: erst messen, dann beine() malen, dann Rumpf, Arme und Haende darueber
+  const ohneBeine = (k, zeichne, beine) => { const c = k.ctx; c.save(); c.beginPath(); c.rect(-9, -9, 1, 1); c.clip(); const a = zeichne(); c.restore(); beine(a); const h = a.hip, m = a.ppm; c.save(); c.beginPath(); c.rect(h[0] - 1.6 * m, h[1] - 2.5 * m, 3.2 * m, 2.5 * m + .04 * m);
+    for (const p of [a.handL, a.handR]) { const y = p[1] + .06 * m; c.moveTo(p[0] + .19 * m, y); c.arc(p[0], y, .19 * m, 0, 7); } c.clip(); zeichne(); c.restore(); return a; };
   // Ring auf dem Wasser als ein Zug (fuer Nahaufnahmen)
   const ring = (k, u, l, r0, r1, n = 3) => k.draw(c => { for (let i = 0; i < n; i++) { const q = (k.t * .75 + i / n) % 1, r = r0 + (r1 - r0) * q; c.globalAlpha = .6 * (1 - q) * Math.min(1, q * 6); c.beginPath(); let m = 1; for (let j = 0; j <= 60; j++) { const g = j / 60 * 6.2832, w = im('m1', [u + Math.cos(g) * r, l + sin(g) * r, 0]), p = k.p3(w[0], w[1], WZ + .005); c[j ? 'lineTo' : 'moveTo'](p.x, p.y); m = p.ppm; } c.strokeStyle = '#eafaff'; c.lineWidth = Math.max(2, .012 * m); c.stroke(); } });
   // Der Boden in m1 steht schon ganz unter Wasser. Hier laeuft es erst ein: ausserhalb von radius (m, ums Loch) wird trockener Boden gemalt.
@@ -48,10 +61,6 @@ module.exports = (S, R) => {
     for (let i = 0; i < 8; i++) { const t0 = a + rnd(i + 3) * Math.max(.1, b - a - .2), u = (t - t0) / .5; if (u <= 0 || u >= 1) continue; const y = 120 + i * 112 + rnd(i) * 50, x = (r > 0 ? -300 : 2220) + r * EASE.out(u) * 2300, L = 330 * sin(u * Math.PI); c.globalAlpha = .95 * sin(u * Math.PI); c.strokeStyle = '#ffffff'; c.lineWidth = 9; c.beginPath(); c.moveTo(x - r * L, y); c.bezierCurveTo(x - r * L * .6, y - 26, x - r * L * .3, y + 26, x, y); c.stroke(); }
     c.globalAlpha = 1; for (let i = 0; i < 5; i++) { const u = (t - a - i * .13) / .95; if (u <= 0 || u >= 1) continue; c.save(); c.translate((r > 0 ? -60 : 1980) + r * u * 2060, 220 + i * 150 + sin(u * 9 + i) * 60); c.rotate(u * 9 + i); shape(c, smooth([[-20, 0], [0, -10], [22, 0], [0, 10]]), ['#6fb03c', '#a6cf55', '#e0a83c'][i % 3], { lw: 4, sh: false }); c.restore(); } c.restore(); });
   const hell = (k, f = '#5e584c') => k.draw(c => { c.globalCompositeOperation = 'color-dodge'; c.fillStyle = f; c.fillRect(0, 0, 1920, 1080); });
-  const leute = k => { // die anderen am Ufer, alle still
-    k.actor(MAMA, { welt: See.O.mama, blick: 100, legs: 'sit', seat: See.sitzE(k, MAMA, .42), emo: 'sleep', tilt: 9, arms: 'lap', ruhig: true });
-    k.actor(PELIN, { welt: See.O.pelin, blick: 98, emo: 'deadpan', arms: 'behind', ruhig: true }); k.actor(QUAST, { welt: See.O.quast, blick: 88, emo: 'neutral', arms: 'behind', ruhig: true, look: [.1, 0] });
-    k.actor(IRMI, { welt: See.O.irmi, blick: 104, legs: 'sit', seat: See.sitzE(k, IRMI, .43), emo: 'neutral', arms: 'lap', ruhig: true, tiefe: -.1 }); };
 
   // 1 "Die Schwaene liegen am anderen Ufer." Weisse in Reihe, vorn die alte Sieben. DU kommt ueber den Steg.
   S(1, V + 'verleih', { fahrt: V + 'db1', off: -.24 }, k => {
@@ -62,9 +71,8 @@ module.exports = (S, R) => {
   });
   // 2 "Der Verleih hat zu." DU liest das Schild. Lange.
   S([1, 'Der'], V + 'verleih', { fahrt: V + 'db2', off: -.12 }, k => {
-    const z = k.w('zu'); k.weg([0, .8, 'lin']);
-    hell(k); k.draw(c => { // Zettel: der Text in der Kulisse steckt mit dem letzten Buchstaben in der Tafel
-      const A = k.p3(14.59, 150.82, 1.93), B = k.p3(15.41, 150.82, 1.93), C = k.p3(14.59, 150.82, 1.5); c.transform((B.x - A.x) / 820, (B.y - A.y) / 820, (C.x - A.x) / 430, (C.y - A.y) / 430, A.x, A.y); shape(c, rr(0, 0, 820, 430, 14), '#fffdf2', { lw: 14, shW: 26 }); c.font = '190px Lilita'; c.textAlign = 'center'; c.fillStyle = '#c9503c'; c.fillText('HEUTE', 410, 195); c.fillText('ZU', 410, 380); });
+    const z = k.w('zu'); k.weg([0, .35, 'lin']); k.cam([930, 500, 1.12]);
+    hell(k);
     k.actor(DU, { welt: [15.42, 149.72, .12], zu: [15.0, 150.9], ruhig: true, emo: 'deadpan', look: [[0, -.3, -.5], [z, -.3, -.5], [z + .12, -.4, .5]], kopf: [[0, -14], [z + .1, -14], [z + .4, -8]], arms: 'behind', noblink: k.t < z });
   });
   // 3 "Du legst Geld hin" Tresen von oben: Schein, zwei Muenzen, dann geraderuecken
@@ -102,7 +110,7 @@ module.exports = (S, R) => {
   S(2, V + 'verleih', { fahrt: V + 'db6', off: .32 }, k => {
     const t = k.w('Thermoskanne'), f = k.w('frisch'); k.weg([.45, 1, 'sanft']);
     kanne(k, 'verleih', { rot: k.kf([[0, -5], [f, -5], [f + .25, 0, 'io']]) });
-    du(k, 'verleih', { look: [[0, 0, 0], [t - .3, 0, 0], [t - .18, -.8, .7], [f + .9, -.8, .7], [f + 1.0, 0, .05]], kopf: [[0, 0], [t - .22, 0], [t + .2, -34, 'io'], [f + .85, -34], [f + 1.2, 0, 'io']], pitch: [[0, 0], [t - .2, 0], [t + .2, .5], [f + .85, .5], [f + 1.2, 0]], emo: [[0, 'neutral'], [f + .5, 'smug'], [f + 1.0, 'neutral']], arms: [[0, 'lap'], [t + .1, { L: [.86, .66, 'palm', 0, 'front'], R: [-.05, .75, 'relax', 0, 'front'] }], [f + .8, 'lap']] });
+    du(k, 'verleih', { look: [[0, 0, 0], [t - .3, 0, 0], [t - .18, -.8, .7], [f + .9, -.8, .7], [f + 1.0, 0, .05]], kopf: [[0, 0], [t - .22, 0], [t + .2, -34, 'io'], [f + .85, -34], [f + 1.2, 0, 'io']], pitch: [[0, 0], [t - .2, 0], [t + .2, .5], [f + .85, .5], [f + 1.2, 0]], emo: [[0, 'neutral'], [f + .5, 'smug'], [f + 1.0, 'neutral']], lean: [[t, 0], [t + .4, -8, 'io'], [f + .8, -8], [f + 1.15, 0, 'io']], arms: [[0, 'lap'], [t + .1, { L: [1.02, .5, 'palm', 0, 'front'], R: [-.05, .75, 'relax', 0, 'front'] }], [f + .8, 'lap']] });
     const G = im('verleih', 'kanne'), g = k.p3(G[0], G[1], G[2] + .27), u = k.p01(f + .22, f + .75); if (u > 0 && u < 1) k.draw(c => { const q = sin(u * Math.PI) * 78; c.translate(g.x + 6, g.y); c.rotate(u * .6); c.fillStyle = '#ffffff'; c.beginPath(); for (let i = 0; i < 8; i++) { const w = i * Math.PI / 4, e = i % 2 ? q * .16 : q; c[i ? 'lineTo' : 'moveTo'](Math.cos(w) * e, sin(w) * e); } c.fill(); }); k.mood('gemuetlich');
   });
   //   (Lichtblitz auf der Kanne: kehrt in Kapitel 21 ernst wieder)
@@ -114,70 +122,60 @@ module.exports = (S, R) => {
     k.sfx('chirp', .9, .2);
   });
   // 10 "Du trittst los." Pedale
-  const treten = (k, v, o) => See.sitzt(k, DU, v, 'du', { welt: im(v, [-.57, .36, .075]), seat: See.sitzE(k, DU, .3), tiefe: -.5, emo: 'neutral', arms: { L: [.42, .78, 'palm', 0, 'front'], R: [.42, .78, 'palm', 0, 'front'] }, swing: 3.4, look: [.1, .3], rot: sin(k.t * 4) * 1.2, ...o });
+  const PED = [[-.02, .49, .3], [-.22, .19, .16]]; // Pedale der Kulisse (Oberkante)
+  const treten = (k, v, o) => { const q = sin(k.t * 5.2); return ohneBeine(k, () => See.sitzt(k, DU, v, 'du', { welt: im(v, [-.66, .36, .04]), tiefe: -.5, emo: 'neutral', arms: { L: [.5, .62, 'palm', 0, 'front'], R: [.5, .62, 'palm', 0, 'front'] }, look: [.1, .3], rot: q * 1.6, ...o }),
+    () => { beinFrei(k, v, [-.62, .44, .47], [-.24, .5, .62 + q * .045], PED[0], 6 + q * 11); beinFrei(k, v, [-.62, .27, .47], [-.36, .2, .53 - q * .045], PED[1], 6 - q * 11); }); };
   S(3, V + 'm0', { fahrt: V + 'db8', off: -.16 }, k => { k.weg(.5); wipp(k, 1.04, 7); kanne(k, 'm0'); treten(k, 'm0', { look: [[0, .1, .8], [.7, .1, .8], [.8, .3, -.1]], pitch: [[0, .5], [.72, .5], [1.0, 0]] }); });
   // 11 "Der Schwan gleitet ueber den See": Seitenfahrt
   S([3, 'Der'], V + 'leer', { fahrt: V + 'db16', off: -.08 }, k => {
     k.weg([0, 1, 'lin']); const y = 114.6 - k.t * 2.7, x = 3; See.spur(k, x, y, -90, { laenge: 7, a: .55 }); See.wellen(k, x, y, { r0: 1.7, r1: 2.6, a: .25 });
     See.schwan(k, { welt: [x, y], kurs: -90, du: { emo: 'neutral', arms: 'lap', rot: sin(k.t * 5) * 1.6, look: [.3, 0] } });
   });
-  // 12 "und keiner hoert ihn." Vierundsechzig ruhige Leute
-  S([3, 'und'], V + 'leer', { fahrt: V + 'db17', off: .02 }, k => {
-    k.weg([0, .8, 'lin']); See.angler(k, i => ({ emo: ['neutral', 'calm', 'deadpan'][i % 3], arms: 'lap', look: [0, i % 3 ? .1 : .5] })); leute(k); k.sfx('chirp', .5, .2);
-  });
-  // 13 Nur der Reiher guckt
-  S([3, 'hört'], V + 'leer', { fahrt: V + 'db18', off: -.04 }, k => {
+  // 12 "und keiner hoert ihn." Nur der Reiher guckt
+  S([3, 'und'], V + 'leer', { fahrt: V + 'db18', off: .02 }, k => {
     k.weg(.5); const x = 16.4 + k.t * 3.0, y = 50.7 - k.t * 4.6; See.spur(k, x, y, -57, { laenge: 8, a: .5 });
     See.schwan(k, { welt: [x, y], kurs: -57, wippen: 1.5, du: { arms: 'lap', emo: 'neutral' } });
-    See.wellen(k, -14, 25, { r0: .25, r1: .9, a: .4 }); k.prop('e2d_db_reiher', { welt: See.O.reiher, s: 1.1, kopf: [[0, -1], [.42, -1], [.9, 1, 'io']] });
+    See.wellen(k, -14, 25, { r0: .25, r1: .9, a: .4 }); k.prop('e2d_db_reiher', { welt: See.O.reiher, s: 1.1, kopf: [[0, -1], [.75, -1], [1.3, 1, 'io']] });
   });
-  // 14 "Mitten auf dem Wasser": die erste Boee
-  S(4, V + 'm0', { fahrt: V + 'db9', off: -.08 }, k => {
+  // 13 "Mitten auf dem Wasser": die erste Boee
+  S(4, V + 'm0', { fahrt: V + 'db9', off: -.28 }, k => {
     k.mood('spannung');
     const a = k.w('Wasser') - .3; k.weg([0, 1, 'lin']); wipp(k, 1.02, 5); See.wellen(k, 3, 88.4); See.schild(k, 'm0', k.kf([[a + .1, 0], [a + .45, 24], [a + .8, 8]])); kanne(k, 'm0');
     du(k, 'm0', { look: [[0, .3, 0], [a + .2, .3, 0], [a + .3, -.7, -.2]], kopf: [[0, 0], [a + .25, 0], [a + .55, -22]], lean: [[a, 0], [a + .3, 4], [a + .9, 1]] }); wind(k, a, a + .5); k.sfx('wind', 0, .5);
   });
-  // 15 "dreht der Wind das Schild um": drei Anlaeufe
+  // 14 "dreht der Wind das Schild um": drei Anlaeufe
   S([4, 'dreht'], V + 'm0', { fahrt: V + 'db10', off: -.02 }, k => {
     const d = k.d, z = (t, a) => t > 0 ? sin(t * 26) * a * Math.exp(-t * 5) : 0, W = [[0, 6], [.28, 62, 'out'], [.6, 22], [.95, 104, 'out'], [1.22, 58], [1.68, 188, 'out'], [1.95, 173], [2.15, 180]];
     k.weg([0, .85, 'lin']); wipp(k, 1.03, 5);
     See.schild(k, 'm0', k.kf(W) + z(k.t - .28, 9) + z(k.t - .95, 9) + z(k.t - 1.68, 12), { rot: k.kf([[0, 0], [.28, 5], [.6, -3], [.95, 7], [1.22, -4], [1.68, 6], [2.0, 0]]) });
     du(k, 'm0', { arms: 'lap', weich: 2.5, tilt: [[0, 0], [1.2, 0], [1.6, -8]] }); wind(k, .1, d - .7);
   });
-  // 16 "Defekt."
+  // 15 "Defekt."
   S(5, V + 'm0', { fahrt: V + 'db11', off: -.26 }, k => { k.weg(.55); k.cam([[0, 960, 540, 1.02], [k.d, 960, 540, 1.06, 'lin']]); See.schild(k, 'm0', 180 + sin(k.t * 3) * 7 * Math.exp(-k.t)); });
-  // 17 DU. Ein Lidschlag.
-  S([5, 'Defekt'], V + 'm0', { fahrt: V + 'db12', off: .58 }, k => { k.weg(.5); wipp(k, 1.03, 4); k.schaerfe(3, 5); kanne(k, 'm0'); du(k, 'm0', { emo: 'deadpan', phase: 2.0, look: [.4, -.05], kopf: 8, arms: 'lap' }); });
-  // 18 "Das Pedal bricht durch den Boden." Selber Blick wie 10, noch heil
-  S(6, V + 'm0', { fahrt: V + 'db8', off: -.12 }, k => { k.weg(.5); wipp(k, 1.04, 7); kanne(k, 'm0'); treten(k, 'm0', { look: [.2, 0], emo: 'deadpan', swing: 2.6 }); });
-  // 19 ... und durch. Lautlos: nur der Ruck.
-  const fest = (k, o, ruck = 0) => { const a = festP(k, o), c = k.ctx, h = a.hip, m = a.ppm; bein(k, a, ruck); c.save(); c.beginPath(); c.rect(h[0] - 1.2 * m, h[1] - 2 * m, 2.4 * m, 2 * m + .05 * m); c.clip(); festP(k, { ...o, legs: 'sit' }); c.restore(); return a; };
-  const festP = (k, o) => See.sitzt(k, DU, 'm1', 'du', { welt: im('m1', [-.72, .34, -.05]), legs: 'amputeesit', arms: { L: [.5, .8, 'palm', 0, 'front'], R: [.5, .8, 'palm', 0, 'front'] }, ...o });
+  // 16 DU. Ein Lidschlag, stehen lassen, dann runter zum Pedal.
+  S([5, 'Defekt'], V + 'm0', { fahrt: V + 'db12', off: .58 }, k => { k.weg(.5); wipp(k, 1.03, 4); k.schaerfe(3, 5); kanne(k, 'm0'); du(k, 'm0', { emo: 'deadpan', phase: 2.0, look: [[0, .4, -.05], [1.12, .4, -.05], [1.22, .15, 1]], pitch: [[0, 0], [1.1, 0], [1.38, .6]], kopf: 8, arms: 'lap' }); });
+  // 17 ... und durch. Lautlos: nur der Ruck.
+  const fest = (k, o, ruck = 0, h = 0) => ohneBeine(k, () => festP(k, o), a => { beinFrei(k, 'm1', [-.64, .24, .46], [-.36, .2, .5], [-.27, .13, .075], 4); if (h) sprudel(k, h, 'hinten'); bein(k, a, ruck); if (h) sprudel(k, h, 'vorn'); });
+  const festP = (k, o) => See.sitzt(k, DU, 'm1', 'du', { welt: im('m1', [-.72, .34, -.05]), arms: { L: [.5, .8, 'palm', 0, 'front'], R: [.5, .8, 'palm', 0, 'front'] }, ...o });
   S([6, 'bricht'], V + 'm1', { fahrt: V + 'db13', off: -.02 }, k => {
     k.weg(.5); k.cam([960, 540, 1.05]); k.shake(0, .4, 26); trocken(k, k.kf([[0, .05], [.35, .12], [1.35, .42, 'lin']])); kanne(k, 'm1', { rot: k.kf([[0, 0], [.1, 12, 'out'], [.35, -5], [.6, 0]]) });
-    fest(k, { emo: 'deadpan', dy: k.kf([[0, -50], [.12, 14, 'in'], [.3, 0]]), rot: k.kf([[0, 0], [.14, 7, 'out'], [.5, 5]]), look: [[0, .2, 0], [.55, .2, 0], [.65, .2, 1]], pitch: [[0, 0], [.6, 0], [.9, .9]], noblink: k.t < .6 });
-    const L = k.p3(...im('m1', 'loch')), h = k.p01(.5, 1.3); k.prop('e2d_db_quell', { welt: im('m1', [-.08, .47, .04]), h: h * .22, schatten: 0, tiefe: -.2 });
+    fest(k, { emo: 'deadpan', dy: k.kf([[0, -50], [.12, 14, 'in'], [.3, 0]]), rot: k.kf([[0, 0], [.14, 7, 'out'], [.5, 5]]), look: [[0, .2, 0], [.55, .2, 0], [.65, .2, 1]], pitch: [[0, 0], [.6, 0], [.9, .9]], noblink: k.t < .6 }, 0, k.p01(.45, 1.3) * .3);
+    const L = k.p3(...im('m1', 'loch'));
     k.draw(c => { for (let i = 0; i < 11; i++) { const u = k.t / (.5 + rnd(i) * .3); if (u >= 1) continue; const g = (i / 10 - .5) * 2.6; c.save(); c.translate(L.x + g * 330 * u, L.y - 520 * u * (1.1 - u) * (1 + rnd(i + 5)) + 60 * u); c.rotate(u * 7 + i); shape(c, poly([[-26, 5], [4, -9], [28, 3], [2, 9]]), i % 3 ? '#a98a5c' : '#c9b487', { lw: 5, sh: false }); c.restore(); } });
   });
-  // 20 "Dein Fuss auch."
+  // 18 "Dein Fuss auch. Er steckt fest." Kurz grosse Augen, dann wieder trocken: runter, zweimal ziehen, Blick zum Schild
   S([6, 'Dein'], V + 'm1', { fahrt: V + 'db14', off: -.1 }, k => {
-    const f = k.w('Fuß'); k.weg([0, .12, 'lin']); wipp(k, 1.08, 4); k.schaerfe(3.4, 5); kanne(k, 'm1');
-    fest(k, { emo: 'deadpan', rot: 5, look: [[0, .1, 1], [f + .28, .1, 1], [f + .36, 0, 0]], pitch: [[0, .8], [f + .28, .8], [f + .55, 0]], noblink: true });
+    const e = k.w('steckt') - .1, r = k.kf([[e, 0], [e + .15, 1, 'out'], [e + .3, 0], [e + .36, 0], [e + .5, 1.3, 'out'], [e + .66, 0]]), g = e + .72;
+    k.weg([[0, 0], [.75, .06, 'lin'], [e + .1, .85, 'io'], [k.d, .92, 'lin']]); wipp(k, 1.03, 4); kanne(k, 'm1'); trocken(k, .5 + k.t * .16);
+    fest(k, { rot: 5, dy: -r * 12, emo: [[0, 'surprised'], [.5, 'deadpan']], noblink: true, look: [[0, .2, 0], [.52, .2, 0], [.62, .1, 1], [g, .1, 1], [g + .1, .75, -.4]], pitch: [[0, 0], [.5, 0], [.75, .8], [g, .8], [g + .2, -.2]], kopf: [[0, 0], [g, 0], [g + .25, 20]] }, r * .035, .3 + r * .15);
   });
-  // 21 "Er steckt fest." Loch nah, zweimal ziehen
-  S([6, 'Er'], V + 'm1', { fahrt: V + 'db15', off: -.08 }, k => {
-    const z = k.kf([[.2, 0], [.36, 1, 'out'], [.52, 0], [.74, 0], [.9, 1.3, 'out'], [1.08, 0]]); k.weg(.5); k.cam([[0, 960, 540, 1.02], [k.d, 960, 540, 1.09, 'lin']]);
-    trocken(k, .46 + k.t * .22); ring(k, -.12, .34, .13, .38); fest(k, { dy: -z * 14, rot: 5 }, z * .035);
-    k.prop('e2d_db_quell', { welt: im('m1', [-.08, .47, .04]), h: .16 + .12 * k.p01(0, 1.2), schatten: 0, tiefe: -.2 }); k.sfx('drip', .5, .25);
+  // 19 "Und durch das Loch kommt der See." Loch nah, der Sprudel waechst
+  S([6, 'Und'], V + 'm1', { fahrt: V + 'db15', off: .42 }, k => {
+    k.weg(.5); k.cam([[0, 960, 540, 1.02], [k.d, 960, 540, 1.09, 'lin']]); trocken(k, .74 + k.t * .22); ring(k, -.12, .34, .16, .5);
+    fest(k, { rot: 5, emo: 'deadpan' }, 0, .3 + .5 * k.p01(0, k.d)); k.sfx('bubbles', .1, .3); k.sfx('drip', .8, .2);
   });
-  // 22 "Und durch das Loch kommt der See." Hin, zum Schild, wieder hin.
-  S([6, 'Und'], V + 'm1', { fahrt: V + 'db14', off: .42 }, k => {
-    const l = k.w('Loch'); k.weg([.5, 1, 'sanft']); wipp(k, 1.03, 5); kanne(k, 'm1');
-    trocken(k, .72 + k.t * .3); ring(k, -.12, .34, .13, .5); const U = [.1, 1], O = [.75, -.45]; fest(k, { emo: 'deadpan', rot: 5, noblink: true, look: [[0, ...U], [l - .05, ...U], [l + .06, ...O], [l + .62, ...O], [l + .73, ...U]], pitch: [[0, .8], [l, .8], [l + .22, -.2], [l + .68, -.2], [l + .92, .8]], kopf: [[0, 0], [l, 0], [l + .25, 20], [l + .68, 20], [l + .92, 0]] });
-    k.prop('e2d_db_quell', { welt: im('m1', [-.08, .47, .04]), h: .35 + .6 * k.p01(0, 1.4), schatten: 0, tiefe: -.2 }); k.sfx('bubbles', .2, .3); k.sfx('drip', .9, .2);
-  });
-  // 23 Totale: sehr klein, sehr grosser See. Stehen lassen.
-  S([6, 'See'], V + 'leer', { fahrt: V + 'db19', off: .28 }, k => {
+  // 20 Totale: sehr klein, sehr grosser See. Stehen lassen.
+  S([6, 'See'], V + 'leer', { fahrt: V + 'db19', off: .02 }, k => {
     k.weg(.5); See.wellen(k, 3, 88.4, { r0: 1.5, r1: 5, a: .5, n: 3 }); See.schwan(k, { welt: [3, 88.4], kurs: -57, wippen: .6, du: { emo: 'deadpan', arms: 'lap', look: [0, .6] } }); See.angler(k); k.sfx('chirp', .45, .15);
   });
 };
