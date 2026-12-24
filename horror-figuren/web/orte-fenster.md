@@ -48,11 +48,27 @@ Ursprung = Fußboden unter der Fenstermitte an der Außenkante der **Seitenfassa
 - **Kameras:** `totale`, `fenster`, `hinein` (vom Sims ins warme Zimmer), `nachbar` (Halbnah), `umriss` (Umriss vor dem Fenster, dazu `lampe(0)`), `tuer` (dazu `tuer(1)`), `lampe`, `aquarium`, `boden`.
 - Rechenzeit: 1,5 bis 2,1 s je Bild bei 1080 × 1920.
 
+## 4. `flur`: Hausflur im 12. Stock, und `kabine`: leere Aufzugkabine
+**`flur`**, Ursprung = Fußboden vor der Mitte der Aufzugtür auf der Flurachse. x −0,95 bis 0,95, z −5 bis 3,1, Höhe 2,5. In Weltmaße: + (−5,45 / 33,6 / −8,2).
+
+- **Türen:** Aufzug Wand x = −0,95, Mitte z = 0 (0,9 × 2,05 m, Kabine dahinter bis x = −2,6). Treppenhaus gegenüber, Wand x = 0,95, Mitte z = −2,6, geht zum Flur hin auf (Band bei z = −3,07); durch den Spalt der zufallenden Tür sieht man den Aufzug. Nachbar Wand x = 0,95, Mitte z = −1,0. Mutter am Ende z = 3,1, Mitte x = 0. Beide Wohnungstüren gehen vom Flur weg auf.
+- **Laufweg Flucht:** Nachbartür (0,35 / −1,0) → am Aufzug vorbei gesehen → Treppenhaustür (0,35 / −2,6) → `inTreppe` (1,75 / −2,6). Täter: Nachbartür → `vorAufzug` → `inAufzug`.
+- **Schalter:** `aufzug(k)` beide Türpaare, `anzeige(stock, richtung)` rote Ziffern außen und innen (1 bis 13, unter 1 = „E“, Richtung −1/0/1), `ruf(k)` Ruftaste leuchtet, `kabinenlicht(k)`, `knopfInnen(n)` leuchtender Knopf (0 = E, −1 = keiner), `beschlag(dunst, abdruck, lauf)`, `treppentuer(k)`, `mutterTuer(k)`, `nachbarTuer(k)`, `nachbarLicht(k)`, `licht(vorn, hinten)` zwei Leuchtröhren (Flackern).
+- **Punkte:** `vorAufzug`, `inAufzug`, `taeter`, `vorTreppe`, `inTreppe`, `vorMutter`, `hinterMutter`, `vorNachbar`, `hinterNachbar`, `ruf`.
+- **Kameras:** `totale`, `zurueck`, `aufzug`, `taeter` (in die offene Kabine, dazu `aufzug(1)`), `anzeige`, `spalt` (aus dem Treppenhaus durch die zufallende Tür, dazu `treppentuer(.4)`, `aufzug(.9)`; er steht am besten bei x −0,75 bis −1,2), `treppe`, `mutterTuer`, `nachbarTuer`.
+
+**`kabine`**, Ursprung = Mitte der Türebene am Boden, Kabine nach −z: x −0,65 bis 0,65, z −1,67 bis −0,19, Höhe 2,2. Für Innenbilder, das geteilte Bild und „Er ist leer“.
+
+- **Schalter:** `aufzug(k)`, `anzeige(stock, richtung)`, `knopfInnen(n)`, `beschlag(dunst, abdruck, lauf)`: Spiegel beschlägt, Handabdruck erscheint, Tropfen laufen; `kabinenlicht(k)`, `fahrt(t, k)` leichtes Zittern der Fahrt.
+- **Punkte:** `mann`, `spiegel`, `tafel`, `vorTuer`. **Kameras:** `vorne` (von außen in die Kabine), `spiegel`, `abdruck`, `tafel`, `anzeigeInnen`, `anzeigeAussen` (für das geteilte Bild), `oben`.
+- Der Spiegel zeigt ein gemaltes Spiegelbild der leeren Kabine; Figuren spiegeln sich nicht. Steht jemand davor, `beschlag(1)` setzen.
+- Rechenzeit beide: 0,9 bis 1,1 s je Bild bei 1080 × 1920.
+
 ## 5. `treppenhaus`: Treppenhaus, Erdgeschoss bis 13
 Ursprung = Mitte des Treppenauges, y = 0 ist das Erdgeschoss, Stockwerk n liegt bei y = 2,8 n (12. Stock = 33,6). Innen x −1,4 bis 1,4, z −2,3 bis 2,4, das Auge ist 50 cm breit und von 12 bis ganz unten offen.
 
 - **Aufbau je Stockwerk:** Podest vor der Tür (z 1 bis 2,4), rechts (x > 0) acht Stufen hinunter nach −z, Zwischenpodest mit Glasbausteinen (z −2,3 bis −1), links (x < 0) acht Stufen weiter hinunter. Stufe 17,5 × 28,6 cm, Lauf 1,15 m breit. Große Stockwerkzahl links neben der Tür (x = −0,78, Mitte 1,72 m hoch), unten ein „E“.
-- **Türen:** Mitte x = 0,55, z = 2,4, Stahltür mit Drahtglas, 0,95 m. Beweglich in 12, 7 und 0: `tuer(k, stock)` (Vorgabe Stock 12), geht zum Podest hin auf, dahinter ein Stück Hausflur.
+- **Türen:** Mitte x = 0,55, z = 2,4, Stahltür mit Drahtglas, 0,95 m. Beweglich in 12, 7 und 0: `tuer(k, stock)` (Vorgabe Stock 12), geht zum Podest hin auf, dahinter der Hausflur quer, der Aufzug schräg gegenüber (3,15 / 4,3).
 - **Laufweg:** `w.weg(u)` mit u = Stockwerk als Kommazahl; 12 = Podest 12, 11,5 = Zwischenpodest darunter, 11 = Podest 11. Abwärts laufen heißt u wird kleiner. Liefert `{ p, ry, stock, stufe }` (Mittellinie des Laufs, Laufrichtung). Ein Stockwerk sind rund 9,6 m Weg (`STOCKMETER()`). `w.boden(x, z, y)` gibt die Höhe der Stufe unter einem Fuß, `w.griff(u)` den Punkt auf dem Handlauf mit Richtung `{ p, d }` (Rohr Ø 4,2 cm), z. B. für die Hand auf dem Geländer.
 - **Licht:** je Stockwerk eine Lampe, `licht(k)` alle zusammen, `lampeStock(n, k)` eine einzelne (Flackern, Ausfall). **`w.folge(p)` in jedem Bild mit der Hauptfigur oder dem Ort der Handlung rufen**, das Licht mit Schatten läuft dann mit.
 - **Punkte:** `podest12`, `vorTuer12`, `hinterTuer12`, `podest7`, `unten`, `haustuerSeite`, `auge`, `zahl12`.
