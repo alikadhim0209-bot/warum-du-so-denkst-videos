@@ -35,6 +35,7 @@ _K = {   # Blick: (Sonne, Stuetzen (pos, ziel, linse) ..., Zustaende)
     'boden': (_N, 'efcd', ((-1.0, .6, 1.3), (1.6, 7.6, 1.7), 27), ((-.2, .3, 1.3), (1.7, 7.6, 1.7), 27)),               # Halbtotale am Seil
     'bad':   (_N, 'cd', ((5.6, 3.4, 3.7), (3.7, 8.7, 4.8), 30), ((5.1, 3.2, 4.0), (3.7, 8.7, 4.85), 30)),
     'final': (_N, 'cf', ((-2.4, -3.0, 1.2), (.9, 8, 4.4), 22), ((-1.2, -3.4, 1.2), (.9, 8, 4.6), 22)),
+    'e3b_tischturm': (_N, 'b', ((9.9, -7.9, 1.0), (4.6, 1.6, 4.1), 20), ((9.6, -7.7, 1.0), (4.5, 1.6, 4.2), 20)),   # Teil B, Kapitel 08: Tisch drei und Glocke in einem Bild
 }
 for _id, _w in _K.items():
     if ANSICHT in _w[1]:
