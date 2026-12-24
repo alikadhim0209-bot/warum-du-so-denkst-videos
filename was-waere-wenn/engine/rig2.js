@@ -212,6 +212,27 @@ function brille(c, sp, w, ey, hinten) {
 
 // ---------- Huete ----------
 function krempe(c, w, l0, l1, ri, ra, y, f, o = {}) { const K = o.k || .16, a = [], b = []; for (let i = 0; i <= 16; i++) { const l = lerp(l0, l1, i / 16), q = (l + w) * D, m = Math.pow(Math.cos((i / 16 - .5) * Math.PI), .5), R = lerp(ri, ra, m), dr = (o.fall || 0) * m; a.push([Math.sin(q) * R, y + Math.cos(q) * R * K + dr + 7]); b.push([Math.sin(q) * ri, y + Math.cos(q) * ri * K - 7]); } shape(c, poly(a.concat(b.reverse())), f, { shW: 14 }); }
+// Strickmuetze herunterziehen: sp.muetze 0 = normal (Form wie bisher) .. 1 = ueber Augen und Nase, Mund frei. sp.bommel = Radius (28), sp.bommelC = Farbe
+function muetzeTief(c, sp, w, f) {
+  const m = cl(sp.muetze || 0), s = Math.sin(w * D), hb = sp.bund || 24, y = a => lerp(lerp(-54, -8, m), lerp(-54, 33, m), st01(Math.cos((a - w) * D), -.75, .95)), R = a => 163 + 13 * m * Math.exp(-((norm(a - w) / 13) ** 2)), P = [], n = 36;
+  for (let i = 0; i <= n; i++) { const a = -90 + 180 * i / n; P.push([Math.sin(a * D) * R(a), y(a), a]); }
+  const yL = P[0][1], yR = P[n][1], o = -206 + 9 * m, kuppel = k => { k.moveTo(-158, yL); k.lineTo(-156 - 2 * m, Math.min(yL, -46)); k.bezierCurveTo(-160, o, 160, o, 156 + 2 * m, Math.min(yR, -46)); k.lineTo(158, yR); for (let i = n; i >= 0; i--) k.lineTo(P[i][0] * .965, P[i][1]); k.closePath(); };
+  shape(c, kuppel, f);
+  if (m > .02) { c.save(); c.beginPath(); kuppel(c); c.clip(); c.globalAlpha *= st01(m, .02, .5); for (const l of [-128, -84, -46, -16, 16, 46, 84, 128, 180]) { const a = norm(l + w); if (Math.abs(a) > 80) continue; const x = Math.sin(a * D), q = [[x * 60, -138], [x * 138, lerp(-120, y(a), .45)], [x * 158, y(a) - hb - 4]]; line(c, q, 6, shade(f, -.17)); } c.restore(); } // Zugfalten vom Bommel zum Bund
+  const ob = P.map(p => [p[0], p[1] - hb]), un = P.map(p => [p[0], p[1] + hb]).reverse();
+  shape(c, k => { const A = P[0], Z = P[n]; k.moveTo(...ob[4]); for (let i = 5; i <= n - 4; i++) k.lineTo(...ob[i]); k.quadraticCurveTo(Z[0] + 5, ob[n][1], Z[0] + 4, Z[1]); k.quadraticCurveTo(Z[0] + 5, Z[1] + hb, ...un[4]); for (let i = 5; i <= n - 4; i++) k.lineTo(...un[i]); k.quadraticCurveTo(A[0] - 5, A[1] + hb, A[0] - 4, A[1]); k.quadraticCurveTo(A[0] - 5, ob[0][1], ...ob[4]); k.closePath(); }, shade(f, .2), { shW: 16 });
+  if (m > .02) { c.save(); c.globalAlpha *= st01(m, .02, .4); for (let l = -170; l < 180; l += 17) { const a = norm(l + w); if (Math.abs(a) > 76) continue; const x = Math.sin(a * D) * R(a), yy = y(a); line(c, [[x, yy - hb + 9], [x, yy + hb - 9]], 5, shade(f, -.1)); } if (Math.abs(w) < 78) { const x = s * 158, yy = y(w); line(c, [[x - 15, yy + 5], [x, yy + 15], [x + 15, yy + 5]], 6, shade(f, -.34)); } c.restore(); } // Rippen, Nasenbeule
+  const b = sp.bommel || 28; shape(c, ell(s * 13 * m, -184 - (b - 28) * .6 + 9 * m, b, b * (1 - .06 * m)), sp.bommelC || '#ffffff', { shW: b * .5 });
+}
+// Gehoerschutz (dick, Baustelle) am Kopf (Radius 150): sp.gehoer = true | { c: Kapsel, c2: Deckel, band }. vorn = false: Teile hinter dem Kopf; vorn = null: alles (Einzelrequisite)
+function gehoer(c, g, w, vorn) {
+  const f = g.c || '#ff7a1f', f2 = g.c2 || '#d8322f', fb = g.band || '#3b3f66', s = Math.sin(w * D), z = Math.cos(w * D), a = Math.abs(s), RB = 180, liegt = d => -d * s > -.13; // zugewandt oder Vorderansicht
+  const buegel = d => { const P = (g0, g1) => { const p = []; for (let i = 0; i <= 18; i++) { const u = lerp(g0, g1, i / 18) * D, l = d * Math.sin(u) * RB; p.push([l * z - 8 * s, -Math.cos(u) * RB * 1.01 + 4]); } return p; }, b = lerp(17, 34, a), p = P(-1, 84), q = P(-1, 42); const st = R1.Look.strich; linie(c, p, b / st + 17); linie(c, p, b, fb); linie(c, q, (b + 8) / st + 17); linie(c, q, b + 8, f); linie(c, q.map(v => [v[0] + 3 * a, v[1] - 3]), b * .26, 'rgba(255,255,255,.35)'); };
+  const kapsel = d => { const lage = (l0, l1, rv, ry, k, sw) => { const x0 = d * l0 * z - 14 * s, x1 = d * l1 * z - 14 * s, A = Math.min(x0, x1), B = Math.max(x0, x1), q = Math.max(rv * a, 11); shape(c, k2 => { k2.moveTo(A, 14 - ry); k2.lineTo(B, 14 - ry); k2.ellipse(B, 14, q, ry, 0, -Math.PI / 2, Math.PI / 2); k2.lineTo(A, 14 + ry); k2.ellipse(A, 14, q, ry, 0, Math.PI / 2, Math.PI * 1.5); k2.closePath(); }, k, { shW: sw }); };
+    const L = [() => lage(140, 154, 50, 58, '#2b2a4a', 12), () => lage(160, 188, 57, 68, f, 26), () => lage(196, 200, 36, 44, f2, 14)]; if (-d * s < -.02) L.reverse(); L.forEach(q => q()); };
+  if (vorn === null) { const n = s >= 0 ? -1 : 1; for (const d of [-n, n]) { buegel(d); kapsel(d); } return; }
+  const da = [-1, 1].filter(d => liegt(d) === vorn); if (!da.length) return; for (const d of da) buegel(d); for (const d of da) kapsel(d);
+}
 function hut2(c, sp, w, vorn) {
   const f = sp.hatC || '#e8453c', z = Math.cos(w * D), s = Math.sin(w * D), g = r => new Wickel(c, kugel(w, r)), schirm = (h, ...a) => { if ((z > -.05) === h) krempe(c, w, ...a); };
   if (!vorn) { if (sp.hat === 'cap') schirm(false, -60, 60, 120, 226, -80, shade(f, -.15), { fall: 8 }); if (sp.hat === 'police') schirm(false, -58, 58, 120, 200, -80, '#1c1c3a', { fall: 18 }); if (sp.hat === 'flat') schirm(false, -54, 54, 120, 214, -80, shade(f, -.18), { fall: 8 }); return; }
@@ -223,7 +244,15 @@ function hut2(c, sp, w, vorn) {
     case 'fire': shape(c, k => { k.moveTo(-150, -44); k.bezierCurveTo(-158, -216, 158, -216, 150, -44); k.closePath(); }, f); shape(c, smooth([[-186 - s * 20, -30], [0, -70], [186 - s * 20, -30], [150, -8], [0, -36], [-150, -8]]), shade(f, -.12), { shW: 16 }); if (z > .1) shape(g(172), poly([[-24, -132], [0, -146], [24, -132], [18, -90], [0, -76], [-18, -90]]), '#ffd23e', { lw: 6, shW: 10 }); break;
     case 'nurse': c.save(); c.translate(s * 46, 0); c.scale(.55 + .45 * Math.abs(z), 1); shape(c, poly([[-86, -120], [-108, -196], [108, -196], [86, -120], [0, -138]]), '#ffffff', { shW: 18 }); if (z > .1) { c.translate(s * 40, 0); c.fillStyle = col('#ff4d5e'); c.fillRect(-7, -186, 14, 40); c.fillRect(-20, -173, 40, 14); } c.restore(); break;
     case 'mask': { shape(c, ell(0, 0, 153), f, { sh: false }); const q = g(153); if (z > -.4) { for (const p of [k => k.ellipse(0, -4, 118, 50, 0, 0, 7), k => k.ellipse(0, 66, 40, 24, 0, 0, 7)]) { q.save(); q.beginPath(); p(q); q.clip(); shape(c, ell(0, 0, 153), sp.skin || '#f3c6a0', { sh: false, lw: 0 }); sp._ges && sp._ges(); q.restore(); q.beginPath(); p(q); q.strokeStyle = col(INK); q.lineWidth = 9 * R1.Look.strich; q.stroke(); } c.beginPath(); c.arc(0, 0, 153, 0, 7); c.strokeStyle = col(INK); c.lineWidth = 9 * R1.Look.strich; c.stroke(); } shape(c, ell(0, -166, 26), f, { shW: 12 }); break; }
+    case 'zug': { // Strickmuetze zum Runterziehen: sp.runter 0..1 (0 = Stirn, 1 = ueber Augen und Nase)
+      const u = sp.runter || 0, y = -50 + u * 112, b = u * 6, hw = v => Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, v) / 176, 2))) * 160, B = hw(y) + 3; shape(c, k => { k.moveTo(-B, y); k.bezierCurveTo(-166, -60, -150, -196 + b, 0, -198 + b); k.bezierCurveTo(150, -196 + b, 166, -60, B, y); k.quadraticCurveTo(0, y + 26 * (.4 + u), -B, y); k.closePath(); }, f);
+      for (const l of [-120, -60, 0, 60, 120, 180]) { const q = Math.sin((l + w) * D), v = Math.cos((l + w) * D); if (v > .05) line(c, [[q * 60, -186 + b], [q * 136, -110 + u * 20], [q * (B - 6), y - 34]], 5, shade(f, -.16)); }
+      shape(c, k => { k.moveTo(-B - 6, y - 46); k.quadraticCurveTo(0, y - 24 + u * 10, B + 6, y - 46); k.lineTo(B + 3, y + 4); k.quadraticCurveTo(0, y + 32 + u * 8, -B - 3, y + 4); k.closePath(); }, shade(f, .22), { shW: 14 });
+      shape(c, ell(0, -206 + b, 36, 34), '#fff3c4', { shW: 14 }); break; }
+    case 'melone': shape(c, k => { k.moveTo(-118, -84); k.bezierCurveTo(-124, -236, 124, -236, 118, -84); k.quadraticCurveTo(0, -62, -118, -84); k.closePath(); }, f); line(c, [[-117, -100], [0, -80], [117, -100]], 22, '#ffb03a'); shape(c, smooth([[-196, -92], [-150, -72], [0, -56], [150, -72], [196, -92], [150, -58], [0, -36], [-150, -58]]), f, { shW: 10 }); break;
+    case 'nachtm': shape(c, k => { k.moveTo(-154, -58); k.bezierCurveTo(-150, -190, -20, -236, 90, -196); k.bezierCurveTo(170, -160, 200, -90, 196, -10); k.bezierCurveTo(180, -70, 160, -90, 150, -58); k.quadraticCurveTo(0, -40, -154, -58); k.closePath(); }, f); shape(c, rr(-160, -84, 320, 44, 18), '#ffffff', { shW: 14 }); shape(c, ell(196, 6, 24), '#ffffff', { shW: 10 }); break;
     case undefined: break;
+    case 'beanie': if (sp.muetze > .001 || sp.bommel) { muetzeTief(c, sp, w, f); break; } // sonst die bisherige Muetze
     default: R1.intern.hat(c, sp, 0, 0);
   }
 }
@@ -233,6 +262,7 @@ function kopf2(c, sp, st, t, W) {
   const w = gesicht(W), wm = W * .72 - 12 * Math.sin(W * D) * (Math.abs(W) > 90 ? 1 : .55) + (Math.abs(W) > 90 ? (W - sgn(W) * 90) * .36 : 0), skin = sp.skin || '#f3c6a0', H = H2[sp.hair], zu = ohrzu(H), z = Math.cos(w * D);
   if (sp.headS) c.scale(sp.headS[0], sp.headS[1]);
   const ey = 2 + st.pitch * 26, dn = st.pitch * 8;
+  if (sp.gehoer) gehoer(c, sp.gehoer, w, false);
   if (sp.hat) hut2(c, sp, w, false);
   c.save(); c.translate(0, dn * .4); haareHinten(c, sp, w, t, W); c.restore();
   for (const d of [-1, 1]) ohr(c, sp, d, w, skin, false);
@@ -252,6 +282,7 @@ function kopf2(c, sp, st, t, W) {
   if (Math.abs(w) <= 92) nase(c, sp, st, w, ey);
   if (sp.glasses) brille(c, sp, w, ey, false);
   if (sp.hat) hut2(c, sp.hat === 'mask' ? { ...sp, _ges: () => gesicht2(c, sp, st, t, w, wm) } : sp, w, true);
+  if (sp.gehoer) gehoer(c, sp.gehoer, w, true);
   if (sp.headset) { line(c, [[-150 * z, 0], [0, -330], [150 * z, 0]], 16, INK); for (const d of [-1, 1]) if (Math.cos(norm(d * 92 + w) * D) > -.2) shape(c, rr(Math.sin(norm(d * 92 + w) * D) * 152 - lerp(34, 20, Math.abs(z)), -36, lerp(68, 40, Math.abs(z)), 74, 16), sp.headset, { shW: 12 }); }
 }
 
@@ -271,6 +302,8 @@ function rumpf(c, sp, B, st, t, w, S) { // Ursprung Huefte; S = Sitzinfo
   }
   if (o === 'coat' && !S) shape(c, k => { const b = q(bw, .8); k.moveTo(-b, -h * .3); k.lineTo(-b * 1.16, B.leg * .55); k.quadraticCurveTo(0, B.leg * .62, b * 1.16, B.leg * .55); k.lineTo(b, -h * .3); k.closePath(); }, f);
   shape(c, koerper, f);
+  if (sp.halb) { // zweifarbig: [Farbe Bild-links von vorn (Seite L), Farbe Bild-rechts (Seite R)]; Naht vorn und hinten in der Koerpermitte, dreht mit
+    const F = z >= 0 ? sp.halb : [sp.halb[1], sp.halb[0]], xn = z >= 0 ? W * .8 * s : -W * .8 * s; for (const i of [0, 1]) { c.save(); c.beginPath(); c.rect(i ? xn : -W * 3, -h * 2, W * 3 + (i ? 0 : xn), h * 3); c.clip(); shape(c, koerper, F[i]); c.restore(); } if (Math.abs(z) > .12) { c.save(); c.beginPath(); koerper(c); c.clip(); line(c, [[xn, -h * 1.2], [xn, 40]], 6); c.restore(); } }
   c.save(); c.beginPath(); koerper(c); c.clip();
   if (sp.pattern === 'stripes') for (let i = 0; i < 6; i++) { c.fillStyle = col(sp.top2 || '#fff'); c.fillRect(-W * 1.6, -h * .86 + i * h * .19, W * 3.2, h * .085); }
   if (sp.pattern === 'band') { c.fillStyle = col(sp.top2 || '#fff'); c.fillRect(-W * 1.6, -h * .52, W * 3.2, h * .2); }
@@ -278,7 +311,8 @@ function rumpf(c, sp, B, st, t, w, S) { // Ursprung Huefte; S = Sitzinfo
   if (sp.pattern === 'plaid') { for (const k of [vor, rueck]) for (let i = -2; i < 3; i++) { k.fillStyle = col('rgba(255,255,255,.22)'); k.fillRect(i * W * .4 - 3, -h * 1.1, 8, h * 1.3); k.fillStyle = col('rgba(30,10,60,.2)'); k.fillRect(i * W * .4 + 10, -h * 1.1, 14, h * 1.3); } for (let i = 0; i < 6; i++) { c.fillStyle = col('rgba(255,255,255,.22)'); c.fillRect(-W * 1.6, -h + i * h * .2, W * 3.2, 7); c.fillStyle = col('rgba(30,10,60,.2)'); c.fillRect(-W * 1.6, -h + i * h * .2 + 12, W * 3.2, 12); } }
   if (sp.pattern === 'dots') for (const k of [vor, rueck]) for (let i = 0; i < 28; i++) { const x = ((i * 47) % 100 / 100 - .5) * W * 2.2; if (Math.abs(x) > W * .95) continue; k.beginPath(); k.arc(x, -h + (i * 31 % 100) / 100 * h * 1.1, 7, 0, 7); k.fillStyle = col(sp.top2 || '#fff'); k.fill(); }
   // Vorderseite, auf den Rumpf gewickelt
-  const dk = shade(f, -.35), v = vor;
+  const dk = sp.halb ? '#ffffff' : shade(f, -.35), v = vor;
+  if (sp.ruecken && z < -.1) { rueck.save(); rueck.translate(0, -h * .5); sp.ruecken(rueck, { shape, line, col, ell, rr, poly }); rueck.restore(); } // wie badge, auf dem Ruecken
   if (z > -.72) {
     if (o === 'hoodie') line(v, [[-W * .5, -h * .1], [-W * .42, -h * .42], [W * .42, -h * .42], [W * .5, -h * .1]], 6, shade(f, -.3));
     else if (['shirt', 'coat', 'uniform', 'cardigan'].includes(o)) {
@@ -327,6 +361,7 @@ function beine3(name, B, st, t, w) {
     case 'kneel': r.L = P(-g * 1.0, 0, -L * .46, -70); r.R = P(g * 1.1, 0, L * .34); r.hip = L * .46; return r;
     case 'wide': r.L = P(-g * 1.9, 0, -L * .3 * Math.abs(s) * 1); r.R = P(g * 1.9, 0, L * .3 * Math.abs(s)); r.hip = L * .06; return r;
     case 'lunge': r.L = P(-g - L * .4 * Math.abs(z), 0, -L * .5 * Math.abs(s), 0); r.R = P(g + L * .4 * Math.abs(z), 0, L * .46 * Math.abs(s)); r.hip = L * .2; return r;
+    case 'sitkick': { const q = beine3('sit', B, st, t, w); q.R = P(q.R[0], 34, L * 1.12, 34); q.kR = [q.kR[0], q.kR[1] - 8, q.kR[2] + 10]; return q; } // sitzt und streckt den rechten Fuss vor
     case 'sit': case 'amputeesit': { const h = st.seat || L * .72, q = (st.swing || 0) * Math.sin(t * 4), u = st.dangle ? Math.max(0, h - L * .52) : 0; for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R'; r[S] = P(d * g * 1.12, u + (name === 'amputeesit' ? 26 : 0), L * (name === 'amputeesit' ? .68 : .56) + q * d * 14 + ab(d)); r['k' + S] = [d * g * 1.2, h - L * .02, L * (name === 'amputeesit' ? .6 : .5) + ab(d)]; } r.hipAbs = -h; r.sitz = 1; if (name === 'amputeesit') r.stump = 1; return r; }
     case 'sitfloor': for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R'; r[S] = P(d * g * 1.5, 6, L * .84 + ab(d), 52); r['k' + S] = [d * g * 1.5, 18 + L * .2, L * .46 + ab(d)]; } r.hipAbs = -18; r.sitz = 1; return r;
     case 'amputee': r.L = P(-g * .15, 0, 0); r.R = P(g, L * .5, 0); r.stump = 1; return r;
@@ -363,6 +398,12 @@ const ik3 = (a, b, l1, l2, h) => { // Gelenk zwischen a und b, h = Richtungshinw
 // ---------- Schuh: Richtung aus dem Drehwinkel ----------
 function schuhlage(w, d, neig) { const S = Math.sin(w * D), z = Math.cos(w * D), r = S + d * .45 * Math.abs(z) * (z < 0 ? -1 : 1), q = Math.abs(r), L = q < .45 ? lerp(.3, .62, q / .45) : lerp(.62, 1, cl((q - .45) / .5)), m = sgn(r), a = -neig * D * m * cl(Math.abs(S) * 1.2, .25, 1), ho = p => p[0] * m * Math.sin(a) + p[1] * Math.cos(a); return { L, m, a, dy: 16 - Math.max(ho([-36, 16]), ho([80 * L - 2, 16])) }; }
 function schuh(c, x, y, q, sp, s) { const { L, m, a } = q, f = sp.shoes || '#ffffff'; c.save(); c.translate(x, y); c.rotate(a); c.scale(s * m, s);
+  if (sp.zehen) { // nackter, schmutziger Fuss: Haut am Spann, Zehen statt Sohle
+    const w = 36 + 80 * L, fuss = k => { k.moveTo(-26, -36); k.lineTo(22 * L, -36); k.quadraticCurveTo(34 * L, -20, 58 * L, -10); k.quadraticCurveTo(76 * L, -4, 72 * L, 14); k.lineTo(-26, 14); k.quadraticCurveTo(-42, 8, -34, -8); k.quadraticCurveTo(-28, -18, -26, -36); k.closePath(); };
+    shape(c, fuss, f, { shW: 14, lw: 8 }); c.save(); c.beginPath(); fuss(c); c.clip(); c.fillStyle = col(sp.skin); c.beginPath(); c.moveTo(-60, -50); c.lineTo(80, -50); c.lineTo(80, -30); [[40, -22], [28, -27], [16, -19], [4, -25], [-8, -17], [-20, -23], [-60, -18]].forEach(p => c.lineTo(p[0] * (p[0] > 0 ? L : 1), p[1])); c.closePath(); c.fill(); c.restore();
+    c.beginPath(); fuss(c); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
+    for (let i = 0; i < 5; i++) { const r = i === 4 ? 14 : 9 + i * .5, zx = -36 + w * (.42 + i * .145) - 6, zy = 10 - (i === 4 ? 3 : 0); shape(c, k => { k.moveTo(zx + r, zy); k.arc(zx, zy, r, 0, 6.2832); k.closePath(); }, shade(f, .16), { lw: 5, sh: false }); }
+    c.restore(); return; }
   shape(c, k => { k.moveTo(-30, -34); k.lineTo(24 * L, -34); k.quadraticCurveTo(38 * L, -18, 66 * L, -12); k.quadraticCurveTo(78 * L, -4, 74 * L, 8); k.lineTo(-32, 8); k.closePath(); }, f, { shW: 16, lw: 8 }); shape(c, rr(-36, 2, 36 + 80 * L, 14, 7), sp.sole || '#ffffff', { lw: 7, sh: false }); if (sp.shoeC2) line(c, [[4 * L, -26], [22 * L, -4]], 8, sp.shoeC2); c.restore(); }
 
 // ---------- Figur ----------
@@ -387,7 +428,7 @@ function drawChar(c, sp, st, t) {
     const auf = (20 + 18 * Math.min(1, Math.abs(sl.a) * 1.6)) * lz, so = [F[0], F[1] + 20 * lz], m = [[h[0], h[1]], [k[0], k[1]], [so[0] + Math.sin(sl.a) * auf, so[1] - Math.cos(sl.a) * auf]];
     if (lp.cast && d > 0) { const mi = [(m[0][0] + m[2][0]) / 2, (m[0][1] + m[2][1]) / 2], a = [lerp(m[0][0], m[2][0], .75), lerp(m[0][1], m[2][1], .75)], q = sgn(s + .3), y = m[2]; tube(c, m[0], mi, mi, B.lw, hose); tube(c, mi, a, y, B.lw * 1.28, '#f4f6ff'); const Lf = lerp(.6, 1, Math.abs(s)); shape(c, p => { p.moveTo(y[0] - q * 40 * lz, y[1] - 14 * lz); p.lineTo(y[0] + q * 30 * lz * Lf, y[1] - 14 * lz); p.quadraticCurveTo(y[0] + q * 82 * lz * Lf, y[1] - 8 * lz, y[0] + q * 80 * lz * Lf, y[1] + 26 * lz); p.lineTo(y[0] - q * 40 * lz, y[1] + 26 * lz); p.closePath(); }, '#f4f6ff', { shW: 16 }); if (sp.castArt) sp.castArt(c, lerp(m[0][0], y[0], .76), lerp(m[0][1], y[1], .76)); return; }
     if (bar) { tube(c, ...m, B.lw * .74, sp.tights || skin); if (sp.shorts) tube(c, m[0], [lerp(m[0][0], m[1][0], .5), lerp(m[0][1], m[1][1], .5)], [lerp(m[0][0], m[1][0], .95), lerp(m[0][1], m[1][1], .95)], B.lw * 1.06, hose); } else tube(c, ...m, B.lw, hose);
-    if (sp.shoes !== 'none') schuh(c, so[0], so[1], sl, sp, B.lw / 62);
+    if (sp.shoes !== 'none') schuh(c, so[0], so[1], sl, sp.socke && d > 0 ? { ...sp, shoes: sp.socke } : sp, B.lw / 62); // sp.socke: ein Schuh fehlt
   };
   // Arme
   const LEN = B.arm[0] + B.arm[1], hk = [neck[0] + s * B.hr * .05, neck[1] - B.hr * .9], kw = gesicht(W), ks = B.hr / 150, HS = B.aw / 54 * (sp.handS || 1) * 1.02;
@@ -408,11 +449,11 @@ function drawChar(c, sp, st, t) {
     if (ferner && hoch && Math.abs(s) > .5 && !kopfnah) eb = 'hinten';
     return { s: sh, k: r.k, h: r.b, type: q2 && ak < .5 ? q2.hand : q.hand, d, S, eb, ang: Math.atan2(r.b[1] - r.k[1], r.b[0] - r.k[0]), kurz: Math.hypot(r.b[0] - r.k[0], r.b[1] - r.k[1]) }; };
   const arme = { L: arm(-1), R: arm(1) }; for (const a of [arme.L, arme.R]) if (a.kurz < 26) a.ang = lerp(Math.PI / 2 + (nah ? 0 : 0), a.ang, cl(a.kurz / 26));
-  const malArm = a => { const f = sp.sleeve || sp.top || '#ff8a1f';
+  const malArm = a => { const f = (a.d < 0 ? sp.sleeveL : sp.sleeveR) || sp.sleeve || sp.top || '#ff8a1f';
     if (sp.short) { tube(c, a.s, a.k, a.h, B.aw * .72, skin); tube(c, a.s, [lerp(a.s[0], a.k[0], .4), lerp(a.s[1], a.k[1], .4)], [lerp(a.s[0], a.k[0], .62), lerp(a.s[1], a.k[1], .62)], B.aw * 1.02, f); }
     else { tube(c, a.s, a.k, a.h, B.aw, f); if (sp.outfit === 'track') line(c, [a.s, a.k, a.h], 7, '#ffffff'); c.save(); c.translate(a.h[0], a.h[1]); c.rotate(a.ang); shape(c, rr(-6, -B.aw * .54, 18, B.aw * 1.08, 7), sp.cuff || shade(f, -.12), { lw: 7, shW: 8 }); c.restore(); }
     const hx = a.h[0] + Math.cos(a.ang) * 16, hy = a.h[1] + Math.sin(a.ang) * 16, hd = Math.abs(s) > .5 ? sgn(s) : a.d * sgn(z), g = st.held && st.held[a.S], G = () => { c.save(); c.translate(hx, hy); g.draw(c, a.ang); c.restore(); };
-    if (g && g.under) G(); hand(c, a.type, hx, hy, a.ang, hd, HS, skin); if (g && !g.under) G(); };
+    if (g && g.under) G(); hand(c, a.type, hx, hy, a.ang, hd, sp.handschuh ? HS * 1.42 : HS, sp.handschuh || skin); if (g && !g.under) G(); };
   const ebene = e => { for (const d of reihe) { const a = arme[seite(d)]; if (a.eb === e) malArm(a); } };
   const rucksack = (vorn) => { if (!sp.backpack) return; const f = sp.backpack, W2 = B.tw; c.save(); c.translate(hip[0], hip[1]); c.rotate(lean);
     if (!vorn && z > -.25) shape(c, rr(lerp(-W2 * .66, s > 0 ? -W2 * .86 : W2 * .06, s2), -B.th * .97, lerp(W2 * 1.32, W2 * .8, s2), B.th * .8, 34), f);
@@ -457,4 +498,4 @@ function spiel(st, o, h) {
   if (h.ort && o.freq === undefined) { const dt = 1 / 30, bis = Math.max(0, tt), n = Math.ceil(bis / dt); let weg = 0, p = h.ort(0); for (let i = 1; i <= n; i++) { const t = Math.min(bis, i * dt), q = h.ort(t), dx = (q[0] - p[0]) / q[2], dy = (q[1] - p[1]) / q[2] * 2.2, w = drehBei(t) * D, sx = Math.sin(w) * (o.flip ? -1 : 1), v = dx * sx + dy * Math.cos(w); weg += Math.max(Math.hypot(dx, dy), Math.abs(dx) / Math.max(.5, Math.abs(sx))) * (v < -1e-6 ? -1 : 1); p = q; } st.weg = weg + (o.phase || 0) * 300; }
   return st;
 }
-module.exports = { drawChar, kopf2, Wickel, kugel, zylinder, morph, norm, gesicht, st01, H2, A3, spiel };
+module.exports = { gehoer, drawChar, kopf2, Wickel, kugel, zylinder, morph, norm, gesicht, st01, H2, A3, spiel };

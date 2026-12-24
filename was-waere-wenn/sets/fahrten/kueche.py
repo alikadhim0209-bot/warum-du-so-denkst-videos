@@ -1,7 +1,7 @@
 """Kamerafahrten kueche (Version 2)."""
 # ---------- Kapitel "pause" (shots3d/05_pause.js), Fahrten pau* ----------
 # Nur wenn eine pau-Fahrt verlangt ist: vierte Wand eingerichtet, Esstisch fuer drei (Opas Platz rechts bleibt fuer den Rollstuhl frei).
-if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+if ANSICHT == 'a' and any(_w.startswith(('pau', 'st')) for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     _FIN = '--final' in sys.argv
 
     def P(id, *S, **k):
@@ -47,7 +47,46 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
     P('pau6', ((-.6, -.1, 1.22), (-1.32, 2.05, 1.02), 34))                                                                                     # Topf nah (steht)
     P('pau7', ((.1, 2.1, 1.42), (-1.22, 1.4, 1.12), 24))                                                                                    # Blick vom Herd zurueck (steht)
     P('pau8', ((-2.0, -.35, 1.62), (-2.72, 1.75, 1.06), 31))                                                                                    # Kuehlschrank (steht)
+    # ---------- Folge 4 ----------
+    P('st1', ((-1.75, -.55, 1.4), (-.45, 1.9, 1.1), 29), ((-1.45, -.65, 1.38), (-.4, 1.9, 1.1), 29), samples=5 if _FIN else 3)      # Toaster
+    P('st2', ((.55, -1.95, 1.4), (1.9, .7, .95), 29), ((.9, -2.0, 1.36), (1.9, .7, .95), 29), samples=5 if _FIN else 3)          # Esstisch
+    P('st3', ((2.9, -1.3, 1.45), (.6, 1.3, 1.0), 28), ((2.5, -1.45, 1.4), (.6, 1.3, 1.0), 28), samples=5 if _FIN else 3)          # Tisch mit Zeile dahinter
 # ---------- Kapitel "schule" (shots3d/07_schule.js), Fahrten cs* ----------
 if ANSICHT == 'a' and any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     bpy.context.scene.view_settings.exposure = .1
     fahrt('kueche', 'cs1', [{'pos': (-1.15, -1.75, 1.2), 'ziel': (.45, 1.1, .92), 'linse': 28}], samples=4 if '--final' in sys.argv else 3)                 # Ei in Ruhe (steht)
+# ---------- Folge 2 (ep02-lautstaerke), Fahrten e2* ----------
+if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    _FIN2 = '--final' in sys.argv; bpy.context.view_layer.update()
+
+    def Z(id, *S, **k):
+        fahrt('kueche', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
+    bpy.context.scene.view_settings.exposure = .1
+    for _o in CA.o:
+        bpy.data.objects.remove(_o)
+    group(chair, TX - .86, TY, 0, 90); group(chair, TX + .86, TY, 0, -90)      # DU links, Tante Irmi rechts
+    for _o in [o for o in bpy.data.objects if o.name.startswith('e') and False]:
+        pass
+    for _o in [o for o in bpy.data.objects if o.type in ('MESH', 'CURVE') and max(o.dimensions) < .6]:      # alte Uhr links weg, eine ueber der Tuer
+        _c = sum(((_o.matrix_world @ Vector(c)) for c in _o.bound_box), Vector()) / 8
+        if abs(_c.x - 1.27) < .26 and _c.y > 2.3 and abs(_c.z - 2.42) < .26:
+            bpy.data.objects.remove(_o)
+    group(uhr, DX, YB - .03, 2.5, 0, .8)
+    gegenwand(-4.6, 7.4, H, mat('#f4cd84', noise=.05), sockel=mat('#5fae8a', .55), sockelh=.9, leiste='#fff3dc')
+    group(lambda: picture(0, 0, 1.55, .62, .5, '#8fd0ff', '#ffe28a'), 3.495, .55, 0, -90)
+    if 'e2n' not in sys.argv[sys.argv.index('--fahrt') + 1]:
+        Z('e2k1', ((1.35, -2.75, 1.45), (1.98, .6, 1.0), 28), ((1.9, -2.7, 1.4), (1.98, .6, 1.0), 28))   # beide am Tisch
+        Z('e2k2', ((.42, -.5, 1.42), (2.75, .72, 1.02), 28))                          # ueber DU auf Irmi
+        Z('e2k3', ((3.3, -.75, 1.42), (1.2, .72, 1.0), 28))                           # ueber Irmi auf DU
+        Z('e2k4', ((1.95, -.75, 1.18), (2.8, .62, 1.14), 27))                        # Irmi nah
+        Z('e2k5', ((2.05, -.75, 1.14), (1.15, .62, 1.06), 28))                        # DU nah
+        Z('e2k6', ((1.35, -.4, 1.5), (2.0, 2.5, 1.5), 25))                           # Tuer mit Uhr
+        Z('e2k7', ((-1.6, -2.7, 1.6), (1.35, 1.0, .98), 30), ((-1.0, -2.8, 1.55), (1.4, 1.0, 1.0), 30))   # ganze Kueche
+        Z('e2k8', ((1.2, -.45, 1.2), (1.98, .62, .8), 36))                            # Tischplatte
+        Z('e2k9', ((1.3, -.9, 1.35), (-1.1, 2.1, 1.05), 28))                          # Herd, Wand, Regal
+# ---------- Folge 3 (shots3d/05_muetze.js), Fahrten n* : nur wenn verlangt ----------
+if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    def N(id, *S, **k):
+        fahrt('kueche', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
+    N('n1', ((1.2, -1.75, 1.2), (1.95, .95, .92), 29), ((1.45, -1.45, 1.14), (1.96, .95, .92), 29))      # Esstisch von vorn
+    N('n2', ((2.75, -1.55, 1.32), (.7, 1.25, 1.02), 28), ((2.45, -1.5, 1.28), (.7, 1.25, 1.02), 28))     # Gegenseite, Kuechenzeile

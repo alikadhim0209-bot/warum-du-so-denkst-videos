@@ -161,3 +161,11 @@ if ANSICHT == 'a':
     L('woh13', ((1.22, .12, .99), (2.04, 1.6, .9), 40))                                                                                       # Opas Tasse nah
     L('woh14', ((3.22, 1.62, 1.42), (.44, .43, .62), 25), ((3.12, 1.56, 1.4), (.44, .43, .62), 25))                                               # an Opas Kopf vorbei aufs Kind
     L('woh15', ((.72, 1.12, .62), (.52, -.4, .48), 30), ((.6, .98, .6), (.52, -.4, .48), 30))                                                      # Kind neben dem Tisch, von hinten im Raum gesehen
+# ---------- Folge 2 (ep02-lautstaerke), Fahrten e2* ----------
+if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    _FIN2 = '--final' in sys.argv; bpy.context.view_layer.update()
+
+    def Z(id, *S, **k):
+        fahrt('wohnzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
+    Z('e2w1', ((.35, -1.35, 1.2), (-1.35, 1.6, .68), 29), ((-.05, -1.45, 1.15), (-1.35, 1.6, .68), 29))   # Sofa
+    Z('e2w2', ((-.45, -.75, 1.12), (-1.35, 1.6, .86), 33))

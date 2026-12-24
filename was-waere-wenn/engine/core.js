@@ -71,8 +71,8 @@ function loadEpisode(ep) {
   const chapters = []; for (const l of tl.lines) { let c = chapters.find(c => c.id === l.ch); if (!c) chapters.push(c = { id: l.ch, lines: [] }); c.lines.push(l); }
   const norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
   const find = (c, from, word, n = 1) => { // from: Startzeit (global)
-    const q = norm(word); let hits = [], k = n;
-    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && norm(w[0]).startsWith(q)) { hits.push(w); if (--k === 0) return w; }
+    const genau = word[0] === '=', roh = w => w.replace(/[^A-Za-zÄÖÜäöüß0-9]/g, ''), q = genau ? roh(word) : norm(word); let hits = [], k = n; // '=Wort': ganzes Wort, Gross/Klein genau
+    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && (genau ? roh(w[0]) === q : norm(w[0]).startsWith(q))) { hits.push(w); if (--k === 0) return w; }
     throw new Error(`Wort "${word}" (${n}.) nicht gefunden in ${c.id} ab ${from.toFixed(2)}`);
   };
   const shots = [];
@@ -196,7 +196,7 @@ class K {
       const p = F3.stand(this, o, tt, 1), hoch = num(o.hoch, 0), s = p.ppm / 400 * num(o.s, 1), dx = num(o.dx, 0), dy = num(o.dy, 0) - hoch * p.ppm * p.ys, q = {}; for (const i in o) q[i] = isKf(o[i]) && i !== 'welt' && typeof o[i][0][1] === 'number' ? kf(o[i], tt) : o[i];
       if (o.blick !== undefined || o.zu !== undefined) { const d = F3.drehung(this, o, p, tt); q.dreh = isKf(d) ? kf(d, tt) : d; }
       const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; R.Look.strich = F3.strich(s, o.strich);
-      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, wand: o.wand, weit: o.weit, gross: o.gross }); R.Look.freeze = keep; R.Look.strich = 1;
+      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, wand: o.wand, weit: o.weit, gross: o.gross, unten: o.unten, kontakt: o.kontakt }); R.Look.freeze = keep; R.Look.strich = 1;
       return { x: p.x + dx, y: p.y + dy, z: p.z, s, ppm: p.ppm };
     }
     const p = this._at(o.at || [960, 540, 400], tt), s = p.ppm / 400 * num(o.s, 1), c = this.ctx, dx = num(o.dx, 0), dy = num(o.dy, 0);
@@ -286,6 +286,7 @@ function frame(E, ctx, T) {
 }
 // art: undefined = alle Fahrtbilder der Shots berechnen, { zeiten: [...] } = nur diese Sekunden, { grob: true } = nur Stuetzbild (Fehlertest), { ohne: true } = keine
 async function preload(E, shots, art = {}) {
+  if (global.WARTE) await Promise.all(global.WARTE); // Bilder, die eine Folge selbst laedt (z. B. ep02 _ep2.js: Schwan)
   const L = shots || E.shots; for (const s of new Set(L.filter(s => !s.opt.fahrt).map(s => s.set))) await loadPlate(s);
   const L3 = L.filter(s => s.opt.fahrt); if (!L3.length || art.ohne) return;
   if (art.grob) await F3.grobLaden(E, L3); else F3.vorbereiten(E, L3, module.exports, art.zeiten);

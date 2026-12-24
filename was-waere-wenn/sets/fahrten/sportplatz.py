@@ -75,3 +75,39 @@ if ANSICHT == 'a' and (_will == 'alle' or 'hoo' in _will):
     L('hoo12', ((-6.9, 9.8, .5), (-5.55, 12.4, .66), 28), ((-6.7, 10.2, .8), (-5.55, 12.4, .86), 28), ((-6.45, 10.75, 1.12), (-5.55, 12.4, 1.04), 28))   # DU, weit weg, Halbprofil
     L('hoo13', ((-2.35, .3, .5), (-.6, 1.8, .74), 30), ((-2.2, .42, .48), (-.6, 1.8, .74), 30))                                              # Herr Brandt im Gras
     L('hoo14', ((-4.6, 9.2, 1.3), (-.1, 1.9, .85), 60), ((-4.3, 8.75, 1.28), (-.1, 1.9, .85), 60))                                             # alle gucken
+# ---------- Folge 2 (ep02-lautstaerke), Fahrten e2* ----------
+if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    _FIN2 = '--final' in sys.argv; bpy.context.view_layer.update()
+
+    def Z(id, *S, **k):
+        fahrt('sportplatz', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
+    Z('e2p1', ((-3.2, -6.4, 1.45), (-.6, 2, .75), 26), ((-2.4, -6.6, 1.45), (-.6, 2, .75), 26))
+    Z('e2p2', ((-2.0, -3.4, 1.2), (.4, .3, 1.05), 30))
+
+# ---------- Folge 3 (Kapitel spiel und frage): Fahrten n1-n6, Blicke nur nach Norden und Osten ----------
+if ANSICHT == 'a' and _will.startswith('n'):
+    for _o in bpy.data.objects:                                              # der Baum neben der alten Kamera steht sonst im Bild
+        _q = _o.matrix_world @ ((Vector(_o.bound_box[0]) + Vector(_o.bound_box[6])) / 2) if _o.type == 'MESH' else None
+        if _q and math.hypot(_q.x + 7.6, _q.y + 6.4) < 3.2 and _q.z > .3:
+            _o.hide_render = True
+        if _o.type == 'FONT' and 'BERGHEIM' in _o.data.body:                 # andere Stadt
+            _o.data.body = 'OBERNICKEN'
+    _TX = -16.5                                                             # zweites Tor im Westen, offen nach +x
+    for _y in (GY0, GY1):
+        cyl(_TX, _y, 0, .06, GH, wh); ball(_TX, _y, GH, .064, wh)
+        tube([(_TX, _y, GH), (_TX - .55, _y, GH - .03), (_TX - 1.55, _y, .05), (_TX, _y, .05)], .025, mat('#dfe5f0', .4))
+    tube([(_TX, GY0 - .06, GH), (_TX, GY1 + .06, GH)], .06, wh)
+    netgrid(lambda u, v: (_TX - (back(u, v)[0] - GX), *back(u, v)[1:]), 34, 20)
+    line(_TX, -9, _TX, 17); line(_TX, .8, _TX + 3.2, .8); line(_TX, 10.2, _TX + 3.2, 10.2); line(_TX + 3.2, .8, _TX + 3.2, 10.2)
+    lawn(-17, -6, -6.5, 11, 70)
+    lawn(6, -1, 9, 12, 200)
+
+    def Ln(id, *S):
+        _f = '--final' in sys.argv
+        fahrt('sportplatz', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], flicken=1 if _f else 0, samples=6 if _f else 3, exposure=.12)
+    Ln('n1', ((-1.0, 2.6, 1.25), (4.6, 5.6, 1.15), 27), ((-.3, 2.9, 1.25), (4.6, 5.6, 1.15), 27))           # auf das rechte Tor
+    Ln('n2', ((-6.6, -5.6, 1.75), (-6.0, 8, 1.3), 18), ((-5.4, -5.6, 1.75), (-6.0, 8, 1.3), 18))            # beide Tore, ganzes Feld
+    Ln('n3', ((7.6, 1.6, .95), (7.0, 9, 1.0), 28), ((7.5, 2.0, .95), (7.0, 9, 1.0), 28))                    # hinter dem Tor, tief: Lotte
+    Ln('n4', ((6.6, 3.0, 1.0), (9.6, 7.6, 1.08), 29), ((6.8, 3.2, 1.0), (9.6, 7.6, 1.08), 29))              # Gegenblick nach Nordosten
+    Ln('n5', ((-9.6, 1.0, 1.35), (-16.0, 7.6, 1.2), 27), ((-10.2, 1.4, 1.35), (-16.0, 7.6, 1.2), 27))       # auf das linke Tor
+    Ln('n6', ((-6.0, 2.2, 1.4), (-3.6, 14, 1.5), 27), ((-5.0, 2.2, 1.4), (-2.6, 14, 1.5), 27))              # Mittelfeld

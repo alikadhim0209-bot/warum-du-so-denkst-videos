@@ -65,11 +65,15 @@ def ausgleich(x):  # gleiche Spitze klingt nicht gleich laut: auf aehnliche empf
 
 
 ev = list(E['sfx']) + [dict(name='freeze', t=a - .3, vol=.8) for a, b in E['freeze'] if a > .1] + [dict(name='unfreeze', t=b - .245, vol=.6) for a, b in E['freeze'] if b < E['total'] - .5]
+stopps = [v for v in ev if v['name'] == 'stopp']  # k.sfx('stopp', t, 1, { was: 'bell' }) daempft dieses Geraeusch ab t sofort ab
 for v in ev:
-    if not v['vol']: continue
+    if not v['vol'] or v['name'] == 'stopp': continue
     f = os.path.join(ROOT, 'audio/sfx', v['name'] + '.wav')
     if not os.path.exists(f): miss.add(v['name']); continue
     x = S[v['name']] if v['name'] in S else S.setdefault(v['name'], ausgleich(rd(f))); a = max(0, int(v['t'] * SR)); b = min(N, a + len(x)); p = v.get('pan', 0)
+    for q in stopps:
+        n = int(q['t'] * SR) - a
+        if q['was'] == v['name'] and 0 < n < b - a: r = min(n, int(.05 * SR)); x = x[:n].copy(); x[n - r:] *= np.linspace(1, 0, r, dtype=np.float32)[:, None]; b = a + n
     if b > a: sfx[a:b] += x[:b - a] * v['vol'] * db(-8) * np.array([1 - max(0, p), 1 + min(0, p)], np.float32)
 if miss: print('Geraeusche fehlen:', sorted(miss))
 sfx *= (1 - duck * (1 - db(-3)))[:, None]
