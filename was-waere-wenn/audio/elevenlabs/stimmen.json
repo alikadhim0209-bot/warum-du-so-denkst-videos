@@ -18,5 +18,11 @@
  "STOLL":      {"name": "Irene",       "voice_id": "NkMe1eztMQReztnhYfeX", "rolle": "Amt (Folge 6)"},
  "SCHIRI":     {"name": "Volker",      "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Schiedsrichter (Folge 6)"},
  "BLEI":       {"name": "Reinhardt",   "voice_id": "xTKpeAf5MDgnOmAFEywI", "rolle": "Drucker (Folge 7), kostet mehr je Zeichen"},
- "KRANZ":      {"name": "Hobbs",       "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "alter Nachbar (Folge 7)"}
+ "KRANZ":      {"name": "Hobbs",       "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "alter Nachbar (Folge 7)"},
+  "EDDA": {"name": "Merle", "voice_id": "QXHnki3JKYlV5gTqZISB", "rolle": "stille Mitschuelerin (Folge 8)"},
+  "KOSCHEL": {"name": "Hobbs", "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "Riesenrad (Folge 8)"},
+  "WIEBKE": {"name": "Nina Berg", "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "grosse Schwester (Folge 9)"},
+  "BUERGERMEISTER": {"name": "Cornelius", "voice_id": "2baru8J0e15nxuG3bzXy", "rolle": "Buergermeister (Folge 10)"},
+  "ROSI": {"name": "Nina Berg", "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Kiosk (Folge 10)"},
+  "ROHRBACH": {"name": "Hobbs", "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "Nachbar (Folge 10)"}
 }
