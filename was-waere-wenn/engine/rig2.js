@@ -364,6 +364,12 @@ const ik3 = (a, b, l1, l2, h) => { // Gelenk zwischen a und b, h = Richtungshinw
 // ---------- Schuh: Richtung aus dem Drehwinkel ----------
 function schuhlage(w, d, neig) { const S = Math.sin(w * D), z = Math.cos(w * D), r = S + d * .45 * Math.abs(z) * (z < 0 ? -1 : 1), q = Math.abs(r), L = q < .45 ? lerp(.3, .62, q / .45) : lerp(.62, 1, cl((q - .45) / .5)), m = sgn(r), a = -neig * D * m * cl(Math.abs(S) * 1.2, .25, 1), ho = p => p[0] * m * Math.sin(a) + p[1] * Math.cos(a); return { L, m, a, dy: 16 - Math.max(ho([-36, 16]), ho([80 * L - 2, 16])) }; }
 function schuh(c, x, y, q, sp, s) { const { L, m, a } = q, f = sp.shoes || '#ffffff'; c.save(); c.translate(x, y); c.rotate(a); c.scale(s * m, s);
+  if (sp.zehen) { // nackter, schmutziger Fuss: Haut am Spann, Zehen statt Sohle
+    const w = 36 + 80 * L, fuss = k => { k.moveTo(-26, -36); k.lineTo(22 * L, -36); k.quadraticCurveTo(34 * L, -20, 58 * L, -10); k.quadraticCurveTo(76 * L, -4, 72 * L, 14); k.lineTo(-26, 14); k.quadraticCurveTo(-42, 8, -34, -8); k.quadraticCurveTo(-28, -18, -26, -36); k.closePath(); };
+    shape(c, fuss, f, { shW: 14, lw: 8 }); c.save(); c.beginPath(); fuss(c); c.clip(); c.fillStyle = col(sp.skin); c.beginPath(); c.moveTo(-60, -50); c.lineTo(80, -50); c.lineTo(80, -30); [[40, -22], [28, -27], [16, -19], [4, -25], [-8, -17], [-20, -23], [-60, -18]].forEach(p => c.lineTo(p[0] * (p[0] > 0 ? L : 1), p[1])); c.closePath(); c.fill(); c.restore();
+    c.beginPath(); fuss(c); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
+    for (let i = 0; i < 5; i++) { const r = i === 4 ? 14 : 9 + i * .5, zx = -36 + w * (.42 + i * .145) - 6, zy = 10 - (i === 4 ? 3 : 0); shape(c, k => { k.moveTo(zx + r, zy); k.arc(zx, zy, r, 0, 6.2832); k.closePath(); }, shade(f, .16), { lw: 5, sh: false }); }
+    c.restore(); return; }
   shape(c, k => { k.moveTo(-30, -34); k.lineTo(24 * L, -34); k.quadraticCurveTo(38 * L, -18, 66 * L, -12); k.quadraticCurveTo(78 * L, -4, 74 * L, 8); k.lineTo(-32, 8); k.closePath(); }, f, { shW: 16, lw: 8 }); shape(c, rr(-36, 2, 36 + 80 * L, 14, 7), sp.sole || '#ffffff', { lw: 7, sh: false }); if (sp.shoeC2) line(c, [[4 * L, -26], [22 * L, -4]], 8, sp.shoeC2); c.restore(); }
 
 // ---------- Figur ----------
