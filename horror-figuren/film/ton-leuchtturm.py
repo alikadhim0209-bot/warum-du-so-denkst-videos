@@ -49,7 +49,7 @@ for k, z in Z.items():
     if z['wer'] == 'funk': y, pan = hall(tele(x), .25, 2500, .08), .1
     elif k in DRAUSSEN: y, pan = hall(wand(x), .5, 2200, .14)*1.1, .12
     else: y, pan = hall(x, *RAUM[o]), 0
-    leg(st, t0, y, 1, pan)
+    leg(st, t0, y, dict(S1=1.6, S0=1.15, S2=1.15, S3=1.25, S19=1.25, J9=1.15).get(k, 1), pan)   # draussen gegen den Sturm etwas lauter
 W = lambda t: next(i for i, w in enumerate(Z['S8']['w']) if w['t'].startswith(t)); sw = Z['S8']['w']   # Echo: dieselbe Aufnahme, zerhackt
 def echo():
     for t, wort in zip((.35, 2.35, 4.35), ('Dreiundzwanzig', 'Null', 'Zwei')):
@@ -127,7 +127,7 @@ spann(a('LICHT10', .3), a('TOMALLEIN', 1.2), (146.83, 220, 293.66), .030, 1.8, 1
 spann(a('RINGEN'), a('REIN1', .3), (146.8, 155.6, 220), .040); spann(a('J8'), a('J9'), (110, 116.5, 164.8), .038); spann(a('SCHRIFT', 3.5), e('J13', .4), (146.8, 155.6, 233), .034); spann(a('FINGER'), a('SPRUNG1', .3), (138.6, 146.8, 207.7, 220), .042, 2.5, .2)
 spann(e('F2', -.3), a('F3', .8), (87.3, 92.5, 130.8), .055, 1.0, 1.2, 1700); spann(e('J18'), a('RAUSCH'), (110, 116.5, 174.6), .034); spann(a('PFIFF', .03), a('PFIFF', 1.3), (311, 330, 466), .045, .03, .5, 4500, .008); spann(a('KNARR'), a('SPUREN', .5), (98, 103.8, 146.8), .042)
 spann(a('SPUREN'), a('ENDE5'), (110, 116.5, 164.8), .034, 3, 1.5); spann(e('J25', -.3), a('RUNTER', 1.5), (92.5, 98, 138.6), .04); spann(a('SCHRITTE', .3), a('RAUS6', .4), (233, 247, 311, 330), .060, .15, .3, 4200, .008)
-spann(a('DREI6', .15), a('X0', .3), (146.8, 155.6, 220, 233), .055, .05, .9, 3000); spann(a('S1'), a('REIN6', .9), (155.6, 164.8, 233, 247), .055, 1.2, .3, 3400); spann(a('DREHT7'), a('STIEFEL', .8), (207.7, 220, 311), .048, .6, 1.2, 3000); spann(a('ROT'), a('OFEN'), (92.5, 138.6, 196), .044)
+spann(a('DREI6', .15), a('X0', .3), (146.8, 155.6, 220, 233), .055, .05, .9, 3000); spann(e('S1'), a('REIN6', .9), (155.6, 164.8, 233, 247), .055, 1.2, .3, 3400); spann(a('DREHT7'), a('STIEFEL', .8), (207.7, 220, 311), .048, .6, 1.2, 3000); spann(a('ROT'), a('OFEN'), (92.5, 138.6, 196), .044)
 spann(a('LISTE', .8), e('S6'), (87.3, 92.5, 130.8, 138.6), .050, 2.5, 1.2, 2000); spann(a('TROPFEN', 1.4), a('ECHO', .6), (220, 233, 329.6), .042, .8, 1.5, 3200, .006); spann(a('ECHO', 3), a('VIER', .25), (146.8, 155.6, 220, 233, 311), .060, 4, .08, 3800, .007)
 spann(a('DREI8', .15), a('S11', 1), (146.8, 155.6, 220), .050, .05, 1.2); spann(a('T2'), a('STILL9', .4), (146.8, 155.6, 220, 233), .045, 2.5, .5); spann(a('SCHLAG94', .3), a('DREI10', .3), (110, 146.8, 164.8), .042); spann(a('ERKENNT', .2), a('GEHT10', 2.5), (98, 146.8, 155.6), .044, 1.2, 2); spann(a('SEITE10', .8), a('AUS', .02), (110, 116.5, 164.8, 233, 247), .065, 3.6, .03, 3600, .006)
 for t, g in ((a('KLOPF1', .25), .3), (a('SPRUNG1', .8), .4), (e('F2', -.1), .35), (a('PFIFF'), .3), (a('SCHRITTE', .3), .35), (a('DREI6', .15), .4), (a('DREHT7', .5), .35), (a('LISTE', 2.6), .35), (a('TROPFEN', 1.3), .3), (a('DREI8', .15), .45), (a('ERKENNT', .6), .35), (a('AUS'), .55)): leg(fx, t, wumm(37, 2.4, .15), g*.75)
@@ -137,7 +137,7 @@ def herz(h0, h1, g0, g1, s0, s1):
         u = (t - h0)/(h1 - h0); y = zeit(.22); x = rand(np.sin(2*np.pi*(52*y + 1.2*(1 - np.exp(-y*30))))*np.exp(-y*17)); [leg(fx, t + o, x, g*(g0 + (g1 - g0)*u)) for o, g in ((0, 1), (.19, .7))]; t += s0 + (s1 - s0)*u
 herz(a('WARTEN', 1.5), a('ATMET'), .10, .26, 1.05, .8); herz(a('SPUREN', 1), a('ENDE5'), .12, .24, 1, .8); herz(a('STILL9'), a('SIEHT9', 1), .22, .16, .85, 1.1); herz(a('SEITE10', .5), a('AUS'), .12, .32, 1, .62)
 # ---- Mischung
-d2 = duck[:, None]; rest = mus*d2 + raum*(.42 + .58*d2) + fx*(.5 + .5*d2)
+d2 = (duck*stufen([(0, 1), (a('WEICHT', 2.0), .55), (e('S1', .1), 1)], .3))[:, None]; rest = mus*d2 + raum*(.42 + .58*d2) + fx*(.5 + .5*d2)
 i = int(a('AUS')*SR); rest[i:] *= kurve([(0, 1), (a('AUS'), 1), (a('AUS', 2.6), 0), (D, 0)], .1)[i:, None]
 m = filt(st*1.0 + rest, 28); m = np.tanh(m*1.4)/1.4; sf.write(B + '/roh.wav', (m/max(1, np.abs(m).max())).astype('f4'), SR, subtype='FLOAT')
 print('Spitze %.2f, Rest %.1f dB' % (np.abs(m).max(), q(rest))); print('Sekunden-Pegel je Ort:', {o: round(np.median([q(raum[int(t*SR):int((t + 1)*SR)]) for t in np.arange(1, D - 8) if ort(t) == o]), 1) for o in RAUM})
