@@ -1,0 +1,1636 @@
+{
+ "hinweis": "Teil C, Kapitel 09 bis 13. Zeiten in Sekunden ab Anfang der ganzen Folge, erzeugt mit engine/cli.js events. Ersetzt fuer diese Kapitel alle bisherigen Geraeusche und Stimmungen.",
+ "kapitel": {
+  "klassenfahrt": {
+   "start": 319.78,
+   "dauer": 33.7
+  },
+  "schnee": {
+   "start": 353.48,
+   "dauer": 40.1
+  },
+  "gewitter": {
+   "start": 393.58,
+   "dauer": 37.35
+  },
+  "gurke": {
+   "start": 430.93,
+   "dauer": 47.1
+  },
+  "baeckerei": {
+   "start": 478.03,
+   "dauer": 31.64
+  }
+ },
+ "total": 1040.98,
+ "sfx": [
+  {
+   "name": "hop",
+   "t": 319.98,
+   "vol": 0.25,
+   "id": "klassenfahrt#1"
+  },
+  {
+   "name": "hop",
+   "t": 320.4,
+   "vol": 0.25,
+   "id": "klassenfahrt#1"
+  },
+  {
+   "name": "hop",
+   "t": 320.82,
+   "vol": 0.25,
+   "id": "klassenfahrt#1"
+  },
+  {
+   "name": "hop",
+   "t": 321.24,
+   "vol": 0.25,
+   "id": "klassenfahrt#1"
+  },
+  {
+   "name": "creak",
+   "t": 323.17,
+   "vol": 0.6,
+   "id": "klassenfahrt#3"
+  },
+  {
+   "name": "pop",
+   "t": 323.9,
+   "vol": 0.5,
+   "id": "klassenfahrt#3"
+  },
+  {
+   "name": "laugh",
+   "t": 324.98,
+   "vol": 0.25,
+   "id": "klassenfahrt#4"
+  },
+  {
+   "name": "paper",
+   "t": 331.4,
+   "vol": 0.8,
+   "id": "klassenfahrt#6"
+  },
+  {
+   "name": "tick",
+   "t": 337.78,
+   "vol": 0.4,
+   "id": "klassenfahrt#10"
+  },
+  {
+   "name": "tick",
+   "t": 338.18,
+   "vol": 0.4,
+   "id": "klassenfahrt#10"
+  },
+  {
+   "name": "tick",
+   "t": 338.58,
+   "vol": 0.4,
+   "id": "klassenfahrt#10"
+  },
+  {
+   "name": "tick",
+   "t": 338.98,
+   "vol": 0.4,
+   "id": "klassenfahrt#10"
+  },
+  {
+   "name": "squeak",
+   "t": 339.76,
+   "vol": 0.3,
+   "id": "klassenfahrt#11"
+  },
+  {
+   "name": "squeak",
+   "t": 340.46,
+   "vol": 0.3,
+   "id": "klassenfahrt#11"
+  },
+  {
+   "name": "swish",
+   "t": 342.39,
+   "vol": 0.4,
+   "id": "klassenfahrt#12"
+  },
+  {
+   "name": "paper",
+   "t": 347.14,
+   "vol": 1,
+   "id": "klassenfahrt#15"
+  },
+  {
+   "name": "paper",
+   "t": 351.12,
+   "vol": 0.5,
+   "id": "klassenfahrt#16"
+  },
+  {
+   "name": "wind",
+   "t": 353.48,
+   "vol": 0.4,
+   "id": "schnee#1"
+  },
+  {
+   "name": "chirp",
+   "t": 356.85,
+   "vol": 0.3,
+   "id": "schnee#2"
+  },
+  {
+   "name": "munch",
+   "t": 364.18,
+   "vol": 0.2,
+   "id": "schnee#5"
+  },
+  {
+   "name": "bling",
+   "t": 374.74,
+   "vol": 0.5,
+   "id": "schnee#10"
+  },
+  {
+   "name": "bling",
+   "t": 375.74,
+   "vol": 0.5,
+   "id": "schnee#10"
+  },
+  {
+   "name": "wind",
+   "t": 374.24,
+   "vol": 0.3,
+   "id": "schnee#10"
+  },
+  {
+   "name": "swish",
+   "t": 381.31,
+   "vol": 0.3,
+   "id": "schnee#12"
+  },
+  {
+   "name": "swish",
+   "t": 383.63,
+   "vol": 0.25,
+   "id": "schnee#13"
+  },
+  {
+   "name": "swish",
+   "t": 384.63,
+   "vol": 0.25,
+   "id": "schnee#13"
+  },
+  {
+   "name": "wind",
+   "t": 393.58,
+   "vol": 0.7,
+   "id": "gewitter#1"
+  },
+  {
+   "name": "rumble",
+   "t": 395.48,
+   "vol": 0.8,
+   "id": "gewitter#1"
+  },
+  {
+   "name": "rumble",
+   "t": 398.87,
+   "vol": 0.6,
+   "id": "gewitter#2"
+  },
+  {
+   "name": "snore",
+   "t": 397.77,
+   "vol": 0.4,
+   "id": "gewitter#2"
+  },
+  {
+   "name": "crack",
+   "t": 400.27,
+   "vol": 1,
+   "id": "gewitter#3"
+  },
+  {
+   "name": "rumble",
+   "t": 400.42,
+   "vol": 1,
+   "id": "gewitter#3"
+  },
+  {
+   "name": "metal",
+   "t": 401.86,
+   "vol": 0.6,
+   "id": "gewitter#4"
+  },
+  {
+   "name": "metal",
+   "t": 402.61,
+   "vol": 0.6,
+   "id": "gewitter#4"
+  },
+  {
+   "name": "crash",
+   "t": 403.31,
+   "vol": 0.5,
+   "id": "gewitter#4"
+  },
+  {
+   "name": "rumble",
+   "t": 404.38,
+   "vol": 0.9,
+   "id": "gewitter#5"
+  },
+  {
+   "name": "crash",
+   "t": 405.38,
+   "vol": 0.7,
+   "id": "gewitter#5"
+  },
+  {
+   "name": "snore",
+   "t": 407.09,
+   "vol": 0.5,
+   "id": "gewitter#6"
+  },
+  {
+   "name": "snore",
+   "t": 408.39,
+   "vol": 0.4,
+   "id": "gewitter#6"
+  },
+  {
+   "name": "wind",
+   "t": 406.79,
+   "vol": 0.5,
+   "id": "gewitter#6"
+  },
+  {
+   "name": "snore",
+   "t": 408.57,
+   "vol": 0.6,
+   "id": "gewitter#7"
+  },
+  {
+   "name": "snore",
+   "t": 409.97,
+   "vol": 0.5,
+   "id": "gewitter#7"
+  },
+  {
+   "name": "rumble",
+   "t": 411.18,
+   "vol": 0.7,
+   "id": "gewitter#8"
+  },
+  {
+   "name": "bling",
+   "t": 413.33,
+   "vol": 1,
+   "id": "gewitter#9"
+  },
+  {
+   "name": "tick",
+   "t": 414.78,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 414.88,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 414.98,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.08,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.18,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.28,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.38,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.48,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.58,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.68,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.78,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.88,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 415.98,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "tick",
+   "t": 416.08,
+   "vol": 0.45,
+   "id": "gewitter#10"
+  },
+  {
+   "name": "hop",
+   "t": 416.6,
+   "vol": 0.3,
+   "id": "gewitter#11"
+  },
+  {
+   "name": "drip",
+   "t": 418.05,
+   "vol": 0.4,
+   "id": "gewitter#12"
+  },
+  {
+   "name": "drip",
+   "t": 419.35,
+   "vol": 0.4,
+   "id": "gewitter#12"
+  },
+  {
+   "name": "pop",
+   "t": 429.35,
+   "vol": 0.4,
+   "id": "gewitter#16"
+  },
+  {
+   "name": "ding",
+   "t": 431.43,
+   "vol": 0.35,
+   "id": "gurke#1"
+  },
+  {
+   "name": "ding",
+   "t": 432.18,
+   "vol": 0.35,
+   "id": "gurke#1"
+  },
+  {
+   "name": "ding",
+   "t": 432.93,
+   "vol": 0.35,
+   "id": "gurke#1"
+  },
+  {
+   "name": "ding",
+   "t": 433.68,
+   "vol": 0.35,
+   "id": "gurke#1"
+  },
+  {
+   "name": "drip",
+   "t": 434.14,
+   "vol": 0.5,
+   "id": "gurke#2"
+  },
+  {
+   "name": "drip",
+   "t": 434.49,
+   "vol": 0.5,
+   "id": "gurke#2"
+  },
+  {
+   "name": "ding",
+   "t": 434.34,
+   "vol": 0.35,
+   "id": "gurke#2"
+  },
+  {
+   "name": "click",
+   "t": 435.29,
+   "vol": 0.5,
+   "id": "gurke#3"
+  },
+  {
+   "name": "ding",
+   "t": 435.14,
+   "vol": 0.35,
+   "id": "gurke#3"
+  },
+  {
+   "name": "click",
+   "t": 436.1,
+   "vol": 0.7,
+   "id": "gurke#4"
+  },
+  {
+   "name": "engine",
+   "t": 436.36,
+   "vol": 0.3,
+   "id": "gurke#5"
+  },
+  {
+   "name": "ding",
+   "t": 436.76,
+   "vol": 0.35,
+   "id": "gurke#5"
+  },
+  {
+   "name": "engine",
+   "t": 437.24,
+   "vol": 0.22,
+   "id": "gurke#6"
+  },
+  {
+   "name": "chirp",
+   "t": 438.49,
+   "vol": 0.5,
+   "id": "gurke#7"
+  },
+  {
+   "name": "pop",
+   "t": 439.94,
+   "vol": 0.5,
+   "id": "gurke#8"
+  },
+  {
+   "name": "door",
+   "t": 441.12,
+   "vol": 0.3,
+   "id": "gurke#9"
+  },
+  {
+   "name": "door",
+   "t": 441.57,
+   "vol": 0.3,
+   "id": "gurke#9"
+  },
+  {
+   "name": "door",
+   "t": 442.02,
+   "vol": 0.3,
+   "id": "gurke#9"
+  },
+  {
+   "name": "thud",
+   "t": 442.12,
+   "vol": 0.35,
+   "id": "gurke#9"
+  },
+  {
+   "name": "thud",
+   "t": 442.52,
+   "vol": 0.35,
+   "id": "gurke#9"
+  },
+  {
+   "name": "thud",
+   "t": 442.97,
+   "vol": 0.35,
+   "id": "gurke#9"
+  },
+  {
+   "name": "whoosh",
+   "t": 445.2,
+   "vol": 0.3,
+   "id": "gurke#10"
+  },
+  {
+   "name": "thud",
+   "t": 446.62,
+   "vol": 0.5,
+   "id": "gurke#11"
+  },
+  {
+   "name": "streng",
+   "t": 447.5,
+   "vol": 0.3,
+   "id": "gurke#12"
+  },
+  {
+   "name": "creak",
+   "t": 448.25,
+   "vol": 0.5,
+   "id": "gurke#12"
+  },
+  {
+   "name": "sip",
+   "t": 451.26,
+   "vol": 0.5,
+   "id": "gurke#14"
+  },
+  {
+   "name": "creak",
+   "t": 453.58,
+   "vol": 0.4,
+   "id": "gurke#16"
+  },
+  {
+   "name": "tick",
+   "t": 454.49,
+   "vol": 0.4,
+   "id": "gurke#17"
+  },
+  {
+   "name": "tock",
+   "t": 455.09,
+   "vol": 0.4,
+   "id": "gurke#17"
+  },
+  {
+   "name": "tick",
+   "t": 457.12,
+   "vol": 0.35,
+   "id": "gurke#18"
+  },
+  {
+   "name": "tock",
+   "t": 457.72,
+   "vol": 0.35,
+   "id": "gurke#18"
+  },
+  {
+   "name": "chirp",
+   "t": 458.6,
+   "vol": 0.5,
+   "id": "gurke#19"
+  },
+  {
+   "name": "paper",
+   "t": 460.41,
+   "vol": 0.4,
+   "id": "gurke#20"
+  },
+  {
+   "name": "pop",
+   "t": 461.77,
+   "vol": 0.5,
+   "id": "gurke#20"
+  },
+  {
+   "name": "pop",
+   "t": 463.73,
+   "vol": 0.5,
+   "id": "gurke#21"
+  },
+  {
+   "name": "paper",
+   "t": 465.47,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 465.71,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 465.95,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 466.19,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 466.43,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 466.67,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 466.91,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 467.15,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "paper",
+   "t": 467.39,
+   "vol": 0.22,
+   "id": "gurke#22"
+  },
+  {
+   "name": "pop",
+   "t": 468.91,
+   "vol": 0.6,
+   "id": "gurke#24"
+  },
+  {
+   "name": "swish",
+   "t": 469.27,
+   "vol": 0.4,
+   "id": "gurke#24"
+  },
+  {
+   "name": "swish",
+   "t": 469.45,
+   "vol": 0.4,
+   "id": "gurke#24"
+  },
+  {
+   "name": "creak",
+   "t": 470.5,
+   "vol": 0.6,
+   "id": "gurke#25"
+  },
+  {
+   "name": "swish",
+   "t": 472.09,
+   "vol": 0.4,
+   "id": "gurke#27"
+  },
+  {
+   "name": "swish",
+   "t": 472.31,
+   "vol": 0.4,
+   "id": "gurke#27"
+  },
+  {
+   "name": "swish",
+   "t": 472.51,
+   "vol": 0.5,
+   "id": "gurke#27"
+  },
+  {
+   "name": "tick",
+   "t": 475.96,
+   "vol": 0.4,
+   "id": "gurke#30"
+  },
+  {
+   "name": "creak",
+   "t": 477.25,
+   "vol": 0.5,
+   "id": "gurke#31"
+  },
+  {
+   "name": "ding",
+   "t": 478.13,
+   "vol": 0.3,
+   "id": "baeckerei#1"
+  },
+  {
+   "name": "tick",
+   "t": 480.07,
+   "vol": 0.3,
+   "id": "baeckerei#2"
+  },
+  {
+   "name": "ding",
+   "t": 482.04,
+   "vol": 0.7,
+   "id": "baeckerei#3"
+  },
+  {
+   "name": "tick",
+   "t": 483.13,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "tick",
+   "t": 483.46,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "tick",
+   "t": 483.789,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "tick",
+   "t": 484.119,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "tick",
+   "t": 484.449,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "tick",
+   "t": 484.779,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "tick",
+   "t": 485.108,
+   "vol": 0.28,
+   "id": "baeckerei#4"
+  },
+  {
+   "name": "swish",
+   "t": 485.92,
+   "vol": 0.4,
+   "id": "baeckerei#5"
+  },
+  {
+   "name": "gasp",
+   "t": 492.31,
+   "vol": 0.5,
+   "id": "baeckerei#9"
+  },
+  {
+   "name": "pop",
+   "t": 493.56,
+   "vol": 0.4,
+   "id": "baeckerei#9"
+  },
+  {
+   "name": "whoosh2",
+   "t": 495.58,
+   "vol": 0.7,
+   "id": "baeckerei#10"
+  },
+  {
+   "name": "boing",
+   "t": 495.83,
+   "vol": 0.25,
+   "id": "baeckerei#10"
+  },
+  {
+   "name": "tick",
+   "t": 498.24,
+   "vol": 0.5,
+   "id": "baeckerei#12"
+  },
+  {
+   "name": "tock",
+   "t": 498.74,
+   "vol": 0.5,
+   "id": "baeckerei#12"
+  },
+  {
+   "name": "tick",
+   "t": 499.34,
+   "vol": 0.4,
+   "id": "baeckerei#13"
+  },
+  {
+   "name": "swish",
+   "t": 499.71,
+   "vol": 0.5,
+   "id": "baeckerei#13"
+  },
+  {
+   "name": "metal",
+   "t": 500.13,
+   "vol": 1,
+   "id": "baeckerei#14"
+  },
+  {
+   "name": "metal",
+   "t": 500.43,
+   "vol": 0.5,
+   "id": "baeckerei#14"
+  },
+  {
+   "name": "splat",
+   "t": 500.18,
+   "vol": 0.35,
+   "id": "baeckerei#14"
+  },
+  {
+   "name": "drip",
+   "t": 501.07,
+   "vol": 0.4,
+   "id": "baeckerei#15"
+  },
+  {
+   "name": "drip",
+   "t": 501.62,
+   "vol": 0.4,
+   "id": "baeckerei#15"
+  },
+  {
+   "name": "drip",
+   "t": 501.93,
+   "vol": 0.5,
+   "id": "baeckerei#16"
+  },
+  {
+   "name": "drip",
+   "t": 502.38,
+   "vol": 0.5,
+   "id": "baeckerei#16"
+  },
+  {
+   "name": "drip",
+   "t": 502.83,
+   "vol": 0.5,
+   "id": "baeckerei#16"
+  },
+  {
+   "name": "ding",
+   "t": 503.34,
+   "vol": 0.5,
+   "id": "baeckerei#17"
+  },
+  {
+   "name": "ding",
+   "t": 504.08,
+   "vol": 0.5,
+   "id": "baeckerei#18"
+  },
+  {
+   "name": "metal",
+   "t": 504.62,
+   "vol": 0.7,
+   "id": "baeckerei#18"
+  },
+  {
+   "name": "ding",
+   "t": 504.73,
+   "vol": 0.5,
+   "id": "baeckerei#19"
+  },
+  {
+   "name": "wind",
+   "t": 508.2,
+   "vol": 0.3,
+   "id": "baeckerei#22"
+  }
+ ],
+ "mood": [
+  [
+   319.78,
+   "froehlich",
+   "klassenfahrt#1"
+  ],
+  [
+   327.78,
+   "schleich",
+   "klassenfahrt#5"
+  ],
+  [
+   334.69,
+   "neugierig",
+   "klassenfahrt#9"
+  ],
+  [
+   353.48,
+   "neugierig",
+   "schnee#1"
+  ],
+  [
+   393.58,
+   "spannung",
+   "gewitter#1"
+  ],
+  [
+   417.85,
+   "froehlich",
+   "gewitter#12"
+  ],
+  [
+   430.93,
+   "schleich",
+   "gurke#1"
+  ],
+  [
+   436.36,
+   "froehlich",
+   "gurke#5"
+  ],
+  [
+   439.44,
+   "neugierig",
+   "gurke#8"
+  ],
+  [
+   441.02,
+   "schleich",
+   "gurke#9"
+  ],
+  [
+   454.39,
+   "gemuetlich",
+   "gurke#17"
+  ],
+  [
+   458.3,
+   "neugierig",
+   "gurke#19"
+  ],
+  [
+   460.36,
+   "keine",
+   "gurke#20"
+  ],
+  [
+   464.19,
+   "neugierig",
+   "gurke#22"
+  ],
+  [
+   468.55,
+   "keine",
+   "gurke#24"
+  ],
+  [
+   474.46999999999997,
+   "keine",
+   "gurke#29"
+  ],
+  [
+   478.03,
+   "neugierig",
+   "baeckerei#1"
+  ],
+  [
+   482.04,
+   "gemuetlich",
+   "baeckerei#3"
+  ],
+  [
+   490.21999999999997,
+   "schleich",
+   "baeckerei#8"
+  ],
+  [
+   497.18,
+   "keine",
+   "baeckerei#11"
+  ],
+  [
+   503.34000000000003,
+   "spannung",
+   "baeckerei#17"
+  ],
+  [
+   505.45,
+   "keine",
+   "baeckerei#20"
+  ],
+  [
+   506.53,
+   "traurig",
+   "baeckerei#21"
+  ]
+ ],
+ "freeze": [],
+ "shots": [
+  [
+   "klassenfahrt#1",
+   319.78,
+   1.92,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#2",
+   321.7,
+   1.32,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#3",
+   323.02,
+   1.66,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#4",
+   324.68,
+   3.1,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#5",
+   327.78,
+   2.8,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#6",
+   330.58,
+   1.82,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#7",
+   332.4,
+   0.71,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#8",
+   333.11,
+   1.58,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#9",
+   334.69,
+   2.97,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#10",
+   337.66,
+   1.6,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#11",
+   339.26,
+   1.79,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#12",
+   341.05,
+   2.94,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#13",
+   343.99,
+   1.33,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#14",
+   345.32,
+   0.63,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#15",
+   345.95,
+   4.97,
+   "e4c_bushalt_a"
+  ],
+  [
+   "klassenfahrt#16",
+   350.92,
+   2.56,
+   "e4c_bushalt_a"
+  ],
+  [
+   "schnee#1",
+   353.48,
+   2.97,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#2",
+   356.45,
+   2.18,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#3",
+   358.63,
+   1.96,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#4",
+   360.59,
+   3.09,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#5",
+   363.68,
+   3.42,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#6",
+   367.1,
+   1.91,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#7",
+   369.01,
+   1.25,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#8",
+   370.26,
+   1.5,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#9",
+   371.76,
+   2.48,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#10",
+   374.24,
+   3.47,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#11",
+   377.71,
+   3.3,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#12",
+   381.01,
+   2.22,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#13",
+   383.23,
+   3.68,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#14",
+   386.91,
+   1.85,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#15",
+   388.76,
+   2.05,
+   "hauswinter_b"
+  ],
+  [
+   "schnee#16",
+   390.81,
+   2.77,
+   "hauswinter_b"
+  ],
+  [
+   "gewitter#1",
+   393.58,
+   3.99,
+   "strasse_a"
+  ],
+  [
+   "gewitter#2",
+   397.57,
+   2.38,
+   "kinderzimmer_a"
+  ],
+  [
+   "gewitter#3",
+   399.95,
+   1.76,
+   "strasse_a"
+  ],
+  [
+   "gewitter#4",
+   401.71,
+   2.12,
+   "strasse_a"
+  ],
+  [
+   "gewitter#5",
+   403.83,
+   2.96,
+   "kueche_a"
+  ],
+  [
+   "gewitter#6",
+   406.79,
+   1.48,
+   "strasse_a"
+  ],
+  [
+   "gewitter#7",
+   408.27,
+   2.81,
+   "kueche_a"
+  ],
+  [
+   "gewitter#8",
+   411.08,
+   2.17,
+   "kueche_a"
+  ],
+  [
+   "gewitter#9",
+   413.25,
+   1.47,
+   "strasse_a"
+  ],
+  [
+   "gewitter#10",
+   414.72,
+   1.68,
+   "strasse_a"
+  ],
+  [
+   "gewitter#11",
+   416.4,
+   1.45,
+   "strasse_a"
+  ],
+  [
+   "gewitter#12",
+   417.85,
+   3.82,
+   "strasse_a"
+  ],
+  [
+   "gewitter#13",
+   421.67,
+   2.43,
+   "strasse_a"
+  ],
+  [
+   "gewitter#14",
+   424.1,
+   1.61,
+   "strasse_a"
+  ],
+  [
+   "gewitter#15",
+   425.71,
+   2.86,
+   "strasse_a"
+  ],
+  [
+   "gewitter#16",
+   428.57,
+   2.36,
+   "strasse_a"
+  ],
+  [
+   "gurke#1",
+   430.93,
+   3.11,
+   "e4c_timogarten_a"
+  ],
+  [
+   "gurke#2",
+   434.04,
+   1,
+   "e4c_timogarten_a"
+  ],
+  [
+   "gurke#3",
+   435.04,
+   0.68,
+   "e4c_timogarten_a"
+  ],
+  [
+   "gurke#4",
+   435.72,
+   0.64,
+   "e4c_timogarten_a"
+  ],
+  [
+   "gurke#5",
+   436.36,
+   0.88,
+   "e4c_timogarten_b"
+  ],
+  [
+   "gurke#6",
+   437.24,
+   1.2,
+   "e4c_timogarten_b"
+  ],
+  [
+   "gurke#7",
+   438.44,
+   1,
+   "e4c_timogarten_a"
+  ],
+  [
+   "gurke#8",
+   439.44,
+   1.58,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#9",
+   441.02,
+   3.22,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#10",
+   444.24,
+   1.96,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#11",
+   446.2,
+   1.3,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#12",
+   447.5,
+   1.65,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#13",
+   449.15,
+   1.81,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#14",
+   450.96,
+   1.14,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#15",
+   452.1,
+   0.98,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#16",
+   453.08,
+   1.31,
+   "e4c_abend_a"
+  ],
+  [
+   "gurke#17",
+   454.39,
+   2.53,
+   "kueche_a"
+  ],
+  [
+   "gurke#18",
+   456.92,
+   1.38,
+   "kueche_a"
+  ],
+  [
+   "gurke#19",
+   458.3,
+   2.06,
+   "kueche_a"
+  ],
+  [
+   "gurke#20",
+   460.36,
+   1.63,
+   "kueche_a"
+  ],
+  [
+   "gurke#21",
+   461.99,
+   2.2,
+   "kueche_a"
+  ],
+  [
+   "gurke#22",
+   464.19,
+   3.04,
+   "kueche_a"
+  ],
+  [
+   "gurke#23",
+   467.23,
+   1.32,
+   "kueche_a"
+  ],
+  [
+   "gurke#24",
+   468.55,
+   1.9,
+   "kueche_a"
+  ],
+  [
+   "gurke#25",
+   470.45,
+   0.74,
+   "e4c_klasse_b"
+  ],
+  [
+   "gurke#26",
+   471.19,
+   0.75,
+   "e4c_klasse_b"
+  ],
+  [
+   "gurke#27",
+   471.94,
+   0.97,
+   "e4c_klasse_b"
+  ],
+  [
+   "gurke#28",
+   472.91,
+   1.56,
+   "e4c_klasse_a"
+  ],
+  [
+   "gurke#29",
+   474.47,
+   1.39,
+   "e4c_klasse_b"
+  ],
+  [
+   "gurke#30",
+   475.86,
+   1.24,
+   "e4c_klasse_a"
+  ],
+  [
+   "gurke#31",
+   477.1,
+   0.93,
+   "e4c_klasse_b"
+  ],
+  [
+   "baeckerei#1",
+   478.03,
+   1.69,
+   "e4c_baeckerei_b"
+  ],
+  [
+   "baeckerei#2",
+   479.72,
+   2.32,
+   "e4c_baeckerei_b"
+  ],
+  [
+   "baeckerei#3",
+   482.04,
+   0.99,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#4",
+   483.03,
+   2.44,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#5",
+   485.47,
+   1.36,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#6",
+   486.83,
+   2.01,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#7",
+   488.84,
+   1.38,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#8",
+   490.22,
+   1.79,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#9",
+   492.01,
+   2.68,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#10",
+   494.69,
+   2.49,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#11",
+   497.18,
+   0.96,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#12",
+   498.14,
+   0.8,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#13",
+   498.94,
+   1.04,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#14",
+   499.98,
+   0.89,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#15",
+   500.87,
+   0.96,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#16",
+   501.83,
+   1.51,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#17",
+   503.34,
+   0.74,
+   "e4c_baeckerei_a"
+  ],
+  [
+   "baeckerei#18",
+   504.08,
+   0.65,
+   "e4c_nachricht_a"
+  ],
+  [
+   "baeckerei#19",
+   504.73,
+   0.72,
+   "e4c_nachricht_a"
+  ],
+  [
+   "baeckerei#20",
+   505.45,
+   1.08,
+   "e4c_nachricht_a"
+  ],
+  [
+   "baeckerei#21",
+   506.53,
+   1.47,
+   "e4c_baeckerei_b"
+  ],
+  [
+   "baeckerei#22",
+   508,
+   1.67,
+   "e4c_baeckerei_b"
+  ]
+ ]
+}
