@@ -1,0 +1,415 @@
+{
+ "pakete": [
+  {
+   "film": "fenster",
+   "teile": [
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/fenster/fenster-teil1.mp4",
+     "sekunden": 75.72,
+     "mb": 37.4,
+     "beginnt": "Film 0:00, „Was machst du, wenn ein Mörder dich gesehen hat?“",
+     "endet": "Film 1:14,1: „Wir müssen raus. Durchs Fenster!“, das Fenster geht auf, Schnee weht herein. Dann 1,6 s „TEIL 2 FOLGT“."
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/fenster/fenster-teil2.mp4",
+     "sekunden": 85.14,
+     "mb": 43.7,
+     "beginnt": "Film 1:08,2, „Die Kette hält nicht. Wir müssen raus. Durchs Fenster!“ (knapp 6 s Wiederholung aus Teil 1)",
+     "endet": "Film 2:31,75: Der Aufzug ist leer, „Wo ist er?“, die Mutter erschrickt. Dann 1,6 s „TEIL 3 FOLGT“."
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/fenster/fenster-teil3.mp4",
+     "sekunden": 67,
+     "mb": 32,
+     "beginnt": "Film 2:28,5, „Wo ist er? … Dann hörst du ihn. Über euch.“ (gut 3 s Wiederholung aus Teil 2)",
+     "endet": "Filmende mit der Schlusstafel „Hättest du dem Nachbarn geöffnet?“"
+    }
+   ],
+   "titelbild": [
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/fenster/titelbild-a.jpg",
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/fenster/titelbild-b.jpg"
+   ],
+   "youtube": {
+    "titel": "Der Mörder gegenüber zählt deine Stockwerke. Bei 12 hört er auf 😱",
+    "beschreibung": "#Horrorgeschichte #Gruselgeschichte #DunkleAkte\n\nDrei Uhr nachts. Im Haus gegenüber brennt ein einziges Licht, und der Mann am Fenster sieht genau zu dir herüber.\nDann hebt er den Finger und fängt an, deine Stockwerke zu zählen.\n\nDu und deine Mutter könnt nicht schlafen. Zwölfter Stock, die Tür ist zu, die Kette liegt vor. Hier oben seid ihr sicher. Das denkt ihr, bis ihr etwas seht, das ihr nie hättet sehen dürfen. Drüben geht das Licht aus. Über den Hof braucht man eine Minute. Die Polizei braucht acht. Und dann klopft es, ganz höflich, dreimal.\n\nWas hättest du getan: hinter der Tür gewartet oder raus auf den Sims, zwölf Stockwerke über dem Boden? Schreib es in die Kommentare.\n\nWenn du mehr solcher Geschichten willst, lass ein Abo da. Dann verpasst du die nächste Akte nicht.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+    "tags": [
+     "er zählt die fenster",
+     "mörder gegenüber",
+     "beobachtet am fenster",
+     "hochhaus horror",
+     "horrorgeschichte",
+     "gruselgeschichte",
+     "horrorgeschichte deutsch",
+     "gruselgeschichten deutsch",
+     "creepypasta deutsch",
+     "horror kurzfilm deutsch",
+     "animierte horrorgeschichte",
+     "horror animation",
+     "horrorgeschichten erzählt",
+     "dunkle akte"
+    ],
+    "kommentar": "Mal ehrlich: Wärst du raus auf den Sims geklettert oder hättest du in der Wohnung auf die Polizei gewartet?"
+   },
+   "kurz": [
+    {
+     "titel": "Er zählt deine Stockwerke – Teil 1: Was, wenn ein Mörder dich gesehen hat? 😱",
+     "text": "#horrorgeschichte #gruselgeschichte #horrortok #creepypastadeutsch #dunkleakte\n\nDrei Uhr nachts. Gegenüber steht ein Mann am Fenster und sieht genau zu dir herüber. Dann zählt er mit dem Finger deine Stockwerke. Teil 2 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Die Polizei braucht 8 Minuten, er nur eine. Was machst du?"
+    },
+    {
+     "titel": "Er zählt deine Stockwerke – Teil 2: Auf dem Sims, zwölf Stockwerke über dem Hof",
+     "text": "#horrorgeschichte #gruselgeschichte #horrortok #creepypastadeutsch #dunkleakte\n\nDie Kette hält nicht. Der einzige Weg führt durchs Fenster, auf dreißig Zentimeter Beton. Und dann hörst du Schritte hinter dir. Teil 3 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Treppe oder Aufzug: Was hättest du genommen?"
+    },
+    {
+     "titel": "Er zählt deine Stockwerke – Teil 3: Der Aufzug ist leer. Wo ist er?",
+     "text": "#horrorgeschichte #gruselgeschichte #horrortok #creepypastadeutsch #dunkleakte\n\nDie Haustür klemmt, und hinter euch geht der Aufzug auf. Niemand steht drin. Schau bis zum letzten Bild.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Hast du das letzte Bild gesehen? Was würdest du jetzt tun?"
+    },
+    {
+     "titel": "Er zählt deine Stockwerke 😱 Der ganze Film: Was, wenn ein Mörder dich sieht?",
+     "text": "#horrorgeschichte #gruselgeschichte #horrortok #kurzfilm #dunkleakte\n\nDu siehst nachts etwas im Haus gegenüber, das du nie hättest sehen dürfen. Und der Mann dort hat dich auch gesehen. Er braucht nur eine Minute über den Hof.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "An welcher Stelle hättest du anders entschieden: Tür, Sims oder Treppe?"
+    }
+   ],
+   "offen": "TEILE\n- In den Teilen fehlt kein Satz. Es gibt keine Kürzungen, nur zwei gewollte Wiederholungen: Teil 2 beginnt knapp 6 s, Teil 3 gut 3 s vor dem Ende des vorigen Teils.\n- Anfang und Ende jedes Teils habe ich neu mitschreiben lassen: kein angeschnittenes Wort.\n- Abweichung von teile.py: Teil 2 und 3 sind mit einer eigenen Kopie geschnitten (/tmp/claude-0/s/199262697833/scratchpad/pub/fenster/teile-tief.py). Darin steht „TEIL 3 FOLGT“ tiefer, weil die Schrift sonst über dem Gesicht der Mutter lag. Das Original ist unverändert.\n- Die Marke „TEIL 3“ sitzt etwas links der Mitte (x = 465), weil sie sonst bei Film 2:47 das Haar der Mutter berührt hätte. In Teil 1 und 2 sitzt sie mittig.\n- In Teil 2 verdeckt die Marke bei Film ca. 2:27 kurz einen Teil der Stockwerkanzeige „E“ über dem Aufzug. Für die Handlung ist das unwichtig.\n- „TEIL 3“ steht auch über der schwarzen Schlusstafel.\n\nTITELBILD\n- Meine Empfehlung ist Entwurf A: „ER SIEHT DICH“, großes Gesicht des Täters, dazu das helle Fenster. Entwurf B zeigt die erschrockene Mutter und den Umriss mit der roten 12, Schrift „ER ZÄHLT“.\n- A: Das kleine helle Fenster stammt aus dem Schlussbild (3:21). Es sieht aus wie das Motiv vom Filmanfang und verrät nichts.\n- B: Eine Kritzelstelle auf dem Handrücken des Mannes ist wegretuschiert. Am Hals der Mutter ist über dem „ER“ noch eine winzige schwarze Spitze, bei Handygröße unsichtbar. Der Umriss ist bei 168 px Breite dunkel, Zahl und Finger bleiben lesbar.\n\nYOUTUBE\n- Der ganze Film ist hochkant (1080x1920). Auf YouTube läuft er als normales Video mit schwarzen Rändern links und rechts.\n\nFEHLER IM FILM (nichts geändert)\n- Ca. 2:51 bis 2:55: Der Täter geht nach dem Haarspray in die Knie, die Haltung wirkt dabei leicht schwebend. Ab ca. 2:55 steht er ohne Übergang wieder aufrecht mit dem Messer da.\n- Ca. 2:59 bis 3:01: Bei „Er fällt in“ steht er noch, der Sturz selbst fehlt. Im nächsten Bild liegt er schon.\n- Ca. 3:32 bis 3:35: Die Schlusstafel „Hättest du dem Nachbarn geöffnet?“ ist missverständlich. Gemeint ist der Mann, der wie ein Nachbar klingt, im Film kommt aber auch ein echter Nachbar vor.\n- Ca. 1:34 bis 1:37: Die Uhr springt von 3:05 auf 3:07.\n- Ca. 0:59 bis 1:02: Die Zähne des Täters sind beim Sprechen kaum zu sehen."
+  },
+  {
+   "film": "klassentreffen",
+   "teile": [
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/klassentreffen/klassentreffen-teil1.mp4",
+     "sekunden": 177.52,
+     "mb": 79.7,
+     "beginnt": "Filmanfang: Rotwein läuft ins Glas, Kai: „Moment. Wenn du uns nicht eingeladen hast, Vera … wer denn dann?“",
+     "endet": "Vera: „Die Kreide ist frisch. Hier spielt jemand mit uns.“ Dann drei Schläge aus dem Wandschrank (Film 190,9 s), danach „TEIL 2 FOLGT“"
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/klassentreffen/klassentreffen-teil2.mp4",
+     "sekunden": 176.88,
+     "mb": 73.2,
+     "beginnt": "Vera: „Die Kreide ist frisch. Hier spielt jemand mit uns.“ (Film 184,8 s, 6 s Überschneidung mit Teil 1), dann die Schläge im Schrank",
+     "endet": "Der Schlüssel dreht sich, die Kellertür geht auf, Miriam steht in der Tür und schaut hinein (Film 382,9 s), danach „TEIL 3 FOLGT“"
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/klassentreffen/klassentreffen-teil3.mp4",
+     "sekunden": 176.88,
+     "mb": 67.7,
+     "beginnt": "Leerer Stuhl im Lichtkegel, nach 2 s Kai: „Leer.“ Steffi: „Er ist nicht da. Er ist rausgekommen. Er lebt!“ (Film 387,75 s)",
+     "endet": "Schlusstafel „Wann hast du gemerkt, dass sie zu siebt sind?“ (Film 572,0 s)"
+    }
+   ],
+   "titelbild": [
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/klassentreffen/titelbild-1.jpg",
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/klassentreffen/titelbild-2.jpg"
+   ],
+   "youtube": {
+    "titel": "Keiner hat zum Klassentreffen eingeladen. Dann fällt die Tür zu 😱",
+    "beschreibung": "#Horrorgeschichte #Gruselgeschichte #Klassentreffen\n\nAlle haben eine Einladung bekommen. Aber keiner hat eine verschickt.\n\nZwanzig Jahre nach dem Abi sitzen alte Schulfreunde nachts wieder in ihrer verlassenen Schule. Der Tisch ist gedeckt, die Kerzen brennen schon, und auf jeder Karte steht: „Es geht um damals.“ Dann fällt die Tür ins Schloss. Unter einem Glas liegt ein Klassenfoto, auf dem ein Gesicht fehlt. Alle tun so, als wüssten sie nicht, wer das ist. Doch an der Tafel steht mit frischer Kreide: WER FEHLT? Und irgendwo unter ihnen klopft es.\n\nSchau genau hin. Es gibt von der ersten Minute an Hinweise.\n\nWem von ihnen hast du zuerst misstraut? Schreib es in die Kommentare.\n\nWenn du solche Geschichten magst, lass ein Abo da. Auf Dunkle Akte kommen regelmäßig neue.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+    "tags": [
+     "Klassentreffen Horror",
+     "Klassentreffen",
+     "Horrorgeschichte Schule",
+     "verlassene Schule",
+     "Klassenfoto",
+     "Horror Kurzfilm deutsch",
+     "Geistergeschichte",
+     "Mystery Geschichte",
+     "Gruselgeschichte",
+     "Horrorgeschichte",
+     "Horrorgeschichten deutsch",
+     "Horror Animation deutsch",
+     "Creepypasta deutsch",
+     "Dunkle Akte"
+    ],
+    "kommentar": "Wem hast du zuerst misstraut: Marco mit der Kreide am Ärmel, Vera oder jemand anderem? 👇"
+   },
+   "kurz": [
+    {
+     "titel": "Keiner hat zum Klassentreffen eingeladen 😱 Teil 1",
+     "text": "#dunkleakte #horrorgeschichte #gruselgeschichte #klassentreffen #horrortok\n\nAlle haben eine Einladung bekommen, aber keiner hat eine verschickt. Dann fällt die Tür zu, und auf dem alten Klassenfoto fehlt ein Gesicht. Teil 2 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Was glaubst du: Wer hat die Einladungen geschrieben?"
+    },
+    {
+     "titel": "Was haben sie damals im Keller gemacht? 😨 Teil 2",
+     "text": "#dunkleakte #horrorgeschichte #gruselgeschichte #klassentreffen #horrortok\n\nIm Klassenbuch fehlt jemand. Jeden Tag, seit zwanzig Jahren. Und alle hier wissen genau, wer es ist. Teil 3 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Hättest du die Kellertür aufgemacht oder wärst du oben geblieben?"
+    },
+    {
+     "titel": "Der Keller ist leer. Oder doch nicht? 😱 Teil 3",
+     "text": "#dunkleakte #horrorgeschichte #gruselgeschichte #klassentreffen #horrortok\n\nDer Stuhl im Keller ist leer, und alle atmen auf. Aber an der Wand sind Striche. Und es sind mehr, als es sein dürften. Bleib bis zum letzten Bild dran.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Ab welcher Stelle hast du es geahnt? Wer hat es schon in Teil 1 gemerkt?"
+    },
+    {
+     "titel": "Keiner hat zum Klassentreffen eingeladen 😱 Der ganze Film",
+     "text": "#dunkleakte #horrorgeschichte #gruselgeschichte #klassentreffen #horrortok\n\nEine verlassene Schule, ein gedeckter Tisch und ein Klassenfoto, auf dem ein Gesicht fehlt. Alle Teile am Stück, ohne Pause. Schau genau hin: Es gibt von der ersten Minute an Hinweise.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Wem von ihnen hast du zuerst misstraut?"
+    }
+   ],
+   "offen": "SCHNITT\n- Alle Teile laufen 4,2 % schneller (genau 25 Bilder/s), die Tonhöhe ist gleich. Kein gesprochener Satz fehlt.\n- Teil 1: sechs stille Stellen gekürzt. Eine davon ist Kais kurzes Lachen im Flur ohne Worte (Film 158–160 s), weil die Marke dort sein Gesicht verdeckt hätte.\n- Teil 2: elf stille Stellen gekürzt, dabei die Einstellung mit den Beinen auf der Treppe ganz entfernt (Film 334,6–337,75 s, Bildfehler siehe unten).\n- Zwischen Teil 2 und 3 fehlen 4,8 s ohne Worte (Film 382,9–387,75 s, Lampen tasten den Kellerraum ab). Der ganze Film zeigt sie.\n- Teil 3 beginnt mit 2 s Stille am leeren Stuhl, erst dann kommt der erste Satz.\n\nPRÜFUNG\n- Den ganzen Film habe ich nicht neu mitgeschrieben, weil der Rechner überlastet war. Die Wortzeiten kommen aus dem Tonplan des Films. Gegen alle Schnitte gerechnet liegt kein Wort in einer Kürzung.\n- Anfang und Ende jedes Teils und 11 der 17 Kürzungen habe ich zusätzlich mitgeschrieben. Ohne eigene Hörprobe blieben in Teil 1 die Schulklingel und der Flur (Naht bei 123 und 137 s), in Teil 2 das Klassenbuch und die dunkle Stelle (11, 13 und 25 s). Bei 146 s in Teil 1 beginnt die Probe knapp vor der Naht. An allen diesen Stellen wird nicht gesprochen.\n- Ich kann die Teile nicht wie ein Mensch anhören. Ob Hintergrundton oder Musik an einer Kürzung leicht springt, bitte kurz probehören, am ehesten Teil 1 bei 58 und 137 s und Teil 2 bei 45 und 65 s.\n\nMARKE „TEIL n“\n- Sitzt oben rechts, weil sie in der Mitte Gesichter verdeckt hätte. In Teil 1 (ca. 48–49 s) berührt sie Veras oben angeschnittenes Gesicht im Hintergrund, in Teil 2 (ca. 163–166 s) knapp Marcos Haaransatz. Untertitel und Uhr sind frei.\n- Bei TikTok liegt oben rechts die Lupe. Je nach Handy kann sie nah an der Marke sitzen.\n\nTITELBILDER\n- Empfehlung: Nr. 1 („WER IST DAS?“, Steffi und das Klassenfoto mit fehlendem Gesicht). Nr. 2 („WAS IST DA DRIN?“, Dennis und die Kellertür) ist der zweite Entwurf.\n- Den hellen Fleck auf dem Foto habe ich verstärkt, bei der Tür den Rost entfärbt, damit er nicht wie Blut wirkt. Dennis ist gespiegelt.\n\nFEHLER IM FILM SELBST (nicht geändert)\n- 5:35–5:38: Auf der Treppe fehlen Miriams Füße, die Beine enden als Stümpfe, die Schuhe stecken in der Stufe. In Teil 2 herausgeschnitten, im ganzen Film noch zu sehen.\n- 6:17–6:19: Die Hand am Schlüssel hat harte schwarze Flächen, die Finger wirken wie abgeschnitten.\n- 6:20–6:22 und 7:29: Der Lichtkegel der Taschenlampe steht als harte, durchsichtige Scheibe im Bild.\n- 7:29: Dennis’ linke Hand wirft einen auffällig zackigen Schatten auf den Anzug.\n- Der ganze Film ist hochkant. Als normales YouTube-Video hat er links und rechts schwarze Ränder.\n- Die Schlusstafel verrät die Wendung. Sie darf nicht als Vorschaubild gewählt werden.\n\nNichts hochgeladen, nichts eingecheckt, der Film ist unverändert. Schnittplan: /tmp/claude-0/s/199262697833/scratchpad/pub/klassentreffen/plan.json"
+  },
+  {
+   "film": "leuchtturm",
+   "teile": [
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/leuchtturm/leuchtturm-teil1.mp4",
+     "sekunden": 177.83,
+     "mb": 86.6,
+     "beginnt": "Filmanfang: Schläge gegen die Tür, Enno: „Nicht klopfen. Bitte. Hören Sie auf zu klopfen.“",
+     "endet": "Funk: „Frau Brandt. Der Turm steht seit achtundzwanzig Jahren leer.“, Jettes stummer Blick, dann „TEIL 2 FOLGT“ (Film 204,08 s)"
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/leuchtturm/leuchtturm-teil2.mp4",
+     "sekunden": 177.83,
+     "mb": 76,
+     "beginnt": "Funk: „Der letzte hieß Enno Harms. Der ist da draußen verschwunden. In seiner ersten Nacht.“",
+     "endet": "Jette: „Um vier kommt der Nächste.“, dann „TEIL 3 FOLGT“ (Film 395,42 s)"
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/leuchtturm/leuchtturm-teil3.mp4",
+     "sekunden": 176.42,
+     "mb": 85,
+     "beginnt": "Jette am Funkgerät: „An alle, die mich hören. Hier Leuchtturm.“ (Film 398,75 s)",
+     "endet": "Filmende mit Tafel „Hättest du ihm geöffnet?“"
+    }
+   ],
+   "titelbild": [
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/leuchtturm/titelbild-vermisst.jpg",
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/leuchtturm/titelbild-klopfen.jpg"
+   ],
+   "youtube": {
+    "titel": "Dieser Leuchtturm steht seit 28 Jahren leer. Wer hat ihr geöffnet?",
+    "beschreibung": "#Horrorgeschichte #Gruselgeschichte #Creepypasta\n\nJette schlägt im Leuchtturm das Logbuch auf und liest, was ihr heute Nacht passieren wird. Es ist ihre eigene Handschrift.\n\nMitten im Sturm folgt sie einem Funkspruch zu einem Leuchtturm. Ein erschöpfter Mann lässt sie herein, bittet sie um Verzeihung und verschwindet mit ihrem Boot. Als sie die Küste anfunkt, sagt man ihr: Der Turm steht seit 28 Jahren leer. Im Logbuch steht jede Stunde dieser Nacht: das Licht, die Tasse, die nassen Spuren auf der Treppe. Und eine letzte Zeile: „04:00 Ich habe ihm geöffnet.“ Jette versucht alles, damit es nicht so weit kommt.\n\nWas hättest du gemacht: das Buch weitergelesen oder sofort zugeklappt? Schreib es in die Kommentare.\n\nWenn du mehr solche Geschichten sehen willst, lass ein Abo da.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+    "tags": [
+     "Leuchtturm Horror",
+     "Das Logbuch",
+     "Leuchtturm Geschichte",
+     "Leuchtturmwärter",
+     "verfluchtes Buch",
+     "Zeitschleife Horror",
+     "Horrorgeschichte",
+     "Horrorgeschichten deutsch",
+     "Gruselgeschichte",
+     "Geistergeschichte",
+     "Creepypasta deutsch",
+     "animierter Horrorfilm",
+     "Horror Kurzfilm deutsch",
+     "Mystery Geschichte",
+     "Dunkle Akte"
+    ],
+    "kommentar": "Draußen Sturm, und jemand hämmert an deine Tür. Hättest du geöffnet? Und ab welcher Stelle hast du geahnt, was in diesem Turm los ist?"
+   },
+   "kurz": [
+    {
+     "titel": "Im Logbuch steht ihre ganze Nacht. In ihrer eigenen Handschrift. | Teil 1",
+     "text": "#horrorgeschichte #gruselgeschichte #leuchtturm #creepypasta #dunkleakte\n\nJette folgt einem Funkspruch zu einem Leuchtturm. Ein Mann lässt sie herein und verschwindet mit ihrem Boot. Dann schlägt sie das Logbuch auf. Teil 2 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Hättest du das Logbuch gelesen oder lieber zugelassen?"
+    },
+    {
+     "titel": "Es klopft an der Tür. Aber die Schläge kommen von innen. | Teil 2",
+     "text": "#horrorgeschichte #gruselgeschichte #leuchtturm #creepypasta #dunkleakte\n\nIm Logbuch steht: 01:30 Nasse Spuren auf der Treppe. 02:00 Es klopft. Jette flieht hinaus in den Sturm, und dann hämmert jemand gegen die Tür. Teil 3 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Draußen der Sturm, drinnen klopft es: Wohin würdest du gehen?"
+    },
+    {
+     "titel": "Um vier Uhr kommt der Nächste. Sie muss ihn warnen. | Teil 3",
+     "text": "#horrorgeschichte #gruselgeschichte #leuchtturm #creepypasta #dunkleakte\n\nJette weiß jetzt, was um vier Uhr passiert. Ihr bleiben ein Funkgerät und ein paar Minuten. Achte genau auf das, was sie sagt.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Hättest du ihm geöffnet?"
+    },
+    {
+     "titel": "Sie liest im Logbuch, was ihr heute Nacht passiert. | Ganzer Film",
+     "text": "#horrorgeschichte #gruselgeschichte #leuchtturm #horrorfilm #dunkleakte\n\nEin Leuchtturm, der seit 28 Jahren leer steht. Ein Logbuch, in dem jede Stunde dieser Nacht schon geschrieben ist. Hier siehst du die ganze Geschichte am Stück.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Welcher Hinweis ist dir zuerst aufgefallen?"
+    }
+   ],
+   "offen": "TEILE\n- Teil 1 läuft mit Tempo 1,056, Teil 2 mit 1,015, Teil 3 mit 1,0. Weil das Tempo je Teil verschieden ist, gibt es plan1.json, plan2.json und plan3.json. plan.json ist nur die Übersicht.\n- Gekürzt sind nur Stellen ohne Sprache. Teil 1 verliert rund 18 s: Ennos Blick aufs Buch, Jette am Tisch, Treppe, Blick aufs Meer. Teil 2 verliert rund 12 s: Treppe, Rückzug auf dem Steg, Wollsocken.\n- Zwischen Teil 2 und 3 fehlen 3,3 s (395,4 bis 398,8 s): Man sieht nicht, wie sie die Uhrzeiten auf die leere Seite schreibt. Zu Beginn von Teil 3 schreibt sie noch.\n- Die Socken sind in Teil 2 nicht zu sehen. Die abgestellten Stiefel sind noch da und erklären, warum keine Spuren zurückführen.\n- Einige Kürzungen beginnen mitten in einer Einstellung, der Schnitt liegt aber immer an einem Wechsel zu einem anderen Bild.\n- Teil 3 beginnt mit 1 s ohne Sprache.\n- Am Ende von Teil 2 bricht der Ton nach „Nächste“ nach 0,25 s ab, dann ist es 1,6 s still. Das wirkt wie ein harter Schluss.\n- Die Marke „TEIL n“ sitzt links oben, weil sie in der Mitte „LENE“ auf der Zeichnung und einmal Jettes Stirn verdeckte. Bei etwa 1:55 bis 2:00 in Teil 3 (Film 514 bis 519 s) berührt sie den dunklen Rand der Wanduhr, nicht die Ziffern.\n- Den Ton habe ich nur mit Spracherkennung und Pegelmessung geprüft, nicht mit dem Ohr. Mitgeschrieben sind Anfang und Ende jedes Teils sowie zwei Kürzungen in Teil 1. Die anderen Kürzungen sind nur über Wortzeiten, Pegel und Bild geprüft. Musiksprünge an den Kürzungen sind möglich, bitte einmal anhören.\n\nTITELBILDER\n- „SEIT 1998 VERMISST“ steht vorn: in Daumengröße am schnellsten zu verstehen, passt zum Titel. „ES KLOPFT VON INNEN“ ist der zweite Entwurf, das Gesicht wirkt dort etwas weniger unheimlich.\n- „Vermisst“ ist meine Verkürzung, im Film heißt es „verschwunden“. Das Foto taucht erst bei 4:36 auf, das Jahr 1998 erst nach 6 Minuten.\n- Im Entwurf „Klopfen“ habe ich einen kleinen Zahnfehler übermalt. Gesichter sind aufgehellt, die farbige Lichtkante ist ergänzt.\n\nFEHLER IM FILM (nicht geändert)\n- 235,4 bis 236,2 s: Die Tasse gleitet ohne Hand über den Tisch, die Faust bleibt über dem Buch.\n- 564 bis 567 s: Die letzte, entscheidende Zeile ist rechts abgeschnitten („Ich habe ihr geöffne“). Dasselbe bei Ennos Seite um 84 s.\n- 80,5 bis 84 s: Ennos Hand verdeckt „ihr“ nicht, obwohl das Drehbuch es so vorsieht. Aufmerksame Zuschauer sehen den Hinweis schon hier.\n- 174,9 bis 177,6 s: Die drei Hafenlichter aus dem Drehbuch sind nicht zu sehen, das Meer ist leer. Der Vergleich mit den Windrädern funktioniert trotzdem.\n- 164 bis 166 s: Die Kamera von oben kommt dem Kopf sehr nah, das Gesicht ist verzerrt (in Teil 1 herausgekürzt).\n- 169 bis 171,5 s: Das Bild mit dem Sicherungsschalter ist fast schwarz.\n- 366 bis 369 s: Im Ofen sind glatte rote Flächen zu sehen.\n- 476,5 bis 476,8 s: Der Griff an Toms Ärmel springt sehr schnell ins Bild.\n- 501 bis 523 s: Jettes Tränen verschwinden zwischendurch und kommen wieder.\n- 377 bis 378 s: Der Untertitel „neunzehnhundertachtundneunzig“ ist deutlich kleiner als die anderen."
+  },
+  {
+   "film": "station4",
+   "teile": [
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/station4/station4-teil1.mp4",
+     "sekunden": 177.69,
+     "mb": 79.4,
+     "beginnt": "Filmanfang (0:00), nah auf der Frau im Schwesternzimmer: „Egal, was er sagt. Egal, wie er weint. Zimmer neun bleibt zu.“",
+     "endet": "Film 3:30: Uhrzeit und Kaffeeversteck stimmen, die Wanduhr springt auf eins. Offen bleibt, ob in Zimmer 3 gleich das Wasser angeht. Dann „TEIL 2 FOLGT“."
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/station4/station4-teil2.mp4",
+     "sekunden": 177.69,
+     "mb": 72.8,
+     "beginnt": "Film 3:13 (kurze Wiederholung als Einstieg): „Und um eins geht in Zimmer drei das Wasser an. Ganz von allein.“ Danach springt die Uhr auf eins.",
+     "endet": "Film 6:52: „Der ist nie gefahren … Sie ist noch hier.“ Danach geht im Flur die nächste Lampe aus. Dann „TEIL 3 FOLGT“."
+    },
+    {
+     "datei": "/tmp/claude-0/s/199262697833/scratchpad/pub/station4/station4-teil3.mp4",
+     "sekunden": 177.96,
+     "mb": 69,
+     "beginnt": "Film 6:50 (kurze Wiederholung): „Sie ist noch hier.“ Danach rennt Lena durch den dunklen Flur zu Zimmer 9.",
+     "endet": "Filmende mit der Schlusstafel „Wem hättest DU geglaubt?“ (Tafel hinten um 1 Sekunde gekürzt)"
+    }
+   ],
+   "titelbild": [
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/station4/titelbild-1-nicht-oeffnen.jpg",
+    "/tmp/claude-0/s/199262697833/scratchpad/pub/station4/titelbild-2-hinter-dir.jpg"
+   ],
+   "youtube": {
+    "titel": "Erste Nachtschicht: Zimmer 9 bleibt zu. EGAL, was er sagt",
+    "beschreibung": "#Horrorgeschichte #Gruselgeschichte #CreepypastaDeutsch\n\nEine leere Krankenhausstation, ein einziger Patient und ein Zettel mit fünf Regeln. Die wichtigste: Zimmer 9 bleibt zu. Egal, was er sagt.\n\nEs ist Lenas erste Nachtschicht. Die Station zieht um, alle anderen liegen schon im Neubau, nur der Mann in Zimmer 9 ist noch hier. Lena soll nicht mit ihm reden, nicht telefonieren und um drei Uhr das Licht ausmachen. Doch dann meldet er sich über die Sprechanlage. Er kennt ihren Namen, er weiß, warum sie Pflegerin werden wollte, und er behauptet, dass er gar kein Patient ist. An der Tür hängt ein Schild, das genau davor warnt. Und um drei Uhr hört Lena auf dem Flur zwei Stimmen.\n\nWem hättest du geglaubt, und ab welchem Moment? Schreib es in die Kommentare, aber verrate bitte nicht das Ende.\n\nWenn du mehr solche Geschichten willst, abonniere Dunkle Akte. Es geht bald weiter.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+    "tags": [
+     "zimmer 9",
+     "nachtschicht krankenhaus horror",
+     "station vier",
+     "regeln horrorgeschichte",
+     "krankenhaus gruselgeschichte",
+     "horrorgeschichte deutsch",
+     "gruselgeschichte deutsch",
+     "creepypasta deutsch",
+     "horror kurzfilm deutsch",
+     "animierte horrorgeschichte",
+     "geschichte zum gruseln",
+     "horror hörspiel deutsch",
+     "mystery thriller deutsch",
+     "Dunkle Akte"
+    ],
+    "kommentar": "Mal ehrlich: Bei welcher der fünf Regeln wärst du misstrauisch geworden?"
+   },
+   "kurz": [
+    {
+     "titel": "Station vier – Teil 1: Zimmer 9 bleibt zu. Egal, was er sagt",
+     "text": "#horrorgeschichte #gruselgeschichte #creepypastadeutsch #nachtschicht #dunkleakte\n\nDeine erste Nachtschicht, eine leere Station und fünf Regeln auf einem Zettel. Der Mann in Zimmer 9 kennt deinen Namen, und bisher stimmt alles, was er sagt. Teil 2 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Hättest du den Knopf an Zimmer 9 gedrückt?"
+    },
+    {
+     "titel": "Station vier – Teil 2: „Hier gibt es keine Ines“",
+     "text": "#horrorgeschichte #gruselgeschichte #creepypastadeutsch #krankenhaus #dunkleakte\n\nUm drei Uhr hört Lena auf dem Flur zwei Stimmen. Dann bricht sie Regel 2 und ruft die Pforte an. Was der Wachmann ihr sagt, macht alles noch schlimmer. Teil 3 kommt gleich.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Wem glaubst du bis hierhin: dem Mann in Zimmer 9 oder dem Schild an seiner Tür?"
+    },
+    {
+     "titel": "Station vier – Teil 3: „Lena. Hinter Ihnen.“",
+     "text": "#horrorgeschichte #gruselgeschichte #creepypastadeutsch #horrortok #dunkleakte\n\nEine Lampe nach der anderen geht aus, und Lena bleibt nur noch der Weg zu Zimmer 9. Jetzt muss sie sich entscheiden, wem sie glaubt. Achte auf die letzte Regel.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Welcher Hinweis ist dir schon in Teil 1 aufgefallen?"
+    },
+    {
+     "titel": "Station vier (ganzer Film): Zimmer 9 bleibt zu. Egal, was er sagt",
+     "text": "#horrorgeschichte #gruselgeschichte #creepypastadeutsch #horrorfilm #dunkleakte\n\nLenas erste Nachtschicht auf einer fast leeren Station. Fünf Regeln, ein Patient und ein Schild an der Tür, das vor ihm warnt. Hier siehst du die ganze Geschichte am Stück.\n\nErfundene Geschichte, mit KI-Hilfe erstellt.",
+     "kommentar": "Wem hättest du geglaubt, und warum?"
+    }
+   ],
+   "offen": "ZUERST ENTSCHEIDEN: Der ganze Film dauert 10:12 Minuten. Nach VEROEFFENTLICHEN.md kommt er nur dann als Ganzes auf TikTok, wenn er unter 10 Minuten bleibt. Er liegt 12 Sekunden darüber. Der TikTok-Text ist fertig, aber das Hochladen am Stück passt so nicht zur Regel. Entweder weglassen oder eine Fassung unter 10 Minuten bauen (nicht gemacht, weil der Film unverändert bleiben sollte).\n\nWAHL: Drei Teile, nicht vier. Das ging mit Tempo 1.07 und 35 Kürzungen von insgesamt rund 50 Sekunden, nur in stillen Stellen. Alle 91 gesprochenen Zeilen sind enthalten (gegen den Zeitplan des Films geprüft). Die Kürzungen liegen auf Bildwechseln. Hinweise wie Hausschuhe, Namensschild, die 4 am Aufzug, Karte ohne Foto, Tafel, Schild und Armband sind alle noch da. Ganz entfallen sind nur zwei stumme Einstellungen in Teil 1: Lena von hinten im Flur und Lena vor der Wanduhr.\n\nGEPRÜFT: Länge, erstes und letztes Bild, Bilder und Lautstärke an jeder Kürzung, Übersicht mit 1 Bild je 4 s, Anfang und Ende neu mitgeschrieben. Kein angeschnittenes Wort. Beurteilt habe ich den Ton über Mitschrift und Pegel, nicht mit dem Ohr.\n\nNICHT PERFEKT AN DEN TEILEN:\n- Alle Teile sind mit 177,7 bis 178,0 s knapp an der Grenze (Teil 3: 177,96 s).\n- Durch das Tempo 1.07 sprechen alle etwas schneller, und die lange Stille um 3 Uhr ist kürzer als im Film.\n- „TEIL n“ steht in Teil 1 und 2 oben in der Mitte, in Teil 3 oben rechts, sonst hätte die Marke dort den Regelzettel am Ende verdeckt. In Nahaufnahmen liegt sie auf den Haaren, bei großer Wanduhr auf dem Rand, aber nie auf Augen, Mund, Zeigern oder Untertiteln. In Teil 3 kann sie nah an der Suche in der TikTok-App liegen.\n- In Teil 2 sind die ersten 2 Bilder durch das dritte ersetzt, weil sonst kurz der Untertitel des vorigen Satzes zu sehen war.\n- Teil 3 ist sauber geprüft, aber das Skript hat dafür keine Fertigmeldung ins Protokoll geschrieben.\n\nTITELBILDER: Entwurf 1 („NICHT ÖFFNEN!“) passt am besten zum Titel. Er ist aus drei Filmbildern zusammengesetzt (Gesicht in der Klappe, Tür, Schild 9), so steht es nicht als ein Bild im Film. In Entwurf 2 („HINTER DIR!“) ist die Frau im Flur deutlich aufgehellt. Er zeigt früh, dass von ihr etwas Unheimliches ausgeht, verrät aber die Wendung nicht. Der Titel von Teil 2 verrät einen Satz aus der Mitte des Films, nicht das Ende.\n\nAUFFÄLLIG IM FILM SELBST (nichts geändert):\n- 78 bis 82 s: gezackter schwarzer Schatten an Veras Kinn, wirkt wie ein Fleck.\n- 84 s: Veras Bein sieht in der Nahaufnahme unförmig aus.\n- 221,6 s: Lenas Arm verdeckt kurz fast das ganze Waschbecken.\n- 224,5 s: Lenas Gesicht liegt fast ganz im Schwarz.\n- 274 s: Das leise „Bitte“ durch die Tür ist kaum zu verstehen, der Untertitel hilft.\n- 398 bis 402 s: Der Handlauf im Aufzug läuft quer vor der Anzeige „KARTE“ und Lenas Hand.\n- Bekannt aus dem Drehbuch: Das Foto von Ines zeigt im Hintergrund früher Szenen ein cremefarbenes, in den Nahaufnahmen ab 354 s ein hellblaues Kleid."
+  }
+ ],
+ "pruefung": {
+  "funde": [
+   {
+    "film": "leuchtturm",
+    "schwere": "mittel",
+    "was": "Teil 1, letzte 1,6 s (ab ca. 176,2 s): „TEIL 2 FOLGT“ liegt quer über Jettes Gesicht (Wange, Nase, Mundwinkel). Das verstößt gegen „Nichts verdeckt Gesicht“ und steht nicht in den offenen Punkten. Beim Fenster-Film wurde dasselbe mit tiefer gesetzter Schrift behoben. Hier genauso tiefer setzen, auf die Jacke."
+   },
+   {
+    "film": "leuchtturm",
+    "schwere": "mittel",
+    "was": "Teil 2, letzte 1,6 s (ab ca. 176,2 s): „TEIL 3 FOLGT“ liegt genau auf Jettes Mund und Kinn, im wichtigsten Gesicht des Teils. Ebenfalls nicht gemeldet. Schrift tiefer setzen, auf die Jacke."
+   },
+   {
+    "film": "leuchtturm",
+    "schwere": "mittel",
+    "was": "Fehler im Film, auch in Teil 3 (ca. 154 bis 168 s, Film 564 bis 567 s): Die entscheidende letzte Zeile im Logbuch ist rechts abgeschnitten („Ich habe ihr geöffne“). Das ist die Schlusspointe. „ihr“ bleibt lesbar, es sieht aber wie ein Fehler aus."
+   },
+   {
+    "film": "leuchtturm",
+    "schwere": "klein",
+    "was": "Die Marke „TEIL n“ links oben berührt doch Schrift: In Teil 1 bei ca. 111,5 bis 112 s stößt sie an das L von „LENE“. In Teil 3 bei ca. 105 s und 165 s liegt sie kurz auf Uhrzeiten im Logbuch (00:15 und 01:30). Der Text daneben bleibt lesbar."
+   },
+   {
+    "film": "leuchtturm",
+    "schwere": "klein",
+    "was": "Zwischen Teil 2 und 3 fehlen 3,3 s ohne Worte. Teil 3 beginnt mit knapp 1 s ohne Sprache statt gleich mit einem Satz. Die gesprochenen Sätze sind lückenlos, Anfang und Ende haben kein angeschnittenes Wort („Um vier kommt der Nächste“ ist vollständig)."
+   },
+   {
+    "film": "leuchtturm",
+    "schwere": "klein",
+    "was": "Titelbilder: „SEIT 1998 VERMISST“ ist besser. Es ist auch bei 168 px lesbar, das Gesicht ist stark, und es gibt Foto, Kreis und Pfeil. Kleine Mängel: Barthaare laufen als Striche über Lippe und Zähne, die blaue Lichtkante wirkt aufgemalt. Es verrät, dass der Mann aus dem Foto vor ihr steht, das löst sich aber schon am Übergang von Teil 1 zu Teil 2 auf, nicht am Ende. „ES KLOPFT VON INNEN“ hat rechts am Mund einen sichtbaren Fehler: eckige Kante und ein zerbrochener Zahn."
+   },
+   {
+    "film": "leuchtturm",
+    "schwere": "klein",
+    "was": "Texte: Rechtschreibung in Ordnung, Titel 66 Zeichen, Hashtags oben. Im YouTube-Titel fehlt für „Wer hat ihr geöffnet?“ der Bezug, man weiß nicht, wer „ihr“ ist. Der erste YouTube-Kommentar stellt zwei Fragen, eine reicht."
+   },
+   {
+    "film": "klassentreffen",
+    "schwere": "mittel",
+    "was": "Im ganzen Film (YouTube und TikTok) sind bei 5:35 bis 5:38 Miriams Beine auf der Treppe ohne Füße zu sehen, sie enden als Stümpfe. Auf den Stufen liegen dunkelrote Klumpen, die an Blut erinnern. In Teil 2 ist die Stelle herausgeschnitten. Vor dem Hochladen des ganzen Films ebenfalls herausschneiden oder reparieren."
+   },
+   {
+    "film": "klassentreffen",
+    "schwere": "mittel",
+    "was": "Teil 3 beginnt mit knapp 2 s stummem Bild eines leeren Stuhls, danach nur „Leer.“ Die Regel verlangt einen Anfang mit einem Satz, der sofort packt. Besser am Stuhl kürzen und gleich mit „Leer. Er ist nicht da …“ starten. Vorher fehlen außerdem 4,8 s ohne Worte gegenüber Teil 2."
+   },
+   {
+    "film": "klassentreffen",
+    "schwere": "klein",
+    "was": "Teil 1 bei ca. 48,5 s: Die Marke „TEIL 1“ verdeckt Veras Mund zur Hälfte (Hintergrund, etwa 1 s, Gesicht oben angeschnitten). Das ist mehr als das gemeldete „berührt“. Teil 2 bei ca. 163 s: Sie streift nur Marcos Kopf."
+   },
+   {
+    "film": "klassentreffen",
+    "schwere": "klein",
+    "was": "Ende von Teil 2 und Kellerszenen: Der Lichtkegel der Taschenlampe steht als harte, durchsichtige Fläche mit scharfem Rand über Tür und Miriam, direkt vor „TEIL 3 FOLGT“. Fehler im Film, fällt im Schlussbild auf. Die Hand am Schlüssel (Film ca. 6:18) hat harte schwarze Flächen."
+   },
+   {
+    "film": "klassentreffen",
+    "schwere": "klein",
+    "was": "Titelbilder: Nr. 1 „WER IST DAS?“ ist besser. Es ist sofort verständlich, passt zur Geschichte und verrät das Ende nicht. Kleine Mängel: Auf dem Foto steht nur „AB 2006“, weil das I vom Kreis verdeckt ist. Die Schrift schneidet Hand und Mund an, an der Hand stehen grüne Flecken zwischen den Fingern. Bei 168 px ist das Foto klein, der Kreis trägt es aber. Nr. 2 „WAS IST DA DRIN?“ hat saubere Kanten und ein gutes Gesicht, die Tür ist in Daumengröße aber kaum zu erkennen."
+   },
+   {
+    "film": "klassentreffen",
+    "schwere": "klein",
+    "was": "Texte: Rechtschreibung in Ordnung, Titel 65 Zeichen, Hashtags oben, keine falschen Versprechen. Der YouTube-Kommentar nennt vorab „Marco mit der Kreide am Ärmel“ und nimmt damit eine Fährte vorweg. Besser ohne Namen fragen."
+   },
+   {
+    "film": "station4",
+    "schwere": "mittel",
+    "was": "Der ganze Film dauert 611,6 s (10:12), also über 10 Minuten. Nach der Regel darf er nicht am Stück auf TikTok. Der fertige vierte Kurztext „Station vier (ganzer Film)“ liegt trotzdem im Paket und könnte versehentlich eingeplant werden. Weglassen oder eine Fassung unter 10 Minuten bauen."
+   },
+   {
+    "film": "station4",
+    "schwere": "klein",
+    "was": "Teil 1 bis 3 sind mit 177,69 / 177,69 / 177,96 s unter 178 s, Teil 3 aber nur um 0,04 s. Format 1080x1920 und Ton sind da. Anfang, Ende und alle Sätze sind vollständig, kein angeschnittenes Wort. Teil 2 und 3 beginnen mit einem passenden Satz, die „TEIL n FOLGT“-Tafeln stimmen und verdecken kein Gesicht."
+   },
+   {
+    "film": "station4",
+    "schwere": "klein",
+    "was": "Marke: In Teil 1 liegt sie in Veras ersten Nahaufnahmen auf Haar und Uhrenrand, das ist erträglich. In Teil 3 stößt sie bei ca. 169,5 s an das Ende der ersten Regel („bleibt zu.“) und bei ca. 171 s fast an „telefonieren.“. Alles bleibt lesbar."
+   },
+   {
+    "film": "station4",
+    "schwere": "klein",
+    "was": "Titelbilder: „NICHT ÖFFNEN!“ ist besser. Es ist klar, auch bei 168 px lesbar, passt zum Titel und verrät nichts. Mangel: Die rechte Gesichtshälfte liegt als harte graubraune Fläche im Schatten, der Mann wirkt klein sehr dunkel. Diese Hälfte etwas aufhellen. „HINTER DIR!“ zeigt Vera als Bedrohung und nimmt damit den Verdacht gegen die freundliche Schwester vorweg. Dort ist auch ihr Gesicht fleckig aufgehellt, mit einem weißen Streifen an Schläfe und Hals."
+   },
+   {
+    "film": "station4",
+    "schwere": "klein",
+    "was": "Texte: Rechtschreibung in Ordnung, YouTube-Titel 57 Zeichen, Hashtags oben. Der Titel von Teil 2 („Hier gibt es keine Ines“) verrät eine Wendung aus der Mitte, für einen zweiten Teil ist das vertretbar."
+   },
+   {
+    "film": "fenster",
+    "schwere": "klein",
+    "was": "Teile sauber: 75,7 / 85,1 / 67,0 s, 1080x1920, Ton da. Kein angeschnittenes Wort, lückenlos mit gewollter Wiederholung, „TEIL 2 FOLGT“ und „TEIL 3 FOLGT“ stimmen und verdecken kein Gesicht. Einzige Stelle: In Teil 2 bei ca. 75 s überdeckt die Marke einen Teil der Stockwerkanzeige „E“."
+   },
+   {
+    "film": "fenster",
+    "schwere": "klein",
+    "was": "Titelbilder: A „ER SIEHT DICH“ ist besser. Es ist in jeder Größe sofort lesbar, hat starken Kontrast, zeigt kein Blut und verrät nichts. Mängel: Die rote Lichtkante ist nur links dick und läuft unten vom Gesicht weg. Das Gesicht hat fast keine Nase und keine Zähne, das passt aber zur Figur im Film. B „ER ZÄHLT“: schwarze Spitze am Hals über „ER“, harter gelber Rand rechts am Haar, der Mann ist bei 168 px nur noch ein dunkler Umriss."
+   },
+   {
+    "film": "fenster",
+    "schwere": "klein",
+    "was": "Texte: Rechtschreibung in Ordnung, YouTube-Titel 65 Zeichen, Hashtags oben, Inhalt stimmt mit dem Film überein. „Teil 2 kommt gleich“ und „Teil 3 kommt gleich“ (in den Texten aller vier Filme) stimmen nur, wenn die Teile kurz nacheinander am selben Tag erscheinen."
+   },
+   {
+    "film": "fenster",
+    "schwere": "klein",
+    "was": "Schlusstafel „Hättest du dem Nachbarn geöffnet?“ ist missverständlich, weil im Film auch ein echter Nachbar vorkommt, der selbst die beiden hereinlässt. Sie steht in Teil 3 und im ganzen Film. Der Sturz des Täters ist entgegen der Notiz zu sehen (Film ca. 3:00), er kippt aber steif wie ein Brett."
+   }
+  ]
+ }
+}
