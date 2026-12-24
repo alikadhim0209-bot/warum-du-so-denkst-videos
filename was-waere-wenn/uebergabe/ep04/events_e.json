@@ -1,0 +1,1052 @@
+{
+ "total": 1040.98,
+ "kapitel": [
+  "bling",
+  "papier",
+  "koffer",
+  "epilog"
+ ],
+ "sfx": [
+  {
+   "name": "tap",
+   "t": 774.1700000000001,
+   "vol": 0.4,
+   "id": "bling#3"
+  },
+  {
+   "name": "tap",
+   "t": 774.47,
+   "vol": 0.4,
+   "id": "bling#3"
+  },
+  {
+   "name": "tap",
+   "t": 774.7700000000001,
+   "vol": 0.4,
+   "id": "bling#3"
+  },
+  {
+   "name": "tap",
+   "t": 775.07,
+   "vol": 0.4,
+   "id": "bling#3"
+  },
+  {
+   "name": "tap",
+   "t": 775.37,
+   "vol": 0.4,
+   "id": "bling#3"
+  },
+  {
+   "name": "tap",
+   "t": 775.6700000000001,
+   "vol": 0.4,
+   "id": "bling#3"
+  },
+  {
+   "name": "snore",
+   "t": 783.33,
+   "vol": 0.9,
+   "id": "bling#7"
+  },
+  {
+   "name": "snore",
+   "t": 785.03,
+   "vol": 0.7,
+   "id": "bling#7"
+  },
+  {
+   "name": "bling",
+   "t": 802.32,
+   "vol": 1,
+   "id": "bling#14"
+  },
+  {
+   "name": "tick",
+   "t": 804.4,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 804.44,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 805.1,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 806.1,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 806.96,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 807.84,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 808.62,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 809.38,
+   "vol": 0.7,
+   "id": "bling#15"
+  },
+  {
+   "name": "tick",
+   "t": 810.31,
+   "vol": 0.5,
+   "id": "bling#16"
+  },
+  {
+   "name": "tick",
+   "t": 810.41,
+   "vol": 0.5,
+   "id": "bling#16"
+  },
+  {
+   "name": "tick",
+   "t": 810.51,
+   "vol": 0.5,
+   "id": "bling#16"
+  },
+  {
+   "name": "tick",
+   "t": 810.61,
+   "vol": 0.5,
+   "id": "bling#16"
+  },
+  {
+   "name": "tick",
+   "t": 810.71,
+   "vol": 0.5,
+   "id": "bling#16"
+  },
+  {
+   "name": "tick",
+   "t": 810.81,
+   "vol": 0.5,
+   "id": "bling#16"
+  },
+  {
+   "name": "tap",
+   "t": 862.92,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 863.12,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 863.3199999999999,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 863.52,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 863.7199999999999,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 863.92,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 864.12,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 864.3199999999999,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 864.52,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 864.7199999999999,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 864.92,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "tap",
+   "t": 865.12,
+   "vol": 0.35,
+   "id": "papier#2"
+  },
+  {
+   "name": "whoosh2",
+   "t": 865.7200000000001,
+   "vol": 0.4,
+   "id": "papier#3"
+  },
+  {
+   "name": "thud",
+   "t": 869.1400000000001,
+   "vol": 0.3,
+   "id": "papier#5"
+  },
+  {
+   "name": "engine",
+   "t": 871.6600000000001,
+   "vol": 0.8,
+   "id": "papier#6"
+  },
+  {
+   "name": "hiss",
+   "t": 873.46,
+   "vol": 0.6,
+   "id": "papier#6"
+  },
+  {
+   "name": "engine",
+   "t": 879.65,
+   "vol": 0.9,
+   "id": "papier#10"
+  },
+  {
+   "name": "engine",
+   "t": 882.4200000000001,
+   "vol": 0.35,
+   "id": "papier#11"
+  },
+  {
+   "name": "paper",
+   "t": 882.82,
+   "vol": 0.4,
+   "id": "papier#11"
+  },
+  {
+   "name": "engine",
+   "t": 885.9000000000001,
+   "vol": 0.35,
+   "id": "papier#13"
+  },
+  {
+   "name": "engine",
+   "t": 888.24,
+   "vol": 0.3,
+   "id": "papier#14"
+  },
+  {
+   "name": "paper",
+   "t": 888.34,
+   "vol": 0.5,
+   "id": "papier#14"
+  },
+  {
+   "name": "engine",
+   "t": 890.81,
+   "vol": 0.3,
+   "id": "papier#15"
+  },
+  {
+   "name": "engine",
+   "t": 892.46,
+   "vol": 0.3,
+   "id": "papier#16"
+  },
+  {
+   "name": "paper",
+   "t": 918.7300000000001,
+   "vol": 0.6,
+   "id": "koffer#10"
+  },
+  {
+   "name": "paper",
+   "t": 926.07,
+   "vol": 0.4,
+   "id": "koffer#11"
+  },
+  {
+   "name": "paper",
+   "t": 926.4700000000001,
+   "vol": 0.4,
+   "id": "koffer#11"
+  },
+  {
+   "name": "creak",
+   "t": 932.4699999999999,
+   "vol": 0.7,
+   "id": "koffer#13"
+  },
+  {
+   "name": "tick",
+   "t": 950.0300000000001,
+   "vol": 0.3,
+   "id": "koffer#21"
+  },
+  {
+   "name": "tick",
+   "t": 951.0300000000001,
+   "vol": 0.3,
+   "id": "koffer#21"
+  },
+  {
+   "name": "bling",
+   "t": 955.0699999999999,
+   "vol": 0.5,
+   "id": "koffer#23"
+  },
+  {
+   "name": "bling",
+   "t": 955.97,
+   "vol": 0.4,
+   "id": "koffer#23"
+  },
+  {
+   "name": "snore",
+   "t": 968.38,
+   "vol": 0.4,
+   "id": "epilog#1"
+  },
+  {
+   "name": "snore",
+   "t": 970.52,
+   "vol": 0.4,
+   "id": "epilog#2"
+  },
+  {
+   "name": "wind",
+   "t": 972.2600000000001,
+   "vol": 0.3,
+   "id": "epilog#3"
+  },
+  {
+   "name": "engine",
+   "t": 979.84,
+   "vol": 0.5,
+   "id": "epilog#6"
+  },
+  {
+   "name": "munch",
+   "t": 983.1800000000001,
+   "vol": 0.3,
+   "id": "epilog#7"
+  },
+  {
+   "name": "paper",
+   "t": 987.55,
+   "vol": 0.4,
+   "id": "epilog#9"
+  },
+  {
+   "name": "ding",
+   "t": 995.74,
+   "vol": 0.5,
+   "id": "epilog#12"
+  },
+  {
+   "name": "ding",
+   "t": 996.14,
+   "vol": 0.5,
+   "id": "epilog#12"
+  },
+  {
+   "name": "ding",
+   "t": 996.54,
+   "vol": 0.5,
+   "id": "epilog#12"
+  },
+  {
+   "name": "tap",
+   "t": 998.1600000000001,
+   "vol": 0.3,
+   "id": "epilog#13"
+  },
+  {
+   "name": "tap",
+   "t": 998.58,
+   "vol": 0.3,
+   "id": "epilog#13"
+  },
+  {
+   "name": "tap",
+   "t": 999,
+   "vol": 0.3,
+   "id": "epilog#13"
+  },
+  {
+   "name": "tap",
+   "t": 999.4200000000001,
+   "vol": 0.3,
+   "id": "epilog#13"
+  },
+  {
+   "name": "tap",
+   "t": 999.84,
+   "vol": 0.3,
+   "id": "epilog#13"
+  },
+  {
+   "name": "tap",
+   "t": 1000.26,
+   "vol": 0.3,
+   "id": "epilog#13"
+  },
+  {
+   "name": "squeak",
+   "t": 1008.29,
+   "vol": 0.5,
+   "id": "epilog#16"
+  },
+  {
+   "name": "squeak",
+   "t": 1008.89,
+   "vol": 0.5,
+   "id": "epilog#16"
+  },
+  {
+   "name": "tick",
+   "t": 1009.5300000000001,
+   "vol": 0.9,
+   "id": "epilog#17"
+  },
+  {
+   "name": "bling",
+   "t": 1014.66,
+   "vol": 0.5,
+   "id": "epilog#19"
+  },
+  {
+   "name": "creak",
+   "t": 1027.23,
+   "vol": 0.8,
+   "id": "epilog#25"
+  },
+  {
+   "name": "chirp",
+   "t": 1032.16,
+   "vol": 0.2,
+   "id": "epilog#28"
+  }
+ ],
+ "mood": [
+  [
+   770.77,
+   "keine",
+   "bling#1"
+  ],
+  [
+   810.26,
+   "gross",
+   "bling#16"
+  ],
+  [
+   859.53,
+   "spannung",
+   "papier#1"
+  ],
+  [
+   882.4200000000001,
+   "ruhig",
+   "papier#11"
+  ],
+  [
+   894.74,
+   "gemuetlich",
+   "koffer#1"
+  ],
+  [
+   944.9399999999999,
+   "traurig",
+   "koffer#19"
+  ],
+  [
+   961.34,
+   "ruhig",
+   "koffer#26"
+  ],
+  [
+   967.58,
+   "ende",
+   "epilog#1"
+  ]
+ ],
+ "freeze": [],
+ "shots": [
+  [
+   "bling#1",
+   770.77,
+   1.86,
+   "petersen_b"
+  ],
+  [
+   "bling#2",
+   772.63,
+   1.44,
+   "kinderzimmer_a"
+  ],
+  [
+   "bling#3",
+   774.07,
+   3.07,
+   "strasse_a"
+  ],
+  [
+   "bling#4",
+   777.14,
+   2.25,
+   "strasse_a"
+  ],
+  [
+   "bling#5",
+   779.39,
+   1.91,
+   "strasse_a"
+  ],
+  [
+   "bling#6",
+   781.3,
+   1.83,
+   "strasse_a"
+  ],
+  [
+   "bling#7",
+   783.13,
+   1.88,
+   "strasse_a"
+  ],
+  [
+   "bling#8",
+   785.01,
+   2.4,
+   "strasse_a"
+  ],
+  [
+   "bling#9",
+   787.41,
+   2.75,
+   "strasse_a"
+  ],
+  [
+   "bling#10",
+   790.16,
+   3.62,
+   "strasse_a"
+  ],
+  [
+   "bling#11",
+   793.78,
+   2.41,
+   "petersen_b"
+  ],
+  [
+   "bling#12",
+   796.19,
+   2.3,
+   "petersen_b"
+  ],
+  [
+   "bling#13",
+   798.49,
+   3.38,
+   "strasse_a"
+  ],
+  [
+   "bling#14",
+   801.87,
+   2.38,
+   "strasse_a"
+  ],
+  [
+   "bling#15",
+   804.25,
+   6.01,
+   "strasse_a"
+  ],
+  [
+   "bling#16",
+   810.26,
+   1.39,
+   "strasse_a"
+  ],
+  [
+   "bling#17",
+   811.65,
+   1.73,
+   "strasse_a"
+  ],
+  [
+   "papier#1",
+   859.53,
+   3.39,
+   "strasse_a"
+  ],
+  [
+   "papier#2",
+   862.92,
+   2.6,
+   "strasse_a"
+  ],
+  [
+   "papier#3",
+   865.52,
+   1.68,
+   "strasse_a"
+  ],
+  [
+   "papier#4",
+   867.2,
+   1.84,
+   "petersen_b"
+  ],
+  [
+   "papier#5",
+   869.04,
+   2.62,
+   "petersen_b"
+  ],
+  [
+   "papier#6",
+   871.66,
+   2.57,
+   "petersen_b"
+  ],
+  [
+   "papier#7",
+   874.23,
+   1.84,
+   "petersen_b"
+  ],
+  [
+   "papier#8",
+   876.07,
+   1.58,
+   "strasse_a"
+  ],
+  [
+   "papier#9",
+   877.65,
+   2,
+   "strasse_a"
+  ],
+  [
+   "papier#10",
+   879.65,
+   2.77,
+   "strasse_a"
+  ],
+  [
+   "papier#11",
+   882.42,
+   1.34,
+   "muellauto_innen"
+  ],
+  [
+   "papier#12",
+   883.76,
+   2.14,
+   "muellauto_innen"
+  ],
+  [
+   "papier#13",
+   885.9,
+   2.34,
+   "muellauto_innen"
+  ],
+  [
+   "papier#14",
+   888.24,
+   2.57,
+   "muellauto_innen"
+  ],
+  [
+   "papier#15",
+   890.81,
+   1.65,
+   "muellauto_innen"
+  ],
+  [
+   "papier#16",
+   892.46,
+   2.28,
+   "muellauto_innen"
+  ],
+  [
+   "koffer#1",
+   894.74,
+   5.6,
+   "petersen_c"
+  ],
+  [
+   "koffer#2",
+   900.34,
+   1.92,
+   "petersen_c"
+  ],
+  [
+   "koffer#3",
+   902.26,
+   3.3,
+   "petersen_c"
+  ],
+  [
+   "koffer#4",
+   905.56,
+   2.1,
+   "petersen_c"
+  ],
+  [
+   "koffer#5",
+   907.66,
+   1.65,
+   "petersen_c"
+  ],
+  [
+   "koffer#6",
+   909.31,
+   2.44,
+   "strasse_a"
+  ],
+  [
+   "koffer#7",
+   911.75,
+   2.43,
+   "strasse_a"
+  ],
+  [
+   "koffer#8",
+   914.18,
+   2,
+   "petersen_c"
+  ],
+  [
+   "koffer#9",
+   916.18,
+   2.45,
+   "petersen_c"
+  ],
+  [
+   "koffer#10",
+   918.63,
+   7.14,
+   "petersen_c"
+  ],
+  [
+   "koffer#11",
+   925.77,
+   2.56,
+   "petersen_c"
+  ],
+  [
+   "koffer#12",
+   928.33,
+   3.62,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#13",
+   931.95,
+   3.64,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#14",
+   935.59,
+   1.95,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#15",
+   937.54,
+   2.41,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#16",
+   939.95,
+   0.9,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#17",
+   940.85,
+   2.23,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#18",
+   943.08,
+   1.86,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#19",
+   944.94,
+   2.79,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#20",
+   947.73,
+   1.9,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#21",
+   949.63,
+   2.56,
+   "petersen_a"
+  ],
+  [
+   "koffer#22",
+   952.19,
+   2.58,
+   "petersen_a"
+  ],
+  [
+   "koffer#23",
+   954.77,
+   3.14,
+   "petersen_a"
+  ],
+  [
+   "koffer#24",
+   957.91,
+   1.2,
+   "petersen_a"
+  ],
+  [
+   "koffer#25",
+   959.11,
+   2.23,
+   "petersen_a"
+  ],
+  [
+   "koffer#26",
+   961.34,
+   2.8,
+   "krankenhaus_a"
+  ],
+  [
+   "koffer#27",
+   964.14,
+   3.44,
+   "krankenhaus_a"
+  ],
+  [
+   "epilog#1",
+   967.58,
+   2.64,
+   "strasse_a"
+  ],
+  [
+   "epilog#2",
+   970.22,
+   2.04,
+   "kinderzimmer_a"
+  ],
+  [
+   "epilog#3",
+   972.26,
+   3.94,
+   "strasse_a"
+  ],
+  [
+   "epilog#4",
+   976.2,
+   2.06,
+   "strasse_a"
+  ],
+  [
+   "epilog#5",
+   978.26,
+   1.58,
+   "strasse_a"
+  ],
+  [
+   "epilog#6",
+   979.84,
+   2.74,
+   "e4b_timogarten_c"
+  ],
+  [
+   "epilog#7",
+   982.58,
+   2.56,
+   "e4b_timogarten_a"
+  ],
+  [
+   "epilog#8",
+   985.14,
+   2.11,
+   "strasse_a"
+  ],
+  [
+   "epilog#9",
+   987.25,
+   4.54,
+   "strasse_a"
+  ],
+  [
+   "epilog#10",
+   991.79,
+   2.03,
+   "strasse_a"
+  ],
+  [
+   "epilog#11",
+   993.82,
+   1.72,
+   "strasse_a"
+  ],
+  [
+   "epilog#12",
+   995.54,
+   2.42,
+   "kinderzimmer_a"
+  ],
+  [
+   "epilog#13",
+   997.96,
+   4.14,
+   "strasse_a"
+  ],
+  [
+   "epilog#14",
+   1002.1,
+   2.9,
+   "strasse_a"
+  ],
+  [
+   "epilog#15",
+   1005,
+   2.39,
+   "kueche_a"
+  ],
+  [
+   "epilog#16",
+   1007.39,
+   2.04,
+   "petersen_b"
+  ],
+  [
+   "epilog#17",
+   1009.43,
+   0.92,
+   "petersen_b"
+  ],
+  [
+   "epilog#18",
+   1010.35,
+   4.21,
+   "petersen_b"
+  ],
+  [
+   "epilog#19",
+   1014.56,
+   1.2,
+   "petersen_b"
+  ],
+  [
+   "epilog#20",
+   1015.76,
+   1.06,
+   "petersen_b"
+  ],
+  [
+   "epilog#21",
+   1016.82,
+   1.94,
+   "petersen_b"
+  ],
+  [
+   "epilog#22",
+   1018.76,
+   1.49,
+   "petersen_b"
+  ],
+  [
+   "epilog#23",
+   1020.25,
+   2.23,
+   "petersen_a"
+  ],
+  [
+   "epilog#24",
+   1022.48,
+   4.12,
+   "petersen_a"
+  ],
+  [
+   "epilog#25",
+   1026.6,
+   2.2,
+   "petersen_a"
+  ],
+  [
+   "epilog#26",
+   1028.8,
+   1.1,
+   "petersen_a"
+  ],
+  [
+   "epilog#27",
+   1029.9,
+   1.86,
+   "petersen_a"
+  ],
+  [
+   "epilog#28",
+   1031.76,
+   3.69,
+   "petersen_b"
+  ],
+  [
+   "epilog#29",
+   1035.45,
+   1.93,
+   "petersen_a"
+  ],
+  [
+   "epilog#30",
+   1037.38,
+   3.6,
+   "petersen_a"
+  ]
+ ]
+}
