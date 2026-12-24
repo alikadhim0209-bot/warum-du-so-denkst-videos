@@ -12,7 +12,7 @@ if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('
                 P = [o.matrix_world @ bl.Vector(c) for c in o.bound_box]
                 if all(x0 <= p.x <= x1 and y0 <= p.y <= y1 and z0 <= p.z <= z1 for p in P):
                     bpy.data.objects.remove(o)
-    _weg(-.5, .7, 2.3, 2.56, 1.0, 2.6)      # Sehtafel weg
+    _weg(-.85, .2, 2.3, 2.6, 1.0, 2.8)      # Sehtafel weg
     # Zahnarztstuhl in der Mitte statt Hocker, Zahnplakat
     _weg(-1.2, -.5, 1.0, 1.75, -.02, .7)
     _P, _M = mat('#ff7a52', .5), mat('#dfe6ec', .3, .4)
@@ -34,4 +34,4 @@ if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('
     N('n1', ((1.55, -2.1, 1.4), (.0, 1.2, .98), 28), ((1.2, -2.2, 1.38), (.0, 1.2, .98), 28))             # Stuhl schraeg von rechts
     N('n2', ((-1.05, -1.75, 1.35), (.25, 1.2, 1.08), 29), ((-.8, -1.65, 1.32), (.25, 1.2, 1.08), 29))     # von links: Patient, DU
 if ANSICHT == 'b' and 'buero' in sys.argv[sys.argv.index('--fahrt') + 1].split(','):      # Buero im Rathaus (drinnen)
-    fahrt('arzt', 'buero', [{'pos': (-.9, -2.7, 1.42), 'ziel': (.35, 1, 1.3), 'linse': 28}, {'pos': (-.4, -2.7, 1.4), 'ziel': (.35, 1, 1.3), 'linse': 28}], flicken=2 if '--final' in sys.argv else 0, samples=5 if '--final' in sys.argv else 3)
+    fahrt('arzt', 'buero', [{'pos': (-.3, -2.6, 1.42), 'ziel': (1.35, 1, 1.3), 'linse': 28}, {'pos': (.1, -2.6, 1.4), 'ziel': (1.45, 1, 1.3), 'linse': 28}], flicken=2 if '--final' in sys.argv else 0, samples=5 if '--final' in sys.argv else 3)

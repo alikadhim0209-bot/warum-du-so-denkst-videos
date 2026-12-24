@@ -98,7 +98,7 @@ if ANSICHT == 'a' and _will.startswith('n'):
         _f = '--final' in sys.argv
         fahrt('sportplatz', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], flicken=1 if _f else 0, samples=6 if _f else 3, exposure=.12)
     Ln('n1', ((-1.0, 2.6, 1.25), (4.6, 5.6, 1.15), 27), ((-.3, 2.9, 1.25), (4.6, 5.6, 1.15), 27))           # auf das rechte Tor
-    Ln('n2', ((-6.8, -10.5, 2.6), (-6.0, 8, 1.0), 25), ((-5.2, -10.5, 2.6), (-6.0, 8, 1.0), 25))            # beide Tore, ganzes Feld
+    Ln('n2', ((-6.6, -5.6, 1.75), (-6.0, 8, 1.3), 18), ((-5.4, -5.6, 1.75), (-6.0, 8, 1.3), 18))            # beide Tore, ganzes Feld
     Ln('n3', ((7.6, 1.6, .95), (7.0, 9, 1.0), 28), ((7.5, 2.0, .95), (7.0, 9, 1.0), 28))                    # hinter dem Tor, tief: Lotte
     Ln('n4', ((6.6, 3.0, 1.0), (9.6, 7.6, 1.08), 29), ((6.8, 3.2, 1.0), (9.6, 7.6, 1.08), 29))              # Gegenblick nach Nordosten
     Ln('n5', ((-9.6, 1.0, 1.35), (-16.0, 7.6, 1.2), 27), ((-10.2, 1.4, 1.35), (-16.0, 7.6, 1.2), 27))       # auf das linke Tor
