@@ -50,7 +50,7 @@ for k, z in Z.items():
     if not z.get('w'): continue
     v = .12; i, j = max(0, int((z['a'] - .02)*SR)), int((z['b'] + v)*SR); x = SP[z['wer']][i:j].copy(); n = int(k[1:]); w, g, pan, ort, nass = z['wer'], 1, 0, ortbei(z['a']), 1
     if w == 'tobias' and (n <= 8 or n == 21): x = sprech(x); nass = .7; pan = .12
-    elif w == 'tobias' and n == 9: x = fern(filt(x, 120), 1500)*1.25; nass = 2.2; pan = .35
+    elif w == 'tobias' and n == 9: x = fern(filt(x, 140), 2700)*1.45; nass = 1.3; pan = .35
     elif w == 'tobias' and n <= 14: x = filt(x, 130, 6500); nass = 1.0; ort = 'z9' if n < 14 else 'fl'
     elif w == 'tobias' and n == 15: ort = 'z9'
     elif w == 'wolff' and n <= 5: x = tele(x); nass = 0; pan = .10
