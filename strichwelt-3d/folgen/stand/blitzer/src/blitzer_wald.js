@@ -8,6 +8,7 @@ import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, LOOKS, variante } from './figur.js';
 import { imWagen } from './helfer.js';
 import { requisite } from './effekte.js';
+import { schwung } from './fahrten.js';
 import { V, welt, DALEB, Huete, SCHRIFT } from './blitzer_hilfe.js';
 
 export const RUHIG = variante(LOOKS.rennfahrer, { kleidung: 'regenmantel', farbe: '#8a9a6a', streifen: null, hut: null, gesicht: { augen: 'halb', brauen: 'normal', mund: 'zu' } });
@@ -28,8 +29,9 @@ export function wald(R) {
     const a = new Fahrzeug('sport', { schild: 'IM SLOW', glasFront: 0.35, glasSeite: 0.4 }), k = new Fahrzeug('kombi', { schild: 'OLD 1', glasFront: 0.45, glasSeite: 0.5 }), d = imWagen(a, DALEB, 'fahrer', L), rk = imWagen(k, LOOKS.rennfahrerHelm, 'fahrer', L), ds = new Figur(DALEB, L), mr = new Figur(RUHIG, L), st = requisite('klappstuhl', { farbe: 0xd8402a }); W.add(a.g, k.g, ds.g, mr.g, st); const dc = new Figur(DALEB, { ...L, schatten: false, bodenschatten: false }); W.add(dc.g);
     { const b = bahn(4.1, 5.3, 0.07); P.stuhl = { p: b.p, r: b.r }; } st.position.copy(P.stuhl.p); st.rotation.y = P.stuhl.r + Math.PI + 0.5; const sch = temposchild(o.W, '30'); { const b = bahn(5.6, 4.6, 0.05); sch.position.copy(b.p); sch.rotation.y = b.r - Math.PI / 2 - 0.12; sch.scale.setScalar(0.94); W.add(sch); }
     // die beiden Gummischlaeuche deutlich lesbar: orange Huelle ueber den dunklen Schlaeuchen
-    { const HB = 3.5, m = mat(0xf07a18, { roughness: 0.35, emissive: 0x7a2c04, emissiveIntensity: 0.55 }); for (const i of [0, 1]) { const pt = []; for (let j = 0; j <= 22; j++) { const q = -HB - 0.7 + ((4.62 + HB + 0.7) * j) / 22; pt.push(bahn(i * 1.5 + 0.03 * Math.sin(j * 1.7 + i), q, 0.026 + (Math.abs(q) > HB + 0.4 ? 0.05 : 0)).p); } pt.push(bahn(1.9 + i * 0.12, 4.75, 0.3).p, bahn(2.0 + i * 0.08, 4.75, 0.98).p); W.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt), 110, 0.03, 10), m)); P.schlaeuche[i].gruppe.children.at(-1).traverse((x) => { if (x.isMesh) x.material = m; }); } }
-    const uhr = messuhr(0.2); uhr.position.set(-0.02, 1.42, 0.24); P.stativ.add(uhr); // Messuhr hinten am Kasten, in allen Einstellungen dieselbe
+    { const HB = 3.5, m = mat(0xf07a18, { roughness: 0.35, emissive: 0x7a2c04, emissiveIntensity: 0.55 }); for (const i of [0, 1]) { const pt = []; for (let j = 0; j <= 22; j++) { const q = -HB - 0.7 + ((4.62 + HB + 0.7) * j) / 22; pt.push(bahn(i * 1.5 + 0.03 * Math.sin(j * 1.7 + i), q, 0.026 + (Math.abs(q) > HB + 0.4 ? 0.05 : 0)).p); } pt.push(bahn(1.9 + i * 0.12, 4.75, 0.3).p, bahn(2.0 + i * 0.08, 4.75, 0.98).p); const kv = new THREE.CatmullRomCurve3(pt); (o.schlauchbahn ??= [])[i] = kv; W.add(mesh(new THREE.TubeGeometry(kv, 130, 0.044, 10), m)); P.schlaeuche[i].gruppe.children.at(-1).traverse((x) => { if (x.isMesh) x.material = m; }); } }
+    // grosse Messuhr oben auf dem Kasten, ein Zifferblatt je Fahrtrichtung: aus jeder Fahrt lesbar
+    const uhr = new THREE.Group(), U2 = [1, -1].map((v) => { const u = messuhr(0.27); u.position.x = v * 0.035; u.rotation.y = (v * Math.PI) / 2; uhr.add(u); return u; }); uhr.stelle = (x) => U2.forEach((u) => u.stelle(x)); uhr.position.set(-0.02, 1.94, 0); P.stativ.add(uhr, mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.14, 14), mat(0x2a2d34), { p: [-0.02, 1.64, 0] }));
     Object.assign(o, { a, k, d, rk, ds, dc, mr, st, sch });
     // steht: { auto:[s,q,{..}], kombi:[s,q,dreh,{..}], ruhig: pose|null, stuhl: true, regen: 0..1, klar: 0..1, blitz: 0..1, druck:[t0,t1], zeitlupe }
     o.stelle = (t, cam, z) => {
@@ -43,4 +45,9 @@ export function wald(R) {
   });
 }
 // Haltungen des stillen Mannes: Schirm links, Tee rechts
+// Fahrt in Strassenkoordinaten: K = [[t, [s,y,quer], [s,y,quer], fov], ...]; s0/z0 = mitfahrender Anteil (z. B. Ort des Wagens)
+export function strassenfahrt(cam, o, K, t, { s0 = 0, ruheAus = false, ruheAn = false, ...r } = {}) {
+  const W = schwung(K.map(([a, p, z, f = 50]) => [a, [...p, ...z, f]]), t, { ruheAus, ruheAn }), hoch = Math.max(0.28, W[1]);
+  return cam.stelle([[0, o.w(W[0] + s0, hoch, W[2]), o.w(W[3] + s0, W[4], W[5]), W[6]]], t, r);
+}
 export const TEE = (t, k = 1) => ({ gesicht: { augen: 'halb', brauen: 'normal', mund: 'zu' }, hand: { l: [-0.34, 0.8], r: [0.36, 0.72 + 0.015 * Math.sin(t * 3)] }, haelt: { l: { was: 'regenschirm', gross: 1.25, farbe: '#c3303a' }, r: { was: 'tasse', gross: 1.15 } } });

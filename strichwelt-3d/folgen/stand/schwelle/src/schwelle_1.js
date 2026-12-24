@@ -6,6 +6,8 @@ import { requisite } from './requisiten.js';
 import { fliege, anAuto } from './fahrten.js';
 import * as H from './schwelle_hilfe.js';
 import * as A from './schwelle_a_welt.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import { LOOKS, DALE, VERKAEUFER, Figur, V, an, weich, klemm, feder, limo, licht } from './schwelle_hilfe.js';
 import { Fahrzeug } from './fahrzeuge.js';
 
@@ -17,7 +19,7 @@ const tat = (plan) => ({ id: 'tat', ab: 0, bau(R, plan, S) {
   // Querverkehr an der Ampel muss voll bremsen
   const quer = new Fahrzeug('kombi', { farbe: 0x2f6fd0, grob: true }); quer.g.rotation.y = Math.PI / 2; o.scene.add(quer.g);
   // acht Kaesten im gleichen Takt, abwechselnd rechts und links; der Wagen reisst jeden mit, wenn er ihn erreicht
-  const KA = P.briefkaesten.slice(0, n); KA.forEach((k, i) => { const x = xW(tE + i * takt) + 1.6; k.gruppe.position.x = x; k.gruppe.scale.setScalar(1.25); k.pfosten.parent.position.x = x; k.merke(); }); P.briefkaesten[8].zeige(false); P.briefkaesten[8].pfosten.visible = false;
+  const KA = P.briefkaesten.slice(0, n); KA.forEach((k, i) => { const x = xW(tE + i * takt) + 3.0; k.gruppe.position.x = x; k.gruppe.scale.setScalar(1.25); k.pfosten.parent.position.x = x; k.merke(); }); P.briefkaesten[8].zeige(false); P.briefkaesten[8].pfosten.visible = false;
   const post = [0, 2, 4, 6, 7].map((i) => effekt.zettelsturm({ art: 'explosion', sorte: 'brief', ort: [KA[i].x, 1.3, KA[i].z * 0.8], t0: tE + i * takt, n: i === 7 ? 40 : 16, hoch: 4.5, weit: 3 })); post.forEach((e) => o.scene.add(e.g));
   // Der Mann mit dem Schlauch verliert Kasten und Toupet und giesst weiter
   const XM = KA[7].x - 1.7, man = new Figur(LOOKS.toupetmann, { licht: li }), toupet = new H.Zeichnung({ hut: 'toupet', farbe: '#7a4722' }); o.scene.add(man.g, toupet.g); man.g.position.set(XM, 0.05, -5.0);
@@ -27,7 +29,7 @@ const tat = (plan) => ({ id: 'tat', ab: 0, bau(R, plan, S) {
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const x = xW(t), z = 1.2 + 0.25 * Math.sin((t - tE) * 3.1) * weich(1.6, 2.2, t); L.g.position.set(x, 0, z); L.g.rotation.y = -0.03 * Math.cos((t - tE) * 3.1) * weich(1.6, 2.2, t);
     L.a.zeige({ strecke: x, nick: 0.025, roll: 0.02 * Math.sin(t * 5), federn: 0.008 * Math.sin(t * 41), fensterFL: 1 }, t);
-    anAuto(cam, { p: [x, 0, 1.2] }, [[0, [1.5, 1.5, -5.2], [0.3, 1.55, 0], 45], [0.95, [-1.9, 1.5, -5.0], [1.3, 1.65, 0], 46], [1.95, [-9.0, 1.35, -1.9], [7, 1.95, 0], 53], [2.75, [-14.0, 2.6, -1.3], [8, 2.0, -0.4], 55], [3.45, [-22.0, 6.4, -1.7], [8, 1.3, -1.6], 55], [4.15, [-34.5, 10.4, -3.6], [0, -0.4, -3.4], 54]], t, { wackeln: 0.006 });
+    anAuto(cam, { p: [x, 0, 1.2] }, [[0, [1.5, 1.5, -5.2], [0.3, 1.55, 0], 45], [0.95, [-1.9, 1.5, -5.0], [1.3, 1.65, 0], 46], [1.95, [-10.2, 1.35, -1.8], [7, 1.95, -0.3], 54], [2.75, [-15.0, 2.6, -1.3], [8, 2.0, -0.5], 57], [3.45, [-22.0, 6.4, -1.7], [8, 1.3, -1.6], 55], [4.15, [-34.5, 10.4, -3.6], [0, -0.4, -3.4], 54]], t, { wackeln: 0.006 });
     const br = Math.max(0, t + 0.35); quer.g.position.set(-69.6, 0, 8.2 + 9 * Math.exp(-br * 4.5)); quer.zeige({ nick: -0.05 * Math.exp(-br * 2.5), licht: 1, strecke: -quer.g.position.z }, t);
     KA.forEach((k, i) => { const s = t - (tE + i * takt), a = (i * 0.618) % 1; k.gruppe.scale.setScalar(1.25 + 0.5 * klemm(s * 6)); k.flug(s, [v * (0.42 + 0.26 * a), 6.2 + 1.8 * a, -k.seite * (4.6 + 2.6 * a)], [6 + 5 * a, 4 - 8 * a, 8 - 3 * a]); }); KA[7].zeige(t < tV);
     L.f.zeige({ gesicht: { augen: 'halb', brauen: 'frech', mund: t < 0.35 ? 'grinsen' : 'zaehne' }, lenk: 0.25 * Math.sin(t * 7), ...(t < 1.5 ? { schaut: cam } : {}) }, cam, t);
@@ -56,7 +58,7 @@ const verkauf = (plan) => ({ id: 'verkauf', ab: plan.an('An') - 0.05, bau(R, pla
     c.strokeStyle = '#e0202c'; c.lineCap = 'round'; for (let i = 0; i < 11; i++) { c.lineWidth = 12 - (i % 4); c.globalAlpha = 0.85; c.beginPath(); c.moveTo(w * (0.1 + 0.02 * (i % 3)), h * (0.47 + i * 0.013)); c.bezierCurveTo(w * 0.35, h * (0.43 + i * 0.014), w * 0.6, h * (0.52 + i * 0.012), w * (0.9 - 0.03 * (i % 4)), h * (0.45 + i * 0.014)); c.stroke(); } c.globalAlpha = 1; }, { doppel: true, leucht: 0.5 }); blatt.userData.male(1); o.scene.add(blatt);
   const volk = A.leute(o, li, [[24.8, 5.6, 'fassungslos', 'nachbar5', { nach: [23.8, 0, 4.7] }], [12.8, -5.6, 'kratztkopf', 'nachbar3', { nach: [11.8, 0, -4.7] }], [36.8, -5.6, 'schultert', 'nachbar2'], [47, 5.7, 'steht', 'nachbar1'], [15.5, 7.0, 'geht', 'nachbar8', { nach: 0, pose: (t) => ({ haltung: 'geht', nach: 0, laufphase: (t * 1.1) / 0.96, }) }], [-9.5, 8.6, 'inhueften', 'nachbar7']]);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    fliege(cam, [[S.ab, [xK + 1.1, 1.6, -2.3], [xK + 0.25, 1.75, 5.6], 48], [5.5, [xK - 1.5, 1.65, -2.2], [xK + 0.3, 1.75, 5.4], 48], [7.2, [xK - 5.4, 1.8, 0.0], [xK + 0.5, 1.75, 5.0], 50], [8.35, [xK - 7.7, 2.1, 1.4], [xK + 3.0, 1.7, 4.4], 53], [S.bis, [xK - 9.6, 3.0, 1.7], [xK + 6, 1.35, 4.55], 55]], t, { wackeln: 0.006 });
+    fliege(cam, [[S.ab, [xK + 1.1, 1.6, -2.3], [xK + 0.25, 1.75, 5.6], 48], [5.5, [xK - 1.5, 1.65, -2.2], [xK + 0.3, 1.75, 5.4], 48], [7.2, [xK - 5.4, 1.8, 0.0], [xK + 0.4, 1.75, 5.35], 50], [8.35, [xK - 7.7, 2.1, 1.4], [xK + 3.0, 1.7, 5.05], 54], [S.bis, [xK - 9.6, 3.0, 1.7], [xK + 6, 1.35, 4.95], 56]], t, { wackeln: 0.006 });
     volk.figuren[4].g.position.x = 15.5 + 1.1 * (t - S.ab);
     const u0 = weich(S.ab, S.ab + 0.55, t), hoch = weich(wort('selling') - 0.25, wort('selling') + 0.1, t), sitzt = weich(tS - 0.16, tS, t), nein = weich(tN, tN + 0.2, t);
     dale.zeige({ haltung: nein > 0.4 ? 'aufsherz' : sitzt > 0.9 ? 'inhueften' : 'steht', ...(t < tS ? { richtung: 0.45 } : { nach: t < tN ? frau.g : cam }), gesicht: nein > 0.3 ? { augen: 'offen', brauen: 'traurig', mund: 'traurig' } : t > tZ ? 'unschuld' : t > S.ab + 0.5 ? 'freude' : 'dreist', gier: nein > 0 ? 0.7 * Math.sin((t - tN) * 15) * Math.exp(-(t - tN) * 0.9) : undefined, hand: sitzt < 0.9 ? { r: H.misch2([0.52, 0.98], [0.66, 1.42], hoch) } : undefined, ...(sitzt < 0.9 ? { arme: { l: 'inhueften' } } : {}), wind: 0.25 * Math.sin(t * 5), schweiss: t > tZ + 0.3 ? 0.6 : 0, stoss: 0.5 * H.stoss(t, wort('tie'), 0.35, 5) + 0.5 * H.stoss(t, tS, 0.3, 5) }, cam, t);
@@ -72,6 +74,7 @@ const verkauf = (plan) => ({ id: 'verkauf', ab: plan.an('An') - 0.05, bau(R, pla
 // Riesenkuchen mit lesbarer Schrift; biss(1) laesst ein angebissenes Stueck fehlen
 const heldenkuchen = (r) => { const g = new H.THREE.Group(), T3 = H.THREE, kr = H.mat(0xe0953a, { roughness: 0.7 }), hell = H.mat(0xf6bd62, { roughness: 0.7 }), B = [0.56, -0.86, 0.5];
   g.add(H.mesh(new T3.LatheGeometry([[0, 0], [0.8, 0], [1.02, 0.24], [1.12, 0.25], [1.12, 0.28], [0.98, 0.28], [0.78, 0.02], [0, 0.02]].map(([x, y]) => new T3.Vector2(x * r, y * r)), 48), H.mat(0xc3cbdb, { roughness: 0.35, metalness: 0.5, envMapIntensity: 1.4, side: T3.DoubleSide })));
+  g.add(H.mesh(new T3.CylinderGeometry(r * 0.97, r * 0.9, r * 0.1, 32), H.mat(0xa81c2c, { roughness: 0.5 }), { p: [0, r * 0.14, 0] }));
   const kugeln = Array.from({ length: 26 }, (_, i) => { const w = (i / 26) * 6.2832, k = H.mesh(new T3.SphereGeometry(r * 0.135, 14, 10), i % 2 ? kr : hell, { p: [Math.cos(w) * r * 1.0, r * 0.3, Math.sin(w) * r * 1.0], r: [0, -w, 0] }); k.scale.set(1, 0.8, 1.1); k.userData.weg = Math.hypot(Math.cos(w) - B[0], Math.sin(w) - B[1]) < B[2]; g.add(k); return k; });
   const deckel = H.malflaeche(2 * r, 2 * r, (c, w, h, k) => { const R = w / 2, tinte = '#2a120c'; c.save(); c.beginPath(); c.arc(R, R, R * 0.98, 0, 7); c.clip(); c.fillStyle = '#c01f30'; c.fillRect(0, 0, w, h); c.fillStyle = '#e0465a'; const z = H.rng(8); for (let i = 0; i < 60; i++) { c.beginPath(); c.arc(z() * w, z() * h, w * 0.022, 0, 7); c.fill(); }
     for (const q of [0, 1]) for (let i = -3; i <= 3; i++) { const m = R + i * R * 0.29, b = R * 0.15; c.fillStyle = q ? '#f6bd62' : '#e8a044'; c.strokeStyle = tinte; c.lineWidth = w * 0.008; c.beginPath(); q ? c.rect(0, m - b / 2, w, b) : c.rect(m - b / 2, 0, b, h); c.fill(); c.stroke(); }

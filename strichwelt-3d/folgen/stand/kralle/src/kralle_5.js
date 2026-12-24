@@ -3,7 +3,7 @@
 import { THREE, V, Kamera, stoss, stadt, Ding, LOOKS, LICHT, imWagen, effekt, requisite, weich, misch, klemm, an, rasch, feder, limo, Kralle, Buehne, buehnentuer, note, wort, raeume, gang } from './kralle_hilfe.js';
 import { fliege } from './fahrten.js';
 import { Verkehr } from './aussen_verkehr.js';
-import { WP, WR, amW, RADP, laufweg, fahrlage, regenleute, ohneLaterne } from './kralle_b.js';
+import { WP, WR, amW, RADP, laufweg, fahrlage, welt, regenleute, ohneLaterne } from './kralle_b.js';
 
 export const szenen = (plan) => [
   { id: 'buehne', ab: plan.an('Then', 4) - 0.06, bau: buehne, rein: { art: 'blende', dauer: 0.5 } },
@@ -11,8 +11,8 @@ export const szenen = (plan) => [
 
 function buehne(R, plan, S) {
   const w = (s, t0 = 39.1) => wort(plan, s, t0), o = stadt(R, { stimmung: 'regennacht', seite: 'konzert', verkehr: 0 }), P = o.punkte, cam = new Kamera(48), B = new Buehne(o, 'nacht'), a = B.neu(limo({ lichtkegel: true })), D = B.fig('dale'), G = B.fig('geiger'), tuer = buehnentuer(o), fahrer = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'nacht' });
-  raeume(o, [-0.6, 0.6, 0.1, 1.4, 5.3, 6.6]); raeume(o, [3.3, 4.1, 0.1, 2, 5.4, 6]); raeume(o, [9.5, 10.3, 0.1, 2, 5.4, 6]); raeume(o, [11.0, 12.0, 0.1, 7, 5.4, 6.6]); ohneLaterne(o, 11.5, 6); P.verbotsschild.position.set(-9.2, 0.14, 6.6);
-  const kasten = B.neu(requisite('geigenkasten', { inhalt: null })), kr = new Kralle({ r: a.T.r }), kh = B.neu(new Kralle({ r: a.T.r })), noten = [0, 1, 2].map(() => B.neu(note())), leute = regenleute(o, B, [[-13.6, 8.4], [-17.2, 8.2], [-18.1, 7.8], [-7.5, 6.9, 0.14, -0.9], [20, -7.2, 0.14, -1.1], [2, -7.6, 0.14, 0.9]]);
+  welt(o, 'stadt', [[-3, 13.5, 4.5, 9.6]]); raeume(o, [-0.6, 0.6, 0.1, 1.4, 5.3, 6.6]); raeume(o, [3.3, 4.1, 0.1, 2, 5.4, 6]); raeume(o, [9.5, 10.3, 0.1, 2, 5.4, 6]); raeume(o, [11.0, 12.0, 0.1, 7, 5.4, 6.6]); ohneLaterne(o, 11.5, 6); P.verbotsschild.position.set(-9.2, 0.14, 6.6);
+  const kasten = B.neu(requisite('geigenkasten', { inhalt: null })), kr = new Kralle({ r: a.T.r }), kh = B.neu(new Kralle({ r: a.T.r })), noten = [0, 1, 2].map(() => B.neu(note())), leute = regenleute(o, B, [[-13.6, 8.4], [-17.2, 8.2], [-18.1, 7.8], [-11.8, 7.0], [-7.5, 6.9, 0.14, -0.9], [20, -7.2, 0.14, -1.1], [2, -7.6, 0.14, 0.9], [-8, -7.3, 0.14, 0.8]]);
   const muenze = B.neu(new Ding({ was: (c, z) => { c.beginPath(); c.arc(0, 0, 5, 0, 7); c.fillStyle = '#ffd23a'; c.fill(); c.lineWidth = z.w; c.strokeStyle = '#231621'; c.stroke(); } }, { licht: 'nacht' })), blink = effekt.glanz({ ort: [6.1, 1.2, 5.5], t0: w('steel') + 0.2, dauer: 0.6, groesse: 0.26 }); o.scene.add(blink.g); a.punkt('vorderradL').add(kr.g);
   const vk = new Verkehr(o, [{ z: -1.6, v: -9, n: 5, art: 'limo' }, { z: -1.6, v: -9, n: 4, art: 'kombi' }, { z: 1.6, v: 9, n: 6, art: 'gelaende', frei: 48 }], { weit: 110, seed: 12 }); o.scene.add(vk.g);
   for (const l of o.pool.G) l.color.set(0xd6dcff); o.pool.k = 13; o.spiegelboden(34, 4.1, { p: [2, 0.1475, 7.45], grund: 0.42, pfuetzen: 0.72, w: 400, ton: 0xd6e6ff, seed: 3 });
