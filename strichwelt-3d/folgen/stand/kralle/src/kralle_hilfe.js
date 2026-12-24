@@ -56,7 +56,7 @@ export function dalmatiner({ licht = 'tag', gross = 1 } = {}) {
 
 // Bewegliche Buehnentuer vor der festen Tuer der Stadt (seite:'konzert'). auf(u): linker/rechter Fluegel 0..1 nach aussen, dahinter warmes Licht
 export function buehnentuer(o) {
-  const g = new THREE.Group(), W = o.W, B = new Bau(W), F = [], z0 = 9.6; g.position.set(6, 0.14, z0); o.dazu(g);
+  const g = new THREE.Group(), W = o.W, B = new Bau(W), F = [], z0 = 9.52; g.position.set(6, 0.14, z0); o.dazu(g);
   // Blick nach drinnen: Gang mit Notenstaender als Bild
   const t = canvasTex(380, 512, (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#ffdf9a'); q.addColorStop(1, '#c8702c'); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = '#7a3a1e'; c.beginPath(); c.moveTo(0, h); c.lineTo(w * 0.28, h * 0.74); c.lineTo(w * 0.72, h * 0.74); c.lineTo(w, h); c.fill(); c.fillStyle = '#ffeebc'; c.fillRect(w * 0.28, h * 0.12, w * 0.44, h * 0.62); c.fillStyle = '#a8242c'; c.fillRect(w * 0.28, h * 0.12, w * 0.09, h * 0.62); c.fillRect(w * 0.63, h * 0.12, w * 0.09, h * 0.62); c.strokeStyle = '#4a2214'; c.lineWidth = 6; c.strokeRect(w * 0.28, h * 0.12, w * 0.44, h * 0.62); c.beginPath(); c.moveTo(0, 0); c.lineTo(w * 0.28, h * 0.12); c.moveTo(w, 0); c.lineTo(w * 0.72, h * 0.12); c.stroke(); c.fillStyle = '#2a1a20'; c.fillRect(w * 0.46, h * 0.5, 8, h * 0.24); c.beginPath(); c.moveTo(w * 0.38, h * 0.38); c.lineTo(w * 0.58, h * 0.38); c.lineTo(w * 0.62, h * 0.52); c.lineTo(w * 0.34, h * 0.52); c.fill(); });
   const innen = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 2.46), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.25, 1.2, 1.1) })); innen.position.set(0, 1.25, -0.055); innen.rotation.y = Math.PI; g.add(innen);
@@ -157,3 +157,21 @@ export function rahmenlampe(titel = 'MY FIRST ONE') {
 // Zusammengelegter Pelzmantel als Figurenrequisite (Ding/haelt), Einheit cm
 export const pelzbuendel = (c, z) => { const w = (z && z.w) || 1.6, P = []; for (let i = 0; i < 44; i++) { const a = (i / 44) * 6.283, R = (i % 2 ? 1 : 1.12), x = Math.cos(a), y = Math.sin(a); P.push([30 * R * Math.sign(x) * Math.abs(x) ** 0.6, 12 * R * Math.sign(y) * Math.abs(y) ** 0.7]); } flaeche(c, P, '#8a5a38', w * 1.1, { ecke: 0.2 }); for (const [x, y] of [[-16, -3], [-6, 3], [5, -4], [14, 2], [20, -3], [-22, 4]]) linie(c, [[x, y], [x + 3, y + 5]], w * 0.7); };
 pelzbuendel.raum = 90;
+
+// ---------- Regennacht am Buehneneingang: kuehles Licht, nasser spiegelnder Gehweg statt Fahrbahnspiegel, warme Lampe nur an der Tuer ----------
+export function nassenacht(o, { x = 5, b = 26 } = {}) {
+  for (const s of o.spiegel) s.visible = false; // Fahrbahn ist hier kaum im Bild; eine Spiegelung je Bild genuegt
+  const g = o.spiegelboden(b, 4.35, { p: [x, 0.1475, 7.45], grund: 0.46, pfuetzen: 0.72, w: 540, ton: 0xd6e6ff, seed: 3 });
+  for (const l of o.pool.G) l.color.set(0xa9c4ff); o.pool.k = 13;
+  const kalt = o.licht([0, 3, 0], { farbe: 0x7fa6ff, k: 0, weite: 11, abfall: 1.5 });
+  const look = { ...o.look, sat: 1.2, con: 1.14, lift: [0, 0.012, 0.075], bloom: 0.8 };
+  // je Bild: schwaches kuehles Fuelllicht schraeg neben der Kamera (statt Taschenlampe)
+  return { boden: g, look, licht(cam, k = 4.5, dx = -1.6, dy = 2.2) { const r = new V(1, 0, 0).applyQuaternion(cam.quaternion); kalt.position.copy(cam.position).addScaledVector(r, dx); kalt.position.y += dy; kalt.intensity = k; } };
+}
+
+// Strassenmoebel wegraeumen, das vor Gesichtern steht: klappt alle Dreiecke ein, die ganz in der Kiste [x0,x1,y0,y1,z0,z1] liegen
+export function raeume(o, K) {
+  const v = new V(), [x0, x1, y0, y1, z0, z1] = K, drin = (p, M, i) => { v.fromBufferAttribute(p, i).applyMatrix4(M); return v.x > x0 && v.x < x1 && v.y > y0 && v.y < y1 && v.z > z0 && v.z < z1; }, fertig = new Set(); o.scene.updateMatrixWorld(true);
+  o.scene.traverse((m) => { const g = m.geometry; if (!m.isMesh || m.isInstancedMesh || !g?.attributes.position || fertig.has(g)) return; fertig.add(g); const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count; let da = false;
+    for (let i = 0; i < n; i += 3) { const q = [0, 1, 2].map((k) => (ix ? ix.getX(i + k) : i + k)); if (q.every((k) => drin(p, m.matrixWorld, k))) { for (const k of q) p.setXYZ(k, 0, -50, 0); da = true; } } if (da) p.needsUpdate = true; });
+}

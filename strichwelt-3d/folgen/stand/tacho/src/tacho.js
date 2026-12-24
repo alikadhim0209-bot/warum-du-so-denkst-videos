@@ -8,7 +8,9 @@ import * as E from './tacho_5.js';
 // Aussenwelten geben Strichstaerke und Sichtweite der Tuschelinien nicht vor und erben sonst die der zuletzt gezeigten Welt:
 // feste Vorgaben, damit jedes Bild gleich aussieht, egal in welcher Reihenfolge oder in wie vielen Stuecken gerendert wird.
 const LINIE = { line: 0.62, thick: 1.15, far: 130 };
-const fest = (bau) => (...a) => { const x = bau(...a); return Object.create(x, { look: { get: () => ({ ...LINIE, ...x.look }) } }); };
+// Und nach einem Zeitsprung (Schnitt, neues Teilstueck) wird die Welt zweimal gestellt: Figuren richten sich nach Kamera und Wagen,
+// die sonst im ersten Bild noch vom vorigen Zeitpunkt stammen koennen.
+const fest = (bau) => (...a) => { const x = bau(...a); let vor = NaN; return Object.create(x, { look: { get: () => ({ ...LINIE, ...x.look }) }, zeige: { value: (t) => { if (!(Math.abs(t - vor) < 0.05)) x.zeige(t); x.zeige(t); vor = t; } } }); };
 export async function build(R, plan, q) {
   const v = 2 / 30, P = (w, n) => plan.an(w, n) - v;
   return folge(R, plan, [

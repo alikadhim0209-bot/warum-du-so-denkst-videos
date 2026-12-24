@@ -46,7 +46,6 @@ export function regen(R, plan) {
     // --- Kombi
     const s = S13 ? sW(t) : LG, p = weg(s), brems = S13 ? sm(t, tHalt - 0.7, tHalt - 0.3) * (1 - sm(t, tHalt, tHalt + 0.3)) : 0, klappe = S15b ? sm(t, tFx - 0.05, tFx + 0.3) : S18 ? 1 : 0; wg.g.position.set(p.x, 0.03, p.z); wg.g.rotation.y = p.r; wg.g.visible = !S19;
     wg.zeige({ strecke: s, licht: S13 ? 1 : 0.6, lenk: S13 && s > l1 - 1 && s < l1 + lb ? -0.4 : 0, nick: -0.03 * brems + 0.015 * stoss(t, tHalt, 0.5, 3), bremslicht: brems > 0.2 ? 1 : 0, wischer: S13 ? true : 0, kofferraum: klappe, tuerFL: S13 ? sm(t, tAus - 0.45, tAus - 0.1) * (1 - sm(t, tAus + 0.45, tAus + 0.65)) : 0, fensterFL: 1 }, t);
-    man1.zeige({ sichtbar: S13 && t < tAus - 0.02, gesicht: 'neutral' }, cam, t);
     // --- Lack laeuft herunter
     const ab = S19 ? 1 : 0.1 + 0.9 * an(t, t13, t18 + 1.2) ** 0.8; C.forEach((a, i) => a.zeige({ neulack: 1, geist: 0.3, abwaschen: Math.min(1, ab * (1 + 0.1 * i)), dachschild: S18 || S19 ? 1 : 0, tuerFL: i === 0 && S14 ? sm(t, tNie - 0.25, tNie + 0.1) : i === 0 && S15b ? 0 : 0, federn: i === 0 ? 0.03 * stoss(t, tKu + 0.1, 0.4, 4) : 0 }, t));
     C[0].g.visible = !S15; c1.gruppe.visible = S15; vin.visible = S15; c2.gruppe.visible = S19; kuss.visible = t > tKu + 0.3;
@@ -90,6 +89,6 @@ export function regen(R, plan) {
     if (S19) { const sch = sm(t, t19 + 0.9, t19 + 1.3) * (1 - sm(t, t19 + 1.75, t19 + 2.0)); mann2.zeige({ haltung: 'sitztamsteuer', richtung: 0, gesicht: t > t19 + 1.9 ? 'zufrieden' : 'neutral', hand: { r: { ziel: [mi(0.36, 0.17, sch), mi(0.98, 1.1, sch)], form: 'faust', vor: true }, l: [-0.3, 0.98] }, haelt: { r: { was: 'tasse', gross: 1.2 } } }, cam, t); oma2.zeige({ haltung: 'sitzt', richtung: 0, gesicht: 'zufrieden', hand: { l: [-0.2, 0.85], r: { ziel: [0.22, 0.85], form: 'faust' } }, haelt: { r: { was: 'handtasche', text: '$3.00', gross: 1 } } }, cam, t);
       const xb = -2.75 - 0.8 * fahrt; dale.g.position.set(xb, 0.0, -1.9); dale.zeige({ haltung: 'rennt', richtung: 0, laufphase: t * 2.2, gesicht: 'panik', arme: 'haendehoch', schweiss: 1 }, cam, t); k1.g.position.set(xb + 1.7, 0, -2.9); k1.zeige({ haltung: 'rennt', laufphase: t * 2.2 + 0.3, gesicht: 'wut', arme: { l: 'haelthoch' }, haelt: { r: { was: 'koffer', text: 'JFK' } } }, cam, t); k2.g.position.set(xb + 2.1, 0, -1.2); k2.zeige({ haltung: 'rennt', laufphase: t * 2.2 + 0.6, gesicht: 'wut', haelt: { r: { was: 'koffer', text: 'LGA' } } }, cam, t); }
     else { k1.zeige({ sichtbar: false }, cam, t); k2.zeige({ sichtbar: false }, cam, t); mann2.zeige({ sichtbar: false }, cam, t); oma2.zeige({ sichtbar: false }, cam, t); }
-    for (const e of pf) { e.zeige(t, cam); if (!S13) e.g.visible = false; } o.zeige(t, cam); if (!S15) c1.fremd(false); else c1.fremd(true); c2.fremd(S19);
+    man1.zeige({ sichtbar: S13 && t < tAus - 0.02, gesicht: 'neutral' }, cam, t); for (const e of pf) { e.g.visible = true; e.zeige(t, cam); if (!S13) e.g.visible = false; } o.zeige(t, cam); if (!S15) c1.fremd(false); else c1.fremd(true); c2.fremd(S19);
   } };
 }

@@ -18,6 +18,8 @@ export const DALE = LOOKS.dale; // Tatfahrt am Anfang: ohne Krawatte
 export const VERKAEUFER = variante(LOOKS.dale, { krawatte: '#c8303a', knoepfe: 0, kragen: true, gesicht: { augen: 'offen', mund: 'laecheln' } }); // Krawatte ueber dem gelben Hemd
 export const BRILLE = variante(VERKAEUFER, { brillensitz: 'auf', gesicht: { mund: 'grinsen' } });
 export const RUHIGER = LOOKS.ruhiger;
+// hellerer Wagenboden: die dunklen Beine heben sich sonst nicht ab
+export const BODEN = { boden: 0x9a6440 };
 
 // Lichtangabe fuer Figuren passend zum Look des Ortes
 const TON = { tag: '#ffffff', nachmittag: '#fff1df', sonnenuntergang: '#f0dcf2', nacht: '#d3d5f0', nebelabend: '#d6d8ee', morgen: '#fff2e4' };
@@ -27,7 +29,7 @@ export const licht = (o, st, extra = {}) => ({ ton: TON[st] || '#ffffff', seite:
 // ---------- Die rote Limousine ----------
 // zeige-Werte wie Fahrzeug. extra: kasten = Briefkasten im Kuehlergrill, zwerg = Gartenzwerg im Kuehlergrill, orgel = Orgelpfeifen
 export function limo(o, look, li, extra = {}) {
-  const a = new Fahrzeug('limo', { schild: 'BRB', glasFront: 0.35, glasSeite: 0.4, ...(extra.opt || {}) }); o.scene.add(a.g);
+  const a = new Fahrzeug('limo', { schild: 'BRB', glasFront: 0.35, glasSeite: 0.4, glasHeck: 0.3, ...(extra.opt || {}) }); o.scene.add(a.g);
   const f = look ? imWagen(a, look, 'fahrer', { licht: li }) : null, r = { a, f, g: a.g };
   if (extra.kasten) { const k = briefkasten(o.W, { c: 0xf6f6f2, nummer: 24 }).kasten; k.position.set(2.42, 0.52, -0.18); k.rotation.set(0.25, 0.9, 0.35); k.scale.setScalar(1.15); a.k.add(k); r.kasten = k; }
   if (extra.zwerg) { const k = zwerg(o.W); k.position.set(2.44, 0.42, 0.12); k.rotation.set(0.3, 1.5, 0.22); k.scale.setScalar(1.25); a.k.add(k); r.zwerg = k; }
