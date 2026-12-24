@@ -336,13 +336,127 @@ def cop4():       # jung, dunkle Haut, kurzes Kraushaar
     f.striche_gesicht(ringe=0, brauen=.065, braue='#120b0a', form='angst').augen(weiss='#f4efe6', rp=.13, ri=.40, iris='#3a2214').mund(zahn='#f6f1e6')
     f.haar(dict(pony=36, seite=2, hinten=-22, farbe='#17110f', wild=.2, dicke=.10, reihen=2, stirn=40, breite=10)); return uniform(f)
 
+# ------------------------------------------------------------------ mm-doppel: zwei Oberkoerper in einem zerrissenen Kittel
+# Aufbau: Leib A (Bildseite rechts, x < 0) und Leib B (x > 0) wachsen seitlich ineinander. Aeussere Arme (A rechts, B links) sind die Vorderbeine, innere Arme (A links, B rechts)
+# greifen vorn aus der Brust. A rechtes Bein und B linkes Bein sind die Hinterbeine. Knochen von B heissen B_..., Mimik von B 'B_...'.
+GR, AB = 1.42, 1.12          # Groesse gegenueber einem Menschen, halber Abstand der Leiber in dm
+def leib(aussen, schuh, seed):
+    innen = 'Left' if aussen == 'Right' else 'Right'; st = dict(Neck=1.5, UpLeg=1.18, Leg=1.22, Foot=1.1, ToeBase=1.25)
+    for s_, a, u, h, fi in ((aussen, 1.75, 1.95, 1.25, 1.55), (innen, 1.15, 1.30, 1.12, 1.40)):
+        st.update({s_ + 'Arm': a, s_ + 'ForeArm': u, s_ + 'Hand': h, **{f'{s_}Hand{n}{i}': fi for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'{s_}HandThumb{i}': 1.3 for i in (2, 3)}})
+    f = muttergrund('Das Doppelwesen', dict(haut='#c3bfb2', lippe='#7d5c5a', wange=None, ringstark=1.15, ring='#3f3546', mund='#0d0306'), strecken=st, kopfform=(.97, 1.13, 1.0),
+        form={**GROSS, 'head/head-oval': .9, 'head/head-scale-vert-incr': .9, 'head/head-fat-decr': .7, 'lr:eyes/eye-trans-out': 1.7, 'lr:cheek/cheek-volume-decr': .9, 'chin/chin-height-incr': .8, 'mouth/mouth-lowerlip-volume-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3, 'mouth/mouth-scale-horiz-incr': .6})
+    f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    maulregler(f, 1.35); f.striche_gesicht(ringe=3, wimpern=0, form='duenn' if seed == 2 else 'angst', brauen=.036, braue='#4a2c1c', falten=2, mund=.008).augen(weiss='#e9e6da', rp=.06, ri=.25, iris='#6b5a44').mund(zahn='#cfc6a8', gross=1.35)
+    f.haar(dict(pony=21, seite=-14, hinten=-40, langvorn=.7, lang=.9, farbe=HAAR, breite=15, wild=1.7, dicke=.12, scheitel=24, stirn=40, bausch=.2), seed); knoten(f, HAAR, seed); rutschregler(f)
+    if schuh: f.kleid('shoes05', ['#cfccc2', '#a9adb2'])
+    return f
+def fange(f, pre):
+    """Figur zusammenbauen lassen, aber nicht schreiben: liefert (Netze, Knochen)"""
+    r = {}; _fig.glb = lambda pfad, out, bones, ex: r.update(o=out, b=bones); f.fertig(''); _fig.glb = _glb; o, b = mit_hals(r['o'], r['b']); return o, [(pre + n.replace('mixamorig:', '') if pre else n, q, p) for n, q, p in b]
+def abstandsfeld(P, V, N, rand):
+    from scipy.spatial import cKDTree
+    d, i = cKDTree(V).query(P, k=4, workers=-1); w = 1/np.maximum(d, 1e-4)**2; w /= w.sum(1, keepdims=True); s_ = ((P[:, None] - V[i])*N[i]).sum(2); s_ = (s_*w).sum(1); s_ = np.where(rand[i[:, 0]], np.abs(d[:, 0]), s_); return np.clip(s_, -d[:, 0], d[:, 0]), i[:, 0]
+def vereint(LA, LB, maske, ab, k=.75, h=.115, glatt=5):
+    """Kleidung als weiche Vereinigung beider Leiber. LA/LB = (Punkte, Normalen, Gewichte, Schnittrand). maske(P) schneidet zu"""
+    from skimage.measure import marching_cubes
+    Q = np.vstack([LA[0], LB[0]]); lo, hi = Q.min(0) - .6, Q.max(0) + .6; n = np.ceil((hi - lo)/h).astype(int); G = np.stack(np.meshgrid(*[lo[i] + h*np.arange(n[i]) for i in range(3)], indexing='ij'), -1).reshape(-1, 3)
+    a, _ = abstandsfeld(G, *LA[:2], LA[3]); b, _ = abstandsfeld(G, *LB[:2], LB[3]); u = np.clip(.5 + .5*(b - a)/k, 0, 1); D_ = b*(1-u) + a*u - k*u*(1-u); V, T, _, _ = marching_cubes((D_ - (ab(G) if callable(ab) else ab)).reshape(n), 0, spacing=(h, h, h)); V = V + lo
+    E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); deg = np.zeros(len(V)); np.add.at(deg, E.ravel(), 1); nb = lambda X: (lambda A: A/deg.reshape(-1, *[1]*(X.ndim-1)))((lambda A: (np.add.at(A, E[:, 0], X[E[:, 1]]), np.add.at(A, E[:, 1], X[E[:, 0]]), A)[2])(np.zeros_like(X)))
+    for _ in range(glatt): V = .5*V + .5*nb(V)
+    a, ia = abstandsfeld(V, *LA[:2], LA[3]); b, ib = abstandsfeld(V, *LB[:2], LB[3]); g = 1/(1 + np.exp(np.clip((a - b)/.28, -30, 30))); W = np.hstack([LA[2][ia]*g[:, None], LB[2][ib]*(1-g)[:, None]])
+    for _ in range(8): W = .5*W + .5*nb(W)
+    N = normalen(V, T); 
+    if (N*(V - Q.mean(0))).sum() < 0: T = T[:, ::-1]; N = -N
+    ok = maske(V); T = T[ok[T].all(1)]; r = komponenten(T, V) if len(T) else []; T = T[np.isin(r, [i for i in range(int(r.max()) + 1) if (r == i).sum() > 400])]; u_, inv = np.unique(T, return_inverse=True); return V[u_], inv.reshape(-1, 3), N[u_], W[u_]
+def randnah(V, T, C, farbe, n=2):
+    """Rissraender dunkel und ausgefranst"""
+    E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); e, z = np.unique(E, axis=0, return_counts=True); m = np.zeros(len(V)); m[e[z == 1].ravel()] = 1
+    for _ in range(n): q = m.copy(); np.maximum.at(q, e[:, 0], m[e[:, 1]]*.6); np.maximum.at(q, e[:, 1], m[e[:, 0]]*.6); m = q
+    return C*(1 - m[:, None]) + hexc(farbe)*m[:, None]
+def rausch(P, s_=1.): return (np.sin(P[:, 0]*2.3*s_ + 1.3*np.sin(P[:, 1]*1.7*s_)) + np.sin(P[:, 1]*2.9*s_ + 1.9*np.sin(P[:, 2]*2.1*s_ + P[:, 0]*1.1*s_)) + np.sin(P[:, 2]*3.1*s_ - P[:, 0]*1.7*s_))/3
+def kralle(f, seite_, n, lang):
+    """gebogene dunkle Kralle an der Fingerspitze -> (Netz, Wurzelpunkt, Richtung)"""
+    a, b = f.g(f'{seite_}Hand{n}3', 0), f.g(f'{seite_}Hand{n}3', 1); d = (b - a)/np.linalg.norm(b - a); p0 = f.g(f'{seite_}Hand{n}2'); innen = d - (a - p0)/np.linalg.norm(a - p0); innen = innen - d*(innen @ d); innen /= max(np.linalg.norm(innen), 1e-6); o = b - d*.16; L = np.linspace(0, 1, 11); P = [o + d*lang*u + innen*lang*.34*u*u for u in L]; V, T = rohr(P, .088*(1 - L)**.75 + .002, 7); C = hexc('#0c0a0d')*(1 + 2.2*(1 - np.repeat(L, 7))[:, None]*[1, .95, .9]); return V, T, C, o
+
+def doppel(pfad):
+    A, B = leib('Right', False, 2), leib('Left', True, 7); G = koerper(); names = A.names; rng = np.random.default_rng(3)
+    dA, dB = np.array([-AB, 0, 0]), np.array([AB, 0, .22]); vers = {'': dA, 'B_': dB}; teile_ = []; knochen = []
+    # Kleidung: beide Leiber ohne die inneren Glieder
+    def leibdaten(f, innen, dv, arm=True):
+        weg = (region(f, 'LeftArm', 'LeftForeArm', 'RightArm', 'RightForeArm', *[x[10:] for x in names if 'Hand' in x], ab=.5) if not arm else np.zeros(len(f.V), bool)) | region(f, innen + 'UpLeg', innen + 'Leg', innen + 'Foot', innen + 'ToeBase', ab=.5) | (region(f, innen + 'Arm', innen + 'ForeArm', *[x[10:] for x in names if (innen + 'Hand') in x], ab=.5)) | region(f, 'Head', ab=.6); T = G[~weg[G].any(1)]; u, inv = np.unique(T, return_inverse=True); r = np.zeros(len(f.V), bool); r[G[weg[G].any(1) & ~weg[G].all(1)].ravel()] = True
+        return f.V[u] + dv, normalen(f.V, G)[u], f.W0[u], r[u]
+    LA, LB = leibdaten(A, 'Left', dA), leibdaten(B, 'Right', dB); hy, ny, bo = A.g('Hips')[1], A.g('Neck')[1], A.V[G].reshape(-1, 3)[:, 1].min(); nW = len(names)
+    ell = {s_: (f.g(s_ + 'Arm') + d, f.g(s_ + 'ForeArm') + d) for s_, f, d in (('Right', A, dA), ('Left', B, dB))}
+    def oben(P):
+        m = P[:, 1] > hy - .75 + .75*rausch(P*[1.6, 0, 1.6]); hx = np.minimum(np.abs(P[:, 0] - dA[0]), np.abs(P[:, 0] - dB[0])); m &= ~((P[:, 1] > ny - .15 - 1.05*np.clip(1 - hx/.62, 0, 1)*(P[:, 2] > 0) + .10*rausch(P, 2)) & (hx < .95)); m &= P[:, 1] < ny + .5
+        for s_, (a, e) in ell.items(): d = e - a; t = ((P - a) @ d)/(d @ d); aus = (P[:, 0]*np.sign(a[0]) > abs(a[0])); m &= ~(aus & (t > .50 + .12*rausch(P, 2.2)))
+        riss = rausch(P, .9) + .5*rausch(P + 5, 2.4); return m & ~((riss > .88) & (P[:, 1] < ny - 1.0))
+    def unten(P): return (P[:, 1] < hy + .55) & (P[:, 1] > bo + 2.1 + .8*rausch(P, 1.3) + (P[:, 0] > 0)*(-.9)) & ~((rausch(P + 3, .8) + .5*rausch(P, 2.2) > .95) & (P[:, 1] < hy - 1.2))
+    V, T, N, W = vereint(LA, LB, oben, lambda P: .17 + .10*np.clip(rausch(P, 1.4), 0, 1)); C = np.tile(hexc(BLAU), (len(V), 1))*(1 - .10*np.clip(rausch(P=V, s_=.7), 0, 1))[:, None]; C = randnah(V, T, C, '#142a4c'); teile_.append(('kleidung0', V, T, N, W, C, {'art': 'stoff', 'kante': 1, 'mu': ['schmutz', '#241c1a', 1.1]}))
+    LA, LB = leibdaten(A, 'Left', dA, False), leibdaten(B, 'Right', dB, False); V, T, N, W = vereint(LA, LB, unten, .13); C = randnah(V, T, np.tile(hexc('#2b5a9a'), (len(V), 1)), '#142a4c'); teile_.append(('kleidung1', V, T, N, W, C, {'art': 'stoff', 'kante': 1, 'mu': ['schmutz', '#241c1a', 1.3]}))
+    # Aermelreste der inneren Arme
+    for f, s_ in ((A, 'Left'), (B, 'Right')): f.huelle(lambda V: armmaske(f, V, .62), .16, BLAU, glatt=5, falten=.04, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#142a4c'), .03)
+    # Krallen: aeussere Haende lang, innere kuerzer
+    KR = []
+    for f, au, inn, pre in ((A, 'Right', 'Left', ''), (B, 'Left', 'Right', 'B_')):
+        for s_, l in ((au, 1.0), (inn, .72)):
+            for n in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky'):
+                v, t, c, o = kralle(f, s_, n, l*(.8 if n in ('Thumb', 'Pinky') else 1.)); KR.append((pre, s_, n, v, t, c, o))
+    # Schwarzes an den Beinen: waechst mit 'schwarz' von oben nach unten
+    schw = []
+    for f, s_, pre in ((A, 'Right', ''), (B, 'Left', 'B_')):
+        k, h, fu = f.g(s_ + 'UpLeg'), f.g(s_ + 'Leg'), f.g(s_ + 'Foot'); Pb = f.V[region(f, s_ + 'UpLeg', s_ + 'Leg', s_ + 'Foot', ab=.6)]; Wb = f.W0[region(f, s_ + 'UpLeg', s_ + 'Leg', s_ + 'Foot', ab=.6)]; from scipy.spatial import cKDTree; tr = cKDTree(Pb); Nb = f.Nk[region(f, s_ + 'UpLeg', s_ + 'Leg', s_ + 'Foot', ab=.6)]
+        for q in range(9):
+            a = rng.uniform(0, 2*np.pi); y0 = h[1] + rng.uniform(-.6, 1.6); y1 = fu[1] + rng.uniform(-.1, 1.4); n = 26; L = np.linspace(0, 1, n); X = []
+            for u in L:
+                y = y0 + (y1 - y0)*u; c_ = h + (k - h)*(y - h[1])/(k[1] - h[1]) if y > h[1] else h + (fu - h)*(y - h[1])/(fu[1] - h[1]); w_ = a + .35*np.sin(u*5 + q); d = np.array([np.sin(w_), 0, np.cos(w_)]); ii = tr.query(c_ + d*.55, k=5)[1]; X.append(Pb[ii].mean(0) + Nb[ii].mean(0)*(.20 if y > bo + 2.4 else .05))
+            X = np.array(X); X[1:-1] = .5*X[1:-1] + .25*(X[2:] + X[:-2]); r = rng.uniform(.035, .075)*(.7 + .5*np.sin(L*9 + q)**2)*np.minimum(1, L*6 + .3); r[-4:] *= [1.2, 1.7, 1.9, 1.0]; v, t = rohr(X, r, 6); _, ii = tr.query(v); ii = tr.query(np.repeat(X, 6, 0))[1]; schw.append((pre, v, t, Wb[ii], np.tile(X[0] - (X[0] - h)*[.5, 0, .5], (len(v), 1))))
+    # alles zusammenfuehren (dm -> m, Groesse GR)
+    boden = [None]; ges = []; bones = []; versatz = {}
+    for f, pre in ((A, ''), (B, 'B_')):
+        innen = 'Left' if pre == '' else 'Right'; weg = region(f, innen + 'UpLeg', innen + 'Leg', innen + 'Foot', innen + 'ToeBase', ab=.5); f.falsch = weg[G].any(1); f.teile = {k: [t for t in L if not (k in ('kleidung', 'naegel') and pre + k == 'x')] for k, L in f.teile.items()}
+        if pre: f.teile['kleidung'] = [t for t in f.teile['kleidung'] if t.V[:, 1].max() > hy or t.V[:, 0].mean()*(1 if innen == 'Right' else -1) > -9]
+        o, b = fange(f, pre); vm = (f.g('Hips') + vers[pre])*.1 - b[0][2]; nb0 = len(bones)
+        bones += [(n, (q + nb0) if q >= 0 else (0 if pre else -1), p + vm) for n, q, p in b]; ges.append((pre, o, vm, nb0, len(b)))
+    nB = len(bones); ix = {n.replace('mixamorig:', ''): i for i, (n, _, _) in enumerate(bones)}; spalte = lambda pre: [ix[pre + n.replace('mixamorig:', '')] for n in names]; out = []
+    for pre, o, vm, nb0, m in ges:
+        for nm, t, mx in o:
+            if pre and nm.startswith('kleidung'):   # Schuh des fehlenden inneren Beins weglassen
+                h = t.V[t.T].mean(1); t.T = t.T[(h[:, 0] + 0 > -.02) | (h[:, 1] > .40)]
+            W = np.zeros((len(t.V), nB)); W[:, nb0:nb0 + m] = t.W; t.W = W; t.V = t.V + vm; t.M = {pre + k: v for k, v in t.M.items()}; out.append((pre + nm if not (pre and nm.startswith('mund')) else nm + 'b', t, mx))
+    sp = spalte('') + spalte('B_')
+    for nm, V, T, N, W, C, mx in teile_: w = np.zeros((len(V), nB)); w[:, sp] = W; out.append((nm + 'v', Teil(V*.1, T, C, w, N=N), mx))
+    K0 = Teil(np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3)), np.zeros((0, nB)), N=np.zeros((0, 3))); L = []
+    for pre, s_, n, v, t, c, o in KR:   # jede Kralle haengt an einem eigenen Knochen: Kralle_<Seite><Finger> bzw. B_Kralle_...
+        i = len(bones); bones.append((f'{pre}Kralle_{s_}{n}', ix[f'{pre}{s_}Hand{n}3'], (o + vers[pre])*.1)); L.append((v + vers[pre], t, c, i))
+    # Stofffetzen am Saum mit eigenen Knochen Fetzen1..10
+    FZ = []; Vk = teile_[0][1]; saum = Vk[(Vk[:, 1] < hy + .1)]
+    for j in range(10):
+        a = 2*np.pi*(j + .3)/10; d = np.array([np.sin(a), 0, np.cos(a)]); p = saum[np.argmax(saum @ d - .4*abs(saum @ np.cross(d, [0, 1, 0])))] - d*.03; i = len(bones); bones.append((f'Fetzen{j+1}', ix['Hips'] if p[0] < 0 else ix['B_Hips'], p*.1)); l = rng.uniform(1.3, 2.6); b_ = rng.uniform(.22, .42); q = np.cross(d, [0, 1., 0]); n = 12; v = []; t = []
+        for u in np.linspace(0, 1, n): w_ = b_*(1 - .75*u**1.6)*(1 + .25*np.sin(u*14 + j)); m_ = p + np.array([0, .25 - l*u, 0]) + d*.10*np.sin(u*3 + j) + q*.12*np.sin(u*4 + j*2)*u; v += [m_ - q*w_, m_ + d*.03, m_ + q*w_]
+        for r_ in range(n-1): t += [x for k in (0, 1) for x in ((3*r_+k, 3*r_+k+1, 3*r_+k+3), (3*r_+k+1, 3*r_+k+4, 3*r_+k+3))]
+        FZ.append((np.array(v), np.array(t), i))
+    nB2 = len(bones)
+    for _, t, _ in out: t.W = np.hstack([t.W, np.zeros((len(t.V), nB2 - nB))])
+    ein = lambda n, i: np.tile(np.eye(nB2)[i], (n, 1))
+    out.append(('krallen', zusammen([Teil(v*.1, t, c, ein(len(v), i)) for v, t, c, i in L]), {'art': 'stoff', 'kante': .8})); out.append(('fetzen', zusammen([Teil(v*.1, t, hexc('#28548f'), ein(len(v), i)) for v, t, i in FZ]), {'art': 'stoff', 'kante': 1, 'mu': ['schmutz', '#241c1a', 1.3]}))
+    S_ = []
+    for pre, v, t, w, x0 in schw: W = np.zeros((len(v), nB2)); W[:, spalte(pre)] = w; dv = vers[pre]; S_.append(Teil((x0 + dv)*.1, t, hexc('#07060a'), W, {'schwarz': (v - x0)*.1}, normalen(v, t)))
+    out.append(('schwarz', zusammen(S_), {'art': 'stoff', 'kante': .5}))
+    b0 = min(t.V[:, 1].min() for nm, t, _ in out if nm in ('koerper', 'B_koerper')); mv = lambda P: (P - [0, b0, 0])*GR
+    for _, t, _ in out: t.V = mv(t.V); t.M = {k: v*GR for k, v in t.M.items()}
+    bones = [(n, q, mv(p)) for n, q, p in bones]; ey = float(bones[ix['Auge_L']][2][1]); _glb(pfad, out, bones, {'name': 'Das Doppelwesen', 'augenhoehe': ey, 'hoehe': float(max(t.V[:, 1].max() for _, t, _ in out)), 'hals': 1, 'doppel': 1})
+
 def baum(n):
-    f = FM[n](); p = AUS + 'mm-' + n + '.glb'
+    p = AUS + 'mm-' + n + '.glb'
+    if n == 'doppel': doppel(p); return n, os.path.getsize(p)//1024
+    f = FM[n]()
     if isinstance(f, Figur): _fig.glb = getattr(f, 'glb', _glb); f.fertig(p)
     return n, os.path.getsize(p)//1024
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
-    L = sys.argv[1:] or list(FM)
+    L = sys.argv[1:] or list(FM) + ['doppel']
     with ProcessPoolExecutor(4) as ex:
         for n, q in [(n, ex.submit(baum, n)) for n in L]:
             try: print(*q.result(), 'KB', flush=True)
