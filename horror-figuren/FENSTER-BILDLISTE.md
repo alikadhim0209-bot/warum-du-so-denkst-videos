@@ -50,7 +50,7 @@
 | Haarspray | 166,6–169,3 aus der Tasche, 168,4 gesprüht |
 | Er schreit nicht, geht in die Knie | 169,3–172,2 |
 | Polizei | 172,2 Blaulicht, 173,9 Polizist |
-| Messer | 175,0–178,8, fällt 179 |
+| Messer | ab 162,2 in der rechten Hand, groß 175,0–178,8, fällt 180 |
 | Ein Knall | 177,4–178,8 Elektroschocker |
 | Fällt in den Schnee | 178,8–182,8 |
 | Es ist vorbei | 182,8–186,8 |
