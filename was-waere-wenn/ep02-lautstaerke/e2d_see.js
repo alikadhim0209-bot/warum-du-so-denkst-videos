@@ -1,6 +1,6 @@
 // Helfer fuer die Kulisse e2d_see (Teil D). Benutzung oben in der Shot-Datei:
 //   const See = require('../e2d_see')({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK });
-// See.O = Orte, See.im(ansicht, [vorn, links, hoch]) = Weltpunkt im Schwan, See.sitzt(k, 'du14', 'm0', 'du', {...}), See.angler(k, i => ({...})),
+// See.O = Orte, See.im(ansicht, [vorn, links, hoch]) = Weltpunkt im Schwan, See.sitzt(k, 'du13', 'm0', 'du', {...}), See.angler(k, i => ({...})),
 // See.schild(k, 'm0', wendung), See.schwan(k, {...}) = fahrender Schwan als Tafel, See.wellen(k, ...), See.spur(k, ...), Requisiten e2d_reiher, e2d_kanne, e2d_schild.
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const { createCanvas, ImageData } = require('@napi-rs/canvas');
@@ -18,12 +18,14 @@ const T = [
   { build: 'big', hair: 'buzz', hairC: '#8a8ea6', stache: 'big', stacheC: '#8a8ea6', hat: 'straw', hatC: '#e6cf8f', outfit: 'overall', top: '#c9d6a8', over: '#4f7a4a', pants: '#4f7a4a', skin: '#e2a67f', nose: 'rund', old: 1, wrinkles: 1 },
   { build: 'woman', hair: 'bob', hairC: '#b9bdd0', hat: 'flat', hatC: '#7a4a5a', outfit: 'cardigan', top: '#a86a8a', top2: '#fff', pants: '#4a5a6e', skin: '#f0c9a8', lash: 1, old: 1, glasses: 'round', glassC: '#7a4a5a' },
   { build: 'adult', hair: 'short', hairC: '#3a2a20', hat: 'cap', hatC: '#3f6fb0', outfit: 'shirt', pattern: 'plaid', top: '#c9563f', pants: '#4a5a6e', skin: '#c98f66', stubble: 1 },
-  { build: 'fat', hair: 'bald', hairC: '#6b4a2c', beard: 1, stacheC: '#a8703a', outfit: 'overall', top: '#e8d8b0', over: '#3f6f8a', pants: '#3f6f8a', skin: '#e8a582', nose: 'breit' },
+  { build: 'fat', hair: 'buzz', hairC: '#6b4a2c', beard: 1, stacheC: '#a8703a', outfit: 'overall', top: '#e8d8b0', over: '#3f6f8a', pants: '#3f6f8a', skin: '#e8a582', nose: 'breit' },
   { build: 'adult', hair: 'side', hairC: '#dfe3ee', stache: 'small', outfit: 'cardigan', top: '#7a8a4a', top2: '#fff3d6', pants: '#5a4b3e', skin: '#f3cdb4', old: 1, wrinkles: 1, glasses: 'square', glassC: '#3b3f55' },
   { build: 'woman', hair: 'ponytail', hairC: '#c9702b', hat: 'straw', hatC: '#f0dc9a', outfit: 'shirt', top: '#5fb0a0', pants: '#5a4b6e', skin: '#f6d2b8', freckles: 1, lash: 1 },
   { build: 'big', hair: 'curly', hairC: '#2f2350', outfit: 'hoodie', top: '#d9a23a', cord: '#fff', pants: '#3b3f63', skin: '#7d4c30', nose: 'breit', beard: 1, stacheC: '#2f2350' },
-  { build: 'adult', hair: 'bald', hairC: '#b9bdd0', hat: 'flat', hatC: '#5a6a4a', outfit: 'shirt', pattern: 'stripes', top: '#cfe0e8', top2: '#8ab0c8', pants: '#4a4a3e', skin: '#e9b48a', stache: 'big', stacheC: '#dfe3ee', old: 1, wrinkles: 1 },
+  { build: 'adult', hair: 'buzz', hairC: '#b9bdd0', hat: 'flat', hatC: '#5a6a4a', outfit: 'shirt', pattern: 'stripes', top: '#cfe0e8', top2: '#8ab0c8', pants: '#4a4a3e', skin: '#e9b48a', stache: 'big', stacheC: '#dfe3ee', old: 1, wrinkles: 1 },
 ].flatMap((a, i) => [{ ...a, seed: 200 + i, nose: a.nose || 'rund', bags: .8 }, { ...a, seed: 220 + i, nose: 'lang', bags: .6, top: ['#6f8fb0', '#7fa86a', '#b08a5a', '#c97a6a', '#6a7a9a', '#d98a9a', '#5a8a6a', '#c9b06a'][i], hat: a.hat ? undefined : ['cap', 'straw', 'flat', 'cap'][i % 4], hatC: ['#c9503c', '#dcc88a', '#4a5a6e', '#3f7f5a'][i % 4], shoes: '#4a3a2a' }]);
+
+Object.assign(T[15], { hairC: '#9a9caa', hat: 'cap', hatC: '#3f7f5a' });
 
 module.exports = R => {
   const { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK } = R, U = require('../engine/rig'), F3 = require('../engine/fahrt');
@@ -62,7 +64,7 @@ module.exports = R => {
     return k.prop('e2d_schild', { welt: w, breit2: c, schatten: 0, tiefe: -.1, ...o });
   }
   // Fahrender Schwan als freigestellte Tafel. { welt: [x, y] | Keyframes, kurs, zustand: 'heil' | 'tief', du: Optionen | null, gast: ['irmi', Optionen], wippen }
-  function schwan(k, { welt, kurs = -90, zustand = 'heil', du = {}, figur = 'du14', gast, wippen = 1, ...o }) {
+  function schwan(k, { welt, kurs = -90, zustand = 'heil', du = {}, figur = 'du13', gast, wippen = 1, ...o }) {
     const [x, y] = F3.ortWelt(k, welt, k.wt), K = k.q3.kam, t = k.wt, b = Math.sin(t * 2.1) * .018 * wippen; let dr = kurs - Math.atan2(K[1] - y, K[0] - x) / G; dr = ((dr % 360) + 360) % 360;
     const r = Math.round(dr / 30) % 12 * 30, nm = `${zustand}_${String(r).padStart(3, '0')}_`, q = { welt: [x, y, WZ], hoch: b, schatten: 0, weit: 3, dick: .3, ...o };
     const s = { x, y, z: b + (zustand === 'tief' ? -.42 : 0), kurs, nick: zustand === 'tief' ? 9 : 0 };
