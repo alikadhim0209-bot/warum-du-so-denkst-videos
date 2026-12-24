@@ -17,8 +17,9 @@ module.exports = ({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tub
   // ---------- Zustaende (Fusspunkt pos = Welt, unten Mitte) ----------
   // voll: 0..1 Gas. auf: [Winkel unten, Winkel oben], 0 = liegt am Boden (Oberkante nach hinten), 90 = steht. neig: kippt im Bild nach rechts (Grad). dreh: um die Hochachse (Grad)
   const LEER = { pos: [0, 0, .12], voll: .04, auf: [0, 0] }, HALB = { pos: [0, 0, .3], voll: .5, auf: [4, 14] };       // liegt vor dem Turm, Mitte des Platzes
-  const VOLL = { pos: [0, 3.0, 5.4], voll: 1, auf: [90, 90] };                                                         // steht in der Luft, zwoelf Seile straff
+  const VOLL = { pos: [.3, .4, 6.0], voll: 1, auf: [90, 90] };                                                         // steht in der Luft, zwoelf Seile straff
   const HAKEN = { pos: [4.3, 6.55, 10.75], voll: 1, auf: [90, 90], neig: 7, haken: true };                             // Lasche haengt in der Regenrinne bei der Schraube
+  const STARTKNOTEN = [0, -.6, .5];                                                                                     // hier macht Lotte den Knoten (Kapitel seile), Ballon VOLL genau darueber
   const RINNE = [.55, 7.45, 10.95], LOTTE = [1.95, 6.9, 5.0];                                                          // LOTTE = Knoten (Sitz), Haus der Familie rechts daneben
   const los = u => ({ pos: [mix(4.3, 4.9, u), mix(6.55, 5.2, u), 10.75 + 2 * u], voll: 1, auf: [90, 90], neig: mix(7, -3, u) }); // losgerissen: u 0..1 = Knoten von 5 auf 7 m
   const sinkt = u => ({ pos: [mix(4.9, 1.2, u), mix(5.2, 2.4, u), mix(12.75, 5.75, u)], voll: 1, auf: [90, 90], neig: mix(-3, 0, u) }); // zwoelf ziehen: u 0..1 = Knoten von 7 m bis auf den Boden
@@ -68,17 +69,17 @@ module.exports = ({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tub
   // ein Seil durch Weltpunkte; breit in m
   function zug(k, L, o = {}) {
     const p = L.map(q => k.p3(...q)).filter(q => q.z > .25); if (p.length < 2) return; const b = o.breit || .045;
-    k.draw(c => { const weg = () => { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); }, pm = p[Math.floor(p.length / 2)].ppm, w = Math.max(1.7, b * pm), r = Math.max(1.5, Math.min(5, w * .55)); c.lineCap = c.lineJoin = 'round'; weg(); c.strokeStyle = col(INK); c.lineWidth = w + r * 2; c.stroke(); c.strokeStyle = col(o.farbe || FARBE[0]); c.lineWidth = w; c.stroke(); if (w > 7) { weg(); c.setLineDash([w * .35, w * .75]); c.lineCap = 'butt'; c.strokeStyle = col('#c99a5a'); c.lineWidth = w * .8; c.stroke(); c.setLineDash([]); } });
+    k.draw(c => { const weg = () => { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q.x, q.y)); }, pm = p[Math.floor(p.length / 2)].ppm, w = Math.max(1.7, b * pm), r = Math.max(1.5, Math.min(5, w * .55)); c.lineCap = c.lineJoin = 'round'; weg(); c.strokeStyle = col(INK); c.lineWidth = w + r * 2; c.stroke(); c.strokeStyle = col(o.farbe || FARBE[0]); c.lineWidth = w; c.stroke(); if (w > 7) { weg(); c.setLineDash([w * .35, w * .75]); c.lineCap = 'butt'; c.strokeStyle = col('#dfbd84'); c.lineWidth = w * .7; c.stroke(); c.setLineDash([]); } });
   }
   // Kurve von a nach b mit Durchhang d (m), nie unter dem Pflaster
-  const hang = (a, b, d = 0, n = 14) => { const L = []; for (let i = 0; i <= n; i++) { const u = i / n, p = m3(a, b, u); p[2] = Math.max(.03, p[2] - d * 4 * u * (1 - u)); L.push(p); } return L; };
+  const hang = (a, b, d = 0, n = 22) => { const L = []; for (let i = 0; i <= n; i++) { const u = i / n, p = m3(a, b, u); p[2] = Math.max(.03, p[2] - d * 4 * u * (1 - u)); L.push(p); } return L; };
   // zwoelf Seile. o.enden = Weltpunkte der Haende (fehlende: undefined), o.durch = Durchhang in m (Zahl oder je Seil), ODER o.knoten = [x, y, z]: alle zum Knoten,
   // Enden (o.enden2 = Laenge auf dem Boden, 0 = keine) haengen nach unten. o.nur = [i, ...] nur diese Seile
   function seile(k, b, o = {}) {
     const nur = i => !o.nur || o.nur.includes(i), dh = i => Array.isArray(o.durch) ? o.durch[i] || 0 : o.durch || 0;
     if (!o.knoten) { b.oben.forEach((a, i) => { const e = o.enden && o.enden[i]; if (e && nur(i)) zug(k, hang(a, e, dh(i)), { farbe: FARBE[i % 2], breit: o.breit }); }); return; }
-    const K = o.knoten, g = o.griff || .2, hz = o.griffhoch || .92;
-    b.oben.forEach((a, i) => { if (!nur(i)) return; const s = i % 2 ? 1 : -1, q = Math.floor(i / 2), h = [K[0] + s * (g + (q - 2.5) * .008), K[1] + (q % 3 - 1) * .012, K[2] + hz]; zug(k, [...hang(a, h, dh(i)), [K[0] + s * .07, K[1], K[2] + .06]], { farbe: FARBE[q % 2], breit: o.breit }); });
+    const K = o.knoten, g = o.griff || .37, hz = o.griffhoch || .98; // zwei Buendel links und rechts am Kopf vorbei, Haende bei +-.35 / .52 ueber dem Knoten
+    b.oben.forEach((a, i) => { if (!nur(i)) return; const s = i % 2 ? 1 : -1, q = Math.floor(i / 2), h = [K[0] + s * (g + (q - 2.5) * .008), K[1] + (q % 3 - 1) * .012, K[2] + hz]; zug(k, [...hang(a, h, dh(i)), [K[0] + s * (.345 + (q - 2.5) * .008), K[1], K[2] + .5], [K[0] + s * .09, K[1], K[2] + .02]], { farbe: FARBE[q % 2], breit: o.breit }); });
     if (o.unten !== false) enden(k, K, o);
   }
   // die zwoelf losen Enden unter dem Knoten: Buendel bis z = 1, dann aufgefaechert, Rest auf dem Pflaster. o.zieht = { i: [x, y, z] } dieses Ende haelt jemand
@@ -86,7 +87,7 @@ module.exports = ({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tub
     const t = k.wt, luft = K[2]; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + .4, r = .35 + rnd(i) * .55, sw = S(t * 1.3 + i) * .03 * Math.min(1, luft / 2), z = o.zieht && o.zieht[i];
       if (z) { zug(k, [[K[0], K[1], K[2]], ...hang([K[0] + C(a) * .05, K[1] + S(a) * .05, K[2] * .72], z, .02, 6)], { farbe: FARBE[i % 2], breit: o.breit }); continue; }
       const L = [], n = 9; for (let j = 0; j <= n; j++) { const u = j / n, f = .05 + r * .5 * u * u; L.push([K[0] + C(a) * f + sw * u, K[1] + S(a) * f * .7, Math.max(o.schleif ? .03 : .03, luft * (1 - u))]); }
-      const len = o.boden === undefined ? 1.1 : o.boden; if (len) for (let j = 1; j <= 7; j++) L.push([K[0] + C(a) * (r * .5 + len * j / 7) + S(j * 1.6 + i) * .13, K[1] + S(a) * (r * .5 + len * j / 7) * .8 + C(j * 1.3 + i) * .1, .03]);
+      const len = o.boden === undefined ? 1.1 : o.boden; if (len) for (let j = 1; j <= 18; j++) { const u = j / 18, w = S(u * 5.5 + i * 2.1) - S(i * 2.1), q = r * .5 + len * u * (.7 + .5 * rnd(i + 20)); L.push([K[0] + C(a) * q - S(a) * w * .17 * u ** .5, K[1] + S(a) * q * .7 + C(a) * w * .14 * u ** .5, .03]); }
       zug(k, L, { farbe: FARBE[i % 2], breit: o.breit }); }
   }
   // ---------- Knoten-Schaukel: Lotte sitzt darauf ----------
@@ -95,11 +96,11 @@ module.exports = ({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tub
   const schwing = (k, K, a = .05) => [K[0] + S(k.wt * 1.3) * a, K[1], K[2]];
   function lotte(k, o = {}) {
     const K = o.knoten || LOTTE, num = v => Array.isArray(v) ? k.kf(v) : v || 0, { knoten, runter, sp, ...r } = o;
-    k.prop('e3d_knoten', { welt: [K[0], K[1] + .02, 0], hoch: K[2], schatten: 0, gross: K[2] + 2, dick: 9, s: 1.05 });
-    const HALT = { L: [.02, -.5, 'grip', 0, 'front', undefined, .35], R: [.02, -.5, 'grip', 0, 'front', undefined, .35] };
-    return { ...k.actor('lotte', { welt: [K[0], K[1], K[2] - .22], blick: -80, ruhig: true, emo: 'neutral', legs: 'sit', seat: 88, dangle: 1, schatten: 0, dick: 9, arms: HALT, ...r, sp: { runter: num(runter), ...(sp || {}) } }), knoten: K };
+    k.prop('e3d_knoten', { welt: [K[0], K[1] + .02, K[2] - .1], schatten: 0, dick: 9, s: 1.5 });
+    const HALT = { L: [.95, -.12, 'grip', 0, 'front'], R: [.95, -.12, 'grip', 0, 'front'] };
+    return { ...k.actor('lotte', { welt: [K[0], K[1], K[2] - .14], blick: -80, ruhig: true, emo: 'neutral', legs: 'sit', seat: 88, dangle: 1, schatten: 0, dick: 9, arms: HALT, ...r, sp: { runter: num(runter), ...(sp || {}) } }), knoten: K };
   }
   // zwoelf Plaetze im Halbkreis um den liegenden/stehenden Ballon (Platz 0 = DU, vorn links von der Mitte)
   const PLAETZE = [[-1.4, -3.2], [-3.1, -2.8], [-4.7, -1.6], [-5.6, .2], [-5.6, 2.2], [-4.9, 4.2], [1.4, -3.2], [3.1, -2.8], [4.7, -1.6], [5.6, .2], [5.6, 2.2], [4.9, 4.2]];
-  return { ballon, schatten, seile, enden, zug, hang, lotte, schwing, zwischen, los, sinkt, form, LEER, HALB, VOLL, HAKEN, RINNE, LOTTE, PLAETZE, RAD, mix, m3 };
+  return { ballon, schatten, seile, enden, zug, hang, lotte, schwing, zwischen, los, sinkt, form, LEER, HALB, VOLL, HAKEN, RINNE, LOTTE, STARTKNOTEN, PLAETZE, RAD, mix, m3 };
 };

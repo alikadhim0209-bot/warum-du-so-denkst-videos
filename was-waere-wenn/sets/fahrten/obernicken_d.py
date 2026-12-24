@@ -1,14 +1,15 @@
-"""Kamerafahrten Folge 3, Teil D (Kapitel fest, seile, drinnen, draussen, klettern) auf dem Marktplatz obernicken. Namen: e3d_*"""
-def _D(id, *P, view='a', licht=None, **k):
-    """P = (Ort, Ziel, Linse); licht = (Hoehe, Richtung)"""
+"""Kamerafahrten Folge 3, Teil D auf dem Marktplatz obernicken. Je Kapitel eine Datei obernicken_d14.py ... d18.py, Namen e3d14a, e3d14b ... (kein Unterstrich in der id)."""
+import glob as _glob
+
+
+def _D(id, *P, view='a', licht=None, fest=True, **k):
+    """P = (Ort, Ziel, Linse), ...; view = Zustand der Kulisse (a offen, b alles zu, c Tueren offen); licht = (Hoehe, Richtung): (46, -34) Blick nach Norden, (46, 146) nach Sueden, -70 nach Osten, 60 nach Westen"""
     if ANSICHT != view:
         return
-    l = licht or (46, -34)
-    sonne(*l)
+    sonne(*(licht or (46, -34)))
+    (da if fest else weg)(G_FEST)
     fahrt('obernicken', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **k)
 
 
-# Probe: Totale von Sueden, schraeg von unten, von oben
-_D('e3dt1', ((-2.5, -10.2, 1.7), (1.6, 6, 7.2), 17), view='a')
-_D('e3dt2', ((-3.4, .2, 1.5), (2.6, 7, 7.0), 20), view='a')
-_D('e3dt3', ((-5.5, -8.5, 6.6), (.4, 3.0, 1.2), 24), view='a')
+for _f in sorted(_glob.glob(os.path.join(ROOT, 'sets', 'fahrten', 'obernicken_d1*.py'))):
+    exec(compile(open(_f).read(), _f, 'exec'), globals())
