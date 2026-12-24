@@ -217,7 +217,40 @@ def polizist():    # Film: jung, dunkle Haut, weisse Muetze, gelbe Warnweste
     f.haar(dict(pony=40, seite=-2, hinten=-26, farbe='#120e0f', wild=.3, dicke=.05, reihen=2, stirn=46)).kleid('toigo_fisherman_sweater', ['#1f2c4d'], lift=.04).kleid('toigo_wool_pants', ['#1a2136']).kleid('shoes03', ['#101014']); weste(f)
     hut(f, [(1.03, -.14), (1.05, .12), (1.30, .40), (1.26, .55), (0, .62)], ['#1b2849', '#f2efe6', '#e4e0d4', '#f2efe6'], e=28); schirm(f, '#0c0b0f'); return f
 
+@figur
+def nele():        # Film "Der letzte Schaffner": Studentin, hellbraune Haut, schwarzer Bob mit Pony, gruener Pulli, weinroter Schal
+    f = Figur(dict(name='Nele', makro=dict(gender=0, age=.41, muscle=.4, weight=.46, height=.5), form={**GROSS, 'head/head-round': .8, 'nose/nose-scale-vert-decr': .6, 'nose/nose-width2-incr': .5, 'chin/chin-height-decr': .5, 'mouth/mouth-lowerlip-volume-incr': .8, 'mouth/mouth-upperlip-volume-incr': .6, 'lr:cheek/cheek-volume-incr': .4}, strecken=dict(Neck=1.12), farben=dict(haut='#c99a78', lippe='#a04a4a', wange='#bf7a62', ringstark=.3, ring='#8a5a54')))
+    f.striche_gesicht(ringe=1, wimpern=4, form='angst', brauen=.062, braue='#17110f').augen(rp=.13, ri=.41, iris='#6b3f1e').mund(zahn='#f6f1e6')
+    f.haar(dict(pony=9, seite=-34, hinten=-42, langvorn=.75, lang=.55, farbe='#1b1620', breite=20, wild=.35, dicke=.15, bausch=.7, scheitel=0))
+    f.kleid('toigo_wool_pants', ['#3a3440']).kleid('shoes05', ['#e0d9cc', '#a83a3a']).kleid('toigo_fisherman_sweater', ['#1f7a63'], lift=.12, falten=.05); return kragenring(f, '#8e2438', .40, 0, .40, .60)
+
+@figur
+def fremder():     # Film "Der letzte Schaffner": breit, muede, dunkle Augenringe, grauer Stoppelbart, Wollmuetze, alter Parka
+    f = Figur(dict(name='Der Fremde', makro=dict(gender=1, age=.72, muscle=.62, weight=.62, height=.55), form={**GROSS, 'lr:eyes/eye-scale-incr': 1.2, 'head/head-square': .9, 'nose/nose-volume-incr': .8, 'nose/nose-scale-horiz-incr': .5, 'nose/nose-width2-incr': .6, 'lr:eyes/eye-bag-incr': 1.4, 'chin/chin-width-incr': .7}, farben=dict(haut='#b9977c', lippe='#80594e', ringstark=1.2, ring='#43303a')))
+    f.striche_gesicht(falten=3, ringe=3, stirn=3, brauen=.095, braue='#4a443f').augen(rp=.11, ri=.31, iris='#4a5a4a', adern=True).mund(zahn='#cfc29a')
+    f.haar(dict(stirn=52, pony=46, seite=-16, hinten=-38, dicke=.07, farbe='#6e6962', reihen=2, breite=12, wild=1.4)); vollbart(f)
+    f.kleid('toigo_wool_pants', ['#2b2a2c']).kleid('shoes03', ['#1b1714']); kragenring(f, '#5a3530', .40, 0, .40, .60); mantel(f, '#565a38', .17, 4.6, .16); kapuze(f, '#565a38', '#3c3f28', unten=True)
+    return hut(f, [(1.06, -.20), (1.10, -.04), (1.09, .14), (1.02, .28), (.84, .44), (.48, .54), (0, .57)], ['#33363f', '#33363f', '#3f434e', '#3f434e', '#3f434e', '#3f434e'], e=30, neig=-8)
+
+@figur
+def kontrolleur(): # Film "Der letzte Schaffner": freundlicher Alter, rosige Wangen, weisse Haare und Koteletten, rote Muetze, alte blaue Uniform mit Goldknoepfen
+    f = Figur(dict(name='Der letzte Schaffner', makro=dict(gender=1, age=.84, muscle=.38, weight=.44, height=.72), form={**GROSS, 'head/head-oval': .9, 'nose/nose-point-up': .4, 'nose/nose-volume-incr': .4, 'mouth/mouth-scale-horiz-incr': 1.1, 'lr:cheek/cheek-bones-incr': .9, 'lr:ears/ear-scale-incr': .5, 'chin/chin-height-decr': .3}, farben=dict(haut='#ecd2c4', lippe='#b06a68', wange='#dd8a80', ringstark=.35, ring='#a88a92'), mimikstaerke=dict(grinsen=1.4)))
+    f.striche_gesicht(falten=2, ringe=1, stirn=2, brauen=.075, braue='#d8d4cc').augen(rp=.10, ri=.33, iris='#7fb4d6').mund(zahn='#efe7d0', gross=1.2)
+    f.haar(dict(stirn=50, pony=44, seite=-14, hinten=-34, dicke=.09, farbe='#e3dfd6', reihen=2, breite=12, wild=.6)); f.kleid('toigo_male_double-breasted_suit', ['#1d2c55', '#efeadd', '#c79a3a'], 3, lift=.07).kleid('shoes03', ['#121014'])
+    hut(f, [(1.04, -.14), (1.06, .14), (1.24, .42), (1.20, .58), (0, .64)], ['#d0a23a', '#b3202a', '#a01a24', '#b3202a'], e=29); schirm(f, '#0c0b0f'); return knoepfe(f, '#dcae48')
+
 # ------------------------------------------------------------------ Zubehoer
+def vollbart(f):
+    """dichter grauer Bart aus kurzen Strichen, Mund bleibt frei"""
+    rng = np.random.default_rng(11)
+    for i in range(420):
+        x = rng.uniform(-.50, .50); y = rng.uniform(6.14, 6.86)
+        if abs(x) < .30 and 6.44 < y < 6.72: continue
+        if abs(x) < .30 and y >= 6.72 and y > 6.83: continue
+        if abs(x) > .30 and (y < 6.12 + (abs(x) - .30)*1.4 or (y > 6.62 and abs(x) < .44)): continue
+        f.st.strich([(x, y), (x*1.01, y - .045), (x*1.03, y - .085)], .018, ['#5e5953', '#7d776f', '#8f8a82'][i % 3], 4, 'ende')
+    return f
+
 def mantel(f, farbe, ab, bis, weite, saum=None, mu=None):
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6), ab, farbe, saum=saum, falten=.03, glatt=5, mu=mu); rock(f, bis, weite, farbe, saum=saum, kante=1., mu=mu); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*ab*.6
     b = f.V[:, 1].min(); t = f.teile['kleidung']; y0 = b + bis + .4; y1 = f.g('Neck')[1] - .15; y0 += .15; ys = np.linspace(y0, y1, 26); P = np.vstack([t[-1].V, t[-2].V]); z = []
