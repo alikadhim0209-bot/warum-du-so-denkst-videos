@@ -63,7 +63,7 @@ HOLZ = dict(lippe='#4a4642', ring='#1d1b1c', ringstark=1.25, mund='#0b0909', nag
 @figur
 def bruder():      # der Fahrer, Anfang 20: dunkle Locken, senfgelbes T-Shirt, Freundschaftsband links
     f = Figur(dict(name='Du', makro=dict(gender=1, age=.43, muscle=.5, weight=.42, height=.52), form={**GROSS, 'head/head-oval': .6, 'nose/nose-scale-vert-incr': .3, 'nose/nose-width2-incr': .3, 'chin/chin-width-incr': .3, 'mouth/mouth-lowerlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .4}, strecken=dict(Neck=1.12), farben=dict(haut='#c8956f', lippe='#a35c50', wange='#b87860', ringstark=.55, ring='#7a5450')))
-    f.striche_gesicht(form='angst', ringe=1, brauen=.068, braue='#1c1412').augen(rp=.13, ri=.40, iris='#4a6b3a').mund(zahn='#f3eddf')
+    f.striche_gesicht(form='angst', jung=1, ringe=1, brauen=.068, braue='#1c1412').augen(rp=.13, ri=.40, iris='#4a6b3a').mund(zahn='#f3eddf')
     f.haar(dict(pony=16, seite=0, hinten=-34, langvorn=0, lang=0, farbe='#2a1a14', breite=13, wild=2.2, dicke=.19, reihen=3, scheitel=12, bausch=.9))
     f.kleid('toigo_wool_pants', ['#2c3f63']).kleid('shoes05', ['#d8d2c6', '#8a2f2a']).kleid('toigo_basic_tucked_t-shirt', ['#d99a24'], lift=.07, falten=.03)
     return band(f, 'Left', FRISCH)
@@ -110,7 +110,7 @@ def milo():        # der Fuenfte: noch fast ein Mensch, blonde Straehnen, Reste 
 @figur
 def milodamals():  # Milo vor einem Jahr, nur auf dem Foto: gleiche Haare, gleicher roter Pullover, gleiches Band
     f = Figur(dict(name='Milo damals', makro=dict(gender=1, age=.43, muscle=.45, weight=.36, height=.55), form={**GROSS, 'head/head-oval': .8, 'lr:cheek/cheek-bones-incr': .3}, strecken=dict(Neck=1.12), farben=dict(haut='#ecc7a8', lippe='#c06a60', wange='#e09a86', ringstark=.25, ring='#b08478')))
-    sommersprossen(f); f.striche_gesicht(ringe=0, brauen=.055, braue='#8a6a34').augen(rp=.12, ri=.38, iris='#5f9fce').mund(zahn='#f6f1e4', gross=1.1)
+    sommersprossen(f); f.striche_gesicht(jung=1, ringe=0, brauen=.055, braue='#8a6a34').augen(rp=.12, ri=.38, iris='#5f9fce').mund(zahn='#f6f1e4', gross=1.1)
     f.haar(dict(pony=12, seite=-10, hinten=-36, langvorn=0, lang=0, farbe='#d8a548', breite=14, wild=1.8, dicke=.14, reihen=3, scheitel=-14))
     f.kleid('toigo_wool_pants', ['#2f4a78']).kleid('shoes05', ['#e8e4da', '#3a3a3a']).kleid('toigo_fisherman_sweater', ['#c2302c'], lift=.10, falten=.05); return band(f, 'Right', FRISCH, weit=.16)
 
