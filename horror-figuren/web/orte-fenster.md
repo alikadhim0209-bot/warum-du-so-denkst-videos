@@ -74,3 +74,14 @@ Ursprung = Mitte des Treppenauges, y = 0 ist das Erdgeschoss, Stockwerk n liegt 
 - **Punkte:** `podest12`, `vorTuer12`, `hinterTuer12`, `podest7`, `unten`, `haustuerSeite`, `auge`, `zahl12`.
 - **Kameras:** `oben`, `tuer`, `laufen` (hinter der Mutter die Treppe hinunter), `wende`, `verfolgt` (Blick zurück nach oben), `zahl`, `schacht` (von 12 in die Tiefe), `hinauf` (von unten bis oben), `hand` (Geländer schräg von unten), `unten`.
 - Rechenzeit: 1,0 bis 1,3 s je Bild bei 1080 × 1920.
+
+## 6. `halle`: Eingangshalle, Erdgeschoss
+Gleicher Ursprung und gleiches Treppenhaus wie `treppenhaus` (Stockwerke 0 bis 9 sind gebaut, der Blick nach oben ist echt). Halle z 2,56 bis 8,2, x −4,2 bis 2,0, Höhe 2,55. Der Treppenlauf kommt bei (−0,8 / 1,6) unten an.
+
+- **Haustür:** Wand z = 8,2, zweiflügelig aus Aluminium und Glas. Der bewegliche Flügel steht links (x −1,99 bis −0,92), geht nach **draußen** auf (Schild „DRÜCKEN“), Griffstange bei x = −1,08, Höhe 0,62 bis 1,56. Rechts daneben steht das feste Glas.
+- **Türöffner:** Wand z = 8,2, x = −2,52, Knopf 1,09 m, Lämpchen 1,18 m hoch. **Aufzug:** Wand z = 2,56, Mitte x = −2,75.
+- **Laufweg:** Treppenfuß → (−0,9 / 5,0) → Haustür (−1,45 / 7,65), Mutter am Öffner (−2,25 / 7,7) → `draussen` (−1,45 / 9,6). Der Täter kommt über die Treppe hinterher.
+- **Schalter:** `tuer(k)`, `ruetteln(k, t)` klemmt und schlägt gegen den Rahmen (k = Kraft, t = Zeit), `oeffner(druck, gruen)` rotes oder grünes Lämpchen, `aufzug(k)` (grelles Licht fällt in die Halle), `anzeige(stock, richtung)`, `kabinenlicht(k)`, `beschlag(dunst, abdruck, lauf)`, `ruf(k)`, `hallenlicht(k)`, `treppenlicht(k)`, `licht(k)` alles, `lampeStock(n, k)`; dazu `weg(u)`, `boden(x, z, y)`, `griff(u)` wie im Treppenhaus.
+- **Punkte:** `treppenfuss`, `mitte`, `vorTuer`, `mutterOeffner`, `oeffner`, `griff`, `vorAufzug`, `inKabine`, `handOben` (Geländer im 1. Stock), `draussen`.
+- **Kameras:** `totale`, `tuer`, `oeffner`, `zurueck` (von der Haustür auf Aufzug und Treppe), `aufzug`, `kabine` („Er ist leer“, dazu `aufzug(1)`), `schacht` (senkrecht hinauf), `hand` (schräg hinauf zum Geländer), `treppe`, `draussen` (vom Weg in die Halle).
+- Rechenzeit: 1,0 bis 1,4 s je Bild bei 1080 × 1920.
