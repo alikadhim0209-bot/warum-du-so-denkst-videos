@@ -426,7 +426,7 @@ function drawChar(c, sp, st, t) {
   const S = lp.sitz ? { L: [knie.L[0] - hip[0], knie.L[1] - hip[1]], R: [knie.R[0] - hip[0], knie.R[1] - hip[1]] } : null; rumpf(c, sp, B, { ...st, legsw: lp.schwung }, t, w, S); c.restore();
   rucksack(true); if (st.mid) st.mid(c, { hip, neck, B, dreh: w }); if (st.nah && Math.abs(s) < .3) st.nah(c, { hip, neck, B, dreh: w }); ebene('mitte'); if (st.nah && Math.abs(s) >= .3) st.nah(c, { hip, neck, B, dreh: w });
   const ht = lean * .5 + (st.tilt + Math.sin(t * 1.3 + (sp.seed || 1) * 2) * 1.1 * W0) * D, h0 = dr([0, -B.hr * .9], ht), hc = [neck[0] + h0[0] + s * B.hr * .05, neck[1] + h0[1] - (st.talk || 0) * (ru ? 1.2 : 3)];
-  c.save(); c.translate(hc[0], hc[1]); c.rotate(ht); c.scale(ks, ks); kopf2(c, sp, st, t, W); if (st.overHead) st.overHead(c); c.restore();
+  c.save(); c.translate(hc[0], hc[1]); c.rotate(ht); c.scale(ks, ks); kopf2(c, sp, st, t, W); if (st.overHead) st.overHead(c, { w: W }); c.restore();
   ebene('vorn'); ebene('kopf'); if (st.front) st.front(c, { hip, neck, B, head: hc, aL: arme.L, aR: arme.R, dreh: w }); c.restore();
   return { head: hc, hip, neck, handL: arme.L.h, handR: arme.R.h, B, tempo: lp.tempo || 0, nah: seite(nah) };
 }

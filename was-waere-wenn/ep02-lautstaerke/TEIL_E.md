@@ -1,0 +1,18 @@
+# Folge 2, Teil E: Drehplan (21 irmi, 22 auswerfen, 23 ufer, 24 epilog)
+Bausteine: `shots3d/_teil_e.js` (lesen!). Fahrten: `sets/fahrten/e2d_see_e.py` (`el*` Steg/Angler, `eu*` Ufer-Bank, `ei*` Schwan Bauch, `ea*` Schwan Kinn, `ez*` Schwan heil). Kulisse: `E2D_SEE.md`.
+Regeln fuer alle vier Kapitel:
+- Knopf auf Null: DU hat NIE Ringe. Irmi bruellt in 22 mit dickem Ring.
+- DU redet in 21 mit deutlichem Mund (Mund laeuft automatisch), Gesicht frei, frontal oder Halbprofil. Irmis Augen und Lippen immer gut sichtbar.
+- Ruhig: kleine Gesten, halbe Lider, nach Pointen 0,5-1 s stehen, `noblink` in Pointen. Augen weit auf hoechstens einmal je Kapitel.
+- Irmi schaut immer auf den Mund des Sprechenden: Blick leicht nach unten (`look: [0, .25]`), Kopf folgt erst, wenn sie jemanden SIEHT. Auf Geraeusche reagiert sie nie. (Ruft jemand hinter ihr, bleibt sie ruhig.)
+- Kein Erklaertext im Bild ausser Schild, Karte, Heft.
+
+## 21 irmi (89 s, ca. 40 Einstellungen)
+Z1 DU im Schwan (ei1), dann ueber DU zum Ufer (ei4), Tele auf Irmi klein am Steg. Z2 Rueckblick Kueche 16: Irmi mit nassem Mantel, Karte in der Hand, liest. Z3 DU gross (ei3), Stirn legt sich in Falten. Dann schnelle Rueckblicke, je Satz einer, gleiche Haltung wie im Urkapitel: Z4 Wecker im Gartenhaus rasselt, Irmi giesst seelenruhig Blumen / Quast am Fenster, Kissen auf den Ohren. Z5 Park: Tauben hoch, sie streut Kruemel. Z6 vierzig Nachbarn mit Augenringen, sie streckt sich. Z7 zurueck: DU gross, versteht; "gar nichts" = Irmi gross von vorn (el2), Stille um sie, 0,8 s stehen. Z8 Kueche: Oslo, Lampe im Gesicht, Irmi sieht auf DUs Mund. Z9 Kapitel 2: DU halb unterm Bett, Irmi wartet. Z10 grosse Augen von Irmi, Schnitt auf DUs Mund, der "Oslo" formt. 1 s stehen.
+Z11 Wasser am Bauch, Paddeln, Schwan dreht (ei5, ei1). Z12 Gegenlicht: DU dunkel (amb/tint Figur), Irmi am Fernglas nach links zum Reiher. Z13 Kanne treibt vorbei (ei6), Glanz. Z14 Kanne in die Sonne, Fleck springt uebers Wasser (ei4), trifft das Fernglas (el2, blitz). Z15 Fernglas zuckt, dreht, zu uns. Z16 Kanne kippen, Licht wandert von unten aufs Gesicht. Z17-19 DU ganz gross, hell, spricht; dazwischen durchs Fernglas (ei8, runde Maske) nur Mund und Augen. Irmi nimmt das Fernglas langsam runter. Z20 Totale weit weg, winzig, still. Z21 Irmi gross: nickt EINMAL, langsam. Z22 stehen lassen.
+## 22 auswerfen (57 s, ca. 28)
+Z1 sie steht auf, holt Luft (el1), Quast entsetzt. Z2 Bruellen: Mund gross, dicker Ring laeuft ueber die Angler, Huete fliegen, Mama schlaeft weiter. Z3-4 Quast, Finger, sehr leise. Z5 sie zeigt hinaus. Z6 Quast guckt hin: ganz langsam, 0,5 s. Z7 Heft zu. Z8 er ruft. Z9 64 Schnuere am Himmel (el11, el5), DU duckt sich (ea/ei), Haken im Hals, zwei Angler am Kragen verhakt, Hut fliegt. Z11 Schwan schiesst los, Bugwelle, DU mit flatternden Backen. Z12 Kinn (ea2), Schlamm. Z13 Irmi im guten Mantel durchs Wasser (ea4/ea5). Z14 der Schuh bleibt im Schwan, DU haengt an Irmi, ein Socken.
+## 23 ufer (78 s, ca. 34)
+DU auf der Parkbank (-6.2,-5.2), Decke um beide; Irmi traegt ihren Stuhl heran, stellt ihn genau gegenueber (-6.2,-3.6). Pelin, Mama im Klappstuhl, Quast hinten. Grosse ruhige Gesichter (eu4, eu5), wenig Schnitte bei Z15-16. Z16 = laengste Stille (1,3 s), Irmi sieht reihum die Gesichter an. Z26-27 stummes Wort: Lippen gross (eu4), `lippen(t, 2)`, danach DUs Gesicht.
+## 24 epilog (68 s, ca. 30)
+Z1-5 Kueche abends: Mama traegt ihren Stuhl um den Tisch, dreht die Lampe auf sich. Z6-8 Quasts Heft. Z9-17 Schwan heil (ez*), Loecher im Hals mit Pflastern, zwei Becher; Schlussbild: Irmi trinkt, sagt den letzten Satz, Totale, 1,6 s stehen.

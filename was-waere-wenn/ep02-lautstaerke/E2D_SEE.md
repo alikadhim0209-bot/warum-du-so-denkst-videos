@@ -22,9 +22,9 @@ Weitere Ansichten: `ruhe` = See ohne Angler-Kram (Kap. 10), `m0r` = Schwan heil 
 ```js
 const See = require('../e2d_see')({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK });
 See.angler(k, i => ({ emo, arms, ... }));            // alle 64, i = Nummer von links nach rechts; null = weglassen; { nah, von, bis }
-See.sitzt(k, 'du14', 'm2', 'du', { arms, emo });     // Platz 'du' (Heck) oder 'gegenueber'; danach See.saum(k, 'm3', 'du') = Wasserrand am Koerper
+See.sitzt(k, 'du13', 'm2', 'du', { arms, emo });     // Platz 'du' (Heck) oder 'gegenueber'; danach See.saum(k, 'm3', 'du') = Wasserrand am Koerper
 See.schild(k, 'm0', 0);                              // Schild am Hals, 0 = Seite zu DU leer, 180 = DEFEKT zu DU
-See.schwan(k, { welt: [x, y], kurs: -90, zustand: 'heil' | 'tief', du: {...}, figur: 'du14', gast: ['irmi', {...}] }); // fahrender Schwan (in leer/ruhe)
+See.schwan(k, { welt: [x, y], kurs: -90, zustand: 'heil' | 'tief', du: {...}, figur: 'du13', gast: ['irmi', {...}] }); // fahrender Schwan (in leer/ruhe)
 See.spur(k, x, y, kurs); See.wellen(k, x, y, { t0, r0, r1, n }); See.kreis(k, x, y, r, alpha);
 k.actor('irmi', { welt: See.O.irmi, legs: 'sit', seat: See.sitzE(k, 'irmi', .43), blick: 90, ruhig: true });
 See.im('m3', 'kanne') // Weltpunkt im Schwan; k.prop('e2d_kanne' | 'e2d_reiher', { welt })
