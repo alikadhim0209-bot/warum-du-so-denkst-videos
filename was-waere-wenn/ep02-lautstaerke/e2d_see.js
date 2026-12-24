@@ -1,6 +1,6 @@
 // Helfer fuer die Kulisse e2d_see (Teil D). Benutzung oben in der Shot-Datei:
 //   const See = require('../e2d_see')({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK });
-// See.O = Orte, See.im(ansicht, [vorn, links, hoch]) = Weltpunkt im Schwan, See.sitzt(k, 'du14', 'm0', 'du', {...}), See.angler(k, i => ({...})),
+// See.O = Orte, See.im(ansicht, [vorn, links, hoch]) = Weltpunkt im Schwan, See.sitzt(k, 'du13', 'm0', 'du', {...}), See.angler(k, i => ({...})),
 // See.schild(k, 'm0', wendung), See.schwan(k, {...}) = fahrender Schwan als Tafel, See.wellen(k, ...), See.spur(k, ...), Requisiten e2d_reiher, e2d_kanne, e2d_schild.
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const { createCanvas, ImageData } = require('@napi-rs/canvas');
@@ -62,7 +62,7 @@ module.exports = R => {
     return k.prop('e2d_schild', { welt: w, breit2: c, schatten: 0, tiefe: -.1, ...o });
   }
   // Fahrender Schwan als freigestellte Tafel. { welt: [x, y] | Keyframes, kurs, zustand: 'heil' | 'tief', du: Optionen | null, gast: ['irmi', Optionen], wippen }
-  function schwan(k, { welt, kurs = -90, zustand = 'heil', du = {}, figur = 'du14', gast, wippen = 1, ...o }) {
+  function schwan(k, { welt, kurs = -90, zustand = 'heil', du = {}, figur = 'du13', gast, wippen = 1, ...o }) {
     const [x, y] = F3.ortWelt(k, welt, k.wt), K = k.q3.kam, t = k.wt, b = Math.sin(t * 2.1) * .018 * wippen; let dr = kurs - Math.atan2(K[1] - y, K[0] - x) / G; dr = ((dr % 360) + 360) % 360;
     const r = Math.round(dr / 30) % 12 * 30, nm = `${zustand}_${String(r).padStart(3, '0')}_`, q = { welt: [x, y, WZ], hoch: b, schatten: 0, weit: 3, dick: .3, ...o };
     const s = { x, y, z: b + (zustand === 'tief' ? -.42 : 0), kurs, nick: zustand === 'tief' ? 9 : 0 };
