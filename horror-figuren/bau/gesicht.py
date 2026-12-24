@@ -18,7 +18,7 @@ AUGEN = {
  'eng': {L+'trans-in': 1.0}, 'weit': {L+'trans-out': 1.0}, 'hochsitzend': {L+'trans-up': .8}, 'tiefsitzend': {L+'trans-down': .8}, 'saecke': {L+'bag-incr': 1.4, L+'bag-out': .6}}
 N = 'nose/nose-'
 NASE = {
- 'normal': {}, 'stups': {N+'point-up': 1.2, N+'scale-vert-decr': .8, N+'curve-concave': .8}, 'haken': {N+'hump-incr': 1.6, N+'point-down': 1.1, N+'scale-vert-incr': .6, N+'scale-depth-incr': .6}, 'knolle': {N+'volume-incr': 1.2, N+'point-width-incr': 1.4, N+'width3-incr': .8},
+ 'normal': {}, 'stups': {N+'point-up': .25, N+'scale-vert-decr': .55, N+'curve-concave': .25, N+'volume-incr': .35, N+'point-width-incr': .8}, 'haken': {N+'hump-incr': 1.6, N+'point-down': 1.1, N+'scale-vert-incr': .6, N+'scale-depth-incr': .6}, 'knolle': {N+'volume-incr': 1.2, N+'point-width-incr': 1.4, N+'width3-incr': .8},
  'lang': {N+'scale-vert-incr': 1.4, N+'scale-depth-incr': .5}, 'kurz': {N+'scale-vert-decr': 1.2}, 'breit': {N+'width1-incr': .8, N+'width2-incr': 1.0, N+'width3-incr': 1.2, N+'flaring-incr': .8, N+'nostrils-width-incr': .8}, 'schmal': {N+'scale-horiz-decr': 1.0, N+'width1-decr': .7, N+'width3-decr': .7},
  'gerade': {N+'greek-incr': 1.2, N+'hump-decr': .5}, 'gross': {N+'scale-horiz-incr': .9, N+'scale-vert-incr': .8, N+'scale-depth-incr': 1.0}, 'winzig': {N+'scale-horiz-decr': .9, N+'scale-vert-decr': 1.0, N+'scale-depth-decr': 1.0, N+'point-up': .5}, 'flach': {N+'scale-depth-decr': 1.2, N+'width1-incr': .9, N+'width2-incr': .6}, 'schief': {'asym/asym-nose-1-l': 1.2, 'asym/asym-nose-3-l': .9, N+'hump-incr': .7}, 'spitz': {N+'point-width-decr': 1.1, N+'volume-decr': .9, N+'scale-depth-incr': .6}}
 M = 'mouth/mouth-'
