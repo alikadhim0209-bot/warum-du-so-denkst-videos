@@ -132,14 +132,14 @@ def vogt():        # 14 Chirurg
 @figur
 def page():        # 15 Hotelpage
     f = Figur(dict(name='Der Page', makro=dict(gender=.8, age=.45, muscle=.35, weight=.28, height=.45), form={**GROSS, 'mouth/mouth-scale-horiz-incr': 1.5, 'head/head-round': .5}, farben=dict(haut='#e2d2c0', wange='#c98074', ringstark=.4), mimikstaerke=dict(grinsen=1.5)))
-    f.striche_gesicht(falten=1, ringe=1, brauen=.045, form='duenn').augen(rp=.10, ri=.33, iris='#3d2a20').mund(zahn='#f2ecd8', gross=1.45)
+    f.striche_gesicht(jung=1, falten=1, ringe=1, brauen=.045, form='duenn').augen(rp=.10, ri=.33, iris='#3d2a20').mund(zahn='#f2ecd8', gross=1.45)
     f.haar(dict(pony=27, seite=-10, hinten=-42, farbe='#20160f', wild=.2, dicke=.08, scheitel=-30)).kleid('toigo_suit_with_dinner_jacket', ['#1a171b', '#8a1c22'], 2).kleid('shoes03', ['#121014']); knoepfe(f, '#d0a848', 4, .33)
     return hut(f, [(.80, .10), (.80, .22), (.80, .72), (.76, .80), (0, .80)], ['#d0a848', '#8a1c22', '#d0a848', '#8a1c22'], e=46, neig=-6)
 
 @figur
 def jonas():       # 16 Teenager
     f = Figur(dict(name='Jonas', makro=dict(gender=.95, age=.42, muscle=.4, weight=.35), form={**GROSS}, farben=dict(haut='#e0ccb8', ringstark=.55)))
-    f.striche_gesicht(form='angst', ringe=1, brauen=.05); schweiss(f); f.augen(rp=.13, ri=.38, iris='#4c3a2a').mund()
+    f.striche_gesicht(jung=1, form='angst', ringe=1, brauen=.05); schweiss(f); f.augen(rp=.13, ri=.38, iris='#4c3a2a').mund()
     f.haar(dict(pony=4, seite=-14, hinten=-44, farbe='#3b2519', wild=1.5, dicke=.13, breite=18)); f.kleid('toigo_wool_pants', ['#2b3245']).kleid('shoes05', ['#c8c4bb', '#7a7f88'])
     f.kleid('toigo_fisherman_sweater', ['#5a4a80'], lift=.10, falten=.05); return kapuze(f, '#5a4a80', '#43366a', unten=True)
 
@@ -199,7 +199,7 @@ def kollegin():    # Film: Kollegin in der Leitstelle – blonde Locken, runde r
 @figur
 def mara():        # Film: die Entfuehrte – jung, Sommersprossen, rote Haare
     f = Figur(dict(name='Mara', makro=dict(gender=0, age=.40, muscle=.4, weight=.36, height=.5), form={**GROSS, 'head/head-oval': .7, 'nose/nose-point-up': .5, 'nose/nose-scale-horiz-decr': .5, 'chin/chin-width-decr': .5, 'mouth/mouth-lowerlip-volume-incr': .4}, strecken=dict(Neck=1.2), farben=dict(haut='#e8cdb8', lippe='#b8565c', wange='#dc9482', ringstark=.4, ring='#a8707a')))
-    sommersprossen(f); f.striche_gesicht(ringe=1, wimpern=4, form='angst', brauen=.058, braue='#5a2a1c'); schminke(f); f.augen(rp=.12, ri=.40, iris='#4f8a4c').mund()
+    sommersprossen(f); f.striche_gesicht(jung=1, ringe=1, wimpern=4, form='angst', brauen=.058, braue='#5a2a1c'); schminke(f); f.augen(rp=.12, ri=.40, iris='#4f8a4c').mund()
     f.haar(dict(pony=16, seite=-26, hinten=-46, langvorn=1.8, lang=1.2, farbe='#8c3a20', breite=17, wild=1.4, dicke=.12, scheitel=-18))
     return f.kleid('toigo_wool_pants', ['#33415a']).kleid('shoes05', ['#d6d2c8', '#9aa0a8']).kleid('toigo_fisherman_sweater', ['#d39a3c'], lift=.12, falten=.05)
 
@@ -220,7 +220,7 @@ def polizist():    # Film: jung, dunkle Haut, weisse Muetze, gelbe Warnweste
 @figur
 def nele():        # Film "Der letzte Schaffner": Studentin, hellbraune Haut, schwarzer Bob mit Pony, gruener Pulli, weinroter Schal
     f = Figur(dict(name='Nele', makro=dict(gender=0, age=.41, muscle=.4, weight=.46, height=.5), form={**GROSS, 'head/head-round': .8, 'nose/nose-scale-vert-decr': .6, 'nose/nose-width2-incr': .5, 'chin/chin-height-decr': .5, 'mouth/mouth-lowerlip-volume-incr': .8, 'mouth/mouth-upperlip-volume-incr': .6, 'lr:cheek/cheek-volume-incr': .4}, strecken=dict(Neck=1.12), farben=dict(haut='#c99a78', lippe='#a04a4a', wange='#bf7a62', ringstark=.3, ring='#8a5a54')))
-    f.striche_gesicht(ringe=1, wimpern=4, form='angst', brauen=.062, braue='#17110f').augen(rp=.13, ri=.41, iris='#6b3f1e').mund(zahn='#f6f1e6')
+    f.striche_gesicht(jung=1, ringe=1, wimpern=4, form='angst', brauen=.062, braue='#17110f').augen(rp=.13, ri=.41, iris='#6b3f1e').mund(zahn='#f6f1e6')
     f.haar(dict(pony=9, seite=-34, hinten=-42, langvorn=.75, lang=.55, farbe='#1b1620', breite=20, wild=.35, dicke=.15, bausch=.7, scheitel=0))
     f.kleid('toigo_wool_pants', ['#3a3440']).kleid('shoes05', ['#e0d9cc', '#a83a3a']).kleid('toigo_fisherman_sweater', ['#1f7a63'], lift=.12, falten=.05); return kragenring(f, '#8e2438', .44, 0, .50, .68)
 
@@ -268,7 +268,7 @@ def bleistiftbart(f, farbe):
 @figur
 def paul():        # Film Zimmer 13: der Page – jung, Sommersprossen, abstehende Ohren, blaue Uniform
     f = Figur(dict(name='Paul', makro=dict(gender=.95, age=.41, muscle=.35, weight=.24, height=.52), form={**GROSS, 'head/head-round': .3, 'nose/nose-point-up': .6, 'lr:ears/ear-wing-incr': 1.2, 'lr:ears/ear-scale-incr': .5, 'chin/chin-width-decr': .5, 'mouth/mouth-scale-horiz-incr': 1.0}, strecken=dict(Neck=1.25), farben=dict(haut='#e9cdb6', lippe='#b8645c', wange='#d98c78', ringstark=.6, ring='#96707c')))
-    sommersprossen(f); f.striche_gesicht(ringe=2, brauen=.055, braue='#6b3a1e').augen(rp=.11, ri=.36, iris='#5a7a4a').mund(zahn='#f2ecd8', gross=1.2)
+    sommersprossen(f); f.striche_gesicht(jung=1, ringe=2, brauen=.055, braue='#6b3a1e').augen(rp=.11, ri=.36, iris='#5a7a4a').mund(zahn='#f2ecd8', gross=1.2)
     f.haar(dict(pony=30, seite=-6, hinten=-34, farbe='#9a5426', wild=1.2, dicke=.09, scheitel=20)).kleid('toigo_suit_with_dinner_jacket', ['#15161c', '#234a78'], 2).kleid('shoes03', ['#121014']); knoepfe(f, '#e0b84a', 4, .33)
     return hut(f, [(.80, .10), (.80, .22), (.80, .72), (.76, .80), (0, .80)], ['#e0b84a', '#234a78', '#e0b84a', '#234a78'], e=46, neig=-6)
 
