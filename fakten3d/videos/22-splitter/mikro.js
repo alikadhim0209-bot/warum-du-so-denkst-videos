@@ -63,24 +63,24 @@ export function geflecht(n,[x0,x1,y0,y1,z0,z1],{saat=0,r=[.012,.045],toene=['#f6
 export const freiUm=(a,b,r)=>{const A=V(...a),B=V(...b),D=B.clone().sub(A),l=D.lengthSq();return p=>{const u=clamp(p.clone().sub(A).dot(D)/l),q=A.clone().addScaledVector(D,u),d=p.clone().sub(q),n=d.length();if(n<r){if(n<1e-4)d.set(0,0,-1);p.copy(q).addScaledVector(d.normalize(),r+.25*n)}}};
 
 // ---- Holzsplitter: gespaltenes Faserbündel, Spitze bei y=0, Bruchende bei y=L
-export function holzMat(){const m=new T.MeshStandardMaterial({color:'#ffffff',roughness:.72});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vH;varying vec3 vHn;varying mat3 normalMatrix22;attribute float aQ;varying float vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvH=position;vHn=normal;vQ=aQ;normalMatrix22=normalMatrix;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+export function holzMat(hell=1,mass=1){const m=new T.MeshStandardMaterial({color:'#ffffff',roughness:.72});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vH;varying vec3 vHn;varying mat3 normalMatrix22;attribute float aQ;varying float vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvH=position*'+mass.toFixed(2)+';vHn=normal;vQ=aQ;normalMatrix22=normalMatrix;');
+    s.fragmentShader='#define HELL '+hell.toFixed(2)+'\n'+s.fragmentShader.replace('#include <common>',`#include <common>
       ${RA} varying vec3 vH,vHn;varying float vQ;varying mat3 normalMatrix22;
       float nahF(){return 1.-smoothstep(.004,.014,length(fwidth(vH)));}
       float maser(vec3 p){vec3 q=p;q.x+=sin(p.y*1.9)*.035;float a=mn(vec3(q.x*9.,q.y*.55,q.z*9.)),b=mn(vec3(q.x*34.,q.y*1.1,q.z*34.)),c=mn(vec3(q.x*95.,q.y*3.2,q.z*95.));return a*.42+b*.36+mix(.5,c,nahF())*.22;}
       float grob(vec3 p){p.x+=sin(p.y*1.9)*.035;return mn(vec3(p.x*9.,p.y*.55,p.z*9.))*.45+mn(vec3(p.x*30.,p.y*1.,p.z*30.))*.55;}`)
     .replace('#include <map_fragment>',`float nah=nahF(),ho=maser(vH);float jr=.5+.5*sin((length(vH.xz+vec2(.55,.2))*46.+mn(vec3(vH.x*5.,vH.y*.7,vH.z*5.))*5.));
       vec3 hf=mix(vec3(.13,.052,.018),vec3(.50,.27,.115),smoothstep(.25,.72,ho));hf=mix(hf,vec3(.74,.47,.235),smoothstep(.55,.86,ho)*.75);hf*=mix(.72,1.08,jr);
-      float po=smoothstep(.76,.86,mn(vec3(vH.x*62.,vH.y*5.,vH.z*62.)));hf*=1.-.55*po*nah;hf*=.42+.62*vQ;diffuseColor.rgb=hf;`)
+      float po=smoothstep(.76,.86,mn(vec3(vH.x*62.,vH.y*5.,vH.z*62.)));hf*=1.-.55*po*nah;hf*=(.42+.62*vQ)*HELL;diffuseColor.rgb=hf;`)
     .replace('#include <normal_fragment_maps>',`{vec3 go=vec3(grob(vH+vec3(.012,0.,0.))-grob(vH-vec3(.012,0.,0.)),0.,grob(vH+vec3(0.,0.,.012))-grob(vH-vec3(0.,0.,.012)));vec3 gw=normalMatrix22*go;normal=normalize(normal-gw*.85*nah);}`)
-    .replace('#include <emissivemap_fragment>','{float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=vec3(1.,.72,.45)*pow(1.-nv,3.)*.16;}')};m.customProgramCacheKey=()=>'holz22';return m}
+    .replace('#include <emissivemap_fragment>','{float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=vec3(1.,.72,.45)*pow(1.-nv,3.)*.16;}')};m.customProgramCacheKey=()=>'holz22'+hell+'_'+mass;return m}
 export function splitterGeo(L=3,R=.24,{saat=1,seg=110,n=84,spitzen=13}={}){const P=[],Q=[],I=[],rf=a=>{const s=((a/(Math.PI*2))%1+1)%1*spitzen,i=Math.floor(s),f=s-i;return[i%spitzen,f]};
   for(let j=0;j<=seg;j++){const y=L*Math.pow(j/seg,1.12);for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,[k,f]=rf(a+.16*Math.sin(y*1.1+saat)),e=.95*z(k,saat)**1.7*L*.32,o=L*(1-.13*z(k,saat+5)**1.3);// Beginn und Ende dieser Faserleiste
       const kante=Math.pow(Math.abs(f-.5)*2,3),riefe=.10+.26*z(k,saat+2);let r=R*(.30+.70*stufe(0,L*.62,y))*(1-riefe*kante)*(1+.10*(z(k,saat+3)-.5)*2);const an=stufe(e-.02*L,e+.16*L,y),ab=1-stufe(o-.05*L,o,y);r*=lerp(.30,1,an)*lerp(.05,1,ab);r*=stufe(-.03*L,.10*L,y+.004)*.97+.03;if(j===0)r=0;if(j===seg)r=0;
       const fl=.80;P.push(Math.cos(a)*r+.045*Math.sin(y*1.5+saat)*R*4*.35,y,Math.sin(a)*r*fl);Q.push(clamp(1-kante*.95)*lerp(.55,1,an))}}
   for(let j=0;j<seg;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+n+1;I.push(a,b,a+1,b,b+1,a+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('aQ',new T.Float32BufferAttribute(Q,1));g.setIndex(I);g.computeVertexNormals();return g}
 // Splitter von spitze nach ende (Welt)
-export function splitter(b,spitze,ende,R=.24,o={}){const d=V(...ende).sub(V(...spitze)),L=d.length(),m=new T.Mesh(splitterGeo(L,R,o),holzMat());m.castShadow=m.receiveShadow=true;m.position.set(...spitze);m.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());m.userData={d:d.normalize(),L,p0:V(...spitze)};(o.eltern||b.s).add(m);return m}
+export function splitter(b,spitze,ende,R=.24,o={}){const d=V(...ende).sub(V(...spitze)),L=d.length(),m=new T.Mesh(splitterGeo(L,R,o),holzMat(o.hell,o.mass));m.castShadow=m.receiveShadow=true;m.position.set(...spitze);m.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());m.userData={d:d.normalize(),L,p0:V(...spitze)};(o.eltern||b.s).add(m);return m}
 
 // ---- Ader: durchscheinendes Rohr mit Wandzellen, darin treiben blasse rote Scheibchen
 export function ader(b,punkte,r,{n=90,tempo=.35,eltern}={}){const c=new T.CatmullRomCurve3(punkte.map(p=>V(...p))),g=new T.TubeGeometry(c,90,r,28,false);const m=new T.MeshStandardMaterial({color:'#e56a70',roughness:.24,transparent:true,depthWrite:false,side:T.DoubleSide});
@@ -105,14 +105,15 @@ export function oberhaut(b,{x0=-2.6,x1=2.6,reihen=5,N=13,w=.36,y0=0,papille=.18,
 export function saftMat({farbe='#f3e3a6',deck=.72}={}){const m=zellMat({farbe,tief:'#e6c878',rand:'#fffbe0',kerne:[],wob:.10,korn:.35,glanz:.07,randS:1.0,innen:.42});m.transparent=true;m.opacity=deck;const alt=m.onBeforeCompile;m.onBeforeCompile=q=>{alt(q);q.fragmentShader=q.fragmentShader.replace('#include <lights_physical_fragment>','diffuseColor.a=clamp(opacity*(.55+.45*mn(vO*2.3+vec3(0.,-uT*.5,0.)))+.75*pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),1.8),0.,.96);\n#include <lights_physical_fragment>')};m.customProgramCacheKey=()=>'saft22';return m}
 
 // Hautfleck an einer Figur: Beule (h), Rötung, dunkler Strich unter der Haut, Schnittkante fürs Röntgen. mitte/a/b = Weltpunkte, je Tick setzen
-export function fleck(mats){const U={uFc:{value:V()},uFr:{value:.02},uFh:{value:0},uFrot:{value:0},uFf:{value:c3('#d8604f')},uFa:{value:V()},uFb:{value:V()},uFd:{value:0},uFs:{value:.0012},uFpt:{value:0},uFn:{value:V(0,0,0)},uFsc:{value:c3('#2a1208')},uSp:{value:new T.Vector4(0,0,0,1)},uGl:{value:0}};
+export function fleck(mats){const U={uFc:{value:V()},uFr:{value:.02},uFh:{value:0},uFrot:{value:0},uFf:{value:c3('#d8604f')},uFa:{value:V()},uFb:{value:V()},uFd:{value:0},uFs:{value:.0012},uFpt:{value:0},uSo:{value:Array.from({length:6},()=>new T.Vector4(0,0,0,0))},uFn:{value:V(0,0,0)},uFsc:{value:c3('#2a1208')},uSp:{value:new T.Vector4(0,0,0,1)},uGl:{value:0}};
   for(const m of new Set(mats)){const alt=m.onBeforeCompile,key=m.customProgramCacheKey?.bind(m);m.onBeforeCompile=(s,r)=>{alt?.call(m,s,r);Object.assign(s.uniforms,U);
     s.vertexShader=s.vertexShader.replace('void main() {','varying vec3 vFw;uniform vec3 uFc,uFn;uniform float uFr,uFh;\nvoid main() {').replace('#include <project_vertex>',`{vec3 w=(modelMatrix*vec4(transformed,1.)).xyz;float h_=dot(w-uFc,uFn),d=length(w-uFc-uFn*h_);transformed+=normalize(objectNormal)*uFh*exp(-d*d/(uFr*uFr))*(1.-smoothstep(.007,.011,h_))*smoothstep(-.034,-.024,h_);vFw=(modelMatrix*vec4(transformed,1.)).xyz;}\n#include <project_vertex>`);
-    s.fragmentShader=s.fragmentShader.replace('void main() {',`varying vec3 vFw;uniform vec3 uFc,uFf,uFa,uFb;uniform float uFr,uFh,uFrot,uFd,uFs,uGl;uniform vec4 uSp;uniform vec3 uFn,uFsc;uniform float uFpt;
+    s.fragmentShader=s.fragmentShader.replace('void main() {',`varying vec3 vFw;uniform vec3 uFc,uFf,uFa,uFb;uniform float uFr,uFh,uFrot,uFd,uFs,uGl;uniform vec4 uSp;uniform vec3 uFn,uFsc;uniform float uFpt;uniform vec4 uSo[6];
       float vor(vec3 w){float h=dot(w-uFc,uFn);vec3 q=w-uFc-uFn*h;return (1.-smoothstep(.0045,.0085,h-uFh*exp(-dot(q,q)/(uFr*uFr))))*smoothstep(-.034,-.024,h);}
       float fh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 void main() { if(dot(vFw,uSp.xyz)+uSp.w<0.)discard;`)
     .replace('#include <emissivemap_fragment>',`{vec3 dv=vFw-uFc;dv-=uFn*dot(dv,uFn);float d=length(dv),vo=vor(vFw),g=vo*exp(-d*d/(uFr*uFr));normal=normalize(normal+(viewMatrix*vec4(dv,0.)).xyz*(2.*uFh/(uFr*uFr))*g);
+      float so=0.;for(int i=0;i<6;i++){vec4 k=uSo[i];if(k.w>0.){float e=length(vFw-k.xyz);so=max(so,exp(-e*e/(k.w*k.w)));}}diffuseColor.rgb*=mix(vec3(1.),vec3(1.02,.76,.70),so*.62);
       float w=.55*exp(-d*d/(uFr*uFr*5.))+.45*exp(-d*d/(uFr*uFr*1.1));diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.54,.50),clamp(w*uFrot*vo,0.,1.));
       vec3 ab=uFb-uFa,pa=vFw-uFa;pa-=uFn*dot(pa,uFn);ab-=uFn*dot(ab,uFn);float h=clamp(dot(pa,ab)/max(dot(ab,ab),1e-9),0.,1.),q=length(pa-ab*h);float br=uFs*(.30+.70*smoothstep(0.,.75,h))*(1.+.10*sin(h*9.));float st=mix(smoothstep(br*1.5,br*.45,q),smoothstep(uFs*1.5,uFs*.2,d),uFpt)*vo;diffuseColor.rgb=mix(diffuseColor.rgb,uFsc*(1.+.25*sin(h*23.)*sin(q*4000.)),st*uFd);diffuseColor.rgb*=1.-.22*(1.-uFpt)*vo*uFd*smoothstep(br*4.,br,q);
       totalEmissiveRadiance+=vec3(1.,.78,.42)*uGl*exp(-d*d/(uFr*uFr*.5));}

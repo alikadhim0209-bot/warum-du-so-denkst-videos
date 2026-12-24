@@ -1,0 +1,23 @@
+// Schnittbild: weiche Bleikugel (halbiert) trifft gewölbte Stahlplatte (halbiert). Achse = x, Schnittebene z=0, Blick von +z.
+import {T,V,lerp,clamp,stufe,zufall} from 'fakten3d';
+const PI=Math.PI;
+export function schnittbild(b){const R0=.40,TH=.17,RM=3.4,g=new T.Group();b.add(g);
+  const stahl=new T.MeshPhysicalMaterial({vertexColors:true,metalness:.72,roughness:.34,side:T.DoubleSide}),stahlS=new T.MeshPhysicalMaterial({vertexColors:true,metalness:.25,roughness:.5,side:T.DoubleSide}),blei=new T.MeshPhysicalMaterial({color:'#5d6268',metalness:.55,roughness:.55,side:T.DoubleSide}),bleiS=new T.MeshPhysicalMaterial({vertexColors:true,metalness:.35,roughness:.42,side:T.DoubleSide});
+  const git=(nu,nv,mat,farbe)=>{const n=(nu+1)*(nv+1),ge=new T.BufferGeometry(),p=new T.BufferAttribute(new Float32Array(n*3),3);ge.setAttribute('position',p);let c=null;if(farbe){c=new T.BufferAttribute(new Float32Array(n*3),3);ge.setAttribute('color',c)}const I=[];for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i;I.push(a,a+1,a+nu+2,a,a+nu+2,a+nu+1)}ge.setIndex(I);const m=new T.Mesh(ge,mat);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);
+    return{m,setze(f){let k=0;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++,k++){const q=f(i/nu,j/nv);p.setXYZ(k,q[0],q[1],q[2]);if(c)c.setXYZ(k,q[3],q[4],q[5])}p.needsUpdate=true;if(c)c.needsUpdate=true;ge.computeVertexNormals()}}};
+  const A=git(180,10,stahlS,true),A2=git(180,10,stahlS,true),F=git(150,44,stahl,true),H=git(150,44,new T.MeshStandardMaterial({color:'#59636f',metalness:.3,roughness:.7,side:T.DoubleSide}),true),K=git(60,28,blei),KS=git(60,18,bleiS,true),KS2=git(60,18,bleiS,true);
+  const trpf=b.viele(26,new T.SphereGeometry(1,12,9),blei,()=>null);g.add(trpf);
+  const RAMPE=[[0,[1.9,1.55,.55]],[.35,[1.9,.62,.10]],[.7,[1.1,.16,.34]],[1.15,[.36,.22,1.0]],[1.7,[.10,.55,1.35]],[2.4,[.10,.55,1.2]]].map(([r,c])=>[r,c]);const ramp=r=>{for(let i=1;i<RAMPE.length;i++)if(r<RAMPE[i][0]){const u=(r-RAMPE[i-1][0])/(RAMPE[i][0]-RAMPE[i-1][0]);return RAMPE[i-1][1].map((v,k)=>lerp(v,RAMPE[i][1][k],u))}return RAMPE[RAMPE.length-1][1]};
+  // tau = Sekunden seit Berührung, x0 = Abstand der Kugel davor
+  g.setze=(tau,x0)=>{const s=1-Math.exp(-Math.max(0,tau)*2.1),D=.17*(1-Math.exp(-Math.max(0,tau)*2.6))*(1+.10*Math.exp(-Math.max(0,tau)*2)*Math.sin(tau*13)),w=r=>.0+D*Math.exp(-((r/.52)**2))-.018*s*Math.exp(-(((r-.95)/.25)**2))+.03*(r/2.3)**2;
+    const wel=r=>{if(tau<=0)return 0;let q=0;for(let k=0;k<6;k++){const f=(tau-k*.34)*1.05;if(f<0)continue;q+=Math.exp(-(((r-f)/.075)**2))*Math.exp(-k*.10)}q+=1.0*Math.exp(-((r/.34)**2))*Math.min(1,tau*6)*(.7+.3*Math.sin(tau*18));return Math.min(1.1,q)*1};
+    const col=(r,gr)=>{const q=wel(r),c=ramp(r);return[lerp(gr[0],c[0],Math.min(1,q)),lerp(gr[1],c[1],Math.min(1,q)),lerp(gr[2],c[2],Math.min(1,q))]};const GR=[.30,.35,.43],GF=[.42,.47,.55];
+    for(const [m,sg] of [[A,1],[A2,-1]])m.setze((u,v)=>{if(sg<0)v=1-v;const r=u**1.15*RM;return[w(r)+v*TH,sg*r,0,...col(r,GR)]});
+    F.setze((u,v)=>{const r=u**1.15*RM,a=v*PI;return[w(r),r*Math.cos(a),-r*Math.sin(a),...col(r,GF)]});H.setze((u,v)=>{const r=u**1.15*RM,a=v*PI;return[w(r)+TH,r*Math.cos(a),-r*Math.sin(a),.20,.22,.26]});
+    const Tk=lerp(2*R0,.235,s),a=Math.sqrt(R0**3*4/3*1/(Tk*lerp(2/3,.82,s))),nr=lerp(1,.52,s);const prof=(f)=>{const c=Math.cos(f),si=Math.sin(f);const r=a*si**lerp(1,.62,s)*(1+.05*s*Math.sin(f*3)),x=-Tk/2+Tk/2*Math.sign(c)*Math.abs(c)**lerp(1,c>0?.28:.6,s);return[Math.min(x,-.002)-x0+(x0>0?0:w(r))+(-.05*s*(r/a)**6),r]};
+    const zack=an=>1+s*(.055*Math.sin(an*7+1)+.035*Math.sin(an*13));
+    K.setze((u,v)=>{const[x,r]=prof(u*PI),an=v*PI,q=r*(1+(zack(an)-1)*(r/a)**3);return[x,q*Math.cos(an),-q*Math.sin(an)]});
+    for(const [m,sg] of [[KS,1],[KS2,-1]])m.setze((u,v)=>{if(sg<0)u=1-u;const[x,r]=prof(u*PI),[xm]=[lerp(prof(0)[0],prof(PI)[0],u)];const q=r*v*(1+(zack(sg>0?0:PI)-1)*v**3);const li=.5+.10*Math.sin((v*9+u*3))*s,h=Math.max(0,1-tau*.6)*s*.9;return[lerp(xm,x,v),sg*q,.001,(.40+.9*h*(1-v))*li*2,(.42+.35*h*(1-v))*li*2,.46*li*2]});
+    return{a,w}};
+  g.tropfen=tau=>{const f=i=>{if(tau<.10)return null;const t=tau-.10-.05*zufall(i,3),an=zufall(i)*PI,sp=.55+.9*zufall(i,2);if(t<0)return null;const r=.62+sp*t*.55,k=.010+.016*zufall(i,4);return{p:[-.12-.34*t*zufall(i,5),r*Math.cos(an)-.10*t*t,-r*Math.sin(an)-.02],s:[k*1.7,k,k],r:[0,0,an]}};for(let i=0,o=new T.Object3D();i<26;i++){const q=i%2?f(i):null;if(!q)o.scale.setScalar(0);else{o.position.set(...q.p);o.rotation.set(...q.r);o.scale.set(...q.s)}o.updateMatrix();trpf.setMatrixAt(i,o.matrix)}trpf.instanceMatrix.needsUpdate=true};
+  return g}
