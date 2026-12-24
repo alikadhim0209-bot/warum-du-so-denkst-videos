@@ -309,7 +309,7 @@ class Figur:
 
     def striche_gesicht(s, **o):
         """Tuschestriche im Grundgesicht. Augenmitte (.31,7.28), Mundwinkel (.27,6.61), Nasenspitze (0,6.95)."""
-        o = {**{q: o[q] for q in ('braue',) if q in o}, **s.K['striche']} if s.K else o; S = s.st; g = dict(braue='#17131a', brauen=.055, form='normal', lid=.030, unter=.012, ringe=0, nase=1, falten=0, mund=.016, ecken=1, kinn=1, lidform='normal', hohl=0, narbe=0, stirn=0, wimpern=0, krank=0, jung=0); g.update(o); ink = '#0b090c'; g['ink'] = ink; jung = g['jung']  # jung=1: Figur unter etwa 35, Gefuehl zeichnet nur zarte Linien (sonst wirkt ein Laecheln wie sechzig)
+        o = {**{q: o[q] for q in ('braue', 'traenen_duenn') if q in o}, **s.K['striche']} if s.K else o; S = s.st; g = dict(braue='#17131a', brauen=.055, form='normal', lid=.030, unter=.012, ringe=0, nase=1, falten=0, mund=.016, ecken=1, kinn=1, lidform='normal', hohl=0, narbe=0, stirn=0, wimpern=0, krank=0, jung=0); g.update(o); ink = '#0b090c'; g['ink'] = ink; jung = g['jung']  # jung=1: Figur unter etwa 35, Gefuehl zeichnet nur zarte Linien (sonst wirkt ein Laecheln wie sechzig)
         # Oberlid / Unterlid
         # lidform: normal | rund (offen, ohne Schwung) | schlupf (schwere Falte haengt) | mandel (schmal, Ecke hoch) | haengend (Ecke faellt) | zart (keine Falte)
         lf = g['lidform']; ob = {'rund': [(.175, 7.25), (.215, 7.33), (.30, 7.365), (.39, 7.35), (.455, 7.29)], 'mandel': [(.155, 7.245), (.215, 7.325), (.31, 7.362), (.40, 7.355), (.48, 7.325), (.55, 7.325)], 'haengend': [(.17, 7.275), (.22, 7.345), (.31, 7.36), (.40, 7.335), (.475, 7.27), (.52, 7.215)]}.get(lf, [(.165, 7.265), (.215, 7.33), (.30, 7.362), (.39, 7.352), (.47, 7.30), (.515, 7.262)])
@@ -349,6 +349,11 @@ class Figur:
         for i in range(g['stirn']): y = 7.80 + .085*i; S.strich([(-.30 + .03*i, y), (-.12, y + .025), (.10, y - .005), (.31 - .04*i, y + .02)], .012, ink, 24, 'mitte')
         # Traenen (wachsen mit 'traene')
         for sg in (1, -1):
+            if g.get('traenen_duenn'):   # eine duenne, fast farblose Spur je Auge, unten ein kleiner Tropfen mit Glanzpunkt
+                w = {'traene': 1}; P = lambda dx, u: (sg*(.375 + dx + .022*np.sin(u*2.6)), 7.205 - .50*u)
+                S.strich([P(0, u) for u in (0, .25, .5, .75, 1)], .015, '#d3b5a9', 26, 'voll', False, .022, w); S.strich([P(-.003, u) for u in (.62, .74, .86)], .007, '#ffffff', 12, 'mitte', False, .030, w)
+                x, y = P(0, 1.); S.strich([(x, y + .05), (x, y + .005), (x, y - .035)], .034, '#dcc4bb', 16, 'mitte', False, .024, w); S.strich([(x - sg*.005, y + .014), (x - sg*.005, y - .010)], .013, '#ffffff', 8, 'mitte', False, .034, w)
+                S.strich([(sg*.22, 7.212), (sg*.31, 7.193), (sg*.43, 7.220)], .015, '#f1ebee', 18, 'mitte', False, .024, w); continue
             for x0, l, d in ((.265, .60, .042), (.435, .40, .032)):
                 w = {'traene': 1}; P = lambda dx, u: (sg*(x0 + dx + .035*np.sin(u*2.4)), 7.205 - l*u)
                 S.strich([P(0, u) for u in (0, .3, .6, .9)], d, '#8fc6e6', 22, 'voll', False, .022, w); S.strich([P(-.006, u) for u in (.05, .35, .7)], d*.35, '#ffffff', 16, 'mitte', False, .030, w)

@@ -1,4 +1,4 @@
-// berechnet von film/griff.js: Handlage und Finger am Handy
+// berechnet von film/griff.js: Handlage und Finger am Handy. Griff s: Daumen in film-selfie.js nachgerechnet, Nagel zeigt zum Betrachter
 export const GRIFFE = {
  "k": {
   "Left": {
@@ -35,8 +35,8 @@ export const GRIFFE = {
      ]
     ],
     "d": [
-     -32,
-     0
+     -64,
+     -32
     ],
     "s": 2
    }
@@ -83,40 +83,42 @@ export const GRIFFE = {
   "Left": {
    "dick": 0.0372,
    "kipp": 64,
-   "tief": -0.005,
-   "y": -0.005,
+   "tief": -0.011,
+   "y": -0.02,
    "fi": {
     "f": [
      [
-      -8,
-      0,
-      4
+      -18,
+      5,
+      35
      ],
      [
-      -4,
-      28,
-      28
+      -3,
+      31,
+      57
      ],
      [
-      -4,
-      36,
-      12
+      4,
+      30,
+      44
      ],
      [
-      -8,
-      20,
+      -6,
+      8,
+      51
+     ],
+     [
+      -3,
+      7,
       16
-     ],
-     [
-      -8,
-      16,
-      5.6
      ]
     ],
     "d": [
-     74,
-     61,
-     -67
+     62,
+     72,
+     -62,
+     32,
+     -50
     ],
     "s": 2
    }
@@ -125,41 +127,43 @@ export const GRIFFE = {
  "n": {
   "Left": {
    "dick": 0.0372,
-   "kipp": 60,
-   "tief": -0.005,
-   "y": 0.045,
+   "kipp": 64,
+   "tief": -0.011,
+   "y": 0.012,
    "fi": {
     "f": [
      [
-      3,
-      45,
-      17.8
-     ],
-     [
-      -4,
-      25,
-      25
+      -18,
+      5,
+      35
      ],
      [
       -3,
-      35,
-      21
+      31,
+      57
      ],
      [
-      0,
-      12,
-      0
+      4,
+      30,
+      44
      ],
      [
-      2,
+      -6,
+      8,
+      51
+     ],
+     [
+      -3,
       7,
-      0
+      16
      ]
     ],
     "d": [
+     60,
      70,
-     66,
-     -67
+     -46,
+     44,
+     -50
     ],
     "s": 2
    }

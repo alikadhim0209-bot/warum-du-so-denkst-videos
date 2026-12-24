@@ -164,10 +164,10 @@ def naegelmaul(f, rng):
 
 def wangenfinger(f, a=(.31, 6.76), b=(.50, 6.93), r=.058, hoch=.105):
     """Eine Fingerkuppe drueckt die Wange von innen nach aussen"""
-    k = f.masst() if hasattr(f, 'masst') else 1; h = Haft(f); pa, na, *_ = h.punkt(*a); pb, nb, *_ = h.punkt(*b); d = pb - pa; L = np.linalg.norm(d); u = np.clip((f.V - pa) @ d/L**2, 0, 1); q = f.V - pa - u[:, None]*d; e = np.linalg.norm(q, axis=1); s = np.where(f.V[:, 0] > 0, 1, 0)*np.exp(-(e/(r*1.25))**4); f.V = f.V + (na*(1 - u[:, None]) + nb*u[:, None])*(hoch*s*(.50 + .50*u + .10*np.cos(u*11)))[:, None]
+    k = f.masst() if hasattr(f, 'masst') else 1; h = Haft(f); pa, na, *_ = h.punkt(*a); pb, nb, *_ = h.punkt(*b); d = pb - pa; L = np.linalg.norm(d); u = np.clip((f.V - pa) @ d/L**2, 0, 1); q = f.V - pa - u[:, None]*d; e = np.linalg.norm(q, axis=1); s = np.where(f.V[:, 0] > 0, 1, 0)*np.exp(-(e/(r*1.25))**4); f.V = f.V + (na*(1 - u[:, None]) + nb*u[:, None])*(hoch*s*(.03 + .97*u*u*(3 - 2*u)))[:, None]
     h = Haft(f); q = np.array([-(b[1] - a[1]), b[0] - a[0]]); q /= np.linalg.norm(q); e = np.array(b, float) - a; e /= np.linalg.norm(e); U = [(-2.4, 1), (-1.6, 1.0), (-.8, 1.0), (0, 1.02)]; W = [np.array(b) + r*1.04*(x*e + y*q*(.80 + .10*x/2.4 + .1)) for x, y in U] + [np.array(b) + 1.04*r*(np.cos(t)*e + np.sin(t)*q*.94) for t in np.linspace(1.3, -1.3, 9)] + [np.array(b) + r*1.04*(x*e - y*q*(.80 + .10*x/2.4 + .1)) for x, y in U[::-1]]   # Falte rings um den Finger unter der Haut
     for P, d, c in ((W, .0085, '#9c5647'),):
-        X = [h.punkt(*x) for x in P]; V, T, C = _rohr(np.array([x[0] + x[1]*.002 for x in X]), d*np.sin(np.linspace(.2, np.pi - .2, len(X)))**.7, hexc(c), 6); w = np.repeat(np.arange(len(X)), 6)
+        X = [h.punkt(*x) for x in P]; V, T, C = _rohr(np.array([x[0] + x[1]*.006 for x in X]), d*np.sin(np.linspace(.2, np.pi - .2, len(X)))**.7, hexc(c), 6); w = np.repeat(np.arange(len(X)), 6)
         if len(V) != len(w): w = np.minimum(np.arange(len(V))//6, len(X) - 1)
         f.dazu('ekelstoff', Teil(V, T, C, np.array([X[i][2] for i in w]), {n: np.array([X[i][3][n] for i in w]) for n in X[0][3]}, art='stoff', kante=.0))
 

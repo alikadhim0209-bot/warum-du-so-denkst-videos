@@ -47,7 +47,7 @@ st = np.zeros((N, 2), F4); fx = np.zeros((N, 2), F4); bett = np.zeros((N, 2), F4
 SPUR = {q: sf.read(f'{B}/spur_{q}.wav', dtype='float32')[0] for q in {z['wer'] for z in Z.values() if z.get('w')}}
 rms = lambda x: np.sqrt((x**2).mean() + 1e-12); satz = [(k, z) for k, z in Z.items() if z.get('w')]
 for k, z in satz:
-    x = raute(SPUR[z['wer']][int((z['a'] - .04)*SR):int((z['b'] + .08)*SR)], .008, .04); x = x*(.115/rms(x)); leg(st, z['a'] - .04, x, 1, 0, 'nah' if z['wer'] in ('erz', 'nachricht') else zimmer)
+    x = raute(SPUR[z['wer']][int((z['a'] - .04)*SR):int((z['b'] + .08)*SR)], .025, .05); x = x*(.115/rms(x)); leg(st, z['a'] - .04, x, 1, 0, 'nah' if z['wer'] in ('erz', 'nachricht') else zimmer)
 S = lambda t, n, g, pan=0, ort=zimmer, nass=1, **k: leg(fx, t, K(n, **k), g, pan, ort, nass)
 def schlag(t, g): S(t, 'schlag_tief', g, 0, None, von=None, bis=2.8, hi=500, aus=1.8)
 def summen(t, g, pan=.1, d=.55): S(t, 'handy_vibriert', g, pan, von=None, bis=d, lo=60, hi=5000, aus=.08)
@@ -81,20 +81,24 @@ for i in range(6): tipp(a('SCHNITTE', .06 + i*.12), .04)
 for q in (0, .85, 1.75): S(a('SCHNITTE', q), 'foto_druck_1', .06, 0, None, von=None, bis=.22, aus=.08)
 S(w('E8', 3, -.1), 'stoff', .15, .2, von=.2, bis=1.5, aus=.3); S(w('E8', 7, -.4), 'stoff', .12, .2, von=1.0, bis=2.2, aus=.3)
 S(a('DREHT', .0), 'atem_frau', .08, .1, von=2.6, bis=3.4, tempo=1.2, ein=.1, aus=.2)
+# ---- weiche Uebergaenge: leiser Stoff statt voelliger Stille, unter der Decke Stoff und Jules flacher Atem
+S(a('E3', -.40), 'stoff', .05, .1, von=.3, bis=1.3, ein=.30, aus=.4, hi=4000); S(b('E3', -.05), 'stoff', .035, 0, von=.5, bis=1.2, ein=.25, aus=.3, hi=3500)
+S(a('NICHTS', -.42), 'stoff', .030, .1, von=.9, bis=1.6, ein=.30, aus=.3, hi=2500); S(a('NICHTS', .72), 'atem_frau', .035, .3, von=.35, bis=1.2, ein=.35, aus=.4, hi=2400)
+S(a('SCHNITTE', -.10), 'stoff', .11, .1, 'decke', von=.3, bis=1.5, ein=.20, aus=.4, hi=3500); S(a('SCHNITTE', .10), 'atem_frau', .085, .2, 'decke', von=.35, bis=1.3, ein=.15, aus=.3, hi=3000); S(a('SCHNITTE', 1.0), 'atem_frau', .075, .2, 'decke', von=2.6, bis=3.7, ein=.15, aus=.3, hi=3000)
 # ---- Dein Foto
 for q in (w('J1', 3, -.10), w('J1', 9, -.10)): schlag(q, .30)
 schlag(a('GESICHT', -.08), .85); S(a('GESICHT', -.10), 'schreck', .24, 0, None, von=0, bis=1.25, aus=.10); S(a('GESICHT', .05), 'turm_eisen_knarrt', .05, 0, None, von=.4, bis=1.2, tempo=.7, hi=3000)
-summen(b('GESICHT', .47), .22)
+summen(b('GESICHT', .84), .22); S(b('GESICHT', 1.15), 'atem_frau', .05, .3, von=0, bis=1.75, hi=2500, ein=.35, aus=.5)   # leiser Atem traegt in den Anfang zurueck
 def herz(t0, t1, s0, s1, g0, g1):
     t = t0
-    while t < t1 - .1: u = (t - t0)/(t1 - t0); g = g0 + (g1 - g0)*u; S(t, 'herzschlag', g, 0, None, von=0, bis=.26, hi=400); S(t + .20, 'herzschlag', g*.7, 0, None, von=.30, bis=.75, hi=400, aus=.15); t += s0 + (s1 - s0)*u
+    while t < t1 - .1: u = (t - t0)/(t1 - t0); g = g0 + (g1 - g0)*u; S(t, 'herzschlag', g, 0, None, von=0, bis=.26, hi=400, ein=.05); S(t + .20, 'herzschlag', g*.7, 0, None, von=.30, bis=.75, hi=400, ein=.04, aus=.15); t += s0 + (s1 - s0)*u
 herz(a('TIPPT', -.3), VIB[2], .95, .85, .10, .18); herz(a('NICHTS'), LI - .1, .80, .70, .14, .26); herz(a('E8', 2), a('J1', -.2), 1.0, .85, .08, .16); herz(a('J1', 2.3), a('GESICHT', -.2), .82, .66, .12, .24)
 # ---- Flaechen und Musik: sehr leise, reisst an den wichtigen Stellen ab
 def flaeche(n, t0, t1, g, ein=.6, aus=.6, **k):
     x = K(n, **k); L = int((t1 - t0)*SR); u = int(.8*SR); y = np.zeros(L + len(x) + u, F4); i = 0; q = raute(x, .8, .8)
     while i < L: y[i:i + len(q)] += q; i += len(q) - u
     leg(bett, t0, raute(y[:L], ein, aus), g)
-flaeche('drone_dunkel', a('VIB1'), a('E3', -.3), .030, 1.5, .4, hi=420); flaeche('drone_dunkel', a('PINSEL', .4), a('J0', 1.), .05, .1, 1.2, hi=420)
+flaeche('drone_dunkel', a('VIB1'), a('E3', -.3), .030, 1.5, .4, hi=420); flaeche('drone_dunkel', a('PINSEL', -.12), a('J0', 1.), .05, .7, 1.2, hi=420)
 flaeche('spannung_steigt', w('E2', 10, -.1), a('E3', -.3), .035, 1., .08, hi=2200); flaeche('drone_dunkel', a('D0'), STILLE, .034, 1.5, .1, hi=420)
 flaeche('spannung_steigt', a('J1', 2.4), a('GESICHT', -.1), .06, 1.2, .03, hi=2600); flaeche('drone_dunkel', a('DREHT'), a('GESICHT', -.08), .035, 1.5, .03, hi=420)
 def stueck(n, von, t0, t1, g, ein, aus):

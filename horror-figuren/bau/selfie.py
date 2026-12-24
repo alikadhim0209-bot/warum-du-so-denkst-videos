@@ -109,7 +109,7 @@ def leberfleck(f, hoch=.42, winkel=62, r=.030, seite=1, wange=False):
     for x in w: V.append(c + n*.010 + r*(np.cos(x)*a + .85*np.sin(x)*b))
     for x in w: V.append(c - n*.02 + r*1.05*(np.cos(x)*a + .85*np.sin(x)*b))
     m = len(w); T = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)] + [t for j in range(m) for t in ((1 + j, 1 + m + j, 1 + (j + 1) % m), (1 + (j + 1) % m, 1 + m + j, 1 + m + (j + 1) % m))]
-    f.dazu('fleck', Teil(np.array(V), T, hexc('#4a2a1e'), np.tile(f.W[i], (len(V), 1)), N=np.tile(n, (len(V), 1)), kante=.25)); return f
+    f.dazu('fleck', Teil(np.array(V), [t[::-1] for t in T], hexc('#6e4029'), np.tile(f.W[i], (len(V), 1)), N=np.tile(n, (len(V), 1)), kante=0)); return f
 
 def ziel(f, V):
     """Lage des sechsten Fingers: Kopie des kleinen, an der Aussenkante der Hand, etwas zum Handgelenk versetzt und abgespreizt, mit eigenem Knoechel"""
@@ -118,9 +118,9 @@ def ziel(f, V):
 def sechster(f):
     P = [f.kn.index(f'mixamorig:LeftHandPinky{i}') for i in (1, 2, 3)]; S6 = [f.kn.index(f'LeftHandSechs{i}') for i in (1, 2, 3)]
     for i in (1, 2, 3): f.J[f'LeftHandSechs{i}'] = [ziel(f, np.array([f.g(f'LeftHandPinky{i}', k)]))[0] for k in (0, 1)]
-    w = f.W[:, P].sum(1); T = koerper(); T = T[(w[T] > .02).all(1) & (w[T].max(1) > .10)]; u, inv = np.unique(T, return_inverse=True); g = glattstufe(w[u], .02, .62)[:, None]; V0 = f.V[u]; V = V0*(1 - g) + ziel(f, V0)*g
+    w = f.W[:, P].sum(1); T = koerper(); T = T[(w[T] > .02).all(1) & (w[T].max(1) > .10)]; u, inv = np.unique(T, return_inverse=True); rg = f.W[u][:, [f.kn.index(f'mixamorig:LeftHandRing{i}') for i in (1, 2, 3)]].sum(1); g = (glattstufe(w[u], .02, .62)*(1 - glattstufe(rg, .03, .22)))[:, None]; V0 = f.V[u]; V = V0*(1 - g) + ziel(f, V0)*g
     a, b = f.g('LeftHandPinky1'), f.g('LeftHandPinky2'); W = f.W[u].copy(); W[:, S6] = W[:, P]; W[:, P] = 0
-    k = f.J['LeftHandSechs1'][0]; n = f.Nk[u]; V = V + n*(.028*np.exp(-((V - k)**2).sum(1)/.012))[:, None]   # eigener Knoechel
+    k = f.J['LeftHandSechs1'][0]; n = f.Nk[u]; V = V + n*(.028*np.exp(-((V - k)**2).sum(1)/.012)*g[:, 0] - .016*(1 - glattstufe(g[:, 0], .05, .55)))[:, None]   # eigener Knoechel, Rand der Kopie liegt unter der Haut
     t = Teil(V, inv.reshape(-1, 3), f.hautfarbe[u], W); f.dazu('sechster', t)
     NF = nagelflaechen(); Tn, I, q = NF[8]; H = f.hautfarbe[I].mean(0); c = np.clip(H*[1.08, .94, .96] + [.09, .06, .075], 0, 1); e = np.clip(H*.35 + .65*np.array([.97, .95, .91]), 0, 1); Wn = f.W[I].copy(); Wn[:, S6] = Wn[:, P]; Wn[:, P] = 0; Vn = ziel(f, f.V[I]); d = f.dazu('naegel', nagelplatte(Vn, f.Nk[I], Wn, q, c, e)); return f
 
@@ -139,7 +139,7 @@ def pyjama(f, farbe, saum, knopf=None, bis=1.93):
 @sf
 def jule():        # Ende 20, klein und kraeftig, dichte dunkle Locken bis zum Kinn, Leberfleck seitlich am Hals, dunkelgruenes Schlafshirt mit hellem Saum
     f = Figur(dict(name='Jule', makro=dict(gender=0, age=.47, muscle=.5, weight=.56, height=.40), farben=dict(haut='#d9a688', lippe='#b0545a', wange='#d98672', ringstark=0, nagel='#e3b6a4')))
-    f.striche_gesicht(jung=1, wimpern=4, form='gerade', brauen=.065, braue='#2a1812', nase='breit').augen(rp=.14, ri=.44, iris='#5a3a20').mund(zahn='#f6f1e6')
+    f.striche_gesicht(jung=1, wimpern=4, form='gerade', brauen=.065, braue='#2a1812', nase='breit', traenen_duenn=1).augen(rp=.14, ri=.44, iris='#5a3a20').mund(zahn='#f6f1e6')
     f.haar(dict(pony=44, seite=2, hinten=-34, farbe='#2c1a13', wild=.4, dicke=.10, stirn=38)); locken(f, '#3d241a'); leberfleck(f, seite=-1, r=.034, hoch=1.22, winkel=30, wange=True)
     f.kleid('toigo_wool_pants', ['#6d7180']); f.weg |= set(np.where(region(f, 'Hips', 'LeftUpLeg', 'RightUpLeg', ab=.7))[0].tolist()); f.huelle(lambda V: (armmaske(f, V, .60) | rumpf(f, V)) & (V[:, 1] < f.g('Neck')[1] - .02), lambda P: .17 + .16*glattstufe(-P[:, 1], -f.g('Hips')[1] - .5, -f.g('Hips')[1] + .4), '#1f5a44', glatt=6, falten=.05); borte(f, f.teile['kleidung'][-1], hexc('#d8e2cf'), .038); return f
 SECHS = {'LeftHandSechs1': 'mixamorig:LeftHand', 'LeftHandSechs2': 'LeftHandSechs1', 'LeftHandSechs3': 'LeftHandSechs2'}
