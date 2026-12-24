@@ -37,7 +37,7 @@ module.exports = (S, T) => {
   const misch = (a, b, u) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - u) + parseInt(b.slice(i, i + 2), 16) * u).toString(16).padStart(2, '0')).join('');
   P.reg('theorie_liegt', (c, o, t) => {
     const rot = o.rot || 0, sp = { ...C.du13p, skin: o.schein ? misch(C.du13p.skin, '#6fe06a', o.schein) : misch(C.du13p.skin, '#f0503c', .5 * Math.min(1, rot)) }, B = BUILDS.teen, s = sp.h * 400 / unitsTall(B), kr = B.hr * s, w = o.winkel === undefined ? 80 : o.winkel, H0 = B.leg + B.th + B.hr * .9, atem = Math.sin(t * 1.7) * 3, z = o.zitter || 0, zx = Math.sin(t * 47) * 2.6 * z, zy = Math.sin(t * 61 + 1) * 1.8 * z;
-    shape(c, smooth([[-176, -6], [-196, -48], [-124, -80], [0, -66], [104, -76], [152, -40], [138, -4], [0, 4]]), '#8fd0f5', { lw: 9, shW: 24 });
+    shape(c, smooth([[-176, -6], [-196, -48], [-124, -80], [0, -66], [104, -76], [152, -40], [138, -4], [0, 4]]), '#fff6e2', { lw: 9, shW: 24 });
     const y0 = -34 - kr * .95, arm = wechsel(o.arms, t), emo = wechsel(o.emo, t), xh = (B.hr * .9 + B.th * .62) * s;
     const fig = nur => { c.save(); c.translate(zx, y0 + zy); c.rotate(-w * Math.PI / 180); c.scale(s, s); c.translate(0, H0);
       R2.drawChar(c, sp, { v2: 1, ruhig: 1, dreh: o.dreh === undefined ? 44 : o.dreh, kopf: o.kopf || 0, emo: emo.a, emo2: emo.b, emoK: emo.k, faceO: { red: 0, ...(o.lider ? { eyes: nur ? 'half' : 'closed', mouth: 'flat', brow: [2, 0] } : {}), ...(nur ? { lid: .25 * (1 - o.auge) } : {}) }, look: o.look || [0, 0], noblink: true, talk: o.mund || 0, legs: 'stand', arms: arm.a, arms2: arm.b, armsK: arm.k, tilt: o.tilt || 0,
@@ -46,9 +46,9 @@ module.exports = (S, T) => {
       const b = createCanvas(c.canvas.width, c.canvas.height), q = c, m = c.getTransform(); c = b.getContext('2d'); c.setTransform(m); fig(1); c = q;
       c.save(); c.translate(zx, y0 + zy); c.rotate(-w * Math.PI / 180); c.scale(s, s); c.beginPath(); c.rect(-4, -40, 86, 72); c.clip(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(b, 0, 0); c.restore(); } c.restore();
     // Decke ab der Huefte, mit Sternen wie auf dem Bett
-    const L = 268, h = 172, f = '#ff9a3c', W = smooth([[-6, 10], [-26, -h * .5], [0, -h - atem], [L * .24, -h * 1.06 - atem], [L * .56, -h * 1.16 - atem], [L * .84, -h * 1.02], [L + 14, -h * .5], [L + 26, 8], [L * .5, 14]]);
-    c.save(); c.translate(xh, 0); shape(c, W, f, { lw: 9, shW: 36 }); c.save(); c.beginPath(); W(c); c.clip(); for (let i = 0; i < 8; i++) { const x = 74 + (i % 4) * 52 + (i > 3 ? -22 : 8), y = i > 3 ? -h * .3 : -h * .74 - (i % 4) * 9, st = []; for (let j = 0; j < 10; j++) { const a = j * 36 * Math.PI / 180 + i, r = j % 2 ? 8 : 17; st.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } c.beginPath(); poly(st)(c); c.fillStyle = T.col('#fff0c9'); c.fill(); } c.restore();
-    shape(c, smooth([[-14, 6], [-38, -h * .5], [-12, -h - 10 - atem], [44, -h * 1.04 - 8 - atem], [18, -h * .5], [40, 8]]), '#fff0c9', { lw: 8, sh: false }); c.restore(); });
+    const L = 268, h = 172, f = '#6f8fe0', W = smooth([[-6, 10], [-26, -h * .5], [0, -h - atem], [L * .24, -h * 1.06 - atem], [L * .56, -h * 1.16 - atem], [L * .84, -h * 1.02], [L + 14, -h * .5], [L + 26, 8], [L * .5, 14]]);
+    c.save(); c.translate(xh, 0); shape(c, W, f, { lw: 9, shW: 36 }); c.save(); c.beginPath(); W(c); c.clip(); for (let i = 0; i < 8; i++) { const x = 74 + (i % 4) * 52 + (i > 3 ? -22 : 8), y = i > 3 ? -h * .3 : -h * .74 - (i % 4) * 9, st = []; for (let j = 0; j < 10; j++) { const a = j * 36 * Math.PI / 180 + i, r = j % 2 ? 8 : 17; st.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } c.beginPath(); poly(st)(c); c.fillStyle = T.col('#c5d0f3'); c.fill(); } c.restore();
+    shape(c, smooth([[-14, 6], [-38, -h * .5], [-12, -h - 10 - atem], [44, -h * 1.04 - 8 - atem], [18, -h * .5], [40, 8]]), '#c5d0f3', { lw: 8, sh: false }); c.restore(); });
   const ORT = [-1.75, 1.25, .57];
   const liegt = (k, o = {}) => { const r = k.prop('theorie_liegt', { welt: ORT, weit: 2.6, gross: 3, breit: .5, dick: .3, schatten: 0, emo: 'strain', ...o, s: .92 * (o.s || 1) }), q = r.s * 400; return { ...r, q, kopf: [r.x, r.y - .42 * q], rk: .37 * q }; };
   // Denkblase rechts neben dem Kopf (darueber ist kein Platz), hinter den Faeusten: VOR liegt() aufrufen. g = Groesse, z = Zittern, gf = Groesse der Figur
@@ -86,12 +86,12 @@ module.exports = (S, T) => {
   Z([2, 'Das'], 'klasse_n3', k => { const e = k.w('Einschlafen') - .25; paar(k, { look: [.5, 0], emo: 'neutral', arms: [[0, { L: ZEIGT, R: RECHTS }], [e, { L: [.5, -.55, 'point', 0, 'front', undefined, .2], R: RECHTS }]] }, { look: [-.6, 0], noblink: true }); k.sfx('tick', e + .38, .4); }, { weg: [.4, .9, 'lin'], cam: [860, 500, 1.18] });
   // 6 Jule denkt nach, dann praktisch; DU schreibt es auf
   Z(3, 'klasse_n1', k => { const a = k.w('Schulhof'), v = clamp((k.t - a - .1) / 1.6), m = k.t > a && v < 1 ? 1 : 0;
-    A(k, 'jule', [.28, 1.75], [[0, -112], [.7, -112], [1.3, -138]], { look: [[0, .3, -.5], [a - .3, .3, -.5], [a, -.7, .1]], emo: [[0, 'think'], [a - .1, 'neutral']], arms: 'down', noblink: k.t > 2.4 });
+    A(k, 'jule', [.28, 1.75], -138, { look: [[0, .3, -.5], [a - .3, .3, -.5], [a, -.7, .1]], emo: [[0, 'think'], [a - .1, 'neutral']], arms: 'down', noblink: k.t > 2.4 });
     A(k, 'du13s', [-.72, 1.65], -72, { look: [[0, .8, 0], [a, .8, 0], [a + .3, .3, .7]], pitch: [[0, 0], [a, 0], [a + .3, .4]], noblink: k.t > 2.4, arms: { R: HAELT, L: malt(k.t, m, k.kf([[a - .25, .5], [a + .15, -.1], [a + .5, -.2], [a + 1.65, -.42], [a + 2.1, .5]]), k.kf([[a - .25, .84], [a + .15, .54], [a + 1.65, .56], [a + 2.1, .84]])) }, hold: { R: HEFTR(1, v) }, front: vornArm }); k.sfx('paper', a + .1, .3);
   }, { weg: .8, cam: [960, 590, 1.17] });
 
   // ================= Abend im Bett =================
-  Z(4, 'e6_zimmer_da_bett', k => { liegt(k, { arms: FAUST, zitter: .3, rot: .1 }); }, { mood: 'schleich', weg: [0, .8, 'lin'] });
+  Z(4, 'e6_zimmer_da_bett', k => { liegt(k, { arms: FAUST, zitter: .3, rot: .1 }); }, { mood: 'schleich', weg: [0, .8, 'lin'], cam: [[0, 960, 540, 1], [3.6, 905, 505, 1.07, 'lin']] });
   const versuch = (n, gf, g, rot, z, ton, cam) => Z(n > 1 ? [4, 'Schulhof', n] : [4, 'Schulhof'], 'e6_zimmer_da_bett', k => { k.oben = cam[1] - 540 / cam[2] + 14; blase(k, gf, g * (1 + .07 * Math.min(1, k.t)), z, n > 1 ? 1 : clamp(k.t / .25)); liegt(k, { arms: FAUST, zitter: z, rot, s: gf }); k.sfx(...ton); }, { weg: .5, cam });
   versuch(1, 1.04, .5, .35, .5, ['squeak', .05, .2], [880, 492, 1.1]);
   versuch(2, 1.12, .66, .7, 1.1, ['squeak', .05, .3], [840, 470, 1.15]);
