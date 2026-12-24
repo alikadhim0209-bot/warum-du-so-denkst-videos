@@ -29,9 +29,10 @@ module.exports = (S, T) => {
   });
 
   Z('2.verspricht', 'BH.t_paar', k => {
-    B.zug(k, 0); const m = mann(k, 0, { emo: [[0, 'smile'], ['2.anruft', 'happy']], talk: false, arms: [[0, { L: [.35, .1, 'open', 0, 'front', undefined, .6], R: [.2, .3, 'relax', 0, 'front', undefined, .6] }]] }), f = frau(k, { blick: 60, tilt: [[0, 0], [.4, 5], [.8, 0], [1.2, 5], [1.6, 0]], emo: 'smile', arms: { L: [.05, .45, 'grip', 0, 'front', undefined, .5], R: [.3, -.1, 'open', 0, 'front', undefined, .4] } });
-    blau(k, m, f, { ...H.zupp(k, '2.anruft+.35', { wort: 0 }) });
-  }, { cam: [1010, 520, 1.15] });
+    B.zug(k, 0); mann(k, 0, { emo: 'smile', kopf: [[0, 0], [.35, 7], [.8, 0]], arms: { L: [.35, .1, 'open', 0, 'front', undefined, .6], R: [.2, .3, 'relax', 0, 'front', undefined, .6] } });
+  }, { cam: [[0, 1010, 500, 1.95], [2, 1010, 490, 2.1, 'lin']] });
+  // Knoten bei ihm, Schlaufe bei ihr: hier wird aus dem Versprechen die Schnur
+  H.bild('2.dass', k => { const z = H.zupp(k, '2.anruft', { wort: 0 }); H.handgelenk(k, { wer: 'zugmann', wer2: 'zugfrau', ran: 1, schnuere: [{ farbe: 'blau', dick: 1, ende: 'knoten', t0: z.t0 }], ende2: 'schlaufe', ort: 'bahnhof' }); }, { cam: [[0, 960, 540, 1.02], [2, 960, 540, 1.06, 'lin']] });
 
   Z('2.Der', 'BH.t_paar', k => {
     k.sfx('horn', .05, .3); k.sfx('engine', .3, .3); const dx = k.kf([[0, 0], [.2, 0], [Math.max(1.1, k.d), 1.9, 'in']]); B.zug(k, dx);
@@ -64,10 +65,10 @@ module.exports = (S, T) => {
   H.bild('4', k => { for (const v of [.25, .5, .75]) k.sfx('door', v * k.d, .3); H.voll(k, 'e10_zugschnitt', { u: [[0, 1.14], [Math.max(1, k.d), .12, 'lin']] }); k.draw(c => H.strang(c, [[-80, 512], [400, 506 + Math.sin(k.t * 80) * 2], [712, 500 + Math.sin(k.t * 6) * 6]], { farbe: 'blau', dick: 1, w: 13 })); });
   // Letzte Scheibe: der Mann als Figur dahinter, breitgedrueckt; nick 0..1 = Nase aufs Handy
   const heck = (k, o = {}) => { const c = k.ctx, n = o.nick || 0; H.voll(k, 'e10b_heck', {}); c.save(); c.translate(940, 0); c.scale(1.17, .97); c.translate(-940, 0);
-    const m = A(k, 'zugmann', undefined, undefined, { at: [940, 1960 + n * 34, 1010], dreh: 0, shadow: 0, emo: 'deadpan', noblink: true, talk: false, look: [0, o.wahl ? .9 : 0], pitch: o.wahl ? .35 + n * .35 : 0, arms: { L: [.62, .1, 'open', 0, 'front', undefined, .3], R: [.5, .3, 'relax', 0, 'front', undefined, .4] } }); c.restore();
+    const m = A(k, 'zugmann', undefined, undefined, { at: [940, 1960, 1010], dreh: 0, shadow: 0, emo: 'deadpan', noblink: true, talk: false, look: [o.wahl ? .3 : 0, 0], arms: { L: [.62, .1, 'open', 0, 'front', undefined, .3], R: [.5, .3, 'relax', 0, 'front', undefined, .4] } }); c.restore();
     const kx = 940, ky = m.head[1] + n * 14;
-    k.draw(c => { const q = c.createRadialGradient(kx, ky + 40, 40, kx, ky + 40, 420); if (!o.wahl) for (const d of [-1, 1]) { c.beginPath(); c.ellipse(kx + d * 205, ky + 105, 98, 78, 0, 0, 7); c.fillStyle = 'rgba(255,214,190,.75)'; c.fill(); c.lineWidth = 6; c.strokeStyle = 'rgba(190,110,80,.55)'; c.stroke(); } q.addColorStop(0, 'rgba(240,248,255,.22)'); q.addColorStop(1, 'rgba(240,248,255,0)'); c.fillStyle = q; c.fillRect(400, 100, 1100, 700); });
-    if (o.wahl) k.draw(c => { c.save(); c.translate(kx + 14, 720); c.rotate(-.06); c.scale(3.4, 3.4); T.P.draw(c, 'e10_handyklein', {}); c.restore(); for (let i = 0; i < 4; i++) shape(c, rr(kx + 66, 706 + i * 38, 74, 40, 20), '#e8b48c', { lw: 7, shW: 8 }); const ny = 566 + n * 46; shape(c, ell(kx, ny, 66, 50), '#dd8f74', { lw: 13, shW: 20 }); c.beginPath(); c.ellipse(kx + 18, ny - 20, 15, 8, -.2, 0, 7); c.fillStyle = 'rgba(255,235,225,.8)'; c.fill(); });
+    k.draw(c => { const q = c.createRadialGradient(kx, ky + 40, 40, kx, ky + 40, 420); for (const d of [-1, 1]) { c.beginPath(); c.ellipse(kx + d * 205, ky + 105, 98, 78, 0, 0, 7); c.fillStyle = 'rgba(255,214,190,.75)'; c.fill(); c.lineWidth = 6; c.strokeStyle = 'rgba(190,110,80,.55)'; c.stroke(); } q.addColorStop(0, 'rgba(240,248,255,.22)'); q.addColorStop(1, 'rgba(240,248,255,0)'); c.fillStyle = q; c.fillRect(400, 100, 1100, 700); });
+    if (o.wahl) k.draw(c => { c.save(); c.translate(1376, 500 + n * 5); c.rotate(.1); c.scale(3.2, 3.6); T.P.draw(c, 'e10_handyklein', { hinten: 1 }); c.restore(); for (let i = 0; i < 4; i++) shape(c, rr(1306, 430 + i * 42 + n * 5, 92, 44, 22), '#e8b48c', { lw: 8, shW: 8 }); }); // Telefon am Ohr
     else k.draw(c => { c.save(); c.translate(1335, 690); c.rotate(.2); c.scale(3, 3); T.P.draw(c, 'e10_handyklein', {}); c.restore(); for (let i = 0; i < 4; i++) shape(c, rr(1375 - i * 7, 630 + i * 38, 74, 40, 20), '#e8b48c', { lw: 7, shW: 8 }); });
     H.voll(k, 'e10b_heck', { teil: 'vorn' }); return m; };
   H.bild('4.klebt', k => { k.sfx('splat', .05, .25); heck(k); }, { cam: [[0, 960, 540, 1.14], [.14, 960, 540, 1.0], [3, 960, 540, 1.05, 'lin']] });
@@ -82,7 +83,7 @@ module.exports = (S, T) => {
     const f = haelt(k); leser(k, { look: [[0, .3, -.4], [1.2, .3, .5, 'lin']], emo: 'neutral' }); H.schnur(k, 'rechts', [f, 'links'], { farbe: 'blau', dick: 1, zug: 1, vorn: 1 });
   }, { weg: .5, cam: [1000, 530, 1.12] });
 
-  H.bild('5', k => { const T1 = [.3, .8, 1.3]; for (const t of T1) k.sfx('click', t, .3); heck(k, { wahl: 1, nick: Math.max(...T1.map(t => clamp(1 - Math.abs(k.t - t) / .16))) }); }, { cam: [[0, 960, 500, 1.12], [2, 960, 500, 1.17, 'lin']] });
+  H.bild('5', k => { k.sfx('click', .2, .3); k.sfx('click', .6, .3); heck(k, { wahl: 1 }); }, { cam: [[0, 990, 500, 1.14], [2, 1000, 500, 1.2, 'lin']] });
   Z('5.Fensterplatz', 'BH.t_fern', k => {
     const x = k.kf([[0, 38], [Math.max(1.2, k.d), 41, 'lin']]); k.prop('e10b_zugende', { welt: [x, 2.18, -.8], schatten: 0, weit: 2, gross: 4 }); H.schnur(k, [8.6, .75, .95], [x - .1, 1.45, .95], { farbe: 'blau', dick: 1, dickE: .55, zug: 1, enden: ['leer', 'leer'], boden: null });
   }, { weg: .5, cam: [[0, 815, 470, 1.19], [2, 850, 480, 1.3, 'lin']] });
