@@ -75,3 +75,11 @@ if ANSICHT == 'a' and (_will == 'alle' or 'hoo' in _will):
     L('hoo12', ((-6.9, 9.8, .5), (-5.55, 12.4, .66), 28), ((-6.7, 10.2, .8), (-5.55, 12.4, .86), 28), ((-6.45, 10.75, 1.12), (-5.55, 12.4, 1.04), 28))   # DU, weit weg, Halbprofil
     L('hoo13', ((-2.35, .3, .5), (-.6, 1.8, .74), 30), ((-2.2, .42, .48), (-.6, 1.8, .74), 30))                                              # Herr Brandt im Gras
     L('hoo14', ((-4.6, 9.2, 1.3), (-.1, 1.9, .85), 60), ((-4.3, 8.75, 1.28), (-.1, 1.9, .85), 60))                                             # alle gucken
+# ---------- Folge 2 (ep02-lautstaerke), Fahrten e2* ----------
+if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    _FIN2 = '--final' in sys.argv; bpy.context.view_layer.update()
+
+    def Z(id, *S, **k):
+        fahrt('sportplatz', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
+    Z('e2p1', ((-3.2, -6.4, 1.45), (-.6, 2, .75), 26), ((-2.4, -6.6, 1.45), (-.6, 2, .75), 26))
+    Z('e2p2', ((-2.0, -3.4, 1.2), (.4, .3, 1.05), 30))

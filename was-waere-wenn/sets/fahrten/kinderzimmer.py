@@ -26,3 +26,25 @@ if any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].spl
         Q('cs4', ((-1.35, -1.75, 1.42), (.28, 1.9, .92), 29), ((-.85, -1.5, 1.32), (.34, 1.9, .94), 29))      # ueber DUs Ruecken zur Tuer
         Q('cs5', ((.62, 3.42, 1.28), (-.42, .0, .82), 27))                                               # aus dem Flur zurueck (steht)
         Q('cs6', ((-.42, .95, 1.22), (.5, 3.0, 1.0), 30), ((-.25, 1.25, 1.16), (.5, 3.0, 1.0), 30))           # Opa in der Tuer, nah
+# ---------- Folge 2 (ep02-lautstaerke), Fahrten e2* ----------
+if  any(_w.startswith('e2') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    _FIN2 = '--final' in sys.argv; bpy.context.view_layer.update()
+
+    def Z(id, *S, **k):
+        fahrt('kinderzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
+    box(-.36, B - .26, 0, .4, .4, .5, mat('#c98746', wood=True), .02); box(-.36, B - .475, .22, .32, .02, .22, mat('#e0a062', wood=True), .01); ball(-.36, B - .5, .33, .022, mat('#e2ab3c', .3, .6), sub=3)
+    if ANSICHT == 'a':
+        Z('e2a1', ((-2.0, -2.4, 1.5), (-.45, 1.6, .85), 27), ((-1.2, -2.4, 1.42), (-.45, 1.6, .85), 27))
+        Z('e2a2', ((.8, -.3, 1.25), (-.75, 1.9, .82), 25))                             # Bett und Nachttisch
+        Z('e2a3', ((-1.0, -1.7, 1.35), (.15, 1.0, 1.0), 29), ((-.6, -1.75, 1.3), (.15, 1.0, 1.0), 29))    # DU und Irmi
+        Z('e2a4', ((-.95, -.25, 1.32), (.5, 1.05, 1.16), 29))                         # ueber DU auf Irmi
+        Z('e2a5', ((1.35, -.4, 1.3), (-.45, .9, 1.08), 29))                            # ueber Irmi auf DU
+        Z('e2a6', ((-.1, .95, .92), (-.38, 2.1, .62), 36))                             # Wecker nah
+    if ANSICHT == 'b':
+        bpy.context.scene.view_settings.exposure = .55
+        bl._world('#8fa6f0', '#8fa6f0', .62)
+        Z('e2b1', ((-2.05, -1.55, 1.2), (.15, 1.7, .98), 28), ((-1.75, -1.65, 1.18), (.15, 1.7, .98), 28))   # DU vorn, Irmi in der Tuer
+        Z('e2b2', ((-.55, .35, 1.35), (.5, 2.4, 1.14), 34))                             # Irmi in der Tuer
+        Z('e2b3', ((-1.55, -1.35, 1.0), (-.75, .25, .86), 36))                         # DU nah
+        Z('e2b4', ((.65, -.35, 1.25), (-1.15, 1.95, .62), 29))                         # Bett bei Nacht
+        Z('e2b6', ((-.1, .95, .92), (-.38, 2.1, .62), 36))                             # Wecker bei Nacht
