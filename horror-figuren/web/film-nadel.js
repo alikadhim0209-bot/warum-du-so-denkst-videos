@@ -58,9 +58,11 @@ const RA = {
 };
 // ------------------------------------------------------------ Spritze in der linken Hand des Mannes: gewuenschte Lage der Spritze -> Lage der Hand. Nur ein Stoff wird beruehrt, nie Haut.
 const SQ = new THREE.Quaternion(...SPRITZE.q), SP = v(SPRITZE.p), SQi = SQ.clone().invert(), kolb = (t) => zw(t, C.nah + .50, C.nah + .80) * .8, inM = (t) => t < C.ruf;
-const spH = (ursprung, dir, vor, pol) => { const d = v(dir).normalize(), z = v(vor).negate(), qs = basis(d, z), hq = qs.clone().multiply(SQi), k_ = kolb(m.t) ** 2.2, A = SPRITZE.fi0, B_ = SPRITZE.fi1; return { p: v(ursprung).sub(SP.clone().applyQuaternion(hq)), F: m.hand.Left.F.clone().applyQuaternion(hq), N: m.hand.Left.N.clone().applyQuaternion(hq), pol: pol || m.rd(.6, -1, -.4), fi: { f: A.f, d: A.d.map((x, i) => mix(x, B_.d[i], k_)), s: A.s }, fest: true }; };
-const spOrt = (t) => m.f.obj.localToWorld(t < C.rempel ? v(.24, 1.15, .42) : v(.27, 1.27, .30)), spLauf = () => spH(spOrt(m.t), m.rd(.86, .20, .42), m.rd(-.05, 0, 1));
-const spWeg = () => { const D_ = v(0, -1, 0).addScaledVector(m.rd(0, 0, 1), .16 * sin(m.t * 4.6)), u = m.rd(.85, 0, -.5); return spH(m.f.obj.localToWorld(v(.35, .80, .04 + .06 * sin(m.t * 4.6))), D_.clone().multiplyScalar(.88).addScaledVector(u, .47), D_, m.rd(.3, -.3, -1)); };
+const spH = (ursprung, dir, vor, pol, faust = 0) => { const d = v(dir).normalize(), z = v(vor).negate(), qs = basis(d, z), hq = qs.clone().multiply(SQi), k_ = kolb(m.t) ** 2.2, A = SPRITZE.fi0, B_ = SPRITZE.fi1; return { p: v(ursprung).sub(SP.clone().applyQuaternion(hq)), F: m.hand.Left.F.clone().applyQuaternion(hq), N: m.hand.Left.N.clone().applyQuaternion(hq), pol: pol || m.rd(.6, -1, -.4), fi: { f: A.f.map((r_, i) => i < 2 || !faust ? r_ : r_.map((x, j) => mix(x, [[66, 72, 44], [70, 74, 46]][i - 2][j], faust))), d: A.d.map((x, i) => mix(x, B_.d[i], k_)), s: A.s }, fest: true }; };
+const spOrt = (t) => m.f.obj.localToWorld(t < C.rempel ? v(.24, 1.15, .42) : v(.27, 1.27, .30)), spLauf = () => m.t < C.rempel ? spH(spOrt(m.t), m.rd(.86, .20, .42), m.rd(-.05, 0, 1)) : spH(spOrt(m.t), m.rd(.90, .16, .38), m.rd(0, .85, -.5), m.rd(.3, -1, -.3), .8);
+const spWeg = () => { const sw = .14 * sin(m.t * 4.6); return spH(m.f.obj.localToWorld(v(.36, .84, -.02 + .05 * sin(m.t * 4.6))), m.rd(.30, -.90, -.10 + sw), m.rd(-.25, .05, -1), m.rd(.3, -.3, -1), 1); };
+// Kamera im Raum der Spritze: hinter dem Kolben (k), auf der Fingerseite (f), darueber (o)
+const spKam = (k, f, o) => { const d = v(0, 1, 0).applyQuaternion(spr.quaternion), z = v(0, 0, -1).applyQuaternion(spr.quaternion), u = z.clone().cross(d); return spr.position.clone().addScaledVector(d, .012 - k).addScaledVector(z, f).addScaledVector(u, o).toArray(); };
 // Stichstelle: aussen vorn am Oberarm, auf dem Mantelstoff. druck = wie weit der Stoff nachgibt, tief = Weg der Nadelspitze
 const armStelle = () => { const A = wp(a, 'LeftArm'), B_ = wp(a, 'LeftForeArm'), ax = B_.clone().sub(A).normalize(), n = a.rd(.92, 0, .38); n.addScaledVector(ax, -n.dot(ax)).normalize(); return { c: A.lerp(B_, .42), n, ax }; };
 const STOFF = FI.frau.netze.filter((o) => /^kleidung/.test(o.name) && o.skeleton).map((o) => ({ o, P0: o.geometry.attributes.position.array.slice(), N0: o.geometry.attributes.normal.array.slice(), an: false })); let stelleR = null;
@@ -101,11 +103,11 @@ const vorS = (h, g, von, bis, u, o = [0, -.05, 0], fov = 38, wack) => { const r 
 
 // ------------------------------------------------------------ Einstellungen. fn(t, u, q, X) -> Bild; wer = wer im Bild ist; X = Koepfe (geglaettet)
 const SCH = [], E_ = (t0, wer, fn) => SCH.push([t0, Object.assign(fn, { wer })]);
-E_(C.stich, { m: 1, p: 1 }, (t, u, q, X) => { const h = spOrt(0).setY(1.15); cam(V([h.x - .13, 1.27, h.z + .36], [h.x - .12, 1.25, h.z + .33], u), [h.x - .06, 1.16, h.z - .02], 42, .8); return { key: [h, [-.9, .8, .35], .95] }; });
+E_(C.stich, { m: 1, p: 1 }, (t, u, q, X) => { const h = spOrt(t); cam([h.x + .17 - .02 * u, h.y + .15, h.z - .42 + .05 * u], [h.x - .015, h.y - .005, h.z], 38, .8); return { key: [h, [.5, .9, -.9], 1.05] }; });
 E_(C.rempel, { m: 1, p: 1 }, (t, u, q, X) => { const p = wp(a, 'LeftArm'); cam(V([p.x + .10, 1.40, X.F.z + 1.34], [p.x + .16, 1.40, X.F.z + 1.16], u), V([p.x + .03, 1.25, p.z], [p.x + .0, 1.32, p.z], u), 40, 1.6); return { key: [X.F, [-.25, .95, 1.25], 1.0] }; });
 E_(C.nah, { m: 1 }, (t, u, q, X) => { const c = armStelle(), z = c.c.clone().addScaledVector(c.n, .078), o = [.17, .18, -.35]; cam([z.x + o[0], z.y + o[1], z.z + o[2]], [z.x, z.y - .012, z.z], 34, .4); return { key: [z, [o[0] + .3, .9, o[2] * .9], 1.0] }; });
 E_(C.au, { m: 1, p: 1 }, (t, u, q, X) => nah(X.F, [.12, .02, 1.02], [.10, .02, .90], u, [.03, -.11, 0], 38, 1.8));
-E_(C.hand, { m: 1, p: 1 }, (t, u, q, X) => { const h = m.f.obj.localToWorld(v(.35, 0, .04)).setY(spr.position.y); cam([h.x - .10 + .04 * u, h.y + .12, h.z + .62 - .08 * u], [h.x + .035, h.y - .035, h.z], 38, 1.0); return { key: [h, [-.7, 1.0, 1.0], 1.2] }; });
+E_(C.hand, { m: 1 }, (t, u, q, X) => { const h = spr.position; cam(spKam(.14 - .02 * u, .46 - .06 * u, .20), [h.x, h.y - .01, h.z], 36, .8); return { key: [h, [-.7, 1.0, 1.0], 1.2] }; });
 E_(C.ruf, { m: 1, p: 1 }, (t, u, q, X) => vorS(X.F, 176, [.16, -.02, 1.18], [.12, -.02, .98], u, [0, -.12, 0], 40, 1.6));
 E_(C.weg, { m: 1, p: 1 }, (t, u, q, X) => { cam(V([.22, 1.66, X.F.z + .98], [.16, 1.62, X.F.z + .80], u), [.16, 1.28, -19], 40); return { key: [v(.3, 1, m.f.obj.position.z), [-1.2, 2.2, -2.2], 1.3], kant: .5 }; });
 E_(C.herz, { m: 1 }, (t, u, q, X) => vorS(X.F, 176, [-.14, .0, 1.05], [-.08, .0, .76], u, [0, -.05, 0], 36, 1.2));
