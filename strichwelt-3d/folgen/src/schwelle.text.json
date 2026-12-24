@@ -1,0 +1,127 @@
+{
+ "stimme": "en-US-AndrewNeural",
+ "tempo": "+16%",
+ "hoehe": "+32Hz",
+ "saetze": [
+  {
+   "text": "He cuts through a quiet street at seventy, and every mailbox on the block goes flying.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "An hour later, he's back in a tie, selling mailboxes, because nobody gets a good look at a guy doing seventy.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "They buy all eight, and one lady bakes him a pie for getting there so fast.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The week after, it's trash cans, garden gnomes, and one very long fence.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Soon it's fifty bucks for a quiet week, and if you don't pay, he gets lost on your street.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "All night.",
+   "zitat": false,
+   "pause": 0.16
+  },
+  {
+   "text": "Business is so good, he takes his muffler off and charges more for the quiet.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The neighbors put up a sign, then a bigger sign, then a cop.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "That sign says twenty.",
+   "zitat": true,
+   "pause": 0.22
+  },
+  {
+   "text": "I thought that was the address.",
+   "zitat": true,
+   "pause": 0.22
+  },
+  {
+   "text": "But a ticket is forty bucks, a mailbox is eighty, and he can do math.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "Then, one foggy evening, he rings the last doorbell.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "The quiet guy inside doesn't want a mailbox.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He just asks how fast that car goes.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "Ninety.",
+   "zitat": true,
+   "pause": 0.16
+  },
+  {
+   "text": "The guy writes it down.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He can do math too.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "He has a Nobel Prize in physics.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "By morning, there's a little hump across the road, no taller than a coffee cup.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "The quiet guy rolls over it at twenty and doesn't spill a drop.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "But at fifty, his notes say, the wheels leave the ground.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "And here comes ninety.",
+   "zitat": false,
+   "pause": 0.22
+  },
+  {
+   "text": "This time, the mailboxes stay put, and he goes flying.",
+   "zitat": false,
+   "pause": 0.3
+  },
+  {
+   "text": "And that's how the speed bump was invented.",
+   "zitat": false,
+   "pause": 0.22
+  }
+ ]
+}

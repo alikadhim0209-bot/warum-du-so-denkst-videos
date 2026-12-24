@@ -2,24 +2,29 @@
 Aufruf: python3 stimme.py ../src/<folge>.text.json   -> <folge>.stimme.wav, ../src/<folge>.zeit.json, ../src/<folge>.untertitel.json
 text.json: {"stimme":"en-US-AndrewNeural","tempo":"+16%","hoehe":"+32Hz","saetze":[{"text":"...","pause":0.2}, ...]}
 """
-import asyncio, io, json, os, re, subprocess, sys
+import asyncio, hashlib, io, json, os, re, subprocess, sys
 import certifi
 if os.path.exists('/root/.ccr/ca-bundle.crt'): certifi.where = lambda: '/root/.ccr/ca-bundle.crt'
 import edge_tts, numpy as np, soundfile as sf
 SR = 48000
-TOR = asyncio.Semaphore(3)
+TOR = asyncio.Semaphore(1) # nacheinander, sonst trennt der Dienst
 async def sprich(text, J):
-    async with TOR: return await _sprich(text, J)
+    p = 'tmp_' + hashlib.md5(json.dumps([text, J.get('stimme'), J.get('tempo'), J.get('hoehe')]).encode()).hexdigest()[:12]
+    if not os.path.exists(p + '.npz'):
+        async with TOR: x, W = await _sprich(text, J)
+        np.savez(p + '.npz', x=x.astype(np.float32), W=json.dumps(W)); await asyncio.sleep(.15)
+    q = np.load(p + '.npz'); return q['x'].astype(float), json.loads(str(q['W']))
 async def _sprich(text, J):
-    for v in range(4):
+    for v in range(9):
         try:
             k = edge_tts.Communicate(text, J.get('stimme', 'en-US-AndrewNeural'), rate=J.get('tempo', '+16%'), pitch=J.get('hoehe', '+32Hz'), boundary='WordBoundary'); ton = b''; W = []
-            async for c in k.stream():
-                if c['type'] == 'audio': ton += c['data']
-                elif c['type'] == 'WordBoundary': W.append([c['offset'] / 1e7, (c['offset'] + c['duration']) / 1e7, c['text']])
+            async with asyncio.timeout(7):
+              async for c in k.stream():
+                  if c['type'] == 'audio': ton += c['data']
+                  elif c['type'] == 'WordBoundary': W.append([c['offset'] / 1e7, (c['offset'] + c['duration']) / 1e7, c['text']])
             if ton and W: break
         except Exception as e:
-            print('neuer Versuch', str(e)[:80]); await asyncio.sleep(2 * (v + 1))
+            print('neuer Versuch', str(e)[:80]); await asyncio.sleep(1)
     else: raise SystemExit('Sprachdienst nicht erreichbar')
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', str(SR), '-f', 'wav', '-'], input=ton, capture_output=True).stdout
     return sf.read(io.BytesIO(r))[0], W
