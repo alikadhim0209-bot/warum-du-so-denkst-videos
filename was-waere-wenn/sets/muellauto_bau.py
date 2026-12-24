@@ -39,7 +39,7 @@ def rund(pts, r, n=5):
         u, v = a - b, c - b
         q = min(q, u.length * .48, v.length * .48)
         if q <= 0:
-            out.append(tuple(b))
+            out.append((b.x, b.y))
             continue
         s, e = b + u.normalized() * q, b + v.normalized() * q
         for k in range(n + 1):
@@ -63,8 +63,8 @@ def profil(pts, breite, m, y=0, kante=.06, r=.1):
         ed = [e for e in bm.edges if abs(e.verts[0].co.y - e.verts[1].co.y) < 1e-6]
         bmesh.ops.bevel(bm, geom=ed, offset=kante, segments=3, profile=.5, affect='EDGES')
     ob = _netz('profil', bm, m)
-    w = ob.modifiers.new('n', 'WEIGHTED_NORMAL')
-    w.keep_sharp = False
+    for p in ob.data.polygons:                        # grosse Seitenflaechen bleiben plan (sonst Schattierungsstreifen)
+        p.use_smooth = abs(p.normal.y) < .999
     return ob
 
 
@@ -268,7 +268,7 @@ def muellauto(x=0, y=0, rot=0, klappe=0.0, z=0.0, papier=True, licht=28):
         text('STADTREINIGUNG', -.58, s * 1.211, 1.685, .42, DUNKEL, rot=(90, 0, 0 if s < 0 else 180), extrude=.006)
         streifen(-.58, s * 1.185, 1.1, 4.05, .16, 22, 'x', .05)
     # Fahrerhaus
-    profil([(1.86, .56), (3.68, .56), (3.74, 1.5), (3.42, 2.66), (1.86, 2.72)], 2.26, lack, kante=.11, r=[.1, .16, .3, .34, .16])
+    profil([(1.86, .56), (3.68, .56), (3.74, 1.5), (3.42, 2.66), (1.86, 2.72)], 2.26, lack, kante=.09, r=[0, .16, .3, .34, .16])
     for s in (-1, 1):
         profil([(2.2, 1.55), (3.42, 1.55), (3.2, 2.42), (2.2, 2.44)], .03, creme, y=s * 1.13, kante=.01, r=.12)
         profil([(2.27, 1.62), (3.33, 1.62), (3.15, 2.35), (2.27, 2.37)], .03, glas, y=s * 1.142, kante=.01, r=.09)
@@ -302,7 +302,7 @@ def muellauto(x=0, y=0, rot=0, klappe=0.0, z=0.0, papier=True, licht=28):
     cyl(1.79, -.98, .8, .055, 2.0, chrom, bevel=.01)
     # Heckklappe: um die Oberkante gebaut, dann geschwenkt
     alt = set(o.name for o in bpy.data.objects)
-    profil([(-2.91, .82), (-3.42, .82), (-3.64, 1.12), (-3.64, 1.62), (-3.2, 2.86), (-2.91, 2.86)], 2.3, lack, kante=.1, r=[.03, .16, .14, .2, .2, .03])
+    profil([(-2.91, .82), (-3.42, .82), (-3.64, 1.12), (-3.64, 1.62), (-3.2, 2.86), (-2.91, 2.86)], 2.3, lack, kante=.08, r=[0, .16, .14, .2, .2, 0])
     profil([(-3.0, 2.0), (-3.32, 1.98), (-3.14, 2.5), (-3.0, 2.5)], 2.36, lack2, kante=.03, r=.05)
     streifen(-3.652, 0, 1.2, 2.0, .3, 9, 'y', .03)
     box(-3.62, 0, .95, .06, 1.7, .1, creme, .03)
@@ -343,8 +343,9 @@ def muellauto(x=0, y=0, rot=0, klappe=0.0, z=0.0, papier=True, licht=28):
     return neu
 
 
-def teppich(x0, x1, y0, y1, h):
-    """Schicht aus flach liegenden Blaettern, die der Oberflaeche h folgen (dachziegelartig, Ecken leicht hoch)."""
+def teppich(x0, x1, y0, y1, h, glatt=None):
+    """Schicht aus flach liegenden Blaettern, die der Oberflaeche h folgen (dachziegelartig, Ecken leicht hoch).
+    glatt(x,y) True = dort ganz flach (Liegeflaeche)."""
     S, bm = _seiten(), bmesh.new()
     uv = bm.loops.layers.uv.new('uv')
     P_ = [(x0 + (i + .5 + random.uniform(-.4, .4)) * .3, y0 + (j + .5 + random.uniform(-.4, .4)) * .34) for i in range(int((x1 - x0) / .3)) for j in range(int((y1 - y0) / .34))]
@@ -352,6 +353,9 @@ def teppich(x0, x1, y0, y1, h):
     for k, (a, b) in enumerate(P_):
         w, ecke, hub, sorte = random.uniform(0, 6.28), random.randrange(4), random.choice((.02, .05, .11)), random.randrange(4)
         ph = Vector((random.random() * 40, random.random() * 40, 0))
+        welle = .022
+        if glatt and glatt(a, b):
+            hub, welle = .008, .006
         V = []
         for j in range(9):
             for i in range(7):
@@ -360,7 +364,7 @@ def teppich(x0, x1, y0, y1, h):
                 e = [(u, v), (1 - u, v), (u, 1 - v), (1 - u, 1 - v)][ecke]
                 px, py = a + p * math.cos(w) - q * math.sin(w), b + p * math.sin(w) + q * math.cos(w)
                 px, py = min(x1 - .01, max(x0 + .01, px)), min(y1 - .01, max(y0 + .01, py))
-                z = h(px, py) + .002 + k * .00025 + .022 * (_mn.noise(Vector((u * 2, v * 2.6, 0)) + ph) + .5) + hub * max(0, e[0] + e[1] - 1.25) ** 1.5
+                z = h(px, py) + .002 + k * .00025 + welle * (_mn.noise(Vector((u * 2, v * 2.6, 0)) + ph) + .5) + hub * max(0, e[0] + e[1] - 1.25) ** 1.5
                 V.append(bm.verts.new((px, py, z)))
         for j in range(8):
             for i in range(6):
@@ -372,8 +376,9 @@ def teppich(x0, x1, y0, y1, h):
     return _netz('teppich', bm, S)
 
 
-def berg(x0, x1, y0, y1, h, n=40, lose=30, frei=None, res=40):
-    """Papierberg: knittriger Untergrund h(x,y) + Buendel + lose Blaetter. frei(x,y) True = dort keine Buendel."""
+def berg(x0, x1, y0, y1, h, n=40, lose=30, frei=None, res=40, glatt=None):
+    """Papierberg: knittriger Untergrund h(x,y) + Buendel + lose Blaetter. frei(x,y) True = dort keine Buendel,
+    glatt(x,y) True = Liegeflaeche, dort nur flache Blaetter."""
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new('uv')
     ny = max(8, int(res * (y1 - y0) / (x1 - x0)))
@@ -387,7 +392,7 @@ def berg(x0, x1, y0, y1, h, n=40, lose=30, frei=None, res=40):
             f = bm.faces.new([V[p] for p in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
             for lp in f.loops:
                 lp[uv].uv = (lp.vert.co.x * 1.9, lp.vert.co.y * 1.4)
-    out = [_netz('berg', bm, mat('#cfc4a8', .95, noise=.2)), teppich(x0, x1, y0, y1, h)]
+    out = [_netz('berg', bm, mat('#cfc4a8', .95, noise=.2)), teppich(x0, x1, y0, y1, h, glatt)]
 
     def lage(a, b):
         e = .16
@@ -404,6 +409,8 @@ def berg(x0, x1, y0, y1, h, n=40, lose=30, frei=None, res=40):
         out.append(buendel(a, b, c - .13, random.uniform(-50, 50), (kx * .8 + random.uniform(-7, 7), ky * .8 + random.uniform(-7, 7))))
     for _ in range(lose):
         a, b = random.uniform(x0 + .2, x1 - .2), random.uniform(y0 + .25, y1 - .25)
+        if glatt and glatt(a, b):
+            continue
         c, kx, ky = lage(a, b)
         dr = any((a - p) ** 2 + (b - q) ** 2 < .1 for p, q in P_)
         out.append(blatt(a, b, c + (.17 if dr else .05), rot=(kx, ky, random.uniform(0, 360)), welle=.07))
