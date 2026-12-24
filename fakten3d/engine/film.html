@@ -22,8 +22,10 @@ for(const g of GE){const e=g.w[g.w.length-1].ende;for(const s of SZ)if(s.von>e-.
 // Lange Zahlwörter erscheinen im Untertitel als Ziffern, gesprochen bleibt das Wort.
 const ZAHLEN={neunzehnhundertdreiundsiebzig:'1973',neunzehnhundertfünfzig:'1950',zweitausendeins:'2001',neunzehntausend:'19.000',neuntausend:'9.000',hunderttausend:'100.000',hundertzwanzig:'120',zweihundert:'200',fünfundsiebzig:'75',achtundzwanzig:'28',einundzwanzig:'21'};
 const ziffern=w=>{const m=/^([\p{L}]+)([^\p{L}]*)$/u.exec(w),z=m&&ZAHLEN[m[1].toLowerCase()];return z?z+m[2]:w};
+const UMBRUCH={hochgeschwindigkeitskameras:['HOCHGESCHWINDIG-','KEITSKAMERAS']}; // überlange Wörter zweizeilig
 function untertitel(t){g.clearRect(0,0,W,H);if(!UT)return;const c=GE.find(c=>t>=c.von-.02&&t<c.bis);if(!c)return;const k=W/1080;let fs=96*k;const F=s=>`900 ${s}px Montserrat`;g.font=F(fs);const ws=c.w.map(w=>ziffern(w.w.replace(/[.,:]$/,'')).toUpperCase());let b=g.measureText(ws.join(' ')).width;const max=W*.86;if(b>max){fs*=max/b;g.font=F(fs);b=g.measureText(ws.join(' ')).width}
   const p=Math.min(1,(t-c.von+.02)/.12),z=.82+.18*(1-(1-p)**3)+.05*Math.sin(p*Math.PI);g.save();g.translate(W/2,H*.665);g.scale(z,z);g.lineJoin='round';g.textBaseline='middle';let x=-b/2;const sp=g.measureText(' ').width;
+  const um=ws.length===1&&UMBRUCH[ws[0].toLowerCase()];if(um){fs=96*k;g.font=F(fs);const m=Math.max(...um.map(z=>g.measureText(z).width));if(m>max){fs*=max/m;g.font=F(fs)}g.textAlign='center';for(const f of [0,1])um.forEach((z,i)=>{const y=(i-.5)*fs*1.08;if(f){g.fillStyle='#ffd21f';g.fillText(z,0,y)}else{g.lineWidth=fs*.24;g.strokeStyle='#0b0b0b';g.strokeText(z,0,y)}});g.restore();return}
   ws.forEach((w,i)=>{g.lineWidth=fs*.24;g.strokeStyle='#0b0b0b';g.strokeText(w,x,0);x+=g.measureText(w).width+sp});x=-b/2;ws.forEach((w,i)=>{const a=t>=c.w[i].start-.03&&(i===ws.length-1||t<c.w[i+1].start-.03);g.fillStyle=a?'#ffd21f':'#fff';g.fillText(w,x,0);x+=g.measureText(w).width+sp});g.restore()}
 let akt=-1,cur=null;
 // Freigeben beim Szenenwechsel: nur was der Szene allein gehört. Puffer von Figuren sind zwischengespeichert und werden wieder gebraucht
