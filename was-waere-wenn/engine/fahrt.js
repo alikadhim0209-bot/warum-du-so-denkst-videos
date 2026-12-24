@@ -12,6 +12,9 @@ const fahrten = new Map();
 function laden(name) {
   if (fahrten.has(name)) return fahrten.get(name);
   const f = path.join(DIR, name, 'fahrt.json');
+  if (!fs.existsSync(f) && process.argv[2] === 'events') { // Geraeuschliste: Bilder egal, irgendeine Fahrt vertritt die fehlende
+    const e = fs.readdirSync(DIR).find(n => n !== name && fs.existsSync(path.join(DIR, n, 'fahrt.json'))); if (e) { const F = { ...laden(e) }; fahrten.set(name, F); return F; }
+  }
   if (!fs.existsSync(f)) throw new Error(`Fahrt fehlt: ${name} (python3 sets/${name.replace(/_[^_]+$/, '')}.py --fahrt ${name.replace(/^.*_/, '')} --final)`);
   const F = JSON.parse(fs.readFileSync(f)); F.name = name; F.dir = path.join(DIR, name); fahrten.set(name, F); return F;
 }
