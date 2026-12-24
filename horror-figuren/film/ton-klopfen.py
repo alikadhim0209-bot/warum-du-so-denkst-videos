@@ -85,7 +85,7 @@ schlag_(a('M0', -.1), .60); K_(a('M0', -1.5), 'fluestern_1', 2.8, 4.6, -36, .6, 
 # ---- Milo
 for k in range(4): K_(a('E8', .3) + k*.52, 'koerper_faellt_2', .15, .6, -27 + k, .1, v=.75 + .06*k, aus=.2)
 K_(a('E8', .5), 'kratzen_1', 4.0, 5.6, -36, .1, v=.55, ein=.3, aus=.5); schlag_(W('E8', 'Faust', -.1), .5); K_(W('E9', 'packt', -.05), 'stoff', 1.0, 1.7, -27, 0, aus=.2); schlag_(W('E9', 'packt', .02), .55); schlag_(W('E9', 'Genau', -.12), .5); atem(a('M1', -1.0), 2, -34, .9)
-schlag_(W('E10', 'drehen'), .45); tw = W('E10', 'ziehen', -.15); K_(tw, 'station4_schlurfen', 9.0, 11.6, -26, -.3, ein=.1, aus=.8); K_(tw + .1, 'koerper_faellt_1', .08, None, -23, -.2, v=.8); K_(tw + 1.0, 'schritt_kies_2', .05, 1.0, -30, -.5, v=.8)
+schlag_(W('E10', 'drehen'), .45); tw = W('E10', 'Und', -.02); K_(tw, 'station4_schlurfen', 9.0, 11.6, -26, -.3, ein=.1, aus=.8); K_(tw + .1, 'koerper_faellt_1', .08, None, -23, -.2, v=.8); K_(tw + 1.0, 'schritt_kies_2', .05, 1.0, -30, -.5, v=.8)
 K_(tw - .1, 'kratzen_1', 2.2, 3.4, -30, -.2, v=.7, aus=.3); atem(a('LEER', .3), 3, -34)
 atem(W('E11', 'Ein', -.9), 1, -34); schlag_(W('E11', 'Aber', -.1), .45); schlag_(a('WAHL', -.05), .42); K_(a('WAHL', 2.05), 'lichtschalter_2', 0, None, -30); schlag_(a('WAHL', 2.08), .34)
 schlag_(a('E13', -.05), .22); schlag_(a('E14', -.33), .66); schreck_(a('E14', -.33), -24, .78); schlag_(ENDE, .75)
