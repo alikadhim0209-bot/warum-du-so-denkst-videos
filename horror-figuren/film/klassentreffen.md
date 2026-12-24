@@ -1,7 +1,7 @@
 # Klassentreffen – Drehbuch und Plan
 
 Erfundene Geschichte. 9:16, 1080 × 1920, 24 Bilder/s, Ziel 9:50 (erlaubt 9:30 bis 10:30).
-Stand: Abschnitt 1 (Drehbuch) fertig. Stimmen, Figuren, Orte und Rendern erst nach „weiter“.
+Stand: Drehbuch fertig, Stimmen aufgenommen (noch nicht heruntergeladen). Figuren, Orte und Rendern erst nach „weiter“.
 
 **Die Idee in einem Satz:** Sechs Freunde rätseln eine Nacht lang, wer der Siebte auf dem Klassenfoto ist, und er sitzt die ganze Zeit mit am Tisch und redet mit.
 
@@ -61,7 +61,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Kai stellt die Flasche ab.*
 
-**KAI:** So! Auf uns. Zwanzig Jahre!
+**KAI:** [cheerful] So! Auf uns. Zwanzig Jahre!
 
 *Sechs heben das Glas, Klirren. Felix lächelt, Hände im Schoß.*
 
@@ -84,7 +84,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 **VERA:** Kein Netz. Und die Fenster sind vergittert.
 
-**STEFFI:** Dann rufen wir eben! Hallo! Hört uns jemand?
+**STEFFI:** Dann rufen wir eben! [shouting] Hallo! Hört uns jemand?
 
 *Ihr Ruf hallt. Nichts.*
 
@@ -124,7 +124,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Neben der Bühne schwingt langsam die Tür zum Flur auf. Oben am Ende: ein Streifen Licht.*
 
-**DENNIS:** Da oben ist einer. Den kaufe ich mir.
+**DENNIS:** Da oben ist einer. Den schnappe ich mir.
 
 ## Teil 3 – Flur und Klassenzimmer, 2:35 bis 3:55
 **Ort Flur:** Lang, schmal, Kleiderhaken, vergilbte Bilder, Regenlicht. Dennis und Marco mit Taschenlampe. Atemwolken.
@@ -154,7 +154,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Tafel, frische weiße Schrift: WER FEHLT?*
 
-**KAI:** Wer fehlt? Keiner fehlt. Wir sind doch alle da!
+**KAI:** [annoyed] Wer fehlt? Keiner fehlt. Wir sind doch alle da!
 
 **FELIX:** Eben.
 
@@ -181,7 +181,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Nah: weißer Kreidestaub auf Marcos dunkler Jacke.*
 
-**MARCO:** Das ist nicht … Ich hab’s nur weggewischt!
+**MARCO:** [nervous] Das ist nicht … Ich hab’s nur weggewischt!
 
 **KAI:** Wann denn?
 
@@ -205,7 +205,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Lange Pause. Miriam sieht auf das Foto in ihrer Hand.*
 
-**MIRIAM:** Felix.
+**MIRIAM:** [softly] Felix.
 
 *Das Fenster springt auf, Regen und Wind, Papier wirbelt. Felix steht daneben und schließt die Augen, als hätte ihn jemand gestreichelt (kurzer Anschnitt, unscharf im Hintergrund).*
 
@@ -214,7 +214,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 **MIRIAM:** Er war neunzehn. Und er wollte einfach nur dazugehören.
 
-**KAI:** Es war ein Streich. Wir haben gesagt, die Abschlussfeier ist unten im Keller.
+**KAI:** [quietly] Es war ein Streich. Wir haben gesagt, die Abschlussfeier ist unten im Keller.
 
 **MARCO:** Ich hab abgeschlossen. Nur für zehn Minuten.
 
@@ -222,7 +222,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 **KAI:** Ich dachte, Vera.
 
-**VERA:** Ich dachte, Marco. Der hatte doch den Schlüssel!
+**VERA:** [angry] Ich dachte, Marco. Der hatte doch den Schlüssel!
 
 **MARCO:** Den hatte Dennis!
 
@@ -274,7 +274,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 **VERA:** Er hat recht. Wenn das rauskommt, bin ich die längste Zeit Anwältin gewesen.
 
-**MIRIAM:** Und was war Felix die längste Zeit?
+**MIRIAM:** Felix wollte auch mal was werden, Vera.
 
 *Vera senkt den Blick. Kai schiebt Dennis mit der flachen Hand zur Seite.*
 
@@ -286,9 +286,9 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 **KAI:** Leer.
 
-**STEFFI:** Er ist nicht da. Er ist rausgekommen. Er lebt!
+**STEFFI:** [relieved] Er ist nicht da. Er ist rausgekommen. Er lebt!
 
-**VERA:** Dann hat er uns eingeladen.
+**VERA:** [relieved] Dann hat er uns eingeladen.
 
 *Einen Moment lang lächeln alle, sogar Dennis atmet aus. Hinter ihnen lächelt niemand.*
 
@@ -303,17 +303,17 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Musik setzt aus.*
 
-**STEFFI:** Es war still. Ihr habt alle gesagt, es ist still!
+**STEFFI:** [crying] Es war still. Ihr habt alle gesagt, es ist still!
 
-**MIRIAM:** Er hat geschlafen, Steffi. Er hat nur geschlafen.
+**MIRIAM:** [sad] Er hat geschlafen, Steffi. Er hat nur geschlafen.
 
 *Auf dem Stuhl, der eben noch leer war, liegt ein altes Klapphandy. Es vibriert und klingelt, blechern. Außen leuchtet: MAMA.*
 
-**KAI:** Das ist seins. Wieso hat er denn nie jemanden angerufen?
+**KAI:** Das ist Felix’ Handy. Wieso hat er denn nie jemanden angerufen?
 
 *Alle schweigen. Dennis weicht zurück.*
 
-**DENNIS:** Weil ich es ihm abgenommen hatte. Für den Streich.
+**DENNIS:** [quietly] Weil ich es ihm abgenommen hatte. Für den Streich.
 
 **MIRIAM:** Und seine Mutter?
 
@@ -342,7 +342,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Unter der Frage erscheint von selbst: FALSCH. Marcos Lampe flackert und geht aus. Fast schwarz, nur sechs Atemwolken.*
 
-**VERA:** Durchzählen. Sofort. Eins.
+**VERA:** [nervous] Durchzählen. Sofort. Eins.
 
 **KAI:** Zwei.
 
@@ -356,7 +356,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 *Vier Sekunden nichts. Ein Tropfen.*
 
-**FELIX:** Sieben.
+**FELIX:** [calm] Sieben.
 
 *Die Lampe geht an. Zum ersten Mal sehen ihn alle an. Zum ersten Mal zeigt ihn die Kamera groß, hell und ganz ruhig: neunzehn Jahre alt, rote Schnürsenkel, kein Atem.*
 
@@ -368,7 +368,7 @@ Sein Name fällt erst in der Mitte, und niemand sagt, dass er es ist. Der Film d
 
 **FELIX:** Das hab ich mir immer gewünscht. Dass ihr runterkommt und das sagt.
 
-**KAI:** Dann … dürfen wir gehen?
+**KAI:** [nervous] Dann … dürfen wir gehen?
 
 *Felix lächelt freundlich. Er geht zwischen ihnen hindurch, sie weichen aus. Die Tür öffnet sich vor ihm. Er tritt hinaus und legt zum ersten Mal die Hand an etwas: an die Tür.*
 
@@ -447,20 +447,19 @@ Kein Kleidungsstück in Hautfarbe. Der Pulli trägt nur „ABI 2006“, kein ech
 | Fallende Lampe | 8:10 | Echte Fallkurve, rollt aus, Lichtkegel rollt mit |
 | Tür zuziehen (Felix) | 9:10 | Hand umschließt die Türkante oder den Griff, erste und einzige Berührung |
 
-## Zeichenzahl
-Gesprochener Text mit Regieanweisungen: **4381 Zeichen** in 111 Zeilen. Mit den Pausenzeichen zwischen den Zeilen, die bei der Aufnahme mitzählen: **5837 Zeichen** (Grenze 7.000).
+## Zeichenzahl und Stimmen
+Mit Regieanweisungen und Pausen **5994 Zeichen** (Grenze 7.000), 111 Zeilen. Aufgenommen am 24.12. mit eleven_v4, je Figur einmal, zusammen rund 2.997 Credits, 385 s samt Pausen.
+ElevenLabs-Flow „Klassentreffen Stimmen“: `qUdnSLfnMWichS7nEp6P`. **Nicht neu erzeugen, nur herunterladen.** Die MP3 und Wort-Zeiten liegen noch nicht im Repo (Download aus der Sitzung wurde blockiert). Spracherkennung: alle 756 Wörter stimmen mit dem Drehbuch überein.
 
-| Figur | Zeilen | Zeichen mit Pausen |
-|---|---|---|
-| Kai | 17 | 893 |
-| Vera | 15 | 798 |
-| Steffi | 13 | 697 |
-| Marco | 13 | 785 |
-| Dennis | 14 | 822 |
-| Felix | 17 | 826 |
-| Miriam | 22 | 1016 |
-
-Geschätzt rund 356 Sekunden Rede samt kurzer Wechsel. Den Rest tragen Bild, Stille und Geräusch. Beim Zeitplan nach den Stimmen auf 9:30 bis 10:30 abstimmen.
+| Figur | Zeilen | Zeichen | Stimme | Knoten im Flow | Länge |
+|---|---|---|---|---|---|
+| Kai | 17 | 941 | Daniel (`K8Fi559G4NntrHtqsKhK`) | `wFvj3a2t1l30IQYNiPtV` | 63.7 s |
+| Vera | 15 | 827 | Nina Berg (`zLd785CYtzW2Wndqs0Wx`) | `D3rTQq76jI8upvCVUEGB` | 51.1 s |
+| Steffi | 13 | 728 | Hannah (`zvyy63RNSf5TkjmNRMDJ`) | `p36PPyab9u8VXG9b8xic` | 43.8 s |
+| Marco | 13 | 795 | Jonas (`9HyzfgpuRn1BjENFYeCI`) | `lMgjrV0t3T8dsIxAYY2H` | 43.9 s |
+| Dennis | 14 | 835 | Christoph (`ndyktyz9kUWVz5ifOP2H`) | `euMjk9HHShcCKjE5Qgpf` | 54.6 s |
+| Felix | 17 | 833 | Erik Johannsen (`Fftx7E5hQ0N8c7dfdNpd`) | `L6akdfhoRUDarEgIfF2e` | 52.5 s |
+| Miriam | 22 | 1035 | Sabine (`X3pPkRqi74RbpbXMpacI`) | `gwFqWE0zG5MxRW4xdRsB` | 75.0 s |
 
 ## Bauplan (nach „weiter“)
 Acht Teile wie oben, 60 bis 80 Sekunden, jeder Teil einzeln gebaut, geprüft, gerendert und gesichert. Zuerst die sieben Figuren und ein Testbild der ganzen Tafel. Je Figur eine Aufnahme (sieben insgesamt), Rückblenden nutzen vorhandene Tonstellen.
