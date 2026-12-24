@@ -476,4 +476,4 @@ Acht Teile wie oben, 60 bis 80 Sekunden, jeder Teil einzeln gebaut, geprüft, ge
 - [ ] Zusammensetzen, mischen, ganz prüfen, dann an den zentralen Chat melden (nichts hochladen)
 - Ton: Zeitliste fertig (`film/klassentreffen-tonplan.json`, `film/klassentreffen-szenen.json`, erzeugt mit `schritte.js` + `tonplan-klassentreffen.py`). Mischen macht der Ton-Chat mit `ton-klassentreffen.py` (Zweig `claude/langfilm-klassentreffen-ton`).
 - Rendern läuft aus Commit c994ac8: Teil 1 hier, Teil 2 Orte-Chat (`claude/klassentreffen-teil2`), Teil 3 Ton-Chat (`claude/klassentreffen-teil3`).
-- Danach neu rendern (nur Teil 1): Flur, Bilder 3481 bis 4136, weil dort alle im Gleichschritt gingen (behoben in `spiel-klassentreffen.js`).
+- Korrekturen nach Durchsicht (nach c994ac8): Ellbogen und Hände stecken nicht mehr im Pulli (, Prüfung : 0 Funde außer einem Griff an der Tür), Jeans und Haut stechen nicht mehr durch, Foto neutraler, Felix weicht der Tür aus, Flur ohne Gleichschritt. Betroffene Bilder stehen in : erst  (löscht sie einmalig), dann  noch einmal.
