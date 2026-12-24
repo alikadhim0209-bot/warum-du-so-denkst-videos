@@ -18,7 +18,7 @@ export const vomWagen = (dx, dz) => [RADP.x + dx, 0.14, RADP.z + dz];
 export function laufweg(K, { g = 1, rennt = false, y = 0.14 } = {}) {
   const Q = K.map(([t, x, z]) => [t, [x, z]]), t0 = K[0][0], t1 = K[K.length - 1][0], p = (T) => schwung(Q, klemm(T, t0, t1), { ruheAn: true, ruheAus: true }), n = Math.max(2, Math.ceil((t1 - t0) * 60)), L = [0];
   for (let i = 1; i <= n; i++) { const a = p(t0 + ((i - 1) / n) * (t1 - t0)), b = p(t0 + (i / n) * (t1 - t0)); L.push(L[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
-  return (T) => { const u = klemm((T - t0) / (t1 - t0)) * n, i = Math.min(n - 1, Math.floor(u)), weg = L[i] + (L[i + 1] - L[i]) * (u - i), a = p(T - 0.04), b = p(T + 0.04), q = p(T), d = Math.hypot(b[0] - a[0], b[1] - a[1]); return { p: [q[0], y, q[1]], weg, nach: Math.atan2(-(b[1] - a[1]), b[0] - a[0]), v: d / 0.08, geht: d / 0.08 > 0.25, laufphase: gang(weg, rennt, g) }; };
+  return (T) => { const u = klemm((T - t0) / (t1 - t0)) * n, i = Math.min(n - 1, Math.floor(u)), weg = L[i] + (L[i + 1] - L[i]) * (u - i), a = p(T - 0.04), b = p(T + 0.04), q = p(T), d = Math.hypot(b[0] - a[0], b[1] - a[1]); return { p: [q[0], y * weich(5.25, 5.5, q[1]), q[1]], weg, nach: Math.atan2(-(b[1] - a[1]), b[0] - a[0]), v: d / 0.08, geht: d / 0.08 > 0.25, laufphase: gang(weg, rennt, g) }; };
 }
 // Fahrweg eines Wagens: x(T), z(x) -> Lage samt Richtung
 export const fahrlage = (x, z, d = 0.15) => ({ x, z: z(x), r: -Math.atan2(z(x + d) - z(x - d), 2 * d) });
