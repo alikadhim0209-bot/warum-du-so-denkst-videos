@@ -251,7 +251,7 @@ function kopf2(c, sp, st, t, W) {
   if (!zu) for (const d of [-1, 1]) ohr(c, sp, d, w, skin, true, false);
   if (Math.abs(w) <= 92) nase(c, sp, st, w, ey);
   if (sp.glasses) brille(c, sp, w, ey, false);
-  if (sp.hat) hut2(c, sp.hat === 'mask' ? { ...sp, _ges: ges } : sp, w, true);
+  if (sp.hat) hut2(c, sp.hat === 'mask' ? { ...sp, _ges: () => gesicht2(c, sp, st, t, w, wm) } : sp, w, true);
   if (sp.headset) { line(c, [[-150 * z, 0], [0, -330], [150 * z, 0]], 16, INK); for (const d of [-1, 1]) if (Math.cos(norm(d * 92 + w) * D) > -.2) shape(c, rr(Math.sin(norm(d * 92 + w) * D) * 152 - lerp(34, 20, Math.abs(z)), -36, lerp(68, 40, Math.abs(z)), 74, 16), sp.headset, { shW: 12 }); }
 }
 
