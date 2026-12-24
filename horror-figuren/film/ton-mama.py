@@ -20,7 +20,7 @@ def raute(x, ein=.004, aus=.03):
     if a: x[:a] *= np.linspace(0, 1, a)
     if b: x[-b:] *= np.linspace(1, 0, b)
     return x
-_k = {}; BENUTZT = set()
+_k = {}; BENUTZT = set(); RUHIG = {'summen': (-24, .02), 'pfanne': (-23, .12)}   # Schwelle dB unter Spitze 1, Rest
 def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
     """Aufnahme, einkanalig, Spitze 1, Ausschnitt in Sekunden"""
     if name not in _k:
@@ -28,7 +28,10 @@ def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
         if not p: raise SystemExit('Klang fehlt: ' + name)
         x, s = sf.read(p, dtype='float32'); x = x.mean(1) if x.ndim > 1 else x; BENUTZT.add(os.path.basename(p)[:-4])
         if s != SR: x = np.interp(np.arange(0, len(x), s/SR), np.arange(len(x)), x)
-        _k[name] = x/np.abs(x).max()
+        x = x/np.abs(x).max()
+        if name in RUHIG:   # leise aufgenommen: Grundrauschen zwischen den Toenen sanft wegnehmen, sonst hebt das Angleichen es mit an
+            sch, tief = RUHIG[name]; n = 960; m = len(x)//n; h = np.sqrt((x[:m*n].reshape(m, n)**2).mean(1)); h = np.maximum(np.maximum(h, np.r_[h[1:], 0]), np.r_[0, h[:-1]]); g = np.clip(h/10**(sch/20), tief, 1)**1.5; g = np.convolve(np.pad(g, 2, 'edge'), np.ones(5)/5, 'valid'); x = x*np.interp(np.arange(len(x)), np.arange(m)*n + n/2, g).astype(F4)
+        _k[name] = x
     x = _k[name][int(von*SR):None if bis is None else int(bis*SR)]
     if tempo != 1: x = np.interp(np.arange(0, len(x), tempo), np.arange(len(x)), x)
     return raute(filt(x, lo, hi) if lo or hi else x, ein, aus)
