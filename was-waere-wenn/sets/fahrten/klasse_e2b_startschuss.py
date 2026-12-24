@@ -56,6 +56,7 @@ if all(_w.startswith('e2b_sta') for _w in _WUNSCH):
         for _i in range(7):
             book(.3 + _i * .44 + _R.uniform(-.1, .1), 2.75 + _R.uniform(-.15, .15), .01, .2, .27, .04, ['#e8553c', '#3f7fd1', '#ffbf3a', '#4da85c'][_i % 4], _R.uniform(0, 180))
         T('e2b_sta_b1', ((-.78, -1.12, 1.24), (-.28, .65, 1.1), 29), ((-.66, -.78, 1.2), (-.36, .65, 1.12), 29))
+        T('e2b_sta_b3', ((-.2, -.62, 1.27), (-.458, .66, 1.255), 36))
         T('e2b_sta_b2', ((-.35, -2.8, 1.6), (.35, 1.0, 1.0), 28), ((.9, -2.1, 1.4), (.75, 1.42, .95), 30))
     if ANSICHT == 'a':
         for _o in _alle():                                                      # Tafel, Fluegel, Schrift weg; Pflanze macht Platz fuer den Schrank
