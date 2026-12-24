@@ -25,7 +25,7 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
   Z([1, 'Papa'], 'linde_m_halb', k => {
     becker(k, { pitch: [[0, .15], [.35, .15], [.6, .55], [.85, .15]], noblink: true });
     A(k, 'papa', [4.75, -2.85], 0, { dreh: -55, kopf: 0, lean: [[0, 0], [.4, -14]], pitch: .45, look: [-.4, 1], arms: 'behind', noblink: true });
-  }, { weg: .5 });
+  }, { weg: .5, cam: [[0, 960, 540, 1], [1.5, 1010, 560, 1.06, 'lin']] });
   Z(2, 'linde_m_tuern', k => {
     A(k, 'mama', [-.12, .7, .3], -60, { s: .94, dreh: 24, arms: H.HALTEN('R'), hold: { R: { p: 'e6_kaffee' } }, emo: 'deadpan', noblink: true }); k.sfx('sip', .1, .3);
   });
@@ -45,14 +45,14 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
   Z(5, 'linde_m_halb', k => {
     const fahrt = (t0, t1) => { if (k.t >= t0 && k.t < t1) k.prop('e6_kieslaster', { welt: [[t0, [t0 ? 6.5 : .6, -5.2]], [t1, [-9, -5.2], 'lin']], flip: true, fahrer: 'papaf', fpose: { emo: 'deadpan', noblink: true }, v: 6.5 }); };
     becker(k, { kopf: 20, look: [0, 0], emo: 'neutral' }); fahrt(0, 1.35); fahrt(1.95, 4.3); k.sfx('engine', .1, .4); k.sfx('engine', 1.95, .4);
-  }, { weg: .5 });
+  }, { weg: .5, cam: [[0, 960, 540, 1], [3.7, 990, 550, 1.06, 'lin']] });
   Z([5, 'Matti'], 'zimmer_ma_bett', k => {
     const m = H.schlaeft(k, 'mattiz', { emo: 'strain', mund: 0 }); H.denk(k, 'bett', m, { t0: .3, zitter: 1, dx: .62, dy: .43, s: .6 });
   });
-  Z([5, 'Meistens'], 'zimmer_ma_karte', k => { k.prop('e6_karte', { welt: 'karte', laster: 0 }); });
+  Z([5, 'Meistens'], 'zimmer_ma_karte', k => { k.prop('e6_karte', { welt: 'karte', laster: 0 }); }, { cam: [[0, 960, 540, 1], [1.1, 970, 520, 1.08, 'lin']] });
   // ================= der naechste Sonntag, Kreisverkehr =================
   Z(6, 'kreisel_t_tot', k => {
-    tonne(k); auto(k, 1, -9, 9, -1.35, .55); auto(k, 3, -9, 9, 1.5, 3.4); k.sfx('bigthud', 0, .5); k.sfx('engine', .5, .3);
+    tonne(k); auto(k, 1, -9, 9, -1.35, .55); auto(k, 3, -9, 9, .35, 2.75); k.sfx('bigthud', 0, .5); k.sfx('engine', .5, .3);
   }, { mood: 'froehlich' });
   Z([6, 'Matti'], 'kreisel_t_mfen', k => {
     const z = { L: [.18, .93, 'relax'], R: [.18, .93, 'relax'] }, zeig = { L: [1.2, -.3, 'point', 0, 'front'], R: [.18, .93, 'relax'] };
@@ -96,6 +96,6 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
   Z([14, 'geschlafen'], 'kreisel_t_tot', k => {
     tonne(k); A(k, 'mama', 'kueche', -90, { arms: H.HALTEN('R'), hold: { R: { p: 'e6_mamatasse' } } });
     drei(k, { matti: { look: [0, .3] }, du: { look: [0, 1], pitch: .4 } });
-    auto(k, 2, -9, 9, -1.35, .55); auto(k, 4, -9, 9, 1.25, 3.15); k.sfx('engine', .1, .3);
+    auto(k, 2, -9, 9, -1.35, .55); auto(k, 4, -7.4, -4.2, .3, 1.7); k.sfx('engine', .1, .3);
   }, { off: 1.55 });
 };
