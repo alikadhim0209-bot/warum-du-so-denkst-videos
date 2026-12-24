@@ -2,7 +2,7 @@
 // Weg: Laterne der Familie -> Bordstein -> Fahrbahn -> Laterne drueben (Strasse) -> links rum, vier Schritte, Gartentor (petersen b, Nacht) -> Stuhl.
 // Von "machst du die Augen wieder zu" bis "machst die Augen auf" sind DUs Augen in jedem Bild ZU (geh), die Arme haengen locker.
 module.exports = (S, T) => {
-  const { P, line, shape, poly, rr } = T, H = require('./_h')(S, T), D = require('./_d_teile').init(T), { A, HALTEN } = H;
+  const { P, line, shape, poly, rr } = T, H = require('./_h')(S, T), D = require('./_d_teile').init(T), PT = require('./_petersen').init(T), { A, HALTEN } = H;
   const N = { amb: [.86, .9, 1] }, ER = '#cfc4ee', HAENGT = { L: [.2, .94, 'relax'], R: [.2, .94, 'relax'] };
   // Fadenrest am Kragen: hier hing das Gloeckchen
   const faden = o => { const m = o.mid; return { ...o, mid: (c, i) => { if (m) m(c, i); const a = i.dreh * Math.PI / 180, s = Math.sin(a), z = Math.cos(a); if (z < .1) return; c.save(); c.translate(i.neck[0] + s * i.B.tw * .42, i.neck[1] + 40); for (const p of [[[0, 0], [-5, 12], [-2, 24]], [[1, 0], [8, 9], [13, 20]]]) { line(c, p, 7); line(c, p, 3, '#ff5d73'); } c.restore(); } }; };
@@ -57,7 +57,7 @@ module.exports = (S, T) => {
 
   // ================= Der Weg mit geschlossenen Augen =================
   // 15 "Du siehst fast nichts." Gesicht, Augen weit im Dunkeln
-  S(7, 'strasse_a', { fahrt: 'strasse_sn_dw6', off: -.15, amb: [.92, .95, 1], tint: '#b4bcea' }, k => { k.mood('pause'); k.weg([.1, .5, 'lin']); k.schaerfe(3, 5); du(k, [-4.2, 2.8], { zu: DR, emo: 'worried', look: [[0, -.6, 0], [.7, -.6, 0], [.85, .6, .1]] }); });
+  S(7, 'strasse_a', { fahrt: 'strasse_sn_dw6', off: -.15, amb: [1, 1, 1], tint: '#d6dcf8' }, k => { k.mood('pause'); k.weg([.1, .5, 'lin']); k.schaerfe(3, 5); du(k, [-4.2, 2.8], { zu: DR, emo: 'worried', look: [[0, -.6, 0], [.7, -.6, 0], [.85, .6, .1]] }); });
   // 16 "Aber deine Fuesse" neben der weissen Linie
   S([7, 'Aber'], 'strasse_a', { fahrt: 'strasse_sn_df2', off: -.12, ...N }, k => { k.weg(.5); du(k, [-4.9, 3.12, .14], { blick: -90 }); });
   // 17 "machst du die Augen wieder zu": nah, das Gesicht wird ruhig
@@ -83,7 +83,7 @@ module.exports = (S, T) => {
   // 26 Der Stuhl, umgekippt
   S(10, 'petersen_b', { fahrt: 'petersen_nqf2', off: -.12, ...N }, k => { k.weg([.2, 1, 'lin']); });
   // 27 Die zerbrochene Birne
-  S([10, 'Daneben'], 'petersen_b', { fahrt: 'petersen_nqf5', off: -.12, ...N }, k => { k.weg(.5); k.cam([[0, 960, 540, 1], [k.d, 960, 540, 1.06]]); });
+  S([10, 'Daneben'], 'petersen_b', { fahrt: 'petersen_nqf5', off: -.12, ...N }, k => { k.weg(.5); k.cam([[0, 960, 540, 1], [k.d, 960, 540, 1.06]]); PT.birne(k, { welt: [.5, -2.6], hoch: .02, kaputt: 1, gross: .55, licht: undefined }); });
   // 28 "Und daneben" DU sieht ihn
   S(11, 'petersen_b', { fahrt: 'petersen_nqf3', off: -.2, ...N }, k => { k.weg([.6, .8, 'lin']); k.schaerfe(3, 4); du(k, DA, { blick: 118, kopf: [[0, 0], [.15, 0], [.8, 42, 'io']], emo: [[0, 'neutral'], [.65, 'worried']], look: [[0, .1, .8], [.25, -.2, .6]] }); });
   // 29 Herr Petersen, Lage wie in 19 (D.KAKAO). Die Kamera kriecht nur, keine Musik
