@@ -153,7 +153,8 @@ module.exports = (S, H) => {
     const a = amTisch(k, { talk: k.t < 1.1 ? .35 + .35 * Math.sin(k.t * 17) : 0 }); hell(k, a, k.kf([[0, .1], [g, .1], [g + .4, .9, 'io']])); k.sfx('squeak', g, .4);
   });
   // DU am Tisch, Lampe voll im Gesicht, im Halbprofil (gleicher Ausschnitt in Zeile 8 und 16)
-  const lampengesicht = (k, o = {}) => { k.weg(0); k.cam([[0, 960, 540, 1], [k.d, 960, 540, 1.04, 'lin']]); const a = amTisch(k, o); hell(k, a, .75); lampe(k, { an: .35, welt: [1.9, .5, .75], s: .75 }); return a; };
+  const lampenlicht = (k, a, u = 1) => u > .01 && k.draw(c => { c.globalCompositeOperation = 'color-dodge'; const x = a.head[0] + a.r * .35, y = a.head[1], R = a.r * 1.35, g = c.createRadialGradient(x, y, a.r * .2, x, y, R); g.addColorStop(0, `rgba(${[118, 104, 96].map(v => Math.round(v * u))},1)`); g.addColorStop(.55, `rgba(${[74, 62, 52].map(v => Math.round(v * u))},1)`); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); });
+  const lampengesicht = (k, o = {}) => { k.weg(0); k.cam([[0, 960, 540, 1], [k.d, 960, 540, 1.04, 'lin']]); const a = amTisch(k, o); lampenlicht(k, a, 1); lampe(k, { an: .22, welt: [1.9, .5, .75], s: .75 }); return a; };
   // 17 RUECKBLICK Lampe in DUs Gesicht. Wie bei der Polizei
   S([8, 'Lampe'], 'kueche_a', { fahrt: 'kueche_e2k5', tint: RT, off: -.02 }, k => { lampengesicht(k, { emo: [[0, 'worried'], [.7, 'deadpan']] }); k.sfx('click', .02, .6); });
   // 18 RUECKBLICK Kinderzimmer (Kap. 02): DU dreht am Radiowecker, Irmi wartet, dass er hochschaut
