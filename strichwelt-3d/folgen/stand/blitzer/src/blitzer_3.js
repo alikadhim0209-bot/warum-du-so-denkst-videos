@@ -21,7 +21,7 @@ export const szenen = (plan) => {
   const an = (w, n) => plan.an(w, n), T8 = an('the police', 2) - 0.08 || 28, T8b = an('nine') - 0.08, T9 = an('your honor') - 0.06, T9b = an('watches') + 0.34, T10 = an("it's nine") - 0.06 || 33.33, T10b = an('so they let') - 0.06, T11 = an("he's home") - 0.08;
   return [
     { id: 'gericht', ab: an('drag') - 0.42, rein: { art: 'blende', dauer: 0.26 }, bau(R, plan, S) {
-      const o = gericht(R, { karte: { name: 'DALE', n: 9 } }), P = o.punkte, W = o.gruppe, cam = new Kamera(), SH = 0.42;
+      const o = gericht(R, { karte: { name: 'TONI', n: 9 } }), P = o.punkte, W = o.gruppe, cam = new Kamera(), SH = 0.42;
       W.traverse((m) => { if (Math.abs(m.position.x - 0.35) < 1e-3 && Math.abs(m.position.z - 1.62) < 1e-3) m.visible = false; }); // Angeklagtenstuhl stuende im Weg der Kamera
       const f = COPS.map((l, i) => { const q = new Figur(LOOKS[l], { licht: 'innen', schatten: false, bodenschatten: false }), e = P.polizisten[0], hinten = i < 5; q.hinten = hinten; q.g.position.set(e.p[0] + (hinten ? -0.08 : 0.34), hinten ? 0.62 : e.p[1] - SH, hinten ? -0.2 + i * 0.64 : 0.12 + (i - 5) * 0.64); W.add(q.g); return q; });
       const c1 = new Figur(LOOKS.polizist3, { licht: 'innen' }), c2 = new Figur(LOOKS.polizist6, { licht: 'innen' }), d = new Figur(DALEB, { licht: 'innen' }), dz = new Figur(DALEB, { licht: 'innen', schatten: false, bodenschatten: false }), ri = new Figur(LOOKS.richterin, { licht: 'innen', schatten: false, bodenschatten: false }); W.add(c1.g, c2.g, d.g, dz.g, ri.g); dz.g.position.set(P.zeuge[0], P.zeuge[1] - SH, P.zeuge[2]);
