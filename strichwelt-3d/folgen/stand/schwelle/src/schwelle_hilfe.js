@@ -6,6 +6,7 @@ import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, Ding as Zeichnung, LOOKS, variante, SCHRITT } from './figur.js';
 import { imWagen, bewegung } from './helfer.js';
 import { briefkasten, zwerg, tafel, birnenschild, Ding, Bau, tusche } from './orte_aussen.js';
+import { schildmast } from './aussen_basis.js';
 export { imWagen, bewegung, Figur, Zeichnung, LOOKS, variante, SCHRITT, briefkasten, zwerg, tafel, Ding, Bau, tusche, klemm, weich, zitter, stoss, THREE };
 export const V = THREE.Vector3;
 // linearer Anteil a..b
@@ -33,18 +34,36 @@ export function limo(o, look, li, extra = {}) {
   const f = look ? imWagen(a, look, 'fahrer', { licht: li }) : null, r = { a, f, g: a.g };
   if (extra.kasten) { const k = briefkasten(o.W, { c: 0xf6f6f2, nummer: 24 }).kasten; k.position.set(2.42, 0.52, -0.18); k.rotation.set(0.25, 0.9, 0.35); k.scale.setScalar(1.15); a.k.add(k); r.kasten = k; }
   if (extra.zwerg) { const k = zwerg(o.W); k.position.set(2.44, 0.42, 0.12); k.rotation.set(0.3, 1.5, 0.22); k.scale.setScalar(1.25); a.k.add(k); r.zwerg = k; }
-  if (extra.orgel) { r.orgel = orgel(); a.k.add(r.orgel.g); }
+  if (extra.orgel) pfeifen(r);
   return r;
 }
+// Orgelpfeifen an einen fertigen Wagen bauen; die beiden kleinen Endrohre des Baukastens verschwinden dafuer (der Topf ist ja ab)
+export function pfeifen(L, hell) {
+  L.orgel = orgel(hell); L.a.k.traverse((m) => { if (!m.isMesh || m === L.a.kennzeichen) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; if (b.max.x < -1.9 && b.max.x - b.min.x < 0.2 && b.max.y - b.min.y < 0.08 && b.max.z - b.min.z < 0.08 && b.max.y < 0.4 && Math.abs(Math.abs(b.min.z + b.max.z) / 2 - 0.45) < 0.03) m.visible = false; });
+  L.a.k.add(L.orgel.g); return L.orgel;
+}
 // Auspuff aus Orgelpfeifen am Heck: stelle(u) 0..1 je Pfeife herausgefahren (oder u = Funktion der Pfeifennummer), dampf = glueht
-export function orgel() {
+export function orgel(hell = 0) {
   const g = new THREE.Group(), P = [], blech = mat(0xe9d9a8, { roughness: 0.25, metalness: 0.55, envMapIntensity: 1.5 }), dunkel = mat(0x17131c), L = [0.95, 1.25, 1.55, 1.25, 0.95];
   L.forEach((l, i) => {
     const r = 0.085, k = new THREE.Group(), z = (i - 2) * 0.27, id = newId();
-    k.add(mesh(new THREE.CylinderGeometry(r, r, l, 22, 1, true).translate(0, l / 2, 0), new THREE.MeshStandardMaterial({ color: 0xf0dfae, roughness: 0.25, metalness: 0.5, envMapIntensity: 1.5, side: THREE.DoubleSide }), { oid: id }), mesh(new THREE.CylinderGeometry(r * 0.96, r * 0.96, 0.02, 22), dunkel, { p: [0, l - 0.05, 0] }), mesh(new THREE.TorusGeometry(r, 0.014, 8, 24).rotateX(Math.PI / 2), blech, { p: [0, l, 0], oid: id }), mesh(new THREE.BoxGeometry(0.05, 0.13, 0.1), dunkel, { p: [-r * 0.82, 0.32, 0] }), mesh(new THREE.TorusGeometry(r * 1.02, 0.012, 8, 24).rotateX(Math.PI / 2), blech, { p: [0, 0.2, 0], oid: id }));
+    k.add(mesh(new THREE.CylinderGeometry(r, r, l, 22, 1, true).translate(0, l / 2, 0), new THREE.MeshStandardMaterial({ color: 0xf0dfae, emissive: 0xf0c884, emissiveIntensity: hell, roughness: 0.25, metalness: 0.5, envMapIntensity: 1.5, side: THREE.DoubleSide }), { oid: id }), mesh(new THREE.CylinderGeometry(r * 0.96, r * 0.96, 0.02, 22), dunkel, { p: [0, l - 0.05, 0] }), mesh(new THREE.TorusGeometry(r, 0.014, 8, 24).rotateX(Math.PI / 2), blech, { p: [0, l, 0], oid: id }), mesh(new THREE.BoxGeometry(0.05, 0.13, 0.1), dunkel, { p: [-r * 0.82, 0.32, 0] }), mesh(new THREE.TorusGeometry(r * 1.02, 0.012, 8, 24).rotateX(Math.PI / 2), blech, { p: [0, 0.2, 0], oid: id }));
     k.position.set(-2.32, 0.34, z); k.rotation.z = 0.95; k.userData.l = l; g.add(k); P.push(k);
   });
   return { g, P, stelle(u, puls = 0) { P.forEach((k, i) => { const w = feder(klemm(typeof u === 'function' ? u(i) : u * 1.7 - i * 0.14)); k.visible = w > 0.01; k.scale.set(1 + 0.12 * puls, Math.max(0.01, w) * (1 + 0.1 * puls), 1 + 0.12 * puls); }); }, muendung(i, v = new V()) { P[i].updateWorldMatrix(true, false); return P[i].localToWorld(v.set(0, P[i].userData.l, 0)); } };
+}
+
+// Verwischte Felgen fuer schnelle Fahrt: Drehscheibe mit fuenf weichen Speichenschatten, dreht mit dem Rad. zeige(0..1) = Deckung.
+// Dazu die Raeder langsamer drehen als gefahren (rund 25-30 Grad je Bild), sonst stehen fuenf Speichen im Bildtakt scheinbar still
+export function radwisch(a, hell = 1) {
+  const t = canvasTex(256, 256, (c) => {
+    const M = 128, R = 126; c.fillStyle = 'rgba(17,19,28,.86)'; c.beginPath(); c.arc(M, M, R, 0, 7); c.fill();
+    for (let i = 0; i < 360; i += 2) { const w = (i * Math.PI) / 180, n = (Math.PI * 2) / 5, d = Math.abs(((((w + Math.PI / 2) % n) + n * 1.5) % n) - n / 2), k = Math.exp(-((d / 0.27) ** 2)), g = c.createRadialGradient(M, M, 14, M, M, R); g.addColorStop(0, `rgba(120,138,172,${0.5 * k + 0.12})`); g.addColorStop(0.75, `rgba(132,152,190,${0.42 * k + 0.05})`); g.addColorStop(1, `rgba(150,172,212,${0.3 * k + 0.05})`); c.fillStyle = g; c.beginPath(); c.moveTo(M, M); c.arc(M, M, R, w, w + 0.0365); c.closePath(); c.fill(); }
+    for (const [r, b, al] of [[121, 5, 0.75], [98, 2, 0.16], [74, 3, 0.14], [50, 2, 0.18]]) { c.strokeStyle = `rgba(196,214,244,${al})`; c.lineWidth = b; c.beginPath(); c.arc(M, M, r, 0, 7); c.stroke(); }
+    c.fillStyle = '#1b1d28'; c.beginPath(); c.arc(M, M, 25, 0, 7); c.fill(); c.strokeStyle = 'rgba(196,214,244,.7)'; c.lineWidth = 3; c.beginPath(); c.arc(M, M, 17, 0, 7); c.stroke();
+  }), m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); m.color.setScalar(hell);
+  const S = a.raeder.map((w) => { const r = w.w.userData.r, d = new THREE.Mesh(new THREE.CircleGeometry(r * 0.665, 40), m); d.position.z = w.w.userData.b * 0.5 + 0.012; d.userData.kind = 'noink'; w.w.add(d); return d; });
+  return { zeige(u) { m.opacity = u; S.forEach((d) => (d.visible = u > 0.01)); } };
 }
 
 // ---------- Bildfeste Tafel vor der Kamera (Wischer, Schwarz, Papier) ----------
@@ -75,9 +94,16 @@ export function strom(o, u) {
 }
 export { redet, IchHaende } from './figur.js';
 
+// Erste Zeile der Tempolimit-Schilder: im Deutschen getrennt, also mit Bindestrich (TEMPO-/LIMIT)
+export const tempo = () => (globalThis.uebersetzt?.('SPEED') === 'TEMPO' ? 'TEMPO-' : 'SPEED');
+export function kleinschild(W, zahl = '20') { const T = tafel(0.62, 0.78, [[tempo(), 0.7], ['LIMIT', 0.7], [String(zahl), 1.6]], { rand: '#15161c', grund: '#fcfcf8', radius: 0.05 }); T.position.set(0, 2.05, 0.012); return schildmast(W, 2.5, T, { r: 0.032 }); }
+// Hecke des Baukastens an einer Stelle wegnehmen (alle Hecken sind ein Netz): Ecken im Kasten x0..x1, z0..z1 fallen in einem Punkt zusammen
+export function ohneHecke(o, x0, x1, z0, z1) {
+  o.scene.traverse((m) => { if (!m.isMesh || m.material !== o.W.hecke) return; const P = m.geometry.attributes.position; m.updateWorldMatrix(true, false); const v = new V(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); if (v.x > x0 && v.x < x1 && v.z > z0 && v.z < z1) P.setXYZ(i, 0, -3, 0); } P.needsUpdate = true; });
+}
 // Riesenschild mit Gluehbirnen, die Zahl bleibt mit Luft im Rahmen (das Blatt des Baukastens wird ersetzt)
 export function riesenschild(W, zahl = '20', b = 6.4, h = 8.2, fuss = 1.6) {
-  const g = birnenschild(W, zahl, b, h, fuss), dreh = g.children[0], alt = dreh.children.find((k) => Math.abs(k.position.z + 0.02) < 1e-4 && k.position.y > 1), T = tafel(b - 0.3, h - 0.3, (c, w, H) => { c.fillStyle = '#fbfbf6'; c.fillRect(0, 0, w, H); c.strokeStyle = '#15161c'; c.lineWidth = w * 0.022; c.beginPath(); c.roundRect(w * 0.035, w * 0.035, w * 0.93, H - w * 0.07, w * 0.05); c.stroke(); c.fillStyle = '#15161c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; for (const [s, gr, br, y] of [['SPEED', 0.17, 0.72, 0.17], ['LIMIT', 0.17, 0.62, 0.3], [zahl, 0.7, 0.72, 0.85]]) { c.font = `900 ${w * gr}px "Libre Franklin"`; const m = c.measureText(s).width; if (m > br * w) c.font = `900 ${(w * gr * br * w) / m}px "Libre Franklin"`; c.fillText(s, w / 2, H * y); } }, { px: 150, radius: 0 });
+  const g = birnenschild(W, zahl, b, h, fuss), dreh = g.children[0], alt = dreh.children.find((k) => Math.abs(k.position.z + 0.02) < 1e-4 && k.position.y > 1), T = tafel(b - 0.3, h - 0.3, (c, w, H) => { c.fillStyle = '#fbfbf6'; c.fillRect(0, 0, w, H); c.strokeStyle = '#15161c'; c.lineWidth = w * 0.022; c.beginPath(); c.roundRect(w * 0.035, w * 0.035, w * 0.93, H - w * 0.07, w * 0.05); c.stroke(); c.fillStyle = '#15161c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; for (const [s, gr, br, y] of [[tempo(), 0.17, 0.76, 0.17], ['LIMIT', 0.17, 0.62, 0.3], [zahl, 0.7, 0.72, 0.85]]) { c.font = `900 ${w * gr}px "Libre Franklin"`; const m = c.measureText(s).width; if (m > br * w) c.font = `900 ${(w * gr * br * w) / m}px "Libre Franklin"`; c.fillText(s, w / 2, H * y); } }, { px: 150, radius: 0 });
   if (alt) dreh.remove(alt); T.position.set(0, fuss + h / 2, -0.02); dreh.add(T); return g;
 }
 
