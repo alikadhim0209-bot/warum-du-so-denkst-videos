@@ -5,21 +5,28 @@ function flaeche(eltern,mat,nu,nv,uvS=1){const n=(nu+1)*(nv+1),g=new T.BufferGeo
   const m=new T.Mesh(g,mat);m.frustumCulled=false;m.receiveShadow=true;eltern.add(m);m.setze=(f,uy=0)=>{let k=0;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++,k++){const p=f(i/nu,j/nv);P[k*3]=p[0];P[k*3+1]=p[1];P[k*3+2]=p[2]||0;U[k*2]=p[0]*uvS;U[k*2+1]=(p[1]-uy)*uvS}g.attributes.position.needsUpdate=g.attributes.uv.needsUpdate=true;g.computeVertexNormals()};return m}
 // Polylinie nach v 0..1 abtasten (weich)
 const kurve=(pts)=>{const c=new T.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],0)),false,'centripetal');return v=>c.getPoint(clamp(v))};
-const texMark=()=>malTex('k7mark',512,512,(c,w,h)=>{c.fillStyle='#e9b98c';c.fillRect(0,0,w,h);for(let i=0;i<1100;i++){const x=zufall(i,1)*w,y=zufall(i,2)*h,r=4+zufall(i,3)*11;for(const ox of [0,w,-w])for(const oy of [0,h,-h]){c.fillStyle=i%3?`rgba(176,74,52,${.25+zufall(i,4)*.35})`:'rgba(255,226,186,.6)';c.beginPath();c.ellipse(x+ox,y+oy,r*.62,r,zufall(i,5)*3,0,7);c.fill()}}});
-const texFett=()=>malTex('k7fett',512,512,(c,w,h)=>{c.fillStyle='#e58a72';c.fillRect(0,0,w,h);for(let i=0;i<420;i++){const x=zufall(i,1)*w,y=zufall(i,2)*h,r=15+zufall(i,3)*17;for(const ox of [0,w,-w])for(const oy of [0,h,-h]){const q=c.createRadialGradient(x+ox-r*.25,y+oy-r*.3,1,x+ox,y+oy,r);q.addColorStop(0,'#ffdba0');q.addColorStop(.8,'#f6b578');q.addColorStop(1,'rgba(222,124,92,.9)');c.fillStyle=q;c.beginPath();c.arc(x+ox,y+oy,r,0,7);c.fill()}}});
+// Schwammknochen: helles Balkenwerk, dazwischen dunkles Mark (Abstand zum nächsten Zellkern)
+const zellen=(key,n,w,mal)=>malTex(key,w,w,(c)=>{const im=c.createImageData(w,w),P=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++)P.push([(i+.5+(zufall(i+j*n,1)-.5)*.95)/n*w,(j+.5+(zufall(i+j*n,2)-.5)*.95)/n*w,zufall(i+j*n,3)]);
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++){const ci=Math.floor(x/w*n),cj=Math.floor(y/w*n);let a=1e9,b=1e9,q=0;for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const I=((ci+di)%n+n)%n,J=((cj+dj)%n+n)%n,p=P[I+J*n];let dx=Math.abs(p[0]-x),dy=Math.abs(p[1]-y);if(dx>w/2)dx=w-dx;if(dy>w/2)dy=w-dy;const d=Math.hypot(dx,dy);if(d<a){b=a;a=d;q=p[2]}else if(d<b)b=d}
+    const r=mal((b-a)/(w/n),q,a/(w/n),x,y);im.data.set([r[0],r[1],r[2],255],(x+y*w)*4)}c.putImageData(im,0,0)});
+const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u),R3=(x,y,k,s)=>rausch(x*k,y*k,s);
+const markFn=hoehe=>(rand,q,kern,x,y)=>{const dicke=.13+.07*q,u=stufe(dicke,dicke+.16,rand);if(hoehe){const v=230-170*u;return[v,v,v]}const balken=mix([232,212,178],[214,188,150],q),mark=mix([134,42,34],[176,84,58],.35*q+.45*clamp(1-kern*1.4));return mix(balken,mark,u)};
+const texMark=()=>zellen('k7mark2',26,640,markFn(false)),texMarkH=()=>zellen('k7mark2h',26,640,markFn(true));
+const fettFn=hoehe=>(rand,q,kern)=>{const u=stufe(.02,.16,rand);if(hoehe){const v=60+150*u*(1-.35*kern*kern);return[v,v,v]}return mix([206,132,104],mix([240,214,160],[232,196,138],q),u*(1-.10*kern))};
+const texFett=()=>zellen('k7fett2',17,640,fettFn(false)),texFettH=()=>zellen('k7fett2h',17,640,fettFn(true));
 const M=(farbe,x={})=>new T.MeshPhysicalMaterial({color:farbe,roughness:.5,clearcoat:.35,clearcoatRoughness:.3,side:T.DoubleSide,...x});
 export const blaseMat=(farbe='#ffffff')=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{f:{value:new T.Color(farbe)},k:{value:1}},vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*(\n#ifdef USE_INSTANCING\ninstanceMatrix*\n#endif\nvec4(position,1.));v=normalize(-p.xyz);n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 f;uniform float k;varying vec3 n,v;void main(){vec3 N=normalize(n);float r=pow(1.-abs(dot(N,normalize(v))),1.7);float s=smoothstep(.93,.97,dot(N,normalize(vec3(-.45,.6,.72))))+.5*smoothstep(.95,.98,dot(N,normalize(vec3(.5,-.55,.7))));gl_FragColor=vec4(mix(f*.93,vec3(1.),clamp(r+s,0.,1.)),clamp(.30+.75*r+s,0.,1.)*k);\n#include <colorspace_fragment>\n}'});
 export class Gelenk extends T.Group{
   constructor({arthrose=0}={}){super();this.a=arthrose;const A=arthrose;
-    this.fett=[-1,1].map(()=>flaeche(this,M('#ffffff',{map:texFett(),bumpMap:texFett(),bumpScale:1.5}),4,90,.55));
-    this.haut=[-1,1].map(()=>flaeche(this,M('#e39a78'),2,120));this.ober=[-1,1].map(()=>flaeche(this,M('#f2b797'),2,120));
+    this.fett=[-1,1].map(()=>flaeche(this,M('#ffffff',{map:texFett(),bumpMap:texFettH(),bumpScale:3,roughness:.32,clearcoat:.6}),4,90,.55));
+    this.haut=[-1,1].map(()=>flaeche(this,M('#c98672'),2,120));this.ober=[-1,1].map(()=>flaeche(this,M('#d9ab92'),2,120));
     this.sehne=[-1,1].map(()=>flaeche(this,M('#f6ead6',{roughness:.35,clearcoat:.7}),6,70));
-    this.aussen=flaeche(this,M('#e8a27c',{clearcoat:.12}),48,130);
-    this.ruecken=flaeche(this,M(A?'#c14a44':'#5fa9cf',{roughness:.35}),32,40);
-    this.kap=[-1,1].map(()=>flaeche(this,M(A?'#e0453c':'#d9655c',{roughness:.35,clearcoat:.8}),6,40));
-    this.fluid=flaeche(this,new T.MeshPhysicalMaterial({color:A?'#d9b45a':'#37b9ff',emissive:A?'#8a5a10':'#0a7fd6',emissiveIntensity:.4,roughness:.3,clearcoat:1,transparent:true,opacity:.66,side:T.DoubleSide,depthWrite:false}),24,40);this.fluid.renderOrder=2;
-    const kn=()=>flaeche(this,M('#f7ead0',{roughness:.45}),16,110),mk=()=>flaeche(this,M('#ffffff',{map:texMark(),bumpMap:texMark(),bumpScale:2.5,roughness:.7}),16,100,.8);
-    this.ku=kn();this.ko=kn();this.mu=mk();this.mo=mk();const cm=()=>flaeche(this,M(A?'#d8c79a':'#dff4fb',{roughness:.2,clearcoat:1,emissive:A?'#000':'#3d7f96',emissiveIntensity:.18}),40,6);this.cu=cm();this.co=cm();
+    this.aussen=flaeche(this,M('#d2a086',{clearcoat:.1}),48,130);
+    this.ruecken=flaeche(this,M(A?'#9c3f38':'#a8646a',{roughness:.35}),32,40);
+    this.kap=[-1,1].map(()=>flaeche(this,M(A?'#c23a30':'#b9645c',{roughness:.28,clearcoat:1}),6,40));
+    this.fluid=flaeche(this,new T.MeshPhysicalMaterial({color:A?'#d9b45a':'#7cc7d8',emissive:A?'#6a4a18':'#1d6f8c',emissiveIntensity:.3,roughness:.3,clearcoat:1,transparent:true,opacity:.66,side:T.DoubleSide,depthWrite:false}),24,40);this.fluid.renderOrder=2;
+    const kn=()=>flaeche(this,M('#e6d8b8',{roughness:.38,clearcoat:.5}),16,110),mk=()=>flaeche(this,M('#ffffff',{map:texMark(),bumpMap:texMarkH(),bumpScale:4,roughness:.42,clearcoat:.45}),16,100,.8);
+    this.ku=kn();this.ko=kn();this.mu=mk();this.mo=mk();const cm=()=>flaeche(this,M(A?'#c9b487':'#dfe9ea',{roughness:.2,clearcoat:1,emissive:A?'#000':'#3d7f96',emissiveIntensity:.18}),40,6);this.cu=cm();this.co=cm();
     this.cur=flaeche(this,M(A?'#d8c79a':'#cfeaf4',{roughness:.2,clearcoat:1}),24,24);this.cor=flaeche(this,M(A?'#d8c79a':'#cfeaf4',{roughness:.2,clearcoat:1}),24,24);
     const bm=this.bm=blaseMat('#d8f3ff');this.blase=new T.Mesh(new T.SphereGeometry(1,48,32),bm);this.blase.renderOrder=5;this.add(this.blase);
     this.klein=new T.InstancedMesh(new T.SphereGeometry(1,20,14),blaseMat('#d8f3ff'),46);this.klein.frustumCulled=false;this.klein.renderOrder=6;this.add(this.klein);this.gef=[['#d8322c',.026,.86,1.7],['#3f6fc9',.030,.80,4.1],['#ffd95a',.020,.915,.4]].map(([f,r,x,ph])=>{const m=flaeche(this,M(f,{roughness:.3,clearcoat:.8}),10,120);m.userData={r,x,ph};return m});this.asz=Array.from({length:9},(_,i)=>{const m=flaeche(this,M(i%3===1?'#3f6fc9':'#d8322c',{roughness:.3,clearcoat:.8}),6,16);return m});
