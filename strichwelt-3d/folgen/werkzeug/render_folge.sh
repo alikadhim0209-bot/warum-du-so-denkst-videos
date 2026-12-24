@@ -14,5 +14,5 @@ paket() { v=$1; b=$((v+P)); [ $b -gt $N ] && b=$N; for versuch in 1 2 3; do f=$v
 export -f paket; T0=$SECONDS; seq 0 $P $((N-1)) | xargs -P 4 -I{} bash -c 'paket {}'
 da=$(ls $A/bilder/f_*.jpg | wc -l); echo "$K $ART: $da von $N Bildern in $((SECONDS-T0)) s"; grep ERR $A/protokoll.txt | head -5; [ $da -ge $N ] || { echo UNVOLLSTAENDIG; exit 1; }
 python3 $Z/werkzeug/film_pruefen.py $A/bilder | tee $Z/filme/${K}_$ART.pruefung.txt
-Q=17; S=""; [ $ART = vorschau ] && { Q=21; S=_vorschau; }
-ffmpeg -v error -y -framerate 30 -i $A/bilder/f_%05d.jpg -i $Z/stand/$K/$K.mix.m4a -map 0:v -map 1:a -frames:v $N -c:v libx264 -preset medium -crf $Q -maxrate 11M -bufsize 22M -pix_fmt yuv420p -c:a copy -movflags +faststart $Z/filme/$K$S.mp4 && ffprobe -v error -show_entries format=duration,size:stream=width,height,nb_frames -of csv=p=0 $Z/filme/$K$S.mp4 && echo FERTIG
+Q=17; S=""; MR=10; [ $ART = vorschau ] && { Q=23; S=_vorschau; MR=5; }
+ffmpeg -v error -y -framerate 30 -i $A/bilder/f_%05d.jpg -i $Z/stand/$K/$K.mix.m4a -map 0:v -map 1:a -frames:v $N -c:v libx264 -preset medium -crf $Q -maxrate ${MR}M -bufsize $((MR*2))M -pix_fmt yuv420p -c:a copy -movflags +faststart $Z/filme/$K$S.mp4 && ffprobe -v error -show_entries format=duration,size:stream=width,height,nb_frames -of csv=p=0 $Z/filme/$K$S.mp4 && echo FERTIG
