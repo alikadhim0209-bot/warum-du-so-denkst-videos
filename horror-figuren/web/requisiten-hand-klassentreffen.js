@@ -1,4 +1,4 @@
-// Requisiten fuer „Klassentreffen“. Je Gegenstand eine Funktion, die eine THREE.Group liefert. 1 Einheit = 1 Meter.
+// Handrequisiten fuer „Klassentreffen“ (alles, was angefasst wird oder gross im Bild ist; Moebel stehen in requisiten-klassentreffen.js). Je Gegenstand eine Funktion, die eine THREE.Group liefert. 1 Einheit = 1 Meter.
 // Ursprung = Greifpunkt (wo die Hand zufasst); Masse, Achsen und bewegliche Teile stehen ueber jeder Funktion.
 // Oberflaechen spiegeln einen gemalten Kerzenraum. raumlicht(k) regelt die Spiegelung fuer alles: Aula ~1, Flur ~.6, Keller ~.35, Morgen ~1.4.
 import * as THREE from 'three';
