@@ -96,3 +96,14 @@ Gleicher Ursprung und gleiches Treppenhaus wie `treppenhaus` (Stockwerke 0 bis 9
 - **Punkte:** `haustuer`, `vorTuer`, `weg`, `faellt`, `strasse`, `polizist`, `wagen`, `fahrertuer`, `klingel`, `gehwegLinks`, `gehwegRechts`.
 - **Kameras:** `totale`, `haustuer`, `vonTuer` (aus der Haustür auf den Wagen), `wagen`, `hinauf` (Fassade hoch), `schnee` (flach über dem Boden), `oben` (steigende Schlusskamera), `gehweg`, `ruecken`.
 - Rechenzeit: 1,3 bis 1,6 s ohne Figuren, mit zwei Figuren nah am Wagen rund 2,1 s je Bild bei 1080 × 1920. Der Ort braucht `auto-mama.js` und `cc0/flaechen/` (liegen beide auf diesem Zweig, unverändert übernommen).
+
+## 8. `krankenhaus`: Krankenhauszimmer im vierten Stock
+Ursprung = Boden unter der Fenstermitte, Zimmer nach −z: x −2,3 bis 2,3, z −5,0 bis −0,3, Höhe 2,7. In Weltmaße: + (−4 / 11,2 / 0). Der Blick hinaus ist also derselbe wie aus dem Wohnzimmer, nur im vierten Stock: das helle Fenster drüben liegt bei (1,6 / 1,55 / 30) auf Augenhöhe. Der Mann gegenüber steht auf (0,7 bis 2,5 / 0 / 31,0 bis 31,3), genau deine Plätze aus `hof4` + 4 in x.
+
+- **Bett:** Kopf an der Wand x = −2,3, Mitte (−1,18 / −2,45), Fußende bei x = −0,13. Liegefläche 0,60 hoch, Kopf auf dem Kissen bei `kopf` (−1,88 / 0,74 / −2,45), Hüfte bei x −1,2, Füße bei x −0,3. Gitter an beiden Seiten, vorn oben. Die Bettdecke hat schon die Form eines Körpers von der Brust (x −1,6) bis zu den Füßen: es genügt, Kopf, Schultern und Arme der Mutter zu zeigen.
+- **Tür:** Rückwand z = −5,0, Mitte x = 1,25 (1,1 breit), Band links, geht ins Zimmer auf; Drahtglasscheibe, dahinter heller Flur mit Stühlen. Polizist auf `polizist` (1,15 / −5,95), durch die Scheibe zu sehen.
+- **Uhr:** Wand x = 2,3 bei z −2,45, 2,02 hoch, steht auf 5:12. **Stuhl:** (0,42 / −1,62). **Heizkörper** unter dem Fenster bis z −0,45.
+- **Schalter:** `decke(k)` 0 flach, 1 jemand liegt darunter; atmet mit `zeit(t)`. `puls(schläge)` Takt am Monitor (sonst 58), `lese(k)` warme Leselampe, `raumlicht(k)` Deckenlicht (sonst aus), `flurlicht(k)`, `tuer(k)`, `vorhang(l, r)` 0 offen, `fenster(l, r)`, `lichtB.setze(licht, vorhang)` das Fenster gegenüber.
+- **Punkte:** `kopf`, `liegeHuefte`, `liegeFuss`, `amBett`, `stuhl` (Sitzhöhe), `amFenster`, `tuer`, `polizist`, `uhr`, `fensterMitte`, `hellesFenster`, `taeterB`.
+- **Kameras:** `totale` (von der Tür), `bett`, `gesicht`, `uhr`, `monitor`, `fenster` (ein helles Fenster drüben), `hinaus`, `fensterNah` (Tele auf das helle Fenster), `tuer`, `flur` (dazu `tuer(.9)`), `vonOben`.
+- Rechenzeit: 1,4 bis 1,7 s je Bild bei 1080 × 1920.
