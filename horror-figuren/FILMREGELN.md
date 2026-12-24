@@ -16,6 +16,22 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - **Gegenstände sind fest (Nutzer, 24.12.).** Eine Hand geht nie durch einen Gegenstand, sie greift richtig hinein oder herum: Daumen auf der einen, Finger auf der anderen Seite, sichtbarer Kontakt, nichts schwebt. Das gilt für alles: Lenkrad, Stift, Geldschein, Papier, Türklinke, Gurt, Tasse, Werkzeug, Lampe, Hörer, Handy. Ebenso gehen Hände, Arme und Beine nicht durch die andere Hand, den Körper, Kleidung, Tisch, Stuhl oder Wand; Füße stehen auf dem Boden, Sitzende sitzen auf der Fläche.
 - **Physik prüfen, bevor gerendert und bevor abgegeben wird:** jede Stelle, an der etwas berührt, gehalten, bewegt oder losgelassen wird, einzeln vergrößert ansehen (Anfang, Mitte, Ende der Berührung). Was fällt, liegt oder aufgeht, bewegt sich glaubhaft.
 
+## Umgebung und Requisiten: hochwertig wie im echten Leben (Nutzer, 24.12.)
+Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen und außen, Gebäude, Straßen, Möbel, Räume. **Kein Gegenstand aus nackten Kästen, Kugeln und Zylindern.** Die Figuren behalten ihren gezeichneten Stil; die Umgebung wird so detailliert und echt, dass sie daneben nicht billig wirkt.
+
+- **Vorbild ist immer der echte Gegenstand.** Vor dem Bauen aufschreiben, aus welchen Teilen er in Wirklichkeit besteht und wie groß er ist (in cm), dann genau diese Teile bauen. Kanten sind abgerundet oder gefast, Fugen, Spalten, Schrauben, Griffe und Dichtungen sind da.
+- **Oberflächen unterscheiden sich:** Lack, Glas, Chrom, Gummi, Stoff, Leder, Holz, Putz, Beton, Papier. Eigene Textur, eigener Glanz, passende Spiegelung. Große Flächen nie einfarbig: Maserung, Nähte, leichte Flecken, Kratzer, Staub, Abnutzung an den Griffstellen.
+- **Handy:** flaches Gehäuse mit runden Ecken und Metallrahmen, Seitentasten, Kamera-Insel mit Linsen, dünner Displayrand, Glasreflex, glaubhafte Oberfläche mit Uhrzeit, Netz und Akku; das Display beleuchtet Finger und Gesicht.
+- **Radio, Funkgerät, Kassettenrekorder, Telefon:** Lautsprechergitter, Skala, geriffelte Drehknöpfe, beschriftete Tasten mit Hub, Leuchtanzeige, Kabel mit Stecker, Gehäusefugen.
+- **Auto außen:** glaubhafte Karosserieform mit gewölbten Flächen, Radkästen, Türfugen, Griffe, Spiegel, Scheibenrahmen und Dichtungen, Kühlergrill, Stoßfänger, Scheinwerfer mit Reflektor und Glas, Rückleuchten, Felgen, Reifenprofil, Wischer, Kennzeichen; Lack spiegelt die Straßenlaternen, bei Regen Tropfen und nasser Glanz.
+- **Auto innen:** Armaturenbrett mit Tacho, Lüftungsdüsen, Mittelkonsole, Schalthebel, Lenkrad mit Speichen und Hebeln, Pedale, Türverkleidung mit Griff und Fensterheber, Sitze mit Polstern, Nähten und Kopfstützen, Gurte an der Säule, Himmel, Innenspiegel; draußen zieht die Umgebung glaubhaft vorbei.
+- **Gebäude und Straße:** Fenster mit Rahmen, Laibung, Sims und Vorhang oder Licht dahinter, Türen mit Klingeln und Hausnummer, Regenrinne, Sockel, Putz oder Ziegel, Dach; Bordstein, Gullydeckel, Schilder, Laternen, Pfützen mit Spiegelung. Nichts endet sichtbar im Leeren.
+- **Innenräume:** Fußleisten, Steckdosen, Lichtschalter, Türzargen, Heizung, Lampen, Bilder und kleine Alltagsdinge, die zeigen, dass dort jemand lebt oder arbeitet.
+- **Licht hat eine sichtbare Quelle**, wirft weiche Schatten, und wo Dinge aufeinanderstehen, wird es dunkler. Vordergrund, Mitte und Hintergrund sind klar getrennt.
+- **Aufwand dorthin, wo die Kamera ist:** Was groß im Bild ist oder angefasst wird, bekommt die meisten Einzelheiten. Entferntes darf einfacher sein, aber nie leer.
+- Keine echten Marken und Logos, keine kopierten Produktdesigns. Fremde 3D-Modelle oder Texturen nur mit freier Lizenz (CC0), Quelle notieren.
+- **Prüfen:** jeden Hauptgegenstand und jeden Ort einzeln groß und bei Filmlicht ansehen, bevor gerendert wird. Frage: „Erkennt man ihn sofort, und sieht er aus wie im echten Leben?“ Sonst nachbessern. Gute Stücke so ablegen (`web/requisiten-<film>.js`), dass andere Filme sie wieder nutzen können.
+
 ## Figuren
 - Jede Figur ist einzigartig: Gesicht, Alter, Haare, Körperbau, Kleidung. Gut und Böse sind sofort zu unterscheiden.
 - Mimik passt zu jedem Satz und wechselt innerhalb des Satzes. Augen beim Sprechen offen. Tränen klar als Tränen erkennbar (nicht wie Schminke), sie verschwinden nicht plötzlich.
