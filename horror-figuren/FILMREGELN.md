@@ -118,3 +118,10 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - **Hände auf dem Boden:** flach, alle Finger sichtbar. Regenringe nur auf der Straße, nie auf Händen.
 - **Handy-Bilder:** Untertitel verdeckt weder die wichtige Nachricht noch Tasten.
 - **Junge Gesichter:** Figuren unter etwa 35 immer mit `striche_gesicht(jung=1, ...)` bauen. Sonst zeichnen Lächeln, Angst und Sorge tiefe Falten, und eine Frau von 25 sieht aus wie 55.
+
+## Lippen genau auf der Stimme (Pflicht, Wunsch des Nutzers: „1 zu 1, als ob das eins wäre“)
+- Jeder Laut wird in der fertigen Stimmspur **gemessen**, nie geschätzt: einmal `bash film/laute-einrichten.sh`, dann nach jedem `plan.py` (oder eigenem Zeitplan mit `zeilen` und `spur_<sprecher>.wav`) `python3 film/laute.py <build>`. Ändert sich der Ton (Tempo, Schnitt, neue Stimme), neu messen.
+- `python3 film/lippenpruefe.py <build>` vor dem Rendern. Bestanden nur, wenn die Lippen bei **jedem** m, b, p zu sind und der Versatz zwischen Mund und Lautstärke höchstens 20 ms beträgt.
+- Die Mundbewegung kommt nur aus `web/lippen.js` über `woerter(plan, wer)`. Kein eigener Versatz, keine eigene Mundbewegung im Filmskript, und kein Gefühl darf den Mund bei m, b, p offen halten.
+- Im fertigen Film prüfen: Tonspur und Bild beginnen beide bei 0, und bei fünf m/b/p in Nahaufnahme ist der Mund im Standbild zu.
+- Wer spricht, dessen Mund bewegt sich; wer nicht spricht (Erzähler, Stimme am Telefon), dessen Mund bleibt ruhig.

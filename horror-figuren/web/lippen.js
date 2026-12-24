@@ -34,7 +34,16 @@ const BAHN = { kiefer: [.078, .012], spitz: [.080, .050], breit: [.075, .03], sp
 // ganze Rede einmal in eine Lautkette umrechnen
 function kette(W) {
   const n = W.length, id = n + '|' + W[0]?.a + '|' + W[n - 1]?.b, alt = MERK.get(W); if (alt && alt.id === id) return alt; const S = [], zu = [], fl = [], an = [];
+  const ordnen = (x, k) => { const [, kf, r, b, sp] = LAUT[x.p], vo = VOK.test(x.p), kk = vo ? (.5 + .5 * x.voll) * k : .8 + .2 * k, form = vo && !'@6'.includes(x.p) ? .72 + .28 * x.voll * Math.min(k, 1.1) : 1; return { kiefer: kf === null ? null : kf * kk, spitz: r === null ? null : r * mix(form, 1, .6), breit: b === null ? null : b * form, spalt: sp }; };
+  const genau = W.some((w) => w.p?.length);
   W.forEach((w, wi) => {
+    if (w.p?.length) {   // gemessen
+      const s = w.s || 0, kraft = .80 + .27 * Math.min(s, 1) + .55 * cl(s - 1), v0 = S.length ? S[S.length - 1].b : -1e9, A = w.p[0][1], E = w.p[w.p.length - 1][2];
+      if (A - v0 >= LUECKE) { const h = Math.min(.30, A - v0 - .04); S.push({ a: A - h, b: A, atem: 1, T: { kiefer: h > .2 ? .07 : .03, spitz: null, breit: null, spalt: .05 }, pause: 1 }); an.push([A - h, E]); } else { if (A - v0 > .025) S.push({ a: v0, b: A, T: { kiefer: null, spitz: null, breit: null, spalt: .05 }, bruecke: 1 - .85 * weich((A - v0 - .04) / .12) }); an[an.length - 1][1] = E; }
+      for (const [p, a, b, v = .8] of w.p) { const T = ordnen({ p, voll: VOK.test(p) ? cl(v, .15, 1) : 1 }, kraft), vo = VOK.test(p); if (vo && b - a > .22) { const m = a + Math.min((b - a) * .5, .3); S.push({ a, b: m, p, T }); S.push({ a: m, b, p, T: { ...T, kiefer: T.kiefer * .8, spitz: T.spitz && T.spitz * .92 }, sink: cl((b - a) / .22, 1, 2.4) }); } else S.push({ a, b, p, T });
+        if (p === 'm') zu.push([a, b]); if (p === 'p') zu.push([a, a + (b - a) * .72]); if ('fw'.includes(p)) fl.push([a, b, p === 'f' ? 1 : .8]); }
+      return;
+    }
     const P = laute([...(w.l || [])].join('')), s = w.s || 0; if (!P.length) return;
     // Zeitplaene dehnen das letzte Wort oft bis zum naechsten Satz: laenger, als seine Laute brauchen, redet der Mund nicht (gerufene Woerter duerfen laenger)
     const b = Math.min(w.b, w.a + (s > 1 ? .2 : .09) + (s > 1 ? .22 : .13) * P.reduce((x, y) => x + LAUT[y.p][0], 0)), e = W[wi + 1] ? Math.min(Math.max(b, w.a + .06), Math.max(W[wi + 1].a, w.a + .03)) : Math.max(b, w.a + .08), letzt = !W[wi + 1] || W[wi + 1].a - e >= LUECKE, v0 = S.length ? S[S.length - 1].b : -1e9;
@@ -50,14 +59,15 @@ function kette(W) {
   for (const x of S) if (x.neu) Object.assign(x.T, x.neu);
   // Kanten: gedehnte Selbstlaute sinken langsam ab (sink); an jeder Grenze gleitet der Wert zum naechsten; vor und nach Pausen langsamer
   const K = []; let vor = NULL; S.forEach((x, i) => { const y = S[i - 1]; if (y && x.a - y.b > .02) { K.push({ t: y.b, T: NULL, w: 2.1 }); vor = NULL; } K.push({ t: x.a, T: x.T, w: x.atem ? 2 : x.sink || 1 }); }); if (S.length) K.push({ t: S[S.length - 1].b, T: NULL, w: 2.1 });
-  const r = { id, S, K, zu, fl, an }; MERK.set(W, r); return r;
+  const r = { id, S, K, zu, fl, an, genau }; MERK.set(W, r); return r;
 }
 // Fenster 0..1..0; haelt mindestens halt Sekunden, damit bei 24 Bildern/s immer ein Bild ganz zu ist
 const fenster = (L, t, halt, auf, ab) => { let g = 0; for (const [a, b, k = 1] of L) { if (a - 1 > t) break; if (b + 1 < t) continue; const m = (a + b) / 2, h = Math.max(b - a, halt) / 2; g = Math.max(g, k * (t < m ? weich((t - m + h + auf) / auf) : weich((m + h + ab - t) / ab))); } return g; };
+// Gemessene Laute (film/laute.py): w.p = [[Laut, a, b, Lautstaerke], ...]. Dann wird nichts geschaetzt, jede Mundform liegt genau auf ihrem Laut.
 export function lippen(W, t) {
-  if (!W.length) return null; const { K, zu, fl, an } = kette(W); let laut = 0; for (const [a, b] of an) if (t > a - .2 && t < b + .4) laut = Math.max(laut, weich((t - a + .12) / .22) * weich((b + .34 - t) / .3)); if (laut <= 0) return null;
+  if (!W.length) return null; const { K, zu, fl, an, genau } = kette(W), eng = genau ? .70 : 1; let laut = 0; for (const [a, b] of an) if (t > a - .2 && t < b + .4) laut = Math.max(laut, weich((t - a + .12) / .22) * weich((b + .34 - t) / .3)); if (laut <= 0) return null;
   const r = { vor: 0, press: 0, unterlippe: 0, oberlippe: 0, laut }; let i0 = 0, hi = K.length; while (i0 < hi) { const m = (i0 + hi) >> 1; if (K[m].t < t - .45) i0 = m + 1; else hi = m; }
-  for (const q in BAHN) { const [w, vh] = BAHN[q]; let x = i0 ? K[i0 - 1].T[q] : 0; for (let i = i0; i < K.length && K[i].t < t + .45; i++) x += (K[i].T[q] - (i ? K[i - 1].T[q] : 0)) * weich(.5 + (t + vh - K[i].t) / (2 * w * K[i].w)); r[q] = x; }
+  for (const q in BAHN) { const w = BAHN[q][0] * eng, vh = BAHN[q][1] * (genau ? .8 : 1) + (genau ? .010 : 0); let x = i0 ? K[i0 - 1].T[q] : 0; for (let i = i0; i < K.length && K[i].t < t + .45; i++) x += (K[i].T[q] - (i ? K[i - 1].T[q] : 0)) * weich(.5 + (t + vh - K[i].t) / (2 * w * K[i].w)); r[q] = x; }
   // Lippenschluss und Unterlippe an den Zaehnen
-  const g = fenster(zu, t, .046, .062, .075), f = fenster(fl, t, .046, .065, .07) * (1 - g); r.kiefer = r.kiefer * (1 - g) * (1 - .85 * f) + .095 * f; r.spalt *= (1 - g) * (1 - .6 * f); r.breit *= 1 - .5 * g; r.spitz *= 1 - .25 * g - .45 * f; r.press = .62 * g; r.unterlippe = .42 * f; r.vor = .62 * r.spitz * (1 - g); return r;
+  const g = genau ? fenster(zu, t, .044, .050, .045) : fenster(zu, t, .046, .062, .075), f = (genau ? fenster(fl, t, .046, .055, .05) : fenster(fl, t, .046, .065, .07)) * (1 - g); r.kiefer = r.kiefer * (1 - g) * (1 - .85 * f) + .095 * f; r.spalt *= (1 - g) * (1 - .6 * f); r.breit *= 1 - .5 * g; r.spitz *= 1 - .25 * g - .45 * f; r.press = .62 * g; r.unterlippe = .42 * f; r.vor = .62 * r.spitz * (1 - g); return r;
 }
