@@ -74,7 +74,7 @@ module.exports = (S, T) => {
   // 39,5
   H.S([1, 'Neununddreißig'], 'zimmer.sz2', k => { k.schaerfe(.4, 9);
     H.handruecken(k, { wer: 'du', wert: 39.5, x: [[0, 900], [.3, 930]], y: [[0, 720], [.3, 640]], hoch: 760, aermel: '#3fbdac', rot: -8 }); H.thermo(k, { wert: 39.5, hoch: 560, x: 1560, y: 520, rad: 160 });
-  }, { weg: .5, cam: [860, 560, 1.3] });
+  }, { weg: .5, cam: [[0, 860, 560, 1.3], [2.2, 875, 545, 1.38, 'lin']] });
 
   function comicHand(k) { const p = k.p3(-1.5, 1.75, .92), b = .13 * p.ppm; return { L: [p.x - b, p.y, 'grip'], R: [p.x + b, p.y, 'grip'] }; }
   function arztMund(k, v, q) { const a = k.p3(FUSS[0] - .74, FUSS[1], 1.2); return [mix(q.x + .12 * q.ppm, a.x, v), mix(q.y - .2 * q.ppm, a.y, v), 'grip']; }
@@ -139,7 +139,7 @@ module.exports = (S, T) => {
   // 8 Um neun macht es ritsch
   H.S(8, 'zimmer.e2b4', k => { const t = k.w('ritsch'), r = H.ritsch(k, t, { von: 39.5 }); k.schaerfe(.4, 9);
     H.handruecken(k, { wer: 'du', wert: r.wert, x: 860, y: 640, hoch: 760, aermel: '#3fbdac', rot: 10, hell: .55 }); H.thermo(k, { ...r.thermo, hoch: 560, x: 1540, y: 540 });
-  }, { weg: .5, amb: ABENDL, cam: [900, 560, 1.4] });
+  }, { weg: .5, amb: ABENDL, cam: [[0, 900, 560, 1.4], [2.2, 915, 545, 1.48, 'lin']] });
   // Papa bleibt trotzdem sitzen
   H.S([8, 'Papa'], 'zimmer.e2b4', k => { auflegen(k, .55, 1.25, { du: { wert: 37 } }); }, { weg: .5, amb: ABENDL, cam: [600, 470, 1.25] });
   // ... bis es hell wird: vier Bilder, er sitzt in jedem gleich
@@ -150,10 +150,10 @@ module.exports = (S, T) => {
 
   // 9 Morgen. Der Lappen ist immer noch eiskalt.
   const MUEDE = { bags: 2.1 }, papaM = (k, o = {}) => papaSitzt(k, { sp: MUEDE, emo: 'tired', look: [.5, .2], ...o });
-  H.S(9, 'zimmer.sz2', k => { const a = k.w('aufwachst') - .05; duLiegt(k, { lappen: 1, reif: 1, emo: [[0, 'sleep'], [a, 'tired']], look: [[0, 0, 0], [a + .3, 0, -.9]], noblink: true }); papaM(k, { tiefe: -.75 }); }, { weg: [0, .2, 'lin'], tint: MORGEN, cam: [760, 460, 1.4], trans: ['fade', .3] });
+  H.S(9, 'zimmer.sz2', k => { const a = k.w('aufwachst') - .05; duLiegt(k, { lappen: 1, reif: 1, emo: [[0, 'sleep'], [a, 'tired']], look: [[0, 0, 0], [a + .3, 0, -.9]], noblink: true }); papaM(k, { tiefe: -.75 }); }, { weg: [0, .2, 'lin'], tint: MORGEN, cam: [760, 460, 1.4] });
   // Ueber gut 61 Grad zum Bild legt das Rig den fernen Arm hinter den Rumpf: Blick so nachfuehren, dass er in der Fahrt vorn bleibt
   const papaRuhig = k => { const K = k.q3.kam, g = Math.atan2(K[1] - STUHL[1], K[0] - STUHL[0]) / D; return Math.min(28, g + 59); };
-  const haelt = (k, f, o = {}) => k.draw(c => { const s = f.ppm / 400, x = (f.handL[0] + f.handR[0]) / 2, y = (f.handL[1] + f.handR[1]) / 2; c.translate(x, y - 20 * s); c.scale(s * 1.15, s * 1.3); Look.strich = F3.strich(s); P.draw(c, 'e5_lappen', { reif: 1, tropft: 0, ...o }, k.t); Look.strich = 1; });
+  const haelt = (k, f, o = {}) => H.imBild(k, [-1.52, 1.7, .9], c => { const s = f.ppm / 400, x = (f.handL[0] + f.handR[0]) / 2, y = (f.handL[1] + f.handR[1]) / 2; c.translate(x, y - 20 * s); c.scale(s * 1.15, s * 1.3); Look.strich = F3.strich(s); P.draw(c, 'e5_lappen', { reif: 1, tropft: 0, ...o }, k.t); Look.strich = 1; }, { tiefe: -.7 });
   const lappenHand = k => { const p = k.p3(-1.52, 1.7, .9), b = .15 * p.ppm; return { L: [p.x - b, p.y, 'grip'], R: [p.x + b, p.y, 'grip'] }; };
   H.S([9, 'ist'], 'zimmer.sz2', k => { const e = k.w('eiskalt') - .05; k.sfx('crack', e, .15); papaM(k, { blick: papaRuhig(k) }); const f = duSitzt(k, { wert: 37, emo: 'neutral', kopf: 8, look: [.1, 1], pitch: .8, noblink: k.t > e, ziel: lappenHand(k) }); haelt(k, f); }, { weg: [.3, .7, 'lin'], tint: MORGEN, cam: [830, 400, 1.35] });
   // Eine Schuessel hat er gar nicht dabei
@@ -165,7 +165,7 @@ module.exports = (S, T) => {
   // 12 "Man weiss ja nie." Er zieht die Decke glatt, ohne dich zu beruehren.
   H.S(12, 'zimmer.sz1', k => { const g = .55, f = duSitzt(k, { wert: 37, emo: 'neutral', kopf: 34, look: [[0, .7, -.2], [g + .3, .5, .5], [1.4, .7, -.2]], noblink: true, ziel: lappenHand(k) }); haelt(k, f);
     H.inWelt(k, 'e5_stuhl', [STUHL[0], STUHL[1] + .1], { breit: .24 }); k.sfx('swish', g, .15);
-    const v = st(k.t, g, g + .75), a = k.p3(-.96, 1.42, .64), b = k.p3(-.74, 1.4, .63);
+    const v = st(k.t, g, g + .75), a = k.p3(-1.0, 1.62, .74), b = k.p3(-.62, 1.6, .7);
     greif(k, 'papal', FUSS, 198, { sp: MUEDE, emo: 'tired', lean: [[0, -4], [g, -10], [g + .75, -5]], look: [[0, .5, .1], [g, .3, .7], [g + .9, .3, .7], [g + 1.1, .5, .1]], noblink: true, ziel: { R: [mix(a.x, b.x, v), mix(a.y, b.y, v), 'open'] } });
   }, { weg: .4, tint: MORGEN, cam: [860, 480, 1.25] });
 };
