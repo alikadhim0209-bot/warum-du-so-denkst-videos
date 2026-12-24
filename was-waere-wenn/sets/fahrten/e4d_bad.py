@@ -14,7 +14,7 @@ if ANSICHT == 'a':
     # s3: Profil von der Seite, DU links am Becken, Mama rechts hinten in der Tuer
     f('s3', ((-2.02, -1.42, 1.42), (-.2, -1.12, 1.22)), ((-1.85, -1.3, 1.42), (-.1, -1.05, 1.22)), 29)
     # s4: Gegenschuss, Mama halbnah in der Tuer
-    f('s4', ((-.62, -.95, 1.42), (1.5, -1.56, 1.24)), ((-.36, -1.02, 1.42), (1.5, -1.56, 1.26)), 32)
+    f('s4', ((-.62, -.95, 1.42), (1.5, -1.56, 1.33)), ((-.36, -1.02, 1.42), (1.5, -1.56, 1.36)), 32)
     # s5: Zweier aus dem Flur durch die Tuer: Mama (Anker schwelle) links von hinten, DU rechts am Becken
     f('s5', ((4.08, -2.55, 1.5), (0, -1.36, 1.1)), ((3.82, -2.46, 1.48), (0, -1.34, 1.1)), 38)
     # s6: Totale aus der Ecke neben der Wanne: DU, Spiegelbild, Mama

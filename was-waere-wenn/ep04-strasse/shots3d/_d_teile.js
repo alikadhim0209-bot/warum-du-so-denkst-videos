@@ -220,4 +220,15 @@ function requisiten() {
 D.denkblase = (k, o) => { const t = k.t, t0 = o.t0 || 0, t1 = o.t1 === undefined ? 1e9 : o.t1; if (t < t0 || t > t1) return; const u = weich((t - t0) / .45) * weich((t1 - t) / .3), r = (o.r || 210) * mix(.6, 1, u), [x, y] = o.at, c = k.ctx, dy = Math.sin(t * 1.1 + x) * 4; c.save(); c.globalAlpha = u;
   if (o.to) [[.0, 25], [.34, 18], [.62, 12]].forEach(([v, g], i) => { const L = Math.hypot(o.to[0] - x, o.to[1] - y), a = (r + 38 + v * (L - r - 38)) / L; if (t > t0 + (2 - i) * .1) T.shape(c, T.ell(x + (o.to[0] - x) * a, y + dy + (o.to[1] - y) * a, g), '#ffffff', { lw: 7, sh: false }); });
   c.translate(x, y + dy); c.scale(r / 200, r / 200); T.P.draw(c, 'e4d_denkbild', { bild: o.bild, gross: 1 }, t); c.restore(); };
+// ================= Lage am Schluss von 18, in 19 und am Anfang von 20 =================
+// Herr Petersen lehnt an der untersten Stufe, DU kniet bei ihm. Stuhl und Scherben stecken in den Nachtfahrten n* von sets/petersen.py.
+D.KAKAO = {
+  petersen: { figur: 'petersenp', welt: [.42, -2.1], blick: -15, licht: D.nacht.licht, emo: 'neutral' },      // fuer D.liegend(k, { ...D.KAKAO.petersen, ... })
+  du: { welt: [1.2, -2.9], zu: [.42, -2.2], licht: D.nacht.licht, noblink: true, emo: 'worried', sp: D.FADENREST },   // fuer D.kniet(k, { ...D.KAKAO.du, ... }) mit 'du14s'
+  fuss: [1.2, -2.12, .1],                                                                                     // Ziel des gesunden Fusses am Stuhlbein
+  klinke: (k, schwung = 0) => k.prop('gloeckchen', { welt: [.36, -.2, 1.42], s: 1.3, schwung, schatten: .4 }),
+  // Stuhl der Kulisse um einige Zentimeter verschieben (Kamera steht, Fahrt nqk6): Bildstueck mit weichem Rand versetzt zeichnen. VOR den Figuren
+  stuhl: (k, weg) => { const d = zahl(k, weg, 0), q = k.q3; if (!d || !q || !q.bild) return; const a = k.p3(1.05, -2.05, .2), b = k.p3(1.05 + d * .75, -2.05 - d * .66, .2), m = T.neu(1920, 1080), x = m.getContext('2d'), z = k.p3(1.3, -1.95, .22), r = .62 * z.ppm;
+    x.drawImage(q.bild, 0, 0); x.globalCompositeOperation = 'destination-in'; x.translate(z.x, z.y); const g = x.createRadialGradient(0, 0, r * .72, 0, 0, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-2000, -2000, 4000, 4000); k.ctx.drawImage(m, b.x - a.x, b.y - a.y); },
+};
 module.exports = D;
