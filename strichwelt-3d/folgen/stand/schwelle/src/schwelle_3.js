@@ -1,77 +1,54 @@
-// Einstellungen 7-10: Schild, groesseres Schild, Polizist; "That sign says twenty."; Hausnummer; die Rechnung im Staub
+// Fahrten 7-8 der Folge schwelle. 7: Schild, groesseres Schild, Polizist, "That sign says twenty", "I thought that was the address" in einer Einstellung; 8: Rechnung im Staub
 import { Kamera } from './folge.js';
 import { vorstadt, birnenschild, temposchild } from './orte_aussen.js';
-import { cockpit } from './orte_innen.js';
 import { effekt } from './effekte.js';
 import { requisite } from './requisiten.js';
+import { fliege } from './fahrten.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import * as H from './schwelle_hilfe.js';
-import { LOOKS, BRILLE, VERKAEUFER, Figur, V, THREE, an, weich, klemm, feder, limo, licht, stoss } from './schwelle_hilfe.js';
+import { einfahrten, leute } from './schwelle_a_welt.js';
+import { LOOKS, BRILLE, Figur, V, THREE, an, weich, klemm, feder, limo, licht, stoss } from './schwelle_hilfe.js';
 
 const huegelchen = () => { const g = new THREE.Group(), m = H.mat(0x6b4326, { roughness: 1 }); for (let i = 0; i < 13; i++) { const a = i * 0.83, r = 0.2 + 0.16 * ((i * 0.618) % 1); g.add(H.mesh(new THREE.IcosahedronGeometry(0.09 + 0.05 * ((i * 0.37) % 1), 1), m, { p: [Math.cos(a) * r, 0.03, Math.sin(a) * r] })); } return g; };
 
-// ---------- 7: a sign, a bigger sign, a cop ----------
-const schilder = (plan) => ({ id: 'schilder', ab: plan.an('The neighbors') - 0.06, rein: { art: 'blende', dauer: 0.2 }, bau(R, plan, S) {
-  const st = 'tag', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(44), li = licht(o, st), t1 = plan.an('sign') - 0.02, f1 = plan.an('sign') + 0.5, t2 = plan.an('bigger') - 0.02, f2 = t2 + 0.62, t3 = plan.an('cop') - 0.05;
-  P.briefkaesten.forEach((k) => { k.zeige(false); k.pfosten.visible = false; }); P.tonnen.forEach((k) => k.zeige(false));
-  const X = -9.1, klein = temposchild(o.W, '20'), gross = birnenschild(o.W, '20'), kb = new THREE.Group(); kb.add(klein); klein.add(H.mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 14), H.mat(0x5e6676, { roughness: 0.5 }), { p: [0, -0.42, 0] })); o.scene.add(kb, gross); klein.scale.setScalar(0.86); kb.position.set(X + 0.55, 0.05, 5.4); gross.position.set(X + 0.4, 0, -10.5);
-  const L = limo(o, BRILLE, li, { zwerg: true }), n1 = new Figur(LOOKS.nachbar7, { licht: li }), cop = new Figur(LOOKS.polizist, { licht: li }), frau = new Figur(LOOKS.nachbarin, { licht: li }); o.scene.add(n1.g, cop.g, frau.g);
-  const erde = huegelchen(); erde.scale.set(1.25, 1.1, 1.1); erde.position.set(X - 0.25, 0.05, 7.6); o.scene.add(erde);
-  const staub = [[X + 0.4, 0.2, -10], t2 + 0.16], w1 = effekt.staub({ ort: staub[0], t0: staub[1], groesse: 3.4, n: 26 }), w2 = effekt.staub({ ort: [X - 0.25, 0.15, 7.6], t0: t3 + 0.1, groesse: 0.9, farbe: '#a07a52' }), guss = effekt.wasserstrahl({ ort: () => { const h = frau.hand('l'); return [h.x - 0.3, h.y + 0.02, h.z + 0.05]; }, richtung: [-0.7, 0.35, 0], tempo: 1.7, t0: t3 + 0.12, dicke: 0.03, rate: 200 }); o.scene.add(w1.g, w2.g, guss.g);
-  const V0 = 30, F = [f1, f2];
+// ---------- 7 (26,5-32,5): Blick die Strasse hinunter; Schild, Riesenschild und Polizist wachsen rechts aus dem Boden, er rast vorbei, kommt zurueck und haelt neben dem Polizisten ----------
+const schilder = (plan) => ({ id: 'schilder', ab: plan.an('The neighbors') - 0.06, rein: { art: 'blende', dauer: 0.3 }, bau(R, plan, S) {
+  const st = 'tag', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(50), li = licht(o, st), t1 = plan.an('sign') - 0.02, f1 = plan.an('sign') + 0.42, t2 = plan.an('bigger') - 0.02, t3 = plan.an('cop') - 0.05, tS = plan.an('sign', 3) + 0.05, tI = plan.an('I thought') - 0.06, tB = plan.an('address') - 0.05;
+  P.briefkaesten.forEach((k) => { k.zeige(false); k.pfosten.visible = false; }); P.tonnen.forEach((k) => k.zeige(false)); P.schildKlein.zeige(false); P.zwerge.forEach((k, i) => k.zeige(i !== 4));
+  fernwelt(o, { ort: 'vorstadt' }); einfahrten(o, [[3, 'kombi'], [5, 'stufe'], [6, 'gelaende'], [7, 'kombi']]); leben(o, { ort: 'vorstadt', autos: 0, raeder: 0, sperre: [[-14, 20, -4, 12], [-60, 60, -3.4, 3.4]] });
+  const X = 3.2, klein = temposchild(o.W, '20'), gross = birnenschild(o.W, '20'), kb = new THREE.Group(), dr0 = -Math.PI / 2 + 0.28; kb.add(klein); klein.add(H.mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 14), H.mat(0x5e6676, { roughness: 0.5 }), { p: [0, -0.42, 0] })); o.scene.add(kb, gross); kb.position.set(X, 0.05, 5.95); kb.rotation.y = dr0; gross.position.set(X + 8, 0, 9.0); gross.rotation.y = -Math.PI / 2 + 0.3;
+  const L = limo(o, BRILLE, li, { zwerg: true }), raus = new Figur(BRILLE, { licht: li, bodenschatten: false }), n1 = new Figur(LOOKS.nachbar7, { licht: li }), cop = new Figur(LOOKS.polizist, { licht: li }), frau = new Figur(LOOKS.nachbarin, { licht: li }); o.scene.add(raus.g, n1.g, cop.g, frau.g);
+  const CX = X + 0.35, CZ = 4.85, erde = huegelchen(); erde.scale.set(1.25, 1.1, 1.1); erde.position.set(CX, 0.05, CZ); o.scene.add(erde);
+  const w1 = effekt.staub({ ort: [X + 8, 0.2, 8.6], t0: t2 + 0.16, groesse: 3.0, n: 26 }), w2 = effekt.staub({ ort: [CX, 0.15, CZ], t0: t3 + 0.1, groesse: 0.9, farbe: '#a07a52' }), guss = effekt.wasserstrahl({ ort: () => { const h = frau.hand('l'); return [h.x, h.y + 0.02, h.z - 0.3]; }, richtung: [-0.1, 0.35, -0.7], tempo: 1.7, t0: t3 + 0.15, dicke: 0.03, rate: 200 }); o.scene.add(w1.g, w2.g, guss.g);
+  const volk = leute(o, li, [[X + 4.6, 8.0, 'jubelt', 'nachbar4'], [X + 12, 6.9, 'klatscht', 'nachbar10'], [X + 6, -6.9, 'winkt', 'nachbar2'], [X + 13, -6.7, 'jubelt', 'nachbar5']]);
+  const spur = effekt.reifenqualm({ quelle: (t) => [XC + 1.6 + 26 * (1 - an(t3 + 0.02, tS - 0.12, t)) ** 2, 0.1, 1.55], t0: tS - 0.5, t1: tS - 0.05, art: 'zart', groesse: 1.0 }), XC = X + 1.1; o.scene.add(spur.g);
+  const V0 = 34;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    cam.stelle([[S.ab, [X + 0.1, 1.45, 9.3], [X + 0.1, 1.5, 0], 44], [t1 + 0.3, [X + 0.1, 1.42, 9.6], [X + 0.1, 1.5, 0], 44], [t2, [X + 0.05, 1.45, 10.0], [X + 0.1, 1.75, 0], 45], [t2 + 0.3, [X, 1.35, 11.6], [X + 0.1, 2.85, 0], 48], [t3 - 0.06, [X, 1.35, 11.9], [X + 0.1, 2.85, 0], 48], [t3 + 0.2, [X, 1.4, 12.4], [X + 0.1, 2.2, 0], 47], [S.bis, [X, 1.42, 12.0], [X + 0.05, 2.1, 0], 46]], t, { schlag: 0.8 * stoss(t, t2 + 0.16, 0.4) + 0.4 * stoss(t, t3 + 0.08, 0.25) });
-    // Vorbeifahrten
-    const i = t > f1 + 0.5 ? 1 : 0, x = X - 7 + V0 * (t - F[i]) + (i ? 0 : 0); L.g.visible = t > F[i] - 0.1 && t < F[i] + 0.62; L.g.position.set(x, 0, 1.7); L.a.zeige({ strecke: x, nick: 0.03 }, t); L.f.zeige({ gesicht: 'dreist', lenk: 0 }, cam, t);
-    const wind = (z) => (t > z + 0.18 ? Math.exp(-(t - z - 0.18) * 2.6) : 0), b1 = wind(f1), b2 = wind(f2), schlaeg = [t1, t1 + 0.22].reduce((s, z) => s + stoss(t, z, 0.16, 8), 0);
-    // kleines Schild: hineingehaemmert, dreht sich nach der Vorbeifahrt wie ein Kreisel
-    const tief = 0.55 * (1 - weich(t1 - 0.02, t1 + 0.02, t) * 0.5 - weich(t1 + 0.2, t1 + 0.24, t) * 0.5); klein.position.y = tief; const dr = t > f1 + 0.18 ? 34 * (1 - Math.exp(-(t - f1 - 0.18) * 1.1)) : 0; klein.rotation.set(0.05 * schlaeg, dr, 0.03 * schlaeg + 0.2 * b2 * Math.sin(t * 25)); kb.visible = true;
-    const holt = Math.sin(klemm((t - (t1 - 0.2)) / 0.2) * Math.PI) + Math.sin(klemm((t - (t1 + 0.04)) / 0.18) * Math.PI);
-    n1.g.position.set(X - 0.35, 0.05, 5.6); n1.zeige({ haltung: 'haemmert', richtung: 0.7, haelt: { r: { was: 'schlosserhammer', gross: 1.5 } }, hand: { r: [0.42 - 0.1 * holt, 1.62 + 0.45 * holt], ...(t < f1 + 0.1 ? { l: new V(X + 0.55, 1.02, 5.5) } : {}) }, gesicht: b1 > 0.15 || b2 > 0.15 ? 'schreck' : t > t1 + 0.4 ? 'zufrieden' : 'streng', wind: Math.max(b1, b2), neigung: 0.15 * Math.max(b1, b2) }, cam, t);
-    // grosses Schild ploppt
-    const u = feder(an(t2, t2 + 0.55, t)); gross.visible = t > t2; gross.scale.set(1, Math.max(0.01, u), 1); gross.userData.licht(weich(t2 + 0.3, t2 + 0.6, t), t);
-    // Polizist wird eingepflanzt
-    const pf = an(t3 - 0.1, t3 + 0.08, t), cy = 1.6 * (1 - pf * pf) - 0.2; cop.g.position.set(X - 0.25, 0.05 + cy, 7.5); cop.zeige({ haltung: 'verschraenkt', richtung: 0, gesicht: t > t3 + 0.3 ? 'gleichgueltig' : 'streng', stoss: -0.6 * stoss(t, t3 + 0.08, 0.35, 6), sichtbar: t > t3 - 0.12, bodenschatten: false }, cam, t); erde.visible = t > t3 + 0.06;
-    const da = t > t3 + 0.12, hin = weich(t3 - 0.25, t3 + 0.12, t); frau.g.position.set(X + 1.3 - 0.52 * hin, 0.05, 6.6 + 1.1 * hin); frau.zeige({ haltung: hin > 0.5 ? 'haelt' : 'jubelt', richtung: -0.6 * hin, sichtbar: t > t2 + 0.1, wind: b2, haelt: hin > 0.5 ? { l: { was: 'giesskanne', kipp: 0.75, spiegel: true } } : null, hand: hin > 0.5 ? { l: [-0.42, 1.05] } : undefined, gesicht: b2 > 0.2 ? 'schreck' : hin > 0.5 ? 'zufrieden' : 'freude' }, cam, t); guss.g.visible = da; if (da) guss.zeige(t, cam);
-    w1.zeige(t, cam); w2.zeige(t, cam); o.fokus = new V(X, 0, 5); o.zeige(t, cam); o.K.zieh(t * 40);
+    fliege(cam, [[S.ab - 0.2, [X - 5.2, 1.6, 3.9], [X + 4, 1.75, 5.6], 48], [t1 + 0.35, [X - 5.8, 1.75, 3.7], [X + 4, 1.95, 5.5], 49], [t2 + 0.35, [X - 7.4, 2.9, 3.0], [X + 4, 2.75, 5.1], 52], [t3 + 0.1, [X - 7.2, 3.1, 2.9], [X + 4, 2.3, 4.6], 52], [tS + 0.2, [X - 5.4, 2.3, 3.1], [X + 4, 1.75, 4.2], 50], [tI + 0.25, [X - 4.1, 1.95, 3.25], [X + 4, 1.6, 3.95], 49], [S.bis, [X - 3.2, 1.85, 3.3], [X + 4, 1.6, 3.85], 48]], t, { schlag: 0.5 * stoss(t, t2 + 0.16, 0.4) + 0.3 * stoss(t, t3 + 0.08, 0.25), wackeln: 0.004 });
+    // Wagen: rast vorbei, kommt mit 'cop' zurueck und bremst neben dem Polizisten
+    const zur = t > t3 - 0.05, u = an(t3 + 0.02, tS - 0.12, t), x = zur ? XC + 30 * (1 - u) ** 2 : X - 12 + V0 * (t - f1), da = zur || (t > f1 - 0.1 && t < f1 + 1.6); L.g.visible = da; L.g.position.set(x, 0, zur ? 1.75 : -1.2); L.g.rotation.y = zur ? Math.PI : 0;
+    L.a.zeige({ strecke: zur ? -30 * (1 - (1 - u) ** 2) : x, nick: zur ? 0.05 * weich(0.2, 0.7, u) * (1 - weich(0.9, 1, u)) - 0.02 * H.stoss(t, tS - 0.12, 0.3) : 0.03, brems: zur ? 1 : 0, licht: 0.4, fensterFL: 1 }, t); const lehnt = weich(tS - 0.3, tS - 0.02, t); L.f.zeige({ sichtbar: da && lehnt < 0.02, gesicht: 'dreist', lenk: 0 }, cam, t);
+    // Dale lehnt sich aus dem Fahrerfenster zum Polizisten
+    const red = H.redet(plan, t, tI, S.bis), sieht = t > tS + 0.15 && t < tI + 0.1; raus.g.position.set(x - 0.05, 0.42, 1.75 + 0.42); raus.zeige({ haltung: 'steht', sichtbar: lehnt >= 0.02, neigung: 0.62 * lehnt, brille: t > tI - 0.15 ? 'hoch' : 'auf', nach: t > tB + 0.4 ? cam : sieht ? [X, 1.5, 6] : cop.g, gesicht: t > tI - 0.15 ? { augen: 'gross', brauen: 'traurig', mund: 'klein' } : { augen: 'offen', brauen: 'hoch', mund: 'laecheln' }, sprechen: red, hand: { l: [-0.3, 0.9], r: t > tI ? H.misch2([0.34, 0.9], [0.62, 1.15], weich(tI, tI + 0.2, t)) : [0.34, 0.9] } }, cam, t);
+    const wind = (z) => (t > z + 0.34 ? Math.exp(-(t - z - 0.34) * 2.4) : 0), b1 = wind(f1), schlaeg = [t1, t1 + 0.22].reduce((s, z) => s + stoss(t, z, 0.16, 8), 0);
+    // kleines Schild: hineingehaemmert, dreht sich nach der Vorbeifahrt wie ein Kreisel und bleibt zum Polizisten hin stehen
+    klein.position.y = 0.55 * (1 - weich(t1 - 0.02, t1 + 0.02, t) * 0.5 - weich(t1 + 0.2, t1 + 0.24, t) * 0.5); klein.scale.setScalar(1.0); klein.rotation.set(0.05 * schlaeg, t > f1 + 0.34 ? 10 * Math.PI * weich(0, 1, 1 - Math.exp(-(t - f1 - 0.34) * 1.9)) : 0, 0.03 * schlaeg);
+    const holt = Math.sin(klemm((t - (t1 - 0.2)) / 0.2) * Math.PI) + Math.sin(klemm((t - (t1 + 0.04)) / 0.18) * Math.PI), weg = weich(f1 + 0.5, f1 + 1.2, t);
+    n1.g.position.set(X - 0.2 + 3.2 * weg, 0.05, 6.75 + 0.5 * weg); n1.zeige({ haltung: weg > 0.98 ? 'fassungslos' : 'haemmert', ...(t < f1 + 0.4 ? { richtung: -0.7 } : { nach: zur ? L.g : [40, 0, 0] }), ...(weg < 0.1 ? { haelt: { r: { was: 'schlosserhammer', gross: 1.5, spiegel: true } }, hand: { l: [-0.42 + 0.1 * holt, 1.62 + 0.45 * holt] } } : {}), gesicht: b1 > 0.15 ? 'schreck' : t > t1 + 0.4 ? 'zufrieden' : 'streng', wind: b1, neigung: 0.15 * b1 }, cam, t);
+    // Riesenschild ploppt
+    const g = feder(an(t2, t2 + 0.55, t)); gross.visible = t > t2; gross.scale.set(1, Math.max(0.01, g), 1); gross.userData.licht(t < tS ? weich(t2 + 0.3, t2 + 0.6, t) : Math.sin(t * 14) > -0.5 ? 1 : 0.1, t);
+    // Polizist wird eingepflanzt, begossen und zeigt spaeter aufs Schild
+    const pf = an(t3 - 0.1, t3 + 0.08, t), z = weich(tS - 0.15, tS + 0.1, t) * (1 - weich(tI + 0.1, tI + 0.4, t)), k = weich(tB, tB + 0.1, t); cop.g.position.set(CX, 0.05 + 1.8 * (1 - pf * pf) - 0.2, CZ); cop.zeige({ haltung: t > tS - 0.2 ? 'inhueften' : 'verschraenkt', ...(t < tS - 0.5 ? { richtung: -0.2 } : { nach: k > 0.3 && t < tB + 0.35 ? [X, 1.5, 6.2] : raus.g }), gesicht: k > 0.3 ? { augen: 'offen', brauen: 'hoch', mund: 'o' } : 'streng', sprechen: H.redet(plan, t, tS - 0.3, tI), ...(z > 0.02 ? { arme: { l: 'inhueften' }, hand: { r: H.misch2([0.3, 0.8], [0.8, 1.42], z) }, handform: { r: 'finger' } } : {}), stoss: -0.6 * stoss(t, t3 + 0.08, 0.35, 6), sichtbar: t > t3 - 0.12, bodenschatten: false }, cam, t); erde.visible = t > t3 + 0.06;
+    const hin = weich(t3 - 0.3, t3 + 0.1, t), ab = weich(tS - 0.1, tS + 0.7, t); frau.g.position.set(CX + 0.4 + 2.4 * ab, 0.05, 7.4 - 1.35 * hin + 1.4 * ab); frau.zeige({ haltung: hin > 0.5 && ab < 0.05 ? 'haelt' : 'jubelt', nach: cop.g, sichtbar: t > t2 + 0.1, haelt: hin > 0.5 && ab < 0.05 ? { l: { was: 'giesskanne', kipp: 0.75 } } : null, hand: hin > 0.5 && ab < 0.05 ? { l: [-0.42, 1.05] } : undefined, gesicht: hin > 0.5 ? 'zufrieden' : 'freude' }, cam, t); guss.g.visible = t > t3 + 0.12 && ab < 0.05; if (guss.g.visible) guss.zeige(t, cam);
+    volk.zeige(cam, t, (i, t) => ({ sichtbar: t > t2 - 1.2 || i > 1, haltung: zur && t > t3 + 0.2 ? ['fassungslos', 'kratztkopf', 'fassungslos', 'steht'][i] : ['jubelt', 'klatscht', 'winkt', 'jubelt'][i], versatz: [0, zur ? 0 : 0.05 * Math.abs(Math.sin(t * 8 + i))] }));
+    w1.zeige(t, cam); w2.zeige(t, cam); spur.zeige(t, cam); o.fokus = new V(X + 2, 0, 4); o.zeige(t, cam); o.K.zieh(t * 6);
   } };
 } });
 
-// ---------- 8: "That sign says twenty." ----------
-const zwanzig = (plan) => ({ id: 'zwanzig', ab: plan.an('That sign') - 0.05, rein: { art: 'reissrechts', dauer: 0.2 }, bau(R, plan, S) {
-  const st = 'nachmittag', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(42), li = licht(o, st), tS = plan.an('sign', 3) + 0.05; P.briefkaesten.forEach((k) => { k.zeige(false); k.pfosten.visible = false; }); P.tonnen.forEach((k) => k.zeige(false));
-  const X = 6, gross = birnenschild(o.W, '20'); gross.position.set(X - 5.2, 0, -11.5); gross.rotation.y = 0.5; o.scene.add(gross); const L = limo(o, BRILLE, li, { zwerg: true }); L.g.position.set(X, 0, -2.35);
-  const cop = new Figur(H.variante(LOOKS.polizist, {}), { licht: li }), raus = new Figur(BRILLE, { licht: li, schatten: false, bodenschatten: false }); o.scene.add(cop.g, raus.g);
-  const gras = (c) => { c.strokeStyle = '#181420'; for (const [q, w] of [['#181420', 0.12], ['#6fbf2e', 0.07]]) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(-0.12 + i * 0.05, 0); c.quadraticCurveTo(-0.16 + i * 0.05, -0.25, -0.36 + i * 0.12, -0.34 - 0.1 * (i % 2)); c.stroke(); } } };
-  return { scene: o.scene, look: o.look, cam, zeige(t) {
-    cam.stelle([[S.ab, [X + 3.5, 1.55, -3.95], [X - 0.6, 1.36, -3.85], 48], [tS, [X + 3.3, 1.58, -3.95], [X - 0.6, 1.4, -3.9], 48], [S.bis, [X + 2.3, 2.5, -4.5], [X - 2.9, 4.6, -9.6], 54]], t, { wackeln: 0.004 });
-    L.a.zeige({ licht: 0.4, brems: 1, fensterFL: 1 }, t); L.f.zeige({ sichtbar: false }, cam, t);
-    { L.g.updateMatrixWorld(true); const w = new V(-0.08, 0.98, -0.97).applyMatrix4(L.a.k.matrixWorld), wz2 = weich(tS + 0.1, tS + 0.3, t); raus.g.position.set(w.x, w.y - 0.9, w.z); raus.zeige({ haltung: 'steht', richtung: 0.55 - 0.9 * wz2, neigung: 0.1, brille: 'auf', gesicht: { augen: 'halb', brauen: 'hoch', mund: 'laecheln' }, hand: { r: [0.42, 0.86], l: [-0.36, 0.84] }, vorne: (c) => { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillRect(-9, -2.4, 18, 9); c.restore(); } }, cam, t); } gross.userData.licht(Math.sin(t * 14) > -0.5 ? 1 : 0.05, t);
-    cop.g.position.set(X - 0.35, 0.05, -4.5); const z = weich(tS - 0.1, tS + 0.12, t);
-    cop.zeige({ haltung: 'steht', richtung: -0.45, neigung: -0.1 * (1 - z), arme: { l: 'inhueften' }, hand: { r: H.misch2([0.3, 0.8], [0.78, 1.42], z) }, handform: { r: z > 0.4 ? 'finger' : 'faust' }, gesicht: 'streng', sprechen: H.redet(plan, t, S.ab, S.bis + 0.1), vorne: (c) => { c.save(); c.translate(0.02, -6.02); gras(c); c.restore(); } }, cam, t);
-    o.fokus = new V(X - 0.5, 0, -4); o.zeige(t, cam);
-  } };
-} });
-
-// ---------- 9: "I thought that was the address." ----------
-const adresse = (plan) => ({ id: 'adresse', ab: plan.an('I thought') - 0.06, bau(R, plan, S) {
-  const st = 'nachmittag', w = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), X = 6, cam = new Kamera(), tB = plan.an('address') - 0.05, gnom = requisite('gartenzwerg'); gnom.scale.setScalar(0.88); gnom.rotation.y = 2.9;
-  const o = cockpit(R, { typ: 'limo', blick: 'seite', stimmung: 'dusk', welt: { scene: w.scene, k: w.K }, aussen: null, sitzablage: gnom }), li = licht(w, st), d = new Figur(BRILLE, { licht: li, schatten: false, bodenschatten: false, groesse: 0.93 }), cop = new Figur(LOOKS.polizist, { licht: li }); w.scene.add(d.g, cop.g); o.gruppe.position.set(X, 0, -2.35);
-  const nr = H.malflaeche(0.62, 0.42, (c, b, h) => { c.fillStyle = '#1f3f77'; c.fillRect(0, 0, b, h); c.strokeStyle = '#fff'; c.lineWidth = h * 0.05; c.strokeRect(h * 0.08, h * 0.08, b - h * 0.16, h * 0.84); H.schreibe(c, '14', b / 2, h * 0.54, h * 0.72, { f: '#fff' }); }, { leucht: 0.35 }); nr.userData.male(1); w.scene.add(nr);
-  return { scene: w.scene, look: o.look || w.look, cam, zeige(t) {
-    const K = o.kameras.seite, v = (p, a = 0, b = 0, c = 0) => [p[0] + X + a, p[1] + b, p[2] - 2.35 + c], blink = Math.sin(t * 14) > -0.3 ? 1 : 0;
-    cam.stelle([[S.ab, v(K[0], 0.06, 0.02, 0.1), v(K[1], -0.24, 0.06), K[2] + 4], [S.bis, v(K[0], 0.0, 0.0, -0.18), v(K[1], -0.2, 0.09), K[2] - 1]], t, { wackeln: 0.003 });
-    o.zeige(t, cam, { tempo: 0, drehzahl: 0.15, strecke: 0, lenk: 0, pendel: [0, 0.03 * Math.sin(t * 5)] });
-    const h = o.punkte.huefte, ha = o.punkte.haende(0).map((q) => new V(q[0] + X, q[1], q[2] - 2.35)), hoch = weich(S.ab + 0.02, S.ab + 0.2, t); d.g.position.set(h[0] + X, h[1] - 0.45, h[2] - 2.35);
-    const kopf = d.stand ? d.kopfpunkt() : null; d.zeige({ haltung: 'sitztamsteuer', richtung: 0.25, gier: 0.05, sitzhoehe: 0.45, gurt: 'l', brille: hoch > 0.6 ? 'hoch' : 'auf', gesicht: { augen: hoch > 0.5 ? 'gross' : 'offen', brauen: 'traurig', mund: 'klein' }, sprechen: H.redet(plan, t, S.ab, S.bis), hand: { r: ha[1], l: hoch < 0.98 || t < S.ab + 0.42 ? [-0.16, 1.62] : ha[0] }, licht: { ...li, ton: blink ? '#fff0cf' : '#d8c8d8' } }, cam, t);
-    const g = weich(tB, tB + 0.1, t) * (1 - weich(tB + 0.32, tB + 0.42, t)); cop.g.position.set(X - 1.85, -0.3, -4.1); cop.zeige({ haltung: 'steht', richtung: 0.3, gier: 0.35 - 1.3 * g, blick: [-g * 0.8, 0], gesicht: { augen: 'offen', brauen: g > 0.5 ? 'hoch' : 'normal', mund: g > 0.5 || t > tB + 0.4 ? 'o' : 'zu' }, licht: { ...li, ton: blink ? '#fff0cf' : '#d8c8d8' } }, cam, t);
-    nr.position.set(X - 3.35, 1.62, -5.2); nr.rotation.set(0, 0.1, -0.03);
-    w.fokus = new V(X, 0, -3.4); w.zeige(t, cam);
-  } };
-} });
-
-// ---------- 10: Rueckscheibe, Rechnung im Staub ----------
+// ---------- 8 (32,5-36,4): eine Fahrt von weit oben hinter dem Wagen heran bis die Rechnung im Staub das Bild traegt, dahinter die Strasse im Sonnenuntergang ----------
 const rechnung = (plan) => ({ id: 'rechnung', ab: plan.an('But a ticket') - 0.06, rein: { art: 'reiss', dauer: 0.22 }, bau(R, plan, S) {
-  const st = 'sonnenuntergang', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(44), li = licht(o, st), tT = plan.an('forty') - 0.03, tM = plan.an('mailbox', 2) - 0.05, tR = plan.an('he can do') - 0.1, tE = plan.an('math') - 0.02, t8 = plan.an('eighty') - 0.03; P.briefkaesten.forEach((k) => { k.zeige(false); k.pfosten.visible = false; }); P.tonnen.forEach((k) => k.zeige(false));
+  const st = 'sonnenuntergang', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(44), li = licht(o, st), tT = plan.an('forty') - 0.03, tM = plan.an('mailbox', 2) - 0.05, tR = plan.an('he can do') - 0.1, tE = plan.an('math') - 0.02, t8 = plan.an('eighty') - 0.03; P.briefkaesten.forEach((k) => { k.zeige(false); k.pfosten.visible = false; }); P.tonnen.forEach((k) => k.zeige(false)); P.schildKlein.zeige(false); fernwelt(o, { ort: 'vorstadt' }); einfahrten(o, [[5, 'kombi'], [6, 'stufe'], [7, 'gelaende']]); leben(o, { ort: 'vorstadt', raeder: 0, spuren: [-1], sperre: [[-14, 12, -4.2, 9]] });
   const X = 6, Z = 1.8, L = limo(o, null, li, {}); L.g.position.set(X, 0, Z); L.a.zeige({ licht: 0.5, brems: 0.4 }, 0); L.g.updateMatrixWorld(true);
   // Lage der Rueckscheibe durch Abtasten finden
   const rc = new THREE.Raycaster(new V(), new V(1, 0, 0)), _ = (rc.camera = new THREE.PerspectiveCamera()), tr = (y, z) => { rc.set(new V(X - 5, y, Z + z), new V(1, 0, 0)); return rc.intersectObject(L.g, true)[0]?.point; }, A = tr(1.03, 0), B = tr(1.3, 0), oben = B.clone().sub(A).normalize(), rechts = new V(0, 0, 1), vorn = new V().crossVectors(rechts, oben).normalize(), mitte = A.clone().lerp(B, 0.5).addScaledVector(oben, 0.1).addScaledVector(vorn, 0.02);
@@ -88,7 +65,7 @@ const rechnung = (plan) => ({ id: 'rechnung', ab: plan.an('But a ticket') - 0.06
   const preis = H.malflaeche(0.3, 0.2, (c, w, h) => { c.fillStyle = '#ffd23c'; c.beginPath(); c.roundRect(4, 4, w - 8, h - 8, h * 0.16); c.fill(); c.strokeStyle = '#181420'; c.lineWidth = h * 0.06; c.stroke(); H.schreibe(c, '$80', w / 2, h * 0.54, h * 0.72, { f: '#c01f2e' }); }, { px: 900, durch: true, leucht: 0.4 }); preis.userData.male(1); o.scene.add(preis);
   const gross = birnenschild(o.W, '20'); gross.position.set(X + 28, 0, -9.5); gross.rotation.y = -1.2; o.scene.add(gross);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    const kx = X - 2.2; cam.stelle([[S.ab, [kx - 3.5, 1.95, Z + 1.15], [kx + 0.6, 1.24, Z + 0.62], 49], [tT + 0.02, [kx - 3.2, 1.92, Z + 1.1], [kx + 0.6, 1.22, Z + 0.6], 48], [tT + 0.4, [kx - 3.1, 1.92, Z + 1.05], [kx + 0.6, 1.2, Z + 0.55], 48], [tM, [kx - 3.4, 1.8, Z + 1.5], [kx + 0.6, 1.2, Z + 1.38], 49], [t8 + 0.35, [kx - 3.15, 1.8, Z + 1.5], [kx + 0.6, 1.2, Z + 1.36], 48], [tR + 0.05, [kx - 2.75, 2.75, Z + 0.62], [kx + 0.5, 1.0, Z + 0.33], 50], [tE + 0.35, [kx - 2.65, 2.75, Z + 0.62], [kx + 0.5, 1.02, Z + 0.33], 50], [S.bis, [kx - 2.6, 2.7, Z + 0.7], [kx + 0.5, 1.06, Z + 0.42], 52]], t, { schlag: 0.45 * stoss(t, tT + 0.02, 0.25) + 0.3 * stoss(t, t8, 0.25) });
+    const kx = X - 2.2; fliege(cam, [[S.ab, [kx - 7.6, 3.9, Z - 1.6], [kx + 4, 1.0, Z + 0.1], 50], [tT + 0.25, [kx - 5.0, 2.6, Z + 0.1], [kx + 1.6, 1.25, Z + 0.55], 49], [t8 + 0.3, [kx - 3.7, 2.3, Z + 1.2], [kx + 0.9, 1.25, Z + 1.0], 49], [tR + 0.35, [kx - 3.05, 2.55, Z + 0.8], [kx + 0.6, 1.12, Z + 0.45], 50], [S.bis, [kx - 2.8, 2.75, Z + 0.6], [kx + 0.55, 1.1, Z + 0.36], 52]], t, { schlag: 0.35 * stoss(t, tT + 0.02, 0.25) + 0.2 * stoss(t, t8, 0.25) });
     const k1 = an(tR, tE + 0.02, t), k2 = an(tE + 0.02, tE + 0.42, t), k = k1 + 0.5 * k2; scheibe.userData.male(Math.round(k * 60) / 60);
     // Zettel ankleben
     const u = weich(tT - 0.14, tT, t), da = t > S.ab; neu.visible = da; const hV = new V(kx - 0.75, 1.5, Z + 0.42); neu.position.copy(hV).lerp(zielZ, u); neu.quaternion.copy(cam.quaternion).slerp(qZ, u); neu.rotateZ(0.12 + 0.1 * (1 - u) * Math.sin(t * 9)); neu.scale.setScalar(2.7 - 0.6 * u + 0.5 * stoss(t, tT, 0.2));
@@ -105,4 +82,4 @@ const rechnung = (plan) => ({ id: 'rechnung', ab: plan.an('But a ticket') - 0.06
   } };
 } });
 
-export const teil3 = (plan) => [schilder(plan), zwanzig(plan), adresse(plan), rechnung(plan)];
+export const teil3 = (plan) => [schilder(plan), rechnung(plan)];

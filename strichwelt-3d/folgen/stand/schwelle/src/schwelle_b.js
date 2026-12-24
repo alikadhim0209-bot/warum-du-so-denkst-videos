@@ -1,9 +1,9 @@
 // Helfer fuer die zweite Haelfte der Folge "schwelle": Sonnenaufgang am Ende der Strasse, weiter Horizont, Notizbuch
 import * as THREE from 'three';
 import * as H from './schwelle_hilfe.js';
-import { bildfarbe } from './world.js';
-import { vielfach, Bau } from './orte_aussen.js';
-import { haus } from './aussen_haus.js';
+
+
+import { Fahrzeug } from './fahrzeuge.js';
 const V = THREE.Vector3;
 
 // Sonnenscheibe mit Hof und Strahlen; az in Grad von +x nach +z, el Hoehe in Grad. Haengt am Himmel und wandert mit der Kamera.
@@ -37,3 +37,6 @@ export function notizseite(zeichne, teile) {
     c.restore(); c.fillStyle = '#3a2a22'; for (let i = 0; i < 15; i++) { const X = w * (0.07 + (i * 0.86) / 14); c.beginPath(); c.arc(X, h * 0.055, w * 0.007, 0, 7); c.fill(); }
   };
 }
+
+// Parkende Wagen in den Einfahrten: [[haus 0..8, typ, farbe], ...]
+export function einfahrten(o, liste) { return liste.map(([h, typ, farbe]) => { const T = o.punkte.haeuser[h], p = T.punkte.einfahrt, a = new Fahrzeug(typ, { grob: true, farbe }); a.g.position.set(p.x, 0.04, p.z - T.seite * 0.4); a.g.rotation.y = T.seite > 0 ? -Math.PI / 2 : Math.PI / 2; a.zeige({}, 0); o.scene.add(a.g); return a; }); }

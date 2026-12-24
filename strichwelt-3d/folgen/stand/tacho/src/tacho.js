@@ -3,6 +3,7 @@ import { folge } from './folge.js';
 import * as A from './tacho_1.js';
 import * as B from './tacho_2.js';
 import * as C from './tacho_3.js';
+import { neuwagen } from './tacho_3a.js';
 import * as D from './tacho_4.js';
 import * as E from './tacho_5.js';
 import * as BR from './tacho_b1.js';
@@ -18,13 +19,10 @@ export async function build(R, plan, q) {
   const v = 2 / 30, P = (w, n) => plan.an(w, n) - v;
   return folge(R, plan, [
     { id: 's1', ab: 0, bau: A.s1 },
-    { id: 's2', ab: P('and the engine'), rein: { art: 'reiss', dauer: 0.2 }, bau: A.s2 },
     { id: 's34', ab: P('the buyer'), bau: A.s34 },
-    { id: 's5', ab: P('She pays'), rein: { art: 'reissrechts', dauer: 0.24 }, bau: B.s5 },
     { id: 's6', ab: P('By Friday'), rein: { art: 'reisshoch', dauer: 0.26 }, bau: B.s6 },
     { id: 's78', ab: P('He loves'), rein: { art: 'blende', dauer: 0.3 }, bau: B.s78 },
-    // gleiche id = gleiche gebaute Welt (Nacht auf Dales Hof)
-    { id: 'nacht', ab: P('He buys'), rein: { art: 'blende', dauer: 0.26 }, bau: C.nacht },
+    { id: 'neuwagen', ab: P('He buys'), rein: { art: 'blende', dauer: 0.3 }, bau: neuwagen },
     { id: 's10', ab: P('Then the DMV'), bau: C.s10 },
     { id: 'nacht', ab: P("She's"), bau: C.nacht },
     { id: 'regen', ab: P('On a wet'), bau: BR.regen },
