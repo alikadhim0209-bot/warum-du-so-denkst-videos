@@ -14,7 +14,7 @@ export const szenen = (plan) => {
   return [
     // 12a: der gruene Wagen im Regen
     { id: 'regen', ab: T12, rein: { art: 'blende', dauer: 0.34 }, bau(R, plan, S) {
-      const o = wald(R), w = o.w, cam = new Kamera(), B = buehne(o), s = (t) => -109 + 36 * (t - S.ab), q = effekt.pfuetze({ art: 'rad', ort: (t) => w(s(t) - 1.4, 0, 1.75), t0: S.ab - 1, t1: 1e9, fahrt: [1, 0, 0.35], seiten: [1, -1] }); B.add(q.g);
+      const o = wald(R), w = o.w, cam = new Kamera(), B = buehne(o), s = (t) => -94 + 25 * (t - S.ab), q = effekt.pfuetze({ art: 'rad', ort: (t) => w(s(t) - 1.4, 0, 1.75), t0: S.ab - 1, t1: 1e9, fahrt: [1, 0, 0.35], seiten: [1, -1] }); B.add(q.g);
       return { scene: o.scene, look: o.look, cam, zeige(t) { B.vor(); const X = s(t); cam.stelle([[S.ab, w(-50, 0.85, -1.4), w(-72, 2.4, 1.4), 46], [T12b + 0.1, w(-52, 0.7, -1.7), w(-68, 1.5, 1.6), 50]], t, { wackeln: 0.01 }); o.stelle(t, cam, { auto: [X, 1.75, { licht: 2 }], dale: {}, ruhig: TEE(t) }); q.zeige(t, cam); o.zeige(t, cam); } };
     } },
     // 12b: keine Polizei weit und breit
@@ -28,8 +28,8 @@ export const szenen = (plan) => {
     { id: 'stuhl', ab: T12c, bau(R, plan, S) {
       const o = wald(R), w = o.w, cam = new Kamera(), B = buehne(o), dm = effekt.dampf({ ort: [0, 0, 0], groesse: 0.16 }); B.add(dm.g); const tz = an('two', 1) - 0.1, tn = an('across') - 0.05;
       return { scene: o.scene, look: o.look, cam, zeige(t) { B.vor(); const licht = weich(tn, T13, t);
-        cam.stelle(t < tz ? [[S.ab, w(0.2, 1.38, 6.0), w(4.0, 1.42, 5.15), 42], [tz, w(0.7, 1.34, 6.0), w(4.0, 1.4, 5.2), 40]] : [[tz, w(-1.6, 0.36, 2.2), w(2.2, 0.62, 3.9), 46], [tn, w(-2.6, 0.5, 1.5), w(2.8, 0.95, 4.1), 48], [T13 + 0.1, w(-3.4, 0.55, 1.1), w(3.0, 1.1, 4.0), 48]], t, { wackeln: 0.005 });
-        const rühr = t < an('folding'); o.stelle(t, cam, { ruhig: { ...TEE(t), ...(rühr ? { hand: { l: [-0.34, 0.8], r: [0.36 + 0.03 * Math.cos(t * 9), 0.72 + 0.015 * Math.sin(t * 9)] } } : {}), schaut: t > tn + 0.25 ? cam : undefined, gesicht: { augen: 'halb', brauen: t > tn + 0.3 ? 'hoch' : 'normal', mund: 'zu' } } });
+        cam.stelle(t < tz ? [[S.ab, w(0.2, 1.38, 6.0), w(4.0, 1.42, 5.15), 42], [tz, w(0.7, 1.34, 6.0), w(4.0, 1.42, 5.2), 35]] : [[tz, w(-1.6, 0.36, 2.2), w(2.2, 0.62, 3.9), 46], [tn, w(-2.6, 0.5, 1.5), w(2.8, 0.95, 4.1), 48], [T13 + 0.1, w(-3.4, 0.55, 1.1), w(3.0, 1.1, 4.0), 48]], t, { wackeln: 0.005 });
+        const rühr = t < an('folding'); o.stelle(t, cam, { ruhig: { ...TEE(t), ...(t > an('chair') - 0.02 && t < tz ? { hand: { l: [-0.34, 0.8], r: [0.36 - 0.43 * u01(t, an('chair'), an('chair') + 0.16), 0.72 + 0.38 * u01(t, an('chair'), an('chair') + 0.16)] } } : rühr ? { hand: { l: [-0.34, 0.8], r: [0.36 + 0.03 * Math.cos(t * 9), 0.72 + 0.015 * Math.sin(t * 9)] } } : {}), schaut: t > tn + 0.25 ? cam : undefined, gesicht: { augen: 'halb', brauen: t > tn + 0.3 ? 'hoch' : 'normal', mund: 'zu' } } });
         o.zeige(t, cam); } };
     } },
     // 13a: Vollgas

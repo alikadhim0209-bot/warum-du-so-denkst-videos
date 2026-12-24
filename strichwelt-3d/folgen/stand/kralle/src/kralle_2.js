@@ -52,7 +52,7 @@ function einfahrt(R, plan, S) {
   co.gruppe.rotation.order = 'YXZ'; const huelle = new THREE.Group(); huelle.position.set(-3.4, 0.02, 19.0); huelle.rotation.y = Math.PI / 2; o.scene.add(huelle); huelle.add(co.gruppe);
   const ich = B.neu(new IchHaende({ licht: 'innen', dick: 0.075 })), D = B.fig('dale'), tisch = B.neu(fruehstueck(o.W)), stuhl = B.neu(requisite('klappstuhl', { farbe: 0xffffff })), tasse = B.neu(requisite('kaffeetasse', { text: null, mass: 1.25 }));
   const TX = 0.7, TZ = 8.9; tisch.position.set(TX, 0.05, TZ); stuhl.position.set(TX + 0.05, 0.05, TZ - 0.62);
-  const kaffee = farbschirm(o.scene, 0x1c0b04), dampf = B.neu(effekt.dampf({ ort: [TX + 0.2, 0.92, TZ + 0.1], groesse: 0.25 })), hup = effekt.tempolinien({ art: 'bild', staerke: 0.7 }); B.neu(hup);
+  const kaffee = farbschirm(o.scene, 0x6b3a1c), dampf = B.neu(effekt.dampf({ ort: [TX + 0.2, 0.92, TZ + 0.1], groesse: 0.25 })), hup = effekt.tempolinien({ art: 'bild', staerke: 0.7 }); B.neu(hup);
   { const tb = co.teile.tablet.parent; tb.position.set(-0.115, 1.13, -0.62); tb.rotation.set(-0.12, -0.1, 0); tb.scale.setScalar(1.02); }
   const innen = o.licht([-3.4, 2.4, 18.2], { farbe: 0xffe0b0, k: 5, weite: 6 });
   return { scene: o.scene, look: o.look, cam, zeige(T) {

@@ -52,6 +52,7 @@ const ruhe = (plan) => ({ id: 'ruhe', ab: plan.an('Soon') - 0.05, bau(R, plan, S
   // Vorbeifahrten: [Beginn, Richtung]; z = Bahn ueber Gehweg und Rasen
   const F = [[tG, -1], [tG + 0.68, 1], [tA + 0.02, -1]], V0 = 17, staub = F.map(([a, r]) => { const e = effekt.reifenqualm({ quelle: (t) => [1.55 - r * 6 + r * V0 * (t - a) - r * 1.6, 0.15, 10.6], t0: a + 0.05, t1: a + 0.62, licht: 0.5 }); o.scene.add(e.g); return e; });
   const lampe = o.licht([1.55, 2.6, 17.2], { k: 9, weite: 8, farbe: 0xffc27a });
+  const flur = o.licht([1.1, 2.0, 21.2], { k: 7, weite: 6, farbe: 0xffc27a });
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const auf = weich(S.ab, S.ab + 0.32, t), hoch = weich(fort, S.bis, t);
     let i = 0; F.forEach(([a], j) => { if (t >= a) i = j; }); const [a, r] = F[i], x = 1.55 - r * 6 + r * V0 * (t - a), wumm = Math.exp(-(((t - a - 0.35) * 5) ** 2));
@@ -90,8 +91,8 @@ const garage = (plan) => ({ id: 'garage', ab: plan.an('Business') - 0.05, bau(R,
     L.a.zeige({ licht: 0.5, brems: wumm > 0.2 ? 1 : 0, nick: -0.03 * wumm, federn: 0.04 * wumm * Math.sin(t * 60) }, t); L.orgel.stelle(an(tO + 0.02, tO + 0.45, t) * (t > tO ? 1 : 0), wumm);
     // Dale: tanzt vor dem Geld, bueckt sich, reisst den Topf heraus, wirft ihn ueber die Schulter
     const bueck = weich(tM - 0.5, tM - 0.2, t) * (1 - weich(tM + 0.12, tM + 0.3, t)), wirf = Math.max(0, t - tO), freu = t > tO + 0.25; dale.g.position.set(XG - 0.72, 0.05, 9.35);
-    dale.zeige({ haltung: bueck > 0.45 ? 'buecktsich' : freu ? (wumm > 0.25 ? 'jubelt' : 'verschraenkt') : t < tM - 0.5 ? 'inhueften' : 'steht', richtung: bueck > 0.45 ? -0.6 : -0.15, gesicht: { augen: 'halb', brauen: 'frech', mund: bueck > 0.4 ? 'zaehne' : 'grinsen' }, hand: bueck > 0.45 ? { l: topf.position.clone() } : t > tM + 0.1 && wirf < 0.12 ? { l: [-0.35, 1.0 + 6 * wirf] } : undefined, wind: 0.8 * wumm, stoss: 0.5 * wumm, versatz: [0, freu ? 0.05 * wumm : 0] }, cam, t);
     const zieh = weich(tM - 0.12, tM + 0.16, t), T0 = [XG + 0.1, 0.34, 9.95], T1 = [XG - 0.42, 1.02, 9.1]; topf.position.set(...H.misch3(T0, T1, zieh)); topf.rotation.set(0, 0.2, 0.1 + 0.5 * zieh); if (wirf > 0) { topf.position.set(T1[0] - 1.4 * wirf, T1[1] + 4.6 * wirf - 5.2 * wirf * wirf, T1[2] - 3.4 * wirf); topf.rotation.set(wirf * 6, wirf * 9, wirf * 11); } topf.visible = topf.position.y > -0.3;
+    dale.zeige({ haltung: bueck > 0.45 ? 'buecktsich' : freu ? (wumm > 0.25 ? 'jubelt' : 'verschraenkt') : t < tM - 0.5 ? 'inhueften' : 'steht', richtung: bueck > 0.45 ? -0.6 : -0.15, gesicht: { augen: 'halb', brauen: 'frech', mund: bueck > 0.4 ? 'zaehne' : 'grinsen' }, hand: bueck > 0.45 ? { l: topf.position.clone() } : t > tM + 0.1 && wirf < 0.12 ? { l: [-0.35, 1.0 + 6 * wirf] } : undefined, wind: 0.8 * wumm, stoss: 0.5 * wumm, versatz: [0, freu ? 0.05 * wumm : 0] }, cam, t);
     tafelM.userData.male(t < G[0] ? '$50' : t < G[1] ? '$200' : t < G[2] ? '$400' : '$900'); const kl = G.reduce((s, g) => s + H.stoss(t, g, 0.35, 5), 0); staender.scale.set(1 + 0.08 * kl, 1 + 0.12 * kl, 1); 
     flammen.forEach((e) => e.zeige(t, cam)); qualm.zeige(t, cam); berg.zeige(t, cam); regen.zeige(t, cam);
     const hs = weich(G[2] + 0.16, G[2] + 0.36, t); hand.zeige(hs > 0.01 ? { l: { ziel: [-1.5 + 0.92 * hs + 0.012 * Math.sin(t * 60), -0.16 + 0.1 * hs], haelt: { was: 'geldbuendel', gross: 0.8 }, von: [-1.6, -0.75] } } : {}, cam, t);

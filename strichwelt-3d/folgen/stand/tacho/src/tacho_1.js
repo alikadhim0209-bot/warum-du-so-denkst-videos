@@ -91,6 +91,7 @@ export function s34(R, plan, S) {
   const x = (t) => zA - 6.5 * (1 - raus(t, S.ab - 0.9, tHalt)); // geschobener Wagen
   const innen = (t) => t > tT + 0.36 && t < t4 + 0.12;
   const wT = wort(a, 'TAXI', 4), wX = wort(a, 'TAXI', 3), folie = a.folien[1].m;
+  const blink = [0, 1].map((i) => effekt.glanz({ ort: w([-0.385, -0.2][i], [0.985, 0.955][i], -0.47), t0: plan.an(['nine', 'thousand'][i]), dauer: 0.42, groesse: 0.055 })); o.scene.add(...blink.map((e) => e.g));
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const drinnen = innen(t), tap = (q) => Math.max(0, 1 - Math.abs(t - q) / 0.07);
     // Wagen (aussen) bzw. Cockpit (innen)
@@ -123,11 +124,11 @@ export function s34(R, plan, S) {
     }
     dale.g.visible = !drinnen;
     // Dale im Fenster (Innenansicht), tippt zweimal
-    if (drinnen) { const q = Math.max(tap(tT + 0.55), tap(tT + 0.85)), zi = new V(...w(-0.4, 1.005, -0.50 - 0.02 * q)).add(new V(0, 0.035 * (1 - q), 0)), geht = sm(t, t9 + 0.15, t9 + 0.45); drin.g.position.set(...w(-0.98 - 0.25 * geht, -0.12, -0.5)); drin.zeige({ haltung: 'steht', richtung: 0.7, neigung: 0.24, gesicht: { augen: 'halb', brauen: 'frech', mund: 'grinsen' }, blick: [0.8, 0.6], schaut: t > tT + 0.95 ? cam : undefined, hand: { r: { ziel: zi, form: 'finger', zeig: -1.0, vor: true } } }, cam, t); }
+    if (drinnen) { const q = Math.max(tap(tT + 0.55), tap(tT + 0.85)), geht = sm(t, t9 - 0.02, t9 + 0.3), zi = new V(...w(-0.4 - 0.36 * geht, 1.005 + 0.08 * geht, -0.50 - 0.02 * q)).add(new V(0, 0.035 * (1 - q), 0)); drin.g.position.set(...w(-0.98 - 0.25 * geht, -0.12, -0.5)); drin.zeige({ haltung: 'steht', richtung: 0.7, neigung: 0.24, gesicht: { augen: 'halb', brauen: 'frech', mund: 'grinsen' }, blick: [0.8, 0.6], schaut: t > tT + 0.95 ? cam : undefined, hand: { r: { ziel: zi, form: 'finger', zeig: -1.0, vor: true } } }, cam, t); }
     drin.g.visible = drinnen;
     // Koffer: springt aus dem Kofferraum, rutscht auf die Einfahrt, verschwindet unter dem Wagen
     const kz = raus(t, tKof + 0.05, tKof + 0.36), sch = sm(t, tKof + 0.55, tKof + 0.75); k.visible = t > tKof + 0.03; k.position.set(mi(-3.0, -1.75, kz) - 0.95 * sch, mi(0.62, 0.05, kz) + 0.5 * Math.sin(kz * PI) * (1 - kz) + 0.12 * sch, mi(7.75, 8.02, kz) + 0.3 * sch); k.rotation.set(0, PI / 2, 0.2 * (1 - kz) - 1.45 * sm(t, tKof + 0.5, tKof + 0.66));
-    c.zeige(t, cam, { tempo: 0, km: 9000, pendel: [0, 0], hub: 0.03 }); c.gruppe.position.x = -3.4;
+    c.zeige(t, cam, { tempo: 0, km: 9000, pendel: [0, 0], hub: 0.03 }); c.gruppe.position.x = -3.4; for (const e of blink) e.zeige(t, cam);
     o.zeige(t, cam);
   } };
 }
