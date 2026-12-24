@@ -1,0 +1,468 @@
+{
+ "vorlaeufig": true,
+ "dauer": 31.608,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Nachts klingelt es auf dem Friedhof.",
+   "start": 0.12,
+   "ende": 2.244,
+   "woerter": [
+    {
+     "w": "Nachts",
+     "start": 0.12,
+     "ende": 0.501
+    },
+    {
+     "w": "klingelt",
+     "start": 0.53,
+     "ende": 1.019
+    },
+    {
+     "w": "es",
+     "start": 1.056,
+     "ende": 1.219
+    },
+    {
+     "w": "auf",
+     "start": 1.232,
+     "ende": 1.449
+    },
+    {
+     "w": "dem",
+     "start": 1.466,
+     "ende": 1.683
+    },
+    {
+     "w": "Friedhof.",
+     "start": 1.7,
+     "ende": 2.244
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Aus einem Grab!",
+   "start": 2.534,
+   "ende": 3.446,
+   "woerter": [
+    {
+     "w": "Aus",
+     "start": 2.534,
+     "ende": 2.752
+    },
+    {
+     "w": "einem",
+     "start": 2.768,
+     "ende": 3.095
+    },
+    {
+     "w": "Grab!",
+     "start": 3.119,
+     "ende": 3.446
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Vor zweihundert Jahren ging die Angst um, lebendig begraben zu werden.",
+   "start": 3.72,
+   "ende": 7.961,
+   "woerter": [
+    {
+     "w": "Vor",
+     "start": 3.72,
+     "ende": 3.938
+    },
+    {
+     "w": "zweihundert",
+     "start": 3.954,
+     "ende": 4.607
+    },
+    {
+     "w": "Jahren",
+     "start": 4.657,
+     "ende": 5.037
+    },
+    {
+     "w": "ging",
+     "start": 5.066,
+     "ende": 5.338
+    },
+    {
+     "w": "die",
+     "start": 5.359,
+     "ende": 5.576
+    },
+    {
+     "w": "Angst",
+     "start": 5.593,
+     "ende": 5.919
+    },
+    {
+     "w": "um,",
+     "start": 5.944,
+     "ende": 6.161
+    },
+    {
+     "w": "lebendig",
+     "start": 6.298,
+     "ende": 6.787
+    },
+    {
+     "w": "begraben",
+     "start": 6.824,
+     "ende": 7.314
+    },
+    {
+     "w": "zu",
+     "start": 7.351,
+     "ende": 7.514
+    },
+    {
+     "w": "werden.",
+     "start": 7.526,
+     "ende": 7.961
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Also plante ein Arzt Schnüre von Händen und Füßen hinauf zu einer Glocke.",
+   "start": 8.244,
+   "ende": 12.54,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 8.244,
+     "ende": 8.516
+    },
+    {
+     "w": "plante",
+     "start": 8.537,
+     "ende": 8.917
+    },
+    {
+     "w": "ein",
+     "start": 8.946,
+     "ende": 9.164
+    },
+    {
+     "w": "Arzt",
+     "start": 9.18,
+     "ende": 9.452
+    },
+    {
+     "w": "Schnüre",
+     "start": 9.473,
+     "ende": 9.908
+    },
+    {
+     "w": "von",
+     "start": 9.941,
+     "ende": 10.158
+    },
+    {
+     "w": "Händen",
+     "start": 10.175,
+     "ende": 10.555
+    },
+    {
+     "w": "und",
+     "start": 10.584,
+     "ende": 10.802
+    },
+    {
+     "w": "Füßen",
+     "start": 10.818,
+     "ende": 11.144
+    },
+    {
+     "w": "hinauf",
+     "start": 11.169,
+     "ende": 11.55
+    },
+    {
+     "w": "zu",
+     "start": 11.579,
+     "ende": 11.742
+    },
+    {
+     "w": "einer",
+     "start": 11.754,
+     "ende": 12.08
+    },
+    {
+     "w": "Glocke.",
+     "start": 12.105,
+     "ende": 12.54
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Stell dir vor, du wachst unten auf: Du zuckst, es läutet, ein Wächter pumpt Luft hinunter.",
+   "start": 12.823,
+   "ende": 18.586,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 12.823,
+     "ende": 13.149
+    },
+    {
+     "w": "dir",
+     "start": 13.174,
+     "ende": 13.392
+    },
+    {
+     "w": "vor,",
+     "start": 13.408,
+     "ende": 13.68
+    },
+    {
+     "w": "du",
+     "start": 13.821,
+     "ende": 13.984
+    },
+    {
+     "w": "wachst",
+     "start": 13.996,
+     "ende": 14.377
+    },
+    {
+     "w": "unten",
+     "start": 14.406,
+     "ende": 14.732
+    },
+    {
+     "w": "auf:",
+     "start": 14.757,
+     "ende": 15.029
+    },
+    {
+     "w": "Du",
+     "start": 15.169,
+     "ende": 15.332
+    },
+    {
+     "w": "zuckst,",
+     "start": 15.345,
+     "ende": 15.78
+    },
+    {
+     "w": "es",
+     "start": 15.933,
+     "ende": 16.096
+    },
+    {
+     "w": "läutet,",
+     "start": 16.108,
+     "ende": 16.543
+    },
+    {
+     "w": "ein",
+     "start": 16.696,
+     "ende": 16.914
+    },
+    {
+     "w": "Wächter",
+     "start": 16.93,
+     "ende": 17.365
+    },
+    {
+     "w": "pumpt",
+     "start": 17.398,
+     "ende": 17.724
+    },
+    {
+     "w": "Luft",
+     "start": 17.749,
+     "ende": 18.021
+    },
+    {
+     "w": "hinunter.",
+     "start": 18.042,
+     "ende": 18.586
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Aber auch Tote könnten läuten, weil Körper beim Zerfall anschwellen.",
+   "start": 18.877,
+   "ende": 22.98,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 18.877,
+     "ende": 19.149
+    },
+    {
+     "w": "auch",
+     "start": 19.169,
+     "ende": 19.441
+    },
+    {
+     "w": "Tote",
+     "start": 19.462,
+     "ende": 19.734
+    },
+    {
+     "w": "könnten",
+     "start": 19.754,
+     "ende": 20.189
+    },
+    {
+     "w": "läuten,",
+     "start": 20.222,
+     "ende": 20.657
+    },
+    {
+     "w": "weil",
+     "start": 20.81,
+     "ende": 21.082
+    },
+    {
+     "w": "Körper",
+     "start": 21.103,
+     "ende": 21.483
+    },
+    {
+     "w": "beim",
+     "start": 21.512,
+     "ende": 21.784
+    },
+    {
+     "w": "Zerfall",
+     "start": 21.805,
+     "ende": 22.24
+    },
+    {
+     "w": "anschwellen.",
+     "start": 22.273,
+     "ende": 22.98
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Eine Rettung ist nicht belegt.",
+   "start": 23.283,
+   "ende": 25.064,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 23.283,
+     "ende": 23.555
+    },
+    {
+     "w": "Rettung",
+     "start": 23.576,
+     "ende": 24.011
+    },
+    {
+     "w": "ist",
+     "start": 24.044,
+     "ende": 24.261
+    },
+    {
+     "w": "nicht",
+     "start": 24.278,
+     "ende": 24.604
+    },
+    {
+     "w": "belegt.",
+     "start": 24.629,
+     "ende": 25.064
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Wer klingelt dann nachts?",
+   "start": 25.347,
+   "ende": 26.835,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 25.347,
+     "ende": 25.564
+    },
+    {
+     "w": "klingelt",
+     "start": 25.581,
+     "ende": 26.07
+    },
+    {
+     "w": "dann",
+     "start": 26.107,
+     "ende": 26.379
+    },
+    {
+     "w": "nachts?",
+     "start": 26.4,
+     "ende": 26.835
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Bei einem ähnlichen Wecker warnte ein Arzt ausgerechnet vor Eulen.",
+   "start": 27.118,
+   "ende": 31.008,
+   "woerter": [
+    {
+     "w": "Bei",
+     "start": 27.118,
+     "ende": 27.335
+    },
+    {
+     "w": "einem",
+     "start": 27.352,
+     "ende": 27.678
+    },
+    {
+     "w": "ähnlichen",
+     "start": 27.703,
+     "ende": 28.247
+    },
+    {
+     "w": "Wecker",
+     "start": 28.288,
+     "ende": 28.668
+    },
+    {
+     "w": "warnte",
+     "start": 28.697,
+     "ende": 29.078
+    },
+    {
+     "w": "ein",
+     "start": 29.107,
+     "ende": 29.324
+    },
+    {
+     "w": "Arzt",
+     "start": 29.341,
+     "ende": 29.613
+    },
+    {
+     "w": "ausgerechnet",
+     "start": 29.633,
+     "ende": 30.34
+    },
+    {
+     "w": "vor",
+     "start": 30.394,
+     "ende": 30.611
+    },
+    {
+     "w": "Eulen.",
+     "start": 30.628,
+     "ende": 31.008
+    }
+   ]
+  }
+ ]
+}

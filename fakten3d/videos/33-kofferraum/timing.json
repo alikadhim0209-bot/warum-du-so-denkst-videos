@@ -1,0 +1,463 @@
+{
+ "vorlaeufig": true,
+ "dauer": 31.139,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Der Deckel knallt zu, und du liegst im Kofferraum.",
+   "start": 0.12,
+   "ende": 3.174,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 0.12,
+     "ende": 0.338
+    },
+    {
+     "w": "Deckel",
+     "start": 0.354,
+     "ende": 0.735
+    },
+    {
+     "w": "knallt",
+     "start": 0.764,
+     "ende": 1.144
+    },
+    {
+     "w": "zu,",
+     "start": 1.173,
+     "ende": 1.391
+    },
+    {
+     "w": "und",
+     "start": 1.527,
+     "ende": 1.745
+    },
+    {
+     "w": "du",
+     "start": 1.761,
+     "ende": 1.924
+    },
+    {
+     "w": "liegst",
+     "start": 1.937,
+     "ende": 2.317
+    },
+    {
+     "w": "im",
+     "start": 2.346,
+     "ende": 2.509
+    },
+    {
+     "w": "Kofferraum.",
+     "start": 2.522,
+     "ende": 3.174
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Im Dunkeln leuchtet ein Griff.",
+   "start": 3.474,
+   "ende": 5.258,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 3.474,
+     "ende": 3.637
+    },
+    {
+     "w": "Dunkeln",
+     "start": 3.649,
+     "ende": 4.084
+    },
+    {
+     "w": "leuchtet",
+     "start": 4.117,
+     "ende": 4.607
+    },
+    {
+     "w": "ein",
+     "start": 4.644,
+     "ende": 4.861
+    },
+    {
+     "w": "Griff.",
+     "start": 4.878,
+     "ende": 5.258
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Zieh daran, und das Schloss springt auf.",
+   "start": 5.537,
+   "ende": 8.035,
+   "woerter": [
+    {
+     "w": "Zieh",
+     "start": 5.537,
+     "ende": 5.809
+    },
+    {
+     "w": "daran,",
+     "start": 5.83,
+     "ende": 6.21
+    },
+    {
+     "w": "und",
+     "start": 6.359,
+     "ende": 6.577
+    },
+    {
+     "w": "das",
+     "start": 6.593,
+     "ende": 6.811
+    },
+    {
+     "w": "Schloss",
+     "start": 6.827,
+     "ende": 7.262
+    },
+    {
+     "w": "springt",
+     "start": 7.295,
+     "ende": 7.73
+    },
+    {
+     "w": "auf.",
+     "start": 7.763,
+     "ende": 8.035
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "In den USA ist so ein Ausweg für neue Limousinen seit zweitausendeins Pflicht.",
+   "start": 8.306,
+   "ende": 12.89,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 8.306,
+     "ende": 8.469
+    },
+    {
+     "w": "den",
+     "start": 8.481,
+     "ende": 8.699
+    },
+    {
+     "w": "USA",
+     "start": 8.715,
+     "ende": 8.933
+    },
+    {
+     "w": "ist",
+     "start": 8.949,
+     "ende": 9.167
+    },
+    {
+     "w": "so",
+     "start": 9.183,
+     "ende": 9.346
+    },
+    {
+     "w": "ein",
+     "start": 9.359,
+     "ende": 9.576
+    },
+    {
+     "w": "Ausweg",
+     "start": 9.593,
+     "ende": 9.973
+    },
+    {
+     "w": "für",
+     "start": 10.002,
+     "ende": 10.22
+    },
+    {
+     "w": "neue",
+     "start": 10.236,
+     "ende": 10.508
+    },
+    {
+     "w": "Limousinen",
+     "start": 10.529,
+     "ende": 11.127
+    },
+    {
+     "w": "seit",
+     "start": 11.172,
+     "ende": 11.444
+    },
+    {
+     "w": "zweitausendeins",
+     "start": 11.465,
+     "ende": 12.335
+    },
+    {
+     "w": "Pflicht.",
+     "start": 12.401,
+     "ende": 12.89
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Vorher starben dort elf Kinder in Kofferräumen, binnen drei Wochen.",
+   "start": 13.177,
+   "ende": 17.242,
+   "woerter": [
+    {
+     "w": "Vorher",
+     "start": 13.177,
+     "ende": 13.558
+    },
+    {
+     "w": "starben",
+     "start": 13.587,
+     "ende": 14.022
+    },
+    {
+     "w": "dort",
+     "start": 14.055,
+     "ende": 14.327
+    },
+    {
+     "w": "elf",
+     "start": 14.347,
+     "ende": 14.565
+    },
+    {
+     "w": "Kinder",
+     "start": 14.581,
+     "ende": 14.962
+    },
+    {
+     "w": "in",
+     "start": 14.991,
+     "ende": 15.154
+    },
+    {
+     "w": "Kofferräumen,",
+     "start": 15.166,
+     "ende": 15.928
+    },
+    {
+     "w": "binnen",
+     "start": 16.105,
+     "ende": 16.486
+    },
+    {
+     "w": "drei",
+     "start": 16.515,
+     "ende": 16.787
+    },
+    {
+     "w": "Wochen.",
+     "start": 16.807,
+     "ende": 17.242
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Aber in Europa fehlt so eine Pflicht offenbar.",
+   "start": 17.525,
+   "ende": 20.234,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 17.525,
+     "ende": 17.797
+    },
+    {
+     "w": "in",
+     "start": 17.818,
+     "ende": 17.981
+    },
+    {
+     "w": "Europa",
+     "start": 17.993,
+     "ende": 18.374
+    },
+    {
+     "w": "fehlt",
+     "start": 18.403,
+     "ende": 18.729
+    },
+    {
+     "w": "so",
+     "start": 18.754,
+     "ende": 18.917
+    },
+    {
+     "w": "eine",
+     "start": 18.929,
+     "ende": 19.201
+    },
+    {
+     "w": "Pflicht",
+     "start": 19.222,
+     "ende": 19.657
+    },
+    {
+     "w": "offenbar.",
+     "start": 19.69,
+     "ende": 20.234
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Stell dir vor, nichts leuchtet: Dann versuch die Rückbank oder die Notentriegelung.",
+   "start": 20.525,
+   "ende": 25.609,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 20.525,
+     "ende": 20.851
+    },
+    {
+     "w": "dir",
+     "start": 20.876,
+     "ende": 21.093
+    },
+    {
+     "w": "vor,",
+     "start": 21.11,
+     "ende": 21.382
+    },
+    {
+     "w": "nichts",
+     "start": 21.522,
+     "ende": 21.903
+    },
+    {
+     "w": "leuchtet:",
+     "start": 21.932,
+     "ende": 22.476
+    },
+    {
+     "w": "Dann",
+     "start": 22.637,
+     "ende": 22.909
+    },
+    {
+     "w": "versuch",
+     "start": 22.929,
+     "ende": 23.364
+    },
+    {
+     "w": "die",
+     "start": 23.397,
+     "ende": 23.615
+    },
+    {
+     "w": "Rückbank",
+     "start": 23.631,
+     "ende": 24.121
+    },
+    {
+     "w": "oder",
+     "start": 24.158,
+     "ende": 24.43
+    },
+    {
+     "w": "die",
+     "start": 24.45,
+     "ende": 24.668
+    },
+    {
+     "w": "Notentriegelung.",
+     "start": 24.684,
+     "ende": 25.609
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Wo die sitzt, steht im Handbuch.",
+   "start": 25.929,
+   "ende": 27.938,
+   "woerter": [
+    {
+     "w": "Wo",
+     "start": 25.929,
+     "ende": 26.092
+    },
+    {
+     "w": "die",
+     "start": 26.104,
+     "ende": 26.322
+    },
+    {
+     "w": "sitzt,",
+     "start": 26.338,
+     "ende": 26.719
+    },
+    {
+     "w": "steht",
+     "start": 26.868,
+     "ende": 27.194
+    },
+    {
+     "w": "im",
+     "start": 27.219,
+     "ende": 27.382
+    },
+    {
+     "w": "Handbuch.",
+     "start": 27.394,
+     "ende": 27.938
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Das liegt vorn, und du liegst hinten.",
+   "start": 28.229,
+   "ende": 30.539,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 28.229,
+     "ende": 28.447
+    },
+    {
+     "w": "liegt",
+     "start": 28.463,
+     "ende": 28.789
+    },
+    {
+     "w": "vorn,",
+     "start": 28.814,
+     "ende": 29.14
+    },
+    {
+     "w": "und",
+     "start": 29.285,
+     "ende": 29.503
+    },
+    {
+     "w": "du",
+     "start": 29.519,
+     "ende": 29.682
+    },
+    {
+     "w": "liegst",
+     "start": 29.695,
+     "ende": 30.075
+    },
+    {
+     "w": "hinten.",
+     "start": 30.104,
+     "ende": 30.539
+    }
+   ]
+  }
+ ]
+}

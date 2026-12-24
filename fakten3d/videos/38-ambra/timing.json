@@ -1,0 +1,458 @@
+{
+ "vorlaeufig": true,
+ "dauer": 32.673,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieser Klumpen stinkt.",
+   "start": 0.12,
+   "ende": 1.433,
+   "woerter": [
+    {
+     "w": "Dieser",
+     "start": 0.12,
+     "ende": 0.501
+    },
+    {
+     "w": "Klumpen",
+     "start": 0.53,
+     "ende": 0.965
+    },
+    {
+     "w": "stinkt.",
+     "start": 0.998,
+     "ende": 1.433
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Wert: rund anderthalb Millionen Dollar.",
+   "start": 1.716,
+   "ende": 4.143,
+   "woerter": [
+    {
+     "w": "Wert:",
+     "start": 1.716,
+     "ende": 2.042
+    },
+    {
+     "w": "rund",
+     "start": 2.187,
+     "ende": 2.459
+    },
+    {
+     "w": "anderthalb",
+     "start": 2.479,
+     "ende": 3.077
+    },
+    {
+     "w": "Millionen",
+     "start": 3.123,
+     "ende": 3.667
+    },
+    {
+     "w": "Dollar.",
+     "start": 3.708,
+     "ende": 4.143
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Fischer im Jemen holten ihn aus einem toten Pottwal.",
+   "start": 4.426,
+   "ende": 7.489,
+   "woerter": [
+    {
+     "w": "Fischer",
+     "start": 4.426,
+     "ende": 4.861
+    },
+    {
+     "w": "im",
+     "start": 4.894,
+     "ende": 5.057
+    },
+    {
+     "w": "Jemen",
+     "start": 5.069,
+     "ende": 5.395
+    },
+    {
+     "w": "holten",
+     "start": 5.42,
+     "ende": 5.801
+    },
+    {
+     "w": "ihn",
+     "start": 5.83,
+     "ende": 6.047
+    },
+    {
+     "w": "aus",
+     "start": 6.064,
+     "ende": 6.281
+    },
+    {
+     "w": "einem",
+     "start": 6.298,
+     "ende": 6.624
+    },
+    {
+     "w": "toten",
+     "start": 6.649,
+     "ende": 6.975
+    },
+    {
+     "w": "Pottwal.",
+     "start": 7.0,
+     "ende": 7.489
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Pottwale fressen Tintenfische, aber deren Schnäbel sind unverdaulich.",
+   "start": 7.776,
+   "ende": 11.934,
+   "woerter": [
+    {
+     "w": "Pottwale",
+     "start": 7.776,
+     "ende": 8.266
+    },
+    {
+     "w": "fressen",
+     "start": 8.303,
+     "ende": 8.738
+    },
+    {
+     "w": "Tintenfische,",
+     "start": 8.771,
+     "ende": 9.532
+    },
+    {
+     "w": "aber",
+     "start": 9.71,
+     "ende": 9.982
+    },
+    {
+     "w": "deren",
+     "start": 10.002,
+     "ende": 10.328
+    },
+    {
+     "w": "Schnäbel",
+     "start": 10.353,
+     "ende": 10.843
+    },
+    {
+     "w": "sind",
+     "start": 10.88,
+     "ende": 11.152
+    },
+    {
+     "w": "unverdaulich.",
+     "start": 11.172,
+     "ende": 11.934
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Manche rutschen in den Darm, deshalb entsteht dort wohl eine wachsige Schutzmasse: Ambra.",
+   "start": 12.241,
+   "ende": 17.717,
+   "woerter": [
+    {
+     "w": "Manche",
+     "start": 12.241,
+     "ende": 12.622
+    },
+    {
+     "w": "rutschen",
+     "start": 12.651,
+     "ende": 13.14
+    },
+    {
+     "w": "in",
+     "start": 13.177,
+     "ende": 13.34
+    },
+    {
+     "w": "den",
+     "start": 13.353,
+     "ende": 13.57
+    },
+    {
+     "w": "Darm,",
+     "start": 13.587,
+     "ende": 13.913
+    },
+    {
+     "w": "deshalb",
+     "start": 14.058,
+     "ende": 14.493
+    },
+    {
+     "w": "entsteht",
+     "start": 14.526,
+     "ende": 15.015
+    },
+    {
+     "w": "dort",
+     "start": 15.052,
+     "ende": 15.324
+    },
+    {
+     "w": "wohl",
+     "start": 15.345,
+     "ende": 15.617
+    },
+    {
+     "w": "eine",
+     "start": 15.637,
+     "ende": 15.909
+    },
+    {
+     "w": "wachsige",
+     "start": 15.93,
+     "ende": 16.419
+    },
+    {
+     "w": "Schutzmasse:",
+     "start": 16.456,
+     "ende": 17.163
+    },
+    {
+     "w": "Ambra.",
+     "start": 17.337,
+     "ende": 17.717
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Frisch stinkt sie.",
+   "start": 17.996,
+   "ende": 19.087,
+   "woerter": [
+    {
+     "w": "Frisch",
+     "start": 17.996,
+     "ende": 18.377
+    },
+    {
+     "w": "stinkt",
+     "start": 18.406,
+     "ende": 18.786
+    },
+    {
+     "w": "sie.",
+     "start": 18.815,
+     "ende": 19.087
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Doch nach Jahren im Meer duftet sie süßlich.",
+   "start": 19.358,
+   "ende": 21.953,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 19.358,
+     "ende": 19.63
+    },
+    {
+     "w": "nach",
+     "start": 19.65,
+     "ende": 19.922
+    },
+    {
+     "w": "Jahren",
+     "start": 19.943,
+     "ende": 20.323
+    },
+    {
+     "w": "im",
+     "start": 20.352,
+     "ende": 20.515
+    },
+    {
+     "w": "Meer",
+     "start": 20.528,
+     "ende": 20.8
+    },
+    {
+     "w": "duftet",
+     "start": 20.82,
+     "ende": 21.201
+    },
+    {
+     "w": "sie",
+     "start": 21.23,
+     "ende": 21.447
+    },
+    {
+     "w": "süßlich.",
+     "start": 21.464,
+     "ende": 21.953
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Stell dir vor, du findest sie am Strand: In der EU kann das legal Geld bringen, in Australien Ärger.",
+   "start": 22.24,
+   "ende": 28.48,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 22.24,
+     "ende": 22.566
+    },
+    {
+     "w": "dir",
+     "start": 22.591,
+     "ende": 22.809
+    },
+    {
+     "w": "vor,",
+     "start": 22.825,
+     "ende": 23.097
+    },
+    {
+     "w": "du",
+     "start": 23.238,
+     "ende": 23.401
+    },
+    {
+     "w": "findest",
+     "start": 23.413,
+     "ende": 23.848
+    },
+    {
+     "w": "sie",
+     "start": 23.881,
+     "ende": 24.099
+    },
+    {
+     "w": "am",
+     "start": 24.115,
+     "ende": 24.278
+    },
+    {
+     "w": "Strand:",
+     "start": 24.291,
+     "ende": 24.726
+    },
+    {
+     "w": "In",
+     "start": 24.879,
+     "ende": 25.042
+    },
+    {
+     "w": "der",
+     "start": 25.054,
+     "ende": 25.272
+    },
+    {
+     "w": "EU",
+     "start": 25.288,
+     "ende": 25.451
+    },
+    {
+     "w": "kann",
+     "start": 25.464,
+     "ende": 25.736
+    },
+    {
+     "w": "das",
+     "start": 25.756,
+     "ende": 25.974
+    },
+    {
+     "w": "legal",
+     "start": 25.99,
+     "ende": 26.316
+    },
+    {
+     "w": "Geld",
+     "start": 26.341,
+     "ende": 26.613
+    },
+    {
+     "w": "bringen,",
+     "start": 26.634,
+     "ende": 27.123
+    },
+    {
+     "w": "in",
+     "start": 27.28,
+     "ende": 27.443
+    },
+    {
+     "w": "Australien",
+     "start": 27.456,
+     "ende": 28.054
+    },
+    {
+     "w": "Ärger.",
+     "start": 28.099,
+     "ende": 28.48
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Und irgendwo tupft sich jemand Walverdauung hinters Ohr.",
+   "start": 28.759,
+   "ende": 32.073,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 28.759,
+     "ende": 28.976
+    },
+    {
+     "w": "irgendwo",
+     "start": 28.993,
+     "ende": 29.482
+    },
+    {
+     "w": "tupft",
+     "start": 29.519,
+     "ende": 29.845
+    },
+    {
+     "w": "sich",
+     "start": 29.87,
+     "ende": 30.142
+    },
+    {
+     "w": "jemand",
+     "start": 30.163,
+     "ende": 30.543
+    },
+    {
+     "w": "Walverdauung",
+     "start": 30.572,
+     "ende": 31.279
+    },
+    {
+     "w": "hinters",
+     "start": 31.333,
+     "ende": 31.768
+    },
+    {
+     "w": "Ohr.",
+     "start": 31.801,
+     "ende": 32.073
+    }
+   ]
+  }
+ ]
+}
