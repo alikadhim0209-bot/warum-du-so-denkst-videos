@@ -191,9 +191,15 @@ for d in (1.35, 2.15, 2.95): hieb(ende + d, .5)   # nach dem Schwarz: es klopft
 
 # ---- Mischung: Umgebung weicht der Stimme
 h = np.sqrt(np.clip(filt(st.mean(1)**2, None, 10), 0, None)); duck = 1 - .55*np.clip(h/.05, 0, 1); duck = filt(duck, None, 5) if False else np.convolve(duck[::48], np.hanning(121)/60, 'same'); duck = np.interp(T, np.arange(len(duck))*48/SR, duck)
-del wind, meer, regen, rau; aus = kurve([[0, 1], [ende, 1], [ende + .04, 0], [DA, 0]]); m = st*.95 + c(aus)*(mus*c(duck) + bett*c(.35 + .65*duck)) + fx*c(.45 + .55*duck)
+del wind, meer, regen, rau; aus = kurve([[0, 1], [ende, 1], [ende + .04, 0], [DA, 0]]); rest = c(aus)*(mus*c(duck) + bett*c(.35 + .65*duck)) + fx*c(.45 + .55*duck)
+mit = lambda x, z: filt(x[int(z['a']*SR):int(z['b']*SR)].mean(1), 300, 4000); eng = np.ones(N, np.float32)   # leise Saetze im Sturm: alles andere so weit zuruecknehmen, dass die Stimme 10 dB darueber liegt
+for k, z in Z.items():
+    if z.get('w'):
+        u = 20*np.log10(np.sqrt((mit(st*.95, z)**2).mean())/np.sqrt((mit(rest, z)**2).mean()))
+        if u < 10: eng[int((z['a'] - .1)*SR):int((z['b'] + .1)*SR)] = 10**((max(u, 1) - 10)/20)
+n_ = int(.12*SR); q_ = np.cumsum(np.pad(eng, (n_, n_), 'edge'), dtype=np.float64); eng = ((q_[2*n_:] - q_[:-2*n_])/(2*n_))[:N].astype(np.float32); rest *= c(eng); m = st*.95 + rest
 m = filt(m, 28); k = int(.5*SR); m[-k:] *= np.linspace(1, 0, k)[:, None]; m = np.tanh(m*1.4)/1.4; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT')
-q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sb = lambda x: filt(x.mean(1), 300, 4000); a, b = sb(st*.95), sb(c(aus)*(mus*c(duck) + bett*c(.35 + .65*duck)) + fx*c(.45 + .55*duck)); cut = lambda x, t0, t1: x[int(t0*SR):int(t1*SR)]
+q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sb = lambda x: filt(x.mean(1), 300, 4000); a, b = sb(st*.95), sb(rest); cut = lambda x, t0, t1: x[int(t0*SR):int(t1*SR)]
 print('Stimme %.1f  Musik %.1f  Bett %.1f  Effekte %.1f  Spitze %.2f' % (q(st), q(mus), q(bett), q(fx), np.abs(m).max()))
 print('Abstand Stimme (dB):', ' '.join(f"{k}:{q(cut(a, z['a'], z['b'])) - q(cut(b, z['a'], z['b'])):.0f}" for k, z in Z.items() if z.get('w')))
 print('Pegel je 10 s:', ' '.join('%.0f' % q(cut(m, t, t + 10)) for t in range(0, int(DA), 10)))

@@ -327,4 +327,6 @@ Toms erste Zeile („Die Tür klemmt!“) wird zweimal benutzt und im Ton gedäm
 ## Stand
 - **24.12.: Bau fertig.** Figuren, vier Orte, Requisiten, Spiel, Kamera, Licht und Untertitel stehen (`web/film-leuchtturm.js`, `web/film-leuchtturm-spiel.js`, `web/requisiten-leuchtturm.js`). 282 Einstellungen, je zwei Testbilder angesehen, dazu Bewegungsfolgen (Tür, Welle, Treppe, Wurf, Tasse, Verbrennen, Schreiben).
 - **Rendern in Dritteln:** `bash film/teil-leuchtturm.sh <1|2|3> <Arbeitsordner>` (Zeitplan liegt fest in `film/leuchtturm-plan.json`). Teil 1 = Bild 0 bis 4600, Teil 2 = 4601 bis 9201, Teil 3 = 9202 bis 13803. Etwa 45 bis 60 Minuten je Drittel mit vier Prozessen. Ergebnis `leuchtturm-teilN.mp4` (ohne Ton) nach `horror-figuren/film/teile/`.
-- **Als Nächstes:** Ton (`film/ton-leuchtturm.py`), Stücke zusammensetzen, ganzen Film prüfen.
+- **24.12., Korrekturen:** Stiftgriff, Griff um den Ärmel, Seite am Ofen, Lampenfleck, deutsches Warnschild, Ellbogen bei abgewandten Figuren (`film/armpruefe-leuchtturm.js`). Geänderte Bilder löscht `film/neu-leuchtturm.sh`, danach `teil-leuchtturm.sh` noch einmal starten.
+- **Ton:** `python3 film/ton-leuchtturm.py <build> <klaenge-Ordner>`; Schrittzeiten aus `film/leuchtturm-schritte.json`. Pegel gemessen: −14,9 LUFS, Spitze −2,8 dB, Stimme überall mindestens 10 dB über dem Rest. Angehört hat ihn noch niemand.
+- **Als Nächstes:** Teil 1 rendert dieser Chat, Teil 2 der Orte-Chat, Teil 3 der Ton-Chat. Dann `bash film/fertig-leuchtturm.sh <Ordner mit den Teilen> <build>` und den ganzen Film prüfen.
