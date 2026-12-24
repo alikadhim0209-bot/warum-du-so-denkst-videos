@@ -79,10 +79,10 @@ const zeigK = () => ({ p: j.brust(.10, -.10, .30), F: j.dir(-.30, .92, .20), N: 
 const VK = .148, TK = .024, legK = (t) => { const f = imFach(), u = weich((t - E0 - .55) / .85), F = v(0, mix(-.10, -.42, u), 1).normalize(), N = v(0, -1, mix(-.10, -.42, u)).normalize(), p = f.p.clone().add(v(0, mix(.16, .012, u), mix(-.10, 0, u))); return { p: p.addScaledVector(F, -VK).addScaledVector(N, -TK), F, N, pol: v(1, .1, -.4), fi: 'pinzette', fest: true }; };
 const spitzeW = (q, s) => { const a = q.k[s + 'HandIndex2'].getWorldPosition(v(0, 0, 0)), b = q.k[s + 'HandIndex3'].getWorldPosition(v(0, 0, 0)); return b.clone().addScaledVector(b.clone().sub(a).normalize(), .021); };
 let korr = v(0, 0, 0);
-const spitze = (q, s) => q.w0[s + 'Hand'].distanceTo(q.w0[s + 'HandIndex3']) + .023, tippe = (P, F, N) => { F = v(F).normalize(); return { p: v(P).addScaledVector(F, -spitze(j, 'Left')).add(korr), F, N: v(N), pol: v(1, .2, -.5), fi: 'zeigen', fest: true }; };
+const spitze = (q, s) => q.w0[s + 'Hand'].distanceTo(q.w0[s + 'HandIndex3']) + .023, tippe = (P, F, N) => { F = v(F).normalize(); return { p: v(P).addScaledVector(F, -spitze(j, 'Left')).add(korr), F, N: v(N), pol: v(-.6, .5, -.5), fi: { f: [[24, 14, 8], [70, 88, 56], [74, 88, 56], [76, 86, 54]], d: [30, 52], s: 0 }, fest: true }; };
 const dekW = (t) => -1.15 * (1 - zug((t - SB - .10) / (DR - SB - .10), 0)), druck = (t) => zw(t, PR - .10, PR) * (1 - .45 * zw(t, PR + .12, PR + .25));
-const dekSp = (t) => { const a = dekW(t); return welt(KL[0] - .030, .058 + .013 * cos(a) - sin(a) * .066, KL[2] - .040 + .066 * cos(a) + .013 * sin(a) * -1); };
-const tastSp = (t) => welt(2 * .027, .0615 - .006 * druck(t), .080), fingZiel = (t) => { const u = zw(t, DR + .15, PR - .22), h = .05 * sin(PI * cl(u)) + .022 * (1 - zw(t, PR - .2, PR - .06)) * zw(t, DR + .15, DR + .5) + .035 * zw(t, PR + .30, PR + .7); return dekSp(Math.min(t, DR)).lerp(tastSp(t), u).add(v(0, h + .006, 0)); }, eintipp = (t) => tippe(fingZiel(t), [-.06, -.62, .75], [0, -.75, -.62]);
+const dekSp = (t) => { const a = dekW(t); return welt(KL[0] - .030, .058 + .013 * cos(a) - sin(a) * .066, KL[2] - .040 + .066 * cos(a) + .013 * sin(a)); };
+const tastSp = (t) => welt(2 * .027, .0615 - .006 * druck(t), .080), fingZiel = (t) => { const u = zw(t, DR + .15, PR - .22), h = .05 * sin(PI * cl(u)) + .022 * (1 - zw(t, PR - .2, PR - .06)) * zw(t, DR + .15, DR + .5) + .035 * zw(t, PR + .30, PR + .7); return dekSp(Math.min(t, DR)).lerp(tastSp(t), u).add(v(0, h + .006, 0)); }, eintipp = (t) => tippe(fingZiel(t), [-.10, -.44, .9], [.12, -.88, -.42]);
 // Lehnen zum Rekorder
 const LEHN = [48, -30, .04, .13];
 const RJ = {
@@ -122,6 +122,7 @@ function boden(t) {
   FD.obj.visible = he > 0;
   rek.visible = foto.visible = tala.visible = true; tasten[2].position.y = .054 - .006 * druck(t) * (t < D('AUS', .30) ? 1 : 1 - zug((t - D('AUS', .30)) / .06, 0)); deckel.rotation.x = t < E0 ? 0 : t < E0 + .4 ? -1.15 * zug((t - E0) / .4, 0) : dekW(t);
   korr.set(0, 0, 0); if (t >= SB - .01 && t < PR + .62) for (let i = 0; i < 4; i++) { j.arme(t, RJ.links, RJ.rechts); j.f.obj.updateMatrixWorld(true); korr.add(fingZiel(t).sub(spitzeW(j, 'Left'))); }
+  korr.multiplyScalar(1 - zw(t, PR + .28, PR + .62));
   j.arme(t, RJ.links, RJ.rechts); m.arme(t, RT.links, RT.rechts); d.arme(t, [[0, 'haengen']], [[0, 'haengen']]); j.gesicht(t); m.gesicht(t); d.gesicht(t);
   kass.visible = true; if (t < SB - .02) { const h = j.inHand('Left', VK, TK); kass.position.copy(h.p); kass.quaternion.copy(basis(h.F, h.N.clone().negate())); const u = zw(t, E1 - .15, E1), f = imFach(); if (u > 0) { kass.position.lerp(f.p, u); kass.quaternion.slerp(f.q, u); } } else { const f = imFach(); kass.position.copy(f.p); kass.quaternion.copy(f.q); }
   const lauf = t < SP ? 0 : t < D('AUS', .30) ? t - SP : D('AUS', .30) - SP; naben.forEach((n) => (n.rotation.z = -lauf * 2.4)); ledR.visible = t > SP && t < D('AUS', .30);
@@ -143,7 +144,7 @@ const cam = (q, z, fov, wack = 1) => { const t = cam.t; kam.fov = fov; kam.posit
 const plus = (h, o) => [h.x + o[0], h.y + o[1], h.z + o[2]], nah = (h, von, bis, u, o = [0, -.05, 0], fov = 37, wack) => cam(plus(h, V(von, bis, u)), plus(h, o), fov, wack);
 const zwei = (x, y, u, seite = 0, hoch = .05, kk = 1, wack) => { const c = x.clone().add(y).multiplyScalar(.5), b = Math.max((Math.abs(x.x - y.x) / 2 + .20) / .205, (Math.abs(x.y - y.y) / 2 + .27) / .35) * kk * mix(1.05, .97, u) + Math.abs(x.z - y.z) / 2, r = v(seite, hoch, 1).normalize().multiplyScalar(b); c.y -= .05; cam.hoch += 60; cam([c.x + r.x, c.y + r.y, c.z + r.z], c.toArray(), 40, wack); };
 // Blick der Geschwister auf den Rekorder
-const aufRek = (u, von, bis, z0, z1, fov = 36) => { cam.hoch = 120; const o = (q) => [q[0] - .02, q[1], q[2] - .06]; cam(o(V(von, bis, u)), o(V(z0, z1, u)), fov, .5); };
+const aufRek = (u, von, bis, z0, z1, fov = 36) => { cam.hoch = 205; const o = (q) => [q[0] - .02, q[1], q[2] - .06]; cam(o(V(von, bis, u)), o(V(z0, z1, u)), fov, .5); };
 
 // ------------------------------------------------------------ Einstellungen
 const SCH = [], E_ = (t0, ort, fn) => SCH.push([t0, Object.assign(fn, { ort })]), A = (t0, fn) => E_(t0, 'boden', fn), T_ = (t0, fn) => E_(t0, 'treppe', fn), ohneJT = () => { FJ.obj.visible = FT.obj.visible = false; };
@@ -154,7 +155,7 @@ A(w0('T0', 2, -.08), (t, u, q, X) => zwei(X.J, X.T, u, .02, .02, 1.0));
 A(D('J1', -.15), (t, u, q, X) => nah(X.J, [.14, -.04, 1.06], [.11, -.03, .96], u, [.02, -.08, 0]));
 A(D('T1', -.12), (t, u, q, X) => nah(X.T, [-.16, .0, 1.10], [-.14, .0, 1.02], u));
 A(E0 - .02, (t, u) => aufRek(u, [.10, 1.12, .26], [.08, 1.04, .30], [-.09, .50, .70], [-.09, .48, .74], 42));
-A(SB, (t, u) => { cam.hoch = 150; cam(V([.17, .84, .40], [.13, .79, .42], u), V([-.095, .475, .675], [-.095, .475, .665], u), 37, .4); });
+A(SB, (t, u) => { cam.hoch = 40; cam(V([.13, .84, .96], [.08, .76, .90], u), V([-.07, .505, .665], [-.085, .49, .65], u), 40, .4); });
 A(D('O0', -.12), (t, u) => aufRek(u, [-.02, .92, .42], [-.03, .82, .50], [-.04, .47, .765], [-.05, .47, .77], 34));
 A(w0('O0', 5, -.08), (t, u, q, X) => nah(X.J, [.05, -.05, 1.00], [.04, -.04, .84], u));
 A(w0('O0', 8, -.08), (t, u, q, X) => nah(X.T, [-.05, -.05, 1.02], [-.04, -.04, .86], u));
@@ -170,13 +171,13 @@ A(D('O3', -.35), (t, u) => aufRek(u, [-.01, .80, .30], [.01, .74, .36], [.09, .5
 A(w0('O3', 2, -.1), (t, u, q, X) => zwei(X.J, X.T, u, .0, .0, mix(1.0, .92, u)));
 A(D('KNARZ', -.04), (t, u, q, X) => zwei(X.J, X.T, u, -.06, .06, .94, 1.4));
 A(WL, (t, u) => { FJ.obj.visible = FD.obj.visible = false; cam.hoch = 60; cam(V([-1.70, 1.30, -1.55], [-1.62, 1.28, -1.95], u), V([.38, 1.16, -1.25], [.38, 1.10, -1.98], u), 56, 1.3); return { hatch: 1 }; });
-A(D('T4', -.12), (t, u, q, X) => { FJ.obj.visible = false; cam.hoch = 70; cam(V([.62, .36, -3.62], [.60, .42, -3.45], u), [.40, 1.36, -1.95], 40, .9); return { hatch: 1, unten: 1 }; });
+A(D('T4', -.12), (t, u, q, X) => { FJ.obj.visible = false; cam.hoch = 150; cam(V([.62, .36, -3.72], [.60, .42, -3.56], u), [.40, 1.32, -1.95], 47, .9); return { hatch: 1, unten: 1 }; });
 A(D('SUCH', -.05), (t, u) => { FT.obj.visible = FJ.obj.visible = FD.obj.visible = tala.visible = glanz.visible = false; cam.hoch = 0; cam(V([.45, 1.50, -2.0], [.46, 1.36, -2.12], u), V([.45, -1.0, -3.55], [.45, -1.6, -3.95], u), 50, 1.6); return { hatch: 1 }; });
 A(D('T5', -.1), (t, u, q, X) => { FJ.obj.visible = false; nah(X.T, [.10, -.42, -1.06], [.09, -.40, -.96], u, [-.02, -.05, 0], 40); return { hatch: 1, unten: 1 }; });
 A(D('O4', -.12), (t, u, q, X) => { FJ.obj.visible = false; nah(X.T, [.02, -.34, -.94], [.0, -.32, -.78], u, [-.05, -.02, 0], 40, .6); return { hatch: 1, unten: 1.25 }; });
 A(D('J4', -.4), (t, u, q, X) => { FT.obj.visible = FD.obj.visible = false; nah(X.J, [.06, -.14, 1.0], [.05, -.12, .86], u); });
 A(D('O5', -.12), (t, u) => aufRek(u, [-.03, .82, .26], [.03, .72, .36], [.07, .49, .82], [.12, .50, .88], 39));
-A(w0('O5', 6, -.15), (t, u, q, X) => { FJ.obj.visible = FD.obj.visible = false; cam.hoch = 80; cam(V([.70, .42, -3.55], [.62, .60, -3.15], u), [.40, 1.42, -1.95], 40, 1.0); return { hatch: 1, unten: 1 }; });
+A(w0('O5', 6, -.15), (t, u, q, X) => { FJ.obj.visible = FD.obj.visible = false; cam.hoch = 150; cam(V([.70, .42, -3.70], [.62, .52, -3.50], u), [.40, 1.34, -1.95], 47, 1.0); return { hatch: 1, unten: 1 }; });
 A(w0('O5', 16, -.12), (t, u) => aufRek(u, [.02, .80, .48], [.0, .77, .50], [-.04, .47, .765], [-.05, .47, .765], 32));
 A(SETZ, (t, u, q, X) => zwei(X.J, X.T, u, .05, .02, 1.0));
 A(D('J5', -.12), (t, u, q, X) => nah(X.J, [.12, -.04, 1.06], [.10, -.04, .96], u));
