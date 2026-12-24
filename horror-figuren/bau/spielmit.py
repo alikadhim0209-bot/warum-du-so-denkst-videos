@@ -53,6 +53,9 @@ def frau():        # Mitte 20, kastanienbraune lange Wellen, grosse Augen, weinr
     for t in f.teile['kleidung'][n0:]:
         if np.abs(t.V[:, 0]).max() > 3: aermelregler(f, t); borte(f, t, hexc('#5f1626'), .045); aermelregler(f, f.teile['kleidung'][-1])
     for s in ('Left', 'Right'): q, *_ = unterarm(f, f.V, s); f.weg -= {i for i in np.where((q > .30) & region(f, s + 'ForeArm', s + 'Hand', ab=.5))[0].tolist()} - vor
+    c = f.g('Neck'); sk = f.kopf*f.masst()
+    for t in f.teile['kleidung'][n0:]:       # Mantelzipfel, die innen im gelben Kragen steckten
+        r = np.hypot(t.V[:, 0] - c[0], t.V[:, 2] - c[2]); inn = (r < .74*sk) & (t.V[:, 1] > c[1] - .42*sk); t.T = np.asarray(t.T)[~inn[np.asarray(t.T)].any(1)]
     druckspuren(f); kragenring(f, '#d49a2e', .42, 0, .48, .66); return knoepfe(f, '#2a1014', 4, .22, True)
 @sm
 def mann():        # Ende 40, sehr gross, schmal, ruhig, grau meliert, langer dunkler Mantel: derselbe an Laterne, Gitterfenster und in der Halle
