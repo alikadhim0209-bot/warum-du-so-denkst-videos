@@ -5,7 +5,7 @@ import { klemm, weich, zitter, stoss } from './folge.js';
 import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, Ding as Zeichnung, LOOKS, variante, SCHRITT } from './figur.js';
 import { imWagen, bewegung } from './helfer.js';
-import { briefkasten, zwerg, tafel, Ding, Bau, tusche } from './orte_aussen.js';
+import { briefkasten, zwerg, tafel, birnenschild, Ding, Bau, tusche } from './orte_aussen.js';
 export { imWagen, bewegung, Figur, Zeichnung, LOOKS, variante, SCHRITT, briefkasten, zwerg, tafel, Ding, Bau, tusche, klemm, weich, zitter, stoss, THREE };
 export const V = THREE.Vector3;
 // linearer Anteil a..b
@@ -36,7 +36,7 @@ export function limo(o, look, li, extra = {}) {
   if (extra.orgel) { r.orgel = orgel(); a.k.add(r.orgel.g); }
   return r;
 }
-// Auspuff aus Orgelpfeifen am Heck: stelle(u) 0..1 je Pfeife herausgefahren, dampf = glueht
+// Auspuff aus Orgelpfeifen am Heck: stelle(u) 0..1 je Pfeife herausgefahren (oder u = Funktion der Pfeifennummer), dampf = glueht
 export function orgel() {
   const g = new THREE.Group(), P = [], blech = mat(0xe9d9a8, { roughness: 0.25, metalness: 0.55, envMapIntensity: 1.5 }), dunkel = mat(0x17131c), L = [0.95, 1.25, 1.55, 1.25, 0.95];
   L.forEach((l, i) => {
@@ -44,7 +44,7 @@ export function orgel() {
     k.add(mesh(new THREE.CylinderGeometry(r, r, l, 22, 1, true).translate(0, l / 2, 0), new THREE.MeshStandardMaterial({ color: 0xf0dfae, roughness: 0.25, metalness: 0.5, envMapIntensity: 1.5, side: THREE.DoubleSide }), { oid: id }), mesh(new THREE.CylinderGeometry(r * 0.96, r * 0.96, 0.02, 22), dunkel, { p: [0, l - 0.05, 0] }), mesh(new THREE.TorusGeometry(r, 0.014, 8, 24).rotateX(Math.PI / 2), blech, { p: [0, l, 0], oid: id }), mesh(new THREE.BoxGeometry(0.05, 0.13, 0.1), dunkel, { p: [-r * 0.82, 0.32, 0] }), mesh(new THREE.TorusGeometry(r * 1.02, 0.012, 8, 24).rotateX(Math.PI / 2), blech, { p: [0, 0.2, 0], oid: id }));
     k.position.set(-2.32, 0.34, z); k.rotation.z = 0.95; k.userData.l = l; g.add(k); P.push(k);
   });
-  return { g, P, stelle(u, puls = 0) { P.forEach((k, i) => { const w = feder(klemm(u * 1.7 - i * 0.14)); k.visible = w > 0.01; k.scale.set(1 + 0.12 * puls, Math.max(0.01, w) * (1 + 0.1 * puls), 1 + 0.12 * puls); }); }, muendung(i, v = new V()) { P[i].updateWorldMatrix(true, false); return P[i].localToWorld(v.set(0, P[i].userData.l, 0)); } };
+  return { g, P, stelle(u, puls = 0) { P.forEach((k, i) => { const w = feder(klemm(typeof u === 'function' ? u(i) : u * 1.7 - i * 0.14)); k.visible = w > 0.01; k.scale.set(1 + 0.12 * puls, Math.max(0.01, w) * (1 + 0.1 * puls), 1 + 0.12 * puls); }); }, muendung(i, v = new V()) { P[i].updateWorldMatrix(true, false); return P[i].localToWorld(v.set(0, P[i].userData.l, 0)); } };
 }
 
 // ---------- Bildfeste Tafel vor der Kamera (Wischer, Schwarz, Papier) ----------
@@ -54,10 +54,12 @@ export function vorhang(farbe = 0x000000, { d = 0.12, deck = 1 } = {}) {
 }
 // Gegenstand vor die Kamera setzen: (x, y) in Bildanteilen -1..1, Abstand d in m
 export function vorKamera(cam, x, y, d, ziel = new V()) { const h = Math.tan((cam.fov * Math.PI) / 360) * d; return cam.localToWorld(ziel.set(x * h * cam.aspect, y * h, -d)); }
-// Rechteckige Zeichenflaeche mit eigenem Canvas (nur neu gemalt, wenn sich der Schluessel aendert)
-export function malflaeche(b, h, male, { px = 600, durch = false, leucht = 0.1, doppel = false } = {}) {
+// Blatt mit runden Ecken, UV wie PlaneGeometry; oben = Breite der Oberkante im Verhaeltnis zur Unterkante
+const rundblatt = (b, h, q, oben = 1) => { const s = new THREE.Shape(), x = b / 2, y = h / 2; s.moveTo(-x + q, -y); s.lineTo(x - q, -y); s.absarc(x - q, -y + q, q, -Math.PI / 2, 0); s.lineTo(x, y - q); s.absarc(x - q, y - q, q, 0, Math.PI / 2); s.lineTo(-x + q, y); s.absarc(-x + q, y - q, q, Math.PI / 2, Math.PI); s.lineTo(-x, -y + q); s.absarc(-x + q, -y + q, q, Math.PI, Math.PI * 1.5); const G = new THREE.ShapeGeometry(s, 10), P = G.attributes.position, U = G.attributes.uv; for (let i = 0; i < P.count; i++) P.setX(i, P.getX(i) * (1 - (1 - oben) * (P.getY(i) / h + 0.5))), U.setXY(i, P.getX(i) / b + 0.5, P.getY(i) / h + 0.5); return G; };
+// Rechteckige Zeichenflaeche mit eigenem Canvas (nur neu gemalt, wenn sich der Schluessel aendert); rund = Eckenradius in m
+export function malflaeche(b, h, male, { px = 600, durch = false, leucht = 0.1, doppel = false, rund = 0, oben = 1 } = {}) {
   const w = Math.round(b * px), H = Math.round(h * px), c = document.createElement('canvas'); c.width = w; c.height = H; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshStandardMaterial({ map: t, transparent: durch, roughness: 0.8, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: leucht, envMapIntensity: 0.4, side: doppel ? THREE.DoubleSide : THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -2 })); m.userData.oid = newId(); let alt; const x = c.getContext('2d');
+  const m = new THREE.Mesh(rund ? rundblatt(b, h, rund, oben) : new THREE.PlaneGeometry(b, h), new THREE.MeshStandardMaterial({ map: t, transparent: durch, roughness: 0.8, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: leucht, envMapIntensity: 0.4, side: doppel ? THREE.DoubleSide : THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -2 })); m.userData.oid = newId(); let alt; const x = c.getContext('2d');
   m.userData.male = (k) => { const s = JSON.stringify(k); if (s === alt) return; alt = s; x.save(); x.clearRect(0, 0, w, H); male(x, w, H, k); x.restore(); t.needsUpdate = true; }; return m;
 }
 export const SCHRIFT = '"Libre Franklin", "Liberation Sans", sans-serif';
@@ -72,3 +74,19 @@ export function strom(o, u) {
   o.scene.traverse((l) => { if (!l.isPointLight && !l.isSpotLight) return; if (l.userData.meins) return; if (l.userData.pool) l.intensity *= u; else if (l.userData.k !== undefined) l.intensity = l.userData.k * u; });
 }
 export { redet, IchHaende } from './figur.js';
+
+// Riesenschild mit Gluehbirnen, die Zahl bleibt mit Luft im Rahmen (das Blatt des Baukastens wird ersetzt)
+export function riesenschild(W, zahl = '20', b = 6.4, h = 8.2, fuss = 1.6) {
+  const g = birnenschild(W, zahl, b, h, fuss), dreh = g.children[0], alt = dreh.children.find((k) => Math.abs(k.position.z + 0.02) < 1e-4 && k.position.y > 1), T = tafel(b - 0.3, h - 0.3, (c, w, H) => { c.fillStyle = '#fbfbf6'; c.fillRect(0, 0, w, H); c.strokeStyle = '#15161c'; c.lineWidth = w * 0.022; c.beginPath(); c.roundRect(w * 0.035, w * 0.035, w * 0.93, H - w * 0.07, w * 0.05); c.stroke(); c.fillStyle = '#15161c'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; for (const [s, gr, br, y] of [['SPEED', 0.17, 0.72, 0.17], ['LIMIT', 0.17, 0.62, 0.3], [zahl, 0.7, 0.72, 0.85]]) { c.font = `900 ${w * gr}px "Libre Franklin"`; const m = c.measureText(s).width; if (m > br * w) c.font = `900 ${(w * gr * br * w) / m}px "Libre Franklin"`; c.fillText(s, w / 2, H * y); } }, { px: 150, radius: 0 });
+  if (alt) dreh.remove(alt); T.position.set(0, fuss + h / 2, -0.02); dreh.add(T); return g;
+}
+
+// ---------- Kleinkram der Baustelle: Leitkegel und Eimer mit gelber Strassenfarbe ----------
+export function leitkegel(gr = 1) {
+  const g = new THREE.Group(), or = mat(0xff6a1a, { roughness: 0.6 }), w = mat(0xfbf6ec, { roughness: 0.6 }), id = newId();
+  g.add(mesh(new THREE.BoxGeometry(0.4, 0.04, 0.4), or, { p: [0, 0.02, 0], oid: id }), mesh(new THREE.CylinderGeometry(0.035, 0.145, 0.6, 28), or, { p: [0, 0.34, 0], oid: id }), mesh(new THREE.CylinderGeometry(0.079, 0.107, 0.15, 28), w, { p: [0, 0.35, 0], oid: id }));
+  g.scale.setScalar(gr); return g;
+}
+export function farbeimer(farbe = 0xffc21e) {
+  const g = new THREE.Group(), al = mat(0xb9c0cc, { roughness: 0.4, metalness: 0.4 }), f = mat(farbe, { roughness: 0.35 }), h = mat(0x8a4a24); g.add(mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.32, 30, 1, true), Object.assign(al.clone(), { side: THREE.DoubleSide }), { p: [0, 0.16, 0] }), mesh(new THREE.CylinderGeometry(0.162, 0.162, 0.01, 30), f, { p: [0, 0.27, 0] }), mesh(new THREE.TorusGeometry(0.17, 0.012, 8, 34).rotateX(Math.PI / 2), al, { p: [0, 0.32, 0] }), mesh(new THREE.BoxGeometry(0.1, 0.13, 0.012), f, { p: [0.06, 0.2, 0.166], r: [-0.05, 0.3, 0] }), mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.42, 14), h, { p: [0.06, 0.42, 0.02], r: [0.1, 0, -0.45] }), mesh(new THREE.CircleGeometry(0.24, 26).rotateX(-Math.PI / 2).scale(1.3, 1, 0.8), f, { p: [0.26, 0.012, 0.12], cast: false })); return g;
+}
