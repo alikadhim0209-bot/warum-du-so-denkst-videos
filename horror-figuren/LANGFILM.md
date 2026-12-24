@@ -15,6 +15,7 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Abschnitt 2 (Vorgaben)
 - In Teilen von 60 bis 90 Sekunden bauen, prüfen und rendern, jeden Teil sofort committen, damit bei einer Unterbrechung nichts verloren geht. Langes Rendern im Hintergrund, 4 Prozesse.
+- **Schneller fertig werden (Wunsch des Nutzers, 24.12.):** Erst baut der Film-Chat allein alle Figuren, Orte und Requisiten und prüft ein Testbild jeder Einstellung. Dann Stand committen und `@parent` melden: Der startet zwei Helfer-Chats, die nur rendern. Jeder der drei Chats rendert ein Drittel der Bilder vom selben Commit und legt sein Stück als Videodatei ohne Ton auf einen eigenen Zweig. Der Film-Chat fügt zusammen, legt den Ton darunter und prüft den ganzen Film.
 - Stimmen: je Figur wenige Aufnahmen, nie wiederholen, vorher Guthaben prüfen. Reicht es nicht für den ganzen Film, mit Platzhalter-Stimme fertig bauen und auf das Nachfüllen durch den Nutzer warten; so nie hochladen.
 - Fertige Datei unter 95 MB ins Repo (Grenze von GitHub: 100 MB), Bildqualität dabei ansehen.
 - Nichts hochladen oder einplanen ohne Ja des Nutzers.
