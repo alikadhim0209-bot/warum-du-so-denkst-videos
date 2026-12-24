@@ -8,17 +8,20 @@ await Promise.all([document.fonts.load('900 20px "Libre Franklin"'),document.fon
 const E=new Engine(w,h);let plan=null,caps=[];
 try{plan=new Zeitplan(await (await fetch(name+'.zeit.json')).json())}catch(e){}
 try{caps=await (await fetch(name+'.untertitel.json')).json()}catch(e){}
+const lang=q.get('lang');let zeit=(t)=>t,dauerNeu=0;
+if(lang){const {bruecke,schilder}=await import('./sprache.js'),hol=async(n)=>{const r=await fetch(n);if(!r.ok)throw new Error(n+' fehlt');return r.json()};
+ const Z=await hol(name+'.'+lang+'.json');zeit=bruecke(Z.anker);dauerNeu=Z.dauer;caps=await hol(name+'.'+lang+'.untertitel.json');schilder(await hol('schilder_'+lang+'.json'))}
 const M=await (await import('./'+name+'.js')).build(E.r,plan,q);
-const c=document.getElementById('c'),x=c.getContext('2d');window.dur=M.duration;
+const c=document.getElementById('c'),x=c.getContext('2d');window.dur=dauerNeu||M.duration;
 const zieh=(cv,L,hoch)=>{ // Bewegungsunschaerfe: Verdoppeln und Mitteln
  for(let s=L/2;s>=1.5;s/=2){const h=document.createElement('canvas');h.width=cv.width;h.height=cv.height;const g=h.getContext('2d');
   for(const [r,al] of [[-.5,1],[.5,.5]]){g.globalAlpha=al;const ox=hoch?0:r*s,oy=hoch?r*s:0;g.drawImage(cv,ox,oy);
    // Rand fortsetzen, damit nichts dunkel hereinlaeuft
    if(!hoch){if(ox>0)g.drawImage(cv,0,0,1,cv.height,0,0,ox,cv.height);else g.drawImage(cv,cv.width-1,0,1,cv.height,cv.width+ox,0,-ox,cv.height)}
    else if(oy>0)g.drawImage(cv,0,0,cv.width,1,0,0,cv.width,oy);else g.drawImage(cv,0,cv.height-1,cv.width,1,0,cv.height+oy,cv.width,-oy)}cv=h}return cv};
-window.frame=(t,sub=true)=>{x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,1080,1920);x.imageSmoothingQuality='high';const F=M.frames(t);
+window.frame=(t,sub=true)=>{x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,1080,1920);x.imageSmoothingQuality='high';const f=zeit(t),F=M.frames(f);
  let z=x,cv=null;if(F[0].zieh){cv=document.createElement('canvas');cv.width=1080;cv.height=1920;z=cv.getContext('2d')}
- for(const b of F){const a=M.shot(b.szene,t);E.look(a.look||{});E.render(a.scene,a.cam);z.globalAlpha=b.alpha;z.drawImage(E.r.domElement,b.dx*1080,b.dy*1920,1080,1920)}
+ for(const b of F){const a=M.shot(b.szene,f);E.look(a.look||{});E.render(a.scene,a.cam);z.globalAlpha=b.alpha;z.drawImage(E.r.domElement,b.dx*1080,b.dy*1920,1080,1920)}
  if(cv)x.drawImage(zieh(cv,F[0].zieh*(F[0].hoch?1100:700),F[0].hoch),0,0);
  x.globalAlpha=1;
  const k=sub&&caps.find(k=>t>=k.t&&t<k.e);if(k){

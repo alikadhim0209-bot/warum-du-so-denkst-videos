@@ -37,6 +37,23 @@ def wann(E, W):
         if not T: raise SystemExit(f"Wort \"{E['wort']}\" kommt in zeit.json nicht vor")
         w = T[min(E.get('nr', 1), len(T)) - 1]; return w['e' if E.get('ende') else 't'] + E.get('versatz', 0)
     return float(E.get('t', E.get('von', 0))) + E.get('versatz', 0)
+def bruecke(A, t):
+    """dieselbe monotone Kurve wie in src/sprache.js"""
+    X, Y = A[:, 0], A[:, 1]; h = np.diff(X); d = np.diff(Y) / h; m = np.empty(len(X)); m[0], m[-1] = d[0], d[-1]; w1, w2 = 2 * h[1:] + h[:-1], h[1:] + 2 * h[:-1]; m[1:-1] = (w1 + w2) / (w1 / d[:-1] + w2 / d[1:])
+    i = np.clip(np.searchsorted(X, t, 'right') - 1, 0, len(h) - 1); u = (t - X[i]) / h[i]; v = 1 - u; return (1 + 2 * u) * v * v * Y[i] + u * v * v * h[i] * m[i] + u * u * (3 - 2 * u) * Y[i + 1] - u * u * v * h[i] * m[i + 1]
+def umrechnen(L, W, Z):
+    """Klaenge von der englischen Filmzeit in die Zeit einer anderen Sprachfassung legen (Z = <folge>.de.json)"""
+    A = np.array(Z['anker']); T = np.linspace(0, A[-1, 0], 20001); F = bruecke(A, T); um = lambda t: float(np.interp(t, F, T)); ende = A[-1, 1]; aus = []
+    for E in L:
+        if 'name' not in E: continue
+        E = dict(E); t = wann(E, W); [E.pop(x, None) for x in ('wort', 'nr', 'ende', 'versatz')]; bett = 'bis' in E or ('von' in E and 't' not in E) or (E['name'] in BETTEN and 'dauer' not in E); neu = um(t) + min(t, 0)
+        if bett:
+            b = E.get('bis'); E.pop('t', None); E['von'] = neu; E['bis'] = 'ende' if b in (None, 'ende') or float(b) >= ende - .02 else um(float(b))
+        else:
+            E['t'] = neu; E.pop('von', None); d = E.get('dauer')
+            if d and d > .5: k = (um(min(t + d, ende)) - um(t)) / max(.05, min(t + d, ende) - t); E['dauer'] = d * min(1.5, max(.75, k)); E['optionen'] = {o: ([[x[0] * E['dauer'] / d, *x[1:]] for x in v] if isinstance(v, list) and v and isinstance(v[0], list) else v) for o, v in E.get('optionen', {}).items()}
+        aus.append(E)
+    return aus
 def spur(E, i, W, dauer):
     """ein Eintrag -> (Startzeit, Stereo-Array in Zielpegel, Name)"""
     n = E['name']; o = dict(E.get('optionen', {})); t = wann(E, W); bett = 'bis' in E or ('von' in E and 't' not in E) or (n in BETTEN and 'dauer' not in E); d = E.get('dauer')
@@ -82,9 +99,10 @@ def bild(y, I, p):
     for i, (t, l, nm, b, g, vo) in enumerate(sorted(I['liste'])): y0 = 220 + (i % 8) * 13; d.rectangle([X(t), y0, X(t + l), y0 + 11], fill=(50, 80, 110) if b else (130, 70, 30)); d.text((X(t) + 2, y0), f'{nm} {g:g}', fill=(255, 255, 255))
     B.save(p)
 if __name__ == '__main__':
-    A = argparse.ArgumentParser(); A.add_argument('folge'); A.add_argument('--ziel'); A.add_argument('--bild', action='store_true'); A.add_argument('--nur', choices=['effekte', 'stimme']); A.add_argument('--abstand', type=float, default=4.5); A.add_argument('--ohne_grund', action='store_true'); a = A.parse_args(); f = a.folge; src = os.path.join(HIER, '..', 'src'); finde = lambda *P: next((p for p in P if os.path.exists(p)), None)
-    ps = finde(f'{src}/{f}.stimme.wav', f'{HIER}/{f}.stimme.wav') or sys.exit(f'{f}.stimme.wav fehlt'); pt = finde(f'{src}/{f}.ton.json', f'{HIER}/{f}.ton.json'); pz = finde(f'{src}/{f}.zeit.json', f'{HIER}/{f}.zeit.json')
+    A = argparse.ArgumentParser(); A.add_argument('folge'); A.add_argument('--ziel'); A.add_argument('--bild', action='store_true'); A.add_argument('--nur', choices=['effekte', 'stimme']); A.add_argument('--abstand', type=float, default=4.5); A.add_argument('--ohne_grund', action='store_true'); A.add_argument('--sprache', default=''); a = A.parse_args(); f = a.folge; src = os.path.join(HIER, '..', 'src'); finde = lambda *P: next((p for p in P if os.path.exists(p)), None)
+    sp_ = '.' + a.sprache if a.sprache else ''; ps = finde(f'{src}/{f}{sp_}.stimme.wav', f'{HIER}/{f}{sp_}.stimme.wav') or sys.exit(f'{f}.stimme.wav fehlt'); pt = finde(f'{src}/{f}.ton.json', f'{HIER}/{f}.ton.json'); pz = finde(f'{src}/{f}.zeit.json', f'{HIER}/{f}.zeit.json')
     s, r = sf.read(ps); s = s if s.ndim == 1 else s.mean(1); s = s if r == SR else resample_poly(s, SR, r); L = json.load(open(pt)) if pt else print('keine ton.json: nur Stimme') or []; L = L if isinstance(L, list) else L['klaenge']; W = json.load(open(pz))['woerter'] if pz else []
-    y, I = mische(s, L, W, abstand=a.abstand, grund=not a.ohne_grund); z = a.ziel or f'{HIER}/{f}.mix.wav'; sf.write(z, {'effekte': I['e'], 'stimme': I['v']}.get(a.nur, y), SR, subtype='PCM_24'); i, lra, tp = messen(z); sp = I['an'] > .5; hv, he = huelle(I['v'], 400), huelle(I['e'], 400)
+    if a.sprache: L = umrechnen(L, W, json.load(open(finde(f'{src}/{f}{sp_}.json')))); W = []
+    y, I = mische(s, L, W, abstand=a.abstand, grund=not a.ohne_grund); z = a.ziel or f'{HIER}/{f}{sp_}.mix.wav'; sf.write(z, {'effekte': I['e'], 'stimme': I['v']}.get(a.nur, y), SR, subtype='PCM_24'); i, lra, tp = messen(z); sp = I['an'] > .5; hv, he = huelle(I['v'], 400), huelle(I['e'], 400)
     print(f'{os.path.relpath(z)}: {len(y) / SR:.2f} s, {len(I["liste"])} Klaenge | {i:.1f} LUFS, LRA {lra:.1f}, wahre Spitze {tp:.1f} dBTP | bei Sprache liegen die Geraeusche im Mittel {np.median((hv - he)[sp]):.0f} dB unter der Stimme, staerkste Absenkung {I["ab"].max():.1f} dB')
     if a.bild: bild(y, I, z[:-4] + '.png')
