@@ -42,11 +42,13 @@ module.exports = (S, L) => {
   // 8 Elf sind stramm, es kippt
   const TEAM = ['fahrer', 'mama', 'trainer', 'trainerin', 'filz', 'braut1', 'braut2', 'braut3', 'braut4', 'obst'], reihe = (k, n = 10, o = {}) => { TEAM.slice(0, n).forEach((q, i) => seilZieher(k, q, [-2.9 + i * .72, 4.5 + (i % 2) * .75], { blick: 70, zu3: [1.3 + i * .08, 6.8, 6.2 + (o.dz || 0)] })); O.KROKO(k, { welt: [4.5, 4.9], s: 1, flip: 1, maul: .12, kopf: -25 }); O.seil(k, [4.0, 4.9, .45], [2.1, 6.8, 6.2 + (o.dz || 0)], { b: .035 }); };
   S(8, C, f('final'), k => { k.weg([0, .6, 'lin']); O.glocke(k, { an: 1 }); luft(k, 1.5, { d: { emo: 'worried' } }); reihe(k); O.laeuten(k, .6); k.sfx('creak', .3, .7); });
+  S([8, 'Das'], C, f('hoch'), k => { k.weg([.2, .6, 'lin']); O.glocke(k, { an: 1 }); luft(k, 1.5, { d: { emo: 'worried', pitch: -.5, look: [.2, -.9] }, l: { emo: 'worried', pitch: -.4, look: [0, -.9] } }); k.sfx('creak', .9, .5); });
   S([8, 'Aber'], C, f('turm'), k => { const q = k.kf([[0, 0], [k.w('kippt'), .02], [k.d, .16]]); k.weg([.3, .7, 'lin']); O.glocke(k, { an: 1 }); luft(k, 1.5, { kipp: q, dx: q * 3, d: { emo: 'scared' }, l: { emo: 'scared' } }); reihe(k); k.sfx('creak', .4, .9); O.laeuten(k, .5, .3); });
   S([8, 'noch'], C, f('boden'), k => { k.weg(.7); k.schaerfe(3, 5); [['mama', -.6, 30], ['filz', .65, -30]].forEach(([n, x, d]) => seilZieher(k, n, vor(k, 2.8, x, .7), { dreh: d > 0 ? 70 : -70, look: [d > 0 ? .8 : -.8, -.3], noblink: true })); });
   // 9 Das zwoelfte Seil
   const zwoelftes = (k, zu) => O.seil(k, zu || [O.BAD[0] + .1, 8.05, 4.3], [1.9, 7.2, 9.5], { b: .04, durch: zu ? 0 : .35 });
   S(9, C, f('bad'), k => { const e = k.w('Erster'); k.weg([0, .8, 'lin']); zwoelftes(k); O.seil(k, [O.BAD[0] + .1, 8.05, 4.3], [O.BAD[0] + .2 + O.S_(k.t * 2) * .1, 8.0, 3.2], { b: .04 }); k.sfx('creak', .5, .4); });
+  S([9, 'an'], C, f('boden'), k => { k.weg([.3, .7, 'lin']); k.schaerfe(3, 5); [['mama', -.62, 40], ['fahrer', .62, 28]].forEach(([n, x, d], i) => seilZieher(k, n, vor(k, 2.8, x, .7), { dreh: [[0, 60], [.15 + i * .2, 60], [.45 + i * .2, d]], emo: 'shocked', lean: 0, pitch: [[0, 0], [.2 + i * .2, 0], [.5 + i * .2, -.7]], look: [[0, .5, 0], [.4 + i * .2, .8, -.9]], noblink: true })); });
   S([9, 'Genau'], C, f('bad'), k => { k.weg(.8); k.cam([[0, 960, 540, 1.05], [k.d, 960, 500, 1.2, 'lin']]); zwoelftes(k); O.seil(k, [O.BAD[0] + .1, 8.05, 4.3], [O.BAD[0] + .2 + O.S_(k.t * 2) * .1, 8.0, 3.2], { b: .04 }); O.laeuten(k, .3, .3); });
   // 10-12 Kubitschek
   const W = { w: 760, h: 760, y: 130, ppm: 700, fuss: 480, wand: '#f3d28c', lad: '#3f8f88' };

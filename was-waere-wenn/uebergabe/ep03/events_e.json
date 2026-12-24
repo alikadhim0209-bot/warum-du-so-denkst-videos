@@ -137,37 +137,37 @@
    "name": "squeak",
    "t": 877.707,
    "vol": 0.7,
-   "id": "antwort#9"
+   "id": "antwort#10"
   },
   {
    "name": "creak",
    "t": 878.9069999999999,
    "vol": 0.5,
-   "id": "antwort#9"
+   "id": "antwort#10"
   },
   {
    "name": "creak",
    "t": 883.145,
    "vol": 0.5,
-   "id": "antwort#10"
+   "id": "antwort#12"
   },
   {
    "name": "sip",
    "t": 894.205,
    "vol": 0.6,
-   "id": "antwort#13"
+   "id": "antwort#15"
   },
   {
    "name": "heart",
    "t": 896.731,
    "vol": 0.5,
-   "id": "antwort#15"
+   "id": "antwort#17"
   },
   {
    "name": "creak",
    "t": 898.13,
    "vol": 0.8,
-   "id": "antwort#16"
+   "id": "antwort#18"
   },
   {
    "name": "bell",
@@ -470,18 +470,6 @@
    "id": "hin#23"
   },
   {
-   "name": "bell",
-   "t": 951.419,
-   "vol": 0.6,
-   "id": "hin#23"
-  },
-  {
-   "name": "bell",
-   "t": 952.539,
-   "vol": 0.6,
-   "id": "hin#23"
-  },
-  {
    "name": "creak",
    "t": 949.4789999999999,
    "vol": 0.7,
@@ -489,75 +477,81 @@
   },
   {
    "name": "creak",
+   "t": 951.784,
+   "vol": 0.5,
+   "id": "hin#24"
+  },
+  {
+   "name": "creak",
    "t": 953.4440000000001,
    "vol": 0.9,
-   "id": "hin#24"
+   "id": "hin#25"
   },
   {
    "name": "bell",
    "t": 953.344,
    "vol": 0.5,
-   "id": "hin#24"
+   "id": "hin#25"
   },
   {
    "name": "bell",
    "t": 954.464,
    "vol": 0.5,
-   "id": "hin#24"
+   "id": "hin#25"
   },
   {
    "name": "creak",
    "t": 956.532,
    "vol": 0.4,
-   "id": "hin#26"
+   "id": "hin#27"
   },
   {
    "name": "bell",
    "t": 960.041,
    "vol": 0.3,
-   "id": "hin#27"
+   "id": "hin#29"
   },
   {
    "name": "bell",
    "t": 961.1610000000001,
    "vol": 0.3,
-   "id": "hin#27"
+   "id": "hin#29"
   },
   {
    "name": "bell",
    "t": 962.2810000000001,
    "vol": 0.3,
-   "id": "hin#27"
+   "id": "hin#29"
   },
   {
    "name": "creak",
    "t": 962.294,
    "vol": 0.7,
-   "id": "hin#28"
+   "id": "hin#30"
   },
   {
    "name": "hiss",
    "t": 962.5939999999999,
    "vol": 0.5,
-   "id": "hin#28"
+   "id": "hin#30"
   },
   {
    "name": "swish",
    "t": 967.72,
    "vol": 0.6,
-   "id": "hin#30"
+   "id": "hin#32"
   },
   {
    "name": "ding",
    "t": 968.977,
    "vol": 1,
-   "id": "hin#31"
+   "id": "hin#33"
   },
   {
    "name": "bell",
    "t": 969.1270000000001,
    "vol": 0.7,
-   "id": "hin#31"
+   "id": "hin#33"
   },
   {
    "name": "hiss",
@@ -983,17 +977,17 @@
   [
    877.107,
    "spannung",
-   "antwort#9"
+   "antwort#10"
   ],
   [
    885.736,
    "keine",
-   "antwort#11"
+   "antwort#13"
   ],
   [
    897.63,
    "gross",
-   "antwort#16"
+   "antwort#18"
   ],
   [
    901.114,
@@ -1008,12 +1002,12 @@
   [
    962.294,
    "keine",
-   "hin#28"
+   "hin#30"
   ],
   [
    968.927,
    "gross",
-   "hin#31"
+   "hin#33"
   ],
   [
    970.962,
@@ -1263,53 +1257,65 @@
   [
    "antwort#8",
    870.76,
-   6.35,
+   4.55,
    "obernicken_d"
   ],
   [
    "antwort#9",
-   877.11,
-   5.74,
-   "obernicken_f"
+   875.31,
+   1.79,
+   "obernicken_d"
   ],
   [
    "antwort#10",
+   877.11,
+   3.23,
+   "obernicken_f"
+  ],
+  [
+   "antwort#11",
+   880.34,
+   2.51,
+   "obernicken_f"
+  ],
+  [
+   "antwort#12",
    882.85,
    2.89,
    "obernicken_d"
   ],
   [
-   "antwort#11",
+   "antwort#13",
    885.74,
    3.49,
    "obernicken_d"
   ],
   [
-   "antwort#12",
+   "antwort#14",
    889.23,
    4.48,
    "obernicken_d"
   ],
   [
-   "antwort#13",
+   "antwort#15",
    893.71,
    1.98,
    "obernicken_d"
   ],
   [
-   "antwort#14",
+   "antwort#16",
    895.68,
    0.75,
    "obernicken_d"
   ],
   [
-   "antwort#15",
+   "antwort#17",
    896.43,
    1.2,
    "obernicken_d"
   ],
   [
-   "antwort#16",
+   "antwort#18",
    897.63,
    3.48,
    "obernicken_f"
@@ -1449,53 +1455,65 @@
   [
    "hin#23",
    949.18,
-   3.87,
+   1.71,
    "obernicken_c"
   ],
   [
    "hin#24",
-   953.04,
+   950.88,
    2.16,
    "obernicken_c"
   ],
   [
    "hin#25",
+   953.04,
+   2.16,
+   "obernicken_c"
+  ],
+  [
+   "hin#26",
    955.2,
    0.83,
    "obernicken_c"
   ],
   [
-   "hin#26",
+   "hin#27",
    956.03,
-   3.71,
+   1.73,
    "obernicken_c"
   ],
   [
-   "hin#27",
+   "hin#28",
+   957.76,
+   1.98,
+   "obernicken_c"
+  ],
+  [
+   "hin#29",
    959.74,
    2.55,
    "obernicken_c"
   ],
   [
-   "hin#28",
+   "hin#30",
    962.29,
    1.97,
    "obernicken_c"
   ],
   [
-   "hin#29",
+   "hin#31",
    964.26,
    2.21,
    "obernicken_c"
   ],
   [
-   "hin#30",
+   "hin#32",
    966.47,
    2.45,
    "obernicken_c"
   ],
   [
-   "hin#31",
+   "hin#33",
    968.93,
    2.03,
    "obernicken_c"
