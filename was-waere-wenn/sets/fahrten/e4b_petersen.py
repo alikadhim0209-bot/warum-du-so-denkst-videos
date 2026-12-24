@@ -27,13 +27,15 @@ if ANSICHT in ('a', 'n'):
     # 3b gespiegelt: der Gast schiebt den Stuhl gegenueber raus (Epilog)
     L('fussr' + n, ((1.3, -.84, .42), (.36, .5, .2), 32), ((1.4, -.84, .4), (.46, .5, .2), 32), weg=OFFEN)
     # 4 Ueber die Schulter des Gastes auf Petersen, dahinter Herd und Kuchen
-    L('petersen' + n, ((-1.42, -1.3, 1.36), (.42, .72, .98), 31), ((-1.18, -1.36, 1.3), (.46, .72, .98), 31))
+    L('petersen' + n, ((-1.42, -1.3, 1.36), (.42, .72, .98), 31), ((-1.18, -1.36, 1.3), (.46, .72, .98), 31), weg='vorn')
     # 5 Ueber Petersens Schulter auf den Gast, dahinter Schrank und Buecher
     L('gast' + n, ((1.42, -1.3, 1.4), (-.46, .74, .86), 31), ((1.18, -1.36, 1.34), (-.5, .74, .86), 31))
     # 6 Zum Fenster: beide am Tisch, dahinter Spuele und Fenster (nachts brennt draussen die Lampe)
     L('fenster' + n, ((-2.08, 2.86, 1.56), (-.04, .6, 1.0), 31), ((-1.86, 2.62, 1.5), (-.02, .56, 1.02), 31), weg='hinten schrank')
     # 7 Abtropfgitter vor dem Fenster (Ente-Tasse)
     L('gitter' + n, ((.92, -.2, 1.3), (1.5, -1.3, 1.02), 34), ((1.04, -.32, 1.24), (1.48, -1.3, 1.02), 34))
+    # 7b Ruhig aufs Fenster: die Lampe draussen
+    L('lampe' + n, ((1.36, 1.0, 1.5), (2.0, -1.6, 1.58), 36), ((1.4, .7, 1.5), (2.02, -1.6, 1.58), 36), weg='tisch haengelampe')
     # 8 Schrank mit Platz fuer den offenen Koffer, Seekarte, Bullauge
     L('schrank' + n, ((-.35, .3, 1.62), (-1.3, 2.0, 1.45), 28), ((-.55, .42, 1.6), (-1.3, 2.0, 1.45), 28), weg='tisch haengelampe')
 if ANSICHT == 'c':
@@ -43,5 +45,5 @@ if ANSICHT == 'c':
     L('flur', ((-.42, -1.42, 1.5), (.36, -3.8, .78), 21), ((-.42, -1.72, 1.44), (.38, -3.8, .76), 21))
 if ANSICHT == 'd':
     # Durch die offene Haustuer bis in die Kueche (Kapitel 15): Kamera auf der Treppe
-    L('haustuer', ((.38, -5.7, 1.36), (-.1, .6, .92), 34), ((.36, -5.35, 1.33), (-.1, .6, .9), 34), ((.34, -5.0, 1.3), (-.1, .6, .88), 34))
-    L('haustuernah', ((.3, -4.75, 1.3), (-.1, .6, .74), 45), ((.26, -4.35, 1.26), (-.1, .6, .74), 45))
+    L('haustuer', ((.2, -5.45, 1.34), (-.06, .6, .9), 34), ((.18, -5.15, 1.32), (-.06, .6, .88), 34), ((.16, -4.85, 1.3), (-.06, .6, .86), 34))
+    L('haustuernah', ((.16, -4.5, 1.3), (-.08, .6, .74), 42), ((.13, -4.0, 1.26), (-.08, .6, .74), 42))
