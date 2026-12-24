@@ -7,7 +7,12 @@ def Q(id, *S, **k):
 
 
 if ANSICHT == 'a':
+    _ra = [o for o in bpy.data.objects if o.type == 'MESH' and len(o.data.vertices) == 81000]   # Halme bei y 68..88: fuer a1 zu fern und fein (Luecken)
+    for _o in _ra:
+        _o.hide_render = True
     Q('a1', ((-17.5, 41.5, 1.2), (-31.0, 100, 28.5), 17), ((-18.5, 42.7, 1.2), (-31.1, 100, 29.0), 17))        # Totale: winzige Figuren, riesiger Schornstein
+    for _o in _ra:
+        _o.hide_render = False
     Q('a2', ((-30.6, 82.6, 1.1), (-33.9, 95, 5.2), 24), ((-31.4, 83.2, 1.1), (-33.9, 95, 5.8), 24))           # Dreiergruppe tief, Schaft ragt aus dem Bild
     Q('a3', ((-30.3, 86.6, 1.5), (-33.4, 92.4, 1.3), 28), ((-31.0, 86.7, 1.48), (-33.4, 92.4, 1.32), 28))    # Gespraech schraeg von rechts
     Q('a4', ((-37.3, 88.4, 1.5), (-32.9, 92.0, 1.2), 28), ((-36.8, 88.0, 1.48), (-32.9, 92.0, 1.22), 28))     # Gespraech schraeg von links

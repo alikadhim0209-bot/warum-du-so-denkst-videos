@@ -87,14 +87,14 @@ module.exports = (S, L) => {
   // ---------- 8 Er begreift. Dann senkt er den Blick auf seine Karten ----------
   S([5, 'genickt'], 'kueche_a', { fahrt: 'kueche_e2c_ka6', off: .72 }, k => {
     const b = k.l(6) + .05; k.mood('pause'); k.weg([.35, .95, 'lin']); k.schaerfe(2.2, 6);
-    du(k, { emo: [[0, 'neutral'], [.3, 'worried']], look: [[0, .5, .02], [b, .5, .02], [b + .12, .3, .95]], pitch: [[0, 0], [b, 0], [b + .35, .5, 'io']], noblink: k.t < b, arms: [[0, SCHOSS], [b + .1, { L: [.02, .34, 'grip', 0, 'front', 0, .62], R: [.02, .34, 'grip', 0, 'front', 0, .62] }]], hold: [[0, {}], [b + .32, { L: { p: 'e2_karte', text: '', b: 150, h: 92, s: .9, y: -26, rot: -12 } }]] });
+    du(k, { emo: [[0, 'neutral'], [.3, 'worried'], [b, 'sad']], look: [[0, .5, .02], [b, .5, .02], [b + .12, .3, .95]], pitch: [[0, 0], [b, 0], [b + .35, .5, 'io']], noblink: k.t < b, arms: [[0, SCHOSS], [b + .1, { L: [.02, .34, 'grip', 0, 'front', 0, .62], R: [.02, .34, 'grip', 0, 'front', 0, .62] }]], hold: [[0, {}], [b + .32, { L: { p: 'e2_karte', text: '', b: 150, h: 92, s: .9, y: -26, rot: -12 } }]] });
     abend(k); for (const q of [.5, .95]) k.sfx('swish', b + q, .2);
   });
   // ---------- 9 Er haelt ihr eine Karte hin: beide im Profil ----------
   S([6, 'Und'], 'kueche_a', { fahrt: 'kueche_e2c_ka8', off: -.1 }, k => {
-    const VOR = { L: [.4, -.04, 'grip', 0, 'front', 0, .95], R: [.4, -.04, 'grip', 0, 'front', 0, .95] };
+    const VOR = { L: [.46, .15, 'grip', 0, 'front', 0, .95], R: [.46, .15, 'grip', 0, 'front', 0, .95] };
     k.weg([.5, .95, 'lin']); lampe(k); irmi(k, { emo: 'tired', look: [[0, -.5, -.1], [1.0, -.5, .3]] }); kanne(k);
-    du(k, { emo: 'sad', look: [.5, .1], arms: [[0, SCHOSS], [.35, VOR]], hold: { L: { p: 'e2c_karten_schmal', s: 1.35, y: -40 } } }); nass(k); abend(k);
+    du(k, { emo: 'sad', look: [.5, .1], arms: [[0, SCHOSS], [.35, VOR]], hold: { L: { p: 'e2c_karten_schmal', s: 1.2, y: -30 } } }); nass(k); abend(k);
   });
   P.reg('e2c_karten_schmal', c => { shape(c, poly([[-13, -62], [15, -54], [15, 58], [-13, 50]]), '#f2e2b8', { lw: 8, shW: 8 }); });
   // ---------- 10 Nein. (Irmis Blick, lange) ----------
