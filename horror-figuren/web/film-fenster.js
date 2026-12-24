@@ -2,7 +2,7 @@
 import { tritte } from '/gang.js'; import * as M from '/maschine.js'; import { baueFenster, ORTNAMEN } from '/orte-fenster.js'; import { Spieler, woerter, v, ns, cl, zug } from '/bewegung.js'; import { ichBauen, KAM } from '/sicht-fenster.js'; import { handyBauen } from '/handy-fenster.js';
 const { THREE } = M, W = 1080, H = 1920, sin = Math.sin, cos = Math.cos, PI = Math.PI;
 const weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, zw = (t, a, b) => weich((t - a) / (b - a)), V = (a, b, t) => a.map((x, i) => mix(x, b[i], t)), Y12 = 33.6;
-const plan = await (await fetch('/plan.json')).json(), Z = plan.zeilen; await document.fonts.load('800 60px Mont');
+const plan = await (await fetch('/plan.json')).json(), Z = Object.fromEntries(Object.entries(plan.zeilen).map(([k, z]) => [k, z.w ? { ...z, w: z.w.map((w) => (w.roh ? { ...w, a: w.roh[0], b: w.roh[1] } : w)) } : z])); /* Schnitt und Untertitel: feste Wortzeiten; gemessene Laute (plan.zeilen) nur fuer die Lippen */ await document.fonts.load('800 60px Mont');
 const ma_ = new M.Maschine(document.getElementById('c'), { w: W, h: H, ss: 1, erhalten: true }); const kam = new THREE.PerspectiveCamera(36, W / H, .05, 260), G = document.getElementById('o').getContext('2d');
 const D = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, w0 = (k, i, d = 0) => Z[k].w[i].a + d;
 
