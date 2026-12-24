@@ -27,7 +27,7 @@ module.exports = (S, T) => {
   const NEU = { fahrt: 'e6c_linde_n_fernnah' }, GR = [.78, .42, 'grip', 0, 'front', undefined, .1];
   const blatt = (dx = 0, dy = 0, rot = 0) => (c, i) => { c.save(); c.translate(i.hip[0] + dx, i.hip[1] - i.B.th * .36 + dy); c.rotate(rot * Math.PI / 180); c.scale(.6, .6); P.draw(c, 'e6_karte', { nadeln: 0 }, 0); c.restore(); };
   const haelt = (k, b, o = {}) => matti(k, b, { nah: blatt(), arms: { L: GR, R: GR }, ...o });
-  Z(4, 'linde_n_fern', k => { const u = T.EASE.io(T.clamp((k.t - .05) / .65)); matti(k, 181, { arms: { L: [.78 - .2 * (1 - u), .42 + .75 * (1 - u), 'grip', 0, 'front', undefined, .1], R: [.78 - .2 * (1 - u), .42 + .75 * (1 - u), 'grip', 0, 'front', undefined, .1] }, nah: blatt(0, 95 * (1 - u)) }); k.sfx('paper', .1, .4); }, { cam: [[0, 890, 565, 1.2], [1.5, 885, 570, 1.24, 'lin']] });
+  Z(4, 'linde_n_fern', k => { const u = T.EASE.io(T.clamp((k.t - .05) / .65)); matti(k, 181, { arms: { L: [.78 - .2 * (1 - u), .42 + .75 * (1 - u), 'grip', 0, 'front', undefined, .1], R: [.78 - .2 * (1 - u), .42 + .75 * (1 - u), 'grip', 0, 'front', undefined, .1] }, nah: blatt(0, 95 * (1 - u)) }); k.sfx('paper', .1, .4); }, { cam: [[0, 885, 575, 1.5], [1.5, 885, 578, 1.56, 'lin']] });
   const misst = (k, o = {}) => matti(k, 176, { noblink: true, nah: blatt(92, 16, 5), arms: { L: [1.0, -.42, 'fist', 0, 'front', undefined, 0], R: [.95, -.02, 'grip', 0, 'front', undefined, .1] }, hold: H.KNAPP.hold, ...o });
   Z([4, 'Und'], 'linde_n_fern', k => { misst(k); }, { ...NEU, weg: 0, cam: [[0, 960, 540, 1], [1.7, 940, 545, 1.06, 'lin']] });
   Z(5, 'linde_n_fern', k => { misst(k); }, { ...NEU, weg: 1, cam: [[0, 960, 515, 1.12], [3, 940, 505, 1.2, 'lin']] });
