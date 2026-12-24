@@ -7,7 +7,7 @@ export const korpus=(x,y,z)=>{const a=Math.abs(x);
   let d=ellipsoid(x,y,z,[0,.335,-.06],[.205,.195,.33]);d=smin(d,ellipsoid(x,y,z,[0,.33,-.29],[.198,.195,.185]),.1);d=smin(d,ellipsoid(x,y,z,[0,.32,.2],[.17,.165,.17]),.1);
   d=smin(d,kapsel(x,y,z,[0,.34,.25],[0,.355,.42],.135,.115),.08);
   d=smin(d,ellipsoid(x,y,z,[0,.365,.46],[.122,.102,.135]),.05);d=smin(d,ellipsoid(a,y,z,[.06,.325,.50],[.058,.056,.075]),.05);d=smin(d,ellipsoid(x,y,z,[0,.335,.585],[.066,.054,.065]),.045);d=smin(d,ellipsoid(x,y,z,[0,.292,.55],[.05,.026,.07]),.025);
-  d=smax(d,-ellipsoid(a,y,z,[.078,.392,.558],[.016,.013,.016]),.02); // Augenmulde
+  d=smax(d,-ellipsoid(a,y,z,[.081,.393,.560],[.0145,.0115,.015]),.014); // Augenmulde
   d+=.004*Math.exp(-(((y-.302-a*.12)/.005)**2))*(z>.5&&a<.06?1:0); // Maul
   let e=ellipsoid(a,y,z,[.088,.462,.405],[.030,.05,.018]);e=smax(e,-ellipsoid(a,y,z,[.09,.468,.426],[.019,.038,.016]),.008);d=smin(d,e,.022);
   const L=(q,r)=>smin(kapsel(a,y,z,q[0],q[1],r[0],r[1]),kapsel(a,y,z,q[1],q[2],r[1],r[2]),.03);
@@ -24,13 +24,13 @@ const farbe=(A,B,Cc)=>(x,y,z,nx,ny,nz)=>{const s=.85+.25*rausch(x*30,y*30,z*30);
 export class Wombat extends Tier{
   constructor({dunkel=false,fell=70000,mat,name=''}={}){const A=F(dunkel?'#4a3a30':'#6b5240'),B=F(dunkel?'#7d6858':'#9d8068'),Cc=F('#3a2a20'),fa=farbe(A,B,Cc);
     super({name:'wombat'+dunkel+fell+name,f:korpus,box:[[-.24,-.01,-.54],[.24,.54,.68]],s:.0095,knochen:K,bl:.075,farbe:fa,mat,
-      fell:fell?{n:fell,dichte:(x,y,z)=>z>.5?6:z>.34?4:y<.13?2.2:1,breit:.0032,steh:.42,wirr:.4,krumm:.3,wurzel:.5,l:(x,y,z)=>{const a=Math.abs(x);if(Math.hypot(a-.08,y-.396,(z-.562))<.02)return 0;if(z>.61&&y>.318)return 0;let l=.034;if(z>.36)l=.017+.014*ss(.46,.36,z);if(z>.53)l=.017-.006*ss(.53,.6,z);if(y>.445&&z>.38)l=.009;if(y<.14)l=.018;if(y<.05)l=.009;if(y<.014)l=0;return l},
+      fell:fell?{n:fell,dichte:(x,y,z)=>z>.5?6:z>.34?4:y<.13?2.2:1,breit:.0032,steh:.42,wirr:.4,krumm:.3,wurzel:.5,l:(x,y,z)=>{const a=Math.abs(x);if(Math.hypot(a-.08,y-.396,(z-.562))<.0165)return 0;if(z>.61&&y>.318)return 0;let l=.034;if(z>.36)l=.017+.014*ss(.46,.36,z);if(z>.53)l=.017-.006*ss(.53,.6,z);if(y>.445&&z>.38)l=.009;if(y<.14)l=.018;if(y<.05)l=.009;if(y<.014)l=0;return l},
         kamm:(x,y,z,nx,ny)=>z>.36?[x*1.5,(y-.35)*1.2,-1]:(y<.2||z<-.36)?[x*.6,-1,-.25]:[x*.3,-.45+ny*.2,-1]}:null});
     const leder=merk('leder',()=>new T.MeshPhysicalMaterial({color:'#2b211e',roughness:.42,clearcoat:.35,bumpScale:1}));
     const ng=merk('wnase',()=>netz((x,y,z)=>{const a=Math.abs(x);let d=ellipsoid(x,y,z,[0,.35,.632],[.05,.034,.026]);d=smin(d,ellipsoid(x,y,z,[0,.374,.61],[.034,.016,.03]),.02);d=smax(d,-ellipsoid(a,y,z,[.024,.345,.66],[.0085,.012,.012]),.006);d=smax(d,-kapsel(x,y,z,[0,.345,.664],[0,.31,.655],.0025),.004);return d+.0005*rausch(x*330,y*330,z*330)},[[-.07,.3,.56],[.07,.41,.68]],.0032));
     this.nase=this.dran('kopf',new T.Mesh(ng,leder));this.nase.position.set(-K.kopf[1][0],-K.kopf[1][1],-K.kopf[1][2]);
-    this.augen=[1,-1].map(s=>{const g=auge(.0165,{farbe:'#3a1f0e',pupille:'gross'});this.dran('kopf',g,[.0815*s,.3955,.556]);g.rotation.set(-.12,.62*s,0);
-      const lid=new T.Mesh(new T.SphereGeometry(.0188,24,12,0,6.2832,0,Math.PI/2),new T.MeshStandardMaterial({color:'#4a3426',roughness:.8,side:T.DoubleSide}));g.add(lid);g.lid=lid;return g});
+    this.augen=[1,-1].map(s=>{const g=auge(.0138,{farbe:'#3a1f0e',pupille:'gross'});this.dran('kopf',g,[.0800*s,.3945,.5545]);g.rotation.set(-.12,.62*s,0);
+      const lid=new T.Mesh(new T.SphereGeometry(.0150,24,12,0,6.2832,0,Math.PI/2),new T.MeshStandardMaterial({color:'#5b4433',roughness:.95,side:T.DoubleSide}));g.add(lid);g.lid=lid;return g});
     const km=merk('wkr',()=>new T.MeshPhysicalMaterial({color:'#d8c6a4',roughness:.35,clearcoat:.4}));
     for(const [n,s] of [['l',1],['r',-1]]){for(let i=0;i<5;i++){const x=(i-2)*.0185,k=kralle(.042-Math.abs(i-2)*.004,.0085,km,.35);this.dran('vf_'+n,k,[.127*s+x,.03,.296-Math.abs(i-2)*.009],[.12,(i-2)*.12,0])}
       for(let i=0;i<4;i++){const x=(i-1.5)*.02,k=kralle(.032,.007,km,.35);this.dran('hf_'+n,k,[.134*s+x,.025,-.162-Math.abs(i-1.5)*.007],[.12,(i-1.5)*.12,0])}}
