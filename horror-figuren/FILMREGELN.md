@@ -125,3 +125,9 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - Die Mundbewegung kommt nur aus `web/lippen.js` über `woerter(plan, wer)`. Kein eigener Versatz, keine eigene Mundbewegung im Filmskript, und kein Gefühl darf den Mund bei m, b, p offen halten.
 - Im fertigen Film prüfen: Tonspur und Bild beginnen beide bei 0, und bei fünf m/b/p in Nahaufnahme ist der Mund im Standbild zu.
 - Wer spricht, dessen Mund bewegt sich; wer nicht spricht (Erzähler, Stimme am Telefon), dessen Mund bleibt ruhig.
+
+## Augen im Profil und Griffe (Pflicht)
+- Im Filmskript einmal `SICHT.kamera = <Kamera>` setzen (aus `web/bewegung.js`). Dann bleibt die Iris auch in der Seitenansicht sichtbar.
+- Wer etwas hebt, zieht oder hält, berührt es sichtbar: Finger auf dem Gegenstand, und beide bewegen sich gemeinsam. Bänder, Gurte und Taschenriemen sind an beiden Enden befestigt, kein Ende schwebt oder ist abgeschnitten.
+- Wer aus dem Bild verschwindet, geht hinaus. Niemand ist von einem Bild zum nächsten weg. Innerhalb einer Einstellung wechselt keine Figur ihr Aussehen oder ihre Detailstufe.
+- Autos, Uniformen und Schilder sehen deutsch aus (Streifenwagen silber/blau mit POLIZEI, kein Sheriffstern).
