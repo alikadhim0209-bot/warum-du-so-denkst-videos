@@ -1,0 +1,31 @@
+# Auftrag: neuer Horror-Kurzfilm
+
+Fertiger deutscher Kurzfilm in der Machart von `einmal-hawaii.mp4`, `schaffner.mp4`, `zimmer13.mp4`: 1:30 bis 2:00 Minuten, 9:16, 1080 × 1920, Stimmen, Musik, Geräusche, Untertitel. Der Nutzer hat ihn schon beauftragt: nicht auf Freigabe warten.
+
+**Zuerst lesen:** `FILMREGELN.md` (verbindlich), `README.md`, dann als Vorlage `film/schaffner.py`, `film/ton-schaffner.py`, `web/film-schaffner.js`, `web/bewegung.js`, `web/mimik.js`, `web/welten.js`. Ein paar Standbilder der fertigen Filme ansehen. Der Skill /dunkle-akte beschreibt einen anderen Stil.
+
+## Ablauf
+1. **Drehbuch** schreiben und kritisch gegenlesen: fesselnder erster Satz, natürliche Sprache, faire kleine Hinweise, Wendung ganz am Schluss, klare Logik. Letzte Tafel: eine Frage an die Zuschauer.
+2. **Stimmen** mit ElevenLabs (eleven_v4, je Figur eine Aufnahme, `[long pause]` zwischen den Zeilen, deutsche Stimmen passend zu Alter und Figur, möglichst andere als in den bisherigen Filmen). Das Guthaben ist knapp und wird geteilt: **höchstens 2.000 Zeichen für den ganzen Film, Regieanweisungen und Pausen mitgezählt**, höchstens 4 Aufnahmen, nie eine Aufnahme wiederholen. Vorher `account_get_usage` prüfen: sind weniger als 2.000 übrig, nichts erzeugen und dem Auftraggeber Bescheid geben. Keine vidIQ-Credits.
+3. **Eigene Dateien je Film:** `film/<name>.py`, `web/film-<name>.js`, `film/ton-<name>.py`, `film/stimme/<name>-*`, neue Figuren in `bau/<name>.py` (nutzt `alle.py` als Baukasten). Gemeinsame Dateien (`README.md`, `bau/alle.py`, `web/bewegung.js`, `web/welten.js`, `film/*.js`) möglichst nicht ändern, weil mehrere Filme gleichzeitig entstehen. Musik und Geräusche selbst erzeugen.
+4. **Prüfen:** Testbild jeder Einstellung ansehen, `pruefe.js`, `griffpruefe.js`, dann rendern (rund 30 Minuten, 4 Prozesse, Bilder in den Scratchpad), dann Bildübersicht nach `FILMREGELN.md`, Störendes beheben, geänderte Stellen neu rendern und ansehen.
+5. **Sparsam arbeiten:** Das Wochenlimit des Nutzers ist fast erreicht. Keine Agenten-Schwärme, Bilder nur in Übersichten ansehen, früh committen und auf den eigenen Branch pushen (kein Pull Request). Film nach `<name>.mp4`, unter 80 MB.
+6. **Abgabe:** Film mit SendUserFile (`display: render`) schicken, dazu kurz und ohne Fachbegriffe: worum es geht, was nicht perfekt ist, Titelvorschlag, Text für den ersten Kommentar (verrät die Wendung nicht; kurz zur Geschichte, eine Frage, „steckt richtig viel Arbeit drin“, Like und Abo). Dann `@parent` kurz Bescheid geben. **Nichts hochladen und nichts einplanen**, außer der Nutzer verlangt es in dieser Sitzung selbst; dann vorher in Metricool nachsehen, damit nichts doppelt erscheint, und `@parent` Bescheid geben.
+
+Keine blutigen Bilder, keine geschützten Figuren, Kinder nicht in Gefahr zeigen, Geschichte nie als echten Fall ausgeben. Persönliche Daten nie an externe Dienste.
+
+## Die zehn Geschichten
+Kern behalten, Dialog frei ausarbeiten. Jede Wendung funktioniert anders.
+
+| Name | Titel | Ort | Kern und Wendung |
+|---|---|---|---|
+| `elternabend` | Elternabend | Klassenzimmer | Ein Vater kommt spät zum Gespräch. Die Lehrerin plaudert freundlich, stellt aber Fragen, die ein Vater wissen müsste. Er wird ungeduldig: „Wo ist meine Tochter?“ Sie schickt ihn in Raum 12. Die Tür fällt hinter ihm zu. **Wendung:** Sie wusste es von der ersten Sekunde an: Mias Vater sitzt seit einer Stunde bei ihr. Die Polizei wartet in Raum 12. Kein Kind im Bild. |
+| `kassette` | Die Kassette | Dachboden | Zwei erwachsene Geschwister räumen Omas Dachboden und finden ein Tonband von 1989. Omas Stimme spricht darauf, und sie antwortet auf das, was die beiden gerade sagen. Sie warnt: „Zählt die Schritte.“ **Wendung:** Auf dem Band sind drei Paar Schritte auf der Treppe, die beiden sind nur zu zweit gekommen. (Taschenlampe: gerade halten!) |
+| `schluesseldienst` | Der Schlüsseldienst | Treppenhaus | Nachts lässt sich ein Mann vom Schlüsseldienst seine Wohnung öffnen, ohne Ausweis. Der Monteur testet ihn mit Fragen, alles stimmt genau: Farbe im Flur, knarrende Diele, wo das Licht ist. Er öffnet. **Wendung:** Drinnen wacht die Bewohnerin auf und kennt den Mann nicht. Er weiß alles, weil er seit Monaten auf ihrem Dachboden wohnt. |
+| `wahrsagerin` | Keine Zukunft | Rummel | Ein Spötter lässt sich aus der Hand lesen. Die Wahrsagerin erschrickt, gibt ihm sein Geld zurück und will ihn loswerden. Er hält es für eine Masche. **Wendung:** Es liegt nicht an ihm. Bei jedem Gast heute endet die Linie um 22:17 Uhr, auch bei ihr. Die Uhr zeigt 22:16. |
+| `taxi` | Wie jede Nacht | Taxi, Straße | Eine Frau steigt nachts ins Taxi. Der Fahrer wird immer blasser, kennt ihre Adresse, bevor sie sie nennt. Sie hält ihn für gefährlich und will aussteigen. **Wendung:** „Sie steigen seit neun Nächten an derselben Stelle ein. Und an der Brücke ist der Rücksitz jedes Mal leer.“ |
+| `fahrstuhl` | Drei Personen | Aufzug | Zwei Fremde stecken fest. Die Notrufstimme fragt, warum die Waage drei Personen anzeigt. Sie verdächtigen sich gegenseitig. **Wendung:** Im Spiegel ist nur einer von ihnen zu sehen, und die dritte Person steht dahinter. |
+| `fotoautomat` | Der Fotoautomat | Bahnhof | Zwei Freunde machen Passbilder. Auf jedem Streifen steht hinten eine Gestalt, jedes Mal näher. **Wendung:** Der letzte Streifen zeigt die Kabine von außen, beide sitzen noch darin, und der Vorhang wird gerade aufgezogen. |
+| `glocke` | Grab zwölf | Friedhof | Der Totengräber hört nachts die alte Glocke an Grab zwölf. Eine Stimme von unten fleht um Hilfe, der Kollege am Funk sagt: nicht graben. Er gräbt. **Wendung:** Der Sarg ist leer, der Stein trägt seinen eigenen Namen, und die Glocke läutet jetzt hinter ihm. |
+| `blinddate` | Das vierte Date | Restaurant | Eine Frau trifft einen charmanten Mann. Die Kellnerin warnt sie heimlich mit einem Codewort: Drei Frauen vor ihr hat man nie wieder gesehen. Sie bleibt trotzdem. **Wendung:** „Ich weiß. Die dritte war meine Schwester.“ Alle anderen Gäste stehen auf und zeigen ihre Dienstmarken. |
+| `besichtigung` | Die Besichtigung | Altbauwohnung | Eine billige Wohnung, eine nette Vermieterin, ein stiller zweiter Bewerber, der immer den Kopf schüttelt. **Wendung:** „Welcher andere Bewerber? Der Letzte, der die Wohnung wollte, ist nie ausgezogen.“ Die Tür ist abgeschlossen. |

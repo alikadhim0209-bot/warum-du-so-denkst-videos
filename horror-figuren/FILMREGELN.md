@@ -9,6 +9,10 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - Freie Hände weg vom Handy, sonst wirken sie wie zusätzliche Finger. Handwechsel nur außerhalb des Bildes.
 - Hände versinken nicht in Schultern, Kleidung, Kartons oder Tischen.
 
+- **Handlungen wirklich zeigen.** Sagt jemand „Der Drucker klemmt“, geht die Figur zum Drucker und fasst ihn an; niemand fuchtelt in der Luft. Hände berühren genau den Gegenstand, um den es geht.
+- **Schlüssel, Tür, Zettel:** Greifen, Drehen, Abziehen und Hochhalten sind einzelne, nachvollziehbare Schritte mit Kontakt zwischen Fingern und Gegenstand. Nichts springt in die Hand oder schwebt. Ist das nicht sauber hinzubekommen, Einstellung anders schneiden (Nahaufnahme, Ergebnis zeigen).
+- Telefonhörer: Hörmuschel am Ohr, Sprechmuschel zeigt auf den Mund.
+
 ## Figuren
 - Jede Figur ist einzigartig: Gesicht, Alter, Haare, Körperbau, Kleidung. Gut und Böse sind sofort zu unterscheiden.
 - Mimik passt zu jedem Satz und wechselt innerhalb des Satzes. Augen beim Sprechen offen. Tränen klar als Tränen erkennbar (nicht wie Schminke), sie verschwinden nicht plötzlich.
@@ -19,6 +23,9 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - Kein Loch in der Haarkappe, kein Flackern deckungsgleicher Flächen, kein heller Fleck auf der Stirn, kein Schatten im Gesicht, der wie ein Bart aussieht.
 - Nichts Störendes vor den Augen. Niemand taucht plötzlich auf, ohne dass es gewollt ist.
 - Untertitel verdecken weder Gesicht noch Aufschriften.
+
+- Kleidung ohne zackige Kanten oder Lücken an Taille, Kragen und Ärmeln.
+- Augen nicht ungewollt halb geschlossen. Requisiten klar erkennbar (Ladenregale dürfen nicht wie Bücherregale aussehen).
 
 ## Geschichte und Ton
 - Rund 2 Minuten, 9:16, 1080 × 1920, deutsch. Erster Satz fesselt, dann Spannung im Dialog, Wendung ganz am Ende.

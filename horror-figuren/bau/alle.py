@@ -239,6 +239,39 @@ def kontrolleur(): # Film "Der letzte Schaffner": freundlicher Alter, rosige Wan
     f.haar(dict(stirn=50, pony=44, seite=-14, hinten=-34, dicke=.09, farbe='#e3dfd6', reihen=2, breite=12, wild=.6)); f.kleid('toigo_male_double-breasted_suit', ['#1d2c55', '#efeadd', '#c79a3a'], 3, lift=.07).kleid('shoes03', ['#121014'])
     hut(f, [(1.04, -.14), (1.06, .14), (1.24, .42), (1.20, .58), (0, .64)], ['#d0a23a', '#b3202a', '#a01a24', '#b3202a'], e=29); schirm(f, '#0c0b0f'); return knoepfe(f, '#dcae48')
 
+@figur
+def adele():       # Film Zimmer 13: Hotelgast, 71 – Lockenwickler, Morgenmantel
+    f = Figur(dict(name='Frau Adler', makro=dict(gender=0, age=.90, muscle=.35, weight=.50, height=.38), form={**GROSS, 'head/head-oval': .8, 'nose/nose-hump-incr': .7, 'nose/nose-point-down': .4, 'chin/chin-prominent-incr': .5, 'lr:cheek/cheek-bones-incr': .8, 'mouth/mouth-scale-horiz-incr': .4}, strecken=dict(Neck=1.1), farben=dict(haut='#e6c8b4', lippe='#b4535c', wange='#d98e84', ringstark=.45, ring='#a87c86')))
+    f.striche_gesicht(falten=2, stirn=2, ringe=1, wimpern=3, brauen=.04, braue='#8d8490').augen(rp=.12, ri=.38, iris='#4f7f9c').mund(zahn='#efe6d2')
+    f.haar(dict(pony=40, seite=2, hinten=-34, farbe='#c9c4d2', dicke=.14, wild=.6, reihen=2, stirn=42)); wickler(f, '#e07a9a', '#a84a6c')
+    f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', ab=.6), .13, '#e9dccb', falten=.05, glatt=4, mu=['streifen', '#d9a3a8', 3.2]).kleid('toigo_flats', ['#c2566f'])
+    mantel(f, '#2f8f8a', .20, 4.6, .16); return f
+
+def wickler(f, farbe, innen):   # drei Reihen Lockenwickler oben auf dem Kopf
+    K = f.kf; S = K.skal
+    for e, A in ((50, (-42, 0, 42)), (74, (-60, 60)), (72, (150, 210)), (44, (145, 180, 215))):
+        for a in A:
+            p = K.p(np.radians(a), np.radians(e), .30); r, l = .17*S, .30*S; f.an('Head', dreh([(0, -l), (r*.55, -l), (r, -l*.94), (r, -l*.3), (r*1.06, -l*.28), (r*1.06, l*.28), (r, l*.3), (r, l*.94), (r*.55, l), (0, l)], 14, p=p, farbe=farbe, rot=roty(a) @ rotz(90)), name='wickler', kante=.7)
+    return f
+
+@figur
+def rezeption():   # Film Zimmer 13: die Stimme am Telefon – hager, wachsbleich, angeklatschter Scheitel, duenner Schnurrbart
+    f = Figur(dict(name='Die Rezeption', makro=dict(gender=1, age=.70, muscle=.3, weight=.18, height=.6), form={**GROSS, 'head/head-oval': 1.0, 'head/head-fat-decr': .9, 'nose/nose-scale-vert-incr': .7, 'nose/nose-scale-horiz-decr': .7, 'lr:cheek/cheek-volume-decr': 1.0, 'lr:cheek/cheek-bones-incr': 1.0, 'chin/chin-width-decr': .9, 'chin/chin-height-incr': .5, 'mouth/mouth-scale-horiz-incr': 1.6}, farben=dict(haut='#d9dccf', lippe='#7d4a52', ringstark=1.1, ring='#4a4358'), mimikstaerke=dict(grinsen=1.4)))
+    f.striche_gesicht(falten=3, stirn=1, ringe=3, form='duenn', brauen=.03, braue='#15121a').augen(weiss='#f3efdc', rp=.05, ri=.24, iris='#b9c4a8').mund(zahn='#e0d6a8', gross=1.5)
+    f.haar(dict(pony=52, seite=8, hinten=-34, farbe='#0f0d14', wild=.1, dicke=.05, reihen=2, stirn=54, scheitel=28)); bleistiftbart(f, '#15121a')
+    return f.kleid('toigo_male_suit_tie_and_jacket', ['#2c2a33', '#6d1f2a', '#cfd0c4', '#7a2430'], teile=False).kleid('shoes03', ['#121014'])
+
+def bleistiftbart(f, farbe):
+    for sx in (1, -1): f.st.strich([(sx*.03, 6.815), (sx*.18, 6.80), (sx*.36, 6.715)], .034, farbe, 12, 'ende', heben=.028)
+    return f
+
+@figur
+def paul():        # Film Zimmer 13: der Page – jung, Sommersprossen, abstehende Ohren, blaue Uniform
+    f = Figur(dict(name='Paul', makro=dict(gender=.95, age=.41, muscle=.35, weight=.24, height=.52), form={**GROSS, 'head/head-round': .3, 'nose/nose-point-up': .6, 'lr:ears/ear-wing-incr': 1.2, 'lr:ears/ear-scale-incr': .5, 'chin/chin-width-decr': .5, 'mouth/mouth-scale-horiz-incr': 1.0}, strecken=dict(Neck=1.25), farben=dict(haut='#e9cdb6', lippe='#b8645c', wange='#d98c78', ringstark=.6, ring='#96707c')))
+    sommersprossen(f); f.striche_gesicht(ringe=2, brauen=.055, braue='#6b3a1e').augen(rp=.11, ri=.36, iris='#5a7a4a').mund(zahn='#f2ecd8', gross=1.2)
+    f.haar(dict(pony=30, seite=-6, hinten=-34, farbe='#9a5426', wild=1.2, dicke=.09, scheitel=20)).kleid('toigo_suit_with_dinner_jacket', ['#15161c', '#234a78'], 2).kleid('shoes03', ['#121014']); knoepfe(f, '#e0b84a', 4, .33)
+    return hut(f, [(.80, .10), (.80, .22), (.80, .72), (.76, .80), (0, .80)], ['#e0b84a', '#234a78', '#e0b84a', '#234a78'], e=46, neig=-6)
+
 # ------------------------------------------------------------------ Zubehoer
 def vollbart(f):
     """dichter grauer Bart aus kurzen Strichen, Mund bleibt frei"""
