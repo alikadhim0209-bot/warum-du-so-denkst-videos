@@ -15,7 +15,7 @@ module.exports = (S, L) => {
   // 5 Lotte haengt
   S(5, F, f('lotte'), k => { k.weg([0, .6, 'lin']); Z.oben(k); Z.lotte(k); O.du(k, { welt: vor(k, 2.9, .95, .2), dreh: 160, pitch: -.6, emo: 'worried' }); O.laeuten(k, .5); });
   S([5, 'Höher'], F, f('luft'), k => { k.weg([0, .5, 'lin']); Z.lotte(k); O.laeuten(k, .5, .4); });
-  S([5, 'Das'], F, f('hoch'), k => { k.weg([0, .8, 'lin']); O.glocke(k, { an: 1 }); Z.oben(k); Z.lotte(k, { y: 7.2 }); O.laeuten(k, .5, .3); });
+  S([5, 'Das'], F, f('hoch'), k => { k.weg([0, .8, 'lin']); O.glocke(k, { an: 1, welt: [0, 8.2, 13.2], s: .85 }); Z.oben(k); Z.lotte(k, { y: 7.2 }); O.laeuten(k, .5, .3); });
   S([5, 'Die'], F, f('rinne'), k => { k.weg([0, .6, 'lin']); k.shake(.9, .3, 5); O.laeuten(k, .7, .2); k.sfx('squeak', .9, .7); for (const x of [.1, .45, .8]) O.seil(k, [x, 7.35, 10.0], [x * .8 + .2, 7.45, 11.2], { b: .04 }); });
   S([5, 'Mit', 2], F, f('rinne'), k => { k.weg(.8); k.cam([[0, 960, 520, 1.1], [k.d, 960, 500, 1.2, 'lin']]); const n = 1.12; O.laeuten(k, .8, .3); for (let t = .35; t < k.d; t += n) { k.shake(t, .25, 9); k.sfx('squeak', t + .1, .6); } for (const x of [.1, .45, .8]) O.seil(k, [x, 7.35, 10.0], [x * .8 + .2, 7.45, 11.2], { b: .04 }); });
   // 6 Herbert im Dienst
