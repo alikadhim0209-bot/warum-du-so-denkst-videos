@@ -3,7 +3,7 @@ _FIN = '--final' in sys.argv
 
 
 def Q(id, *S, **k):
-    fahrt('e2c_ziegelei', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 4 if _FIN else 0, 'samples': 8 if _FIN else 3, **k})
+    fahrt('e2c_ziegelei', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 3 if _FIN else 0, 'samples': 8 if _FIN else 3, **k})
 
 
 if ANSICHT == 'a':

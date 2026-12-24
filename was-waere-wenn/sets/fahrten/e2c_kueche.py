@@ -31,6 +31,9 @@ if ANSICHT == 'a' and _KW:
             if _n.type == 'BSDF_PRINCIPLED' and (_n.inputs['Emission Strength'].default_value > 2.5 or abs(_n.inputs['Emission Strength'].default_value - .55) < .001):
                 _n.inputs['Emission Strength'].default_value = 0
 
+    group(lambda: picture(0, 0, 1.5, .62, .5, '#8fd0ff', '#ffe28a'), -3.495, .95, 0, 90); group(lambda: picture(0, 0, 1.62, .4, .5, '#ffb38a', '#fff3d6', frame='#fff3dc'), -3.495, .2, 0, 90)      # linke Wand
+    box(-3.2, .45, 0, .42, .62, .3, mat('#d99a56', .7, wood=True), .02)
+
     def _abend(lampe):
         for o in [o for o in bpy.data.objects if o.type == 'LIGHT']:
             bpy.data.objects.remove(o)
@@ -41,8 +44,8 @@ if ANSICHT == 'a' and _KW:
         area(DX, 3.8, 2.7, 1.4, 10 if lampe else 4, '#8f9ff0')                   # Flur
         _world('#5a6cc8' if lampe else '#3550b0', '#5a6cc8' if lampe else '#3550b0', .34 if lampe else .3)
         if lampe:
-            point(2.16, .84, 1.22, 24, '#ffb45c', .08)                          # die Tischlampe selbst
-            point(2.0, .7, 1.95, 14, '#ffb860', .4)                             # ihr Widerschein
+            point(2.16, .84, 1.22, 20, '#ffb45c', .08)                          # die Tischlampe selbst
+            area(1.9, .3, 2.8, 1.6, 22, '#ffb860')                             # ihr Widerschein von der Decke
         bpy.context.scene.view_settings.exposure = .2 if lampe else .1
 
     def K16(id, *S, **k):
@@ -136,18 +139,18 @@ if ANSICHT == 'a' and _NW:
     _T1 = (((-1.5, -2.55, 1.62), (1.0, 1.0, 1.02), 28), ((-1.12, -2.25, 1.54), (1.06, 1.0, 1.02), 28))
     N('e2c_na1', nacht, *_T1)                                                 # Totale: Fenster mit Mond, Tisch, Tuer
     N('e2c_na1m', morgen, *_T1)                                               # dieselbe Totale um sieben
-    N('e2c_na2', nacht, ((2.75, -2.0, 1.12), (.5, .75, .84), 28), ((2.45, -1.95, 1.1), (.46, .75, .84), 28))    # vom Tisch zurueck: Held, drei Matratzen, Fenster
-    _T3 = ((2.72, -.22, 1.14), (1.3, .62, .98), 30)
+    N('e2c_na2', nacht, ((2.75, -2.0, 1.16), (.62, .75, .92), 30), ((2.45, -1.95, 1.14), (.58, .75, .92), 30))    # vom Tisch zurueck: Held, drei Matratzen, Fenster
+    _T3 = ((2.72, -.22, 1.2), (1.2, .62, 1.07), 30)
     N('e2c_na3a', lambda: nacht((1.45, .75, .8)), _T3)                        # ein Uhr (steht)
     N('e2c_na3b', lambda: nacht((2.1, .62, .76)), _T3)                        # drei Uhr
     N('e2c_na3c', lambda: nacht((2.9, .9, .7), .85), _T3)                     # fuenf Uhr
     N('e2c_na3m', morgen, _T3)                                                # sieben Uhr
-    N('e2c_na4', nacht, ((1.95, -1.15, 1.26), (1.45, .62, 1.0), 33), ((1.75, -1.1, 1.24), (1.43, .62, 1.0), 33))   # Held im Profil mit der Kanne
+    N('e2c_na4', nacht, ((1.95, -1.2, 1.32), (1.3, .62, 1.07), 33), ((1.75, -1.15, 1.3), (1.28, .62, 1.07), 33))   # Held im Profil mit der Kanne
     _T5 = (((1.24, .6, 1.0), (1.92, .6, .83), 38), ((1.33, .6, .985), (1.92, .6, .83), 38))
     N('e2c_na5', nacht, *_T5)                                                 # sein Blick: Tischplatte nah, gegenueber der leere Stuhl
     N('e2c_na5m', morgen, *_T5)
-    _T6 = (((2.35, -.5, 1.2), (1.18, .62, 1.1), 36), ((2.13, -.3, 1.18), (1.16, .62, 1.11), 36))
+    _T6 = (((2.3, -.42, 1.28), (1.02, .62, 1.22), 36), ((2.08, -.24, 1.27), (1.0, .62, 1.23), 36))
     N('e2c_na6', nacht, *_T6)                                                 # langer Blick auf den Helden
     N('e2c_na6m', morgen, *_T6)
-    N('e2c_na8m', morgen, ((.42, -.22, 1.62), (1.85, .66, .84), 32), ((.52, -.3, 1.6), (1.85, .64, .84), 32))        # ueber seine Schulter auf den Tisch
+    N('e2c_na8m', morgen, ((.12, -.2, 1.72), (1.7, .66, .9), 32), ((.22, -.28, 1.7), (1.7, .64, .9), 32))        # ueber seine Schulter auf den Tisch
     N('e2c_na9m', morgen, ((1.12, .6, 1.4), (1.68, .6, .75), 36), ((1.2, .6, 1.32), (1.69, .6, .75), 36))            # sein Blick auf die Karte

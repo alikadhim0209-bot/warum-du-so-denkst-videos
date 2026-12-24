@@ -113,7 +113,7 @@ if ANSICHT == 'b' and any(_w.startswith('e2c_kh') for _w in sys.argv[sys.argv.in
         box((DX0 + DX1) / 2, B + .075, DH - .014, DX1 - DX0, .13, .016, t, 0); box((DX0 + DX1) / 2, B + .06, -.03, DX1 - DX0 + .02, .26, .036, mat('#a8683a', .6, wood=True), .004)
         for x0, x1 in ((-2.0, DX0 - .09), (DX1 + .09, 3.0)):
             box((x0 + x1) / 2, B + .13, 0, x1 - x0, .02, H - .15, mat('#b07a48', .9), 0); box((x0 + x1) / 2, B + .15, 0, x1 - x0, .03, .95, mat('#9a5434', .9), 0); box((x0 + x1) / 2, B + .16, .95, x1 - x0, .05, .05, '#c9ab84', .01)
-        box((DX0 + DX1) / 2, B + .13, DH + .09, 1.12, .02, H - DH - .24, mat('#b07a48', .9), 0)
+        box((DX0 + DX1) / 2, B + .134, DH + .09, 1.13, .02, H - DH - .24, mat('#b07a48', .9), 0)
         for x in (DX0 - .045, DX1 + .045):
             box(x, B + .14, 0, .1, .05, DH + .05, '#c9ab84', .012)
         box((DX0 + DX1) / 2, B + .14, DH, DX1 - DX0 + .19, .05, .1, '#c9ab84', .012)
