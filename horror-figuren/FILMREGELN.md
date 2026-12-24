@@ -68,3 +68,10 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - Jedes Geräusch sitzt genau auf der sichtbaren Bewegung: ein Schritt je Fußaufsatz (Einzelschritte aus der Aufnahme schneiden), Klick beim Klicken. Schritte, Klopfen und Kleidung leiser als die Stimme, Raumklang passend zum Ort. Aufnahmen nicht hörbar in Schleife, nicht zweimal hintereinander gleich.
 - **Stimmen mit eigener Spracherkennung prüfen** (faster-whisper, liegt bereit). Die ElevenLabs-Transkription direkt am Sprach-Knoten hört nicht zu, sie gibt nur den eingegebenen Text zurück. Bei langen Aufnahmen fehlen manchmal die Wort-Zeiten: dann auch aus faster-whisper nehmen.
 - **Kein Film geht ohne ElevenLabs-Stimmen online.** Reicht das Guthaben nicht: Film mit Platzhalter-Stimme (kostenlos, edge-tts) fertig bauen, deutlich als „noch nicht hochladen“ melden und warten, bis der Nutzer nachgefüllt hat. Dann echte Stimmen einsetzen und Mund und Untertitel neu anpassen.
+
+## Anfang, Ende und Veröffentlichung (24.12.)
+- **Erste 3 Sekunden:** Das erste Bild zeigt schon das Unheimliche oder den Widerspruch und ist auch ohne Ton verständlich. Kein Vorspann, kein Titelbild, kein langsamer Aufbau.
+- **Schluss passt zum Anfang:** Wo es zur Geschichte passt, greift das letzte Bild oder der letzte Satz den Anfang wieder auf, damit man gleich noch einmal schaut.
+- **Erster Kommentar kurz, mit einer echten Frage zur Geschichte** (z. B. „Hättest du ihm geöffnet?“), ohne die Wendung zu verraten. Höchstens ein kurzer Dank mit einer einzigen Bitte dahinter, nicht Like, Abo und Kommentar auf einmal.
+- **3 bis 5 passende Hashtags**, keine allgemeinen wie #viral oder #fyp.
+- **Werbe-Clip zu jedem langen Film:** 30 bis 45 Sekunden aus dem ersten Drittel, Schluss an der spannendsten Stelle, Wendung nicht zeigen. Oben 3 Sekunden ein kurzer Satz, am Ende 3 Sekunden „Der ganze Film ist auf meinem Kanal“ mit Filmtitel. Vorlage: `film/werbeclip.py`. Erst nach dem langen Film veröffentlichen, Link in den angepinnten Kommentar.
