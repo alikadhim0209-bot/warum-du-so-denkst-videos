@@ -1,5 +1,5 @@
 """Folge 2, Teil B, Kapitel startschuss: das zerstoerte Klassenzimmer. Truemmer nur, wenn ausschliesslich e2b_sta-Fahrten verlangt sind.
-a: DU (.42, -.11) und Pelin (-.42, -.11) von hinten, Wittkamp (1.72, 1.7), nah (1.2, 1.8), Schrank (Requisite) bei (-2.95, 3.05).  b: DU (-.42, .66), Pelin (.42, .66)."""
+a: DU (.42, -.11) und Pelin (-.42, -.11) von hinten, Wittkamp (2.2 bzw. 1.8, 1.7), nah (1.2, 1.8), Schrank (Requisite) bei (-2.95, 3.05).  b: DU (-.42, .66), Pelin (.42, .66)."""
 _WUNSCH = sys.argv[sys.argv.index('--fahrt') + 1].split(',')
 if all(_w.startswith('e2b_sta') for _w in _WUNSCH):
     _FIN = '--final' in sys.argv
@@ -36,7 +36,7 @@ if all(_w.startswith('e2b_sta') for _w in _WUNSCH):
     def _frei(x, y):
         """Hier stehen Figuren: kein Schutt."""
         if ANSICHT == 'a':
-            return abs(x) < .95 and -.6 < y < 1.0 or abs(x - 1.45) < .7 and abs(y - 1.8) < .4
+            return abs(x) < .95 and -.6 < y < 1.0 or abs(x - 1.65) < .95 and abs(y - 1.8) < .4
         return abs(x) < 1.0 and -.4 < y < 1.0 or abs(abs(x) - 1.95) < .4 and abs(y - 1.42) < .4
     _putz, _staub = mat('#f7dfae', .95), [mat('#fff8ea', .9), mat('#fdf0d0', .9), mat('#eaf2ff', .9)]
     for _i in range(95):                                                        # Putzbrocken, Glas, lose Blaetter
@@ -83,7 +83,7 @@ if all(_w.startswith('e2b_sta') for _w in _WUNSCH):
         place(lambda: desk(1.7, top='#d2904c'), 0, .5, 0, 0)
         place(lambda: chair('#e8553c'), .42, -.1, 0, 180); place(lambda: chair('#3f8fd0'), -.42, -.1, 0, 180)
         box(.4, .45, .706, .26, .36, .006, '#fffaf0', 0, 4); box(-.42, .45, .706, .26, .36, .006, '#fffaf0', 0, -5)
-        T('e2b_sta_a1', ((-1.0, -3.4, 2.3), (-.2, 2.1, .95), 26), ((-.86, -3.02, 2.12), (-.16, 2.15, 1.0), 26))
+        T('e2b_sta_a1', ((-.75, -3.4, 2.3), (-.02, 2.1, .95), 26), ((-.63, -3.02, 2.12), (0, 2.15, 1.0), 26))
         T('e2b_sta_a2', ((1.97, -.35, 1.45), (.72, 2.15, 1.25), 30), ((1.82, -.1, 1.42), (.74, 2.15, 1.27), 30))
         T('e2b_sta_a3', ((-1.35, .15, 1.45), (-3.8, 1.85, 1.75), 28))
         T('e2b_sta_a4', ((.45, -2.8, 1.5), (-.12, .7, 1.1), 29), ((.32, -2.7, 1.46), (-.15, .7, 1.1), 29))

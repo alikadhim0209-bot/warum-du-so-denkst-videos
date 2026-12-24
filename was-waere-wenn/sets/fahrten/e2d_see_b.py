@@ -9,4 +9,4 @@ if ANSICHT == 'ruhe':
     L('b7', ((-.9, 7.5, .92), (-.4, 9.0, .575), 56))                                                      # Kiste mit Kanne, ihr Becher daneben
     L('b8', ((-1.2, 7.45, 1.45), (-.22, 8.9, 1.03), 28))                                                 # DUs Blick aufs Handy
     L('b9', ((-2.1, 12.1, 1.6), (-.35, 8.0, .85), 32), ((-1.7, 11.3, 1.48), (-.35, 8.1, .88), 32), ((-1.4, 10.7, 1.38), (-.35, 8.15, .92), 32))  # vom Wasser zurueck zum Steg, Zweier
-    L('b10', ((-1.15, 9.95, 1.2), (.02, 8.5, 1.12), 46))                                                  # Irmi eng, Dreiviertelprofil: Vom Voegelgucken
+    L('b10', ((-1.15, 9.95, 1.2), (.02, 8.5, 1.17), 36))                                                  # Irmi eng, Dreiviertelprofil: Vom Voegelgucken

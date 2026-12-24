@@ -61,7 +61,7 @@ module.exports = (S, L) => {
   S([1, 'Wie'], V, f('b9'), k => { spalt(k); k.weg([0, .45, 'lin']); const T = .95, a = k.w('tippst') + .02, b = k.w('an') + .02;
     const p = k.kf([[a - .3, 0], [a, 1, 'io'], [a + .16, .55, 'io'], [b, 1, 'io'], [b + .2, .5, 'io']]), st = k.kf([[a - .06, 0], [a, 1], [a + .14, 0], [b - .06, 0], [b, 1], [b + .16, 0]]);
     irmi(k, { glas: 1, lean: -1.6 * st }); kiste(k);
-    du(k, { welt: [[0, -.6, 6.3], [T, -.86, 8.0, 'lin']], blick: [[0, 98], [T - .25, 98], [T + .15, ZU_IRMI, 'io']], legs: [[0, 'walk'], [T, 'stand']], arms: [[0, 'walk'], [T - .02, { L: [.2, .95, 'relax'], R: [0, .06, 'point', 0, 'front', 0, .62 + .38 * p] }]], lean: -8 * p, emo: 'neutral', noblink: true, tiefe: k.t > T - .1 ? -.75 : 0 });
+    du(k, { welt: [[0, -.6, 6.3], [T, -.77, 8.0, 'lin']], blick: [[0, 98], [T - .25, 98], [T + .15, ZU_IRMI, 'io']], legs: [[0, 'walk'], [T, 'stand']], arms: [[0, 'walk'], [T - .02, { L: [.2, .95, 'relax'], R: [0, .06, 'point', 0, 'front', 0, .62 + .38 * p] }]], lean: -8 * p, emo: 'neutral', noblink: true, tiefe: k.t > T - .1 ? -.75 : 0 });
     schritt(k, -.65, 6.6, .12); schritt(k, -.75, 7.3, .5); schritt(k, -.86, 7.9, .9); k.sfx('tick', a, .15); k.sfx('tick', b, .15); });
   S([2, 'Sie', 2], V, f('b3'), k => { spalt(k); k.weg([.1, .55, 'sanft']); k.schaerfe(3.2, 4); const s = k.w('ab') - .22, g = k.w('guckt');
     irmi(k, { glas: 1, ab: s, seite: 'R', blick: [[0, 100], [g, 100], [g + .6, 124, 'io']], kopfzu: [[0, 100], [g - .1, 100], [g + .55, ZU_DU - 6, 'io']], emo: [[0, 'neutral'], [g + .15, 'smile']], look: [0, .12] }); du(k, { x: -1.0, y: 7.76, weich: 3.5 }); k.sfx('swish', s, .15); });
@@ -74,7 +74,7 @@ module.exports = (S, L) => {
     du(k, { blick: 40, kopf: [[0, 96], [m + .2, 96], [m + .7, 0, 'io']], emo: 'neutral', noblink: true }); kiste(k);
     irmi(k, { glas: 1, ab: a, blick: 100, kopfzu: [[0, SEE], [a + .3, SEE], [a + .9, ZU_DU - 22, 'io']], emo: 'neutral', noblink: true }); });
   S(6, V, f('b4'), k => { k.weg(.7); k.schaerfe(3.4, 4); du(k, { x: -1.06, emo: 'neutral', db: 60, arms: [[0, 'down'], [k.w('das') - .1, { L: [.2, .95, 'relax'], R: [.45, .42, 'open', 0, 'front', 0, .4] }]] }); irmi(k, { blick: 128, kopfzu: ZU_DU - 4, weich: 3 }); });
-  S(7, V, f('b10'), k => { spalt(k); k.weg(0); k.schaerfe(3, 4); irmi(k, { blick: 150, kopfzu: ZU_DU - 8, emo: 'deadpan', noblink: true, arms: { L: [.02, .4, 'fist', 0, 'front', 0, .42], R: [.02, .4, 'fist', 0, 'front', 0, .42] }, ab: -9 }); });
+  S(7, V, f('b10'), k => { spalt(k); k.weg(0); k.schaerfe(3, 4); irmi(k, { blick: 150, kopfzu: ZU_DU - 8, emo: 'deadpan', noblink: true, arms: { L: [.02, .32, 'fist', 0, 'front', 0, .46], R: [.02, .32, 'fist', 0, 'front', 0, .46] }, ab: -9 }); });
   S([7, 'Vögelgucken'], V, { ...f('b5'), off: 1.4 }, k => { k.weg(0); k.mood('keine'); reiher(k); const p = k.p3(-14 + .43, 25, -.4 + 1.05); k.prop('reiher_libelle', { at: [p.x, p.y, p.ppm], sitzt: 1, rot: 52 }); });
   S([8, 'Frau'], V, f('b6'), k => { k.weg(0); k.mood('ruhig'); paar(k); });
   S([8, '=So'], V, f('b1'), k => { spalt(k); k.weg([.5, 1, 'lin']); reiher(k); paar(k); du(k, { blick: 97, kopf: [[0, 0], [1.2, 0], [1.7, -60, 'io']], arms: [[0, 'salute'], [1.35, 'down']], lean: 4 }); irmi(k, { kopfzu: SEE }); kiste(k); });
@@ -99,5 +99,5 @@ module.exports = (S, L) => {
     const tw = k.kf([[.05, -1], [.35, 1, 'io'], [.5, -1, 'io'], [.85, 1, 'io']]), hoch = k.kf([[h - .02, 0], [h + .3, 1, 'io']]), hin = k.kf([[h + .3, 0], [h + .75, 1, 'io']]), weg = k.kf([[w, 0], [w + .5, 1, 'io']]), mi = (a, b, u) => a + (b - a) * u;
     irmi(k, { blick: 118, kopfzu: [[0, 128], [w, 128], [w + .5, 112, 'io']], pitch: [[0, 1.2], [w, 1.2], [w + .5, .5, 'io']], look: [-.2, 1], emo: 'neutral', arms: { L: [-.12, mi(.62, 1.1, weg), 'fist', 0, 'front', 0, mi(.42, .75, weg)], R: [mi(-.1 + .05 * tw, -.1, hin), mi(.2 - .2 * hoch, .3, hin), 'fist', 0, 'front', 0, mi(.6, .5, hin)] },
       hold: { ...KANNE(n ? 1 : 2, { x: 10, y: 62, rot: n ? 0 : 1.5 * tw }), ...(n ? { R: { p: 'reiher_becher', s: 1, voll: false, rot: 180 - 180 * hin, under: true, x: -4, y: 14 - 36 * hin } } : {}) } }); for (const q of [.1, .5]) k.sfx('squeak', q, .12); k.sfx('tock', h, .18); });
-  S([12, 'Den'], V, f('b7'), k => { k.weg(0); kiste(k, 1, { welt: [KISTE[0], KISTE[1], .34] }); irmi(k, { blick: 100, emo: 'neutral', arms: { L: SCH.L, R: [.42, .3, 'fist', 0, 'front', 0, .62] }, hold: { R: { p: 'reiher_becher', s: 1, dampf: 1, under: true, x: -4, y: -24 } } }); k.sfx('tock', .04, .15); k.sfx('wind', .1, .08); });
+  S([12, 'Den'], V, f('b7'), k => { k.weg(0); kiste(k, 1, { welt: [KISTE[0], KISTE[1], .34] }); irmi(k, { blick: 100, emo: 'neutral', arms: { L: SCH.L, R: [.42, .67, 'fist', 0, 'front', 0, .57] }, hold: { R: { p: 'reiher_becher', s: .84, dampf: 1, under: true, x: -4, y: -20 } } }); k.sfx('tock', .04, .15); k.sfx('wind', .1, .08); });
 };
