@@ -1,0 +1,383 @@
+# Was wäre, wenn du dir mit einem HÄNDEDRUCK jedes TALENT leihen könntest?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn du dir mit einem Händedruck jedes Talent leihen könntest?
+N: Vor dem Anpfiff hast du dem besten Torwart des Landes die Hand gegeben. Jetzt steht es null zu sieben.
+N: Der nächste Ball kommt. Der Torwart geht zur Seite, bis an den Pfosten, und zeigt ihm, wo es reingeht. [p0.5]
+N: Null zu acht.
+N: Sein Talent hast ja du. In Reihe zwölf, neben Papa, mit Pommes.
+N: Ein Schuss fliegt in die Tribüne. Du fängst ihn mit links. [p0.3]
+N: Vierzigtausend Leute drehen sich um.
+DU: Ich wollte nur ein Autogramm!
+PAPA: Auf jeden Fall. [p0.4]
+N: Noch elf Minuten. Sein Talent kriegt der Torwart erst bei Sonnenuntergang zurück. In zwei Stunden.
+N: Eure Schule stellt die Ballkinder. Am Pfosten steht Herr Brandt, dein Sportlehrer. Sonst brüllt er schon beim Einwurf.
+BRANDT: Macht doch nichts. [p0.4]
+N: Neben ihm steht ein Mädchen in einer orangen Warnweste. Sie hält sich an der Bande fest. Mit zwei Fingern. [p0.4]
+
+## 02 gabel
+N: Sechs Tage vorher wirst du vierzehn. Frau Becker von nebenan gratuliert dir, mit Händedruck.
+N: Ein silberner Punkt springt von ihrer Hand auf deine und leuchtet. Ihre wird grau.
+N: Und deine nimmt sich eine Kuchengabel. Fahrradschloss: auf. Sparschwein: auf. Geschenkeschrank: auf.
+BECKER: Und wie komm ich jetzt in meine Wohnung?
+MAMA: Mit dem Schlüssel.
+BECKER: Mit welchem Schlüssel? [p0.4]
+N: Ein Händedruck, und bis Sonnenuntergang kannst du, was der andere am besten kann. Und er kann es so lange nicht.
+N: Eine Hand am Tag. Ist die Sonne weg, springt alles zurück. Danach ist eine Hand bloß eine Hand, bis zum Morgen.
+OPA: Das Tauschen fängt mit vierzehn an. Liegt in der Familie. Bei mir ist nur das Rheuma angekommen. [p0.4]
+MAMA: Tauschen? Dann hat Frau Becker jetzt dein Talent!
+N: Alle gucken auf Frau Beckers Hand. Da leuchtet nichts.
+N: Sie singt. Sie jongliert mit drei Eiern. Mama holt einen Lappen.
+BECKER: Nichts. Gar nichts. [p0.3]
+N: Damit ist es amtlich. Du hast kein Talent. [p0.3]
+N: Im Ofen brennt der Kuchen an. Mama rennt los. Neben Frau Becker hört sie auf zu rennen.
+MAMA: Dann ist er halt dunkel. [p0.3]
+
+## 03 platz
+N: Montag. Der Platz neben dir ist frei, Jule hat Windpocken. Da setzt sich die Neue hin. Edda.
+BRANDT: Wozu ist die Weste?
+EDDA: Falls mich einer übersieht.
+BRANDT: Und? Übersieht dich einer?
+EDDA: Bis jetzt alle. [p0.4]
+N: Zehn Finger halten sich an der Tischkante fest. Du erzählst ihr von Frau Becker. Acht Finger. Fünf. Zwei.
+DU: Spielst du Klavier?
+N: Du hältst ihr die Hand hin.
+EDDA: Nummer vier. Bazillen.
+N: In ihrem Heft stehen dreiundfünfzig Ängste. Die letzte heißt: Dass ich eine vergessen hab. [p0.3]
+EDDA: Und was kannst du?
+DU: Nichts. Haben wir getestet.
+N: Edda guckt auf ihre zwei Finger. Auf dich. Aus dem Fenster. Da bauen sie ein Riesenrad auf.
+EDDA: Nummer eins. Höhe. Da will ich rauf. Mir fehlt bloß jemand zum Danebensitzen.
+DU: Und was soll ich da machen?
+EDDA: Nichts. Danebensitzen.
+DU: Das kann doch jeder.
+EDDA: Dann passt's ja. [p0.3]
+DU: Ich komm doch nicht mit leeren Händen! Ich leih mir vorher was! [p0.4]
+N: Und wer sitzt gerade neben dir? Was kann der am besten? Nicht Fußball. Eher: das letzte Stück Pizza kriegen. Schreib es in die Kommentare.
+N: Aber gib ihm nicht die Hand. Er braucht das heute noch. [p0.4]
+
+## 04 treppe
+N: Nach der Stunde steht Edda oben an der Treppe. Zehn Finger am Geländer, hinter ihr die halbe Schule.
+N: Du gehst immer an der Wand lang. Runter guckst du nie.
+EDDA: Je mehr Finger, desto schlimmer.
+DU: Und wenn zehn nicht reichen?
+EDDA: Mehr hab ich nicht. [p0.4]
+N: Du legst einen Finger neben ihre.
+DU: Einen nehm ich dir ab. [p0.4]
+N: Edda guckt ihn an. Dann nimmt sie einen von ihren weg.
+N: Neun. Acht. Stufe für Stufe. Weiter oben schimpfen sie. Die direkt hinter euch packen ihr Pausenbrot aus. [p0.4]
+N: Unten sind es null. [p0.3]
+N: Sie gibt dir einen blauen Plastikchip. Vorverkauf. Eine Fahrt, gültig bis Samstag nächster Woche.
+EDDA: Von oben sieht man den Wasserturm. Daneben hab ich bis vor drei Wochen gewohnt. [p0.5]
+
+## 05 schulter
+N: Bushaltestelle. Ein Mann mit Aktentasche guckt alle fünf Sekunden auf die Uhr.
+N: Du setzt dich daneben. [p0.3]
+N: Er lehnt den Kopf an deine Schulter und schnarcht. [p0.3]
+N: Das passiert dir jeden Tag. Du hältst dich für sehr langweilig.
+N: Der Bus kommt, du stehst auf, der Mann kippt um. [p0.4]
+
+## 06 schleife
+N: Dienstag, Sportplatz. Herr Brandt war mal Landesmeister im Weitsprung. Du gibst ihm die Hand.
+N: Sofort bist du ganz ruhig.
+N: Du nimmst Anlauf. Deine Hände nehmen das Absperrband.
+N: Herr Brandt kann am besten Geschenke einpacken. [p0.4]
+N: Den Ball. Das Tor. Ben, der stand im Weg. Alles mit Schleife.
+BRANDT: Das bleibt unter uns! Liegestütze! Alle! Sofort!
+N: Wer weit weg steht, macht Liegestütze. Wer neben ihm steht, legt sich auch hin. Auf den Rücken. [p0.3]
+BRANDT: Das ist nur die Liege! Wo ist die Stütze? [p0.4]
+N: Hinter ihm liegt ein Maßband im Gras. Am anderen Ende steht Edda.
+EDDA: Zwei Meter vierzig. [p0.4]
+
+## 07 tuer
+N: Mittwoch, der Busfahrer. Er kann am besten vor deiner Nase losfahren.
+N: Jetzt kannst du das. In der Schule geht hinter dir jede Tür zu. Einen Zentimeter vor Herrn Brandt.
+BRANDT: Du hast mich gesehen! Wir haben uns angeguckt! [p0.3]
+N: Der Busfahrer wartet auf einen Mann im dritten Stock. Der kocht noch Eier. [p0.3]
+N: Hinten trommeln sie an die Scheiben. Vorne beim Fahrer fragt einer nach Salz. [p0.4]
+
+## 08 nicken
+N: Donnerstag will es Papa wissen. Er tippt auf Heimwerken.
+N: Papa kann am besten aussehen, als ob er zuhört. [p0.4]
+N: Nachmittags steht ihr am Riesenrad, Edda und du. Herr Koschel gibt jedem Fahrgast die Hand.
+KOSCHEL: Festhalten, meine Damen und Herren! Es geht hoch hinaus! Viertausend Schrauben! Jede hat einen Namen! Die da oben ist Renate!
+DU: Nein! Renate!
+N: Dein Kopf nickt von selbst. Du denkst an Mandeln. Der Stand ist gleich daneben.
+KOSCHEL: Grüne Lampe, alle sitzen! Rote Lampe, einer steht! Und einer steht, alle stehen!
+DU: Ist nicht wahr!
+KOSCHEL: Riesenrad! Sonst kann ich nichts!
+DU: Auf jeden Fall! [p0.3]
+N: So gut hat Herrn Koschel noch nie jemand zugehört. Er muss sich die Nase putzen.
+EDDA: Fahren wir?
+N: Acht Finger am Geländer. Da geht die Sonne unter, und dein Gesicht geht aus. [p0.4]
+DU: Wo sind wir? [p0.3]
+N: Auf einmal sind es zwei Finger. Edda guckt sie sich an. Dann dich.
+EDDA: Jetzt würd's gehen.
+DU: Jetzt? Jetzt hab ich doch nichts mehr! [p0.4]
+
+## 09 hochzeit
+N: Zehn Minuten vorher, eure Küche. Mama erzählt vom Zahnarzt. Papa denkt an Fußball. Heute sieht man es.
+MAMA: Seit wann hörst du mir eigentlich nicht zu?
+PAPA: Seit der Hochzeit. [p0.4]
+MAMA: Schön, dass wir mal drüber reden. Keks? [p0.4]
+N: Draußen geht die Sonne unter. [p0.4]
+MAMA: Seit der Hochzeit?! [p0.4]
+
+## 10 pfosten
+N: Samstag, Stadion, null zu neun. Abpfiff.
+N: Herr Brandt geht vom Pfosten weg. Ein Schritt. Zwei. Drei.
+BRANDT: Null zu neun?!
+N: Er stürmt zurück zum Torwart. Drei. Zwei. Eins.
+BRANDT: Kann ja mal passieren. [p0.3]
+N: Das macht er viermal. Edda schreibt mit. Bälle sind ihre Nummer sieben. Neun sind heute an ihr vorbeigeflogen. Zur Halbzeit ist sie extra mit dem Torwart umgezogen. [p0.4]
+
+## 11 stuehle
+N: Montag, Arztpraxis, Impftag. Im Wartezimmer sitzen zwölf Leute, und keiner zappelt. Du sitzt in der Mitte und gähnst.
+EDDA: Kommst du gleich mit rein? Nur danebensitzen.
+DU: Warte, ich besorg dir was Besseres!
+N: Die Ärztin kommt rein. Du gibst ihr die Hand.
+N: Auf einmal klappern zwölf Stühle. Dann rutschen sie. Weg von dir, rüber zur Ärztin. [p0.4]
+N: Sie kann am besten Luftballontiere. Bis eben.
+N: Du knotest Edda einen Hund. Mit Leine. Sie geht mit dem Hund rein. Alleine. [p0.4]
+N: Als sie rauskommt, sind es null Finger.
+EDDA: Hat gar nicht wehgetan.
+DU: Siehst du? Der Hund!
+N: Edda dreht sich um und guckt auf die Hand der Ärztin. [p0.4]
+
+## 12 nummern
+N: Dienstagabend stehen fünfzig Leute vor eurem Haus. Jeder will wissen, was er am besten kann.
+N: Nummer zwei hat eine Geige mitgebracht. Und zur Sicherheit eine Bohrmaschine. [p0.3]
+N: Edda steht nicht in der Schlange. Sie steht daneben. Vier Finger am Gartenzaun. Du legst im Vorbeigehen einen dazu.
+DU: Einen nehm ich dir ab.
+N: Drei. Zwei. Da bist du schon wieder an der Haustür. Vier. [p0.4]
+DU: Willst du gar nicht wissen, was du kannst?
+EDDA: Nein. Ich will, dass du dich mal hinsetzt. [p0.3]
+DU: Gleich! Erst kriegst du was Großes! [p0.4]
+
+## 13 orgel
+N: Mittwoch, Nummer eins: der Polizist von der Kreuzung. Ihr gebt euch die Hand. Danach winkt er, und keiner fährt.
+POLIZIST: Fahren Sie! Bitte!
+N: Die zwei Autos direkt vor ihm machen den Motor aus. Einer holt Campingstühle raus. Dahinter hupen fünfunddreißig.
+N: Auf dem Rummel steigst du auf einen Eimer. Höher willst du nicht. Fünf Drehorgeln spielen fünf Lieder durcheinander.
+N: Du machst die Hände zu. Stille. Vierhundert Leute hören auf zu kauen. [p0.6]
+N: Du machst sie auf. Ein Lied. [p0.3]
+N: Sogar die fünfunddreißig Autos hupen in derselben Tonart. [p0.3]
+N: Alles für Edda. Sie steht am Riesenrad und hält neun Finger hoch.
+N: Du gibst ihr neun Paukenschläge. [p0.4]
+N: Mit dem letzten Ton geht die Sonne unter. Das Blau springt zurück zum Polizisten. Du guckst ihm hinterher. Edda guckt hinter dich. [p0.4]
+N: Vierhundert Leute klatschen. Der Polizist nimmt die Mütze ab.
+POLIZIST: Zwanzig Jahre lang dachte ich, das ist Verkehr. [p0.4]
+POLIZIST: Und was ist deins? [p0.6]
+N: Du guckst auf deine Hand. [p0.4]
+N: Edda hat die neun Finger immer noch oben. [p0.6]
+
+## 14 heft
+N: Donnerstag, vor der Schule. Edda hält dir die Hand hin. Trotz Nummer vier.
+DU: Und was kannst du am besten?
+EDDA: Wirst du sehen.
+N: Grün. Und dann siehst du es. Alles. [p0.3]
+N: Edda sieht auch immer alles. Sie schreibt es in ihr Heft. Du sagst es.
+DU: Herr Brandt, Sie haben zwei verschiedene Schuhe an! Und du hast bei ihr abgeschrieben! Und das ist kein Bart, das ist Kakao! [p0.4]
+N: Mittags sitzt du allein am Tisch. [p0.4]
+N: Edda nicht. Neben Edda sitzen neun Leute. Einer schläft an ihrer Schulter. [p0.3]
+N: Vor ihr liegt das Heft. Die Seite von heute ist leer. [p0.4]
+
+## 15 zaun
+N: Nachmittags steht Edda in der Schlange vorm Riesenrad. Ohne dich. Elf Leute um sie herum, und keiner drängelt. Nur Edda hat zehn Finger am Geländer.
+N: Du siehst das vom Zaun aus. Auf dreißig Meter.
+DU: Edda! Du zitterst ja! Das sieht doch jeder! [p0.6]
+N: Elf Köpfe drehen sich um. [p0.4]
+N: Gesehen hatte es keiner. [p0.8]
+N: Herr Koschel hält ihr die Gondel auf. Edda schüttelt den Kopf. [p0.4]
+N: Dann geht die Sonne unter. Das Grün fliegt weg. Du siehst wieder normal.
+N: Gesagt hast du es trotzdem. [p0.8]
+
+## 16 bank
+N: Bushaltestelle. Der Mann mit der Aktentasche guckt auf die Uhr. Du setzt dich, er schläft ein.
+N: Auf die andere Seite setzt sich Edda. Zwei Finger. [p0.4]
+DU: Du hattest heute meins. Hast du was gemerkt?
+EDDA: Ja. [p0.9]
+DU: Und? Was kann ich am besten? [p0.6]
+EDDA: Danebensitzen. [p1.4]
+DU: Das ist nicht witzig.
+EDDA: War kein Witz. [p0.5]
+DU: Das kann doch jeder! [p0.4]
+N: Du stehst auf. Der Mann kippt um. [p0.3]
+EDDA: Das war trotzdem mein schönster Tag. [p0.9]
+N: Du steigst ein. Der Bus fährt los, genau vor ihrer Nase. [p0.3]
+N: Durch die Scheibe siehst du die Bank. Zehn Finger. [p1.0]
+
+## 17 links
+N: Freitag. Sobald es hell wird, gibst du dir selbst die Hand. Links schüttelt rechts.
+DU: Angenehm. [p0.3]
+N: Nichts leuchtet. Zählt nicht mal als Hand. [p0.4]
+N: Beim Frühstück fragst du die zwei, die dich am längsten kennen.
+DU: Was kann ich eigentlich am besten? [p0.4]
+MAMA: Du bist... Du bist halt da.
+PAPA: Ziemlich oft sogar.
+DU: Das ist kein Talent. Das ist Anwesenheit. [p0.4]
+N: In der Schule ist der Platz neben dir leer. Edda sitzt jetzt ganz hinten an der Wand. [p0.8]
+
+## 18 opa
+N: Nachmittags im Garten gibst du Opa die Hand.
+DU: Also, achte mal drauf, ob du... [p0.3]
+N: Du kippst um.
+N: Opa kann am besten einschlafen. [p0.4]
+N: Als du aufwachst, ist es dunkel, und du bist mit Laub zugedeckt.
+OPA: So ein Nachmittag ist ja ewig! Was macht ihr denn da immer? [p0.3]
+DU: Und? Was kann ich?
+OPA: Nichts gemerkt, Kind. Vier Leute sind hier auf der Bank eingeschlafen. Nur ich nicht! [p0.5]
+N: Du drehst deine Taschen um. Nur ein blauer Chip. Gültig bis morgen. [p0.6]
+
+## 19 einstieg
+N: Samstag, fünf nach vier, letzter Rummeltag. An der Kasse steht: Letzte Fahrt sechzehn Uhr zweiunddreißig. Da geht die Sonne unter.
+N: Es ist windig. Vor dem leeren Riesenrad steht Edda. Zehn Finger am Geländer.
+N: Du stellst dich daneben und zeigst ihr deine Hände.
+DU: Ich hab heute nichts dabei.
+EDDA: Gut.
+N: Acht. Fünf. Zwei.
+N: Ihr steigt ein und setzt euch. Das Rad dreht sich schon. Herr Koschel läuft nebenher und hält dir die Hand hin. Wie jedem.
+N: Du guckst nach oben. Zweiundvierzig Meter. [p0.4]
+EDDA: Nicht die...
+N: Du nimmst sie.
+EDDA: ...Hand. [p0.3]
+N: Pink. Sofort bist du ganz ruhig.
+DU: So. Jetzt kann ich auch was!
+EDDA: Riesenrad. Hat er dir selber gesagt.
+DU: Und was hab ich gesagt?
+EDDA: Auf jeden Fall. [p0.4]
+N: Herr Koschel liest seine drei Hebel wie eine Speisekarte.
+KOSCHEL: Was nimmt man denn da?
+EDDA: Dann krieg ich gleich Panik.
+DU: Du wirkst ganz ruhig.
+EDDA: Gleich. [p0.3]
+N: Ein Meter hoch. Null Finger. Zwei Meter. Null Finger. [p0.3]
+N: Drei Meter. Zehn. [p0.4]
+N: Deine auch. [p0.5]
+
+## 20 oben
+N: Ganz oben gibt es einen Ruck. Herr Koschel hat den mittleren Hebel genommen.
+N: Edda springt auf und klammert sich an die Stange in der Mitte. Unter dem Dach geht die rote Lampe an. Das Rad bleibt stehen.
+DU: Einer steht, alle stehen. [p0.3]
+N: Die Schraube über dir heißt Renate. Die daneben Doris.
+DU: Der linke Hebel, Herr Koschel! Der linke!
+N: Er zieht den linken. Es ist der richtige. Die Lampe bleibt rot. [p0.3]
+N: Dem Rad fehlt nichts. Edda muss sich nur hinsetzen. Du redest ihr gut zu.
+DU: Festhalten, meine Damen und Herren! Es geht hoch hinaus! [p0.3]
+N: Edda hält sich noch fester. [p0.4]
+N: Dann eben ohne Talent. Du stehst auf und legst einen Finger neben ihre.
+DU: Einen nehm ich dir ab. [p0.6]
+N: Zehn. [p0.8]
+DU: Ich kann gar nichts! Ich leih mir das immer nur! [p0.8]
+EDDA: Guck mal runter.
+DU: Ich guck nie runter.
+EDDA: Einmal. [p0.6]
+
+## 21 kreis
+N: Unten rennt der ganze Rummel durcheinander und zeigt auf euch. Ein Feuerwehrmann springt vom Wagen und stürmt auf Herrn Koschel zu.
+N: Zwei Meter vor ihm wird er langsamer. [p0.3]
+N: Er kauft Mandeln. [p0.4]
+N: Dann kommt Mama. Sie schreit. Sie rennt. Sie geht. Sie nimmt auch eine Tüte. [p0.3]
+N: Von hier oben ist es ein Kreis. Dreißig Leute kauen Mandeln. In der Mitte hüpft Herr Koschel und schreit. [p0.5]
+DU: Was hat der denn? [p0.5]
+EDDA: Deins. [p1.2]
+N: Herr Brandt am Pfosten. Neben dem Torwart. [p0.3]
+N: Mama mit dem Keks. Neben Papa. [p0.3]
+N: Zwölf Stühle, die zur Ärztin rutschen. [p0.6]
+EDDA: Zwei Meter vierzig. Da drin hat keiner Angst. Da brüllt nicht mal Herr Brandt. Ich hab's zwölfmal gemessen.
+DU: Opa hat aber nichts gemerkt!
+EDDA: Der hatte es doch. Ich am Donnerstag auch. Elf Leute ganz ruhig, und ich zehn Finger. [p0.4]
+EDDA: Man sitzt ja nicht neben sich. [p0.4]
+DU: Und warum hat mir das nie einer gesagt?
+EDDA: Hat einer. Da bist du in den Bus gestiegen. [p0.7]
+DU: Und davor?
+EDDA: Davor hab ich noch gemessen. [p0.6]
+N: Deins springt erst zurück, wenn die Sonne weg ist. Ausgerechnet heute trödelt sie. Noch acht Minuten.
+DU: Und der Donnerstag war trotzdem dein schönster Tag?
+EDDA: Neun Leute am Tisch. Keiner hat mich übersehen. [p0.6]
+EDDA: Einer hat auf die Weste gesabbert. [p0.5]
+N: Eine Bö dreht die Gondel. Eddas Schuhe rutschen zum Rand.
+EDDA: Ich spür meine Finger nicht mehr. Zählt das als null?
+DU: Nein.
+EDDA: Schade. [p0.4]
+N: Ein Finger rutscht ab. Sie schiebt ihn mit dem Kinn zurück. [p0.4]
+N: Du stehst daneben, und es hilft überhaupt nicht. Du bleibst trotzdem stehen. [p0.7]
+
+## 22 zehn
+N: Sechzehn Uhr zweiunddreißig. Die Sonne ist weg. [p0.4]
+N: Das Pink fällt nach unten. Sonst guckst du immer hinterher. Heute siehst du, was zurückkommt. [p0.4]
+N: Es ist hell. Es hat die Farbe von einem ganz normalen Nachmittag. [p0.7]
+N: Es ist noch nicht halb oben, da fliegen dreißig Tüten Mandeln in die Luft.
+MAMA: Da oben ist mein Kind!
+BRANDT: Hinsetzen! Sofort hinsetzen!
+N: Vierhundert Leute schreien Ratschläge. Opa empfiehlt Einschlafen. Edda kneift die Augen zu.
+EDDA: Zu laut. [p0.3]
+N: Du lässt die Stange los. Du drehst dich zum Rand und hebst beide Arme. [p0.3]
+N: Das Dirigieren hast du seit Mittwoch nicht mehr. [p0.4]
+N: Hände zu. [p1.3]
+N: Das Helle streift Eddas Weste, und alle Streifen leuchten auf. Dann landet es auf deiner Hand und geht aus. [p0.5]
+DU: Jetzt hab ich ganz leere Hände. [p0.5]
+EDDA: Gut. [p0.6]
+EDDA: Ich brauch alle zehn. [p1.0]
+N: Du legst einen Finger neben ihre. [p0.4]
+N: Dann nimmt sie einen von ihren weg. [p0.7]
+N: Neun. Du legst den nächsten dazu. [p0.4]
+N: Acht. Sieben. Sechs. [p0.3]
+N: Bei drei macht sie die Augen auf. [p0.4]
+N: Am Ende ist nur noch der kleine da. [p0.5]
+DU: Den auch? [p0.4]
+EDDA: Den auch. [p1.0]
+N: Edda setzt sich hin. [p0.5]
+N: Die Lampe bleibt rot. [p0.4]
+EDDA: Einer steht noch. [p0.4]
+N: Zehn Finger an der Stange. Alles deine. [p0.6]
+DU: Bei mir hilft das nicht. Ich sitz ja nicht neben mir. [p0.3]
+EDDA: Nein. [p0.3]
+EDDA: Ich. [p0.8]
+N: Sie hält dir die Hand hin. Trotz Nummer vier. [p0.3]
+DU: Da passiert nichts mehr. Die Sonne ist weg. [p0.5]
+EDDA: Weiß ich. [p1.1]
+N: Du nimmst sie. Nichts leuchtet. [p0.7]
+N: Du setzt dich hin. [p0.6]
+N: Klick. Grün. [p0.9]
+
+## 23 wasserturm
+N: Unten legt Herr Koschel den linken Hebel um. Ohne hinzugucken. Das Rad dreht sich wieder.
+N: Edda guckt über die Dächer, bis neben den Wasserturm. [p0.5]
+EDDA: In meinem alten Zimmer brennt Licht. [p0.4]
+DU: Ist das schlimm?
+EDDA: Nein. Ich dachte, da ist jetzt alles aus. [p0.9]
+DU: Du, das am Donnerstag. Mit dem Zittern.
+N: Edda blättert in ihrem Heft. [p0.4]
+EDDA: Donnerstag steht nichts drin. [p1.0]
+N: Unten kommt Mama angerannt. Mit jedem Schritt wird sie leiser.
+MAMA: Weißt du eigentlich, was ich da unten... wie ich... [p0.3]
+MAMA: Ach, komm mal her. [p0.7]
+KOSCHEL: Viertausend Schrauben! Und ich wusste keinen einzigen Namen mehr!
+DU: Renate hat gehalten.
+KOSCHEL: Renate hält immer. [p0.5]
+
+## 24 epilog
+N: Montag, Bushaltestelle. Der Mann mit der Aktentasche schläft an deiner Schulter. Dein Bus kommt.
+N: Du bleibst sitzen. [p0.5]
+N: Vor eurem Haus wartet immer noch der Mann mit Geige und Bohrmaschine. Du gibst ihm nicht die Hand. Du setzt dich daneben.
+N: Nach fünf Minuten traut er sich und spielt. Papa hört zu. Richtig zu. [p0.5]
+MAMA: Dann ist es die Bohrmaschine. [p0.4]
+N: Abends wird das Riesenrad eingepackt. Herr Brandt hilft. Vierundzwanzig Gondeln, dreiundzwanzig Schleifen.
+BRANDT: Das bleibt unter uns!
+N: Nur eure Gondel hat noch keine. Den Schlüssel für die drei Hebel hat er auch eingepackt. Frau Becker hat zum Glück eine Kuchengabel dabei. [p0.4]
+N: Ganz oben hält Herr Koschel an. Diesmal mit Absicht.
+N: Edda sitzt da. Null Finger. Du sitzt daneben. Zehn. [p0.4]
+EDDA: Einen nehm ich dir ab. [p0.5]
+N: Zehn. [p0.4]
+EDDA: Noch einen. [p0.4]
+N: Zehn. [p0.5]
+DU: Du kannst das überhaupt nicht.
+EDDA: Danebensitzen? [p0.7]
+EDDA: Das kann doch jeder. [p1.6]
+
+# Titel 1: Was wäre, wenn du dir mit einem HÄNDEDRUCK jedes TALENT leihen könntest?
+# Titel 2: Was wäre, wenn du ALLES kannst, aber nur bis die SONNE untergeht?
+# Titel 3: Was wäre, wenn du jedes TALENT hast, nur kein EIGENES?
+# Thumbnail: Ausverkaufte Tribüne. Vorne du mit halb geschlossenen Augen, in der einen Hand eine Tüte Pommes, in der anderen ein gefangener Ball, die Hand leuchtet rot. Unten im Tor tritt der Torwart höflich zur Seite und zeigt dem nächsten Ball mit offener Hand den Weg. Am Pfosten Herr Brandt, selig lächelnd, die Trillerpfeife baumelt. Klein daneben ein Mädchen in oranger Warnweste. Große gelbe Schrift: 0:8. Gelber Pfeil auf das Mädchen.

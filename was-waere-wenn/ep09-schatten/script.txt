@@ -1,0 +1,375 @@
+# Was wäre, wenn dein SCHATTEN dir eine STUNDE voraus wäre?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn dein Schatten dir eine Stunde voraus wäre?
+N: Vor neunundfünfzig Minuten ist er losgerannt. Mit einer Ente unterm Arm.
+N: Ohne dich. [p0.3]
+N: Zwischendurch war er kurz weg. Fünf Sekunden. Wackelkontakt.
+N: Jetzt sitzt du in Mathe. Ente: keine. Noch eine Minute.
+N: Zur Sicherheit machst du das Fenster zu. [p0.5]
+N: Sie ist schon drin. [p0.4]
+BRANDT: Die ist nicht aus meiner Klasse! [p0.3]
+BRANDT: Raus! Alle beide!
+N: Also rennst du über den Schulhof. Mit einer Ente unterm Arm. Und mitten in der Sonne steht deine große Schwester Wiebke, genau vor dir.
+DU: Du stehst mir im Licht!
+N: Pock. [p0.4]
+WIEBKE: Ich weiß. [p0.5]
+N: Sie dreht sich um und geht. Auf ihrem Rücken ist ein runder, nasser Fleck. Mit Muster. [p0.5]
+
+## 02 frueh
+N: Du bist zwei Wochen zu früh auf die Welt gekommen. Dein Schatten noch eine Stunde früher. [p0.3]
+N: An deinem ersten Geburtstag pustet er schon die Kerze aus. Da ist der Kuchen noch im Ofen.
+MAMA: Ach, gut. Dann wird er ja was. [p0.3]
+N: Dein Schatten zeigt, was du in genau sechzig Minuten tust. Nur den Umriss. Nicht, wo. Und nicht, warum.
+N: Und was er zeigt, das passiert. An deinem ersten Schultag niest er. Neunundfünfzig Minuten später räumst du zur Sicherheit den Pfeffer weg.
+N: Der Deckel ist lose. [p0.5]
+N: Ohne Licht kein Schatten. Um neun machst du das Licht aus. Also geht er schon um acht schlafen.
+N: Andere Leute gucken beim Laufen nach vorne. Du guckst seit dreizehn Jahren nach unten. [p0.3]
+N: Im Flur hängt ein Foto von dir im Kinderwagen. Man sieht ein kleines Mädchen von hinten. Mit großen Ohren.
+MAMA: Das bist du. Also, dahinter. [p0.5]
+
+## 03 armlehne
+N: Das Mädchen mit den Ohren ist jetzt siebzehn und einen Meter siebenundachtzig lang. Im Verein steht Wiebke im Tor. Zu Hause steht sie im Weg. [p0.3]
+N: Ihr habt neun Lampen. Vor einer davon steht immer Wiebke. Heute ist die Küche dran. Du suchst im Dunkeln deine Kartoffel. Die Ente findet sie zuerst.
+PAPA: Die Ente bleibt nur bis morgen!
+N: Papa hat ihr schon ein Bett gemacht. [p0.4]
+N: Wiebke legt dir den Ellenbogen auf den Kopf und isst Joghurt.
+DU: Ich bin keine Armlehne!
+WIEBKE: Dann wackel nicht. [p0.4]
+N: Sie kommt an jedes Regal. Nur an eine Stelle nicht.
+WIEBKE: Kratz mich mal am Rücken.
+DU: Gleich.
+N: Papa macht bei der Feuerwehr das Wetter. Er guckt auf die Uhr.
+PAPA: Neunzehn Uhr zwanzig. Regen. [p0.3]
+N: Es regnet.
+DU: Und danach?
+PAPA: Danach? [p0.3]
+PAPA: Da hab ich nicht geguckt. [p0.4]
+N: In Wiebkes Jacke tickt es. Sie holt eine Eieruhr raus und steckt sie wieder ein.
+DU: Was kochst du?
+WIEBKE: Nichts. [p0.4]
+
+## 04 kissen
+N: Mittwoch, fünf nach vier, im Flur. Dein Schatten streckt beide Arme in die Luft und fällt auf die Nase.
+DU: Nicht mit mir. [p0.3]
+N: Du holst alle Kissen aus dem Haus und polsterst den Flur. Vierzehn Stück.
+N: Und du da vor dem Bildschirm: Wink mal deinem Schatten. [p1.3]
+N: Winkt er nicht zurück? Dann schreib unten rein, was er stattdessen macht. [p0.3]
+N: Fünf nach fünf. Du steigst über das erste Kissen. Über das zweite. Nach dem dreizehnten streckst du beide Arme in die Luft. [p0.5]
+N: Es waren vierzehn. [p0.6]
+MAMA: Die anderen dreizehn räumst du auch wieder weg. [p0.4]
+
+## 05 popcorn
+N: Donnerstag, fünf vor acht, Schulhof. Deine beste Freundin Jule liest Schatten schneller als du.
+JULE: Er sitzt krumm! Er schreibt! Wir schreiben eine Arbeit!
+N: Zwanzig Minuten lang lernt die ganze Klasse. Auf der Treppe. Auf dem Klo. Der Hausmeister lernt sicherheitshalber mit. [p0.3]
+N: Dann klingelt es, und Herr Brandt bringt einen Film und einen Eimer Popcorn.
+BRANDT: Heute wird es gemütlich! Nur mal so: Wie viele Zähne hat ein Igel?
+N: Achtundzwanzig Hände gehen hoch. [p0.5]
+N: Herr Brandt stellt das Popcorn wieder weg. [p0.3]
+BRANDT: Blätter raus! Wär ja schade drum! [p0.4]
+N: Fünf vor neun. Du sitzt krumm da und schreibst.
+DU: Die Arbeit schreiben wir doch nur, weil er sie geschrieben hat!
+JULE: Und wer hat damit angefangen? [p0.3]
+N: Ihr guckt beide auf deinen Schatten. Der hat schon Pause. [p0.4]
+
+## 06 foto
+N: Freitag, kurz vor elf, Klassenfoto. Alle haben gekämmte Haare. Du hast Ofenhandschuhe an. [p0.3]
+JULE: Damit passt da kein Finger mehr rein.
+N: Um zehn hatte dein Schatten nämlich einen in der Nase. [p0.4]
+N: Du bist am kleinsten. Also stellt Herr Brandt dich auf eine Getränkekiste, damit man dich auch sieht.
+N: Elf Uhr. Die Ente schüttelt sich. Eine Feder landet genau auf deiner Nase. Du bleibst tapfer. Vier Sekunden. Dann kratzt du dich, ganz vorsichtig.
+N: Mit so einem Ofenhandschuh rutscht man leicht ab. [p0.3]
+BRANDT: Und lächeln!
+N: Klick. [p0.4]
+JULE: Passt doch. [p0.4]
+
+## 07 regnet
+N: Am selben Tag, zehn nach drei. Dein Schatten flackert und ist weg. Nach zehn Sekunden ist er wieder da.
+DU: Wackelkontakt. [p0.3]
+N: Zehn nach vier, Bushaltestelle, strahlende Sonne. Wiebke schubbert sich am Haltestellenschild wie ein Bär. Eine Frau wartet. Sie will den Fahrplan lesen. [p0.3]
+WIEBKE: Jetzt?
+DU: Gleich.
+N: In ihrer Jacke klingelt es.
+DU: Dein Ei ist fertig. [p0.3]
+N: Sie seufzt, macht einen Schritt und stellt sich vor dich.
+DU: Du stehst mir im Licht!
+WIEBKE: Ich weiß. [p0.3]
+N: Hinter ihr donnert ein Laster durch eine Pfütze. Du suchst auf dem Boden deinen Schatten. [p0.4]
+DU: Warum bist du denn nass?
+WIEBKE: Regnet. [p0.7]
+
+## 08 statue
+JULE: Dein Schatten verbeugt sich. Dreimal. Vor wem denn?
+DU: Vor keinem. Ich mach heute einfach mal gar nichts. [p0.3]
+N: Samstag, elf Uhr, Marktplatz. Du stellst dich an den Brunnen und bewegst dich nicht. Eine Stunde lang. Die Ente auch nicht.
+N: Dein Schatten isst inzwischen ein Eis. Als Erste bleibt Frau Becker von nebenan stehen. Ihre Brille steckt oben in den Locken.
+BECKER: Schöne Figur! Aber der Schatten geht vor. Den muss mal einer zurückstellen. [p0.5]
+N: Dann schlägt es zwölf, und vierzig Leute klatschen. [p0.3]
+N: Du wirst rot. Und verbeugst dich. Dreimal. [p0.3]
+JULE: Elf Euro vierzig. Fürs Rumstehen.
+WIEBKE: Mach ich seit Jahren umsonst. [p0.4]
+
+## 09 monika
+N: Sonntag, zehn vor vier. Du stehst im Garten und trägst Papas Feuerwehrhelm. [p0.3]
+N: Um drei hatte dein Schatten auch einen auf. Und den Kopf eingezogen. [p0.3]
+N: Papa poliert Monika. Das ist seine Löschkanone. Dreitausend Liter, zwei Minuten.
+DU: Und wie stellt man die wieder ab?
+PAPA: Gar nicht. Monika muss man ausreden lassen. [p0.4]
+N: Er schiebt sie herum, bis die Sonne genau hinter ihr steht.
+PAPA: Sonne von hinten, Wasser nach vorne! Nur so gibt es einen Regenbogen!
+N: Dann macht er die Augen zu. [p0.4]
+PAPA: Aus Respekt. [p0.5]
+N: Zwei Minuten später steht euer altes Gartenklo bei Frau Becker im Beet. [p0.4]
+N: Frau Becker klopft erst mal an. [p0.5]
+PAPA: Und das war nur die Probe! Am Samstag, Punkt drei, ist Feuerwehrtag! Da spritzt sie ein ganzes Häuschen um! Aus alten Türen!
+N: Du hörst nur halb hin. Es ist Punkt vier, und du ziehst den Kopf ein.
+N: Auf dem Helm landet ein Ellenbogen.
+WIEBKE: Endlich mal stabil. [p0.4]
+
+## 10 werbung
+N: Montag, Viertel nach acht, Wohnzimmer.
+DU: Ich darf heute länger auf.
+PAPA: Nein. [p0.3]
+N: Du zeigst auf die Wand. Da sitzt dein Schatten und isst Chips. [p0.3]
+PAPA: Mist. [p0.3]
+N: Dann flackert der Schatten und ist weg. Papa haut gegen die Lampe. Nach acht Sekunden ist er wieder da.
+PAPA: Repariert! [p0.4]
+N: Viertel nach neun läuft ein Gruselfilm. Sonst ist kein Licht an. Im Film geht ganz langsam eine Tür auf. Und hinter der Tür steht... [p0.6]
+N: Wiebke. [p0.3]
+N: Also, davor. [p0.3]
+DU: Du stehst mir im Licht!
+WIEBKE: Ich weiß. [p0.4]
+DU: Was war denn da hinter der Tür?
+WIEBKE: Werbung. [p0.4]
+N: In dieser Nacht brennt bei Wiebke bis zum Morgen das Licht. Bei dir nicht. [p0.5]
+
+## 11 prinz
+N: Dienstagabend. Herr Brandt hat eine Lampe hinter ein Bettlaken gestellt. Schattentheater.
+DU: Das ist eine ganz schlechte Idee.
+N: Jule ist der Drache. Du bist der Prinz und hebst das Schwert.
+N: Auf dem Laken hebt der Prinz eine Frikadelle. [p0.5]
+N: Der Drache brüllt. Der Prinz beißt ab. Der Drache spuckt Feuer. Der Prinz kaut.
+JULE: Lass dir Zeit, Prinz. [p0.5]
+N: Eine Stunde später, am Buffet, drückt dir jemand eine Frikadelle in die Hand. Du hebst sie hoch und beißt ab. [p0.3]
+N: Der ganze Saal sieht das. Und setzt sich wieder hin. [p0.4]
+BRANDT: Zweiter Akt! [p0.4]
+
+## 12 wurst
+N: Mittwochabend, Sportplatz, das große Spiel. Um den Rasen stehen vier Flutlichter. Also hast du heute vier Schatten.
+N: Zwanzig nach sieben. Alle vier reißen die Arme hoch und jubeln. [p0.3]
+N: Du rennst hinters Tor.
+DU: Wiebke! Ihr gewinnt! Viermal!
+WIEBKE: Dann kann ich ja heim. [p0.3]
+N: Sie dreht dir den Rücken hin.
+WIEBKE: Kratzt du mal? Mit Torwarthandschuhen geht es nicht.
+DU: Nach dem Spiel. [p0.3]
+N: Kurz nach acht. Es steht zwei zu zwei. Vierhundert Leute halten die Luft an, und Frau Becker hat noch genau eine Bratwurst. Vor dir warten neun Leute. Alle neun wollen Pommes.
+N: Zwanzig nach acht. Du kriegst die Wurst. Du reißt die Arme hoch und jubelst. [p0.5]
+N: Sonst jubelt keiner. [p0.7]
+N: Du drehst dich um. Der Ball liegt bei Wiebke im Tor. [p1.1]
+
+## 13 hell
+N: Nach dem Spiel, am Fahrradständer. Da brennt nur eine einzige Lampe. Und Wiebke steht genau davor. [p0.4]
+WIEBKE: Beim dritten Tor hab ich dich gesehen. [p0.8]
+DU: Das war wegen der Wurst. [p0.8]
+DU: Und du stehst mir schon wieder im Licht! Kannst du nicht ein einziges Mal woanders stehen? [p0.7]
+N: Wiebke holt Luft. [p1.0]
+WIEBKE: Doch. [p1.0]
+N: Sie hebt den Ellenbogen. Auf halber Höhe bleibt er stehen. Dann nimmt sie ihn wieder runter und geht einen Schritt zur Seite. [p0.7]
+N: Auf einmal ist es ganz schön hell. [p1.1]
+
+## 14 repariert
+N: Donnerstag. Kein einziger Wackelkontakt.
+DU: Repariert. [p0.3]
+N: In der Pause kriegst du einen Ball in den Rücken. Pock. An der Bushaltestelle kommt der Laster. Neben dir ist sehr viel Platz.
+N: Zu Hause hängst du deinen Pulli neben Wiebkes Jacke. Ein runder Fleck mit Muster. Darunter braune Spritzer. Auf beiden.
+DU: Haben wir das falsche Waschmittel? [p0.4]
+N: Auf dem Küchentisch liegt ein Rückenkratzer. Aus Holz. Drei Euro. Damit kommt Wiebke auch an die eine Stelle. [p0.7]
+N: Freitag, Frühstück. Wiebke guckt auf den Boden neben deinem Stuhl, bis ihr Toast kalt ist. [p0.5]
+
+## 15 zwei
+N: Samstag, Feuerwehrtag. In der Umkleide pustet Papa Luftballons auf. Im Dunkeln, die Lampe ist kaputt.
+PAPA: Luft sieht man sowieso nicht! [p0.4]
+N: Du stehst seit eins in der Sonne und knotest sie zu. Vor lauter Luftballons siehst du den Boden nicht. [p0.3]
+N: Zwei Minuten vor zwei hängt der letzte am Zaun. Ganz hinten am Waffelstand rührt Wiebke Teig.
+N: Dein Schatten hüpft. Er hat keine Beine. [p0.3]
+JULE: In einer Stunde bist du eine Kartoffel. [p0.3]
+N: Dann rennt er. Er bückt sich. Er hat eine Ente unterm Arm.
+DU: Nicht schon wieder.
+N: Er bleibt stehen. Er dreht sich um. Die Kirchturmuhr schlägt zwei. [p0.3]
+N: Und er ist weg. [p0.8]
+DU: Wackelkontakt. [p0.4]
+N: Bisher war er nach zehn Sekunden immer wieder da. Du zählst bis sechzig. [p0.5]
+N: Dreihundert Leute haben einen Schatten. Sogar die Ente hat einen. [p0.4]
+N: Vor deinen Füßen ist nur Rasen. [p0.8]
+
+## 16 sonne
+JULE: Vielleicht bist du um drei bloß auf dem Klo.
+DU: Da sitzt er sonst.
+JULE: Oder es ist um drei einfach dunkel! Wie abends!
+DU: Papa! Wie wird das Wetter um drei?
+PAPA: Sonne! Kein Wölkchen! So scharf, da kannst du deinen Schatten ausschneiden! [p0.5]
+N: Auf der ganzen Wiese steht kein einziger Baum. Nur eine Fahnenstange.
+N: Das Licht ist also da. [p0.6]
+N: Dann fehlst du. [p1.0]
+
+## 17 umkleide
+N: Zwölf nach zwei. Dann rennst du um drei eben freiwillig ins Dunkle. In der Umkleide ist ja die Lampe kaputt.
+BRANDT: Repariert! [p0.3]
+N: Jetzt geht sie an, sobald sich einer bewegt. Du rührst dich nicht. Dunkel. Perfekt. [p0.3]
+N: Die Ente wackelt mit dem Schwanz. Hell. [p0.3]
+N: Dunkel. [p0.8]
+N: Die Ente niest. Hell. [p0.3]
+N: Die Ente muss weg. Ohne Ente kannst du nicht mit Ente rennen. Nur läuft sie dir nach. Sie braucht eine Tür.
+N: Ganz hinten auf der Wiese steht ein Häuschen, das besteht nur aus Türen. Durch elf Schlüssellöcher scheint die Sonne. Dir ist das zu hell. Für eine Ente reicht es.
+DU: Da bist du sicher. [p0.3]
+N: Sechsundzwanzig nach zwei machst du sie zu. Drüben schließt Herr Brandt gerade die Umkleide ab. Und die Schule gleich mit.
+BRANDT: Bei dem Wetter sitzt mir keiner im Dunkeln! [p0.4]
+
+## 18 fensterplatz
+N: Noch vierundzwanzig Minuten. Du regelst, was zu regeln ist.
+DU: Jule, du kannst meinen Fensterplatz haben. Ab Montag.
+JULE: Echt? Und den Haken an der Garderobe?
+DU: Auch. [p0.3]
+N: Jule freut sich. Dann guckt sie neben dich auf den Rasen. [p0.3]
+N: Dann freut sie sich nicht mehr. [p0.6]
+JULE: Ich will den gar nicht.
+JULE: Da blendet's. [p0.7]
+
+## 19 waffeln
+N: Viertel vor drei. Eins ist noch offen. Du gehst zu Wiebke und krempelst die Ärmel hoch. [p0.3]
+N: Zum Kratzen. [p0.4]
+N: Am Waffelstand ist nur Frau Becker. Und eine schwarze Waffel.
+BECKER: Wiebke? Weg! Seit zwei! Mitten im Teig! [p0.5]
+N: Du bleibst einfach stehen. Frau Becker legt dir einen Euro vor die Füße.
+BECKER: Ach, die schöne Figur! Und wo ist der Schatten? In Reparatur? [p0.7]
+N: Du legst dir die Hand auf den Kopf. Da ist nichts. [p0.5]
+N: Du guckst nach unten. Da auch nicht. [p0.7]
+
+## 20 sack
+N: Drei Minuten vor drei. Jule bringt einen Sack vom Sackhüpfen.
+JULE: Eine Minute vor drei rennst du. Im Sack kann keiner rennen!
+DU: Hat Verhindern schon mal geklappt?
+JULE: Noch nie. [p0.2]
+JULE: Also wird es Zeit. [p0.3]
+N: Du ziehst ihn hoch bis zum Bauch und hüpfst zur Probe.
+DU: Keine Beine. [p0.3]
+JULE: Kartoffel. [p0.3]
+PAPA: Noch zwei Minuten! Dann spritzt Monika das Häuschen um! Es ist leer! Ich hab um zwanzig nach zwei selber nachgeguckt! [p0.4]
+N: Und um zwanzig nach zwei saß die Ente noch neben dir. [p0.6]
+N: Du weißt, was jetzt kommt. Rennen. Bücken. Umdrehen. Und dann nichts mehr. [p0.7]
+N: Im Sack wärst du sicher. [p0.7]
+N: Der Sack liegt im Gras. [p0.3]
+
+## 21 drei
+N: Eine Minute vor drei. Die Sirene heult. Du rennst zur Ente. Jule rennt zu Papa.
+DU: Halt! Da ist wer drin!
+N: Papa hat die Augen schon zu. Jule zieht an seinem Ärmel.
+PAPA: Ja! Ich bin auch ganz aufgeregt!
+N: Dreihundert Leute schreien: Halt!
+PAPA: So eine Stimmung hatten wir noch nie! Zehn! Neun!
+N: Du reißt die Tür auf. Die Ente guckt, als wärst du zu spät.
+PAPA: Sechs! Fünf!
+N: Bücken. Ente untern Arm. Hinter ihr fällt die Tür wieder zu.
+PAPA: Drei!
+N: Stehen bleiben. Vor dir steht Monika, und genau über ihr die Sonne. Zum Weglaufen ist es zu spät.
+PAPA: Zwei!
+N: Umdrehen. Den Rücken zu Monika, die Ente nach innen. Die Sonne scheint auf die Bretterwand, als wärst du gar nicht da. [p0.5]
+PAPA: Eins! [p0.4]
+N: Auf der Wand ist ein Schatten. [p0.8]
+N: Es ist nicht deiner. [p0.5]
+N: Er ist viel zu lang. Und er hat Ohren. [p0.8]
+N: Hinter dir klingelt eine Eieruhr. [p0.4]
+N: Dann kommt das Wasser. Links von dir. Rechts von dir. Du bist trocken. [p0.4]
+N: Auf deinem Kopf liegt ein Ellenbogen. [p0.7]
+N: Du guckst nicht nach unten. Du guckst hoch. [p0.6]
+DU: Du stehst mir im Licht. [p0.7]
+WIEBKE: Ich weiß. [p1.1]
+N: Monika redet weiter. Wiebke rutscht durch den Matsch. Eine Handbreit. Noch eine.
+N: Du steckst die Ente in den Pulli, stemmst einen Fuß an die Wand und hältst Wiebke fest. [p0.4]
+WIEBKE: Bisschen höher.
+DU: Was?
+WIEBKE: Nicht du. Monika. [p0.3]
+WIEBKE: Ja. Da. [p0.5]
+N: Dann ist Monika leer. Eine Wolke schiebt sich vor die Sonne, und alle Schatten gehen aus. [p0.4]
+N: Ihr geht einen Schritt nach vorne. Das Häuschen ist klatschnass. Nur in der Mitte ist ein Stück trocken. So lang wie Wiebke. Mit Ohren. [p0.5]
+N: Von dir sieht man nichts. [p1.0]
+N: Dann fällt es um. [p0.4]
+
+## 22 wolke
+N: Papa macht die Augen auf. Als Erstes sieht er die Wolke.
+PAPA: Um drei Sonne, hab ich gesagt! Danach hab ich nicht geguckt! [p0.3]
+N: Dann sieht er euch. [p0.5]
+N: Er legt euch seine Jacke um.
+PAPA: Nächstes Mal lass ich ein Auge auf. [p0.5]
+DU: Ich hab gedacht, um drei bin ich weg. [p0.5]
+WIEBKE: Warst du ja. [p0.3]
+WIEBKE: Hinter mir. [p0.8]
+DU: Aber mein Schatten war die ganze Stunde weg.
+WIEBKE: Erst ich. Dann die Wolke. [p0.4]
+DU: Der Schulhof. Mit der Ente.
+WIEBKE: Ball.
+DU: Die Bushaltestelle.
+WIEBKE: Pfütze.
+DU: Und die Werbung?
+WIEBKE: Frag nicht. [p0.3]
+DU: Du wusstest jedes Mal, was kommt?
+WIEBKE: Nein. Nur, wann. [p0.5]
+DU: Und wenn da bloß ein Baum war?
+WIEBKE: Dann stand ich halt neben einem Baum. [p0.6]
+DU: Mein Schatten war weg, weil du kamst. Und du kamst, weil er weg war. Wer hat denn damit angefangen?
+WIEBKE: Mama. [p0.3]
+WIEBKE: Du lagst im Kinderwagen, und auf einmal war dein Schatten weg. Ich war fünf. Ich hab gedacht, in einer Stunde muss ich dich suchen. [p0.5]
+WIEBKE: Also hab ich mich danebengesetzt, mit der Eieruhr. Dann hat es geklingelt, und Mama hat gesagt: Stell dich mal davor, das Kind hat die Sonne im Gesicht. [p0.7]
+WIEBKE: Hat nie einer gesagt, dass ich wieder weggehen soll. [p0.5]
+DU: Doch. Ich. Am Mittwoch. [p0.9]
+DU: Und wo hast du seitdem gestanden?
+WIEBKE: Woanders. [p0.4]
+WIEBKE: Heute eine Stunde hinter der Fahnenstange. [p0.4]
+DU: Da sieht man dich doch!
+WIEBKE: Du nicht. [p0.7]
+WIEBKE: Drei Tage hab ich geguckt. Dein Schatten hat kein einziges Mal gewackelt. [p0.5]
+WIEBKE: Und heute um zwei war er endlich weg. [p0.7]
+WIEBKE: Da hab ich gedacht: Noch eine Stunde. Dann darf ich wieder. [p1.3]
+WIEBKE: Du hast eine Ente vor Wasser gerettet.
+DU: Ja. [p0.2]
+WIEBKE: Eine Ente. [p0.3]
+DU: Es war dringend. [p0.6]
+
+## 23 baer
+N: Punkt vier ist die Wolke durch. Du hältst dir die Augen zu.
+DU: Guck du. [p0.3]
+WIEBKE: Ist da. [p0.6]
+N: Dein Schatten hebt die Hände und krallt in die Luft.
+DU: Ich glaub, ich kämpf mit einem Bären.
+WIEBKE: Um fünf? [p0.2]
+N: Sie zieht die Eieruhr auf.
+N: Um fünf stehst du hinter ihr und kratzt.
+WIEBKE: Höher. Links. [p0.3]
+WIEBKE: Da. [p0.3]
+N: Der Bär brummt. [p0.3]
+N: Neben euch im Gras kratzt dein Schatten. Genau wie du. [p0.3]
+DU: Noch eine ganze Stunde? [p0.3]
+WIEBKE: Links. [p0.5]
+
+## 24 epilog
+N: Montag, Mathe. Es klopft. Ganz unten an der Tür. [p0.3]
+BRANDT: Du bist zu spät! Hinsetzen! [p0.3]
+N: Die Ente setzt sich. [p0.4]
+N: Am Fenster sitzt Jule mit Sonnenbrille.
+JULE: Geschenkt ist geschenkt. [p0.3]
+N: Zehn vor neun. Dein Schatten steht viel zu hoch an der Wand, den Ellenbogen auf nichts. Dann schubst ihn was von hinten.
+N: Du weißt nicht, was. Nur, wann. [p0.4]
+N: Zehn vor zehn, Schulhof. Wiebke sitzt in der Sonne und isst ihr Brot. In deiner Bauchtasche klingelt es.
+N: Du stellst eine Getränkekiste vor sie hin und steigst drauf.
+N: Dann legst du ihr den Ellenbogen auf den Kopf. [p0.7]
+WIEBKE: Du stehst mir im Licht. [p0.5]
+N: Pock. [p0.7]
+DU: Ich weiß. [p1.2]
+
+# Titel 1: Was wäre, wenn dein SCHATTEN dir eine STUNDE voraus wäre?
+# Titel 2: Was wäre, wenn dein SCHATTEN plötzlich weg ist und du noch EINE Stunde hast?
+# Titel 3: Was wäre, wenn dein SCHATTEN schon weiß, was du in 60 MINUTEN tust?
+# Thumbnail: Links du mit halb geschlossenen Augen ganz ruhig in der Sonne, vor dir auf dem Boden dein bläulicher Schatten, der panisch mit einer Ente unterm Arm davonrennt; daneben groß in Gelb „+60 MIN“; rechts im Gegenlicht die lange Wiebke mit rot leuchtenden Ohren; ein gelber Pfeil zeigt auf ihren Rücken.

@@ -1,0 +1,15 @@
+{
+ "N":           {"voice": "de-DE-ChristophNeural", "rate": "+17%", "pitch": "+0Hz"},
+ "DU":          {"voice": "de-CH-JanNeural", "rate": "+4%", "pitch": "+38Hz"},
+ "OPA":         {"voice": "de-AT-JonasNeural", "rate": "-9%", "pitch": "-30Hz"},
+ "MAMA":        {"voice": "de-DE-TanjaNeural", "rate": "+18%", "pitch": "+0Hz"},
+ "PAPA":        {"voice": "en-US-AndrewMultilingualNeural", "rate": "+0%", "pitch": "-6Hz"},
+ "BRANDT":      {"voice": "en-AU-WilliamMultilingualNeural", "rate": "+14%", "pitch": "+8Hz"},
+ "BECKER":      {"voice": "de-DE-TanjaNeural", "rate": "+2%", "pitch": "-38Hz"},
+ "ERZIEHERIN":  {"voice": "de-AT-IngridNeural", "rate": "+4%", "pitch": "+15Hz"},
+ "WAERTER":     {"voice": "ko-KR-HyunsuMultilingualNeural", "rate": "-6%", "pitch": "-18Hz"},
+ "VERKAEUFER":  {"voice": "en-US-BrianMultilingualNeural", "rate": "+4%", "pitch": "+12Hz"},
+ "POLIZIST":    {"voice": "en-AU-WilliamMultilingualNeural", "rate": "+0%", "pitch": "-8Hz"},
+ "JULE":        {"voice": "de-AT-IngridNeural", "rate": "+8%", "pitch": "+38Hz"},
+ "AERZTIN":     {"voice": "en-US-EmmaMultilingualNeural", "rate": "-2%", "pitch": "+0Hz"}
+}

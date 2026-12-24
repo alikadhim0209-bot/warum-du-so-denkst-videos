@@ -1,0 +1,356 @@
+# Was wäre, wenn jedes VERSPRECHEN an einer SCHNUR hängt?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn jedes Versprechen an einer Schnur hängt?
+N: Eine Minute vor acht, Marktplatz. Du hast drei Leuten versprochen, um acht da zu sein.
+N: An drei verschiedenen Stellen. [p0.3]
+N: Deshalb hängst du zwanzig Zentimeter über dem Pflaster. Links ziehen sie, rechts ziehen sie, und Frau Becker hängt ihre Wäsche an dir auf.
+BECKER: Kannst du ein bisschen höher? Das Laken schleift. [p0.4]
+N: Mama kommt noch mal aus dem Rathaus. Sie stellt sich vor deine rechte Hand und hebt das Kinn. Drei Finger hast du noch frei. Damit machst du ihr den obersten Knopf zu.
+MAMA: Bringst du nachher Brot mit?
+DU: Klar! Versprochen!
+N: Zupp. Noch eine Schnur.
+N: Dann schlägt es acht. Links zieht Herr Brandt, dein Sportlehrer. Rechts zieht Oskar aus dem Kindergarten. Und Jule, deine beste Freundin, sitzt im Schulbus. [p0.3]
+N: Der Bus gewinnt. [p0.4]
+N: Hinter ihm fliegst du, dann die Wäsche, dann Oskar im Bollerwagen. Und ganz hinten Herr Brandt. Waagerecht. [p0.3]
+BRANDT: Füße zusammen! Alle! [p0.5]
+
+## 02 regel
+N: So ist das hier schon immer. Sobald dir jemand ein Versprechen glaubt, hängt ihr mit einer Schnur aneinander.
+N: Sie läuft dir nach, um jede Ecke. Deshalb hat hier jede Tür einen Schlitz.
+N: Nach hundert Metern zieht sie. Eine dünne merkst du kaum. Aber je mehr einer auf dich wartet, desto dicker wird sie.
+N: Einem Hund sagt man hier niemals: gleich. [p0.5]
+N: Los wirst du sie nur, wenn du dein Versprechen hältst. Oder wenn der andere sagt: Das brauchst du nicht.
+N: In jeder Küche gibt es eine Schublade voll kaputter Scheren. [p0.3]
+N: Wer was versprochen hat, hat den Knoten. Wer wartet, hat die Schlaufe. [p0.3]
+N: Herr Rohrbach ist Handwerker. Sieben Knoten. Links ziehen drei Kunden, rechts vier. Er rutscht langsam nach rechts.
+ROHRBACH: Ich hab gesagt: vielleicht Dienstag!
+DU: Erzählen Sie das mal der Schnur. [p0.6]
+
+## 03 faden
+N: Abends, Küche. Mama macht im Rathaus die Garderobe und näht allen die Knöpfe an. Sogar beim Abwasch trägt sie ihr Nadelkissen am Handgelenk, und überall an ihr hängen Fäden.
+N: An dir hängt auch einer. Ganz dünn, und schon da, seit du denken kannst.
+N: Mit sieben bist du ihm mal nachgegangen, bis in Mamas Nähkorb. Da lagen noch zweihundert andere. [p0.3]
+DU: Mama, von wem ist der eigentlich?
+MAMA: Von dir. [p0.3]
+DU: Nein. Wer hat mir da was versprochen?
+MAMA: Keiner. [p0.3]
+DU: Ich glaub, mir schuldet einer ein Pferd. [p0.4]
+N: Mama krempelt den Ärmel hoch. Innen hat sie was reingestickt.
+MAMA: Samstag um elf werd ich Standesbeamtin. Dafür muss ich der ganzen Stadt was versprechen. Und wenn keine Schnur kommt, wird es nichts.
+MAMA: Hörst du dir meins mal an? Ist nur eins.
+DU: Klar! Versprochen!
+N: Zupp. Dann brummt dein Handy.
+MAMA: Das brauchst du nicht. Lauf.
+N: Flutsch. [p0.3]
+MAMA: Das Brot auch nicht.
+N: Flutsch. [p0.3]
+N: Es gibt Knäckebrot. [p0.5]
+
+## 04 hallenbad
+N: Dienstagmittag, Marktplatz. Der Bürgermeister schiebt ein Wickelgestell. Darauf ist ein Seil, dick wie ein Baumstamm und dreißig Jahre alt.
+N: Es ist ein Hallenbad. [p0.4]
+N: Er hat den Knoten. Die Schlaufe hat Rosi vom Kiosk, seit sie acht war. Weiter als hundert Meter kommt er nicht von ihr weg. Deshalb ist er immer noch Bürgermeister. [p0.3]
+BUERGERMEISTER: Dieses Jahr kommt das Hallenbad! Das verspreche ich euch!
+N: Dreihundert Leute gucken auf ihre Handgelenke. [p0.8]
+N: Nichts. [p0.4]
+BUERGERMEISTER: Manchmal dauert das ein bisschen. [p0.5]
+JULE: Einer müsste es halt glauben. [p0.4]
+N: Sag mal laut: Morgen räum ich mein Zimmer auf. [p1.0]
+N: Und jetzt guck auf dein Handgelenk. [p0.5]
+N: Nichts? Schreib in die Kommentare, wer dir nicht glaubt. [p0.3]
+
+## 05 runden
+N: Nachmittags ist Sport. Gestern kam die ganze Klasse zu spät, mit einem Bettlaken am Auspuff. Dafür habt ihr Herrn Brandt zehn Runden versprochen. Jeder.
+N: Also lauft ihr im Kreis. Er steht in der Mitte, an achtundzwanzig Schnüren. Nach drei Runden guckt nur noch die Pfeife raus. [p0.3]
+JULE: Sollen wir andersrum? [p0.4]
+N: Dein Handy brummt. Frau Becker braucht mal kurz zwei Hände.
+DU: Kann ich meine auch woanders laufen?
+BRANDT: Aber von vorne! Viertausend Meter! Gerannt! Mir egal, wo! [p0.4]
+
+## 06 oskar
+N: Im Kindergarten holt Frau Becker ihren Enkel ab. Den aus dem Bollerwagen. Du sollst ihn nur festhalten. Oskar ist fünf und hat immer einen Lolli im Mund. Deshalb nickt er nur.
+BECKER: Samstag um elf feiert er Geburtstag. Er wünscht sich ein Pferd.
+N: Samstag um elf. Da war irgendwas. [p0.3]
+N: Oskar guckt dich an. [p0.3]
+DU: Mal gucken. [p0.3]
+N: Zupp. [p0.3]
+DU: Ich hab nur mal gucken gesagt!
+BECKER: Er hat genickt. [p0.4]
+DU: Muss es denn ein ganzes sein?
+BECKER: Wer will denn ein halbes Pferd? [p0.4]
+N: Neben der Rutsche steht Oskars Vater und bewegt sich nicht. An ihm hängen neun Kinder. Beim letzten Geburtstag hat er gesagt: Nächstes Jahr gibt's ein Pony. [p0.3]
+N: Jetzt ist nächstes Jahr. [p0.5]
+
+## 07 zug
+N: Bahnhof. Auf der Anzeige steht: voraussichtlich. Die Bahn hat keine einzige Schnur. [p0.3]
+N: Ein Mann beugt sich aus dem Zugfenster und verspricht seiner Frau, dass er anruft. Der Zug fährt los.
+N: Nach hundert Metern bleibt der Mann stehen. Der Zug nicht. [p0.3]
+N: Er rutscht durch alle vier Wagen nach hinten und klebt an der letzten Scheibe. Auf dem Bahnsteig hält sich seine Frau am Fahrplan fest. [p0.4]
+N: Dann ruft er an. Er hat einen Fensterplatz. [p0.3]
+N: Flutsch.
+JULE: Zwölf Sekunden. Warum macht er das nicht gleich?
+DU: Versteh ich auch nicht. [p0.3]
+N: Jule guckt auf deinen Arm. [p0.5]
+
+## 08 hochzeit
+N: Im Rathaus wird geheiratet. An der Garderobe wickelt Mama auch die Schnüre auf, sonst stolpert die Hochzeit. Dran bleiben sie trotzdem. An Haken siebzehn hängt noch ein Onkel. [p0.3]
+N: Der Bräutigam zittert so, dass er den Kragen nicht zukriegt.
+MAMA: Kinn hoch. Ich mach das. [p0.3]
+MAMA: Mit einem Immer wird man nie fertig. Das wissen Sie?
+N: Er nickt. Dann verspricht er seiner Braut, dass er sie auf Händen trägt. Immer.
+N: Zupp. Knallgrün. Knoten bei ihm, Schlaufe bei ihr.
+N: Er hebt sie hoch. Die Schnur wird dünn wie Nähgarn. Er stellt sie ab. Dick wie ein Gartenschlauch. [p0.3]
+N: Er hebt sie wieder hoch. Er trägt sie die Treppe runter. Er trägt sie ins Auto. Fahren muss sie. [p0.5]
+
+## 09 rosi
+N: Draußen sitzt Rosi vor ihrem Kiosk. Auf dem Hallenbad. Du hältst ihr deinen Faden hin.
+DU: Der ist uralt. Und trotzdem so dünn.
+ROSI: Alt und dünn? Gibt's nicht. Meine wird jedes Jahr dicker. [p0.3]
+N: Drüben kommt der Bürgermeister mit zwei Bechern. Wie jeden Nachmittag, seit dreißig Jahren. In ihrem war früher Kakao.
+DU: Warum sagen Sie nicht einfach: Das brauchst du nicht?
+N: Rosi rückt ein Stück. Jetzt ist neben ihr Platz für einen.
+ROSI: Dann wär sie ab. Dann kommt er ja nicht mehr zum Kaffee. [p0.6]
+BUERGERMEISTER: Dieses Jahr klappt es, Rosi! Ganz bestimmt!
+ROSI: Hetz dich nicht. [p0.5]
+
+## 10 treppe
+N: Mittwochmorgen, Treppenhaus. Mama hebt das Kinn. Du machst ihr den obersten Knopf zu. Sie näht für die halbe Stadt, aber der hält nie.
+MAMA: Das brauchst du ni... [p0.5]
+DU: Was?
+MAMA: Nichts. Danke. [p0.4]
+N: Unten geht die Haustür nicht zu. Seit Februar. Davor kniet Herr Rohrbach und streichelt den Boden.
+ROHRBACH: Da fehlt mir ein Teil. Aber Fliesen habt ihr hier! Schöne Fliesen. [p0.4]
+N: Draußen steht Frau Becker mit nasser Wäsche. Ihre Leine ist hin. Da ist am Montag jemand reingeflogen.
+DU: Ich bring Ihnen eine neue! Versprochen! [p0.5]
+BECKER: Das eilt nicht, Schatz. Ist ja noch nass. [p0.4]
+
+## 11 steg
+N: Heute ist Wandertag, am See. Da warst du schon mal. Dritte Klasse, Zeltlager, vierzehn Haltestellen weit weg.
+N: Mama bringt dir schon immer alles nach. Am ersten Morgen steht sie auf dem Steg. In Uniform, mit deiner Zahnbürste.
+N: Kinn hoch, Knopf zu, zurück zum Bus.
+N: Am zweiten Morgen bringt sie die Zahnpasta. [p0.3]
+N: Am dritten den Deckel. [p0.3]
+JULE: Und was bringt sie morgen?
+DU: Nichts. Morgen ist Sonntag. Da hat sie frei. [p0.5]
+
+## 12 dampfer
+N: Derselbe Steg, heute. Um neun fährt der Dampfer ab. Um neun Uhr zwei bist du da.
+N: Mitten auf dem Wasser geht der Motor aus. Der Wind schiebt sie auf die Felsen zu, siebenundzwanzig Kinder und einen Herrn Brandt. Dein Handy klingelt.
+JULE: Wo bist du denn?
+DU: Am Steg! Und wo seid ihr?
+JULE: Gleich auf den Felsen. [p0.4]
+N: An deinem Arm wird eine Schnur sehr dick. So sehr hat Herr Brandt noch nie auf dich gewartet. [p0.3]
+JULE: Das kann hier dauern. Du musst nicht warten. [p0.4]
+N: Du guckst dem Dampfer noch kurz nach. [p0.3]
+N: Dann gehst du nach Hause. [p0.8]
+N: Über die Wiese läuft ein Kind. Und hinter ihm, ganz langsam, kommt ein Dampfer mit. [p0.6]
+N: Früher haben das Pferde gemacht. [p0.5]
+
+## 13 verlass
+N: Am Abend steht die ganze Stadt auf dem Marktplatz. Du stehst auf dem Brunnen.
+BUERGERMEISTER: Wäre dieses Kind pünktlich gewesen, hätte am Ufer keiner gestanden! Zum Glück ist auf dieses Kind kein Verlass!
+N: Dreihundert Leute jubeln. Kein Verlass! Kein Verlass! Du verbeugst dich.
+JULE: Das war kein Lob.
+DU: Die haben geklatscht! [p0.4]
+N: Eine klatscht nicht. An der Rathaustür steht Mama, krempelt den Ärmel hoch und tippt drauf. [p0.3]
+DU: Morgen um sechs! In der Garderobe! Versprochen!
+N: Eins. Zwei. [p0.6]
+N: Zupp. [p0.4]
+JULE: Sonst geht das schneller. [p0.6]
+
+## 14 maentel
+N: Donnerstagmorgen. Kinn hoch, Knopf zu. Du guckst dabei aufs Handy. Das können deine Finger allein.
+N: Abends um sechs steckst du in einem Pferd. Im Kindergarten ist Probe. Du bist vorne, Jule ist hinten.
+JULE: Ich bin immer hinten. Im Krippenspiel war ich der halbe Esel. Auf dem Klassenfoto bin ich ein Ohr. [p0.3]
+DU: Samstag bist du vorne. Versprochen! [p0.4]
+N: Jule setzt sofort den Kopf auf.
+N: An deinem Arm zieht was. [p0.3]
+DU: Gleich! [p0.5]
+N: Um sieben macht es Flutsch. Einfach so. [p0.4]
+DU: Eine weniger! [p0.6]
+N: Um acht fällt dir ein, welche das war. [p0.6]
+N: In der Garderobe ist es dunkel. Mama sitzt zwischen den Mänteln, den Ärmel noch hochgekrempelt.
+DU: Die Schnur ist einfach abgegangen!
+MAMA: Einfach war das nicht. [p0.9]
+MAMA: Ich hab meins den Mänteln vorgesagt. [p0.4]
+DU: Und?
+MAMA: Die haben gut zugehört. [p0.9]
+
+## 15 kueche
+N: Freitagabend, Küche. Mama stellt zwei Tassen hin.
+DU: Morgen um elf bin ich da. Versprochen. [p0.8]
+N: Ihr guckt beide auf eure Handgelenke. [p1.1]
+N: Nichts. [p1.1]
+MAMA: Manchmal dauert das ein bisschen. [p0.9]
+N: Ihr wartet. Der Wasserkocher rauscht, klickt und ist still. [p0.8]
+N: Mama krempelt den Ärmel runter, bis über das Handgelenk. [p0.6]
+MAMA: Ist ja auch spät. [p1.3]
+
+## 16 ehrenwort
+N: Nachts sitzt du auf dem Schuhhocker, vor ihrer Zimmertür.
+DU: Mama? Ich komm wirklich! [p0.5]
+DU: Ehrenwort! [p0.5]
+DU: Großes Ehrenwort! Mit Uhrzeit! [p0.7]
+N: Unter der Tür geht das Licht aus. [p0.9]
+N: Dann eben ohne Schnur. Um elf stehst du einfach da. Vorher müssen nur noch die anderen vier weg. [p0.4]
+
+## 17 pferd
+N: Samstag, sieben Uhr. Mama ist noch im Bad. Du schleichst an ihrer Uniform vorbei, schon im Kostüm.
+N: Vorne Mensch, hinten Pferd. Mit vier Metern Schweif aus bester Kordel.
+N: Im Kindergarten hängen die ersten Luftballons.
+DU: Oskar! Dein Pferd ist da!
+N: Oskar geht einmal um dich rum und hält dir die Einladung hin. Da steht: elf Uhr. [p0.3]
+DU: Oder du sagst einfach: Das brauchst du nicht!
+N: Er schüttelt den Kopf. Der Lolli auch. [p0.3]
+N: Jule hat den Pferdekopf schon auf.
+DU: Jule? Sagst du's wenigstens?
+JULE: Klar. [p0.3]
+JULE: Und wer ist dann hinten? [p0.4]
+N: Bleiben die Wäscheleine und zehn Runden. Bis elf zieht ja noch keiner. Du rennst von Laden zu Laden. Im ersten hängt ein Schild: Schnüre führen wir nicht. Haben alle schon. [p0.3]
+N: Im zweiten auch. Im achten auch. Dein Schweif klemmt jedes Mal in der Tür. [p0.3]
+N: Dein Handy klingelt. Mama. Du willst erst fertig sein.
+N: Es klingelt noch mal. [p0.5]
+
+## 18 knoten
+N: Zehn nach zehn, Bahnhof. Der letzte Laden. Auch keine Leine.
+N: Da zieht was an deinem Arm. [p0.3]
+N: Nicht Oskar. Nicht Jule. Es ist der Faden. [p0.6]
+N: Nur ist das kein Faden mehr. Das ist Paketschnur. Dann Gartenschlauch. Knallgrün. [p0.4]
+N: So dick, dass du zum ersten Mal siehst, was an deinem Handgelenk sitzt. [p0.5]
+N: Keine Schlaufe. [p0.5]
+N: Ein Knoten. [p1.0]
+DU: Dann schuldet mir gar keiner ein Pferd. [p0.5]
+DU: Dann wartet da einer auf mich. Seit ich denken kann. [p1.0]
+
+## 19 zurueck
+N: Du rennst der Schnur nach. Sie zieht. Aber nur so, dass du gerade noch mitkommst.
+N: Beim Friseur hängen Handtücher dran, beim Bäcker sieben Brezeln. Die kommen mit. Neben dir fährt seit acht Läden ein Fahrrad. Mit Pfeife.
+BRANDT: Dreitausendneunhundert! Viertausend! Zählt! [p0.4]
+N: Zehn Uhr achtunddreißig, Kindergarten. Luftballons, neun Kinder und ein Pferd ohne Hinterteil.
+JULE: Wo willst du denn hin? Um elf ist Pferd!
+BECKER: Und wo bleibt meine Leine? Neun Kinder, neunmal Kakao! [p0.4]
+N: Drei Schnüre hören hier auf. Die grüne geht weiter. [p0.6]
+N: Du auch. [p0.4]
+N: Jetzt ist gleich elf. Nach hundert Metern fangen die drei an zu ziehen. [p0.5]
+
+## 20 nebenan
+N: Die grüne Schnur biegt in deine Straße ein. Durch die Haustür, die nicht zugeht. Die Treppe hoch.
+N: Und in eure Wohnung. Durch den Schlitz. [p0.7]
+N: Hier bist du heute früh losgelaufen. [p0.4]
+N: Zehn Uhr sechsundvierzig. Drei Schnüre, dick wie Gartenschläuche. Im Kindergarten halten sich drei Leute an der Rutsche fest. Du hältst dich an der Klinke fest, und deine Schuhe rutschen trotzdem.
+N: Dein Handy klingelt. Jule. Diesmal würdest du rangehen. Du hast nur keinen Finger frei.
+N: Vor dir verschwindet die erste Brezel im Schlitz. [p0.3]
+MAMA: Hier kommt gerade eine Brezel. [p0.6]
+DU: Mama? Wieso bist du nicht im Rathaus?
+MAMA: So geh ich nicht raus. [p0.3]
+DU: Und ich komm nicht rein. [p0.4]
+N: Sie will dir aufmachen. Die Tür geht nach innen auf. Drei Schnüre ziehen nach außen.
+MAMA: Wer hält denn da zu?
+DU: Ich. [p0.4]
+DU: Also, Oskar, Jule und Frau Becker. [p0.6]
+
+## 21 schlitz
+N: Du guckst durch den Schlitz. Mama hat die Uniform an. Da, wo sonst das Nadelkissen ist, sitzt eine Schlaufe. [p0.5]
+N: Knallgrün. [p0.8]
+DU: Das ist deine?
+MAMA: Nein. Das ist deine. Ich hab nur das andere Ende. [p0.7]
+DU: Ich lass dich warten, seit ich denken kann? [p0.6]
+MAMA: Nein. [p0.4]
+MAMA: Seit heute früh. [p1.1]
+N: Sie schiebt den Schuhhocker vor den Schlitz und setzt sich. Dann hebt sie das Kinn. [p0.6]
+N: Der oberste Knopf ist offen. [p0.9]
+N: Montag, eine Minute vor acht. Links ziehen sie, rechts ziehen sie. Und eine kommt noch mal raus und hebt das Kinn. [p0.5]
+N: Drei Morgen auf dem Steg. Und am Sonntag nicht. [p0.5]
+N: Donnerstag. Deine Finger machen das allein. [p0.7]
+DU: Sonst kommst du mir doch immer nach. [p0.4]
+MAMA: Sonst schleichst du dich auch nicht raus. [p0.9]
+MAMA: Mein erster Tag im Rathaus. Meine Hände haben so gezittert, ich hab den Knopf nicht zugekriegt. Ich wollt schon absagen.
+MAMA: Und da kommst du. Vier Jahre alt, mit nur einem Schuh. Machst mir den Knopf zu, ins falsche Loch, und sagst: Den mach ich dir immer zu. [p0.5]
+N: Zupp. [p0.7]
+DU: Wer glaubt denn einem Kind mit einem Schuh? [p0.6]
+MAMA: Ich. [p0.9]
+DU: Und wann wolltest du mir das mal sagen?
+MAMA: Gar nicht. [p0.4]
+MAMA: Dann hättest du gewusst, dass es ein Versprechen ist. [p0.5]
+MAMA: Und die vergisst du. [p0.9]
+
+## 22 loslassen
+N: Auf dem Schuhhocker zittern zwei Hände. [p0.4]
+DU: Halt mich mal fest. [p0.5]
+N: Erst ein Arm durch den Schlitz. Mama packt zu. Dann der andere. Drei Schnüre reißen an dir, und sie stemmt die Füße gegen die Tür. [p0.3]
+N: Jetzt zittert nichts mehr. Ihre Hände haben zu tun. [p0.5]
+DU: Kannst du ein bisschen höher? [p0.4]
+N: Knopf. Loch. Blind, durch eine Tür, mit einem Pferdeschweif im Treppenhaus. [p0.4]
+N: Zu. [p0.6]
+N: Die grüne Schnur wird dünn. Paketschnur. Nähgarn. [p0.6]
+MAMA: Falsches Loch. [p0.4]
+DU: Soll ich noch mal?
+MAMA: Das brauchst du ni... [p0.7]
+MAMA: Danke. [p0.5]
+DU: Warum sagst du das nie zu Ende?
+MAMA: Dann wär sie ab. [p0.9]
+DU: Der Knopf geht gar nicht von selber auf, oder?
+MAMA: Ich bin Näherin. [p0.5]
+DU: Sag mir deins. Ist ja nur eins. [p0.5]
+N: Sie flüstert es dir durch den Schlitz. [p0.7]
+N: Zupp. [p0.4]
+DU: Eine hast du schon. [p0.8]
+N: Zehn Uhr zweiundfünfzig. Solange sie dich festhält, geht die Tür nicht auf.
+MAMA: Kommst du? [p0.5]
+N: Du machst den Mund auf. Und wieder zu. [p0.5]
+DU: Ich versprech nichts. [p0.6]
+N: Sie hält dich noch eine Sekunde. Dann lässt sie los. [p0.5]
+N: Du fliegst die Treppe runter, durch die Tür, die nicht zugeht.
+N: Oben geht die Wohnungstür auf. Mama macht einen Schritt. [p0.4]
+N: Und ist draußen. [p0.9]
+
+## 23 elf
+N: Du landest im Sandkasten. Noch sechs Minuten.
+JULE: Da ist ja mein Hinterteil! [p0.3]
+N: Du guckst die drei an. Am Mittwoch ist sogar ein Dampfer mitgekommen.
+DU: Kommt ihr mit? Wer mitkommt, zieht nicht.
+N: Oskar nickt. Der Lolli auch. [p0.3]
+N: Ein Pferd trabt durch die Stadt. Vorne Jule, hinten du, oben Oskar.
+JULE: Guckt mal! Ich bin vorne! [p0.3]
+N: Flutsch. [p0.3]
+N: Am Schweif laufen neun Kinder. An jeder Ecke darf ein anderes rauf. Bei Oskars Vater macht es neunmal Flutsch.
+N: Elf Uhr, Rathaustreppe. Oskar klopft seinem Pferd auf den Hals. Flutsch. [p0.3]
+N: Oben steht Mama.
+BUERGERMEISTER: Ihr Knopf sitzt schief.
+MAMA: Der bleibt so. [p0.6]
+N: Sie krempelt den Ärmel runter. [p0.3]
+MAMA: Ich versprech euch nur eins. [p0.4]
+MAMA: Wer hier steht und zittert, dem mach ich den obersten Knopf zu. [p0.5]
+MAMA: Immer. [p0.8]
+N: Dreihundert Leute gucken auf ihre Handgelenke. [p1.0]
+N: Zupp. [p0.5]
+N: Das war der Bräutigam. Mit der Braut auf dem Arm. [p0.3]
+N: Zupp. Zupp. Zupp. Dann der ganze Platz. [p0.5]
+N: Eine war vorher schon da. Sie geht über alle Köpfe weg, bis zum hinteren Ende von einem Pferd. [p0.5]
+BECKER: Das Pferd weint ja. [p0.4]
+JULE: Nur hinten. [p1.1]
+
+## 24 epilog
+N: Frau Becker kriegt den Schweif. Flutsch. Ab jetzt trocknet ihre Wäsche an einem Pferd. [p0.3]
+N: Am Sonntag hat Rosi zwei Schnüre am Handgelenk. Eine ganz dünne und ein Hallenbad. Der Bürgermeister bringt den Kaffee, und sie klopft auf das Hallenbad. [p0.3]
+ROSI: Das brauchst du nicht. [p0.4]
+N: Flutsch. Sechs Leute, die draufsaßen, sitzen auf dem Pflaster. [p0.3]
+N: Am Montag kommt er trotzdem zum Kaffee. [p0.5]
+N: Am Dienstag kommt Herr Rohrbach. Wirklich am Dienstag. Mit sieben Kunden am Arm.
+ROHRBACH: Ich sag's jetzt einfach. Ich bin Fliesenleger. [p0.5]
+N: Da sagen es ihm alle sieben: Das brauchen Sie nicht. [p0.5]
+N: Die Haustür geht immer noch nicht zu. Aber davor liegen noch schönere Fliesen. [p0.3]
+N: Oben hebt Mama das Kinn. Du machst den Knopf zu. Diesmal guckst du hin. [p0.6]
+MAMA: Räumst du morgen dein Zimmer auf?
+N: Du holst Luft. Und denkst nach. [p0.5]
+DU: Mal gucken. [p0.7]
+N: Zupp. [p0.8]
+DU: Ich hab nur mal gucken gesagt! [p0.4]
+MAMA: Erzähl das mal der Schnur. [p1.4]
+
+# Titel 1: Was wäre, wenn jedes VERSPRECHEN an einer SCHNUR hängt?
+# Titel 2: Was wäre, wenn du an jedem FESTHÄNGST, dem du etwas VERSPRICHST?
+# Titel 3: Was wäre, wenn du an einem FADEN hängst und keiner dir sagt, WARUM?
+# Thumbnail: In der Mitte hängst du mit ausgebreiteten Armen und halb geschlossenen Augen über dem Marktplatz, bunte Schnüre ziehen dich nach links und rechts, Frau Becker klammert seelenruhig ein Laken an dir fest; groß in Gelb „100 m“; an deinem rechten Handgelenk hängt ein hauchdünner grauer Faden, der aus dem Bild führt, ein gelber Pfeil zeigt darauf.
