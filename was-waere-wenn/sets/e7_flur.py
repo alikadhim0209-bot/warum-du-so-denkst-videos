@@ -24,6 +24,10 @@ def rechte_wand():
 _ERS = [
     ("for s in (-1, 1):\n    noshadow(box(s * (RW + .1), -1.2, 0, .2, 6, H, WALL, 0))", "rechte_wand()\nfor s in (-1,):\n    noshadow(box(s * (RW + .1), -1.2, 0, .2, 6, H, WALL, 0))"),
     ("laeufer(-.1, .25, 4.3, .95)", "laeufer(.35, .1, 4.7, .95)"),
+    # Tuerrahmen leer: die alten Messstriche mit DU, JULE, Mama, Papa, Hund gehoeren nicht in diese Folge
+    ("def strich(x, z, L, m, tilt=0.0, d=.01):\n", "def strich(x, z, L, m, tilt=0.0, d=.01):\n    return\n"),
+    ("def zahl(s, x, z, m, size=.036, tilt=0):\n", "def zahl(s, x, z, m, size=.036, tilt=0):\n    return\n"),
+    ("    ball(JX + .075, FY, 1.45 + i * .034, .007, PR, (1, .3, 1), sub=1)", "    pass"),
 ]
 exec(compile(quelle('flur', _ERS, bis="camera((.0, -3.9, 1.45), (.0, 1, 1.12), 30)"), 'flur.py', 'exec'), globals())
 from bl import *
