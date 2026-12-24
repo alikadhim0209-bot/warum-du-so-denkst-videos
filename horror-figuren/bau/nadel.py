@@ -203,7 +203,7 @@ def sani():       # der falsche Sanitaeter: Mitte vierzig, freundlich, kurzer du
 def kioskmann():  # Verkaeufer: Ende fuenfzig, rundlich, Halbglatze, olivgruene Strickweste, grosse Kopfhoerer
     f = Figur(dict(name='Der Verkäufer', makro=dict(gender=1, age=.72, muscle=.4, weight=.78, height=.40), form={**GROSS, 'head/head-round': .9, 'nose/nose-volume-incr': .8, 'neck/neck-double-incr': .6}, farben=dict(haut='#cf9f82', lippe='#995e50', wange='#c07560', ringstark=.6, ring='#7a5650')))
     f.striche_gesicht(ringe=2, falten=2, brauen=.09, braue='#6e6962').augen(rp=.12, ri=.35, iris='#4a3a2a').mund(); f.haar(dict(pony=40, seite=2, hinten=-30, farbe='#6e6962', dicke=.06, wild=.6, reihen=2, stirn=50, breite=12))
-    f.kleid('toigo_wool_pants', ['#4a4038']).kleid('shoes03', ['#1b1714']).kleid('toigo_fisherman_sweater', ['#5f6b38'], lift=.10, falten=.04); kragenring(f, '#56612f', .26, 0, .60, .74); return ohrenschuetzer(f)
+    f.kleid('toigo_wool_pants', ['#4a4038']).kleid('shoes03', ['#1b1714']).kleid('toigo_fisherman_sweater', ['#5f6b38'], lift=.10, falten=.04); return ohrenschuetzer(f)
 
 @fig
 def pass1():      # Passant: Mann im grauen Mantel
