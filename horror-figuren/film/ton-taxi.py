@@ -36,6 +36,7 @@ for n in PAN:
     y = tele(x) if n == 'zentrale' else hall(x, .14, 3800, .09)   # kleiner Raum: Autokabine
     if n == 'lea': i = int(a('L13', -.2)*SR); z = hall(x, 2.0, 2600, .42); y[i:] = z[i:]   # sie erinnert sich: weiter weg
     st += np.stack([y*np.sqrt((1 - PAN[n])/2), y*np.sqrt((1 + PAN[n])/2)], 1)*1.414
+st *= glatt(kurve([[0, 1], [a('T13', -.3), 1], [a('T13', -.2), 1.5], [e('T13', .2), 1.5], [e('T13', .3), 1], [D, 1]]), 80)[:, None]   # leise Zeile anheben
 huelle = glatt(np.sqrt(filt(st.mean(1)**2, None, 12).clip(0)), 60); duck = 1 - .60*np.clip(huelle/.06, 0, 1)
 # ---- Motor, Reifen auf nasser Strasse, Regen auf dem Dach
 fahrt = glatt(kurve([[0, 0], [a('T0', .3), 0], [a('L1', .6), .8], [a('ABBIEGEN', -.8), .8], [a('ABBIEGEN'), .5], [a('T7'), .95], [a('T9'), 1], [a('T10'), .72], [a('BRUECKE'), .72], [a('LEER', .8), .5], [a('LEER', 2.2), 0], [D, 0]]), 300)
@@ -66,7 +67,7 @@ leg(w('L8', 6) - .06, schlag(42, 1.6, .7), .40); leg(a('T8', -.06), schlag(38, 1
 for o in (0, .14, .29, .42, .58, .72, 1.05, 1.2, 1.36, 1.6, 1.75): leg(a('RUETTELN', .02) + o, filt(rausch(.10)*np.exp(-zeit(.10)*50), 180, 3200) + ton(320, .1, 45)*.4, .34*(.7 + .4*R.random()), -.6)
 leg(a('RUETTELN'), schlag(42, 1.8, .6), .40); leg(w('L9', 5) - .08, schlag(40, 2.0, .6), .42); leg(a('L9'), streich([233, 247, 262, 349], e('L9') - a('L9') + .2, .5, .3, .012, 5000), .075, 0, mus)
 leg(w('T9', 8) - .1, schlag(44, 1.6, .2), .24); leg(a('L10', -.5), atem(.6), .06, -.2)
-leg(w('T10', 3) - .08, schlag(38, 2.2, .3), .44); leg(w('T10', 3), streich([110, 117, 165, 233], 3.4, .7, 1.6, .004, 2400), .085, 0, mus)
+leg(w('T10', 3) - .08, schlag(38, 2.2, .3), .44); leg(w('T10', 3), streich([110, 117, 165, 233], 3.4, .7, 1.6, .004, 2400), .060, 0, mus)
 leg(w('T11', 5) - .1, streich([311, 330, 466], 2.8, .5, 1.6, .006, 4600), .060, 0, mus); leg(e('T11', -.45), schlag(34, 2.6, .6), .60)
 leg(a('BRUECKE', -.02), schlag(36, 2.4, .4), .52); leg(a('T12', -.1), schlag(42, 1.4, .6), .34); leg(a('L13', -.4), atem(.8, 400, 2400), .07, -.2)
 tq = e('L13', -.2); dq = a('LEER', .72) - tq; leg(tq, streich([466, 494, 523, 554, 988, 1047], dq, dq*.8, .01, .012, 7000), .16, 0, mus); leg(tq, filt(rausch(dq), 300, 5000)*(zeit(dq)/dq)**3, .20)
@@ -92,7 +93,7 @@ def puls(v, b, s, g):
 puls(a('ABBIEGEN'), a('RUETTELN'), .5, .07); puls(a('RUETTELN'), e('T9', -.8), .25, .080); puls(a('T11'), a('L13'), .5, .075)
 def klavier(t, g, tempo=1., st_=1.):
     for f, o in ((330, 0), (494, .6), (392, 1.2), (370, 2.1), (247, 2.7)): x = sum(ton(f*st_*h, 2.2, 1.9 + 1.4*h)*q for h, q in ((1, 1), (2.003, .3), (3.01, .1))); leg(t + o*tempo, hall(lang(x, .6), 2.0, 3800, .5), g, .15, mus)
-klavier(a('T5', -.2), .042); klavier(a('T10', .1), .036, 1.2); klavier(a('L13', .2), .046, 1.25); klavier(a('T13', -.6), .050, 1.2); klavier(a('WIEDER', .3), .040, 1.0, .985); klavier(schwarz + 1.0, .050, .9)
+klavier(a('T5', -.2), .024); klavier(a('T10', .1), .022, 1.2); klavier(a('L13', .2), .030, 1.25); klavier(a('T13', -.6), .026, 1.2); klavier(a('WIEDER', .3), .040, 1.0, .985); klavier(schwarz + 1.0, .050, .9)
 m = st*.92 + mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.62 + .38*duck[:, None]); m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
 m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT'); q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Stimme %.1f dB, Musik+Wagen %.1f, Effekte %.1f, Spitze %.2f' % (q(st), q(mus + r), q(fx), np.abs(m).max()))
