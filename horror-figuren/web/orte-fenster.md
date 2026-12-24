@@ -85,3 +85,14 @@ Gleicher Ursprung und gleiches Treppenhaus wie `treppenhaus` (Stockwerke 0 bis 9
 - **Punkte:** `treppenfuss`, `mitte`, `vorTuer`, `mutterOeffner`, `oeffner`, `griff`, `vorAufzug`, `inKabine`, `handOben` (Geländer im 1. Stock), `draussen`.
 - **Kameras:** `totale`, `tuer`, `oeffner`, `zurueck` (von der Haustür auf Aufzug und Treppe), `aufzug`, `kabine` („Er ist leer“, dazu `aufzug(1)`), `schacht` (senkrecht hinauf), `hand` (schräg hinauf zum Geländer), `treppe`, `draussen` (vom Weg in die Halle).
 - Rechenzeit: 1,0 bis 1,4 s je Bild bei 1080 × 1920.
+
+## 7. `strasse`: vor dem Haus im Schnee, mit Streifenwagen
+**Weltmaße genau wie `hof`** (Haustür x = −13,6, z = 0, Hof nach +z). Was bisher auf `hof` gestellt ist, lässt sich ohne Umrechnen auf `strasse` umstellen (ohne Absenken, y = 0 ist der Boden). Unterschied: Boden, Hauswand bis 5,6 m, Haustür, Hecken und Klingeltafel sind echt beleuchtet und nehmen Schatten an; hinten steht derselbe Hof.
+
+- **Boden:** echter Schnee x −25 bis −2,5, z 0 bis 15,5. Zugang x −14,8 bis −12,4 festgetreten, y = 0 bis 0,02. Schneewall am Bordstein z 3,1 bis 3,6 (bis 0,24 hoch, am Zugang offen), Fahrspuren z 4,5 / 5,9 / 7,1 / 8,5.
+- **Haustür:** beweglicher Flügel x −14,69 bis −13,62, geht nach draußen auf: `tuer(k)`. Vordach bis z = 1,73, Unterkante 2,62. Dahinter die gemalte Halle (für Bilder in der Halle bitte `halle` nehmen).
+- **Wagen:** steht auf (−10,9 / 11,6), gedreht um −1,25 (so wie bisher bei dir), die beiden geparkten Autos an der Stelle sind entfernt. `w.wagen` ist das Fahrzeug aus `auto-mama.js`, `streife({ blau, licht, motor, tueren: { vl: .9 } })` setzt seine Werte, `zeit(t)` spielt Blaulicht ab. Das Blaulicht läuft über beide Fassaden, Bäume und Schnee. Ohne Blaulicht: `streife({ blau: 0 })`, ganz ohne Wagen: `w.wagen.g.visible = false` oder `baueFenster('strasse', { wagen: false })`. Schatten im Scheinwerferlicht: `{ scheinSchatten: true }`, kostet 0,3 s.
+- **Weitere Schalter:** `tuerlicht(k)`, `hallenlicht(k)`, `treppeB(stock)`, `lichtB.setze(k)`.
+- **Punkte:** `haustuer`, `vorTuer`, `weg`, `faellt`, `strasse`, `polizist`, `wagen`, `fahrertuer`, `klingel`, `gehwegLinks`, `gehwegRechts`.
+- **Kameras:** `totale`, `haustuer`, `vonTuer` (aus der Haustür auf den Wagen), `wagen`, `hinauf` (Fassade hoch), `schnee` (flach über dem Boden), `oben` (steigende Schlusskamera), `gehweg`, `ruecken`.
+- Rechenzeit: 1,3 bis 1,6 s ohne Figuren, mit zwei Figuren nah am Wagen rund 2,1 s je Bild bei 1080 × 1920. Der Ort braucht `auto-mama.js` und `cc0/flaechen/` (liegen beide auf diesem Zweig, unverändert übernommen).
