@@ -114,9 +114,9 @@ module.exports = (S, L) => {
   });
   // ================= Nacht: ernst =================
   S(11, 'e2b_garten_nacht', { fahrt: 'e2b_garten_e2c_nullg1' }, k => {
-    k.mood('traurig'); k.trans('dissolve', .4); k.weg([0, 1, 'lin']); nachtlicht(k, .5); const h = 1.15; fig(k, 'du13', 0, 0, 0, { welt: [[0, .5, -.9], [h, -.35, -.3, 'lin']], blick: [[0, 146], [h, 146], [h + .5, 132, 'io']], legs: [[0, 'walk'], [h, 'stand']], arms: [[0, 'walk'], [h, 'down']], emo: 'tired' });
+    k.mood('traurig'); k.trans('dissolve', .4); k.weg([0, 1, 'lin']); nachtlicht(k, .5); const h = 1.15; fig(k, 'du13', 0, 0, 0, { welt: [[0, 1.05, -.95], [h, .22, -.4, 'lin']], blick: [[0, 146], [h, 146], [h + .5, 130, 'io']], legs: [[0, 'walk'], [h, 'stand']], arms: [[0, 'walk'], [h, 'down']], emo: 'tired' });
   });
   const ZET = o => ({ welt: [.75, 1.755, 1.38], s: .8, schatten: 0, ...o });
-  S([11, 'An'], 'flur_a', { fahrt: 'flur_e2c_nullf1' }, k => { k.weg([0, 1, 'lin']); nachtlicht(k, .5); k.prop('e2_zettel', ZET()); fig(k, 'du13', 0, 0, 0, { welt: [[0, .25, .15], [.55, .5, .62, 'out']], blick: 62, legs: [[0, 'walk'], [.55, 'stand']], arms: [[0, 'walk'], [.55, 'down']], emo: 'neutral' }); });
-  S(12, 'flur_a', { fahrt: 'flur_e2c_nullf2' }, k => { k.weg([0, 1, 'lin']); nachtlicht(k, .4); k.prop('e2_zettel', ZET()); });
+  S([11, 'An'], 'flur_a', { fahrt: 'flur_e2c_nullf1' }, k => { k.weg([0, 1, 'lin']); nachtlicht(k, .62); k.prop('e2_zettel', ZET()); fig(k, 'du13', 0, 0, 0, { welt: [[0, 1.55, .35], [.55, 1.2, .55, 'out']], blick: [[0, 150], [.5, 150], [.95, 112, 'io']], legs: [[0, 'walk'], [.55, 'stand']], arms: [[0, 'walk'], [.55, 'down']], emo: 'neutral' }); });
+  S(12, 'flur_a', { fahrt: 'flur_e2c_nullf2' }, k => { k.weg([[0, 0], [1.3, 1, 'out']]); nachtlicht(k, .5); k.prop('e2_zettel', ZET()); });
 };

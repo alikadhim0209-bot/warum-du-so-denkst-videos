@@ -36,7 +36,7 @@ module.exports = (S, L) => {
   // 2
   S(2, 'e2c_ziegelei_a', { fahrt: 'e2c_ziegelei_a2' }, k => { k.weg([.55, 1, 'lin']); spreng(k, [-33.6, 88.3], -35, { look: [0, -.2], arms: [[0, HAENGT], [.3, 'pointupF'], [1.55, HAENGT]] }); pelin(k, [-32.35, 88.8], 150, { look: [[0, 0, 0], [.5, 0, -.9]], pitch: [[0, 0], [.4, 0], [.9, -.6]] }); du(k, [-31.4, 88.1], 165, { look: [[0, 0, 0], [.7, 0, -.9]], pitch: [[0, 0], [.6, 0], [1.1, -.6]] }); mampf(k, [.4, 1.2], .3); });
   S([2, 'Samstag'], 'e2c_ziegelei_a', { fahrt: 'e2c_ziegelei_a7' }, k => { k.weg([0, .8, 'lin']); { const a = k.w('er'), b = k.w('umfallen'); spreng(k, SP, -10, { arms: [[0, HAENGT], [a - .5, { L: [.1, .97, 'relax'], R: [.35, -.75, 'palm'] }], [b + .1, { L: [.1, .97, 'relax'], R: [1, .15, 'palm'] }]] }); } pelin(k, PE, 185, { emo: 'neutral' }); du(k, DU, 160, {}); mampf(k, [.5, 1.3, 2], .3); });
-  S([2, 'Aber'], 'e2c_ziegelei_a', { fahrt: 'e2c_ziegelei_a5' }, k => { k.weg([.5, 1, 'lin']); spreng(k, SP, -22, { emo: [[0, 'sad'], [.9, 'touched']], arms: [[0, HAENGT], [.2, 'shrug']], look: [0, 0] }); });
+  S([2, 'Aber'], 'e2c_ziegelei_a', { fahrt: 'e2c_ziegelei_a5' }, k => { k.weg([.5, 1, 'lin']); spreng(k, SP, -22, { arms: [[0, HAENGT], [.2, 'shrug']], look: [0, 0] }); });
   S([2, 'erst'], 'e2c_ziegelei_a', { fahrt: 'e2c_ziegelei_a6' }, k => { k.weg([0, .5, 'lin']); du(k, DU, 182, { ring: [.1, .5, .9] }); mampf(k, [.1, .5, .9], .5); });
   // 3 Pelin
   S(3, 'e2c_ziegelei_a', { fahrt: 'e2c_ziegelei_a7' }, k => { k.weg([.2, .8, 'lin']); k.mood('schleich'); pelin(k, [-31.75, 93.0], 108, { emo: [[0, 'neutral'], [.8, 'smug']], look: [0, -.2] }); });
