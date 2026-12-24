@@ -31,7 +31,9 @@ F = {
           'd_renn': ([((17, .7, 1.3), (16, 4.4, 1.05), 28), ((11, .7, 1.3), (10, 4.4, 1.05), 28), ((5, .7, 1.3), (4, 4.4, 1.05), 28)], [(16, 3.6, _Z, 1.7, 180, _D), (10, 3.6, _Z, 1.7, 180, _D), (4, 3.6, _Z, 1.7, 180, _D)]),
           'd_reihe': ([((3.2, 2.3, 1.85), (14, 4.5, 1.0), 27), ((3.7, 2.3, 1.83), (14, 4.5, 1.0), 27)], _reihe),
           'd_turm': ([((38, 1.4, 2.2), UHR['pos'], 85)], [])},
-    'c': {'a_tot': _TOT, 'a_lang': _LANG, 'a_drueb': _DRUEB},
+    'c': {'a_tot': _TOT, 'a_lang': _LANG, 'a_drueb': _DRUEB,
+          'e7a_turm': ([((38, 1.4, 2.2), UHR['pos'], 85)], []),   # Teil A, Kapitel 03: Turmuhr im Abendrot (steht)
+          'e7a_runde': ([((-6.2, -.5, 6.4), (14, 0, .4), 28), ((-5.4, -.5, 6.2), (14, 0, .4), 28)], [(1, 3.9, _Z, 1.56, 180, _J)])},   # Teil A, Kapitel 03: beide Strassenseiten von oben
 }
 if NAME == 'e7_strasse':
     fahrten('e7_strasse', F[ANSICHT])
