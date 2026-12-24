@@ -58,7 +58,7 @@ export function regen(R, plan) {
     if (S1 && t >= tAus - 0.05) {
       const s = LG * an(t, tGeh, tDa), q = gang(s), geh = t > tGeh && t < tDa, sch = t >= tDa, auf = feder(t, tAus + 0.05, tAus + 0.45); mp = [q[0], 0.06, q[1]];
       M = sch ? { haltung: 'steht', richtung: 0.45, neigung: 0.16, gesicht: { augen: 'halb', brauen: 'hoch', mund: 'zu' }, blick: [0.7, 0.75], nick: 0.08, hand: { l: { ziel: [-0.12, 1.0], form: 'faust', vor: true }, r: { ziel: [0.12 + 0.03 * Math.sin(t * 27), 1.05 + 0.02 * Math.cos(t * 19)], form: 'faust', vor: true } }, haelt: { l: { was: 'notizbuch', gross: 1.35 }, r: { was: 'stift', gross: 1.4 } }, nass: 0.4 }
-        : { haltung: geh ? 'geht' : 'steht', richtung: geh ? 0.55 : 0.25, laufphase: s / 0.96, gesicht: 'neutral', blick: [0.6, 0], hand: { r: { ziel: [0.3, 1.1], form: 'faust', vor: false }, l: [-0.28, 0.95] }, haelt: { r: { was: 'regenschirm', gross: 0.45 + 0.62 * auf }, l: 'notizbuch' } };
+        : { haltung: geh ? 'geht' : 'steht', richtung: geh ? 0.55 : 0.25, laufphase: s / 0.96, gesicht: 'neutral', blick: [0.6, 0], hand: { r: { ziel: [0.3, 1.1], form: 'faust', vor: false }, l: [-0.28, 0.95] }, haelt: { r: { was: 'regenschirm', gross: 0.45 + (0.55 - 0.2 * sm(t, tNie - 0.5, tNie + 0.3)) * auf }, l: 'notizbuch' } };
     } else if (S2) { const e = sm(t, tEin - 0.4, tEin - 0.05), g = t > tKof - 0.35; mp = [0.75, 0.06, 4.12]; M = { haltung: 'steht', richtung: 0.55, gesicht: g ? 'zufrieden' : 'neutral', blick: [0.6, 0.6], hand: { r: { ziel: g ? [0.34, 1.3] : [mi(0.42, 0.78, e), mi(1.3, 1.16, e)], form: 'faust', vor: true }, l: g ? { ziel: [0.12, 1.02], form: 'faust', vor: true } : [-0.34, 0.85] }, haelt: g ? { r: { was: 'thermos', gross: 1.4, winkel: -2.1 }, l: { was: 'tasse', gross: 1.4 } } : null }; }
     else if (S3) { mp = [1.75, 0.06, 5.0]; M = { haltung: 'steht', richtung: -0.5, gesicht: 'zufrieden', hand: { r: { ziel: [0.24, 1.18 + 0.06 * Math.sin(t * 3)], form: 'faust', vor: true }, l: [-0.32, 0.85] }, haelt: { r: { was: 'tasse', gross: 1.3 } } }; }
     mann.g.position.set(...mp); mann.zeige(M, cam, t);
@@ -80,7 +80,7 @@ export function regen(R, plan) {
     oma.g.position.set(...op); oma.zeige(O, cam, t);
     // --- Nachbarn mit Schirm auf dem Gehweg gegenueber und weiter hinten
     hund.g.position.set(mi(16, 9, an(t, t0, t0 + 8)) - (S3 ? 2 : 0), 0.06, -7); hund.zeige({ sichtbar: !S2, haltung: 'geht', richtung: -0.7, laufphase: t * 0.95, gesicht: 'neutral', haelt: { r: 'regenschirm' }, hand: { r: [0.28, 1.12] } }, cam, t);
-    nb.g.position.set(-15 + 0.9 * (t - tFx), 0.06, 7.0); nb.zeige({ sichtbar: S2, haltung: 'geht', laufphase: t * 0.95, richtung: 0.3, haelt: { r: 'regenschirm' }, hand: { r: [0.28, 1.12] } }, cam, t);
+    nb.g.position.set(-27 + 0.9 * (t - tFx), 0.06, 7.0); nb.zeige({ sichtbar: S2, haltung: 'geht', laufphase: t * 0.95, richtung: 0.3, haelt: { r: 'regenschirm' }, hand: { r: [0.28, 1.12] } }, cam, t);
     // --- Fax und Papier
     fx.visible = !S1; fx.stelle({ papier: 0, einzug: S2 ? sm(t, tEin - 0.02, tEin + 0.6) : 1 }); fx.position.y = 0.72 + (S2 && t > tEin ? 0.004 * Math.sin(t * 70) : 0);
     blatt.visible = S2 && t < tEin + 0.3; const hd = S2 ? mann.hand('r') : new V(), eb = sm(t, tEin - 0.05, tEin + 0.3); blatt.position.set(mi(hd.x + 0.1, FX + 0.12, eb), mi(hd.y + 0.12, 1.05 - 0.1 * eb, eb), mi(hd.z, ZE, eb)); blatt.rotation.set(0, PI / 2 - 0.1, 0.1 * Math.sin(t * 6)); blatt.scale.y = 1 - 0.85 * eb;
