@@ -9,11 +9,11 @@
 //   heil 'F'|'N' (gesundes Bein fern/nah), fuss [x,y,z] Weltziel des gesunden Fusses, schub in Metern (2 cm = .02),
 //   arme { N|F|L|R: Rig-Arm oder { welt:[x,y,z], hand } }, kopfneig, kopf (Grad) oder kopfzu [x,y], look, emo ('neutral')
 //   Stuhl schieben: D.liegend(k, { welt:[0,1.75], blick:-40, fuss:[.7,1.2,.1], schub:[[1,0],[1.6,.02]] })
-// KNIEN   k.actor('du14nacht', D.kniet(k, { welt:[1,1.5], zu:[0,1.7] }))      hocke:'fersen' = beide Knie, sonst ein Knie;
+// KNIEN   k.actor('du14s', D.kniet(k, { welt:[1,1.5], zu:[0,1.7] }))      hocke:'fersen' = beide Knie, sonst ein Knie;
 //         auf (Rumpf, 99), bar:false = mit Schuhen, arme, kopfzu, kopfneig wie oben
-// SCHLAF  k.actor('du14nacht', D.schlafgang(k, { welt:[[0,-2,0],[4,1,0,'lin']], blick:0 }))      bar:false = mit Schuhen;
+// SCHLAF  k.actor('du14s', D.schlafgang(k, { welt:[[0,-2,0],[4,1,0,'lin']], blick:0 }))      bar:false = mit Schuhen;
 //         ohne Weg: freq = Schritte je Sekunde. Schritt passt sich dem Weg an.
-// BARFUSS k.actor('du14nacht', D.barfuss({ welt:[0,0], dreh:0 }))      sauber: sp: D.BARSAUBER   (sonst schwarz: D.BARFUSS)
+// BARFUSS k.actor('du14s', D.barfuss({ welt:[0,0], dreh:0 }))      sauber: sp: D.BARSAUBER   (sonst schwarz: D.BARFUSS)
 //         k.prop('e4d_fuesse', { at:[960,560,1300], ansicht:'oben' })  oben|vorn, sauber, hose (Farbe), wackel 0..1, g
 // SCHATTEN D.bodenschatten(k, [x,y], [x,y], breite, staerke, 'r,g,b')
 // LAMPE   const L = D.lampe(k, { welt:[0,3.75,2.9], an:1, flacker:true })     VOR den Figuren aufrufen. Gibt { an, p, welt }.
@@ -21,18 +21,16 @@
 //         licht: D.licht(k, [x,y], L) = warme Kante, bei Lampe aus Mondkante.   D.flackerwert(t, { stark }) -> 0..1
 // NACHT   licht: D.nacht.licht | D.nacht.lichtlinks.  In die Shot-Optionen: ...D.nacht.tag (Kulisse bei Tag gerendert)
 //         oder ...D.nacht.nacht (Kulisse schon bei Nacht gerendert)
-// GLOCKE  k.actor('du14', D.mitGlocke({ welt:[0,0], dreh:20 }, { schwung:0 }))   am Kragen; oder mid: D.kragenglocke({...})
+// GLOCKE  Am Schlafanzug sitzt sie schon in cast.js (du14g, petersenG). Nur wenn sie dort SCHWINGEN soll:
+//         k.actor('du14g', D.mitGlocke({ welt:[0,0], dreh:20 }, { schwung:[[0,0],[.3,18],[.6,0]] }))   ersetzt die gemalte
+//         Kapitel 17-19 OHNE Gloeckchen: 'du14s' (schwarze Fuesse) / 'du14p'. Mit Fadenrest: sp: D.FADENREST. Bei anderen Figuren: sp: D.OHNEGLOCKE
 //         k.prop('e4d_glocke', { at:[960,300,900], gross:1, klinke:1, schwung:[[0,0],[.2,24],[.5,-18],[.9,0]], kling:0 })
 //         klinke 1|'ohne' (nur Faden), laenge, schwung (Grad), faden, schleife (1 oder Farbe), kling 0..1, dick, gross
-// SCHERE  k.prop('e4d_schere', { at:[960,540,600], gross:1, auf:[[0,1],[.4,0]] })      auf 0..1
-// BIRNE   k.prop('e4d_birne_kaputt', { welt:[.7,.7] })                                   g = Groesse
 // HANDY   k.prop('e4d_handy', { at:[960,540,700], gross:1, ansicht:'vorn', brummt:1, zeit:'19:42', name:'Jule', text:'Kommst du?' })
 //         ansicht 'hinten'|'vorn', an 0|1, farbe
-// TELLER  k.prop('e4d_teller', { welt:[0,0,.75], nr:2 })   0 Streusel 1 Erdbeer 2 Schoko 3 Marmor 4 Kaese 5 Zitrone 6 Bienenstich
-//         gabel, leer, rand (Farbe)
-// PLAN    k.prop('e4d_plan', { at:[960,540,900], gross:1, hell:'Donnerstag', hellK:[[1,0],[1.4,1]] })
-// DENKEN  D.denkblase(k, { bild:'gras', at:[500,330], to:[900,700], r:210, t0:.5, t1:4 })   gras|spur|brillen|plan
+// DENKEN  D.denkblase(k, { bild:'gras', at:[500,330], to:[900,700], r:210, t0:.5, t1:4 })   gras|spur|brillen|plan (plan braucht _h.js)
 //         nur das Bild: k.prop('e4d_denkbild', { bild:'spur', at:[960,540,600], gross:1 })
+// NICHT hier: Stuhl, Tasse, Birne (heil/kaputt) -> _petersen.js;  schere, kuchenstueck, plan -> _h.js
 // gross:1 = Zeichenmass fuer Nahaufnahmen, ohne gross echte Groesse in der Welt.
 // =====================================================================================================
 const F3 = require('../../engine/fahrt'), RIG = require('../../engine/rig');
@@ -113,7 +111,7 @@ D.liegt = (k, o = {}) => {
   if (an.emo === undefined) an.emo = 'neutral'; if (an.breit === undefined) an.breit = .34; return an;
 };
 D.kniet = (k, o = {}) => {
-  const sp = figur(k, o.figur || 'du14nacht', { ...(o.bar === false ? {} : D.BARFUSS), ...(o.sp || {}) }), r = raum(k, o, sp), { B, dreh } = r, s = Math.sin(dreh * G), nah = s >= 0 ? -1 : 1, L = B.leg, S = d => d < 0 ? 'L' : 'R', bar = o.bar !== false;
+  const sp = figur(k, o.figur || 'du14s', { ...(o.bar === false ? {} : D.BARFUSS), ...(o.sp || {}) }), r = raum(k, o, sp), { B, dreh } = r, s = Math.sin(dreh * G), nah = s >= 0 ? -1 : 1, L = B.leg, S = d => d < 0 ? 'L' : 'R', bar = o.bar !== false;
   const l1 = L * .56, l2 = L * .5, lw = B.lw / 2, beine = {}, halb = o.hocke !== 'fersen', sitz = halb ? L * .62 : L * .5, auf = zahl(k, o.auf, 99);
   const unten = (d, vor) => ({ knie: [vor, d * B.tw * .27, lw], fuss: [vor - l2 - 10, d * B.tw * .24, 34], zehe: [-.75, 0, -.66], sohle: [-.66, 0, .75], fusshinten: true });
   const steht = d => ({ fuss: [L * .42, d * B.tw * .3, 26], l1: L * .56, l2: L * .56, hoch: [1, d * .25, .7], zehe: [1, d * .15, 0], sohle: [0, 0, -1] });
@@ -130,7 +128,7 @@ D.liegend = (k, o = {}) => { const sp = figur(k, o.figur || 'petersen', o.sp), r
 
 // ---------- barfuss ----------
 D.BARFUSS = { shoes: '#5a4b54', sole: '#2b2430' };       // schwarz vom Strassendreck
-D.BARSAUBER = { shoes: '#e9b48a', sole: '#dca07a' };     // sauber (Hautfarbe von DU)
+D.BARSAUBER = { shoes: '#e9b48a', sole: '#d99f74' };     // sauber (Hautfarbe von DU)
 // Das Rig zeichnet Schuhe; aus der Sohle machen wir Zehen. Nur waehrend die Beine gezeichnet werden (behind ... mid).
 D.barfuss = (o = {}) => { const b0 = o.behind, m0 = o.mid, sp = { ...D.BARFUSS, ...(o.sp || {}) }, f = sp.shoes, zf = T.shade(f, .1), na = sp.shoes === D.BARSAUBER.shoes ? '#ffe3cf' : '#c9aaa2'; return { ...o, sp,
   behind: (c, i) => { if (b0) b0(c, i); const echt = Object.getPrototypeOf(c).roundRect; let innen = false; c.roundRect = function (x, y, w, h, r) { if (innen || x !== -36 || y !== 2 || h !== 14) return echt.call(this, x, y, w, h, r);
@@ -140,7 +138,7 @@ D.barfuss = (o = {}) => { const b0 = o.behind, m0 = o.mid, sp = { ...D.BARFUSS, 
     innen = false; this.beginPath(); }; },
   mid: (c, i) => { delete c.roundRect; if (m0) m0(c, i); } }; };
 D.schlafgang = (k, o = {}) => {
-  const sp = figur(k, o.figur || 'du14nacht', o.sp), B = Object.assign({}, RIG.BUILDS[sp.build || 'teen'], sp.dims || {}), geht = isKf(o.welt) || isKf(o.dx) || o.freq !== undefined;
+  const sp = figur(k, o.figur || 'du14s', o.sp), B = Object.assign({}, RIG.BUILDS[sp.build || 'teen'], sp.dims || {}), geht = isKf(o.welt) || isKf(o.dx) || o.freq !== undefined;
   let ph = (o.freq || 0) * k.wt / 2; if (k.q3 && isKf(o.welt)) { let weg = 0; const U = (sp.h || B.h) / RIG.unitsTall(B); let p = F3.ortWelt(k, o.welt, 0); const n = Math.ceil(k.wt * 30); for (let i = 1; i <= n; i++) { const q = F3.ortWelt(k, o.welt, Math.min(k.wt, i / 30)); weg += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } ph = weg / U / (B.leg * 1.2667); }
   const w = geht ? Math.cos(ph * Math.PI * 2) * .13 : 0;
   const a = { ruhig: true, emo: 'sleep', noblink: true, legs: geht ? 'walk' : 'stand', arms: { L: [.15, .96, 'relax', 0, 'mid', undefined, .05 - w], R: [.15, .96, 'relax', 0, 'mid', undefined, .05 + w] }, tilt: Math.sin(k.wt * .8) * 1.2 + 3, pitch: .25, kopf: 0, ...o }; delete a.figur; delete a.bar; return o.bar === false ? a : D.barfuss(a);
@@ -173,7 +171,11 @@ D.nacht = { licht: [.03, .035, '#cfe0ff', .5], lichtlinks: [-.03, .035, '#cfe0ff
 
 // ================= Kragen =================
 D.kragenglocke = (o = {}) => (c, i) => { const s = Math.sin(i.dreh * G), z = Math.cos(i.dreh * G); if (z < -.12) return; const W = i.B.tw / 2, dx = i.neck[0] - i.hip[0], dy = i.neck[1] - i.hip[1], a = Math.atan2(dx, -dy), ab = o.ab === undefined ? 38 : o.ab, m = .36 * (o.s || 1); c.save(); c.translate(i.neck[0], i.neck[1]); c.rotate(a); c.translate(s * W * .84, ab); c.rotate(-a * .8); c.scale(m, m); T.P.draw(c, 'e4d_glocke', { dick: 2, gross: 1, ...o, s: undefined }, 0); c.restore(); };
-D.mitGlocke = (a, o) => { const g = D.kragenglocke(o), n = a.mid; return { ...a, mid: (c, i) => { if (n) n(c, i); g(c, i); } }; };
+D.mitGlocke = (a, o) => { const g = D.kragenglocke(o), n = a.mid; return { ...a, sp: { ...(a.sp || {}), badge: undefined }, mid: (c, i) => { if (n) n(c, i); g(c, i); } }; };
+
+// sp-Werte fuer den Schlafanzug nach dem Abschneiden: ohne Gloeckchen, oder nur noch mit zwei roten Fadenenden an derselben Stelle wie in cast.js (du14g)
+D.OHNEGLOCKE = { badge: undefined };
+D.FADENREST = { badge: (c, q) => { c.save(); c.translate(0, -50); for (const p of [[[0, 0], [-7, 9], [-5, 20]], [[0, 0], [8, 7], [13, 15]]]) { q.line(c, p, 9); q.line(c, p, 4.5, '#ff5d73'); } c.restore(); } };
 
 // ================= Requisiten =================
 D.init = tools => { if (!fertig.has(tools.P)) { T = { ...tools, hand: tools.hand || RIG.hand, neu: require('@napi-rs/canvas').createCanvas }; fertig.add(tools.P); requisiten(); } return D; };
@@ -181,44 +183,20 @@ function requisiten() {
   const { P, shape, line, rr, ell, poly, smooth, shade, col, INK } = T, W = '#ffffff';
   const schrift = (c, t, x, y, g, f = INK, al = 'center', fo = 'Lilita') => { c.font = `${g}px ${fo}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col(f); c.fillText(t, x, y); };
   // Gloeckchen. Ursprung = Oese oben, haengt nach unten. Zeichenmass: Kugel r 50; ohne gross echte Groesse (3 cm)
-  const glocke = (c, o) => { const d = o.dick || 1, l = 9 * d, g = '#ffc93a'; c.save(); if (!o.klinke) c.rotate((o.schwung || 0) * G);
-    if (o.schleife) for (const e of [-1, 1]) shape(c, smooth([[0, 2], [e * 34, -24], [e * 62, -10], [e * 56, 18], [e * 26, 16]]), typeof o.schleife === 'string' ? o.schleife : '#e2557a', { lw: l * .8, shW: 12 });
-    if (o.faden) for (const q of [[[-4, 8], [-22, -14], [-14, -40]], [[4, 8], [20, -18], [34, -30]]]) { line(c, q, 11 * d); line(c, q, 5 * d, '#f4f0ff'); }
-    shape(c, ell(0, 12, 15, 17), '#e59f1e', { lw: l * .8, sh: false }); c.beginPath(); c.ellipse(0, 11, 6, 7, 0, 0, 7); c.fillStyle = col(INK); c.fill();
-    c.translate(0, 74); shape(c, ell(0, 0, 50), g, { lw: l, shW: 26 }); c.save(); c.beginPath(); c.arc(0, 0, 50 - l * .4, 0, 7); c.clip(); line(c, [[-54, 4], [0, 27], [54, 4]], 7 * d, '#d58a14'); line(c, [[-54, -8], [0, 15], [54, -8]], 5 * d, '#ffe48a'); c.restore();
-    line(c, [[0, 26], [0, 41]], 10 * d); c.beginPath(); c.arc(0, 26, 8, 0, 7); c.fillStyle = col(INK); c.fill(); c.beginPath(); c.ellipse(-20, -24, 13, 8, -.7, 0, 7); c.fillStyle = col('rgba(255,255,255,.85)'); c.fill();
+  const glocke = (c, o) => { const d = o.dick || 1, l = 9 * d, rot = '#ff5d73'; c.save(); if (!o.klinke) c.rotate((o.schwung || 0) * G);
+    if (o.schleife) for (const e of [-1, 1]) shape(c, smooth([[0, 2], [e * 34, -24], [e * 62, -10], [e * 56, 18], [e * 26, 16]]), typeof o.schleife === 'string' ? o.schleife : rot, { lw: l * .8, shW: 12 });
+    if (o.faden) for (const q of [[[-4, 8], [-22, -14], [-14, -40]], [[4, 8], [20, -18], [34, -30]]]) { line(c, q, 13 * d); line(c, q, 6 * d, rot); }
+    shape(c, rr(-19, -4, 38, 40, 14), rot, { lw: l * .8, shW: 8 }); c.beginPath(); c.ellipse(0, 11, 6.5, 6.5, 0, 0, 7); c.fillStyle = col(INK); c.fill();
+    c.translate(0, 74); shape(c, ell(0, 0, 50), '#ffd23e', { lw: l, shW: 24 }); c.save(); c.beginPath(); c.arc(0, 0, 50 - l * .4, 0, 7); c.clip(); line(c, [[-54, 8], [54, 8]], 11 * d, '#a86a12'); c.restore();
+    c.beginPath(); c.arc(0, 27, 10.5, 0, 7); c.fillStyle = col(INK); c.fill(); c.beginPath(); c.ellipse(-20, -24, 13, 8, -.7, 0, 7); c.fillStyle = col('rgba(255,255,255,.85)'); c.fill();
     if (o.kling) for (const e of [-1, 1]) for (const r of [72, 92]) { c.beginPath(); c.arc(0, 0, r, e < 0 ? Math.PI - .5 : -.5, e < 0 ? Math.PI + .5 : .5); c.strokeStyle = col(W); c.globalAlpha = cl(o.kling); c.lineWidth = 8; c.lineCap = 'round'; c.stroke(); c.globalAlpha = 1; } c.restore(); };
   P.reg('e4d_glocke', (c, o) => { c.save(); if (!o.gross) c.scale(.25, .25); if (o.klinke) { // haengt am Faden an der Tuerklinke; Ursprung = Griff
-      const l = o.laenge || 90, w = (o.schwung || 0) * G, x = -Math.sin(w) * l, y = Math.cos(w) * l; if (o.klinke !== 'ohne') { shape(c, ell(-118, 6, 46, 58), '#e9d9a8', { lw: 9, shW: 18 }); shape(c, rr(-126, -20, 206, 40, 20), '#f2c84b', { lw: 9, shW: 16 }); } for (const [f, b] of [[INK, 11], ['#f4f0ff', 5]]) for (const e of [-1, 1]) { line(c, [[e * 13, -22], [e * 19 + x * .2, y * .35], [x, y + 6]], b, f); line(c, [[e * 13, -22], [0, -24]], b, f); } c.translate(x, y); c.rotate(w * 1.15); }
+      const l = o.laenge || 90, w = (o.schwung || 0) * G, x = -Math.sin(w) * l, y = Math.cos(w) * l; if (o.klinke !== 'ohne') { shape(c, ell(-118, 6, 46, 58), '#e9d9a8', { lw: 9, shW: 18 }); shape(c, rr(-126, -20, 206, 40, 20), '#f2c84b', { lw: 9, shW: 16 }); } for (const [f, b] of [[INK, 11], ['#ff5d73', 5]]) for (const e of [-1, 1]) { line(c, [[e * 13, -22], [e * 19 + x * .2, y * .35], [x, y + 6]], b, f); line(c, [[e * 13, -22], [0, -24]], b, f); } c.translate(x, y); c.rotate(w * 1.15); }
     glocke(c, o); c.restore(); });
-  // Nagelschere. Ursprung = Gelenk, Spitze nach rechts. auf 0..1. Zeichenmass rund 300 Einheiten lang, sonst 9 cm
-  P.reg('e4d_schere', (c, o) => { c.save(); if (!o.gross) c.scale(.13, .13); const a = (o.auf === undefined ? .6 : o.auf) * 19 * G + .02; for (const e of [-1, 1]) { c.save(); c.rotate(e * a); const y = -e; shape(c, smooth([[-26, y * -13], [60, y * -15], [134, y * -2 - 6], [140, y * -1 - 5], [70, y * 7], [-20, y * 12]]), '#dfe6f2', { lw: 8, shW: 12 }); for (const [f, b] of [[INK, 38], ['#ff7a5c', 22]]) { line(c, [[-14, 0], [-70, y * 8], [-104, y * 24]], b, f); c.beginPath(); c.ellipse(-138, y * 40, 40, 32, y * .25, 0, 7); c.strokeStyle = col(f); c.lineWidth = b; c.stroke(); } c.restore(); } shape(c, ell(0, 0, 12), '#ffd23e', { lw: 7, sh: false }); c.restore(); });
-  // Zerbrochene Gluehbirne am Boden. Ursprung = Boden, Mitte. Wenige runde Scherben
-  P.reg('e4d_birne_kaputt', (c, o) => { const gl = '#dff0ff'; c.save(); c.scale(o.g || .5, o.g || .5);
-    for (const [x, y, r, a] of [[-104, -10, 26, .3], [66, -8, 20, -.4], [128, -16, 27, .2], [20, 12, 15, 0]]) { c.save(); c.translate(x, y); c.rotate(a); shape(c, smooth([[-r, r * .25], [-r * .55, -r * .5], [r * .3, -r * .62], [r, 0], [r * .4, r * .45]]), gl, { lw: 6, shW: 9 }); line(c, [[-r * .3, -r * .2], [r * .25, -r * .28]], 4, W); c.restore(); }
-    c.save(); c.translate(-26, -36); c.rotate(-.34); shape(c, k => { k.moveTo(-6, -28); k.quadraticCurveTo(34, -58, 66, -50); k.quadraticCurveTo(58, -32, 76, -22); k.quadraticCurveTo(62, -8, 80, 6); k.quadraticCurveTo(64, 16, 70, 36); k.quadraticCurveTo(36, 48, -6, 26); k.closePath(); }, gl, { lw: 7, shW: 16 }); line(c, [[0, -10], [34, -16], [46, -8]], 5, '#8a7a5a'); line(c, [[0, 10], [30, 14], [44, 2]], 5, '#8a7a5a');
-    shape(c, rr(-74, -30, 72, 58, 9), '#c9ced9', { lw: 8, shW: 16 }); for (const x of [-56, -38, -20]) line(c, [[x, -28], [x - 5, 26]], 6, '#8b90a8'); shape(c, rr(-90, -15, 20, 28, 6), '#4a4766', { lw: 7, sh: false }); c.restore(); c.restore(); });
   // Handy. Ursprung = Mitte. ansicht 'hinten' | 'vorn'; brummt 0..1; Text auf dem Schirm: zeit, name, text
   P.reg('e4d_handy', (c, o, t) => { const b = o.brummt || 0, f = o.farbe || '#ff7a5c', w = 96, h = 196; c.save(); if (!o.gross) c.scale(.31, .31); c.save(); c.translate(Math.sin(t * 74) * 4 * b, 0); c.rotate(Math.sin(t * 61) * .025 * b); if (o.ansicht === 'vorn') { shape(c, rr(-w - 4, -h, 2 * w + 8, 2 * h, 30), '#2f3550', { lw: 10, shW: 16 }); const an = o.an === undefined ? 1 : o.an; shape(c, rr(-w + 8, -h + 14, 2 * w - 16, 2 * h - 28, 20), an ? '#6fb4ff' : '#1d2036', { lw: 0, shW: 26 }); if (an) { schrift(c, o.zeit || '19:42', 0, -h + 74, 54, W); shape(c, rr(-w + 14, -46, 2 * w - 28, 104, 18), W, { lw: 6, sh: false }); shape(c, ell(-58, -16, 17), '#ffb13d', { lw: 5, sh: false }); schrift(c, o.name || 'Jule', -32, -16, 32, INK, 'left'); schrift(c, o.text || 'Kommst du?', 0, 30, 27, '#5a5a7a', 'center', 'Baloo'); } line(c, [[-20, -h + 26], [20, -h + 26]], 9, '#1d2036'); }
       else { shape(c, rr(-w - 4, -h, 2 * w + 8, 2 * h, 30), f, { lw: 10, shW: 30 }); shape(c, rr(-w + 14, -h + 20, 76, 92, 22), shade(f, -.22), { lw: 7, shW: 12 }); for (const y of [-h + 46, -h + 84]) shape(c, ell(-w + 44, y, 15), '#26304e', { lw: 6, sh: false }); shape(c, ell(-w + 73, -h + 65, 7), '#fff3c0', { lw: 4, sh: false }); shape(c, k => { for (let i = 0; i < 10; i++) { const r = i % 2 ? 22 : 48, a = -Math.PI / 2 + i * .6283; k[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, 56 + Math.sin(a) * r); } k.closePath(); }, '#ffd23e', { lw: 8, shW: 12 }); } c.restore();
     if (b) for (const e of [-1, 1]) for (let i = 0; i < 2; i++) { const x = e * (w + 34 + i * 30), u = (t * 5) % 1 < .5 ? 0 : 6, z = 62 - i * 14, p = [[x, -z], [x + e * 14, -z / 3], [x - e * 6, z / 3], [x + e * 8, z]].map(q => [q[0] + e * u, q[1]]); c.globalAlpha = cl(b); line(c, p, 17); line(c, p, 8, W); c.globalAlpha = 1; } c.restore(); });
-  // Kuchenteller. Ursprung = Unterkante Teller, Mitte. nr 0..6, gabel, leer, rand (Farbe)
-  const stueck = (c, nr) => { const keil = (h, f, ob) => { shape(c, poly([[-78, 0], [-78, -h], [70, -h], [70, 0]]), f, { lw: 8, shW: 18 }); shape(c, poly([[-78, -h], [-30, -h - 34], [92, -h - 16], [70, -h]]), ob, { lw: 8, shW: 12 }); shape(c, poly([[70, 0], [70, -h], [92, -h - 16], [92, -14]]), shade(f, -.16), { lw: 8, sh: false }); }, band = (y, h, f) => { c.fillStyle = col(f); c.fillRect(-74, y, 140, h); };
-    switch (((nr % 7) + 7) % 7) {
-      case 0: keil(58, '#f3d08a', '#e9b765'); for (let i = 0; i < 15; i++) { const x = -56 + (i * 37) % 128, y = -66 - ((i * 23) % 26); shape(c, ell(x, y, 12 + i % 3 * 2, 10), i % 2 ? '#f6d79a' : '#e6b161', { lw: 5, sh: false }); } break;                         // Streusel
-      case 1: keil(74, '#ffe2b0', '#fff6ea'); band(-42, 12, '#ff6f86'); band(-66, 7, '#fff6ea'); for (const x of [-34, 12, 54]) { shape(c, smooth([[x, -74], [x - 20, -96], [x - 11, -116], [x + 11, -116], [x + 20, -96]]), '#f0384f', { lw: 6, shW: 10 }); line(c, [[x - 8, -116], [x, -108], [x + 8, -117]], 7, '#3f9a4a'); } break; // Erdbeer
-      case 2: keil(78, '#6b3b26', '#4a2618'); band(-34, 9, '#f6d9b0'); band(-60, 9, '#f6d9b0'); shape(c, smooth([[-30, -100], [-6, -124], [20, -112], [34, -96], [4, -90]]), W, { lw: 6, shW: 10 }); shape(c, ell(4, -124, 13), '#d8243c', { lw: 6, shW: 8 }); break;                       // Schoko mit Kirsche
-      case 3: { const f = k => { k.moveTo(-84, 0); k.quadraticCurveTo(-92, -98, -8, -104); k.quadraticCurveTo(84, -98, 80, 0); k.closePath(); }; shape(c, f, '#e8b264', { lw: 8, shW: 18 }); c.save(); c.beginPath(); f(c); c.clip(); line(c, [[-60, -20], [-10, -80], [10, -30]], 24, '#7a4426'); line(c, [[6, -34], [40, -74], [64, -20]], 20, '#7a4426'); c.restore(); c.beginPath(); f(c); c.strokeStyle = col(INK); c.lineWidth = 8; c.stroke(); break; } // Marmor
-      case 4: keil(62, '#ffe9a6', '#ffdc7c'); band(-13, 10, '#c98a4a'); for (const [x, y] of [[-20, -76], [30, -72]]) shape(c, ell(x, y, 15, 7), '#e9a94e', { lw: 0, sh: false }); break;                                             // Kaesekuchen
-      case 5: keil(66, '#f2c67c', '#fff0a8'); band(-40, 8, '#ffe14d'); shape(c, ell(14, -88, 27, 15), '#ffe14d', { lw: 6, shW: 8 }); for (const a of [0, 1, 2]) line(c, [[14, -88], [14 + Math.cos(a * 1.05) * 19, -88 + Math.sin(a * 1.05) * 9]], 4, W); break;                         // Zitrone
-      default: keil(66, '#f1c98e', '#d98f3f'); band(-46, 22, '#fff1c2'); for (let i = 0; i < 9; i++) { c.save(); c.translate(-44 + (i * 31) % 118, -74 - (i * 17) % 20); c.rotate(i); shape(c, ell(0, 0, 12, 6), '#ffe6b8', { lw: 4.5, sh: false }); c.restore(); }                        // Bienenstich
-    } };
-  P.reg('e4d_teller', (c, o) => { c.save(); c.scale(.62, .62); shape(c, ell(0, -16, 158, 34), W, { lw: 9, shW: 18 }); c.beginPath(); c.ellipse(0, -17, 140, 27, 0, 0, 7); c.strokeStyle = col(o.rand || '#5aa9e6'); c.lineWidth = 6; c.stroke(); shape(c, ell(0, -20, 112, 20), '#e6ecfa', { lw: 5, sh: false }); if (!o.leer) { c.save(); c.translate(-8, -22); stueck(c, o.nr || 0); c.restore(); } if (o.gabel) { const g = [[104, -26], [150, -34], [206, -46]]; line(c, g, 17); line(c, g, 8, '#dfe6f2'); } c.restore(); });
-  // Putzplan. Ursprung = Blattmitte; Zeichenmass 560 x 700, ohne gross 42 cm breit. hell: 'Donnerstag' (Zeile leuchtet), hellK 0..1
-  const TAGE = [['Montag', 'Kalle'], ['Dienstag', 'Marquardt'], ['Mittwoch', ''], ['Donnerstag', 'Petersen'], ['Freitag', ''], ['Samstag', ''], ['Sonntag', '']];
-  P.reg('e4d_plan', (c, o) => { c.save(); if (!o.gross) c.scale(.3, .3); shape(c, poly([[-282, -346], [278, -352], [284, 344], [-276, 352]]), '#fffbe8', { lw: 11, shW: 26 }); schrift(c, 'PUTZPLAN', 0, -284, 96, '#2f5aa8'); line(c, [[-190, -228], [0, -220], [194, -230]], 10, '#ff7a5c');
-    TAGE.forEach(([a, b], i) => { const y = -168 + i * 62, h = o.hell && o.hell.toLowerCase() === a.toLowerCase() ? cl(o.hellK === undefined ? 1 : o.hellK) : 0; if (h) { c.globalAlpha = h; shape(c, rr(-262, y - 31, 524, 60, 14), '#ffe14d', { lw: 7, sh: false }); c.globalAlpha = 1; } schrift(c, a, -244, y + 3, 46, INK, 'left'); if (b) schrift(c, b, 14, y + 3, 50, h ? '#c4253c' : '#d0455a', 'left'); else { const n = [0, 0, 1, 0, 2, 3, 4][i], p = []; for (let j = 0; j < 9; j++) p.push([20 + j * (19 + n), y + 3 + ((j * 7 + n * 5) % 3 - 1) * 9]); c.beginPath(); smooth(p, false)(c); c.strokeStyle = col('#8f93b5'); c.lineWidth = 7; c.lineCap = 'round'; c.stroke(); } });
-    schrift(c, '22 – 6 Uhr', 0, 298, 74, '#2f5aa8'); shape(c, ell(0, -338, 17), '#e8453c', { lw: 7, shW: 8 }); c.restore(); });
   // Fuesse nah. ansicht 'oben' (Blick an sich hinunter, Zehen zeigen nach oben) | 'vorn' (Zehen zur Kamera). Ursprung = zwischen den Fuessen
   P.reg('e4d_fuesse', (c, o) => { const f = o.sauber ? '#e9b48a' : '#564752', zf = o.sauber ? '#f0bf98' : '#443744', na = o.sauber ? '#ffe3cf' : '#b99a94', ho = o.hose || '#8fb7e8', wk = o.wackel || 0; c.save(); c.scale(o.g || .5, o.g || .5);
     for (const d of [-1, 1]) { c.save(); if (o.ansicht === 'vorn') { c.translate(d * 88, 0); c.scale(d, 1); shape(c, smooth([[-46, -54], [-40, -128], [40, -128], [54, -54], [66, -14], [40, 0], [-44, 0], [-62, -14]]), f, { lw: 11, shW: 24 }); for (let i = 0; i < 5; i++) { const x = -40 + [0, 31, 56, 78, 96][i], r = [25, 18, 16.5, 15, 13][i], y = -14 - (i === 0 ? wk * 12 : 0); shape(c, ell(x, y, r, r * 1.02), zf, { lw: 9, shW: 8 }); shape(c, rr(x - r * .5, y - r * .72, r, r * .72, r * .3), na, { lw: 0, sh: false }); } shape(c, rr(-62, -250, 124, 136, 26), ho, { lw: 11, shW: 26 }); shape(c, rr(-68, -142, 136, 36, 14), shade(ho, .3), { lw: 9, shW: 10 }); }
@@ -232,9 +210,9 @@ function requisiten() {
       for (const [x, y, s, d] of [[-34, 118, 1.15, -1], [52, 44, .85, 1], [-10, -14, .62, -1], [44, -56, .44, 1]]) { c.save(); c.translate(x, y); c.rotate(.14); c.scale(s * d, s * .82); const f = '#8ea9e6', q = { sh: false, ink: '#5f7ac8' }; shape(c, smooth([[-20, 60], [-28, 10], [-34, -36], [0, -54], [34, -34], [26, 14], [22, 60], [0, 74]]), f, { lw: 6, ...q }); for (let i = 0; i < 5; i++) shape(c, ell(-28 + [0, 19, 34, 47, 58][i], -72 + [0, 1, 6, 15, 28][i], [12, 9, 8, 7.5, 7][i]), f, { lw: 5, ...q }); c.restore(); } },
     brillen(c) { grund(c, '#bfe3f5'); c.fillStyle = col('#cdb9a6'); c.fillRect(-220, 130, 440, 100); const L = [['#f0c39c', '#3a2a20', 0], ['#e2a67f', '#b9bdd0', 1], ['#f3cdb4', '#c9702b', 0], ['#c98f66', '#2f2350', 2], ['#eebd95', '#c9b6e6', 1]];
       const kopf = ([h, ha, fr], x, y, s, falsch) => { c.save(); c.translate(x, y); c.scale(s, s); shape(c, ell(0, 0, 52), h, { lw: 9, shW: 20 }); if (fr === 1) for (const [a, b] of [[-38, -30], [-14, -48], [14, -48], [38, -30]]) shape(c, ell(a, b, 22), ha, { lw: 7, sh: false }); else shape(c, k => { k.arc(0, -4, 55, Math.PI, 0); k.quadraticCurveTo(20, -26, fr ? -30 : 0, -24); k.quadraticCurveTo(-40, -22, -55, -4); k.closePath(); }, ha, { lw: 8, shW: 12 }); for (const e of [-1, 1]) shape(c, rr(e * 23 - 21, -17, 42, 29, 11), '#1d1838', { lw: 6, sh: false }); line(c, [[-6, -8], [6, -8]], 8); for (const e of [-1, 1]) line(c, [[e * 23 - 10, -9], [e * 23 + 2, -11]], 5, 'rgba(255,255,255,.75)');
-        c.translate(0, 74); if (falsch) c.rotate(Math.PI); shape(c, poly([[-66, -46], [0, -40], [66, -46], [66, 50], [0, 56], [-66, 50]]), '#fffdf2', { lw: 9, shW: 12 }); line(c, [[0, -40], [0, 56]], 6); schrift(c, 'NEWS', -33, -24, 21); for (const [a, b] of [[-54, -10], [12, 54]]) for (const v of [-4, 12, 28]) line(c, [[a, v], [b, v]], 5, '#8f93b5'); shape(c, rr(14, -32, 38, 24, 4), '#9fc6e8', { lw: 4, sh: false }); for (const e of [-1, 1]) shape(c, ell(e * 64, 6, 13, 16), h, { lw: 7, sh: false }); c.restore(); };
+        c.translate(0, 74); if (falsch) c.rotate(Math.PI); shape(c, poly([[-66, -46], [0, -40], [66, -46], [66, 50], [0, 56], [-66, 50]]), '#fffdf2', { lw: 9, shW: 12 }); line(c, [[0, -40], [0, 56]], 6); schrift(c, 'BOTE', -33, -24, 21); for (const [a, b] of [[-54, -10], [12, 54]]) for (const v of [-4, 12, 28]) line(c, [[a, v], [b, v]], 5, '#8f93b5'); shape(c, rr(14, -32, 38, 24, 4), '#9fc6e8', { lw: 4, sh: false }); for (const e of [-1, 1]) shape(c, ell(e * 64, 6, 13, 16), h, { lw: 7, sh: false }); c.restore(); };
       kopf(L[3], -78, -78, .8); kopf(L[4], 78, -78, .8); kopf(L[0], -134, 18, .98); kopf(L[1], 134, 18, .98); kopf(L[2], 0, 26, 1.08, 1); },
-    plan(c) { grund(c, '#8fc7a0'); for (let x = -210; x < 230; x += 84) shape(c, k => { k.moveTo(x, 230); k.lineTo(x, -150); k.lineTo(x + 34, -186); k.lineTo(x + 68, -150); k.lineTo(x + 68, 230); k.closePath(); }, W, { lw: 9, shW: 14 }); c.save(); c.rotate(-.05); c.translate(0, -4); c.scale(.44, .44); P.draw(c, 'e4d_plan', { gross: 1 }, 0); c.restore(); },
+    plan(c) { grund(c, '#8fc7a0'); for (let x = -210; x < 230; x += 84) shape(c, k => { k.moveTo(x, 230); k.lineTo(x, -150); k.lineTo(x + 34, -186); k.lineTo(x + 68, -150); k.lineTo(x + 68, 230); k.closePath(); }, W, { lw: 9, shW: 14 }); c.save(); c.rotate(-.05); c.translate(0, 2); c.scale(1.02, 1.02); P.draw(c, 'plan', {}, 0); c.restore(); },
   };
   P.reg('e4d_denkbild', (c, o) => { const f = bilder[o.bild || 'gras']; if (!f) throw new Error('e4d_denkbild: ' + o.bild); c.save(); if (!o.gross) c.scale(.5, .5); c.save(); c.beginPath(); c.arc(0, 0, 200, 0, 7); c.clip(); f(c); c.restore(); for (const [b, q] of [[34, INK], [18, W]]) { c.beginPath(); c.arc(0, 0, 203, 0, 7); c.strokeStyle = col(q); c.lineWidth = b; c.stroke(); } c.restore(); });
 }

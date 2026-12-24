@@ -19,6 +19,7 @@ _tausch('paving(-7, 7, -5.2, -2.21', 'paving(-16, 10, -5.2, -2.21')
 _tausch('paving(-13, 13, 3.01', 'paving(-17, 13, 3.01')
 _tausch('NAH += made(hedge, -6.7, 5.2, -3.5, 5.2, .95, .6', 'NAH += made(hedge, -6.7, 5.25, -3.45, 5.25, 1.5, .62')     # die Hecke, in die Papa guckt
 _tausch('NAH += made(hedge, -12.5, 5.2, -8.4, 5.2, .95', 'NAH += made(hedge, -12.5, 5.2, -8.4, 5.2, 1.15')
+_tausch('#c3c1c4', '#827f84')                              # Bordstein dunkler wie in Folge 4, damit die Linie auffaellt
 _tausch('range(900)', 'range(1500)')
 _tausch('random.uniform(-5.5, 5), random.uniform(-1.85, 2.7)', 'random.uniform(-13, 5), random.uniform(-1.85, 2.7)')
 exec(compile(_q[:_q.index('# ---------- Strassenmoebel')], 'strasse.py', 'exec'), globals())
@@ -54,7 +55,7 @@ with neu() as G:
     for s in (-1, 1):
         box(s * 26, -3.7, .05, 28 if s < 0 else 32, 3.0, .09, mat('#dcc3a0', .9, noise=.1, noise_scale=3), .02)
         box(s * 27.5, 3.86, .05, 22, 1.7, .09, mat('#dcc3a0', .9, noise=.1, noise_scale=3), .02)
-        box(s * 26, -2.13, -.05, 20, .16, .19, '#c3c1c4', .02); box(s * 26, 2.93, -.05, 20, .16, .19, '#c3c1c4', .02)
+        box(s * 26, -2.13, -.05, 20, .16, .19, '#827f84', .02); box(s * 26, 2.93, -.05, 20, .16, .19, '#827f84', .02)
     for i in list(range(-24, -14)) + list(range(15, 25)):
         box(i * 1.9 - .5, .4, 0, 1.0, .11, .006, mat('#f3f0e2', .9, noise=.15, noise_scale=15), 0)
     lawn(-17, -8.4, 13, -5.3, 60)
@@ -69,7 +70,7 @@ with neu() as G:
                     box(xx, -.22, f * h / 2 + h / 2 * .32 - .3, .95, .2, .18, mat('#b5653a', wood=True), .03)
                     geranien(xx - .42, xx + .42, -.22, f * h / 2 + h / 2 * .32 - .1, 6, ('#ff7fa0', '#ffd23e', '#ffffff'))
     FASS = []
-    for x, w, a in ((-9.6, 6.4, ('#bfe0a0', '#c65a3a', '#fff0d8')), (-.6, 6.6, ('#ffd9a0', '#b5533a', '#3f9f98')), (8.8, 6.2, ('#f7b0a0', '#a9483a', '#fff0d8')), (18.5, 6.4, ('#a8d4ea', '#cf5638', '#fff0d8')), (-19, 6.6, ('#ffe09a', '#a9483a', '#3f7fd1')), (-28, 6.6, ('#f7b0a0', '#cf5638', '#fff0d8'))):
+    for x, w, a in ((-9.6, 6.4, ('#bfe0a0', '#c65a3a', '#fff0d8')), (-.6, 6.6, ('#eef2ee', '#c2503c', '#3f6f9a')), (8.8, 6.2, ('#f7b0a0', '#a9483a', '#fff0d8')), (18.5, 6.4, ('#a8d4ea', '#cf5638', '#fff0d8')), (-19, 6.6, ('#ffe09a', '#a9483a', '#3f7fd1')), (-28, 6.6, ('#f7b0a0', '#cf5638', '#fff0d8'))):
         FASS += gruppe(lambda: _haus(w, *a), x, -12.6, 0, 180)
     nachbar(20.2, 6.6, '#f7c48c', '#a9483a', '#3f7fd1'); nachbar(-26.5, 6.6, '#9fd2c0', '#d1573a', '#fff0d8')
     L, W = [], []
@@ -101,7 +102,7 @@ o.light_linking.receiver_collection = co
 for yk in (-2.13, 2.93):
     x = -30.0
     while x < 30:                                         # von Hand gemalt: kleine Stuecke, leicht wackelig, durchgehend
-        box(x + .5, yk + .008 * math.sin(x * 1.7), .132, 1.03, .075 + .008 * math.sin(x * 2.9), .0135, mat('#ffffff', .8, emit=.12), .003, .5 * math.sin(x * 2.3), seg=1)
+        box(x + .5, yk + .008 * math.sin(x * 1.7), .132, 1.03, .096 + .008 * math.sin(x * 2.9), .0135, mat('#ffffff', .8, emit=.12), .003, .5 * math.sin(x * 2.3), seg=1)
         x += 1
 
 
@@ -109,17 +110,7 @@ for yk in (-2.13, 2.93):
 LAMP = []
 
 
-def pulli(x, y, z0, z1, cols, r=.17):
-    """Dicke Schaumstoffringe, Buendchen, zwei leere Aermel, Knoepfe."""
-    n = round((z1 - z0) / .15)
-    h = (z1 - z0) / n
-    for i in range(n):
-        cyl(x, y, z0 + i * h, r + .006 * (i % 2), h + .012, mat(cols[i % len(cols)], .95, noise=.1, noise_scale=22, bump=.35), bevel=.035)
-    for z in (z0 - .05, z1 - .01):
-        cyl(x, y, z, r * .82, .08, mat(cols[-1], .95, bump=.3, noise=.1, noise_scale=30), bevel=.025)
-
-
-def laterne(x, y, cols, h=4.3):
+def laterne(x, y, h=4.3):
     b = .14
     dk = mat('#2f3550', .5)
     cyl(x, y, b, .06, h, dk); cyl(x, y, b, .15, .22, dk, r2=.09, bevel=.01)
@@ -129,17 +120,14 @@ def laterne(x, y, cols, h=4.3):
         a = math.radians(45 + 90 * i)
         tube([(x + math.cos(a) * .135, y + math.sin(a) * .135, b + h), (x + math.cos(a) * .195, y + math.sin(a) * .195, b + h + .34)], .012, dk)
     cyl(x, y, b + h + .34, .25, .16, dk, r2=.05, bevel=.01); ball(x, y, b + h + .53, .045, dk, sub=3)
-    pulli(x, y, b + .32, b + 2.12, cols)
+    schaum(x, y)                                         # derselbe gruene Schaumstoff mit Klebeband wie in strasse.py/petersen.py
     LAMP.append((x, y, b + h - .1))
 
 
-PL = [('#ff5a5f', '#fff3dc'), ('#3fb6e8', '#ffc930'), ('#5cc76a', '#ff8fbf'), ('#ff9340', '#7a63d0'), ('#ffc930', '#ff5a5f', '#3fb6e8'), ('#ff8fbf', '#fff3dc')]
 NORD = [(-16.4, 3.4), (-10.4, 3.4), (-4.55, 3.4), (2.9, 3.4), (9.0, 3.4), (15.5, 3.4)]
 SUED = [(-13.6, -2.62), (-7.3, -2.62), (3.4, -2.62), (9.6, -2.62), (16.5, -2.62)]
-for i, p in enumerate(NORD):
-    laterne(*p, PL[(i + 4) % 6])
-for i, p in enumerate(SUED):
-    laterne(*p, PL[(i + 1) % 6])
+for p in NORD + SUED:
+    laterne(*p)
 
 
 # ---------- Wimpelketten ----------

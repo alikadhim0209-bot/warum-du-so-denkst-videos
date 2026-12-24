@@ -339,7 +339,7 @@ def schiffslaterne(x, y, z, an=False, wand=4.0):
     if an:
         for o in K + U:                                           # Schein faellt ungehindert auf Podest und Treppe
             o.visible_shadow = False
-        point(x, y - .02, z - .02, 210, '#ffb14e', .12)
+        point(x, y - .02, z - .02, 210, '#ffa544', .12)
 
 
 def klinke_ort(tuer='zu'):

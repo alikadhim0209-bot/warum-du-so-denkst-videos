@@ -1,5 +1,5 @@
 """Bad im Haus von DUs Familie, abends, warmes Licht (Folge 4, Kapitel 14 "schere"). Ansicht a = Totale.
-Raum: x -2.1..1.5, y -2.9..0, z 0..2.5. Spiegelwand = y 0. Tuer in der rechten Wand (x 1.5, y -2.1..-1.05), dahinter der Flur (x 1.62..3.4).
+Raum: x -2.1..1.5, y -2.9..0, z 0..2.5. Spiegelwand = y 0. Tuer in der rechten Wand (x 1.5, y -2.1..-1.05), dahinter der Flur (x 1.62..4.2).
 
 SPIEGEL: Die Spiegelebene ist genau y = 0. Der Spiegel (x -.6..1.35, z .9..1.95) ist ein LOCH in der Wand; dahinter (y > 0) steht der
 ganze Raum samt Lampen und Flur noch einmal, an y = 0 gespiegelt (spiegeln() ganz unten, geschieht von selbst mit allem, was im Raum steht).
@@ -79,9 +79,9 @@ LX, RW, YV, H = -2.1, 1.5, -2.9, 2.5             # linke und rechte Wand, Vorder
 MXR = (LX + RW) / 2
 SX0, SX1, SZ0, SZ1 = -.6, 1.35, .9, 1.95      # Spiegel
 TY0, TY1, TZ = -2.1, -1.05, 2.06               # Tuer
-FX1 = 3.4                                       # Flur bis hier
+FX1 = 4.2                                       # Flur bis hier
 WX, WW, WZ, WH = .38, .66, 1.42, .72            # Fenster (Vorderwand)
-WAND = mat('#eaa765', .9, noise=.06, noise_scale=1.6)
+WAND = mat('#e8c693', .9, noise=.06, noise_scale=1.6)
 CR = mat('#f8ead0', .5)
 BRASS = mat('#e2ab3c', .28, .75)
 HOLZ, HOLZ2 = mat('#b06a35', .5, wood=True), mat('#8f4f26', .5, wood=True)
@@ -98,7 +98,7 @@ still(box(LX - .06, YV / 2, 0, .12, -YV + .24, H, WAND, 0))                     
 for a, b, z0, z1 in ((LX, WX - WW / 2, 0, H), (WX + WW / 2, RW, 0, H), (WX - WW / 2, WX + WW / 2, 0, WZ), (WX - WW / 2, WX + WW / 2, WZ + WH, H)):
     still(box((a + b) / 2, YV - .06, z0, b - a, .12, z1 - z0, WAND, 0))
 # Tuerwand (innen Bad, aussen Flur)
-FW = mat('#d98a4e', .9, noise=.06, noise_scale=1.6)
+FW = mat('#dba468', .9, noise=.06, noise_scale=1.6)
 for x, d, m in ((RW + .03, .06, WAND), (RW + .09, .06, FW)):
     box(x, (YV + TY0) / 2, 0, d, TY0 - YV, H, m, 0)
     box(x, TY1 / 2, 0, d, -TY1, H, m, 0)
@@ -134,7 +134,7 @@ for side in 'hvlr':
         z = (j + .5) * T
         for i in range(n):
             u = (LX if side in 'hv' else YV + .025) + (i + .5) * T
-            if side == 'h' and SX0 < u < SX1 and z > SZ0 or side == 'r' and TY0 - .16 < u < TY1 + .16:
+            if side == 'h' and SX0 < u < SX1 and z > SZ0 or side == 'r' and TY0 - .08 < u < TY1 + .08:
                 continue
             fliese(side, u, z, (i * 3 + j * 7) % 23 == 0)
 # Fugenflaeche und Abschlussleiste
@@ -143,7 +143,7 @@ box((LX + SX0) / 2, -.032, 0, SX0 - LX, .005, TH, FUGE, 0); box((RW + SX1) / 2, 
 still(box(MXR, YV + .002, 0, (RW - LX), .005, TH, FUGE, 0)); still(box(LX + .002, YV / 2, 0, .005, -YV, TH, FUGE, 0))
 box((LX + SX0) / 2 - .02, -.045, TH, SX0 - LX - .04, .03, .045, LEI, .01); box((RW + SX1) / 2 + .02, -.045, TH, RW - SX1 - .04, .03, .045, LEI, .01)
 box(MXR, YV + .015, TH, (RW - LX), .03, .045, LEI, .01); box(LX + .015, YV / 2, TH, .03, -YV, .045, LEI, .01)
-for a, b in ((YV, TY0 - .09), (TY1 + .09, 0)):
+for a, b in ((YV, TY0 - .04), (TY1 + .04, 0)):
     box(RW - .002, (a + b) / 2, 0, .005, b - a, TH, FUGE, 0)
     box(RW - .015, (a + b) / 2, TH, .03, b - a, .045, LEI, .01)
 
@@ -175,7 +175,7 @@ still(ball(1.02, YV - 1.6, 2.02, .012, mat('#fff3cf', 1, emit=4), sub=2)); still
 for sx in (-1, 1):
     box(WX + sx * (WW / 2 - .02), YV + .005, WZ - .03, .07, .11, WH + .06, CR, .014)
 for z in (WZ - .04, WZ + WH - .03):
-    box(WX, YV + .005, z, WW + .04, .11, .07, CR, .014)
+    box(WX, YV + .005, z, WW + .044, .118, .07, CR, .014)
 box(WX, YV - .02, WZ, .035, .04, WH, CR, .008)
 box(WX, YV + .07, WZ - .075, WW + .16, .2, .04, CR, .012)
 # halbe Scheibengardine und kleiner Farn auf der Bank
@@ -254,12 +254,12 @@ for x in (SX0 - RA / 2 + .012, SX1 + RA / 2 - .012):
     box(x, -.042, SZ0 - RA + .012, RA, .03, SZ1 - SZ0 + 2 * RA - .024, HOLZ, .01)
 for z in (SZ0 - RA + .012, SZ1 - .012):
     box((SX0 + SX1) / 2, -.043, z, SX1 - SX0 + 2 * RA - .024, .032, RA, HOLZ, .01)
-FAS = mat('#d3efe6', .3, emit=.25)
+FAS = mat('#c3ddd0', .4, emit=.08)
 for x in (SX0 + .008, SX1 - .008):
     box(x, -.004, SZ0, .008, .008, SZ1 - SZ0, FAS, 0)
 for z in (SZ0 + .004, SZ1 - .012):
     box((SX0 + SX1) / 2, -.004, z, SX1 - SX0, .008, .008, FAS, 0)
-for d, b in ((.1, .022), (.155, .01)):           # zwei kurze Glanzstriche links oben, rechts unten
+for d, b in ((.075, .014), (.108, .006)):           # zwei kurze Glanzstriche links oben, rechts unten
     prism([(0, -d), (0, -d - b), (d + b, 0), (d, 0)], .004, FAS, (SX0 + .012, -.004, SZ1 - .012))
     prism([(0, d), (0, d + b), (-d - b, 0), (-d, 0)], .004, FAS, (SX1 - .012, -.004, SZ0 + .012))
 # Kugellampen ueber dem Spiegel
@@ -374,17 +374,17 @@ for x, y, a, s in ((-.5, -.92, -62, 1), (-.32, -.8, -70, -1), (-.1, -.95, -66, 1
 for x in (RW - .012, RW + .132):
     for y in (TY0 - .035, TY1 + .035):
         box(x, y, 0, .03, .09, TZ + .08, CR, .01)
-    box(x, (TY0 + TY1) / 2, TZ - .005, .03, TY1 - TY0 + .16, .09, CR, .01)
+    box(x, (TY0 + TY1) / 2, TZ - .005, .038, TY1 - TY0 + .172, .092, CR, .01)
 for y in (TY0 - .004, TY1 + .004):
     box(RW + .06, y, 0, .13, .025, TZ, CR, .004)
 box(RW + .06, (TY0 + TY1) / 2, TZ - .02, .13, TY1 - TY0, .025, CR, .004)
 
 
 def blatt():
-    box(.44, 0, .01, .86, .04, TZ - .03, mat('#2f8f8f', .5), .008)
+    box(.44, 0, .01, .86, .04, TZ - .03, mat('#3fa8a2', .5), .008)
     for z, h in ((.16, .72), (1.02, .86)):
         for s in (-1, 1):
-            box(.44, s * .021, z, .6, .008, h, mat('#3aa3a0', .5), .01)
+            box(.44, s * .021, z, .6, .008, h, mat('#55b8ae', .5), .01)
     for s in (-1, 1):
         cyl(.79, s * .02, .98, .012, .05, BRASS, rot=(90, 0, 0)); box(.75, s * .055, .985, .11, .016, .018, BRASS, .007)
     box(.44, .03, 1.56, .2, .012, .11, CR, .01)
@@ -394,9 +394,9 @@ group(blatt, RW + .16, TY1 + .03, 0, 82)
 text('BAD', RW + .235, TY1 + .47, 1.615, .09, '#d9553f', rot=(90, 0, 82))
 
 # ---------- Flur ----------
-for i in range(9):
+for i in range(13):
     box(RW + .12 + .1 + i * .2, -2.32, -.1, .195, 4.6, .1, mat(random.choice(('#a9653a', '#9c5c34', '#b06d40')), .6, wood=True), .003)
-box(RW + 1.0, -2.32, -.16, 1.9, 4.6, .06, '#4a2c1a', 0)
+box(RW + 1.4, -2.32, -.16, 2.7, 4.6, .06, '#4a2c1a', 0)
 FT = mat('#e9b65a', .92, noise=.05, noise_scale=1.5)
 still(box(FX1 + .06, -2.32, 0, .12, 4.64, H, FT, 0))
 still(box((RW + .12 + FX1) / 2, -4.66, 0, FX1 - RW, .1, H, FT, 0))
@@ -430,7 +430,7 @@ box(FX1 - .16, -3.75, 0, .3, .9, .3, HOLZ, .012)
 for y, c in ((-3.98, '#7a2f5a'), (-3.75, '#4a2f22'), (-3.5, '#ff7a3d')):
     for d in (-.05, .05):
         ball(FX1 - .17, y + d, .335, .045, mat(c, .6), (2.0, .8, .8), sub=3)
-rug(RW + 1.05, -1.9, .5, 1.15, c='#b5402f', c2='#f0c878')
+rug(RW + 1.4, -2.0, .62, 1.25, c='#b5402f', c2='#f0c878')
 
 # ---------- Licht ----------
 _world('#ffe2bd', '#ffe6c8', .34)
@@ -438,8 +438,8 @@ for i in (-1, 1):
     point(VX + i * .45, -.3, 2.05, 9, '#ffd39a', .1)
 area(-.05, -1.5, 2.44, 1.3, 26, '#ffe0b0')
 cyl(-.05, -1.5, 2.42, .19, .07, mat('#ffe9bd', 1, emit=1.3), r2=.22, bevel=.02)
-area(RW + 1.0, -2.2, 2.44, 1.0, 26, '#ffcf8c')
-cyl(RW + 1.0, -2.9, 2.3, .16, .2, mat('#ffd890', 1, emit=1.4), r2=.1)
+area(RW + 1.4, -2.0, 2.44, 1.1, 34, '#ffcf8c')
+cyl(RW + 1.4, -3.2, 2.3, .16, .2, mat('#ffd890', 1, emit=1.4), r2=.1)
 
 
 # ---------- Spiegelwelt ----------
@@ -468,7 +468,7 @@ for o in (kachel, bk):
 spiegeln()
 
 A = {'becken': (-.2, -.62, 0), 'becken_s': (-.2, .62, 0), 'spiegel': (VX, 0, 1.42), 'schale': (BX, BY, ZT + .12), 'ablage': (.6, -.35, ZT), 'mitte': (-.1, -1.5, 0),
-     'tuer': (1.45, -1.6, 0), 'tuer_s': (1.45, 1.6, 0), 'tuerinnen': (1.05, -1.55, 0), 'flur': (2.3, -1.8, 0), 'flur_s': (2.3, 1.8, 0),
+     'tuer': (1.45, -1.6, 0), 'tuer_s': (1.45, 1.6, 0), 'tuerinnen': (1.05, -1.55, 0), 'flur': (2.5, -1.9, 0), 'flur_s': (2.5, 1.9, 0), 'schwelle': (1.75, -2.12, 0),
      'wanne': (-1.0, -2.0, 0), 'fenster': (WX, -2.2, 0), 'handtuch': (1.0, -.8, 0), 'korb': (-1.15, -.6, 0)}
 camera((.1, -2.85, 1.5), (-.05, 0, 1.12), 22)
 render('e4d_bad', 'a', A)
