@@ -50,6 +50,7 @@ export class Kamera extends THREE.PerspectiveCamera {
   }
 }
 
+const LINIE = { line: 0.62, thick: 1.15, far: 130 };
 // szenen: [{ id, ab, look?, bau(R, plan) -> {scene, cam, zeige(t), look?} , rein?: {art, dauer} }]
 // rein.art: 'schnitt' (Vorgabe) | 'blende' | 'reiss' (Reissschwenk nach links) | 'reissrechts' | 'reisshoch'
 export function folge(R, plan, szenen) {
@@ -80,6 +81,7 @@ export function folge(R, plan, szenen) {
       }
       return [bild(s)];
     },
-    shot(s, t) { const a = hole(s); a.zeige(t); return a; },
+    // engine.look() behaelt Werte, die eine Szene nicht nennt; Linienwerte deshalb immer mitgeben, sonst faerbt die Szene davor ab
+    shot(s, t) { const a = hole(s); a.zeige(t); return Object.create(a, { look: { value: { ...LINIE, ...a.look } } }); },
   };
 }

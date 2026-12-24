@@ -28,7 +28,7 @@ import { makeCar } from './car.js';                       // oder Fahrzeug aus f
 |---|---|
 | `o.zeige(t, cam)` | je Bild, nach `cam.stelle` und nach allen Aenderungen. Ohne diesen Aufruf fehlen Gras, Regen, Spiegelung, Himmel |
 | `o.fokus = new V(x,0,z)` | Mitte des scharfen Schattenbereichs (sonst 11 m vor der Kamera). Setzen, wenn Schatten am Bildrand fehlen; `null` = automatisch |
-| `o.mische('morgen', u)` | Stimmung ueberblenden, u 0..1 (Himmel, Licht, Dunst, Regen). Je Bild mit fester Zielstimmung aufrufen |
+| `o.mische('morgen', u)` | Stimmung ueberblenden, u 0..1 (Himmel, Licht, Dunst, Regen; von Nacht zu Tag gehen auch Fenster und Lampen aus, siehe doc_welt.md). Je Bild mit fester Zielstimmung aufrufen |
 | `o.staerke = 0..1` | Regenmenge. `o.zeitlupe = 0.15` verlangsamt den Regen, `0` friert ihn ein |
 | `o.dach = (x, z, y) => true` | dort faellt kein Regen (Schirm, Wagendach, Vordach) |
 | `o.licht([x,y,z], {farbe, k:20, weite:14})` | Punktlicht; Helligkeit spaeter `l.intensity` |
@@ -108,7 +108,8 @@ Blicke: Kasse `[1.6,1.6,6.8],[-6.5,1.9,3.8],52` · Tor `[4.5,1.7,-10.4],[-.6,3.1
 Strasse laengs x, Spuren z -3.6/0/3.6, `bordstein` (0,0,3.9) Halteplatz, `gehsteig` (0,.16,8), Glasfront z=12.4, `tueren[4]`. Schild DEPARTURES auf der Dachkante und an der Schilderbruecke.
 Blicke: `[-15,1.8,.6],[3,3.6,8],55` · `[-7,1.6,-3.8],[.4,4.4,9],58` · Anfahrt `[-96,1.5,.4],[-68,4,1],50`.
 
-## 7 autohof(R, {wimpel:true, ketten, schild})
+## 7 autohof(R, {wimpel:true, masten, ketten, schild})
+`wimpel:false` laesst auch die weissen Masten weg; `masten:true` holt sie zurueck (noetig, wenn abends die Lichterketten haengen sollen, sonst enden sie vorn in der Luft).
 Die Vorstadt mit dem Haupthausrasen als Gebrauchtwagenhof (alle vorstadt-Punkte gelten). `plaetze[0..5] {p,r}` Stellplaetze, `schild` (Ding, ONE CAREFUL GRANDMA. ONLY DROVE TO CHURCH.) mit `.wiege(t,k)`, `wimpel`, `lichter` (abends an), `pavillon` (Ding, unsichtbar, Zelt mit Tisch bei `tisch` (-11.2,.05,12.2)).
 ```js
 P.plaetze.forEach(({p, r}, i) => { const a = makeCar('sedan', farben[i]); a.position.copy(p); a.rotation.y = r; o.scene.add(a); });

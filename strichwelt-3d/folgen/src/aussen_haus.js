@@ -48,7 +48,7 @@ export function haus(B, o = {}) {
     // ---- Wohnhaus ----
     const sch = { c: wand }, id = newId();
     B.wand('schalung', xl, xr, ht, [[TUER.x - TUER.b / 2, TUER.x + TUER.b / 2, boden, boden + TUER.h]], zv - 0.09, 0.18, { ...sch, id });
-    for (const x of [xl + 0.09, xr - 0.09]) B.kasten('schalung', [0.18, ht, zv - zh], [x, ht / 2, (zv + zh) / 2], sch);
+    for (const x of [xl + 0.082, xr - 0.082]) B.kasten('schalung', [0.18, ht, zv - zh - 0.004], [x, ht / 2, (zv + zh - 0.004) / 2], sch); // 8 mm vor der Stirnwand, sonst flimmert die Ecke
     B.kasten('schalung', [xr - xl, ht, 0.18], [(xl + xr) / 2, ht / 2, zh + 0.09], sch);
     B.kasten('farbe', [xr - xl + 0.08, 0.32, zv - zh + 0.06], [(xl + xr) / 2, 0.12, (zv + zh) / 2 - 0.02], { c: 0xb9b0ac });
     const zm = (zv + zh) / 2, halb = (zv - zh) / 2, st = 0.6;
@@ -96,7 +96,7 @@ export function haus(B, o = {}) {
     const gid = newId();
     B.wand('schalung', gx0, gx1, gh, [[TOR.x - TOR.b / 2, TOR.x + TOR.b / 2, 0, TOR.h]], -0.09, 0.18, { ...sch, id: gid });
     B.profil('schalung', [[gx0, gh], [gx1, gh], [gm, gh + gw * gs]], 0.16, { p: [0, 0, -0.17], ...sch, id: gid });
-    B.kasten('schalung', [0.18, gh, -gt], [gx1 - 0.09, gh / 2, gt / 2], sch); B.kasten('schalung', [0.18, gh, -gt], [gx0 + 0.09, gh / 2, gt / 2], sch); B.kasten('schalung', [gx1 - gx0, gh, 0.18], [gm, gh / 2, gt + 0.09], sch);
+    for (const x of [gx1 - 0.082, gx0 + 0.082]) B.kasten('schalung', [0.18, gh, -gt - 0.004], [x, gh / 2, (gt - 0.004) / 2], sch); B.kasten('schalung', [gx1 - gx0, gh, 0.18], [gm, gh / 2, gt + 0.09], sch);
     B.kasten('farbe', [0.1, 0.3, -gt], [gx1 + 0.01, 0.12, gt / 2], { c: 0xb9b0ac });
     B.in({ p: [gm, 0, 0], r: [0, Math.PI / 2, 0] }, () => dach(B, { x0: 0, x1: 7.4, zm: 0, halb: gw, y: gh, steig: gs, c: dachc, ueber: 0.45, seiten: 0.42 }));
     for (const x of [gx0 + 0.02, gx1 - 0.02]) B.kasten('farbe', [0.17, gh, 0.12], [x, gh / 2, 0.01], { c: weiss });
