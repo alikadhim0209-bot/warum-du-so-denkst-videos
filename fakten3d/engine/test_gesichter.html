@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","fakten3d":"./buehne.js","mensch":"./mensch.js","sdf":"./sdf.js"}}</script>
+<script type="module">
+// Prüfseite Gesichter/Frisuren mit der echten Filmkette (Licht, HDR, Nachbild).
+// NODE_PATH=$(npm root -g) node schau2.mjs test_gesichter.html 1600x1200 AUS "a=>bogen([0,1,2],['vorn','halb','profil'],{sp:3})"
+import * as T from 'three';import * as MM from './mensch.js';import {Buehne,V} from './buehne.js';window.MM=MM;window.T=T;
+const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});document.body.append(r.domElement);r.domElement.style.display='none';
+const u=document.createElement('canvas');u.width=innerWidth;u.height=innerHeight;u.style.cssText='position:absolute;left:0;top:0';document.body.append(u);const g=u.getContext('2d');
+let b,groesse='';async function buehne(w,h,licht={}){const k=w+'x'+h+JSON.stringify(licht);if(k===groesse)return;groesse=k;r.setSize(w,h);b=new Buehne(r,w,h);b.licht({sonne:[1.6,2.2,3.2],weite:1.3,ziel:[0,1.4,0],umgebung:.75,weich:8,staerke:2.6,kante:.5,...licht});b.studio(licht.wand||'#6f93ab');await b.bereit()}
+// Blickrichtungen: Winkel um die Hochachse (0 = von vorn, >0 = Kamera zur linken Gesichtshälfte), Höhe, Abstand, fov
+export const SICHT={vorn:[0,.0,.95],halb:[.62,.02,.95],halbR:[-.62,.02,.95],profil:[1.57,0,1.0],hinten:[3.14,.05,1.05],hintenSchraeg:[2.5,.08,1.1],oben:[.5,.75,.95],nah:[.12,0,.52],figur:[.35,-.75,3.6,28,-.72],bueste:[.35,0,1.6,28,-.12]};
+const figuren=new Map();
+window.person=o=>{if(typeof o!=='object')o={gesicht:o};const k=JSON.stringify(o);let m=figuren.get(k);if(!m){const t=performance.now();m=new MM.Mensch(o);m._bau=performance.now()-t;figuren.set(k,m)}return m};
+window.bogen=async(liste,sichten=['vorn'],{sp=4,f,licht,text,zelle}={})=>{const n=liste.length*sichten.length,ze=Math.ceil(n/sp),w=Math.floor(u.width/sp),h=zelle||Math.floor(u.height/ze);await buehne(w,h,licht);g.fillStyle='#444';g.fillRect(0,0,u.width,u.height);let i=0,zeit=0,tris=0;
+  for(const l of liste){const [o,fx]=Array.isArray(l)?l:[l],m=person(o);b.s.add(m);m.position.set(0,0,0);m.rotation.set(0,0,0);m.stehen(0);m.mimik({});(fx||f)?.(m);m.updateMatrixWorld(true);const q=m.kopf.getWorldPosition(V());
+    for(const s of sichten){const [w0,hh,d,fov=26,dy0=-.012]=typeof s==='string'?SICHT[s]:s;const dy=d>2?dy0*m.fak:dy0,Z=V(q.x,q.y+dy,q.z);const k=d>2?m.fak*1.12:m.kopfMass*m.fak*1;b.kamera([Z.x+Math.sin(w0)*d*k,Z.y+hh*(d>2?1:.6)*k,Z.z+Math.cos(w0)*d*k],Z.toArray(),fov,{wackeln:0});const t=performance.now();b.zeichne(0,0);{const c=r.getContext();c.readPixels(0,0,1,1,c.RGBA,c.UNSIGNED_BYTE,new Uint8Array(4))}zeit+=performance.now()-t;tris=Math.max(tris,r.info.render.triangles);g.drawImage(r.domElement,(i%sp)*w,Math.floor(i/sp)*h,w,h);const te=text?text(o,s):(o.gesicht??'');if(te!==''){g.font='600 '+Math.round(h*.045)+'px sans-serif';g.fillStyle='#000a';g.fillRect((i%sp)*w,Math.floor(i/sp)*h,g.measureText(te).width+14,h*.07);g.fillStyle='#fff';g.fillText(te,(i%sp)*w+7,Math.floor(i/sp)*h+h*.052)}i++}b.s.remove(m)}
+  return`${Math.round(zeit/n)} ms/Bild, Bau ${liste.map(l=>Math.round(person(Array.isArray(l)?l[0]:l)._bau)).join(' ')} ms`};
+window.V=V;window.B=()=>b;window.ok=1;
+</script>

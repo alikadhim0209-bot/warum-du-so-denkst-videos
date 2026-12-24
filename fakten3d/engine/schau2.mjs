@@ -1,0 +1,8 @@
+// node schau2.mjs seite.html BxH ausgabeordner "name1=>JS-Ausdruck" "name2=>…"   (beliebige Ausdrücke, danach je ein Bild)
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import {execFileSync} from 'child_process';
+let PW;try{PW=createRequire(import.meta.url)('playwright')}catch{PW=createRequire(execFileSync('npm',['root','-g']).toString().trim()+'/x.js')('playwright')}
+const [,,seite,gr,aus,...B]=process.argv,[W,H]=gr.split('x').map(Number),R=path.resolve(import.meta.dirname);fs.mkdirSync(aus,{recursive:true});
+const s=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.js':'text/javascript','.html':'text/html'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
+const b=await PW.chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:W,height:H}});p.on('console',m=>/GPU stall|GL Driver|favicon|404/.test(m.text())||console.log(m.text().slice(0,3000)));p.on('pageerror',m=>console.log('FEHLER',m.stack));
+const t0=Date.now();await p.goto(`http://localhost:${s.address().port}/${seite}`);await p.waitForFunction('window.ok',null,{timeout:90000}).catch(e=>console.log('Seite nicht bereit'));console.log('geladen',Date.now()-t0,'ms');
+for(const x of B){const i=x.indexOf('=>'),n=x.slice(0,i);try{const r=await p.evaluate(x.slice(i+2));console.log(n,r);await p.screenshot({path:`${aus}/${n}.jpg`,type:'jpeg',quality:92})}catch(e){console.log(n,'FEHLER',e.message.slice(0,1500))}}await b.close();s.close();

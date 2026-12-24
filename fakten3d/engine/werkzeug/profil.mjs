@@ -1,0 +1,12 @@
+// Zeit je Durchgang: node werkzeug/profil.mjs <id> <t>
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import {execFileSync} from 'child_process';
+const {chromium}=createRequire(execFileSync('npm',['root','-g']).toString().trim()+'/x.js')('playwright');const [,,id,t]=process.argv,R=process.env.WURZEL||path.resolve(import.meta.dirname,'../..');
+const s=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(!f.startsWith(R)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.js':'text/javascript','.html':'text/html'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>/GPU stall|GL Driver|404/.test(m.text())||console.log(m.text()));p.on('pageerror',m=>console.log('FEHLER',m.stack));
+await p.goto(`http://localhost:${s.address().port}/engine/film.html?id=${id}${process.env.Q||''}`);await p.waitForFunction('window.ok',null,{timeout:60000});
+const e=await p.evaluate(async(ts)=>{const {Nachbild}=await import('/engine/nachbild.js');const g=R3.getContext(),px=new Uint8Array(4),fin=()=>{const rt=R3.getRenderTarget();const fb=g.createFramebuffer;g.finish();const sy=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();g.bindFramebuffer(g.READ_FRAMEBUFFER,null);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);R3.state.bindFramebuffer(g.READ_FRAMEBUFFER,null)};
+  const N=Nachbild.prototype,alt=N.pass,ren=R3.render.bind(R3);const out={};const t=+ts;await bild(t);await bild(t);
+  for(let k=0;k<3;k++){let i=0;const mess=(n,f)=>{fin();const a=performance.now();f();fin();const d=performance.now()-a;out[n]=Math.min(out[n]??1e9,d)};
+    N.pass=function(m,z){const n=Object.keys(this).find(q=>this[q]===m)+'_'+(i++);mess(n,()=>alt.call(this,m,z))};const r2=R3.render;let tief=0;R3.render=(s,c)=>{if(c.isPerspectiveCamera&&!tief){tief=1;mess('SZENE',()=>ren(s,c));tief=0}else ren(s,c)};const a=performance.now();await bild(t);fin();out.gesamt=Math.min(out.gesamt??1e9,performance.now()-a);R3.render=ren;N.pass=alt}
+  return out},t);
+for(const k in e)console.log(k.padEnd(14),e[k].toFixed(0));await b.close();s.close();

@@ -62,7 +62,7 @@ def _():d=.5;t=T(d);return bp(N(d),700,5500)*np.exp(-t/.11)+.5*np.pad(G['blubb']
 @g('platsch')
 def _():d=1.1;t=T(d);return bp(N(d),250,4200)*np.exp(-t/.24)*(1-np.exp(-t/.01))+sweep(160,60,d,.3)*np.exp(-t/.12)*.8
 @g('matsch')
-def _():d=.45;t=T(d);return lp(N(d),1400)*np.exp(-((t-.12)/.09)**2)*(.6+.4*np.sin(2*np.pi*28*t))+np.pad(G['plopp'](),(int(.12*SR),0))[:len(t)]*.0
+def _():d=.45;t=T(d);return lp(N(d),1400)*np.exp(-((t-.12)/.09)**2)*(.6+.4*np.sin(2*np.pi*28*t))
 @g('zisch')
 def _():d=.9;t=T(d);return hp(N(d),3200)*np.exp(-t/.28)*(1-np.exp(-t/.015))
 @g('puff')

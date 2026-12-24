@@ -54,6 +54,16 @@ export default {
 `kamera(pos,ziel,fov,{t,wackeln,roll,schuettel})` **in jedem Tick aufrufen**. `b.s` Szene, `b.cam` Kamera, `b.add(obj)`.
 `kf(t,[[0,wert],[1,wert]])` weiche Keyframes (Zahl oder Array), `stufe(a,b,x)` Smoothstep, `feder(u)` Aufploppen, `raus/rein(u)` Easing.
 
+### Bühne: Bild, Licht, Stoffe, Effekte, Fahrten (V2)
+- **Umgebung:** `b.umgebung('park'|'studio'|'sonnenuntergang'|'nacht'|…,{staerke,drehung,hintergrund})`, vor `licht()`. `hintergrund:.08` zeigt das Panorama weichgezeichnet. Namen in `UMGEBUNGEN`. `himmel(oben,unten,{umgebung,wolken:0–1})`.
+- **Licht:** `licht({…,weich:5,kante:.35})` bringt Führungslicht, Umgebung als Fülllicht und Kantenlicht mit. `weite` und `ziel` eng um das Motiv legen, sonst werden Schatten grob. Bei Gegenlicht oder Nacht `b.aufheller(.7)` für Gesichter.
+- **Stoffe:** `stoff(name,{meter:true})` legt den Stoff in echter Größe auf (empfohlen; `wdh` geht weiter). `meter:.6` = kleiner, dazu `farbe,rau,tiefe,metall,nass:0–1`. Namen in `STOFFE`, u. a. marmor putz fels moos laub schnee leder textil holzparkett blech gusseisen rost papier haut fell sichtbeton kies klinker nussbaum riffelblech leinen samt teppich karton.
+- `glas(farbe,{deck,brechung})`: `brechung:true` nur für Großaufnahmen (rendert die Szene zweimal). `wasser(w,t,pos,{farbe,tief,wellen})`. `leucht(farbe,staerke)` strahlt mit Bloom.
+- **Bild:** `b.look('neutral'|'neugier'|'lustig'|'spannung'|'dunkel'|'warm'|'kalt'|'alt')`. `b.fokus(objekt|[x,y,z],{blende})`: Schärfe, `blende` 0 = alles scharf, .8 = Vorgabe, 2+ = starkes Bokeh. Ohne `fokus` liegt die Schärfe auf dem Kameraziel. `b.dunst(farbe,{dichte,hoehe,sonne})`, `b.blende(farbe,anteil)`.
+- **Effekte** (in `bau` aufrufen, laufen danach von selbst mit der Szenenzeit): `explosion(pos,{start,groesse})` `feuer(pos,{groesse})` `rauch` `funken` `spritzer` `staub` `staubwolke` `konfetti` `regen({staerke})` `schneefall` `strahl` `nebel`. Eigene Teilchen: `b.teilchen(n,'ballen'|'strich'|'tropfen'|'punkt'|'zettel',(i,t)=>({p,s,a,c}))`.
+- **Fahrten** (im Tick statt `kamera`): `b.fahrt('orbit',t,{ziel:[0,1.3,0],abstand:3.4,hoehe:.2,winkel:.4,dauer:3,fov:32,kurve:'weich'})`. Arten: orbit kran zoomcrash schwenk reissschwenk hand anflug rueckzug vertigo topdown enthuellung. Kurven: weich linear rein raus knall ueber feder. Bei zoomcrash und reissschwenk kommt Bewegungsunschärfe dazu. Beim zoomcrash `ziel` auf Augenhöhe legen, sonst ist der Kopf angeschnitten.
+- Eigene Testseiten: nach dem Aufbau `await b.bereit()`, dann je Bild `b.zeichne(t)` statt `renderer.render`.
+
 ## Mensch
 `new Mensch({haut:'hell|mittel|oliv|braun|dunkel', haar:'kurz|scheitel|locken|lang|zopf|glatze', haarfarbe, auge, frau, bauch:0–1, breit, groesse, oben, unten, schuhe, aermel:'kurz|lang|ohne', hose:'lang|kurz', rock, jacke:farbe, bart:'voll|schnauz', kiefer, nase, wange, lippen (≈1), brille})`
 Pro Tick zuerst Körper, dann Hände, dann Kopf/Gesicht:
