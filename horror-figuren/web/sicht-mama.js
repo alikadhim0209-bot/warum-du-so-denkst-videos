@@ -67,6 +67,7 @@ export class Ich {
   frei(x, y, z, F, N, fi = 'locker') { return () => ({ p: this.sichtP(x, y, z), F: this.sichtD(...F), N: this.sichtD(...N), fi }); }
   rennen(ph, k = 1) { return (t, s) => { const sg = s === 'Left' ? -1 : 1, a = sin((ph(t) + (sg > 0 ? 0 : 1)) * PI) * k; return { p: this.leibP(sg * (.15 - .05 * a), -.30 + .10 * a, .26 + .14 * a), F: this.leibD(-sg * .25, .35 + .55 * a, 1), N: this.leibD(-sg, -.1, .1), fi: this.runde(s, .010).fi }; }; }
   // Kriechen: Haende greifen abwechselnd nach vorn ins Gras; z0 = zurueckgelegter Weg (m)
+  unten(s) { return this.frei(s * .24, -.66, .24, [0, .5, 1], [-s, 0, 0]); }   // Hand wartet unter dem Bildrand (s = -1 links, 1 rechts)
   kriechen(weg, boden = 0, L = .34) { return (t, s) => { const sg = s === 'Left' ? -1 : 1, q = weg(t) / L + (sg > 0 ? 0 : .5), n = Math.floor(q), u = q - n, vorn = .58, f = this.leibD(0, 0, 1); f.y = 0; f.normalize(); const r = v(-f.z, 0, f.x), hub = u > .62 ? (u - .62) / .38 : 0, zu = hub ? mix(-.62 * L, .38 * L * 0, weich(hub)) : -u * L; const m = this.auge.clone().addScaledVector(f, vorn + zu).addScaledVector(r, sg * .105); m.y = boden + sin(hub * PI) * .09; return { ...this.flach(m, [0, -1, 0], f.clone().addScaledVector(r, -sg * .25), {})(t, s), pol: r.clone().multiplyScalar(sg).add(v(0, .3, -.2)) }; }; }
 }
 export const FI = { handy: { f: [[1, 3, 6], [1, 4, 46], [1, 4, 40], [0, 3, 5]], d: [-20, 0], s: 2 },
