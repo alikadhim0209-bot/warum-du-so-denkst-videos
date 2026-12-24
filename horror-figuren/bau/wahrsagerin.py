@@ -51,7 +51,7 @@ def seherin():     # Mitte 50, dunkle Wellen mit grauer Straehne, goldenes Muenz
     f.striche_gesicht(ringe=1, wimpern=4, brauen=.045, braue='#2a1c22').augen(rp=.12, ri=.38, iris='#4f9a86').mund(zahn='#f1ead8')
     f.haar(dict(pony=27, seite=-30, hinten=-46, langvorn=2.0, lang=2.5, farbe='#33212b', breite=17, wild=.45, dicke=.12, bausch=.7, scheitel=0, luecke=64))
     f.kleid('toigo_ballet_flats', ['#3a2230']); mantel(f, '#5e2a5c', .17, 1.6, .26)
-    stirnband(f, '#1f8a86', '#e0b040'); ohrringe(f, '#e0b040'); return kette(f, '#e0b040')
+    stirnband(f, '#1f8a86', '#e0b040'); return kette(f, '#e0b040')
 
 @figur
 def tom():         # 28, Spoetter: sandblonder Undercut, Stoppeln, orangefarbener Kapuzenpulli
