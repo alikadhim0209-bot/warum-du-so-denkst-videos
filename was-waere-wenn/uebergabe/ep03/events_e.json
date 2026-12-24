@@ -1,0 +1,1882 @@
+{
+ "total": 1108.582,
+ "sfx": [
+  {
+   "name": "tick",
+   "t": 806.1919999999999,
+   "vol": 0.3,
+   "id": "punkt#1"
+  },
+  {
+   "name": "tock",
+   "t": 807.1919999999999,
+   "vol": 0.3,
+   "id": "punkt#1"
+  },
+  {
+   "name": "tick",
+   "t": 808.1919999999999,
+   "vol": 0.3,
+   "id": "punkt#1"
+  },
+  {
+   "name": "chirp",
+   "t": 810.211,
+   "vol": 0.25,
+   "id": "punkt#2"
+  },
+  {
+   "name": "suspense_hit",
+   "t": 828.837,
+   "vol": 0.5,
+   "id": "punkt#10"
+  },
+  {
+   "name": "creak",
+   "t": 837.8720000000001,
+   "vol": 0.3,
+   "id": "punkt#14"
+  },
+  {
+   "name": "ding",
+   "t": 851.0459999999999,
+   "vol": 0.35,
+   "id": "punkt#18"
+  },
+  {
+   "name": "wind",
+   "t": 852.976,
+   "vol": 0.35,
+   "id": "punkt#19"
+  },
+  {
+   "name": "creak",
+   "t": 859.534,
+   "vol": 0.7,
+   "id": "antwort#1"
+  },
+  {
+   "name": "whoosh",
+   "t": 860.034,
+   "vol": 0.4,
+   "id": "antwort#1"
+  },
+  {
+   "name": "crash",
+   "t": 861.1940000000001,
+   "vol": 0.9,
+   "id": "antwort#2"
+  },
+  {
+   "name": "shutter",
+   "t": 862.551,
+   "vol": 0.7,
+   "id": "antwort#3"
+  },
+  {
+   "name": "shutter",
+   "t": 862.681,
+   "vol": 0.7,
+   "id": "antwort#3"
+  },
+  {
+   "name": "shutter",
+   "t": 862.821,
+   "vol": 0.7,
+   "id": "antwort#3"
+  },
+  {
+   "name": "shutter",
+   "t": 862.951,
+   "vol": 0.7,
+   "id": "antwort#3"
+  },
+  {
+   "name": "shutter",
+   "t": 863.101,
+   "vol": 0.7,
+   "id": "antwort#3"
+  },
+  {
+   "name": "shutter",
+   "t": 864.431,
+   "vol": 0.8,
+   "id": "antwort#4"
+  },
+  {
+   "name": "shutter",
+   "t": 864.681,
+   "vol": 0.8,
+   "id": "antwort#4"
+  },
+  {
+   "name": "shutter",
+   "t": 864.881,
+   "vol": 0.7,
+   "id": "antwort#4"
+  },
+  {
+   "name": "gasp",
+   "t": 871.26,
+   "vol": 0.5,
+   "id": "antwort#8"
+  },
+  {
+   "name": "whoosh2",
+   "t": 873.892,
+   "vol": 0.6,
+   "id": "antwort#8"
+  },
+  {
+   "name": "metal",
+   "t": 874.792,
+   "vol": 0.7,
+   "id": "antwort#8"
+  },
+  {
+   "name": "squeak",
+   "t": 877.707,
+   "vol": 0.7,
+   "id": "antwort#9"
+  },
+  {
+   "name": "creak",
+   "t": 878.9069999999999,
+   "vol": 0.5,
+   "id": "antwort#9"
+  },
+  {
+   "name": "creak",
+   "t": 883.145,
+   "vol": 0.5,
+   "id": "antwort#10"
+  },
+  {
+   "name": "sip",
+   "t": 894.205,
+   "vol": 0.6,
+   "id": "antwort#13"
+  },
+  {
+   "name": "heart",
+   "t": 896.731,
+   "vol": 0.5,
+   "id": "antwort#15"
+  },
+  {
+   "name": "creak",
+   "t": 898.13,
+   "vol": 0.8,
+   "id": "antwort#16"
+  },
+  {
+   "name": "bell",
+   "t": 901.114,
+   "vol": 1,
+   "id": "hin#1"
+  },
+  {
+   "name": "bell",
+   "t": 902.234,
+   "vol": 1,
+   "id": "hin#1"
+  },
+  {
+   "name": "bell",
+   "t": 903.354,
+   "vol": 1,
+   "id": "hin#1"
+  },
+  {
+   "name": "metal",
+   "t": 901.264,
+   "vol": 0.8,
+   "id": "hin#1"
+  },
+  {
+   "name": "creak",
+   "t": 903.9350000000001,
+   "vol": 0.8,
+   "id": "hin#2"
+  },
+  {
+   "name": "whoosh",
+   "t": 904.235,
+   "vol": 0.6,
+   "id": "hin#2"
+  },
+  {
+   "name": "wind",
+   "t": 905.955,
+   "vol": 0.5,
+   "id": "hin#3"
+  },
+  {
+   "name": "bell",
+   "t": 906.255,
+   "vol": 0.6,
+   "id": "hin#3"
+  },
+  {
+   "name": "bell",
+   "t": 907.375,
+   "vol": 0.6,
+   "id": "hin#3"
+  },
+  {
+   "name": "swish",
+   "t": 907.7950000000001,
+   "vol": 0.5,
+   "id": "hin#4"
+  },
+  {
+   "name": "swish",
+   "t": 908.595,
+   "vol": 0.5,
+   "id": "hin#4"
+  },
+  {
+   "name": "door",
+   "t": 910.724,
+   "vol": 1,
+   "id": "hin#5"
+  },
+  {
+   "name": "door",
+   "t": 910.874,
+   "vol": 0.9,
+   "id": "hin#5"
+  },
+  {
+   "name": "door",
+   "t": 911.024,
+   "vol": 0.8,
+   "id": "hin#5"
+  },
+  {
+   "name": "rumble",
+   "t": 912.8710000000001,
+   "vol": 0.9,
+   "id": "hin#6"
+  },
+  {
+   "name": "rumble",
+   "t": 913.917,
+   "vol": 0.7,
+   "id": "hin#7"
+  },
+  {
+   "name": "bell",
+   "t": 914.989,
+   "vol": 0.7,
+   "id": "hin#8"
+  },
+  {
+   "name": "bell",
+   "t": 916.109,
+   "vol": 0.7,
+   "id": "hin#8"
+  },
+  {
+   "name": "bell",
+   "t": 917.229,
+   "vol": 0.7,
+   "id": "hin#8"
+  },
+  {
+   "name": "rumble",
+   "t": 914.989,
+   "vol": 0.9,
+   "id": "hin#8"
+  },
+  {
+   "name": "bell",
+   "t": 918.1860000000001,
+   "vol": 0.7,
+   "id": "hin#9"
+  },
+  {
+   "name": "bell",
+   "t": 919.3060000000002,
+   "vol": 0.7,
+   "id": "hin#9"
+  },
+  {
+   "name": "bark",
+   "t": 919.8549999999999,
+   "vol": 0.7,
+   "id": "hin#10"
+  },
+  {
+   "name": "munch",
+   "t": 920.938,
+   "vol": 0.8,
+   "id": "hin#10"
+  },
+  {
+   "name": "creak",
+   "t": 922.558,
+   "vol": 0.4,
+   "id": "hin#11"
+  },
+  {
+   "name": "hop",
+   "t": 925.218,
+   "vol": 0.5,
+   "id": "hin#12"
+  },
+  {
+   "name": "ding",
+   "t": 924.7679999999999,
+   "vol": 0.5,
+   "id": "hin#12"
+  },
+  {
+   "name": "brake",
+   "t": 927.545,
+   "vol": 0.6,
+   "id": "hin#13"
+  },
+  {
+   "name": "door",
+   "t": 928.095,
+   "vol": 0.5,
+   "id": "hin#13"
+  },
+  {
+   "name": "hop",
+   "t": 929.7520000000001,
+   "vol": 0.5,
+   "id": "hin#14"
+  },
+  {
+   "name": "ding",
+   "t": 929.402,
+   "vol": 0.55,
+   "id": "hin#14"
+  },
+  {
+   "name": "hop",
+   "t": 931.349,
+   "vol": 0.5,
+   "id": "hin#15"
+  },
+  {
+   "name": "hop",
+   "t": 931.4490000000001,
+   "vol": 0.5,
+   "id": "hin#15"
+  },
+  {
+   "name": "ding",
+   "t": 930.999,
+   "vol": 0.6,
+   "id": "hin#15"
+  },
+  {
+   "name": "hop",
+   "t": 936.205,
+   "vol": 0.5,
+   "id": "hin#17"
+  },
+  {
+   "name": "ding",
+   "t": 935.905,
+   "vol": 0.65,
+   "id": "hin#17"
+  },
+  {
+   "name": "hop",
+   "t": 937.893,
+   "vol": 0.5,
+   "id": "hin#18"
+  },
+  {
+   "name": "hop",
+   "t": 938.073,
+   "vol": 0.5,
+   "id": "hin#18"
+  },
+  {
+   "name": "hop",
+   "t": 938.253,
+   "vol": 0.5,
+   "id": "hin#18"
+  },
+  {
+   "name": "hop",
+   "t": 938.433,
+   "vol": 0.5,
+   "id": "hin#18"
+  },
+  {
+   "name": "ding",
+   "t": 937.593,
+   "vol": 0.7,
+   "id": "hin#18"
+  },
+  {
+   "name": "hop",
+   "t": 940.4789999999999,
+   "vol": 0.5,
+   "id": "hin#19"
+  },
+  {
+   "name": "ding",
+   "t": 940.1289999999999,
+   "vol": 0.75,
+   "id": "hin#19"
+  },
+  {
+   "name": "hop",
+   "t": 941.872,
+   "vol": 0.4,
+   "id": "hin#20"
+  },
+  {
+   "name": "hop",
+   "t": 942.372,
+   "vol": 0.4,
+   "id": "hin#20"
+  },
+  {
+   "name": "hop",
+   "t": 942.872,
+   "vol": 0.4,
+   "id": "hin#20"
+  },
+  {
+   "name": "munch",
+   "t": 946.112,
+   "vol": 0.9,
+   "id": "hin#21"
+  },
+  {
+   "name": "ding",
+   "t": 946.212,
+   "vol": 0.8,
+   "id": "hin#21"
+  },
+  {
+   "name": "bell",
+   "t": 949.179,
+   "vol": 0.6,
+   "id": "hin#23"
+  },
+  {
+   "name": "bell",
+   "t": 950.299,
+   "vol": 0.6,
+   "id": "hin#23"
+  },
+  {
+   "name": "bell",
+   "t": 951.419,
+   "vol": 0.6,
+   "id": "hin#23"
+  },
+  {
+   "name": "bell",
+   "t": 952.539,
+   "vol": 0.6,
+   "id": "hin#23"
+  },
+  {
+   "name": "creak",
+   "t": 949.4789999999999,
+   "vol": 0.7,
+   "id": "hin#23"
+  },
+  {
+   "name": "creak",
+   "t": 953.4440000000001,
+   "vol": 0.9,
+   "id": "hin#24"
+  },
+  {
+   "name": "bell",
+   "t": 953.344,
+   "vol": 0.5,
+   "id": "hin#24"
+  },
+  {
+   "name": "bell",
+   "t": 954.464,
+   "vol": 0.5,
+   "id": "hin#24"
+  },
+  {
+   "name": "creak",
+   "t": 956.532,
+   "vol": 0.4,
+   "id": "hin#26"
+  },
+  {
+   "name": "bell",
+   "t": 960.041,
+   "vol": 0.3,
+   "id": "hin#27"
+  },
+  {
+   "name": "bell",
+   "t": 961.1610000000001,
+   "vol": 0.3,
+   "id": "hin#27"
+  },
+  {
+   "name": "bell",
+   "t": 962.2810000000001,
+   "vol": 0.3,
+   "id": "hin#27"
+  },
+  {
+   "name": "creak",
+   "t": 962.294,
+   "vol": 0.7,
+   "id": "hin#28"
+  },
+  {
+   "name": "hiss",
+   "t": 962.5939999999999,
+   "vol": 0.5,
+   "id": "hin#28"
+  },
+  {
+   "name": "swish",
+   "t": 967.72,
+   "vol": 0.6,
+   "id": "hin#30"
+  },
+  {
+   "name": "ding",
+   "t": 968.977,
+   "vol": 1,
+   "id": "hin#31"
+  },
+  {
+   "name": "bell",
+   "t": 969.1270000000001,
+   "vol": 0.7,
+   "id": "hin#31"
+  },
+  {
+   "name": "hiss",
+   "t": 971.162,
+   "vol": 0.4,
+   "id": "boden#1"
+  },
+  {
+   "name": "thud",
+   "t": 976.7679999999999,
+   "vol": 0.3,
+   "id": "boden#2"
+  },
+  {
+   "name": "chirp",
+   "t": 979.5280000000001,
+   "vol": 0.4,
+   "id": "boden#3"
+  },
+  {
+   "name": "heart",
+   "t": 980.445,
+   "vol": 0.5,
+   "id": "boden#4"
+  },
+  {
+   "name": "snore",
+   "t": 990.734,
+   "vol": 0.25,
+   "id": "boden#9"
+  },
+  {
+   "name": "gasp",
+   "t": 1003.214,
+   "vol": 0.9,
+   "id": "boden#13"
+  },
+  {
+   "name": "bell",
+   "t": 1005.818,
+   "vol": 0.7,
+   "id": "boden#15"
+  },
+  {
+   "name": "bell",
+   "t": 1006.938,
+   "vol": 0.7,
+   "id": "boden#15"
+  },
+  {
+   "name": "bell",
+   "t": 1007.4570000000001,
+   "vol": 0.4,
+   "id": "boden#16"
+  },
+  {
+   "name": "bell",
+   "t": 1008.5770000000001,
+   "vol": 0.4,
+   "id": "boden#16"
+  },
+  {
+   "name": "bell",
+   "t": 1009.6970000000001,
+   "vol": 0.4,
+   "id": "boden#16"
+  },
+  {
+   "name": "bell",
+   "t": 1013.778,
+   "vol": 0.55,
+   "id": "sonntag#1"
+  },
+  {
+   "name": "bell",
+   "t": 1014.478,
+   "vol": 0.55,
+   "id": "sonntag#1"
+  },
+  {
+   "name": "bell",
+   "t": 1015.178,
+   "vol": 0.55,
+   "id": "sonntag#1"
+  },
+  {
+   "name": "bell",
+   "t": 1015.878,
+   "vol": 0.55,
+   "id": "sonntag#1"
+  },
+  {
+   "name": "bell",
+   "t": 1016.578,
+   "vol": 0.55,
+   "id": "sonntag#1"
+  },
+  {
+   "name": "bell",
+   "t": 1016.9230000000001,
+   "vol": 0.35,
+   "id": "sonntag#2"
+  },
+  {
+   "name": "bell",
+   "t": 1018.0430000000001,
+   "vol": 0.35,
+   "id": "sonntag#2"
+  },
+  {
+   "name": "rumble",
+   "t": 1016.7230000000001,
+   "vol": 0.4,
+   "id": "sonntag#2"
+  },
+  {
+   "name": "creak",
+   "t": 1019.263,
+   "vol": 0.5,
+   "id": "sonntag#3"
+  },
+  {
+   "name": "creak",
+   "t": 1019.863,
+   "vol": 0.5,
+   "id": "sonntag#3"
+  },
+  {
+   "name": "creak",
+   "t": 1020.363,
+   "vol": 0.5,
+   "id": "sonntag#3"
+  },
+  {
+   "name": "bell",
+   "t": 1026.54,
+   "vol": 0.4,
+   "id": "sonntag#6"
+  },
+  {
+   "name": "bell",
+   "t": 1027.4399999999998,
+   "vol": 0.4,
+   "id": "sonntag#6"
+  },
+  {
+   "name": "aww",
+   "t": 1026.71,
+   "vol": 0.4,
+   "id": "sonntag#6"
+  },
+  {
+   "name": "tick",
+   "t": 1028.9340000000002,
+   "vol": 0.4,
+   "id": "sonntag#7"
+  },
+  {
+   "name": "tock",
+   "t": 1029.534,
+   "vol": 0.4,
+   "id": "sonntag#7"
+  },
+  {
+   "name": "tick",
+   "t": 1030.1340000000002,
+   "vol": 0.4,
+   "id": "sonntag#7"
+  },
+  {
+   "name": "heart",
+   "t": 1032.526,
+   "vol": 0.5,
+   "id": "sonntag#8"
+  },
+  {
+   "name": "metal",
+   "t": 1039.7640000000001,
+   "vol": 0.35,
+   "id": "sonntag#12"
+  },
+  {
+   "name": "metal",
+   "t": 1039.924,
+   "vol": 0.35,
+   "id": "sonntag#12"
+  },
+  {
+   "name": "metal",
+   "t": 1040.084,
+   "vol": 0.35,
+   "id": "sonntag#12"
+  },
+  {
+   "name": "metal",
+   "t": 1040.2440000000001,
+   "vol": 0.35,
+   "id": "sonntag#12"
+  },
+  {
+   "name": "metal",
+   "t": 1040.404,
+   "vol": 0.35,
+   "id": "sonntag#12"
+  },
+  {
+   "name": "metal",
+   "t": 1038.0320000000002,
+   "vol": 0.3,
+   "id": "sonntag#12"
+  },
+  {
+   "name": "creak",
+   "t": 1041.104,
+   "vol": 0.4,
+   "id": "sonntag#13"
+  },
+  {
+   "name": "bell",
+   "t": 1046.112,
+   "vol": 0.5,
+   "id": "sonntag#15"
+  },
+  {
+   "name": "bell",
+   "t": 1055.6890000000003,
+   "vol": 0.5,
+   "id": "sonntag#21"
+  },
+  {
+   "name": "bell",
+   "t": 1056.5890000000002,
+   "vol": 0.5,
+   "id": "sonntag#21"
+  },
+  {
+   "name": "bell",
+   "t": 1057.4890000000003,
+   "vol": 0.5,
+   "id": "sonntag#21"
+  },
+  {
+   "name": "rumble",
+   "t": 1055.8390000000002,
+   "vol": 0.4,
+   "id": "sonntag#21"
+  },
+  {
+   "name": "thud",
+   "t": 1058.2430000000002,
+   "vol": 0.4,
+   "id": "sonntag#22"
+  },
+  {
+   "name": "thud",
+   "t": 1058.643,
+   "vol": 0.4,
+   "id": "sonntag#22"
+  },
+  {
+   "name": "splash",
+   "t": 1059.2030000000002,
+   "vol": 0.7,
+   "id": "sonntag#22"
+  },
+  {
+   "name": "quack",
+   "t": 1059.5430000000001,
+   "vol": 0.5,
+   "id": "sonntag#23"
+  },
+  {
+   "name": "chirp",
+   "t": 1061.136,
+   "vol": 0.3,
+   "id": "handstand#1"
+  },
+  {
+   "name": "paper",
+   "t": 1063.051,
+   "vol": 0.5,
+   "id": "handstand#2"
+  },
+  {
+   "name": "zip",
+   "t": 1064.341,
+   "vol": 0.35,
+   "id": "handstand#2"
+  },
+  {
+   "name": "slide_up",
+   "t": 1070.61,
+   "vol": 0.3,
+   "id": "handstand#5"
+  },
+  {
+   "name": "bell",
+   "t": 1074.5520000000001,
+   "vol": 0.7,
+   "id": "handstand#8"
+  },
+  {
+   "name": "bell",
+   "t": 1075.672,
+   "vol": 0.7,
+   "id": "handstand#8"
+  },
+  {
+   "name": "bell",
+   "t": 1076.311,
+   "vol": 0.35,
+   "id": "handstand#9"
+  },
+  {
+   "name": "bell",
+   "t": 1077.431,
+   "vol": 0.35,
+   "id": "handstand#9"
+  },
+  {
+   "name": "door",
+   "t": 1076.1109999999999,
+   "vol": 0.6,
+   "id": "handstand#9"
+  },
+  {
+   "name": "rumble",
+   "t": 1076.411,
+   "vol": 0.4,
+   "id": "handstand#9"
+  },
+  {
+   "name": "gasp",
+   "t": 1078.431,
+   "vol": 0.4,
+   "id": "handstand#10"
+  },
+  {
+   "name": "bark",
+   "t": 1082.231,
+   "vol": 0.6,
+   "id": "handstand#11"
+  },
+  {
+   "name": "snow",
+   "t": 1092.394,
+   "vol": 0.4,
+   "id": "handstand#16"
+  },
+  {
+   "name": "whoosh2",
+   "t": 1094.284,
+   "vol": 0.3,
+   "id": "handstand#17"
+  },
+  {
+   "name": "plopp",
+   "t": 1096.214,
+   "vol": 0.5,
+   "id": "handstand#17"
+  },
+  {
+   "name": "heart",
+   "t": 1097.4530000000002,
+   "vol": 0.3,
+   "id": "handstand#18"
+  },
+  {
+   "name": "thud",
+   "t": 1100.68,
+   "vol": 0.6,
+   "id": "handstand#20"
+  },
+  {
+   "name": "wind",
+   "t": 1101.88,
+   "vol": 0.2,
+   "id": "handstand#21"
+  },
+  {
+   "name": "heart",
+   "t": 1106.132,
+   "vol": 0.3,
+   "id": "handstand#23"
+  }
+ ],
+ "mood": [
+  [
+   805.8919999999999,
+   "ruhig",
+   "punkt#1"
+  ],
+  [
+   824.787,
+   "spannung",
+   "punkt#8"
+  ],
+  [
+   826.453,
+   "keine",
+   "punkt#9"
+  ],
+  [
+   830.063,
+   "traurig",
+   "punkt#11"
+  ],
+  [
+   849.146,
+   "gross",
+   "punkt#18"
+  ],
+  [
+   857.122,
+   "spannung",
+   "antwort#1"
+  ],
+  [
+   868.211,
+   "gross",
+   "antwort#6"
+  ],
+  [
+   877.107,
+   "spannung",
+   "antwort#9"
+  ],
+  [
+   885.736,
+   "keine",
+   "antwort#11"
+  ],
+  [
+   897.63,
+   "gross",
+   "antwort#16"
+  ],
+  [
+   901.114,
+   "spannung",
+   "hin#1"
+  ],
+  [
+   910.724,
+   "gross",
+   "hin#5"
+  ],
+  [
+   962.294,
+   "keine",
+   "hin#28"
+  ],
+  [
+   968.927,
+   "gross",
+   "hin#31"
+  ],
+  [
+   970.962,
+   "gross",
+   "boden#1"
+  ],
+  [
+   978.3280000000001,
+   "ruhig",
+   "boden#3"
+  ],
+  [
+   995.721,
+   "schleich",
+   "boden#11"
+  ],
+  [
+   1004.224,
+   "keine",
+   "boden#14"
+  ],
+  [
+   1005.818,
+   "froehlich",
+   "boden#15"
+  ],
+  [
+   1010.128,
+   "ruhig",
+   "boden#17"
+  ],
+  [
+   1013.678,
+   "froehlich",
+   "sonntag#1"
+  ],
+  [
+   1021.007,
+   "gemuetlich",
+   "sonntag#4"
+  ],
+  [
+   1050.643,
+   "ruhig",
+   "sonntag#18"
+  ],
+  [
+   1055.5390000000002,
+   "froehlich",
+   "sonntag#21"
+  ],
+  [
+   1060.636,
+   "ruhig",
+   "handstand#1"
+  ],
+  [
+   1073.2820000000002,
+   "keine",
+   "handstand#7"
+  ],
+  [
+   1076.011,
+   "froehlich",
+   "handstand#9"
+  ],
+  [
+   1085.016,
+   "ruhig",
+   "handstand#13"
+  ],
+  [
+   1089.029,
+   "gross",
+   "handstand#15"
+  ],
+  [
+   1105.632,
+   "ende",
+   "handstand#23"
+  ]
+ ],
+ "freeze": [],
+ "shots": [
+  [
+   "punkt#1",
+   805.89,
+   3.32,
+   "obernicken_f"
+  ],
+  [
+   "punkt#2",
+   809.21,
+   4.49,
+   "obernicken_f"
+  ],
+  [
+   "punkt#3",
+   813.7,
+   1.97,
+   "obernicken_f"
+  ],
+  [
+   "punkt#4",
+   815.68,
+   3.29,
+   "obernicken_f"
+  ],
+  [
+   "punkt#5",
+   818.96,
+   2.52,
+   "obernicken_d"
+  ],
+  [
+   "punkt#6",
+   821.48,
+   0.83,
+   "obernicken_f"
+  ],
+  [
+   "punkt#7",
+   822.31,
+   2.48,
+   "obernicken_f"
+  ],
+  [
+   "punkt#8",
+   824.79,
+   1.67,
+   "obernicken_f"
+  ],
+  [
+   "punkt#9",
+   826.45,
+   1.76,
+   "obernicken_f"
+  ],
+  [
+   "punkt#10",
+   828.22,
+   1.85,
+   "obernicken_d"
+  ],
+  [
+   "punkt#11",
+   830.06,
+   2.73,
+   "obernicken_f"
+  ],
+  [
+   "punkt#12",
+   832.8,
+   2.44,
+   "obernicken_f"
+  ],
+  [
+   "punkt#13",
+   835.24,
+   2.13,
+   "obernicken_f"
+  ],
+  [
+   "punkt#14",
+   837.37,
+   2.52,
+   "obernicken_f"
+  ],
+  [
+   "punkt#15",
+   839.89,
+   2.52,
+   "obernicken_f"
+  ],
+  [
+   "punkt#16",
+   842.41,
+   3.68,
+   "obernicken_f"
+  ],
+  [
+   "punkt#17",
+   846.09,
+   3.06,
+   "obernicken_f"
+  ],
+  [
+   "punkt#18",
+   849.15,
+   3.53,
+   "obernicken_f"
+  ],
+  [
+   "punkt#19",
+   852.68,
+   2.08,
+   "obernicken_f"
+  ],
+  [
+   "punkt#20",
+   854.76,
+   2.37,
+   "obernicken_f"
+  ],
+  [
+   "antwort#1",
+   857.12,
+   3.45,
+   "obernicken_d"
+  ],
+  [
+   "antwort#2",
+   860.57,
+   1.98,
+   "obernicken_d"
+  ],
+  [
+   "antwort#3",
+   862.55,
+   1.78,
+   "obernicken_d"
+  ],
+  [
+   "antwort#4",
+   864.33,
+   1.44,
+   "obernicken_d"
+  ],
+  [
+   "antwort#5",
+   865.77,
+   2.44,
+   "obernicken_d"
+  ],
+  [
+   "antwort#6",
+   868.21,
+   1.16,
+   "obernicken_d"
+  ],
+  [
+   "antwort#7",
+   869.37,
+   1.39,
+   "obernicken_d"
+  ],
+  [
+   "antwort#8",
+   870.76,
+   6.35,
+   "obernicken_d"
+  ],
+  [
+   "antwort#9",
+   877.11,
+   5.74,
+   "obernicken_f"
+  ],
+  [
+   "antwort#10",
+   882.85,
+   2.89,
+   "obernicken_d"
+  ],
+  [
+   "antwort#11",
+   885.74,
+   3.49,
+   "obernicken_d"
+  ],
+  [
+   "antwort#12",
+   889.23,
+   4.48,
+   "obernicken_d"
+  ],
+  [
+   "antwort#13",
+   893.71,
+   1.98,
+   "obernicken_d"
+  ],
+  [
+   "antwort#14",
+   895.68,
+   0.75,
+   "obernicken_d"
+  ],
+  [
+   "antwort#15",
+   896.43,
+   1.2,
+   "obernicken_d"
+  ],
+  [
+   "antwort#16",
+   897.63,
+   3.48,
+   "obernicken_f"
+  ],
+  [
+   "hin#1",
+   901.11,
+   2.72,
+   "obernicken_f"
+  ],
+  [
+   "hin#2",
+   903.84,
+   2.12,
+   "obernicken_c"
+  ],
+  [
+   "hin#3",
+   905.96,
+   1.74,
+   "obernicken_c"
+  ],
+  [
+   "hin#4",
+   907.7,
+   3.03,
+   "obernicken_c"
+  ],
+  [
+   "hin#5",
+   910.72,
+   2.15,
+   "obernicken_c"
+  ],
+  [
+   "hin#6",
+   912.87,
+   1.05,
+   "obernicken_c"
+  ],
+  [
+   "hin#7",
+   913.92,
+   1.07,
+   "obernicken_c"
+  ],
+  [
+   "hin#8",
+   914.99,
+   3,
+   "obernicken_c"
+  ],
+  [
+   "hin#9",
+   917.99,
+   1.82,
+   "obernicken_c"
+  ],
+  [
+   "hin#10",
+   919.8,
+   2.35,
+   "obernicken_c"
+  ],
+  [
+   "hin#11",
+   922.16,
+   2.56,
+   "obernicken_c"
+  ],
+  [
+   "hin#12",
+   924.72,
+   2.53,
+   "obernicken_c"
+  ],
+  [
+   "hin#13",
+   927.25,
+   2.11,
+   "obernicken_c"
+  ],
+  [
+   "hin#14",
+   929.35,
+   1.6,
+   "obernicken_c"
+  ],
+  [
+   "hin#15",
+   930.95,
+   2.86,
+   "obernicken_c"
+  ],
+  [
+   "hin#16",
+   933.81,
+   2.05,
+   "obernicken_c"
+  ],
+  [
+   "hin#17",
+   935.86,
+   1.69,
+   "obernicken_c"
+  ],
+  [
+   "hin#18",
+   937.54,
+   2.54,
+   "obernicken_c"
+  ],
+  [
+   "hin#19",
+   940.08,
+   1.49,
+   "obernicken_c"
+  ],
+  [
+   "hin#20",
+   941.57,
+   2.84,
+   "obernicken_c"
+  ],
+  [
+   "hin#21",
+   944.41,
+   2.8,
+   "obernicken_c"
+  ],
+  [
+   "hin#22",
+   947.21,
+   1.97,
+   "obernicken_c"
+  ],
+  [
+   "hin#23",
+   949.18,
+   3.87,
+   "obernicken_c"
+  ],
+  [
+   "hin#24",
+   953.04,
+   2.16,
+   "obernicken_c"
+  ],
+  [
+   "hin#25",
+   955.2,
+   0.83,
+   "obernicken_c"
+  ],
+  [
+   "hin#26",
+   956.03,
+   3.71,
+   "obernicken_c"
+  ],
+  [
+   "hin#27",
+   959.74,
+   2.55,
+   "obernicken_c"
+  ],
+  [
+   "hin#28",
+   962.29,
+   1.97,
+   "obernicken_c"
+  ],
+  [
+   "hin#29",
+   964.26,
+   2.21,
+   "obernicken_c"
+  ],
+  [
+   "hin#30",
+   966.47,
+   2.45,
+   "obernicken_c"
+  ],
+  [
+   "hin#31",
+   968.93,
+   2.03,
+   "obernicken_c"
+  ],
+  [
+   "boden#1",
+   970.96,
+   4.73,
+   "obernicken_c"
+  ],
+  [
+   "boden#2",
+   975.69,
+   2.64,
+   "obernicken_c"
+  ],
+  [
+   "boden#3",
+   978.33,
+   1.62,
+   "obernicken_c"
+  ],
+  [
+   "boden#4",
+   979.95,
+   1.89,
+   "obernicken_c"
+  ],
+  [
+   "boden#5",
+   981.84,
+   2.06,
+   "obernicken_c"
+  ],
+  [
+   "boden#6",
+   983.89,
+   2.76,
+   "obernicken_c"
+  ],
+  [
+   "boden#7",
+   986.65,
+   1.45,
+   "obernicken_c"
+  ],
+  [
+   "boden#8",
+   988.1,
+   2.43,
+   "obernicken_c"
+  ],
+  [
+   "boden#9",
+   990.53,
+   2.94,
+   "obernicken_c"
+  ],
+  [
+   "boden#10",
+   993.48,
+   2.24,
+   "obernicken_c"
+  ],
+  [
+   "boden#11",
+   995.72,
+   3.67,
+   "obernicken_c"
+  ],
+  [
+   "boden#12",
+   999.39,
+   2.54,
+   "obernicken_c"
+  ],
+  [
+   "boden#13",
+   1001.93,
+   2.3,
+   "obernicken_c"
+  ],
+  [
+   "boden#14",
+   1004.22,
+   1.59,
+   "obernicken_c"
+  ],
+  [
+   "boden#15",
+   1005.82,
+   1.54,
+   "obernicken_c"
+  ],
+  [
+   "boden#16",
+   1007.36,
+   2.77,
+   "obernicken_c"
+  ],
+  [
+   "boden#17",
+   1010.13,
+   3.55,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#1",
+   1013.68,
+   3.05,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#2",
+   1016.72,
+   2.24,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#3",
+   1018.96,
+   2.04,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#4",
+   1021.01,
+   2.14,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#5",
+   1023.15,
+   2.24,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#6",
+   1025.39,
+   2.84,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#7",
+   1028.23,
+   3.79,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#8",
+   1032.03,
+   1.25,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#9",
+   1033.27,
+   1.61,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#10",
+   1034.88,
+   2.03,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#11",
+   1036.9,
+   0.63,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#12",
+   1037.53,
+   3.47,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#13",
+   1041,
+   2.5,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#14",
+   1043.5,
+   1.86,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#15",
+   1045.36,
+   1.5,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#16",
+   1046.86,
+   1.66,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#17",
+   1048.52,
+   2.13,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#18",
+   1050.64,
+   0.61,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#19",
+   1051.26,
+   3.18,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#20",
+   1054.44,
+   1.1,
+   "obernicken_d"
+  ],
+  [
+   "sonntag#21",
+   1055.54,
+   2.5,
+   "obernicken_c"
+  ],
+  [
+   "sonntag#22",
+   1058.04,
+   1.2,
+   "e3e_garten_a"
+  ],
+  [
+   "sonntag#23",
+   1059.24,
+   1.39,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#1",
+   1060.64,
+   2.37,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#2",
+   1063,
+   3.48,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#3",
+   1066.48,
+   2.26,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#4",
+   1068.74,
+   0.84,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#5",
+   1069.58,
+   2.42,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#6",
+   1072.01,
+   1.28,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#7",
+   1073.28,
+   1.27,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#8",
+   1074.55,
+   1.46,
+   "obernicken_a"
+  ],
+  [
+   "handstand#9",
+   1076.01,
+   2.12,
+   "obernicken_a"
+  ],
+  [
+   "handstand#10",
+   1078.13,
+   3.48,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#11",
+   1081.61,
+   1.79,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#12",
+   1083.4,
+   1.62,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#13",
+   1085.02,
+   2.24,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#14",
+   1087.26,
+   1.77,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#15",
+   1089.03,
+   2.09,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#16",
+   1091.12,
+   2.24,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#17",
+   1093.36,
+   3.59,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#18",
+   1096.95,
+   1.19,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#19",
+   1098.15,
+   1.55,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#20",
+   1099.7,
+   1.98,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#21",
+   1101.68,
+   2.17,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#22",
+   1103.85,
+   1.78,
+   "e3e_garten_a"
+  ],
+  [
+   "handstand#23",
+   1105.63,
+   2.95,
+   "e3e_garten_a"
+  ]
+ ]
+}
