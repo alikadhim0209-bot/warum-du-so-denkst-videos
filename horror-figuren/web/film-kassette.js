@@ -75,7 +75,7 @@ const zuJ = () => j.kopfW, zuT = () => m.kopfW, rekB = () => RP.clone().add(v(0,
 const E0 = D('EIN'), E1 = E0 + 1.45, SB = E0 + 1.95, DR = SB + .55, PR = SB + 1.55, SP = PR + .12;   // Kassette liegt, Schnitt, Deckel zu, Taste
 const WL = D('KNARZ', 1.05), W1 = WL + 1.75, SETZ = w0('O5', 19, -.25);
 // Kassette hochhalten (Handflaeche zu ihr, Schrift zur Kamera) und ansehen
-const zeigK = () => ({ p: j.brust(.10, -.10, .30), F: j.dir(-.30, .92, .20), N: j.dir(-.12, .02, -1), pol: v(.8, -1, -.1), fi: 'pinzette' }), schauK = () => ({ p: j.brust(.10, -.13, .30), F: j.dir(-.42, .72, .52), N: j.dir(-.10, .45, -.9), pol: v(.8, -1, -.1), fi: 'pinzette' });
+const zeigK = () => ({ p: j.brust(.10, -.035, .30), F: j.dir(-.30, .92, .20), N: j.dir(-.12, .02, -1), pol: v(.8, -1, -.1), fi: 'pinzette' }), schauK = () => ({ p: j.brust(.10, -.13, .30), F: j.dir(-.42, .72, .52), N: j.dir(-.10, .45, -.9), pol: v(.8, -1, -.1), fi: 'pinzette' });
 const VK = .148, TK = .024, legK = (t) => { const f = imFach(), u = weich((t - E0 - .55) / .85), F = v(0, mix(-.10, -.42, u), 1).normalize(), N = v(0, -1, mix(-.10, -.42, u)).normalize(), p = f.p.clone().add(v(0, mix(.16, .012, u), mix(-.10, 0, u))); return { p: p.addScaledVector(F, -VK).addScaledVector(N, -TK), F, N, pol: v(1, .1, -.4), fi: 'pinzette', fest: true }; };
 const spitzeW = (q, s) => { const a = q.k[s + 'HandIndex2'].getWorldPosition(v(0, 0, 0)), b = q.k[s + 'HandIndex3'].getWorldPosition(v(0, 0, 0)); return b.clone().addScaledVector(b.clone().sub(a).normalize(), .021); };
 let korr = v(0, 0, 0);
@@ -113,7 +113,7 @@ const phT = (t) => t < WL - .01 ? { ort: [.40, 0, 0], sitz: .555, knie: .37 } : 
 const ORTE = [[0, -.40, -4.25, 6], [WL, -.10, -.95, 172], [w0('O5', 6, -.2), -1.0, -3.9, 20], [SETZ, -.22, -3.0, 2], [D('J6', -.2), -.14, -2.25, 2], [D('TRITT3', -.1), -.08, -1.60, 0], [D('O7', -.3), .0, -.74, 0]], woD = (t) => { let q = ORTE[0]; for (const x of ORTE) if (t >= x[0]) q = x; return q; };
 const RD = { emo: [[0, 'ruhig'], [w0('O7', 5), 'lauern', .8], [D('AUS', 1.35), 'irre', .85, .9]], blick: [[0, v(0, 1.2, 0)], [WL, () => m.kopfW], [SETZ, v(0, 1.1, 0)], [D('O7', -.3), v(.0, 1.15, 1.2)], [D('AUS', 1.2), v(0, 1.2, 2.2)]], rumpf: [[0, [4, 0, 0, 0, 0, 0]], [D('O7', -.3), [8, 0, 0, 0, 0, 0], .02], [w0('O7', 6), [30, 0, 0, 0, -.04, .02], 2.2], [D('AUS', 1.0), [62, 0, 6, 0, -.08, .05], 1.9]] };
 const DM = []; FD.obj.traverse((x) => { for (const y of x.material ? [x.material].flat() : []) if (y.color && !DM.some((z) => z[0] === y)) DM.push([y, y.color.clone()]); });
-const HELL = [[0, 0], [w0('O3', 2, -.1), .10], [D('KNARZ', -.04), .16], [WL, 0], [D('O4', -.12), .42], [D('J4', -.4), 0], [SETZ, .07], [D('J6', -.2), .09], [w0('T6', 4, -.1), .11], [D('TRITT3', -.1), .15], [D('J7', -.2), 0], [D('O7', -.3), .30], [D('AUS', .9), 1.1]], hellD = (t) => { let q = 0; for (const x of HELL) if (t >= x[0]) q = x[1]; return q; };
+const HELL = [[0, 0], [w0('O3', 2, -.1), .10], [D('KNARZ', -.04), .16], [WL, 0], [D('O4', -.12), .42], [D('J4', -.4), 0], [SETZ, .07], [D('J6', -.2), .09], [w0('T6', 4, -.1), .11], [D('TRITT3', -.1), .15], [D('J7', -.2), 0], [D('O7', -.3), .30], [D('AUS', .9), 1.5]], hellD = (t) => { let q = 0; for (const x of HELL) if (t >= x[0]) q = x[1]; return q; };
 function boden(t) {
   const he = hellD(t); for (const [y, c] of DM) y.color.copy(c).multiplyScalar(he);
   const q = woD(t); j.kopfW.set(-.40, 1.15, .1); m.kopfW.set(t > WL && t < SETZ ? .42 : .40, t > WL && t < SETZ ? 1.66 : 1.24, t > WL && t < SETZ ? -1.95 : .1); j.gegen = [m]; m.gegen = [j]; d.gegen = [];
@@ -177,7 +177,7 @@ A(D('T5', -.1), (t, u, q, X) => { FJ.obj.visible = false; nah(X.T, [.10, -.42, -
 A(D('O4', -.12), (t, u, q, X) => { FJ.obj.visible = false; nah(X.T, [.02, -.34, -.94], [.0, -.32, -.78], u, [-.05, -.02, 0], 40, .6); return { hatch: 1, unten: 1.25 }; });
 A(D('J4', -.4), (t, u, q, X) => { FT.obj.visible = FD.obj.visible = false; nah(X.J, [.06, -.14, 1.0], [.05, -.12, .86], u); });
 A(D('O5', -.12), (t, u) => aufRek(u, [-.03, .82, .26], [.03, .72, .36], [.12, .50, .82], [.16, .51, .88], 40));
-A(w0('O5', 6, -.15), (t, u, q, X) => { FJ.obj.visible = FD.obj.visible = false; cam.hoch = 150; cam(V([.70, .42, -3.70], [.62, .52, -3.50], u), [.40, 1.34, -1.95], 47, 1.0); return { hatch: 1, unten: 1 }; });
+A(w0('O5', 6, -.15), (t, u, q, X) => { FJ.obj.visible = FD.obj.visible = false; cam.hoch = 150; cam(V([.70, .42, -3.70], [.62, .52, -3.50], u), [.40, 1.22, -1.95], 49, 1.0); return { hatch: 1, unten: 1 }; });
 A(w0('O5', 16, -.12), (t, u) => aufRek(u, [.02, .80, .48], [.0, .77, .50], [-.04, .47, .765], [-.05, .47, .765], 32));
 A(SETZ, (t, u, q, X) => zwei(X.J, X.T, u, .05, .02, 1.0));
 A(D('J5', -.12), (t, u, q, X) => nah(X.J, [.12, -.04, 1.06], [.10, -.04, .96], u));
