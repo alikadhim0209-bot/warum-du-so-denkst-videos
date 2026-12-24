@@ -25,7 +25,7 @@ export function schluss(R, plan, S) {
     // Kamera wagenfest: k = Meter vor der Wagenmitte (Fahrtrichtung -x)
     const K = (k, y, z) => [x - k, y, ZW + z];
     fliege(cam, [[t0 - 0.1, K(1.95, 1.4, 0.02), K(-0.6, 1.05, 0), 58], [tH, K(2.6, 1.5, 0.02), K(-0.6, 0.85, 0), 55], [tB + 0.06, K(3.9, 1.95, 0.05), K(-0.6, 0.85, 0.1), 51], [mi(tB, tE, 0.5), K(8.6, 6.0, 0.6), K(-4, 1.8, 1.6), 50], [tE + 0.1, K(16.5, 13.2, 0.6), K(-14, 6.0, 2.2), 56]], t);
-    const h = feder(t, w('vehicle') - 0.3, w('vehicle') + 0.15); B.scale.setScalar(0.84); B.position.set(0.95, mi(0.6, 1.02, Math.min(1.04, h)), 0); B.rotation.set(-0.42, PI / 2, 0.04 * Math.sin(t * 5)); B.visible = h > 0.02;
+    const h = feder(t, w('vehicle') - 0.3, w('vehicle') + 0.15); B.scale.setScalar(0.84); B.position.set(0.95, mi(0.6, 1.085, Math.min(1.02, h)), 0); B.rotation.set(-0.42, PI / 2, 0.04 * Math.sin(t * 5)); B.visible = h > 0.02;
     mann.zeige({ gesicht: 'zufrieden', blick: [0.1, 0], nick: 0.03 * Math.sin(t * 6) }, cam, t); oma.zeige({ gesicht: t > w('vehicle') ? 'freude' : 'frech', schaut: cam, kopfneig: 0.06 * Math.sin(t * 5) }, cam, t);
     C.forEach((a, i) => a.zeige({ neulack: 0, dachschild: 1, schildlicht: 1, licht: 0.6, wackel: i }, t));
     // Dale rennt hinterher, Fahrgaeste mit Rollkoffern stroemen zum Hof
