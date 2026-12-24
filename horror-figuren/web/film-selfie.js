@@ -6,7 +6,7 @@ const plan = await (await fetch('/plan.json')).json(), Z = plan.zeilen; await do
 const ma_ = new M.Maschine(document.getElementById('c'), { w: W, h: H, ss: 1, erhalten: true }), G = document.getElementById('o').getContext('2d');
 const D = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, w0 = (k, i, d = 0) => Z[k].w[Math.min(i, Z[k].w.length - 1)].a + d;
 const emo = (name, m, p = [0, 0, 0], b = [0, 0], auf) => ({ name, m, p, b, auf });
-Object.assign(EMO, { schlaf: emo('Schlaf', { lid: 1, press: .1 }, [6, 0, 0], [0, 0], .02), malt: emo('Malt', { lid: .30, laecheln: .35, press: .1, b_hoch: .2 }, [8, 0, 2]), stutzt: emo('Stutzt', { lid: .28, b_innen: .9, b_runter: .3, spalt: .18, press: 0 }, [10, 0, 0]), mundlaecheln: emo('Mundlaecheln', { laecheln: .75, breit: .55, press: .15, auf: .95, b_innen: 1.0 }, [0, 0, 2], [0, 0], .3), bang: emo('Bang', { b_innen: 1.6, b_hoch: .35, auf: .75, ecke_runter: .35, spalt: .12, unterlippe: .2 }, [2, 0, -2], [0, 0], .5), sonnig: emo('Sonnig', { laecheln: 1.0, breit: .4, press: .12, kneif: .25, b_hoch: .3 }, [-2, 0, 7]), ehrlich: emo('Ehrlich', { laecheln: 1.75, breit: 1.25, oberlippe: 1.15, unterlippe: .7, kiefer: .30, auf: 1.15, b_hoch: .7 }, [2, 0, 9], [0, 0], .1) });
+Object.assign(EMO, { schlaf: emo('Schlaf', { lid: 1, press: .1 }, [6, 0, 0], [0, 0], .02), malt: emo('Malt', { lid: .30, laecheln: .35, press: .1, b_hoch: .2 }, [8, 0, 2]), stutzt: emo('Stutzt', { lid: .28, b_innen: .9, b_runter: .3, spalt: .18, press: 0 }, [10, 0, 0]), mundlaecheln: emo('Mundlaecheln', { laecheln: .75, breit: .55, press: .15, auf: .95, b_innen: 1.0 }, [0, 0, 2], [0, 0], .3), bang: emo('Bang', { b_innen: 1.6, b_hoch: .35, auf: .75, ecke_runter: .35, spalt: .12, unterlippe: .2 }, [2, 0, -2], [0, 0], .5), sonnig: emo('Sonnig', { laecheln: 1.0, breit: .4, press: .12, kneif: .25, b_hoch: .3 }, [-2, 0, 7]), ehrlich: emo('Ehrlich', { laecheln: 1.45, breit: 1.0, oberlippe: 1.15, unterlippe: .9, kiefer: .72, auf: 1.15, b_hoch: .7 }, [2, 0, 9], [0, 0], .1) });
 
 // ------------------------------------------------------------ Figuren, Handys, Orte
 const lad = async (n) => { const f = await M.ladeFigur('/modelle/sf-' + n + '.glb'); f.nm = n; f.obj.visible = false; return f; };
@@ -62,7 +62,7 @@ const tippen = (t, T) => { const g = ich.sp.griff?.Left; if (!g || !T?.length) r
 const LAGE = { x: .000, y: -.005, z: .185, kipp: 6, dreh: -3, roll: -2 };
 const meinHandy = (t, lage, T, griff) => { ich.sp.griff = { Left: GRIFFE[griff || 'k'].Left }; const L = ich.handyLage({ ...LAGE, ...lage }), m = tippen(t, T); ich.haende(t, [[-1e3, (t2, s, q) => ({ ...amGeraet(L, { pol: ich.leibD(-.75, -1, -.05).toArray() })(t2, s, q), ...(m ? { fi: m } : {}) })]], null); rein(handy); handy.licht.intensity = .03; dunkel(ich.sp, .80); if (ich.sp.griff?.Left) { const g = geraetAn(ich.sp, 'Left'); handy.position.copy(g.p); handy.quaternion.copy(g.q); } else { handy.position.copy(L.p); handy.quaternion.copy(L.q); } return L; };
 // echte Hand unter dem Bett. k = zurueckgezogen 0..1
-const handUnten = (t, k = 0) => { if (k >= 1) return; rein(unter.obj); unter.kopf(0, { p: [-.52, .20, .02], z: [.4, .12, .30], koerper: 62, atem: 0 }); unter.haende(0, null, [[-1e3, unter.flach([mix(.150, -.34, k), .006, .20], [0, -1, 0], [1, 0, .12], { pol: [-.2, .1, 1], fi: { f: [[6, 14, 10], [4, 12, 9], [5, 14, 10], [8, 18, 12]], d: [2, 10], s: 3 } })]]); };
+const handUnten = (t, k = 0, z = .20, x = 0) => { if (k >= 1) return; rein(unter.obj); unter.kopf(0, { p: [-.52 + x, .20, z - .18], z: [.4 + x, .12, z + .10], koerper: 62, atem: 0 }); unter.haende(0, null, [[-1e3, unter.flach([mix(.150 + x, -.34, k), .046, z], [0, -1, 0], [1, 0, .12], { pol: [-.2, .1, 1], fi: { f: [[-15, 4, 5], [-16, 3, 4], [-15, 4, 5], [-13, 6, 6]], d: [2, 10], s: 3 } })]]); };
 const nacht = (t, o = {}) => { welt.stimmung('nacht'); deckeA.position.set(0, 0, 0); deckeA.visible = !o.sitzt; deckeB.visible = !!o.sitzt; welt.wandglanz(o.wand || 0); glueh.m.material.opacity = (o.gl || 0) * .85; glueh.l.intensity = (o.gl || 0) * .16; if (!o.sitzt) atmen(deckeA, Math.round((o.atem ?? sin(t * 2 * PI * .85) * .5 + .5) * 30) / 30); };
 // Wandlicht steigt kurz vor jedem Summen an
 const VIBS = [[D('VIB1', .52), D('VIB1', .06), 2.2], [D('VIB2', .42), D('VIB2', .02), 1.8], [D('N2', -.02), D('GELESEN', .35), 3.6]], wandk = (t) => Math.max(0, ...VIBS.map(([, a, d]) => zw(t, a, a + .30) * (1 - zw(t, a + d - .5, a + d)))) * (.92 + .08 * sin(t * 5)), summ = (t) => VIBS.reduce((s, [z]) => s + (t > z && t < z + .55 ? .0009 * sin((t - z) * 150) : 0), 0);
@@ -92,13 +92,13 @@ const chat = (t) => { const V_ = [N.sf], uhr = t < D('VIB2') ? '3:17' : t < D('T
 const SCH = [], E = (t, ort, fn, o = {}) => SCH.push([t, { ort, fn, look: o.look || 'nacht', ...o }]);
 const still = (t, o) => { schlaf(t, o); sanft(ju, .25); };
 // 1 Handy leuchtet, dahinter Jule mit dem Ruecken zu dir
-const erstes = (t, u) => { nacht(t, { wand: .5 * zw(t, .15, .5) * (1 - zw(t, 2, 2.6)) }); still(t); const c = auge(t, { p: [-.13, 1.02, -.02], z: V([.50, .24, -.42], [.50, .25, -.44], u), fov: 66 }); meinHandy(t, { x: -.052, y: -.070, z: .270, kipp: 14, dreh: 10, roll: 5 }); handy.zeige('sperre', { uhr: '3:17', bild: bild.selfie, kopf: bild.selfie, neu: cl((t - .45) / .25) }); licht([.45, 1.0, -.1], .42); return c; };
-E(0, 'zimmer', (t, u) => { handUnten(t); return erstes(t, u); });
+const erstes = (t, u) => { nacht(t, { wand: .5 * zw(t, .15, .5) * (1 - zw(t, 2, 2.6)) }); still(t); const c = auge(t, { p: [-.13, 1.02, -.02], z: V([.50, .24, -.42], [.50, .25, -.44], u), fov: 66 }); meinHandy(t, { x: -.052, y: -.070, z: .270, kipp: 14, dreh: 10, roll: 5 }); handy.zeige('sperre', { uhr: '3:17', bild: bild.selfie, kopf: bild.selfie, neu: cl((t - .45) / .25) }); licht([.45, 1.0, -.1], .55); return c; };
+E(0, 'zimmer', (t, u) => { handUnten(t, 0, -.05, .215); return erstes(t, u); });
 const gross = (t, u, o = {}, T) => { nacht(t, { wand: o.wand ?? wandk(t) }); still(t); const c = auge(t, { p: EYE, z: o.z || [1.30, .62, -.62], fov: o.fov || mix(50, 47, u), atem: .3 }); const L = meinHandy(t, { ...o.lage, x: (o.lage?.x || 0) + summ(t) }, T, o.griff); licht([.2, 1.15, -.2], .30); return c; };
 E(w0('E0', 6, -.12), 'zimmer', (t, u) => { const c = gross(t, u, { fov: mix(58, 50, weich(u)) }); handy.zeige('sperre', { uhr: '3:17', bild: bild.selfie, kopf: bild.selfie, neu: 1 }); return c; });
 const AUF = w0('E1', 3, -.10);
 E(D('E1', -.10), 'zimmer', (t, u) => { const c = gross(t, u, { fov: mix(46, 43, u), lage: { y: -.028 + .012 * u }, griff: 'n' }, [[AUF, -.010, .004]]); if (t < AUF + .02) handy.zeige('sperre', { uhr: '3:17', bild: bild.selfie, kopf: bild.selfie, neu: 1 }); else handy.zeige('foto', { uhr: '3:17', bild: bild.selfie, zoom: mix(1.0, 1.08, zw(t, AUF, B('E1'))) }); return c; });
-E(w0('E1', 5, -.05), 'zimmer', (t, u) => { const c = gross(t, u, { fov: mix(47, 42, weich(u)) }); handy.zeige('foto', { uhr: '3:17', bild: bild.selfie, zoom: 1.08 }); return c; });
+E(w0('E1', 5, -.05), 'zimmer', (t, u) => { const c = gross(t, u, { fov: mix(47, 42, weich(u)) }); handy.zeige('foto', { uhr: '3:17', bild: bild.selfie, zoom: 1.08 }); return c; }, { uy: 640 });
 // 3 Wandlicht, Summen, Nachricht
 const wandbild = (t, u, a = 0) => { nacht(t, { wand: wandk(t) }); still(t); licht([.2, 1.2, .1], .50); return auge(t, { p: V([-.05, .92, -.10], [.02, .88, -.14], u), z: V([.98, .42, -.68], [1.02, .44, -.68], u), fov: 50, ohneIch: 1 }); };
 E(D('VIB1', -.12), 'zimmer', (t, u) => wandbild(t, u));
@@ -109,7 +109,7 @@ E(w0('E2', 6, -.10), 'zimmer', (t, u) => { nacht(t); still(t); licht([.30, .95, 
 const fleckP = () => { const o = ju.f.netze.find((q) => q.name.startsWith('fleck')), x = v(0, 0, 0); o.getVertexPosition(0, x); return x.applyMatrix4(o.matrixWorld); };
 E(w0('E2', 8, -.10), 'zimmer', (t, u) => { nacht(t); still(t); const f = fleckP(); licht([f.x - .25, f.y + .45, f.z + .1], .70); return auge(t, { p: [f.x + .02, f.y + .32, f.z + .09], z: [f.x - .02, f.y, f.z - .02], fov: mix(36, 31, u), ohneIch: 1, atem: .1 }); });
 E(B('E2', -4.30), 'zimmer', (t, u) => { const c = gross(t, u, { fov: 36, lage: { y: .010 }, wand: 0 }); handy.zeige('foto', { uhr: '3:17', bild: bild.selfie, ...mitte([bild.fleck[0], bild.fleck[1] - .02], mix(3.0, 3.3, u)) }); return c; });
-E(w0('E2', 10, -.12), 'zimmer', (t, u) => { nacht(t); still(t); licht([.3, 1.1, .0], .55); return auge(t, { p: V([.02, .74, .52], [.06, .70, .46], u), z: [.74, .34, -.28], fov: mix(48, 42, weich(u)), ohneIch: 1, atem: .2 }); });
+E(w0('E2', 10, -.12), 'zimmer', (t, u) => { nacht(t); still(t); licht([.15, 1.2, -.1], .85); return auge(t, { p: V([.0, .98, .12], [.08, .92, .04], u), z: [.72, .34, -.42], fov: mix(58, 52, weich(u)), ohneIch: 1, atem: .2 }); });
 // 5 Rueckblende: Abend, warmes Licht
 const abend = () => { welt.stimmung('abend'); welt.wandglanz(0); deckeA.visible = deckeB.visible = false; glueh.m.material.opacity = 0; glueh.l.intensity = 0; }, DU = [-.10, 1.12, .30];
 const JS = { ort: [.98, .30, -90], sitz: .53, knie: .40 };
@@ -135,7 +135,7 @@ E(D('VIB2', -.10), 'zimmer', (t, u) => wandbild(t, u + .4));
 E(D('VIB2', .72), 'zimmer', (t, u) => { chat(t); return gross(t, u, { fov: mix(48, 43, weich(u)) }); });
 // 8 Tuer, Matratze, Handy; Sonne im Selfie; Nacht im Fenster
 E(D('E4', -.25), 'zimmer', (t, u, q) => { nacht(t); still(t); const z = spur([[0, [-2.2, 1.05, .62]], [D('E4', .55), [.62, .30, -.40], .8]], t, (a, b, k) => V(a, b, k)); licht([-.6, 1.6, .5], .55); return auge(t, { p: [-.40, 1.10, -.05], z, fov: 58, ohneIch: 1 }); });
-E(w0('E4', 4, -.25), 'zimmer', (t, u) => { const k = zw(t, w0('E4', 7, -.2), w0('E4', 12, .1)), c = gross(t, u, { fov: mix(47, 42, u), lage: { y: -.005 }, wand: 0 }, null); handy.zeige('foto', { uhr: '3:18', unter: 'heute, 3:17', bild: bild.selfie, ...mitte(V([.5, .5], SO, k), mix(1, 2.2, k)) }); return c; });
+E(w0('E4', 4, -.25), 'zimmer', (t, u) => { const k = zw(t, w0('E4', 7, -.2), w0('E4', 12, .1)), c = gross(t, u, { fov: mix(47, 42, u), lage: { y: -.005 }, wand: 0 }, null); handy.zeige('foto', { uhr: '3:18', unter: 'heute, 3:17', bild: bild.selfie, ...mitte(V([.5, .5], SO, k), mix(1, 1.45, k)) }); return c; }, { uy: 640 });
 E(w0('E4', 13, -.15), 'zimmer', (t, u) => { nacht(t); still(t); return auge(t, { p: [-.35, 1.18, .55], z: V([-.42, 1.44, 2.5], [-.40, 1.50, 2.5], u), fov: mix(52, 45, weich(u)), ohneIch: 1 }); });
 // 9 deine Nachricht
 const TX = [[-.012, -.046], [-.004, -.050], [-.009, -.044], [-.002, -.048], [-.013, -.050], [-.006, -.046]];
@@ -144,8 +144,8 @@ E(D('GELESEN', .30), 'zimmer', (t, u) => { chat(t); return gross(t, u, { fov: 58
 E(D('TIPPT', .25), 'zimmer', (t, u) => { chat(t); return gross(t, u, { fov: mix(46, 41, weich(u)), lage: { y: .012 } }); });
 // 11 von der Seite: du setzt dich auf, unten hoert das Atmen auf
 const STILL = w0('E5', 7, .15), AT = (t) => (sin(Math.min(t, STILL) * 2 * PI * .85) * .5 + .5), seitlich = (t, kam) => { nacht(t, { atem: AT(t) }); schlaf(Math.min(t, STILL)); sanft(ju, .2); const c = kam(); const k = zw(t, D('E5', -.05), D('E5', 1.25)); spiel(we, t, { ort: [-.46, -.22, -90], sitz: .60, knie: .42, rumpf: [[0, [mix(-46, 6, k), 0, 0, 0, 0, 0]]], emo: [[0, 'ruhig']], blick: [[0, [-2.2, 1.0, .2]]] }, [[0, 'haengen']], [[0, 'haengen']]); beinlos(); dunkel(we, .20); return c; };
-E(D('E5', -.25), 'zimmer', (t, u) => { handUnten(t); const c = seitlich(t, () => auge(t, { p: V([1.22, .66, 1.42], [1.14, .64, 1.38], u), z: [-.38, .62, -.30], fov: 60, ohneIch: 1, atem: .1 })); licht([-.9, 1.7, .9], .6); return c; });
-E(w0('E5', 5, -.12), 'zimmer', (t, u) => { handUnten(t, zw(t, D('KNARZ', .22), D('KNARZ', .75))); const c = seitlich(t, () => auge(t, { p: V([.17, .20, 1.50], [.16, .17, 1.38], u), z: V([-.03, .15, -.1], [.0, .09, -.1], u), fov: mix(54, 46, weich(u)), ohneIch: 1, atem: .1 })); licht([.35, .8, .95], .55); return c; });
+E(D('E5', -.25), 'zimmer', (t, u) => { handUnten(t); const c = seitlich(t, () => auge(t, { p: V([1.22, .66, 1.42], [1.14, .64, 1.38], u), z: [-.38, .62, -.30], fov: 60, ohneIch: 1, atem: .1 })); licht([.5, 1.6, 1.0], .6); return c; });
+E(w0('E5', 5, -.12), 'zimmer', (t, u) => { handUnten(t, zw(t, D('KNARZ', .22), D('KNARZ', .75)), .20, .14); const c = seitlich(t, () => auge(t, { p: V([.30, .34, 1.02], [.28, .30, .90], u), z: V([.05, .10, .1], [.06, .04, .15], u), fov: mix(54, 46, weich(u)), ohneIch: 1, atem: .1 })); licht([.35, .8, .95], .55); return c; });
 // 12 die Hand als dunkler Umriss, Blitz, Foto geht als kleine Kachel weg
 const BLITZ = w0('E6', 5, .05);
 E(D('E6', -.30), 'zimmer', (t, u) => { nacht(t); still(t); const c = auge(t, { p: [-.38, 1.12, .30], z: [-.44, 1.34, 2.5], fov: 56, atem: .5 }); ich.haende(t, [[-1e3, ich.frei(-.10, -.40, .30, [0, .8, .4], [0, 0, 1])], [D('E6', .1), ich.frei(-.028, -.135, .33, [.05, 1, .06], [.1, 0, 1], { f: [[-2, 8, 5], [-3, 7, 5], [-3, 9, 6], [-2, 11, 7], [2, 12, 8]], d: [-18, 4], s: 9 }), .9]], null); const b = Math.max(0, 1 - Math.abs(t - BLITZ) / .05); licht([-.25, 1.3, .35], .0 + 2.5 * b); return c; }, { malen: (t) => { const q = t - BLITZ, k = q < 0 ? 0 : q < .07 ? 1 : Math.exp(-(q - .07) * 7); if (k > .01) { G.globalAlpha = k; G.fillStyle = '#f6f9ff'; G.fillRect(0, 0, W, H); G.globalAlpha = 1; } } });
@@ -173,15 +173,15 @@ const HL = (t) => { const z = .0025; return { p: v(.81 + ns(t * 9, 2) * z, .755 
 const zeigArm = (t) => { const L = HL(t); L.p.y -= Y0; return amGeraet(L, { pol: [-.1, -1, .3] }); };
 const zeigt = (t, o) => { nahS(t, 0, { emo: o.emo, blick: o.blick || [[0, [-.1, .85, -.36]]], L: [[0, knieArme(1)]], R: [[0, (a, s, p) => zeigArm(t)(a, s, p)]], zittern: .7 }); rein(handyJ); if (ju.griff?.Right) { const l = geraetAn(ju, 'Right'); handyJ.position.copy(l.p); handyJ.quaternion.copy(l.q); } else { const l = HL(t); handyJ.position.copy(l.p); handyJ.quaternion.copy(l.q); } handyJ.zeige('foto', { uhr: '3:20', titel: 'Du', unter: 'heute, 3:20', bild: bild.meins, ...mitte([mix(NAGEL[0][0], NAGEL[5][0], .5), NAGEL[2][1] + .10], 1.45) }); licht([.35, 1.15, -.05], .95, '#e9e4ee'); };
 const FE = [[0, 'bang'], [D('J1', 1.9), 'bang', 1.15]];
-E(D('J1', -.62), 'zimmer', (t, u) => { zeigt(t, { emo: FE }); return auge(t, { p: V([.08, 1.04, -.35], [.14, 1.03, -.35], u), z: [1.16, .80, -.355], fov: mix(46, 42, u), ohneIch: 1, zittern: .2 }); });
+E(D('J1', -.62), 'zimmer', (t, u) => { zeigt(t, { emo: FE }); return auge(t, { p: V([.08, 1.04, -.35], [.14, 1.03, -.35], u), z: [1.16, .80, -.355], fov: mix(46, 42, u), ohneIch: 1, zittern: .2 }); }, { uy: 1790 });
 const foto = (t, K, bz) => { SICHT.kamera = FK; meinFoto(t); const k = spur(K, t, (a, b, s) => V(a, b, s), .30, 0); ausschnitt(...k); return FK; };
 const T5 = [w0('J1', 3), w0('J1', 5)], SE = (b) => [NAGEL[5][0] + .10, NAGEL[5][1] + .02, b], NG = (i, b) => [...NAGEL[i], b];
 E(w0('J1', 3, -.10), 'zimmer', (t, u) => foto(t, [[0, NG(0, .34)], ...[1, 2, 3, 4].map((i) => [w0('J1', 3, -.10) + i * .28, NG(i, .32), .24])]), { look: 'blitz', foto: 1 });
 E(D('J1', 2.35), 'zimmer', (t, u) => { zeigt(t, { emo: FE }); const k = ju.kopfW; return auge(t, { p: [.36, k.y + .015, -.40], z: [k.x, k.y - .03, k.z], fov: mix(33, 31, u), ohneIch: 1, zittern: .2 }); });
 E(w0('J1', 9, -.10), 'zimmer', (t, u) => foto(t, [[0, [...V(NAGEL[4], NAGEL[5], .3), .36]], [w0('J1', 9, .1), SE(.44), .5], [w0('J1', 11, .3), SE(.34), 1.0]]), { look: 'blitz', foto: 1 });
-E(D('GESICHT', -.08), 'zimmer', (t, u) => foto(t, [[0, [NAGEL[6][0], NAGEL[6][1], mix(.62, .50, weich(u))]]]), { look: 'blitz', foto: 1 });
+E(D('GESICHT', -.08), 'zimmer', (t, u) => foto(t, [[0, [NAGEL[6][0], NAGEL[6][1] + .030 * weich(u * 1.6), mix(.62, .27, weich(u * 1.6))]]]), { look: 'blitz', foto: 1 });
 // 18 letztes Bild = erstes Bild
-const ENDE = B('GESICHT', .02); E(ENDE, 'zimmer', (t, u) => { handUnten(0); return erstes(cl((t - ENDE - 2.35) / .45) * .45 * 0 + Math.max(0, t - plan.dauer + .9) * 0, 0); });
+const ENDE = B('GESICHT', .02); E(ENDE, 'zimmer', (t, u) => { handUnten(0, 0, -.05, .215); return erstes(cl((t - ENDE - 2.35) / .45) * .45 * 0 + Math.max(0, t - plan.dauer + .9) * 0, 0); });
 SCH.sort((a, b) => a[0] - b[0]);
 // Traenen: je Auge eine duenne Bahn
 function weinen(t, a) { const z = { tra: 6 * cl((t - a) / 1.6) ** 1.25, trb: 6 * cl((t - a - .5) / 1.7) ** 1.25 }; for (const o of ju.f.netze) { const T = o.morphTargetDictionary; if (T?.tra0 === undefined) continue; for (const k in z) for (let i = 0; i < 6; i++) o.morphTargetInfluences[T[k + i]] = cl(z[k] - i); } }
