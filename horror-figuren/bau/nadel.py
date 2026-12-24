@@ -137,9 +137,15 @@ def schalende(f, farbe, x0=.10, l=1.75, b=.36):
         T += [(o, o+2, o+1), (o+1, o+2, o+3)]
     V = np.array(V, float); R = V - [0, 0, .06]; k = len(V); T = T + [(c + k, b_ + k, a + k) for a, b_, c in T]; V = np.vstack([V, R]); C = np.array(C + C); u = f.nur('Spine2'); f.dazu('schalende', Teil(V, T, C, np.tile(u, (len(V), 1)), kante=.7)); return f
 def guertel(f, y, farbe, schnalle, h=.30):
-    P = np.vstack([t.V for t in f.teile['kleidung']]); P = P[(abs(P[:, 1] - y) < .25)]; P = P[abs(P[:, 0]) < 1.75]; z0 = (P[:, 2].max() + P[:, 2].min())/2; rx, rz = np.abs(P[:, 0]).max() + .05, np.ptp(P[:, 2])/2 + .05; n = 48; V = []; T = []
-    for r_, yy in ((-.10, -h/2), (.03, -h/2), (.05, -h/2 + .04), (.05, h/2 - .04), (.03, h/2), (-.10, h/2)):
-        for i in range(n): a = 2*np.pi*i/n; e = (np.abs(np.sin(a))**2.6 + np.abs(np.cos(a))**2.6)**(-1/2.6); V.append([np.sin(a)*e*(rx + r_), y + yy, z0 + np.cos(a)*e*(rz + r_)])
+    """Guertel folgt dem Umriss der Taille: unten auf dem Rock, oben eng an der Jacke, nicht auf einem Einheitsoval"""
+    K = f.teile['kleidung']; n = 64; V = []; T = []; A = np.arange(n)*2*np.pi/n; D = np.c_[np.sin(A), np.cos(A)]; J, Ro = K[-2].V, K[-1].V
+    q = J[(abs(J[:, 0]) < 2) & (abs(J[:, 1] - y) < .15)]; z0 = (q[:, 2].max() + q[:, 2].min())/2
+    def umriss(P): C = P[abs(P[:, 0]) < 2][:, [0, 2]] - [0, z0]; tr = (C @ D.T).max(0); return np.min(np.where(D @ D.T > .05, tr[None]/np.maximum(D @ D.T, .05), 99), 1)
+    ob = umriss(J[(J[:, 1] > y + h/2 - .10) & (J[:, 1] < y + h/2 + .25)]) + .02; un = np.maximum(umriss(np.vstack([J, Ro])[(np.r_[J, Ro][:, 1] > y - h/2 - .06) & (np.r_[J, Ro][:, 1] < y + .02)]), ob - .02) + .02
+    rz = (ob[0] + un[0])/2
+    for r_, yy in ((-.10, -h/2), (.03, -h/2), (.05, -h/2 + .04), (.05, h/2 - .04), (.03, h/2), (-.14, h/2)):
+        k = yy/h + .5; R = un*(1-k) + ob*k
+        for i in range(n): V.append([D[i, 0]*(R[i] + r_), y + yy, z0 + D[i, 1]*(R[i] + r_)])
     for i in range(5):
         for j in range(n): a, b = i*n + j, i*n + (j+1) % n; T += [(a, b, a+n), (b, b+n, a+n)]
     V = np.array(V); f.an('Hips' if 0 else 'Spine', (V, np.array(T), np.tile(hexc(farbe), (len(V), 1))), name='guertel'); f.an('Spine', quader(.34, h*1.12, .06, [0, y, z0 + rz + .07], schnalle), name='schnalle', kante=.8); return f
@@ -163,7 +169,7 @@ def frau():       # Anfang dreissig, dunkelbraune schulterlange Haare, weinroter
     f.striche_gesicht(jung=1, ringe=1, wimpern=4, form='normal', brauen=.055, braue='#33201a').augen(rp=.13, ri=.41, iris='#5b7a46').mund(zahn='#f6f1e6')
     f.haar(dict(pony=26, seite=-24, hinten=-44, langvorn=1.25, lang=1.0, farbe='#3a2219', breite=18, wild=.8, dicke=.13, bausch=.35, scheitel=22, stirn=40))
     f.kleid('toigo_wool_pants', ['#2a2c36']).kleid('toigo_ankle_boots_female', ['#3b2219'])
-    mantel(f, '#8c2231', .19, 5.2, .22); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*.14; guertel(f, naht(f), '#3b2219', '#c9a550'); schal(f, '#e6dcc4'); return schalende(f, '#e6dcc4')
+    mantel(f, '#8c2231', .19, 5.2, .22); r_ = f.teile['kleidung'][-1]; k_ = np.clip((naht(f) - r_.V[:, 1])/1.3, 0, 1)[:, None]; r_.V += (r_.N*[1, 0, 1])*(.14*k_ - .09*(1 - k_)); guertel(f, naht(f), '#3b2219', '#c9a550'); schal(f, '#e6dcc4'); return schalende(f, '#e6dcc4')
 
 @fig
 def mann():       # der Verfolger: gross, dunkle Kapuzenjacke, schwarzes Tuch vor Mund und Nase, blaue Handschuhe
