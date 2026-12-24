@@ -42,3 +42,9 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 1. Testbild jeder Einstellung ansehen, bevor der ganze Film gerendert wird.
 2. `film/pruefe.js` und `film/griffpruefe.js`.
 3. Fertigen Film als Bildübersicht durchsehen (Hände, Gesichter, Gang, Durchdringungen, Licht, Untertitel), Störendes beheben, geänderte Stellen neu rendern und noch einmal ansehen.
+
+## Geräusche und Stimmen (Nutzer, 24.12.)
+- **Echte Geräusche statt künstlich berechneter.** Zuerst die gemeinsame Sammlung nehmen: `klaenge/KATALOG.json` (Türen, Schritte, Klopfen, Stoff, Atem, Telefon, Regen, Wind, Auto, Uhr, Herzschlag, Schreck und mehr). Laden: `creative_get_flow_run_status` mit `flow_id` und `session_ids` aus dem Katalog aufrufen (kostet nichts, höchstens 20 je Aufruf), Antworten speichern, dann `python3 klaenge/holen.py <ordner> <antwort.json> …`. Die WAV-Dateien nicht ins öffentliche Repo legen.
+- Fehlt ein Geräusch: einmal mit ElevenLabs erzeugen (`creative_generate_in_flow`, `sfx`, `eleven_text_to_sound_v3`, `generations_count: 1`, gleiche `flow_id`, rund 5 Credits), höchstens 8 neue je Film, Namen und `session_id` in der Abgabe nennen, damit sie in den Katalog kommen.
+- Jedes Geräusch sitzt genau auf der sichtbaren Bewegung: ein Schritt je Fußaufsatz (Einzelschritte aus der Aufnahme schneiden), Klick beim Klicken. Schritte, Klopfen und Kleidung leiser als die Stimme, Raumklang passend zum Ort. Aufnahmen nicht hörbar in Schleife, nicht zweimal hintereinander gleich.
+- **Kein Film geht ohne ElevenLabs-Stimmen online.** Reicht das Guthaben nicht: Film mit Platzhalter-Stimme (kostenlos, edge-tts) fertig bauen, deutlich als „noch nicht hochladen“ melden und warten, bis der Nutzer nachgefüllt hat. Dann echte Stimmen einsetzen und Mund und Untertitel neu anpassen.
