@@ -4,7 +4,7 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Zwei Abschnitte
 **Abschnitt 1, sofort:** Drehbuch und Plan. Danach anhalten.
-**Abschnitt 2, erst wenn `@parent` oder der Nutzer in der Sitzung „weiter“ sagt:** Stimmen, Figuren, Orte, Rendern. Grund: Das Wochenlimit des Nutzers ist bis So 27.12., 17:00 Uhr fast aufgebraucht, und das Stimmen-Guthaben reicht für die langen Filme noch nicht. Bis dahin keine Stimmen erzeugen, nichts rendern, keine Agenten starten.
+**Abschnitt 2, freigegeben am 24.12. vom Nutzer („Die sollen jetzt gebaut werden“):** Figuren, Orte, Requisiten, Ton, Rendern. Stimmen sind fertig (`film/stimme/`, Zweig `claude/affectionate-gates-2uiy6z` oder eigener Zweig). Das Claude-Wochenlimit ist bis So 27.12., 17:00 Uhr fast aufgebraucht: sparsam arbeiten, keine Agenten, nach jedem fertigen Stück committen und pushen, damit bei einer Unterbrechung nichts verloren geht und sofort weitergemacht werden kann.
 
 ## Abschnitt 1
 1. `film/<name>.md`: vollständiges Drehbuch mit jeder gesprochenen Zeile, Figur, Ort, sichtbarer Handlung und Geräusch. Gesprochener Text höchstens 7.000 Zeichen einschließlich Regieanweisungen; der Rest der Zeit lebt von Bild, Stille und Geräusch.
@@ -15,7 +15,8 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Abschnitt 2 (Vorgaben)
 - In Teilen von 60 bis 90 Sekunden bauen, prüfen und rendern, jeden Teil sofort committen, damit bei einer Unterbrechung nichts verloren geht. Langes Rendern im Hintergrund, 4 Prozesse.
-- Stimmen: je Figur wenige Aufnahmen, nie wiederholen, vorher Guthaben prüfen.
+- **Schneller fertig werden (Wunsch des Nutzers, 24.12.):** Erst baut der Film-Chat allein alle Figuren, Orte und Requisiten und prüft ein Testbild jeder Einstellung. Dann Stand committen und `@parent` melden: Der startet zwei Helfer-Chats, die nur rendern. Jeder der drei Chats rendert ein Drittel der Bilder vom selben Commit und legt sein Stück als Videodatei ohne Ton auf einen eigenen Zweig. Der Film-Chat fügt zusammen, legt den Ton darunter und prüft den ganzen Film.
+- Stimmen: je Figur wenige Aufnahmen, nie wiederholen, vorher Guthaben prüfen. Reicht es nicht für den ganzen Film, mit Platzhalter-Stimme fertig bauen und auf das Nachfüllen durch den Nutzer warten; so nie hochladen.
 - Fertige Datei unter 95 MB ins Repo (Grenze von GitHub: 100 MB), Bildqualität dabei ansehen.
 - Nichts hochladen oder einplanen ohne Ja des Nutzers.
 
