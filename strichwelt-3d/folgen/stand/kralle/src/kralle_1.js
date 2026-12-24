@@ -1,126 +1,102 @@
-// Einstellungen 0 bis 2a: Hydrant, Scheiben, Schlauch, Strafzettel, Feuerwache (ein Ort, Mittag)
-import { THREE, V, Kamera, stoss, zitter, stadt, Scherben, Schlauch, Ding, LOOKS, variante, imWagen, bewegung, effekt, requisite, weich, misch, klemm, an, rasch, fall, feder, limo, Fahrzeug, Buehne, einstellung, gang, amWagen, linsenzettel, dalmatiner, hotdogwagen, spur, mische, posenspur, canvasTex, raeume } from './kralle_hilfe.js';
+// Fahrt 1 (0 bis "So the next week"): EINE Fahrt. Aus der Hoehe die Hauptstrasse hinunter, Dale schwingt vor den Hydranten, Loeschzug,
+// Scheiben, Schlauch durch den Wagen, Strafzettel als Serviette, Hechtsprung durchs Fenster, Wegfahrt die Strassenflucht hinunter.
+import { THREE, V, Kamera, stoss, stadt, Scherben, Schlauch, Ding, LOOKS, imWagen, bewegung, effekt, weich, misch, klemm, fall, limo, Fahrzeug, Buehne, gang, amWagen, spur, posenspur, raeume, baumweg } from './kralle_hilfe.js';
+import { fliege, weg, leute, querverkehr, fernverkehr } from './kralle_a1.js';
 
 export const szenen = (plan) => [{ id: 'block', ab: 0, bau: block }];
 const ENDX = -2.62, Z0 = 5.3;
 
-function duftbaum() {
-  const t = canvasTex(128, 170, (c) => { c.fillStyle = '#17141a'; c.fillRect(60, 0, 6, 40); const P = [[64, 24], [104, 74], [84, 72], [116, 116], [90, 114], [122, 150], [76, 150], [76, 166], [52, 166], [52, 150], [6, 150], [38, 114], [12, 116], [44, 72], [24, 74]]; c.beginPath(); P.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fillStyle = '#1f9d4a'; c.lineWidth = 8; c.lineJoin = 'round'; c.stroke(); c.fill(); c.fillStyle = '#fff'; c.font = '900 24px "Libre Franklin"'; c.textAlign = 'center'; c.fillText('FRESH', 64, 134); });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.2), new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); m.renderOrder = 3; return m;
-}
-
-function block(R, plan, S) {
-  const w = (s, n) => plan.an(s, n), e = (s, n) => plan.ende(s, n);
-  const o = stadt(R, { stimmung: 'tag' }), P = o.punkte, cam = new Kamera(48), B = new Buehne(o, 'tag');
-  const a = B.neu(limo()), dale = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' });
-  const D = B.fig('dale'), F1 = B.fig('feuerwehr1'), F2 = B.fig('feuerwehr2'), C = B.fig('polizist');
-  P.verbotsschild.position.set(0.0, 0.14, 6.62); P.verbotsschild.rotation.y = Math.PI / 2 - 0.12;
-  raeume(o, [3.0, 6.0, -0.002, 0.006, 0.6, 2.6]); // Asphaltflicken
-  const wagen = hotdogwagen(o); wagen.position.set(-9.4, 0.14, 8.1); B.L.push(wagen);
+function block(R, plan) {
+  const w = (s, n) => plan.an(s, n), o = stadt(R, { stimmung: 'tag', schatten: 30 }), P = o.punkte, cam = new Kamera(52), B = new Buehne(o, 'tag');
+  o.fokusWeite = 9;
+  const a = B.neu(limo()), dale = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' }), D = B.fig('dale'), F1 = B.fig('feuerwehr1'), F2 = B.fig('feuerwehr2'), C = B.fig('polizist'), C2 = B.fig('polizist2');
+  const lz = B.neu(new Fahrzeug('feuerwehr', { umlicht: 10, glasFront: 0.35, glasSeite: 0.4 }));
+  P.verbotsschild.position.set(1.5, 0.14, 5.75); P.verbotsschild.scale.setScalar(1.15); P.verbotsschild.rotation.y = -Math.PI / 2 - 0.25;
+  raeume(o, [3.0, 6.0, -0.002, 0.006, 0.6, 2.6]);                      // Asphaltflicken
+  raeume(o, [-7.3, -5.6, 0.1, 6, 5.4, 6.7]); raeume(o, [-9.1, -8.3, 0.1, 2, 5.4, 6]); raeume(o, [-10.1, -9.1, 0.1, 2, 5.6, 6.6]); // Laterne, Parkuhr, Papierkorb im Kamerapfad
+  P.ampel.stelle('gruen');
   // Zeiten
-  const tSmash = w('smash'), tFen = w('windows'), cutB = w('firemen') + 0.1, cutC = w('and', 1) + 0.02, tWasser = w('car', 1) - 0.05, cutD = w('He', 2) - 0.05, tGriff = w('wipes') - 0.12, tMund = w('wipes') + 0.12, cutE = w('drives') - 0.05, tPapier = w('paper'), cutF = w('So', 2) - 0.06, tTor = w('week'), tBrems = w('firehouse');
-  const xEin = (t) => ENDX - 9 * (1 - klemm((t + 0.6) / 1.26)) ** 2;   // Einfahrt
-  // Effekte
-  const fx = {
-    qualm: effekt.reifenqualm({ quelle: [(t) => [xEin(t) - 1.4, 0, Z0 - 0.8], (t) => [xEin(t) + 1.4, 0, Z0 - 0.8]], t0: 0, t1: 0.6, art: 'dick', groesse: 0.8 }),
-    rauch: effekt.rauch({ ort: [-9.4, 1.6, 8.1], t0: -5, art: 'schwarz', groesse: 1.5, hoehe: 5 }), feuer: effekt.flamme({ ort: [-9.4, 1.15, 8.1], t0: -5, laenge: 1.7, dicke: 0.55 }), feuer2: effekt.flamme({ ort: [-9.0, 1.15, 8.2], t0: -5, laenge: 1.2, dicke: 0.4 }),
-    glasA: effekt.glasbruch({ ort: [ENDX + 0.32, 1.16, Z0 - 0.83], w: 0.86, h: 0.42, normale: [0.35, 0.1, -1], t0: tSmash, tempo: 4.6, netz: 0.075 }), glasB: effekt.glasbruch({ ort: [ENDX + 0.32, 1.22, Z0 + 0.83], w: 0.86, h: 0.42, normale: [0, 0.15, 1], t0: tFen, tempo: 3.2, netz: 0.08 }),
-    qualm2: effekt.reifenqualm({ quelle: [(t) => [xWeg(t) - 1.4, 0, zWeg(t) - 0.8], (t) => [xWeg(t) - 1.4, 0, zWeg(t) + 0.8]], t0: cutE + 0.1, t1: cutE + 1.0, art: 'zart' }),
-    funken: effekt.funken({ ort: (t) => [xWeg(t) - 5.2, 0.05, zWeg(t) - 1.6], t0: cutE + 0.35, dauer: 2.2, n: 160, richtung: [-1, 0.5, 0], tempo: 2.6 }),
-    qualmFw: effekt.reifenqualm({ quelle: [[17.1, 0, 8.2], [18.9, 0, 8.2]], t0: tBrems - 0.4, t1: tBrems + 0.05, art: 'dick', groesse: 0.9, richtung: [0, 0, 1] }),
+  const tHalt = w('hydrant') - 0.05, tSmash = w('smash'), tFen = w('windows'), tRun = w('and', 1), tWasser = w('car', 1) - 0.05, tGriff = w('wipes') - 0.1, tMund = w('wipes') + 0.12, tTick = w('ticket'), tSprung = w('and', 2) - 0.16, tLos = w('drives') + 0.04, tPap = w('paper'), tStop = w('stop', 1), ende = w('So', 2);
+  // Einfahrt des Wagens: Spur -> Bordstein
+  const xEin = (t) => ENDX - 13 * (1 - klemm((t + 0.25) / (tHalt + 0.25))) ** 2, zEin = (t) => misch(1.7, Z0, weich(-10.6, -3.4, xEin(t)));
+  const xWeg = (T) => ENDX + 2.75 * Math.max(0, T - tLos) ** 2, zWeg = (T) => misch(Z0, 1.35, weich(-2.2, 3.2, xWeg(T)));
+  const xLz = (t) => 5.4 + 26 * (1 - klemm((t + 0.35) / 1.95)) ** 2;
+  // Brand im Haus nebenan
+  const FE = [5.95, 6.3, 9.2], fx = {
+    rauch: effekt.rauch({ ort: [FE[0], FE[1] + 0.6, 8.9], t0: -6, art: 'schwarz', groesse: 2.4, hoehe: 9, dichte: 1, wind: [0.35, 0, -0.5] }), feuer: effekt.flamme({ ort: [FE[0] - 0.25, FE[1] - 0.75, 9.0], t0: -6, t1: 99, laenge: 2.3, dicke: 0.6 }), feuer2: effekt.flamme({ ort: [FE[0] + 0.4, FE[1] - 0.75, 9.0], t0: -6, t1: 99, laenge: 1.6, dicke: 0.45 }),
+    qualm: effekt.reifenqualm({ quelle: [(t) => [xEin(t) - 1.4, 0, zEin(t) - 0.8], (t) => [xEin(t) - 1.4, 0, zEin(t) + 0.8]], t0: 0, t1: tHalt, art: 'dick', groesse: 0.8 }),
+    glasA: effekt.glasbruch({ ort: [ENDX + 0.32, 1.16, Z0 - 0.83], w: 0.86, h: 0.42, normale: [-0.35, 0.15, -1], t0: tSmash, tempo: 4.6, netz: 0.075 }), glasB: effekt.glasbruch({ ort: [ENDX + 0.32, 1.22, Z0 + 0.83], w: 0.86, h: 0.42, normale: [-0.3, 0.3, 1], t0: tFen, tempo: 3.6, netz: 0.08 }),
+    qualm2: effekt.reifenqualm({ quelle: [(t) => [xWeg(t) - 1.4, 0, zWeg(t) - 0.8], (t) => [xWeg(t) - 1.4, 0, zWeg(t) + 0.8]], t0: tLos, t1: tLos + 1.0, art: 'dick', groesse: 0.7 }),
+    brunnen: effekt.hydrant({ ort: [0, 0.72, 5.95], hoehe: 3.4, t0: tLos + 0.12, boden: 0.14 }),
+    zettel: effekt.zettelsturm({ art: 'explosion', ort: [5.2, 1.9, 2.5], t0: tStop + 0.02, n: 26, hoch: 2.2, weit: 1.6 }),
   };
   for (const k in fx) B.neu(fx[k]);
-  const splitA = B.neu(new Scherben({ art: 'glas', ort: [ENDX + 0.32, 1.2, Z0 - 0.9], wurf: [1.3, 1.4, -3.6] })), splitB = B.neu(new Scherben({ art: 'glas', ort: [ENDX + 0.32, 1.2, Z0 + 0.6], wurf: [0.2, 1.2, -1.6], seed: 7 }));
-  const schl = B.neu(new Schlauch({ r: 0.062, P: [[0, 0, 0], [1, 0, 0]] })), schl2 = B.neu(new Schlauch({ r: 0.062, P: [[0, 0, 0], [1, 0, 0]] })), baum = B.neu(duftbaum());
-  const zet = B.neu(new Ding({ was: 'strafzettel' }, { licht: 'tag' })), zet2 = B.neu(new Ding({ was: 'strafzettel' }, { licht: 'tag' })), linse = linsenzettel(o.scene), hut = B.neu(new Ding({ hut: 'polizei' }, { licht: 'tag' }));
-  const lz = B.neu(new Fahrzeug('feuerwehr', { umlicht: 14, ...{ glasFront: 0.35, glasSeite: 0.4 } })), hund = B.neu(dalmatiner({ licht: 'tag' })), G1 = imWagen(lz, LOOKS.feuerwehr1, 'fahrer', { licht: 'tag' });
-  const wasser = B.neu(effekt.wasserstrahl({ ort: [0, 0.75, 5.95], richtung: [0.5, 1, -0.5], tempo: 4, t0: tWasser, t1: tWasser + 0.5 }));
-  // Wegfahrt: vom Bordstein in die Spur, dann Vollgas auf die Kamera zu
-  function xWeg(T) { const t = Math.max(0, T - cutE - 0.1); return ENDX + (t < 1.6 ? 2.9 * t * t : 7.424 + 9.28 * (t - 1.6)); }
-  function zWeg(T) { return misch(Z0, 1.2, weich(cutE + 0.15, cutE + 1.35, T)); }
-  const parkt = (x, z, q = {}, t = 0) => { a.g.position.set(x, 0.07, z); a.g.rotation.set(-0.087, 0, 0); a.zeige({ strecke: x, ...q }, t); };
-  const immer = (T) => { B.an(wagen); };
+  const splitA = B.neu(new Scherben({ art: 'glas', ort: [ENDX + 0.32, 1.2, Z0 - 0.9], wurf: [-1.3, 1.4, -3.2] }));
+  const schl = B.neu(new Schlauch({ r: 0.068, P: [[0, 0, 0], [1, 0, 0]] })), zet = B.neu(new Ding({ was: 'strafzettel' }, { licht: 'tag' }));
+  const quer = querverkehr(o), fern = fernverkehr(o, [{ z: 1.6, v: 8, n: 3 }, { z: -1.6, v: -8, n: 6 }], [[-80, 46]]);
+  const pass = leute(B, [[0, 21, 7.6, -1.1], [3, 6.5, -7.4, 1.0], [5, 15, -7.9, -1.2], [2, -4, -7.2, 1.15], [6, 29, 7.9, -1.0], [8, 24, -7.3, 1.1]]);
+  // Schaulustige am Brandhaus
+  const gaff = [[1, 10.6, 7.6], [4, 11.8, 7.0], [7, 9.4, 7.0]].map(([i, x, z]) => { const f = B.fig(LOOKS['passant' + (i + 1)] || LOOKS.oma); return { f, x, z }; });
+  // Schlauch: vom Loeschzug zum Fahrerfenster, durch den Wagen, zum Hydranten
+  const BODEN = [[3.6, 0.95, -0.35], [2.7, 0.12, 0.5], [1.0, 0.07, 1.5], [-0.5, 0.16, 2.6], [-1.15, 0.85, 3.25]];
+  const bahn = new THREE.CatmullRomCurve3([[-1.15, 0.85, 3.25], [ENDX + 0.75, 1.28, 3.95], [ENDX + 0.3, 1.12, Z0 - 0.95], [ENDX + 0.24, 1.0, Z0], [ENDX + 0.22, 1.1, Z0 + 0.92], [ENDX + 0.7, 0.72, Z0 + 1.45], [-1.0, 0.5, 6.75], [-0.35, 0.6, 6.3], [-0.16, 0.66, 6.02]].map((p) => new V(...p)), false, 'centripetal'), LN = 40, BP = bahn.getSpacedPoints(LN);
+  const schlauchBis = (u) => { const n = Math.max(2, Math.floor(u * LN) + 1), L = BP.slice(1, n).map((p) => p.toArray()); L.push(bahn.getPointAt(klemm(u, 0.02, 1)).toArray()); return [...BODEN, ...L.filter((_, i) => i % 3 === 2 || i === L.length - 1)]; };
 
-  // 0a: Einparken, Dale schlendert auf die Kamera zu
-  const s0a = (t) => {
-    const b = bewegung(xEin, t), auf = weich(0.5, 0.68, t) - weich(1.15, 1.4, t), raus = t > 0.66;
-    B.an(a, fx.qualm, fx.rauch, fx.feuer, fx.feuer2); parkt(b.x, Z0, { nick: b.nick * 1.2 + 0.05 * stoss(t, 0.62, 0.5, 4), bremslicht: b.brems, licht: 1, tuerFL: auf, federn: 0.05 * Math.sin(klemm((t - 0.1) / 0.18) * 3.14) }, t);
-    if (t < 0.3) { a.g.position.y += 0.1 * Math.sin(klemm(t / 0.26) * 3.14); a.g.rotation.x = -0.087 * klemm(t / 0.2); }
-    P.verbotsschild.position.set(-1.0, 0.14, 6.42);
-    cam.stelle([[0, [2.2, 0.62, 6.2], [-3, 1.2, 5.42], 56], [0.5, [2.45, 0.66, 6.15], [-3, 1.22, 5.35], 55], [0.72, [2.6, 0.72, 6.0], [-3, 1.22, 5.1], 54], [0.98, [3.15, 0.95, 5.55], [-2, 1.18, 4.72], 53, 'sanft'], [1.4, [3.35, 1.05, 5.35], [-2, 1.24, 4.82], 52], [2.3, [3.2, 1.2, 5.1], [-2, 1.3, 4.9], 50]], t, { schlag: 1.4 * stoss(t, 0.6, 0.35, 9) });
-    if (!raus) dale.zeige({ gesicht: 'dreist', lenk: 0.3 * Math.sin(t * 9) }, cam, t); else dale.zeige({ sichtbar: false }, cam, t);
-    if (raus) { const u = klemm((t - 0.66) / 0.24), g = Math.max(0, t - 0.95), x = misch(ENDX + 0.35, ENDX + 1.0, u) + Math.min(1.95 * g, 1.98 + 0.12 * Math.max(0, g - 1.0)), z = misch(Z0 - 0.7, 3.95, u) + 0.72 * weich(0.95, 1.7, t), h = 0.55 * Math.sin(u * 3.14);
-      const lauf = x - ENDX;
-      B.stell(D, [x, h * 0.8, z], u < 1 ? { haltung: 'fliegt', gesicht: 'freude' } : posenspur([[0, { haltung: 'geht', laufphase: gang(lauf), gesicht: 'dreist', arme: { l: 'inhueften' }, gier: 0.1 }], [1.95, { haltung: 'inhueften', gesicht: 'dreist', schaut: cam, kopfneig: 0.08 }, 0.2]], t)); }
-    if (t > 1.35) { const q = (t - 1.35) * 6.2; B.stell(F1, [-15.5 + q, 0, 3.0], { haltung: 'rennt', laufphase: gang(q, true), gesicht: 'schreck', haelt: 'axt' }); B.stell(F2, [-17 + q, 0, 3.7], { haltung: 'rennt', laufphase: gang(q + 0.6, true), gesicht: 'streng', haelt: 'axt' }); }
-  };
-  // 0b: Scheiben
-  const s0b = (t, T) => {
-    B.an(a, fx.glasA, fx.glasB, splitA, splitB, fx.rauch, fx.feuer); const r = stoss(T, tSmash, 0.35, 9) + 0.7 * stoss(T, tFen, 0.35, 9);
-    parkt(ENDX, Z0, { bruchFL: T >= tSmash ? 1 : 0, bruchFR: T >= tFen ? 1 : 0, roll: 0.02 * r, licht: 1, blinker: 'warn' }, T);
-    splitA.zeige(T - tSmash); splitB.zeige(T - tFen);
-    cam.stelle([[0, [ENDX + 1.75, 1.5, Z0 - 4.0], [ENDX - 0.2, 1.22, Z0 - 1.0], 48], [tSmash - S0b, [ENDX + 1.6, 1.46, Z0 - 3.8], [ENDX - 0.18, 1.22, Z0 - 1.0], 47], [tSmash - S0b + 0.25, [ENDX + 1.45, 1.42, Z0 - 3.6], [ENDX - 0.05, 1.22, Z0 - 0.9], 47], [tFen - S0b, [ENDX + 0.75, 1.32, Z0 - 2.9], [ENDX + 0.3, 1.24, Z0], 44], [cutC - S0b + 0.1, [ENDX + 0.4, 1.26, Z0 - 2.3], [ENDX + 0.25, 1.2, Z0 + 1], 46]], t, { schlag: 1.6 * r });
-    dale.zeige({ sichtbar: false }, cam, T);
-    const hu = weich(S0b, tSmash - 0.11, T), zu = fall(tSmash - 0.11, tSmash, T), rueck = weich(tSmash + 0.12, tSmash + 0.4, T), w0 = misch(misch(-1.5, -2.2, hu), 0.15, zu) - 0.9 * rueck, hy = misch(misch(1.6, 2.05, hu), 1.12, zu) + 0.35 * rueck, hx = misch(misch(0.2, 0.34, hu), -0.52, zu) + 0.3 * rueck;
-    B.stell(F1, [ENDX - 0.78, 0, Z0 - 1.5], { haltung: 'breit', richtung: -1, koerper: -0.7, gesicht: T < tSmash ? 'zorn' : rueck > 0.5 ? 'dreist' : 'zorn', hand: { l: { ziel: [hx, hy], winkel: -w0 * 0.55 }, r: { ziel: [hx + 0.24, hy - 0.14] } }, haelt: { l: { was: 'axt', gross: 1.15, winkel: 0, spiegel: true } }, neigung: -0.1 - 0.18 * zu + 0.15 * rueck });
-    const v2 = fall(tFen - 0.12, tFen, T), h2 = weich(tSmash + 0.1, tFen - 0.12, T), r2 = weich(tFen + 0.1, tFen + 0.35, T); B.stell(F2, [ENDX + 0.55, 0.14, Z0 + 1.75], { haltung: 'breit', richtung: 0.4, gesicht: T < tFen ? 'zorn' : 'freude', hand: { r: { ziel: [misch(0.5, 0.2, v2), misch(misch(1.5, 2.0, h2), 1.15, v2) + 0.4 * r2], winkel: misch(-0.4, 1.2, v2) - 0.9 * r2 } }, haelt: { r: 'axt' } });
-  };
-  // 0c: Kamera faehrt mit der Schlauchkupplung durch beide Fenster, dann zu Dale
-  const bahn = new THREE.CatmullRomCurve3([[ENDX + 1.4, 0.75, 0.6], [ENDX + 0.9, 1.25, 2.6], [ENDX + 0.2, 1.08, Z0 - 0.95], [ENDX + 0.24, 0.98, Z0], [ENDX + 0.22, 1.09, Z0 + 0.92], [ENDX + 0.75, 0.62, Z0 + 1.42], [-0.95, 0.42, 6.62], [-0.32, 0.6, 6.25], [-0.15, 0.66, 5.99]].map((p) => new V(...p)), false, 'centripetal'), LN = 40, BP = bahn.getSpacedPoints(LN);
-  const schlauchBis = (u, l = schl) => { const n = Math.max(2, Math.floor(u * LN) + 1), L = BP.slice(0, n).map((p) => p.toArray()); L.push(bahn.getPointAt(klemm(u, 0.001, 1)).toArray()); L[0] = [ENDX + 1.4, 0.75, 0.6]; return [[ENDX - 3.5, 0.06, -2.6], [ENDX - 1, 0.06, -1.4], ...L.filter((_, i) => i % 3 === 0 || i === L.length - 1)]; };
-  const s0c = (t, T) => {
-    B.an(a, schl, fx.rauch, fx.feuer, baum); const u = klemm((T - cutC) / (tWasser - 0.08 - cutC)), us = misch(0.2, 1, u * u * (3 - 2 * u)), voll = weich(tWasser, tWasser + 0.22, T);
-    parkt(ENDX, Z0, { bruchFL: 1, bruchFR: 1, licht: 1, blinker: 'warn' }, T); dale.zeige({ sichtbar: false }, cam, T);
-    schl.zeige({ P: schlauchBis(us), voll, wandern: 0, zittern: voll }, T); if (T > tWasser) B.an(wasser);
-    const k = bahn.getPointAt(klemm(us)), imAuto = klemm((k.z - (Z0 + 0.15)) * 6); // Baum haengt am Spiegel, bis die Kupplung vorbeikommt
-    const sp = a.punkt('innenspiegel').getWorldPosition(new V()); baum.position.set(misch(sp.x - 0.05, k.x, imAuto), misch(sp.y - 0.12, k.y - 0.14, imAuto), misch(Z0, k.z, imAuto)); baum.rotation.set(0, 0.5, 0.5 * Math.sin(T * 14) * (0.3 + imAuto));
-    const hz = (z) => cutC + (tWasser - cutC) * z - S0c;
-    cam.stelle([[0, [ENDX + 0.4, 1.26, Z0 - 2.3], [ENDX + 0.25, 1.2, Z0 + 1], 50], [hz(0.42), [ENDX + 0.12, 1.2, Z0 - 1.0], [ENDX + 0.2, 1.1, Z0 + 1.2], 62, 'linear'], [hz(0.68), [ENDX + 0.12, 1.19, Z0 + 0.4], [ENDX + 0.6, 1.06, Z0 + 2], 64, 'linear'], [hz(0.95), [ENDX - 0.1, 1.5, Z0 + 1.55], [-0.2, 0.8, 6.35], 56, 'linear'], [hz(1.18), [ENDX - 0.1, 1.5, Z0 + 1.6], [-0.2, 0.85, 6.35], 52], [cutD - S0c - 0.14, [ENDX + 0.1, 1.5, Z0 + 1.2], [ENDX + 1.72, 1.4, 8.4], 50], [cutD - S0c, [ENDX + 0.15, 1.5, Z0 + 1.25], [ENDX + 1.68, 1.4, 8.4], 49]], t, { schlag: 0.8 * stoss(T, tWasser, 0.3, 10) });
-    B.stell(D, [ENDX + 1.75, 0.14, 8.6], { haltung: 'haelt', gesicht: T < tWasser + 0.1 ? 'zufrieden' : 'dreist', haelt: { r: 'eis' }, hand: { r: { ziel: [0.28, 1.2 + 0.08 * Math.sin(T * 7)], vor: true } }, arme: { l: 'inhueften' }, schaut: cam, stoss: 0.15 * stoss(T, tWasser + 0.05) });
-  };
-  // 1a: Zettel, Mund abwischen
-  const s1a = (t, T) => {
-    B.an(a, schl, fx.rauch, fx.feuer); parkt(ENDX, Z0, { bruchFL: 1, bruchFR: 1, licht: 1, blinker: 'warn' }, T); dale.zeige({ sichtbar: false }, cam, T); schl.zeige({ P: schlauchBis(1), voll: 1, zittern: 0.6 }, T);
-    cam.stelle([[0, [ENDX + 4.15, 1.3, 9.15], [ENDX + 0.68, 1.22, 6.8], 48], [cutE - cutD, [ENDX + 3.85, 1.36, 9.1], [ENDX + 0.72, 1.26, 6.85], 44]], t);
-    const wi = a.punkt('wischer').getWorldPosition(new V()), g = weich(tGriff - 0.14, tGriff, T), weg = T > tGriff, m = weich(tGriff + 0.03, tMund, T), ab = weich(w('ticket') + 0.02, w('ticket') + 0.24, T), wisch = Math.sin((T - tMund) * 26) * (T > tMund && ab < 0.01 ? 1 : 0);
-    zet.g.position.copy(wi).add(new V(0.12, 0.13, 0.75)); if (!weg) zet.zeige({ gross: 1.25, dreh: 0.2 + 0.05 * Math.sin(T * 20) }, cam, T); else zet.zeige({ sichtbar: false }, cam, T);
-    const mundz = [0.1 + 0.11 * wisch, 1.2 + 0.02 * wisch], tasche = [0.34, 0.66], hand = weg ? { ziel: [misch(misch(-0.1, mundz[0], m), tasche[0], ab), misch(misch(1.05, mundz[1], m), tasche[1], ab)], vor: ab < 0.5, winkel: 0.5 * wisch } : { ziel: g > 0.02 ? zet.g.position.clone() : [0.3, 0.8] };
-    B.stell(D, [ENDX + 1.5, 0.14, 7.2], { haltung: 'steht', richtung: 0.25, gesicht: T < tMund ? 'dreist' : ab < 0.4 ? { art: 'zufrieden', augen: 'zu', mund: 'grinsen' } : 'dreist', haelt: { r: weg && ab < 0.9 ? { was: 'strafzettel', gross: 1.0 } : null, l: 'eis' }, hand: { r: hand, l: { ziel: [-0.66, 0.98 + 0.02 * Math.sin(T * 5)] } }, kopfneig: 0.06 * wisch, gier: T < tGriff ? 0.5 : -0.1 });
-    B.stell(C, [ENDX + 0.12, 0.14, 7.35], posenspur([[0, { haltung: 'inhueften', richtung: 0.5, gesicht: 'streng' }], [tMund + 0.1, { haltung: 'steht', arme: { r: 'zeigt', l: 'inhueften' }, richtung: 0.6, gesicht: 'schreck' }, 0.15], [w('ticket') + 0.05, { haltung: 'fassungslos', richtung: 0.5 }, 0.2]], T));
-  };
-  // 1b: Dale faehrt auf die Kamera zu, Feuerwehrmann haengt am Schlauch
-  const s1b = (t, T) => {
-    const b = bewegung(xWeg, T), x = b.x, z = zWeg(T), gier = -Math.atan2(zWeg(T + 0.03) - zWeg(T - 0.03), Math.max(0.2, xWeg(T + 0.03) - xWeg(T - 0.03))), auf = weich(cutE + 0.1, cutE + 0.8, T);
-    B.an(a, schl, schl2, fx.qualm2, fx.funken, fx.rauch, fx.feuer);
-    a.g.position.set(x, 0.07 * (1 - auf), z); a.g.rotation.set(-0.087 * (1 - auf), gier, 0, 'YXZ'); a.zeige({ strecke: x, nick: b.nick + 0.01 * Math.sin(T * 17), lenk: -gier * 0.8, bruchFL: 1, bruchFR: 1, licht: 1, zittern: 0.4 }, T);
-    const L = (dx, dy, dz) => amWagen(a, dx, dy, dz).toArray(), zug = klemm((x - ENDX) / 1.5), fx0 = Math.min(x - 5.4, x - 5.4), fm = [Math.max(ENDX - 3.2, x - 5.1), 0.02, z - 1.75 + 0.25 * Math.sin(T * 3)];
-    schl.zeige({ P: [[fm[0] + 0.25, 0.98, fm[2]], [fm[0] + 1.2, misch(0.5, 0.95, zug), fm[2] - 0.05], L(-1.2, 1.0, -1.45), L(0.15, 1.05, -0.98), L(0.3, 0.97, 0), L(0.15, 1.05, 0.98), L(-1.2, 0.7, 1.4), L(-2.6, 0.25 + 0.2 * Math.abs(Math.sin(T * 9)), 1.55), L(-4.2, 0.1 + 0.25 * Math.abs(Math.sin(T * 9 + 1)), 1.3)], voll: 0.7, zittern: 0.8 }, T); schl2.g.visible = false;
-    const kx = Math.max(x + misch(7.6, 5.9, weich(cutE + 0.6, cutF - 0.3, T)), 4.9);
-    cam.stelle([[0, [kx, 1.35, misch(z, 2.1, weich(cutE, cutE + 0.6, T))], [x + 0.4, 1.12, z + 0.35], 48]], 0, { wackeln: 0.02 });
-    dale.zeige({ gesicht: T < tPapier ? 'freude' : 'dreist', lenk: 0.12 * Math.sin(T * 6), schaut: cam }, cam, T);
-    B.stell(F1, fm, { haltung: 'gelehnt', beine: 'gelehnt', richtung: 0.75, dreh: -0.5 * zug, versatz: [0, 0], gesicht: 'panik', hand: { r: { ziel: new V(fm[0] + 0.35, 0.98, fm[2]) }, l: { ziel: new V(fm[0] + 0.1, 0.9, fm[2]) } }, hutversatz: [-0.1, -0.35 - 0.15 * Math.sin(T * 11), -0.2], sprechen: 0.6 + 0.4 * Math.sin(T * 13), wind: -1 });
-    // Polizist mit zweitem Zettel als Stoppschild
-    const cx = 4.4, cz = 2.72, ho = weich(cutE + 0.35, cutE + 0.6, T), tr = w("can't") + 0.18, los = T > tr, vb = x + 2.2 > cx;
-    B.stell(C, [cx, 0, cz], { haltung: 'breit', richtung: los ? 0 : 0.35, gesicht: los ? 'schreck' : 'streng', arme: { l: los ? 'haengt' : 'inhueften' }, hand: { r: { ziel: [misch(0.5, 0.42, ho), misch(0.9, 2.02, ho)] } }, haelt: { r: los ? null : { was: 'strafzettel', gross: 1.7 } }, wind: vb ? 1 : 0, hutversatz: los ? [0.1, -0.3 * klemm((T - tr) * 3), 0.2] : undefined, sprechen: ho > 0.5 && !los ? 0.7 : 0 });
-    const f = klemm((T - tr) / (cutF - 0.16 - tr)); // Flug zur Linse
-    if (los && f < 0.93) { const c = cam.position, s = new V(cx, 2.05, cz), d = cam.getWorldDirection(new V()), q = c.clone().addScaledVector(d, 0.8), u = f * f * (3 - 2 * f); zet2.g.position.copy(s.lerp(q, u)).add(new V(0, 0.5 * Math.sin(f * 3.14) + 0.12 * Math.sin(f * 20), 0.3 * Math.sin(f * 9) * (1 - f))); zet2.zeige({ dreh: 7 * (1 - f) + 0.4 * Math.sin(f * 22), gross: 1.7 }, cam, T); } else zet2.zeige({ sichtbar: false }, cam, T);
-    const k = klemm((T - (cutF - 0.2)) / 0.13); linse.zeige(cam, { an: k > 0, x: 0.06 * (1 - k), y: 0.02, b: misch(0.35, 1.5, rasch(0, 1, k)), h: misch(0.35, 1.28, rasch(0, 1, k)), dreh: misch(0.5, 0.05, k) });
-  };
-  // 2a: Feuerwache
-  const s2a = (t, T) => {
-    const zf = (T) => 14.6 - (14.6 - 7.96) * (1 - (1 - an(tTor + 0.08, tBrems, T)) ** 2) ; const v = klemm((zf(T - 0.03) - zf(T + 0.03)) / 0.06 / 14), g = (zf(T + 0.03) - 2 * zf(T) + zf(T - 0.03)) / 0.0009;
-    B.an(a, lz, fx.qualmFw); parktHier(18.1, 3.55, T); P.wache.tor(weich(cutF - 0.1, tTor + 0.05, T));
-    lz.g.position.set(18.0, 0.0, zf(T)); lz.g.rotation.set(0, Math.PI / 2, 0); lz.zeige({ strecke: -zf(T), licht: 2, blaulicht: true, nick: klemm(-g * 0.002, -0.05, 0.02) - 0.05 * stoss(T, tBrems - 0.02, 0.5, 3), bremslicht: 1, leiter: 0 }, T);
-    cam.stelle([[0, [16.3, 1.45, -3.0], [18.6, 2.1, 6], 51], [tBrems - cutF, [16.35, 1.5, -2.3], [18.2, 2.0, 6], 50], [w('then', 1) - cutF, [16.3, 1.5, -1.8], [17.75, 1.9, 6], 48]], t, { schlag: 1.5 * stoss(T, tBrems - 0.05, 0.4, 8) });
-    dale.zeige({ sichtbar: false }, cam, T); G1.zeige({ gesicht: T < tBrems + 0.1 ? 'schreck' : 'wut', schaut: D.g, sprechen: T > tBrems + 0.1 ? 0.8 : 0 }, cam, T);
-    B.stell(D, [16.62, 0, 2.25], posenspur([[0, { haltung: 'lehnt', richtung: 0.15, gesicht: 'dreist', brille: null, haelt: { l: 'zeitung' }, arme: { r: 'inhueften' } }], [tBrems - 0.08, { haltung: 'schultert', richtung: 0.2, gesicht: 'unschuld' }, 0.15]], T));
-    const hp = lz.punkt('dach').getWorldPosition(new V()); hund.g.position.set(17.35, 2.76, zf(T) - 2.6); hund.zeige({ gross: 1.5, kopf: T > tBrems ? Math.sin((T - tBrems) * 7.5) : 0 }, cam, T);
-    const k = weich(cutF, cutF + 0.3, T); linse.zeige(cam, { an: k < 1, x: 0.4 * k + 1.0 * k * k, y: 0.02 + 0.5 * k * k, b: 1.5 - 0.6 * k, h: 1.28 - 0.5 * k, dreh: 0.05 + 1.2 * k });
-  };
-  const parktHier = (x, z, T) => { a.g.position.set(x, 0, z); a.g.rotation.set(0, 0, 0); a.zeige({ strecke: x, licht: 1, blinker: 'warn', roll: 0.012 * stoss(T, tBrems, 0.6, 3) }, T); };
-  const S0b = cutB, S0c = cutC;
-  const L = [[0, s0a], [cutB, s0b], [cutC, s0c], [cutD, s1a], [cutE, s1b], [cutF, s2a]];
   return { scene: o.scene, look: o.look, cam, zeige(T) {
-    B.leer(); immer(T); P.verbotsschild.position.set(0.0, 0.14, 6.62); linse.zeige(cam, { an: false }); P.wache.tor(0); einstellung(L, T); B.figuren(cam, T); for (const k in fx) if (fx[k].g.visible) fx[k].zeige(T, cam); if (wasser.g.visible) wasser.zeige(T, cam); o.zeige(T, cam);
+    B.leer(); B.an(lz, fx.rauch, fx.feuer, fx.feuer2, a);
+    const ds = 0.35 * Math.max(0, stoss(T, tHalt, 0.4, 5)) + 0.5 * stoss(T, tSmash, 0.3, 7) + 0.35 * stoss(T, tFen, 0.3, 7);
+    fliege(cam, [[0, [-27, 9.4, -2.0], [0, 3.9, 3.6], 54], [1.05, [-16.0, 5.0, -2.2], [-1, 2.1, 3.7], 52], [tSmash, [-10.4, 2.5, -1.0], [-2.4, 1.6, 3.8], 50], [tRun + 0.12, [-11.2, 2.5, 3.4], [-1.8, 1.5, 4.9], 50], [tWasser + 0.1, [-9.7, 2.05, 7.5], [-0.8, 1.45, 6.1], 50], [tMund + 0.3, [-8.5, 1.85, 7.9], [-0.8, 1.45, 6.6], 49], [tLos + 0.35, [-8.6, 2.5, 6.6], [2, 1.75, 5.0], 50], [tStop, [-8.4, 4.0, 4.0], [8, 2.7, 2.6], 52], [ende, [-7.8, 6.6, 1.8], [16, 4.2, 1.8], 54]], T, { schlag: ds });
+    // Wagen
+    const weggefahren = T >= tLos - 0.02;
+    if (!weggefahren) {
+      const b = bewegung(xEin, T), z = zEin(T), dx = xEin(T + 0.02) - xEin(T - 0.02), gier = dx > 1e-3 ? -Math.atan2(zEin(T + 0.02) - zEin(T - 0.02), dx) : 0, auf = weich(-3.9, -2.8, b.x), sprung = tSprung < T ? stoss(T, tLos - 0.1, 0.4, 4) : 0;
+      a.g.position.set(b.x, 0.07 * auf + 0.07 * Math.sin(klemm((T - tHalt + 0.2) / 0.2) * 3.14), z); a.g.rotation.set(-0.087 * auf, gier, 0, 'YXZ');
+      const r = stoss(T, tSmash, 0.35, 9) + 0.7 * stoss(T, tFen, 0.35, 9);
+      a.zeige({ strecke: b.x, lenk: T < 0.7 ? -0.35 : 0.1, nick: b.nick * 1.2 + 0.05 * stoss(T, tHalt, 0.5, 4), bremslicht: T < tHalt + 0.3 ? 1 : 0, licht: 1, blinker: T > tHalt ? 'warn' : 0, tuerFL: weich(tHalt + 0.04, tHalt + 0.2, T) - weich(tHalt + 0.62, tHalt + 0.8, T), roll: 0.02 * r + 0.02 * sprung, bruchFL: T >= tSmash ? 1 : 0, bruchFR: T >= tFen ? 1 : 0 }, T);
+    } else {
+      const b = bewegung(xWeg, T), z = zWeg(T), dx = xWeg(T + 0.03) - xWeg(T - 0.03), gier = -Math.atan2(zWeg(T + 0.03) - zWeg(T - 0.03), Math.max(0.25, dx)), ab = weich(-2.5, -0.6, b.x);
+      a.g.position.set(b.x, 0.07 * (1 - ab), z); a.g.rotation.set(-0.087 * (1 - ab), gier, 0, 'YXZ'); a.zeige({ strecke: b.x, nick: 0.03, lenk: -gier * 0.8, bruchFL: 1, bruchFR: 1, licht: 1, zittern: 0.4 }, T);
+    }
+    if (T < tHalt + 0.08) dale.zeige({ gesicht: 'dreist', lenk: 0.3 * Math.sin(T * 9) }, cam, T); else if (T > tLos - 0.04) dale.zeige({ gesicht: 'freude', lenk: 0.1 * Math.sin(T * 6), arme: { l: 'winkt' } }, cam, T); else dale.zeige({ sichtbar: false }, cam, T);
+    // Dale: steigt aus, schlendert ums Heck, holt sich ein Eis, wischt den Mund ab, hechtet durchs Fenster
+    const t0 = tHalt + 0.06, tl = t0 + 0.3, tR = tFen - 0.05, tE = tWasser + 0.05;
+    const G = [[tl, [-3.0, 0, 3.75]], [tl + 0.85, [-5.5, 0, 3.2]], [tR, [-5.51, 0, 3.21]], [tR + 0.5, [-5.9, 0, 5.0]], [tR + 0.95, [-5.2, 0.14, 7.0]], [tE + 0.12, [-2.55, 0.14, 7.55]]];
+    if (T > t0 && T < tl) { const u = klemm((T - t0) / 0.3); B.stell(D, [misch(ENDX + 0.35, -3.0, u), 0.45 * Math.sin(u * 3.14), misch(Z0 - 0.7, 3.75, u)], { haltung: 'jubelt', beine: 'springt', gesicht: 'freude' }); }
+    else if (T >= tl && T < tSprung) {
+      const g = weg(G, T), eis = T > tR + 0.62, still = g.v < 0.4, wi = T > tGriff, m = weich(tGriff + 0.02, tMund, T), ab = weich(tTick + 0.02, tTick + 0.2, T), wisch = Math.sin((T - tMund) * 24) * (T > tMund && ab < 0.01 ? 1 : 0);
+      let pose;
+      if (T < tR && still) pose = { haltung: 'inhueften', richtung: -0.25, schaut: cam, gesicht: T > tSmash + 0.05 && T < tSmash + 0.35 ? 'schreck' : 'dreist', stoss: 0.15 * stoss(T, tSmash + 0.03, 0.4, 5), kopfneig: 0.06 };
+      else if (T < tE + 0.12) pose = { haltung: 'geht', nach: g.nach, laufphase: gang(g.s, g.v > 3), gesicht: 'dreist', gier: g.v ? undefined : 0, haelt: eis ? { r: 'eis' } : undefined, hand: eis ? { r: { ziel: [0.36, 1.2 + 0.05 * Math.sin(T * 12)], vor: true } } : undefined, arme: eis ? { l: 'inhueften' } : undefined };
+      else pose = { haltung: 'steht', richtung: 0.2, gesicht: T < tMund ? { art: 'zufrieden', mund: 'grinsen' } : ab < 0.4 ? { art: 'zufrieden', augen: 'zu', mund: 'grinsen' } : 'dreist', schaut: T < tGriff - 0.05 ? cam : undefined, haelt: { l: 'eis', r: wi && ab < 0.9 ? { was: 'strafzettel', gross: 1.15 } : null }, hand: { l: { ziel: [-0.6, 1.0 + 0.12 * Math.max(0, Math.sin(T * 7)) * (wi ? 0 : 1)] }, r: wi ? { ziel: [misch(misch(0.72, 0.1 + 0.11 * wisch, m), 0.34, ab), misch(misch(1.2, 1.2 + 0.02 * wisch, m), 0.66, ab)], vor: ab < 0.5, winkel: 0.5 * wisch } : { ziel: [0.36 + 0.36 * weich(tGriff - 0.2, tGriff, T), 0.8 + 0.4 * weich(tGriff - 0.2, tGriff, T)] } }, kopfneig: 0.06 * wisch, gier: T < tGriff ? 0.45 : -0.1 };
+      B.stell(D, g.p, pose);
+    } else if (T >= tSprung && T < tLos - 0.03) { const u = klemm((T - tSprung) / (tLos - 0.03 - tSprung)); B.stell(D, [misch(-2.55, ENDX + 0.25, u), 0.14 + 0.25 * u + 0.45 * Math.sin(u * 3.14), misch(7.55, Z0 + 0.7, u)], { haltung: 'fliegt', richtung: -1, gesicht: 'freude', dreh: -0.25 * u }); }
+    // Loeschzug und Feuerwehr
+    const bl = bewegung(xLz, T); lz.g.position.set(bl.x, 0, -1.75); lz.g.rotation.set(0, Math.PI, 0); lz.zeige({ strecke: -bl.x, licht: 1, blaulicht: true, nick: klemm(bl.g * 0.002, -0.03, 0.03), bremslicht: 1 }, T);
+    const tA = 1.2; if (T > tA && T < tLos + 2.6) {
+      const g = weg([[tA, [2.6, 0, 0.1]], [tSmash - 0.42, [-1.75, 0, 3.35]]], T), hu = weich(tSmash - 0.42, tSmash - 0.11, T), zu = fall(tSmash - 0.11, tSmash, T), rueck = weich(tSmash + 0.12, tSmash + 0.4, T), zieh = weich(tRun - 0.1, tRun + 0.1, T);
+      const ziel = new V(ENDX + 0.42, 1.22, Z0 - 0.95);
+      if (T < tSmash - 0.42) B.stell(F1, g.p, { haltung: 'rennt', nach: g.nach, laufphase: gang(g.s, true), gesicht: 'zorn', haelt: 'axt' });
+      else if (T < tRun - 0.05) B.stell(F1, [-1.75, 0, 3.35], { haltung: 'breit', richtung: 0.5, gesicht: rueck > 0.5 ? 'dreist' : 'zorn', hand: { r: { ziel: [misch(misch(-0.1, -0.3, hu), 0.5, zu) - 0.2 * rueck, misch(misch(1.5, 2.05, hu), 1.12, zu) + 0.3 * rueck], winkel: misch(misch(0.3, -0.5, hu), 1.25, zu) - 0.8 * rueck, vor: true }, l: { ziel: [misch(-0.25, 0.2, zu), misch(1.75, 1.0, zu)], vor: true } }, haelt: { r: { was: 'axt', gross: 1.25 } }, neigung: 0.18 * zu - 0.1 * rueck });
+      else if (T < tLos) B.stell(F1, [-1.45, 0, 3.0], { haltung: 'schiebt', richtung: 0.7, gesicht: 'zorn', hand: { r: { ziel: new V(-1.35, 1.05, 3.5), vor: true }, l: { ziel: new V(-1.2, 0.92, 3.3), vor: true } }, stoss: 0.06 * Math.sin(T * 16), neigung: 0.12 * zieh });
+      const g2 = weg([[tA + 0.05, [2.4, 0, 0.6]], [tA + 0.65, [1.2, 0, 4.2]], [tFen - 0.3, [ENDX + 0.7, 0.14, Z0 + 1.6]]], T), v2 = fall(tFen - 0.12, tFen, T), h2 = weich(tFen - 0.45, tFen - 0.12, T), r2 = weich(tFen + 0.1, tFen + 0.35, T), F2P = [ENDX + 0.7, 0.14, Z0 + 1.6], fort = weich(tRun + 0.05, tRun + 0.75, T);
+      if (T < tFen - 0.3) B.stell(F2, g2.p, { haltung: 'rennt', nach: g2.nach, laufphase: gang(g2.s, true), gesicht: 'zorn', haelt: 'axt' });
+      else if (T < tRun + 0.05) B.stell(F2, F2P, { haltung: 'breit', richtung: -0.4, gesicht: T < tFen ? 'zorn' : 'freude', hand: { l: { ziel: [misch(-0.5, -0.25, v2), misch(misch(1.5, 2.0, h2), 1.15, v2) + 0.4 * r2], winkel: -misch(-0.4, 1.2, v2) + 0.9 * r2 } }, haelt: { l: { was: 'axt', spiegel: true } } });
+      else if (T < tLos) { const x = misch(F2P[0], 0.65, fort); B.stell(F2, [x, 0.14, misch(F2P[2], 6.9, fort)], fort < 0.98 ? { haltung: 'geht', nach: 0, laufphase: gang(x), gesicht: 'streng' } : { haltung: 'beugtvor', richtung: -0.6, gesicht: 'streng', hand: { l: { ziel: new V(0.1, 0.72, 6.1), vor: true }, r: { ziel: new V(0.16, 0.6, 6.15), vor: true } } }); }
+      else { // Schlauch reisst ab: einer haengt dran, der andere flieht vor der Fontaene
+        const x = xWeg(T), z = zWeg(T), zug = klemm((x - ENDX) / 3), fm = [Math.max(-1.45, x - 6.4), 0.02, misch(3.0, 2.3, zug) + 0.2 * Math.sin(T * 5)]; F1.fm = fm;
+        B.stell(F1, fm, { haltung: 'gelehnt', beine: 'gelehnt', richtung: 0.75, dreh: -0.35 * zug, gesicht: 'panik', hand: { r: { ziel: [0.6, 1.0] }, l: { ziel: [0.4, 0.92] } }, hutversatz: [-0.1, -0.3 - 0.15 * Math.sin(T * 11), -0.2] });
+        const q = T - tLos; B.stell(F2, [0.75 + 2.1 * Math.min(q, 1.5), 0.14, 7.2 + 0.3 * Math.min(q, 1.5)], { haltung: q < 1.5 ? 'rennt' : 'haareraufen', nach: q < 1.5 ? 0 : undefined, laufphase: gang(2.1 * Math.min(q, 1.5), true), gesicht: 'panik', nass: 1 }); }
+    }
+    // Schlauch
+    if (T > tRun - 0.12 && T < tLos) { B.an(schl); const u = klemm((T - tRun) / (tWasser - 0.08 - tRun)), us = misch(0.14, 1, u * u * (3 - 2 * u)), voll = weich(tWasser, tWasser + 0.2, T); schl.zeige({ P: schlauchBis(us), voll, wandern: 0, zittern: voll }, T); }
+    else if (T >= tLos) { B.an(schl); const L = (dx, dy, dz) => amWagen(a, dx, dy, dz).toArray(), fm = F1.fm || [0, 0, 0], s = (k) => 0.12 + 0.22 * Math.abs(Math.sin(T * 9 + k)); const H = [fm[0] + 0.55, 0.98, fm[2]], W = L(0.1, 1.1, -1.12), sag = Math.min(0.5, 0.12 * Math.hypot(W[0] - H[0], W[2] - H[2])) * (1 - 0.8 * klemm((T - tLos - 0.8) / 0.5)), zw = (u) => [misch(H[0], W[0], u), misch(H[1], W[1], u) - sag * 4 * u * (1 - u) - 0.02, misch(H[2], W[2], u) - 0.12 * Math.sin(u * 3.14)]; schl.zeige({ P: [H, zw(0.33), zw(0.66), W, L(0.15, 1.08, -0.98), L(0.3, 0.98, 0), L(0.15, 1.08, 0.98), L(-1.5, 0.75, 1.4), L(-2.9, s(0), 1.55), L(-4.3, s(1), 1.4), L(-5.6, s(2), 1.7)], voll: 0.7, zittern: 0.8 }, T); }
+    // Polizist mit Block: haelt den Zettel hin, bleibt fassungslos stehen
+    if (T > tWasser - 0.7) { const cx = misch(2.6, -1.0, weich(tWasser - 0.7, tGriff - 0.35, T)), g = T < tGriff - 0.35; B.stell(C, [cx, 0.14, 8.05], g ? { haltung: 'geht', nach: Math.PI, laufphase: gang(2.6 - cx), gesicht: 'streng', haelt: { l: { was: 'strafzettel', gross: 1.1 } }, hand: { l: { ziel: [-0.5, 1.15] } } } : posenspur([[0, { haltung: 'steht', richtung: -0.5, gesicht: 'streng', haelt: T < tGriff ? { l: { was: 'strafzettel', gross: 1.15 } } : null, hand: { l: { ziel: [-0.62, 1.2] } }, arme: { r: 'inhueften' } }], [tMund + 0.05, { haltung: 'steht', arme: { l: 'zeigt', r: 'inhueften' }, richtung: -0.6, gesicht: 'schreck' }, 0.15], [tTick + 0.1, { haltung: 'fassungslos', richtung: -0.4 }, 0.2], [tLos + 0.5, { haltung: 'steht', nach: 0.35, arme: 'haengt', gesicht: 'schreck' }, 0.3], [tPap + 0.3, { haltung: 'schultert', nach: 0.6, gesicht: 'betroffen' }, 0.25]], T)); }
+    // Zweiter Polizist mitten auf der Strasse: haelt den Strafzettel hoch wie eine Kelle
+    if (T > tLos - 0.3) { const ho = weich(tLos + 0.2, tLos + 0.5, T), los = T > tStop, q = T - tStop; B.stell(C2, [5.75 + 0.5 * weich(tStop, tStop + 0.4, T), 0, 2.95 + 0.4 * weich(tStop, tStop + 0.4, T)], !los ? { haltung: 'breit', richtung: -0.15, gesicht: 'streng', arme: { l: 'inhueften' }, hand: { r: { ziel: [misch(0.5, 0.36, ho), misch(0.9, 2.05, ho)] } }, haelt: { r: { was: 'strafzettel', gross: 2.3 } }, sprechen: ho > 0.5 ? 0.7 : 0 } : { haltung: 'haendehoch', gesicht: 'schreck', gier: q < 0.7 ? 1.4 * Math.sin(q * 16) * Math.exp(-q * 2) : 0, dreh: 0.35 * stoss(T, tStop, 0.9, 2), hutversatz: [0.1, -0.7 * Math.sin(klemm(q / 0.6) * 3.14), 0.5 * klemm(q * 2)], wind: 1 }); }
+    // Leben
+    pass(T); gaff.forEach(({ f, x, z }, i) => B.stell(f, [x, 0.14, z], { haltung: ['zeigthoch', 'fassungslos', 'telefoniert'][i], richtung: [0.4, -0.3, 0.5][i], gesicht: 'staunt', stoss: 0.05 * Math.sin(T * 5 + i * 2) })); quer.zeige(T); fern.zeige(T); B.an(P.verbotsschild);
+    if (T < tHalt + 1) B.an(fx.qualm); if (T >= tSmash) B.an(fx.glasA, splitA); splitA.zeige(T - tSmash); if (T >= tFen) B.an(fx.glasB); if (T >= tLos) B.an(fx.qualm2, fx.brunnen); if (T >= tStop) B.an(fx.zettel); zet.g.visible = false;
+    B.figuren(cam, T); for (const k in fx) if (fx[k].g.visible) fx[k].zeige(T, cam); o.zeige(T, cam);
   } };
 }

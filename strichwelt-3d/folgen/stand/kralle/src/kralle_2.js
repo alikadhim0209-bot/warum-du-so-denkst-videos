@@ -1,52 +1,58 @@
-// Einstellungen 2b, 2c, 3: Gehweg, Bushaltestelle, Einfahrt
-import { THREE, V, Kamera, stoss, zitter, stadt, vorstadt, Ding, IchHaende, LOOKS, PASSANTEN, imWagen, bewegung, effekt, requisite, weich, misch, klemm, an, rasch, fall, limo, Fahrzeug, Buehne, einstellung, gang, amWagen, farbschirm, haeuschen, posenspur, mische, cockpit, ausGruppe, fruehstueck, GLAS, canvasTex, raeume, baumweg } from './kralle_hilfe.js';
+// Fahrt 2 ("So the next week" bis "people still in it"): EINE lange Seitwaertsfahrt die Ladenzeile entlang, Vormittag bis violetter Abend.
+// Fahrt 3 ("your driveway"): aus dem Wagen durch die Scheibe hinaus, ueber den roten Wagen in die Morgenvorstadt.
+import { THREE, V, Kamera, stoss, stadt, vorstadt, Ding, IchHaende, LOOKS, LICHT, PASSANTEN, imWagen, bewegung, effekt, requisite, weich, misch, klemm, limo, Fahrzeug, Buehne, gang, farbschirm, haeuschen, posenspur, cockpit, ausGruppe, fruehstueck, canvasTex, raeume, baumweg, dalmatiner } from './kralle_hilfe.js';
+import { fliege, kran, weg, leute, querverkehr, mischlicht } from './kralle_a1.js';
 
 export const szenen = (plan) => [
-  { id: 'gehweg', ab: plan.an('then', 1) - 0.02, rein: { art: 'reiss', dauer: 0.3 }, bau: gehweg },
-  { id: 'bus', ab: plan.an('then', 2) - 0.02, rein: { art: 'reiss', dauer: 0.3 }, bau: haltestelle },
+  { id: 'woche', ab: plan.an('So', 2) - 0.04, rein: { art: 'blende', dauer: 0.3 }, bau: woche },
   { id: 'einfahrt', ab: plan.an('Then', 3) - 0.06, bau: einfahrt },
 ];
 
-// 2b: Limousine rollt laengs ueber den Gehweg, drei Passanten kleben am Schaufenster
-function gehweg(R, plan, S) {
-  const o = stadt(R, { stimmung: 'nachmittag' }), cam = new Kamera(48), B = new Buehne(o, 'tag'), a = B.neu(limo()), d = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' });
-  const L = [PASSANTEN[1], PASSANTEN[4], PASSANTEN[7]].map((l) => B.fig(l)), X = [-9.9, -8.7, -7.5], hut = B.neu(new Ding({ was: 'einkaufstuete' }, { licht: 'tag' }));
-  raeume(o, [-9.2, -8.3, 0.1, 2, 5.4, 6]); raeume(o, [-7.3, -5.7, 0.1, 8, 5.2, 6.8]); // Parkuhr und Laterne standen vor den Gesichtern
-  const x = (T) => -10.9 + 5.2 * (T - S.ab);
-  return { scene: o.scene, look: o.look, cam, zeige(T) {
-    const t = T - S.ab, b = x(T); a.g.position.set(b, 0.14, 7.55); a.g.rotation.set(0, 0, 0); a.zeige({ strecke: b, licht: 1, federn: 0.012 * Math.sin(T * 19), nick: 0.006 * Math.sin(T * 13), blinker: 'warn', fensterFL: 1 }, T);
-    cam.stelle([[0, [b + 2.7, 1.62, 3.3], [b + 0.45, 1.34, 8.0], 50], [1, [b + 1.7, 1.56, 3.6], [b + 0.35, 1.4, 8.0], 46]], t, { wackeln: 0.02 });
-    d.zeige({ gesicht: 'freude', schaut: cam, arme: { l: 'amsteuer', r: 'winkt' }, sprechen: 0.5 }, cam, T);
-    L.forEach((f, i) => { const nah = weich(X[i] - 3.4, X[i] - 1.2, b), z = misch(8.6, 9.2, nah); B.stell(f, [X[i], 0.14 + 0.16 * nah, z], { ...(nah < 0.4 ? { haltung: 'geht', richtung: i % 2 ? 1 : -1 } : { haltung: 'haendehoch', beine: 'steht', fuss: { r: [0.34, 0.02], l: [-0.34, 0.02] } }), gesicht: nah > 0.25 ? { art: ['panik', 'schreck', 'panik'][i] } : 'neutral', stoss: 0.16 * Math.sin(T * 22 + i * 2) * nah, haelt: i === 1 ? { l: 'aktenkoffer' } : undefined, wind: nah }); });
-    const w = b - X[1]; hut.g.position.set(X[1] - 0.6 + 0.9 * klemm(w), 2.0 + 1.3 * Math.sin(klemm(w / 2) * 3.14), 8.3); hut.zeige({ dreh: w * 3, gross: 1.1, sichtbar: w > -0.6 }, cam, T);
-    B.figuren(cam, T); o.zeige(T, cam);
-  } };
-}
-
-// 2c: Haltestelle mitsamt Bank auf die Haube geladen
-function haltestelle(R, plan, S) {
-  const o = stadt(R, { stimmung: 'sonnenuntergang' }), P = o.punkte, cam = new Kamera(48), B = new Buehne(o, 'abend'), a = B.neu(limo()), d = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'abend' });
-  P.haltestelle.zeige(false); P.bank.zeige(false); const H = haeuschen(o); H.g.position.set(-18.4, 0.14, 7.05);
-  baumweg(o, -15.5, 6.25); raeume(o, [-16.4, -14.4, 0.1, 6, 5.4, 7.0]);
-  const F = [B.fig('oma'), B.fig('junge'), B.fig('zeitungsmann')], bus = B.neu(new Fahrzeug('bus', { linie: '12 DOWNTOWN', grob: true }));
+function woche(R, plan, S) {
+  const w = (s, n) => plan.an(s, n), o = stadt(R, { stimmung: 'tag', schatten: 30 }), P = o.punkte, cam = new Kamera(50), B = new Buehne(o, 'tag'), a = B.neu(limo()), dale = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' });
+  o.fokusWeite = 9; P.ampel.stelle('gruen'); baumweg(o, 4.8, 6.25); P.haltestelle.zeige(false); P.bank.zeige(false); P.verbotsschild.visible = false;
+  // Loeschzug, Hund, Besatzung
+  const lz = B.neu(new Fahrzeug('feuerwehr', { umlicht: 12, glasFront: 0.35, glasSeite: 0.4 })), hund = B.neu(dalmatiner({ licht: 'tag' })), G1 = imWagen(lz, LOOKS.feuerwehr1, 'fahrer', { licht: 'tag' }), G2 = imWagen(lz, LOOKS.feuerwehr2, 'beifahrer', { licht: 'tag' });
+  // Wartehaeuschen, zur Seite +x offen
+  const XS = -2.6, H = haeuschen(o); H.g.position.set(XS, 0.14, 7.05); for (const c of H.g.children) if (c.position.x > 2) c.position.x = -2.18; raeume(o, [-3.9, -2.4, 0.1, 1.4, 8.8, 9.6]);
+  const sitzt = [B.fig('zeitungsmann'), B.fig('junge'), B.fig('oma')], FU = [1, 4, 7].map((i) => B.fig(PASSANTEN[i])), FX = [10.6, 9.0, 7.4], tuete = B.neu(new Ding({ was: 'einkaufstuete' }, { licht: 'tag' }));
+  const bus = B.neu(new Fahrzeug('bus', { linie: '12 DOWNTOWN', grob: true }));
   { const t = canvasTex(1536, 400, (c, w, h) => { c.fillStyle = '#ffcf2e'; c.fillRect(0, 0, w, h); c.fillStyle = '#e0342a'; c.fillRect(0, h - 90, w, 90); c.fillStyle = '#1d2a5c'; c.font = '900 210px "Libre Franklin"'; c.textBaseline = 'middle'; c.fillText('ALWAYS ON TIME', 50, 170, 1430); }); const m = new THREE.Mesh(new THREE.PlaneGeometry(9.3, 2.5), new THREE.MeshBasicMaterial({ map: t })); m.rotation.y = Math.PI; m.position.set(0, 1.6, -1.29); bus.k.add(m); }
-  const t1 = plan.an('stop', 2), t2 = plan.an('people'), t3 = plan.an('still'), ende = plan.an('Then', 3) - 0.06;
-  const xa = (T) => misch(-25.6, -20.25, 1 - (1 - klemm((T - S.ab + 0.15) / (t1 + 0.18 - S.ab + 0.15))) ** 1.7) + 0.75 * weich(t1 + 0.2, ende, T), k = B.neu(effekt.staub({ ort: [-19.0, 0.16, 6.4], t0: t1 + 0.02, dauer: 0.7, groesse: 0.7 }));
-  const licht = o.licht([-18.4, 2.4, 6.6], { farbe: 0xdfe8ff, k: 9, weite: 5 });
+  const quer = querverkehr(o, { seed: 8 }), pass = leute(B, [[0, 30, 7.6, -0.9], [2, 33, 7.2, -1.1], [5, 14, -7.4, -1.1], [8, 24, -7.8, 1.0], [3, -14, 7.9, 0.9]]);
+  // Zeiten
+  const tTor = w('week'), tBrems = w('firehouse'), tLos = w('then', 1) - 0.16, tGeh = w('sidewalk'), t1 = w('stop', 2), t2 = w('people'), t3 = w('still'), ende = w('Then', 3) - 0.06, X0 = 17, X1 = XS + 2.05;
+  const xa = (T) => { if (T < tLos) return X0 + 15 * (1 - klemm((T - S.ab + 0.22) / 1.15)) ** 2; const u = klemm((T - tLos) / (t1 - tLos)); return misch(X0, X1, u * u * (2.15 - 1.15 * u)) - 0.75 * (1 - Math.exp(-Math.max(0, T - t1) * 7)) - 0.35 * weich(t1 + 0.4, ende, T); };
+  const za = (T) => { const x = xa(T); return T < tLos ? misch(3.55, -1.6, weich(17.6, 27, x)) : misch(7.2, 3.55, weich(10.6, 16.4, x)); }, ya = (x) => 0.05 * weich(16.5, 15.6, x) + 0.09 * weich(14.9, 13.9, x);
+  const fx = { qualm: effekt.reifenqualm({ quelle: [(t) => [xa(t) + 1.4, 0, za(t) - 0.8], (t) => [xa(t) + 1.4, 0, za(t) + 0.8]], t0: S.ab, t1: S.ab + 0.8, art: 'dick', groesse: 0.7, richtung: [1, 0, 0] }), qualmFw: effekt.reifenqualm({ quelle: [[17.1, 0, 8.6], [18.9, 0, 8.6]], t0: tBrems - 0.4, t1: tBrems + 0.05, art: 'dick', groesse: 0.9, richtung: [0, 0, 1] }), start: effekt.reifenqualm({ quelle: [(t) => [xa(t) + 1.4, 0, za(t) - 0.8], (t) => [xa(t) + 1.4, 0, za(t) + 0.8]], t0: tLos, t1: tLos + 0.5, art: 'zart', richtung: [1, 0, 0] }), staub: effekt.staub({ ort: [XS + 1.2, 0.16, 6.4], t0: t1 + 0.02, dauer: 0.8, groesse: 0.8 }) };
+  for (const k in fx) B.neu(fx[k]);
+  const lampe = o.licht([XS, 2.4, 6.4], { farbe: 0xdfe8ff, k: 0, weite: 6 });
   return { scene: o.scene, look: o.look, cam, zeige(T) {
-    const t = T - S.ab, x = xa(T), v = (xa(T + 0.02) - xa(T - 0.02)) / 0.04; a.g.position.set(x, 0.14, 7.0); a.zeige({ strecke: x, licht: 1, nick: 0.02 * stoss(T, t1, 0.5, 4), federn: -0.05 * weich(t1, t1 + 0.3, T), blinker: 'warn', fensterFL: 1 }, T);
-    const nase = x + 2.36, hebt = weich(t1 - 0.02, t1 + 0.42, T), bx = Math.max(-18.4, misch(-18.4, x + 1.62, weich(t1 - 0.05, t1 + 0.3, T))), wippt = 0.05 * stoss(T, t1 + 0.4, 0.8, 3), by = 0.14 + 0.83 * hebt + wippt; H.bank.position.set(bx, by, 7.0); H.bank.rotation.set(0, 0, 0.16 * Math.sin(hebt * 3.14) + 0.03 * wippt * 10);
-    cam.stelle([[0, [-14.9, 1.55, 0.9], [-19.3, 1.55, 7.0], 48], [t1 - S.ab, [-15.6, 1.6, 1.1], [-18.9, 1.55, 7.0], 46], [t2 - S.ab + 0.1, [-17.9, 1.72, 0.7], [-18.6, 1.66, 7.0], 48], [t3 - S.ab, [-18.5, 1.74, 0.55], [-18.62, 1.66, 7.0], 49], [ende - S.ab, [-18.6, 1.76, 0.6], [-18.6, 1.66, 7.0], 49]], t, { schlag: 0.8 * stoss(T, t1, 0.4, 8) });
-    d.zeige({ gesicht: T < t2 ? 'dreist' : 'zufrieden', schaut: T > t2 ? cam : F[0].g }, cam, T);
-    const blatt = klemm((T - t2 - 0.12) / 0.4), G = [{ gesicht: hebt > 0.1 && T < t3 ? 'schreck' : 'streng', arme: 'aufbauch', haelt: { r: 'handtasche' }, sprechen: T > t3 ? 0.6 : 0 }, { gesicht: hebt > 0.05 ? 'freude' : 'neutral', arme: hebt > 0.05 ? 'jubelt' : 'haengt' }, { gesicht: 'gleichgueltig', haelt: { l: { was: 'zeitung', winkel: 0, gross: 1.25 } }, hand: { l: [-0.12, 0.98], r: [misch(0.3, -0.2, Math.sin(blatt * 3.14)), misch(0.98, 1.2, Math.sin(blatt * 3.14))] }, nick: 0.15 }];
-    F.forEach((f, i) => B.stell(f, [bx + [0.74, 0.02, -0.7][i], by, 6.93], { haltung: 'sitzt', sitzhoehe: 0.48, stoss: 0.12 * stoss(T, t1 + 0.42, 0.5, 5), ...G[i] }));
-    // Bus faehrt vor der Kamera durch und wischt das Bild zu
-    const xb = -18.75 - 4.7 + (T - (ende - 0.14)) * 17; bus.g.visible = T > ende - 0.9; bus.g.position.set(xb, 0, 4.3); if (bus.g.visible) bus.zeige({ strecke: xb, licht: 1 }, T);
-    B.figuren(cam, T); k.zeige(T, cam); o.zeige(T, cam);
+    B.leer(); const u = weich(tLos - 0.25, t1 + 0.1, T); o.mische('sonnenuntergang', u); const li = mischlicht(LICHT.tag, LICHT.abend, u), F = (f, p, q) => B.stell(f, p, { licht: li, ...q }); lampe.intensity = 9 * u;
+    fliege(cam, [[S.ab, [1.5, 5.6, -2.6], [18, 3.3, 3.6], 54], [tTor + 0.35, [7.6, 2.5, -0.4], [17.0, 2.6, 4.7], 52], [tLos - 0.05, [8.6, 1.9, 0.5], [17.2, 2.35, 5.4], 51], [tGeh + 0.3, [0.2, 1.8, 3.2], [8.4, 1.75, 6.9], 52], [t1, [-8.0, 1.8, 3.7], [-1.0, 1.7, 7.0], 51], [t3, [-7.7, 1.85, 2.7], [-1.7, 1.75, 7.0], 50], [ende, [-5.6, 1.95, 1.0], [-2.2, 1.7, 7.2], 49]], T, { schlag: 0.4 * stoss(T, tBrems, 0.35, 7) + 0.6 * stoss(T, t1, 0.35, 7) });
+    // roter Wagen, Bug nach -x
+    const b = bewegung(xa, T), x = b.x, z = za(T), dx = xa(T + 0.03) - xa(T - 0.03), dz = za(T + 0.03) - za(T - 0.03), gier = Math.abs(dx) > 0.02 ? Math.atan2(-dz, dx) : Math.PI, rollt = Math.abs(b.v) > 0.5; B.an(a);
+    a.g.position.set(x, ya(x), z); a.g.rotation.set(0, gier, 0); a.zeige({ strecke: -x, licht: 1, nick: klemm(-b.g * 0.0025, -0.045, 0.035) + 0.02 * stoss(T, t1, 0.5, 4), federn: (rollt ? 0.012 * Math.sin(T * 19) : 0) - 0.05 * weich(t1, t1 + 0.3, T), bremslicht: b.g > 4 ? 1 : 0, blinker: 'warn', fensterFL: 1, fensterFR: 1, roll: 0.012 * stoss(T, tBrems, 0.6, 3) }, T);
+    dale.zeige({ licht: li, schaut: cam, ...(T > tBrems + 0.04 && T < tLos - 0.1 ? { gesicht: 'unschuld', arme: 'schultert' } : T > tGeh - 0.05 && T < t1 - 0.2 ? { gesicht: 'freude', arme: { r: 'winkt' } } : { gesicht: 'dreist' }) }, cam, T);
+    // Feuerwache: Tor auf, Loeschzug kommt nicht heraus
+    P.wache.tor(weich(tTor - 0.35, tTor + 0.12, T)); const zf = (T) => 8.25 + 7 * (1 - weich(tTor + 0.05, tBrems, T) ** 0.8) - 5.5 * weich(tLos + 0.15, tLos + 1.1, T), gz = (zf(T + 0.03) - 2 * zf(T) + zf(T - 0.03)) / 0.0009; B.an(lz, hund);
+    lz.g.position.set(18.0, 0, zf(T)); lz.g.rotation.set(0, Math.PI / 2, 0); lz.zeige({ strecke: -zf(T), licht: 2, blaulicht: true, nick: klemm(-gz * 0.002, -0.05, 0.02) - 0.05 * stoss(T, tBrems - 0.02, 0.5, 3), bremslicht: 1 }, T);
+    const zorn = T > tBrems + 0.08; for (const [g, k] of [[G1, 0], [G2, 1]]) g.zeige({ licht: li, gesicht: zorn ? 'wut' : 'schreck', schaut: a.g, sprechen: zorn ? 0.5 + 0.5 * Math.sin(T * 14 + k * 2) : 0, ...(zorn ? { arme: k ? 'haendehoch' : { r: 'haelthoch', l: 'amsteuer' } } : {}) }, cam, T);
+    hund.g.position.set(17.35, 2.76, zf(T) - 2.6); hund.zeige({ gross: 1.5, kopf: T > tBrems ? Math.sin((T - tBrems) * 7.5) : 0 }, cam, T);
+    // Gehweg: drei Leute springen an die Wand
+    FU.forEach((f, i) => { const nah = weich(FX[i] + 7.4, FX[i] + 4.6, x) * (T > tLos ? 1 : 0), za2 = misch(7.3 + 0.25 * i, 9.05, nah), hopp = 0.5 * Math.sin(nah * 3.14); F(f, [FX[i] - (nah > 0 ? 0 : 0.9 * (T - tLos)) * (i % 2 ? -1 : 1), 0.14 + hopp + 0.1 * nah, za2], { ...(nah < 0.12 ? { haltung: 'geht', nach: i % 2 ? 0 : Math.PI, laufphase: gang(0.9 * Math.abs(T - tLos)) } : { haltung: 'haendehoch', beine: nah < 0.9 ? 'springt' : 'steht' }), gesicht: nah > 0.1 ? ['panik', 'schreck', 'panik'][i] : 'neutral', stoss: 0.12 * Math.sin(T * 22 + i * 2) * nah, haelt: i === 1 && nah < 0.12 ? { l: 'einkaufstuete' } : undefined, wind: -nah }); });
+    { const q = klemm((x - FX[1] - 6.2) / -9); tuete.g.position.set(FX[1] - 2.5 * q, 0.9 + 3.6 * Math.sin(q * 3.14), 8.2); if (q > 0 && q < 1) { B.an(tuete); tuete.zeige({ dreh: q * 7, gross: 1.1, licht: li }, cam, T); } }
+    // Haltestelle: Bank mitsamt Leuten auf die Haube geladen
+    const hebt = weich(t1 - 0.03, t1 + 0.4, T), bx = Math.min(XS, misch(XS, x - 1.62, weich(t1 - 0.05, t1 + 0.3, T))), wippt = 0.05 * stoss(T, t1 + 0.38, 0.8, 3), by = 0.14 + 0.83 * hebt + wippt; H.bank.position.set(bx, by, 7.05); H.bank.rotation.set(0, 0, -0.16 * Math.sin(hebt * 3.14) - 0.3 * wippt);
+    const blatt = klemm((T - t2 - 0.12) / 0.4), G = [{ gesicht: 'gleichgueltig', haelt: { l: { was: 'zeitung', winkel: 0, gross: 1.25 } }, hand: { l: [-0.12, 0.98], r: [misch(0.3, -0.2, Math.sin(blatt * 3.14)), misch(0.98, 1.2, Math.sin(blatt * 3.14))] }, nick: 0.15 }, { gesicht: hebt > 0.05 ? 'freude' : 'neutral', arme: hebt > 0.05 ? 'jubelt' : 'haengt' }, { gesicht: hebt > 0.1 && T < t3 ? 'schreck' : 'streng', arme: 'aufbauch', haelt: { r: 'handtasche' }, sprechen: T > t3 ? 0.6 : 0 }];
+    sitzt.forEach((f, i) => F(f, [bx + [-0.74, 0, 0.74][i], by, 6.95], { haltung: 'sitzt', sitzhoehe: 0.48, stoss: 0.12 * stoss(T, t1 + 0.42, 0.5, 5), ...G[i] }));
+    // Bus kommt puenktlich und wischt das Bild zu
+    const xb = -4.5 - 4.7 + (T - (ende - 0.12)) * 17; if (T > ende - 0.9) { B.an(bus); bus.g.position.set(xb, 0, 4.3); bus.zeige({ strecke: xb, licht: 1 }, T); }
+    pass(T); quer.zeige(T);
+    if (T < S.ab + 1.6) B.an(fx.qualm); if (T > tBrems - 0.5) B.an(fx.qualmFw); if (T > tLos) B.an(fx.start); if (T > t1) B.an(fx.staub);
+    B.figuren(cam, T); for (const k in fx) if (fx[k].g.visible) fx[k].zeige(T, cam); o.zeige(T, cam);
   } };
 }
 
-// 3: Blick aus deinem Wagen in der Garage, dann ueber das rote Dach zu Dales Brunch
 function einfahrt(R, plan, S) {
   const o = vorstadt(R, { stimmung: 'morgen' }), P = o.punkte, cam = new Kamera(48), B = new Buehne(o, 'tag'), a = B.neu(limo());
   const w = (s, n) => plan.an(s, n), tMiss = w('miss'), tWork = w('work'), tBrunch = w('brunch'), ende = w('By') - 0.06, tAuf = w('driveway'), tFlug = w('while') - 0.2;

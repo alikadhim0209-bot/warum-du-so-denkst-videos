@@ -1,72 +1,62 @@
-// Einstellungen 12 bis 14: Buehnentuer im Regen, der Geiger und die Kralle; 15a Cockpit
-import { THREE, V, Kamera, stoss, zitter, stadt, cockpit, Ding, LOOKS, LICHT, variante, imWagen, bewegung, effekt, requisite, weich, misch, klemm, an, rasch, fall, feder, limo, Fahrzeug, Kralle, Buehne, einstellung, gang, farbschirm, posenspur, mische, redet, canvasTex, Linse, buehnentuer, note, KX, KZ, RAD, wort, IchHaende, mat, nassenacht, raeume } from './kralle_hilfe.js';
+// Einstellung 11 und 12 (KAMERAPLAN): Regennacht vor dem Konzerthaus. EINE Fahrt von 12,5 s: hoch ueber der nassen Strasse, hinab zur Buehnentuer,
+// der stille Mann kommt heraus, geht um den Wagen, kniet, oeffnet den Kasten, hebt die Kralle heraus und schliesst sie ums Rad.
+import { THREE, V, Kamera, stoss, stadt, Ding, LOOKS, LICHT, imWagen, effekt, requisite, weich, misch, klemm, an, rasch, feder, limo, Kralle, Buehne, buehnentuer, note, wort, raeume, gang } from './kralle_hilfe.js';
+import { fliege } from './fahrten.js';
+import { Verkehr } from './aussen_verkehr.js';
+import { WP, WR, amW, RADP, laufweg, fahrlage, regenleute, ohneLaterne } from './kralle_b.js';
 
 export const szenen = (plan) => [
-  { id: 'buehne', ab: plan.an('Then', 4) - 0.06, bau: buehne, rein: { art: 'blende', dauer: 0.22 } },
+  { id: 'buehne', ab: plan.an('Then', 4) - 0.06, bau: buehne, rein: { art: 'blende', dauer: 0.5 } },
 ];
 
 function buehne(R, plan, S) {
-  const w = (s, t0 = 39.1) => wort(plan, s, t0), o = stadt(R, { stimmung: 'regennacht', seite: 'konzert' }), P = o.punkte, cam = new Kamera(48), B = new Buehne(o, 'nacht'), a = B.neu(limo()), D = B.fig('dale'), G = B.fig('geiger'), tuer = buehnentuer(o), fahrer = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'nacht' });
-  const kasten = B.neu(requisite('geigenkasten', { inhalt: 'kralle' })), kr = new Kralle({ r: a.T.r }), noten = [0, 1, 2].map(() => B.neu(note())), muenze = B.neu(new Ding({ was: (c, z) => { c.beginPath(); c.arc(0, 0, 5, 0, 7); c.fillStyle = '#ffd23a'; c.fill(); c.lineWidth = z.w; c.strokeStyle = '#231621'; c.stroke(); } }, { licht: 'nacht' })), ich = B.neu(new IchHaende({ licht: 'nacht', dick: 0.085 }));
-  a.punkt('vorderradL').add(kr.g); const kk = new Kralle({ r: a.T.r }); kasten.inhalt.children.slice().forEach((q) => { q.visible = false; }); kasten.inhalt.scale.setScalar(0.44); kasten.inhalt.add(kk.g); kk.zeige(1, {}, 0); const deckel = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4).translate(0, 1.2, 0), new THREE.MeshBasicMaterial({ color: 0x7a0c1a, side: THREE.DoubleSide })); o.scene.add(deckel); const linse = effekt.linsenregen({ n: 16 }); o.scene.add(linse.g); raeume(o, [3.3, 4.1, 0.1, 2, 5.4, 6]); const nn = nassenacht(o);
-  const samtlicht = o.licht([6, 1.3, 6], { farbe: 0xffe2b8, k: 0, weite: 3.2 });
-  const tHalt = w('night') + 0.1, K1 = w('concert') + 0.3, tTuer = w('and', 41), tCase = w('case'), K2 = w('says') - 0.38, tKnie = w('kneels'), K3 = w('front') + 0.12, tAuf = w('opens'), K4 = tAuf - 0.02, K5 = w("There's") - 0.06, tClaw = w('claw'), K6 = tClaw - 0.08, tLock = w('locks'), tTire = w('tire'), K7 = tTire + 0.12, ende = w('So', 51) - 0.06;
-  const weg = [[tTuer + 0.12, 6.05, 9.5], [w('man') + 0.1, 6.12, 9.28], [w('walks') + 0.25, 6.75, 9.2]], pos = (T, L) => { let i = 0; while (i < L.length - 2 && T > L[i + 1][0]) i++; const u = klemm((T - L[i][0]) / (L[i + 1][0] - L[i][0])); const z = misch(L[i][2], L[i + 1][2], u); return [misch(L[i][1], L[i + 1][1], u), z > 9.0 ? 0.3 : 0.14, z]; };
-  const wagen = (T, x = KX, q = {}) => { a.g.visible = true; a.g.position.set(x, 0.14, KZ); a.g.rotation.set(0, 0, 0); a.zeige({ strecke: x, nass: true, ...q }, T); };
-  const grund = { haltung: 'steht', gesicht: 'gleichgueltig', nass: 0.8 }, Gb = { gesicht: 'gleichgueltig', nass: 0.8, licht: { ...LICHT.nacht, rand: '#ffc67c' } };
-  // 12a der Wagen gleitet vor die Tuer
-  const s12a = (t, T) => {
-    const f = (q) => KX - 13 * (1 - klemm((q - S.ab + 1.25) / (tHalt - S.ab + 1.25))) ** 2, b = bewegung(f, T), aus = w('blocks') - 0.02, tz = klemm((T - aus) / 0.16); wagen(T, b.x, { licht: 1, bremslicht: T > tHalt - 0.5 ? 1 : 0, nick: b.nick, tuerFL: Math.min(1, 2 * tz) * (1 - weich(aus + 0.45, aus + 0.6, T)) }); fahrer.zeige({ sichtbar: T < aus + 0.02, gesicht: 'dreist' }, cam, T);
-    cam.stelle([[0, [8.4, 1.5, 0.9], [5.6, 2.0, 9], 50], [tHalt - S.ab, [6.9, 1.45, 1.3], [5.2, 1.85, 9], 49], [aus - S.ab + 0.25, [5.4, 1.4, 1.9], [4.3, 1.75, 9], 48], [K1 - S.ab, [3.9, 1.35, 2.7], [3.0, 1.5, 9], 46]], t);
-    const q = klemm((T - aus - 0.1) / (K1 - aus)), dx = misch(4.05, 3.15, Math.max(0, (T - aus - 0.35) / 0.9)); if (T > aus + 0.04) { B.stell(D, [dx, 0.14, 6.45], { haltung: T > aus + 0.35 ? 'geht' : 'steht', nach: T > aus + 0.35 ? Math.PI * 0.78 : undefined, laufphase: gang(1.3 * (4.05 - dx)), arme: { r: 'schirm', l: 'haengt' }, haelt: { r: 'regenschirm' }, gesicht: { art: 'zufrieden', mund: 'o' } });
-      noten.forEach((z, i) => { const s = T - aus - 0.42 - i * 0.24; z.g.position.set(dx - 0.35 - 0.1 * i, 1.75 + 0.7 * s, 6.4); z.zeige({ sichtbar: s > 0 && s < 0.9, gross: 0.9, dreh: 0.3 * Math.sin(s * 9 + i) }, cam, T); }); }
-    tuer.auf(0);
-  };
-  // 12b die Tuer stoesst gegen das Blech, der Geiger schiebt sich heraus und haelt den Kasten vor sich
-  const s12b = (t, T) => {
-    const st = T - tTuer, u = 0.37 * klemm(st / 0.09) + 0.05 * Math.max(0, -stoss(T, tTuer + 0.09, 0.5, 4)); wagen(T, KX, { roll: 0.035 * stoss(T, tTuer + 0.09, 0.8, 3) }); fahrer.zeige({ sichtbar: false }, cam, T); tuer.auf(st > 0 ? u : 0); const tw = w('walks');
-    cam.stelle([[0, [6.5, 1.8, 4.3], [6.1, 1.95, 9.6], 48], [tTuer - K1 + 0.1, [6.55, 1.8, 4.7], [6.1, 1.85, 9.6], 47], [tw - K1 + 0.1, [6.75, 1.7, 5.3], [6.4, 1.6, 9.4], 45], [w('violin') - K1, [6.95, 1.5, 6.15], [6.78, 1.5, 9.2], 42, 'sanft'], [tCase - K1 - 0.05, [6.95, 1.46, 6.2], [6.78, 1.46, 9.2], 42], [tCase - K1 + 0.2, [6.93, 1.4, 6.65], [6.76, 1.36, 9.2], 42, 'sanft'], [K2 - K1, [6.93, 1.4, 6.75], [6.76, 1.36, 9.2], 42]], t, { schlag: 1.1 * stoss(T, tTuer + 0.09, 0.4, 9) });
-    if (st > 0.1) { const p = pos(T, weg), steht = weich(tw + 0.2, tw + 0.4, T), runter = weich(tCase - 0.12, tCase + 0.12, T); B.stell(G, p, { ...Gb, haltung: steht > 0.5 ? 'steht' : 'schleicht', richtung: misch(0.75, 0, steht) * -1, koerper: misch(-0.9, 0, steht), blick: [0, 0], haelt: { r: { was: 'geigenkasten', winkel: 0 } }, hand: { r: { ziel: [misch(0.02, 0.0, runter) + 0.3 * Math.sin(runter * 3.14), misch(1.96, 0.98, runter)], vor: runter > 0.5 }, l: runter > 0.4 ? { ziel: [-0.3, 0.94], vor: true } : { ziel: [-0.32, 1.96], vor: false } }, blinzeln: false }); }
-  };
-  // 13a zum Vorderrad: Kamera auf der Strassenseite, links der Geiger, rechts Dale an seiner Tuer, beide Gesichter frei
-  const s13a = (t, T) => {
-    wagen(T); fahrer.zeige({ sichtbar: false }, cam, T); tuer.auf(0.3); const an2 = tKnie - 0.1, knie = weich(an2, an2 + 0.22, T), p = pos(T, [[K2 - 0.1, 6.95, 7.0], [K2 + 0.4, 6.75, 6.5], [an2, 6.18, 6.42]]);
-    cam.stelle([[0, [6.5, 1.3, 2.3], [6.0, 1.25, 7.0], 50], [tKnie - K2 - 0.1, [5.9, 1.2, 2.3], [5.5, 1.05, 7.0], 49], [K3 - K2, [5.85, 1.15, 2.4], [5.48, 1.0, 7.0], 48]], t);
-    B.stell(G, p, { ...Gb, haltung: knie > 0.5 ? 'kniet' : 'geht', nach: knie > 0.5 ? undefined : Math.PI * 0.68, richtung: knie > 0.5 ? 0.35 : undefined, laufphase: gang(1.35 * (T - K2)), haelt: knie > 0.7 ? null : { l: 'geigenkasten' } });
-    kasten.visible = knie > 0.7; kasten.position.set(6.15, 0.15, 5.9); kasten.rotation.set(0, Math.PI, 0); kasten.stelle({ offen: 0 });
-    const tm = tKnie + 0.12, um = klemm((T - tm) / 0.36), wirft = klemm((T - tm + 0.14) / 0.14); B.stell(D, [4.88, 0.14, 6.7], { haltung: 'steht', arme: { r: 'schirm' }, haelt: { r: 'regenschirm' }, hand: T > tm - 0.35 ? { l: [misch(-0.3, -0.62, wirft), misch(0.95, 1.2, wirft)] } : undefined, gesicht: 'dreist', richtung: 0.3, schaut: G.g });
-    muenze.g.position.set(misch(5.45, 6.15, um), misch(1.3, 0.28, um) + 0.75 * Math.sin(um * 3.14), misch(6.5, 5.85, um)); muenze.zeige({ sichtbar: um > 0 && T < tm + 0.8, gross: 1.5 }, cam, T);
-  };
-  // 13b die Verschluesse: von vorn, Gesicht ueber dem Kasten
-  const s13b = (t, T) => {
-    wagen(T); fahrer.zeige({ sichtbar: false }, cam, T); kasten.visible = true; kasten.position.set(6.35, 0.64, 5.95); kasten.rotation.set(-0.25, Math.PI, 0); kasten.scale.setScalar(1.15); const k1 = klemm((T - K3 - 0.16) / 0.05), k2 = klemm((T - tAuf + 0.1) / 0.05), auf = weich(tAuf - 0.06, tAuf + 0.2, T); kasten.stelle({ offen: 0.25 * auf, klick1: k1, klick2: k2 }); kasten.inhalt.visible = false;
-    cam.stelle([[0, [6.45, 1.0, 3.85], [6.35, 0.88, 6.2], 43], [K4 - K3, [6.4, 0.97, 4.0], [6.35, 0.88, 6.2], 42]], t, { schlag: 0.5 * stoss(T, K3 + 0.16, 0.25, 10) + 0.5 * stoss(T, tAuf - 0.1, 0.25, 10) });
-    B.stell(G, [6.35, 0.14, 6.4], { ...Gb, haltung: 'kniet', richtung: 0, blick: [0, 0.8], kopfneig: 0.05, hand: { r: { ziel: kasten.localToWorld(new V(0.27, 0.04 + 0.07 * k2, 0.13)), form: 'finger', vor: true }, l: { ziel: kasten.localToWorld(new V(-0.24, 0.04 + 0.07 * k1, 0.2)), form: 'finger', vor: true } } });
-  };
-  // 13c Blick aus dem Kasten
-  const s13c = (t, T) => {
-    a.g.visible = false; wagen(T); fahrer.zeige({ sichtbar: false }, cam, T); const u = rasch(0, 0.34, t); deckel.visible = true; deckel.position.set(6.2, 0.34, 5.86); deckel.rotation.set(1.45 - 2.5 * u, 0, 0);
-    cam.stelle([[0, [6.2, 0.22, 6.0], [6.2, 1.5, 6.62], 62], [K5 - K4, [6.2, 0.26, 6.0], [6.2, 1.5, 6.62], 58]], t);
-    const fw = new V(0, 0, -1).applyQuaternion(cam.quaternion), up = new V(0, 1, 0).applyQuaternion(cam.quaternion), po = cam.position.clone().addScaledVector(fw, 1.28 - 0.12 * u).addScaledVector(up, -1.33); B.stell(G, po.toArray(), { ...Gb, haltung: 'steht', kippt: 1, tiefe: 0, bodenschatten: false, gesicht: 'gleichgueltig', blinzeln: false, arme: 'haengt', schatten: false }); linse.g.visible = true;
-  };
-  // 14a die Kralle im Samt: der Kasten steht hochkant im Bild, Hals nach unten
-  const s14a = (t, T) => {
-    wagen(T); fahrer.zeige({ sichtbar: false }, cam, T); kasten.visible = true; kasten.position.set(6.2, 0.15, 6.0); kasten.rotation.set(0, Math.PI / 2, 0); kasten.stelle({ offen: 1.15 }); const heb = weich(tClaw - 0.3, K6 + 0.02, T), I = kasten.inhalt; I.scale.setScalar(0.56); I.position.set(-0.09 + 0.06 * heb, 0.07 + 0.34 * heb, 0); I.rotation.set(-Math.PI / 2, 0, 2.52 + 0.18 * heb + 0.03 * stoss(T, w('steel'), 0.4, 6));
-    cam.stelle([[0, [6.14, 1.5, 5.62], [6.14, 0.18, 5.98], 46], [w('just') - K5, [6.15, 1.2, 5.76], [6.15, 0.18, 6.0], 46, 'raus'], [w('steel') - K5, [6.15, 1.16, 5.78], [6.15, 0.18, 6.0], 46], [K6 - K5, [6.17, 1.3, 5.72], [6.17, 0.3, 6.02], 46]], t); cam.up.set(0, 1, 0);
-    const gr = weich(w('steel') - 0.2, w('steel') + 0.06, T), H = (s) => kasten.localToWorld(new V(-0.08 + 0.06 * heb, 0.1 + 0.34 * heb, -s * misch(0.55, 0.13, gr)));
-    if (gr > 0.01) B.an(ich); ich.zeige({ l: { ziel: H(-1), von: [-0.8, -1.35] }, r: { ziel: H(1), von: [0.8, -1.35] } }, cam, T); samtlicht.intensity = 1.1; samtlicht.position.set(6.9, 1.2, 6.6);
-  };
-  // 14b die Kralle am Rad: Gesicht links, Rad rechts; beim Schloss beugt sich Dale dazu
-  const s14b = (t, T) => {
-    const u = T < tLock - 0.02 ? 0.45 * rasch(K6 + 0.05, tLock - 0.02, T) : T < tTire - 0.06 ? misch(0.45, 0.74, rasch(tLock - 0.02, tLock + 0.18, T)) : misch(0.74, 1, klemm((T - tTire + 0.06) / 0.1)), kn = stoss(T, tTire + 0.04, 0.35, 10); wagen(T, KX, { federn: -0.01 * kn }); fahrer.zeige({ sichtbar: false }, cam, T); kr.g.visible = true; kr.zeige(u, { zittern: 0 }, T); samtlicht.intensity = 4.5; samtlicht.position.set(6.1, 1.5, 5.2);
-    const [rx, ry, rz] = RAD, lauscht = T > tLock + 0.12 && T < tTire - 0.06, tD = tTire - 0.2, da = rasch(tD, tD + 0.2, T);
-    cam.stelle([[0, [rx + 0.62, 1.0, rz - 3.0], [rx + 0.38, 0.88, rz - 0.3], 44], [tLock - K6, [rx + 0.52, 0.96, rz - 2.75], [rx + 0.34, 0.84, rz - 0.3], 44], [tD - K6, [rx + 0.5, 0.95, rz - 2.7], [rx + 0.32, 0.84, rz - 0.3], 44], [tD - K6 + 0.22, [rx + 0.1, 1.05, rz - 4.1], [rx + 0.04, 0.88, rz - 0.3], 48, 'sanft'], [ende - K6, [rx + 0.06, 1.05, rz - 3.85], [rx + 0.02, 0.9, rz - 0.3], 47]], T - K6, { schlag: 0.7 * stoss(T, tLock, 0.25, 10) + 1.2 * kn });
-    B.stell(G, [rx + 0.66, 0.14, rz - 0.5], { ...Gb, haltung: 'kniet', richtung: 0.45, gier: T > tTire ? 0 : 0.35, kopfneig: lauscht ? 0.3 : 0.05, gesicht: lauscht ? { art: 'gleichgueltig', augen: 'zu' } : T > tTire + 0.1 ? { art: 'gleichgueltig', mund: 'laecheln' } : 'gleichgueltig', blick: [0.7, 0.8], hand: { r: { ziel: new V(rx + (lauscht ? 0.02 : 0.14), ry + (lauscht ? 0.02 : 0.1), rz - 0.34), vor: true, winkel: lauscht ? 0.4 * Math.sin(T * 14) : 0 }, l: { ziel: new V(rx + 0.32, ry - 0.12, rz - 0.36), vor: true } } });
-    if (da > 0) B.stell(D, [misch(rx - 1.7, rx - 0.6, da), 0.14, rz - 0.46], { haltung: 'steht', neigung: -0.24 * da, gesicht: { art: 'schreck', mund: 'schrei', augen: 'weit' }, hand: { l: { ziel: [-0.34, 0.95], form: 'offen', vor: true }, r: [0.42, 1.0] }, richtung: -0.2, blick: [-0.5, 0.9], nass: 0.6, stoss: 0.12 * stoss(T, tTire, 0.5, 5) });
-  };
-  const L = [[S.ab, s12a], [K1, s12b], [K2, s13a], [K3, s13b], [K4, s13c], [K5, s14a], [K6, s14b]];
-  return { scene: o.scene, look: nn.look, cam, zeige(T) {
-    B.leer(); samtlicht.intensity = 0; kasten.scale.setScalar(1); deckel.visible = false; linse.g.visible = false; kr.g.visible = false; tuer.auf(0); P.buehne.schild.rotation.z = 0.05 * stoss(T, tTuer + 0.09, 1.2, 3); einstellung(L, T); B.figuren(cam, T); if (linse.g.visible) linse.zeige(T, cam);
-    nn.licht(cam); o.zeige(T, cam);
+  const w = (s, t0 = 39.1) => wort(plan, s, t0), o = stadt(R, { stimmung: 'regennacht', seite: 'konzert', verkehr: 0 }), P = o.punkte, cam = new Kamera(48), B = new Buehne(o, 'nacht'), a = B.neu(limo({ lichtkegel: true })), D = B.fig('dale'), G = B.fig('geiger'), tuer = buehnentuer(o), fahrer = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'nacht' });
+  raeume(o, [-0.6, 0.6, 0.1, 1.4, 5.3, 6.6]); raeume(o, [3.3, 4.1, 0.1, 2, 5.4, 6]); raeume(o, [9.5, 10.3, 0.1, 2, 5.4, 6]); raeume(o, [11.0, 12.0, 0.1, 7, 5.4, 6.6]); ohneLaterne(o, 11.5, 6); P.verbotsschild.position.set(-9.2, 0.14, 6.6);
+  const kasten = B.neu(requisite('geigenkasten', { inhalt: null })), kr = new Kralle({ r: a.T.r }), kh = B.neu(new Kralle({ r: a.T.r })), noten = [0, 1, 2].map(() => B.neu(note())), leute = regenleute(o, B, [[-13.6, 8.4], [-17.2, 8.2], [-18.1, 7.8], [-7.5, 6.9, 0.14, -0.9], [20, -7.2, 0.14, -1.1], [2, -7.6, 0.14, 0.9]]);
+  const muenze = B.neu(new Ding({ was: (c, z) => { c.beginPath(); c.arc(0, 0, 5, 0, 7); c.fillStyle = '#ffd23a'; c.fill(); c.lineWidth = z.w; c.strokeStyle = '#231621'; c.stroke(); } }, { licht: 'nacht' })), blink = effekt.glanz({ ort: [6.1, 1.2, 5.5], t0: w('steel') + 0.2, dauer: 0.6, groesse: 0.26 }); o.scene.add(blink.g); a.punkt('vorderradL').add(kr.g);
+  const vk = new Verkehr(o, [{ z: -1.6, v: -9, n: 5, art: 'limo' }, { z: -1.6, v: -9, n: 4, art: 'kombi' }, { z: 1.6, v: 9, n: 6, art: 'gelaende', frei: 48 }], { weit: 110, seed: 12 }); o.scene.add(vk.g);
+  for (const l of o.pool.G) l.color.set(0xd6dcff); o.pool.k = 13; o.spiegelboden(34, 4.1, { p: [2, 0.1475, 7.45], grund: 0.42, pfuetzen: 0.72, w: 400, ton: 0xd6e6ff, seed: 3 });
+  const samt = o.licht([6, 1.3, 6], { farbe: 0xffe2b8, k: 0, weite: 4.5 });
+  const tHalt = w('night') + 0.1, tAus = w('blocks'), tTuer = w('and', 41), tKnie = w('kneels'), tAuf = w('opens'), tStahl = w('steel'), tClaw = w('claw'), tLock = w('locks'), tTire = w('tire'), ende = w('So', 51) - 0.06;
+  // Weg des Wagens: von weit hinten die nasse Strasse herauf, dann schraeg auf den Gehweg
+  const zW = (x) => 1.6 + (WP[2] - 1.6) * weich(-9.5, WP[0] + 1.2, x), xW = (T) => WP[0] - 34 * (1 - klemm((T - 38.7) / (tHalt - 38.7))) ** 2.1;
+  const wegG = laufweg([[tTuer + 0.08, 6.2, 9.4], [w('walks'), 6.95, 9.0], [w('violin') + 0.1, 7.5, 7.8], [w('The', 44.2) + 0.1, 6.95, 6.55]]);
+  const wegK = laufweg([[w('nothing') + 0.12, 6.95, 6.55], [tKnie + 0.02, 5.42, 6.0]]);
+  const wegD = laufweg([[tAus + 0.12, 3.55, 5.75], [w('hall') + 0.1, 2.6, 5.85], [w('quiet') + 0.5, 0.4, 5.95], [w('violin') + 0.6, -0.6, 5.95]]), wegR = laufweg([[tTire - 0.45, -0.1, 5.9], [tTire + 0.25, 2.75, 5.7]], { rennt: true });
+  const Gb = { gesicht: 'gleichgueltig', nass: 0.8, blinzeln: false, licht: { ...LICHT.nacht, rand: '#ffc67c' } }, Kz = [6.3, 0.15, 5.78];
+  return { scene: o.scene, look: o.look, cam, zeige(T) {
+    B.leer(); a.g.visible = true; samt.intensity = 0;
+    // --- Kamera: eine Bahn ---
+    fliege(cam, [
+      [39.0, [31, 10.5, -4.2], [-12, 1.0, 5.4], 52], [tHalt, [23, 6.4, -1.0], [-4, 1.6, 7.2], 51], [tTuer, [15.2, 2.7, 3.9], [4.0, 1.9, 8.9], 50],
+      [w('violin'), [13.2, 1.85, 4.2], [4.0, 1.5, 8.0], 48], [w('nothing'), [12.0, 1.55, 4.3], [4.0, 1.05, 7.0], 47], [tAuf, [10.0, 1.65, 4.3], [4.2, 0.42, 6.3], 47],
+      [tStahl, [9.45, 1.55, 4.2], [4.3, 0.38, 6.3], 47], [tLock, [9.7, 1.25, 3.95], [4.3, 0.56, 6.55], 46], [ende, [10.7, 1.4, 3.8], [4.1, 0.8, 6.45], 46],
+    ], T, { schlag: 0.35 * stoss(T, tTuer + 0.09, 0.4, 9) + 0.5 * stoss(T, tTire + 0.04, 0.35, 10) });
+    // --- Wagen ---
+    const x = xW(T), L = fahrlage(x, zW), steht = T >= tHalt, v = (x - xW(T - 0.033)) / 0.033, b = weich(tHalt - 0.4, tHalt, T), rauf = weich(4.2, 5.2, L.z), auf = klemm((T - tAus) / 0.16);
+    a.g.position.set(steht ? WP[0] : x, 0.14 * rauf, steht ? WP[2] : L.z); a.g.rotation.set(0, steht ? WR : misch(L.r, WR, weich(WP[0] - 2.5, WP[0], x)), 0); const kn = stoss(T, tTire + 0.04, 0.35, 10);
+    a.zeige({ strecke: x, nass: true, licht: T < tAus + 0.3 ? 1 : 0, bremslicht: b * (T < tAus + 0.3 ? 1 : 0), nick: -0.03 * b * (1 - weich(tHalt, tHalt + 0.12, T)) + 0.03 * stoss(T, tHalt, 0.5, 3), lenk: steht ? 0 : -0.25 * weich(-9, -2, x) * (1 - weich(2, 4, x)), roll: 0.03 * stoss(T, tTuer + 0.09, 0.8, 3), federn: -0.01 * kn, tuerFL: Math.min(1, 1.5 * auf) * (1 - weich(tAus + 0.5, tAus + 0.66, T)) }, T);
+    fahrer.zeige({ sichtbar: T < tAus + 0.06, gesicht: 'dreist' }, cam, T);
+    // --- Tuer, Schild ---
+    const st = T - tTuer, u = st <= 0 ? 0 : 0.5 * klemm(st / 0.09) + 0.05 * Math.max(0, -stoss(T, tTuer + 0.09, 0.5, 4)); tuer.auf(misch(u, 0.42, weich(tKnie, tKnie + 0.3, T))); P.buehne.schild.rotation.z = 0.05 * stoss(T, tTuer + 0.09, 1.2, 3) - 0.09 * weich(tTuer + 0.09, tTuer + 0.3, T);
+    // --- der stille Mann ---
+    const q = T < w('nothing') + 0.12 ? wegG(T) : wegK(T), knie = weich(tKnie - 0.08, tKnie + 0.18, T), kniet = knie > 0.5, da = T > tTuer + 0.1; let hand, haelt = { l: 'geigenkasten' };
+    const kp = new V(...Kz), auf2 = weich(tAuf - 0.02, tAuf + 0.34, T), greif = weich(tStahl - 0.3, tStahl, T), heb = weich(tStahl - 0.02, tClaw + 0.02, T), hin = weich(tClaw + 0.12, tLock - 0.04, T);
+    kasten.visible = knie > 0.6; kasten.position.copy(kp); kasten.rotation.set(0, 0.62, 0); kasten.scale.setScalar(1.3); const k1 = klemm((T - tAuf + 0.32) / 0.05), k2 = klemm((T - tAuf + 0.08) / 0.05); kasten.stelle({ offen: auf2, klick1: k1, klick2: k2 });
+    // Kralle: liegt im Samt, wird vor die Brust gehoben, wandert ans Rad
+    const lieg = kasten.localToWorld(new V(-0.12, 0.12, 0)), hoch = new V(5.92, 1.04, 5.72), rad = amW(1.45, 0.37, -0.98), ka = lieg.clone().lerp(hoch, heb).lerp(rad, hin); ka.y += 0.12 * Math.sin(hin * 3.14);
+    kh.g.visible = auf2 > 0.05 && T < tLock - 0.03; kh.g.position.copy(ka); kh.g.rotation.set(misch(-1.45, 0, heb), misch(0.62, Math.PI + WR, hin) + misch(0, 0.9, heb * (1 - hin)), 0.1 * Math.sin(T * 3) * heb * (1 - hin)); kh.g.scale.setScalar(misch(0.62, 1, weich(0, 0.7, heb))); kh.zeige(misch(1, 0.12, hin), {}, 0);
+    kr.g.visible = T >= tLock - 0.03; kr.zeige(T < tTire - 0.08 ? misch(0.12, 0.74, rasch(tLock - 0.03, tLock + 0.22, T)) : misch(0.74, 1, klemm((T - tTire + 0.08) / 0.1)), {}, T);
+    if (kniet) { haelt = null; const zu = T >= tLock - 0.03 ? rad.clone().add(new V(0.1, 0.1, -0.12)) : heb > 0.02 ? ka : kp.clone().add(new V(0, 0.16, 0)), l2 = kasten.localToWorld(new V(0.27, 0.06, 0.1)), l1 = kasten.localToWorld(new V(-0.24, 0.06, 0.18)); hand = greif > 0.02 ? { l: { ziel: kasten.localToWorld(new V(-0.1, 0.12, 0.1)).lerp(zu.clone().add(new V(0.02, -0.12, -0.16)), greif), vor: true }, r: { ziel: kasten.localToWorld(new V(0.2, 0.12, 0.05)).lerp(zu.clone().add(new V(-0.26, 0.1, -0.02)), greif), vor: true } } : { r: { ziel: l2, form: 'finger', vor: true }, l: { ziel: l1, form: 'finger', vor: true } }; }
+    const lauscht = T > tLock + 0.22 && T < tTire - 0.04;
+    if (da) B.stell(G, q.p, { ...Gb, haltung: kniet ? 'kniet' : q.geht ? 'geht' : 'steht', nach: kniet || !q.geht ? undefined : q.nach, laufphase: q.laufphase, richtung: kniet ? -0.35 : q.geht ? undefined : 0, haelt, hand, blick: kniet ? (T > tTire + 0.1 ? [0.2, 0] : [-0.4, 0.8]) : [0, 0], kopfneig: lauscht ? -0.32 : 0, gesicht: lauscht ? { art: 'gleichgueltig', augen: 'zu' } : T > tTire + 0.12 ? { art: 'gleichgueltig', mund: 'laecheln' } : 'gleichgueltig' });
+    if (kniet) { samt.position.set(7.2, 1.9, 4.6); samt.intensity = 5 * knie; }
+    blink.zeige(T, cam); blink.g.position.set(0, 0, 0);
+    // --- Dale schlendert pfeifend davon, schaut zurueck, wirft eine Muenze, rennt entsetzt her ---
+    if (T > tAus + 0.06) { const d = wegD(T), r = wegR(T), ren = T > tTire - 0.45, tm = tKnie + 0.12, wirft = klemm((T - tm + 0.14) / 0.14) * (1 - weich(tm + 0.5, tm + 0.8, T)), zurueck = T > w('says') - 0.1;
+      B.stell(D, ren ? r.p : d.p, ren ? { haltung: r.geht ? 'rennt' : 'steht', nach: r.geht ? r.nach : undefined, laufphase: r.laufphase, arme: r.geht ? undefined : 'haareraufen', gesicht: { art: 'schreck', mund: 'schrei', augen: 'weit' }, nass: 0.6, stoss: 0.12 * stoss(T, tTire + 0.2, 0.5, 5) } : { haltung: d.geht ? 'geht' : 'steht', nach: d.geht ? d.nach : zurueck ? undefined : Math.PI, richtung: zurueck ? 0.15 : undefined, laufphase: d.laufphase, arme: { r: 'schirm', l: wirft > 0 ? undefined : zurueck ? 'inhueften' : 'haengt' }, haelt: { r: 'regenschirm' }, hand: T > tm - 0.35 && wirft > 0 ? { l: [misch(-0.3, -0.62, wirft), misch(0.95, 1.25, wirft)] } : undefined, gesicht: zurueck ? (T > tStahl ? { art: 'staunt' } : 'dreist') : { art: 'zufrieden', mund: 'o' } });
+      noten.forEach((z, i) => { const s = T - tAus - 0.5 - i * 0.42; z.g.position.set(d.p[0] - 0.35 - 0.1 * i, 1.8 + 0.7 * s, d.p[2] - 0.1); z.zeige({ sichtbar: s > 0 && s < 1.1, gross: 1.2, dreh: 0.3 * Math.sin(s * 9 + i) }, cam, T); });
+      const um = klemm((T - tm) / 0.55); muenze.g.position.set(misch(d.p[0] + 0.5, 6.45, um), misch(1.3, 0.18, um) + 1.1 * Math.sin(um * 3.14), misch(5.8, 5.95, um)); muenze.zeige({ sichtbar: um > 0 && T < tm + 1.2, gross: 1.1 }, cam, T); }
+    vk.zeige(T, 0); leute(T, cam); B.figuren(cam, T); o.zeige(T, cam);
   } };
 }
