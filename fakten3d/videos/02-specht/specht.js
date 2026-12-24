@@ -2,6 +2,7 @@ import {T,V,clamp,zufall,rausch,lerp} from 'fakten3d';
 import {smin,smax,kugel,ellipsoid,kapsel,netz,faerben} from 'sdf';
 import {Tier,F,misch,ss,auge,kralle,merk,halme,fellMat} from './tier.js';
 // Buntspecht (Männchen), 4-fach vergrößert, klammert am Stamm: Stamm liegt bei +z, Schnabel zeigt nach +z, Spitze bei z=.325
+const Z_=.325;
 export const SPITZE=[0,.895,.325];
 const f=(x,y,z)=>{const a=Math.abs(x);
   let d=ellipsoid(x,y,z,[0,.52,.0],[.125,.21,.13]);d=smin(d,ellipsoid(x,y,z,[0,.64,.02],[.115,.13,.12]),.08);d=smin(d,ellipsoid(x,y,z,[0,.36,.03],[.075,.12,.075]),.1);
@@ -36,9 +37,13 @@ export class Specht extends Tier{
     const sn=this.dran('kopf',new T.Mesh(sg,hm));sn.position.set(...K.kopf[1].map(v=>-v));this.schnabel=sn;
     const bo=halmeBorsten();const bm=new T.Mesh(bo,fellMat({roughness:.7}));this.dran('kopf',bm);bm.position.set(...K.kopf[1].map(v=>-v));
     this.augen=[1,-1].map(s=>{const g=auge(.0165,{farbe:'#6b1f12',pupille:'gross'});this.dran('kopf',g,[.0705*s,.916,.1065]);g.rotation.set(0,1.15*s,0);const l=new T.Mesh(new T.SphereGeometry(.0182,24,12,0,6.2832,0,Math.PI/2),new T.MeshStandardMaterial({color:'#3a3a40',roughness:.7,side:T.DoubleSide}));g.add(l);g.lid=l;const r=new T.Mesh(new T.TorusGeometry(.0165,.0022,8,32),new T.MeshStandardMaterial({color:'#2a2a2e',roughness:.7}));r.position.z=.005;g.add(r);return g});this.lid(1);
-    if(fuesse){const gm=merk('fum',()=>new T.MeshPhysicalMaterial({color:'#7d8078',roughness:.55,clearcoat:.2})),km=merk('kum',()=>new T.MeshPhysicalMaterial({color:'#2c2b2a',roughness:.3,clearcoat:.5}));
-      for(const s of[1,-1]){const M=[.085*s,.375,.305];const R=(p,r)=>{const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q=>V(...q))),16,r,10),gm);m.castShadow=m.receiveShadow=true;this.add(m)};R([[.065*s,.40,.10],[.082*s,.355,.20],M],.0125);
-        for(const [dx,dy] of[[-.028,.10],[.035,.105],[.075,-.05],[-.02,-.075]]){const e=[M[0]+dx*s,M[1]+dy,  .320+1.2*(M[0]+dx*s)**2];R([M,[M[0]+dx*s*.5,M[1]+dy*.5,.292+1.2*(M[0]+dx*s*.5)**2],[M[0]+dx*s*.85,M[1]+dy*.85,.306+1.2*(M[0]+dx*s*.85)**2],e],.0095);const k=kralle(.045,.0085,km,.55);k.position.set(e[0],e[1],e[2]-.012);k.up.set(0,0,1);k.lookAt(V(e[0]+dx*s*.55,e[1]+dy*.55,e[2]+.02));k.castShadow=true;this.add(k)}}}}
+    if(fuesse){const R0=.42,zs=x=>Z_+R0-Math.sqrt(R0*R0-x*x),zeh=[[-.026,.098],[.036,.102],[.072,-.040],[-.012,-.078]];
+      const fg=merk('fuss',()=>{const T_=zeh.map(([dx,dy])=>{const p=u=>{const x=.085+dx*u,y=.375+dy*u;return[x,y,zs(x)-.0085-.010*Math.sin(u*Math.PI)*(u<1?1:0)]};return[p(.0),p(.35),p(.7),p(1)]});
+        const f=(x,y,z)=>{const a=Math.abs(x);let d=kapsel(a,y,z,[.066,.40,.10],[.080,.362,.20],.0125,.0088);d=smin(d,kapsel(a,y,z,[.080,.362,.20],[.085,.375,Z_-.012],.0088,.0098),.012);const rg=Math.sin(z*420)*.0006*(z<Z_-.03?1:0);
+          for(const q of T_){let e=9;for(let i=0;i<3;i++)e=smin(e,kapsel(a,y,z,q[i],q[i+1],.0088-.0011*i,.0078-.0011*i),.004);for(let i=1;i<4;i++)e=smin(e,kugel(a,y,z,[q[i][0],q[i][1],q[i][2]+.001],.0083-.0008*i),.004);e+=.0005*Math.sin(Math.hypot(a-.085,y-.375)*620);d=smin(d,e,.007)}return d+rg};
+        return faerben(netz(f,[[-.185,.27,.09],[.185,.50,.40]],.0036),(x,y,z,nx,ny,nz)=>{const s=.8+.35*rausch(x*120,y*120,z*120)+.12*Math.sin(Math.hypot(Math.abs(x)-.085,y-.375)*620);return[.135*s,.135*s,.115*s]})});
+      const fm2=new T.Mesh(fg,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.62,clearcoat:.12}));fm2.castShadow=fm2.receiveShadow=true;this.add(fm2);const km=merk('kum',()=>new T.MeshPhysicalMaterial({color:'#1d1b19',roughness:.32,clearcoat:.45}));
+      for(const s of[1,-1])for(const [dx,dy] of zeh){const x=.085+dx,y=.375+dy,l=Math.hypot(dx,dy),k=kralle(.044,.0066,km,.72);k.position.set(x*s,y,zs(x)-.0095);k.up.set(0,0,-1);const x2=x+dx/l*.05;k.lookAt(V(x2*s,y+dy/l*.05,zs(x2)-.012));k.castShadow=true;this.add(k)}}}
   lid(o){for(const a of this.augen)a.lid.rotation.x=lerp(1.4,-.75,o);return this}
   blinzeln(t){const p=(t+.4)%2.2;return p<.14?Math.abs(p-.07)/.07:1}
   // p=1 Kontakt mit dem Holz, p=0 ausgeholt
