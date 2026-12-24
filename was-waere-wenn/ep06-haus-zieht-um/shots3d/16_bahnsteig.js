@@ -11,7 +11,7 @@ module.exports = (S, T) => {
     const f = H.C.du13s.top, d = o.d; // DUs Arm kommt von links, der Daumen liegt quer ueber dem Handy
     T.tube(c, [-532, 60], [-452, 344], [-262, 268], 118, f); c.save(); c.translate(-256, 264); c.rotate(-.48); shape(c, rr(-22, -74, 46, 148, 16), shade(f, -.14), { lw: 10, shW: 14 }); c.restore();
     shape(c, smooth([[-236, 200], [-170, 176], [-118, 196], [-104, 250], [-118, 306], [-170, 330], [-226, 316]]), o.haut, { lw: 11, shW: 22 });
-    shape(c, smooth([[-216, 196], [-180, 160 + d * .4], [-116, 126 + d], [-60, 126 + d], [-44, 150 + d], [-62, 172 + d], [-118, 188 + d * .8], [-150, 234], [-200, 250]]), o.haut, { lw: 11, shW: 20 }); line(c, [[-66, 134 + d], [-54, 149 + d], [-66, 163 + d]], 6, shade(o.haut, .35)); });
+    shape(c, smooth([[-216, 196], [-180, 160 + d * .4], [-146, 126 + d], [-102, 126 + d], [-87, 150 + d], [-104, 172 + d], [-146, 188 + d * .8], [-150, 234], [-200, 250]]), o.haut, { lw: 11, shW: 20 }); line(c, [[-108, 134 + d], [-97, 149 + d], [-108, 163 + d]], 6, shade(o.haut, .35)); });
 
   P.reg('e6c_uhr', c => { P.draw(c, 'e6_bahnhofsuhr', { arm: 0, h: 22, m: 0 }, 0); line(c, [[0, 24], [0, -127]], 19); shape(c, ell(0, 0, 12), '#ffd23e', { lw: 4, sh: false }); }); // 22:00, beide Zeiger dunkel
 
