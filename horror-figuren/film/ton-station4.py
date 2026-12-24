@@ -30,9 +30,10 @@ def roh(n):
 def stueck(n, von=0, dau=None, ein=.006, aus=.08, eben=False):
     x = roh(n)[int(von*SR):(int((von + dau)*SR) if dau else None)].copy(); i, j = min(int(ein*SR), len(x)//3), min(int(aus*SR), len(x)//2); x[:i] *= np.linspace(0, 1, i); x[-j:] *= np.linspace(1, 0, j)
     return x*(.6/np.abs(x).max()) if eben else x
+PEGEL = dict(turnschuh=2.6, kuli=2.4, papier=1.5, stoff=1.7, foto_druck=2.6, turm_tasse=1.6, atem_frau=1.5, aufzug_fahrt=1.5, aufzug_ruck=1.5, schluesselbund=1.6, turm_eisen_knarrt=1.4, turm_tuer_auf=1.6, wassertropfen=1.2, kassettentaste=1.25)   # Ausgleich je Sorte, an den gemessenen Pegeln eingestellt
 fx = np.zeros((N, 2), 'float32'); r = np.zeros((N, 2), 'float32')
 def k(n, t, g=.3, pan=0, an=0, dau=None, von=None, form=None, raum=0, aus=.08, eben=False):   # an = Stelle in der Aufnahme, die genau auf t liegt
-    v = max(0, an - .06) if von is None else von; x = stueck(n, v, dau, aus=aus, eben=eben)
+    v = max(0, an - .06) if von is None else von; x = stueck(n, v, dau, aus=aus, eben=eben or dau is not None); g *= PEGEL.get(n.rsplit('_', 1)[0] if n[-1].isdigit() else n, 1)
     if form: x = form(x)
     if raum: x = hall(np.pad(x, (0, int(raum*.7*SR))), raum, 3800, .28)
     leg(fx, t - (an - v), x, g, pan)
@@ -87,13 +88,13 @@ def stiefel(t, g=.15, pan=0, form=None): i = zl['w']; zl['w'] += 1; n, o = ST[(i
 letzte = {}
 for t, s, X, zz in sorted(json.load(open(B + '/tritte.json'))):
     if t - letzte.get(s, -9) < (.45 if a('RUNDE') < t < e('RUNDE') else .27) or s == 'vera' and t > a('RUECK'): continue
-    letzte[s] = t; g = {'lena': .10, 'vera': .15, 'wolff': .17}[s] if s != 'lena' or t < a('LAMPE2') else .17; {'lena': schuh, 'vera': schlapp, 'wolff': stiefel}[s](t, g, float(np.clip(X*.2, -.4, .4)))
+    letzte[s] = t; g = {'lena': .10, 'vera': .34, 'wolff': .21}[s] if s != 'lena' or t < a('LAMPE2') else .15; {'lena': schuh, 'vera': schlapp, 'wolff': stiefel}[s](t, g, float(np.clip(X*.2, -.4, .4)))
 # ---- Rufsummer (Leitklang), Lautstaerke je nach Ort, unter Sprache stark zurueck
 RN = ['schwesternruf_1', 'schwesternruf_3', 'schwesternruf_4', 'schwesternruf_2']; RO = {'schwesternruf_1': 0, 'schwesternruf_2': .4, 'schwesternruf_3': .25, 'schwesternruf_4': .05}
 def summer(t0, t1, g, schritt=2.1, form=None):
     i = 0
     while t0 + .3 < t1:
-        n = RN[i % 4]; d = min(1.05, t1 - t0); fern = ort(t0) != 'fl'; sprich = any(a(q) - .1 < t0 + .5 < e(q) for q in Z if Z[q].get('w')); k(n, t0, g*(.5 if fern else 1)*(.35 if sprich else 1), .1, an=RO[n], dau=d + .06, raum=1.0, aus=.05, form=(lambda x: filt(x, 200, 1300)) if fern else form); t0 += schritt; i += 1
+        n = RN[i % 4]; d = min(1.05, t1 - t0); fern = ort(t0) != 'fl'; sprich = any(a(q) - .1 < t0 + .5 < e(q) for q in Z if Z[q].get('w')); k(n, t0, g*(.5 if fern else 1)*(.35 if sprich else 1), .1, an=RO[n], dau=d + .06, raum=1.0, aus=.05, form=(lambda x: filt(x, 200, 2800)*2.2) if fern else form); t0 += schritt; i += 1
 summer(a('TITEL', .85), a('L0', -.1), .26, 1.75); summer(a('RUFLICHT', .45), a('KNOPF', 1.2), .20); summer(a('KAFFEE'), a('KNOPF2', .85), .17); summer(a('L14', -1), a('T7'), .06, 2.6); summer(a('KLAPPEAUF', -3), a('KLAPPEAUF', 1.2), .15, 1.7); summer(a('LICHT', .1), a('W6'), .10, 1.8)
 # ---- 1/2 Schwesternzimmer
 k('papier', a('ZETTEL', .35), .10, .1, an=.15, dau=1.3)
@@ -115,12 +116,12 @@ k('turm_tasse', a('KAFFEE', 4.05), .13, -.1, an=.3, dau=.8); k('papier', a('KAFF
 klick(a('KNOPF2', .42), i=3); knack(a('T4', -.1), .10, 3); knack(e('T5', -.03), .20, 4); klick(a('LOS', .10), .20, 1); k('atem_frau', a('LOS', 1.2), .10, 0, an=1.55, dau=1.4, aus=.3); klick(a('LOS', 3.42), i=2); knack(a('T6', -.12), .10, 1); knack(e('T6', .02), .12, 3); klick(e('T6', .36), .15, 4)
 k('stoff', a('UHR', 2.0), .07, 0, an=.05, dau=.7); k('turm_tuer_auf', a('DOSE', .15), .10, -.3, an=.4, dau=1.0); k('stoff', a('DOSE', 1.55), .10, -.3, an=.05, dau=1.2); k('kassettentaste_4', a('EINS', .35), .12, .3, dau=.3)
 WA = a('WASSER', 6.1); k('wasser_schiesst', WA, .62, .2, an=.35, dau=1.6, raum=.8, aus=.9)   # Rauschen laeuft, bis der Hahn zu ist
-wl = stueck('wasser_schiesst', 1.2, 5.6, .8, .8)
+wl = stueck('wasser_schiesst', 1.2, 5.6, .8, .8, True)
 wq = np.zeros(int((a('HAHN', 2.0) - WA)*SR) + 6*SR)
 for i in range(5):
     j = int((.6 + i*3.8)*SR)
     if j < len(wq): wq[j:j+len(wl)] += wl[:len(wq) - j]
-z = np.arange(len(wq))/SR; zu = a('HAHN', .9) - WA; wq *= np.clip((z - .3)/1.2, 0, 1)*np.interp(z, [0, zu, zu + .9, zu + 1.05], [1, 1, .15, 0]); leg(fx, WA, hall(wq, .6, 5000, .2), .50, .15)
+z = np.arange(len(wq))/SR; zu = a('HAHN', .9) - WA; wq *= np.clip((z - .3)/1.2, 0, 1)*np.interp(z, [0, zu, zu + .9, zu + 1.05], [1, 1, .15, 0]); leg(fx, WA, hall(wq, .6, 5000, .2), .55, .15)
 k('turm_eisen_knarrt', a('HAHN', .95), .10, .1, dau=1.0); k('wassertropfen_1', a('HAHN', 2.3), .20, .1, an=.2, dau=1.8, raum=.9); k('erschrecken_2', WA + .25, .16, 0, an=.3, dau=1.2)
 klick(a('L14', -.38), .16, 3); knack(a('T7', -.1), .10, 4); k('koerper_faellt_1', a('KRACH', .02), .75, 0, an=.15, form=dumpf, raum=1.3); k('stahltuer_3', a('KRACH', .02), .38, 0, dau=1.6, raum=1.2, form=lambda x: filt(x, 50, 1400)); leg(fx, a('KRACH'), schlag(38, 2.0, .6), .62); klick(a('KRACH', .10), .15, 2); k('erschrecken_1', a('KRACH', .15), .15, 0, an=.7, dau=1.1)
 for i, o in enumerate((1.0, 1.7, 2.4)): faust(a('KRACH', o), .58, i + 3)
@@ -132,7 +133,7 @@ while t < a('KLAPPE', -1.2): d = t - a('SCHLURF', 2.25); schlapp(t, .30*np.exp(-
 k('tablett', a('SCHLURF', .3), .20, 0, an=4.6, von=4.5, dau=5.3, form=tuerf, raum=.8, aus=1.0)
 fernf = lambda x: filt(x, 110, 1500); k('tuerklappe', a('KLAPPE', .5), .20, .4, an=.35, von=.25, dau=1.7, form=fernf, raum=1.3)
 def murmel(t, sp, zl_, g, pan): x = S[sp][int(a(zl_)*SR):int(e(zl_)*SR)][::-1]; x = filt(filt(x, 110, 520, 4), None, 700); leg(fx, t, hall(np.pad(x, (0, SR)), 1.3, 900, .7), g, pan)   # rueckwaerts und dumpf: zwei Stimmen, kein Wort zu verstehen
-murmel(a('KLAPPE', 1.1), 'vera', 'V8', .62, .35); murmel(a('KLAPPE', 2.2), 'tobias', 'T16', .85, .45); murmel(a('KLAPPE', 3.4), 'vera', 'V9', .55, .35)
+murmel(a('KLAPPE', 1.1), 'vera', 'V8', .13, .35); murmel(a('KLAPPE', 2.2), 'tobias', 'T16', .18, .45); murmel(a('KLAPPE', 3.4), 'vera', 'V9', .12, .35)
 k('tuerklappe', a('KLAPPEZU', .30), .26, .4, an=3.60, von=3.1, dau=1.7, form=fernf, raum=1.3)
 t = a('KLAPPEZU', .9); t1 = a('SCHATTEN', 2.35); i = 0
 while t < t1 + .1: q = (t - a('KLAPPEZU', .9))/(t1 - a('KLAPPEZU', .9)); schlapp(t, .05 + .30*q**1.5, .5*(1 - q), tuerf); t += .60 + .04*((i*3) % 4 - 1.5); i += 1
@@ -153,11 +154,11 @@ klick(a('AUFZUG', 1.8), .20, 2); k('aufzug_ding_3', a('AUFZUG', 2.30), .20, .35,
 def lampe(t, g=.30): k('turm_strom_aus', t, g, 0, dau=1.6, raum=1.3, aus=.6); k('lichtschalter_2', t, g*.9, 0, dau=.4, raum=1.3)
 lampe(a('LAMPE', .75)); lampe(a('LAMPE2', .55), .38); lampe(a('LAMPE3', .55), .38); lampe(a('GESTALT', -.2), .42)
 t = a('LAMPE', -1.4); i = 0
-while t < a('LAMPE2', .3): schlapp(t, .05 + .05*(t - a('LAMPE', -1.4))/6, .1, fernf); t += .66 + .05*((i*3) % 4 - 1.5)/1.5; i += 1
+while t < a('LAMPE2', .3): schlapp(t, .16 + .10*(t - a('LAMPE', -1.4))/6, .1, fernf); t += .66 + .05*((i*3) % 4 - 1.5)/1.5; i += 1
 k('atem_frau', a('LAMPE2', 3.6), .09, 0, an=1.55, dau=1.5, aus=.3)
 # ---- 8 Der Beweis
 k('tuerklappe', a('KLAPPEAUF', .75), .42, .05, an=.35, von=.25, dau=1.8, raum=.9); k('papier', a('PAPIER', .4), .17, .05, an=.15, dau=1.9); k('papier', a('PAPIER', 2.1), .10, 0, an=1.2, dau=1.2)
-for o in (.6, 1.3): schlapp(a('LAMPE3', -.9) + o, .06, .1, fernf)
+for o in (.6, 1.3): schlapp(a('LAMPE3', -.9) + o, .16, .1, fernf)
 k('schreck', a('GESTALT', 1.2), .16, 0); k('klinke_2', a('TUER', .45), .42, .1, an=.25, dau=1.0, raum=.8); k('stahltuer_1', a('TUER', 1.25), .24, .1, dau=1.3, raum=1.0, form=lambda x: filt(x, 60, 2200)); k('turm_eisen_knarrt', a('TUER', 1.5), .14, .1, dau=1.4, raum=1.0)
 k('riegel_1', TK, .75, 0, an=.9, von=.80, raum=1.6); k('stahltuer_2', TK, .55, 0, dau=2.4, raum=1.6); leg(fx, TK, schlag(40, 2.4, .5), .62)
 # ---- 9 Zimmer neun
@@ -166,7 +167,7 @@ k('klopfen', a('TASTEN', 4.0), .07, 0, dau=.25); k('stuhl_4', a('BETT', .1), .08
 for i, o in enumerate((2.6, 3.4, 4.2)): k('stoff', a('BETT', o), .06, 0, an=.4 + .5*i, dau=.5, eben=True)
 k('foto_druck_2', a('ARMBAND', .9), .05, -.2, dau=.5); k('sog_schnitt_1', a('RUECK', .02), .16, 0, an=1.5, dau=2.6, aus=.6); k('sog_schnitt_3', e('RUECK', -2.3), .10, 0, an=2.2, dau=2.6, aus=.6)
 innen = lambda x: filt(x, 60, 900)
-k('aufzug_ding_1', a('PLING', .1), .42, .1, dau=1.7, form=lambda x: filt(x, 80, 2200), raum=1.2, aus=.4)
+k('aufzug_ding_1', a('PLING', .1), .60, .1, dau=1.7, form=lambda x: filt(x, 80, 2200), raum=1.2, aus=.4)
 for i in range(7): stiefel(a('PLING', 2.0) + i*.52, .16 + .02*i, 0, innen)
 k('stoff', a('PLING', 1.1), .10, 0, an=.05, dau=.7)
 for i, o in enumerate((0, .28, .56, .95, 1.22, 1.5)): faust(a('L38', -.35) + o, .40, i, form=lambda x: filt(x, 60, 1500))
@@ -176,7 +177,7 @@ for i, t in enumerate((a('V13', -.6), a('V13', 1.2), a('W7', .2), a('V15', 1.0),
 klick(a('DRUECK', .52), .24, 1); knack(a('L39', -.1), .12, 2); knack(e('T21', .02), .22, 3); klick(a('LOSLASS', .10), .22, 4); k('stoff', a('BEUGEN', .1), .07, -.1, an=.05, dau=.9)
 k('aufzug_fahrt_2', a('GEHT', 3.0), .15, .35, an=.35, dau=1.8, raum=1.0, aus=.4); k('stahltuer_4', a('GEHT', 4.55), .11, .35, dau=1.2, raum=1.0, form=innen); k('aufzug_fahrt_3', a('GEHT', 4.7), .16, .3, an=4.6, von=4.0, dau=4.4, form=innen, raum=1.0, aus=1.0)
 k('atem_frau', a('STILLE', 1.6), .06, 0, an=4.55, dau=2.6, aus=.5); t = a('STILLE', .9); i = 0
-while t < a('V17', -.95): schlapp(t, .05 + .03*i, 0, innen); t += .68; i += 1
+while t < a('V17', -.95): schlapp(t, .16 + .06*i, 0, innen); t += .68; i += 1
 k('tuerklappe', a('V17', -.75), .46, .05, an=.35, von=.25, dau=1.8, raum=.6); k('stoff', a('HAND', .4), .08, .05, an=.05, dau=1.1); k('stoff', a('HAND', 2.7), .10, 0, an=.05, dau=1.1); k('papier', a('HAND', 4.6), .17, 0, an=.15, dau=2.2); k('papier', a('BLATT', .6), .06, 0, an=1.0, dau=1.2)
 k('turm_schalter', schwarz, .34, 0, an=.25, dau=.6, raum=1.6)
 # ---- Musik: tiefe Flaeche, Ton unter Veras Saetzen, Streicher an den Wendepunkten
