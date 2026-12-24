@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Pruefseite fuer Requisiten: zeige({bau:'(R,THREE)=>Gruppe', cam:[p,z,fov], w, h, dunkel, boden})
+import * as M from '/maschine.js'; import { Welt } from '/bausteine.js'; const R = await import('/requisiten-' + (new URLSearchParams(location.search).get('film') || 'leuchtturm') + '.js'); const { THREE } = M; await R.schriften();
+const c = document.getElementById('c'), ma = new M.Maschine(c, { w: 900, h: 900, erhalten: true });
+window.zeige = async (o) => { const w = new Welt(), W = o.w || 900, H = o.h || 900; ma.groesse(W, H); ma.look({ vig: .25, linie: 1.7, korn: .012, sens: .8 }); const k = o.dunkel ? .35 : 1; w.grund('#cfd8e8', '#5a4a3a', .75 * k); w.spot('#ffd9a0', 7 * k, [-.7, 1.3, 1.1], [0, 0, 0], .7, { weich: .8 }); w.spot('#a9c4ea', 2.2 * k, [1.2, .8, -.6], [0, 0, 0], .7, { schatten: false }); R.umgebung(.34 * k);
+  if (o.boden !== false) w.boden(3, 3, null, { farbe: o.boden || '#6d4c33', y: o.y || 0 }); if (o.wand) w.flaeche(3, 3, 0, 0, o.wz || 0, o.wand, {}); const g = await (0, eval)(o.bau)(R, THREE); w.s.add(g); const kam = new THREE.PerspectiveCamera(o.cam[2] || 30, W / H, .02, 20); kam.position.set(...o.cam[0]); kam.lookAt(...o.cam[1]); w.zeit(0); ma.zeichne(w.s, kam, 0); return c.toDataURL('image/jpeg', .92).slice(23); };
+window.bereit = true;
+</script>
