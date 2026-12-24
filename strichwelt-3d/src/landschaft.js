@@ -72,6 +72,101 @@ export function baeume(c, name, { dx = 0, dy = 0, s = 1, blatt = 4.2, dichte = 1
   c.restore();
 }
 
+// Laubwerk: macht aus den glatten Farbflaechen einer fertig gemalten Baumtafel getupftes Laub. Erst zerfransen alle Kanten
+// (Bildpunkte wandern um 'rand' Punkte), dann legen sich kleine Blatttupfen in den Farben ihrer Nachbarschaft darueber.
+// korn = Blattgroesse, dichte = Tupfen je Blattflaeche, spiel = Helligkeitsstreuung, wo(x, y) kann Stellen aussparen (Tafelpunkte)
+const weichbild = (c, r) => {
+  const k = document.createElement('canvas');
+  [k.width, k.height] = [c.canvas.width, c.canvas.height];
+  const g = k.getContext('2d', { willReadFrequently: true });
+  g.filter = `blur(${r}px)`;
+  g.drawImage(c.canvas, 0, 0);
+  return g.getImageData(0, 0, k.width, k.height).data;
+};
+export function laubwerk(
+  c,
+  { rand = 1.9, korn = 1.8, dichte = 0.7, spiel = 0.17, deckung = 0.58, weich = 1.8, zweige = 1, seed = 9, wo = null } = {},
+) {
+  const { width: B, height: H } = c.canvas,
+    m = c.getTransform(),
+    q = m.a,
+    im = c.getImageData(0, 0, B, H),
+    alt = im.data.slice(),
+    d = im.data,
+    glatt = weichbild(c, weich * q),
+    R = rng(seed),
+    n = 256,
+    wurf = Float32Array.from({ length: n * n }, R),
+    rausch = (x, y) => {
+      const i = Math.floor(x),
+        j = Math.floor(y),
+        f = x - i,
+        g = y - j,
+        w = (a, b) => wurf[((j + b) & (n - 1)) * n + ((i + a) & (n - 1))];
+      return (w(0, 0) * (1 - f) + w(1, 0) * f) * (1 - g) + (w(0, 1) * (1 - f) + w(1, 1) * f) * g;
+    },
+    fein = 1 / (korn * 1.25 * q),
+    grob = 1 / (korn * 3.4 * q),
+    gruen = (o) => alt[o + 3] > 150 && alt[o + 1] > alt[o] + 6 && alt[o + 1] > alt[o + 2] - 12;
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < B; x++) {
+      const z = (y * B + x) * 4;
+      if (wo && !wo((x - m.e) / q, (y - m.f) / q)) continue;
+      const u = x + ((rausch(x * fein, y * fein) - 0.5) * 1.5 + (rausch(x * grob + 40, y * grob) - 0.5)) * 2 * rand * q,
+        v = y + ((rausch(x * fein + 90, y * fein + 70) - 0.5) * 1.5 + (rausch(x * grob, y * grob + 55) - 0.5)) * 2 * rand * q,
+        i = Math.min(B - 1, Math.max(0, Math.round(u))),
+        j = Math.min(H - 1, Math.max(0, Math.round(v))),
+        o = (j * B + i) * 4;
+      // Himmel und Haeuser behalten ihre Kanten, nur wo Laub beteiligt ist, wird gewandert
+      if (!gruen(o) && !gruen(z)) continue;
+      for (let e = 0; e < 4; e++) d[z + e] = alt[o + e];
+      // im Inneren der Kronen verlaufen die Flaechen ineinander
+      if (gruen(o) && glatt[o + 3] > 235) for (let e = 0; e < 3; e++) d[z + e] = alt[o + e] * 0.35 + glatt[o + e] * 0.65;
+    }
+  c.putImageData(im, 0, 0);
+  c.save();
+  c.resetTransform();
+  // kurze gebogene Zweige und helle Blattraender
+  for (let k = (zweige * B * H) / (q * q * 420); k > 0; k--) {
+    const x = R() * B,
+      y = R() * H,
+      o = ((y | 0) * B + (x | 0)) * 4;
+    if (!gruen(o) || (wo && !wo((x - m.e) / q, (y - m.f) / q))) continue;
+    const h = R() < 0.55 ? 0.62 : 1.3,
+      l = (3 + 5 * R()) * q,
+      w = R() * 6.283,
+      [e, f] = [Math.cos(w) * l, Math.sin(w) * l * 0.7],
+      r = (R() - 0.5) * l;
+    c.globalAlpha = 0.25 + 0.3 * R();
+    c.strokeStyle = css([0, 1, 2].map((v) => Math.min(255, alt[o + v] * h)));
+    c.lineWidth = (0.6 + 0.7 * R()) * q;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + e * 0.5 + r, y + f * 0.5 - Math.abs(r), x + e, y + f);
+    c.stroke();
+  }
+  const zahl = ((B * H) / (korn * korn * q * q * 4)) * dichte;
+  for (let k = 0; k < zahl; k++) {
+    const x = R() * B,
+      y = R() * H,
+      o = ((y | 0) * B + (x | 0)) * 4;
+    if (!gruen(o) || (wo && !wo((x - m.e) / q, (y - m.f) / q))) continue;
+    // Farbe aus der Nachbarschaft holen
+    const w = R() * 6.283,
+      l = korn * q * (1 + 5 * R()),
+      i = Math.min(B - 1, Math.max(0, (x + Math.cos(w) * l) | 0)),
+      j = Math.min(H - 1, Math.max(0, (y + Math.sin(w) * l) | 0)),
+      p = gruen((j * B + i) * 4) ? (j * B + i) * 4 : o,
+      h = 1 + (R() - 0.5) * 2 * spiel;
+    c.globalAlpha = deckung * (0.5 + 0.5 * R());
+    c.fillStyle = css([alt[p] * h, Math.min(255, alt[p + 1] * h), alt[p + 2] * h]);
+    c.beginPath();
+    c.ellipse(x, y, korn * q * (0.5 + 0.7 * R()), korn * q * (0.18 + 0.24 * R()), -1.2 + 2.4 * R(), 0, 7);
+    c.fill();
+  }
+  c.restore();
+}
+
 // Vieleck mit gerundeten Ecken
 function rundweg(c, p) {
   c.beginPath();
@@ -211,8 +306,10 @@ export function stamm(c, x, y0, y1, b, farbe, { neige = 0, aeste = [] } = {}) {
 }
 
 // Schlanke dunkle Fichte: helle Lichtseite links, gestufte dunkle Zweige rechts, dazwischen Luft
-export function fichte(c, x, y0, y1, b, { licht = '#6f9f97', dunkel = '#2f5d58', seed = 1, stufe = 6 } = {}) {
+// luft: Aststufen schweben mit Luecken uebereinander, der Stamm ist kaum zu sehen
+export function fichte(c, x, y0, y1, b, { licht = '#6f9f97', dunkel = '#2f5d58', seed = 1, stufe = 6, luft = false } = {}) {
   const R = rng(seed);
+  c.globalAlpha = luft ? 0.35 : 1;
   c.fillStyle = dunkel;
   c.beginPath();
   c.moveTo(x - 0.6, y0 - 4);
@@ -220,12 +317,13 @@ export function fichte(c, x, y0, y1, b, { licht = '#6f9f97', dunkel = '#2f5d58',
   c.lineTo(x + 1.6, y1);
   c.lineTo(x - 1.6, y1);
   c.fill();
+  c.globalAlpha = 1;
   for (let y = y0; y < y1; y += stufe) {
     const t = (y - y0) / (y1 - y0),
       w = b * (0.14 + 0.86 * t ** 0.8);
     for (const s of [-1, 1]) {
       const l = w * (0.75 + 0.45 * R()),
-        h = stufe * (0.75 + 0.35 * R());
+        h = stufe * (0.75 + 0.35 * R()) * (luft ? 0.62 : 1);
       c.fillStyle = s < 0 ? (R() < 0.72 ? licht : dunkel) : R() < 0.85 ? dunkel : licht;
       c.beginPath();
       c.moveTo(x, y - h * 0.5);
@@ -234,6 +332,82 @@ export function fichte(c, x, y0, y1, b, { licht = '#6f9f97', dunkel = '#2f5d58',
       c.fill();
     }
   }
+}
+
+// Hohe Zypresse: links eine glatte, von der Sonne aufgehellte Haelfte, rechts dunkle Astbueschel, zwischen denen oben der Himmel
+// durchscheint und die nach unten zu einem gezackten Rand zusammenwachsen. bl/br = Breite unten links und rechts der Achse
+export function zypresse(
+  c,
+  x,
+  y0,
+  y1,
+  bl,
+  br,
+  { hell = ['#7db3c6', '#6aa5b1', '#5f98a3', '#44767c'], dunkel = ['#24506a', '#2f5a6e', '#356470'], seed = 5, stufe = 6.2 } = {},
+) {
+  const R = rng(seed),
+    h = y1 - y0,
+    links = (t) => bl * (0.1 + 0.9 * Math.min(1, t * 1.25) ** 0.85),
+    rechts = (t) => br * (0.16 + 0.84 * t ** 0.9),
+    farbe = (l, t) => {
+      const u = Math.min(0.999, t) * (l.length - 1),
+        i = u | 0,
+        [a, b] = [l[i], l[i + 1]].map((q) => [1, 3, 5].map((k) => parseInt(q.slice(k, k + 2), 16)));
+      return css(a.map((v, k) => v + (b[k] - v) * (u - i)));
+    };
+  const g = c.createLinearGradient(0, y0, 0, y1);
+  hell.forEach((f, i) => g.addColorStop(i / (hell.length - 1), f));
+  c.save();
+  c.lineCap = 'round';
+  // rechte Haelfte ab der Mitte als geschlossener dunkler Koerper
+  const d = c.createLinearGradient(0, y0 + h * 0.36, 0, y1);
+  d.addColorStop(0, 'rgba(60,104,122,0)');
+  d.addColorStop(0.35, 'rgba(60,104,122,.85)');
+  d.addColorStop(1, 'rgba(52,98,108,1)');
+  c.fillStyle = d;
+  c.beginPath();
+  c.moveTo(x - 1, y0 + h * 0.36);
+  for (let t = 0.36; t <= 1.001; t += 0.04) c.lineTo(x + rechts(t) * 0.78, y0 + h * t);
+  c.lineTo(x - 1, y1);
+  c.fill();
+  // helle Haelfte
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(x + 0.5, y0 - 7);
+  for (let t = 0; t <= 1.001; t += 0.03) c.lineTo(x - links(t) + (R() - 0.5) * 1.4, y0 + h * t);
+  c.lineTo(x + 2, y1);
+  c.lineTo(x + 2.4, y0);
+  c.fill();
+  for (let i = 0; i < 90; i++) {
+    const t = R(),
+      u = R();
+    c.strokeStyle = R() < 0.5 ? 'rgba(160,214,216,.22)' : 'rgba(54,104,116,.2)';
+    c.lineWidth = 1 + R();
+    c.beginPath();
+    c.moveTo(x - links(t) * u, y0 + h * t);
+    c.lineTo(x - links(t) * u * 1.05, y0 + h * t + 5 + 8 * R());
+    c.stroke();
+  }
+  // Astbueschel
+  for (let y = y0 + 3; y < y1; y += stufe) {
+    const t = (y - y0) / h,
+      w = rechts(t) * (0.86 + 0.28 * R()),
+      s = stufe * (0.9 + 0.3 * R()),
+      a = x + 1 + (t > 0.45 ? w * 0.35 : 0);
+    c.strokeStyle = `rgba(214,238,250,${0.5 * (1 - t)})`;
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.moveTo(a, y + s * 0.5);
+    c.quadraticCurveTo(x + w * 0.7, y + s * 0.2, x + w * 0.96, y + s * 0.95);
+    c.stroke();
+    c.fillStyle = farbe(dunkel, t);
+    c.beginPath();
+    c.moveTo(a, y);
+    c.quadraticCurveTo(x + w * 0.62, y - s * 0.62, x + w, y + s * 0.66);
+    c.quadraticCurveTo(x + w * 0.7, y + s * 0.12, a, y + s * 0.42);
+    c.fill();
+  }
+  c.restore();
 }
 
 // Wiesenstreifen: hohes gelbes Gras mit einzelnen Halmen und Bluetenpunkten
@@ -323,11 +497,11 @@ export function mast(c, b, h, { trafo = false, dick = 0.075, farbe = '#33404a', 
   }
 }
 
-// Durchhaengende Leitung zwischen zwei Punkten als Linienzug
-export function leitung(a, b, durchhang, n = 24) {
+// Durchhaengende Leitung zwischen zwei Punkten als Linienzug; von/bis = sichtbares Stueck (0..1)
+export function leitung(a, b, durchhang, { n = 24, von = 0, bis = 1 } = {}) {
   const p = [];
   for (let i = 0; i <= n; i++) {
-    const t = i / n;
+    const t = von + ((bis - von) * i) / n;
     p.push(new THREE.Vector3().lerpVectors(a, b, t).add(new THREE.Vector3(0, -4 * durchhang * t * (1 - t), 0)));
   }
   return new THREE.BufferGeometry().setFromPoints(p);

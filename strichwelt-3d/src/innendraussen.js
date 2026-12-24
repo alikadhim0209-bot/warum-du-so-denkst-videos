@@ -80,7 +80,21 @@ export const aussen = (c) => {
     ['660,130 720,120 740,180 690,220 662,190', 0.16],
   ])
     fleck(c, P(p), '#0f56b6', a * 0.5, 22);
-  wolke(c, 'wolkeGross', '418,388 444,387 470,381.6 492,383 520,390 560,396 560,414 418,404', '452,356 480,352 500,362 470,374 440,378');
+  // grosse Wolke: links flach auslaufend, nach rechts oben gestaffelt, blauer Bauch
+  const gross = P(
+    '423,388 428,379 435,373 442,370 448,368 454,363 463,361 469,353 478,346 490,342 520,340 570,372 570,412 530,408 500,401 470,394 445,390',
+  );
+  fleck(c, gross, '#dbe6ea', 1, 0.9, 0.25);
+  drin(
+    c,
+    gross,
+    () => {
+      fleck(c, P('418,390 440,384 470,380 500,386 540,394 570,402 570,420 420,400'), '#a9c0ea', 0.9, 2.4, 0.2);
+      fleck(c, P('450,362 470,352 496,344 510,356 490,370 456,374'), '#ebe4dc', 0.7, 3);
+      linie(c, P('426,386 440,383 456,381 474,378'), '#e8e4ee', 2, { a: 0.6, bl: 1 });
+    },
+    0.25,
+  );
   wolke(c, 'wolkeKlein', '338,412 348,409.6 356,412.6 366,410 380,413 372,419 344,418', '350,403 358,402 364,405 356,408', {
     a: 0.5,
     col: '#93c0ea',
@@ -90,6 +104,7 @@ export const aussen = (c) => {
     col: '#a6c8ee',
   });
   fleck(c, P('250,428 300,428 350,430 420,440 500,444 500,470 250,470'), '#8fd0ee', 0.5, 6);
+  fleck(c, P('246,422 300,416 340,422 352,432 346,448 246,448'), '#b2c8e6', 0.6, 5);
 };
 // Wolkenbank rechts hinter dem Armaturenbrett: zwei uebereinander geschobene Baender
 export const wolkenbank = (c) => {
@@ -112,35 +127,33 @@ export const wolkenbank = (c) => {
 };
 // A-Saeule: dunkler Holm, weisse Verkleidung, darunter die schmale Fensterfuge; oben die schwarze Dachdichtung
 export const saeuleA = (c) => {
-  // Dachdichtung ueber dem Seitenfenster: breites schwarzes Band, graue Linie, helle Glaskante
-  fleck(c, P('-420,240 230,240 330,248 344,268 350,279 230,276.4 100,275 -420,280'), '#040406', 1, 0, 0.05);
-  linie(c, P('-420,275 100,270.6 230,272.4 344,276.6'), '#77757c', 1.4, { rund: 0.05, a: 0.8 });
-  linie(c, P('-420,281.6 100,276.6 230,278 352,282'), '#a9d6ee', 0.8, { rund: 0.05, a: 0.7 });
+  // Dachdichtung ueber dem Seitenfenster: breites schwarzes Band mit grauer Falzlinie
+  fleck(c, P('-420,240 230,240 330,248 344,268 352,280 320,276 280,270 230,267 200,265 160,277 130,285 -420,290'), '#040406', 1, 0.5, 0.05);
+  linie(c, P('216,262.4 230,263 280,266 322,271.6 346,277'), '#2c3a48', 2.4, { rund: 0.05, a: 0.8, bl: 0.6 });
+  linie(c, P('200,257 230,260 280,263 326,269'), '#4a4a55', 0.8, { rund: 0.05, a: 0.7, bl: 0.3 });
   teil(c, 'saeuleHell', { rund: 0.12 });
   drin(
     c,
     T.saeuleHell.p,
     () => {
-      fleck(c, P('412,286 424,292 438,304 432,314 418,304 408,294'), '#a9a7a9', 0.75, 3);
-      fleck(c, P('392,276 404,288 416,296 408,298 392,288'), '#bfc4cc', 0.6, 2.5);
-      linie(c, P('344,266 378,268.6 402,287 440,305'), '#aeb4c0', 1, { a: 0.7 });
-      linie(c, P('480,354 540,394 562,408'), '#d9cfc4', 2.4, { a: 0.7, bl: 0.8 });
+      fleck(c, P('320,256 366,262 402,280 420,291 400,305 360,284 334,268'), '#d5dfe8', 0.8, 3);
+      fleck(c, P('410,288 426,295 440,305 434,314 420,308 408,298'), '#c9c8cc', 0.7, 3);
+      linie(c, P('444,322 480,345 520,371 556,395'), '#f3e6ee', 3, { a: 0.6, bl: 1.4 });
     },
     0.12,
   );
   teil(c, 'saeuleDunkel', { rund: 0.12 });
-  linie(c, P('376,266 388,272 402,284 440,302 500,340 560,378 592,399'), '#0f1311', 1.1, { rund: 0.1, a: 0.8 });
-  // Lichtsaum aussen, davor eine feine dunkle Unterbrechung
-  linie(c, P('434,282 480,310 540,347 580,375 610,396'), '#1b2630', 1.6, { rund: 0.1, a: 0.8 });
-  linie(c, P('437,280.6 482,308 542,345 582,373 612,394'), '#c4dcf6', 1.1, { rund: 0.1, a: 0.85 });
-  linie(c, P('586,376 612,394'), '#f7fbff', 1.6, { rund: 0.1 });
-  linie(c, P('580,367 590,373.6 598,381'), '#0e141c', 1, { a: 0.7 });
+  linie(c, P('388,271 402,280 420,291 440,304 480,329 520,355 560,382 600,408'), '#15191a', 1.1, { rund: 0.1, a: 0.6 });
+  // Lichtsaum aussen: weich blaugrau, unten heller
+  linie(c, P('434,281 480,310.4 520,336.4 560,363.4 600,390.4 620,404'), '#1b2630', 1.8, { rund: 0.1, a: 0.6, bl: 0.4 });
+  linie(c, P('434,279 480,308.6 520,334.6 560,361.6 600,388'), '#86b4e6', 1.2, { rund: 0.1, a: 0.7, bl: 0.4 });
+  linie(c, P('576,370 600,386.6 616,398'), '#b4cdea', 2.2, { rund: 0.1, a: 0.85, bl: 0.5 });
   // Fensterfuge unter der Verkleidung
-  linie(c, P('338,270 346,276 360,283.6'), '#08090c', 2, { rund: 0.1 });
-  linie(c, P('362,284.6 378,293.6 420,320 470,352'), '#0a0c12', 1.7, { rund: 0.05 });
-  fleck(c, P('466,349 540,397.6 562,411 552,414 530,400 480,364'), '#77747e', 1, 0.3, 0.05);
-  linie(c, P('466,349 540,397.4 564,412'), '#0b0c12', 1.4, { rund: 0.05 });
-  linie(c, P('478,363 530,401 550,414'), '#b9d4ea', 0.8, { rund: 0.05, a: 0.7 });
+  linie(c, P('338,270 346,276 360,284'), '#141920', 1.6, { rund: 0.1 });
+  linie(c, P('360,284.6 380,293.6 400,305.4 420,318.4 440,331.4 462,345'), '#10161c', 1.8, { rund: 0.05 });
+  fleck(c, P('456,341 480,355.6 500,368 540,395 566,411 552,413 540,404.6 500,376.6 480,363.6 462,351'), '#616a74', 1, 0.6, 0.05);
+  linie(c, P('460,344 500,369 540,396 566,412'), '#1c2229', 1.6, { rund: 0.05, bl: 0.2 });
+  linie(c, P('462,348 500,373.6 540,400.6 562,414'), '#2a323a', 1, { rund: 0.05, a: 0.7, bl: 0.3 });
 };
 // Rahmen der Frontscheibe mit Siebdruckpunkten
 export const rahmen = (c) => {
@@ -231,13 +244,21 @@ const SAEULE = [
   [35, 405, 318, 610, 440],
   [36, 378, 345, 600, 492],
 ];
+// Versatz der Wolkenbank in den Bildern 33 bis 36
+const VERSATZ = [
+  [22, 20],
+  [30, 21],
+  [-20, 4],
+  [18, 8],
+];
 export const himmelende = (c, t) => {
   const f = Math.max(33, Math.min(36, t * 30)),
     i = f < 35 ? 0 : 1,
     u = (f - SAEULE[i][0]) / (SAEULE[i + 1][0] - SAEULE[i][0]),
     [, x0, y0, x1, y1] = SAEULE[i].map((v, k) => v + (SAEULE[i + 1][k] - v) * u),
     m = (y1 - y0) / (x1 - x0),
-    d = f < 35 ? 6 - (f - 33) * 3 : (35 - f) * 6;
+    dx = VERSATZ[Math.floor(f - 33)][0] * (1 - (f % 1)) + (VERSATZ[Math.floor(f - 32)] || VERSATZ[3])[0] * (f % 1),
+    dy = VERSATZ[Math.floor(f - 33)][1] * (1 - (f % 1)) + (VERSATZ[Math.floor(f - 32)] || VERSATZ[3])[1] * (f % 1);
   c.save();
   c.beginPath();
   c.moveTo(x0 - 20, y0 - 20 * m);
@@ -247,7 +268,7 @@ export const himmelende = (c, t) => {
   c.closePath();
   c.clip();
   flaeche(c, { p: P('300,-100 900,-100 900,600 300,600'), f: T.himmelEnde.f }, { rund: 0, n: 60 });
-  c.translate(0, d);
+  c.translate(dx, dy);
   for (const [x, y, r] of [
     [500, 300, 16],
     [560, 250, 20],
@@ -282,8 +303,8 @@ export const himmelende = (c, t) => {
   fleck(c, P('600,362 640,351 664,354 676,362 640,362'), '#efecf6', 0.8, 2);
   linie(c, P('470,366 540,367 600,367 660,364'), '#b9cdf4', 1.4, { a: 0.8, bl: 0.6 });
   // zweiter Streif mit hellem Kopf
-  fleck(c, P('546,397 556,392 590,390 606,384 620,379 630,384 632,392 612,396 580,399 556,400'), '#c9dcf6', 0.9, 1.2);
-  linie(c, P('546,396 580,394 604,389 624,382'), '#f4f8ff', 2, { a: 0.9, bl: 0.6 });
+  fleck(c, P('546,397 556,392 590,390 606,384 620,379 630,384 632,392 612,396 580,399 556,400'), '#c9dcf6', 0.6, 2);
+  linie(c, P('546,396 580,394 604,389 624,382'), '#f4f8ff', 1.5, { a: 0.8, bl: 0.6 });
   fleck(c, P('650,428 672,418 700,416 740,420 740,434 670,436'), '#d6e4f6', 0.7, 4);
   // heller Dunst ueber den Baeumen
   fleck(c, P('440,420 560,408 700,412 780,416 780,470 440,470'), '#86d6ee', 0.5, 9);

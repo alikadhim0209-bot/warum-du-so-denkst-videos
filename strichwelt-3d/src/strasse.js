@@ -4,7 +4,9 @@ import * as THREE from 'three';
 import { rng } from './engine.js';
 import { stoff, viereck, leinwand, GEMEINSAM, RUECKWAERTS } from './himmel.js';
 
-const V3 = THREE.Vector3;
+const V3 = THREE.Vector3,
+  LEER = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); // Fleckenkarte ohne Flecken
+LEER.needsUpdate = true;
 const rgb = (h) => new V3(((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255);
 const glsl = (h) => {
   const v = rgb(h);
@@ -41,6 +43,10 @@ export function fahrbahn(
       lf: { value: linien.map((l) => new THREE.Vector4(...rgb(l.farbe ?? 0xf6f6f6).toArray(), l.deckung ?? 0.96)) },
       ll: { value: linien.map((l) => l.lang ?? 0) },
       kornAb: { value: korn?.ab ?? 0 },
+      schiefe: { value: 0 }, // Kornkante steigt nach rechts um so viele Bildpunkte je Bildbreite
+      fleck: { value: LEER },
+      fleckKraft: { value: 1 },
+      fleckH: { value: new THREE.Matrix3() }, // Boden -> Punkt der Fleckenkarte (0..1)
       kornKraft: { value: 1 },
       kornAnlauf: { value: new THREE.Vector2(1, 100) }, // Kornstaerke am Anfang (Anteil) und Weg bis zur vollen Staerke in Bildpunkten
       kornForm: { value: new THREE.Vector2(1, 1) }, // Streckung der Koerner laengs, quer
@@ -53,24 +59,28 @@ export function fahrbahn(
     stoff({
       auge: kulisse.auge,
       uniforms,
-      kopf: `${LINIEN} ${korn ? SPLITT : ''} uniform vec4 lz[${n}], lf[${n}]; uniform float ll[${n}], kornAb, kornKraft; uniform vec2 kornForm, kornAnlauf; uniform vec3 aufhellung, schraeg; uniform float unten;`,
+      kopf: `${LINIEN} ${korn ? SPLITT : ''} uniform vec4 lz[${n}], lf[${n}]; uniform float ll[${n}], kornAb, kornKraft; uniform vec2 kornForm, kornAnlauf; uniform vec3 aufhellung, schraeg; uniform float unten, schiefe; uniform sampler2D fleck; uniform float fleckKraft; uniform mat3 fleckH;`,
       misch: `
-      float hx=max(fwidth(w.x)*.5,1e-4), hz=max(fwidth(w.z)*.5,1e-4), sy=1280.*(1.-gl_FragCoord.y/bild.y);
+      float hx=max(fwidth(w.x)*.5,1e-4), hz=max(fwidth(w.z)*.5,1e-4), sy=1280.*(1.-gl_FragCoord.y/bild.y), sx=gl_FragCoord.x/bild.x-.5;
       float m1=rausch(w.xz*vec2(.055,.5)), m2=rausch(w.xz*vec2(.9,1.7)+31.);
-      c.rgb=${glsl(0xa5a3af)}+aufhellung/255.+vec3((m1-.5)*.028+(m2-.5)*.014*smoothstep(30.,6.,fern));
+      c.rgb=${glsl(0xa5a3af)}+aufhellung/255.+vec3((m1-.5)*.028+(m2-.5)*.014*smoothstep(30.,6.,fern)+(rausch(w.xz*vec2(2.1,4.3)+17.)-.5)*.016*smoothstep(14.,4.,fern));
       ${mulde ? `c.rgb=mix(c.rgb, ${glsl(mulde.farbe)}, smoothstep(${mulde.z[1].toFixed(2)},${mulde.z[0].toFixed(2)},w.z)*${mulde.k ?? 0.5});` : ''}
       ${
         korn
           ? `// vorne im Bild wird der Belag koernig und dunkler
-      float nah=smoothstep(860.,1000.,sy), g=smoothstep(kornAb-12.,kornAb+45.,sy+(rausch(w.xz*7.)-.5)*30.+(rausch(w.xz*1.3)-.5)*50.);
+      float nah=smoothstep(860.,1000.,sy), ab=kornAb-schiefe*sx, g=smoothstep(ab-12.,ab+45.,sy+(rausch(w.xz*7.)-.5)*30.+(rausch(w.xz*1.3)-.5)*50.);
       c.rgb=mix(c.rgb, ${glsl(0x9a98a4)}+aufhellung/255., nah);
-      if(g>0.){ vec2 p=w.xz/(${korn.mass.toFixed(4)}*kornForm); vec2 s=stein(p), t=stein(p*1.75+19.); float voll=smoothstep(kornAb,kornAb+140.,sy);
-      vec3 grund=mix(${glsl(0x8a8894)}, ${glsl(0x656070)}, smoothstep(kornAb,1200.,sy));
+      if(g>0.){ vec2 p=w.xz/(${korn.mass.toFixed(4)}*kornForm); vec2 s=stein(p), t=stein(p*1.75+19.); float voll=smoothstep(ab,ab+140.,sy);
+      vec3 grund=mix(${glsl(0x8a8894)}, ${glsl(0x656070)}, smoothstep(ab,1200.,sy));
       vec3 k=mix(grund, mix(${glsl(0xc6c4ce)},${glsl(0xd6d2dc)},voll), max(s.x,t.x*.45));
-      k-=vec3(.5,.49,.47)*max(s.y,t.y*.55)*mix(.5,1.,voll); k=mix(mix(${glsl(0x9997a3)},${glsl(0x706c79)},smoothstep(kornAb,1250.,sy)),k,kornKraft*mix(kornAnlauf.x,1.,smoothstep(kornAb+20.,kornAb+20.+kornAnlauf.y,sy)))+aufhellung/255.; k+=unten/255.*smoothstep(1040.,1240.,sy)+(rausch(w.xz*3.1)-.5)*.07;
+      k-=vec3(.5,.49,.47)*max(s.y,t.y*.55)*mix(.5,1.,voll); k=mix(mix(${glsl(0x9997a3)},${glsl(0x706c79)},smoothstep(ab,1250.,sy)),k,kornKraft*mix(kornAnlauf.x,1.,smoothstep(ab+20.,ab+20.+kornAnlauf.y,sy)))+aufhellung/255.; k+=unten/255.*smoothstep(1040.,1240.,sy)+(rausch(w.xz*3.1)-.5)*.07;
+      // einzelne gelbgruene und violette Stellen im Splitt
+      k+=vec3(.007,.014,-.017)*smoothstep(.76,.9,rausch(w.xz*vec2(9.,12.)+60.))+vec3(.006,-.008,.005)*(rausch(w.xz*vec2(6.,9.)+80.)-.45);
       c.rgb=mix(c.rgb, k, g); }`
           : ''
       }
+      vec3 fq=fleckH*vec3(w.xz,1.); vec2 fu=fq.xy/fq.z, fa=abs(fu-.5);
+      if(fq.z>0.) c.rgb+=(texture2D(fleck,clamp(fu,.02,.98)).r-128./255.)*.25*smoothstep(.62,.5,max(fa.x,fa.y))*fleckKraft;
       float zl=w.z+schraeg.x*(w.x-schraeg.y)+schraeg.z;
       for(int i=0;i<${n};i++){ float a=streif(zl,hz,lz[i].x,lz[i].y)*folge(w.x,hx,lz[i].z,lz[i].w,ll[i]); c.rgb=mix(c.rgb, lf[i].rgb, a*lf[i].a); }
       c.rgb=dunst(c.rgb,fern,${glsl(ton)},${dunst.map((v) => (+v).toFixed(2)).join(',')});`,
@@ -81,6 +91,13 @@ export function fahrbahn(
   m.userData.kornKraft = uniforms.kornKraft;
   m.userData.unten = uniforms.unten;
   for (const q of ['kornForm', 'kornAnlauf', 'aufhellung', 'schraeg']) m.userData[q] = uniforms[q].value;
+  m.userData.schiefe = uniforms.schiefe;
+  // Fleckenkarte aus fleckenkarte() auflegen, null = keine
+  m.userData.flecken = (karte, kraft = 1) => {
+    uniforms.fleckKraft.value = kraft;
+    uniforms.fleck.value = karte?.tex ?? LEER;
+    if (karte) uniforms.fleckH.value.copy(karte.H);
+  };
   // Strichfolge i verschieben / umteilen
   m.userData.strich = (i, { periode, start, lang }) => {
     if (periode !== undefined) uniforms.lz.value[i].z = periode;
@@ -93,6 +110,38 @@ export function fahrbahn(
     uniforms.lf.value[i].set(v.x, v.y, v.z, uniforms.lf.value[i].w);
   };
   return m;
+}
+
+// Fleckenkarte: grossflaechige helle und dunkle Stellen im Belag. blick und box = Bezugsansicht und ihr Ausschnitt [x0,y0,x1,y1],
+// zeilen = Helligkeitszuschlaege (0..255) auf einem groben Raster darin; sie kleben am Boden, wandern also mit der Kamera mit
+export function fleckenkarte(blick, [x0, y0, x1, y1], zeilen) {
+  const W = zeilen.map((z) => z.trim().split(/\s+/).map(Number)),
+    [nx, ny] = [W[0].length, W.length],
+    k = document.createElement('canvas');
+  [k.width, k.height] = [nx, ny];
+  const g = k.getContext('2d'),
+    im = g.createImageData(nx, ny);
+  W.flat().forEach((v, i) => im.data.set([128 + v * 4, 128 + v * 4, 128 + v * 4, 255], i * 4));
+  g.putImageData(im, 0, 0);
+  const tex = leinwand(nx * 12, ny * 12, (c, b, h) => {
+    c.imageSmoothingQuality = 'high';
+    c.filter = 'blur(5px)';
+    c.drawImage(k, 0, 0, b, h);
+    c.globalCompositeOperation = 'destination-over'; // Rand: ohne Unschaerfe auffuellen
+    c.filter = 'none';
+    c.drawImage(k, 0, 0, b, h);
+  });
+  // Boden (x, z, 1) -> Bildpunkt der Bezugsansicht -> 0..1 im Ausschnitt
+  const zeile = (v) => [v.x, v.z, -v.dot(blick.p)],
+    [r, o, t] = [blick.rechts, blick.oben, blick.vor].map(zeile),
+    [mx, my] = blick.mitte,
+    [b, h] = [x1 - x0, y1 - y0],
+    H = new THREE.Matrix3().set(
+      ...t.map((v, i) => (blick.f * r[i] + (mx - x0) * v) / b),
+      ...t.map((v, i) => v - (-blick.f * o[i] + (my - y0) * v) / h),
+      ...t,
+    );
+  return { tex, H };
 }
 
 // Fuge / Reifenspur: weiches dunkles Band entlang eines Linienzugs [[x,z],...]
@@ -203,7 +252,7 @@ export function laermwand(kulisse, { x0 = -49.5, x1 = -640, z = -32.25, unten = 
       uniforms: { nah },
       kopf: `${LINIEN} uniform float nah;`,
       misch: `float hx=max(fwidth(w.x)*.5,1e-4), hy=max(fwidth(w.y)*.5,1e-4), s=${x0.toFixed(2)}-w.x;
-      c.rgb=mix(${glsl(0xf6f4f1)},${glsl(0xf4eeee)},nah)+(rausch(vec2(w.x*2.2,w.y*.25))-.5)*.022;
+      c.rgb=mix(${glsl(0xf6f4f1)},${glsl(0xf4eeee)},nah)+(rausch(vec2(w.x*2.2,w.y*.25))-.5)*.022+nah*((rausch(vec2(w.x*.3,w.y*.5)+7.)-.5)*vec3(.03,.024,.03)+(zuf(vec2(floor(s/${teilung.toFixed(2)}),3.))-.5)*.016);
       c.rgb=mix(c.rgb, ${glsl(0xe6dfdb)}, folge(s,hx,1.4,.5,.06)*.35*(1.-nah));
       c.rgb=mix(c.rgb, vec3(1.), folge(s,hx,${teilung.toFixed(2)},.42,.2)*nah*.95);
       float p=folge(s,hx,${teilung.toFixed(2)},.25,mix(.12,.17,nah)); c.rgb=mix(c.rgb, mix(${glsl(0x64666c)},${glsl(0x5a5460)},nah), p*.95);

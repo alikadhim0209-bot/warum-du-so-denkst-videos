@@ -1641,55 +1641,6 @@ export function makeRot({ plate = 'WHPLSH' } = {}) {
   lampeLM.color.setRGB(0.3, 0.2, 0.26);
   const lampeR = leuchte(1, licht.ganz, ganz);
   const lampe = leuchte(1, licht.riss, kaputt);
-  // weicher Schein um das leuchtende Ruecklicht
-  const schein = (fn, w = 128, h = 128) =>
-    new THREE.MeshBasicMaterial({ map: canvasTex(w, h, fn), transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false });
-  const hof = teil(
-    new THREE.PlaneGeometry(0.2, 0.38),
-    schein((c) => {
-      const g = c.createRadialGradient(64, 64, 34, 64, 64, 64);
-      g.addColorStop(0, css('#d8304c', 0.42));
-      g.addColorStop(0.22, css('#c02448', 0.1));
-      g.addColorStop(1, css('#ff2040', 0));
-      c.fillStyle = g;
-      c.fillRect(0, 0, 128, 128);
-    }),
-    { kind: 'noink', ro: 5.4 }, // unter der gemalten Ansicht (5.5): nur der Schein ausserhalb des Umrisses bleibt
-    kaputt,
-  );
-  hof.position.set(-1.9, 0.99, 0.87);
-  hof.rotation.y = 1.1;
-  hof.material.depthTest = false;
-  // Staub, der nach dem Aufprall noch hinter dem Heck haengt (Anfang der Cockpit-Szene)
-  const wolke = teil(
-    new THREE.PlaneGeometry(4.6, 2.9),
-    schein(
-      (c) => {
-        for (const [x, y, r, a, f] of [
-          [100, 74, 78, 0.62, '#cdc9d4'],
-          [76, 96, 60, 0.5, '#c4c0cc'],
-          [150, 60, 74, 0.42, '#d6d8e0'],
-          [186, 96, 62, 0.4, '#cfd0d8'],
-          [122, 40, 40, 0.34, '#e6eaee'],
-          [52, 60, 48, 0.25, '#d0d0d8'],
-        ]) {
-          const g = c.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, css(f, a));
-          g.addColorStop(0.5, css(f, a * 0.62));
-          g.addColorStop(1, css(f, 0));
-          c.fillStyle = g;
-          c.fillRect(0, 0, 256, 160);
-        }
-      },
-      256,
-      160,
-    ),
-    { kind: 'noink', ro: 1.6 },
-  );
-  wolke.material.color.setScalar(1.5);
-  wolke.position.set(-2.75, 0.95, 0);
-  wolke.rotation.y = -Math.PI / 2;
-  wolke.visible = false;
 
   // --- Heckflaeche: matt dunkelrot mit weichen Spiegelungen, Beulen und Rissen (links = Fahrerseite) ---
   const HB = 0.93, // halbe Breite in Metern (Bogenlaenge)
@@ -3134,15 +3085,10 @@ export function makeRot({ plate = 'WHPLSH' } = {}) {
     lack.uniforms.innen.value.set(0.09, 0.1, 0.15).lerp(new V3(0.14, 0.19, 0.47), k);
   };
   // t-abhaengig: Lage im Bild, Nicken, Glut des Ruecklichts
-  u.wolke = (k) => {
-    wolke.visible = k > 0.001;
-    wolke.material.opacity = k;
-  };
   u.bremst = (an) => {
     lampeR.material = an ? licht.brems : licht.ganz;
   };
   u.glutAn = (an, seite) => {
-    hof.visible = an;
     lippe.visible = seite;
     lappen.visible = !seite && !keil.visible;
     lampe.material = an ? licht.glut : licht.riss;
@@ -3150,7 +3096,7 @@ export function makeRot({ plate = 'WHPLSH' } = {}) {
   // Gemalte Ansichten (rot_maler.js): wo sie das Auto zeigen, bleibt vom Modell nur Schatten und offene Tuer sichtbar
   const modell = [];
   G.traverse((o) => o.isMesh && modell.push(o));
-  const bleibt = new Set([u.schattenM, hof, wolke]);
+  const bleibt = new Set([u.schattenM]);
   u.tablet.traverse((o) => bleibt.add(o)); // verdeckt weiterhin die Figur
   tuer.traverse((o) => bleibt.add(o));
   // Kante des Armaturenbretts: unsichtbar, verdeckt in den gemalten Ansichten nur den Rumpf der Figur
@@ -3167,21 +3113,6 @@ export function makeRot({ plate = 'WHPLSH' } = {}) {
   u.ansicht = ansichten(G, { glsl: GLSL_TON, vig: MOODS.day.look.vig });
   return G;
 }
-
-// Deckkraft der Staubwolke hinter dem Heck: [t, Wert]
-const STAUB = [
-  [4.7, 0.62],
-  [4.87, 0.5],
-  [4.93, 0.34],
-  [5, 0.15],
-  [5.07, 0.025],
-  [5.13, 0],
-];
-const kette = (t, K) => {
-  let i = 1;
-  while (i < K.length - 1 && t > K[i][0]) i++;
-  return lerp(K[i - 1][1], K[i][1], ss(0, 1, Math.min(1, Math.max(0, (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0])))));
-};
 
 // ---------- Lage im Bild ----------
 // Eigene, aus dem Original geloeste Kamera je Zeitpunkt, bezogen auf das Auto: [t, x, y, z, Gier, Bildwinkel, Nicken].
@@ -3435,8 +3366,7 @@ export function stelle(G, name, t, cam, fahrer) {
   u.bremst(name === 'B' && t > 1.9);
   u.fugen.visible = name === 'D';
   u.fleckM.opacity = { B: 0.4, B2: 1 }[name] || 0.2;
-  u.glutAn(name === 'B2' && t > 3.72, name === 'D');
-  u.wolke(name === 'C' ? kette(t, STAUB) : 0);
+  u.glutAn(name === 'B2' && t > 3.92, name === 'D');
   // Durch die Frontscheibe wirkt der Innenraum blau
   const k = name === 'B' ? 1 - ss(1.95, 2.5, t) : 0;
   u.durchFront(k);

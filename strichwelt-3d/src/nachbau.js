@@ -10,11 +10,13 @@ import {
   BLAU_D,
   KOMBI_B2,
   PRITSCHE_B2,
+  HELLER_B2,
   FERN_B,
   FERN_D,
-  QUALM_B,
+  STAUBORT_B,
+  STAUBFELD_B,
+  SUVDUNST_B,
   WOLKE_B,
-  UNTER_B,
   HELL_B,
   STAUB_B2,
   SUVDUNST_B2,
@@ -23,7 +25,7 @@ import {
   HECKDUNST_C,
   BAUMDUNST_C,
 } from './auto_suv_bahn.js';
-import { Schwaden } from './schwaden.js';
+import { Schwaden, bodenstaub, dampfsaeule } from './schwaden.js';
 import { makeRot, stelle as stelleRot } from './auto_rot.js';
 import { Folie, punkttiefe, setzeStufe } from './puppe.js';
 import * as PO from './posen.js';
@@ -153,7 +155,7 @@ export async function build(R) {
       ],
     ];
   // die beiden nahen Wagen der Gegenfahrbahn in B2
-  const kombi = makeFern('kombi', 0x7690b3, { ppm: 0.9, lampeEinseitig: true, hell: '#94b6e4', heck: '#1c3464' }),
+  const kombi = makeFern('kombi', 0x7690b3, { ppm: 0.9, lampeEinseitig: true, hell: '#94b6e4', heck: '#1c3464', schattenK: 0.5 }),
     pritsche = makeFern('pritsche', 0x657082, { ppm: 0.9, hell: '#8298c2', glasH: '#0c1e4c' }),
     // ferne Wagen mit gemessenem Kasten im Bild: [Wagen, Bahn, Gier, Dunst]
     // (Dunst als Zahl oder als Verlauf [Bild, Staerke]; dazu die Farbe des Dunstes)
@@ -177,6 +179,7 @@ export async function build(R) {
     nahverkehr = [
       [kombi, KOMBI_B2],
       [pritsche, PRITSCHE_B2],
+      [fernD[3][0], HELLER_B2],
     ];
   S.add(kombi, pritsche, ...[...fernB, ...fernD].map((f) => f[0]));
   const fernZug = (F, cam, t, lage, weite) =>
@@ -191,7 +194,9 @@ export async function build(R) {
   const qualm = new Schwaden(6),
     schleier = new Schwaden(9),
     gischt = new Schwaden(9.5);
-  S.add(qualm.m, schleier.m, gischt.m);
+  const dampfD = dampfsaeule({ farbe: 0xdcebf9, ordnung: 6 });
+  S.add(qualm.m, schleier.m, gischt.m, dampfD);
+  const bremsstaub = bodenstaub(LAND.nah, { ...STAUBORT_B, ordnung: -33.5 });
   // Weisse Striche leuchten auch im Wagenschatten hellblau durch: dieselben Flaechen noch einmal auf die Strasse gelegt,
   // aufhellend gemischt, damit sie in der Sonne unveraendert bleiben. Punkte [x,z] der Kulisse
   const imSchatten = (P, farbe) => {
@@ -290,7 +295,7 @@ export async function build(R) {
     k.r = lerp(k.r, 0.27 * m, u);
     folie.zeige(cam, k.x - 1.5 * k.r, k.y - 1.3 * k.r, tiefe, (c, res) => malen(c, t, res, k), 3 * k.r);
   }
-  const folieA = new Folie(560, 890, { res: 1.9, ordnung: 17, tiefentest: false }), // haengt in der Innenraum-Szene I
+  const folieA = new Folie(594, 890, { res: 1.9, ordnung: 17, tiefentest: false }), // haengt in der Innenraum-Szene I
     folieC = new Folie(160, 240, { res: 4, ordnung: 2, tiefentest: false }),
     folieD = new Folie(640, 540, { res: 2.2, ordnung: 8, tiefentest: false });
   S.add(folieC.g, folieD.g);
@@ -299,8 +304,10 @@ export async function build(R) {
   // alle Figuren eines Bildes; laeuft nach shot(), wenn Kamera und Wagen stehen
   function figuren(name, t) {
     for (const f of [folieC, folieD, ...Object.values(fahrer).map((f) => f.folie)]) f.g.visible = false;
-    if (name === 'A') folieA.zeige(cam, 20, 160, 1.55, (c, res) => (t > 1.25 ? PO.daleHinterScheibe : PO.daleFaehrt)(c, t, res));
+    if (name === 'A') folieA.zeige(cam, -14, 160, 1.55, (c, res) => (t > 1.25 ? PO.daleHinterScheibe : PO.daleFaehrt)(c, t, res));
     if (name === 'B' && t < 2.45) zeigeFahrer('dale', t);
+    // in B liegt das rote Auto (Reihenfolge 5.5) immer vor dem weissen samt Fahrer
+    fahrer.kind.folie.netz.renderOrder = name === 'B' ? 5.2 : 7;
     if ((name === 'B' && t > 1.48) || name === 'B2') zeigeFahrer('kind', t);
     if (name === 'C' && t > 4.95) {
       const o = PO.ortC(t);
@@ -515,18 +522,6 @@ export async function build(R) {
     [9.3, 988, 1.14],
     [10.1, 973, 1.14],
   ];
-  // Staub auf der Fahrbahn in B: Bild, Dichte bei x = -9, -12, -15, -18, -21, -25, -30, -36, -42 (siehe strasse.js)
-  const STAUBDECKE = [
-    [44, 0, 0, 0, 0.05, 0.2, 0.3, 0.4, 0.5, 0.5],
-    [48, 0, 0, 0.12, 0.54, 0.93, 0.97, 0.97, 0.95, 0.98],
-    [55, 0, 0.02, 0.27, 0.64, 0.89, 0.9, 0.92, 0.97, 0.98],
-    [60, 0, 0.1, 0.35, 0.59, 0.78, 0.83, 0.96, 0.97, 0.97],
-    [65, 0, 0.27, 0.4, 0.58, 0.67, 0.86, 0.96, 0.97, 0.97],
-    [75, 0.17, 0.48, 0.5, 0.58, 0.67, 0.68, 0.74, 0.83, 0.85],
-    [85, 0.27, 0.42, 0.42, 0.48, 0.49, 0.49, 0.56, 0.62, 0.65],
-    [95, 0.36, 0.38, 0.39, 0.39, 0.38, 0.26, 0.3, 0.34, 0.36],
-    [99, 0.38, 0.38, 0.4, 0.35, 0.29, 0.2, 0.22, 0.24, 0.26],
-  ].map(([f, ...q]) => [f / 30, ...q]);
   const MASTLAUF = [
     [43, 1.6],
     [45, 0.84],
@@ -548,17 +543,22 @@ export async function build(R) {
         [47, 4.9, 15.3, -1.58, -3.21, -240, 10],
         [48, 0.9, 12, -1.06, -2.29, -240, 10],
         [49, -1.7, 8.9, -0.73, -1.47, -240, 10],
-        [50, -5.2, 6.7, -0.33, -0.9, -240, 10],
-        [56, -6.7, 5.9, -0.25, -0.75, -240, 10],
-        [84, -7.1, 6.1, -0.27, -0.85, -240, 10],
-        [90, -5.6, 7.1, -0.41, -0.95, -240, 10],
-        [99, -3.9, 8.6, -0.6, -1.28, -240, 10],
-        [210, -9, 0.9, 0.35, 0.09, -240, 10],
-        [225, -5.5, 0.6, 0.24, 0, -240, 10],
-        [240, 0, 0, 0, 0, -240, 10],
-        [272, 0, 0, 0, 0, -240, 10],
-        [285, -0.8, -3, 0.18, 0.24, -240, 10],
-        [297, -1.6, -7.2, 0.06, 0.79, -240, 10],
+        [50, -5.7, 8.2, -0.25, -1, -240, 10],
+        [56, -7.4, 7, -0.15, -0.85, -240, 10],
+        [84, -8.2, 7.4, -0.19, -1.05, -240, 10],
+        [90, -7.9, 7.8, -0.21, -1.05, -240, 10],
+        [99, -4.4, 10, -0.55, -1.48, -240, 10],
+        [210, -27.6, 2.4, 1.55, 0.69, -240, 10],
+        [218, -24.2, 1.9, 1.43, 0.86, -240, 10],
+        [226, -18.9, 1.5, 1.18, 1.05, -240, 10],
+        [234, -12.8, 0.1, 0.93, 1.5, -240, 10],
+        [242, -9.8, -0.8, 0.87, 1.4, -240, 10],
+        [250, -5.8, -0.2, 0.67, 0.69, -240, 10],
+        [258, -3.6, -0.3, 0.52, 0.48, -240, 10],
+        [270, -2.9, -1, 0.49, 0.55, -240, 10],
+        [285, -3.1, -4.7, 0.53, 0.44, -240, 10],
+        [292, -4.5, -6.3, 0.66, 0.14, -240, 10],
+        [300, -5.8, -6.5, 0.61, 0.19, -240, 10],
       ],
       hain: [
         [42, -6, 4, 0, 0, 0, 350],
@@ -653,8 +653,8 @@ export async function build(R) {
     LAND.masten.visible = LAND.tafeln.holzmast.visible = name !== 'B2';
     LAND.pfosten.position.x = name === 'D' ? 7.1 : 0;
     LAND.rain.visible = name === 'B2';
-    LAND.eigen.userData.kornKraft.value = 0.86 * { B: lerp(1.2, 1.15, ss(1.9, 2.5, t)), B2: 0.72, D: track(KORN_D, t)[2] }[name];
-    LAND.eigen.userData.unten.value = { B: -7 * ss(2.2, 2.8, t), B2: lerp(15, 20, ss(4.05, 4.4, t)), D: lerp(-4, 1, ss(7.8, 8.7, t)) }[name];
+    LAND.eigen.userData.kornKraft.value = 0.8 * { B: lerp(1.2, 1.15, ss(1.9, 2.5, t)), B2: 0.72, D: track(KORN_D, t)[2] }[name];
+    LAND.eigen.userData.unten.value = { B: -7 * ss(2.2, 2.8, t), B2: lerp(23, 21, ss(4.05, 4.4, t)), D: lerp(-4, 1, ss(7.8, 8.7, t)) }[name];
     if (name === 'B2')
       LAND.eigen.userData.kornAnlauf.set(
         lerp(0.62, 0.36, ss(3.75, 4.3, t)) + 0.26 * ss(4.38, 4.58, t),
@@ -662,21 +662,23 @@ export async function build(R) {
       );
     else if (name === 'D') LAND.eigen.userData.kornAnlauf.set(lerp(0.9, 0.55, ss(7.5, 8, t)), 100);
     else LAND.eigen.userData.kornAnlauf.set(lerp(1, 0.7, ss(1.5, 1.75, t)), lerp(100, 140, ss(1.9, 2.5, t)));
-    LAND.eigen.userData.kornForm.set(...(name === 'B2' ? [0.98, 1.26] : name === 'D' ? [0.92, 0.92] : [1.05, 1.1]));
+    LAND.eigen.userData.kornForm.set(...(name === 'B2' ? [1.5, 1.24] : name === 'D' ? [1.4, 0.92] : [1.5, 1.08]));
+    LAND.eigen.userData.schiefe.value = { B: 46, B2: 30, D: 40 }[name];
+    LAND.eigen.userData.flecken(LAND.belag[name], name === 'B2' ? 1 - 0.65 * ss(3.7, 4.3, t) : 1);
     LAND.eigen.userData.aufhellung.set(
       ...(name === 'B2'
-        ? [1, 1, 0.9].map((v) => v * lerp(15, 7, ss(4.05, 4.4, t)))
+        ? [1, 1, 0.9].map((v) => v * lerp(6, 7, ss(4.05, 4.4, t)))
         : [1, 1, 1].map((v) => v * (7 * ss(2.2, 2.8, t) - 5 * ss(2.7, 3.0, t)))),
     );
     if (name === 'D') LAND.eigen.userData.aufhellung.setScalar(3 + 4.5 * ss(7.8, 8.7, t));
     LAND.eigen.userData.schraeg.set(...(name === 'B' ? [0.0155, -6, 0.035] : [0, 0, 0]));
-    LAND.decke.visible = name === 'B';
-    LAND.decke.userData.zeit.value = t;
-    if (name === 'B') track(STAUBDECKE, t).forEach((v, i) => i && (LAND.decke.userData.dichte[i - 1] = v));
-    LAND.decke.userData.kante.value = -1.7 - 1.1 * (1 - ss(1.65, 1.85, t));
+    // der Staub der Bremsspur kommt aus schwaden.js (Dichte gemessen), die gleichmaessige Decke bleibt aus
+    LAND.decke.visible = false;
+    bremsstaub.visible = name === 'B' && t >= STAUBFELD_B[0][0];
+    if (bremsstaub.visible) bremsstaub.userData.zeige(STAUBFELD_B, t, lerp(1, 0.55, ss(2.2, 2.9, t)), lerp(0.1, 0.9, ss(2.3, 3.3, t)));
     LAND.quer.visible = name === 'D' && t > 9.4;
     LAND.schall.userData.nah.value = { B: 0, B2: 1, D: 0.35 }[name];
-    LAND.wiese.userData.farben(...(name === 'B2' ? [0xc4e2a5, 0xb0d293, 0.2] : [0xc4e892, 0xb3dc80]));
+    LAND.wiese.userData.farben(...(name === 'B2' ? [0xbfdea0, 0xb4d697, 0.2] : [0xc4e892, 0xb3dc80]));
     // Randlinie: nur dicht vor der Kamera gelb, sonst ausgeblichen
     LAND.eigen.userData.tonung(1, 0xf8f4d4, 0xf6f25e, name === 'D' ? 0.75 * ss(9.5, 9.85, t) : 1 - ss(1.86, 2.05, t));
     LAND.staub.userData.staerke.value =
@@ -698,7 +700,7 @@ export async function build(R) {
     LAND.staub.visible = name === 'B';
     LAND.staub.userData.zeit.value = t;
     LAND.splitter.userData.zeige(name === 'B' || name === 'B2' ? t : -1, name === 'B' ? 1.5 : 5);
-    LAND.schall.position.x = name === 'B2' ? 100.8 : 0;
+    LAND.schall.position.set(name === 'B2' ? 100.8 : 0, name === 'B2' ? -0.22 : 0, 0);
     for (const n in LAND.spuren)
       LAND.spuren[n].forEach((m) => {
         m.visible = n === name;
@@ -718,37 +720,59 @@ export async function build(R) {
       c = ort(r),
       d = ss(3.45, 4.0, t),
       w = ss(4.05, 4.4, t);
+    const links = ort(amWagen(suv, 2.6, 0.88, lerp(0.45, 0.05, ss(4.03, 4.17, t)))),
+      rechts = ort(amWagen(suv, 2.6, 0.88, -0.55));
     qualm.zeige(cam, punkttiefe(cam, sitz.set(p[0], p[1], p[2])) - 0.35, t, [
       {
-        // Faecher: am Zeichen schmal, an der Haubenkante breit
-        a: [a[0] - 9 * w, a[1] + 10, lerp(46, 82, w)],
-        b: [b[0] - 7 * w, b[1] - 6, lerp(24, 28, w)],
-        k: lerp(0.4, 0.43, w) * d,
-        riss: 0.3,
-        mass: 30,
+        // Faecher: am Zeichen schmal, an der Haubenkante breit und ganz weich
+        a: [a[0] - 14 * w - 4, a[1] + 2, lerp(48, 78, w)],
+        b: [b[0] - 8 * w, b[1] - lerp(8, 16, w), lerp(28, 30, w)],
+        k: lerp(0.27, 0.42, w) * d,
+        riss: 0.2,
+        mass: 34,
         zug: -30,
         lang: 0.5,
-        kern: 0.05,
-        straehnen: 0.35,
-        farbe: '#b6b9cf',
+        kern: -0.1,
+        straehnen: 0.3,
+        farbe: '#a9a8b8',
       },
       {
-        a: [a[0], a[1], 26],
-        b: [c[0], c[1], 60],
-        k: 0.22 * d,
-        riss: 0.6,
+        a: [a[0], a[1], 30],
+        b: [c[0], c[1], 64],
+        k: 0.2 * d,
+        riss: 0.5,
         mass: 40,
         zug: 40,
         lang: 0.4,
-        kern: 0.05,
+        kern: -0.2,
         straehnen: 0.5,
         farbe: '#f0eff4',
+      },
+      // feiner Dunst vor Grill und Schuerze, solange der Staub noch steht
+      {
+        a: [...links, 60],
+        b: [...rechts, 56],
+        k: 0.105 * ss(3.4, 3.6, t) * (1 - 0.35 * ss(3.8, 4.0, t)) * (1 - ss(4.17, 4.37, t)),
+        riss: 0.3,
+        kern: 0,
+        straehnen: 0.3,
+        farbe: '#8c92d2',
+      },
+      {
+        a: ort(amWagen(suv, 2.6, 0.45, 0.35)).concat(60),
+        b: ort(amWagen(suv, 2.6, 0.45, -0.6)).concat(72),
+        k: 0.075 * ss(3.5, 3.7, t) * (1 - ss(4.17, 4.36, t)),
+        riss: 0.3,
+        kern: 0,
+        straehnen: 0.3,
+        farbe: '#a4a3a8',
       },
     ]);
     // Staub liegt hinter dem Hinterrad des roten Wagens, davor schwebt nur ein Hauch
     schleier.zeige(cam, punkttiefe(cam, sitz.set(-1.6, 0.4, 0.9).applyMatrix4(red.matrixWorld)) + 0.35, t, [
-      schwade(STAUB_B2[0], t, { farbe: '#cfcdd0', mass: 90, zug: -30, lang: 0.4, riss: 0.5, kern: 0.2, straehnen: 0.4 }),
+      schwade(STAUB_B2[0], t, { farbe: '#c6c5ca', mass: 90, zug: -30, lang: 0.4, riss: 0.5, kern: 0.2, straehnen: 0.4 }),
       schwade(STAUB_B2[2], t, { farbe: '#d6d5da', mass: 80, zug: -20, lang: 0.5, riss: 0.5, kern: 0.1, straehnen: 0.4 }),
+      schwade(STAUB_B2[3], t, { farbe: '#a3a1a6', mass: 60, zug: -20, lang: 0.5, riss: 0.3, kern: -0.3, straehnen: 0.3 }),
     ]);
     gischt.zeige(cam, 1.2, t, [schwade(STAUB_B2[1], t, { farbe: '#c9c7cc', mass: 70, zug: -40, lang: 0.4, riss: 0.6, kern: 0.2, straehnen: 0.5 })]);
   }
@@ -763,6 +787,7 @@ export async function build(R) {
     qualm.weg();
     schleier.weg();
     gischt.weg();
+    dampfD.visible = false;
     strichD.forEach((m) => (m.visible = false));
     suv.visible = red.visible = true;
     blue.visible = kombi.visible = pritsche.visible = false;
@@ -797,67 +822,25 @@ export async function build(R) {
       cam.position.y += Math.sin(t * 60) * 0.006;
       const hit = ss(3.05, 3.12, t);
       red.rotation.z = -0.03 * (1 - hit) + 0.02 * hit * (1 - ss(3.12, 3.32, t));
-      suv.userData.zustand(t < 3.07 ? 'B' : 'B2');
+      suv.userData.zustand(t < 3.05 ? 'B' : 'Bk');
       // Reihenfolge in die Tiefe: Leitwand, weisser Wagen, Qualm, rotes Auto
       rotVorab(name, t);
       const heck = Math.max(...[-0.9, 0.9].map((z) => punkttiefe(cam, sitz.set(-2.5, 0.5, z).applyMatrix4(red.matrixWorld)))) + 0.2;
       stelle(suv, cam, bahn(SUV_B, t), heck + 7);
-      suv.userData.dunst(
-        '#a5a3a4',
-        track(
-          [
-            [1.4, 0.95],
-            [2.5, 0.93],
-            [2.9, 0.84],
-            [3.1, 0.72],
-            [3.32, 0.66],
-          ],
-          t,
-        )[1],
-        0.6,
-        1.06,
-        0.06,
-        0.85,
-      );
-      suv.userData.hell(1.06);
-      suv.userData.lage(
-        'staub',
-        track(
-          [
-            [1.6, 0.16],
-            [2.1, 0.12],
-            [2.45, 0],
-            [2.95, 0.02],
-            [3.1, 0.15],
-            [3.2, 0.32],
-            [3.3, 0.45],
-          ],
-          t,
-        )[1],
-      );
-      suv.userData.schatten.material.uniforms.k.value = lerp(0.12, 0.42, ss(2.5, 3.0, t));
+      const [grau, dicht, unten, rechts, bis, bleich, fein, schatten, glasdunst, blech] = bahn(SUVDUNST_B, t);
+      suv.userData.dunst(`rgb(${[grau, grau - 1, grau].map(Math.round)})`, dicht, bis - 0.46, bis, 0.06, rechts, unten, blech);
+      suv.userData.hell(1.06, bleich, fein);
+      suv.userData.schatten.material.uniforms.k.value = schatten;
+      suv.userData.lage('staub', glasdunst);
+      suv.userData.lage('vornhell', clamp(glasdunst * 2.2));
       fernZug(fernB, cam, t, bahn(SUV_B, t), 170);
       if (red.userData.flap) red.userData.flap.visible = t > 3.06;
       K.focus(X - 6, 0, LZ);
-      // Reifenqualm: lange zerrissene Schwade zum Hinterrad des roten Wagens, dazu Staub vor der Schuerze
-      const v = 0.6 * (1 - ss(1.9, 2.45, t)),
-        r = lerp(0.62, 0.26, ss(1.75, 2.5, t)),
-        zug = {
-          farbe: '#dfdedd',
-          mass: lerp(34, 60, ss(1.6, 2.4, t)),
-          zug: -60,
-          lang: 0.4,
-          riss: r,
-          kern: 0.62,
-          straehnen: 0.35 * (1 - ss(2.6, 3.1, t)),
-        };
+      // Staub an den Raedern und heller Schleier vor dem weissen Wagen, beides verweht bis zum Aufprall
       const da = ss(1.47, 1.8, t);
-      // hinter dem weissen Wagen die ganze Schwade, davor ein heller Schleier und Staub an den Raedern
-      qualm.zeige(cam, heck + 12, t, [schwade(QUALM_B, t, zug, da)]);
       schleier.zeige(cam, heck + 3.4, t, [
         schwade(HELL_B, t, { farbe: '#f3f2f3', mass: 60, zug: -30, lang: 0.6, riss: 0.5, kern: -0.2, straehnen: 0.35 }),
-        schwade(UNTER_B, t, { farbe: '#a4a2a8', mass: 40, zug: -10, lang: 0.4, riss: 0.3, kern: 0.5, straehnen: 0.15 }),
-        schwade(WOLKE_B, t, { farbe: '#e4e3e1', mass: 22, zug: -40, riss: 0.8, kern: 0.3, straehnen: 0.5 }, lerp(0.45, 1.2, v) * da),
+        schwade(WOLKE_B, t, { farbe: '#e4e3e1', mass: 22, zug: -40, riss: 0.8, kern: 0.3, straehnen: 0.5 }, da),
       ]);
       hintergrund('B', t);
       return [S, cam];
@@ -874,13 +857,13 @@ export async function build(R) {
       red.rotation.z = 0.03 * Math.exp(-(t - 3.32) * 4) * Math.cos((t - 3.32) * 16);
       suv.userData.zustand('B2');
       stelle(suv, cam, bahn(SUV_B2, t));
-      suv.userData.lage('staub', 0.3 * (1 - ss(3.4, 3.95, t)));
-      suv.userData.dunst('#97989d', bahn(SUVDUNST_B2, t)[0], 0.35, 1.0, 0, 0.3);
+      suv.userData.lage('staub', 0.17 * (1 - ss(3.45, 3.95, t)));
+      suv.userData.dunst('#98979b', bahn(SUVDUNST_B2, t)[0], 0.35, 1.0, 0, 0.2);
       suv.userData.hell(1);
       suv.userData.schatten.material.uniforms.k.value = bahn(SUVDUNST_B2, t)[1];
       nahverkehr.forEach(([k, b]) => {
         k.visible = t >= b[0][0];
-        if (k.visible) stelle(k, cam, bahn(b, t), k === kombi ? 42 : 30);
+        if (k.visible) stelle(k, cam, bahn(b, t), k === pritsche ? 30 : 42);
       });
       rotVorab(name, t);
       staubB2(t);
@@ -901,9 +884,9 @@ export async function build(R) {
       CO.cockMove(P.userData.L, t);
       // Staub zieht rechts neben dem roten Wagen vorbei, anfangs liegt er auch noch vor dessen Heck
       schleier.zeige(cam, 3.6, t, [
-        schwade(STAUB_C, t, { farbe: '#e4e3e8', mass: 90, zug: -14, lang: 0.4, riss: 0.4, kern: 0.35, straehnen: 0.4 }),
-        schwade(BAUMDUNST_C, t, { farbe: '#dfe4e6', mass: 80, zug: -14, lang: 0.4, riss: 0.4, kern: 0.2, straehnen: 0.4 }),
-        schwade(HECKDUNST_C, t, { farbe: '#bdbcc4', mass: 60, zug: -20, lang: 0.4, riss: 0.35, kern: 0.35, straehnen: 0.3 }),
+        schwade(STAUB_C, t, { farbe: '#d4d3db', mass: 90, zug: -14, lang: 0.4, riss: 0.2, kern: 0.2, straehnen: 0.2 }),
+        schwade(BAUMDUNST_C, t, { farbe: '#f0ecf9', mass: 90, zug: -14, lang: 0.4, riss: 0.2, kern: -0.05, straehnen: 0.2 }),
+        schwade(HECKDUNST_C, t, { farbe: '#e5dbf4', mass: 70, zug: -20, lang: 0.4, riss: 0.2, kern: 0, straehnen: 0.2 }),
       ]);
       K.focus(XE, 0, LZ);
       BAHN.verkehr.zeige(t);
@@ -933,7 +916,7 @@ export async function build(R) {
     suv.userData.lage('spaet', ss(9.36, 9.58, t));
     fernZug(fernD, cam, t, bahn(SUV_D, t), 19);
     // Dampf ueber dem weissen Wagen: aufrechte, weiche Saeule
-    qualm.zeige(cam, 24, t, [schwade(DAMPF_D, t, { farbe: '#d6ecff', mass: 95, zug: 25, lang: 0.35, riss: 0.45, kern: -0.6, straehnen: 0.3 }, 1.1)]);
+    dampfD.userData.zeige(cam, 24, t, bahn(DAMPF_D, t));
     hintergrund('D', t);
     strichD.forEach((m) => {
       m.visible = t > 9.09;

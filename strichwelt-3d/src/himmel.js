@@ -5,7 +5,7 @@
 // aufgenommen, egal wo die Szenenkamera steht. Alles darin wird von hinten nach vorne gemalt (renderOrder), ohne
 // Tiefenpruefung, und liegt immer hinter den Autos.
 import * as THREE from 'three';
-import { canvasTex } from './engine.js';
+import { canvasTex, rng } from './engine.js';
 import { flaeche } from './mal.js';
 
 const V3 = THREE.Vector3;
@@ -296,9 +296,62 @@ export function wolke(c, form, { weich = 0.9, bauchweich = weich } = {}) {
   if (form.b) flaeche(c, lies(form.b), { rund: 0.35, weich: bauchweich, pot: 3 });
   if (form.w) flaeche(c, lies(form.w), { rund: 0.35, weich, pot: 3 });
 }
+// Pinselrand: die fertig gemalte Tafel zerfaellt in schmale waagerechte Striche, die einzeln ein Stueck nach links oder rechts
+// rutschen. Schraege Kanten fransen dadurch aus, waagerechte bleiben ruhig. hoch = Strichhoehe, weit = groesster Versatz (Tafelpunkte),
+// (Zahl oder Funktion der Zeile), fleck = Helligkeit der verwaschenen Striche in der Flaeche (0..255)
+export function pinselrand(c, { hoch = 2.2, weit = 4, fleck = 2.4, lang = 30, seed = 4 } = {}) {
+  const { width: B, height: H } = c.canvas,
+    m = c.getTransform(),
+    q = m.a,
+    im = c.getImageData(0, 0, B, H),
+    alt = im.data.slice(),
+    d = im.data,
+    R = rng(seed),
+    n = 512,
+    wurf = Float32Array.from({ length: n }, R),
+    // weiches Rauschen entlang einer Zeile
+    welle = (x) => {
+      const i = Math.floor(x),
+        f = x - i,
+        g = f * f * (3 - 2 * f);
+      return wurf[i & (n - 1)] * (1 - g) + wurf[(i + 1) & (n - 1)] * g;
+    };
+  for (let y = 0; y < H;) {
+    const h = Math.max(1, Math.round(hoch * q * (0.55 + 0.9 * R()))),
+      a = R() * n,
+      b = R() * n,
+      ton = (R() - 0.5) * fleck,
+      reich = typeof weit === 'function' ? weit((y - m.f) / q) : weit;
+    for (const ende = Math.min(H, y + h); y < ende; y++)
+      for (let x = 0; x < B; x++) {
+        const s = (welle(a + x / (lang * q)) + 0.5 * welle(b + x / (lang * 0.3 * q)) - 0.75) * reich * q * 1.33,
+          u = Math.min(B - 1.001, Math.max(0, x + s)),
+          i = Math.floor(u),
+          f = u - i,
+          o = (y * B + i) * 4,
+          z = (y * B + x) * 4,
+          a0 = alt[o + 3] * (1 - f),
+          a1 = alt[o + 7] * f,
+          A = a0 + a1;
+        if (!A) {
+          d[z + 3] = 0;
+          continue;
+        }
+        const t = ton + (welle(b + x / (lang * 0.8 * q)) - 0.5) * fleck;
+        for (let e = 0; e < 3; e++) d[z + e] = (alt[o + e] * a0 + alt[o + 4 + e] * a1) / A + t;
+        d[z + 3] = A;
+      }
+  }
+  c.putImageData(im, 0, 0);
+}
 // Dunst zwischen den Wolken: grobes Farbnetz, weich aufgezogen. von/voll = Zeilen, zwischen denen er oben einblendet,
-// links/rechts = [ganz weg, ganz da] fuer die Seiten
-export function dunst(c, { x0, dx, y, f }, { von, voll, links = null, rechts = null } = {}) {
+// links/rechts = [ganz weg, ganz da] fuer die Seiten, aus = Hoehe, auf der er unter der letzten Zeile auslaeuft
+export function dunst(c, { x0, dx, y, f }, { von, voll, links = null, rechts = null, aus = 0 } = {}) {
+  if (aus)
+    [y, f] = [
+      [...y, y.at(-1) + aus],
+      [...f, f.at(-1)],
+    ];
   const farben = f.map((z) => z.split(' ').map((h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)))),
     nx = farben[0].length,
     ny = 96,
@@ -337,6 +390,7 @@ export function dunst(c, { x0, dx, y, f }, { von, voll, links = null, rechts = n
   };
   const bx = (x) => (x - x0 + dx / 2) * 0.5;
   if (voll > von) blende((von - ya) * 0.5, (voll - ya) * 0.5, true);
+  if (aus) blende(B[1], B[1] - aus * 0.5, true);
   if (links) blende(bx(links[0]), bx(links[1]), false);
   if (rechts) blende(bx(rechts[0]), bx(rechts[1]), false);
   c.save();

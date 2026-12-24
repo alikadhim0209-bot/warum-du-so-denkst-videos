@@ -77,6 +77,61 @@ const FALTEN = [
   ],
 ];
 
+// ausgezogene Zipfel an den Wolkenenden und die dreizeilige Flocke: [Umriss, Farbe, Kantenbreite] in Tafelpunkten T1
+const ZIPFEL = [
+  ['1032.5,100.3 1058.3,100 1085.6,101.8 1110.1,104.5 1107.2,109 1066.9,105.4 1043.9,103.1', '#8fd0fb', 0.6],
+  ['589.2,93.4 598.1,93.1 598.1,95.4 589.9,95.7', '#7fd4fd', 0.5],
+  ['595.2,104.5 598.9,100.4 619.8,100.4 630.9,103.7 654.6,106.8 649,111.9 619.7,110.5 598.8,109.1', '#97b6f6', 0.7],
+  ['976,262.6 990,261.6 1010,263.6 1000,265.8 980,265.4', '#c4dcfb', 0.6],
+].map(([p, ...r]) => [p.split(' ').map((q) => q.split(',').map(Number)), ...r]);
+// Fleckenkarten des Belags [x0,y0,x1,y1] und Helligkeitszuschlaege im Bezugsbild, je Szene (siehe ST.fleckenkarte)
+const BELAG = {
+  B: [
+    { p: [0.0031, 1.2859, 0.1466], gier: -2.7669, neigung: -0.0505, roll: 0, f: 1245 },
+    [-120, 740, 840, 1290],
+    '4 7 -8 -3 2 -2 5 2 -9 -6 -5 -5 -2 -3 -2 -3',
+    '2 9 -2 -6 3 7 2 3 6 -3 -2 -7 -4 -1 -4 -5',
+    '0 -2 5 -8 -5 2 7 4 3 12 4 -3 -5 -8 -11 -5',
+    '-4 -12 3 3 -5 -3 8 6 7 6 7 7 6 1 -9 -3',
+    '-5 -11 -1 7 -1 0 2 6 7 8 6 8 8 6 1 0',
+    '-5 -8 -5 3 8 -1 -4 -3 2 7 5 4 2 4 4 2',
+    '-5 -12 -6 1 5 -2 -5 -7 -6 3 7 7 6 1 5 2',
+    '-4 -12 -11 -4 0 0 -7 -13 -15 -10 -1 1 4 7 1 4',
+    '-3 -6 -7 -6 -5 0 -5 -9 -9 -8 -3 -1 2 10 12 5',
+    '-1 -5 -4 0 0 4 10 3 1 -1 -1 0 2 8 6 5',
+    '-1 -3 -3 0 3 8 7 4 -2 -3 -5 -2 4 7 8 5',
+  ],
+  B2: [
+    { p: [61.7307, 2.0849, 0.0866], gier: -2.85938, neigung: -0.16622, roll: 0, f: 3829.5 },
+    [-120, 780, 840, 1290],
+    '-4 -4 -3 0 1 -2 -2 -4 -5 -1 0 0 0 0 -1 -2',
+    '-5 -6 -8 -7 -6 -5 -5 -6 -1 1 0 0 0 -1 -2 -2',
+    '-7 -10 -15 -16 -13 -12 -9 -1 1 0 0 0 -2 -3 -3 -3',
+    '-8 -12 -17 -22 -19 -12 -2 4 0 0 0 -2 -4 -3 -4 -3',
+    '-7 -10 -16 -12 -13 -6 2 4 2 0 -2 -6 -4 -5 -3 -1',
+    '-5 -6 -8 -3 -5 -4 0 0 1 -1 -8 -5 -6 -4 -2 1',
+    '-2 -3 0 -2 0 -5 -2 0 0 -1 -5 -9 -4 -2 2 1',
+    '-1 0 -4 -2 -3 1 -1 0 1 3 3 -1 0 2 1 1',
+    '0 0 3 2 2 3 0 -2 1 5 6 6 3 1 1 1',
+    '1 1 1 2 6 3 -1 -3 -2 2 5 4 1 1 1 1',
+  ],
+  D: [
+    { p: [20.9082, 1.1645, -0.5927], gier: -2.83322, neigung: -0.06407, roll: 0, f: 1386 },
+    [-120, 740, 840, 1290],
+    '0 -2 -5 1 2 9 8 -7 -7 -1 -4 -3 -2 -2 -1 -1',
+    '3 -2 -7 -1 2 3 3 2 -1 -3 -4 -2 -2 -1 -1 0',
+    '1 -4 -14 -12 -3 5 6 -3 -1 0 1 2 2 0 0 0',
+    '-1 -5 -15 -13 2 8 3 3 1 1 14 3 0 0 1 1',
+    '1 -1 -9 -6 2 4 3 14 0 -3 -4 -4 -1 1 2 2',
+    '7 2 -7 -8 -8 1 1 2 3 -3 1 -4 0 2 2 2',
+    '-1 -9 -9 -6 -7 -1 3 0 -1 3 2 6 5 5 2 2',
+    '-2 -1 -8 -15 -11 -4 5 7 3 0 3 4 4 6 3 2',
+    '-4 -5 -7 -5 -5 1 7 11 9 6 7 4 4 7 2 0',
+    '0 -3 -6 -6 -8 -7 -2 4 2 4 6 9 1 1 -1 -4',
+    '-1 0 -6 -8 -12 -12 -10 -4 -1 1 5 7 6 -7 -4 -4',
+  ],
+};
+
 // ---------- Landstrasse ----------
 export const T1 = new Blick({ p: [15.8246, 1.4532, -1.7803], gier: -2.7669, neigung: -0.0506, f: 1950, mitte: [840, 630] });
 // Blick mit langer Brennweite quer ueber die Bahn (B2)
@@ -92,16 +147,18 @@ export function landstrasse() {
   // Wolken: weiche Dunstbank am Horizont, davor die einzelnen Wolken
   const w1 = tafel(fern, {
     blick: T1,
-    box: [-240, 10, 1900, 440],
+    box: [-240, 10, 1900, 500],
     ebene: E1,
     ordnung: -90,
     male(c) {
-      HI.dunst(c, UM.DUNST_TAG, { von: 252, voll: 272, rechts: [1800, 1690] });
+      HI.dunst(c, UM.DUNST_TAG, { von: 252, voll: 272, rechts: [1800, 1690], aus: 60 });
       for (const n in UM.WOLKEN) HI.wolke(c, UM.WOLKEN[n], TIEF_TAG[n] ? { weich: TIEF_TAG[n] } : {});
       // blauer Bauch im hinteren Wolkenzug, gleich rechts der grossen Fichte
       flaeche(c, farbe(BAUCH, '#abcbf0'), { rund: 0.5, weich: 2.2 });
       // Falten in den beiden Bergen
       for (const p of FALTEN) linie(c, p, '#aebfda', 1.5, { a: 0.55, bl: 0.6 });
+      for (const [p, f, weich] of ZIPFEL) flaeche(c, farbe(p, f), { rund: 0.4, weich });
+      HI.pinselrand(c, { weit: (y) => 1.7 + 2.3 * Math.min(1, Math.max(0, (215 - y) / 30)) });
     },
   });
   const w2 = tafel(fern, {
@@ -111,8 +168,9 @@ export function landstrasse() {
     ordnung: -91,
     q: 0.8,
     male(c) {
-      HI.dunst(c, UM.DUNST_WEIT, { von: 440, voll: 470 });
+      HI.dunst(c, UM.DUNST_WEIT, { von: 440, voll: 470, links: [1045, 1140] });
       for (const n in UM.WOLKEN_WEIT) HI.wolke(c, UM.WOLKEN_WEIT[n], { weich: n === 'schleier' ? 3 : 1.2 });
+      HI.pinselrand(c, { weit: 2.4, seed: 6 });
     },
   });
   // Baumguertel mit Haeusern
@@ -125,6 +183,7 @@ export function landstrasse() {
     male(c) {
       LA.baeume(c, 'weit', { blatt: 0 });
       LA.baeume(c, 'weit', { dx: 830, blatt: 0, nur: (x) => x > 1690 && x < 1800 });
+      LA.laubwerk(c, { seed: 21, wo: (x, y) => y < 700 });
       LA.wiese(c, 1040, 2640, 700, 760, { halme: 500, dunkel: 120 });
     },
   });
@@ -189,13 +248,34 @@ export function landstrasse() {
     reihe.add(m);
   });
   const draht = stoff({ farbe: 0x7f86a0, deckung: 0.36, auge: fern.auge });
-  for (let i = 0; i < 4; i++)
-    for (const o of [-1, 1]) {
-      const p = (j) => {
-        const [x, z, g] = masten[j];
-        return new V3(x + 0.3 * o * g, 0.4 + 0.94 * (1.05 + ((j ? 10.6 : 11.05) - 1.05) * g), z + 0.85 * o * g);
-      };
-      const l = new THREE.Line(LA.leitung(i ? p(i) : new V3(-9.4, 10.5, -39.4 + 0.85 * o), i ? p(i - 1) : p(0), 0.9), draht);
+  // im Dunst ist nur ein kurzes Stueck der Leitungen vor dem Hauptmast zu erkennen
+  for (const [o, von, bis, tief] of [
+    [1, 0.68, 0.855, 0.02],
+    [1, 0.69, 0.86, 0.22],
+    [1, 0.865, 0.905, 1.42],
+  ]) {
+    const p = (j) => {
+      const [x, z, g] = masten[j];
+      return new V3(x + 0.3 * o * g, 0.4 - tief + 0.94 * (1.05 + ((j ? 10.6 : 11.05) - 1.05) * g), z + 0.85 * o * g);
+    };
+    const l = new THREE.Line(LA.leitung(p(1), p(0), 0.75, { von, bis }), draht);
+    l.renderOrder = -52.5;
+    l.frustumCulled = false;
+    l.userData.kind = 'noink';
+    reihe.add(l);
+  }
+  // rechts vom Hauptmast blitzen von zwei Leitungen nur einzelne Stuecke vor dem Himmel auf: Hoehe am nahen Ende und Abschnitte
+  const drahtHimmel = stoff({ farbe: 0x2c6aa8, deckung: 0.24, auge: fern.auge });
+  for (const [hoch, ...stuecke] of [
+    [11, 0.21, 0.24, 0.26, 0.3, 0.325, 0.355, 0.38, 0.4, 0.465, 0.5],
+    [10.88, 0.465, 0.495, 0.23, 0.245],
+    [9.1, 0.21, 0.25, 0.28, 0.295, 0.345, 0.37, 0.405, 0.42, 0.45, 0.475],
+  ])
+    for (let i = 0; i < stuecke.length; i += 2) {
+      const [x, z, g] = masten[0],
+        nah = new V3(-9.4, hoch, -38.55),
+        mast = new V3(x + 0.3 * g, hoch > 10 ? 0.4 + 0.94 * (1.05 + 10 * g) : 8.7, z + 0.85 * g),
+        l = new THREE.Line(LA.leitung(nah, mast, 0.9, { von: stuecke[i], bis: stuecke[i + 1], n: 4 }), drahtHimmel);
       l.renderOrder = -52.5;
       l.frustumCulled = false;
       l.userData.kind = 'noink';
@@ -280,27 +360,30 @@ export function landstrasse() {
   s(
     'B',
     [
-      [-60, 0.6],
-      [-10, -0.29],
-      [-6.66, -0.48],
-      [-4.85, -0.62],
-      [-3.51, -0.64],
-      [-2.34, -0.65],
-      [2, -0.66],
+      [-14, -0.1],
+      [-10, -0.32],
+      [-6.69, -0.535],
+      [-5.42, -0.607],
+      [-4.29, -0.614],
+      [-3.57, -0.622],
+      [-3.01, -0.626],
+      [-2.64, -0.634],
+      [-2.28, -0.634],
+      [-1.9, -0.636],
     ],
-    { breite: 0.045, deckung: 0.42, aus: 0.3 },
+    { breite: 0.027, deckung: 0.42, farbe: 0x45424f, aus: 0.08 },
   );
   s(
     'B',
     [
       [-14, -2.45],
       [-8.5, -2.72],
-      [-6.6, -2.86],
-      [-5, -2.98],
-      [-3.8, -3.05],
+      [-6.6, -2.82],
+      [-5, -2.93],
+      [-3.8, -3.0],
       [-2, -3.1],
     ],
-    { breite: 0.024, deckung: 0.6 },
+    { breite: 0.024, deckung: 0.45 },
   );
   // breite blasse Reifenbahnen
   for (const [z, breite, deckung] of [
@@ -331,13 +414,17 @@ export function landstrasse() {
   s(
     'B',
     [
-      [-14, -1.5],
-      [-9.8, -1.53],
-      [-8, -1.62],
-      [-3.5, -1.66],
-      [0, -1.7],
+      [-14, -1.28],
+      [-10.19, -1.36],
+      [-7, -1.62],
+      [-4.29, -1.785],
+      [-3.66, -1.785],
+      [-3.35, -1.79],
+      [-3.02, -1.81],
+      [-2.67, -1.825],
+      [-1.8, -1.84],
     ],
-    { breite: 0.06, deckung: 0.2 },
+    { breite: 0.042, deckung: 0.24, farbe: 0x45424f, aus: 0.3 },
   );
   s(
     'B2',
@@ -353,34 +440,43 @@ export function landstrasse() {
   s(
     'B2',
     [
-      [52.6, -1.47],
-      [53.6, -1.5],
-      [54.3, -1.52],
-      [55.6, -1.55],
+      [52.4, -1.44],
+      [53.52, -1.457],
+      [53.96, -1.48],
+      [54.5, -1.471],
+      [55, -1.458],
+      [55.69, -1.453],
+      [56.3, -1.45],
     ],
-    { breite: 0.055, deckung: 0.4 },
+    { breite: 0.055, deckung: 0.24, farbe: 0x45424f },
   );
   s(
     'D',
     [
-      [10, -0.75],
-      [15.1, -0.74],
-      [16.75, -0.73],
-      [18.07, -0.72],
-      [22, -0.7],
+      [14.6, -0.73],
+      [15.9, -0.721],
+      [17.03, -0.712],
+      [17.65, -0.707],
+      [18.18, -0.703],
+      [18.55, -0.699],
+      [19.3, -0.695],
     ],
-    { breite: 0.028, deckung: 0.68, aus: 0.25 },
+    { breite: 0.025, deckung: 0.42, farbe: 0x45424f, aus: 0.25 },
   );
   s(
     'D',
     [
-      [13.8, -1.38],
-      [14.9, -1.67],
-      [15.7, -1.76],
-      [17.3, -1.72],
-      [19.5, -1.75],
+      [13.8, -1.45],
+      [14.9, -1.72],
+      [16.0, -1.745],
+      [17.2, -1.748],
+      [17.8, -1.77],
+      [18.19, -1.772],
+      [18.54, -1.79],
+      [18.83, -1.8],
+      [19.5, -1.82],
     ],
-    { breite: 0.035, deckung: 0.57 },
+    { breite: 0.055, deckung: 0.36, farbe: 0x45424f, aus: 0.35 },
   );
   s(
     'D',
@@ -413,6 +509,25 @@ export function landstrasse() {
     ],
     { breite: 0.85, deckung: 0.21, aus: 0.3 },
   );
+  // kleine dunkle Schmutzstellen nahe der linken Bildkante: Ort x, z und Laenge
+  for (const [n, x, z, l] of [
+    ['B', -4.38, -0.25, 0.3],
+    ['B', -3.49, -0.25, 0.22],
+    ['B', -2.87, -0.19, 0.14],
+    ['B', -2.68, -0.07, 0.14],
+    ['D', 15.85, -0.29, 0.3],
+    ['D', 16.63, -0.33, 0.2],
+    ['D', 17.04, -0.4, 0.14],
+  ])
+    s(
+      n,
+      [
+        [x - l * 0.3, z - 0.05],
+        [x, z],
+        [x + l * 0.3, z + 0.05],
+      ],
+      { breite: l * 0.35, deckung: 0.4, aus: 0.45 },
+    );
   spuren.D.push(
     nah.dazu(viereck([18.65, 0, -1.87], [18.74, 0, -1.87], [18.74, 0, -1.965], [18.65, 0, -1.98]), stoff({ farbe: 0xdcd8e0, auge: nah.auge }), -33),
   );
@@ -426,6 +541,7 @@ export function landstrasse() {
     gegen,
     wand,
     spuren,
+    belag: Object.fromEntries(Object.entries(BELAG).map(([n, [p, box, ...z]]) => [n, ST.fleckenkarte(new Blick(p), box, z)])),
     schall,
     splitter,
     wiese,
@@ -447,35 +563,50 @@ function rainMalen(c) {
   // Standstreifen bis an die Graskante (die Kante liegt hier weiter hinten als am uebrigen Strassenrand)
   const grau = c.createLinearGradient(0, 0, 720, 0);
   [
-    [0, '#a8b4c0'],
-    [0.22, '#b2b9c6'],
+    [0, '#aeb6c1'],
+    [0.22, '#b6bac5'],
     [0.55, '#babac6'],
     [0.85, '#b4b2bf'],
     [1, '#adabb8'],
   ].forEach(([q, f]) => grau.addColorStop(q, f));
   c.fillStyle = grau;
+  const kante = '-60,63.5 30,72 90,77.4 150,83.6 205,89.2 260,95.4 330,101.2 400,107.6 480,114.8 540,119.9 600,126.2 700,134.8 800,143'
+      .split(' ')
+      .map((q) => q.split(',').map(Number)),
+    fuss = [
+      [-60, 35],
+      [12, 38],
+      [350, 53],
+      [700, 72],
+      [800, 78],
+    ],
+    auf = (l, x) => {
+      let i = 0;
+      while (i < l.length - 2 && x > l[i + 1][0]) i++;
+      const [a, b] = [l[i], l[i + 1]];
+      return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+    };
   c.beginPath();
-  [
-    [-60, 63.5],
-    [30, 72],
-    [90, 77.4],
-    [150, 83.6],
-    [205, 89.2],
-    [260, 95.4],
-    [330, 101.2],
-    [400, 107.6],
-    [480, 114.8],
-    [540, 119.9],
-    [600, 126.2],
-    [700, 134.8],
-    [800, 143],
-    [800, 163],
-    [640, 146.5],
-    [360, 116.8],
-    [0, 78],
-    [-60, 71.5],
-  ].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y));
+  [...kante, [800, 163], [640, 146.5], [360, 116.8], [0, 78], [-60, 71.5]].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y));
   c.fill();
+  // Halme: stehende helle und dunkle Striche, unten am Standstreifen und oben am Wandfuss mit unruhigem Rand
+  const R = rng(77);
+  c.lineCap = 'round';
+  for (let i = 0; i < 1500; i++) {
+    const x = -60 + 860 * R(),
+      o = auf(fuss, x),
+      u = auf(kante, x),
+      art = i % 10,
+      l = (art < 1 ? 5 : 4 + 9 * R()) * (0.75 + x / 1600),
+      y = art < 1 ? o + 1.5 : art < 3 ? u + 0.6 : o + l * 0.7 + (u - o - l * 0.7) * R();
+    c.strokeStyle =
+      R() < 0.5 ? `rgba(206,230,166,${0.08 + 0.2 * R()})` : `rgba(${104 + 40 * R()},${146 + 26 * R()},${88 + 24 * R()},${0.05 + 0.16 * R()})`;
+    c.lineWidth = 0.7 + 2.6 * R() * R();
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + (R() - 0.5) * 1.6, y - (art < 3 ? l * 0.6 : l));
+    c.stroke();
+  }
   [
     [38, 73, 13, 14, 'busch', gelb],
     [52, 53, 5, 5, 'niedrig'],
@@ -745,24 +876,44 @@ function hainMalen(c) {
     { weich: 1.6 },
   );
   // Buesche, Fichten und Laubbaeume samt Staemmen als abgemessene Farbflaechen
-  LA.baeume(c, 'hain', { blatt: 0 });
+  LA.baeume(c, 'hain', {
+    blatt: 0,
+    nur: (x, y, rgb, p) => {
+      // ohne den Klecks am dritten Mast und ohne die hohe Zypresse, die unten eigens gemalt wird
+      if (x > 566 && x < 586 && y > 408 && y < 418) return false;
+      if (p.every((q) => q[0] < 560 && q[1] < 312)) return false; // Himmelsreste zwischen den Wolken
+      return !p.every((q) => q[0] > 757 && q[0] < 797 && q[1] > 285 && q[1] < 429);
+    },
+  });
+  // lockere Kronen links hinter der Wand (gemessen an Bild 280)
+  LA.krone(c, paare('263,511 269,491 281,480 290,477 296,460 311,455 326,461 332,476 344,482 357,491 361,508'), '#90b5ba', {
+    hell: '#aacfcb',
+    dunkel: '#7299a4',
+    seed: 12,
+    korn: 3,
+  });
+  LA.zypresse(c, 774, 296, 446, 19, 24, { seed: 5 });
   unterholz('792,466 806,461 835,455 862,453 890,449 918,448 945,443', '790,496');
   // Fuss der Baeume ueber der Wandkante (in Bild 40 noch vom Wagen verdeckt, an Bild 97 gemessen)
   const zahlen = (z, n) => Array.from({ length: z.length / n }, (_, i) => z.slice(i * n, i * n + n));
   [
     [
       [320, 478, 345, 474, 372, 478, 400, 482, 440, 476, 470, 478, 500, 482, 552, 478, 556, 520, 320, 520],
-      [330, 480, '#a1bfc3', 370, 482, '#a6c1c6', 420, 480, '#abc9be', 450, 484, '#9fb4bb', 490, 480, '#bbd0c8', 540, 480, '#a6bbc2'].concat([
-        330,
-        505,
-        '#9cbabd',
-        380,
-        502,
-        '#bbc9d1',
-        460,
-        505,
-        '#b7c3cb',
-      ]),
+      [
+        [332, 478, '#95b4bd'],
+        [367, 478, '#9ec5c3'],
+        [381, 483, '#90b5be'],
+        [396, 477, '#aad6c2'],
+        [412, 480, '#a2cdb6'],
+        [430, 478, '#8ab2ad'],
+        [447, 470, '#789e9f'],
+        [457, 478, '#7ea0a6'],
+        [488, 467, '#a0d0be'],
+        [540, 480, '#a6bfc0'],
+        [330, 505, '#9cbabd'],
+        [380, 504, '#b0c6c6'],
+        [460, 505, '#a8bcc4'],
+      ].flat(),
       2.5,
     ],
     [
@@ -772,11 +923,10 @@ function hainMalen(c) {
     ],
     [
       [386, 475, 396, 466, 404, 469, 416, 464, 424, 476, 422, 492, 414, 505, 392, 505, 389, 489],
-      [396, 472, '#a9ca9e', 412, 476, '#bfe2b4', 400, 490, '#bedcb4', 415, 495, '#b2d5b2'],
+      [396, 472, '#a0ceb0', 412, 476, '#aedabe', 400, 490, '#a8d4ba', 415, 495, '#a2ccb4'],
       3,
     ],
   ].forEach(([p, f, weich]) => flaeche(c, { p: zahlen(p, 2), f: zahlen(f, 3) }, { weich }));
-  LA.fichte(c, 403, 449, 477, 9, { seed: 8, licht: '#7fae9c', dunkel: '#5a8f8b', stufe: 7 });
   [
     [403, 440, 402.4, 502],
     [391, 482, 386, 481, 382, 487],
@@ -786,6 +936,7 @@ function hainMalen(c) {
     [409, 474, 414, 474, 419, 470],
     [395, 476, 390, 476, 385, 471],
   ].forEach((p, i) => linie(c, zahlen(p, 2), '#7ba79f', i ? 1.2 : 1.7, { a: 0.6, bl: 1 }));
+  LA.laubwerk(c, { seed: 14, wo: (x, y) => y < 455 });
   // Stammgabel links neben der grossen Fichte: dunkle Aeste mit hellem Saum
   for (const [p, b] of [
     ['656,448 665,461 676,469 691,477', 2.2],
@@ -805,8 +956,8 @@ function hainMalen(c) {
     );
     linie(c, z, '#41656a', b, { a: 0.85, bl: 0.5 });
   }
-  LA.fichte(c, 1127.5, 334, 394, 8, { seed: 33, licht: '#93b9c0', dunkel: '#2f5660', stufe: 8 });
-  const H = (x0, y0, x1, y1, fx = [], fy = y0 + 7) => LA.haus(c, x0, y0, x1, y1, { fenster: fx.map((x) => [x, fy]), dach: 2 });
+  LA.fichte(c, 1127.5, 334, 370, 8, { seed: 33, licht: '#6f97a4', dunkel: '#2f5660', stufe: 6.4, luft: true });
+  const H = (x0, y0, x1, y1, fx = [], fy = y0 + 7) => LA.haus(c, x0, y0 + 1.5, x1, y1 + 3, { fenster: fx.map((x) => [x, fy + 2]), dach: 2 });
   H(1048, 525, 1080, 538, [1056, 1070], 531);
   H(1104, 530, 1140, 539);
   H(1155, 524, 1176, 538, [1164], 531);
@@ -821,7 +972,45 @@ function hainMalen(c) {
   H(1610, 526, 1632, 541, [1620], 533);
   H(1640, 522, 1686, 540, [1650, 1660, 1672], 531);
   H(1742, 524, 1796, 541, [1756, 1768, 1782], 532);
-  LA.wiese(c, 934, 1840, 541, 586, { halme: 930, dunkel: 155 });
+  // Staemme und Astgabeln, die bis vor die Haeuser reichen (gemessen an Bild 52)
+  for (const [f, liste] of [
+    [
+      '#3d5f6a',
+      [
+        '1099,412 1100.6,540 2',
+        '1186.8,470 1188.7,543 3',
+        '1214,466 1214.5,543 1.8',
+        '1233.2,486 1233.7,543 2',
+        '1257.6,472 1259,543 3.2',
+        '1278.2,450 1279,524 2.2',
+        '1334,478 1335,543 2.2',
+        '1370.5,464 1370,543 2.4',
+        '1402,388 1402,543 3',
+        '1465.6,480 1466.5,533 1.6',
+        '1258.5,483 1293,467 1.8',
+        '1370.5,491 1396,449 1.4',
+        '1401,442 1381,398 1.6',
+        '1402,430 1416.5,402 1.4',
+        '1154,430 1177.5,468 1.8',
+        '1094,402 1097,444 1.2',
+        '1109,402 1102,453 1.2',
+        '1278.6,472 1265.5,444 1.2',
+        '1216,477 1208.4,456 1.2',
+      ],
+    ],
+    ['#cfe2e4', ['1010.7,421 1009.8,543 2', '1486,461 1486.7,543 1.8', '1058,472 1056.6,533 2', '1010,452 1001,428 1.2', '1486,484 1493,466 1']],
+  ])
+    for (const q of liste) {
+      const [a, b, w] = q.split(' ');
+      linie(
+        c,
+        [a, b].map((v) => v.split(',').map(Number)),
+        f,
+        +w,
+        { a: 0.8, bl: 0.5 },
+      );
+    }
+  LA.wiese(c, 934, 1840, 539.6, 586, { halme: 930, dunkel: 155 });
 }
 
 // ---------- Autobahn laengs ----------
@@ -1076,13 +1265,14 @@ function waldMalen(c) {
   c.fillRect(-40, 230, 440, 118);
   c.fillRect(1130, 230, 760, 118);
   LA.fichte(c, 266, 46, 140, 13, { seed: 41, licht: '#6d9399', dunkel: '#33525f', stufe: 9 });
-  LA.fichte(c, 1551, 92, 150, 9, { seed: 42, licht: '#7ba0a6', dunkel: '#3f6068', stufe: 8 });
+  LA.fichte(c, 1551, 104, 150, 9, { seed: 42, licht: '#7ba0a6', dunkel: '#3f6068', stufe: 8, luft: true });
   mitteMalen(c);
   LA.baeume(c, 'cLinks', { seed: 22, nur: (x, y, rgb, p) => p.every((e) => e[0] < 676) && Math.min(...rgb) < 200 });
   LA.baeume(c, 'cLinks', { seed: 25, dx: -160, nur: (x) => x < 190 });
   LA.baeume(c, 'cRechts', { seed: 23, nur: (x, y, rgb, p) => p.some((e) => e[0] > 1096) });
   LA.wiese(c, -40, 640, 336, 372, { halme: 120, dunkel: 40, oben: '#cfe2a8' });
   LA.wiese(c, 1000, 1880, 334, 372, { halme: 320, dunkel: 700, oben: '#b9d29c' });
+  LA.laubwerk(c, { seed: 31, rand: 1.5, korn: 2, dichte: 0.8, spiel: 0.24, deckung: 0.62, weich: 1.3, zweige: 2, wo: (x, y) => y < 338 });
   // Fichte ganz rechts bis zum Bildrand
   c.fillStyle = '#2a4157';
   for (let y = 40; y < 362; y += 9) {
@@ -1113,14 +1303,12 @@ function waldMalen(c) {
     [11, 308],
     [17.5, 306],
     [31, 308],
-    [40.5, 272, 339, 1.7],
     [59, 303],
     [70, 309],
     [75, 311],
     [83, 309],
     [87, 312],
     [94, 308],
-    [101, 278, 339, 1.3],
     [110, 314],
     [116, 316],
     [121, 312],
@@ -1194,6 +1382,37 @@ function waldMalen(c) {
     [548, 312],
     [590, 316],
   ]);
+  // zwei Strommasten vor dem linken Waldrand, die Kronen verdecken sie halb
+  for (const [x, y0, y1, b, arme, a] of [
+    [
+      37.5,
+      251,
+      342,
+      1.5,
+      [
+        [258.6, 6.6],
+        [265.6, 5.4],
+      ],
+      0.85,
+    ],
+    [99, 270, 338, 1.2, [[275.4, 6]], 0.7],
+  ]) {
+    c.globalAlpha = a;
+    LA.stamm(c, x, y0, y1, b, '#35565c', { neige: 0 });
+    c.strokeStyle = '#35565c';
+    for (const [y, l] of arme) {
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(x - l, y + 0.5);
+      c.lineTo(x + l, y - 0.5);
+      for (const u of [-0.9, -0.45, 0.45, 0.9]) {
+        c.moveTo(x + u * l, y);
+        c.lineTo(x + u * l, y - 1.6);
+      }
+      c.stroke();
+    }
+  }
+  c.globalAlpha = 1;
   // Unterholz rechts: unruhiger Saum aus hellen und dunklen Halmen
   const halm = (x, y, h, farbe, a, b) => {
     c.strokeStyle = farbe;

@@ -231,6 +231,39 @@ export function narben(
   c.restore();
 }
 
+// Pinselgrund: weiche, unregelmaessige Tupfer in leicht wechselnder Farbe, nur auf schon Gemaltem. Klein gemalt und weich
+// vergroessert; a = Staerke, dir = Strichrichtung, fein = Zellgroesse in Bildpunkten
+export function pinselgrund(c, [x, y, w, h], { a = 0.1, sd = 1, dir = 1.45, fein = 2.4 } = {}) {
+  const R = rng(sd),
+    k = document.createElement('canvas'),
+    toene = ['#ffffff', '#000000', '#ffe2b8', '#1c1230', '#d8ccff', '#241400'];
+  k.width = Math.ceil(w / fein);
+  k.height = Math.ceil(h / fein);
+  const p = k.getContext('2d');
+  p.lineCap = 'round';
+  for (let i = (k.width * k.height) / 9; i > 0; i--) {
+    const u = R() * k.width,
+      v = R() * k.height,
+      l = 1 + R() * R() * 7,
+      s = dir + (R() - 0.5) * 1.1,
+      j = Math.floor(R() * toene.length);
+    p.strokeStyle = toene[j];
+    // dunkle Tupfer wirken auf den meist dunklen Flaechen schwaecher und decken deshalb mehr
+    p.globalAlpha = (0.25 + 0.75 * R()) * (j % 2 ? 1 : 0.5);
+    p.lineWidth = 0.9 + R() * 2.2;
+    p.beginPath();
+    p.moveTo(u, v);
+    p.quadraticCurveTo(u + Math.cos(s) * l * 0.5 + (R() - 0.5) * 2, v + Math.sin(s) * l * 0.5, u + Math.cos(s) * l, v + Math.sin(s) * l);
+    p.stroke();
+  }
+  c.save();
+  c.globalCompositeOperation = 'source-atop';
+  c.globalAlpha = a;
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(k, x, y, w, h);
+  c.restore();
+}
+
 // ---------- Raum ----------
 export const F0 = 620; // Brennweite in Pixeln (720x1280)
 // 3x3-Matrizen als Zahlenfelder, zeilenweise
@@ -258,23 +291,62 @@ export function abbildung(von, nach, q) {
     KI,
   );
 }
-const VS = `varying vec2 r; uniform mat3 H; void main(){ r=position.xy; vec3 p=H*vec3(position.xy,1.); gl_Position=vec4(p.x/360.-p.z,p.z-p.y/640.,0.,p.z); }`;
+// verzug = kleine Verschiebung der gemalten Ansicht im Referenzbild, ton = Farbabgleich (gezeigte Farbe), beide je Netzpunkt
+const VS = `attribute vec2 verzug; attribute vec3 ton; varying vec2 r; varying vec3 tn; uniform mat3 H;
+  void main(){ r=position.xy; tn=ton; vec3 p=H*vec3(position.xy+verzug,1.); gl_Position=vec4(p.x/360.-p.z,p.z-p.y/640.,0.,p.z); }`;
 // Umkehrung der Farbkorrektur aus engine.js: gemalte Farbe = gezeigte Farbe
-const FS = `varying vec2 r; uniform sampler2D map; uniform vec4 box; uniform vec2 gr; uniform vec3 lift, licht; uniform float sat,con,vig,expo,thr,deck;
-  void main(){ vec2 u=(r-box.xy)/box.zw; vec4 t=texture2D(map,vec2(u.x,1.-u.y)); float A=t.a; if(A<.003) discard; vec3 d=t.rgb/A*licht;
+const FS = `varying vec2 r; varying vec3 tn; uniform sampler2D map; uniform vec4 box; uniform vec2 gr; uniform vec3 lift, licht; uniform float sat,con,vig,expo,thr,deck;
+  void main(){ vec2 u=(r-box.xy)/box.zw; vec4 t=texture2D(map,vec2(u.x,1.-u.y)); float A=t.a; if(A<.003) discard; vec3 d=clamp(t.rgb/A*licht+tn,0.,1.);
     vec2 q=gl_FragCoord.xy/gr-.5; d/=1.-vig*smoothstep(.35,.85,length(q*vec2(.9,1.))); d=min(d,vec3(1.));
     const vec3 L=vec3(.3,.59,.11); float lw=dot(lift,L); float l=(dot(d,L)-.5+.5*con-lw)/(con-lw);
     vec3 s=(d-.5-lift*(1.-l))/con+.5; s=l+(s-l)/sat; s=clamp(s,0.,1.);
     vec3 a=mix(s/12.92,pow((s+.055)/1.055,vec3(2.4)),step(.04045,s));
     a=mix(a,.75-log(max(1.-a,vec3(.02))*4.)/1.6,step(.75,a)); a=min(a/expo,vec3(thr)); gl_FragColor=vec4(a,A*deck); }`;
 
+// Gitterwert an einem Punkt (linear zwischen den Knoten, aussen gehalten)
+const gitterwert = (G, n, x, y) => {
+  if (!G) return Array(n).fill(0);
+  const u = clamp((x - G.x) / G.dx, 0, G.nx - 1.001),
+    v = clamp((y - G.y) / G.dy, 0, G.ny - 1.001),
+    i = Math.floor(u),
+    j = Math.floor(v),
+    k = (a, b, q) => G.w[((j + b) * G.nx + i + a) * n + q];
+  return Array.from({ length: n }, (_, q) => lerp(lerp(k(0, 0, q), k(1, 0, q), u - i), lerp(k(0, 1, q), k(1, 1, q), u - i), v - j));
+};
+// Rechteck einer Lage; mit Abgleich als feines Netz, sonst zwei Dreiecke
+function netzflaeche([x, y, w, h], A) {
+  const nx = A ? Math.max(1, Math.ceil(w / 14)) : 1,
+    ny = A ? Math.max(1, Math.ceil(h / 14)) : 1,
+    P = [],
+    V = [],
+    F = [],
+    I = [];
+  for (let j = 0; j <= ny; j++)
+    for (let i = 0; i <= nx; i++) {
+      const p = [x + (w * i) / nx, y + (h * j) / ny];
+      P.push(...p, 0);
+      V.push(...gitterwert(A?.verzug, 2, ...p));
+      F.push(...gitterwert(A?.ton, 3, ...p));
+      const k = j * (nx + 1) + i;
+      if (i < nx && j < ny) I.push(k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1);
+    }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  geo.setAttribute('verzug', new THREE.Float32BufferAttribute(V, 2));
+  geo.setAttribute('ton', new THREE.Float32BufferAttribute(F, 3));
+  geo.setIndex(I);
+  return geo;
+}
+
 export class Raum {
   // bahn: Kameraposen je Bild (30 je Sekunde); nach: kleine Nachstellungen je Lage { name: [[bild, a, b, c, d, e, f], ...] }
-  constructor(bahn, look, nach = {}, gr = [1080, 1920]) {
+  // abgleich: { name: { verzug: Gitter, ton: Gitter } } mit Gitter = { x, y, dx, dy, nx, ny, w: Werte je Knoten }
+  constructor(bahn, look, nach = {}, gr = [1080, 1920], abgleich = {}) {
     this.g = new THREE.Group();
     this.bahn = bahn;
     this.look = look;
     this.nach = nach;
+    this.abgleich = abgleich;
     this.lagen = {};
     this.V = pose(bahn[0]);
     this.u = {
@@ -289,7 +361,7 @@ export class Raum {
   }
   // e = { ref, q } Ebene im Referenzbild (null: Karte, wird mit stelle() gesetzt); box [x, y, w, h] im Referenzbild; malen(c, t)
   // lebt: Bild wird zu jeder Zeit neu gemalt; schub(t): eigene Bewegung [dx, dy] im Referenzbild; stell: Name der Nachstellung
-  lage(name, e, box, ro, malen, { S = 2, lebt = false, schub, stell = name } = {}) {
+  lage(name, e, box, ro, malen, { S = 2, lebt = false, schub, stell = name, netz = stell, pinsel = 0 } = {}) {
     const [x, y, w, h] = box;
     const k = document.createElement('canvas');
     k.width = Math.round(w * S);
@@ -300,15 +372,14 @@ export class Raum {
       c.clearRect(0, 0, k.width, k.height);
       c.setTransform(S, 0, 0, S, -x * S, -y * S);
       malen(c, t);
+      if (pinsel) pinselgrund(c, box, { a: pinsel, sd: ro * 10 });
     };
     if (!lebt) male(0);
     const tex = new THREE.CanvasTexture(k);
     tex.premultiplyAlpha = true;
     tex.colorSpace = THREE.NoColorSpace;
     tex.anisotropy = 8;
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute([x, y, 0, x + w, y, 0, x, y + h, 0, x + w, y + h, 0], 3));
-    geo.setIndex([0, 1, 2, 1, 3, 2]);
+    const geo = netzflaeche(box, this.abgleich[netz]);
     const m = new THREE.Mesh(
       geo,
       new THREE.ShaderMaterial({
@@ -395,7 +466,8 @@ export class Raum {
   }
   // Bildpunkt einer Lage (Referenzbild) zur gesetzten Zeit
   punkt(name, x, y) {
-    const p = mv3(this.lagen[name].H, [x, y, 1]);
+    const [vx, vy] = gitterwert(this.abgleich[this.lagen[name].stell]?.verzug, 2, x, y),
+      p = mv3(this.lagen[name].H, [x + vx, y + vy, 1]);
     return [p[0] / p[2], p[1] / p[2]];
   }
 }

@@ -35,9 +35,9 @@ vec3 rueck(vec3 d){ vec3 w=vec3(.3,.59,.11); vec2 q=gl_FragCoord.xy/bild-.5; d=m
   float L=dot(w,lift), l=(dot(w,d)-.5+.5*con-L)/(con-L); vec3 x=(d-.5-lift*(1.-l))/con+.5; x=clamp(mix(vec3(l),x,1./sat),0.,1.);
   x=mix(x/12.92,pow((x+.055)/1.055,vec3(2.4)),step(.04045,x)); return min(mix(x,.75-log(max(1.-x,.001)/.25)/1.6,step(.75,x)),vec3(1.52)); }`;
 const VS = `varying vec2 u; varying vec3 lp; uniform mat4 zumAuto; void main(){ u=uv; vec4 w=modelMatrix*vec4(position,1.); lp=(zumAuto*w).xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
-const FS = `uniform sampler2D map; uniform vec4 dunst,ton; uniform vec3 dunstH; uniform float cut,leucht,glas,staerke,dunstZ,hell; varying vec2 u; varying vec3 lp; ${RUECK}
-void main(){ vec4 c=texture2D(map,u); if(c.a<cut) discard; vec3 d=mix(c.rgb,ton.rgb,ton.a);
-  float n=dunst.a*mix(dunstH.z,1.,1.-smoothstep(dunstH.x,dunstH.y,lp.y)); n*=mix(1.,dunstZ,1.-smoothstep(-.55,.35,lp.z)); d=mix(d,max(d,dunst.rgb),n); d=min(d*hell,vec3(1.)); gl_FragColor=vec4(rueck(d)*leucht,glas>.5?c.a*staerke:1.); }`;
+const FS = `uniform sampler2D map; uniform vec4 dunst,ton; uniform vec4 dunstH; uniform float cut,leucht,glas,voll,staerke,dunstZ,hell,bleich,weichheit,blech; varying vec2 u; varying vec3 lp; ${RUECK}
+void main(){ vec4 c=texture2D(map,u); if(c.a<cut) discard; if(glas<.5&&weichheit>0.){ vec4 k=texture2D(map,u,weichheit); c.rgb=k.rgb/max(k.a,.02); } vec3 d=mix(c.rgb,ton.rgb,ton.a);
+  float n=dunst.a*mix(dunstH.z,1.,max(voll,1.-smoothstep(dunstH.x,dunstH.y,lp.y))); n*=mix(1.,mix(mix(1.,dunstZ,.5),dunstZ,smoothstep(.45,.75,lp.y)),1.-smoothstep(-.55,.35,lp.z))*mix(dunstH.w,1.,smoothstep(.25,.8,lp.y)); d=mix(d,mix(max(d,dunst.rgb),dunst.rgb*(1.-.06*voll*smoothstep(.72,.86,dunst.r)),voll*.7),n*mix(blech,1.,voll)); if(glas<.5) d=mix(d,vec3(1.),bleich*(1.-voll)*smoothstep(.72,.9,dot(d,vec3(.3,.59,.11)))); d=min(d*hell,vec3(1.)); gl_FragColor=vec4(rueck(d)*leucht,glas>.5?c.a*staerke:1.); }`;
 const LEER = new THREE.Vector4(0, 0, 0, 0);
 function malMat(U, map, o = {}) {
   return new THREE.ShaderMaterial({
@@ -48,6 +48,7 @@ function malMat(U, map, o = {}) {
       cut: { value: o.cut ?? (o.glas ? 0.004 : 0.5) },
       leucht: { value: o.leucht ?? 1 },
       glas: { value: o.glas ? 1 : 0 },
+      voll: { value: o.voll ? 1 : 0 }, // Raeder und Unterboden stehen ganz im Dunst
       staerke: { value: 1 },
 
       ...GRAD,
@@ -207,8 +208,8 @@ function tafel([x0, x1, y0, y1], ppm, fn) {
 function maleScheibe(s, L, randlos = false) {
   const glas = [
       [-1.004, -0.045],
-      [-1.004, 1.04],
-      [1.004, 1.04],
+      [-1.004, 1.01],
+      [1.004, 1.01],
       [1.004, -0.045],
     ],
     farbe = (f) => (typeof f === 'string' ? f : s.gr(...f));
@@ -223,6 +224,8 @@ function maleScheibe(s, L, randlos = false) {
     else s.innen(glas, false, weich);
   }
 }
+// Armaturen und Pult im aufgewirbelten Staub: dieselben Flaechen heller
+SCHEIBEN.Bl = SCHEIBEN.Bv.slice(0, 3).map(([art, , p, ...o]) => [art, '#7f84ae', p, ...o]);
 const EIN = {};
 const farbTafel = (col) =>
   (EIN[col] ??= tafel([0, 0.04, 0, 0.04], 100, (s) => {
@@ -258,10 +261,13 @@ function bau(D) {
   const G = new THREE.Group();
   const U = {
     dunst: { value: LEER.clone() },
-    dunstH: { value: new THREE.Vector3(0.35, 1.05, 0.1) },
+    dunstH: { value: new THREE.Vector4(0.35, 1.05, 0.1, 1) },
     ton: { value: LEER.clone() },
     dunstZ: { value: 1 },
     hell: { value: 1 },
+    bleich: { value: 0 },
+    weichheit: { value: 0 },
+    blech: { value: 1 },
     zumAuto: { value: new THREE.Matrix4() },
   };
   const teil = (geo, map, o = {}) => {
@@ -374,7 +380,7 @@ function bau(D) {
   const kasten = (x0, x1, y0, y1, z0, z1, col) => {
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
     g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-    return teil(g, farbTafel(col));
+    return teil(g, farbTafel(col), { voll: true });
   };
   const zi = zEnde - 0.19;
   kasten(D.unterboden ?? D.hinten + 0.12, WB[0] - 0.05, D.schweller - 0.02, Math.min(WB[1], B1[1]) - 0.06, -zi, zi, '#0b0d15');
@@ -386,7 +392,7 @@ function bau(D) {
       g.rotateX(Math.PI / 2);
       g.rotateZ(Math.PI / 2);
       g.translate(w[0], w[1], vz * (zEnde - 0.1));
-      teil(g, farbTafel('#06070c'));
+      teil(g, farbTafel(D.radkastenFarbe ?? '#06070c'), { voll: true });
     }
   // Raeder
   const wheels = [];
@@ -402,13 +408,13 @@ function bau(D) {
       g.scale.x = w[4] ?? 1;
       const zyl = new THREE.CylinderGeometry(w[2], w[2], 0.26, 34, 1, true).rotateX(Math.PI / 2);
       zyl.translate(0, 0, vz * -0.13);
-      teil(zyl, lauf, { in: g });
+      teil(zyl, lauf, { in: g, voll: true });
       const sch = new THREE.CircleGeometry(w[2], 40);
       if (vz < 0) (sch.rotateY(Math.PI), sch.scale(1, 1, 1));
-      teil(sch, radT, { in: g });
+      teil(sch, radT, { in: g, voll: true });
       const innen = new THREE.CircleGeometry(w[2] * 0.985, 30);
       innen.translate(0, 0, vz * -0.25);
-      teil(innen, farbTafel('#0a0c14'), { in: g });
+      teil(innen, farbTafel('#0a0c14'), { in: g, voll: true });
       G.add(g);
       g.userData.wheel = vz;
       wheels.push(g);
@@ -525,10 +531,10 @@ function bau(D) {
         gitter(8, 1, (u, v) => {
           const x = mix(B1[0], WB[0] + 0.03, u),
             [y, z] = gurt(x);
-          return [x, mix(1.02, y + 0.012 + 0.05 * weich(0.75, 1, u), v), vz * (z - 0.012), u, v];
+          return [x, mix(D.tuerAb ?? 1.02, y + 0.012 + 0.05 * weich(0.75, 1, u), v), vz * (z - 0.012), u, v];
         }),
         farbTafel(D.tuer),
-        { side: vz > 0 ? THREE.FrontSide : THREE.BackSide },
+        { side: D.tuerAb ? THREE.DoubleSide : vz > 0 ? THREE.FrontSide : THREE.BackSide },
       );
   // Innenraum
   if (D.innen) D.innen({ G, teil, mitZustand, kasten, scheibe });
@@ -552,7 +558,7 @@ function bau(D) {
       const [fr, fl] = D.spiegelFuss ?? [0.045, 0.12],
         f = D.spiegelFuss ? new THREE.CapsuleGeometry(fr, fl, 4, 10) : new THREE.ConeGeometry(fr, fl, 7);
       f.rotateX((-vz * Math.PI) / 2).translate(mx + 0.03, my - hy * 0.45, vz * (mz - hz - 0.02));
-      teil(f, farbTafel('#0c0e1a'));
+      teil(f, farbTafel(D.spiegelFussFarbe ?? '#0c0e1a'));
     }
   }
   // Dachreling
@@ -570,7 +576,7 @@ function bau(D) {
   if (D.finne) {
     const g = new THREE.ConeGeometry(0.05, 0.07, 8);
     g.scale(1.6, 1, 0.5).translate(...D.finne);
-    teil(g, farbTafel('#1b2c66'));
+    teil(g, farbTafel('#2b3f7c'));
   }
   // Schatten am Boden (dunkelblau, multipliziert die Strasse)
   let schatten = null;
@@ -578,7 +584,7 @@ function bau(D) {
     const F = D.schattenFeld ?? [-3.6, 4.4, -3.6, 1.6];
     const umriss = (K, mehr = []) =>
         tafel(F, 110, (s) => {
-          s.unscharf(0.012, () => [K, ...mehr].forEach((k) => s.fl('#fff', k, !mehr.length)));
+          s.unscharf(0.012, () => [K, ...mehr].forEach((k, i) => s.fl('#fff', k, !i)));
           for (const L of D.schattenLoch ?? []) s.loch(L, false);
         }),
       t = umriss(D.schatten),
@@ -628,19 +634,25 @@ function bau(D) {
     ud.z = z;
     wechsel.forEach((f) => f(z));
   };
-  // Dunst/Ueberstrahlung: Farbe, Staerke unten, Hoehe von/bis, Anteil oben
-  ud.dunst = (col, a, von = 0.35, bis = 1.05, oben = 0.1, fern = 1) => {
+  // Dunst: Farbe, Staerke, Hoehe von/bis, Anteil darueber, Anteil auf der fernen Seite, Anteil am Boden, Anteil auf Blech gegenueber den Raedern
+  ud.dunst = (col, a, von = 0.35, bis = 1.05, oben = 0.1, fern = 1, unten = 1, blech = 1) => {
     U.dunstZ.value = fern;
+    U.blech.value = blech;
     const k = new THREE.Color(col);
     U.dunst.value.set(...k.toArray().map((v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)), a);
-    U.dunstH.value.set(von, bis, oben);
+    U.dunstH.value.set(von, bis, oben, unten);
   };
   ud.spiegelung = (k) => {
     if (!spiegelung) return;
     spiegelung.visible = k > 0.01;
     spiegelung.material.uniforms.staerke.value = k;
   };
-  ud.hell = (k) => (U.hell.value = k);
+  // Gegenlicht: helle Flaechen laufen nach Weiss aus, feine Striche verschwimmen (weichheit = Stufen der Tafelunschaerfe)
+  ud.hell = (k, bleich = 0, weichheit = 0) => {
+    U.hell.value = k;
+    U.bleich.value = bleich;
+    U.weichheit.value = weichheit;
+  };
   // Staerke einer gemalten Scheibenlage
   ud.lage = (name, k) => {
     const m = lagen[name];
@@ -1089,8 +1101,66 @@ const SUV_LICHT = [
   [0.717, 0.98],
   [0.712, 0.877],
 ];
+// nach dem Aufprall: schmalerer Winkel, darueber eine breite dunkle Fuge
+const SUV_LICHT_B2 = [
+  [0.66, 0.877],
+  [0.658, 0.99],
+  [0.664, 1.014],
+  [0.72, 1.014],
+  [0.86, 0.996],
+  [0.99, 0.984],
+  [1.07, 0.976],
+  [1.13, 0.99],
+  [1.165, 1.03],
+  [1.183, 1.08],
+  [1.205, 1.085],
+  [1.21, 1.0],
+  [1.18, 0.972],
+  [1.13, 0.957],
+  [1.06, 0.95],
+  [0.9, 0.96],
+  [0.78, 0.974],
+  [0.71, 0.972],
+  [0.703, 0.96],
+  [0.7, 0.877],
+];
+const SUV_LICHT_B2R = [
+  [0.65, 0.877],
+  [0.645, 1.02],
+  [0.72, 1.026],
+  [0.86, 1.01],
+  [0.99, 0.998],
+  [1.07, 0.99],
+  [1.13, 1.008],
+  [1.185, 1.08],
+  [1.21, 1.0],
+  [1.13, 0.955],
+  [0.9, 0.965],
+  [0.74, 0.98],
+  [0.722, 0.965],
+  [0.718, 0.877],
+];
+const lichtB2 = (v) => (v > 0 ? SUV_LICHT_B2 : SUV_LICHT_B2R);
+const LICHTFUGE_B2 = [
+  [0.662, 1.0],
+  [0.662, 1.04],
+  [0.76, 1.036],
+  [0.85, 1.022],
+  [0.95, 1.018],
+  [1.03, 1.005],
+  [1.09, 0.998],
+  [1.14, 1.01],
+  [1.17, 1.034],
+  [1.19, 1.08],
+  [1.15, 1.02],
+  [1.08, 0.97],
+  [0.9, 0.975],
+  [0.72, 1.0],
+];
+// in der Verfolgung ist der Wagen heil und ueberstrahlt; 'Bk' = dieselbe Form kurz nach dem Aufprall
+const imDunst = (z) => z === 'B' || z === 'Bk';
 function suvFront(s, z) {
-  const heil = z === 'B',
+  const heil = imDunst(z),
     D = z === 'D';
   const S = 1.364;
   s.re('#f3f2f6', -S - 0.1, 0.2, S + 0.1, 1.2);
@@ -1111,6 +1181,7 @@ function suvFront(s, z) {
       true,
     );
     s.fleck('150,170,205', 0.5, 0.8, 0.72, 0.12, 0.1);
+    if (z === 'B2') s.fleck('118,136,172', 0.75, 0.7, 0.765, 0.15, 0.1);
     s.fl(s.gr(0, 0.84, 0, 0.64, [0, D ? '#4a82c8' : '#4a7fc0'], [0.4, D ? '#4377b6' : '#4d749c'], [1, D ? '#46719f' : '#40658f']), [
       [-0.62, 0.86],
       [-1.0, 0.85],
@@ -1146,11 +1217,11 @@ function suvFront(s, z) {
   const gr = heil
     ? [
         [0.655, 0.722],
-        [0.655, 0.967],
-        [0.3, 0.982],
-        [0, 0.988],
-        [-0.3, 0.982],
-        [-0.655, 0.967],
+        [0.655, 0.952],
+        [0.3, 0.968],
+        [0, 0.976],
+        [-0.3, 0.972],
+        [-0.655, 0.958],
         [-0.655, 0.722],
       ]
     : [
@@ -1190,25 +1261,35 @@ function suvFront(s, z) {
     gr,
   );
   s.innen(gr, false, () => {
+    // im Staub ist der Grill links grau, nach rechts klarer und dunkler
+    if (heil)
+      s.re(
+        s.gr(0.655, 0, -0.655, 0, [0, 'rgba(128,124,146,.4)'], [0.45, 'rgba(70,72,112,.2)'], [0.78, 'rgba(24,28,76,.5)'], [1, 'rgba(44,46,92,.4)']),
+        -1,
+        0.7,
+        1,
+        1,
+      );
     s.unscharf(0.02, () => {
       s.re('#3a3550', 0.6, 0.84, 0.66, 1.0);
       s.re('#22264c', -0.63, 0.85, -0.58, 1.0);
     });
-    s.unscharf(0.008, () => {
-      s.fl(
-        '#02020c',
-        [
-          [0.66, 0.975],
-          [0.6, 0.95],
-          [0.52, 0.945],
-          [0.45, 0.962],
-          [0.2, 0.972],
-          [0.1, 1.0],
-          [0.66, 1.0],
-        ],
-        true,
-      );
-    });
+    if (!heil)
+      s.unscharf(0.008, () => {
+        s.fl(
+          '#02020c',
+          [
+            [0.66, 0.975],
+            [0.6, 0.95],
+            [0.52, 0.945],
+            [0.45, 0.962],
+            [0.2, 0.972],
+            [0.1, 1.0],
+            [0.66, 1.0],
+          ],
+          true,
+        );
+      });
     s.re('#04040e', -0.67, 0.72, -0.64, 0.86);
     s.re('#02051a', 0.645, 0.72, 0.66, 0.86);
   });
@@ -1216,7 +1297,24 @@ function suvFront(s, z) {
   s.beide((_, v) => {
     // Blauglas am Kotfluegel
     s.fl(
-      s.gr(1.24, 0, 1.4, 0, [0, '#e9ebf6'], [0.35, '#b9c2e2'], [0.75, '#6f95d8'], [1, '#4c79cc']),
+      s.gr(
+        1.24,
+        0,
+        1.4,
+        0,
+        ...(heil
+          ? [
+              [0, '#efeff3'],
+              [0.5, '#c6c6cd'],
+              [1, '#a9a9b2'],
+            ]
+          : [
+              [0, '#e9ebf6'],
+              [0.35, '#b9c2e2'],
+              [0.75, '#6f95d8'],
+              [1, '#4c79cc'],
+            ]),
+      ),
       [
         [1.19, 1.095],
         [1.25, 1.088],
@@ -1228,7 +1326,7 @@ function suvFront(s, z) {
     );
     s.unscharf(0.012, () =>
       s.fl(
-        '#3f5fb0',
+        heil ? '#9d9da6' : '#3f5fb0',
         [
           [1.23, 1.0],
           [1.3, 1.01],
@@ -1299,7 +1397,7 @@ function suvFront(s, z) {
     );
     s.unscharf(0.003, () => {
       s.fl(
-        '#a9d3f2',
+        heil ? '#8b8e9a' : '#a9d3f2',
         [
           [0.985, 0.94],
           [0.972, 0.925],
@@ -1311,22 +1409,23 @@ function suvFront(s, z) {
       );
       s.re('#cfe6f7', 0.88, 0.93, 0.93, 0.945);
     });
-    for (let i = 0; i < 15; i++) {
+    const [rx, rh] = z === 'B2' ? [0.95, 0.048] : [0.975, 0.042];
+    for (let i = 0; i < (heil ? 0 : 15); i++) {
       const a = R() * TAU,
         b = a + 1.6 + R() * 2;
       s.li(
         ['#d9ecfb', '#9fc0e6', '#f4faff'][i % 3],
         0.0032,
         [
-          [0.975 + Math.cos(a) * 0.085, 0.905 + Math.sin(a) * 0.042],
-          [0.975 + (R() - 0.5) * 0.06, 0.905 + (R() - 0.5) * 0.04],
-          [0.975 + Math.cos(b) * 0.085, 0.905 + Math.sin(b) * 0.042],
+          [rx + Math.cos(a) * 0.085, 0.905 + Math.sin(a) * rh],
+          [rx + (R() - 0.5) * 0.09, 0.905 + (R() - 0.5) * 0.06],
+          [rx + Math.cos(b) * 0.085, 0.905 + Math.sin(b) * rh],
         ],
         false,
       );
     }
-    s.ring('#e4f1ff', 0.004, 0.965, 0.915, 0.028, 0.018);
-    s.fl('#2a55b8', [
+    if (!heil) s.ring('#e4f1ff', 0.004, 0.965, 0.915, 0.028, 0.018);
+    s.fl(heil ? '#4a5270' : z === 'B2' ? '#29396e' : '#2a55b8', [
       [0.77, 0.94],
       [0.8, 0.935],
       [0.8, 0.9],
@@ -1344,7 +1443,7 @@ function suvFront(s, z) {
       ],
       false,
     );
-    s.fl('#6fa4f4', [
+    s.fl(heil ? '#aab2c4' : '#6fa4f4', [
       [0.748, 0.945],
       [0.763, 0.943],
       [0.765, 0.878],
@@ -1372,8 +1471,12 @@ function suvFront(s, z) {
         [1.1, 0.834],
       ]);
     // Lichtwinkel (das Leuchten kommt aus der zweiten Lage)
-    s.fl('#ffffff', SUV_LICHT);
-    s.li(heil ? '#c3c6d2' : '#4a4a4e', 0.0085, [
+    if (z === 'B2') {
+      const fuge = s.gr(0.66, 0, 1.19, 0, [0, '#8e8e92'], [0.12, '#3c3c40'], [0.45, '#4c4c4e'], [0.65, '#a6a6a2'], [0.82, '#777775'], [1, '#9a9a98']);
+      s.fl(v > 0 ? fuge : '#dcdce0', LICHTFUGE_B2);
+      s.fl('#ffffff', lichtB2(v));
+    } else s.fl('#ffffff', SUV_LICHT);
+    s.li(heil ? '#c3c6d2' : '#4a4a4e', z === 'B2' ? 0.004 : 0.0085, [
       [0.66, 1.04],
       [0.76, 1.035],
       [0.85, 1.021],
@@ -1394,9 +1497,10 @@ function suvFront(s, z) {
       [0.85, 1.024],
     ]);
   });
-  // schwarze Schuerze
+  // schwarze Schuerze, daneben das weisse Bein
+  const bein = z === 'B2' ? 0.927 : 0.945;
   const sch = [
-    [0.945, 0.632],
+    [bein, 0.632],
     [0.5, 0.647],
     [0, 0.655],
     [-0.5, 0.648],
@@ -1408,7 +1512,7 @@ function suvFront(s, z) {
     [1.3, 0.2],
     [1.28, 0.35],
     [1.25, 0.415],
-    [0.945, 0.415],
+    [bein, 0.415],
   ];
   s.li(D ? '#c9d9ea' : 'rgba(150,172,196,.55)', 0.005, [
     [0.95, 0.639],
@@ -1417,7 +1521,12 @@ function suvFront(s, z) {
     [-0.5, 0.654],
     [-0.95, 0.637],
   ]);
-  s.fl(s.gr(0, 0.65, 0, 0.27, [0, '#04061a'], [0.35, '#0a1224'], [0.75, '#0f1a2a'], [1, '#080c16']), sch);
+  s.fl(
+    heil
+      ? s.gr(0, 0.65, 0, 0.27, [0, '#04061a'], [0.35, '#0a1224'], [0.75, '#0f1a2a'], [1, '#080c16'])
+      : s.gr(0, 0.65, 0, 0.27, [0, '#010515'], [0.35, D ? '#010718' : '#03091a'], [0.75, '#08111d'], [1, '#04070e']),
+    sch,
+  );
   s.innen(sch, false, () => {
     s.unscharf(0.012, () => {
       s.re(s.gr(0.7, 0, 1.05, 0, [0, 'rgba(40,42,48,0)'], [1, 'rgba(46,48,54,.5)']), 0.7, 0.2, 1.3, 0.65);
@@ -1500,11 +1609,46 @@ function suvFront(s, z) {
     ]);
   });
   if (!heil) maleScheibe(s, D ? SCHEIBEN.FD : SCHEIBEN.FB2, true);
+  // gerissene Lippe unter dem Grill
+  if (z === 'Bk')
+    for (const [b, p] of [
+      [
+        0.006,
+        [
+          [0.5, 0.703],
+          [0.4, 0.71],
+          [0.3, 0.7],
+          [0.12, 0.705],
+          [0.02, 0.698],
+        ],
+      ],
+      [
+        0.007,
+        [
+          [0.46, 0.684],
+          [0.34, 0.69],
+          [0.2, 0.681],
+          [0.05, 0.686],
+          [-0.1, 0.68],
+          [-0.3, 0.69],
+        ],
+      ],
+      [
+        0.004,
+        [
+          [0.4, 0.667],
+          [0.22, 0.671],
+          [0.1, 0.664],
+          [-0.15, 0.67],
+        ],
+      ],
+    ])
+      s.li('#3b4152', b, p);
   // weisse Beine mit schwarzem Schlitz
   s.beide((_, v) => {
     s.fl(v > 0 ? '#eeeef0' : '#7f9cc0', [
-      [0.94, 0.66],
-      [0.94, 0.412],
+      [(v > 0 ? bein : 0.945) - 0.005, 0.66],
+      [(v > 0 ? bein : 0.945) - 0.005, 0.412],
       [heil ? 1.36 : 1.24, 0.412],
       [heil ? 1.4 : 1.26, 0.66],
     ]);
@@ -1512,24 +1656,26 @@ function suvFront(s, z) {
       '#ffffff',
       0.008,
       [
-        [0.944, 0.64],
-        [0.944, 0.416],
-        [1.23, 0.416],
+        [(v > 0 ? bein : 0.945) - 0.001, 0.64],
+        [(v > 0 ? bein : 0.945) - 0.001, 0.416],
+        [v > 0 && z === 'B2' ? 1.17 : 1.23, 0.416],
       ],
       false,
     );
-    s.re('#07070a', 1.06, 0.432, 1.112, 0.684);
+    const sx = v > 0 ? bein - 0.945 : 0;
+    s.re('#07070a', 1.06 + sx, 0.432, 1.112 + sx, 0.684);
     s.li(
       '#ffffff',
       0.006,
       [
-        [1.054, 0.43],
-        [1.054, 0.69],
-        [1.118, 0.69],
+        [1.054 + sx, 0.43],
+        [1.054 + sx, 0.69],
+        [1.118 + sx, 0.69],
       ],
       false,
     );
     if (heil) return; // das Rad steht im Dunst vor der Ecke
+    const vor = ([x, y]) => [v > 0 && z === 'B2' && y < 0.78 ? x - (y < 0.5 ? 0.06 : 0.035) : x, y];
     // Radlauf schneidet in die Ecke
     const a = [
       [1.272, 0.1],
@@ -1539,17 +1685,20 @@ function suvFront(s, z) {
       [1.34, 0.81],
       [1.42, 0.85],
       [1.42, 0.1],
-    ];
-    s.fl('#0a0a10', [
-      [1.262, 0.1],
-      [1.255, 0.415],
-      [1.258, 0.62],
-      [1.262, 0.768],
-      [1.31, 0.79],
-      [1.33, 0.828],
-      [1.42, 0.87],
-      [1.42, 0.1],
-    ]);
+    ].map(vor);
+    s.fl(
+      '#0a0a10',
+      [
+        [1.262, 0.1],
+        [1.255, 0.415],
+        [1.258, 0.62],
+        [1.262, 0.768],
+        [1.31, 0.79],
+        [1.33, 0.828],
+        [1.42, 0.87],
+        [1.42, 0.1],
+      ].map(vor),
+    );
     s.li(
       '#ffffff',
       0.012,
@@ -1560,7 +1709,7 @@ function suvFront(s, z) {
         [1.3, 0.8],
         [1.33, 0.842],
         [1.42, 0.886],
-      ],
+      ].map(vor),
       false,
     );
     s.loch(a, false);
@@ -1610,7 +1759,8 @@ const SUV_LAUF = [
 ];
 function suvSeite(s, z, vz) {
   const nah = vz > 0,
-    dx = z === 'B' ? 0.1 : z === 'B2' ? -0.12 : 0;
+    dunst = imDunst(z),
+    dx = dunst ? 0.1 : z === 'B2' ? 0.07 : 0;
   s.re(s.gr(0, 1.35, 0, 0.45, [0, '#fbfafa'], [0.35, '#f5f4f3'], [0.7, '#f1f0ee'], [1, '#ecebe9']), -3, 0.1, 2.2, 1.6);
   s.re(s.gr(-2.5, 0, -1.6, 0, [0, 'rgba(206,206,214,.4)'], [1, 'rgba(230,230,230,0)']), -3, 0.1, -1.6, 1.6);
   // Schweller, hintere Schuerze
@@ -1641,7 +1791,7 @@ function suvSeite(s, z, vz) {
     false,
   );
   // blauer Schattenstreif unter dem Spiegel
-  if (z !== 'B') {
+  if (!dunst) {
     s.unscharf(0.006, () =>
       s.fl(
         '#9db8e2',
@@ -1671,7 +1821,7 @@ function suvSeite(s, z, vz) {
     [-0.24, 1.035],
   ]) {
     s.li(
-      '#1c1f28',
+      dunst ? '#c4c4c8' : '#1c1f28',
       0.02,
       [
         [x - 0.02, y - 0.012],
@@ -1703,7 +1853,7 @@ function suvSeite(s, z, vz) {
     ),
   );
   // Gummi am Fenster
-  if (z !== 'B')
+  if (!dunst)
     s.li(
       '#1d2438',
       0.01,
@@ -1716,12 +1866,9 @@ function suvSeite(s, z, vz) {
     );
   for (const L of SUV_LAUF) {
     const K = L.map(([x, y]) => [x + dx, y]);
-    // im Dunst ist der Radlauf nur eine graue Flaeche, das Rad sitzt davor
-    if (z === 'B') s.fl(s.gr(0, 1, 0, 0.5, [0, '#a7a6a6'], [1, '#979498']), K, true);
-    else {
-      s.li('#0c0e16', 0.022, K);
-      s.loch(K);
-    }
+    // im Dunst hat der Radlauf keine Kontur
+    if (!dunst) s.li('#0c0e16', 0.022, K);
+    s.loch(K);
   }
   if (!nah) s.unscharf(0.05, () => s.re('rgba(90,120,175,.45)', -3, 0.1, 2.2, 1.6));
 }
@@ -1735,18 +1882,18 @@ function suvHaube(s, z) {
     s.fleck('228,229,238', 0.7, -0.75, 1.9, 0.2, 0.5);
   });
   s.beide(() => {
-    s.li(z === 'B' ? '#cfd2de' : '#3a3b42', 0.007, [
+    s.li(imDunst(z) ? '#cfd2de' : '#3a3b42', 0.007, [
       [0.885, 1.85],
       [0.9, 2.05],
       [0.902, 2.2],
       [0.895, 2.32],
     ]);
-    s.li(z === 'B' ? '#e2e4ec' : '#8d909c', 0.006, [
+    s.li(imDunst(z) ? '#e2e4ec' : '#8d909c', 0.006, [
       [0.885, 1.02],
       [0.925, 1.4],
       [0.955, 1.75],
     ]);
-    s.li(z === 'B' ? '#cfd2de' : '#23242b', 0.009, [
+    s.li(imDunst(z) ? '#cfd2de' : '#23242b', 0.009, [
       [0.955, 1.75],
       [0.972, 1.95],
     ]);
@@ -1992,7 +2139,7 @@ const spiegelFarben = (o) => (s, z, vz) => {
   s.re(s.gr(0, 1, 0, -1, ...f), -1, -1, 1, 1);
   // innen vom Licht ueberstrahlt
   if (o[z]?.innen && vz < 0) {
-    s.re(s.gr(1, 0, -0.1, 0, [0, o[z].innen], [0.35, o[z].innen], [1, 'rgba(240,244,252,0)']), -1, -1, 1, 1);
+    s.re(s.gr(1, 0, o[z].bis ?? -0.1, 0, [0, o[z].innen], [0.35, o[z].innen], [1, 'rgba(240,244,252,0)']), -1, -1, 1, 1);
     return;
   }
   s.unscharf(0.05, () =>
@@ -2052,9 +2199,98 @@ const SUV_FENSTER = [
   [0.281, 0.602, 0.323, 0.598],
   [0.634, 0.876, 0.67, 0.863],
 ];
+const SPIEGEL_B = {
+  nah: [
+    [0, '#ffffff'],
+    [0.4, '#f1f3f6'],
+    [0.7, '#cdd4dc'],
+    [1, '#aab3c0'],
+  ],
+  fern: [
+    [0, '#fbfbfd'],
+    [0.35, '#e3e7ee'],
+    [0.7, '#c9d0da'],
+    [1, '#b0b9c6'],
+  ],
+};
+// Form in der Verfolgung, an den Bildern 60 bis 99 nachgemessen
+// Schein um Lampe und Lichtwinkel
+const suvSchein =
+  (winkel, rechts = 0.7) =>
+  (s) =>
+    s.beide((_, v) => {
+      const k = v > 0 ? 1 : rechts;
+      s.unscharf(0.03, () => s.fl(`rgba(255,255,255,${0.45 * k})`, winkel(v)));
+      s.unscharf(0.035, () =>
+        s.fl(`rgba(236,240,255,${0.34 * k})`, [
+          [0.655, 0.86],
+          [0.655, 1.03],
+          [0.76, 1.03],
+          [0.76, 0.86],
+        ]),
+      );
+    });
+const SUV_FORM_B = {
+  lagen: [
+    ['hinten', ['Bh'], 4],
+    ['staub', ['Bd'], 4.5, 0],
+    ['vorn', ['Bv'], 5.3],
+    ['vornhell', ['Bl'], 5.4, 0],
+  ],
+  WB: [0.964, 1.2, 0.878],
+  WT: [0.034, 1.824, 0.742],
+  kab: kabFelder(
+    '#ffffff',
+    [
+      [-0.03, 0.262, -0.045, 0.262],
+      [0.276, 0.628, 0.284, 0.62],
+      [0.642, 0.93, 0.642, 0.88],
+    ],
+    [
+      ['#34548c', '#5a7aa6', '#b4c4dc'],
+      ['#3a5e94', '#5579a8', '#a2b8d6'],
+      ['#527fac', '#76a2ca', '#b6cfe6'],
+    ],
+    { u0: 0.05, u1: 0.99, fuge: '#2b3f6e', fb: 0.008, steg: '#ffffff', sb: 0.018 },
+  ),
+  radV: [1.67, 0.492, 0.422, 0.992],
+  radH: [-1.46, 0.479, 0.513, 0.992, 0.95],
+  radkasten: 0.02,
+  rad: radBild({ glanz: '#9fb0da', weiss: '#d5dcee' }),
+  spiegelFussFarbe: '#8f95a6',
+  reling: [
+    [-0.03, 1.885, 0.665],
+    [-0.045, 1.912, 0.665],
+    [-0.25, 1.935, 0.665],
+    [-0.55, 1.957, 0.665],
+    [-1.0, 1.972, 0.665],
+    [-1.5, 1.98, 0.665],
+    [-1.88, 1.972, 0.665],
+  ],
+  relingR: 0.012,
+  relingFuss: [
+    [-0.045, 1.885, 0.66, 0.045, 0.06],
+    [-0.86, 1.967, 0.665, 0.04, 0.045],
+    [-1.8, 1.962, 0.67, 0.045, 0.05],
+  ],
+  schatten: [
+    ...SCHATTEN_B.slice(0, 7),
+    [1.74, 0.98],
+    [1.92, 0.96],
+    [2.04, 0.86],
+    [2.16, 0.7],
+    [2.28, 0.5],
+    [2.38, 0.2],
+    [2.42, -0.4],
+    [2.36, -1.6],
+    ...SCHATTEN_B.slice(15),
+  ],
+  schattenLoch: [LICHTECKE],
+  bauch: [0.09, 0.004, 0.09, 0.027],
+};
 const SUV = {
   farbe: '#f4f3f4',
-  zustaende: ['B', 'B2', 'D'],
+  zustaende: ['B', 'Bk', 'B2', 'D'],
   tuer: '#39457f',
   kaputt: 'B2',
   ppm: 1,
@@ -2101,19 +2337,7 @@ const SUV = {
   rad: radBild(),
   front: suvFront,
   licht: (s) => s.beide(() => s.fl('#fff', SUV_LICHT)),
-  schein: (s) =>
-    s.beide((_, v) => {
-      const k = v > 0 ? 1 : 0.7;
-      s.unscharf(0.03, () => s.fl(`rgba(255,255,255,${0.5 * k})`, SUV_LICHT));
-      s.unscharf(0.045, () =>
-        s.fl(`rgba(236,240,255,${0.6 * k})`, [
-          [0.655, 0.86],
-          [0.655, 1.03],
-          [0.76, 1.03],
-          [0.76, 0.86],
-        ]),
-      );
-    }),
+  schein: suvSchein(() => SUV_LICHT),
   haube: suvHaube,
   seite: suvSeite,
   dach: suvDach,
@@ -2129,6 +2353,7 @@ const SUV = {
   spiegelFuss: [0.024, 0.02],
   relingFarbe: ['#1b2342', '#1d2132'],
   spiegelBild: spiegelFarben({
+    ...Object.fromEntries(['B', 'Bk'].map((z) => [z, SPIEGEL_B])),
     D: {
       nah: [
         [0, '#dfe6ea'],
@@ -2144,19 +2369,21 @@ const SUV = {
       ],
     },
     B2: {
-      innen: 'rgba(240,244,250,.95)',
+      innen: 'rgba(246,248,252,.95)',
+      bis: 0.3,
       nah: [
-        [0, '#ffffff'],
-        [0.4, '#e9eef4'],
-        [0.7, '#a9bccb'],
-        [1, '#7f97ab'],
+        [0, '#ccd6de'],
+        [0.25, '#8fa2b4'],
+        [0.6, '#647d9e'],
+        [1, '#4e668c'],
       ],
       fern: [
-        [0, '#eef4fd'],
-        [0.2, '#a4c0e4'],
-        [0.42, '#5585c2'],
-        [0.8, '#4a7098'],
-        [1, '#3c5058'],
+        [0, '#f8f8fa'],
+        [0.17, '#eef1f6'],
+        [0.27, '#7fa0c8'],
+        [0.36, '#4c72a8'],
+        [0.75, '#47699a'],
+        [1, '#516a7c'],
       ],
     },
     nah: [
@@ -2190,32 +2417,8 @@ const SUV = {
   dachkante: 12,
   // Scheibe, Dach und Reling je Ansicht am Bild nachgemessen
   form: {
-    B: {
-      lagen: [
-        ['hinten', ['Bh'], 4],
-        ['staub', ['Bd'], 4.5, 0],
-        ['vorn', ['Bv'], 8],
-      ],
-      WB: [0.964, 1.193, 0.878],
-      WT: [0.034, 1.824, 0.726],
-      kab: kabFelder(
-        '#ffffff',
-        SUV_FENSTER,
-        [
-          ['#3a5a92', '#4b6b9e', '#8a9ac2'],
-          ['#33599a', '#4a6b9f', '#97a8c5'],
-          ['#3f69a8', '#7ba5d5', '#a3b7da'],
-        ],
-        { u0: 0.08, u1: 0.99, fuge: '#31497e', fb: 0.012, steg: '#ffffff', sb: 0.016 },
-      ),
-      radV: [1.67, 0.492, 0.422, 0.992],
-      radH: [-1.46, 0.479, 0.513, 0.992, 0.95],
-      radkasten: 0.02,
-      rad: radBild({ glanz: '#b9bdca', weiss: '#dfe2ee', matt: true }),
-      schatten: SCHATTEN_B,
-      schattenLoch: [LICHTECKE],
-      bauch: [0.09, 0.004, 0.09, 0.027],
-    },
+    B: SUV_FORM_B,
+    Bk: SUV_FORM_B,
     B2: {
       lagen: [
         ['hinten', ['B2h'], 4],
@@ -2227,26 +2430,32 @@ const SUV = {
         '#f5f4f5',
         SUV_FENSTER,
         [
-          ['#2f5a9c', '#3d6aa8', '#7fa2d0'],
-          ['#2f62a8', '#4a7cba', '#8fb2dc'],
-          ['#4d86c4', '#7ab0e4', '#a6cbf0'],
+          ['#4a6088', '#566a8a', '#7d89a4'],
+          ['#506790', '#66789a', '#8c97b0'],
+          ['#6680a4', '#8296b2', '#a4b2c6'],
         ],
         { u0: 0.04, u1: 0.98, fuge: '#1a2850', fb: 0.012, steg: '#ffffff', sb: 0.016 },
       ),
       reifen: ['#05070f', '#0c101b'],
-      radV: [1.44, 0.36, 0.435, 0.955, 1.2],
+      radV: [1.6, 0.35, 0.43, 0.955, 1.35],
+      rad: radBild({ felge: 0.53 }),
+      radkastenFarbe: '#1d1f25',
       schatten: SCHATTEN_B,
       schattenLoch: [LICHTECKE],
-      WT: [-0.186, 1.854, 0.76],
-      T1: [-1.9, 1.868, 0.76],
+      WT: [-0.126, 1.852, 0.752],
+      T1: [-1.9, 1.862, 0.76],
+      dachkante: 16,
+      finne: [-1.6, 2.02, 0.08],
+      licht: (s) => s.beide((_, v) => s.fl('#fff', lichtB2(v))),
+      schein: suvSchein(lichtB2, 1.1),
       bauch: [0.09, -0.004, 0.09, 0.03],
       dachbogen: [
         [0, 0],
-        [0.03, 0.05],
-        [0.2, 0.115],
-        [0.5, 0.16],
-        [0.8, 0.172],
-        [1, 0.13],
+        [0.03, 0.045],
+        [0.2, 0.1],
+        [0.5, 0.137],
+        [0.8, 0.15],
+        [1, 0.115],
       ],
       reling: [
         [0.03, 1.9, 0.665],
@@ -2257,6 +2466,7 @@ const SUV = {
         [-1.5, 2.055, 0.665],
         [-2.0, 2.05, 0.665],
       ],
+      relingR: 0.0125,
       relingFuss: [
         [-0.02, 1.9, 0.665, 0.06, 0.085],
         [-1.0, 2.0, 0.665, 0.06, 0.06],
@@ -2286,10 +2496,33 @@ const SUV = {
         { u0: 0.015, u1: 0.975, fuge: '#10203f', fb: 0.013, steg: '#ffffff', sb: 0.014 },
       ),
       WT: [0.047, 1.831, 0.732],
+      relingR: 0.0125,
+      reling: [
+        [0.06, 1.88, 0.665],
+        [0.045, 1.908, 0.665],
+        [-0.2, 1.937, 0.665],
+        [-0.55, 1.968, 0.665],
+        [-1.0, 1.99, 0.665],
+        [-1.5, 1.998, 0.665],
+        [-1.88, 1.99, 0.665],
+      ],
+      relingFuss: [
+        [0.045, 1.878, 0.66, 0.048, 0.07],
+        [-0.86, 1.98, 0.665, 0.045, 0.05],
+        [-1.86, 1.975, 0.67, 0.05, 0.05],
+      ],
       bauch: [0.09, 0.004, 0.09, 0.035],
+      dachbogen: [
+        [0, 0],
+        [0.03, 0.06],
+        [0.2, 0.114],
+        [0.5, 0.144],
+        [0.8, 0.148],
+        [1, 0.115],
+      ],
     },
   },
-  finne: [-1.6, 1.92, 0],
+  finne: [-1.6, 1.975, 0],
   sitz: [-0.36, 1.5, -0.5],
   schatten: [
     [-1.75, 0.92],
@@ -3047,6 +3280,7 @@ function blauInnen({ mitZustand, kasten }) {
   );
   for (const vz of [1, -1])
     wand([vz * 0.5 - 0.3, vz * 0.5 + 0.3, 0.75, 1.62], 0.15, -0.18, (s) => {
+      if (vz < 0) return; // der Fahrer verdeckt seine Lehne ganz
       const m = vz * 0.5;
       s.fl(
         '#434b92',
@@ -3088,8 +3322,8 @@ function blauInnen({ mitZustand, kasten }) {
   wand([-0.92, 0.85, 0.9, 1.4], 1.05, -0.4, (s) => {
     s.fl(s.gr(0, 1.35, 0, 1.0, [0, '#2f479e'], [1, '#2a3c8c']), [
       [-0.92, 1.14],
-      [-0.8, 1.2],
-      [-0.72, 1.24],
+      [-0.8, 1.165],
+      [-0.72, 1.18],
       [-0.6, 1.17],
       [-0.3, 1.15],
       [0.85, 1.12],
@@ -3103,6 +3337,7 @@ const BLAU = {
   farbe: '#8fd0f9',
   zustaende: ['D', 'D1'],
   tuer: '#2f3f94',
+  tuerAb: 0.72, // von vorn schaut man ueber das Armaturenbrett tief in den Fussraum
   ppm: 1,
   plan: [
     [0, 2.53],
@@ -3337,8 +3572,8 @@ function fernDef(art, farbe, o = {}) {
     T1 = prit ? [-0.67, 1.83, 0.735] : flach ? [-1.2, 1.4, 0.6] : [-1.69, 1.585, 0.64];
   const lampe = (s, x0, x1, y0, y1) => {
     s.re('#4a1026', x0 - 0.015, y0 - 0.012, x1 + 0.015, y1 + 0.012);
-    s.re('#a81e34', x0, y0, x1, y1);
-    s.re('#7c1428', x0 + 0.02, mix(y0, y1, 0.3), x1, mix(y0, y1, 0.66));
+    s.re(prit ? '#8c2440' : '#981f38', x0, y0, x1, y1);
+    s.re(prit ? '#681c32' : '#7c1a32', x0 + 0.02, mix(y0, y1, 0.3), x1, mix(y0, y1, 0.66));
     for (const k of prit ? [0.14, 0.8] : [0.14, 0.86])
       s.li(
         '#dc8a94',
@@ -3387,8 +3622,8 @@ function fernDef(art, farbe, o = {}) {
             [1.3, 0.93],
           ],
     unten: 0.28,
-    schweller: prit ? 0.36 : 0.24,
-    hinten: prit ? -2.7 : -2.32,
+    schweller: prit ? 0.2 : 0.24,
+    hinten: prit ? -2.63 : -2.32,
     WB,
     WT,
     B1,
@@ -3402,7 +3637,7 @@ function fernDef(art, farbe, o = {}) {
       [1, 0.03],
     ],
     radV: prit ? [1.74, 0.4, 0.4, 1.0] : [1.48, 0.395, 0.4, 0.96],
-    radH: prit ? [-1.72, 0.4, 0.4, 0.98] : [-1.45, 0.37, 0.385, 0.94],
+    radH: prit ? [-1.78, 0.42, 0.37, 0.98] : [-1.45, 0.37, 0.385, 0.94],
     unterboden: prit ? -2.4 : -2.0,
     reifen: ['#17161c', '#2a282e'],
     rad: radBild({ felge: prit ? 0.55 : 0.62 }),
@@ -3412,9 +3647,9 @@ function fernDef(art, farbe, o = {}) {
       if (prit) {
         s.re('#22242e', -2, 0.2, 2, 0.65);
         s.beide(() => {
-          s.re('#4e4f59', 0.75, 0.87, 1.22, 1.03);
-          s.unscharf(0.02, () => s.re('rgba(255,250,252,.8)', 0.75, 1.05, 1.24, 1.13));
-          s.re('#ffffff', 0.78, 1.066, 1.2, 1.118);
+          s.re('#4e4f59', 0.75, 0.89, 1.36, 1.03);
+          s.unscharf(0.025, () => s.re('rgba(236,240,246,.75)', 0.74, 1.055, 1.42, 1.135));
+          s.re('#ffffff', 0.77, 1.08, 1.34, 1.122);
         });
       } else {
         s.re(o.grill ?? '#1a2236', -2, 0.2, 2, 0.34);
@@ -3456,11 +3691,12 @@ function fernDef(art, farbe, o = {}) {
         s.unscharf(0.05, () => s.re('rgba(112,110,112,.45)', 0.9, 0.75, 2.6, 1.16));
         s.li(
           '#10131c',
-          0.02,
+          0.026,
           [
             [-0.75, 1.32],
-            [-0.757, 1.24],
-            [-0.77, 0.45],
+            [-0.9, 1.275],
+            [-0.985, 1.2],
+            [-1.0, 0.45],
           ],
           false,
         );
@@ -3468,8 +3704,8 @@ function fernDef(art, farbe, o = {}) {
           hell,
           0.012,
           [
-            [-0.785, 1.2],
-            [-0.793, 0.5],
+            [-0.955, 1.2],
+            [-0.968, 0.5],
           ],
           false,
         );
@@ -3477,8 +3713,8 @@ function fernDef(art, farbe, o = {}) {
           '#2a3040',
           0.011,
           [
-            [1.05, 0.45],
-            [-0.76, 0.445],
+            [0.98, 0.45],
+            [-1.0, 0.445],
           ],
           false,
         );
@@ -3486,18 +3722,19 @@ function fernDef(art, farbe, o = {}) {
           hexMix(f, hell, 0.6),
           0.008,
           [
-            [1.0, 0.434],
-            [-0.76, 0.429],
+            [0.95, 0.434],
+            [-1.0, 0.429],
           ],
           false,
         );
-        s.re('#2f3a42', -3, 0.3, -2.45, 0.665);
+        s.re('#2c2d36', -3, 0, 3, 0.34);
+        s.re('#2f3a42', -3, 0.2, -2.45, 0.665);
         s.re('#26282f', 2.34, 0.2, 2.6, 0.65);
       }
       for (const [x, y] of prit
         ? [
-            [0.24, 1.07],
-            [-0.59, 1.06],
+            [0.1, 1.07],
+            [-0.76, 1.06],
           ]
         : [
             [-0.3, 0.875],
@@ -3546,8 +3783,8 @@ function fernDef(art, farbe, o = {}) {
           [-1.9, 0.1],
           [-3, 0.1],
         ]);
-        lampe(s, -2.4, -1.865, 0.865, 1.065);
-      } else if (prit) lampe(s, -2.66, -2.41, 0.865, 1.22);
+        lampe(s, -2.4, -1.92, 0.87, 1.07);
+      } else if (prit) lampe(s, -2.64, -2.44, 0.865, 1.2);
       else lampe(s, -2.36, -2.1, 0.8, 1.02);
       s.li(
         hexMix(f, '#16203c', 0.75),
@@ -3568,22 +3805,22 @@ function fernDef(art, farbe, o = {}) {
             [0.56, 0.965, 0.555, 0.965],
           ],
           [
-            ['#d2e9ee', '#cde4f2', '#b4d2ee'],
-            ['#b4d2dc', '#a2c4e6', '#98baea'],
+            ['#cfe4e6', '#c4dbe4', '#aecbe2'],
+            ['#c0d8de', '#b4d0de', '#a4c2e0'],
           ],
           { u0: 0.04, u1: 1.0, fuge: '#1d2c4c', fb: 0.014 },
         )
       : kabFelder(
           hexMix(f, hell, 0.35),
           [
-            [0.062, 0.417, 0.096, 0.21],
-            [0.443, 0.683, 0.249, 0.489],
-            [0.713, 0.818, 0.533, 0.694],
+            [0.05, 0.4, 0.082, 0.275],
+            [0.43, 0.69, 0.3, 0.6],
+            [0.712, 0.85, 0.63, 0.77],
           ],
           o.glas ?? [
-            ['#b7e0f0', '#bfe6f3', '#b4d6f2'],
-            ['#7fb4f0', '#78abee', '#7fb2f0'],
-            ['#5a93d8', '#6fa2de', '#8ab4e8'],
+            ['#b4e4e6', '#bfe6ea', '#c2def0'],
+            ['#73aaf0', '#78a9ee', '#8cb4ee'],
+            ['#7da2e6', '#7c9de0', '#7f9bd8'],
           ],
           { u0: 0.02, u1: 0.95, fuge: '#1b2c50', fb: 0.018 },
         ),
@@ -3620,9 +3857,10 @@ function fernDef(art, farbe, o = {}) {
         ],
     rueck: (s) => {
       if (prit) {
-        s.re(s.gr(0, 1.26, 0, 0.66, [0, '#5e6a78'], [0.55, '#4e5a68'], [0.62, '#1c2740'], [1, '#162036']), -1.2, 0, 1.2, 1.28);
+        s.re(s.gr(0, 1.26, 0, 0.66, [0, '#27354f'], [0.55, '#27324c'], [0.62, '#1a243a'], [1, '#141d34']), -1.2, 0, 1.2, 1.28);
         s.re(glasH, -1, 1.27, 1, 2);
-        s.re(s.gr(0, 0.66, 0, 0.3, [0, '#4a5c64'], [1, '#33434c']), -1.2, 0, 1.2, 0.655);
+        s.re(s.gr(0, 0.66, 0, 0.3, [0, '#3b4e59'], [1, '#2c3b44']), -1.2, 0, 1.2, 0.655);
+        s.re(s.gr(-1.02, 0, -0.78, 0, [0, '#515f7b'], [1, 'rgba(39,53,79,0)']), -1.2, 0.66, -0.7, 1.27);
         s.li(
           '#6f86ac',
           0.01,
@@ -3677,31 +3915,40 @@ function fernDef(art, farbe, o = {}) {
       }
       if (!prit) s.beide((_, v) => (v < 0 || !o.lampeEinseitig) && lampe(s, 0.89, 1.12, 0.865, 1.065));
       // Kennzeichen, Schrift spiegelrichtig von hinten
-      const [ky, kf] = prit ? [0.44, '#cfdcea'] : [0.553, o.schild ?? '#9fb4d2'];
-      s.re('#16244c', -0.19, ky - 0.012, 0.23, ky + 0.155);
-      s.re(kf, -0.176, ky, 0.167, ky + 0.142);
+      const ky = 0.553;
+      if (!prit) {
+        s.re('#16244c', -0.19, ky - 0.012, 0.23, ky + 0.155);
+        s.re(o.schild ?? '#9fb4d2', -0.176, ky, 0.167, ky + 0.142);
+      }
       const c = s.c;
       c.save();
       c.scale(1, -1);
-      c.fillStyle = '#1f3566';
-      c.font = '900 0.1px "Libre Franklin"';
       c.textAlign = 'center';
-      c.fillText('NEU 7ORN', 0, -ky - 0.035, 0.32);
+      if (prit) {
+        // Schriftzug auf der Klappe
+        c.fillStyle = '#c3c9d6';
+        c.font = '700 0.062px "Libre Franklin"';
+        [...'KETTLE'].forEach((b, i) => c.fillText(b, -0.23 + i * 0.076, -1.08));
+      } else {
+        c.fillStyle = '#1f3566';
+        c.font = '900 0.1px "Libre Franklin"';
+        c.fillText('NEU 7ORN', 0, -ky - 0.035, 0.32);
+      }
       c.restore();
     },
     // Endtopf unter dem Heck
     innen: kombi ? ({ kasten }) => kasten(-2.15, -1.7, 0.125, 0.262, -0.13, 0.39, '#0d1a26') : null,
-    spiegel: prit ? [1.05, 1.36, 1.1, 0.08, 0.085, 0.16] : [0.8, 1.185, 1.0, 0.06, 0.058, 0.12],
+    spiegel: prit ? [1.05, 1.36, 1.1, 0.08, 0.085, 0.16] : [0.73, 1.195, 1.0, 0.055, 0.054, 0.115],
     spiegelBild: spiegelFarben({
       nah: [
-        [0, '#5f7fae'],
-        [0.4, '#33497a'],
-        [1, '#1e2c54'],
+        [0, prit ? '#5f7fae' : '#66789a'],
+        [0.4, prit ? '#33497a' : '#425376'],
+        [1, prit ? '#1e2c54' : '#343f5e'],
       ],
       fern: [
-        [0, '#5f7fae'],
-        [0.4, '#33497a'],
-        [1, '#1e2c54'],
+        [0, prit ? '#5f7fae' : '#66789a'],
+        [0.4, prit ? '#33497a' : '#425376'],
+        [1, prit ? '#1e2c54' : '#343f5e'],
       ],
     }),
     sitz: [0, 1.2, -0.4],

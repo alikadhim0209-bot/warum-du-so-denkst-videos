@@ -196,7 +196,7 @@ export const fond = (c, t) => {
     flur,
     () => {
       c.save();
-      c.translate(0, hoch);
+      c.translate(0, f > 36.5 ? hoch - 36 : f > 35.5 ? hoch - 14 : hoch);
       const g = c.createLinearGradient(0, 646, 0, 720);
       g.addColorStop(0, '#2c4a86');
       g.addColorStop(0.3, '#22366e');

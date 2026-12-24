@@ -120,6 +120,7 @@ export const KOPFFARBEN = {
     schatten: '#e4dae6',
     zug: '#1e1516',
     rand: '#29181e',
+    weich: 0.045, // Haarstufen weicher ineinander
   },
   dale: {
     stufen: ['#3b2826', '#523834', '#5b403c', '#654a45', '#6e524c', '#785e56', '#87685c', '#a18a84'],
@@ -425,7 +426,7 @@ export function kopf(c, name, { x, y, r, dreh = 0, gier = 0, nick = 0, alpha = 1
   // Haarstufen dunkel -> hell, weich ineinander
   b.d.forEach((stufe, i) => {
     if (!stufe.length) return;
-    mitWeich(0.022 * r, () => {
+    mitWeich((f.weich || 0.022) * r, () => {
       for (const s of stufe) form(c, P(s), farbe(f.stufen[Math.min(i + 1, f.stufen.length - 1)]), 1.2);
     });
   });
@@ -797,8 +798,8 @@ export function rumpf(c, v, M) {
   if (v.streif) {
     c.lineCap = 'round';
     c.save();
-    c.filter = 'blur(.8px)';
-    for (const [P, w, f, a] of v.streif) {
+    for (const [P, w, f, a, weich = 0.8] of v.streif) {
+      c.filter = `blur(${weich}px)`;
       c.beginPath();
       kurve(c, P, 1, false);
       c.lineWidth = w;
