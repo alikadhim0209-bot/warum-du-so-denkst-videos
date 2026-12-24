@@ -1,0 +1,71 @@
+import {T,V,clamp,zufall,rausch,lerp} from 'fakten3d';
+import {smin,smax,kugel,ellipsoid,kapsel,netz,faerben} from 'sdf';
+import {Tier,F,misch,ss,auge,kralle,merk,halme,fellMat} from './tier.js';
+// ---- Dreifinger-Faultier, etwa 1,8-fach; aufrecht, Bauch und Gesicht nach +z. Drei Krallen an Händen UND Füßen
+const A=[[.115,.60,.0],[.36,.59,.0],[.60,.58,.0]],B=[[.085,.22,.0],[.25,.10,.03],[.41,.0,.05]];
+const KO=[0,.845,.03];
+const ff=(x,y,z)=>{const a=Math.abs(x);let d=ellipsoid(x,y,z,[0,.50,-.01],[.140,.20,.120]);d=smin(d,ellipsoid(x,y,z,[0,.27,.0],[.145,.165,.130]),.1);d=smin(d,kapsel(x,y,z,[0,.62,0],[0,.78,.015],.085,.072),.07);
+  d=smin(d,ellipsoid(x,y,z,KO,[.099,.093,.098]),.035);d=smin(d,ellipsoid(x,y,z,[0,.832,.095],[.066,.060,.042]),.03);d=smin(d,ellipsoid(x,y,z,[0,.818,.130],[.040,.030,.028]),.022);
+  d=smax(d,-ellipsoid(a,y,z,[.041,.856,.141],[.017,.014,.014]),.012);
+  const my=.803+a*a*7.5;d+=.0045*Math.exp(-(((y-my)/.0035)**2))*(z>.09&&a<.056?1:0);
+  d=smin(d,smin(kapsel(a,y,z,A[0],A[1],.060,.044),kapsel(a,y,z,A[1],A[2],.046,.032),.03),.05);d=smin(d,ellipsoid(a,y,z,[.645,.58,.004],[.05,.030,.026]),.02);
+  d=smin(d,smin(kapsel(a,y,z,B[0],B[1],.070,.050),kapsel(a,y,z,B[1],B[2],.050,.034),.03),.05);d=smin(d,ellipsoid(a,y,z,[.445,-.026,.055],[.048,.036,.030]),.02);
+  return smin(d,kapsel(x,y,z,[0,.16,-.10],[0,.12,-.155],.025,.018),.02)};
+const K={becken:[null,[0,.24,0],[0,.30,0],.10],brust:['becken',[0,.42,0],[0,.60,0],.09],hals:['brust',[0,.68,.005],[0,.76,.012],.05],kopf:['hals',[0,.80,.02],[0,.87,.04],.07]};
+for(const [n,s] of[['l',1],['r',-1]]){const m=p=>[p[0]*s,p[1],p[2]];K['ao_'+n]=['brust',m(A[0]),m(A[1]),.035,s];K['au_'+n]=['ao_'+n,m(A[1]),m(A[2]),.03,s];K['ah_'+n]=['au_'+n,m(A[2]),[.69*s,.58,0],.02,s];K['bo_'+n]=['becken',m(B[0]),m(B[1]),.04,s];K['bu_'+n]=['bo_'+n,m(B[1]),m(B[2]),.03,s];K['bf_'+n]=['bu_'+n,m(B[2]),[.485*s,-.055,.06],.02,s]}
+const HE=F('#a89678'),DU=F('#5d4e3d'),AL=F('#76853f'),GE=F('#e0cfa6'),MA=F('#38281c'),OR=F('#d08a3a');
+function ffarbe(x,y,z,nx,ny,nz){const a=Math.abs(x);let c=misch(DU,HE,clamp(.55+.75*rausch(x*8+3,y*8,z*8)+.3*rausch(x*25,y*9,z*25)));c=misch(c,AL,ss(.15,.6,rausch(x*4+7,y*4,z*4)+.35*ss(.02,-.08,z))*.60);
+  if(z<-.06&&y>.46&&y<.66&&a<.06){c=misch(c,OR,ss(.062,.045,Math.hypot(x*1.1,(y-.56)*.7)));if(a<.010)c=MA}
+  if(z>.055&&y>.755&&y<.93){const g=ss(.080,.066,Math.hypot(x,(y-.842)*1.02));let q=GE;const st=ss(.0135,.0085,Math.abs(y-(.857-Math.max(0,a-.036)*.62)))*ss(.026,.034,a)*ss(.092,.08,a);q=misch(q,MA,st);q=misch(q,F('#8a6a48'),ss(.803,.785,y)*.5);if(Math.hypot(x,(y-.822)*1.2)<.034&&z>.12)q=misch(q,F('#5c4230'),.75);c=misch(c,q,Math.max(g,st))}
+  return c}
+const gesicht=(x,y,z)=>z>.055&&Math.hypot(x,(y-.842)*1.02)<.074;
+export class Faultier extends Tier{
+  constructor({n=62000}={}){super({name:'faultier'+n,f:ff,box:[[-.72,-.09,-.19],[.72,.97,.19]],s:.0095,knochen:K,bl:.06,farbe:ffarbe,fell:[{n,dichte:(x,y,z)=>gesicht(x,y,z)?0:y>.76?1.6:1,breit:.0052,steh:.30,wirr:.34,krumm:.35,wurzel:.42,spitze:1.2,l:(x,y,z)=>{const a=Math.abs(x);if(gesicht(x,y,z))return 0;if(y>.75&&a<.13)return z>.04?.022+.02*ss(.05,.0,z):.045;if(a>.60||(a>.41&&y<.08))return .024;return .078},kamm:(x,y,z,nx,ny,nz)=>{const a=Math.abs(x),s=Math.sign(x);if(y>.75&&a<.13)return z>.045?[x*6,(y-.85)*5+.1,-1]:[x*1.5,-1,-.4];if(a>.17&&y>.45)return[-s*.55,-.7,-.45];if(a>.16)return[-s*.3,-.6,-.6];return[x*1.2,-1,-.25]}},
+      {n:9000,dichte:(x,y,z)=>gesicht(x,y,z)?1:.0,breit:.0021,steh:.16,wirr:.3,krumm:.2,wurzel:.75,l:(x,y,z)=>!gesicht(x,y,z)||Math.hypot(Math.abs(x)-.041,y-.856)<.0165||Math.hypot(x,(y-.829)*1.3)<.019?0:.0125,kamm:(x,y,z)=>[x*3,(y-.835)*3,-.4]}]});
+    const no=this.dran('kopf',new T.Mesh(merk('fnase',()=>netz((x,y,z)=>{const a=Math.abs(x);let d=ellipsoid(x,y,z,[0,.830,.149],[.0225,.0145,.0125]);d=smax(d,-ellipsoid(a,y,z,[.0095,.827,.162],[.0045,.0038,.007]),.002);return d+.0004*rausch(x*300,y*300,z*300)},[[-.03,.81,.13],[.03,.85,.17]],.0016)),merk('fnm',()=>new T.MeshPhysicalMaterial({color:'#2a1a14',roughness:.4,clearcoat:.4}))));no.position.set(...K.kopf[1].map(v=>-v));
+    this.augen=[1,-1].map(s=>{const g=auge(.0138,{farbe:'#4a2410',pupille:'gross'});this.dran('kopf',g,[.0405*s,.856,.1335]);g.rotation.set(0,.30*s,0);const l=new T.Mesh(new T.SphereGeometry(.0155,24,12,0,6.2832,0,Math.PI/2),new T.MeshStandardMaterial({color:'#4a3524',roughness:.8,side:T.DoubleSide}));g.add(l);g.lid=l;return g});this.lid(.8);
+    // Lächeln als dunkle Linie auf der Haut
+    const mg=merk('fmund',()=>{const P=[];for(let i=0;i<=16;i++){const x=(i/8-1)*.054,y=.8035+x*x*7.5;let z=.2;for(let j=0;j<60;j++){const d=ff(x,y,z);if(d<.0003)break;z-=d*.7}P.push(V(x,y,z+.0005))}return new T.TubeGeometry(new T.CatmullRomCurve3(P),40,.0021,6)});const mu=this.dran('kopf',new T.Mesh(mg,new T.MeshStandardMaterial({color:'#2e1a12',roughness:.8})));mu.position.set(...K.kopf[1].map(v=>-v));
+    const km=merk('fkr',()=>new T.MeshPhysicalMaterial({color:'#e3cf9e',roughness:.35,clearcoat:.45}));this.kra={};
+    for(const [q,s] of[['l',1],['r',-1]])for(const [h,p,l] of[['ah',[.675*s,.578,.006],.135],['bf',[.475*s,-.048,.066],.105]]){const G=new T.Group();this.dran(h+'_'+q,G,p);const dir=h==='ah'?V(s,0,0):V(.62*s,-.5,.12).normalize();const zz=V(0,0,1),x=new T.Matrix4().makeBasis(dir.clone().cross(zz).normalize(),zz.clone().negate(),dir);G.quaternion.setFromRotationMatrix(x);for(let i=0;i<3;i++){const k=kralle(l,.0125,km,.55);k.position.x=(i-1)*.021;k.rotation.y=(i-1)*.06;k.castShadow=true;G.add(k)}this.kra[h+'_'+q]=G}}
+  lid(o){for(const a of this.augen)a.lid.rotation.x=lerp(1.4,-.6,o);return this}
+  blinzeln(t,d=3.1){const p=(t+.5)%d;return p<.36?Math.abs(p-.18)/.18*.8:.8}
+  // Glied setzen: wer 'a' Arm / 'b' Bein; finger = Richtung der Krallen, innen = wohin sie sich krümmen (Welt)
+  glied(w,n,ziel,{pol,finger,innen}={}){const s=n==='l'?1:-1,a=w==='a',q=this.getWorldQuaternion(new T.Quaternion());pol=pol?V(...pol):V(s,a?-.5:.7,.2).applyQuaternion(q);this.ik(w+'o_'+n,w+'u_'+n,ziel,pol,a?[0,-1,0]:[.5*s,.85,0]);
+    if(finger){const f=V(...finger).normalize(),i=V(...innen),rf=a?V(s,0,0):V(.62*s,-.5,.12).normalize(),ri=V(0,0,1);const M=(u,v)=>{v=v.clone().addScaledVector(u,-v.dot(u)).normalize();return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(u,v,u.clone().cross(v)))};this.welt(a?'ah_'+n:'bf_'+n,M(f,i).multiply(M(rf,ri).invert()))}return this}
+  // flach am Boden kriechen: Gruppe ist um x=+90° gedreht (Bauch unten), Höhe h; ph Phase
+  kriechen(ph,h=.17){const k=this.k;k.hals.rotation.x=-.55;k.kopf.rotation.x=-.75;k.brust.rotation.z=.12*Math.sin(ph*6.283);this.updateMatrixWorld(true);const q=this.getWorldQuaternion(new T.Quaternion()),off={al:0,ar:.5,br:.1,bl:.6};for(const w of['a','b'])for(const [n,s] of[['l',1],['r',-1]]){const p=((ph+off[w+n])%1+1)%1,st=.65;let d,ab=0;if(p<st)d=lerp(.5,-.5,p/st);else{const u=(p-st)/(1-st);d=-.5+u*u*(3-2*u);ab=Math.sin(u*Math.PI)*.10}const a=w==='a';const z=this.p(s*(a?.24:.30),(a?.86:.10)+d*.26,h-.045-ab);this.glied(w,n,z,{pol:V(s*1,a?-.2:.3,-.55).applyQuaternion(q).toArray(),finger:V(s*(a?.15:.5),a?1:-.6,.10).applyQuaternion(q).toArray(),innen:V(0,0,1).applyQuaternion(q).toArray()})}return this}
+  // An senkrechtem Stamm (Mitte bei lokal z=c, Radius r) klettern; ph = Phase, Greifpunkte wandern relativ zum Körper um den Hub
+  klammern(c,r,ph=0,{hub=.20,ho=[.80,.10]}={}){this.updateMatrixWorld(true);const off={al:0,br:.25,ar:.5,bl:.75};
+    for(const w of['a','b'])for(const [n,s] of[['l',1],['r',-1]]){const p=((ph+off[w+n])%1+1)%1,st=.75;let dy,ab=0;if(p<st)dy=lerp(-.5,.5,p/st);else{const u=(p-st)/(1-st);dy=.5-u*u*(3-2*u);ab=Math.sin(u*Math.PI)}
+      const y=(w==='a'?ho[0]:ho[1])+dy*hub,ra=r+.026+ab*.07,wi=w==='a'?1.95:1.5;const z=this.p(s*Math.sin(wi)*ra,y,c-Math.cos(wi)*ra);const e=new T.Quaternion();this.getWorldQuaternion(e);const wf=wi+.42,fi=V(s*Math.cos(wf),.14*(w==='a'?1:-1),Math.sin(wf)).applyQuaternion(e),inn=V(-s*Math.sin(wi),0,Math.cos(wi)).applyQuaternion(e);
+      this.glied(w,n,z,{pol:V(s*.9,w==='a'?-.45:.55,-.35).applyQuaternion(e).toArray(),finger:fi.toArray(),innen:inn.toArray()})}return this}
+}
+// ---- Jaguar, Rumpflänge ~1, schaut nach +z
+const jV=[[.075,.38,.22],[.09,.225,.17],[.085,.07,.235]],jH=[[.075,.38,-.30],[.10,.235,-.19],[.09,.135,-.365]];
+const JS=[[0,.455,-.42],[0,.34,-.56],[.02,.20,-.66],[.05,.12,-.80],[.06,.14,-.94]];
+const jf=(x,y,z)=>{const a=Math.abs(x);let d=ellipsoid(x,y,z,[0,.40,.17],[.112,.15,.20]);d=smin(d,ellipsoid(x,y,z,[0,.40,-.08],[.098,.120,.24]),.1);d=smin(d,ellipsoid(x,y,z,[0,.41,-.30],[.102,.128,.15]),.08);d=smin(d,kapsel(x,y,z,[0,.44,.30],[0,.52,.46],.098,.078),.08);
+  d=smin(d,ellipsoid(x,y,z,[0,.555,.525],[.088,.080,.098]),.04);d=smin(d,ellipsoid(a,y,z,[.046,.525,.560],[.042,.040,.052]),.03);d=smin(d,ellipsoid(a,y,z,[.022,.528,.628],[.032,.030,.036]),.022);d=smin(d,kapsel(x,y,z,[0,.575,.55],[0,.553,.640],.032,.024),.02);d=smin(d,ellipsoid(x,y,z,[0,.496,.602],[.034,.020,.042]),.018);
+  d=smax(d,-ellipsoid(a,y,z,[.045,.578,.609],[.017,.013,.014]),.012);d+=.005*Math.exp(-(((y-.511-a*.10)/.004)**2))*(z>.58&&a<.05?1:0);
+  let e=ellipsoid(a,y,z,[.066,.632,.50],[.030,.034,.017]);e=smax(e,-ellipsoid(a,y,z,[.067,.634,.518],[.020,.024,.013]),.006);d=smin(d,e,.018);
+  d=smin(d,smin(kapsel(a,y,z,jV[0],jV[1],.068,.048),kapsel(a,y,z,jV[1],jV[2],.046,.036),.03),.05);d=smin(d,ellipsoid(a,y,z,[.086,.034,.262],[.046,.034,.060]),.025);
+  d=smin(d,smin(kapsel(a,y,z,jH[0],jH[1],.082,.056),kapsel(a,y,z,jH[1],jH[2],.050,.032),.03),.05);d=smin(d,kapsel(a,y,z,jH[2],[.09,.05,-.325],.032,.034),.02);d=smin(d,ellipsoid(a,y,z,[.09,.031,-.295],[.043,.031,.058]),.025);
+  for(let i=0;i<4;i++)d=smin(d,kapsel(x,y,z,JS[i],JS[i+1],[.034,.030,.026,.024][i],[.030,.026,.024,.022][i]),.015);return smax(d,.002-y,.008)};
+const JK={rumpf:[null,[0,.41,-.05],[0,.41,.05],.09],becken:['rumpf',[0,.41,-.18],[0,.41,-.32],.09],brust:['rumpf',[0,.41,.10],[0,.42,.24],.09],hals:['brust',[0,.46,.31],[0,.51,.43],.06],kopf:['hals',[0,.54,.47],[0,.55,.58],.06]};
+JS.slice(0,4).forEach((p,i)=>JK['s'+i]=[i?'s'+(i-1):'becken',p,JS[i+1],.02]);
+for(const [n,s] of[['l',1],['r',-1]]){const m=p=>[p[0]*s,p[1],p[2]];JK['vo_'+n]=['brust',m(jV[0]),m(jV[1]),.04,s];JK['vu_'+n]=['vo_'+n,m(jV[1]),m(jV[2]),.03,s];JK['vf_'+n]=['vu_'+n,m(jV[2]),[.086*s,.035,.29],.03,s];JK['ho_'+n]=['becken',m(jH[0]),m(jH[1]),.05,s];JK['hu_'+n]=['ho_'+n,m(jH[1]),m(jH[2]),.03,s];JK['hf_'+n]=['hu_'+n,m(jH[2]),[.09*s,.035,-.29],.03,s]}
+const JG=F('#cc9444'),JW=F('#f3e6cc'),JB=F('#17110c'),JD=F('#b0702a');
+function jfarbe(x,y,z,nx,ny){const a=Math.abs(x);let c=misch(JG,JW,Math.max(ss(-.2,-.8,ny)*ss(.45,.2,y),ss(.548,.525,y)*ss(.55,.6,z)*.9));if(z>.585&&a>.02&&a<.07&&y>.592)c=misch(c,JW,.7);
+  const kopf=z>.42,bein=y<.24||z<-.42;const g=kopf?.030:bein?.042:.076;let b=9,h0=0;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){const X=Math.floor(x/g)+i,Y=Math.floor(y/g+.5*(Math.floor(z/g)&1))+j,Z=Math.floor(z/g)+k,h=X*17+Y*131+Z*57,px=(X+.25+.5*zufall(h,1))*g,py=(Y+.25+.5*zufall(h,2)-.5*(Math.floor(z/g)&1))*g,pz=(Z+.25+.5*zufall(h,3))*g,q=Math.hypot(x-px,y-py,z-pz);if(q<b){b=q;h0=h}}
+  const w=b+g*.10*rausch(x*60,y*60,z*60);if(kopf||bein){if(!(z>.60&&y<.56))c=misch(c,JB,ss(g*.36,g*.24,w))}else{c=misch(c,JD,ss(g*.40,g*.3,w)*.7);const ring=ss(g*.22,g*.29,w)*ss(g*.50,g*.42,w)*(rausch(x*34+h0,y*34,z*34)>-.42?1:0);c=misch(c,JB,ring)}
+  if(z>.40&&y>.625&&a>.04&&z<.505)c=misch(c,JB,.85);return c}
+export class Jaguar extends Tier{
+  constructor({n=46000}={}){super({name:'jaguar',f:jf,box:[[-.17,-.005,-.98],[.17,.68,.69]],s:.0088,knochen:JK,bl:.06,farbe:jfarbe,fell:{n,dichte:(x,y,z)=>z>.44?3:1,breit:.0032,steh:.18,wirr:.16,krumm:.2,wurzel:.75,spitze:1.05,l:(x,y,z)=>{const a=Math.abs(x);if(y<.012||Math.hypot(a-.045,y-.578,z-.612)<.019||(z>.648&&y>.53&&a<.022))return 0;return z>.55?.008:z>.42?.013:.018},kamm:(x,y,z)=>z>.44?[x*2,(y-.55),-1]:y<.25?[0,-1,-.1]:[x*.4,-.35,-1]}});
+    const no=this.dran('kopf',new T.Mesh(merk('jnase',()=>netz((x,y,z)=>{const a=Math.abs(x);let d=ellipsoid(x,y,z,[0,.553,.660],[.021,.013,.014]);d=smin(d,kapsel(x,y,z,[0,.545,.665],[0,.530,.662],.004),.008);return smax(d,-ellipsoid(a,y,z,[.011,.548,.672],[.005,.004,.007]),.002)},[[-.03,.52,.64],[.03,.57,.68]],.0018)),merk('jnm',()=>new T.MeshPhysicalMaterial({color:'#8a4a44',roughness:.4,clearcoat:.4}))));no.position.set(...JK.kopf[1].map(v=>-v));
+    this.augen=[1,-1].map(s=>{const g=auge(.0142,{farbe:'#d9a520',pupille:'rund'});this.dran('kopf',g,[.0445*s,.578,.6025]);g.rotation.set(0,.38*s,0);const l=new T.Mesh(new T.SphereGeometry(.0158,24,12,0,6.2832,0,Math.PI/2),new T.MeshStandardMaterial({color:'#1c120c',roughness:.8,side:T.DoubleSide}));g.add(l);l.rotation.x=-.28;l.rotation.z=.18*s;g.lid=l;return g});
+    const sm=merk('jsh',()=>new T.MeshStandardMaterial({color:'#fbf6ea',roughness:.5}));for(const s of[1,-1])for(let i=0;i<7;i++){const y=.528+(i%3)*.007,z=.645-(i%4)*.008,c=new T.CatmullRomCurve3([V(.036*s,y,z),V((.09+.01*i)*s,y+.012-(i%3)*.012,z+.004),V((.135+.008*i)*s,y-.004-(i%3)*.02,z-.022)]);const w=this.dran('kopf',new T.Mesh(new T.TubeGeometry(c,8,.0007,5),sm));w.position.set(...JK.kopf[1].map(v=>-v));w.traverse(o=>o.castShadow=false)}}
+  gang(ph=null,{schritt=.30,hub=.06,tief=0}={}){const q=this.getWorldQuaternion(new T.Quaternion()),off={hl:0,vl:.25,hr:.5,vr:.75};this.k.rumpf.position.y=.41-tief;this.updateMatrixWorld(true);for(const e of['h','v'])for(const [n,s] of[['l',1],['r',-1]]){const R=e==='v'?jV[2]:jH[2];let dz=0,dy=0;if(ph!==null){const p=((ph+off[e+n])%1+1)%1,st=.66;if(p<st)dz=schritt*(.5-p/st);else{const u=(p-st)/(1-st);dz=schritt*(-.5+u*u*(3-2*u));dy=hub*Math.sin(u*Math.PI)}}
+      this.ik(e+'o_'+n,e+'u_'+n,this.p(R[0]*s,R[1]+dy,R[2]+dz),V(.12*s,.15,e==='v'?-1:1).applyQuaternion(q),[0,.1,e==='v'?-1:1]);this.welt(e+'f_'+n,q.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(dy*6,0,0))))}return this}
+  // Schleichen: 1 Zyklus = .30/.66 m (in Modellmaß)
+  schleichen(ph,{tief=.07}={}){const w=ph*2*Math.PI,k=this.k;k.brust.rotation.y=-.06*Math.sin(w);k.becken.rotation.y=.07*Math.sin(w);k.hals.rotation.x=.42;k.kopf.rotation.x=-.38+.02*Math.sin(w*2);for(let i=0;i<4;i++){k['s'+i].rotation.y=.16*Math.sin(w*.7-i*.8)}k.s0.rotation.x=.25;return this.gang(ph,{tief})}
+}
