@@ -38,6 +38,12 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - Gang mit Gewicht, Armschwung und festem Fuß, kein Rutschen. Keine Figur geht durch Wände, Möbel oder andere Figuren; Abstand lassen.
 - Kinder immer vollständig bekleidet.
 
+## Natürliche Bewegung und Nägel (Nutzer, 24.12.)
+Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und Laufen, die rechte Hand bzw. der Arm ist oft komisch, die Charaktere haben auch keine Nägel.“
+- **Rechter Arm:** In der Grundfigur saß das rechte Schultergelenk 2 cm falsch und die rechte Seite war anders am Skelett befestigt. Behoben in `bau/mensch.py` (rechts ist jetzt das Spiegelbild von links). **Jede Figur für einen neuen Film neu bauen**, alte `.glb`-Dateien haben den Fehler noch.
+- **Fingernägel** kommen automatisch aus `bau/figur.py`; Nagellack über `farben: nagel, nagelrand`. In jeder Nahaufnahme einer Hand ansehen.
+- **Gang** (`web/gang.js`), **Mund** (`web/lippen.js`), **Arme** (`web/bewegung.js`): keine eigenen Nachbauten im Filmskript. Vor dem Rendern mit `SEITE=spieltest node film/blatt.js …` als Bildfolge ansehen: linker und rechter Arm, voller Doppelschritt, ein gesprochener Satz in Nahaufnahme.
+
 ## Bild
 - Kein Loch in der Haarkappe, kein Flackern deckungsgleicher Flächen, kein heller Fleck auf der Stirn, kein Schatten im Gesicht, der wie ein Bart aussieht.
 - Nichts Störendes vor den Augen. Niemand taucht plötzlich auf, ohne dass es gewollt ist.
@@ -69,6 +75,7 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - **Stimmen mit eigener Spracherkennung prüfen** (faster-whisper, liegt bereit). Die ElevenLabs-Transkription direkt am Sprach-Knoten hört nicht zu, sie gibt nur den eingegebenen Text zurück. Bei langen Aufnahmen fehlen manchmal die Wort-Zeiten: dann auch aus faster-whisper nehmen.
 - **Nur die besten, natürlichsten deutschen Stimmen, keine komischen (Nutzer, 24.12.).** Auswahl mit `creative_list_voices`: `languages: ["de"]`, `voice_category: professional`, `sort: usage_character_count_1y`, daraus Stimmen, die nach normalen Menschen klingen (Gespräch, Erzählung) und zu Alter und Figur passen. Keine Figuren-, Trailer- oder Märchenstimmen (Seherin, schroffe Tante, Bär, Weihnachtsmann, raue Trailerstimme), kein Akzent. Modell `eleven_v4`, höchstens eine schlichte Regieangabe je Satz.
   Besetzung der fünf nächsten Kurzfilme, 24.12. (Hörprobe beim Nutzer, Urteil steht aus): Ben `aTTiK3YzK3dXETpuDE2h` (junger Mann), Julius `n6JEKnKG5a8I78SoBRry` (junger Mann), Christian Plasa Conversational `z1EhmmPwF0ENGYE8dBE6` (Mann), Otto `FTNCalFNG5bRnkkaP5Ug` (Mann, ruhig), Alexander `kkJxCnlRCckmfFvzDW5Q` (Mann, älter), Ava `AnvlJBAqSLDzEevYr9Ap` (junge Frau), Ela v.2 `NE7AIW5DoJ7lUosXV2KR` (junge Frau), Nadine `XFigb6fqZPxl2Q2dFOXN` (junge Frau), Lea `7eVMgwCnXydb3CikjV7a` (Frau, klar), Leonie `uvysWDLbKpA4XvpD3GI6` (Frau, sachlich), Sabrina `cqPdIo76zSHFDcSZpFov` (Frau, mittleres Alter), Louisa v2 `1iF3vHdwHKuVKSPDK23Z` (Frau, gefühlvoll), Lisa `p2Wol3C7j3rHbfOrbL18` (alte Frau).
+  Mama-Film, 24.12.: Manuel `JH302OKVzGGJc47f08ex` (Erzähler), Katja `19XBIXVDTRBpMrO8uObd` (Kind), dazu Sabrina, Leonie, Christian Plasa, Julius, Ben, Alexander.
 - **Kein Film geht ohne ElevenLabs-Stimmen online.** Reicht das Guthaben nicht: Film mit Platzhalter-Stimme (kostenlos, edge-tts) fertig bauen, deutlich als „noch nicht hochladen“ melden und warten, bis der Nutzer nachgefüllt hat. Dann echte Stimmen einsetzen und Mund und Untertitel neu anpassen.
 
 ## Anfang, Ende und Veröffentlichung (24.12.)
