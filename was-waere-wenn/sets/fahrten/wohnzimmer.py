@@ -168,4 +168,4 @@ if ANSICHT == 'a' and any(_w.startswith('e2') for _w in sys.argv[sys.argv.index(
     def Z(id, *S, **k):
         fahrt('wohnzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if _FIN2 else 0, 'samples': 6 if _FIN2 else 3, **k})
     Z('e2w1', ((.35, -1.35, 1.2), (-1.35, 1.6, .68), 29), ((-.05, -1.45, 1.15), (-1.35, 1.6, .68), 29))   # Sofa
-    Z('e2w2', ((-.55, .1, .95), (-1.5, 1.7, .66), 34))
+    Z('e2w2', ((-.45, -.75, 1.12), (-1.35, 1.6, .86), 33))
