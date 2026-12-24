@@ -1,6 +1,6 @@
 // Kapitel 21 - Diesmal rennen alle hin. Elf Seile, dann das zwoelfte.
 module.exports = (S, L) => {
-  const { O, Z, vor } = require('./_sa')(L), { kf, P, shape, line, rr, ell } = L, C = 'obernicken_c', f = n => ({ fahrt: 'obernicken_c_' + n });
+  const { O, Z, vor } = require('./_sa')(L), _g = require('./_e3e')(O, L), { kf, P, shape, line, rr, ell } = L, C = 'obernicken_c', f = n => ({ fahrt: 'obernicken_c_' + n });
   P.reg('hin_handtuch', c => { shape(c, rr(-96, 0, 192, 120, 14), '#ffffff', { shW: 18 }); line(c, [[-90, 90], [90, 90]], 12, '#6fc4de'); });
   const TUCH = (c, i) => { c.save(); c.translate(i.hip[0], i.hip[1] - 46); P.draw(c, 'hin_handtuch', {}, 0); c.restore(); };
   // Paar in der Luft um dz hoeher, Ballon darueber (losgerissen)
