@@ -30,7 +30,7 @@ def nf_stew():       # Stewardess: tadellos, Laecheln ein wenig zu breit
     f = Figur(dict(name='Stewardess', makro=dict(gender=0, age=.5, muscle=.42, weight=.32, height=.78), form={**GROSS, 'head/head-oval': .9, 'mouth/mouth-scale-horiz-incr': 1.5, 'lr:cheek/cheek-bones-incr': .9, 'chin/chin-height-incr': .3, 'mouth/mouth-lowerlip-volume-incr': .5}, strecken=dict(Neck=1.3), farben=dict(haut='#ecd9cc', lippe='#b3202c', wange='#dc9a90', ring='#1a1220', ringstark=1.3, nagel='#b3202c'), mimikstaerke=dict(grinsen=1.35)))
     f.striche_gesicht(ringe=0, wimpern=4, form='duenn', brauen=.040, braue='#2a1d1c').augen(weiss='#b9b2ac', rp=.10, ri=.33, iris='#3b4657').mund(zahn='#fbf8f0', gross=1.15)
     f.haar(dict(pony=34, seite=-10, hinten=-30, farbe='#2b1a18', breite=20, dicke=.08, wild=.1, stirn=38, scheitel=0)); dutt(f, '#2b1a18', .50, 14)
-    f.kleid('toigo_female_suit', ['#1f2f5c', '#f2ead8', '#1f2f5c'], 2, lift=.04).kleid('toigo_flats', ['#141220']); strumpf(f, '#8d7468', 'UpLeg')
+    f.kleid('toigo_female_suit', ['#1f2f5c', '#f2ead8', '#1f2f5c'], 2, lift=.04).kleid('toigo_flats', ['#141220']); strumpf(f, '#ddcbc2', 'UpLeg')
     hut(f, [(.80, .30), (.84, .52), (.78, .66), (0, .72)], ['#d8952a', '#1f2f5c', '#1f2f5c'], e=34, neig=-8, vor=-.06)
     return kragenring(f, '#d8952a', .34, 0, .44, .56)
 
