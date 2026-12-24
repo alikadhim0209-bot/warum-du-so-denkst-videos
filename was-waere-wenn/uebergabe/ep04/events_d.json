@@ -1,0 +1,989 @@
+{
+ "total": 1040.98,
+ "kapitel": [
+  "schere",
+  "birne",
+  "streit",
+  "fenster",
+  "kakao"
+ ],
+ "sfx": [
+  {
+   "name": "metal",
+   "t": 511.96,
+   "vol": 0.3,
+   "id": "schere#2"
+  },
+  {
+   "name": "squeak",
+   "t": 514.4,
+   "vol": 0.5,
+   "id": "schere#3"
+  },
+  {
+   "name": "bling",
+   "t": 514.7,
+   "vol": 0.7,
+   "id": "schere#3"
+  },
+  {
+   "name": "bling",
+   "t": 518.57,
+   "vol": 0.5,
+   "id": "schere#5"
+  },
+  {
+   "name": "bling",
+   "t": 518.85,
+   "vol": 0.45,
+   "id": "schere#5"
+  },
+  {
+   "name": "munch",
+   "t": 535.06,
+   "vol": 0.7,
+   "id": "schere#12"
+  },
+  {
+   "name": "tick",
+   "t": 538.5,
+   "vol": 0.3,
+   "id": "birne#1"
+  },
+  {
+   "name": "bark",
+   "t": 537.4,
+   "vol": 0.1,
+   "id": "birne#1"
+  },
+  {
+   "name": "tick",
+   "t": 540.93,
+   "vol": 0.3,
+   "id": "birne#3"
+  },
+  {
+   "name": "spark",
+   "t": 540.91,
+   "vol": 0.16,
+   "id": "birne#3"
+  },
+  {
+   "name": "tick",
+   "t": 547.97,
+   "vol": 0.3,
+   "id": "birne#6"
+  },
+  {
+   "name": "rumble",
+   "t": 545.87,
+   "vol": 0.3,
+   "id": "birne#6"
+  },
+  {
+   "name": "rumble",
+   "t": 546.27,
+   "vol": 0.3,
+   "id": "birne#6"
+  },
+  {
+   "name": "tick",
+   "t": 558.99,
+   "vol": 0.3,
+   "id": "birne#11"
+  },
+  {
+   "name": "ding",
+   "t": 557.69,
+   "vol": 0.18,
+   "id": "birne#11"
+  },
+  {
+   "name": "ding",
+   "t": 560.06,
+   "vol": 0.2,
+   "id": "birne#12"
+  },
+  {
+   "name": "squeak",
+   "t": 562.66,
+   "vol": 0.1,
+   "id": "birne#13"
+  },
+  {
+   "name": "tick",
+   "t": 565.62,
+   "vol": 0.3,
+   "id": "birne#14"
+  },
+  {
+   "name": "bling",
+   "t": 564.88,
+   "vol": 0.6,
+   "id": "birne#14"
+  },
+  {
+   "name": "tick",
+   "t": 568.64,
+   "vol": 0.3,
+   "id": "birne#15"
+  },
+  {
+   "name": "chirp",
+   "t": 569.04,
+   "vol": 0.3,
+   "id": "streit#1"
+  },
+  {
+   "name": "thud",
+   "t": 575.67,
+   "vol": 0.45,
+   "id": "streit#5"
+  },
+  {
+   "name": "squeak",
+   "t": 579.89,
+   "vol": 0.18,
+   "id": "streit#8"
+  },
+  {
+   "name": "swish",
+   "t": 580.75,
+   "vol": 0.4,
+   "id": "streit#9"
+  },
+  {
+   "name": "swish",
+   "t": 585.75,
+   "vol": 0.45,
+   "id": "streit#11"
+  },
+  {
+   "name": "plopp",
+   "t": 586.01,
+   "vol": 0.35,
+   "id": "streit#11"
+  },
+  {
+   "name": "thud",
+   "t": 603.37,
+   "vol": 0.35,
+   "id": "streit#19"
+  },
+  {
+   "name": "creak",
+   "t": 605.9,
+   "vol": 0.35,
+   "id": "streit#20"
+  },
+  {
+   "name": "creak",
+   "t": 607.38,
+   "vol": 0.4,
+   "id": "streit#21"
+  },
+  {
+   "name": "thud",
+   "t": 608.76,
+   "vol": 0.25,
+   "id": "streit#21"
+  },
+  {
+   "name": "click",
+   "t": 671.52,
+   "vol": 0.25,
+   "id": "fenster#8"
+  },
+  {
+   "name": "wind",
+   "t": 673.74,
+   "vol": 0.3,
+   "id": "fenster#10"
+  },
+  {
+   "name": "tap",
+   "t": 693.35,
+   "vol": 0.28,
+   "id": "fenster#18"
+  },
+  {
+   "name": "tap",
+   "t": 694,
+   "vol": 0.28,
+   "id": "fenster#18"
+  },
+  {
+   "name": "tap",
+   "t": 694.45,
+   "vol": 0.28,
+   "id": "fenster#18"
+  },
+  {
+   "name": "tap",
+   "t": 694.56,
+   "vol": 0.28,
+   "id": "fenster#19"
+  },
+  {
+   "name": "tap",
+   "t": 694.91,
+   "vol": 0.28,
+   "id": "fenster#19"
+  },
+  {
+   "name": "tap",
+   "t": 695.26,
+   "vol": 0.28,
+   "id": "fenster#19"
+  },
+  {
+   "name": "tap",
+   "t": 695.61,
+   "vol": 0.28,
+   "id": "fenster#19"
+  },
+  {
+   "name": "tap",
+   "t": 695.96,
+   "vol": 0.28,
+   "id": "fenster#19"
+  },
+  {
+   "name": "tap",
+   "t": 696.31,
+   "vol": 0.28,
+   "id": "fenster#19"
+  },
+  {
+   "name": "swish",
+   "t": 697.1,
+   "vol": 0.2,
+   "id": "fenster#20"
+  },
+  {
+   "name": "tap",
+   "t": 699.32,
+   "vol": 0.28,
+   "id": "fenster#21"
+  },
+  {
+   "name": "tap",
+   "t": 699.69,
+   "vol": 0.28,
+   "id": "fenster#21"
+  },
+  {
+   "name": "tap",
+   "t": 700.06,
+   "vol": 0.28,
+   "id": "fenster#21"
+  },
+  {
+   "name": "tap",
+   "t": 700.43,
+   "vol": 0.28,
+   "id": "fenster#21"
+  },
+  {
+   "name": "drip",
+   "t": 703.76,
+   "vol": 0.25,
+   "id": "fenster#23"
+  },
+  {
+   "name": "tock",
+   "t": 706.48,
+   "vol": 0.8,
+   "id": "fenster#24"
+  },
+  {
+   "name": "wind",
+   "t": 729.28,
+   "vol": 0.25,
+   "id": "kakao#5"
+  },
+  {
+   "name": "tick",
+   "t": 740.81,
+   "vol": 0.25,
+   "id": "kakao#10"
+  },
+  {
+   "name": "creak",
+   "t": 749.01,
+   "vol": 0.6,
+   "id": "kakao#13"
+  },
+  {
+   "name": "wind",
+   "t": 768.57,
+   "vol": 0.3,
+   "id": "kakao#22"
+  }
+ ],
+ "mood": [
+  [
+   509.67,
+   "schleich",
+   "schere#1"
+  ],
+  [
+   527.13,
+   "neugierig",
+   "schere#9"
+  ],
+  [
+   536.2,
+   "ruhig",
+   "birne#1"
+  ],
+  [
+   568.74,
+   "kapelle",
+   "streit#1"
+  ],
+  [
+   584.29,
+   "keine",
+   "streit#11"
+  ],
+  [
+   592.25,
+   "traurig",
+   "streit#14"
+  ],
+  [
+   652.63,
+   "keine",
+   "fenster#1"
+  ],
+  [
+   667.25,
+   "ruhig",
+   "fenster#8"
+  ],
+  [
+   679.56,
+   "traurig",
+   "fenster#13"
+  ],
+  [
+   683.87,
+   "pause",
+   "fenster#15"
+  ],
+  [
+   705.93,
+   "keine",
+   "fenster#24"
+  ],
+  [
+   719.91,
+   "traurig",
+   "kakao#1"
+  ]
+ ],
+ "freeze": [],
+ "shots": [
+  [
+   "schere#1",
+   509.67,
+   1.87,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#2",
+   511.54,
+   1.56,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#3",
+   513.1,
+   1.8,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#4",
+   514.9,
+   1.31,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#5",
+   516.21,
+   3.17,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#6",
+   519.38,
+   2.21,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#7",
+   521.59,
+   1.88,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#8",
+   523.47,
+   3.66,
+   "e4d_bad_a"
+  ],
+  [
+   "schere#9",
+   527.13,
+   3.48,
+   "strasse_a"
+  ],
+  [
+   "schere#10",
+   530.61,
+   1.58,
+   "strasse_a"
+  ],
+  [
+   "schere#11",
+   532.19,
+   1.72,
+   "strasse_a"
+  ],
+  [
+   "schere#12",
+   533.91,
+   2.29,
+   "strasse_a"
+  ],
+  [
+   "birne#1",
+   536.2,
+   2.61,
+   "petersen_b"
+  ],
+  [
+   "birne#2",
+   538.81,
+   1.32,
+   "petersen_b"
+  ],
+  [
+   "birne#3",
+   540.13,
+   1.99,
+   "petersen_b"
+  ],
+  [
+   "birne#4",
+   542.12,
+   1.75,
+   "petersen_b"
+  ],
+  [
+   "birne#5",
+   543.87,
+   1.9,
+   "petersen_b"
+  ],
+  [
+   "birne#6",
+   545.77,
+   2.51,
+   "petersen_b"
+  ],
+  [
+   "birne#7",
+   548.28,
+   1.4,
+   "petersen_b"
+  ],
+  [
+   "birne#8",
+   549.68,
+   1.42,
+   "petersen_a"
+  ],
+  [
+   "birne#9",
+   551.1,
+   2.18,
+   "petersen_a"
+  ],
+  [
+   "birne#10",
+   553.28,
+   3.41,
+   "petersen_a"
+  ],
+  [
+   "birne#11",
+   556.69,
+   2.6,
+   "petersen_b"
+  ],
+  [
+   "birne#12",
+   559.29,
+   2.17,
+   "petersen_b"
+  ],
+  [
+   "birne#13",
+   561.46,
+   1.96,
+   "petersen_b"
+  ],
+  [
+   "birne#14",
+   563.42,
+   2.72,
+   "petersen_b"
+  ],
+  [
+   "birne#15",
+   566.14,
+   2.6,
+   "petersen_b"
+  ],
+  [
+   "streit#1",
+   568.74,
+   1.63,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#2",
+   570.37,
+   1.3,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#3",
+   571.67,
+   0.92,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#4",
+   572.59,
+   1.92,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#5",
+   574.51,
+   1.69,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#6",
+   576.2,
+   0.91,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#7",
+   577.11,
+   1.08,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#8",
+   578.19,
+   2.36,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#9",
+   580.55,
+   1.36,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#10",
+   581.91,
+   2.38,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#11",
+   584.29,
+   3.18,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#12",
+   587.47,
+   1.53,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#13",
+   589,
+   3.25,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#14",
+   592.25,
+   1.51,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#15",
+   593.76,
+   2.08,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#16",
+   595.84,
+   1.66,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#17",
+   597.5,
+   3.64,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#18",
+   601.14,
+   1.49,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#19",
+   602.63,
+   1.41,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#20",
+   604.04,
+   3.06,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#21",
+   607.1,
+   2.71,
+   "e4d_fest_a"
+  ],
+  [
+   "streit#22",
+   609.81,
+   2.37,
+   "e4d_fest_a"
+  ],
+  [
+   "fenster#1",
+   652.63,
+   0.67,
+   "strasse_a"
+  ],
+  [
+   "fenster#2",
+   653.3,
+   1.94,
+   "kinderzimmer_a"
+  ],
+  [
+   "fenster#3",
+   655.24,
+   2.07,
+   "hauswinter_b"
+  ],
+  [
+   "fenster#4",
+   657.31,
+   2.46,
+   "bushalt_b"
+  ],
+  [
+   "fenster#5",
+   659.77,
+   1.04,
+   "strasse_a"
+  ],
+  [
+   "fenster#6",
+   660.81,
+   3.9,
+   "strasse_a"
+  ],
+  [
+   "fenster#7",
+   664.71,
+   2.54,
+   "strasse_a"
+  ],
+  [
+   "fenster#8",
+   667.25,
+   4.71,
+   "strasse_a"
+  ],
+  [
+   "fenster#9",
+   671.96,
+   1.78,
+   "strasse_a"
+  ],
+  [
+   "fenster#10",
+   673.74,
+   2.26,
+   "strasse_a"
+  ],
+  [
+   "fenster#11",
+   676,
+   1.72,
+   "strasse_a"
+  ],
+  [
+   "fenster#12",
+   677.72,
+   1.84,
+   "strasse_a"
+  ],
+  [
+   "fenster#13",
+   679.56,
+   2.39,
+   "strasse_a"
+  ],
+  [
+   "fenster#14",
+   681.95,
+   1.92,
+   "petersen_b"
+  ],
+  [
+   "fenster#15",
+   683.87,
+   1.88,
+   "strasse_a"
+  ],
+  [
+   "fenster#16",
+   685.75,
+   3.72,
+   "strasse_a"
+  ],
+  [
+   "fenster#17",
+   689.47,
+   3.58,
+   "strasse_a"
+  ],
+  [
+   "fenster#18",
+   693.05,
+   1.36,
+   "strasse_a"
+  ],
+  [
+   "fenster#19",
+   694.41,
+   1.94,
+   "strasse_a"
+  ],
+  [
+   "fenster#20",
+   696.35,
+   1.73,
+   "strasse_a"
+  ],
+  [
+   "fenster#21",
+   698.08,
+   2.26,
+   "petersen_b"
+  ],
+  [
+   "fenster#22",
+   700.34,
+   2.52,
+   "petersen_b"
+  ],
+  [
+   "fenster#23",
+   702.86,
+   3.07,
+   "petersen_b"
+  ],
+  [
+   "fenster#24",
+   705.93,
+   2.74,
+   "petersen_b"
+  ],
+  [
+   "fenster#25",
+   708.67,
+   1.74,
+   "petersen_b"
+  ],
+  [
+   "fenster#26",
+   710.41,
+   2.88,
+   "petersen_b"
+  ],
+  [
+   "fenster#27",
+   713.29,
+   2.76,
+   "petersen_b"
+  ],
+  [
+   "fenster#28",
+   716.05,
+   1.15,
+   "petersen_b"
+  ],
+  [
+   "fenster#29",
+   717.2,
+   2.71,
+   "petersen_b"
+  ],
+  [
+   "kakao#1",
+   719.91,
+   3.18,
+   "petersen_a"
+  ],
+  [
+   "kakao#2",
+   723.09,
+   1.82,
+   "petersen_a"
+  ],
+  [
+   "kakao#3",
+   724.91,
+   1.83,
+   "petersen_a"
+  ],
+  [
+   "kakao#4",
+   726.74,
+   2.54,
+   "petersen_a"
+  ],
+  [
+   "kakao#5",
+   729.28,
+   1.74,
+   "petersen_a"
+  ],
+  [
+   "kakao#6",
+   731.02,
+   3.45,
+   "petersen_a"
+  ],
+  [
+   "kakao#7",
+   734.47,
+   1.95,
+   "petersen_a"
+  ],
+  [
+   "kakao#8",
+   736.42,
+   2.91,
+   "petersen_a"
+  ],
+  [
+   "kakao#9",
+   739.33,
+   1.08,
+   "petersen_a"
+  ],
+  [
+   "kakao#10",
+   740.41,
+   1.06,
+   "petersen_a"
+  ],
+  [
+   "kakao#11",
+   741.47,
+   2.54,
+   "petersen_a"
+  ],
+  [
+   "kakao#12",
+   744.01,
+   3.82,
+   "petersen_a"
+  ],
+  [
+   "kakao#13",
+   747.83,
+   3.64,
+   "petersen_a"
+  ],
+  [
+   "kakao#14",
+   751.47,
+   2.17,
+   "petersen_a"
+  ],
+  [
+   "kakao#15",
+   753.64,
+   4,
+   "petersen_a"
+  ],
+  [
+   "kakao#16",
+   757.64,
+   1.98,
+   "petersen_a"
+  ],
+  [
+   "kakao#17",
+   759.62,
+   2.65,
+   "petersen_a"
+  ],
+  [
+   "kakao#18",
+   762.27,
+   1.51,
+   "petersen_a"
+  ],
+  [
+   "kakao#19",
+   763.78,
+   1.38,
+   "petersen_a"
+  ],
+  [
+   "kakao#20",
+   765.16,
+   2.44,
+   "petersen_a"
+  ],
+  [
+   "kakao#21",
+   767.6,
+   0.97,
+   "petersen_a"
+  ],
+  [
+   "kakao#22",
+   768.57,
+   2.2,
+   "petersen_a"
+  ]
+ ]
+}

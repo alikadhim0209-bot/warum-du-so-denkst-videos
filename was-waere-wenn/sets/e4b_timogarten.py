@@ -1,5 +1,5 @@
 """Timos Garten bei Nacht (Folge 4, Kapitel "wecken"). Reihenhausgarten nebenan, Timo ist gerade eingezogen.
-a = alles dunkel, nur Mond und Laternen. b = Terrassenlicht an (gleiche Geometrie, gleiche Fahrten).
+a = alles dunkel, nur Mond und Laternen. c = Tag (Epilog). b = Terrassenlicht an (gleiche Geometrie, gleiche Fahrten).
 Masse: Garten x -4.4..4.8, y -5.3..4.4. Hauswand links (x = -4.4, zeigt nach +x) mit Terrassentuer y .1..2.3 (offen: 1.2..2.3).
 Grill in der Mitte (0, .5), Rost auf .64 m. Hecke und niedriger Zaun hinten (y 4.4), dahinter Strasse und Herr Petersens Tuerlampe.
 Vorn (y -5.4) Zaun zum Haus der Familie, rechts (x 4.95) Hecke zum naechsten Nachbarn: rundum ausgestattet."""
@@ -29,7 +29,8 @@ def _geometrie():
     return r
 
 
-OHNE_TIEFE = ('halme',)
+TAG = False
+OHNE_TIEFE = ('halme', 'laub')
 bl._geometrie = _geometrie
 
 
@@ -701,6 +702,12 @@ def garten(an):
             point(q.x, q.y - .15, 1.9, 34, '#ffc07a', .5)
 
     # ---------- Himmel, Mond, Sterne, Licht ----------
+    if TAG:  # Tagansicht c (Teil E, Epilog): gleicher Garten, Vormittagssonne
+        sky([(0, '#fff0d8'), (.1, '#d8efff'), (.35, '#9fd4fb'), (1, '#5fa9ec')], 1.0)
+        l = bpy.data.lights.new('sun', 'SUN'); l.energy = 3.6; l.color = rgb('#ffe9c4')[:3]; l.angle = math.radians(2.2)
+        o = bpy.data.objects.new('sun', l); az, el = math.radians(140), math.radians(44)
+        o.rotation_euler = (-Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))).to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.collection.objects.link(o)
+        return
     sky([(0, '#7f9be8'), (.08, '#6583dc'), (.22, '#3f5cbc'), (.5, '#2a3f94'), (1, '#1e2f78')], .62 if an else .72)
     for az, el, r in ((-27.5, 13.2, 1.7),):
         a, e, D = math.radians(az), math.radians(el), 70
@@ -725,9 +732,10 @@ ANKERPUNKTE = {
     'mitte': (0, -.6, 0), 'vorne': (0, -2.0, 0), 'links': (-1.8, -1.2, 0), 'rechts': (2.0, -.6, 0), 'hinten': (.5, 2.3, 0), 'tor': (2.1, 3.7, 0), 'liegestuhl': (3.35, 1.0, 0),
     'tisch': (-1.05, .78, .62), 'lampe': (WX + .17, 2.72, 1.95), 'petersenlampe': (4.5, 15.08, 2.46), 'strasse': (0, 8.5, -.08)}
 
-for v in ('a', 'b'):
+for v in ('a', 'b', 'c'):
     if '--view' in sys.argv and sys.argv[sys.argv.index('--view') + 1] != v:
         continue
+    TAG = v == 'c'
     garten(v == 'b')
     camera((2.7, -4.9, 1.85), (-.75, 1.1, .95), 25)
     render('e4b_timogarten', v, ANKERPUNKTE, exposure=.3 if v == 'b' else .5)
