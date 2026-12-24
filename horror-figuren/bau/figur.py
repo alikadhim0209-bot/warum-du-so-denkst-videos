@@ -259,6 +259,10 @@ class Figur:
         s.V, s.J = V, J; s.ks = ks
         s.M = {k: sum(w*target(EXPR + e) for e, w in v.items())*ks*sp.get('mimikstaerke', {}).get(k, 1) for k, v in MIMIK.items()}
         s.M.update({k: v*ks for k, v in muskeln().items()})
+        # Unterlippe behaelt beim Oeffnen und Runden ihre Hoehe (sonst zieht sich das Lippenrot bis zum Kinn)
+        yl = V0[:, 1]; wl = np.clip((6.600 - yl)/.075, 0, 1)*np.clip((yl - 6.36)/.13, 0, 1)*np.clip(1.25 - (V0[:, 0]/.30)**2, 0, 1)*(V0[:, 2] > 1.2)
+        for k in ('spitz', 'stuelp', 'kiefer', 'offen', 'schrei'):
+            if k in s.M: s.M[k] = s.M[k] + wl[:, None]*np.array([0, max(0, s.M[k][494, 1] - s.M[k][496, 1]), 0])
         s.Nk = normalen(V, koerper()); s.Ng = s.glatte_normalen(); s.bones = None; s.teile = {}; s.weg = set(); s.st = Striche()
         s.W = np.hstack([W, np.zeros((len(W), 2))]); s.kn = names + ['Auge_L', 'Auge_R']
         for i, g_ in enumerate(('helper-l-eye', 'helper-r-eye')): J['Auge_LR'[:5] + 'LR'[i]] = [V[gruppe(g_)].mean(0)]*2
@@ -286,7 +290,7 @@ class Figur:
             C = mix(C, f['ring'], np.clip(1.25 - q, 0, 1)*f['ringstark'])
             if f['wange']: q = np.linalg.norm((V0 - np.array([.48*sx, 6.95, 1.25]))/np.array([.22, .2, .3]), axis=1); C = mix(C, f['wange'], np.clip(1.4-q, 0, 1)*.6)
         # Lippenrot genau auf den Lippen: oben Amorbogen, unten voller, spitz zu den Mundwinkeln; reicht innen bis zum Mundrand
-        q = np.clip(1 - (V0[:, 0]/.285)**2, 0, 1); o = 6.612 + .088*q**.75 - .014*np.exp(-(V0[:, 0]/.035)**2); u = 6.600 - .108*q**.62; k = np.where(V0[:, 1] > 6.606, o - V0[:, 1], V0[:, 1] - u)
+        q = np.clip(1 - (V0[:, 0]/.285)**2, 0, 1); o = 6.612 + .088*q**.75 - .014*np.exp(-(V0[:, 0]/.035)**2); u = 6.600 - .086*q**.80; k = np.where(V0[:, 1] > 6.606, o - V0[:, 1], V0[:, 1] - u)
         C = mix(C, f['lippe'], np.clip(k/.016 + .6, 0, 1)*(q > 0)*(V0[:, 2] > 1.3))
         # Mundhoehle: Punkte hinter der Gesichtsflaeche
         T = koerper(); kand = np.where((abs(V0[:, 0]) < .42) & (V0[:, 1] > 6.15) & (V0[:, 1] < 6.98) & (V0[:, 2] > .2))[0]; kand = kand[np.isin(kand, T)]
@@ -412,7 +416,7 @@ class Figur:
         unten = art == 2
         if len(mitte[fl]) > 200: i = w == fl; art[i] = 0; unten[i] = P0[i, 1] < ym(P0[i])
         # Lage im Gesicht dieser Figur: Breite des Zahnbogens und Hoehe der Lippenspalte, sonst nur Verschiebung und Groesse (keine Verformung)
-        k = s.ks; li = [493, 523, 474, 520]; br = np.clip(np.ptp(s.V[o_][:, 0])/np.ptp(B[o_][:, 0])/k[0], .92, 1.08); sk = np.array([br*.93, 1., br*.97])*k
+        k = s.ks; li = [493, 523, 474, 520]; br = np.clip(np.ptp(s.V[o_][:, 0])/np.ptp(B[o_][:, 0])/k[0], .92, 1.08)*s.K.get('mund', {}).get('bogen', 1); sk = np.array([br*.93, 1., br*.97])*k
         y0 = B[li, 1].mean(); z0 = B[li, 2].mean(); ziel = s.V[li].mean(0); g = 1 + (gross - 1)*.35
         def lage(P, u):
             Q = P - np.array([0, y0, z0]); Q = Q*np.array([1, g, 1]); Q[:, 1] += np.where(u, -.030, -.020); Q[:, 2] += np.where(u, -.020, -.016); return Q*sk + ziel*[0, 1, 1]
@@ -422,8 +426,15 @@ class Figur:
         kp = np.concatenate([u_, np.repeat([557, 574, 591, 608], 12)]); X, D = s.V[kp], s.M['kiefer'][kp]; n = len(kp)
         A = np.zeros((2*n, 3)); A[:n, 0] = -X[:, 2]; A[:n, 1] = 1; A[n:, 0] = X[:, 1]; A[n:, 2] = 1; th, by, bz = np.linalg.lstsq(A, np.concatenate([D[:, 1], D[:, 2]]), rcond=None)[0]
         def dreh(P): return np.stack([0*P[:, 0], -th*P[:, 2] + by, th*P[:, 1] + bz], 1)
+        tz = np.array([(P[unten, 2].max() - P[w == r_][:, 2].mean())/k[2] if unten[w == r_][0] else 0 for r_ in w]); P[:, 1] -= unten*np.clip((tz - .05)*.55, 0, .07)*k[1]   # untere Backenzaehne liegen tiefer als die Lippe, sonst schaut hinten ein einzelner heraus
+        # Zahnfleisch bleibt hinter der Haut (fliehendes Kinn, schmale Kiefer); Zaehne werden dafuer nur als ganze Reihe nach hinten geschoben
+        from scipy.interpolate import LinearNDInterpolator
+        hk = np.unique(koerper()); hk = hk[(B[hk, 2] > .95) & (B[hk, 1] > 5.95) & (B[hk, 1] < 7.05) & (abs(B[hk, 0]) < .6) & (s.Nk[hk, 2] > .05) & ~np.isin(hk, s.hinten)]; hz = LinearNDInterpolator(s.V[hk][:, :2], s.V[hk][:, 2])
+        def hinter(Q, d=.035): z = hz(Q[:, :2]); z = np.where(np.isnan(z), 1e9, z); Q = Q.copy(); Q[:, 2] = np.minimum(Q[:, 2], z - d*k[2]); return Q
+        zu = np.nan_to_num(P[:, 2] - (hz(P[:, :2]) - .012*k[2]), nan=-1.); lu = P[unten & (art == 2), 1]; ran = unten & (art == 2) & (P[:, 1] < (lu.min() + lu.max())/2); P[unten, 2] -= np.clip(zu[ran].max() if ran.any() else 0, 0, .10)
+        P = np.where((art == 0)[:, None], hinter(P), P)
         W = np.tile(s.nur('Head'), (len(P), 1)); N = normalen(P, T); stark = {'kiefer': 1., 'offen': .6, 'schrei': 1.35}; J = dreh(P)*unten[:, None]
-        tief = np.where(unten, P[unten, 2].max() if unten.any() else 0, P[~unten, 2].max()) - P[:, 2]; tief = tief/k[2]; sch = np.where(unten, np.clip((tief - .03)/.13, 0, 1)*.97, np.clip((tief - .05)/.15, 0, 1)*.94)   # Backenzaehne liegen im Dunkeln
+        tief = np.where(unten, P[unten, 2].max() if unten.any() else 0, P[~unten, 2].max()) - P[:, 2]; tief = tief/k[2]; sch = np.where(unten, np.clip((tief - .06)/.055, 0, 1)*.97, np.clip((tief - .05)/.15, 0, 1)*.94)   # Backenzaehne liegen im Dunkeln
         for nr, col in ((1, zahn), (0, fleisch)):
             q = T[(art[T[:, 0]] > 0) == (nr == 1)]
             if not len(q): continue
@@ -492,7 +503,7 @@ class Figur:
         if hasattr(s, 'falsch'): T = T[~s.falsch]
         # Mundhoehle nach innen ziehen, damit sie beim Oeffnen nicht durch die Wange stoesst
         if len(getattr(s, 'hinten', [])):
-            for k, e in (('schrei', 1.), ('offen', .45), ('zaehne', .4), ('grinsen', .6), ('kiefer', .75), ('spalt', .3), ('laecheln_l', .2), ('laecheln_r', .2), ('breit_l', .2), ('breit_r', .2)):
+            for k, e in (('schrei', 1.), ('offen', .45), ('zaehne', .4), ('grinsen', .6), ('kiefer', .75), ('spalt', .3), ('laecheln_l', .2), ('laecheln_r', .2), ('breit_l', .2), ('breit_r', .2), ('oberlippe_l', .55), ('oberlippe_r', .55), ('ecke_runter_l', .4), ('ecke_runter_r', .4), ('unterlippe', .3)):
                 if k in s.M: s.M[k] = s.M[k].copy(); x = s.V[s.hinten, 0]; s.M[k][s.hinten] += np.stack([-x*.30*e, 0*x, -(.10 + .25*np.abs(x))*e], 1)
         T = T[~weg[T].all(1)]
         if sichtbar is not None: T = T[sichtbar(s.V)[T].all(1)]
