@@ -6,7 +6,7 @@
 |---|---|
 | `bilder/` | Übersichten und Einzelbilder (1080 × 1920) |
 | `web/index.html` | Baukasten zum Selbermischen (Figur, Ort, Stil, Gesicht, Haltung) |
-| `web/modelle/*.glb` | Die Figuren (20 plus Beamter, Mara, Entführer, Polizist für den Film) mit Mixamo-Knochen und Gesichtsausdrücken (blinzeln, grinsen, schrei, angst, wut, traurig, zaehne, offen …) |
+| `web/modelle/*.glb` | Die Figuren (20 plus Beamter, Mara, Entführer, Polizist für „Hawaii“; Adele, Paul, Rezeption für „Zimmer 13“) mit Mixamo-Knochen und Gesichtsausdrücken (blinzeln, grinsen, schrei, angst, wut, traurig, zaehne, offen …) |
 | `web/maschine.js` | Zeichnet die Tuschelinien und Stile |
 | `web/mimik.js` | 37 Gefühle aus einzelnen Gesichtsmuskeln |
 | `web/bewegung.js` | Bewegung: Gehen, Gesten, Blick, Atem, Lippen, Hände an Gegenständen |
@@ -15,11 +15,13 @@
 | `web/paare.js` | Stile, Posen, Kameras |
 | `bau/` | Baut die Figuren neu: `bash hol_daten.sh /tmp/mhdata && python3 alle.py [namen]` |
 | `einmal-hawaii.mp4` | Kurzfilm: Eine Entführte ruft den Notruf und bestellt eine Pizza, der Entführer steht hinter ihr |
-| `film/` | Filmwerkstatt: `bash bau.sh <build-ordner> [hawaii]` (Zeitplan, Bilder, Ton, Schnitt). `kasse` ist ein früherer Entwurf im Supermarkt, nicht fertig gerendert |
+| `zimmer13.mp4` | Kurzfilm: Die „Rezeption“ ruft nachts eine alte Dame im Hotelzimmer an und warnt sie vor dem Pagen |
+| `web/hoerer.js` | Telefonhörer mit Spiralkabel: Form, Lage am Kopf, Griff (`griffe-zimmer13.js`, berechnet von `film/griff-zimmer13.js`) |
+| `film/` | Filmwerkstatt: `bash bau.sh <build-ordner> [hawaii\|zimmer13]` (Zeitplan, Bilder, Ton, Schnitt). `kasse` ist ein früherer Entwurf im Supermarkt, nicht fertig gerendert |
 
 **Vor jedem neuen Film `FILMREGELN.md` lesen** (feste Regeln aus dem Feedback).
 
-Prüfen (jeweils `NODE_PATH=$(npm root -g) node film/<datei> <build-ordner>`, je rund 3 Sekunden): `pruefe.js` findet ruckartige Bewegungen und Hände im Kopf, `griffpruefe.js` findet Finger im Handy (Soll: 0 Bilder), `griff.js` berechnet den Griff neu.
+Prüfen (jeweils `NODE_PATH=$(npm root -g) node film/<datei> <build-ordner>`, je rund 3 Sekunden, für andere Filme `FILM=zimmer13` davor): `pruefe.js` findet ruckartige Bewegungen und Hände im Kopf, `griffpruefe.js` findet Finger im Handy (Soll: 0 Bilder), `griff.js` berechnet den Griff neu.
 
 Eigene Musik und Effekte: als WAV (48 kHz, stereo) in einen Ordner legen und `KLAENGE=<ordner>` vor den Aufruf setzen; Namen und Einsatzstellen stehen in `film/ton.py`. Ohne Ordner wird die Musik künstlich erzeugt.
 
