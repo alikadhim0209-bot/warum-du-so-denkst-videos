@@ -1,514 +1,502 @@
 1
-00:00:00,250 --> 00:00:01,895
-31. Dezember,
+00:00:00,245 --> 00:00:03,315
+31. Dezember, kurz vor acht.
 
 2
-00:00:02,125 --> 00:00:03,125
-kurz vor acht.
-
-3
-00:00:03,700 --> 00:00:05,775
+00:00:03,688 --> 00:00:05,941
 Dein Handy leuchtet: „Wo bleibst du?
 
-4
-00:00:05,795 --> 00:00:06,935
+3
+00:00:05,961 --> 00:00:07,257
 Alle sind schon da!“
 
-5
-00:00:07,550 --> 00:00:08,450
+4
+00:00:07,553 --> 00:00:08,453
 Und du?
 
-6
-00:00:08,585 --> 00:00:12,950
+5
+00:00:08,585 --> 00:00:13,248
 Du sitzt in deiner besten Jogginghose
 auf dem Sofa und spürst nur eins:
 
-7
-00:00:13,320 --> 00:00:14,220
+6
+00:00:13,281 --> 00:00:14,531
 Erleichterung.
 
-8
-00:00:14,510 --> 00:00:17,080
+7
+00:00:14,570 --> 00:00:16,915
 Und direkt danach das schlechte Gewissen.
 
-9
-00:00:17,655 --> 00:00:18,800
+8
+00:00:17,649 --> 00:00:19,090
 Ist das noch normal?
 
-10
-00:00:19,285 --> 00:00:20,255
+9
+00:00:19,280 --> 00:00:20,410
 Kurze Antwort:
 
-11
-00:00:20,640 --> 00:00:21,505
+10
+00:00:20,648 --> 00:00:21,500
 ja.
 
-12
-00:00:21,525 --> 00:00:23,420
+11
+00:00:21,520 --> 00:00:23,525
 Die lange ist viel spannender.
 
-13
-00:00:23,600 --> 00:00:26,325
+12
+00:00:23,725 --> 00:00:26,265
 Denn es gibt sieben typische
 Zeichen für Menschen,
 
-14
-00:00:26,415 --> 00:00:27,845
+13
+00:00:26,285 --> 00:00:27,990
 die gerne zu Hause bleiben.
 
-15
-00:00:28,160 --> 00:00:29,060
+14
+00:00:28,155 --> 00:00:29,055
 Zähl mit.
 
-16
-00:00:29,155 --> 00:00:32,220
+15
+00:00:29,133 --> 00:00:32,735
 Zeichen fünf verwechseln
 fast alle mit Arroganz.
 
-17
-00:00:33,040 --> 00:00:34,840
+16
+00:00:33,080 --> 00:00:35,150
 Zuerst ein Experiment.
 
-18
-00:00:35,595 --> 00:00:39,915
+17
+00:00:35,552 --> 00:00:40,126
 2014 setzten Forscher Menschen
 allein in einen leeren Raum.
 
-19
-00:00:40,180 --> 00:00:41,540
+18
+00:00:40,146 --> 00:00:41,759
 Kein Handy, kein Buch.
 
-20
-00:00:41,870 --> 00:00:44,565
+19
+00:00:41,779 --> 00:00:44,858
 Fünfzehn Minuten, nur
 sie und ihre Gedanken.
 
-21
-00:00:44,805 --> 00:00:46,210
+20
+00:00:44,878 --> 00:00:46,460
 Und ein Knopf.
 
-22
-00:00:46,575 --> 00:00:48,830
+21
+00:00:46,548 --> 00:00:49,160
 Wer ihn drückte, bekam einen Stromschlag.
 
-23
-00:00:49,270 --> 00:00:51,595
+22
+00:00:49,258 --> 00:00:51,665
 Zwölf von achtzehn Männern drückten ihn.
 
-24
-00:00:51,710 --> 00:00:52,610
+23
+00:00:51,728 --> 00:00:52,775
 Freiwillig.
 
-25
-00:00:52,825 --> 00:00:54,415
+24
+00:00:52,832 --> 00:00:54,762
 Bei den Frauen war es jede vierte.
 
-26
-00:00:55,315 --> 00:00:57,850
+25
+00:00:55,249 --> 00:00:58,094
 So schwer fällt es vielen,
 mit sich allein zu sein.
 
-27
-00:00:58,385 --> 00:01:00,235
+26
+00:00:58,279 --> 00:01:00,745
 Du nennst das: Samstagabend.
 
-28
-00:01:01,055 --> 00:01:04,235
+27
+00:01:01,075 --> 00:01:04,510
 Zeichen eins: Dein Akku
 leert sich erst später.
 
-29
-00:01:04,780 --> 00:01:06,430
+28
+00:01:04,592 --> 00:01:06,611
 Auf der Party bist du gut drauf.
 
-30
-00:01:06,470 --> 00:01:08,955
+29
+00:01:06,658 --> 00:01:09,135
 Du redest, du lachst, alles echt.
 
-31
-00:01:09,110 --> 00:01:11,925
+30
+00:01:09,155 --> 00:01:11,995
 Aber ein paar Stunden
 danach bist du platt.
 
+31
+00:01:12,440 --> 00:01:14,630
+Genau das fand eine finnische Studie:
+
 32
-00:01:12,445 --> 00:01:16,095
-Genau das fand eine finnische
-Studie: Wer gesellig war,
+00:01:15,107 --> 00:01:17,728
+Wer gesellig war, fühlte
+sich im Moment besser,
 
 33
-00:01:16,115 --> 00:01:18,055
-fühlte sich im Moment besser,
-
-34
-00:01:18,205 --> 00:01:20,380
+00:01:17,748 --> 00:01:20,065
 und etwa drei Stunden später müder.
 
-35
-00:01:20,600 --> 00:01:23,335
+34
+00:01:20,600 --> 00:01:23,405
 Und zwar Introvertierte
 und Extravertierte.
 
-36
-00:01:23,700 --> 00:01:25,250
+35
+00:01:23,695 --> 00:01:25,675
 Du bildest dir das also nicht ein.
 
-37
-00:01:25,740 --> 00:01:26,640
+36
+00:01:25,730 --> 00:01:26,775
 Das ist eins.
 
+37
+00:01:27,110 --> 00:01:28,395
+Zeichen zwei:
+
 38
-00:01:27,070 --> 00:01:30,280
-Zeichen zwei: Absagen sind Geschenke.
+00:01:28,599 --> 00:01:30,613
+Absagen sind Geschenke.
 
 39
-00:01:30,610 --> 00:01:31,980
+00:01:30,633 --> 00:01:31,883
 Das Telefon klingelt.
 
 40
-00:01:32,000 --> 00:01:33,850
+00:01:31,903 --> 00:01:34,115
 „Du, ich schaffe es heute leider nicht.“
 
 41
-00:01:34,000 --> 00:01:35,850
+00:01:34,137 --> 00:01:36,481
 Du sagst: „Ach, wie schade!“
 
 42
-00:01:36,340 --> 00:01:38,950
+00:01:36,695 --> 00:01:39,409
 Und innerlich tanzt du
 Polonaise durchs Wohnzimmer.
 
 43
-00:01:39,230 --> 00:01:41,530
+00:01:39,485 --> 00:01:41,805
 Das heißt nicht, dass du
 den Menschen nicht magst.
 
 44
-00:01:41,550 --> 00:01:44,450
+00:01:41,825 --> 00:01:44,810
 Du hast nur gerade einen
 ganzen Abend zurückbekommen.
 
 45
-00:01:44,840 --> 00:01:45,850
+00:01:44,963 --> 00:01:46,076
 Das ist zwei.
 
 46
-00:01:46,300 --> 00:01:47,255
-Zeichen drei:
+00:01:46,420 --> 00:01:49,282
+Zeichen drei: Dir fehlen nicht Menschen.
 
 47
-00:01:47,625 --> 00:01:49,130
-Dir fehlen nicht Menschen.
-
-48
-00:01:49,415 --> 00:01:50,430
+00:01:49,417 --> 00:01:50,635
 Dir fehlt Ruhe.
 
-49
-00:01:51,475 --> 00:01:52,825
+48
+00:01:51,469 --> 00:01:53,042
 Einsamkeit kennt jeder.
 
-50
-00:01:53,095 --> 00:01:54,670
+49
+00:01:53,062 --> 00:01:54,778
 Aber es gibt auch das Gegenteil:
 
-51
-00:01:54,770 --> 00:01:56,560
+50
+00:01:54,798 --> 00:01:56,890
 zu wenig Zeit für dich allein.
 
-52
-00:01:57,200 --> 00:02:01,115
+51
+00:01:57,037 --> 00:02:01,491
 Der Psychologe Robert Coplan gab
 diesem Gefühl 2019 sogar einen Namen:
 
-53
-00:02:01,280 --> 00:02:02,400
+52
+00:02:01,511 --> 00:02:02,654
 Aloneliness.
 
-54
-00:02:02,890 --> 00:02:05,530
+53
+00:02:02,827 --> 00:02:06,035
 Und je stärker es ist, desto
 gestresster sind die Menschen.
 
-55
-00:02:06,255 --> 00:02:08,890
+54
+00:02:06,141 --> 00:02:08,933
 Wenn du nach drei Tagen
 Familienbesuch im Bad sitzt,
 
+55
+00:02:08,953 --> 00:02:12,159
+nur um kurz allein zu sein: Das ist drei.
+
 56
-00:02:08,910 --> 00:02:10,525
-nur um kurz allein zu sein:
-
-57
-00:02:10,745 --> 00:02:11,890
-Das ist drei.
-
-58
-00:02:12,360 --> 00:02:13,550
+00:02:12,500 --> 00:02:13,685
 Zeichen vier:
 
-59
-00:02:14,050 --> 00:02:15,780
+57
+00:02:14,055 --> 00:02:15,785
 Du hast einen Platz.
 
-60
-00:02:16,225 --> 00:02:17,255
+58
+00:02:16,233 --> 00:02:17,470
 Nicht irgendeinen.
 
-61
-00:02:17,485 --> 00:02:18,385
+59
+00:02:17,490 --> 00:02:18,390
 Deinen.
 
-62
-00:02:18,570 --> 00:02:19,770
+60
+00:02:18,567 --> 00:02:19,710
 Diese Sofaecke,
 
-63
-00:02:20,035 --> 00:02:20,955
+61
+00:02:20,040 --> 00:02:21,130
 diese Tasse,
 
-64
-00:02:21,405 --> 00:02:22,305
+62
+00:02:21,402 --> 00:02:22,470
 diese Lampe.
 
+63
+00:02:22,794 --> 00:02:25,070
+Draußen musst du ständig reagieren:
+
+64
+00:02:25,315 --> 00:02:28,130
+auf Lärm, auf Blicke, auf Smalltalk.
+
 65
-00:02:22,785 --> 00:02:26,765
-Draußen musst du ständig
-reagieren: auf Lärm, auf Blicke,
-
-66
-00:02:26,925 --> 00:02:27,905
-auf Smalltalk.
-
-67
-00:02:28,415 --> 00:02:29,955
+00:02:28,282 --> 00:02:30,390
 Hier bestimmst du alles selbst.
 
-68
-00:02:30,225 --> 00:02:34,860
+66
+00:02:30,410 --> 00:02:35,065
 Deshalb klingt der Satz „Ich bin gerade
 in der Gegend“ für dich wie eine Drohung.
 
-69
-00:02:35,430 --> 00:02:36,390
+67
+00:02:35,279 --> 00:02:36,281
 Das ist vier.
 
-70
-00:02:36,825 --> 00:02:39,185
-Zeichen fünf, das mit der Arroganz:
+68
+00:02:36,675 --> 00:02:40,887
+Zeichen fünf, das mit der
+Arroganz: Dein Kreis ist klein.
 
-71
-00:02:39,490 --> 00:02:40,850
-Dein Kreis ist klein.
-
-72
-00:02:40,980 --> 00:02:43,230
+69
+00:02:40,907 --> 00:02:43,515
 Du kennst viele, aber
 du vertraust wenigen.
 
-73
-00:02:43,505 --> 00:02:44,895
+70
+00:02:43,535 --> 00:02:45,205
 Von außen wirkt das kühl.
 
-74
-00:02:45,065 --> 00:02:47,520
+71
+00:02:45,250 --> 00:02:47,860
 In Wahrheit teilst du deine Kraft gut ein.
 
-75
-00:02:48,030 --> 00:02:50,192
+72
+00:02:47,950 --> 00:02:50,314
 Der Forscher Robin Dunbar
 schätzt den engsten
 
-76
-00:02:50,213 --> 00:02:52,645
+73
+00:02:50,334 --> 00:02:52,921
 Kreis eines Menschen
 auf etwa fünf Personen.
 
-77
-00:02:53,025 --> 00:02:53,925
+74
+00:02:52,941 --> 00:02:54,064
 Nicht fünfzig.
 
-78
-00:02:54,005 --> 00:02:54,645
+75
+00:02:54,084 --> 00:02:54,774
 Fünf.
 
-79
-00:02:54,665 --> 00:02:56,920
+76
+00:02:54,794 --> 00:02:56,903
 Du hast also nicht zu wenige Freunde.
 
-80
-00:02:56,940 --> 00:02:58,665
+77
+00:02:56,923 --> 00:02:58,978
 Du nennst nur nicht jeden Bekannten so.
 
-81
-00:02:59,080 --> 00:02:59,980
+78
+00:02:59,026 --> 00:03:00,164
 Das ist fünf.
 
-82
-00:03:00,340 --> 00:03:02,195
+79
+00:03:00,500 --> 00:03:01,745
 Zeichen sechs:
 
-83
-00:03:02,765 --> 00:03:04,380
+80
+00:03:02,628 --> 00:03:04,424
 Du konntest das schon als Kind.
 
-84
-00:03:04,490 --> 00:03:07,505
+81
+00:03:04,504 --> 00:03:07,609
 Stundenlang bauen, malen, träumen.
 
-85
-00:03:07,900 --> 00:03:09,465
+82
+00:03:07,864 --> 00:03:09,527
 Bis jemand die Tür aufriss:
 
-86
-00:03:09,485 --> 00:03:11,060
+83
+00:03:09,547 --> 00:03:11,450
 „Geh doch mal raus zu den anderen!“
 
-87
-00:03:11,815 --> 00:03:15,840
+84
+00:03:11,757 --> 00:03:16,145
 Der Kinderarzt Donald Winnicott
 sah das schon 1958 anders.
 
-88
-00:03:15,860 --> 00:03:19,780
+85
+00:03:16,165 --> 00:03:19,625
 Für ihn war es ein Zeichen von
 Reife, allein sein zu können.
 
-89
-00:03:20,170 --> 00:03:21,345
+86
+00:03:20,148 --> 00:03:21,728
 Du warst nicht komisch.
 
-90
-00:03:21,715 --> 00:03:22,755
+87
+00:03:21,748 --> 00:03:23,075
 Du warst früh dran.
 
-91
-00:03:23,275 --> 00:03:24,405
+88
+00:03:23,275 --> 00:03:24,425
 Das ist sechs.
 
-92
-00:03:24,875 --> 00:03:27,390
+89
+00:03:24,875 --> 00:03:27,090
 Zeichen sieben ist das wichtigste:
 
-93
-00:03:28,005 --> 00:03:30,050
+90
+00:03:27,965 --> 00:03:30,346
 Du bleibst nicht zu Hause, weil du musst.
 
-94
-00:03:30,365 --> 00:03:31,510
+91
+00:03:30,387 --> 00:03:32,160
 Sondern weil du willst.
 
-95
-00:03:32,465 --> 00:03:35,250
+92
+00:03:32,462 --> 00:03:35,192
 2022 zeigte eine Studie:
 
-96
-00:03:35,430 --> 00:03:39,016
+93
+00:03:35,605 --> 00:03:39,025
 Ob jemand das Alleinsein wirklich
 genießt, hängt nicht daran,
 
-97
-00:03:39,036 --> 00:03:40,390
+94
+00:03:39,045 --> 00:03:40,675
 wie introvertiert er ist.
 
-98
-00:03:40,760 --> 00:03:43,550
+95
+00:03:40,734 --> 00:03:43,648
 Es hängt daran, ob er nach
 seinen eigenen Werten lebt,
 
-99
-00:03:43,570 --> 00:03:45,075
+96
+00:03:43,668 --> 00:03:45,390
 statt nach dem Druck der anderen.
 
-100
-00:03:45,695 --> 00:03:46,905
+97
+00:03:45,698 --> 00:03:47,070
 Das ist sieben.
 
-101
-00:03:47,685 --> 00:03:50,260
+98
+00:03:47,590 --> 00:03:50,710
 Und jetzt der Teil, den
 solche Videos gern weglassen.
 
-102
-00:03:50,675 --> 00:03:54,025
+99
+00:03:50,730 --> 00:03:54,015
 In Chicago sollten Pendler
 im Zug mit Fremden reden.
 
-103
-00:03:54,200 --> 00:03:56,005
+100
+00:03:54,114 --> 00:03:56,224
 Erwartet wurde: furchtbar.
 
-104
-00:03:56,240 --> 00:03:59,440
+101
+00:03:56,308 --> 00:03:59,468
 In Wahrheit hatten genau
 sie die schönere Fahrt.
 
-105
-00:04:00,105 --> 00:04:02,205
+102
+00:04:00,047 --> 00:04:02,460
 Menschen tun uns oft
 besser, als wir denken.
 
-106
-00:04:02,660 --> 00:04:03,670
+103
+00:04:02,652 --> 00:04:03,702
 Also frag dich:
 
-107
-00:04:04,000 --> 00:04:05,925
+104
+00:04:04,020 --> 00:04:06,150
 Kommst du aufgeladen wieder raus?
 
-108
-00:04:06,205 --> 00:04:07,510
+105
+00:04:06,170 --> 00:04:07,861
 Dann ist es ein Zuhause.
 
-109
-00:04:07,920 --> 00:04:09,865
+106
+00:04:07,881 --> 00:04:10,212
 Oder wird die Tür jede Woche schwerer?
 
-110
-00:04:10,225 --> 00:04:11,535
+107
+00:04:10,276 --> 00:04:11,841
 Dann ist es ein Versteck.
 
-111
-00:04:11,880 --> 00:04:13,790
+108
+00:04:11,890 --> 00:04:14,035
 Und dann darfst du dir Hilfe holen.
 
-112
-00:04:14,610 --> 00:04:17,795
+109
+00:04:14,620 --> 00:04:17,550
 Wenn also um Mitternacht
 alle draußen frieren,
 
-113
-00:04:18,280 --> 00:04:20,840
+110
+00:04:18,300 --> 00:04:21,070
 und du stehst drinnen mit Tee am Fenster,
 
-114
-00:04:21,485 --> 00:04:22,600
+111
+00:04:21,485 --> 00:04:22,945
 dann verpasst du nichts.
 
-115
-00:04:23,060 --> 00:04:25,590
+112
+00:04:23,216 --> 00:04:25,780
 Du bist genau da, wo du sein willst.
 
-116
-00:04:26,185 --> 00:04:27,895
+113
+00:04:26,178 --> 00:04:28,115
 Wie viele Zeichen waren es bei dir?
 
-117
-00:04:28,505 --> 00:04:30,180
+114
+00:04:28,505 --> 00:04:30,600
 Schreib nur die Zahl in die Kommentare.
 
-118
-00:04:30,860 --> 00:04:32,895
+115
+00:04:30,912 --> 00:04:32,912
 Und schick das Video dem einen Menschen,
 
-119
-00:04:33,015 --> 00:04:34,185
+116
+00:04:32,932 --> 00:04:34,630
 der heute auch nicht kommt.
 
-120
-00:04:34,900 --> 00:04:35,800
+117
+00:04:34,892 --> 00:04:35,940
 Guten Rutsch.
 
-121
-00:04:36,225 --> 00:04:37,125
+118
+00:04:36,228 --> 00:04:37,530
 Auf dem Sofa.
 

@@ -16,11 +16,11 @@ Wie viele Zeichen waren es bei dir? Schreib nur die Zahl in die Kommentare.
 1:27 Zeichen 2: Absagen sind Geschenke
 1:46 Zeichen 3: Dir fehlt Ruhe
 2:12 Zeichen 4: Du hast einen Platz
-2:37 Zeichen 5: Dein Kreis ist klein
+2:36 Zeichen 5: Dein Kreis ist klein
 3:00 Zeichen 6: Schon als Kind
-3:25 Zeichen 7: Weil du willst
-3:48 Zuhause oder Versteck?
-4:15 Mitternacht
+3:24 Zeichen 7: Weil du willst
+3:47 Zuhause oder Versteck?
+4:14 Mitternacht
 
 Quellen:
 Wilson u. a. (2014), Science: allein mit den eigenen Gedanken
@@ -33,7 +33,7 @@ Epley & Schroeder (2014), Journal of Experimental Psychology: General: Gespräch
 
 Dieses Video ersetzt keine Beratung. Wenn dich das Rausgehen belastet: TelefonSeelsorge 0800 111 0 111 (kostenlos, rund um die Uhr).
 
-Stimme und Musik sind mit KI erzeugt. Sound effects: soundza.com
+Stimme und Geräusche: ElevenLabs (KI). Musik: mit KI erzeugt (soundza.com).
 
 #Psychologie #Silvester #Introvertiert
 
