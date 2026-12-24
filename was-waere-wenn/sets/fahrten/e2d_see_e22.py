@@ -18,4 +18,5 @@ elif ANSICHT == 'm1':
     B('e22s', ((.75, 1.15, 1.35), (-.1, .32, .1), 34), ((.6, 1.0, 1.15), (-.1, .32, .1), 34))          # Loch im Boden, Schuh
 elif ANSICHT == 'm4':
     B('e22w', ((-.2, 2.9, 1.35), (6.0, 1.1, .85), 30), ((.2, 2.7, 1.3), (6.0, 1.1, .85), 30))          # Irmi watet heran, Steg hinten
-    B('e22x', ((1.0, 4.0, 1.5), (-1.1, .4, .98), 34))                                                  # DU und Irmi nah, Platz nach oben
+    B('e22x', ((1.0, 4.0, 2.25), (-1.1, .4, 1.9), 34))                                                  # DU und Irmi nah, Platz nach oben
+    B('e22y', ((1.0, 4.0, 2.25), (-1.1, .4, 2.02), 31.5))                                                  # DU und Irmi nah, Platz nach oben
