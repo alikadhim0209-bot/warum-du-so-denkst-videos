@@ -1,5 +1,5 @@
 // Einstellungen 0 bis 2a: Hydrant, Scheiben, Schlauch, Strafzettel, Feuerwache (ein Ort, Mittag)
-import { THREE, V, Kamera, stoss, zitter, stadt, Scherben, Schlauch, Ding, LOOKS, variante, imWagen, bewegung, effekt, requisite, weich, misch, klemm, an, rasch, fall, feder, limo, Fahrzeug, Buehne, einstellung, gang, amWagen, linsenzettel, dalmatiner, hotdogwagen, spur, mische, posenspur, canvasTex } from './kralle_hilfe.js';
+import { THREE, V, Kamera, stoss, zitter, stadt, Scherben, Schlauch, Ding, LOOKS, variante, imWagen, bewegung, effekt, requisite, weich, misch, klemm, an, rasch, fall, feder, limo, Fahrzeug, Buehne, einstellung, gang, amWagen, linsenzettel, dalmatiner, hotdogwagen, spur, mische, posenspur, canvasTex, raeume } from './kralle_hilfe.js';
 
 export const szenen = (plan) => [{ id: 'block', ab: 0, bau: block }];
 const ENDX = -2.62, Z0 = 5.3;

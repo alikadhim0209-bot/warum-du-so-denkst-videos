@@ -78,8 +78,8 @@ function morgen(R, plan, S) {
   };
   const s17b = (t, T) => {
     const K1b = tMiss + 0.16; morgenW(T, { kofferraum: 1 }); B.an(klavier); klavier.position.set(KX - 1.74, PY + 0.05, KZ); klavier.rotation.y = -Math.PI / 2; const dr = weich(tMiss - 0.16, tMiss, T), los = weich(tMiss + 0.1, tMiss + 0.3, T); ki.an(1.1); klicht.intensity = 1.2; klicht.position.set(HX - 0.5, 1.9, KZ);
-    if (T < K1b) { cam.stelle([[0, [HX - 1.3, 2.25, KZ - 0.05], [HX + 0.5, 0.78, KZ], 40], [0.26, [HX - 0.6, 2.1, KZ], [HX + 0.5, 0.94, KZ + 0.01], 30, 'sanft'], [K1b - K1, [HX - 0.56, 2.06, KZ], [HX + 0.5, 0.94, KZ + 0.01], 28]], t, { schlag: 0.3 * stoss(T, tMiss, 0.2, 9) });
-      B.an(finger); finger.zeige({ r: { ziel: new V(KX - 1.9, PY + 0.27 + 0.16 * (1 - dr) + 0.12 * los, KZ + 0.07), form: 'finger', zeig: -2.3, von: [1.2, 0.1] } }, cam, T); }
+    if (T < K1b) { cam.stelle([[0, [HX - 1.3, 2.25, KZ - 0.05], [HX + 0.5, 0.78, KZ], 40], [0.26, [HX - 0.6, 2.1, KZ], [HX + 0.5, 0.94, KZ + 0.01], 28, 'sanft'], [K1b - K1, [HX - 0.56, 2.06, KZ], [HX + 0.5, 0.95, KZ + 0.01], 25]], t, { schlag: 0.3 * stoss(T, tMiss, 0.2, 9) });
+      B.an(finger); finger.zeige({ r: { ziel: new V(KX - 1.9, PY + 0.29 + 0.16 * (1 - dr) + 0.12 * los, KZ + 0.07), form: 'finger', zeig: -2.3, von: [1.2, 0.1] } }, cam, T); }
     else { cam.stelle([[0, [HX + 0.17, 1.2, KZ], [HX - 1.2, 1.29, KZ], 61], [K2 - K1b, [HX + 0.12, 1.21, KZ], [HX - 1.2, 1.31, KZ], 59]], T - K1b);
       B.stell(D, [HX - 1.25, 0.14, KZ - 0.36], { haltung: 'steht', gesicht: { art: 'ertappt' }, hand: { l: { ziel: [-0.42, 1.12], form: 'offen', vor: true }, r: { ziel: [0.4, 1.14], form: 'offen', vor: true } }, blick: [0, 0.6], schweiss: 1, blinzeln: false }); B.stell(C, [HX - 1.38, 0.14, KZ + 0.36], { haltung: 'steht', gesicht: 'streng', blick: [-0.3, 0.7], gier: -0.2 }); }
   };
