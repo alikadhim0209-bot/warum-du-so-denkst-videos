@@ -18,6 +18,8 @@ X.REQ = [handy]; X.FIG = Object.values(X.S).filter(Boolean); X.obj = (s) => s.ob
 X.ort = (n, w) => { X.ORTE[n] = w; w.nm = n; return w; };
 // Figur aufstellen: p = {ort|weg, emo, blick, rumpf, sitz, L, R, ...}
 X.stell = (s, t, p) => { s = typeof s === 'string' ? X.S[s] : s; if (s.wesen) return s.stell(t, p); s.koerper(t, { emo: [[0, 'ruhig']], ...p }); s.arme(t, p.L || [[0, 'haengen']], p.R || [[0, 'haengen']]); s.gesicht(t); return s; };
+// Wo steht die Kamera am Wagen? (jede Einstellung laeuft je Bild zweimal, beim zweiten Mal stimmt der Platz)
+X.wagenBlick = (g) => { const q = g.worldToLocal(KAM.getWorldPosition(v(0, 0, 0))), d = v(0, 0, -1).applyQuaternion(KAM.quaternion); if (Math.abs(q.x) < 1 && Math.abs(q.z) < 2.5 && q.y < .5) return 'unter'; if (Math.abs(q.x) < .86 && q.y < 1.9 && q.z > -2 && q.z < 1.6) return d.z > -.45 ? 'vorn' : 'hinten'; return 'aussen'; };
 X.auge = () => ich.auge; X.H = hm.hilfen(X);
 // Handy in die rechte Hand: Lage im Blickrahmen, Hand umgreift es
 { const q = X.S.mama, alt = q.gebiss.bind(q); q.gebiss = (k, m) => { alt(k, m); for (const x of q.mundteile || []) if (x.name === 'mund2') x.morphTargetInfluences[x.morphTargetDictionary.reihe_u] += 1.1 * weich(k / .08); }; }
