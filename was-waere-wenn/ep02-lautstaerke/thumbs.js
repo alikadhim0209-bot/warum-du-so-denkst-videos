@@ -52,10 +52,10 @@ const B = {
   1: { set: 'klasse_a', kap: 'hook', blur: 3, teile: [{ fn: k => {
     k.cam([960, 540, 1]); strahlen(k, 420, 640, 'rgba(255,235,120,.34)'); schall(k, 420, 690, '#ff3b2f', 6, 420, 190, 44);
     for (const [x, y, s, r] of [[1180, 330, .8, 24], [1850, 330, .85, -20], [790, 300, .6, -32]]) ebene(k, { rand: 6, farbe: '#fff' }, () => mal(k, 'e2_fenster', x, y, s, {}, r));
-    ebene(k, F, () => k.actor('du13', { at: [370, 1640, 900], ...ruhe, dreh: 10, emo: 'shocked', arms: 'down', look: [.5, .1], ...HAUT }));
-    ebene(k, F, () => k.actor('irmi', { at: [1570, 1420, 760], ...ruhe, dreh: -14, emo: 'calm', arms: { L: [.3, .9, 'relax'], R: [.62, .12, 'grip', 0, 'front'] }, hold: { R: { p: 'e2_becher', s: 1.5, y: 34, dampf: 1 } } }));
+    ebene(k, F, () => k.actor('du13', { at: [400, 1610, 800], ...ruhe, dreh: 10, emo: 'shocked', arms: 'down', look: [.5, .1], ...HAUT }));
+    ebene(k, F, () => k.actor('irmi', { at: [1560, 1440, 740], ...ruhe, dreh: -14, emo: 'calm', arms: { L: [.3, .9, 'relax'], R: [.62, .12, 'grip', 0, 'front'] }, hold: { R: { p: 'e2_becher', s: 1.5, y: 34, dampf: 1 } } }));
     ebene(k, { rand: 10, farbe: '#fff', leuchten: 30 }, () => mal(k, 'e2_knopf', 960, 740, .92, { zahl: 200 }, -4));
-  } }], text: x => { schrift(x, [['LAUTSTÄRKE: ', '#fff'], ['200', '#ffe11f']], 990, 105, 178, { rot: -2, rand: '#d8141f', aussen: '#fff' }); pfeil(x, [1060, 330], [1170, 250], [1330, 400], { w: 32 }); } },
+  } }], text: x => { schrift(x, [['LAUTSTÄRKE: ', '#fff'], ['200', '#ffe11f']], 1010, 118, 160, { rot: -2, rand: '#d8141f', aussen: '#fff' }); pfeil(x, [1060, 330], [1170, 250], [1330, 400], { w: 32 }); } },
   // 2: 0 Dezibel auf dem See, keiner hoert ihn
   2: { set: 'seetag_a', kap: 'winken', blur: 4, teile: [{ fn: k => {
     k.cam([960, 540, 1]); eis(k, [620, 520], .22);
@@ -64,13 +64,13 @@ const B = {
     k.draw(c => { const g = c.createLinearGradient(0, 880, 0, 1080); g.addColorStop(0, 'rgba(40,150,230,.78)'); g.addColorStop(1, 'rgba(10,60,150,.95)'); c.beginPath(); c.moveTo(-20, 1100); c.lineTo(-20, 900); for (let i = 0; i <= 24; i++) c.lineTo(i * 82, 900 + Math.sin(i * 1.3) * 16); c.lineTo(1960, 1100); c.closePath(); c.fillStyle = g; c.fill(); c.lineWidth = 12; c.strokeStyle = '#fff'; c.stroke(); }, true);
     ebene(k, { rand: 10, farbe: '#fff', leuchten: 26 }, () => mal(k, 'e2_knopf', 1000, 890, .5, { zahl: 0 }, 5));
   } }], text: x => { schrift(x, [['NIEMAND ', '#fff'], ['HÖRT DICH', '#ffe11f']], 960, 105, 176, { rot: -1.5, rand: '#0b4fc4', aussen: '#fff' }); tropfen(x, 905, 480, 1.1, 30); tropfen(x, 95, 480, 1, -30); schrift(x, [['HUHU!', '#fff']], 1560, 262, 112, { rot: 4 }); } },
-  // 3: geteilt, 5 Dezibel gegen 194
+  // 3: geteilt, 0 Dezibel gegen 200
   3: { set: 'ziegelei_a', kap: 'schornstein', blur: 3, teile: [{ fn: k => {
       k.cam([960, 540, 1]); eis(k, [430, 500], .3); schall(k, 470, 740, 'rgba(255,255,255,.7)', 1, 400, 0, 6);
       ebene(k, F, () => k.actor('du13', { at: [450, 1600, 920], ...ruhe, dreh: 16, emo: 'calm', arms: 'down', look: [.7, 0] }));
     } }, { schnitt: [1035, 885], fn: k => { k.cam([960, 540, 1]); strahlen(k, 1350, 720, 'rgba(255,90,40,.4)'); schall(k, 1350, 720, '#ff2f2f', 5, 380, 130, 46);
       ebene(k, { rand: 8, farbe: '#fff' }, () => mal(k, 'e2_schornstein', 1880, 1120, .55, {}, -14)); ebene(k, F, () => k.actor('du13', { at: [1350, 1600, 920], ...ruhe, dreh: -10, emo: 'furious', talk: 1, arms: 'down' })); } }],
-    text: x => { x.beginPath(); x.moveTo(1035, -10); x.lineTo(885, 1090); x.lineWidth = 18; x.strokeStyle = '#fff'; x.stroke(); schrift(x, [['0 DEZIBEL', '#fff']], 480, 112, 160, { rot: -2, rand: '#0b4fc4', aussen: '#fff' }); schrift(x, [['194 DEZIBEL', '#ffe11f']], 1460, 112, 158, { rot: -2, rand: '#d8141f', aussen: '#fff' }); } }
+    text: x => { x.beginPath(); x.moveTo(1035, -10); x.lineTo(885, 1090); x.lineWidth = 18; x.strokeStyle = '#fff'; x.stroke(); schrift(x, [['0 DEZIBEL', '#fff']], 480, 112, 160, { rot: -2, rand: '#0b4fc4', aussen: '#fff' }); schrift(x, [['200 DEZIBEL', '#ffe11f']], 1460, 112, 158, { rot: -2, rand: '#d8141f', aussen: '#fff' }); } }
 };
 (async () => {
   const a = process.argv.slice(2), io = a.indexOf('--out'), out = io >= 0 ? a.splice(io, 2)[1] : __dirname;
