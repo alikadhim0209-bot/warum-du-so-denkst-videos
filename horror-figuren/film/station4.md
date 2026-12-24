@@ -334,3 +334,15 @@ Gesprochener Text mit Angaben für die Stimme: **4.819 Zeichen** (Vera 930, Lena
 
 **Neue Geräusche** (ElevenLabs, flow_id `ZuZpMwuwChID0HTLvCI3`, noch nicht in der Sammlung): schlurfen `6jWy52TKRHyz3XvDJxKx`, wasser_schiesst `EBY81LRT5dIPiQsnPbWO`, schublade `EdMkMtHCKRq9sz7Ro2Hw`, tuerklappe `s9CZ6TOIY3Kp3E9OsUwJ`, tablett `jcf99eO5vmSmSYtQNYdX`, spind `qegL3zXgGcdDKaOTDTOY`, kuli `0XV9vys9WG42CFMEqkZV`, turnschuh `FXbj6wsqCEQxeHdi4SdF`.
 **Schriften:** Patrick Hand (Lena) und Kalam (Tobias), beide freie Lizenz (OFL), Lizenztexte in `web/schrift/`.
+
+## Rendern zu dritt (Stand 24.12.)
+Zeitplan fest: film/stimme/station4-plan.json (md5 3e5dd56a...). Haupt-Chat 0-4893, Orte-Chat 4893-9786, Ton-Chat 9786-14678 (Ende nicht mit).
+Stueck stumm: -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p, unter 90 MB, als film/teile/station4-teil2.mp4 bzw. station4-teil3.mp4 auf dem eigenen Zweig.
+Danach: zusammenfuegen, zwei Durchgaenge auf unter 95 MB, Ton film/station4-mix.m4a darunter, ganzen Film pruefen.
+
+## Fertig
+
+`station4.mp4`: 611,6 s, 14.678 Bilder, 1080×1920, 24 B/s, 92,7 MB, Ton −14,8 LUFS.
+Zusammengebaut mit `film/zusammenbau-station4.py` (drei Teile plus neu gerechnete Stellen, Ton `film/station4-mix.m4a` unverändert).
+Geprüft: Bildzahl, Nahtstellen gegen die Einzelbilder, Übersicht alle 54 Bilder, alle 91 Sätze zeitgleich mit dem Plan (höchstens 6 ms Versatz), keine ungewollten Schwarz- oder Standbilder.
+Bekannt: Das Foto von Ines trägt nur in den Nahaufnahmen (ab Bild 8496) das hellblaue Kleid; klein im Hintergrund früherer Szenen ist es noch cremefarben.
