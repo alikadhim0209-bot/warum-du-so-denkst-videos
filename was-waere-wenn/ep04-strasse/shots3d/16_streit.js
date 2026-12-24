@@ -65,7 +65,7 @@ module.exports = (S, T) => {
     PT.sitzen(k, 'petersen', { welt: 'petersen_stuhl', blick: 90, kopf: [[0, -70], [a, -70], [a + .6, 0]], emo: 'neutral', noblink: true, legs: [[0, 'sit'], [a, 'stand']], arms: [[0, 'lap'], [a, RUHIG]], lean: [[0, 0], [a - .3, 0], [a, 9, 'io'], [a + .5, 0, 'io']] });
     A(k, 'n5t', 'mengelinks', [[0, 25], [.9, 25], [1.7, 160, 'io']], { weich: 5, emo: 'worried' }); A(k, 'kalle', 'mengerechts', [[0, 25], [1.1, 25], [1.9, 175, 'io']], { weich: 5, emo: 'worried' }); k.sfx('creak', a, .35); });
   // 20 "Er schiebt ihn ordentlich wieder an den Tisch."
-  Z([8, 'Er'], 'f12', k => { const a = k.w('schiebt'), b = k.w('Tisch'), y = k.kf([[0, -.76], [a, -.76], [b + .1, -.36, 'io']]), g = { L: [.05, .5, 'grip', 0, 'front', undefined, .8], R: [.05, .5, 'grip', 0, 'front', undefined, .8] };
+  Z([8, 'Er'], 'f12', k => { const a = k.w('schiebt'), b = k.w('Tisch'), y = k.kf([[0, -.76], [a, -.76], [b + .1, -.36, 'io']]), g = { L: [.05, .3, 'grip', 0, 'front', undefined, .55], R: [.05, .3, 'grip', 0, 'front', undefined, .55] };
     PT.stuhl(k, { welt: [-11.45, y], blick: 90 }); A(k, 'petersen', [[0, -11.45, -1.3, 0], [a, -11.45, -1.3, 0], [b + .1, -11.45, -.9, 0, 'io']], 88, { emo: 'neutral', legs: [[0, 'stand'], [a, 'walk'], [b, 'stand']], freq: 1, arms: [[0, g], [b + .55, RUHIG]], pitch: .2, tiefe: -.05 }); k.sfx('creak', a + .1, .4); k.sfx('thud', b + .08, .25); }, { weg: [0, .7, 'lin'] });
   // 21 "Ist gut." Stehen lassen.
   Z(9, 'f14', k => { A(k, 'petersen', [-11.42, -1.28], 14, { emo: 'neutral', noblink: true, look: [[0, 0, 0], [1.15, 0, 0], [1.6, 0, .55]], pitch: [[0, 0], [1.1, 0], [1.9, .22, 'io']] }); }, { weg: [0, .5, 'lin'] });
