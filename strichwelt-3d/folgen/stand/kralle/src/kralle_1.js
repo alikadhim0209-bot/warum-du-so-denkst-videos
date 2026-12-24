@@ -4,7 +4,7 @@ import { THREE, V, Kamera, stoss, stadt, Scherben, Schlauch, Ding, LOOKS, imWage
 import { fliege, weg, leute, querverkehr, fernverkehr, welt } from './kralle_a1.js';
 
 export const szenen = (plan) => [{ id: 'block', ab: 0, bau: block }];
-const ENDX = -2.62, Z0 = 5.3;
+const ENDX = -2.62, Z0 = 4.8;
 
 function block(R, plan) {
   const w = (s, n) => plan.an(s, n), o = stadt(R, { stimmung: 'tag', schatten: 30 }), P = o.punkte, cam = new Kamera(52), B = new Buehne(o, 'tag'); welt(o, 'stadt', [[-24, 14, -9.6, 9.6]], { gasse: true }).reaktion(plan.an('smash') - 0.05, [-2, 1, 4]);
@@ -39,7 +39,7 @@ function block(R, plan) {
   const gaff = [[1, 10.6, 7.6], [4, 11.8, 7.0], [7, 9.4, 7.0]].map(([i, x, z]) => { const f = B.fig(LOOKS['passant' + (i + 1)] || LOOKS.oma); return { f, x, z }; });
   // Schlauch: vom Loeschzug zum Fahrerfenster, durch den Wagen, zum Hydranten
   const BODEN = [[3.6, 0.95, -0.35], [2.7, 0.12, 0.5], [1.0, 0.07, 1.5], [-0.5, 0.16, 2.6], [-1.15, 0.85, 3.25]];
-  const bahn = new THREE.CatmullRomCurve3([[-1.15, 0.85, 3.25], [ENDX + 0.75, 1.28, 3.95], [ENDX + 0.3, 1.12, Z0 - 0.95], [ENDX + 0.24, 1.0, Z0], [ENDX + 0.22, 1.1, Z0 + 0.92], [ENDX + 0.7, 0.72, Z0 + 1.45], [-1.0, 0.5, 6.75], [-0.35, 0.6, 6.3], [-0.16, 0.66, 6.02]].map((p) => new V(...p)), false, 'centripetal'), LN = 40, BP = bahn.getSpacedPoints(LN);
+  const bahn = new THREE.CatmullRomCurve3([[-1.15, 0.85, 3.25], [ENDX + 0.75, 1.28, 3.95], [ENDX + 0.3, 1.12, Z0 - 0.95], [ENDX + 0.24, 1.0, Z0], [ENDX + 0.22, 1.1, Z0 + 0.92], [ENDX + 0.65, 0.5, Z0 + 1.5], [-1.35, 0.22, 6.65], [-0.75, 0.3, 6.6], [-0.3, 0.58, 6.3], [-0.12, 0.66, 6.05]].map((p) => new V(...p)), false, 'centripetal'), LN = 40, BP = bahn.getSpacedPoints(LN);
   const schlauchBis = (u) => { const n = Math.max(2, Math.floor(u * LN) + 1), L = BP.slice(1, n).map((p) => p.toArray()); L.push(bahn.getPointAt(klemm(u, 0.02, 1)).toArray()); return [...BODEN, ...L.filter((_, i) => i % 3 === 2 || i === L.length - 1)]; };
 
   return { scene: o.scene, look: o.look, cam, zeige(T) {

@@ -13,7 +13,7 @@ import { Fahrzeug } from './fahrzeuge.js';
 
 // ---------- 1 (0-4,1): ein einziger Tiefflug, Briefkasten um Briefkasten, am Ende steigt die Kamera ueber die abgeraeumte Strasse ----------
 const tat = (plan) => ({ id: 'tat', ab: 0, bau(R, plan, S) {
-  const li = 'tag', o = vorstadt(R, { stimmung: 'tag', zaun: false }), P = o.punkte, cam = new Kamera(50), L = limo(o, DALE, li, { opt: { fensterFL: 1 } });
+  const li = 'tag', o = vorstadt(R, { stimmung: 'tag', zaun: false }), P = o.punkte, cam = new Kamera(50), fern = fernwelt(o, { ort: 'vorstadt', skyline: [[1000, -60, 1.15], [-1130, 520, 0.6]] }), volk0 = leben(o, { ort: 'vorstadt', autos: 0, raeder: 0, dichte: 0.8, sperre: [[-70, 60, -5.6, 5.6]] }), L = limo(o, DALE, li, { opt: { fensterFL: 1 } });
   const v = 31, tE = plan.an('every') + 0.02, tV = plan.an('goes') + 0.16, xW = (t) => -1.8 + v * (t - tE), n = 8, takt = (tV - tE) / (n - 1);
   P.ampel.stelle('rot'); P.schildKlein.zeige(false); A.einfahrten(o, [[0, 'stufe'], [1, 'gelaende'], [2, 'kombi'], [5, 'stufe'], [8, 'gelaende']]);
   // Querverkehr an der Ampel muss voll bremsen
@@ -29,7 +29,7 @@ const tat = (plan) => ({ id: 'tat', ab: 0, bau(R, plan, S) {
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const x = xW(t), z = 1.2 + 0.25 * Math.sin((t - tE) * 3.1) * weich(1.6, 2.2, t); L.g.position.set(x, 0, z); L.g.rotation.y = -0.03 * Math.cos((t - tE) * 3.1) * weich(1.6, 2.2, t);
     L.a.zeige({ strecke: x, nick: 0.025, roll: 0.02 * Math.sin(t * 5), federn: 0.008 * Math.sin(t * 41), fensterFL: 1 }, t);
-    anAuto(cam, { p: [x, 0, 1.2] }, [[0, [1.5, 1.5, -5.2], [0.3, 1.55, 0], 45], [0.95, [-1.9, 1.5, -5.0], [1.3, 1.65, 0], 46], [1.95, [-10.2, 1.35, -1.8], [7, 1.95, -0.3], 54], [2.75, [-15.0, 2.6, -1.3], [8, 2.0, -0.5], 57], [3.45, [-22.0, 6.4, -1.7], [8, 1.3, -1.6], 55], [4.15, [-34.5, 10.4, -3.6], [0, -0.4, -3.4], 54]], t, { wackeln: 0.006 });
+    anAuto(cam, { p: [x, 0, 1.2] }, [[0, [1.2, 1.5, -5.4], [0.7, 1.55, 0], 46], [0.95, [-2.6, 1.5, -5.2], [1.4, 1.65, 0], 47], [1.95, [-10.4, 1.35, -2.5], [7, 1.95, 0.4], 54], [2.75, [-15.0, 2.6, -1.3], [8, 2.0, -0.5], 57], [3.45, [-22.0, 6.4, -1.7], [8, 1.3, -1.6], 55], [4.15, [-34.5, 10.4, -3.6], [0, -0.4, -3.4], 54]], t, { wackeln: 0.006 });
     const br = Math.max(0, t + 0.35); quer.g.position.set(-69.6, 0, 8.2 + 9 * Math.exp(-br * 4.5)); quer.zeige({ nick: -0.05 * Math.exp(-br * 2.5), licht: 1, strecke: -quer.g.position.z }, t);
     KA.forEach((k, i) => { const s = t - (tE + i * takt), a = (i * 0.618) % 1; k.gruppe.scale.setScalar(1.25 + 0.5 * klemm(s * 6)); k.flug(s, [v * (0.42 + 0.26 * a), 6.2 + 1.8 * a, -k.seite * (4.6 + 2.6 * a)], [6 + 5 * a, 4 - 8 * a, 8 - 3 * a]); }); KA[7].zeige(t < tV);
     L.f.zeige({ gesicht: { augen: 'halb', brauen: 'frech', mund: t < 0.35 ? 'grinsen' : 'zaehne' }, lenk: 0.25 * Math.sin(t * 7), ...(t < 1.5 ? { schaut: cam } : {}) }, cam, t);
@@ -46,7 +46,7 @@ const tat = (plan) => ({ id: 'tat', ab: 0, bau(R, plan, S) {
 // ---------- 2 (4,1-9,6): am nackten Pfosten. Die Kamera zieht in einem Bogen zurueck auf die Strasse, bis sein Wagen mit dem Kasten im Kuehlergrill dasteht ----------
 const verkauf = (plan) => ({ id: 'verkauf', ab: plan.an('An') - 0.05, bau(R, plan, S) {
   const st = 'nachmittag', o = vorstadt(R, { stimmung: st, kreuzung: false, zaun: false }), P = o.punkte, cam = new Kamera(46), li = licht(o, st), wort = (w, n) => plan.an(w, n);
-  A.kahl(o, true); P.schildKlein.zeige(false); A.einfahrten(o, [[2, 'kombi'], [5, 'stufe'], [6, 'gelaende'], [7, 'stufe']]);
+  A.kahl(o, true); P.schildKlein.zeige(false); A.einfahrten(o, [[2, 'kombi'], [5, 'stufe'], [6, 'gelaende'], [7, 'stufe']]); fernwelt(o, { ort: 'vorstadt', skyline: [[1000, 40, 1.1], [-1130, 520, 0.6]] }); leben(o, { ort: 'vorstadt', autos: 0, dichte: 0.8, sperre: [[-14, 16, -3.6, 13]] });
   const K0 = P.briefkaesten[4].pfosten.parent.position, xK = K0.x, zK = K0.z, tS = wort('mailboxes') + 0.1, tZ = wort('nobody') - 0.1, tN = wort('seventy', 2) - 0.1;
   const dale = new Figur(VERKAEUFER, { licht: li }), frau = new Figur(LOOKS.nachbarin, { licht: li }); o.scene.add(dale.g, frau.g); dale.g.position.set(xK + 0.95, 0, 3.75); frau.g.position.set(xK - 0.7, 0.05, 5.4);
   const ware = H.briefkasten(o.W, { c: 0xf6f6f2, nummer: 24 }).kasten, koffer = requisite('koffer', { art: 'muster', farbe: 0xc9762f }); ware.scale.setScalar(1.25); o.scene.add(ware, koffer);
@@ -84,8 +84,8 @@ const heldenkuchen = (r) => { const g = new H.THREE.Group(), T3 = H.THREE, kr = 
 
 // ---------- 3 (9,6-13,4): Kamera faehrt rueckwaerts vor ihm her, hinter ihm schiessen die acht Kaesten hoch; am Ende die Dame mit dem Kuchen ----------
 const verkauft = (plan) => ({ id: 'verkauft', ab: plan.an('They') - 0.05, rein: { art: 'reiss', dauer: 0.26 }, bau(R, plan, S) {
-  const st = 'tag', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(46), li = licht(o, st), n = 8, D = 2.35, X0 = -23.4, tA = S.ab + 0.02, tE = plan.an('and', 2) - 0.02, xD = (t) => X0 - 1.7 + (n * D + 1.2) * (1 - an(tA, tE, t)) - 0.0, F = [0xf6f6f2, 0x2c4a86, 0xd8323c, 0xf6f6f2, 0x2f6a45, 0xf2c230, 0xf6f6f2, 0x2c4a86], wo = (i) => X0 + (n - 1 - i) * D, takt = (i) => tA + ((n * D + 1.2 - 1.7 - (wo(i) - X0)) / (n * D + 1.2)) * (tE - tA);
-  A.kahl(o); P.schildKlein.zeige(false); A.einfahrten(o, [[4, 'stufe'], [3, 'gelaende'], [6, 'kombi'], [7, 'stufe']]);
+  const st = 'tag', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), P = o.punkte, cam = new Kamera(46), li = licht(o, st), n = 8, D = 2.35, X0 = -21.0, tA = S.ab + 0.02, tE = plan.an('and', 2) - 0.02, xD = (t) => X0 - 1.7 + (n * D + 1.2) * (1 - an(tA, tE, t)) - 0.0, F = [0xf6f6f2, 0x2c4a86, 0xd8323c, 0xf6f6f2, 0x2f6a45, 0xf2c230, 0xf6f6f2, 0x2c4a86], wo = (i) => X0 + (n - 1 - i) * D, takt = (i) => tA + ((n * D + 1.2 - 1.7 - (wo(i) - X0)) / (n * D + 1.2)) * (tE - tA);
+  A.kahl(o); P.schildKlein.zeige(false); A.einfahrten(o, [[4, 'stufe'], [3, 'gelaende'], [6, 'kombi'], [7, 'stufe']]); fernwelt(o, { ort: 'vorstadt', skyline: [[1000, 60, 1.15], [-1130, 520, 0.6]] }); leben(o, { ort: 'vorstadt', autos: 1, spuren: [-1], raeder: 0, dichte: 0.8, sperre: [[-34, 2, 0.2, 9]] });
   const band = H.mat(0xb9c0c9, { roughness: 0.45, metalness: 0.3 }), KA = F.map((c, i) => { const k = H.briefkasten(o.W, { c, nummer: 10 + i * 2 }); k.gruppe.position.set(wo(i), 0.05, 4.95); k.gruppe.rotation.y = -Math.PI / 2 - 0.3; o.scene.add(k.gruppe); for (const [y, r] of [[0.13, 0.1 + i * 0.2], [0.13, 1.7 - i * 0.15]]) { const b = new H.THREE.Mesh(new H.THREE.TorusGeometry(0.145, 0.022, 6, 24), band); b.scale.set(1, 1.12, 1.9); b.position.set(0, y, 0.12 - 0.3 * (r > 1)); b.rotation.set(0.12 * r, 0.1 - 0.1 * r, 0); k.kasten.add(b); }
     const s = H.malflaeche(0.5, 0.26, (x, w, h) => { x.fillStyle = '#fff6e4'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d3141f'; x.lineWidth = h * 0.09; x.strokeRect(h * 0.08, h * 0.08, w - h * 0.16, h * 0.84); H.schreibe(x, 'SOLD', w / 2, h * 0.54, h * 0.74, { f: '#d3141f', max: w * 0.8 }); }, { leucht: 0.5 }); s.userData.male(1); s.rotation.set(0, 0, 0.18 - 0.09 * (i % 4)); k.gruppe.add(s); s.position.set(0, 1.62, 0.1); return { k, s }; });
   const dale = new Figur(VERKAEUFER, { licht: li }), oma = new Figur(LOOKS.kuchendame, { licht: li }), volk = A.leute(o, li, [0, 2, 4, 6].map((i, j) => [wo(i) + 0.3, 6.5 + 0.25 * (j % 2), 'steht', 'nachbar' + (j * 2 + 1)]).concat([[wo(1), 7.3, 'jubelt', 'nachbar4'], [wo(5), 7.2, 'winkt', 'nachbar10'], [wo(3) - 0.6, 7.5, 'klatscht', 'nachbar6']])); o.scene.add(dale.g, oma.g);
