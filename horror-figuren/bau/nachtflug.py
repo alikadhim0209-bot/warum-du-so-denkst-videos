@@ -8,14 +8,14 @@ OBER = ('Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips')
 @figur
 def nf_du():         # Du: Mitte zwanzig, dunkle Locken, senfgelber Pullover (Aermel auch in der Ich-Kamera gut zu erkennen)
     f = Figur(dict(name='Du', makro=dict(gender=.86, age=.45, muscle=.45, weight=.42, height=.55), form={**GROSS, 'head/head-oval': .7, 'nose/nose-scale-vert-decr': .3, 'mouth/mouth-lowerlip-volume-incr': .4, 'chin/chin-height-decr': .2}, farben=dict(haut='#c08d6a', lippe='#94534a', wange='#b57a62', ringstark=.45, ring='#7c5552')))
-    f.striche_gesicht(ringe=1, brauen=.07, braue='#1c1412').augen(rp=.12, ri=.38, iris='#5b3a22').mund(zahn='#f3ede0')
+    f.striche_gesicht(jung=1, ringe=1, brauen=.07, braue='#1c1412').augen(rp=.12, ri=.38, iris='#5b3a22').mund(zahn='#f3ede0')
     f.haar(dict(pony=30, seite=0, hinten=-28, farbe='#251a17', breite=13, wild=1.3, dicke=.15, bausch=.8, stirn=40))
     return f.kleid('toigo_wool_pants', ['#2c3244']).kleid('shoes05', ['#d8d2c4', '#7a3a34']).kleid('toigo_fisherman_sweater', ['#d29a2c'], lift=.10, falten=.05)
 
 @figur
 def nf_kind():       # Maedchen, etwa acht: Streifenpullover, lange Hose, zwei Zoepfe, Turnschuhe
     f = Figur(dict(name='Maedchen', makro=dict(gender=.1, age=.235, muscle=.4, weight=.48), form={'lr:eyes/eye-scale-incr': .9, 'lr:eyes/eye-height2-incr': .3, 'lr:cheek/cheek-volume-incr': .5}, kopf=1.08, farben=dict(haut='#ecd0bd', lippe='#c47a74', wange='#e2a596', ringstark=.2)))
-    f.striche_gesicht(brauen=.035, braue='#8a5a34', form='duenn', ringe=0, lid=.032, nase=0).augen(rp=.13, ri=.42, iris='#5a7a4a').mund(gross=.9)
+    f.striche_gesicht(jung=1, brauen=.035, braue='#8a5a34', form='duenn', ringe=0, lid=.032, nase=0).augen(rp=.13, ri=.42, iris='#5a7a4a').mund(gross=.9)
     f.haar(dict(pony=12, seite=-20, hinten=-34, farbe='#a5622e', breite=18, wild=.6, dicke=.10, scheitel=8))
     K = f.kf; S = K.skal
     for sg in (1, -1):   # zwei geflochtene Zoepfe ueber die Schultern nach vorn
