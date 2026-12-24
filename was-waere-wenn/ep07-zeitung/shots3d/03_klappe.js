@@ -77,7 +77,8 @@ module.exports = (S, T) => {
   // ===== Z9, 10: die Regel =====
   H.bild(9, k => { k.sfx('paper', .1, .25); H.voll(k, 'e7_stapelnah', { n: 13, raus: [[0, 0], [.3, 0], [1.1, .22, 'io']], sack: 0, hand: 'jule', x: 860, y: 520, s: 1.05 }); }, { grund: 'holz' });
   nahS([9, 'im'], 'jule', k => jule(k, JW, -24, { emo: 'neutral', noblink: true, look: [.5, 0], arms: [[0, 'down'], [.2, { L: [.42, .3, 'open', 0, 'front', undefined, .6], R: [.24, .95, 'relax'] }]] }), [.3, 1, 'lin']);
-  S(10, 'e7_strasse_c', { fahrt: 'e7_strasse_e7a_turm' }, k => { k.weg(.5); k.sfx('bell', .35, .22); k.cam([[0, 960, 540, 1], [2, 960, 540, 1.07, 'lin']]); H.uhr(k, [62.22, -1.5, 14.18], 20, 0, 1.43, { art: 'zeiger' }); });
+  // Jule stellt es sich vor: die Zeiger laufen von 20 Uhr weiter bis Punkt sechs, dann erst die Glocke (die wichtigste Regel der Folge)
+  S(10, 'e7_strasse_c', { fahrt: 'e7_strasse_e7a_turm' }, k => { k.weg(.5); const u = k.kf([[0, 0], [.2, 0], [.8, 1, 'io']]), mi = 120 * u; k.sfx('bell', .88, .3); k.cam([[0, 960, 540, 1], [2, 960, 540, 1.07, 'lin']]); H.uhr(k, [62.22, -1.5, 14.18], 8 + 10 * u - mi / 60, mi, 1.43, { art: 'zeiger' }); });
   Z([10, 'Altpapier'], 'TO.a_prof', k => { k.sfx('paper', .1, .35); szeneP(k, { arms: { L: [.24, .95, 'relax'], R: [[-.05, .4, 'grip', 0, 'front', undefined, .75]][0] }, hold: { R: H.halt('jule14z', 'e7_butterbrot', { s: 1.25, x: 45, y: -14 }) }, look: [.2, .7] }); }, { weg: .8, cam: [820, 540, 1.15] });
 
   // ===== Z11 Butterbrot im Vanilleeis-Zettel =====
