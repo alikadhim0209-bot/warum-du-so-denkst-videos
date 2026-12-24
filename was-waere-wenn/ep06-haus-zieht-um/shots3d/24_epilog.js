@@ -63,7 +63,7 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
   Z(8, 'kreisel_t_quer', k => {
     k.prop('e6d_autoschatten', { welt: [[0, -2.7, -9.5], [k.d + .1, -.2, -9.5, 'lin']], schatten: 0, weit: 2.6, unten: .7, tiefe: .06 });
     tonne(k); A(k, 'mama', 'kueche', -90, { look: [-.3, .2] }); auto(k, 0, -2.7, -.2, 0, k.d + .1, -9.5, { schlag: 0, f: ROT, fahrer: 'schirip', offen: 1, fw: 45, fpose: { emo: 'deadpan', talk: H.stimme(k, 'SCHIRI') } });
-  });
+  }, { weg: 0, cam: [[0, 960, 540, 1], [2.6, 975, 545, 1.05, 'lin']] });
   const BALL = { arms: { R: [.18, .93, 'relax'], L: [.34, .42, 'palm', 0, 'front', undefined, .45] }, hold: { L: { p: 'e6_ball', nudel: 1, y: -40, x: 0, under: false } } };
   const mamaBall = (k, o = {}) => A(k, 'mama', 'kueche', -100, { ...BALL, emo: 'deadpan', noblink: true, ...o });
   Z(9, 'kreisel_t_kfen', k => { mamaBall(k, { dreh: -12, kopf: [[0, -48], [1.0, 20]], look: [[0, -.5, .1], [1.0, .4, .1]] }); }, { weg: [0, .3, 'lin'] });
