@@ -65,13 +65,13 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 2 Von der Seite, Zeitlupe: wer steht wo
   S([1, 'stehen'], 'sportplatz_a', { fahrt: 'sportplatz_hoo2' }, k => {
-    const u = k.t / k.d; k.weg([.42, .76, 'lin']); k.sfx('suspense_hit', 0, .7); k.sfx('heart', .5, .8); k.sfx('heart', 1.0, .8);
+    const u = k.t / k.d; k.weg([.54, .76, 'lin']); k.sfx('suspense_hit', 0, .7); k.sfx('heart', .5, .8); k.sfx('heart', 1.0, .8);
     wart(k, { hoehe: .3 + .12 * u, rot: 58 + 12 * u }); kinder(k); taube(k, { hoch: 1.98 + .06 * u }); brandt(k); du(k, { legs: 'stand', arms: 'down', zu: [-4, 1.5], emo: 'neutral', rot: 0, lean: 0 }); schuetze(k, { lean: -10 - 4 * u });
     k.prop('ball', { welt: [-1.75 + .55 * u, 1.55], hoch: .78 + .12 * u, s: 1.08, breit: .13, spin: k.t * 2.5 });
   });
   // 3 Im Gras: beide Fuesse stehen noch. Noch.
   S([1, 'einem'], 'sportplatz_a', { fahrt: 'sportplatz_hoo3' }, k => {
-    const u = k.t / k.d; k.weg([0, .5, 'lin']); k.schaerfe(2.2, 7); k.sfx('heart', .1, .9); k.sfx('heart', .6, .9);
+    const u = k.t / k.d; k.weg([0, .25, 'lin']); k.schaerfe(2.2, 7); k.sfx('heart', .1, .9); k.sfx('heart', .6, .9);
     schuetze(k); k.prop('ball', { welt: [-1.35 + .3 * u, 1.56], hoch: .86 + .06 * u, s: 1.08, breit: .13, spin: k.t * 2 });
     du(k, { legs: 'stand', arms: 'down', blick: 180, rot: 0, lean: 0 });
   });
@@ -127,7 +127,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 13 Neben Herrn Brandt. Er ruft gerade etwas. Dann faellt der Blick auf die Schuhe.
   S(7, 'sportplatz_a', { fahrt: 'sportplatz_hoo9' }, k => {
-    k.freeze(true); const s = k.w('Zeit') - .1; k.weg([0, .7, 'lin']); k.schaerfe(2.8, 5); k.sfx('hop', .02, .6); k.sfx('thud', .34, .3); wart(k);
+    k.freeze(true); const s = k.w('Zeit') - .1; k.weg([.1, .55, 'lin']); k.schaerfe(2.8, 5); k.sfx('hop', .02, .6); k.sfx('thud', .34, .3); wart(k);
     brandt(k, { blick: 196 }); du(k, { ...huepf(k, [[-.06, .4, [1.7, .8], [1.84, 1.3], .16]]), blick: 158, look: [[0, .3, -.6], [s, .3, -.6], [s + .1, .3, .9]], pitch: [[0, -.5], [s, -.5], [s + .35, 1, 'io']], emo: [[0, 'neutral'], [s + .4, 'smug']], noblink: true });
   });
   // 14 Die Schnuersenkel (DU von oben gesehen: nur die Haende)
@@ -168,7 +168,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   });
   // 18 Er hat es noch nicht ganz verarbeitet
   S([10, 'Herrn'], 'sportplatz_a', { fahrt: 'sportplatz_hoo9', off: .28 }, k => {
-    k.weg([.55, .95, 'lin']); k.schaerfe(2.8, 6); k.actor('torwart', { welt: [1.85, 4.35], zu: BR, ruhig, legs: 'sitfloor', emo: 'neutral', arms: 'lap' });
+    k.weg([.68, .9, 'lin']); k.schaerfe(2.8, 6); k.actor('torwart', { welt: [1.85, 4.35], zu: BR, ruhig, legs: 'sitfloor', emo: 'neutral', arms: 'lap' });
     brandt(k, { blick: 205, talk: 0, emo: 'deadpan', arms: 'down', lean: 0, tilt: [[0, 9], [.6, 3, 'io']], noblink: true, look: [0, 0], overHead: c => { c.translate(6, 18); P.draw(c, 'hook_abdruck', {}); } });
   });
   // 19 Ein Schritt
@@ -195,7 +195,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   // die anderen nach dem Sturz
   const herum = (k, o) => { const G = o.G || { kind2: [.95, 3.15], torwart: [1.75, 2.95], kind1: [-1.95, 2.7], kind3: [-1.65, .95] }; o = o.f || o; for (const n of ['kind2', 'torwart', 'kind1', 'kind3']) k.actor(n, { welt: G[n], ruhig, ...o(n, G[n]) }); };
   const AM = [-.6, 1.75];
-  const flach = (k, o = {}) => { const W0 = [.55, 1.75], p = k.p3(W0), s = o.li === false ? 1 : -1; k.actor('brandt', { welt: W0, ruhig, rot: s * 92, dreh: -s * 15, dy: .34 * p.ppm, emo: 'angry', arms: 'down', breit: .6, ...o }); };
+  const flach = (k, o = {}) => { const W0 = [.55, 1.75], p = k.p3(W0), s = o.li === false ? 1 : -1; k.actor('brandt', { welt: W0, ruhig, rot: s * 92, dreh: -s * 15, dy: .34 * p.ppm, emo: 'angry', arms: 'behind', breit: .6, ...o }); };
   // 22 Alle gucken dich an. Aus deiner Sicht, zwoelf Meter weit weg
   S(12, 'sportplatz_a', { fahrt: 'sportplatz_hoo14' }, k => {
     const g = k.w('gucken') - .05, v = { torwart: 0, kind2: .1, kind1: .05, kind3: .16 }; k.weg([0, .8, 'lin']); k.sfx('swish', g + .1, .6);
@@ -209,17 +209,12 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
     herum(k, () => ({ zu: F, arms: 'down', emo: 'neutral' })); flach(k, { li: true });
     if (k.t > z) { const a = k.p3(-5.0, 11.6, .02), b = k.p3(-.1, 2.6, .02); mass(k, [a.x, a.y], [a.x + (b.x - a.x) * k.p01(z, z + .5), a.y + (b.y - a.y) * k.p01(z, z + .5)], 1, 16); const q = k.p3(-2.2, 6.0, .02); k.text('12 m', { at: [q.x + 130, q.y - 10], size: 78, t0: z + .4, color: '#ffd23e' }); }
   });
-  // 24 Beide Fuesse am Boden. DU sieht selbst nach.
+  // 24 Beide Fuesse am Boden. DU sieht selbst nach. "Ich hab mich nicht bewegt."
   S([12, 'und', 1], 'sportplatz_a', { fahrt: 'sportplatz_hoo12' }, k => {
-    const f = k.w('Füße') - .1; k.weg([.0, .35, 'lin']); k.schaerfe(4, 4);
-    k.actor('du10', { welt: F, zu: [-1, 3], ruhig, emo: 'neutral', arms: 'behind', look: [[0, 0, 0], [f, 0, 0], [f + .08, 0, 1], [f + .62, 0, 1], [f + .7, 0, 0]], pitch: [[0, 0], [f, 0], [f + .25, 1.1, 'io'], [f + .6, 1.1], [f + .85, 0, 'io']], noblink: true });
+    const f = k.w('Füße') - .1, b = k.d - .28; k.weg([[0, 0], [k.d, 1, 'lin']]); k.schaerfe(3.2, 4);
+    k.actor('du10', { welt: F, zu: [-1, 3], ruhig, arms: 'behind', emo: [[0, 'neutral'], [f + .9, 'deadpan']], look: [[0, 0, 0], [f, 0, 0], [f + .08, 0, 1], [f + .55, 0, 1], [f + .63, 0, 0], [b, 0, 0], [b + .1, .9, 0]], pitch: [[0, 0], [f, 0], [f + .25, 1.1, 'io'], [f + .55, 1.1], [f + .8, 0, 'io']], noblink: true });
   });
-  // 25 "Ich hab mich nicht bewegt."
-  S(13, 'sportplatz_a', { fahrt: 'sportplatz_hoo12' }, k => {
-    k.weg([.85, 1, 'lin']); k.schaerfe(2.6, 5); const b = k.we('bewegt');
-    k.actor('du10', { welt: F, zu: [-1, 3], ruhig, emo: 'deadpan', arms: 'behind', look: [[0, 0, 0], [b - .1, 0, 0], [b, .9, 0]], noblink: true });
-  });
-  // 26 "Das ist ja das Problem." Und die Taube landet auch.
+  // 25 "Das ist ja das Problem." Und die Taube landet auch.
   S(14, 'sportplatz_a', { fahrt: 'sportplatz_hoo13' }, k => {
     const l = k.we('Problem') + .3; k.weg([.6, 1, 'lin']); k.schaerfe(1.8, 7); k.sfx('flap', l - .4, .6); k.sfx('plopp', l, .6);
     const b = k.kf([[0, 0], [l - .02, 0], [l + .06, 1, 'out'], [l + .25, 0]]), py = k.kf([[0, -900], [l - .45, -900], [l, 0, 'out']]);

@@ -142,7 +142,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   S([1, 'der', 2], 'zoo_a', { fahrt: 'zoo_zoo4' }, k => { const z = k.w('steht'); k.weg([[0, 0], [z - .12, .0], [z + .55, 1, 'io']]); k.schaerfe(3.4, 4); gue(k, { chew: 1, lid: .5 }); k.sfx('munch', .05, .5); k.sfx('drip', z + .5, .5); });
   // 6 Vom Wasser aus: DU will das auch wissen
   S(2, 'zoo_c', { fahrt: 'zoo_zoo5' }, k => {
-    k.weg([0, .4, 'lin']); k.schaerfe(6.5, 4); leute(k); eis(k); du(k, { arms: GRIFF, look: [[0, -.7, .1], [.9, -.7, .1], [1.0, .6, .1]], kopf: [[0, -24], [.9, -24], [1.5, 22, 'io']] }); schar(k);
+    k.weg([.09, .47, 'lin']); k.schaerfe(6.5, 4); leute(k); eis(k); du(k, { arms: GRIFF, look: [[0, -.7, .1], [.9, -.7, .1], [1.0, .6, .1]], kopf: [[0, -24], [.9, -24], [1.5, 22, 'io']] }); schar(k);
   });
   // 7 "... in der Gruppe anfuehlt": den Weg entlang, der Mann mit dem Eis vorn. DU probiert Gleichgewicht
   S([2, 'Gruppe'], 'zoo_d', { fahrt: 'zoo_zoo6' }, k => {
@@ -182,7 +182,7 @@ module.exports = (S, { P, EASE, rnd, kf, shape, line, rr, ell, poly, smooth, tub
   // 16 Beide Fuesse: Schuhe von ganz unten
   S([5, 'Beide'], 'zoo_d', { fahrt: 'zoo_zoo12' }, k => {
     k.freeze(true); const b = k.w('Beide'), f = k.w('Füße'); k.weg([0, .7, 'lin']); k.cam([960, 640, 1.12]); k.schaerfe(2.6, 9); schar(k);
-    du(k, { blick: 20, arms: 'behind', squash: [[b, 0], [b + .1, .03], [b + .25, 0], [f, 0], [f + .1, .03], [f + .25, 0]] }); k.sfx('tock', b); k.sfx('tock', f);
+    du(k, { blick: 20, arms: 'behind', squash: [[b, 0], [b + .1, .08], [b + .25, 0], [f, 0], [f + .1, .08], [f + .25, 0]] }); k.sfx('tock', b); k.sfx('tock', f);
   });
   // 17 Und alles steht immer noch: Totale, Kamera steht auch
   S([5, 'Und'], 'zoo_a', { fahrt: 'zoo_zoo2' }, k => { k.freeze(true); k.weg(.85); vogel(k); mitG(k, { leg: 1, turn: 1 }); fisch(k); leute(k); eis(k, eisLos); waffel(k); du(k, { blick: [[0, 90], [.35, 90], [.9, 20, 'io']], arms: [[0, 'down'], [.45, 'shrug']] }); });

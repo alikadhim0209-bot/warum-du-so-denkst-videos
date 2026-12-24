@@ -145,7 +145,7 @@ module.exports = (S, { P, shape, line, rr, ell, poly, smooth, col, INK, Look, rn
   S(6, 'strasse_a', { fahrt: 'strasse_pau9' }, k => {
     const n = k.w('nicht'), z = k.w('zurück') + .1; welt(k, { opa: 0, vogel: 0, ball: 0 }); k.weg(.5); k.schaerfe(5, 2);
     du(k, { welt: [-2.62, -4.1, .14], blick: 76, emo: [[0, 'smile'], [n, 'neutral']], noblink: true, tilt: [[0, 0], [z, 0], [z + .4, 7]], arms: [[0, winkt(k, k.t, 1)], [z, TRAEGT]], hold: { L: UNTERM } });
-    const q = k.p3(AX - .3, AY + .36, 1.0), m = q.ppm; k.draw(c => { c.fillStyle = '#26304f'; c.beginPath(); c.ellipse(q.x - m * .02, q.y + m * .03, m * .3, m * .075, -.03, 0, 7); c.fill(); }); // Schoss im Schatten
+    const q = k.p3(AX - .3, AY + .36, 1.0), m = q.ppm; k.draw(c => { c.fillStyle = '#283957'; c.beginPath(); c.ellipse(q.x - m * .02, q.y + m * .03, m * .3, m * .075, -.03, 0, 7); c.fill(); }); // Schoss im Schatten
   });
   // 18 "Unhoeflich." Und hinter DU geht es weiter
   S([6, 'Unhöflich'], 'strasse_a', { fahrt: 'strasse_pau11' }, k => {
