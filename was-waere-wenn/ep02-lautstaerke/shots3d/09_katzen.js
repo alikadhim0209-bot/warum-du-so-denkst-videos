@@ -5,13 +5,13 @@ module.exports = (S, L) => {
   const T = 'e2b_strasse_tag', K = 'e2b_keller_nacht', f = id => ({ fahrt: 'e2b_strasse_e2b_' + id }), DU = [-8.95, .5], PE = [-7.5, .5], FS = [-6.05, .1], MS = [-12.0, 1.75], H = B.sitzhoehe(0);
   const { ARMS } = require('../../engine/rig'), { A3 } = require('../../engine/rig2'); ARMS.katzen_finger = { L: [.1, -.5, 'point', 0, 'front'], R: [.1, -.5, 'point', 0, 'front'] }; A3.katzen_finger = { k: [168, 34], aus: 1 }; // Zeigefinger in den Ohren, Ellbogen aussen
   const FINGER = 'katzen_finger', AUS = -11, RUF = 'katzen_ruf', RUFH = { L: { p: 'katzen_hand', s: 1, d: -1, under: false }, R: { p: 'katzen_hand', s: 1, d: 1, under: false } }; // Trichter: geschlossene Haende links und rechts neben dem Mund
-  ARMS.katzen_ruf = { L: [.1, -.3, 'fist', 0, 'front'], R: [.1, -.3, 'fist', 0, 'front'] }; A3.katzen_ruf = { k: [92, 118], aus: 1 };
+  ARMS.katzen_ruf = { L: [.1, -.3, 'fist', 0, 'front'], R: [.1, -.3, 'fist', 0, 'front'] }; A3.katzen_ruf = { k: [106, 118], aus: 1 };
 
   // ---------- Requisiten ----------
   P.reg('katzen_kissen', (c, o) => { shape(c, smooth([[-112, -8], [-120, -46], [-60, -64], [0, -58], [60, -64], [120, -46], [112, -8], [60, 2], [0, -2], [-60, 2]]), '#fff6e4', { lw: 8, shW: 20 }); if (o.delle) line(c, [[-40, -48], [0, -38], [40, -48]], 5, '#d9c8e8'); });
   const zettel = (c, s = 1, rand = 0) => { c.save(); c.scale(s, s); shape(c, rr(-84, -112 - rand, 168, 224 + rand, 4), '#fffdf2', { lw: 7, sh: false }); txt(c, 'VERMISST', 0, -84, 34, '#d9402f'); for (const d of [-1, 1]) shape(c, poly([[d * 42, -8], [d * 36, -58], [d * 6, -34]]), '#f29a3c', { lw: 0, sh: false }); shape(c, ell(0, 0, 44, 42), '#f29a3c', { lw: 0, sh: false }); for (const d of [-1, 1]) { c.beginPath(); c.arc(d * 15, -4, 5, 0, 7); c.fillStyle = col('#2a2f4a'); c.fill(); } txt(c, 'MIMI', 0, 78, 42, '#2a2f4a'); c.restore(); };
   // Rufhand: Finger zusammen, Handflaeche zum Mund gewoelbt (Ursprung = Handteller; o.d = Seite)
-  P.reg('katzen_hand', (c, o) => { const f = '#f0bd97'; c.save(); c.scale(o.d || 1, 1); c.rotate(-.2);
+  P.reg('katzen_hand', (c, o) => { const f = '#e9b48a'; c.save(); c.scale(o.d || 1, 1); c.rotate(-.2);
     shape(c, smooth([[-22, 26], [-29, 0], [-31, -30], [-27, -60], [-14, -71], [2, -69], [16, -58], [25, -34], [28, -4], [22, 24], [0, 34]]), f, { lw: 8, shW: 12, shC: 'rgba(130,40,80,.18)', hi: false });
     line(c, [[-12, -62], [-14, -24]], 5); line(c, [[5, -60], [1, -22]], 5); c.restore(); });
   P.reg('katzen_zettel', (c, o) => { c.translate(0, o.griff ? 162 : 0); zettel(c, o.g || 1, o.griff ? 58 : 0); /* oben freier Rand fuer die Hand */ });
@@ -73,11 +73,11 @@ module.exports = (S, L) => {
   const drei = (k, o = {}) => { wagen(k, o.du, { prop: { deichsel: AUS } }); pelin(k, o.pe); sommer(k, o.fs); };
   S([2, 'Hundertzwanzig'], T, f('katv'), k => { k.weg(0); drei(k, { pe: { blick: [[0, -10], [.5, -62]], arms: [[0, 'down'], [.45, FINGER]], noblink: true }, fs: { emo: 'smile' } }); k.sfx('plopp', .75, .2); });
   S([2, 'einmal'], T, f('katd'), k => { k.weg([0, 1, 'sanft']); const r = k.l(3), h = k.w('fertig');
-    const w = wagen(k, { blick: [[0, 0], [h - .3, 0], [h + .2, -34]], arms: [[0, 'down'], [h - .25, RUF]], hold: k.t > h - .1 ? RUFH : undefined, emo: 'deadpan', tilt: 0, pitch: [[0, 0], [h, 0], [r - .1, -.18], [r, -.05]], dy: [[0, 0], [h + .1, 0], [r - .1, -7], [r + .1, 0]] }, { prop: { deichsel: AUS } });
-    if (k.t >= r) knall(k, DU[0] + .25, DU[1], 1.42, 120, [r], RING(4)); k.shake(r, .35, 10); k.sfx('bass_drop', r, .4); });
-  const RING = m => ({ r: .47, weit: 6.5, dauer: 1.6, m });
+    const w = wagen(k, { blick: [[0, 0], [h - .3, 0], [h + .2, -34]], arms: [[0, 'down'], [h - .25, RUF]], hold: k.t > h - .1 ? { ...RUFH, R: { ...RUFH.R, x: 22, y: 2 } } : undefined, emo: 'deadpan', tilt: 0, pitch: [[0, 0], [h, 0], [r - .1, -.18], [r, -.05]], dy: [[0, 0], [h + .1, 0], [r - .1, -7], [r + .1, 0]] }, { prop: { deichsel: AUS } });
+    if (k.t >= r) knall(k, DU[0] - .03, DU[1], 1.55, 120, [r], RING(4)); k.shake(r, .35, 10); k.sfx('bass_drop', r, .4); });
+  const RING = m => ({ r: .5, weit: 4.6, dauer: 1.8, m });
   const stumm = (k, o = {}) => { drei(k, { du: { blick: -34, arms: RUF, hold: RUFH }, pe: { blick: -62, arms: FINGER, noblink: true, emo: 'deadpan' }, fs: { emo: 'smile', noblink: true, tilt: 5 }, ...o }); };
-  S(3, T, { ...f('katt'), off: .54 }, k => { k.weg(0); k.mood('keine'); stumm(k); knall(k, DU[0] + .25, DU[1], 1.42, 120, [k.l(3)], { ...RING(8), r: .15 }); });
+  S(3, T, { ...f('katt'), off: .54 }, k => { k.weg(0); k.mood('keine'); stumm(k); knall(k, DU[0] - .03, DU[1], 1.55, 120, [k.l(3)], RING(5)); });
 
   // ---------- Die Katzen ----------
   S(4, T, f('katk'), k => { k.weg(0); const a = k.kf([[0, 0], [.1, 0], [.26, 1, 'out']]); k.prop('katzen_klappe', { welt: [-10.6, 7.22, .27], auf: a, kopf: k.kf([[0, 0], [.16, 0], [.42, 1, 'out']]), schatten: 0, dick: .02, tiefe: -.1 }); k.sfx('tock', .12, .6); });

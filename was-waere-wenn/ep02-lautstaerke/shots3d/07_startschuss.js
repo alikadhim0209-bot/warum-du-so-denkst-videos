@@ -1,5 +1,5 @@
 // Kapitel 7 startschuss: Truemmer. Wie es zum Keks kam (Handwagen, Socken, Irmi). Der Schrank antwortet spaeter. Los! In acht Richtungen.
-// Fahrten: klasse e2b_sta_* (zerstoerte Klasse, eigene Datei), e2b_schultor h1 h2 h3 st7 st8, e2b_sportplatz s1 s2 s5 sta_p1.
+// Fahrten: klasse e2b_sta_* (zerstoerte Klasse, eigene Datei), e2b_schultor sta_h1 h2 h3 st7 st8, e2b_sportplatz s2 sta_s1 sta_p1 sta_p2.
 module.exports = (S, L) => {
   const { P, shape, line, rr, ell, poly, smooth, rnd, col } = L, { fig, knall, keksmund, staub, ringe, txt } = require('./_ep2.js')(L), B = require('./_b');
   const Kl = id => ['klasse_' + (id[0] === 'a' ? 'a' : 'b'), { fahrt: 'klasse_e2b_sta_' + id }], Weg = id => ['e2b_schultor_weg', { fahrt: 'e2b_schultor_e2b_' + id }], Tor = id => ['e2b_schultor_tag', { fahrt: 'e2b_schultor_e2b_' + id }], Sp = id => ['e2b_sportplatz_tag', { fahrt: 'e2b_sportplatz_e2b_' + id }];
@@ -15,8 +15,8 @@ module.exports = (S, L) => {
     shape(c, rr(-150, -640, 98, 62, 5), '#fff6e0', { lw: 6, sh: false }); txt(c, 'ATLAS', -101, -608, 30, '#7a2440'); c.restore(); });
   // Beine von der Seite, Fersen auf der Wagenkante, vier Paar Socken uebereinander (vier Baende); o.zupf 0..1 zieht das oberste Band zurecht. Ursprung = Ferse
   P.reg('startschuss_socken', (c, o) => { const F = ['#e8453c', '#f4efe2', '#4db4ff', '#ffcf4a'];
-    for (const nah of [0, 1]) { c.save(); c.translate(nah ? 0 : 62, nah ? 0 : -34); const z = nah ? (o.zupf || 0) : 0;
-      shape(c, smooth([[-150, -98], [-150, -8], [-215, 70], [-260, 230], [-370, 230], [-330, 40], [-240, -80]]), '#3b3f63', { lw: 8, shW: 16 });
+    for (const nah of [0, 1]) { c.save(); c.translate(nah ? 0 : 62, nah ? 0 : -20); const z = nah ? (o.zupf || 0) : 0;
+      shape(c, smooth([[-150, -98], [-150, -8], [-215, 50], [-250, 125], [-350, 125], [-325, 40], [-245, -62]]), '#3b3f63', { lw: 8, shW: 16 });
       for (let i = 0; i < 4; i++) { const x = -196 + i * 44 - (i === 3 ? z * 20 : 0), b = 40 + i * 6; shape(c, rr(x, -52 - b, 130 - (i === 3 ? 20 : 0), b * 2, 22), F[i], { lw: 8, shW: 18 }); shape(c, rr(x - 6, -58 - b, 27, b * 2 + 12, 11), F[i], { lw: 7, sh: false }); for (let n = -3; n < 4; n++) line(c, [[x - 1, -52 + n * b * .27], [x + 14, -52 + n * b * .27]], 3, 'rgba(42,20,104,.35)'); }
       shape(c, smooth([[-34, -112], [6, -128], [22, -186], [52, -222], [86, -214], [100, -170], [98, -70], [84, -8], [44, 18], [-10, 12], [-36, 2]]), F[3], { lw: 9, shW: 30 }); shape(c, smooth([[34, -214], [60, -222], [88, -206], [97, -172], [66, -176], [34, -190]]), '#ff9a3c', { lw: 6, sh: false }); shape(c, smooth([[30, 17], [60, 10], [86, -14], [92, -44], [62, -32], [38, -8]]), '#ff9a3c', { lw: 6, sh: false }); c.restore(); } });
   P.reg('startschuss_blatt', c => { shape(c, poly([[-42, -56], [42, -60], [44, 54], [-40, 58]]), '#fffaf0', { lw: 7, shW: 10 }); for (let i = 0; i < 4; i++) line(c, [[-28, -30 + i * 20], [28 - i % 2 * 14, -31 + i * 20]], 4, '#2b4a9a'); });
@@ -54,14 +54,14 @@ module.exports = (S, L) => {
   // ---------- Der Handwagen ----------
   const ZIEH = { L: [.1, .6, 'grip', 0, 'front', undefined, -.55], R: [.24, .95, 'relax'] };
   const wagen = (k, welt, o = {}) => B.handwagen(k, { figur: 'du13', welt, blick: 0, ...o, st: { arms: { L: [.62, .2, 'open'], R: [.62, .2, 'open'] }, noblink: true, emo: 'neutral', sp: SOCKE, ...(o.st || {}) } });
-  S(2, ...Weg('h1'), k => { k.mood('schleich'); k.weg([.14, .56, 'lin']); const X = u => -3.5 + 7 * u, a = X(.14), b = X(.56), D = k.d;
+  S(2, ...Weg('sta_h1'), k => { k.mood('schleich'); k.weg([0, 1, 'lin']); const a = -2.52, b = .42, D = k.d;
     fig(k, 'kind2', 0, 0, 0, { welt: [[0, a - 2.15, .5], [D, b - 1.85, .5, 'lin']], legs: 'walk', arms: 'walk', emo: 'neutral', look: [.6, .2], noblink: true });
     const p = fig(k, 'pelin', 0, 0, 0, { welt: [[0, a + .95, 0], [D, b + .95, 0, 'lin']], legs: 'walk', arms: ZIEH, emo: 'deadpan', noblink: true }); wagen(k, [[0, a - .5, 0], [D, b - .5, 0, 'lin']], { hand: p.handL }); for (let i = 0; i < 4; i++) k.sfx('squeak', .15 + i * .58, .3); });
   // 6 Ein Stein: Luft anhalten
   S([2, 'Auf'], ...Weg('st7'), k => { k.weg(0); const h = .32, z = k.kf([[0, 0], [h, 0], [h + .1, .045, 'out'], [h + .24, 0, 'in']]); const pz = fig(k, 'pelin', 0, 0, -8, { welt: [[0, 1.06, .72], [k.d, 1.4, .68, 'lin']], legs: 'walk', arms: ZIEH, emo: 'deadpan', noblink: true }); wagen(k, [[0, -.62, .85, z], [k.d, -.3, .85, z, 'lin']], { hand: pz.handL, blick: -14, st: { arms: { L: [.6, .1, 'open'], R: [.6, .1, 'open'] }, emo: [[0, 'neutral'], [h, 'strain'], [h + .5, 'neutral']] } }); k.sfx('thud', h, .35); });
   // 7 Vier Paar
   S([2, 'in'], ...Weg('st7'), k => { k.weg(.12); const w = k.w('Socken'), u = k.kf([[0, 0], [w - .15, 0], [w + .1, 1.25, 'out'], [w + .35, .9]]); k.schaerfe(2.6, 5); const zp = Math.max(0, u);
-    wagen(k, [-.5, .9], { blick: -14, prop: { deichsel: -9 }, st: { emo: 'neutral', look: [[0, .5, .4], [w + .1, .5, .4], [w + .3, 0, 0]] }, zwischen: () => k.prop('startschuss_socken', { welt: [.02, .775, .7], zupf: zp, s: .74, schatten: 0 }) });
+    wagen(k, [-.5, .9], { blick: -14, prop: { deichsel: -9 }, st: { emo: 'neutral', look: [[0, .5, .4], [w + .1, .5, .4], [w + .3, 0, 0]] }, zwischen: () => k.prop('startschuss_socken', { welt: [.07, .76, .65], zupf: zp, s: .72, schatten: 0, tiefe: .22 }) });
     fig(k, 'pelin', .84, .6, 170, { legs: 'crouch', lean: 10, emo: 'deadpan', noblink: true, look: [0, .7], arms: { L: [.5 + zp * -.06, -.25, 'grip', 0, 'front', 0, .85], R: [.5 + zp * -.06, -.25, 'grip', 0, 'front', 0, .85] } }); k.sfx('swish', .3, .5); k.sfx('swish', w - .1, .7); });
   // 8 Irmi kommt dazu
   const DEI = { prop: { deichsel: -9 } }, TOR = [-.4, 1.0], IR = { L: [.5, .75, 'relax'], R: [.5, .3, 'pinch', 0, 'front', 0, .4] };
@@ -112,11 +112,11 @@ module.exports = (S, L) => {
   const chef = (k, o = {}) => fig(k, 'du13', -1.75, 4.4, 0, { z: .75, sp: SOCKE, noblink: true, ...o });
   const HOCH = { L: [.35, .85, 'relax'], R: [.25, -.12, 'point', 0, 'front', undefined, 1] };
   S(6, ...Sp('sta_p2'), k => { k.mood('spannung'); k.weg([0, .7, 'lin']); chef(k, { emo: 'smug' }); reihe(k); k.sfx('wind', .1, .3); k.sfx('bell', .3, .2); });
-  S([6, 'Acht'], ...Sp('s1'), k => { k.weg([0, .9, 'lin']); chef(k, { emo: 'smug' }); reihe(k); k.sfx('heart', .2, .6); k.sfx('heart', .95, .6); });
+  S([6, 'Acht'], ...Sp('sta_s1'), k => { k.weg([0, .9, 'lin']); chef(k, { emo: 'smug' }); reihe(k); k.sfx('heart', .2, .6); k.sfx('heart', .95, .6); });
   // 19 Einatmen. Los!
   S([6, 'der'], ...Sp('s2'), k => { const w = k.l(7); k.weg([0, .5, 'aus']); chef(k, { emo: [[0, 'smug'], [w - .05, 'determined']], pitch: [[0, 0], [w - .1, -.25, 'io'], [w + .05, .1, 'out']], arms: [[0, 'down'], [.2, HOCH]], dy: k.kf([[0, 0], [w - .1, -14, 'io'], [w + .1, 0, 'out']]), db: 140, ring: { zeiten: [w + .02, w + .24, w + .46] } }); reihe(k); k.sfx('bass_drop', w, .9); k.shake(w, .7, 11); });
   // 20 Der Ring rollt durch, keiner ruehrt sich
-  S([7, 'Los'], Sp('s1')[0], { ...Sp('s1')[1], off: .55 }, k => { k.weg(1); const w = k.l(7); knall(k, -1.5, 4.4, 1.9, 140, [w + .02, w + .24, w + .46], { weit: 7, dauer: 1.0, r: .3, m: 4 }); chef(k, { emo: 'determined', arms: HOCH }); reihe(k, i => ({ emo: 'surprised', lean: 22 })); k.shake(0, .35, 8); k.sfx('rumble', 0, .5); });
+  S([7, 'Los'], Sp('sta_s1')[0], { ...Sp('sta_s1')[1], off: .55 }, k => { k.weg(1); const w = k.l(7); knall(k, -1.5, 4.4, 1.9, 140, [w + .02, w + .24, w + .46], { weit: 7, dauer: 1.0, r: .3, m: 4 }); chef(k, { emo: 'determined', arms: HOCH }); reihe(k, i => ({ emo: 'surprised', lean: 22 })); k.shake(0, .35, 8); k.sfx('rumble', 0, .5); });
   // 21 Der Blick kuendigt an
   S(8, ...Sp('s2'), k => { k.weg([.5, .8, 'lin']); k.mood('froehlich'); const w = k.w('laufen'); chef(k, { emo: [[0, 'smug'], [w + .35, 'neutral']], arms: HOCH, look: [[0, .7, 0], [w, .7, 0], [w + .12, 0, .1], [w + .45, 0, .1], [w + .57, -.9, 0]], kopf: [[0, 0], [w + .5, 0], [w + .85, -40, 'io']] });
     if (k.t > .1) laeufer(k, 4, { welt: [[0, 1.7, 6.3], [k.d, -7.6, 6.5, 'lin']], blick: 180, legs: 'run', arms: 'run', emo: 'determined', lean: 6, nah: undefined }); k.hopSfx(.05, k.d, 5); });
