@@ -785,7 +785,11 @@ if '--fahrt' in sys.argv:
         g = dict(globals())
         g.update(sys._getframe(1).f_globals)
         g.update(ANSICHT=view, ANKER=anchors, fahrt=fahrt, gegenwand=gegenwand)
-        exec(compile(open(p).read(), p, 'exec'), g)
+        if os.path.exists(p):
+            exec(compile(open(p).read(), p, 'exec'), g)
+        import glob
+        for q in sorted(glob.glob(os.path.join(ROOT, 'sets', 'fahrten', 'e[0-9][a-z]_' + name + '.py'))):   # Fahrten einzelner Teile (Folge+Teil im Namen), z. B. e2c_kueche.py
+            exec(compile(open(q).read(), q, 'exec'), g)
         if '--view' in sys.argv:
             sys.stdout.flush()
             os._exit(0)

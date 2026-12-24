@@ -58,7 +58,7 @@ was wäre wenn,was wäre wenn du,lautstärke,dezibel,superkraft,lautlos,wie laut
 ## Thumbnails
 1. `thumbnail_1.jpg` – Lautstärke 200, Keks im Mund, Tante Irmi trinkt Kakao (Favorit)
 2. `thumbnail_2.jpg` – Niemand hört dich, null Dezibel im Wasser
-3. `thumbnail_3.jpg` – 0 gegen 194 Dezibel
+3. `thumbnail_3.jpg` – 0 gegen 200 Dezibel
 
 Neu bauen: `V2=1 node ep02-lautstaerke/thumbs.js`
 
