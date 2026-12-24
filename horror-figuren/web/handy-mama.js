@@ -14,7 +14,7 @@ export function handyBauen() {
   const sg = new THREE.ShapeGeometry(rr(SB, SH, .0068), 8), p = sg.attributes.position, uv = sg.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / SB + .5, p.getY(i) / SH + .5);
   const s = dazu(sg, mat('#ffffff', { art: 'licht', kraft: 1, map: tx, kante: 0 }), 0, 0, .00435); s.castShadow = false;
   const gl = document.createElement('canvas'); gl.width = 64; gl.height = 128; { const q = gl.getContext('2d'), a = q.createLinearGradient(0, 0, 64, 90); a.addColorStop(0, 'rgba(255,255,255,.55)'); a.addColorStop(.38, 'rgba(255,255,255,.22)'); a.addColorStop(.385, 'rgba(255,255,255,0)'); q.fillStyle = a; q.fillRect(0, 0, 64, 128); } const gt = new THREE.CanvasTexture(gl); const glas = dazu(sg.clone(), mat('#cfe0ff', { art: 'glas', deck: .16, map: gt, add: true }), 0, 0, .0047); glas.castShadow = false;
-  const li = new THREE.PointLight('#bcd4ff', .10, 1.1, 1.6); li.position.set(0, 0, .09); g.add(li); g.licht = li; g.schirm = s; let alt = ''; const G = c.getContext('2d');
+  const li = new THREE.PointLight('#ffdcc6', .10, 1.1, 1.6); li.position.set(0, 0, .09); g.add(li); g.licht = li; g.schirm = s; let alt = ''; const G = c.getContext('2d');
   g.zeige = (art, o = {}) => { const k = art + JSON.stringify(o, (n, x) => (x instanceof HTMLCanvasElement ? 'bild' : typeof x === 'number' ? Math.round(x * 100) / 100 : x)); if (k !== alt) { alt = k; G.save(); G.clearRect(0, 0, BR, HO); ANZEIGE[art](G, o); G.restore(); tx.needsUpdate = true; } return g; }; g.leinwand = c; return g;
 }
 const F = (g, gr, fett = 500) => (g.font = `${fett} ${gr}px "Liberation Sans", Arial, sans-serif`), kasten = (g, x, y, b, h, r) => { g.beginPath(); g.roundRect(x, y, b, h, r); g.fill(); };
