@@ -20,11 +20,11 @@ def tom():         # der Bruder, 33: kraeftig, dunkle Locken, kurzer Bart, Jeans
 
 def bart2(f, farbe):   # dichter kurzer Vollbart, Mund bleibt frei
     rng = np.random.default_rng(8)
-    for i in range(300):
-        x = rng.uniform(-.52, .52); y = rng.uniform(6.20, 6.80)
+    for i in range(480):
+        x = rng.uniform(-.52, .52); y = rng.uniform(6.31, 6.80)
         if abs(x) < .31 and 6.42 < y: continue
-        if abs(x) > .30 and (y < 6.12 + (abs(x) - .30)*1.3 or (y > 6.58 and abs(x) < .43)): continue
-        f.st.strich([(x, y), (x*1.01, y - .035), (x*1.03, y - .065)], .015, farbe, 4, 'ende')
+        if abs(x) > .30 and (y < 6.36 + (abs(x) - .30)*1.3 or (y > 6.58 and abs(x) < .43)): continue
+        f.st.strich([(x, y), (x*1.01, y - .035), (x*1.03, y - .060)], .011, farbe, 4, 'ende')
     return f
 
 @neu
