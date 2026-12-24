@@ -2,6 +2,7 @@
 --orig legt Bilder des Originalvideos (Sekunden) als untere Reihe darunter."""
 import sys, os, subprocess, tempfile, glob, argparse, fcntl, time
 D = '/tmp/claude-0/s/368286664060/scratchpad/'
+if not os.path.isdir(D + 'v4'): D = '/tmp/strichwelt/'; os.makedirs(D + 'w', exist_ok=True); os.makedirs(D + 'f', exist_ok=True)  # anderer Rechner: --orig gibt es dort nicht
 a = argparse.ArgumentParser(); [a.add_argument(x) for x in ('src', 'szene', 'zeiten', 'aus')]; a.add_argument('--q', default=''); a.add_argument('--w', default='540'); a.add_argument('--orig'); a.add_argument('--hoch', type=int, default=560); a = a.parse_args()
 if ':' in a.zeiten: v, b, s = map(float, a.zeiten.split(':')); Z = [round(v + i * s, 3) for i in range(int((b - v) / s + 1e-6) + 1)]
 else: Z = [float(x) for x in a.zeiten.split(',')]
