@@ -1,0 +1,314 @@
+# Was wäre, wenn deine GANZE STRASSE seit deiner Kindheit ein GEHEIMNIS vor dir hat?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn deine ganze Straße seit deiner Kindheit ein Geheimnis vor dir hat?
+N: Es ist zwölf nach drei, mitten in der Nacht. Du schläfst. [p0.9]
+N: Vierzehn Nachbarn schlafen nicht. Sie haben noch sechzig Sekunden, dann kommt das Müllauto. Und zwar genau da, wo du gerade stehst. [p0.5]
+N: Das Müllauto hält an. Der Fahrer steigt aus und zieht seine Schuhe aus. [p0.4]
+N: Dann schieben sie es gemeinsam an dir vorbei. Sechzehn Tonnen. Auf Socken. [p0.5]
+KALLE: Soll ich Papier auch gleich mitnehmen?
+ZOELLNER: Papier ist Donnerstag. [p0.6]
+N: Mehr wird nicht geredet. Nur das Glöckchen an deinem Schlafanzug macht: bling. [p0.7]
+N: Beim Frühstück gähnt Mama in den Toaster.
+MAMA: Und? Gut geschlafen?
+DU: Wie ein Stein. [p0.7]
+
+## 02 teppich
+N: Angefangen hat es vor zehn Jahren. Da bist du vier und wachst morgens mit schwarzen Füßen auf. In deinem Bett liegt Gras, und in deiner Hand liegt eine halbe Bockwurst.
+DU: Papa, warum sind meine Füße schwarz?
+PAPA: Das ist der Teppich. Der färbt. [p0.5]
+N: Der Teppich ist gelb. [p0.4]
+N: Am selben Tag näht dir Mama ein kleines Glöckchen an den Schlafanzug.
+DU: Wofür ist das?
+MAMA: Gegen Katzen.
+DU: Aber wir haben gar keine Katzen.
+MAMA: Siehst du? [p0.6]
+
+## 03 laterne
+N: Im Juli wickelt der Müllmann Kalle dicken Schaumstoff um alle Laternen in deiner Straße.
+DU: Warum hat die Laterne einen Pulli an?
+KALLE: Der ist kalt.
+DU: Heute sind dreißig Grad.
+KALLE: Nachts. [p0.4]
+N: Daneben kniet Frau Zöllner und malt eine weiße Linie auf den Bordstein. Die ganze Straße entlang, bis zum letzten Haus.
+DU: Und wofür ist die?
+ZOELLNER: Für die Schnecken. Damit keine auf die Straße läuft.
+DU: Und das klappt?
+ZOELLNER: Bis jetzt ist noch keine überfahren worden. [p0.4]
+N: Dann kriegst du ein Stück Kuchen. Immer, wenn du etwas fragst, kriegst du Kuchen.
+N: Du fragst jetzt sehr viel. [p0.6]
+
+## 04 petersen
+N: Gegenüber wohnt Herr Petersen. Er war vierzig Jahre lang Leuchtturmwärter. Bis zum Meer sind es vierhundert Kilometer, aber er macht trotzdem jeden Abend die Lampe über seiner Tür an.
+DU: Für wen ist die denn?
+PETERSEN: Für die Schiffe.
+DU: Hier kommen doch gar keine Schiffe.
+PETERSEN: Eins kommt immer. [p0.6]
+N: In seiner Küche stehen zwei Stühle. Auf dem einen sitzt er, den anderen schiebt er mit dem Fuß ein Stück raus. Das heißt bei ihm: Setz dich. [p0.4]
+N: Er hat zwei Tassen, eine mit einem Anker und eine mit einer Ente. Die Ente ist noch nass.
+DU: Hatten Sie Besuch?
+PETERSEN: Jede Nacht.
+DU: Von wem denn?
+PETERSEN: Kuchen? [p0.5]
+N: Im Flur steht ein Koffer. Fertig gepackt, mit einer dicken Schicht Staub drauf. Danach willst du auch noch fragen, aber du bist schon satt. [p0.5]
+
+## 05 sechs
+N: Eins ist komisch in deiner Straße. Alle sind ganz schlecht in Mathe.
+KALLE: Zwei mal drei?
+DU: Sechs!
+MARQUARDT: Zwei mal drei, Schatz?
+DU: Sechs!
+N: So geht das jeden Morgen, an jeder Haustür. Und jedes Mal atmen alle auf. Dabei ist Frau Zöllner sogar Lehrerin. [p0.3]
+N: Im Kindergarten hält dir die Erzieherin drei Finger vor die Nase.
+ERZIEHERIN: Na, wie viele sind das?
+DU: Sechs. [p0.6]
+N: Guck doch mal unter deine eigenen Füße. Los, jetzt gleich. Ich warte. [p2.0]
+N: Schwarz? Dann schreib in die Kommentare, was deine Nachbarn dazu sagen. [p0.4]
+
+## 06 wecken
+N: Als du sieben bist, zieht nebenan Timo ein. Dem hat leider keiner was gesagt.
+N: Kurz vor vier, mitten in der Nacht, geht in seinem Garten das Licht an. Du schläfst. Und isst dabei seine kalte Wurst vom Grill. [p0.6]
+TIMO: Hallo? Geht's dir g... [p0.7]
+N: Elf Hände auf einem Mund. [p0.5]
+ZOELLNER: Regel eins: nicht wecken. Regel zwei: nichts verraten. Regel drei: Wenn das Kind fragt, gibt es Kuchen.
+TIMO: Und warum sagen Sie es ihm nicht einfach?
+ZOELLNER: Der Doktor sagt, dann traut es sich nie wieder einzuschlafen. [p0.4]
+TIMO: Und woher wissen Sie, dass es schläft?
+N: Frau Zöllner beugt sich zu dir runter.
+ZOELLNER: Zwei mal drei?
+DU: Gurke. [p0.6]
+ZOELLNER: Schläft. [p0.6]
+TIMO: Und wann schlafen Sie?
+N: Alle gucken Kalle an. [p0.3]
+KALLE: Dienstags. [p0.6]
+
+## 07 putzplan
+N: Mit acht findest du bei Frau Zöllner am Gartenzaun einen Plan. Montag Kalle. Dienstag Marquardt. Donnerstag Petersen. Immer von zehn Uhr abends bis sechs Uhr früh.
+DU: Was ist das denn?
+ZOELLNER: Das ist der Putzplan.
+DU: Für die Straße?
+ZOELLNER: Ist sie etwa schmutzig? [p0.4]
+N: Du guckst dir die Straße an. Leider ja. [p0.5]
+N: Also wischen sie am nächsten Morgen die Straße. Alle vierzehn, mit Eimer und Wischmopp. So eine Lüge macht ganz schön viel Arbeit. [p0.4]
+N: Nachmittags bist du wieder bei Herrn Petersen. Sein Fuß schiebt den Stuhl raus. Du setzt dich vorne auf die Kante, weil du eigentlich gleich losmusst.
+PETERSEN: Und, was macht das Diktat?
+DU: Woher wissen Sie denn davon?
+PETERSEN: Hast du mir erzählt.
+DU: Hab ich nicht.
+PETERSEN: Kuchen? [p0.6]
+
+## 08 jule
+N: Mit zehn willst du, dass Jule bei dir übernachtet. Jule ist deine beste Freundin. Papa wird ganz blass.
+PAPA: Das geht nicht. Wir haben Motten.
+DU: Wo denn?
+PAPA: In Jules Bett.
+DU: Jule hat hier gar kein Bett.
+PAPA: So schlimm ist es schon. [p0.5]
+N: Sie kommt trotzdem. Ihr esst Chips, ihr macht um elf das Licht aus, und du schläfst sofort ein. [p0.5]
+N: Bling. [p0.6]
+N: Jule schläft nicht. [p0.9]
+N: Am nächsten Morgen sitzt sie auf ihrer Matratze, mit Augenringen bis zum Kinn und fünf Sorten Kuchen auf dem Schoß.
+DU: Wo hast du den denn her?
+JULE: Darf ich nicht sagen.
+DU: Warum denn nicht? [p0.5]
+JULE: Zwei mal drei? [p0.7]
+
+## 09 klassenfahrt
+N: Im Mai ist Klassenfahrt. Zum ersten Mal schläfst du eine ganze Woche woanders.
+N: An der Bushaltestelle stehen zweiundzwanzig Kinder mit Rucksack. Und dreizehn Erwachsene mit Sonnenbrille, Schlafsack und Zeitung. [p0.4]
+DU: Kalle?
+KALLE: Nein. [p0.6]
+N: Deine Klassenlehrerin ist inzwischen Frau Zöllner. Sie zählt euch durch und guckt dabei sehr streng geradeaus.
+ZOELLNER: Das ist ein Kegelverein. Den kenne ich nicht.
+DU: Und wo sind die Kugeln? [p0.4]
+N: Dreizehn Erwachsene gucken in dreizehn Zeitungen. Eine davon ist falsch rum. [p0.3]
+PAPA: Die kommen mit der Post. [p0.6]
+
+## 10 schnee
+N: Im Dezember schneit es die ganze Nacht. Und am Morgen führt eine Spur durch den Garten. Kleine Füße, barfuß. Von eurer Tür rüber zu Herrn Petersen und wieder zurück.
+N: Du stellst deinen Fuß rein. Er passt genau. [p0.6]
+DU: Papa? Wer war das?
+PAPA: Das war ein Dachs.
+DU: Mit fünf Zehen?
+PAPA: Ein sehr großer Dachs. [p0.5]
+N: In der nächsten Nacht schneit es wieder, und du schläfst. [p0.4]
+N: Zwei Nachbarn ziehen dir im Gehen warme Stiefel an. Vor dir rollt Mama den Teppich aus. Hinter dir läuft Kalle rückwärts und fegt die Spuren weg. [p0.5]
+N: Es ist der gelbe Teppich. Am Morgen ist er schwarz. [p0.4]
+PAPA: Sag ich doch. Der färbt. [p0.6]
+
+## 11 gewitter
+N: Mit elf erlebst du das schlimmste Gewitter seit dreißig Jahren. Also, die anderen erleben es auch nicht. Der Blitz haut in die Antenne, eine Mülltonne fliegt die Straße runter, und der Donner holt bei Frau Zöllner ein Bild von der Wand. [p0.4]
+N: Keiner wacht auf. Diese Straße ist so müde, sie würde sogar ein Erdbeben verschlafen. [p0.6]
+N: Bling. [p0.8]
+N: Vierzehn Lichter. In neun Sekunden. [p0.6]
+N: Am Morgen steht vor eurem Haus eine Pfütze, so groß wie ein Bus. Mittendrin liegt die Antenne.
+DU: Hat es heute Nacht gewittert?
+KALLE: Keine Ahnung. Ich hab nur dich gehört. [p0.5]
+KALLE: Äh. Kuchen? [p0.5]
+
+## 12 gurke
+N: Mit zwölf wirst du im Schlaf richtig fleißig. Du gießt Blumen, du sortierst Schrauben, und einmal mähst du Timos Rasen. Schöner als er.
+N: Das spricht sich rum. Auf einmal stehen abends lauter Sachen vor den Haustüren. Nur so. Ein Rasenmäher. Ein Korb Bügelwäsche. Ein halbes Regal. [p0.4]
+MAMA: Das Kind baut mein Regal einfach nicht zu Ende.
+PAPA: Dann stell es morgen noch mal raus. [p0.5]
+N: An einem Abend vergisst du deine Mathehausaufgaben auf dem Küchentisch. Am Morgen sind sie fertig. [p0.4]
+N: Aufgabe eins: Gurke. Aufgabe zwei: Gurke. Aufgabe drei hat sogar einen langen Rechenweg. Und ganz am Ende steht: Gurke. [p0.4]
+DU: Das war ich nicht!
+ZOELLNER: Drei plus. Dafür, dass du geschlafen hast. [p0.5]
+DU: Was? [p0.4]
+ZOELLNER: Setzen. [p0.6]
+
+## 13 baeckerei
+N: Dann wirst du vierzehn, und auf einmal ist dir alles peinlich.
+N: In der Bäckerei stehen vierzehn Kuchen auf einem Extrabrett. Die stehen da jeden Tag.
+DU: Für wen sind die eigentlich alle?
+MARQUARDT: Für dich, Schatz. Falls du mal wieder was fragst. [p0.4]
+N: Frau Marquardt hält sich den Mund zu. Dann hält sie dir ganz schnell ein Stück Streusel hin.
+DU: Nein danke. [p0.8]
+N: Die Kuchenzange fällt runter. Das hast du in zehn Jahren noch nie gesagt. [p0.3]
+N: Nach vier Minuten weiß es die ganze Straße.
+MARQUARDT: Das Kind will keinen Kuchen mehr. [p0.7]
+
+## 14 schere
+N: Am Abend stehst du vor dem Spiegel und nimmst die Nagelschere. Dann schneidest du das Glöckchen ab.
+MAMA: Das bleibt dran!
+DU: Mama, ich bin vierzehn. Ich klinge wie ein Weihnachtsmann.
+MAMA: Und was ist mit den Katzen? [p0.4]
+DU: Welche Katzen? [p0.7]
+N: Darauf hat sie nach zehn Jahren immer noch keine gute Antwort. [p0.5]
+N: Fünf Minuten später ist an Frau Zöllners Gartenzaun Krisensitzung. Vierzehn Leute, und keiner hat eine Idee. Aber es gibt Kuchen. [p0.5]
+
+## 15 birne
+N: Mittwochabend steht Herr Petersen auf seiner Treppe und guckt nach oben. Die Lampe über seiner Tür flackert.
+PETERSEN: Ich komm da nicht mehr ran. Schraubst du mir die neue Birne rein?
+N: Dein Handy brummt.
+DU: Morgen, ja? [p0.4]
+N: Durch die offene Tür siehst du bis in die Küche. Er hat den Stuhl schon für dich rausgeschoben. Auf dem Tisch steht die Ente, und der Kakao dampft. [p0.4]
+DU: Ich muss los. Hier, können Sie das gebrauchen?
+N: Du drückst ihm das Glöckchen in die Hand. Er guckt es sich lange an. Dann hängt er es an seine Türklinke. [p0.6]
+PETERSEN: Morgen reicht auch. [p0.8]
+
+## 16 streit
+N: Am Donnerstag ist Straßenfest. Vierzehn Nachbarn, vierzehn Kuchen, achtundzwanzig Augenringe.
+N: Du stellst dich auf eine Bank.
+DU: Die Laternen haben Pullis an! Auf dem Bordstein ist ein Strich für Schnecken! Ihr wischt die Straße! Was ist hier eigentlich los? [p0.6]
+N: Vierzehn Leute halten dir einen Teller hin. [p0.8]
+DU: Ich will keinen Kuchen! Ich will, dass mir endlich mal einer die Wahrheit sagt! [p0.6]
+N: Keiner sagt was. Frau Zöllner guckt auf ihre Schuhe. Mama guckt Papa an. Papa guckt in die Hecke, ob da vielleicht ein Dachs ist. [p0.5]
+DU: Dann lasst mich halt in Ruhe. Alle. [p0.9]
+N: Ganz hinten steht Herr Petersen von seinem Stuhl auf. Er schiebt ihn ordentlich wieder an den Tisch. [p0.5]
+PETERSEN: Ist gut. [p1.2]
+
+## 17 wach
+N: In dieser Nacht träumst du von einem Licht. Du gehst drauf zu, so wie immer. Nur ist es heute nicht da. [p0.9]
+N: Und dann schläfst du nicht mehr. [p1.0]
+N: Das ist nicht dein Zimmer. Das ist die Straße. Du stehst mittendrauf, im Schlafanzug, und es ist zwölf nach drei. [p0.6]
+DU: Hallo? [p0.7]
+N: Du machst einen Schritt zurück und knallst mit dem Kopf gegen eine Laterne. [p0.4]
+N: Es tut überhaupt nicht weh. [p0.7]
+N: Sie hat ja einen Pulli an. [p0.8]
+N: Du guckst runter. Da ist die weiße Linie. Und daneben sind deine Füße. Schwarz. [p0.7]
+N: Seit zehn Jahren. So lange färbt kein Teppich. [p1.0]
+
+## 18 fenster
+N: Du denkst an das Gras in deinem Bett. An die Spur im Schnee. An dreizehn Sonnenbrillen an der Bushaltestelle. Und an den Plan am Zaun, von zehn Uhr abends bis sechs Uhr früh.
+N: Das war nie ein Putzplan. [p0.7]
+N: Jede Nacht hat einer von ihnen am Fenster gesessen und auf dich aufgepasst. Du guckst an den Häusern hoch. Heute ist alles dunkel. [p0.6]
+N: Heute ist Donnerstag. [p0.5]
+N: Donnerstag Petersen. [p0.7]
+N: Drüben müsste seine Lampe brennen. Die brennt sonst immer. [p0.8]
+N: Du siehst fast nichts. Aber deine Füße sind diesen Weg schon dreitausendmal gegangen. Also machst du die Augen wieder zu und lässt sie laufen. [p0.6]
+N: Bordstein. Elf Schritte. Laterne, weich. Links rum. Vier Schritte. Das Gartentor. Es quietscht nicht. Irgendwer hat es all die Jahre geölt. [p0.7]
+N: Dann stößt dein Fuß an etwas aus Holz. Du machst die Augen auf. [p0.5]
+N: Es ist ein Küchenstuhl. Umgekippt. Daneben liegt eine zerbrochene Glühbirne. [p0.6]
+N: Und daneben liegt Herr Petersen. [p1.0]
+
+## 19 kakao
+N: Er liegt vor seiner Treppe und hält sich das Bein. Seine Hände sind eiskalt.
+PETERSEN: Da bist du ja. [p0.5]
+PETERSEN: Heut musst du dir deinen Kakao selber machen. Die Tür ist zugefallen. Der Schlüssel liegt drinnen, und ich lieg draußen. [p0.6]
+N: Er redet ganz ruhig mit dir. So, als würdet ihr das jede Nacht machen. [p0.6]
+PETERSEN: Ich wollt bloß schnell die Birne wechseln. Nicht, dass du mir vorbeiläufst. [p0.8]
+N: Morgen, hast du gesagt. Das war gestern. [p1.0]
+N: Mit dem heilen Fuß schiebt er den umgekippten Stuhl zu dir rüber. Zwei Zentimeter. [p0.8]
+PETERSEN: Das erzähl ich dir ja jede Nacht. Du merkst es dir bloß nie. Ohne dich wär ich schon lange weg. Der Koffer war ja schon gepackt. [p1.0]
+DU: Herr Petersen. [p0.6]
+DU: Ich bin wach. [p1.3]
+PETERSEN: Oh. [p0.8]
+PETERSEN: Dann vergiss das mit dem Koffer. [p0.9]
+
+## 20 bling
+N: Sein Bein ist ganz schief, und dein Handy liegt im Bett. Also stellst du dich mitten auf die Straße und brüllst.
+DU: Hilfe! Wir brauchen Hilfe! [p0.7]
+N: Nichts. [p0.4]
+DU: Hilfe! [p0.8]
+N: Irgendwo schnarcht Kalle. Diese Straße hat das Gewitter verschlafen. Und die Mülltonne. Und die Antenne. [p0.5]
+N: Aber eine Sache hat sie noch nie verschlafen. [p0.6]
+N: An der Türklinke hängt das Glöckchen. Es ist nicht größer als eine Kirsche. Du nimmst es zwischen zwei Finger. [p0.8]
+N: Bling. [p1.2]
+N: Eins. Zwei. Drei. Vier. Fünf. Sechs. Sieben. Acht. [p0.8]
+N: Vierzehn Lichter. [p0.7]
+
+## 21 frage
+N: Vierzehn Türen gehen auf. Sie kommen mit Matratzen, mit Decken und mit Kaffee, und alle laufen auf Zehenspitzen.
+DU: Herr Petersen ist gestürzt! Er liegt da hinten!
+ZOELLNER: Psst. Nicht wecken.
+DU: Ich bin wach!
+KALLE: Das sagt es oft. Letzte Woche wollte es ein Pferd kaufen. [p0.4]
+N: Mama legt dir eine Decke um. Papa nimmt dich an den Schultern und dreht dich sanft Richtung Bett. Die haben zehn Jahre Übung. Du hast keine Chance. [p0.4]
+DU: Dann fragt mich doch! Frau Zöllner! Fragen Sie mich!
+N: Frau Zöllner hebt müde den Kopf.
+ZOELLNER: Zwei mal drei? [p0.7]
+DU: Sechs. [p1.4]
+N: Eine Kaffeetasse fällt auf die Straße. Es ist das lauteste Geräusch seit zehn Jahren. [p0.6]
+MAMA: Es ist wach. [p1.0]
+DU: Herr Petersen. Da hinten. Jetzt! [p0.4]
+
+## 22 papier
+N: Und dann siehst du zum ersten Mal, was diese Straße kann.
+N: Keiner fragt was, und keiner stolpert. Vier Matratzen, sechs Decken, achtundzwanzig Hände. Nach vierzig Sekunden liegt Herr Petersen weich. Nach sechzig steht das Müllauto vor dem Tor.
+TIMO: Wir fahren ihn im Müll?
+ZOELLNER: Heute ist Donnerstag. [p0.5]
+KALLE: Papier. [p0.7]
+N: Er liegt auf zwei Tonnen alten Zeitungen. So weich hatte es mit einem gebrochenen Bein noch keiner. Du sitzt daneben und hältst seine Hand.
+PETERSEN: Hier steht, morgen gibt es Regen.
+DU: Die Zeitung ist vom März.
+PETERSEN: Dann hat es gestimmt. [p0.6]
+
+## 23 koffer
+N: Um fünf Uhr früh sitzen vierzehn Nachbarn im Krankenhausflur, alle im Bademantel. Und alle gucken dich an.
+DU: Zehn Jahre lang? Jede Nacht? Ihr alle?
+KALLE: Dienstags hatte ich frei. [p0.5]
+MAMA: Du warst vier. Du standst mitten auf der Straße. Und hast gelächelt. [p0.6]
+DU: Und wo wollte ich hin? [p0.7]
+N: Frau Zöllner gibt dir ein dickes Heft. Auf jeder Seite steht dasselbe. Zwölf nach drei: geht zu Petersen. Zehn vor vier: geht wieder heim. Dreitausend Zeilen lang. [p0.7]
+N: Herr Petersen liegt im letzten Zimmer, das Bein im Gips. Du ziehst dir mit dem Fuß einen Stuhl ran und setzt dich. [p0.5]
+DU: Was hab ich denn immer bei Ihnen gemacht?
+PETERSEN: Kakao getrunken. Und erzählt.
+DU: Was denn?
+PETERSEN: Meistens Gurke. [p0.9]
+DU: Und der Koffer? [p0.8]
+N: Er guckt eine ganze Weile auf seinen Gips.
+PETERSEN: Meine Frau war gestorben. Ich wollt weg, zurück ans Meer. Um vier sollte das Taxi kommen. [p0.6]
+PETERSEN: Und um zwölf nach drei stehst du in meiner Küche. Im Schlafanzug. Und setzt dich hin. [p0.9]
+PETERSEN: Und in der nächsten Nacht wieder. [p0.8]
+PETERSEN: Da konnt ich ja schlecht weg. [p1.5]
+
+## 24 epilog
+N: Sechs Wochen später schläft die ganze Straße durch. Du auch. Seit dieser Nacht bist du kein einziges Mal mehr losgelaufen. Kalle hat keine Augenringe mehr. Man erkennt ihn kaum. Timo muss seinen Rasen wieder selber mähen. Und Papa hat im Garten einen Dachs gesehen, aber das glaubt ihm keiner. [p0.5]
+N: Am Zaun hängt ein neuer Plan. Da steht nur noch ein Tag drauf. Donnerstag. Und ein Name. Deiner. [p0.7]
+N: Zwölf nach drei klingelt dein Wecker. Du gehst barfuß über die Straße, diesmal mit offenen Augen. Hinter vierzehn Gardinen steht einer mit Kaffee. Nur so. Aus Gewohnheit. [p0.5]
+N: Du steigst auf den Stuhl und schraubst die neue Birne rein. Und dann nähst du Herrn Petersen ein Glöckchen an die Strickjacke. [p0.4]
+PETERSEN: Wofür ist das?
+DU: Gegen Katzen.
+PETERSEN: Hier gibt es doch gar keine Katzen.
+DU: Sehen Sie? [p0.7]
+N: Der Koffer steht nicht mehr im Flur. Er liegt offen auf dem Schrank, und er ist leer. [p0.8]
+N: Diesmal schiebst du den Stuhl raus. Mit dem Fuß. Zwei Tassen Kakao, Anker und Ente. Und draußen brennt die Lampe. [p0.7]
+PETERSEN: Zwei mal drei? [p0.9]
+DU: Gurke. [p1.8]
+
+# Titel 1: Was wäre, wenn deine GANZE STRASSE seit deiner Kindheit ein GEHEIMNIS vor dir hat?
+# Titel 2: 14 Nachbarn, 10 Jahre, 1 Geheimnis… und nur DU weißt nichts davon
+# Titel 3: Was wäre, wenn jede Nacht deine ganze Straße wach bleibt? Wegen DIR!
