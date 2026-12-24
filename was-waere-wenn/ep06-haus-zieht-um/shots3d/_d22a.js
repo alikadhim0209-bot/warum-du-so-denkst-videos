@@ -29,14 +29,14 @@ module.exports = (S, T) => {
   Z(2, 'rast_d_liefer', k => { schranke2(k, [[0, 0], [.55, 0], [1.1, .8, 'io']]); ole(k, { noblink: true, look: [-.3, -.1] }); k.sfx('creak', .55, .3); }, { cam: [1080, 470, 1.15] });
 
   // ---------- Bordstein ----------
-  Z(3, 'rast_d_bord', k => { schranke(k, 0); H.sitzt(k, 'mattir', [-.2, -.2], 90, { z: .12, ...H.SCHLAEFT, tilt: -9, arms: 'lap', tiefe: -.25 });
+  Z(3, 'rast_d_bord', k => { uhr(k, 29); schranke(k, 0); H.sitzt(k, 'mattir', [-.2, -.2], 90, { z: .12, ...H.SCHLAEFT, tilt: -9, arms: 'lap', tiefe: -.25 });
     A(k, 'du13o', [[0, .78, -.6], [.3, .78, -.6], [1.1, .72, -.2, 'io']], 90, { legs: [[0, 'stand'], [.45, 'sit']], seat: H.sitz('du13o', .12), crouch: [[0, .2], [.45, .7]], arms: [[0, 'down'], [1.0, 'lap']], kopf: [[0, 30], [1.4, 45]], tiefe: -.25 }); });
-  Z([3, 'Vor'], 'rast_d_weit', k => { k.sfx('rumble', 0, .3); schranke(k, 0); H.sitzt(k, 'mattir', M, 90, { z: .12, arms: 'lap' }); H.sitzt(k, 'du13o', D, 90, { z: .12 }); });
-  Z([3, 'Einer'], 'rast_d_reihe', k => { vorn(k, -3.72); });
+  Z([3, 'Vor'], 'rast_d_weit', k => { k.sfx('rumble', 0, .3); uhr(k, 29); schranke(k, 0); H.sitzt(k, 'mattir', M, 90, { z: .12, arms: 'lap' }); H.sitzt(k, 'du13o', D, 90, { z: .12 }); });
+  Z([3, 'Einer'], 'rast_d_reihe', k => { vorn(k, -3.72); }, { cam: [[0, 960, 540, 1], [1.8, 1080, 520, 1.09, 'lin']] });
 
   // ---------- 5:30 ----------
   const uhr = (k, m) => k.prop('e6_uhrzeiger', { welt: 'uhr', h: 5, m, r: 560 });
-  Z(4, 'rast_d_uhr', k => { uhr(k, [[0, 29], [.12, 29], [.3, 30, 'back']]); H.uhr(k, '5:30', .15); k.sfx('tick', .2, .6); });
+  Z(4, 'rast_d_uhr', k => { uhr(k, [[0, 29], [.12, 29], [.3, 30, 'back']]); H.uhr(k, '5:30', .15); k.sfx('tick', .2, .6); }, { cam: [[0, 960, 540, 1], [1.3, 960, 540, 1.05, 'lin']] });
   Z([4, 'Heute'], 'rast_d_schranke', k => { schranke(k, [[0, 0], [.15, 0], [1.1, 1, 'io']]); k.sfx('creak', .15, .5);
     A(k, 'schrauber', H.vor(k, 3.3, -.95), undefined, { sp: { iris: '#5a4a3a' }, dreh: 42, kopf: [[0, 8], [.3, 8], [.9, -8]], look: [[0, .4, .1], [.3, .4, .1], [.7, .3, -.35], [1.3, .3, -.35], [1.6, -.1, .5]], emo: 'neutral', arms: [[0, { R: [.18, .93, 'relax'], L: [.42, .22, 'grip', 0, 'front', undefined, .4] }], [1.1, { R: [.18, .93, 'relax'], L: [.14, .55, 'grip', 0, 'front', undefined, .5] }]], hold: { L: { p: 'e6_schraubenzieher', under: true, y: -14, s: 1.7 } } }); });
 
@@ -45,11 +45,11 @@ module.exports = (S, T) => {
   const mg = (k, o = {}) => H.sitzt(k, 'mattir', MG, 74, { z: .12, boden: .12, ...H.SCHLAEFT, ...o });
   const dg = (k, o = {}) => H.sitzt(k, 'du13o', DG, 92, { z: .12, arms: RUHE, kopf: 34, look: [.7, .4], ...o });
   Z(5, 'rast_d_gesicht', k => { mg(k, { boden: .2 }); }, { mood: 'ruhig', cam: [1010, 580, 1.1] });
-  Z([5, 'Faust'], 'rast_d_gesicht', k => { mg(k, { boden: .2 }); }, { weg: .5, cam: [1010, 610, 1.2] });
+  Z([5, 'Faust'], 'rast_d_gesicht', k => { mg(k, { boden: .2 }); }, { weg: .5, cam: [[0, 1010, 605, 1.16], [1.9, 1010, 615, 1.2, 'lin']] });
   const ANFASS = u => ({ R: [.02, .72, 'relax', 0, 'front', undefined, .45], L: [.4 + .42 * u, .5 - .22 * u, 'open', 0, 'front', undefined, .6] });
   const pm = (k, o = {}) => H.sitzt(k, 'mattir', [-.1, -.1], 138, { z: .12, ...H.SCHLAEFT, ...o });
   const pd = (k, o = {}) => H.sitzt(k, 'du13o', [.68, -.54], 150, { z: .12, tiefe: -.85, kopf: 0, look: [-.4, .5], ...o });
-  Z([5, 'Er'], 'rast_d_profil', k => { pd(k, { noblink: true, arms: [[0, ANFASS(-.3)], [.8, ANFASS(.4)]] }); pm(k); k.sfx('engine', .4, .3); }, { weg: .5 });
+  Z([5, 'Er'], 'rast_d_profil', k => { pd(k, { noblink: true, arms: [[0, ANFASS(-.3)], [.8, ANFASS(.4)]] }); pm(k); k.sfx('engine', .4, .3); }, { weg: .5, cam: [[0, 960, 540, 1], [2.7, 920, 530, 1.05, 'lin']] });
   Z(6, 'rast_d_profil', k => { pd(k, { arms: [[0, ANFASS(.4)], [.7, ANFASS(1)]] }); pm(k); });
   Z(7, 'rast_d_gesicht', k => { dg(k, { lean: 8 }); mg(k, { emo: [[0, 'sleep'], [1.0, 'tired']], arms: [[0, H.SCHLAEFT.arms], [1.1, RUHE]], talk: k.t < .95 ? .16 : 0 }); }, { mood: 'spannung', cam: [900, 520, 1.05] });
   Z(8, 'rast_d_uhr', k => { uhr(k, 30); k.sfx('tick', .3, .5); }, { cam: [[0, 960, 540, 1.05], [2, 960, 540, 1.15, 'lin']] });
@@ -60,9 +60,9 @@ module.exports = (S, T) => {
   const arm = (y, q = 1.0) => ({ L: [q, y, 'fist', 0, 'front', undefined, .12], R: [.18, .93, 'relax'] }), OBEN = arm(-.62), ZUG = arm(-.12);   // weit neben dem grossen Kopf, sonst sieht man die Faust von hinten nicht
   const zieh = (t, vor = OBEN) => [[0, vor], [t + .1, ZUG], [t + .32, OBEN], [t + .54, ZUG], [t + .76, OBEN]];
   const db = (k, o = {}) => H.sitzt(k, 'du13o', DB, 90, { z: .12, kopf: 40, tiefe: -.25, ...o });
-  Z(10, 'rast_d_bord', k => { schranke(k, 1); const t = Math.max(2, k.w('zieht')); db(k); steht(k, { arms: [[0, 'down'], [k.w('hebt'), OBEN], [t - .1, OBEN], ...zieh(t).slice(1)] }); }, { cam: [[0, 960, 540, 1], [3.6, 990, 590, 1.12, 'lin']] });
+  Z(10, 'rast_d_bord', k => { uhr(k, 31); schranke(k, 1); const t = Math.max(2, k.w('zieht')); db(k); steht(k, { arms: [[0, 'down'], [k.w('hebt'), OBEN], [t - .1, OBEN], ...zieh(t).slice(1)] }); }, { cam: [[0, 960, 540, 1], [3.6, 990, 590, 1.12, 'lin']] });
   Z([10, 'Der'], 'rast_d_reihe', k => { vorn(k, -7 + 2.2 * k.t, { hup: [.75] }); steht(k, { blick: 42, kopf: 14, noblink: true, arms: zieh(.35) }); k.sfx('horn', .75, .8); });
-  Z([10, 'Der', 2], 'rast_d_bord', k => { schranke(k, 1); quer(k, -3 + 2.2 * k.t, { hup: [.6] }); db(k); steht(k, { arms: zieh(.35) }); H.zaehler(k, 2, .1); k.sfx('horn', .6, .7); });
+  Z([10, 'Der', 2], 'rast_d_bord', k => { uhr(k, 31); schranke(k, 1); quer(k, -3 + 2.2 * k.t, { hup: [.6] }); db(k); steht(k, { arms: zieh(.35) }); H.zaehler(k, 2, .1); k.sfx('horn', .6, .7); });
   Z([10, 'Zehn'], 'rast_d_reihe', k => { vorn(k, -5 + 2.2 * k.t, { fahrer: 'laster2', hup: [.2] }); steht(k, { blick: 42, kopf: 14, noblink: true, arms: OBEN }); H.zaehler(k, 10, .02); k.sfx('horn', .2, .5); });
-  Z([10, 'Zwanzig'], 'rast_d_bord', k => { schranke(k, 1); quer(k, -1 + 2.2 * k.t, { fahrer: 'laster3', hup: [.35] }); db(k); steht(k, { arms: [[0, 'down'], [.3, { L: [.7, .4, 'fist', 0, 'front', undefined, .2], R: [.18, .93, 'relax'] }], [.72, OBEN]] }); H.zaehler(k, 20, .02); k.sfx('horn', .35, .5); });
+  Z([10, 'Zwanzig'], 'rast_d_bord', k => { uhr(k, 33); schranke(k, 1); quer(k, -1 + 2.2 * k.t, { fahrer: 'laster3', hup: [.35] }); db(k); steht(k, { arms: [[0, 'down'], [.3, { L: [.7, .4, 'fist', 0, 'front', undefined, .2], R: [.18, .93, 'relax'] }], [.72, OBEN]] }); H.zaehler(k, 20, .02); k.sfx('horn', .35, .5); });
 };
