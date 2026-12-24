@@ -1,0 +1,1589 @@
+{
+"total": 1045.714,
+"sfx": [
+{
+"name": "rumble",
+"t": 508.673,
+"vol": 0.22,
+"id": "tapete#3"
+},
+{
+"name": "zip",
+"t": 512.45,
+"vol": 0.18,
+"id": "tapete#5"
+},
+{
+"name": "zip",
+"t": 513.2650000000001,
+"vol": 0.18,
+"id": "tapete#6"
+},
+{
+"name": "click",
+"t": 513.9150000000001,
+"vol": 0.22,
+"id": "tapete#6"
+},
+{
+"name": "click",
+"t": 514.002,
+"vol": 0.22,
+"id": "tapete#6"
+},
+{
+"name": "click",
+"t": 514.455,
+"vol": 0.4,
+"id": "tapete#6"
+},
+{
+"name": "thud",
+"t": 514.455,
+"vol": 0.15,
+"id": "tapete#6"
+},
+{
+"name": "plopp",
+"t": 522.489,
+"vol": 0.3,
+"id": "tapete#10"
+},
+{
+"name": "creak",
+"t": 526.8299999999999,
+"vol": 0.3,
+"id": "tapete#12"
+},
+{
+"name": "wind",
+"t": 531.481,
+"vol": 0.2,
+"id": "tapete#15"
+},
+{
+"name": "snore",
+"t": 534.1680000000001,
+"vol": 0.3,
+"id": "tapete#16"
+},
+{
+"name": "snore",
+"t": 535.768,
+"vol": 0.3,
+"id": "tapete#16"
+},
+{
+"name": "wind",
+"t": 542.89,
+"vol": 0.2,
+"id": "fleck#1"
+},
+{
+"name": "click",
+"t": 545.58,
+"vol": 0.4,
+"id": "fleck#2"
+},
+{
+"name": "flap",
+"t": 545.58,
+"vol": 0.5,
+"id": "fleck#2"
+},
+{
+"name": "whoosh",
+"t": 545.64,
+"vol": 0.25,
+"id": "fleck#2"
+},
+{
+"name": "sip",
+"t": 549.42,
+"vol": 0.3,
+"id": "fleck#5"
+},
+{
+"name": "swish",
+"t": 552.56,
+"vol": 0.2,
+"id": "fleck#6"
+},
+{
+"name": "plopp",
+"t": 552.9399999999999,
+"vol": 0.25,
+"id": "fleck#6"
+},
+{
+"name": "whoosh2",
+"t": 554.614,
+"vol": 0.2,
+"id": "fleck#7"
+},
+{
+"name": "paper",
+"t": 554.894,
+"vol": 0.35,
+"id": "fleck#7"
+},
+{
+"name": "thud",
+"t": 576.45,
+"vol": 0.18,
+"id": "polizei#1"
+},
+{
+"name": "paper",
+"t": 579.323,
+"vol": 0.4,
+"id": "polizei#3"
+},
+{
+"name": "click",
+"t": 583.62,
+"vol": 0.25,
+"id": "polizei#5"
+},
+{
+"name": "paper",
+"t": 587,
+"vol": 0.2,
+"id": "polizei#7"
+},
+{
+"name": "paper",
+"t": 593.195,
+"vol": 0.35,
+"id": "polizei#9"
+},
+{
+"name": "click",
+"t": 595.6800000000001,
+"vol": 0.2,
+"id": "polizei#10"
+},
+{
+"name": "paper",
+"t": 596.644,
+"vol": 0.3,
+"id": "polizei#11"
+},
+{
+"name": "click",
+"t": 597.844,
+"vol": 0.35,
+"id": "polizei#11"
+},
+{
+"name": "engine",
+"t": 602.318,
+"vol": 0.12,
+"id": "altpapier#1"
+},
+{
+"name": "zip",
+"t": 606.398,
+"vol": 0.18,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 606.698,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 606.886,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 607.037,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 607.15,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 607.414,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 607.64,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 608.093,
+"vol": 0.22,
+"id": "altpapier#3"
+},
+{
+"name": "click",
+"t": 608.32,
+"vol": 0.4,
+"id": "altpapier#3"
+},
+{
+"name": "thud",
+"t": 608.32,
+"vol": 0.15,
+"id": "altpapier#3"
+},
+{
+"name": "tick",
+"t": 609.9479999999999,
+"vol": 0.35,
+"id": "altpapier#4"
+},
+{
+"name": "tick",
+"t": 610.5479999999999,
+"vol": 0.35,
+"id": "altpapier#4"
+},
+{
+"name": "tick",
+"t": 611.1479999999999,
+"vol": 0.35,
+"id": "altpapier#4"
+},
+{
+"name": "tock",
+"t": 612.921,
+"vol": 0.35,
+"id": "altpapier#6"
+},
+{
+"name": "bell",
+"t": 614.258,
+"vol": 0.5,
+"id": "altpapier#7"
+},
+{
+"name": "bell",
+"t": 614.878,
+"vol": 0.5,
+"id": "altpapier#7"
+},
+{
+"name": "door",
+"t": 619.188,
+"vol": 0.5,
+"id": "altpapier#11"
+},
+{
+"name": "paper",
+"t": 622.4480000000001,
+"vol": 0.4,
+"id": "altpapier#13"
+},
+{
+"name": "engine",
+"t": 623.608,
+"vol": 0.2,
+"id": "altpapier#14"
+},
+{
+"name": "thud",
+"t": 625.138,
+"vol": 0.6,
+"id": "altpapier#15"
+},
+{
+"name": "thud",
+"t": 637.5840000000001,
+"vol": 0.2,
+"id": "voll#3"
+},
+{
+"name": "metal",
+"t": 638.6080000000001,
+"vol": 0.3,
+"id": "voll#4"
+},
+{
+"name": "glass",
+"t": 639.708,
+"vol": 0.1,
+"id": "voll#5"
+},
+{
+"name": "thud",
+"t": 641.749,
+"vol": 0.3,
+"id": "voll#6"
+},
+{
+"name": "click",
+"t": 647.953,
+"vol": 0.3,
+"id": "voll#8"
+},
+{
+"name": "click",
+"t": 648.553,
+"vol": 0.3,
+"id": "voll#8"
+},
+{
+"name": "click",
+"t": 649.153,
+"vol": 0.3,
+"id": "voll#8"
+},
+{
+"name": "paper",
+"t": 651.4780000000001,
+"vol": 0.35,
+"id": "voll#10"
+},
+{
+"name": "paper",
+"t": 656.176,
+"vol": 0.2,
+"id": "voll#13"
+},
+{
+"name": "click",
+"t": 661.126,
+"vol": 0.1,
+"id": "voll#14"
+},
+{
+"name": "paper",
+"t": 672.8800000000001,
+"vol": 0.25,
+"id": "rueckseite#2"
+},
+{
+"name": "click",
+"t": 675.988,
+"vol": 0.3,
+"id": "rueckseite#4"
+},
+{
+"name": "swish",
+"t": 677.4540000000001,
+"vol": 0.12,
+"id": "rueckseite#5"
+},
+{
+"name": "paper",
+"t": 681.618,
+"vol": 0.4,
+"id": "rueckseite#8"
+},
+{
+"name": "swish",
+"t": 686.116,
+"vol": 0.15,
+"id": "rueckseite#10"
+},
+{
+"name": "paper",
+"t": 689.008,
+"vol": 0.3,
+"id": "rueckseite#12"
+},
+{
+"name": "paper",
+"t": 691.738,
+"vol": 0.22,
+"id": "rueckseite#13"
+},
+{
+"name": "paper",
+"t": 692.1945000000001,
+"vol": 0.22,
+"id": "rueckseite#13"
+},
+{
+"name": "paper",
+"t": 692.6510000000001,
+"vol": 0.22,
+"id": "rueckseite#13"
+},
+{
+"name": "paper",
+"t": 693.1075000000001,
+"vol": 0.22,
+"id": "rueckseite#13"
+},
+{
+"name": "paper",
+"t": 693.6440000000001,
+"vol": 0.25,
+"id": "rueckseite#14"
+},
+{
+"name": "paper",
+"t": 694.4440000000001,
+"vol": 0.25,
+"id": "rueckseite#14"
+},
+{
+"name": "paper",
+"t": 694.993,
+"vol": 0.22,
+"id": "rueckseite#15"
+},
+{
+"name": "paper",
+"t": 695.5930000000001,
+"vol": 0.22,
+"id": "rueckseite#15"
+},
+{
+"name": "paper",
+"t": 696.0269999999999,
+"vol": 0.3,
+"id": "rueckseite#16"
+},
+{
+"name": "squeak",
+"t": 700.358,
+"vol": 0.14,
+"id": "rueckseite#18"
+},
+{
+"name": "squeak",
+"t": 701.408,
+"vol": 0.12,
+"id": "rueckseite#18"
+},
+{
+"name": "thud",
+"t": 703.0960000000001,
+"vol": 0.15,
+"id": "rueckseite#19"
+},
+{
+"name": "thud",
+"t": 703.6960000000001,
+"vol": 0.12,
+"id": "rueckseite#19"
+},
+{
+"name": "creak",
+"t": 708.2080000000001,
+"vol": 0.35,
+"id": "rueckseite#22"
+},
+{
+"name": "thud",
+"t": 709.633,
+"vol": 0.2,
+"id": "rueckseite#23"
+},
+{
+"name": "wind",
+"t": 710.9920000000001,
+"vol": 0.3,
+"id": "rueckseite#24"
+},
+{
+"name": "squeak",
+"t": 713.868,
+"vol": 0.14,
+"id": "rueckseite#25"
+},
+{
+"name": "paper",
+"t": 720.864,
+"vol": 0.35,
+"id": "rueckseite#29"
+},
+{
+"name": "swish",
+"t": 721.868,
+"vol": 0.15,
+"id": "rueckseite#30"
+},
+{
+"name": "zip",
+"t": 726.9060000000001,
+"vol": 0.1,
+"id": "rueckseite#33"
+},
+{
+"name": "engine",
+"t": 730.348,
+"vol": 0.22,
+"id": "leise#1"
+},
+{
+"name": "engine",
+"t": 732.6500000000001,
+"vol": 0.2,
+"id": "leise#2"
+},
+{
+"name": "paper",
+"t": 733.1500000000001,
+"vol": 0.4,
+"id": "leise#2"
+},
+{
+"name": "engine",
+"t": 733.6690000000001,
+"vol": 0.18,
+"id": "leise#3"
+},
+{
+"name": "click",
+"t": 734.785,
+"vol": 0.5,
+"id": "leise#3"
+},
+{
+"name": "paper",
+"t": 746.988,
+"vol": 0.3,
+"id": "leise#10"
+},
+{
+"name": "swish",
+"t": 750.1619999999999,
+"vol": 0.2,
+"id": "leise#12"
+},
+{
+"name": "flap",
+"t": 758.308,
+"vol": 0.4,
+"id": "leise#15"
+},
+{
+"name": "click",
+"t": 761.408,
+"vol": 0.22,
+"id": "leise#17"
+},
+{
+"name": "click",
+"t": 761.6179999999999,
+"vol": 0.22,
+"id": "leise#17"
+},
+{
+"name": "click",
+"t": 761.828,
+"vol": 0.22,
+"id": "leise#17"
+},
+{
+"name": "click",
+"t": 762.038,
+"vol": 0.22,
+"id": "leise#17"
+},
+{
+"name": "click",
+"t": 762.2479999999999,
+"vol": 0.22,
+"id": "leise#17"
+},
+{
+"name": "click",
+"t": 762.458,
+"vol": 0.4,
+"id": "leise#17"
+},
+{
+"name": "swish",
+"t": 764.845,
+"vol": 0.2,
+"id": "leise#19"
+},
+{
+"name": "zip",
+"t": 765.445,
+"vol": 0.25,
+"id": "leise#19"
+},
+{
+"name": "zip",
+"t": 766.1830000000001,
+"vol": 0.25,
+"id": "leise#20"
+},
+{
+"name": "paper",
+"t": 766.6830000000001,
+"vol": 0.2,
+"id": "leise#20"
+},
+{
+"name": "zip",
+"t": 770.838,
+"vol": 0.15,
+"id": "leise#23"
+}
+],
+"mood": [
+[
+503.38,
+"spannung",
+"tapete#1"
+],
+[
+521.51,
+"pause",
+"tapete#10"
+],
+[
+523.41,
+"schleich",
+"tapete#11"
+],
+[
+538.03,
+"traurig",
+"tapete#17"
+],
+[
+542.79,
+"keine",
+"fleck#1"
+],
+[
+549.12,
+"gemuetlich",
+"fleck#5"
+],
+[
+559.23,
+"pause",
+"fleck#10"
+],
+[
+575.95,
+"keine",
+"polizei#1"
+],
+[
+586.75,
+"ruhig",
+"polizei#7"
+],
+[
+602.318,
+"spannung",
+"altpapier#1"
+],
+[
+616.138,
+"pause",
+"altpapier#9"
+],
+[
+625.788,
+"ruhig",
+"altpapier#16"
+],
+[
+632.908,
+"schleich",
+"voll#1"
+],
+[
+651.128,
+"pause",
+"voll#10"
+],
+[
+654.388,
+"ruhig",
+"voll#12"
+],
+[
+666.378,
+"traurig",
+"voll#17"
+],
+[
+670.1179999999999,
+"ruhig",
+"rueckseite#1"
+],
+[
+691.618,
+"neugierig",
+"rueckseite#13"
+],
+[
+700.058,
+"traurig",
+"rueckseite#18"
+],
+[
+716.828,
+"pause",
+"rueckseite#27"
+],
+[
+730.348,
+"keine",
+"leise#1"
+],
+[
+741.648,
+"ruhig",
+"leise#7"
+],
+[
+761.208,
+"spannung",
+"leise#17"
+]
+],
+"freeze": [],
+"shots": [
+[
+"tapete#1",
+503.38,
+2.5,
+"e7_druckhaus_a"
+],
+[
+"tapete#2",
+505.88,
+2.74,
+"e7_druckhaus_b"
+],
+[
+"tapete#3",
+508.62,
+2.03,
+"e7_druckhaus_b"
+],
+[
+"tapete#4",
+510.65,
+1.7,
+"e7_druckhaus_b"
+],
+[
+"tapete#5",
+512.35,
+0.92,
+"e7_druckhaus_a"
+],
+[
+"tapete#6",
+513.27,
+2.59,
+"e7_druckhaus_a"
+],
+[
+"tapete#7",
+515.86,
+1.77,
+"e7_druckhaus_b"
+],
+[
+"tapete#8",
+517.63,
+2.68,
+"e7_druckhaus_b"
+],
+[
+"tapete#9",
+520.31,
+1.2,
+"e7_druckhaus_b"
+],
+[
+"tapete#10",
+521.51,
+1.9,
+"e7_druckhaus_a"
+],
+[
+"tapete#11",
+523.41,
+3.27,
+"kinderzimmer_b"
+],
+[
+"tapete#12",
+526.68,
+2.07,
+"kinderzimmer_b"
+],
+[
+"tapete#13",
+528.75,
+1.24,
+"kinderzimmer_b"
+],
+[
+"tapete#14",
+529.99,
+1.44,
+"e7_hausschnitt_a"
+],
+[
+"tapete#15",
+531.43,
+2.04,
+"e7_hausschnitt_a"
+],
+[
+"tapete#16",
+533.47,
+4.56,
+"e7_hausschnitt_a"
+],
+[
+"tapete#17",
+538.03,
+2.05,
+"e7_hausschnitt_a"
+],
+[
+"tapete#18",
+540.08,
+2.71,
+"e7_hausschnitt_a"
+],
+[
+"fleck#1",
+542.79,
+2.64,
+"e7_tor_b"
+],
+[
+"fleck#2",
+545.43,
+1,
+"e7_bild"
+],
+[
+"fleck#3",
+546.43,
+1.72,
+"e7_tor_b"
+],
+[
+"fleck#4",
+548.15,
+0.97,
+"e7_tor_b"
+],
+[
+"fleck#5",
+549.12,
+2.89,
+"kueche_a"
+],
+[
+"fleck#6",
+552.01,
+2.58,
+"e7_bild"
+],
+[
+"fleck#7",
+554.59,
+1.78,
+"kueche_a"
+],
+[
+"fleck#8",
+556.37,
+1.76,
+"e7_bild"
+],
+[
+"fleck#9",
+558.13,
+1.1,
+"kueche_a"
+],
+[
+"fleck#10",
+559.23,
+2.26,
+"e7_tor_a"
+],
+[
+"fleck#11",
+561.49,
+2.62,
+"e7_bild"
+],
+[
+"fleck#12",
+564.11,
+3.24,
+"e7_tor_a"
+],
+[
+"fleck#13",
+567.35,
+1.51,
+"e7_tor_a"
+],
+[
+"fleck#14",
+568.86,
+1.18,
+"e7_tor_a"
+],
+[
+"fleck#15",
+570.04,
+2.53,
+"klasse_b"
+],
+[
+"fleck#16",
+572.57,
+3.38,
+"e7_bild"
+],
+[
+"polizei#1",
+575.95,
+1.73,
+"e7_markt_a"
+],
+[
+"polizei#2",
+577.68,
+1.49,
+"e7_markt_a"
+],
+[
+"polizei#3",
+579.17,
+2.19,
+"e7_markt_a"
+],
+[
+"polizei#4",
+581.36,
+2.24,
+"e7_markt_a"
+],
+[
+"polizei#5",
+583.6,
+1.34,
+"e7_markt_a"
+],
+[
+"polizei#6",
+584.94,
+1.81,
+"e7_markt_a"
+],
+[
+"polizei#7",
+586.75,
+2.42,
+"e7_bild"
+],
+[
+"polizei#8",
+589.17,
+1.79,
+"e7_markt_a"
+],
+[
+"polizei#9",
+590.96,
+3.8,
+"e7_markt_a"
+],
+[
+"polizei#10",
+594.76,
+1.74,
+"e7_markt_a"
+],
+[
+"polizei#11",
+596.49,
+1.99,
+"e7_markt_a"
+],
+[
+"polizei#12",
+598.49,
+3.83,
+"e7_markt_a"
+],
+[
+"altpapier#1",
+602.32,
+2.73,
+"e7_druckerei_b"
+],
+[
+"altpapier#2",
+605.04,
+1.35,
+"e7_druckerei_b"
+],
+[
+"altpapier#3",
+606.4,
+3.25,
+"e7_druckerei_a"
+],
+[
+"altpapier#4",
+609.65,
+1.79,
+"kinderzimmer_b"
+],
+[
+"altpapier#5",
+611.44,
+1.08,
+"kinderzimmer_b"
+],
+[
+"altpapier#6",
+612.52,
+1.12,
+"e7_tor_b"
+],
+[
+"altpapier#7",
+613.64,
+1.32,
+"e7_strasse_b"
+],
+[
+"altpapier#8",
+614.95,
+1.18,
+"e7_tor_b"
+],
+[
+"altpapier#9",
+616.14,
+0.98,
+"kinderzimmer_b"
+],
+[
+"altpapier#10",
+617.12,
+2.02,
+"e7_tor_b"
+],
+[
+"altpapier#11",
+619.14,
+2.15,
+"e7_druckerei_a"
+],
+[
+"altpapier#12",
+621.28,
+1.06,
+"e7_druckerei_a"
+],
+[
+"altpapier#13",
+622.35,
+1.26,
+"e7_druckerei_b"
+],
+[
+"altpapier#14",
+623.61,
+1.08,
+"e7_druckerei_a"
+],
+[
+"altpapier#15",
+624.69,
+1.1,
+"e7_druckerei_a"
+],
+[
+"altpapier#16",
+625.79,
+2.87,
+"e7_druckerei_a"
+],
+[
+"altpapier#17",
+628.66,
+1.33,
+"e7_druckerei_a"
+],
+[
+"altpapier#18",
+629.99,
+2.92,
+"e7_druckerei_a"
+],
+[
+"voll#1",
+632.91,
+2.18,
+"e7_druckhaus_a"
+],
+[
+"voll#2",
+635.09,
+1.36,
+"e7_druckhaus_a"
+],
+[
+"voll#3",
+636.44,
+1.92,
+"e7_druckhaus_a"
+],
+[
+"voll#4",
+638.37,
+1.24,
+"e7_druckhaus_a"
+],
+[
+"voll#5",
+639.61,
+1.59,
+"e7_druckhaus_a"
+],
+[
+"voll#6",
+641.2,
+1.43,
+"e7_druckhaus_a"
+],
+[
+"voll#7",
+642.63,
+2.94,
+"e7_druckhaus_a"
+],
+[
+"voll#8",
+645.57,
+4.03,
+"e7_druckhaus_a"
+],
+[
+"voll#9",
+649.6,
+1.53,
+"e7_druckhaus_a"
+],
+[
+"voll#10",
+651.13,
+1.85,
+"e7_druckhaus_a"
+],
+[
+"voll#11",
+652.98,
+1.41,
+"e7_bild"
+],
+[
+"voll#12",
+654.39,
+1.49,
+"e7_bild"
+],
+[
+"voll#13",
+655.88,
+1.81,
+"e7_druckhaus_a"
+],
+[
+"voll#14",
+657.69,
+4.44,
+"e7_druckhaus_a"
+],
+[
+"voll#15",
+662.13,
+2.34,
+"e7_druckhaus_a"
+],
+[
+"voll#16",
+664.47,
+1.91,
+"e7_druckhaus_a"
+],
+[
+"voll#17",
+666.38,
+1.48,
+"e7_tor_c"
+],
+[
+"voll#18",
+667.86,
+2.26,
+"e7_druckhaus_a"
+],
+[
+"rueckseite#1",
+670.12,
+2.66,
+"e7_kueche_a"
+],
+[
+"rueckseite#2",
+672.78,
+1.89,
+"e7_kueche_a"
+],
+[
+"rueckseite#3",
+674.67,
+1.22,
+"e7_kueche_a"
+],
+[
+"rueckseite#4",
+675.89,
+1.27,
+"e7_kueche_a"
+],
+[
+"rueckseite#5",
+677.15,
+1.24,
+"e7_bild"
+],
+[
+"rueckseite#6",
+678.4,
+1.38,
+"e7_bild"
+],
+[
+"rueckseite#7",
+679.78,
+1.49,
+"e7_kueche_a"
+],
+[
+"rueckseite#8",
+681.27,
+1.42,
+"e7_kueche_a"
+],
+[
+"rueckseite#9",
+682.69,
+2,
+"e7_bild"
+],
+[
+"rueckseite#10",
+684.69,
+3.35,
+"e7_bild"
+],
+[
+"rueckseite#11",
+688.04,
+0.77,
+"e7_kueche_a"
+],
+[
+"rueckseite#12",
+688.81,
+2.81,
+"e7_bild"
+],
+[
+"rueckseite#13",
+691.62,
+1.93,
+"e7_kueche_a"
+],
+[
+"rueckseite#14",
+693.54,
+1.35,
+"e7_kueche_a"
+],
+[
+"rueckseite#15",
+694.89,
+1.08,
+"e7_kueche_a"
+],
+[
+"rueckseite#16",
+695.98,
+2.82,
+"e7_bild"
+],
+[
+"rueckseite#17",
+698.8,
+1.26,
+"e7_kueche_a"
+],
+[
+"rueckseite#18",
+700.06,
+2.19,
+"e7_strasse_b"
+],
+[
+"rueckseite#19",
+702.25,
+2.38,
+"e7_klasse_b"
+],
+[
+"rueckseite#20",
+704.62,
+2.19,
+"klasse_b"
+],
+[
+"rueckseite#21",
+706.81,
+1.2,
+"klasse_b"
+],
+[
+"rueckseite#22",
+708.01,
+1.52,
+"e7_tor_b"
+],
+[
+"rueckseite#23",
+709.53,
+1.36,
+"e7_tor_b"
+],
+[
+"rueckseite#24",
+710.89,
+2.78,
+"e7_markt_b"
+],
+[
+"rueckseite#25",
+713.67,
+2.1,
+"e7_strasse_b"
+],
+[
+"rueckseite#26",
+715.77,
+1.06,
+"e7_kueche_a"
+],
+[
+"rueckseite#27",
+716.83,
+1.91,
+"e7_kueche_a"
+],
+[
+"rueckseite#28",
+718.74,
+1.62,
+"e7_bild"
+],
+[
+"rueckseite#29",
+720.36,
+1.15,
+"e7_kueche_a"
+],
+[
+"rueckseite#30",
+721.52,
+2.2,
+"e7_bild"
+],
+[
+"rueckseite#31",
+723.72,
+0.98,
+"e7_kueche_a"
+],
+[
+"rueckseite#32",
+724.7,
+1.81,
+"e7_druckerei_a"
+],
+[
+"rueckseite#33",
+726.51,
+1.36,
+"e7_druckerei_a"
+],
+[
+"rueckseite#34",
+727.87,
+2.48,
+"e7_kueche_a"
+],
+[
+"leise#1",
+730.35,
+2.3,
+"e7_druckerei_a"
+],
+[
+"leise#2",
+732.65,
+1.02,
+"e7_druckerei_a"
+],
+[
+"leise#3",
+733.67,
+2.1,
+"e7_druckerei_a"
+],
+[
+"leise#4",
+735.77,
+2.9,
+"e7_druckerei_a"
+],
+[
+"leise#5",
+738.67,
+1.81,
+"e7_druckerei_b"
+],
+[
+"leise#6",
+740.48,
+1.17,
+"e7_druckerei_a"
+],
+[
+"leise#7",
+741.65,
+1.2,
+"e7_druckerei_b"
+],
+[
+"leise#8",
+742.85,
+2.68,
+"e7_druckerei_a"
+],
+[
+"leise#9",
+745.53,
+1.36,
+"e7_druckerei_b"
+],
+[
+"leise#10",
+746.89,
+1.65,
+"e7_druckerei_a"
+],
+[
+"leise#11",
+748.54,
+1.21,
+"e7_druckerei_a"
+],
+[
+"leise#12",
+749.75,
+2.04,
+"e7_bild"
+],
+[
+"leise#13",
+751.79,
+3.47,
+"e7_druckerei_a"
+],
+[
+"leise#14",
+755.26,
+2.28,
+"e7_druckerei_b"
+],
+[
+"leise#15",
+757.54,
+1.76,
+"e7_druckerei_a"
+],
+[
+"leise#16",
+759.3,
+1.91,
+"e7_druckerei_b"
+],
+[
+"leise#17",
+761.21,
+2.18,
+"e7_bild"
+],
+[
+"leise#18",
+763.39,
+1.36,
+"e7_druckerei_b"
+],
+[
+"leise#19",
+764.75,
+1.34,
+"e7_bild"
+],
+[
+"leise#20",
+766.08,
+0.97,
+"e7_druckerei_a"
+],
+[
+"leise#21",
+767.05,
+1.89,
+"e7_druckerei_a"
+],
+[
+"leise#22",
+768.94,
+0.9,
+"e7_druckerei_a"
+],
+[
+"leise#23",
+769.84,
+1.76,
+"e7_druckerei_a"
+]
+]
+}
