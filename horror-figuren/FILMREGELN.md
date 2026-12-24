@@ -25,6 +25,9 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - Untertitel verdecken weder Gesicht noch Aufschriften.
 
 - Kleidung ohne zackige Kanten oder Lücken an Taille, Kragen und Ärmeln.
+- Kleidung nie in der Farbe der Haut: In der Nahaufnahme wirkt die Figur sonst unbekleidet.
+- Bartstoppeln, Ohrringe und Haare dürfen sich beim Kopfdrehen nicht dehnen oder ineinanderstecken.
+- Gehaltene Dinge (Kassette, Foto, Zettel) liegen sichtbar zwischen Daumen und Fingern und schweben nicht über der Faust. Hände verschwinden nicht in Hemd oder Jacke.
 - Augen nicht ungewollt halb geschlossen. Requisiten klar erkennbar (Ladenregale dürfen nicht wie Bücherregale aussehen).
 
 ## Geschichte und Ton
