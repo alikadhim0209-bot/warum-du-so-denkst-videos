@@ -7,11 +7,10 @@ module.exports = (S, T) => {
   const mampf = k => .16 + .16 * Math.sin(k.wt * 9), ruf = k => .45 + .4 * Math.sin(k.wt * 12) * Math.sin(k.wt * 3.7);
 
   // ---------- Rueckblenden: pfosten, keks, stuehle aus _rueck_b.js (Teil B), hand aus _rueck_c.js (Teil C). Zusatzwerte nur hier ----------
-  const RB = require('./_rueck_b')(H), RC = require('./_rueck_c')(H);
-  P.reg('21a_keks', c => { shape(c, ell(0, 0, 27, 25), '#d99a52', { lw: 5, shW: 8 }); for (const [x, y] of [[-10, -8], [8, -10], [-2, 6], [13, 7]]) shape(c, ell(x, y, 3.6, 3.2), '#5a3320', { lw: 0, sh: false }); });
+  const RB = require('./_rueck_b')(H), RC = require('./_rueck_c')(H), B = require('./_teil_b')(H, T);
   const RING = { breit: 24 }, rueck = {
-    pfosten: k => { const ab = Math.min(.7, k.d * .25), RU = { [RE]: RUHT, [LI]: RUHT }; return RB.pfosten(k, { ring: RING, ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']], arms: [[-1, { [RE]: [.5, -.62, 'pointup', 0, 'back'], [LI]: RUHT }], [ab, RU]] }, edda: { look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
-    keks: k => RB.keks(k, { ring: RING, ab: 0, papa: { hold: k.wt > .98 ? { [RE]: H.halt('papa', '21a_keks', { y: -44, s: 1.25 }) } : {} } }),
+    pfosten: k => { const ab = Math.min(.7, k.d * .25); return RB.pfosten(k, { ring: RING, ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
+    keks: k => { B.abend(k, 0); return RB.keks(k, { ring: RING, ab: 0 }); }, // Abendrot im Fenster wie in Kapitel 09
     stuehle: k => RB.stuehle(k, { ring: RING, ab: .05, dauer: Math.min(1.6, k.d - .3) }), hand: k => RC.hand(k, { ring: 1 }) };
 
   // ---------- Gondel: beide an der Stange, wer vorn ist, bekommt die Kamera ----------
