@@ -14,7 +14,7 @@ export const HAARF='#3a2015',RL=V(0,.262,-.060);
 export function artistin(b,{gesicht=17}={}){const A=new T.Group();b.add(A);const m=new Mensch({gesicht,haar:'dutt',haarfarbe:HAARF,barfuss:true,teile:[{schnitt:'strumpfhose',farbe:'#8f101c'},{schnitt:'badeanzug',farbe:'#c4162a',farbe_z:'#d8a93c'}]});A.add(m);const auf=aufhaengung(b);A.add(auf);
   const h=haarMat(HAARF),S=new T.Group();m.kopf.add(S);
   // straffer Strang vom Dutt durch den Ring, oben umgelegt
-  zopf(b,[[0,.125,-.052],[0,.16,-.056],[0,.20,-.058],[0,.222,-.060]],u=>.021-.006*u,h,{dichte:16,seg:90,eltern:S});
+  zopf(b,[[0,.088,-.040],[0,.115,-.050],[0,.16,-.056],[0,.20,-.058],[0,.222,-.060]],u=>.023-.008*u,h,{dichte:15,seg:110,eltern:S});
   for(let i=0;i<5;i++){const x=(i-2)*.0062;b.rohr([[x*.7,.205,-.052],[x,.224,-.047],[x*1.1,.236,-.060],[x,.226,-.074],[x*.7,.205,-.066]],.0055,h,{seg:30,eltern:S})}
   for(let i=0;i<4;i++)b.netz(new T.TorusGeometry(.0165,.0035,10,30),h,[0,.196+.0055*i,-.058],[PI/2,0,0],S);
   A.m=m;A.haengen=()=>{A.updateMatrixWorld(true);const p=A.worldToLocal(m.kopf.localToWorld(RL.clone()));m.position.sub(p);A.updateMatrixWorld(true)};

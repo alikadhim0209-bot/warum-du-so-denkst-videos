@@ -95,7 +95,7 @@ function kneif(m,n,ziel,op,w={}){const z=ziel.clone(),h=z.clone();const setz=()=
 
 // Faust um einen Stab: Punkt vor der Handfläche auf ziel legen
 function faust(m,n,ziel,op,w=.9,A=.075,B=.03,D=-.8){const h=ziel.clone();for(let i=0;i<4;i++){m.hand(n,h,op);m.finger(n,w,{dau:D});m.updateMatrixWorld(true);if(i<3)h.add(ziel.clone().sub(m.handpunkt(n,A,B)))}}
-const PERS={gesicht:1,outfit:'strickjacke',farben:{jacke:'#5f7a78',hemd:'#efe6d6',hose:'#34435a',schuhe:'#6b4a32'}};
+const PERS={gesicht:1,outfit:'pullover',farben:{oben:'#d9ccb2',hose:'#34435a',schuhe:'#6b4a32'}};
 const ROEM={gesicht:38,haut:'braun',haar:'kurz',bart:'dreitage',teile:[{schnitt:'schlafhemd',farbe:'#e6d9bd',gewebe:'baumwolle'},{schnitt:'guertel',farbe:'#6b3f22'}],barfuss:true};
 
 // Sehr lange Quader mit winziger Rundung ergeben Splitterdreiecke, die in einzelnen Bildern als weiße Punktreihe aufblitzen: dort scharfkantig bauen
