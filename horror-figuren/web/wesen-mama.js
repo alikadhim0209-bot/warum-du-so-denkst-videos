@@ -68,8 +68,7 @@ const zuck = (p, s, t, fi) => ({ ...fi, f: fi.f.map((x, i) => x.map((y, j) => y 
 
 // ============================================================ Die Falsche
 class Falsch extends Spieler {
-  constructor(f, reden, art = {}) { super(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); this.p = this; }
-  get obj() { return this.f.obj; }
+  constructor(f, reden, art = {}) { super(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); this.p = this; this.obj = f.obj; }
   arme(t, L0, R0) { const p = this, x = this.lage_, eigen = (K) => K && !(K.length === 1 && K[0][1] === 'haengen'), h = (s, sg) => (tt) => { const a = pw(p.k[s + 'Arm']), y = p.f.obj.rotation.y, R = (...q) => v(...q).applyAxisAngle(UP, y), L = p.ruhe[s + 'ForeArm'].length() + p.ruhe[s + 'Hand'].length(), g = p.gang ? p.gang.arm * -sg * .28 : 0, w = g + .05 * ns(tt * .5, p.s + sg); return { p: a.add(R(sg * .07, -cos(w) * L * .972, sin(w) * L + .06)), F: R(-sg * .04, -1, .20 + w * .6), N: R(-sg, -.1, -.35), pol: R(sg * .5, 0, -1), fi: zuck(p, s, tt, FINGER.lang) }; };
     super.arme(t, eigen(L0) ? L0 : [[0, x?.L || h('Left', 1)]], eigen(R0) ? R0 : [[0, x?.R || h('Right', -1)]]); }
   wesen(t, o) { this.koerper(t, o); this.arme(t, o.arme?.L, o.arme?.R); return this.gesicht(t); }
@@ -139,11 +138,10 @@ const GANG = { galopp: { L: 3.5, du: .26, off: [0, .12, .46, .58], hoch: .34, hi
 const mP = (a, b, k) => { const r = {}; for (const q in { ...a, ...b }) r[q] = mix(a[q] || 0, b[q] || 0, k); return r; };
 class Doppel {
   constructor(f, reden, art = {}) {
-    this.f = f; const K = f.knochen, kA = {}, kB = {}; for (const n in K) if (n.startsWith('B_')) kB[n.slice(2)] = K[n]; else kA[n] = K[n]; this.K = K; const teil = (k, nm) => { const q = { obj: f.obj, knochen: k, netze: f.netze.filter((o) => (nm === 'B') === (o.name.startsWith('B_') || o.name.endsWith('b'))), info: f.info, nm, mimik: (m) => (q.m = m) }; return q; };
+    this.f = f; this.obj = f.obj; const K = f.knochen, kA = {}, kB = {}; for (const n in K) if (n.startsWith('B_')) kB[n.slice(2)] = K[n]; else kA[n] = K[n]; this.K = K; const teil = (k, nm) => { const q = { obj: f.obj, knochen: k, netze: f.netze.filter((o) => (nm === 'B') === (o.name.startsWith('B_') || o.name.endsWith('b'))), info: f.info, nm, mimik: (m) => (q.m = m) }; return q; };
     const a = { tempo: 1.1, atem: .34, blinzeln: 11, unruhe: .7, nick: .4, kopf: .6, ...art }; this.fA = teil(kA, 'wA'); this.fB = teil(kB, 'B'); this.A = new Spieler(this.fA, a, reden); this.B = new Spieler(this.fB, a, (reden || []).map((w) => ({ ...w, a: w.a + .045, b: w.b + .05 })));
     this.ruhe = {}; for (const n in K) this.ruhe[n] = K[n].position.clone(); this.schulterY = this.A.w0.RightArm.y - this.A.w0.Hips.y;
   }
-  get obj() { return this.f.obj; }
   // Schnittstelle des Haupt-Chats: art statt zustand, kralle und gesicht als Fortschritt 0..1
   stelle(t, o) {
     const q = { ...o }, art = wert(o.art, t, 'steht'); q.zustand = o.zustand || { steht: 'vier', geht: 'vier', rennt: 'vier', hocke: 'hocken', sprung: 'vier', kriecht: 'kriechen', liegt: 'kriechen', aufgerichtet: 'aufrecht', taumelt: 'taumeln', bueckt: 'buecken', haengt: 'haengt', geisel: 'geisel' }[art] || 'vier';
