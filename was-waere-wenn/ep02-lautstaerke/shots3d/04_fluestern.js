@@ -6,7 +6,7 @@ module.exports = (S, L) => {
   const klasse = (k, o = {}) => { fig(k, 'mimi', -1.95, 1.42, -90, { h: .47, ...o }); fig(k, 'zwilling1', 1.95, 1.42, -90, { h: .47, ...o }); };
   const wk = (k, o = {}) => fig(k, 'wittkamp', .2, 2.7, -106, { emo: 'neutral', arms: 'crossed', ...o });
   const kopf = (k, x = -.85) => fig(k, 'du13', x, -1.2, 78, { h: .47, noblink: true, arms: 'down' });
-  S(1, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a6' }, k => { k.mood('ruhig'); k.trans('dissolve', .3); k.weg(0); k.screen(c => { c.save(); c.translate(960, 545); c.scale(1.62, 1.62); P.draw(c, 'e2_knopf', { zahl: k.kf([[0, 60], [.9, 60], [1.7, 10, 'io']]) }); c.restore(); }); for (let i = 0; i < 4; i++) k.sfx('click', 1 + i * .18, .4); });
+  S(1, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a6' }, k => { k.mood('ruhig'); k.weg(0); k.screen(c => { c.save(); c.translate(960, 545); c.scale(1.62, 1.62); P.draw(c, 'e2_knopf', { zahl: k.kf([[0, 60], [.9, 60], [1.7, 10, 'io']]) }); c.restore(); }); for (let i = 0; i < 4; i++) k.sfx('click', 1 + i * .18, .4); });
   S([1, 'So'], 'wohnzimmer_a', { fahrt: 'wohnzimmer_e2w1' }, k => { k.weg(0); const u = k.kf([[0, 0], [1.7, 1, 'lin']]); k.prop('e2_blatt', { welt: [-.55 + Math.sin(u * 9) * .12, .5, 1.5 * (1 - u) + .02], rot: Math.sin(u * 9) * 30, s: 1 }); knall(k, -.55, .5, .03, 10, [1.7, 1.95], { weit: .6, flach: .3 }); });
   P.reg('e2_blatt', c => { L.shape(c, L.smooth([[-44, 0], [-10, -24], [36, -14], [52, 6], [18, 22], [-20, 18]]), '#e08a3c', { lw: 6, shW: 8 }); L.line(c, [[-60, 2], [44, 4]], 4, '#9a4f22'); });
   S(2, 'klasse_a', { fahrt: 'klasse_e2t1' }, k => { k.weg([0, .5]); k.mood('schleich'); wk(k, { arms: [[0, 'hips'], [1.3, 'point']], blick: -120 }); });

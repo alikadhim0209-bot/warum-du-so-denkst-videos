@@ -7,7 +7,7 @@ module.exports = (S, L) => {
   const du = (k, o = {}) => fig(k, 'du13', ...(o.p || D), o.b === undefined ? -20 : o.b, { arms: AM, ...o });
   const irmi = (k, o = {}) => fig(k, 'irmi', ...(o.p || I), o.b === undefined ? -160 : o.b, { emo: 'happy', arms: ARMK, hold: KANNE, ...o });
   const nacht = [-.36, 2.09, .5], bett = (k, o = {}) => { const p = k.p3(-1.55, 1.75, .56); k.draw(c => { }); return fig(k, 'du13', -1.12, 1.55, -40, { h: .5, legs: 'sit', emo: 'sleep', ...o }); };
-  S(1, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a1' }, k => { k.mood('gemuetlich'); k.weg([0, .6]); k.trans('dissolve', .3); bett(k, { emo: 'tired', tilt: 6, noblink: true }); k.sfx('chirp', .5, .5); });
+  S(1, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a1' }, k => { k.mood('gemuetlich'); k.weg([0, .6]); bett(k, { emo: 'tired', tilt: 6, noblink: true }); k.sfx('chirp', .5, .5); });
   S(2, 'klasse_b', { fahrt: 'klasse_e2k5' }, k => { k.weg(0); k.trans('whip'); fig(k, 'pelin', .42, .66, -90, { h: .47, emo: 'deadpan', look: [-.9, 0] }); fig(k, 'mimi', -1.95, 1.42, -90, { h: .47 }); const w = .5; if (k.t > w) fig(k, 'du13', -1.4, -.4, 20, { emo: 'awkward', arms: 'wave', legs: 'walk', hold: {} }); k.sfx('door', .2, .7); });
   S([2, 'Einmal'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a2' }, k => { k.weg(0); bett(k, { emo: [[0, 'sleep'], [1.0, 'confused']], arms: [[0, 'down'], [1.1, 'scratch']] }); k.sfx('snore', .1, .6); });
   S(3, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a3' }, k => { k.weg([0, .6]); du(k, { emo: 'curious', b: 10 }); irmi(k, { p: [.62, 1.25], hold: { ...KANNE, L: { p: 'e2_wecker', s: .6, zahl: 60, y: 40 } }, arms: { L: [.55, .35, 'open', 0, 'front', 0, .4], R: ARMK.R } }); });

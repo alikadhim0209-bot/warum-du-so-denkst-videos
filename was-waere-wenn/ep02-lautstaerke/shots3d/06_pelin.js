@@ -4,7 +4,7 @@ module.exports = (S, L) => {
   const PULT = { L: [.5, .55, 'relax', 0, 'front', 0, .3], R: [.5, .55, 'relax', 0, 'front', 0, .3] };
   const du = (k, o = {}) => fig(k, 'du13', -.42, .66, -58, { h: .47, arms: PULT, db: 60, ...o }), pelin = (k, o = {}) => fig(k, 'pelin', .42, .66, -122, { h: .47, arms: PULT, ...o });
   const box = (k, x = .75, y = .3) => k.prop('e2_tuecher', { welt: [x, y, .78], s: .8, preis: '20 ct', schatten: 0 });
-  S(1, 'klasse_b', { fahrt: 'klasse_e2k1' }, k => { k.mood('froehlich'); k.trans('dissolve', .3); k.weg([0, .8]); fig(k, 'zwilling1', 1.95, 1.42, -90, { h: .47 }); du(k, { emo: 'surprised', talk: 1, db: 0, arms: [[0, 'front'], [.8, 'up'], [1.6, 'front']] }); pelin(k, { emo: 'deadpan' }); box(k); });
+  S(1, 'klasse_b', { fahrt: 'klasse_e2k1' }, k => { k.mood('froehlich'); k.weg([0, .8]); fig(k, 'zwilling1', 1.95, 1.42, -90, { h: .47 }); du(k, { emo: 'surprised', talk: 1, db: 0, arms: [[0, 'front'], [.8, 'up'], [1.6, 'front']] }); pelin(k, { emo: 'deadpan' }); box(k); });
   S([1, 'Die'], 'klasse_b', { fahrt: 'klasse_e2k6' }, k => { k.weg(0); pelin(k, { blick: -100, emo: 'smug', arms: { L: PULT.L, R: [.7, .1, 'pinch', 0, 'front', 0, .4] }, hold: { R: { p: 'e2_tuch', s: 1 } } }); });
   P.reg('e2_tuch', c => L.shape(c, L.smooth([[-34, -20], [-10, -46], [24, -36], [38, 0], [12, 30], [-24, 24]]), '#ffffff', { lw: 6, shW: 8 }));
   S([1, 'Einzeln'], 'klasse_b', { fahrt: 'klasse_e2k5' }, k => { k.weg(0); du(k, { db: 0, look: [.8, 0] }); pelin(k, { blick: 10, arms: { L: [.7, .1, 'open'], R: [.9, 0, 'pinch'] }, hold: { R: { p: 'e2_tuch', s: 1 } }, emo: 'neutral' }); fig(k, 'zwilling1', 1.15, .75, 185, { emo: 'cry', arms: 'open' .length ? { L: [.8, .1, 'open'], R: [.3, -.1, 'fist', 0, 'front'] } : 0 }); k.sfx('kasse', .3, .6); });
