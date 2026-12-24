@@ -117,7 +117,7 @@ module.exports = (S, T) => {
   // =====================================================================================================================
   H.S(6, 'klasse.n2', k => { // Hand daneben: die Waerme wird als helle Schlieren weggeblasen
     ei(k); const f = du(k, NAH, undefined, { ...ZUM_EI, arms: { R: [.02, -.08, 'open', 0, 'front', undefined, .92], L: [.18, .93, 'relax'] } });
-    const h = f.handR, q = f.s; waerme(k, [[h[0] - 30 * q, h[1] - 52 * q, -26, .26], [h[0] - 44 * q, h[1] + 22 * q, 60, 1.1], [h[0] - 30 * q, h[1] + 40 * q, 100, 1.2], [h[0] - 12 * q, h[1] + 52 * q, 150, 1.05]], 620, 11); wehen(k, 1.1, 90);
+    const h = f.handR, q = f.s; waerme(k, [[h[0] - 44 * q, h[1] + 22 * q, 60, 1.1], [h[0] - 30 * q, h[1] + 40 * q, 100, 1.2], [h[0] - 12 * q, h[1] + 52 * q, 150, 1.05]], 620, 11); wehen(k, 1.1, 90);
   }, { weg: [.55, .8, 'lin'], cam: [1010, 620, 1.3] });
   H.S([6, 'der'], 'klasse.n3', k => { // Hand von oben neben dem Ei, die Waerme geht waagrecht mit dem Wind weg
     k.sfx('wind', .1, .7); ei(k); const p = k.p3(...NEST), x = p.x + 168 + 5 * Math.sin(k.t * 2), y = p.y - 330;
@@ -185,8 +185,8 @@ module.exports = (S, T) => {
   // Schneehaufen: unregelmaessig, hell, duenner Umriss
   P.reg('e5c_minuten_haufen', (c, o) => { const B = [[-120, -12, 34], [-78, -34, 40], [-30, -46, 44], [22, -36, 42], [66, -44, 36], [104, -18, 32], [-50, -8, 40], [10, -8, 44], [66, -8, 40]], f = (d, x) => { c.beginPath(); for (const [a, b, r] of B) { c.moveTo(a + r + d, b); c.ellipse(a, b, r + d, r * .86 + d, 0, 0, 7); } c.fillStyle = col(x); c.fill(); }; f(3.5, '#6a72c0'); f(0, '#d9e0ff'); c.save(); c.translate(-6, -9); c.scale(.93, .86); f(-3, '#ffffff'); c.restore(); });
   H.S([9, 'Also'], 'klasse.n6', k => { // geht hinter dem Tisch nach rechts und schiebt den Schnee mit beiden Unterarmen ueber die Kante
-    const u = io((k.t - .1) / 1.15), X = mix(1.5, 2.02, u); k.sfx('snow', .15, .6); k.sfx('snow', .7, .5);
-    const f = du(k, [X, 3.2], -62, { emo: 'deadpan', lean: 9, crouch: .4, pitch: .9, kopf: 8, look: [.35, 1], arms: WEG, noblink: true, zahl: false }), m = f.s, hx = mix(1.72, 2.62, u), hy = 2.5, fall = cl((k.t - .72) / .7), ab = Math.max(0, fall - .42), hp = k.p3(hx, hy, TISCH), sp = k.p3(hx + .3, hy - .02, TISCH), mm = sp.ppm / 400;
+    const u = io((k.t - .1) / 1.15), X = mix(1.5, 1.86, u); k.sfx('snow', .15, .6); k.sfx('snow', .7, .5);
+    const f = du(k, [X, 3.2], -62, { tiefe: -.35, emo: 'deadpan', lean: 9, crouch: .4, pitch: .9, kopf: 8, look: [.35, 1], arms: WEG, noblink: true, zahl: false }), m = f.s, hx = mix(1.72, 2.62, u), hy = 2.5, fall = cl((k.t - .72) / .7), ab = Math.max(0, fall - .42), hp = k.p3(hx, hy, TISCH), sp = k.p3(hx + .3, hy - .02, TISCH), mm = sp.ppm / 400;
     if (fall < 1) H.mitLicht(k, .5, () => k.draw(c => { c.save(); c.translate(sp.x + fall * 330 * mm, sp.y + 42 * mm - fall * 30 * mm + ab * ab * 2300 * mm); c.rotate(-.1 + ab * 1.3); c.scale(mm * .95 * (1 - .12 * Math.sin(k.t * 14) * .3), mm * (.95 + .1 * u)); P.draw(c, 'e5c_minuten_haufen', {}, k.t); c.restore(); }, true));
     const s1 = [f.neck[0] - 48 * m, f.neck[1] + 44 * m], s2 = [f.neck[0] + 40 * m, f.neck[1] + 48 * m], h1 = [hp.x - 34 * m, hp.y + 16 * m], h2 = [hp.x + 6 * m, hp.y - 26 * m];
     armFrei(k, s2, [mix(s2[0], h2[0], .45) + 14 * m, mix(s2[1], h2[1], .5) + 22 * m], h2, m, 'palm', .1, 1); armFrei(k, s1, [mix(s1[0], h1[0], .4), Math.max(s1[1], h1[1]) + 6 * m], h1, m, 'palm', .05, 1, { zahl: 1, zx: 8, zy: 4 });
