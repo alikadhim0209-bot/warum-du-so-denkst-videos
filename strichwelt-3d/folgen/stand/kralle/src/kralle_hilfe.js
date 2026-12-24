@@ -1,0 +1,113 @@
+// Hilfen nur fuer die Folge "kralle": Hund, Linsenzettel, Farbschirm, Buehnentuer, offenes Wartehaeuschen, Fluegelchen
+import * as THREE from 'three';
+import { mat, mesh, canvasTex, newId } from './engine.js';
+import { klemm, weich, misch } from './folge.js';
+import { Ding } from './figur.js';
+import { flaeche, linie, kreis, text } from './figur_mal.js';
+import { zettelBild } from './requisiten.js';
+import { V, Bau, tafel } from './aussen_basis.js';
+export { klemm, weich, misch };
+export const an = (a, b, t) => klemm((t - a) / (b - a || 1e-6));            // linear 0..1
+export const rasch = (a, b, t) => { const u = an(a, b, t); return 1 - (1 - u) ** 3; }; // schnell los, weich an
+export const fall = (a, b, t) => an(a, b, t) ** 2;                             // beschleunigt
+export const feder = (a, b, t) => { const u = an(a, b, t); return u <= 0 ? 0 : 1 - Math.exp(-6 * u) * Math.cos(11 * u) * (1 - u ** 3); };
+export const wahl = (t, L) => { let r = L[0][1]; for (const [z, w] of L) if (t >= z) r = w; return r; }; // harte Umschaltung
+
+// Ebene fest vor der Linse. b, h in Bildanteilen (1 = Bildbreite bzw. -hoehe); deckend = verdeckt auch Tuschelinien
+export class Linse {
+  constructor(scene, material, { ordnung = 960, abstand = 0.2, kind = 'noink' } = {}) {
+    this.m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 8, 8), material); this.m.renderOrder = ordnung; this.m.frustumCulled = false; this.m.userData.kind = kind; this.d = abstand; scene.add(this.m); this.m.visible = false;
+  }
+  zeige(cam, { an = true, x = 0, y = 0, b = 1, h = 1, dreh = 0, kipp = 0, deckung } = {}) {
+    this.m.visible = an; if (!an) return this; cam.updateMatrixWorld();
+    const H = 2 * this.d * Math.tan((cam.fov * Math.PI) / 360), B = H * 9 / 16, f = new V(0, 0, -1).applyQuaternion(cam.quaternion), r = new V(1, 0, 0).applyQuaternion(cam.quaternion), u = new V(0, 1, 0).applyQuaternion(cam.quaternion);
+    this.m.position.copy(cam.position).addScaledVector(f, this.d).addScaledVector(r, x * B).addScaledVector(u, y * H);
+    this.m.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(kipp, 0, dreh)));
+    this.m.scale.set(b * B, h * H, 1); if (deckung !== undefined) { this.m.material.opacity = deckung; this.m.visible = deckung > 0.003; }
+    return this;
+  }
+}
+export const farbschirm = (scene, farbe) => new Linse(scene, new THREE.MeshBasicMaterial({ color: farbe, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }), { ordnung: 985 });
+// Strafzettel, der an die Linse klatscht
+export function linsenzettel(scene, o = {}) {
+  const t = canvasTex(720, 1120, (c, w, h) => { c.scale(720 / 256, 1120 / 400); zettelBild(c, 256, 400, { grund: '#f7d13a', betrag: '$40', ...o }); });
+  return new Linse(scene, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, fog: false }), { kind: 'papier', ordnung: 700, abstand: 0.17 });
+}
+
+// Dalmatiner als Tuschefigur (Ding mit eigener Zeichnung). kopf -1..1 = Kopfschuetteln, sitzt auf Punkt g.position (Pfoten)
+export function dalmatiner({ licht = 'tag', gross = 1 } = {}) {
+  const Z = { k: 0, t: 0, ohr: 0 }, was = (c, z) => {
+    const w = z.w * 1.15, weiss = '#fbf7f4', F = (P, f, e) => flaeche(c, P, f, w, { ecke: e ?? 0.9 }), fleck = (x, y, r, q = r) => kreis(c, x, y, r, '#2b2230', q);
+    // Schwanz, Koerper sitzend von vorn/leicht seitlich
+    linie(c, [[13, 26], [24, 20 + 3 * Math.sin(Z.t * 6)], [27, 8 + 4 * Math.sin(Z.t * 6)]], 5.2); linie(c, [[13, 26], [24, 20 + 3 * Math.sin(Z.t * 6)], [27, 8 + 4 * Math.sin(Z.t * 6)]], 2.6, weiss);
+    F([[-9, -6], [9, -6], [15, 14], [17, 29], [-15, 29], [-13, 12]], weiss); fleck(9, 8, 3); fleck(12, 20, 3.6, 2.8); fleck(-8, 17, 2.4); fleck(2, 2, 1.8);
+    for (const x of [-7, 5]) { F([[x - 3.6, 8], [x + 3.6, 8], [x + 3.8, 30], [x - 4.4, 30]], weiss); } fleck(-7, 20, 1.6); fleck(6, 15, 1.8);
+    F([[-10, -7], [10, -7], [9, -1], [-9, -1]], '#d8242c', 0.5); kreis(c, 0, 0.5, 3, '#f2c23a', 3, w * 0.7);
+    // Kopf
+    const k = Z.k; c.save(); c.translate(0, -19); c.rotate(k * 0.12);
+    for (const s of [-1, 1]) F([[s * 11, -10], [s * 20 + k * 2, -7], [s * 21 + k * 3, 6 + Z.ohr], [s * 14, 5]], '#2b2230');
+    kreis(c, 0, 0, 15, weiss, 14, w); fleck(-6 + k * 5, -8, 2.6); fleck(9 + k * 4, 3, 2); fleck(2 + k * 5, -11, 1.5);
+    const m = k * 7; kreis(c, m, 6, 8.4, weiss, 6.4, w * 0.9); kreis(c, m + k * 1.5, 2.6, 3.4, '#2b2230', 2.5); linie(c, [[m, 5], [m, 8]], w * 0.8); linie(c, [[m - 4, 9.6], [m, 8.2], [m + 4, 9.6]], w * 0.8);
+    for (const s of [-1, 1]) { const x = s * 5.4 + k * 5.4; kreis(c, x, -3.4, 2.5, '#ffffff', 2.7, w * 0.7); kreis(c, x + k * 0.6, -2.7, 1.3, '#231621', 1.5); linie(c, [[x - 3, -5.4], [x + 3, -5.4]], w * 1.2); }
+    c.restore();
+  }; was.raum = 62;
+  const d = new Ding({ was }, { licht }), alt = d.zeige.bind(d); d.zeige = (p, cam, t) => { Z.k = p.kopf || 0; Z.t = t; return alt({ gross: gross * 1.0, ...p }, cam, t); }; return d;
+}
+
+// Bewegliche Buehnentuer vor der festen Tuer der Stadt (seite:'konzert'). auf(u): linker/rechter Fluegel 0..1 nach aussen, dahinter warmes Licht
+export function buehnentuer(o) {
+  const g = new THREE.Group(), W = o.W, B = new Bau(W), F = [], z0 = 9.6; g.position.set(6, 0.14, z0); o.dazu(g);
+  // Blick nach drinnen: Gang mit Notenstaender als Bild
+  const t = canvasTex(380, 512, (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#ffdf9a'); q.addColorStop(1, '#c8702c'); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = '#7a3a1e'; c.beginPath(); c.moveTo(0, h); c.lineTo(w * 0.28, h * 0.74); c.lineTo(w * 0.72, h * 0.74); c.lineTo(w, h); c.fill(); c.fillStyle = '#ffeebc'; c.fillRect(w * 0.28, h * 0.12, w * 0.44, h * 0.62); c.fillStyle = '#a8242c'; c.fillRect(w * 0.28, h * 0.12, w * 0.09, h * 0.62); c.fillRect(w * 0.63, h * 0.12, w * 0.09, h * 0.62); c.strokeStyle = '#4a2214'; c.lineWidth = 6; c.strokeRect(w * 0.28, h * 0.12, w * 0.44, h * 0.62); c.beginPath(); c.moveTo(0, 0); c.lineTo(w * 0.28, h * 0.12); c.moveTo(w, 0); c.lineTo(w * 0.72, h * 0.12); c.stroke(); c.fillStyle = '#2a1a20'; c.fillRect(w * 0.46, h * 0.5, 8, h * 0.24); c.beginPath(); c.moveTo(w * 0.38, h * 0.38); c.lineTo(w * 0.58, h * 0.38); c.lineTo(w * 0.62, h * 0.52); c.lineTo(w * 0.34, h * 0.52); c.fill(); });
+  const innen = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 2.46), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.25, 1.2, 1.1) })); innen.position.set(0, 1.25, -0.055); innen.rotation.y = Math.PI; g.add(innen);
+  for (const s of [-1, 1]) { const f = new THREE.Group(), K = new Bau(W); f.position.set(s * 0.94, 0, -0.06); K.kasten('farbe', [0.92, 2.44, 0.07], [-s * 0.47, 1.22, 0], { c: 0x2c5a4c }); for (const z of [-0.04, 0.04]) { K.kasten('farbe', [0.62, 0.8, 0.02], [-s * 0.47, 0.75, z], { c: 0x3a7060 }); K.kasten('leucht', [0.44, 0.56, 0.02], [-s * 0.47, 1.75, z], { c: 0xffc878, l: 1.4 }); K.stange('metall', 0.022, [-s * 0.84, 0.95, z * 2], [-s * 0.84, 1.3, z * 2], { c: 0xe0c060 }); } K.fertig({ ziel: f }); g.add(f); F.push(f); }
+  const l = o.licht([6, 2.0, 9.0], { k: 0, weite: 6, farbe: 0xffc070 }); l.userData.tuer = 1;
+  return { g, licht: l, auf(u, v = 0) { F[0].rotation.y = -u * 1.7; F[1].rotation.y = v * 1.7; innen.visible = u + v > 0.01; l.intensity = 9 * Math.min(1, u + v); } };
+}
+
+// Wartehaeuschen ohne linke Seitenscheibe (x-), Strasse bei -z. Teile fuer die Folge selbst gebaut
+export function haeuschen(o) {
+  const W = o.W, g = new THREE.Group(), B = new Bau(W), c = 0x3a4550, b = 4.4; for (const x of [-b / 2, b / 2]) { B.kasten('metall', [0.09, 2.5, 0.09], [x, 1.25, 0.95], { c }); B.kasten('metall', [0.09, 2.5, 0.09], [x, 1.25, -0.95], { c }); }
+  B.kasten('metall', [b + 0.4, 0.14, 2.3], [0, 2.56, 0], { c: 0x2f7fb0 }); B.kasten('metall', [b + 0.5, 0.06, 2.4], [0, 2.65, 0], { c: 0xe8eef2 }); B.kasten('leucht', [b - 0.4, 0.03, 0.2], [0, 2.47, 0], { c: 0xf2f6ff, l: 2.4 }); for (const y of [0.3, 2.3]) B.kasten('metall', [b, 0.06, 0.05], [0, y, 0.95], { c }); for (const x of [-b / 6, b / 6]) B.kasten('metall', [0.05, 2.0, 0.05], [x, 1.3, 0.95], { c }); B.fertig({ ziel: g });
+  const gl = new THREE.MeshStandardMaterial({ color: 0xbfdcf4, transparent: true, opacity: 0.2, roughness: 0.05, envMapIntensity: 2, depthWrite: false }); for (const x of [-b / 3, 0, b / 3]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(b / 3 - 0.06, 1.95), gl); m.position.set(x, 1.3, 0.93); m.rotation.y = Math.PI; g.add(m); }
+  const T = tafel(1.5, 0.34, [['BUS STOP', 1]], { grund: '#2f7fb0', farbe: '#fff', leucht: 0.6, px: 260 }); T.position.set(0, 2.82, -1.12); T.rotation.y = Math.PI; g.add(T); const K = new Bau(W); K.kasten('farbe', [1.6, 0.42, 0.06], [0, 2.82, -1.08], { c: 0x24506e }); K.fertig({ ziel: g });
+  const L = tafel(1.3, 1.7, (c2, w, h) => { c2.fillStyle = '#ffd23a'; c2.fillRect(0, 0, w, h); c2.fillStyle = '#e0483a'; c2.beginPath(); c2.arc(w / 2, h * 0.4, w * 0.36, 0, 7); c2.fill(); c2.fillStyle = '#fff'; c2.font = `900 ${w * 0.17}px "Libre Franklin"`; c2.textAlign = 'center'; c2.fillText('PIZZA', w / 2, h * 0.43); c2.fillStyle = '#24202a'; c2.fillText('NOW', w / 2, h * 0.78); c2.fillText('HOTTER', w / 2, h * 0.9); }, { leucht: 0.6, doppel: true }); L.position.set(b / 2 - 0.02, 1.3, 0); L.rotation.y = -Math.PI / 2; g.add(L);
+  const Q = new Bau(W); for (let i = 0; i < 4; i++) Q.kasten('farbe', [2.3, 0.05, 0.11], [0, 0.46, -0.19 + i * 0.13], { c: 0xb8783e }); for (let i = 0; i < 2; i++) Q.kasten('farbe', [2.3, 0.12, 0.04], [0, 0.68 + i * 0.17, 0.27 + i * 0.03], { c: 0xb8783e }); for (const x of [-0.95, 0.95]) { Q.kasten('metall', [0.06, 0.46, 0.42], [x, 0.23, 0], { c: 0x2a2e36 }); Q.kasten('metall', [0.06, 0.5, 0.05], [x, 0.68, 0.32], { c: 0x2a2e36 }); }
+  o.dazu(g); const bank = Q.fertig(); o.dazu(bank); return { g, bank };
+}
+// Winziger Spielzeugfluegel zum Hinstellen wird aus requisite('klavierfluegel',{mass}) gebaut.
+// Billiger Hotdogwagen, der hinten brennt
+export function hotdogwagen(o) {
+  const B = new Bau(o.W), g = new THREE.Group(); B.kasten('farbe', [1.7, 0.8, 0.85], [0, 0.8, 0], { c: 0xe8402c }); B.kasten('farbe', [1.76, 0.14, 0.9], [0, 0.98, 0], { c: 0xffd23a }); B.kasten('metall', [1.8, 0.06, 0.95], [0, 1.22, 0], { c: 0xdfe4ea }); for (const x of [-0.6, 0.6]) B.rohr('metall', 0.27, 0.27, 0.08, [x, 0.27, -0.42], { c: 0x24262e, r: [Math.PI / 2, 0, 0], n: 18 }); B.rohr('metall', 0.025, 0.025, 1.4, [0, 1.9, 0], { c: 0xf0f0f0 });
+  for (let i = 0; i < 8; i++) { const a = i * 0.7854; B.geo('farbe', new THREE.ConeGeometry(1.05, 0.42, 1, 1, true, a, 0.7854), { p: [0, 2.7, 0], c: i % 2 ? 0xffffff : 0xe02a2a, id: 0 }); } B.fertig({ ziel: g }); const T = tafel(1.4, 0.34, [['HOT DOGS', 1]], { grund: '#fff3d0', farbe: '#c0261c' }); T.position.set(0, 0.66, -0.435); T.rotation.y = Math.PI; g.add(T); o.dazu(g); return g;
+}
+export { THREE, V, Bau, tafel, flaeche, linie, kreis, text, mat, mesh, canvasTex, newId };
+// ---------- Sammelausfuhr und Regiehelfer ----------
+export { Kamera, spur, stoss, zitter, KURVEN } from './folge.js';
+export { stadt, vorstadt, abschlepphof, hauslichter } from './orte_aussen.js';
+export { Fahrzeug, schleppe, Kralle, Scherben, Schlauch, Qualm, Rad } from './fahrzeuge.js';
+export { Figur, Ding, IchHaende, LOOKS, PASSANTEN, mische, posenspur, redet, plappert, variante, SCHRITT } from './figur.js';
+export { imWagen, bewegung } from './helfer.js';
+export { effekt, requisite } from './effekte.js';
+import { Fahrzeug } from './fahrzeuge.js';
+import { Figur, LOOKS } from './figur.js';
+export const GLAS = { glasFront: 0.35, glasSeite: 0.4 };
+export const limo = (o = {}) => new Fahrzeug('limo', { schild: 'PAYLTR', ...GLAS, ...o });
+// Verwaltet, was in welcher Einstellung zu sehen ist: jedes Bild leer(), dann an(...)
+export class Buehne {
+  constructor(o, licht) { this.o = o; this.licht = licht; this.L = []; this.F = new Map(); }
+  neu(x, ziel) { (ziel || this.o.scene).add(x.g || x); this.L.push(x); return x; }
+  fig(look, opt = {}) { return this.neu(new Figur(typeof look === 'string' ? LOOKS[look] : look, { licht: this.licht, ...opt })); }
+  leer() { for (const x of this.L) (x.g || x).visible = false; }
+  an(...X) { for (const x of X.flat()) (x.g || x).visible = true; return X[0]; }
+  // Figur hinstellen und nach der Kamera zeigen
+  stell(f, p, pose) { f.g.position.set(...p); f.g.visible = true; this.F.set(f, pose); }
+  // Effekt nur in dieser Einstellung zeigen
+  figuren(cam, t) { for (const [f, p] of this.F) f.zeige(p, cam, t); this.F.clear(); }
+}
+// Einstellungen in einer Szene: L = [[ab, fn(t seit ab, T Filmzeit)], ...]
+export const einstellung = (L, T) => { let r = L[0]; for (const e of L) if (T >= e[0] - 1e-6) r = e; r[1](T - r[0], T); };
+// Fuesse rutschen nicht: Gehzyklus aus Weg
+export const gang = (weg, rennt = false, g = 1) => weg / ((rennt ? 1.9 : 0.96) * g);
+// Weltpunkt im Fahrzeugsystem
+export const amWagen = (a, x, y, z) => { a.g.updateWorldMatrix(true, false); return new V(x, y, z).applyMatrix4(a.g.matrixWorld); };
