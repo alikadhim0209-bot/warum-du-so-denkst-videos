@@ -328,4 +328,6 @@ Musik und Geräusche selbst erzeugen. Leitklang: der Rufsummer; tiefer Ton unter
 Gesprochener Text mit Angaben für die Stimme: **4.819 Zeichen** (Vera 930, Lena 1.617, Tobias 1.641, Wolff 631), Grenze 7.000. Dazu kommen die Pausen zwischen den Zeilen in den Aufnahmen. Geschätzt rund 6 Minuten Sprache und 4 Minuten Bild, Stille und Geräusch, zusammen etwa 10:15. Die genaue Länge steht erst mit den Stimmen fest.
 
 ## Stand
-Abschnitt 1 fertig, Stimmen aufgenommen (`film/stimme/station4-*`): Lena = Emily, Vera = Alina, Tobias = Ben Zimmer, Wolff = Volker. Die Zeilen sind in den Zeitdateien durch `[long pause]` getrennt, in der Reihenfolge des Drehbuchs. Figuren, Orte und Rendern erst auf „weiter“.
+**Fertig:** Drehbuch · Stimmen (`film/stimme/station4-*`; Lena = Emily, Vera = Alina, Tobias = Ben Zimmer, Wolff = Volker) · Figuren (`bau/station4.py`) · Zeitplan (`film/station4.py`, 611,6 s = 10:12, 14.678 Bilder) · Requisiten (`web/requisiten-station4.js`, einzeln groß geprüft) · Foto von Ines (`web/bilder/s4-ines.jpg`).
+**Als Nächstes:** Orte und Einstellungen in `web/film-station4.js`, Testbild jeder Einstellung, Griffe, dann Meldung an den zentralen Chat (Rendern zu dritt), Ton in `film/ton-station4.py`.
+**Schriften:** Patrick Hand (Lena) und Kalam (Tobias), beide freie Lizenz (OFL), Lizenztexte in `web/schrift/`.
