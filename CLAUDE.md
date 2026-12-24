@@ -65,3 +65,11 @@ Außerdem:
 - Höchstens etwa 8 Wörter, ohne Fehler, nur was der Film belegt. Schrift nie über Gesichtern.
 - Echte Personen nur auf echten Fotos, nie ein erfundenes Gesicht als echt zeigen. Bei Krieg und Opfern ruhig: kein Blut, keine Gewalt.
 - Bei Metricool ins Feld `videoThumbnailUrl` und Ali das Bild schicken.
+
+## Titel und Thumbnail als Clickbait (Pflicht bei jedem Video, Ali: „sehr wichtig, damit Leute draufklicken“)
+- Titel und Thumbnail müssen neugierig machen: das Rätsel oder den stärksten Moment nach vorn, eine Lücke offen lassen, höchstens ein bis zwei Wörter in GROSSBUCHSTABEN.
+- Etwa 50 bis 65 Zeichen, das Wichtigste in den ersten 40. Fall-Name in Titel oder Thumbnail. Kein „| Doku“ am Ende.
+- Titel und Thumbnail ergänzen sich, nicht zweimal derselbe Satz.
+- Nur versprechen, was der Film zeigt. Nichts erfinden, keine offene Schuldfrage als geklärt hinstellen.
+- Bei Krieg und Opfern spannend, aber würdig.
+- Beispiel: „9 Tote im Schnee: Warum schnitten sie ihr Zelt von INNEN auf?“
