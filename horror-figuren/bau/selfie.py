@@ -103,9 +103,9 @@ def glatthaar(f, farbe, lang=2.6, scheitel=12, seed=4):
             G = np.array(G); n = len(G); q = np.linspace(0, 1, n); v, t = rohr(G, S*rng.uniform(.026, .046)*np.minimum(1, .35 + q*6)*np.sqrt(np.clip((1 - q)/.14, .02, 1)), m); c = np.clip(col*rng.uniform(.74, 1.2)*(1 + .22*np.exp(-((q - .30)/.07)**2))[:, None], 0, 1); V.append(v); T.append(t + o); C.append(np.repeat(c, m, 0)); o += len(v)
     V = np.vstack(V); return f.dazu('locken', Teil(V, np.vstack(T), np.vstack(C), np.tile(f.nur('Head'), (len(V), 1)), kante=.35))
 
-def leberfleck(f, hoch=.42, winkel=62, r=.030, seite=1):
-    """kleiner Leberfleck seitlich am Hals, sitzt auf der Haut"""
-    n0, n1 = f.g('Neck'), f.g('Head'); p = n0 + (n1 - n0)*hoch; d = np.array([seite*np.sin(np.radians(winkel)), 0, np.cos(np.radians(winkel))]); T = koerper(); I = np.unique(T); X = f.V[I] - p; t = X @ d; q = np.linalg.norm(X - np.outer(t, d), axis=1); ok = t > 0; i = I[ok][np.argmin(q[ok])]; c = f.V[i]; n = f.Nk[i]; a = np.cross(n, [0, 1, 0]); a /= np.linalg.norm(a); b = np.cross(a, n); V = [c + n*.016]; w = np.linspace(0, 2*np.pi, 14, endpoint=False)
+def leberfleck(f, hoch=.42, winkel=62, r=.030, seite=1, wange=False):
+    """kleiner Leberfleck seitlich am Hals oder auf der Wange, sitzt auf der Haut"""
+    n0, n1 = f.g('Neck'), f.g('Head'); p = n0 + (n1 - n0)*hoch; d = np.array([seite*np.sin(np.radians(winkel)), 0, np.cos(np.radians(winkel))]); T = koerper(); I = np.arange(13380) if wange else np.unique(T); X = f.V[I] - p; t = X @ d; q = np.linalg.norm(X - np.outer(t, d), axis=1); ok = t > 0; i = I[ok][np.argmin(q[ok])] if not wange else I[(q < .07) & ok][np.argmax(t[(q < .07) & ok])]; c = f.V[i]; n = f.Nk[i]; a = np.cross(n, [0, 1, 0]); a /= np.linalg.norm(a); b = np.cross(a, n); V = [c + n*.016]; w = np.linspace(0, 2*np.pi, 14, endpoint=False)
     for x in w: V.append(c + n*.010 + r*(np.cos(x)*a + .85*np.sin(x)*b))
     for x in w: V.append(c - n*.02 + r*1.05*(np.cos(x)*a + .85*np.sin(x)*b))
     m = len(w); T = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)] + [t for j in range(m) for t in ((1 + j, 1 + m + j, 1 + (j + 1) % m), (1 + (j + 1) % m, 1 + m + j, 1 + m + (j + 1) % m))]
@@ -140,7 +140,7 @@ def pyjama(f, farbe, saum, knopf=None, bis=1.93):
 def jule():        # Ende 20, klein und kraeftig, dichte dunkle Locken bis zum Kinn, Leberfleck seitlich am Hals, dunkelgruenes Schlafshirt mit hellem Saum
     f = Figur(dict(name='Jule', makro=dict(gender=0, age=.47, muscle=.5, weight=.56, height=.40), farben=dict(haut='#d9a688', lippe='#b0545a', wange='#d98672', ringstark=0, nagel='#e3b6a4')))
     f.striche_gesicht(jung=1, wimpern=4, form='gerade', brauen=.065, braue='#2a1812', nase='breit').augen(rp=.14, ri=.44, iris='#5a3a20').mund(zahn='#f6f1e6')
-    f.haar(dict(pony=44, seite=2, hinten=-34, farbe='#2c1a13', wild=.4, dicke=.10, stirn=38)); locken(f, '#3d241a'); leberfleck(f)
+    f.haar(dict(pony=44, seite=2, hinten=-34, farbe='#2c1a13', wild=.4, dicke=.10, stirn=38)); locken(f, '#3d241a'); leberfleck(f, seite=-1, r=.034, hoch=1.22, winkel=30, wange=True)
     f.kleid('toigo_wool_pants', ['#6d7180']); f.huelle(lambda V: (armmaske(f, V, .60) | rumpf(f, V)) & (V[:, 1] < f.g('Neck')[1] - .02), lambda P: .17 + .16*glattstufe(-P[:, 1], -f.g('Hips')[1] - .5, -f.g('Hips')[1] + .4), '#1f5a44', glatt=6, falten=.05); borte(f, f.teile['kleidung'][-1], hexc('#d8e2cf'), .038); return f
 SECHS = {'LeftHandSechs1': 'mixamorig:LeftHand', 'LeftHandSechs2': 'LeftHandSechs1', 'LeftHandSechs3': 'LeftHandSechs2'}
 def freundin(rot, sechs, monster=False):
