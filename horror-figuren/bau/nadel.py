@@ -39,16 +39,19 @@ def kapuze_weich(f, farbe, innen):
     for i in range(len(L)-1):
         for j in range(nr): a, b, c, e = i*nr + j, i*nr + (j+1) % nr, (i+1)*nr + j, (i+1)*nr + (j+1) % nr; T += [(a, c, b), (b, c, e)]
     f.dazu('kapuze', Teil(np.array(V), T, hexc(farbe)*1.12, np.array(W), kante=.8)); return f
+def unterarm(f, V=None):
+    """Anteil vom Ellbogen (0) zum Handgelenk (1) je Koerperpunkt, sonst -9"""
+    V = f.V if V is None else V; w = np.full(len(V), -9.)
+    for s in ('Left', 'Right'): m = region(f, s + 'ForeArm', s + 'Hand', ab=.5); e, h = f.g(s + 'ForeArm'), f.g(s + 'Hand'); d = h - e; w[m] = ((V[m] - e) @ d)/(d @ d)
+    return w
+def armhaut(f, ab=.45): """Haut des Unterarms bleibt im Aermel stehen: das Handgelenk verschwindet rund im Stoff"""; f.weg -= set(np.where(unterarm(f) > ab)[0].tolist()); return f
 def handschuhe(f, farbe=NITRIL):
-    """Einmalhandschuhe: duenne Huelle ueber der ganzen Hand, Rollrand am Handgelenk"""
-    f.huelle(lambda V: region(f, *HAND, ab=.35), .030, farbe, glatt=0, name='handschuh', kante=1.); t = f.teile['handschuh'][-1]
-    for s in ('Left', 'Right'):
-        h, e = f.g(s + 'Hand'), f.g(s + 'ForeArm'); d = (h - e)/np.linalg.norm(h - e); c = h - d*.10; q = np.cross(d, [0, 0, 1.]); q /= np.linalg.norm(q); r = np.cross(d, q); V = []; T = []; n = 24; P = f.V[region(f, s + 'ForeArm', s + 'Hand', ab=.5)]; u = (P - c) @ d; P = P[abs(u) < .22] - c; rq = np.abs(P @ q).max() + .05; rr = np.abs(P @ r).max() + .05; pr = [(-.42, .99), (-.40, 1.06), (-.34, 1.09), (-.28, 1.05), (.10, 1.0), (.34, 1.0), (.46, .93)]
-        for a_, k in pr:
-            for i in range(n): w = 2*np.pi*i/n; V.append(c + d*a_ + (q*np.cos(w)*rq + r*np.sin(w)*rr)*k)
-        for i in range(len(pr) - 1):
-            for j in range(n): a, b = i*n + j, i*n + (j+1) % n; T += [(a, b, a+n), (b, b+n, a+n), (a, a+n, b), (b, a+n, b+n)]
-        f.an(s + 'ForeArm', (np.array(V), np.array(T), np.tile(hexc(farbe), (len(V), 1))), name='handschuhrand', kante=.8)
+    """Einmalhandschuhe: eine geschlossene duenne Huelle ueber Hand und Handgelenk, die Stulpe verschwindet im Aermel"""
+    armhaut(f); return f.huelle(lambda V: region(f, *HAND, ab=.35) | (unterarm(f, V) > .60), .030, farbe, glatt=0, name='handschuh', kante=1.)
+def beine_frei(f, bis):
+    """Hose unter dem Mantel weglassen, damit beim Gehen nichts durch den Stoff stoesst"""
+    y = f.V[:, 1].min() + bis + .35
+    for t in f.teile['kleidung'][:1]: t.T = t.T[~(t.V[:, 1][t.T] > y).all(1)]
     return f
 def ohrenschuetzer(f, farbe='#1b1c22', polster='#8a2f2c'):
     K = f.kf; B = [K.p(np.radians(a), np.radians(e), .16) for a, e in [(90, 0), (90, 20), (90, 40), (90, 60), (90, 80)]] + [K.p(np.radians(-90), np.radians(e), .16) for e in (80, 60, 40, 20, 0)]; B = kurve(B, 4) if 0 else B
@@ -125,8 +128,8 @@ def schal(f, farbe, r=.30, R=.62, y=.10):
     V = np.array(V); u = f.nur('Spine2')*.65 + f.nur('Neck')*.35; f.dazu('schal', Teil(V, T, np.array(C), np.tile(u, (len(V), 1)), kante=.9)); return f
 def schalende(f, farbe, x0=.10, l=1.75, b=.36):
     """vorn herabhaengendes Schalende, liegt auf dem Mantel, mit Fransen"""
-    P = np.vstack([t.V for t in f.teile['kleidung']]); P = P[(abs(P[:, 0] - x0) < b) & (P[:, 2] > 0)]; y0 = f.g('Neck')[1] + .12; n, m = 22, 9; ys = [y0 - l*i/(n-1) for i in range(n)]
-    zs = np.array([max([P[abs(P[:, 1] - y) < .14][:, 2].max(initial=-9), f.g('Neck')[2] + .66 if i < 5 else -9]) for i, y in enumerate(ys)]); zs = np.convolve(np.pad(np.maximum.accumulate(zs) if False else zs, 2, 'edge'), np.ones(5)/5, 'valid') + .21 + .16*np.exp(-((np.arange(n) - 5)/3.)**2); V = []; T = []; C = []
+    P = np.vstack([t.V for t in f.teile['kleidung']]); P = P[(abs(P[:, 0] - x0) < b) & (P[:, 2] > 0)]; y0 = f.g('Neck')[1] + .16; n, m = 22, 9; ys = [y0 - l*i/(n-1) for i in range(n)]
+    zs = np.array([max([P[abs(P[:, 1] - y) < .14][:, 2].max(initial=-9), f.g('Neck')[2] + .66 if i < 5 else -9]) for i, y in enumerate(ys)]); zs = np.convolve(np.pad(np.maximum.accumulate(zs) if False else zs, 2, 'edge'), np.ones(5)/5, 'valid') + .21 + .16*np.exp(-((np.arange(n) - 5)/3.)**2); k_ = np.clip(np.arange(n)/4, 0, 1); k_ = k_*k_*(3 - 2*k_); zs = (f.g('Neck')[2] + .60)*(1 - k_) + zs*k_; V = []; T = []; C = []
     for i, y in enumerate(ys):
         for j in range(m): q = j/(m-1)*2 - 1; V.append([x0 + q*b*(.86 + .14*i/n), y, zs[i] + .05*np.cos(q*5.5) - .10*q*q]); C.append(hexc(farbe)*(.90 if i in (16, 17) else 1.))
     for i in range(n-1):
@@ -167,9 +170,10 @@ def dunkler(h, d=.72): return '#' + ''.join('%02x' % int(int(h[i:i+2], 16)*d) fo
 def frau():       # Anfang dreissig, dunkelbraune schulterlange Haare, weinroter Mantel, heller Schal, dunkle Jeans, Stiefeletten
     f = Figur(dict(name='Die Frau', makro=dict(gender=0, age=.46, muscle=.42, weight=.40, height=.52), form={**GROSS, 'head/head-oval': .8, 'nose/nose-point-up': .4, 'nose/nose-scale-horiz-decr': .4, 'chin/chin-width-decr': .4, 'mouth/mouth-lowerlip-volume-incr': .6, 'mouth/mouth-upperlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .6}, strecken=dict(Neck=1.15), farben=dict(haut='#e9c6ae', lippe='#b4545a', wange='#dc8f80', ringstark=.35, ring='#94646c', nagel='#8e2f3c')))
     f.striche_gesicht(jung=1, ringe=1, wimpern=4, form='normal', brauen=.055, braue='#33201a').augen(rp=.13, ri=.41, iris='#5b7a46').mund(zahn='#f6f1e6')
+    for t in f.teile['mund'][:2]: k = np.clip((t.V[:, 1] - 6.14)/.10, 0, 1); t.V[:, 2] -= .10*k*k*(3 - 2*k)   # Zahnfleisch zurueck, damit es nie durch die Oberlippe sticht
     f.haar(dict(pony=26, seite=-24, hinten=-44, langvorn=1.25, lang=1.0, farbe='#3a2219', breite=18, wild=.8, dicke=.13, bausch=.35, scheitel=22, stirn=40))
     f.kleid('toigo_wool_pants', ['#2a2c36']).kleid('toigo_ankle_boots_female', ['#3b2219'])
-    mantel(f, '#8c2231', .19, 5.2, .22); r_ = f.teile['kleidung'][-1]; k_ = np.clip((naht(f) - r_.V[:, 1])/1.3, 0, 1)[:, None]; r_.V += (r_.N*[1, 0, 1])*(.14*k_ - .09*(1 - k_)); guertel(f, naht(f), '#3b2219', '#c9a550'); schal(f, '#e6dcc4'); return schalende(f, '#e6dcc4')
+    mantel(f, '#8c2231', .19, 5.2, .22); r_ = f.teile['kleidung'][-1]; k_ = np.clip((naht(f) - r_.V[:, 1])/1.3, 0, 1)[:, None]; r_.V += (r_.N*[1, 0, 1])*(.14*k_ - .09*(1 - k_)); guertel(f, naht(f), '#3b2219', '#c9a550'); f.teile['kragen'] = []; kragenring(f, '#8c2231', .44, 34, .95, 1.02); schal(f, '#e6dcc4'); schalende(f, '#e6dcc4'); return armhaut(f)
 
 @fig
 def mann():       # der Verfolger: gross, dunkle Kapuzenjacke, schwarzes Tuch vor Mund und Nase, blaue Handschuhe
@@ -199,16 +203,16 @@ def sani():       # der falsche Sanitaeter: Mitte vierzig, freundlich, kurzer du
 def kioskmann():  # Verkaeufer: Ende fuenfzig, rundlich, Halbglatze, olivgruene Strickweste, grosse Kopfhoerer
     f = Figur(dict(name='Der Verkäufer', makro=dict(gender=1, age=.72, muscle=.4, weight=.78, height=.40), form={**GROSS, 'head/head-round': .9, 'nose/nose-volume-incr': .8, 'neck/neck-double-incr': .6}, farben=dict(haut='#cf9f82', lippe='#995e50', wange='#c07560', ringstark=.6, ring='#7a5650')))
     f.striche_gesicht(ringe=2, falten=2, brauen=.09, braue='#6e6962').augen(rp=.12, ri=.35, iris='#4a3a2a').mund(); f.haar(dict(pony=40, seite=2, hinten=-30, farbe='#6e6962', dicke=.06, wild=.6, reihen=2, stirn=50, breite=12))
-    f.kleid('toigo_wool_pants', ['#4a4038']).kleid('shoes03', ['#1b1714']).kleid('toigo_fisherman_sweater', ['#5f6b38'], lift=.10, falten=.04); return ohrenschuetzer(f)
+    f.kleid('toigo_wool_pants', ['#4a4038']).kleid('shoes03', ['#1b1714']).kleid('toigo_fisherman_sweater', ['#5f6b38'], lift=.10, falten=.04); kragenring(f, '#56612f', .26, 0, .60, .74); return ohrenschuetzer(f)
 
 @fig
 def pass1():      # Passant: Mann im grauen Mantel
     f = Figur(dict(name='Passant 1', makro=dict(gender=1, age=.66, muscle=.45, weight=.5, height=.6), form={**GROSS, 'head/head-square': .6}, farben=dict(haut='#d8b096', lippe='#9d665a', ringstark=.5)))
-    f.striche_gesicht(ringe=2, falten=1, brauen=.07, braue='#5a5048').augen(rp=.12, ri=.35, iris='#4d5b46').mund(); f.haar(dict(pony=36, seite=0, hinten=-26, farbe='#7d766c', dicke=.07, wild=.4, reihen=2, breite=13)); f.kleid('toigo_wool_pants', ['#2f2c2a']).kleid('shoes03', ['#141216']); return mantel(f, '#75706a', .18, 4.8, .12)
+    f.striche_gesicht(ringe=2, falten=1, brauen=.07, braue='#5a5048').augen(rp=.12, ri=.35, iris='#4d5b46').mund(); f.haar(dict(pony=36, seite=0, hinten=-26, farbe='#7d766c', dicke=.07, wild=.4, reihen=2, breite=13)); f.kleid('toigo_wool_pants', ['#2f2c2a']).kleid('shoes03', ['#141216']); mantel(f, '#75706a', .18, 4.8, .22); beine_frei(f, 4.8); return armhaut(f)
 @fig
 def pass2():      # Passantin: gruener Regenmantel
     f = Figur(dict(name='Passantin 2', makro=dict(gender=0, age=.62, muscle=.4, weight=.55, height=.42), form={**GROSS, 'head/head-round': .6}, farben=dict(haut='#8d6146', lippe='#7a413c', ringstark=.4, ring='#5a3a30')))
-    f.striche_gesicht(ringe=1, wimpern=3, brauen=.05, braue='#17110f').augen(rp=.13, ri=.38, iris='#3a2214').mund(); f.haar(dict(pony=30, seite=-10, hinten=-34, langvorn=.4, lang=.3, farbe='#1b1413', wild=1.4, dicke=.16, breite=18, bausch=.6)); f.kleid('toigo_wool_pants', ['#3b3440']).kleid('toigo_ankle_boots_female', ['#1f1a18']); return mantel(f, '#3f7a52', .19, 4.4, .20)
+    f.striche_gesicht(ringe=1, wimpern=3, brauen=.05, braue='#17110f').augen(rp=.13, ri=.38, iris='#3a2214').mund(); f.haar(dict(pony=30, seite=-10, hinten=-34, langvorn=.4, lang=.3, farbe='#1b1413', wild=1.4, dicke=.16, breite=18, bausch=.6)); f.kleid('toigo_wool_pants', ['#3b3440']).kleid('toigo_ankle_boots_female', ['#1f1a18']); mantel(f, '#3f7a52', .19, 4.4, .34); beine_frei(f, 4.4); return armhaut(f)
 @fig
 def pass3():      # Passant: junger Mann, senfgelber Pulli, dunkle Weste
     f = Figur(dict(name='Passant 3', makro=dict(gender=1, age=.46, muscle=.5, weight=.35, height=.55), form={**GROSS, 'head/head-oval': .6}, farben=dict(haut='#e6c4ab', lippe='#b06a5e', ringstark=.4)))
