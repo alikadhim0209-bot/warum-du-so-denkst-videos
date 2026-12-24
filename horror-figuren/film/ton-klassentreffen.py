@@ -81,12 +81,13 @@ for k, z, s in SATZ:
     x = raute(SPUR[z['wer']][int((z['a'] - .04)*SR):int((z['b'] + .06)*SR)], .008, .03); ort = wo((z['a'] + z['b'])/2); nass = 1.; g = 1.
     if z['wer'] == 'felix': nass = .10 if z['a'] < sieben else .45
     if s.startswith('dann rufen wir'): nass = 2.2
-    if z['a'] >= draussen: x = wand(x)*1.15; nass = 1.1
+    if z['a'] >= draussen: nass = .8        # Kamera steht mit Felix draussen im Gang: er klar, die Faeuste dumpf
     if s.startswith('sieben'): nass = 0.; g = 1.06
     leg(st, z['a'] - .04, x, g, PAN.get(z['wer'], 0), ort, nass)
 # Rueckblende: drei alte Tonstellen, je 4 s (RUECKBLENDE darf auch drei Zeiten enthalten)
-RB = E['RUECKBLENDE'] if len(E['RUECKBLENDE']) == 3 else [e('RUECKBLENDE', i*3.2) for i in range(3)]
-for t, q, w in zip(RB, ('Für mich auch', 'Zeig mal', 'Ich war auch'), (0, 0, 4)): z = satz(q); a = z['w'][w]['a'] - .04; leg(st, t + .55, raute(SPUR['felix'][int(a*SR):int((z['b'] + .06)*SR)], .02, .04), .85, 0, 'aula', 2.6)
+RB = E['RUECKBLENDE'] if len(E['RUECKBLENDE']) == 3 else [e('RUECKBLENDE', i*3.1) for i in range(3)]
+RUECK = [(RB[0] + 1.6, 'Für mich auch', 'felix', 0, .85, None), (RB[1] + .05, 'Zeig mal', 'felix', 0, .85, None), (RB[2], 'Ich war auch', 'felix', 0, .85, None), (P.get('ton', {}).get('HALLO', RB[2] + 2.7) + .15, 'Dann rufen wir', 'steffi', 4, .34, 1500)]   # Versatz wie im Bild; zuletzt ihr Rufen, fern
+for t, q, wer, w, g, hi in RUECK: z = satz(q); a = z['w'][w]['a'] - .04; x = raute(SPUR[wer][int(a*SR):int((z['b'] + .06)*SR)], .02, .04); leg(st, t, filt(x, 200, hi) if hi else x, g, 0, 'aula', 2.6)
 h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.sum(), 'same')); duck = 1 - np.clip(h/.055, 0, 1); duck = np.interp(np.arange(N), np.arange(len(duck))*48, duck).astype(F4)[:, None]   # 1 = niemand spricht
 # ---------------------------------------------------------------- Grundton der Orte
 GR = {'aula': [('regen_fenster', .070, 200, 6000), ('wind', .030, 80, 700)], 'morgen': [('wind', .030, 80, 900)], 'flur': [('regen_fenster', .042, 150, 2600), ('wind', .050, 80, 800)], 'klasse': [('regen_fenster', .055, 200, 4500), ('neonroehre', .012, 90, 5000)], 'treppe': [('keller_raumton', .05, 40, 3000), ('wind', .030, 60, 400)], 'gang': [('keller_raumton', .070, 40, 5000)], 'keller': [('keller_raumton', .075, 40, 5000)], 'schwarz': []}
@@ -169,9 +170,10 @@ for t in np.arange(e('STAHLTUER_AUF', 5), e('LAMPE_AUS'), 7.3): tropfen(t + R.ra
 G(e('LAMPE_AN'), K('lichtschalter_2'), .34, 0, .8); G(e('LAMPE_AN'), schlag(34, 3.6, .4), .62)
 for i, t in enumerate(RB): G(t - .35, K('sog_schnitt_%d' % (i + 1), aus=.2), .16)
 G(e('STAHLTUER_AUF2'), K('stahltuer_oeffnet', 1.0, 4.6, aus=.4), .36, .1, 1.2); G(e('STAHLTUER_ZU2'), K('stahltuer_2', 0, 3.4, aus=.8), .56, .1, .9); G(e('STAHLTUER_ZU2'), schlag(36, 2.6, .5), .46); schloss(e('SCHLOSS4'), .52, 1.1)
-f2 = satz('Felix! Mach'); G(e('FAUST2'), K('faeuste_stahl', .5, 4.0), .46, 0, 1); G(f2['b'] + .05, K('faeuste_stahl', 0, 2.2, aus=.5), .34, 0, 1)
-for i in range(14):   # Felix geht: zum ersten Mal hoert man ihn
-    schr = K(VAR['treppe'][i % 4], hi=max(500, 1500 - 70*i)); G(e('SCHRITTE_FELIX', i*.56), schr, .30*(1 - i/16), 0, 1.6, 'treppe')
+f2 = satz('Felix! Mach'); faust = max(e('FAUST2'), e('STAHLTUER_ZU2', .35)); G(faust, K('faeuste_stahl', .5, .5 + min(3.4, max(.5, draussen - faust))), .46, 0, 1); G(max(draussen, f2['b']) + .05, wand(K('faeuste_stahl', 0, 3.4, aus=.8)), .34, 0, 1.4)
+FELIX = [1.16, 1.66, 2.20, 2.66, 3.16, 3.62, 4.08, 4.58, 5.08, 5.62, 6.16, 6.79]   # Fussaufsaetze ab SCHRITTE_FELIX, im Bild gemessen: zum ersten Mal hoert man ihn
+for i, d in enumerate(FELIX): G(e('SCHRITTE_FELIX', d), K(VAR['stein'][(i*3 + i//4) % 4], hi=3600 if i < 5 else 3000 - 260*(i - 5), tempo=1 + .02*(i % 3 - 1)), .30 if i < 5 else .26*.84**(i - 5), 0, 1.0 + .12*i)
+for i in range(4): G(e('SCHRITTE_FELIX', 7.35 + .6*i), K(VAR['treppe'][i], hi=1000 - 100*i), .10*.8**i, 0, 2.2, 'treppe')
 G(e('SCHRANK2'), K('schrank_schrammt', .55, 3.5, hi=1100, tempo=.95), .55, 0, 1.2)
 rohr(e('ROHR2'), .22, 1.8)
 G(e('MORGEN'), K('wind', 8, 18, hi=800, ein=1.5, aus=3), .05)
