@@ -6,13 +6,14 @@ const A = process.argv, ep = A[2], opt = (n, d) => { const i = A.indexOf('--' + 
 async function part(f0, f1, out, crf) {
   const E = C.loadEpisode(ep); await C.preload(E, E.shots.filter(s => s.t1 > f0 / C.FPS - 8 && s.t0 < f1 / C.FPS + 1));
   const ctx = C.createCanvas(C.W, C.H).getContext('2d'), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${C.W}x${C.H}`, '-r', C.FPS, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf, '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', '-threads', '2', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-  for (let f = f0; f < f1; f++) { C.frame(E, ctx, f / C.FPS); if (!ff.stdin.write(Buffer.from(ctx.canvas.data()))) await new Promise(r => ff.stdin.once('drain', r)); }
+  for (let f = f0; f < f1; f++) { C.frame(E, ctx, Math.max(f / C.FPS, +process.env.KAP_AB || 0)); if (!ff.stdin.write(Buffer.from(ctx.canvas.data()))) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r()));
 }
 (async () => {
   if (opt('part')) { const [a, b, o] = opt('part').split(','); return part(+a, +b, o, opt('crf', '18')); }
   const E = C.loadEpisode(ep), B = path.join(C.ROOT, 'build', ep), ch = opt('ch'); let from = +opt('from', 0), to = +opt('to', E.tl.total);
   if (ch) { const i = E.chapters.findIndex(c => c.id === ch); from = E.chapters[i].t0; to = i + 1 < E.chapters.length ? E.chapters[i + 1].t0 : E.tl.total; }
+  if (ch) process.env.KAP_AB = String(from + 1e-4); // gerundetes Bild 0 zeigt sonst noch das Vorkapitel
   const L3 = E.shots.filter(s => s.opt.fahrt && s.t1 > from - .1 && s.t0 < to + .1); if (L3.length) { process.env.JOBS = opt('jobs', '4'); await C.preload(E, L3); } // Fahrtbilder einmal vorab, nicht je Teil
   const out = opt('out', path.join(B, process.env.V2 === '1' ? 'video_v2.mp4' : 'video.mp4')), jobs = +opt('jobs', 4), dir = path.join(B, 'parts_' + path.basename(out, '.mp4')); fs.mkdirSync(dir, { recursive: true });
   const F0 = Math.round(from * C.FPS), F1 = Math.round(to * C.FPS), step = Math.max(60, Math.min(900, Math.ceil((F1 - F0) / jobs))), L = []; for (let f = F0; f < F1; f += step) L.push([f, Math.min(F1, f + step)]);
