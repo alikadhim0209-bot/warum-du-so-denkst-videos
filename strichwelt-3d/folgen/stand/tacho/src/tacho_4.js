@@ -8,7 +8,7 @@ import { Ding } from './figur.js';
 import { imWagen } from './helfer.js';
 
 export function regen(R, plan) {
-  const w = (s, n) => plan.an(s, n), v = 2 / 30, o = autohof(R, { stimmung: 'regen', schild: false, wimpel: false }), P = o.punkte, cam = new Kamera(50), X = -3.4;
+  const w = (s, n) => plan.an(s, n), v = 2 / 30, o = autohof(R, { stimmung: 'regen', schild: false, wimpel: false, masten: true }), P = o.punkte, cam = new Kamera(50), X = -3.4;
   const t13 = w('On a wet') - v, tHalt = w('pulls up') + 0.35, tAus = w('gets out'), t14 = w('Grandma', 4) - v, tKu = w('kisses'), tNie = w('The man') - v, tSieht = w('looks at'), t15 = w('He copies') - v, tFx = w('and feeds') - v, tEin = w('fax'), tKof = w('trunk'), t16 = w('Out comes') - v;
   const t18 = w('Apparently') - v, tDr = w('drove', 2), tMeil = w('mostly') - 0.6, tMo = w('mostly'), tFl = w('airport'), t19 = w("And that's") - v;
   P.briefkaesten[4].zeige(false); P.briefkaesten[4].pfosten && (P.briefkaesten[4].pfosten.visible = false);

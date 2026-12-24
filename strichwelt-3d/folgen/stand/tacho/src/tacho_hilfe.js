@@ -42,7 +42,7 @@ export function motor() {
   const R = []; for (const [x, y, r, f] of [[0, 0.24, 0.13, 1], [-0.2, 0.42, 0.07, 1.8], [0.2, 0.42, 0.08, 1.6]]) { const p = new THREE.Group(); p.position.set(x, y, 0.33); p.add(zyl(r, r, 0.05, dunkel, [0, 0, 0], { r: [PI / 2, 0, 0], n: 28 }), zyl(r * 0.45, r * 0.45, 0.07, chrom, [0, 0, 0], { r: [PI / 2, 0, 0] })); for (let i = 0; i < 3; i++) p.add(box(r * 1.5, 0.025, 0.056, chrom, [0, 0, 0], { r: [0, 0, (i * PI) / 3] })); k.add(p); R.push([p, f]); }
   k.add(rohr([[-0.13, 0.22, 0.34], [-0.27, 0.42, 0.34], [-0.2, 0.495, 0.34], [0, 0.46, 0.34], [0.2, 0.505, 0.34], [0.28, 0.42, 0.34], [0.13, 0.22, 0.34], [0, 0.11, 0.34], [-0.13, 0.22, 0.34]], 0.014, gummi));
   // abgerissene Schlaeuche und Kabel
-  const S = [[[0.26, 0.45, -0.2], [0.42, 0.62, -0.24], [0.5, 0.8, -0.1]], [[-0.26, 0.4, -0.2], [-0.44, 0.5, -0.22], [-0.52, 0.72, -0.3]], [[0.05, 0.6, -0.26], [0.1, 0.78, -0.4], [0.02, 0.94, -0.44]]].map((P, i) => { const h = new THREE.Group(); h.position.set(...P[0]); h.add(rohr(P.map((p) => p.map((v, j) => v - P[0][j])), [0.032, 0.028, 0.02][i], [gummi, mat(0x3a6fd0), messing][i])); k.add(h); return h; });
+  const S = [[[0.26, 0.45, -0.2], [0.42, 0.58, -0.24], [0.52, 0.66, -0.1]], [[-0.26, 0.4, -0.2], [-0.44, 0.5, -0.22], [-0.52, 0.72, -0.3]], [[0.05, 0.56, -0.26], [0.13, 0.66, -0.4], [0.08, 0.5, -0.54]]].map((P, i) => { const h = new THREE.Group(); h.position.set(...P[0]); h.add(rohr(P.map((p) => p.map((v, j) => v - P[0][j])), [0.032, 0.028, 0.02][i], [gummi, mat(0x3a6fd0), messing][i])); k.add(h); return h; });
   k.add(rohr([[-0.1, 0.62, 0.1], [-0.2, 0.75, 0.16], [-0.3, 0.62, 0.12]], 0.012, 0xffc928), rohr([[0.1, 0.62, 0.1], [0.22, 0.74, 0.16], [0.32, 0.6, 0.1]], 0.012, 0xffc928));
   g.userData.zeige = (lauf = 0, t = 0) => { for (const [p, f] of R) p.rotation.z = -lauf * f * 9; k.rotation.set(0, 0, 0); S.forEach((h, i) => h.rotation.set(0.18 * Math.sin(t * 21 + i), 0, 0.22 * Math.sin(t * 17 + i * 2))); };
   g.scale.setScalar(1.12); return g;
@@ -100,7 +100,7 @@ export function kiste({ l = 5.2, b = 2.5, h = 1.75, vorn = [], seite = [] } = {}
     c.fillStyle = '#b87f3c'; for (const x of [0, W - 74]) { c.fillRect(x, 0, 74, hh); c.strokeStyle = '#5a3416'; c.lineWidth = 7; c.strokeRect(x, 0, 74, hh); } Z.forEach(([s, y, gr], i) => { c.save(); c.translate(W / 2, hh * y); c.rotate(i % 2 ? -0.02 : 0.015); schrift(c, s, 0, 0, gr, '#2a1408', W - 190); c.restore(); }); });
   const wand = (w, Z, p, ry) => { const tb = bretter(w, h, Z), a = new THREE.Group(), k = new THREE.Group(), m = mesh(new THREE.BoxGeometry(w, h, 0.05), new THREE.MeshStandardMaterial({ map: tb, roughness: 0.8, emissive: 0xffffff, emissiveMap: tb, emissiveIntensity: 0.42 }), { p: [0, h / 2, 0] }); a.position.set(...p); a.rotation.y = ry; k.add(m); a.add(k); g.add(a); return k; };
   const W = [wand(b, vorn, [l / 2, 0.03, 0], PI / 2), wand(b, vorn, [-l / 2, 0.03, 0], -PI / 2), wand(l, seite, [0, 0.03, -b / 2], PI), wand(l, seite, [0, 0.03, b / 2], 0)], D = mesh(new THREE.BoxGeometry(l + 0.06, 0.06, b + 0.06), new THREE.MeshStandardMaterial({ map: bretter(l, b, []), roughness: 0.8 })); g.add(D);
-  g.userData.zeige = (u) => { W.forEach((k, i) => { k.visible = u[i] > 0; k.rotation.x = (1 - u[i]) * 1.5; }); D.visible = u[4] > 0; D.position.y = h + 0.06 + (1 - u[4]) * 3.2; }; return g;
+  g.userData.zeige = (u) => { W.forEach((k, i) => { k.visible = u[i] > 0; k.rotation.x = (1 - u[i]) * 1.5; }); D.visible = u[4] > 0; D.position.y = h + 0.06 + (1 - u[4]) * 6; }; return g;
 }
 // Faxbahn: Papierstreifen entlang einer Kurve im Raum. Punkte [[x,y,z],...], breit in m, bild = Textur (laeuft mit). zeige(u) legt die ersten u Anteile aus
 export function bahn(P, breit, tx, { n = 160, quer = null, um = false } = {}) {
@@ -115,4 +115,11 @@ export const faxtextur = () => canvasTex(512, 1536, (c) => { const R = rng(5); c
 export function blechpunkt(a, x, z) {
   a.g.updateMatrixWorld(true); const p = a.g.localToWorld(new V(x, 2.6, z)), q = new THREE.Raycaster(p, new V(0, -1, 0)), L = []; a.g.traverse((m) => { if (m.isMesh && !m.isInstancedMesh && !m.material.transparent) L.push(m); });
   const h = q.intersectObjects(L, false).find((i) => i.point.y < 1.3); return h ? h.point : a.g.localToWorld(new V(x, 0.92, z));
+}
+
+// Lippenabdruck aufs Blech legen (Tafel m als Kind der Haube hb) und in Blickrichtung strecken, damit man den Mund auch flach von vorn erkennt. von = Kamerapunkt
+export function lippen(m, hb, a, X, Z, von, breit = 1, lang = 2.2) {
+  hb.add(m); a.g.updateMatrixWorld(true); hb.updateWorldMatrix(true, false); const q = blechpunkt(a, X, Z), d = q.clone().sub(new V(...von)).setY(0).normalize(), l = a.g.worldToLocal(q.clone().add(d)).sub(a.g.worldToLocal(q.clone()));
+  const hoch = blechpunkt(a, X + 0.22 * l.x, Z + 0.22 * l.z).sub(q).normalize(), re = blechpunkt(a, X - 0.18 * l.z, Z + 0.18 * l.x).sub(q), n = re.cross(hoch).normalize(), r = hoch.clone().cross(n);
+  hb.matrixWorld.clone().invert().multiply(new THREE.Matrix4().makeBasis(r.multiplyScalar(breit), hoch.multiplyScalar(lang), n).setPosition(q.clone().addScaledVector(n, 0.022))).decompose(m.position, m.quaternion, m.scale); return q;
 }

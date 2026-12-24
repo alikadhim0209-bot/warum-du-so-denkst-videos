@@ -5,14 +5,15 @@ import { Kamera, stoss } from './folge.js';
 import { autohof, hauslichter } from './orte_aussen.js';
 import { cockpit, ort, buero, teile, zaehlwerk, rundinstrument } from './orte_innen.js';
 import { effekt, requisite } from './effekte.js';
+import { mische } from './figur.js';
 import { imWagen } from './helfer.js';
 
 // ---------------------------------------------------------------- 9, 11, 12: eine Nacht auf Dales Hof
 // Fahnenmaste stehen im autohof auch ohne Wimpel; einzelne Maste aus der verschmolzenen Geometrie unter den Boden schieben
 function ohneMast(scene, x, z) { scene.updateMatrixWorld(true); const v = new V(); scene.traverse((m) => { const q = m.isMesh && !m.isInstancedMesh && m.geometry.attributes.position; if (!q || q.isInterleavedBufferAttribute) return; let n = 0; for (let i = 0; i < q.count; i++) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrixWorld); if (Math.hypot(v.x - x, v.z - z) < 0.1 && v.y > 0.02 && v.y < 3.8) { q.setXYZ(i, 0, -40, 0); n++; } } if (n) q.needsUpdate = true; }); }
 export function nacht(R, plan) {
-  const w = (s, n) => plan.an(s, n), o = autohof(R, { stimmung: 'nacht', schild: false, wimpel: false }), P = o.punkte, cam = new Kamera(50), v = 2 / 30; ohneMast(o.scene, 0.35, 8.15);
-  const t9 = w('He buys') - v, tS = w('sports'), tAus = w('and out'), tNull = w('below zero'), tZ = w('zero'), t11 = w("She's") - v, tR = w('religious'), t12 = w('But the only') - v, tD = w('dashboard', 2), tA = w('and the dashboard'), tWo = w('works for');
+  const w = (s, n) => plan.an(s, n), o = autohof(R, { stimmung: 'nacht', schild: false, wimpel: false, masten: true }), P = o.punkte, cam = new Kamera(50), v = 2 / 30; ohneMast(o.scene, 0.35, 8.15);
+  const t9 = w('He buys') - v, tS = w('sports'), tAus = w('and out'), tNull = w('below zero'), tZ = w('zero'), t11 = w("She's") - v, tR = w('religious'), tFr = w('very') - 0.1, t12 = w('But the only') - v, tD = w('dashboard', 2), tA = w('and the dashboard'), tWo = w('works for');
   const X = -3.4, ZA = 10.2, tE = tZ - 0.03; // tE: Schnitt vom Zaehler nach draussen
   hauslichter(o, 4, { bunt: true });
   const sport = new Fahrzeug('sport', { farbe: 0x35d13c, schild: 'NEW 0 MI', glasFront: 0.35, glasSeite: 0.35, schleife: true }); sport.g.position.set(X, 0.03, ZA); sport.g.rotation.y = -PI / 2; o.scene.add(sport.g);
@@ -33,7 +34,7 @@ export function nacht(R, plan) {
   const ks = kiste({ l: 5.1, b: 2.4, h: 1.7, vorn: [['NOT BUILT', 0.27, 215], ['YET', 0.6, 235]], seite: [['NOT BUILT YET', 0.5, 190]] }); ks.position.set(X, 0.04, ZA); ks.rotation.y = PI / 2; o.scene.add(ks);
   const kst = effekt.staub({ ort: [X, 0.05, ZA - 2.6], t0: tE + 0.1, groesse: 0.7, n: 12 }), konf = effekt.konfetti({ ort: [X, 1.6, ZA], t0: tS + 0.25, n: 160 }); o.scene.add(kst.g, konf.g);
   // Liegestuhl und Kartentisch auf dem Gehweg
-  const LX = 3.3, LZ = 7.0, lg = new THREE.Group(); lg.position.set(LX, 0.05, LZ); o.scene.add(lg); const stoff = mat(0xe8344a), holz = mat(0xf3ead6);
+  const LX = 4.15, LZ = 7.0, lg = new THREE.Group(); lg.position.set(LX, 0.05, LZ); o.scene.add(lg); const stoff = mat(0xe8344a), holz = mat(0xf3ead6);
   lg.add(box(1.0, 0.05, 0.62, stoff, [-0.3, 0.34, 0]), box(0.72, 0.05, 0.62, stoff, [0.46, 0.56, 0], { r: [0, 0, 0.75] })); for (const z of [-0.33, 0.33]) lg.add(box(1.5, 0.05, 0.05, holz, [-0.1, 0.31, z]), box(0.05, 0.32, 0.05, holz, [-0.7, 0.16, z]), box(0.05, 0.32, 0.05, holz, [0.35, 0.16, z]), box(0.9, 0.05, 0.05, holz, [0.48, 0.58, z], { r: [0, 0, 0.75] }));
   const TX = 6.1, TZ = 6.75, tg = new THREE.Group(); tg.position.set(TX, 0.05, TZ); o.scene.add(tg); tg.add(zyl(0.62, 0.62, 0.05, 0x1d7a4a, [0, 0.74, 0], { n: 40 }), zyl(0.65, 0.65, 0.035, 0x7a4320, [0, 0.72, 0], { n: 40 }), zyl(0.05, 0.05, 0.7, 0x7a4320, [0, 0.36, 0]), zyl(0.26, 0.3, 0.04, 0x7a4320, [0, 0.02, 0]));
   const bg = []; for (let i = 0; i < 9; i++) { const b = requisite('geldbuendel', { lagen: 3 + (i % 3) }); b.position.set([-0.42, 0.42, -0.3, 0.33, -0.12, 0.14, -0.38, 0.4, 0.0][i], 0.77 + (i > 5 && i < 8 ? 0.09 : 0), [0.05, 0.02, -0.25, -0.28, -0.36, -0.38, 0.03, 0.02, -0.2][i]); b.rotation.y = i * 1.3; tg.add(b); bg.push(b); } for (let i = 0; i < 4; i++) tg.add(zyl(0.045, 0.045, 0.03 + 0.03 * i, [0xe8344a, 0x2f6fd8, 0xffc21a, 0xf4f1ea][i], [0.36 - 0.07 * i, 0.78 + 0.015 * i, 0.32 - 0.05 * i]));
@@ -51,22 +52,24 @@ export function nacht(R, plan) {
   const spl = effekt.splitter({ ort: [X, 1.75, ZA - 1.7], t0: tE + 0.5, n: 40, dauer: 0.9, v: [0, 3.2, -1.2], groesse: 0.06, farben: ['#d9a45e', '#b87f3c'] }); o.scene.add(spl.g); let SCH = null; // Lichthoefe stoeren im engen Zaehlerbild
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const A9 = t < t11, innen = A9 && t >= tAus && t < tE, B = t >= tE && A9, C11 = t >= t11 && t < t12, D12 = t >= t12;
-    const inG = sm(t, t12 - 0.2, tD - 0.2), CD = C11 || D12, tLos = t12 - 0.12, tSpr = tD + 0.14, tRein = tSpr + 0.42, amStuhl = CD && t < tLos, laeuft = CD && !amStuhl && t < tRein; o.fokus = CD ? new V(mi(4.6, X, inG), 0, mi(7, 17, inG)) : null; P.haus.tor(D12 ? 1 - 0 * t : 1); garLicht.intensity = CD ? 5 : 26; spot.intensity = CD ? 13 + 1 * Math.sin(t * 31) : 0;
+    const inG = sm(t, t12 - 0.2, tD - 0.2), CD = C11 || D12, tLos = t12 - 0.2, tSpr = tD + 0.14, tRein = tSpr + 0.42, amStuhl = CD && t < tLos, laeuft = CD && !amStuhl && t < tRein; o.fokus = CD ? new V(mi(4.6, X, inG), 0, mi(7, 17, inG)) : null; P.haus.tor(D12 ? 1 - 0 * t : 1); garLicht.intensity = CD ? 5 : 26; spot.intensity = CD ? 13 + 1 * Math.sin(t * 31) : 0;
     // ---- 9
     const tSp = tS - 0.42, u = an(t, tSp, tSp + 0.42), sitzt = t >= tSp + 0.42;
     if (A9 && !innen && !B) cam.stelle([[t9 - 0.1, [1.5, 1.35, 4.6], [-2.9, 1.25, 10.6], 50], [tSp + 0.42, [0.5, 1.2, 6.4], [-3.0, 1.0, 10.4], 46], [tAus - 0.12, [-0.35, 1.22, 8.0], [-3.05, 1.06, 10.35], 40], [tAus + 0.1, [-0.35, 1.22, 8.05], [-3.05, 1.06, 10.35], 40]], t, { schlag: 0.6 * stoss(t, tSp + 0.42, 0.4, 7) });
     else if (innen) cam.stelle([[tAus, za(0.02, 0.12, 0.5), za(0, 0.022, 0), 55], [tNull - 0.15, za(0.0, 0.1, 0.45), za(0, 0.022, 0), 54], [tNull + 0.15, za(0, 0.085, 0.4), za(0, 0.02, 0), 54], [tE, za(0, 0.08, 0.385), za(0, 0.02, 0), 54]], t, { wackeln: 0.008, schlag: 0.2 * Math.sin(t * 80) * sm(t, tAus + 0.7, tNull) });
     else if (B) cam.stelle([[tE, [-2.2, 1.75, 2.5], [X, 1.0, 8.0], 50], [tE + 0.3, [-2.4, 1.75, 2.8], [X, 1.05, 8.0], 48], [t11, [-2.6, 1.75, 3.1], [X, 1.12, 8.0], 47]], t, { schlag: 0.8 * stoss(t, tE + 0.1, 0.5, 8) });
-    else fliege(cam, [[t11, [4.9, 2.1, -1.7], [5.0, 1.3, 7.0], 50], [tR + 0.15, [3.9, 1.85, 0.5], [4.6, 1.25, 7.0], 50], [t12 + 0.45, [0.2, 1.75, 5.0], [-1.2, 1.35, 14.0], 50], [tD + 0.1, [-2.4, 1.6, 11.6], [X + 0.12, 1.2, GZ], 50], [tWo + 0.1, [X + 0.05, 1.5, 13.6], [X + 0.16, 0.94, GZ], 49], [tWo + 1.05, [X + 0.3, 1.45, 14.1], [X + 0.08, 0.9, GZ], 48]], t);
+    else fliege(cam, [[t11, [4.9, 2.1, -1.7], [5.0, 1.3, 7.0], 50], [tR + 0.3, [4.5, 1.85, 0.2], [5.1, 1.25, 7.0], 50], [t12 + 0.55, [0.2, 1.75, 5.0], [-1.2, 1.35, 14.0], 50], [tD + 0.1, [-2.4, 1.6, 11.6], [X + 0.12, 1.2, GZ], 50], [tWo + 0.1, [X + 0.05, 1.5, 13.6], [X + 0.16, 0.94, GZ], 49], [tWo + 1.05, [X + 0.3, 1.45, 14.1], [X + 0.08, 0.9, GZ], 48]], t);
     sport.g.visible = A9 && !innen; c.gruppe.visible = innen; zg.visible = innen; if (innen) c.zeige(t, cam, { tempo: 0, hub: 0.03, km: 12 }); c.gruppe.position.x = X;
     sport.zeige({ fluegelL: 1 - sm(t, tAus - 0.22, tAus), licht: 1, federn: -0.05 * Math.abs(stoss(t, tSp + 0.42, 0.5, 3)), nick: 0.02 * stoss(t, tSp + 0.42, 0.5, 4) }, t);
-    const dw = -0.4;
+    const dw = -0.4, LIEGT = { haltung: 'gelehnt', richtung: -0.5, sitzhoehe: 0.36, gesicht: 'unschuld', brille: 'hoch', brauen: 'hoch', sprechen: 0.35 + 0.35 * Math.sin(t * 23), hand: { r: { ziel: [0.62, 1.3 - 0.4 * sm(t, tLos, tLos + 0.12)], form: 'faust', vor: true }, l: { ziel: [-0.62, 1.05 + 0.05 * Math.sin(t * 9)], form: 'faust' } }, haelt: { r: 'telefon', l: zig } };
     drin.zeige({ sichtbar: A9 && sitzt && !innen, gesicht: B ? 'schreck' : 'frech', brille: B ? 'nase' : 'auf', schaut: cam, arme: { l: 'amsteuer' } }, cam, t);
     if (A9 && !sitzt) { const a = new V(-0.7, 0.05, 7.6), b = new V(X + 0.75, 0.25, ZA + 0.1), y = 1.5 * 4 * u * (1 - u) * 0.8; dale.g.position.set(mi(a.x, b.x, u), mi(a.y, b.y, u) + y, mi(a.z, b.z, u)); dale.zeige(u > 0 ? { haltung: 'fliegt', richtung: 0.7, dreh: mi(0.2, 0.9, u), gesicht: 'freude', bodenschatten: false } : { haltung: t < t9 + 0.35 ? 'jubelt' : 'hockt', richtung: 0.5, gesicht: 'freude', haelt: { l: 'geldfaecher' } }, cam, t); }
-    else if (amStuhl) { dale.g.position.set(LX + 0.1, 0.05, LZ - 0.05); dale.zeige({ haltung: 'gelehnt', richtung: -0.5, sitzhoehe: 0.36, gesicht: 'unschuld', brille: 'hoch', brauen: 'hoch', sprechen: 0.35 + 0.35 * Math.sin(t * 23), hand: { r: { ziel: [0.62, 1.3], form: 'faust', vor: true }, l: { ziel: [-0.62, 1.05 + 0.05 * Math.sin(t * 9)], form: 'faust' } }, haelt: { r: 'telefon', l: zig }, tiefe: 0.3 }, cam, t); }
-    else if (laeuft) { // springt vom Stuhl, rennt der Kamera voraus in die Garage und taucht kopfueber in den Geldberg
-      const u = an(t, tLos, tSpr), k = an(t, tSpr, tRein), A = [LX - 0.5, LZ - 0.3], M = [-1.75, 11.4], Z = [-2.2, 15.6], q = 1 - u, x = u < 1 ? q * q * A[0] + 2 * q * u * M[0] + u * u * Z[0] : mi(Z[0], -2.0, k), z = u < 1 ? q * q * A[1] + 2 * q * u * M[1] + u * u * Z[1] : mi(Z[1], 17.8, k);
-      dale.g.position.set(x, 0.05 + (k > 0 ? 4 * 1.15 * k * (1 - k) - 0.5 * k * k : 0), z); dale.zeige(k > 0 ? { haltung: 'fliegt', richtung: 0.6, dreh: mi(0.2, 1.5, k), gesicht: 'freude', bodenschatten: false } : { haltung: 'rennt', richtung: 0.75, laufphase: u * 5.2, gesicht: 'frech', haelt: { l: 'geldfaecher' } }, cam, t); }
+    else if (amStuhl) { dale.g.position.set(LX + 0.1, 0.05, LZ - 0.05); dale.zeige({ ...LIEGT, tiefe: 0.3 }, cam, t); }
+    else if (laeuft) { const auf = sm(t, tLos, tLos + 0.27); // springt vom Stuhl, rennt der Kamera voraus in die Garage und taucht kopfueber in den Geldberg
+      const u = an(t, tLos, tSpr), k = an(t, tSpr, tRein), A = [LX + 0.1 - 0.6 * auf, LZ - 0.05 - 0.45 * auf], M = [-1.75, 11.4], Z = [-2.2, 15.6], q = 1 - u, x = u < 1 ? q * q * A[0] + 2 * q * u * M[0] + u * u * Z[0] : mi(Z[0], -2.0, k), z = u < 1 ? q * q * A[1] + 2 * q * u * M[1] + u * u * Z[1] : mi(Z[1], 17.8, k);
+      dale.g.position.set(x, 0.05 + 0.6 * auf * (1 - auf) + (k > 0 ? 4 * 1.15 * k * (1 - k) - 0.5 * k * k : 0), z);
+      const RENNT = { haltung: 'rennt', richtung: 0.75, laufphase: u * 5.2, gesicht: 'frech', brille: 'auf', haelt: { l: { was: 'geldfaecher', gross: mi(0.3, 1, sm(auf, 0.5, 1)) } } };
+      dale.zeige(auf < 1 ? { ...mische(LIEGT, RENNT, auf), tiefe: 0.3 * (1 - auf) } : k > 0 ? { haltung: 'fliegt', richtung: 0.6, dreh: mi(0.2, 1.5, k), gesicht: 'freude', bodenschatten: false } : RENNT, cam, t); }
     else if (D12) { const h = feder(t, tWo - 0.28, tWo + 0.15); dale.g.position.set(X + 0.02, mi(-1.35, 0.46, h), GZ + 0.7); const st = sm(t, tWo + 0.1, tWo + 0.3); dale.zeige({ sichtbar: h > 0, haltung: 'steht', bodenschatten: false, gesicht: 'frech', brille: 'auf', schaut: cam, hand: { r: { ziel: new V(X - 0.45, 1.5 - 0.07 * st, GZ - 0.05), form: 'faust', vor: true }, l: { ziel: new V(X + 0.42, 1.42, GZ), form: 'offen' } }, haelt: st < 0.9 ? { r: { was: 'geldschein', gross: 1.4 } } : null }, cam, t); }
     else if (B && t > tE + 0.42) { const h = feder(t, tE + 0.42, tE + 0.95); dale.g.position.set(X + 0.02, mi(-0.4, 0.86, h), ZA - 2.05); dale.zeige({ haltung: 'steht', bodenschatten: false, gesicht: 'schreck', brille: 'hoch', kopfneig: 0.12 * Math.sin((t - tE) * 9), hand: { l: { ziel: [-0.4, 0.93], form: 'offen', vor: true }, r: { ziel: [0.4, 0.93], form: 'offen', vor: true } } }, cam, t); }
     else dale.zeige({ sichtbar: false }, cam, t);
@@ -77,11 +80,11 @@ export function nacht(R, plan) {
     // Kiste
     const auf = (i) => an(t, [tE + 0.12, tE + 0.04, tE - 0.05, tE - 0.02, tE + 0.22][i] - 0.14, [tE + 0.12, tE + 0.04, tE - 0.05, tE - 0.02, tE + 0.22][i]) ** 2; ks.visible = B || (innen && t > tNull - 0.12); ks.userData.zeige([0, 1, 2, 3, 4].map((i) => (i === 1 ? sm(t, tNull - 0.1, tNull + 0.2) ** 2 : B ? auf(i) : 0))); ks.position.y = 0.04 + 0.05 * Math.max(0, stoss(t, tE + 0.38, 0.4, 9)); sport.g.visible = sport.g.visible && !(B && auf(4) >= 1);
     // ---- 11
-    lg.visible = tg.visible = CD; const from = t > tR - 0.06, zieh = 0.5 + 0.5 * Math.sin((t - t11) * 11);
+    lg.visible = tg.visible = CD; const from = t > tFr, zieh = 0.5 + 0.5 * Math.sin((t - t11) * 11);
     oma.g.position.set(TX + 0.05, 0.05, TZ + 0.62); oma.zeige({ sichtbar: CD, haltung: 'steht', gesicht: from ? { augen: 'zu', brauen: 'hoch', mund: 'laecheln' } : { augen: 'dollar', brauen: 'frech', mund: 'grinsen' }, hand: from ? { l: { ziel: [-0.06, 0.98], form: 'offen', zeig: 1.57 }, r: { ziel: [0.06, 0.98], form: 'offen', zeig: 1.57 } } : { l: { ziel: [-0.42 + 0.22 * zieh, 0.92], form: 'schale' }, r: { ziel: [0.42 - 0.22 * zieh, 0.92], form: 'schale' } }, vorne: (cx, S, L) => { oma._L = L; } }, cam, t);
-    sp1.g.position.set(TX - 0.8, 0.05, TZ + 0.5); sp1.zeige({ sichtbar: CD, haltung: 'steht', richtung: -0.4, gesicht: 'fassungslos', arme: 'haareraufen', hut: null }, cam, t);
+    sp1.g.position.set(TX - 0.85, 0.05, TZ + 1.15); sp1.zeige({ sichtbar: CD, haltung: 'steht', richtung: -0.4, gesicht: 'fassungslos', arme: 'haareraufen', hut: null }, cam, t);
     kerl.g.position.set(TX + 0.92, 0.05, TZ + 0.5); kerl.zeige({ sichtbar: CD, haltung: 'steht', richtung: 0.4, gesicht: 'betroffen', hand: { l: [-0.3, 1.0] } }, cam, t);
-    hs.visible = CD && from; const kp = CD ? oma.kopfpunkt() : new V(); hs.position.set(kp.x, kp.y + 0.62, kp.z); hs.scale.setScalar(feder(t, tR - 0.06, tR + 0.35));
+    hs.visible = CD && from; const kp = CD ? oma.kopfpunkt() : new V(); hs.position.set(kp.x, kp.y + 0.62, kp.z); hs.scale.setScalar(feder(t, tFr, tFr + 0.4));
     // ---- 12
     br.visible = lampe.visible = CD; lampe.rotation.z = 0.1 * Math.sin(t * 2.4); const zwi = t > tWo + 0.28 ? 1 - Math.abs(an(t, tWo + 0.28, tWo + 0.62) * 2 - 1) : 0, nerv = D12 ? sm(t, tD - 0.9, tD) * (1 - sm(t, tWo - 0.1, tWo + 0.1)) : 0;
     augen.forEach((e, i) => { e.u.userData.setze?.(30 + 40 * Math.sin(t * (4 + i)) * (0.3 + nerv)); const zw2 = i === 1 ? zwi : 0, zu = Math.max(zw2, 0.24 - 0.2 * nerv + 0.16 * (1 - nerv) * sm(t, tWo, tWo + 0.2)), un = Math.max(0.5 * zw2, 0.12 * sm(t, tWo, tWo + 0.2)); e.lid.geometry = LID[Math.round(zu * 20)]; e.l2.geometry = LID[Math.round(un * 20)]; e.l2.visible = un > 0.02; const s2 = i ? 1 : -1, frech = sm(t, tWo - 0.05, tWo + 0.15); e.br2.position.y = 0.2 + 0.05 * nerv + 0.03 * frech * (i ? 0 : 1) - 0.05 * zw2; e.br2.rotation.z = -s2 * (0.3 * nerv) + s2 * 0.22 * frech * (i ? 1 : -0.4); });
@@ -99,7 +102,7 @@ export function s10(R, plan, S) {
   const t40 = plan.an('forty'), tC = plan.an('calls'), tG = plan.an('the same'), tSir = plan.an('Sir'), K = o.kameras; f.o = o;
   return { ...o, cam, zeige(t) {
     const rin = t < tC + 0.05 ? Math.max(0, Math.sin((t - t0) * 40)) : 0, ab = sm(t, tC + 0.05, tC + 0.3), redet = t > tSir && t < plan.ende('grandma', 3) ? 0.35 + 0.35 * Math.sin(t * 24) : 0;
-    fliege(cam, [[t0, [1.0, 1.95, 5.3], [-0.35, 1.5, 0], 46], [t40, [0.45, 1.75, 4.6], [-0.25, 1.42, 0], 46], [tG + 0.3, [-0.1, 1.72, 4.1], [-0.3, 1.5, 0], 46], [S.bis + 0.05, [-0.75, 1.75, 3.6], [-0.6, 1.62, -0.5], 46]], t, { schlag: 0.2 * stoss(t, t40 + 0.12, 0.3, 9) });
+    fliege(cam, [[t0, [1.0, 1.95, 5.3], [-0.35, 1.5, 0], 46], [t40, [0.45, 1.75, 4.6], [-0.25, 1.42, 0], 46], [tG + 0.3, [-0.1, 1.72, 4.1], [-0.3, 1.14, 0], 46], [S.bis + 0.05, [-0.75, 1.75, 3.6], [-0.6, 1.14, -0.5], 46]], t, { schlag: 0.2 * stoss(t, t40 + 0.12, 0.3, 9) });
     f.zeige({ haltung: 'sitzt', sitzhoehe: 0.45, gesicht: t > t40 ? 'streng' : t > tSir ? 'misstrauisch' : 'muede', schaut: t > tSir ? cam : undefined, sprechen: redet, hand: { r: ab > 0 ? { ziel: [mi(0.6, 0.4, ab), mi(0.95, 1.34, ab)], form: 'faust', vor: true, ellbogen: -1 } : { ziel: [0.55, 0.9], form: 'offen' }, l: t > t40 - 0.4 ? { ziel: [-0.42, 1.1 + 0.05 * Math.sin(t * 16)], form: 'finger', zeig: 1.4 } : [-0.4, 0.88] }, haelt: ab > 0.5 ? { r: 'hoerer' } : null }, cam, t);
     o.zeige(t, cam, { klapp: an(t, t40 - 0.05, t40 + 0.18), hoerer: 0, bilder: 35 + sm(t, tG, tG + 0.4), durchbiegen: sm(t, tG + 0.35, tG + 0.7) });
   } };

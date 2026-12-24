@@ -4,7 +4,7 @@ import { grosszaehler, weltzeit, leben } from './tacho_a.js';
 import { Kamera, stoss } from './folge.js';
 import { fliege } from './fahrten.js';
 import { vorstadt } from './orte_aussen.js';
-import { Ding } from './figur.js';
+import { Ding, mische } from './figur.js';
 import { effekt, requisite } from './effekte.js';
 import { imWagen, bewegung } from './helfer.js';
 
@@ -12,7 +12,7 @@ import { imWagen, bewegung } from './helfer.js';
 export function s1(R, plan, S) {
   const o = vorstadt(R, { stimmung: 'tag', stopp: true }), cam = new Kamera(52), Z = -2.2, X0 = -49.5, XH = -57;
   const a = taxi({ schild: 'GRANNY 1' }), frau = imWagen(a, LOOKS.kaeuferin, 'fahrer', { licht: 'tag' }), m = motor(), gz = grosszaehler(); o.scene.add(a.g, m); a.g.rotation.y = PI; a.g.add(gz); gz.position.set(1.5, 0.9, 0); gz.rotation.y = PI / 2;
-  const dale = new Figur(LOOKS.dale, { licht: 'tag' }); o.scene.add(dale.g);
+  const dale = new Figur(LOOKS.dale, { licht: 'tag' }); o.scene.add(dale.g); { const st = o.punkte.stoppschild; st.position.set(-55.2, 0.05, -4.75); st.rotation.y = -PI / 2 + 0.25; } // die erste Ecke: Stoppschild links am Bordstein
   const tS = plan.an('sells'), tGo = tS + 0.24, tK = plan.an('falls') + 0.1, tH = tK - 0.12, tW = tS - 0.42, w = weltzeit(2.6, tW, 0.4);
   const x = (t) => X0 + (XH - X0) * (t < tGo ? 0 : t < tH ? (() => { const u = (t - tGo) / (tH - tGo); return u * u * (1.9 - 0.9 * u) ; })() : 1) - 0.55 * raus(t, tH, tH + 0.35);
   // Schild auf dem Dach: FOR SALE -> SOLD
@@ -44,8 +44,8 @@ export function s1(R, plan, S) {
       : t < tGo + 0.1 ? { haltung: 'steht', richtung: -0.4, gesicht: { augen: 'dollar', brauen: 'hoch', mund: 'grinsen' }, hand: { l: { ziel: [-0.5, 1.2 + 0.1 * sm(t, tS, tS + 0.1)], form: 'faust' }, r: [0.35, 0.85] }, haelt: t > tS + 0.03 ? { l: 'geldbuendel' } : null }
       : { haltung: 'winkt', richtung: -0.3, gesicht: 'frech', haelt: { l: 'geldfaecher' } }, cam, t);
     // Motor
-    const fall = an(t, tK - 0.13, tK) ** 2, takt = s > 0.55 && s < 1.15 ? 1 : 0, hust = takt * Math.max(0, Math.sin((s - 0.55) * 26)) * 0.07, kipp = raus(t, tK + 1.05, tK + 1.3), nach = s > 0 ? 0.32 * Math.abs(Math.sin(Math.min(s, 0.5) * PI * 4)) * Math.exp(-s * 7) : 0;
-    m.visible = t > tK - 0.05; m.position.set(s < 0 ? x(t) - 1.5 : mx(t), (s < 0 ? mi(0.1, 0, fall) : nach + hust) + kipp * 0.26, Z + 0.4 * kipp); m.rotation.order = 'YXZ'; m.rotation.set(0, -mi(PI / 2, PI / 2 + 0.45, raus(t, tK, tK + 0.6)), kipp * 1.3 + 0.1 * stoss(t, tK, 0.5, 4) + hust * 0.8); m.userData.zeige(s < 0.55 ? 0 : Math.min(s, 1.15) * 3, takt ? t : 0);
+    const takt = s > 0.55 && s < 1.15 ? 1 : 0, hust = takt * Math.max(0, Math.sin((s - 0.55) * 26)) * 0.07, kipp = raus(t, tK + 1.05, tK + 1.3), nach = s > 0 ? 0.32 * Math.abs(Math.sin(Math.min(s, 0.5) * PI * 4)) * Math.exp(-s * 7) : 0;
+    m.visible = s > 0; m.position.set(mx(t), nach * sm(s, 0.06, 0.2) + hust - 0.24 * (1 - sm(s, 0.02, 0.16)) + kipp * 0.26, Z + 0.4 * kipp); m.rotation.order = 'YXZ'; m.rotation.set(0, -mi(PI / 2, PI / 2 + 0.45, raus(t, tK, tK + 0.6)), kipp * 1.3 + 0.1 * stoss(t, tK, 0.5, 4) + hust * 0.8); m.userData.zeige(s < 0.55 ? 0 : Math.min(s, 1.15) * 3, takt ? t : 0);
     lv.zeige(W + 6, cam, t, -30); vo.forEach((v, i) => { const q = W * 5 + 6 + i * 3; v.position.set(-47 + i * 3, 4.6 + i * 0.8 + 0.2 * Math.sin(W * 4 + i), -6 + q); v.userData.zeige(W * 2 + i * 0.4, cam); });
     laub.zeige(40 + W * 1.3, cam); laub.g.visible = t < tGo + 0.3; rauch.zeige(12 + W * 1.4, cam); rauch.g.visible = t < 1.5; for (const e of FX) e.zeige(t, cam);
     o.zeige(t, cam); if (o.K.wolken) o.K.wolken.rotation.y = 0.045 * W;
@@ -56,7 +56,7 @@ export function s1(R, plan, S) {
 export function s34(R, plan, S) {
   const o = vorstadt(R, { stimmung: 'tag' }), P = o.punkte, cam = new Kamera(50), Z = 2.5, XE = -5.0;
   const a = taxi({ schild: 'GRANNY 1' }), gz = grosszaehler(), k = requisite('koffer', { art: 'roll', anhaenger: 'JFK', farbe: 0x2f6fd8 }); o.scene.add(a.g, k); a.g.add(gz); gz.position.set(1.5, 0.9, 0); gz.rotation.y = PI / 2;
-  const neu = (l) => { const f = new Figur(l, { licht: 'tag' }); o.scene.add(f.g); return f; }, dale = neu(LOOKS.dale), frau = neu(LOOKS.kaeuferin), p1 = neu(LOOKS.passant2), p2 = neu(LOOKS.passant9);
+  const neu = (l) => { const f = new Figur(l, { licht: 'tag' }); o.scene.add(f.g); return f; }, lrad = new Ding({ was: 'lenkrad', gross: 1.5 }), dale = neu(LOOKS.dale), frau = neu(LOOKS.kaeuferin), p1 = neu(LOOKS.passant2), p2 = neu(LOOKS.passant9);
   const lv = leben(o, { leute: [['passant4', -30, 7.0, 1.2], ['passant7', -14, -7.0, -1.2], ['oma', -44, -6.9, 1.0], ['junge', 6, 7.2, -1.1]], spuren: [{ z: -2, v: -8, n: 5 }] });
   const w = (s, n) => plan.an(s, n), tB = w('storms'), tHalt = tB + 0.8, tT = w('taps'), t9 = w('it says'), tKof = w('tell you') - 0.1, tP = w('She pays') - 0.06, tT3 = [w('for the car', 1), w('the tow'), w('a fine')], tFoto = w('for leaving'), tGeld = w('road') - 0.12;
   const x = (t) => XE - 8.5 * (1 - an(t, S.ab - 0.6, tHalt)) ** 1.7;
@@ -70,6 +70,7 @@ export function s34(R, plan, S) {
   const blink = [0, 1].map((i) => effekt.glanz({ ort: [XE + 1.75, 1.5, Z + [0.12, -0.38][i]], t0: w(['nine', 'thousand'][i]), dauer: 0.45, groesse: 0.35 })), FX = [f1, ...poff, pg, ...blink]; o.scene.add(...FX.map((e) => e.g));
   const HUT = [{ art: 'stroh', farbe: '#f0cf7a' }, { art: 'kappe', farbe: '#ffb81c', text: 'TOW' }, 'polizei'];
   P.briefkaesten[4].zeige(false); P.briefkaesten[4].pfosten && (P.briefkaesten[4].pfosten.visible = false);
+  o.scene.add(lrad.g); const tLos = tP - 0.12, tz = tP + 0.02, Z0 = L(1.28, 0, 0.05), zuL = sm(tLos, tKof - 0.25, tP + 0.12), LOS = new V(mi(XE + 2.95, Z0.x, zuL), 1.0, mi(1.4, Z0.z, zuL)); // hier laesst sie das Lenkrad fallen
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const da = t > tHalt - 0.05, xx = x(t), tap = (q) => Math.max(0, 1 - Math.abs(t - q) / 0.08), pop = feder(t, tT + 0.06, tT + 0.55), auf = feder(t, tKof, tKof + 0.35), st = t > tP; o.fokus = new V(mi(-8, -2, sm(t, S.ab, tHalt)), 0, 4.5);
     a.g.position.set(xx, 0, Z); a.zeige({ ...LACK, geist: 0.6, strecke: xx, kofferraum: t > tKof ? 0.85 * auf : 0, fensterFL: 1, fensterFR: 1, federn: 0.05 + 0.03 * stoss(t, tKof, 0.6, 4) - 0.03 * (tap(tT) + tap(tT + 0.3)), nick: 0.03 + 0.012 * stoss(t, tHalt, 0.6, 3) }, t);
@@ -79,10 +80,13 @@ export function s34(R, plan, S) {
     const zum = sm(t, tKof - 0.25, tP + 0.12), ziel = L(1.28, 0, 0.05), fx = xx + 2.95, n = tT3.filter((q) => t >= q - 0.03).length, letzt = tT3[n - 1] ?? 0, greif = Math.max(...tT3.map((q) => Math.max(0, 1 - Math.abs(t - q - 0.24) / 0.2))), nimmt = tT3.some((q) => t > q + 0.2 && t < q + 0.55), leer = t > tT3[2] + 0.5, sieht = t > w('nine') - 0.06, foto = t > tFoto - 0.05 && t < tGeld, uF = sm(t, tFoto, tFoto + 0.25);
     frau.g.position.set(mi(fx, ziel.x, zum), 0.02 + 0.03 * zum, mi(1.4, ziel.z, zum));
     const rad = { l: { was: 'lenkrad', gross: 1.5, winkel: da ? 0.3 * Math.sin(t * 20) : 0 } }, lp = fx / 1.24;
+    const laufend = { haltung: zum > 0.02 ? 'geht' : 'steht', richtung: zum > 0.02 ? -0.8 : -0.5, laufphase: zum * 3.6, gesicht: { augen: 'weit', brauen: 'hoch', mund: 'wellig' }, schweiss: 1, haelt: t < tLos ? { l: { was: 'lenkrad', gross: 1.5 } } : null, hand: { l: t < tLos ? [-0.45, 0.8] : { ziel: [-0.45, 0.8], form: 'offen' } } };
     frau.zeige(!da ? { haltung: 'geht', richtung: 0.35, laufphase: lp, gesicht: 'wut', roetung: 0.7, versatz: [0, 0.06 * Math.abs(Math.sin(lp * PI * 2))], haelt: rad, hand: { l: [-0.55, 1.2 + 0.06 * Math.sin(lp * PI * 4)] }, wind: 0.7 }
       : !sieht ? { haltung: 'steht', richtung: -0.5, gesicht: { augen: 'wuetend', brauen: 'wuetend', mund: 'schrei' }, roetung: 0.85, haelt: rad, hand: { l: [-0.5, 1.3 - 0.4 * sm(t, tT - 0.2, tT + 0.1) + 0.08 * Math.sin(t * 20)], r: [0.36, 0.8] }, sprechen: 0.6 + 0.4 * Math.sin(t * 23) }
-      : zum < 0.98 ? { haltung: zum > 0.02 ? 'geht' : 'steht', richtung: zum > 0.02 ? -0.8 : -0.5, laufphase: zum * 3.6, gesicht: { augen: 'weit', brauen: 'hoch', mund: 'wellig' }, schweiss: 1, haelt: { l: { was: 'lenkrad', gross: 1.5 } }, hand: { l: [-0.45, 0.8] } }
-      : { haltung: 'steht', richtung: -0.5, neigung: -0.05 * n, gesicht: t > tGeld ? 'fassungslos' : leer ? 'weint' : n < 2 ? 'staunt' : n === 2 ? 'betroffen' : 'schreck', traenen: leer ? 1 : 0, hand: { l: leer ? { ziel: [-0.24, 0.75], form: 'offen' } : { ziel: [-0.3 - 0.22 * greif, 1.0 + 0.1 * greif], form: 'faust' }, r: leer ? { ziel: [0.3, 0.72], form: 'offen' } : [0.3, 0.8] }, haelt: !leer && !nimmt ? { l: 'geldbuendel' } : null, stoss: -0.25 * Math.max(0, stoss(t, letzt + 0.2, 0.35, 4)) }, cam, t);
+      : t < tz ? laufend
+      : mische(laufend, { haltung: 'steht', richtung: -0.5, neigung: -0.05 * n, gesicht: t > tGeld ? 'fassungslos' : leer ? 'weint' : n < 2 ? 'staunt' : n === 2 ? 'betroffen' : 'schreck', traenen: leer ? 1 : 0, hand: { l: leer ? { ziel: [-0.24, 0.75], form: 'offen' } : { ziel: [-0.3 - 0.22 * greif, 1.0 + 0.1 * greif], form: 'faust' }, r: leer ? { ziel: [0.3, 0.72], form: 'offen' } : [0.3, 0.8] }, haelt: !leer && !nimmt ? { l: { was: 'geldbuendel', gross: mi(0.3, 1, sm(t, tz, tz + 0.18)) } } : null, stoss: -0.25 * Math.max(0, stoss(t, letzt + 0.2, 0.35, 4)) }, sm(t, tz, tz + 0.18)), cam, t);
+    { const s = t - tLos, rr = new V().setFromMatrixColumn(cam.matrixWorld, 0), zz = new V().setFromMatrixColumn(cam.matrixWorld, 2).setY(0).normalize(), f = 0.32, dx = -0.45 + 0.7 * Math.max(0, s) + 2.6 * Math.max(0, s - f), d = (dx + 0.45) / 0.23, y = s < f ? 1.0 - 0.7 * (Math.max(0, s) / f) ** 2 : 0.3 + 0.2 * Math.abs(Math.sin((s - f) * 9)) * Math.exp(-(s - f) * 5);
+      lrad.g.position.copy(LOS).setY(y - 0.195 * Math.cos(d)).addScaledVector(rr, dx - 0.195 * Math.sin(d)).addScaledVector(zz, 0.22); lrad.zeige({ sichtbar: s >= 0 && s < 1.6, dreh: d }, cam, t); }
     // Zwei Passanten schieben
     for (const [q, dz, l] of [[p1, -0.62, 0], [p2, 0.62, 0.4]]) { q.g.position.set(xx - 2.95, 0, Z + dz); q.zeige(da ? { haltung: 'steht', richtung: 0.2, arme: 'inhueften', gesicht: 'muede', schweiss: 1, stoss: 0.12 * Math.sin(t * 9 + l) } : { haltung: 'schiebt', richtung: 0.5, laufphase: xx / 0.96 + l, gesicht: 'schmerz', schweiss: 1 }, cam, t); }
     // Dale: tippt auf die Haube, der Zaehler springt heraus; Schultern hoch; Koffer; Kasse
