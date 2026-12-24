@@ -1,0 +1,9 @@
+[
+ { "name": "vogelzwitschern", "von": 0, "bis": 8.3 },
+ { "name": "fahrgeraeusch", "von": 0, "bis": 6.2 },
+ { "t": 0, "name": "motor", "dauer": 2.4, "optionen": { "art": "sport", "drehzahl": [[0, 2600], [1.4, 5200], [2.4, 4200]] } },
+ { "wort": "Eisen", "name": "reifenquietschen", "dauer": 1.0, "vorn": true },
+ { "wort": "Seitdem", "versatz": -0.1, "name": "wusch" },
+ { "name": "stadtbett", "von": 8.0, "bis": "ende" },
+ { "wort": "Seitdem", "versatz": 0.1, "name": "schritte", "dauer": 2.6, "optionen": { "n": 6, "boden": "asphalt" } }
+]

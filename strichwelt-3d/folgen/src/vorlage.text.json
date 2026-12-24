@@ -1,0 +1,8 @@
+{
+ "stimme": "de-DE-ChristophNeural", "tempo": "+26%", "hoehe": "+22Hz", "nachlauf": 1.6,
+ "saetze": [
+  { "text": "Er rast mitten durch die Vorstadt, weil er glaubt, die Straße gehört ihm." },
+  { "text": "Dann steht da ein Polizist, und er geht voll in die Eisen.", "pause": 0.7 },
+  { "text": "Seitdem geht er zu Fuß." }
+ ]
+}

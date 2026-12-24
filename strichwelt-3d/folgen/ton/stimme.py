@@ -41,6 +41,13 @@ def verteile(text, W):
         aus.append({'t': a[0], 'e': e, 'w': w})
     if j != len(W): print('ACHTUNG Woerter', j, 'von', len(W), '|', text)
     return aus
+def trenne(W):
+    """Der Dienst fasst manchmal zwei Woerter zusammen ("der Strasse"): nach Buchstaben aufteilen"""
+    aus = []
+    for a, e, z in W:
+        P = z.split(); g = sum(len(p) + 1 for p in P); u = a
+        for p in P: v = u + (e - a) * (len(p) + 1) / g; aus.append([u, v, p]); u = v
+    return aus
 def gruppen(W, dauer):
     """1-3 Woerter je Einblendung wie im Original: kurze Fuellwoerter haengen am naechsten Wort"""
     U = []; i = 0
@@ -65,6 +72,7 @@ async def los(pfad):
     J = json.load(open(pfad)); name = os.path.basename(pfad).split('.')[0]; ziel = os.path.dirname(os.path.abspath(pfad)); t = J.get('vorlauf', 0.0); spur = []; W = []; S = []
     R = await asyncio.gather(*[sprich(s['text'], J) for s in J['saetze']])
     for i, (s, (x, w)) in enumerate(zip(J['saetze'], R)):
+        w = trenne(w)
         a = max(0, w[0][0] - 0.03); laut = np.where(np.abs(x) > 0.01)[0]; e = min(len(x) / SR, max(w[-1][1], laut[-1] / SR) + 0.04)
         y = x[int(a * SR):int(e * SR)].copy(); n = int(0.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); spur.append((t, y))
         Q = [{'t': round(q['t'] - a + t, 3), 'e': round(q['e'] - a + t, 3), 'w': q['w'], 's': i} for q in verteile(s['text'], w)]; W += Q
@@ -74,5 +82,7 @@ async def los(pfad):
     X = kompakt(X[:int(dauer * SR)], SR); X *= 0.8 / np.abs(X).max(); sf.write(f'{name}.stimme.wav', X, SR)
     json.dump({'dauer': dauer, 'woerter': W, 'saetze': S}, open(f'{ziel}/{name}.zeit.json', 'w'), ensure_ascii=False, indent=0)
     U = gruppen(W, dauer); json.dump(U, open(f'{ziel}/{name}.untertitel.json', 'w'), ensure_ascii=False, indent=0)
+    if J.get('stimme', '').startswith('de-'):  # Folge direkt auf Deutsch geschrieben: Zeitbruecke 1:1, damit lang=de (deutsche Schilder) und mischen.py --sprache de ohne Uebersetzung laufen
+        sf.write(f'{name}.de.stimme.wav', X, SR); json.dump({'dauer': dauer, 'anker': [[0, 0], [dauer, dauer]]}, open(f'{ziel}/{name}.de.json', 'w')); json.dump(U, open(f'{ziel}/{name}.de.untertitel.json', 'w'), ensure_ascii=False, indent=0)
     print(name, dauer, 's', len(W), 'Woerter', round(len(W) / dauer, 2), 'je s;', len(U), 'Einblendungen'); print(' | '.join(u['s'] for u in U[:40]))
 if __name__ == '__main__': asyncio.run(los(sys.argv[1]))
