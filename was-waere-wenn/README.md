@@ -6,6 +6,7 @@ Eigene Serie: komplett animierte Du-Geschichten, 12 bis 26 Minuten, trockener Hu
 - `ENGINE.md`: Anleitung der Animations-Engine
 - `ep01-ein-bein/`: Pilotfolge (Skript, Figuren, Szenen, Thumbnail)
 - `ep02-…`, `ep03-…`: weitere Skripte
+- `shorts/`: Shorts aus fertigen Folgen schneiden
 
 ## Folge bauen
 1. `npm install`, dazu Python mit `bpy`, `edge-tts`, `scipy` und das Programm `ffmpeg`

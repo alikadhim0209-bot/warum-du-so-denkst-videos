@@ -1,6 +1,6 @@
 ---
 name: was-waere-wenn
-description: Baut lange deutsche Animationsgeschichten „Was wäre, wenn du …" im Stil von Alis Kanal (Du-Perspektive, trockener Humor, flache Figuren in 3D-Welt, 12–26 Minuten) – von der Idee über Skript, Stimmen, Szenen und Ton bis zum fertigen Video. Verwenden, wenn der Nutzer eine neue Folge, ein Skript, Themenideen oder Änderungen an diesen Videos möchte.
+description: Baut lange deutsche Animationsgeschichten „Was wäre, wenn du …" im Stil von Alis Kanal (Du-Perspektive, trockener Humor, flache Figuren in 3D-Welt, 12–26 Minuten) – von der Idee über Skript, Stimmen, Szenen und Ton bis zum fertigen Video, dazu Shorts aus fertigen Folgen. Verwenden, wenn der Nutzer eine neue Folge, ein Skript, Themenideen, Shorts oder Änderungen an diesen Videos möchte.
 ---
 
 # /was-waere-wenn
@@ -20,3 +20,12 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - Skript vor dem Vertonen mit dem Test aus `HUMOR.md` prüfen, fertige Szenen ohne Ton ansehen: Versteht man den Witz?
 - Beim Abliefern ehrlich sagen, was geprüft wurde und was nicht.
 - Stimmen und Geräusche kommen von ElevenLabs. Besetzung, voice_ids und Ablauf stehen in `was-waere-wenn/audio/elevenlabs/README.md`; für neue Folgen dieselben Stimmen nehmen.
+
+## Einstieg (erste 3 Sekunden, Folge und Short)
+- Sofort mit der seltsamen Lage oder der Frage anfangen. Kein Logo, keine Begrüßung.
+- Konkret statt geheimnisvoll: „Seit neun Minuten sitzt du mit einem Keks im Mund in der Mathearbeit", nicht „Du glaubst nicht, was dann passiert".
+- Bild, Satz und Titel erzählen dasselbe. Was Titel und Thumbnail versprechen, kommt auch vor.
+- Mindestens sechs Einstiege aufschreiben, dann den besten nehmen. Findet sich keiner, ist die Idee zu schwach.
+
+## Shorts
+Nach jeder fertigen Folge drei Shorts schneiden: `was-waere-wenn/shorts/README.md`. Sie führen auf die ganze Folge und kosten kein ElevenLabs-Guthaben.
