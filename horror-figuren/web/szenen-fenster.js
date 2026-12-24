@@ -131,7 +131,7 @@ export async function bauen(HILFE) { const { TR, TIPP, ort, dunkel, S, D, B, w0,
     const h0 = w0('E15', 4, -.1), h1 = w0('E15', 9, -.1), h2 = w0('E15', 14, -.1);
     S(h0, 'treppe', (t, u, q, w) => { w.folge([0, 4 * E, 0]); }, (t, u) => cam(V([.03, .9, -.1], [.03, 6.8, -.05], weich(u)), [0, 33.6, .06], 60, 1), {});
     S(h1, 'treppe', (t, u, q, w) => { mannT(t, h1 - 1, h2 + 1.2, 6.90, 6.62); }, (t, u, q, X) => vor(X.taeter, 205, [.35, -.10, 1.5], [.30, -.10, 1.2], u, [0, -.12, 0], 42, 1), { ab: (t) => H0(u_(t, h1 - 1, h2 + 1.2, 6.90, 6.62)) });
-    S(D('HAND', -.1), 'treppe', (t, u, q, w) => { mannT(t, D('HAND', -.6), D('HAND', 2.0), 3.90, 3.64); }, (t, u, q, X, w) => { const g = w.griff(u_(t, D('HAND', -.6), D('HAND', 2.0), 3.90, 3.64) - .010), y = H0(3.75); return cam([g.p[0] - .42, g.p[1] - w.ab + .20, g.p[2] - .40], [g.p[0] + .03, g.p[1] - w.ab + .04, g.p[2] + .03], 40, 1); }, { ab: (t) => H0(u_(t, D('HAND', -.6), D('HAND', 2.0), 3.90, 3.64)) });
+    S(D('HAND', -.1), 'treppe', (t, u, q, w) => { mannT(t, D('HAND', -.6), D('HAND', 2.0), 3.90, 3.64); }, (t, u, q, X, w) => { const g = w.griff(u_(t, D('HAND', -.6), D('HAND', 2.0), 3.90, 3.64) - .010), y = H0(3.75); const kk = window.KK || [-.48, .12, .16]; return cam([g.p[0] + kk[0], g.p[1] - w.ab + kk[1], g.p[2] + kk[2]], [g.p[0] - .02, g.p[1] - w.ab + .03, g.p[2] + .03], 42, 1); }, { ab: (t) => H0(u_(t, D('HAND', -.6), D('HAND', 2.0), 3.90, 3.64)) });
   }
   // ============================================================ Wohnung des Nachbarn (Fenster bei x = 0, Tuer bei x = -4,3)
   function beimNachbarn() {
@@ -195,11 +195,8 @@ export async function bauen(HILFE) { const { TR, TIPP, ort, dunkel, S, D, B, w0,
   }
   // ============================================================ Krankenhaus, 5:12 Uhr
   function klinik() {
-    // im Bett bleiben nur Kopf und Schultern sichtbar, der Rest steckt unter der Decke
-    const IX = ma.f.netze.filter((o) => o.geometry?.index).map((o) => { const g = o.geometry, p = g.attributes.position, ix = g.index.array, N = []; for (let i = 0; i < ix.length; i += 3) if ([0, 1, 2].every((k) => p.getY(ix[i + k]) > 1.262 && Math.abs(p.getX(ix[i + k])) < .15)) N.push(ix[i], ix[i + 1], ix[i + 2]); return [g, g.index, new THREE.BufferAttribute(new Uint32Array(N), 1)]; });
-    ma.freiSchalten = () => { for (const [g, a] of IX) if (g.index !== a) g.setIndex(a); };
     const kl = (w) => { w.decke(1); w.puls(58); w.lese(1); w.raumlicht(0); w.flurlicht(1); w.tuer(0); w.lichtB.setze(1, 0); };
-    const schlaf = (t) => { spiel(ma, t, { ort: [-.36, -2.45, 0], starr: () => true, emo: [[0, 'schlaf', 1]], blick: [[0, v(-.36, 1.52, 3)]], neig: [[0, 5]] }, H_, H_); const o = ma.f.obj; o.quaternion.copy(basis([-1, 0, 0], [0, 1, 0])); o.position.set(-.36, .650, -2.45); o.updateMatrixWorld(true); for (const [g, , b] of IX) g.setIndex(b); for (const n of ma.f.netze) { const d = n.morphTargetDictionary; if (d) for (const q of ['lid_l', 'lid_r']) if (q in d) n.morphTargetInfluences[d[q]] = 1.10; } };
+    const schlaf = (t) => { spiel(ma, t, { ort: [0, 0, 0], emo: [[0, 'ruhig']] }, H_, H_); O.klinik.hinlegen(ma.f); };
     const K_ = (n, weg, wack = .6, o = {}) => (t, u, q, X, w) => { const c = w.kameras[n], d = Math.hypot(...c.p.map((x, i) => x - c.z[i])); return cam(V(c.p, c.z, weg * u / d), c.z, c.fov * (o.f || 1), wack); };
     S(D('E19', -.2), 'klinik', (t, u, q, w) => { kl(w); }, K_('uhr', .12, .5));
     S(w0('E19', 3, -.15), 'klinik', (t, u, q, w) => { kl(w); schlaf(t); }, K_('totale', .5, .7));
