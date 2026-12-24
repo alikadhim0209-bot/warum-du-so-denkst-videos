@@ -38,16 +38,16 @@ module.exports = (S, T) => {
     k.sfx('flap', .4, .3); k.sfx('flap', 2.2, .2);
   }, { mood: 'ruhig' });
   // 2 Frau Becker, als waere ein Nachbar im Urlaub
-  Z(2, 'linde_w_becker', k => { becker(k, -132, { arms: { L: [.08, .42, 'grip', 0, 'front', undefined, .6], R: [.08, .42, 'grip', 0, 'front', undefined, .6] }, hold: { L: { p: 'e6_waeschestueck', art: 'socke', f: '#ff8a5a', s: .7, under: false } }, emo: 'neutral', look: [-.3, .1] }); });
+  Z(2, 'linde_w_becker', k => { becker(k, -132, { arms: { L: [.08, .42, 'grip', 0, 'front', undefined, .6], R: [.08, .42, 'grip', 0, 'front', undefined, .6] }, hold: { L: { p: 'e6_waeschestueck', art: 'socke', f: '#ff8a5a', s: .7, under: false } }, emo: 'neutral', look: [-.3, .1] }); }, { weg: 0, cam: [[0, 960, 540, 1], [1.7, 985, 540, 1.06, 'lin']] });
   // 3 DU vor der Matte
   const steht = (k, o = {}) => A(k, 'du13s', [-.62, .05, 0], -78, { arms: H.HALTEN('L', .35), hold: { L: { p: 'e6_kuchen', serviette: 1, s: .75, y: -10, under: false } }, ...o });
-  Z(3, 'linde_w_becker', k => { becker(k, 190, { emo: 'neutral' }); steht(k, { emo: 'deadpan', look: [.3, .1], noblink: true }); }, { weg: .5, cam: [820, 520, 1.12] });
+  Z(3, 'linde_w_becker', k => { becker(k, 190, { emo: 'neutral' }); steht(k, { emo: 'deadpan', look: [.3, .1], noblink: true }); }, { weg: 0, cam: [[0, 820, 520, 1.12], [1, 825, 520, 1.15, 'lin']] });
   // 4 Hilfsbereit
   Z(4, 'linde_w_becker', k => { const b = becker(k, -128, { arms: [[0, 'hips'], [.35, 'hips'], [.8, { L: [.18, .93, 'relax'], R: [.5, .3, 'palm', 0, 'front', undefined, .6] }]], emo: [[0, 'neutral'], [.5, 'smile']], tilt: [[0, 0], [.4, 0], [.9, 6]], noblink: true }); k.prop('lu_klammer', { at: [b.head[0] + .5 * b.r, b.head[1] + .62 * b.r, b.ppm], rot: -62, s: 1.25 });
-  }, { cam: [1040, 500, 1.18], weg: [.4, .9, 'lin'] });
+  }, { weg: 1, cam: [[0, 1040, 500, 1.13], [2.2, 1040, 500, 1.2, 'lin']] });
   // 5 DU
   Z(5, 'linde_w_nah', k => { A(k, 'du13s', [-1.05, .95, 0], -45, { arms: H.HALTEN('L', .35), hold: { L: { p: 'e6_kuchen', serviette: 1, s: .75, y: -10, under: false } }, emo: 'neutral', look: [.35, 0] }); }, { weg: [.4, .8, 'lin'] });
-  Z([5, 'Falls'], 'linde_w_becker', k => { becker(k, 190, { emo: 'neutral' }); steht(k, { emo: [[0, 'neutral'], [.35, 'deadpan']], look: [[0, .4, 0], [.35, .4, 0], [.5, -.3, .5]], noblink: true }); }, { weg: .5, cam: [800, 480, 1.2] });
+  Z([5, 'Falls'], 'linde_w_becker', k => { becker(k, 190, { emo: 'neutral' }); steht(k, { emo: [[0, 'neutral'], [.35, 'deadpan']], look: [[0, .4, 0], [.35, .4, 0], [.5, -.3, .5]], noblink: true }); }, { weg: 0, cam: [[0, 800, 480, 1.17], [1.2, 800, 480, 1.21, 'lin']] });
   // 6 Setzt sich, Skischuhe neben die Turnschuhe
   Z(6, 'linde_w_nah', k => { const b = k.w('neben') - .1; lager(k, -40, { dy: [[0, -34], [.2, 0, 'in']], look: [[0, .2, .2], [b - .3, .2, .2], [b, .8, .8]], kopf: [[0, 0], [b - .3, 0], [b, 18]] }, {}); k.sfx('thud', .18, .3); }, { weg: [0, .8, 'lin'] });
   // Briefkasten, Strafzettel

@@ -3,7 +3,7 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, gang } = H, { rnd } = T;
   const SONNE = { tint: '#ffd9a6' }, HAUT = { noblink: true };
   const MW = [4.75, -8.35, -.07]; // Matti am Wasser
-  const M = [2.95, -6.85], D = [2.6, -5.8], M2 = [3.36, -6.2], D2 = [1.7, -6.35], leise = (k, u = .55) => u * H.stimme(k, 'MATTI'); // sitzen zwischen den Spuren (1,6 und 3,6)
+  const M = [2.95, -6.85], D = [2.6, -5.8], M2 = [3.36, -6.2], D2 = [1.95, -6.25], leise = (k, u = .55) => u * H.stimme(k, 'MATTI'); // sitzen zwischen den Spuren (1,6 und 3,6)
   const RUHE = [.18, .93, 'relax'], HOCH = [.5, -.84, 'fist', 0, 'front', undefined, .25], TIEF = [.53, -.38, 'fist', 0, 'front', undefined, .3];
   // Faust zieht ab t0 n-mal; seite R | L | beide; vorher schon oben, wenn t0 < .3
   const zieh = (t0, n, seite = 'R', takt = .46, vorher) => { const P1 = a => seite === 'beide' ? { L: a, R: a } : seite === 'L' ? { L: a, R: RUHE } : { L: RUHE, R: a }, q = [[0, vorher || P1(HOCH)]]; if (vorher) q.push([Math.max(.02, t0 - .32), P1(HOCH)]); for (let i = 0; i < n; i++) q.push([t0 + i * takt, P1(TIEF)], [t0 + (i + .5) * takt, P1(HOCH)]); return q; };
@@ -108,6 +108,6 @@ module.exports = (S, T) => {
     const m = k.w('Mach'), u = stufe(k.t, m, m + .4);
     uhrBett(k, 0, ROT); uhrBett(k, 1, GELB); if (u >= 1) uhrBett(k, 2, BLAU);
     const r = imBett(k, { noblink: true, arms: { L: mi(VL, [.16, .62, 'relax', 0, 'front', undefined, .5], u), R: mi(dreh(k, 0), HOL, u) } });
-    if (u < 1) uhrHand(k, r, 2, BLAU, u, u > 0 ? 1 : -1); k.sfx('tick', m + .4, .3);
+    if (u < 1) uhrHand(k, r, 2, BLAU, u); k.sfx('tick', m + .4, .3);
   }, { weg: [.4, .7, 'lin'], cam: [800, 460, 1.17] });
 };
