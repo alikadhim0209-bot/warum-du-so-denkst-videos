@@ -5,141 +5,163 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mat, glow, mesh, newId, canvasTex, rng, lerp, clamp } from './engine.js';
 
+// verlauf: [Hoehenwinkel in Grad, Farbe WIE IM FERTIGEN BILD GEMESSEN]; schleier/streif: gemalte Wolkendecke [Deckung 0..1, helle, dunkle Farbe]
+// wolken: [helle, schattige Farbe, Deckkraft]. sky() rechnet die Bildfarben durch die Farbkorrektur zurueck.
 export const MOODS = {
   day: {
-    top: 0x0c5abc,
-    mid: 0x2a90e2,
-    hor: 0xb9d6ea,
-    sun: 0xfff3dc,
-    sunI: 3.1,
-    sky: 0x86b2ff,
-    gnd: 0x9a938f,
-    hemi: 1.35,
-    fog: 0xc3e0ec,
-    fogD: [22, 400],
-    cloud: ['#f3f6fc', '#a9bbe2'],
-    sunPos: [9, 20, 13],
-    look: { sat: 1.14, con: 1.07, lift: [0, 0.004, 0.03], expo: 1.0, vig: 0.22, ink: 0x0b0a18 },
-    fig: 0xffffff,
-    env: 0.35,
+    top: 0x0c5abc, mid: 0x2a90e2, hor: 0xb9d6ea,
+    verlauf: [[-4, 0xc4dcea], [0, 0xd3e6f2], [2.2, 0x9ccdf2], [5, 0x4fa9f0], [8.5, 0x2590ee], [13, 0x137ae6], [19, 0x0e68da], [30, 0x0c60d0], [90, 0x0a50bc]],
+    wolken: [0xdfe7fa, 0xa9c6f0, 0.97], decke: null,
+    sun: 0xfff3dc, sunI: 3.1, sky: 0xa2c4fa, gnd: 0xb0a69c, hemi: 1.68,
+    fog: 0xc3e0ec, fogD: [22, 400], cloud: ['#f3f6fc', '#a9bbe2'], sunPos: [9, 20, 13],
+    look: { sat: 1.14, con: 1.07, lift: [0, 0.004, 0.03], expo: 1.0, vig: 0.22, bloom: 0.5, ink: 0x0b0a18 },
+    fig: 0xffffff, env: 0.35,
+  },
+  // goldener Nachmittag
+  afternoon: {
+    top: 0x1f62b8, mid: 0x5aa0dc, hor: 0xffdfae,
+    verlauf: [[-4, 0xf0d0a0], [0, 0xffe2b4], [2.4, 0xf6dcc0], [5.5, 0xb4cfe6], [9, 0x6fb0ea], [14, 0x3d8de0], [21, 0x2371cc], [36, 0x1857ae], [90, 0x123f8a]],
+    wolken: [0xfff2dc, 0xd3b7b8, 1], decke: null,
+    sun: 0xffc98a, sunI: 3.3, sky: 0x9fb4f0, gnd: 0x9a7f6a, hemi: 1.1,
+    fog: 0xf0d8b8, fogD: [26, 380], cloud: ['#fff2dc', '#d3b7b8'], sunPos: [-15, 11, 12],
+    look: { sat: 1.18, con: 1.08, lift: [0.008, 0.002, 0.024], expo: 1.0, vig: 0.24, bloom: 0.5, ink: 0x120a14 },
+    fig: 0xfff4e6, env: 0.38,
   },
   dusk: {
-    top: 0x3b2fb0,
-    mid: 0x8a5bd8,
-    hor: 0xffb7b0,
-    sun: 0xffb070,
-    sunI: 3.0,
-    sky: 0x8a78ff,
-    gnd: 0x4a3a66,
-    hemi: 0.9,
-    fog: 0xd8a4cf,
-    fogD: [60, 420],
-    cloud: ['#f6d9f2', '#a58bd8'],
-    sunPos: [-18, 9, 10],
-    look: { sat: 1.3, con: 1.12, lift: [0.01, 0, 0.05] },
-    fig: 0xf4e4f6,
-    env: 0.5,
+    top: 0x3b2fb0, mid: 0x8a5bd8, hor: 0xffb7b0,
+    verlauf: [[-4, 0xc98f98], [0, 0xf0c2b6], [2.2, 0xecb6cc], [5.2, 0xd29adf], [8, 0xa57ff0], [11, 0x8068e6], [15, 0x6a53d6], [20, 0x5644c0], [34, 0x3f35a6], [90, 0x2a2380]],
+    wolken: [0xd6b2ea, 0x977fdf, 0.95], haufen: 1.45, decke: null,
+    sun: 0xffb070, sunI: 3.0, sky: 0x8a78ff, gnd: 0x4a3a66, hemi: 0.9,
+    fog: 0xd8a4cf, fogD: [60, 420], cloud: ['#f6d9f2', '#a58bd8'], sunPos: [-18, 9, 10],
+    look: { sat: 1.3, con: 1.12, lift: [0.01, 0, 0.05], expo: 1.0, vig: 0.28, bloom: 0.5, ink: 0x0d0a12 },
+    fig: 0xf4e4f6, env: 0.5,
+  },
+  night: {
+    top: 0x000a50, mid: 0x04107a, hor: 0x1a3cae,
+    verlauf: [[-4, 0x0d2470], [0, 0x2246b4], [1.8, 0x1a3cae], [4.5, 0x0c1f8c], [8.5, 0x030f7e], [13, 0x010a6a], [20, 0x010758], [40, 0x000444], [90, 0x000230]],
+    wolken: [0x2b3f9c, 0x16267c, 0], decke: [0.34, 0x39417e, 0x0a1470, 2.6],
+    sun: 0xd2c4f2, sunI: 1.35, sky: 0x4a50c4, gnd: 0x3a2c50, hemi: 0.6,
+    fog: 0x1a3cae, fogD: [30, 330], cloud: ['#39417e', '#16267c'], sunPos: [-13, 17, 12],
+    look: { sat: 1.18, con: 1.1, lift: [0.0, 0.002, 0.045], expo: 1.0, vig: 0.3, bloom: 0.6, ink: 0x02020c },
+    fig: 0xd6d4f4, env: 0.3, nacht: 1,
+  },
+  // Nebelabend: graublaue Daemmerung, Lampen an, alles versinkt nach 60 m im Dunst
+  mist: {
+    top: 0x2c3a6e, mid: 0x6474a8, hor: 0xa9aecb,
+    verlauf: [[-4, 0x8f97ba], [0, 0xa6accb], [3, 0x9ca3c6], [7, 0x828cb8], [12, 0x6572a6], [20, 0x4a578e], [34, 0x36427a], [90, 0x232d5e]],
+    wolken: [0xa9aecb, 0x6474a8, 0], decke: [0.42, 0xb0b4d0, 0x4a5890, 1.6],
+    sun: 0xcfc6ee, sunI: 1.1, sky: 0x7c88d0, gnd: 0x4c4660, hemi: 1.0,
+    fog: 0x9aa2c6, fogD: [7, 74], cloud: ['#a9aecb', '#6474a8'], sunPos: [-13, 15, -11],
+    look: { sat: 1.16, con: 1.1, lift: [0.004, 0.004, 0.04], expo: 1.0, vig: 0.3, bloom: 0.62, ink: 0x0a0a18 },
+    fig: 0xe2e0f4, env: 0.35, nacht: 1,
   },
   rain: {
-    top: 0x16304a,
-    mid: 0x3a6480,
-    hor: 0x9fc0c8,
-    sun: 0xb9d4ea,
-    sunI: 0.85,
-    sky: 0x86aeca,
-    gnd: 0x39424e,
-    hemi: 0.95,
-    fog: 0x7fa0ae,
-    fogD: [18, 130],
-    cloud: ['#4f7488', '#2b4a60'],
-    sunPos: [-8, 16, 10],
-    look: { sat: 1.12, con: 1.12, lift: [0, 0.008, 0.03] },
-    fig: 0xdfe9f2,
-    env: 0.4,
+    top: 0x16304a, mid: 0x3a6480, hor: 0x9fc0c8,
+    verlauf: [[-4, 0x9fb9bc], [0, 0xe2efee], [2.2, 0xd2e4e6], [4.6, 0xa5c4d0], [8, 0x5f93ae], [13, 0x39759a], [20, 0x2a5f7e], [34, 0x1d4459], [90, 0x122c3c]],
+    wolken: [0x8fa9b6, 0x5c7f92, 0], decke: [0.62, 0xb4c6d2, 0x20587e, 1.0],
+    sun: 0xb9d4ea, sunI: 0.85, sky: 0x8cb4d0, gnd: 0x445058, hemi: 1.12,
+    fog: 0xbfd6d6, fogD: [18, 165], cloud: ['#4f7488', '#2b4a60'], sunPos: [-8, 16, 10],
+    look: { sat: 1.12, con: 1.12, lift: [0, 0.008, 0.03], expo: 1.0, vig: 0.28, bloom: 0.5, ink: 0x05080e },
+    fig: 0xdfe9f2, env: 0.4, regen: 1,
+  },
+  rainnight: {
+    top: 0x04081e, mid: 0x0b1c3c, hor: 0x27466a,
+    verlauf: [[-4, 0x10233c], [0, 0x33587c], [2.4, 0x27476c], [6, 0x162f54], [11, 0x0c1d3e], [18, 0x07122c], [34, 0x040b1e], [90, 0x020612]],
+    wolken: [0x2f4666, 0x14243e, 0], decke: [0.55, 0x33496a, 0x0a1834, 1.1],
+    sun: 0x8fa8e6, sunI: 0.75, sky: 0x4a6cb0, gnd: 0x1c2030, hemi: 0.62,
+    fog: 0x24446a, fogD: [14, 150], cloud: ['#2f4666', '#14243e'], sunPos: [-9, 17, 11],
+    look: { sat: 1.18, con: 1.12, lift: [0, 0.004, 0.03], expo: 1.0, vig: 0.32, bloom: 0.7, ink: 0x02030a },
+    fig: 0xc9d4ea, env: 0.3, regen: 1, nacht: 1,
+  },
+  morning: {
+    top: 0x3f7cc8, mid: 0x9cc4e6, hor: 0xffd9a0,
+    verlauf: [[-4, 0xecc9a0], [0, 0xffdca6], [2.4, 0xffe3bd], [5.2, 0xe9dcd2], [9, 0xaccbe8], [14, 0x74aeea], [21, 0x4a8fdc], [36, 0x2f70c0], [90, 0x2456a0]],
+    wolken: [0xfff0d8, 0xe6b8a8, 0.95], decke: null,
+    sun: 0xffc27c, sunI: 3.2, sky: 0x9ab4ee, gnd: 0x8f7a70, hemi: 1.05,
+    fog: 0xfbdcb4, fogD: [16, 300], cloud: ['#fff0d8', '#e6b8a8'], sunPos: [15, 8, 13],
+    look: { sat: 1.16, con: 1.07, lift: [0.01, 0.003, 0.024], expo: 1.0, vig: 0.24, bloom: 0.55, ink: 0x120a14 },
+    fig: 0xfff2e2, env: 0.4,
   },
 };
+export const STIMMUNG = { tag: 'day', mittag: 'day', nachmittag: 'afternoon', sonnenuntergang: 'dusk', nacht: 'night', regen: 'rain', regenmorgen: 'rain', regennacht: 'rainnight', morgen: 'morning', nebelabend: 'mist' };
+export const stimmung = (n) => MOODS[n] || MOODS[STIMMUNG[n]] || MOODS.day;
 
-function cloudTex(seed, cols) {
-  return canvasTex(768, 256, (c) => {
-    const R = rng(seed);
-    const lens = seed % 3 === 0,
-      base = 176;
-    const n = lens ? 6 : 8,
-      peak = 0.3 + R() * 0.4;
-    const top = [];
-    for (let i = 0; i <= n; i++) {
-      const t = i / n,
-        e = Math.pow(Math.sin(Math.PI * t), 0.75);
-      const h = lens ? 70 * Math.exp(-(((t - peak) / 0.24) ** 2)) + 14 * e : (40 + 74 * Math.exp(-(((t - peak) / 0.2) ** 2)) + 26 * R()) * e;
-      top.push([24 + t * 720, base - h]);
-    }
-    const bot = [];
-    for (let i = n; i >= 0; i--) {
-      const t = i / n;
-      bot.push([24 + t * 720, base + (lens ? 34 : 15) * Math.pow(Math.sin(Math.PI * t), 0.7) * (0.5 + R() * 0.7)]);
-    }
-    const path = (dx, dy) => {
-      c.beginPath();
-      c.moveTo(top[0][0] + dx, top[0][1] + dy);
-      for (let i = 1; i <= n; i++) {
-        const a = top[i - 1],
-          b = top[i],
-          m = (a[0] + b[0]) / 2,
-          up = lens ? 5 : 13;
-        c.bezierCurveTo(
-          lerp(a[0], b[0], 0.12) + dx,
-          Math.min(a[1], b[1]) - up + dy + 6,
-          lerp(a[0], b[0], 0.8) + dx,
-          Math.min(a[1], b[1]) - up + dy,
-          b[0] + dx,
-          b[1] + dy,
-        );
-      }
-      for (let i = 1; i <= n; i++) {
-        const a = bot[i - 1],
-          b = bot[i];
-        c.quadraticCurveTo((a[0] + b[0]) / 2 + dx, Math.max(a[1], b[1]) + 5 + dy, b[0] + dx, b[1] + dy);
-      }
-      c.closePath();
-    };
-    path(0, 0);
-    c.fillStyle = cols[1];
-    c.fill();
-    c.save();
-    path(0, 0);
-    c.clip();
-    path(-12, lens ? -34 : -40);
-    c.fillStyle = cols[0];
-    c.fill();
-    path(26, -58);
-    c.globalAlpha = 0.55;
-    c.fill();
-    c.restore();
+// Farbe, die nach der Farbkorrektur des Looks genau als hex im Bild steht (linear, fuer unbeleuchtete Flaechen)
+export function bildfarbe(hex, look = {}) {
+  const { sat = 1.16, con = 1.08, lift = [0, 0, 0.02], expo = 1 } = look, d = [(hex >> 16) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255], w = [0.3, 0.59, 0.11];
+  const lu = (v) => v[0] * w[0] + v[1] * w[1] + v[2] * w[2], ll = lu(lift), L = (lu(d) + 0.5 * con - 0.5 - ll) / (con - ll);
+  const lin = d.map((v, i) => {
+    let c = (v - lift[i] * (1 - L) - 0.5) / con + 0.5;
+    c = clamp(L + (c - L) / sat, 0, 0.9995);
+    let a = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    if (a > 0.75) a = 0.75 - Math.log(Math.max(1e-3, (1 - a) / 0.25)) / 1.6;
+    return a / expo;
   });
+  const f = new THREE.Color();
+  return f.setRGB(...lin, THREE.LinearSRGBColorSpace);
 }
 
-export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0 } = {}) {
-  const M = MOODS[moodName];
+// Wolkenformen: R = Lichtseite, A = Form (Farbe kommt aus der Stimmung)
+let WOLKEN;
+function wolkenAtlas() {
+  return (WOLKEN ??= canvasTex(1536, 1024, (c) => {
+    c.clearRect(0, 0, 1536, 1024);
+    for (let k = 0; k < 12; k++) {
+      const R = rng(k * 131 + 7), linse = k >= 7, X = (k % 3) * 512, Y = ((k / 3) | 0) * 256, B = 470, x0 = X + 21, base = Y + (linse ? 138 : 196);
+      // wenige breite, weiche Buckel; Ende laeuft in einer waagerechten Spitze aus
+      const m0 = 0.3 + R() * 0.36, g = linse
+        ? [[m0, 0.2, 62 + R() * 22], [m0 < 0.5 ? m0 + 0.36 : m0 - 0.36, 0.13, R() < 0.6 ? 22 + R() * 16 : 0]]
+        : [[m0, 0.19, 92 + R() * 30], [m0 - 0.27, 0.15, 48 + R() * 30], [m0 + 0.27, 0.16, 44 + R() * 34], [m0 + 0.47, 0.14, 30 + R() * 24], [m0 - 0.46, 0.14, 30 + R() * 24], [m0 + 0.13, 0.07, 84 + R() * 20], [m0 - 0.14, 0.08, 66 + R() * 30]];
+      const rand = Array.from({ length: 30 }, () => R() - 0.5), roh = (u) => { const q = clamp(u) * 28, i = q | 0, f = q - i; return lerp(rand[i], rand[i + 1], f * f * (3 - 2 * f)); };
+      const huelle = (u) => Math.pow(clamp(Math.sin(Math.PI * clamp(u))), linse ? 0.8 : 0.45);
+      const oben = (u) => { let h = 0; for (const [m, b, H] of g) { const q = Math.abs((u - m) / b); h = Math.max(h, H * Math.exp(-Math.pow(q, 2.7) * 0.6)); } return (h + 9 + roh(u) * (linse ? 5 : 15)) * huelle(u); };
+      const unten = (u) => ((linse ? 30 : 34) + roh(u * 0.8 + 0.1) * (linse ? 11 : 24)) * huelle(u);
+      const form = () => { c.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120; c.lineTo(x0 + u * B, base - oben(u)); } for (let i = 120; i >= 0; i--) { const u = i / 120; c.lineTo(x0 + u * B, base + unten(u)); } c.closePath(); };
+      form(); c.fillStyle = '#000'; c.fill();
+      if (linse || k % 2) { c.fillRect(x0 - 4, base - 2, 120, 3); c.fillRect(x0 + B - 90, base + 5, 92, 3); }
+      c.save(); form(); c.clip();
+      const grenze = (u, k1, d) => base - oben(clamp(u)) * k1 + d + roh(clamp(u * 0.9 + 0.05)) * 16;
+      c.beginPath(); c.moveTo(x0 - 9, Y);
+      for (let i = 0; i <= 120; i++) { const u = i / 120; c.lineTo(x0 + u * B, grenze(u, linse ? 0.16 : 0.5, linse ? 4 : 2)); }
+      c.lineTo(x0 + B + 9, Y); c.closePath(); c.fillStyle = '#f00'; c.fill(); c.restore();
+      { // unten in den Dunst auslaufen
+        c.save(); c.globalCompositeOperation = 'destination-out'; const h = linse ? 60 : 56, v = c.createLinearGradient(0, base - (linse ? 6 : 34), 0, base + (linse ? 90 : 34)); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, linse ? 'rgba(0,0,0,.45)' : 'rgba(0,0,0,1)'); c.fillStyle = v; c.fillRect(X, base - 34, 512, h + 40); c.restore();
+      }
+    }
+  }));
+}
+
+const HIMMEL_FS = `varying vec3 p; uniform vec3 f[10]; uniform float h[10]; uniform vec4 decke; uniform vec3 dh, dd; uniform float zug;
+float zf(vec2 q){ vec3 a=fract(vec3(q.xyx)*.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
+float ra(vec2 q){ vec2 i=floor(q), u=fract(q); u=u*u*(3.-2.*u); return mix(mix(zf(i),zf(i+vec2(1,0)),u.x),mix(zf(i+vec2(0,1)),zf(i+vec2(1,1)),u.x),u.y); }
+float fb(vec2 q){ float s=0., a=.55; for(int i=0;i<4;i++){ s+=a*ra(q); q=mat2(1.55,.9,-.9,1.55)*q+5.3; a*=.45; } return s; }
+void main(){ vec3 n=normalize(p); float e=degrees(asin(clamp(n.y,-1.,1.))); vec3 k=f[0];
+  for(int i=0;i<9;i++) k=mix(k,f[i+1],smoothstep(h[i],h[i+1],e));
+  if(decke.x>0.){ vec2 q=n.xz/(max(n.y,0.)+.13); q=q*decke.y+vec2(zug,0.); float w=fb(q+vec2(0.,fb(q*.6)*1.6)); float r=fb(q*2.3+3.);
+    float m=smoothstep(1.02-decke.x*.8,1.3-decke.x*.8,w+.12*r)*smoothstep(1.2,7.5,e); float tief=smoothstep(.72,.34,w)*smoothstep(3.,8.,e);
+    k=mix(k,dd,tief*decke.w); k=mix(k,mix(dh*.78,dh,smoothstep(.35,.7,r)),m*decke.z); }
+  gl_FragColor=vec4(k,1.); }`;
+
+export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0, sonne = null, schatten = 26, karte = 3072 } = {}) {
+  const M = stimmung(moodName);
   const g = new THREE.Group();
+  const stufen = (Q) => { const v = Q.verlauf.map(([h, f]) => [h, bildfarbe(f, Q.look)]); while (v.length < 10) v.push([v[v.length - 1][0] + 1, v[v.length - 1][1].clone()]); return v; };
+  const v0 = stufen(M), dk = (Q) => Q.decke || [0, 0x888888, 0x444444, 1];
+  const u = {
+    f: { value: v0.map((x) => x[1]) }, h: { value: v0.map((x) => x[0]) }, zug: { value: 0 },
+    decke: { value: new THREE.Vector4(dk(M)[0], dk(M)[3], 0.92, 0.75) }, dh: { value: bildfarbe(dk(M)[1], M.look) }, dd: { value: bildfarbe(dk(M)[2], M.look) },
+  };
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(900, 32, 24),
     new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      depthWrite: false,
-      fog: false,
-      uniforms: {
-        a: { value: new THREE.Color(M.top) },
-        b: { value: new THREE.Color(M.mid) },
-        c: { value: new THREE.Color(M.hor) },
-        g: { value: new THREE.Color(M.gnd) },
-      },
-      vertexShader: 'varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader:
-        'varying vec3 p; uniform vec3 a,b,c,g; void main(){ float h=normalize(p).y; vec3 k=mix(c,b,smoothstep(-.01,.2,h)); k=mix(k,a,smoothstep(.15,.62,h)); k=mix(g,k,smoothstep(-.12,-.01,h)); gl_FragColor=vec4(k,1.); }',
+      side: THREE.BackSide, depthWrite: false, fog: false, uniforms: u,
+      vertexShader: 'varying vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: HIMMEL_FS,
     }),
   );
   dome.userData.kind = 'noink';
   dome.renderOrder = -10;
+  dome.frustumCulled = false;
   g.add(dome);
   // Umgebungslicht aus dem Himmel
   const es = new THREE.Scene();
@@ -148,48 +170,68 @@ export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0 
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(es, 0, 0.1, 2000).texture;
   scene.environmentIntensity = M.env;
-  const R = rng(seed);
-  const T = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => cloudTex(i < 6 ? [31, 32, 34, 35, 37, 38][i] : [33, 36, 39][i - 6], M.cloud));
-  for (let i = 0; i < clouds; i++) {
-    const row = i % 6;
-    const lens = row === 0;
-    const a = yaw + (i / clouds + R() * 0.03) * Math.PI * 2,
-      el = lens ? 0.205 + (i % 4) * 0.014 : row < 3 ? 0.118 + R() * 0.03 : 0.07 + R() * 0.045;
-    const s = lens ? 60 + ((i * 7) % 5) * 28 : 110 + R() * 100;
-    const m = new THREE.Mesh(
-      new THREE.PlaneGeometry(s, s / 3),
-      new THREE.MeshBasicMaterial({
-        map: T[lens ? 6 + (((i / 6) | 0) % 3) : i % 6],
-        transparent: true,
-        depthWrite: false,
-        fog: false,
-        opacity: lens ? 0.88 : row < 3 ? 0.84 : 0.58,
-      }),
-    );
-    m.position.set(Math.cos(a) * Math.cos(el) * 820, Math.sin(el) * 820, Math.sin(a) * Math.cos(el) * 820);
-    m.lookAt(0, 0, 0);
-    m.renderOrder = lens ? -7 : row < 3 ? -8 : -7.5;
-    m.userData.kind = 'noink';
-    g.add(m);
-  }
+  // Wolken: ein einziges instanziertes Netz
+  const R = rng(seed), wg = new THREE.PlaneGeometry(1, 1), wm = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
+    uniforms: { t: { value: wolkenAtlas() }, hell: { value: bildfarbe(M.wolken[0], M.look) }, dunkel: { value: bildfarbe(M.wolken[1], M.look) }, k: { value: M.wolken[2] }, dunst: { value: v0[2][1].clone() } },
+    vertexShader: 'attribute vec3 zelle; varying vec2 v; varying float o; varying float y; void main(){ v=(uv+zelle.xy)/vec2(3.,4.); o=zelle.z; vec4 w=instanceMatrix*vec4(position,1.); y=normalize(w.xyz).y; gl_Position=projectionMatrix*modelViewMatrix*w; }',
+    fragmentShader: 'varying vec2 v; varying float o,y; uniform sampler2D t; uniform vec3 hell,dunkel,dunst; uniform float k; void main(){ vec4 a=texture2D(t,v); float l=a.a>.01?a.r/max(a.a,.01):0.; vec3 c=mix(dunkel,hell,clamp(l,0.,1.)); c=mix(c,dunst,.62*(1.-smoothstep(.015,.10,y))); gl_FragColor=vec4(c,a.a*o*k); }',
+  });
+  const WI = new THREE.InstancedMesh(wg, wm, clouds), Z = new Float32Array(clouds * 3), O = new THREE.Object3D();
+  const plan = Array.from({ length: clouds }, (_, i) => { const art = i % 4 === 0 ? 0 : i % 4 === 1 ? 1 : 2; return { art, i, a: yaw + (i / clouds + R() * 0.02) * Math.PI * 2, r: [R(), R(), R()] }; }).sort((a, b) => b.art - a.art);
+  plan.forEach((q, j) => {
+    const gr = M.haufen || 1, linse = q.art === 0, el = linse ? 0.15 + q.r[0] * 0.11 : q.art === 1 ? 0.07 * gr + q.r[0] * (gr > 1 ? 0.12 : 0.03) : 0.026 + q.r[0] * 0.034, s = linse ? (62 + q.r[1] * q.r[1] * 130) * gr : q.art === 1 ? 210 + q.r[1] * 110 : 150 + q.r[1] * 130, f = linse ? 7 + (((q.i / 4) | 0) % 5) : (q.i * 5) % 7;
+    O.position.set(Math.cos(q.a) * Math.cos(el) * 820, Math.sin(el) * 820, Math.sin(q.a) * Math.cos(el) * 820);
+    O.lookAt(0, 0, 0); O.scale.set(s * (q.r[2] > 0.5 ? 1 : -1), s * (linse ? 0.5 : 0.42), 1); O.updateMatrix(); WI.setMatrixAt(j, O.matrix);
+    Z.set([f % 3, 3 - ((f / 3) | 0), linse ? 0.93 : q.art === 1 ? 0.95 : 0.72], j * 3);
+  });
+  wg.setAttribute('zelle', new THREE.InstancedBufferAttribute(Z, 3));
+  WI.frustumCulled = false; WI.renderOrder = -8; WI.userData.kind = 'noink'; WI.visible = M.wolken[2] > 0.01;
+  g.add(WI);
   scene.add(g);
   scene.fog = new THREE.Fog(M.fog, ...M.fogD);
+  scene.fog.color.copy(bildfarbe(M.fog, M.look));
   const sun = new THREE.DirectionalLight(M.sun, M.sunI);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(3072, 3072);
+  sun.shadow.mapSize.set(karte, karte);
   sun.shadow.normalBias = 0.035;
   sun.shadow.bias = -0.0004;
   sun.shadow.radius = 1.6;
-  Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 120 });
+  Object.assign(sun.shadow.camera, { left: -schatten, right: schatten, top: schatten, bottom: -schatten, near: 1, far: 160 });
   scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight(M.sky, M.gnd, M.hemi);
   scene.add(hemi);
+  const sp = [...(sonne || M.sunPos)];
   const focus = (x, y, z) => {
+    // auf das Schattenraster einrasten, sonst flimmern die Kanten bei fahrender Kamera
+    const q = (2 * schatten) / karte * 4; x = Math.round(x / q) * q; z = Math.round(z / q) * q;
+    const n = 48 / Math.hypot(...sp);
     sun.target.position.set(x, y, z);
-    sun.position.set(x + M.sunPos[0] * 2, y + M.sunPos[1] * 2, z + M.sunPos[2] * 2);
+    sun.position.set(x + sp[0] * n, y + sp[1] * n, z + sp[2] * n);
+    sun.target.updateMatrixWorld();
   };
   focus(0, 0, 0);
-  return { M, g, sun, hemi, focus, dome };
+  const K = { M, g, sun, hemi, focus, dome, sonne: sp, wolken: WI, look: { ...M.look } };
+  // Uebergang zu einer anderen Stimmung (u 0..1), z. B. Regen -> Morgen. Sonnenstand bleibt.
+  let ziel = null;
+  K.mische = (name, x) => {
+    x = clamp(x);
+    const B = stimmung(name);
+    if (ziel?.n !== name) ziel = { n: name, v: stufen(B), sun: new THREE.Color(B.sun), sky: new THREE.Color(B.sky), gnd: new THREE.Color(B.gnd), fog: bildfarbe(B.fog, B.look), dh: bildfarbe(dk(B)[1], B.look), dd: bildfarbe(dk(B)[2], B.look), wh: bildfarbe(B.wolken[0], B.look), wd: bildfarbe(B.wolken[1], B.look) };
+    const A = (K.start ??= { v: stufen(M), sun: new THREE.Color(M.sun), sky: new THREE.Color(M.sky), gnd: new THREE.Color(M.gnd), fog: bildfarbe(M.fog, M.look), dh: bildfarbe(dk(M)[1], M.look), dd: bildfarbe(dk(M)[2], M.look), wh: bildfarbe(M.wolken[0], M.look), wd: bildfarbe(M.wolken[1], M.look) });
+    for (let i = 0; i < 10; i++) { u.f.value[i].lerpColors(A.v[i][1], ziel.v[i][1], x); u.h.value[i] = lerp(A.v[i][0], ziel.v[i][0], x); }
+    u.decke.value.set(lerp(dk(M)[0], dk(B)[0], x), lerp(dk(M)[3], dk(B)[3], x), 0.92, 0.75);
+    u.dh.value.lerpColors(A.dh, ziel.dh, x); u.dd.value.lerpColors(A.dd, ziel.dd, x);
+    wm.uniforms.hell.value.lerpColors(A.wh, ziel.wh, x); wm.uniforms.dunkel.value.lerpColors(A.wd, ziel.wd, x); wm.uniforms.k.value = lerp(M.wolken[2], B.wolken[2], x); wm.uniforms.dunst.value.copy(u.f.value[2]); WI.visible = wm.uniforms.k.value > 0.01;
+    sun.color.lerpColors(A.sun, ziel.sun, x); sun.intensity = lerp(M.sunI, B.sunI, x);
+    hemi.color.lerpColors(A.sky, ziel.sky, x); hemi.groundColor.lerpColors(A.gnd, ziel.gnd, x); hemi.intensity = lerp(M.hemi, B.hemi, x);
+    scene.fog.color.lerpColors(A.fog, ziel.fog, x); scene.fog.near = lerp(M.fogD[0], B.fogD[0], x); scene.fog.far = lerp(M.fogD[1], B.fogD[1], x);
+    scene.environmentIntensity = lerp(M.env, B.env, x);
+    for (const k in M.look) if (typeof M.look[k] === 'number' && k !== 'ink') K.look[k] = lerp(M.look[k], B.look[k] ?? M.look[k], x);
+    K.look.lift = M.look.lift.map((a, i) => lerp(a, B.look.lift[i], x));
+  };
+  K.zieh = (t) => { u.zug.value = t * 0.012; };
+  return K;
 }
 
 // ---------- Texturen ----------
