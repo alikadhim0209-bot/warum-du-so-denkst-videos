@@ -61,7 +61,7 @@ const B = {
       ebene(k, { ...RAND, glanz: .5 }, () => k.draw(c => tau(c, [[g.x + 4, g.y + 10], [1745, 790], [1650, 940], [1400, 1005], [1100, 1010], [780, 1000]], 205, HANF, .42), true)); // baumdick, liegt schwer vor ihm und laeuft aus dem Bild
       ebene(k, { ...RAND, glanz: .5 }, () => k.draw(c => { c.translate(g.x - 4, g.y + 4); c.rotate(.14); tau(c, [[-106, 14], [106, -14]], 96, HANF, .5); }, true)); } }],
     text: x => { x.beginPath(); x.moveTo(1035, -10); x.lineTo(885, 1090); x.lineWidth = 18; x.strokeStyle = '#fff'; x.stroke();
-      schrift(x, [['1 TAG', '#ffe11f']], 440, 120, 200, { rot: -2 }); schrift(x, [['30 JAHRE', '#fff']], 1470, 115, 190, { rot: -2, rand: '#d8141f', aussen: '#fff' }); } },
+      schrift(x, [['TAG 1', '#ffe11f']], 440, 120, 200, { rot: -2 }); schrift(x, [['JAHR 27', '#fff']], 1470, 115, 190, { rot: -2, rand: '#d8141f', aussen: '#fff' }); } },
 };
 (async () => {
   const a = process.argv.slice(2), io = a.indexOf('--out'), out = io >= 0 ? a.splice(io, 2)[1] : __dirname;

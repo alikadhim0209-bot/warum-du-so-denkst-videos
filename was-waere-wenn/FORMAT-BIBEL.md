@@ -304,6 +304,7 @@ Gegner sind am besten Missverständnisse statt Bösewichte. Das erlaubt ein warm
 - **Eine Zahl** in kräftigem Gelb auf dunkler Fläche, ein gelber Pfeil auf das Geheimnis.
 - Der Held ahnt nichts, der Zuschauer schon. Das Thumbnail zeigt also den Wissensvorsprung.
 - Stärker glänzend, plastischer und satter als die Bilder im Video.
+- **Vorher/Nachher mit Zahl** [Vorgabe des Kanalbetreibers]: Im Titel steht die volle Zahl (Tag 30), im Bild eine kurz davor (Tag 27). Das Ende bleibt offen, das macht neugierig. Nie dieselbe Zahl in Titel und Bild. Auch das Motiv zeigt nur Anfang und **kurz vor dem Ende**, nie das Ergebnis: bei Müdigkeit fast eingeschlafen statt schlafend, bei Erfolg kurz vor dem Ziel statt mit Pokal. Ausnahme: wenn die genaue Zahl selbst die Regel der Folge ist (Folge 9: genau eine Stunde).
 
 ### 5.7 Unser eigener Look [Vorgabe]
 

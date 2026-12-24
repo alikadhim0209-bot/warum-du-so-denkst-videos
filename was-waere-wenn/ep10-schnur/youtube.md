@@ -6,7 +6,7 @@
 **Favorit:** Was wäre, wenn jedes VERSPRECHEN an einer SCHNUR hängt?
 
 Alternativen:
-- Was wäre, wenn du an jedem FESTHÄNGST, dem du etwas VERSPRICHST?
+- 30 JAHRE ein VERSPRECHEN nicht gehalten… und es hängt an ihm (gehört zu Thumbnail 3)
 - Drei Leuten was VERSPROCHEN… und um acht ZIEHEN alle drei
 - An deinem Arm hängt ein DAMPFER… und du merkst es NICHT
 
@@ -67,7 +67,7 @@ was wäre wenn,was wäre wenn du,versprechen,versprochen,versprechen halten,vers
 ## Thumbnails
 1. `thumbnail_1.jpg` – VERSPROCHEN! Links zieht Herr Brandt, rechts zieht Oskar mit Lolli, zwei weitere Schnüre laufen aus dem Bild (Favorit, die Regel ist sofort klar)
 2. `thumbnail_2.jpg` – HÄNGT DA WAS? Du lächelst, und an deinem Arm hängt ein Dampfer
-3. `thumbnail_3.jpg` – 1 TAG / 30 JAHRE: dünne Schnur bei dir, baumdickes Tau beim Bürgermeister
+3. `thumbnail_3.jpg` – TAG 1 / JAHR 27: dünne Schnur bei dir, baumdickes Tau beim Bürgermeister. Absichtlich 27 im Bild und 30 im Titel: Das Ende bleibt offen
 
 Neu bauen: `V2=1 node ep10-schnur/thumbs.js` (braucht die Fahrten `e10_markt_t_mitte`, `e10_markt_t_nahr`, `e10_see_h_ufer` und `e10_strasse_t_lang` in `build/fahrten`)
 
