@@ -49,8 +49,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
         line(c, [[X(W * .55 + 30 * a), y + 168], [X(W * .4), y + 214], [X(W * .1), y + 226]], 7, 'rgba(120,40,40,.35)'); line(c, [[X(W * .74 + 140 * a), y + 338], [X(W * .3 + 60 * a), y + 350], [X(-W * .2), y + 298], [X(-W * .56), y + 258]], 13, '#ffe08a'); } : undefined });
   }
 
-  // 1 Totale: alle sitzen, keiner sagt was
-  S(1, 'e2d_see_leer', { fahrt: 'e2d_see_da1' }, k => { k.trans('fade', .25); k.mood('keine'); k.weg([0, .75, 'lin']); See.angler(k, still); irmi(k); mama(k); k.sfx('chirp', .5, .22); });
+  // 1 Totale vom Wasser: alle 64 in zwei Reihen, keiner sagt was
+  S(1, 'e2d_see_leer', { fahrt: 'e2d_see_da1' }, k => { k.trans('fade', .25); k.mood('keine'); k.weg([0, .9, 'lin']); See.angler(k, still); mama(k); du(k, { arms: 'down' }); quast(k); irmi(k); k.sfx('chirp', .5, .22); });
   // 2 Die Reihe von der Seite; nur einer schaut kurz zum Nachbarn, der schaut nicht zurueck
   S([1, 'Angler'], 'e2d_see_leer', { fahrt: 'e2d_see_da2' }, k => { k.weg([0, 1, 'lin']); irmi(k); See.angler(k, i => i === 25 ? { emo: 'deadpan', look: [[0, 0, 0], [.7, 0, 0], [.85, .9, 0], [1.5, .9, 0], [1.65, 0, 0]] } : still(i)); k.sfx('drip', 1.0, .25); });
   // 3 Quast haelt den Eimer hin
@@ -61,16 +61,16 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   // 4 In den Eimer: DUs Handy faellt hinein. Man hoert nichts
   S([2, 'Handys'], 'e2d_see_leer', { fahrt: 'e2d_see_da14', off: -.2 }, k => {
     const f = .45; k.weg(0); k.cam([[0, 960, 540, 1.02], [k.d, 960, 540, 1.08]]); const X = 960, Y = 390, m = 1000, z = m / 400, wk = Math.sin(k.t * 2.2) * 1.2, faust = (c, farbe, haut) => { tube(c, [0, 0], [0, -120], [0, -420], 92, farbe); shape(c, rr(-50, -54, 100, 26, 9), shade(farbe, -.12), { lw: 7, sh: false }); shape(c, rr(-44, -34, 88, 74, 30), haut, { shW: 14 }); for (const x of [-20, 2, 24]) line(c, [[x, 4], [x, 34]], 6); };
-    const g = k.kf([[0, 8], [f, 8], [f + .3, 96, 'in']]), los = k.kf([[f, 0], [f + .5, -150, 'io']]);
-    if (k.t < f + .3) k.prop('e2d_da_handy', { at: [X + 44 * z, Y + (g + 0) * z - 60, m], rot: [[f, 6], [f + .3, 17]] });
-    k.prop('e2d_da_eimer', { at: [X, Y, m], rot: wk, neu: k.t >= f + .3 }); k.draw(c => { c.save(); c.translate(X, Y); c.scale(z, z); c.save(); c.rotate(.5 * -1); faust(c, '#8fa866', '#ecbd9c'); c.restore(); c.translate(66, -84 + los); c.rotate(.62); faust(c, '#1f9d8f', '#e9b48a'); c.restore(); });
+    const g = k.kf([[0, 2], [f, 2], [f + .3, 96, 'in']]), los = k.kf([[f, 0], [f + .5, -150, 'io']]);
+    if (k.t < f + .3) k.prop('e2d_da_handy', { at: [X + k.kf([[0, 84], [f, 84], [f + .3, 44, 'in']]) * z, Y + g * z - 60, m], rot: [[f, 20], [f + .3, 17]] });
+    k.prop('e2d_da_eimer', { at: [X, Y, m], rot: wk, neu: k.t >= f + .3 }); k.draw(c => { c.save(); c.translate(X, Y); c.scale(z, z); c.save(); c.rotate(.5 * -1); faust(c, '#8fa866', '#ecbd9c'); c.restore(); c.translate(104, -88 + los); c.rotate(.62); faust(c, '#1f9d8f', '#e9b48a'); c.restore(); });
   });
   // 5 Ueber DUs Schulter: kein Mucks
   S([2, 'Und'], 'e2d_see_leer', { fahrt: 'e2d_see_da4' }, k => {
     k.weg([0, 1, 'lin']); See.angler(k, still); quast(k, { tilt: [[0, 0], [.5, 4], [1.1, 2]], arms: [[0, HALT], [.3, { L: HALT.L, R: [.42, -.12, 'pointup', 0, 'front', undefined, .3] }]] }, 2); du(k, { weich: 3.5 });
   });
   // 6 Nah: Versprochen?
-  S([2, 'Versprochen'], 'e2d_see_leer', { fahrt: 'e2d_see_da5' }, k => { k.weg([.6, 1, 'lin']); See.angler(k, still); quast(k, { emo: 'deadpan', arms: 'down', tilt: 5, noblink: true }, 0); });
+  S([2, 'Versprochen'], 'e2d_see_leer', { fahrt: 'e2d_see_da5' }, k => { k.weg([.05, .22, 'lin']); See.angler(k, still); quast(k, { emo: 'deadpan', arms: 'down', tilt: 5, noblink: true }, 0); });
   // 7 DU sagt es. Laut und deutlich. Es kommt nichts
   S(3, 'e2d_see_leer', { fahrt: 'e2d_see_da6' }, k => { k.weg(.4); mama(k); du(k, { arms: 'down', emo: 'smile', tilt: [[0, 0], [.35, 4]], noblink: true }); });
   // 8 Quast wartet
@@ -79,7 +79,8 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   S([4, 'Er', 2], 'e2d_see_leer', { fahrt: 'e2d_see_da5' }, k => {
     const z = k.w('zufrieden') - .1; k.weg([0, .12, 'lin']); See.angler(k, still); const h = clamp((k.t - z) / .3), weg = EASE.io(clamp((k.t - z - .35) / .3));
     const a = quast(k, { emo: [[0, 'deadpan'], [z + .3, 'smug']], pitch: [[0, 0], [.2, 0], [.38, .7], [.6, 0], [z - .1, 0], [z + .05, .8], [z + .5, .8], [z + .7, 0]], look: [[0, 0, 0], [z - .1, 0, 1], [z + .5, 0, 1], [z + .6, 0, 0]], arms: { L: [-.1, .3, 'grip', 0, 'front', undefined, .5], R: [-.05, .3, 'grip', 0, 'front', undefined, .55] }, noblink: true }, 0);
-    k.prop('e2d_da_heft', { at: [a.neck[0] + .16 * a.ppm, a.neck[1] + .26 * a.ppm, a.ppm], rot: 5, haken: h, haut: '#ecbd9c' }); k.prop('e2d_da_stift', { at: [a.neck[0] + (.01 + h * .09 + weg * .13) * a.ppm, a.neck[1] + (.385 - h * .1 + weg * .1) * a.ppm, a.ppm] });
+    k.prop('e2d_da_heft', { at: [a.neck[0] + .16 * a.ppm, a.neck[1] + .26 * a.ppm, a.ppm], rot: 5, haken: h, haut: '#ecbd9c' }); const m = a.ppm, SX = a.neck[0] + (.01 + h * .09 + weg * .13) * m, SY = a.neck[1] + (.385 - h * .1 + weg * .1) * m; k.prop('e2d_da_stift', { at: [SX, SY, m] });
+    k.draw(c => { const q = m / 400; c.save(); c.translate(SX, SY); c.scale(q, q); const sx = (a.neck[0] + .25 * m - SX) / q, sy = (a.neck[1] + .1 * m - SY) / q; tube(c, [sx, sy], [Math.max(sx + 26, 120), 40], [50, -30], 58, '#8fa866'); shape(c, rr(2, -58, 54, 44, 19), '#ecbd9c', { lw: 7, shW: 8 }); for (const y of [-46, -33]) line(c, [[3, y], [24, y]], 5); c.restore(); });
     k.sfx('paper', z, .22); k.sfx('chirp', z + .75, .4);
   });
   // 10 Mama, wie jedes Jahr
@@ -89,10 +90,10 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   // 12 Decke?
   const pelin = (k, o = {}) => k.actor(PELIN, { welt: [3.75, -2.45], zu: O.mama, ruhig: true, emo: 'deadpan', ...o });
   S(6, 'e2d_see_leer', { fahrt: 'e2d_see_da7' }, k => {
-    k.weg(1); k.cam([960, 500, 1.1]); See.angler(k, ohne(33)); mama(k); const a = pelin(k, { lean: [[0, -4], [.4, -9]], arms: { L: [.1, .5, 'palm', 0, 'front', undefined, .6], R: [-.05, .5, 'fist', 0, 'front', undefined, .5] } }); k.prop('e2d_da_decke', { at: [a.handR[0], a.handR[1], a.ppm] });
+    k.weg(1); See.angler(k, ohne(33)); mama(k); const a = pelin(k, { lean: [[0, -4], [.4, -9]], arms: { L: [.1, .3, 'palm', 0, 'front', undefined, .6], R: [-.05, .3, 'fist', 0, 'front', undefined, .55] } }); k.prop('e2d_da_decke', { at: [a.handR[0], a.handR[1], a.ppm] });
   });
   // 13 Zugedeckt. Hand auf
-  S([6, 'Stunde'], 'e2d_see_leer', { fahrt: 'e2d_see_da7' }, k => { k.weg(1); k.cam([960, 500, 1.1]); See.angler(k, ohne(33)); mama(k, { decke: 1 }); pelin(k, { lean: -3, look: [0, .2], noblink: true, arms: { L: [.05, .18, 'open', 0, 'front', undefined, .46], R: [.15, .95, 'relax'] } }); k.sfx('kasse', .55, .3); });
+  S([6, 'Stunde'], 'e2d_see_leer', { fahrt: 'e2d_see_da7' }, k => { k.weg(1); See.angler(k, ohne(33)); mama(k, { decke: 1 }); pelin(k, { lean: -3, look: [0, .2], noblink: true, arms: { L: [.05, .18, 'open', 0, 'front', undefined, .46], R: [.15, .95, 'relax'] } }); k.sfx('kasse', .55, .3); });
   // 14 Ganz vorne Irmi: hebt das Fernglas
   S(7, 'e2d_see_leer', { fahrt: 'e2d_see_da9' }, k => { k.mood('ruhig'); const f = k.w('guckt') - .1; k.weg([0, .7, 'lin']); See.angler(k, still); irmi(k, { arms: [[0, 'lap'], [f, GLAS]] }, k.t > f + .2); });
   // 15 Fernglasblick: der Reiher steht da. Er dreht einmal den Kopf
@@ -101,16 +102,16 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
     k.screen(c => { c.beginPath(); c.rect(-20, -20, 1960, 1120); c.arc(690, 540, 500, 0, 7); c.fillStyle = '#10131f'; c.save(); c.beginPath(); c.moveTo(-20, -20); c.lineTo(1940, -20); c.lineTo(1940, 1100); c.lineTo(-20, 1100); c.closePath(); const q = Math.acos(270 / 500); c.moveTo(960, 540 - Math.sin(q) * 500); c.arc(690, 540, 500, -q, q, true); c.arc(1230, 540, 500, Math.PI - q, Math.PI + q, true); c.closePath(); c.fill('evenodd'); c.restore(); });
   });
   // 16 Sonst guckt sie keinen an: hinter ihr winkt einer
-  S([7, 'Sonst'], 'e2d_see_leer', { fahrt: 'e2d_see_da15' }, k => { k.weg([0, 1, 'lin']); See.angler(k, i => i === 40 ? { arms: [[0, 'lap'], [.35, 'waveN'], [1.5, 'lap']], emo: 'smile', zu: O.irmi } : still(i)); irmi(k, { blick: 119 }); });
+  S([7, 'Sonst'], 'e2d_see_leer', { fahrt: 'e2d_see_da15' }, k => { k.weg([0, 1, 'lin']); See.angler(k, i => i === 43 ? { arms: [[0, 'lap'], [.35, { L: [.6, -.72, 'open', .16], R: [.16, .95, 'relax'] }], [1.5, 'lap']], emo: 'smile', zu: O.irmi } : still(i)); irmi(k, { blick: 119 }); });
   // 17 Ueber DUs Schulter: der lange Steg, Irmis Ruecken
   S(8, 'e2d_see_leer', { fahrt: 'e2d_see_da11' }, k => { k.weg([0, .9, 'lin']); See.angler(k, still); irmi(k); du(k, { zu: O.irmi, weich: 3 }); });
   // 18 DU, die Karte in der Hand
   S([8, 'Aber'], 'e2d_see_leer', { fahrt: 'e2d_see_da6' }, k => {
-    k.weg(1); mama(k); const a = du(k, { zu: undefined, blick: 84, emo: 'neutral', look: [[0, 0, 0], [.35, 0, .8], [.75, 0, .8], [.95, .5, -.1]], arms: { L: [-.1, .3, 'grip', 0, 'front', undefined, .5], R: [-.1, .3, 'grip', 0, 'front', undefined, .5] } });
-    k.prop('e2d_da_karte', { at: [(a.handL[0] + a.handR[0]) / 2, (a.handL[1] + a.handR[1]) / 2 - .03 * a.ppm, a.ppm], rot: -2, haut: '#e9b48a' });
+    k.weg([.6, 1, 'lin']); mama(k); const a = du(k, { zu: undefined, blick: 84, emo: 'neutral', look: [[0, 0, 0], [.35, 0, .8], [.75, 0, .8], [.95, .5, -.1]], arms: { L: [-.1, .3, 'grip', 0, 'front', undefined, .5], R: [-.1, .3, 'grip', 0, 'front', undefined, .5] } });
+    k.prop('e2d_da_karte', { at: [(a.handL[0] + a.handR[0]) / 2, (a.handL[1] + a.handR[1]) / 2 + .02 * a.ppm, a.ppm], rot: -2, haut: '#e9b48a' });
   });
-  // 19 Blick ueber den See
-  S([8, 'abholen'], 'e2d_see_leer', { fahrt: 'e2d_see_da12' }, k => { k.weg([[0, 0], [k.d, 1, 'io']]); See.wellen(k, 6, 45, { r0: .3, r1: 3 }); k.sfx('wind', .1, .15); });
+  // 19 DUs Blick: ueber den See, heran an die Schwaene am anderen Ufer
+  S([8, 'abholen'], 'e2d_see_leer', { fahrt: 'e2d_see_da12', off: .22 }, k => { k.weg([[0, 0], [.55, 1, 'io']]); See.wellen(k, 9, 110, { r0: .6, r1: 5 }); k.sfx('wind', .1, .15); });
   // 20 Nummer sieben, muede, zwischen den schoeneren
   S(9, 'e2d_see_verleih', { fahrt: 'e2d_see_da13', lead: .3 }, k => { k.weg([0, 1, 'lin']); k.cam([[0, 960, 540, 1.02], [k.d * .5, 960, 546, 1.03], [k.d, 960, 540, 1.04]]); See.wellen(k, 6, 141, { r0: 2.4, r1: 4.2 }); k.sfx('drip', .7, .3); });
 };
