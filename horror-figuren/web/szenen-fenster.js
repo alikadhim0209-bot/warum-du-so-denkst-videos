@@ -1,7 +1,7 @@
 // Einstellungen zu "Er zaehlt die Fenster"
 import { EMO } from '/mimik.js'; { const L = {}; for (const q in EMO.falsch.m) L[q] = EMO.falsch.m[q] * (/laech|breit/.test(q) ? .75 : /oberl/.test(q) ? .6 : 1); EMO.laechelt ||= { ...EMO.falsch, m: { ...L, auf: 1.5 }, voll: undefined }; }   // ruhig, freundlich und falsch: Augen bleiben weit offen
 EMO.schlaf ||= { name: 'Schlaf', m: { lid: 1.3, kneif: .25, press: .05 }, p: [0, 0, 0], b: [0, 0] };
-import * as THREE from 'three'; import { v, ns, cl, zug, umStab } from '/bewegung.js'; import { KAM } from '/sicht-fenster.js'; import { haarspray, schocker, messer, funken } from '/requisiten-fenster.js';
+import * as THREE from 'three'; import { v, ns, cl, zug, umStab } from '/bewegung.js'; import { KAM } from '/sicht-fenster.js'; import { haarspray, schocker, messer, funken, rettungswagen } from '/requisiten-fenster.js';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, H_ = [[0, 'haengen']];
 // Schritte fuer den Ton: [Zeit, Boden, Seite, Naehe]
 import { BR as BR_, HO as HO_, SB as SB_, SH as SH_ } from '/handy-fenster.js';
@@ -39,7 +39,7 @@ export async function bauen(HILFE) { const { TR, TIPP, ort, dunkel, S, D, B, w0,
   // E5: drueben geht das Licht aus, dann der Weg ueber den Hof
   S(D('E5', -.1), 'hof12', (t, u, q, w) => { const a = w0('E5', 5, .05); licht(w, t < a ? 1 : 0); mann(t, { blick: [[0, zuUns]], emo: [[0, 'laechelt', .8]] }); }, (t, u) => tele([-2.42, 1.4, 30], [-2.42, 1.45, 30], u, 7, 6));
   S(w0('E5', 6, -.15), 'hof12', (t, u, q, w) => { licht(w, 0); w.treppeB?.(mix(12, 7, u)); }, (t, u) => cam([-5.4, 1.9, .9], V([-6.8, -6, 26], [-10, -33, 7], weich(u)), 58));
-  wohnung(); treppen(); beimNachbarn(); aufzug(); klinik(); vorDemHaus();
+  wohnung(); treppen(); beimNachbarn(); aufzug(); await klinik(); vorDemHaus();
   // ============================================================ Sims
   const A0 = (w) => w.fenster(1, 1), gehS = (p, t, von, nach, t0, t1, o = {}, L, R) => { const eck = von >= 4, P = (s) => eck ? [.15, .15 - (s - 4)] : [-4 + s, .15]; return spiel(p, t, { weg: { t0, t1, von: P(von), nach: P(nach), start: eck ? 90 : 0, richtung: eck ? 90 : 0, blick: eck ? 90 : 0, schritt: .30, breit: .05, art: 'schleichen' }, zittern: .7, ...o }, L, R); };
   const wand = (s, dx = .52, y = 1.12) => (t, sd, p) => { const sg = sd === 'Left' ? 1 : -1; return { p: p.rd(sg * dx, 0, -.10).add(p.f.obj.position).setY(y), F: p.rd(sg * .55, .55, 0), N: p.rd(0, 0, -1), pol: p.rd(sg, -.8, .3), fi: 'gespreizt', fest: true }; };
@@ -208,7 +208,7 @@ export async function bauen(HILFE) { const { TR, TIPP, ort, dunkel, S, D, B, w0,
     S(D('BLAU', -.06), 'strasse', (t, u, q, w) => { auto(t); boden(t); spiel(po, t, { ort: [-14.5, 5.1, 120], blick: [[0, v(-13.2, .2, 4.2)]], emo: [[0, 'ruhig', .5]] }, H_, H_); spiel(mm, t, { ort: [-11.6, 8.2, -160], blick: [[0, v(-13.2, .4, 4.2)]], emo: [[0, 'traurig', .7]] }, [[0, 'umarmen']], [[0, 'umarmen']]); }, (t, u) => cam(V([-8.4, 5.0, 14.6], [-8.0, 7.6, 15.8], weich(u)), [-12.4, .4, 6.8], 54, .8), BLAU_);
   }
   // ============================================================ Krankenhaus, 5:12 Uhr
-  function klinik() {
+  async function klinik() {
     const kl = (w) => { w.decke(1); w.puls(58); w.lese(1); w.raumlicht(0); w.flurlicht(1); w.tuer(0); w.lichtB.setze(1, 0); };
     const schlaf = (t) => { spiel(ma, t, { ort: [0, 0, 0], emo: [[0, 'ruhig']] }, H_, H_); O.klinik.hinlegen(ma.f); };
     const K_ = (n, weg, wack = .6, o = {}) => (t, u, q, X, w) => { const c = w.kameras[n], d = Math.hypot(...c.p.map((x, i) => x - c.z[i])); return cam(V(c.p, c.z, weg * u / d), c.z, c.fov * (o.f || 1), wack); };
@@ -218,7 +218,10 @@ export async function bauen(HILFE) { const { TR, TIPP, ort, dunkel, S, D, B, w0,
     S(w0('E19', 9, -.1), 'klinik', (t, u, q, w) => { kl(w); schlaf(t); }, K_('bett', .25, .5));
     const wache = (t, o = {}) => spiel(po, t, { ort: [1.22, -5.75, 65], emo: [[0, 'konzentriert', .5], [w0('P2', 10), 'schreck', .8, .2]], blick: [[0, v(3.0, 1.5, -5.2)], [w0('P2', 10, .1), v(.6, 1.5, -2.5), .35]], ...o }, H_, [[0, 'brust']]);
     S(D('P2', -.35), 'klinik', (t, u, q, w) => { kl(w); wache(t); }, K_('tuer', .9, .8, { f: .82 }), { fuell: .4, fuellF: '#fff0d8', fuellW: 6 });
-    S(w0('P2', 9, -.1), 'klinik', (t, u, q, w) => { kl(w); wache(t); }, (t, u, q, X, w) => cam(V([.95, 1.56, -3.9], [1.02, 1.56, -4.2], u), [1.22, 1.58, -5.75], 34, .7), { fuell: .3, fuellF: '#fff0d8', fuellW: 5 });
+    // "Er ist leer": der Krankenwagen, Tueren offen, Licht an, die Gurte aufgerissen
+    const RW_ = await rettungswagen(); RW_.position.set(1.2, 0, 17); O.strasse.s.add(RW_); const v0 = O.strasse.vorher; O.strasse.vorher = () => { v0?.(); RW_.visible = false; };
+    S(w0('P2', 6, -.1), 'strasse', (t, u, q, w) => { RW_.visible = true; }, (t, u) => cam(V([1.40, 1.80, 20.9], [1.32, 1.86, 18.0], weich(u)), V([1.2, 1.52, 16.4], [1.28, 1.16, 15.9], weich(u)), 52, 1.2), { ab: 0, fuell: .5 });
+    S(w0('P2', 10, .55), 'klinik', (t, u, q, w) => { kl(w); wache(t); }, (t, u, q, X, w) => cam(V([.95, 1.56, -3.9], [1.02, 1.56, -4.2], u), [1.22, 1.58, -5.75], 34, .7), { fuell: .3, fuellF: '#fff0d8', fuellW: 5 });
     S(D('E20', -.15), 'klinik', (t, u, q, w) => { kl(w); }, (t, u, q) => ichKam(t, { p: V([-.10, 1.52, -3.0], [.22, 1.55, -1.15], weich(u)), z: V([.35, 1.45, 0], [.9, 1.55, 6], u), fov: 54, atem: .5, zittern: .2, gang: { ph: t * 1.6, amp: .8 * (1 - zw(u, .8, 1)) } }));
   }
   // ============================================================ Hausflur mit Aufzug, Eingangshalle
