@@ -131,3 +131,7 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - Wer etwas hebt, zieht oder hält, berührt es sichtbar: Finger auf dem Gegenstand, und beide bewegen sich gemeinsam. Bänder, Gurte und Taschenriemen sind an beiden Enden befestigt, kein Ende schwebt oder ist abgeschnitten.
 - Wer aus dem Bild verschwindet, geht hinaus. Niemand ist von einem Bild zum nächsten weg. Innerhalb einer Einstellung wechselt keine Figur ihr Aussehen oder ihre Detailstufe.
 - Autos, Uniformen und Schilder sehen deutsch aus (Streifenwagen silber/blau mit POLIZEI, kein Sheriffstern).
+
+## Lippen: Zeiten und Monster (Pflicht)
+- Die Messung schreibt nur `p` (je Laut). `a` und `b` der Wörter bleiben unverändert, denn daran hängen Schnitte, Untertitel und Geräusche.
+- `lippenpruefe.py` prüft nur die Steuerwerte. Bei Monstern mit hängendem Kiefer, Wunden am Mund oder Dauerlächeln zusätzlich Standbilder bei m/b/p ansehen. Bleibt ein Spalt, für dieses Gesicht den Kiefer weiter schließen.
