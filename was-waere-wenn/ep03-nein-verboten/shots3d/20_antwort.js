@@ -1,7 +1,7 @@
 // Kapitel 20 - Der Kasten faellt, die Laeden gehen auf, und DU sagt endlich Nein.
 module.exports = (S, L) => {
   const { O, Z, vor } = require('./_sa')(L), { kf } = L, F = 'obernicken_f', D = 'obernicken_d', f = n => ({ fahrt: 'obernicken_' + n });
-  const lotte = (k, o = {}) => Z.lotte(k, { pendel: .02, lotte: { runter: 0, noblink: true, ...o } }), du = (k, o = {}) => Z.du(k, { arms: { L: [.12, -.62, 'grip', 0, 'front'], R: [.25, .4, 'relax', 0, 'front'] }, noblink: true, ...o });
+  const lotte = (k, o = {}) => Z.lotte(k, { pendel: .02, lotte: { runter: 0, noblink: true, ...o } }), du = (k, o = {}) => Z.du(k, { noblink: true, ...o });
   const fall = (t, t0, z0) => z0 - Math.max(0, t - t0) ** 2 * 4.9;
   S(1, D, f('d_luft'), k => { const s = k.w('drückst'); k.mood('spannung'); k.weg([0, .6, 'lin']); const z = fall(k.t, s + .15, 5.3); if (z > 1) k.prop('ob_kasten', { welt: [.0, 7.35, z], s: 1.0, rot: k.t > s ? -(k.t - s) * 50 : 0, schatten: 0 }); lotte(k, { dreh: -40, look: [-.6, .4] }); du(k, { dreh: -60, legs: 'high', lean: k.t < s ? -6 : 8, emo: 'strain', x: O.LX - .95 }); k.sfx('creak', s - .3, .7); k.sfx('whoosh', s + .2, .4); });
   S([1, 'Er'], D, f('d_redn'), k => { const a = .62, z = Math.max(1.05, fall(k.t, .02, 4.2)), p = k.t > a; k.weg(.5); k.shake(a, .4, 16); k.prop('ob_pult', { welt: [-.35, 6.3], s: .8, platt: p ? 1 : 0, breit: .5 }); k.prop('ob_kasten', { welt: [-.35, 6.2, p ? .18 : z], s: 1.05, rot: p ? -9 : -20, schatten: p ? 1 : 0 }); if (p) k.fx('dust', { x: k.p3(-.35, 6.2, 0).x, y: k.p3(-.35, 6.2, 0).y, t0: a }); k.sfx('crash', a, .9); });
@@ -17,10 +17,10 @@ module.exports = (S, L) => {
   S(4, F, f('f_rinne'), k => { k.mood('spannung'); k.weg([.3, 1, 'lin']); k.cam([[0, 960, 540, 1.05], [k.d, 960, 510, 1.2, 'lin']]); k.sfx('squeak', .6, .7); k.sfx('creak', 1.8, .5); for (const x of [.1, .45, .8]) O.seil(k, [x, 7.35, 10.0], [x * .8 + .2, 7.45, 11.2], { b: .04 }); });
   S(5, D, f('d_luft'), k => { const d = k.w('Sie'); k.weg([.4, .8, 'lin']); lotte(k, { dreh: [[0, -10], [d - .1, -10], [d + .5, -52]], look: [-.6, 0], emo: 'neutral' }); du(k, { dreh: [[0, 10], [1.0, 44]], pitch: [[0, -.6], [1.0, 0]], emo: 'worried', look: [[0, 0, -.9], [1.0, .6, 0]] }); k.sfx('creak', .3, .5); });
   // 6 Bist du jetzt auch nur da, weil du musst?
-  S(6, D, f('d_nah'), k => { k.mood('keine'); k.weg(.5); k.cam([[0, 1000, 520, 1.1], [k.d, 1010, 512, 1.2, 'lin']]); lotte(k, { dreh: -26, emo: 'sad', look: [-.6, -.1] }); du(k, { dreh: 70, look: [.6, .1] }); });
+  S(6, D, f('d_nah'), k => { k.mood('keine'); k.weg(.5); k.cam([[0, 1000, 520, 1.1], [k.d, 1010, 512, 1.2, 'lin']]); lotte(k, { dreh: -26, emo: 'sad', look: [-.6, -.1] }); du(k, { dreh: 48, look: [.6, .1] }); });
   S(7, D, f('d_nahl'), k => { const j = k.w('Zunge'); k.weg(.5); lotte(k, { dreh: -80 }); du(k, { dreh: 24, emo: 'awkward', look: [[0, .6, .1], [2.2, .1, .3], [3.2, .6, .1]], talk: [[j, 0], [j + .15, .35], [j + .5, .35], [j + .7, 0]] }); });
   S(8, D, f('d_nahl'), k => { k.weg(.5); k.cam([[0, 930, 515, 1.12], [k.d, 925, 508, 1.2, 'lin']]); lotte(k, { dreh: -80 }); du(k, { dreh: 20, emo: 'neutral', pitch: [[.3, 0], [.6, .35], [.95, 0]], look: [.6, .1], talk: 0 }); k.sfx('sip', .5, .6); });
   S(9, D, f('d_nahl'), k => { k.weg(.5); k.cam([925, 508, 1.2]); lotte(k, { dreh: -80 }); du(k, { dreh: 26, emo: [[0, 'neutral'], [.6, 'smile']], look: [.65, .1] }); });
-  S(9, D, { ...f('d_nah'), off: .75 }, k => { k.weg(.5); k.cam([1005, 515, 1.15]); lotte(k, { dreh: -26, emo: [[0, 'neutral'], [.35, 'smile']], look: [-.6, -.1] }); du(k, { dreh: 70, look: [.6, .1], emo: 'smile' }); k.sfx('heart', .3, .5); });
+  S(9, D, { ...f('d_nah'), off: .75 }, k => { k.weg(.5); k.cam([1005, 515, 1.15]); lotte(k, { dreh: -26, emo: [[0, 'neutral'], [.35, 'smile']], look: [-.6, -.1] }); du(k, { dreh: 48, look: [.6, .1], emo: 'smile' }); k.sfx('heart', .3, .5); });
   S(10, F, f('f_glocke'), k => { const g = k.w('aus'); k.mood('gross'); k.weg([0, .8, 'lin']); O.glocke(k, { a: k.kf([[0, 0], [.6, 0], [g + .2, -30, 'io'], [k.d + .15, 10, 'in']]) }); k.sfx('creak', .5, .8); });
 };

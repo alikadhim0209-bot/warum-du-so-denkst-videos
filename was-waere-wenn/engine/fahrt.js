@@ -81,13 +81,13 @@ function tiefe(F, clip, i, m) { // -> { z: Float32 (m), s: Uint8 (Sonne 0..3) }
   return { z, s };
 }
 const vorschau = new Map();
-async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { const F = laden(s.opt.fahrt); if (!vorschau.has(F.name)) vorschau.set(F.name, await loadImage(path.join(F.dir, 'k0.png'))); } }
+async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { const F = laden(s.opt.fahrt); if (!vorschau.has(F.name)) vorschau.set(F.name, await Promise.all(F.stuetzen.map((q, i) => q.nur_bild ? null : loadImage(path.join(F.dir, 'k' + i + '.png'))))); } }
 
 // Alles, was ein Filmbild braucht: { kam, bild: canvas, frost: canvas, z, s, zb }
 let letzte = [];
 function rahmen(s, T, C) {
   const P = plan(s, C), i = bildNr(P, T), key = s.id + '|' + P.clip + '|' + i; let q = letzte.find(q => q.key === key); if (q) return q;
-  if (vorschau.has(P.F.name)) { const im = vorschau.get(P.F.name), c = createCanvas(W, H), k = W * P.F.mass; c.getContext('2d').drawImage(im, (im.width - k) / 2, (im.height - k * 9 / 16) / 2, k, k * 9 / 16, 0, 0, W, H); q = { key, kam: kamAus(P.F.stuetzen[0]), bild: c, F: P.F }; }
+  if (vorschau.has(P.F.name)) { let n0 = 0; P.F.stuetzen.forEach((q, j) => { if (!q.nur_bild && Math.abs(q.u - P.u[i]) < Math.abs(P.F.stuetzen[n0].u - P.u[i])) n0 = j; }); const im = vorschau.get(P.F.name)[n0], c = createCanvas(W, H), k = W * P.F.mass; c.getContext('2d').drawImage(im, (im.width - k) / 2, (im.height - k * 9 / 16) / 2, k, k * 9 / 16, 0, 0, W, H); q = { key, kam: kamAus(P.F.stuetzen[n0]), bild: c, F: P.F }; }
   else {
     let clip = P.clip, nr = i, n = P.u.length; if (!da(P.F, clip)) { clip = einzel(P, i); nr = 0; n = 1; if (!da(P.F, clip)) backen([{ fahrt: P.F.name, clip, u: [P.u[i]], schaerfe: P.schaerfe }]); }
     const m = meta(P.F, clip), c = createCanvas(W, H), roh = rohbild(P.F, clip, nr, n); c.getContext('2d').putImageData(new ImageData(roh, W, H), 0, 0);

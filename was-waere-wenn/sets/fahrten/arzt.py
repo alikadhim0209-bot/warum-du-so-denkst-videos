@@ -12,7 +12,7 @@ if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('
                 P = [o.matrix_world @ bl.Vector(c) for c in o.bound_box]
                 if all(x0 <= p.x <= x1 and y0 <= p.y <= y1 and z0 <= p.z <= z1 for p in P):
                     bpy.data.objects.remove(o)
-    _weg(-.5, .7, 2.3, 2.56, 1.0, 2.6)      # Sehtafel weg
+    _weg(-.85, .2, 2.3, 2.6, 1.0, 2.8)      # Sehtafel weg
     # Zahnarztstuhl in der Mitte statt Hocker, Zahnplakat
     _weg(-1.2, -.5, 1.0, 1.75, -.02, .7)
     _P, _M = mat('#ff7a52', .5), mat('#dfe6ec', .3, .4)
