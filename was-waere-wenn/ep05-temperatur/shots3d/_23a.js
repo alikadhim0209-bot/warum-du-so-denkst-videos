@@ -65,7 +65,7 @@ module.exports = (S, T) => {
 
   // ========== 12, 13: dann wurde es hell ==========
   H.S(12, 'kueche.r5', k => { morgen(k, (k.t - k.w('hell') + .4) / .9, .55); stirn(k, 'du1f', { emo: 'sleep', hell: 1, sp: { skin: '#e9b48a', blush: .5 }, e5: { fieber: 0 } }); H.messen(k, 37, { t0: k.w('siebenunddreißig') - .06, hoch: 520, y: 430, x: 1640 }); }, { weg: .5, amb: TAG, tint: '#ffe2c0', trans: ['dissolve', .35] });
-  H.S(13, 'kueche.r6', k => { morgen(k, 1, .36); gross(k, { x: 600, y: 560, s: 1.6, wert: 37, rad: [[0, 0], [.15, 0], [.3, 150, 'lin']], wackel: [[.15, 0], [.25, 5, 'lin'], [.35, -3, 'lin'], [.45, 0, 'lin']] }); k.sfx('click', .2, .35); H.handruecken(k, { wer: 'papa', wert: 8, hell: 1, aermel: '#c9573d', x: 1200, y: 600, hoch: 720 }); }, { weg: .5, scharf: [.2, 9], amb: TAG, tint: '#ffe2c0' });
+  H.S(13, 'kueche.r6', k => { morgen(k, 1, .36); gross(k, { x: 600, y: 560, s: 1.6, wert: 37, rad: [[0, 0], [.15, 0], [.3, 150, 'lin']], wackel: [[.15, 0], [.25, 5, 'lin'], [.35, -3, 'lin'], [.45, 0, 'lin']] }); k.sfx('click', .2, .35); H.handruecken(k, { wer: 'papa', wert: 8, hell: 1, aermel: '#c9573d', x: 1200 + Math.sin(k.t * 41) * 1.6, y: 600 + Math.sin(k.t * 33 + 1) * 1.1, rot: Math.sin(k.t * 37) * .35, hoch: 720 }); }, { weg: .5, cam: [[0, 960, 540, 1], [1.8, 985, 550, 1.06, 'lin']], scharf: [.2, 9], amb: TAG, tint: '#ffe2c0' });
 
   // ========== 14 bis 16 ==========
   sitz(14, 'n13', { papa: { look: [.2, .8] }, du: { look: [-.6, .5] } }, { weg: [.5, .8, 'lin'] });
