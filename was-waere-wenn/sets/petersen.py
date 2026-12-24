@@ -5,7 +5,7 @@ import bl
 
 W, H, YB = 5.2, 2.75, 2.2
 ART = (sys.argv[sys.argv.index('--fahrt') + 1] if '--fahrt' in sys.argv else 't')[0]
-NACHT = ART in 'nexy'  # y = Epilog wie x (Koffer leer auf dem Schrank), aber beide Stuehle an ihrem Platz; yr... = ohne Petersens Stuhl
+NACHT = ART in 'nexy'  # y = Epilog wie x (Koffer leer auf dem Schrank), aber beide Stuehle an ihrem Platz; ys0-15 = Petersens Stuhl rutscht raus
 
 
 def gruppe(fn, x, y, z=0, rot=0, kipp=(0, 0)):
@@ -153,7 +153,7 @@ def kueche():
             box(TX + sx, TY + sy, 0, .07, .07, .7, mat('#a8653a', wood=True), .012)
     # Stuehle: DU links (wird in den Fahrten verschoben), Petersen rechts
     S1 = gruppe(stuhl, TX - (.62 if ART == 'x' else .98), TY, 0, 90)                                                             # Lehne nach -x: Blick nach +x
-    S2 = gruppe(stuhl, TX + (60 if ART == 'y' and 'yr' in sys.argv[sys.argv.index('--fahrt') + 1] else .98), TY, 0, -90)
+    S2 = gruppe(stuhl, TX + .98, TY, 0, -90)
     # Teppich, Pendellampe
     cyl(TX, TY, .0, 1.5, .012, mat('#d9e4ea', .95, noise=.1), bevel=.004); cyl(TX, TY, .002, 1.32, .013, mat('#4f8fb0', .95, noise=.1), bevel=.004); cyl(TX, TY, .004, 1.2, .014, mat('#d9e4ea', .95, noise=.1), bevel=.004)
     tube([(TX, TY, 2.0), (TX, TY, H)], .012, '#3a3f55')
