@@ -1,7 +1,7 @@
 """Kamerafahrten kueche (Version 2)."""
 # ---------- Kapitel "pause" (shots3d/05_pause.js), Fahrten pau* ----------
 # Nur wenn eine pau-Fahrt verlangt ist: vierte Wand eingerichtet, Esstisch fuer drei (Opas Platz rechts bleibt fuer den Rollstuhl frei).
-if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+if ANSICHT == 'a' and any(_w.startswith(('pau', 'st')) for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     _FIN = '--final' in sys.argv
 
     def P(id, *S, **k):
@@ -47,6 +47,10 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
     P('pau6', ((-.6, -.1, 1.22), (-1.32, 2.05, 1.02), 34))                                                                                     # Topf nah (steht)
     P('pau7', ((.1, 2.1, 1.42), (-1.22, 1.4, 1.12), 24))                                                                                    # Blick vom Herd zurueck (steht)
     P('pau8', ((-2.0, -.35, 1.62), (-2.72, 1.75, 1.06), 31))                                                                                    # Kuehlschrank (steht)
+    # ---------- Folge 4 ----------
+    P('st1', ((-1.75, -.55, 1.4), (-.45, 1.9, 1.1), 29), ((-1.45, -.65, 1.38), (-.4, 1.9, 1.1), 29), samples=5 if _FIN else 3)      # Toaster
+    P('st2', ((.55, -1.95, 1.4), (1.9, .7, .95), 29), ((.9, -2.0, 1.36), (1.9, .7, .95), 29), samples=5 if _FIN else 3)          # Esstisch
+    P('st3', ((2.9, -1.3, 1.45), (.6, 1.3, 1.0), 28), ((2.5, -1.45, 1.4), (.6, 1.3, 1.0), 28), samples=5 if _FIN else 3)          # Tisch mit Zeile dahinter
 # ---------- Kapitel "schule" (shots3d/07_schule.js), Fahrten cs* ----------
 if ANSICHT == 'a' and any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     bpy.context.scene.view_settings.exposure = .1
