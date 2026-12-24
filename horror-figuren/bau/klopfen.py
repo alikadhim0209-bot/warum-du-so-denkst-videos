@@ -57,6 +57,41 @@ def dreck(f, seed=0):
             a = np.clip(rauschen(P, .9, seed)*.9 + .35, 0, 1)[:, None]*.6; C = C*(1 - a) + hexc('#2a2720')*a; t.C = C
     return f
 
+def enge_kapuze(f, farbe, innen):
+    """Nasse Kapuze, die am Schaedel klebt: ovale Gesichtsoeffnung mit dickem Saum, Falten, unten auf die Schultern gelegt"""
+    if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    K = f.kf; S = K.skal; E = list(np.linspace(89, -30, 19)); na = 56; nk = f.g('Neck'); sp = f.nur('Spine2'); ko = f.nur('Head'); ha = f.nur('Neck'); fetzen = np.random.default_rng(8)
+    def offen(e): q = 1 - ((e - 2)/56)**2; return 52*np.sqrt(q) if q > 0 else 0
+    def gitter_(ab):
+        V, W = [], []
+        for j, e in enumerate(E):
+            for i in range(na + 1):
+                a0 = max(offen(e), 0 if e > 0 else 16); a = np.radians(a0 + (360 - 2*a0)*i/na); hin = (1 - np.cos(a))/2; er = np.radians(e); r = K.r(a, max(er, np.radians(-22)))
+                falte = .018*np.sin(a*9 + e*.05)*np.clip((30 - e)/60, 0, 1) + .012*np.sin(a*4 + e*.11)
+                q = K.c + K.richt(a, er)*(r + (.080 + .07*hin + falte - ab + .20*np.exp(-((abs((np.degrees(a) + 180) % 360 - 180) - 95)/30)**2 - ((e + 10)/24)**2))*S); q[1] += .09*S*np.exp(-((e - 62)/22)**2)*hin; V.append(q); W.append(ko)
+        unten = V[-(na + 1):]
+        for k in range(1, 7):
+            u = k/6
+            for i in range(na + 1):
+                a = np.radians(16 + 328*i/na); R = np.array([1.02 + .30*u, 0, .80 + .16*u]); z = nk + np.array([np.sin(a)*R[0], .34 - .62*u**1.4 + .03*np.sin(a*7 + k), np.cos(a)*R[2] - .10])
+                if k == 6: z[1] -= .16*fetzen.uniform(-.6, 1)
+                w = u**.7; q = unten[i]*(1 - w) + z*w; q = q*1.0; q[:] = q - (q - nk)*[1, 0, 1]*ab*.5; V.append(q); W.append(ko*(1 - w)**1.5 + sp*(1 - (1 - w)**1.5))
+        return np.array(V), np.array(W)
+    n = na + 1; m = len(E) + 6; T = []
+    for j in range(m - 1):
+        for i in range(na): a, b = j*n + i, (j + 1)*n + i; T += [(a, b, a + 1), (a + 1, b, b + 1)]
+    Va, Wa = gitter_(0); Vi, Wi = gitter_(.045); f.dazu('kapuze', Teil(Va, T, hexc(farbe), Wa)); f.dazu('kapuze', Teil(Vi, [t[::-1] for t in T], hexc(innen), Wi))
+    # dicker Saum um die Oeffnung
+    j0 = [j for j, e in enumerate(E) if offen(e) > 0]; rand = [j*n for j in j0[::-1]] + [j*n + na for j in j0]; rand = [(m - 5)*n] + [(m - 6)*n] + rand + [(m - 6)*n + na] + [(m - 5)*n + na]; P = Va[rand]; Wp = Wa[rand]
+    for _ in range(2): P[1:-1] = .5*P[1:-1] + .25*(P[:-2] + P[2:])
+    tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); V, T2, W = [], [], []; k = 8
+    for i, q in enumerate(P):
+        e1 = q - K.c; e1 -= tg[i]*(e1 @ tg[i]); e1 /= np.linalg.norm(e1); e2 = np.cross(tg[i], e1)
+        for c in range(k): w = 2*np.pi*c/k; V.append(q + .050*S*(np.cos(w)*e1 + np.sin(w)*e2)); W.append(Wp[i])
+    for i in range(len(P) - 1):
+        for c in range(k): a, b = i*k + c, i*k + (c + 1) % k; T2 += [(a, b, a + k), (b, b + k, a + k)]
+    f.dazu('kapuze', Teil(np.array(V), T2, hexc('#3c5524'), np.array(W))); return f
+
 LANG = dict(Neck=2.0, Arm=1.4, ForeArm=1.62, UpLeg=1.2, Leg=1.32, Hand=1.28)
 HOLZ = dict(lippe='#4a4642', ring='#1d1b1c', ringstark=1.25, mund='#0b0909', nagel='#26221d', nagelrand='#15120f')
 
@@ -76,19 +111,19 @@ def holz1():       # der Kahle: sehr hoch, eingefallen, Reste eines karierten He
     f.kleid('male_casualsuit02', ['#7a2f2b', '#3a2b2a'], 2, weg=False, lift=.07, ueber=9.2); return riss(f, k, f.g('Hips')[1] + .3, 4, .52, .7, 3.4)
 
 @figur
-def holz2():       # die Frau mit den nassen Haaren, Reste eines hellen Kleids
+def holz2():       # die Frau mit den nassen Haaren, Reste eines dunkelblauen Kleids
     f = Figur(dict(name='Die Zweite', makro=dict(gender=.1, age=.55, muscle=.25, weight=.08, height=.9), form={**GROSS, 'head/head-oval': 1., 'lr:cheek/cheek-volume-decr': 1.3, 'mouth/mouth-scale-horiz-incr': .9}, kopf=1.05, strecken=LANG, farben=dict(haut='#94938c', **HOLZ)))
     rinde(f, seed=7); f.striche_gesicht(falten=2, ringe=3, brauen=0, krank=1).augen(weiss='#d9d6c8', pupille='#0c0a0a', iris='#cfcbbb', rp=.05, ri=.2, glanz=False, adern=True).mund(zahn='#8d8567', gross=1.2)
     f.haar(dict(pony=46, seite=-24, hinten=-48, langvorn=3.4, lang=3.6, farbe='#14150f', breite=11, wild=1.5, dicke=.05, reihen=2, stirn=44, bausch=.1, scheitel=0))
-    f.kleid('toigo_camisole_top', ['#b9b29c'], weg=False, lift=.08); riss(f, 0, f.g('Hips')[1] - .1, 9, .68, .5); k = len(f.teile['kleidung'])
-    rock(f, 6.5, .35, '#aaa38c', falten=1); return riss(f, k, f.V[:, 1].min() + 8.2, 12, .66, 1.5)
+    f.kleid('toigo_camisole_top', ['#26365e'], weg=False, lift=.08); riss(f, 0, f.g('Hips')[1] - .1, 9, .68, .5); k = len(f.teile['kleidung'])
+    rock(f, 6.5, .35, '#22315a', falten=1); return riss(f, k, f.V[:, 1].min() + 8.2, 12, .66, 1.5)
 
 @figur
 def holz3():       # breit, Schaedel kantig, Kapuzenrest, Regenjacke in Fetzen
     f = Figur(dict(name='Der Dritte', makro=dict(gender=1, age=.6, muscle=.55, weight=.2, height=.9), form={**GROSS, 'head/head-square': 1.2, 'lr:cheek/cheek-volume-decr': 1., 'chin/chin-width-incr': .9, 'chin/chin-prominent-incr': .8, 'mouth/mouth-scale-horiz-incr': .9}, kopf=1.0, strecken={**LANG, 'Neck': 1.5}, farben=dict(haut='#77766f', **HOLZ)))
     rinde(f, seed=12); f.striche_gesicht(falten=3, ringe=3, stirn=2, brauen=0, krank=1).augen(weiss='#171310', pupille='#efe9d2', iris='#171310', rp=.09, ri=.2, glanz=False).mund(zahn='#8d8567', gross=1.2)
     f.kleid('toigo_wool_pants', ['#33302a'], weg=False, lift=.06); riss(f, 0, f.V[:, 1].min() + 5.2, 21, .7, .9); k = len(f.teile['kleidung'])
-    f.kleid('toigo_fisherman_sweater', ['#4c6b2c'], weg=False, lift=.10, falten=.05); riss(f, k, f.g('Hips')[1] + .2, 23, .55, .8, 4.2); return kapuze(f, '#4c6b2c', '#23301a')
+    f.kleid('toigo_fisherman_sweater', ['#4c6b2c'], weg=False, lift=.10, falten=.05); riss(f, k, f.g('Hips')[1] + .2, 23, .55, .8, 4.2); return enge_kapuze(f, '#4c6b2c', '#1b2415')
 
 @figur
 def holz4():       # klein-koepfig, strohige Haarreste, gestreifter Pullover in Fetzen

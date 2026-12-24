@@ -4,6 +4,8 @@ Fertiger deutscher Kurzfilm in der Machart von `einmal-hawaii.mp4`, `schaffner.m
 
 **Zuerst lesen:** `FILMREGELN.md` (verbindlich), `README.md`, dann als Vorlage `film/schaffner.py`, `film/ton-schaffner.py`, `web/film-schaffner.js`, `web/bewegung.js`, `web/mimik.js`, `web/welten.js`. Ein paar Standbilder der fertigen Filme ansehen. Der Skill /dunkle-akte beschreibt einen anderen Stil.
 
+> **Neu und verbindlich (Nutzer, 24.12.):** Jede Figur einzigartig in Kopf, Gesicht und Körper und nie in zwei Filmen, Monster extrem verstörend, Zähne als festes Gebiss, alles Erzählte ist zu sehen. Einzelheiten und Pflichtprüfungen stehen in `FILMREGELN.md`, Abschnitt „Figuren“ (`bau/koepfe.py`, `bau/monster.py`, `film/vergleich.py`, `film/mundtest.py`).
+
 ## Ablauf
 **Für `fahrstuhl`, `fotoautomat`, `glocke`, `blinddate`, `besichtigung` sind Drehbuch und Stimmen schon fertig** (`DREHBUECHER.md`, `film/stimme/`): Schritt 1 und 2 überspringen.
 
