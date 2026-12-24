@@ -301,6 +301,7 @@ box(PX + .22, B - .17, 1.03, .22, .16, .02, mat('#fff6e0'), .003, -8); box(PX + 
 cyl(PX - .3, B - .15, 1.03, .04, .1, mat('#ffc23e', .5), bevel=.005)
 for i, c in enumerate(('#e2473a', '#3f7fd1', '#5db04a')):
     cyl(PX - .31 + i * .014, B - .15, 1.07, .006, .13, mat(c), rot=(0, i * 10 - 10, 0), seg=8)
+_vor = set(bpy.data.objects)
 box(PX, B - .04, PZ, .24, .08, .34, ROT, .03)
 prism([(-.1, 0), (.1, 0), (.075, .17), (-.075, .17)], .05, ROT, (PX, B - .09, PZ + .03), bevel=.012)
 cyl(PX, B - .125, PZ + .1, .062, .014, mat('#fff6e0', .4), rot=(90, 0, 0))
@@ -309,14 +310,13 @@ for i in range(10):
     ball(PX + math.sin(a) * .043, B - .133, PZ + .107 + math.cos(a) * .043, .009, '#2b2f55', (1, .3, 1), sub=1)
 for s in (-1, 1):
     box(PX + s * .06, B - .1, PZ + .27, .03, .07, .05, ROT, .01)
-_vor = set(bpy.data.objects)
 def hoerer():
     tube([(-.12, 0, 0), (-.07, 0, .022), (0, 0, .028), (.07, 0, .022), (.12, 0, 0)], .019, ROT)
     for s in (-1, 1):
         cyl(s * .125, 0, -.045, .038, .05, ROT, bevel=.01)
 place(hoerer, PX, B - .115, PZ + .33)
 kringel([(PX - .125, B - .115, PZ + .28), (PX - .2, B - .12, PZ + .05), (PX - .19, B - .12, PZ - .17), (PX - .08, B - .1, PZ - .2), (PX - .04, B - .06, PZ)], .014, 34, .0045, ROT)
-HOERER = [o for o in bpy.data.objects if o not in _vor]    # in Fahrten mit telefonierendem Zahnarzt ausblenden (hoerer_weg)
+WANDTEL = [o for o in bpy.data.objects if o not in _vor]
 
 # ---------- Wanduhr auf acht ----------
 def uhr(x, y, z, r=.21):
@@ -422,41 +422,44 @@ for i in range(4):
 o = cyl(-RX + .12, 1.45, .85, .15, .74, mat('#5a7fc0', .95, noise=.1), r2=.07, seg=24); o.scale = (.5, 1, 1)
 
 # ================= Behandlungsstuhl: Laenge in x, Kopf rechts, Mitte y = SY =================
-SY = .35
+# Auf die Sitzhaltung der Figuren gebaut (legs 'sit', rot 20, lean 28): Huefte (HX, HZ), Knie hoeher als die Huefte, Fuesse auf der Platte.
+SY, HX, HZ = .35, -.28, .5
 PO, PO2 = mat('#2f9fb0', .5, noise=.04), mat('#ffb84a', .6)
-cyl(.05, SY, 0, 1, .05, mat('#dfe3e2', .4), bevel=.018, seg=56).scale = (.62, .36, 1)
-cyl(.05, SY, .05, .16, .2, mat('#c9d2d8', .35, .3), r2=.13); box(.05, SY, .22, .62, .34, .1, LACK, .035)
-SZ = .46                                                  # Sitzhoehe
-polster(-.34, SZ, .3, SZ, SY, .62, .15, PO, .06)          # Sitz
-polster(-.98, .2, -.31, SZ + .0, SY, .54, .12, PO, .05)   # Beinteil
-o = box(-1.03, SY, .1, .05, .5, .26, LACK, .015); o.rotation_euler = (0, math.radians(-22), 0)      # Fussplatte
-RA = math.radians(37)                                     # Lehne: 37 Grad ueber der Waagerechten
-LX, LZ_ = .2, SZ - .01
+cyl(HX, SY, 0, 1, .05, mat('#dfe3e2', .4), bevel=.018, seg=56).scale = (.6, .36, 1)
+cyl(HX, SY, .05, .16, .17, mat('#c9d2d8', .35, .3), r2=.13); box(HX + .02, SY, .2, .5, .34, .1, LACK, .035)
+polster(HX - .24, HZ + .055, HX + .2, HZ - .09, SY, .62, .15, PO, .06)       # Sitz, vorn hoeher
+polster(HX - .4, .2, HX - .2, HZ + .045, SY, .54, .12, PO, .05)              # Wadenteil
+polster(HX - .72, .345, HX - .36, .215, SY, .5, .045, LACK, .018)            # Fussplatte
+RA = math.radians(38)                                     # Lehne: 38 Grad ueber der Waagerechten
+LX, LZ_ = HX + .1, HZ - .1
 LE = lambda s: (LX + math.cos(RA) * s, LZ_ + math.sin(RA) * s)
-polster(*LE(0), *LE(.78), SY, .6, .14, PO, .06)
-polster(*LE(.8), *LE(1.13), SY, .4, .12, PO2, .05)        # Kopfstuetze
-a_, b_ = LE(.74), LE(.9)
+polster(*LE(0), *LE(.8), SY, .6, .14, PO, .06)
+polster(*LE(.82), *LE(1.15), SY, .4, .12, PO2, .05)       # Kopfstuetze
+a_, b_ = LE(.76), LE(.92)
 tube([(a_[0] + .06, SY, a_[1] - .1), (b_[0] + .05, SY, b_[1] - .08)], .02, CHROM)
-o = polster(LE(.05)[0], LE(.05)[1] - .14, *[v - w for v, w in zip(LE(.6), (0, .14))], SY, .4, .06, LACK, .02)
+polster(LE(.08)[0], LE(.08)[1] - .14, LE(.6)[0], LE(.6)[1] - .14, SY, .4, .06, LACK, .02)
 for s in (-1, 1):                                         # Armlehnen
-    tube([(.12, SY + s * .34, .34), (.1, SY + s * .37, .6)], .02, CHROM)
-    box(.02, SY + s * .37, .6, .48, .08, .055, mat('#26808f', .5), .025)
+    tube([(HX + .08, SY + s * .34, .34), (HX + .06, SY + s * .37, .64)], .02, CHROM)
+    box(HX - .02, SY + s * .37, .64, .46, .08, .055, mat('#26808f', .5), .025)
 
-# ---------- Lampe: Deckensaeule, Schwenkarm, Lampenkopf, langer Griff zu DU hin ----------
-LAMPE, GRIFF = (.98, .66, 1.78), (1.33, .6, 1.27)
+# ---------- Lampe: Deckensaeule, Schwenkarm, Lampenkopf, langer Griff schraeg herab zu DU ----------
+LAMPE, GRIFF = (.62, .5, 1.92), (1.14, .42, 1.0)
 AR = mat('#e9eef0', .35)
-cyl(.75, 1.55, H - .06, .13, .06, AR, bevel=.015); cyl(.75, 1.55, 2.42, .035, H - 2.44, AR)
-ball(.75, 1.55, 2.42, .06, PO2, sub=3)
-tube([(.75, 1.55, 2.42), (1.2, 1.12, 2.4)], .03, AR); ball(1.2, 1.12, 2.4, .055, PO2, sub=3)
-tube([(1.2, 1.12, 2.4), (LAMPE[0], LAMPE[1] + .02, LAMPE[2] + .14)], .026, AR); ball(LAMPE[0], LAMPE[1] + .02, LAMPE[2] + .13, .045, PO2, sub=3)
+cyl(.3, 1.5, H - .06, .13, .06, AR, bevel=.015); cyl(.3, 1.5, 2.5, .035, H - 2.52, AR)
+ball(.3, 1.5, 2.5, .06, PO2, sub=3)
+tube([(.3, 1.5, 2.5), (.85, 1.0, 2.48)], .03, AR); ball(.85, 1.0, 2.48, .055, PO2, sub=3)
+tube([(.85, 1.0, 2.48), (LAMPE[0], LAMPE[1] + .02, LAMPE[2] + .14)], .026, AR); ball(LAMPE[0], LAMPE[1] + .02, LAMPE[2] + .13, .045, PO2, sub=3)
 def lampenkopf():
     cyl(0, 0, -.06, .12, .15, mat('#2f9fb0', .4), r2=.09, bevel=.02)
     cyl(0, 0, -.1, .21, .08, AR, r2=.17, bevel=.02)
     cyl(0, 0, -.112, .175, .02, mat('#fff0b8', emit=1.6), bevel=.004)
 for o in place(lampenkopf, 0, 0):
     o.matrix_basis = Matrix.Translation(LAMPE) @ Matrix.Rotation(math.radians(8), 4, 'Y') @ o.matrix_basis
-tube([(LAMPE[0] + .15, LAMPE[1], LAMPE[2] - .02), (GRIFF[0] - .05, GRIFF[1] + .01, LAMPE[2] - .06), (GRIFF[0] - .01, GRIFF[1], LAMPE[2] - .14), (GRIFF[0], GRIFF[1], GRIFF[2])], .013, CHROM)
-cyl(GRIFF[0], GRIFF[1], GRIFF[2] - .07, .026, .17, PO2, bevel=.01)
+G0 = Vector((LAMPE[0] + .16, LAMPE[1], LAMPE[2] - .02))
+G1 = Vector((LAMPE[0] + .26, LAMPE[1] - .01, LAMPE[2] - .08))
+GD = (Vector(GRIFF) - G1).normalized()
+tube([tuple(G0), tuple(G1), tuple(Vector(GRIFF))], .013, CHROM)
+tube([tuple(Vector(GRIFF) - GD * .08), tuple(Vector(GRIFF) + GD * .09)], .026, PO2); ball(*(Vector(GRIFF) + GD * .09), .026, PO2, sub=3)
 
 # ---------- Arbeitsarm: Saeule rechts hinter DU, Tablett und Koecher rechts neben DU ----------
 TBX, TBY, TBZ = 2.42, .22, .9
@@ -495,7 +498,7 @@ def hocker():
         t = a * 1.2566 + .3
         tube([(0, 0, .11), (math.cos(t) * .21, math.sin(t) * .21, .07)], .017, CHROM); ball(math.cos(t) * .21, math.sin(t) * .21, .036, .035, '#2b2f55', sub=2)
     cyl(0, 0, .1, .026, .36, CHROM); cyl(0, 0, .45, .2, .09, PO2, bevel=.035)
-place(hocker, -.55, 1.55)
+place(hocker, -.95, 1.72)
 cyl(1.78, B - .2, 0, .13, .34, mat('#e2604a', .4), bevel=.01); cyl(1.78, B - .2, .34, .135, .04, CHROM, bevel=.01)
 place(lambda: plant(0, 0, 1.0, '#4f8fc0'), -3.1, -1.1)
 
@@ -508,7 +511,7 @@ for q in bpy.context.scene.objects:
     if q.type == 'LIGHT':
         q.visible_camera = False
 
-A = {'patient': (.12, SY, SZ), 'patient_fuss': (-.95, SY, .2), 'patient_kopf': (.86, SY, 1.08), 'du': (1.72, .62, 0), 'arzt': (.3, 1.2, 0),
+A = {'patient': (HX, SY, HZ), 'patient_welt': (HX - .11, SY, .2), 'patient_fuss': (HX - .55, SY, .3), 'patient_kopf': (.46, SY, 1.2), 'du': (1.7, .6, 0), 'arzt': (-.25, 1.25, 0),
      'telefon': (PX, B - .14, PZ + .15), 'vortelefon': (PX, 1.9, 0), 'lampe': LAMPE, 'lampe_griff': GRIFF, 'bohrerhalter': BOHR, 'schlauch': SCHL,
      'tablett': (TBX, TBY, TBZ + .02), 'tuer': (TX, 2.2, 0), 'wartezimmer': (TX + .1, 3.6, 0), 'fenster': (FX, 1.9, 0), 'uhr': (PX, B - .06, 2.36),
      'mitte': (.2, -.75, 0), 'links': (-1.7, .3, 0), 'rechts': (2.7, -.6, 0)}

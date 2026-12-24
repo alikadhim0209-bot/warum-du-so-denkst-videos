@@ -3,13 +3,13 @@
 UNTEN, Ansichten a (Tag), o (Haustuer weit offen), d (dunkel, alles zu) - gleiche Masse, gleiche Anker:
   Raum        x -4.2..3.4, y -4.3..2.8 (Rueckwand), Decke 2.7; ueber der Treppe offen bis in den 1. Stock.
   Freier Boden  x -2.6..2.3, y -3.4..1.6 (4,9 x 5 m). Teppich darin x -2.65..1.55, y -.3..1.4 (flach).
-  Haustuer    Mitte x 1.0, 1,1 x 2,12 m, in der Rueckwand y 2.8..3.1; Baender links (x .45) aussen, Klinke rechts (x 1.46, z 1.06), geht nach AUSSEN auf.
-              Trittstein bis y 3.7, dahinter Marktplatz mit Boden z = -.17 (Haeuser ab y 16).
+  Haustuer    Mitte x 1.0, 1,1 x 2,12 m, in der Rueckwand y 2.8..3.1; rot-orange wie aussen in obernicken.py; Baender rechts (x 1.55), Klinke links (x .56, z 1.06), geht nach AUSSEN auf.
+              Trittstein bis y 3.7, dahinter Marktplatz mit Boden z = -.17 (gegenueber ab y 19.8: Post, Luecke mit Himmel, Zahnarzt, Zoohandlung; Farben wie obernicken.py).
   Fenster     Mitte x 2.45, 1,1 x 1,17 m, Unterkante z .98. a/o: Laeden aussen offen. d: Fluegel nach innen offen, Laeden zu, heller Spalt bei x 2.45, y 3.07, z 1.0..2.1.
   Treppe      an der linken Wand, steigt nach hinten: x -4.2..-3.05, erste Stufe bei y -1.75, 15 Steigungen zu .19 hoch / .27 tief, oben z 2.85.
               Stufen 1-5 sind breiter (bis x -2.79) und ohne Gelaender: zum Sitzen. Gelaender ab Stufe 6 bei x -3.09.
   Verschlag   offen zum Flur zwischen y .65 und 2.2 (Vorhang ab 2.2), innen x -4.2..-3.05, Kopfhoehe vorn 1,4 m, hinten 2,3 m. Am Boden frei: x -3.9..-3.1, y .85..2.1.
-  Moebel      Garderobe an der Rueckwand x -2.9..0.15 (Jacken bis y 2.4, Schuhe bis y 2.2), Schirme (.19, 2.18), Koffer rechts x > 2.7, y .1..1.7, Feldbett x 2.6..3.35, y -2..-.1 (Liegehoehe .48), Notenstaender (2.25, .95) und (-2.62, 1.62).
+  Moebel      Garderobe an der Rueckwand x -2.9..0.15 (Jacken bis y 2.4, Schuhe bis y 2.2), Schirme (.19, 2.18), Koffer rechts x > 2.7, y .1..1.7, Feldbett x 2.6..3.35, y -2..-.1 (Liegehoehe .48), Notenstaender (3.03, 2.12) und (-2.72, .3).
   Anker       mitte (-.6,-.5)  links (-2,-.6)  rechts (1.4,-.5)  tuer (1,2.15)  vortuer (1,4.3,-.17)  fenster (2.35,2.2)  treppe (-3.35,-2.25)  unterdertreppe (-3.55,1.6)
               stufe1..stufe14 (-3.62, -1.75+(i-.5)*.27, i*.19): stufe2 y -1.345 z .38, stufe3 y -1.075 z .57, stufe5 y -.535 z .95
               chor1..4 vordere Reihe y .45, x -2.05 -1.29 -.53 .23; chor5..8 hintere Reihe y 1.2, x -2.43 -1.67 -.91 -.15
@@ -63,7 +63,7 @@ if ANSICHT == 'a':
 if ANSICHT == 'o':
     _F('o1', ((2.75, -3.8, 1.6), (-.55, 1.0, 1.05), 24), ((1.9, -3.5, 1.55), (-.35, 1.0, 1.08), 24))
     _F('o2', ((.35, -2.3, 1.5), (1.0, 2.8, 1.15), 27), ((.85, -.5, 1.45), (1.05, 3.2, 1.15), 27))
-    _F('o3', ((2.4, -.4, 1.45), (.6, 2.9, 1.15), 28), ((1.9, -.1, 1.45), (.75, 2.9, 1.15), 28))
+    _F('o3', ((-.7, -.6, 1.45), (1.15, 2.9, 1.15), 28), ((-.1, -.3, 1.45), (1.15, 2.9, 1.15), 28))
 if ANSICHT == 'd':
     _F('d1', ((2.75, -3.8, 1.6), (-.55, 1.0, 1.05), 24), ((1.9, -3.5, 1.55), (-.35, 1.0, 1.08), 24))
     _F('d2', ((1.15, .75, 1.5), (2.5, 3.0, 1.5), 32), ((1.5, 1.2, 1.52), (2.5, 3.0, 1.52), 32))
@@ -73,7 +73,7 @@ if ANSICHT == 'd':
     _F('d5', ((2.5, 2.3, 1.6), (-.9, -1.6, 1.0), 26), ((1.9, 2.2, 1.55), (-1.1, -1.6, 1.0), 26))
 if ANSICHT == 'b':
     _F('b1', ((2.2, -2.3, 1.55), (-.55, 2.3, 1.05), 25), ((1.4, -2.3, 1.5), (-.4, 2.4, 1.05), 25))
-    _F('b2', ((-.55, -.5, 1.4), (.15, 2.8, 1.12), 30), ((-.35, .15, 1.35), (.15, 2.8, 1.12), 30))
+    _F('b2', ((-.55, -.5, 1.4), (.15, 2.8, 1.12), 30), ((-.35, -.1, 1.38), (.15, 2.8, 1.15), 30))
     _F('b4', ((-2.6, -1.5, 1.55), (.2, 2.4, 1.0), 28), ((-1.9, -1.4, 1.5), (.2, 2.4, 1.0), 28))
     gegenwand(YVO, 8.4, HO, mat('#8fc0b0', noise=.05, noise_scale=1.5), sockel=mat('#d9805a', .7, noise=.05), leiste=mat(C_LEIS, .5), tuer=(-1.6, mat('#e27a9a', .55)), bilder=[(-.4, 1.4, .6, .5, '#ffd9a0'), (.6, 1.5, .46, .56, '#8fd3f0'), (1.5, 1.4, .6, .46, '#f6b8c4')])
     _alt = set(bpy.data.objects)
