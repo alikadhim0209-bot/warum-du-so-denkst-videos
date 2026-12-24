@@ -1,0 +1,513 @@
+{
+ "dauer": 36.151,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Du stehst vor der Flugzeugtoilette, an der Tür klebt ein Rauchverbot.",
+   "start": 0.12,
+   "ende": 3.933,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 0.12,
+     "ende": 0.29
+    },
+    {
+     "w": "stehst",
+     "start": 0.335,
+     "ende": 0.602
+    },
+    {
+     "w": "vor",
+     "start": 0.674,
+     "ende": 0.843
+    },
+    {
+     "w": "der",
+     "start": 0.897,
+     "ende": 1.004
+    },
+    {
+     "w": "Flugzeugtoilette,",
+     "start": 1.058,
+     "ende": 1.951
+    },
+    {
+     "w": "an",
+     "start": 1.986,
+     "ende": 2.067
+    },
+    {
+     "w": "der",
+     "start": 2.112,
+     "ende": 2.218
+    },
+    {
+     "w": "Tür",
+     "start": 2.263,
+     "ende": 2.495
+    },
+    {
+     "w": "klebt",
+     "start": 2.549,
+     "ende": 2.871
+    },
+    {
+     "w": "ein",
+     "start": 2.925,
+     "ende": 3.067
+    },
+    {
+     "w": "Rauchverbot.",
+     "start": 3.183,
+     "ende": 3.933
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Direkt daneben:",
+   "start": 3.969,
+   "ende": 4.835,
+   "woerter": [
+    {
+     "w": "Direkt",
+     "start": 3.969,
+     "ende": 4.371
+    },
+    {
+     "w": "daneben:",
+     "start": 4.398,
+     "ende": 4.835
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "ein Aschenbecher.",
+   "start": 4.88,
+   "ende": 5.755,
+   "woerter": [
+    {
+     "w": "ein",
+     "start": 4.88,
+     "ende": 5.014
+    },
+    {
+     "w": "Aschenbecher.",
+     "start": 5.095,
+     "ende": 5.755
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Der ist kein Überbleibsel, sondern in den USA Vorschrift, sogar in neuen Flugzeugen.",
+   "start": 5.978,
+   "ende": 11.498,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 5.978,
+     "ende": 6.175
+    },
+    {
+     "w": "ist",
+     "start": 6.219,
+     "ende": 6.327
+    },
+    {
+     "w": "kein",
+     "start": 6.38,
+     "ende": 6.55
+    },
+    {
+     "w": "Überbleibsel,",
+     "start": 6.63,
+     "ende": 7.309
+    },
+    {
+     "w": "sondern",
+     "start": 7.336,
+     "ende": 7.675
+    },
+    {
+     "w": "in",
+     "start": 7.747,
+     "ende": 7.827
+    },
+    {
+     "w": "den",
+     "start": 7.863,
+     "ende": 8.032
+    },
+    {
+     "w": "USA",
+     "start": 8.148,
+     "ende": 8.89
+    },
+    {
+     "w": "Vorschrift,",
+     "start": 9.042,
+     "ende": 9.675
+    },
+    {
+     "w": "sogar",
+     "start": 9.712,
+     "ende": 10.105
+    },
+    {
+     "w": "in",
+     "start": 10.185,
+     "ende": 10.292
+    },
+    {
+     "w": "neuen",
+     "start": 10.363,
+     "ende": 10.658
+    },
+    {
+     "w": "Flugzeugen.",
+     "start": 10.729,
+     "ende": 11.498
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Denn die Luftfahrtbehörde rechnet damit, dass trotzdem jemand heimlich raucht.",
+   "start": 11.721,
+   "ende": 16.838,
+   "woerter": [
+    {
+     "w": "Denn",
+     "start": 11.721,
+     "ende": 11.998
+    },
+    {
+     "w": "die",
+     "start": 12.078,
+     "ende": 12.212
+    },
+    {
+     "w": "Luftfahrtbehörde",
+     "start": 12.248,
+     "ende": 13.141
+    },
+    {
+     "w": "rechnet",
+     "start": 13.212,
+     "ende": 13.561
+    },
+    {
+     "w": "damit,",
+     "start": 13.588,
+     "ende": 14.088
+    },
+    {
+     "w": "dass",
+     "start": 14.168,
+     "ende": 14.418
+    },
+    {
+     "w": "trotzdem",
+     "start": 14.498,
+     "ende": 15.088
+    },
+    {
+     "w": "jemand",
+     "start": 15.168,
+     "ende": 15.498
+    },
+    {
+     "w": "heimlich",
+     "start": 15.615,
+     "ende": 16.142
+    },
+    {
+     "w": "raucht.",
+     "start": 16.312,
+     "ende": 16.838
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Stell dir vor, der Aschenbecher fehlt:",
+   "start": 16.909,
+   "ende": 18.937,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 16.909,
+     "ende": 17.195
+    },
+    {
+     "w": "dir",
+     "start": 17.24,
+     "ende": 17.347
+    },
+    {
+     "w": "vor,",
+     "start": 17.392,
+     "ende": 17.722
+    },
+    {
+     "w": "der",
+     "start": 17.776,
+     "ende": 17.928
+    },
+    {
+     "w": "Aschenbecher",
+     "start": 17.982,
+     "ende": 18.517
+    },
+    {
+     "w": "fehlt:",
+     "start": 18.571,
+     "ende": 18.937
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Dann landet die Kippe vielleicht im Mülleimer, mitten in trockenen Papierhandtüchern.",
+   "start": 19.008,
+   "ende": 23.724,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 19.008,
+     "ende": 19.348
+    },
+    {
+     "w": "landet",
+     "start": 19.571,
+     "ende": 19.928
+    },
+    {
+     "w": "die",
+     "start": 19.955,
+     "ende": 20.053
+    },
+    {
+     "w": "Kippe",
+     "start": 20.107,
+     "ende": 20.383
+    },
+    {
+     "w": "vielleicht",
+     "start": 20.428,
+     "ende": 20.795
+    },
+    {
+     "w": "im",
+     "start": 20.839,
+     "ende": 20.902
+    },
+    {
+     "w": "Mülleimer,",
+     "start": 20.937,
+     "ende": 21.572
+    },
+    {
+     "w": "mitten",
+     "start": 21.616,
+     "ende": 21.928
+    },
+    {
+     "w": "in",
+     "start": 21.982,
+     "ende": 22.062
+    },
+    {
+     "w": "trockenen",
+     "start": 22.116,
+     "ende": 22.545
+    },
+    {
+     "w": "Papierhandtüchern.",
+     "start": 22.616,
+     "ende": 23.724
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "So könnte neunzehnhundertdreiundsiebzig ein Brand kurz vor Paris entstanden sein.",
+   "start": 23.929,
+   "ende": 28.778,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 23.929,
+     "ende": 24.09
+    },
+    {
+     "w": "könnte",
+     "start": 24.143,
+     "ende": 24.402
+    },
+    {
+     "w": "neunzehnhundertdreiundsiebzig",
+     "start": 24.474,
+     "ende": 26.197
+    },
+    {
+     "w": "ein",
+     "start": 26.278,
+     "ende": 26.429
+    },
+    {
+     "w": "Brand",
+     "start": 26.518,
+     "ende": 26.822
+    },
+    {
+     "w": "kurz",
+     "start": 26.912,
+     "ende": 27.233
+    },
+    {
+     "w": "vor",
+     "start": 27.287,
+     "ende": 27.448
+    },
+    {
+     "w": "Paris",
+     "start": 27.502,
+     "ende": 27.841
+    },
+    {
+     "w": "entstanden",
+     "start": 27.912,
+     "ende": 28.368
+    },
+    {
+     "w": "sein.",
+     "start": 28.421,
+     "ende": 28.778
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Über hundertzwanzig Menschen starben.",
+   "start": 29.002,
+   "ende": 30.805,
+   "woerter": [
+    {
+     "w": "Über",
+     "start": 29.002,
+     "ende": 29.26
+    },
+    {
+     "w": "hundertzwanzig",
+     "start": 29.296,
+     "ende": 29.984
+    },
+    {
+     "w": "Menschen",
+     "start": 30.028,
+     "ende": 30.341
+    },
+    {
+     "w": "starben.",
+     "start": 30.377,
+     "ende": 30.805
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Das Schild ist für die Vernünftigen.",
+   "start": 30.975,
+   "ende": 32.663,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 30.975,
+     "ende": 31.189
+    },
+    {
+     "w": "Schild",
+     "start": 31.216,
+     "ende": 31.484
+    },
+    {
+     "w": "ist",
+     "start": 31.538,
+     "ende": 31.654
+    },
+    {
+     "w": "für",
+     "start": 31.689,
+     "ende": 31.823
+    },
+    {
+     "w": "die",
+     "start": 31.85,
+     "ende": 31.931
+    },
+    {
+     "w": "Vernünftigen.",
+     "start": 31.975,
+     "ende": 32.663
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Und der Aschenbecher für den einen, der es ignoriert.",
+   "start": 32.886,
+   "ende": 35.601,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 32.886,
+     "ende": 33.029
+    },
+    {
+     "w": "der",
+     "start": 33.055,
+     "ende": 33.154
+    },
+    {
+     "w": "Aschenbecher",
+     "start": 33.198,
+     "ende": 33.725
+    },
+    {
+     "w": "für",
+     "start": 33.77,
+     "ende": 33.895
+    },
+    {
+     "w": "den",
+     "start": 33.922,
+     "ende": 34.029
+    },
+    {
+     "w": "einen,",
+     "start": 34.109,
+     "ende": 34.422
+    },
+    {
+     "w": "der",
+     "start": 34.449,
+     "ende": 34.592
+    },
+    {
+     "w": "es",
+     "start": 34.636,
+     "ende": 34.725
+    },
+    {
+     "w": "ignoriert.",
+     "start": 34.806,
+     "ende": 35.601
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+{
+ "dauer": 40.384,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Korea, Winter neunzehnhundertfünfzig:",
+   "start": 0.12,
+   "ende": 2.764,
+   "woerter": [
+    {
+     "w": "Korea,",
+     "start": 0.12,
+     "ende": 0.835
+    },
+    {
+     "w": "Winter",
+     "start": 0.906,
+     "ende": 1.29
+    },
+    {
+     "w": "neunzehnhundertfünfzig:",
+     "start": 1.406,
+     "ende": 2.764
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Eingekesselte US-Soldaten funken nach Granaten.",
+   "start": 3.005,
+   "ende": 6.246,
+   "woerter": [
+    {
+     "w": "Eingekesselte",
+     "start": 3.005,
+     "ende": 3.791
+    },
+    {
+     "w": "US-Soldaten",
+     "start": 3.88,
+     "ende": 4.853
+    },
+    {
+     "w": "funken",
+     "start": 4.934,
+     "ende": 5.308
+    },
+    {
+     "w": "nach",
+     "start": 5.335,
+     "ende": 5.532
+    },
+    {
+     "w": "Granaten.",
+     "start": 5.577,
+     "ende": 6.246
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Der Legende nach regnet es Bonbons.",
+   "start": 6.488,
+   "ende": 8.845,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 6.488,
+     "ende": 6.639
+    },
+    {
+     "w": "Legende",
+     "start": 6.684,
+     "ende": 7.032
+    },
+    {
+     "w": "nach",
+     "start": 7.086,
+     "ende": 7.327
+    },
+    {
+     "w": "regnet",
+     "start": 7.479,
+     "ende": 7.908
+    },
+    {
+     "w": "es",
+     "start": 7.979,
+     "ende": 8.086
+    },
+    {
+     "w": "Bonbons.",
+     "start": 8.202,
+     "ende": 8.845
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Der Grund soll ein Codewort sein:",
+   "start": 9.015,
+   "ende": 10.962,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 9.015,
+     "ende": 9.167
+    },
+    {
+     "w": "Grund",
+     "start": 9.221,
+     "ende": 9.506
+    },
+    {
+     "w": "soll",
+     "start": 9.622,
+     "ende": 9.855
+    },
+    {
+     "w": "ein",
+     "start": 9.926,
+     "ende": 10.015
+    },
+    {
+     "w": "Codewort",
+     "start": 10.087,
+     "ende": 10.569
+    },
+    {
+     "w": "sein:",
+     "start": 10.614,
+     "ende": 10.962
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Mörsergranaten hießen im Funk Tootsie Rolls, wie ein Kaubonbon.",
+   "start": 11.078,
+   "ende": 15.275,
+   "woerter": [
+    {
+     "w": "Mörsergranaten",
+     "start": 11.078,
+     "ende": 12.015
+    },
+    {
+     "w": "hießen",
+     "start": 12.061,
+     "ende": 12.311
+    },
+    {
+     "w": "im",
+     "start": 12.346,
+     "ende": 12.417
+    },
+    {
+     "w": "Funk",
+     "start": 12.471,
+     "ende": 12.721
+    },
+    {
+     "w": "Tootsie",
+     "start": 12.837,
+     "ende": 13.248
+    },
+    {
+     "w": "Rolls,",
+     "start": 13.302,
+     "ende": 13.828
+    },
+    {
+     "w": "wie",
+     "start": 13.882,
+     "ende": 14.061
+    },
+    {
+     "w": "ein",
+     "start": 14.105,
+     "ende": 14.266
+    },
+    {
+     "w": "Kaubonbon.",
+     "start": 14.346,
+     "ende": 15.275
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Der Abwurf ist umstritten, die Bonbons sind es nicht.",
+   "start": 15.516,
+   "ende": 18.794,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 15.516,
+     "ende": 15.686
+    },
+    {
+     "w": "Abwurf",
+     "start": 15.731,
+     "ende": 16.15
+    },
+    {
+     "w": "ist",
+     "start": 16.231,
+     "ende": 16.365
+    },
+    {
+     "w": "umstritten,",
+     "start": 16.436,
+     "ende": 17.106
+    },
+    {
+     "w": "die",
+     "start": 17.178,
+     "ende": 17.312
+    },
+    {
+     "w": "Bonbons",
+     "start": 17.356,
+     "ende": 17.901
+    },
+    {
+     "w": "sind",
+     "start": 18.017,
+     "ende": 18.267
+    },
+    {
+     "w": "es",
+     "start": 18.321,
+     "ende": 18.392
+    },
+    {
+     "w": "nicht.",
+     "start": 18.463,
+     "ende": 18.794
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Weil Dosenessen bei rund minus dreißig Grad gefror, tauten Männer Bonbons unter der Achsel auf.",
+   "start": 18.848,
+   "ende": 25.51,
+   "woerter": [
+    {
+     "w": "Weil",
+     "start": 18.848,
+     "ende": 19.195
+    },
+    {
+     "w": "Dosenessen",
+     "start": 19.312,
+     "ende": 20.142
+    },
+    {
+     "w": "bei",
+     "start": 20.232,
+     "ende": 20.455
+    },
+    {
+     "w": "rund",
+     "start": 20.508,
+     "ende": 20.741
+    },
+    {
+     "w": "minus",
+     "start": 20.857,
+     "ende": 21.205
+    },
+    {
+     "w": "dreißig",
+     "start": 21.25,
+     "ende": 21.696
+    },
+    {
+     "w": "Grad",
+     "start": 21.732,
+     "ende": 22.027
+    },
+    {
+     "w": "gefror,",
+     "start": 22.08,
+     "ende": 22.777
+    },
+    {
+     "w": "tauten",
+     "start": 22.947,
+     "ende": 23.358
+    },
+    {
+     "w": "Männer",
+     "start": 23.429,
+     "ende": 23.742
+    },
+    {
+     "w": "Bonbons",
+     "start": 23.813,
+     "ende": 24.331
+    },
+    {
+     "w": "unter",
+     "start": 24.412,
+     "ende": 24.635
+    },
+    {
+     "w": "der",
+     "start": 24.67,
+     "ende": 24.768
+    },
+    {
+     "w": "Achsel",
+     "start": 24.813,
+     "ende": 25.108
+    },
+    {
+     "w": "auf.",
+     "start": 25.162,
+     "ende": 25.51
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Weich geknetet sollen die Löcher im Tank gestopft haben.",
+   "start": 25.733,
+   "ende": 29.823,
+   "woerter": [
+    {
+     "w": "Weich",
+     "start": 25.733,
+     "ende": 26.037
+    },
+    {
+     "w": "geknetet",
+     "start": 26.09,
+     "ende": 26.733
+    },
+    {
+     "w": "sollen",
+     "start": 26.849,
+     "ende": 27.242
+    },
+    {
+     "w": "die",
+     "start": 27.287,
+     "ende": 27.43
+    },
+    {
+     "w": "Löcher",
+     "start": 27.502,
+     "ende": 27.841
+    },
+    {
+     "w": "im",
+     "start": 27.894,
+     "ende": 28.01
+    },
+    {
+     "w": "Tank",
+     "start": 28.126,
+     "ende": 28.439
+    },
+    {
+     "w": "gestopft",
+     "start": 28.608,
+     "ende": 29.234
+    },
+    {
+     "w": "haben.",
+     "start": 29.288,
+     "ende": 29.823
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Im Sommer wäre der Flicken wohl zerlaufen, hier wurde er hart.",
+   "start": 30.046,
+   "ende": 33.922,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 30.046,
+     "ende": 30.189
+    },
+    {
+     "w": "Sommer",
+     "start": 30.243,
+     "ende": 30.573
+    },
+    {
+     "w": "wäre",
+     "start": 30.645,
+     "ende": 30.939
+    },
+    {
+     "w": "der",
+     "start": 30.984,
+     "ende": 31.109
+    },
+    {
+     "w": "Flicken",
+     "start": 31.181,
+     "ende": 31.511
+    },
+    {
+     "w": "wohl",
+     "start": 31.555,
+     "ende": 31.725
+    },
+    {
+     "w": "zerlaufen,",
+     "start": 31.797,
+     "ende": 32.448
+    },
+    {
+     "w": "hier",
+     "start": 32.493,
+     "ende": 32.779
+    },
+    {
+     "w": "wurde",
+     "start": 32.895,
+     "ende": 33.217
+    },
+    {
+     "w": "er",
+     "start": 33.288,
+     "ende": 33.405
+    },
+    {
+     "w": "hart.",
+     "start": 33.475,
+     "ende": 33.922
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Einige Veteranen wollten danach nie wieder eins anrühren.",
+   "start": 34.145,
+   "ende": 37.825,
+   "woerter": [
+    {
+     "w": "Einige",
+     "start": 34.145,
+     "ende": 34.538
+    },
+    {
+     "w": "Veteranen",
+     "start": 34.583,
+     "ende": 35.217
+    },
+    {
+     "w": "wollten",
+     "start": 35.271,
+     "ende": 35.61
+    },
+    {
+     "w": "danach",
+     "start": 35.645,
+     "ende": 36.021
+    },
+    {
+     "w": "nie",
+     "start": 36.101,
+     "ende": 36.28
+    },
+    {
+     "w": "wieder",
+     "start": 36.333,
+     "ende": 36.592
+    },
+    {
+     "w": "eins",
+     "start": 36.646,
+     "ende": 36.914
+    },
+    {
+     "w": "anrühren.",
+     "start": 36.968,
+     "ende": 37.825
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Sie hatten zu viele gegessen.",
+   "start": 38.03,
+   "ende": 39.834,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 38.03,
+     "ende": 38.182
+    },
+    {
+     "w": "hatten",
+     "start": 38.227,
+     "ende": 38.504
+    },
+    {
+     "w": "zu",
+     "start": 38.584,
+     "ende": 38.78
+    },
+    {
+     "w": "viele",
+     "start": 38.87,
+     "ende": 39.146
+    },
+    {
+     "w": "gegessen.",
+     "start": 39.2,
+     "ende": 39.834
+    }
+   ]
+  }
+ ]
+}

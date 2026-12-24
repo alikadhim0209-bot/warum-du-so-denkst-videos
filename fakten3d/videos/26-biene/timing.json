@@ -1,0 +1,510 @@
+{
+ "dauer": 35.553,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Diese Biene sticht eine fremde Biene und fliegt einfach weiter.",
+   "start": 0.12,
+   "ende": 3.603,
+   "woerter": [
+    {
+     "w": "Diese",
+     "start": 0.12,
+     "ende": 0.415
+    },
+    {
+     "w": "Biene",
+     "start": 0.468,
+     "ende": 0.709
+    },
+    {
+     "w": "sticht",
+     "start": 0.754,
+     "ende": 1.075
+    },
+    {
+     "w": "eine",
+     "start": 1.12,
+     "ende": 1.272
+    },
+    {
+     "w": "fremde",
+     "start": 1.325,
+     "ende": 1.718
+    },
+    {
+     "w": "Biene",
+     "start": 1.772,
+     "ende": 2.049
+    },
+    {
+     "w": "und",
+     "start": 2.129,
+     "ende": 2.245
+    },
+    {
+     "w": "fliegt",
+     "start": 2.299,
+     "ende": 2.576
+    },
+    {
+     "w": "einfach",
+     "start": 2.665,
+     "ende": 3.067
+    },
+    {
+     "w": "weiter.",
+     "start": 3.112,
+     "ende": 3.603
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Dann sticht sie dich, und das kostet sie das Leben.",
+   "start": 3.844,
+   "ende": 7.122,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 3.844,
+     "ende": 4.148
+    },
+    {
+     "w": "sticht",
+     "start": 4.264,
+     "ende": 4.639
+    },
+    {
+     "w": "sie",
+     "start": 4.675,
+     "ende": 4.773
+    },
+    {
+     "w": "dich,",
+     "start": 4.826,
+     "ende": 5.13
+    },
+    {
+     "w": "und",
+     "start": 5.335,
+     "ende": 5.595
+    },
+    {
+     "w": "das",
+     "start": 5.711,
+     "ende": 5.943
+    },
+    {
+     "w": "kostet",
+     "start": 6.023,
+     "ende": 6.416
+    },
+    {
+     "w": "sie",
+     "start": 6.452,
+     "ende": 6.559
+    },
+    {
+     "w": "das",
+     "start": 6.604,
+     "ende": 6.747
+    },
+    {
+     "w": "Leben.",
+     "start": 6.818,
+     "ende": 7.122
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Ihr Stachel hat winzige Widerhaken.",
+   "start": 7.345,
+   "ende": 9.265,
+   "woerter": [
+    {
+     "w": "Ihr",
+     "start": 7.345,
+     "ende": 7.488
+    },
+    {
+     "w": "Stachel",
+     "start": 7.523,
+     "ende": 7.836
+    },
+    {
+     "w": "hat",
+     "start": 7.881,
+     "ende": 7.997
+    },
+    {
+     "w": "winzige",
+     "start": 8.077,
+     "ende": 8.515
+    },
+    {
+     "w": "Widerhaken.",
+     "start": 8.559,
+     "ende": 9.265
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Im harten Insektenpanzer finden sie keinen Halt, aber in deiner elastischen Haut haken sie sich fest.",
+   "start": 9.506,
+   "ende": 15.168,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 9.506,
+     "ende": 9.64
+    },
+    {
+     "w": "harten",
+     "start": 9.712,
+     "ende": 10.006
+    },
+    {
+     "w": "Insektenpanzer",
+     "start": 10.051,
+     "ende": 10.837
+    },
+    {
+     "w": "finden",
+     "start": 10.89,
+     "ende": 11.14
+    },
+    {
+     "w": "sie",
+     "start": 11.185,
+     "ende": 11.292
+    },
+    {
+     "w": "keinen",
+     "start": 11.337,
+     "ende": 11.587
+    },
+    {
+     "w": "Halt,",
+     "start": 11.622,
+     "ende": 12.025
+    },
+    {
+     "w": "aber",
+     "start": 12.23,
+     "ende": 12.56
+    },
+    {
+     "w": "in",
+     "start": 12.614,
+     "ende": 12.695
+    },
+    {
+     "w": "deiner",
+     "start": 12.739,
+     "ende": 12.962
+    },
+    {
+     "w": "elastischen",
+     "start": 12.998,
+     "ende": 13.534
+    },
+    {
+     "w": "Haut",
+     "start": 13.578,
+     "ende": 13.873
+    },
+    {
+     "w": "haken",
+     "start": 14.025,
+     "ende": 14.373
+    },
+    {
+     "w": "sie",
+     "start": 14.418,
+     "ende": 14.516
+    },
+    {
+     "w": "sich",
+     "start": 14.561,
+     "ende": 14.722
+    },
+    {
+     "w": "fest.",
+     "start": 14.758,
+     "ende": 15.168
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Stell dir vor, sie wäre eine Hummel:",
+   "start": 15.338,
+   "ende": 17.552,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 15.338,
+     "ende": 15.579
+    },
+    {
+     "w": "dir",
+     "start": 15.606,
+     "ende": 15.722
+    },
+    {
+     "w": "vor,",
+     "start": 15.766,
+     "ende": 16.151
+    },
+    {
+     "w": "sie",
+     "start": 16.231,
+     "ende": 16.401
+    },
+    {
+     "w": "wäre",
+     "start": 16.454,
+     "ende": 16.758
+    },
+    {
+     "w": "eine",
+     "start": 16.812,
+     "ende": 17.062
+    },
+    {
+     "w": "Hummel:",
+     "start": 17.115,
+     "ende": 17.552
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Sie käme locker wieder raus.",
+   "start": 17.668,
+   "ende": 19.402,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 17.668,
+     "ende": 17.856
+    },
+    {
+     "w": "käme",
+     "start": 17.91,
+     "ende": 18.205
+    },
+    {
+     "w": "locker",
+     "start": 18.258,
+     "ende": 18.553
+    },
+    {
+     "w": "wieder",
+     "start": 18.598,
+     "ende": 18.848
+    },
+    {
+     "w": "raus.",
+     "start": 18.892,
+     "ende": 19.402
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Doch sobald die Honigbiene wegwill, reißt ihr ganzer Stachelapparat ab.",
+   "start": 19.571,
+   "ende": 24.117,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 19.571,
+     "ende": 19.776
+    },
+    {
+     "w": "sobald",
+     "start": 19.812,
+     "ende": 20.214
+    },
+    {
+     "w": "die",
+     "start": 20.241,
+     "ende": 20.33
+    },
+    {
+     "w": "Honigbiene",
+     "start": 20.375,
+     "ende": 20.955
+    },
+    {
+     "w": "wegwill,",
+     "start": 21.0,
+     "ende": 21.562
+    },
+    {
+     "w": "reißt",
+     "start": 21.732,
+     "ende": 22.072
+    },
+    {
+     "w": "ihr",
+     "start": 22.143,
+     "ende": 22.259
+    },
+    {
+     "w": "ganzer",
+     "start": 22.313,
+     "ende": 22.724
+    },
+    {
+     "w": "Stachelapparat",
+     "start": 22.795,
+     "ende": 23.742
+    },
+    {
+     "w": "ab.",
+     "start": 23.813,
+     "ende": 24.117
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Der pumpt allein weiter Gift, manchmal noch eine Minute.",
+   "start": 24.358,
+   "ende": 28.742,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 24.358,
+     "ende": 24.608
+    },
+    {
+     "w": "pumpt",
+     "start": 24.679,
+     "ende": 24.974
+    },
+    {
+     "w": "allein",
+     "start": 25.028,
+     "ende": 25.385
+    },
+    {
+     "w": "weiter",
+     "start": 25.456,
+     "ende": 25.795
+    },
+    {
+     "w": "Gift,",
+     "start": 25.849,
+     "ende": 26.305
+    },
+    {
+     "w": "manchmal",
+     "start": 26.421,
+     "ende": 27.091
+    },
+    {
+     "w": "noch",
+     "start": 27.207,
+     "ende": 27.492
+    },
+    {
+     "w": "eine",
+     "start": 27.608,
+     "ende": 27.912
+    },
+    {
+     "w": "Minute.",
+     "start": 27.965,
+     "ende": 28.742
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Zurück bleibt ein Alarmduft für ihre Schwestern.",
+   "start": 28.984,
+   "ende": 32.154,
+   "woerter": [
+    {
+     "w": "Zurück",
+     "start": 28.984,
+     "ende": 29.412
+    },
+    {
+     "w": "bleibt",
+     "start": 29.502,
+     "ende": 29.841
+    },
+    {
+     "w": "ein",
+     "start": 29.895,
+     "ende": 30.047
+    },
+    {
+     "w": "Alarmduft",
+     "start": 30.127,
+     "ende": 30.931
+    },
+    {
+     "w": "für",
+     "start": 31.002,
+     "ende": 31.19
+    },
+    {
+     "w": "ihre",
+     "start": 31.225,
+     "ende": 31.413
+    },
+    {
+     "w": "Schwestern.",
+     "start": 31.448,
+     "ende": 32.154
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Und der riecht ausgerechnet nach Banane.",
+   "start": 32.27,
+   "ende": 35.003,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 32.27,
+     "ende": 32.413
+    },
+    {
+     "w": "der",
+     "start": 32.449,
+     "ende": 32.628
+    },
+    {
+     "w": "riecht",
+     "start": 32.681,
+     "ende": 32.913
+    },
+    {
+     "w": "ausgerechnet",
+     "start": 33.029,
+     "ende": 33.842
+    },
+    {
+     "w": "nach",
+     "start": 33.895,
+     "ende": 34.075
+    },
+    {
+     "w": "Banane.",
+     "start": 34.128,
+     "ende": 35.003
+    }
+   ]
+  }
+ ]
+}

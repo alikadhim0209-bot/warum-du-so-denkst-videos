@@ -1,0 +1,510 @@
+{
+ "dauer": 35.018,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieser Mann wickelt seine feinsten Adern um die Erde.",
+   "start": 0.12,
+   "ende": 2.995,
+   "woerter": [
+    {
+     "w": "Dieser",
+     "start": 0.12,
+     "ende": 0.424
+    },
+    {
+     "w": "Mann",
+     "start": 0.468,
+     "ende": 0.638
+    },
+    {
+     "w": "wickelt",
+     "start": 0.709,
+     "ende": 1.013
+    },
+    {
+     "w": "seine",
+     "start": 1.04,
+     "ende": 1.236
+    },
+    {
+     "w": "feinsten",
+     "start": 1.308,
+     "ende": 1.718
+    },
+    {
+     "w": "Adern",
+     "start": 1.808,
+     "ende": 2.147
+    },
+    {
+     "w": "um",
+     "start": 2.218,
+     "ende": 2.299
+    },
+    {
+     "w": "die",
+     "start": 2.352,
+     "ende": 2.451
+    },
+    {
+     "w": "Erde.",
+     "start": 2.505,
+     "ende": 2.995
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Zweimal soll das reichen, doch vor der halben Runde ist Schluss.",
+   "start": 3.237,
+   "ende": 6.845,
+   "woerter": [
+    {
+     "w": "Zweimal",
+     "start": 3.237,
+     "ende": 3.702
+    },
+    {
+     "w": "soll",
+     "start": 3.737,
+     "ende": 3.915
+    },
+    {
+     "w": "das",
+     "start": 3.96,
+     "ende": 4.112
+    },
+    {
+     "w": "reichen,",
+     "start": 4.192,
+     "ende": 4.711
+    },
+    {
+     "w": "doch",
+     "start": 4.88,
+     "ende": 5.095
+    },
+    {
+     "w": "vor",
+     "start": 5.139,
+     "ende": 5.3
+    },
+    {
+     "w": "der",
+     "start": 5.345,
+     "ende": 5.443
+    },
+    {
+     "w": "halben",
+     "start": 5.488,
+     "ende": 5.738
+    },
+    {
+     "w": "Runde",
+     "start": 5.773,
+     "ende": 6.095
+    },
+    {
+     "w": "ist",
+     "start": 6.166,
+     "ende": 6.309
+    },
+    {
+     "w": "Schluss.",
+     "start": 6.336,
+     "ende": 6.845
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Sie sind so eng, dass sich Blutkörperchen durchquetschen.",
+   "start": 7.05,
+   "ende": 10.132,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 7.05,
+     "ende": 7.202
+    },
+    {
+     "w": "sind",
+     "start": 7.247,
+     "ende": 7.408
+    },
+    {
+     "w": "so",
+     "start": 7.452,
+     "ende": 7.675
+    },
+    {
+     "w": "eng,",
+     "start": 7.756,
+     "ende": 8.006
+    },
+    {
+     "w": "dass",
+     "start": 8.051,
+     "ende": 8.256
+    },
+    {
+     "w": "sich",
+     "start": 8.283,
+     "ende": 8.435
+    },
+    {
+     "w": "Blutkörperchen",
+     "start": 8.488,
+     "ende": 9.31
+    },
+    {
+     "w": "durchquetschen.",
+     "start": 9.355,
+     "ende": 10.132
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Weil keiner alle nachmessen kann, hat ein Nobelpreisträger vor rund hundert Jahren hochgerechnet.",
+   "start": 10.355,
+   "ende": 15.972,
+   "woerter": [
+    {
+     "w": "Weil",
+     "start": 10.355,
+     "ende": 10.515
+    },
+    {
+     "w": "keiner",
+     "start": 10.587,
+     "ende": 10.917
+    },
+    {
+     "w": "alle",
+     "start": 10.962,
+     "ende": 11.149
+    },
+    {
+     "w": "nachmessen",
+     "start": 11.194,
+     "ende": 11.757
+    },
+    {
+     "w": "kann,",
+     "start": 11.802,
+     "ende": 12.194
+    },
+    {
+     "w": "hat",
+     "start": 12.364,
+     "ende": 12.515
+    },
+    {
+     "w": "ein",
+     "start": 12.569,
+     "ende": 12.668
+    },
+    {
+     "w": "Nobelpreisträger",
+     "start": 12.695,
+     "ende": 13.695
+    },
+    {
+     "w": "vor",
+     "start": 13.748,
+     "ende": 13.918
+    },
+    {
+     "w": "rund",
+     "start": 13.945,
+     "ende": 14.132
+    },
+    {
+     "w": "hundert",
+     "start": 14.204,
+     "ende": 14.552
+    },
+    {
+     "w": "Jahren",
+     "start": 14.632,
+     "ende": 15.035
+    },
+    {
+     "w": "hochgerechnet.",
+     "start": 15.088,
+     "ende": 15.972
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Er kam auf hunderttausend Kilometer.",
+   "start": 16.088,
+   "ende": 18.348,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 16.088,
+     "ende": 16.205
+    },
+    {
+     "w": "kam",
+     "start": 16.249,
+     "ende": 16.463
+    },
+    {
+     "w": "auf",
+     "start": 16.535,
+     "ende": 16.66
+    },
+    {
+     "w": "hunderttausend",
+     "start": 16.749,
+     "ende": 17.579
+    },
+    {
+     "w": "Kilometer.",
+     "start": 17.633,
+     "ende": 18.348
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Stell dir vor, das stimmt:",
+   "start": 18.518,
+   "ende": 19.642,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 18.518,
+     "ende": 18.758
+    },
+    {
+     "w": "dir",
+     "start": 18.785,
+     "ende": 18.875
+    },
+    {
+     "w": "vor,",
+     "start": 18.91,
+     "ende": 19.089
+    },
+    {
+     "w": "das",
+     "start": 19.115,
+     "ende": 19.241
+    },
+    {
+     "w": "stimmt:",
+     "start": 19.268,
+     "ende": 19.642
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Dann bräuchten sie ein Drittel deines Blutes.",
+   "start": 19.687,
+   "ende": 22.393,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 19.687,
+     "ende": 19.938
+    },
+    {
+     "w": "bräuchten",
+     "start": 20.018,
+     "ende": 20.5
+    },
+    {
+     "w": "sie",
+     "start": 20.554,
+     "ende": 20.705
+    },
+    {
+     "w": "ein",
+     "start": 20.777,
+     "ende": 21.0
+    },
+    {
+     "w": "Drittel",
+     "start": 21.045,
+     "ende": 21.366
+    },
+    {
+     "w": "deines",
+     "start": 21.42,
+     "ende": 21.715
+    },
+    {
+     "w": "Blutes.",
+     "start": 21.786,
+     "ende": 22.393
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Doch er hatte zu viele angenommen und mit fünfzig Kilo Muskeln gerechnet.",
+   "start": 22.616,
+   "ende": 26.823,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 22.616,
+     "ende": 22.831
+    },
+    {
+     "w": "er",
+     "start": 22.885,
+     "ende": 22.938
+    },
+    {
+     "w": "hatte",
+     "start": 22.974,
+     "ende": 23.188
+    },
+    {
+     "w": "zu",
+     "start": 23.259,
+     "ende": 23.456
+    },
+    {
+     "w": "viele",
+     "start": 23.545,
+     "ende": 23.768
+    },
+    {
+     "w": "angenommen",
+     "start": 23.822,
+     "ende": 24.322
+    },
+    {
+     "w": "und",
+     "start": 24.563,
+     "ende": 24.706
+    },
+    {
+     "w": "mit",
+     "start": 24.733,
+     "ende": 24.876
+    },
+    {
+     "w": "fünfzig",
+     "start": 24.947,
+     "ende": 25.518
+    },
+    {
+     "w": "Kilo",
+     "start": 25.555,
+     "ende": 25.814
+    },
+    {
+     "w": "Muskeln",
+     "start": 25.858,
+     "ende": 26.207
+    },
+    {
+     "w": "gerechnet.",
+     "start": 26.252,
+     "ende": 26.823
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Heute schätzt man neuntausend bis neunzehntausend.",
+   "start": 27.028,
+   "ende": 30.565,
+   "woerter": [
+    {
+     "w": "Heute",
+     "start": 27.028,
+     "ende": 27.466
+    },
+    {
+     "w": "schätzt",
+     "start": 27.582,
+     "ende": 27.922
+    },
+    {
+     "w": "man",
+     "start": 27.966,
+     "ende": 28.118
+    },
+    {
+     "w": "neuntausend",
+     "start": 28.189,
+     "ende": 29.082
+    },
+    {
+     "w": "bis",
+     "start": 29.163,
+     "ende": 29.368
+    },
+    {
+     "w": "neunzehntausend.",
+     "start": 29.485,
+     "ende": 30.565
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Das reicht trotzdem von Berlin bis Tokio, ohne Umsteigen.",
+   "start": 30.601,
+   "ende": 34.468,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 30.601,
+     "ende": 30.806
+    },
+    {
+     "w": "reicht",
+     "start": 30.886,
+     "ende": 31.137
+    },
+    {
+     "w": "trotzdem",
+     "start": 31.163,
+     "ende": 31.699
+    },
+    {
+     "w": "von",
+     "start": 31.771,
+     "ende": 31.932
+    },
+    {
+     "w": "Berlin",
+     "start": 31.985,
+     "ende": 32.325
+    },
+    {
+     "w": "bis",
+     "start": 32.378,
+     "ende": 32.521
+    },
+    {
+     "w": "Tokio,",
+     "start": 32.592,
+     "ende": 33.164
+    },
+    {
+     "w": "ohne",
+     "start": 33.208,
+     "ende": 33.485
+    },
+    {
+     "w": "Umsteigen.",
+     "start": 33.557,
+     "ende": 34.468
+    }
+   ]
+  }
+ ]
+}

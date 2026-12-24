@@ -1,0 +1,518 @@
+{
+ "dauer": 31.665,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Eine junge Vogelspinne packt einen winzigen Frosch.",
+   "start": 0.12,
+   "ende": 2.944,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 0.12,
+     "ende": 0.326
+    },
+    {
+     "w": "junge",
+     "start": 0.361,
+     "ende": 0.576
+    },
+    {
+     "w": "Vogelspinne",
+     "start": 0.63,
+     "ende": 1.273
+    },
+    {
+     "w": "packt",
+     "start": 1.345,
+     "ende": 1.603
+    },
+    {
+     "w": "einen",
+     "start": 1.657,
+     "ende": 1.898
+    },
+    {
+     "w": "winzigen",
+     "start": 1.97,
+     "ende": 2.444
+    },
+    {
+     "w": "Frosch.",
+     "start": 2.489,
+     "ende": 2.944
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Sie tastet ihn mit dem Maul ab und lässt ihn los.",
+   "start": 3.114,
+   "ende": 5.814,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 3.114,
+     "ende": 3.275
+    },
+    {
+     "w": "tastet",
+     "start": 3.319,
+     "ende": 3.722
+    },
+    {
+     "w": "ihn",
+     "start": 3.794,
+     "ende": 3.891
+    },
+    {
+     "w": "mit",
+     "start": 3.936,
+     "ende": 4.061
+    },
+    {
+     "w": "dem",
+     "start": 4.088,
+     "ende": 4.213
+    },
+    {
+     "w": "Maul",
+     "start": 4.258,
+     "ende": 4.526
+    },
+    {
+     "w": "ab",
+     "start": 4.598,
+     "ende": 4.723
+    },
+    {
+     "w": "und",
+     "start": 4.812,
+     "ende": 4.928
+    },
+    {
+     "w": "lässt",
+     "start": 5.0,
+     "ende": 5.223
+    },
+    {
+     "w": "ihn",
+     "start": 5.277,
+     "ende": 5.357
+    },
+    {
+     "w": "los.",
+     "start": 5.411,
+     "ende": 5.814
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Warum?",
+   "start": 5.858,
+   "ende": 6.359,
+   "woerter": [
+    {
+     "w": "Warum?",
+     "start": 5.858,
+     "ende": 6.359
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Andere Frösche frisst sie, aber dieser schmeckt ihr vermutlich nicht.",
+   "start": 6.582,
+   "ende": 9.835,
+   "woerter": [
+    {
+     "w": "Andere",
+     "start": 6.582,
+     "ende": 6.957
+    },
+    {
+     "w": "Frösche",
+     "start": 7.011,
+     "ende": 7.323
+    },
+    {
+     "w": "frisst",
+     "start": 7.377,
+     "ende": 7.69
+    },
+    {
+     "w": "sie,",
+     "start": 7.734,
+     "ende": 7.922
+    },
+    {
+     "w": "aber",
+     "start": 7.958,
+     "ende": 8.172
+    },
+    {
+     "w": "dieser",
+     "start": 8.226,
+     "ende": 8.486
+    },
+    {
+     "w": "schmeckt",
+     "start": 8.521,
+     "ende": 8.816
+    },
+    {
+     "w": "ihr",
+     "start": 8.852,
+     "ende": 8.932
+    },
+    {
+     "w": "vermutlich",
+     "start": 8.968,
+     "ende": 9.459
+    },
+    {
+     "w": "nicht.",
+     "start": 9.504,
+     "ende": 9.835
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "So kann er bei großen Vogelspinnen wohnen, geschützt vor Schlangen.",
+   "start": 9.88,
+   "ende": 13.455,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 9.88,
+     "ende": 10.112
+    },
+    {
+     "w": "kann",
+     "start": 10.165,
+     "ende": 10.336
+    },
+    {
+     "w": "er",
+     "start": 10.371,
+     "ende": 10.425
+    },
+    {
+     "w": "bei",
+     "start": 10.469,
+     "ende": 10.603
+    },
+    {
+     "w": "großen",
+     "start": 10.657,
+     "ende": 11.086
+    },
+    {
+     "w": "Vogelspinnen",
+     "start": 11.14,
+     "ende": 11.811
+    },
+    {
+     "w": "wohnen,",
+     "start": 11.855,
+     "ende": 12.204
+    },
+    {
+     "w": "geschützt",
+     "start": 12.239,
+     "ende": 12.695
+    },
+    {
+     "w": "vor",
+     "start": 12.767,
+     "ende": 12.919
+    },
+    {
+     "w": "Schlangen.",
+     "start": 12.954,
+     "ende": 13.455
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "In der Höhle liegen auch mal Eier, und Ameisen sind scharf darauf.",
+   "start": 13.678,
+   "ende": 17.709,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 13.678,
+     "ende": 13.794
+    },
+    {
+     "w": "der",
+     "start": 13.831,
+     "ende": 13.928
+    },
+    {
+     "w": "Höhle",
+     "start": 13.973,
+     "ende": 14.393
+    },
+    {
+     "w": "liegen",
+     "start": 14.473,
+     "ende": 14.76
+    },
+    {
+     "w": "auch",
+     "start": 14.814,
+     "ende": 15.001
+    },
+    {
+     "w": "mal",
+     "start": 15.072,
+     "ende": 15.233
+    },
+    {
+     "w": "Eier,",
+     "start": 15.314,
+     "ende": 15.68
+    },
+    {
+     "w": "und",
+     "start": 15.76,
+     "ende": 15.921
+    },
+    {
+     "w": "Ameisen",
+     "start": 16.038,
+     "ende": 16.583
+    },
+    {
+     "w": "sind",
+     "start": 16.637,
+     "ende": 16.807
+    },
+    {
+     "w": "scharf",
+     "start": 16.842,
+     "ende": 17.128
+    },
+    {
+     "w": "darauf.",
+     "start": 17.182,
+     "ende": 17.709
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Stell dir vor, die Spinne wäre allein:",
+   "start": 17.932,
+   "ende": 20.078,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 17.932,
+     "ende": 18.174
+    },
+    {
+     "w": "dir",
+     "start": 18.209,
+     "ende": 18.308
+    },
+    {
+     "w": "vor,",
+     "start": 18.352,
+     "ende": 18.683
+    },
+    {
+     "w": "die",
+     "start": 18.728,
+     "ende": 18.853
+    },
+    {
+     "w": "Spinne",
+     "start": 18.889,
+     "ende": 19.21
+    },
+    {
+     "w": "wäre",
+     "start": 19.255,
+     "ende": 19.496
+    },
+    {
+     "w": "allein:",
+     "start": 19.532,
+     "ende": 20.078
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "acht Beine gegen lauter Winzlinge.",
+   "start": 20.319,
+   "ende": 22.446,
+   "woerter": [
+    {
+     "w": "acht",
+     "start": 20.319,
+     "ende": 20.569
+    },
+    {
+     "w": "Beine",
+     "start": 20.658,
+     "ende": 21.007
+    },
+    {
+     "w": "gegen",
+     "start": 21.088,
+     "ende": 21.346
+    },
+    {
+     "w": "lauter",
+     "start": 21.391,
+     "ende": 21.73
+    },
+    {
+     "w": "Winzlinge.",
+     "start": 21.776,
+     "ende": 22.446
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Doch ihr Mitbewohner frisst Ameisen und schützt womöglich die Eier.",
+   "start": 22.669,
+   "ende": 26.396,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 22.669,
+     "ende": 22.874
+    },
+    {
+     "w": "ihr",
+     "start": 22.919,
+     "ende": 23.009
+    },
+    {
+     "w": "Mitbewohner",
+     "start": 23.045,
+     "ende": 23.68
+    },
+    {
+     "w": "frisst",
+     "start": 23.75,
+     "ende": 24.072
+    },
+    {
+     "w": "Ameisen",
+     "start": 24.162,
+     "ende": 24.663
+    },
+    {
+     "w": "und",
+     "start": 24.752,
+     "ende": 24.868
+    },
+    {
+     "w": "schützt",
+     "start": 24.913,
+     "ende": 25.235
+    },
+    {
+     "w": "womöglich",
+     "start": 25.288,
+     "ende": 25.842
+    },
+    {
+     "w": "die",
+     "start": 25.887,
+     "ende": 25.976
+    },
+    {
+     "w": "Eier.",
+     "start": 26.03,
+     "ende": 26.396
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Er wohnt mietfrei, mit Bodyguard.",
+   "start": 26.513,
+   "ende": 28.425,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 26.513,
+     "ende": 26.62
+    },
+    {
+     "w": "wohnt",
+     "start": 26.656,
+     "ende": 26.852
+    },
+    {
+     "w": "mietfrei,",
+     "start": 26.924,
+     "ende": 27.496
+    },
+    {
+     "w": "mit",
+     "start": 27.55,
+     "ende": 27.719
+    },
+    {
+     "w": "Bodyguard.",
+     "start": 27.791,
+     "ende": 28.425
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Und das Essen krabbelt zur Tür rein.",
+   "start": 28.541,
+   "ende": 31.115,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 28.541,
+     "ende": 28.818
+    },
+    {
+     "w": "das",
+     "start": 28.934,
+     "ende": 29.122
+    },
+    {
+     "w": "Essen",
+     "start": 29.203,
+     "ende": 29.462
+    },
+    {
+     "w": "krabbelt",
+     "start": 29.533,
+     "ende": 29.971
+    },
+    {
+     "w": "zur",
+     "start": 30.123,
+     "ende": 30.276
+    },
+    {
+     "w": "Tür",
+     "start": 30.311,
+     "ende": 30.543
+    },
+    {
+     "w": "rein.",
+     "start": 30.57,
+     "ende": 31.115
+    }
+   ]
+  }
+ ]
+}

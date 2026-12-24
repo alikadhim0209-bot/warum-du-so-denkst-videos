@@ -1,0 +1,526 @@
+{
+ "dauer": 32.927,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Abgerutscht, Schnitt im Daumen, der Arzt näht.",
+   "start": 0.12,
+   "ende": 3.353,
+   "woerter": [
+    {
+     "w": "Abgerutscht,",
+     "start": 0.12,
+     "ende": 0.968
+    },
+    {
+     "w": "Schnitt",
+     "start": 1.085,
+     "ende": 1.37
+    },
+    {
+     "w": "im",
+     "start": 1.424,
+     "ende": 1.495
+    },
+    {
+     "w": "Daumen,",
+     "start": 1.567,
+     "ende": 2.058
+    },
+    {
+     "w": "der",
+     "start": 2.102,
+     "ende": 2.255
+    },
+    {
+     "w": "Arzt",
+     "start": 2.326,
+     "ende": 2.71
+    },
+    {
+     "w": "näht.",
+     "start": 2.879,
+     "ende": 3.353
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Wochen später ist der Faden weg.",
+   "start": 3.576,
+   "ende": 5.255,
+   "woerter": [
+    {
+     "w": "Wochen",
+     "start": 3.576,
+     "ende": 3.871
+    },
+    {
+     "w": "später",
+     "start": 3.898,
+     "ende": 4.291
+    },
+    {
+     "w": "ist",
+     "start": 4.335,
+     "ende": 4.46
+    },
+    {
+     "w": "der",
+     "start": 4.487,
+     "ende": 4.576
+    },
+    {
+     "w": "Faden",
+     "start": 4.63,
+     "ende": 4.925
+    },
+    {
+     "w": "weg.",
+     "start": 4.96,
+     "ende": 5.255
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Keiner hat ihn gezogen.",
+   "start": 5.425,
+   "ende": 6.702,
+   "woerter": [
+    {
+     "w": "Keiner",
+     "start": 5.425,
+     "ende": 5.755
+    },
+    {
+     "w": "hat",
+     "start": 5.791,
+     "ende": 5.916
+    },
+    {
+     "w": "ihn",
+     "start": 5.987,
+     "ende": 6.068
+    },
+    {
+     "w": "gezogen.",
+     "start": 6.103,
+     "ende": 6.702
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Die Naht hält nur die Ränder zusammen.",
+   "start": 6.907,
+   "ende": 8.952,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 6.907,
+     "ende": 7.05
+    },
+    {
+     "w": "Naht",
+     "start": 7.095,
+     "ende": 7.345
+    },
+    {
+     "w": "hält",
+     "start": 7.416,
+     "ende": 7.622
+    },
+    {
+     "w": "nur",
+     "start": 7.702,
+     "ende": 7.934
+    },
+    {
+     "w": "die",
+     "start": 7.978,
+     "ende": 8.086
+    },
+    {
+     "w": "Ränder",
+     "start": 8.139,
+     "ende": 8.425
+    },
+    {
+     "w": "zusammen.",
+     "start": 8.479,
+     "ende": 8.952
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Heilen muss dein Körper:",
+   "start": 8.997,
+   "ende": 10.426,
+   "woerter": [
+    {
+     "w": "Heilen",
+     "start": 8.997,
+     "ende": 9.372
+    },
+    {
+     "w": "muss",
+     "start": 9.425,
+     "ende": 9.622
+    },
+    {
+     "w": "dein",
+     "start": 9.694,
+     "ende": 9.845
+    },
+    {
+     "w": "Körper:",
+     "start": 9.917,
+     "ende": 10.426
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Er spannt neue Fasern durch den Spalt.",
+   "start": 10.667,
+   "ende": 12.908,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 10.667,
+     "ende": 10.774
+    },
+    {
+     "w": "spannt",
+     "start": 10.801,
+     "ende": 11.122
+    },
+    {
+     "w": "neue",
+     "start": 11.203,
+     "ende": 11.48
+    },
+    {
+     "w": "Fasern",
+     "start": 11.551,
+     "ende": 11.998
+    },
+    {
+     "w": "durch",
+     "start": 12.033,
+     "ende": 12.221
+    },
+    {
+     "w": "den",
+     "start": 12.265,
+     "ende": 12.373
+    },
+    {
+     "w": "Spalt.",
+     "start": 12.408,
+     "ende": 12.908
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Nach einer Woche hält die Wunde nicht mal ein Zehntel von früher.",
+   "start": 13.132,
+   "ende": 16.731,
+   "woerter": [
+    {
+     "w": "Nach",
+     "start": 13.132,
+     "ende": 13.311
+    },
+    {
+     "w": "einer",
+     "start": 13.355,
+     "ende": 13.569
+    },
+    {
+     "w": "Woche",
+     "start": 13.614,
+     "ende": 13.864
+    },
+    {
+     "w": "hält",
+     "start": 13.935,
+     "ende": 14.114
+    },
+    {
+     "w": "die",
+     "start": 14.141,
+     "ende": 14.23
+    },
+    {
+     "w": "Wunde",
+     "start": 14.284,
+     "ende": 14.615
+    },
+    {
+     "w": "nicht",
+     "start": 14.686,
+     "ende": 14.909
+    },
+    {
+     "w": "mal",
+     "start": 14.954,
+     "ende": 15.105
+    },
+    {
+     "w": "ein",
+     "start": 15.177,
+     "ende": 15.328
+    },
+    {
+     "w": "Zehntel",
+     "start": 15.409,
+     "ende": 15.882
+    },
+    {
+     "w": "von",
+     "start": 15.954,
+     "ende": 16.142
+    },
+    {
+     "w": "früher.",
+     "start": 16.213,
+     "ende": 16.731
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Reißt der Faden jetzt, kann sie wieder aufgehen.",
+   "start": 16.954,
+   "ende": 19.695,
+   "woerter": [
+    {
+     "w": "Reißt",
+     "start": 16.954,
+     "ende": 17.267
+    },
+    {
+     "w": "der",
+     "start": 17.293,
+     "ende": 17.401
+    },
+    {
+     "w": "Faden",
+     "start": 17.472,
+     "ende": 17.829
+    },
+    {
+     "w": "jetzt,",
+     "start": 17.901,
+     "ende": 18.338
+    },
+    {
+     "w": "kann",
+     "start": 18.455,
+     "ende": 18.668
+    },
+    {
+     "w": "sie",
+     "start": 18.713,
+     "ende": 18.812
+    },
+    {
+     "w": "wieder",
+     "start": 18.847,
+     "ende": 19.044
+    },
+    {
+     "w": "aufgehen.",
+     "start": 19.079,
+     "ende": 19.695
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Doch Wasser aus deinem Gewebe zerlegt diesen Faden, Stück für Stück.",
+   "start": 19.918,
+   "ende": 24.813,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 19.918,
+     "ende": 20.133
+    },
+    {
+     "w": "Wasser",
+     "start": 20.178,
+     "ende": 20.526
+    },
+    {
+     "w": "aus",
+     "start": 20.571,
+     "ende": 20.732
+    },
+    {
+     "w": "deinem",
+     "start": 20.803,
+     "ende": 21.088
+    },
+    {
+     "w": "Gewebe",
+     "start": 21.142,
+     "ende": 21.642
+    },
+    {
+     "w": "zerlegt",
+     "start": 21.723,
+     "ende": 22.276
+    },
+    {
+     "w": "diesen",
+     "start": 22.303,
+     "ende": 22.58
+    },
+    {
+     "w": "Faden,",
+     "start": 22.652,
+     "ende": 23.152
+    },
+    {
+     "w": "Stück",
+     "start": 23.322,
+     "ende": 23.688
+    },
+    {
+     "w": "für",
+     "start": 23.857,
+     "ende": 24.242
+    },
+    {
+     "w": "Stück.",
+     "start": 24.411,
+     "ende": 24.813
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Er wird schwächer, während deine Haut stärker wird.",
+   "start": 24.885,
+   "ende": 27.822,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 24.885,
+     "ende": 25.0
+    },
+    {
+     "w": "wird",
+     "start": 25.045,
+     "ende": 25.197
+    },
+    {
+     "w": "schwächer,",
+     "start": 25.224,
+     "ende": 25.778
+    },
+    {
+     "w": "während",
+     "start": 25.849,
+     "ende": 26.188
+    },
+    {
+     "w": "deine",
+     "start": 26.215,
+     "ende": 26.421
+    },
+    {
+     "w": "Haut",
+     "start": 26.465,
+     "ende": 26.778
+    },
+    {
+     "w": "stärker",
+     "start": 26.929,
+     "ende": 27.429
+    },
+    {
+     "w": "wird.",
+     "start": 27.475,
+     "ende": 27.822
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Gladiatoren soll man mit Darm genäht haben.",
+   "start": 27.938,
+   "ende": 30.904,
+   "woerter": [
+    {
+     "w": "Gladiatoren",
+     "start": 27.938,
+     "ende": 28.849
+    },
+    {
+     "w": "soll",
+     "start": 28.93,
+     "ende": 29.18
+    },
+    {
+     "w": "man",
+     "start": 29.234,
+     "ende": 29.395
+    },
+    {
+     "w": "mit",
+     "start": 29.448,
+     "ende": 29.6
+    },
+    {
+     "w": "Darm",
+     "start": 29.635,
+     "ende": 29.939
+    },
+    {
+     "w": "genäht",
+     "start": 30.019,
+     "ende": 30.385
+    },
+    {
+     "w": "haben.",
+     "start": 30.457,
+     "ende": 30.904
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Vom Tier, zum Glück.",
+   "start": 30.948,
+   "ende": 32.377,
+   "woerter": [
+    {
+     "w": "Vom",
+     "start": 30.948,
+     "ende": 31.172
+    },
+    {
+     "w": "Tier,",
+     "start": 31.252,
+     "ende": 31.636
+    },
+    {
+     "w": "zum",
+     "start": 31.752,
+     "ende": 31.948
+    },
+    {
+     "w": "Glück.",
+     "start": 32.002,
+     "ende": 32.377
+    }
+   ]
+  }
+ ]
+}

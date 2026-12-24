@@ -238,5 +238,1105 @@
    "https://imperial.ac.uk/news/98928/prof-helped-save-leaning-tower-pisa",
    "https://www.ice.org.uk/what-is-civil-engineering/what-do-civil-engineers-do/stabilising-the-leaning-tower-of-pisa/"
   ]
+ },
+ "21-naht": {
+  "id": "21-naht",
+  "skript": "Abgerutscht, Schnitt im Daumen, der Arzt näht. Wochen später ist der Faden weg. Keiner hat ihn gezogen. Die Naht hält nur die Ränder zusammen. Heilen muss dein Körper: Er spannt neue Fasern durch den Spalt. Nach einer Woche hält die Wunde nicht mal ein Zehntel von früher. Reißt der Faden jetzt, kann sie wieder aufgehen. Doch Wasser aus deinem Gewebe zerlegt diesen Faden, Stück für Stück. Er wird schwächer, während deine Haut stärker wird. Gladiatoren soll man mit Darm genäht haben. Vom Tier, zum Glück.",
+  "einleitung": "Abgerutscht, Schnitt im Daumen, der Arzt näht. Wochen später ist der Faden weg. Keiner hat ihn gezogen.",
+  "hauptteil": "Die Naht hält nur die Ränder zusammen. Heilen muss dein Körper: Er spannt neue Fasern durch den Spalt. Nach einer Woche hält die Wunde nicht mal ein Zehntel von früher. Reißt der Faden jetzt, kann sie wieder aufgehen. Doch Wasser aus deinem Gewebe zerlegt diesen Faden, Stück für Stück. Er wird schwächer, während deine Haut stärker wird.",
+  "schluss": "Gladiatoren soll man mit Darm genäht haben. Vom Tier, zum Glück.",
+  "titel": "Wohin verschwindet der Faden in deiner Haut? 🧵",
+  "beschreibung": "Manche Fäden zieht der Arzt, andere zerlegt dein Körper selbst: ein Wettlauf zwischen Naht und neuer Haut. #Medizin #Körper #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Abgerutscht, Schnitt im Daumen,",
+    "bild": "Küche, junger Mann schneidet Brot, das Messer rutscht weg. Er zieht die Hand zurück und reißt die Augen auf. Die Wunde ist nicht zu sehen.",
+    "kamera": "Halbnah, schneller Schwenk vom Brett hoch ins Gesicht",
+    "ton": "Messer klackt aufs Brett, kurzes Einatmen"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "der Arzt näht.",
+    "bild": "Behandlungsraum: Ein Arzt mit Handschuhen zieht den letzten Knoten am Daumen fest. Der Mann blinzelt vorsichtig durch ein Auge. Sauberer, schmaler Schnitt ohne Blut.",
+    "kamera": "Nahaufnahme Daumen, im Hintergrund unscharf das Gesicht",
+    "ton": "Leises Fadenziehen, Schere schnippt"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Wochen später ist der Faden weg. Keiner hat ihn gezogen.",
+    "bild": "Derselbe Mann am Frühstückstisch dreht seinen Daumen hin und her: nur eine feine Linie, kein Faden. Er schaut verdutzt unter den Tisch.",
+    "kamera": "Halbtotale, langsame Fahrt auf sein ratloses Gesicht",
+    "ton": "Ruhiger Raum, kurzes fragendes Pling"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Die Naht hält nur die Ränder zusammen.",
+    "bild": "Schnittbild durch die Haut: Der Faden läuft als Schlaufe unter dem Spalt durch und zieht beide Hautränder sanft aneinander.",
+    "kamera": "Seitliche Fahrt durch den Hautblock, Tauchen in die Tiefe",
+    "ton": "Weiches Zuziehen wie bei einem Schnürsenkel"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Heilen muss dein Körper: Er spannt neue Fasern durch den Spalt.",
+    "bild": "Extreme Nahaufnahme im Spalt: Längliche Bindegewebszellen kriechen heran und ziehen helle Kollagenfasern von einer Seite zur anderen wie Seile über eine Schlucht.",
+    "kamera": "Kamera schwebt durch die Schlucht, Fasern wachsen links und rechts vorbei",
+    "ton": "Leises Spannen von Seilen, tiefer Körperton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Nach einer Woche hält die Wunde nicht mal ein Zehntel von früher.",
+    "bild": "Schnittbild als Vergleich: links gesunde Haut mit dichtem Fasergeflecht, rechts der Spalt mit wenigen dünnen Fäden. Darüber ein Balken, der nur ein kleines Stück gefüllt ist, Beschriftung: unter 10 %.",
+    "kamera": "Langsamer Schwenk von dicht nach dünn, Stopp auf dem Balken",
+    "ton": "Balken startet und bleibt mit dumpfem Klack sofort stehen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Reißt der Faden jetzt, kann sie wieder aufgehen.",
+    "bild": "Was-wäre-wenn-Moment, bläulich eingefärbt: Im Schnittbild reißt die Fadenschlaufe, die paar neuen Fasern dehnen sich, der Spalt beginnt aufzugehen. Dann friert das Bild ein.",
+    "kamera": "Schneller Zoom auf die Rissstelle, Zeitlupe, Standbild",
+    "ton": "Peitschendes Reißen, dann plötzlich Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Doch Wasser aus deinem Gewebe zerlegt diesen Faden,",
+    "bild": "Das Bild spult zurück, der Faden ist wieder heil. Extreme Nahaufnahme seiner geflochtenen Oberfläche: Wassermoleküle schlüpfen zwischen die Fasern.",
+    "kamera": "Rasante Fahrt vom Faden bis auf die Ebene der Moleküle",
+    "ton": "Rückspulgeräusch, dann feines Tröpfeln"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stück für Stück.",
+    "bild": "Lange Molekülketten im Faden, an denen ein Glied nach dem anderen aufspringt. Kleine Bruchstücke treiben davon.",
+    "kamera": "Kamera gleitet an der Kette entlang",
+    "ton": "Rhythmisches leises Klicken, bei jedem Bruch eins"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Er wird schwächer, während deine Haut stärker wird.",
+    "bild": "Schnittbild im Zeitraffer, der stärkste Moment: Der Faden wird dünner und durchsichtig, gleichzeitig füllt sich der Spalt mit dichten Fasern. Der Faden löst sich auf, und die Haut hält allein.",
+    "kamera": "Langsame Drehung um den Hautblock, dann Auftauchen an die Oberfläche",
+    "ton": "Anschwellender Klang, der sich warm auflöst"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Gladiatoren soll man mit Darm genäht haben.",
+    "bild": "Antiker Behandlungsraum mit Öllampen: Ein griechischer Arzt hält stolz einen feuchten, gedrehten Faden hoch. Ein riesiger Gladiator auf der Liege starrt den Faden an und hält sich erschrocken beide Hände vor den eigenen Bauch.",
+    "kamera": "Nahaufnahme Faden, dann schneller Zoom auf das entsetzte Gesicht",
+    "ton": "Jubel der Arena von draußen, dann ein lautes Schlucken"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Vom Tier, zum Glück.",
+    "bild": "Der Arzt zeigt mit dem Daumen auf ein kauendes Schaf in der Ecke. Der Gladiator atmet auf. Das Schaf hört auf zu kauen.",
+    "kamera": "Totale, dann Ranfahrt auf das erstarrte Schaf",
+    "ton": "Erleichtertes Ausatmen, ein unsicheres Mäh"
+   }
+  ],
+  "quellen": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK539891/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11432777",
+   "https://foliabiologica.lf1.cuni.cz/52/4/109",
+   "https://www.chm.bris.ac.uk/~paulmay/webprojects2004/cheng/Twound.htm",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4174176",
+   "https://www.aafp.org/pubs/afp/issues/2008/1015/p945.html",
+   "https://nursing.virginia.edu/news/flashback-stitches/",
+   "https://jnj.com/our-heritage/history-of-sutures-ethicon"
+  ],
+  "aenderungen": "85 Wörter. Geprüft anhand von Suchauszügen; die Volltexte waren in dieser Umgebung nicht abrufbar. Geändert: 'rund drei Prozent' ließ sich in der eigenen Suche nicht bestätigen. Gefunden wurden etwa 4 Prozent am siebten Tag (Rattenstudie) und weniger als 10 Prozent nach zwei Wochen (schwache Sekundärquelle, eine studentische Webseite der Universität Bristol). Deshalb jetzt 'nicht mal ein Zehntel', die Balkenbeschriftung wurde angepasst. Menschliche Messwerte für genau eine Woche habe ich nicht gefunden. 'diesen Faden' statt 'ihn', weil das nur für auflösbare Fäden gilt; dass andere gezogen werden, steht in der Beschreibung. Bestätigt: Synthetische auflösbare Fäden zerfallen durch Hydrolyse, also durch Wasser. Bei Handwunden sind auflösbare Fäden laut AAFP und einer Studie eine brauchbare Alternative. Die Dauer der Auflösung hängt vom Material ab, von Wochen bis zu mehreren Monaten. Schluss neu geschrieben, weil 'dafür' die antike Naht mit dem Zerfall durch Wasser verband: Darmfäden werden durch Enzyme abgebaut. Nur überliefert, daher 'soll': Der Arzt Galen habe Sehnen von Gladiatoren mit Darm oder Seide genäht. Das nennen nur Sekundärquellen, Galens Originaltext wurde nicht geprüft. Als Tiere nennen sie Schaf oder Pferd, das Schaf im Bild ist also eine Auswahl. Die letzten beiden Bilder wurden an die neue Pointe angepasst."
+ },
+ "22-splitter": {
+  "id": "22-splitter",
+  "skript": "Barfuß über alte Dielen, zack, Splitter im Fuß. Du kriegst ihn nicht raus. Schafft dein Körper das allein? Winzig und ganz oben? Dann kann er mit der alten Haut nach draußen wandern. Steckt er tiefer, rücken Abwehrzellen an, und die Stelle wird rot und dick. Manchmal schwemmt Eiter ihn raus. Und wenn nicht? Zum Fressen ist er den Zellen zu groß. Dann kann dein Körper ihn einmauern. So trug ein Mann fünfundsiebzig Jahre lang eine Kugel in der Hand. Den Schuss hatte er vergessen.",
+  "einleitung": "Barfuß über alte Dielen, zack, Splitter im Fuß. Du kriegst ihn nicht raus. Schafft dein Körper das allein?",
+  "hauptteil": "Winzig und ganz oben? Dann kann er mit der alten Haut nach draußen wandern. Steckt er tiefer, rücken Abwehrzellen an, und die Stelle wird rot und dick. Manchmal schwemmt Eiter ihn raus. Und wenn nicht? Zum Fressen ist er den Zellen zu groß. Dann kann dein Körper ihn einmauern.",
+  "schluss": "So trug ein Mann fünfundsiebzig Jahre lang eine Kugel in der Hand. Den Schuss hatte er vergessen.",
+  "titel": "Was dein Körper mit einem Splitter macht 🦶",
+  "beschreibung": "Rausschieben, rausschwemmen oder einmauern: Dein Körper hat mehrere Pläne gegen Splitter. Sitzt einer tief, tut weh oder eitert, gehört er trotzdem zum Arzt. #Splitter #Körper #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Barfuß über alte Dielen,",
+    "bild": "Nackte Füße laufen schnell über einen rauen Holzboden, vorn steht ein feiner Span aus einer Diele hoch.",
+    "kamera": "Bodennahe Fahrt neben den Füßen her, der Span kommt näher",
+    "ton": "Tapsende Schritte, Holz knarzt"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "zack, Splitter im Fuß.",
+    "bild": "Eine Frau erstarrt mitten im Schritt, hüpft auf einem Bein und verzieht das Gesicht.",
+    "kamera": "Harter Schnitt auf Halbtotale, leichter Ruck",
+    "ton": "Kurzes Pieksen, unterdrücktes Aua"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Du kriegst ihn nicht raus. Schafft dein Körper das allein?",
+    "bild": "Sie sitzt auf der Treppe, den Fuß auf dem Knie, und die Pinzette rutscht ab. Sie lässt sie sinken und starrt ihre Fußsohle fragend an.",
+    "kamera": "Nahaufnahme Pinzette und dunkler Strich unter der Haut, dann hoch ins Gesicht",
+    "ton": "Metallisches Klicken der Pinzette, dann Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Winzig und ganz oben? Dann kann er mit der alten Haut nach draußen wandern.",
+    "bild": "Schnittbild der oberen Hautschicht im Zeitraffer: Von unten schieben neue Zellen nach, oben lösen sich flache Schüppchen. Ein winziger Splitter fährt wie auf einer Rolltreppe nach oben und fällt ab.",
+    "kamera": "Seitlicher Schnitt, Kamera steigt mit dem Splitter nach oben",
+    "ton": "Sanftes Rattern einer Rolltreppe, kleines Plopp"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Steckt er tiefer,",
+    "bild": "Kamera taucht am Schnittbild nach unten: Ein größerer Holzsplitter ragt wie ein Baumstamm tief ins rosa Gewebe.",
+    "kamera": "Schneller Sturz in die Tiefe, Stopp vor dem riesigen Holz",
+    "ton": "Tiefer, dumpfer Einschlag"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "rücken Abwehrzellen an,",
+    "bild": "Helle, weiche Abwehrzellen quetschen sich aus einem Blutgefäß und kriechen von allen Seiten auf das Holz zu.",
+    "kamera": "Extreme Nahaufnahme, Kamera bewegt sich mitten im Zellstrom",
+    "ton": "Schnelles leises Blubbern, Puls schlägt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und die Stelle wird rot und dick.",
+    "bild": "Außenansicht der Fußsohle: Rund um den dunklen Strich wird die Haut rosig und wölbt sich leicht. Die Frau tippt vorsichtig darauf und zuckt.",
+    "kamera": "Nahaufnahme mit langsamer Ranfahrt",
+    "ton": "Pochender Herzschlag"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Manchmal schwemmt Eiter ihn raus.",
+    "bild": "Schnittbild, sachlich und stilisiert: Helle Flüssigkeit sammelt sich um den Splitter, der Druck steigt, die Haut öffnet sich an einem Punkt und das Holz gleitet hinaus.",
+    "kamera": "Kamera folgt dem Splitter von innen nach außen",
+    "ton": "Steigender Druckton, dann erleichtertes Plopp"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Und wenn nicht? Zum Fressen ist er den Zellen zu groß.",
+    "bild": "Der Splitter steckt noch fest. Eine einzelne Fresszelle legt sich um seine riesige Spitze, dehnt sich so weit sie kann und rutscht wieder ab. Mehrere Zellen verschmelzen zu einer großen.",
+    "kamera": "Extreme Nahaufnahme, dann Rückfahrt, die den Größenunterschied zeigt",
+    "ton": "Gummiartiges Dehnen, Zurückschnalzen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dann kann dein Körper ihn einmauern.",
+    "bild": "Der stärkste Moment: Von allen Seiten legen sich Fasern Schicht um Schicht um den Splitter, bis er in einer festen, hellen Kapsel verschwindet.",
+    "kamera": "Kreisfahrt um den Splitter, letzter Blick durch die Lücke, dann zu",
+    "ton": "Schwere Steine setzen auf, die letzte Tür fällt zu"
+   },
+   {
+    "teil": "schluss",
+    "satz": "So trug ein Mann fünfundsiebzig Jahre lang",
+    "bild": "Schnelle Zeitreise mit gleichbleibender Handhaltung: Kinderhand, junge Hand am Pflug, alte Hand am Gehstock. In jeder Handfläche schimmert ein geheimnisvoller Punkt.",
+    "kamera": "Drei schnelle Überblendungen auf gleicher Position",
+    "ton": "Tickende Uhr, die immer schneller läuft"
+   },
+   {
+    "teil": "schluss",
+    "satz": "eine Kugel in der Hand.",
+    "bild": "Alter Bauer mit wettergegerbtem Gesicht betrachtet eine Beule in seiner linken Handfläche. Röntgenblick: Darin leuchtet eine alte, angerostete Kugel in ihrer Kapsel.",
+    "kamera": "Nahaufnahme Hand, Übergang in den Röntgenblick",
+    "ton": "Elektrisches Summen, leises Ping auf Metall"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Den Schuss hatte er vergessen.",
+    "bild": "In der Praxis zeigt die Ärztin ihm die Kugel in einer Metallschale. Er überlegt, hebt den Finger und macht ein Gesicht wie: Ach ja, da war was.",
+    "kamera": "Halbnah, langsame Ranfahrt auf seine Miene",
+    "ton": "Kugel rollt in der Schale, dann ein trockenes Ach"
+   }
+  ],
+  "quellen": [
+   "https://www.seattlechildrens.org/conditions/a-z/sliver-or-splinter",
+   "https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor",
+   "https://www.livescience.com/65710-should-you-always-remove-splinters.html",
+   "https://dermnetnz.org/topics/foreign-body-granuloma",
+   "https://radiopaedia.org/articles/foreign-body-reaction?lang=us",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366708/figure/F1",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7368181"
+  ],
+  "aenderungen": "84 Wörter. Geprüft anhand von Suchauszügen; die Volltexte waren in dieser Umgebung nicht abrufbar. Geändert: 'Sitzt er flach' zu 'Winzig und ganz oben', weil Seattle Children's und Cleveland Clinic das Herauswandern nur für sehr kleine Splitter in der obersten Hautschicht beschreiben. Den Satz zum Fressen gestrafft. Schluss auf zwei Sätze verdichtet und an das Einmauern angebunden ('So trug ein Mann'). Die Bildfolge im Schluss ist umgestellt: erst die Zeitreise, dann die Enthüllung der Kugel. 'Gewehrkugel' im Bild zu 'Kugel' geändert, weil der Waffentyp nicht belegt ist. Bestätigt: Eiter kann kleine Splitter mit hinausbefördern, aber nicht verlässlich, daher 'manchmal'. Zu große Fremdkörper werden von verschmolzenen Fresszellen umgeben und können eingekapselt werden. Holz versucht der Körper laut Radiopaedia eher abzubauen, eine Kapsel bildet sich, wenn das nicht ganz gelingt, daher 'kann'. Der Kugelfall ist ein einzelner Fallbericht von 2020: 84-jähriger früherer Bauer, Kugel in der linken Handfläche, 75 Jahre ohne Beschwerden dort, erst dann eine entzündete Beule. Eingetreten war sie als Abpraller am Handgelenk. An die Verletzung erinnerte er sich erst nach dem Befund, darauf beruht 'vergessen'. Sein Alter beim Schuss steht nicht in den Auszügen, die Kinderhand ist aus 84 minus 75 errechnet; den Schuss selbst nicht zeigen. Der Hinweis auf den Arzt bleibt in der Beschreibung."
+ },
+ "23-blutgefaesse": {
+  "id": "23-blutgefaesse",
+  "skript": "Dieser Mann wickelt seine feinsten Adern um die Erde. Zweimal soll das reichen, doch vor der halben Runde ist Schluss. Sie sind so eng, dass sich Blutkörperchen durchquetschen. Weil keiner alle nachmessen kann, hat ein Nobelpreisträger vor rund hundert Jahren hochgerechnet. Er kam auf hunderttausend Kilometer. Stell dir vor, das stimmt: Dann bräuchten sie ein Drittel deines Blutes. Doch er hatte zu viele angenommen und mit fünfzig Kilo Muskeln gerechnet. Heute schätzt man neuntausend bis neunzehntausend. Das reicht trotzdem von Berlin bis Tokio, ohne Umsteigen.",
+  "einleitung": "Dieser Mann wickelt seine feinsten Adern um die Erde. Zweimal soll das reichen, doch vor der halben Runde ist Schluss.",
+  "hauptteil": "Sie sind so eng, dass sich Blutkörperchen durchquetschen. Weil keiner alle nachmessen kann, hat ein Nobelpreisträger vor rund hundert Jahren hochgerechnet. Er kam auf hunderttausend Kilometer. Stell dir vor, das stimmt: Dann bräuchten sie ein Drittel deines Blutes. Doch er hatte zu viele angenommen und mit fünfzig Kilo Muskeln gerechnet.",
+  "schluss": "Heute schätzt man neuntausend bis neunzehntausend. Das reicht trotzdem von Berlin bis Tokio, ohne Umsteigen.",
+  "titel": "Reichen deine Adern wirklich zweimal um die Erde?",
+  "beschreibung": "Hunderttausend Kilometer Adern? Die berühmte Zahl stammt aus einer alten Hochrechnung mit zu großzügigen Annahmen, neuere Schätzungen für die feinsten Gefäße liegen deutlich darunter. #Körper #Mythos #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Dieser Mann wickelt seine feinsten Adern um die Erde.",
+    "bild": "Ein Mann im Jogginganzug läuft auf einer kleinen Weltkugel und zieht einen leuchtend roten Faden von einer großen Spule hinter sich her, stolzes Grinsen",
+    "kamera": "Totale, Kamera fliegt seitlich mit der Kugel mit",
+    "ton": "schnelle Schritte, surrende Spule"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Zweimal soll das reichen,",
+    "bild": "Die Kugel von oben: Zwei gestrichelte Ringe zeigen die geplante Strecke, der Mann hält zwei Finger hoch",
+    "kamera": "Vogelperspektive, schneller Zoom nach unten",
+    "ton": "zwei helle Pings"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "doch vor der halben Runde ist Schluss.",
+    "bild": "Der Faden strafft sich, die Spule ist leer, der Mann bleibt ruckartig stehen und schaut verdutzt auf das Fadenende in seiner Hand",
+    "kamera": "Nahaufnahme auf Hand und Gesicht, kurzer Ruck",
+    "ton": "Gummiband-Schnalzen, dann Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Sie sind so eng, dass sich Blutkörperchen durchquetschen.",
+    "bild": "Schnittbild durch ein haarfeines Gefäß: Rote Blutkörperchen verbiegen sich und rutschen eins nach dem anderen durch die enge Röhre",
+    "kamera": "Fahrt in den Faden hinein, dann extreme Nahaufnahme im Gefäß",
+    "ton": "weiches Quetschen, leiser Herzschlag"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Weil keiner alle nachmessen kann,",
+    "bild": "Eine Ärztin mit winzigem Lineal steht vor einem durchsichtigen Arm voller verästelter Äderchen und lässt entmutigt die Schultern sinken",
+    "kamera": "Halbtotale, Zoom zurück, das Netz wird immer größer",
+    "ton": "Papier raschelt, Seufzer"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "hat ein Nobelpreisträger vor rund hundert Jahren hochgerechnet.",
+    "bild": "Labor der Zwanzigerjahre: Ein frei erfundener Forscher im Kittel rechnet an einer Tafel, neben ihm ein Mikroskop mit einem winzigen Stück Muskel",
+    "kamera": "Kamerafahrt vom Mikroskop hoch zur Tafel",
+    "ton": "Kreide quietscht, Uhr tickt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Er kam auf hunderttausend Kilometer.",
+    "bild": "Ein alter mechanischer Kilometerzähler rattert hoch und bleibt bei 100.000 stehen, dahinter dreht sich die Erde mit rotem Faden",
+    "kamera": "Frontal, schneller Zoom auf die Zahl",
+    "ton": "Rattern, Glocke"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, das stimmt:",
+    "bild": "Röntgenblick: Im Körper des Mannes wuchern die feinen Äderchen durch Arme und Beine, er schaut erschrocken an sich herunter",
+    "kamera": "Halbtotale, Kamera kreist um ihn",
+    "ton": "anschwellendes Rauschen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dann bräuchten sie ein Drittel deines Blutes.",
+    "bild": "Der Körper als durchsichtiger Behälter: Der Blutstand sinkt um ein Drittel, die abgezogene Menge fließt in das Adernetz der Muskeln",
+    "kamera": "Schnittbild von vorn, langsam näher an den sinkenden Pegel",
+    "ton": "Gluckern, tiefer Basston"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Doch er hatte zu viele angenommen",
+    "bild": "Schnittbild zweier Muskelstücke: Links wenige rote Punkte, rechts ploppen immer mehr Punkte auf, bis das Stück fast ganz rot ist",
+    "kamera": "Extreme Nahaufnahme, schneller Schwenk von links nach rechts",
+    "ton": "immer schnelleres Ploppen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und mit fünfzig Kilo Muskeln gerechnet.",
+    "bild": "Der Mann bläht sich zum absurd breiten Muskelpaket auf, der Jogginganzug spannt, dann schrumpft er mit einem Pfiff zurück und zuckt verlegen mit den Schultern",
+    "kamera": "Froschperspektive, Kamera weicht vor den Muskeln zurück",
+    "ton": "Aufpumpen, Stoff knarzt, Luft entweicht"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Heute schätzt man neuntausend bis neunzehntausend.",
+    "bild": "Der Kilometerzähler rattert rückwärts und pendelt zwischen 9.000 und 19.000, der Mann atmet erleichtert auf",
+    "kamera": "Nahaufnahme auf den Zähler, Schwenk zum Gesicht",
+    "ton": "Rückwärtsrattern, Klick"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Das reicht trotzdem von Berlin bis Tokio, ohne Umsteigen.",
+    "bild": "Der rote Faden spannt sich vom Berliner Fernsehturm bis Tokio, der Mann saust mit Koffer an ihm entlang wie an einer Seilrutsche und winkt",
+    "kamera": "Totale der Erdkugel, rasante Mitfahrt bis zur Ankunft",
+    "ton": "Seilrutschen-Sirren, Bahnhofsgong"
+   }
+  ],
+  "quellen": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867635",
+   "https://wikiwand.com/en/articles/August_Krogh",
+   "https://aidarkezio.netlify.app/blogs/blood-vessel-myth",
+   "https://gigazine.net/gsc_news/en/20241113-internet-lie/",
+   "https://www.bme.rochester.edu/research/red-blood-cells.html",
+   "https://pubs.rsc.org/en/content/getauthorversionpdf/C5SM01282A"
+  ],
+  "aenderungen": "Quellen nur als Suchauszüge gesehen, die Seiten selbst ließen sich hier nicht öffnen. GEÄNDERT: 'Da drin' hatte keinen klaren Bezug, jetzt 'Sie sind so eng'. Reihenfolge gedreht: erst die Zahl, dann das Gedankenspiel mit dem Blut, dann der Rechenfehler als Auflösung. Neu sind die fünfzig Kilo Muskeln samt eigenem Bild. BELEGT: Krogh kam auf 100.000 km und rechnete mit 2.000 Kapillaren pro Quadratmillimeter und 50 kg Muskeln. Die Übersichtsarbeit hält 300 und etwa 23 kg für realistischer. Das Drittel des Blutes ist ebenfalls belegt, gilt dort aber für das Kapillarnetz der Skelettmuskeln in Ruhe. OFFEN: Die 9.000 bis 19.000 km fand ich nur in Sekundärquellen (Wikipedia-Spiegel, ein Blog), die auf Poole und Kollegen 2021 verweisen. Die Originalarbeit bitte vor dem Upload prüfen. Kroghs Zahl bezieht sich auf Muskelkapillaren, die neue Spanne laut Sekundärquellen auf das Kapillarnetz des Körpers. Beide meinen nicht alle Blutgefäße, deshalb 'feinste Adern'. Der Titel spricht verkürzt von 'Adern', weil der Mythos so erzählt wird. EIGENE RECHNUNG: Berlin bis Tokio sind rund 8.920 km Luftlinie, passt also knapp auch zur unteren Schätzung. Bei rund 40.000 km Erdumfang bleiben selbst 19.000 km unter einer halben Runde. Der Forscher im Bild soll niemandem ähnlich sehen."
+ },
+ "24-ruestung": {
+  "id": "24-ruestung",
+  "skript": "Da schießt jemand auf eine fast fertige Rüstung, und der Schmied hat nichts dagegen. Warum? Im Krieg fliegen Bleikugeln, also wird der Stahl vorher getestet. Das weiche Blei drückt sich platt, und die Wucht verteilt sich. Hält der Stahl, bleibt nur eine Delle. Aber Musketen schlagen härter zu als Pistolen. Stell dir vor, du machst alles dicker: Du kämst kaum noch vorwärts. Deshalb blieben oft nur Helm und Brustpanzer übrig. Heute würdest du die Delle reklamieren. Damals war sie das Gütesiegel.",
+  "einleitung": "Da schießt jemand auf eine fast fertige Rüstung, und der Schmied hat nichts dagegen. Warum?",
+  "hauptteil": "Im Krieg fliegen Bleikugeln, also wird der Stahl vorher getestet. Das weiche Blei drückt sich platt, und die Wucht verteilt sich. Hält der Stahl, bleibt nur eine Delle. Aber Musketen schlagen härter zu als Pistolen. Stell dir vor, du machst alles dicker: Du kämst kaum noch vorwärts. Deshalb blieben oft nur Helm und Brustpanzer übrig.",
+  "schluss": "Heute würdest du die Delle reklamieren. Damals war sie das Gütesiegel.",
+  "titel": "Warum man auf neue Rüstungen geschossen hat",
+  "beschreibung": "Manche Rüstungen wurden vor der Fertigstellung mit Pistole oder Muskete beschossen. Blieb nur eine Delle, sprach das für guten Stahl. #Rüstung #Geschichte #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Da schießt jemand auf eine fast fertige Rüstung,",
+    "bild": "Werkstatt eines Plattners um 1600: Mündungsfeuer blitzt aus einer Radschlosspistole, Pulverrauch schießt durchs Bild, der leere Brustpanzer auf dem Holzständer wackelt.",
+    "kamera": "Nahaufnahme über den Lauf, Schärfe springt von der Pistole zur Rüstung",
+    "ton": "Lauter Knall, Metallschlag, Nachhall"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "und der Schmied hat nichts dagegen.",
+    "bild": "Der Rauch zieht ab. Der Schmied steht mit verschränkten Armen in sicherem Abstand daneben und nickt zufrieden.",
+    "kamera": "Schneller Schwenk zum Schmied, dann Halbnah",
+    "ton": "Zischender Rauch, zufriedenes Brummen"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Warum?",
+    "bild": "Ein junger Lehrling schaut mit offenem Mund vom Schmied zur Rüstung und wieder zurück.",
+    "kamera": "Extreme Nahaufnahme des Gesichts, leichter Zoom",
+    "ton": "Kurze Stille, ein Schlucken"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Im Krieg fliegen Bleikugeln,",
+    "bild": "Schlachtfeld im Morgennebel: Reiter in Rüstungen galoppieren, im Rauch blitzt Mündungsfeuer. Keine Verletzten.",
+    "kamera": "Totale, seitliche Mitfahrt neben den Pferden",
+    "ton": "Hufe, dumpfe Schüsse in der Ferne"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "also wird der Stahl vorher getestet.",
+    "bild": "Zurück in der Werkstatt, derselbe Schuss noch einmal in Zeitlupe: Die Bleikugel fliegt durch den Rauch auf den leeren Brustpanzer zu.",
+    "kamera": "Kamera fliegt in Zeitlupe neben der Kugel her",
+    "ton": "Gedehntes Sausen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Das weiche Blei drückt sich platt, und die Wucht verteilt sich.",
+    "bild": "Schnittbild durch Kugel und Stahlplatte: Die Kugel wird zur flachen Scheibe, im Stahl laufen farbige Druckwellen nach außen, die Platte wölbt sich leicht.",
+    "kamera": "Schnittbild, Super-Zeitlupe, langsame Kreisfahrt",
+    "ton": "Tiefer Metallschlag, langes Nachklingen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Hält der Stahl, bleibt nur eine Delle.",
+    "bild": "Die platte Kugel fällt zu Boden. Im polierten Stahl sitzt eine runde Delle, der Schmied fährt mit dem Finger darüber und lächelt.",
+    "kamera": "Nahaufnahme der Delle, dann Schwenk hoch zum Gesicht",
+    "ton": "Blei klimpert auf Stein, Aufatmen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber Musketen schlagen härter zu als Pistolen.",
+    "bild": "Ein Soldat legt eine lange, schwere Muskete auf eine Gabelstütze. Daneben wirkt die Pistole winzig. Das Lächeln des Schmieds verschwindet.",
+    "kamera": "Froschperspektive entlang des Laufs, dann schneller Schwenk zum Schmied",
+    "ton": "Schweres Aufsetzen, dunkler Spannungston"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, du machst alles dicker: Du kämst kaum noch vorwärts.",
+    "bild": "Gedankenspiel: Die Platten an einem Reiter werden immer dicker, bis er wie ein Tresor aussieht. Er schafft einen winzigen Schritt, sein Pferd schaut ungläubig zu.",
+    "kamera": "Kreisfahrt um den Mann, am Ende Totale mit Pferd",
+    "ton": "Klonk bei jeder neuen Schicht, Quietschen, Schnauben"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Deshalb blieben oft nur Helm und Brustpanzer übrig.",
+    "bild": "Arm- und Beinplatten lösen sich und fallen scheppernd ab. Übrig bleibt ein Reiter mit Helm, Brust- und Rückenpanzer, der sich erleichtert streckt.",
+    "kamera": "Halbtotale, Fahrt von den Füßen nach oben",
+    "ton": "Scheppern, erleichtertes Seufzen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Heute würdest du die Delle reklamieren.",
+    "bild": "Heutiger Laden: Ein Kunde zeigt empört auf eine kleine Delle in seinem neuen Toaster, die Verkäuferin zieht die Augenbrauen hoch.",
+    "kamera": "Harter Schnitt, Nahaufnahme der Delle, schnelle Rückfahrt",
+    "ton": "Ladenglocke, empörtes Räuspern"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Damals war sie das Gütesiegel.",
+    "bild": "Werkstatt um 1600: Der Käufer entdeckt die Delle im Brustpanzer, strahlt und reicht sofort seinen Geldbeutel herüber. Der Schmied grinst.",
+    "kamera": "Halbnah auf beide, langsamer Zoom auf die glänzende Delle",
+    "ton": "Münzen klimpern, heller Metallton"
+   }
+  ],
+  "quellen": [
+   "https://metmuseum.org/art/collection/search/22258",
+   "https://metmuseum.org/art/collection/search/24985",
+   "https://www.metmuseum.org/essays/fashion-in-european-armor-1600-1700",
+   "https://museum-joanneum.at/fileadmin/user_upload/02_Landeszeughaus/Standortuebersicht/Landeszeughaus_Begleitheft_DE_20230623_ANSICHT__002_.pdf",
+   "https://en.wikipedia.org/wiki/Cuirassier",
+   "https://en.wikipedia.com/wiki/Terminal_ballistics",
+   "https://wratislavia.antiqua.uwr.edu.pl/wp-content/uploads/sites/573/2025/02/10-What-can-scientific-analysis-tell-us-about-the-effectiveness-of-medieval-arms-and-armour.pdf",
+   "https://firearmshistory.blogspot.com/2016/01/effectiveness-of-old-firearms-i.html"
+  ],
+  "aenderungen": "Jetzt 81 Wörter. Einleitung neu: Der Schuss fällt sofort im ersten Bild, und der Widerspruch (der Schmied hat nichts dagegen) wirft die Frage auf. Der Hauptteil zeigt denselben Schuss in Zeitlupe. 'Muss vorher einen Treffer aushalten' zu 'wird vorher getestet' abgeschwächt. 'Nur der Panzer am Oberkörper' war zu eng: Laut Metropolitan Museum blieben vor allem Kopf, Oberkörper und Hände geschützt, deshalb 'Helm und Brustpanzer' mit 'oft'. Schluss auf zwei Sätze gestrafft. 'Ritter' aus Titel und Hashtag entfernt, weil es um Rüstungen um 1600 geht. PRÜFSTAND: Nur Wikipedia (Cuirassier) wurde als Seite abgefragt. Alle anderen Quellen, auch das Metropolitan Museum (Seite von hier nicht erreichbar), wurden nur über Suchauszüge gesehen. Belegt: Beschuss mit Pistole oder Muskete vor der Fertigstellung und Dellen als Nachweis der Stahlqualität (Metropolitan Museum), Dellen von Beschussproben an gelieferten Stücken (Landeszeughaus Graz), schwerere Rüstungen gegen Feuerwaffen (Metropolitan Museum), mehr Energie bei der Muskete (rund 4444 Joule gegen 917 Joule bei einer Radschlosspistole, Fachaufsatz von Williams). Das Plattdrücken und Verteilen der Wucht stützt sich auf den allgemeinen Wikipedia-Artikel zur Endballistik, nicht auf Messungen an Rüstungen. EINSCHRÄNKUNGEN: Nicht jede Rüstung wurde beschossen, und nicht jede hielt: In einem Grazer Versuch durchschlug eine Pistolenkugel einen alten Brustpanzer (nur über einen Blog gesehen). Deshalb 'Hält der Stahl'. Neben dem Gewicht nennt das Museum auch veränderte Taktik als Grund für das Weglassen von Teilen; das fehlt im Text aus Platzgründen. 'Kaum noch vorwärts' ist als Gedankenspiel zugespitzt. Die Reaktionen von Schmied und Käufer sind erfundene Szenen. Beim Probeschuss steckt nie ein Mensch in der Rüstung, das Laden wird nicht gezeigt."
+ },
+ "25-saege": {
+  "id": "25-saege",
+  "skript": "Seine Hand rutscht ab, direkt in die laufende Kreissäge. Trotzdem bleibt nur ein kleiner Schnitt. Durch dieses Sägeblatt läuft ein schwaches elektrisches Signal. Trockenes Holz stört es kaum, aber dein Körper leitet Strom. Sobald ein Zahn deine Haut berührt, wird das Signal schwächer. Dann schmilzt ein Draht, und eine Feder rammt einen Aluminiumblock ins Blatt. Eine normale Säge würde jetzt weiterlaufen. Diese steht still, laut Hersteller in weniger als fünf Tausendstelsekunden. Danach sind Bremse und Blatt meistens Schrott. Aber die kannst du nachkaufen, Finger nicht.",
+  "einleitung": "Seine Hand rutscht ab, direkt in die laufende Kreissäge. Trotzdem bleibt nur ein kleiner Schnitt.",
+  "hauptteil": "Durch dieses Sägeblatt läuft ein schwaches elektrisches Signal. Trockenes Holz stört es kaum, aber dein Körper leitet Strom. Sobald ein Zahn deine Haut berührt, wird das Signal schwächer. Dann schmilzt ein Draht, und eine Feder rammt einen Aluminiumblock ins Blatt. Eine normale Säge würde jetzt weiterlaufen. Diese steht still, laut Hersteller in weniger als fünf Tausendstelsekunden.",
+  "schluss": "Danach sind Bremse und Blatt meistens Schrott. Aber die kannst du nachkaufen, Finger nicht.",
+  "titel": "Diese Kreissäge erkennt deinen Finger",
+  "beschreibung": "Ein schwaches Signal im Sägeblatt verrät, ob es Holz oder Haut berührt, dann opfert sich die Bremse. Bitte niemals ausprobieren, auch mit dieser Technik kannst du dich verletzen. #Technik #Erfindung #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Seine Hand rutscht ab, direkt in die laufende Kreissäge.",
+    "bild": "Werkstatt: Ein Tischler schiebt ein Brett über die Tischkreissäge, das Brett ruckt, seine Hand rutscht nach vorn. Seine Augen werden groß. Schnitt kurz vor der Berührung.",
+    "kamera": "Tiefe Fahrt über den Tisch auf das Blatt zu, dann Schnitt auf das Gesicht",
+    "ton": "Lautes Sägen, dann ein harter Knall"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Trotzdem bleibt nur ein kleiner Schnitt.",
+    "bild": "Plötzliche Stille, das Blatt ist verschwunden. Der Tischler hebt zitternd die Hand: alle Finger da, an einer Fingerkuppe nur eine feine rote Linie. Ungläubig schaut er in den leeren Schlitz im Sägetisch.",
+    "kamera": "Nahaufnahme der Hand, Schärfe wandert auf sein verblüfftes Gesicht",
+    "ton": "Stille, schnelles Atmen, leises Nachklingen von Metall"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Durch dieses Sägeblatt läuft ein schwaches elektrisches Signal.",
+    "bild": "Röntgenblick durch den Sägetisch: Das drehende Blatt schimmert in einem ruhigen blauen Puls, daneben sitzt die Bremskassette.",
+    "kamera": "Kamera taucht durch die Tischplatte nach unten",
+    "ton": "Gleichmäßiges Summen und Pulsieren"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Trockenes Holz stört es kaum,",
+    "bild": "Die Zähne schneiden durch ein Brett, Späne fliegen, der blaue Puls bleibt gleichmäßig.",
+    "kamera": "Extreme Nahaufnahme, Zeitlupe entlang der Zähne",
+    "ton": "Gedämpftes Sägen, Puls bleibt ruhig"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "aber dein Körper leitet Strom.",
+    "bild": "Durchsichtiger Umriss des Tischlers: Vom Finger aus breitet sich ein sanftes Leuchten durch Arm und Oberkörper aus.",
+    "kamera": "Fahrt vom Finger den Arm hinauf zum ganzen Körper",
+    "ton": "Aufsteigender heller Ton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Sobald ein Zahn deine Haut berührt, wird das Signal schwächer.",
+    "bild": "Eingefrorener Moment: Eine Zahnspitze tippt gerade so an die Haut. Der blaue Puls wird flacher und springt auf Orange.",
+    "kamera": "Makroaufnahme, Zeit steht fast still, langsame Kreisfahrt",
+    "ton": "Alles verstummt, ein einzelner Warnton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dann schmilzt ein Draht,",
+    "bild": "Blick in die Bremskassette: Ein dünner Haltedraht glüht hell auf und reißt.",
+    "kamera": "Schnittbild, extreme Nahaufnahme",
+    "ton": "Kurzes Zischen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und eine Feder rammt einen Aluminiumblock ins Blatt.",
+    "bild": "Die Feder schnellt auseinander und stößt den Aluminiumblock in die Zähne. Das Metall staucht sich, das Blatt gräbt sich fest.",
+    "kamera": "Schnittbild, Super-Zeitlupe, Kamera wackelt beim Aufprall",
+    "ton": "Federschlag, wuchtiges Metallkrachen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Eine normale Säge würde jetzt weiterlaufen.",
+    "bild": "Geteiltes Bild: Links läuft eine gewöhnliche Säge weiter und zerteilt ein Brett, keine Hand in der Nähe. Rechts blockiert der Aluminiumblock das Blatt.",
+    "kamera": "Zwei Ansichten nebeneinander, langsamer Zoom auf die rechte Seite",
+    "ton": "Links Sägegeräusch, rechts Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Diese steht still, laut Hersteller in weniger als fünf Tausendstelsekunden.",
+    "bild": "Das blockierte Blatt taucht durch seinen eigenen Schwung unter die Tischplatte. Eine große Stoppuhr mit Tausendstelanzeige bleibt vor der Fünf stehen, darüber erstarrt der Tischler mitten im Schreck.",
+    "kamera": "Seitliches Schnittbild, Fahrt nach unten mit dem Blatt, dann Rückfahrt in die Totale",
+    "ton": "Dumpfer Schlag nach unten, Uhr klickt"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Danach sind Bremse und Blatt meistens Schrott.",
+    "bild": "Auf der Werkbank liegt das Sägeblatt, fest verkeilt im zerknautschten Aluminiumblock. Der Tischler zieht mit Handschuhen vergeblich daran.",
+    "kamera": "Nahaufnahme, langsame Kreisfahrt um das verkeilte Teil",
+    "ton": "Knarzen, angestrengtes Stöhnen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Aber die kannst du nachkaufen, Finger nicht.",
+    "bild": "Im Laden legt er ein neues Blatt und eine neue Bremse auf die Theke. Dann schaut er auf seine zehn Finger, wackelt mit allen und grinst. Am Zeigefinger klebt ein buntes Kinderpflaster.",
+    "kamera": "Halbnah, Zoom auf die wackelnden Finger",
+    "ton": "Kasse klingelt, fröhlicher Schlusston"
+   }
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/SawStop",
+   "https://www.sawstop.com/?p=451",
+   "https://www.sawstop.com/?p=732",
+   "https://www.woodcraft.com/blogs/shop-knowledge-guides/sawstop-table-saw-safety-system-how-it-works-with-video-woodcraft",
+   "https://cloud.wikis.utexas.edu/wiki/x/IoBIAg",
+   "https://www.leevalley.com/en-us/discover/post-purchase/sawstop-table-saws/sawstop-table-saw-troubleshooting"
+  ],
+  "aenderungen": "Jetzt 85 Wörter. Einleitung auf zwei Sätze gekürzt, die Frage entsteht nun durch den Widerspruch statt durch 'Wie geht das?'. 'Verändert es sich' zu 'wird das Signal schwächer' präzisiert (Wikipedia: Signal fällt bei Hautkontakt ab). Draht und Feder zu einem Satz verbunden, 'Aluminium' zu 'Aluminiumblock'. Pointe geschärft: 'Finger nicht'. Beschreibung um einen Warnhinweis ergänzt. PRÜFSTAND: Wikipedia (SawStop) wurde als Seite abgefragt, alle anderen Quellen nur über Suchauszüge gesehen. Belegt: schwaches Signal im Blatt, Abfall bei Hautkontakt, Feder mit Aluminiumblock, Abtauchen des Blatts, Bremskassette nur einmal verwendbar, Blatt laut Hersteller fast immer zu ersetzen. Der schmelzende Haltedraht ist bei Wikipedia beschrieben, dazu kommt nur eine Händlerbeschreibung; Herstellerunterlagen dazu habe ich nicht gesehen. EINSCHRÄNKUNGEN: Die Stoppzeit ist eine Herstellerangabe und so gekennzeichnet. 'Nur ein kleiner Schnitt' gilt für die gezeigte, gestellte Szene: Laut Wikipedia ist es typischerweise eine leichte statt einer schweren Verletzung, eine Garantie ist das nicht. Eine unabhängige Studie zur Schwere der Schnitte habe ich nicht gefunden. Beim Selbstversuch des Erfinders blieb der Finger heil, es tat aber weh und blutete stark; das bleibt im Skript weg, damit es niemand nachmacht. 'Trockenes Holz' bleibt, weil das System bei sehr nassem oder frischem Holz abgeschaltet werden muss und dann nicht schützt. 'Meistens' bezieht sich auf das Blatt, die Bremskassette ist immer verbraucht. Kein Markenname und kein Logo im Bild."
+ },
+ "26-biene": {
+  "id": "26-biene",
+  "skript": "Diese Biene sticht eine fremde Biene und fliegt einfach weiter. Dann sticht sie dich, und das kostet sie das Leben. Ihr Stachel hat winzige Widerhaken. Im harten Insektenpanzer finden sie keinen Halt, aber in deiner elastischen Haut haken sie sich fest. Stell dir vor, sie wäre eine Hummel: Sie käme locker wieder raus. Doch sobald die Honigbiene wegwill, reißt ihr ganzer Stachelapparat ab. Der pumpt allein weiter Gift, manchmal noch eine Minute. Zurück bleibt ein Alarmduft für ihre Schwestern. Und der riecht ausgerechnet nach Banane.",
+  "einleitung": "Diese Biene sticht eine fremde Biene und fliegt einfach weiter. Dann sticht sie dich, und das kostet sie das Leben.",
+  "hauptteil": "Ihr Stachel hat winzige Widerhaken. Im harten Insektenpanzer finden sie keinen Halt, aber in deiner elastischen Haut haken sie sich fest. Stell dir vor, sie wäre eine Hummel: Sie käme locker wieder raus. Doch sobald die Honigbiene wegwill, reißt ihr ganzer Stachelapparat ab. Der pumpt allein weiter Gift, manchmal noch eine Minute.",
+  "schluss": "Zurück bleibt ein Alarmduft für ihre Schwestern. Und der riecht ausgerechnet nach Banane.",
+  "titel": "Warum dieser Stich die Biene das Leben kostet",
+  "beschreibung": "Andere Insekten kann eine Honigbiene mehrmals stechen, in unserer Haut wird ihr Stachel zur Falle. Weil er danach weiterpumpt, solltest du ihn schnell entfernen. #Biene #Tierfakten #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Diese Biene sticht eine fremde Biene",
+    "bild": "Am Flugloch eines Bienenstocks ringt eine Wächterin mit einer fremden Biene und setzt den Stachel an",
+    "kamera": "Nahaufnahme auf Augenhöhe der Bienen, leicht wackelnd",
+    "ton": "aggressives Summen, kurzes Zack"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "und fliegt einfach weiter.",
+    "bild": "Die Wächterin löst sich mühelos und schwirrt über eine sonnige Wiese davon",
+    "kamera": "Totale, Kamera fliegt hinter ihr her",
+    "ton": "fröhliches Summen, Wind"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Dann sticht sie dich, und das kostet sie das Leben.",
+    "bild": "Die Biene landet auf dem Unterarm einer Frau beim Picknick und sticht, die Frau zuckt zusammen und verzieht das Gesicht",
+    "kamera": "Schneller Schwenk vom Arm hoch zum Gesicht",
+    "ton": "Summen bricht ab, erschrockenes Einatmen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Ihr Stachel hat winzige Widerhaken.",
+    "bild": "Der Stachel riesengroß wie eine Harpune, kleine Zacken stehen seitlich nach hinten ab",
+    "kamera": "Extreme Nahaufnahme, Fahrt von der Spitze am Stachel entlang",
+    "ton": "metallisches Schimmern, tiefes Wusch"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Im harten Insektenpanzer finden sie keinen Halt,",
+    "bild": "Schnittbild durch einen Insektenpanzer: Der Stachel geht durch die harte Schicht und gleitet glatt wieder heraus",
+    "kamera": "Schnittbild von der Seite, Bewegung rein und raus",
+    "ton": "Knacken, dann glattes Gleiten"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "aber in deiner elastischen Haut haken sie sich fest.",
+    "bild": "Schnittbild durch menschliche Haut: Das weiche Gewebe schließt sich um die Zacken, beim Ziehen dehnt sich die Haut wie Gummi mit nach oben",
+    "kamera": "Schnittbild, langsame Fahrt näher an die Zacken",
+    "ton": "Gummi dehnt sich knarzend"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, sie wäre eine Hummel:",
+    "bild": "Gedankenblase über der feststeckenden Biene: Sie verwandelt sich in eine rundliche, pelzige Hummel auf demselben Arm",
+    "kamera": "Halbnah, weiche Fahrt in die Gedankenblase hinein",
+    "ton": "verträumtes Glitzern, tiefes Brummen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Sie käme locker wieder raus.",
+    "bild": "Die Hummel zieht ihren glatten Stachel mühelos heraus und brummt davon, dann platzt die Gedankenblase und die Biene steckt immer noch fest",
+    "kamera": "Kurzer Schwenk der Hummel hinterher, harter Schnitt zurück",
+    "ton": "leichtes Plopp, Blase zerplatzt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Doch sobald die Honigbiene wegwill, reißt ihr ganzer Stachelapparat ab.",
+    "bild": "Sachlich und ohne Blut: Die Biene stemmt sich in Zeitlupe nach oben, der Stachel mit kleiner heller Giftblase löst sich und bleibt auf der Haut zurück",
+    "kamera": "Zeitlupe von der Seite, Kamera bleibt beim Stachel",
+    "ton": "alles wird leise, ein dumpfer Ton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Der pumpt allein weiter Gift,",
+    "bild": "Röntgenblick in den zurückgelassenen Stachelapparat: Zwei kleine Ventile schieben sich wie Kolben abwechselnd vor und drücken Tropfen in die Haut",
+    "kamera": "Fahrt durch die Giftblase ins Innere",
+    "ton": "rhythmisches Pumpen wie eine kleine Maschine"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "manchmal noch eine Minute.",
+    "bild": "Die Frau starrt ungläubig auf den zuckenden Stachel, daneben läuft eine Stoppuhr bis sechzig",
+    "kamera": "Über die Schulter auf den Arm, dann Gegenschuss auf ihr Gesicht",
+    "ton": "Pumpen im Takt der tickenden Uhr"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Zurück bleibt ein Alarmduft für ihre Schwestern.",
+    "bild": "Vom Stachel steigt eine gelbliche Duftwolke auf und zieht zum Bienenstock, dort drehen sich viele Bienen gleichzeitig um",
+    "kamera": "Kamera folgt der Duftwolke bis zum Stock",
+    "ton": "leises Zischen, dann vielstimmiges Summen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Und der riecht ausgerechnet nach Banane.",
+    "bild": "Die Frau schnuppert verwundert an ihrem Arm, blickt auf die Banane in ihrem Picknickkorb, dann zum Bienenschwarm und rennt los",
+    "kamera": "Nahaufnahme auf die Nase, dann Totale mit fliehender Frau",
+    "ton": "Schnüffeln, kurze Pause, lautes Summen"
+   }
+  ],
+  "quellen": [
+   "https://www.srf.ch/wissen/natur-tiere/bienenstachel-so-pumpt-die-honigbiene-ihr-gift",
+   "https://www.unsw.edu.au/news/2026/10/the-stinger-that-keeps-pumping-venom-after-the-bee-is-gone",
+   "https://physicstoday.aip.org/news/honeybee-stingers-have-a-mind-of-their-own",
+   "https://ucanr.edu/blog/bug-squad/article/why-do-honey-bees-die-when-they-sting",
+   "https://www.pbs.org/newshour/science/honeybee-sting-kill-bee",
+   "https://www.discoverwildlife.com/wildlife/insects-invertebrates/why-do-bees-die-after-it-stings-you",
+   "https://www.chm.bris.ac.uk/motm/ethylacetate/bee.htm",
+   "https://www.wikipedia.org/wiki/Queen_substance",
+   "https://eprints.whiterose.ac.uk/46213"
+  ],
+  "aenderungen": "Quellen nur als Suchauszüge gesehen, die Seiten selbst ließen sich hier nicht öffnen. GEÄNDERT: Der Hummel-Satz ist jetzt ein echter 'Stell dir vor'-Moment mit zwei Einstellungen. Der Abriss folgt nun aus dem Wegziehen ('sobald die Honigbiene wegwill'), so beschreiben es die Quellen. Dreifaches 'Aber' und Satzlängen geglättet, Beschreibung genauer gefasst. BELEGT: Widerhaken halten in elastischer Haut, im harten Insektenpanzer nicht, deshalb kann die Honigbiene andere Insekten mehrmals stechen. Hummeln haben einen vergleichsweise glatten Stachel und können mehrmals stechen. Der abgerissene Stachel pumpt weiter: Die Studie von 2026 maß 15 bis 70 Sekunden kräftiges Pumpen in einem hautähnlichen Gel, nicht in echter Haut. Der Bienenkundler Eric Mussen nennt 45 bis 60 Sekunden. Deshalb 'manchmal noch eine Minute'. Der Alarmduft bleibt mit dem Stachel an der Einstichstelle; der Bananengeruch ist durch allgemeine Nachschlagequellen belegt, nicht durch eine Primärstudie. EINSCHRÄNKUNG: Dass Wächterbienen gegen fremde Bienen kämpfen, ist belegt, den einzelnen Stich mit problemlosem Weiterflug leite ich aus der allgemeinen Aussage über Insekten ab. Wie lange die Biene nach dem Stich noch lebt, geben die Quellen uneinheitlich an, darum nennt der Text keine Zeit und behauptet keinen sofortigen Tod. Das Schlussbild zeigt nur den gleichen Geruch als Gag. Dass Bananen Bienen anlocken, wird nicht behauptet."
+ },
+ "27-zapfpistole": {
+  "id": "27-zapfpistole",
+  "skript": "Du tankst und starrst aufs Handy. Kurz bevor es überläuft, macht es klack. Wer hat da aufgepasst? Ein winziges Loch an der Zapfpistole. Innen rauscht Sprit durch eine Engstelle, dabei entsteht ein Sog. Der saugt durch das Loch Luft an. Aber sobald der Sprit das Loch zudeckt, kommt keine Luft mehr nach. Dann zerrt der Sog an einer Membran im Griff, und das Ventil knallt zu. Ganz ohne Elektronik. Die Pistole schlürft Luft wie durch einen Strohhalm, und beim ersten Schluck Benzin macht sie dicht.",
+  "einleitung": "Du tankst und starrst aufs Handy. Kurz bevor es überläuft, macht es klack. Wer hat da aufgepasst?",
+  "hauptteil": "Ein winziges Loch an der Zapfpistole. Innen rauscht Sprit durch eine Engstelle, dabei entsteht ein Sog. Der saugt durch das Loch Luft an. Aber sobald der Sprit das Loch zudeckt, kommt keine Luft mehr nach. Dann zerrt der Sog an einer Membran im Griff, und das Ventil knallt zu.",
+  "schluss": "Ganz ohne Elektronik. Die Pistole schlürft Luft wie durch einen Strohhalm, und beim ersten Schluck Benzin macht sie dicht.",
+  "titel": "Das kleine Loch, das deinen Tank bewacht ⛽",
+  "beschreibung": "Ein Loch, ein Sog und eine Membran: So merkt die Zapfpistole ganz ohne Elektronik, wann Schluss ist. #Tanken #Technik #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Du tankst und starrst aufs Handy.",
+    "bild": "Tankstelle am Abend, ein Mann Mitte dreißig hält die Zapfpistole im Tankstutzen und grinst abwesend auf sein Handy. Die Zahlen an der Säule rasen schon.",
+    "kamera": "Totale, zügige Fahrt auf ihn zu",
+    "ton": "Rauschen des Kraftstoffs, leises Summen der Säule"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Kurz bevor es überläuft,",
+    "bild": "Blick in den Einfüllstutzen: Der schimmernde Sprit steigt schnell nach oben, Schaumbläschen tanzen am Rand.",
+    "kamera": "Extreme Nahaufnahme von oben in den Stutzen, langsam absinkend",
+    "ton": "Gluckern, das immer höher klingt"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "macht es klack. Wer hat da aufgepasst?",
+    "bild": "Der Hebel springt unter seinen Fingern weg. Er zuckt zusammen, hebt die Brauen und schaut misstrauisch auf die Zapfpistole.",
+    "kamera": "Nahaufnahme Hand, dann schneller Schwenk hoch zum Gesicht",
+    "ton": "Lautes metallisches Klack, danach kurze Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Ein winziges Loch an der Zapfpistole.",
+    "bild": "Die Spitze des Auslaufrohrs dreht sich ins Licht, nahe am Rand wird ein kleines Loch sichtbar.",
+    "kamera": "Makro, Kamera kreist um die Spitze und stoppt auf dem Loch",
+    "ton": "Kleiner heller Ping"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Innen rauscht Sprit durch eine Engstelle, dabei entsteht ein Sog.",
+    "bild": "Schnittbild durch den Griff: Bernsteinfarbener Sprit schießt durch eine verengte Stelle und wird dort sichtbar schneller.",
+    "kamera": "Kamera taucht seitlich in den Griff ein und fliegt mit dem Strom mit",
+    "ton": "Tiefes Rauschen, an der Engstelle ein Zischen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Der saugt durch das Loch Luft an.",
+    "bild": "Schnittbild durch das Auslaufrohr: Kleine blaue Luftpunkte flitzen durch das Loch in ein dünnes Röhrchen und weiter bis in den Griff.",
+    "kamera": "Seitliche Fahrt, folgt den Luftpunkten von der Spitze zum Griff",
+    "ton": "Leises Schlürfen wie an einem Strohhalm"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber sobald der Sprit das Loch zudeckt,",
+    "bild": "Querschnitt durch den Tankstutzen: Der Spiegel steigt an der Rohrspitze hoch und schließt das Loch komplett ab.",
+    "kamera": "Nahaufnahme auf Höhe des Flüssigkeitsspiegels, leichte Zeitlupe",
+    "ton": "Dumpfes Blubb"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "kommt keine Luft mehr nach.",
+    "bild": "Im dünnen Röhrchen reißt der Strom der blauen Luftpunkte ab, das letzte Pünktchen verschwindet im Griff.",
+    "kamera": "Röntgenblick durch das ganze Rohr, Kamera hält kurz inne",
+    "ton": "Das Schlürfen reißt ab, Spannung baut sich auf"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dann zerrt der Sog an einer Membran im Griff,",
+    "bild": "Schnittbild der kleinen Kammer: Eine runde, dünne Membran wird vom Sog ein kleines Stück bewegt und löst eine Sperre.",
+    "kamera": "Extreme Nahaufnahme, Zeitlupe, langsamer Zoom auf die Sperre",
+    "ton": "Dehnendes Knarzen, dann ein kleines Schnappen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und das Ventil knallt zu.",
+    "bild": "Eine Feder schnellt los und drückt das Ventil in seinen Sitz, der Spritstrom reißt sofort ab.",
+    "kamera": "Harter Stoß der Kamera im Moment des Schließens",
+    "ton": "Kräftiger Metallschlag, Rauschen bricht ab"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Ganz ohne Elektronik.",
+    "bild": "Der Griff schwebt in seine Einzelteile zerlegt in der Luft: Feder, Membran, Röhrchen, Hebel. Kein Kabel, kein Chip.",
+    "kamera": "Halbkreis um die schwebenden Teile",
+    "ton": "Leises Klimpern der Teile"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Die Pistole schlürft Luft wie durch einen Strohhalm,",
+    "bild": "Der Mann stellt es sich vor: Die Zapfpistole hat ein kleines Gesicht bekommen und saugt zufrieden an einem gestreiften Strohhalm.",
+    "kamera": "Halbnah, leichtes Wippen im Takt",
+    "ton": "Übertriebenes Schlürfen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "und beim ersten Schluck Benzin macht sie dicht.",
+    "bild": "Die Zapfpistole verzieht angewidert das Gesicht und kneift den Mund zu. Der Mann hängt sie ehrfürchtig zurück und nickt ihr zu.",
+    "kamera": "Schneller Zoom auf das Gesicht der Zapfpistole, dann Rückfahrt in die Totale",
+    "ton": "Klack, danach ein komisches kurzes Pfui-Geräusch"
+   }
+  ],
+  "quellen": [
+   "https://www.motorradonline.de/ratgeber/das-muessen-sie-beim-tanken-wissen-das-kann-das-kleine-loch-in-der-zapfpistole/",
+   "https://www.auto-motor-und-sport.de/verkehr/unscheinbar-und-superwichtig-in-der-zapfpistole-das-geheimnis-des-kleinen-lochs/",
+   "https://patents.google.com/patent/AT274602B/de",
+   "https://patents.google.com/patent/US4098306A/en",
+   "https://www.scienceabc.com/pure-sciences/how-does-the-gas-pump-automatically-shut-off-when-the-tank-is-full.html"
+  ],
+  "aenderungen": "Etwa 85 Wörter. Kein Sachfehler gefunden: Engstelle, Sog, angesaugte Luft, bedecktes Loch, Membran und federbelastetes Ventil sind durch Fachartikel und Patentschriften gedeckt. Sprachlich: 'Sie schlürft' zu 'Die Pistole schlürft', weil sich 'Sie' sonst auf Elektronik oder Membran bezogen hätte; dafür den Satz davor gekürzt ('saugt ... an' statt 'zieht ... ständig ... an'). Im Bild Größenangabe 'stecknadelklein' gestrichen (nicht belegt) und die Membran bewegt sich nur ein kleines Stück (laut Ratgeber etwa ein Millimeter). Einordnung: Die Pistole erkennt nur den Pegel an ihrer Spitze im Einfüllrohr, nicht den Tankinhalt, sie kann also auch früher abschalten. 'Ganz ohne Elektronik' gilt für die Abschaltung, nicht für die Tanksäule. Kein 'Stell dir vor'-Moment, weil ein verstopftes Loch zum Abschalten und nicht zum Überlaufen führen würde. Zwei Quellen des Entwurfs (howstuffworks, hagerty) entfernt, weil ich sie nicht selbst gesehen habe. Alle Quellen nur über Suchauszüge geprüft, der versuchte Seitenabruf (howstuffworks) war im Netz dieser Sitzung gesperrt."
+ },
+ "28-spinne-frosch": {
+  "id": "28-spinne-frosch",
+  "skript": "Eine junge Vogelspinne packt einen winzigen Frosch. Sie tastet ihn mit dem Maul ab und lässt ihn los. Warum? Andere Frösche frisst sie, aber dieser schmeckt ihr vermutlich nicht. So kann er bei großen Vogelspinnen wohnen, geschützt vor Schlangen. In der Höhle liegen auch mal Eier, und Ameisen sind scharf darauf. Stell dir vor, die Spinne wäre allein: acht Beine gegen lauter Winzlinge. Doch ihr Mitbewohner frisst Ameisen und schützt womöglich die Eier. Er wohnt mietfrei, mit Bodyguard. Und das Essen krabbelt zur Tür rein.",
+  "einleitung": "Eine junge Vogelspinne packt einen winzigen Frosch. Sie tastet ihn mit dem Maul ab und lässt ihn los. Warum?",
+  "hauptteil": "Andere Frösche frisst sie, aber dieser schmeckt ihr vermutlich nicht. So kann er bei großen Vogelspinnen wohnen, geschützt vor Schlangen. In der Höhle liegen auch mal Eier, und Ameisen sind scharf darauf. Stell dir vor, die Spinne wäre allein: acht Beine gegen lauter Winzlinge. Doch ihr Mitbewohner frisst Ameisen und schützt womöglich die Eier.",
+  "schluss": "Er wohnt mietfrei, mit Bodyguard. Und das Essen krabbelt zur Tür rein.",
+  "titel": "Dieser Frosch wohnt bei einer Vogelspinne 🐸",
+  "beschreibung": "Eine Vogelspinne könnte ihn fressen, stattdessen teilt sie ihre Höhle mit ihm. Was beide davon haben könnten. #Vogelspinne #Frosch #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Eine junge Vogelspinne packt einen winzigen Frosch.",
+    "bild": "Nächtlicher Regenwaldboden im Amazonasgebiet. Eine junge Vogelspinne schnellt vor und hält einen winzigen, braunen, rundlichen Frosch zwischen den Vorderbeinen.",
+    "kamera": "Bodennahe Totale, blitzschneller Zoom auf den Zugriff",
+    "ton": "Grillen, dann ein trockenes Huschen und ein Paukenschlag"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Sie tastet ihn mit dem Maul ab",
+    "bild": "Die Mundwerkzeuge berühren vorsichtig den Rücken des Frosches. Er sitzt stocksteif da.",
+    "kamera": "Extreme Nahaufnahme, langsam seitlich gleitend",
+    "ton": "Leises Tasten, ein Herzschlag"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "und lässt ihn los. Warum?",
+    "bild": "Die Beine öffnen sich, die Spinne setzt ihn ab und geht einen Schritt zurück. Der Frosch blinzelt unversehrt und schaut verdutzt.",
+    "kamera": "Halbnah, Kamera zieht ruhig zurück",
+    "ton": "Herzschlag stoppt, kleiner fragender Quaker"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Andere Frösche frisst sie,",
+    "bild": "Ein anderer, größerer grüner Frosch sieht die Spinne kommen und springt panisch aus dem Bild.",
+    "kamera": "Schneller Mitschwenk mit dem Sprung",
+    "ton": "Hastiges Platschen im Laub"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "aber dieser schmeckt ihr vermutlich nicht.",
+    "bild": "Blick auf die Haut des kleinen Frosches: Aus feinen Poren tritt ein glänzender Film aus. Im Hintergrund zieht die Spinne ihre Taster weg.",
+    "kamera": "Makro bis auf die einzelne Pore, dann Schärfe auf die Spinne",
+    "ton": "Zartes Perlen, dann ein kurzes Schütteln"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "So kann er bei großen Vogelspinnen wohnen,",
+    "bild": "Schnittbild durch den Waldboden: Ein Gang führt in eine Kammer. Unten sitzt eine ausgewachsene, riesige Vogelspinne, daneben hüpft der winzige Frosch gemütlich herein.",
+    "kamera": "Kamera fährt von der Oberfläche durch die Erde in die Höhle hinab",
+    "ton": "Dumpfer Höhlenhall, kleine Hüpfgeräusche"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "geschützt vor Schlangen.",
+    "bild": "Eine Schlange züngelt am Eingang. Zwei haarige Beine schieben sich drohend ins Licht, die Schlange weicht zurück.",
+    "kamera": "Blick von innen nach außen, über den Kopf des Frosches hinweg",
+    "ton": "Zischeln, dann drohendes Rascheln"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "In der Höhle liegen auch mal Eier,",
+    "bild": "Röntgenblick in einen seidigen weißen Eikokon neben der großen Spinne: Dicht an dicht schimmern runde Eier.",
+    "kamera": "Langsamer Zoom durch die Seide ins Innere",
+    "ton": "Sanfter, warmer Klang"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und Ameisen sind scharf darauf.",
+    "bild": "Am Höhleneingang taucht eine lange Reihe Ameisen auf und marschiert den Gang hinunter.",
+    "kamera": "Ameisenhöhe, Kamera läuft rückwärts vor der Kolonne her",
+    "ton": "Trippeln, das immer dichter wird"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, die Spinne wäre allein:",
+    "bild": "Farben werden kühl, der Frosch löst sich in Luft auf. Die Spinne steht allein vor ihrem Kokon.",
+    "kamera": "Kreisfahrt um die Spinne, Licht kippt ins Blaue",
+    "ton": "Musik fällt in einen tiefen Ton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "acht Beine gegen lauter Winzlinge.",
+    "bild": "Die Spinne stampft und wischt, aber die Ameisen schlüpfen zwischen ihren Beinen hindurch auf den Kokon zu.",
+    "kamera": "Schnelle Fahrt zwischen den Beinen hindurch, stärkster Moment",
+    "ton": "Wildes Trommeln, Kribbeln von allen Seiten"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Doch ihr Mitbewohner frisst Ameisen und schützt womöglich die Eier.",
+    "bild": "Warme Farben kehren zurück. Der Frosch springt vor den Kokon, seine Zunge schnappt eine Ameise nach der anderen weg.",
+    "kamera": "Nahaufnahme in Zeitlupe auf die Zunge, dann normales Tempo",
+    "ton": "Rhythmisches Schmatzen und Schnappen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Er wohnt mietfrei, mit Bodyguard.",
+    "bild": "Schnittbild der Höhle als gemütliche Wohngemeinschaft: Der Frosch lehnt satt an einem haarigen Spinnenbein, die Spinne bewacht den Eingang.",
+    "kamera": "Ruhige Rückfahrt in die Totale des Schnittbilds",
+    "ton": "Entspannte Musik, zufriedenes Quaken"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Und das Essen krabbelt zur Tür rein.",
+    "bild": "Eine einzelne Ameise tappt ahnungslos herein. Der Frosch öffnet langsam ein Auge, die Spinne tritt höflich zur Seite.",
+    "kamera": "Nahaufnahme Auge des Frosches, harter Schnitt ins Schwarz beim Zungenschlag",
+    "ton": "Türklingel, Pause, Schnapp"
+   }
+  ],
+  "quellen": [
+   "https://www.utu.fi/en/news/press-release/tarantulas-have-surprising-partnerships-with-other-species-and-their-hairiness",
+   "https://research.utu.fi/converis/portal/detail/Publication/457452524?lang=en_US",
+   "https://tetzoo.com/blog/2022/8/7/tiny-frogs-and-giant-spiders-best-of-friends",
+   "https://www.scientificamerican.com/blog/tetrapod-zoology/tiny-frogs-and-giant-spiders-best-of-friends/",
+   "https://rsv.org.au/frogs-tarantulas",
+   "https://biographic.com/enemy-of-my-enemy/",
+   "https://en.wikipedia.org/wiki/Chiasmocleis_ventrimaculata"
+  ],
+  "aenderungen": "Etwa 85 Wörter. Einleitung endet jetzt mit der Frage 'Warum?', vorher blieb sie offen. 'Spinnenhöhlen' zu 'bei großen Vogelspinnen', weil sonst der Eindruck entstand, die junge Spinne vom Anfang habe die Eier. 'Dort liegen auch Spinneneier' zu 'In der Höhle liegen auch mal Eier' abgeschwächt, denn Eier gibt es nicht ständig. 'Deshalb' zu 'So' abgeschwächt, weil die Geschmackserklärung nicht endgültig bewiesen ist. Größenangabe von zwei Zentimetern aus dem Bild gestrichen, weil ich sie nicht nachprüfen konnte. Bestätigt: Junge Vogelspinnen heben die Frösche hoch, berühren sie mit dem Maul und setzen sie wieder ab; in Versuchen wurden andere Frösche gefressen, diese nicht; Schutz vor Schlangen wird in Sekundärquellen genannt. Nur Vermutung: der schlechte Geschmack ('vermutlich') und der Nutzen für die Spinneneier ('womöglich'); ob beide Seiten profitieren, ist weiter umstritten. Der 'Stell dir vor'-Moment ist zugespitzt: Laut der Übersichtsarbeit von 2024 beachten Treiberameisen Vogelspinnen oft gar nicht, und manche Arten schützen ihren Eikokon mit Brennhaaren. Die Spinnenart ist umstritten (Xenesthis oder Pamphobeteus), deshalb kein Artname. Mietfreiheit und Bodyguard sind erkennbar Scherz. Eine Quelle des Entwurfs (andesamazon) entfernt, weil ich sie nicht selbst gesehen habe. Alle Quellen nur über Suchauszüge geprüft, die versuchten Seitenabrufe (scientificamerican, biographic) waren gesperrt."
+ },
+ "29-bonbons": {
+  "id": "29-bonbons",
+  "skript": "Korea, Winter neunzehnhundertfünfzig: Eingekesselte US-Soldaten funken nach Granaten. Der Legende nach regnet es Bonbons. Der Grund soll ein Codewort sein: Mörsergranaten hießen im Funk Tootsie Rolls, wie ein Kaubonbon. Der Abwurf ist umstritten, die Bonbons sind es nicht. Weil Dosenessen bei rund minus dreißig Grad gefror, tauten Männer Bonbons unter der Achsel auf. Weich geknetet sollen die Löcher im Tank gestopft haben. Im Sommer wäre der Flicken wohl zerlaufen, hier wurde er hart. Einige Veteranen wollten danach nie wieder eins anrühren. Sie hatten zu viele gegessen.",
+  "einleitung": "Korea, Winter neunzehnhundertfünfzig: Eingekesselte US-Soldaten funken nach Granaten. Der Legende nach regnet es Bonbons.",
+  "hauptteil": "Der Grund soll ein Codewort sein: Mörsergranaten hießen im Funk Tootsie Rolls, wie ein Kaubonbon. Der Abwurf ist umstritten, die Bonbons sind es nicht. Weil Dosenessen bei rund minus dreißig Grad gefror, tauten Männer Bonbons unter der Achsel auf. Weich geknetet sollen die Löcher im Tank gestopft haben. Im Sommer wäre der Flicken wohl zerlaufen, hier wurde er hart.",
+  "schluss": "Einige Veteranen wollten danach nie wieder eins anrühren. Sie hatten zu viele gegessen.",
+  "titel": "Granaten bestellt, Bonbons bekommen? 🍬",
+  "beschreibung": "Tootsie Rolls sollen am Chosin-Stausee das Codewort für Mörsergranaten gewesen sein. Der Bonbon-Abwurf ist umstritten, die Bonbons selbst sind durch Veteranen bezeugt. #Geschichte #Koreakrieg #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Korea, Winter neunzehnhundertfünfzig:",
+    "bild": "Totale: verschneites Bergtal in der Dämmerung, kleine Gruppe Soldaten hinter Schneewällen, ein Zelt reißt sich im Sturm halb los.",
+    "kamera": "Schneller Flug durch das Schneetreiben hinunter zur Gruppe",
+    "ton": "Heulender Wind, flatternde Zeltplane"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Eingekesselte US-Soldaten funken nach Granaten.",
+    "bild": "Nahaufnahme: junger Funker mit Eis in den Augenbrauen ruft in den Hörer, neben ihm zeigt ein Kamerad eine leere Munitionskiste.",
+    "kamera": "Leichte Handkamera, Schwenk vom Gesicht zur leeren Kiste",
+    "ton": "Funkrauschen, Atem in der Kälte"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Der Legende nach regnet es Bonbons.",
+    "bild": "Leicht traumhaft eingefärbte Legendenszene: Kiste am Fallschirm schlägt im Schnee auf, braune, neutral verpackte Kaubonbons springen heraus. Der Funker starrt fassungslos.",
+    "kamera": "Untersicht auf den Fallschirm, dann Reißschwenk auf das Gesicht",
+    "ton": "Dumpfer Aufprall, Rascheln, kurze Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Der Grund soll ein Codewort sein: Mörsergranaten hießen im Funk Tootsie Rolls, wie ein Kaubonbon.",
+    "bild": "Geteiltes Bild: links eine Mörsergranate, rechts ein Kaubonbon ohne Markenlogo. Eine Funkwelle läuft von links nach rechts, ein Lagerist am anderen Ende kratzt sich ratlos am Helm.",
+    "kamera": "Frontal, beide Objekte drehen sich langsam, dann Schnitt auf den Lageristen",
+    "ton": "Funkpiepsen, zwei klare Klicks"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Der Abwurf ist umstritten,",
+    "bild": "Die Fallschirmszene friert ein, wird zu einer vergilbten Zeichnung und bekommt ein großes Fragezeichen.",
+    "kamera": "Schneller Rückzug aus dem eingefrorenen Bild",
+    "ton": "Papierknistern, Stopp-Effekt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "die Bonbons sind es nicht.",
+    "bild": "Halbtotale: Zwei Soldaten stemmen am Boden eine verschneite Kiste auf, innen dicht an dicht Bonbons. Ungläubiges Grinsen.",
+    "kamera": "Blick aus der Kiste nach oben in die Gesichter",
+    "ton": "Holz knarrt, kurzes Auflachen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Weil Dosenessen bei rund minus dreißig Grad gefror,",
+    "bild": "Schnittbild durch eine Konservendose: Eiskristalle wachsen von außen nach innen, bis alles hart ist. Ein Löffel prallt ab und verbiegt.",
+    "kamera": "Extreme Nahaufnahme, Fahrt durch die Blechwand",
+    "ton": "Eis knackt, metallisches Kling"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "tauten Männer Bonbons unter der Achsel auf.",
+    "bild": "Röntgenblick durch die dicke Jacke: Das Bonbon leuchtet unter der Achsel warm auf und wird weich. Der Soldat verzieht vor Kälte das Gesicht und kaut dann selig.",
+    "kamera": "Fahrt von außen durch den Stoff, zurück auf das Gesicht",
+    "ton": "Zähneklappern, dann zufriedenes Kauen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Weich geknetet sollen die Löcher im Tank gestopft haben.",
+    "bild": "Nahaufnahme: Handschuhfinger drücken braune Masse in ein kleines Loch im Blechtank eines Geländewagens, das Tropfen hört auf.",
+    "kamera": "Seitliche Makrofahrt am Blech entlang",
+    "ton": "Tropfen, dann Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Im Sommer wäre der Flicken wohl zerlaufen,",
+    "bild": "Gedankenspiel: Dieselbe Stelle in greller Sonne, die Masse läuft als zähe Nase am Blech herunter, der Soldat schaut hilflos zu.",
+    "kamera": "Feste Einstellung, Licht springt von Blau auf Gelb",
+    "ton": "Grillenzirpen, zähes Blubbern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "hier wurde er hart.",
+    "bild": "Zurück im Schnee: Schnittbild durch das Blech, der Pfropfen erstarrt und verkeilt sich, Frost zieht darüber. Der Wagen rollt los.",
+    "kamera": "Schnittbild, dann schneller Rückzug in die Totale der Kolonne",
+    "ton": "Knackendes Eis, Motor springt an"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Einige Veteranen wollten danach nie wieder eins anrühren.",
+    "bild": "Jahrzehnte später: Alter Mann im Sessel, die Enkelin hält ihm strahlend ein Kaubonbon hin. Er hebt entsetzt beide Hände.",
+    "kamera": "Langsame Fahrt auf sein Gesicht",
+    "ton": "Tickende Uhr, Bonbonpapier"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Sie hatten zu viele gegessen.",
+    "bild": "Kurzer Rückblick: Der junge Soldat sitzt mit dicken Backen auf einem Berg leerer Bonbonpapiere. Schnitt zurück: Die Enkelin zuckt mit den Schultern und isst es selbst.",
+    "kamera": "Zwei schnelle Schnitte, letztes Bild steht kurz",
+    "ton": "Schmatzen, trockener Schlusston"
+   }
+  ],
+  "quellen": [
+   "https://veteransbreakfastclub.org/the-myth-of-the-tootsie-roll-airdrop-at-chosin/",
+   "https://ca.news.yahoo.com/marines-long-said-tootsie-rolls-130000982.html",
+   "https://thekwe.org/memoirs/szymciak/index.htm",
+   "https://thekwe.org/memoirs/pezzella_mike/index.htm",
+   "https://tootsie.com/letters-stories/5",
+   "https://hpr1.com/index.php/eat-and-drink/all-about-food/tootsie-rolls-the-candy-that-saved-the-marines",
+   "https://www.usni.org/magazines/naval-history-magazine/2010/december/70-miles-cold-hard-road",
+   "https://health.mil/News/Articles/2023/12/14/The-Korean-War-Battle-of-Chosin-How-Military-Medics-Saved-the-Chosin-Frozen"
+  ],
+  "aenderungen": "Prüfstand: Zwei Quellseiten wurden direkt aufgerufen und waren gesperrt, geprüft wurde deshalb nur über Suchauszüge, nicht am Volltext. GEÄNDERT: 1) Das Codewort steht jetzt mit 'soll', denn die Zeugen widersprechen sich: Veteran Szymciak nennt 60-mm-Mörsermunition, Veteran Pezzella dagegen Munition vom Kaliber .50. Beschreibung angepasst. 2) Der Satz erklärt jetzt die Verwechslung und schließt damit logisch an die Einleitung an. 3) Unklarer Bezug behoben: 'tauten Männer sie auf' las sich wie das Dosenessen, jetzt 'Bonbons'. 4) 'hier fror er fest' klang wie eine belegte Tatsache, jetzt 'wohl zerlaufen, hier wurde er hart'. Das ist die Fortsetzung des Gedankenspiels, kein eigener Beleg. 5) Rhythmus gekürzt, Bild 4 um den ratlosen Lageristen ergänzt. BESTÄTIGT: Bonbons als wichtige Nahrung (Szymciak), gefrorene Rationen (health.mil), minus 25 Grad Fahrenheit als üblich (USNI), das sind rund minus 32 Grad Celsius. Einige Marines sagten in den 1980ern, sie würden nie wieder Tootsie Rolls anrühren, weil sie so viele gegessen hatten (DePastino). NUR ÜBERLIEFERT ODER UMSTRITTEN: der Abwurf. Historiker DePastino hält ihn für wahrscheinlich nicht wahr, das National Museum of the Marine Corps bestätigte ihn gegenüber Snopes, konnte aber keine Belege vorlegen. Auch das Auftauen unter der Achsel und das Flicken von Tanks und Kühlern fanden sich nur in Nacherzählungen, nicht als direkte Zeugenaussage. Das Auftauen steht ohne 'soll' im Text, weil es breit berichtet wird. Wer strenger sein will, spricht 'sollen Männer Bonbons unter der Achsel aufgetaut haben'. Aussprache von 'Tootsie Rolls' (Tutsi Rohls) testen, keine Markenlogos zeigen. Rund 85 Wörter."
+ },
+ "30-aschenbecher": {
+  "id": "30-aschenbecher",
+  "skript": "Du stehst vor der Flugzeugtoilette, an der Tür klebt ein Rauchverbot. Direkt daneben: ein Aschenbecher. Der ist kein Überbleibsel, sondern in den USA Vorschrift, sogar in neuen Flugzeugen. Denn die Luftfahrtbehörde rechnet damit, dass trotzdem jemand heimlich raucht. Stell dir vor, der Aschenbecher fehlt: Dann landet die Kippe vielleicht im Mülleimer, mitten in trockenen Papierhandtüchern. So könnte neunzehnhundertdreiundsiebzig ein Brand kurz vor Paris entstanden sein. Über hundertzwanzig Menschen starben. Das Schild ist für die Vernünftigen. Und der Aschenbecher für den einen, der es ignoriert.",
+  "einleitung": "Du stehst vor der Flugzeugtoilette, an der Tür klebt ein Rauchverbot. Direkt daneben: ein Aschenbecher.",
+  "hauptteil": "Der ist kein Überbleibsel, sondern in den USA Vorschrift, sogar in neuen Flugzeugen. Denn die Luftfahrtbehörde rechnet damit, dass trotzdem jemand heimlich raucht. Stell dir vor, der Aschenbecher fehlt: Dann landet die Kippe vielleicht im Mülleimer, mitten in trockenen Papierhandtüchern. So könnte neunzehnhundertdreiundsiebzig ein Brand kurz vor Paris entstanden sein. Über hundertzwanzig Menschen starben.",
+  "schluss": "Das Schild ist für die Vernünftigen. Und der Aschenbecher für den einen, der es ignoriert.",
+  "titel": "Rauchen verboten, Aschenbecher Pflicht ✈️",
+  "beschreibung": "Im Flugzeug herrscht Rauchverbot, trotzdem gehört in den USA an die Toilettentür ein Aschenbecher. Er soll verhindern, dass eine heimliche Kippe im Mülleimer landet. #Flugzeug #Technik #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Du stehst vor der Flugzeugtoilette,",
+    "bild": "Kabinengang aus deiner Sicht, Turbulenz: Kaffee schwappt, ein Mann tritt nervös von einem Bein aufs andere vor der besetzten Toilette.",
+    "kamera": "Ich-Perspektive, leichtes Wackeln, zügig den Gang entlang",
+    "ton": "Triebwerksrauschen, Anschnallzeichen"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "an der Tür klebt ein Rauchverbot.",
+    "bild": "Nahaufnahme: Rauchverbotszeichen an der Tür, ein Finger tippt darauf.",
+    "kamera": "Schneller Zoom auf das Zeichen",
+    "ton": "Tippen auf Kunststoff"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Direkt daneben: ein Aschenbecher.",
+    "bild": "Der Finger klappt daneben einen kleinen Metallaschenbecher auf. Der Mann schaut verwirrt zwischen Zeichen und Aschenbecher hin und her.",
+    "kamera": "Schwenk vom Zeichen zum Aschenbecher, dann auf sein Gesicht",
+    "ton": "Metallisches Klacken, Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Der ist kein Überbleibsel, sondern in den USA Vorschrift, sogar in neuen Flugzeugen.",
+    "bild": "Helle Montagehalle: Eine Technikerin setzt an der Tür eines nagelneuen Flugzeugs den Aschenbecher ein und hakt ihn auf der Prüfliste ab.",
+    "kamera": "Totale des Flugzeugs, durchgehende Fahrt hinein bis zur Tür",
+    "ton": "Akkuschrauber, Haken auf Papier"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Denn die Luftfahrtbehörde rechnet damit, dass trotzdem jemand heimlich raucht.",
+    "bild": "Schnittbild durch die Toilettenkabine: Ein Mann hockt mit schuldbewusstem Blick und glimmender Zigarette darin, draußen schnuppert eine Reisende misstrauisch.",
+    "kamera": "Seitlicher Schnitt durch die Wand, innen und außen zugleich",
+    "ton": "Leises Knistern, Schnuppern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, der Aschenbecher fehlt:",
+    "bild": "Der Aschenbecher löst sich in Luft auf. Der Mann hält die Kippe ratlos in der Hand, es klopft, er erschrickt.",
+    "kamera": "Nahaufnahme, Blick springt suchend umher",
+    "ton": "Plopp, Klopfen an der Tür"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dann landet die Kippe vielleicht im Mülleimer,",
+    "bild": "Die glimmende Kippe fällt in Zeitlupe durch die Klappe des Abfallfachs.",
+    "kamera": "Kamera fällt neben der Kippe mit in den Schacht",
+    "ton": "Klappe schwingt, Ton wird dumpf"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "mitten in trockenen Papierhandtüchern.",
+    "bild": "Blick ins Innere des Abfallfachs: Zerknülltes Papier, an einer Stelle frisst sich ein orangefarbener Glutrand weiter, dünner Rauch steigt hinter die Wand.",
+    "kamera": "Extreme Nahaufnahme, dann Schnittbild hinter die Verkleidung",
+    "ton": "Knistern wird lauter"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "So könnte neunzehnhundertdreiundsiebzig ein Brand kurz vor Paris entstanden sein.",
+    "bild": "Totale: Ein Passagierjet der siebziger Jahre ohne Logo zieht mit dünner Rauchfahne tief über Felder, Paris als Umriss am Horizont.",
+    "kamera": "Ruhige Parallelfahrt neben dem Flugzeug",
+    "ton": "Musik fällt weg, fernes Triebwerk"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Über hundertzwanzig Menschen starben.",
+    "bild": "Stilles Feld im Abendlicht, Blumen liegen im Gras. Keine Trümmer, keine Opfer.",
+    "kamera": "Sehr langsame Fahrt nach oben",
+    "ton": "Nur Wind, danach eine Sekunde Pause"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Das Schild ist für die Vernünftigen.",
+    "bild": "Zurück in der Kabine: Eine Reisende sieht das Zeichen, nickt und geht normal in die Toilette.",
+    "kamera": "Halbtotale, ruhig",
+    "ton": "Kabinengeräusch kehrt zurück"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Und der Aschenbecher für den einen, der es ignoriert.",
+    "bild": "Der heimliche Raucher drückt ertappt die Kippe im Aschenbecher aus. Hinter ihm steht schon die Flugbegleiterin mit hochgezogener Augenbraue, über beiden blinkt der Rauchmelder.",
+    "kamera": "Zoom auf den Aschenbecher, dann langsam hoch zu ihrem Gesicht",
+    "ton": "Zischen, Piepton des Rauchmelders"
+   }
+  ],
+  "quellen": [
+   "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFR1e1f52030ba4797/section-25.853",
+   "https://www.govinfo.gov/content/pkg/FR-1996-06-24/html/96-15957.htm",
+   "https://www.govinfo.gov/content/pkg/FR-2012-02-22/pdf/2012-3973.pdf",
+   "https://webarchive.library.unt.edu/web/20090515072813/http:/ntsb.gov/Recs/letters/1983/A83_70_81.pdf",
+   "https://aviation-safety.net/wikibase/330145",
+   "https://www.aerotelegraph.com/geschichte/wie-es-zum-rauchverbot-auf-toiletten-kam/8wmq5tp",
+   "https://public-inspection.federalregister.gov/2026-12922.pdf"
+  ],
+  "aenderungen": "Prüfstand: Der direkte Abruf von Cornell Law und govinfo war gesperrt, geprüft wurde deshalb nur über Suchauszüge, nicht am Volltext. GEÄNDERT: 1) 'Genau so begann vermutlich' war zu stark, jetzt 'So könnte ... entstanden sein'. Die bei Aviation Safety Network zitierte Ursache nennt nur den Waschbeckenbereich der hinteren rechten Toilette. Aerotelegraph schreibt, die französische Untersuchungsbehörde habe eine Zigarette als wahrscheinlichste Ursache gesehen, andere Quellen nennen auch einen elektrischen Defekt. 2) 'die Behörde' heißt jetzt 'die Luftfahrtbehörde', damit klar ist, wer gemeint ist. 3) Beschreibung um 'in den USA' ergänzt. 4) In Bild 5 schnuppert statt eines Kindes eine Reisende, nach dem Unfallbild kommt eine Sekunde Pause vor der Pointe. BESTÄTIGT: 14 CFR 25.853(g) verlangt Aschenbecher an oder nahe der Eingangsseite jeder Toilettentür, egal ob Rauchen an Bord erlaubt ist. Einer darf mehrere Türen abdecken, wenn er gut sichtbar ist. Die FAA begründet das mit einem sicheren, offensichtlichen Ort für Zigaretten, falls das Rauchverbot missachtet wird. Unfall vom 11. Juli 1973 (Varig-Flug 820): 123 Tote laut den meisten Quellen, 124 laut NTSB-Brief, daher 'über hundertzwanzig'. NICHT BEHAUPTET: dass dieser Unfall allein die Aschenbecherpflicht auslöste, dass damals ein Aschenbecher fehlte oder dass ein Flugzeug ohne Aschenbecher nie starten darf, denn es gibt befristete Ausnahmen. VOR VERÖFFENTLICHUNG PRÜFEN: Ein FAA-Vorschlag vom Juni 2026 (Dokument 2026-12922) will Paragraf 25.853(g) neu fassen, Thema Entsorgung brennbarer Stoffe. Ob die Aschenbecherpflicht dabei entfällt, ließ sich nicht klären. Der gefundene eCFR-Auszug enthält sie noch, eine endgültige Regel zur Abschaffung fand sich nicht. 84 Wörter."
  }
 }

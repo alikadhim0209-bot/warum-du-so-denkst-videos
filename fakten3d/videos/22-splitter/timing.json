@@ -1,0 +1,521 @@
+{
+ "dauer": 31.68,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Barfuß über alte Dielen, zack, Splitter im Fuß.",
+   "start": 0.12,
+   "ende": 3.58,
+   "woerter": [
+    {
+     "w": "Barfuß",
+     "start": 0.12,
+     "ende": 0.786
+    },
+    {
+     "w": "über",
+     "start": 0.869,
+     "ende": 1.082
+    },
+    {
+     "w": "alte",
+     "start": 1.128,
+     "ende": 1.415
+    },
+    {
+     "w": "Dielen,",
+     "start": 1.471,
+     "ende": 1.906
+    },
+    {
+     "w": "zack,",
+     "start": 2.026,
+     "ende": 2.396
+    },
+    {
+     "w": "Splitter",
+     "start": 2.479,
+     "ende": 2.942
+    },
+    {
+     "w": "im",
+     "start": 2.978,
+     "ende": 3.052
+    },
+    {
+     "w": "Fuß.",
+     "start": 3.126,
+     "ende": 3.58
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Du kriegst ihn nicht raus.",
+   "start": 3.7,
+   "ende": 5.004,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 3.7,
+     "ende": 3.83
+    },
+    {
+     "w": "kriegst",
+     "start": 3.876,
+     "ende": 4.153
+    },
+    {
+     "w": "ihn",
+     "start": 4.19,
+     "ende": 4.274
+    },
+    {
+     "w": "nicht",
+     "start": 4.302,
+     "ende": 4.533
+    },
+    {
+     "w": "raus.",
+     "start": 4.589,
+     "ende": 5.004
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Schafft dein Körper das allein?",
+   "start": 5.181,
+   "ende": 6.706,
+   "woerter": [
+    {
+     "w": "Schafft",
+     "start": 5.181,
+     "ende": 5.467
+    },
+    {
+     "w": "dein",
+     "start": 5.495,
+     "ende": 5.624
+    },
+    {
+     "w": "Körper",
+     "start": 5.68,
+     "ende": 6.004
+    },
+    {
+     "w": "das",
+     "start": 6.04,
+     "ende": 6.18
+    },
+    {
+     "w": "allein?",
+     "start": 6.253,
+     "ende": 6.706
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Winzig und ganz oben?",
+   "start": 6.827,
+   "ende": 8.205,
+   "woerter": [
+    {
+     "w": "Winzig",
+     "start": 6.827,
+     "ende": 7.298
+    },
+    {
+     "w": "und",
+     "start": 7.373,
+     "ende": 7.475
+    },
+    {
+     "w": "ganz",
+     "start": 7.521,
+     "ende": 7.734
+    },
+    {
+     "w": "oben?",
+     "start": 7.808,
+     "ende": 8.205
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Dann kann er mit der alten Haut nach draußen wandern.",
+   "start": 8.418,
+   "ende": 11.193,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 8.418,
+     "ende": 8.677
+    },
+    {
+     "w": "kann",
+     "start": 8.761,
+     "ende": 8.955
+    },
+    {
+     "w": "er",
+     "start": 8.992,
+     "ende": 9.047
+    },
+    {
+     "w": "mit",
+     "start": 9.084,
+     "ende": 9.223
+    },
+    {
+     "w": "der",
+     "start": 9.251,
+     "ende": 9.343
+    },
+    {
+     "w": "alten",
+     "start": 9.389,
+     "ende": 9.676
+    },
+    {
+     "w": "Haut",
+     "start": 9.722,
+     "ende": 9.953
+    },
+    {
+     "w": "nach",
+     "start": 10.009,
+     "ende": 10.166
+    },
+    {
+     "w": "draußen",
+     "start": 10.194,
+     "ende": 10.657
+    },
+    {
+     "w": "wandern.",
+     "start": 10.703,
+     "ende": 11.193
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Steckt er tiefer, rücken Abwehrzellen an, und die Stelle wird rot und dick.",
+   "start": 11.406,
+   "ende": 16.208,
+   "woerter": [
+    {
+     "w": "Steckt",
+     "start": 11.406,
+     "ende": 11.702
+    },
+    {
+     "w": "er",
+     "start": 11.749,
+     "ende": 11.804
+    },
+    {
+     "w": "tiefer,",
+     "start": 11.851,
+     "ende": 12.369
+    },
+    {
+     "w": "rücken",
+     "start": 12.489,
+     "ende": 12.794
+    },
+    {
+     "w": "Abwehrzellen",
+     "start": 12.85,
+     "ende": 13.562
+    },
+    {
+     "w": "an,",
+     "start": 13.645,
+     "ende": 13.886
+    },
+    {
+     "w": "und",
+     "start": 14.006,
+     "ende": 14.163
+    },
+    {
+     "w": "die",
+     "start": 14.2,
+     "ende": 14.311
+    },
+    {
+     "w": "Stelle",
+     "start": 14.367,
+     "ende": 14.755
+    },
+    {
+     "w": "wird",
+     "start": 14.829,
+     "ende": 15.061
+    },
+    {
+     "w": "rot",
+     "start": 15.181,
+     "ende": 15.607
+    },
+    {
+     "w": "und",
+     "start": 15.69,
+     "ende": 15.82
+    },
+    {
+     "w": "dick.",
+     "start": 15.875,
+     "ende": 16.208
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Manchmal schwemmt Eiter ihn raus.",
+   "start": 16.282,
+   "ende": 18.696,
+   "woerter": [
+    {
+     "w": "Manchmal",
+     "start": 16.282,
+     "ende": 16.92
+    },
+    {
+     "w": "schwemmt",
+     "start": 16.976,
+     "ende": 17.373
+    },
+    {
+     "w": "Eiter",
+     "start": 17.494,
+     "ende": 17.891
+    },
+    {
+     "w": "ihn",
+     "start": 17.965,
+     "ende": 18.076
+    },
+    {
+     "w": "raus.",
+     "start": 18.16,
+     "ende": 18.696
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und wenn nicht?",
+   "start": 18.816,
+   "ende": 19.612,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 18.816,
+     "ende": 18.955
+    },
+    {
+     "w": "wenn",
+     "start": 18.993,
+     "ende": 19.168
+    },
+    {
+     "w": "nicht?",
+     "start": 19.196,
+     "ende": 19.612
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Zum Fressen ist er den Zellen zu groß.",
+   "start": 19.733,
+   "ende": 22.119,
+   "woerter": [
+    {
+     "w": "Zum",
+     "start": 19.733,
+     "ende": 19.926
+    },
+    {
+     "w": "Fressen",
+     "start": 20.0,
+     "ende": 20.445
+    },
+    {
+     "w": "ist",
+     "start": 20.518,
+     "ende": 20.658
+    },
+    {
+     "w": "er",
+     "start": 20.704,
+     "ende": 20.759
+    },
+    {
+     "w": "den",
+     "start": 20.796,
+     "ende": 20.935
+    },
+    {
+     "w": "Zellen",
+     "start": 20.991,
+     "ende": 21.323
+    },
+    {
+     "w": "zu",
+     "start": 21.379,
+     "ende": 21.49
+    },
+    {
+     "w": "groß.",
+     "start": 21.564,
+     "ende": 22.119
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Dann kann dein Körper ihn einmauern.",
+   "start": 22.332,
+   "ende": 24.691,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 22.332,
+     "ende": 22.591
+    },
+    {
+     "w": "kann",
+     "start": 22.675,
+     "ende": 22.906
+    },
+    {
+     "w": "dein",
+     "start": 22.961,
+     "ende": 23.127
+    },
+    {
+     "w": "Körper",
+     "start": 23.211,
+     "ende": 23.6
+    },
+    {
+     "w": "ihn",
+     "start": 23.655,
+     "ende": 23.766
+    },
+    {
+     "w": "einmauern.",
+     "start": 23.886,
+     "ende": 24.691
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "So trug ein Mann fünfundsiebzig Jahre lang eine Kugel in der Hand.",
+   "start": 24.811,
+   "ende": 29.095,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 24.811,
+     "ende": 25.015
+    },
+    {
+     "w": "trug",
+     "start": 25.071,
+     "ende": 25.32
+    },
+    {
+     "w": "ein",
+     "start": 25.394,
+     "ende": 25.487
+    },
+    {
+     "w": "Mann",
+     "start": 25.542,
+     "ende": 25.792
+    },
+    {
+     "w": "fünfundsiebzig",
+     "start": 25.912,
+     "ende": 26.855
+    },
+    {
+     "w": "Jahre",
+     "start": 26.883,
+     "ende": 27.216
+    },
+    {
+     "w": "lang",
+     "start": 27.272,
+     "ende": 27.522
+    },
+    {
+     "w": "eine",
+     "start": 27.605,
+     "ende": 27.864
+    },
+    {
+     "w": "Kugel",
+     "start": 27.938,
+     "ende": 28.382
+    },
+    {
+     "w": "in",
+     "start": 28.438,
+     "ende": 28.521
+    },
+    {
+     "w": "der",
+     "start": 28.567,
+     "ende": 28.687
+    },
+    {
+     "w": "Hand.",
+     "start": 28.734,
+     "ende": 29.095
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Den Schuss hatte er vergessen.",
+   "start": 29.141,
+   "ende": 31.13,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 29.141,
+     "ende": 29.344
+    },
+    {
+     "w": "Schuss",
+     "start": 29.4,
+     "ende": 29.742
+    },
+    {
+     "w": "hatte",
+     "start": 29.918,
+     "ende": 30.204
+    },
+    {
+     "w": "er",
+     "start": 30.26,
+     "ende": 30.361
+    },
+    {
+     "w": "vergessen.",
+     "start": 30.417,
+     "ende": 31.13
+    }
+   ]
+  }
+ ]
+}

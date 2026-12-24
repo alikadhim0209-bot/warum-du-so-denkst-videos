@@ -1,0 +1,498 @@
+{
+ "dauer": 31.664,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Da schießt jemand auf eine fast fertige Rüstung, und der Schmied hat nichts dagegen.",
+   "start": 0.12,
+   "ende": 4.725,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 0.12,
+     "ende": 0.296
+    },
+    {
+     "w": "schießt",
+     "start": 0.343,
+     "ende": 0.62
+    },
+    {
+     "w": "jemand",
+     "start": 0.695,
+     "ende": 0.991
+    },
+    {
+     "w": "auf",
+     "start": 1.065,
+     "ende": 1.195
+    },
+    {
+     "w": "eine",
+     "start": 1.278,
+     "ende": 1.463
+    },
+    {
+     "w": "fast",
+     "start": 1.537,
+     "ende": 1.806
+    },
+    {
+     "w": "fertige",
+     "start": 1.881,
+     "ende": 2.288
+    },
+    {
+     "w": "Rüstung,",
+     "start": 2.343,
+     "ende": 2.789
+    },
+    {
+     "w": "und",
+     "start": 2.835,
+     "ende": 2.936
+    },
+    {
+     "w": "der",
+     "start": 2.974,
+     "ende": 3.076
+    },
+    {
+     "w": "Schmied",
+     "start": 3.122,
+     "ende": 3.521
+    },
+    {
+     "w": "hat",
+     "start": 3.696,
+     "ende": 3.891
+    },
+    {
+     "w": "nichts",
+     "start": 3.947,
+     "ende": 4.216
+    },
+    {
+     "w": "dagegen.",
+     "start": 4.252,
+     "ende": 4.725
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Warum?",
+   "start": 4.799,
+   "ende": 5.29,
+   "woerter": [
+    {
+     "w": "Warum?",
+     "start": 4.799,
+     "ende": 5.29
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Im Krieg fliegen Bleikugeln, also wird der Stahl vorher getestet.",
+   "start": 5.541,
+   "ende": 9.422,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 5.541,
+     "ende": 5.679
+    },
+    {
+     "w": "Krieg",
+     "start": 5.735,
+     "ende": 5.985
+    },
+    {
+     "w": "fliegen",
+     "start": 6.031,
+     "ende": 6.319
+    },
+    {
+     "w": "Bleikugeln,",
+     "start": 6.393,
+     "ende": 7.209
+    },
+    {
+     "w": "also",
+     "start": 7.264,
+     "ende": 7.607
+    },
+    {
+     "w": "wird",
+     "start": 7.663,
+     "ende": 7.82
+    },
+    {
+     "w": "der",
+     "start": 7.848,
+     "ende": 7.949
+    },
+    {
+     "w": "Stahl",
+     "start": 7.995,
+     "ende": 8.274
+    },
+    {
+     "w": "vorher",
+     "start": 8.357,
+     "ende": 8.7
+    },
+    {
+     "w": "getestet.",
+     "start": 8.746,
+     "ende": 9.422
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Das weiche Blei drückt sich platt, und die Wucht verteilt sich.",
+   "start": 9.673,
+   "ende": 13.074,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 9.673,
+     "ende": 9.849
+    },
+    {
+     "w": "weiche",
+     "start": 9.905,
+     "ende": 10.201
+    },
+    {
+     "w": "Blei",
+     "start": 10.248,
+     "ende": 10.47
+    },
+    {
+     "w": "drückt",
+     "start": 10.525,
+     "ende": 10.803
+    },
+    {
+     "w": "sich",
+     "start": 10.831,
+     "ende": 10.98
+    },
+    {
+     "w": "platt,",
+     "start": 11.016,
+     "ende": 11.424
+    },
+    {
+     "w": "und",
+     "start": 11.6,
+     "ende": 11.721
+    },
+    {
+     "w": "die",
+     "start": 11.749,
+     "ende": 11.841
+    },
+    {
+     "w": "Wucht",
+     "start": 11.888,
+     "ende": 12.184
+    },
+    {
+     "w": "verteilt",
+     "start": 12.304,
+     "ende": 12.758
+    },
+    {
+     "w": "sich.",
+     "start": 12.786,
+     "ende": 13.074
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Hält der Stahl, bleibt nur eine Delle.",
+   "start": 13.287,
+   "ende": 15.26,
+   "woerter": [
+    {
+     "w": "Hält",
+     "start": 13.287,
+     "ende": 13.527
+    },
+    {
+     "w": "der",
+     "start": 13.555,
+     "ende": 13.648
+    },
+    {
+     "w": "Stahl,",
+     "start": 13.685,
+     "ende": 14.093
+    },
+    {
+     "w": "bleibt",
+     "start": 14.13,
+     "ende": 14.417
+    },
+    {
+     "w": "nur",
+     "start": 14.463,
+     "ende": 14.574
+    },
+    {
+     "w": "eine",
+     "start": 14.612,
+     "ende": 14.861
+    },
+    {
+     "w": "Delle.",
+     "start": 14.908,
+     "ende": 15.26
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Aber Musketen schlagen härter zu als Pistolen.",
+   "start": 15.38,
+   "ende": 18.67,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 15.38,
+     "ende": 15.76
+    },
+    {
+     "w": "Musketen",
+     "start": 15.844,
+     "ende": 16.474
+    },
+    {
+     "w": "schlagen",
+     "start": 16.52,
+     "ende": 16.919
+    },
+    {
+     "w": "härter",
+     "start": 16.956,
+     "ende": 17.308
+    },
+    {
+     "w": "zu",
+     "start": 17.382,
+     "ende": 17.613
+    },
+    {
+     "w": "als",
+     "start": 17.707,
+     "ende": 17.92
+    },
+    {
+     "w": "Pistolen.",
+     "start": 17.993,
+     "ende": 18.67
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Stell dir vor, du machst alles dicker:",
+   "start": 18.901,
+   "ende": 21.004,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 18.901,
+     "ende": 19.151
+    },
+    {
+     "w": "dir",
+     "start": 19.179,
+     "ende": 19.281
+    },
+    {
+     "w": "vor,",
+     "start": 19.318,
+     "ende": 19.661
+    },
+    {
+     "w": "du",
+     "start": 19.707,
+     "ende": 19.8
+    },
+    {
+     "w": "machst",
+     "start": 19.856,
+     "ende": 20.106
+    },
+    {
+     "w": "alles",
+     "start": 20.198,
+     "ende": 20.523
+    },
+    {
+     "w": "dicker:",
+     "start": 20.597,
+     "ende": 21.004
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Du kämst kaum noch vorwärts.",
+   "start": 21.125,
+   "ende": 22.941,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 21.125,
+     "ende": 21.255
+    },
+    {
+     "w": "kämst",
+     "start": 21.311,
+     "ende": 21.588
+    },
+    {
+     "w": "kaum",
+     "start": 21.663,
+     "ende": 21.94
+    },
+    {
+     "w": "noch",
+     "start": 21.996,
+     "ende": 22.154
+    },
+    {
+     "w": "vorwärts.",
+     "start": 22.19,
+     "ende": 22.941
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Deshalb blieben oft nur Helm und Brustpanzer übrig.",
+   "start": 23.117,
+   "ende": 26.063,
+   "woerter": [
+    {
+     "w": "Deshalb",
+     "start": 23.117,
+     "ende": 23.534
+    },
+    {
+     "w": "blieben",
+     "start": 23.562,
+     "ende": 23.858
+    },
+    {
+     "w": "oft",
+     "start": 23.914,
+     "ende": 24.127
+    },
+    {
+     "w": "nur",
+     "start": 24.173,
+     "ende": 24.304
+    },
+    {
+     "w": "Helm",
+     "start": 24.34,
+     "ende": 24.563
+    },
+    {
+     "w": "und",
+     "start": 24.646,
+     "ende": 24.739
+    },
+    {
+     "w": "Brustpanzer",
+     "start": 24.794,
+     "ende": 25.517
+    },
+    {
+     "w": "übrig.",
+     "start": 25.591,
+     "ende": 26.063
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Heute würdest du die Delle reklamieren.",
+   "start": 26.314,
+   "ende": 28.501,
+   "woerter": [
+    {
+     "w": "Heute",
+     "start": 26.314,
+     "ende": 26.768
+    },
+    {
+     "w": "würdest",
+     "start": 26.851,
+     "ende": 27.213
+    },
+    {
+     "w": "du",
+     "start": 27.241,
+     "ende": 27.305
+    },
+    {
+     "w": "die",
+     "start": 27.361,
+     "ende": 27.463
+    },
+    {
+     "w": "Delle",
+     "start": 27.509,
+     "ende": 27.741
+    },
+    {
+     "w": "reklamieren.",
+     "start": 27.797,
+     "ende": 28.501
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Damals war sie das Gütesiegel.",
+   "start": 28.676,
+   "ende": 31.114,
+   "woerter": [
+    {
+     "w": "Damals",
+     "start": 28.676,
+     "ende": 29.316
+    },
+    {
+     "w": "war",
+     "start": 29.436,
+     "ende": 29.631
+    },
+    {
+     "w": "sie",
+     "start": 29.687,
+     "ende": 29.798
+    },
+    {
+     "w": "das",
+     "start": 29.844,
+     "ende": 29.992
+    },
+    {
+     "w": "Gütesiegel.",
+     "start": 30.067,
+     "ende": 31.114
+    }
+   ]
+  }
+ ]
+}

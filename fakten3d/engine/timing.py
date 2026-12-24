@@ -1,7 +1,11 @@
 """Stimmen + Wortzeiten aus der ElevenLabs-Statusdatei holen: python3 timing.py status.json  -> videos/<id>/stimme.mp3 + timing.json
 Tempo wird leicht angezogen (atempo), Satzpausen bleiben natürlich."""
 import json,sys,os,subprocess,concurrent.futures as cf
+import numpy as np
+from scipy.io import wavfile
 W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');TEMPO=1.16;VOR=.12
+# Ab Video 21: Pausen über PAUSE s (roh) kürzen und Tempo so wählen, dass etwa ZIEL s herauskommen
+PAUSE=.30;ZIEL=31.0;TMAX=1.30
 S=json.load(open(f'{W}/skripte.json'));st=json.load(open(sys.argv[1]))
 norm=lambda t:' '.join(t.split())
 by={norm(v['skript']):k for k,v in S.items()}
@@ -10,8 +14,23 @@ def eins(m):
     if not i:return 'UNBEKANNT '+m['prompt'][:50]
     d=f'{W}/videos/{i}';os.makedirs(d,exist_ok=True);roh=f'/tmp/{i}.mp3'
     subprocess.run(['curl','-sS','-f','-m','60','-o',roh,m['url']],check=True)
+    w=[dict(x) for x in m['words'] if x.get('type')=='word'];TEMPO=globals()['TEMPO']
+    if int(i[:2])>20:
+        a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',roh,'-f','s16le','-ar','48000','-ac','1','-'],check=True,capture_output=True).stdout,np.int16).astype(np.float32);t=[];pos=0;weg=0;f=480
+        for p,q in zip(w,w[1:]):
+            p0,q0=p['end'],q['start'];zu=q0-p0-PAUSE
+            if zu>.05:
+                m0=(p0+q0)/2;x,y=int((m0-zu/2)*48000),int((m0+zu/2)*48000);t.append((x,y,q0,zu))
+        aus=[];z=0
+        for x,y,_,_ in t:aus.append(a[z:x]);z=y
+        aus.append(a[z:]);b=aus[0]
+        r=np.linspace(0,1,f,dtype=np.float32)
+        for k in aus[1:]:b=np.concatenate([b[:-f],b[-f:]*(1-r)+k[:f]*r,k[f:]])
+        for x in w:
+            d0=sum(zu+f/48000 for _,_,q0,zu in t if x['start']>=q0-1e-6);x['start']-=d0;x['end']-=d0
+        roh=f'/tmp/{i}.wav';wavfile.write(roh,48000,np.clip(b,-32768,32767).astype(np.int16));TEMPO=round(min(TMAX,max(1.16,w[-1]['end']/ZIEL)),3)
     subprocess.run(['ffmpeg','-v','error','-y','-i',roh,'-af',f'atempo={TEMPO},adelay={int(VOR*1000)}:all=1,loudnorm=I=-15:TP=-1.5:LRA=7','-ar','48000','-ac','1','-b:a','160k',f'{d}/stimme.mp3'],check=True)
-    w=[x for x in m['words'] if x.get('type')=='word'];sa=[];cur=[]
+    sa=[];cur=[]
     for x in w:
         cur.append({'w':x['text'],'start':round(x['start']/TEMPO+VOR,3),'ende':round(x['end']/TEMPO+VOR,3)})
         if x['text'][-1] in '.?!:' and not (x['text'].rstrip('.').isdigit()):

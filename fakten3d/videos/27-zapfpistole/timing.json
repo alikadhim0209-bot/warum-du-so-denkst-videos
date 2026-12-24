@@ -1,0 +1,510 @@
+{
+ "dauer": 33.543,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Du tankst und starrst aufs Handy.",
+   "start": 0.12,
+   "ende": 1.986,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 0.12,
+     "ende": 0.29
+    },
+    {
+     "w": "tankst",
+     "start": 0.343,
+     "ende": 0.674
+    },
+    {
+     "w": "und",
+     "start": 0.754,
+     "ende": 0.852
+    },
+    {
+     "w": "starrst",
+     "start": 0.897,
+     "ende": 1.263
+    },
+    {
+     "w": "aufs",
+     "start": 1.317,
+     "ende": 1.468
+    },
+    {
+     "w": "Handy.",
+     "start": 1.505,
+     "ende": 1.986
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Kurz bevor es überläuft, macht es klack.",
+   "start": 2.156,
+   "ende": 4.21,
+   "woerter": [
+    {
+     "w": "Kurz",
+     "start": 2.156,
+     "ende": 2.406
+    },
+    {
+     "w": "bevor",
+     "start": 2.46,
+     "ende": 2.719
+    },
+    {
+     "w": "es",
+     "start": 2.755,
+     "ende": 2.817
+    },
+    {
+     "w": "überläuft,",
+     "start": 2.898,
+     "ende": 3.425
+    },
+    {
+     "w": "macht",
+     "start": 3.469,
+     "ende": 3.702
+    },
+    {
+     "w": "es",
+     "start": 3.746,
+     "ende": 3.818
+    },
+    {
+     "w": "klack.",
+     "start": 3.871,
+     "ende": 4.21
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Wer hat da aufgepasst?",
+   "start": 4.264,
+   "ende": 5.478,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 4.264,
+     "ende": 4.434
+    },
+    {
+     "w": "hat",
+     "start": 4.469,
+     "ende": 4.585
+    },
+    {
+     "w": "da",
+     "start": 4.612,
+     "ende": 4.675
+    },
+    {
+     "w": "aufgepasst?",
+     "start": 4.719,
+     "ende": 5.478
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Ein winziges Loch an der Zapfpistole.",
+   "start": 5.595,
+   "ende": 7.809,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 5.595,
+     "ende": 5.872
+    },
+    {
+     "w": "winziges",
+     "start": 5.916,
+     "ende": 6.336
+    },
+    {
+     "w": "Loch",
+     "start": 6.389,
+     "ende": 6.559
+    },
+    {
+     "w": "an",
+     "start": 6.612,
+     "ende": 6.675
+    },
+    {
+     "w": "der",
+     "start": 6.711,
+     "ende": 6.818
+    },
+    {
+     "w": "Zapfpistole.",
+     "start": 6.872,
+     "ende": 7.809
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Innen rauscht Sprit durch eine Engstelle, dabei entsteht ein Sog.",
+   "start": 8.032,
+   "ende": 11.819,
+   "woerter": [
+    {
+     "w": "Innen",
+     "start": 8.032,
+     "ende": 8.318
+    },
+    {
+     "w": "rauscht",
+     "start": 8.398,
+     "ende": 8.738
+    },
+    {
+     "w": "Sprit",
+     "start": 8.854,
+     "ende": 9.292
+    },
+    {
+     "w": "durch",
+     "start": 9.372,
+     "ende": 9.595
+    },
+    {
+     "w": "eine",
+     "start": 9.667,
+     "ende": 9.818
+    },
+    {
+     "w": "Engstelle,",
+     "start": 9.872,
+     "ende": 10.426
+    },
+    {
+     "w": "dabei",
+     "start": 10.462,
+     "ende": 10.774
+    },
+    {
+     "w": "entsteht",
+     "start": 10.818,
+     "ende": 11.167
+    },
+    {
+     "w": "ein",
+     "start": 11.221,
+     "ende": 11.31
+    },
+    {
+     "w": "Sog.",
+     "start": 11.39,
+     "ende": 11.819
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Der saugt durch das Loch Luft an.",
+   "start": 11.891,
+   "ende": 13.784,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 11.891,
+     "ende": 12.149
+    },
+    {
+     "w": "saugt",
+     "start": 12.221,
+     "ende": 12.56
+    },
+    {
+     "w": "durch",
+     "start": 12.587,
+     "ende": 12.757
+    },
+    {
+     "w": "das",
+     "start": 12.802,
+     "ende": 12.918
+    },
+    {
+     "w": "Loch",
+     "start": 12.989,
+     "ende": 13.158
+    },
+    {
+     "w": "Luft",
+     "start": 13.203,
+     "ende": 13.444
+    },
+    {
+     "w": "an.",
+     "start": 13.498,
+     "ende": 13.784
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Aber sobald der Sprit das Loch zudeckt, kommt keine Luft mehr nach.",
+   "start": 14.025,
+   "ende": 18.499,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 14.025,
+     "ende": 14.391
+    },
+    {
+     "w": "sobald",
+     "start": 14.462,
+     "ende": 14.891
+    },
+    {
+     "w": "der",
+     "start": 14.918,
+     "ende": 15.016
+    },
+    {
+     "w": "Sprit",
+     "start": 15.061,
+     "ende": 15.355
+    },
+    {
+     "w": "das",
+     "start": 15.382,
+     "ende": 15.543
+    },
+    {
+     "w": "Loch",
+     "start": 15.659,
+     "ende": 15.873
+    },
+    {
+     "w": "zudeckt,",
+     "start": 15.962,
+     "ende": 16.578
+    },
+    {
+     "w": "kommt",
+     "start": 16.624,
+     "ende": 16.936
+    },
+    {
+     "w": "keine",
+     "start": 17.016,
+     "ende": 17.418
+    },
+    {
+     "w": "Luft",
+     "start": 17.472,
+     "ende": 17.785
+    },
+    {
+     "w": "mehr",
+     "start": 17.856,
+     "ende": 17.998
+    },
+    {
+     "w": "nach.",
+     "start": 18.035,
+     "ende": 18.499
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Dann zerrt der Sog an einer Membran im Griff, und das Ventil knallt zu.",
+   "start": 18.722,
+   "ende": 24.169,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 18.722,
+     "ende": 19.062
+    },
+    {
+     "w": "zerrt",
+     "start": 19.285,
+     "ende": 19.642
+    },
+    {
+     "w": "der",
+     "start": 19.678,
+     "ende": 19.793
+    },
+    {
+     "w": "Sog",
+     "start": 19.865,
+     "ende": 20.178
+    },
+    {
+     "w": "an",
+     "start": 20.258,
+     "ende": 20.347
+    },
+    {
+     "w": "einer",
+     "start": 20.418,
+     "ende": 20.66
+    },
+    {
+     "w": "Membran",
+     "start": 20.713,
+     "ende": 21.303
+    },
+    {
+     "w": "im",
+     "start": 21.374,
+     "ende": 21.464
+    },
+    {
+     "w": "Griff,",
+     "start": 21.535,
+     "ende": 21.982
+    },
+    {
+     "w": "und",
+     "start": 22.098,
+     "ende": 22.375
+    },
+    {
+     "w": "das",
+     "start": 22.491,
+     "ende": 22.678
+    },
+    {
+     "w": "Ventil",
+     "start": 22.758,
+     "ende": 23.196
+    },
+    {
+     "w": "knallt",
+     "start": 23.312,
+     "ende": 23.687
+    },
+    {
+     "w": "zu.",
+     "start": 23.723,
+     "ende": 24.169
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Ganz ohne Elektronik.",
+   "start": 24.375,
+   "ende": 26.0,
+   "woerter": [
+    {
+     "w": "Ganz",
+     "start": 24.375,
+     "ende": 24.705
+    },
+    {
+     "w": "ohne",
+     "start": 24.822,
+     "ende": 25.116
+    },
+    {
+     "w": "Elektronik.",
+     "start": 25.17,
+     "ende": 26.0
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Die Pistole schlürft Luft wie durch einen Strohhalm, und beim ersten Schluck Benzin macht sie dicht.",
+   "start": 26.072,
+   "ende": 32.993,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 26.072,
+     "ende": 26.215
+    },
+    {
+     "w": "Pistole",
+     "start": 26.259,
+     "ende": 26.795
+    },
+    {
+     "w": "schlürft",
+     "start": 26.84,
+     "ende": 27.286
+    },
+    {
+     "w": "Luft",
+     "start": 27.358,
+     "ende": 27.715
+    },
+    {
+     "w": "wie",
+     "start": 27.831,
+     "ende": 28.072
+    },
+    {
+     "w": "durch",
+     "start": 28.108,
+     "ende": 28.358
+    },
+    {
+     "w": "einen",
+     "start": 28.438,
+     "ende": 28.733
+    },
+    {
+     "w": "Strohhalm,",
+     "start": 28.787,
+     "ende": 29.662
+    },
+    {
+     "w": "und",
+     "start": 29.733,
+     "ende": 29.894
+    },
+    {
+     "w": "beim",
+     "start": 29.948,
+     "ende": 30.144
+    },
+    {
+     "w": "ersten",
+     "start": 30.26,
+     "ende": 30.68
+    },
+    {
+     "w": "Schluck",
+     "start": 30.725,
+     "ende": 31.002
+    },
+    {
+     "w": "Benzin",
+     "start": 31.082,
+     "ende": 31.689
+    },
+    {
+     "w": "macht",
+     "start": 31.912,
+     "ende": 32.242
+    },
+    {
+     "w": "sie",
+     "start": 32.296,
+     "ende": 32.448
+    },
+    {
+     "w": "dicht.",
+     "start": 32.519,
+     "ende": 32.993
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,510 @@
+{
+ "dauer": 35.428,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Seine Hand rutscht ab, direkt in die laufende Kreissäge.",
+   "start": 0.12,
+   "ende": 3.049,
+   "woerter": [
+    {
+     "w": "Seine",
+     "start": 0.12,
+     "ende": 0.388
+    },
+    {
+     "w": "Hand",
+     "start": 0.424,
+     "ende": 0.575
+    },
+    {
+     "w": "rutscht",
+     "start": 0.629,
+     "ende": 0.888
+    },
+    {
+     "w": "ab,",
+     "start": 0.942,
+     "ende": 1.201
+    },
+    {
+     "w": "direkt",
+     "start": 1.272,
+     "ende": 1.629
+    },
+    {
+     "w": "in",
+     "start": 1.674,
+     "ende": 1.728
+    },
+    {
+     "w": "die",
+     "start": 1.763,
+     "ende": 1.862
+    },
+    {
+     "w": "laufende",
+     "start": 1.906,
+     "ende": 2.255
+    },
+    {
+     "w": "Kreissäge.",
+     "start": 2.308,
+     "ende": 3.049
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Trotzdem bleibt nur ein kleiner Schnitt.",
+   "start": 3.219,
+   "ende": 5.112,
+   "woerter": [
+    {
+     "w": "Trotzdem",
+     "start": 3.219,
+     "ende": 3.764
+    },
+    {
+     "w": "bleibt",
+     "start": 3.818,
+     "ende": 4.068
+    },
+    {
+     "w": "nur",
+     "start": 4.112,
+     "ende": 4.219
+    },
+    {
+     "w": "ein",
+     "start": 4.246,
+     "ende": 4.326
+    },
+    {
+     "w": "kleiner",
+     "start": 4.371,
+     "ende": 4.692
+    },
+    {
+     "w": "Schnitt.",
+     "start": 4.719,
+     "ende": 5.112
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Durch dieses Sägeblatt läuft ein schwaches elektrisches Signal.",
+   "start": 5.318,
+   "ende": 8.694,
+   "woerter": [
+    {
+     "w": "Durch",
+     "start": 5.318,
+     "ende": 5.523
+    },
+    {
+     "w": "dieses",
+     "start": 5.558,
+     "ende": 5.845
+    },
+    {
+     "w": "Sägeblatt",
+     "start": 5.872,
+     "ende": 6.443
+    },
+    {
+     "w": "läuft",
+     "start": 6.515,
+     "ende": 6.747
+    },
+    {
+     "w": "ein",
+     "start": 6.792,
+     "ende": 6.872
+    },
+    {
+     "w": "schwaches",
+     "start": 6.916,
+     "ende": 7.345
+    },
+    {
+     "w": "elektrisches",
+     "start": 7.425,
+     "ende": 8.015
+    },
+    {
+     "w": "Signal.",
+     "start": 8.042,
+     "ende": 8.694
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Trockenes Holz stört es kaum, aber dein Körper leitet Strom.",
+   "start": 8.935,
+   "ende": 12.908,
+   "woerter": [
+    {
+     "w": "Trockenes",
+     "start": 8.935,
+     "ende": 9.372
+    },
+    {
+     "w": "Holz",
+     "start": 9.426,
+     "ende": 9.676
+    },
+    {
+     "w": "stört",
+     "start": 9.703,
+     "ende": 9.988
+    },
+    {
+     "w": "es",
+     "start": 10.033,
+     "ende": 10.105
+    },
+    {
+     "w": "kaum,",
+     "start": 10.158,
+     "ende": 10.569
+    },
+    {
+     "w": "aber",
+     "start": 10.738,
+     "ende": 11.096
+    },
+    {
+     "w": "dein",
+     "start": 11.176,
+     "ende": 11.319
+    },
+    {
+     "w": "Körper",
+     "start": 11.373,
+     "ende": 11.784
+    },
+    {
+     "w": "leitet",
+     "start": 11.935,
+     "ende": 12.319
+    },
+    {
+     "w": "Strom.",
+     "start": 12.364,
+     "ende": 12.908
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Sobald ein Zahn deine Haut berührt, wird das Signal schwächer.",
+   "start": 13.149,
+   "ende": 16.802,
+   "woerter": [
+    {
+     "w": "Sobald",
+     "start": 13.149,
+     "ende": 13.534
+    },
+    {
+     "w": "ein",
+     "start": 13.578,
+     "ende": 13.668
+    },
+    {
+     "w": "Zahn",
+     "start": 13.722,
+     "ende": 14.007
+    },
+    {
+     "w": "deine",
+     "start": 14.078,
+     "ende": 14.275
+    },
+    {
+     "w": "Haut",
+     "start": 14.319,
+     "ende": 14.516
+    },
+    {
+     "w": "berührt,",
+     "start": 14.596,
+     "ende": 15.096
+    },
+    {
+     "w": "wird",
+     "start": 15.168,
+     "ende": 15.472
+    },
+    {
+     "w": "das",
+     "start": 15.561,
+     "ende": 15.739
+    },
+    {
+     "w": "Signal",
+     "start": 15.766,
+     "ende": 16.204
+    },
+    {
+     "w": "schwächer.",
+     "start": 16.275,
+     "ende": 16.802
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dann schmilzt ein Draht, und eine Feder rammt einen Aluminiumblock ins Blatt.",
+   "start": 17.008,
+   "ende": 22.098,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 17.008,
+     "ende": 17.312
+    },
+    {
+     "w": "schmilzt",
+     "start": 17.428,
+     "ende": 17.874
+    },
+    {
+     "w": "ein",
+     "start": 17.928,
+     "ende": 18.026
+    },
+    {
+     "w": "Draht,",
+     "start": 18.062,
+     "ende": 18.472
+    },
+    {
+     "w": "und",
+     "start": 18.544,
+     "ende": 18.695
+    },
+    {
+     "w": "eine",
+     "start": 18.776,
+     "ende": 18.945
+    },
+    {
+     "w": "Feder",
+     "start": 19.062,
+     "ende": 19.553
+    },
+    {
+     "w": "rammt",
+     "start": 19.758,
+     "ende": 20.115
+    },
+    {
+     "w": "einen",
+     "start": 20.196,
+     "ende": 20.455
+    },
+    {
+     "w": "Aluminiumblock",
+     "start": 20.535,
+     "ende": 21.446
+    },
+    {
+     "w": "ins",
+     "start": 21.518,
+     "ende": 21.661
+    },
+    {
+     "w": "Blatt.",
+     "start": 21.741,
+     "ende": 22.098
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Eine normale Säge würde jetzt weiterlaufen.",
+   "start": 22.152,
+   "ende": 24.59,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 22.152,
+     "ende": 22.357
+    },
+    {
+     "w": "normale",
+     "start": 22.402,
+     "ende": 22.866
+    },
+    {
+     "w": "Säge",
+     "start": 22.92,
+     "ende": 23.295
+    },
+    {
+     "w": "würde",
+     "start": 23.339,
+     "ende": 23.563
+    },
+    {
+     "w": "jetzt",
+     "start": 23.616,
+     "ende": 23.786
+    },
+    {
+     "w": "weiterlaufen.",
+     "start": 23.831,
+     "ende": 24.59
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Diese steht still, laut Hersteller in weniger als fünf Tausendstelsekunden.",
+   "start": 24.831,
+   "ende": 29.912,
+   "woerter": [
+    {
+     "w": "Diese",
+     "start": 24.831,
+     "ende": 25.152
+    },
+    {
+     "w": "steht",
+     "start": 25.188,
+     "ende": 25.42
+    },
+    {
+     "w": "still,",
+     "start": 25.465,
+     "ende": 25.858
+    },
+    {
+     "w": "laut",
+     "start": 25.974,
+     "ende": 26.242
+    },
+    {
+     "w": "Hersteller",
+     "start": 26.313,
+     "ende": 26.885
+    },
+    {
+     "w": "in",
+     "start": 26.938,
+     "ende": 27.037
+    },
+    {
+     "w": "weniger",
+     "start": 27.117,
+     "ende": 27.591
+    },
+    {
+     "w": "als",
+     "start": 27.644,
+     "ende": 27.841
+    },
+    {
+     "w": "fünf",
+     "start": 27.957,
+     "ende": 28.296
+    },
+    {
+     "w": "Tausendstelsekunden.",
+     "start": 28.448,
+     "ende": 29.912
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Danach sind Bremse und Blatt meistens Schrott.",
+   "start": 30.154,
+   "ende": 32.645,
+   "woerter": [
+    {
+     "w": "Danach",
+     "start": 30.154,
+     "ende": 30.555
+    },
+    {
+     "w": "sind",
+     "start": 30.6,
+     "ende": 30.761
+    },
+    {
+     "w": "Bremse",
+     "start": 30.805,
+     "ende": 31.216
+    },
+    {
+     "w": "und",
+     "start": 31.288,
+     "ende": 31.386
+    },
+    {
+     "w": "Blatt",
+     "start": 31.431,
+     "ende": 31.698
+    },
+    {
+     "w": "meistens",
+     "start": 31.779,
+     "ende": 32.225
+    },
+    {
+     "w": "Schrott.",
+     "start": 32.252,
+     "ende": 32.645
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Aber die kannst du nachkaufen, Finger nicht.",
+   "start": 32.717,
+   "ende": 34.878,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 32.717,
+     "ende": 32.975
+    },
+    {
+     "w": "die",
+     "start": 33.012,
+     "ende": 33.118
+    },
+    {
+     "w": "kannst",
+     "start": 33.163,
+     "ende": 33.395
+    },
+    {
+     "w": "du",
+     "start": 33.422,
+     "ende": 33.476
+    },
+    {
+     "w": "nachkaufen,",
+     "start": 33.548,
+     "ende": 34.19
+    },
+    {
+     "w": "Finger",
+     "start": 34.226,
+     "ende": 34.485
+    },
+    {
+     "w": "nicht.",
+     "start": 34.521,
+     "ende": 34.878
+    }
+   ]
+  }
+ ]
+}
