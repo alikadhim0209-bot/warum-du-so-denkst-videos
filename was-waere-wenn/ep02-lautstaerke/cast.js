@@ -1,0 +1,19 @@
+// Figuren der Folge 2. DU, MAMA, Publikum und Kinder kommen aus Folge 1; neu: Tante Irmi, Pelin, Herr Quast, Frau Wittkamp, Sprengmeister und Nebenrollen.
+const C = { ...require('../ep01-ein-bein/cast.js') };
+const IRMI = { voice: 'IRMI', build: 'old', old: 1, h: 1.6, dims: { tw: 150 }, lash: 1, hair: 'curly', hairC: '#eceaf2', skin: '#f2c9ab', iris: '#4b86b4', nose: 'rund', noseC: '#e9a08c', lips: '#c9566a', wrinkles: 1, bags: .9, ears: 1.35, earring: 1, mole: [-84, 58], blush: .5, headS: [1.02, .99], outfit: 'cardigan', top: '#c8932b', top2: '#fff1d6', pants: '#5a4a86', shoes: '#7a3f35', hunch: 6, seed: 51 };
+const PELIN = { voice: 'PELIN', build: 'teen', h: 1.5, lash: 1, hair: 'bob', hairC: '#2b2030', skin: '#d39a70', iris: '#3a2418', nose: 'haken', bags: .35, ears: 1.05, headS: [.95, 1.02], hat: 'cap', hatC: '#f2662e', outfit: 'track', top: '#2f63c9', pants: '#28305c', shoes: '#ffffff', seed: 52 };
+const QUAST = { voice: 'QUAST', build: 'old', old: 1, h: 1.8, dims: { tw: 138 }, hair: 'oldpart', hairC: '#9a9caa', skin: '#ecbd9c', iris: '#6a6f7e', nose: 'lang', noseC: '#dd8f7a', glasses: 'square', glassC: '#3b3f55', stache: 'small', stacheC: '#8f91a0', wrinkles: 1, bags: 1.2, ears: 1.3, headS: [.92, 1.09], outfit: 'shirt', pattern: 'plaid', top: '#8fa866', top2: '#6f8a4a', pants: '#6b5c46', shoes: '#4a3a2c', seed: 53 };
+Object.assign(C, {
+  irmi: IRMI, irmimantel: { ...IRMI, outfit: 'coat', top: '#b5374e', pants: '#b5374e' }, irminass: { ...IRMI, outfit: 'coat', top: '#8a2c42', pants: '#8a2c42', hairC: '#c9c9d6' },
+  pelin: PELIN,
+  quast: QUAST, quastnacht: { ...QUAST, pattern: 'stripes', top: '#cfe0f5', top2: '#8fb0dc', pants: '#cfe0f5', shoes: '#a8644a', hair: 'messy' }, quastangel: { ...QUAST, hat: 'flat', hatC: '#5d7a4a' },
+  wittkamp: { voice: 'WITTKAMP', build: 'woman', h: 1.74, lash: 1, hair: 'bun', hairC: '#6d6672', skin: '#f0c4a4', iris: '#5b6b48', nose: 'haken', noseC: '#dd937c', glasses: 'round', glassC: '#8a2f3f', lips: '#a8505c', wrinkles: .9, bags: 1.1, mole: [80, 74], earring: 1, headS: [.94, 1.07], outfit: 'cardigan', top: '#3f7f78', top2: '#f6ead2', pants: '#4a3f5c', shoes: '#4a2f3a', seed: 54 },
+  sprengmeister: { voice: 'SPRENGMEISTER', build: 'big', h: 1.92, hair: 'short', hairC: '#7a3f22', beard: 1, stacheC: '#a8552c', skin: '#e3a27c', iris: '#5a4632', nose: 'breit', noseC: '#cf7258', wrinkles: .8, bags: 1.4, scar: 1, ears: 1.2, hat: 'helmet', hatC: '#ffc62e', outfit: 'overall', top: '#c8d0dc', over: '#e07a2a', pants: '#e07a2a', shoes: '#4a2f22', seed: 55 },
+  sommer: { build: 'woman', h: 1.68, lash: 1, hair: 'long', hairC: '#c0582c', skin: '#f4cfb2', freckles: 1, lips: '#d4555f', bags: .7, wrinkles: .4, outfit: 'dress', pattern: 'dots', top: '#f2b53a', top2: '#ffffff', shoes: '#b5452f', seed: 56 },
+  post: { build: 'woman', h: 1.7, lash: 1, hair: 'ponytail', hairC: '#3a2a20', skin: '#c58c62', nose: 'breit', bags: .5, hat: 'cap', hatC: '#ffcf2e', outfit: 'shirt', top: '#ffcf2e', pants: '#2f3f6e', shoes: '#26315e', seed: 57 },
+  hausmeister: { build: 'fat', h: 1.76, hair: 'bald', hairC: '#6a5a50', stache: 'big', stacheC: '#6a5a50', skin: '#e2a67f', nose: 'rund', noseC: '#d3705c', bags: 1, wrinkles: .8, stubble: 1, outfit: 'overall', top: '#8fb0c8', over: '#3f5a78', pants: '#3f5a78', shoes: '#3a2f2a', headset: '#5db04a', seed: 58 },
+  mimi: { build: 'kid', h: 1.45, lash: 1, hair: 'pigtails', hairC: '#e0b04a', tieC: '#ff6f91', skin: '#f6d2b8', freckles: 1, glasses: 'round', glassC: '#c0557a', outfit: 'dress', top: '#9a6fe0', shoes: '#ffffff', seed: 59 },
+  feuer: { build: 'big', hair: 'short', hairC: '#3a2a20', stache: 'big', skin: '#d99a6c', bags: 1.2, hat: 'fire', hatC: '#e8453c', outfit: 'coat', top: '#2f3f6e', pants: '#2f3f6e', shoes: '#26203a', seed: 60 },
+  mamabus: { ...C.mama, outfit: 'shirt', top: '#8fb6e0', pants: '#33406e', bags: 1.3 }, // Mama nach der Nachtschicht
+});
+module.exports = C;

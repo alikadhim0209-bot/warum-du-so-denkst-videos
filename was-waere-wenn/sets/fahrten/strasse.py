@@ -1,7 +1,7 @@
 """Kamerafahrten auf der Wohnstrasse (Version 2)."""
 # ---------- Kapitel "pause" (shots3d/05_pause.js), Fahrten pau* ----------
 # Nur wenn eine pau-Fahrt verlangt ist: Gegenseite der Strasse, laengere Strasse, ein echtes 3D-Auto (AUTO: Kuehler bei x = 0, Spur y = -.85).
-if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+if ANSICHT == 'a' and any(_w.startswith(('pau', 'e2')) for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     _FIN = '--final' in sys.argv
     _want = sys.argv[sys.argv.index('--fahrt') + 1].split(',')
 
@@ -164,3 +164,8 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
         P('pau8', ((1.05, -1.95, .2), (.36, -.85, .19), 31))                                                                                               # Schuhe (steht)
         P('pau9', ((-.95, .4, 1.42), (-2.05, -1.15, 1.2), 24))                                                                                              # durchs Auto auf DU (steht)
         P('pau10', ((.85, -5.0, 1.32), (-1.2, -.9, 1.12), 32), ((.5, -4.75, 1.3), (-1.2, -.9, 1.12), 32))                                                    # ueber DUs Schulter zum Fahrer
+    # ---------- Folge 2 (ep02-lautstaerke), Fahrten e2* ----------
+    P('e2r1', ((-4.6, -5.0, 1.45), (.3, -.7, 1.0), 27), ((-3.6, -5.1, 1.45), (.6, -.7, 1.0), 27))       # Strasse quer, Wagen
+    P('e2r2', ((-6.2, -1.5, 1.25), (1.5, -.7, .75), 28))                                              # laengs
+    P('e2r3', ((1.9, -3.1, 1.5), (-.1, 3.4, 1.2), 26), ((1.3, -3.3, 1.5), (-.1, 3.4, 1.2), 26))          # vor dem Haus
+    P('e2r4', ((-1.4, .4, 1.6), (.2, 3.9, 1.35), 29))                                                 # Haustuer

@@ -81,7 +81,7 @@ function tiefe(F, clip, i, m) { // -> { z: Float32 (m), s: Uint8 (Sonne 0..3) }
   return { z, s };
 }
 const vorschau = new Map();
-async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { const F = laden(s.opt.fahrt); if (!vorschau.has(F.name)) vorschau.set(F.name, await loadImage(path.join(F.dir, 'k0.png'))); } }
+async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { let F; try { F = laden(s.opt.fahrt); } catch (e) { console.error(e.message.split(' (')[0]); continue; } if (!vorschau.has(F.name)) vorschau.set(F.name, await loadImage(path.join(F.dir, 'k0.png'))); } }
 
 // Alles, was ein Filmbild braucht: { kam, bild: canvas, frost: canvas, z, s, zb }
 let letzte = [];

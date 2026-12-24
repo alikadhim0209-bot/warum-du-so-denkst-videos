@@ -286,6 +286,7 @@ function frame(E, ctx, T) {
 }
 // art: undefined = alle Fahrtbilder der Shots berechnen, { zeiten: [...] } = nur diese Sekunden, { grob: true } = nur Stuetzbild (Fehlertest), { ohne: true } = keine
 async function preload(E, shots, art = {}) {
+  if (global.WARTE) await Promise.all(global.WARTE); // Bilder, die eine Folge selbst laedt (z. B. ep02 _ep2.js: Schwan)
   const L = shots || E.shots; for (const s of new Set(L.filter(s => !s.opt.fahrt).map(s => s.set))) await loadPlate(s);
   const L3 = L.filter(s => s.opt.fahrt); if (!L3.length || art.ohne) return;
   if (art.grob) await F3.grobLaden(E, L3); else F3.vorbereiten(E, L3, module.exports, art.zeiten);

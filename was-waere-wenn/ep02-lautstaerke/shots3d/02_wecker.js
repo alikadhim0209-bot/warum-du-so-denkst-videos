@@ -1,0 +1,32 @@
+// Kapitel 2 wecker: Sonntag. Tante Irmi schenkt DU den Radiowecker und will Schwan fahren.
+module.exports = (S, L) => {
+  const { P } = L, { fig, staub } = require('./_ep2.js')(L);
+  const D = [-.42, .9], I = [.62, 1.05], AM = { L: [.42, .7, 'relax'], R: [.42, .7, 'relax'] };
+  const KANNE = { R: { p: 'e2_kanne', s: .8, rot: 10, y: 60, under: true } }, ARMK = { L: [.45, .75, 'relax'], R: [.42, .4, 'fist', 0, 'front', 0, .3] };
+  const WECK = { L: { p: 'e2_wecker', s: .62, x: 96, y: 30, zahl: 60 } }, TRAG = { L: [.45, .3, 'open', 0, 'front', 0, .45], R: [.3, .3, 'open', 0, 'front', 0, .45] };
+  const du = (k, o = {}) => fig(k, 'du13', ...(o.p || D), o.b === undefined ? -20 : o.b, { arms: AM, ...o });
+  const irmi = (k, o = {}) => fig(k, 'irmi', ...(o.p || I), o.b === undefined ? -160 : o.b, { emo: 'happy', arms: ARMK, hold: KANNE, ...o });
+  const nacht = [-.36, 2.09, .5], bett = (k, o = {}) => { const p = k.p3(-1.55, 1.75, .56); k.draw(c => { }); return fig(k, 'du13', -1.12, 1.55, -40, { h: .5, legs: 'sit', emo: 'sleep', ...o }); };
+  S(1, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a1' }, k => { k.mood('gemuetlich'); k.weg([0, .6]); k.trans('dissolve', .3); bett(k, { emo: 'tired', tilt: 6, noblink: true }); k.sfx('chirp', .5, .5); });
+  S(2, 'klasse_b', { fahrt: 'klasse_e2k5' }, k => { k.weg(0); k.trans('whip'); fig(k, 'pelin', .42, .66, -90, { h: .47, emo: 'deadpan', look: [-.9, 0] }); fig(k, 'mimi', -1.95, 1.42, -90, { h: .47 }); const w = .5; if (k.t > w) fig(k, 'du13', -1.4, -.4, 20, { emo: 'awkward', arms: 'wave', legs: 'walk', hold: {} }); k.sfx('door', .2, .7); });
+  S([2, 'Einmal'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a2' }, k => { k.weg(0); bett(k, { emo: [[0, 'sleep'], [1.0, 'confused']], arms: [[0, 'down'], [1.1, 'scratch']] }); k.sfx('snore', .1, .6); });
+  S(3, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a3' }, k => { k.weg([0, .6]); du(k, { emo: 'curious', b: 10 }); irmi(k, { p: [.62, 1.25], hold: { ...KANNE, L: { p: 'e2_wecker', s: .6, zahl: 60, y: 40 } }, arms: { L: [.55, .35, 'open', 0, 'front', 0, .4], R: ARMK.R } }); });
+  S([3, 'wohnt'], 'garten_c', { fahrt: 'garten_e2s1' }, k => { k.weg([0, .5]); irmi(k, { p: [-1.1, .75], b: -70, arms: { L: 'x', R: ARMK.R }.L && 'wave', hold: {} }); k.sfx('chirp', .4, .5); });
+  S([3, 'Sie'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a6' }, k => { k.weg(0); const y = k.kf([[0, .45], [.7, 0, 'in']]); k.prop('e2_wecker', { welt: [nacht[0], nacht[1], .5 + y], zahl: 60, s: .5 }); k.sfx('thud', .68, .9); k.shake(.68, .2, 6); staub(k, -.36, 2.0, .52, .7, .7); });
+  S([3, 'Mit'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a6' }, k => { k.weg(0); const a = k.w('null'), b = k.w('zweihundert'); k.screen(c => { c.save(); c.translate(960, 545); c.scale(1.62, 1.62); P.draw(c, 'e2_knopf', { zahl: k.kf([[0, 60], [a - .4, 60], [a + .1, 0, 'io'], [b - .1, 0], [b + .6, 200, 'io']]) }); c.restore(); }); for (let i = 0; i < 6; i++) k.sfx('click', a - .3 + i * .08, .4), k.sfx('click', b + i * .1, .5); });
+  S(4, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); du(k, { p: [-.58, .8], b: 20 }); irmi(k, { p: [.62, 1.2], emo: [[0, 'proud'], [1.2, 'deadpan']], tilt: [[0, 0], [1.2, 5]] }); });
+  S(5, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a5' }, k => { k.weg(0); irmi(k, { p: [.92, .62], b: 160 }); du(k, { p: [-.4, 1.0], b: -30, emo: 'confused', arms: [[0, AM], [.5, 'shrug']] }); });
+  S(6, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); du(k, { p: [-.58, .8], b: 20 }); irmi(k, { p: [.62, 1.2], emo: 'neutral', arms: { L: 'x' }.L && { L: [.8, .3, 'open'], R: ARMK.R } }); });
+  S([6, 'Vielleicht'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); k.cam([[0, 1130, 470, 1.18], [k.d, 1130, 470, 1.2, 'lin']]); irmi(k, { p: [.62, 1.2], emo: 'smug' }); });
+  S(7, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a3' }, k => { k.weg(0); du(k, { emo: 'neutral', b: 10 }); irmi(k, { b: -120, emo: 'proud', look: [.4, .6] }); });
+  S([7, 'Silber'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); k.schaerfe(1, 9); const w = k.w('Becher') - .2; k.screen(c => { c.save(); c.translate(960, 960); c.scale(3.6, 3.6); P.draw(c, 'e2_kanne', { becher: 2, glanz: k.p01(.2, 1.2) }); c.restore(); }); k.sfx('ding', .5, .6); k.sfx('tick', w, .5); k.sfx('tick', w + .25, .5); });
+  S(8, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); du(k, { p: [-.58, .8], b: 20 }); irmi(k, { p: [.62, 1.2], emo: 'joy', arms: { L: [.7, .1, 'open'], R: ARMK.R } }); });
+  S([8, 'Das'], 'seetag_a', { fahrt: 'seetag_b1' }, k => { k.weg(0); k.mood('froehlich'); k.sfx('splash', .3, .4); });
+  S([8, 'Aber'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); k.cam([[0, 1130, 470, 1.18], [k.d, 1130, 470, 1.2, 'lin']]); irmi(k, { p: [.62, 1.2], emo: 'determined', arms: { L: [.55, -.35, 'point1', 0, 'front'], R: ARMK.R } }); });
+  S(9, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a5' }, k => { k.weg(0); irmi(k, { p: [.92, .62], b: 160 }); du(k, { p: [-.4, 1.0], b: -30, emo: [[0, 'curious'], [1.2, 'annoyed']] }); });
+  S(10, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); k.mood('gemuetlich'); du(k, { p: [-.58, .8], b: 20 }); irmi(k, { p: [.62, 1.2], emo: 'love' }.emo ? { p: [.62, 1.2], emo: 'happy', tilt: 5 } : {}); });
+  S(11, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a2' }, k => { k.weg(0); fig(k, 'du13', -.62, 1.5, 150, { legs: 'kneel', lean: 26, pitch: .7, emo: 'determined', arms: { L: [.5, .5, 'open', 0, 'front', 0, .5], R: [.6, .5, 'open', 0, 'front', 0, .5] } }); k.sfx('creak', .4, .5); });
+  S(12, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a3' }, k => { k.weg(0); fig(k, 'du13', -.75, 1.5, 160, { legs: 'kneel', lean: 26, pitch: .7 }); irmi(k, { p: [.35, 1.1], b: -170, emo: [[0, 'neutral'], [1, 'deadpan']], pitch: .3 }); });
+  S(13, 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a2' }, k => { k.weg(0); fig(k, 'du13', -.62, 1.5, 150, { legs: 'kneel', lean: 26, pitch: .6, emo: 'neutral', arms: { L: [.5, .5, 'open', 0, 'front', 0, .5], R: [1, -.1, 'wave'] } }); });
+  S([13, 'Versprochen'], 'kinderzimmer_a', { fahrt: 'kinderzimmer_e2a4' }, k => { k.weg(0); k.mood('pause'); irmi(k, { p: [.62, 1.2], emo: [[0, 'happy'], [1.0, 'calm']], look: [-.4, .5] }); });
+};

@@ -1,0 +1,36 @@
+// Kapitel 5 abendbrot: Tante Irmi gegenueber, die Lampe im Gesicht, Nachtisch ohne Ton.
+module.exports = (S, L) => {
+  const { P } = L, { fig, ringe } = require('./_ep2.js')(L);
+  const T = { L: [.55, .4, 'relax', 0, 'front', 0, .4], R: [.45, .45, 'relax', 0, 'front', 0, .4] }, LO = { L: [.55, .4, 'relax', 0, 'front', 0, .4], R: [.4, .15, 'fist', 0, 'front', 0, .4] };
+  const du = (k, o = {}) => fig(k, 'du13', 1.12, .62, 4, { h: .5, arms: T, db: 10, ...o }), irmi = (k, o = {}) => fig(k, 'irmi', 2.84, .62, 176, { h: .5, arms: T, ...o });
+  const lampe = (k, an = 1, o = {}) => k.prop('e2_lampe', { welt: [2.32, .95, .75], s: .62, an, kopf: -78, weit: 520, schatten: 0, ...o });
+  const essen = (k, o = {}) => { k.prop('e2_teller', { welt: [1.62, .55, .77], s: .5, schatten: 0, dampf: 1 }); k.prop('e2_teller', { welt: [2.34, .5, .77], s: .5, schatten: 0 }); };
+  const hell = (k, a, u = 1) => k.draw(c => { const g = c.createRadialGradient(a.head[0] + a.r * .5, a.head[1], a.r * .1, a.head[0], a.head[1], a.r * 1.5); g.addColorStop(0, `rgba(255,244,190,${.42 * u})`); g.addColorStop(1, 'rgba(255,240,180,0)'); c.fillStyle = g; c.beginPath(); c.arc(a.head[0], a.head[1], a.r * 1.5, 0, 7); c.fill(); });
+  S(1, 'kueche_a', { fahrt: 'kueche_e2k7' }, k => { k.mood('gemuetlich'); k.trans('dissolve', .3); k.weg([0, .5]); essen(k); du(k, { talk: 0 }); irmi(k, { emo: 'happy' }); lampe(k, 0); });
+  S([1, 'Immer'], 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); irmi(k, { emo: 'determined', look: [-.6, 0] }); });
+  S([1, 'Ist'], 'kueche_a', { fahrt: 'kueche_e2k1' }, k => { k.weg([0, .6]); essen(k); const x = k.kf([[0, 2.9], [1.0, 2.9], [3.2, 1.9, 'lin']]), y = k.kf([[0, -.35], [k.d, -.42]]); du(k, { look: [.6, 0], emo: 'deadpan' }); fig(k, 'opa', 2.84, .62, 176, { h: .5, emo: 'deadpan', arms: T, look: [k.kf([[0, .4], [3, .8]]), 0] }); fig(k, 'irmi', x, y, 180, { legs: 'walk', emo: 'determined', arms: 'carry', hold: { L: { p: 'box', s: 0 } } }); k.prop('e2_stuhl', { welt: [x - .42, y - .05, .55 + Math.sin(k.t * 8) * .02], s: .8, schatten: 0 }); k.sfx('creak', .3, .4); k.sfx('thud', 3.1, .6); });
+  P.reg('e2_stuhl', c => { const f = '#d98b45'; for (const x of [-70, 60]) L.shape(c, L.rr(x, -170, 18, 172, 4), f, { lw: 7, sh: false }); L.shape(c, L.rr(-84, -190, 170, 26, 8), '#e8604c', { lw: 8, shW: 8 }); for (const x of [-78, 62]) L.shape(c, L.rr(x, -370, 18, 190, 4), f, { lw: 7, sh: false }); L.shape(c, L.rr(-84, -376, 170, 44, 10), f, { lw: 8, shW: 10 }); L.shape(c, L.rr(-66, -290, 134, 24, 6), f, { lw: 7, sh: false }); });
+  S(2, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); const an = k.t > k.w('an') - .05; irmi(k, { emo: 'neutral', look: [-.8, .3], arms: { L: [.8, .1, 'point1', 0, 'front', 0, .4], R: T.R } }); lampe(k, an ? 1 : 0, { kopf: 0 }); k.sfx('click', k.w('an') - .05, 1); });
+  S([2, 'dreht'], 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); const u = k.kf([[0, 0], [.9, 1, 'io']]); const a = du(k, { emo: [[0, 'neutral'], [.7, 'strain'], [1.6, 'annoyed']], talk: 0 }); hell(k, a, u); lampe(k, 1, { welt: [1.9, .5, .75], kopf: -78 * u, s: .75 }); k.sfx('squeak', .1, .5); });
+  S([2, 'Wie'], 'kueche_a', { fahrt: 'kueche_e2k1' }, k => { k.weg(0); k.mood('spannung'); essen(k); hell(k, du(k, { emo: 'worried', talk: 0 }), .8); irmi(k, { emo: 'deadpan', arms: 'crossed' }); lampe(k); });
+  S(3, 'kueche_a', { fahrt: 'kueche_e2k2' }, k => { k.weg(0); irmi(k, { emo: [[0, 'curious'], [.7, 'neutral']], lean: 5 }); lampe(k); du(k, { talk: 0 }); });
+  S(4, 'kueche_a', { fahrt: 'kueche_e2k9' }, k => { k.weg(0); k.mood('gemuetlich'); k.sfx('rumble', .1, .4); });
+  S([4, 'Der'], 'kueche_a', { fahrt: 'kueche_e2k7' }, k => { k.weg(0); essen(k); du(k, { talk: 0, kopf: 40, emo: 'deadpan' }); irmi(k); lampe(k); const p = k.p3(-2.0, 1.9, 1.1); k.draw(() => ringe(k, p.x, p.y, 40, 60, [.2, .6, 1, 1.4, 1.8].map(q => k.t - q), { weit: 260 })); k.sfx('rumble', .1, .5); });
+  S(5, 'kueche_a', { fahrt: 'kueche_e2k3' }, k => { k.weg(0); hell(k, du(k, { emo: 'angry', arms: { L: [.9, -.1, 'open'], R: [.9, -.1, 'open'] } }), .7); irmi(k); });
+  S([5, 'Oslo', 2], 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); hell(k, du(k, { emo: 'furious', arms: [[0, T], [.4, 'up']] }), .7); });
+  S(6, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); irmi(k, { emo: [[0, 'surprised'], [1.1, 'deadpan']], arms: [[0, T], [2.6, { L: T.L, R: [.45, -.75, 'point1', 0, 'front', 0, .2] }]] }); });
+  S(7, 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); hell(k, du(k, { emo: [[0, 'surprised'], [.7, 'touched']], db: 0 }), .7); });
+  S(8, 'kueche_a', { fahrt: 'kueche_e2k6' }, k => { k.weg(0); });
+  S(9, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); irmi(k, { emo: 'calm', look: [-.5, .5], arms: LO, hold: { R: { p: 'e2_loeffel', s: .7 } } }); });
+  S(10, 'kueche_a', { fahrt: 'kueche_e2k3' }, k => { k.weg(0); irmi(k); du(k, { emo: 'curious', kopf: [[0, 0], [.4, 70, 'io']], talk: 0 }); });
+  S([10, 'Tante'], 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); irmi(k, { emo: 'curious', look: [[0, -.6, 0], [.3, -.9, -.2], [.9, -.2, -.6]], kopf: [[0, 0], [.6, 0], [1.1, -70, 'io']] }); });
+  S([10, 'Über'], 'kueche_a', { fahrt: 'kueche_e2k6' }, k => { k.weg(0); k.cam([[0, 960, 400, 1.0], [k.d, 960, 330, 1.18, 'lin']]); k.sfx('tick', .3, .5); k.sfx('tock', 1.2, .5); });
+  S(11, 'kueche_a', { fahrt: 'kueche_e2k2' }, k => { k.weg(0); du(k, { kopf: 40, talk: 0 }); irmi(k, { emo: 'joy', arms: { L: [1.0, -.6, 'point1'], R: T.R } }); lampe(k); k.sfx('ding', 1.4, .4); });
+  S(12, 'kueche_a', { fahrt: 'kueche_e2k6' }, k => { k.weg(0); fig(k, 'mamabus', 2.3, 2.1, -100, { emo: 'deadpan', arms: { L: [.5, .4, 'open', 0, 'front', 0, .4], R: [.5, .2, 'fist', 0, 'front', 0, .4] }, hold: { L: { p: 'pot', s: .55 } } }); });
+  S(13, 'kueche_a', { fahrt: 'kueche_e2k7' }, k => { k.weg(0); k.mood('ruhig'); essen(k); du(k, { emo: 'tired', talk: 0 }); irmi(k); lampe(k, .6); fig(k, 'mamabus', 1.0, 1.65, -80, { emo: 'happy', talk: 1, arms: [[0, 'point'], [.8, 'front'], [1.7, 'up']] }); });
+  S([13, 'Das'], 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); du(k, { emo: 'tired', talk: 0, tilt: [[0, 0], [1.2, 14, 'io']], arms: { L: T.L, R: [.25, .1, 'fist', 0, 'front', 0, .3] } }); });
+  S([13, 'Tante'], 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); const w = k.w('Wort') - .4; irmi(k, { emo: [[0, 'smug'], [w, 'happy']], talk: k.t > w && k.t < w + .9 ? 1 : 0, look: [-.7, 0], blick: 200 }); });
+  S([13, 'Ganz'], 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); k.mood('gemuetlich'); k.cam([[0, 1000, 500, 1.14], [k.d + 1, 1000, 500, 1.2, 'lin']]); irmi(k, { emo: 'happy', blick: 205, talk: k.t > 1.0 && k.t < 2.0 ? 1 : 0 }); });
+  S(15, 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); du(k, { emo: [[0, 'neutral'], [.5, 'smug']], db: 0 }); });
+  S([15, 'Du'], 'kueche_a', { fahrt: 'kueche_e2k1' }, k => { k.weg([0, .6]); irmi(k, { emo: 'happy' }); lampe(k, .6); essen(k); fig(k, 'mamabus', 2.6, 1.75, -80, { emo: 'happy', talk: 1, arms: 'up' }); fig(k, 'du13', 1.0, 1.15, 20, { emo: 'smug', arms: { L: [.6, -.2, 'fist', 0, 'front', 0, .3], R: [.6, -.2, 'fist', 0, 'front', 0, .3] }, hold: { L: { p: 'e2_loeffel', s: .8 }, R: { p: 'e2_loeffel', s: .8 } } }); k.sfx('ding', .7, .4); });
+};
