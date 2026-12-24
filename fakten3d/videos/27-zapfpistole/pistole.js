@@ -87,7 +87,7 @@ export function pistole(b,{schnitt=false,sprit=schnitt,teile=true}={}){const g=n
   m.kugeln=[-1,1].map(()=>b.kugel(.036,b.mat('#f4f7fa',{metall:1,rau:.12}),[0,0,0],g));
   m.mfeder=b.netz(federGeo(.06,1,3.2,.009),st,null,null,g);
   // Hebel: Blechform
-  m.hebel=new T.Group();g.add(m.hebel);{const u=[[-2.12,-.10],[-2.05,-.14],[-1.6,-.085],[-.7,-.06],[.02,-.075],[.08,0],[.03,.07],[-.4,.055],[-.62,.045],[-1.3,.04],[-1.75,.02],[-2.08,-.045]];b.form(u,.13,dunkel,[0,0,-.065],null,{fase:.018,eltern:m.hebel});b.zylinder(.035,.24,st,[0,0,0],[Math.PI/2,0,0],{eltern:m.hebel,seg:20})}
+  m.hebel=new T.Group();g.add(m.hebel);{const u=[[-2.12,.045],[-2.05,.005],[-1.6,.06],[-1.25,.045],[-.8,-.055],[.02,-.075],[.08,0],[.03,.07],[-.4,.055],[-.72,.055],[-1.18,.165],[-1.6,.175],[-2.08,.10]];b.form(u,.13,dunkel,[0,0,-.065],null,{fase:.018,eltern:m.hebel});b.zylinder(.035,.24,st,[0,0,0],[Math.PI/2,0,0],{eltern:m.hebel,seg:20})}
   if(sprit){m.sprit=b.netz(spritGeo(),spritMat(),null,null,g);m.sprit.castShadow=false}
   // zustand: zug, aus, sog (Membranhub 0..1), beben
   g.stelle=(o={})=>{const {zug=1,aus=0,sog=0,zeit=0,von=-9,bis=99,glut=0,beben=0,zeitOben=zeit}=o,h=hebel(zug,aus);m.hebel.position.set(XM,h.yp,0);m.hebel.rotation.z=h.w;tl.position.y=-.062+h.hub;const y0=tl.position.y+.075;m.feder.position.y=y0;m.feder.scale.y=.43-y0;m.bolzen.position.set(XM,-.19*aus,0);
