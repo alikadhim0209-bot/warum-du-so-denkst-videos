@@ -61,12 +61,12 @@ LANG = dict(Neck=2.0, Arm=1.4, ForeArm=1.62, UpLeg=1.2, Leg=1.32, Hand=1.28)
 HOLZ = dict(lippe='#4a4642', ring='#1d1b1c', ringstark=1.25, mund='#0b0909', nagel='#26221d', nagelrand='#15120f')
 
 @figur
-def bruder():      # der Fahrer, Anfang 20: dunkle Locken, senfgelbes T-Shirt, Freundschaftsband rechts
+def bruder():      # der Fahrer, Anfang 20: dunkle Locken, senfgelbes T-Shirt, Freundschaftsband links
     f = Figur(dict(name='Du', makro=dict(gender=1, age=.43, muscle=.5, weight=.42, height=.52), form={**GROSS, 'head/head-oval': .6, 'nose/nose-scale-vert-incr': .3, 'nose/nose-width2-incr': .3, 'chin/chin-width-incr': .3, 'mouth/mouth-lowerlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .4}, strecken=dict(Neck=1.12), farben=dict(haut='#c8956f', lippe='#a35c50', wange='#b87860', ringstark=.55, ring='#7a5450')))
     f.striche_gesicht(form='angst', ringe=1, brauen=.068, braue='#1c1412').augen(rp=.13, ri=.40, iris='#4a6b3a').mund(zahn='#f3eddf')
     f.haar(dict(pony=16, seite=0, hinten=-34, langvorn=0, lang=0, farbe='#2a1a14', breite=13, wild=2.2, dicke=.19, reihen=3, scheitel=12, bausch=.9))
     f.kleid('toigo_wool_pants', ['#2c3f63']).kleid('shoes05', ['#d8d2c6', '#8a2f2a']).kleid('toigo_basic_tucked_t-shirt', ['#d99a24'], lift=.07, falten=.03)
-    return band(f, 'Right', FRISCH)
+    return band(f, 'Left', FRISCH)
 
 @figur
 def holz1():       # der Kahle: sehr hoch, eingefallen, Reste eines karierten Hemds
@@ -100,16 +100,23 @@ def holz4():       # klein-koepfig, strohige Haarreste, gestreifter Pullover in 
     f.kleid('toigo_fisherman_sweater', ['#2c4a63'], weg=False, lift=.10, falten=.05, muster=st); return riss(f, k, f.g('Hips')[1] + .1, 35, .52, .8, 5.0)
 
 @figur
-def milo():        # der Fuenfte: noch fast ein Mensch, blonde Straehnen, Reste einer roten Collegejacke, verwittertes Band LINKS (Spiegelbild des Fahrers)
+def milo():        # der Fuenfte: noch fast ein Mensch, blonde Straehnen, Reste einer roten Collegejacke, verwittertes Band RECHTS (Spiegelbild des Fahrers)
     f = Figur(dict(name='Milo', makro=dict(gender=1, age=.45, muscle=.35, weight=.12, height=.8), form={**GROSS, 'head/head-oval': .8, 'lr:cheek/cheek-volume-decr': 1., 'lr:eyes/eye-scale-incr': 2.0}, kopf=1.08, strecken=dict(Neck=1.6, Arm=1.3, ForeArm=1.45, UpLeg=1.15, Leg=1.25, Hand=1.2), farben=dict(haut='#a19c90', **{**HOLZ, 'lippe': '#6a5450', 'ringstark': 1.0, 'ring': '#383038'})))
     rinde(f, seed=41, st=.42); f.striche_gesicht(form='angst', falten=1, ringe=2, brauen=.05, braue='#5a4c34').augen(weiss='#e4dfce', pupille='#0c0a0a', iris='#5f8fae', rp=.12, ri=.36, glanz=True).mund(zahn='#a8a081')
     f.haar(dict(pony=12, seite=-16, hinten=-42, langvorn=.5, lang=.5, farbe='#b09255', breite=14, wild=2.0, dicke=.08, reihen=2, scheitel=-14, bausch=.2))
     f.kleid('toigo_wool_pants', ['#2f3f5a'], weg=False, lift=.06); riss(f, 0, f.V[:, 1].min() + 3.0, 43, .75, .8); k = len(f.teile['kleidung'])
-    f.kleid('toigo_fisherman_sweater', ['#9c2b2b'], weg=False, lift=.10, falten=.05); riss(f, k, f.g('Hips')[1] + .1, 45, .66, .6, 3.6); return band(f, 'Left', VERWITTERT, alt=True)
+    f.kleid('toigo_fisherman_sweater', ['#9c2b2b'], weg=False, lift=.10, falten=.05); riss(f, k, f.g('Hips')[1] + .1, 45, .66, .6, 3.6); return band(f, 'Right', VERWITTERT, alt=True)
+
+@figur
+def milodamals():  # Milo vor einem Jahr, nur auf dem Foto: gleiche Haare, gleicher roter Pullover, gleiches Band
+    f = Figur(dict(name='Milo damals', makro=dict(gender=1, age=.43, muscle=.45, weight=.36, height=.55), form={**GROSS, 'head/head-oval': .8, 'lr:cheek/cheek-bones-incr': .3}, strecken=dict(Neck=1.12), farben=dict(haut='#ecc7a8', lippe='#c06a60', wange='#e09a86', ringstark=.25, ring='#b08478')))
+    sommersprossen(f); f.striche_gesicht(ringe=0, brauen=.055, braue='#8a6a34').augen(rp=.12, ri=.38, iris='#5f9fce').mund(zahn='#f6f1e4', gross=1.1)
+    f.haar(dict(pony=12, seite=-10, hinten=-36, langvorn=0, lang=0, farbe='#d8a548', breite=14, wild=1.8, dicke=.14, reihen=3, scheitel=-14))
+    f.kleid('toigo_wool_pants', ['#2f4a78']).kleid('shoes05', ['#e8e4da', '#3a3a3a']).kleid('toigo_fisherman_sweater', ['#c2302c'], lift=.10, falten=.05); return band(f, 'Right', FRISCH)
 
 for _n in ('holz1', 'holz2', 'holz3', 'holz4', 'milo'): F[_n] = (lambda g, i: lambda: dreck(g(), i))(F[_n], len(_n) + ord(_n[-1]))
 
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as ex:
-        for r in ex.map(bau, sys.argv[1:] or ('bruder', 'holz1', 'holz2', 'holz3', 'holz4', 'milo')): print(*r, 'KB', flush=True)
+        for r in ex.map(bau, sys.argv[1:] or ('bruder', 'holz1', 'holz2', 'holz3', 'holz4', 'milo', 'milodamals')): print(*r, 'KB', flush=True)
