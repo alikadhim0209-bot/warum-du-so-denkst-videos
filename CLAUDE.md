@@ -36,6 +36,20 @@ Außerdem:
 - Vor dem Rendern prüfen: Kamera fährt durch keine Figur, Füße rutschen nicht, Köpfe nicht angeschnitten.
 - Baukasten: `/home/user/lars/` (halle.js, welt.js, sprint.js, mensch/backen.mjs).
 
+## Shorts (Pflicht-Format ab 24.12., Ali: „Es muss viral gehen“)
+- Echtes Vollbild 9:16 (1080×1920), nie ein kleiner Streifen mit Balken und nie ein bloßer Ausschnitt aus der Doku. Baukasten: `/home/user/doku/kurz.js`, `kurz.mjs`, `kurz_spec.py`, `kurz_plan.py`, `kurz_ton.py`, `kurz_bau.sh`.
+- 35 bis 45 Sekunden, eigener Text, eigene Stimme. Der stärkste Satz zuerst, ab dem ersten Bild steht der Aufhänger groß da. Kein Intro.
+- Schnitt alle 1 bis 4 Sekunden, 3D-Szenen und echte Fotos im Wechsel, Fotos beschriften.
+- Große Wort-Untertitel in der Mitte, das gesprochene Wort gelb. Oben immer „Ganze Doku auf YouTube – auf meinem Kanal“, am Ende Endkarte und derselbe Satz gesprochen.
+- Mit einer offenen Frage enden, die erst die lange Doku beantwortet. Nichts behaupten, was die Doku nicht belegt.
+- Short erst nach der langen Doku veröffentlichen.
+
+## Stimme (Pflicht für alles Neue)
+- Nie langweilig: lebendig und passend zum Gefühl der Stelle. In ElevenLabs v3 pro Satz eine passende Regie-Angabe (z. B. [urgent whisper], [shocked], [sad, slower]), wichtige Wörter in GROSSBUCHSTABEN, Pausen mit „…“.
+- Zwei Aufnahmen machen und die lebendigere nehmen (`kurz_stimme.py`). Prüfen, dass keine Regie-Wörter mitgesprochen werden.
+- Bei Opfern ruhig und mitfühlend statt reißerisch.
+- Schon fertige Videos bleiben, wie sie sind.
+
 ## Erster Kommentar (Pflicht bei jedem Video, alle Kanäle und Themen)
 - Unter jedes Video kommt ein erster Kommentar von Ali. Bei Metricool ins Feld `firstCommentText`, zusätzlich in die Beschreibungsdatei schreiben.
 - Inhalt: bitte liken, teilen, kommentieren, abonnieren (Glocke). Kurz sagen, warum: Es hilft wirklich, YouTube sieht, dass Mühe in den Videos steckt, und die Projekte können weiterlaufen. Ali freut sich darüber und bedankt sich.
