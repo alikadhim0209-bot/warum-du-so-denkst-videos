@@ -4,7 +4,7 @@ const { THREE } = M, W = 1080, H = 1920, sin = Math.sin, cos = Math.cos, PI = Ma
 const weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, zw = (t, a, b) => weich((t - a) / (b - a)), V = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
 const plan = await (await fetch('/plan.json')).json(), Z = plan.zeilen; await document.fonts.load('800 60px Mont');
 const ma_ = new M.Maschine(document.getElementById('c'), { w: W, h: H, ss: 1, erhalten: true }), G = document.getElementById('o').getContext('2d');
-const D = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, w0 = (k, i, d = 0) => Z[k].w[Math.min(i, Z[k].w.length - 1)].a + d;
+const D = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, w0 = (k, i, d = 0) => { const w = Z[k].w[Math.min(i, Z[k].w.length - 1)]; return (w.roh?.[0] ?? w.a) + d; };   // Gesten und Schnitt bleiben auf den urspruenglichen Zeiten, Lippen und Untertitel folgen der Messung
 
 // ------------------------------------------------------------ Mienen, die es nur hier gibt
 const emo = (name, m, p = [0, 0, 0], b = [0, 0], auf) => ({ name, m, p, b, auf });
