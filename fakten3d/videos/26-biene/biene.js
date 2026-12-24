@@ -1,5 +1,6 @@
 // Honigbiene (Arbeiterin) und Erdhummel, organisch modelliert. Länge ~1, Kopf nach +z, oben +y. Alles reine Funktion der übergebenen Werte.
 import {T,V,lerp,clamp,stufe,zufall,rausch} from 'fakten3d';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {netz,smin,smax,ellipsoid,kapsel,faerben,kugel} from 'sdf';
 const C=h=>new T.Color(h),PI=Math.PI,cache=new Map(),merk=(k,f)=>{if(!cache.has(k))cache.set(k,f());return cache.get(k)};
 
@@ -100,7 +101,7 @@ export function apparat({glatt=false,blase=true,durchsicht=false,fein=1,nur}={})
   faerben(rinne,(x,y,z)=>C('#4a1f08').lerp(C('#c57a2c'),stufe(-.1,1.1,y)*.8+.12*rausch(x*50,y*14,z*50)));
   const rm=new T.Mesh(rinne,am('#fff',{vertexColors:true,...(durchsicht?{transparent:true,opacity:.38,depthWrite:false}:{})}));rm.castShadow=!durchsicht;G.add(rm);
   // Stechborste mit rückwärts gerichteten Zähnen
-  const borste=s=>{const hk=Array.from({length:glatt?0:10},(_,i)=>.045+.047*i+.0012*i*i);const f=(x,y,z)=>{const r=rS(y),cx=s*r*.50,cz=r*.34;let d=Math.hypot(x-cx,(z-cz))-r*.50;d=Math.max(d,-y-.012,y-1.25);for(const h of hk){if(Math.abs(y-h-.025)>.07)continue;const g=.55+.45*Math.sin(PI*clamp((h-.0)/.56));d=smin(d,kapsel(x,y,z,[s*r*.72,h-.012,r*.42],[s*(rS(h)+.040*g),h+.034*g,r*.62],.0135*g,.0022),.012)}return d};const g=netz(f,s>0?[[-.02,-.03,-.02],[.13,1.27,.10]]:[[-.13,-.03,-.02],[.02,1.27,.10]],.0052/fein);faerben(g,(x,y,z)=>C('#3a1605').lerp(C('#d98a34'),clamp(stufe(-.1,.9,y)*.6+(Math.abs(x)>rS(y)*1.05?.38:0))));const m=new T.Mesh(g,am('#fff',{vertexColors:true}));m.castShadow=m.receiveShadow=true;const q=new T.Group();q.add(m);G.add(q);return q};
+  const borste=s=>{const hk=Array.from({length:glatt?0:10},(_,i)=>.045+.047*i+.0012*i*i);const f=(x,y,z)=>{const r=rS(y),cx=s*r*.50,cz=r*.34;let d=Math.hypot(x-cx,(z-cz))-r*.50;d=Math.max(d,-y-.012,y-1.25);for(const h of hk){if(Math.abs(y-h-.025)>.07)continue;const g=.55+.45*Math.sin(PI*clamp((h-.0)/.56));d=smin(d,kapsel(x,y,z,[s*r*.72,h-.012,r*.42],[s*(rS(h)+.040*g),h+.034*g,r*.62],.0135*g,.0046),.012)}return d};const g=netz(f,s>0?[[-.02,-.03,-.02],[.13,1.27,.10]]:[[-.13,-.03,-.02],[.02,1.27,.10]],.0052/fein);faerben(g,(x,y,z)=>C('#3a1605').lerp(C('#d98a34'),clamp(stufe(-.1,.9,y)*.6+.38*stufe(.8,1.6,Math.abs(x)/rS(y)))));const m=new T.Mesh(g,am('#fff',{vertexColors:true}));m.castShadow=m.receiveShadow=true;const q=new T.Group();q.add(m);G.add(q);return q};
   const L=borste(1),R=borste(-1);
   const bl=new T.Group();G.add(bl);let sack,saft;
   if(blase){const f=(x,y,z)=>{let d=ellipsoid(x,y,z,[.035,1.80,-.05],[.22,.27,.20]);d=smin(d,kapsel(x,y,z,[0,1.26,-.02],[.02,1.62,-.04],.045,.11),.16);return smin(d,kapsel(x,y,z,[.05,2.0,-.05],[.10,2.13,-.05],.06,.018),.10)+.006*rausch(x*9,y*9,z*9)};const g=netz(f,[[-.3,1.2,-.36],[.34,2.2,.26]],.02);sack=new T.Mesh(g,am('#f3ead2',{transparent:true,opacity:durchsicht?.26:.42,roughness:.12,depthWrite:!durchsicht,sheen:.5,sheenColor:C('#fff'),side:T.FrontSide}));sack.renderOrder=4;bl.add(sack);
@@ -111,3 +112,11 @@ export function apparat({glatt=false,blase=true,durchsicht=false,fein=1,nur}={})
   // Pumpen: Borsten gleiten abwechselnd, Muskeln und Blase pulsieren
   G.pumpe=(t,{hub=.045,tempo=9}={})=>{const w=Math.sin(t*tempo);L.position.y=hub*w;R.position.y=-hub*w;if(sack){const q=1+.018*Math.sin(t*tempo*2);sack.scale.set(q,1,q);for(const s of [-1,1]){const m=bl.userData['m'+s];m.position.y=s*w*.022;m.scale.set(1,1-.03*s*w,1)}}};
   Object.assign(G,{rinne:rm,L,R,blaseG:bl,sack,saft,rS});G.pumpe(0);return G}
+
+// Leichte Biene als ein einziges Netz für Schwärme (Länge ~1, Kopf +z): Kopf, Augen, Brust, gestreifter Hinterleib, vier Flügel, sechs Beine
+export const schwarmGeo=()=>merk('schwarm',()=>{const L=[],F=(g,fn)=>{g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');g.computeVertexNormals();const p=g.attributes.position,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++)fn(p.getX(i),p.getY(i),p.getZ(i),i).toArray(c,i*3);g.setAttribute('color',new T.BufferAttribute(c,3));L.push(g)};const o=C('#c8741f'),d=C('#1c0e07'),y=C('#b98a45');
+  F(new T.SphereGeometry(1,14,10).scale(.13,.13,.07).translate(0,-.03,.26),()=>d);for(const s of [-1,1])F(new T.SphereGeometry(1,8,6).scale(.04,.09,.05).translate(s*.115,0,.27),()=>C('#2a120a'));
+  F(new T.IcosahedronGeometry(1,3).scale(.18,.175,.20),(a,b,c,i)=>y.clone().multiplyScalar(.7+.6*zufall(Math.floor(i/3),2)));
+  F(new T.SphereGeometry(1,16,24).rotateX(PI/2).scale(.155,.145,.30).translate(0,-.10,-.42),(a,b,c)=>Math.sin((c+.42)*52)>.05?o:d);
+  for(const s of [-1,1]){for(const [w,l,z,r] of [[.11,.33,.03,.5],[.08,.23,-.08,.15]])F(new T.CircleGeometry(1,14).rotateX(-PI/2).scale(l,1,w).translate(l,0,0).rotateZ(r).scale(s,1,1).translate(s*.08,.12,z),()=>C('#cfc6b2'));for(const z of [.10,0,-.1])F(new T.CylinderGeometry(.012,.008,.3,5).rotateX(.35).rotateZ(s*.3).translate(s*.13,-.25,z-.05),()=>d)}
+  return mergeGeometries(L)});
