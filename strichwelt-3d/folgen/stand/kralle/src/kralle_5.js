@@ -29,8 +29,8 @@ function buehne(R, plan, S) {
     // --- Kamera: eine Bahn ---
     fliege(cam, [
       [39.0, [31, 10.5, -4.2], [-12, 1.0, 5.4], 52], [tHalt, [23, 6.4, -1.0], [-4, 1.6, 7.2], 51], [tTuer, [15.2, 2.7, 3.9], [4.0, 1.9, 8.9], 50],
-      [w('violin'), [13.2, 1.85, 4.2], [4.0, 1.5, 8.0], 48], [w('nothing'), [12.0, 1.55, 4.3], [4.0, 1.05, 7.0], 47], [tAuf, [10.0, 1.65, 4.3], [4.2, 0.42, 6.3], 47],
-      [tStahl, [9.45, 1.55, 4.2], [4.3, 0.38, 6.3], 47], [tLock, [9.7, 1.25, 3.95], [4.3, 0.56, 6.55], 46], [ende, [10.7, 1.4, 3.8], [4.1, 0.8, 6.45], 46],
+      [w('violin'), [13.2, 1.85, 4.2], [4.0, 1.5, 8.0], 48], [w('nothing'), [12.0, 1.55, 4.3], [4.0, 1.05, 7.0], 47], [tAuf, [10.1, 1.7, 4.75], [4.3, 0.36, 6.3], 47], [w('no', 48), [9.6, 1.62, 4.3], [4.3, 0.3, 6.3], 47],
+      [tStahl, [9.35, 1.55, 3.75], [4.3, 0.3, 6.3], 47], [tLock, [9.7, 1.25, 3.95], [4.3, 0.56, 6.55], 46], [ende, [10.7, 1.4, 3.8], [4.1, 0.8, 6.45], 46],
     ], T, { schlag: 0.35 * stoss(T, tTuer + 0.09, 0.4, 9) + 0.5 * stoss(T, tTire + 0.04, 0.35, 10) });
     // --- Wagen ---
     const x = xW(T), L = fahrlage(x, zW), steht = T >= tHalt, v = (x - xW(T - 0.033)) / 0.033, b = weich(tHalt - 0.4, tHalt, T), rauf = weich(4.2, 5.2, L.z), auf = klemm((T - tAus) / 0.16);
@@ -49,7 +49,7 @@ function buehne(R, plan, S) {
     kr.g.visible = T >= tLock - 0.03; kr.zeige(T < tTire - 0.08 ? misch(0.12, 0.74, rasch(tLock - 0.03, tLock + 0.22, T)) : misch(0.74, 1, klemm((T - tTire + 0.08) / 0.1)), {}, T);
     if (kniet) { haelt = null; const zu = T >= tLock - 0.03 ? rad.clone().add(new V(0.1, 0.1, -0.12)) : heb > 0.02 ? ka : kp.clone().add(new V(0, 0.16, 0)), l2 = kasten.localToWorld(new V(0.27, 0.06, 0.1)), l1 = kasten.localToWorld(new V(-0.24, 0.06, 0.18)); hand = greif > 0.02 ? { l: { ziel: kasten.localToWorld(new V(-0.1, 0.12, 0.1)).lerp(zu.clone().add(new V(0.02, -0.12, -0.16)), greif), vor: true }, r: { ziel: kasten.localToWorld(new V(0.2, 0.12, 0.05)).lerp(zu.clone().add(new V(-0.26, 0.1, -0.02)), greif), vor: true } } : { r: { ziel: l2, form: 'finger', vor: true }, l: { ziel: l1, form: 'finger', vor: true } }; }
     const lauscht = T > tLock + 0.22 && T < tTire - 0.04;
-    if (da) B.stell(G, q.p, { ...Gb, haltung: kniet ? 'kniet' : q.geht ? 'geht' : 'steht', nach: kniet || !q.geht ? undefined : q.nach, laufphase: q.laufphase, richtung: kniet ? -0.35 : q.geht ? undefined : 0, haelt, hand, blick: kniet ? (T > tTire + 0.1 ? [0.2, 0] : [-0.4, 0.8]) : [0, 0], kopfneig: lauscht ? -0.32 : 0, gesicht: lauscht ? { art: 'gleichgueltig', augen: 'zu' } : T > tTire + 0.12 ? { art: 'gleichgueltig', mund: 'laecheln' } : 'gleichgueltig' });
+    if (da) B.stell(G, q.p, { ...Gb, haltung: kniet ? 'kniet' : q.geht ? 'geht' : 'steht', nach: kniet || !q.geht ? undefined : q.nach, laufphase: q.laufphase, richtung: kniet ? -0.35 : q.geht ? undefined : 0, haelt, hand, blick: kniet ? (T > tTire + 0.1 ? [0.2, 0] : T > w('no', 48) - 0.1 && T < w('just') ? [0, 0] : [-0.4, 0.8]) : [0, 0], gier: kniet ? 0.32 * Math.sin((T - w('no', 48)) * 11) * weich(w('no', 48) - 0.05, w('no', 48) + 0.1, T) * (1 - weich(w('violin', 48) + 0.1, w('violin', 48) + 0.35, T)) : undefined, kopfneig: lauscht ? -0.32 : 0, gesicht: lauscht ? { art: 'gleichgueltig', augen: 'zu' } : T > tTire + 0.12 ? { art: 'gleichgueltig', mund: 'laecheln' } : 'gleichgueltig' });
     if (kniet) { samt.position.set(7.2, 1.9, 4.6); samt.intensity = 5 * knie; }
     blink.zeige(T, cam); blink.g.position.set(0, 0, 0);
     // --- Dale schlendert pfeifend davon, schaut zurueck, wirft eine Muenze, rennt entsetzt her ---

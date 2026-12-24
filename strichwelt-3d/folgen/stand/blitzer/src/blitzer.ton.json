@@ -136,5 +136,6 @@
  {"t": 11.0, "name": "vorbeifahrt", "auf": "spitze", "laut": -14, "pan": [-0.4, 0.4], "optionen": {"v": 30, "abstand": 7}},
  {"wort": "bride", "versatz": 0.3, "name": "boing", "laut": -10, "pan": 0.2, "optionen": {"hoehe": 1.1}},
  {"wort": "surgeon", "versatz": 0.36, "name": "boing", "laut": -10, "pan": 0.2, "optionen": {"hoehe": 0.95}},
- {"wort": "left", "versatz": 0.06, "name": "boing", "laut": -10, "pan": 0.1, "optionen": {"hoehe": 1.25}}
+ {"wort": "left", "versatz": 0.06, "name": "boing", "laut": -10, "pan": 0.1, "optionen": {"hoehe": 1.25}},
+ {"t": 20.02, "name": "vorbeifahrt", "auf": "spitze", "laut": -9, "pan": [0.1, 0.8], "optionen": {"v": 24, "abstand": 3}}
 ]

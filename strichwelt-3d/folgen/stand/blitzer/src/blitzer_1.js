@@ -10,6 +10,8 @@ import { effekt, requisite } from './effekte.js';
 import { schwung, umkreise } from './fahrten.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mat, mesh } from './engine.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import { stoss, V, welt, buehne, imCockpit, Huete, bogen, schnecke, podest, kanone, u01, puls, feder, COP, DALE, DALEB } from './blitzer_hilfe.js';
 
 const HB = 7.2; // x des Hutbaums
@@ -17,6 +19,7 @@ const strasse = (R) => welt('autobahntag', () => autobahn(R, { stimmung: 'tag', 
 // Polizist, Streifenwagen, rote Limousine und der Hut im Baum fuer alle Einstellungen an dieser Strasse
 function truppe(R) {
   const o = strasse(R); if (o.truppe) return o.truppe;
+  fernwelt(o, { ort: 'autobahn', skyline: [[980, 210, 1.25], [-1060, 620, 0.8]] }); leben(o, { ort: 'autobahn', autos: 0, raeder: 0 });
   const B = buehne(o), pol = new Fahrzeug('polizei', {}), rot = new Fahrzeug('limo', { schild: 'IM SLOW', glasFront: 0.35, glasSeite: 0.4 }), da = imWagen(rot, DALE, 'fahrer', { licht: 'tag' }), c = new Figur(COP, { licht: 'tag' }), hut = new Ding({ hut: 'polizei' });
   B.add(pol.g, rot.g, c.g, hut.g); pol.g.position.set(-1.3, 0, 7.15);
   const ast = new V(4.7, 6.35, 9.5);
@@ -49,10 +52,10 @@ export const szenen = (plan) => {
       // Grundlauf der Kamera: erst mit dem Wagen mit, dann rollt sie aus
       const lauf = (t) => { const u = klemm((t - 0.6) / 2); return -tK * v + v * Math.min(t, 2.6) - 100 * (u ** 3 - u ** 4 / 2); };
       const XE = x(T4 + 0.1), K = [
-        [0, [-1.0, 1.5, -0.5], [0.45, 1.25, 3.9], 51], [0.55, [-3.0, 1.62, -0.9], [1.7, 1.27, 3.1], 52], [1.15, [-6.2, 1.95, 0.0], [9, 1.35, 4.3], 52], [tK, [-9 - lauf(tK), 2.2, 1.6], [1.2 - lauf(tK), 1.75, 4.9], 50],
+        [0, [-1.5, 1.5, -0.6], [0.55, 1.25, 3.7], 52], [0.55, [-3.0, 1.62, -0.9], [2.0, 1.27, 3.1], 52], [1.15, [-6.2, 1.95, 0.0], [9, 1.35, 4.3], 52], [tK, [-9 - lauf(tK), 2.2, 1.6], [1.2 - lauf(tK), 1.75, 4.9], 50],
         [tK + 0.36, [-7 + 8.5, 6.2, 1.2], [3 + 8.5, 6.6, 4.2], 52], [tK + 0.85, [-5.6 + 8.5, 14.8, 0.6], [6.5 + 8.5, 11.9, 2.6], 56], [tK + 1.15, [-4.6 + 8.5, 13.2, 0.6], [6 + 8.5, 9.6, 4.4], 56], [tH, [-5.4 + 8.5, 7.4, 1.0], [4.2 + 8.5, 4.9, 7.4], 54], [tH + 0.42, [-5.6 + 8.5, 4.3, 2.4], [3.2 + 8.5, 3.5, 6.4], 53],
-        [an('stopwatch') + 0.05, [-5.2 + 8.5, 1.75, 4.5], [3.2 + 8.5, 1.35, 4.75], 49], [an('doing') + 0.15, [-4.4 + 8.5, 1.65, 4.1], [3.8 + 8.5, 1.25, 4.1], 48], [an('because') + 0.12, [6 + 8.5, 2.3, 0.0], [22 + 8.5, 1.0, -1.6], 50],
-        [an('clocks'), [x(an('clocks')) - 6.4 + 8.5, 2.1, -5.6], [x(an('clocks')) + 2 + 8.5, 1.1, -3.6], 48], [tW, [x(tW) - 4.0 + 8.5, 1.8, -7.15], [x(tW) + 0.9 + 8.5, 1.05, -4.3], 47], [T4 + 0.1, [XE - 3.4 + 8.5, 1.72, -7.2], [XE + 1.1 + 8.5, 1.05, -4.3], 46]];
+        [an('stopwatch') + 0.05, [-5.2 + 8.5, 1.75, 4.5], [3.2 + 8.5, 1.35, 4.75], 49], [an('doing') + 0.3, [-4.7 + 8.5, 1.65, 4.0], [3.8 + 8.5, 1.25, 4.35], 49], [an('because') - 0.08, [x(an('because')) - 6.6 - 8.5 + 17, 2.05, -5.0], [x(an('because')) + 2 + 8.5, 1.1, -3.7], 49],
+        [an('clocks') - 0.05, [x(an('clocks')) - 4.4 + 8.5, 1.85, -7.0], [x(an('clocks')) + 0.9 + 8.5, 1.05, -4.3], 47], [tW, [x(tW) - 3.9 + 8.5, 1.8, -7.15], [x(tW) + 0.9 + 8.5, 1.05, -4.3], 47], [T4 + 0.1, [XE - 3.4 + 8.5, 1.72, -7.2], [XE + 1.1 + 8.5, 1.05, -4.3], 46]];
       return { scene: o.scene, look: o.look, cam, zeige(t) {
         B.vor(); B.children.forEach((k) => { if (k.userData.nur) k.visible = k === X1; }); const s = t - tK, X = x(t), b = bewegung(x, t);
         rot.g.position.set(X, 0, spurz(t)); rot.g.rotation.y = t < tL ? 0.1 * puls(t, tK + 0.4, tK + 1.4, 0.4) : 0;

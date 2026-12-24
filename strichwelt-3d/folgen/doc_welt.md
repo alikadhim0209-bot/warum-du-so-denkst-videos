@@ -55,7 +55,7 @@ Rueckgabe: `{ gruppe, hoehe(x, z), wasser(x, z), wege }`. Nur einmal je Ort aufr
 ## Gut zu wissen
 - Stadt: Wagen kommen vom Platz bei x = -98, fahren z = +-1,6 und biegen bei x = 40 in die Querstrasse (+z) ab. Oestlich davon faehrt niemand.
 - Geht der Ort mit `o.mische()` in eine andere Stimmung ueber, die Figuren mitnehmen: `l.licht('nacht')` ab der Mitte des Uebergangs.
-- Renderzeit je Bild 1080x1920: siehe Messung unten. Aufbau zusammen ca. 0,1 bis 0,15 s.
+- Renderzeit je Bild (1080x1920, beide Module zusammen, geteilter Rechner): Vorstadt ca. +13 %, Stadt ca. +10 %, Autobahn ca. +15 %, Landstrasse ca. +7 %. Aufbau zusammen 0,1 bis 0,15 s, erstes Bild einmalig ca. 1 s laenger.
 
 ## Ansehen
 `python3 bild.py . welt_schau 0,1,2 ../tmp_x.jpg --w 540 --q "ort=stadt&stimmung=nacht&sicht=auge,vier,hoch"`
