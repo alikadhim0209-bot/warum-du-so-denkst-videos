@@ -1,5 +1,5 @@
 // "Er zaehlt die Fenster" – alle Zeiten aus plan.json. Aufbau: Figuren, Orte, Hilfen (dieser Teil), Einstellungen in szenen-fenster.js
-import * as M from '/maschine.js'; import { baueFenster, ORTNAMEN } from '/orte-fenster.js'; import { Spieler, woerter, v, ns, cl, zug } from '/bewegung.js'; import { ichBauen, KAM } from '/sicht-fenster.js'; import { handyBauen } from '/handy-fenster.js';
+import { tritte } from '/gang.js'; import * as M from '/maschine.js'; import { baueFenster, ORTNAMEN } from '/orte-fenster.js'; import { Spieler, woerter, v, ns, cl, zug } from '/bewegung.js'; import { ichBauen, KAM } from '/sicht-fenster.js'; import { handyBauen } from '/handy-fenster.js';
 const { THREE } = M, W = 1080, H = 1920, sin = Math.sin, cos = Math.cos, PI = Math.PI;
 const weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, zw = (t, a, b) => weich((t - a) / (b - a)), V = (a, b, t) => a.map((x, i) => mix(x, b[i], t)), Y12 = 33.6;
 const plan = await (await fetch('/plan.json')).json(), Z = plan.zeilen; await document.fonts.load('800 60px Mont');
@@ -23,7 +23,7 @@ const ort = async (name, bau, o, ab = 0) => { if (O[name]) return O[name]; if (!
 // ------------------------------------------------------------ Spielhilfen
 let welt = null, jetzt = 0; const da = { L: [] };
 // eine Figur stellen: o wie koerper(), L/R Armspuren; ohne Angabe haengen die Arme
-const spiel = (p, t, o, L, R) => { if (p.f.obj.parent !== welt.s) welt.s.add(p.f.obj); p.gegen = da.L.filter((q) => q !== p); for (let i = 0; i < 2; i++) p.koerper(t, o); p.arme(t, L || [[0, 'haengen']], R || [[0, 'haengen']]); p.gesicht(t); da.L.push(p); return p; };
+let fang = null; const spiel = (p, t, o, L, R) => { if (fang && o.weg) fang.push([p, o.weg]); if (p.f.obj.parent !== welt.s) welt.s.add(p.f.obj); p.gegen = da.L.filter((q) => q !== p); for (let i = 0; i < 2; i++) p.koerper(t, o); p.arme(t, L || [[0, 'haengen']], R || [[0, 'haengen']]); p.gesicht(t); da.L.push(p); return p; };
 const inWelt = (o) => { if (o.parent !== welt.s) welt.s.add(o); o.visible = true; return o; };
 const basis = (y, z) => { y = v(y).normalize(); z = v(z); z.sub(y.clone().multiplyScalar(z.dot(y))).normalize(); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y, z), y, z)); };
 const inDieHand = (o, q, sd, vor = .085, tief = .03) => { const h = q.inHand(sd, vor, tief); inWelt(o); o.position.copy(h.p); o.quaternion.copy(basis(h.D, h.N)); return h; };
@@ -32,7 +32,7 @@ const cam = (q, z, fov, wack = 1, roll = 0) => { const t = jetzt; kam.near = .05
 const plus = (h, o) => [h.x + o[0], h.y + o[1], h.z + o[2]];
 // Kamera vor einem Kopf, der in Richtung g (Grad) schaut: von/bis/o = [rechts der Kamera.., hoch, Abstand]
 const vor = (h, g, von, bis, u, o = [0, -.05, 0], fov = 36, wack = 1) => { const a = g * PI / 180, r = (q) => [q[2] * sin(a) + q[0] * cos(a), q[1], q[2] * cos(a) - q[0] * sin(a)], z = plus(h, r(o)); return cam(plus(h, r(V(von, bis, u))), z, fov, wack); };
-const ichKam = (t, o) => { if (ich.obj.parent !== welt.s) welt.s.add(ich.obj); ich.obj.visible = true; ich.kopf(t, o); return KAM; };
+const ichKam = (t, o) => { if (fang && o.gang) fang.push([null, o.gang.ph, t, o.gang.amp ?? 1]); if (ich.obj.parent !== welt.s) welt.s.add(ich.obj); ich.obj.visible = true; ich.kopf(t, o); return KAM; };
 
 // ------------------------------------------------------------ Einstellungen: S(Start, Ort, stellen(t,u,q), kamera(t,u,q,X), {look, malen})
 const SCH = [], TR = [], TIPP = []; const S = (t0, wo, stell, bild, o = {}) => SCH.push([t0, { ort: wo, stell, bild, ...o }]);
@@ -76,4 +76,9 @@ window.bildAt = (nr) => { const t = nr / plan.fps, i = wo(t), [a, e] = SCH[i], b
     e.malen?.(t, cl((t - a) / (b - a)), t - a, G); uhr(t); untertitel(t); if (t > ENDE - .3) { G.globalAlpha = cl((t - ENDE + .3) / .3); G.fillStyle = '#000'; G.fillRect(0, 0, W, H); G.globalAlpha = 1; } }
   else { const q = t - ENDE; G.globalAlpha = cl(q / .25); text('Hättest du dem', W / 2, 880, 96, '#f3ead8', { kontur: false }); text('Nachbarn', W / 2, 1000, 124, '#ff3b3b', { kontur: false }); text('geöffnet?', W / 2, 1115, 96, '#f3ead8', { kontur: false }); G.globalAlpha = 1; } };
 window.jpg = () => document.getElementById('o').toDataURL('image/jpeg', .96).slice(23);
+// Trittzeiten fuer den Ton: jede Einstellung einmal abtasten, Bodenkontakte aller gehenden Figuren und eigene Schritte sammeln
+const BODEN = { strasse: 'schnee', hof12: 'schnee', hof4: 'schnee', hof: 'schnee', wohn: 'holz', nachbar: 'holz' };
+SCH.forEach(([a, e], i) => { const b = SCH[i + 1]?.[0] ?? ENDE; if (e.schwarz || !O[e.ort] || !e.stell) return; const n = 24, bo = BODEN[e.ort] || 'stein', wege = new Map(); let ph = null; for (let j = 0; j <= n; j++) { const t = a + (b - a - .002) * j / n; fang = []; const X = stelle(e, t, a, b); if (!mitte[i]) mitte[i] = Object.fromEntries(ALLE.map((p) => [p.f.nm, [p.kopfW.clone(), p.f.obj.position.clone()]])); let c = null; try { c = e.bild(t, (t - a) / (b - a), t - a, Object.fromEntries(ALLE.map((p) => [p.f.nm, p.kopfW.clone()])), O[e.ort], X); } catch { }
+    for (const f of fang) { if (f[0]) wege.set(f[0].f.nm + f[1].t0.toFixed(2), f); else { const q = Math.floor(f[1]); if (ph !== null && q !== ph && f[3] > .3) TR.push([t, bo, 0, .75]); ph = q; } } fang = null; }
+  delete mitte[i]; for (const [p, g] of wege.values()) for (const [z, s] of tritte(g, p)) if (z >= a && z < b) TR.push([z, bo, s === 'Left' ? -.12 : .12, g.art === 'schleichen' ? .15 : g.art === 'rennen' ? .7 : .5]); }); TR.sort((a, b) => a[0] - b[0]);
 window.schnitte = SCH.map((q) => q[0]); window.szenen = SCH.map((q) => [q[0], q[1].ort]); window.szenen[0].push(TR, TIPP); window.tr = window.tr || {}; window.bereit = true;
