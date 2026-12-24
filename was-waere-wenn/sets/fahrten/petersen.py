@@ -55,3 +55,35 @@ if ANSICHT == 'b':
 if ANSICHT == 'c':
     Q('hf1', ((-4.4, -1.5, 1.5), (.2, .8, 1.0), 27), ((-3.4, -1.65, 1.45), (.6, .8, 1.0), 27))                  # Reihe schraeg
     Q('hf2', ((1.6, -1.55, 1.4), (.0, 1.0, 1.05), 29), ((1.2, -1.6, 1.38), (-.2, 1.0, 1.05), 29))               # Mitte
+if ANSICHT == 'b':      # Folge 4, Kapitel 18 "fenster"
+    Q('nqf1', ((-1.15, -7.7, 1.55), (.12, -4.5, .92), 30), ((-.95, -7.2, 1.5), (.12, -4.4, .92), 30))         # hinter DU am Gartentor
+    Q('nqf2', ((1.15, -3.2, .62), (1.68, -1.95, .2), 32), ((1.25, -3.05, .6), (1.68, -1.95, .2), 32))          # Boden: der umgekippte Stuhl (Lehne), ohne Herrn Petersen
+    Q('nqf3', ((-.1, -3.02, 1.42), (1.5, -2.62, 1.3), 32), ((.02, -2.99, 1.42), (1.5, -2.62, 1.3), 32))       # DU nah am Stuhl
+    Q('nqf4', ((1.3, -4.3, 1.5), (.82, -2.15, .52), 27), ((1.27, -4.15, 1.46), (.82, -2.15, .52), 27))        # der Fund: Herr Petersen, Stuhl, Scherben
+    Q('nqf5', ((.3, -3.15, .76), (.43, -2.58, .02), 32))                                                      # Birne von oben (steht)
+if ANSICHT == 'b':      # Folge 4, Kapitel 15 "birne" (Abend); 'zu' = Haustuer geschlossen, eigener Aufruf
+    if 'zu' not in sys.argv[sys.argv.index('--fahrt') + 1]:
+        Q('aqb1', ((-1.95, -3.35, 1.25), (.02, -.6, 1.92), 28), ((-1.75, -3.2, 1.25), (.02, -.6, 1.95), 28))      # Petersen streckt sich zur Lampe
+        Q('aqb2', ((.95, -4.15, 1.42), (-.65, -1.5, 1.36), 32), ((.85, -3.95, 1.4), (-.65, -1.5, 1.36), 32))    # DU nah mit Handy, dahinter die Hand mit der Birne
+        Q('aqb3', ((-.32, -4.0, 1.5), (-.17, -1.15, 1.5), 37), ((-.25, -3.85, 1.5), (-.17, -1.15, 1.5), 37))      # Haende nah
+        Q('aqb4', ((1.05, -2.85, 1.6), (-.05, -.7, 1.72), 32), ((.9, -2.65, 1.62), (-.03, -.7, 1.75), 32))        # Petersen halbnah von rechts
+    Q('aqb5zu', ((1.45, -2.05, 1.78), (.08, -.35, 1.7), 32), ((1.35, -1.95, 1.76), (.1, -.35, 1.7), 32))          # an der Tuer mit Klinke
+    Q('aqb6zu', ((-.42, -3.9, 1.55), (.02, -.6, 1.75), 28), ((-.38, -5.2, 1.56), (.02, -.6, 1.65), 28), ((-.32, -6.7, 1.58), (.02, -.6, 1.55), 28), ((-.28, -8.3, 1.6), (.02, -.6, 1.5), 28))   # zurueck durchs Tor: allein auf der Treppe
+if ANSICHT == 'a' and ART == 'e':
+    if 'eqb' in sys.argv[sys.argv.index('--fahrt') + 1]:                                                   # Raum nach vorn schliessen (Boden, Seitenwaende, Decke)
+        box(0, -2.98, -.1, W, .8, .1, mat('#b98350', .6, wood=True), .004); box(0, -1.7, H, W + .4, 3.4, .08, '#fff6e2', 0)
+        for _s in (-1, 1): box(_s * (W / 2 + .1), -3.0, 0, .2, .7, H, mat('#f3dfae', .9), 0); box(_s * (W / 2 - .02), -2.92, 0, .03, .64, .95, mat('#4f8fb0', .6), .006)
+    Q('eqb1', ((2.2, 2.6, 1.5), (-.05, .2, .82), 26), ((2.1, 2.32, 1.45), (-.1, .2, .8), 26))               # aus dem Flur durch die Tuer in die Kueche
+    Q('eqb2', ((1.0, 1.75, 1.32), (-.42, .2, .62), 34), ((.85, 1.6, 1.28), (-.45, .2, .62), 34))              # ueber den Tisch auf den leeren Stuhl
+    Q('eqb3', ((.72, 1.12, 1.12), (-.16, .16, .88), 36), ((.6, .98, 1.1), (-.16, .16, .88), 36))               # Ententasse nah, dahinter der Stuhl
+# Kapitel kakao (Teil D): Petersen sitzt (.42, -2.1) an der untersten Stufe, Beine -15 Grad; DU kniet (1.2, -2.9). Tor steht offen von (.64, -4.8) bis (.42, -3.55)
+if ANSICHT == 'b' and ART == 'n':
+    Q('nqk1', ((-.1, -4.85, 2.15), (.72, -2.4, .66), 28), ((.0, -4.6, 2.05), (.74, -2.4, .66), 29))              # Zweier ueber das Tor
+    Q('nqk2', ((2.75, -2.55, 1.25), (.78, -2.5, .8), 28), ((2.64, -2.55, 1.23), (.78, -2.5, .8), 28))               # ueber DUs Schulter auf Petersen
+    Q('nqk3', ((1.02, -3.62, 1.0), (.52, -2.1, .77), 27), ((.95, -3.46, .98), (.5, -2.1, .78), 27))                # nah Petersen
+    Q('nqk4', ((-.25, -2.84, 1.05), (1.18, -2.9, 1.0), 25), ((-.12, -2.84, 1.05), (1.18, -2.9, 1.01), 25))            # nah DU
+    Q('nqk5', ((-1.05, -3.05, 1.3), (.68, -2.55, .87), 26), ((-.96, -3.08, 1.28), (.7, -2.57, .87), 26))           # ueber Petersen auf DU
+    Q('nqk6', ((.5, -3.4, .8), (1.02, -2.14, .2), 30))                                                        # Fuss und Stuhl (steht)
+    Q('nqk7', ((.15, -3.0, .6), (.2, -.35, 1.62), 34), ((.15, -2.95, .6), (.05, -.4, 2.45), 34))                  # Blick hoch: Tuer, Klinke -> Lampe
+    Q('nqk8', ((-1.2, -6.9, 3.7), (.45, -2.35, .85), 33), ((-1.5, -7.9, 5.0), (.35, -2.2, .95), 32))             # Hoch-Totale
+    Q('nqk9', ((.6, -3.45, .95), (.86, -2.3, .4), 34))                                                        # Haende am Bein (steht)

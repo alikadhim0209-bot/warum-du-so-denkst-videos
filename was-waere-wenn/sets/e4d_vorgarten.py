@@ -128,7 +128,7 @@ def bauen(v):
             for o in STUHLTEILE:
                 o.hide_render = True
     if v in 'ef':
-        kuechenstuhl(*STUHL_P, 170)
+        kuechenstuhl(*STUHL_P, 96)
     if nacht:
         _sun((56, 0, -38), 1.15 if v in 'cef' else 1.9, '#b9ccff', 2.0)
         _world('#1d2f7d', '#5f7fd0', .46 if v in 'cef' else .62)

@@ -243,3 +243,12 @@ if ANSICHT == 'a' and _S4:
         _C['n9'] = (((.95, -3.0, 1.35), (-.02, -.3, 1.62), 33), ((.7, -3.05, 1.33), (-.02, -.3, 1.62), 33))
     for _k, _v in _C.items():
         P(_A + _k, *_v, samples=5 if _FIN else 3)
+
+# Folge 4, Teil D: eigene Fahrten auf derselben Strasse (Namen sn_d*, sl_d*), stehen in sets/fahrten/e4d_strasse.py
+if ANSICHT == 'a' and _S4 and os.path.exists(os.path.join(ROOT, 'sets', 'fahrten', 'e4d_strasse.py')):
+    exec(compile(open(os.path.join(ROOT, 'sets', 'fahrten', 'e4d_strasse.py')).read(), 'e4d_strasse.py', 'exec'))
+# ---------- Kapitel "schere": Krisensitzung vor Zoellners Gartenzaun, abends, alle Fenster hell (slqs*) ----------
+if ANSICHT == 'a' and _S4 and _A == 'sl':
+    P('slqs1', ((-1.25, -2.75, 2.95), (-1.0, 3.3, 1.42), 28), ((-1.1, -2.3, 2.8), (-1.0, 3.3, 1.44), 28), samples=5 if _FIN else 3)     # alle vierzehn, zwei Reihen
+    P('slqs2', ((-2.75, -1.0, 2.05), (-2.05, 3.3, 1.35), 30), ((-2.25, -1.0, 2.05), (-1.55, 3.3, 1.35), 30), ((-1.75, -1.0, 2.05), (-1.05, 3.3, 1.35), 30), samples=5 if _FIN else 3, flicken=8 if _FIN else 0)        # an den Gesichtern entlang
+    P('slqs3', ((-.7, 1.55, 1.75), (-1.0, 4.55, 1.5), 30), ((-.78, 1.8, 1.74), (-1.0, 4.55, 1.52), 30), samples=5 if _FIN else 3)          # Kalle zwischen zwei Nachbarn
