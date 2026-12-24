@@ -33,7 +33,30 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - **Prüfen:** jeden Hauptgegenstand und jeden Ort einzeln groß und bei Filmlicht ansehen, bevor gerendert wird. Frage: „Erkennt man ihn sofort, und sieht er aus wie im echten Leben?“ Sonst nachbessern. Gute Stücke so ablegen (`web/requisiten-<film>.js`), dass andere Filme sie wieder nutzen können.
 
 ## Figuren
-- Jede Figur ist einzigartig: Gesicht, Alter, Haare, Körperbau, Kleidung. Gut und Böse sind sofort zu unterscheiden.
+### Jede Figur ist einzigartig (feste Regel, Nutzer, 24.12.)
+Wörtlich: „Bitte keinen Charakter zweimal nutzen. Bitte immer unterschiedlich, außer die Geschichte geht weiter. Auch Kopfformen, Gesicht, Augen, Nase, Mund. Es muss nicht immer alles haben. Jeder soll einzigartig sein.“ – „Auch muss nicht jeder Augenringe haben. Auch Körperformen. Manche haben Jawline, manche nicht. Manche haben Dreieckskinn, manche nicht. Manche lange Ohren, kurze Ohren.“
+- **Keine Figur kommt in zwei Filmen vor**, auch nicht umgezogen oder mit anderen Haaren. Einzige Ausnahme: Die Geschichte geht ausdrücklich weiter.
+- **Andere Haare und Kleidung reichen nicht.** Zwei Figuren unterscheiden sich immer in Kopfform, Kiefer und Kinn, Augen, Nase, Mund, Ohren **und** Körperbau. Man erkennt sie auch ohne Haare, Farbe und Kleidung am Umriss.
+- **Nicht jeder hat alles.** Augenringe, Falten, Wangenrot, Jawline, Kinngrübchen, Doppelkinn, dicke Brauen, Wimpern: jeweils nur bei wenigen. Augenringe höchstens bei einer von fünf Figuren und nur mit Grund (krank, übermüdet, böse).
+- **So geht es:** Für jede neue Figur ein Eintrag in `bau/koepfe.py`, Schlüssel `<bauskript>.<funktion>`; Teile aus `bau/gesicht.py` (Kopf, Kiefer, Augen, Nase, Mund, Ohr, Wange, Stirn, Körper; ansehen mit `bau/labor.py`). Vorher das Register lesen: Eine Mischung, die es dort schon gibt, nicht wieder nehmen.
+- **Pflicht vor dem Rendern:** `python3 film/vergleich.py aus.jpg <alle Figuren des Films>` zeigt sie nebeneinander von vorn und schräg. Sehen sich zwei ähnlich, wird eine umgebaut.
+- Gut und Böse sind sofort zu unterscheiden.
+
+### Monster und Bösewichte: extrem verstörend (feste Regel, Nutzer, 24.12.)
+Wörtlich: „Die Monster oder Bösewichte sollten sehr verstörend sein. Vor allem die Monster sollten extrem ekelhaft und verstörend sein.“
+- **Monster:** falsche Anatomie statt grauer Haut mit dunklen Augen. Bausteine in `bau/monster.py`: Maul bis zu den Ohren, Mund an der falschen Stelle, zugewachsene Augen, Löcher mit etwas darin, viele ungleiche Augen, Beulen, Zähne außerhalb des Mundes, hängende Haut, Schleimfäden, hängender Kiefer. Jedes Monster bekommt eine eigene Idee; keine wird wiederholt. Neue Ideen als neue `art` ergänzen.
+- **Menschliche Bösewichte:** bleiben Menschen, aber etwas stimmt nicht: zu breites Lächeln, lidlose Augen, winzige Pupillen, keine Brauen, zu langer Hals, falsche Proportionen. Freundlich und falsch wirkt schlimmer als wütend.
+- Bewegung passt dazu: zu ruhig, ruckartig, Kopf zu weit gedreht, Blick bleibt an der Kamera.
+- Der Ekel kommt aus der Gestalt, nicht aus Blut oder gezeigter Gewalt, sonst sperren TikTok und YouTube das Video für Jüngere.
+
+### Zähne (feste Regel, Nutzer, 24.12.)
+- Zähne sind ein festes Gebiss: Die obere Reihe sitzt am Schädel, die untere dreht sich mit dem Kiefer. Sie verbiegen sich nie, ragen nie durch Lippe oder Wange, und hinten im Mund wird es dunkel. Das macht `mund()` in `bau/figur.py`; keine eigenen Zähne im Filmskript (außer bei Monstern).
+- **Pflicht für jede Figur, die den Mund öffnet:** `python3 film/mundtest.py <figuren> aus.jpg gefuehl` und `… laut 25`, danach `film/zahnlupe.py` und die Münder groß ansehen. Im fertigen Film jede Nahaufnahme mit offenem Mund vergrößern.
+
+### Was erzählt wird, ist zu sehen (feste Regel, Nutzer, 24.12.)
+- Beim Spritzen-Film fehlte die Spritze. Deshalb vor dem Rendern alle Gegenstände und Handlungen aus Text und Titel als Liste aufschreiben und zu jedem die Sekunde notieren, in der man ihn groß und klar erkennt. Fehlt eine Sekunde, fehlt eine Einstellung.
+
+### Mimik und Bewegung
 - Mimik passt zu jedem Satz und wechselt innerhalb des Satzes. Augen beim Sprechen offen. Tränen klar als Tränen erkennbar (nicht wie Schminke), sie verschwinden nicht plötzlich.
 - Gang mit Gewicht, Armschwung und festem Fuß, kein Rutschen. Keine Figur geht durch Wände, Möbel oder andere Figuren; Abstand lassen.
 - Kinder immer vollständig bekleidet.
@@ -41,7 +64,7 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 ## Natürliche Bewegung und Nägel (Nutzer, 24.12.)
 Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und Laufen, die rechte Hand bzw. der Arm ist oft komisch, die Charaktere haben auch keine Nägel.“
 - **Rechter Arm:** In der Grundfigur saß das rechte Schultergelenk 2 cm falsch und die rechte Seite war anders am Skelett befestigt. Behoben in `bau/mensch.py` (rechts ist jetzt das Spiegelbild von links). **Jede Figur für einen neuen Film neu bauen**, alte `.glb`-Dateien haben den Fehler noch.
-- **Fingernägel** kommen automatisch aus `bau/figur.py`; Nagellack über `farben: nagel, nagelrand`. In jeder Nahaufnahme einer Hand ansehen.
+- **Fingernägel** kommen automatisch aus `bau/figur.py`; Nagellack über `farben: nagel, nagelrand`. In jeder Nahaufnahme einer Hand ansehen. Der Nagel ist eine glatte ovale Platte (`nagelplatte`); eine gezackte Umrisslinie heißt, dass die Figur noch mit altem Stand gebaut ist: neu bauen.
 - **Gang** (`web/gang.js`), **Mund** (`web/lippen.js`), **Arme** (`web/bewegung.js`): keine eigenen Nachbauten im Filmskript. Vor dem Rendern mit `SEITE=spieltest node film/blatt.js …` als Bildfolge ansehen: linker und rechter Arm, voller Doppelschritt, ein gesprochener Satz in Nahaufnahme.
 - Was die Bausteine jetzt selbst können: Schrittlänge aus Tempo und Beinlänge (`weg.art`: gehen, schleichen, rennen, humpeln), Hände weichen Rumpf und anderen Händen aus, Mund schließt bei m/b/p und in Pausen. `tritte(weg, spieler)` gibt die genauen Zeiten der Fußaufsätze für die Schrittgeräusche.
 - **Darauf im Drehbuch achten:** großen Gesten und schnellen Griffen genug Zeit geben (unter 0,4 s wirkt der Arm gerissen); Figur mitdrehen statt den Kopf weit nach hinten; Taschenlampe in der Faust und Hand am Handy immer als Einzelbild prüfen.
@@ -87,3 +110,10 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - **Erster Kommentar kurz, mit einer echten Frage zur Geschichte** (z. B. „Hättest du ihm geöffnet?“), ohne die Wendung zu verraten. Höchstens ein kurzer Dank mit einer einzigen Bitte dahinter, nicht Like, Abo und Kommentar auf einmal.
 - **3 bis 5 passende Hashtags**, keine allgemeinen wie #viral oder #fyp.
 - **Werbe-Clip zu jedem langen Film:** 30 bis 45 Sekunden aus dem ersten Drittel, Schluss an der spannendsten Stelle, Wendung nicht zeigen. Oben 3 Sekunden ein kurzer Satz, am Ende 3 Sekunden „Der ganze Film ist auf meinem Kanal“ mit Filmtitel. Vorlage: `film/werbeclip.py`. Erst nach dem langen Film veröffentlichen, Link in den angepinnten Kommentar.
+
+## Aus der Durchsicht des Mama-Films (24.12.)
+- **Figuren nicht überbelichten:** In Nachtszenen behalten Haut und Kleidung ihre Schattenstufen und nehmen die Farbe der Umgebung an (Blaulicht, Feuer von unten). Flach weiße Haut wirkt wie ein Aufkleber.
+- **Feuer:** keine Tuschelinien von Körpern durch die Flammen. Flammen kleinteilig, am Rand durchsichtig, mit Glühen, Rauch und Funken.
+- **Hände auf dem Boden:** flach, alle Finger sichtbar. Regenringe nur auf der Straße, nie auf Händen.
+- **Handy-Bilder:** Untertitel verdeckt weder die wichtige Nachricht noch Tasten.
+- **Junge Gesichter:** Figuren unter etwa 35 immer mit `striche_gesicht(jung=1, ...)` bauen. Sonst zeichnen Lächeln, Angst und Sorge tiefe Falten, und eine Frau von 25 sieht aus wie 55.

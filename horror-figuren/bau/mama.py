@@ -162,7 +162,7 @@ def ausweis(f, lang=3.3, x=.12, foto='#c98f70', haar='#5a3a26', blass=False):
     t = 'Pflege'; s = schrift(24); d.text((62 - d.textlength(t, font=s)/2, 129), t, font=s, fill='#1b2a44'); [d.rectangle((14 + i*4 + (i % 3), 164, 15 + i*4 + (i % 3) + (i % 2), 180), fill='#1b2a44') for i in range(24)]
     return druck(f, im, lambda u, v: (x + (u - .5)*b*.96, yk + .06 - .02 - v*(h - .04), zk + .024), w, 'ausweisbild')
 
-def muttergrund(name, haut, falsch=False, **o):
+def muttergrund(name, haut, falsch=False, **o):   # id = Eintrag in koepfe.py
     """gemeinsames Aussehen von Mama und der Falschen: gleiche Frisur, gleicher Kittel"""
     d = dict(name=name, makro=dict(gender=0, age=.60, muscle=.4, weight=.46, height=.5), form={**GROSS, 'head/head-oval': .7, 'nose/nose-point-up': .3, 'chin/chin-width-decr': .3, 'mouth/mouth-lowerlip-volume-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3, 'lr:cheek/cheek-bones-incr': .5}, strecken=dict(Neck=1.12), farben=haut); d.update(o); return Figur(d)
 def mutterkleid(f, zerrissen=False):
@@ -195,8 +195,20 @@ def maulregler(f, tief=1.25):
     for _ in range(10): a = np.zeros_like(m); np.add.at(a, E[:, 0], m[E[:, 1]]); np.add.at(a, E[:, 1], m[E[:, 0]]); g = .5*m + .5*a/np.maximum(deg, 1); m = np.where(lip | zu | (hw < .6), m, g)
     x, y, z = f.V.T; r = np.zeros_like(f.V); r[:, 1] = -tief*S*m; r[:, 0] = -x*.16*m; r[:, 2] = (.10 - .05*np.clip((y - my + .5), 0, 1))*S*m
     # Oberlippe und Wangen: leicht hoch und nach innen gezogen, Gesicht wird laenger
-    ob = np.exp(-((x/(.42*S))**2) - ((y - my - .16*S)/(.22*S))**2)*(z > f.V[f.hinten].mean(0)[2])*(1 - m)*glattstufe(hw, .8, 1); r[:, 1] += .13*S*ob
-    q = f.hinten; r[q, 0] += -x[q]*.12; r[q, 2] -= .16*S*(1 - m[q]*.4); f.M['maul'] = r; f._maul = m; return f
+    ob = np.exp(-((x/(.42*S))**2) - ((y - my - .16*S)/(.22*S))**2)*(z > f.V[f.hinten].mean(0)[2])*(1 - m)*glattstufe(hw, .8, 1); r[:, 1] += .19*S*ob
+    q = f.hinten; r[q, 0] += -x[q]*.12; r[q, 1] += .10*tief*S*m[q]; zl = f.V[[557, 574, 591, 608], 2].max() - .42*S; r[q, 2] = m[q]*np.maximum(0, zl - f.V[q, 2])*.95 - .16*S*(1 - m[q]); li = [557, 574, 591, 608]; r[q, 1] = np.maximum(r[q, 1], np.minimum(0, (f.V[li, 1] + r[li, 1]).mean() + .02*S - f.V[q, 1])); f.M['maul'] = r; f._maul = m; return f   # Rachenwand bleibt innerhalb des Kiefers
+def maulgebiss(f):
+    """Gebiss beim langen Maul: obere Reihe bleibt am Schaedel, untere Reihe und Zunge sinken und kippen als EIN starres Stueck mit der Unterlippe. Nach mund() aufrufen.
+    Was hinter den sichtbaren Zaehnen schon im Schwarzen liegt (Weisheitszaehne, Zungengrund), rueckt nach vorn, damit es nicht aus dem Hals schaut."""
+    if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    q = [557, 574, 591, 608]; d = f.M['maul'][q].mean(0); g = 0.; S = f.kopf
+    unten = [(t, np.abs(t.M['kiefer']).max(1) > 1e-6 if 'kiefer' in t.M else np.zeros(len(t.V), bool)) for t in f.teile['mund']]; P = np.vstack([t.V[m] for t, m in unten]); c = np.array([0, P[:, 1].mean(), P[:, 2].max()]); R = rotx(np.degrees(g)); mask = rutschfeld(f, f.V[q].mean(0)[None])[0]
+    for t, m in unten: r = np.zeros_like(t.V); r[m] = (t.V[m] - c) @ R.T + c + d*[0, 1, 1] + [0, .12*S, -.02*S] - t.V[m]; r[m, 2] += np.maximum(0, c[2] - .26*S - t.V[m, 2]); t.M = {**t.M, 'maul': r, 'rutsch': np.tile(mask, (len(t.V), 1))}
+    return f
+def zahnschatten(f):
+    """Untere Backenzaehne verschwinden frueher im Dunkeln, sonst steht schraeg gesehen ein einzelner Zahn hell im Mund."""
+    for t in f.teile['mund'][:1]: u = np.abs(t.M['kiefer']).max(1) > 1e-6; b = (np.clip((t.V[u, 2].max() - t.V[:, 2])/f.ks[2]/.10 - .25, 0, 1)*.9*u)[:, None]; t.C = t.C*(1 - b) + hexc(f.f['mund'])*b
+    return f
 def rutschfeld(f, P, st=1.):
     """Verschiebung der Gesichtsmaske an Punkten P: gleitet am Schaedel nach unten und zur Seite, unten sackt sie durch"""
     K = f.kf; S = K.skal; q = P - K.c; a = np.arctan2(q[:, 0], q[:, 2]); e = np.arcsin(q[:, 1]/np.maximum(np.linalg.norm(q, axis=1), 1e-9)); m = glattstufe(np.cos(a), .05, .75)*glattstufe(-np.degrees(e), -52, -8)*glattstufe(q[:, 1], -2.0*S, -1.5*S)
@@ -207,6 +219,9 @@ def rutschregler(f):
     return f
 
 # ------------------------------------------------------------------ Hals als Knochenkette: glb() wird vor dem Schreiben ergaenzt
+_mund = Figur.mund
+def mund_(f, *a, **k): return zahnschatten(_mund(f, *a, **k))
+Figur.mund = mund_
 _glb = _fig.glb; HK = ('Hals1', 'Hals2', 'Hals3')
 def teilen(t, wo, auch=None):
     """Dreiecke, die 'wo' beruehren, einmal vierteln (gemeinsame Kanten bleiben dicht)"""
@@ -329,16 +344,16 @@ def helm(f, farbe='#1a2136', visier=True):
 # ------------------------------------------------------------------ Figuren
 @fig
 def mama():       # Ende 30, muede und warm, braune Haare lose hochgesteckt, blauer Pflegekittel, Ausweis, helle Turnschuhe
-    f = muttergrund('Mama', dict(haut='#e6c2a8', lippe='#b8635f', wange='#d98f7c', ringstark=.55, ring='#94646c'))
+    f = muttergrund('Mama', id='mama.mama', haut=dict(haut='#e6c2a8', lippe='#b8635f', wange='#d98f7c', ringstark=.55, ring='#94646c'))
     f.striche_gesicht(ringe=2, wimpern=3, form='normal', brauen=.052, braue='#4a2c1c', falten=0).augen(rp=.13, ri=.40, iris='#6b4a2a').mund(zahn='#f2ebda')
     mutterhaar(f); mutterkleid(f); turnschuhe(f, '#efeee8', '#c3c9d0'); return ausweis(f)
 
 @fig
 def falsch():     # die erste Falsche: gleiche Kleidung und Frisur, Gesicht zu lang, blass, Augen zu weit auseinander, Arme und Finger zu lang
     fi = {f'Hand{n}{i}': 1.42 for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}; fi.update({f'HandThumb{i}': 1.25 for i in (2, 3)})
-    f = muttergrund('Mama?', dict(haut='#cfcabd', lippe='#8f6a66', wange=None, ringstark=1.05, ring='#4e4353', mund='#120508'), strecken=dict(Neck=1.18, Arm=1.10, ForeArm=1.26, Hand=1.12, **fi), kopfform=(.97, 1.13, 1.0),
+    f = muttergrund('Mama?', id='mama.falsch', haut=dict(haut='#cfcabd', lippe='#8f6a66', wange=None, ringstark=1.05, ring='#4e4353', mund='#120508'), strecken=dict(Neck=1.18, Arm=1.10, ForeArm=1.26, Hand=1.12, **fi), kopfform=(.97, 1.13, 1.0),
         form={**GROSS, 'head/head-oval': .9, 'head/head-scale-vert-incr': .9, 'head/head-fat-decr': .5, 'lr:eyes/eye-trans-out': 1.5, 'lr:cheek/cheek-volume-decr': .7, 'chin/chin-height-incr': .8, 'mouth/mouth-lowerlip-volume-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3, 'mouth/mouth-scale-horiz-incr': .5})
-    maulregler(f); f.striche_gesicht(ringe=3, wimpern=0, form='duenn', brauen=.036, braue='#4a2c1c', falten=1, mund=.008).augen(weiss='#e9e6da', rp=.07, ri=.27, iris='#6b5a44').mund(zahn='#d8d0b4', gross=1.25)
+    maulregler(f); f.striche_gesicht(ringe=3, wimpern=0, form='duenn', brauen=.036, braue='#4a2c1c', falten=1, mund=.008).augen(weiss='#e9e6da', rp=.07, ri=.27, iris='#6b5a44').mund(zahn='#d8d0b4', gross=1.25); maulgebiss(f)
     mutterhaar(f); rutschregler(f); mutterkleid(f); turnschuhe(f, '#e4e3dc', '#b9bfc6'); f.glb = glb_hals; return ausweis(f, foto='#c98f70')
 
 @fig
@@ -351,7 +366,7 @@ def cop1():       # Fahrer: kraeftig, Schnurrbart, kurzes dunkles Haar
 
 @fig
 def cop2():       # Beifahrer: jung, schlank, Schirmkappe, blond
-    f = Figur(dict(name='Beifahrer', makro=dict(gender=.95, age=.42, muscle=.48, weight=.28, height=.62), form={**GROSS, 'head/head-oval': .8, 'nose/nose-point-up': .4, 'nose/nose-scale-horiz-decr': .5, 'chin/chin-width-decr': .5, 'lr:ears/ear-wing-incr': .6}, strecken=dict(Neck=1.18), farben=dict(haut='#eac8b0', lippe='#b96c62', wange='#dd937e', ringstark=.35, ring='#96707c')))
+    f = Figur(dict(name='Beifahrer', makro=dict(gender=.95, age=.42, muscle=.48, weight=.28, height=.62), form={**GROSS, 'head/head-oval': .8, 'nose/nose-point-up': .4, 'nose/nose-scale-horiz-decr': .5, 'chin/chin-width-decr': .5, 'lr:ears/ear-wing-incr': .6}, strecken=dict(Neck=1.06), farben=dict(haut='#eac8b0', lippe='#b96c62', wange='#dd937e', ringstark=.35, ring='#96707c')))
     f.striche_gesicht(ringe=1, brauen=.055, braue='#8a5f2e', form='angst').augen(rp=.12, ri=.39, iris='#4f86b0').mund(zahn='#f5f0e2')
     f.haar(dict(pony=26, seite=-8, hinten=-34, farbe='#b98645', wild=.7, dicke=.09, reihen=2)); uniform(f)
     hut(f, [(1.17, -.16), (1.19, .02), (1.19, .30), (1.10, .56), (.70, .78), (0, .84)], ['#16203c', '#1b2849', '#1b2849', '#1b2849', '#1b2849'], e=28); schirm(f, '#111930', l=.62); K = f.kf
@@ -374,6 +389,12 @@ def cop4():       # jung, dunkle Haut, kurzes Kraushaar
     f.striche_gesicht(ringe=0, brauen=.065, braue='#120b0a', form='angst').augen(weiss='#f4efe6', rp=.13, ri=.40, iris='#3a2214').mund(zahn='#f6f1e6')
     f.haar(dict(pony=36, seite=2, hinten=-22, farbe='#17110f', wild=.2, dicke=.10, reihen=2, stirn=40, breite=10)); return uniform(f)
 
+@fig
+def kind():       # das Ich: im Film nur Haende, Aermel und einmal der Ruecken auf dem Foto. Masse von Armen und Haenden wie in den Griffen (griffe-mama.js) vorausgesetzt
+    f = Figur(dict(name='Ich', makro=dict(gender=.95, age=.42, muscle=.4, weight=.35), form={**GROSS}, farben=dict(haut='#e6c2a8', lippe='#bd7468', wange='#dc9680')))
+    f.striche_gesicht().augen(rp=.13, ri=.40, iris='#6b4a2a').mund(); f.haar(dict(pony=16, seite=-4, hinten=-24, farbe='#5b3823', wild=1.0, dicke=.10, breite=14, scheitel=-18))
+    f.kleid('toigo_wool_pants', ['#4a4f5c']).kleid('shoes05', ['#8e2f2f', '#e6e2d8']).kleid('toigo_fisherman_sweater', ['#22345e'], lift=.10, falten=.05); return kapuze(f, '#22345e', '#1a294a', unten=True)
+
 # ------------------------------------------------------------------ mm-doppel: zwei Oberkoerper in einem zerrissenen Kittel
 # Aufbau: Leib A (Bildseite rechts, x < 0) und Leib B (x > 0) wachsen seitlich ineinander. Aeussere Arme (A rechts, B links) sind die Vorderbeine, innere Arme (A links, B rechts)
 # greifen vorn aus der Brust. A rechtes Bein und B linkes Bein sind die Hinterbeine. Knochen von B heissen B_..., Mimik von B 'B_...'.
@@ -382,10 +403,10 @@ def leib(aussen, schuh, seed):
     innen = 'Left' if aussen == 'Right' else 'Right'; st = dict(Neck=1.5, UpLeg=1.18, Leg=1.22, Foot=1.1, ToeBase=1.25)
     for s_, a, u, h, fi in ((aussen, 1.75, 1.95, 1.25, 1.55), (innen, 1.15, 1.30, 1.12, 1.40)):
         st.update({s_ + 'Arm': a, s_ + 'ForeArm': u, s_ + 'Hand': h, **{f'{s_}Hand{n}{i}': fi for n in ('Index', 'Middle', 'Ring', 'Pinky') for i in (1, 2, 3)}, **{f'{s_}HandThumb{i}': 1.3 for i in (2, 3)}})
-    f = muttergrund('Das Doppelwesen', dict(haut='#c3bfb2', lippe='#7d5c5a', wange=None, ringstark=1.15, ring='#3f3546', mund='#0d0306'), strecken=st, kopfform=(.97, 1.13, 1.0),
+    f = muttergrund('Das Doppelwesen', id='mama.leib', haut=dict(haut='#c3bfb2', lippe='#7d5c5a', wange=None, ringstark=1.15, ring='#3f3546', mund='#0d0306'), strecken=st, kopfform=(.97, 1.13, 1.0),
         form={**GROSS, 'head/head-oval': .9, 'head/head-scale-vert-incr': .9, 'head/head-fat-decr': .7, 'lr:eyes/eye-trans-out': 1.7, 'lr:cheek/cheek-volume-decr': .9, 'chin/chin-height-incr': .8, 'mouth/mouth-lowerlip-volume-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3, 'mouth/mouth-scale-horiz-incr': .6})
     f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
-    maulregler(f, 1.35); f.striche_gesicht(ringe=3, wimpern=0, form='duenn' if seed == 2 else 'angst', brauen=.036, braue='#4a2c1c', falten=2, mund=.008).augen(weiss='#e9e6da', rp=.06, ri=.25, iris='#6b5a44').mund(zahn='#cfc6a8', gross=1.35)
+    maulregler(f, 1.35); f.striche_gesicht(ringe=3, wimpern=0, form='duenn' if seed == 2 else 'angst', brauen=.036, braue='#4a2c1c', falten=2, mund=.008).augen(weiss='#e9e6da', rp=.06, ri=.25, iris='#6b5a44').mund(zahn='#cfc6a8', gross=1.35); maulgebiss(f)
     f.haar(dict(pony=21, seite=-14, hinten=-40, langvorn=.7, lang=.9, farbe=HAAR, breite=15, wild=1.7, dicke=.12, scheitel=24, stirn=40, bausch=.2), seed); knoten(f, HAAR, seed); rutschregler(f)
     if schuh: turnschuhe(f, '#cfccc2', '#a4a8ad')
     return f

@@ -69,6 +69,8 @@ const zuck = (p, s, t, fi) => ({ ...fi, f: fi.f.map((x, i) => x.map((y, j) => y 
 // ============================================================ Die Falsche
 // Zunge liegt beim Sprechen tiefer: der Mund der Wesen ist innen dunkel
 const zungeTief = (p, k) => { for (const x of p.mundteile || []) if (x.name === 'mund2') x.morphTargetInfluences[x.morphTargetDictionary.reihe_u] += 1.1 * weich(k / .08); };
+// Zutaten aus bau/monster.py (art 'maske'): Maskenrand und fremde Augen kommen mit dem Maul, Finger im Hals erst, wenn es ganz offen ist
+const ekelAus = (m) => weich((m - .22) / .5), fingerAus = (m) => weich((m - .62) / .33);
 class Falsch extends Spieler {
   gebiss(k, m) { super.gebiss(k, m); zungeTief(this, k); }
   constructor(f, reden, art = {}) { super(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); this.p = this; this.obj = f.obj; }
@@ -94,7 +96,7 @@ class Falsch extends Spieler {
   gesicht(t) {
     const p = this, f = this.f, K = p.k, { o, P, maul, r } = this.g_;
     const l = p.lippen(t), m = maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0), alt = o.dazu;
-    p.f = Object.create(f, { mimik: { value: (mm) => { mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (1 - cl(maul * 2)); f.mimik(mm); } } }); super.gesicht(t, { ...P, dazu: alt }); p.f = f;
+    p.f = Object.create(f, { mimik: { value: (mm) => { mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); mm.ekel = o.ekel !== undefined ? wert(o.ekel, t) : ekelAus(m); mm.finger = o.finger !== undefined ? wert(o.finger, t) : fingerAus(m); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (1 - cl(maul * 2)); f.mimik(mm); } } }); super.gesicht(t, { ...P, dazu: alt }); p.f = f;
     f.obj.updateMatrixWorld(true); return { ...r, kopf: p.kopfW, mund: p.mundP(), haende: ['Left', 'Right'].map((s) => pw(K[s + 'Hand'])), fuesse: ['Left', 'Right'].map((s) => pw(K[s + 'Foot'])), spieler: p };
   }
   // Kleine Tritte auf der Stelle: jeder Fuss hebt ab, dreht, setzt auf; Gewicht geht vorher auf das andere Bein
@@ -200,7 +202,7 @@ class Doppel {
     // Stofffetzen haengen nach unten und wehen gegen die Fahrt
     for (let i = 1; i <= 10; i++) { const b = K['Fetzen' + i], pq = qw(b.parent), weh = cl(vt * 9 + (flug ? 40 : 0), 0, 72), sw = 9 * ns(t * 1.3 + i * .7, 50 + i) + vn * 12 * sin(2 * w2 + i), ra = eq(weh + sw, yaw * 0, 0), welt = new Q().setFromAxisAngle(UP, yaw * G).multiply(ra).multiply(eq(0, 0, 8 * ns(t * 1.1, 60 + i))); const halb = pq.clone().slerp(welt, .82); b.quaternion.copy(pq.invert().multiply(halb)); }
     // Gesichter
-    const maul = wert(o.maul, t), maul2 = wert(o.maul2 ?? o.maul, t - .05), M = {}, Z_ = []; for (const [p, fx, pre, z, ma, ru, bl] of [[A, this.fA, '', Z, maul, rA, 0], [B, this.fB, 'B_', Zb, maul2, rB, .3]]) { p.t = t; p.o = { zittern: 0 }; p.e = p.gefuehl(t, o.emo); p.gang = null; p.blickW = z; p.gesicht(t, { dazu: o.dazu, blick: [] }); const m = { ...fx.m }, l = p.lippen(t), auf = cl(ma + (l ? .30 * l.laut * l.kiefer * (.5 + ma) : 0) + (ma > .1 ? .05 * ns(t * 2.3, 70 + bl * 10) : 0)); if (ma > .12) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) m[q] = (m[q] || 0) * (1 - cl(ma * 2)); m.maul = auf; m.rutsch = cl(ru + .03 * ns(t * 1.9, 80 + bl * 10) * (ru > .1 ? 1 : 0), 0, 1.15); for (const q in m) M[pre + q] = m[q]; Z_.push([p, m]); }
+    const maul = wert(o.maul, t), maul2 = wert(o.maul2 ?? o.maul, t - .05), M = {}, Z_ = []; for (const [p, fx, pre, z, ma, ru, bl] of [[A, this.fA, '', Z, maul, rA, 0], [B, this.fB, 'B_', Zb, maul2, rB, .3]]) { p.t = t; p.o = { zittern: 0 }; p.e = p.gefuehl(t, o.emo); p.gang = null; p.blickW = z; p.gesicht(t, { dazu: o.dazu, blick: [] }); const m = { ...fx.m }, l = p.lippen(t), auf = cl(ma + (l ? .30 * l.laut * l.kiefer * (.5 + ma) : 0) + (ma > .1 ? .05 * ns(t * 2.3, 70 + bl * 10) : 0)); if (ma > .12) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) m[q] = (m[q] || 0) * (1 - cl(ma * 2)); m.maul = auf; m.ekel = o.ekel !== undefined ? wert(o.ekel, t) : cl(.45 + .55 * weich(auf / .6) + .5 * weich(ru)); m.finger = o.finger !== undefined ? wert(o.finger, t) : fingerAus(auf); m.rutsch = cl(ru + .03 * ns(t * 1.9, 80 + bl * 10) * (ru > .1 ? 1 : 0), 0, 1.15); for (const q in m) M[pre + q] = m[q]; Z_.push([p, m]); }
     M.schwarz = wert(o.schwarz, t); f.mimik(M); for (const [p, m] of Z_) p.gebiss(m.kiefer > .6 ? .6 + .16 * (1 - Math.exp((.6 - m.kiefer) / .16)) : m.kiefer || 0, m); for (const [p, m] of Z_) zungeTief(p, m.kiefer || 0); f.obj.updateMatrixWorld(true); this.kopfW = A.kopfW; this.kopf2W = B.kopfW;
     return { kopf: A.kopfW, kopf2: B.kopfW, mund: A.mundP(), haende, fuesse, tempo: vt, auftritt: g.off.reduce((n, a) => n + Math.max(0, Math.floor(s / L - a + g.du / 2) + 1), 0) };
   }

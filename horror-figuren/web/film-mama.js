@@ -12,7 +12,7 @@ X.im = (t, [a, b]) => t >= a && t < b;
 const ich = X.ich = await ichBauen(), handy = X.handy = handyBauen(), lade = async (n, art, wer) => { const f = await M.ladeFigur(`/modelle/mm-${n}.glb`); f.nm = n; const s = new Spieler(f, art, woerter(plan, wer || n)); s.nm = n; f.obj.visible = false; return s; };
 const nur = new URLSearchParams(location.search).get('nur') || (window.NUR ?? ''); X.S = {};
 [X.S.mama, X.S.cop1, X.S.cop2, X.S.cop3, X.S.cop4] = await Promise.all([lade('mama', { atem: .4, unruhe: .9 }), lade('cop1', { atem: .4, breit: .13 }), lade('cop2', { atem: .4 }), lade('cop3', { breit: .13 }), lade('cop4', { atem: .45 })]);
-{ const f = await M.ladeFigur('/modelle/jonas.glb'); f.nm = 'kind'; const z = new THREE.Color('#22345e'); for (const o of f.netze) if (o.name === 'kleidung2' || o.name === 'kleidung3' || o.name === 'kapuze') { const c = o.geometry.attributes.color, m = c.getX(0) * .3 + c.getY(0) * .59 + c.getZ(0) * .11; if (c.getZ(0) > c.getY(0) * 1.4) o.material.color.set('#5f8fd0'); } X.kind = new Spieler(f, {}, []); f.obj.visible = false; }
+{ const f = await M.ladeFigur('/modelle/mm-kind.glb'); f.nm = 'kind'; for (const o of f.netze) if (/^kleidung|^kapuze|^haare/.test(o.name)) { o.material.color.setScalar(o.name === 'haare' ? 1.7 : 2.6); if (o.name === 'kleidung0') o.material.color.setRGB(.6, 1.13, 2.72); /* Hose im Blau des Pullovers */ } /* nur fuers Foto: der dunkle Pullover muss von hinten zu erkennen sein */ X.kind = new Spieler(f, {}, []); f.obj.visible = false; }
 const hm = await import('/hilfen-mama.js'); Object.assign(X.S, await hm.wesenLaden(plan));
 X.REQ = [handy]; X.FIG = Object.values(X.S).filter(Boolean); X.obj = (s) => s.obj || s.f.obj; X.ORTE = {};
 X.ort = (n, w) => { X.ORTE[n] = w; w.nm = n; return w; };

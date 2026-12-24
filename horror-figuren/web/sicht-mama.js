@@ -7,7 +7,7 @@ const { Quaternion: Q, Vector3: V3, Euler, Matrix4 } = THREE, PI = Math.PI, G = 
 const GRIFFE = await import('/griffe-mama.js').then((m) => m.GRIFFE, () => ({}));
 const M_ = 1.35 / 1.5626, ARM = /^(Left|Right)(Arm|ForeArm|Hand)/, mV = (a, b, k) => v(a).lerp(v(b), k);
 export const KAM = new THREE.PerspectiveCamera(62, 9 / 16, .03, 90);
-export async function ichBauen() { const f = await ladeFigur('/modelle/jonas.glb'); f.nm = 'ich'; return new Ich(f); }
+export async function ichBauen() { const f = await ladeFigur('/modelle/mm-kind.glb'); f.nm = 'ich'; return new Ich(f); }
 
 export class Ich {
   constructor(f) {

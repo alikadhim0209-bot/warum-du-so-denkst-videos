@@ -200,7 +200,10 @@ export class Spieler {
   }
   // Gebiss und Zahnfleisch senken sich weniger als die Haut (sonst stossen sie beim Schreien durchs Kinn); die Zunge liegt im Unterkiefer und geht staerker mit.
   // Obere und untere Reihe lassen sich einzeln verschieben: beim ersten Mal bekommen die Netze dafuer zwei eigene Formen (1 = 1 cm nach unten, die obere auch nach vorn an die Lippe)
+  // Neue Figuren (bau/figur.py mund(), ab 24.12.): Zaehne sind starr, sie folgen genau dem Kiefer und sonst nichts
   gebiss(kz, m) {
+    this.starr ??= this.f.netze.some((x) => x.name === 'mund0' && x.morphTargetDictionary?.kiefer !== undefined && x.morphTargetDictionary.spalt === undefined);
+    if (this.starr) return;
     this.mundteile ||= this.f.netze.filter((x) => /^mund\d/.test(x.name) && x.morphTargetDictionary?.kiefer !== undefined).map((x) => { const D = x.morphTargetDictionary, g = x.geometry, A = g.morphAttributes; if (D.reihe_u === undefined) for (const n of x.name === 'mund2' ? ['reihe_u'] : ['reihe_o', 'reihe_u']) { const K = A.position[D.kiefer], q = new Float32Array(K.count * 3); for (let i = 0; i < K.count; i++) { const u = x.name === 'mund2' ? 1 : weich((-K.getY(i) / this.gr - .003) / .003); q[i * 3 + 1] = -.01 * this.gr * (n === 'reihe_u' ? u : 1 - u); if (n === 'reihe_o') q[i * 3 + 2] = -.9 * q[i * 3 + 1]; if (x.name === 'mund2') q[i * 3 + 2] = 1.3 * q[i * 3 + 1]; } A.position.push(new THREE.BufferAttribute(q, 3)); if (A.normal) A.normal.push(new THREE.BufferAttribute(new Float32Array(K.count * 3), 3)); D[n] = x.morphTargetInfluences.push(0) - 1; } return x; });
     const [o, u, rund] = this.reihen(m); for (const x of this.mundteile) { const D = x.morphTargetDictionary, I = x.morphTargetInfluences; const zunge = x.name === 'mund2'; I[D.kiefer] = zunge ? kz * 3 : kz; I[D.reihe_u] = zunge ? 1.35 * rund : u; if (!zunge) I[D.reihe_o] = o; } }
   // Beim Sprechen sieht man die Kanten der oberen Schneidezaehne; die untere Reihe bleibt hinter der Lippe. Runde Lippen verdecken beide, die Zunge geht tief; bei gehobener Oberlippe bleibt die obere Reihe stehen (sonst Zahnfleisch), beim Schreien die untere (sonst stoesst sie durchs Kinn)
