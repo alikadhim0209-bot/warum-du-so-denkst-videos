@@ -23,7 +23,7 @@ export function s6(R, plan, S) {
   for (const s of [-1, 1]) o.scene.add(box(0.14, 2.9, 0.14, 0x8a5630, [sx + s * 1.36, 1.45, sz + 0.09])); o.scene.add(box(3.1, 0.15, 0.15, 0x9a6236, [sx, 2.84, sz + 0.09])); for (const s of [-1, 1]) o.scene.add(box(0.03, 0.24, 0.03, 0x2a2c34, [sx + s * 0.95, 2.7, sz + 0.04]));
   const R6 = F.map((f) => rolle('#' + new THREE.Color(f).getHexString()));
   const hs = schein(0.3); o.scene.add(hs); const gl = effekt.glanz({ ort: [sx + 0.28, 3.95, sz + 0.3], t0: tK, dauer: 0.5, groesse: 0.35 }); o.scene.add(gl.g);
-  const lv = leben(o, { leute: [['passant4', -20, 7.0, -1.1], ['oma', -30, 7.0, 1.0], ['passant7', 12, -7.0, -1.2], ['passant2', -22, -7.0, 1.2]], spuren: [{ z: 2, v: 9, n: 3 }], weit: 100 });
+  const lv = leben(o, { leute: [['passant4', -20, 7.0, -1.1], ['oma', -30, 7.0, 1.0], ['passant7', 12, -7.0, -1.2], ['passant2', -22, -7.0, 1.2]], spuren: [], weit: 100 });
   const st = C.map((_, i) => effekt.staub({ ort: [P.plaetze[i].p.x, 0.1, 12.6], t0: S.ab + 0.28 + 0.1 * (5 - i), groesse: 0.8, n: 8 })), klecks = effekt.splitter({ ort: (t) => [xD(t) - 0.5, 1.2, 7.9], t0: tP, n: 60, dauer: 0.8, v: [-1, 2, -1.4], groesse: 0.05, farben: ['#e2142a', '#2f6fd8', '#2fa35c', '#8a4fc4'] }); o.scene.add(...st.map((e) => e.g), klecks.g);
   P.briefkaesten[4].zeige(false); P.briefkaesten[4].pfosten && (P.briefkaesten[4].pfosten.visible = false); P.tonnen[4].zeige(false);
   const KX = sx + 0.12, KZ = sz - 0.42, tB = t2 + 0.07, stern = effekt.wirbel({ ort: [KX, 0.78, KZ - 0.12], t0: tB + 0.12, r: 0.4, groesse: 0.2, tempo: 1.1 }), bums = effekt.staub({ ort: [KX, 0.12, KZ - 0.2], t0: tB + 0.04, groesse: 0.7, n: 12 }); o.scene.add(stern.g, bums.g);
@@ -63,7 +63,7 @@ export function s78(R, plan, S) {
   const lv = leben(o, { licht: 'abend', leute: [['passant5', 34, 7.0, -1.1], ['passant8', 20, -7.0, 1.1], ['passant2', 30, -7.0, -1.2]], spuren: [{ z: 2, v: 7, n: 7 }, { z: -2, v: -7, n: 7 }] });
   // Radkappe springt ab und rollt davon
   const kappe = new THREE.Group(); kappe.add(zyl(0.2, 0.2, 0.03, 0xdfe5ee, [0, 0, 0], { r: [PI / 2, 0, 0], n: 32 }), zyl(0.07, 0.07, 0.05, 0x8d94a4, [0, 0, 0], { r: [PI / 2, 0, 0] })); for (let i = 0; i < 6; i++) kappe.add(box(0.05, 0.02, 0.04, 0x4b5060, [Math.cos(i * 1.047) * 0.13, Math.sin(i * 1.047) * 0.13, 0], { r: [0, 0, i * 1.047] })); o.scene.add(kappe);
-  const kx = 1.6, kz = 9.2, zisch = effekt.rauch({ ort: [kx - 0.1, 0.3, kz], art: 'weiss', t0: tK + 0.1, groesse: 0.35, hoehe: 0.9, dichte: 0.7 }), qualm = effekt.rauch({ ort: [2.6, 0.85, 8.7], art: 'grau', t0: tI + 0.2, groesse: 0.6, hoehe: 2.2, dichte: 0.6 }); o.scene.add(zisch.g, qualm.g);
+  const kx = 1.6, kz = 9.2, zisch = effekt.rauch({ ort: [kx - 0.1, 0.3, kz], art: 'weiss', t0: tK + 0.1, groesse: 0.35, hoehe: 0.9, dichte: 0.7 }); o.scene.add(zisch.g);
   const herz = [0, 1, 2, 3].map((i) => { const m = new Ding({ zeichne: 0, was: 'geldschein' }, { schatten: false }); return m; });
   // Lippenstift auf der Haube
   const kuss = tafelDyn(0.34, 0.24, 256, (c, W, H) => { c.fillStyle = '#ff2a62'; c.beginPath(); c.moveTo(12, H * 0.48); c.quadraticCurveTo(W * 0.3, -14, W * 0.5, H * 0.2); c.quadraticCurveTo(W * 0.7, -14, W - 12, H * 0.48); c.quadraticCurveTo(W * 0.5, H * 1.25, 12, H * 0.48); c.fill(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.ellipse(W / 2, H * 0.47, W * 0.3, 9, 0, 0, 7); c.fill(); }, { klar: true, leucht: 0.5 }); kuss.male(1);
@@ -106,6 +106,6 @@ export function s78(R, plan, S) {
     key.zeige({ sichtbar: false }, cam, t);
     // --- Ich-Haende: wollen die Haube oeffnen, zucken zurueck, taetscheln
     if (pov) { const vor = raus(t, tI + 0.05, tI + 0.4), weg = raus(t, tO - 0.05, tO + 0.15), pat = t > tAuf ? 0.05 * Math.abs(Math.sin((t - tAuf) * 14)) : 0; const Y = mi(mi(-1.3, -0.3, vor), -0.62, weg) + pat; ich.zeige({ l: { ziel: [mi(-0.42, -0.72, weg), Y], form: 'offen', von: [-0.7, -1.4] }, r: { ziel: [mi(0.42, 0.72, weg), Y + (weg ? pat : 0)], form: 'offen', von: [0.7, -1.4] } }, cam, t); } ich.g.visible = pov;
-    lv.zeige(t - S.ab, cam, t, 10); for (const e of [zisch, qualm]) e.zeige(t, cam); qualm.g.visible = pov; o.zeige(t, cam);
+    lv.zeige(t - S.ab, cam, t, 10); zisch.zeige(t, cam); o.zeige(t, cam);
   } };
 }
