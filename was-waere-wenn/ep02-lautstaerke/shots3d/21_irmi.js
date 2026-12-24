@@ -3,7 +3,7 @@
 // Knopf auf Null: DU hat nie Ringe. DU schaut zum Steg, die Sonne steht dabei in DUs Ruecken (dunkles Gesicht bis Zeile 16).
 module.exports = (S, H) => {
   const E = require('./_teil_e')(S, H), { P, shape, line, rr, ell, poly, INK, Look, EASE } = H;
-  const DU = 'du', IRMI = 'irmi', QUAST = 'quast';
+  const DU = 'du13', IRMI = 'irmimantel', QUAST = 'quastangel';
   const ZUM_REIHER = 130, ZU_UNS = 90, STEG = [0, 8.5];
 
   // ---------- RUECKBLICK: Kulissen (vorlaeufig, hier tauschen) ----------

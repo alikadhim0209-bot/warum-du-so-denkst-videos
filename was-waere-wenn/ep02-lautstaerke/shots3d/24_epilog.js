@@ -2,7 +2,7 @@
 // Seeteile: Ansicht m0r, eigene Fahrten sets/fahrten/e2d_see_e24.py. Bildrichtung im Schwan immer: DU links (schaut nach rechts), Irmi rechts.
 module.exports = (S, H) => {
   const E = require('./_teil_e')(S, H), { P, rnd, shape, line, rr, ell, poly, smooth, tube, col, shade, hand } = H, R2 = require('../../engine/rig2');
-  const DU = 'du', IRMI = 'irmi', MAMA = 'mama', QUAST = 'quast', D = Math.PI / 180;
+  const DU = 'du13', IRMI = 'irmi', MAMA = 'mama', QUAST = 'quast', D = Math.PI / 180;
 
   // ==================== KUECHE (Entwurf: Kulisse aus Folge 1; beim Tausch nur diesen Block aendern) ====================
   const KUECHE = {

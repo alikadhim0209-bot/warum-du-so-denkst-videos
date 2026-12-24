@@ -3,7 +3,7 @@
 const R1 = require('../../engine/rig');
 module.exports = (S, H) => {
   const E = require('./_teil_e')(S, H), { P, EASE, rnd, shape, line, ell, smooth } = H, { See, WZ } = E;
-  const DU = 'du', IRMI = 'irmi', QUAST = 'quast', PELIN = 'pelin', MAMA = 'mama';
+  const DU = 'du13', IRMI = 'irmimantel', QUAST = 'quastangel', PELIN = 'pelin', MAMA = 'mama';
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), LEER = 'e2d_see_leer', M3 = 'e2d_see_m3', M4 = 'e2d_see_m4', F = (n, off) => ({ fahrt: 'e2d_see_' + n, ...(off ? { off } : {}) });
   const TROPFEN = ['#eafaff', '#a9dcf2', '#ffffff'];
 

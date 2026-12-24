@@ -1,6 +1,6 @@
 // Kapitel 23 ufer: das ruhige Gespraech. DU auf der Parkbank (ein Schuh, ein Socken, Decke), Irmi gegenueber auf ihrem mitgebrachten Klappstuhl.
 // Kamera immer auf der Seite -x: Irmi links, DU rechts. Fahrten: sets/fahrten/e2d_see_e23.py
-const DU = 'du', IRMI = 'irmi', QUAST = 'quast', PELIN = 'pelin', MAMA = 'mama';
+const DU = 'du13', IRMI = 'irmimantel', QUAST = 'quastangel', PELIN = 'pelin', MAMA = 'mama';
 module.exports = (S, H) => {
   const E = require('./_teil_e')(S, H), { P, rnd, shape, line, rr, ell, poly, smooth, shade } = H, R = require('../../engine/rig');
   const D = Math.PI / 180, U = (ab, f, g, o = {}) => S(ab, 'e2d_see_leer', { fahrt: 'e2d_see_' + f, ...o }, g);

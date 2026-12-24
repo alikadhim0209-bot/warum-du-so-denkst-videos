@@ -39,7 +39,7 @@ module.exports = (S, H) => { const { P, EASE, kf, rnd, shape, line, rr, ell, pol
   // Irmi auf ihrem Klappstuhl am Stegende (Kulissenstuhl), Blick zum See (90) oder o.blick
   const IRMI = [0, 8.52, 0], stuhlSitz = .43;
   const sitzE = (k, name, m) => { const sp = k.E.cast[name], B = k.R.BUILDS[sp.build || 'teen']; return m * k.R.unitsTall(B) / (sp.h || B.h); }; // Sitzhoehe in m -> Einheiten der Figur
-  const irmi = (k, o = {}) => k.actor('irmi', { welt: IRMI, blick: 90, legs: 'sit', seat: sitzE(k, 'irmi', stuhlSitz), ruhig: true, arms: 'lap', emo: 'neutral', tiefe: -.1, ...o });
+  const irmi = (k, o = {}) => k.actor(o.name || 'irmimantel', { welt: IRMI, blick: 90, legs: 'sit', seat: sitzE(k, o.name || 'irmimantel', stuhlSitz), ruhig: true, arms: 'lap', emo: 'neutral', tiefe: -.1, ...o });
   // Arme am Fernglas: arms: 'glas' zusammen mit overHead: glas({ blitz })
   const R2 = require('../../engine/rig2'), R1 = require('../../engine/rig'); if (!R1.ARMS.glas) { R1.ARMS.glas = { L: [.1, -.6, 'grip', 0, 'front'], R: [.1, -.6, 'grip', 0, 'front'] }; R2.A3.glas = { k: [88, 34] }; }
   const glas = (o = {}) => (c, i) => { c.save(); c.translate(0, 4); P.draw(c, 'e_glas', { w: i ? i.w : 0, ...o }, 0); c.restore(); };
@@ -47,7 +47,7 @@ module.exports = (S, H) => { const { P, EASE, kf, rnd, shape, line, rr, ell, pol
   const RUTE = { L: [.1, .56, 'grip', 0, 'front', undefined, .5], R: [-.1, .62, 'grip', 0, 'front', undefined, .55] };
   const angler = (k, o = {}) => See.angler(k, (i, a) => { if (o.nur && !o.nur(a, i)) return null; const p = k.p3(a.x, a.y, a.z); if (p.z > (o.weit || 90)) return null; const f = v => typeof v === 'function' ? v(a, i) : v, q = { emo: ['neutral', 'deadpan', 'tired', 'neutral'][i % 4], arms: RUTE, noblink: p.z > 14 }; for (const n of ['emo', 'arms', 'blick', 'look']) if (o[n] !== undefined) q[n] = f(o[n]); return { ...q, ...(o.mehr ? o.mehr(a, i) : {}) }; }); // gleiche 16 Anglertypen wie in Kapitel 18-20
   // DU im Schwan (Bank am Heck), v = Ansicht; Fuss klemmt
-  const duBoot = (k, v, o = {}) => { k.nass = 1; const b = boot(v), s = O.schwan[v], sitz = b(-.76, .34, .45); return k.actor('du', { welt: [sitz[0], sitz[1], sitz[2] - .43 + (o.hoeher === undefined ? v === 'm4' ? .3 : 0 : o.hoeher)], blick: s.kurs, legs: 'sit', seat: sitzE(k, 'du', .43), ruhig: true, schatten: 0, tiefe: -.06, emo: 'worried', arms: 'lap', ...o }); };
+  const duBoot = (k, v, o = {}) => { k.nass = 1; const b = boot(v), s = O.schwan[v], sitz = b(-.76, .34, .45); return k.actor(o.name || 'du13', { welt: [sitz[0], sitz[1], sitz[2] - .43 + (o.hoeher === undefined ? v === 'm4' ? .3 : 0 : o.hoeher)], blick: s.kurs, legs: 'sit', seat: sitzE(k, o.name || 'du13', .43), ruhig: true, schatten: 0, tiefe: -.06, emo: 'worried', arms: 'lap', ...o }); };
 
   // ---------- Effekte ----------
   // Angelschnur von a nach b (Bildpunkte aus k.p3), durchhang in px, u = Anteil schon ausgeworfen; Haken an der Spitze
