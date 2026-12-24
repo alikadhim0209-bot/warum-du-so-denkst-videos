@@ -21,6 +21,9 @@ Du baust einen Block Kapitel einer Folge, von der Szene bis zum geprüften stumm
 - Atemwolken vom Mund weg, nicht über das eigene Gesicht.
 - Arme von Hand setzen, wenn eine Geste im Halbprofil wie ein Stummel aussieht. Kein Armwechsel von einem Bild zum nächsten, mindestens 3 bis 4 Bilder Übergang.
 - Requisiten klein und im Film ansehen: Liest man sie sofort als das, was sie sind?
+- Kapitel einzeln rechnen: `render.js --ch` zeigt ab jetzt schon im ersten Bild das eigene Kapitel. Früher blitzte dort ein Bild des vorigen Kapitels oder der Platzhalter „(kapitelname)“ auf; `engine/zusammen.py` repariert das auch bei älteren Videos.
+- Übergänge, die das vorige Bild brauchen (`dissolve`, `whip`, `up`), nur dann in die erste Einstellung eines Kapitels, wenn das vorige Kapitel im selben Chat fertig ist. Sonst harter Schnitt, `fade` oder `iris`.
+- Eine Einstellung ohne jede Bewegung wirkt wie ein Standbild: ab etwa 0,8 s immer eine kleine Kamera- oder Handbewegung.
 - `git log --stat` lädt im flachen Klon die ganze Geschichte nach und hängt: nicht benutzen.
 - „Kulisse fehlt: …“ bei `info` oder `check` ist harmlos, wenn es Kapitel ohne Datei betrifft.
 
