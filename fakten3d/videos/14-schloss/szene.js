@@ -1,6 +1,7 @@
 import {T,V,kf,lerp,clamp,stufe,feder,zufall,malTex} from 'fakten3d';
 import {Mensch,KOERPERDATEN} from 'mensch';
 import * as W from 'welt';
+import {hookText} from './hooktext.js';
 const PI=Math.PI;
 // ---------- Maße des Stiftzylinders (Schlüsselachse = x, Schnittebene z=0, Kernmitte y=0). 0,5 mm = HALB
 const PX=[-.6,-.3,0,.3,.6],RK=.42,RS=.085,RB=.096,YB=-.3,LG=.42,OBEN=1.42,HALB=.045,FALSCH=3;
@@ -99,18 +100,41 @@ const ROEM={gesicht:38,haut:'braun',haar:'kurz',bart:'dreitage',teile:[{schnitt:
 
 // Sehr lange Quader mit winziger Rundung ergeben Splitterdreiecke, die in einzelnen Bildern als weiße Punktreihe aufblitzen: dort scharfkantig bauen
 const ohneSplitter=b=>{const q=b.quader.bind(b);b.quader=(w,h,t,mat,pos,rot,o={})=>Math.max(w,h,t)/(o.r??.012)>60?b.netz(new T.BoxGeometry(w,h,t),mat,pos,rot,o.eltern):q(w,h,t,mat,pos,rot,o);return b};
-const film={stimmung:'neugier',szenen:[
- {name:'Hook Haustür aufgeschnitten',ab:{satz:0},bau(b){b.licht({sonne:[-4.5,5,5.5],farbe:'#ffe9cf',weite:4,ziel:[-.6,.4,0],staerke:3.1,weich:7,kante:.5});b.umgebung('stadt',{staerke:.85,hintergrund:.16});b.fokus([-.4,0,.1],{blende:1.1});const o=laengs(b,{y:0,D:.6,det:false});
-   // Türblatt (Maßstab 15:1) mit Schnittkante: Lack außen, Massivholz innen
+// ---------- Aufgeschnittene Haustür mit Mensch davor (Einstieg, Einstecken und Schleife teilen sich Aufbau, Haltung und Kamera)
+// setze(t,{s,kraft,mimik}): s = Schlüsselweg, kraft 0–1 = Drehversuch; t darf negativ sein (Schleife läuft auf t=0 zu)
+const HP=17,GUT='#e9edf0';
+function tuerSchnitt(b,{kerben=KERBE_F}={}){b.licht({sonne:[-4.5,5,6.5],farbe:'#ffe9cf',weite:5,ziel:[-1.4,.6,-.5],staerke:3.1,weich:7,kante:.5});b.umgebung('stadt',{staerke:.85,hintergrund:.16});b.fokus([-.6,0,.0],{blende:.55});b.aufheller(.6);b.effektBoden(null);const o=laengs(b,{y:0,D:.6,det:false,kerben}),m0=M(b);
    const holz=b.stoff('holz',{meter:9,farbe:'#d6d3cf',rau:.6}),lack=b.mat('#2f6b5d',{rau:.42,lack:.35}),innen=b.mat('#ddd3bf',{rau:.5});
    for(const [y,h] of [[5.56,8],[-4.62,8]]){b.netz(new T.BoxGeometry(h,1.94,4),holz,[.0,y,-2],[0,0,PI/2]);b.netz(new T.BoxGeometry(.07,h,8.4),lack,[-1.0,y,-4.2],null);b.netz(new T.BoxGeometry(.07,h,8.4),innen,[1.0,y,-4.2],null)}
    b.netz(new T.BoxGeometry(2.066,2.3,7.7),lack,[0,.5,-4.5],null);
-   // Kassette, Beschlag, Klinke; dahinter Rahmen und Hauswand
-   for(const [y,h] of [[8.2,9],[-7.5,9]]){b.quader(.1,h,.35,lack,[-1.06,y,-2.9],null,{r:.04});b.quader(.1,h,.35,lack,[-1.06,y,-7.2],null,{r:.04});b.quader(.1,.35,4.6,lack,[-1.06,y-Math.sign(y)*h/2,-5.05],null,{r:.04})}
-   const kl=M(b).stahl;b.quader(.09,3.6,.72,kl,[-1.07,1.75,-1.0],null,{r:.04});b.zylinder(.2,.14,kl,[-1.14,2.5,-1.0],[0,0,PI/2]);b.rohr([[-1.1,2.5,-1.0],[-1.68,2.5,-1.0],[-1.78,2.5,-1.12],[-1.8,2.5,-1.5],[-1.78,2.46,-3.2]],.14,kl);
-   b.quader(1.6,30,1.4,b.stoff('putz',{meter:14,farbe:'#e6ddcb'}),[-1.2,0,-9.2],null,{r:.05});b.quader(3,40,16,b.stoff('klinker',{meter:15}),[0,0,-17.9]);
-   const m=new Mensch({...PERS});m.scale.multiplyScalar(15);b.add(m);
-   return t=>{const s=kf(t,[[0,-.72],[.75,0]],u=>u*(1.4-.4*u));o.setze(s);m.position.set(-9.5+s,-19,-1);m.rotation.y=PI/2;m.pose({});kneif(m,'l',V(-2.12+s,-.27,0),{finger:[1,.2,.35],flaeche:[.3,-.1,1],ellbogen:[-1,-1,.2]},{dau:.5,mit:.95,rin:1,kle:1});b.kamera(kf(t,[[0,[-4.3,2.0,8.7]],[2,[-3.5,1.6,8.3]]]),kf(t,[[0,[-.5,-.05,0]],[2,[-.42,-.08,0]]]),32,{t})}}},
+   b.quader(1.6,40,1.4,b.stoff('putz',{meter:14,farbe:'#e6ddcb'}),[-1.2,0,-9.2],null,{r:.05});b.quader(60,60,1,b.stoff('klinker',{meter:15}),[-20,0,-26]);
+   // Kern (alles aus Messing), Kernstifte und Schlüssel hängen in einer Gruppe, die um die Schlüsselachse ruckt
+   const kern=new T.Group();o.g.add(kern);const mk=new Set([m0.messing,m0.messingD,m0.sK,m0.kanteM]);for(const c of [...o.g.children])if(mk.has(c.material)||c===o.key||o.st.some(q=>q.r===c))kern.add(c);
+   o.li.visible=false;
+   const X=PX[FALSCH],boes=b.leucht(F.boes,.6),ri=b.netz(new T.TorusGeometry(.2,.014,12,64),boes,[X,RK+.02,.14],null,o.g);ri.castShadow=false;
+   o.st.forEach((q,i)=>{if(i!==FALSCH||kerben===KERBE){q.r.material.color.set(GUT);q.r.material.metalness=.9}else q.r.material.emissive.set(F.rot)});
+   const m=new Mensch({...PERS});m.scale.multiplyScalar(HP);b.add(m);
+   // Kopfhaut stößt im großen Maßstab durch die Strähnen: Haar in der Tiefe 6 mm nach vorn (entlang des Sehstrahls, im Bild unverändert)
+   {const h=m.teile.haar.material,f=h.onBeforeCompile,k=h.customProgramCacheKey?.bind(h);h.onBeforeCompile=(q,r)=>{f.call(h,q,r);q.vertexShader=q.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmvPosition.xyz-=normalize(mvPosition.xyz)*.10;gl_Position=projectionMatrix*mvPosition;')};h.customProgramCacheKey=()=>'schloss-haar'+(k?k():'')}
+   for(const q of [].concat(m.teile.zaehne.material)){q.emissive?.set('#d8cbb4');q.emissiveIntensity=.32}
+   // Haar- und Netzdichte richten sich nach dem Kameraabstand in Metern: der HP-fach vergrößerten Figur den passenden (kürzeren) Abstand nennen
+   const fk={position:V(),matrixWorld:new T.Matrix4(),isPerspectiveCamera:true},kw=V();m.traverse(n=>{if(!n.isMesh)return;const f=n.onBeforeRender;n.onBeforeRender=(r,sz,kam,...x)=>{m.k.kopf.getWorldPosition(kw);fk.position.setFromMatrixPosition(kam.matrixWorld).sub(kw).divideScalar(HP).add(kw);fk.matrixWorld.makeTranslation(fk.position.x,fk.position.y,fk.position.z);fk.projectionMatrix=kam.projectionMatrix;fk.fov=kam.fov;f.call(n,r,sz,kam.isPerspectiveCamera?fk:kam,...x)}});
+   return{o,m,kern,ri,setze(t,{s=0,kraft=1,ausdruck=['anstrengung',.8],zaehne=1,warn=1}={}){o.setze(s);
+     // Drehversuche: zieht an, schlägt an, federt zurück (rund 3 je Sekunde), dazu Muskelzittern
+     const ph=((t*2.6+.35)%1+1)%1,zug=kraft*(ph<.35?stufe(0,.35,ph):1-.55*stufe(.35,1,ph)),zit=kraft*.12*Math.sin(t*70);
+     kern.rotation.x=.022*(zug+zit*.5);if(o.key)o.key.rotation.x=.16*(zug+zit)-.03*kraft;
+     o.g.position.set(.006*kraft*Math.sin(t*61)*zug,.010*kraft*Math.sin(t*53)*zug,0);
+     const w=kerben===KERBE_F?warn:0;ri.visible=w>0;ri.scale.setScalar(Math.max(.01,w)*(1+.09*Math.sin(t*16)));if(kerben===KERBE_F)o.st[FALSCH].r.material.emissiveIntensity=.35+.25*Math.sin(t*16);
+     m.position.set(-5.05+s*.3-.22*zug,-23.25-.30*zug,-4.4);m.rotation.y=PI*.31;m.pose({beugen:.24+.05*zug,neigen:-.05*zug,kopf:[-.16,.0,.12*zug*kraft]});
+     kneif(m,'r',V(-2.02+s,-.2,0),{finger:[1,.15,-.2],flaeche:[.1,-.25+.5*zug*kraft,-1],ellbogen:[-1,-1,.5]},{dau:.5,mit:.95,rin:1,kle:1});
+     m.schau([-1.0,.4,2.5],.4);m.mimik(ausdruck[0],ausdruck[1],{t:t+20,regler:{mouthStretch:.5*zaehne,mouthLowerDown:.55*zaehne,mouthUpperUp:.5*zaehne,eyeSquint:.2*zaehne}})}}}
+const HK=(t)=>[kf(t,[[-.6,[-2.5,1.3,14.2]],[0,[-2.3,1.1,13.6]],[.95,[-1.9,.9,12.4]]],u=>u),kf(t,[[-.6,[-1.35,.35,0]],[0,[-1.35,.32,0]],[.95,[-1.25,.2,0]]],u=>u)];
+const HOOK=[['0,5 MM FALSCH?',0],['ZU.',1]];
+const film={stimmung:'neugier',szenen:[
+ {name:'Hook klemmt',ab:{satz:0},bau(b){const S=tuerSchnitt(b);hookText(b,HOOK);
+   return t=>{S.setze(t);const [p,z]=HK(t);b.kamera(p,z,34,{t,schuettel:.014})}}},
+ {name:'Hook ein Stift zu hoch',ab:{satz:0,wort:'deiner'},bau(b){const S=tuerSchnitt(b),v=.87;hookText(b,HOOK,{ab:v});
+   return t=>{S.setze(t+v);b.kamera(kf(t,[[0,[-.1,.75,5.4]],[1,[.1,.62,4.7]]]),kf(t,[[0,[.12,.16,0]],[1,[.2,.2,0]]]),32,{t,schuettel:.010})}}},
  {name:'Aufschließen',ab:{satz:0,wort:'wenn'},bau(b){b.licht({sonne:[3.2,4.6,3.6],farbe:'#ffe6c4',weite:2.4,ziel:[.2,1.1,.2],staerke:3,weich:7,kante:.4});b.umgebung('stadt',{staerke:.85,hintergrund:.2});b.aufheller(.8);
    const w=b.stoff('klinker',{meter:true});for(const [x,y,B,h] of [[-2.75,2,4.2,4.4],[2.75,2,4.2,4.4],[0,3.5,1.4,1.7]])b.quader(B,h,.3,w,[x,y,-.17],null,{r:.01});
    W.haustuer(b,{farbe:'holz:#2f6258',stein:'putz:#e6ddcb'});b.boden(b.stoff('steinfliesen',{meter:true}),14).position.y=-.14;W.topfpflanze(b,{pos:[-.95,-.14,.35],art:'strauch'});b.quader(.8,.02,.42,b.stoff('teppich',{meter:true,farbe:'#6a5a48'}),[0,.01,.02]);
@@ -118,14 +142,19 @@ const film={stimmung:'neugier',szenen:[
    // Ring mit zweitem Schlüssel und Lederanhänger
    const zr=.0375,ring=new T.Group();ring.position.set(0,-.0145,zr+.0005);k.add(ring);b.netz(new T.TorusGeometry(.0125,.0011,8,36),M(b).silber,null,null,ring).rotation.y=PI/2;const z2=new T.Group();schluessel(b,KERBE_F,z2);z2.scale.setScalar(S);z2.rotation.set(0,PI/2-.35,-PI/2+.12,'YXZ');z2.position.set(.004,-.052,.0);ring.add(z2);b.quader(.004,.05,.017,b.stoff('leder',{meter:.3,farbe:'#9a4f2c'}),[-.006,-.037,.004],[.12,.2,0],{r:.0018,eltern:ring});
    const m=new Mensch(PERS);b.add(m);
-   return t=>{const s=kf(t,[[.7,.074],[1.6,0]]);k.position.set(.425,1.0172,.003+s);ring.rotation.x=.16*Math.sin(t*6.5)*Math.exp(-Math.max(0,t-1.6)*2);m.position.set(.57,-.14,.5);m.rotation.y=PI*1.06;m.stehen(t,{beugen:.1});kneif(m,'r',V(.425,1.012,.0445+s),{finger:[-.35,.2,-1],flaeche:[-1,-.1,.3],ellbogen:[.8,-1,.5]},{dau:.5,mit:.95,rin:1,kle:1});m.schau([.42,1.02,.05],.75);m.mimikFolge(t,[[0,'konzentriert',.6],[.12,'schmunzeln',1.1,.3]]);b.kamera(kf(t,[[0,[-.95,1.45,1.45]],[.5,[-.88,1.44,1.36]],[1.15,[-.02,1.2,.42]],[1.9,[.02,1.18,.37]]]),kf(t,[[0,[.42,1.13,.3]],[.5,[.42,1.13,.3]],[1.15,[.41,.985,.055]],[1.9,[.415,.985,.045]]]),34,{t})}}},
+   return t=>{const s=kf(t,[[0,.11],[.8,.045]],u=>u);k.position.set(.425,1.0172,.003+s);ring.rotation.x=.16*Math.sin(t*6.5)*Math.exp(-Math.max(0,t-1.6)*2);m.position.set(.57,-.14,.5);m.rotation.y=PI*1.06;m.stehen(t,{beugen:.1});kneif(m,'r',V(.425,1.012,.0445+s),{finger:[-.35,.2,-1],flaeche:[-1,-.1,.3],ellbogen:[.8,-1,.5]},{dau:.5,mit:.95,rin:1,kle:1});m.schau([.42,1.02,.05],.75);m.mimikFolge(t,[[0,'konzentriert',.6],[.12,'schmunzeln',1.1,.3]]);b.kamera(kf(t,[[0,[-.95,1.45,1.45]],[.8,[-.72,1.4,1.2]]],u=>u),kf(t,[[0,[.42,1.13,.3]],[.8,[.42,1.1,.25]]],u=>u),34,{t})}}},
+ {name:'Schlüssel geht rein',ab:{satz:0,wort:'Schlüssel'},bau(b){const S=tuerSchnitt(b,{kerben:KERBE});
+   return t=>{const s=kf(t,[[-.2,-1.65],[.92,0]],u=>u*(1.45-.45*u));S.setze(t+.1,{s,kraft:0,zaehne:0,ausdruck:t<.7?['konzentriert',.7]:['schmunzeln',1*stufe(.7,1,t)]});b.kamera(kf(t,[[0,[-2.2,1.2,13.4]],[1.2,[-1.9,1.1,12.6]]]),kf(t,[[0,[-1.2,.3,0]],[1.2,[-1.1,.27,0]]]),34,{t,schuettel:.012*Math.exp(-Math.abs(t-.95)*14)})}}},
  {name:'Stifte aus zwei Teilen',ab:{satz:1},bau(b){werkstatt(b,'petrol',1);const o=laengs(b,{mit:false}),tj=b.zeit(1,'jeder')-.25;
    return t=>{o.setze(null);o.li.visible=false;const z=stufe(tj,tj+.55,t),a=stufe(tj+.5,tj+.95,t);o.st.forEach((q,i)=>{const p=t-.25-i*.24,g=p>0&&p<.55?Math.sin(p/.55*PI):0;for(const e of [q.r,q.l]){e.position.z=.14*g;e.scale.setScalar(1);e.material.emissive.set(e===q.r?F.rot:F.blau);e.material.emissiveIntensity=.3*g}});const q=o.st[2];q.r.position.z+=1.5*z;q.l.position.z+=1.5*z;q.l.position.y+=.3*z+.2*a;q.r.position.y+=.3*z-.04*a;q.l.rotation.y=q.r.rotation.y=t;
      b.kamera(kf(t,[[0,[-3.0,2.7,6.9]],[tj,[-.4,1.75,6.7]],[tj+1,[.3,1.6,5.4]],[tj+2,[-.35,1.45,4.9]]]),kf(t,[[0,[0,.5,0]],[tj,[0,.55,0]],[tj+1,[0,.72,.8]]]),32,{t})}}},
  {name:'Federn drücken',ab:{satz:2},bau(b){werkstatt(b,'rost',0);const o=laengs(b,{mit:false});const p=PX.map(x=>b.pfeil([x,0,0],[x,-.34,0],'#f4ead6',.011,{eltern:o.g}));
    return t=>{const e=stufe(.15,.55,t)-.0;o.setze(null);o.st.forEach((q,i)=>{const z=stufe(.12+i*.1,.42+i*.1,t),h=lerp(.42,YB,z)+(z<1?0:.05*Math.exp(-(t-.42-i*.1)*9)*Math.abs(Math.sin((t-.42-i*.1)*18))),k=Math.max(YB,h-0);const oo=Math.min(k+LK[i],.72);q.r.position.y=oo-LK[i];q.l.position.y=oo;q.f.spann(oo+LG,OBEN);p[i].position.set(PX[i],OBEN+.72-.1*Math.abs(Math.sin(t*6-i*.5)),.05)});b.kamera(kf(t,[[0,[2.3,3.3,6.6]],[1.9,[-.3,1.6,6.7]]]),kf(t,[[0,[0,.95,0]],[2,[0,.95,0]]]),32,{t})}}},
  {name:'Blockiert',ab:{satz:2,wort:'und'},bau(b){werkstatt(b,'nacht',2);const o=quer(b,2,{mit:false}),B=bogen(b,o.g,.57,PI*.2,-PI*.22,F.boes,.03);
-   return t=>{const w=Math.sin(t*17)*stufe(0,.15,t)*(.55+.45*Math.sin(t*4.4));o.k.rotation.z=-.019*w-.004;o.l.material.emissive.set(F.blau);o.l.material.emissiveIntensity=.12+.12*Math.sin(t*12);o.ri.material.color.set(Math.sin(t*12)>-.2?F.boes:'#ffffff');B.rotation.z=-.05*w;b.kamera(kf(t,[[0,[-2.6,2.1,5.9]],[1.6,[-.1,1.45,5.0]]]),[0,.6,0],32,{t})}}},
+   const tb=b.zeit(2,'blockiert')+.02,MB=[.75,0],y0=.74;b.staubwolke([-.62,.02,.35],{start:tb+.2,groesse:.36,n:22,farbe:'#d8c3a0',dauer:.9});b.staubwolke([.1,y0+RK,.12],{start:tb,groesse:.2,n:16,farbe:'#e8dcc4',dauer:.6});b.funken([.09,y0+RK,.06],{start:tb,n:46,tempo:3.2,leben:.55,groesse:.011,richtung:[.35,.5,.8],auf:1});b.funken([.09,y0+RK,.06],{start:tb+.46,n:22,tempo:2.2,leben:.4,groesse:.009,richtung:[.35,.5,.8],auf:1});
+   // Schlag: der Kern läuft an, der Stift hält ihn fest, das ganze Schloss wird mitgerissen, kippt über die rechte Fußkante und kracht zurück
+   const hub=t=>{const a=(t-tb)/.2,c=(t-tb-.46)/.16;return .085*(a>0&&a<1?Math.sin(a*PI):0)+.04*(c>0&&c<1?Math.sin(c*PI):0)};
+   return t=>{const u=t-tb,w=u<0?lerp(-1,.2,stufe(tb-.35,tb,t)):1-.5*Math.abs(Math.sin(u*9))*Math.exp(-u*1.6);o.k.rotation.z=-.022*w;const q=hub(t),cs=Math.cos(q),sn=Math.sin(q);o.g.rotation.z=-q;o.g.position.set(MB[0]-MB[0]*cs+y0*sn,MB[0]*sn+y0*cs,0);o.l.material.emissive.set(F.blau);o.l.material.emissiveIntensity=.12+.12*Math.sin(t*12);o.ri.material.color.set(Math.sin(t*12)>-.2?F.boes:'#ffffff');B.rotation.z=-.05*w;b.kamera(kf(t,[[0,[-2.6,2.1,5.9]],[tb-.05,[-1.6,1.9,5.7]],[tb+.12,[-.6,1.5,4.2]],[1.6,[-.3,1.4,4.0]]]),kf(t,[[0,[0,.6,0]],[tb-.05,[0,.6,0]],[tb+.12,[0,.6,0]],[1.6,[0,.56,0]]]),32,{t,schuettel:u<0?0:.035*Math.exp(-u*7)})}}},
  {name:'Schlüssel hebt Stifte',ab:{satz:3},bau(b){werkstatt(b,'stahl',0);const o=laengs(b);
    return t=>{const s=kf(t,[[0,-1.62],[3.0,0]],u=>u*(1.35-.35*u));o.setze(s);b.kamera(kf(t,[[0,[-3.4,1.5,6.5]],[1.6,[-1.7,2.2,6.7]],[3.5,[.4,1.5,6.7]]]),kf(t,[[0,[-.3,.5,0]],[3.5,[-.12,.52,0]]]),32,{t})}}},
  {name:'Alle auf einer Höhe',ab:{satz:3,wort:'dass'},bau(b){werkstatt(b,'gruen',2);const o=laengs(b),tl=b.zeit(3,'Trennlinien')-.1;const tr=b.quader(1,.011,.01,b.leucht(F.gut,.5),[0,RK,.104],null,{r:.004,eltern:o.g});tr.castShadow=false;const ri=PX.map(x=>{const r=b.netz(new T.TorusGeometry(.125,.006,10,48),b.leucht(F.gut,.5),[x,RK,.12],null,o.g);r.castShadow=false;return r});
@@ -139,10 +168,16 @@ const film={stimmung:'neugier',szenen:[
  {name:'Ein Stift blockiert',ab:{satz:5,wort:'blockiert'},bau(b){werkstatt(b,'glut',0);const o=quer(b,FALSCH,{kerben:KERBE_F}),B=bogen(b,o.g,.57,PI*.2,-PI*.22,F.boes,.03);o.r.material.emissive.set(F.rot);
    return t=>{const w=Math.sin(t*19)*stufe(0,.12,t)*(.5+.5*Math.abs(Math.sin(t*2.6)));o.k.rotation.z=-.02*w;o.r.material.emissiveIntensity=.14+.14*Math.sin(t*12);o.ri.material.color.set(Math.sin(t*12)>-.2?'#ffe11a':'#ffffff');B.rotation.z=-.06*w;b.kamera(kf(t,[[0,[2.6,1.2,5.4]],[2.4,[-.1,1.6,3.8]]]),kf(t,[[0,[0,.62,0]],[2.4,[0,.86,0]]]),32,{t})}}},
  {name:'Römisches Ägypten',ab:{satz:6},bau(b){return dorf(b)}},
- {name:'Holzschloss',ab:{satz:7,wort:'Türschlösser'},bau(b){return holzschloss(b)}}
+ {name:'Holzschloss',ab:{satz:7,wort:'Türschlösser'},bau(b){return holzschloss(b)}},
+ {name:'Schleife Holz wird Metall',ab:{satz:8,wort:'Holz',versatz:.6},bau(b){const S=tuerSchnitt(b),D=b.dauer,m=M(b),holzfarbe={stahl:'#7a4a28',messing:'#d8a864',messingD:'#a87844',sH:'#8a5a34',sK:'#dcae6c',schl:'#e2bd86',schlF:'#efcf9c',stahlD:'#5a3620',poliert:'#d8a864',kante:'#8a5a34',kanteM:'#d8a864'};
+   // Holz → Metall: nur Farbe, Metallglanz und Rauheit der gemeinsamen Stoffe wandern
+   const L=[...Object.entries(holzfarbe).map(([k,f])=>[m[k],f]),...S.o.st.flatMap(q=>[[q.r.material,'#6d3529'],[q.l.material,'#6d3529'],[q.f.material,'#b98a50']])].map(([q,f])=>({q,h:new T.Color(f),c:q.color.clone(),me:q.metalness,ra:q.roughness}));
+   return t0=>{const t=t0-D,s=kf(t,[[-.56,-1.0],[-.13,0]],u=>u*(1.3-.3*u)),k=stufe(-.15,-.03,t),e=stufe(-.44,-.24,t);S.setze(t,{s,kraft:k,zaehne:k,ausdruck:['anstrengung',.35+.45*k],warn:stufe(-.12,-.02,t)});if(e<1)S.o.st[FALSCH].r.material.emissiveIntensity*=e;
+     for(const x of L){x.q.color.copy(x.h).lerp(x.c,e);x.q.metalness=x.me*e;x.q.roughness=lerp(.75,x.ra,e)}
+     const [p,z]=HK(t);b.kamera(p,z,34,{t,schuettel:.014*k})}}}
 ],ton:[
- {sfx:'whoosh',ab:{satz:0},vol:.4,versatz:-.1},...[0,1,2,3].map(i=>({sfx:'klick',ab:{satz:0},vol:.5,versatz:.0+i*.15})),{sfx:'klack',ab:{satz:0,wort:'reinsteckst'},vol:.5,versatz:.38},{sfx:'plopp',ab:{satz:1,wort:'jeder'},vol:.5},{sfx:'boing',ab:{satz:2},vol:.35,versatz:.25},{sfx:'metall',ab:{satz:2,wort:'blockiert'},vol:.5},
- ...[0,1,2,3].map(i=>({sfx:'klick',ab:{satz:3},vol:.45,versatz:.4+i*.42})),{sfx:'ding',ab:{satz:3,wort:'Trennlinien'},vol:.45},{sfx:'klack',ab:{satz:4},vol:.6,versatz:.35},{sfx:'falsch',ab:{satz:5,wort:'halben'},vol:.4},{sfx:'metall',ab:{satz:5,wort:'blockiert'},vol:.6},{sfx:'wind',ab:{satz:6},vol:.4},{sfx:'holz',ab:{satz:7,wort:'Stiften'},vol:.6,versatz:-.1},{sfx:'holz',ab:{satz:8,wort:'Holz'},vol:.7}]};
+ {sfx:'metall',ab:0,vol:.4},...[0,1,2,3,4].map(i=>({sfx:'klack',ab:0,vol:.55,versatz:.01+i/2.6})),{sfx:'whoosh',ab:{satz:0,wort:'wenn'},vol:.35,versatz:-.15},...[0,1,2,3].map(i=>({sfx:'klick',ab:{satz:0,wort:'Schlüssel'},vol:.5,versatz:.18+i*.14})),{sfx:'klack',ab:{satz:0,wort:'reinsteckst'},vol:.5,versatz:.4},{sfx:'plopp',ab:{satz:1,wort:'jeder'},vol:.5},{sfx:'boing',ab:{satz:2},vol:.35,versatz:.25},{sfx:'metall',ab:{satz:2,wort:'blockiert'},vol:.6,versatz:.02},{sfx:'schlag',ab:{satz:2,wort:'blockiert'},vol:.5,versatz:.22},
+ ...[0,1,2,3].map(i=>({sfx:'klick',ab:{satz:3},vol:.45,versatz:.4+i*.42})),{sfx:'ding',ab:{satz:3,wort:'Trennlinien'},vol:.45},{sfx:'klack',ab:{satz:4},vol:.6,versatz:.35},{sfx:'falsch',ab:{satz:5,wort:'halben'},vol:.4},{sfx:'metall',ab:{satz:5,wort:'blockiert'},vol:.6},{sfx:'wind',ab:{satz:6},vol:.4},{sfx:'holz',ab:{satz:7,wort:'Stiften'},vol:.6,versatz:-.1},{sfx:'holz',ab:{satz:8,wort:'Holz'},vol:.7},...[0,1,2].map(i=>({sfx:'klick',ab:{satz:8,wort:'Holz'},vol:.45,versatz:.66+i*.11})),{sfx:'klack',ab:{satz:8,wort:'Holz'},vol:.55,versatz:.98}]};
 // Schlichte Tunika aus dem langen Hemd: Ärmel und Kragen abgeschnitten, Saum bis zum Knie verlängert (alles in Ruhelage)
 function tunika(m,{arm=.35,hals=1.478,y0=.93,lang=2.35}={}){const q=m.teile.schlafhemd,a=q.geometry,g=new T.BufferGeometry();for(const n in a.attributes)g.setAttribute(n,a.attributes[n]);const p=a.attributes.position.clone(),raus=i=>Math.abs(p.getX(i))>arm||p.getY(i)>hals,ix=a.index.array,o=[],teil=[],klemm=new Set();let von=0;
   for(const n of a.index.teil){let k=0;for(let i=von;i<von+n;i+=3){const v=[ix[i],ix[i+1],ix[i+2]],r=v.map(raus);if(r[0]&&r[1]&&r[2])continue;v.forEach((w,j)=>r[j]&&klemm.add(w));o.push(...v);k+=3}teil.push(k);von+=n}
@@ -176,14 +211,14 @@ function dorf(b){b.himmel('#6f9cc4','#f3dcb4',{nebel:.004,wolken:.2,umgebung:'so
 // ---------- Holzschloss im Schnitt: Fallstifte sperren den Riegel, Zapfen heben sie von unten, Riegel wird gezogen
 function holzschloss(b){b.hintergrund('#3a2a1c');b.licht({sonne:[-3,4.2,4.8],farbe:'#ffdca8',weite:2.6,ziel:[0,1,0],umgebung:.8,staerke:3.9,weich:6,kante:.5});b.umgebung('sonnenuntergang',{staerke:.8});b.fokus(null,{blende:1.1});const g=new T.Group();g.position.y=1;b.add(g);const X=[-.46,-.2,.14,.46],R=.064,H=.23,Wg=.64;
   const st=(n,f,m=2.2,o={})=>b.stoff(n,{meter:m,farbe:f,rau:.62,...o}),block=st('nussbaum','#f0e2c6'),rieg=st('holz','#d9dcd6'),dunkel=st('nussbaum','#7d6a5a',2.4),key=st('holz','#ffffff',1.8),stift=st('nussbaum','#7d3f34',1.2,{rau:.36}),tuer=st('nussbaum','#8f8377',4,{tiefe:2,rau:.8});
-  for(let i=0;i<9;i++)b.quader(6,.585,.1,tuer,[-2.4+i*.6,0,-.62+.008*(i%2)],[0,0,PI/2],{r:.02,eltern:g});b.quader(6,6,.05,b.mat('#1c120a',{rau:1}),[0,0,-.72],null,{eltern:g});
+  for(let i=-4;i<11;i++)b.quader(10,.585,.1,tuer,[-2.4+i*.6,0,-.62+.008*(i%2)],[0,0,PI/2],{r:.02,eltern:g});b.quader(6,6,.05,b.mat('#1c120a',{rau:1}),[0,0,-.72],null,{eltern:g});
   kerbenblock(b,.256,1.15,-.8,.8,.45,block,g,X,.074);b.quader(1.6,.16,.45,block,[0,1.23,-.225],null,{r:.004,eltern:g});b.quader(1.6,.18,.45,block,[0,-.496,-.225],null,{r:.004,eltern:g});
   b.quader(1.3,.42,.45,dunkel,[1.27,.906,-.225],[0,0,PI/2],{r:.02,eltern:g});b.quader(1.3,.42,.45,dunkel,[1.27,-1.056,-.225],[0,0,PI/2],{r:.02,eltern:g});b.quader(.42,.7,.08,dunkel,[1.27,-.07,-.46],null,{eltern:g});
   const k=new T.Group();g.add(k);kerbenblock(b,.05,.25,-1.1,1.36,.42,rieg,k,X,.074);b.quader(2.46,.1,.42,rieg,[.13,-.35,-.21],null,{r:.004,eltern:k});b.quader(2.46,.36,.1,dunkel,[.13,-.125,-.37],null,{r:.004,eltern:k});b.quader(.6,.36,.32,rieg,[1.06,-.125,-.16],null,{r:.004,eltern:k});
   const s=new T.Group();g.add(s);b.quader(4.4,.1,.2,key,[-1.55,-.23,-.11],null,{r:.02,eltern:s});for(const x of X)b.zylinder(R-.006,.2,key,[x,-.08,-.064],null,{eltern:s,seg:24});
   const p=X.map(x=>b.dreh([[0,0],[R-.012,0],[R,.012],[R,.488],[R-.012,.5],[0,.5]],stift,[x,.05,0],null,{eltern:g,seg:32}));
   for(let i=0;i<9;i++)for(const y of [1.65,-.85])b.zylinder(.04,.03,dunkel,[-2.4+i*.6,y,-.56],[PI/2,0,0],{seg:14});for(const [x,y] of [[-.72,1.23],[.72,1.23],[-.72,-.5],[.72,-.5]])b.zylinder(.045,.02,dunkel,[x,y,.003],[PI/2,0,0],{eltern:g,seg:20});const th=b.zeit(7,'Stiften')-.3,tz=b.zeit(8,'Holz')-.25;
-  return t=>{const i=kf(t,[[0,-.62],[.62,0]]),h=H*stufe(th,th+.45,t),z=Wg*stufe(tz,tz+.7,t);k.position.x=-z;s.position.set(i-z,h,0);p.forEach(q=>{q.position.y=.05+Math.max(0,h-.0+(-.0))-(h>0?Math.min(h,.03):0)});b.kamera(kf(t,[[0,[-2.6,2.5,6.4]],[1.5,[-.4,1.75,5.9]],[3.2,[1.2,1.5,6.5]]]),[.12,.72,0],32,{t})}}
+  return t=>{const i=kf(t,[[0,-.62],[.62,0]]),h=H*stufe(th,th+.45,t),z=Wg*stufe(tz,tz+.7,t);k.position.x=-z;s.position.set(i-z,h,0);p.forEach(q=>{q.position.y=.05+Math.max(0,h-.0+(-.0))-(h>0?Math.min(h,.03):0)});b.kamera(kf(t,[[0,[-2.6,2.5,6.4]],[1.5,[-.4,1.75,5.9]],[2.12,[-.1,1.65,6.1]],[2.65,[-1.9,1.7,11.5]]]),kf(t,[[0,[.12,.72,0]],[2.12,[.12,.72,0]],[2.65,[-1.04,1.27,0]]]),32,{t})}}
 
 film.szenen.forEach(z=>{const f=z.bau;z.bau=b=>f(ohneSplitter(b))});
 export default film;
