@@ -4,6 +4,8 @@ const _h = require('./_h');
 module.exports = (S, T) => {
   const Look = require('../../engine/rig').Look, F3 = require('../../engine/fahrt');
   const H = _h(S, T), { P, shape, line, rr, ell, poly, smooth, tube, col, shade, INK, rnd, EASE } = T;
+  // Das Tafelbild aus Kapitel 07 steht noch da: in allen Blicken auf die Tafel hinter den Figuren zeichnen
+  { const S0 = H.S; H.S = (at, fahrt, fn, o) => S0(at, fahrt, k => { if (/^klasse\.n(1|10|11)$/.test(fahrt)) H.tafel(k, 'eimer', { ort: [-.45, 3.385, 1.7] }); return fn(k); }, o); }
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, u) => a + (b - a) * u, io = u => { u = cl(u); return u * u * (3 - 2 * u); };
   const NEST = [-3.055, -.87, .945], VOR = [-2.35, -.45], TUERPLATZ = [2.55, -.2];
 

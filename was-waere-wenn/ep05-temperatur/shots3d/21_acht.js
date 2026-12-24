@@ -4,6 +4,8 @@
 const _h = require('./_h'), CAST = require('../cast'), R1 = require('../../engine/rig'), R2 = require('../../engine/rig2');
 module.exports = (S, T) => {
   const H = _h(S, T), { P, shape, line, rr, ell, poly, smooth, tube, col, shade, INK, rnd } = T, D = Math.PI / 180, cl = v => Math.max(0, Math.min(1, v));
+  // Das Tafelbild aus Kapitel 07 steht noch da: in allen Blicken auf die Tafel hinter den Figuren zeichnen
+  { const S0 = H.S; H.S = (at, fahrt, fn, o) => S0(at, fahrt, k => { if (/^klasse\.n(1|10|11)$/.test(fahrt) && !(fahrt === 'klasse.n11' && [3, 4, 5, 6, 11].includes([].concat(at)[0])) /* neben der grossen 8 keine zweite Zahl */) H.tafel(k, 'eimer', { ort: [-.45, 3.385, 1.7] }); return fn(k); }, o); }
   const PA = [-1.05, .9], DA = [.05, .9], DW = [.2, .9] /* DU mit ausgestreckter Hand: deutlich Luft zu Papas Hand */, DV = [.36, 1.0] /* DU vorn im Bild von n11 */, PV = [-1.24, 1.02] /* Papa vorn im Bild von n12, macht DUs Gesicht frei */, EI = [-3.055, -.87, .945], BLAU = H.BLAU, TAFEL = [-.45, 3.385, 1.7];
   // ---------- Requisiten ----------
   P.reg('e5c_acht_bein', (c, o) => { // Bein, das ueber die Fensterbank haengt: Ursprung = Huefte (draussen), u 0..1 schwingt es herein
@@ -104,7 +106,7 @@ module.exports = (S, T) => {
   // ---------- 7: drei Bilder von damals, die Hand ist jetzt blau ----------
   H.S(7, 'bad.l9', k => {
     hand(k, { seite: 'R', dreh: -1, x: 850, y: 640, hoch: 760, rot: 14, aermel: '#a8442f', hell: 1 }); H.gross(k, 'e5_schluessel', { x: 868, y: 690, s: 2.5, rot: 62, reif: [[0, .4], [.7, 1]] }); k.sfx('tick', 0, .25);
-  }, { weg: 0, amb: null });
+  }, { weg: 0, amb: null, cam: [[0, 930, 560, 1.03], [1.3, 905, 580, 1.1, 'lin']] });
   H.S([7, 'Die'], 'kueche.s5', k => {
     H.A(k, 'papast', [.65, 3.42], -100, { e5: { schnee: 0 }, look: [-.3, 0], arms: 'down', noblink: true }); H.nebelhand(k, { drauf: -1, weg: 99, haut: BLAU }); k.sfx('tick', 0, .25);
   }, { weg: 0 });
@@ -157,7 +159,7 @@ module.exports = (S, T) => {
   }, { weg: 0 });
   // ---------- 15, 16: die Tafel ----------
   const tafel = (k, u) => H.tafel(k, 'rechnung', { ort: TAFEL, u });
-  const tq = (k, x, y) => { const a = k.p3(...TAFEL), X = k.p3(TAFEL[0] + .25, TAFEL[1], TAFEL[2]), Z = k.p3(TAFEL[0], TAFEL[1], TAFEL[2] + .25); return { x: a.x + (X.x - a.x) * x / 100 - (Z.x - a.x) * y / 100, y: a.y + (X.y - a.y) * x / 100 - (Z.y - a.y) * y / 100 }; }; // wie H.wandbild: gleiche Verzerrung wie die Kreide
+  const tq = (k, x, y) => H.tafelPunkt(k, x, y, TAFEL); // Kreidespitze folgt der Schrift
   const schreibt = (k, punkte, ohne) => { const x = k.kf(punkte.map(([t, a]) => [t, a, 'lin'])), y = k.kf(punkte.map(([t, , b]) => [t, b, 'lin'])), q = tq(k, x, y + Math.sin(k.t * 38) * 6); // grosse Hand mit Kreide, Spitze auf der Tafel
     if (!ohne) k.draw(c => { c.translate(q.x, q.y); c.rotate(-.62); line(c, [[2, 4], [12, 62]], 17); line(c, [[2, 4], [12, 62]], 11, '#ffffff'); }, true); H.handruecken(k, { wer: 'du', wert: 66, seite: 'R', x: q.x + 104, y: q.y + 112, hoch: 250, rot: -44, beug: [.55, .5, .85, .95, 1], lang: 900 }); };
   const nah = (k, x, y, z) => { const q = tq(k, x, y); k.cam([q.x, q.y, z]); };
