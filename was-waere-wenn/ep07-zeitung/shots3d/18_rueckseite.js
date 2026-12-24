@@ -85,7 +85,7 @@ module.exports = (S, T) => {
   // ---------- Was Jule getan hat ----------
   // 18 Zwoelf Matten auf einem Fahrrad, sie kommt schraeg auf uns zu
   const fahren = (k, t, x0, y0, ab = 0, o = {}) => radlerin(k, [x0 - t * .55, y0 - t * .56, 0], -122, (ab + t) * 3.4, Math.sin((ab + t) * 2.6), o);
-  Z(7, 'ST.d_lang', k => { fahren(k, k.t, 1.7, 2.7); k.sfx('squeak', .3, .14); k.sfx('squeak', 1.35, .12); }, { tint: FRUEH, mood: 'traurig', weg: .1, cam: [[0, 1040, 520, 1.12], [2.2, 1180, 540, 1.12, 'lin']] });
+  Z(7, 'ST.d_lang', k => { fahren(k, k.t, 1.7, 2.7); k.sfx('squeak', .3, .14); k.sfx('squeak', 1.35, .12); }, { tint: FRUEH, mood: 'traurig', weg: 0, cam: [[0, 1040, 520, 1.12], [2.2, 1180, 540, 1.12, 'lin']] });
   // 19 Die letzte Matte gerade ruecken, glatt klopfen
   Z([7, 'Zwölf'], 'K7.busch', k => { const a = .85, b = 1.45, u = es((k.t - .15) / .55), auf = [.42, .5, 'open', 0, 'front', undefined, .72], ab = [.42, .74, 'open', 0, 'front', undefined, .72], R = [.2, .8, 'relax', 0, 'front', undefined, .4];
     k.prop('e7c_rueckseite_reihen', { welt: [-.25, .75, 0], u, schatten: 0 }); jule(k, 'matten', [1.72, .3, 0], 200, { legs: 'crouch', tiefe: -.5, emo: 'tired', lean: 8, look: [.2, .8], arms: [[0, { L: ab, R }], [a - .42, { L: auf, R }], [a, { L: ab, R }], [b - .3, { L: auf, R }], [b, { L: ab, R }]] }); k.sfx('thud', a, .15); k.sfx('thud', b, .12); }, { tint: FRUEH, weg: [0, .5, 'lin'], cam: [1090, 640, 1.2] });
@@ -108,7 +108,7 @@ module.exports = (S, T) => {
     H.A(k, 'opasteht', [-16.2, -1.95, 8.62], -46, { legs: 'sit', seat: H.sitzhoehe('opasteht', .2), emo: 'smile', look: [0, -.5], arms: H.BEIDE(.6, .4) }); jule(k, 'rathaus', [-16.2, -1.16, 8.62], -52, { legs: 'sit', seat: H.sitzhoehe('jule14z', .12), tiefe: -.6, emo: 'sleep', tilt: -20, noblink: true, arms: H.BEIDE(.6, .4) });
     decke(-2.02, '#c9553a'); decke(-1.08, '#3f6fae'); k.sfx('wind', .1, .3); }, { tint: NACHT, weg: [.3, .8, 'lin'], cam: [960, 640, 1.2] });
   // 25 Mitten in der Fahrt bleibt das Bild stehen: Rad, Matten, Jule und Kamera halten im selben Moment an
-  Z(9, 'ST.d_lang', k => { const st = .95; fahren(k, Math.min(k.t, st), .75, 2.7, 2.07); k.sfx('squeak', .2, .14); }, { off: -.55, tint: FRUEH, weg: .1, cam: [[0, 1080, 560, 1.17], [.95, 1140, 560, 1.17, 'lin']] });
+  Z(9, 'ST.d_lang', k => { const st = .95; fahren(k, Math.min(k.t, st), .75, 2.7, 2.07); k.sfx('squeak', .2, .14); }, { off: -.55, tint: FRUEH, weg: 0, cam: [[0, 1080, 560, 1.17], [.95, 1140, 560, 1.17, 'lin']] });
   // 26 DU hoert sich selbst zu
   nah(9, 16, k => ({ emo: [[0, 'neutral'], [.35, 'sad']], look: [[0, .2, .5], [.5, .1, .15]], noblink: true }), { off: 1.55, weg: .5, cam: [900, 500, 1.18] });
 
