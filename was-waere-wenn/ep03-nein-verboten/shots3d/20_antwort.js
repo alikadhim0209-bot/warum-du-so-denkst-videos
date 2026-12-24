@@ -1,6 +1,6 @@
 // Kapitel 20 - Der Kasten faellt, die Laeden gehen auf, und DU sagt endlich Nein.
 module.exports = (S, L) => {
-  const { O, Z, vor } = require('./_sa')(L), _g = require('./_e3e')(O, L), { kf } = L, F = 'obernicken_f', D = 'obernicken_d', f = n => ({ fahrt: 'obernicken_' + n });
+  const { O, Z, vor } = require('./_sa')(L), { kf } = L, F = 'obernicken_f', D = 'obernicken_d', f = n => ({ fahrt: 'obernicken_' + n });
   const lotte = (k, o = {}) => Z.lotte(k, { pendel: .02, lotte: { runter: 0, noblink: true, ...o } }), du = (k, o = {}) => Z.du(k, { noblink: true, ...o });
   const fall = (t, t0, z0) => z0 - Math.max(0, t - t0) ** 2 * 4.9;
   S(1, D, f('d_luft'), k => { const s = k.w('drückst'); k.mood('spannung'); k.weg([0, .6, 'lin']); const z = fall(k.t, s + .15, 5.3); if (z > 1) k.prop('ob_kasten', { welt: [.0, 7.35, z], s: 1.0, rot: k.t > s ? -(k.t - s) * 50 : 0, schatten: 0 }); lotte(k, { dreh: -40, look: [-.6, .4] }); du(k, { dreh: -60, legs: 'high', lean: k.t < s ? -6 : 8, emo: 'strain', x: O.LX - .95 }); k.sfx('creak', s - .3, .7); k.sfx('whoosh', s + .2, .4); });

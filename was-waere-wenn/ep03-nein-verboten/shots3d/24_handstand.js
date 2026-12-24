@@ -1,6 +1,6 @@
 // Kapitel 24 - Am Abend im Garten: das erste Nein zu Hause, die ganze Stadt und anderthalb Sekunden Handstand.
 module.exports = (S, L) => {
-  const GX = -2, O = require('./_e3e')(require('./_ob')(L), L), { P, shape, line, rr, ell, smooth, shade, INK, kf, rnd } = L, vor = O.vor, K = 'e3e_garten_a', AB2 = '#ffd2a0';
+  const GX = -2, O = require('./_ob')(L), { P, shape, line, rr, ell, smooth, shade, INK, kf, rnd } = L, vor = O.vor, K = 'e3e_garten_a', AB2 = '#ffd2a0';
   // Muetze liegt aufrecht im Gras (Ursprung = Boden), passend zur Muetze von Lotte
   P.reg('handstand_muetze', c => { shape(c, k => { k.moveTo(-150, -10); k.bezierCurveTo(-158, -92, -112, -138, 0, -140); k.bezierCurveTo(112, -138, 158, -92, 150, -10); k.quadraticCurveTo(0, 14, -150, -10); k.closePath(); }, '#ffd21f', { shW: 26 }); for (const x of [-74, 0, 74]) line(c, [[x * 1.1, -34], [x * .86, -92], [x * .45, -132]], 5, '#d9a800'); shape(c, smooth([[-160, -40], [0, -24], [160, -40], [158, -2], [0, 14], [-158, -2]]), '#ffe15a', { lw: 9, shW: 10 }); shape(c, ell(0, -150, 32), '#fffaf0', { lw: 8, shW: 10 }); });
   P.reg('handstand_zaun', c => { for (const y of [-330, -140]) shape(c, rr(-900, y, 1800, 44, 6), '#f0dfc0', { lw: 9, sh: false }); for (let i = -6; i <= 6; i++) shape(c, L.poly([[i * 140 - 48, 0], [i * 140 - 48, -390], [i * 140, -446], [i * 140 + 48, -390], [i * 140 + 48, 0]]), '#fff2dc', { lw: 10, shW: 16 }); });

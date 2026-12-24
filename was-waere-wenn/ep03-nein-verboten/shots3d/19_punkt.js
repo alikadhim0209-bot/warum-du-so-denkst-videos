@@ -1,6 +1,6 @@
 // Kapitel 19 - Das letzte Wort: nicht hinein, sondern hin.
 module.exports = (S, L) => {
-  const { O, Z, vor } = require('./_sa')(L), _g = require('./_e3e')(O, L), { P } = L, F = 'obernicken_f', f = n => ({ fahrt: 'obernicken_f_' + n });
+  const { O, Z, vor } = require('./_sa')(L), { P } = L, F = 'obernicken_f', f = n => ({ fahrt: 'obernicken_f_' + n });
   const lotte = (k, o = {}) => Z.lotte(k, { pendel: .02, lotte: { runter: 0, noblink: true, ...o } }), du = (k, o = {}) => Z.du(k, { noblink: true, ...o });
   const ZEIG = { L: [.95, .05, 'point', 0, 'front'], R: [.98, -.5, 'grip', 0, 'front'] };
   P.reg('punkt_tuer', (c, o, t) => { c.scale(.74, .94); P.draw(c, 'dra_tuer', { auf: 1 }, t); });      // offene Haustuer, schraeg von links gesehen

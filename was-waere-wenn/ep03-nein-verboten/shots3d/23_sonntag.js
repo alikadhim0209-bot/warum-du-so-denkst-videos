@@ -1,6 +1,6 @@
 // Kapitel 23 - Sonntag: siebenunddreissig Mal Nein, vier Verlobte, ein Koffer, ein Teich.
 module.exports = (S, L) => {
-  const O = require('./_e3e')(require('./_ob')(L), L), { P, shape, line, rr, ell, poly, col, INK, rnd } = L, C = 'obernicken_c', D = 'obernicken_d', vor = O.vor, cl = O.cl;
+  const O = require('./_ob')(L), { P, shape, line, rr, ell, poly, col, INK, rnd } = L, C = 'obernicken_c', D = 'obernicken_d', vor = O.vor, cl = O.cl;
   const F = n => ({ fahrt: 'obernicken_' + n });
   P.reg('sonntag_leiter', (c, o) => { for (const d of [-1, 1]) { line(c, [[d * 92, 700], [d * 80, -640]], 34); line(c, [[d * 92, 700], [d * 80, -640]], 20, '#c98a3a'); } for (let i = 0; i < 12; i++) { const y = 640 - i * 112; line(c, [[-88, y], [88, y]], 28); line(c, [[-88, y], [88, y]], 15, '#e0a55c'); } });
   P.reg('sonntag_schrauber', (c, o, t) => { shape(c, rr(-22, -6, 44, 90, 12), '#3b3f55', { lw: 7, shW: 8 }); shape(c, rr(-30, 74, 60, 34, 8), '#ffa02e', { lw: 7, sh: false }); shape(c, rr(-36, -62, 92, 62, 16), '#ffa02e', { shW: 12 }); line(c, [[56, -32], [104 + (o.an ? Math.sin(t * 80) * 2 : 0), -32]], 12, '#c3c9da'); });
