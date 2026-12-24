@@ -3,9 +3,6 @@ Zeiten kommen aus plan.json (Saetze) und szenen.json (Schnitte, Schritte, Gitter
 import json, sys, os, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, oaconvolve
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = {k: z for k, z in P['zeilen'].items() if z.get('w')}; S = json.load(open(B + '/szenen.json')); C = S['C']; N = int(P['dauer']*SR); F4 = np.float32; R = np.random.default_rng(5)
-_W = json.loads(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '/../web/zeit-nadel.js').read().split('WORT = ')[1].rstrip().rstrip(';'))   # feste Wortanfaenge wie im Bild
-for _k, _z in Z.items():
-    for _w, _a in zip(_z['w'], _W[_k]): _w['a'] = _a
 KD = os.environ.get('KLAENGE', '/home/user/claude-ai/klaenge').split(':'); ND = os.environ.get('NUTZER', KD[0] + '-nutzer')
 def filt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x, axis=0)

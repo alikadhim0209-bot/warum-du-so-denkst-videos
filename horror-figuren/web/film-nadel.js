@@ -1,13 +1,12 @@
 // "Sechs Minuten" – ein Stich im Gedraenge, sechs Minuten bis zum Rettungswagen, und der erste, der kommt, ist der falsche. Alle Zeiten kommen aus plan.json.
 import * as M from '/maschine.js'; import { altstadt, schirm } from '/ort-nadel.js'; import { handyBauen } from '/handy-nadel.js'; import { Spieler, woerter, SICHT, amGeraet, geraetAn, umStab, v, ns, cl, zug } from '/bewegung.js'; import { spritzeBauen, tiefSpritze } from '/spritze-nadel.js'; import { SPRITZE } from '/griff-spritze.js'; import { tritte } from '/gang.js'; import { EMO } from '/mimik.js';
-import { WORT } from '/zeit-nadel.js';
 EMO.empoert = { name: 'Empört', m: { b_runter: 1.1, b_innen: .9, auf: .7, ecke_runter: 1.2, spalt: .45, kiefer: .14, unterlippe: .3, n_blaeh: .8 }, p: [4, 0, 0], b: [0, 3] };
 EMO.stich = { name: 'Stich', m: { b_runter: 1.5, b_innen: 1.2, ecke_runter: 1.1, lid: .42, kneif: .55, kiefer: .17, spalt: .45, unterlippe: .35, n_kraus: .45 }, p: [2, 0, 5], b: [0, 0] };
 const GRIFFE = await import('/griffe-nadel.js').then((m) => m.GRIFFE, () => ({}));
 const { THREE } = M, W = 1080, H = 1920, { sin, cos, PI } = Math, weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, zw = (t, a, b) => weich((t - a) / (b - a)), V = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
 const plan = await (await fetch('/plan.json')).json(), Z = plan.zeilen; await document.fonts.load('800 60px Mont');
 const ma = new M.Maschine(document.getElementById('c'), { w: W, h: H, ss: 1, erhalten: true }), kam = new THREE.PerspectiveCamera(36, W / H, .05, 70), G = document.getElementById('o').getContext('2d');
-const D = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, w0 = (k, i, d = 0) => WORT[k][i] + d;
+const D = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, w0 = (k, i, d = 0) => Z[k].w[i].a + d;
 
 // ------------------------------------------------------------ Figuren
 const scheitelZu = (f) => { for (const o of f.netze) { if (!o.name.startsWith('haare')) continue; const g = o.geometry, P = g.attributes.position, I = g.index ? [...g.index.array] : [...Array(P.count).keys()], K = (i) => [P.getX(i), P.getY(i), P.getZ(i)].map((x) => Math.round(x * 2e4)).join(), E = new Map(); let mx = -9; for (let i = 0; i < P.count; i++) mx = Math.max(mx, P.getY(i)); for (let i = 0; i < I.length; i += 3) for (let q = 0; q < 3; q++) { const a = I[i + q], b = I[i + (q + 1) % 3], r = K(b) + '|' + K(a); if (E.has(r)) E.delete(r); else E.set(K(a) + '|' + K(b), [a, b]); }
