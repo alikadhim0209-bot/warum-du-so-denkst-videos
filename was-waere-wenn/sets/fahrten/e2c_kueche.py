@@ -152,7 +152,9 @@ if ANSICHT == 'a' and _NW:
             licht()
             fahrt('kueche', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 4 if _NF else 0, 'samples': 10 if _NF else 4, **k})
     _T1 = (((-1.5, -2.55, 1.62), (1.0, 1.0, 1.02), 28), ((-1.12, -2.25, 1.54), (1.06, 1.0, 1.02), 28))
-    N('e2c_na1', nacht, *_T1)                                                 # Totale: Fenster mit Mond, Tisch, Tuer
+    def _nacht1():                                                            # nur na1: Blende als dunkle Hauswand statt heller Himmelsflaeche in der rechten Scheibe
+        nacht(); _stoff([_blende], mat('#121f4c', 1, emit=.12))
+    N('e2c_na1', _nacht1, *_T1)                                                 # Totale: Fenster mit Mond, Tisch, Tuer
     N('e2c_na1m', morgen, *_T1)                                               # dieselbe Totale um sieben
     N('e2c_na2', nacht, ((2.8, -2.1, 1.22), (.62, .75, 1.04), 29), ((2.5, -2.05, 1.2), (.58, .75, 1.04), 29))    # vom Tisch zurueck: Held, drei Matratzen, Fenster
     _T3 = ((2.86, -.34, 1.3), (1.2, .62, 1.17), 28)

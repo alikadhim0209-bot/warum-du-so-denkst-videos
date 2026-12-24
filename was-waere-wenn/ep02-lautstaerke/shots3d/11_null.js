@@ -78,14 +78,14 @@ module.exports = (S, L) => {
   S([5, '=du'], KR + 'a', F(3), k => { k.weg(.95); fig(k, 'du13', -1.4, .75, 8, { legs: 'sitfloor', emo: [[0, 'sad'], [.42, 'tired']], talk: k.t < .4 ? 1 : 0, arms: 'lap', tilt: 9 }); });
   // ================= Schnittbild =================
   const rufer = (k, o = {}) => fig(k, 'du13', -.5, .45, 0, { talk: 1, emo: 'shocked', arms: faust(k, 21, .16), lean: 4, ...o });
-  const feger = (k, x, y, o = {}) => fig(k, 'hausmeister', x, y, -62, { emo: 'calm', tilt: Math.sin(k.t * 4) * 4, arms: { L: [.1, .1, 'fist', 0, 'front', 0, .5], R: [.12, .5, 'fist', 0, 'front', 0, .5] }, hold: { R: { p: 'e2_besen', s: .85, y: -40, rot: 10 + Math.sin(k.t * 4.2) * 12 } }, ...o });
+  const feger = (k, x, y, o = {}) => fig(k, 'hausmeister', x, y, -62, { sp: { kranzEng: 1 }, emo: 'calm', tilt: Math.sin(k.t * 4) * 4, arms: { L: [.1, .1, 'fist', 0, 'front', 0, .5], R: [.12, .5, 'fist', 0, 'front', 0, .5] }, hold: { R: { p: 'e2_besen', s: .85, y: -40, rot: 10 + Math.sin(k.t * 4.2) * 12 } }, ...o });
   S(6, KR + 'b', F(6), k => {
     k.mood('gemuetlich'); k.weg([[0, .0], [.35, 0], [1.75, 1, 'io']]); rufer(k); const a = feger(k, 1.05, .4); k.fx('notes', { x: a.head[0] + a.r * 1.4, y: a.head[1] - a.r, n: 3 }); for (const t of [.2, .95, 1.7]) k.sfx('swish', t, .5);
   });
   S([6, 'Einen'], KR + 'b', F(5), k => { // Totale: ein Meter, dann Feierabend, Licht aus
     k.weg(0); const g = k.w('Dann'), aus = k.d - .75, w = k.t > g; rufer(k, { talk: k.t < aus + .3 ? 1 : 0, emo: [[0, 'shocked'], [aus + .3, 'deadpan']], arms: k.t < aus + .3 ? faust(k, 21, .16) : 'down', lean: 0 });
     const x = k.kf([[0, 1.05], [g, 1.05], [aus + .3, 3.2, 'lin']]);
-    if (!w) feger(k, 1.05, .4); else fig(k, 'hausmeister', 0, 0, 0, { welt: [x, .4], blick: 0, legs: 'walk', freq: 1.9, emo: 'happy', arms: { L: [.2, .35, 'fist', 0, 'front', 0, .3], R: [.12, .92, 'relax'] }, hold: { L: { p: 'e2_besen', s: .8, rot: 24 } } });
+    if (!w) feger(k, 1.05, .4); else fig(k, 'hausmeister', 0, 0, 0, { sp: { kranzEng: 1 }, welt: [x, .4], blick: 0, legs: 'walk', freq: 1.9, emo: 'happy', arms: { L: [.2, .35, 'fist', 0, 'front', 0, .3], R: [.12, .92, 'relax'] }, hold: { L: { p: 'e2_besen', s: .8, rot: 24 } } });
     k.sfx('swish', .3, .5); k.sfx('click', aus, .8);
     if (k.t > aus) k.screen(c => { const p = k.p3(.03, -.95, 0).x; c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = .82; c.fillStyle = '#3c4f9c'; c.fillRect(p, -60, 2100, 1090); c.restore(); });
   });
