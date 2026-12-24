@@ -21,8 +21,8 @@ export function krause(b,m,{r=.150,farbe='#f4f1e8',n=26,hoch=.0}={}){const P=[],
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();const e=new T.Mesh(g,new T.MeshStandardMaterial({color:farbe,roughness:.85,side:T.DoubleSide}));e.castShadow=e.receiveShadow=true;e.position.set(0,-.006,.006);e.rotation.x=.20;m.k.hals.add(e);return e}
 const T_=(schnitt,farbe,x={})=>({schnitt,farbe,...x});
 const STIEFEL=(f='#3a2819')=>T_('gummistiefel',f,{gewebe:'leder',farbe_z:'#241710'}),HOSE=(f,x={})=>T_('stoffhose',f,{gewebe:'wolle',rein:'gummistiefel',...x});
-export const SCHMIED={gesicht:18,haar:'geheimrat',bart:'voll',teile:[HOSE('#4a3f35'),STIEFEL('#33241a'),T_('hemdarbeit','#d8cdb4',{rein:true})]};
-export const LEHRLING={gesicht:16,teile:[HOSE('#5d4a34'),STIEFEL('#4a3524'),T_('hemdstehkragen','#d9cfb8',{rein:true}),T_('weste','#6e4a2c',{gewebe:'wolle'})]};
+export const SCHMIED={gesicht:18,haar:'geheimrat',bart:'voll',teile:[T_('hemdarbeit','#d8cdb4',{rein:true}),HOSE('#4a3f35'),STIEFEL('#33241a')]};
+export const LEHRLING={gesicht:16,teile:[T_('hemdstehkragen','#d9cfb8',{rein:true}),HOSE('#5d4a34'),STIEFEL('#4a3524'),T_('weste','#6e4a2c',{gewebe:'wolle'})]};
 export const SCHUETZE={gesicht:30,hut:{form:'hut',farbe:'#2d2621',band:'#7a1f28',krempe:.085},teile:[HOSE('#4a2f22'),STIEFEL(),T_('hemdstehkragen','#8c2f2a',{rein:true}),T_('weste','#a98a55',{gewebe:'leder'}),T_('guertel','#3a2415')]};
 export const SOLDAT={gesicht:26,hut:{form:'hut',farbe:'#4b3a28',band:'#1f4a5a',krempe:.080},teile:[HOSE('#3f4438'),STIEFEL('#33241a'),T_('hemdstehkragen','#b9a884',{rein:true}),T_('weste','#8a5a34',{gewebe:'leder'}),T_('guertel','#3a2415')]};
 export const KAEUFER={gesicht:54,hut:{form:'hut',farbe:'#17171b',band:'#c8a24a',krempe:.070},teile:[HOSE('#1f1c26',{gewebe:'tuch'}),STIEFEL('#1d1715'),T_('hemdstehkragen','#4a1626',{gewebe:'seide',rein:true}),T_('weste','#4a1626',{gewebe:'tuch'}),T_('guertel','#2a1a12')]};
