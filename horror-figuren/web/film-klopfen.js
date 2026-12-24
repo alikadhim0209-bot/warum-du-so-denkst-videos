@@ -117,8 +117,8 @@ const faustHoch = (p, zerrt = 1) => (t, s, sp) => { const sg = sp.hand[s].sg, k 
 const HALT_T = [.60, 1.025, .515];
 const TH = D('E6') + 5.2, THEB = min(w0('E6', 'Jeden', -.1), TH), TG = D('E7', .25), TGLAS = w0('E11', 'Ein', -.35), TSTILL = D('E12', -.15);
 const GL1 = (t) => .045 + .018 * sin(t * 2.3) + .008 * ns(t * 7, 2);
-const SL = [[0, kriecht], [2.55, amGriff, .55], [TPACK + .75, faustHoch(HALT_T, 1.6), .5], [TLOS - .15, amLenk(28), .5], [THEB, faustHoch(HALT_T, .4), 1.6], [TGLAS, klopfhand(SCH_.L, -1, KNP, GL1, { pol: v(-.2, -1, -.5) }), .9], [TSTILL, 'knie', 1.2], [D('KLOPF2', -.62), klopfhand(SCH_.L, -1, KNP, (t) => knochel(t, RHY.map((r) => K2 + r), .05) * (t < K2 + 1 ? 1 : 0), { pol: v(-.2, -1, -.5) }), .8]];
-const SR = [[0, amLenk(28)], [TPACK - .30, packen, .34], [TLOS - .3, amLenk(28), .5], [TG, packen, .42], [TSTILL + .1, 'mund', .8]];
+const SL = [[0, kriecht], [2.55, amGriff, .55], [TPACK - .12, faustHoch(HALT_T, 1.6), .55], [TLOS - .15, amLenk(28), .5], [THEB, faustHoch(HALT_T, .4), 1.6], [TGLAS, klopfhand(SCH_.L, -1, KNP, GL1, { pol: v(-.2, -1, -.5) }), .9], [TSTILL, 'knie', 1.2], [D('KLOPF2', -.62), klopfhand(SCH_.L, -1, KNP, (t) => knochel(t, RHY.map((r) => K2 + r), .05) * (t < K2 + 1 ? 1 : 0), { pol: v(-.2, -1, -.5) }), .8]];
+const SR = [[0, amLenk(28)], [TPACK - .05, packen, .45], [TLOS - .3, amLenk(28), .5], [TG, packen, .42], [TSTILL + .1, 'mund', .8]];
 const zuF = (i, dy = 0) => () => SP[i].kopfW.clone().add(v(0, dy, 0)), vorn = v(.5, .75, 14), handL = () => PO(T, 'LeftHand'), sp_ = v(MX, MY, MZ), fensL = v(1.0, 1.18, .42), waldR = v(-4, 1.2, 8);
 const RT = {
   emo: [[0, 'angst', .8], [.6, 'erstaunt', .8], [w0('E0', 'Aber'), 'angst', 1], [TPACK, 'panik', .7, .15], [D('E2', -.2), 'angst', .5], [w0('E2', 'Dein'), 'traurig', .9], [w0('E2', 'Abgeschlossen'), 'nervoes', .8], [D('E3', .2), 'verwirrt', .8], [D('E4'), 'erstaunt', .9, .25], [D('E4', 2), 'angst', 1], [D('E5'), 'angst', 1], [K1 - .05, 'schreck', .9, .12], [D('E6', .3), 'erstaunt', .9], [w0('E6', 'geklopft'), 'traurig', 1], [D('M0'), 'schreck', .8, .2], [D('E7'), 'panik', .6], [D('E8'), 'angst', 1], [D('E9'), 'erstaunt', 1, .3], [w0('E9', 'Genau'), 'traurig', .9], [D('M1'), 'flehen', .8], [D('E10'), 'angst', .8], [w0('E10', 'ziehen'), 'verzweifelt', 1], [D('E11'), 'traurig', 1], [w0('E11', 'Ein'), 'flehen', .9], [w0('E11', 'Aber'), 'angst', 1], [D('E12'), 'angst', .9], [D('KLOPF2'), 'schreck', .9, .12], [D('E13'), 'panik', .7]],
@@ -236,7 +236,7 @@ A(D('E5', -.35), (t, u) => { cam([mix(.4, .2, u), 9.0, mix(-3.2, -2.7, u)], [.05
 // 16 Haende auf den Scheiben
 A(TAN_ - .02, (t, u) => { const e = auge(); ohneKopf(); cam([mix(.02, .08, u), 1.17, .32], [.74, 1.12, .33], 56, .8); return { pov: 1, gegen: 'L', ohneFahrer: 1 }; });
 // 17 Klopfen: von innen nah, dann von oben alle vier
-A(D('KLOPF1', -.22), (t, u) => { const k = K_(1); cam([k.x - .34, k.y + .03, k.z + .24], [k.x, k.y + .02, k.z], 40, .6 ); return { gegen: 'L' }; });
+A(D('KLOPF1', -.22), (t, u) => { const k = K_(1); cam([k.x - .34, k.y + .03, k.z + .24], [k.x, k.y + .02, k.z], 40, .6 ); return { gegen: 'L', ohneFahrer: 1 }; });
 A(K1b - .30, (t, u) => { cam([mix(.62, .52, u), 1.62, mix(5.0, 4.8, u)], [0, .92, .2], 42, .5); return { rundum: 1 }; }, 'aussen');
 // 18 Erinnerung
 A(D('E6', -.12), (t, u) => { nah(T.kopfW, [-.20, .02, .72], [-.15, .01, .62], u, [0, -.03, 0], 34, .6); return {}; });
