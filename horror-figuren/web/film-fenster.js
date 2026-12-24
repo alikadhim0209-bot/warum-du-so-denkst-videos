@@ -16,7 +16,7 @@ const ALLE = [ma, mm, ta, na, po, fr]; const handy = handyBauen(); handy.visible
 
 // ------------------------------------------------------------ Orte. Figuren stehen immer auf y = 0; der Hof wird fuer Bilder im 12. Stock um 33,6 m abgesenkt (hof12)
 const VAR = { hof12: ['hof', {}, Y12] }; const O = {}, fehlt = new Set();
-const ort = async (name, bau, o, ab = 0) => { if (O[name]) return O[name]; if (!ORTNAMEN.includes(bau)) { fehlt.add(bau); return null; } const w = await baueFenster(bau, o); const g = new THREE.Group(); g.add(...[...w.s.children]); w.s.add(g); g.position.y = -ab; w.s.updateMatrixWorld(true); w.ab = ab; return (O[name] = w); };
+const ort = async (name, bau, o, ab = 0) => { if (O[name]) return O[name]; if (!ORTNAMEN.includes(bau)) { fehlt.add(bau); return null; } const w = await baueFenster(bau, o); const g = new THREE.Group(); g.add(...[...w.s.children]); w.s.add(g); g.position.y = -ab; w.s.updateMatrixWorld(true); w.ab = w.ab0 = ab; w.gr = g; return (O[name] = w); };
 
 // ------------------------------------------------------------ Spielhilfen
 let welt = null, jetzt = 0; const da = { L: [] };
@@ -33,7 +33,7 @@ const vor = (h, g, von, bis, u, o = [0, -.05, 0], fov = 36, wack = 1) => { const
 const ichKam = (t, o) => { if (ich.obj.parent !== welt.s) welt.s.add(ich.obj); ich.obj.visible = true; ich.kopf(t, o); return KAM; };
 
 // ------------------------------------------------------------ Einstellungen: S(Start, Ort, stellen(t,u,q), kamera(t,u,q,X), {look, malen})
-const SCH = []; const S = (t0, wo, stell, bild, o = {}) => SCH.push([t0, { ort: wo, stell, bild, ...o }]);
+const SCH = [], TR = [], TIPP = []; const S = (t0, wo, stell, bild, o = {}) => SCH.push([t0, { ort: wo, stell, bild, ...o }]);
 const LOOK = { nacht: { kontrast: 1.04, vig: .72, linie: 2.7 }, warm: { kontrast: 1.04, vig: .6, linie: 2.7 }, dunkel: { kontrast: 1.08, vig: .85, linie: 2.7, tint: '#dfe9ff', saett: .92 }, grell: { kontrast: 1.04, vig: .5, linie: 2.7 } };
 const aufBild = (p, y = 0) => { const q = v(p); q.y += y; q.project(kamera); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H, q.z]; }; let kamera = kam;
 function text(z, x, y, gr, farbe, o = {}) { G.font = `800 ${gr}px Mont`; G.textAlign = o.al || 'center'; G.textBaseline = 'alphabetic'; G.lineJoin = 'round'; G.lineWidth = gr * .22; G.strokeStyle = 'rgba(6,5,8,.96)'; if (o.kontur !== false) G.strokeText(z, x, y); G.fillStyle = farbe; G.fillText(z, x, y); }
@@ -43,7 +43,7 @@ const ziffer = (n, x, y, q, gr = 210, farbe = '#ff2b2b') => { const k = 1 + .35 
 // Figur nur als dunkler Umriss (hinter dem Vorhang)
 const dunkel = (p, k) => { if (p.dk === k) return; p.dk = k; for (const o of p.f.netze) for (const m of [].concat(o.material)) if (m.color) { m.userData.c0 ||= m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(k); } };
 const aus = (w) => { da.L = []; ALLE.forEach((p) => { p.f.obj.visible = false; dunkel(p, 1); }); ich.obj.visible = false; handy.visible = false; w?.vorher?.(); };
-await (await import('/szenen-fenster.js')).bauen({ ort, dunkel, S, D, B, w0, weich, mix, zw, V, Y12, cam, vor, ichKam, spiel, inWelt, inDieHand, basis, ma, mm, ta, na, po, fr, ich, handy, aufBild, ziffer, text, O, G }); SCH.sort((a, b) => a[0] - b[0]);
+await (await import('/szenen-fenster.js')).bauen({ TR, TIPP, ort, dunkel, S, D, B, w0, weich, mix, zw, V, Y12, cam, vor, ichKam, spiel, inWelt, inDieHand, basis, ma, mm, ta, na, po, fr, ich, handy, aufBild, ziffer, text, O, G }); SCH.sort((a, b) => a[0] - b[0]);
 for (const [t0, e] of SCH) if (!e.schwarz && !O[e.ort]) console.log('ORT FEHLT', e.ort, t0);
 
 // ------------------------------------------------------------ Untertitel: 1 bis 3 Woerter, ein farbiges Schluesselwort
@@ -60,13 +60,13 @@ function uhr(t) { const z = [...UHR].reverse().find((q) => q[0] <= t), q = t - z
 
 // ------------------------------------------------------------ Bild
 const mitte = {}, wo = (t) => { let i = SCH.length - 1; while (i > 0 && SCH[i][0] > t + 1e-4) i--; return i; }, ENDE = plan.ende + .15; let letzter = '';
-const stelle = (e, t, a, b) => { welt = O[e.ort]; jetzt = t; aus(welt); const X = e.stell?.(t, cl((t - a) / (b - a)), t - a, welt) || {}; return X; };
+const stelle = (e, t, a, b) => { welt = O[e.ort]; jetzt = t; aus(welt); const hb = e.ab ?? welt.ab0; if (welt.ab !== hb) { welt.ab = hb; welt.gr.position.y = -hb; welt.gr.updateMatrixWorld(true); } const X = e.stell?.(t, cl((t - a) / (b - a)), t - a, welt) || {}; return X; };
 function malWelt(e, i, t, a, b, ziel) { const w = O[e.ort]; if (!w) { G.fillStyle = '#20242c'; G.fillRect(0, 0, W, H); text('ORT FEHLT: ' + e.ort, W / 2, 900, 60, '#fff'); return {}; }
   if (!mitte[i]) { const m = (a + b) / 2; stelle(e, m, a, b); mitte[i] = Object.fromEntries(ALLE.map((p) => [p.f.nm, [p.kopfW.clone(), p.f.obj.position.clone()]])); }
   const st = stelle(e, t, a, b), r = e.bild(t, cl((t - a) / (b - a)), t - a, Object.fromEntries(ALLE.map((p) => { const [h, o] = mitte[i][p.f.nm]; return [p.f.nm, h.clone().add(p.f.obj.position).sub(o)]; })), w, st) || {}; kamera = r.isCamera ? r : r.kam || kam; if (kamera === KAM) { KAM.far = 260; KAM.updateProjectionMatrix(); }
   const p = kamera.position; w.auge?.([p.x, p.y + w.ab, p.z]); w.zeit(t); const lk = e.look || 'nacht'; if (lk !== letzter) { ma_.look(LOOK[lk]); letzter = lk; } ma_.zeichne(w.s, kamera, t); return r; }
 const teilbild = {};
-window.spieler = { a: ma, m: mm, t: ta, n: na, p: po };
+window.spieler = { a: ich.sp, k: ich.sp, e: ma, m: mm, t: ta, n: na, p: po };
 window.probe = (nr) => { const t = nr / plan.fps, i = wo(t), e = SCH[i][1], b = SCH[i + 1]?.[0] ?? plan.dauer; if (e.schwarz || t >= ENDE || !O[e.ort]) return [i]; window.telAb = null; stelle(e, t, SCH[i][0], b); return [i, Object.entries(window.spieler).filter(([, q]) => q.f.obj.visible), handy.visible ? handy : null]; };
 window.bildAt = (nr) => { const t = nr / plan.fps, i = wo(t), [a, e] = SCH[i], b = SCH[i + 1]?.[0] ?? plan.dauer; G.globalAlpha = 1; G.fillStyle = '#000'; G.fillRect(0, 0, W, H);
   if (t < ENDE) { malWelt(e, i, t, a, b); if (!e.selbst) G.drawImage(ma_.r.domElement, 0, 0, W, H);
@@ -74,4 +74,4 @@ window.bildAt = (nr) => { const t = nr / plan.fps, i = wo(t), [a, e] = SCH[i], b
     e.malen?.(t, cl((t - a) / (b - a)), t - a, G); uhr(t); untertitel(t); if (t > ENDE - .3) { G.globalAlpha = cl((t - ENDE + .3) / .3); G.fillStyle = '#000'; G.fillRect(0, 0, W, H); G.globalAlpha = 1; } }
   else { const q = t - ENDE; G.globalAlpha = cl(q / .25); text('Hättest du dem', W / 2, 880, 96, '#f3ead8', { kontur: false }); text('Nachbarn', W / 2, 1000, 124, '#ff3b3b', { kontur: false }); text('geöffnet?', W / 2, 1115, 96, '#f3ead8', { kontur: false }); G.globalAlpha = 1; } };
 window.jpg = () => document.getElementById('o').toDataURL('image/jpeg', .96).slice(23);
-window.schnitte = SCH.map((q) => q[0]); window.szenen = SCH.map((q) => [q[0], q[1].ort]); window.tr = window.tr || {}; window.bereit = true;
+window.schnitte = SCH.map((q) => q[0]); window.szenen = SCH.map((q) => [q[0], q[1].ort]); window.szenen[0].push(TR, TIPP); window.tr = window.tr || {}; window.bereit = true;

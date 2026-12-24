@@ -1,8 +1,9 @@
 // Einstellungen zu "Er zaehlt die Fenster"
-import * as THREE from 'three'; import { v, ns, cl, zug } from '/bewegung.js'; import { tritte } from '/gang.js';
+import * as THREE from 'three'; import { v, ns, cl, zug } from '/bewegung.js'; import { KAM } from '/sicht-fenster.js';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, H_ = [[0, 'haengen']];
-export async function bauen(HILFE) { const { ort, dunkel, S, D, B, w0, weich, mix, zw, V, Y12, cam, vor, ichKam, spiel, inWelt, inDieHand, basis, ma, mm, ta, na, po, fr, ich, handy, aufBild, ziffer, text, O, G } = HILFE;
-  await Promise.all([ort('hof12', 'hof', {}, Y12), ort('hof4', 'hof', { lichtStock: 4 }, 4 * 2.8)]);
+// Schritte fuer den Ton: [Zeit, Boden, Seite, Naehe]
+export async function bauen(HILFE) { const { TR, TIPP, ort, dunkel, S, D, B, w0, weich, mix, zw, V, Y12, cam, vor, ichKam, spiel, inWelt, inDieHand, basis, ma, mm, ta, na, po, fr, ich, handy, aufBild, ziffer, text, O, G } = HILFE;
+  await Promise.all([ort('hof12', 'hof', {}, Y12), ort('wohn', 'wohnzimmer'), ort('hof4', 'hof', { lichtStock: 4 }, 4 * 2.8)]);
   // ============================================================ Der Mann im Fenster gegenueber (x -3.3..-1.5, z 31), Blick zu uns = 180 Grad
   const FX = -1.99, FM = -2.4, FZ = 31.15, tele = (von, bis, u, f0, f1) => cam(V([-3.6, 1.55, .6], [-3.5, 1.55, .8], u), V(von, bis, u), mix(f0, f1, u), .5), licht = (w, l, vh = 0) => w.lichtB.setze(l, vh);
   // Finger tippt gegen die Scheibe: Hand neben dem Kopf, Finger hoch; h(t) Hoehe, tip(t) 0..1 Anschlag
@@ -22,17 +23,18 @@ export async function bauen(HILFE) { const { ort, dunkel, S, D, B, w0, weich, mi
   // E4: sein Finger wandert am Haus hinauf
   const T1 = [0, .42, .84, 1.26].map((x) => w0('E4', 2, x + .1)), Z1 = zaehler(T1, 1.20, 1.38);
   const fing = (Q) => (t, u, q, w) => { licht(w, 1); mann(t, { blick: [[0, () => v(-4, mix(-28, 1.4, cl(Q.n(t) / 12)), 0)]], emo: [[0, 'lauern', .9]] }, [[0, tipp(Q.h, Q.tip)]], H_); };
-  const zahlAn = (Q, ab = 0, dx = -150) => (t) => { const n = Q.n(t); if (!n) return; const p = ta.k.LeftHandIndex3.getWorldPosition(v(0, 0, 0)), [x, y] = aufBild(p); ziffer(n + ab, x + dx, y - 40, Q.seit(t)); };
+  TIPP.push(...T1); const zahlAn = (Q, ab = 0, dx = -150) => (t) => { const n = Q.n(t); if (!n) return; const p = ta.k.LeftHandIndex3.getWorldPosition(v(0, 0, 0)), [x, y] = aufBild(p); ziffer(n + ab, x + dx, y - 40, Q.seit(t)); };
   S(D('E4', -.12), 'hof12', fing(Z1), (t, u) => tele([-2.38, 1.46, 30], [-2.38, 1.50, 30], weich(u), 5.0, 4.4), { malen: zahlAn(Z1) });
   // aus seiner Sicht: unser Haus, Stockwerk um Stockwerk markiert
   const T2 = [4, 5, 6, 7, 8, 9].map((x) => w0('E4', 7, (x - 4) * .42 - .1)), rahmen = (n, q) => { const y = n * 2.8 - Y12, P = [[-4.95, y + .72], [-3.05, y + .72], [-3.05, y + 2.38], [-4.95, y + 2.38]].map(([x, h]) => aufBild([x, h, 0])); G.lineWidth = 9 + 12 * Math.exp(-q * 8); G.strokeStyle = '#ff2b2b'; G.lineJoin = 'round'; G.beginPath(); P.forEach(([x, y]) => G.lineTo(x, y)); G.closePath(); G.stroke(); return P; };
   const haus = (T, ab) => (t) => { const n = T.filter((z) => z <= t).length; for (let i = 1; i < n + ab; i++) { G.globalAlpha = .35; rahmen(i, 9); } G.globalAlpha = 1; if (n + ab < 1) return; const q = t - (T[n - 1] ?? -9), P = rahmen(n + ab, q); ziffer(n + ab, P[1][0] + 130, (P[1][1] + P[2][1]) / 2, q, 170); };
   S(w0('E4', 7, -.35), 'hof12', (t, u, q, w) => licht(w, 1), (t, u) => cam([-2.6, 1.4, 28.6], V([-4.2, -17, 0], [-4.2, -13, 0], weich(u)), 58), { malen: haus(T2, 4) });
-  const T3 = [0, .55, 1.15].map((x) => D('ZAEHLT', x + .25)), Z3 = zaehler(T3, 1.44, 1.60); S(D('ZAEHLT', -.1), 'hof12', fing(Z3), (t, u) => tele([-2.36, 1.56, 30], [-2.42, 1.62, 30], weich(u), 4.4, 3.9), { malen: zahlAn(Z3, 9) });
+  const T3 = [0, .55, 1.15].map((x) => D('ZAEHLT', x + .25)); TIPP.push(...T2, ...T3, D('ZAEHLT', 1.95)); const Z3 = zaehler(T3, 1.44, 1.60); S(D('ZAEHLT', -.1), 'hof12', fing(Z3), (t, u) => tele([-2.36, 1.56, 30], [-2.42, 1.62, 30], weich(u), 4.4, 3.9), { malen: zahlAn(Z3, 9) });
   S(D('ZAEHLT', 1.95), 'hof12', (t, u, q, w) => licht(w, 1), (t, u) => cam([-2.9, .9, 14], V([-4, .6, 0], [-4, 1.4, 0], weich(u)), mix(36, 20, weich(u))), { malen: (t) => { const q = t - D('ZAEHLT', 1.95), P = rahmen(12, q); ziffer(12, 540, P[0][1] + 230, q, 230); } });
   // E5: drueben geht das Licht aus, dann der Weg ueber den Hof
   S(D('E5', -.1), 'hof12', (t, u, q, w) => { const a = w0('E5', 5, .05); licht(w, t < a ? 1 : 0); mann(t, { blick: [[0, zuUns]], emo: [[0, 'falsch', .8]] }); }, (t, u) => tele([-2.42, 1.4, 30], [-2.42, 1.45, 30], u, 7, 6));
   S(w0('E5', 6, -.15), 'hof12', (t, u, q, w) => { licht(w, 0); w.treppeB?.(mix(12, 7, u)); }, (t, u) => cam([-5.4, 1.9, .9], V([-6.8, -6, 26], [-10, -33, 7], weich(u)), 58));
+  wohnung();
   // ============================================================ Sims
   const A0 = (w) => w.fenster(1, 1), gehS = (p, t, von, nach, t0, t1, o = {}, L, R) => { const eck = von >= 4, P = (s) => eck ? [.15, .15 - (s - 4)] : [-4 + s, .15]; return spiel(p, t, { weg: { t0, t1, von: P(von), nach: P(nach), start: eck ? 90 : 0, richtung: eck ? 90 : 0, blick: eck ? 90 : 0, schritt: .30, breit: .05, art: 'schleichen' }, zittern: .7, ...o }, L, R); };
   const wand = (s, dx = .34, y = 1.02) => (t, sd, p) => { const sg = sd === 'Left' ? 1 : -1; return { p: p.rd(sg * dx, 0, -.10).add(p.f.obj.position).setY(y), F: p.rd(sg * .55, .55, 0), N: p.rd(0, 0, -1), pol: p.rd(sg, -.8, .3), fi: 'gespreizt' }; };
@@ -49,8 +51,52 @@ export async function bauen(HILFE) { const { ort, dunkel, S, D, B, w0, weich, mi
   S(w0('E9', 10, -.1), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); gehS(ta, t, .0, 1.1, w0('E9', 10) - 1.2, D('ECKE') + .4, { zittern: 0, emo: [[0, 'falsch', .9]], blick: [[0, v(4, 1.6, .5)]] }, [[0, wand()]], [[0, wand()]]); }, (t, u, q, X) => ichKam(t, { p: V([-1.35, 1.52, .30], [-1.0, 1.52, .30], u), z: [-3.8, 1.42, .12], fov: 46, atem: 1, zittern: 1 }));
   S(w0('E9', 17, -.15), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); gehS(ta, t, .0, 1.1, w0('E9', 10) - 1.2, D('ECKE') + .4, { zittern: 0, emo: [[0, 'falsch', 1]], blick: [[0, v(4, 1.6, .5)]] }, [[0, wand()]], [[0, wand()]]); }, (t, u, q, X) => vor(X.taeter, 38, [.02, -.06, 1.25], [.01, -.04, .95], u, [0, -.06, 0], 34));
   S(D('ECKE', -.1), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); gehS(mm, t, 5.0, 9.6, D('ECKE') - 1.5, D('ECKE') + 2.9, { emo: [[0, 'hoffnung']], blick: [[0, v(.6, 1.5, -8)]] }, [[0, wand()]], [[0, wand()]]); }, (t, u) => cam(V([2.6, 1.9, 1.3], [2.3, 1.75, .3], weich(u)), V([0, 1.0, -3.6], [0, 1.1, -5.6], weich(u)), 50, 1.6));
+  // ============================================================ Wohnzimmer
+  function wohnung() {
+    const an = (w, l = 1) => { w.kette(1); w.lampe(l); w.uhr?.(3, 0); w.lichtB.setze(1, 0); w.vorhang(0); w.fenster(0, 0); w.wehen(0); w.bruch(0); w.tuer(0); w.klinke(0); w.tasse(0); w.spalt(1, 0, 0); w.flurlicht(1); };
+    const K = (n, u, weg = .25, f2 = 1, wack = 1) => (t, X, w) => { const c = w.kameras[n], p = V(c.p, c.z, weg * weich(u) / Math.hypot(...c.p.map((q, i) => q - c.z[i]))); return cam(p, c.z, c.fov * mix(1, f2, u), wack); }, Kn = (n, weg, f2, wack) => (t, u, q, X, w) => K(n, u, weg, f2, wack)(t, X, w);
+    const steht = (t, o = {}, L, R) => spiel(ma, t, { ort: [.50, -1.05, -20], emo: [[0, 'ruhig'], [w0('E1', 11), 'nachdenklich', .6]], blick: [[0, v(1.4, 1.5, 6)]], ...o }, L || [[0, 'umarmen']], R || [[0, 'umarmen']]);
+    // E1
+    S(D('E1', -.15), 'wohn', (t, u, q, w) => { an(w); steht(t); }, Kn('totale', .9, .96));
+    S(w0('E1', 11, -.15), 'wohn', (t, u, q, w) => { an(w); steht(t, { blick: [[0, v(1.4, .4, 6)]] }); }, (t, u, q, X) => vor(X.mutter, -75, [.0, .05, 1.35], [.0, .04, 1.15], u, [0, -.06, 0], 38));
+    S(w0('E1', 13, -.15), 'wohn', (t, u, q, w) => an(w), Kn('tuer', .5, .95)); S(w0('E1', 17, -.12), 'wohn', (t, u, q, w) => an(w), Kn('kette', .12, .9));
+    S(w0('E1', 21, -.2), 'wohn', (t, u, q, w) => { an(w); steht(t, { ort: [.35, -1.5, 150], blick: [[0, v(-.3, 1.5, -3.6)]], emo: [[0, 'freude', .55]] }); }, (t, u, q, X) => vor(X.mutter, 158, [.06, .0, 1.25], [.04, .0, 1.08], u, [0, -.07, 0], 37));
+    // E2: Schnitt auf die Tasse, kurz bevor er allein ist; TASSE faellt
+    S(w0('E2', 12, .08), 'wohn', (t, u, q, w) => { an(w); w.lichtB.setze(1, 1); }, Kn('tassen', .10, .95));
+    const TF = D('TASSE', .15); S(D('TASSE', -.15), 'wohn', (t, u, q, w) => { an(w); w.tasse(cl((t - TF) / .42) + cl((t - TF - .42) / .5)); steht(t, { ort: [.78, -1.02, 215], blick: [[0, v(1, 1.5, 20)], [TF, w.punkte.tasse2 ? v(w.punkte.tasse2) : v(1, .7, -1.6), .25]] }); }, (t, u, q, X, w) => { const c = w.kameras.tassen; return cam(c.p, V(c.z, [.80, .35, -1.7], weich((t - TF - .1) / .35)), 44, 1.5); });
+    S(TF + .40, 'wohn', (t, u, q, w) => { an(w); w.tasse(1 + cl((t - TF - .40) / .55)); }, Kn('boden', .08, .97, 1.6));
+    // M0: Licht aus, Vorhang zu
+    const LA = w0('M0', 1, .12), VZ = w0('M0', 4, .1); S(D('M0', -.12), 'wohn', (t, u, q, w) => { an(w, t < LA ? 1 : 0); w.vorhang(zug((t - VZ) / .8, 0), .12); steht(t, { ort: [.30, -1.25, 165], blick: [[0, v(-.2, 1.5, -3)], [w0('M0', 3), v(.9, 1.5, 3), .3], [w0('M0', 4), v(-.2, 1.5, -3), .3]], emo: [[0, 'schreck', .9], [D('M0'), 'angst', 1]], zittern: .8 }, [[0, 'brust']], [[0, 'brust'], [D('M0'), 'ruhig', .4]]); }, (t, u, q, X) => vor(X.mutter, 168, [.05, .0, 1.15], [.03, .0, .98], u, [0, -.05, 0], 37, 1.8));
+    const nachts = (w) => { an(w, 0); w.vorhang(1, .12); };
+    // M1: durch den Spalt faellt das Licht von drueben auf ihr Gesicht
+    S(D('M1', -.15), 'wohn', (t, u, q, w) => { nachts(w); spiel(ma, t, { ort: [.62, -.98, -35], blick: [[0, v(1.2, 1.6, 8)], [w0('M1', 1, -.2), v(-.6, 1.5, -1.6), .4]], emo: [[0, 'angst', .9], [w0('M1', 5), 'schreck', .8]], zittern: .7 }, [[0, 'brust']], [[0, 'brust']]); }, (t, u, q, X) => vor(X.mutter, -62, [.0, .02, 1.05], [.0, .01, .86], u, [0, -.04, 0], 36));
+    // M2, NOTRUF: Handy in Deiner Hand
+    S(D('M2', -.15), 'wohn', (t, u, q, w) => { nachts(w); w.lichtB.setze(0, 0); spiel(ma, t, { ort: [.30, -1.45, 170], blick: [[0, v(0, 1.52, -2.8)]], emo: [[0, 'angst', .9], [D('M2'), 'entschlossen', .8], [w0('M2', 3), 'angst', .9]], zittern: .6 }, [[0, 'brust']], [[0, 'brust'], [w0('M2', 3, -.35), 'mund', .4]]); }, (t, u, q, X) => vor(X.mutter, 172, [-.04, .02, 1.12], [-.03, .02, 1.0], u, [0, -.05, 0], 37));
+    const T0_ = D('NOTRUF'), ruf = (t) => { ichKam(t, { p: [-.25, 1.5, -2.7], z: [-.18, 1.22, -1.9], fov: 52, atem: 1, zittern: .8 }); const L = ich.handyLage({ z: .30, y: -.035, x: .005 }); inWelt(handy); ich.haende(t, null, ich.amHandy(L)); const q = ich.geraetIn('Right'); handy.position.copy(q.p); handy.quaternion.copy(q.q); const d = t - T0_; if (d < .75) handy.zeige('waehlen', { n: d < .12 ? 0 : d < .3 ? 1 : d < .48 ? 2 : 3, taste: d < .12 ? '' : d < .24 ? '1' : d < .3 ? '' : d < .42 ? '1' : d < .48 ? '' : d < .6 ? '0' : 'ruf', uhr: '03:03' }); else handy.zeige('notruf', { sek: d < 1.9 ? null : d - 1.9, laut: .5 + .5 * ns(t * 9), text: d > 2.35 ? ['Streife unterwegs', '8 Min.'] : null, uhr: '03:03' }); };
+    S(T0_ - .1, 'wohn', (t, u, q, w) => { nachts(w); w.lichtB.setze(0, 0); ruf(t); }, () => KAM);
+    // E6: unten faellt die Haustuer zu
+    S(w0('E6', 5, -.2), 'hof12', (t, u, q, w) => { w.lichtB.setze(0, 0); const g = { t0: w0('E6', 5) - 2.4, t1: w0('E6', 6) + .5, von: [-13.6, 6.5], nach: [-13.6, .1], blick: 180 }; if (t < g.t1 - .1) spiel(ta, t, { weg: g }, H_, H_); }, (t, u) => cam(V([-10.9, 1.9, 9.0], [-11.4, 1.8, 7.8], u), [-13.4, 1.35, 0], 44), { ab: 0 });
+    // WARTEN: Mantel an, Tasche um, beide lauschen
+    S(D('WARTEN', -.12), 'wohn', (t, u, q, w) => { nachts(w); w.lichtB.setze(0, 0); spiel(mm, t, { ort: [-.55, -2.5, 205], blick: [[0, v(-1.5, 1.4, -4.8)], [D('WARTEN', 1.3), v(-.1, 1.5, -1), .4]], emo: [[0, 'angst', .8], [D('WARTEN', 1.3), 'angst', 1.1]], zittern: .7 }, [[0, 'brust']], [[0, 'brust'], [D('WARTEN', 1.2), 'mund', .5]]); }, (t, u, q, X) => vor(X.mutterm, 212, [.12, .04, 1.45], [.10, .03, 1.2], u, [0, -.10, 0], 39));
+    // KLOPF: zwei Schatten unter der Tuer
+    const dunkelT = (w, f = 1) => { nachts(w); w.lichtB.setze(0, 0); w.spalt(1, f, 0); };
+    S(D('KLOPF', -.1), 'wohn', (t, u, q, w) => dunkelT(w, zug((t - D('KLOPF', .02)) / .4, 0)), Kn('tuerspalt', .25, .92)); S(D('KLOPF', 1.35), 'wohn', (t, u, q, w) => dunkelT(w), Kn('tuer', .6, .92));
+    // T0: er steht im Hausflur vor der Tuer
+    const draussen = (t, o = {}) => spiel(ta, t, { ort: [-1.5, -5.62, 0], blick: [[0, v(-1.5, 1.62, -4.4)]], emo: [[0, 'falsch', .9], [w0('T0', 4), 'falsch', 1.2]], neig: [[0, 0], [w0('T0', 7), 9, .8]], starr: () => true, ...o }, H_, H_);
+    S(D('T0', -.1), 'wohn', (t, u, q, w) => { dunkelT(w); spiel(mm, t, { ort: [-.6, -3.2, 212], blick: [[0, v(-1.4, 1.5, -4.8)]], emo: [[0, 'angst', 1]], zittern: 1 }, [[0, 'brust']], [[0, 'mund']]); }, (t, u, q, X, w) => cam(V([.15, 1.72, -1.9], [.05, 1.68, -2.2], u), [-1.25, 1.2, -4.9], 46));
+    S(w0('T0', 2, -.12), 'wohn', (t, u, q, w) => { dunkelT(w); w.tuer(1); draussen(t); }, (t, u, q, X) => vor(X.taeter, 0, [.02, -.05, 1.18], [.01, -.03, .86], u, [0, -.05, 0], 37, .5));
+    S(D('E7', -.1), 'wohn', (t, u, q, w) => { dunkelT(w); spiel(mm, t, { ort: [-.6, -3.1, 212], blick: [[0, v(-1.4, 1.5, -4.8)]], emo: [[0, 'verwirrt', .8], [w0('E7', 8), 'angst', 1]], zittern: .8 }, [[0, 'brust']], [[0, 'brust']]); }, (t, u, q, X) => vor(X.mutterm, 214, [-.08, .0, 1.1], [-.06, .0, .95], u, [0, -.05, 0], 36));
+    S(w0('E7', 5, -.1), 'wohn', (t, u, q, w) => { dunkelT(w); w.tuer(1); draussen(t, { blick: [[0, v(-1.5, 1.62, -4.4)]], emo: [[0, 'falsch', 1.2], [w0('E7', 6, .3), 'raserei', .8, .35]], rumpf: [[0, [0, 0, 0, 0, 0, 0]], [w0('E7', 7), [-6, 0, 0, 0, 0, -.05], .5]] }); }, (t, u, q, X) => vor(X.taeter, 0, [.0, -.03, .98], [.0, -.02, .84], u, [0, -.04, 0], 36, .5));
+    const ST = [w0('E7', 9), D('SPLITTER', .05), D('SPLITTER', .75)], ruck = (t) => ST.reduce((s, z) => s + (t > z ? Math.exp(-(t - z) * 8) : 0), 0), auf = (t) => .066 * zw(t, ST[1], ST[1] + .06), split = (t, w) => { dunkelT(w); w.bruch(.45 * zw(t, ST[0], ST[0] + .08) + .55 * zw(t, ST[1], ST[1] + .08)); w.tuer(cl(auf(t) + .012 * ruck(t), 0, .07)); };
+    const beb = (t, c) => { const k = ruck(t); c.position.x += .020 * k * sin(t * 71); c.position.y += .020 * k * sin(t * 83 + 1); c.rotateZ(.02 * k * sin(t * 64)); return c; };
+    S(w0('E7', 8, .1), 'wohn', (t, u, q, w) => split(t, w), (t, u, q, X, w) => beb(t, Kn('kette', .06, .96)(t, u, q, X, w))); S(D('SPLITTER', .55), 'wohn', (t, u, q, w) => split(t, w), (t, u, q, X, w) => beb(t, Kn('tuer', .4, .8)(t, u, q, X, w)));
+    // M3
+    S(D('M3', -.12), 'wohn', (t, u, q, w) => { split(t, w); spiel(mm, t, { ort: [-.15, -2.2, 175], blick: [[0, v(-1.4, 1.4, -4.8)], [w0('M3', 4, -.1), v(-.1, 1.5, -3.6), .3], [w0('M3', 7, -.1), v(.5, 1.5, 2), .3]], emo: [[0, 'panik', .7], [w0('M3', 4), 'entschlossen', 1.1]], zittern: .8 }, [[0, 'brust']], [[0, 'brust'], [w0('M3', 7, -.25), ['zeigen', { x: .30, y: .12, z: -.05, F: [-.35, .12, 1] }], .45]]); }, (t, u, q, X) => vor(X.mutterm, 178, [.04, .02, 1.3], [.03, .02, 1.12], u, [0, -.07, 0], 39, 2));
+    // RAUS: Fenster auf, Schnee weht herein
+    S(D('RAUS', -.1), 'wohn', (t, u, q, w) => { an(w, 0); w.lichtB.setze(0, 0); w.vorhang(1 - zug((t - D('RAUS', .05)) / .5, 0), .12); const f = zug((t - D('RAUS', .55)) / .7, .02); w.fenster(f, f * .92); w.wehen(cl((t - D('RAUS', .8)) / .5)); w.wind = 1; }, (t, u, q, X, w) => cam(V([-.35, 1.5, -3.0], [-.05, 1.55, -1.5], weich(u)), V([.05, 1.42, 0], [.1, 1.2, 0], u), 54, 2));
+  }
   // ============================================================ Schluss: vierter Stock, gegenueber zaehlt jemand
-  const T4 = [.35, 1.15, 1.95, 2.75].map((x) => D('ZAHL', x)), Z4 = zaehler(T4, 1.22, 1.62);
+  const T4 = [.35, 1.15, 1.95, 2.75].map((x) => D('ZAHL', x)), Z4 = zaehler(T4, 1.22, 1.62); TIPP.push(...T4);
   S(w0('E20', 4, -.15), 'hof4', (t, u, q, w) => { w.lichtB.setze(1, 0); mann(t, { ort: [FX, FZ, 180], blick: [[0, zuUns]] }); }, (t, u) => cam([-3.6, 1.6, .6], V([-2.8, 3.0, 30], [-2.4, 1.9, 30], weich(u)), mix(42, 16, weich(u))));
   const ende = (t, u, q, w) => { w.lichtB.setze(1, 0); const auf = D('E21', .5); mann(t, { blick: [[0, zuUns]], emo: [[0, 'falsch', .9]] }, [[0, 'haengen'], [auf, tipp(Z4.h, Z4.tip), 1.1]], H_); };
   S(D('E21', -.1), 'hof4', ende, (t, u) => tele([-2.4, 1.42, 30], [-2.4, 1.48, 30], weich(u), 6.0, 5.0));
