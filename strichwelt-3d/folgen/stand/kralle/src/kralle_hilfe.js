@@ -86,7 +86,7 @@ export { THREE, V, Bau, tafel, flaeche, linie, kreis, text, mat, mesh, canvasTex
 export { Kamera, spur, stoss, zitter, KURVEN } from './folge.js';
 export { stadt, vorstadt, abschlepphof, hauslichter } from './orte_aussen.js';
 export { Fahrzeug, schleppe, Kralle, Scherben, Schlauch, Qualm, Rad } from './fahrzeuge.js';
-export { Figur, Ding, IchHaende, LOOKS, PASSANTEN, mische, posenspur, redet, plappert, variante, SCHRITT } from './figur.js';
+export { Figur, Ding, IchHaende, LOOKS, LICHT, PASSANTEN, mische, posenspur, redet, plappert, variante, SCHRITT } from './figur.js';
 export { imWagen, bewegung } from './helfer.js';
 export { effekt, requisite } from './effekte.js';
 import { Fahrzeug } from './fahrzeuge.js';
@@ -111,3 +111,22 @@ export const einstellung = (L, T) => { let r = L[0]; for (const e of L) if (T >=
 export const gang = (weg, rennt = false, g = 1) => weg / ((rennt ? 1.9 : 0.96) * g);
 // Weltpunkt im Fahrzeugsystem
 export const amWagen = (a, x, y, z) => { a.g.updateWorldMatrix(true, false); return new V(x, y, z).applyMatrix4(a.g.matrixWorld); };
+export { buero, wohnzimmer, cockpit, zeichne, teile } from './orte_innen.js';
+// Kamerastand [ort, ziel, fov] aus dem Koordinatensystem einer Gruppe (z. B. Cockpit) in die Welt
+export const ausGruppe = (g, K) => { g.updateWorldMatrix(true, false); const f = (p) => new V(...p).applyMatrix4(g.matrixWorld).toArray(); return [f(K[0]), f(K[1]), K[2]]; };
+// Gedeckter Tisch: runder Tisch mit Tuch, Pfannkuchenturm, Kanne; Ursprung Boden Mitte
+export function fruehstueck(W, { h = 0.74, r = 0.52 } = {}) {
+  const B = new Bau(W), g = new THREE.Group(); B.rohr('farbe', r, r, 0.03, [0, h, 0], { c: 0xffffff, n: 36 }); B.rohr('farbe', r * 1.0, r * 1.12, 0.3, [0, h - 0.16, 0], { c: 0xfdf6ee, n: 36 }); B.rohr('metall', 0.04, 0.04, h, [0, h / 2, 0], { c: 0x4a4d58 }); B.rohr('metall', 0.24, 0.3, 0.04, [0, 0.02, 0], { c: 0x4a4d58, n: 20 });
+  B.rohr('farbe', 0.17, 0.15, 0.02, [-0.12, h + 0.03, 0], { c: 0xe8f0fa, n: 28 }); for (let i = 0; i < 9; i++) B.rohr('farbe', 0.125, 0.125, 0.03, [-0.12 + 0.008 * Math.sin(i * 2.4), h + 0.058 + i * 0.031, 0.008 * Math.cos(i * 1.7)], { c: i % 2 ? 0xe0a050 : 0xf0bc6c, n: 24 }); B.rohr('farbe', 0.09, 0.1, 0.014, [-0.12, h + 0.337, 0], { c: 0x8a3c12, n: 24 }); B.kasten('farbe', [0.06, 0.035, 0.06], [-0.12, h + 0.36, 0], { c: 0xffe88a });
+  B.rohr('glanz', 0.05, 0.07, 0.2, [0.27, h + 0.11, 0.18], { c: 0xd8dde6, n: 20 }); B.rohr('glanz', 0.02, 0.05, 0.04, [0.27, h + 0.23, 0.18], { c: 0xd8dde6, n: 16 }); B.rohr('farbe', 0.035, 0.03, 0.12, [0.1, h + 0.075, -0.24], { c: 0xffa028, n: 18 }); B.rohr('farbe', 0.03, 0.025, 0.16, [-0.33, h + 0.09, 0.2], { c: 0x9ad0f0, n: 14 }); B.kugel?.('farbe', 0.05, [-0.33, h + 0.2, 0.2], { c: 0xff5a7a });
+  B.fertig({ ziel: g }); return g;
+}
+// Kreideumriss, den Dale in die Luft malt: Zeichnung fuer Ding; Z.u = Fortschritt 0..1
+export function luftbild(art = 'tv', { b = 120, h = 72 } = {}) {
+  const Z = { u: 0 }, was = (c, z) => {
+    const P = art === 'tv' ? [[-b / 2, h / 2], [-b / 2, -h / 2], [b / 2, -h / 2], [b / 2, h / 2], [-b / 2, h / 2]] : [[0, 0]], L = []; for (let i = 1; i < P.length; i++) for (let k = 0; k < 24; k++) L.push([P[i - 1][0] + ((P[i][0] - P[i - 1][0]) * k) / 24, P[i - 1][1] + ((P[i][1] - P[i - 1][1]) * k) / 24]); L.push(P[P.length - 1]);
+    const n = Math.max(2, Math.floor(Z.u * L.length)), S = L.slice(0, n); c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [w, f, dash] of [[7.5, '#1a1420', []], [4.4, '#ffffff', []]]) { c.setLineDash(dash.length ? dash : [11, 8]); c.lineWidth = w; c.strokeStyle = f; c.beginPath(); S.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.stroke(); }
+    c.setLineDash([]); if (Z.u > 0.98) { c.font = '900 34px "Libre Franklin"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.strokeStyle = '#1a1420'; c.strokeText('MY TV', 0, 0); c.fillStyle = '#ffffff'; c.fillText('MY TV', 0, 0); }
+  }; was.raum = Math.max(b, h) + 20; const d = new Ding({ was }, { licht: 'tag' }); d.Z = Z; return d;
+}

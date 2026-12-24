@@ -2,4 +2,6 @@
 import { folge } from './folge.js';
 import * as A from './blitzer_1.js';
 import * as B from './blitzer_2.js';
-export async function build(R, plan, q) { return folge(R, plan, [...A.szenen(plan), ...B.szenen(plan)]); }
+import * as C from './blitzer_3.js';
+import * as D from './blitzer_4.js';
+export async function build(R, plan, q) { return folge(R, plan, [...A.szenen(plan), ...B.szenen(plan), ...C.szenen(plan), ...D.szenen(plan)]); }

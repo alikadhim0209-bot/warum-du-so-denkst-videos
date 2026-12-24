@@ -84,7 +84,7 @@ const haustuer = (plan) => ({ id: 'haustuer', ab: plan.an('An') - 0.05, bau(R, p
     const a = t < t2, u0 = weich(S.ab, S.ab + 0.62, t);
     if (a) cam.stelle([[S.ab, [1.75, 1.75, 13.6], [1.75, 1.62, 18], 44], [S.ab + 0.9, [1.8, 1.7, 13.9], [1.78, 1.55, 18], 44], [t2, [1.3, 1.65, 14.5], [1.72, 1.55, 18], 42]], t, { schlag: 0.4 * H.stoss(t, S.ab + 0.62, 0.3) });
     else cam.stelle([[t2, [1.95, 1.72, 21.7], [1.5, 1.52, 15], 47], [tZ, [1.85, 1.7, 21.5], [1.5, 1.5, 15], 46], [tZ + 0.35, [1.62, 1.68, 21.05], [1.5, 1.55, 15], 46], [tW, [1.6, 1.68, 20.95], [1.5, 1.55, 15], 46], [tW + 0.12, [1.6, 1.68, 20.9], [1.5, 1.55, 15], 46], [S.bis - 0.12, [1.72, 1.6, 20.2], [2.25, 1.42, 15], 41]], t);
-    const tuer = weich(S.ab + 0.75, S.ab + 1.15, t); H1.tuer(tuer); P.licht && P.licht(0.4);
+    const tuer = weich(S.ab + 0.75, S.ab + 1.15, t); H1.tuer(tuer);
     dale.g.position.set(a ? 2.18 : 1.88, 0.34, a ? 17.55 : 17.0); const raus = weich(S.ab + 1.0, S.ab + 1.5, t); frau.g.position.set(a ? 1.5 - 0.35 * raus : 0.92, 0.34, a ? 19.5 - 0.75 * raus : 19.1);
     const wort = (w, n) => plan.an(w, n), kling = t < S.ab + 0.95 ? weich(S.ab + 0.55, S.ab + 0.68, t) * (1 - weich(S.ab + 0.85, S.ab + 0.95, t)) : 0;
     if (a) {

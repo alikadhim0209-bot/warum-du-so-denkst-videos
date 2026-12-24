@@ -64,3 +64,9 @@ export function schreibe(c, s, x, y, g, { f = '#181420', a = 'center', b = 900, 
 export const gang = (von, bis, v, t, t0, art = 'geht', gr = 1) => { const d = new V(...bis).sub(new V(...von)), l = d.length(), s = klemm((t - t0) * v, 0, l); return { p: new V(...von).addScaledVector(d.normalize(), s), weg: s, laeuft: s > 0 && s < l, phase: s / (SCHRITT[art] * gr) }; };
 export const misch2 = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u), misch3 = misch2;
 export { mat, newId, rng, canvasTex, mesh };
+// Strom weg in der ganzen Strasse (u = 1 an, 0 aus); NACH o.zeige aufrufen. Lampen mit userData.meins bleiben an
+export function strom(o, u) {
+  o.W.leucht.color.setScalar(0.05 + 0.95 * u); for (const k of ['lichtflecken', 'kegel', 'scheine']) if (o.punkte[k]?.isObject3D) o.punkte[k].visible = u > 0.5;
+  o.scene.traverse((l) => { if (!l.isPointLight && !l.isSpotLight) return; if (l.userData.meins) return; if (l.userData.pool) l.intensity *= u; else if (l.userData.k !== undefined) l.intensity = l.userData.k * u; });
+}
+export { redet, IchHaende } from './figur.js';

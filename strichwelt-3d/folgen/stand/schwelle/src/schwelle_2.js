@@ -5,11 +5,13 @@ import { effekt } from './effekte.js';
 import { requisite } from './requisiten.js';
 import * as H from './schwelle_hilfe.js';
 import { LOOKS, BRILLE, VERKAEUFER, Figur, V, THREE, an, weich, klemm, feder, limo, licht } from './schwelle_hilfe.js';
+import { IchHaende as Hand } from './figur.js';
 
 // ---------- 4: Parallelfahrt, drei Schlaege ----------
 const beute = (plan) => ({ id: 'beute', ab: plan.an('The week') - 0.04, rein: { art: 'blende', dauer: 0.24 }, bau(R, plan, S) {
-  const st = 'sonnenuntergang', o = vorstadt(R, { stimmung: st, kreuzung: false }), P = o.punkte, cam = new Kamera(46), li = licht(o, st), t1 = plan.an('trash') - 0.02, t2 = plan.an('gnomes') - 0.04, t3 = plan.an('fence') - 0.42, v = 15;
+  const st = 'sonnenuntergang', o = vorstadt(R, { stimmung: st, kreuzung: false, zaun: false }), P = o.punkte, cam = new Kamera(46), li = licht(o, st), t1 = plan.an('trash') - 0.02, t2 = plan.an('gnomes') - 0.04, t3 = plan.an('fence') - 0.42, v = 15;
   const L = limo(o, H.variante(VERKAEUFER, { gesicht: { mund: 'grinsen' } }), li, { kasten: true }), xW = (t) => -26 + v * (t - S.ab), zW = -2.3; L.a.licht && 0;
+  P.briefkaesten.forEach((k, i) => { if (i % 2) { k.zeige(false); k.pfosten.visible = false; } }); P.tonnen.forEach((k, i) => i % 2 && k.zeige(false)); P.zwerge?.forEach((k) => k.zeige(false));
   // Dachschild: klappt nach jedem Schlag hoch und wechselt
   const dach = new THREE.Group(), brett = [['TRASH', 'CANS'], ['GARDEN', 'GNOMES'], ['FENCE', '(PER MILE)']].map((z) => { const g = new THREE.Group(); for (const s of [0, Math.PI]) { const m = H.malflaeche(1.5, 0.78, (c, w, h) => { c.fillStyle = '#fff4d6'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d3202c'; c.lineWidth = h * 0.05; c.strokeRect(h * 0.05, h * 0.05, w - h * 0.1, h * 0.9); H.schreibe(c, z[0], w / 2, h * 0.32, h * 0.4, { f: '#d3202c', max: w * 0.84 }); H.schreibe(c, z[1], w / 2, h * 0.71, h * 0.36, { max: w * 0.84 }); }, { px: 420, leucht: 0.45 }); m.userData.male(1); m.position.set(0, 0.42, s ? -0.025 : 0.025); m.rotation.y = s; g.add(m); } g.add(H.mesh(new THREE.BoxGeometry(1.54, 0.82, 0.04), H.mat(0x8a4a24), { p: [0, 0.42, 0] })); dach.add(g); return g; }); L.a.k.add(dach); dach.position.set(-0.35, 1.44, 0);
   // Tonnen am Rand der -z-Seite, Zwerge auf dem Gehweg, Zaun
@@ -37,4 +39,65 @@ const beute = (plan) => ({ id: 'beute', ab: plan.an('The week') - 0.04, rein: { 
   } };
 } });
 
-export const teil2 = (plan) => [beute(plan)];
+
+// ---------- 5: Haustuer von innen, die ruhige Woche ----------
+const landkarte = () => { const m = H.malflaeche(1.5, 1.0, (c, w, h) => { const R = H.rng(5); c.fillStyle = '#f3ead0'; c.fillRect(0, 0, w, h); c.fillStyle = '#bfe0b0'; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(R() * w, R() * h, w * 0.14, h * 0.13, R(), 0, 7); c.fill(); } c.lineWidth = 7; for (let i = 0; i < 16; i++) { c.strokeStyle = ['#d8443a', '#3f7fd0', '#8a8494', '#e8a63a'][i % 4]; c.beginPath(); c.moveTo(R() * w, i % 2 ? 0 : h); c.bezierCurveTo(R() * w, R() * h, R() * w, R() * h, i % 3 ? w : R() * w, R() * h); c.stroke(); } c.strokeStyle = 'rgba(60,50,70,.35)'; c.lineWidth = 4; for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo((i * w) / 5, 0); c.lineTo((i * w) / 5, h); c.stroke(); } c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke(); c.strokeStyle = '#181420'; c.lineWidth = 9; c.strokeRect(0, 0, w, h); H.schreibe(c, 'MAP', w * 0.5, h * 0.27, h * 0.36); c.fillStyle = '#e02a2a'; c.beginPath(); c.arc(w * 0.72, h * 0.72, h * 0.09, 0, 7); c.fill(); H.schreibe(c, '?', w * 0.72, h * 0.725, h * 0.13, { f: '#fff' }); }, { px: 420, doppel: true, leucht: 0.55 }); m.userData.male(1); return m; };
+const ruhe = (plan) => ({ id: 'ruhe', ab: plan.an('Soon') - 0.05, bau(R, plan, S) {
+  const st = 'nacht', o = vorstadt(R, { stimmung: st, kreuzung: false, zaun: false }), P = o.punkte, H1 = P.haeuser[4], cam = new Kamera(56), li = licht(o, st, { ton: '#f2e2e6', rand: '#ffb860' }), tN = plan.an('and if') + 0.02, tG = plan.an('he gets') - 0.05, tA = plan.an('All night') - 0.02;
+  const dale = new Figur(VERKAEUFER, { licht: li }), ich = new Hand({ licht: li, dick: 0.075 }); o.scene.add(dale.g, ich.g);
+  const karte = H.malflaeche(0.74, 0.5, (c, w, h) => { c.fillStyle = '#fff6dc'; c.fillRect(0, 0, w, h); c.strokeStyle = '#1f6a3a'; c.lineWidth = h * 0.035; c.strokeRect(h * 0.06, h * 0.06, w - h * 0.12, h * 0.88); H.schreibe(c, 'QUIET WEEK', w / 2, h * 0.27, h * 0.23, { max: w * 0.8 }); H.schreibe(c, '$50', w / 2, h * 0.66, h * 0.5, { f: '#1f8a45' }); }, { leucht: 0.6 }); karte.userData.male(1); o.scene.add(karte);
+  const L = limo(o, VERKAEUFER, li, { kasten: true }), plan3 = landkarte(); L.a.k.add(plan3); plan3.position.set(0.62, 1.02, -0.78); plan3.rotation.y = Math.PI / 2 + 0.95; plan3.scale.setScalar(0.78);
+  const mond = new THREE.Mesh(new THREE.CircleGeometry(5.5, 48), new THREE.MeshBasicMaterial({ color: 0xfff3cf, fog: false })); mond.userData.oid = H.newId(); o.scene.add(mond);
+  const schein = new H.Zeichnung({ was: 'geldschein' }, { licht: li }); o.scene.add(schein.g); const fort = plan.ende('night') + 0.02;
+  // Vorbeifahrten: [Beginn, Richtung]; z = Bahn ueber Gehweg und Rasen
+  const F = [[tG, -1], [tG + 0.68, 1], [tA + 0.02, -1]], V0 = 17, staub = F.map(([a, r]) => { const e = effekt.reifenqualm({ quelle: (t) => [1.55 - r * 6 + r * V0 * (t - a) - r * 1.6, 0.15, 10.6], t0: a + 0.05, t1: a + 0.62, licht: 0.5 }); o.scene.add(e.g); return e; });
+  const lampe = o.licht([1.55, 2.6, 17.2], { k: 9, weite: 8, farbe: 0xffc27a });
+  return { scene: o.scene, look: o.look, cam, zeige(t) {
+    const auf = weich(S.ab, S.ab + 0.32, t), hoch = weich(fort, S.bis, t);
+    let i = 0; F.forEach(([a], j) => { if (t >= a) i = j; }); const [a, r] = F[i], x = 1.55 - r * 6 + r * V0 * (t - a), wumm = Math.exp(-(((t - a - 0.35) * 5) ** 2));
+    cam.stelle([[S.ab, [1.55, 1.75, 21.3], [1.55, 1.66, 12], 50], [S.ab + 0.5, [1.55, 1.62, 20.6], [1.55, 0.95, 12], 48], [tN + 0.45, [1.55, 1.6, 20.25], [1.55, 0.95, 12], 48], [tG + 0.16, [1.55, 1.6, 17.9], [1.55, 1.05, 9], 54], [fort, [1.55, 1.6, 17.6], [1.55, 1.1, 9], 54], [S.bis, [1.7, 1.75, 17.3], [2.4, 7.6, 9], 52, 'rein']], t, { wackeln: 0.005, schlag: 0.7 * wumm * (t > tG ? 1 : 0) });
+    H1.tuer(auf);
+    const wink = [0, 0.33, 0.66, 1][Math.min(3, (t > tG ? 1 : 0) + (t > F[1][0] ? 1 : 0) + (t > tA ? 1 : 0))]; mond.position.set(-20 + 34 * (wink + 0.03 * (t - tG)), 40 + 9 * Math.sin(Math.PI * (0.15 + 0.7 * wink)), -110); mond.lookAt(cam.position);
+    // Dale mit Karte
+    const zeig = feder(an(S.ab + 0.2, S.ab + 0.6, t)), zuck = weich(tN + 0.42, tN + 0.54, t), geh = Math.max(0, t - (tN + 0.68)), gx = 1.6 + 22 * geh * geh; dale.g.position.set(gx, 0.34, 17.4);
+    dale.zeige({ haltung: geh > 0 ? 'geht' : zuck > 0.3 ? 'schultert' : 'haelt', richtung: geh > 0.05 ? 0.9 : 0, laufphase: (gx - 1.6) / 0.96, sichtbar: gx < 7, neigung: geh > 0 ? 0 : 0.1 * (1 - zuck) + 0.02 * Math.sin(t * 5), gesicht: zuck > 0.3 ? { augen: 'halb', brauen: 'hoch', mund: 'schief' } : { augen: 'halb', brauen: 'frech', mund: 'grinsen' }, hand: geh > 0 || zuck > 0.3 ? undefined : { r: [0.3, 0.98 + 0.1 * zeig], l: [-0.32, 0.96 + 0.1 * zeig] }, sprechen: t < tN + 0.3 ? Math.max(0, Math.sin(t * 21)) * 0.5 : 0 }, cam, t);
+    karte.visible = gx < 7; const kp = dale.punkt(0, 1.0); karte.position.set(kp.x, 0.34 + 0.86 + 0.06 * zeig - 0.1 * zuck, 17.72); karte.rotation.set(0, 0, 0.05 * Math.sin(t * 4) - 0.08); if (geh > 0) karte.position.x = gx + 0.05; karte.scale.setScalar(0.3 + 0.7 * zeig); 
+    // Vorbeifahrt
+    L.g.visible = t > tG; L.g.position.set(x, 0.05, 10.6); plan3.rotation.y = Math.PI / 2 + 0.95 + (r > 0 ? Math.PI : 0); L.g.rotation.y = r > 0 ? 0.04 : Math.PI - 0.04; L.a.zeige({ strecke: x, nick: 0.03, roll: 0.05 * Math.sin(t * 9), licht: 1, brems: 0 }, t); L.f.zeige({ gesicht: { augen: 'gross', brauen: 'hoch', mund: 'o' }, arme: { l: 'schultert', r: 'schultert' }, schaut: cam }, cam, t); staub.forEach((e) => e.zeige(t, cam)); plan3.rotation.z = 0.06 * Math.sin(t * 31);
+    // unsere Hand: erst Zeigefinger, dann der Fuenfziger
+    const f1 = weich(tN - 0.1, tN + 0.06, t) * (1 - weich(tN + 0.5, tN + 0.68, t)), f2 = weich(tA - 0.05, tA + 0.16, t), zit = 0.018 * Math.sin(t * 61) + 0.012 * Math.sin(t * 47);
+    ich.zeige(f1 > 0.01 ? { r: { ziel: [0.5 + 0.13 * Math.sin((t - tN) * 21), -1.15 + 1.0 * f1], form: 'finger', zeig: 1.57 + 0.35 * Math.sin((t - tN) * 21), von: [0.9, -1.5] } } : f2 > 0.01 ? { r: { ziel: [0.18 + zit, -1.2 + 0.98 * f2 - 0.9 * weich(fort + 0.1, S.bis, t) + zit], ...(t < fort ? { haelt: { was: 'geldschein', text: '50', gross: 1.5 } } : { form: 'offen' }), von: [0.8, -1.6] } } : {}, cam, t);
+    const s = Math.max(0, t - fort), q = H.vorKamera(cam, 0.16 - 0.5 * s + 0.12 * Math.sin(s * 14), -0.12 + 1.0 * s, 1.1 + 2.5 * s); schein.g.position.copy(q); schein.zeige({ sichtbar: t >= fort, dreh: 0.4 * Math.sin(s * 17) + s * 2, gross: 0.9 }, cam, t);
+    o.fokus = new V(1.5, 0, 12); o.zeige(t, cam);
+  } };
+} });
+
+// ---------- 6: Garage, Orgelpfeifen, Preistafel ----------
+const garage = (plan) => ({ id: 'garage', ab: plan.an('Business') - 0.05, bau(R, plan, S) {
+  const st = 'nacht', o = vorstadt(R, { stimmung: st, kreuzung: false, zaun: false }), P = o.punkte, H1 = P.haeuser[4], cam = new Kamera(48), li = licht(o, st, { ton: '#f4e4e2', rand: '#ffb860' }), tM = plan.an('muffler'), tO = plan.an('off') - 0.03, G = [plan.an('charges'), plan.an('more'), plan.an('quiet', 3)].map((x) => x - 0.03);
+  const L = limo(o, null, li, { orgel: true }), XG = -3.4; L.g.position.set(XG + 0.35, 0.05, 12.4); L.g.rotation.y = -Math.PI / 2;
+  const berg = effekt.geldberg({ ort: [XG - 1.2, 0.05, 16.2], rx: 1.9, rz: 1.5, h: 1.9, dichte: 0.8 }), regen = effekt.scheine({ ort: [XG - 1.0, 1.8, 14.6], breite: 4, hoehe: 4, tiefe: 3, n: 70, fall: 0.8, groesse: 0.2 }); o.scene.add(berg.g, regen.g); for (const l of [o.strahler([XG, 3.6, 13.4], [XG - 0.4, 0.2, 14.6], { k: 42, winkel: 1.0 }), o.licht([XG - 1.2, 2.2, 10.0], { k: 7, weite: 8 })]) if (l) l.userData.meins = true;
+  const dale = new Figur(BRILLE, { licht: li }), topf = new THREE.Group(), alu = H.mat(0xb9c0cc, { roughness: 0.35, metalness: 0.6, envMapIntensity: 1.4 }); topf.add(H.mesh(new THREE.CapsuleGeometry(0.13, 0.42, 6, 20).rotateZ(Math.PI / 2), alu), H.mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.5, 12).rotateZ(Math.PI / 2), alu, { p: [0.48, 0.03, 0] }), H.mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.24, 12).rotateZ(Math.PI / 2), alu, { p: [-0.42, -0.03, 0] })); o.scene.add(dale.g, topf);
+  const tafelM = H.malflaeche(1.15, 1.35, (c, w, h, k) => { c.fillStyle = '#21301f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c98a4c'; c.lineWidth = h * 0.05; c.strokeRect(0, 0, w, h); H.schreibe(c, 'QUIET', w / 2, h * 0.2, h * 0.2, { f: '#fff3d0', max: w * 0.8 }); c.fillStyle = '#fff3d0'; c.fillRect(w * 0.09, h * 0.36, w * 0.82, h * 0.5); H.schreibe(c, k, w / 2, h * 0.62, h * 0.4, { f: '#d3202c', max: w * 0.74 }); c.fillStyle = 'rgba(20,20,30,.4)'; c.fillRect(w * 0.09, h * 0.605, w * 0.82, h * 0.012); }, { leucht: 0.12 }), staender = new THREE.Group(), holz = H.mat(0x8a4a24); tafelM.position.set(0, 2.62, -0.03); tafelM.rotation.y = Math.PI; staender.add(tafelM, H.mesh(new THREE.BoxGeometry(1.2, 1.4, 0.05), holz, { p: [0, 2.62, 0] }), H.mesh(new THREE.BoxGeometry(0.09, 2.0, 0.07), holz, { p: [-0.42, 1.0, 0.02] }), H.mesh(new THREE.BoxGeometry(0.09, 2.0, 0.07), holz, { p: [0.42, 1.0, 0.02] })); tafelM.material.color.setScalar(0.5); staender.position.set(XG - 1.12, 0.05, 11.0); staender.rotation.y = -0.1; o.scene.add(staender);
+  const flammen = []; L.g.updateMatrixWorld(true); L.orgel.stelle(1); G.forEach((g, j) => L.orgel.P.forEach((k, i) => { const m = L.orgel.muendung(i), e = effekt.flamme({ ort: [m.x, m.y, m.z], richtung: [0, 0.8, -0.6], t0: g + 0.03 * Math.abs(i - 2), t1: g + 0.2 + 0.05 * j, laenge: 0.7 + 0.35 * j, dicke: 0.12 + 0.02 * j, blau: false }); flammen.push(e); o.scene.add(e.g); }));
+  const qualm = effekt.rauch({ ort: [XG + 0.35, 1.2, 9.4], t0: G[0], t1: G[2] + 0.4, groesse: 0.8, licht: 0.5 }); o.scene.add(qualm.g);
+  const hand = new Hand({ licht: li, dick: 0.075 }); o.scene.add(hand.g); // Nachbarhand mit Geld
+  const sch = new H.Zeichnung({ was: 'geldschein' }, { licht: li }); o.scene.add(sch.g);
+  return { scene: o.scene, look: o.look, cam, zeige(t) {
+    const wumm = G.reduce((s, g, j) => s + (t > g ? Math.exp(-(t - g) * 7) * (0.6 + 0.4 * j) : 0), 0), spaet = t > G[2] + 0.1;
+    cam.stelle([[S.ab, [XG - 0.6, 1.75, 6.6], [XG - 0.6, 5.6, 14], 52], [S.ab + 0.62, [XG - 0.5, 1.55, 7.0], [XG - 0.45, 1.6, 13], 48], [tM - 0.2, [XG - 0.45, 1.35, 7.5], [XG - 0.4, 1.25, 12], 46], [tO + 0.05, [XG - 0.4, 1.3, 6.9], [XG - 0.35, 1.35, 12], 46], [G[0], [XG - 0.4, 1.35, 5.3], [XG - 0.4, 1.55, 12], 46], [G[1] + 0.1, [XG - 0.42, 1.4, 5.0], [XG - 0.42, 1.65, 12], 46], [S.bis, [XG - 0.45, 1.5, 4.7], [XG - 0.45, 1.75, 12], 47]], t, { schlag: 0.9 * wumm, wackeln: 0.004 });
+    H1.tor(1); H1.tuer(0);
+    L.a.zeige({ licht: 0.5, brems: wumm > 0.2 ? 1 : 0, nick: -0.03 * wumm, federn: 0.04 * wumm * Math.sin(t * 60) }, t); L.orgel.stelle(an(tO + 0.02, tO + 0.45, t) * (t > tO ? 1 : 0), wumm);
+    // Dale: tanzt vor dem Geld, bueckt sich, reisst den Topf heraus, wirft ihn ueber die Schulter
+    const bueck = weich(tM - 0.5, tM - 0.2, t) * (1 - weich(tM + 0.12, tM + 0.3, t)), wirf = Math.max(0, t - tO), freu = t > tO + 0.25; dale.g.position.set(XG - 0.72, 0.05, 9.35);
+    dale.zeige({ haltung: bueck > 0.45 ? 'buecktsich' : freu ? (wumm > 0.25 ? 'jubelt' : 'verschraenkt') : t < tM - 0.5 ? 'inhueften' : 'steht', richtung: bueck > 0.45 ? -0.6 : -0.15, gesicht: { augen: 'halb', brauen: 'frech', mund: bueck > 0.4 ? 'zaehne' : 'grinsen' }, hand: bueck > 0.45 ? { l: topf.position.clone() } : t > tM + 0.1 && wirf < 0.12 ? { l: [-0.35, 1.0 + 6 * wirf] } : undefined, wind: 0.8 * wumm, stoss: 0.5 * wumm, versatz: [0, freu ? 0.05 * wumm : 0] }, cam, t);
+    const zieh = weich(tM - 0.12, tM + 0.16, t), T0 = [XG + 0.1, 0.34, 9.95], T1 = [XG - 0.42, 1.02, 9.1]; topf.position.set(...H.misch3(T0, T1, zieh)); topf.rotation.set(0, 0.2, 0.1 + 0.5 * zieh); if (wirf > 0) { topf.position.set(T1[0] - 1.4 * wirf, T1[1] + 4.6 * wirf - 5.2 * wirf * wirf, T1[2] - 3.4 * wirf); topf.rotation.set(wirf * 6, wirf * 9, wirf * 11); } topf.visible = topf.position.y > -0.3;
+    tafelM.userData.male(t < G[0] ? '$50' : t < G[1] ? '$200' : t < G[2] ? '$400' : '$900'); const kl = G.reduce((s, g) => s + H.stoss(t, g, 0.35, 5), 0); staender.scale.set(1 + 0.08 * kl, 1 + 0.12 * kl, 1); 
+    flammen.forEach((e) => e.zeige(t, cam)); qualm.zeige(t, cam); berg.zeige(t, cam); regen.zeige(t, cam);
+    const hs = weich(G[2] + 0.16, G[2] + 0.36, t); hand.zeige(hs > 0.01 ? { l: { ziel: [-1.5 + 0.92 * hs + 0.012 * Math.sin(t * 60), -0.16 + 0.1 * hs], haelt: { was: 'geldbuendel', gross: 0.8 }, von: [-1.6, -0.75] } } : {}, cam, t);
+    const sf = klemm((t - S.ab) / 0.95); sch.g.position.set(XG - 0.9 + 0.35 * Math.sin(sf * 9), 4.9 - 3.3 * sf, 9.8 + 3 * sf); sch.zeige({ sichtbar: sf < 1, dreh: 0.5 * Math.sin(sf * 14), gross: 1.4 }, cam, t);
+    o.fokus = new V(XG, 0, 11); o.zeige(t, cam); H.strom(o, spaet ? 0 : t > G[2] ? (Math.sin(t * 90) > 0 ? 1 : 0.2) : 1);
+  } };
+} });
+
+export const teil2 = (plan) => [beute(plan), ruhe(plan), garage(plan)];
