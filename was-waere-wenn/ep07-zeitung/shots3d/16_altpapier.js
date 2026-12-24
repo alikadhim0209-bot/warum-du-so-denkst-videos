@@ -10,7 +10,7 @@ module.exports = (S, T) => {
   const blei = (k, o = {}) => { const { welt = [-.5, 1.25, .3], blick = -78, ...r } = o; return A(k, 'blei', welt, blick, r); };
   const buendel = (k, welt, o = {}) => k.prop('e7_stapel', { welt, art: 'schnur', n: 40, s: 1.25, ...o });
   // Vor dem Haus: dieselben Plaetze wie in 14_fleck.js. Tasche, Rad und Fleck liegen noch da
-  const draussen = (k, o = {}) => { k.prop('e7_klappe', { welt: [.55, 4.58, 1.21], schatten: 0 }); H.fleck(k, [.15, 3.88, .14], { richtung: 168, a: .7 }); k.prop('e7_rad', { welt: [-1.45, 4.55, .14], blick: 0, staender: 1, schloesser: 2 }); k.prop('e7_tasche', { welt: [.1, 4.35, .14], art: 'liegt', offen: 1 }); };
+  const draussen = (k, o = {}) => { k.prop('e7_klappe', { welt: [.55, 4.58, 1.21], schatten: 0 }); H.fleck(k, [.15, 3.88, .14], { richtung: 168, a: .45 }); k.prop('e7_rad', { welt: [-1.45, 4.55, .14], blick: 0, staender: 1, schloesser: 2 }); k.prop('e7_tasche', { welt: [.1, 4.35, .14], art: 'liegt', offen: 1 }); };
   const oben = (k, o = {}) => H.fenster(k, 'du14p', [-1.1, 7.95, 3.86], -90, { noblink: true, behind: (c, i) => { c.beginPath(); c.rect(-900, i.hip[1] - 1500, 1800, 1500); c.clip(); }, ...o });   // unterhalb der Huefte abgeschnitten, sonst schauen die Fuesse unter dem Blumenkasten heraus
   const amFenster = (k, o = {}) => H.du(k, [1.02, 1.22, 0], 58, { n: 'du14p', arms: SIMS, ...o });
   const SIMS = { L: [.02, .5, 'relax', 0, 'front', undefined, .7], R: [.02, .5, 'relax', 0, 'front', undefined, .7] };
