@@ -1,7 +1,8 @@
-"""Ton fuer "Der Schluesseldienst": Stimmen + vollstaendig selbst erzeugte Geraeusche und Musik.  python3 ton-schluesseldienst.py <build> -> roh.wav"""
+"""Ton fuer "Der Schluesseldienst": Stimmen + echte Geraeusche aus der Klangsammlung (klaenge/KATALOG.json, als WAV geladen mit klaenge/holen.py).
+python3 ton-schluesseldienst.py <build> <klangordner> -> roh.wav"""
 import json, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(29)
+B = sys.argv[1]; KO = sys.argv[2]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(29)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i]['a']; schwarz = next(t for t, o in SZ if o == 'schwarz')
 def filt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x)
@@ -18,16 +19,23 @@ def leg(t, x, g=1, pan=0, ziel=None):
     ziel[i:i+len(x)] += x*g
 def hall(x, d=.7, hell=4500, g=.25): h = filt(rausch(d)*np.exp(-zeit(d)*6.9/d), 180, hell); h /= np.sqrt((h**2).sum()); return x + g*fftconvolve(x, h)[:len(x)]
 lang = lambda x, d: np.pad(x, (0, int(d*SR)))
-def ton(f, d, k=9): t = zeit(d); return (np.sin(2*np.pi*f*t) + .3*np.sin(4*np.pi*f*t))*np.exp(-t*k)
-def schlag(f=46, d=1.6, hart=.5): t = zeit(d); return hall(np.sin(2*np.pi*(f*t + 34*(1 - np.exp(-t*22))/22))*np.exp(-t*3.2) + hart*filt(rausch(d)*np.exp(-t*26), 60, 1500), 1.2, 2200, .3)
-klack = lambda f=900, d=.05: filt(rausch(d)*np.exp(-zeit(d)*90), f, 6000)
-stoff = lambda d=.3: filt(rausch(d)*np.hanning(int(d*SR)), 250, 2400)
-atem = lambda d, lo=500, hi=2600: filt(rausch(d)*np.sin(np.pi*zeit(d)/d)**2, lo, hi)
-def streich(fs, d, auf=.1, ab=.4, zitter=.004, hell=3800):
-    t = zeit(d); y = np.zeros((len(t), 2))
-    for i, f in enumerate(fs):
-        for s in range(2): ph = 2*np.pi*np.cumsum(f*(1 + zitter*np.sin(2*np.pi*(5 + i*.37 + s*.2)*t + i) + .0015*(s*2 - 1)))/SR; y[:, (i + s) % 2] += sum(np.sin(ph*h + i*h)/h**1.15 for h in range(1, 9))
-    g = np.clip(t/auf, 0, 1)**1.6*np.clip((d - t)/ab, 0, 1); return np.stack([filt(y[:, c]*g, 120, hell) for c in (0, 1)], 1)/len(fs)
+def klang(name, von=0, bis=None, tempo=1., lo=None, hi=None, ein=4, aus=60, raum=0., d=.6):
+    """Ausschnitt einer Aufnahme; lauteste 50 ms haben Pegel 1. tempo < 1 = langsamer und tiefer."""
+    x = sf.read(f'{KO}/{name}.wav')[0][int(von*SR):None if bis is None else int(bis*SR)]
+    if tempo != 1: i = np.arange(0, len(x) - 1, tempo); x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+    x = np.stack([filt(x[:, c], lo, hi) for c in (0, 1)], 1); n, m = max(1, int(ein*SR/1000)), min(len(x)//2, int(aus*SR/1000)); x[:n] *= np.linspace(0, 1, n)[:, None]; x[-m:] *= (np.linspace(1, 0, m)**1.5)[:, None]
+    x = x/np.sqrt(fftconvolve((x**2).mean(1), np.ones(2400)/2400, 'same').max() + 1e-12)
+    if raum: x = np.pad(x, ((0, int(d*SR)), (0, 0))); x = np.stack([hall(x[:, c], d, 2600, raum) for c in (0, 1)], 1)
+    return x
+def bett(name, blende=2., lo=None, hi=None, tempo=1.):   # lange Aufnahme mit weichen Ueberblendungen ueber den ganzen Film
+    x = sf.read(f'{KO}/{name}.wav')[0]
+    if tempo != 1: i = np.arange(0, len(x) - 1, tempo); x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+    x = x[int(.3*SR):-int(.3*SR)]; n = int(blende*SR); h = np.ones(len(x)); h[:n] = np.sin(np.linspace(0, np.pi/2, n)); h[-n:] = np.cos(np.linspace(0, np.pi/2, n)); y = np.zeros((N, 2)); i = -n
+    while i < N: s = max(0, -i); q = (x*h[:, None])[s:N - i]; y[i + s:i + s + len(q)] += q; i += len(x) - n
+    y = np.stack([filt(y[:, c], lo, hi) for c in (0, 1)], 1); return y/np.sqrt((y**2).mean())
+tief = lambda t, g, tempo=1., d=2.6: leg(t - .06, klang('schlag_tief', 0, d*tempo, tempo, aus=1200), g)
+HOLZ = [(.0, .60), (1.02, 1.62), (2.02, 2.62), (3.02, 3.62), (3.99, 4.59), (4.98, 5.58), (6.98, 7.58), (7.92, 8.5), (8.86, 9.4)]; FLUR = [(1.44, 1.98), (2.08, 2.62), (2.75, 3.3), (3.41, 3.95)]
+def schritt(t, i, g, pan=0, raum=.12, tempo=1.): leg(t - .05, klang('schritte_holz', *HOLZ[i % len(HOLZ)], tempo=tempo, raum=raum), g, pan)
 zu = a('M13', 2.02)   # Luke schlaegt zu (wie TZU im Film)
 # ---- Stimmen
 st = np.zeros((N, 2)); PAN = dict(mann=-.10, schlosser=.10, anna=0)
@@ -42,82 +50,54 @@ huelle = glatt(np.sqrt(filt(st.mean(1)**2, None, 12).clip(0)), 60); duck = 1 - .
 # ---- Raum: Treppenhaus-Brummen, Wind; in der dunklen Wohnung leiser und dumpfer, am Ende Dachboden
 trep = kurve([[0, 1], [a('WEG'), 1], [a('S12'), .45], [a('LICHT'), .30], [a('M12', -.3), .30], [schwarz, .5], [schwarz + .02, 0], [D, 0]])
 dach = kurve([[0, 0], [a('LUKE'), 0], [a('LUKE', .6), .7], [a('M12'), 1], [schwarz - .05, 1], [schwarz, 0], [D, 0]])
-def raum(s):
-    g = np.random.default_rng(s).standard_normal; wind = .6 + .4*np.sin(2*np.pi*.09*T + s)*np.sin(2*np.pi*.037*T + 2*s)
-    return filt(g(N), 60, 220)*trep*.030 + (np.sin(2*np.pi*100*T) + .5*np.sin(2*np.pi*200*T + s))*trep*.0022 + filt(g(N), 300, 900)*wind*(.004*trep + .012*dach)
-r = np.stack([raum(1), raum(2)], 1)
+r = bett('wind', 3, 80, 1400)*(.0035*trep + .011*dach)[:, None] + bett('neonroehre', 1.2, 90, 2600)*(.0028*trep*(T < a('WEG')))[:, None]
 # ---- Geraeusche
-def metall(f=2100, g=1.): d = .16; return g*(filt(rausch(d)*np.exp(-zeit(d)*95), 1500, 9000)*.9 + ton(f, d, 46)*.35 + ton(f*1.63, d, 60)*.2 + ton(330, d, 50)*.25)
-def kratz(d): t = zeit(d); return filt(rausch(d)*(.35 + .65*np.abs(np.sin(2*np.pi*7*t)))*np.hanning(len(t))**.5, 1800, 7000)
-def riegel(g=1.):   # Schloss springt auf: zwei schwere Klacks
-    y = np.zeros(int(.8*SR))
-    for o, q in ((.0, .7), (.13, 1.)): x = metall(1250, q) + ton(150, .16, 30)*.7*q + filt(rausch(.16)*np.exp(-zeit(.16)*50), 120, 1600)*.8*q; i = int(o*SR); y[i:i+len(x)] += x
-    return y*g
-def schritt(holz=False, g=1.): d = .20; t = zeit(d); return g*(filt(rausch(d)*np.exp(-t*(34 if holz else 48)), 70, 700 if holz else 1500)*.9 + np.sin(2*np.pi*(88 if holz else 120)*t)*np.exp(-t*30)*(.7 if holz else .3))
-def knarz(d=.8, f0=150, f1=260):   # Holz: viele kleine Rucke mit wandernder Tonhoehe
-    y = np.zeros(int((d + .3)*SR)); t = 0.
-    while t < d:
-        q = t/d; f = f0 + (f1 - f0)*np.sin(np.pi*q); k = .035; x = (np.sin(2*np.pi*f*3.1*zeit(k)) + .6*np.sin(2*np.pi*f*5.3*zeit(k)) + .5*filt(rausch(k), 300, 3000))*np.exp(-zeit(k)*120)*np.sin(np.pi*min(1, q*1.05))**.5; i = int(t*SR); y[i:i+len(x)] += x*(.7 + .5*R.random()); t += 1/f*(1.6 + .8*R.random())
-    return filt(y, 150, 3600)
-def tuerauf(d=1.45): t = zeit(d); return knarz(d, 90, 170)*.7 + lang(filt(rausch(d)*np.sin(np.pi*t/d)**2, 120, 700)*.25, .3)[:int((d + .3)*SR)]
-leg(0, schlag(46, 2.0, .5), .46); leg(0, streich([139, 147, 208], 3.0, .5, 1.5), .050, 0, mus)
-for k, g in ((0, .22), (.42, .20)): leg(k, hall(lang(schritt(), .5), .9, 2500, .5), g, -.3)
-leg(w('M0', 7) - .06, schlag(44, 1.5, .2), .26); leg(w('S0', 1) - .05, stoff(.3), .12, .3)
-for k, d in (('M1', -.22), ('M4', -.22), ('M6', -.3), ('M10', -.4), ('S13', -.0), ('S16', -.4), ('A3', -.1)): leg(a(k, d), atem(.42), .040)
-leg(a('S2', -.12), stoff(.28), .16, .3); leg(w('S2', 3), metall(2600, .5), .14, .4); leg(w('S2', 3) - .04, schlag(44, 1.6, .2), .28)   # Finger tippt ans Klingelschild
-leg(w('M4', 3) - .05, schlag(42, 1.3, .1), .20); leg(w('S4', 6) - .1, schlag(44, 1.6, .2), .26)
-leg(w('M5', 1) - .06, schlag(40, 2.0, .4), .36); leg(w('M5', 1) - .02, streich([233, 247], 2.0, .02, 1.6), .050, 0, mus)
-for k in ('M6', 'M7', 'M8'): leg(a(k, -.08), ton(73.4, .9, 4), .13, 0, mus)
-leg(w('M7', 3) - .02, hall(lang(knarz(.35, 140, 200), .3), .8, 2500, .3), .05, -.3); leg(a('S8', -.1), stoff(.35), .14, .2)
-# Werkzeug am Schloss: es wird gearbeitet (Klacken, Schaben), kein Ablauf ablesbar
-leg(a('WERK'), stoff(.3), .20, .2); leg(a('WERK', .25), metall(1700, .6), .30, .2); leg(a('WERK', 1.10), metall(2300, .9), .40, .1)
-t0 = a('WERK', 1.4)
-while t0 < a('KLICK', .25):
-    reden = duck[min(N - 1, int(t0*SR))]; leg(t0, metall(1700 + 1100*R.random(), .5 + .4*R.random()), .26*(.3 + .7*reden), .1 + .2*R.random())
-    if R.random() > .45: leg(t0 + .07, kratz(.16 + .2*R.random()), .12*(.3 + .7*reden), .2)
-    t0 += .30 + .65*R.random()
-leg(w('S9', 4) - .04, schlag(44, 1.8, .2), .28); leg(w('M9', 5) - .06, schlag(40, 1.8, .2), .28); leg(w('M9', 6) - .02, hall(lang(knarz(.5, 110, 170), .5), 1.4, 1800, .5), .055, .1)
-leg(w('M10', 5) - .06, schlag(38, 2.4, .5), .42); leg(w('M10', 5), streich([220, 233, 330], 2.2, .02, 1.8, .006, 4200), .070, 0, mus)
-leg(a('KLICK', .27), kratz(.28), .10, .1); leg(a('KLICK', .54), hall(lang(riegel(), .6), 1.0, 4200, .45), .42, .1); leg(a('KLICK', .54), schlag(44, 1.8, .3), .28)
-leg(a('AUF', .10), hall(lang(tuerauf(), .5), 1.2, 3000, .35), .20, .2); leg(a('AUF', 0), schlag(38, 2.6, .1), .38); leg(a('AUF', .1), streich([98, 104, 147], 3.4, 1.0, 1.4, .004, 2000), .085, 0, mus)
+for i, (k, g) in enumerate(((0.04, .05), (.46, .045))): leg(k, klang('schritte_flur', *FLUR[i], raum=.3, d=.9), g, -.3)
+tief(.05, .15); tief(w('M0', 7), .07, 1.1); leg(w('S0', 1) - .05, klang('stoff', .05, .45, hi=3800, ein=50, aus=120), .016, .3)
+for i, (k, d) in enumerate((('M1', -.30), ('M4', -.30), ('M10', -.42))): leg(a(k, d), klang('atem_mann', *((.15, .55), (2.9, 3.35), (8.2, 8.62))[i], ein=60, aus=120), .010, -.1)
+leg(a('A3', -.42), klang('atem_frau', .15, .60, ein=40, aus=100), .018)
+leg(a('S2', -.12), klang('stoff', .6, 1.0, hi=3800, ein=50, aus=120), .018, .3); leg(w('S2', 3) - .02, klang('klinke_ruettelt', .86, 1.02, 1.3, 500), .022, .4); tief(w('S2', 3), .08, 1.05)   # Finger tippt ans Klingelschild
+tief(w('S4', 6), .07, 1.1); tief(w('M5', 1), .12, .95, 3.0)
+leg(w('M7', 3) - .02, klang('diele_knarrt', .20, .80, 1.1, raum=.2), .018, -.3); leg(a('S8', -.1), klang('stoff', 1.1, 1.6, hi=3800, ein=50, aus=120), .018, .2)
+# Werkzeug am Schloss: hoerbare Arbeit, unter der Sprache leiser
+leg(a('WERK'), klang('stoff', 1.7, 2.2, hi=3800, ein=50, aus=120), .022, .2)
+WERKZEUG = [('werkzeug_schloss', 0, .30), ('schluessel_dreht', .58, .84), ('werkzeug_schloss', 2.42, 2.95), ('schluessel_dreht', .82, 1.08), ('werkzeug_schloss', 7.10, 7.50), ('schluessel_dreht', 1.70, 1.90), ('werkzeug_schloss', 5.10, 5.60), ('klinke_ruettelt', .40, .60), ('werkzeug_schloss', 10.55, 11.0)]
+t0, k = a('WERK', .25), 0
+while t0 < a('KLICK', .20): leg(t0, klang(*WERKZEUG[k % 9], [1., 1.08, .94][k % 3], 250, aus=90, raum=.12), (.075 + .030*R.random())*(.20 + .80*(duck[int((t0 - .15)*SR):int((t0 + .3)*SR)].min() - .38)/.62), .1 + .15*R.random()); t0 += .34 + .62*R.random(); k += 1
+tief(w('S9', 4), .08, 1.08); tief(w('M9', 6), .07, 1.); leg(w('M9', 6) - .02, klang('dachboden_schritte', 4.70, 5.6, raum=.3, d=1.2), .020, .1)
+tief(w('M10', 5), .11, .85, 3.2)
+leg(a('KLICK', .54) - .17, klang('schluessel_dreht', 1.91, 2.70, raum=.25, d=.8), .110, .1); tief(a('KLICK', .56), .06, 1.15)   # Riegel springt zurueck
+leg(a('AUF', .06), klang('tuer_knarrt', .10, 1.70, ein=60, aus=250, raum=.25, d=1.), .050, .2); tief(a('AUF', .1), .10, .8, 3.2)
 for k in range(6):   # der Mann geht hinein; ueber die dritte Diele steigt er
-    if k != 3: leg(a('WEG', .30) + k*.55, hall(lang(schritt(True), .3), .5, 1800, .25), .30*(1 - .11*k), -.1)
-leg(a('WEG', 3.75), hall(lang(knarz(.45, 100, 150), .5), 1.2, 1500, .5), .05, .2)
-for o in (.10, .62): leg(a('KNARZ') + o, hall(lang(schritt(True), .3), .5, 1800, .25), .32)
-leg(a('KNARZ', 1.14), hall(lang(knarz(.85, 150, 290), .5), .7, 3400, .3), .20); leg(a('KNARZ', 1.14), schlag(42, 2.0, .2), .34); leg(a('KNARZ', 1.2), streich([311, 330], 2.2, .1, 1.6, .006, 4200), .055, 0, mus)
-leg(w('S12', 1) + .5, schlag(44, 1.6, .1), .16); leg(w('S13', 3) - .05, schlag(42, 1.8, .15), .30)
-for o in (.12, .50): leg(a('LICHT') + o, stoff(.34), .22, -.3)   # Maentel
-leg(a('LICHT', .77), metall(1500, .9), .36, -.2); leg(a('LICHT', .78), hall(lang(ton(180, .12, 40), .3), .4, 3000, .3), .25, -.2); leg(a('LICHT', .80), (np.sin(2*np.pi*100*zeit(.5)) + .4*np.sin(2*np.pi*300*zeit(.5)))*np.exp(-zeit(.5)*6), .035)
-leg(a('A0', -.20), schlag(48, 1.8, .9), .55); leg(a('A0', -.18), streich([466, 494, 698, 740], 1.1, .01, .8, .010, 6500), .13, 0, mus); leg(a('A0', -.12), atem(.3, 700, 4200), .13)
-leg(w('A1', 5) - .06, schlag(36, 2.6, .5), .50); leg(w('A1', 5) - .02, streich([311, 330, 466], 2.8, .02, 2.2, .006, 4600), .075, 0, mus)
-leg(w('S15', 4) - .05, schlag(42, 1.5, .2), .26); leg(w('A2', 4) - .05, schlag(40, 1.8, .2), .28); leg(w('A2', 7) - .05, schlag(38, 2.2, .3), .36)
-# Poltern ueber der Decke: Schritte und Knarren von oben, danach Stille
-for o, g in ((.05, 1.), (.62, .8)): leg(a('POCH') + o, hall(lang(filt(rausch(.3)*np.exp(-zeit(.3)*24), 45, 420)*1.3 + np.sin(2*np.pi*62*zeit(.3))*np.exp(-zeit(.3)*15), .7), .9, 900, .5), .52*g, .1)
-leg(a('POCH', .16), hall(lang(knarz(.55, 100, 170), .6), 1.0, 1900, .5), .22, .1); leg(a('POCH', .72), hall(lang(knarz(.75, 90, 150), .6), 1.0, 1700, .5), .20, .1); leg(a('POCH', .05), schlag(36, 2.4, .2), .34)
-leg(w('A3', 4) - .05, schlag(36, 2.6, .6), .52); leg(w('A3', 4) - .02, streich([466, 494, 523, 554], 2.4, .02, 1.6, .010, 6000), .10, 0, mus)
-for k in range(9): leg(a('LUKE', .10) + k*.115, metall(700 + 60*k, .8) + schritt(True, .5)[:int(.16*SR)], .20 - .008*k, (-1)**k*.15)   # Leiter wird hochgezogen
-leg(a('LUKE', .08), filt(rausch(1.15)*np.hanning(int(1.15*SR)), 150, 1600), .11); leg(a('LUKE', 1.20), hall(lang(filt(rausch(.2)*np.exp(-zeit(.2)*30), 60, 1500), .6), .8, 1600, .4), .40)
-leg(a('M12', -.25), schlag(34, 3.0, .3), .52); leg(a('M12', -.25), streich([98, 104, 147, 156], 5.5, .8, 1.5, .004, 2000), .11, 0, mus); leg(a('M12', -.2), atem(.5, 400, 2400), .08)
-leg(w('M12', 7) - .05, schlag(36, 2.2, .2), .34); leg(w('M12', 9) - .10, schlag(34, 2.6, .5), .46); leg(w('M12', 9) - .05, streich([233, 247, 349, 370], 2.6, .3, 1.2, .010, 5200), .10, 0, mus)
-tq = a('M13', 1.0); dq = zu - tq; leg(tq, streich([466, 494, 523, 554, 988, 1047], dq, dq*.8, .01, .012, 7000), .17, 0, mus); leg(tq + .2, filt(rausch(dq - .2), 250, 4500)*(zeit(dq - .2)/(dq - .2))**3, .20); leg(zu - .50, knarz(.42, 170, 330), .16, -.3)
-leg(zu, hall(lang(filt(rausch(.3)*np.exp(-zeit(.3)*22), 50, 1900)*1.4 + np.sin(2*np.pi*70*zeit(.3))*np.exp(-zeit(.3)*14), 1.6), 1.7, 2400, .5), .66); leg(zu, schlag(34, 3.2, .6), .75); leg(zu + .34, metall(1100, .9), .20, .1)   # Luke schlaegt zu, Haken faellt ein
-for o, g in ((1.55, .30), (2.10, .24), (2.65, .18)): leg(zu + o, hall(lang(filt(rausch(.3)*np.exp(-zeit(.3)*24), 45, 380)*1.3 + np.sin(2*np.pi*60*zeit(.3))*np.exp(-zeit(.3)*15), .7), 1.0, 800, .5), g, -.2 + .2*o)   # Schritte ueber einem, nachdem das Licht aus ist
-leg(zu + 2.7, hall(lang(knarz(.7, 90, 150), .6), 1.2, 1500, .5), .10, .3)
+    if k != 3: schritt(a('WEG', .30) + k*.55, k, .095*(1 - .10*k), -.1, .25)
+leg(a('WEG', 3.75), klang('dachboden_schritte', 9.40, 10.3, raum=.4, d=1.2), .016, .2)
+for o, i in ((.10, 6), (.62, 7)): schritt(a('KNARZ') + o, i, .085)
+leg(a('KNARZ', 1.10), klang('diele_knarrt', .84, 1.5, .85, raum=.15), .070); leg(a('KNARZ', .98), klang('schritte_holz', 9.78, 10.05), .035); tief(a('KNARZ', 1.25), .09, 1.)
+tief(w('S13', 3), .08, 1.1)
+leg(a('LICHT', .12), klang('stoff', .05, .75, .9, hi=3800, ein=50, aus=120), .034, -.3); leg(a('LICHT', .50), klang('stoff', 1.5, 2.1, hi=3800, ein=50, aus=120), .028, -.3)   # Maentel
+leg(a('LICHT', .77) - .05, klang('lichtschalter', 1.46, 1.75, raum=.10), .060, -.2)
+tief(a('A0', -.18), .20, 1.1); leg(a('A0', -.30), klang('schreck', .10, 1.6, aus=900), .13)
+tief(w('A1', 5), .17, .85, 3.2); tief(w('A2', 4), .09, 1.05); tief(w('A2', 7), .13, .9)
+# Poltern ueber der Decke: Schritte von oben, danach Stille
+leg(a('POCH') + .02, klang('dachboden_schritte', 12.24, 12.90, .92, None, 1500, raum=.35, d=1.2), .11, .1); leg(a('POCH') + .60, klang('dachboden_schritte', 10.85, 11.9, .92, None, 1500, raum=.35, d=1.2), .085, .1)
+tief(w('A3', 4), .19, .8, 3.4)
+for k, (o, v, b, g) in enumerate(((.10, 4.26, 4.36, .7), (.30, 2.33, 2.55, .6), (.50, 4.56, 4.75, .8), (.69, 4.36, 4.54, .8), (.86, 4.26, 4.36, .9), (1.02, 4.56, 4.75, 1.))): leg(a('LUKE') + o, klang('leiter_rattert', v, b, 1 + .03*k, raum=.25, d=.8), .060*g, (-1)**k*.15)
+leg(a('LUKE', 1.20) - .51, klang('leiter_hoch', 0, .9, raum=.3, d=.9), .11)   # Leiter wird hochgezogen
+tief(a('M12', -.20), .17, .75, 4.); leg(a('M12', -.5), klang('atem_mann', 2.9, 3.6, .85, ein=80, aus=200, raum=.3), .018)
+tief(w('M12', 9), .17, .8, 3.4)
+tq = a('M13', .55); leg(zu - (4.45 - 2.9), klang('spannung_steigt', 2.9, 4.45, ein=700, aus=15), .12)   # steigt an und bricht mit der Luke ab
+leg(zu - .95, klang('luke_zu', 0, 1.84, raum=.4, d=1.7), .30); tief(zu, .24, .8, 4.)   # Luke schlaegt zu
+for o, (v, b), g in ((1.50, (3.12, 3.8), .050), (2.15, (6.23, 6.95), .042), (2.80, (13.7, 14.6), .034)): leg(zu + o, klang('dachboden_schritte', v, b, .95, None, 1200, raum=.4, d=1.2), g, -.2 + .15*o)   # Schritte ueber einem, nachdem das Licht aus ist
 # ---- Herzschlag
+SCHLAEGE = [(0., .62), (2.74, 3.4), (5.61, 6.3)]
 def herz(v, b, s0, s1, g0, g1):
-    t = v
-    while t < b - .2: q = (t - v)/(b - v); [leg(t + o, np.sin(2*np.pi*(52*zeit(.22) + 1.2*(1 - np.exp(-zeit(.22)*30))))*np.exp(-zeit(.22)*17), g*(g0 + (g1 - g0)*q)) for o, g in ((0, 1), (.19, .7))]; t += s0 + (s1 - s0)*q
+    t = v; i = 0
+    while t < b - .3: q = (t - v)/(b - v); leg(t, klang('herzschlag', *SCHLAEGE[i % 3], tempo=1.15, hi=400, aus=120), .16*(g0 + (g1 - g0)*q)); t += s0 + (s1 - s0)*q; i += 1
 herz(w('M9', 3), a('KLICK', .3), .95, .74, .14, .30); herz(a('AUF', .3), a('LICHT', .6), 1.0, .78, .18, .38); herz(w('A1', 5), a('A3', -.1), .90, .62, .18, .42); herz(a('LUKE', 1.3), zu - .5, .78, .50, .30, .50)
 # ---- Musikbett: tiefer Klang, tickende Treppenhausuhr, Puls in den Frage-Antwort-Stellen
 stk = kurve([[0, .8], [a('M1'), .6], [a('S2'), .8], [a('M5'), 1.0], [a('S5', -.1), .7], [a('M7'), .9], [a('S8'), .6], [a('WERK'), .8], [a('M9'), 1.0], [w('M10', 5), 1.3], [a('KLICK'), .7], [a('KLICK', .5), .25], [a('AUF', .3), 1.0], [a('WEG'), 1.0], [a('S12'), .9], [a('KNARZ', 1.1), .5], [a('S13'), 1.1], [a('LICHT', .6), 1.3], [a('A0'), .7], [a('S14'), .45], [w('A1', 5), 1.1], [a('A2'), .9], [e('A2'), 1.1], [a('S16'), .5], [a('POCH', -.1), .12], [a('POCH', 1.4), .3], [w('A3', 4), 1.2], [a('LUKE'), .8], [a('M12'), 1.1], [w('M12', 9), 1.4], [a('M13', -.1), .5], [zu - .3, 1.3], [zu, .0], [zu + .8, .35], [D - .8, .35], [D, 0]])
-def drone(s): return sum(np.sin(2*np.pi*f*(1 + .0012*s)*T + s*2 + 2.2*np.sin(2*np.pi*v*T + s))*g for f, v, g in [(34.6, .05, 1), (51.9, .07, .6), (69.3, .09, .5), (73.4, .11, .28), (103.8, .13, .20), (110, .06, .13), (164.8, .10, .07)])
-mus += np.stack([(np.tanh(drone(s)*.8) + filt(np.random.default_rng(s + 9).standard_normal(N), 380, 900)*(.5 + .5*np.sin(2*np.pi*.08*T + s))*.3)*stk*.052 for s in (0, 1)], 1)
-def puls(v, b, s, g):
-    t = v
-    while t < b: x = filt(np.sin(2*np.pi*73.4*zeit(.3))*np.exp(-zeit(.3)*14) + .3*np.sin(2*np.pi*146.8*zeit(.3))*np.exp(-zeit(.3)*24), 50, 900); leg(t, x, g, 0, mus); t += s
-puls(a('S5'), a('S8', -.2), .5, .075); puls(a('M9'), w('M10', 5), .5, .075); puls(a('S15'), a('A2', -.2), .375, .080); puls(w('M12', 7), a('M13', -.3), .375, .085)
-t0, k = .5, 0
-while t0 < a('AUF'): leg(t0, hall(ton(2900 if k % 2 else 2500, .05, 110) + klack(2500, .05)*.3, .4, 4000, .3), .018 if t0 < a('WERK') else .012, .45); t0 += .5; k += 1   # Uhr
+mus += (bett('drone_dunkel', 4) + .5*bett('drone_dunkel', 3, tempo=.667))*(stk*.022)[:, None]
+uhr = bett('wanduhr', .05, 300)*.0060; uhr *= (T < a('AUF'))[:, None]; fx += uhr   # Uhr im Treppenhaus
 m = st*.92 + mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.60 + .40*duck[:, None]); m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR))[:, None]
 m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT'); q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Stimme %.1f dB, Musik+Raum %.1f, Effekte %.1f, Spitze %.2f' % (q(st), q(mus + r), q(fx), np.abs(m).max()))
