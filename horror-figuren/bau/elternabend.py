@@ -1,5 +1,6 @@
 """Vier Figuren fuer den Film "Elternabend".  MH_DATA=<ordner> python3 elternabend.py [name ...]"""
 import sys, alle
+import figur as F_, numpy as np
 from alle import *
 alle.F.clear()
 
@@ -10,12 +11,25 @@ def albers():      # Lehrerin: warmherzig, rundlich, graublonder Dutt, senfgelbe
     f.haar(dict(pony=36, seite=-8, hinten=-34, farbe='#c9b184', dicke=.13, wild=.45, reihen=2, stirn=42, scheitel=16)); dutt(f, '#c9b184', .70, 56); brille(f, '#7a2f3c')
     f.kleid('toigo_wool_pants', ['#4a4450']).kleid('toigo_flats', ['#5a2f36']).kleid('toigo_fisherman_sweater', ['#b8742c'], lift=.12, falten=.04); return kragenring(f, '#f0e6cf', .30, 0, .44, .62)
 
+def anzug_sauber(f):   # Farben nach zusammenhaengenden Stoffteilen: keine hellen Zacken in der Jacke, keine braunen Flecken auf der Hose; das Hemd bleibt kariert
+    c = F_.clo('male_casualsuit05'); P = c.fit(f.V); T = F_.dreiecke(c.F); L = F_.kluster(F_.textur(c), np.array([c.T[list(q)].mean(0) for q in c.FT for _ in range(len(q)-2)]), 3); p = list(range(len(P)))
+    def w(a):
+        while p[a] != a: p[a] = p[p[a]]; a = p[a]
+        return a
+    for t in T:
+        for b in t[1:]: p[w(b)] = w(t[0])
+    K = np.array([w(t[0]) for t in T])
+    for k in np.unique(K):
+        q = K == k; m = np.bincount(L[q], minlength=3)
+        if m.max() > .9*q.sum(): L[q] = m.argmax()
+    return lambda _: L
+
 @figur
 def falscher():    # der Mann: gross, glatt, dunkles zurueckgekaemmtes Haar, Dreitagebart, Lederjacke
     f = Figur(dict(name='Der Mann', makro=dict(gender=1, age=.58, muscle=.62, weight=.48, height=.70), form={**GROSS, 'lr:eyes/eye-scale-incr': 1.35, 'head/head-rectangular': .7, 'nose/nose-hump-incr': .5, 'nose/nose-scale-vert-incr': .3, 'chin/chin-width-incr': .7, 'chin/chin-prominent-incr': .5, 'chin/chin-cleft-incr': .8, 'mouth/mouth-scale-horiz-incr': .7}, farben=dict(haut='#d6ae90', lippe='#9a625a', wange='#c48672', ringstark=.6, ring='#6a4a50'), mimikstaerke=dict(grinsen=1.3)))
     f.striche_gesicht(falten=1, stirn=1, ringe=2, brauen=.085, braue='#1d1613').augen(rp=.10, ri=.32, iris='#6a7a52').mund(zahn='#f0e8d4', gross=1.15)
     f.haar(dict(pony=54, seite=4, hinten=-40, farbe='#241a17', dicke=.11, wild=.35, reihen=3, stirn=50, scheitel=0)); bart(f, '#3a2c28')
-    return f.kleid('male_casualsuit05', ['#43291f', '#2b3140', '#8a8f96'], falten=.02).kleid('toigo_ankle_boots_male', ['#17110f'])
+    return f.kleid('male_casualsuit05', ['#43291f', '#2b3140', '#8a8f96'], falten=.02, teilung=anzug_sauber(f)).kleid('toigo_ankle_boots_male', ['#17110f'])
 
 @figur
 def vater():       # Mias echter Vater: schmal, rotblond, Vollbart, sanft, Strickpulli
