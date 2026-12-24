@@ -1,0 +1,187 @@
+"""Ton fuer "Station vier": Stimmen, echte Geraeusche, eigene Musik. python3 ton-station4.py <build> -> roh.wav
+Geraeusche (nicht im oeffentlichen Repo): KLAENGE=<ordner>, sonst /home/user/claude-ai/klaenge (privates Repo Claude-AI, Zweig claude/klaenge-station4).
+Haengt nur an den Ereignisnamen aus station4.py. Feinabgleich mit dem Bild ohne Aenderung hier:
+  <build>/ereignisse.json {"lade_zu": Sekunde, ...} ersetzt einzelne Zeiten aus E,   <build>/schritte.json [[Sekunde, "lena|vera|wolff", 0..1, "flur|zimmer"], ...] ersetzt die geschaetzten Schritte."""
+import json, os, sys, glob, numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt, fftconvolve
+B = sys.argv[1]; KL = os.environ.get('KLAENGE', '/home/user/claude-ai/klaenge'); SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(4)
+a = lambda k, d=0: Z[k]['a'] + d; b = lambda k, d=0: Z[k]['b'] + d
+def lies(p, s): return json.load(open(f'{B}/{p}')) if os.path.exists(f'{B}/{p}') else s
+# ---- Zeiten der sichtbaren Bewegungen
+E = dict(zettel=a('ZETTEL', .5), blatt2=a('ZETTEL', 1.7), handy_tisch=a('KARTE', .5), karte_gibt=a('KARTE', 1.9), lade_zu=a('SCHUBLADE', 1.6), zettel_nimmt=a('ZUMAUFZUG', .2), aufzug_zu=a('TUERN', 1.35),
+  tasche=a('TASCHE', .6), faust=a('FAUST', 1.9), tasse_ab=a('KAFFEE', 4.0), blatt_kaffee=a('KAFFEE', 5.0), schrank=a('DOSE', .5), dose=a('DOSE', 2.8), eins=a('EINS', .6), rohr=a('WASSER', 7.4), hahn=a('HAHN', 1.2), krach=a('KRACH', .02),
+  licht_aus=a('LICHTAUS', 1.3), tuer_zu=a('LICHTAUS', 3.3), hinsetzen=a('SITZEN', .5), klappe_auf3=a('KLAPPE', 1.0), klappe_zu3=a('KLAPPEZU', .35), klinke_ab=a('SCHATTEN', 6.6), klinke_auf=a('SCHATTEN', 8.9), licht_an=a('LICHTAN', 1.2),
+  hoerer_ab=a('HOERER', .8), leitung_tot=a('TOT', .0), auflegen=a('TOT', 3.2), spind=a('SPIND', 1.3), lade_auf=a('LADE', .5), ruetteln=a('TREPPE', 1.7), leser1=a('TREPPE', 3.5), aufzug_knopf=a('AUFZUG', 2.6), aufzug_auf=a('AUFZUG', 3.0), taste_e=a('KARTENROT', .5), leser2=a('KARTENROT', .9),
+  lampe1=a('LAMPE', 1.2), lampe2=a('LAMPE2', .7), lampe3=a('LAMPE3', .4), klappe_auf8=a('KLAPPEAUF', 1.2), papier=a('PAPIER', .8), rueckblick=a('PAPIER', 2.6), gestalt=a('GESTALT', .3), knauf=a('TUER', 1.4), tuer_auf=a('TUER', 2.1), klack=a('KLACK', .15), tasten=a('TASTEN', .4), bett=a('BETT', 1.0), armband=a('ARMBAND', 1.0),
+  pling=a('PLING', .5), licht_wieder=a('LICHT', .2), beugen=a('BEUGEN', .3), aufzug_auf2=a('GEHT', 4.2), aufzug_zu2=a('GEHT', 6.4), klappe_auf10=a('STILLE', 3.4), blatt_raus=a('HAND', 3.6), blatt_auf=a('HAND', 5.6), schwarz=b('BLATT', -.1))
+E.update(lies('ereignisse.json', {}))
+KNOPF = [(a('KNOPF', 1.1), a('ABRISS', -.02)), (a('KNOPF2', .7), a('LOS', -.02)), (a('L13', -.25), b('T6', .25)), (a('L14', -.3), E['krach'] + .35), (a('DRUECK', .7), a('LOSLASS', .15))]
+ORT = [('V0', 'zi'), ('TITEL', 'fl'), ('L0', 'zi'), ('ZUMAUFZUG', 'fl'), ('KAFFEE', 'zi'), ('SCHILD', 'fl'), ('UHR', 'zi'), ('WASSER', 'bad'), ('L14', 'fl'), ('LICHTAUS', 'zi'), ('TREPPE', 'fl'), ('KLACK', 'z9'), ('LICHT', 'fl'), ('STILLE', 'z9')]
+# ---- Werkzeug
+def filt(x, lo=None, hi=None, o=2):
+    if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x, axis=0)
+    if hi: x = sosfilt(butter(o, hi, 'low', fs=SR, output='sos'), x, axis=0)
+    return x
+def glatt(x, ms): n = int(ms*SR/1000); c = np.cumsum(np.pad(x, (n//2 + 1, n - n//2), 'edge')); return ((c[n:] - c[:-n])/n)[:len(x)]
+zeit = lambda d: np.arange(int(d*SR))/SR
+_c = {}
+def kl(n):   # Geraeusch laden, mono, Spitze 1
+    if n not in _c: x, s = sf.read(f'{KL}/{n}.ogg'); assert s == SR, n; x = x.mean(1) if x.ndim > 1 else x; _c[n] = filt(x, 45)/np.abs(filt(x, 45)).max()
+    return _c[n]
+def st(n, von=0, d=None, ein=.004, aus=.05):   # Ausschnitt mit weichen Raendern
+    x = kl(n)[int(von*SR):None if d is None else int((von + d)*SR)].copy(); i, j = min(len(x), int(ein*SR)), min(len(x), int(aus*SR)); x[:i] *= np.linspace(0, 1, i); x[len(x)-j:] *= np.linspace(1, 0, j); return x/max(.05, np.abs(x).max())
+def an(n, vor=.02): x = np.abs(kl(n)); return max(0, np.argmax(x > .30)/SR - vor)   # Einsatz: erste deutliche Stelle
+def raum(d, hell, seed=1): h = filt(np.random.default_rng(seed).standard_normal(int(d*SR))*np.exp(-zeit(d)*6.9/d), 180, hell); return h/np.sqrt((h**2).sum())
+RAUM = {'zi': (.38, 4200, .10), 'fl': (1.5, 3600, .26), 'bad': (.9, 6500, .34), 'z9': (.55, 3400, .17), 'aus': (.1, 4000, 0)}; IR = {k: [raum(d, h, i) for i in (1, 2)] for k, (d, h, g) in RAUM.items()}
+fx = np.zeros((N, 2)); stm = np.zeros((N, 2)); mus = np.zeros((N, 2))
+def leg(ziel, t, x, g=1, pan=0, ort=None, nass=1):
+    ort = ort or ortbei(t); y = np.stack([x*np.sqrt((1 - pan)/2)*1.414, x*np.sqrt((1 + pan)/2)*1.414], 1)*g; q = RAUM[ort][2]*nass
+    if q: L = len(IR[ort][0]); y = np.pad(y, ((0, L), (0, 0))); m = np.pad(x, (0, L))*g; y += q*np.stack([fftconvolve(m, h)[:len(m)] for h in IR[ort]], 1)
+    i = int(t*SR); s = max(0, -i); i = max(0, i); y = y[s:s + N - i]; ziel[i:i+len(y)] += y
+def ortbei(t): return [o for k, o in ORT if a(k) <= t + .05][-1] if t > 0 else 'zi'
+fern = lambda x, hi=700: filt(x, None, hi)
+tuer = lambda x: filt(x, 60, 420, 2)*1.5 + filt(x, 420, 1400)*.10   # durch die dicke Tuer
+# ---- Stimmen
+def rausch(x, lo, hi, g): return x + filt(R.standard_normal(len(x)), lo, hi)*g
+sprech = lambda x: np.tanh(filt(x, 330, 3700, 3)*2.6)*.50
+tele = lambda x: np.tanh(filt(x, 380, 3300, 4)*3.0)*.46
+SP = {n: np.pad(x := sf.read(f'{B}/spur_{n}.wav')[0][:N], (0, N - len(x))) for n in ('lena', 'vera', 'tobias', 'wolff')}
+for k, z in Z.items():
+    if not z.get('w'): continue
+    v = .12; i, j = max(0, int((z['a'] - .02)*SR)), int((z['b'] + v)*SR); x = SP[z['wer']][i:j].copy(); n = int(k[1:]); w, g, pan, ort, nass = z['wer'], 1, 0, ortbei(z['a']), 1
+    if w == 'tobias' and (n <= 8 or n == 21): x = sprech(x); nass = .7; pan = .12
+    elif w == 'tobias' and n == 9: x = fern(filt(x, 120), 1500)*1.25; nass = 2.2; pan = .35
+    elif w == 'tobias' and n <= 14: x = filt(x, 130, 6500); nass = 1.0; ort = 'z9' if n < 14 else 'fl'
+    elif w == 'tobias' and n == 15: ort = 'z9'
+    elif w == 'wolff' and n <= 5: x = tele(x); nass = 0; pan = .10
+    elif w == 'lena' and n == 39: x = sprech(x); nass = .7; pan = -.05
+    if k == 'L17': x = x*1.5
+    if k in ('T3', 'T5', 'W5', 'T8'): c = int(.004*SR); e_ = min(len(x), int((z['b'] - z['a'] + .02)*SR)); x[e_:] = 0; x[e_-c:e_] *= np.linspace(1, 0, c)   # Satz reisst ab
+    leg(stm, i/SR, x, g, pan, ort, nass)
+hu = glatt(np.sqrt(np.maximum(glatt(stm.mean(1)**2, 90), 0)), 60); duck = 1 - .60*np.clip(hu/.05, 0, 1); duck = glatt(duck, 120)
+# ---- Raumton: echte Aufnahme je Ort, weich ueberblendet
+def bett(namen, von=0):   # lange Flaeche ohne hoerbare Schleife: Stuecke ueberlappen, wechselnde Aufnahme
+    y = np.zeros((N, 2)); t = 0; i = von; f = 3.
+    while t < D:
+        x = kl(namen[i % len(namen)]); s = int((i*2.7 % 4)*SR); x = x[s:] if len(x) > s + 12*SR else x; x = x/np.sqrt((x**2).mean()); n = int(f*SR); r = np.sin(np.linspace(0, np.pi/2, n)); x = x.copy(); x[:n] *= r; x[-n:] *= r[::-1]
+        p = int(t*SR); q = x[:N - p]; y[p:p+len(q), 0] += q; q2 = np.roll(x, 9000)[:N - p]; y[p:p+len(q2), 1] += q2; t += len(x)/SR - f; i += 1
+    return y
+mk = {o: np.zeros(N) for o in ('zi', 'fl', 'bad', 'z9')}
+for (k, o), (k2, _) in zip(ORT, ORT[1:] + [('ENDE', '')]): mk[o][int(a(k)*SR):int((E['schwarz'] if k2 == 'ENDE' else a(k2))*SR)] = 1
+mk = {o: glatt(m, 40) for o, m in mk.items()}; dunkel = np.interp(T, [0, E['licht_aus'], E['licht_aus'] + .03, E['licht_an'], E['licht_an'] + .4, E['lampe1'], E['lampe1'] + .02, E['lampe2'], E['lampe2'] + .02, E['lampe3'], E['lampe3'] + .02, E['licht_wieder'], E['licht_wieder'] + .05, D], [1, 1, .12, .12, 1, 1, .7, .7, .42, .42, .15, .15, 1, 1])
+kb = filt(bett(['klinikflur_1', 'klinikflur_2', 'klinikflur_4']), 60, 6000); nb = filt(bett(['neonroehre'], 1), 90, 7000)
+rt = kb*(mk['fl']*.0105 + mk['zi']*.0050 + mk['bad']*.006 + mk['z9']*.0045)[:, None] + nb*((mk['fl']*.0060 + mk['zi']*.0014)*dunkel)[:, None]
+uhr = kl('wanduhr'); uh = np.zeros(N); t = 0
+while t < D: p = int(t*SR); q = st('wanduhr', .95, 13.0, .02, .02)[:N - p]; uh[p:p+len(q)] += q; t += 13.0
+rt += (uh*mk['zi']*np.interp(T, [0, a('SCHREIBEN'), a('SCHREIBEN', .5), b('SCHREIBEN'), b('SCHREIBEN', .5), a('UHR'), a('UHR', .5), a('EINS', 1.5), a('EINS', 2), a('SITZEN'), a('SITZEN', 2), a('SCHLURF'), a('SCHLURF', 1), a('FOTO'), a('FOTO', .3), a('L23'), D], [.018, .02, .05, .05, .018, .018, .10, .10, .018, .03, .055, .055, .03, .02, .075, .075, .02]))[:, None]
+still = np.interp(T, [0, E['klack'] + .5, E['klack'] + .6, a('T16'), a('T16', 2), D], [1, 1, .35, .35, 1, 1]); rt *= still[:, None]
+# ---- Geraeusche
+G = lambda t, n, g, pan=0, von=None, d=None, f=None, ort=None, nass=1, aus=.05, ein=.004: leg(fx, t, (f or (lambda x: x))(st(n, an(n) if von is None else von, d, ein, aus)), g, pan, ort, nass)
+def zeitstueck(t, n, g, ende, pan=0, von=0, f=None, ort=None, huell=None, ein=.05, aus=.2):   # Dauergeraeusch bis 'ende'
+    x = st(n, von, ende - t, ein, aus); x = x if f is None else f(x)
+    if huell is not None: x = x*np.interp(np.linspace(0, 1, len(x)), np.linspace(0, 1, len(huell)), huell)
+    leg(fx, t, x, g, pan, ort)
+def summer(t, g, ort=None, f=None, pan=.2, n='schwesternruf_1'): G(t, n, g, pan, 0, None, f, ort)
+G(a('TITEL', .25), 'schwesternruf_1', .20, .1, 0, ort='fl')
+G(E['zettel'], 'papier', .10, -.1, d=.9, aus=.3); G(E['blatt2'], 'papier', .07, .1, 1.2, .7, aus=.3)
+zeitstueck(a('SCHREIBEN', .1), 'stift_schreibt_1', .20, b('SCHREIBEN', -.1), .05, .6); zeitstueck(b('L3', .05), 'stift_schreibt_1', .07, a('V5', .9), .05, 4.0)
+G(E['handy_tisch'], 'tasse_1', .06, .1, 4.5, .22, lambda x: filt(x, 200, 3000)); G(E['karte_gibt'], 'stoff', .06, 0, .1, .6, aus=.3)
+G(E['lade_zu'] - 1.1, 'schublade_zu_1', .30, .2, .65, None)
+G(E['zettel_nimmt'], 'papier', .09, 0, d=.7, aus=.3); G(E['aufzug_zu'] - 2.45, 'aufzugtuer_1', .24, 0, 0, None, ein=.6)
+for t, g in ((a('RUFLICHT', .5), .26), (a('RUFLICHT', 2.9), .22)): summer(t, g)
+for on, off in KNOPF:
+    G(on, 'sprechanlage_1', .20, .1, .28, .35, aus=.12); G(off, 'sprechanlage_1', .22, .1, 3.38, .35, aus=.2); n = int((off - on)*SR); x = filt(R.standard_normal(n), 900, 4200)*(1 + .5*(glatt(R.standard_normal(n), 30)*20)); x[:900] *= np.linspace(0, 1, 900); x[-300:] *= np.linspace(1, 0, 300); leg(fx, on, x, .0065, .1, nass=0)
+G(E['tasche'], 'papier', .07, -.1, d=.6, aus=.3); G(a('ABRISS', .3), 'atem_frau', .10, 0, .1, 1.0, aus=.3)
+fa = lambda t, g, k=3, n=1, f=tuer, pan=.1, ort=None: G(t, f'faust_tuer_{n}', g, pan, None, .27*k, f, ort)
+for i in range(3): G(E['faust'] + i*.62, f'faust_tuer_{i + 1}', .50, .1, None, .24, tuer, nass=1.3)
+summer(a('KAFFEE', .3), .07, 'fl', lambda x: fern(x, 1300)); summer(a('KAFFEE', 2.6), .07, 'fl', lambda x: fern(x, 1300)); summer(a('KAFFEE', 5.0), .08, 'fl', lambda x: fern(x, 1500)); summer(a('SCHILD', .4), .20); summer(a('SCHILD', 3.0), .16)
+G(E['tasse_ab'] - 2.4, 'tasse_1', .22, 0, 2.15, None); G(E['blatt_kaffee'], 'papier', .09, 0, d=.9, aus=.3)
+G(E['schrank'], 'klinke_1', .16, -.2); G(E['schrank'] + 1.1, 'stoff', .10, -.2, .1, 1.0, aus=.4); G(E['dose'], 'tasse_1', .06, -.1, 4.5, .3, lambda x: filt(x, 500)); G(E['eins'], 'klinke_1', .05, 0, None, .10, lambda x: filt(x, 1200))
+G(E['rohr'], 'wasser_schiesst_1', .50, .15, d=.9, aus=.3); zeitstueck(E['rohr'] + .25, 'wasser_schiesst_1', .34, E['hahn'] + 2.3, .15, 1.6, huell=[.5] + [1]*13 + [.95, .55, .12, 0], ein=.12); G(E['rohr'], 'koerper_faellt_1', .22, .3, f=lambda x: filt(x, 60, 900)); G(E['hahn'] + .15, 'hahn_zu_1', .10, .1, .6, None, lambda x: filt(x, 500)); G(E['rohr'] + .25, 'erschrecken_1', .08, 0)
+G(E['krach'], 'koerper_faellt_2', .85, .1, f=lambda x: filt(x, 40, 1500), nass=1.4); G(E['krach'] + .02, 'faust_tuer_4', .5, .1, None, .3, tuer)
+for i, t in enumerate((1.5, 1.95, 2.35, 3.3, 3.7)): G(E['krach'] + t, f'faust_tuer_{i % 4 + 1}', .40 - .05*i, .1, None, .25, tuer, nass=1.3)
+for k in ('licht_aus', 'licht_an'): G(E[k], 'lichtschalter_2', .30, .2)
+G(E['tuer_zu'], 'klinke_2', .20, .2); G(E['hinsetzen'], 'stoff', .10, 0, .05, 1.4, aus=.6)
+zu = lambda x: filt(x, 60, 1500)
+G(E['klappe_auf3'] - 1.0, 'klappe_auf_1', .22, .35, 1.85, None, zu, 'fl'); zeitstueck(E['klappe_auf3'] + 1.1, 'gemurmel_zwei_1', .085, a('T9', .1), .35, 1.0, lambda x: filt(x, 110, 800), 'fl', [1, .9, .35, .35, .8, 1], aus=.5); G(E['klappe_zu3'], 'klappe_zu_1', .24, .35, f=zu, ort='fl')
+zeitstueck(a('SCHLURF', 2.2), 'geschirr_tablett_1', .11, b('SCHLURF'), .2, 2.4, zu, 'fl', [.3, 1, .7, .4])
+G(E['klinke_ab'], 'klinke_3', .26, .1, .30, 1.0, aus=.4); G(E['klinke_auf'], 'klinke_3', .20, .1, 1.5, None)
+G(a('MUND', .2), 'atem_frau', .16, 0, 0, 3.8, lambda x: filt(x, 150, 1600), aus=.8)
+G(E['hoerer_ab'], 'hoerer_ab', .28, .1, 1.05); G(E['auflegen'], 'hoerer_ab', .28, .1, 1.05)
+def sinus(fs, d, g=1): z = zeit(d); x = sum(np.sin(2*np.pi*f*z) for f in fs)*g; k = int(.006*SR); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); return x
+leg(fx, E['hoerer_ab'] + .45, tele(sinus([425], .7, .4)), .09, .1, nass=0); leg(fx, a('W0', -1.15), tele(sinus([425], .85, .4)), .09, .1, nass=0)
+x = filt(R.standard_normal(int((E['leitung_tot'] - a('W0'))*SR)), 500, 3000); leg(fx, a('W0'), x, .0035, .1, nass=0); G(E['leitung_tot'], 'sprechanlage_1', .22, .1, 3.38, .3, tele, nass=0)
+G(E['spind'], 'spind_auf_1', .42, .2); G(E['spind'] + .1, 'erschrecken_2', .06)
+G(E['lade_auf'], 'schublade_auf_1', .36, .1, .5, None); G(E['lade_auf'] + 1.7, 'stoff', .09, 0, .05, 1.6, aus=.5)
+G(E['ruetteln'], 'klinke_ruettelt', .30, .2, .85, 1.5, aus=.2)
+for t in (E['leser1'], E['leser2']): leg(fx, t, sinus([392, 523], .16, .4), .10, .1); leg(fx, t + .22, sinus([330, 440], .28, .4), .10, .1)
+G(E['aufzug_knopf'], 'sprechanlage_1', .14, .1, .28, .12); G(E['aufzug_auf'], 'aufzugtuer_1', .26, 0, .2, 2.0, ein=.1, aus=.4); G(E['taste_e'], 'sprechanlage_1', .14, .1, .28, .12)
+for k, g in (('lampe1', .30), ('lampe2', .36), ('lampe3', .42)): G(E[k], 'stromausfall_1', g, .4 if k == 'lampe1' else .2, .08, 1.6, aus=.8); G(E[k], 'lichtschalter_2', g*.5, .3)
+G(E['klappe_auf8'] - 1.0, 'klappe_auf_1', .38, 0, 1.85); G(E['papier'], 'papier', .15, 0, d=1.2, aus=.4); G(E['rueckblick'] - .1, 'sog_schnitt_1', .07, 0, 0, 1.6, aus=.8)
+G(E['knauf'], 'riegel_1', .34, .1, .82); G(E['tuer_auf'], 'stahltuer_2', .20, .1, 0, 1.6, aus=.5); G(E['klack'] - .12, 'stahltuer_3', .62, 0); G(E['klack'], 'riegel_2', .50, 0, 1.0)
+for i in range(4): G(E['tasten'] + i*.95, 'stoff', .08, (-1)**i*.2, .05 + i*.4, .6, aus=.3)
+G(E['bett'], 'stuhl_1', .10, .2, f=lambda x: filt(x, 100, 1800)); G(E['bett'] + .1, 'stoff', .10, .2, .1, 1.0, aus=.4); G(E['armband'], 'papier', .07, 0, d=.5, f=lambda x: filt(x, 900), aus=.2)
+for i in range(3): G(a('RUECK', .1) + i*1.75, f'sog_schnitt_{i + 1}', .08, 0, 0, 1.6, aus=.9)
+G(E['pling'], 'aufzug_ding_1', .26, .3, f=lambda x: fern(x, 1300), ort='fl'); G(E['pling'] + 1.0, 'aufzugtuer_1', .10, .3, .2, 2.4, lambda x: fern(x, 900), 'fl', ein=.1)
+for i in range(6): G(a('L38', -.35) + i*.38, f'faust_tuer_{i % 4 + 1}', .24, 0, None, .3, lambda x: filt(x, 60, 3000), 'z9')
+for t, g in [(a('LICHT', .3 + i*.47), .34) for i in range(9)] + [(b('W6', .1), .2), (b('W6', .45), .2), (a('KARTE2', .3), .28), (a('KARTE2', .8), .28), (a('KARTE2', 1.3), .24), (b('V16', .2), .22), (b('V16', .7), .22), (a('GEHT', .6), .3), (a('GEHT', 1.1), .3), (a('GEHT', 1.6), .26), (a('GEHT', 6.9), .24), (a('GEHT', 7.4), .2)]: G(t, f'faust_tuer_{int(t*10) % 4 + 1}', g, .15, None, .25, tuer, 'fl', 1.3)
+G(E['licht_wieder'], 'lichtschalter_2', .22, .3); G(E['beugen'], 'stoff', .07, -.1, .1, .8, aus=.3); G(a('LICHT', 1.4), 'schluesselbund_1', .09, -.2, .2, 1.6, aus=.4); G(a('GEHT', .5), 'schluesselbund_2', .10, -.2, 0, 2.0, aus=.6)
+G(E['aufzug_auf2'], 'aufzugtuer_1', .16, .4, .2, 2.0, ein=.1, aus=.3); G(E['aufzug_zu2'] - 1.4, 'aufzugtuer_1', .18, .4, 1.1, None, ein=.2); zeitstueck(E['aufzug_zu2'] + .2, 'aufzug_fahrt_1', .10, b('GEHT', 2.5), .4, 1.0, lambda x: fern(x, 800), 'fl', ein=.4, aus=1.5)
+G(E['klappe_auf10'] - 1.0, 'klappe_auf_1', .44, 0, 1.85); G(a('HAND', .4), 'stoff', .10, 0, .1, 1.2, aus=.5); G(a('HAND', 1.4), 'atem_frau', .10, 0, .1, 2.0, aus=.5); G(E['blatt_raus'], 'papier', .10, 0, d=.6, aus=.3); G(E['blatt_auf'], 'papier', .17, 0, d=1.5, aus=.4); G(E['schwarz'], 'lichtschalter_2', .36)
+# ---- Schritte: vera = Hausschuhe, lena = neue Gummisohlen, wolff = feste Schuhe
+def einsatz(n, ab=.18):   # Einzelschritte in der Aufnahme finden
+    h = glatt(np.abs(kl(n)), 30); m = h.max(); o = []; i = 0
+    while i < len(h) - SR//2:
+        if h[i] > ab*m: p = i + int(np.argmax(h[i:i + SR//6])); o.append(max(0, p/SR - .06)); i = p + int(.38*SR)
+        else: i += 240
+    return o
+SCHUH = {'vera': ('hausschuhe_1', .40, .12), 'lena': ('schuhe_quietschen_1', .34, .10), 'wolff': (None, .5, .16)}; EO = {w: einsatz(n) for w, (n, _, _) in SCHUH.items() if n}; zae = dict(vera=0, lena=0, wolff=0)
+def schritt(t, w, g=1, ort=None, pan=0, f=None):
+    n, d, gg = SCHUH[w]; i = zae[w]; zae[w] += 1
+    if n: x = st(n, EO[w][(i*3 + i//len(EO[w])) % len(EO[w])], d, .02, .12); v = .06
+    else: m = f'schritt_stein_{i % 4 + 1}'; o = an(m, .03); x = filt(st(m, o, .40, .004, .15), 60, 5000); v = .03
+    leg(fx, t - v, x if f is None else f(x), gg*g*(.88 + .24*((i*7) % 5)/4), pan, 'fl' if ort == 'flur' else 'zi' if ort == 'zimmer' else ort)
+def gang(t0, t1, n, w, g0=1, g1=1, p0=0, p1=0, ort=None, f=None):
+    for i in range(n): u = i/max(1, n - 1); schritt(t0 + (t1 - t0)*u, w, g0 + (g1 - g0)*u, ort, p0 + (p1 - p0)*u, f)
+gang(a('SCHLURF', .4), b('SCHLURF', -.2), 11, 'vera', .5, .9, -.5, .3, 'fl', zu); gang(a('SCHATTEN', .3), a('SCHATTEN', 4.6), 7, 'vera', .5, 1.9, .35, 0, 'fl', lambda x: filt(x, 60, 2600)); gang(a('SCHATTEN', 10.2), a('SCHATTEN', 13.3), 5, 'vera', 1.6, .5, 0, -.4, 'fl', lambda x: filt(x, 60, 2200))   # nur zu hoeren
+gang(a('LAMPE', .2), b('LAMPE', -.3), 5, 'vera', .5, .7, .4, .3, 'fl', lambda x: fern(x, 2200)); gang(a('PLING', 1.9), b('PLING', .1), 3, 'wolff', .5, .7, .3, .2, 'fl', lambda x: fern(x, 900))
+SJ = lies('schritte.json', None)
+if SJ is not None: [schritt(t, w, g, o) for t, w, g, o in SJ]
+else:
+    gang(a('ZUMAUFZUG', .9), b('ZUMAUFZUG', -.4), 8, 'vera', 1.6, 1.2, 0, .1); gang(a('ANZEIGE', .8), a('ANZEIGE', 3.0), 5, 'lena', 1, .5, 0, -.3); gang(a('RUNDE', .3), b('RUNDE', -.3), 15, 'lena', 1.1, 1.1, -.3, .1); gang(a('RUFLICHT', 1.4), a('RUFLICHT', 3.8), 4, 'lena', .8, .8); gang(a('FAUST', .3), a('FAUST', 1.2), 3, 'lena', 1, .8)
+    gang(a('SCHILD', .3), a('SCHILD', 2.6), 5, 'lena', 1, 1); gang(a('UHR', .4), a('UHR', 2.0), 3, 'lena', .8, .8); gang(a('WASSER', .3), a('WASSER', 2.0), 4, 'lena', 1, .9); gang(a('HAHN', .1), a('HAHN', .8), 2, 'lena', 1.2, 1.2); gang(a('NAH', .2), a('NAH', 1.6), 3, 'lena', .7, .7); gang(a('SPIND', .3), a('SPIND', 1.1), 2, 'lena', .8, .8)
+    gang(a('TREPPE', .1), a('TREPPE', 1.4), 5, 'lena', 1.4, 1.4); gang(a('AUFZUG', .1), a('AUFZUG', 2.2), 8, 'lena', 1.5, 1.4); gang(a('AUFZUG', 5.2), a('AUFZUG', 6.2), 2, 'lena', .9, .9); gang(a('LAMPE2', 1.6), b('LAMPE2', -.1), 12, 'lena', 1.7, 1.5); gang(a('TUER', .1), a('TUER', 1.0), 2, 'lena', 1.3, 1.3); gang(a('BETT', .1), a('BETT', .9), 2, 'lena', .3, .3)
+    gang(a('LICHT', .3), b('LICHT', -.5), 7, 'wolff', .6, 1.2, .3, -.1); gang(a('GEHT', .4), a('GEHT', 4.3), 7, 'wolff', 1.2, .6, -.1, .35)
+# ---- Musik: selbst gebaut (tiefer Bordun, Streicher, vier Toene Spieluhr als Leitmotiv, Herz)
+def streich(fs, d, an_=.8, ab=1.5, zitter=.004, hell=2600):
+    t = zeit(d); y = np.zeros((len(t), 2)); g = np.clip(t/an_, 0, 1)**1.6*np.clip((d - t)/ab, 0, 1)
+    for i, f in enumerate(fs):
+        for s in range(2): ph = 2*np.pi*np.cumsum(f*(1 + zitter*np.sin(2*np.pi*(4.6 + i*.37 + s*.2)*t + i) + .0015*(s*2 - 1)))/SR; y[:, (i + s) % 2] += sum(np.sin(ph*h + i*h)/h**1.25 for h in range(1, 8))
+    return filt(y*g[:, None], 90, hell)/len(fs)
+def legs(t, y, g): i = max(0, int(t*SR)); y = y[:max(0, N - i)]; mus[i:i+len(y)] += y*g
+def schlag(t, g, f=42, d=2.4, hart=.3): z = zeit(d); x = np.sin(2*np.pi*(f*z + 34*(1 - np.exp(-z*22))/22))*np.exp(-z*2.6) + hart*filt(R.standard_normal(len(z))*np.exp(-z*26), 60, 1500); leg(mus, t, x, g, 0, 'fl', .6)
+def motiv(t, g, tief=1, schritt_=.52):
+    for i, (o, f) in enumerate([(0, 659.3), (1, 784.0), (2, 740.0), (4, 493.9)]): z = zeit(2.2); x = (np.sin(2*np.pi*f*tief*z) + .35*np.sin(2*np.pi*f*tief*2.76*z)*np.exp(-z*6) + .2*np.sin(4*np.pi*f*tief*z))*np.exp(-z*2.6); leg(mus, t + o*schritt_, x, g, .25*(-1)**i, 'fl', 1.6)
+def herz(h0, h1, g0, g1, s0, s1):
+    t = h0
+    while t < h1: q = (t - h0)/(h1 - h0); z = zeit(.26); x = np.sin(2*np.pi*(50*z + 1.3*(1 - np.exp(-z*30))))*np.exp(-z*15); [leg(mus, t + o, x, g*(g0 + (g1 - g0)*q), 0, 'aus') for o, g in ((0, 1), (.20, .7))]; t += s0 + (s1 - s0)*q
+stk = np.interp(T, *zip(*[(0, .5), (a('TITEL', -.05), .7), (a('TITEL'), 1.5), (a('L0'), .35), (a('KARTE'), .5), (a('V9'), .9), (a('ZUMAUFZUG'), .6), (a('ANZEIGE'), 1.1), (a('RUNDE'), .8), (a('T1'), .8), (a('T2'), 1.1), (a('ABRISS', -.02), 1.2), (a('ABRISS'), .4), (a('KAFFEE'), .45), (a('SCHILD'), .9), (a('L13'), .5), (a('T6'), .6), (a('WASSER'), .6), (a('WASSER', 6), .15), (E['rohr'], 1.3), (b('HAHN'), .4), (a('T8'), 1.1), (E['krach'], 1.5), (b('KRACH'), .6), (E['licht_aus'], .5), (E['licht_aus'] + .1, 0), (a('SCHLURF'), 0), (a('KLAPPE'), .35), (a('L17'), .7), (a('SCHATTEN'), .6), (E['klinke_ab'] - .5, .9), (E['klinke_ab'] + .1, .1), (E['klinke_auf'], .3), (b('SCHATTEN'), .5), (a('LICHTAN'), .3), (a('W0'), .3), (a('W3'), .7), (a('TAFEL'), 1.0), (a('W5'), .8), (E['leitung_tot'] - .02, .9), (E['leitung_tot'], .1), (a('FOTO', -.1), .1), (a('FOTO'), 0), (a('L23'), 0), (a('NAH'), .6), (E['spind'], 1.2), (a('L25'), .7), (a('L26'), 1.2), (a('LADE'), 1.2), (a('AUFZUG'), 1.4), (a('L27'), .9), (a('LAMPE'), 1.2), (a('LAMPE2'), 1.6), (a('KLAPPEAUF'), .9), (a('T10'), .7), (a('T12'), 1), (a('PAPIER'), 1.1), (a('T13'), .8), (a('L33'), 1.1), (a('GESTALT'), 1.7), (a('TUER'), 1.7), (E['klack'] - .02, 1.8), (E['klack'], 0), (a('T16', .5), 0), (a('ARMBAND'), .4), (a('T17'), .6), (a('RUECK'), 1.0), (a('T18'), .6), (a('T19'), .5), (a('L37'), .8), (a('BLICKE'), .3), (a('T20'), .8), (a('PLING'), .3), (a('L38'), 1.2), (a('W6'), .7), (a('KARTE2'), 1.1), (a('V15'), .9), (a('L39', -.05), 1), (a('L39'), 1.6), (a('LOSLASS'), .4), (a('V16'), .9), (a('W10'), .9), (a('GEHT'), 1.0), (b('GEHT'), .8), (a('STILLE', .5), .1), (E['klappe_auf10'], .3), (a('V17'), .9), (a('HAND'), .9), (a('BLATT'), 1.2), (E['schwarz'] - .02, 1.8), (E['schwarz'], 0), (D, 0)]))
+def drone(s): return sum(np.sin(2*np.pi*f*(1 + .0012*s)*T + s*2 + 2.2*np.sin(2*np.pi*v*T + s))*g for f, v, g in [(36.7, .05, 1), (55, .07, .6), (73.4, .09, .5), (77.8, .11, .22), (110, .13, .16), (116.5, .06, .10)])
+for s in (0, 1): mus[:, s] += (np.tanh(drone(s)*.8) + filt(np.random.default_rng(s).standard_normal(N), 380, 900)*(.5 + .5*np.sin(2*np.pi*.07*T + s))*.30)*stk*.050
+for k, z in Z.items():   # tiefer Ton unter Veras Saetzen
+    if z.get('wer') == 'vera': d = z['b'] - z['a'] + 1.4; t = zeit(d); leg(mus, z['a'] - .3, (np.sin(2*np.pi*61.7*t) + .5*np.sin(2*np.pi*65.4*t) + .25*np.sin(2*np.pi*123.5*t))*np.clip(t/.8, 0, 1)*np.clip((d - t)/1.0, 0, 1), .030, 0, 'aus')
+motiv(a('L0', -.2), .018); motiv(a('SCHREIBEN', .4), .022); motiv(a('ANZEIGE', 1.2), .024, .5); motiv(a('FAUST', 3.0), .014, .5); motiv(b('LICHTAUS', .3), .010, .5); motiv(a('NAH', -.2), .020, .5); motiv(a('ARMBAND', 1.2), .018); motiv(a('GEHT', 1.5), .020, .5); motiv(a('BLATT', .3), .026, 1, .62); motiv(E['schwarz'] + 1.1, .024, .5, .62)
+AK = dict(em=[82.4, 123.5, 164.8, 196], eng=[116.5, 123.5, 174.6, 185], leer=[73.4, 110, 146.8], hoch=[311, 330, 466, 494], gift=[98, 103.8, 146.8, 155.6], warm=[98, 146.8, 185, 246.9])
+for k, d0, ak, d, g, an_, ab in [('TITEL', 0, 'leer', 3.8, .10, .1, 1.6), ('V1', 0, 'warm', 8, .030, 3, 3), ('V6', -.3, 'warm', 8, .034, 3, 3), ('L6', 1, 'em', 9, .045, 3, 3), ('LAECHELN', 0, 'eng', 4.2, .08, 1.4, 1), ('V12', 0, 'gift', 6, .07, 1, 3), ('RUNDE', 1, 'leer', 9, .05, 3, 3), ('RUFLICHT', .4, 'eng', 5, .07, .5, 2), ('L11', 0, 'em', 9, .055, 3, 2), ('T3', -.4, 'eng', 3.0, .08, 1, .04), ('SCHILD', 1.4, 'gift', 6.5, .075, 2, 2), ('T5', 1.5, 'em', 5, .05, 2, 1.5), ('T6', 5, 'leer', 12, .05, 4, 3), ('T8', .6, 'gift', 5.1, .09, 2, .05),
+  ('KLAPPE', 1.5, 'eng', 8, .035, 3, 2), ('SCHATTEN', 1, 'gift', 5.7, .07, 4, .1), ('L18', 2, 'leer', 14, .035, 5, 4), ('W3', 4, 'eng', 9, .05, 4, 3), ('TAFEL', 0, 'gift', 5, .07, .8, 2), ('L24', .4, 'eng', 4, .07, 1, 1.5), ('L25', 0, 'em', 6, .055, 2, 2), ('L26', 0, 'gift', 5, .08, 1.5, 1.5), ('LADE', 0, 'em', 9.5, .055, 1, 1), ('AUFZUG', 0, 'gift', 7, .065, 1, 1.5), ('L27', .8, 'eng', 5, .07, 1.5, 1.5), ('LAMPE2', .5, 'gift', 6, .10, .4, 1.5), ('T10', 0, 'em', 11, .045, 3, 3), ('PAPIER', .6, 'eng', 6, .075, 2, 2),
+  ('L32', 0, 'gift', 8, .06, 2, 1), ('T14', 0, 'eng', 10.0, .09, 3, .3), ('L34', 0, 'em', 7, .045, 2, 2), ('RUECK', 0, 'gift', 6.5, .075, .8, 2), ('T18', 0, 'em', 9, .045, 3, 3), ('T19', 5, 'leer', 9, .05, 4, 2), ('L37', .4, 'gift', 4.6, .07, 2, 1), ('T20', .8, 'eng', 3.2, .08, 1, .3), ('L38', 0, 'em', 3, .07, .3, 1), ('V13', 0, 'warm', 8, .035, 3, 3), ('KARTE2', 0, 'gift', 5, .065, 1.5, 2), ('L39', -.1, 'eng', 6.2, .09, .3, .2), ('V16', 0, 'gift', 6, .07, 1, 3), ('W10', 2, 'em', 12, .05, 4, 4), ('V17', 0, 'warm', 7, .05, 2, 3), ('HAND', 2, 'gift', 7, .065, 3, 2)]: legs(a(k, d0), streich(AK[ak], d, an_, ab), g)
+d = E['schwarz'] - a('BLATT', 2.2); legs(a('BLATT', 2.2), streich(AK['gift'] + AK['hoch'], d, d*.9, .02, .008, 5000), .17)
+for t, g, f in [(a('TITEL'), .34, 38), (a('V9', -.05), .18, 40), (b('V12', .05), .26, 38), (a('RUFLICHT', .5), .24, 42), (a('T2', -.05), .22, 40), (a('ERSTARRT'), .26, 36), (E['rohr'], .34, 40), (E['krach'], .44, 38), (a('L17', -.9), .16, 40), (a('TAFEL', .3), .28, 38), (a('L23', -.1), .16, 36), (E['spind'], .30, 42), (a('L26', -.1), .22, 38), (a('L27', -.1), .24, 40), (E['lampe1'], .26, 38), (E['lampe2'], .32, 36), (E['rueckblick'], .26, 40), (E['lampe3'], .32, 36), (E['gestalt'], .46, 34), (E['klack'], .46, 34), (a('L34', 1.0), .20, 38), (a('L37', -.1), .24, 38), (a('T20', .2), .26, 36), (a('L39', -.05), .24, 42), (a('V16', -.05), .30, 36), (E['klappe_auf10'], .22, 40), (E['blatt_auf'] + .8, .26, 38), (E['schwarz'], .55, 32)]: schlag(t, g, f)
+herz(a('ERSTARRT'), a('ABRISS'), .16, .26, .95, .75); herz(b('KLAPPEZU', .4), E['klinke_ab'] - .1, .14, .36, 1.05, .75); herz(E['klinke_ab'] + .6, b('MUND'), .34, .16, .72, 1.0); herz(a('LAMPE2', .3), a('KLAPPEAUF'), .24, .32, .7, .6); herz(a('LAMPE3'), E['klack'] - .2, .22, .40, .75, .5); herz(a('BLATT', .5), E['schwarz'] - .2, .16, .38, 1.0, .62)
+mus *= np.interp(T, [0, a('FOTO', -.05), a('FOTO', .05), a('L23', -.2), a('L23', -.1), E['klack'] + 1.8, E['klack'] + 2.6, a('T16', .4), a('T16', 1), D], [1, 1, .1, .1, 1, 1, .02, .02, 1, 1])[:, None]
+# ---- Mischung
+m = stm*.95 + mus*duck[:, None]*1.0 + rt*(.6 + .4*duck[:, None]) + fx*(.62 + .38*duck[:, None]); m = filt(m, 28); n = int(.6*SR); m[-n:] *= np.linspace(1, 0, n)[:, None]; m = np.tanh(m*1.4)/1.4; sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT')
+q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); print('Stimme %.1f dB, Musik %.1f, Raum %.1f, Effekte %.1f, Spitze %.2f' % (q(stm), q(mus), q(rt), q(fx), np.abs(m).max()))
+sb = lambda x: filt(filt(x.mean(1), 300), None, 4000); s1, s2 = sb(stm*.95), sb(mus*duck[:, None] + rt*(.6 + .4*duck[:, None]) + fx*(.62 + .38*duck[:, None]))
+A = {k: q(s1[int(z['a']*SR):int(z['b']*SR)]) - q(s2[int(z['a']*SR):int(z['b']*SR)]) for k, z in Z.items() if z.get('w')}; print('Abstand Stimme dB:', ' '.join(f'{k}:{v:.0f}' for k, v in A.items())); print('zu knapp:', [k for k, v in A.items() if v < 12])
+print('Ereignisse ohne Stimme dB:', ' '.join(f"{k}:{q(m[int(z['a']*SR):int(z['b']*SR)]):.0f}" for k, z in Z.items() if not z.get('w')))
