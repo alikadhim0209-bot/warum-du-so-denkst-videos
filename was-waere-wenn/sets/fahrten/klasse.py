@@ -43,28 +43,32 @@ if _e3 == 'alle' or 'e3b_' in _e3:
 
     def _buch9():
         """Offenes Buch, Leser steht bei -y. Links 4 Blatt, rechts 200 unberuehrte Seiten, obenauf Seite 9: abgegriffen."""
-        alt, neu = mat('#c9ad78', .95, noise=.35, noise_scale=26), mat('#fffdf4', .8)
-        box(0, 0, 0, .47, .325, .006, mat('#3f7fd1', .7), .003)
-        box(.113, 0, .006, .216, .3, .05, neu, .004)                         # der dicke Rest
-        for i in range(8):
-            box(.114, -.0008, .0105 + i * .0058, .2165, .3, .0004, '#e2dccb', 0)
-        box(-.113, 0, .006, .216, .3, .005, alt, .002)
-        rand = [(.004, -.15), (.19, -.15), (.197, -.143), (.221, -.137), (.216, -.05), (.223, .02), (.217, .062), (.196, .07), (.203, .086), (.181, .094), (.186, .113), (.163, .12), (.165, .15), (.004, .15)]
-        o = prism(rand, .0016, alt, (0, 0, .0585), (-90, 0, 0))               # Seite 9 mit Bissrand oben rechts
-        o.location.z = .0585
-        z = .0605
-        T = mat('#6b5638', .95)
-        text('9', .168, -.098, z + .0004, .1, mat('#d8382e', .9), (0, 0, 0), .0006)
-        text('1 + 1 =', .09, .1, z, .058, T, (0, 0, 0), .0004, F)
-        for i, w_ in enumerate((.17, .15, .165, .1)):
-            box(.012 + w_ / 2, .045 - i * .024, z - .0002, w_, .005, .0006, '#a58c60', 0)
-        for x_, y_, r_, c_ in ((.155, -.095, .036, '#a88a55'), (.19, -.03, .028, '#ad8f5a'), (.05, -.105, .03, '#b0935e'), (.1, .0, .034, '#b89c68')):  # Fingerstellen
-            cyl(x_, y_, z - .0012, r_, .0009, mat(c_, 1, noise=.3, noise_scale=30), seg=28).scale = (1.15, .8, 1)
-        tube([(.07 + math.cos(t) * .032, -.06 + math.sin(t) * .032, z) for t in [i / 28 * 6.283 for i in range(28)]], .0016, '#7a4a24', True)   # Tassenrand
-        for x_, y_, a_ in ((.105, -.03, 24), (.05, .06, -38), (.2, .035, 80)):                                                                  # Klebestreifen
-            box(x_, y_, z, .085, .02, .0008, mat('#efe6c0', .25), 0, a_)
-        for i, w_ in enumerate((.15, .17, .12, .16, .14)):
-            box(-.2 + w_ / 2, .09 - i * .035, .0112, w_, .005, .0006, '#a58c60', 0)
+        alt, neu, T = mat('#e3c68c', .95, noise=.2, noise_scale=12), mat('#fffdf4', .8), mat('#4a3a5c', .95)
+        box(0, 0, 0, .48, .335, .007, mat('#3f7fd1', .7), .003)
+        prism([(0, .007), (.222, .007), (.222, .056), (.05, .057), (.022, .051), (.006, .036), (0, .02)], .3, neu)     # der dicke Rest, unberuehrt
+        prism([(0, .007), (-.222, .007), (-.222, .012), (-.05, .0125), (-.01, .0118), (0, .009)], .3, alt)
+        for i in range(7):
+            box(.114, -.0008, .0125 + i * .006, .2165, .3, .0004, '#d9d2c0', 0)
+        for z0, d_ in ((.0572, 1), (.0127, -1)):                                                                      # Blatt 9 (Bissrand, Eselsohr) und Blatt 8
+            rand = [(.03, -.15), (.19, -.15), (.222, -.118), (.219, -.05), (.224, .02), (.219, .066), (.2, .074), (.206, .09), (.184, .097), (.189, .116), (.166, .122), (.168, .15), (.03, .15)] if d_ > 0 else [(-.22, -.15), (-.03, -.15), (-.03, .15), (-.22, .15)]
+            me = bpy.data.meshes.new('blatt')
+            bm = bmesh.new()
+            bm.faces.new([bm.verts.new((a, b, z0)) for a, b in rand])
+            bm.to_mesh(me)
+            bm.free()
+            _lk(bpy.data.objects.new('blatt', me), alt)
+            m0 = .118 * d_
+            text('SEITE %d' % (9 if d_ > 0 else 8), m0 - (.012 if d_ > 0 else 0), .112, z0 + .0006, .034, T, (0, 0, 0), .0003)
+            box(m0 - .012, .088, z0, .13, .004, .0007, '#d8382e', 0)
+            for i, w_ in enumerate((.15, .13, .15, .1) if d_ > 0 else (.16, .14, .16, .15, .16, .12, .15)):
+                box(m0 - .08 + w_ / 2, .066 - i * .021 - (.0 if d_ > 0 else .006), z0, w_, .0042, .0006, '#a08a78', 0)
+        z = .0578
+        text('9', .125, -.077, z, .15, mat('#d8382e', .9), (0, 0, 0), .0005)
+        prism([(.19, -.15), (.222, -.118), (.186, -.114)], .0008, mat('#fff3cf', .9), (0, 0, 0)).matrix_world = Matrix.Translation((0, 0, z)) @ Matrix.Rotation(math.radians(-90), 4, 'X') @ Matrix.Scale(-1, 4, (0, 0, 1))
+        for x_, y_, r_ in ((.055, -.12, .017), (.205, .03, .013), (.05, .02, .012)):                                 # Fingerstellen
+            cyl(x_, y_, z - .0009, r_, .0008, mat('#b98f55', 1), seg=24).scale = (1.2, .8, 1)
+        tube([(-.1 + math.cos(t) * .034, -.1 + math.sin(t) * .034, .0135) for t in [i / 28 * 6.283 for i in range(28)]], .0014, '#a8743c', True)   # Tassenrand
+        box(.195, .045, z, .06, .02, .0008, mat('#fff6d8', .25), 0, 72)                                                 # Klebestreifen
 
     def _schild(wort, x, y, c, w_=.36, gr=.072):
         """Gefaltetes Namensschild, Schrift nach -y."""
@@ -74,6 +78,7 @@ if _e3 == 'alle' or 'e3b_' in _e3:
                 o.rotation_euler = (math.radians(s * 15), 0, 0)
                 o.location.z = .06
             text(wort, 0, -.0365, .061, gr, mat(c, .8), (75, 0, 0), .0012)
+            text(wort, 0, .0365, .061, gr, mat(c, .8), (75, 0, 180), .0012)
         place(f, x, y, .706, 0)
 
     if ANSICHT == 'a':
@@ -95,7 +100,6 @@ if _e3 == 'alle' or 'e3b_' in _e3:
         Q('e3b_s1', ((2.3, -2.2, 1.75), (-.15, .9, .93), 28), ((1.7, -2.45, 1.68), (-.15, .9, .95), 28))   # Totale von schraeg hinten
         Q('e3b_s2', ((1.0, .2, 1.34), (-.35, 2.75, 1.3), 30), ((.85, .42, 1.35), (-.35, 2.75, 1.32), 30))   # Lehrerin halbnah
         Q('e3b_s3', ((1.45, -.95, 1.28), (-.25, 2.1, 1.12), 30))                                             # ueber die Schulter des Krokodils (steht)
-        Q('e3b_s4', ((-.75, .7, 1.4), (-2.35, 3.3, 1.5), 29))                                                # Strichliste (steht)
     if ANSICHT == 'b':
         bpy.context.view_layer.update()
         for o in list(fg) + list(bpy.data.objects):
@@ -116,10 +120,9 @@ if _e3 == 'alle' or 'e3b_' in _e3:
         for i, (x_, y_, w_) in enumerate(((-1.95, .35, 3), (2.0, .3, -4))):
             place(lambda: (desk(), chair(['#3f8fd0', '#e8553c'][i]), box(0, .02, .705, .4, .27, .02, '#fff6e0', .003, 4), pencils(.42, .1, .705, ['#ff7a4a', '#6cc4e8'][i])), x_, y_, 0, w_)
         Q('e3b_s5', ((-.95, -1.6, 1.25), (-.35, .5, 1.03), 28), ((-.35, -1.75, 1.22), (.05, .5, 1.03), 28))        # DU, dann das Krokodil
-        Q('e3b_s6', ((-.02, -1.12, 1.0), (.48, .0, .9), 33), ((.06, -1.06, .99), (.48, .0, .9), 33))          # Namensschild
         Q('e3b_s7', ((1.75, -1.95, 1.55), (.05, .8, .93), 27))                                                 # die Klasse ruft Ja (steht)
         Q('e3b_s8', ((-.05, -1.35, 1.12), (.07, .5, 1.06), 28))                                                # Krokodil gross (steht)
-        Q('e3b_s9', ((-.34, .64, 1.08), (-.46, .06, .735), 36), ((-.42, .55, 1.0), (-.5, .06, .735), 36))   # Seite neun
+        Q('e3b_s9', ((-.38, .62, 1.2), (-.45, .04, .735), 34), ((-.44, .54, 1.13), (-.48, .03, .735), 34))   # Seite neun
 # ---------- Folge 3 (shots3d/07_schule.js), Fahrten n* : nur wenn verlangt ----------
 if any(_w.startswith('n') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     def N(id, *S, **k):
