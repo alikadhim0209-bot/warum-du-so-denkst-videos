@@ -47,3 +47,7 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
     P('pau6', ((-.6, -.1, 1.22), (-1.32, 2.05, 1.02), 34))                                                                                     # Topf nah (steht)
     P('pau7', ((.1, 2.1, 1.42), (-1.22, 1.4, 1.12), 24))                                                                                    # Blick vom Herd zurueck (steht)
     P('pau8', ((-2.0, -.35, 1.62), (-2.72, 1.75, 1.06), 31))                                                                                    # Kuehlschrank (steht)
+# ---------- Kapitel "schule" (shots3d/07_schule.js), Fahrten cs* ----------
+if ANSICHT == 'a' and any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    bpy.context.scene.view_settings.exposure = .1
+    fahrt('kueche', 'cs1', [{'pos': (-1.15, -1.75, 1.2), 'ziel': (.45, 1.1, .92), 'linse': 28}], samples=4 if '--final' in sys.argv else 3)                 # Ei in Ruhe (steht)
