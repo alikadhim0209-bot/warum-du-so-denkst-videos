@@ -1,0 +1,472 @@
+{
+ "dauer": 32.617,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Einmal pro Woche riskiert dieses Faultier sein Leben.",
+   "start": 0.12,
+   "ende": 3.633,
+   "woerter": [
+    {
+     "w": "Einmal",
+     "start": 0.12,
+     "ende": 0.561
+    },
+    {
+     "w": "pro",
+     "start": 0.62,
+     "ende": 0.8
+    },
+    {
+     "w": "Woche",
+     "start": 0.851,
+     "ende": 1.241
+    },
+    {
+     "w": "riskiert",
+     "start": 1.431,
+     "ende": 1.972
+    },
+    {
+     "w": "dieses",
+     "start": 2.002,
+     "ende": 2.302
+    },
+    {
+     "w": "Faultier",
+     "start": 2.382,
+     "ende": 2.912
+    },
+    {
+     "w": "sein",
+     "start": 2.962,
+     "ende": 3.133
+    },
+    {
+     "w": "Leben.",
+     "start": 3.212,
+     "ende": 3.633
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Nur um aufs Klo zu gehen.",
+   "start": 3.823,
+   "ende": 5.415,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 3.823,
+     "ende": 4.123
+    },
+    {
+     "w": "um",
+     "start": 4.173,
+     "ende": 4.293
+    },
+    {
+     "w": "aufs",
+     "start": 4.354,
+     "ende": 4.544
+    },
+    {
+     "w": "Klo",
+     "start": 4.594,
+     "ende": 4.824
+    },
+    {
+     "w": "zu",
+     "start": 4.904,
+     "ende": 5.014
+    },
+    {
+     "w": "gehen.",
+     "start": 5.074,
+     "ende": 5.415
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Oben im Baum ist es gut getarnt.",
+   "start": 5.545,
+   "ende": 7.606,
+   "woerter": [
+    {
+     "w": "Oben",
+     "start": 5.545,
+     "ende": 5.885
+    },
+    {
+     "w": "im",
+     "start": 5.915,
+     "ende": 6.005
+    },
+    {
+     "w": "Baum",
+     "start": 6.065,
+     "ende": 6.375
+    },
+    {
+     "w": "ist",
+     "start": 6.466,
+     "ende": 6.625
+    },
+    {
+     "w": "es",
+     "start": 6.686,
+     "ende": 6.766
+    },
+    {
+     "w": "gut",
+     "start": 6.816,
+     "ende": 7.006
+    },
+    {
+     "w": "getarnt.",
+     "start": 7.056,
+     "ende": 7.606
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Aber zum Kacken klettert es ganz runter.",
+   "start": 7.836,
+   "ende": 10.979,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 7.836,
+     "ende": 8.247
+    },
+    {
+     "w": "zum",
+     "start": 8.337,
+     "ende": 8.577
+    },
+    {
+     "w": "Kacken",
+     "start": 8.707,
+     "ende": 9.188
+    },
+    {
+     "w": "klettert",
+     "start": 9.318,
+     "ende": 9.838
+    },
+    {
+     "w": "es",
+     "start": 9.918,
+     "ende": 10.038
+    },
+    {
+     "w": "ganz",
+     "start": 10.118,
+     "ende": 10.389
+    },
+    {
+     "w": "runter.",
+     "start": 10.439,
+     "ende": 10.979
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Dort drückt es alles auf einmal raus und ist danach bis zu dreißig Prozent leichter.",
+   "start": 11.21,
+   "ende": 17.114,
+   "woerter": [
+    {
+     "w": "Dort",
+     "start": 11.21,
+     "ende": 11.55
+    },
+    {
+     "w": "drückt",
+     "start": 11.64,
+     "ende": 11.97
+    },
+    {
+     "w": "es",
+     "start": 12.011,
+     "ende": 12.091
+    },
+    {
+     "w": "alles",
+     "start": 12.15,
+     "ende": 12.371
+    },
+    {
+     "w": "auf",
+     "start": 12.421,
+     "ende": 12.521
+    },
+    {
+     "w": "einmal",
+     "start": 12.58,
+     "ende": 12.811
+    },
+    {
+     "w": "raus",
+     "start": 12.851,
+     "ende": 13.201
+    },
+    {
+     "w": "und",
+     "start": 13.331,
+     "ende": 13.471
+    },
+    {
+     "w": "ist",
+     "start": 13.561,
+     "ende": 13.692
+    },
+    {
+     "w": "danach",
+     "start": 13.722,
+     "ende": 14.052
+    },
+    {
+     "w": "bis",
+     "start": 14.132,
+     "ende": 14.312
+    },
+    {
+     "w": "zu",
+     "start": 14.392,
+     "ende": 14.602
+    },
+    {
+     "w": "dreißig",
+     "start": 14.662,
+     "ende": 15.253
+    },
+    {
+     "w": "Prozent",
+     "start": 15.333,
+     "ende": 16.073
+    },
+    {
+     "w": "leichter.",
+     "start": 16.434,
+     "ende": 17.114
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Am Boden ist es leichte Beute.",
+   "start": 17.385,
+   "ende": 19.467,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 17.385,
+     "ende": 17.524
+    },
+    {
+     "w": "Boden",
+     "start": 17.574,
+     "ende": 17.965
+    },
+    {
+     "w": "ist",
+     "start": 18.045,
+     "ende": 18.236
+    },
+    {
+     "w": "es",
+     "start": 18.316,
+     "ende": 18.395
+    },
+    {
+     "w": "leichte",
+     "start": 18.486,
+     "ende": 18.846
+    },
+    {
+     "w": "Beute.",
+     "start": 18.906,
+     "ende": 19.467
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "In einer Studie wurde über die Hälfte der gestorbenen erwachsenen Tiere am Boden oder knapp darüber gerissen.",
+   "start": 19.736,
+   "ende": 26.282,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 19.736,
+     "ende": 19.877
+    },
+    {
+     "w": "einer",
+     "start": 19.927,
+     "ende": 20.127
+    },
+    {
+     "w": "Studie",
+     "start": 20.177,
+     "ende": 20.627
+    },
+    {
+     "w": "wurde",
+     "start": 20.687,
+     "ende": 20.948
+    },
+    {
+     "w": "über",
+     "start": 21.028,
+     "ende": 21.238
+    },
+    {
+     "w": "die",
+     "start": 21.278,
+     "ende": 21.388
+    },
+    {
+     "w": "Hälfte",
+     "start": 21.438,
+     "ende": 21.848
+    },
+    {
+     "w": "der",
+     "start": 21.909,
+     "ende": 22.038
+    },
+    {
+     "w": "gestorbenen",
+     "start": 22.089,
+     "ende": 22.709
+    },
+    {
+     "w": "erwachsenen",
+     "start": 22.789,
+     "ende": 23.37
+    },
+    {
+     "w": "Tiere",
+     "start": 23.429,
+     "ende": 23.8
+    },
+    {
+     "w": "am",
+     "start": 23.861,
+     "ende": 23.97
+    },
+    {
+     "w": "Boden",
+     "start": 24.05,
+     "ende": 24.501
+    },
+    {
+     "w": "oder",
+     "start": 24.591,
+     "ende": 24.831
+    },
+    {
+     "w": "knapp",
+     "start": 24.891,
+     "ende": 25.201
+    },
+    {
+     "w": "darüber",
+     "start": 25.261,
+     "ende": 25.661
+    },
+    {
+     "w": "gerissen.",
+     "start": 25.711,
+     "ende": 26.282
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Warum es nicht einfach von oben fallen lässt?",
+   "start": 26.642,
+   "ende": 29.385,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 26.642,
+     "ende": 26.942
+    },
+    {
+     "w": "es",
+     "start": 26.992,
+     "ende": 27.062
+    },
+    {
+     "w": "nicht",
+     "start": 27.113,
+     "ende": 27.303
+    },
+    {
+     "w": "einfach",
+     "start": 27.353,
+     "ende": 27.763
+    },
+    {
+     "w": "von",
+     "start": 27.804,
+     "ende": 27.973
+    },
+    {
+     "w": "oben",
+     "start": 28.104,
+     "ende": 28.454
+    },
+    {
+     "w": "fallen",
+     "start": 28.514,
+     "ende": 28.844
+    },
+    {
+     "w": "lässt?",
+     "start": 28.924,
+     "ende": 29.385
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Darüber streiten Forscher bis heute.",
+   "start": 29.465,
+   "ende": 32.067,
+   "woerter": [
+    {
+     "w": "Darüber",
+     "start": 29.465,
+     "ende": 30.045
+    },
+    {
+     "w": "streiten",
+     "start": 30.095,
+     "ende": 30.555
+    },
+    {
+     "w": "Forscher",
+     "start": 30.636,
+     "ende": 31.036
+    },
+    {
+     "w": "bis",
+     "start": 31.086,
+     "ende": 31.246
+    },
+    {
+     "w": "heute.",
+     "start": 31.326,
+     "ende": 32.067
+    }
+   ]
+  }
+ ]
+}

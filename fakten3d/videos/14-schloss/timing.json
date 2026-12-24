@@ -1,0 +1,472 @@
+{
+ "dauer": 32.857,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Das passiert in deiner Haustür, wenn du den Schlüssel reinsteckst.",
+   "start": 0.12,
+   "ende": 3.723,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 0.12,
+     "ende": 0.37
+    },
+    {
+     "w": "passiert",
+     "start": 0.43,
+     "ende": 0.78
+    },
+    {
+     "w": "in",
+     "start": 0.83,
+     "ende": 0.891
+    },
+    {
+     "w": "deiner",
+     "start": 0.93,
+     "ende": 1.161
+    },
+    {
+     "w": "Haustür,",
+     "start": 1.201,
+     "ende": 1.842
+    },
+    {
+     "w": "wenn",
+     "start": 1.902,
+     "ende": 2.132
+    },
+    {
+     "w": "du",
+     "start": 2.172,
+     "ende": 2.302
+    },
+    {
+     "w": "den",
+     "start": 2.362,
+     "ende": 2.502
+    },
+    {
+     "w": "Schlüssel",
+     "start": 2.542,
+     "ende": 2.912
+    },
+    {
+     "w": "reinsteckst.",
+     "start": 2.992,
+     "ende": 3.723
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Im Schloss sitzen kleine Stifte, jeder aus zwei Teilen.",
+   "start": 3.773,
+   "ende": 7.486,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 3.773,
+     "ende": 3.923
+    },
+    {
+     "w": "Schloss",
+     "start": 3.973,
+     "ende": 4.334
+    },
+    {
+     "w": "sitzen",
+     "start": 4.464,
+     "ende": 4.864
+    },
+    {
+     "w": "kleine",
+     "start": 4.924,
+     "ende": 5.294
+    },
+    {
+     "w": "Stifte,",
+     "start": 5.335,
+     "ende": 5.915
+    },
+    {
+     "w": "jeder",
+     "start": 6.045,
+     "ende": 6.375
+    },
+    {
+     "w": "aus",
+     "start": 6.425,
+     "ende": 6.625
+    },
+    {
+     "w": "zwei",
+     "start": 6.676,
+     "ende": 6.956
+    },
+    {
+     "w": "Teilen.",
+     "start": 7.036,
+     "ende": 7.486
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Federn drücken sie in den Zylinder, und der ist blockiert.",
+   "start": 7.847,
+   "ende": 10.899,
+   "woerter": [
+    {
+     "w": "Federn",
+     "start": 7.847,
+     "ende": 8.267
+    },
+    {
+     "w": "drücken",
+     "start": 8.307,
+     "ende": 8.648
+    },
+    {
+     "w": "sie",
+     "start": 8.687,
+     "ende": 8.807
+    },
+    {
+     "w": "in",
+     "start": 8.848,
+     "ende": 8.917
+    },
+    {
+     "w": "den",
+     "start": 8.958,
+     "ende": 9.067
+    },
+    {
+     "w": "Zylinder,",
+     "start": 9.128,
+     "ende": 9.638
+    },
+    {
+     "w": "und",
+     "start": 9.688,
+     "ende": 9.808
+    },
+    {
+     "w": "der",
+     "start": 9.848,
+     "ende": 10.048
+    },
+    {
+     "w": "ist",
+     "start": 10.098,
+     "ende": 10.209
+    },
+    {
+     "w": "blockiert.",
+     "start": 10.259,
+     "ende": 10.899
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Dein Schlüssel verschiebt jeden Stift genau so weit, dass alle Trennlinien auf einer Höhe liegen.",
+   "start": 11.26,
+   "ende": 17.765,
+   "woerter": [
+    {
+     "w": "Dein",
+     "start": 11.26,
+     "ende": 11.54
+    },
+    {
+     "w": "Schlüssel",
+     "start": 11.579,
+     "ende": 12.03
+    },
+    {
+     "w": "verschiebt",
+     "start": 12.111,
+     "ende": 12.58
+    },
+    {
+     "w": "jeden",
+     "start": 12.711,
+     "ende": 13.031
+    },
+    {
+     "w": "Stift",
+     "start": 13.071,
+     "ende": 13.392
+    },
+    {
+     "w": "genau",
+     "start": 13.442,
+     "ende": 13.811
+    },
+    {
+     "w": "so",
+     "start": 13.892,
+     "ende": 14.102
+    },
+    {
+     "w": "weit,",
+     "start": 14.182,
+     "ende": 14.673
+    },
+    {
+     "w": "dass",
+     "start": 14.842,
+     "ende": 15.062
+    },
+    {
+     "w": "alle",
+     "start": 15.192,
+     "ende": 15.483
+    },
+    {
+     "w": "Trennlinien",
+     "start": 15.543,
+     "ende": 16.304
+    },
+    {
+     "w": "auf",
+     "start": 16.364,
+     "ende": 16.494
+    },
+    {
+     "w": "einer",
+     "start": 16.574,
+     "ende": 16.824
+    },
+    {
+     "w": "Höhe",
+     "start": 16.874,
+     "ende": 17.174
+    },
+    {
+     "w": "liegen.",
+     "start": 17.254,
+     "ende": 17.765
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Jetzt lässt sich der Zylinder drehen.",
+   "start": 18.036,
+   "ende": 20.417,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 18.036,
+     "ende": 18.496
+    },
+    {
+     "w": "lässt",
+     "start": 18.686,
+     "ende": 19.016
+    },
+    {
+     "w": "sich",
+     "start": 19.046,
+     "ende": 19.236
+    },
+    {
+     "w": "der",
+     "start": 19.297,
+     "ende": 19.397
+    },
+    {
+     "w": "Zylinder",
+     "start": 19.476,
+     "ende": 19.927
+    },
+    {
+     "w": "drehen.",
+     "start": 19.957,
+     "ende": 20.417
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Ist nur eine Kerbe einen halben Millimeter falsch, blockiert ein Stift, und nichts geht.",
+   "start": 20.607,
+   "ende": 25.902,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 20.607,
+     "ende": 20.808
+    },
+    {
+     "w": "nur",
+     "start": 20.858,
+     "ende": 20.978
+    },
+    {
+     "w": "eine",
+     "start": 21.008,
+     "ende": 21.178
+    },
+    {
+     "w": "Kerbe",
+     "start": 21.238,
+     "ende": 21.658
+    },
+    {
+     "w": "einen",
+     "start": 21.709,
+     "ende": 21.888
+    },
+    {
+     "w": "halben",
+     "start": 22.018,
+     "ende": 22.319
+    },
+    {
+     "w": "Millimeter",
+     "start": 22.349,
+     "ende": 22.94
+    },
+    {
+     "w": "falsch,",
+     "start": 22.999,
+     "ende": 23.54
+    },
+    {
+     "w": "blockiert",
+     "start": 23.73,
+     "ende": 24.211
+    },
+    {
+     "w": "ein",
+     "start": 24.261,
+     "ende": 24.361
+    },
+    {
+     "w": "Stift,",
+     "start": 24.411,
+     "ende": 24.881
+    },
+    {
+     "w": "und",
+     "start": 25.011,
+     "ende": 25.161
+    },
+    {
+     "w": "nichts",
+     "start": 25.201,
+     "ende": 25.492
+    },
+    {
+     "w": "geht.",
+     "start": 25.542,
+     "ende": 25.902
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Die Idee ist uralt.",
+   "start": 26.092,
+   "ende": 27.534,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 26.092,
+     "ende": 26.252
+    },
+    {
+     "w": "Idee",
+     "start": 26.292,
+     "ende": 26.583
+    },
+    {
+     "w": "ist",
+     "start": 26.623,
+     "ende": 26.773
+    },
+    {
+     "w": "uralt.",
+     "start": 26.903,
+     "ende": 27.534
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Schon im römischen Ägypten gab es Türschlösser mit Stiften.",
+   "start": 27.593,
+   "ende": 31.336,
+   "woerter": [
+    {
+     "w": "Schon",
+     "start": 27.593,
+     "ende": 27.814
+    },
+    {
+     "w": "im",
+     "start": 27.854,
+     "ende": 27.934
+    },
+    {
+     "w": "römischen",
+     "start": 28.014,
+     "ende": 28.444
+    },
+    {
+     "w": "Ägypten",
+     "start": 28.504,
+     "ende": 29.104
+    },
+    {
+     "w": "gab",
+     "start": 29.195,
+     "ende": 29.455
+    },
+    {
+     "w": "es",
+     "start": 29.515,
+     "ende": 29.595
+    },
+    {
+     "w": "Türschlösser",
+     "start": 29.686,
+     "ende": 30.476
+    },
+    {
+     "w": "mit",
+     "start": 30.526,
+     "ende": 30.666
+    },
+    {
+     "w": "Stiften.",
+     "start": 30.706,
+     "ende": 31.336
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Aus Holz.",
+   "start": 31.467,
+   "ende": 32.307,
+   "woerter": [
+    {
+     "w": "Aus",
+     "start": 31.467,
+     "ende": 31.667
+    },
+    {
+     "w": "Holz.",
+     "start": 31.747,
+     "ende": 32.307
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "dauer": 33.498,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Sekundenkleber klebt sofort an deinen Fingern.",
+   "start": 0.12,
+   "ende": 2.832,
+   "woerter": [
+    {
+     "w": "Sekundenkleber",
+     "start": 0.12,
+     "ende": 1.061
+    },
+    {
+     "w": "klebt",
+     "start": 1.141,
+     "ende": 1.442
+    },
+    {
+     "w": "sofort",
+     "start": 1.471,
+     "ende": 1.872
+    },
+    {
+     "w": "an",
+     "start": 1.922,
+     "ende": 1.992
+    },
+    {
+     "w": "deinen",
+     "start": 2.042,
+     "ende": 2.272
+    },
+    {
+     "w": "Fingern.",
+     "start": 2.362,
+     "ende": 2.832
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Nur nicht in seiner eigenen Tube.",
+   "start": 3.023,
+   "ende": 5.034,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 3.023,
+     "ende": 3.233
+    },
+    {
+     "w": "nicht",
+     "start": 3.263,
+     "ende": 3.493
+    },
+    {
+     "w": "in",
+     "start": 3.553,
+     "ende": 3.633
+    },
+    {
+     "w": "seiner",
+     "start": 3.693,
+     "ende": 4.004
+    },
+    {
+     "w": "eigenen",
+     "start": 4.063,
+     "ende": 4.464
+    },
+    {
+     "w": "Tube.",
+     "start": 4.514,
+     "ende": 5.034
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Warum?",
+   "start": 5.085,
+   "ende": 5.615,
+   "woerter": [
+    {
+     "w": "Warum?",
+     "start": 5.085,
+     "ende": 5.615
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Weil er gar nicht trocknet.",
+   "start": 5.745,
+   "ende": 7.086,
+   "woerter": [
+    {
+     "w": "Weil",
+     "start": 5.745,
+     "ende": 5.955
+    },
+    {
+     "w": "er",
+     "start": 6.005,
+     "ende": 6.065
+    },
+    {
+     "w": "gar",
+     "start": 6.115,
+     "ende": 6.245
+    },
+    {
+     "w": "nicht",
+     "start": 6.286,
+     "ende": 6.466
+    },
+    {
+     "w": "trocknet.",
+     "start": 6.496,
+     "ende": 7.086
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Er braucht Feuchtigkeit.",
+   "start": 7.216,
+   "ende": 9.188,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 7.216,
+     "ende": 7.497
+    },
+    {
+     "w": "braucht",
+     "start": 7.626,
+     "ende": 8.067
+    },
+    {
+     "w": "Feuchtigkeit.",
+     "start": 8.197,
+     "ende": 9.188
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "In der Tube bleibt er flüssig, weil dort kaum welche ist und ein bisschen Säure ihn bremst.",
+   "start": 9.318,
+   "ende": 14.202,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 9.318,
+     "ende": 9.458
+    },
+    {
+     "w": "der",
+     "start": 9.498,
+     "ende": 9.608
+    },
+    {
+     "w": "Tube",
+     "start": 9.658,
+     "ende": 9.959
+    },
+    {
+     "w": "bleibt",
+     "start": 9.998,
+     "ende": 10.279
+    },
+    {
+     "w": "er",
+     "start": 10.319,
+     "ende": 10.379
+    },
+    {
+     "w": "flüssig,",
+     "start": 10.429,
+     "ende": 10.899
+    },
+    {
+     "w": "weil",
+     "start": 10.939,
+     "ende": 11.099
+    },
+    {
+     "w": "dort",
+     "start": 11.16,
+     "ende": 11.349
+    },
+    {
+     "w": "kaum",
+     "start": 11.41,
+     "ende": 11.629
+    },
+    {
+     "w": "welche",
+     "start": 11.69,
+     "ende": 12.011
+    },
+    {
+     "w": "ist",
+     "start": 12.061,
+     "ende": 12.271
+    },
+    {
+     "w": "und",
+     "start": 12.33,
+     "ende": 12.441
+    },
+    {
+     "w": "ein",
+     "start": 12.501,
+     "ende": 12.591
+    },
+    {
+     "w": "bisschen",
+     "start": 12.641,
+     "ende": 12.981
+    },
+    {
+     "w": "Säure",
+     "start": 13.041,
+     "ende": 13.401
+    },
+    {
+     "w": "ihn",
+     "start": 13.461,
+     "ende": 13.561
+    },
+    {
+     "w": "bremst.",
+     "start": 13.611,
+     "ende": 14.202
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Kommt er raus, reicht der hauchdünne Wasserfilm, der auf fast jeder Oberfläche liegt.",
+   "start": 14.562,
+   "ende": 20.818,
+   "woerter": [
+    {
+     "w": "Kommt",
+     "start": 14.562,
+     "ende": 14.803
+    },
+    {
+     "w": "er",
+     "start": 14.843,
+     "ende": 14.913
+    },
+    {
+     "w": "raus,",
+     "start": 14.953,
+     "ende": 15.443
+    },
+    {
+     "w": "reicht",
+     "start": 15.634,
+     "ende": 16.023
+    },
+    {
+     "w": "der",
+     "start": 16.124,
+     "ende": 16.314
+    },
+    {
+     "w": "hauchdünne",
+     "start": 16.394,
+     "ende": 17.145
+    },
+    {
+     "w": "Wasserfilm,",
+     "start": 17.204,
+     "ende": 18.046
+    },
+    {
+     "w": "der",
+     "start": 18.096,
+     "ende": 18.316
+    },
+    {
+     "w": "auf",
+     "start": 18.376,
+     "ende": 18.526
+    },
+    {
+     "w": "fast",
+     "start": 18.606,
+     "ende": 18.936
+    },
+    {
+     "w": "jeder",
+     "start": 19.067,
+     "ende": 19.447
+    },
+    {
+     "w": "Oberfläche",
+     "start": 19.527,
+     "ende": 20.237
+    },
+    {
+     "w": "liegt.",
+     "start": 20.298,
+     "ende": 20.818
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "In Sekunden haken sich die Moleküle zu langen Ketten zusammen.",
+   "start": 21.179,
+   "ende": 25.542,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 21.179,
+     "ende": 21.329
+    },
+    {
+     "w": "Sekunden",
+     "start": 21.379,
+     "ende": 22.069
+    },
+    {
+     "w": "haken",
+     "start": 22.199,
+     "ende": 22.66
+    },
+    {
+     "w": "sich",
+     "start": 22.71,
+     "ende": 22.91
+    },
+    {
+     "w": "die",
+     "start": 22.97,
+     "ende": 23.06
+    },
+    {
+     "w": "Moleküle",
+     "start": 23.11,
+     "ende": 23.83
+    },
+    {
+     "w": "zu",
+     "start": 23.911,
+     "ende": 24.081
+    },
+    {
+     "w": "langen",
+     "start": 24.171,
+     "ende": 24.461
+    },
+    {
+     "w": "Ketten",
+     "start": 24.542,
+     "ende": 24.872
+    },
+    {
+     "w": "zusammen.",
+     "start": 24.931,
+     "ende": 25.542
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Und deine Haut ist immer ein bisschen feucht.",
+   "start": 25.903,
+   "ende": 28.404,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 25.903,
+     "ende": 26.042
+    },
+    {
+     "w": "deine",
+     "start": 26.073,
+     "ende": 26.273
+    },
+    {
+     "w": "Haut",
+     "start": 26.323,
+     "ende": 26.653
+    },
+    {
+     "w": "ist",
+     "start": 26.733,
+     "ende": 26.904
+    },
+    {
+     "w": "immer",
+     "start": 26.983,
+     "ende": 27.173
+    },
+    {
+     "w": "ein",
+     "start": 27.213,
+     "ende": 27.314
+    },
+    {
+     "w": "bisschen",
+     "start": 27.364,
+     "ende": 27.724
+    },
+    {
+     "w": "feucht.",
+     "start": 27.804,
+     "ende": 28.404
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Also Deckel wieder drauf, sonst wird irgendwann die ganze Tube hart.",
+   "start": 28.465,
+   "ende": 32.948,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 28.465,
+     "ende": 28.845
+    },
+    {
+     "w": "Deckel",
+     "start": 29.015,
+     "ende": 29.355
+    },
+    {
+     "w": "wieder",
+     "start": 29.395,
+     "ende": 29.636
+    },
+    {
+     "w": "drauf,",
+     "start": 29.666,
+     "ende": 30.136
+    },
+    {
+     "w": "sonst",
+     "start": 30.166,
+     "ende": 30.417
+    },
+    {
+     "w": "wird",
+     "start": 30.456,
+     "ende": 30.636
+    },
+    {
+     "w": "irgendwann",
+     "start": 30.697,
+     "ende": 31.267
+    },
+    {
+     "w": "die",
+     "start": 31.327,
+     "ende": 31.437
+    },
+    {
+     "w": "ganze",
+     "start": 31.477,
+     "ende": 31.828
+    },
+    {
+     "w": "Tube",
+     "start": 31.878,
+     "ende": 32.248
+    },
+    {
+     "w": "hart.",
+     "start": 32.298,
+     "ende": 32.948
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "dauer": 34.298,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieses Pferd konnte angeblich rechnen.",
+   "start": 0.12,
+   "ende": 2.582,
+   "woerter": [
+    {
+     "w": "Dieses",
+     "start": 0.12,
+     "ende": 0.5
+    },
+    {
+     "w": "Pferd",
+     "start": 0.561,
+     "ende": 0.891
+    },
+    {
+     "w": "konnte",
+     "start": 0.951,
+     "ende": 1.271
+    },
+    {
+     "w": "angeblich",
+     "start": 1.351,
+     "ende": 1.981
+    },
+    {
+     "w": "rechnen.",
+     "start": 2.042,
+     "ende": 2.582
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Berlin, 1904. Fragst du Hans, was drei plus vier ist, klopft er siebenmal mit dem Huf.",
+   "start": 2.712,
+   "ende": 9.268,
+   "woerter": [
+    {
+     "w": "Berlin,",
+     "start": 2.712,
+     "ende": 3.292
+    },
+    {
+     "w": "1904.",
+     "start": 3.423,
+     "ende": 4.684
+    },
+    {
+     "w": "Fragst",
+     "start": 4.914,
+     "ende": 5.315
+    },
+    {
+     "w": "du",
+     "start": 5.344,
+     "ende": 5.404
+    },
+    {
+     "w": "Hans,",
+     "start": 5.465,
+     "ende": 5.775
+    },
+    {
+     "w": "was",
+     "start": 5.815,
+     "ende": 6.005
+    },
+    {
+     "w": "drei",
+     "start": 6.065,
+     "ende": 6.336
+    },
+    {
+     "w": "plus",
+     "start": 6.416,
+     "ende": 6.676
+    },
+    {
+     "w": "vier",
+     "start": 6.755,
+     "ende": 6.986
+    },
+    {
+     "w": "ist,",
+     "start": 7.046,
+     "ende": 7.256
+    },
+    {
+     "w": "klopft",
+     "start": 7.306,
+     "ende": 7.677
+    },
+    {
+     "w": "er",
+     "start": 7.736,
+     "ende": 7.806
+    },
+    {
+     "w": "siebenmal",
+     "start": 7.857,
+     "ende": 8.407
+    },
+    {
+     "w": "mit",
+     "start": 8.457,
+     "ende": 8.607
+    },
+    {
+     "w": "dem",
+     "start": 8.637,
+     "ende": 8.778
+    },
+    {
+     "w": "Huf.",
+     "start": 8.837,
+     "ende": 9.268
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Eine Kommission prüft ihn und findet keinen Trick.",
+   "start": 9.628,
+   "ende": 12.53,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 9.628,
+     "ende": 9.848
+    },
+    {
+     "w": "Kommission",
+     "start": 9.898,
+     "ende": 10.369
+    },
+    {
+     "w": "prüft",
+     "start": 10.429,
+     "ende": 10.829
+    },
+    {
+     "w": "ihn",
+     "start": 10.889,
+     "ende": 11.039
+    },
+    {
+     "w": "und",
+     "start": 11.129,
+     "ende": 11.249
+    },
+    {
+     "w": "findet",
+     "start": 11.31,
+     "ende": 11.65
+    },
+    {
+     "w": "keinen",
+     "start": 11.71,
+     "ende": 12.0
+    },
+    {
+     "w": "Trick.",
+     "start": 12.13,
+     "ende": 12.53
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Dann hat der Forscher Oskar Pfungst eine Idee.",
+   "start": 12.891,
+   "ende": 15.763,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 12.891,
+     "ende": 13.221
+    },
+    {
+     "w": "hat",
+     "start": 13.311,
+     "ende": 13.511
+    },
+    {
+     "w": "der",
+     "start": 13.542,
+     "ende": 13.652
+    },
+    {
+     "w": "Forscher",
+     "start": 13.711,
+     "ende": 14.112
+    },
+    {
+     "w": "Oskar",
+     "start": 14.172,
+     "ende": 14.512
+    },
+    {
+     "w": "Pfungst",
+     "start": 14.542,
+     "ende": 14.953
+    },
+    {
+     "w": "eine",
+     "start": 15.012,
+     "ende": 15.183
+    },
+    {
+     "w": "Idee.",
+     "start": 15.233,
+     "ende": 15.763
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Er lässt Leute fragen, die die Antwort selbst nicht kennen.",
+   "start": 16.034,
+   "ende": 20.067,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 16.034,
+     "ende": 16.154
+    },
+    {
+     "w": "lässt",
+     "start": 16.193,
+     "ende": 16.423
+    },
+    {
+     "w": "Leute",
+     "start": 16.484,
+     "ende": 16.794
+    },
+    {
+     "w": "fragen,",
+     "start": 16.844,
+     "ende": 17.345
+    },
+    {
+     "w": "die",
+     "start": 17.374,
+     "ende": 17.515
+    },
+    {
+     "w": "die",
+     "start": 17.565,
+     "ende": 17.675
+    },
+    {
+     "w": "Antwort",
+     "start": 17.735,
+     "ende": 18.205
+    },
+    {
+     "w": "selbst",
+     "start": 18.266,
+     "ende": 18.766
+    },
+    {
+     "w": "nicht",
+     "start": 18.956,
+     "ende": 19.336
+    },
+    {
+     "w": "kennen.",
+     "start": 19.527,
+     "ende": 20.067
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Plötzlich liegt Hans meistens falsch.",
+   "start": 20.257,
+   "ende": 22.599,
+   "woerter": [
+    {
+     "w": "Plötzlich",
+     "start": 20.257,
+     "ende": 20.888
+    },
+    {
+     "w": "liegt",
+     "start": 20.967,
+     "ende": 21.148
+    },
+    {
+     "w": "Hans",
+     "start": 21.228,
+     "ende": 21.518
+    },
+    {
+     "w": "meistens",
+     "start": 21.598,
+     "ende": 22.069
+    },
+    {
+     "w": "falsch.",
+     "start": 22.129,
+     "ende": 22.599
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Er konnte nicht rechnen.",
+   "start": 22.679,
+   "ende": 23.98,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 22.679,
+     "ende": 22.799
+    },
+    {
+     "w": "konnte",
+     "start": 22.849,
+     "ende": 23.14
+    },
+    {
+     "w": "nicht",
+     "start": 23.19,
+     "ende": 23.39
+    },
+    {
+     "w": "rechnen.",
+     "start": 23.44,
+     "ende": 23.98
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Er konnte Menschen lesen.",
+   "start": 24.111,
+   "ende": 25.572,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 24.111,
+     "ende": 24.23
+    },
+    {
+     "w": "konnte",
+     "start": 24.271,
+     "ende": 24.561
+    },
+    {
+     "w": "Menschen",
+     "start": 24.621,
+     "ende": 25.011
+    },
+    {
+     "w": "lesen.",
+     "start": 25.072,
+     "ende": 25.572
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Beim richtigen Klopfer hob der Frager leicht den Kopf, und Hans hörte auf.",
+   "start": 25.932,
+   "ende": 30.786,
+   "woerter": [
+    {
+     "w": "Beim",
+     "start": 25.932,
+     "ende": 26.132
+    },
+    {
+     "w": "richtigen",
+     "start": 26.212,
+     "ende": 26.612
+    },
+    {
+     "w": "Klopfer",
+     "start": 26.673,
+     "ende": 27.243
+    },
+    {
+     "w": "hob",
+     "start": 27.323,
+     "ende": 27.563
+    },
+    {
+     "w": "der",
+     "start": 27.643,
+     "ende": 27.764
+    },
+    {
+     "w": "Frager",
+     "start": 27.823,
+     "ende": 28.294
+    },
+    {
+     "w": "leicht",
+     "start": 28.354,
+     "ende": 28.644
+    },
+    {
+     "w": "den",
+     "start": 28.674,
+     "ende": 28.794
+    },
+    {
+     "w": "Kopf,",
+     "start": 28.874,
+     "ende": 29.295
+    },
+    {
+     "w": "und",
+     "start": 29.335,
+     "ende": 29.515
+    },
+    {
+     "w": "Hans",
+     "start": 29.605,
+     "ende": 29.916
+    },
+    {
+     "w": "hörte",
+     "start": 29.966,
+     "ende": 30.296
+    },
+    {
+     "w": "auf.",
+     "start": 30.356,
+     "ende": 30.786
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Nicht mal sein Besitzer hatte das gemerkt.",
+   "start": 31.147,
+   "ende": 33.748,
+   "woerter": [
+    {
+     "w": "Nicht",
+     "start": 31.147,
+     "ende": 31.447
+    },
+    {
+     "w": "mal",
+     "start": 31.507,
+     "ende": 31.727
+    },
+    {
+     "w": "sein",
+     "start": 31.807,
+     "ende": 31.998
+    },
+    {
+     "w": "Besitzer",
+     "start": 32.057,
+     "ende": 32.578
+    },
+    {
+     "w": "hatte",
+     "start": 32.617,
+     "ende": 32.838
+    },
+    {
+     "w": "das",
+     "start": 32.898,
+     "ende": 33.068
+    },
+    {
+     "w": "gemerkt.",
+     "start": 33.129,
+     "ende": 33.748
+    }
+   ]
+  }
+ ]
+}

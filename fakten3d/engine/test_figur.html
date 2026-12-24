@@ -1,0 +1,15 @@
+<body style="margin:0;background:#888"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {Mensch} from './mensch.js';
+const W=1600,H=900,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.0;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#9cc4e6');s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.55;
+const l=new T.DirectionalLight('#fff0da',3.2);l.position.set(2.5,4.5,4);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=5;l.shadow.normalBias=.012;l.shadow.bias=-.0004;for(const k of ['left','bottom'])l.shadow.camera[k]=-3;for(const k of ['right','top'])l.shadow.camera[k]=3;s.add(l);
+const p=new T.Mesh(new T.PlaneGeometry(30,30),new T.MeshStandardMaterial({color:'#c9b69d'}));p.rotation.x=-Math.PI/2;p.receiveShadow=true;s.add(p);
+const t0=performance.now();
+const O=[{},{haar:'lang',frau:true,haarfarbe:'#6b3a1c',oben:'#d2553f',auge:'#3f6f4a'},{haut:'braun',haar:'locken',haarfarbe:'#17100c',oben:'#e0a52e',hose:'kurz'},{haar:'glatze',bart:'voll',bauch:1,oben:'#4f8f62',aermel:'lang',haarfarbe:'#7a4a26',brille:true},{haut:'dunkel',haar:'scheitel',haarfarbe:'#120c0a',jacke:true,aermel:'lang',oben:'#2f3d58'}];
+const M=O.map((o,i)=>{const m=new Mensch(o);m.position.x=(i-2)*.95;s.add(m);return m});console.log('bau ms',performance.now()-t0);
+const c=new T.PerspectiveCamera(30,W/H,.05,100);
+window.bild=(n)=>{M[0].stehen(0);M[1].stehen(1).hand('r',M[1]._p(-.35,1.55,.3),{finger:[0,1,0],flaeche:[0,0,1]}).finger('r',.05);M[2].gehen(.2);M[3].stehen(0);M[3].hand('l',M[3]._p(.1,1.35,.55),{finger:[0,.2,1],flaeche:[-1,0,0]}).finger('l',1,{zei:0});M[4].gehen(.6,{rennen:1});
+ M[0].mimik({laecheln:.6});M[1].mimik({offen:.7,laecheln:.6,braue:.8,lid:1.2});M[2].mimik({offen:.3,laecheln:-.6,zorn:-.8,braue:.5});M[3].mimik({zorn:.9,laecheln:-.5});M[4].mimik({offen:1,lid:1.35,braue:1});
+ if(n===0){c.position.set(0,1.2,6.3);c.lookAt(0,.95,0)}else if(n===9){c.position.set(1.4,1.6,1);c.lookAt(1,1.3,0)}else{const q=M[n-1].k.kopf.getWorldPosition(new T.Vector3());c.position.set(q.x+.25,q.y+.05,q.z+1.05);c.lookAt(q.x,q.y+.02,q.z)}r.render(s,c)};window.ok=1;
+</script>

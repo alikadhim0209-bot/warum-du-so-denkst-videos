@@ -1,0 +1,480 @@
+{
+ "dauer": 40.424,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Zwei Familien fliehen im selbstgenähten Ballon aus der DDR.",
+   "start": 0.12,
+   "ende": 4.544,
+   "woerter": [
+    {
+     "w": "Zwei",
+     "start": 0.12,
+     "ende": 0.45
+    },
+    {
+     "w": "Familien",
+     "start": 0.511,
+     "ende": 1.011
+    },
+    {
+     "w": "fliehen",
+     "start": 1.091,
+     "ende": 1.391
+    },
+    {
+     "w": "im",
+     "start": 1.471,
+     "ende": 1.581
+    },
+    {
+     "w": "selbstgenähten",
+     "start": 1.672,
+     "ende": 2.462
+    },
+    {
+     "w": "Ballon",
+     "start": 2.522,
+     "ende": 2.932
+    },
+    {
+     "w": "aus",
+     "start": 3.023,
+     "ende": 3.292
+    },
+    {
+     "w": "der",
+     "start": 3.373,
+     "ende": 3.553
+    },
+    {
+     "w": "DDR.",
+     "start": 3.653,
+     "ende": 4.544
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Thüringen, 1979. Genäht wird heimlich, auf einer alten Nähmaschine.",
+   "start": 4.584,
+   "ende": 11.26,
+   "woerter": [
+    {
+     "w": "Thüringen,",
+     "start": 4.584,
+     "ende": 5.385
+    },
+    {
+     "w": "1979.",
+     "start": 5.654,
+     "ende": 7.967
+    },
+    {
+     "w": "Genäht",
+     "start": 8.237,
+     "ende": 8.598
+    },
+    {
+     "w": "wird",
+     "start": 8.657,
+     "ende": 8.807
+    },
+    {
+     "w": "heimlich,",
+     "start": 8.858,
+     "ende": 9.418
+    },
+    {
+     "w": "auf",
+     "start": 9.458,
+     "ende": 9.698
+    },
+    {
+     "w": "einer",
+     "start": 9.788,
+     "ende": 10.009
+    },
+    {
+     "w": "alten",
+     "start": 10.048,
+     "ende": 10.409
+    },
+    {
+     "w": "Nähmaschine.",
+     "start": 10.448,
+     "ende": 11.26
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Der erste Fluchtversuch scheitert kurz vor der Grenze.",
+   "start": 11.62,
+   "ende": 14.583,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 11.62,
+     "ende": 11.79
+    },
+    {
+     "w": "erste",
+     "start": 11.84,
+     "ende": 12.091
+    },
+    {
+     "w": "Fluchtversuch",
+     "start": 12.141,
+     "ende": 12.871
+    },
+    {
+     "w": "scheitert",
+     "start": 12.901,
+     "ende": 13.331
+    },
+    {
+     "w": "kurz",
+     "start": 13.392,
+     "ende": 13.661
+    },
+    {
+     "w": "vor",
+     "start": 13.702,
+     "ende": 13.822
+    },
+    {
+     "w": "der",
+     "start": 13.861,
+     "ende": 13.962
+    },
+    {
+     "w": "Grenze.",
+     "start": 14.012,
+     "ende": 14.583
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Jetzt fahndet die Stasi nach den Unbekannten.",
+   "start": 14.893,
+   "ende": 17.816,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 14.893,
+     "ende": 15.273
+    },
+    {
+     "w": "fahndet",
+     "start": 15.404,
+     "ende": 15.854
+    },
+    {
+     "w": "die",
+     "start": 15.884,
+     "ende": 15.994
+    },
+    {
+     "w": "Stasi",
+     "start": 16.034,
+     "ende": 16.524
+    },
+    {
+     "w": "nach",
+     "start": 16.604,
+     "ende": 16.824
+    },
+    {
+     "w": "den",
+     "start": 16.874,
+     "ende": 16.995
+    },
+    {
+     "w": "Unbekannten.",
+     "start": 17.085,
+     "ende": 17.816
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Also kaufen sie neuen Stoff in vielen kleinen Mengen, an verschiedenen Orten.",
+   "start": 17.896,
+   "ende": 23.04,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 17.896,
+     "ende": 18.326
+    },
+    {
+     "w": "kaufen",
+     "start": 18.406,
+     "ende": 18.867
+    },
+    {
+     "w": "sie",
+     "start": 18.917,
+     "ende": 19.067
+    },
+    {
+     "w": "neuen",
+     "start": 19.147,
+     "ende": 19.477
+    },
+    {
+     "w": "Stoff",
+     "start": 19.537,
+     "ende": 19.857
+    },
+    {
+     "w": "in",
+     "start": 19.948,
+     "ende": 20.067
+    },
+    {
+     "w": "vielen",
+     "start": 20.157,
+     "ende": 20.567
+    },
+    {
+     "w": "kleinen",
+     "start": 20.628,
+     "ende": 21.079
+    },
+    {
+     "w": "Mengen,",
+     "start": 21.158,
+     "ende": 21.518
+    },
+    {
+     "w": "an",
+     "start": 21.559,
+     "ende": 21.679
+    },
+    {
+     "w": "verschiedenen",
+     "start": 21.769,
+     "ende": 22.389
+    },
+    {
+     "w": "Orten.",
+     "start": 22.49,
+     "ende": 23.04
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Nach wenigen Wochen ist der Ballon fertig, achtundzwanzig Meter hoch.",
+   "start": 23.4,
+   "ende": 27.654,
+   "woerter": [
+    {
+     "w": "Nach",
+     "start": 23.4,
+     "ende": 23.62
+    },
+    {
+     "w": "wenigen",
+     "start": 23.661,
+     "ende": 24.071
+    },
+    {
+     "w": "Wochen",
+     "start": 24.111,
+     "ende": 24.441
+    },
+    {
+     "w": "ist",
+     "start": 24.501,
+     "ende": 24.642
+    },
+    {
+     "w": "der",
+     "start": 24.672,
+     "ende": 24.772
+    },
+    {
+     "w": "Ballon",
+     "start": 24.831,
+     "ende": 25.142
+    },
+    {
+     "w": "fertig,",
+     "start": 25.222,
+     "ende": 25.812
+    },
+    {
+     "w": "achtundzwanzig",
+     "start": 26.003,
+     "ende": 26.913
+    },
+    {
+     "w": "Meter",
+     "start": 26.963,
+     "ende": 27.293
+    },
+    {
+     "w": "hoch.",
+     "start": 27.323,
+     "ende": 27.654
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Nachts steigen acht Menschen auf, vier davon Kinder.",
+   "start": 28.014,
+   "ende": 32.287,
+   "woerter": [
+    {
+     "w": "Nachts",
+     "start": 28.014,
+     "ende": 28.554
+    },
+    {
+     "w": "steigen",
+     "start": 28.685,
+     "ende": 29.145
+    },
+    {
+     "w": "acht",
+     "start": 29.225,
+     "ende": 29.505
+    },
+    {
+     "w": "Menschen",
+     "start": 29.595,
+     "ende": 29.966
+    },
+    {
+     "w": "auf,",
+     "start": 30.055,
+     "ende": 30.596
+    },
+    {
+     "w": "vier",
+     "start": 30.726,
+     "ende": 31.097
+    },
+    {
+     "w": "davon",
+     "start": 31.177,
+     "ende": 31.607
+    },
+    {
+     "w": "Kinder.",
+     "start": 31.687,
+     "ende": 32.287
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Nach achtundzwanzig Minuten landen sie im Dunkeln.",
+   "start": 32.517,
+   "ende": 36.171,
+   "woerter": [
+    {
+     "w": "Nach",
+     "start": 32.517,
+     "ende": 32.768
+    },
+    {
+     "w": "achtundzwanzig",
+     "start": 32.828,
+     "ende": 33.748
+    },
+    {
+     "w": "Minuten",
+     "start": 33.798,
+     "ende": 34.439
+    },
+    {
+     "w": "landen",
+     "start": 34.629,
+     "ende": 35.11
+    },
+    {
+     "w": "sie",
+     "start": 35.19,
+     "ende": 35.361
+    },
+    {
+     "w": "im",
+     "start": 35.411,
+     "ende": 35.511
+    },
+    {
+     "w": "Dunkeln.",
+     "start": 35.6,
+     "ende": 36.171
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Sind wir im Westen, fragen sie zwei Polizisten.",
+   "start": 36.261,
+   "ende": 39.223,
+   "woerter": [
+    {
+     "w": "Sind",
+     "start": 36.261,
+     "ende": 36.511
+    },
+    {
+     "w": "wir",
+     "start": 36.551,
+     "ende": 36.681
+    },
+    {
+     "w": "im",
+     "start": 36.711,
+     "ende": 36.781
+    },
+    {
+     "w": "Westen,",
+     "start": 36.842,
+     "ende": 37.372
+    },
+    {
+     "w": "fragen",
+     "start": 37.462,
+     "ende": 37.862
+    },
+    {
+     "w": "sie",
+     "start": 37.892,
+     "ende": 38.012
+    },
+    {
+     "w": "zwei",
+     "start": 38.062,
+     "ende": 38.292
+    },
+    {
+     "w": "Polizisten.",
+     "start": 38.373,
+     "ende": 39.223
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Ja.",
+   "start": 39.273,
+   "ende": 39.874,
+   "woerter": [
+    {
+     "w": "Ja.",
+     "start": 39.273,
+     "ende": 39.874
+    }
+   ]
+  }
+ ]
+}

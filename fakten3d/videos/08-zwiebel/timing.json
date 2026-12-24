@@ -1,0 +1,475 @@
+{
+ "dauer": 33.298,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Warum bringt dich eine Zwiebel zum Weinen?",
+   "start": 0.12,
+   "ende": 2.352,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 0.12,
+     "ende": 0.5
+    },
+    {
+     "w": "bringt",
+     "start": 0.541,
+     "ende": 0.8
+    },
+    {
+     "w": "dich",
+     "start": 0.83,
+     "ende": 0.98
+    },
+    {
+     "w": "eine",
+     "start": 1.031,
+     "ende": 1.201
+    },
+    {
+     "w": "Zwiebel",
+     "start": 1.261,
+     "ende": 1.621
+    },
+    {
+     "w": "zum",
+     "start": 1.681,
+     "ende": 1.811
+    },
+    {
+     "w": "Weinen?",
+     "start": 1.872,
+     "ende": 2.352
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Solange sie ganz ist, passiert nichts.",
+   "start": 2.482,
+   "ende": 4.564,
+   "woerter": [
+    {
+     "w": "Solange",
+     "start": 2.482,
+     "ende": 2.873
+    },
+    {
+     "w": "sie",
+     "start": 2.912,
+     "ende": 3.023
+    },
+    {
+     "w": "ganz",
+     "start": 3.073,
+     "ende": 3.353
+    },
+    {
+     "w": "ist,",
+     "start": 3.413,
+     "ende": 3.593
+    },
+    {
+     "w": "passiert",
+     "start": 3.633,
+     "ende": 4.054
+    },
+    {
+     "w": "nichts.",
+     "start": 4.104,
+     "ende": 4.564
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Aber eine Zwiebel besteht aus Millionen kleiner Zellen.",
+   "start": 4.614,
+   "ende": 7.936,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 4.614,
+     "ende": 4.894
+    },
+    {
+     "w": "eine",
+     "start": 4.934,
+     "ende": 5.114
+    },
+    {
+     "w": "Zwiebel",
+     "start": 5.174,
+     "ende": 5.585
+    },
+    {
+     "w": "besteht",
+     "start": 5.645,
+     "ende": 5.975
+    },
+    {
+     "w": "aus",
+     "start": 6.035,
+     "ende": 6.145
+    },
+    {
+     "w": "Millionen",
+     "start": 6.225,
+     "ende": 6.886
+    },
+    {
+     "w": "kleiner",
+     "start": 6.946,
+     "ende": 7.346
+    },
+    {
+     "w": "Zellen.",
+     "start": 7.426,
+     "ende": 7.936
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Dein Messer reißt sie auf, und der Saft vermischt sich.",
+   "start": 8.247,
+   "ende": 11.379,
+   "woerter": [
+    {
+     "w": "Dein",
+     "start": 8.247,
+     "ende": 8.427
+    },
+    {
+     "w": "Messer",
+     "start": 8.477,
+     "ende": 8.798
+    },
+    {
+     "w": "reißt",
+     "start": 8.858,
+     "ende": 9.108
+    },
+    {
+     "w": "sie",
+     "start": 9.138,
+     "ende": 9.258
+    },
+    {
+     "w": "auf,",
+     "start": 9.318,
+     "ende": 9.638
+    },
+    {
+     "w": "und",
+     "start": 9.679,
+     "ende": 9.798
+    },
+    {
+     "w": "der",
+     "start": 9.838,
+     "ende": 9.959
+    },
+    {
+     "w": "Saft",
+     "start": 10.018,
+     "ende": 10.398
+    },
+    {
+     "w": "vermischt",
+     "start": 10.529,
+     "ende": 11.019
+    },
+    {
+     "w": "sich.",
+     "start": 11.069,
+     "ende": 11.379
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Dabei entsteht ein scharfer Dunst, der zu deinen Augen hochsteigt.",
+   "start": 11.74,
+   "ende": 15.764,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 11.74,
+     "ende": 12.111
+    },
+    {
+     "w": "entsteht",
+     "start": 12.17,
+     "ende": 12.571
+    },
+    {
+     "w": "ein",
+     "start": 12.63,
+     "ende": 12.741
+    },
+    {
+     "w": "scharfer",
+     "start": 12.791,
+     "ende": 13.221
+    },
+    {
+     "w": "Dunst,",
+     "start": 13.281,
+     "ende": 13.822
+    },
+    {
+     "w": "der",
+     "start": 13.902,
+     "ende": 14.073
+    },
+    {
+     "w": "zu",
+     "start": 14.132,
+     "ende": 14.242
+    },
+    {
+     "w": "deinen",
+     "start": 14.303,
+     "ende": 14.563
+    },
+    {
+     "w": "Augen",
+     "start": 14.643,
+     "ende": 14.943
+    },
+    {
+     "w": "hochsteigt.",
+     "start": 14.983,
+     "ende": 15.764
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dein Auge will ihn loswerden und spült mit Tränen nach.",
+   "start": 15.804,
+   "ende": 19.878,
+   "woerter": [
+    {
+     "w": "Dein",
+     "start": 15.804,
+     "ende": 16.064
+    },
+    {
+     "w": "Auge",
+     "start": 16.144,
+     "ende": 16.485
+    },
+    {
+     "w": "will",
+     "start": 16.535,
+     "ende": 16.724
+    },
+    {
+     "w": "ihn",
+     "start": 16.804,
+     "ende": 16.895
+    },
+    {
+     "w": "loswerden",
+     "start": 16.954,
+     "ende": 17.775
+    },
+    {
+     "w": "und",
+     "start": 17.866,
+     "ende": 17.996
+    },
+    {
+     "w": "spült",
+     "start": 18.046,
+     "ende": 18.526
+    },
+    {
+     "w": "mit",
+     "start": 18.606,
+     "ende": 18.776
+    },
+    {
+     "w": "Tränen",
+     "start": 18.806,
+     "ende": 19.337
+    },
+    {
+     "w": "nach.",
+     "start": 19.397,
+     "ende": 19.878
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Du heulst also, weil dein Auge putzt.",
+   "start": 19.957,
+   "ende": 22.79,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 19.957,
+     "ende": 20.108
+    },
+    {
+     "w": "heulst",
+     "start": 20.187,
+     "ende": 20.598
+    },
+    {
+     "w": "also,",
+     "start": 20.678,
+     "ende": 21.209
+    },
+    {
+     "w": "weil",
+     "start": 21.268,
+     "ende": 21.569
+    },
+    {
+     "w": "dein",
+     "start": 21.648,
+     "ende": 21.809
+    },
+    {
+     "w": "Auge",
+     "start": 21.889,
+     "ende": 22.189
+    },
+    {
+     "w": "putzt.",
+     "start": 22.239,
+     "ende": 22.79
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Was Forscher raten:",
+   "start": 22.829,
+   "ende": 24.271,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 22.829,
+     "ende": 23.08
+    },
+    {
+     "w": "Forscher",
+     "start": 23.17,
+     "ende": 23.591
+    },
+    {
+     "w": "raten:",
+     "start": 23.63,
+     "ende": 24.271
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "ein scharfes Messer und langsam schneiden.",
+   "start": 24.351,
+   "ende": 27.193,
+   "woerter": [
+    {
+     "w": "ein",
+     "start": 24.351,
+     "ende": 24.611
+    },
+    {
+     "w": "scharfes",
+     "start": 24.661,
+     "ende": 25.152
+    },
+    {
+     "w": "Messer",
+     "start": 25.242,
+     "ende": 25.602
+    },
+    {
+     "w": "und",
+     "start": 25.692,
+     "ende": 25.842
+    },
+    {
+     "w": "langsam",
+     "start": 25.973,
+     "ende": 26.473
+    },
+    {
+     "w": "schneiden.",
+     "start": 26.533,
+     "ende": 27.193
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Ein stumpfes zerquetscht mehr Zellen und spritzt dir mehr Tröpfchen entgegen.",
+   "start": 27.554,
+   "ende": 32.748,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 27.554,
+     "ende": 27.714
+    },
+    {
+     "w": "stumpfes",
+     "start": 27.764,
+     "ende": 28.315
+    },
+    {
+     "w": "zerquetscht",
+     "start": 28.445,
+     "ende": 29.075
+    },
+    {
+     "w": "mehr",
+     "start": 29.166,
+     "ende": 29.386
+    },
+    {
+     "w": "Zellen",
+     "start": 29.466,
+     "ende": 29.906
+    },
+    {
+     "w": "und",
+     "start": 30.036,
+     "ende": 30.196
+    },
+    {
+     "w": "spritzt",
+     "start": 30.246,
+     "ende": 30.697
+    },
+    {
+     "w": "dir",
+     "start": 30.727,
+     "ende": 30.887
+    },
+    {
+     "w": "mehr",
+     "start": 30.947,
+     "ende": 31.127
+    },
+    {
+     "w": "Tröpfchen",
+     "start": 31.187,
+     "ende": 31.737
+    },
+    {
+     "w": "entgegen.",
+     "start": 31.787,
+     "ende": 32.748
+    }
+   ]
+  }
+ ]
+}

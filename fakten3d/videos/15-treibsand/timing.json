@@ -1,0 +1,485 @@
+{
+ "dauer": 30.936,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "In Treibsand kannst du nicht komplett versinken.",
+   "start": 0.12,
+   "ende": 2.592,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 0.12,
+     "ende": 0.27
+    },
+    {
+     "w": "Treibsand",
+     "start": 0.311,
+     "ende": 0.851
+    },
+    {
+     "w": "kannst",
+     "start": 0.911,
+     "ende": 1.181
+    },
+    {
+     "w": "du",
+     "start": 1.211,
+     "ende": 1.271
+    },
+    {
+     "w": "nicht",
+     "start": 1.331,
+     "ende": 1.542
+    },
+    {
+     "w": "komplett",
+     "start": 1.571,
+     "ende": 1.961
+    },
+    {
+     "w": "versinken.",
+     "start": 2.022,
+     "ende": 2.592
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Filme lügen.",
+   "start": 2.642,
+   "ende": 3.573,
+   "woerter": [
+    {
+     "w": "Filme",
+     "start": 2.642,
+     "ende": 3.033
+    },
+    {
+     "w": "lügen.",
+     "start": 3.083,
+     "ende": 3.573
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Treibsand ist Sand mit so viel Wasser, dass er dich nicht mehr trägt.",
+   "start": 3.763,
+   "ende": 7.777,
+   "woerter": [
+    {
+     "w": "Treibsand",
+     "start": 3.763,
+     "ende": 4.393
+    },
+    {
+     "w": "ist",
+     "start": 4.484,
+     "ende": 4.604
+    },
+    {
+     "w": "Sand",
+     "start": 4.634,
+     "ende": 4.944
+    },
+    {
+     "w": "mit",
+     "start": 5.034,
+     "ende": 5.194
+    },
+    {
+     "w": "so",
+     "start": 5.244,
+     "ende": 5.424
+    },
+    {
+     "w": "viel",
+     "start": 5.504,
+     "ende": 5.675
+    },
+    {
+     "w": "Wasser,",
+     "start": 5.735,
+     "ende": 6.115
+    },
+    {
+     "w": "dass",
+     "start": 6.155,
+     "ende": 6.336
+    },
+    {
+     "w": "er",
+     "start": 6.395,
+     "ende": 6.455
+    },
+    {
+     "w": "dich",
+     "start": 6.496,
+     "ende": 6.676
+    },
+    {
+     "w": "nicht",
+     "start": 6.726,
+     "ende": 6.946
+    },
+    {
+     "w": "mehr",
+     "start": 6.996,
+     "ende": 7.126
+    },
+    {
+     "w": "trägt.",
+     "start": 7.156,
+     "ende": 7.777
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Du sackst ein, aber nur etwa bis zur Hüfte.",
+   "start": 8.047,
+   "ende": 11.019,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 8.047,
+     "ende": 8.187
+    },
+    {
+     "w": "sackst",
+     "start": 8.247,
+     "ende": 8.537
+    },
+    {
+     "w": "ein,",
+     "start": 8.627,
+     "ende": 9.067
+    },
+    {
+     "w": "aber",
+     "start": 9.298,
+     "ende": 9.568
+    },
+    {
+     "w": "nur",
+     "start": 9.618,
+     "ende": 9.788
+    },
+    {
+     "w": "etwa",
+     "start": 9.829,
+     "ende": 10.059
+    },
+    {
+     "w": "bis",
+     "start": 10.118,
+     "ende": 10.279
+    },
+    {
+     "w": "zur",
+     "start": 10.329,
+     "ende": 10.459
+    },
+    {
+     "w": "Hüfte.",
+     "start": 10.489,
+     "ende": 11.019
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Denn dein Körper ist leichter als der Matsch.",
+   "start": 11.21,
+   "ende": 13.621,
+   "woerter": [
+    {
+     "w": "Denn",
+     "start": 11.21,
+     "ende": 11.41
+    },
+    {
+     "w": "dein",
+     "start": 11.44,
+     "ende": 11.579
+    },
+    {
+     "w": "Körper",
+     "start": 11.64,
+     "ende": 12.04
+    },
+    {
+     "w": "ist",
+     "start": 12.091,
+     "ende": 12.22
+    },
+    {
+     "w": "leichter",
+     "start": 12.3,
+     "ende": 12.751
+    },
+    {
+     "w": "als",
+     "start": 12.801,
+     "ende": 12.981
+    },
+    {
+     "w": "der",
+     "start": 13.041,
+     "ende": 13.151
+    },
+    {
+     "w": "Matsch.",
+     "start": 13.201,
+     "ende": 13.621
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Gefährlich ist es trotzdem.",
+   "start": 13.701,
+   "ende": 15.373,
+   "woerter": [
+    {
+     "w": "Gefährlich",
+     "start": 13.701,
+     "ende": 14.292
+    },
+    {
+     "w": "ist",
+     "start": 14.352,
+     "ende": 14.502
+    },
+    {
+     "w": "es",
+     "start": 14.542,
+     "ende": 14.632
+    },
+    {
+     "w": "trotzdem.",
+     "start": 14.682,
+     "ende": 15.373
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Um deine Beine wird der Sand fest.",
+   "start": 15.733,
+   "ende": 17.835,
+   "woerter": [
+    {
+     "w": "Um",
+     "start": 15.733,
+     "ende": 15.863
+    },
+    {
+     "w": "deine",
+     "start": 15.913,
+     "ende": 16.123
+    },
+    {
+     "w": "Beine",
+     "start": 16.184,
+     "ende": 16.594
+    },
+    {
+     "w": "wird",
+     "start": 16.674,
+     "ende": 16.874
+    },
+    {
+     "w": "der",
+     "start": 16.904,
+     "ende": 17.014
+    },
+    {
+     "w": "Sand",
+     "start": 17.064,
+     "ende": 17.304
+    },
+    {
+     "w": "fest.",
+     "start": 17.385,
+     "ende": 17.835
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Den Fuß rauszureißen, kostet etwa so viel Kraft, wie ein Auto anzuheben.",
+   "start": 17.965,
+   "ende": 23.069,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 17.965,
+     "ende": 18.155
+    },
+    {
+     "w": "Fuß",
+     "start": 18.215,
+     "ende": 18.505
+    },
+    {
+     "w": "rauszureißen,",
+     "start": 18.586,
+     "ende": 19.597
+    },
+    {
+     "w": "kostet",
+     "start": 19.636,
+     "ende": 20.087
+    },
+    {
+     "w": "etwa",
+     "start": 20.147,
+     "ende": 20.417
+    },
+    {
+     "w": "so",
+     "start": 20.467,
+     "ende": 20.657
+    },
+    {
+     "w": "viel",
+     "start": 20.737,
+     "ende": 20.928
+    },
+    {
+     "w": "Kraft,",
+     "start": 20.987,
+     "ende": 21.468
+    },
+    {
+     "w": "wie",
+     "start": 21.508,
+     "ende": 21.679
+    },
+    {
+     "w": "ein",
+     "start": 21.729,
+     "ende": 21.829
+    },
+    {
+     "w": "Auto",
+     "start": 21.918,
+     "ende": 22.229
+    },
+    {
+     "w": "anzuheben.",
+     "start": 22.309,
+     "ende": 23.069
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Lehn dich zurück und beweg die Beine langsam.",
+   "start": 23.429,
+   "ende": 26.323,
+   "woerter": [
+    {
+     "w": "Lehn",
+     "start": 23.429,
+     "ende": 23.66
+    },
+    {
+     "w": "dich",
+     "start": 23.71,
+     "ende": 23.87
+    },
+    {
+     "w": "zurück",
+     "start": 23.95,
+     "ende": 24.33
+    },
+    {
+     "w": "und",
+     "start": 24.421,
+     "ende": 24.521
+    },
+    {
+     "w": "beweg",
+     "start": 24.571,
+     "ende": 24.951
+    },
+    {
+     "w": "die",
+     "start": 25.011,
+     "ende": 25.111
+    },
+    {
+     "w": "Beine",
+     "start": 25.171,
+     "ende": 25.542
+    },
+    {
+     "w": "langsam.",
+     "start": 25.602,
+     "ende": 26.323
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Dann läuft Wasser nach, und der Sand lässt dich los.",
+   "start": 26.592,
+   "ende": 30.386,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 26.592,
+     "ende": 26.862
+    },
+    {
+     "w": "läuft",
+     "start": 26.953,
+     "ende": 27.223
+    },
+    {
+     "w": "Wasser",
+     "start": 27.283,
+     "ende": 27.604
+    },
+    {
+     "w": "nach,",
+     "start": 27.654,
+     "ende": 28.004
+    },
+    {
+     "w": "und",
+     "start": 28.043,
+     "ende": 28.164
+    },
+    {
+     "w": "der",
+     "start": 28.204,
+     "ende": 28.324
+    },
+    {
+     "w": "Sand",
+     "start": 28.384,
+     "ende": 28.754
+    },
+    {
+     "w": "lässt",
+     "start": 28.944,
+     "ende": 29.325
+    },
+    {
+     "w": "dich",
+     "start": 29.454,
+     "ende": 29.675
+    },
+    {
+     "w": "los.",
+     "start": 29.736,
+     "ende": 30.386
+    }
+   ]
+  }
+ ]
+}

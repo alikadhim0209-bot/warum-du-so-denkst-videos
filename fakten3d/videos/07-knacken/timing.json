@@ -1,0 +1,468 @@
+{
+ "dauer": 33.218,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Das Knacken in deinen Fingern kommt nicht von den Knochen.",
+   "start": 0.12,
+   "ende": 3.553,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 0.12,
+     "ende": 0.37
+    },
+    {
+     "w": "Knacken",
+     "start": 0.43,
+     "ende": 0.821
+    },
+    {
+     "w": "in",
+     "start": 0.88,
+     "ende": 0.951
+    },
+    {
+     "w": "deinen",
+     "start": 1.001,
+     "ende": 1.241
+    },
+    {
+     "w": "Fingern",
+     "start": 1.331,
+     "ende": 1.701
+    },
+    {
+     "w": "kommt",
+     "start": 1.792,
+     "ende": 2.072
+    },
+    {
+     "w": "nicht",
+     "start": 2.202,
+     "ende": 2.532
+    },
+    {
+     "w": "von",
+     "start": 2.592,
+     "ende": 2.773
+    },
+    {
+     "w": "den",
+     "start": 2.812,
+     "ende": 2.973
+    },
+    {
+     "w": "Knochen.",
+     "start": 3.033,
+     "ende": 3.553
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Zwischen den Knochen sitzt eine Kapsel mit Flüssigkeit.",
+   "start": 3.783,
+   "ende": 6.876,
+   "woerter": [
+    {
+     "w": "Zwischen",
+     "start": 3.783,
+     "ende": 4.163
+    },
+    {
+     "w": "den",
+     "start": 4.193,
+     "ende": 4.314
+    },
+    {
+     "w": "Knochen",
+     "start": 4.364,
+     "ende": 4.754
+    },
+    {
+     "w": "sitzt",
+     "start": 4.804,
+     "ende": 5.064
+    },
+    {
+     "w": "eine",
+     "start": 5.114,
+     "ende": 5.285
+    },
+    {
+     "w": "Kapsel",
+     "start": 5.365,
+     "ende": 5.795
+    },
+    {
+     "w": "mit",
+     "start": 5.855,
+     "ende": 5.995
+    },
+    {
+     "w": "Flüssigkeit.",
+     "start": 6.055,
+     "ende": 6.876
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Ziehst du am Finger, wird der Platz darin plötzlich größer.",
+   "start": 7.106,
+   "ende": 10.599,
+   "woerter": [
+    {
+     "w": "Ziehst",
+     "start": 7.106,
+     "ende": 7.436
+    },
+    {
+     "w": "du",
+     "start": 7.467,
+     "ende": 7.526
+    },
+    {
+     "w": "am",
+     "start": 7.576,
+     "ende": 7.667
+    },
+    {
+     "w": "Finger,",
+     "start": 7.747,
+     "ende": 8.157
+    },
+    {
+     "w": "wird",
+     "start": 8.287,
+     "ende": 8.498
+    },
+    {
+     "w": "der",
+     "start": 8.527,
+     "ende": 8.637
+    },
+    {
+     "w": "Platz",
+     "start": 8.698,
+     "ende": 9.028
+    },
+    {
+     "w": "darin",
+     "start": 9.088,
+     "ende": 9.348
+    },
+    {
+     "w": "plötzlich",
+     "start": 9.428,
+     "ende": 9.938
+    },
+    {
+     "w": "größer.",
+     "start": 9.979,
+     "ende": 10.599
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Der Druck fällt, und blitzschnell entsteht eine Gasblase.",
+   "start": 10.869,
+   "ende": 14.893,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 10.869,
+     "ende": 11.039
+    },
+    {
+     "w": "Druck",
+     "start": 11.09,
+     "ende": 11.329
+    },
+    {
+     "w": "fällt,",
+     "start": 11.42,
+     "ende": 11.89
+    },
+    {
+     "w": "und",
+     "start": 12.02,
+     "ende": 12.271
+    },
+    {
+     "w": "blitzschnell",
+     "start": 12.361,
+     "ende": 13.081
+    },
+    {
+     "w": "entsteht",
+     "start": 13.161,
+     "ende": 13.592
+    },
+    {
+     "w": "eine",
+     "start": 13.652,
+     "ende": 13.822
+    },
+    {
+     "w": "Gasblase.",
+     "start": 13.882,
+     "ende": 14.893
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Danach geht es erst mal nicht nochmal.",
+   "start": 15.163,
+   "ende": 17.916,
+   "woerter": [
+    {
+     "w": "Danach",
+     "start": 15.163,
+     "ende": 15.593
+    },
+    {
+     "w": "geht",
+     "start": 15.654,
+     "ende": 15.844
+    },
+    {
+     "w": "es",
+     "start": 15.904,
+     "ende": 15.984
+    },
+    {
+     "w": "erst",
+     "start": 16.064,
+     "ende": 16.254
+    },
+    {
+     "w": "mal",
+     "start": 16.304,
+     "ende": 16.524
+    },
+    {
+     "w": "nicht",
+     "start": 16.654,
+     "ende": 17.065
+    },
+    {
+     "w": "nochmal.",
+     "start": 17.255,
+     "ende": 17.916
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Etwa zwanzig Minuten lang, bis sich das Gas wieder aufgelöst hat.",
+   "start": 17.966,
+   "ende": 22.21,
+   "woerter": [
+    {
+     "w": "Etwa",
+     "start": 17.966,
+     "ende": 18.396
+    },
+    {
+     "w": "zwanzig",
+     "start": 18.476,
+     "ende": 19.006
+    },
+    {
+     "w": "Minuten",
+     "start": 19.047,
+     "ende": 19.497
+    },
+    {
+     "w": "lang,",
+     "start": 19.547,
+     "ende": 19.817
+    },
+    {
+     "w": "bis",
+     "start": 19.848,
+     "ende": 20.028
+    },
+    {
+     "w": "sich",
+     "start": 20.057,
+     "ende": 20.248
+    },
+    {
+     "w": "das",
+     "start": 20.298,
+     "ende": 20.458
+    },
+    {
+     "w": "Gas",
+     "start": 20.538,
+     "ende": 20.808
+    },
+    {
+     "w": "wieder",
+     "start": 20.888,
+     "ende": 21.118
+    },
+    {
+     "w": "aufgelöst",
+     "start": 21.159,
+     "ende": 21.799
+    },
+    {
+     "w": "hat.",
+     "start": 21.849,
+     "ende": 22.21
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Und Arthrose?",
+   "start": 22.57,
+   "ende": 23.941,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 22.57,
+     "ende": 22.87
+    },
+    {
+     "w": "Arthrose?",
+     "start": 23.0,
+     "ende": 23.941
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Ein Arzt hat fünfzig Jahre lang nur die linke Hand geknackt.",
+   "start": 24.211,
+   "ende": 28.254,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 24.211,
+     "ende": 24.371
+    },
+    {
+     "w": "Arzt",
+     "start": 24.461,
+     "ende": 24.772
+    },
+    {
+     "w": "hat",
+     "start": 24.822,
+     "ende": 24.972
+    },
+    {
+     "w": "fünfzig",
+     "start": 25.061,
+     "ende": 25.732
+    },
+    {
+     "w": "Jahre",
+     "start": 25.762,
+     "ende": 26.123
+    },
+    {
+     "w": "lang",
+     "start": 26.183,
+     "ende": 26.383
+    },
+    {
+     "w": "nur",
+     "start": 26.463,
+     "ende": 26.713
+    },
+    {
+     "w": "die",
+     "start": 26.754,
+     "ende": 26.873
+    },
+    {
+     "w": "linke",
+     "start": 26.934,
+     "ende": 27.273
+    },
+    {
+     "w": "Hand",
+     "start": 27.334,
+     "ende": 27.514
+    },
+    {
+     "w": "geknackt.",
+     "start": 27.594,
+     "ende": 28.254
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Das Ergebnis:",
+   "start": 28.335,
+   "ende": 29.475,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 28.335,
+     "ende": 28.585
+    },
+    {
+     "w": "Ergebnis:",
+     "start": 28.675,
+     "ende": 29.475
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "keine Arthrose.",
+   "start": 29.666,
+   "ende": 30.917,
+   "woerter": [
+    {
+     "w": "keine",
+     "start": 29.666,
+     "ende": 30.066
+    },
+    {
+     "w": "Arthrose.",
+     "start": 30.126,
+     "ende": 30.917
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Weder links noch rechts.",
+   "start": 31.047,
+   "ende": 32.668,
+   "woerter": [
+    {
+     "w": "Weder",
+     "start": 31.047,
+     "ende": 31.417
+    },
+    {
+     "w": "links",
+     "start": 31.467,
+     "ende": 31.778
+    },
+    {
+     "w": "noch",
+     "start": 31.858,
+     "ende": 32.058
+    },
+    {
+     "w": "rechts.",
+     "start": 32.098,
+     "ende": 32.668
+    }
+   ]
+  }
+ ]
+}

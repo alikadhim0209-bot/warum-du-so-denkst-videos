@@ -1,0 +1,481 @@
+{
+ "dauer": 29.174,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Blinzel einmal.",
+   "start": 0.12,
+   "ende": 1.131,
+   "woerter": [
+    {
+     "w": "Blinzel",
+     "start": 0.12,
+     "ende": 0.7
+    },
+    {
+     "w": "einmal.",
+     "start": 0.761,
+     "ende": 1.131
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "In dieser Zeit wäre dein Airbag schon voll.",
+   "start": 1.211,
+   "ende": 3.493,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 1.211,
+     "ende": 1.351
+    },
+    {
+     "w": "dieser",
+     "start": 1.391,
+     "ende": 1.661
+    },
+    {
+     "w": "Zeit",
+     "start": 1.722,
+     "ende": 1.952
+    },
+    {
+     "w": "wäre",
+     "start": 2.002,
+     "ende": 2.242
+    },
+    {
+     "w": "dein",
+     "start": 2.292,
+     "ende": 2.442
+    },
+    {
+     "w": "Airbag",
+     "start": 2.532,
+     "ende": 2.842
+    },
+    {
+     "w": "schon",
+     "start": 2.882,
+     "ende": 3.062
+    },
+    {
+     "w": "voll.",
+     "start": 3.123,
+     "ende": 3.493
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Beim Aufprall merkt ein Sensor:",
+   "start": 3.854,
+   "ende": 5.905,
+   "woerter": [
+    {
+     "w": "Beim",
+     "start": 3.854,
+     "ende": 4.043
+    },
+    {
+     "w": "Aufprall",
+     "start": 4.123,
+     "ende": 4.684
+    },
+    {
+     "w": "merkt",
+     "start": 4.774,
+     "ende": 5.104
+    },
+    {
+     "w": "ein",
+     "start": 5.164,
+     "ende": 5.274
+    },
+    {
+     "w": "Sensor:",
+     "start": 5.335,
+     "ende": 5.905
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Das Auto bremst viel zu schnell.",
+   "start": 5.985,
+   "ende": 8.077,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 5.985,
+     "ende": 6.205
+    },
+    {
+     "w": "Auto",
+     "start": 6.286,
+     "ende": 6.566
+    },
+    {
+     "w": "bremst",
+     "start": 6.646,
+     "ende": 7.036
+    },
+    {
+     "w": "viel",
+     "start": 7.136,
+     "ende": 7.396
+    },
+    {
+     "w": "zu",
+     "start": 7.456,
+     "ende": 7.567
+    },
+    {
+     "w": "schnell.",
+     "start": 7.617,
+     "ende": 8.077
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Er löst eine kleine Ladung im Lenkrad aus.",
+   "start": 8.437,
+   "ende": 10.949,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 8.437,
+     "ende": 8.557
+    },
+    {
+     "w": "löst",
+     "start": 8.598,
+     "ende": 8.837
+    },
+    {
+     "w": "eine",
+     "start": 8.887,
+     "ende": 9.048
+    },
+    {
+     "w": "kleine",
+     "start": 9.098,
+     "ende": 9.408
+    },
+    {
+     "w": "Ladung",
+     "start": 9.468,
+     "ende": 9.848
+    },
+    {
+     "w": "im",
+     "start": 9.888,
+     "ende": 9.959
+    },
+    {
+     "w": "Lenkrad",
+     "start": 10.038,
+     "ende": 10.459
+    },
+    {
+     "w": "aus.",
+     "start": 10.509,
+     "ende": 10.949
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Die erzeugt schlagartig Gas, und der Sack schießt raus.",
+   "start": 11.14,
+   "ende": 14.603,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 11.14,
+     "ende": 11.299
+    },
+    {
+     "w": "erzeugt",
+     "start": 11.34,
+     "ende": 11.76
+    },
+    {
+     "w": "schlagartig",
+     "start": 11.8,
+     "ende": 12.591
+    },
+    {
+     "w": "Gas,",
+     "start": 12.63,
+     "ende": 13.001
+    },
+    {
+     "w": "und",
+     "start": 13.061,
+     "ende": 13.181
+    },
+    {
+     "w": "der",
+     "start": 13.221,
+     "ende": 13.342
+    },
+    {
+     "w": "Sack",
+     "start": 13.401,
+     "ende": 13.642
+    },
+    {
+     "w": "schießt",
+     "start": 13.772,
+     "ende": 14.082
+    },
+    {
+     "w": "raus.",
+     "start": 14.142,
+     "ende": 14.603
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Nach rund fünfzig Millisekunden ist er voll.",
+   "start": 14.963,
+   "ende": 17.785,
+   "woerter": [
+    {
+     "w": "Nach",
+     "start": 14.963,
+     "ende": 15.183
+    },
+    {
+     "w": "rund",
+     "start": 15.213,
+     "ende": 15.383
+    },
+    {
+     "w": "fünfzig",
+     "start": 15.463,
+     "ende": 16.064
+    },
+    {
+     "w": "Millisekunden",
+     "start": 16.143,
+     "ende": 16.954
+    },
+    {
+     "w": "ist",
+     "start": 17.044,
+     "ende": 17.194
+    },
+    {
+     "w": "er",
+     "start": 17.254,
+     "ende": 17.315
+    },
+    {
+     "w": "voll.",
+     "start": 17.395,
+     "ende": 17.785
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und jetzt kommt der Trick:",
+   "start": 17.975,
+   "ende": 19.126,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 17.975,
+     "ende": 18.125
+    },
+    {
+     "w": "jetzt",
+     "start": 18.186,
+     "ende": 18.375
+    },
+    {
+     "w": "kommt",
+     "start": 18.416,
+     "ende": 18.616
+    },
+    {
+     "w": "der",
+     "start": 18.646,
+     "ende": 18.746
+    },
+    {
+     "w": "Trick:",
+     "start": 18.786,
+     "ende": 19.126
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Er wird sofort wieder weich.",
+   "start": 19.176,
+   "ende": 20.617,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 19.176,
+     "ende": 19.297
+    },
+    {
+     "w": "wird",
+     "start": 19.336,
+     "ende": 19.497
+    },
+    {
+     "w": "sofort",
+     "start": 19.536,
+     "ende": 19.927
+    },
+    {
+     "w": "wieder",
+     "start": 19.977,
+     "ende": 20.197
+    },
+    {
+     "w": "weich.",
+     "start": 20.247,
+     "ende": 20.617
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Hinten sind Löcher.",
+   "start": 20.678,
+   "ende": 21.779,
+   "woerter": [
+    {
+     "w": "Hinten",
+     "start": 20.678,
+     "ende": 21.058
+    },
+    {
+     "w": "sind",
+     "start": 21.108,
+     "ende": 21.288
+    },
+    {
+     "w": "Löcher.",
+     "start": 21.348,
+     "ende": 21.779
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Dein Kopf drückt das Gas raus und wird dabei abgebremst.",
+   "start": 22.009,
+   "ende": 25.142,
+   "woerter": [
+    {
+     "w": "Dein",
+     "start": 22.009,
+     "ende": 22.179
+    },
+    {
+     "w": "Kopf",
+     "start": 22.239,
+     "ende": 22.489
+    },
+    {
+     "w": "drückt",
+     "start": 22.529,
+     "ende": 22.789
+    },
+    {
+     "w": "das",
+     "start": 22.819,
+     "ende": 22.949
+    },
+    {
+     "w": "Gas",
+     "start": 23.01,
+     "ende": 23.279
+    },
+    {
+     "w": "raus",
+     "start": 23.36,
+     "ende": 23.63
+    },
+    {
+     "w": "und",
+     "start": 23.711,
+     "ende": 23.811
+    },
+    {
+     "w": "wird",
+     "start": 23.861,
+     "ende": 24.03
+    },
+    {
+     "w": "dabei",
+     "start": 24.061,
+     "ende": 24.311
+    },
+    {
+     "w": "abgebremst.",
+     "start": 24.361,
+     "ende": 25.142
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Ohne die Löcher würdest du viel stärker zurückprallen.",
+   "start": 25.411,
+   "ende": 28.624,
+   "woerter": [
+    {
+     "w": "Ohne",
+     "start": 25.411,
+     "ende": 25.682
+    },
+    {
+     "w": "die",
+     "start": 25.732,
+     "ende": 25.842
+    },
+    {
+     "w": "Löcher",
+     "start": 25.892,
+     "ende": 26.212
+    },
+    {
+     "w": "würdest",
+     "start": 26.342,
+     "ende": 26.692
+    },
+    {
+     "w": "du",
+     "start": 26.723,
+     "ende": 26.792
+    },
+    {
+     "w": "viel",
+     "start": 26.873,
+     "ende": 27.063
+    },
+    {
+     "w": "stärker",
+     "start": 27.103,
+     "ende": 27.504
+    },
+    {
+     "w": "zurückprallen.",
+     "start": 27.554,
+     "ende": 28.624
+    }
+   ]
+  }
+ ]
+}

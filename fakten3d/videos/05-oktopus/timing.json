@@ -1,0 +1,488 @@
+{
+ "dauer": 34.098,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieses Tier hat drei Herzen.",
+   "start": 0.12,
+   "ende": 2.052,
+   "woerter": [
+    {
+     "w": "Dieses",
+     "start": 0.12,
+     "ende": 0.52
+    },
+    {
+     "w": "Tier",
+     "start": 0.58,
+     "ende": 0.791
+    },
+    {
+     "w": "hat",
+     "start": 0.841,
+     "ende": 0.98
+    },
+    {
+     "w": "drei",
+     "start": 1.011,
+     "ende": 1.371
+    },
+    {
+     "w": "Herzen.",
+     "start": 1.451,
+     "ende": 2.052
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Und wenn es losschwimmt, setzt eins davon aus.",
+   "start": 2.242,
+   "ende": 5.474,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 2.242,
+     "ende": 2.552
+    },
+    {
+     "w": "wenn",
+     "start": 2.642,
+     "ende": 2.823
+    },
+    {
+     "w": "es",
+     "start": 2.862,
+     "ende": 2.942
+    },
+    {
+     "w": "losschwimmt,",
+     "start": 3.023,
+     "ende": 3.723
+    },
+    {
+     "w": "setzt",
+     "start": 3.854,
+     "ende": 4.223
+    },
+    {
+     "w": "eins",
+     "start": 4.354,
+     "ende": 4.644
+    },
+    {
+     "w": "davon",
+     "start": 4.684,
+     "ende": 4.984
+    },
+    {
+     "w": "aus.",
+     "start": 5.044,
+     "ende": 5.474
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Zwei Herzen pumpen das Blut durch die Kiemen.",
+   "start": 5.704,
+   "ende": 8.287,
+   "woerter": [
+    {
+     "w": "Zwei",
+     "start": 5.704,
+     "ende": 5.995
+    },
+    {
+     "w": "Herzen",
+     "start": 6.045,
+     "ende": 6.436
+    },
+    {
+     "w": "pumpen",
+     "start": 6.516,
+     "ende": 6.846
+    },
+    {
+     "w": "das",
+     "start": 6.876,
+     "ende": 7.036
+    },
+    {
+     "w": "Blut",
+     "start": 7.096,
+     "ende": 7.367
+    },
+    {
+     "w": "durch",
+     "start": 7.396,
+     "ende": 7.576
+    },
+    {
+     "w": "die",
+     "start": 7.617,
+     "ende": 7.717
+    },
+    {
+     "w": "Kiemen.",
+     "start": 7.777,
+     "ende": 8.287
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Das dritte versorgt den Rest vom Körper, und genau das macht beim Schwimmen Pause.",
+   "start": 8.367,
+   "ende": 13.861,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 8.367,
+     "ende": 8.617
+    },
+    {
+     "w": "dritte",
+     "start": 8.667,
+     "ende": 9.028
+    },
+    {
+     "w": "versorgt",
+     "start": 9.088,
+     "ende": 9.518
+    },
+    {
+     "w": "den",
+     "start": 9.548,
+     "ende": 9.658
+    },
+    {
+     "w": "Rest",
+     "start": 9.718,
+     "ende": 9.929
+    },
+    {
+     "w": "vom",
+     "start": 9.979,
+     "ende": 10.118
+    },
+    {
+     "w": "Körper,",
+     "start": 10.179,
+     "ende": 10.829
+    },
+    {
+     "w": "und",
+     "start": 11.06,
+     "ende": 11.32
+    },
+    {
+     "w": "genau",
+     "start": 11.399,
+     "ende": 11.72
+    },
+    {
+     "w": "das",
+     "start": 11.81,
+     "ende": 12.05
+    },
+    {
+     "w": "macht",
+     "start": 12.141,
+     "ende": 12.391
+    },
+    {
+     "w": "beim",
+     "start": 12.48,
+     "ende": 12.711
+    },
+    {
+     "w": "Schwimmen",
+     "start": 12.771,
+     "ende": 13.181
+    },
+    {
+     "w": "Pause.",
+     "start": 13.261,
+     "ende": 13.861
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Das schlaucht, also krabbelt ein Oktopus meistens lieber.",
+   "start": 13.992,
+   "ende": 17.415,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 13.992,
+     "ende": 14.242
+    },
+    {
+     "w": "schlaucht,",
+     "start": 14.273,
+     "ende": 14.833
+    },
+    {
+     "w": "also",
+     "start": 14.883,
+     "ende": 15.183
+    },
+    {
+     "w": "krabbelt",
+     "start": 15.263,
+     "ende": 15.663
+    },
+    {
+     "w": "ein",
+     "start": 15.713,
+     "ende": 15.813
+    },
+    {
+     "w": "Oktopus",
+     "start": 15.893,
+     "ende": 16.384
+    },
+    {
+     "w": "meistens",
+     "start": 16.464,
+     "ende": 16.874
+    },
+    {
+     "w": "lieber.",
+     "start": 16.935,
+     "ende": 17.415
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Sein Blut ist auch nicht rot.",
+   "start": 17.645,
+   "ende": 19.556,
+   "woerter": [
+    {
+     "w": "Sein",
+     "start": 17.645,
+     "ende": 17.865
+    },
+    {
+     "w": "Blut",
+     "start": 17.925,
+     "ende": 18.255
+    },
+    {
+     "w": "ist",
+     "start": 18.336,
+     "ende": 18.496
+    },
+    {
+     "w": "auch",
+     "start": 18.586,
+     "ende": 18.836
+    },
+    {
+     "w": "nicht",
+     "start": 18.896,
+     "ende": 19.117
+    },
+    {
+     "w": "rot.",
+     "start": 19.176,
+     "ende": 19.556
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Es ist blau.",
+   "start": 19.586,
+   "ende": 20.537,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 19.586,
+     "ende": 19.736
+    },
+    {
+     "w": "ist",
+     "start": 19.817,
+     "ende": 19.927
+    },
+    {
+     "w": "blau.",
+     "start": 19.987,
+     "ende": 20.537
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Statt Eisen steckt Kupfer drin, und das funktioniert auch in eiskaltem Wasser.",
+   "start": 20.728,
+   "ende": 26.733,
+   "woerter": [
+    {
+     "w": "Statt",
+     "start": 20.728,
+     "ende": 21.008
+    },
+    {
+     "w": "Eisen",
+     "start": 21.098,
+     "ende": 21.579
+    },
+    {
+     "w": "steckt",
+     "start": 21.668,
+     "ende": 22.009
+    },
+    {
+     "w": "Kupfer",
+     "start": 22.069,
+     "ende": 22.499
+    },
+    {
+     "w": "drin,",
+     "start": 22.529,
+     "ende": 22.99
+    },
+    {
+     "w": "und",
+     "start": 23.26,
+     "ende": 23.55
+    },
+    {
+     "w": "das",
+     "start": 23.68,
+     "ende": 23.93
+    },
+    {
+     "w": "funktioniert",
+     "start": 24.011,
+     "ende": 24.681
+    },
+    {
+     "w": "auch",
+     "start": 24.741,
+     "ende": 24.971
+    },
+    {
+     "w": "in",
+     "start": 25.051,
+     "ende": 25.151
+    },
+    {
+     "w": "eiskaltem",
+     "start": 25.281,
+     "ende": 26.102
+    },
+    {
+     "w": "Wasser.",
+     "start": 26.182,
+     "ende": 26.733
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Und das Verrückteste:",
+   "start": 26.863,
+   "ende": 28.224,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 26.863,
+     "ende": 27.003
+    },
+    {
+     "w": "das",
+     "start": 27.033,
+     "ende": 27.183
+    },
+    {
+     "w": "Verrückteste:",
+     "start": 27.243,
+     "ende": 28.224
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Die meisten seiner Nervenzellen sitzen nicht im Kopf.",
+   "start": 28.454,
+   "ende": 31.627,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 28.454,
+     "ende": 28.594
+    },
+    {
+     "w": "meisten",
+     "start": 28.644,
+     "ende": 29.095
+    },
+    {
+     "w": "seiner",
+     "start": 29.145,
+     "ende": 29.405
+    },
+    {
+     "w": "Nervenzellen",
+     "start": 29.455,
+     "ende": 30.226
+    },
+    {
+     "w": "sitzen",
+     "start": 30.276,
+     "ende": 30.626
+    },
+    {
+     "w": "nicht",
+     "start": 30.686,
+     "ende": 30.976
+    },
+    {
+     "w": "im",
+     "start": 31.026,
+     "ende": 31.106
+    },
+    {
+     "w": "Kopf.",
+     "start": 31.186,
+     "ende": 31.627
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Sondern in den Armen.",
+   "start": 31.817,
+   "ende": 33.548,
+   "woerter": [
+    {
+     "w": "Sondern",
+     "start": 31.817,
+     "ende": 32.337
+    },
+    {
+     "w": "in",
+     "start": 32.467,
+     "ende": 32.608
+    },
+    {
+     "w": "den",
+     "start": 32.658,
+     "ende": 32.818
+    },
+    {
+     "w": "Armen.",
+     "start": 32.918,
+     "ende": 33.548
+    }
+   ]
+  }
+ ]
+}

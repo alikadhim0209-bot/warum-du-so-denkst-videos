@@ -1,0 +1,501 @@
+{
+ "dauer": 38.663,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Ein Gecko kann kopfüber an einer Glasscheibe hängen.",
+   "start": 0.12,
+   "ende": 3.653,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 0.12,
+     "ende": 0.361
+    },
+    {
+     "w": "Gecko",
+     "start": 0.42,
+     "ende": 0.78
+    },
+    {
+     "w": "kann",
+     "start": 0.871,
+     "ende": 1.111
+    },
+    {
+     "w": "kopfüber",
+     "start": 1.211,
+     "ende": 1.942
+    },
+    {
+     "w": "an",
+     "start": 2.002,
+     "ende": 2.102
+    },
+    {
+     "w": "einer",
+     "start": 2.182,
+     "ende": 2.412
+    },
+    {
+     "w": "Glasscheibe",
+     "start": 2.462,
+     "ende": 3.183
+    },
+    {
+     "w": "hängen.",
+     "start": 3.223,
+     "ende": 3.653
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Ohne Saugnäpfe, ohne Kleber.",
+   "start": 3.783,
+   "ende": 6.086,
+   "woerter": [
+    {
+     "w": "Ohne",
+     "start": 3.783,
+     "ende": 4.104
+    },
+    {
+     "w": "Saugnäpfe,",
+     "start": 4.163,
+     "ende": 4.994
+    },
+    {
+     "w": "ohne",
+     "start": 5.124,
+     "ende": 5.415
+    },
+    {
+     "w": "Kleber.",
+     "start": 5.474,
+     "ende": 6.086
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Zoom mal auf seinen Zeh.",
+   "start": 6.355,
+   "ende": 8.487,
+   "woerter": [
+    {
+     "w": "Zoom",
+     "start": 6.355,
+     "ende": 6.796
+    },
+    {
+     "w": "mal",
+     "start": 6.986,
+     "ende": 7.306
+    },
+    {
+     "w": "auf",
+     "start": 7.386,
+     "ende": 7.547
+    },
+    {
+     "w": "seinen",
+     "start": 7.626,
+     "ende": 7.977
+    },
+    {
+     "w": "Zeh.",
+     "start": 8.067,
+     "ende": 8.487
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Da sind Rillen voller winziger Härchen.",
+   "start": 8.717,
+   "ende": 11.449,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 8.717,
+     "ende": 8.887
+    },
+    {
+     "w": "sind",
+     "start": 8.928,
+     "ende": 9.108
+    },
+    {
+     "w": "Rillen",
+     "start": 9.238,
+     "ende": 9.679
+    },
+    {
+     "w": "voller",
+     "start": 9.808,
+     "ende": 10.198
+    },
+    {
+     "w": "winziger",
+     "start": 10.279,
+     "ende": 10.819
+    },
+    {
+     "w": "Härchen.",
+     "start": 10.86,
+     "ende": 11.449
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "An allen Füßen zusammen sind es Millionen.",
+   "start": 11.72,
+   "ende": 14.403,
+   "woerter": [
+    {
+     "w": "An",
+     "start": 11.72,
+     "ende": 11.87
+    },
+    {
+     "w": "allen",
+     "start": 11.93,
+     "ende": 12.211
+    },
+    {
+     "w": "Füßen",
+     "start": 12.271,
+     "ende": 12.661
+    },
+    {
+     "w": "zusammen",
+     "start": 12.711,
+     "ende": 13.151
+    },
+    {
+     "w": "sind",
+     "start": 13.181,
+     "ende": 13.361
+    },
+    {
+     "w": "es",
+     "start": 13.422,
+     "ende": 13.502
+    },
+    {
+     "w": "Millionen.",
+     "start": 13.582,
+     "ende": 14.403
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Jedes spaltet sich in hunderte noch feinere Spitzen.",
+   "start": 14.673,
+   "ende": 18.617,
+   "woerter": [
+    {
+     "w": "Jedes",
+     "start": 14.673,
+     "ende": 15.083
+    },
+    {
+     "w": "spaltet",
+     "start": 15.113,
+     "ende": 15.634
+    },
+    {
+     "w": "sich",
+     "start": 15.673,
+     "ende": 15.894
+    },
+    {
+     "w": "in",
+     "start": 15.984,
+     "ende": 16.124
+    },
+    {
+     "w": "hunderte",
+     "start": 16.224,
+     "ende": 16.874
+    },
+    {
+     "w": "noch",
+     "start": 16.965,
+     "ende": 17.185
+    },
+    {
+     "w": "feinere",
+     "start": 17.265,
+     "ende": 17.825
+    },
+    {
+     "w": "Spitzen.",
+     "start": 17.875,
+     "ende": 18.617
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Die kommen dem Glas so nah, dass sich die Moleküle gegenseitig anziehen.",
+   "start": 18.886,
+   "ende": 23.761,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 18.886,
+     "ende": 19.047
+    },
+    {
+     "w": "kommen",
+     "start": 19.097,
+     "ende": 19.357
+    },
+    {
+     "w": "dem",
+     "start": 19.437,
+     "ende": 19.657
+    },
+    {
+     "w": "Glas",
+     "start": 19.737,
+     "ende": 20.107
+    },
+    {
+     "w": "so",
+     "start": 20.237,
+     "ende": 20.498
+    },
+    {
+     "w": "nah,",
+     "start": 20.588,
+     "ende": 20.928
+    },
+    {
+     "w": "dass",
+     "start": 21.008,
+     "ende": 21.248
+    },
+    {
+     "w": "sich",
+     "start": 21.279,
+     "ende": 21.459
+    },
+    {
+     "w": "die",
+     "start": 21.498,
+     "ende": 21.589
+    },
+    {
+     "w": "Moleküle",
+     "start": 21.639,
+     "ende": 22.269
+    },
+    {
+     "w": "gegenseitig",
+     "start": 22.349,
+     "ende": 23.1
+    },
+    {
+     "w": "anziehen.",
+     "start": 23.15,
+     "ende": 23.761
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Eine einzelne Spitze hält fast nichts.",
+   "start": 23.841,
+   "ende": 26.403,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 23.841,
+     "ende": 24.061
+    },
+    {
+     "w": "einzelne",
+     "start": 24.111,
+     "ende": 24.581
+    },
+    {
+     "w": "Spitze",
+     "start": 24.622,
+     "ende": 25.061
+    },
+    {
+     "w": "hält",
+     "start": 25.122,
+     "ende": 25.302
+    },
+    {
+     "w": "fast",
+     "start": 25.392,
+     "ende": 25.742
+    },
+    {
+     "w": "nichts.",
+     "start": 25.873,
+     "ende": 26.403
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Alle zusammen könnten theoretisch einen erwachsenen Menschen tragen.",
+   "start": 26.763,
+   "ende": 31.448,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 26.763,
+     "ende": 27.023
+    },
+    {
+     "w": "zusammen",
+     "start": 27.084,
+     "ende": 27.584
+    },
+    {
+     "w": "könnten",
+     "start": 27.664,
+     "ende": 28.014
+    },
+    {
+     "w": "theoretisch",
+     "start": 28.074,
+     "ende": 28.915
+    },
+    {
+     "w": "einen",
+     "start": 29.015,
+     "ende": 29.386
+    },
+    {
+     "w": "erwachsenen",
+     "start": 29.466,
+     "ende": 30.217
+    },
+    {
+     "w": "Menschen",
+     "start": 30.296,
+     "ende": 30.717
+    },
+    {
+     "w": "tragen.",
+     "start": 30.767,
+     "ende": 31.448
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Und wie kommt er wieder los?",
+   "start": 31.717,
+   "ende": 33.749,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 31.717,
+     "ende": 32.048
+    },
+    {
+     "w": "wie",
+     "start": 32.238,
+     "ende": 32.448
+    },
+    {
+     "w": "kommt",
+     "start": 32.508,
+     "ende": 32.779
+    },
+    {
+     "w": "er",
+     "start": 32.818,
+     "ende": 32.879
+    },
+    {
+     "w": "wieder",
+     "start": 32.918,
+     "ende": 33.189
+    },
+    {
+     "w": "los?",
+     "start": 33.239,
+     "ende": 33.749
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Er rollt die Zehen einfach nach oben ab.",
+   "start": 33.81,
+   "ende": 36.301,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 33.81,
+     "ende": 33.99
+    },
+    {
+     "w": "rollt",
+     "start": 34.029,
+     "ende": 34.29
+    },
+    {
+     "w": "die",
+     "start": 34.32,
+     "ende": 34.42
+    },
+    {
+     "w": "Zehen",
+     "start": 34.51,
+     "ende": 34.861
+    },
+    {
+     "w": "einfach",
+     "start": 34.95,
+     "ende": 35.38
+    },
+    {
+     "w": "nach",
+     "start": 35.43,
+     "ende": 35.591
+    },
+    {
+     "w": "oben",
+     "start": 35.671,
+     "ende": 35.951
+    },
+    {
+     "w": "ab.",
+     "start": 35.992,
+     "ende": 36.301
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "In Millisekunden.",
+   "start": 36.351,
+   "ende": 38.113,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 36.351,
+     "ende": 36.611
+    },
+    {
+     "w": "Millisekunden.",
+     "start": 36.802,
+     "ende": 38.113
+    }
+   ]
+  }
+ ]
+}

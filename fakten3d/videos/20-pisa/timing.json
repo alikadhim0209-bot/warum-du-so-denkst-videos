@@ -1,0 +1,485 @@
+{
+ "dauer": 33.098,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Der Schiefe Turm von Pisa wäre fast umgekippt.",
+   "start": 0.12,
+   "ende": 3.533,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 0.12,
+     "ende": 0.34
+    },
+    {
+     "w": "Schiefe",
+     "start": 0.39,
+     "ende": 0.761
+    },
+    {
+     "w": "Turm",
+     "start": 0.821,
+     "ende": 1.061
+    },
+    {
+     "w": "von",
+     "start": 1.141,
+     "ende": 1.311
+    },
+    {
+     "w": "Pisa",
+     "start": 1.391,
+     "ende": 1.902
+    },
+    {
+     "w": "wäre",
+     "start": 2.032,
+     "ende": 2.382
+    },
+    {
+     "w": "fast",
+     "start": 2.442,
+     "ende": 2.742
+    },
+    {
+     "w": "umgekippt.",
+     "start": 2.832,
+     "ende": 3.533
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Gerettet haben ihn Löcher im Boden.",
+   "start": 3.663,
+   "ende": 5.704,
+   "woerter": [
+    {
+     "w": "Gerettet",
+     "start": 3.663,
+     "ende": 4.193
+    },
+    {
+     "w": "haben",
+     "start": 4.254,
+     "ende": 4.494
+    },
+    {
+     "w": "ihn",
+     "start": 4.534,
+     "ende": 4.623
+    },
+    {
+     "w": "Löcher",
+     "start": 4.684,
+     "ende": 4.984
+    },
+    {
+     "w": "im",
+     "start": 5.024,
+     "ende": 5.104
+    },
+    {
+     "w": "Boden.",
+     "start": 5.164,
+     "ende": 5.704
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Er steht auf weicher Erde und wurde schon beim Bauen schief.",
+   "start": 5.835,
+   "ende": 9.298,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 5.835,
+     "ende": 6.065
+    },
+    {
+     "w": "steht",
+     "start": 6.115,
+     "ende": 6.395
+    },
+    {
+     "w": "auf",
+     "start": 6.475,
+     "ende": 6.616
+    },
+    {
+     "w": "weicher",
+     "start": 6.676,
+     "ende": 7.056
+    },
+    {
+     "w": "Erde",
+     "start": 7.116,
+     "ende": 7.467
+    },
+    {
+     "w": "und",
+     "start": 7.567,
+     "ende": 7.686
+    },
+    {
+     "w": "wurde",
+     "start": 7.736,
+     "ende": 7.986
+    },
+    {
+     "w": "schon",
+     "start": 8.027,
+     "ende": 8.207
+    },
+    {
+     "w": "beim",
+     "start": 8.257,
+     "ende": 8.417
+    },
+    {
+     "w": "Bauen",
+     "start": 8.477,
+     "ende": 8.798
+    },
+    {
+     "w": "schief.",
+     "start": 8.848,
+     "ende": 9.298
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "1990 wurde er für Besucher gesperrt.",
+   "start": 9.658,
+   "ende": 12.941,
+   "woerter": [
+    {
+     "w": "1990",
+     "start": 9.658,
+     "ende": 11.14
+    },
+    {
+     "w": "wurde",
+     "start": 11.19,
+     "ende": 11.46
+    },
+    {
+     "w": "er",
+     "start": 11.51,
+     "ende": 11.59
+    },
+    {
+     "w": "für",
+     "start": 11.64,
+     "ende": 11.79
+    },
+    {
+     "w": "Besucher",
+     "start": 11.82,
+     "ende": 12.28
+    },
+    {
+     "w": "gesperrt.",
+     "start": 12.33,
+     "ende": 12.941
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Erst legte man hunderte Tonnen Blei auf die hohe Seite.",
+   "start": 13.301,
+   "ende": 17.034,
+   "woerter": [
+    {
+     "w": "Erst",
+     "start": 13.301,
+     "ende": 13.692
+    },
+    {
+     "w": "legte",
+     "start": 13.861,
+     "ende": 14.222
+    },
+    {
+     "w": "man",
+     "start": 14.273,
+     "ende": 14.442
+    },
+    {
+     "w": "hunderte",
+     "start": 14.503,
+     "ende": 15.003
+    },
+    {
+     "w": "Tonnen",
+     "start": 15.062,
+     "ende": 15.392
+    },
+    {
+     "w": "Blei",
+     "start": 15.442,
+     "ende": 15.723
+    },
+    {
+     "w": "auf",
+     "start": 15.803,
+     "ende": 15.973
+    },
+    {
+     "w": "die",
+     "start": 16.033,
+     "ende": 16.134
+    },
+    {
+     "w": "hohe",
+     "start": 16.173,
+     "ende": 16.434
+    },
+    {
+     "w": "Seite.",
+     "start": 16.494,
+     "ende": 17.034
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Das half nur ein bisschen.",
+   "start": 17.114,
+   "ende": 18.655,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 17.114,
+     "ende": 17.374
+    },
+    {
+     "w": "half",
+     "start": 17.454,
+     "ende": 17.685
+    },
+    {
+     "w": "nur",
+     "start": 17.765,
+     "ende": 17.885
+    },
+    {
+     "w": "ein",
+     "start": 17.915,
+     "ende": 18.015
+    },
+    {
+     "w": "bisschen.",
+     "start": 18.075,
+     "ende": 18.655
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Dann bohrte man unter dieser Seite langsam Erde raus.",
+   "start": 18.886,
+   "ende": 22.379,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 18.886,
+     "ende": 19.226
+    },
+    {
+     "w": "bohrte",
+     "start": 19.356,
+     "ende": 19.767
+    },
+    {
+     "w": "man",
+     "start": 19.827,
+     "ende": 19.997
+    },
+    {
+     "w": "unter",
+     "start": 20.077,
+     "ende": 20.307
+    },
+    {
+     "w": "dieser",
+     "start": 20.357,
+     "ende": 20.648
+    },
+    {
+     "w": "Seite",
+     "start": 20.698,
+     "ende": 20.998
+    },
+    {
+     "w": "langsam",
+     "start": 21.078,
+     "ende": 21.488
+    },
+    {
+     "w": "Erde",
+     "start": 21.578,
+     "ende": 21.838
+    },
+    {
+     "w": "raus.",
+     "start": 21.898,
+     "ende": 22.379
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Der Turm sackte dort ab und richtete sich um rund vierzig Zentimeter auf.",
+   "start": 22.609,
+   "ende": 27.964,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 22.609,
+     "ende": 22.779
+    },
+    {
+     "w": "Turm",
+     "start": 22.839,
+     "ende": 23.11
+    },
+    {
+     "w": "sackte",
+     "start": 23.199,
+     "ende": 23.6
+    },
+    {
+     "w": "dort",
+     "start": 23.65,
+     "ende": 23.88
+    },
+    {
+     "w": "ab",
+     "start": 23.94,
+     "ende": 24.15
+    },
+    {
+     "w": "und",
+     "start": 24.511,
+     "ende": 24.671
+    },
+    {
+     "w": "richtete",
+     "start": 24.751,
+     "ende": 25.251
+    },
+    {
+     "w": "sich",
+     "start": 25.311,
+     "ende": 25.531
+    },
+    {
+     "w": "um",
+     "start": 25.622,
+     "ende": 25.702
+    },
+    {
+     "w": "rund",
+     "start": 25.782,
+     "ende": 26.012
+    },
+    {
+     "w": "vierzig",
+     "start": 26.112,
+     "ende": 26.673
+    },
+    {
+     "w": "Zentimeter",
+     "start": 26.733,
+     "ende": 27.504
+    },
+    {
+     "w": "auf.",
+     "start": 27.543,
+     "ende": 27.964
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Ganz gerade sollte er nie werden.",
+   "start": 28.154,
+   "ende": 30.105,
+   "woerter": [
+    {
+     "w": "Ganz",
+     "start": 28.154,
+     "ende": 28.454
+    },
+    {
+     "w": "gerade",
+     "start": 28.514,
+     "ende": 28.885
+    },
+    {
+     "w": "sollte",
+     "start": 28.935,
+     "ende": 29.265
+    },
+    {
+     "w": "er",
+     "start": 29.325,
+     "ende": 29.395
+    },
+    {
+     "w": "nie",
+     "start": 29.445,
+     "ende": 29.595
+    },
+    {
+     "w": "werden.",
+     "start": 29.655,
+     "ende": 30.105
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Wer besucht schon einen geraden Turm?",
+   "start": 30.236,
+   "ende": 32.548,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 30.236,
+     "ende": 30.426
+    },
+    {
+     "w": "besucht",
+     "start": 30.476,
+     "ende": 30.896
+    },
+    {
+     "w": "schon",
+     "start": 30.926,
+     "ende": 31.117
+    },
+    {
+     "w": "einen",
+     "start": 31.167,
+     "ende": 31.386
+    },
+    {
+     "w": "geraden",
+     "start": 31.436,
+     "ende": 31.817
+    },
+    {
+     "w": "Turm?",
+     "start": 31.877,
+     "ende": 32.548
+    }
+   ]
+  }
+ ]
+}

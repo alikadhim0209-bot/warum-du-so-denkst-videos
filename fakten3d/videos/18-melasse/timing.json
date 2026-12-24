@@ -1,0 +1,485 @@
+{
+ "dauer": 35.219,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "1919 wurde Boston von einer Welle aus Sirup überrollt.",
+   "start": 0.12,
+   "ende": 5.044,
+   "woerter": [
+    {
+     "w": "1919",
+     "start": 0.12,
+     "ende": 1.601
+    },
+    {
+     "w": "wurde",
+     "start": 1.661,
+     "ende": 1.922
+    },
+    {
+     "w": "Boston",
+     "start": 2.002,
+     "ende": 2.442
+    },
+    {
+     "w": "von",
+     "start": 2.522,
+     "ende": 2.692
+    },
+    {
+     "w": "einer",
+     "start": 2.752,
+     "ende": 2.982
+    },
+    {
+     "w": "Welle",
+     "start": 3.062,
+     "ende": 3.383
+    },
+    {
+     "w": "aus",
+     "start": 3.443,
+     "ende": 3.643
+    },
+    {
+     "w": "Sirup",
+     "start": 3.683,
+     "ende": 4.204
+    },
+    {
+     "w": "überrollt.",
+     "start": 4.334,
+     "ende": 5.044
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Mitten in der Stadt steht ein Tank mit fast neun Millionen Litern Melasse.",
+   "start": 5.315,
+   "ende": 9.838,
+   "woerter": [
+    {
+     "w": "Mitten",
+     "start": 5.315,
+     "ende": 5.635
+    },
+    {
+     "w": "in",
+     "start": 5.685,
+     "ende": 5.754
+    },
+    {
+     "w": "der",
+     "start": 5.795,
+     "ende": 5.915
+    },
+    {
+     "w": "Stadt",
+     "start": 5.965,
+     "ende": 6.245
+    },
+    {
+     "w": "steht",
+     "start": 6.286,
+     "ende": 6.546
+    },
+    {
+     "w": "ein",
+     "start": 6.605,
+     "ende": 6.705
+    },
+    {
+     "w": "Tank",
+     "start": 6.786,
+     "ende": 7.106
+    },
+    {
+     "w": "mit",
+     "start": 7.186,
+     "ende": 7.346
+    },
+    {
+     "w": "fast",
+     "start": 7.406,
+     "ende": 7.677
+    },
+    {
+     "w": "neun",
+     "start": 7.806,
+     "ende": 8.097
+    },
+    {
+     "w": "Millionen",
+     "start": 8.157,
+     "ende": 8.748
+    },
+    {
+     "w": "Litern",
+     "start": 8.807,
+     "ende": 9.138
+    },
+    {
+     "w": "Melasse.",
+     "start": 9.188,
+     "ende": 9.838
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Er ist undicht.",
+   "start": 10.198,
+   "ende": 11.42,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 10.198,
+     "ende": 10.339
+    },
+    {
+     "w": "ist",
+     "start": 10.379,
+     "ende": 10.619
+    },
+    {
+     "w": "undicht.",
+     "start": 10.809,
+     "ende": 11.42
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Die Firma streicht ihn braun, damit man die Lecks nicht sieht.",
+   "start": 11.65,
+   "ende": 15.153,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 11.65,
+     "ende": 11.78
+    },
+    {
+     "w": "Firma",
+     "start": 11.83,
+     "ende": 12.15
+    },
+    {
+     "w": "streicht",
+     "start": 12.191,
+     "ende": 12.591
+    },
+    {
+     "w": "ihn",
+     "start": 12.641,
+     "ende": 12.731
+    },
+    {
+     "w": "braun,",
+     "start": 12.791,
+     "ende": 13.292
+    },
+    {
+     "w": "damit",
+     "start": 13.352,
+     "ende": 13.682
+    },
+    {
+     "w": "man",
+     "start": 13.732,
+     "ende": 13.882
+    },
+    {
+     "w": "die",
+     "start": 13.932,
+     "ende": 14.042
+    },
+    {
+     "w": "Lecks",
+     "start": 14.102,
+     "ende": 14.362
+    },
+    {
+     "w": "nicht",
+     "start": 14.412,
+     "ende": 14.633
+    },
+    {
+     "w": "sieht.",
+     "start": 14.673,
+     "ende": 15.153
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Am 15. Januar platzt er.",
+   "start": 15.343,
+   "ende": 17.825,
+   "woerter": [
+    {
+     "w": "Am",
+     "start": 15.343,
+     "ende": 15.593
+    },
+    {
+     "w": "15.",
+     "start": 15.684,
+     "ende": 16.394
+    },
+    {
+     "w": "Januar",
+     "start": 16.485,
+     "ende": 16.965
+    },
+    {
+     "w": "platzt",
+     "start": 17.054,
+     "ende": 17.486
+    },
+    {
+     "w": "er.",
+     "start": 17.575,
+     "ende": 17.825
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Eine meterhohe Welle schießt mit über fünfzig Sachen durch die Straßen.",
+   "start": 17.905,
+   "ende": 22.189,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 17.905,
+     "ende": 18.146
+    },
+    {
+     "w": "meterhohe",
+     "start": 18.205,
+     "ende": 18.806
+    },
+    {
+     "w": "Welle",
+     "start": 18.867,
+     "ende": 19.177
+    },
+    {
+     "w": "schießt",
+     "start": 19.227,
+     "ende": 19.547
+    },
+    {
+     "w": "mit",
+     "start": 19.607,
+     "ende": 19.767
+    },
+    {
+     "w": "über",
+     "start": 19.857,
+     "ende": 20.117
+    },
+    {
+     "w": "fünfzig",
+     "start": 20.178,
+     "ende": 20.718
+    },
+    {
+     "w": "Sachen",
+     "start": 20.748,
+     "ende": 21.088
+    },
+    {
+     "w": "durch",
+     "start": 21.129,
+     "ende": 21.329
+    },
+    {
+     "w": "die",
+     "start": 21.368,
+     "ende": 21.459
+    },
+    {
+     "w": "Straßen.",
+     "start": 21.498,
+     "ende": 22.189
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Sie reißt Häuser vom Fundament.",
+   "start": 22.549,
+   "ende": 24.581,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 22.549,
+     "ende": 22.72
+    },
+    {
+     "w": "reißt",
+     "start": 22.779,
+     "ende": 23.06
+    },
+    {
+     "w": "Häuser",
+     "start": 23.14,
+     "ende": 23.57
+    },
+    {
+     "w": "vom",
+     "start": 23.63,
+     "ende": 23.8
+    },
+    {
+     "w": "Fundament.",
+     "start": 23.861,
+     "ende": 24.581
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Dann kühlt der Sirup ab, wird zäh und bremst die Retter.",
+   "start": 24.642,
+   "ende": 28.414,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 24.642,
+     "ende": 24.931
+    },
+    {
+     "w": "kühlt",
+     "start": 25.032,
+     "ende": 25.342
+    },
+    {
+     "w": "der",
+     "start": 25.372,
+     "ende": 25.482
+    },
+    {
+     "w": "Sirup",
+     "start": 25.532,
+     "ende": 25.923
+    },
+    {
+     "w": "ab,",
+     "start": 26.012,
+     "ende": 26.313
+    },
+    {
+     "w": "wird",
+     "start": 26.443,
+     "ende": 26.683
+    },
+    {
+     "w": "zäh",
+     "start": 26.712,
+     "ende": 27.043
+    },
+    {
+     "w": "und",
+     "start": 27.133,
+     "ende": 27.263
+    },
+    {
+     "w": "bremst",
+     "start": 27.323,
+     "ende": 27.754
+    },
+    {
+     "w": "die",
+     "start": 27.784,
+     "ende": 27.893
+    },
+    {
+     "w": "Retter.",
+     "start": 27.954,
+     "ende": 28.414
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Einundzwanzig Menschen sterben.",
+   "start": 28.685,
+   "ende": 30.786,
+   "woerter": [
+    {
+     "w": "Einundzwanzig",
+     "start": 28.685,
+     "ende": 29.645
+    },
+    {
+     "w": "Menschen",
+     "start": 29.705,
+     "ende": 30.105
+    },
+    {
+     "w": "sterben.",
+     "start": 30.155,
+     "ende": 30.786
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Noch Jahrzehnte später soll es dort süß gerochen haben.",
+   "start": 30.976,
+   "ende": 34.669,
+   "woerter": [
+    {
+     "w": "Noch",
+     "start": 30.976,
+     "ende": 31.217
+    },
+    {
+     "w": "Jahrzehnte",
+     "start": 31.267,
+     "ende": 31.847
+    },
+    {
+     "w": "später",
+     "start": 31.887,
+     "ende": 32.378
+    },
+    {
+     "w": "soll",
+     "start": 32.428,
+     "ende": 32.638
+    },
+    {
+     "w": "es",
+     "start": 32.688,
+     "ende": 32.768
+    },
+    {
+     "w": "dort",
+     "start": 32.818,
+     "ende": 33.038
+    },
+    {
+     "w": "süß",
+     "start": 33.088,
+     "ende": 33.388
+    },
+    {
+     "w": "gerochen",
+     "start": 33.468,
+     "ende": 33.959
+    },
+    {
+     "w": "haben.",
+     "start": 34.009,
+     "ende": 34.669
+    }
+   ]
+  }
+ ]
+}

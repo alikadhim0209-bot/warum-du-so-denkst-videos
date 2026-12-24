@@ -1,0 +1,493 @@
+{
+ "dauer": 35.3,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Deine Finger schrumpeln im Wasser, weil dein Körper es befiehlt.",
+   "start": 0.12,
+   "ende": 3.753,
+   "woerter": [
+    {
+     "w": "Deine",
+     "start": 0.12,
+     "ende": 0.441
+    },
+    {
+     "w": "Finger",
+     "start": 0.5,
+     "ende": 0.791
+    },
+    {
+     "w": "schrumpeln",
+     "start": 0.841,
+     "ende": 1.341
+    },
+    {
+     "w": "im",
+     "start": 1.391,
+     "ende": 1.461
+    },
+    {
+     "w": "Wasser,",
+     "start": 1.521,
+     "ende": 1.902
+    },
+    {
+     "w": "weil",
+     "start": 1.942,
+     "ende": 2.122
+    },
+    {
+     "w": "dein",
+     "start": 2.182,
+     "ende": 2.332
+    },
+    {
+     "w": "Körper",
+     "start": 2.412,
+     "ende": 2.812
+    },
+    {
+     "w": "es",
+     "start": 2.862,
+     "ende": 2.982
+    },
+    {
+     "w": "befiehlt.",
+     "start": 3.073,
+     "ende": 3.753
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Viele glauben, die Haut saugt sich einfach voll.",
+   "start": 3.983,
+   "ende": 6.846,
+   "woerter": [
+    {
+     "w": "Viele",
+     "start": 3.983,
+     "ende": 4.293
+    },
+    {
+     "w": "glauben,",
+     "start": 4.343,
+     "ende": 4.794
+    },
+    {
+     "w": "die",
+     "start": 4.824,
+     "ende": 4.934
+    },
+    {
+     "w": "Haut",
+     "start": 4.984,
+     "ende": 5.254
+    },
+    {
+     "w": "saugt",
+     "start": 5.315,
+     "ende": 5.665
+    },
+    {
+     "w": "sich",
+     "start": 5.704,
+     "ende": 5.885
+    },
+    {
+     "w": "einfach",
+     "start": 5.965,
+     "ende": 6.355
+    },
+    {
+     "w": "voll.",
+     "start": 6.395,
+     "ende": 6.846
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Aber Ärzten fiel etwas auf:",
+   "start": 7.156,
+   "ende": 9.508,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 7.156,
+     "ende": 7.556
+    },
+    {
+     "w": "Ärzten",
+     "start": 7.656,
+     "ende": 8.277
+    },
+    {
+     "w": "fiel",
+     "start": 8.367,
+     "ende": 8.637
+    },
+    {
+     "w": "etwas",
+     "start": 8.698,
+     "ende": 8.998
+    },
+    {
+     "w": "auf:",
+     "start": 9.078,
+     "ende": 9.508
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Ist der Nerv im Finger durchtrennt, bleibt die Haut meist glatt.",
+   "start": 9.548,
+   "ende": 13.492,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 9.548,
+     "ende": 9.788
+    },
+    {
+     "w": "der",
+     "start": 9.818,
+     "ende": 9.918
+    },
+    {
+     "w": "Nerv",
+     "start": 9.979,
+     "ende": 10.239
+    },
+    {
+     "w": "im",
+     "start": 10.298,
+     "ende": 10.379
+    },
+    {
+     "w": "Finger",
+     "start": 10.439,
+     "ende": 10.719
+    },
+    {
+     "w": "durchtrennt,",
+     "start": 10.759,
+     "ende": 11.55
+    },
+    {
+     "w": "bleibt",
+     "start": 11.74,
+     "ende": 12.08
+    },
+    {
+     "w": "die",
+     "start": 12.111,
+     "ende": 12.211
+    },
+    {
+     "w": "Haut",
+     "start": 12.261,
+     "ende": 12.521
+    },
+    {
+     "w": "meist",
+     "start": 12.611,
+     "ende": 12.941
+    },
+    {
+     "w": "glatt.",
+     "start": 13.031,
+     "ende": 13.492
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Normalerweise ziehen sich im Wasser die Adern in der Fingerkuppe zusammen.",
+   "start": 13.622,
+   "ende": 18.005,
+   "woerter": [
+    {
+     "w": "Normalerweise",
+     "start": 13.622,
+     "ende": 14.532
+    },
+    {
+     "w": "ziehen",
+     "start": 14.612,
+     "ende": 14.883
+    },
+    {
+     "w": "sich",
+     "start": 14.942,
+     "ende": 15.123
+    },
+    {
+     "w": "im",
+     "start": 15.183,
+     "ende": 15.243
+    },
+    {
+     "w": "Wasser",
+     "start": 15.303,
+     "ende": 15.623
+    },
+    {
+     "w": "die",
+     "start": 15.663,
+     "ende": 15.784
+    },
+    {
+     "w": "Adern",
+     "start": 15.864,
+     "ende": 16.254
+    },
+    {
+     "w": "in",
+     "start": 16.314,
+     "ende": 16.394
+    },
+    {
+     "w": "der",
+     "start": 16.444,
+     "ende": 16.564
+    },
+    {
+     "w": "Fingerkuppe",
+     "start": 16.624,
+     "ende": 17.335
+    },
+    {
+     "w": "zusammen.",
+     "start": 17.385,
+     "ende": 18.005
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Das Gewebe schrumpft, und die Haut fällt in Falten.",
+   "start": 18.236,
+   "ende": 22.109,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 18.236,
+     "ende": 18.486
+    },
+    {
+     "w": "Gewebe",
+     "start": 18.566,
+     "ende": 19.106
+    },
+    {
+     "w": "schrumpft,",
+     "start": 19.147,
+     "ende": 19.827
+    },
+    {
+     "w": "und",
+     "start": 19.957,
+     "ende": 20.248
+    },
+    {
+     "w": "die",
+     "start": 20.378,
+     "ende": 20.528
+    },
+    {
+     "w": "Haut",
+     "start": 20.578,
+     "ende": 20.868
+    },
+    {
+     "w": "fällt",
+     "start": 20.948,
+     "ende": 21.268
+    },
+    {
+     "w": "in",
+     "start": 21.329,
+     "ende": 21.409
+    },
+    {
+     "w": "Falten.",
+     "start": 21.498,
+     "ende": 22.109
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Wozu?",
+   "start": 22.239,
+   "ende": 22.949,
+   "woerter": [
+    {
+     "w": "Wozu?",
+     "start": 22.239,
+     "ende": 22.949
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Vielleicht als Profil, wie beim Reifen.",
+   "start": 23.14,
+   "ende": 25.923,
+   "woerter": [
+    {
+     "w": "Vielleicht",
+     "start": 23.14,
+     "ende": 23.611
+    },
+    {
+     "w": "als",
+     "start": 23.67,
+     "ende": 23.891
+    },
+    {
+     "w": "Profil,",
+     "start": 23.971,
+     "ende": 24.671
+    },
+    {
+     "w": "wie",
+     "start": 24.711,
+     "ende": 24.901
+    },
+    {
+     "w": "beim",
+     "start": 24.961,
+     "ende": 25.152
+    },
+    {
+     "w": "Reifen.",
+     "start": 25.252,
+     "ende": 25.923
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "In einem Versuch griffen Leute nasse Murmeln damit schneller.",
+   "start": 26.192,
+   "ende": 30.076,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 26.192,
+     "ende": 26.342
+    },
+    {
+     "w": "einem",
+     "start": 26.403,
+     "ende": 26.613
+    },
+    {
+     "w": "Versuch",
+     "start": 26.673,
+     "ende": 27.143
+    },
+    {
+     "w": "griffen",
+     "start": 27.223,
+     "ende": 27.604
+    },
+    {
+     "w": "Leute",
+     "start": 27.664,
+     "ende": 28.064
+    },
+    {
+     "w": "nasse",
+     "start": 28.144,
+     "ende": 28.494
+    },
+    {
+     "w": "Murmeln",
+     "start": 28.554,
+     "ende": 29.045
+    },
+    {
+     "w": "damit",
+     "start": 29.095,
+     "ende": 29.436
+    },
+    {
+     "w": "schneller.",
+     "start": 29.466,
+     "ende": 30.076
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Ein zweiter fand keinen Vorteil.",
+   "start": 30.346,
+   "ende": 32.518,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 30.346,
+     "ende": 30.476
+    },
+    {
+     "w": "zweiter",
+     "start": 30.526,
+     "ende": 31.017
+    },
+    {
+     "w": "fand",
+     "start": 31.097,
+     "ende": 31.337
+    },
+    {
+     "w": "keinen",
+     "start": 31.417,
+     "ende": 31.798
+    },
+    {
+     "w": "Vorteil.",
+     "start": 31.857,
+     "ende": 32.518
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Das Rätsel ist noch offen.",
+   "start": 32.748,
+   "ende": 34.75,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 32.748,
+     "ende": 32.988
+    },
+    {
+     "w": "Rätsel",
+     "start": 33.088,
+     "ende": 33.579
+    },
+    {
+     "w": "ist",
+     "start": 33.659,
+     "ende": 33.789
+    },
+    {
+     "w": "noch",
+     "start": 33.839,
+     "ende": 34.009
+    },
+    {
+     "w": "offen.",
+     "start": 34.049,
+     "ende": 34.75
+    }
+   ]
+  }
+ ]
+}

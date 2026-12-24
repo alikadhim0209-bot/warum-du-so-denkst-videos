@@ -1,0 +1,509 @@
+{
+ "dauer": 36.261,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Manche Spechte hämmern über zwanzigmal pro Sekunde.",
+   "start": 0.12,
+   "ende": 3.413,
+   "woerter": [
+    {
+     "w": "Manche",
+     "start": 0.12,
+     "ende": 0.491
+    },
+    {
+     "w": "Spechte",
+     "start": 0.541,
+     "ende": 0.971
+    },
+    {
+     "w": "hämmern",
+     "start": 1.031,
+     "ende": 1.321
+    },
+    {
+     "w": "über",
+     "start": 1.411,
+     "ende": 1.631
+    },
+    {
+     "w": "zwanzigmal",
+     "start": 1.711,
+     "ende": 2.452
+    },
+    {
+     "w": "pro",
+     "start": 2.532,
+     "ende": 2.692
+    },
+    {
+     "w": "Sekunde.",
+     "start": 2.752,
+     "ende": 3.413
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Mit dem Kopf.",
+   "start": 3.543,
+   "ende": 4.354,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 3.543,
+     "ende": 3.743
+    },
+    {
+     "w": "dem",
+     "start": 3.773,
+     "ende": 3.893
+    },
+    {
+     "w": "Kopf.",
+     "start": 3.954,
+     "ende": 4.354
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Warum kriegen sie keine Gehirnerschütterung?",
+   "start": 4.544,
+   "ende": 6.655,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 4.544,
+     "ende": 4.874
+    },
+    {
+     "w": "kriegen",
+     "start": 4.934,
+     "ende": 5.204
+    },
+    {
+     "w": "sie",
+     "start": 5.235,
+     "ende": 5.335
+    },
+    {
+     "w": "keine",
+     "start": 5.385,
+     "ende": 5.595
+    },
+    {
+     "w": "Gehirnerschütterung?",
+     "start": 5.645,
+     "ende": 6.655
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Lange hieß es:",
+   "start": 6.786,
+   "ende": 7.606,
+   "woerter": [
+    {
+     "w": "Lange",
+     "start": 6.786,
+     "ende": 7.096
+    },
+    {
+     "w": "hieß",
+     "start": 7.136,
+     "ende": 7.346
+    },
+    {
+     "w": "es:",
+     "start": 7.447,
+     "ende": 7.606
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Der Schädel federt wie ein Helm.",
+   "start": 7.686,
+   "ende": 9.748,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 7.686,
+     "ende": 7.886
+    },
+    {
+     "w": "Schädel",
+     "start": 7.947,
+     "ende": 8.357
+    },
+    {
+     "w": "federt",
+     "start": 8.448,
+     "ende": 8.878
+    },
+    {
+     "w": "wie",
+     "start": 8.937,
+     "ende": 9.088
+    },
+    {
+     "w": "ein",
+     "start": 9.138,
+     "ende": 9.248
+    },
+    {
+     "w": "Helm.",
+     "start": 9.328,
+     "ende": 9.748
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dann haben Forscher Spechte mit Hochgeschwindigkeitskameras gefilmt.",
+   "start": 10.109,
+   "ende": 14.362,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 10.109,
+     "ende": 10.389
+    },
+    {
+     "w": "haben",
+     "start": 10.469,
+     "ende": 10.739
+    },
+    {
+     "w": "Forscher",
+     "start": 10.799,
+     "ende": 11.19
+    },
+    {
+     "w": "Spechte",
+     "start": 11.24,
+     "ende": 11.72
+    },
+    {
+     "w": "mit",
+     "start": 11.78,
+     "ende": 11.95
+    },
+    {
+     "w": "Hochgeschwindigkeitskameras",
+     "start": 12.011,
+     "ende": 13.661
+    },
+    {
+     "w": "gefilmt.",
+     "start": 13.742,
+     "ende": 14.362
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Und da federt nichts.",
+   "start": 14.723,
+   "ende": 16.284,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 14.723,
+     "ende": 15.033
+    },
+    {
+     "w": "da",
+     "start": 15.133,
+     "ende": 15.293
+    },
+    {
+     "w": "federt",
+     "start": 15.373,
+     "ende": 15.733
+    },
+    {
+     "w": "nichts.",
+     "start": 15.784,
+     "ende": 16.284
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Der Kopf ist steif wie ein Hammer.",
+   "start": 16.474,
+   "ende": 18.896,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 16.474,
+     "ende": 16.644
+    },
+    {
+     "w": "Kopf",
+     "start": 16.704,
+     "ende": 16.985
+    },
+    {
+     "w": "ist",
+     "start": 17.065,
+     "ende": 17.195
+    },
+    {
+     "w": "steif",
+     "start": 17.235,
+     "ende": 17.775
+    },
+    {
+     "w": "wie",
+     "start": 17.905,
+     "ende": 18.166
+    },
+    {
+     "w": "ein",
+     "start": 18.225,
+     "ende": 18.355
+    },
+    {
+     "w": "Hammer.",
+     "start": 18.436,
+     "ende": 18.896
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Würde er federn, käme weniger Kraft im Holz an.",
+   "start": 19.026,
+   "ende": 22.819,
+   "woerter": [
+    {
+     "w": "Würde",
+     "start": 19.026,
+     "ende": 19.497
+    },
+    {
+     "w": "er",
+     "start": 19.557,
+     "ende": 19.667
+    },
+    {
+     "w": "federn,",
+     "start": 19.747,
+     "ende": 20.277
+    },
+    {
+     "w": "käme",
+     "start": 20.337,
+     "ende": 20.778
+    },
+    {
+     "w": "weniger",
+     "start": 20.838,
+     "ende": 21.368
+    },
+    {
+     "w": "Kraft",
+     "start": 21.448,
+     "ende": 21.879
+    },
+    {
+     "w": "im",
+     "start": 21.929,
+     "ende": 22.009
+    },
+    {
+     "w": "Holz",
+     "start": 22.089,
+     "ende": 22.399
+    },
+    {
+     "w": "an.",
+     "start": 22.479,
+     "ende": 22.819
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Der echte Trick:",
+   "start": 23.179,
+   "ende": 24.161,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 23.179,
+     "ende": 23.37
+    },
+    {
+     "w": "echte",
+     "start": 23.42,
+     "ende": 23.72
+    },
+    {
+     "w": "Trick:",
+     "start": 23.77,
+     "ende": 24.161
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Das Gehirn ist winzig.",
+   "start": 24.221,
+   "ende": 26.423,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 24.221,
+     "ende": 24.481
+    },
+    {
+     "w": "Gehirn",
+     "start": 24.571,
+     "ende": 25.061
+    },
+    {
+     "w": "ist",
+     "start": 25.192,
+     "ende": 25.552
+    },
+    {
+     "w": "winzig.",
+     "start": 25.742,
+     "ende": 26.423
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Und je kleiner ein Gehirn, desto mehr Aufprall hält es aus.",
+   "start": 26.553,
+   "ende": 30.446,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 26.553,
+     "ende": 26.713
+    },
+    {
+     "w": "je",
+     "start": 26.773,
+     "ende": 26.843
+    },
+    {
+     "w": "kleiner",
+     "start": 26.903,
+     "ende": 27.323
+    },
+    {
+     "w": "ein",
+     "start": 27.363,
+     "ende": 27.473
+    },
+    {
+     "w": "Gehirn,",
+     "start": 27.554,
+     "ende": 28.094
+    },
+    {
+     "w": "desto",
+     "start": 28.174,
+     "ende": 28.544
+    },
+    {
+     "w": "mehr",
+     "start": 28.624,
+     "ende": 28.804
+    },
+    {
+     "w": "Aufprall",
+     "start": 28.845,
+     "ende": 29.425
+    },
+    {
+     "w": "hält",
+     "start": 29.505,
+     "ende": 29.746
+    },
+    {
+     "w": "es",
+     "start": 29.786,
+     "ende": 29.876
+    },
+    {
+     "w": "aus.",
+     "start": 29.956,
+     "ende": 30.446
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Selbst die härtesten Schläge im Test blieben klar unter der Gefahrengrenze.",
+   "start": 30.506,
+   "ende": 35.711,
+   "woerter": [
+    {
+     "w": "Selbst",
+     "start": 30.506,
+     "ende": 30.997
+    },
+    {
+     "w": "die",
+     "start": 31.127,
+     "ende": 31.287
+    },
+    {
+     "w": "härtesten",
+     "start": 31.337,
+     "ende": 31.848
+    },
+    {
+     "w": "Schläge",
+     "start": 31.898,
+     "ende": 32.288
+    },
+    {
+     "w": "im",
+     "start": 32.328,
+     "ende": 32.408
+    },
+    {
+     "w": "Test",
+     "start": 32.488,
+     "ende": 32.788
+    },
+    {
+     "w": "blieben",
+     "start": 32.868,
+     "ende": 33.179
+    },
+    {
+     "w": "klar",
+     "start": 33.229,
+     "ende": 33.579
+    },
+    {
+     "w": "unter",
+     "start": 33.669,
+     "ende": 33.949
+    },
+    {
+     "w": "der",
+     "start": 33.999,
+     "ende": 34.129
+    },
+    {
+     "w": "Gefahrengrenze.",
+     "start": 34.19,
+     "ende": 35.711
+    }
+   ]
+  }
+ ]
+}

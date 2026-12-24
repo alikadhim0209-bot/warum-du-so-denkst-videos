@@ -1,0 +1,493 @@
+{
+ "dauer": 31.497,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Warum sind so viele Gullydeckel rund?",
+   "start": 0.12,
+   "ende": 2.192,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 0.12,
+     "ende": 0.511
+    },
+    {
+     "w": "sind",
+     "start": 0.57,
+     "ende": 0.741
+    },
+    {
+     "w": "so",
+     "start": 0.78,
+     "ende": 0.921
+    },
+    {
+     "w": "viele",
+     "start": 0.98,
+     "ende": 1.191
+    },
+    {
+     "w": "Gullydeckel",
+     "start": 1.241,
+     "ende": 1.792
+    },
+    {
+     "w": "rund?",
+     "start": 1.831,
+     "ende": 2.192
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Weil ein eckiger dich umbringen könnte.",
+   "start": 2.322,
+   "ende": 4.784,
+   "woerter": [
+    {
+     "w": "Weil",
+     "start": 2.322,
+     "ende": 2.592
+    },
+    {
+     "w": "ein",
+     "start": 2.682,
+     "ende": 2.853
+    },
+    {
+     "w": "eckiger",
+     "start": 2.982,
+     "ende": 3.433
+    },
+    {
+     "w": "dich",
+     "start": 3.483,
+     "ende": 3.643
+    },
+    {
+     "w": "umbringen",
+     "start": 3.733,
+     "ende": 4.223
+    },
+    {
+     "w": "könnte.",
+     "start": 4.284,
+     "ende": 4.784
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Stell dir einen quadratischen Deckel vor.",
+   "start": 4.914,
+   "ende": 7.486,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 4.914,
+     "ende": 5.214
+    },
+    {
+     "w": "dir",
+     "start": 5.265,
+     "ende": 5.404
+    },
+    {
+     "w": "einen",
+     "start": 5.454,
+     "ende": 5.715
+    },
+    {
+     "w": "quadratischen",
+     "start": 5.775,
+     "ende": 6.666
+    },
+    {
+     "w": "Deckel",
+     "start": 6.726,
+     "ende": 7.036
+    },
+    {
+     "w": "vor.",
+     "start": 7.096,
+     "ende": 7.486
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Drehst du ihn hochkant und schräg, ist das Loch plötzlich breiter als der Deckel.",
+   "start": 7.717,
+   "ende": 12.58,
+   "woerter": [
+    {
+     "w": "Drehst",
+     "start": 7.717,
+     "ende": 8.087
+    },
+    {
+     "w": "du",
+     "start": 8.117,
+     "ende": 8.187
+    },
+    {
+     "w": "ihn",
+     "start": 8.267,
+     "ende": 8.357
+    },
+    {
+     "w": "hochkant",
+     "start": 8.417,
+     "ende": 9.028
+    },
+    {
+     "w": "und",
+     "start": 9.117,
+     "ende": 9.228
+    },
+    {
+     "w": "schräg,",
+     "start": 9.268,
+     "ende": 9.848
+    },
+    {
+     "w": "ist",
+     "start": 10.038,
+     "ende": 10.248
+    },
+    {
+     "w": "das",
+     "start": 10.279,
+     "ende": 10.429
+    },
+    {
+     "w": "Loch",
+     "start": 10.489,
+     "ende": 10.679
+    },
+    {
+     "w": "plötzlich",
+     "start": 10.729,
+     "ende": 11.199
+    },
+    {
+     "w": "breiter",
+     "start": 11.24,
+     "ende": 11.71
+    },
+    {
+     "w": "als",
+     "start": 11.75,
+     "ende": 11.94
+    },
+    {
+     "w": "der",
+     "start": 11.99,
+     "ende": 12.1
+    },
+    {
+     "w": "Deckel.",
+     "start": 12.15,
+     "ende": 12.58
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Er kann durchrutschen und auf den Arbeiter darunter fallen.",
+   "start": 12.851,
+   "ende": 16.354,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 12.851,
+     "ende": 12.971
+    },
+    {
+     "w": "kann",
+     "start": 13.011,
+     "ende": 13.192
+    },
+    {
+     "w": "durchrutschen",
+     "start": 13.251,
+     "ende": 14.022
+    },
+    {
+     "w": "und",
+     "start": 14.152,
+     "ende": 14.302
+    },
+    {
+     "w": "auf",
+     "start": 14.382,
+     "ende": 14.523
+    },
+    {
+     "w": "den",
+     "start": 14.583,
+     "ende": 14.703
+    },
+    {
+     "w": "Arbeiter",
+     "start": 14.783,
+     "ende": 15.283
+    },
+    {
+     "w": "darunter",
+     "start": 15.323,
+     "ende": 15.793
+    },
+    {
+     "w": "fallen.",
+     "start": 15.854,
+     "ende": 16.354
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Ein runder Deckel ist überall gleich breit.",
+   "start": 16.585,
+   "ende": 19.367,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 16.585,
+     "ende": 16.744
+    },
+    {
+     "w": "runder",
+     "start": 16.824,
+     "ende": 17.165
+    },
+    {
+     "w": "Deckel",
+     "start": 17.225,
+     "ende": 17.565
+    },
+    {
+     "w": "ist",
+     "start": 17.645,
+     "ende": 17.805
+    },
+    {
+     "w": "überall",
+     "start": 17.936,
+     "ende": 18.336
+    },
+    {
+     "w": "gleich",
+     "start": 18.416,
+     "ende": 18.746
+    },
+    {
+     "w": "breit.",
+     "start": 18.826,
+     "ende": 19.367
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Egal, wie du ihn drehst, er bleibt am Rand hängen.",
+   "start": 19.597,
+   "ende": 22.499,
+   "woerter": [
+    {
+     "w": "Egal,",
+     "start": 19.597,
+     "ende": 20.057
+    },
+    {
+     "w": "wie",
+     "start": 20.087,
+     "ende": 20.207
+    },
+    {
+     "w": "du",
+     "start": 20.237,
+     "ende": 20.337
+    },
+    {
+     "w": "ihn",
+     "start": 20.417,
+     "ende": 20.517
+    },
+    {
+     "w": "drehst,",
+     "start": 20.548,
+     "ende": 21.028
+    },
+    {
+     "w": "er",
+     "start": 21.068,
+     "ende": 21.158
+    },
+    {
+     "w": "bleibt",
+     "start": 21.198,
+     "ende": 21.529
+    },
+    {
+     "w": "am",
+     "start": 21.579,
+     "ende": 21.668
+    },
+    {
+     "w": "Rand",
+     "start": 21.759,
+     "ende": 21.989
+    },
+    {
+     "w": "hängen.",
+     "start": 22.069,
+     "ende": 22.499
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und noch was:",
+   "start": 22.629,
+   "ende": 23.53,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 22.629,
+     "ende": 22.779
+    },
+    {
+     "w": "noch",
+     "start": 22.82,
+     "ende": 23.04
+    },
+    {
+     "w": "was:",
+     "start": 23.1,
+     "ende": 23.53
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "So ein Deckel wiegt oft um die fünfzig Kilo.",
+   "start": 23.72,
+   "ende": 26.853,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 23.72,
+     "ende": 23.941
+    },
+    {
+     "w": "ein",
+     "start": 24.001,
+     "ende": 24.121
+    },
+    {
+     "w": "Deckel",
+     "start": 24.18,
+     "ende": 24.511
+    },
+    {
+     "w": "wiegt",
+     "start": 24.591,
+     "ende": 24.842
+    },
+    {
+     "w": "oft",
+     "start": 24.972,
+     "ende": 25.261
+    },
+    {
+     "w": "um",
+     "start": 25.322,
+     "ende": 25.402
+    },
+    {
+     "w": "die",
+     "start": 25.462,
+     "ende": 25.572
+    },
+    {
+     "w": "fünfzig",
+     "start": 25.632,
+     "ende": 26.233
+    },
+    {
+     "w": "Kilo.",
+     "start": 26.292,
+     "ende": 26.853
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Einen Kreis musst du nicht tragen.",
+   "start": 26.933,
+   "ende": 29.005,
+   "woerter": [
+    {
+     "w": "Einen",
+     "start": 26.933,
+     "ende": 27.284
+    },
+    {
+     "w": "Kreis",
+     "start": 27.343,
+     "ende": 27.744
+    },
+    {
+     "w": "musst",
+     "start": 27.834,
+     "ende": 28.094
+    },
+    {
+     "w": "du",
+     "start": 28.124,
+     "ende": 28.184
+    },
+    {
+     "w": "nicht",
+     "start": 28.264,
+     "ende": 28.454
+    },
+    {
+     "w": "tragen.",
+     "start": 28.485,
+     "ende": 29.005
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Den rollst du weg.",
+   "start": 29.135,
+   "ende": 30.947,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 29.135,
+     "ende": 29.495
+    },
+    {
+     "w": "rollst",
+     "start": 29.686,
+     "ende": 30.076
+    },
+    {
+     "w": "du",
+     "start": 30.106,
+     "ende": 30.176
+    },
+    {
+     "w": "weg.",
+     "start": 30.236,
+     "ende": 30.947
+    }
+   ]
+  }
+ ]
+}

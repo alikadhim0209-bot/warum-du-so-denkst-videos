@@ -1,0 +1,493 @@
+{
+ "dauer": 39.704,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieses U-Boot soll an seiner Toilette gescheitert sein.",
+   "start": 0.12,
+   "ende": 3.353,
+   "woerter": [
+    {
+     "w": "Dieses",
+     "start": 0.12,
+     "ende": 0.511
+    },
+    {
+     "w": "U-Boot",
+     "start": 0.611,
+     "ende": 1.031
+    },
+    {
+     "w": "soll",
+     "start": 1.111,
+     "ende": 1.391
+    },
+    {
+     "w": "an",
+     "start": 1.471,
+     "ende": 1.561
+    },
+    {
+     "w": "seiner",
+     "start": 1.621,
+     "ende": 1.872
+    },
+    {
+     "w": "Toilette",
+     "start": 1.922,
+     "ende": 2.322
+    },
+    {
+     "w": "gescheitert",
+     "start": 2.382,
+     "ende": 2.923
+    },
+    {
+     "w": "sein.",
+     "start": 2.973,
+     "ende": 3.353
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "April 1945, vor Schottland.",
+   "start": 3.403,
+   "ende": 7.226,
+   "woerter": [
+    {
+     "w": "April",
+     "start": 3.403,
+     "ende": 3.893
+    },
+    {
+     "w": "1945,",
+     "start": 4.023,
+     "ende": 6.055
+    },
+    {
+     "w": "vor",
+     "start": 6.245,
+     "ende": 6.505
+    },
+    {
+     "w": "Schottland.",
+     "start": 6.555,
+     "ende": 7.226
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "U 1206 hat ein Hochdruck-Klo, das tief unter Wasser spülen kann.",
+   "start": 7.497,
+   "ende": 14.072,
+   "woerter": [
+    {
+     "w": "U",
+     "start": 7.497,
+     "ende": 7.686
+    },
+    {
+     "w": "1206",
+     "start": 7.817,
+     "ende": 9.388
+    },
+    {
+     "w": "hat",
+     "start": 9.698,
+     "ende": 9.918
+    },
+    {
+     "w": "ein",
+     "start": 9.998,
+     "ende": 10.159
+    },
+    {
+     "w": "Hochdruck-Klo,",
+     "start": 10.289,
+     "ende": 11.69
+    },
+    {
+     "w": "das",
+     "start": 11.88,
+     "ende": 12.13
+    },
+    {
+     "w": "tief",
+     "start": 12.22,
+     "ende": 12.491
+    },
+    {
+     "w": "unter",
+     "start": 12.58,
+     "ende": 12.831
+    },
+    {
+     "w": "Wasser",
+     "start": 12.881,
+     "ende": 13.192
+    },
+    {
+     "w": "spülen",
+     "start": 13.221,
+     "ende": 13.611
+    },
+    {
+     "w": "kann.",
+     "start": 13.672,
+     "ende": 14.072
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Aber die Ventile sind so kompliziert, dass es dafür geschulte Leute gibt.",
+   "start": 14.152,
+   "ende": 19.116,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 14.152,
+     "ende": 14.562
+    },
+    {
+     "w": "die",
+     "start": 14.653,
+     "ende": 14.783
+    },
+    {
+     "w": "Ventile",
+     "start": 14.833,
+     "ende": 15.383
+    },
+    {
+     "w": "sind",
+     "start": 15.443,
+     "ende": 15.623
+    },
+    {
+     "w": "so",
+     "start": 15.684,
+     "ende": 15.893
+    },
+    {
+     "w": "kompliziert,",
+     "start": 15.973,
+     "ende": 16.784
+    },
+    {
+     "w": "dass",
+     "start": 16.864,
+     "ende": 17.074
+    },
+    {
+     "w": "es",
+     "start": 17.135,
+     "ende": 17.224
+    },
+    {
+     "w": "dafür",
+     "start": 17.274,
+     "ende": 17.615
+    },
+    {
+     "w": "geschulte",
+     "start": 17.654,
+     "ende": 18.236
+    },
+    {
+     "w": "Leute",
+     "start": 18.316,
+     "ende": 18.646
+    },
+    {
+     "w": "gibt.",
+     "start": 18.705,
+     "ende": 19.116
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Laut Kommandant geht etwas schief, und Meerwasser schießt ins Boot.",
+   "start": 19.246,
+   "ende": 23.24,
+   "woerter": [
+    {
+     "w": "Laut",
+     "start": 19.246,
+     "ende": 19.506
+    },
+    {
+     "w": "Kommandant",
+     "start": 19.567,
+     "ende": 20.137
+    },
+    {
+     "w": "geht",
+     "start": 20.227,
+     "ende": 20.427
+    },
+    {
+     "w": "etwas",
+     "start": 20.487,
+     "ende": 20.787
+    },
+    {
+     "w": "schief,",
+     "start": 20.817,
+     "ende": 21.298
+    },
+    {
+     "w": "und",
+     "start": 21.488,
+     "ende": 21.638
+    },
+    {
+     "w": "Meerwasser",
+     "start": 21.679,
+     "ende": 22.248
+    },
+    {
+     "w": "schießt",
+     "start": 22.298,
+     "ende": 22.599
+    },
+    {
+     "w": "ins",
+     "start": 22.659,
+     "ende": 22.779
+    },
+    {
+     "w": "Boot.",
+     "start": 22.86,
+     "ende": 23.24
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Es läuft in die Batterien, giftiges Chlorgas entsteht.",
+   "start": 23.37,
+   "ende": 27.103,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 23.37,
+     "ende": 23.55
+    },
+    {
+     "w": "läuft",
+     "start": 23.63,
+     "ende": 23.92
+    },
+    {
+     "w": "in",
+     "start": 23.97,
+     "ende": 24.041
+    },
+    {
+     "w": "die",
+     "start": 24.08,
+     "ende": 24.191
+    },
+    {
+     "w": "Batterien,",
+     "start": 24.241,
+     "ende": 24.951
+    },
+    {
+     "w": "giftiges",
+     "start": 25.081,
+     "ende": 25.682
+    },
+    {
+     "w": "Chlorgas",
+     "start": 25.761,
+     "ende": 26.402
+    },
+    {
+     "w": "entsteht.",
+     "start": 26.482,
+     "ende": 27.103
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Das Boot muss auftauchen, wird bombardiert, und die Mannschaft versenkt es selbst.",
+   "start": 27.293,
+   "ende": 32.198,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 27.293,
+     "ende": 27.543
+    },
+    {
+     "w": "Boot",
+     "start": 27.634,
+     "ende": 27.873
+    },
+    {
+     "w": "muss",
+     "start": 27.923,
+     "ende": 28.104
+    },
+    {
+     "w": "auftauchen,",
+     "start": 28.184,
+     "ende": 28.894
+    },
+    {
+     "w": "wird",
+     "start": 28.924,
+     "ende": 29.104
+    },
+    {
+     "w": "bombardiert,",
+     "start": 29.154,
+     "ende": 30.055
+    },
+    {
+     "w": "und",
+     "start": 30.246,
+     "ende": 30.376
+    },
+    {
+     "w": "die",
+     "start": 30.405,
+     "ende": 30.506
+    },
+    {
+     "w": "Mannschaft",
+     "start": 30.556,
+     "ende": 31.057
+    },
+    {
+     "w": "versenkt",
+     "start": 31.107,
+     "ende": 31.537
+    },
+    {
+     "w": "es",
+     "start": 31.577,
+     "ende": 31.648
+    },
+    {
+     "w": "selbst.",
+     "start": 31.677,
+     "ende": 32.198
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Wer gespült hat, ist umstritten.",
+   "start": 32.388,
+   "ende": 34.51,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 32.388,
+     "ende": 32.578
+    },
+    {
+     "w": "gespült",
+     "start": 32.638,
+     "ende": 33.198
+    },
+    {
+     "w": "hat,",
+     "start": 33.248,
+     "ende": 33.479
+    },
+    {
+     "w": "ist",
+     "start": 33.529,
+     "ende": 33.709
+    },
+    {
+     "w": "umstritten.",
+     "start": 33.789,
+     "ende": 34.51
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Viele sagen:",
+   "start": 34.74,
+   "ende": 35.6,
+   "woerter": [
+    {
+     "w": "Viele",
+     "start": 34.74,
+     "ende": 35.07
+    },
+    {
+     "w": "sagen:",
+     "start": 35.13,
+     "ende": 35.6
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "der Kommandant.",
+   "start": 35.651,
+   "ende": 36.572,
+   "woerter": [
+    {
+     "w": "der",
+     "start": 35.651,
+     "ende": 35.811
+    },
+    {
+     "w": "Kommandant.",
+     "start": 35.871,
+     "ende": 36.572
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Er sagte, er war im Maschinenraum.",
+   "start": 36.702,
+   "ende": 39.154,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 36.702,
+     "ende": 36.832
+    },
+    {
+     "w": "sagte,",
+     "start": 36.882,
+     "ende": 37.372
+    },
+    {
+     "w": "er",
+     "start": 37.412,
+     "ende": 37.502
+    },
+    {
+     "w": "war",
+     "start": 37.552,
+     "ende": 37.723
+    },
+    {
+     "w": "im",
+     "start": 37.782,
+     "ende": 37.873
+    },
+    {
+     "w": "Maschinenraum.",
+     "start": 37.923,
+     "ende": 39.154
+    }
+   ]
+  }
+ ]
+}

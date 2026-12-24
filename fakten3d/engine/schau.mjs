@@ -1,0 +1,6 @@
+// node schau.mjs seite.html aus-praefix "0,1,2" -> Bilder über window.bild(n)
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';
+const {chromium}=createRequire(import.meta.url)('playwright');const [,,seite,aus,ns,W=1600,H=900]=process.argv,R=path.resolve(import.meta.dirname);
+const s=http.createServer((q,r)=>{const f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.js':'text/javascript','.html':'text/html'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:+W,height:+H}});p.on('console',m=>/GPU stall|GL Driver/.test(m.text())||console.log(m.text()));p.on('pageerror',m=>console.log('FEHLER',m.stack));
+await p.goto(`http://localhost:${s.address().port}/${seite}`);await p.waitForFunction('window.ok',null,{timeout:60000});for(const n of ns.split(',')){await p.evaluate(`bild(${n})`);await p.screenshot({path:`${aus}${n}.jpg`,type:'jpeg',quality:88})}await b.close();s.close();

@@ -1,0 +1,468 @@
+{
+ "dauer": 32.017,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieses Tier kackt Würfel.",
+   "start": 0.12,
+   "ende": 1.722,
+   "woerter": [
+    {
+     "w": "Dieses",
+     "start": 0.12,
+     "ende": 0.52
+    },
+    {
+     "w": "Tier",
+     "start": 0.58,
+     "ende": 0.791
+    },
+    {
+     "w": "kackt",
+     "start": 0.871,
+     "ende": 1.151
+    },
+    {
+     "w": "Würfel.",
+     "start": 1.231,
+     "ende": 1.722
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Kein Witz.",
+   "start": 1.801,
+   "ende": 2.562,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 1.801,
+     "ende": 2.102
+    },
+    {
+     "w": "Witz.",
+     "start": 2.161,
+     "ende": 2.562
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Ein Wombat schafft bis zu hundert Stück pro Nacht.",
+   "start": 2.602,
+   "ende": 5.754,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 2.602,
+     "ende": 2.792
+    },
+    {
+     "w": "Wombat",
+     "start": 2.853,
+     "ende": 3.253
+    },
+    {
+     "w": "schafft",
+     "start": 3.283,
+     "ende": 3.613
+    },
+    {
+     "w": "bis",
+     "start": 3.693,
+     "ende": 3.893
+    },
+    {
+     "w": "zu",
+     "start": 4.023,
+     "ende": 4.163
+    },
+    {
+     "w": "hundert",
+     "start": 4.223,
+     "ende": 4.584
+    },
+    {
+     "w": "Stück",
+     "start": 4.634,
+     "ende": 4.914
+    },
+    {
+     "w": "pro",
+     "start": 5.014,
+     "ende": 5.185
+    },
+    {
+     "w": "Nacht.",
+     "start": 5.265,
+     "ende": 5.754
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Dabei ist sein Hintern ganz normal rund.",
+   "start": 6.025,
+   "ende": 8.407,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 6.025,
+     "ende": 6.405
+    },
+    {
+     "w": "ist",
+     "start": 6.455,
+     "ende": 6.605
+    },
+    {
+     "w": "sein",
+     "start": 6.636,
+     "ende": 6.816
+    },
+    {
+     "w": "Hintern",
+     "start": 6.866,
+     "ende": 7.206
+    },
+    {
+     "w": "ganz",
+     "start": 7.267,
+     "ende": 7.497
+    },
+    {
+     "w": "normal",
+     "start": 7.547,
+     "ende": 7.897
+    },
+    {
+     "w": "rund.",
+     "start": 7.957,
+     "ende": 8.407
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Das Geheimnis steckt im Darm.",
+   "start": 8.637,
+   "ende": 10.669,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 8.637,
+     "ende": 8.887
+    },
+    {
+     "w": "Geheimnis",
+     "start": 8.967,
+     "ende": 9.578
+    },
+    {
+     "w": "steckt",
+     "start": 9.748,
+     "ende": 10.079
+    },
+    {
+     "w": "im",
+     "start": 10.118,
+     "ende": 10.189
+    },
+    {
+     "w": "Darm.",
+     "start": 10.248,
+     "ende": 10.669
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Der ist an manchen Stellen weich und an anderen steif.",
+   "start": 10.899,
+   "ende": 14.122,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 10.899,
+     "ende": 11.14
+    },
+    {
+     "w": "ist",
+     "start": 11.19,
+     "ende": 11.34
+    },
+    {
+     "w": "an",
+     "start": 11.399,
+     "ende": 11.46
+    },
+    {
+     "w": "manchen",
+     "start": 11.51,
+     "ende": 11.85
+    },
+    {
+     "w": "Stellen",
+     "start": 11.89,
+     "ende": 12.18
+    },
+    {
+     "w": "weich",
+     "start": 12.23,
+     "ende": 12.611
+    },
+    {
+     "w": "und",
+     "start": 12.741,
+     "ende": 12.921
+    },
+    {
+     "w": "an",
+     "start": 13.001,
+     "ende": 13.081
+    },
+    {
+     "w": "anderen",
+     "start": 13.141,
+     "ende": 13.501
+    },
+    {
+     "w": "steif.",
+     "start": 13.542,
+     "ende": 14.122
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Zieht er sich zusammen, drückt er ungleichmäßig, und so entstehen Ecken.",
+   "start": 14.352,
+   "ende": 20.107,
+   "woerter": [
+    {
+     "w": "Zieht",
+     "start": 14.352,
+     "ende": 14.612
+    },
+    {
+     "w": "er",
+     "start": 14.662,
+     "ende": 14.723
+    },
+    {
+     "w": "sich",
+     "start": 14.773,
+     "ende": 14.973
+    },
+    {
+     "w": "zusammen,",
+     "start": 15.053,
+     "ende": 15.613
+    },
+    {
+     "w": "drückt",
+     "start": 15.643,
+     "ende": 16.023
+    },
+    {
+     "w": "er",
+     "start": 16.104,
+     "ende": 16.264
+    },
+    {
+     "w": "ungleichmäßig,",
+     "start": 16.364,
+     "ende": 17.735
+    },
+    {
+     "w": "und",
+     "start": 18.005,
+     "ende": 18.325
+    },
+    {
+     "w": "so",
+     "start": 18.496,
+     "ende": 18.856
+    },
+    {
+     "w": "entstehen",
+     "start": 18.986,
+     "ende": 19.567
+    },
+    {
+     "w": "Ecken.",
+     "start": 19.657,
+     "ende": 20.107
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und wozu das Ganze?",
+   "start": 20.237,
+   "ende": 21.579,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 20.237,
+     "ende": 20.387
+    },
+    {
+     "w": "wozu",
+     "start": 20.428,
+     "ende": 20.717
+    },
+    {
+     "w": "das",
+     "start": 20.778,
+     "ende": 20.928
+    },
+    {
+     "w": "Ganze?",
+     "start": 20.988,
+     "ende": 21.579
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Wombats verständigen sich über ihren Kot und legen ihn gern oben auf Steine.",
+   "start": 21.848,
+   "ende": 26.893,
+   "woerter": [
+    {
+     "w": "Wombats",
+     "start": 21.848,
+     "ende": 22.449
+    },
+    {
+     "w": "verständigen",
+     "start": 22.509,
+     "ende": 23.149
+    },
+    {
+     "w": "sich",
+     "start": 23.19,
+     "ende": 23.379
+    },
+    {
+     "w": "über",
+     "start": 23.47,
+     "ende": 23.65
+    },
+    {
+     "w": "ihren",
+     "start": 23.7,
+     "ende": 23.93
+    },
+    {
+     "w": "Kot",
+     "start": 23.991,
+     "ende": 24.371
+    },
+    {
+     "w": "und",
+     "start": 24.731,
+     "ende": 24.892
+    },
+    {
+     "w": "legen",
+     "start": 24.951,
+     "ende": 25.222
+    },
+    {
+     "w": "ihn",
+     "start": 25.272,
+     "ende": 25.372
+    },
+    {
+     "w": "gern",
+     "start": 25.432,
+     "ende": 25.682
+    },
+    {
+     "w": "oben",
+     "start": 25.772,
+     "ende": 26.073
+    },
+    {
+     "w": "auf",
+     "start": 26.123,
+     "ende": 26.242
+    },
+    {
+     "w": "Steine.",
+     "start": 26.303,
+     "ende": 26.893
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Die Vermutung:",
+   "start": 27.023,
+   "ende": 27.954,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 27.023,
+     "ende": 27.173
+    },
+    {
+     "w": "Vermutung:",
+     "start": 27.223,
+     "ende": 27.954
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Ein Würfel rollt da nicht so leicht runter.",
+   "start": 28.084,
+   "ende": 31.467,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 28.084,
+     "ende": 28.244
+    },
+    {
+     "w": "Würfel",
+     "start": 28.334,
+     "ende": 28.895
+    },
+    {
+     "w": "rollt",
+     "start": 29.085,
+     "ende": 29.486
+    },
+    {
+     "w": "da",
+     "start": 29.586,
+     "ende": 29.705
+    },
+    {
+     "w": "nicht",
+     "start": 29.766,
+     "ende": 29.996
+    },
+    {
+     "w": "so",
+     "start": 30.036,
+     "ende": 30.116
+    },
+    {
+     "w": "leicht",
+     "start": 30.196,
+     "ende": 30.476
+    },
+    {
+     "w": "runter.",
+     "start": 30.536,
+     "ende": 31.467
+    }
+   ]
+  }
+ ]
+}

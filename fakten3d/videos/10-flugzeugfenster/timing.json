@@ -1,0 +1,485 @@
+{
+ "dauer": 30.055,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "In deinem Flugzeugfenster ist ein Loch.",
+   "start": 0.12,
+   "ende": 2.482,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 0.12,
+     "ende": 0.27
+    },
+    {
+     "w": "deinem",
+     "start": 0.32,
+     "ende": 0.6
+    },
+    {
+     "w": "Flugzeugfenster",
+     "start": 0.661,
+     "ende": 1.631
+    },
+    {
+     "w": "ist",
+     "start": 1.711,
+     "ende": 1.881
+    },
+    {
+     "w": "ein",
+     "start": 1.972,
+     "ende": 2.072
+    },
+    {
+     "w": "Loch.",
+     "start": 2.152,
+     "ende": 2.482
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Und das soll so sein.",
+   "start": 2.612,
+   "ende": 4.084,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 2.612,
+     "ende": 2.773
+    },
+    {
+     "w": "das",
+     "start": 2.802,
+     "ende": 3.073
+    },
+    {
+     "w": "soll",
+     "start": 3.203,
+     "ende": 3.493
+    },
+    {
+     "w": "so",
+     "start": 3.533,
+     "ende": 3.633
+    },
+    {
+     "w": "sein.",
+     "start": 3.693,
+     "ende": 4.084
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "So ein Fenster hat meist drei Scheiben.",
+   "start": 4.163,
+   "ende": 6.805,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 4.163,
+     "ende": 4.343
+    },
+    {
+     "w": "ein",
+     "start": 4.393,
+     "ende": 4.484
+    },
+    {
+     "w": "Fenster",
+     "start": 4.544,
+     "ende": 4.924
+    },
+    {
+     "w": "hat",
+     "start": 4.964,
+     "ende": 5.094
+    },
+    {
+     "w": "meist",
+     "start": 5.174,
+     "ende": 5.495
+    },
+    {
+     "w": "drei",
+     "start": 5.624,
+     "ende": 6.105
+    },
+    {
+     "w": "Scheiben.",
+     "start": 6.236,
+     "ende": 6.805
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Die äußere hält den Druck aus, denn draußen ist die Luft viel dünner als in der Kabine.",
+   "start": 7.076,
+   "ende": 12.761,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 7.076,
+     "ende": 7.216
+    },
+    {
+     "w": "äußere",
+     "start": 7.256,
+     "ende": 7.747
+    },
+    {
+     "w": "hält",
+     "start": 7.806,
+     "ende": 8.077
+    },
+    {
+     "w": "den",
+     "start": 8.177,
+     "ende": 8.327
+    },
+    {
+     "w": "Druck",
+     "start": 8.367,
+     "ende": 8.637
+    },
+    {
+     "w": "aus,",
+     "start": 8.717,
+     "ende": 9.008
+    },
+    {
+     "w": "denn",
+     "start": 9.048,
+     "ende": 9.288
+    },
+    {
+     "w": "draußen",
+     "start": 9.378,
+     "ende": 9.948
+    },
+    {
+     "w": "ist",
+     "start": 10.009,
+     "ende": 10.148
+    },
+    {
+     "w": "die",
+     "start": 10.179,
+     "ende": 10.279
+    },
+    {
+     "w": "Luft",
+     "start": 10.329,
+     "ende": 10.619
+    },
+    {
+     "w": "viel",
+     "start": 10.709,
+     "ende": 11.06
+    },
+    {
+     "w": "dünner",
+     "start": 11.14,
+     "ende": 11.47
+    },
+    {
+     "w": "als",
+     "start": 11.529,
+     "ende": 11.73
+    },
+    {
+     "w": "in",
+     "start": 11.81,
+     "ende": 11.89
+    },
+    {
+     "w": "der",
+     "start": 11.94,
+     "ende": 12.061
+    },
+    {
+     "w": "Kabine.",
+     "start": 12.12,
+     "ende": 12.761
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Durch das kleine Loch in der mittleren gleicht sich der Druck aus.",
+   "start": 13.121,
+   "ende": 16.624,
+   "woerter": [
+    {
+     "w": "Durch",
+     "start": 13.121,
+     "ende": 13.351
+    },
+    {
+     "w": "das",
+     "start": 13.392,
+     "ende": 13.522
+    },
+    {
+     "w": "kleine",
+     "start": 13.572,
+     "ende": 13.912
+    },
+    {
+     "w": "Loch",
+     "start": 13.962,
+     "ende": 14.162
+    },
+    {
+     "w": "in",
+     "start": 14.212,
+     "ende": 14.292
+    },
+    {
+     "w": "der",
+     "start": 14.332,
+     "ende": 14.442
+    },
+    {
+     "w": "mittleren",
+     "start": 14.492,
+     "ende": 14.973
+    },
+    {
+     "w": "gleicht",
+     "start": 15.033,
+     "ende": 15.423
+    },
+    {
+     "w": "sich",
+     "start": 15.463,
+     "ende": 15.653
+    },
+    {
+     "w": "der",
+     "start": 15.713,
+     "ende": 15.813
+    },
+    {
+     "w": "Druck",
+     "start": 15.854,
+     "ende": 16.114
+    },
+    {
+     "w": "aus.",
+     "start": 16.193,
+     "ende": 16.624
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "So trägt nur die äußere die Last, und die mittlere bleibt als Reserve.",
+   "start": 16.814,
+   "ende": 21.368,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 16.814,
+     "ende": 16.985
+    },
+    {
+     "w": "trägt",
+     "start": 17.035,
+     "ende": 17.335
+    },
+    {
+     "w": "nur",
+     "start": 17.385,
+     "ende": 17.545
+    },
+    {
+     "w": "die",
+     "start": 17.575,
+     "ende": 17.695
+    },
+    {
+     "w": "äußere",
+     "start": 17.735,
+     "ende": 18.275
+    },
+    {
+     "w": "die",
+     "start": 18.325,
+     "ende": 18.446
+    },
+    {
+     "w": "Last,",
+     "start": 18.496,
+     "ende": 18.866
+    },
+    {
+     "w": "und",
+     "start": 18.916,
+     "ende": 19.036
+    },
+    {
+     "w": "die",
+     "start": 19.076,
+     "ende": 19.176
+    },
+    {
+     "w": "mittlere",
+     "start": 19.236,
+     "ende": 19.757
+    },
+    {
+     "w": "bleibt",
+     "start": 19.817,
+     "ende": 20.187
+    },
+    {
+     "w": "als",
+     "start": 20.247,
+     "ende": 20.467
+    },
+    {
+     "w": "Reserve.",
+     "start": 20.557,
+     "ende": 21.368
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Außerdem beschlägt das Fenster weniger.",
+   "start": 21.679,
+   "ende": 23.88,
+   "woerter": [
+    {
+     "w": "Außerdem",
+     "start": 21.679,
+     "ende": 22.209
+    },
+    {
+     "w": "beschlägt",
+     "start": 22.259,
+     "ende": 22.669
+    },
+    {
+     "w": "das",
+     "start": 22.699,
+     "ende": 22.829
+    },
+    {
+     "w": "Fenster",
+     "start": 22.889,
+     "ende": 23.27
+    },
+    {
+     "w": "weniger.",
+     "start": 23.32,
+     "ende": 23.88
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und die innerste, an der dein Kopf lehnt?",
+   "start": 24.15,
+   "ende": 26.242,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 24.15,
+     "ende": 24.311
+    },
+    {
+     "w": "die",
+     "start": 24.341,
+     "ende": 24.441
+    },
+    {
+     "w": "innerste,",
+     "start": 24.491,
+     "ende": 24.971
+    },
+    {
+     "w": "an",
+     "start": 25.001,
+     "ende": 25.092
+    },
+    {
+     "w": "der",
+     "start": 25.142,
+     "ende": 25.281
+    },
+    {
+     "w": "dein",
+     "start": 25.322,
+     "ende": 25.461
+    },
+    {
+     "w": "Kopf",
+     "start": 25.522,
+     "ende": 25.802
+    },
+    {
+     "w": "lehnt?",
+     "start": 25.882,
+     "ende": 26.242
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Die ist vor allem Kratzschutz.",
+   "start": 26.432,
+   "ende": 28.294,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 26.432,
+     "ende": 26.623
+    },
+    {
+     "w": "ist",
+     "start": 26.653,
+     "ende": 26.823
+    },
+    {
+     "w": "vor",
+     "start": 26.873,
+     "ende": 27.003
+    },
+    {
+     "w": "allem",
+     "start": 27.043,
+     "ende": 27.273
+    },
+    {
+     "w": "Kratzschutz.",
+     "start": 27.354,
+     "ende": 28.294
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Gegen dich.",
+   "start": 28.484,
+   "ende": 29.505,
+   "woerter": [
+    {
+     "w": "Gegen",
+     "start": 28.484,
+     "ende": 28.835
+    },
+    {
+     "w": "dich.",
+     "start": 28.874,
+     "ende": 29.505
+    }
+   ]
+  }
+ ]
+}
