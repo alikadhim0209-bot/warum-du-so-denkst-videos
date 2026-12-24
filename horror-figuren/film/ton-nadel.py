@@ -49,7 +49,7 @@ def schritt(n, i):   # ein einzelner Auftritt aus der Aufnahme
 for i, (t, _) in enumerate(S['tritte']['frau']):
     if t < C['ruf'] or C['geht'] <= t < C['uhr'] or C['beide'] <= t < C['blau'] or C['kommt'] <= t: G(t, schritt('schritt_absatz_%d' % (i % 4 + 1), i), .085*(.85 + .3*R.random()), -.05)
 for i, (t, _) in enumerate(S['tritte']['mann']):   # seine Schritte: leiser am Anfang, deutlich sobald der Erzaehler sie nennt
-    g = .03 if t < C['geht'] else .045 if t < C['uhr'] else .07 if t < C['hinten'] else .17 if t < C['fall'] else .20; G(t, schritt('schritt_stein_%d' % (i % 4 + 1), i), g*(.88 + .24*R.random()), .28, .30)
+    g = .03 if t < C['geht'] else .045 if t < C['uhr'] else .07 if t < C['hinten'] else .13 if t < C['fall'] else .15; G(t, schritt('schritt_stein_%d' % (i % 4 + 1), i), g*(.88 + .24*R.random()), .28, .30)
 G(.30, K('stoff', 0, .7, aus=.3), .13, .3); G(.62, K('stoff', 1.2, 1.7, aus=.25), .16, .2); G(2.35, K('stoff', 2.0, 2.6, aus=.3), .08)
 for i, t in enumerate(S['tasten']): G(t, K('lichtschalter_%d' % (2 if i % 2 else 4), 0, .06, lo=900, hi=6000, aus=.03), .05, 0, .02)
 G(S['tasten'][3] + .16, K('freiton_1', .25, .95, lo=300, hi=3400, aus=.1), .05, -.1, .03)
@@ -57,7 +57,7 @@ G(S['LANDE'] - .16, K('nadel_handy_pfuetze', 0, 1.2, aus=.5), .30, .1)
 G(C['beide'] - .30, K('stoff', .4, 1.0, aus=.3), .08); G(C['beide'] - .22, K('wassertropfen_1', 0, .5, aus=.3), .05)
 gi = K('nadel_gitter'); e = np.convolve(np.abs(gi), np.ones(960)/960, 'same'); kn = int(np.argmax(e))/SR; G(S['gitter'][1] - kn, K('nadel_gitter', max(0, kn - 1.9), kn + 1.0, ein=.15, aus=.5), .30, .12)
 G(A('F3') - .30, K('klinke_ruettelt', 0, 1.0, aus=.3), .14, .1); G(A('F3') + .75, K('klinke_ruettelt', .2, 1.2, aus=.3), .10, .1)
-G(S['aus'], K('lichtschalter_2'), .20, .15); G(S['aus'], K('stromausfall_1', 0, 1.1, lo=60, hi=2200, aus=.8), .07, .15)
+G(S['aus'], K('lichtschalter_2'), .13, .15); G(S['aus'], K('stromausfall_1', 0, 1.1, lo=60, hi=2200, aus=.8), .045, .15)
 def martin(a, b, g0, g1, hi):   # Sirene aus der Ferne, kommt naeher, bricht ab
     x = K('polizei_fern_2', 2, 2 + b - a, lo=250, hi=hi, ein=.5, aus=.25); G(a, x*np.linspace(g0, g1, len(x)), 1, .35, .35)
 martin(C['dunkel'] + .75, C['sani'] - .5, .015, .09, 2400); G(C['sani'] - .20, K('autotuer_1'), .10, .2)
@@ -66,7 +66,7 @@ for t, g in ((C['wankt'] + .3, .035), (E('E4') + .15, .06), (A('E6') - .5, .05),
 def herz(a, b, g0, g1, s0, s1):
     t = a
     while t < b: q = (t - a)/(b - a); leg(mus, t, K('herzschlag', 0, .62, hi=700, aus=.2), g0 + (g1 - g0)*q, 0, 0); t += s0 + (s1 - s0)*q
-herz(W('E1', 6), C['wahl'], .10, .16, .95, .72); herz(C['uhr'], C['fall'], .10, .15, .85, .72); herz(C['starr'], C['ende'], .11, .22, .85, .58); herz(E('F3'), S['aus'], .12, .2, .75, .6)
+herz(W('E1', 6), C['wahl'], .10, .16, .95, .72); herz(C['uhr'], C['fall'], .10, .15, .85, .72); herz(C['starr'], C['ende'], .09, .15, .85, .58); herz(E('F3'), S['aus'], .09, .13, .75, .6)
 G(W('E5', 8) + .05, K('schlag_tief', 0, 1.8, hi=400, aus=1.), .10); G(C['vier'] + .06, K('schlag_tief', 0, 2.4, hi=900, aus=1.4), .22)
 G(C['beid'] - 2.35, K('spannung_steigt', 2.0, 4.35, aus=.03), .13); G(C['beid'], K('schlag_tief', 0, 2.2, aus=1.2), .28); G(C['ende'] + .06, K('schlag_tief', 0, 2.5, hi=1200, aus=1.6), .13)
 # ---------------------------------------------------------------- Regen: nur kurz
@@ -88,7 +88,7 @@ def senke(x, ziel, tief):
         a, b = int(z['a']*SR), int(z['b']*SR); f = nl(q1[a:b]) - nl(q2[a:b]) - ziel
         if f < 0: g = 10**(max(f, -tief)/20); gk = np.minimum(gk, np.interp(tk, [z['a'] - .25, z['a'] - .02, z['b'], z['b'] + .35], [1, g, g, 1]))
     x *= np.interp(np.arange(N)/SR, tk, gk).astype(F4)[:, None]
-grund = mus + bett; senke(grund, 23, 16); senke(fx, 18, 12); bg = grund + fx; m = st*.95 + bg
+grund = mus*.8 + bett; senke(grund, 23, 16); senke(fx, 18, 12); bg = grund + fx; m = st*.95 + bg
 for c in (0, 1): m[:, c] = filt(m[:, c], 30)
 m = np.tanh(m*1.2)/1.2; n4 = int(.7*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m /= max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT')
 print('Stimme %.1f dB, Musik %.1f, Regen %.1f, Geraeusche %.1f' % (nl(st), nl(mus), nl(bett), nl(fx))); s2 = b1(bg); s1 = b1(st)
