@@ -222,6 +222,7 @@ export class Figur {
     this.bodenschatten = bodenschatten;
     this.guete = guete;
     this.r = RADIUS * this.groesse;
+    this.stand = festigen(stellung({ sitz: 0.45 / this.r }, 0, 0), 0); // ruhig stehend, damit kopfpunkt() und hand() schon vor dem ersten zeige() etwas liefern
     this.cv = document.createElement('canvas');
     this.cv.width = this.cv.height = 16;
     this.ctx = this.cv.getContext('2d');

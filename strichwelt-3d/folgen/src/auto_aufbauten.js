@@ -73,7 +73,10 @@ export const ZUSATZ = {
     for (const s of [1, -1]) { this.teil(setze(kasten(0.4, 0.13, 0.022, 0.01), [x - 0.01, y - 0.01, s * 0.875]), this.m.schwarz, { g: this.fluegelG, oid: this.oid + 0.46 }); this.teil(latte([x + 0.16, 0.92, s * 0.5], [x - 0.02, y + 0.015, s * 0.5], 0.16, 0.03), this.m.schwarz, { g: this.fluegelG, oid: this.oid + 0.47 }); }
     // Lamellen auf der Heckscheibe, Dachhutze, Frontlippe
     const [, w2, W] = this.dachW; for (let i = 0; i < 4; i++) { const u = 0.3 + i * 0.17, xx = mix(T.RR, T.R, u), yy = mix(T.roof, this.oben(T.R), u) + 0.05 * Math.sin(u * 3.1); this.teil(setze(kasten(0.17, 0.014, 0.66 + 0.12 * u, 0.006), [xx, yy + 0.02, 0], [0, 0, 0.14]), this.m.schwarz, { oid: this.oid + 0.48 }); }
-    this.teil(setze(kasten(0.34, 0.03, 1.5, 0.012), [T.L / 2 - 0.2, T.sill + 0.01, 0]), this.m.schwarz, { oid: this.oid + 0.49 }); for (const s of [1, -1]) { this.teil(latte([1.0, T.sill + 0.03, s * 0.93], [-0.95, T.sill + 0.03, s * 0.95], 0.05, 0.08), this.m.schwarz, { oid: this.oid + 0.49 }); this.teil(latte([0.95, T.sill + 0.065, s * 0.962], [-0.9, T.sill + 0.065, s * 0.982], 0.012, 0.03), this.lack, N); }
+    { // Lippe folgt dem Bug und steht nur 3 cm vor, von oben also ein schmaler Saum statt einer Platte
+      const H = this.H, s1 = H.sBeiX(1.9), n = 40, rand = Array.from({ length: n + 1 }, (_, i) => H.punkt(mix(-s1, s1, i / n), T.sill + 0.03, 0.03)), F = new THREE.Shape(); rand.forEach((p, i) => (i ? F.lineTo(p[0], p[2]) : F.moveTo(p[0], p[2]))); F.closePath();
+      this.teil(new THREE.ExtrudeGeometry(F, { depth: 0.03, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, T.sill + 0.025, 0), this.m.schwarz, { oid: this.oid + 0.49 }); }
+    for (const s of [1, -1]) { this.teil(latte([1.0, T.sill + 0.03, s * 0.93], [-0.95, T.sill + 0.03, s * 0.95], 0.05, 0.08), this.m.schwarz, { oid: this.oid + 0.49 }); this.teil(latte([0.95, T.sill + 0.065, s * 0.962], [-0.9, T.sill + 0.065, s * 0.982], 0.012, 0.03), this.lack, N); }
     for (const z of [-0.5, -0.3, 0.3, 0.5]) this.teil(setze(kasten(0.3, 0.16, 0.02, 0.006), [-T.L / 2 + 0.12, T.sill + 0.09, z]), this.m.schwarz, { oid: this.oid + 0.49 });
   },
   kombi() { // Chromstossstange vorn, Chromleisten, Aussenspiegelfuss
