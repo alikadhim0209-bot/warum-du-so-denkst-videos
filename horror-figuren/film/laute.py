@@ -1,6 +1,6 @@
 """Misst jeden einzelnen Laut in der fertigen Stimmspur (Montreal Forced Aligner, deutsches Modell), damit der Mund genau auf der Stimme liegt.
 Aufruf: python3 laute.py <build-ordner> [plan.json]   (vorher einmal: bash laute-einrichten.sh)
-Liest spur_<sprecher>.wav und plan.json; schreibt je Wort die gemessenen Zeiten a, b und p = [[Laut, a, b], ...] zurueck in plan.json."""
+Liest spur_<sprecher>.wav und plan.json; schreibt je Wort p = [[Laut, a, b, Lautstaerke], ...] zurueck in plan.json."""
 import json, sys, os, subprocess, re, shutil, numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 MFA = os.environ.get('MFA_ORDNER', '/tmp/mfa'); B = sys.argv[1]; PL = sys.argv[2] if len(sys.argv) > 2 else f'{B}/plan.json'; RAND = .15
@@ -33,11 +33,11 @@ def main():
         for w, g in zip(W, G):
             p = [(FORM.get(l, l), a, b) for a, b, l in L if a >= g[0] - .001 and b <= g[1] + .001 and l not in ('', 'sil', 'spn')]
             if not p: fehlt.append(f"{k}:{w['t']}"); continue
-            w.setdefault('roh', [w['a'], w['b']]); diff.append((abs(g[0] + a0 - w['roh'][0]), abs(g[1] + a0 - w['roh'][1]), k, w['t'])); q = []
+            diff.append((abs(g[0] + a0 - w['a']), abs(g[1] + a0 - w['b']), k, w['t'])); q = []
             for l, a, b in p:   # Doppellaute und Affrikaten in zwei Mundformen teilen
                 if len(l) == 2: m = a + (b - a)*(.55 if l in ('ai', 'au', 'oü') else .4); q += [[l[0], a, m], [l[1], m, b]]
                 else: q.append([l, a, b])
-            w['p'] = [[l, round(a + a0, 3), round(b + a0, 3), staerke(T[z['wer']], a + a0, b + a0, z)] for l, a, b in q]; w['a'], w['b'] = w['p'][0][1], w['p'][-1][2]
+            w['p'] = [[l, round(a + a0, 3), round(b + a0, 3), staerke(T[z['wer']], a + a0, b + a0, z)] for l, a, b in q]   # a und b bleiben, wie sie waren: daran haengen Schnitte und Geraeusche
     for z in P['zeilen'].values(): z.pop('_v', None)
     json.dump(P, open(PL, 'w'), ensure_ascii=False); D = np.array([[d[0], d[1]] for d in diff]); print(f"{PL}: {len(D)} Woerter gemessen, ohne Messung: {fehlt or 'keins'}")
     print('  bisherige Abweichung Wortanfang/-ende in ms: Mitte', *(np.median(D, 0)*1000).round(), '| 90%', *(np.percentile(D, 90, axis=0)*1000).round(), '| groesste', *[(d[2], d[3], round(max(d[:2])*1000)) for d in sorted(diff, key=lambda d: -max(d[:2]))[:4]])
