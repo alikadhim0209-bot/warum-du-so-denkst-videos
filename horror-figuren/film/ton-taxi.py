@@ -1,4 +1,4 @@
-"""Ton fuer "Wie jede Nacht": Stimmen + vollstaendig selbst erzeugte Geraeusche und Musik.  python3 ton-taxi.py <build> -> roh.wav"""
+"""Ton fuer "Wie jede Nacht": Stimmen + echte Geraeusche (Sammlung klaenge/KATALOG.json, ElevenLabs) + eigenes Klaviermotiv.  python3 ton-taxi.py <build> <klangordner> -> roh.wav"""
 import json, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(13)
@@ -38,59 +38,62 @@ for n in PAN:
     st += np.stack([y*np.sqrt((1 - PAN[n])/2), y*np.sqrt((1 + PAN[n])/2)], 1)*1.414
 st *= glatt(kurve([[0, 1], [a('T13', -.3), 1], [a('T13', -.2), 1.5], [e('T13', .2), 1.5], [e('T13', .3), 1], [D, 1]]), 80)[:, None]   # leise Zeile anheben
 huelle = glatt(np.sqrt(filt(st.mean(1)**2, None, 12).clip(0)), 60); duck = 1 - .60*np.clip(huelle/.06, 0, 1)
-# ---- Motor, Reifen auf nasser Strasse, Regen auf dem Dach
-fahrt = glatt(kurve([[0, 0], [a('T0', .3), 0], [a('L1', .6), .8], [a('ABBIEGEN', -.8), .8], [a('ABBIEGEN'), .5], [a('T7'), .95], [a('T9'), 1], [a('T10'), .72], [a('BRUECKE'), .72], [a('LEER', .8), .5], [a('LEER', 2.2), 0], [D, 0]]), 300)
-draus = kurve([[0, 0], [a('T2', -.15), 0], [a('T2', -.14), 1], [a('L3', -.2), 1], [a('L3', -.19), 0], [w('T10', 8) - .12, 0], [w('T10', 8) - .11, 1], [a('L11', -.2), 1], [a('L11', -.19), 0], [a('WIEDER'), 0], [a('WIEDER', .02), 1], [a('E0', -.12), 1], [a('E0', -.11), 0], [D, 0]])
-bruecke = kurve([[0, 0], [a('BRUECKE', -.05), 0], [a('BRUECKE', .05), 1], [a('WIEDER', -.1), 1], [a('WIEDER'), 0], [D, 0]]); da = kurve([[0, 1], [schwarz, 1], [schwarz + .03, 0], [D, 0]])
-mot = kurve([[0, 1], [a('WIEDER'), 1], [a('WIEDER', .02), .15], [a('WIEDER', 2.4), 1], [D, 1]]); f0 = 27 + 17*fahrt + 1.2*np.sin(2*np.pi*.23*T); ph = 2*np.pi*np.cumsum(f0)/SR
-def wagen_(s):
-    g = np.random.default_rng(s).standard_normal; m_ = sum(np.sin(ph*h + s*h)*q for h, q in ((1, .5), (2, 1), (3, .35), (4, .45), (6, .2)))*(1 + .15*np.sin(ph/2)); tropf = (g(N) > 4.0)*g(N)
-    return filt(np.tanh(m_), 40, 420)*.020*(.75 + .5*fahrt)*mot + filt(g(N), 60, 700)*.030*fahrt + filt(g(N), 1200, 6000)*(.0022 + .0050*fahrt + .012*draus) + filt(tropf, 500, 3800)*(.10 + .08*draus) + filt(g(N), 90, 380)*bruecke*.020
-r = np.stack([wagen_(1), wagen_(2)], 1)*da[:, None]
-t0 = a('BRUECKE')   # Dehnfugen der Bruecke
-while t0 < a('LEER', 1.6): leg(t0, np.sin(2*np.pi*58*zeit(.2))*np.exp(-zeit(.2)*22) + .5*filt(rausch(.2)*np.exp(-zeit(.2)*50), 200, 1500), .11); leg(t0 + .16, np.sin(2*np.pi*54*zeit(.2))*np.exp(-zeit(.2)*24), .08); t0 += .88
-# ---- Geraeusche
-def rauschfunk(d, auf=1): x = filt(rausch(d), 700, 3200); return x*np.minimum(1, np.minimum(zeit(d)*80, (d - zeit(d))*60))
-klick = lambda f=1500: hall(lang(filt(rausch(.03)*np.exp(-zeit(.03)*160), f, 8000) + ton(f*1.3, .03, 90)*.3, .1), .1, 6000, .2)
-leg(0, schlag(46, 2.0, .3), .34); leg(.02, hall(lang(filt(rausch(.16)*np.exp(-zeit(.16)*26), 60, 1400), .4), .3, 2000, .3), .42, -.5)   # Wagentuer faellt zu
-leg(w('T0', 0) - .08, schlag(42, 1.8, .2), .28); leg(w('T0', 0) - .08, streich([233, 247], 2.2, .1, 1.6), .045, 0, mus)
-leg(a('GURT', -.05), stoff(.7), .16, -.3); leg(a('GURT', .50), filt(rausch(.95)*(.5 + .5*np.sin(2*np.pi*38*zeit(.95)))*np.hanning(int(.95*SR)), 900, 5000), .09, -.3); leg(a('GURT', .34), klick(1800), .20, -.3); leg(a('GURT', 1.66), klick(1300), .60, -.3); leg(a('GURT', 1.69), klick(900), .5, -.3)
-leg(a('L2', -.1), stoff(.5), .14, -.3); leg(w('L2', 4) - .3, atem(.45), .045, -.2)
-leg(w('L3', 0) - .1, stoff(.3), .08, -.2)
-leg(a('FUNK', .05), klick(1100), .35); leg(a('FUNK', .08), rauschfunk(a('Z0') - a('FUNK') + .1), .055); leg(a('Z0'), rauschfunk(e('Z0') - a('Z0') + .15), .010); leg(e('Z0', .1), rauschfunk(.25), .045); leg(w('Z0', 6), schlag(40, 1.8, .2), .28)
-leg(a('T3', -.24), klick(1500), .45); leg(a('T3', .17) if False else w('T3', 1) - .2, klick(1200), .35)
-leg(w('T3', 3) - .05, schlag(38, 2.2, .3), .44); leg(w('T3', 3), streich([220, 233, 311], 2.8, .3, 1.6), .070, 0, mus)
-leg(a('BLICK', .05), stoff(.4), .08); leg(a('BLICK', .05), schlag(44, 1.6, .1), .22); leg(w('T6', 4) - .06, schlag(36, 2.4, .4), .48); leg(w('T6', 4), streich([208, 220, 311, 330], 2.6, .05, 1.8, .006, 4200), .075, 0, mus)
-for k in range(9): leg(a('ABBIEGEN', -.5) + k*.42, klick(1000 if k % 2 else 1350), .22, .2)   # Blinker
-leg(a('ABBIEGEN', 1.9), filt(rausch(1.1)*np.hanning(int(1.1*SR)), 500, 2600)*.7 + np.sin(2*np.pi*np.cumsum(640 + 40*np.sin(2*np.pi*3*zeit(1.1)))/SR)*np.hanning(int(1.1*SR))*.06, .13, -.2)
-leg(w('L8', 6) - .06, schlag(42, 1.6, .7), .40); leg(a('T8', -.06), schlag(38, 1.6, .5), .34)
-for o in (0, .14, .29, .42, .58, .72, 1.05, 1.2, 1.36, 1.6, 1.75): leg(a('RUETTELN', .02) + o, filt(rausch(.10)*np.exp(-zeit(.10)*50), 180, 3200) + ton(320, .1, 45)*.4, .34*(.7 + .4*R.random()), -.6)
-leg(a('RUETTELN'), schlag(42, 1.8, .6), .40); leg(w('L9', 5) - .08, schlag(40, 2.0, .6), .42); leg(a('L9'), streich([233, 247, 262, 349], e('L9') - a('L9') + .2, .5, .3, .012, 5000), .075, 0, mus)
-leg(w('T9', 8) - .1, schlag(44, 1.6, .2), .24); leg(a('L10', -.5), atem(.6), .06, -.2)
-leg(w('T10', 3) - .08, schlag(38, 2.2, .3), .44); leg(w('T10', 3), streich([110, 117, 165, 233], 3.4, .7, 1.6, .004, 2400), .060, 0, mus)
-leg(w('T11', 5) - .1, streich([311, 330, 466], 2.8, .5, 1.6, .006, 4600), .060, 0, mus); leg(e('T11', -.45), schlag(34, 2.6, .6), .60)
-leg(a('BRUECKE', -.02), schlag(36, 2.4, .4), .52); leg(a('T12', -.1), schlag(42, 1.4, .6), .34); leg(a('L13', -.4), atem(.8, 400, 2400), .07, -.2)
-tq = e('L13', -.2); dq = a('LEER', .72) - tq; leg(tq, streich([466, 494, 523, 554, 988, 1047], dq, dq*.8, .01, .012, 7000), .16, 0, mus); leg(tq, filt(rausch(dq), 300, 5000)*(zeit(dq)/dq)**3, .20)
-leg(a('LEER', .55), filt(np.sign(np.sin(2*np.pi*100*zeit(.7)))*np.repeat(R.random(36) > .5, 1000)[:int(.7*SR)], 200, 3500), .035); leg(a('LEER', .72), schlag(33, 3.0, .6), .75)
-leg(a('LEER', 1.45), streich([622, 659, 932], 1.8, .01, 1.5, .010, 6000), .075, 0, mus)
-def tropfen(f=900): t = zeit(.16); return hall(lang(np.sin(2*np.pi*np.cumsum(f*(1 + 1.4*t/.16))/SR)*np.exp(-t*34), .8), .9, 5000, .5)
-for o in (1.75, 2.45, 2.95, 3.5, 4.0, 4.55, 6.4, 7.3): leg(a('LEER') + o, tropfen(820 + 260*R.random()), .20, -.3)
-leg(a('T13', -.5), atem(.7, 400, 2000), .08, .1)
-leg(a('WIEDER', .2), filt(rausch(2.6)*np.clip(zeit(2.6)/2.2, 0, 1)**2*np.clip((2.6 - zeit(2.6))/.5, 0, 1), 200, 3200), .10, .2); leg(a('WIEDER', 2.35), np.sin(2*np.pi*np.cumsum(1450 - 260*zeit(.5))/SR)*np.hanning(int(.5*SR)), .012, .2)
-leg(a('E0', -.32), hall(lang(filt(rausch(.16)*np.exp(-zeit(.16)*26), 60, 1400), .4), .3, 2000, .3), .42, -.5); leg(schwarz, schlag(34, 3.0, .6), .75)
-# ---- Herzschlag
+# ---- Klangsammlung: Ausschnitt [von, bis], Tempo v (tiefer/hoeher), lauteste 50 ms auf db
+KL = {}
+def klang(n, von=0, bis=None, db=-24, v=1., ein=.004, aus=.06):
+    if n not in KL: KL[n] = sf.read(f'{sys.argv[2]}/{n}.wav')[0]
+    x = KL[n][int(von*SR):None if bis is None else int(bis*SR)]
+    if v != 1: q = np.arange(0, len(x) - 1, v); x = np.stack([np.interp(q, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+    k = int(.05*SR); m = np.sqrt(max(np.convolve((x**2).mean(1), np.ones(k)/k, 'same').max(), 1e-12)); x = x*(10**(db/20)/m); a_, b_ = int(ein*SR), int(aus*SR); x[:a_] *= np.linspace(0, 1, a_)[:, None]; x[-b_:] *= np.linspace(1, 0, b_)[:, None]; return x
+def K_(t, n, von=0, bis=None, db=-24, pan=0, ziel=None, **o):
+    x = klang(n, von, bis, db, **o); leg(t, x*np.array([np.sqrt((1 - pan)/2), np.sqrt((1 + pan)/2)])*1.414, 1, 0, ziel)
+def teppich(n, von, bis, saat):   # lange Aufnahme mit weichen Uebergaengen an wechselnden Stellen, damit keine Schleife hoerbar ist
+    x = KL.setdefault(n, sf.read(f'{sys.argv[2]}/{n}.wav')[0]); g = np.random.default_rng(saat); y = np.zeros((N + 30*SR, 2)); t = 0; u = 2*SR
+    while t < N: l = int(g.uniform(9, 15)*SR); s0 = int(g.uniform(von, bis - l/SR)*SR); q = x[s0:s0+l].copy(); q[:u] *= np.sin(np.linspace(0, np.pi/2, u))[:, None]; q[-u:] *= np.cos(np.linspace(0, np.pi/2, u))[:, None]; y[t:t+l] += q; t += l - u
+    y = y[:N]; return y/np.sqrt((y**2).mean())
+# ---- Wagen von innen, Regen auf der Scheibe
+fahrt = glatt(kurve([[0, .25], [a('T0', .3), .25], [a('L1', .6), .8], [a('ABBIEGEN', -.8), .8], [a('ABBIEGEN'), .6], [a('T7'), .95], [a('T9'), 1], [a('T10'), .75], [a('LEER', .8), .55], [a('LEER', 2.2), .08], [a('WIEDER'), .08], [a('WIEDER', .1), 0], [a('E0', -.2), 0], [a('E0'), .25], [D, .25]]), 300)
+draus = kurve([[0, 0], [a('T2', -.15), 0], [a('T2', -.14), 1], [a('L3', -.2), 1], [a('L3', -.19), 0], [w('T10', 8) - .12, 0], [w('T10', 8) - .11, 1], [a('L11', -.2), 1], [a('L11', -.19), 0], [a('WIEDER'), 0], [a('WIEDER', .02), 1], [a('E0', -.12), 1], [a('E0', -.11), 0], [D, 0]]); draus = glatt(draus, 60)
+da = kurve([[0, 1], [schwarz, 1], [schwarz + .03, 0], [D, 0]])
+r = (teppich('auto_innen', 1, 24.5, 1)*(fahrt*10**(-35/20))[:, None] + teppich('regen_fenster', .5, 24.5, 2)*(10**(-41/20) + draus*10**(-37/20))[:, None])*da[:, None]
+# ---- Geraeusche, jedes auf seiner Bewegung
+schl = [0]
+def schlag_(t, g):   # tiefer Schlag, jedes Mal etwas anders gestimmt
+    schl[0] += 1; K_(t, 'schlag_tief', 0, 2.6 if g < .6 else 4.5, -21 + 20*np.log10(g/.5), v=(.92, 1.06, .85, 1.0, .97, 1.12, .89)[schl[0] % 7], aus=2.0)
+def schreck_(t, db, v=1.): K_(t - .05, 'schreck', 0, None, db, v=v, aus=.4)
+def atemf(t, k, db=-33): K_(t, 'atem_frau', *((.05, 1.15), (1.5, 2.8), (3.15, 4.05), (4.45, 5.7), (6.05, 7.5))[k], db, -.2, ein=.05, aus=.2)
+K_(.0, 'autotuer_zu', .44, None, -17, -.4); schlag_(.04, .26)
+schlag_(w('T0', 0) - .08, .26)
+K_(a('GURT', -.10), 'stoff', .1, .85, -34, -.3, aus=.2); K_(a('GURT', .40), 'gurt_klickt', .19, .5, -37, -.4, v=1.3); K_(a('GURT', .52), 'gurt_zieht', 0, None, -27, -.3, v=.95); K_(a('GURT', 1.68), 'gurt_klickt', .19, None, -18, -.2)
+K_(a('L2', -.1), 'stoff', 1.0, 1.7, -35, -.3, aus=.2); atemf(w('L2', 4) - .9, 3, -36); K_(w('L3', 0) - .1, 'stoff', 1.9, 2.5, -38, -.2, aus=.2)
+K_(a('FUNK', .05), 'funk_rauscht', 2.76, None, -26); K_(a('FUNK', .10), 'funk_rauscht', .15, 2.0, -35, v=1.1 if a('Z0') - a('FUNK') < .6 else 1); K_(e('Z0', .06), 'funk_rauscht', .6, 1.1, -34); K_(e('Z0', .12), 'funk_rauscht', 2.76, None, -31, v=1.15); schlag_(w('Z0', 6), .24)
+K_(a('T3', -.10), 'gurt_klickt', .19, .42, -27, .05, v=.8); K_(w('T3', 1) - .2, 'funk_rauscht', 2.76, None, -31, v=.9)
+schlag_(w('T3', 3) - .05, .42); schreck_(w('T3', 3), -30, .8)
+K_(a('BLICK', .05), 'stoff', .1, .7, -37, aus=.2); schlag_(a('BLICK', .05), .2)
+schlag_(w('T6', 4) - .06, .46); schreck_(w('T6', 4), -27)
+for k in range(10): K_(a('ABBIEGEN', -.5) + k*.40, 'blinker', .33 + .352*(k % 9), .33 + .352*(k % 9) + .13, -31 - (k % 2)*2, .2, aus=.03)
+K_(a('ABBIEGEN', 1.55), 'reifen_kurve', 0, None, -27, -.2, aus=.5)
+schlag_(w('L8', 6) - .06, .38); schlag_(a('T8', -.06), .32)
+K_(a('RUETTELN', .02), 'klinke_ruettelt', .36, 1.95, -23, -.6); K_(a('RUETTELN', 1.62), 'klinke_ruettelt', 2.06, 3.6, -27, -.6, aus=.3); schlag_(a('RUETTELN'), .38); schlag_(w('L9', 5) - .08, .40); schreck_(w('L9', 5), -24, 1.12)
+schlag_(w('T9', 8) - .1, .22); atemf(a('L10', -.95), 2, -33)
+schlag_(w('T10', 3) - .08, .42); K_(w('T10', 8) - .3, 'donner', .85, 5.0, -27, aus=1.2)
+K_(w('T11', 5) - 1.6, 'spannung_steigt', 1.4, 5.6, -30, 0, mus, ein=.4, aus=.6); schlag_(e('T11', -.45), .52)
+schlag_(a('BRUECKE', -.02), .50); K_(a('T12', -.55), 'atem_mann', .2, 1.2, -36, .2, ein=.1, aus=.4); schlag_(a('T12', -.1), .32); atemf(a('L13', -1.0), 1, -31)
+tq = a('LEER', .72); K_(tq - 4.42/1.15, 'spannung_steigt', .1, 5.0, -21, 0, mus, v=1.15, ein=.5, aus=.05)   # steigt an, bis das Licht ausgeht
+K_(a('LEER', .52), 'neonroehre', .66, 1.5, -31, aus=.1); schlag_(a('LEER', .72), .75); schreck_(a('LEER', 1.45), -21, .9)
+TR = [(.10, .50), (2.12, 2.6), (3.92, 4.4), (6.25, 6.6), (8.36, 8.75), (6.58, 7.0)]
+for k, o in enumerate((1.95, 2.75, 3.3, 3.95, 4.6, 6.4, 7.3)): K_(a('LEER') + o, 'wassertropfen', *TR[k % 6], -29, -.3, v=1 + .05*(k % 3), aus=.12)
+K_(a('T13', -1.0), 'atem_mann', 5.6, 7.2, -32, .1, ein=.2, aus=.6)
+K_(a('WIEDER', -.15), 'taxi_haelt', 0, None, -24, .2, ein=.2, aus=.3)
+K_(a('E0', -.32), 'autotuer_zu', .44, None, -18, -.4, v=.96); schlag_(schwarz, .7)
+# ---- Herzschlag (einzelne Schlaege aus der Aufnahme)
 def herz(v, b, s0, s1, g0, g1):
-    t = v
-    while t < b - .2: q = (t - v)/(b - v); [leg(t + o, np.sin(2*np.pi*(52*zeit(.22) + 1.2*(1 - np.exp(-zeit(.22)*30))))*np.exp(-zeit(.22)*17), g*(g0 + (g1 - g0)*q)) for o, g in ((0, 1), (.19, .7))]; t += s0 + (s1 - s0)*q
-herz(a('L6'), a('ABBIEGEN'), .95, .82, .14, .28); herz(a('L8'), e('T9'), .74, .55, .26, .44); herz(a('L11'), a('LEER', .6), .92, .58, .18, .46)
-# ---- Musikbett: tiefer Klang, langsames Klaviermotiv ("Lindenweg"), Puls in den Druckstellen
+    t, k = v, 0
+    while t < b - .2: q = (t - v)/(b - v); c = (0, 2.74, 5.62)[k % 3]; g = 20*np.log10((g0 + (g1 - g0)*q)/.4) - 26; K_(t, 'herzschlag', c, c + .26, g, aus=.08); K_(t + .20, 'herzschlag', c + .30, c + .75, g - 3, aus=.15); t += s0 + (s1 - s0)*q; k += 1
+herz(a('L6'), a('ABBIEGEN'), .95, .82, .14, .28); herz(a('L8'), e('T9'), .74, .60, .26, .44); herz(a('L11'), a('LEER', .5), .92, .62, .18, .46)
+# ---- Musikbett: dunkler Klang aus der Sammlung, langsames Klaviermotiv ("Lindenweg")
 stk = kurve([[0, .8], [a('L1'), .7], [a('L2'), .6], [a('L3'), .7], [a('FUNK', -.05), .8], [a('FUNK', .1), .3], [e('Z0'), .5], [a('T3', .5), .9], [a('T4'), .8], [a('L5'), .6], [a('T6'), .9], [a('ABBIEGEN'), 1.2], [a('L8'), 1.2], [a('RUETTELN'), 1.4], [a('T9', 1.5), 1.2], [a('L10'), .4], [a('T10'), .7], [a('L11'), .8], [a('T11'), 1.0], [a('BRUECKE'), 1.3], [a('T12'), 1.2], [a('L13'), .7], [a('LEER', .7), 1.4], [a('LEER', .8), .15], [a('LEER', 3), .4], [a('T13'), .5], [a('WIEDER'), .8], [schwarz - .02, 1.4], [schwarz, 0], [D, 0]])
-def drone(s): return sum(np.sin(2*np.pi*f*(1 + .0012*s)*T + s*2 + 2.2*np.sin(2*np.pi*v*T + s))*g for f, v, g in [(41.2, .05, 1), (61.7, .07, .6), (82.4, .09, .5), (87.3, .11, .24), (123.5, .13, .2), (130.8, .06, .12), (196, .10, .07)])
-mus += np.stack([(np.tanh(drone(s)*.8) + filt(np.random.default_rng(s + 9).standard_normal(N), 380, 900)*(.5 + .5*np.sin(2*np.pi*.08*T + s))*.3)*stk*.050 for s in (0, 1)], 1)
-def puls(v, b, s, g):
-    t = v
-    while t < b: x = filt(np.sin(2*np.pi*82.4*zeit(.3))*np.exp(-zeit(.3)*14) + .3*np.sin(2*np.pi*164.8*zeit(.3))*np.exp(-zeit(.3)*24), 50, 900); leg(t, x, g, 0, mus); t += s
-puls(a('ABBIEGEN'), a('RUETTELN'), .5, .07); puls(a('RUETTELN'), e('T9', -.8), .25, .080); puls(a('T11'), a('L13'), .5, .075)
+mus += teppich('drone_dunkel', 5, 26, 5)*(stk*10**(-35/20))[:, None]
 def klavier(t, g, tempo=1., st_=1.):
     for f, o in ((330, 0), (494, .6), (392, 1.2), (370, 2.1), (247, 2.7)): x = sum(ton(f*st_*h, 2.2, 1.9 + 1.4*h)*q for h, q in ((1, 1), (2.003, .3), (3.01, .1))); leg(t + o*tempo, hall(lang(x, .6), 2.0, 3800, .5), g, .15, mus)
 klavier(a('T5', -.2), .024); klavier(a('T10', .1), .022, 1.2); klavier(a('L13', .2), .030, 1.25); klavier(a('T13', -.6), .026, 1.2); klavier(a('WIEDER', .3), .040, 1.0, .985); klavier(schwarz + 1.0, .050, .9)
