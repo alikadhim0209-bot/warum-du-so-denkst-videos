@@ -30,9 +30,8 @@ module.exports = (S, T) => {
   Z([9, 'Er'], 'p.xk7', k => { }, { weg: .5 });
   // Petersens Stuhl rutscht raus: 16 stehende Bilder der Kulisse (petersen_ys0 ... ys15)
   const RUT = {}, rutsch = i => RUT[i] || (RUT[i] = (() => { const { Image } = require('@napi-rs/canvas'), m = new Image(); m.src = require('fs').readFileSync(require('path').join(__dirname, '../../build/fahrten/petersen_ys' + i, 'k0.png')); return m; })());
-  T.P.reg('stuhl_rutscht', (c, o) => { c.drawImage(rutsch(o.i), o.x0, o.y0, 2016 / o.f, 1134 / o.f); });
-  Z(10, 'p.yk5', k => { const s = k.w('schiebst'), p = k.p3(1.28, .2), f = p.ppm / 400, u = k.kf([[0, 0], [s + .12, 0], [s + .7, 1, 'out']]);
-    k.prop('stuhl_rutscht', { welt: [1.28, .2], i: Math.round(u * 15), f, x0: (-48 - p.x) / f, y0: (-27 - p.y) / f, s: 1, schatten: 0, weit: 4, gross: 4 });
+  Z(10, 'p.yk5', k => { const s = k.w('schiebst'), u = k.kf([[0, 0], [s + .12, 0], [s + .7, 1, 'out']]);
+    k.ctx.drawImage(rutsch(Math.round(u * 15)), -48, -27, 2016, 1134);
     A(k, 'du14p', [-.62, .2], 0, { emo: 'neutral', arms: 'lap', seat: H.duSitz(14), legs: [[0, 'sit'], [s - .1, 'sitkick'], [s + 1.0, 'sit']] }); k.sfx('creak', s + .05, .8); }, { weg: .5, amb: K });
   Z([10, 'Mit'], 'p.yk1', k => { TA(k); SD(k); A(k, 'petersenG', [1.75, -.5], 160, { emo: 'calm', noblink: true }); }, { weg: [0, .3, 'lin'], amb: K });
   Z([10, 'Zwei'], 'p.yk6', k => { k.prop('tasse', { welt: [.1, .25, .755], art: 'ente', dampf: 1, s: 1.3 }); k.prop('tasse', { welt: [.65, .25, .755], art: 'anker', dampf: 1, s: 1.3 }); }, { weg: [.2, .7, 'lin'] });
