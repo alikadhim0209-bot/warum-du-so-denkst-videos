@@ -6,7 +6,7 @@ import { cockpit } from './orte_innen.js';
 import { Figur, Ding, LOOKS, posenspur, redet } from './figur.js';
 import { effekt, requisite } from './effekte.js';
 import { V, buehne, imCockpit, u01, puls, feder, DALEB, schnappschuss, bildTex, SCHRIFT } from './blitzer_hilfe.js';
-import { wald, TEE, MED, messuhr } from './blitzer_wald.js';
+import { wald, TEE, MED } from './blitzer_wald.js';
 
 export const szenen = (plan) => {
   const an = (w, n) => plan.an(w, n), T12 = an('then early') - 0.08, T12b = an('there', 2) - 0.1, T12c = an('just') - 0.04, T13 = an('so he floors') - 0.06, T13b = an('something') - 0.1, tB = an('flashes', 2) + 0.03, T14 = an('he backs') - 0.06, T15 = an('the guy nods') - 0.08, tF = an('photo') + 0.1, T16 = an('the first') - 0.1, T16b = an('starts') - 0.06, T16c = an('the second') - 0.05, T16d = an('stops', 1) - 0.06, T16e = an('and a camera') - 0.08, tK = an('picture') + 0.06;
@@ -73,7 +73,7 @@ export const szenen = (plan) => {
     } },
     // 16: Schlauch eins startet die Uhr, Schlauch zwei stoppt sie, die Kamera macht das Bild
     { id: 'schlauch', ab: T16, rein: { art: 'blende', dauer: 0.3 }, bau(R, plan, S) {
-      const o = wald(R), w = o.w, cam = new Kamera(), B = buehne(o), uhr = messuhr(0.2), P = o.punkte, kast = P.stativ; uhr.position.set(-0.02, 1.42, 0.24); const K = new THREE.Group(); B.add(K); K.position.copy(kast.position); K.rotation.copy(kast.rotation); K.add(uhr); K.updateMatrixWorld(true); const uq = o.v(1.0, 1.5, 3.6);
+      const o = wald(R), w = o.w, cam = new Kamera(), B = buehne(o), P = o.punkte, kast = P.stativ; const K = new THREE.Group(); B.add(K); K.position.copy(kast.position); K.rotation.copy(kast.rotation); K.updateMatrixWorld(true); const uq = o.v(1.0, 1.5, 3.6);
       const t1 = an('first') + 0.12, t2 = an('second') + 0.08, tS1 = an('clock') - 0.02, tS2 = an('it', 2) - 0.02 > t2 ? an('it', 2) - 0.02 : t2 + 0.4, s = (t) => spur([[T16, -2.15], [t1, -1.38, 'linear'], [T16c, -0.35, 'linear'], [t2, 0.12, 'linear'], [T16e, 0.9, 'linear'], [T16e + 2, 2.4, 'linear']], t), bl = effekt.kamerablitz({ t0: tK, dauer: 0.24, halt: 0.0 }); B.add(bl.g); const gl = effekt.glanz({ ort: K.localToWorld(new V(0.4, 1.38, 0.08)).toArray(), t0: T16e + 0.35, groesse: 0.16 }); B.add(gl.g);
       const spr = [[t1, 0], [t2, 1.5]].map(([a, x]) => { const e = effekt.pfuetze({ ort: w(x, 0.02, 2.55), t0: a, staerke: 0.5 }); B.add(e.g); return e; });
       return { scene: o.scene, look: o.look, cam, zeige(t) { B.vor(); const X = s(t), a = t < T16b, b = t >= T16b && t < T16c, c = t >= T16c && t < T16d, d = t >= T16d && t < T16e, e = t >= T16e && t < tK + 0.02, ge = t >= tK + 0.02;
@@ -83,8 +83,8 @@ export const szenen = (plan) => {
         else if (b || d) { const u = b ? u01(t, T16b, T16c) : 1 + 0.5 * u01(t, T16d, T16e), pu = K.localToWorld(new V(-0.02 - 0.3 + 0.25 * u, 1.42, 1.55 - 0.16 * u)), zi = K.localToWorld(new V(-0.02, 1.3, 0.2)); cam.stelle([[T16b, pu.toArray(), zi.toArray(), 38]], t, { wackeln: 0.003, schlag: 0.5 * stoss(t, b ? tS1 : tS2, 0.3, 11) }); }
         else if (ge) cam.stelle([[tK, w(8.4, 1.22, 4.0), w(2.4, 1.02, 1.62), 25], [plan.an("the guy's") + 0.1, w(8.1, 1.22, 3.9), w(2.4, 1.04, 1.62), 23]], t, { wackeln: 0.003 });
         else { const p0 = K.localToWorld(new V(1.75, 1.42, -0.42)), p1 = K.localToWorld(new V(1.15, 1.42, -0.12)), zi = K.localToWorld(new V(0.2, 1.43, 0.0)); cam.stelle([[T16e, p0.toArray(), zi.toArray(), 40], [tK, p1.toArray(), zi.toArray(), 38], [plan.an("the guy's") + 0.1, p1.toArray(), zi.toArray(), 40]], t, { wackeln: 0.003, schlag: 0.8 * stoss(t, tK, 0.3, 11) }); }
-        const zu = u01(t, tS1, tS2); uhr.stelle(t < tS1 ? 0 : 0.75 * zu + 0.02 * stoss(t, tS2, 0.3, 14)); uhr.scale.setScalar(1 + 0.1 * Math.abs(stoss(t, tS1, 0.2, 9)) + 0.12 * Math.abs(stoss(t, tS2, 0.25, 9)));
-        o.stelle(t, cam, { auto: [X, 1.75, { licht: 1, hub: 0, zittern: 0 }], dale: ge ? { schaut: cam, brille: 'auf', gesicht: { augen: 'strahlend', brauen: 'hoch', mund: 'grinsen' }, hand: { r: [0.6, 1.0 + 0.03 * Math.sin(t * 5)] }, handform: { r: 'offen' } } : { gesicht: 'freude' }, ruhig: ge ? null : { ...TEE(t), schaut: cam }, druck: [t1, t2], lupe: 0.42, rad: 2.6, v: 7, zeitlupe: 0.12, blitz: t >= tK ? 0.55 * Math.exp(-(t - tK) * 5) : 0 });
+        const zu = u01(t, tS1, tS2); 
+        o.stelle(t, cam, { auto: [X, 1.75, { licht: 1, hub: 0, zittern: 0 }], dale: ge ? { schaut: cam, brille: 'auf', gesicht: { augen: 'strahlend', brauen: 'hoch', mund: 'grinsen' }, hand: { r: [0.6, 1.0 + 0.03 * Math.sin(t * 5)] }, handform: { r: 'offen' } } : { gesicht: 'freude' }, ruhig: ge ? null : { ...TEE(t), schaut: cam }, druck: [t1, t2], lupe: 0.42, rad: 2.6, v: 7, uhr: t < tS1 ? 0 : 0.75 * zu + 0.02 * stoss(t, tS2, 0.3, 14), uhrgross: 1 + 0.1 * Math.abs(stoss(t, tS1, 0.2, 9)) + 0.12 * Math.abs(stoss(t, tS2, 0.25, 9)), zeitlupe: 0.12, blitz: t >= tK ? 0.55 * Math.exp(-(t - tK) * 5) : 0 });
         for (const q of spr) q.zeige(t < a ? t : t, cam); bl.zeige(t, cam); gl.zeige(t, cam); o.zeige(t, cam); } };
     } },
   ];

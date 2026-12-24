@@ -62,8 +62,8 @@ const adresse = (plan) => ({ id: 'adresse', ab: plan.an('I thought') - 0.06, bau
     o.zeige(t, cam, { tempo: 0, drehzahl: 0.15, strecke: 0, lenk: 0, pendel: [0, 0.03 * Math.sin(t * 5)] });
     const h = o.punkte.huefte, ha = o.punkte.haende(0).map((q) => new V(q[0] + X, q[1], q[2] - 2.35)), hoch = weich(S.ab + 0.02, S.ab + 0.2, t); d.g.position.set(h[0] + X, h[1] - 0.45, h[2] - 2.35);
     const kopf = d.stand ? d.kopfpunkt() : null; d.zeige({ haltung: 'sitztamsteuer', richtung: 0.25, gier: 0.05, sitzhoehe: 0.45, gurt: 'l', brille: hoch > 0.6 ? 'hoch' : 'auf', gesicht: { augen: hoch > 0.5 ? 'gross' : 'offen', brauen: 'traurig', mund: 'klein' }, sprechen: H.redet(plan, t, S.ab, S.bis), hand: { r: ha[1], l: hoch < 0.98 || t < S.ab + 0.42 ? [-0.16, 1.62] : ha[0] }, licht: { ...li, ton: blink ? '#fff0cf' : '#d8c8d8' } }, cam, t);
-    const g = weich(tB, tB + 0.1, t) * (1 - weich(tB + 0.32, tB + 0.42, t)); cop.g.position.set(X - 2.0, -0.1, -4.5); cop.zeige({ haltung: 'steht', richtung: 0.3, gier: 0.35 - 1.3 * g, blick: [-g * 0.8, 0], gesicht: { augen: 'offen', brauen: g > 0.5 ? 'hoch' : 'normal', mund: g > 0.5 || t > tB + 0.4 ? 'o' : 'zu' }, licht: { ...li, ton: blink ? '#fff0cf' : '#d8c8d8' } }, cam, t);
-    nr.position.set(X - 3.25, 1.5, -5.4); nr.rotation.set(0, 0.1, -0.03);
+    const g = weich(tB, tB + 0.1, t) * (1 - weich(tB + 0.32, tB + 0.42, t)); cop.g.position.set(X - 2.12, -0.2, -4.5); cop.zeige({ haltung: 'steht', richtung: 0.3, gier: 0.35 - 1.3 * g, blick: [-g * 0.8, 0], gesicht: { augen: 'offen', brauen: g > 0.5 ? 'hoch' : 'normal', mund: g > 0.5 || t > tB + 0.4 ? 'o' : 'zu' }, licht: { ...li, ton: blink ? '#fff0cf' : '#d8c8d8' } }, cam, t);
+    nr.position.set(X - 3.6, 1.5, -5.4); nr.rotation.set(0, 0.1, -0.03);
     w.fokus = new V(X, 0, -3.4); w.zeige(t, cam);
   } };
 } });

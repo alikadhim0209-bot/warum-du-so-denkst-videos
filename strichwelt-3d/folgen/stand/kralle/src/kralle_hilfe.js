@@ -30,7 +30,7 @@ export class Linse {
 export const farbschirm = (scene, farbe) => new Linse(scene, new THREE.MeshBasicMaterial({ color: farbe, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }), { ordnung: 985 });
 // Strafzettel, der an die Linse klatscht
 export function linsenzettel(scene, o = {}) {
-  const t = canvasTex(720, 1120, (c, w, h) => { c.scale(720 / 256, 1120 / 400); zettelBild(c, 256, 400, { grund: '#f7d13a', betrag: '$40', ...o }); });
+  const t = canvasTex(720, 1120, (c, w, h) => { c.scale(720 / 256, 1120 / 400); zettelBild(c, 256, 400, { grund: '#fde9b0', betrag: '$40', ...o }); });
   return new Linse(scene, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, fog: false }), { kind: 'papier', ordnung: 700, abstand: 0.17 });
 }
 
@@ -140,7 +140,7 @@ export const wort = (plan, s, t0 = 0) => { for (let n = 1; n < 40; n++) { const 
 const bahnTex = () => { const T = canvasTex(256, 1600, (c) => { [['#fff2a8', '$40'], ['#ffd0d4', '$110'], ['#fff2a8', '$60'], ['#ffe08a', '$110']].forEach(([grund, betrag], i) => { c.save(); c.translate(0, i * 400); zettelBild(c, 256, 400, { grund, betrag, seed: i + 3 }); c.fillStyle = 'rgba(120,90,60,.5)'; c.fillRect(0, 396, 256, 4); c.restore(); }); }); T.wrapS = T.wrapT = THREE.RepeatWrapping; return T; };
 // P: Punkte [x,y]; Breite laeuft in z. setze(m) schiebt die Zettel um m Meter weiter
 export function papierbahn(P, { b = 0.56, z = 0, wellen = 0 } = {}) {
-  const K = new THREE.CatmullRomCurve3(P.map((p) => new V(p[0], p[1], z)), false, 'centripetal'), n = 160, L = K.getLength(), pos = [], uv = [], ix = []; for (let i = 0; i <= n; i++) { const p = K.getPointAt(i / n); for (const s of [-1, 1]) { pos.push(p.x, p.y + wellen * Math.sin(i * 0.9 + s), p.z + (s * b) / 2); uv.push(s < 0 ? 1 : 0, (i / n) * L); } if (i < n) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+  const K = new THREE.CatmullRomCurve3(P.map((p) => new V(p[0], p[1], z)), false, 'centripetal'), n = 160, L = K.getLength(), pos = [], uv = [], ix = []; for (let i = 0; i <= n; i++) { const p = K.getPointAt(i / n); for (const s of [-1, 1]) { pos.push(p.x, p.y + wellen * Math.sin(i * 0.9 + s), p.z + (s * b) / 2); uv.push(s < 0 ? 0 : 1, (i / n) * L); } if (i < n) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); const T = bahnTex(), l4 = b * (1600 / 256); T.repeat.set(1, 1 / l4);
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T, side: THREE.DoubleSide, roughness: 0.95, emissive: 0xffffff, emissiveMap: T, emissiveIntensity: 0.18 })); m.castShadow = m.receiveShadow = true; m.userData.setze = (s) => { T.offset.y = -s / l4; }; m.userData.id = newId(); return m;
 }

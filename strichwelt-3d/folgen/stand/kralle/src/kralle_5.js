@@ -15,9 +15,9 @@ function buehne(R, plan, S) {
   const grund = { haltung: 'steht', gesicht: 'gleichgueltig', nass: 0.8 }, Gb = { gesicht: 'gleichgueltig', nass: 0.8, licht: { ...LICHT.nacht, rand: '#ffc67c' } };
   // 12a der Wagen gleitet vor die Tuer
   const s12a = (t, T) => {
-    const f = (q) => KX - 13 * (1 - klemm((q - S.ab + 0.95) / (tHalt - S.ab + 0.95))) ** 2, b = bewegung(f, T), aus = w('blocks') - 0.02, tz = klemm((T - aus) / 0.16); wagen(T, b.x, { licht: 1, bremslicht: T > tHalt - 0.5 ? 1 : 0, nick: b.nick, tuerFL: Math.min(1, 2 * tz) * (1 - weich(aus + 0.45, aus + 0.6, T)) }); fahrer.zeige({ sichtbar: T < aus + 0.02, gesicht: 'dreist' }, cam, T);
+    const f = (q) => KX - 13 * (1 - klemm((q - S.ab + 1.25) / (tHalt - S.ab + 1.25))) ** 2, b = bewegung(f, T), aus = w('blocks') - 0.02, tz = klemm((T - aus) / 0.16); wagen(T, b.x, { licht: 1, bremslicht: T > tHalt - 0.5 ? 1 : 0, nick: b.nick, tuerFL: Math.min(1, 2 * tz) * (1 - weich(aus + 0.45, aus + 0.6, T)) }); fahrer.zeige({ sichtbar: T < aus + 0.02, gesicht: 'dreist' }, cam, T);
     cam.stelle([[0, [8.3, 1.55, 1.7], [5.1, 1.9, 9], 50], [tHalt - S.ab, [7.1, 1.5, 2.0], [4.5, 1.75, 9], 50], [K1 - S.ab, [4.9, 1.5, 2.1], [3.2, 1.62, 9], 48]], t);
-    const q = klemm((T - aus - 0.1) / (K1 - aus)), dx = misch(4.0, 2.2, Math.max(0, (T - aus - 0.35) / 0.9)); if (T > aus + 0.04) { B.stell(D, [dx, 0.14, 6.45], { haltung: T > aus + 0.35 ? 'geht' : 'steht', nach: T > aus + 0.35 ? Math.PI : undefined, laufphase: gang(4 - dx), arme: { r: 'schirm', l: 'haengt' }, haelt: { r: 'regenschirm' }, gesicht: { art: 'zufrieden', mund: 'o' } });
+    const q = klemm((T - aus - 0.1) / (K1 - aus)), dx = misch(4.05, 3.15, Math.max(0, (T - aus - 0.35) / 0.9)); if (T > aus + 0.04) { B.stell(D, [dx, 0.14, 6.45], { haltung: T > aus + 0.35 ? 'geht' : 'steht', nach: T > aus + 0.35 ? Math.PI : undefined, laufphase: gang(1.3 * (4.05 - dx)), arme: { r: 'schirm', l: 'haengt' }, haelt: { r: 'regenschirm' }, gesicht: { art: 'zufrieden', mund: 'o' } });
       noten.forEach((z, i) => { const s = T - aus - 0.42 - i * 0.24; z.g.position.set(dx - 0.35 - 0.1 * i, 1.75 + 0.7 * s, 6.4); z.zeige({ sichtbar: s > 0 && s < 0.9, gross: 0.9, dreh: 0.3 * Math.sin(s * 9 + i) }, cam, T); }); }
     tuer.auf(0);
   };
@@ -39,8 +39,8 @@ function buehne(R, plan, S) {
   // 13b die Verschluesse
   const s13b = (t, T) => {
     wagen(T); fahrer.zeige({ sichtbar: false }, cam, T); kasten.visible = true; kasten.position.set(6.2, 0.15, 6.0); kasten.rotation.set(0, 0, 0); const k1 = klemm((T - K3 - 0.16) / 0.05), k2 = klemm((T - tAuf + 0.1) / 0.05); kasten.stelle({ offen: 0, klick1: k1, klick2: k2 });
-    cam.stelle([[0, [6.2, 1.6, 6.72], [6.17, 0.2, 6.1], 46], [0.3, [6.2, 1.5, 6.68], [6.17, 0.2, 6.1], 46], [K4 - K3, [6.32, 1.25, 6.56], [6.3, 0.2, 6.08], 44]], t, { schlag: 0.5 * stoss(T, K3 + 0.16, 0.25, 10) });
-    B.an(ich); ich.zeige({ l: { ziel: kasten.localToWorld(new V(-0.25, 0.1 + 0.03 * k1, 0.2)), form: 'finger', zeig: 1.2, von: [-0.7, -1.3] }, r: { ziel: kasten.localToWorld(new V(0.29, 0.1 + 0.03 * k2, 0.13)), form: 'finger', zeig: 1.9, von: [0.7, -1.3] } }, cam, T);
+    cam.stelle([[0, [6.06, 0.78, 6.95], [6.04, 0.17, 6.1], 40], [0.26, [6.06, 0.75, 6.9], [6.04, 0.17, 6.1], 39], [K4 - K3 - 0.1, [6.42, 0.7, 6.84], [6.4, 0.17, 6.08], 38, 'sanft'], [K4 - K3, [6.42, 0.69, 6.83], [6.4, 0.17, 6.08], 38]], t, { schlag: 0.5 * stoss(T, K3 + 0.16, 0.25, 10) });
+    B.an(ich); ich.zeige({ l: { ziel: kasten.localToWorld(new V(-0.32, -0.02 + 0.05 * k1, 0.2)), form: 'finger', zeig: 0.9, von: [-0.7, -1.3] }, r: { ziel: kasten.localToWorld(new V(0.36, -0.02 + 0.05 * k2, 0.13)), form: 'finger', zeig: 2.24, von: [0.7, -1.3] } }, cam, T);
   };
   // 13c Blick aus dem Kasten
   const s13c = (t, T) => {

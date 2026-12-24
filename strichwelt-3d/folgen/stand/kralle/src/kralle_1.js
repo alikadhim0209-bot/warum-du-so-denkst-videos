@@ -36,7 +36,7 @@ function block(R, plan, S) {
   const wasser = B.neu(effekt.wasserstrahl({ ort: [0, 0.75, 5.95], richtung: [0.5, 1, -0.5], tempo: 4, t0: tWasser, t1: tWasser + 0.5 }));
   // Wegfahrt: vom Bordstein in die Spur, dann Vollgas auf die Kamera zu
   function xWeg(T) { const t = Math.max(0, T - cutE - 0.1); return ENDX + (t < 1.6 ? 2.9 * t * t : 7.424 + 9.28 * (t - 1.6)); }
-  function zWeg(T) { return misch(Z0, 1.9, weich(cutE + 0.15, cutE + 1.5, T)); }
+  function zWeg(T) { return misch(Z0, 1.2, weich(cutE + 0.15, cutE + 1.35, T)); }
   const parkt = (x, z, q = {}, t = 0) => { a.g.position.set(x, 0.07, z); a.g.rotation.set(-0.087, 0, 0); a.zeige({ strecke: x, ...q }, t); };
   const immer = (T) => { B.an(wagen); };
 
@@ -93,13 +93,13 @@ function block(R, plan, S) {
     a.g.position.set(x, 0.07 * (1 - auf), z); a.g.rotation.set(-0.087 * (1 - auf), gier, 0, 'YXZ'); a.zeige({ strecke: x, nick: b.nick + 0.01 * Math.sin(T * 17), lenk: -gier * 0.8, bruchFL: 1, bruchFR: 1, licht: 1, zittern: 0.4 }, T);
     const L = (dx, dy, dz) => amWagen(a, dx, dy, dz).toArray(), zug = klemm((x - ENDX) / 1.5), fx0 = Math.min(x - 5.4, x - 5.4), fm = [Math.max(ENDX - 3.2, x - 5.1), 0.02, z - 1.75 + 0.25 * Math.sin(T * 3)];
     schl.zeige({ P: [[fm[0] + 0.25, 0.98, fm[2]], [fm[0] + 1.2, misch(0.5, 0.95, zug), fm[2] - 0.05], L(-1.2, 1.0, -1.45), L(0.15, 1.05, -0.98), L(0.3, 0.97, 0), L(0.15, 1.05, 0.98), L(-1.2, 0.7, 1.4), L(-2.6, 0.25 + 0.2 * Math.abs(Math.sin(T * 9)), 1.55), L(-4.2, 0.1 + 0.25 * Math.abs(Math.sin(T * 9 + 1)), 1.3)], voll: 0.7, zittern: 0.8 }, T); schl2.g.visible = false;
-    const kx = Math.max(x + 6.3 - 0.35 * weich(cutE + 1, cutF, T), 4.2);
-    cam.stelle([[0, [kx, 1.3, misch(z, 1.9, 0.5) - 0.55], [x + 0.4, 1.15, z - 0.05], 45]], 0, { wackeln: 0.02 });
+    const kx = Math.max(x + misch(7.6, 5.9, weich(cutE + 0.6, cutF - 0.3, T)), 4.9);
+    cam.stelle([[0, [kx, 1.35, misch(z, 2.1, weich(cutE, cutE + 0.6, T))], [x + 0.4, 1.12, z + 0.35], 48]], 0, { wackeln: 0.02 });
     dale.zeige({ gesicht: T < tPapier ? 'freude' : 'dreist', lenk: 0.12 * Math.sin(T * 6), schaut: cam }, cam, T);
     B.stell(F1, fm, { haltung: 'gelehnt', beine: 'gelehnt', richtung: 0.75, dreh: -0.5 * zug, versatz: [0, 0], gesicht: 'panik', hand: { r: { ziel: new V(fm[0] + 0.35, 0.98, fm[2]) }, l: { ziel: new V(fm[0] + 0.1, 0.9, fm[2]) } }, hutversatz: [-0.1, -0.35 - 0.15 * Math.sin(T * 11), -0.2], sprechen: 0.6 + 0.4 * Math.sin(T * 13), wind: -1 });
     // Polizist mit zweitem Zettel als Stoppschild
-    const cx = 9.6, cz = 3.55, ho = weich(tPapier - 0.42, tPapier - 0.18, T), tr = w("can't") + 0.18, los = T > tr, vb = x + 2.2 > cx;
-    B.stell(C, [cx, 0, cz], { haltung: 'breit', nach: vb ? cam : a.g, gesicht: los ? 'schreck' : 'streng', arme: { l: los ? 'haengt' : 'inhueften' }, hand: { r: { ziel: [misch(0.5, 0.42, ho), misch(0.9, 2.02, ho)] } }, haelt: { r: los ? null : { was: 'strafzettel', gross: 1.7 } }, wind: vb ? 1 : 0, hutversatz: los ? [0.1, -0.3 * klemm((T - tr) * 3), 0.2] : undefined, sprechen: ho > 0.5 && !los ? 0.7 : 0 });
+    const cx = 4.4, cz = 2.72, ho = weich(cutE + 0.35, cutE + 0.6, T), tr = w("can't") + 0.18, los = T > tr, vb = x + 2.2 > cx;
+    B.stell(C, [cx, 0, cz], { haltung: 'breit', richtung: los ? 0 : 0.35, gesicht: los ? 'schreck' : 'streng', arme: { l: los ? 'haengt' : 'inhueften' }, hand: { r: { ziel: [misch(0.5, 0.42, ho), misch(0.9, 2.02, ho)] } }, haelt: { r: los ? null : { was: 'strafzettel', gross: 1.7 } }, wind: vb ? 1 : 0, hutversatz: los ? [0.1, -0.3 * klemm((T - tr) * 3), 0.2] : undefined, sprechen: ho > 0.5 && !los ? 0.7 : 0 });
     const f = klemm((T - tr) / (cutF - 0.16 - tr)); // Flug zur Linse
     if (los && f < 0.93) { const c = cam.position, s = new V(cx, 2.05, cz), d = cam.getWorldDirection(new V()), q = c.clone().addScaledVector(d, 0.8), u = f * f * (3 - 2 * f); zet2.g.position.copy(s.lerp(q, u)).add(new V(0, 0.5 * Math.sin(f * 3.14) + 0.12 * Math.sin(f * 20), 0.3 * Math.sin(f * 9) * (1 - f))); zet2.zeige({ dreh: 7 * (1 - f) + 0.4 * Math.sin(f * 22), gross: 1.7 }, cam, T); } else zet2.zeige({ sichtbar: false }, cam, T);
     const k = klemm((T - (cutF - 0.2)) / 0.13); linse.zeige(cam, { an: k > 0, x: 0.06 * (1 - k), y: 0.02, b: misch(0.35, 1.5, rasch(0, 1, k)), h: misch(0.35, 1.28, rasch(0, 1, k)), dreh: misch(0.5, 0.05, k) });
@@ -109,7 +109,7 @@ function block(R, plan, S) {
     const zf = (T) => 14.6 - (14.6 - 7.96) * (1 - (1 - an(tTor + 0.08, tBrems, T)) ** 2) ; const v = klemm((zf(T - 0.03) - zf(T + 0.03)) / 0.06 / 14), g = (zf(T + 0.03) - 2 * zf(T) + zf(T - 0.03)) / 0.0009;
     B.an(a, lz, fx.qualmFw); parktHier(18.1, 3.55, T); P.wache.tor(weich(cutF - 0.1, tTor + 0.05, T));
     lz.g.position.set(18.0, 0.0, zf(T)); lz.g.rotation.set(0, Math.PI / 2, 0); lz.zeige({ strecke: -zf(T), licht: 2, blaulicht: true, nick: klemm(-g * 0.002, -0.05, 0.02) - 0.05 * stoss(T, tBrems - 0.02, 0.5, 3), bremslicht: 1, leiter: 0 }, T);
-    cam.stelle([[0, [15.6, 1.45, -1.7], [18.0, 1.75, 6], 52], [tBrems - cutF, [16.1, 1.5, -1.0], [17.7, 1.65, 6], 50], [w('then', 1) - cutF, [16.5, 1.5, -0.55], [17.6, 1.72, 6], 46]], t, { schlag: 1.5 * stoss(T, tBrems - 0.05, 0.4, 8) });
+    cam.stelle([[0, [15.6, 1.45, -1.7], [18.0, 1.75, 6], 52], [tBrems - cutF, [16.1, 1.5, -1.0], [17.7, 1.65, 6], 50], [w('then', 1) - cutF, [16.5, 1.5, -0.55], [17.25, 1.72, 6], 47]], t, { schlag: 1.5 * stoss(T, tBrems - 0.05, 0.4, 8) });
     dale.zeige({ sichtbar: false }, cam, T); G1.zeige({ gesicht: T < tBrems + 0.1 ? 'schreck' : 'wut', schaut: D.g, sprechen: T > tBrems + 0.1 ? 0.8 : 0 }, cam, T);
     B.stell(D, [16.55, 0, 2.25], posenspur([[0, { haltung: 'lehnt', richtung: 0.15, gesicht: 'dreist', brille: null, haelt: { l: 'zeitung' }, arme: { r: 'inhueften' } }], [tBrems - 0.08, { haltung: 'schultert', richtung: 0.2, gesicht: 'unschuld' }, 0.15]], T));
     const hp = lz.punkt('dach').getWorldPosition(new V()); hund.g.position.set(17.35, 2.76, zf(T) - 2.6); hund.zeige({ gross: 1.5, kopf: T > tBrems ? Math.sin((T - tBrems) * 7.5) : 0 }, cam, T);

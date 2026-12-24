@@ -98,7 +98,7 @@ const haustuer = (plan) => ({ id: 'haustuer', ab: plan.an('An') - 0.05, bau(R, p
       koffer.visible = false; const nein = weich(tW - 0.1, tW + 0.1, t); ware.visible = koffer.visible = false;
       dale.zeige({ haltung: nein > 0.5 ? 'aufsherz' : 'verschraenkt', richtung: -0.35, gier: nein > 0 ? 0.35 * Math.sin((t - tW) * 17) * Math.exp(-(t - tW) * 1.2) - 0.1 : -0.3, blick: t < tW ? [-0.6, 0.3] : [0, 0], gesicht: nein > 0.3 ? { augen: 'offen', brauen: 'traurig', mund: 'traurig' } : 'unschuld', schweiss: 0.5 }, cam, t);
       const zeigt = weich(tZ, tZ + 0.22, t), ab = weich(tW - 0.02, tW + 0.22, t); frau.zeige({ haltung: 'steht', nach: [2.1, 0, 17], hand: { r: H.misch2([0.2, 0.9], [0.5, 1.32], zeigt) }, gesicht: 'streng' }, cam, t);
-      const p = H.misch3([1.45, 0.9, 19.0], [1.46, 1.46, 19.2], zeigt); blatt.visible = zeigt > 0.02; blatt.position.set(...p); blatt.position.y -= 0.75 * ab; blatt.position.x += -0.2 * ab; blatt.lookAt(cam.position); blatt.rotateZ(0.05 * Math.sin(t * 7) + 0.1 - 0.05 * zeigt); blatt.scale.setScalar(0.5 + 0.34 * zeigt - 0.2 * ab);
+      const p = H.misch3([1.45, 0.9, 19.0], [1.37, 1.42, 19.2], zeigt); blatt.visible = zeigt > 0.02; blatt.position.set(...p); blatt.position.y -= 0.75 * ab; blatt.position.x += -0.2 * ab; blatt.lookAt(cam.position); blatt.rotateZ(0.05 * Math.sin(t * 7) + 0.1 - 0.05 * zeigt); blatt.scale.setScalar(0.5 + 0.28 * zeigt - 0.2 * ab);
     }
     o.fokus = new V(1, 0, 14); o.zeige(t, cam);
   } };

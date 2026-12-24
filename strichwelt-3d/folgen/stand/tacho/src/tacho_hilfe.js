@@ -103,9 +103,9 @@ export function kiste({ l = 5.2, b = 2.5, h = 1.75, vorn = [], seite = [] } = {}
   g.userData.zeige = (u) => { W.forEach((k, i) => { k.visible = u[i] > 0; k.rotation.x = (1 - u[i]) * 1.5; }); D.visible = u[4] > 0; D.position.y = h + 0.06 + (1 - u[4]) * 3.2; }; return g;
 }
 // Faxbahn: Papierstreifen entlang einer Kurve im Raum. Punkte [[x,y,z],...], breit in m, bild = Textur (laeuft mit). zeige(u) legt die ersten u Anteile aus
-export function bahn(P, breit, tx, { n = 160, quer = null } = {}) {
+export function bahn(P, breit, tx, { n = 160, quer = null, um = false } = {}) {
   const k = new THREE.CatmullRomCurve3(P.map((p) => new V(...p)), false, 'centripetal'), L = k.getLength(), Q = k.getSpacedPoints(n), pos = [], uv = [], I = [];
-  Q.forEach((q, i) => { const d = Q[Math.min(n, i + 1)].clone().sub(Q[Math.max(0, i - 1)]); let s = quer ? new V(...quer) : new V(-d.z, 0, d.x); s.normalize().multiplyScalar(breit / 2); pos.push(q.x - s.x, q.y - s.y, q.z - s.z, q.x + s.x, q.y + s.y, q.z + s.z); const v = (i / n) * L / (breit * 3); uv.push(1, v, 0, v); if (i < n) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); });
+  Q.forEach((q, i) => { const d = Q[Math.min(n, i + 1)].clone().sub(Q[Math.max(0, i - 1)]); let s = quer ? new V(...quer) : new V(-d.z, 0, d.x); s.normalize().multiplyScalar(breit / 2); pos.push(q.x - s.x, q.y - s.y, q.z - s.z, q.x + s.x, q.y + s.y, q.z + s.z); const v = ((um ? 1 : -1) * (i / n) * L) / (breit * 3); uv.push(...(um ? [0, v, 1, v] : [1, v, 0, v])); if (i < n) I.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(I); g.computeVertexNormals(); tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.9, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 0.16 })); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.zeige = (u) => { g.setDrawRange(0, Math.floor(Math.min(1, Math.max(0, u)) * n) * 6); }; m.kurve = k; return m;
 }
