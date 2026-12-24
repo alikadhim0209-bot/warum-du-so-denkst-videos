@@ -5,6 +5,7 @@
 // In Shots mit { fahrt } die Helfer PT.xyz(k, ...) nehmen: Sie zeichnen perspektivisch richtig aus JEDEM Kamerawinkel, Masse in Metern.
 //   PT.stuhl(k, { welt, blick })                      leerer Stuhl; welt = Mitte der Sitzflaeche am Boden (Punkt, Anker oder Keyframes), blick = wohin man auf ihm schaut (0 = +x, 90 = hinten)
 //   PT.stuhl(k, { welt, blick, kipp: 90, seite })     umgekippt; kipp 0..90 (Keyframes gehen), seite 'hinten' (auf der Lehne, Standard) | 'vorn' | 'links' | 'rechts'
+//                                                     Kippen live: kipp: [[1, 0], [1.4, 90]]; der Stuhl faellt ueber die hinteren Beine nach hinten
 //   PT.sitzen(k, 'petersen', { welt, blick, arms, emo, ... })   Figur + Stuhl in der richtigen Reihenfolge. Sitzhoehe .46 m und baumelnde Kinderbeine stellt es selbst ein.
 //                                                     Alle Angaben von k.actor gelten (ruhig ist an). kante: .1 = sitzt vorne auf der Kante, stuhl: false = ohne Stuhl. Gibt zurueck, was k.actor liefert.
 //   PT.tasse(k, { motiv: 'anker'|'ente', welt: [x, y, z], blick, nass, voll, dampf })   Ursprung = Unterkante. Tischplatte z = .72 (Anker tasse_p, tasse_g), Abtropfgitter: Anker 'gitter'.
@@ -13,7 +14,7 @@
 //   PT.koffer(k, { welt, blick, staub: 1 })           steht geschlossen am Boden (Anker 'koffer', Flur, blick 180); staub 0..1
 //   PT.koffer(k, { welt: 'schrank_oben', blick: -90, offen: 1 })   liegt offen und leer (Epilog); offen 0..1 = Deckelwinkel
 //   PT.birne(k, { welt, hoch, rot, an, kaputt })      Gluehbirne, Ursprung = Mitte; kaputt: 1 = zerbrochen am Boden. In der Hand: hold: { R: { p: 'e4b_birne' } }
-//   PT.schein(k, st)                                  weicher Lichthof um die Lampe draussen vor dem Kuechenfenster (nachts, vor den Figuren aufrufen; die Lampe selbst steckt in der Kulisse)
+//   PT.schein(k, st)                                  weicher Lichthof um die Lampe draussen vor dem Kuechenfenster (nachts, Fahrten fenstern, lampen, gittern; vor den Figuren aufrufen; die Lampe selbst steckt in der Kulisse)
 // Ohne Fahrt (2D) gehen alle auch als k.prop('e4b_stuhl', { at, dreh, ... }) in schraeger Ansicht.
 //
 // BAUSTEIN "Der Fuss schiebt den Stuhl raus" (kehrt in 04, 07, 15, 19, 24 wieder: immer als eigenes ruhiges Bild, kein Effekt):
@@ -53,8 +54,8 @@ function anmelden() {
   P.reg('e4b_stuhl', (c, o) => {
     const S = sicht(o), t = o.teil || 'alles', ki = (o.kipp || 0) * D, se = o.seite || 'hinten', cs = Math.cos(ki), sn = Math.sin(ki);
     const B = .2, T0 = -.2, T1 = .2, b = .023; // halbe Breite, hinten, vorn, halbe Beindicke
-    const m = !ki ? p => p : se === 'hinten' ? ([l, h, v]) => { const x = v - T0 + b; return [l, h * cs + x * sn, T0 - b + x * cs - h * sn]; } : se === 'vorn' ? ([l, h, v]) => { const x = T1 + b - v; return [l, h * cs + x * sn, T1 + b - x * cs + h * sn]; } : (d => ([l, h, v]) => { const x = B + b - d * l; return [d * (B + b - x * cs + h * sn), h * cs + x * sn, v]; })(se === 'rechts' ? 1 : -1);
-    const k = (a, e, f, q) => () => kasten(c, S, a, e, f, { m, ...q }), T_ = [], mitte = (a, e) => S.N(m(a.map((v, i) => (v + e[i]) / 2))), teil = (gr, a, e, f, q) => T_.push({ gr, n: mitte(a, e), z: k(a, e, f, q) });
+    const vs = o.versatz || [0, 0], m0 = !ki ? p => p : se === 'hinten' ? ([l, h, v]) => { const x = v - T0 + b; return [l, h * cs + x * sn, T0 - b + x * cs - h * sn]; } : se === 'vorn' ? ([l, h, v]) => { const x = T1 + b - v; return [l, h * cs + x * sn, T1 + b - x * cs + h * sn]; } : (d => ([l, h, v]) => { const x = B + b - d * l; return [d * (B + b - x * cs + h * sn), h * cs + x * sn, v]; })(se === 'rechts' ? 1 : -1);
+    const m = p => { const q = m0(p); return [q[0] - vs[0], q[1], q[2] - vs[1]]; }, k = (a, e, f, q) => () => kasten(c, S, a, e, f, { m, ...q }), T_ = [], mitte = (a, e) => S.N(m(a.map((v, i) => (v + e[i]) / 2))), teil = (gr, a, e, f, q) => T_.push({ gr, n: mitte(a, e), z: k(a, e, f, q) });
     for (const d of [-1, 1]) {
       teil('lehne', [d * B - b, 0, T0 - b], [d * B + b, .9, T0 + b], HOLZ);
       teil('beine', [d * B - b, 0, T1 - b], [d * B + b, .43, T1 + b], HOLZ);
@@ -163,7 +164,12 @@ const PT = {
   // feste Plaetze (Kueche)
   REIN: [-.54, .6], RAUS: [-.84, .6], PETERSEN: [.64, .6], SITZH: .46, TISCHH: .72,
   init(tools) { T = tools; anmelden(); return PT; },
-  stuhl(k, o) { return setze(k, 'e4b_stuhl', { blick: 0, ...o }, { breit: .3, dick: .2 }); },
+  stuhl(k, o) {
+    const q = { blick: 0, ...o }, ki = q.kipp ? (isKf(q.kipp) ? k.wkf(q.kipp) : q.kipp) : 0; if (!ki) return setze(k, 'e4b_stuhl', q, { breit: .3, dick: .2 });
+    // umgekippt: Schatten und Tiefe wandern mit dem Schwerpunkt, der Stuhl selbst kippt ueber die Kante, auf der er liegt
+    const w = .4 * Math.sin(ki * D), v = { hinten: [0, -w], vorn: [0, w], rechts: [w, 0], links: [-w, 0] }[q.seite || 'hinten'], P = F3.ortWelt(k, q.welt, k.wt), b = (isKf(q.blick) ? k.wkf(q.blick) : q.blick) * D;
+    return setze(k, 'e4b_stuhl', { ...q, kipp: ki, versatz: v, welt: [P[0] + v[1] * Math.cos(b) - v[0] * Math.sin(b), P[1] + v[1] * Math.sin(b) + v[0] * Math.cos(b), P[2]] }, { breit: .3 + w * .4, dick: .24 });
+  },
   tasse(k, o) { return setze(k, 'e4b_tasse', { blick: PT._zurKamera(k, o.welt, o.zur === undefined ? 14 : o.zur), ...o }, { breit: .05, dick: .05, schlag: .3 }); },
   _zurKamera(k, welt, plus) { const P = F3.ortWelt(k, welt, k.wt), K = k.q3.kam; return Math.atan2(K[1] - P[1], K[0] - P[0]) / D + plus; },
   koffer(k, o) { return setze(k, 'e4b_koffer', { blick: 180, ...o }, o.offen ? { breit: .26, dick: .3 } : { breit: .3, dick: .16 }); },
@@ -182,19 +188,19 @@ const PT = {
   _schub(k, o) {
     const t0 = o.t0 === undefined ? .8 : o.t0, d = o.dauer || 1.1, t = k.t, io = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, r = o.seite === 'gast' ? 1 : -1; // r = Richtung, in die geschoben wird
     const u = io((t - t0) / d), ran = io((t - t0 + .55) / .5), weg = o.bleibt ? 0 : io((t - t0 - d - .5) / .7), von = -r * PT.REIN[0], bis = -r * PT.RAUS[0], x = von + (bis - von) * u, kante = x - r * .235; // vordere Stuhlbeinkante
-    const kn = kante - r * (.185 + .26 * (1 - ran) + .3 * weg), hx = -r * .64; return { u, x, r, stuhl: [x, .6], kn: [kn, .105 + .03 * Math.sin(ran * Math.PI) + .03 * Math.sin(weg * Math.PI)], h: [hx, .5], fuss: 0 };
+    const kn = kante - r * (.215 + .24 * (1 - ran) + .3 * weg), hx = -r * .64; return { u, x, r, stuhl: [x, .6], kn: [kn, .105 + .03 * Math.sin(ran * Math.PI) + .03 * Math.sin(weg * Math.PI)], h: [hx, .5], fuss: 0 };
   },
   // Bein von der Huefte zum Knoechel (Meter, Ebene y), als Tafel in der Welt
   _bein(k, o, q, y) {
-    const wer = o.wer || 'petersen', sp = { ...k.E.cast[wer], ...(o.sp || {}) }, B = { ...k.R.BUILDS[sp.build || 'teen'], ...(sp.dims || {}) }, e = (sp.h || B.h) / k.R.unitsTall(B), L = .54, dx = q.kn[0] - q.h[0], dy = q.kn[1] - q.h[1], a = Math.min(Math.hypot(dx, dy), 2 * L * .995), H = Math.sqrt(L * L - a * a / 4), m = [(q.h[0] + q.kn[0]) / 2, (q.h[1] + q.kn[1]) / 2], n = [-dy / a, dx / a], s = n[1] > 0 ? 1 : -1, kn = [m[0] + s * n[0] * H * .8, m[1] + s * n[1] * H * .8];
+    const wer = o.wer || 'petersen', sp = { ...k.E.cast[wer], ...(o.sp || {}) }, B = { ...k.R.BUILDS[sp.build || 'teen'], ...(sp.dims || {}) }, e = (sp.h || B.h) / k.R.unitsTall(B), L = .54, dx = q.kn[0] - q.h[0], dy = q.kn[1] - q.h[1], a = Math.min(Math.hypot(dx, dy), 2 * L * .995), H = Math.sqrt(L * L - a * a / 4), m = [(q.h[0] + q.kn[0]) / 2, (q.h[1] + q.kn[1]) / 2], n = [-dy / a, dx / a], s = n[1] > 0 ? 1 : -1, kn = [m[0] + s * n[0] * H * .62, m[1] + s * n[1] * H * .62];
     const o2 = { welt: [q.kn[0], y], blick: -90 }, S = weltSicht(k, o2), U = p => S.V([p[0] - q.kn[0], p[1], 0]), li = S.V([.1, 0, 0])[0] < 0 ? -1 : 1;
-    k.prop('e4b_bein', { welt: o2.welt, punkte: { h: U(q.h), k: U(kn), f: U(q.kn) }, r: q.r * li, b: B.lw * e * 400, sp, dick: .05, breit: .13, tiefe: o.tiefe || 0, weit: 2.4 });
+    k.prop('e4b_bein', { welt: o2.welt, punkte: { h: U(q.h), k: U(kn), f: U(q.kn) }, r: q.r * li, b: B.lw * 1.1 * e * 400, sp, dick: .05, breit: .13, tiefe: o.tiefe || 0, weit: 2.4 });
   },
   // Figur sitzt und schiebt den Stuhl gegenueber raus. seite: 'petersen' (rechts, schiebt nach links) | 'gast' (links, schiebt nach rechts). y = Ebene des Schuhs
   schiebt(k, o = {}) {
     const { t0, dauer, bleibt, seite = 'petersen', wer = seite === 'gast' ? 'du14' : 'petersen', y = .42, ...r } = o, q = PT._schub(k, o), g = seite === 'gast';
     PT.stuhl(k, { welt: q.stuhl, blick: g ? 180 : 0 });
-    const a = PT.sitzen(k, wer, { welt: g ? 'gast' : PT.PETERSEN, blick: g ? 0 : 180, legs: 'amputeesit', spiegel: g, emo: 'neutral', kopf: 0, ...r }); q.h = [g ? -.7 : .64, .5]; PT._bein(k, { ...o, wer }, q, y); return a;
+    const a = PT.sitzen(k, wer, { welt: g ? 'gast' : PT.PETERSEN, blick: g ? 0 : 180, legs: 'amputeesit', spiegel: g, emo: 'neutral', kopf: 0, ...r }); q.h = [g ? -.7 : .64, .465]; PT._bein(k, { ...o, wer }, q, y); return a;
   },
   petersenSchiebt(k, o = {}) { return PT.schiebt(k, o); },                    // HALBNAH (Fahrten tisch, tischn)
   fussSchiebt(k, o = {}) { return PT.schiebt(k, { y: .4, ...o }); },          // NAH: Boden, Schuh, Stuhlbein (Fahrten fuss, fussn; seite 'gast': fussr, fussrn)

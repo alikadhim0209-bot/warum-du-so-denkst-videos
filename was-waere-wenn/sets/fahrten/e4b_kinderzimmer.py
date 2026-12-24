@@ -2,7 +2,14 @@
 
 
 def L(id, *S, **k):
-    fahrt('e4b_kinderzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 5 if '--final' in sys.argv or os.environ.get('FLICKEN') else 0, **k})
+    """Fahrt mit weitwinkligen Reservebildern dazwischen: sie fuellen Raender und Verdecktes, sonst bleiben unterwegs 10 % Luecken."""
+    S = [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S]
+    voll = '--final' in sys.argv or os.environ.get('FLICKEN')
+    R = []
+    for a, b in zip(S, S[1:]):
+        for u in ((.33, .67) if len(S) == 2 else (.5,)):
+            R.append(dict({q: tuple(v + (w - v) * u for v, w in zip(a[q], b[q])) for q in ('pos', 'ziel')}, linse=min(a['linse'], b['linse']) * .8))
+    fahrt('e4b_kinderzimmer', id, S, **{'flicken': 5 if voll else 0, 'reserve': R, **k})
 
 
 if ANSICHT == 'a':      # Abend: Chips auf der Matratze

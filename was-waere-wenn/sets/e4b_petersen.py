@@ -864,7 +864,7 @@ def licht(art):
     if nacht:
         _world('#26357c', '#2f3f8c', .22)
         leucht(HIMMEL, '#1c2660', 1.0)
-        leucht(LBIRNE, '#fff0c4', 7); leucht(LATERNE, '#ffe39a', 2.2); leucht(STRLA, '#fff1b8', 4); leucht(LTM, '#ffe08a', 1.6); leucht(FLAMPE, '#fff0c4', .12); leucht(GLUT, '#e08a4a', .5); leucht(SKALA, '#ffe2a0', 1.2)
+        leucht(LBIRNE, '#fff0c4', 7); leucht(LATERNE, '#ffcf70', 1.5); leucht(STRLA, '#fff1b8', 4); leucht(LTM, '#ffe08a', 1.6); leucht(FLAMPE, '#fff0c4', .12); leucht(GLUT, '#e08a4a', .5); leucht(SKALA, '#ffe2a0', 1.2)
         point(TX, TY, LZ - .1, 66, '#ffe3bd', .13)
         area(TX, TY, 2.55, 2.4, 40, '#ffe8cc')
         area(.2, -.2, 2.5, 3.0, 26, '#ffe6ca')
@@ -875,7 +875,7 @@ def licht(art):
         bpy.context.scene.view_settings.exposure = .12
         return
     abend = art == 'abend'
-    leucht(HIMMEL, '#f7c88a' if abend else '#86c8f0', .8)
+    leucht(HIMMEL, '#a9bfe2' if abend else '#86c8f0', .8)
     leucht(LBIRNE, '#fff0c4', 1.6 if abend else .7); leucht(LATERNE, '#fff3c8', .45); leucht(STRLA, '#fff1b8', .5); leucht(LTM, '#ffe08a', .9); leucht(FLAMPE, '#fff0c4', .6); leucht(GLUT, '#6b5a5c', .1); leucht(SKALA, '#ffe2a0', .7)
     _sun((58, 0, 26) if abend else (52, 0, 30), 1.9 if abend else 2.1, '#ffd19a' if abend else '#fff0d6', 4)
     _world('#fff0dc' if abend else '#fff7ea', '#ffe9cc' if abend else '#fff4e2', .62 if abend else .74)
