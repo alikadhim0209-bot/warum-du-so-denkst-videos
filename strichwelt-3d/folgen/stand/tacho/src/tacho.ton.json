@@ -979,5 +979,26 @@
 "tempo": 4.6,
 "boden": "nass"
 }
+},
+{
+"t": 37.0,
+"name": "schritte",
+"dauer": 1.3,
+"laut": -9,
+"pan": [
+-0.3,
+-0.4
+],
+"optionen": {
+"n": 7,
+"tempo": 5.4
+}
+},
+{
+"t": 38.62,
+"name": "geldrascheln",
+"dauer": 0.7,
+"laut": -8,
+"pan": -0.3
 }
 ]
