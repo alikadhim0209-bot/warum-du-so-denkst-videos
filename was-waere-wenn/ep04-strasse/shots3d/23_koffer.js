@@ -1,9 +1,10 @@
 // Folge 4, Kapitel "koffer": Krankenhausflur, das dicke Heft, warum der Koffer stehen blieb.
 module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H, HELL = [.98, 1, 1];
-  const M = { zoellnerb: ['adult', 1.64], papab: ['adult', 1.8], kalleb: ['big', 1.95], mamab: ['woman', 1.72], marquardtb: ['woman', 1.66], timob: ['adult', 1.84] };
-  const LEUTE = ['n2', 'timob', 'n1', 'kalleb', 'mamab', 'papab', 'zoellnerb', 'marquardtb', 'n3', 'n4', 'n5', 'n6', 'n7'];
-  const REIHE = (k, von, o = {}) => LEUTE.forEach((n, i) => { const x = von + i * .62, m = M[n] || ['adult', 1.72]; A(k, n, [x, 1.0], -90, { legs: 'sit', seat: H.sitz(m[1], m[0]), arms: 'lap', emo: 'tired', ...(typeof o === 'function' ? o(n, i, x) : o) }); });
+  const M = { zoellnerb: ['adult', 1.64], papab: ['adult', 1.8], kalleb: ['big', 1.95], mamab: ['woman', 1.72], marquardtb: ['woman', 1.66], timob: ['adult', 1.84], n8: ['woman', 1.62] };
+  const LEUTE = ['n2', 'timob', 'n1', 'kalleb', 'mamab', 'papab', 'zoellnerb', 'marquardtb', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'];
+  const N8 = { hair: 'bun', hairC: '#c9572f', stache: undefined, lash: 1, build: 'woman', h: 1.62, skin: '#8a5636', top: '#e2c04a', collar: '#f3dc8a', pants: '#8a5636', nose: 'rund', seed: 38 }; // 14. Nachbarin, gezeichnet auf n5
+  const REIHE = (k, von, o = {}) => LEUTE.forEach((n, i) => { const x = von + i * .62, m = M[n] || ['adult', 1.72]; A(k, n === 'n8' ? 'n5' : n, [x, 1.0], -90, { ...(n === 'n8' ? { sp: N8 } : {}), legs: 'sit', seat: H.sitz(m[1], m[0]), arms: 'lap', emo: 'tired', ...(typeof o === 'function' ? o(n, i, x) : o) }); });
   const DU = (k, o = {}) => A(k, 'du14s', [.1, -.25], 95, { emo: 'confused', noblink: true, ...o });
   const P = (k, o = {}) => { A(k, 'petersenk', [-1.45, 1.95, .56], -72, { legs: 'sitfloor', emo: 'neutral', arms: 'lap', look: [.4, 0], ...o }); k.prop('gipsbein', { welt: [-1.35, 1.15, .6], s: 1, schatten: 0, name: 'Kalle' }); };
   const ST = (k, o = {}) => { k.prop('stuhl', { welt: [.12, 1.28], f: '#e9dcc0' }); A(k, 'du14s', [.1, 1.2], 165, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: 'neutral', ...o }); };
