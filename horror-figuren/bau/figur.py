@@ -437,7 +437,8 @@ class Figur:
         # Licht laeuft weich ueber die ganze Zahnreihe (runder Bogen statt einzelner Zahnkanten), sonst entstehen dunkle Streifen zwischen den Zaehnen
         bo = np.stack([P[:, 0]/.30, 0*P[:, 0], np.clip((P[:, 2] - P[:, 2].max())/k[2] + .30, .05, 1)/.30], 1); bo /= np.linalg.norm(bo, axis=1, keepdims=True); N = np.where((art > 0)[:, None], .12*N + .88*bo, N); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
         stark = {'kiefer': 1., 'offen': .6, 'schrei': 1.35}; J = dreh(P)*unten[:, None]
-        tief = np.where(unten, P[unten, 2].max() if unten.any() else 0, P[~unten, 2].max()) - P[:, 2]; tief = tief/k[2]; sch = np.where(unten, np.clip((tief - .06)/.055, 0, 1)*.97, np.clip((tief - .05)/.15, 0, 1)*.94)   # Backenzaehne liegen im Dunkeln
+        weich_ = lambda x: np.clip(x, 0, 1)**2*(3 - 2*np.clip(x, 0, 1))
+        tief = np.where(unten, P[unten, 2].max() if unten.any() else 0, P[~unten, 2].max()) - P[:, 2]; tief = tief/k[2]; sch = np.where(unten, weich_((tief - .07)/.12)*.97, weich_((tief - .07)/.15)*.95)   # Backenzaehne liegen im Dunkeln
         for nr, col in ((1, zahn), (0, fleisch)):
             q = T[(art[T[:, 0]] > 0) == (nr == 1)]
             if not len(q): continue
