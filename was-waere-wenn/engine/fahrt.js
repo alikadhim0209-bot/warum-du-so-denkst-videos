@@ -81,13 +81,13 @@ function tiefe(F, clip, i, m) { // -> { z: Float32 (m), s: Uint8 (Sonne 0..3) }
   return { z, s };
 }
 const vorschau = new Map();
-async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { const F = laden(s.opt.fahrt); if (!vorschau.has(F.name)) vorschau.set(F.name, await loadImage(path.join(F.dir, 'k0.png'))); } }
+async function grobLaden(E, shots) { for (const s of shots) if (s.opt.fahrt) { const F = laden(s.opt.fahrt); if (!vorschau.has(F.name)) vorschau.set(F.name, await Promise.all(F.stuetzen.map((q, i) => q.nur_bild ? null : loadImage(path.join(F.dir, 'k' + i + '.png'))))); } }
 
 // Alles, was ein Filmbild braucht: { kam, bild: canvas, frost: canvas, z, s, zb }
 let letzte = [];
 function rahmen(s, T, C) {
   const P = plan(s, C), i = bildNr(P, T), key = s.id + '|' + P.clip + '|' + i; let q = letzte.find(q => q.key === key); if (q) return q;
-  if (vorschau.has(P.F.name)) { const im = vorschau.get(P.F.name), c = createCanvas(W, H), k = W * P.F.mass; c.getContext('2d').drawImage(im, (im.width - k) / 2, (im.height - k * 9 / 16) / 2, k, k * 9 / 16, 0, 0, W, H); q = { key, kam: kamAus(P.F.stuetzen[0]), bild: c, F: P.F }; }
+  if (vorschau.has(P.F.name)) { let n0 = 0; P.F.stuetzen.forEach((q, j) => { if (!q.nur_bild && Math.abs(q.u - P.u[i]) < Math.abs(P.F.stuetzen[n0].u - P.u[i])) n0 = j; }); const im = vorschau.get(P.F.name)[n0], c = createCanvas(W, H), k = W * P.F.mass; c.getContext('2d').drawImage(im, (im.width - k) / 2, (im.height - k * 9 / 16) / 2, k, k * 9 / 16, 0, 0, W, H); q = { key, kam: kamAus(P.F.stuetzen[n0]), bild: c, F: P.F }; }
   else {
     let clip = P.clip, nr = i, n = P.u.length; if (!da(P.F, clip)) { clip = einzel(P, i); nr = 0; n = 1; if (!da(P.F, clip)) backen([{ fahrt: P.F.name, clip, u: [P.u[i]], schaerfe: P.schaerfe }]); }
     const m = meta(P.F, clip), c = createCanvas(W, H), roh = rohbild(P.F, clip, nr, n); c.getContext('2d').putImageData(new ImageData(roh, W, H), 0, 0);
@@ -137,7 +137,7 @@ function schritte(k, o, p, je) {
   return t => { const q = ortWelt(k, o.welt, t); return [(-c[1] * q[0] + c[0] * q[1]) * je, (c[0] * q[0] + c[1] * q[1]) * je / 2.2, 1]; };
 }
 // Boden je Kulisse: Farbe und Staerke der Figurenschatten; gras = Halme bis zu dieser Hoehe (m) verdecken die Sohlen
-const BODEN = { markt: { rgb: [40, 22, 58], schlag: .54, kontakt: .74 }, sportplatz: { rgb: [6, 32, 34], schlag: .58, kontakt: .8, gras: .09 }, wohnzimmer: { rgb: [46, 16, 40], schlag: .46, kontakt: .7 }, garten: { rgb: [6, 30, 34], schlag: .62, kontakt: .8, gras: .22 }, opazimmer: { rgb: [34, 12, 34], schlag: .56, kontakt: .74 }, kindergarten: { rgb: [46, 14, 44], schlag: .54, kontakt: .74 }, zoo: { rgb: [44, 26, 58], schlag: .5, kontakt: .7 }, strasse: { rgb: [30, 26, 66], schlag: .56, kontakt: .74 }, kueche: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, kinderzimmer: { rgb: [44, 16, 44], schlag: .5, kontakt: .72 }, flur: { rgb: [48, 18, 38], schlag: .5, kontakt: .72 }, hauswinter: { rgb: [58, 74, 130], schlag: .46, kontakt: .6 }, baeckerei: { rgb: [58, 24, 34], schlag: .5, kontakt: .72 }, klasse: { rgb: [50, 24, 40], schlag: .5, kontakt: .72 }, schuhladen: { rgb: [48, 20, 44], schlag: .5, kontakt: .72 }, friseur: { rgb: [40, 24, 54], schlag: .5, kontakt: .7 } }, boden0 = { rgb: [34, 14, 52], schlag: .5, kontakt: .68 };
+const BODEN = { markt: { rgb: [40, 22, 58], schlag: .54, kontakt: .74 }, obernicken: { rgb: [40, 22, 58], schlag: .54, kontakt: .74 }, ortsschild: { rgb: [6, 30, 34], schlag: .62, kontakt: .8, gras: .1 }, sportplatz: { rgb: [6, 32, 34], schlag: .58, kontakt: .8, gras: .09 }, wohnzimmer: { rgb: [46, 16, 40], schlag: .46, kontakt: .7 }, garten: { rgb: [6, 30, 34], schlag: .62, kontakt: .8, gras: .22 }, opazimmer: { rgb: [34, 12, 34], schlag: .56, kontakt: .74 }, kindergarten: { rgb: [46, 14, 44], schlag: .54, kontakt: .74 }, zoo: { rgb: [44, 26, 58], schlag: .5, kontakt: .7 }, strasse: { rgb: [30, 26, 66], schlag: .56, kontakt: .74 }, kueche: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, kinderzimmer: { rgb: [44, 16, 44], schlag: .5, kontakt: .72 }, flur: { rgb: [48, 18, 38], schlag: .5, kontakt: .72 }, hauswinter: { rgb: [58, 74, 130], schlag: .46, kontakt: .6 }, baeckerei: { rgb: [58, 24, 34], schlag: .5, kontakt: .72 }, klasse: { rgb: [50, 24, 40], schlag: .5, kontakt: .72 }, schuhladen: { rgb: [48, 20, 44], schlag: .5, kontakt: .72 }, friseur: { rgb: [40, 24, 54], schlag: .5, kontakt: .7 } }, boden0 = { rgb: [34, 14, 52], schlag: .5, kontakt: .68 };
 const bodenVon = k => BODEN[k.q3.F.set] || boden0;
 // Umrisse: ab 4,5 Bildpunkten waechst der Strich kaum noch mit der Figur (nahe Koepfe behalten eine feine Linie). f = eigener Faktor
 function strich(s, f = 1) { const px = 9 * s; return f * (px <= 4.5 ? px : 4.5 + (px - 4.5) * .2) / px; }
