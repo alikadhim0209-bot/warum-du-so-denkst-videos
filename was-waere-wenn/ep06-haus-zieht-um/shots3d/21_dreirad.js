@@ -22,7 +22,7 @@ module.exports = (S, T) => {
   Z([1, 'Dann'], 'linde_l_halb', k => {
     decke(k); A(k, 'mattir', PM, -62, { look: [.45, -.45], emo: 'deadpan' }); A(k, 'du13o', PD, -52, { look: [.5, 0], emo: 'deadpan', noblink: true });
     A(k, 'ole3', PO, 138, { ...H.PIZZA, arms: H.PIZZA.arms, look: [-.4, .3] });
-  }, { cam: [[0, 960, 600, 1.06], [1.3, 960, 604, 1.12, 'lin']], weg: .5 });
+  }, { cam: [[0, 960, 600, 1.06], [1.3, 960, 604, 1.12, 'lin']], weg: 1 });
   Z(2, 'linde_l_ole', k => { // freut sich ehrlich
     rad(k); ole(k, { noblink: true, emo: [[0, 'neutral'], [.35, 'smile']], look: [-.3, .15], kopf: -10 });
   }, { cam: [960, 492, 1.1] });
@@ -31,12 +31,12 @@ module.exports = (S, T) => {
     A(k, 'ole3', PO, 138, { ...H.PIZZA, arms: H.PIZZA.arms, look: [-.4, .7], lean: [[0, 0], [.5, 0], [1.1, -9]] });
     A(k, 'mattir', PM, -72, { look: [.35, -.3], emo: 'deadpan', noblink: true, arms: KA, hold: { R: MAPPE } });
     k.sfx('paper', .1, .3);
-  }, { cam: [[0, 960, 630, 1.12], [1.8, 960, 640, 1.2, 'lin']], weg: .5 });
+  }, { cam: [[0, 960, 630, 1.12], [1.8, 960, 640, 1.2, 'lin']], weg: 1 });
   Z([3, 'neun'], 'linde_l_halb', k => { // die Karte gross: Daumen auf zu Hause, Zeigefinger auf der Tasse
     const auf = k.kf([[0, .35], [.12, .35], [.6, 1, 'io']]), z = k.kf([[0, 1], [1.4, 1.05, 'lin']]);
     H.gross(k, 'e6_karte', { nadeln: 0, orte: 3, s: 3.75 * z, x: 960, y: 640, grund: '#2a2f55' });
     H.gross(k, 'e6d_spanne', { auf, s: z, x: 960, y: 640 + 15 * z, pop: 0 });
-  }, { weg: .5 });
+  }, { weg: 1 });
   Z(4, 'linde_l_ole', k => { // rechnet mit geschlossenen Augen, die Finger zaehlen in der Luft
     rad(k); const e = k.w('fünf');
     ole(k, { emo: [[0, 'think'], [e, 'calm'], [k.le(4) - k.l(4), 'neutral']], look: [0, -.2], kopf: -6, arms: { ...H.PIZZA.arms, R: [[.02, .02, 'point', .06, 'front', undefined, .55]][0] } });
@@ -44,8 +44,8 @@ module.exports = (S, T) => {
   Z(5, 'linde_l_halb', k => {
     decke(k); A(k, 'du13o', PD, -52, { look: [.3, .4], emo: 'neutral', noblink: true }); A(k, 'ole3', PO, 138, { ...H.PIZZA, arms: H.PIZZA.arms, look: [-.4, .5] });
     A(k, 'mattir', PM, -62, { look: [.5, -.55], emo: 'deadpan', arms: 'down', noblink: true });
-  }, { cam: [[0, 960, 630, 1.13], [1.9, 960, 636, 1.2, 'lin']], weg: .5 });
-  Z(6, 'linde_l_ole', k => { rad(k); ole(k, { emo: 'deadpan', look: [-.25, .2], kopf: -10, noblink: true }); k.sfx('tick', k.w('Neunund'), .3); }, { cam: [[0, 960, 492, 1.08], [1.7, 960, 480, 1.14, 'lin']], weg: .5 });
+  }, { cam: [[0, 960, 630, 1.13], [1.9, 960, 636, 1.2, 'lin']], weg: 1 });
+  Z(6, 'linde_l_ole', k => { rad(k); ole(k, { emo: 'deadpan', look: [-.25, .2], kopf: -10, noblink: true }); k.sfx('tick', k.w('Neunund'), .3); }, { cam: [[0, 960, 492, 1.08], [1.7, 960, 480, 1.14, 'lin']], weg: 1 });
 
   // ---------- Landstrasse ----------
   const fahrt = (k, x0, x1, o = {}) => k.prop('e6_dreirad', { welt: [[0, x0, 1.9], [k.d, x1, 1.9, 'lin']], fahrer: 'ole3', lampen: 1, v: Math.abs(x1 - x0) / k.d, ...o });
