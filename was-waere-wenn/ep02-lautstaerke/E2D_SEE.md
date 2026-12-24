@@ -16,3 +16,18 @@
 Sitzplaetze als Anker: `s_du`, `s_gegenueber`, `s_kanne`, `s_schild`, `s_loch`, `s_fuss`, `s_kopf`.
 Eigene Fahrten: `sets/fahrten/e2d_see.py` laedt zusaetzlich `sets/fahrten/e2d_see_<teil>.py` (B: `_b`, E: `_e`). Dort nur eigene Datei anlegen, Fahrt-Namen mit Teil-Buchstaben beginnen (`b1`, `e1`).
 `python3 sets/e2d_see.py --fahrt b1 --view leer [--final]`, im Shot: `S(1, 'e2d_see_leer', { fahrt: 'e2d_see_b1' }, ...)`.
+
+Weitere Ansichten: `ruhe` = See ohne Angler-Kram (Kap. 10), `m0r` = Schwan heil in der Mitte ohne Angler-Kram, mit 50 Loechern im Hals (Epilog).
+## Helfer `ep02-lautstaerke/e2d_see.js`
+```js
+const See = require('../e2d_see')({ P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, tube, col, shade, INK });
+See.angler(k, i => ({ emo, arms, ... }));            // alle 64, i = Nummer von links nach rechts; null = weglassen; { nah, von, bis }
+See.sitzt(k, 'du14', 'm2', 'du', { arms, emo });     // Platz 'du' (Heck) oder 'gegenueber'; danach See.saum(k, 'm3', 'du') = Wasserrand am Koerper
+See.schild(k, 'm0', 0);                              // Schild am Hals, 0 = Seite zu DU leer, 180 = DEFEKT zu DU
+See.schwan(k, { welt: [x, y], kurs: -90, zustand: 'heil' | 'tief', du: {...}, figur: 'du14', gast: ['irmi', {...}] }); // fahrender Schwan (in leer/ruhe)
+See.spur(k, x, y, kurs); See.wellen(k, x, y, { t0, r0, r1, n }); See.kreis(k, x, y, r, alpha);
+k.actor('irmi', { welt: See.O.irmi, legs: 'sit', seat: See.sitzE(k, 'irmi', .43), blick: 90, ruhig: true });
+See.im('m3', 'kanne') // Weltpunkt im Schwan; k.prop('e2d_kanne' | 'e2d_reiher', { welt })
+```
+In Fahrten: `IMS(u, l, h)` = Punkt im Schwan der Ansicht (u vorn, l links, h ueber Wasserlinie), `UMS` = dasselbe ohne Neigung.
+Bilder des fahrenden Schwans liegen fertig in `e2d_schwan/`.

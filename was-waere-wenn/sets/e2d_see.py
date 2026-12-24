@@ -10,6 +10,8 @@ Ansichten (--view):  leer     kein Schwan auf dem Wasser, Platz am Verleih frei
                      m1       Mitte, schraeg abgetrieben, Loch im Boden, Fuesse nass
                      m2       Mitte, schraeg, Wasser am Knie, hinten eingetaucht
                      m3       Mitte, wieder zu Irmi gedreht, Wasser am Bauch
+                     ruhe     wie leer, aber ohne Angler-Kram (Kap. 10)
+                     m0r      wie m0 ohne Angler-Kram, neues Pedal, 50 Loecher im Hals (Epilog)
                      m4       12 m vor dem Steg, im Schlamm, Wasser am Kinn
 Alle Orte stehen in ep02-lautstaerke/e2d_see.json (python3 sets/e2d_see.py --orte), fuer die Shots: ep02-lautstaerke/e2d_see.js
 Schwan allein, freigestellt:  python3 sets/e2d_see.py --schwanbilder
@@ -80,6 +82,7 @@ ANGLER.sort(key=lambda a: a['x'])
 SCHWAN = {  # x, y, z (Schwimmhoehe ueber WZ), kurs (Grad, Schnabelrichtung), nick (Grad, + = hinten tiefer), roll, kaputt
     'verleih': (6.0, 141.0, 0, -90, 0, 0, 0),
     'm0': (*MITTE, 0, -92.1, 0, 0, 0),
+    'm0r': (*MITTE, 0, -92.1, 0, 0, 0),
     'm1': (*MITTE, -.11, -57, 2, 0, 1),
     'm2': (*MITTE, -.34, -57, 9, 2, 1),
     'm3': (*MITTE, -.62, -92.1, 9, 0, 1),
@@ -148,7 +151,7 @@ def _smooth_(me):
 
 
 # ---------- Schwan ----------
-def schwan(nr, alt=False, kaputt=0):
+def schwan(nr, alt=False, kaputt=0, loecher=0):
     """Tretboot-Schwan, Schnabel nach +x, z = 0 Wasserlinie. Sitze gegenueber, Bordrand .60 hoch, Boden .06."""
     weiss = mat('#f4ecd8' if alt else '#fbfaf6', .42, noise=.13 if alt else .03, noise_scale=2.4, color2='#d9c9a2' if alt else None)
     innen = mat('#e6d3ab' if alt else '#dfeaf0', .7, noise=.1)
@@ -242,6 +245,13 @@ def schwan(nr, alt=False, kaputt=0):
             ball(1.62, s * .157, 2.335, .038, weiss, scale=(1.05, .5, .7), sub=3)
     if alt:
         tube([(1.645 + math.cos(i / 20 * 6.283) * .165, math.sin(i / 20 * 6.283) * .155, 1.42 + .07 * math.cos(i / 20 * 6.283)) for i in range(20)], .018, '#c98d4a', True)
+    if loecher:                                                                      # Hakenloecher
+        g = random.Random(5)
+        for _ in range(50):
+            i = g.randrange(2, len(Q) - 4)
+            r, b = .235 - .115 * min(1, i / 20) ** .8, g.uniform(0, 6.28)
+            a = math.atan2(Q[i + 1][1] - Q[i - 1][1], Q[i + 1][0] - Q[i - 1][0])
+            ball(Q[i][0] + math.sin(a) * math.cos(b) * r, math.sin(b) * r, Q[i][1] - math.cos(a) * math.cos(b) * r, .013, '#4a4038', sub=1)
     # Baenke (gegenueber)
     rot = mat('#c9503c' if alt else '#3f8fd0', .75, noise=.12)
     for u, q in ((-.80, -1), (.80, 1)):
@@ -445,7 +455,7 @@ for i in range(70):
     x, y, q = cx + _f.gauss(0, r * .5), cy + _f.gauss(0, r * .45), _f.uniform(.16, .32)
     if ufer(x, y) > -1.4 or abs(x) < 2.4:
         continue
-    cyl(x, y, WZ + .004, q, .016, mat('#5fae4a', .6, noise=.2), seg=20)
+    cyl(x, y, WZ + .012 + .004 * (i % 5), q, .02, mat('#5fae4a', .6, noise=.2), seg=20)
     if i % 3 == 0:
         for k in range(6):
             a = k / 6 * 6.283
@@ -549,6 +559,7 @@ def rute(c):
     ball(0, 3.55, -.47, .05, '#e8453c', sub=2)
 
 
+KRAM0 = set(bpy.data.objects)
 HO = [bauen(hocker, c) for c in ('#3f7f5a', '#3f6fb0', '#c9503c', '#d9a23a')]
 EI = [bauen(eimer, c) for c in ('#e8e2d0', '#4f9fd0', '#e0703c', '#6fb04a')]
 RU = [bauen(rute, c) for c in ('#7a4a2b', '#2f4f7a', '#a8442f')]
@@ -583,8 +594,10 @@ def klappstuhl(c, x, y, z, rot):
     weg(L)
 
 
+KRAM = [o for o in bpy.data.objects if o not in KRAM0]
 o_ = ORTE
 klappstuhl('#d9527a', *IRMI, 0)                                              # Irmi, Blick ueber den See
+KRAM1 = set(bpy.data.objects)
 klappstuhl('#4f8fd0', *o_['mama'], 24)
 # Quasts Tisch mit Liste, Stempel, Stoppuhr
 x, y, z = o_['quasttisch']
@@ -615,6 +628,7 @@ for i in range(5):
 box(x + .26, y - .02, z + .42, .36, .05, .34, mat('#fff6e0', .8), .01, -6)
 text('DECKE 2 €', x + .26, y - .055, z + .66, .082, '#c9503c', rot=(90, 0, -6), extrude=.004)
 text('je Stunde', x + .26, y - .055, z + .55, .07, '#2f2c55', rot=(90, 0, -6), extrude=.004)
+KRAM += [o for o in bpy.data.objects if o not in KRAM1]
 for o in bauen(bench, *o_['bank'][:2], 180):
     o.location.z += o_['bank'][2]
 cyl(-8.2, -5.3, gz(-8.2, -5.3), .2, .7, mat('#2f7f78', .6), r2=.23, bevel=.02)
@@ -688,19 +702,22 @@ for a, r, z, s in ((60, 260, 95, 13), (95, 290, 120, 11), (125, 265, 85, 12), (1
     for o in L:
         o.matrix_basis = Matrix.Translation((CX + r * math.cos(D_(a)), CY + r * math.sin(D_(a)), z)) @ Matrix.Rotation(D_(a + 90), 4, 'Z') @ o.matrix_basis
 light_day(sun=(50, 0, 152), power=3.3, sky='#5fb4ee', sky2='#d6efff', ambient=.95, warm='#fff0d0')
+KRAM = [o.name for o in KRAM if not any(o in L for L in HO + EI + RU + [KISTE])]
 for L in BAUM + BUSCH + SCHILF + BL + HO + EI + RU + [KISTE]:
     weg(L)
 
 # ---------- Ansichten ----------
-STAND = {'leer': ((1.2, -6.5, 2.0), (.2, 20, .6), 28), 'verleih': ((2.5, 134.5, 1.5), (8, 143, .6), 28)}
-for v in ('leer', 'verleih', 'm0', 'm1', 'm2', 'm3', 'm4'):
+STAND = {'leer': ((1.2, -6.5, 2.0), (.2, 20, .6), 28), 'ruhe': ((-9, -7.5, 2.2), (0, 12, .4), 28), 'verleih': ((2.5, 134.5, 1.5), (8, 143, .6), 28)}
+for v in ('leer', 'ruhe', 'verleih', 'm0', 'm0r', 'm1', 'm2', 'm3', 'm4'):
     if '--view' in sys.argv and sys.argv[sys.argv.index('--view') + 1] != v:
         continue
+    for o in KRAM:
+        bpy.data.objects[o].hide_render = v in ('ruhe', 'm0r')
     L = []
     A = {k: p for k, p in ORTE.items() if isinstance(p, list)}
-    if v != 'leer':
+    if v not in ('leer', 'ruhe'):
         x, y, z, kurs, nick, roll, kap = SCHWAN[v]
-        L = stellen(bauen(schwan, 7, True, kap), x, y, z, kurs, nick, roll)
+        L = stellen(bauen(schwan, 7, True, kap, v == 'm0r'), x, y, z, kurs, nick, roll)
         T = Matrix.Translation((x, y, WZ + z)) @ Matrix.Rotation(D_(kurs), 4, 'Z') @ Matrix.Rotation(D_(-nick), 4, 'Y') @ Matrix.Rotation(D_(roll), 4, 'X')
         A.update({'s_' + k: tuple(T @ Vector(p)) for k, p in IM_SCHWAN.items()})
     if v in STAND:

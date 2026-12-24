@@ -1,5 +1,18 @@
 """Kamerafahrten e2d_see. Je Teil eine eigene Datei: e2d_see_b.py, e2d_see_d.py, e2d_see_e.py (nur die eigene anfassen)."""
 import glob as _g
+from mathutils import Matrix as _M
+
+
+def IMS(u, l, h):
+    """Punkt im Schwan 7 der laufenden Ansicht: u nach vorn (Schnabel), l nach links, h ueber der Wasserlinie -> Welt."""
+    x, y, z, kurs, nick, roll, _k = SCHWAN[ANSICHT]
+    return tuple(_M.Translation((x, y, WZ + z)) @ _M.Rotation(math.radians(kurs), 4, 'Z') @ _M.Rotation(math.radians(-nick), 4, 'Y') @ _M.Rotation(math.radians(roll), 4, 'X') @ Vector((u, l, h)))
+
+
+def UMS(u, l, h):
+    """Wie IMS, aber ohne Neigung (fuer Kameras, die waagerecht bleiben sollen); h ueber dem Wasserspiegel."""
+    x, y, z, kurs, *_k = SCHWAN[ANSICHT]
+    return tuple(_M.Translation((x, y, WZ)) @ _M.Rotation(math.radians(kurs), 4, 'Z') @ Vector((u, l, h)))
 
 
 def L(id, *P, **k):
