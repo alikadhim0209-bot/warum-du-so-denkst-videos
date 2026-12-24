@@ -9,7 +9,7 @@ module.exports = (S, T) => {
   Z(3, 's.snw1', k => { A(k, D, [-.3, .2], -80, { emo: 'worried', noblink: true }); }, { weg: [.2, .5, 'lin'], off: -.6 });
   Z(4, 's.snm2', k => { A(k, D, [-.1, .5], -80, { emo: 'shocked', noblink: true, arms: 'overhead' }); }, { weg: .5 });
   Z(5, 's.snh8', k => { k.sfx('snore', .2, .9); k.sfx('snore', 1.9, .7); }, { weg: [0, .8, 'lin'] });
-  Z([5, 'Diese'], 's.snr4', k => { A(k, D, [2.7, .5], 0, { emo: 'annoyed', arms: 'hips' }); }, { weg: [.2, .6, 'lin'] });
+  Z([5, 'Diese'], 's.snr4', k => { A(k, D, [2.7, .5], 0, { emo: 'worried', noblink: true, arms: 'hips' }); }, { weg: [.2, .6, 'lin'] });
   Z([5, 'Und'], 's.snw1', k => { k.prop('tonneblau', { welt: [3.0, 3.6], s: .9, rot: 84 }); }, { weg: .9 });
   Z(6, 's.snn9', k => { A(k, D, [-.12, .3], -72, { emo: [[0, 'worried'], [1.2, 'determined']], noblink: true, look: [[0, 0, .4], [1.1, -.8, 0]] }); }, { weg: [.4, .7, 'lin'] });
   Z(7, 'p.nv7', k => { k.prop('gloeckchen', { welt: [.36, -.2, 1.42], s: 1.3, schwung: 4 * Math.sin(k.t * 3), schatten: .4 }); }, { weg: .5 });
