@@ -4,6 +4,8 @@ import { klemm, weich, misch, stoss, gang, requisite, note, canvasTex, V, Figur,
 import { schwung } from './fahrten.js';
 import { scheine } from './aussen_basis.js';
 import { parkende } from './aussen_verkehr.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 
 // Dales Wagen vor der Buehnentuer: schraeg auf den Gehweg geworfen, Nase zur Wand. Gemeinsam fuer alle Szenen ab 'one rainy night'
 export const WP = [4.0, 0.14, 7.25], WR = -0.35;
@@ -41,4 +43,6 @@ export function falschparker(o, L) {
   const g = parkende(o.W, L); o.scene.add(g); const V0 = { limo: [1.38, 0.35, 0.92], gelaende: [1.41, 0.39, 0.975], kombi: [1.41, 0.35, 0.92], pritsche: [1.62, 0.42, 1.0], laster: [3.05, 0.5, 1.2] };
   return { g, raeder: L.map((q) => { const [vx, vy, vz] = V0[q.art || 'limo'], s = q.seite ?? -1, c = Math.cos(q.r || 0), n = Math.sin(q.r || 0), z = s * (vz + 0.06); return [q.x + vx * c + z * n, (q.y || 0) + vy, q.z - vx * n + z * c, (q.r || 0) + (s < 0 ? Math.PI : 0)]; }) };
 }
+// Weite Welt und Leute ringsum; sperre = Handlungsort
+export const welt = (o, ort, sperre, q = {}) => { fernwelt(o, { ort, ...(q.fern || {}) }); return leben(o, { ort, autos: 0, sperre, ...q }); };
 export { schwung };
