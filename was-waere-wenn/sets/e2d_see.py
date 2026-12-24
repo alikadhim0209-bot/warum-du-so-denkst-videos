@@ -202,8 +202,25 @@ def schwan(nr, alt=False, kaputt=0, loecher=0):
     for i in range(-3, 4):
         box(i * .32, 0, .055, .02, 1.36, .008, '#a8916a' if alt else '#a3b6c0', 0)
     # Verdeck vorn (Brust) und hinten (Buerzel)
-    ball(1.28, 0, .52, .42, weiss, scale=(.95, 1.35, .72), sub=4)
-    ball(-1.36, 0, .56, .36, weiss, scale=(.9, 1.5, .62), sub=4)
+    # als Deck, das dem Bordrand folgt: hinter den Rueckenlehnen (|u| > 1.10) und nirgends durch den Rumpf
+    for q, u0 in ((1, 1.10), (-1, 1.10)):
+        V, F, nu, nv = [], [], 14, 16
+        for i in range(nu + 1):
+            u = q * (u0 + (HL - .05 - u0) * math.sin(i / nu * math.pi / 2))
+            t = u / HL
+            for j in range(nv + 1):
+                v = -1 + 2 * j / nv
+                V.append((u, v * max(.004, hw(t) - .04), rand(t) - .035 + .10 * (1 - v * v) * (1 - (i / nu) ** 2)))
+        for i in range(nu):
+            for j in range(nv):
+                a = i * (nv + 1) + j
+                F.append((a, a + 1, a + nv + 2, a + nv + 1))
+        b = len(V)                                                                   # senkrechte Kante zum Innenraum
+        for j in range(nv + 1):
+            V.append((V[j][0], V[j][1] * .85, .05))
+        for j in range(nv):
+            F.append((j, j + 1, b + j + 1, b + j))
+        netz(V, F, [weiss], None, True)
     for i, (dy, h) in enumerate(((-.24, .30), (.24, .30), (-.1, .42), (.1, .42), (0, .52))):
         o = ball(-1.62 - .05 * i, dy, .74 + h * .4, .2, weiss, scale=(1.35, .42, .62), sub=3)
         o.rotation_euler = (0, D_(38 + i * 3), D_(dy * 60))
@@ -224,14 +241,15 @@ def schwan(nr, alt=False, kaputt=0, loecher=0):
             Q.append(tuple(.5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t * t + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t ** 3) for c in (0, 1)))
     Q.append(P[-1])
     V, F, g = [], [], 20                                                             # Hals als glatter Schlauch
-    for i, (x, z) in enumerate(Q):
-        p, q = Q[max(0, i - 1)], Q[min(len(Q) - 1, i + 1)]
+    QQ = [(1.40, .30), (1.385, .46)] + Q                                              # unteres Ende steckt im Deck
+    for i, (x, z) in enumerate(QQ):
+        p, q = QQ[max(0, i - 1)], QQ[min(len(QQ) - 1, i + 1)]
         a = math.atan2(q[1] - p[1], q[0] - p[0])
-        r = .235 - .115 * min(1, i / 20) ** .8
+        r = .235 - .115 * min(1, max(0, i - 2) / 20) ** .8
         for j in range(g):
             b = j / g * 6.2832
             V.append((x + math.sin(a) * math.cos(b) * r, math.sin(b) * r, z - math.cos(a) * math.cos(b) * r))
-    for i in range(len(Q) - 1):
+    for i in range(len(QQ) - 1):
         for j in range(g):
             F.append((i * g + j, i * g + (j + 1) % g, (i + 1) * g + (j + 1) % g, (i + 1) * g + j))
     netz(V, F, [weiss], None, True)
