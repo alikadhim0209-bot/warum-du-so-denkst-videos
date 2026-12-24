@@ -37,7 +37,7 @@ def mutter():      # zu Hause: senfgelber Strickpulli, graue Hose, Hausschuhe
     f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_flats', ['#8a3b46']).kleid('toigo_fisherman_sweater', ['#d49a2e'], lift=.12, falten=.05); return kragenring(f, '#b9811f', .30, 0, .46, .62)
 @fe
 def mutterm():     # auf der Flucht: roter Wollmantel ueber dem Pulli, Umhaengetasche, feste Schuhe
-    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_ankle_boots_female', ['#3a2a26']); rolli(f, '#d49a2e', .22); mantel(f, '#b5323a', .19, 4.0, .18); knoepfe(f, '#3a1418', 4, .22, True); return handtasche(f, '#3d5a4c', '#263a31')
+    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_ankle_boots_female', ['#3a2a26']); rolli(f, '#d49a2e', .07); mantel(f, '#b5323a', .19, 4.0, .18); knoepfe(f, '#3a1418', 4, .22, True); return handtasche(f, '#3d5a4c', '#263a31')
 @fe
 def taeter():      # gross, hager, sauber gescheitelt, wachsblass, freundliches Laecheln, langer schwarzer Mantel, grauer Rollkragen
     f = Figur(dict(name='Der Mann von gegenüber', makro=dict(gender=1, age=.66, muscle=.45, weight=.24, height=.60), form={**GROSS, 'head/head-rectangular': .7, 'head/head-fat-decr': .8, 'head/head-scale-vert-incr': .4, 'nose/nose-scale-vert-incr': .5, 'nose/nose-hump-incr': .4, 'nose/nose-scale-horiz-decr': .5, 'lr:cheek/cheek-volume-decr': 1.1, 'lr:cheek/cheek-bones-incr': 1.1, 'chin/chin-prominent-incr': .5, 'mouth/mouth-scale-horiz-incr': 1.3}, strecken=dict(Neck=1.22, ForeArm=1.05), farben=dict(haut='#d3cdbd', lippe='#80585a', ringstark=1.15, ring='#4b4056'), mimikstaerke=dict(grinsen=1.45)))

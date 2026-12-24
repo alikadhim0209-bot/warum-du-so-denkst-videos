@@ -1,0 +1,58 @@
+// Einstellungen zu "Er zaehlt die Fenster"
+import * as THREE from 'three'; import { v, ns, cl, zug } from '/bewegung.js'; import { tritte } from '/gang.js';
+const PI = Math.PI, sin = Math.sin, cos = Math.cos, H_ = [[0, 'haengen']];
+export async function bauen(HILFE) { const { ort, dunkel, S, D, B, w0, weich, mix, zw, V, Y12, cam, vor, ichKam, spiel, inWelt, inDieHand, basis, ma, mm, ta, na, po, fr, ich, handy, aufBild, ziffer, text, O, G } = HILFE;
+  await Promise.all([ort('hof12', 'hof', {}, Y12), ort('hof4', 'hof', { lichtStock: 4 }, 4 * 2.8)]);
+  // ============================================================ Der Mann im Fenster gegenueber (x -3.3..-1.5, z 31), Blick zu uns = 180 Grad
+  const FX = -1.99, FM = -2.4, FZ = 31.15, tele = (von, bis, u, f0, f1) => cam(V([-3.6, 1.55, .6], [-3.5, 1.55, .8], u), V(von, bis, u), mix(f0, f1, u), .5), licht = (w, l, vh = 0) => w.lichtB.setze(l, vh);
+  // Finger tippt gegen die Scheibe: Hand neben dem Kopf, Finger hoch; h(t) Hoehe, tip(t) 0..1 Anschlag
+  const tipp = (h, tip, x = .74) => (t, s, p) => ({ p: v(FX - x, h(t) - .02, FZ - .30 - .035 * tip(t)), F: v(-.10, 1, -.10), N: v(.12, .1, -1), pol: v(-.3, -1, .1), fi: 'zeigen', fest: true });
+  const zaehler = (T, y0, y1) => ({ h: (t) => { let n = 0; while (n < T.length && T[n] <= t) n++; const i = n - 1, y = (k) => mix(y0, y1, T.length < 2 ? 1 : cl(k / (T.length - 1))); return i < 0 ? y(0) : n < T.length ? mix(y(i), y(n), weich((t - T[n] + .24) / .2)) : y(i); }, tip: (t) => { let k = 0; for (const z of T) k = Math.max(k, Math.exp(-Math.pow((t - z - .02) / .07, 2))); return k; }, n: (t) => T.filter((z) => z <= t).length, seit: (t) => t - (T.filter((z) => z <= t).pop() ?? -9) });
+  const mann = (t, o = {}, L, R) => spiel(ta, t, { ort: [FX, FZ, 180], emo: [[0, 'ruhig', .6]], blick: [[0, v(FX - 2.2, 1.5, 29.5)]], ...o }, L, R), zuUns = v(-3.8, 1.6, 0);
+  // E0: erstes Bild: Umriss im einzigen hellen Fenster, dreht den Kopf genau in die Kamera
+  S(0, 'hof12', (t, u, q, w) => { licht(w, 1); mann(t, { ort: [FX, FZ, 225], blick: [[0, v(FX - 5, 1.5, 28)], [w0('E0', 5, -.1), zuUns, .5]], rumpf: [[0, [0, 0, 0, 0, 0, 0]], [w0('E0', 5, -.1), [2, -14, 0, 0, 0, 0], .9]], emo: [[0, 'ruhig'], [w0('E0', 6), 'lauern', .8, .5]] }); }, (t, u) => tele([-2.3, 1.38, 30], [-2.12, 1.56, 30], weich(u), 7.4, 3.9));
+  // E2: Hausfront mit einem Licht, dann zwei Umrisse hinter dem Vorhang
+  S(D('E2', -.15), 'hof12', (t, u, q, w) => { licht(w, 1, 1); dunkel(ta, .12); dunkel(fr, .12); mann(t, { ort: [FM - .42, FZ + .40, 90] }); spiel(fr, t, { ort: [FM + .42, FZ + .40, -90] }); }, (t, u) => cam([-5.2, 1.6, .6], V([-3, -1.0, 30], [-2.6, .6, 30], weich(u)), mix(44, 24, weich(u))));
+  const zwei = (t, w) => { const h = w0('E2', 9); licht(w, 1, 1); dunkel(ta, .12); dunkel(fr, .12); spiel(ta, t, { ort: [FM - .40, FZ + .40, 90], emo: [[0, 'wut']], blick: [[0, v(FM + 1, 1.4, FZ)]], rumpf: [[0, [0, 0, 0, 0, 0, 0]], [h, [-5, -12, 0, 0, 0, 0], .5]] }, H_, [[0, 'haengen'], [h, (t, s, p) => ({ p: p.k.RightArm.getWorldPosition(v(0, 0, 0)).add(v(-.10, .46, -.06)), F: v(.35, 1, 0), N: v(1, -.3, 0), pol: v(-1, .1, -.3), fi: 'faust' }), .55]]);
+    spiel(fr, t, { ort: [FM + .42, FZ + .40, -90], emo: [[0, 'angst']], blick: [[0, v(FM - .4, 1.7, FZ)]], rumpf: [[0, [0, 0, 0, 0, 0, 0]], [h + .15, [-9, 0, 0, .05, 0, 0], .4]] }, [[0, 'haengen'], [h + .2, 'schutz', .35]], [[0, 'haengen'], [h + .16, 'schutz', .35]]); };
+  S(w0('E2', 5, -.15), 'hof12', (t, u, q, w) => zwei(t, w), (t, u) => tele([-2.4, 1.40, 30], [-2.4, 1.45, 30], u, 6.6, 5.4));
+  S(w0('E2', 13, .1), 'hof12', (t, u, q, w) => { licht(w, 1, 1); dunkel(ta, .12); dunkel(fr, .12); spiel(ta, t, { ort: [FM - .42, FZ + .40, 170], emo: [[0, 'ruhig']], blick: [[0, v(FM + .5, .3, FZ - .6)]], rumpf: [[0, [6, 0, 0, 0, 0, 0]], [w0('E2', 16), [0, 0, 0, 0, 0, 0], .8]] }); }, (t, u) => tele([-2.4, 1.42, 30], [-2.4, 1.48, 30], u, 6.4, 5.4));
+  // E3: Vorhang offen, er sieht herueber
+  S(D('E3', -.1), 'hof12', (t, u, q, w) => { licht(w, 1, .0); mann(t, { ort: [FX, FZ, 205], blick: [[0, v(FX - 3, .9, 29)], [w0('E3', 2, -.2), zuUns, .4]], emo: [[0, 'ruhig'], [w0('E3', 2), 'lauern', 1, .4]] }); }, (t, u) => tele([-2.15, 1.55, 30], [-2.02, 1.66, 30], weich(u), 4.4, 2.6));
+  // E4: sein Finger wandert am Haus hinauf
+  const T1 = [0, .42, .84, 1.26].map((x) => w0('E4', 2, x + .1)), Z1 = zaehler(T1, 1.20, 1.38);
+  const fing = (Q) => (t, u, q, w) => { licht(w, 1); mann(t, { blick: [[0, () => v(-4, mix(-28, 1.4, cl(Q.n(t) / 12)), 0)]], emo: [[0, 'lauern', .9]] }, [[0, tipp(Q.h, Q.tip)]], H_); };
+  const zahlAn = (Q, ab = 0, dx = -150) => (t) => { const n = Q.n(t); if (!n) return; const p = ta.k.LeftHandIndex3.getWorldPosition(v(0, 0, 0)), [x, y] = aufBild(p); ziffer(n + ab, x + dx, y - 40, Q.seit(t)); };
+  S(D('E4', -.12), 'hof12', fing(Z1), (t, u) => tele([-2.38, 1.46, 30], [-2.38, 1.50, 30], weich(u), 5.0, 4.4), { malen: zahlAn(Z1) });
+  // aus seiner Sicht: unser Haus, Stockwerk um Stockwerk markiert
+  const T2 = [4, 5, 6, 7, 8, 9].map((x) => w0('E4', 7, (x - 4) * .42 - .1)), rahmen = (n, q) => { const y = n * 2.8 - Y12, P = [[-4.95, y + .72], [-3.05, y + .72], [-3.05, y + 2.38], [-4.95, y + 2.38]].map(([x, h]) => aufBild([x, h, 0])); G.lineWidth = 9 + 12 * Math.exp(-q * 8); G.strokeStyle = '#ff2b2b'; G.lineJoin = 'round'; G.beginPath(); P.forEach(([x, y]) => G.lineTo(x, y)); G.closePath(); G.stroke(); return P; };
+  const haus = (T, ab) => (t) => { const n = T.filter((z) => z <= t).length; for (let i = 1; i < n + ab; i++) { G.globalAlpha = .35; rahmen(i, 9); } G.globalAlpha = 1; if (n + ab < 1) return; const q = t - (T[n - 1] ?? -9), P = rahmen(n + ab, q); ziffer(n + ab, P[1][0] + 130, (P[1][1] + P[2][1]) / 2, q, 170); };
+  S(w0('E4', 7, -.35), 'hof12', (t, u, q, w) => licht(w, 1), (t, u) => cam([-2.6, 1.4, 28.6], V([-4.2, -17, 0], [-4.2, -13, 0], weich(u)), 58), { malen: haus(T2, 4) });
+  const T3 = [0, .55, 1.15].map((x) => D('ZAEHLT', x + .25)), Z3 = zaehler(T3, 1.44, 1.60); S(D('ZAEHLT', -.1), 'hof12', fing(Z3), (t, u) => tele([-2.36, 1.56, 30], [-2.42, 1.62, 30], weich(u), 4.4, 3.9), { malen: zahlAn(Z3, 9) });
+  S(D('ZAEHLT', 1.95), 'hof12', (t, u, q, w) => licht(w, 1), (t, u) => cam([-2.9, .9, 14], V([-4, .6, 0], [-4, 1.4, 0], weich(u)), mix(36, 20, weich(u))), { malen: (t) => { const q = t - D('ZAEHLT', 1.95), P = rahmen(12, q); ziffer(12, 540, P[0][1] + 230, q, 230); } });
+  // E5: drueben geht das Licht aus, dann der Weg ueber den Hof
+  S(D('E5', -.1), 'hof12', (t, u, q, w) => { const a = w0('E5', 5, .05); licht(w, t < a ? 1 : 0); mann(t, { blick: [[0, zuUns]], emo: [[0, 'falsch', .8]] }); }, (t, u) => tele([-2.42, 1.4, 30], [-2.42, 1.45, 30], u, 7, 6));
+  S(w0('E5', 6, -.15), 'hof12', (t, u, q, w) => { licht(w, 0); w.treppeB?.(mix(12, 7, u)); }, (t, u) => cam([-5.4, 1.9, .9], V([-6.8, -6, 26], [-10, -33, 7], weich(u)), 58));
+  // ============================================================ Sims
+  const A0 = (w) => w.fenster(1, 1), gehS = (p, t, von, nach, t0, t1, o = {}, L, R) => { const eck = von >= 4, P = (s) => eck ? [.15, .15 - (s - 4)] : [-4 + s, .15]; return spiel(p, t, { weg: { t0, t1, von: P(von), nach: P(nach), start: eck ? 90 : 0, richtung: eck ? 90 : 0, blick: eck ? 90 : 0, schritt: .30, breit: .05, art: 'schleichen' }, zittern: .7, ...o }, L, R); };
+  const wand = (s, dx = .34, y = 1.02) => (t, sd, p) => { const sg = sd === 'Left' ? 1 : -1; return { p: p.rd(sg * dx, 0, -.10).add(p.f.obj.position).setY(y), F: p.rd(sg * .55, .55, 0), N: p.rd(0, 0, -1), pol: p.rd(sg, -.8, .3), fi: 'gespreizt' }; };
+  // E8: Blick aus dem Fenster in die Tiefe
+  S(D('E8', -.1), 'hof12', (t, u, q, w) => A0(w), (t, u) => ichKam(t, { p: V([-3.7, 1.62, .02], [-3.6, 1.60, .34], weich(u)), z: V([-1.5, .4, 4], [-1.2, -1.2, 2.2], weich(u)), fov: 62, atem: .9, zittern: .6 }));
+  S(w0('E8', 9, -.2), 'hof12', (t, u, q, w) => A0(w), (t, u) => cam(V([-5.9, 1.15, .75], [-5.5, .95, .62], u), [-1.5, -.25, .1], 46));
+  S(w0('E8', 12, -.2), 'hof12', (t, u, q, w) => A0(w), (t, u) => ichKam(t, { p: [-3.4, 1.55, .36], z: V([-3.0, -10, 3.4], [-2.9, -33, 6.5], weich(u)), fov: mix(58, 76, weich(u)), atem: 1, zittern: 1.3, roll: (t) => 3 * sin(t * .9) }));
+  S(D('M4', -.12), 'hof12', (t, u, q, w) => { A0(w); spiel(mm, t, { ort: [-2.55, .15, 0], emo: [[0, 'angst'], [D('M4'), 'entschlossen', .9]], blick: [[0, v(-3.7, 1.45, .5)]], rumpf: [[0, [0, -22, 0, 0, 0, 0]]], zittern: .5 }, [[0, wand()]], [[0, wand()], [w0('M4', 4, -.3), () => ({ p: v(-3.02, 1.12, .36), F: v(-1, -.05, .28), N: v(0, -1, 0), pol: v(-.2, -1, .3), fi: 'tragen' }), .7]]); }, (t, u, q, X) => ichKam(t, { p: [-3.75, 1.52, .30], z: V([-2.6, 1.42, .28], [-2.62, 1.36, .30], u), fov: 58, atem: 1, zittern: .7 }));
+  // SIMS: beide mit dem Ruecken an der Wand (nur die Mutter ist zu sehen, Du = Kamera), hinter ihnen geht das Licht an
+  const S0 = D('SIMS', -.1), S1 = D('ECKE', .5), mutterS = (t, o) => gehS(mm, t, 1.5, 4.0, S0 - 1, S1, { emo: [[0, 'angst']], ...o }, [[0, wand()]], [[0, wand()]]);
+  S(S0, 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(zw(t, S0 + .75, S0 + .95)); mutterS(t, { blick: [[0, v(0, 1.5, 3)], [S0 + .85, v(-4, 1.4, .4), .3]], emo: [[0, 'angst'], [S0 + .85, 'schreck', 1, .2]] }); }, (t, u) => cam(V([-6.6, 1.55, 1.7], [-6.2, 1.55, 1.6], u), [-1.9, 1.0, .1], 42, 1.6));
+  S(D('E9', -.1), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); w.wind = 1; mutterS(t, { blick: [[0, v(1, 1.3, 1.5)]] }); }, (t, u, q, X) => cam(V([-1.0, 2.2, 3.4], [-.6, 1.9, 2.9], u), [-2.4, .95, 0], 44, 2.2));
+  S(w0('E9', 5, -.1), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); mutterS(t, { blick: [[0, v(1, 1.3, 1.5)], [w0('E9', 9), v(-4, 1.4, .4), .4]], emo: [[0, 'angst'], [w0('E9', 9), 'schreck', 1]] }); }, (t, u, q, X) => vor(X.mutterm, 14, [.05, .02, 1.15], [.03, .02, .92], u));
+  S(w0('E9', 10, -.1), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); gehS(ta, t, .0, 1.1, w0('E9', 10) - 1.2, D('ECKE') + .4, { zittern: 0, emo: [[0, 'falsch', .9]], blick: [[0, v(4, 1.6, .5)]] }, [[0, wand()]], [[0, wand()]]); }, (t, u, q, X) => ichKam(t, { p: V([-1.35, 1.52, .30], [-1.0, 1.52, .30], u), z: [-3.8, 1.42, .12], fov: 46, atem: 1, zittern: 1 }));
+  S(w0('E9', 17, -.15), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); gehS(ta, t, .0, 1.1, w0('E9', 10) - 1.2, D('ECKE') + .4, { zittern: 0, emo: [[0, 'falsch', 1]], blick: [[0, v(4, 1.6, .5)]] }, [[0, wand()]], [[0, wand()]]); }, (t, u, q, X) => vor(X.taeter, 38, [.02, -.06, 1.25], [.01, -.04, .95], u, [0, -.06, 0], 34));
+  S(D('ECKE', -.1), 'hof12', (t, u, q, w) => { A0(w); w.mutterTuer(1); gehS(mm, t, 5.0, 9.6, D('ECKE') - 1.5, D('ECKE') + 2.9, { emo: [[0, 'hoffnung']], blick: [[0, v(.6, 1.5, -8)]] }, [[0, wand()]], [[0, wand()]]); }, (t, u) => cam(V([2.6, 1.9, 1.3], [2.3, 1.75, .3], weich(u)), V([0, 1.0, -3.6], [0, 1.1, -5.6], weich(u)), 50, 1.6));
+  // ============================================================ Schluss: vierter Stock, gegenueber zaehlt jemand
+  const T4 = [.35, 1.15, 1.95, 2.75].map((x) => D('ZAHL', x)), Z4 = zaehler(T4, 1.22, 1.62);
+  S(w0('E20', 4, -.15), 'hof4', (t, u, q, w) => { w.lichtB.setze(1, 0); mann(t, { ort: [FX, FZ, 180], blick: [[0, zuUns]] }); }, (t, u) => cam([-3.6, 1.6, .6], V([-2.8, 3.0, 30], [-2.4, 1.9, 30], weich(u)), mix(42, 16, weich(u))));
+  const ende = (t, u, q, w) => { w.lichtB.setze(1, 0); const auf = D('E21', .5); mann(t, { blick: [[0, zuUns]], emo: [[0, 'falsch', .9]] }, [[0, 'haengen'], [auf, tipp(Z4.h, Z4.tip), 1.1]], H_); };
+  S(D('E21', -.1), 'hof4', ende, (t, u) => tele([-2.4, 1.42, 30], [-2.4, 1.48, 30], weich(u), 6.0, 5.0));
+  S(D('ZAHL', -.1), 'hof4', ende, (t, u) => tele([-2.4, 1.48, 30], [-2.4, 1.58, 30], weich(u), 5.0, 4.4), { malen: zahlAn(Z4) });
+}
