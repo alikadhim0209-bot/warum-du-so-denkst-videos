@@ -1,6 +1,6 @@
 import {T,V,kf,lerp,clamp,stufe,raus,rein,feder,zufall} from 'fakten3d';
 import {Hautblock,Faden,fadenMat,schlaufe,Knoten,Bruecken,Zelle,zellMat,wasserGeo,wasserMat,weich,vers,profil,Z2,gewebeWelt,lichtGrund,kettenTeile,wellGeo,seilGeo} from './teile.js';
-import {hookBrot,hookDaumen,arztNaeht,fadenWeg,keiner,gladiator,gladiatorNah,schafSzene} from './menschen.js';
+import {hookVor,hookBrot,hookDaumen,arztNaeht,fadenWeg,keiner,gladiator,gladiatorNah,schafSzene} from './menschen.js';
 const PI=Math.PI;
 // ---------- Licht und Bühne für die Schnittbilder ----------
 function schnittLicht(b,{grund=['#4fa8b4','#0d3040'],warm='#ffe7cf',st=3.1,weite=3.4,ziel=[0,-1,0]}={}){lichtGrund(b,...grund);b.licht({sonne:[2.8,4.2,4.4],farbe:warm,staerke:st,weite,ziel,umgebung:.62,kante:.85,kantenfarbe:'#bfe9ff'});b.umgebung('studio',{staerke:.62})}
@@ -68,6 +68,7 @@ szenen:[
 {name:'Gladiator Faden',ab:{satz:10},bau:gladiator},
 {name:'Gladiator Schreck',ab:{satz:10,wort:'Darm',versatz:-.05},bau:gladiatorNah},
 {name:'Schaf',ab:{satz:11},bau:schafSzene},
+{name:'Schleife',ab:{satz:11,wort:'Glück',versatz:.52},bau:hookVor},
 ],
 ton:[{sfx:'kratzen',ab:{satz:0},vol:.35,versatz:-.12},{sfx:'metall',ab:{satz:0},vol:.35,versatz:.02},{sfx:'klack',ab:{satz:0},vol:.6,versatz:.07},{sfx:'whoosh',ab:{satz:0},vol:.55,versatz:.13},
 {sfx:'naehen',ab:{satz:0,wort:'Arzt'},vol:.35},{sfx:'schnitt',ab:{satz:0,wort:'näht'},vol:.4,versatz:.2},{sfx:'whoosh',ab:{satz:1},vol:.4,versatz:-.1},{sfx:'ding',ab:{satz:1,wort:'weg'},vol:.35},{sfx:'schritt',ab:{satz:2},vol:.35},{sfx:'schritt',ab:{satz:2,wort:'hat'},vol:.3},
