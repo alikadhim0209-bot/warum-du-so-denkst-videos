@@ -1,0 +1,16 @@
+diff --git a/was-waere-wenn/ep02-lautstaerke/shots3d/16_karten.js b/was-waere-wenn/ep02-lautstaerke/shots3d/16_karten.js
+index e706220..f8cf943 100644
+--- a/was-waere-wenn/ep02-lautstaerke/shots3d/16_karten.js
++++ b/was-waere-wenn/ep02-lautstaerke/shots3d/16_karten.js
+@@ -133,8 +133,9 @@ module.exports = (S, L) => {
+     lampe(k, hell ? .55 : 0);
+     const st = { emo: 'tired', blick: z([[0, 180], [1.2, 180], [1.9, 187, 'io'], [X + .3, 187], [X + .95, 123, 'io']]), look: z([[0, -.2, .7], [.5, -.4, .1], [2.5, -.4, .1], [2.7, -.1, .35], [X + .5, -.1, .35]]), licht: hell ? warm(-.022) : [-.02, .02, '#a9c4ff', .4] };
+     const TT = { L: [.2, .8, 'relax', 0, 'front', 0, .3], R: [.2, .8, 'relax', 0, 'front', 0, .3] }, GREIF = { L: [.2, .8, 'relax', 0, 'front', 0, .3], R: [.1, .04, 'point', 0, 'front', 0, .95] };
+-    if (k.T - l0 < 1.05) fig(k, 'irminass', ...IRMI, 180, { ...st, h: .5, legs: 'sit', arms: z([[0, TISCH], [.15, TT]]), dy: 0, lean: z([[0, 0], [.4, 9, 'io'], [1.05, 6, 'io']]), ...(u ? { h: .5 + .16 * u } : {}) });
+-    else fig(k, 'irminass', 0, 0, 0, { ...st, welt: z([[1.05, IRMI], [1.95, H, 'io'], [X + .6, H], [X + 2.3, [1.95, 2.35], 'lin']]), legs: z([[1.05, 'walk'], [1.95, 'stand'], [X + .6, 'walk']]), arms: z([[1.05, TT], [3.15, GREIF], [X + .35, 'down'], [X + .75, 'walk']]), lean: z([[1.05, 6], [1.5, 0, 'io']]) });
++    const v = Math.min(1, (k.T - l0 - 1.05) / .4), ab = v < 1 ? -52 * (1 - v * v * (3 - 2 * v)) : 0; // rutscht vom Stuhl auf die Fuesse, ohne Hoehensprung
++    if (k.T - l0 < 1.05) fig(k, 'irminass', ...IRMI, 180, { ...st, h: .5, legs: 'sit', arms: z([[0, TISCH], [.15, TT]]), dy: 0, lean: z([[0, 0], [.4, 9, 'io'], [1.05, 6, 'io']]), ...(u ? { h: .5 + .05 * u } : {}) });
++    else fig(k, 'irminass', 0, 0, 0, { ...st, dy: ab, welt: z([[1.05, IRMI], [1.95, H, 'io'], [X + .6, H], [X + 2.3, [1.95, 2.35], 'lin']]), legs: z([[1.05, 'walk'], [1.95, 'stand'], [X + .6, 'walk']]), arms: z([[1.05, TT], [3.15, GREIF], [X + .35, 'down'], [X + .75, 'walk']]), lean: z([[1.05, 6], [1.5, 0, 'io']]) });
+     kanne(k); du(k, { emo: 'sad', look: z([[0, .5, 0], [.8, .5, -.35], [X + .1, .5, -.35], [X + .9, .3, .5]]), licht: hell ? warm(.022) : [.02, .02, '#a9c4ff', .3], kopf: z([[0, 0], [1.2, 0], [2.0, 10, 'io']]) });
+     if (hell) abend(k); else E2.nachtlicht(k, .62);
+   };
