@@ -6,6 +6,9 @@ import * as C from './tacho_3.js';
 import { neuwagen } from './tacho_3a.js';
 import * as D from './tacho_4.js';
 import * as E from './tacho_5.js';
+import * as BR from './tacho_b1.js';
+import * as BP from './tacho_b2.js';
+import * as BE from './tacho_b3.js';
 // Aussenwelten geben Strichstaerke und Sichtweite der Tuschelinien nicht vor und erben sonst die der zuletzt gezeigten Welt:
 // feste Vorgaben, damit jedes Bild gleich aussieht, egal in welcher Reihenfolge oder in wie vielen Stuecken gerendert wird.
 const LINIE = { line: 0.62, thick: 1.15, far: 130 };
@@ -22,9 +25,9 @@ export async function build(R, plan, q) {
     { id: 'neuwagen', ab: P('He buys'), rein: { art: 'blende', dauer: 0.3 }, bau: neuwagen },
     { id: 's10', ab: P('Then the DMV'), bau: C.s10 },
     { id: 'nacht', ab: P("She's"), bau: C.nacht },
-    { id: 'regen', ab: P('On a wet'), bau: D.regen },
-    { id: 's16', ab: P('Out comes'), rein: { art: 'reisshoch', dauer: 0.22 }, bau: E.s16 },
-    { id: 's17', ab: P('The numbers'), bau: E.s17 },
-    { id: 'regen', ab: P('Apparently'), bau: D.regen },
+    { id: 'regen', ab: P('On a wet'), bau: BR.regen },
+    { id: 'papier', ab: P('Out comes'), rein: { art: 'reisshoch', dauer: 0.26 }, bau: BP.papier },
+    { id: 'regen', ab: P('Apparently'), bau: BR.regen },
+    { id: 'schluss', ab: P("And that's"), rein: { art: 'blende', dauer: 0.3 }, bau: BE.schluss },
   ].map((s) => ({ ...s, bau: fest(s.bau) })));
 }
