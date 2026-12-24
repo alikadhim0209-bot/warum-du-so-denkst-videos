@@ -448,7 +448,7 @@ function drawChar(c, sp, st, t) {
     let b = ziel(q, d, sh); if (st['hand' + S]) b = [...st['hand' + S], 40]; if (q2) { const a = ziel(q2, d, sh); b = b.map((v, i) => lerp(a[i], v, ak)); const m = Math.sin(cl(ak) * Math.PI) * LEN * .05; b[1] += m; }
     const aus = q.aus ? [d, 0, -.25] : [d * .9, .1, -.9], hi = [aus[0] * z + aus[2] * s, aus[1], aus[2] * z - aus[0] * s], r = ik3(sh, b, B.arm[0], B.arm[1], hi), hz = r.b[2], ferner = d === -nah && Math.abs(s) > .3, qz = q2 && ak < .5 ? q2 : q; let eb;
     const kopfnah = !!qz.k, hoch = r.b[1] < neck[1] - B.hr * .2, vornam = qz.z === 'front' || kopfnah;
-    if (qz.z === 'back' && z > -.2) eb = 'hinten'; else if (kopfnah) eb = hz > 0 ? 'kopf' : 'hinten2'; else if (ferner && (Math.abs(s) > .88 || !vornam)) eb = 'hinten'; else if (z < -.3 && (hz + r.k[2]) / 2 < -B.tw * .16) eb = 'hinten'; else eb = vornam || hoch ? (z < -.3 && !hoch ? 'mitte' : 'vorn') : 'mitte';
+    if (qz.z === 'weg' || (qz.z === 'back' && z > -.2)) eb = 'hinten'; /* 'weg' = immer hinter dem Rumpf, z. B. Griff von der Kamera weg */ else if (kopfnah) eb = hz > 0 ? 'kopf' : 'hinten2'; else if (ferner && (Math.abs(s) > .88 || !vornam)) eb = 'hinten'; else if (z < -.3 && (hz + r.k[2]) / 2 < -B.tw * .16) eb = 'hinten'; else eb = vornam || hoch ? (z < -.3 && !hoch ? 'mitte' : 'vorn') : 'mitte';
     if (ferner && hoch && Math.abs(s) > .5 && !kopfnah) eb = 'hinten';
     return { s: sh, k: r.k, h: r.b, type: q2 && ak < .5 ? q2.hand : q.hand, d, S, eb, ang: Math.atan2(r.b[1] - r.k[1], r.b[0] - r.k[0]), kurz: Math.hypot(r.b[0] - r.k[0], r.b[1] - r.k[1]) }; };
   const arme = { L: arm(-1), R: arm(1) }; for (const a of [arme.L, arme.R]) if (a.kurz < 26) a.ang = lerp(Math.PI / 2 + (nah ? 0 : 0), a.ang, cl(a.kurz / 26));

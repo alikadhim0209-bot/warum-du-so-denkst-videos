@@ -68,3 +68,5 @@ was wäre wenn,was wäre wenn du,was wäre wenn dein haus,haus zieht um,haus ver
 3. `thumbnail_3.jpg` – HEIMSPIEL?! Das Haus auf dem Mittelkreis
 
 Neu bauen: `V2=1 node ep06-haus-zieht-um/thumbs.js`
+
+**Untertitel:** `untertitel.srt`, erzeugen mit `python3 engine/srt.py ep06-haus-zieht-um ep06-haus-zieht-um/untertitel.srt`
