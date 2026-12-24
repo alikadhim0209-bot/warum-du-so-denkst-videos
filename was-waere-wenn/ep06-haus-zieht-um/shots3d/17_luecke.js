@@ -12,6 +12,7 @@ module.exports = (S, T) => {
     const u = clamp(o.kreis || 0); if (u > 0) { const p = []; for (let i = 0; i <= 44 * u; i++) { const a = -2.2 + i / 44 * 7.1, r = 1 + i * .0022; p.push([Math.cos(a) * 60 * r, 69 + Math.sin(a) * 25 * r]); } if (p.length > 1) line(c, p, 6, '#e2263c'); } });
   P.reg('lu_klammer', c => { for (const d of [-1, 1]) { const w = [[d * 5, -30], [d * 4, 2], [d * 15, 44]]; line(c, w, 20); line(c, w, 11, '#d9a05c'); } line(c, [[-11, 2], [11, 2]], 9); line(c, [[-9, 2], [9, 2]], 4, '#c3c9d6'); }); // Holzklammer, zwei Schenkel; Maul oben
   P.reg('lu_kasten', (c, o) => { for (const [x, r, f] of [[-52, -.5, '#fffdf6'], [28, .5, '#fffdf6'], [58, .9, '#d8ecff'], [-20, .1, '#ffe9a8']]) { c.save(); c.translate(x, -196); c.rotate(r); P.draw(c, 'e6_brief', { f }, 0); c.restore(); } if (o.zettel) { c.save(); c.translate(4, -224); c.rotate(-.1); P.draw(c, 'e6_strafzettel', {}, 0); c.restore(); } P.draw(c, 'e6_briefkasten', { pfosten: 0, voll: 0 }, 0); });
+  P.reg('lu_zettel', (c, o) => { c.save(); c.beginPath(); c.rect(-120, -200, 240, 200 + o.cut); c.clip(); P.draw(c, 'e6_strafzettel', {}, 0); c.restore(); }); // cut: was darunter liegt, steckt noch im Kasten
   P.reg('lu_haus', c => { shape(c, rr(-60, -84, 120, 84, 3), '#ffcf78', { lw: 8, shW: 14 }); shape(c, T.poly([[-76, -80], [0, -142], [76, -80]]), '#cf5638', { lw: 8, shW: 10 }); shape(c, rr(-40, -52, 30, 52, 3), '#d9482f', { lw: 6, sh: false }); shape(c, rr(12, -58, 34, 30, 3), '#bfe6f5', { lw: 6, sh: false }); });
   P.reg('lu_lenkrad', (c, o) => { c.save(); c.scale(1, .62); c.rotate(o.w || 0); for (const [b, f] of [[34, INK], [20, '#4a5070']]) { c.beginPath(); c.arc(0, 0, 74, 0, 7); c.lineWidth = b; c.strokeStyle = col(f); c.stroke(); for (const a of [.5, 2.6, 4.7]) { c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 70, Math.sin(a) * 70); c.lineWidth = b * .8; c.stroke(); } } c.restore(); });
 
@@ -48,20 +49,21 @@ module.exports = (S, T) => {
   Z(5, 'linde_w_nah', k => { A(k, 'du13s', [-1.05, .95, 0], -45, { arms: H.HALTEN('L', .35), hold: { L: { p: 'e6_kuchen', serviette: 1, s: .75, y: -10, under: false } }, emo: 'neutral', look: [.35, 0] }); }, { weg: [.4, .8, 'lin'] });
   Z([5, 'Falls'], 'linde_w_becker', k => { becker(k, 190, { emo: 'neutral' }); steht(k, { emo: [[0, 'neutral'], [.35, 'deadpan']], look: [[0, .4, 0], [.35, .4, 0], [.5, -.3, .5]], noblink: true }); }, { weg: .5, cam: [800, 480, 1.2] });
   // 6 Setzt sich, Skischuhe neben die Turnschuhe
-  Z(6, 'linde_w_nah', k => { const b = k.w('neben') - .1; lager(k, -40, { legs: [[0, 'crouch'], [.25, 'sitfloor']], crouch: [[0, .6], [.4, 0]], look: [[0, .2, .2], [b - .3, .2, .2], [b, .8, .8]], kopf: [[0, 0], [b - .3, 0], [b, 18]] }, {}); k.sfx('thud', .4, .3); }, { weg: [0, .8, 'lin'] });
+  Z(6, 'linde_w_nah', k => { const b = k.w('neben') - .1; lager(k, -40, { dy: [[0, -34], [.2, 0, 'in']], look: [[0, .2, .2], [b - .3, .2, .2], [b, .8, .8]], kopf: [[0, 0], [b - .3, 0], [b, 18]] }, {}); k.sfx('thud', .18, .3); }, { weg: [0, .8, 'lin'] });
   // Briefkasten, Strafzettel
-  Z([6, 'Im'], 'linde_w_nah', k => { const z = k.w('Strafzettel') - .15, u = [.18, .8, 'relax'], greif = k.t >= z; const G = [.92, -.06, 'grip', 0, 'front', undefined, .35], V = [.74, -.14, 'grip', 0, 'front', undefined, .5], K = H.vor(k, 2.4, .36, .3);
+  Z([6, 'Im'], 'linde_w_nah', k => { const z = k.w('Strafzettel') - .15, u = [.18, .8, 'relax'], greif = k.t >= z, r = io((k.t - z) / .27); const G = [.92, -.06, 'grip', 0, 'front', undefined, .35], V = [.74, -.14, 'grip', 0, 'front', undefined, .5], K = H.vor(k, 2.4, .36, .3);
     k.prop('lu_kasten', { welt: [...K, 0], zettel: !greif, hoch: .12, s: .95, schatten: 0 });
-    A(k, 'du13o', [...H.vor(k, 2.2, -.45, .3), 0], -34, { legs: 'sitfloor', schatten: 0, look: [[0, .7, .3], [z + .3, .7, .3], [z + .7, .6, -.1]], emo: [[0, 'neutral'], [z + 1, 'deadpan']], arms: [[0, 'lap'], [z - .65, { L: u, R: G }], [z + .55, { L: u, R: V }]], ...(greif ? { hold: { R: { p: 'e6_strafzettel', y: -96, rot: 4, s: 1.45, under: true } } } : {}) }); k.sfx('paper', z, .4); }, { cam: [860, 470, 1.15] });
-  Z([6, 'fünf'], 'linde_w_nah', k => { links(k); hud(k, c => { for (let i = 0; i < 5; i++) { const u = io((k.t - .05 - i * .09) / .3); c.save(); c.translate(1300, 1230); c.rotate(((i - 2) * 19 * u - (1 - u) * 30) * Math.PI / 180); c.translate(0, -560 * mix(.75, 1, u)); c.scale(2.2, 2.2); P.draw(c, 'lu_karte', { art: i }, 0); c.restore(); } }); k.sfx('paper', .05, .4); }, { weg: [.35, .65, 'lin'], cam: [835, 470, 1.15] });
+    A(k, 'du13o', [...H.vor(k, 2.2, -.45, .3), 0], -34, { legs: 'sitfloor', schatten: 0, look: [[0, .7, .3], [z + .3, .7, .3], [z + .7, .6, -.1]], emo: [[0, 'neutral'], [z + 1, 'deadpan']], arms: [[0, 'lap'], [z - .65, { L: u, R: G }], [z + .55, { L: u, R: V }]], ...(greif ? { hold: { R: { p: 'lu_zettel', x: 49 * (1 - r), y: -96 - 14 * Math.sin(r * 3.14), rot: -6 + 10 * r, s: .82 + .63 * r, cut: r < 1 ? 56 + 44 * r : 200, under: true } } } : {}) }); k.sfx('paper', z, .4); }, { cam: [860, 470, 1.15] });
+  Z([6, 'fünf'], 'linde_w_nah', k => { links(k); hud(k, c => { for (let i = 0; i < 5; i++) { const u = io((k.t - .05 - i * .09) / .3); c.save(); c.translate(1240, 1230); c.rotate(((i - 2) * 19 * u - (1 - u) * 30) * Math.PI / 180); c.translate(0, -560 * mix(.75, 1, u)); c.scale(2.2, 2.2); P.draw(c, 'lu_karte', { art: i }, 0); c.restore(); } }); k.sfx('paper', .05, .4); }, { weg: [.35, .65, 'lin'], cam: [835, 470, 1.15] });
 
   // 7 Montag: Kreisverkehr
   Z(7, 'linde_w_nah', k => { links(k); stapel(k, 0); }, { weg: .5, cam: [835, 470, 1.15], mood: 'neugierig' });
   Z([7, 'Ein'], 'kreisel_o_tot', k => { // blinkt, faehrt aber nicht
-    if (k.t % .62 < .34) for (const [x, y] of [[1250, 866]]) { k.fx('glow', { x, y, r: 90, rgb: [255, 170, 40], a: .8 }); k.draw(c => { c.fillStyle = '#ffd23e'; c.beginPath(); c.ellipse(x, y, 17, 11, 0, 0, 7); c.fill(); }); } k.sfx('engine', 0, .3); });
+    if (k.t % .62 < .34) for (const [x, y] of [[1269.5, 886.5]]) { k.fx('glow', { x, y, r: 45, rgb: [255, 170, 40], a: .6 }); k.draw(c => { c.fillStyle = '#ffd84a'; c.fillRect(x - 14, y - 6, 28, 12); }); } k.sfx('engine', 0, .3); });
   Z([7, 'Seit'], 'kreisel_o_nah', k => { const w = Math.sin(k.t * 1.3) * 1.5; k.prop('lu_lenkrad', { welt: [2.86, .42, 2.05], w, schatten: 0, s: .95 }); H.sitzt(k, 'papaf', 'fahrerhaus', -110, { arms: H.LENKER, emo: 'tired', look: [[0, -.6, 0], [1.2, .6, 0], [2.3, -.6, .1]] });
     k.screen(c => { const u = io((k.t - .5) / (k.d - .6)), m = (a, b) => Math.round(mix(a, b, u)); c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgb(${m(255, 165)},${m(240, 165)},${m(235, 225)})`; c.fillRect(0, 0, 1920, 1080); }); k.sfx('engine', 0, .3); });
-  Z([7, '=Ich'], 'kreisel_o_nah', k => { H.sitzt(k, 'papaf', 'fahrerhaus', -95, { arms: 'lap', emo: 'sleep', tilt: 14, talk: .1, noblink: true }); k.prop('lu_lenkrad', { welt: [2.86, .42, 2.05], w: .3, schatten: 0, s: .95 }); dunkel(k, 'rgb(165,165,225)'); k.sfx('snore', .5, .4); }, { weg: .5, cam: [1130, 470, 1.15] });
+  Z([7, '=Ich'], 'kreisel_o_nah', k => { const a = Math.sin(k.t * 2.7 - 1), n = k.w('neben') - .2; H.sitzt(k, 'papaf', 'fahrerhaus', -95, { arms: 'lap', emo: 'sleep', tilt: 13 + 2.2 * a, pitch: .1 - .12 * a, dy: -5 * a, talk: .04 + .3 * Math.max(0, a), noblink: true }); k.prop('lu_lenkrad', { welt: [2.86, .42, 2.05], w: .3, schatten: 0, s: .95 }); dunkel(k, 'rgb(165,165,225)'); k.sfx('snore', .5, .4);
+    k.cam([[0, 990, 500, 1.08], [n, 1010, 490, 1.11, 'lin'], [n + 1.1, 1120, 450, 1.2, 'io'], [k.d, 1120, 450, 1.2]]); }, { weg: [0, 1, 'lin'] });
 
   // 8 Karte fuer Karte
   const blatt = (at, n, b, o = {}, q = {}) => Z(at, 'linde_w_nah', k => { links(k, o); stapel(k, n); k.sfx('paper', 0, .4); }, { cam: [835, 470, 1.15], ...q });
@@ -79,17 +81,16 @@ module.exports = (S, T) => {
     k.sfx('tick', .05, .4); k.sfx('tock', b, .4); }, { weg: [.4, .6, 'lin'], cam: [960, 470, 1.15] });
 
   // 11 Rueckblick Dienstag
+  const LUECKE = .2; // Handbreit zwischen Hauswand und Reifenabdruck in m
   const matti = (k, o = {}) => A(k, 'matti', 'mattifenster', -112, { ...H.KNAPP, lean: -7, look: [-.35, 1], pitch: .9, ...o });
   Z(11, 'kreisel_t_tot', k => { k.prop('e6_auto', { welt: [[0, -7.4, -6.5], [k.d, -2.9, -6.5, 'lin']], fahrer: 'fahrer1', v: 2 }); matti(k); });
   Z([11, 'Er'], 'kreisel_t_mfen', k => { matti(k, { pitch: [[0, .5], [.5, .9]], look: [[0, 0, .5], [.35, -.25, 1]] }); }, { scharf: [3.2, 9], cam: [900, 560, 1.18] });
-  // Die Spur soll sichtbar eine Handbreit vor der Wand anfangen: Der gebaute Erdwulst stoesst an die Mauer, deshalb liegt Gras aus demselben Bild darueber (Bildpunkte im Ausschnitt cam 1.2)
-  Z([11, 'Er', 2], 'kreisel_t_spur', k => { const Y = 512, Y2 = 602, u = io((k.t - .55) / .3), z = 1.85;
-    if (k.q3 && k.q3.bild) k.screen(c => { for (const [x, b, q] of [[1096, 330, 600], [172, 268, 560]]) { c.drawImage(k.q3.bild, (q - 960) / 1.2 + 1120, (Y + 2 - 540) / 1.2 + 560, b / 1.2, (Y2 - Y) / 1.2, x, Y + 1, b, Y2 - Y); c.lineCap = 'round'; for (const [w, f, d] of [[22, '#7d4a30', 0], [9, '#a86a45', -5]]) { c.beginPath(); c.moveTo(x + 22, Y2 + d); c.quadraticCurveTo(x + b / 2, Y2 + 9 + d, x + b - 8, Y2 + d); c.lineWidth = w; c.strokeStyle = f; c.stroke(); } } });
-    if (u > 0) k.screen(c => { const a = T.Look.strich; T.Look.strich = 1; c.save(); c.translate(1508 + (1 - u) * 420, 582 + (1 - u) * 260); c.scale(-z, z); line(c, [[-14, 40], [-150, 330]], 64); line(c, [[-14, 48], [-150, 330]], 49, '#58b368'); P.draw(c, 'e6_fingerspalt', { haut: H.C.matti.skin }, 0); c.restore(); T.Look.strich = a; }); }, { cam: [1120, 560, 1.2] });
+  Z([11, 'Er', 2], 'kreisel_t_spur', k => { const u = io((k.t - .55) / .3), a = k.p3(4.0, 0, 0), b = k.p3(4.0, -LUECKE, 0), z = Math.hypot(b.x - a.x, b.y - a.y) / 48;
+    if (u > 0) k.draw(c => { const q = T.Look.strich; T.Look.strich = 1; c.save(); c.translate((a.x + b.x) / 2 + 42 * z + (1 - u) * 700, (a.y + b.y) / 2 + 14 * z + (1 - u) * 420); c.scale(-z, z); line(c, [[-14, 40], [-420, 910]], 64); line(c, [[-14, 48], [-420, 910]], 49, '#58b368'); P.draw(c, 'e6_fingerspalt', { haut: H.C.matti.skin }, 0); c.restore(); T.Look.strich = q; }); }, { fahrt: 'e6c_kreisel_t_spur', weg: [0, 1, 'lin'] });
 
   // 12 Detail von oben: zwei Karten auf der Matte, Mattis Mass dazwischen
   Z(12, 'linde_w_matte', k => { const u = io((k.t - .15) / .7); hud(k, c => { for (const [x, r, a] of [[395, -5, 0], [1545, 4, 1]]) { c.save(); c.translate(x, 560); c.rotate(r * Math.PI / 180); c.scale(3.3, 3.3); P.draw(c, 'lu_karte', { art: a, kreis: 1 }, 0); c.restore(); }
-    c.save(); c.translate(1037, 640 + (1 - u) * 560); c.rotate(-Math.PI / 2); c.scale(4.8, 4.8); line(c, [[-14, 38], [-70, 14], [-190, -14]], 50); line(c, [[-22, 34], [-70, 14], [-190, -14]], 40, '#1f9d8f'); P.draw(c, 'e6_fingerspalt', { haut: H.C.du13.skin }, 0); c.restore(); }); }, { weg: [.2, .8, 'lin'] });
+    c.save(); c.translate(1030, 610 + (1 - u) * 820); c.rotate(-Math.PI / 2); c.scale(4.4, 4.4); line(c, [[-14, 38], [-70, 14], [-190, -14]], 50); line(c, [[-22, 34], [-70, 14], [-190, -14]], 40, '#1f9d8f'); P.draw(c, 'e6_fingerspalt', { haut: H.C.du13.skin }, 0); c.restore(); }); }, { weg: [.2, .8, 'lin'] });
   // 13 Knapp
   Z(13, 'linde_w_nah', k => { du(k, -38, { ...H.KNAPP, look: [0, 0] }); }, { weg: .5, mood: 'gross' });
 };
