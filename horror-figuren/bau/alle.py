@@ -217,6 +217,29 @@ def polizist():    # Film: jung, dunkle Haut, weisse Muetze, gelbe Warnweste
     f.haar(dict(pony=40, seite=-2, hinten=-26, farbe='#120e0f', wild=.3, dicke=.05, reihen=2, stirn=46)).kleid('toigo_fisherman_sweater', ['#1f2c4d'], lift=.04).kleid('toigo_wool_pants', ['#1a2136']).kleid('shoes03', ['#101014']); weste(f)
     hut(f, [(1.03, -.14), (1.05, .12), (1.30, .40), (1.26, .55), (0, .62)], ['#1b2849', '#f2efe6', '#e4e0d4', '#f2efe6'], e=28); schirm(f, '#0c0b0f'); return f
 
+@figur
+def timo():        # Film Saeule vier: junger Tankwart – schlaksig, abstehende Ohren, dunkelblonde Locken, gruenes Hemd mit Namensschild
+    f = Figur(dict(name='Timo', makro=dict(gender=1, age=.40, muscle=.36, weight=.28, height=.66), form={**GROSS, 'head/head-oval': .8, 'lr:ears/ear-wing-incr': 1.4, 'nose/nose-scale-horiz-decr': .4, 'nose/nose-point-up': .7, 'nose/nose-scale-vert-incr': .3, 'chin/chin-width-decr': .5, 'mouth/mouth-scale-horiz-incr': .5}, strecken=dict(Neck=1.25), farben=dict(haut='#ecd0b4', lippe='#b86f64', wange='#dd9a82', ringstark=.45)))
+    f.striche_gesicht(ringe=2, brauen=.062, braue='#6b4a24', form='angst').augen(rp=.13, ri=.39, iris='#3f78a8').mund(zahn='#f1ebda')
+    f.haar(dict(pony=30, seite=6, hinten=-24, farbe='#a8783a', wild=2.6, dicke=.20, breite=16, bausch=1.15))
+    f.kleid('namuhekam_male_polo_shirt', ['#2f7d5b', '#f0d25a'], 2, lift=.05).kleid('cortu_cargo_pants', ['#3a3f4c'], lift=-.02).kleid('shoes05', ['#d6d2c8', '#9aa0a8'])
+    p = f.g('Spine2') + [.55, .25, 0]; z = f.V[np.argmin(np.linalg.norm(f.V[:, :2] - p[:2], axis=1) - f.V[:, 2]*.6)][2]
+    return f.an('Spine2', quader(.56, .22, .04, [p[0], p[1], z + .16], '#f6efd9', rotx(-14)), name='schild') and f
+
+@figur
+def frau():        # Film Saeule vier: freundliche Kundin um die 45 – dunkler Bob, heller Mantel, roter Schal
+    f = Figur(dict(name='Die Kundin', makro=dict(gender=0, age=.60, muscle=.42, weight=.42, height=.58), form={**GROSS, 'head/head-oval': .5, 'lr:cheek/cheek-bones-incr': .9, 'nose/nose-scale-horiz-decr': .4, 'chin/chin-height-decr': .3, 'mouth/mouth-scale-horiz-incr': 1.0, 'mouth/mouth-angles-up': .5}, strecken=dict(Neck=1.15), farben=dict(haut='#efcfb8', lippe='#a8303a', wange='#dd8f80', ringstark=.25)))
+    f.striche_gesicht(ringe=0, wimpern=4, form='duenn', brauen=.042, braue='#3a2420').augen(rp=.12, ri=.38, iris='#6a4526').mund(zahn='#f6f1e6')
+    f.haar(dict(pony=22, seite=-30, hinten=-40, langvorn=.7, lang=.25, farbe='#4a2a26', wild=.5, dicke=.17, breite=18, scheitel=22, bausch=1.1))
+    f.kleid('toigo_wool_pants', ['#3a3540'], lift=.02).kleid('toigo_ankle_boots_female', ['#2a1c1a']); mantel(f, '#c9a878', .14, 4.2, .12); kragenring(f, '#a8283a', h=.50, r0=.58, r1=.84); return f
+
+@figur
+def mann():        # Film Saeule vier: Mann vom Ruecksitz – bullig, kahl, Stoppeln, gebrochene Nase, dunkle Jacke
+    f = Figur(dict(name='Der Mann', makro=dict(gender=1, age=.62, muscle=.72, weight=.66, height=.60), form={**GROSS, 'head/head-square': 1.0, 'head/head-fat-incr': .3, 'nose/nose-scale-horiz-incr': 1.1, 'nose/nose-hump-incr': .5, 'chin/chin-width-incr': 1.0, 'chin/chin-jaw-drop-incr': .4, 'mouth/mouth-scale-horiz-incr': .8}, farben=dict(haut='#d3a98c', lippe='#94594f', wange='#b8705c', ringstark=.9, ring='#5e4048')))
+    f.striche_gesicht(falten=2, ringe=2, stirn=2, brauen=.085, braue='#241a18', form='boese'); schweiss(f); f.augen(rp=.12, ri=.33, iris='#4a5a62').mund(zahn='#e2d8bc', gross=1.1); bart(f, '#3a302c')
+    f.haar(dict(pony=44, seite=8, hinten=-18, stirn=50, farbe='#2b2422', wild=.3, dicke=.035, reihen=2))
+    return f.kleid('toigo_fisherman_sweater', ['#4a2f3a'], lift=.08, falten=.05).kleid('toigo_wool_pants', ['#2a2b30']).kleid('toigo_ankle_boots_male', ['#141214'])
+
 # ------------------------------------------------------------------ Zubehoer
 def mantel(f, farbe, ab, bis, weite, saum=None, mu=None):
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6), ab, farbe, saum=saum, falten=.03, glatt=5, mu=mu); rock(f, bis, weite, farbe, saum=saum, kante=1., mu=mu); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*ab*.6
