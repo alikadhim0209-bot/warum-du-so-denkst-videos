@@ -1,4 +1,4 @@
-"""Ton fuer "Wie jede Nacht": Stimmen + echte Geraeusche (Sammlung klaenge/KATALOG.json, ElevenLabs) + eigenes Klaviermotiv.  python3 ton-taxi.py <build> <klangordner> -> roh.wav"""
+"""Ton fuer "Wie jede Nacht": Stimmen, Geraeusche (alle ElevenLabs) und Musik des Nutzers. Nichts wird selbst erzeugt, nur Aufnahmen werden nachbearbeitet (Hall, Filter, Blenden, Tonhoehe).  python3 ton-taxi.py <build> <klangordner> <musikordner> -> roh.wav"""
 import json, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(13)
@@ -18,16 +18,6 @@ def leg(t, x, g=1, pan=0, ziel=None):
     ziel[i:i+len(x)] += x*g
 def hall(x, d=.7, hell=4500, g=.25): h = filt(rausch(d)*np.exp(-zeit(d)*6.9/d), 180, hell); h /= np.sqrt((h**2).sum()); return x + g*fftconvolve(x, h)[:len(x)]
 lang = lambda x, d: np.pad(x, (0, int(d*SR)))
-def ton(f, d, k=9): t = zeit(d); return (np.sin(2*np.pi*f*t) + .3*np.sin(4*np.pi*f*t))*np.exp(-t*k)
-def schlag(f=46, d=1.6, hart=.5): t = zeit(d); return hall(np.sin(2*np.pi*(f*t + 34*(1 - np.exp(-t*22))/22))*np.exp(-t*3.2) + hart*filt(rausch(d)*np.exp(-t*26), 60, 1500), 1.2, 2200, .3)
-klack = lambda f=900, d=.05: filt(rausch(d)*np.exp(-zeit(d)*90), f, 6000)
-stoff = lambda d=.3: filt(rausch(d)*np.hanning(int(d*SR)), 250, 2400)
-atem = lambda d, lo=500, hi=2600: filt(rausch(d)*np.sin(np.pi*zeit(d)/d)**2, lo, hi)
-def streich(fs, d, auf=.1, ab=.4, zitter=.004, hell=3800):
-    t = zeit(d); y = np.zeros((len(t), 2))
-    for i, f in enumerate(fs):
-        for s in range(2): ph = 2*np.pi*np.cumsum(f*(1 + zitter*np.sin(2*np.pi*(5 + i*.37 + s*.2)*t + i) + .0015*(s*2 - 1)))/SR; y[:, (i + s) % 2] += sum(np.sin(ph*h + i*h)/h**1.15 for h in range(1, 9))
-    g = np.clip(t/auf, 0, 1)**1.6*np.clip((d - t)/ab, 0, 1); return np.stack([filt(y[:, c]*g, 120, hell) for c in (0, 1)], 1)/len(fs)
 # ---- Stimmen
 tele = lambda x: np.tanh(filt(x, 420, 3100, 4)*3.4)*.42
 st = np.zeros((N, 2)); PAN = dict(lea=-.10, echo=-.10, taxi=.10, zentrale=.05)
@@ -55,14 +45,14 @@ def teppich(n, von, bis, saat):   # lange Aufnahme mit weichen Uebergaengen an w
 fahrt = glatt(kurve([[0, .25], [a('T0', .3), .25], [a('L1', .6), .8], [a('ABBIEGEN', -.8), .8], [a('ABBIEGEN'), .6], [a('T7'), .95], [a('T9'), 1], [a('T10'), .75], [a('LEER', .8), .55], [a('LEER', 2.2), .08], [a('WIEDER'), .08], [a('WIEDER', .1), 0], [a('E0', -.2), 0], [a('E0'), .25], [D, .25]]), 300)
 draus = kurve([[0, 0], [a('T2', -.15), 0], [a('T2', -.14), 1], [a('L3', -.2), 1], [a('L3', -.19), 0], [w('T10', 8) - .12, 0], [w('T10', 8) - .11, 1], [a('L11', -.2), 1], [a('L11', -.19), 0], [a('WIEDER'), 0], [a('WIEDER', .02), 1], [a('E0', -.12), 1], [a('E0', -.11), 0], [D, 0]]); draus = glatt(draus, 60)
 da = kurve([[0, 1], [schwarz, 1], [schwarz + .03, 0], [D, 0]])
-r = (teppich('auto_innen', 1, 24.5, 1)*(fahrt*10**(-35/20))[:, None] + teppich('regen_fenster', .5, 24.5, 2)*(10**(-41/20) + draus*10**(-37/20))[:, None])*da[:, None]
+r = teppich('auto_innen', 1, 24.5, 1)*(fahrt*10**(-37/20))[:, None] + teppich('regen_fenster', .5, 24.5, 2)*(10**(-46/20) + draus*10**(-39/20))[:, None]; r = np.stack([filt(r[:, c], 40, 750) for c in (0, 1)], 1)*da[:, None]   # nur dumpf und leise
 # ---- Geraeusche, jedes auf seiner Bewegung
 schl = [0]
 def schlag_(t, g):   # tiefer Schlag, jedes Mal etwas anders gestimmt
     schl[0] += 1; K_(t, 'schlag_tief', 0, 2.6 if g < .6 else 4.5, -21 + 20*np.log10(g/.5), v=(.92, 1.06, .85, 1.0, .97, 1.12, .89)[schl[0] % 7], aus=2.0)
 def schreck_(t, db, v=1.): K_(t - .05, 'schreck', 0, None, db, v=v, aus=.4)
 def atemf(t, k, db=-33): K_(t, 'atem_frau', *((.05, 1.15), (1.5, 2.8), (3.15, 4.05), (4.45, 5.7), (6.05, 7.5))[k], db, -.2, ein=.05, aus=.2)
-K_(.0, 'autotuer_zu', .44, None, -17, -.4); schlag_(.04, .26)
+K_(.0, 'autotuer_zu', .44, None, -23, -.4, ein=.02)
 schlag_(w('T0', 0) - .08, .26)
 K_(a('GURT', -.10), 'stoff', .1, .85, -34, -.3, aus=.2); K_(a('GURT', .40), 'gurt_klickt', .19, .5, -37, -.4, v=1.3); K_(a('GURT', .52), 'gurt_zieht', 0, None, -27, -.3, v=.95); K_(a('GURT', 1.68), 'gurt_klickt', .19, None, -18, -.2)
 K_(a('L2', -.1), 'stoff', 1.0, 1.7, -35, -.3, aus=.2); atemf(w('L2', 4) - .9, 3, -36); K_(w('L3', 0) - .1, 'stoff', 1.9, 2.5, -38, -.2, aus=.2)
@@ -77,9 +67,9 @@ schlag_(w('L8', 6) - .06, .38); schlag_(a('T8', -.06), .32)
 K_(a('RUETTELN', .02), 'klinke_ruettelt', .36, 1.95, -23, -.6); K_(a('RUETTELN', 1.62), 'klinke_ruettelt', 2.06, 3.6, -27, -.6, aus=.3); schlag_(a('RUETTELN'), .38); schlag_(w('L9', 5) - .08, .40); schreck_(w('L9', 5), -24, 1.12)
 schlag_(w('T9', 8) - .1, .22); atemf(a('L10', -.95), 2, -33)
 schlag_(w('T10', 3) - .08, .42); K_(w('T10', 8) - .3, 'donner', .85, 5.0, -27, aus=1.2)
-K_(w('T11', 5) - 1.6, 'spannung_steigt', 1.4, 5.6, -30, 0, mus, ein=.4, aus=.6); schlag_(e('T11', -.45), .52)
+K_(w('T11', 5) - 1.6, 'spannung_steigt', 1.4, 5.6, -30, 0, fx, ein=.4, aus=.6); schlag_(e('T11', -.45), .52)
 schlag_(a('BRUECKE', -.02), .50); K_(a('T12', -.55), 'atem_mann', .2, 1.2, -36, .2, ein=.1, aus=.4); schlag_(a('T12', -.1), .32); atemf(a('L13', -1.0), 1, -31)
-tq = a('LEER', .72); K_(tq - 4.42/1.15, 'spannung_steigt', .1, 5.0, -21, 0, mus, v=1.15, ein=.5, aus=.05)   # steigt an, bis das Licht ausgeht
+tq = a('LEER', .72); K_(tq - 4.42/1.15, 'spannung_steigt', .1, 5.0, -21, 0, fx, v=1.15, ein=.5, aus=.05)   # steigt an, bis das Licht ausgeht
 K_(a('LEER', .52), 'neonroehre', .66, 1.5, -31, aus=.1); schlag_(a('LEER', .72), .75); schreck_(a('LEER', 1.45), -21, .9)
 TR = [(.10, .50), (2.12, 2.6), (3.92, 4.4), (6.25, 6.6), (8.36, 8.75), (6.58, 7.0)]
 for k, o in enumerate((1.95, 2.75, 3.3, 3.95, 4.6, 6.4, 7.3)): K_(a('LEER') + o, 'wassertropfen', *TR[k % 6], -29, -.3, v=1 + .05*(k % 3), aus=.12)
@@ -91,14 +81,27 @@ def herz(v, b, s0, s1, g0, g1):
     t, k = v, 0
     while t < b - .2: q = (t - v)/(b - v); c = (0, 2.74, 5.62)[k % 3]; g = 20*np.log10((g0 + (g1 - g0)*q)/.4) - 26; K_(t, 'herzschlag', c, c + .26, g, aus=.08); K_(t + .20, 'herzschlag', c + .30, c + .75, g - 3, aus=.15); t += s0 + (s1 - s0)*q; k += 1
 herz(a('L6'), a('ABBIEGEN'), .95, .82, .14, .28); herz(a('L8'), e('T9'), .74, .60, .26, .44); herz(a('L11'), a('LEER', .5), .92, .62, .18, .46)
-# ---- Musikbett: dunkler Klang aus der Sammlung, langsames Klaviermotiv ("Lindenweg")
-stk = kurve([[0, .8], [a('L1'), .7], [a('L2'), .6], [a('L3'), .7], [a('FUNK', -.05), .8], [a('FUNK', .1), .3], [e('Z0'), .5], [a('T3', .5), .9], [a('T4'), .8], [a('L5'), .6], [a('T6'), .9], [a('ABBIEGEN'), 1.2], [a('L8'), 1.2], [a('RUETTELN'), 1.4], [a('T9', 1.5), 1.2], [a('L10'), .4], [a('T10'), .7], [a('L11'), .8], [a('T11'), 1.0], [a('BRUECKE'), 1.3], [a('T12'), 1.2], [a('L13'), .7], [a('LEER', .7), 1.4], [a('LEER', .8), .15], [a('LEER', 3), .4], [a('T13'), .5], [a('WIEDER'), .8], [schwarz - .02, 1.4], [schwarz, 0], [D, 0]])
-mus += teppich('drone_dunkel', 5, 26, 5)*(stk*10**(-35/20))[:, None]
-def klavier(t, g, tempo=1., st_=1.):
-    for f, o in ((330, 0), (494, .6), (392, 1.2), (370, 2.1), (247, 2.7)): x = sum(ton(f*st_*h, 2.2, 1.9 + 1.4*h)*q for h, q in ((1, 1), (2.003, .3), (3.01, .1))); leg(t + o*tempo, hall(lang(x, .6), 2.0, 3800, .5), g, .15, mus)
-klavier(a('T5', -.2), .024); klavier(a('T10', .1), .022, 1.2); klavier(a('L13', .2), .030, 1.25); klavier(a('T13', -.6), .026, 1.2); klavier(a('WIEDER', .3), .040, 1.0, .985); klavier(schwarz + 1.0, .050, .9)
-m = st*.92 + mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.62 + .38*duck[:, None]); m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
-m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT'); q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
-print('Stimme %.1f dB, Musik+Wagen %.1f, Effekte %.1f, Spitze %.2f' % (q(st), q(mus + r), q(fx), np.abs(m).max()))
-sb = lambda x: filt(filt(x.mean(1), 300), None, 4000); s1, s2 = sb(st*.92), sb(mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.62 + .38*duck[:, None]))
-print('Abstand Stimme dB:', ' '.join(f"{k}:{q(s1[int(z['a']*SR):int(z['b']*SR)]) - q(s2[int(z['a']*SR):int(z['b']*SR)]):.0f}" for k, z in Z.items() if z.get('w')))
+# ---- Musik: nur Stuecke des Nutzers, dazu ein Klavierton von ElevenLabs (eine Aufnahme, andere Tonhoehen)
+def stueck(t0, t1, name, ab, db, ein=2., aus=2.):
+    """Musik von t0 bis t1 ab Sekunde ab, Lautheit geglaettet und auf db (Mittel) gesetzt"""
+    x = sf.read(f'{sys.argv[3]}/{name}.wav', start=int(ab*SR), frames=int((t1 - t0)*SR))[0]; assert len(x) >= int((t1 - t0)*SR) - 1, (name, ab, t1 - t0); x = np.stack([filt(x[:, c], 40, 5500) for c in (0, 1)], 1)
+    h = np.sqrt(glatt((x**2).mean(1), 3000).clip(1e-9)); x *= ((h/np.median(h))**-.65)[:, None]; x *= 10**(db/20)/np.sqrt((x**2).mean()); n1, n2 = int(ein*SR), int(aus*SR); x[:n1] *= np.linspace(0, 1, n1)[:, None]**1.5; x[-n2:] *= np.linspace(1, 0, n2)[:, None]; leg(t0, x, 1, 0, mus)
+for q in [(1.0, a('FUNK', -.05), 'unten', 5, -40, 5, .2), (a('T3', .3), a('T5', -.2), 'steigt', 30, -39, 2, 1.2), (a('T5', .8), a('RUETTELN', -.05), 'doppel', 255, -38, 3, .15), (a('RUETTELN'), a('L10', -.3), 'musik', 28, -33, .05, .5),
+          (a('T10', .5), a('BRUECKE', -.05), 'steigt', 72, -37, 2, .1), (a('BRUECKE'), a('L13', -.3), 'unten', 62, -33, .1, .6), (a('L13', -.1), a('LEER', .74), 'steigt', 106, -34, 1, .03), (a('LEER', 3), schwarz, 'doppel', 568, -37, 2.5, .04)]: stueck(*q)
+def klavier(t, db, tempo=1., st_=1.):
+    for f, o in ((330, 0), (494, .6), (392, 1.2), (370, 2.1), (247, 2.7)): x = klang('klavier_ton', 0, 3.4*f*st_/425.3, db, v=f*st_/425.3, ein=.002, aus=.9); leg(t + o*tempo, np.stack([hall(lang(x[:, c], .6), 2.0, 3800, .5) for c in (0, 1)], 1), 1, 0, mus)
+klavier(a('T5', -.2), -32); klavier(a('T10', .1), -33, 1.2); klavier(a('L13', .2), -31, 1.25); klavier(a('T13', -.6), -31, 1.2); klavier(a('WIEDER', .3), -28, 1.0, .985); klavier(schwarz + 1.0, -25, .9)
+# ---- Mischung: je Satz Musik+Raum 22 dB und Geraeusche 13 dB unter die Stimme, Anfang ruhig eingeblendet
+q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sb = lambda x: filt(filt(x.mean(1), 300), None, 4000); s1 = sb(st*.95); SATZ = [(k, z) for k, z in Z.items() if z.get('w')]; stueck_ = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
+def senke(x, ziel, tief):
+    s2 = sb(x); g = np.ones(N)
+    for k, z in SATZ: f = min(0, q(stueck_(s1, z)) - q(stueck_(s2, z)) - ziel); g = np.minimum(g, np.interp(T, [z['a'] - .3, z['a'] - .02, z['b'], z['b'] + .5], [1, 10**(max(f, -tief)/20), 10**(max(f, -tief)/20), 1]))
+    x *= g[:, None]
+grund = mus*(.55 + .45*duck[:, None]) + r*(.6 + .4*duck[:, None]); fx *= (.55 + .45*duck[:, None]); an = int(2.5*SR); grund[:an] *= np.linspace(0, 1, an)[:, None]; laut = np.mean([q(stueck_(s1, z)) for _, z in SATZ]); hg = 10*np.log10(glatt(sb(grund)**2, 400).clip(1e-12)); grund *= glatt(10**(np.minimum(0, laut - 17 - hg)/20), 150)[:, None]   # auch in Pausen nie naeher als rund 15 dB
+senke(grund, 23, 16); senke(fx, 13, 8)
+m = st*.95 + grund + fx; m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
+m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT')
+frei = np.ones(N, bool)
+for k, z in SATZ: frei[max(0, int((z['a'] - .1)*SR)):int((z['b'] + .3)*SR)] = False
+s2, s3 = sb(grund), sb(fx); laut = np.mean([q(stueck_(s1, z)) for _, z in SATZ]); B1 = SR//2; pa = [q(s2[i:i+B1]) for i in range(0, N - B1, B1) if frei[i:i+B1].all()]
+print('Musik+Raum unter Stimme, je Satz:', ' '.join(f'{k}:{q(stueck_(s1, z)) - q(stueck_(s2, z)):.0f}' for k, z in SATZ)); print('Geraeusche unter Stimme:', ' '.join(f'{k}:{q(stueck_(s1, z)) - q(stueck_(s3, z)):.0f}' for k, z in SATZ)); print('Pausen: Musik+Raum mindestens %.0f dB unter der Stimme' % (laut - max(pa)))
