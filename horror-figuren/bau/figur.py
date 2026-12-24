@@ -72,6 +72,27 @@ def kurve(P, n):
     a, b, c, d = Q[i], Q[i+1], Q[i+2], Q[i+3]
     return .5*(2*b + (c-a)*u + (2*a-5*b+4*c-d)*u**2 + (3*b-a-3*c+d)*u**3)
 
+def nagelplatte(P, N, W, q, farbe, rand):
+    """Ein Nagel als glatte, leicht gewoelbte Platte mit ovalem Rand (das grobe Hautnetz ergaebe eine gezackte Umrisslinie). P, N, W, q: Hautpunkte unter dem Nagel, q = Lage 0 (Nagelbett)..1 (Spitze)."""
+    m = P.mean(0); n = N.mean(0); n /= np.linalg.norm(n); d = (P - m).T @ (q - q.mean()); d -= n*(d @ n); d /= np.linalg.norm(d); b = np.cross(d, n)
+    X = np.stack([(P - m) @ b, (P - m) @ d, (P - m) @ n], 1); lo, hi = np.percentile(X[:, :2], [4, 96], 0); mi, r = (lo + hi)/2, (hi - lo)/2*1.04
+    f = lambda x, y: np.stack([x*0 + 1, x, y, x*x, x*y, y*y], 1); K = np.linalg.lstsq(f(X[:, 0], X[:, 1]), X[:, 2], rcond=None)[0]; hub = np.clip((X[:, 2] - f(X[:, 0], X[:, 1]) @ K).max(), .002, .008) + .003
+    R = np.array([0, .3, .55, .72, .84, .93, 1., 1.05]); w = np.linspace(0, 2*np.pi, 28, endpoint=False); V, C, G = [], [], []
+    for i, k in enumerate(R):
+        for a in w[:1] if i == 0 else w:
+            u, v = np.cos(a), np.sin(a); ex = 2/(2.7 if v > 0 else 3.1); x = np.sign(u)*abs(u)**ex*k; y = np.sign(v)*abs(v)**ex*k; px, py = mi + r*[x, y]
+            z = float((f(np.array([px]), np.array([py])) @ K)[0]) + hub - (.016 if i == len(R) - 1 else .003*k**4); V.append(m + b*px + d*py + n*z)
+            g = np.array([px, py]); gx = K[1] + 2*K[3]*g[0] + K[4]*g[1]; gy = K[2] + K[4]*g[0] + 2*K[5]*g[1]; t = n - b*gx - d*gy; G.append(t/np.linalg.norm(t))
+            s = np.clip((y - (.74 - .16*x*x))/.05, 0, 1); C.append(farbe*(1 - s) + rand*s)
+    A = len(w); T = [(0, 1 + j, 1 + (j + 1) % A) for j in range(A)]
+    for i in range(1, len(R) - 1):
+        o, p = 1 + (i - 1)*A, 1 + i*A
+        for j in range(A): k = (j + 1) % A; T += [(o + j, p + j, p + k), (o + j, p + k, o + k)]
+    V, T = np.array(V), np.array(T); q0 = np.cross(V[T[0][1]] - V[T[0][0]], V[T[0][2]] - V[T[0][0]])
+    if q0 @ n < 0: T = T[:, ::-1]
+    g = 1/(((V[:, None] - P[None])**2).sum(2) + 1e-5); g /= g.sum(1, keepdims=True)
+    return Teil(V, T, np.array(C), g @ W, N=np.array(G), kante=.6)
+
 class Striche:
     """Sammelt Tuschestriche (Baender auf der Haut)."""
     def __init__(s): s.I = []; s.B = []; s.T = []; s.C = []; s.H = []; s.n = 0; s.G = []
@@ -415,13 +436,11 @@ class Figur:
         if sichtbar is not None: T = T[sichtbar(s.V)[T].all(1)]
         # Fingernaegel als eigene Flaechen: heller und rosiger als die Haut, heller Rand vorn. farben: nagel, nagelrand (z. B. Nagellack); nagel=None laesst sie weg
         if s.f.get('nagel', 1) is not None:
-            hf = lambda I: s.hautfarbe[I].mean(0); da = {tuple(sorted(t)) for t in T.tolist()}; raus = set()
+            da = {tuple(sorted(t)) for t in T.tolist()}
             for Tn, I, q in nagelflaechen():
                 if not all(tuple(sorted(t)) in da for t in Tn.tolist()): continue
-                raus |= {tuple(sorted(t)) for t in Tn.tolist()}; H = hf(I); c = hexc(s.f['nagel']) if s.f.get('nagel') else np.clip(H*[1.08, .94, .96] + [.09, .06, .075], 0, 1); e = hexc(s.f['nagelrand']) if s.f.get('nagelrand') else c if s.f.get('nagel') else np.clip(H*.35 + .65*np.array([.97, .95, .91]), 0, 1)
-                k = np.clip((q - .72)/.05, 0, 1)[:, None]; inv = np.searchsorted(I, Tn) if (np.diff(I) > 0).all() else np.vectorize({v: i for i, v in enumerate(I.tolist())}.get)(Tn)
-                s.dazu('naegel', Teil(s.V[I] + s.Nk[I]*.004, inv, c*(1 - k) + e*k, s.W[I], N=s.Nk[I], kante=.6))
-            if raus: T = T[[tuple(sorted(t)) not in raus for t in T.tolist()]]
+                H = s.hautfarbe[I].mean(0); c = hexc(s.f['nagel']) if s.f.get('nagel') else np.clip(H*[1.08, .94, .96] + [.09, .06, .075], 0, 1); e = hexc(s.f['nagelrand']) if s.f.get('nagelrand') else c if s.f.get('nagel') else np.clip(H*.35 + .65*np.array([.97, .95, .91]), 0, 1)
+                s.dazu('naegel', nagelplatte(s.V[I], s.Nk[I], s.W[I], q, c, e))
         c = s.V[T].mean(1); hy = s.g('Neck')[1]; kopf = np.isin(T, np.where(s.W0[:, s.names.index('mixamorig:Head')] > .3)[0]).any(1); out = []
         for nm, q, mm in (('kopf', T[kopf], s.M), ('koerper', T[~kopf], {})):
             if not len(q): continue
