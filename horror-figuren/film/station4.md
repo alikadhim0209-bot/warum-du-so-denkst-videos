@@ -329,5 +329,8 @@ Gesprochener Text mit Angaben für die Stimme: **4.819 Zeichen** (Vera 930, Lena
 
 ## Stand
 **Fertig:** Drehbuch · Stimmen (`film/stimme/station4-*`; Lena = Emily, Vera = Alina, Tobias = Ben Zimmer, Wolff = Volker) · Figuren (`bau/station4.py`) · Zeitplan (`film/station4.py`, 611,6 s = 10:12, 14.678 Bilder) · Requisiten (`web/requisiten-station4.js`, einzeln groß geprüft) · Foto von Ines (`web/bilder/s4-ines.jpg`).
-**Als Nächstes:** Orte und Einstellungen in `web/film-station4.js`, Testbild jeder Einstellung, Griffe, dann Meldung an den zentralen Chat (Rendern zu dritt), Ton in `film/ton-station4.py`.
+· Orte, 254 Einstellungen, Griffe und Bewegungen (`web/film-station4.js`, `web/regie-station4.js`, `web/orte-station4.js`): Testbild jeder Einstellung angesehen, `pruefe.js` ohne Durchdringung und ohne Sprung in einer Einstellung.
+**Als Nächstes:** Rendern läuft (`FILM=station4 node film/render.js /tmp/s4 <von> <bis>`, überspringt fertige Bilder). Ton ist fertig gemischt: `node film/tritte-station4.js` (Fußaufsätze), `python3 film/ton-station4.py /tmp/s4` (Geräusche aus dem privaten Repo `Claude-AI`, Ordner `klaenge/`, dazu 8 neue). Danach `bash film/fertig-station4.sh /tmp/s4`, ganzen Film prüfen, Meldung an den zentralen Chat. Nichts hochladen.
+
+**Neue Geräusche** (ElevenLabs, flow_id `ZuZpMwuwChID0HTLvCI3`, noch nicht in der Sammlung): schlurfen `6jWy52TKRHyz3XvDJxKx`, wasser_schiesst `EBY81LRT5dIPiQsnPbWO`, schublade `EdMkMtHCKRq9sz7Ro2Hw`, tuerklappe `s9CZ6TOIY3Kp3E9OsUwJ`, tablett `jcf99eO5vmSmSYtQNYdX`, spind `qegL3zXgGcdDKaOTDTOY`, kuli `0XV9vys9WG42CFMEqkZV`, turnschuh `FXbj6wsqCEQxeHdi4SdF`.
 **Schriften:** Patrick Hand (Lena) und Kalam (Tobias), beide freie Lizenz (OFL), Lizenztexte in `web/schrift/`.
