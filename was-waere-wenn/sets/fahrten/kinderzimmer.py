@@ -24,6 +24,7 @@ if any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].spl
         for _o in [_o for _o in bpy.data.objects if _o not in _alt]:
             _o.visible_shadow = False
         Q('cs4', ((-1.35, -1.75, 1.42), (.28, 1.9, .92), 29), ((-.85, -1.5, 1.32), (.34, 1.9, .94), 29))      # ueber DUs Ruecken zur Tuer
+        Q('cse7c', ((.35, -.75, 1.55), (1.2, 2.4, 1.5), 27), ((.5, -.6, 1.55), (1.2, 2.4, 1.5), 27))      # Folge 7 Teil C, Kapitel 16: DU am Fenster
         Q('cs5', ((.62, 3.42, 1.28), (-.42, .0, .82), 27))                                               # aus dem Flur zurueck (steht)
         Q('cs6', ((-.42, .95, 1.22), (.5, 3.0, 1.0), 30), ((-.25, 1.25, 1.16), (.5, 3.0, 1.0), 30))           # Opa in der Tuer, nah
 

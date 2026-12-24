@@ -13,7 +13,7 @@ module.exports = (S, T) => {
   const draussen = (k, o = {}) => { k.prop('e7_klappe', { welt: [.55, 4.58, 1.21], schatten: 0 }); H.fleck(k, [.15, 3.88, .14], { richtung: 168, a: .45 }); k.prop('e7_rad', { welt: [-1.45, 4.55, .14], blick: 0, staender: 1, schloesser: 2 }); k.prop('e7_tasche', { welt: [.1, 4.35, .14], art: 'liegt', offen: 1 }); };
   const oben = (k, o = {}) => H.fenster(k, 'du14p', [-1.1, 7.95, 3.86], -90, { noblink: true, behind: (c, i) => { c.beginPath(); c.rect(-900, i.hip[1] - 1500, 1800, 1500); c.clip(); }, ...o });   // unterhalb der Huefte abgeschnitten, sonst schauen die Fuesse unter dem Blumenkasten heraus
   // rechts neben dem Fenster am Schreibtisch, Haende auf der Tischplatte vor dem Fensterbrett (das Brett liegt auf Kinnhoehe); so bleibt das Fenster frei und man sieht das Gesicht von der Seite
-  const amFenster = (k, o = {}) => H.du(k, [2.2, 1.6, 0], 130, { n: 'du14p', arms: SIMS, ...o });
+  const amFenster = (k, o = {}) => H.du(k, [.62, 1.38, 0], 14, { n: 'du14p', arms: 'down', ...o });
   const SIMS = { L: [.0, .27, 'relax', 0, 'front', undefined, .8], R: [.0, .27, 'relax', 0, 'front', undefined, .85] };
   // Ein Blatt faellt langsam durchs Bild (Bildpunkte der Kulisse)
   const blatt = (k, x, y, vy, g = 1) => k.draw(c => { const t = k.t; c.save(); c.translate(x + Math.sin(t * 2.4) * 46 * g + t * 26 * g, y + vy * t + Math.cos(t * 4.8) * 7 * g); c.rotate(Math.sin(t * 2.4 + .8) * .7); c.scale(g, g); shape(c, smooth([[-26, 0], [-10, -13], [14, -10], [30, 0], [14, 11], [-10, 12]]), '#a8803a', { lw: 5, sh: false }); line(c, [[-22, 0], [22, 0]], 3, '#6d4a20'); c.restore(); });
@@ -41,7 +41,7 @@ module.exports = (S, T) => {
   // 4 Wecker 5:58
   Z(3, 'KZ.e2b6', k => { k.prop('e7_uhr', { welt: [-.36, 2.1, .635], art: 'wecker', h: 5, m: 58, s: .48, schatten: 0 }); for (let i = 0; i < 3; i++) k.sfx('tick', .3 + i * .6, .35); }, { weg: .5, off: .55, cam: [[0, 800, 500, 1.1], [2, 800, 500, 1.18, 'lin']] });
   // 5 DU wach am Fenster
-  Z([3, 'wach'], 'KZ.cs4', k => { amFenster(k); }, { weg: [0, .35, 'lin'] });
+  Z([3, 'wach'], 'KZ.cse7c', k => { amFenster(k); }, { weg: [0, .35, 'lin'] });
   // 6 Von draussen: Kasten, oben klein DU
   Z([3, 'wartest'], 'TO.d_tot', k => { k.sfx('tock', .4, .35); draussen(k); oben(k); }, { weg: [0, .4, 'lin'] });
   // 7 Turmuhr 5:58, dann sechs
@@ -49,7 +49,7 @@ module.exports = (S, T) => {
   // 8 Kein Klapp
   Z([4, 'Kein'], 'TO.d_nah', k => { draussen(k); blatt(k, 620, 250, 150); }, { weg: .5, cam: [[0, 960, 540, 1], [1.4, 975, 545, 1.05, 'lin']] });
   // 9 Der Kopf geht langsam nach unten, zum Zaun
-  Z(5, 'KZ.cs4', k => { amFenster(k, { pitch: [[0, 0], [.15, 0], [.7, .5]], look: [[0, 0, 0], [.5, 0, 1]], noblink: true }); }, { weg: .8, cam: [1090, 480, 1.17], mood: 'pause' });
+  Z(5, 'KZ.cse7c', k => { amFenster(k, { pitch: [[0, 0], [.15, 0], [.7, .5]], look: [[0, 0, 0], [.5, 0, 1]], noblink: true }); }, { weg: 1, cam: [[0, 960, 575, 1.05], [1, 960, 580, 1.09, 'lin']], mood: 'pause' });
   // 10 Wer die Zeitung austraegt: DU guckt von oben auf Rad und Tasche, sonst niemand
   Z([5, 'wer'], 'TO.d_tot', k => { draussen(k); oben(k, { look: [-.1, 1], pitch: .4 }); blatt(k, 860, 330, 120, .7); }, { weg: .6, cam: [[0, 940, 540, 1.02], [2, 880, 545, 1.09, 'lin']] });
   // 11 Freitag, 6:20. DU platzt herein
