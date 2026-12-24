@@ -28,6 +28,17 @@ if ANSICHT == 'a':
             _e.location.x = _x + _r * .42 * (1 - _i / 8)
             bpy.context.view_layer.update()
             Q(ART + 'ks%d' % _i, ((-.35, -1.75, .62), (.3, .2, .34), 37), flicken=0)
+    if ART == 'y':                                                                                           # Epilog: Koffer steht nicht mehr im Flur
+        Q('yk1', ((-1.5, -2.9, 1.35), (.45, .4, .95), 28), ((-.9, -3.0, 1.3), (.5, .4, .95), 28))
+        Q('yk6', ((.0, -.85, 1.25), (.3, .3, .76), 34), ((.12, -.8, 1.2), (.3, .3, .76), 34))
+        Q('yk5', ((-.35, -1.75, .62), (.3, .2, .34), 37))
+        _e = STUEHLE[1][0]                                                                                   # Petersens Stuhl rutscht raus: ys0 (am Tisch) ... ys15 (Platz), je ein stehendes Bild
+        while _e.parent: _e = _e.parent
+        _x = _e.location.x
+        for _i in range(16):
+            _e.location.x = _x - .42 * (1 - _i / 15); bpy.context.view_layer.update()
+            Q('ys%d' % _i, ((-.35, -1.75, .62), (.3, .2, .34), 37))
+        _e.location.x = _x; bpy.context.view_layer.update()
     Q('tk7', ((2.25, 3.55, 1.5), (.35, .2, .8), 28), ((2.1, 3.0, 1.45), (.3, .2, .8), 28))                  # aus dem Flur in die Kueche
 if ANSICHT == 'b':
     for _p in 'tane':
