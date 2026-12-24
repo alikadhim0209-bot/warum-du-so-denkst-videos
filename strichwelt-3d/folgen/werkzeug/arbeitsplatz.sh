@@ -2,7 +2,7 @@
 # arbeitsplatz.sh FOLGE            richtet arbeit/regie_FOLGE ein (Baukasten + Stand der Folge) und installiert, was fehlt
 # arbeitsplatz.sh FOLGE sichern "Nachricht"   eigene Aenderungen -> stand/FOLGE, commit, Abgleich mit der Partnerperson, push; danach ist der Arbeitsplatz wieder aktuell
 set -u; K=$1; Z=$(cd "$(dirname "$0")/.." && pwd); A=$Z/arbeit/regie_$K; B=claude/gallant-cray-98u9z0
-holen() { mkdir -p $A; cp -r $Z/src $Z/ton $Z/*.md $Z/*.json $A/; cp -r $Z/stand/$K/. $A/; }
+holen() { mkdir -p $A; cp -r $Z/src $Z/ton $Z/*.md $Z/*.json $A/; cp $Z/stand/$K/*.md $A/ 2>/dev/null; for o in src ton; do find $Z/stand/$K/$o -maxdepth 1 -type f -name "$K*" -exec cp {} $A/$o/ \; 2>/dev/null; done; }
 if [ "${2:-}" = sichern ]; then
   cd $A && find src ton -maxdepth 1 -type f \( -name "$K*.js" -o -name "$K.ton.json" -o -name "${K}_ton.py" \) | while read x; do cmp -s "$x" "$Z/stand/$K/$x" || cp "$x" "$Z/stand/$K/$x"; done
   cd $Z && git add stand/$K && { git diff --cached --quiet || git commit -qm "Strichwelt 3D: $K – ${3:-Zwischenstand}
