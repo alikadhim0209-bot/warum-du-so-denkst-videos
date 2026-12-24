@@ -219,7 +219,7 @@ function wesen(t) {
   else if (t >= TAN_ - .02 && t < TWEG) { for (let i = 0; i < 4; i++) { amFenster(i, t); SP[i].f.obj.visible = true; } }
   if (t >= D('E8', -.32) && t < TWEG) { milo(t); MI.obj.visible = true; }
   if (t >= w0('E11', 'Aber', -.15) && t < D('WAHL', -.10)) { for (const [i, x, z] of [[0, -4.75, 7.55], [3, -5.45, 6.35]]) { frei(i, t, { ort: [x, z, zuAuto(x, z)], rumpf: [[0, [12, 0, i ? 5 : -5, 0, 0, 0]]], krumm: null }); nachHinten(SP[i], t, i); SP[i].f.obj.visible = true; } }
-  if (t >= D('E14', -.35) && t < ENDE) { const x = 2.95, z = 2.9; frei(3, t, { ort: [x, z, zuAuto(x, z)], rumpf: [[0, [14, 0, -8, 0, 0, 0]]] }); H4.obj.visible = true; }
+  if (t >= D('E14', -.35) && t < ENDE) { const x = 2.95, z = 2.9 + .20 * zw(t, D('E14'), ENDE); frei(3, t, { ort: [x, z, zuAuto(x, z)], rumpf: [[0, [14, 0, -8, 0, 0, 0]]] }); H4.obj.visible = true; }
   if (t >= TWEG && t < D('E11')) { ziehen(t); for (const i of [0, 1, 2, 3]) SP[i].f.obj.visible = true; MI.obj.visible = true; }
 }
 
@@ -267,7 +267,7 @@ A(w0('E5', 'Und', -.12), (t, u) => { cam([.0, 1.17, mix(-.34, -.46, u)], [-.03, 
 A(D('KLOPF1', -.22), (t, u) => { const k = K_(1); cam([k.x - .34, k.y + .03, k.z + .24], [k.x, k.y + .02, k.z], 40, .6 ); return { gegen: 'L', ohneFahrer: 1 }; });
 A(K1b - .30, (t, u) => { cam([mix(.62, .52, u), 1.62, mix(5.0, 4.8, u)], [0, .92, .2], 42, .5); return { rundum: 1 }; }, 'aussen');
 // 18 Erinnerung
-A(D('E6', -.12), (t, u) => { nah(T.kopfW, [-.20, .02, .72], [-.15, .01, .62], u, [0, -.03, 0], 34, .6); return {}; });
+A(D('E6', -.12), (t, u) => { const f = max(0, auge().sub(T.kopfP(0, 0, 0)).normalize().x); nah(T.kopfW, [-.20 + .04 * f, .02, .74], [-.15 + .04 * f, .01, .64], u, [.105 * f, -.03, 0], 36, .6); return {}; });
 A(w0('E6', 'geklopft', .30), (t, u) => { cam([mix(.12, .10, u), 1.02, mix(.62, .68, u)], [.045, .945, .925], 32, .5); return { foto: 1 }; });
 A(THEB - .15, (t, u) => { const h = v(HALT_T); cam([mix(.32, .34, u), 1.14, .245], [h.x, h.y - .01, h.z], 48, .5); ohneKopf(); return { pov: 1, gegen: 'L', hk: 1 }; });
 // 19 Vier Muender
@@ -286,7 +286,7 @@ A(D('M1', -.35), (t, u) => { const h = X5.kopfW; cam([.38, 1.17, .52], [h.x, h.y
 A(D('E10', -.30), (t, u) => { cam([mix(2.3, 2.1, u), 1.75, mix(4.7, 4.5, u)], [.1, .95, .5], 44, .5); return { rundum: 1 }; }, 'aussen');
 // Alle vier richten sich auf und drehen die Koepfe zu Milo
 A(TDREH - .04, (t, u) => { cam([mix(.40, .30, u), 2.3, mix(5.1, 4.95, u)], [.05, 1.14, .3], 59, .4); return { rundum: 1 }; }, 'aussen');
-A(TWEG, (t, u) => { const m = PO(X5, 'Spine2'); cam([.12, 1.17, .20], [m.x * .9, .98, m.z], 46, .7); return { pov: 1, haube: 1, ohneFahrer: 1, zieh: m }; });
+A(TWEG, (t, u) => { const m = PO(X5, 'Spine2'); const k = 1 - zw(t, TWEG + .3, TWEG + 1.5); cam([.12, 1.17, .20], [m.x * .9, .98 + .22 * k, m.z], 46 + 13 * k, .7); return { pov: 1, haube: 1, ohneFahrer: 1, zieh: m }; });
 A(D('LEER', .12), (t, u) => { cam([.20, 1.16, mix(.18, .24, u)], [-.9, 1.0, 6], 48, .4); return { pov: 1, haube: 1, ohneFahrer: 1, leer: { u: weich(u * 1.15) } }; });
 // 22 Die Entscheidung
 A(D('E11', -.10), (t, u) => { nah(T.kopfW, [-.22, .01, .70], [-.16, 0, .58], u, [0, -.03, 0], 34, .6); return {}; });
@@ -334,7 +334,7 @@ window.bildAt = (nr) => {
     w.hemi.intensity = (innen ? .95 : 1.25) * tief; mond.intensity = innen ? .55 : 1.5; innenL.intensity = (innen ? 3.4 : 2.0) * fl * zuck * tief * (r.alt || r.nurWesen ? 0 : 1); instL.intensity = innen ? .5 * an : 0; blauL.intensity = innen ? 1.3 : 0;
     scheinw.intensity = (r.alt ? 0 : r.nurWesen ? 5 : r.ohneSpiegel ? 9 : r.zieh ? 11 : r.leer ? 11 * (1 - .85 * r.leer.u) : 26) * mix(1, .62, zw(t, TAUS, TAUS + 1)) * zuck; rueckL.intensity = (r.alt || r.nurWesen ? 0 : innen ? 1.2 : 5.5) * zuck; rotA.visible = lichtA.visible = !innen && !r.alt;
     gesL.intensity = 0; const spotAuf = (p, z, k, f = '#b4ccff') => { gesL.color.set(f); gesL.intensity = k; gesL.position.set(...p); gesL.target.position.set(...z); gesL.target.updateMatrixWorld(); };
-    if (r.gegen === 'L') spotAuf([.2, 1.35, .75], [1.05, 1.15, .32], 3.2, '#ffe2bd'); if (r.hk) { innenL.intensity *= .5; spotAuf([.26, 1.22, .10], [.62, 1.13, .34], .8, '#ffd9b4'); } if (r.gegen === 'R') spotAuf([-.12, 1.18, .55], [-1.05, 1.17, .4], 2.6, '#ffe2bd'); if (r.nah) spotAuf([.22, 1.18, .42], [1.08, 1.18, .3], 2.6, '#ffe2bd'); if (r.gegen === 'H') spotAuf([.12, 1.18, -.62], [-.08, 1.2, -1.5], 1.7, '#ffe2bd'); if (r.haube) { const hoch = t > w0('E8', 'hebt', -.30) && t < D('M1', -.35); spotAuf(hoch ? [.46, 1.42, .72] : [.62, 1.30, .45], hoch ? [.50, 1.20, 1.4] : [.36, 1.15, 1.6], r.leer ? 1 - .8 * r.leer.u : hoch ? 1.9 : 4.2, '#ffe2bd'); } if (r.rundum) spotAuf([.5, 3.0, 5.2], [0, .9, .2], 24, '#b9ccf5'); if (r.alt) spotAuf([1.5, 2.6, 12.5], [-2.0, .4, 7.8], 26, '#dfe9ff'); if (r.zieh) spotAuf([1.6, 1.6, 1.8], [r.zieh.x, .9, r.zieh.z], 8, '#ffeccb'); if (r.nurWesen) spotAuf([2.9, .5, 3.4], [SP[1].kopfW.x, 1.0, SP[1].kopfW.z], 7, '#fff0cf'); if (r.gegen === 'V') spotAuf([-.05, 1.16, .62], [-.74, 1.24, 1.14], 2.2, '#ffe2bd'); if (r.lauern) spotAuf([-7.6, 2.6, 10.6], [-5.0, 1.5, 6.9], 26, '#c4d4f0'); if (r.licht) spotAuf(...r.licht, '#fff0d4'); if (r.oben) spotAuf([0, 6.5, -1], [0, 0, .6], 26, '#a9c0f0');
+    if (r.gegen === 'L') spotAuf([.2, 1.35, .75], [1.05, 1.15, .32], 3.2, '#ffe2bd'); if (r.hk) { innenL.intensity *= .5; spotAuf([.26, 1.22, .10], [.62, 1.13, .34], .8, '#ffd9b4'); } if (r.gegen === 'R') spotAuf([-.12, 1.18, .55], [-1.05, 1.17, .4], 2.6, '#ffe2bd'); if (r.nah) spotAuf([.22, 1.18, .42], [1.08, 1.18, .3], 2.6, '#ffe2bd'); if (r.gegen === 'H') spotAuf([.12, 1.18, -.62], [-.08, 1.2, -1.5], 1.7, '#ffe2bd'); if (r.haube) { const hoch = t > w0('E8', 'hebt', -.30) && t < D('M1', -.35); spotAuf(hoch ? [.46, 1.22, .74] : [.60, 1.20, .45], hoch ? [.44, 1.33, 1.45] : [.36, 1.15, 1.6], r.leer ? 1 - .8 * r.leer.u : hoch ? 1.9 : 4.2, '#ffe2bd'); } if (r.rundum) spotAuf([.5, 3.0, 5.2], [0, .9, .2], 24, '#b9ccf5'); if (r.alt) spotAuf([1.5, 2.6, 12.5], [-2.0, .4, 7.8], 26, '#dfe9ff'); if (r.zieh) spotAuf([1.6, 1.6, 1.8], [r.zieh.x + .1, 1.32, r.zieh.z], 8, '#ffeccb'); if (r.nurWesen) spotAuf([2.9, .5, 3.4], [SP[1].kopfW.x, 1.0, SP[1].kopfW.z], 7, '#fff0cf'); if (r.gegen === 'V') spotAuf([-.05, 1.16, .62], [-.74, 1.24, 1.14], 2.2, '#ffe2bd'); if (r.lauern) spotAuf([-7.6, 2.6, 10.6], [-5.0, 1.5, 6.9], 26, '#c4d4f0'); if (r.licht) spotAuf(...r.licht, '#fff0d4'); if (r.oben) spotAuf([0, 6.5, -1], [0, 0, .6], 26, '#a9c0f0');
     for (const q of raeder) q.rotation.y = -q.userData.sg * s / .305;
     funken(t, fn.ort === 'aussen' ? zw(t, TSCHL + .28, TSCHL + .4) * (1 - zw(t, TLOS - .1, TLOS + .1)) : 0);
     const tank = mix(.16, 0, zw(t, D('E2'), D('E3', .3))), rpm = t < TAUS ? 21 + 2 * ns(t * 1.3, 2) + (t > D('E3', .1) ? 7 * sin(t * 26) : 0) : 21 * (1 - zw(t, TAUS, TAUS + .35)); BAU.malInst(tempo(t) * 3.6 * 1.0, rpm, tank, an, t > D('E2') && (t > D('E3') || (t * 2.2) % 1 < .6));

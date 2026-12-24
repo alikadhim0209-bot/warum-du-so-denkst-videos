@@ -78,7 +78,9 @@ schlag_(W('E2', 'verschwunden', -.05), .36); schlag_(W('E2', 'Abgeschlossen', -.
 # ---- Motor stirbt
 K_(TAUS - 1.0, 'motor_start_1', 4.2, 5.95, -26, 0, v=.8, ein=.3, aus=.4); schlag_(TAUS + .25, .50); atem(a('STILLE', .5), 3, -34)
 schlag_(a('E4', -.22), .55); schreck_(a('E4', -.15), -27, .85); schlag_(a('E4', 1.55), .45); schlag_(a('E4', 3.35), .38)
-for k in range(9): K_(a('E5', -.3) + k*.29, f'schritt_kies_{k % 4 + 1}', .05, .5, -33 + (k % 3), (-.7, .6, .1, -.2)[k % 4], v=.72, aus=.15)
+for k, (q, pan) in enumerate(((-.07, -.45), (.22, .30), (.49, -.45), (.64, .30))): K_(a('E5') + q - .02, f'schritt_kies_{k + 1}', .05, .5, -32 + (k % 2), pan, v=.72, aus=.15)   # genau auf den sichtbaren Fuessen
+schlag_(a('E4', 4.52), .30); schlag_(a('E4', 5.42), .30); schlag_(W('M0', 'Milo', -.10), .40); schlag_(W('E7', 'Eine', -.12), .40)
+for q in (0, .26, .52, .74): schlag_(W('E11', 'wissen', -.28) + q, .20)   # Koepfe drehen sich in vier Rucken
 for q, pan in ((0, .8), (.10, -.8), (.20, .1), (.30, -.2), (.42, .7)): K_(W('E5', 'legen', .33) + q, 'klopfen', .6, .95, -27, pan, v=.6, aus=.12)
 schreck_(W('E5', 'legen', .2), -25, .9); K_(a('KLOPF1', -.2) - 2.1, 'spannung_steigt', 2.2, 4.4, -31, 0, fx, ein=.6, aus=.08)
 schlag_(a('M0', -.1), .60); K_(a('M0', -1.5), 'fluestern_1', 2.8, 4.6, -36, .6, ein=.5, aus=.5); schlag_(W('M0', 'Ich', -.08), .5); schreck_(a('E7', -.28), -29, .8)
