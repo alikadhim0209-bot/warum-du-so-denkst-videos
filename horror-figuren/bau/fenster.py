@@ -5,22 +5,23 @@ import mama as _m
 from mama import *
 FE = {}
 def fe(fn): FE[fn.__name__] = fn; return fn
-exec(inspect.getsource(_m.uniform).replace('POLICE', 'POLIZEI').replace('def uniform', 'def uniform_de').replace('schrift(29)', 'schrift(26)'), _m.__dict__); uniform_de = _m.uniform_de
+_m.WAPPEN = [(0, .15), (.05, .135), (.13, .15), (.135, .08), (.13, .0), (.105, -.07), (.06, -.13), (0, -.17), (-.06, -.13), (-.105, -.07), (-.13, .0), (-.135, .08), (-.13, .15), (-.05, .135)]   # neutrales Wappenschild statt Stern
+exec(inspect.getsource(_m.uniform).replace('POLICE', 'POLIZEI').replace('def uniform', 'def uniform_de').replace('schrift(29)', 'schrift(26)').replace("st = [(np.sin(a)*(.17 if i % 2 else .115), np.cos(a)*(.17 if i % 2 else .115)) for i, a in enumerate(np.linspace(0, 2*np.pi, 15)[:-1])]", 'st = WAPPEN').replace("'#d2b25a'", "'#c9ced6'").replace("'#e9dcae'", "'#2a58a8'"), _m.__dict__); uniform_de = _m.uniform_de
 
 def handtasche(f, farbe='#7a2f3a', dunkel='#521d27'):
     """Umhaengetasche: Riemen von der linken Schulter quer ueber die Brust, Beutel an der rechten Huefte, Klappe, Schnalle, Naht"""
     K = np.vstack([t.V for t in f.teile['kleidung']]); hy, ny = f.g('Hips')[1], f.g('Neck')[1]; sx = f.g('LeftArm')[0]*.52
     def aussen(d, p, br=.22):   # aeusserster Punkt der Kleidung in Richtung d nahe der Ebene durch p
         q = K[(abs(K[:, 1] - p[1]) < br)]; w = (q - p) @ d; s = np.linalg.norm((q - p) - np.outer(w, d), axis=1); w = w[s < .30]; return w.max() if len(w) else .6
-    rx = K[(abs(K[:, 1] - hy) < .25)][:, 0].min(); A = np.array([sx, ny + .05, 0.]); B = np.array([rx - .05, hy + .25, .05]); V = []; T = []; W = []; n = 60
+    rx = K[(abs(K[:, 1] - hy) < .25)][:, 0].min(); A = np.array([sx, ny + .05, 0.]); uk = K[(K[:, 1] > hy - 1.3) & (K[:, 1] < hy + .2) & (abs(K[:, 2] - .1) < .95)][:, 0].min(); B = np.array([min(rx, uk) - .28, hy + .06, .10]); V = []; T = []; W = []; n = 60
     for i in range(n + 1):
         a = 2*np.pi*i/n; u = (1 - np.cos(a))/2; m = A + (B - A)*u; d = np.array([0, 0, 1.]) if a < np.pi else np.array([0, 0, -1.]); s = np.sin(a if a < np.pi else a - np.pi)
-        p = m + d*(aussen(d, np.array([m[0], m[1], 0]))*min(1, s*2.2) + .05); V.append(p); g = glattstufe(m[1:2], hy + .3, ny - 1.2)[0]; W.append(f.nur('Spine2')*g + f.nur('Hips')*(1 - g))
+        p = m + d*(aussen(d, np.array([m[0], m[1], 0]))*min(1, s*2.2) + .05); e_ = glattstufe(np.array([u]), .80, 1.0)[0]; p = p*(1 - e_) + np.array([B[0], p[1]*(1 - e_) + B[1]*e_, B[2] + d[2]*.82])*e_; V.append(p); g = glattstufe(m[1:2], hy + .3, ny - 1.2)[0]; W.append(f.nur('Spine2')*g + f.nur('Hips')*(1 - g))
     V = np.array(V)
     for _ in range(6): V[1:-1] = .5*V[1:-1] + .25*(V[2:] + V[:-2])
     top = K[(abs(K[:, 0] - sx) < .2)][:, 1].max(); V[0] = V[-1] = [sx, top + .06, V[1][2]*.2]; tg = np.gradient(V, axis=0); q = np.cross(tg, V - (V.mean(0)*[1, 0, 1] + V*[0, 1, 0])); q /= np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9); P = np.vstack([V - q*.10, V + q*.10]); T = [t for i in range(n) for t in ((i, i+1, i+n+1), (i+1, i+n+2, i+n+1))]
     f.dazu('riemen', Teil(P, T, hexc(dunkel), np.vstack([W, W]), kante=.8))
-    c = np.array([rx - .30, hy - .55, .10]); w = f.nur('Hips'); tl = lambda b, h, d, p, col, k=1.: f.an('Hips', quader(b, h, d, p, col), name='tasche', kante=k)
+    uk = K[(K[:, 1] > hy - 1.3) & (K[:, 1] < hy + .2) & (abs(K[:, 2] - .1) < .95)][:, 0].min(); c = np.array([min(rx, uk) - .30, hy - .55, .10]); w = f.nur('Hips'); tl = lambda b, h, d, p, col, k=1.: f.an('Hips', quader(b, h, d, p, col), name='tasche', kante=k)
     for i, (dx, k) in enumerate(((0, 1), (.10, .94), (-.10, .94))): tl(.24, 1.15*k, 1.75*k, c + [dx, 0, 0], farbe if i == 0 else dunkel, .9)
     tl(.07, .66, 1.80, c + [-.18, .28, 0], '#8d3a46', .9); tl(.05, .05, 1.70, c + [-.22, -.02, 0], dunkel, .3); tl(.07, .20, .26, c + [-.23, .02, 0], '#d3a94a', .8); tl(.08, .08, .12, c + [-.24, .02, 0], '#8a6a24', .3)
     for z in (-.86, .86): f.an('Hips', dreh([(.10, -.03), (.13, 0), (.10, .03), (.07, 0), (.10, -.03)], 12, p=c + [0, .58, z*.95], farbe='#d3a94a', rot=rotz(90)), name='tasche', kante=.5)
@@ -34,7 +35,7 @@ def mutter_kopf():
     f.haar(dict(pony=23, seite=-2, hinten=-12, farbe='#3a2c2c', breite=18, wild=.8, dicke=.14, scheitel=-22, stirn=40)); feinhaar(f, '#3a2c2c', 8); knoten(f, '#4a3a38', 5); return f
 @fe
 def mutter():      # zu Hause: senfgelber Strickpulli, graue Hose, Hausschuhe
-    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_flats', ['#8a3b46']).kleid('toigo_fisherman_sweater', ['#d49a2e'], lift=.12, falten=.05); return kragenring(f, '#b9811f', .30, 0, .46, .62)
+    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_flats', ['#8a3b46']).kleid('toigo_fisherman_sweater', ['#d49a2e'], lift=.12, falten=.05); hy = f.g('Hips')[1]; t = f.teile['kleidung'][-1]; t.T = t.T[t.V[t.T][:, :, 1].min(1) > hy - .16]; f.huelle(lambda V: region(f, 'Spine', 'Hips', 'UpLeg', ab=.5) & (V[:, 1] > hy - .62) & (V[:, 1] < hy + .40), .42, '#b9811f', glatt=10, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#a87318'), .05); return kragenring(f, '#b9811f', .30, 0, .46, .62)
 @fe
 def mutterm():     # auf der Flucht: roter Wollmantel ueber dem Pulli, Umhaengetasche, feste Schuhe
     f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_ankle_boots_female', ['#3a2a26']); rolli(f, '#d49a2e', .07); mantel(f, '#b5323a', .19, 4.0, .18); knoepfe(f, '#3a1418', 4, .22, True); return handtasche(f, '#3d5a4c', '#263a31')
