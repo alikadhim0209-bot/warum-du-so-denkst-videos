@@ -1,0 +1,33 @@
+// Kapitel 16 karten: Abends in der Kueche. Nein. Die Lampe geht aus.
+module.exports = (S, L) => {
+  const { P } = L, E2 = require('./_ep2.js')(L), { fig } = E2;
+  const T = { L: [.55, .4, 'relax', 0, 'front', 0, .4], R: [.45, .45, 'relax', 0, 'front', 0, .4] };
+  const irmi = (k, o = {}) => fig(k, 'irminass', 2.84, .62, 176, { h: .5, emo: 'calm', arms: T, noblink: false, ...o });
+  const du = (k, o = {}) => fig(k, 'du13', 1.12, .62, 4, { h: .5, emo: 'worried', arms: T, talk: 0, ...o });
+  const lampe = (k, an = .8, o = {}) => k.prop('e2_lampe', { welt: [2.32, .95, .75], s: .62, an, kopf: -78, weit: 520, schatten: 0, ...o });
+  const kanne = k => k.prop('e2_kanne', { welt: [2.42, .5, .76], s: .62, becher: 1, schatten: 0 });
+  const tropf = (k, a) => k.draw(c => { for (let i = 0; i < 4; i++) { const u = (k.t * .8 + i * .27) % 1, x = a.hip[0] + (i - 1.5) * a.r * .32, y = a.hip[1] + u * u * a.r * 1.6; c.beginPath(); c.ellipse(x, y, a.r * .03, a.r * .06, 0, 0, 7); c.fillStyle = `rgba(150,210,255,${1 - u * .5})`; c.fill(); } });
+  const abend = (k, a = .34) => E2.nachtlicht(k, a);
+  const karte = (k, t, s = 3.4, y = 640) => k.screen(c => { const u = k.kf([[0, 60], [.25, 0, 'out']]); c.save(); c.translate(960, y + u); c.rotate(-.03); c.scale(s, s); P.draw(c, 'e2_karte', { text: t }); c.restore(); });
+  S(1, 'kueche_a', { fahrt: 'kueche_e2k6' }, k => { k.mood('ruhig'); k.trans('dissolve', .4); k.weg(0); abend(k); const x = k.kf([[0, 2.0], [2.2, 1.85, 'lin']]), y = k.kf([[0, 2.6], [2.2, 1.7, 'lin']]); k.prop('e2_wagen', { welt: [x, y, 0], s: .5, matratzen: 3, schatten: .5 }); fig(k, 'du13', x - .05, y - .02, -100, { h: .46, emo: 'happy', schatten: 0 }); fig(k, 'pelin', x + .5, y + .3, -110, { legs: 'walk', emo: 'tired', arms: { L: [.7, .3, 'palm', 0, 'front', 0, .4], R: [.7, .3, 'palm', 0, 'front', 0, .4] } }); k.sfx('squeak', .3, .4); });
+  S([1, 'Am'], 'kueche_a', { fahrt: 'kueche_e2k7' }, k => { k.weg([0, .7]); k.mood('traurig'); abend(k); kanne(k); irmi(k); lampe(k); });
+  S([1, 'Aus'], 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); abend(k); const a = irmi(k); tropf(k, a); k.sfx('drip', .3, .6); k.sfx('drip', 1.1, .5); });
+  S([1, 'Vor'], 'kueche_a', { fahrt: 'kueche_e2k8' }, k => { k.weg(0); abend(k); k.prop('e2_kanne', { welt: [2.1, .55, .76], s: .75, becher: 1, schatten: 0 }); k.sfx('drip', .8, .4); });
+  S(2, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); abend(k); tropf(k, irmi(k)); });
+  S([2, 'Steg'], 'kueche_a', { fahrt: 'kueche_e2k5', off: .5 }, k => { k.weg(0); abend(k); du(k, { emo: [[0, 'neutral'], [.5, 'worried']] }); });
+  S(3, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); abend(k); k.cam([[0, 960, 500, 1.06], [k.d, 960, 500, 1.13, 'lin']]); irmi(k); k.sfx('tick', .4, .3); k.sfx('tock', 1.4, .3); });
+  S(4, 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); abend(k); du(k, { emo: 'strain', arms: 'mouth' }); });
+  S([4, 'Ein'], 'kueche_a', { fahrt: 'kueche_e2k1' }, k => { k.weg(.4); abend(k); kanne(k); irmi(k); lampe(k); du(k, { arms: 'mouth' }); });
+  S(5, 'kueche_a', { fahrt: 'kueche_e2k2' }, k => { k.weg(0); abend(k); irmi(k, { emo: 'sad' }); lampe(k); du(k); });
+  S(6, 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); abend(k); const T4 = ['Ja.', 'Abstand\nhalten.', 'Rechnung\nkommt.', 'Nein.']; du(k, { emo: 'worried', look: [.3, .8], pitch: .3, arms: { L: [.5, .2, 'fist', 0, 'front', 0, .4], R: [.35, .25, 'pinch', 0, 'front', 0, .4] }, hold: { L: { p: 'e2_karte', text: T4[Math.floor(k.t / .35) % 4], b: 210, h: 140, gr: 36, s: .7, y: -66 } } }); for (let i = 0; i < 4; i++) k.sfx('swish', i * .35, .25); });
+  S([6, 'Und'], 'kueche_a', { fahrt: 'kueche_e2k1' }, k => { k.weg(.7); abend(k); kanne(k); irmi(k, { look: [-.6, .2] }); lampe(k); du(k, { arms: { L: [.9, .05, 'fist', 0, 'front', 0, .45], R: T.R }, hold: { L: { p: 'e2_karte', text: 'Nein.', s: .5, y: -26 } } }); });
+  S(7, 'kueche_a', { fahrt: 'kueche_e2k3' }, k => { k.weg(0); k.mood('pause'); abend(k); du(k, { emo: 'sad' }); karte(k, 'Nein.'); });
+  S(8, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); k.mood('traurig'); abend(k); irmi(k, { look: k.kf([[0, -.7, .5], [1, -.5, .5], [1.05, -.7, .55], [2, -.5, .55]]), emo: 'calm', pitch: .15 }); });
+  S([8, 'für'], 'kueche_a', { fahrt: 'kueche_e2k3' }, k => { k.weg(0); abend(k); irmi(k); du(k, { emo: 'sad', arms: { L: [.7, .05, 'fist', 0, 'front', 0, .45], R: T.R }, hold: { L: { p: 'e2_karte', text: 'Nein.', s: .5, y: -26 } } }); });
+  S(9, 'kueche_a', { fahrt: 'kueche_e2k4' }, k => { k.weg(0); abend(k); k.cam([[0, 960, 500, 1.1], [k.d, 960, 500, 1.14, 'lin']]); irmi(k, { emo: 'calm' }); });
+  S(10, 'kueche_a', { fahrt: 'kueche_e2k2' }, k => { k.weg(0); abend(k); irmi(k, { emo: [[0, 'neutral'], [1.9, 'sad']], look: [[0, -.6, 0], [2.0, -.2, .8]] }); lampe(k); du(k); });
+  S(11, 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); abend(k); const a = k.w('Ja') - .1, b = k.w('Abstand') - .1, d = k.w('Rechnung') - .1, t = k.t < a ? 'Nein.' : k.t < b ? 'Ja.' : k.t < d ? 'Abstand\nhalten.' : 'Rechnung\nkommt.'; du(k, { emo: 'worried', look: [.3, .8], pitch: .3, arms: { L: [.5, .15, 'fist', 0, 'front', 0, .4], R: [.35, .25, 'pinch', 0, 'front', 0, .4] }, hold: { L: { p: 'e2_karte', text: t, b: 210, h: 140, gr: 36, s: .72, y: -66 } } }); for (const q of [a, b, d]) k.sfx('swish', q, .3); });
+  S(12, 'kueche_a', { fahrt: 'kueche_e2k5' }, k => { k.weg(0); abend(k); k.cam([[0, 960, 500, 1.1], [k.d, 960, 500, 1.18, 'lin']]); du(k, { emo: [[0, 'worried'], [1.2, 'sad']], look: [[0, .3, .6], [1.2, .8, 0]] }); });
+  S(13, 'kueche_a', { fahrt: 'kueche_e2k1' }, k => { k.weg(.8); abend(k); kanne(k); fig(k, 'irminass', 2.7, .8, 180, { emo: 'calm', dy: k.kf([[0, 40], [.7, 0, 'io']]) }); lampe(k); du(k, { emo: 'sad', look: [.8, -.4] }); k.sfx('creak', .2, .5); });
+  S([13, 'Und'], 'kueche_a', { fahrt: 'kueche_e2k2' }, k => { k.weg(0); const w = k.w('aus') - .05, an = k.t < w; abend(k, an ? .34 : .78); fig(k, 'irminass', 2.75, .75, 178, { emo: 'calm', look: [-.5, .7], arms: [[0, T], [w - .8, { L: [.85, .1, 'point1', 0, 'front', 0, .4], R: T.R }], [w + .6, 'down']] }); lampe(k, an ? .8 : 0); du(k, { emo: 'sad' }); k.sfx('click', w, 1); });
+};

@@ -71,8 +71,8 @@ function loadEpisode(ep) {
   const chapters = []; for (const l of tl.lines) { let c = chapters.find(c => c.id === l.ch); if (!c) chapters.push(c = { id: l.ch, lines: [] }); c.lines.push(l); }
   const norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
   const find = (c, from, word, n = 1) => { // from: Startzeit (global)
-    const q = norm(word); let hits = [], k = n;
-    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && norm(w[0]).startsWith(q)) { hits.push(w); if (--k === 0) return w; }
+    const genau = word[0] === '=', roh = w => w.replace(/[^A-Za-zÄÖÜäöüß0-9]/g, ''), q = genau ? roh(word) : norm(word); let hits = [], k = n; // '=Wort': ganzes Wort, Gross/Klein genau
+    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && (genau ? roh(w[0]) === q : norm(w[0]).startsWith(q))) { hits.push(w); if (--k === 0) return w; }
     throw new Error(`Wort "${word}" (${n}.) nicht gefunden in ${c.id} ab ${from.toFixed(2)}`);
   };
   const shots = [];
@@ -286,6 +286,7 @@ function frame(E, ctx, T) {
 }
 // art: undefined = alle Fahrtbilder der Shots berechnen, { zeiten: [...] } = nur diese Sekunden, { grob: true } = nur Stuetzbild (Fehlertest), { ohne: true } = keine
 async function preload(E, shots, art = {}) {
+  if (global.WARTE) await Promise.all(global.WARTE); // Bilder, die eine Folge selbst laedt (z. B. ep02 _ep2.js: Schwan)
   const L = shots || E.shots; for (const s of new Set(L.filter(s => !s.opt.fahrt).map(s => s.set))) await loadPlate(s);
   const L3 = L.filter(s => s.opt.fahrt); if (!L3.length || art.ohne) return;
   if (art.grob) await F3.grobLaden(E, L3); else F3.vorbereiten(E, L3, module.exports, art.zeiten);
