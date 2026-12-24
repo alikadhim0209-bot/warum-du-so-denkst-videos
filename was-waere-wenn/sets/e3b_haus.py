@@ -123,7 +123,7 @@ def spot(loc, ziel, power, c, grad=30, blend=.1, r=.05):
     return o
 
 
-def pflaster(c1='#c9b8a4', c2='#a8968a', fuge='#7f7068', s=3.2):
+def pflaster(c1='#e0c39a', c2='#ba9f8c', fuge='#8a7264', s=3.2):
     """Kopfsteinpflaster als Stoff (Voronoi)."""
     m = bpy.data.materials.new('pflaster')
     m.use_nodes = True
@@ -371,11 +371,16 @@ def marktplatz():
     z = -.17
     box(3, 15, z - .1, 60, 26, .1, pflaster(), 0)
     box(DX, YB + WT + .3, z, 1.9, .62, .15, mat('#cbbba6', .85, noise=.12), .03)      # Trittstein vor der Tuer
-    H5 = (('#f2c25c', '#b9523a', '#3f8f88'), ('#e88a6a', '#8a4a3a', '#fff3dc'), ('#8fc4b4', '#b9523a', '#d9573f'), ('#f0a9b0', '#7a4a5a', '#4f8a5a'), ('#a9c878', '#a5482f', '#8a4b24'), ('#8fb6e0', '#b9523a', '#f3c24a'))
-    for i, (w, r, s) in enumerate(H5):
-        house(-11.5 + i * 5.4, 19 + (i % 2) * .5, 5.1, 5, 5.0 + (i * 2 % 3) * .5, w, r, shutters=s, cols=3, timber=i in (1, 4))
-    for x, h in ((-7, 4.5), (8.6, 4.2)):
-        tree(x, 13.8, h, s=.9)
+    # Suedseite des Marktplatzes wie in obernicken.py, von innen gesehen: links Eckhaus, Post, (Luecke mit Himmel), Zahnarzt, Zoohandlung
+    for x, w, h, wd, dach_, lad, fl, name, aw in ((-8.4, 6.2, 3.4, '#ffdf9e', '#a8553a', '#2f7f78', 1, None, None), (-1.45, 6.2, 5.6, '#ffc9a8', '#e2803f', '#4f8f5a', 2, 'POST', '#ffd23e'),
+                                               (7.6, 6.2, 3.6, '#fff0c4', '#d2573a', '#4a78b8', 1, 'ZAHNARZT', '#8fd0ea'), (14.8, 6.6, 5.6, '#c9e2b8', '#a8553a', '#3d8f86', 2, 'ZOOHANDLUNG', '#4fae5a')):
+        house(x, 22.8, w, 6, h, wd, dach_, shutters=lad, cols=3, floors=fl, timber=fl == 2)
+        if name:
+            for i in range(10):
+                o = box(x - w * .4 + (i + .5) * w * .08, 19.3, 2.35, w * .08, 1.1, .06, mat(aw if i % 2 else '#fff2dc', .9), .01); o.rotation_euler = (math.radians(24), 0, 0)
+            box(x, 19.72, 2.72, w * .62, .1, .5, mat('#fff2dc', .8), .03); text(name, x, 19.65, 2.97, .4, mat('#5a3a4a', .8))
+    for x, h in ((-5.2, 4.2), (11.2, 4.2)):
+        tree(x, 17.6, h, s=.8)
     # Cafetisch mit Schirm, Bank, Blumenkuebel
     cyl(3.6, 10.6, z, .03, 2.4, '#8a5a33'); cyl(3.6, 10.6, 2.0, 1.25, .5, mat('#e8553c', .9), r2=.05, seg=8, smooth=False); cyl(3.6, 10.6, .6, .5, .04, '#fff3dc')
     lamp_post(-1.6, 11.5, 3.4)
@@ -390,30 +395,31 @@ def marktplatz():
     tube(P, .015, '#fff3dc')
     for i, p in enumerate(P[:-1]):
         prism([(-.17, 0), (.17, 0), (0, -.34)], .01, mat(BUNT[i % 5], .8), (p[0] + .25, 12.5, p[2]))
-    cloud(-3, 40, 14, 1.8); cloud(11, 44, 17, 2.2)
+    hedge(1.2, 24, 5.2, 24, 1.2); tree(4.2, 28, 3.4, '#6fb04a'); cloud(2.4, 48, 6.4, 1.2); cloud(-3, 40, 14, 1.8); cloud(11, 44, 17, 2.2)
     return [o for o in bpy.data.objects if o.name not in old]
 
 
 def haustuer(grad=0):
-    """Tuerblatt; Ursprung = Baender (links), Blatt geht nach +x, dreht nach AUSSEN (+y)."""
+    """Tuerblatt wie die Aussentuer in obernicken.py (rot-orange). Ursprung = Baender (von innen gesehen RECHTS, aussen links), Blatt geht nach -x, dreht nach AUSSEN (+y)."""
     def blatt():
-        c, c2 = mat('#2f6db3', .5), mat('#4a8bd0', .5)
+        c, c2 = mat('#e8553c', .5), mat('#f0745a', .5)
         w, h = DW - .03, DH - .03
-        box(w / 2, 0, .015, w, .06, h, c, .012)
+        k = -(w - .09)
+        box(-w / 2, 0, .015, w, .06, h, c, .012)
         for yy in (-1, 1):
             for z, q in ((.2, .62), (1.12, .8)):
                 for s in (-1, 1):
-                    box(w / 2 + s * .235, yy * .032, z, .38, .014, q, c2, .012)
-                    box(w / 2 + s * .235, yy * .038, z + .07, .24, .014, q - .14, c, .01)
-            box(w / 2, yy * .035, .91, .3, .014, .1, MESS(), .008)                # Briefschlitz
-            box(w / 2, yy * .043, .945, .2, .008, .022, '#4a3520', 0)
-            box(w - .09, yy * .036, .93, .055, .012, .24, MESS(), .01)            # Klinkenschild + Klinke
-            tube([(w - .09, yy * .04, 1.06), (w - .09, yy * .1, 1.06), (w - .23, yy * .1, 1.06)], .014, MESS())
-            ball(w - .09, yy * .045, .98, .012, '#4a3520', (1, .5, 1.4), sub=2)
-        box(w / 2, -.036, .02, w - .06, .014, .12, MESS(), .008)                  # Trittblech
+                    box(-w / 2 + s * .235, yy * .032, z, .38, .014, q, c2, .012)
+                    box(-w / 2 + s * .235, yy * .038, z + .07, .24, .014, q - .14, c, .01)
+            box(-w / 2, yy * .035, .91, .3, .014, .1, MESS(), .008)               # Briefschlitz
+            box(-w / 2, yy * .043, .945, .2, .008, .022, '#4a3520', 0)
+            box(k, yy * .036, .93, .055, .012, .24, MESS(), .01)                  # Klinkenschild + Klinke
+            tube([(k, yy * .04, 1.06), (k, yy * .1, 1.06), (k + .14, yy * .1, 1.06)], .014, MESS())
+            ball(k, yy * .045, .98, .012, '#4a3520', (1, .5, 1.4), sub=2)
+        box(-w / 2, -.036, .02, w - .06, .014, .12, MESS(), .008)                 # Trittblech
         for z in (.28, 1.06, 1.8):                                                 # Baender aussen
-            cyl(0, .045, z, .018, .13, MESS(), seg=14); box(.11, .035, z + .03, .22, .014, .06, MESS(), .006)
-    return place(blatt, DX - DW / 2 + .015, YB + .22, 0, grad)
+            cyl(0, .045, z, .018, .13, MESS(), seg=14); box(-.11, .035, z + .03, .22, .014, .06, MESS(), .006)
+    return place(blatt, DX + DW / 2 - .015, YB + .22, 0, -grad)
 
 
 def fenster(laden=78, fluegel=0, spalt=.0):
@@ -440,7 +446,7 @@ def fenster(laden=78, fluegel=0, spalt=.0):
 
     def laden_(s):
         w = WW / 2 - .004 - spalt / 2
-        c, c2 = mat('#3f8f5a', .6), mat('#357a4c', .6)
+        c, c2 = mat('#2f8f86', .6), mat('#277a72', .6)
         for x in (.035, w - .035):
             box(-s * x, 0, .01, .07, .04, WH - .02, c, .008)
         for z in (.01, WH / 2 - .04, WH - .09):
@@ -588,7 +594,7 @@ def flur_unten(tuer=0, laden=78, fluegel=0, spalt=0, draussen=True):
         place(lambda: koffer(w, h, d, c, aufk=(i + 1) % 2), kx + .02, .42, z, -90 + r); z += h
     place(feldbett, XR - .44, -1.05, 0, 0)
     place(lambda: paar('#8a5fd0'), XR - 1.0, -1.35, 0, 80); 
-    place(lambda: notenstaender(), 2.25, .95, 0, -52); place(lambda: notenstaender('#8a4b24', 1.0), -2.62, 1.62, 0, 40)
+    place(lambda: notenstaender(), 3.03, 2.12, 0, -38); place(lambda: notenstaender('#8a4b24', 1.0), -2.72, .3, 0, 62)
     # Bilder rechts + Treppenwand
     for y, z, w, h, c1, c2, r in ((-1.75, 1.45, .5, .6, '#8fd3f0', '#7cc65c', '#8a4b2d'), (-1.1, 1.6, .55, .42, '#ffd9a0', '#d98a4a', '#fff3dc'), (-.5, 1.4, .42, .55, '#c9b8f0', '#5f8fd0', '#e0a83a'), (.35, 1.5, .6, .45, '#a9dfa8', '#3f8f88', '#8a4b2d'), (-2.7, 1.5, .6, .46, '#f6b8c4', '#c96a8a', '#e0a83a')):
         place(lambda: foto(w, h, c1, c2, r), XR, y, z, -90)
@@ -626,6 +632,7 @@ def licht_unten(v):
         spot((WX + .5, YB + 3.2, 3.2), (WX - .02, YB + WT, WZ + .55), 5200, '#ffe9b8', 26, .1, .015)
         point(WX, YB - .3, WZ + .5, .9, '#ffe2a8', .1)
         still(box(WX, YB + WT + .04, WZ + .03, .1, .01, WH - .06, mat('#fff0c0', emit=5), 0)); still(box(DX, YB + .3, .008, DW, .01, .016, mat('#ffe7b0', emit=3), 0))
+        point(-3.5, 1.3, 1.1, 3.2, '#c4c8ff', .25)
         point(DX, YB - .25, .08, 1.2, '#ffe2a8', .1)
     else:
         light_room(sun=(50, 0, 33), power=2.2, ambient=.5, fill=52, y=-.8, h=2.65, warm='#fff0d8')
@@ -634,7 +641,7 @@ def licht_unten(v):
         point(-3.6, 1.7, 1.2, 5, '#ffd9a0', .2)
         spot((4.7, YB + 4.4, 5.4), (WX, YB, WZ + .6), 5200, '#ffe3ac', 30)
         if v == 'o':
-            spot((3.2, YB + 5.2, 5.2), (DX, YB, .9), 9000, '#ffe8bc', 34)
+            spot((3.2, YB + 5.2, 5.2), (DX, YB, .9), 6000, '#ffe8bc', 34)
             area(DX, YB + 1.2, 1.5, 1.4, 38, '#fff0d0', (-90, 0, 0))
 
 
@@ -861,4 +868,4 @@ for V in 'aodb':
         flur_unten(**{'a': dict(), 'o': dict(tuer=102), 'd': dict(laden=0, fluegel=88, spalt=.022, draussen=False)}[V])
         licht_unten(V)
         camera((2.5, -3.9, 1.6), (-.7, 1.2, 1.1), 24)
-        render('e3b_haus', V, anker_unten(), exposure=0)
+        render('e3b_haus', V, anker_unten(), exposure=.32 if V == 'd' else 0)

@@ -22,6 +22,7 @@ ANKER (k.actor welt: '<name>')
 
 FAHRTEN
   a1 Totale: belegtes Bett -> Schwenk zum Schrank (k.weg(0) = nur Bett, k.weg(1) = nur Schrank)   a2 Bett halbnah   a3 Schrank halbnah schraeg   a4 Totale, ganzer Raum
+  a5 tief (1,0 m) schraeg von links, Figuren vor Fenster/Schrank   a6 Schrank nah, DU mit Tieren
   b1 Totale, Lotte vor dem Schrank   b2 ueber Lottes Schulter in den Schrank   b3 aus dem Schrank heraus: Regalturm links, DU von hinten rechts, Lotte draussen (Kamera steht hinter der ausgeblendeten Rueckwand)   b4 von oben aufs Heft
   b5 Gesicht DU nah   b6 Bett abends   b7 DUs Augen: Lotte frontal, ohne Schrankrahmen (DU nicht im Bild)
 """
@@ -36,6 +37,8 @@ if ANSICHT == 'a':
     _F('a2', ((-1.0, -1.5, 1.62), (-2.5, 1.5, .78), 30), ((-1.3, -1.2, 1.56), (-2.52, 1.55, .8), 30))
     _F('a3', ((.35, -1.75, 1.42), (1.72, 1.7, 1.08), 27), ((.75, -1.55, 1.38), (1.75, 1.7, 1.08), 27))
     _F('a4', ((-.5, -3.2, 1.7), (-.2, 1.2, .98), 22), ((.0, -3.1, 1.62), (-.1, 1.2, .98), 22))
+    _F('a5', ((-.75, -2.35, 1.0), (1.15, 1.5, .84), 29), ((-.45, -2.2, 1.0), (1.2, 1.5, .84), 29))
+    _F('a6', ((.95, -.75, 1.2), (1.75, 1.75, .98), 27), ((1.15, -.62, 1.16), (1.75, 1.75, .96), 27))
 if ANSICHT == 'b':
     _F('b1', ((-.6, -2.75, 1.45), (1.35, 1.2, .98), 27), ((-.15, -2.7, 1.38), (1.45, 1.2, .98), 27))
     _F('b2', ((.95, -1.05, 1.5), (1.8, 1.75, .82), 28), ((1.08, -.95, 1.46), (1.8, 1.75, .82), 28))
