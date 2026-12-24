@@ -5,7 +5,7 @@ const PELIN = { voice: 'PELIN', build: 'teen', h: 1.5, lash: 1, hair: 'bob', hai
 const QUAST = { voice: 'QUAST', build: 'old', old: 1, h: 1.8, dims: { tw: 138 }, hair: 'oldpart', hairC: '#9a9caa', skin: '#ecbd9c', iris: '#6a6f7e', nose: 'lang', noseC: '#dd8f7a', glasses: 'square', glassC: '#3b3f55', stache: 'small', stacheC: '#8f91a0', wrinkles: 1, bags: 1.2, ears: 1.3, headS: [.92, 1.09], outfit: 'shirt', pattern: 'plaid', top: '#8fa866', top2: '#6f8a4a', pants: '#6b5c46', shoes: '#4a3a2c', seed: 53 };
 Object.assign(C, {
   irmi: IRMI, irmimantel: { ...IRMI, outfit: 'coat', top: '#b5374e', pants: '#b5374e' }, irminass: { ...IRMI, outfit: 'coat', top: '#8a2c42', pants: '#8a2c42', hairC: '#c9c9d6' },
-  pelin: PELIN,
+  pelin: PELIN, dusocke: { ...C.du13, socke: '#f4efe2' },
   quast: QUAST, quastnacht: { ...QUAST, pattern: 'stripes', top: '#cfe0f5', top2: '#8fb0dc', pants: '#cfe0f5', shoes: '#a8644a', hair: 'messy' }, quastangel: { ...QUAST, hat: 'flat', hatC: '#5d7a4a' },
   wittkamp: { voice: 'WITTKAMP', build: 'woman', h: 1.74, lash: 1, hair: 'bun', hairC: '#6d6672', skin: '#f0c4a4', iris: '#5b6b48', nose: 'haken', noseC: '#dd937c', glasses: 'round', glassC: '#8a2f3f', lips: '#a8505c', wrinkles: .9, bags: 1.1, mole: [80, 74], earring: 1, headS: [.94, 1.07], outfit: 'cardigan', top: '#3f7f78', top2: '#f6ead2', pants: '#4a3f5c', shoes: '#4a2f3a', seed: 54 },
   sprengmeister: { voice: 'SPRENGMEISTER', build: 'big', h: 1.92, hair: 'short', hairC: '#7a3f22', beard: 1, stacheC: '#a8552c', skin: '#e3a27c', iris: '#5a4632', nose: 'breit', noseC: '#cf7258', wrinkles: .8, bags: 1.4, scar: 1, ears: 1.2, hat: 'helmet', hatC: '#ffc62e', outfit: 'overall', top: '#c8d0dc', over: '#e07a2a', pants: '#e07a2a', shoes: '#4a2f22', seed: 55 },

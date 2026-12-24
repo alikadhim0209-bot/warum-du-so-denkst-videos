@@ -25,7 +25,7 @@ module.exports = (S, L) => {
   S(8, 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b3' }, k => { k.weg(0); k.mood('pause'); vorn(k, { emo: 'happy' }); });
   S(9, 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b3' }, k => { k.weg(0); vorn(k, { kopf: [[0, 0], [.2, 0], [1.0, 95, 'io']], pitch: 0, overHead: undefined, emo: 'neutral' }); });
   S([9, 'lächelt'], 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b2' }, k => { k.weg(0); k.mood('traurig'); tuer(k, { emo: 'happy' }); });
-  S([9, 'Dann'], 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b1' }, k => { k.weg(1); tuer(k, { emo: 'calm', welt: [.44, 2.15 + k.p01(.5, 1.6) * .7], blick: k.kf([[0, -112], [.6, 80, 'io']]), legs: k.t > .5 ? 'walk' : 'stand' }); vorn(k, { kopf: 80, pitch: 0, emo: 'neutral' }); k.sfx('door', 1.6, .3); });
+  S([9, 'Dann'], 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b1' }, k => { k.weg(1); tuer(k, { emo: 'calm', welt: [.44, 2.15 + k.p01(.5, 1.6) * .7], blick: k.kf([[0, -112], [.6, 80, 'io']]), legs: k.t > .5 ? 'walk' : 'stand' }); vorn(k, { kopf: 80, pitch: 0, emo: 'neutral', overHead: undefined }); k.sfx('door', 1.6, .3); });
   S(10, 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b3' }, k => { k.weg(0); vorn(k, { emo: 'smug', pitch: 0 }); });
   S([10, 'Und'], 'kinderzimmer_b', { fahrt: 'kinderzimmer_e2b1' }, k => { k.weg(1); k.mood('ruhig'); vorn(k, { emo: 'calm' }); });
 };

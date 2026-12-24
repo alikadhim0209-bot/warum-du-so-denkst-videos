@@ -30,7 +30,7 @@ module.exports = L => {
     P.reg('e2_schuh', c => { shape(c, smooth([[-70, -10], [-66, -66], [-30, -74], [0, -44], [60, -34], [74, -8], [60, 4], [-62, 4]]), '#ff6a2e', { lw: 9, shW: 14 }); line(c, [[-66, -4], [72, -4]], 12, '#ffffff'); line(c, [[-22, -56], [6, -34]], 6, '#ffffff'); });
     P.reg('e2_schluesselkakao', () => {});
   }
-  // Decke um die Schultern (front-Funktion einer Figur)
-  const umhang = (f = '#6f8fd8', b = 1) => c => { c.save(); c.translate(0, -300); c.scale(1.5 * b, 1.6); shape(c, smooth([[-112, 128], [-104, -20], [-66, -66], [-22, -50], [0, -20], [22, -50], [66, -66], [104, -20], [112, 128], [40, 138], [6, 40], [-6, 40], [-40, 138]]), f, { lw: 7, shW: 26 }); for (const x of [-1, 1]) line(c, [[x * 78, 122], [x * 62, -30]], 7, '#ffd98a'); c.restore(); };
+  // Decke um die Schultern (mid-Funktion einer Figur: vor dem Rumpf, unter dem Kopf)
+  const umhang = (f = '#6f8fd8', b = 1) => (c, q) => { const n = q.neck, h = q.hip, w = q.B.tw * b, H = h[1] - n[1], X = v => n[0] + (h[0] - n[0]) * v, Y = v => n[1] + H * v; shape(c, smooth([[X(0) - w * .3, Y(-.06)], [X(.2) - w * .74, Y(.2)], [X(.7) - w * .98, Y(.75)], [X(1) - w * 1.02, Y(1.18)], [X(1) - w * .45, Y(1.27)], [X(1), Y(1.2)], [X(1) + w * .45, Y(1.27)], [X(1) + w * 1.02, Y(1.18)], [X(.7) + w * .98, Y(.75)], [X(.2) + w * .74, Y(.2)], [X(0) + w * .3, Y(-.06)]]), f, { shW: 30 }); for (const x of [-1, 1]) line(c, [[X(1) + x * w * .72, Y(1.16)], [X(.5) + x * w * .62, Y(.55)], [X(.2) + x * w * .42, Y(.22)]], 9, '#ffd98a'); line(c, [[X(0), Y(.06)], [X(.5) + w * .1, Y(.5)], [X(1) - w * .04, Y(1.18)]], 7, L.shade ? L.shade(f, -.35) : INK); };
   return { ...E2, loch, RUF, HOCKER, NAMEN, ANG, SCH, FG, KNIE, angler, glas, irmi, irmiglas, duboot, irmiboot, wasser, maske, blitz, umhang };
 };

@@ -1,7 +1,7 @@
 // Kapitel 24 epilog: Die Lampe dreht sich, das Heft, der Schwan mit fuenfzig Loechern, der Wecker.
 module.exports = (S, L) => {
   const X = require('./_see.js')(L), { P } = L, { fig, schwan, nachtlicht } = X;
-  const T = { L: [.55, .4, 'relax', 0, 'front', 0, .4], R: [.45, .45, 'relax', 0, 'front', 0, .4] }, BECH = { L: [.5, .5, 'relax', 0, 'front', 0, .4], R: [.45, .2, 'fist', 0, 'front', 0, .4] }, HB = { R: { p: 'e2_becher', s: .75, y: 16, dampf: 1 } };
+  const T = { L: [.55, .4, 'relax', 0, 'front', 0, .4], R: [.45, .45, 'relax', 0, 'front', 0, .4] }, BECH = { L: [.5, .5, 'relax', 0, 'front', 0, .4], R: [.45, .2, 'fist', 0, 'front', 0, .4] }, HB = { R: { p: 'e2_becher', s: 1.3, y: 34, dampf: 1 } };
   const abend = k => nachtlicht(k, .3);
   const irmi = (k, o = {}) => fig(k, 'irmi', 2.84, .62, 176, { h: .5, emo: 'calm', arms: T, ...o });
   // Mama jetzt auf dem Platz gegenueber (links)
@@ -22,11 +22,11 @@ module.exports = (S, L) => {
   S(7, 'garten_c', { fahrt: 'garten_e2h2' }, k => { k.weg(0); zeile(k, 0); });
   S(8, 'garten_c', { fahrt: 'garten_e2h2' }, k => { k.weg(0); zeile(k, k.p01(.05, .8)); k.sfx('swish', .1, .4); k.sfx('swish', .45, .4); });
   S([8, 'Berechtigt'], 'garten_c', { fahrt: 'garten_e2h4', off: .9 }, k => { k.weg(0); k.mood('gemuetlich'); fig(k, 'quast', .42, 1.62, -108, { emo: 'proud', arms: 'down' }); });
-  const loecher = (k, r, s = 1) => k.draw(c => { for (let i = 0; i < 24; i++) { const v = i / 24, x = r.p.x + r.ppm * s * (.98 + Math.sin(v * 5 + 1.0) * .07 + (L.rnd(i) - .5) * .16), y = r.p.y - r.ppm * (.42 + v * .62); c.beginPath(); c.arc(x, y, r.ppm * .011, 0, 7); c.fillStyle = '#5a6684'; c.fill(); } });
+  const loecher = (k, r) => k.draw(c => { for (let i = 0; i < 50; i++) { const h = .56 + L.rnd(i + 7) * .66, x = 1.45 - (h - .9) ** 2 * .8 + (L.rnd(i) - .5) * .28; c.beginPath(); c.arc(r.p.x + r.ppm * x, r.p.y - r.ppm * (h - .06), r.ppm * .012, 0, 7); c.fillStyle = '#4c587a'; c.fill(); } });
   const beide = (k, o = {}, i = {}, d = {}) => schwan(k, { welt: [0, 70], tief: .06, irmi: { emo: 'happy', arms: BECH, hold: HB, ...i }, du: { emo: 'happy', arms: BECH, hold: HB, ...d }, ...o });
   S(9, 'seetag_a', { fahrt: 'seetag_c4' }, k => { k.weg([0, .7]); k.mood('froehlich'); k.trans('dissolve', .4); schwan(k, { welt: [[0, [2.4, 73]], [k.d, [.8, 71.2], 'lin']], dreh: -30, tief: .05, du: {}, irmi: {} }); });
-  S([9, 'Nummer'], 'seetag_a', { fahrt: 'seetag_c2' }, k => { k.weg([0, .6]); beide(k, { dreh: 90 }); });
-  S([9, 'fünfzig'], 'seetag_a', { fahrt: 'seetag_c2' }, k => { k.weg(.8); k.cam([[0, 1240, 380, 1.7], [k.d, 1240, 380, 1.85, 'lin']]); beide(k, { dreh: 90, schaukel: .3 }); });
+  S([9, 'Nummer'], 'seetag_a', { fahrt: 'seetag_c2' }, k => { k.weg([0, .6]); loecher(k, beide(k, { dreh: 90 })); });
+  S([9, 'fünfzig'], 'seetag_a', { fahrt: 'seetag_c2' }, k => { k.weg(.8); k.cam([[0, 1330, 400, 1.7], [k.d, 1330, 400, 1.85, 'lin']]); loecher(k, beide(k, { dreh: 90, schaukel: .3 })); });
   const drin = (k, d = {}) => { k.prop('e2_kanne', { welt: [.36, 70.92, .06], s: .85, becher: 0, schatten: 0 }); return X.duboot(k, { arms: BECH, hold: HB, emo: 'happy', ...d }); }, gegen = (k, o = {}) => X.irmiboot(k, { arms: BECH, hold: HB, emo: 'happy', ...o });
   S(10, 'seetag_b', { fahrt: 'seetag_g6' }, k => { k.weg(0); k.mood('gemuetlich'); gegen(k); });
   S([10, 'Zwei'], 'seetag_a', { fahrt: 'seetag_c1' }, k => { k.weg(.9); k.cam([[0, 1000, 560, 1.3], [k.d, 1000, 560, 1.38, 'lin']]); beide(k, { dreh: -60 }); });
