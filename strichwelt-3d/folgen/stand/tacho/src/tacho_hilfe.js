@@ -110,3 +110,9 @@ export function bahn(P, breit, tx, { n = 160, quer = null, um = false } = {}) {
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.9, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 0.16 })); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.zeige = (u) => { g.setDrawRange(0, Math.floor(Math.min(1, Math.max(0, u)) * n) * 6); }; m.kurve = k; return m;
 }
 export const faxtextur = () => canvasTex(512, 1536, (c) => { const R = rng(5); c.fillStyle = '#fdfbf2'; c.fillRect(0, 0, 512, 1536); c.fillStyle = 'rgba(126,190,150,.22)'; for (let i = 0; i < 12; i += 2) c.fillRect(0, i * 128, 512, 128); for (let i = 0; i < 24; i++) { const y = 34 + i * 64; schrift(c, ['INSPECTION', 'PICKUP', 'AIRPORT', 'AIRPORT'][Math.floor(R() * 4)], 34, y, 38, '#2b2838', 260, 'left'); schrift(c, (12 + Math.floor(R() * 299)) + ',' + String(Math.floor(R() * 999)).padStart(3, '0'), 478, y, 38, '#2b2838', 200, 'right'); } c.strokeStyle = '#d8162a'; c.lineWidth = 13; for (const y of [420, 1190]) { c.fillStyle = 'rgba(253,251,242,.92)'; c.fillRect(110, y - 64, 292, 128); c.beginPath(); c.ellipse(256, y, 172, 84, -0.06, 0.2, 6.6); c.stroke(); schrift(c, 'TAXI', 256, y + 4, 118, '#d8162a', 280); } });
+
+// Punkt auf dem Blech von oben getroffen (Wagenkoordinaten x vorn, z rechts), Ergebnis in Weltkoordinaten
+export function blechpunkt(a, x, z) {
+  a.g.updateMatrixWorld(true); const p = a.g.localToWorld(new V(x, 2.6, z)), q = new THREE.Raycaster(p, new V(0, -1, 0)), L = []; a.g.traverse((m) => { if (m.isMesh && !m.isInstancedMesh && !m.material.transparent) L.push(m); });
+  const h = q.intersectObjects(L, false).find((i) => i.point.y < 1.3); return h ? h.point : a.g.localToWorld(new V(x, 0.92, z));
+}

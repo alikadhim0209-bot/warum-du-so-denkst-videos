@@ -4,8 +4,8 @@ import { mat, glow, mesh, canvasTex, newId, rng, Engine } from './engine.js';
 import { Figur, Ding, LOOKS, variante } from './figur.js';
 import { klemm, weich, misch } from './folge.js';
 import { stoss as hart } from './folge.js';
-// Weicher Stoss: hoechstens 4.6 Hz, damit das Bild bei 30 Bildern je Sekunde nicht von Bild zu Bild hin- und herspringt
-export const stoss = (t, t0, dauer = 0.5, hz = 4.6) => 0.62 * hart(t, t0, dauer, Math.min(hz, 4.6));
+// Weicher Stoss: hoechstens 3.2 Hz, damit das Bild bei 30 Bildern je Sekunde nicht von Bild zu Bild hin- und herspringt
+export const stoss = (t, t0, dauer = 0.5, hz = 3.2) => 0.5 * hart(t, t0, dauer, Math.min(hz, 3.2));
 export const V = THREE.Vector3;
 export const u01 = (t, a, b) => klemm((t - a) / (b - a || 1e-6));
 export const puls = (t, a, b, r = 0.08) => klemm((t - a) / r) * klemm((b - t) / r); // 1 zwischen a und b, weiche Flanken

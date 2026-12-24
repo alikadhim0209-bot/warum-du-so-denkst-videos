@@ -157,6 +157,14 @@ export function rahmenlampe(titel = 'MY FIRST ONE') {
 // Zusammengelegter Pelzmantel als Figurenrequisite (Ding/haelt), Einheit cm
 export const pelzbuendel = (c, z) => { const w = (z && z.w) || 1.6, P = []; for (let i = 0; i < 44; i++) { const a = (i / 44) * 6.283, R = (i % 2 ? 1 : 1.12), x = Math.cos(a), y = Math.sin(a); P.push([30 * R * Math.sign(x) * Math.abs(x) ** 0.6, 12 * R * Math.sign(y) * Math.abs(y) ** 0.7]); } flaeche(c, P, '#8a5a38', w * 1.1, { ecke: 0.2 }); for (const [x, y] of [[-16, -3], [-6, 3], [5, -4], [14, 2], [20, -3], [-22, 4]]) linie(c, [[x, y], [x + 3, y + 5]], w * 0.7); };
 pelzbuendel.raum = 90;
+// Pelzmantel am Buegel
+export const pelzmantel = (c, z) => {
+  const w = (z && z.w) || 1.6, zack = (P, n, k) => { const Q = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(l / n)); for (let j = 0; j < m; j++) { const f = j / m, s = j % 2 ? k : 0; Q.push([a[0] + (b[0] - a[0]) * f + ((b[1] - a[1]) / l) * s, a[1] + (b[1] - a[1]) * f - ((b[0] - a[0]) / l) * s]); } } return Q; };
+  linie(c, [[0, -30], [0, -38], [4, -42], [1, -46], [-4, -43]], w * 1.2); for (const s of [-1, 1]) flaeche(c, zack([[s * 12, -27], [s * 27, -20], [s * 34, 20], [s * 21, 23], [s * 17, -6]], 4, 2.4 * s), '#7a4c2c', w * 1.1, { ecke: 0.2 });
+  flaeche(c, zack([[-13, -28], [13, -28], [20, -12], [22, 38], [-22, 38], [-20, -12]], 4, 2.6), '#8f5c38', w * 1.15, { ecke: 0.2 }); flaeche(c, [[-5, -27], [5, -27], [4, 36], [-4, 36]], '#e2b23a', w * 0.9, {}); flaeche(c, zack([[-13, -29], [-3, -28], [-6, 2], [-13, -4]], 4, 2), '#b5794c', w, { ecke: 0.2 }); flaeche(c, zack([[13, -29], [3, -28], [6, 2], [13, -4]], 4, -2), '#b5794c', w, { ecke: 0.2 });
+  for (const [x, y] of [[-15, 8], [-12, 20], [-16, 29], [12, 10], [15, 22], [11, 30], [-28, 0], [28, 2], [-27, 12], [29, 13]]) linie(c, [[x, y], [x + 1.5, y + 5]], w * 0.7);
+};
+pelzmantel.raum = 110;
 
 // ---------- Regennacht am Buehneneingang: kuehles Licht, nasser spiegelnder Gehweg statt Fahrbahnspiegel, warme Lampe nur an der Tuer ----------
 export function nassenacht(o, { x = 5, b = 26 } = {}) {
@@ -190,4 +198,27 @@ export function kofferinnen(a) {
   const lampe = auf(new THREE.BoxGeometry(0.1, 0.035, 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.1, 1.5) }), [(x0 + x1) / 2, y1 - 0.06, w - 0.02]);
   const licht = new THREE.PointLight(0xffe6bc, 0, 1.6, 1.4); licht.position.set((x0 + x1) / 2, y1 + 0.12, 0.1); g.add(licht);
   return { g, licht, lampe, an(k) { g.visible = k > 0; licht.intensity = k; } };
+}
+// Baum an der Stelle (x,z) wegnehmen, der ein Gesicht verdeckt
+export const baumweg = (o, x, z, r = 1) => { for (const w of o.wald) w.aus = [...w.aus, [x - r, x + r, z - r, z + r]]; };
+// Strichhand in 3D, die etwas greift: Arm von der Schulter (von) zur Hand (zu), Finger ueber die Kante
+export function greifhand(szene, r = 0.034) {
+  const g = new THREE.Group(), m = mat(0x1c1620, { roughness: 0.35 }), id = newId(), arm = mesh(new THREE.CylinderGeometry(r * 0.62, r * 0.62, 1, 10), m, { oid: id }), hand = new THREE.Group(); hand.add(mesh(new THREE.SphereGeometry(r * 1.45, 18, 12), m, { oid: id }));
+  for (let i = 0; i < 4; i++) { const f = mesh(new THREE.CapsuleGeometry(r * 0.42, r * 1.7, 4, 8), m, { oid: id, p: [(i - 1.5) * r * 0.86, -r * 0.7, r * 1.15], r: [0.25, 0, (i - 1.5) * 0.12] }); hand.add(f); }
+  const glanz = mesh(new THREE.SphereGeometry(r * 0.3, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }), { kind: 'noink', cast: false, p: [-r * 0.55, r * 0.75, r * 1.05] }); hand.add(glanz); g.add(arm, hand); szene.add(g); const d = new V(), oben = new V(0, 1, 0);
+  return { g, hand, zeige(von, zu) { d.copy(zu).sub(von); const l = d.length(); arm.position.copy(von).addScaledVector(d, 0.5); arm.scale.set(1, l, 1); arm.quaternion.setFromUnitVectors(oben, d.divideScalar(l)); hand.position.copy(zu); } };
+}
+// Wartehalle hinter Dale im Rathaus: Wand mit Schalterschild und Nummernanzeige, schaut nach -z
+export function wartewand() {
+  const t = canvasTex(1400, 1400, (c, W, H) => { c.fillStyle = '#d9c79c'; c.fillRect(0, 0, W, H); const s = c.createLinearGradient(0, 0, 0, 900); s.addColorStop(0, 'rgba(90,50,40,.45)'); s.addColorStop(1, 'rgba(90,50,40,0)'); c.fillStyle = s; c.fillRect(0, 0, W, 900); c.lineWidth = 9; c.strokeStyle = '#1a1420';
+    c.fillStyle = '#7a3a22'; c.fillRect(0, 960, W, 440); for (let i = 0; i < 12; i++) { c.fillStyle = '#93492b'; c.fillRect(i * 118 + 14, 1000, 90, 380); c.strokeRect(i * 118 + 14, 1000, 90, 380); } c.fillStyle = '#a75a34'; c.fillRect(0, 936, W, 40); c.strokeRect(-20, 936, W + 40, 40);
+    c.fillStyle = '#1f4f3a'; c.fillRect(590, 296, 560, 150); c.strokeRect(590, 296, 560, 150); c.fillStyle = '#fff3cf'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 118px "Libre Franklin"'; c.fillText('CLAIMS', 870, 377, 500);
+    c.fillStyle = '#17131f'; c.fillRect(1000, 500, 170, 330); c.strokeRect(1000, 500, 170, 330); for (const [y, a, b, f] of [[500, 'NOW', '018', '#7dff6a'], [662, 'YOU', '904', '#ff5a3c']]) { c.fillStyle = '#ffffff'; c.font = '900 44px "Libre Franklin"'; c.fillText(a, 1085, y + 34); c.fillStyle = f; c.font = '900 92px "Libre Franklin"'; c.fillText(b, 1085, y + 108, 150); } });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: t })); m.rotation.y = Math.PI; return m;
+}
+// Blumen im Beet vor dem Wagen: grosse Koepfe, dazu ein umgeknicktes Schild
+export function beetblumen(o, x0, x1, z0, z1, y, n = 60) {
+  const g = new THREE.Group(), gr = mat(0x3f9a34), F = [0xff3a5a, 0xffd23a, 0xff8ad0, 0xffffff, 0xff7a2a].map((c) => mat(c, { emissive: c, emissiveIntensity: 0.12 })), kern = mat(0xffc21c), gelb = mat(0x8a4a18), st = new THREE.CylinderGeometry(0.013, 0.016, 1, 5), bl = new THREE.SphereGeometry(0.05, 8, 6), ke = new THREE.SphereGeometry(0.042, 8, 6); let q = 11; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647); r(); r();
+  for (let i = 0; i < n; i++) { const b = new THREE.Group(), h = 0.2 + r() * 0.24, id = newId(), f = (r() * 5) | 0, s = 0.9 + r() * 0.5; b.position.set(x0 + r() * (x1 - x0), y, z0 + r() * (z1 - z0)); const S = mesh(st, gr, { oid: id, p: [0, h / 2, 0] }); S.scale.y = h; b.add(S); const k = new THREE.Group(); k.position.y = h; k.rotation.set(0, Math.PI / 2 + (r() - 0.5) * 0.9, 0); k.scale.setScalar(s); for (let j = 0; j < 6; j++) { const m = mesh(bl, F[f], { oid: id, p: [0.062 * Math.cos(j * 1.047), 0.062 * Math.sin(j * 1.047), 0] }); m.scale.z = 0.4; k.add(m); } k.add(mesh(ke, f === 1 ? gelb : kern, { oid: id, p: [0, 0, 0.022] })); b.add(k); b.rotation.z = (r() - 0.5) * 0.35; b.rotation.x = (r() - 0.5) * 0.35; g.add(b); }
+  o.scene.add(g); return g;
 }

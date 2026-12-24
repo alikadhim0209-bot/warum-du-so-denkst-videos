@@ -15,6 +15,7 @@ function block(R, plan, S) {
   const a = B.neu(limo()), dale = imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' });
   const D = B.fig('dale'), F1 = B.fig('feuerwehr1'), F2 = B.fig('feuerwehr2'), C = B.fig('polizist');
   P.verbotsschild.position.set(0.0, 0.14, 6.62); P.verbotsschild.rotation.y = Math.PI / 2 - 0.12;
+  raeume(o, [3.0, 6.0, -0.002, 0.006, 0.6, 2.6]); // Asphaltflicken
   const wagen = hotdogwagen(o); wagen.position.set(-9.4, 0.14, 8.1); B.L.push(wagen);
   // Zeiten
   const tSmash = w('smash'), tFen = w('windows'), cutB = w('firemen') + 0.1, cutC = w('and', 1) + 0.02, tWasser = w('car', 1) - 0.05, cutD = w('He', 2) - 0.05, tGriff = w('wipes') - 0.12, tMund = w('wipes') + 0.12, cutE = w('drives') - 0.05, tPapier = w('paper'), cutF = w('So', 2) - 0.06, tTor = w('week'), tBrems = w('firehouse');
@@ -110,9 +111,9 @@ function block(R, plan, S) {
     const zf = (T) => 14.6 - (14.6 - 7.96) * (1 - (1 - an(tTor + 0.08, tBrems, T)) ** 2) ; const v = klemm((zf(T - 0.03) - zf(T + 0.03)) / 0.06 / 14), g = (zf(T + 0.03) - 2 * zf(T) + zf(T - 0.03)) / 0.0009;
     B.an(a, lz, fx.qualmFw); parktHier(18.1, 3.55, T); P.wache.tor(weich(cutF - 0.1, tTor + 0.05, T));
     lz.g.position.set(18.0, 0.0, zf(T)); lz.g.rotation.set(0, Math.PI / 2, 0); lz.zeige({ strecke: -zf(T), licht: 2, blaulicht: true, nick: klemm(-g * 0.002, -0.05, 0.02) - 0.05 * stoss(T, tBrems - 0.02, 0.5, 3), bremslicht: 1, leiter: 0 }, T);
-    cam.stelle([[0, [15.6, 1.45, -1.7], [18.0, 1.75, 6], 52], [tBrems - cutF, [16.1, 1.5, -1.0], [17.7, 1.65, 6], 50], [w('then', 1) - cutF, [16.5, 1.5, -0.55], [17.25, 1.72, 6], 47]], t, { schlag: 1.5 * stoss(T, tBrems - 0.05, 0.4, 8) });
+    cam.stelle([[0, [16.3, 1.45, -3.0], [18.6, 2.1, 6], 51], [tBrems - cutF, [16.35, 1.5, -2.3], [18.2, 2.0, 6], 50], [w('then', 1) - cutF, [16.3, 1.5, -1.8], [17.75, 1.9, 6], 48]], t, { schlag: 1.5 * stoss(T, tBrems - 0.05, 0.4, 8) });
     dale.zeige({ sichtbar: false }, cam, T); G1.zeige({ gesicht: T < tBrems + 0.1 ? 'schreck' : 'wut', schaut: D.g, sprechen: T > tBrems + 0.1 ? 0.8 : 0 }, cam, T);
-    B.stell(D, [16.55, 0, 2.25], posenspur([[0, { haltung: 'lehnt', richtung: 0.15, gesicht: 'dreist', brille: null, haelt: { l: 'zeitung' }, arme: { r: 'inhueften' } }], [tBrems - 0.08, { haltung: 'schultert', richtung: 0.2, gesicht: 'unschuld' }, 0.15]], T));
+    B.stell(D, [16.62, 0, 2.25], posenspur([[0, { haltung: 'lehnt', richtung: 0.15, gesicht: 'dreist', brille: null, haelt: { l: 'zeitung' }, arme: { r: 'inhueften' } }], [tBrems - 0.08, { haltung: 'schultert', richtung: 0.2, gesicht: 'unschuld' }, 0.15]], T));
     const hp = lz.punkt('dach').getWorldPosition(new V()); hund.g.position.set(17.35, 2.76, zf(T) - 2.6); hund.zeige({ gross: 1.5, kopf: T > tBrems ? Math.sin((T - tBrems) * 7.5) : 0 }, cam, T);
     const k = weich(cutF, cutF + 0.3, T); linse.zeige(cam, { an: k < 1, x: 0.4 * k + 1.0 * k * k, y: 0.02 + 0.5 * k * k, b: 1.5 - 0.6 * k, h: 1.28 - 0.5 * k, dreh: 0.05 + 1.2 * k });
   };

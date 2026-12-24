@@ -8,7 +8,7 @@ import * as H from './schwelle_hilfe.js';
 import { LOOKS, RUHIGER, Figur, V, THREE, an, weich, klemm, feder, licht, stoss } from './schwelle_hilfe.js';
 
 // Huegel mit Stirnseiten; stelle(u) waechst quer ueber die Strasse (von +z nach -z), farbe(u) malt die gelben Winkel auf
-export function huegel(o, { b = 7.7, w = 1.9, h = 0.11 } = {}) {
+export function huegel(o, { b = 6.9, w = 1.9, h = 0.11 } = {}) {
   const g = new THREE.Group(), prof = (k) => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); for (let i = 1; i < 24; i++) s.lineTo((i / 24 - 0.5) * w, k * Math.pow(Math.sin((Math.PI * i) / 24), 0.9)); s.lineTo(w / 2, 0); return s; };
   const roh = H.mesh(new THREE.ExtrudeGeometry(prof(h), { depth: 1, bevelEnabled: false }).translate(0, 0, -1), H.mat(0x4b4854, { roughness: 0.95 })), bunt = [], n = 14, sm = streifen(o.W, b, w, h).children[0]; roh.receiveShadow = true;
   // gestreifte Lage in Scheiben, damit sie Stueck fuer Stueck erscheinen kann
@@ -27,10 +27,11 @@ const huegelbau = (plan) => ({ id: 'huegelbau', ab: plan.an('By morning') - 0.06
   const haufen = H.mesh(new THREE.SphereGeometry(1, 28, 14, 0, 6.3, 0, 1.57), asph); o.scene.add(haufen); const dampf = effekt.dampf({ ort: [XH, 0.15, 2.6], t0: S.ab, staerke: 0.5, groesse: 0.8, n: 10 }); o.scene.add(dampf.g);
   // Nudelholz in Uebergroesse
   const rolle = new THREE.Group(); rolle.add(H.mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.15, 28).rotateZ(Math.PI / 2), H.mat(0xe6b06a, { roughness: 0.55 })), H.mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.75, 16).rotateZ(Math.PI / 2), H.mat(0xc98a42))); for (const x of [-0.84, 0.84]) rolle.add(H.mesh(new THREE.SphereGeometry(0.07, 16, 12), H.mat(0xc98a42), { p: [x, 0, 0] })); o.scene.add(rolle);
-  const lineal = (c, Q, L) => { c.save(); c.translate(-1.12, -3.02); c.rotate(-0.3); c.fillStyle = '#ffd23c'; c.strokeStyle = '#181420'; c.lineWidth = 0.07; c.beginPath(); c.rect(-0.14, -0.95, 0.28, 1.75); c.fill(); c.stroke(); c.lineWidth = 0.035; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(-0.14, -0.8 + i * 0.2); c.lineTo(i % 2 ? -0.05 : 0.02, -0.8 + i * 0.2); c.stroke(); } c.restore(); };
+  // Wasserwaage: liegt am Ende waagrecht auf Tassenrand und Huegelkuppe
+  const waage = new THREE.Group(), gelb = H.mat(0xffcf2e, { roughness: 0.5, emissive: 0xffb010, emissiveIntensity: 0.35 }), blase = H.mesh(new THREE.SphereGeometry(0.011, 12, 10).scale(1, 0.7, 1.6), H.mat(0xeaffb0, { emissive: 0xc8ff50, emissiveIntensity: 0.7 })); waage.add(H.mesh(new THREE.BoxGeometry(0.03, 0.055, 0.74), gelb), H.mesh(new THREE.BoxGeometry(0.034, 0.03, 0.1), H.mat(0x3f9a2a, { emissive: 0x2f7a1a, emissiveIntensity: 0.5 }), { p: [0, 0.006, 0] }), blase); blase.position.set(0.018, 0.008, 0); for (const z of [-0.018, 0.018]) waage.add(H.mesh(new THREE.BoxGeometry(0.037, 0.032, 0.004), H.mat(0x181420), { p: [0, 0.006, z] })); for (const z of [-0.365, 0.365]) waage.add(H.mesh(new THREE.BoxGeometry(0.036, 0.061, 0.03), H.mat(0x2a2632), { p: [0, 0, z] })); o.scene.add(waage);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    const tq = Math.floor(t * 12) / 12, roll = an(tR, tRe, t), far = an(tF, tN - 0.1, t), z0 = 3.85, zR = z0 - 7.7 * roll, zF = -3.4 + 4.0 * far, A = t < tR - 0.02, B = !A && t < tF, C = !A && !B && t < tN - 0.02, D = t >= tN - 0.02;
-    cam.stelle([[S.ab, [XH + 3.3, 0.5, 3.7], [XH - 1.5, 0.78, 2.75], 52], [tR, [XH + 3.1, 0.46, 3.6], [XH - 0.4, 0.7, 2.9], 52], [tRe, [XH + 3.0, 0.42, 0.6], [XH - 0.1, 0.7, -2.6], 50], [tF + 0.02, [XH + 3.0, 0.42, 0.3], [XH - 0.1, 0.66, -2.6], 50], [tN - 0.06, [XH + 2.9, 0.36, 1.8], [XH - 0.1, 0.62, 0.4], 48], [tN + 0.2, [XH + 2.05, 0.19, 1.0], [XH - 0.5, 0.13, 0.82], 54], [S.bis, [XH + 1.92, 0.17, 1.0], [XH - 0.5, 0.15, 0.83], 53]], t, { wackeln: 0.003 });
+    const tq = Math.floor(t * 12) / 12, roll = an(tR, tRe, t), far = an(tF, tN - 0.1, t), z0 = 3.45, zR = z0 - 6.9 * roll, zF = -3.0 + 3.6 * far, A = t < tR - 0.02, B = !A && t < tF, C = !A && !B && t < tN - 0.02, D = t >= tN - 0.02;
+    cam.stelle([[S.ab, [XH + 3.3, 0.5, 3.7], [XH - 1.5, 0.78, 2.75], 52], [tR, [XH + 3.1, 0.46, 3.6], [XH - 0.4, 0.7, 2.9], 52], [tRe, [XH + 3.0, 0.42, 0.6], [XH - 0.1, 0.7, -2.6], 50], [tF + 0.02, [XH + 3.0, 0.42, 0.3], [XH - 0.1, 0.66, -2.6], 50], [tN - 0.06, [XH + 2.9, 0.36, 1.8], [XH - 0.1, 0.62, 0.4], 48], ...(D ? [[tN - 0.02, [XH + 2.0, 0.36, 4.25], [XH - 0.7, 0.32, 3.14], 48], [tN + 0.24, [XH + 1.76, 0.29, 4.2], [XH - 0.7, 0.24, 3.16], 47], [S.bis, [XH + 1.5, 0.25, 4.12], [XH - 0.7, 0.17, 3.2], 47]] : [])], t, { wackeln: 0.003 });
     H1.stelle(A ? 0 : roll, far, 1, true);
     // Schubkarre: heran, kippen, weg
     const kx = XH - 2.9 + 2.2 * weich(S.ab - 0.3, S.ab + 0.55, t, 1), kipp = weich(S.ab + 0.55, S.ab + 0.85, t); karre.visible = A; karre.position.set(kx, 0.02 + 0.02 * Math.abs(Math.sin(t * 24)), 2.7); karre.rotation.set(0, 0, -0.95 * kipp + 0.1 * (1 - kipp)); 
@@ -38,10 +39,11 @@ const huegelbau = (plan) => ({ id: 'huegelbau', ab: plan.an('By morning') - 0.06
     rolle.visible = B; rolle.position.set(XH, 0.27, zR + 0.1); rolle.rotation.set(-zR / 0.15, 0, 0);
     // der Ruhige
     const nick = stoss(t, tT + 0.62, 0.16) - 0 * tq, setz = weich(tN - 0.02, tN + 0.2, t);
-    er.g.position.set(A ? kx - 1.25 : B ? XH - 0.25 : C ? XH - 0.9 : XH - 1.0, 0.0, A ? 2.7 : B ? zR + 0.75 : C ? zF - 0.35 : 0.62);
-    const ho = A ? { haltung: 'schiebt', laufphase: (kx - XH) / 0.9, richtung: 1, hand: { r: new V(kx - 0.75, 0.72 + 0.5 * kipp, 2.9), l: new V(kx - 0.72, 0.72 + 0.5 * kipp, 2.5) } } : B ? { haltung: 'beugtvor', richtung: 0.45, hand: { l: new V(XH - 0.84, 0.3, zR + 0.12), r: new V(XH + 0.84, 0.3, zR + 0.12) }, versatz: [0, 0.03 * Math.sin(t * 40)] } : C ? { haltung: 'buecktsich', richtung: 0.4, haelt: { r: { was: 'stift', gross: 2.2 } }, hand: { r: new V(XH - 0.1, 0.24, zF + 0.3) } } : { haltung: 'hockt', richtung: -0.35, hand: { r: [0.42, 0.42], l: t < tN + 0.34 ? new V(XH + 0.95, 0.2 + 0.25 * (1 - setz), 0.94) : [-0.42, 0.42] } };
-    er.zeige({ gesicht: D && t > tT + 0.55 ? 'zufrieden' : 'gleichgueltig', blick: D ? [-0.5, 0.8] : [0.2, 0.7], kopfneig: 0.0, versatz: [0, -0.05 * nick], vorne: lineal, ...ho }, cam, t);
-    tasse.visible = D; tasse.position.set(XH + 1.04, 0.002 + 0.22 * (1 - setz), 0.96); satt.visible = D; satt.position.set(XH + 1.04, 0.012, 0.96); satt.material.opacity = 0.55 * setz; tasse.rotation.y = 0.6;
+    const legt = weich(tN + 0.16, tN + 0.36, t), YW = 0.147, wz = 3.36; waage.visible = D; waage.position.set(XH, YW + 0.5 * (1 - legt), wz - 0.25 * (1 - legt)); waage.rotation.set(0.5 * (1 - legt) + 0.03 * stoss(t, tN + 0.36, 0.3), 0, 0); blase.position.z = 0.034 * Math.cos((t - tN) * 9) * Math.exp(-Math.max(0, t - tN - 0.36) * 4.5);
+    er.g.position.set(A ? kx - 1.25 : B ? XH - 0.25 : C ? XH - 0.9 : XH - 1.15, 0.0, A ? 2.7 : B ? zR + 0.75 : C ? zF - 0.35 : 2.72);
+    const ho = A ? { haltung: 'schiebt', laufphase: (kx - XH) / 0.9, richtung: 1, hand: { r: new V(kx - 0.75, 0.72 + 0.5 * kipp, 2.9), l: new V(kx - 0.72, 0.72 + 0.5 * kipp, 2.5) } } : B ? { haltung: 'beugtvor', richtung: 0.45, hand: { l: new V(XH - 0.84, 0.3, zR + 0.12), r: new V(XH + 0.84, 0.3, zR + 0.12) }, versatz: [0, 0.03 * Math.sin(t * 40)] } : C ? { haltung: 'buecktsich', richtung: 0.4, haelt: { r: { was: 'stift', gross: 2.2 } }, hand: { r: new V(XH - 0.1, 0.24, zF + 0.3) } } : { haltung: 'hockt', richtung: -0.35, hand: { r: t < tN + 0.62 ? new V(XH, waage.position.y + 0.03, waage.position.z - 0.32) : [0.4, 0.5], l: t < tN + 0.22 ? new V(XH - 0.05, 0.1 + 0.25 * (1 - setz), 3.62) : [-0.42, 0.42] } };
+    er.zeige({ gesicht: D && t > tT + 0.55 ? 'zufrieden' : 'gleichgueltig', blick: D ? [-0.5, 0.8] : [0.2, 0.7], kopfneig: 0.0, versatz: [0, -0.07 * nick], ...ho }, cam, t);
+    tasse.visible = D; tasse.position.set(XH, 0.002 + 0.22 * (1 - setz), 3.62); satt.visible = D; satt.position.set(XH, 0.012, 3.62); satt.material.opacity = 0.55 * setz; tasse.rotation.y = 0.6;
     dampf.zeige(t, cam); dampf.g.visible = t > S.ab + 0.6 && t < tR + 0.5; o.K.zieh?.(t * 14); o.mische('morgen', 0.55 * weich(S.ab, S.bis, t, 1)); o.fokus = new V(XH, 0, 3); o.zeige(t, cam);
   } };
 } });
@@ -64,7 +66,7 @@ const kombi1 = (plan) => ({ id: 'kombi1', ab: plan.an('The quiet guy rolls') - 0
   } };
 } });
 const kombi2 = (plan) => ({ id: 'kombi2', ab: plan.an("and doesn't") - 0.04, rein: { art: 'schnitt' }, bau(R, plan, S) {
-  const w = kombiWelt(R), o = cockpit(R, { typ: 'kombi', blick: 'seite', stimmung: 'day', welt: { scene: w.scene, k: w.K }, aussen: null, handy: null, anhaenger: 'zwerg' }), cam = new Kamera(), K = o.kameras.seite, W1 = WEG(plan), z0 = 1.6, er = new Figur(RUHIGER, { licht: 'innen', schatten: false, bodenschatten: false }), tT = plan.an('spill') - 0.12, tasse = requisite('kaffeetasse', { text: '' }); w.scene.add(er.g, tasse);
+  const w = kombiWelt(R), o = cockpit(R, { typ: 'kombi', blick: 'seite', stimmung: 'day', welt: { scene: w.scene, k: w.K }, aussen: null, handy: null, anhaenger: 'zwerg' }), cam = new Kamera(), K = o.kameras.seite, W1 = WEG(plan), z0 = 1.6, er = new Figur(RUHIGER, { licht: 'innen', schatten: false, bodenschatten: false, groesse: 0.92 }), tT = plan.an('spill') - 0.12, tasse = requisite('kaffeetasse', { text: '' }); w.scene.add(er.g, tasse);
   return { scene: w.scene, look: w.look, cam, zeige(t) {
     const x = W1.x(t), s = t - W1.tV - 0.36; o.gruppe.position.set(x, 0.03 * Math.exp(-Math.max(0, s) * 3) * Math.sin(s * 8), z0); o.gruppe.updateMatrixWorld(true); const v = (p, d = [0, 0, 0]) => [p[0] + x + d[0], p[1] + d[1], p[2] + z0 + d[2]];
     cam.stelle([[S.ab, v(K[0], [-0.02, 0.0, 0.05]), v(K[1], [-0.15, -0.08, 0]), K[2] - 8], [S.bis, v(K[0], [-0.04, 0.0, -0.04]), v(K[1], [-0.17, -0.06, 0]), K[2] - 9]], t, { wackeln: 0.003 });
@@ -79,10 +81,10 @@ const skizze = (plan) => ({ id: 'skizze', ab: plan.ende('drop') + 0.05, rein: { 
   const t5 = plan.an('fifty', 2) - 0.03, tL = plan.an('leave') - 0.06, tE = plan.ende('ground') - 0.05, a = zeichne.huegelskizze({ v: 20 }), b = zeichne.huegelskizze({ v: 50 });
   const o = nahaufnahme(R, { was: 'eigen', b: 0.3, h: 0.42, haltung: 'tisch', stift: true, zeichne: (c, w, h, k) => { const [z, u] = Array.isArray(k) ? k : [0, 0]; (z ? b : a)(c, w, h, u); } }), cam = new Kamera(), K = o.kameras;
   // Fahrt: x-Anteil 0..1; Schanze bei u = 0.46
-  const fahrt = (t) => (t < tL ? 0.46 * an(t5 + 0.12, tL, t) ** 1.0 : 0.46 + 0.5 * (1 - (1 - an(tL, tE + 0.35, t)) ** 1.6));
+  const fahrt = (t) => (t < tL ? 0.46 * an(t5 + 0.12, tL, t) ** 1.0 : 0.46 + 0.31 * (1 - (1 - an(tL, S.bis, t)) ** 1.6));
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const erst = t < t5, u = erst ? 0.2 + 0.85 * an(S.ab - 0.25, t5, t) : fahrt(t), xc = (-0.15 + 1.35 * u - 0.5) * 0.3, d = Math.max(0, -0.15 + 1.35 * u - 0.47), yc = erst ? 0 : 0.42 * (d * 1.05 - d * d * 0.62), nah = K.nah, G = K.gerade; 
-    cam.stelle([[0, [0.55 * xc + 0.01, -0.1 + 0.5 * yc, 0.62 - 0.1 * weich(t5, tL, t)], [0.55 * xc, 0.012 + 0.55 * yc, 0], 38]], 0, { rollen: erst ? 0 : -0.05 * weich(tL, tL + 0.4, t) }); cam.position.x += 0.02 * Math.sin((t - S.ab) * 1.1); cam.updateMatrixWorld();
+    const fz = weich(t5 + 0.3, tL, t), fk = 0.16 + 0.22 * fz; cam.stelle([[0, [fk * xc + 0.01, -0.09 + 0.45 * yc, 0.72 - 0.12 * fz], [fk * xc, 0.012 + 0.5 * yc, 0], 38]], 0, { rollen: erst ? 0 : -0.05 * weich(tL, tL + 0.4, t) }); cam.position.x += 0.02 * Math.sin((t - S.ab) * 1.1); cam.updateMatrixWorld();
     const schr = an(t5 - 0.05, t5 + 0.3, t); o.zeige(t, cam, { inhalt: erst ? [0, u] : [1, u], stift: t < t5 + 0.34 && t > t5 - 0.25 ? [0.2 + 0.08 * schr, 0.13 + 0.02 * Math.sin(schr * 18)] : [1.35, 0.8], rein: 1 });
   } };
 } });
