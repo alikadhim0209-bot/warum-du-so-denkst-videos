@@ -21,7 +21,7 @@ def nf_kind():       # Maedchen, etwa acht: Streifenpullover, lange Hose, zwei Z
     for sg in (1, -1):   # zwei geflochtene Zoepfe ueber die Schultern nach vorn
         a = np.radians(sg*102); p = K.p(a, np.radians(-26), .12)
         for i in range(6): r = .17*(1 - i*.07); f.an('Head', dreh([(r*S*np.sin(t), -r*S*.95*np.cos(t)) for t in np.linspace(0, np.pi, 9)], 14, p=p + np.array([sg*(.04 + .015*i), -.24*i, .06*i])*S, farbe=['#a5622e', '#95562a'][i % 2]), name='zopf', kante=.6)
-        f.an('Head', dreh([(0, -.07*S), (.13*S, -.05*S), (.13*S, .05*S), (0, .07*S)], 12, p=p + np.array([sg*.125, -1.36, .34])*S, farbe='#2f9c95'), name='band'); f.an('Head', dreh([(.12*S, .1*S), (.13*S, -.05*S), (0, -.30*S)], 10, p=p + np.array([sg*.125, -1.52, .35])*S, farbe='#a5622e'), name='zopf', kante=.6)
+        f.an('Head', dreh([(0, -.07*S), (.115*S, -.045*S), (.115*S, .045*S), (0, .07*S)], 12, p=p + np.array([sg*.125, -1.36, .34])*S, farbe='#e8b23a'), name='band'); f.an('Head', dreh([(.12*S, .1*S), (.13*S, -.05*S), (0, -.30*S)], 10, p=p + np.array([sg*.125, -1.52, .35])*S, farbe='#a5622e'), name='zopf', kante=.6)
     f.kleid('toigo_wool_pants', ['#3b4a72']).kleid('shoes05', ['#f0ece2', '#d9604f'])
     return f.kleid('toigo_fisherman_sweater', ['#2f8f92'], lift=.09, falten=.04, mu={0: ['punkte', '#f0e6d2', 1.7]})
 
@@ -32,7 +32,7 @@ def nf_stew():       # Stewardess: tadellos, Laecheln ein wenig zu breit
     f.haar(dict(pony=34, seite=-10, hinten=-30, farbe='#2b1a18', breite=20, dicke=.08, wild=.1, stirn=38, scheitel=0)); dutt(f, '#2b1a18', .50, 14)
     f.kleid('toigo_female_suit', ['#1f2f5c', '#f2ead8', '#1f2f5c'], 2, lift=.04).kleid('toigo_flats', ['#141220']); strumpf(f, '#ddcbc2', 'UpLeg')
     hut(f, [(.80, .30), (.84, .52), (.78, .66), (0, .72)], ['#d8952a', '#1f2f5c', '#1f2f5c'], e=34, neig=-8, vor=-.06)
-    return kragenring(f, '#d8952a', .34, 0, .44, .56)
+    return f   # das Halstuch entsteht in web/nachtflug-bau.js
 
 @figur
 def nf_neun():       # Mann in Reihe neun: rundes Gesicht, Schnauzer, gruenes Hemd
@@ -52,7 +52,7 @@ def stoppeln(f):
     return f
 def gast(name, makro, form, haut, lippe, haar, oben, hose, schuh=('shoes03', ['#1b1714']), st={}, extra=None, kopfhaar=True, mu=None, strecken=None):
     def bau_():
-        f = Figur(dict(name=name, makro=makro, form={**GROSS, **form}, farben=dict(haut=haut, lippe=lippe, ringstark=.4), **({'strecken': strecken} if strecken else {}))); f.striche_gesicht(**{'ringe': 1, 'brauen': .05, **st}).augen().mund()
+        f = Figur(dict(name=name, makro=makro, form={**GROSS, 'lr:ears/ear-lobe-decr': 1, **form}, farben=dict(haut=haut, lippe=lippe, ringstark=.4), **({'strecken': strecken} if strecken else {}))); f.striche_gesicht(**{'ringe': 1, 'brauen': .05, **st}).augen().mund()
         if kopfhaar: f.haar(haar)
         f.kleid(*schuh)
         if 'suit' not in oben[0]: f.kleid('toigo_wool_pants', [hose])
@@ -61,7 +61,7 @@ def gast(name, makro, form, haut, lippe, haar, oben, hose, schuh=('shoes03', ['#
         if extra: extra(f)
         return f
     F[name] = bau_
-gast('nf_g1', dict(gender=0, age=.86, muscle=.35, weight=.5, height=.4), {'nose/nose-hump-incr': .6}, '#e6c9b6', '#b4606a', dict(pony=36, seite=0, hinten=-24, farbe='#d9d5da', dicke=.16, wild=.9, breite=13), '#7d5a96', '#4a4452', st=dict(falten=2, stirn=1))
+gast('nf_g1', dict(gender=0, age=.72, muscle=.35, weight=.5, height=.4), {'nose/nose-hump-incr': .6}, '#e6c9b6', '#b4606a', dict(pony=36, seite=16, hinten=-30, farbe='#d9d5da', dicke=.13, wild=.6, breite=13), '#7d5a96', '#4a4452', st=dict(falten=2, stirn=1))
 gast('nf_g2', dict(gender=1, age=.5, muscle=.6, weight=.45, height=.7, african=1), {'head/head-square': .5}, '#6e4631', '#5a3029', dict(pony=52, seite=4, hinten=-28, farbe='#17110f', dicke=.05, reihen=2, breite=12, wild=.6, stirn=48), ('toigo_fisherman_sweater', ['#e6dfcf']), '#2a3040', extra=lambda f: bart(f, '#17110f'))
 gast('nf_g3', dict(gender=0, age=.45, muscle=.4, weight=.4, height=.45, asian=1), {'head/head-round': .7}, '#e8c7a4', '#b0555a', dict(pony=9, seite=-34, hinten=-44, langvorn=.9, lang=.8, farbe='#14121a', breite=20, wild=.2, dicke=.13), '#c2566f', '#2b2a35', schuh=('shoes05', ['#e0d9cc', '#a83a3a']))
 gast('nf_g4', dict(gender=1, age=.80, muscle=.35, weight=.5, height=.5), {'nose/nose-volume-incr': .9, 'lr:ears/ear-scale-incr': .6}, '#e2b8a2', '#a86a60', {}, ('toigo_male_suit_tie_and_jacket', ['#5a5f68', '#8a3a34', '#ece6da', '#8a3a34']), '#3a3d44', st=dict(falten=3, stirn=2, brauen=.08, braue='#cfcac2'), extra=lambda f: halbglatze(f, '#cfcac2'), kopfhaar=False)

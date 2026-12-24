@@ -368,6 +368,8 @@ def schnauzer(f, farbe):
     for sx in (1, -1):
         for k in range(26):
             x = .012 + .30*k/25; y = 6.80 - .05*(k/25)**2; f.st.strich([(sx*x, y + .035), (sx*(x + .02), y - .03), (sx*(x + .045), y - .115 - .03*(k/25))], .040, ['#9c968c', '#b8b2a6', '#7c766d'][k % 3], 7, 'ende', heben=.030 + .010*(k % 3))
+    for k in range(9):   # Mitte unter der Nase schliessen
+        x = -.056 + .014*k; f.st.strich([(x, 6.838), (x*1.25, 6.775), (x*1.7, 6.690)], .040, ['#9c968c', '#b8b2a6', '#7c766d'][k % 3], 7, 'ende', heben=.034 + .010*(k % 3))
     return f
 
 def halbglatze(f, farbe):
