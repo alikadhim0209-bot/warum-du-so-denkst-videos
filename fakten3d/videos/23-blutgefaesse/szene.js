@@ -16,7 +16,7 @@ function zugFaden(b,mat,r=.016){const n=24,g=new T.Mesh(new T.BufferGeometry(),m
 export default {
  stimmung:'neugier',
  szenen:[
-  {name:'Hook',ab:{satz:0},bau(b){const z=zug(b),h=hook(b,'Zweimal rum?\nVon wegen.',{oben:.12}),D=ENDE-(b.zeit(9,'Umsteigen')-.10);
+  {name:'Hook',ab:{satz:0},bau(b){const z=zug(b),h=hook(b,'ZWEIMAL RUM?\nVON WEGEN.',{akzent:'WEGEN',oben:.12}),D=ENDE-(b.zeit(9,'Umsteigen')-.10);
     return(t,u)=>{const e=stufe(1.55,b.dauer+.3,t),d=.05*stufe(0,1.6,t);b.kamera(KAM0.pos.map((v,i)=>lerp(v*(i===1?1:1-d),[6.4,R+2.5,-3.4][i],e)),KAM0.ziel.map((v,i)=>lerp(v,[0,R-.45,-.30][i],e)),lerp(KAM0.fov,49,e),{t,wackeln:.006});z(t,D);h(t)}}},
   {name:'Zwei Runden',ab:{satz:1},bau(b){all(b,{weite:4});const g=erde(b,{r:R,route:ROUTE,wolken:12}),f=fadenMat(b),bo=bogenFaden(b,g,{a:-.25,e:3,r:.026,mat:f}),[m,s]=laeufer(b),z=zugFaden(b,f);const gm=b.leucht('#ffd21f',.55),r1=strichRing(b,g,{versatz:.115,r:.024,mat:gm,n:56}),r2=strichRing(b,g,{versatz:-.115,r:.024,mat:gm,n:56});s.fuell(.42);
     return(t,u)=>{const e=1-Math.pow(1-clamp((t-.12)/.95),4);b.kamera([lerp(3.2,.95,e),lerp(R+8.5,R+2.55,e),lerp(6.5,3.0,e)-.42*stufe(.7,1.9,t)],[0,lerp(.6,R+.92,e)+.05*stufe(.7,1.9,t),lerp(0,.05,e)],lerp(52,38,e),{t,wackeln:.006,roll:.10*(1-e)});const a=2.52;g.setze(a);const hin=.34;bo.zeig((a-hin+.25)/3.25);m.position.set(0,R+.025,0);m.rotation.y=.25;m.stehen(t,{neigen:.03*Math.sin(t*5)});const h=raus((t-.05)/.35);
