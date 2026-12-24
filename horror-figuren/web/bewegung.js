@@ -1,7 +1,7 @@
 // Bewegungsapparat: Gelenke mit Zielpunkten (Haende/Fuesse), Gehen, Blick, Atem, Gesten, Mimik ueber die Zeit.
 // Alles ist eine reine Funktion der Zeit t, damit jedes Bild einzeln und in beliebiger Reihenfolge gerendert werden kann.
 import * as THREE from 'three';
-import { EMO, mische, grenzen } from './mimik.js';
+import { EMO, mische, grenzen } from './mimik.js'; import { gang } from './gang.js'; import { lippen } from './lippen.js'; export { gang };
 const V3 = THREE.Vector3, Q = THREE.Quaternion, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos;
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
 export const ns = (x, s = 0) => { const h = (n) => { const q = sin((n + s * 17.13) * 127.1) * 43758.5453; return q - Math.floor(q); }, i = Math.floor(x), f = x - i, u = f * f * f * (f * (f * 6 - 15) + 10); return (h(i) * (1 - u) + h(i + 1) * u) * 2 - 1; };
@@ -110,7 +110,7 @@ export class Spieler {
     let sl = 0; for (let i = 0; i < W.length; i++) if (t > W[i][0] && t < (W[i + 1]?.[0] ?? 1e9)) sl = W[i][1].name === 'Schluchzen' || W[i][1].name === 'Weinen' ? 1 : 0;
     return { m: x, p, auf: cl(auf, 0, 1.2), sch, vor, nicken: sl * Math.max(0, sin(t * 11)) * 1.6 * weich(ns(t * .8, 4) * 2 + .5), schuetteln: 0 };
   }
-  lippen(t) { const W = this.reden || []; let r = null; for (let i = 0; i < W.length; i++) { const w = W[i]; if (t < w.a - .07) break; if (t < w.b + .10) { const ch = w.l, u = (t - w.a) / Math.max(w.b - w.a, .07) * ch.length, j = Math.floor(u); const g = (q) => LAUT[ch[q]] || (q < 0 || q >= ch.length ? LAUT._ : LAUT.x), f = u - j, k = weich(f); r = {}; const A = g(j - (f < .5 ? 1 : 0)), B = g(j + (f < .5 ? 0 : 1)), kk = weich(f < .5 ? f + .5 : f - .5); for (const q of ['kiefer', 'spitz', 'vor', 'breit', 'spalt', 'press', 'unterlippe', 'oberlippe']) r[q] = mix(A[q] || 0, B[q] || 0, kk); r.laut = w.s ? 1.18 : .92; } } return r; }
+  lippen(t) { return lippen(this.reden || [], t); }
   gesicht(t, o = this.o) {
     const s = this.s, a = this.art, e = this.e, m = { ...e.m }, l = this.lippen(t), b = this.betont(t);
     for (const q in m) m[q] *= 1 + .10 * ns(t * .9 + q.length * 1.7, s + q.charCodeAt(0));
@@ -128,8 +128,6 @@ const lid = (x) => (x < 0 || x > .30 ? 0 : x < .075 ? weich(x / .075) : x < .115
 const AUFR = { Angst: .8, Panik: 1.2, Schreck: 1, Schrei: 1.1, Weinen: .9, Schluchzen: 1.1, Verzweifelt: .9, Flehen: .7, Wut: .7, Raserei: 1.1, Drohen: .5, Nervös: .6, Schmerz: .8, Müde: 0, Ruhig: .05, Lauern: .1, Entschlossen: .45 };
 const SCHU = { Angst: 9, Panik: 13, Schreck: 12, Schrei: 10, Weinen: 5, Schluchzen: 8, Flehen: 5, Nervös: 6, Wut: 5, Raserei: 9, Schmerz: 9, Erleichtert: -4, Traurig: -4, Müde: -5, Verwirrt: 4 };
 const VOR = { Angst: -2, Panik: -5, Schreck: -7, Weinen: 9, Schluchzen: 11, Traurig: 9, Flehen: 7, Wut: 5, Raserei: 9, Drohen: 8, Lauern: 7, Konzentriert: 6, Entschlossen: 4, Müde: 7, Erleichtert: -2, Lachen: -5, Ekel: -6, Verachtung: -4, Misstrauen: 3, Schmerz: 8 };
-// Mundformen der Laute
-const LAUT = { _: {}, x: { kiefer: .10, spalt: .35 }, a: { kiefer: .62, breit: .12, spalt: .2 }, ä: { kiefer: .48, breit: .35, spalt: .3 }, e: { kiefer: .26, breit: .45, spalt: .5 }, i: { kiefer: .13, breit: .7, spalt: .6 }, y: { kiefer: .14, breit: .5, spalt: .5 }, o: { kiefer: .42, spitz: .75, vor: .35 }, ö: { kiefer: .3, spitz: .8, vor: .4 }, u: { kiefer: .16, spitz: 1.15, vor: .5 }, ü: { kiefer: .13, spitz: 1.1, vor: .5 }, m: { press: .8 }, b: { press: .8 }, p: { press: .9 }, f: { unterlippe: -.35, oberlippe: .35, spalt: .3 }, v: { unterlippe: -.35, oberlippe: .35, spalt: .3 }, w: { unterlippe: -.25, oberlippe: .25, spalt: .35, kiefer: .06 }, s: { spalt: .65, breit: .3 }, z: { spalt: .65, breit: .3 }, ß: { spalt: .65, breit: .3 }, l: { kiefer: .2, spalt: .3 }, r: { kiefer: .22, spalt: .2 }, n: { kiefer: .12, spalt: .4 }, t: { kiefer: .1, spalt: .5 }, d: { kiefer: .12, spalt: .45 }, c: { kiefer: .12, spitz: .4, spalt: .3 }, h: { kiefer: .22 }, g: { kiefer: .2, spalt: .2 }, k: { kiefer: .2, spalt: .2 } };
 // Woerter einer Figur mit Betonung aus dem Zeitplan
 export function woerter(plan, wer) { const L = []; for (const k in plan.zeilen) { const z = plan.zeilen[k]; if (z.wer !== wer) continue; const n = Math.max(...z.w.map((w) => w.t.replace(/[^\p{L}]/gu, '').length)); z.w.forEach((w, i) => { const r = w.t.replace(/[^\p{L}]/gu, ''), caps = r.length > 1 && r === r.toUpperCase(); L.push({ a: w.a, b: w.b, l: [...r.toLowerCase()], s: caps ? 1.5 : r.length === n || (r.length >= 5 && /^\p{Lu}/u.test(r)) ? .95 : /[!?]$/.test(w.t) ? .7 : 0, k }); }); } return L.sort((a, b) => a.a - b.a); }
 
@@ -171,13 +169,3 @@ export const amGeraet = (lage, o = {}) => (t, s, q) => { const L = typeof lage =
 // Stab in der Faust: spitze = Richtung des Stabs (Daumenseite), m = Griffpunkt
 export const umStab = (m, dir, N, pol) => (t, s, p) => { const d = v(dir).normalize(), n = v(N); n.sub(d.clone().multiplyScalar(n.dot(d))).normalize(); const H = p.hand[s]; const hd = new V3().crossVectors(H.F, H.N).dot(H.D) > 0 ? 1 : -1; const F = new V3().crossVectors(n, d).multiplyScalar(hd); return { p: v(m).addScaledVector(F, -.085).addScaledVector(n, -.030), F, N: n, pol: v(pol || [s === 'Left' ? .7 : -.7, -1, -.2]), fi: 'griff', fest: true }; };
 
-// ---------------------------------------------------------------- Gehen: weg = {t0, t1, von:[x,z], nach:[x,z], blick (Endrichtung Grad), start (Anfangsrichtung), schritt}
-export function gang(w, t, p) {
-  const vx = w.nach[0] - w.von[0], vz = w.nach[1] - w.von[1], S = Math.hypot(vx, vz), N = Math.max(1, Math.round(S / (w.schritt || .62))), L = S / N, ri = w.richtung ?? Math.atan2(vx, vz) / G, b = p.art.breit, dau = w.t1 - w.t0, u = cl((t - w.t0) / dau), ph = (N + 1) * (u < .5 ? .5 * Math.pow(2 * u, 1.18) : 1 - .5 * Math.pow(2 * (1 - u), 1.18));
-  const sn = (k) => { const q = cl((ph) / (N + 1)); return S * mix(q, weich(q), .55); }, s = sn(), k = weich(u / .12) * weich((1 - u) / .12);
-  const wi = (a, c, q) => { let d = ((c - a + 540) % 360) - 180; return a + d * q; }, rot0 = w.start ?? ri, rot1 = w.blick ?? ri, yaw = wi(wi(rot0, ri, weich(ph / 1.2)), rot1, weich((ph - N + .1) / 1.1)), X = (q, l, r) => { const g0 = r * G; return v(w.von[0] + vx * q / Math.max(S, 1e-6) + cos(g0) * l, 0, w.von[1] + vz * q / Math.max(S, 1e-6) - sin(g0) * l); };
-  const r = { ort: [w.von[0] + vx * s / Math.max(S, 1e-6), w.von[1] + vz * s / Math.max(S, 1e-6), yaw], k };
-  for (const [sd, sg, odd] of [['Left', 1, 0], ['Right', -1, 1]]) {   // Schritt n setzt auf bei ph = n; Schwung von n-.78 bis n
-    const P = [[0, 0]]; for (let n = 1; n <= N + 1; n++) if (n % 2 === odd) P.push([n, Math.min(n, N) * L]); let a = P[0], c = null; for (let i = 1; i < P.length; i++) { if (ph >= P[i][0]) a = P[i]; else { c = P[i]; break; } } const auf = c ? c[0] - .80 : 1e9, q = cl((ph - auf) / .80), da = a[0], rot = (n) => wi(wi(rot0, ri, weich(n / 1.2)), rot1, weich((n - N + .1) / 1.1)); let pos = X(a[1], sg * b * (w.breit || .82), rot(da)), pitch = 0, yw = rot(da); if (c && q > 0) { const e = q * q * (3 - 2 * q), z = X(c[1], sg * b * (w.breit || .82), rot(c[0])); const lang = pos.distanceTo(z); pos = pos.lerp(z, e); yw = wi(rot(da), rot(c[0]), e); const kr = cl(lang / .9, .25, 1); pos.y = sin(PI * Math.pow(q, .8)) * .055 * kr; pitch = (q < .5 ? mix(38, 6, weich(q / .5)) : mix(6, -20, weich((q - .5) / .5))) * kr; } else if (c && ph > auf - .22) pitch = 38 * weich((ph - auf + .22) / .22) * cl(L / .45, .25, 1); else if (a[0] > 0 && ph < a[0] + .14) pitch = -20 * (1 - weich((ph - a[0]) / .14)) * cl(L / .45, .25, 1); r[sd] = { p: pos, pitch, yaw: yw }; }
-  const g = cl(L / .55, .35, 1.15) * k; r.x = -cos(PI * ph) * .022 * k * -1 * -1; r.y = (-.024 + .016 * cos(2 * PI * (ph - .35))) * g; r.huefte = sin(PI * (ph - .1)) * -6 * g * -1; r.kipp = cos(PI * ph) * 2.4 * g; r.dreh = -sin(PI * (ph - .1)) * 5 * g; r.nick = 3.5 * g; r.arm = sin(PI * (ph - .02)) * g; r.ph = ph; return r;
-}

@@ -43,7 +43,18 @@ def weights():
         for v, x in w[n]: M[v, j] = x
     s = M.sum(1, keepdims=True); M = np.where(s > 0, M / np.maximum(s, 1e-9), 0)
     M[s[:, 0] == 0, names.index('mixamorig:Head')] = 1
+    # Die Vorlage ist rechts anders gewichtet als links (Arm, Finger, Schulter, Fuss): rechte Seite = Spiegelbild der linken
+    from scipy.spatial import cKDTree
+    V = base()[0]; d, ii = cKDTree(V).query(V*[-1, 1, 1]); mir = [names.index(seite(n)) for n in names]; S = M[ii][:, mir]; ok = d < 1e-3
+    re_, mi = ok & (V[:, 0] < -1e-4), ok & (abs(V[:, 0]) <= 1e-4); M = M.copy(); M[mi] = (M[mi] + S[mi])/2; M[re_] = S[re_]
     return names, M
+
+def seite(n): return n.replace('Left', '@').replace('Right', 'Left').replace('@', 'Right')
+
+@lru_cache(None)
+def spiegel():
+    from scipy.spatial import cKDTree
+    V = base()[0]; d, ii = cKDTree(V).query(V*[-1, 1, 1]); return np.where(d < 1e-3, ii, np.arange(len(V)))
 
 @lru_cache(None)
 def rig():
@@ -75,7 +86,7 @@ def makro(gender=.5, age=.5, muscle=.5, weight=.5, height=.5, prop=.5, asian=0, 
                     for p, pw in pr.items(): add(f'{m}proportions/{g}-{a}-{u}-{e}-{p}', x*pw)
     return out
 
-def gelenke(V):
+def _roh(V):
     """Gelenkpunkte (Kopf/Ende jedes Knochens) aus den aktuellen Koerperpunkten."""
     J = {}
     vg = None
@@ -91,6 +102,29 @@ def gelenke(V):
             else: raise ValueError(st)
         J[n] = r
     return J
+
+def gelenke(V):
+    """Gelenkpunkte. Rechts werden dieselben Koerperpunkte benutzt wie links (gespiegelt): das rechte Schultergelenk der Vorlage sitzt 2 cm falsch."""
+    J = _roh(V); L = _roh(V[spiegel()]*[-1, 1, 1])
+    for n in J:
+        if 'Right' in n: J[n] = [q*[-1, 1, 1] for q in L[seite(n)]]
+    return J
+
+@lru_cache(None)
+def nagelflaechen():
+    """Fingernaegel im Grundkoerper: [(Dreiecke, Punkte, Lage 0=Nagelbett..1=Spitze)] je Finger, rechts = Spiegelbild von links."""
+    from PIL import Image
+    V, UV, F, FT, G = base(); names, W = weights(); J = gelenke(V); sp = spiegel(); a = np.asarray(Image.open(D + '/textures/mpfb_fingernails.jpg').convert('L'))/255.; h, w = a.shape; out = []
+    for fi in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky'):
+        b = names.index(f'mixamorig:LeftHand{fi}3'); A, B = J[f'mixamorig:LeftHand{fi}3']; d = (B - A)/np.linalg.norm(B - A); L = []
+        for f, t, g in zip(F, FT, G):
+            if g != 'body' or W[list(f)][:, b].mean() < .5: continue
+            u = UV[list(t)]; u = np.vstack([u, np.tile(u.mean(0), (4, 1))]); k = a[np.clip(((1 - u[:, 1])*h).astype(int), 0, h-1), np.clip((u[:, 0]*w).astype(int), 0, w-1)].mean()
+            P = V[list(f)]; n = np.cross(P[1] - P[0], P[2] - P[0]) + np.cross(P[2] - P[0], P[-1] - P[0]); L.append((f, k, np.linalg.norm(n), n/np.linalg.norm(n)))
+        gr = max(l[2] for l in L if l[1] > .8); nn = sum(l[3] for l in L if l[1] > .8); nn = nn/np.linalg.norm(nn)
+        T = dreiecke([f for f, k, ar, n in L if (k > .8 or (k > .22 and ar > .35*gr)) and n @ nn > .3]); I = np.unique(T); q = (V[I] - A) @ d; q = (q - q.min())/np.ptp(q)
+        out += [(T, I, q), (sp[T][:, ::-1], sp[I], q)]
+    return out
 
 @lru_cache(None)
 def cubes():

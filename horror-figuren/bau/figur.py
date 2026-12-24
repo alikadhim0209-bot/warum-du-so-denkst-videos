@@ -413,6 +413,15 @@ class Figur:
                 if k in s.M: s.M[k] = s.M[k].copy(); x = s.V[s.hinten, 0]; s.M[k][s.hinten] += np.stack([-x*.42*e, 0*x, -(.10 + .25*np.abs(x))*e], 1)
         T = T[~weg[T].all(1)]
         if sichtbar is not None: T = T[sichtbar(s.V)[T].all(1)]
+        # Fingernaegel als eigene Flaechen: heller und rosiger als die Haut, heller Rand vorn. farben: nagel, nagelrand (z. B. Nagellack); nagel=None laesst sie weg
+        if s.f.get('nagel', 1) is not None:
+            hf = lambda I: s.hautfarbe[I].mean(0); da = {tuple(sorted(t)) for t in T.tolist()}; raus = set()
+            for Tn, I, q in nagelflaechen():
+                if not all(tuple(sorted(t)) in da for t in Tn.tolist()): continue
+                raus |= {tuple(sorted(t)) for t in Tn.tolist()}; H = hf(I); c = hexc(s.f['nagel']) if s.f.get('nagel') else np.clip(H*[1.08, .94, .96] + [.09, .06, .075], 0, 1); e = hexc(s.f['nagelrand']) if s.f.get('nagelrand') else c if s.f.get('nagel') else np.clip(H*.35 + .65*np.array([.97, .95, .91]), 0, 1)
+                k = np.clip((q - .72)/.05, 0, 1)[:, None]; inv = np.searchsorted(I, Tn) if (np.diff(I) > 0).all() else np.vectorize({v: i for i, v in enumerate(I.tolist())}.get)(Tn)
+                s.dazu('naegel', Teil(s.V[I] + s.Nk[I]*.004, inv, c*(1 - k) + e*k, s.W[I], N=s.Nk[I], kante=.6))
+            if raus: T = T[[tuple(sorted(t)) not in raus for t in T.tolist()]]
         c = s.V[T].mean(1); hy = s.g('Neck')[1]; kopf = np.isin(T, np.where(s.W0[:, s.names.index('mixamorig:Head')] > .3)[0]).any(1); out = []
         for nm, q, mm in (('kopf', T[kopf], s.M), ('koerper', T[~kopf], {})):
             if not len(q): continue
