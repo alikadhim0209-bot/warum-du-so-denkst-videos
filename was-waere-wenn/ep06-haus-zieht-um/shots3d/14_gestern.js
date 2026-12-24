@@ -29,7 +29,7 @@ module.exports = (S, T) => {
     A(k, 'mattiz', [5.0, -8.6, -.09], [[0, 178], [.5, 166]], { look: [[0, -.3, .5], [.25, -.2, -1]], pitch: [[0, .2], [.4, -.5]], arms: [[0, 'down'], [.12, { R: OB, L: RUHE }], [.82, { R: OB, L: RUHE }], [.98, { R: UN, L: RUHE }], [1.2, { R: OB, L: RUHE }], [1.38, { R: UN, L: RUHE }], [1.62, { R: OB, L: RUHE }]], ...HAUT });
   }, { weg: .5, ...SONNE });
   Z([1, 'Dann'], 'strand_t_dach', k => {
-    A(k, 'mattiz', MW, 100, { arms: [[0, WEIT], [.35, { R: [.9, -.2, 'fist', 0, 'front', undefined, .1], L: RUHE }], [.58, WEIT], [.8, { R: [.9, -.2, 'fist', 0, 'front', undefined, .1], L: RUHE }], [1.03, WEIT]] });
+    A(k, 'mattiz', MW, 100, { noblink: true, arms: [[0, WEIT], [.35, { R: [.9, -.2, 'fist', 0, 'front', undefined, .1], L: RUHE }], [.58, WEIT], [.8, { R: [.9, -.2, 'fist', 0, 'front', undefined, .1], L: RUHE }], [1.03, WEIT]] });
     dach(k, i => i === 22 ? { kopf: -12, look: [-.2, .6] } : { kopf: (rnd(i + 2) - .5) * 50, emo: 'smile' }, { hinten: 1 });
   }, { ...SONNE, fahrt: 'e6c_strand_t_nahdach', weg: [.7, 1, 'lin'] });
   Z([1, 'Alle'], 'strand_t_dachv', k => {
@@ -92,9 +92,9 @@ module.exports = (S, T) => {
   const uhrBett = (k, f, w) => k.prop('e6_wecker', { welt: w, f, tiefe: -.35, schatten: .25 });
   const uhrHand = (k, r, f, ziel, u, hand = -1) => { // Bildpunkt der Hand auf die Ebene y = 1.5 zurueckrechnen: der Wecker bleibt ein Ding in der Welt, gleicher Strich wie abgestellt
     const Y = 1.5, px = r.handL[0] + .05 * r.ppm, py = r.handL[1] + .16 * r.ppm; let X = -1.5, Zz = .8; for (let n = 0; n < 4; n++) { const a = k.p3(X, Y, Zz), b = k.p3(X + .1, Y, Zz), c = k.p3(X, Y, Zz + .1); X += .1 * (px - a.x) / (b.x - a.x); Zz += .1 * (py - a.y) / (c.y - a.y); }
-    const w = mi([X, Y, Zz], ziel, u); w[2] += Math.sin(u * Math.PI) * .05; k.prop('gs_wecker', { welt: w, f, hand, tiefe: -.35, schatten: 0 }); };
+    const w = mi([X, Y, Zz], ziel, u); w[2] += Math.sin(u * Math.PI) * .05; k.prop('gs_wecker', { welt: w, f, hand: u > .02 ? 0 : hand, tiefe: -.35, schatten: 0 }); };
   const imBett = (k, o) => A(k, 'mattiz', [-1.5, 1.8, .55], -42, { schlag: .18, tiefe: -.3, legs: 'sitfloor', emo: 'tired', look: [0, 1.25], pitch: .55, ...o });
-  const VL = [.04, .56, 'grip', 0, 'front', undefined, .75], VR = [-.04, .42, 'grip', 0, 'front', undefined, .85], LEG = [.6, .75, 'grip', 0, 'front', undefined, .55], HOL = [.7, .78, 'grip', 0, 'front', undefined, .55];
+  const VL = [.04, .56, 'grip', 0, 'front', undefined, .75], VR = [-.04, .42, 'grip', 0, 'front', undefined, .85], LEG = [.8, .58, 'grip', 0, 'front', undefined, .55], HOL = [.78, .66, 'grip', 0, 'front', undefined, .55];
   const dreh = (k, an = 1) => { const d = Math.sin(k.t * 9) * .05 * an; return [VR[0] + d, VR[1] - d, 'grip', 0, 'front', undefined, .85]; };
   Z(10, 'zimmer_ma_bett', k => {
     const w = k.w('auf'), t = k.t, ab = stufe(t, w, w + .24), zur = stufe(t, w + .28, w + .5), hin = stufe(t, w + .1, w + .32), her = stufe(t, w + .36, w + .62);

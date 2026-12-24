@@ -45,7 +45,7 @@ module.exports = (S, T) => {
   Z([1, '=Du'], 'bahnhof_n_prof', k => { kuchen(k); du(k, -90, { kopf: [[0, -4], [.35, -4], [1.1, -42]], look: [-.9, -.05] }); });
   // 2 Das Handy klingelt
   Z(2, 'bahnhof_n_nah', k => { const u = k.t < .4 ? 0 : 1, r = du(k, -98, { kopf: 14, arms: { L: RUH, R: [.05, .4, 'grip', 0, 'front', undefined, .8] }, hold: { R: HL(k, { hinten: 0, brummt: 1, leuchtet: 1, y: -30, rot: -6 }) }, look: u ? [-.1, .8] : [.4, 0], pitch: [[0, 0], [.35, 0], [.7, .45]] }); kuchen(k); if (k.t > .25) k.fx('glow', { x: r.head[0], y: r.head[1] + r.r, r: r.r * 2, rgb: '190,225,255', a: .2 }); k.sfx('ding', .25, .6); }, { weg: [0, .5, 'lin'] });
-  Z([2, 'Matti'], 'zimmer_ma_bett', k => { zelt(k, { saum: 1, p: [-1.56, 1.84, .6], s: .88, look: [.3, .1], blick: -40 }); }, { tint: TINT });
+  Z([2, 'Matti'], 'zimmer_ma_bett', k => { zelt(k, { saum: 1, p: [-1.56, 1.84, .6], tiefe: -.35, s: .88, look: [.3, .1], blick: -40 }); }, { tint: TINT });
   // 3 Wo bist du?
   Z(3, 'zimmer_ma_bett', k => { zelt(k, { p: [-.84, .74, .3], blick: -34, look: [.3, -.1] }); }, { tint: TINT, weg: [.25, .5, 'lin'], scharf: [1.9, 5] });
   Z(4, 'bahnhof_n_nah', k => { tel2(k, -82, { kopf: 14, lean: [[0, 8], [.4, 0]], look: [.2, 0] }); kuchen(k); }, { weg: [.5, .8, 'lin'] });
