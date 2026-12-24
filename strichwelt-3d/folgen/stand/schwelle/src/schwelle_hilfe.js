@@ -16,7 +16,7 @@ export const feder = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Ma
 
 // ---------- Besetzung ----------
 export const DALE = LOOKS.dale; // Tatfahrt am Anfang: ohne Krawatte
-export const VERKAEUFER = variante(LOOKS.dale, { krawatte: '#c8303a', knoepfe: 0, kragen: true, gesicht: { augen: 'offen', mund: 'laecheln' } }); // Krawatte ueber dem gelben Hemd
+export const VERKAEUFER = variante(LOOKS.dale, { krawatte: LOOKS.dale.schlips || '#c8303a', knoepfe: 0, kragen: true, gesicht: { augen: 'offen', mund: 'laecheln' } }); // Krawatte ueber dem gelben Hemd
 export const BRILLE = variante(VERKAEUFER, { brillensitz: 'auf', gesicht: { mund: 'grinsen' } });
 export const RUHIGER = LOOKS.ruhiger;
 // hellerer Wagenboden: die dunklen Beine heben sich sonst nicht ab

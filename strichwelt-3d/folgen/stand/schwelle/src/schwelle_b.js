@@ -42,7 +42,7 @@ export function notizseite(zeichne, teile) {
     // der kleine Wagen: Anlauf, Huegel, ab in die Luft (bleibt ganz im Blatt)
     const L = w * 0.27, xa = mx - w * 0.01, xe = w * 0.79, x = -w * 0.16 + (xe + w * 0.16) * u; let y = Y - hub(x), a = Math.atan2(-(hub(x + 4) - hub(x - 4)), 8); const bahn = (d) => Y - HB - d * h * 1.35 + d * d * h * 2.1;
     if (x > xa) { const d = (x - xa) / w; y = bahn(d); a = -0.5 + d * 0.9; c.setLineDash([w * 0.016, w * 0.014]); c.lineWidth = w * 0.007; c.strokeStyle = '#c22a1e'; c.beginPath(); for (let q = 0; q <= d; q += 0.01) c.lineTo(xa + q * w, bahn(q)); c.stroke(); c.setLineDash([]); }
-    c.save(); c.translate(x, y); c.rotate(a); teile.malAuto(c, 0, 0, L, { farbe: '#e2382c', linie: '#241a22', art: 'limo' }); c.fillStyle = '#fdf8e8'; c.beginPath(); c.arc(-L * 0.07, -L * 0.3, L * 0.085, 0, 7); c.fill(); c.lineWidth = L * 0.022; c.strokeStyle = TINTE; c.stroke(); c.fillStyle = '#f0c016'; c.fillRect(-L * 0.14, -L * 0.22, L * 0.14, L * 0.075); c.restore();
+    c.save(); c.translate(x, y); c.rotate(a); teile.malAuto(c, 0, 0, L, { farbe: '#e2382c', linie: '#241a22', art: 'limo' }); c.fillStyle = '#fdf8e8'; c.beginPath(); c.arc(-L * 0.07, -L * 0.3, L * 0.085, 0, 7); c.fill(); c.lineWidth = L * 0.022; c.strokeStyle = TINTE; c.stroke(); c.fillStyle = '#9a5cf0'; c.fillRect(-L * 0.14, -L * 0.22, L * 0.14, L * 0.075); c.restore();
     c.restore(); c.fillStyle = '#3a2a22'; for (let i = 0; i < 15; i++) { const X = w * (0.07 + (i * 0.86) / 14); c.beginPath(); c.arc(X, h * 0.045, w * 0.007, 0, 7); c.fill(); }
   };
 }
