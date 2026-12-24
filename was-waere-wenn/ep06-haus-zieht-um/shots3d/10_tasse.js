@@ -51,7 +51,7 @@ module.exports = (S, T) => {
 
   // 1 DU schlaeft, Finger an den Schlaefen; nebenan klingelt es
   Z(1, 'zimmer_da_bett', k => {
-    const f = H.schlaeft(k, 'du13p', { f: '#4db4ff', arms: { L: [.42, -.9, 'point', 0, 'front', undefined, .15], R: [.42, -.9, 'point', 0, 'front', undefined, .15] }, mund: .05 });
+    const f = H.schlaeft(k, 'du13p', { f: '#6f8fe0', arms: { L: [.42, -.9, 'point', 0, 'front', undefined, .15], R: [.42, -.9, 'point', 0, 'front', undefined, .15] }, mund: .05 });
     k.sfx('bell', k.w('klingelt'), .4);
   }, { mood: 'neugierig' });
   const WECK = q => ({ R: [-.1, .72, 'grip', 0, 'front', undefined, .7], L: [...q, 'open', 0, 'front', undefined, .8] }); // rechts der Wecker, links schlaegt von oben auf die Glocke
@@ -62,7 +62,7 @@ module.exports = (S, T) => {
   });
   // 3 Rums
   Z([1, 'Dann'], 'zimmer_da_bett', k => {
-    const t = k.w('Rums'); H.schlaeft(k, 'du13p', { f: '#4db4ff', hoch: H.huepf(t, .12), arms: { L: [.42, -.9, 'point', 0, 'front', undefined, .15], R: [.42, -.9, 'point', 0, 'front', undefined, .15] }, mund: .05 }); H.rums(k, t);
+    const t = k.w('Rums'); H.schlaeft(k, 'du13p', { f: '#6f8fe0', hoch: H.huepf(t, .12), arms: { L: [.42, -.9, 'point', 0, 'front', undefined, .15], R: [.42, -.9, 'point', 0, 'front', undefined, .15] }, mund: .05 }); H.rums(k, t);
   }, { cam: [900, 560, 1.16] });
   // 4 Vorhang auf: alles gelb
   Z(2, 'kueche_ta_fen', k => {
