@@ -1,0 +1,14 @@
+python3 sets/e8_bushalt.py --view t --fahrt t_bus,t_stock --final
+python3 sets/e8_kueche.py --view a --fahrt a_mama,a_tisch --final
+python3 sets/e8_kueche.py --view a --fahrt a_e2k4 --final
+python3 sets/e8_kueche.py --view t --fahrt t_e2k4 --final
+python3 sets/e8_rummel.py --view d --fahrt d_gel,d_geln,d_orgel,d_platz,d_poli,d_tot_frei --final
+python3 sets/e8_rummel.py --view t --fahrt t_eimer,t_gel,t_geln,t_hebel,t_orgel,t_platz,t_pult,t_rad,t_stand,t_tot_frei --final
+python3 sets/e8_stadion.py --view a --fahrt bande,brandt,pfosten,tor,tot,weg --final
+python3 sets/e8_strasse.py --view h --fahrt h_reihe,h_tot,h_tuer,h_zaun --final
+python3 sets/e8_strasse.py --view k --fahrt k_poli,k_stau,k_tot --final
+python3 sets/e8_treppe.py --view f --fahrt f_nase,f_quer --final
+python3 sets/e8_wartezimmer.py --view a --fahrt aerztin,bank,boden,edda,tot --final
+# Zusaetzlich fuer das drehende Riesenrad (nicken 3 und 13, orgel 10): freigestellte Bilder in build/plates
+python3 sets/e8_rummel.py --view t --rad --final
+python3 sets/e8_rummel.py --view d --rad --final
