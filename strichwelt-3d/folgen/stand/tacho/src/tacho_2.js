@@ -3,7 +3,7 @@ import { V, PI, an, sm, raus, rein, feder, mi, huepf, THREE, mat, glow, mesh, ta
 import { Kamera, stoss } from './folge.js';
 import { fliege } from './fahrten.js';
 import { leben } from './tacho_a.js';
-import { vorstadt, autohof } from './orte_aussen.js';
+import { vorstadt, autohof, wimpelkette } from './orte_aussen.js';
 import { Ding, IchHaende } from './figur.js';
 import { effekt, requisite } from './effekte.js';
 import { imWagen } from './helfer.js';
@@ -23,7 +23,7 @@ export function s6(R, plan, S) {
   for (const s of [-1, 1]) o.scene.add(box(0.14, 2.9, 0.14, 0x8a5630, [sx + s * 1.36, 1.45, sz + 0.09])); o.scene.add(box(3.1, 0.15, 0.15, 0x9a6236, [sx, 2.84, sz + 0.09])); for (const s of [-1, 1]) o.scene.add(box(0.03, 0.24, 0.03, 0x2a2c34, [sx + s * 0.95, 2.7, sz + 0.04]));
   const R6 = F.map((f) => rolle('#' + new THREE.Color(f).getHexString()));
   const hs = schein(0.3); o.scene.add(hs); const gl = effekt.glanz({ ort: [sx + 0.28, 3.95, sz + 0.3], t0: tK, dauer: 0.5, groesse: 0.35 }); o.scene.add(gl.g);
-  const lv = leben(o, { leute: [['passant4', -20, 7.0, -1.1], ['oma', -30, 7.0, 1.0], ['passant7', 12, -7.0, -1.2], ['passant2', -22, -7.0, 1.2]], spuren: [], weit: 100 });
+  const lv = leben(o, { leute: [['junge', -4.6, 9.3, -0.001, { haltung: 'jubelt', richtung: 0.2, gesicht: 'freude' }], ['passant4', -20, 7.0, -1.1], ['oma', -30, 7.0, 1.0], ['passant7', 12, -7.0, -1.2], ['passant2', -22, -7.0, 1.2]], spuren: [], weit: 100 });
   const st = C.map((_, i) => effekt.staub({ ort: [P.plaetze[i].p.x, 0.1, 12.6], t0: S.ab + 0.28 + 0.1 * (5 - i), groesse: 0.8, n: 8 })), klecks = effekt.splitter({ ort: (t) => [xD(t) - 0.5, 1.2, 7.9], t0: tP, n: 60, dauer: 0.8, v: [-1, 2, -1.4], groesse: 0.05, farben: ['#e2142a', '#2f6fd8', '#2fa35c', '#8a4fc4'] }); o.scene.add(...st.map((e) => e.g), klecks.g);
   P.briefkaesten[4].zeige(false); P.briefkaesten[4].pfosten && (P.briefkaesten[4].pfosten.visible = false); P.tonnen[4].zeige(false);
   const KX = sx + 0.12, KZ = sz - 0.42, tB = t2 + 0.07, stern = effekt.wirbel({ ort: [KX, 0.78, KZ - 0.12], t0: tB + 0.12, r: 0.4, groesse: 0.2, tempo: 1.1 }), bums = effekt.staub({ ort: [KX, 0.12, KZ - 0.2], t0: tB + 0.04, groesse: 0.7, n: 12 }); o.scene.add(stern.g, bums.g);
@@ -31,7 +31,7 @@ export function s6(R, plan, S) {
     const x = xD(t);
     C.forEach((a, i) => { const { p, r } = P.plaetze[i], q = S.ab - 0.12 + 0.1 * (5 - i), u = raus(t, q, q + 0.55), l = feder(t, q + 0.5, q + 1.0); a.g.position.set(p.x, p.y + 0.35 * Math.sin(PI * an(t, q + 0.1, q + 0.45)), mi(p.z - 9, p.z, u)); a.g.rotation.y = r; const tx = tR + ((16.8 - p.x) / 16.2) * (tPe - tR), n = sm(t, tx - 0.05, tx + 0.09); a.zeige({ strecke: -9 * (1 - u), neulack: n, dachschild: 1 - an(n, 0.5, 0.9), geist: 0.3, federn: -0.06 * (l > 0 ? 1 - l : 0), lenk: 0, fensterFR: i === 0 ? 1 : 0 }, t); });
     const schl = 0.25 * (stoss(t, tH, 0.2, 9) + stoss(t, tH + 0.28, 0.2, 9));
-    fliege(cam, [[S.ab - 0.1, [18.0, 9.4, -2.6], [5.4, 0.8, 8.6], 57], [tP, [15.4, 7.6, -2.6], [6.6, 0.8, 9.0], 57], [tPe - 0.35, [10.2, 5.4, -2.0], [2.8, 1.0, 9.0], 56], [tH + 0.4, [-5.0, 2.2, 0.9], [sx, 1.7, sz], 52], [t2, [-7.2, 1.75, 2.0], [sx, 1.62, sz], 52], [S.bis, [-9.2, 1.8, 2.1], [sx, 1.6, sz], 52]], t, { schlag: 0.3 * schl + 0.6 * stoss(t, tB, 0.28, 9), wackeln: 0.01 });
+    fliege(cam, [[S.ab - 0.1, [18.0, 9.4, -2.6], [5.4, 0.8, 8.6], 57], [tP, [15.4, 7.6, -2.6], [6.6, 0.8, 9.0], 57], [tPe - 0.35, [9.6, 5.2, -2.0], [2.0, 1.1, 9.0], 55], [tH + 0.22, [-4.6, 2.3, 0.9], [sx + 0.1, 1.75, sz], 52], [t2, [-7.2, 1.75, 2.0], [sx, 1.62, sz], 52], [S.bis, [-9.2, 1.8, 2.1], [sx, 1.6, sz], 52]], t, { schlag: 0.3 * schl + 0.6 * stoss(t, tB, 0.28, 9), wackeln: 0.01 });
     gast.zeige({ gesicht: t > tPe - 0.3 ? 'staunt' : 'gleichgueltig', schaut: t > tPe - 0.35 ? dale.g : undefined, uhr: 'l' }, cam, t);
     const malt = t < tH - 0.08;
     if (t < tR) { const q = 0.5 + 0.5 * Math.sin((t - S.ab) * 15); dale.g.position.set(0.62, 0.05, 6.75); dale.zeige({ haltung: 'steht', richtung: 0.5, gesicht: 'freude', stoss: 0.12 * Math.sin(t * 15), hand: { l: { ziel: [-0.62 + 0.3 * q, 1.35 + 0.35 * q], form: 'faust' }, r: { ziel: [0.62 - 0.3 * q, 1.35 + 0.35 * q], form: 'faust' } }, haelt: { l: { was: 'leuchtstab', gross: 1.4 }, r: { was: 'leuchtstab', gross: 1.4 } } }, cam, t); }
@@ -53,8 +53,14 @@ export function s6(R, plan, S) {
 }
 
 // ---------------------------------------------------------------- 7 und 8: Abendkundschaft, dann die gemietete Oma
+// feste Wimpelmasten des Autohofs stehen genau vor den Figuren: ausblenden, die Kette vom Haus zum hinteren Mast spannen
+function ohneMast(o) {
+  o.scene.updateMatrixWorld(true); o.scene.traverse((m) => { if (!m.geometry?.attributes?.position) return; const b = new THREE.Box3().setFromObject(m); if (Math.abs(b.min.x - 0.27) < 0.12 && Math.abs(b.max.x - 16.06) < 0.12 && b.max.y > 3.4 && b.max.y < 3.9 && b.min.z > 7.9) m.visible = false; });
+  for (const [x, z] of [[8.3, 8.6], [16, 8.6]]) o.scene.add(zyl(0.05, 0.05, 3.5, 0xffffff, [x, 1.8, z]), zyl(0.08, 0.08, 0.14, 0xe0382c, [x, 3.6, z]));
+  wimpelkette(o, [new V(-0.3, 3.0, 14.4), new V(2.6, 3.3, 13.4), new V(8.3, 3.5, 8.6), new V(16, 3.5, 8.6), new V(9.4, 3.2, 14.5)]);
+}
 export function s78(R, plan, S) {
-  const o = autohof(R, { stimmung: 'sonnenuntergang', schild: false }), P = o.punkte, cam = new Kamera(48);
+  const o = autohof(R, { stimmung: 'sonnenuntergang', schild: false, wimpel: false }), MA = ohneMast(o), P = o.punkte, cam = new Kamera(48);
   const F = [FARBEN[0], FARBEN[1], ROT, FARBEN[2], FARBEN[3], FARBEN[4]], C = P.plaetze.map((_, i) => { const a = new Fahrzeug('taxi', { farbe2: F[i], schild: 'GRANNY ' + (i + 1), grob: i > 2, glasFront: 0.4, glasSeite: 0.4 }); a.g.position.copy(P.plaetze[i].p); a.g.rotation.y = P.plaetze[i].r; o.scene.add(a.g); return a; });
   const fig = (l) => { const f = new Figur(l, { licht: 'abend' }); o.scene.add(f.g); return f; };
   const dale = fig(LOOKS.dale), schw = fig(LOOKS.krankenschwester), vater = fig(LOOKS.vater), tr = fig(LOOKS.reifentreter), tr2 = fig(LOOKS.passant4), oma = fig(LOOKS.mietoma), ich = new IchHaende({ licht: 'abend', dick: 0.075 }); o.scene.add(ich.g);
@@ -73,7 +79,7 @@ export function s78(R, plan, S) {
     const pov = t >= tI, q0 = L0(2.62, 0, -0.45);
     C.forEach((a, i) => a.zeige({ ...LACK, geist: 0.3, platt: i === 0 ? { vorderradL: 0.8 * sm(t, tK + 0.1, tK + 0.7) } : {}, federn: i === 0 ? 0.05 * stoss(t, tK, 0.4, 5) + 0.03 * stoss(t, tKu + 0.1, 0.4, 4) : 0, motorhaube: 0, licht: 0 }, t));
     // EINE Fahrt: rueckwaerts an den Kunden vorbei, dann um die Haube herum bis in die Ich-Sicht
-    fliege(cam, [[S.ab - 0.1, [3.4, 1.8, 6.0], [9.0, 1.4, 7.1], 52], [tN + 0.1, [2.3, 1.75, 5.9], [8.0, 1.4, 7.0], 51], [tV + 0.3, [-1.0, 1.7, 5.9], [4.6, 1.35, 7.0], 51], [tK, [-4.3, 1.6, 8.1], [1.2, 1.18, 8.2], 52], [tNo + 0.1, [-4.4, 1.65, 7.9], [1.2, 1.2, 8.1], 51], [tKu, [-2.6, 1.75, 5.5], [2.1, 1.2, 8.0], 49], [tI - 0.05, [0.2, 1.75, 4.6], [2.3, 1.12, 8.5], 51], [S.bis + 0.1, [0.9, 1.68, 4.35], [2.4, 1.15, 8.5], 51]], t, { schlag: 0.25 * stoss(t, tK, 0.28, 8), wackeln: 0.01 });
+    fliege(cam, [[S.ab - 0.1, [3.4, 1.8, 6.0], [9.0, 1.4, 7.1], 52], [tN + 0.1, [2.3, 1.75, 5.9], [8.0, 1.4, 7.0], 51], [tV + 0.3, [-1.0, 1.7, 5.9], [4.6, 1.35, 7.0], 51], [tK, [-4.3, 1.6, 8.1], [1.2, 1.18, 8.2], 52], [tNo + 0.1, [-4.4, 1.65, 7.9], [1.2, 1.2, 8.1], 51], [tKu, [-3.0, 1.65, 6.9], [2.4, 1.25, 8.6], 47], [tI - 0.05, [-2.1, 1.65, 6.5], [2.5, 1.2, 8.3], 46], [S.bis + 0.1, [-1.2, 1.62, 6.1], [2.6, 1.22, 7.7], 47]], t, { schlag: 0.25 * stoss(t, tK, 0.28, 8), wackeln: 0.01 });
     // --- Schwester
     const uS = t > tN + 0.05; schw.g.position.set(7.9, 0.05, 7.75); schw.zeige({ haltung: 'steht', richtung: -0.35, gesicht: 'schlaeft', dreh: 0.1 + 0.05 * Math.sin(t * 2.4), kopfneig: 0.25 + 0.06 * Math.sin(t * 2.4), hand: { r: [0.34, 0.72], l: { ziel: [-0.42, uS ? 1.12 : 0.9], form: uS ? 'faust' : 'offen' } }, haelt: uS ? { l: { was: 'schluessel', gross: 1.4 } } : null, sprechen: 0.2 + 0.2 * Math.sin(t * 2.4) }, cam, t);
     // --- Vater mit Babys
@@ -84,7 +90,7 @@ export function s78(R, plan, S) {
     tr2.g.position.set(-0.4, 0.05, 11.2); tr2.zeige({ haltung: 'verschraenkt', richtung: -0.2, gesicht: 'zufrieden', nick: 0.45 * nick, kopfversatz: [0, -0.07 * nick], bart: 'schnauzer' }, cam, t);
     const k = t - tK - 0.03, kr = Math.max(0, k); kappe.visible = k > 0 && k < 1.6; kappe.position.set(kx - 0.2 - 2.4 * kr, 0.25 + 0.6 * Math.abs(Math.sin(kr * 6)) * Math.exp(-kr * 3), kz + 0.4 * kr); kappe.rotation.set(0, PI / 2 - 0.5, kr * 14);
     // --- Dale laeuft mit der Kamera von Kunde zu Kunde, zahlt die Oma, dirigiert
-    const DW = [[S.ab, 7.3, 6.55], [tV - 0.42, 7.3, 6.55], [tV + 0.05, 4.3, 6.5], [tM - 0.05, 4.3, 6.5], [tK - 0.08, 0.7, 7.1], [tNo + 0.35, 0.7, 7.1], [tKs - 0.05, 3.55, 7.0], [99, 3.55, 7.0]]; let i = 1; while (t >= DW[i][0]) i++;
+    const DW = [[S.ab, 7.3, 6.55], [tV - 0.42, 7.3, 6.55], [tV + 0.05, 4.3, 6.5], [tM - 0.05, 4.3, 6.5], [tK - 0.08, 0.7, 7.1], [tNo + 0.35, 0.7, 7.1], [tKs - 0.05, 3.9, 6.75], [99, 3.9, 6.75]]; let i = 1; while (t >= DW[i][0]) i++;
     const uD = sm(t, DW[i - 1][0], DW[i][0]), dx = mi(DW[i - 1][1], DW[i][1], uD), dz = mi(DW[i - 1][2], DW[i][2], uD), rennt = Math.abs(DW[i][1] - DW[i - 1][1]) > 0.1, hin = DW[i][1] > DW[i - 1][1];
     const D = rennt ? { haltung: 'rennt', nach: hin ? 0 : PI, laufphase: Math.abs(dx - DW[i - 1][1]) / 1.9, gesicht: 'frech' }
       : t < tV ? { haltung: 'steht', richtung: 0.5, gesicht: 'frech', hand: { r: { ziel: t < tN + 0.05 ? [mi(0.35, 0.55, sm(t, tN - 0.25, tN)), 1.12] : [0.45, 0.95], form: 'faust' }, l: [-0.34, 0.78] }, haelt: t < tN + 0.05 ? { r: { was: 'schluessel', gross: 1.4 } } : null }
@@ -94,14 +100,14 @@ export function s78(R, plan, S) {
       : { haltung: 'steht', richtung: 0.4, gesicht: 'nervoes', schweiss: 1, hand: { r: { ziel: [0.5 + 0.15 * Math.sin(t * 19), 1.5], form: 'faust' }, l: [-0.35, 0.9] }, haelt: { r: 'taschentuch' } };
     dale.g.position.set(dx, 0.05, dz); dale.zeige(D, cam, t);
     // --- Oma: kommt mit Taxameter-Handtasche, kuesst die Haube, wirft sich heulend davor
-    const ku = sm(t, tKu - 0.3, tKu), zur = sm(t, tKu + 0.42, tKu + 0.7), her = feder(t, tO - 0.14, tO + 0.4), oG = an(t, tNo + 0.1, tKs), oA = [-2.6, 5.9]; oma.g.visible = oG > 0;
+    const ku = sm(t, tKu - 0.3, tKu), zur = sm(t, tKu + 0.42, tKu + 0.7), her = feder(t, tO - 0.14, tO + 0.4), oG = an(t, tNo + 0.1, tKs), oA = [-0.4, 4.7]; oma.g.visible = oG > 0;
     const haelt3 = { l: { was: 'handtasche', text: t < tKu - 0.55 ? '$3.00' : '$' + (3 + Math.min(97, Math.floor((t - tKu + 0.55) * 40))) + '.00', gross: 1.15 } };
-    if (t < tKs) { oma.g.position.set(mi(oA[0], q0.x, oG), 0.05, mi(oA[1], q0.z, oG)); oma.zeige({ haltung: 'geht', richtung: 0.8, laufphase: oG * 4.9 / 0.96, gesicht: 'gleichgueltig', haelt: haelt3, hand: { l: { ziel: [-0.4, 0.8], form: 'faust' } } }, cam, t); }
+    if (t < tKs) { oma.g.position.set(mi(oA[0], q0.x, oG), 0.05, mi(oA[1], q0.z, oG)); oma.zeige({ haltung: 'geht', richtung: 0.8, laufphase: oG * 4.5 / 0.96, gesicht: 'gleichgueltig', haelt: haelt3, hand: { l: { ziel: [-0.4, 0.8], form: 'faust' } } }, cam, t); }
     else if (!pov) { // Lippen auf dem Blech: Standort so rechnen, dass der Mund die Haube trifft
       const kq = kuss.getWorldPosition(new V()), sm8 = Math.sin(an(t, tKu, tKu + 0.42) * 26) * 0.012 * (1 - zur), vorn = sm(t, tKs, tKs + 0.14); oma.g.position.set(q0.x, 0.05, q0.z);
       const P8 = { haltung: 'steht', richtung: 0.85, neigung: (mi(0.4, 0.74, ku) - 0.3 * zur) * vorn, kopfneig: mi(0.0, 0.12, ku) * (1 - zur), gesicht: zur < 0.5 ? { augen: 'zu', brauen: 'hoch', mund: 'o' } : { augen: 'gross', brauen: 'traurig', mund: 'laecheln' }, schaut: zur > 0.4 ? cam : undefined, traenen: zur, hand: { l: { ziel: [-0.62, 0.75], form: 'faust' }, r: { ziel: [mi(0.3, 0.1, zur), 0.62], form: 'faust', vor: false } }, haelt: haelt3 };
       oma.zeige(P8, cam, t); if (zur < 1) { const kp = oma.kopfpunkt(), ziel = kq.clone().add(new V(0, 0.19 + 0.25 * (1 - ku) + sm8, 0)).add(L0(0.12 + 0.3 * (1 - ku), 0, 0).sub(L0(0, 0, 0))), d = ziel.sub(kp).multiplyScalar((1 - zur) * vorn); oma.g.position.add(new V(d.x, Math.min(0.1, d.y), d.z)); oma.zeige(P8, cam, t); } }
-    else { oma.g.position.set(mi(q0.x, 2.25, her), 0.05 + 0.25 * Math.sin(PI * an(t, tO - 0.14, tO + 0.14)), mi(q0.z, 7.35, her)); oma.zeige({ haltung: 'steht', richtung: 0.85 * (1 - Math.min(1, her)), gesicht: { augen: 'gross', brauen: 'traurig', mund: 'traurig' }, traenen: 1, kopfneig: 0.08 * Math.sin(t * 7), sprechen: 0.25 + 0.25 * Math.sin(t * 13), arme: her > 0.3 ? 'betet' : undefined, haelt: her > 0.3 ? null : haelt3, blinzeln: false }, cam, t); }
+    else { oma.g.position.set(mi(q0.x, 2.05, her), 0.05 + 0.25 * Math.sin(PI * an(t, tO - 0.14, tO + 0.14)), mi(q0.z, 7.45, her)); oma.zeige({ haltung: 'steht', richtung: 0.85 * (1 - Math.min(1, her)), gesicht: { augen: 'gross', brauen: 'traurig', mund: 'traurig' }, traenen: 1, kopfneig: 0.08 * Math.sin(t * 7), sprechen: 0.25 + 0.25 * Math.sin(t * 13), arme: her > 0.3 ? 'betet' : undefined, haelt: her > 0.3 ? null : haelt3, blinzeln: false }, cam, t); }
     kuss.visible = t > tKu + 0.35;
     key.zeige({ sichtbar: false }, cam, t);
     // --- Ich-Haende: wollen die Haube oeffnen, zucken zurueck, taetscheln
