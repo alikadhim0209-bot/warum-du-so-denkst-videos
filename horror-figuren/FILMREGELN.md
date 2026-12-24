@@ -53,6 +53,8 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - Rund 2 Minuten, 9:16, 1080 × 1920, deutsch. Erster Satz fesselt, dann Spannung im Dialog, Wendung ganz am Ende.
 - Erfundene Geschichte, nie als echter Fall ausgeben. Keine geschützten Figuren.
 - Ton rund −14 bis −16 LUFS, Spitze unter −1 dBTP, Sprache immer gut verständlich.
+- **Nur Klänge von ElevenLabs (`klaenge/`) oder aus den Dateien des Nutzers (`klaenge-nutzer/`), beide im privaten Repo.** Nichts selbst erzeugen: keine Sinustöne, kein Rauschen, keine berechnete Musik. Erlaubt ist nur Nachbearbeitung echter Aufnahmen (Hall, Filter, Blenden, Tonhöhe). Vorlage: `film/ton-klassentreffen.py`.
+- **Hintergrund leise:** Musik und Raum mindestens 18 dB unter den Stimmen, in Sprechpausen mindestens 14 dB darunter. Die ersten 15 Sekunden besonders ruhig und weich eingeblendet. Laut dürfen nur gewollte Schreckmomente sein.
 
 ## Abnahme
 1. Testbild jeder Einstellung ansehen, bevor der ganze Film gerendert wird.
