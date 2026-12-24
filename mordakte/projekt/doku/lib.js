@@ -1,4 +1,4 @@
-export const W=1920,H=1080,G='#f5c518',INK='#eef1f4',DIM='#8b9aab',BG='#090e15',RED='#d2503a',BL='#3f6d94';
+const HO=typeof location!=='undefined'&&/[?&]hoch=1/.test(location.search);export const HOCH=HO,W=HO?1080:1920,H=HO?1920:1080,G='#f5c518',INK='#eef1f4',DIM='#8b9aab',BG='#090e15',RED='#d2503a',BL='#3f6d94';
 export const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 export const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 export const noise=x=>{const i=Math.floor(x),f=x-i,k=f*f*(3-2*f);return mix(rnd(i),rnd(i+1),k)*2-1};

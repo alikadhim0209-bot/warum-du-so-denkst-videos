@@ -1,5 +1,5 @@
 // Figuren, Kamera, Renderer (aus dem Lars-Baukasten)
-import*as T from'three';import{sprint}from'./sprint.js';import{W,H,noise}from'./lib.js';
+import*as T from'three';import{sprint}from'./sprint.js';import{W,H,HOCH,noise}from'./lib.js';
 let R,cam,env,act={};export const WALK=1.32;
 let FIG=[];async function load(){const{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const L=new GLTFLoader();
  for(const n of FIG){const r=await fetch('/mensch/'+n+'.glb');if(!r.ok)throw Error('Figur fehlt '+n);const g=await L.parseAsync(await r.arrayBuffer(),'');const a={scene:g.scene,clips:Object.fromEntries(g.animations.map(c=>[c.name.toLowerCase().replace(/[^a-z0-9]+/g,'_'),c]))};
@@ -10,4 +10,4 @@ function put(n,x,z,ry,clip,t,rate=1){const a=act[n];a.scene.visible=true;a.scene
 const hide=()=>{for(const n in act)act[n].scene.visible=false};
 const look=(x,y,z,tx,ty,tz,f,t=0,sh=0)=>{cam.position.set(x+noise(t*1.7+3)*sh,y+noise(t*2.1+8)*sh,z+noise(t*1.3+5)*sh);cam.fov=f;cam.updateProjectionMatrix();cam.lookAt(tx+noise(t*1.9)*sh,ty+noise(t*2.3+4)*sh,tz)};
 export const K={get R(){return R},get cam(){return cam},get env(){return env},act,put,hide,look};
-export async function init(L){FIG=L;const c=document.createElement('canvas');R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setSize(1600,900,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;cam=new T.PerspectiveCamera(38,W/H,.05,260);const{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');env=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;await load()}
+export async function init(L){FIG=L;const c=document.createElement('canvas');R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setSize(HOCH?900:1600,HOCH?1600:900,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;cam=new T.PerspectiveCamera(38,W/H,.05,260);const{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');env=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;await load()}
