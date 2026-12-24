@@ -1,7 +1,7 @@
 # Klassentreffen – Drehbuch und Plan
 
 Erfundene Geschichte. 9:16, 1080 × 1920, 24 Bilder/s, Ziel 9:50 (erlaubt 9:30 bis 10:30).
-Stand: Drehbuch fertig, Stimmen aufgenommen (noch nicht heruntergeladen). Figuren, Orte und Rendern erst nach „weiter“.
+**Stand:** siehe Abschnitt „Baustand“ ganz unten.
 
 **Die Idee in einem Satz:** Sechs Freunde rätseln eine Nacht lang, wer der Siebte auf dem Klassenfoto ist, und er sitzt die ganze Zeit mit am Tisch und redet mit.
 
@@ -415,7 +415,7 @@ Sieben, alle klar verschieden. Alter der sechs: 38 bis 39.
 | Figur | Aussehen | Stimme |
 |---|---|---|
 | **Kai** | Groß, breit, Bauch, kahl, kurzer rotblonder Bart, zu enger dunkelblauer Abi-Pulli, braune Stiefel | Tief, laut, gemütlich, wird im Lauf der Nacht kleinlaut |
-| **Vera** | Schmal, aufrecht, schwarzer kinnlanger Bob, weinroter Hosenanzug, schwarze Pumps | Kühl, klar, schnell, eher tief |
+| **Vera** | Schmal, aufrecht, schwarzer kinnlanger Bob, weinrotes Kostüm mit Rock, schwarze Schuhe | Kühl, klar, schnell, eher tief |
 | **Steffi** | Klein, rundlich, kupferrote Locken, grüne Strickjacke, gelbes Kleid, helle Halbschuhe | Hell, warm, bricht leicht |
 | **Marco** | Hager, leicht gebeugt, braunes schütteres Haar, Brille, dunkelgraue Arbeitsjacke, Arbeitsschuhe | Leise, heiser, stockend |
 | **Dennis** | Sportlich, dunkler Teint, schwarzes zurückgekämmtes Haar, Dreitagebart, hellgrauer Anzug, weißes Hemd, Lederschuhe | Mittlere Lage, scharf, überheblich |
@@ -449,7 +449,7 @@ Kein Kleidungsstück in Hautfarbe. Der Pulli trägt nur „ABI 2006“, kein ech
 
 ## Zeichenzahl und Stimmen
 Mit Regieanweisungen und Pausen **5994 Zeichen** (Grenze 7.000), 111 Zeilen. Aufgenommen am 24.12. mit eleven_v4, je Figur einmal, zusammen rund 2.997 Credits, 385 s samt Pausen.
-ElevenLabs-Flow „Klassentreffen Stimmen“: `qUdnSLfnMWichS7nEp6P`. **Nicht neu erzeugen, nur herunterladen.** Die MP3 und Wort-Zeiten liegen noch nicht im Repo (Download aus der Sitzung wurde blockiert). Spracherkennung: alle 756 Wörter stimmen mit dem Drehbuch überein.
+ElevenLabs-Flow „Klassentreffen Stimmen“: `qUdnSLfnMWichS7nEp6P`. **Nicht neu erzeugen, nur herunterladen.** MP3 und Wort-Zeiten liegen in `film/stimme/klassentreffen-*`.
 
 | Figur | Zeilen | Zeichen | Stimme | Knoten im Flow | Länge |
 |---|---|---|---|---|---|
@@ -464,3 +464,11 @@ ElevenLabs-Flow „Klassentreffen Stimmen“: `qUdnSLfnMWichS7nEp6P`. **Nicht ne
 ## Bauplan (nach „weiter“)
 Acht Teile wie oben, 60 bis 80 Sekunden, jeder Teil einzeln gebaut, geprüft, gerendert und gesichert. Zuerst die sieben Figuren und ein Testbild der ganzen Tafel. Je Figur eine Aufnahme (sieben insgesamt), Rückblenden nutzen vorhandene Tonstellen.
 
+
+## Baustand
+- [x] Drehbuch, Stimmen
+- [x] Sieben Figuren: `bau/klassentreffen.py` → `web/modelle/{kai,vera,steffi,marco,dennis,miriam,felix}.glb`
+- [ ] Requisiten und Orte: `web/requisiten-klassentreffen.js`
+- [ ] Zeitplan `film/klassentreffen.py`, Einstellungen `web/film-klassentreffen.js`
+- [ ] Ton `film/ton-klassentreffen.py`
+- [ ] Testbilder, Griffprüfung, Rendern, Mischen
