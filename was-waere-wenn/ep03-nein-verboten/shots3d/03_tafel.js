@@ -48,5 +48,5 @@ module.exports = (S, L) => {
   const F = k => [vor(k, 3.0, -.62, .4), vor(k, 3.0, .66, .4)];
   S(15, A, f('tuer'), k => { const [a, b] = F(k); k.weg([.2, .5, 'lin']); O.fig(k, 'filz', { welt: a, zu: b, arms: 'pointup', emo: 'neutral' }); O.mama(k, { welt: b, zu: a, front: KETTE, arms: 'hips' }); });
   S(16, A, f('zoon'), k => { k.weg(.5); k.schaerfe(3, 5); O.mama(k, { welt: vor(k, 2.2, .1), dreh: -26, front: KETTE, emo: 'smile', noblink: true, pitch: [[0, 0], [.2, .4], [.45, 0]] }); });
-  S(17, A, f('tuer'), k => { const [a, b] = F(k), v = k.w('vier'); k.weg(.5); O.fig(k, 'filz', { welt: a, zu: b, emo: 'deadpan', noblink: true, pitch: [[.4, 0], [.6, .4], [.85, 0]] }); O.mama(k, { welt: [[0, ...b], [.7, ...b], [2.4, ...vor(k, 3.0, 3.2, .4)]], blick: [[0, 170], [.6, 170], [1.1, 0]], legs: [[0, 'stand'], [.7, 'walk']], arms: [[0, 'hips'], [.7, 'walk']], front: KETTE }); k.sfx('drip', v, .5); });
+  S(17, A, f('tuer'), k => { const [a, b] = F(k), v = k.w('vier'); k.weg(.5); O.fig(k, 'filz', { welt: a, zu: b, emo: 'deadpan', noblink: true, pitch: [[.4, 0], [.6, .4], [.85, 0]] }); O.mama(k, { welt: [[0, ...b], [.7, ...b], [2.4, ...vor(k, 3.0, 3.2, .4)]], blick: [[0, 170], [.6, 170], [1.1, 0]], legs: [[0, 'stand'], [.7, 'walk']], arms: [[0, 'hips'], [.7, 'walk']], front: k.t < .8 ? KETTE : undefined }); k.sfx('drip', v, .5); });
 };
