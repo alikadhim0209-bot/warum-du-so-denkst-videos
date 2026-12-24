@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Pruefseite fuer die Wesen: SEITE=wesen-probe node film/blatt.js spec.json bild.jpg 6 ; zelle({f:'mm-doppel', t, o:{...wie wesen()}, cam:[p,z,fov], folge:true})
+import * as M from '/maschine.js'; import { Welt } from '/bausteine.js'; import { neuesWesen } from '/wesen-mama.js'; const { THREE } = M; window.THREE = THREE;
+const ma = new M.Maschine(document.getElementById('c'), { w: 480, h: 480, erhalten: true }), kam = new THREE.PerspectiveCamera(30, 1, .05, 80), F = {}, w = new Welt(); let W = 0, H = 0;
+w.flaeche(60, 60, 0, 0, 0, '#5b6675', { rx: -Math.PI / 2 }); for (let i = -20; i <= 20; i++) { w.box(40, .004, .02, 0, 0, i, '#3d4654', { kante: 0 }); w.box(.02, .004, 40, i, 0, 0, '#3d4654', { kante: 0 }); } w.grund('#ffffff', '#6a6460', 1.25); w.sonne('#fff4e4', 2.3, [-3, 6, 5], [0, 1, 0], 5); w.nebel('#8d97a5', 14, 40); ma.look({ vig: .2, linie: 2.2, korn: .015 });
+window.zelle = async (o) => { const e = F[o.f] ||= neuesWesen(await M.ladeFigur('/modelle/' + o.f + '.glb'), []); for (const k in F) F[k].f.obj.visible = false; e.f.obj.visible = true; w.s.add(e.f.obj); const ow = o.w || 480, oh = o.h || 480; if (ow !== W || oh !== H) { ma.groesse(W = ow, H = oh); kam.aspect = W / H; }
+  const r = e.wesen(o.t, o.o), P = e.f.obj.position, q = o.cam, d = o.folge ? P : new THREE.Vector3(); kam.position.set(...q[0]).add(d); kam.lookAt(new THREE.Vector3(...q[1]).add(d)); kam.fov = q[2]; kam.updateProjectionMatrix(); w.zeit(o.t); ma.zeichne(w.s, kam, o.t); return document.getElementById('c').toDataURL('image/jpeg', .92).slice(23); };
+window.bereit = true;
+</script>
