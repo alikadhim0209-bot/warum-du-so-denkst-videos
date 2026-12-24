@@ -12,7 +12,7 @@ const scheitelZu = (f) => { for (const o of f.netze) { if (!o.name.startsWith('h
 const lad = async (n) => { const f = await M.ladeFigur('/modelle/fe-' + n + '.glb'); f.nm = n; f.obj.visible = false; scheitelZu(f); return f; };
 const [Fm, Fw, Ft, Fn, Fp, Ff, ich] = await Promise.all([...['mutter', 'mutterm', 'taeter', 'nachbar', 'polizist', 'frau'].map(lad), ichBauen()]);
 // Hose unter dem Mantel wegschneiden, sonst sticht sie beim Gehen durch den Stoff
-const kuerzen = (f, y) => { const o = f.netze.find((q) => q.name === 'kleidung0'); if (!o) return; const g = o.geometry, p = g.attributes.position, ix = g.index.array, N = []; for (let i = 0; i < ix.length; i += 3) if (Math.min(p.getY(ix[i]), p.getY(ix[i + 1]), p.getY(ix[i + 2])) < y) N.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(N); }; kuerzen(Fw, .56); kuerzen(Ft, .46);
+const kuerzen = (f, y) => { const o = f.netze.find((q) => q.name === 'kleidung0'); if (!o) return; const g = o.geometry, p = g.attributes.position, ix = g.index.array, N = []; for (let i = 0; i < ix.length; i += 3) if (Math.min(p.getY(ix[i]), p.getY(ix[i + 1]), p.getY(ix[i + 2])) < y) N.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(N); }; kuerzen(Fw, .56); { const g = Fw.netze.find((q) => q.name === 'koerper').geometry, p = g.attributes.position, ix = g.index.array, N = []; for (let i = 0; i < ix.length; i += 3) if (![0, 1, 2].every((k) => p.getY(ix[i + k]) > .5 && p.getY(ix[i + k]) < 1.262 && Math.abs(p.getX(ix[i + k])) < .19)) N.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(N); } kuerzen(Ft, .46);
 const ma = new Spieler(Fm, { tempo: .85, atem: .34, blinzeln: 2.8, kopf: .62, unruhe: .9 }, woerter(plan, 'mutter')), mm = new Spieler(Fw, { tempo: .8, atem: .42, blinzeln: 2.8, kopf: .62, unruhe: .9 }, woerter(plan, 'mutter')), ta = new Spieler(Ft, { tempo: 1.35, atem: .16, blinzeln: 9, kopf: .8, unruhe: .3, nick: .6 }, woerter(plan, 'taeter')), na = new Spieler(Fn, { tempo: 1.05, atem: .3, blinzeln: 3, kopf: .6, unruhe: .9 }, woerter(plan, 'nachbar')), po = new Spieler(Fp, { tempo: .8, atem: .3, blinzeln: 3.4, kopf: .6, unruhe: .6 }, woerter(plan, 'polizist')), fr = new Spieler(Ff, { tempo: .9, atem: .3, unruhe: .7 }, []);
 const ALLE = [ma, mm, ta, na, po, fr]; const handy = handyBauen(); handy.visible = false;
 
@@ -44,7 +44,7 @@ const ziffer = (n, x, y, q, gr = 210, farbe = '#ff2b2b') => { const k = 1 + .35 
 
 // Figur nur als dunkler Umriss (hinter dem Vorhang)
 const dunkel = (p, k) => { if (p.dk === k) return; p.dk = k; for (const o of p.f.netze) for (const m of [].concat(o.material)) if (m.color) { m.userData.c0 ||= m.color.clone(); m.color.copy(m.userData.c0).multiplyScalar(k); } };
-const aus = (w) => { da.L = []; ALLE.forEach((p) => { p.f.obj.visible = false; dunkel(p, 1); }); ich.obj.visible = false; handy.visible = false; w?.vorher?.(); };
+const aus = (w) => { ma.freiSchalten?.(); da.L = []; ALLE.forEach((p) => { p.f.obj.visible = false; dunkel(p, 1); }); ich.obj.visible = false; handy.visible = false; w?.vorher?.(); };
 await (await import('/szenen-fenster.js')).bauen({ TR, TIPP, ort, dunkel, S, D, B, w0, weich, mix, zw, V, Y12, cam, vor, ichKam, spiel, inWelt, inDieHand, basis, ma, mm, ta, na, po, fr, ich, handy, aufBild, ziffer, text, O, G }); SCH.sort((a, b) => a[0] - b[0]);
 for (const [t0, e] of SCH) if (!e.schwarz && !O[e.ort]) console.log('ORT FEHLT', e.ort, t0);
 
