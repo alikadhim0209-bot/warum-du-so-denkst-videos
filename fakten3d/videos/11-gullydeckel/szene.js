@@ -26,7 +26,7 @@ function deckel(b,rund,{oese=false}={}){const g=new T.Group(),guss=b.stoff('guss
 // Kette: hängt senkrecht, Ursprung = unterstes Glied
 function kette(b,laenge=5){const g=new T.TorusGeometry(.02,.0062,8,18);g.scale(.78,1.35,1);const p=.041,n=Math.floor(laenge/p),m=new T.InstancedMesh(g,b.mat('#b9bdc2',{metall:.9,rau:.32}),n),o=new T.Object3D();for(let i=0;i<n;i++){o.position.set(0,.02+i*p,0);o.rotation.set(0,i%2?PI/2:0,0);o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.castShadow=true;m.frustumCulled=false;b.add(m);return m}
 // Schacht im Boden: Asphaltflicken mit Rahmen, darunter Betonrohr mit Steigeisen
-function schacht(b,rund,{offen=false,tief=3.35}={}){const g=new T.Group();b.add(g);const L=.36,kreis=(r,n=72)=>Array.from({length:n},(_,i)=>[cos(-i/n*2*PI)*r,sin(-i/n*2*PI)*r]),quad=r=>[[-r,-r],[-r,r],[r,r],[r,-r]];
+function schacht(b,rund,{offen=false,tief=3.35,weit=0}={}){const g=new T.Group();b.add(g);const L=.36,kreis=(r,n=72)=>Array.from({length:n},(_,i)=>[cos(-i/n*2*PI)*r,sin(-i/n*2*PI)*r]),quad=r=>[[-r,-r],[-r,r],[r,r],[r,-r]];
   const vorn=offen?.6:.8,asp=b.stoff('asphalt',{meter:2.4,farbe:'#9c9b9d',tiefe:.5,rau:.97}),be=b.stoff('sichtbeton',{meter:true,farbe:'#b9b4aa'}),ei=b.stoff('gusseisen',{meter:.5,farbe:'#b4b8bc',rau:.5,metall:.6});
   // form() extrudiert nach +z: um -90° gedreht liegt es flach, y der Form = -z der Welt
   b.form([[-.86,-vorn],[.96,-vorn],[.96,1.34],[-.86,1.34]],.15,asp,[0,Y0-.152,0],[-PI/2,0,0],{loecher:[rund?kreis(L):quad(L)],fase:.002,eltern:g});
@@ -34,7 +34,7 @@ function schacht(b,rund,{offen=false,tief=3.35}={}){const g=new T.Group();b.add(
   if(rund)b.dreh([[LOCH,-.34],[LOCH,-.056],[DR+.004,-.054],[DR+.004,-.002],[DR+.008,.002],[L+.004,.002],[L+.004,-.05]].reverse(),ei,[0,Y0,0],null,{eltern:g,seg:96});
   else{b.form(quad(L+.004).reverse(),.05,ei,[0,Y0-.048,0],[-PI/2,0,0],{loecher:[quad(DR+.004)],fase:.002,eltern:g});b.form(quad(L).reverse(),.27,ei,[0,Y0-.326,0],[-PI/2,0,0],{loecher:[quad(LOCH)],fase:.002,eltern:g})}
   const R=.62,o=Y0-.3,de=b.form(kreis(R+.1).reverse(),.12,be,[0,o-.12,0],[-PI/2,0,0],{loecher:[rund?kreis(LOCH+.01):quad(LOCH+.01)],fase:.002,eltern:g});
-  const wand=b.stoff('sichtbeton',{meter:true,farbe:'#a8a297',nass:.25});wand.side=T.DoubleSide;const rohr=new T.CylinderGeometry(R,R,tief,72,1,true,offen?PI/2:0,offen?PI:2*PI);b.netz(rohr,wand,[0,o-tief/2,0],null,g);
+  const wand=b.stoff('sichtbeton',{meter:true,farbe:'#a8a297',nass:.25});wand.side=T.DoubleSide;const rohr=new T.CylinderGeometry(R,R,tief,72,1,true,offen?PI/2-weit:0,offen?PI+2*weit:2*PI);b.netz(rohr,wand,[0,o-tief/2,0],null,g);
   // Ringfugen, Steigeisen, Sohle mit Rinnsal
   const fuge=b.mat('#5b574f',{rau:.95});for(let y=o-.62;y>o-tief;y-=.75){const t=new T.TorusGeometry(R-.003,.009,6,60,offen?PI:2*PI);t.rotateX(PI/2);if(offen)t.rotateY(0);b.netz(t,fuge,[0,y,0],offen?[0,PI,0]:null,g)}
   const st=b.mat('#d3a62c',{metall:.35,rau:.5});for(let y=o-.32;y>o-tief+.3;y-=.29)b.rohr([[-.15,y,-R+.02],[-.15,y,-R+.14],[-.12,y-.012,-R+.155],[.12,y-.012,-R+.155],[.15,y,-R+.14],[.15,y,-R+.02]],.011,st,{seg:36,eltern:g});
@@ -70,18 +70,35 @@ const haenge=(k,d)=>{const p=d.localToWorld(V(0,-.025,-DR-.03));k.position.copy(
 const rieseln=(b,ab,bis,ort,n=70)=>b.teilchen(n,'punkt',(i,t)=>{const p=.55,a=((t/p+zufall(i))%1)*p,t0=t-a;if(t0<ab||t0>bis)return null;const o=ort(t0);return{p:[o[0]+(zufall(i,1)-.5)*.56,o[1]-4.9*a*a,o[2]+(zufall(i,2)-.5)*.05],s:.003+.007*zufall(i,3),a:.8*(1-a/p),c:[.9,.75,.55],h:.1}});
 const ruetteln=(t,t0,s=.02,d=9)=>t<t0?0:s*exp(-(t-t0)*d);
 
+// Einblendung im oberen Drittel, an der Kamera befestigt: zeilen=[[text,gelb,größe]], y = Oberkante als Anteil der Bildhöhe
+function hookText(b,zeilen,{y=.035,bis=1.8,max=.90}={}){const W0=1080,H0=420,c=document.createElement('canvas');c.width=W0;c.height=H0;const g=c.getContext('2d');let yy=14;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';for(const [txt,gelb,gr=150] of zeilen){let fs=gr;g.font=`900 ${fs}px Montserrat`;const w=g.measureText(txt).width+fs*.24;if(w>W0*max){fs*=W0*max/w;g.font=`900 ${fs}px Montserrat`}yy+=fs*.56;g.lineWidth=fs*.24;g.strokeStyle='#0b0b0b';g.strokeText(txt,W0/2,yy);g.fillStyle=gelb?'#ffd21f':'#fff';g.fillText(txt,W0/2,yy);yy+=fs*.52}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(1,H0/W0),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthTest:false,depthWrite:false,fog:false}));m.renderOrder=30;m.layers.set(1);m.frustumCulled=false;b.add(m);
+  m.setze=t=>{const u=clamp((t-bis+.14)/.14),k=b.cam,h=2*Math.tan(k.fov*PI/360)*.5,w=h*k.aspect;m.visible=t<bis;m.scale.setScalar(w*(1+.12*u));m.material.opacity=1-u*u;k.updateMatrixWorld();m.position.copy(k.localToWorld(V(0,h/2-y*h-w*H0/W0/2,-.5)));m.quaternion.copy(k.quaternion)};return m}
+// Blick aus dem Schacht nach oben: der eckige Deckel ist durch die Öffnung gekippt, der Arbeiter reißt die Arme hoch.
+// u = Sekunden seit Bild 0; der Schluss des Films spielt dieselbe Bewegung mit u<0 und läuft nahtlos in Bild 0
+function schachtBild(b){schacht(b,false,{offen:true,weit:.55});const d=deckel(b,false),m=new Mensch(DIMITRI);b.add(m);stirnlampe(b,m);b.look('spannung');b.hintergrund('#cfe4f4');b.umgebung('park');b.licht({sonne:[-.6,3.4,1.1],farbe:'#fff0d8',staerke:3.4,umgebung:.5,weite:1.8,ziel:[0,-1,0],kante:.5});
+  b.punkt([.55,-1.75,1.15],'#ffd9a8',1.5,3);b.punkt([-.45,-2.3,.7],'#8fb8ff',.8,2.4);b.strahl([-.05,.1,0],[.05,-2.6,.05],{r1:.26,r2:.5,staerke:.16,farbe:'#fff0cc'});b.staub({mitte:[0,-1,.2],groesse:[1,2,.9],n:120,hell:2});
+  b.teilchen(46,'ballen',(i,t)=>{const a=(t*1.1+zufall(i))%1;return{p:[(zufall(i,1)-.5)*.5,-.35-2.2*a*a,(zufall(i,2)-.5)*.5],s:.004+.011*zufall(i,3),a:.85,e:.08,c:[.25,.2,.15]}});
+  return u=>{const f=max(0,u-.74),k=stufe(-.62,-.02,u),z=sin(u*47)*.006*stufe(-.1,.05,u)*(f>0?0:1);
+    d.position.set(lerp(.10,.03,k)+z,lerp(.10,-.64,k*k)-.06*stufe(0,.74,u)-5.2*f*f,lerp(-.10,.10,k)+1.5*f);
+    d.quaternion.setFromAxisAngle(V(0,1,0),lerp(-PI/4,-.42,k)+.12*u).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),lerp(.35,PI/2+.30,k)+.10*stufe(0,.74,u)+1.2*f)).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),.30*k+z*4));
+    const e=stufe(-.30,.22,u),q0=stufe(.62,1.1,u);m.position.set(0,-2.86,-.20);m.stehen(u+3,{beugen:-.05-.05*e,tief:.03+.10*q0});
+    for(const [n,q] of [['l',1],['r',-1]]){m.hand(n,m._p(q*lerp(.20,.33,e),lerp(1.10,1.72,e),lerp(.34,.24,e)),{finger:m._r_(-.12*q,lerp(.3,.95,e),lerp(.8,.25,e)),flaeche:m._r_(-.15*q,lerp(-.2,.35,e),lerp(.2,.85,e))});m.finger(n,lerp(.5,.10,e),{spreiz:.65*e})}
+    m.schau([.05,lerp(-.75,-.62,k),1.0],.85);m.mimikFolge(u+1,[[0,'neugierig',.9],[.72,'schock',1.15,.22]]);
+    b.fokus([0,-.95,-.05],{blende:.3});b.kamera([.16-.03*u,-1.56,1.30-.04*u],[.0,-.985,0],64,{t:u,roll:.05+.03*u,schuettel:.004*stufe(-.1,.1,u)+.02*f})}}
+
 export default{
  stimmung:'neugier',
  szenen:[
- // 0 ---------- Der Deckel knallt zu ----------
- {name:'Deckel knallt zu',ab:{satz:0},bau(b){strasse(b,{auf:1.0});const d=deckel(b,true),m=new Mensch(KOFI);b.add(m);const T0=.2,cut=b.zeit(0,'Gully')-.08;b.punkt([.30,.50,.45],'#ffe9d2',.55,1.7);
-   b.funken([0,Y0+.02,.05],{start:T0,n:170,tempo:4.6,auf:1.35,leben:.8,groesse:.0055,dauer:.05});b.funken([0,Y0+.02,-.3],{start:T0,n:80,tempo:3.4,auf:1.2,leben:.7,groesse:.0045,dauer:.04});b.staubwolke([0,Y0,0],{start:T0,groesse:.5,n:26,farbe:'#f1f0ee',dauer:1.7});b.staub({mitte:[0,1,0],groesse:[3,2,3],n:150,hell:1.3});
-   return t=>{const w=t<T0?.70*(1-(t/T0)**2):.035*exp(-(t-T0)*7)*abs(cos((t-T0)*26));klappe(d,w);
-     m.position.set(0,.05,-.80);const los=stufe(T0-.13,T0+.12,t),hoch=stufe(T0+.1,T0+.8,t);
-     if(t<cut){const G=[['l',1],['r',-1]].map(([n,q])=>{const K=auf(d,.17*q,-.004,-DR+.01),g=griffziel(K,[-.1*q,.25,1],[0,-1,.2],{vor:.075,ab:.028});g.ziel.lerp(V(q*.40,.72+.12*hoch,-.36),los);g.finger.lerp(V(.25*q,.55,.8),los).normalize();g.flaeche.lerp(V(-.1*q,-.55,.8),los).normalize();return[n,g]});
-       hinlangen(m,buecken(m,{beugen:.42,tief:.36,kopf:[-.2,0,0]},{beugen:1.05,tief:.62,kopf:[-.5,0,0]},[.25,.05,-.74],[-.25,.05,-.86]),G);for(const [n,g] of G)halt(m,n,g,lerp(.55,.08,los),{dau:.1,spreiz:.7*los});
-       m.schau([.3,.62,1.4],.95);m.mimikFolge(t,[[0,'anstrengung',1],[T0-.05,'schreien',.95,.16]]);b.fokus(t<.3?d:m.kopf,{blende:.6});b.kamera(kf(t,[[0,[.40,.62,1.62]],[.25,[.36,.56,1.50]],[1.2,[.22,.62,1.42]]]),kf(t,[[0,[0,.55,-.4]],[.45,[0,.70,-.42]],[1.2,[0,.74,-.45]]]),47,{t,schuettel:ruetteln(t,T0,.035,6),roll:-.05+.03*t})}
-     else{const u=t-cut;m.position.z=-.62;m.stehen(t,{beugen:.06});m.schau([.05,2.7,1.6],1);for(const [n,q] of [['l',1],['r',-1]])m.hand(n,m._p(q*.40,1.22,.24),{finger:m._r_(.55*q,.3,.75),flaeche:m._r_(0,.95,.2)}).finger(n,.16);m.mimik('ratlos',1.1,{t});b.fokus([0,.9,-.3],{blende:.2});b.kamera(kf(u,[[0,[.0,3.15,1.85]],[1.1,[.10,2.80,1.60]]]),kf(u,[[0,[0,.88,-.28]],[1.1,[0,1.07,-.30]]]),45,{t,roll:lerp(.30,.04,raus(u/1.1))})}}}},
+ // 0 ---------- Hook: Der eckige Deckel fällt in den Schacht; dann knallt der runde zu ----------
+ {name:'Eckig fällt rein',ab:{satz:0},bau(b){const S=schachtBild(b),h=hookText(b,[['ECKIG KANN',0],['REINFALLEN',1]]);return t=>{S(t);h.setze(t)}}},
+ {name:'Runder knallt zu',ab:{satz:0,wort:'Gully'},bau(b){strasse(b,{auf:1.0});const d=deckel(b,true),m=new Mensch(KOFI);b.add(m);const T0=.17,TT=1.66+b.zeit(0)-.12,h=hookText(b,[['ECKIG KANN',0],['REINFALLEN',1]],{bis:1.8+b.zeit(0)-.12});b.punkt([.30,.50,.45],'#ffe9d2',.55,1.7);
+   b.funken([0,Y0+.02,.05],{start:T0,n:150,tempo:3.6,auf:1.0,leben:.6,groesse:.005,dauer:.05});b.staubwolke([0,Y0,.05],{start:T0,groesse:.30,n:7,farbe:'#cfc8bc',dauer:.7});b.staub({mitte:[0,1,0],groesse:[3,2,3],n:120,hell:1.2});
+   return t=>{const w=t<T0?.62*(1-(t/T0)**2):.035*exp(-(t-T0)*7)*abs(cos((t-T0)*26));klappe(d,w);
+     m.position.set(0,.05,-.80);const los=stufe(T0-.12,T0+.14,t),hoch=stufe(T0+.1,T0+.7,t);
+     const G=[['l',1],['r',-1]].map(([n,q])=>{const K=auf(d,.17*q,-.004,-DR+.01),g=griffziel(K,[-.1*q,.25,1],[0,-1,.2],{vor:.075,ab:.028});g.ziel.lerp(V(q*.42,.62+.12*hoch,-.36),los);g.finger.lerp(V(.35*q,.45,.8),los).normalize();g.flaeche.lerp(V(-.1*q,-.1,.95),los).normalize();return[n,g]});
+     hinlangen(m,buecken(m,{beugen:.62,tief:.50,kopf:[-.2,0,0]},{beugen:1.05,tief:.62,kopf:[-.5,0,0]},[.25,.05,-.74],[-.25,.05,-.86]),G);for(const [n,g] of G)halt(m,n,g,lerp(.55,.10,los),{dau:.1,spreiz:.6*los});
+     m.schau([.2,1.1,1.7],.95);m.mimikFolge(t,[[0,'anstrengung',1],[T0+.12,'ratlos',1.1,.25]]);b.fokus([0,.45,-.2],{blende:.45});b.kamera(kf(t,[[0,[.30,1.20,1.20]],[TT,[.24,1.16,1.12]],[TT+.36,[.16,1.22,1.72]],[1.3,[.14,1.24,1.70]]]),kf(t,[[0,[0,.10,-.10]],[TT,[0,.10,-.10]],[TT+.36,[0,.44,-.26]],[1.3,[0,.44,-.26]]]),48,{t,schuettel:ruetteln(t,T0,.030,7),roll:-.04+.03*t});h.setze(t)}}},
  // 1 ---------- Aus dem Schacht gesehen ----------
  {name:'Von unten',ab:{satz:1},bau(b){const {s}=strasse(b,{rund:false,sonne:[-.25,.8,.35],auf:0});const d=deckel(b,false),m=new Mensch(DIMITRI);b.add(m);const cut=b.zeit(1,'umbringen')-.22;b.punkt([.25,-.75,.35],'#ffd9a0',.9,2.6);b.punkt([-.3,-2.2,.4],'#8fb8ff',.8,2.2);stirnlampe(b,m);b.look('spannung');
    b.staub({mitte:[0,-1,0],groesse:[.9,2.4,.9],n:140,hell:2.2,korn:.9});b.teilchen(46,'ballen',(i,t)=>{const a=(t*.9+zufall(i))%1,x=(zufall(i,1)-.5)*.5,z=(zufall(i,2)-.5)*.5;return{p:[x,-.25-2.6*a*a,z],s:.004+.012*zufall(i,3),a:.8,e:.1,c:[.25,.2,.15]}});
@@ -93,8 +110,8 @@ export default{
  {name:'Quadrat',ab:{satz:2},bau(b){strasse(b,{rund:false});const d=deckel(b,false,{oese:true}),k=kette(b),m=new Mensch(SORAYA);b.add(m);b.staub({n:140});rieseln(b,.95,2.6,()=>[0,Y0+.02,-.28]);
    return t=>{const w=stufe(.95,3.2,t)*.88;klappe(d,w);haenge(k,d);m.position.set(-.56,.05,-.52);m.rotation.y=.70;const G=griffziel(k.position.clone().add(V(0,.44-.14*stufe(1.5,3.1,t),0)),[.9,.05,.42],[.42,0,-.9],{vor:.085,ab:.022});
      hinlangen(m,buecken(m,{beugen:.10,tief:.34,kopf:[-.05,0,0]},{beugen:1.0,tief:.5,kopf:[-.4,0,0]},[-.50,.05,-.40],[-.74,.05,-.66]),[['l',G]]);halt(m,'l',G,.92,{dau:.6});halt(m,'r',griffziel(m.k.os_r.getWorldPosition(V()).lerp(m.k.us_r.getWorldPosition(V()),.58).add(V(-.01,.118,0)),m._r_(.3,-.45,1),[0,-1,0],{vor:.06,ab:.03}),.42);
-     m.schau(kf(t,[[.5,[.05,.2,.5]],[.95,[.5,1.15,1.9]]]),.9);m.mimik(t<.6?'konzentriert':'selbstsicher',.9,{t});
-     b.fokus(t<.7?d:m.kopf,{blende:.65});b.kamera(kf(t,[[0,[.62,1.50,1.35]],[2.8,[.42,1.0,1.78]]]),kf(t,[[0,[-.10,.44,-.18]],[2.8,[-.22,.70,-.25]]]),42,{t})}}},
+     m.schau(kf(t,[[0,[.5,1.02,1.75]],[.45,[.30,.72,1.3]],[1.0,[.5,1.1,1.9]]]),.9);m.mimik('selbstsicher',.9,{t});
+     b.fokus(t<.7?d:m.kopf,{blende:.65});b.kamera(kf(t,[[0,[.66,1.16,1.62]],[2.8,[.42,1.0,1.78]]]),kf(t,[[0,[-.14,.50,-.20]],[2.8,[-.22,.62,-.25]]]),43,{t})}}},
  // 3 ---------- Hochkant und schräg ----------
  {name:'Hochkant und schräg',ab:{satz:3},bau(b){strasse(b,{rund:false});const d=deckel(b,false,{oese:true}),k=kette(b),m=new Mensch(SORAYA);b.add(m);b.staub({n:140});const ts=b.zeit(3,'schräg'),cut=b.zeit(3,'ist')-.12,tl=b.zeit(3,'Loch',0),tb=b.zeit(3,'breiter'),td=b.zeit(3,'Deckel');
    const q=linie(b,.735,'#2fe56b'),r=linie(b,.6,'#ff4a3a'),s1=b.schrift('76 cm',{hoehe:.085,farbe:'#35e06f',immerVorn:true}),s2=b.schrift('60 cm',{hoehe:.085,farbe:'#ff6a5e',immerVorn:true});
@@ -105,29 +122,29 @@ export default{
      const z=clamp((t-tl)/.3),z2=clamp((t-td+.55)/.3);q.visible=s1.visible=oben&&t>tl;r.visible=s2.visible=oben&&z2>0;q.position.set(0,Y0+.004,0);q.rotation.y=r.rotation.y=dr;q.scale.setScalar(max(.001,raus(z)));r.scale.setScalar(max(.001,raus(z2)));r.position.set(0,Y0+hub-.006,.02);
      s1.position.set(-.20,Y0,.10);s2.position.set(.02,Y0+hub+.16,.10);s1.scale.setScalar(max(.001,feder(z)*(1+(t>tb?.14*max(0,sin((t-tb)*9))*exp(-(t-tb)*2.5):0))));s2.scale.setScalar(max(.001,feder(z2)));
      if(!oben){b.fokus(m.kopf,{blende:.7});b.kamera(kf(t,[[0,[.72,1.18,1.90]],[cut,[.42,1.36,1.80]]]),kf(t,[[0,[.03,1.02,-.2]],[cut,[.10,1.02,-.2]]]),44,{t})}
-     else{const u=t-cut;b.fokus([0,.2,0],{blende:.3});b.kamera(kf(u,[[0,[.40,1.85,1.60]],[2.9,[-.10,2.20,1.44]]]),kf(u,[[0,[0,.25,-.06]],[2.9,[.04,.20,.0]]]),47,{t})}
+     else{const u=t-cut;b.fokus([0,.2,0],{blende:.3});b.kamera(kf(u,[[0,[.42,2.10,1.24]],[2.9,[-.06,2.36,1.02]]]),kf(u,[[0,[.05,.10,.10]],[2.9,[.07,.10,.13]]]),54,{t})}
      for(const s of [s1,s2])s.quaternion.copy(b.cam.quaternion)}}},
  // 4 ---------- Durch das Loch auf den Arbeiter ----------
  {name:'Rutscht durch',ab:{satz:4},bau(b){const {s}=querschnitt(b,false);const d=deckel(b,false,{oese:true}),k=kette(b),m=new Mensch(DIMITRI);b.add(m);stirnlampe(b,m);const tr=b.zeit(4,'durchrutschen'),ta=tr+.90,tf=b.zeit(4,'fallen');b.punkt([.4,-1.5,1.0],'#ffd0a0',.9,3.2);b.punkt([-.45,-2.7,.5],'#8fb8ff',.7,2.4);b.look('spannung');
    const st=b.strahl([-.05,.0,0],[.05,-3.2,.0],{r1:.24,r2:.5,staerke:.13,farbe:'#fff0cc'});b.funken([-.19,Y0-.02,.19],{start:tr+.12,dauer:.45,n:120,tempo:2.4,auf:1.1,leben:.7,groesse:.004,boden:null,richtung:[-.4,.6,.6]});b.funken([.19,Y0-.02,-.19],{start:tr+.12,dauer:.45,n:80,tempo:2.2,auf:1.1,leben:.7,groesse:.004,boden:null,richtung:[.4,.6,.5]});b.staubwolke([0,Y0,0],{start:tr+.15,groesse:.32,n:16,farbe:'#f1f0ee',dauer:1.6});b.staub({mitte:[0,-1.6,.1],groesse:[1.1,3.2,.8],n:150,hell:1.8});
    b.teilchen(40,'ballen',(i,t)=>{const a=t-tr-.1-zufall(i)*.8;if(a<0)return null;return{p:[(zufall(i,1)-.5)*.5,-.2-1.6*a*a,(zufall(i,2)-.5)*.5],s:.006+.012*zufall(i,3),a:.9,e:.08,c:[.22,.17,.12]}});
-   return t=>{const nah=t>=ta,f=max(0,t-tr-.12);let y;
+   return t=>{const nah=t>=ta,f=max(0,t-tr-.12),ff=max(0,t-tf-.16);let y;
      if(!nah){y=Y0+DR+.10-stufe(0,tr,t)*.14-(f<.42?.62*f:.26+1.9*(f-.42)+3.6*(f-.42)**2);k.visible=true}
-     else{const u=t-ta,U=tf+.5-ta;y=-.62-.62*stufe(.1,U,u)-.05*max(0,u-1)}
-     d.quaternion.setFromAxisAngle(V(0,1,0),-PI/4+(nah?.25*(t-ta):0)).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),PI/2+(nah?.22*sin((t-ta)*1.4):.02*sin(t*30)*(f>0&&f<.42))));d.position.set(0,y,nah?.06:0);d.updateMatrixWorld(true);
+     else{const ruck=stufe(tf-.42,tf-.34,t);y=-.60-.07*ruck-4.9*ff*ff}
+     d.quaternion.setFromAxisAngle(V(0,1,0),-PI/4+(nah?.25*(t-ta):0)).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),PI/2+(nah?.10+.08*sin((t-ta)*2.2)+.05*sin(t*38)*(ff>0?0:stufe(tf-.42,tf-.34,t))+1.5*ff:.02*sin(t*30)*(f>0&&f<.42))));d.position.set(0,y,nah?.06+.9*ff:0);d.updateMatrixWorld(true);
      const los=nah||f>.05;if(!los)haenge(k,d);else k.position.set(.02*sin(t*9),Y0+.62+.35*stufe(.05,.6,f),.02*cos(t*7));
-     m.position.set(0,s.fuss,.02);const u=t-ta,e=nah?stufe(.25,.55,u):0,g=nah?stufe(1.0,1.7,u):0;
-     const bl=nah?stufe(.16,.62,u):0,bz=V(.1,s.fuss+1.25,1.0).lerp(V(0,y,.55),bl).toArray(),mf=()=>m.mimikFolge(t,[[0,'konzentriert',.8],[ta+.27,'schock',1.1,.16],[ta+.95,'panik',1.1,.30]]);
-     if(e<=0){m.stehen(t,{beugen:.14,tief:.04});m.hand('r',m._p(-.14,1.02+.02*sin(t*8),.36),{finger:m._r_(.2,.1,1),flaeche:m._r_(.6,-.5,0)}).hand('l',m._p(.16,1.0,.36),{finger:m._r_(-.2,.1,1),flaeche:m._r_(-.6,-.4,0)}).finger('l',.6).finger('r',.6);m.schau(bz,.7);mf()}
-     else{m.stehen(t,{beugen:.14*(1-e)-.06*e,tief:.04+.16*g});m.schau(bz,.7+.1*bl);for(const [n,q] of [['l',1],['r',-1]]){m.hand(n,m._p(q*lerp(.15,.27,e),lerp(q>0?1.0:1.02,1.47,e)+(q<0?.02*sin(t*8)*(1-e):0)+.02*g,lerp(.36,.26,e)),{finger:m._r_(lerp(-.2,-.1,e)*q,lerp(.1,.9,e),lerp(1,.35,e)),flaeche:m._r_(lerp(-.6,-.15,e)*q,lerp(q>0?-.4:-.5,.55,e),lerp(0,.7,e))});m.finger(n,lerp(.6,.12,e),{spreiz:.6*e})}mf()}
+     m.position.set(0,s.fuss,.02);const u=t-ta,e=nah?stufe(.02,.80,u):0,g=nah?stufe(1.0,1.7,u):0;
+     const bl=nah?stufe(.05,1.0,u):0,bz=V(.08,s.fuss+1.50,1.0).lerp(V(0,s.fuss+2.32,.95),bl).toArray(),mf=()=>m.mimikFolge(t,[[0,'konzentriert',.8],[ta+.10,'schock',1.1,.65],[ta+1.10,'panik',1.1,.45]]);
+     if(e<=0){m.stehen(t,{beugen:.14,tief:.04});m.hand('r',m._p(-.14,1.02+.02*sin(t*8),.36),{finger:m._r_(.2,.1,1),flaeche:m._r_(.6,-.5,0)}).hand('l',m._p(.16,1.0,.36),{finger:m._r_(-.2,.1,1),flaeche:m._r_(-.6,-.4,0)}).finger('l',.6).finger('r',.6);m.schau(bz,.75);mf()}
+     else{m.stehen(t,{beugen:.14*(1-e)-.06*e,tief:.04+.16*g});m.schau(bz,.75);for(const [n,q] of [['l',1],['r',-1]]){m.hand(n,m._p(q*lerp(.15,.27,e),lerp(q>0?1.0:1.02,1.47,e)+(q<0?.02*sin(t*8)*(1-e):0)+.02*g,lerp(.36,.26,e)),{finger:m._r_(lerp(-.2,-.1,e)*q,lerp(.1,.9,e),lerp(1,.35,e)),flaeche:m._r_(lerp(-.6,-.15,e)*q,lerp(q>0?-.4:-.5,.55,e),lerp(0,.7,e))});m.finger(n,lerp(.6,.12,e),{spreiz:.6*e})}mf()}
      if(!nah){b.fokus(d,{blende:.35});b.kamera(kf(t,[[0,[.75,.95,3.4]],[tr,[.55,.45,3.2]],[ta,[.25,-1.15,3.3]]]),kf(t,[[0,[0,.10,0]],[tr,[0,-.05,0]],[ta,[0,-1.35,0]]]),42,{t,schuettel:.006*(f>0&&f<.5)})}
-     else{b.fokus(m.kopf,{blende:.45});b.kamera(kf(u,[[0,[.40,-1.95,1.45]],[.8,[.28,-2.02,1.50]],[2.3,[-.22,-2.12,1.85]]]),kf(u,[[0,[0,-1.98,.05]],[.8,[0,-1.95,.05]],[2.3,[0,-1.98,.05]]]),44,{t,schuettel:.006*g,roll:.05*g})}}}},
+     else{b.fokus(m.kopf,{blende:.45});b.kamera(kf(u,[[0,[.40,-1.95,1.45]],[.8,[.28,-2.02,1.50]],[2.3,[-.22,-2.12,1.85]]]),kf(u,[[0,[0,-1.98,.05]],[.8,[0,-1.95,.05]],[2.3,[0,-1.98,.05]]]),44,{t,schuettel:.006*g+.02*ff,roll:.05*g})}}}},
  // 5 ---------- Überall gleich breit ----------
  {name:'Kreis',ab:{satz:5},bau(b){strasse(b);const d=deckel(b,true),m=new Mensch(SORAYA);b.add(m);b.staub({n:140});const z=b.zeit(5,'überall')-.12,F=['#2fe56b','#ffd21f','#39b8ff','#ff6fc8'],L=F.map(f=>linie(b,.6,f,.0085)),lauf=b.netz(new T.TorusGeometry(.302,.0065,10,96).rotateX(PI/2),b.leucht('#ffffff',1.2),[0,Y0+.012,0]);lauf.castShadow=false;
    return t=>{const dr=t*.55;d.position.set(0,Y0,0);d.rotation.set(0,dr,0);L.forEach((l,i)=>{const u=raus((t-z-i*.24)/.3);l.visible=u>0;l.position.set(0,Y0+.014+i*.0016,0);l.rotation.y=dr+i*PI/4+(1-u)*.9;l.scale.set(max(.001,u),1,1)});const g=clamp((t-z-1.05)/.3);lauf.visible=g>0;lauf.scale.setScalar(1+.12*(1-raus(g)));
      m.position.set(-.09,.05,-.62);m.rotation.y=.12;m.pose({tief:.54,beugen:.85+.02*sin(t*1.9),kopf:[-.3,0,0]});m.fuss('l',V(.13,.05,-.52)).fuss('r',V(-.32,.05,-.66));for(const [n,q] of [['l',1],['r',-1]]){const K=m.k['os_'+n].getWorldPosition(V()).lerp(m.k['us_'+n].getWorldPosition(V()),.86).add(V(0,.07,0));halt(m,n,griffziel(K,m._r_(-.25*q,-.35,1),[0,-1,0],{vor:.06,ab:.03}),.32)}
-     m.schau(kf(t,[[.55,[0,.3,.4]],[1.0,[.25,1.5,1.7]]]),.9);m.mimik(t<1.5?'neugierig':'stolz',.95,{t});
-     b.fokus(t<2?[0,.1,-.05]:m.kopf,{blende:.4});b.kamera(kf(t,[[0,[.70,.72,1.45]],[1.3,[.29,1.88,1.52]],[3,[-.27,1.72,1.50]]]),kf(t,[[0,[0,.32,-.25]],[1.3,[0,.16,-.12]],[3,[-.02,.23,-.12]]]),50,{t})}}},
+     m.schau(kf(t,[[0,[.35,.85,1.6]],[1.0,[.25,1.5,1.7]]]),.9);m.mimik(t<1.5?'neugierig':'stolz',.95,{t});
+     b.fokus(t<2?[0,.1,-.05]:m.kopf,{blende:.4});b.kamera(kf(t,[[0,[.58,1.12,1.50]],[1.2,[.27,2.14,1.12]],[3,[-.22,2.06,1.10]]]),kf(t,[[0,[0,.14,-.08]],[1.2,[0,.02,.03]],[3,[-.02,.04,.03]]]),57,{t})}}},
  // 6 ---------- Bleibt hängen ----------
  {name:'Bleibt hängen',ab:{satz:6},bau(b){const {s}=querschnitt(b,true);const d=deckel(b,true,{oese:true}),k=kette(b),m=new Mensch(DIMITRI);b.add(m);stirnlampe(b,m);const S=[0,.56,1.12],cut=b.zeit(6,'bleibt')-.05,A=[-.5,.75,.1],auf_=.20;b.punkt([.4,-1.5,1.0],'#ffd0a0',.9,3.2);b.punkt([-.45,-2.7,.5],'#8fb8ff',.7,2.4);b.strahl([-.05,.0,0],[.05,-3.2,.0],{r1:.24,r2:.5,staerke:.12,farbe:'#fff0cc'});
    S.forEach((q,i)=>{for(const s of [-1,1]){const x=cos(A[i])*LOCH*s,z=-sin(A[i])*LOCH*s;b.funken([x,Y0,z],{start:q+auf_,n:46,tempo:3,auf:.9,leben:.45,groesse:.0045,richtung:[s*.7*cos(A[i]),.8,-s*.5*sin(A[i])+.3]})}b.staubwolke([0,Y0,0],{start:q+auf_,groesse:.24,n:9,farbe:'#f1f0ee',dauer:.8})});b.staub({mitte:[0,-1.2,.1],groesse:[1.2,3.4,.8],n:150,hell:1.6});
@@ -163,7 +180,9 @@ export default{
    return t=>{const z=-5.2+v*t,frei=max(0,t-tl),zd=z+.46+.35*frei*min(1,frei*1.4),x=.20;d.quaternion.setFromAxisAngle(V(0,1,0),PI/2).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),PI/2)).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),-zd/DR));d.position.set(x,.052+DR,zd);
      m.position.set(-.12,.05,z);const G=griffziel([x,.052+2*DR+.004,z+.44],[.15,-.12,1],[0,-1,0],{vor:.08,ab:.032}),e=stufe(0,.75,frei);G.ziel.lerp(m._p(.40,1.32,.30),e);G.finger.lerp(V(.1,1,.1),e).normalize();G.flaeche.lerp(V(0,.1,1),e).normalize();
      hinlangen(m,s=>m.gehen(m.gehPhase(z),{beugen:.05+1.15*s}),[['l',G]]);halt(m,'l',G,.10,{spreiz:.3*e});
-     m.schau([.8,1.2,z+3],.85);m.mimik('begeistert',1,{t});const kz=z+lerp(2.7,2.35,t/2.4);b.fokus(m.kopf,{blende:.6});b.kamera([lerp(1.25,.95,t/2.4),lerp(.60,.85,t/2.4),kz],kf(t,[[0,[.04,.72,z+.18]],[2.4,[.04,1.06,z+.18]]]),44,{t})}}}
+     m.schau([.8,1.2,z+3],.85);m.mimik('begeistert',1,{t});const kz=z+lerp(2.7,2.35,t/2.4);b.fokus(m.kopf,{blende:.6});b.kamera([lerp(1.25,.95,t/2.4),lerp(.60,.85,t/2.4),kz],kf(t,[[0,[.04,.72,z+.18]],[2.4,[.04,1.06,z+.18]]]),44,{t})}}},
+ // 11 ---------- Schleife: wieder im Schacht, der nächste Deckel ist eckig (läuft nahtlos in Bild 0) ----------
+ {name:'Schleife Schacht',ab:{satz:10,wort:'weg',versatz:.70},bau(b){const S=schachtBild(b),D=b.dauer;return t=>S(t-D)}}
  ],
- ton:[{sfx:'metall',ab:{satz:0},vol:.7,versatz:.06},{sfx:'wumms',ab:{satz:0},vol:.7,versatz:.06},{sfx:'whoosh',ab:{satz:0,wort:'Gully'},vol:.4,versatz:-.15},{sfx:'spannung',ab:{satz:1},vol:.4,versatz:-.1},{sfx:'whoosh',ab:{satz:1,wort:'umbringen'},vol:.7,versatz:-.15},{sfx:'metall',ab:{satz:2},vol:.35,versatz:.8},{sfx:'whoosh',ab:{satz:3},vol:.4},{sfx:'ding',ab:{satz:3,wort:'Loch'},vol:.4},{sfx:'ding',ab:{satz:3,wort:'plötzlich'},vol:.3,versatz:.2},{sfx:'kratzen',ab:{satz:4,wort:'durchrutschen'},vol:.6,versatz:.08},{sfx:'whoosh',ab:{satz:4,wort:'auf'},vol:.6,versatz:-.2},{sfx:'herz',ab:{satz:4,wort:'darunter'},vol:.5},{sfx:'metall',ab:{satz:5},vol:.35,versatz:.1},...[0,1,2,3].map(i=>({sfx:'tick',ab:{satz:5,wort:'überall'},vol:.5,versatz:-.05+i*.24})),...[0,1,2].map(i=>({sfx:'metall',ab:{satz:6},vol:.65,versatz:.14+i*.56})),{sfx:'plopp',ab:{satz:7},vol:.4},{sfx:'wumms',ab:{satz:8,wort:'fünfzig'},vol:.8},{sfx:'metall',ab:{satz:8,wort:'fünfzig'},vol:.5},{sfx:'grollen',ab:{satz:10},vol:.7,versatz:-.1},{sfx:'richtig',ab:{satz:10,wort:'weg'},vol:.4}]
+ ton:[{sfx:'kratzen',ab:{satz:0},vol:.55,versatz:-.12},{sfx:'whoosh',ab:{satz:0},vol:.6,versatz:.62},{sfx:'metall',ab:{satz:0,wort:'Gully'},vol:.7,versatz:.10},{sfx:'wumms',ab:{satz:0,wort:'Gully'},vol:.7,versatz:.10},{sfx:'spannung',ab:{satz:1},vol:.4,versatz:-.1},{sfx:'whoosh',ab:{satz:1,wort:'umbringen'},vol:.7,versatz:-.15},{sfx:'metall',ab:{satz:2},vol:.35,versatz:.8},{sfx:'whoosh',ab:{satz:3},vol:.4},{sfx:'ding',ab:{satz:3,wort:'Loch'},vol:.4},{sfx:'ding',ab:{satz:3,wort:'plötzlich'},vol:.3,versatz:.2},{sfx:'kratzen',ab:{satz:4,wort:'durchrutschen'},vol:.6,versatz:.08},{sfx:'whoosh',ab:{satz:4,wort:'auf'},vol:.6,versatz:-.2},{sfx:'herz',ab:{satz:4,wort:'darunter'},vol:.5},{sfx:'metall',ab:{satz:5},vol:.35,versatz:.1},...[0,1,2,3].map(i=>({sfx:'tick',ab:{satz:5,wort:'überall'},vol:.5,versatz:-.05+i*.24})),...[0,1,2].map(i=>({sfx:'metall',ab:{satz:6},vol:.65,versatz:.14+i*.56})),{sfx:'plopp',ab:{satz:7},vol:.4},{sfx:'wumms',ab:{satz:8,wort:'fünfzig'},vol:.8},{sfx:'metall',ab:{satz:8,wort:'fünfzig'},vol:.5},{sfx:'grollen',ab:{satz:10},vol:.7,versatz:-.1},{sfx:'richtig',ab:{satz:10,wort:'weg'},vol:.4},{sfx:'metall',ab:{satz:10,wort:'weg'},vol:.45,versatz:.72}]
 };

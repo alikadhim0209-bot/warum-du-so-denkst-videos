@@ -5,7 +5,7 @@ import * as W from 'welt';
 // Farben und feste Personen: Funker (gesicht 0) ist am Schluss der alte Mann
 const OLIV='#5d6040',HOSE='#4f4e38',LEDER='#6e5233',KAKAO='#4a2816';
 const lin=f=>{const c=new T.Color(f);return[c.r,c.g,c.b]};
-const soldat=o=>new Mensch({teile:['schnuerstiefel',{schnitt:'arbeitshose',farbe:HOSE},{schnitt:'rolli',farbe:'#6d6648',gewebe:'strick'},{schnitt:'parka',farbe:o.parka||OLIV},{schnitt:'schal',farbe:o.schal||'#77704f'},{schnitt:'arbeitshandschuhe',farbe:LEDER}],hut:{form:'muetze',farbe:'#5b5436'},...o});
+const soldat=o=>new Mensch({teile:['schnuerstiefel',{schnitt:'arbeitshose',farbe:HOSE},{schnitt:'rolli',farbe:'#6d6648',gewebe:'strick'},{schnitt:'parka',farbe:o.parka||OLIV},{schnitt:'schal',farbe:o.schal||'#77704f'},{schnitt:'arbeitshandschuhe',farbe:LEDER,ueber:true}],hut:{form:'muetze',farbe:'#5b5436'},...o});
 const FUNKER={gesicht:0,alter:21,haut:'rosig',brauenfarbe:'#cfd9df',haarfarbe:'#5a3d28',stoppel:.25},KAMERAD={gesicht:2,alter:26,brauenfarbe:'#8b8f92',schal:'#5f6b58',parka:'#6a6847'},DRITTER={gesicht:12,haar:'kurz',alter:23,brauenfarbe:'#b9c2c8',schal:'#8a7a55'},VIERTER={gesicht:26,alter:34,parka:'#666a4a',brauenfarbe:'#c5cdd2',stoppel:.5};
 // Stahlhelm über der Strickmütze, mit Schneehaube und Kinnriemen
 function helm(b,m,{schnee=.8}={}){const g=new T.Group(),q=b.mat('#4c5034',{rau:.78}),P=[];for(let i=0;i<=22;i++){const a=i/22*Math.PI/2;P.push([Math.cos(a)**.82*.1245,.048+Math.sin(a)**.95*.118])}

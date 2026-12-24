@@ -91,7 +91,13 @@ export function ladeHdri(r,name){if(lager.has(name))return lager.get(name);const
   const p=(async()=>{const buf=await(await fetch(basis+d+'.exr')).arrayBuffer(),e=new EXRLoader().setDataType(T.FloatType).parse(buf),W=e.width,H=e.height,D=e.data,n=e.format===T.RGBAFormat?4:3;
     // Mittelwert (raumwinkelgewichtet), Sonne kappen (das Führungslicht liefert die Bühne), auf einheitliche Helligkeit normieren
     let su=0,ws=0;const L=new Float32Array(W*H);for(let y=0;y<H;y++){const w=Math.sin((y+.5)/H*Math.PI);for(let x=0;x<W;x++){const i=(y*W+x)*n,l=.2126*D[i]+.7152*D[i+1]+.0722*D[i+2];L[y*W+x]=l;su+=Math.min(l,50)*w;ws+=w}}const m=su/ws;
-    const kap=14*m;let s2=0;const o=new Float32Array(W*H*4);
+    const kap=14*m;
+    // Die verkleinerten HDRIs haben um Sonne und Lampen negative Werte (Überschwinger des Filters): auf Glas und Chrom sonst gelbgrüne oder schwarze Punkte. Aus einem gesunden Nachbarn (ab 5x5) füllen
+    {const krank=[],blau=i=>D[i+2]>m&&D[i]+D[i+1]<.05*D[i+2]/* Sonnenkern ohne Rot und Grün */;for(let q=0;q<W*H;q++){const i=q*n;if(D[i]<0||D[i+1]<0||D[i+2]<0||blau(i))krank.push(q)}const neu=krank.map(q=>{const x=q%W,y=q/W|0,N=[];if(!blau(q*n)&&Math.min(D[q*n],D[q*n+1],D[q*n+2])>-.05*m)return[0,1,2].map(j=>Math.max(0,D[q*n+j]));
+      for(let R=2;R<8&&N.length<8;R++){N.length=0;for(let v=-R;v<=R;v++)for(let u=-R;u<=R;u++){const Y=y+v;if(Y<0||Y>=H)continue;const p=Y*W+(x+u+W)%W,i=p*n;if(D[i]>=0&&D[i+1]>=0&&D[i+2]>=0&&!blau(i))N.push(p)}}
+      /* unteres Viertel: mitten in der Sonne hell, an Kanten der dunklen Seite gleich */const p=N.sort((a,b)=>L[a]-L[b])[N.length>>2];return p===undefined?[0,0,0]:[0,1,2].map(j=>D[p*n+j])});
+      krank.forEach((q,a)=>{const i=q*n;for(let j=0;j<3;j++)D[i+j]=neu[a][j];L[q]=.2126*D[i]+.7152*D[i+1]+.0722*D[i+2]})}
+    let s2=0;const o=new Float32Array(W*H*4);
     for(let y=0;y<H;y++){const th=(y+.5)/H*Math.PI,w=Math.sin(th);for(let x=0;x<W;x++){const q=y*W+x,i=q*n,l=L[q],k=l>kap?kap/l*(1+.25*Math.log2(l/kap)):1;for(let j=0;j<3;j++)o[q*4+j]=D[i+j]*k;o[q*4+3]=1;s2+=l*k*w}}
     const f=({night:.26,sunset:.8,dawn:.8,sunrise:.85}[d]??1)/(s2/ws),mf=[0,0,0];let mw=0;for(let y=H>>1;y<H;y++){const w=Math.sin((y+.5)/H*Math.PI);for(let x=0;x<W;x++){const i=(y*W+x)*4;for(let j=0;j<3;j++)mf[j]+=o[i+j]*w;mw+=w}}
     // Weißabgleich zur Hälfte (Stimmungs-HDRIs fast gar nicht), Bodenhälfte entsättigen: der echte Boden der Szene hat eine andere Farbe
