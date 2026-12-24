@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mont;src:url(/schrift/montserrat-latin-800-normal.woff2);font-weight:800}body{margin:0}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Pruefseite: ein Gegenstand gross bei Filmlicht. zeig(ausdruck, [kamera], [ziel], fov)
+import * as M from '/maschine.js'; import { Welt } from '/bausteine.js'; import * as Q from '/requisiten-klassentreffen.js'; const { THREE } = M; await document.fonts.load('800 60px Mont');
+const ma = new M.Maschine(document.getElementById('c'), { w: 640, h: 640, erhalten: true }), R = new Q.Req(ma.r); ma.look({ vig: .4, linie: 2.4, korn: .015 }); window.R = R; window.Q = Q; window.THREE = THREE;
+window.zeig = (s, p, z, fov = 30, o = {}) => { const w = new Welt(); w.grund('#6f7fa8', '#2a2220', .7); w.spot('#ffd9a0', 14, [1.2, 2.6, 1.8], [z[0], z[1], z[2]], .7); w.punkt('#8fb0ff', 3, [-1.6, 1.6, 1], 6); w.punkt('#ffb060', 1.2, [.5, z[1] + .6, .9], 3); if (o.boden !== 0) R.fl(w.s, 8, 8, 0, o.boden ?? -.001, 0, R.holz('#5a3a22', 7, { alt: 1 }), { rx: -Math.PI / 2, kachel: [.5, 1] }); R.fl(w.s, 8, 6, 0, 2, -2.2, R.ober('putz', '#7d8468', 2), { kachel: 2.5 }); const g = new Function('R', 'Q', 'THREE', 'w', s)(R, Q, THREE, w); if (g) w.s.add(g); const k = new THREE.PerspectiveCamera(fov, 1, .01, 60); k.position.set(...p); k.lookAt(...z); ma.zeichne(w.s, k, 1); return ma.r.domElement.toDataURL('image/jpeg', .93).slice(23); };
+import * as OR from '/orte-klassentreffen.js'; const wl = {};
+// ganzer Ort: ort(name, kamera, ziel, fov, zustand, js)
+window.ort = (n, p, z, fov, o = {}, js) => { const w = wl[n] ||= OR[n](R); w.stell(o.t ?? 1, o); if (js) new Function('w', 'T', 'THREE', 'R', 'Q', js)(w, w.T, THREE, R, Q); ma.groesse(540, 960); const k = new THREE.PerspectiveCamera(fov, .5625, .04, 60); k.position.set(...p); k.lookAt(...z); const t0 = performance.now(); ma.zeichne(w.s, k, 1); const d = ma.r.domElement.toDataURL('image/jpeg', .93).slice(23); console.log(n, Math.round(performance.now() - t0) + 'ms', ma.r.info.render.calls, ma.r.info.render.triangles); return d; };
+window.bereit = true;
+</script>
