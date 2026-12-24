@@ -195,7 +195,7 @@ class K {
       const p = F3.stand(this, o, tt, 1), hoch = num(o.hoch, 0), s = p.ppm / 400 * num(o.s, 1), dx = num(o.dx, 0), dy = num(o.dy, 0) - hoch * p.ppm * p.ys, q = {}; for (const i in o) q[i] = isKf(o[i]) && i !== 'welt' && typeof o[i][0][1] === 'number' ? kf(o[i], tt) : o[i];
       if (o.blick !== undefined || o.zu !== undefined) { const d = F3.drehung(this, o, p, tt); q.dreh = isKf(d) ? kf(d, tt) : d; }
       const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; R.Look.strich = F3.strich(s, o.strich);
-      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, wand: o.wand }); R.Look.freeze = keep; R.Look.strich = 1;
+      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weit: o.weit, weich: o.weich, licht: o.licht, wand: o.wand }); R.Look.freeze = keep; R.Look.strich = 1;
       return { x: p.x + dx, y: p.y + dy, z: p.z, s, ppm: p.ppm };
     }
     const p = this._at(o.at || [960, 540, 400], tt), s = p.ppm / 400 * num(o.s, 1), c = this.ctx, dx = num(o.dx, 0), dy = num(o.dy, 0);

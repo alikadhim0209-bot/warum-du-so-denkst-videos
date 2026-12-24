@@ -145,7 +145,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   // 19 Das Rad kriecht los
   S(8, 'markt_a', { fahrt: 'markt_a9', lead: .1 }, k => {
     k.mood('spannung'); const r = k.w('rollt') - .1, w = k.kf([[0, 0], [r, 0], [k.d, .75, 'in']]), y = 21.6 - w; k.weg(0); k.cam([[0, 960, 600, 1.1], [k.d, 1010, 620, 1.2]]);
-    k.prop('truck', { welt: [.25, y, H(y)], s: 2.2, rot: 15.1, wheel: w / .5, breit: 3, dick: .3 }); const D = 19.45; k.prop('stadtfest_dose', { welt: [-.1, D, H(D)], rot: 15, s: 1.2, platt: k.kf([[k.d - .22, 0], [k.d - .05, 1]]) });
+    k.prop('truck', { welt: [.25, y, H(y)], s: 2.2, rot: 15.1, wheel: w / .5, breit: 3, weit: 6, dick: .3 }); const D = 19.45; k.prop('stadtfest_dose', { welt: [-.1, D, H(D)], rot: 15, s: 1.2, platt: k.kf([[k.d - .22, 0], [k.d - .05, 1]]) });
     if (k.t > r) k.fx('dust', { x: 900, y: k.p3(.25, 20.2, H(20.2)).y, t0: r, s: 1.2 }); k.sfx('creak', r, .8); k.sfx('rumble', r + .1, .45); k.sfx('crack', k.d - .12, .5);
   });
   // 20 Erst ganz langsam: die Taube ist schneller
