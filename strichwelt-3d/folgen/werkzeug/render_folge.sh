@@ -1,0 +1,18 @@
+#!/bin/bash
+# render_folge.sh FOLGE vorschau|fertig   (FOLGE: kralle schwelle tacho blitzer)
+# Setzt die Quellen zusammen (src + stand/FOLGE), rendert alle Bilder in Paketen (setzt nach Abbruch fort), prueft und legt den Film mit Ton nach filme/.
+# Mehrfach aufrufbar: schon gerenderte Bilder derselben Fassung bleiben. Fortschritt: arbeit/FOLGE_ART/stand.txt
+set -u; K=$1; ART=${2:-vorschau}; Z=$(cd "$(dirname "$0")/.." && pwd); A=$Z/arbeit/${K}_$ART; mkdir -p $A/quelle $A/bilder $Z/filme
+cp -r $Z/src $Z/ton $A/quelle/; [ -d $Z/stand/$K ] && cp -r $Z/stand/$K/. $A/quelle/
+neu=$(cd $A/quelle && find src ton -type f -not -path '*/node_modules/*' | sort | xargs cat | sha1sum | cut -c1-12); [ -f $A/fassung ] && [ "$(cat $A/fassung)" != "$neu" ] && rm -f $A/bilder/*.jpg; echo $neu > $A/fassung
+cd $A/quelle/src; [ -d node_modules/three ] || npm install --no-audit --no-fund --silent
+python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow --break-system-packages
+command -v ffmpeg >/dev/null || { apt-get update -qq; apt-get install -y -qq ffmpeg; }
+export W=1080 P=60 K A N; [ $ART = vorschau ] && W=540
+N=$(python3 -c "import json;print(round(json.load(open('$K.zeit.json'))['dauer']*30))"); [ -n "${BIS:-}" ] && N=$BIS
+paket() { v=$1; b=$((v+P)); [ $b -gt $N ] && b=$N; for versuch in 1 2 3; do f=$v; while [ $f -lt $b ] && [ -s $A/bilder/f_$(printf %05d $f).jpg ]; do f=$((f+1)); done; [ $f -ge $b ] && break; timeout 1200 node render.js $K $A/bilder $f $b </dev/null 2>&1 | grep -v '^$' | sed "s/^/[$v] /" >> $A/protokoll.txt; done; echo "$(ls $A/bilder | wc -l) von $N Bildern" > $A/stand.txt; }
+export -f paket; T0=$SECONDS; seq 0 $P $((N-1)) | xargs -P 4 -I{} bash -c 'paket {}'
+da=$(ls $A/bilder/f_*.jpg | wc -l); echo "$K $ART: $da von $N Bildern in $((SECONDS-T0)) s"; grep ERR $A/protokoll.txt | head -5; [ $da -ge $N ] || { echo UNVOLLSTAENDIG; exit 1; }
+python3 $Z/werkzeug/film_pruefen.py $A/bilder | tee $Z/filme/${K}_$ART.pruefung.txt
+Q=17; S=""; [ $ART = vorschau ] && { Q=21; S=_vorschau; }
+ffmpeg -v error -y -framerate 30 -i $A/bilder/f_%05d.jpg -i $Z/stand/$K/$K.mix.m4a -map 0:v -map 1:a -frames:v $N -c:v libx264 -preset medium -crf $Q -maxrate 11M -bufsize 22M -pix_fmt yuv420p -c:a copy -movflags +faststart $Z/filme/$K$S.mp4 && ffprobe -v error -show_entries format=duration,size:stream=width,height,nb_frames -of csv=p=0 $Z/filme/$K$S.mp4 && echo FERTIG
