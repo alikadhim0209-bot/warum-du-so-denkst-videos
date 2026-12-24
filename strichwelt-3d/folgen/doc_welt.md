@@ -36,7 +36,7 @@ Rueckgabe: `{ gruppe, hoehe(x, z), wasser(x, z), wege }`. Nur einmal je Ort aufr
 | `raeder: 0`, `tauben: 0` | an | weglassen |
 | `regen`, `nacht` | aus der Stimmung | Schirme, weniger Leute, keine Kinder/Rasenmaeher |
 | `taubenflug` | 5.5 | Zeitpunkt, zu dem der Schwarm auffliegt (stadt) |
-| `nah` | 62 | bis zu dieser Entfernung (m) echte Figur, danach vereinfacht |
+| `nah` | nach Bildgroesse | bis zu dieser Entfernung (m) echte Figur, danach vereinfacht; ohne Angabe wird gewechselt, wenn eine Person kleiner als 32 Bildpunkte ist |
 
 `l.reaktion(t0, [x, y, z], { dauer, autos: true, staerke: 1 })`: Schreckwelle vom Punkt nach aussen, Wagen und Raeder bremsen, Tauben fliegen davon. Vor dem Drehen aufrufen (in bau()), nicht je Bild. `l.figuren`, `l.wagen` geben Zugriff.
 

@@ -5,10 +5,13 @@ import { fliege } from './fahrten.js';
 import { autohof } from './orte_aussen.js';
 import { requisite } from './effekte.js';
 import { imWagen } from './helfer.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import { flugzeug, fensterlicht, regenbogen } from './tacho_b_hilfe.js';
 
 export function schluss(R, plan, S) {
   const w = (s, n) => plan.an(s, n), o = autohof(R, { stimmung: 'regen', schild: false, wimpel: true, schatten: 30 }), P = o.punkte, cam = new Kamera(50), t0 = S.ab, tH = w('history'), tB = w('report'), tI = w('invented'), tE = plan.dauer;
+  fernwelt(o, { ort: 'autohof', flugzeug: false }); leben(o, { ort: 'vorstadt', dichte: 0.6, autos: 0, raeder: 0, sperre: [[-60, 60, -4.5, 4.5], [-4, 18, 4, 16]] });
   const warm = fensterlicht(o), C = [ROT, FARBEN[0], FARBEN[1], FARBEN[2], FARBEN[4]].map((f, i) => { const a = new Fahrzeug('taxi', { farbe2: f, schild: 'GRANNY ' + (i + 1), grob: true }); a.g.position.copy(P.plaetze[i].p); a.g.rotation.y = P.plaetze[i].r; o.scene.add(a.g); return a; });
   const wg = kombi({ nass: true, glasFront: 0.12, glasSeite: 0.3 }); o.scene.add(wg.g);
   const mann = imWagen(wg, LOOKS.regenmann, 'fahrer', { licht: 'day' }), oma = imWagen(wg, LOOKS.mietoma, 'beifahrer', { licht: 'day', kopf: 0.84 });
@@ -24,7 +27,7 @@ export function schluss(R, plan, S) {
     wg.g.position.set(x, 0, ZW); wg.g.rotation.y = PI; wg.zeige({ strecke: -x, licht: 0.4, wischer: 0 }, t);
     // Kamera wagenfest: k = Meter vor der Wagenmitte (Fahrtrichtung -x)
     const K = (k, y, z) => [x - k, y, ZW + z];
-    fliege(cam, [[t0 - 0.1, K(1.95, 1.4, 0.02), K(-0.6, 1.05, 0), 58], [tH, K(2.6, 1.5, 0.02), K(-0.6, 0.85, 0), 55], [tB + 0.06, K(3.9, 1.95, 0.05), K(-0.6, 0.85, 0.1), 51], [mi(tB, tE, 0.5), K(8.6, 6.0, 0.6), K(-4, 1.8, 1.6), 50], [tE + 0.1, K(16.5, 13.2, 0.6), K(-14, 6.0, 2.2), 56]], t);
+    fliege(cam, [[t0 - 0.1, K(1.95, 1.4, 0.02), K(-0.6, 1.05, 0), 58], [tH, K(2.6, 1.5, 0.02), K(-0.6, 0.85, 0), 55], [tB + 0.06, K(3.9, 1.95, 0.05), K(-0.6, 0.85, 0.1), 51], [mi(tB, tE, 0.5), K(8.6, 6.0, 0.6), K(-4, 1.8, 1.6), 50], [tE + 0.1, K(16.5, 13.8, 0.2), K(-14, 6.0, 2.2), 56]], t);
     const h = feder(t, w('vehicle') - 0.3, w('vehicle') + 0.15); B.scale.setScalar(0.84); B.position.set(0.95, mi(0.6, 1.085, Math.min(1.02, h)), 0); B.rotation.set(-0.42, PI / 2, 0.04 * Math.sin(t * 5)); B.visible = h > 0.02;
     mann.zeige({ gesicht: 'zufrieden', blick: [0.1, 0], nick: 0.03 * Math.sin(t * 6) }, cam, t); oma.zeige({ gesicht: t > w('vehicle') ? 'freude' : 'frech', schaut: cam, kopfneig: 0.06 * Math.sin(t * 5) }, cam, t);
     C.forEach((a, i) => a.zeige({ neulack: 0, dachschild: 1, schildlicht: 1, licht: 0.6, wackel: i }, t));

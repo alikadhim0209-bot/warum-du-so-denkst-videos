@@ -80,7 +80,7 @@ T['blitzer'] = [
  [("A buddy flashes his lights", "Ein Kumpel gibt Lichthupe,"), ("when there's a cop ahead.", "wenn vorne Polizei steht.")],
  [("You pay double,", "Du zahlst das Doppelte"), ("and you're there before your seat belt clicks.", "und bist da, bevor dein Gurt einrastet.")],
  [("Then he gets a faster car,", "Dann holt er sich ein schnelleres Auto,"), ("and the guy catches his plane after all.", "und der Typ kriegt seinen Flieger doch noch.")],
- [("Over Ohio.", "Über den Wolken.")],
+ [("Over Ohio.", "Mitten im Flug.")],
  [("The police drag him to court.", "Die Polizei zerrt ihn vor Gericht.")],
  [("Nine officers say you were flying.", "Neun Polizisten haben Sie rasen sehen.")],
  [("Your Honor, that's nine slow watches.", "Euer Ehren, dann gehen neun Uhren nach.")],

@@ -58,6 +58,11 @@
 "bis": "ende"
 },
 {
+"name": "vogelzwitschern",
+"von": 60.9,
+"bis": "ende"
+},
+{
 "t": 0.12,
 "name": "stoppuhr",
 "dauer": 1.5,
@@ -476,18 +481,18 @@
 "laut": -10
 },
 {
-"t": 29.2,
+"t": 29.05,
 "name": "stoppuhr",
-"dauer": 1.65,
+"dauer": 0.8,
 "laut": -7,
 "optionen": {
-"rate": 7
+"rate": 14
 }
 },
 {
-"t": 30.62,
+"t": 29.86,
 "name": "klingeln",
-"dauer": 0.4,
+"dauer": 0.6,
 "laut": -9,
 "optionen": {
 "f": 1200,
@@ -584,13 +589,10 @@
 }
 },
 {
-"t": 38.0,
-"name": "hubbrummen",
-"dauer": 2.1,
-"laut": -19,
-"optionen": {
-"hoch": 2
-}
+"t": 36.95,
+"name": "wusch",
+"dauer": 0.8,
+"laut": -15
 },
 {
 "t": 37.656,
@@ -599,6 +601,15 @@
 "laut": -12,
 "optionen": {
 "rate": 22
+}
+},
+{
+"t": 38.0,
+"name": "hubbrummen",
+"dauer": 2.1,
+"laut": -19,
+"optionen": {
+"hoch": 2
 }
 },
 {
@@ -638,6 +649,21 @@
 "laut": -8
 },
 {
+"t": 41.95,
+"name": "schritte",
+"dauer": 1.3,
+"laut": -13,
+"pan": [
+0.5,
+0.3
+],
+"optionen": {
+"n": 6,
+"tempo": 4.6,
+"boden": "nass"
+}
+},
+{
 "t": 42.058,
 "name": "bremsen",
 "dauer": 0.5,
@@ -662,29 +688,6 @@
 "laut": -11
 },
 {
-"t": 43.4,
-"name": "tuer_zu",
-"dauer": 0.35,
-"laut": -8
-},
-{
-"t": 44.446,
-"name": "kuss",
-"dauer": 0.4,
-"laut": -3
-},
-{
-"t": 43.5,
-"name": "schritte",
-"dauer": 0.7,
-"laut": -12,
-"optionen": {
-"n": 4,
-"tempo": 5,
-"boden": "nass"
-}
-},
-{
 "t": 43.1,
 "name": "schritte",
 "dauer": 3.75,
@@ -698,6 +701,29 @@
 "tempo": 2.2,
 "boden": "nass"
 }
+},
+{
+"t": 43.4,
+"name": "tuer_zu",
+"dauer": 0.35,
+"laut": -8
+},
+{
+"t": 43.5,
+"name": "schritte",
+"dauer": 0.7,
+"laut": -12,
+"optionen": {
+"n": 4,
+"tempo": 5,
+"boden": "nass"
+}
+},
+{
+"t": 44.446,
+"name": "kuss",
+"dauer": 0.4,
+"laut": -3
 },
 {
 "t": 46.611,
@@ -930,12 +956,6 @@
 "laut": -9
 },
 {
-"t": 64.5,
-"name": "wusch",
-"dauer": 0.9,
-"laut": -11
-},
-{
 "t": 63.62,
 "name": "papier",
 "dauer": 0.35,
@@ -943,6 +963,12 @@
 "optionen": {
 "art": "auf_tisch"
 }
+},
+{
+"t": 64.5,
+"name": "wusch",
+"dauer": 0.9,
+"laut": -11
 },
 {
 "t": 65.494,
@@ -955,29 +981,24 @@
 }
 },
 {
-"name": "vogelzwitschern",
-"von": 60.9,
-"bis": "ende"
-},
-{
-"t": 36.95,
-"name": "wusch",
-"dauer": 0.8,
-"laut": -15
-},
-{
-"t": 41.95,
+"t": 37.0,
 "name": "schritte",
 "dauer": 1.3,
-"laut": -13,
+"laut": -9,
 "pan": [
-0.5,
-0.3
+-0.3,
+-0.4
 ],
 "optionen": {
-"n": 6,
-"tempo": 4.6,
-"boden": "nass"
+"n": 7,
+"tempo": 5.4
 }
+},
+{
+"t": 38.62,
+"name": "geldrascheln",
+"dauer": 0.7,
+"laut": -8,
+"pan": -0.3
 }
 ]
