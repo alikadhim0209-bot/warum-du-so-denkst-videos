@@ -11,11 +11,11 @@ module.exports = (S, L) => {
   P.reg('spiel_tafel', (c) => { for (const x of [-120, 120]) line(c, [[x, 0], [x, -520]], 22, '#8b93ad'); shape(c, rr(-250, -760, 500, 260, 16), '#2b2f4a', { shW: 30 }); O.text(c, 'ROT', -150, -700, 60, '#ff7a6a'); O.text(c, 'GRÜN', 140, -700, 60, '#7fe0a0'); O.text(c, '0 : 0', 0, -600, 140, '#ffe28a'); });
   // Leute am Spielfeldrand
   const rand = (k, n, r, o, s) => O.leute(k, n, r, o, s);
-  const feld = (k, o = {}) => { const Q = [['m2', 'r', -9, 7.5], ['m9', 'g', -7.2, 9], ['m14', 'r', -3, 8.4], ['m5', 'g', -1.6, 6.4], ['m18', 'r', -5.4, 4.2], ['m21', 'g', -11, 4.6], ['m11', 'g', .6, 8.8], ['m7', 'r', -12.4, 8.4]]; Q.sort((a, b) => b[3] - a[3]); Q.forEach(([n, t, x, y], i) => spieler(k, n, t, { welt: [x, y], blick: i % 2 ? 0 : 180, emo: 'neutral', arms: 'down', ...(typeof o === 'function' ? o(i, x, y, t) : o) })); };
+  const feld = (k, o = {}) => { const Q = [['m2', 'r', -9, 7.5], ['m9', 'g', -7.2, 9], ['m14', 'r', -3, 8.4], ['m5', 'g', -1.6, 6.4], ['m18', 'r', -5.4, 4.2], ['m21', 'g', -11, 4.6], ['m11', 'g', .6, 8.8], ['m7', 'r', -12.4, 8.4]]; Q.sort((a, b) => b[3] - a[3]); Q.forEach(([n, t, x, y], i) => { const q = typeof o === 'function' ? o(i, x, y, t) : o; spieler(k, n, t, { welt: [x, y - (q.vorn || 0)], blick: i % 2 ? 0 : 180, emo: 'neutral', arms: 'down', ...q }); }); };
   const publikum = (k, o = () => ({})) => rand(k, 12, [-17, 5, 11.5, 13.5], (i, x, y) => ({ blick: -90, arms: i % 3 === 0 ? 'wave' : 'down', emo: 'smile', ...o(i) }), 3);
 
   // 1 Zwei Mannschaften
-  S(1, K, F('n2'), k => { k.trans('fade', .2); k.mood('kapelle'); k.weg([0, .7, 'lin']); publikum(k); feld(k); O.fig(k, 'schiri', { welt: [-6, 6], blick: -90, arms: 'hips' }); k.sfx('streng', .6, .3); });
+  S(1, K, F('n2'), k => { k.trans('fade', .2); k.mood('kapelle'); k.weg([0, .7, 'lin']); publikum(k); feld(k, i => ({ vorn: 4.6, blick: i % 2 ? -70 : -110, arms: i % 3 ? 'hips' : 'down' })); O.fig(k, 'schiri', { welt: [-6.6, -.6], blick: -90, arms: 'hips' }); k.sfx('streng', .6, .3); });
   S([1, 'Obernicken'], K, F('n6'), k => { const g = k.w('gegen'); k.weg([0, .5, 'lin']); spieler(k, 'm18', 'r', { welt: vor(k, 4.4, -1.95, .3), dreh: 50, arms: 'hips' }); spieler(k, 'm9', 'g', { welt: vor(k, 4.4, 1.95, .3), dreh: -50, arms: 'hips' }); O.fig(k, 'trainer', { welt: vor(k, 3.0, -.62, .3), dreh: [[0, 10], [g - .2, 10], [g + .5, 72]], emo: 'determined', arms: 'crossed' }); O.fig(k, 'trainerin', { welt: vor(k, 3.0, .62, .3), dreh: [[0, -10], [g - .1, -10], [g + .6, -72]], emo: 'determined', arms: 'crossed' }); });
   S([1, 'Beide'], K, F('n1'), k => { k.weg([0, .4, 'lin']); du(k, { welt: vor(k, 3.4, .15, .2), dreh: -8, arms: 'hips', emo: 'tired' }); });
   // 2 Trikot

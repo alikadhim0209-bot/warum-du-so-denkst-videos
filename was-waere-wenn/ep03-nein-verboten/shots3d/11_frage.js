@@ -5,7 +5,7 @@ module.exports = (S, L) => {
   const trikot = (c, i) => { const W = i.B.tw / 2, h = i.B.th, d = (i.dreh || 0) * Math.PI / 180, s = Math.sin(d), z = Math.cos(d), r = z < 0 ? -1 : 1, x = r * s * W * .9; c.save(); c.translate(i.hip[0], i.hip[1]); const b = W * (1.0 - .22 * s * s); c.beginPath(); c.moveTo(-b * .4, -h - 2); c.quadraticCurveTo(-b, -h + 2, -b, -h * .74); c.lineTo(-b * .92, 6); c.quadraticCurveTo(0, 18, b * .92, 6); c.lineTo(b, -h * .74); c.quadraticCurveTo(b, -h + 2, b * .4, -h - 2); c.closePath(); c.clip(); c.fillStyle = col(GRUEN); if (r > 0) c.fillRect(x, -h * 1.1, W * 3, h * 1.4); else c.fillRect(-W * 3, -h * 1.1, W * 3 - x, h * 1.4); if (Math.abs(x) < W * .8) { c.fillStyle = col('#fffaf0'); c.fillRect(x - 5, -h * 1.1, 10, h * 1.4); } c.restore(); };
   const du = (k, o) => O.du(k, { ...o, sp: { outfit: 'tshirt', top: ROT, top2: ROT, pattern: undefined, sleeve: '#fff2dc', pants: '#fffaf0', shoes: '#ffa02e' }, mid: trikot });
   // Halme an den Haenden
-  const halme = (n = 4) => (c, i) => { for (const [a, m] of [[i.aL, 1], [i.aR, -1]]) for (let j = 0; j < n; j++) line(c, [[a.h[0] - 14 + j * 9, a.h[1] + 6 - j * 7], [a.h[0] - 24 + j * 14 + m * 8, a.h[1] - 14 - j * 9]], 7, j % 2 ? '#4f9e35' : '#7cc244'); };
+  const halme = (n = 4) => (c, i) => { for (const [a, m] of [[i.aL, 1], [i.aR, -1]]) for (let j = 0; j < n; j++) line(c, [[a.h[0] - m * 22 - 14 + j * 9, a.h[1] + 34 - j * 7], [a.h[0] - m * 22 - 24 + j * 14 + m * 8, a.h[1] + 14 - j * 9]], 7, j % 2 ? '#4f9e35' : '#7cc244'); };
   const HAND = { L: [.5, .12, 'palm', 0, 'front', undefined, .5], R: [.5, .12, 'palm', 0, 'front', undefined, .5] };
   const paar = k => [vor(k, 3.0, -.62, .5), vor(k, 2.75, .5, .5)];   // DU links, Lotte rechts
 
