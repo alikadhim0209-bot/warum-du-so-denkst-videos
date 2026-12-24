@@ -1,6 +1,9 @@
 // Die Frisuren des Films "Frisch geflochten" (Bahnen im Raum des Kopfknochens, Meter)
-const ROT = '#7a1f2b';
+import { richt } from './haar.js';
+const ROT = '#7a1f2b', hinten = (s) => ({ s, bahn: [[s * .088, -.05, -.095], [s * .085, -.12, -.115], [s * .078, -.22, -.135], [s * .070, -.34, -.140], [s * .066, -.44, -.135]], aussen: [s * .12, .1, -1], breite: .0185, gummi: ROT, quaste: .07 });
 export const FRISUR = {
-  hinten: { art: 'hinten', wirbel: 1, zoepfe: [1, -1].map((s) => ({ s, bahn: [[s * .088, -.05, -.095], [s * .085, -.12, -.115], [s * .078, -.22, -.135], [s * .070, -.34, -.140], [s * .066, -.44, -.135]], aussen: [s * .12, .1, -1], breite: .0185, gummi: ROT, quaste: .07 })) },
-  vorn: { art: 'vorn', saat: 9, zoepfe: [1, -1].map((s) => ({ s, bahn: [[s * .088, -.055, .085], [s * .092, -.12, .110], [s * .090, -.22, .150], [s * .084, -.32, .165], [s * .082, -.40, .160]], aussen: [s * .12, .1, 1], breite: .0185, gummi: ROT, quaste: .07 })) },
+  hinten: { art: 'hinten', wirbel: 1, zoepfe: [1, -1].map(hinten) },
+  vorn: { art: 'vorn', saat: 9, wirbel: 1, zoepfe: [1, -1].map((s) => ({ s, bahn: [[s * .088, -.055, .085], [s * .092, -.12, .110], [s * .090, -.22, .150], [s * .084, -.32, .165], [s * .082, -.40, .160]], aussen: [s * .12, .1, 1], breite: .0185, gummi: ROT, quaste: .07 })) },
+  schief: { art: 'hinten', saat: 31, wirbel: 0, lose: .9, haerchen: 900, ziel: (s) => richt(s * 168, -36), raus: .008, zoepfe: [{ s: 1, bahn: [[.040, -.068, -.088], [.082, -.100, -.058], [.104, -.112, -.004], [.106, -.128, .058], [.102, -.190, .128], [.094, -.28, .168], [.086, -.36, .178]], aussen: (k) => (k < .3 ? [.8, .4, -.7 + k * 3] : [.5, .25, 1]), breite: .0195, gummi: '#3c6e7a', quaste: .06, lose: .8 }] },
+  offen: { art: 'hinten', wirbel: 1, zoepfe: [], vorhang: {} },
 };

@@ -94,7 +94,7 @@ float kante(vec2 u,float w){
     vec2 nA=A.xy*2.-1.,nB=B.xy*2.-1.; float nn=smoothstep(uSens,uSens*1.5,length(nA-nB));
     float haut=step(abs(A.b-.02745),.002)*step(abs(B.b-.02745),.002);   // Haut (ID 7): aus der Ferne weniger Innenlinien
     nn*=mix(1.,smoothstep(3.1,1.3,d0),haut); dz*=mix(1.,.15+.85*smoothstep(3.6,1.5,d0),haut);
-    float hr=step(abs(A.b*255.-254.),.4)*step(abs(B.b*255.-254.),.4); nn*=1.-hr; dz*=1.-hr;   // Haar (ID 254): nur Umriss, keine Linien zwischen den Straehnen
+    float hr=step(252.6,A.b*255.)*step(252.6,B.b*255.)*step(abs(A.b-B.b),.002); nn*=1.-hr; dz*=1.-hr;   // Haar (ID 254): nur Umriss, keine Linien zwischen den Straehnen
     r=max(r,clamp(id+dz+nn,0.,1.)*k);
   }
   return r*clamp(1.5-d0*.03,.25,1.);
