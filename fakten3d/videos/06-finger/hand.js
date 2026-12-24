@@ -23,7 +23,7 @@ export function fingerSdf(f,s,p,w,detail=1){const [a,b,c,d]=f.r,j=f.j,e=f.e-d*.9
   const u=s-h;let q=Math.hypot(u,p*(p>0?1:1.05),w)-r;
   if(p>0){q-=.011*G(s-(j[1]+j[2])/2,.07)*stufe(0,.06,p)+.015*G(s-(j[2]+f.e)/2,.075)*stufe(0,.06,p)+.008*G(s-j[1]*.62,.1)*stufe(0,.06,p)}
   else q=smax(q,-p-r*(.93-.13*stufe(j[2]+.03,f.e,s)),.03);
-  if(detail){const x=stufe(-.02,.05,p);q+=x*(.013*G(s-j[1]-.012*Math.cos(w*18),.009)+.007*G(s-j[1]+.03+.01*Math.cos(w*18),.008)+.012*G(s-j[2]-.01*Math.cos(w*20),.008)+.006*G(s-j[0]-.2,.009)*(f.n==='dau'?0:1));
+  if(detail){const x=stufe(-.02,.05,p);q+=x*(.0095*G(s-j[1]-.012*Math.cos(w*18),.009)+.007*G(s-j[1]+.03+.01*Math.cos(w*18),.008)+.0085*G(s-j[2]-.01*Math.cos(w*20),.009)+.006*G(s-j[0]-.2,.009)*(f.n==='dau'?0:1));
     const y=stufe(.0,-.05,p);q+=y*.0055*(G(s-j[1],.055)*Math.cos((s-j[1])*230+18*w*w*50)+.7*G(s-j[2],.032)*Math.cos((s-j[2])*260+w*w*600));
     const N=nagelMass(f);if(p<0){const k=Math.pow(Math.abs(w/N.B),3.2)+Math.pow(Math.abs((s-N.m)/N.L),3.2);q+=.013*stufe(1.05,.8,k)-.0075*G(k-1.25,.32)*(s>N.m+N.L*.75?0:1)}}
   return q}
@@ -31,19 +31,19 @@ const LIN=[[[.40,.70],[.2,.62],[.02,.52],[-.2,.44],[-.33,.40]],[[-.39,.64],[-.2,
 const ADER=[[[-.02,-.55],[-.08,-.1],[-.16,.2],[-.2,.5],[-.19,.74]],[[-.1,.1],[.0,.32],[.02,.55],[.0,.78]],[[.02,.42],[.13,.56],[.2,.76]]];const ader=(x,y)=>{let m=9;x+=.02*Math.sin(y*17);for(const L of ADER)for(let i=0;i<L.length-1;i++){const [ax,ay]=L[i],[bx,by]=L[i+1],dx=bx-ax,dy=by-ay,q=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));m=Math.min(m,Math.hypot(x-ax-dx*q,y-ay-dy*q))}return m};
 const linie=(x,y)=>{let m=9;for(const L of LIN)for(let i=0;i<L.length-1;i++){const [ax,ay]=L[i],[bx,by]=L[i+1],dx=bx-ax,dy=by-ay,h=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));m=Math.min(m,Math.hypot(x-ax-dx*h,y-ay-dy*h))}return m};
 export function handSdf(x,y,z){
-  const br=.66+.34*stufe(-.12,.72,y);let d=quader(x/br,y,z,[0,.52,-.01],[.405,.48-.1*Math.max(0,-x),.128],.115)*.93;
-  d=smin(d,(Math.hypot(x*.86,(z+.005)*(1.22+.62*stufe(-.55,.08,y)))-(.235+.075*stufe(-.2,-1.5,y)))*.82+Math.max(0,y-.1)*.9,.13);
+  const br=.66+.34*stufe(-.12,.72,y);let d=quader(x/br,y,z,[0,.34,-.01],[.405,.66-.1*Math.max(0,-x),.128],.115)*.93+.13*stufe(.22,-.32,y);
+  d=smin(d,(Math.hypot(x*.86,(z+.005)*(1.22+.62*stufe(-.55,.08,y)))-(.235+.075*stufe(-.2,-1.5,y)))*.82+.7*Math.max(0,y+.15)**2,.15);
   d=smin(d,ellipsoid(x,y,z,[.235,.35,.075],[.165,.32,.13]),.14);d=smin(d,ellipsoid(x,y,z,[-.235,.36,.05],[.12,.34,.115]),.14);
   let fi=9;for(const f of FL){const [s,p,w]=lok(f,x,y,z);if(Math.hypot(Math.max(0,s-f.e,-s-.1),p,w)>.35){fi=Math.min(fi,Math.hypot(Math.max(0,s-f.e,-s-.1),p,w)-.16);continue}const q=fingerSdf(f,s,p,w);if(f.n==='dau')d=smin(d,q,.07);else{d=smin(d,q,.03+.05*stufe(.28,.1,s));d=smin(d,kugel(x,y,z,[f.o[0],f.o[1],-.045],.098),.05);const h=clamp(y/f.o[1]);if(z<0&&y>0)d-=.006*G(x-f.o[0]*(.35+.65*h),.034)*stufe(0,.3,y)*stufe(1,.8,y)*stufe(0,-.08,z)}}
   // Schwimmhaut-Einschnitte ergeben sich aus dem Abstand; Handlinien
-  if(z>.04&&y>0&&y<1.02){const l=linie(x,y);if(l<.05)d+=.0085*G(l,.017)*stufe(.04,.08,z)}
+  if(z>.04&&y>0&&y<1.02){const l=linie(x,y);if(l<.05)d+=.0065*G(l,.019)*stufe(.04,.08,z)}
   if(z<-.05&&y>-.6&&y<.85){const a=ader(x,y);if(a<.09)d-=.0085*G(a,.026)*stufe(-.05,-.09,z)}
   if(y<.12&&y>-.1&&z>.05)d+=.005*(G(y-.02+.05*x*x,.008)+G(y+.03+.05*x*x,.008));
   return d}
 // Schrumpelfalten: Tiefe an der Fingerbeere
 export function schrumpelTiefe(f,s,p,w,st=1){const zone=stufe(f.j[2]-.05,f.j[2]+.06,s)*stufe(-.045,.02,p+.3*Math.max(0,s-f.e+.09))+.35*stufe(.1,.2,s)*stufe(.0,.05,p)*(1-stufe(f.j[2]-.06,f.j[2],s));if(zone<=0)return 0;const id=f.o[0]*37;
-  const ws=Math.atan2(w,p+.02)*.085,a=ws*21+1.1*rausch(s*7+id,ws*9,id)+.55*rausch(s*17,ws*15+id,3)+.5*Math.sin(s*9+id);const g=1-Math.abs(Math.sin(a*Math.PI/1));const b=s*15+1.6*rausch(s*8,ws*16,id+7)+2.2*ws*ws*60;const q=1-Math.abs(Math.sin(b*Math.PI*.5));
-  return zone*st*(.026*Math.pow(g,1.6)+.010*Math.pow(q,3)-.005)}
+  const ws=Math.atan2(w,p+.02)*.085,a=ws*27+1.0*rausch(s*7+id,ws*9,id)+.35*rausch(s*17,ws*15+id,3)+.5*Math.sin(s*9+id);const g=1-Math.abs(Math.sin(a*Math.PI/1));const b=s*15+1.6*rausch(s*8,ws*16,id+7)+2.2*ws*ws*60;const q=1-Math.abs(Math.sin(b*Math.PI*.5));
+  return zone*st*(.0185*Math.pow(g,1.9)+.006*Math.pow(q,3)-.003)}
 const cache=new Map(),merk=(k,f)=>{if(!cache.has(k))cache.set(k,f());return cache.get(k)};
 export const KN=['hand'];for(const f of FL)for(let i=0;i<3;i++)KN.push(f.n+i);
 function gewicht(g){const P=g.attributes.position,n=P.count,si=new Uint16Array(n*4),sw=new Float32Array(n*4);for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);const W=[];let mi=9;const D=FL.map(f=>{const [s,p,w]=lok(f,x,y,z);const h=clamp(s,.0,f.e-.05);const d=Math.hypot(s-h,p,w)-f.r[1];mi=Math.min(mi,d);return[d,s,f]});
@@ -51,26 +51,29 @@ function gewicht(g){const P=g.attributes.position,n=P.count,si=new Uint16Array(n
     const M=new Map();for(const [k,c] of W)M.set(k,(M.get(k)||0)+c/su);const E=[...M].sort((a,b)=>b[1]-a[1]).slice(0,4),q=E.reduce((a,e)=>a+e[1],0);E.forEach(([k,c],j)=>{si[i*4+j]=k;sw[i*4+j]=c/q})}
   g.setAttribute('skinIndex',new T.BufferAttribute(si,4));g.setAttribute('skinWeight',new T.BufferAttribute(sw,4));return g}
 const farbeHaut=(x,y,z)=>{let ro=0,he=1;for(const f of FL){const [s,p,w]=lok(f,x,y,z);if(s<-.1||Math.hypot(p,w)>.16||s>f.e+.05)continue;ro=Math.max(ro,.75*stufe(f.j[2]+.04,f.e,s),p<0?.5*G(s-f.j[1],.06)+.3*G(s-f.j[2],.045):0,p<0&&f.n!=='dau'?.4*G(s,.09):0);if(p>.02)he-=.2*(G(s-f.j[1],.013)+G(s-f.j[2],.012))}
-  if(z>.05&&y<1.05&&y>0){const l=linie(x,y);he-=.16*G(l,.02);ro=Math.max(ro,.35*stufe(.1,.3,Math.hypot((x-.02)/.9,y-.52)))}const fl=.03*rausch(x*9,y*9,z*9);return[he+fl,he*(1-.17*ro)+fl*.6,he*(1-.19*ro)+fl*.5]};
+  if(z>.05&&y<1.05&&y>0){const l=linie(x,y);he-=.16*G(l,.02);ro=Math.max(ro,.35*stufe(.1,.3,Math.hypot((x-.02)/.9,y-.52))*stufe(.0,.3,y)*stufe(1.05,.85,y))}const fl=.03*rausch(x*9,y*9,z*9);return[he+fl,he*(1-.17*ro)+fl*.6,he*(1-.19*ro)+fl*.5]};
+// Engine v2: Hautmaterial liest Ruhelage (dm), Rötung und Verschattung aus eigenen Attributen
+function v2Haut(g){const P=g.attributes.position,n=P.count,C=g.attributes.color,R=new Float32Array(n*3),A=new Float32Array(n*4),B=new Float32Array(n*4);for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);R.set([x,y-12,z],i*3);const h=C.getX(i),ro=clamp((1-C.getY(i)/Math.max(.2,h))*7+.12);A.set([0,0,0,ro],i*4);B.set([0,0,0,clamp(1-(1.0-h)*1.5,.5,1)],i*4)}
+  g.setAttribute('ruhe',new T.BufferAttribute(R,3));g.setAttribute('maskeA',new T.BufferAttribute(A,4));g.setAttribute('maskeB',new T.BufferAttribute(B,4))}
 function geo(){return merk('hand',()=>{const g=netz(handSdf,[[-.62,-1.75,-.36],[1.05,2.02,.5]],.0105);const P=g.attributes.position,n=P.count,N=g.attributes.normal,M=['x','zei'].map(wer=>{const q=new Float32Array(n*3);
     for(let i=0;i<n;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);let t=0;for(const f of FL){const [s,p,w]=lok(f,x,y,z);if((f.n==='zei')===(wer==='zei')&&s>.05&&s<f.e+.03&&Math.hypot(p,w)<f.r[1]*1.35)t=Math.max(t,schrumpelTiefe(f,s,p,w))}q[i*3]=-N.getX(i)*t;q[i*3+1]=-N.getY(i)*t;q[i*3+2]=-N.getZ(i)*t}
     const h=g.clone(),hp=h.attributes.position;for(let i=0;i<n*3;i++)hp.array[i]+=q[i];const g0=g.clone();g0.computeVertexNormals();h.computeVertexNormals();const dn=new Float32Array(n*3);for(let i=0;i<n*3;i++)dn[i]=h.attributes.normal.array[i]-g0.attributes.normal.array[i];
-    return[q,dn]});g.morphAttributes.position=M.map(m=>new T.BufferAttribute(m[0],3));g.morphAttributes.normal=M.map(m=>new T.BufferAttribute(m[1],3));g.morphTargetsRelative=true;faerben(g,farbeHaut);const U=new Float32Array(n*2);for(let i=0;i<n;i++){U[i*2]=P.getX(i)+P.getZ(i)*.7;U[i*2+1]=P.getY(i)+P.getZ(i)*.3}g.setAttribute('uv',new T.BufferAttribute(U,2));return gewicht(g)})}
+    return[q,dn]});g.morphAttributes.position=M.map(m=>new T.BufferAttribute(m[0],3));g.morphAttributes.normal=M.map(m=>new T.BufferAttribute(m[1],3));g.morphTargetsRelative=true;faerben(g,farbeHaut);v2Haut(g);const U=new Float32Array(n*2);for(let i=0;i<n;i++){U[i*2]=P.getX(i)+P.getZ(i)*.7;U[i*2+1]=P.getY(i)+P.getZ(i)*.3}g.setAttribute('uv',new T.BufferAttribute(U,2));return gewicht(g)})}
 // Nagel: gewölbte Platte in lokalen Koordinaten (s,p,w)
 export function nagelGeo(f){return merk('nagel'+f.n,()=>{const N=nagelMass(f),nu=20,nv=26,P=[],I=[],C=[];const obenP=(s,w)=>{let p=-.2;for(let i=0;i<40;i++){const d=fingerSdf(f,s,p,w,0);if(d<.0004)break;p+=d*.7}return p};
-    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=j/nv*2-1,u=i/nu*2-1;const e=v<0?.3+.7*Math.pow(1-Math.pow(-v,2.4),1/2.0):1-.10*v*v*v;const w=u*N.B*e*.985,s=N.m+v*N.L*1.0+(v>0?.026*v*(1-.55*u*u):-(.0)*(1-u*u));const ss=Math.min(s,f.e-.035);const p=obenP(ss,w*.97)+.004-.004*(1-u*u)+.012*Math.pow(Math.abs(u),6)+(v<-.8?.014*(-v-.8)/.2:0)-(s>ss?(s-ss)*.05:0);const X=welt(f,s,p,w);P.push(...X);
+    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=j/nv*2-1,u=i/nu*2-1;const e=v<0?.3+.7*Math.pow(1-Math.pow(-v,2.4),1/2.0):1-.34*Math.pow(v,5);const w=u*N.B*e*.985,s=N.m+v*N.L*1.0+(v>0?.014*v*(1-.75*u*u):-(.0)*(1-u*u));const ss=Math.min(s,f.e-.035);const p=obenP(ss,w*.97)+.004-.004*(1-u*u)+.012*Math.pow(Math.abs(u),6)+(v<-.8?.014*(-v-.8)/.2:0)-(s>ss?(s-ss)*.05:0);const X=welt(f,s,p,w);P.push(...X);
       const fr=stufe(.80,.86,v+.10*u*u),lu=stufe(-.52,-.60,v+.35*u*u);const c=new T.Color('#eda894').lerp(new T.Color('#fbe3da'),lu*.75).lerp(new T.Color('#fff6ea'),fr);C.push(c.r,c.g,c.b)}
     for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i;I.push(a,a+1,a+nu+1,a+1,a+nu+2,a+nu+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g})}
 // Fingerknochen: Basis breit, Schaft schlank, Köpfchen; Achse +y, Länge 1 -> wird als Formel je Länge gebaut
 export function knochenGeo(l,r,end=false){return merk('kn'+[l,r,end],()=>netz((x,y,z)=>{const h=clamp(y,r*.9,l-r*.8),m=(y/l);let d=Math.hypot(x,(y-h)*.9,z*1.12)-r*(.62+.30*G(m-.04,.2)+.18*G(m-.95,.13)-(end?.18*stufe(.4,.8,m):0));if(!end){d=smin(d,ellipsoid(Math.abs(x),y,z,[r*.42,l-r*.62,.0],[r*.46,r*.62,r*.72]),r*.3);d=smax(d,-(Math.hypot(x,(y-l-r*.12))-r*.2),r*.25)}else d=smin(d,ellipsoid(x,y,z,[0,l-r*.55,0],[r*.72,r*.5,r*.4]),r*.3);d=smax(d,-ellipsoid(x,y,z,[0,-r*.35,0],[r*.85,r*.55,r*.8]),r*.12);return d+r*.03*rausch(x*30,y*18,z*30)},[[-r*1.5,-r*.5,-r*1.5],[r*1.5,l+r*.5,r*1.5]],r*.09))}
 export const knochenMat=(mehr={})=>new T.MeshPhysicalMaterial({color:'#f1e3c4',roughness:.55,clearcoat:.25,clearcoatRoughness:.4,...mehr});
 function achse(o,u,p){const w=kreuz(u,p);return new T.Matrix4().makeBasis(V(...w).negate(),V(...u),V(...p)).setPosition(V(...o))} // x=-w,y=u,z=p (rechtshändig)
-export const HAUTF={hell:'#e8a27c',mittel:'#cc8658',oliv:'#b87a4a',dunkel:'#6f3f26',braun:'#955734'};
+export const HAUTF={porzellan:'#e6cabd',hell:'#dcb098',rosig:'#d9ae9d',beige:'#cfa082',mittel:'#c0906f',warm:'#b18566',oliv:'#aa8260',bronze:'#946e53',braun:'#805743',tiefbraun:'#6c4c3c',dunkel:'#5d4133',ebenholz:'#4f372c'}; // Töne wie Engine v2
 export class Hand extends T.Group{
   // haut, links, aermel:Farbe, skelett:true (Knochen innen), hautOpt: Materialzusätze (z.B. {transparent:true,opacity:.3})
   constructor({haut='hell',links=false,aermel=null,skelett=false,hautOpt={},arm=1}={}){super();this.links=links;const S=this.innen=new T.Group();if(links)S.scale.x=-1;this.add(S);this.k={};this.ruhe={};
     const wurzel=new T.Bone();this.k.hand=wurzel;S.add(wurzel);const liste=[wurzel];for(const f of FL){let pa=wurzel;for(let i=0;i<3;i++){const b=new T.Bone(),o=welt(f,f.j[i],0,0),po=i?welt(f,f.j[i-1],0,0):[0,0,0];b.position.set(...o.map((v,q)=>v-po[q]));pa.add(b);this.k[f.n+i]=b;liste.push(b);pa=b}}
-    this.updateMatrixWorld(true);const farbe=HAUTF[haut]||haut;const m=this.mat=hautMat(farbe,{roughness:.5,side:links?T.BackSide:T.FrontSide,...(hautOpt.transparent?{}:{bumpMap:poren(),bumpScale:.9}),...hautOpt});if(links){m.side=T.FrontSide}
+    this.updateMatrixWorld(true);const farbe=HAUTF[haut]||haut;const m=this.mat=hautMat(farbe,{rot:1.15,poren:1.15,side:links?T.BackSide:T.FrontSide,...(hautOpt.transparent?{}:{bumpMap:poren(),bumpScale:.9}),...hautOpt});if(links){m.side=T.FrontSide}
     const sk=new T.Skeleton(liste);const h=this.haut=new T.SkinnedMesh(geo(),m);h.bind(sk,new T.Matrix4());h.frustumCulled=false;h.castShadow=h.receiveShadow=true;S.add(h);
     // Bind-Matrizen ohne Spiegelung
     if(links){S.scale.x=1;this.updateMatrixWorld(true);sk.calculateInverses();S.scale.x=-1}
