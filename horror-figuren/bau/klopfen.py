@@ -18,6 +18,8 @@ def band(f, seite, farben, alt=False, weit=0):
         for i, p in enumerate(P):
             e1 = np.cross(tg[i], ax + .01); e1 /= np.linalg.norm(e1); e2 = np.cross(tg[i], e1)
             for j in range(m): a = 2*np.pi*j/m; V.append(p + dick*(np.cos(a)*e1 + np.sin(a)*e2)); C.append(hexc(farb(i)))
+        for q, m0 in ((P[0], 0), (P[-1], (len(P) - 1)*m)):   # Enden geschlossen
+            z = len(V); V.append(q); C.append(C[o + m0]); T.extend([(z, o + m0 + j, o + m0 + (j+1) % m) if m0 else (z, o + m0 + (j+1) % m, o + m0 + j) for j in range(m)])
         for i in range(len(P) - 1):
             for j in range(m): a, b = o + i*m + j, o + i*m + (j+1) % m; T.extend([(a, b, a+m), (b, b+m, a+m)])
     for s in range(6):   # sechs Schnuere, je zwei kreuzen sich
@@ -27,7 +29,11 @@ def band(f, seite, farben, alt=False, weit=0):
     hin = -v if v[2] < 0 else v   # Knoten zur Vorderseite
     a0 = np.arctan2(hin @ v, hin @ u) + .5; R = rad(a0); rd = np.cos(a0)*u + np.sin(a0)*v; k = c + rd*(R + .09)
     for i in range(3): rohr([k + ax*(.09*np.cos(t)) + (np.cross(rd, ax))*(.09*np.sin(t)) + rd*.02*i for t in np.linspace(0, 6.3, 14)], .045, lambda _, i=i: farben[i % len(farben)])
-    for sx, L in ((1, .42), (-1, .30 if not alt else .16)): rohr([k + np.cross(rd, ax)*(L*t) + ax*(sx*.10*t) + rd*(.03 - .05*t) for t in np.linspace(0, 1, 8)], .034, lambda i, sx=sx: farben[1 if sx > 0 else 0])
+    qr = np.cross(rd, ax)
+    for sx, L in ((1, .46), (-1, .36 if not alt else .22)):
+        weg = lambda t, sp=0., sx=sx, L=L: k + qr*(sx*(.17*np.sin(t*1.45) + .03*np.sin(t*5)) + sp*max(0, t - .72)) - ax*(L*(.12*t + .88*t**1.7)) + rd*(.02 - .055*t)
+        rohr([weg(t) for t in np.linspace(0, .78, 12)], .026, lambda i, sx=sx: farben[1 if sx > 0 else 0])
+        for sp in (-.30, -.08, .12, .32): rohr([weg(t, sp) for t in np.linspace(.70, 1.06 + .1*sp, 6)], .0085, lambda i, sx=sx: farben[1 if sx > 0 else 0])
     V_ = np.array(V); f.dazu('band', Teil(V_, np.array(T), np.array(C), np.tile(W, (len(V_), 1)), kante=.5)); return f
 
 FRISCH = ['#e8322c', '#ffc62e', '#17a89a']; VERWITTERT = ['#a8443c', '#b89a4c', '#4c8078']
@@ -92,6 +98,33 @@ def enge_kapuze(f, farbe, innen):
         for c in range(k): a, b = i*k + c, i*k + (c + 1) % k; T2 += [(a, b, a + k), (b, b + k, a + k)]
     f.dazu('kapuze', Teil(np.array(V), T2, hexc('#3c5524'), np.array(W))); return f
 
+def rinnsal(h, P, l=.4, breit=.12, farbe=''):
+    """Statt loser Hautlappen: schwarzrotes, nasses Rinnsal, das der Haut folgt, oben schmal, unten ein runder Tropfen mit Glanzlicht"""
+    f = h.f; x, y = P; sg = np.sign(x); L = l*.95; K = [(x + sg*.012*np.sin(q*7), y + .05 - L*q) for q in np.linspace(0, 1, 8)]; b = breit*.40
+    f.st.strich(K, b, '#2a0a0c', 26, 'anfang', heben=.020); f.st.strich([(a - sg*b*.12, c) for a, c in K[3:]], b*.20, '#c98d84', 14, 'mitte', heben=.030)
+    p, n, w, M = h.punkt(*K[-1]); u = np.linspace(-1, 1, 9); r = b*.62; Q = p + n*.012 + np.outer(u*r*1.25, [0, 1, 0]); V, T, C = monster._rohr(Q, r*np.sqrt(np.clip(1 - u**2, .02, 1))*(1 - .28*(u + 1)/2), hexc('#3a0d10'), 10); h.dazu(V, T, C, w, M, kante=.3)
+    Q = p + n*(.012 + r*.92) + np.array([-r*.25, r*.1, 0]) + np.outer(u[::2]*r*.32, [0, 1, 0]); V, T, C = monster._rohr(Q, r*.16*np.sqrt(np.clip(1 - u[::2]**2, .05, 1)), hexc('#f0cfc4'), 6); h.dazu(V, T, C, w, M, kante=0)
+import monster; monster.lappen = rinnsal
+
+def duerr(f):
+    """Zu duenn: Brustkorb schmal, Bauch eingefallen, Glieder fast nur Knochen; der Stoff schlottert darueber. Rippen zeichnen sich auf der Haut ab."""
+    N = f.names if hasattr(f, 'names') else f.kn; ix = lambda n: N.index('mixamorig:' + n)
+    ST = {n: v for sd in ('Left', 'Right') for n, v in {sd + 'Arm': (sd + 'ForeArm', .62, .80), sd + 'ForeArm': (sd + 'Hand', .74, .80), sd + 'UpLeg': (sd + 'Leg', .50, .74), sd + 'Leg': (sd + 'Foot', .60, .74)}.items()}
+    RU = {'Hips': (.74, .76, .84, .84), 'Spine': (.60, .52, .74, .66), 'Spine1': (.66, .62, .78, .74), 'Spine2': (.78, .74, .84, .82)}
+    def schrumpf(V, W, st):
+        V = np.array(V, float); D = np.zeros_like(V)
+        for n, (m, k, ks) in ST.items():
+            A, B = f.g(n), f.g(m); a = (B - A)/np.linalg.norm(B - A); d = V - A; d = d - np.outer(d @ a, a); D -= W[:, [ix(n)]]*d*(1 - (ks if st else k))
+        for n, (x, z, xs, zs) in RU.items(): c = f.g(n); D -= W[:, [ix(n)]]*(V - c)*np.array([1 - (xs if st else x), 0, 1 - (zs if st else z)])
+        return V + D
+    y0, y1 = f.g('Spine1')[1] - .5, f.g('Neck')[1] - .55; T_ = sum(f.W[:, ix(n)] for n in ('Spine', 'Spine1', 'Spine2')); y = f.V[:, 1] + .22*np.abs(f.V[:, 0])   # Rippen fallen nach aussen ab
+    q = np.clip(np.sin((y - y0)*2*np.pi/.36)*1.6, 0, 1)*T_*(y > y0 - .3)*(y < y1)*(np.abs(f.V[:, 0]) > .10); f.hautfarbe[:] = f.hautfarbe*(1 - .62*q[:, None]) + hexc('#2b2522')*.62*q[:, None]
+    f.V[:] = schrumpf(f.V, f.W, 0)
+    for t in f.teile.get('kleidung', []):
+        t.V = schrumpf(t.V, np.asarray(t.W), 1)
+        if getattr(t, 'N', None) is not None: t.N = normalen(t.V, np.asarray(t.T))
+    return f
+
 LANG = dict(Neck=2.0, Arm=1.4, ForeArm=1.62, UpLeg=1.2, Leg=1.32, Hand=1.28)
 HOLZ = dict(lippe='#4a4642', ring='#1d1b1c', ringstark=1.25, mund='#0b0909', nagel='#26221d', nagelrand='#15120f')
 
@@ -130,12 +163,12 @@ def holz3():       # breit, Schaedel kantig, Kapuzenrest, Regenjacke in Fetzen
 
 @figur
 def holz4():       # klein-koepfig, strohige Haarreste, gestreifter Pullover in Fetzen
-    f = Figur(dict(name='Die Vierte', makro=dict(gender=.6, age=.8, muscle=.2, weight=.05, height=.85), form={**GROSS, 'head/head-triangular': 1., 'lr:cheek/cheek-volume-decr': 1.5, 'nose/nose-hump-incr': 1., 'mouth/mouth-scale-horiz-incr': .9}, kopf=1.0, strecken={**LANG, 'Neck': 2.1}, farben=dict(haut='#857f72', **HOLZ)))
+    f = Figur(dict(name='Die Vierte', makro=dict(gender=.6, age=.8, muscle=.05, weight=.0, height=.85), form={**GROSS, 'head/head-triangular': 1., 'lr:cheek/cheek-volume-decr': 1.5, 'nose/nose-hump-incr': 1., 'mouth/mouth-scale-horiz-incr': .9}, kopf=1.0, strecken={**LANG, 'Neck': 2.1}, farben=dict(haut='#857f72', **HOLZ)))
     rinde(f, dunkel='#3a322a', seed=31); f.striche_gesicht(falten=3, ringe=3, stirn=1, brauen=0, krank=1).augen(weiss='#c9c3a8', pupille='#0c0a0a', iris='#b9b294', rp=.06, ri=.2, glanz=False, adern=True).mund(zahn='#8d8567', gross=1.2)
     f.haar(dict(pony=30, seite=-12, hinten=-40, langvorn=.9, lang=1.2, farbe='#6b6350', breite=16, wild=2.6, dicke=.04, reihen=1, stirn=52, bausch=.2, luecke=26))
     f.kleid('toigo_wool_pants', ['#4a4238'], weg=False, lift=.06); riss(f, 0, f.V[:, 1].min() + 4.4, 33, .7, .9); k = len(f.teile['kleidung'])
     st = lambda P, C, i: np.where((np.floor(P[:, 1]*1.6) % 2 == 0)[:, None], hexc('#2c4a63'), hexc('#9a9582'))
-    f.kleid('toigo_fisherman_sweater', ['#2c4a63'], weg=False, lift=.10, falten=.05, muster=st); return riss(f, k, f.g('Hips')[1] + .1, 35, .52, .8, 5.0)
+    f.kleid('toigo_fisherman_sweater', ['#2c4a63'], weg=False, lift=.10, falten=.05, muster=st); return duerr(riss(f, k, f.g('Hips')[1] + .1, 35, .40, .8, 5.0))
 
 @figur
 def milo():        # der Fuenfte: noch fast ein Mensch, blonde Straehnen, Reste einer roten Collegejacke, verwittertes Band RECHTS (Spiegelbild des Fahrers)
