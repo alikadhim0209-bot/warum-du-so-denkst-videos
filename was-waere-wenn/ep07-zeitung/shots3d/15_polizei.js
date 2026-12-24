@@ -34,12 +34,12 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 15), { Z, A } = H, 
   const misch = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u), mal = (k, n, m, o = {}) => k.draw((c, t) => { c.save(); c.transform(...m); PR.draw(c, n, o, t); c.restore(); });
   const daumen = (k, h, ppm, f = '#e2a67f') => k.draw(c => { c.save(); c.translate(h[0], h[1]); c.scale(ppm / 400, ppm / 400); shape(c, rr(-13, -26, 26, 46, 13), f, { lw: 7, shW: 6 }); c.restore(); });
   const glatt = (t, a, b) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u); };
-  const BL = 1 / 400 * 1.2, SCHILD = [-7.08, -1.86, 1.0];
+  const BL = 1 / 400 * 1.2, SCHILD = [-6.94, -1.88, 1.0];
 
   // ---------- 1: DU kommt angerannt ----------
-  Z(1, 'MA.t_du', k => { const an = .5, x = kf([[0, -5.5], [an, -6.3, 'out']], k.t), u = glatt(k.t, .4, .85); k.sfx('paper', .7, .3);
+  Z(1, 'MA.t_du', k => { const an = .5; k.sfx('thud', an, .18);
     H.du(k, [[0, -5.5, -1.4, 0], [an, -6.3, -1.4, 0, 'out']], 180, { legs: [[0, 'run'], [an, 'stand']], emo: 'worried', lean: [[an, 0], [an + .4, 7]], dy: [[0, 0], [an, 0], [an + .3, 5], [an + .6, 0], [an + .9, 5], [an + 1.2, 0]], arms: [[0, { L: [.05, .3, 'grip', 0, 'front', undefined, .85], R: [.1, .4, 'grip', 0, 'front', undefined, .8] }], [.45, { L: [.1, .62, 'open', 0, 'front', undefined, .8], R: [.1, .62, 'open', 0, 'front', undefined, .7] }]] });
-    flach(k, 'e7_zeitung', [(x - .5) * (1 - u) - 7.2 * u, -1.3 + .06 * u, 1.04 - .028 * u], 90, ZEIT * .86, { gefaltet: 1, seite: 'v' }, 18 * (1 - u)); pol(k, vorn);
+    zeitung(k); pol(k, vorn);
   }, { mood: 'keine', weg: .5, cam: [1000, 520, 1.04] });
   // ---------- 2: das kleine Pult vor dem grossen Rathaus ----------
   Z(2, 'MA.t_platz', k => { pol(k, { look: [.3, .2] }); zeitung(k); H.du(k, DU, 180, { lean: 4, arms: RUH }); });
@@ -84,10 +84,10 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 15), { Z, A } = H, 
     const mitte = [(r.handL[0] + r.handR[0]) / 2, (r.handL[1] + r.handR[1]) / 2]; mal(k, 'e7_zeitung', misch(haengt(r.handR, r.ppm, BL, 0, 55, 6), haengt(mitte, r.ppm, BL * 1.1, 0, 30), u), { seite: 'h' }); daumen(k, r.handR, r.ppm); if (u > .6) daumen(k, r.handL, r.ppm);
   }, { off: -.5, cam: [[0, 1010, 540, 1.06], [1.6, 1010, 540, 1.06], [3.6, 1120, 580, 1.2]], weg: .5 });
   // ---------- 8.Bleiben: das letzte Wort, gross ----------
-  Z([8, 'Bleiben', 2], 'MA.t_du', k => { k.schaerfe(.5, 6); k.sfx('click', .3, .2);
-    A(k, 'polizist', H.vor(k, 2.15, -.6, -.12), undefined, { arms: RUH, dreh: 24, noblink: true, weich: 0, emo: 'sad', look: [[0, .7, .5], [.45, .7, .5], [.6, .1, 0]] });
-    const tip = Math.sin(clamp((k.t - .15) / .3) * Math.PI) * 16;
-    k.screen((c, t) => { c.save(); c.translate(1300, 480); c.rotate(.025); c.scale(4.7, 4.7); PR.draw(c, 'e7c_polizei_blatt', {}, t); c.restore(); });
+  Z([8, 'bleiben', 1], 'MA.t_du', k => { const w = k.l(8) + 19.7 - 15.7; k.schaerfe(.5, 6); k.sfx('click', w + .1, .2);
+    A(k, 'polizist', H.vor(k, 2.15, -.6, -.12), undefined, { arms: RUH, dreh: 24, noblink: true, weich: 0, emo: 'sad', look: [[0, .7, .5], [w + .25, .7, .5], [w + .4, .1, 0]] });
+    const tip = Math.sin(clamp((k.t - w + .05) / .3) * Math.PI) * 16;
+    k.screen((c, t) => { c.save(); c.translate(1300, 480); c.rotate(.025); c.scale(4.7, 4.7); PR.draw(c, 'e7c_polizei_blatt', {}, t); c.restore(); c.save(); c.translate(974, 560); c.rotate(1.45); shape(c, rr(-34, -62, 68, 124, 34), '#e2a67f', { lw: 11, shW: 16 }); c.restore(); });
     H.voll(k, 'e7_hand', { wer: 'polizist', art: 'zeig', x: 1512, y: 912 - tip, s: 1 });
   }, { weg: .5 });
   // ---------- 8.Da: Formular weg, Schild hin. Hinten Herr Kranz, der Hund zwei Meter dahinter ----------
@@ -104,7 +104,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 15), { Z, A } = H, 
     k.prop('e7c_polizei_schild', { welt: SCHILD, schatten: 0 });
     const d = H.du(k, DU, [[0, -72], [.9, -72], [1.6, -52]], { noblink: k.t > w - .3, look: [[0, -.5, .5], [.4, -.5, .1], [1, -.5, .1], [1.5, -.1, .1], [w + .75, -.1, .1], [w + 1.05, .45, .4]],
       arms: [[0, { L: [.3, .4, 'grip', 0, 'front', undefined, .7], R: RUH.R }], [.45, { L, R: RUH.R }], [w, { L, R: a1[1].R }], [w + .4, { L, R: [.48, -.04, 'palm', 0, 'front', undefined, .55] }]] });
-    const r = pol(k, { ...vorn, legs: [[0, 'stand'], [.5, 'walk']], arms: [[0, { L: RUH.L, R: [.4, .4, 'grip', 0, 'front', undefined, .7] }], [.5, RUH]] }, [[0, -6.55, -2.45, 0], [.5, -6.55, -2.45, 0], [1.4, -7.6, -4.4, 0, 'in']], [[0, 100], [.4, 100], [.9, 240]]);
-    mal(k, 'e7_zeitung', misch(haengt(r.handR, r.ppm, BL, 0, 20), haengt(d.handL, d.ppm, BL * .85, 0, 50, 4), u), { seite: 'v' }); daumen(k, d.handL, d.ppm, '#e9b48a');
+    const r = pol(k, { ...vorn, legs: [[0, 'stand'], [.5, 'walk']], arms: [[0, { L: RUH.L, R: [.4, .4, 'grip', 0, 'front', undefined, .7] }], [.5, RUH]] }, [[0, -6.7, -2.56, 0], [.5, -6.7, -2.56, 0], [1.4, -7.6, -4.4, 0, 'in']], [[0, 100], [.4, 100], [.9, 240]]);
+    mal(k, 'e7_zeitung', misch(haengt(r.handR, r.ppm, BL, 0, 20), haengt(d.handL, d.ppm, BL * .85, 0, 50, 4), u), { seite: 'v' }); if (u > .7) daumen(k, d.handL, d.ppm, '#e9b48a');
   }, { cam: [[0, 970, 550, 1.02], [3.8, 1010, 568, 1.07, 'lin']], weg: .5 });
 };
