@@ -1,7 +1,8 @@
 """Kamerafahrten auf der Wohnstrasse (Version 2)."""
 # ---------- Kapitel "pause" (shots3d/05_pause.js), Fahrten pau* ----------
 # Nur wenn eine pau-Fahrt verlangt ist: Gegenseite der Strasse, laengere Strasse, ein echtes 3D-Auto (AUTO: Kuehler bei x = 0, Spur y = -.85).
-if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+_S4 = any(_w[:2] in ('sn', 'sd', 'sf', 'sp', 'sl') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(','))
+if ANSICHT == 'a' and any(_w.startswith('pau') or _S4 for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     _FIN = '--final' in sys.argv
     _want = sys.argv[sys.argv.index('--fahrt') + 1].split(',')
 
@@ -45,7 +46,7 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
                         box(xx, -.22, f * h / 2 + h / 2 * .32 - .3, .95, .2, .18, mat('#b5653a', wood=True), .03)
                         geranien(xx - .42, xx + .42, -.22, f * h / 2 + h / 2 * .32 - .1, 6, ('#ff7fa0', '#ffd23e', '#ffffff'))
         FASS = []
-        for _x, _w, _a in ((-9.6, 6.4, ('#bfe0a0', '#c65a3a', '#fff0d8')), (-.6, 6.6, ('#ffd9a0', '#b5533a', '#3f9f98')), (8.8, 6.2, ('#f7b0a0', '#a9483a', '#fff0d8')), (18.5, 6.4, ('#a8d4ea', '#cf5638', '#fff0d8')), (-19, 6.6, ('#ffe09a', '#a9483a', '#3f7fd1'))):
+        for _x, _w, _a in ((-9.6, 6.4, ('#bfe0a0', '#c65a3a', '#fff0d8')), (-.6, 6.6, ('#eef2ee', '#c2503c', '#3f6f9a') if _S4 else ('#ffd9a0', '#b5533a', '#3f9f98')), (8.8, 6.2, ('#f7b0a0', '#a9483a', '#fff0d8')), (18.5, 6.4, ('#a8d4ea', '#cf5638', '#fff0d8')), (-19, 6.6, ('#ffe09a', '#a9483a', '#3f7fd1'))):
             FASS += pgroup(lambda: _haus(_w, *_a), _x, -12.6, 0, 180)
         nachbar(20.2, 6.6, '#f7c48c', '#a9483a', '#3f7fd1'); nachbar(-26.5, 6.6, '#9fd2c0', '#d1573a', '#fff0d8')
         _L = []
@@ -164,3 +165,79 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
         P('pau8', ((1.05, -1.95, .2), (.36, -.85, .19), 31))                                                                                               # Schuhe (steht)
         P('pau9', ((-.95, .4, 1.42), (-2.05, -1.15, 1.2), 24))                                                                                              # durchs Auto auf DU (steht)
         P('pau10', ((.85, -5.0, 1.32), (-1.2, -.9, 1.12), 32), ((.5, -4.75, 1.3), (-1.2, -.9, 1.12), 32))                                                    # ueber DUs Schulter zum Fahrer
+
+# ================= Folge 4 (ep04-strasse): sd Tag, sn Nacht, sl Nacht mit Licht in allen Fenstern, sf Strassenfest, sp Pfuetze nach dem Gewitter =================
+# Fahrbahn y -1.9..2.85, Gehweg der Familie y 3..4.7 (Zaun y 5, Tor x 1.6), Gehweg Petersen y -2.2..-5.2 (Haus Petersen: Tuer x -.6, y -9.6). Laternen mit Pulli: (-4.5, 3.35), (4.0, -2.6), (9.5, -5).
+if ANSICHT == 'a' and _S4:
+    _A = sys.argv[sys.argv.index('--fahrt') + 1][:2]
+    lamp_post(4.0, -2.6, 4.2, on=_A in ('sn', 'sl'))
+    for _x, _y in ((-4.5, 3.35), (4.0, -2.6), (9.5, -5.0)):
+        schaum(_x, _y)
+    for _k, _m in list(_mats.items()):                                      # Bordstein dunkler, damit die Linie auffaellt
+        if len(_k) == 10 and _k[8] == 0 and _k[5] == 6.0 and _k[4] == .08 and _k[0] in [tint('#c3c1c4', _q) for _q in (.93, 1, 1.05)] + ['#c3c1c4']:
+            for _l in _m.node_tree.nodes:
+                if _l.type == 'VALTORGB':
+                    for _e in _l.color_ramp.elements:
+                        _e.color = [v * .4 for v in _e.color[:3]] + [1]
+    for _y in (-2.13, 2.93):                                                # Schneckenlinie auf beiden Bordsteinen
+        box(0, _y, .1415, 72, .1, .004, mat('#ffffff', .8, emit=.25 if _A in ('sn', 'sl') else 0), 0)
+    if _A == 'sf':
+        def _bt():
+            box(0, 0, .72, 2.3, .62, .05, mat('#e0a55c', .6, wood=True), .012); box(0, 0, .771, 2.2, .64, .006, mat('#ffffff', .9), 0)
+            for _i in range(8):
+                box(-.98 + _i * .28, 0, .777, .12, .645, .004, mat('#e2453a', .9), 0)
+            for _s in (-1, 1):
+                box(_s * .85, 0, 0, .06, .5, .72, mat('#3f7f5a'), .01)
+        for _x in (-3.7, -1.2, 1.3, 3.8):
+            pgroup(_bt, _x, 1.75)
+        for _i in range(14):
+            kuchen3d(-4.55 + _i * .7, 1.7 + .1 * (_i % 2), .78, _i)
+        def _bank():
+            box(0, 0, .44, 1.7, .32, .05, mat('#e0a55c', .6, wood=True), .012); [box(_s * .65, 0, 0, .06, .28, .44, mat('#3f7f5a'), .01) for _s in (-1, 1)]
+        pgroup(_bank, -.1, -.3); pgroup(_bank, -6.3, .6, 0, 70)
+        for _a, _b in (((-9, 4.2, 4.2), (-2, -2.0, 4.6)), ((-2, -2.0, 4.6), (4.0, 4.2, 4.4)), ((4.0, 4.2, 4.4), (10, -2, 4.4)), ((-7, 4.4, 3.7), (7, 4.4, 3.7))):
+            _p = [tuple(_a[j] + (_b[j] - _a[j]) * i / 26 - (.55 * math.sin(i / 26 * 3.1416) if j == 2 else 0) for j in range(3)) for i in range(27)]
+            tube(_p, .012, '#ffffff')
+            for _i in range(1, 26):
+                _o = prism([(-.12, 0), (.12, 0), (0, -.24)], .008, mat(('#e2453a', '#ffd23e', '#4f8fd0', '#ffffff', '#5fae3d')[_i % 5]), _p[_i], (0, 0, math.degrees(math.atan2(_b[1] - _a[1], _b[0] - _a[0]))))
+    if _A == 'sp':
+        cyl(.1, .75, .0, 1, .012, mat('#a8d8f5', .02, .35), seg=60).scale = (3.1, 1.25, 1); cyl(-2.3, 1.5, .0, 1, .011, mat('#a8d8f5', .02, .35), seg=50).scale = (1.2, .6, 1)
+        def _ant():
+            tube([(0, 0, 0), (0, 0, 1.9)], .025, mat('#aeb6c6', .3, .7))
+            for _i, _w in enumerate((.95, .8, .65, .5)):
+                tube([(-_w / 2, 0, 1.85 - _i * .28), (_w / 2, 0, 1.85 - _i * .28)], .016, mat('#aeb6c6', .3, .7))
+        _q = pgroup(_ant, 0, 0); _q[0].parent.location = (-.75, .95, .12); _q[0].parent.rotation_euler = (math.radians(-8), math.radians(78), math.radians(14))
+        for _t in range(5):
+            tree_l = ball(random.uniform(-3, 3), random.uniform(-1.5, 2.4), .03, .1, random.choice(['#5fb53a', '#3d8f34']), scale=(1, .6, .2), sub=2)
+        _q = pgroup(lambda: tonne(0, 0, '#3f7fd1', 0), 0, 0); _q[0].parent.location = (3.0, 1.2, .3); _q[0].parent.rotation_euler = (0, math.radians(94), math.radians(25))
+    if _A in ('sn', 'sl'):
+        for _o in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type in ('SUN',)]:
+            bpy.data.objects.remove(_o)
+        nacht(licht='alle' if _A == 'sl' else ())
+        bpy.context.scene.view_settings.exposure = .12
+        for _o in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'POINT' and abs(o.location.x - 2.75) < .1 and o.location.z > 4]:
+            bpy.data.objects.remove(_o)
+        for _k, _m in list(_mats.items()):
+            if len(_k) == 10 and _k[0] == '#ffcf7a' and _A == 'sn':
+                _m.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value = 0
+            if len(_k) == 10 and _k[0] == '#fff1b8':
+                _m.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value = 5
+        for _x, _y in ((-4.5, 3.35), (4.0, -2.6), (9.5, -5.0)):
+            point(_x, _y - .02, 4.0, 110, '#ffc67a', .22)
+        if _A == 'sl':
+            for _x, _y, _z in ((-1.1, 6.2, 1.6), (3.9, 6.2, 1.6), (-7.6, 6.9, 1.8), (-.6, -8.2, 1.8), (8.8, -8.2, 1.8), (-9.6, -8.2, 1.8), (11.2, 6.9, 1.8)):
+                area(_x, _y, _z, 2.2, 60, '#ffcf8a', (math.radians(80 if _y > 0 else -80), 0, 0))
+    _C = dict(
+        w1=(((6.6, -8.4, 4.3), (.1, .5, .95), 28), ((5.5, -8.7, 4.1), (.1, .5, .95), 28)),                 # Totale von oben, Familienseite
+        m2=(((-1.75, -4.3, 1.4), (.1, .6, 1.15), 29), ((-.95, -4.45, 1.36), (.1, .6, 1.15), 29)),          # Mitte der Strasse, halbtotal
+        l3=(((-7.2, .9, 1.45), (.6, .25, 1.05), 28), ((-6.2, .85, 1.4), (.6, .25, 1.05), 28)),             # die Strasse entlang nach rechts
+        r4=(((6.2, -.6, 1.45), (-1.0, .7, 1.1), 28), ((5.3, -.55, 1.4), (-1.0, .7, 1.1), 28)),             # die Strasse entlang nach links
+        k5=(((-2.7, .75, 1.35), (-4.35, 3.2, 1.05), 29), ((-2.95, .95, 1.35), (-4.35, 3.2, 1.05), 29)),    # Laterne mit Pulli
+        p6=(((1.2, 3.9, 1.6), (-.5, -4.5, 1.35), 28), ((.7, 3.75, 1.55), (-.5, -4.5, 1.35), 28)),          # hinueber zu Petersen
+        f7=(((-3.15, 1.15, .5), (-3.75, 2.75, .12), 34),),                                                 # Fuesse und weisse Linie
+        h8=(((-1.3, -3.6, .95), (.7, 7.5, 3.0), 25), ((-.7, -3.7, .95), (.7, 7.5, 3.0), 25)),              # an der Hausfront hoch
+        n9=(((.85, -1.9, 1.5), (0, .4, 1.32), 34), ((.6, -1.95, 1.48), (0, .4, 1.32), 34)),                # DU nah in der Mitte
+        z0=(((-.2, 1.9, 1.4), (-1.5, 4.6, 1.0), 30), ((-.45, 2.0, 1.4), (-1.5, 4.6, 1.0), 30)),            # Zaun der Familie: Plan
+    )
+    for _k, _v in _C.items():
+        P(_A + _k, *_v, samples=5 if _FIN else 3)
