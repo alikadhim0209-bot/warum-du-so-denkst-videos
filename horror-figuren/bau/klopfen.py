@@ -7,12 +7,12 @@ def rauschen(P, k, seed=0):
     for i in range(5): d = r.normal(size=3); d /= np.linalg.norm(d); q += np.sin((P*k) @ d*(1 + .7*i) + r.uniform(0, 6.3))/(1 + .5*i)
     return q/2.2
 
-def band(f, seite, farben, alt=False):
+def band(f, seite, farben, alt=False, weit=0):
     """Freundschaftsband: geflochtener Ring knapp hinter dem Handgelenk, Knoten und zwei lose Enden."""
     A, B = f.g(seite + 'ForeArm'), f.g(seite + 'Hand'); ax = (B - A)/np.linalg.norm(B - A); u = np.cross(ax, [0, 0, 1.]); u /= np.linalg.norm(u); v = np.cross(ax, u); c = B - ax*.34
     ok = np.zeros(len(f.V), bool); ok[np.unique(koerper())] = True; d = f.V - c; l = d @ ax; q = d[ok & (abs(l) < .32) & (np.linalg.norm(d - np.outer(l, ax), axis=1) < .75)]
     w = np.arctan2(q @ v, q @ u); r = np.hypot(q @ u, q @ v); n = 60; V = []; T = []; C = []; W = f.nur(seite + 'ForeArm')
-    def rad(a): g = np.exp(-((w - a + np.pi) % (2*np.pi) - np.pi)**2/.16); return (r*g).sum()/g.sum()
+    def rad(a): g = np.exp(-((w - a + np.pi) % (2*np.pi) - np.pi)**2/.16); return (r*g).sum()/g.sum() + weit
     def rohr(P, dick, farb):
         P = np.array(P); o = len(V); tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); m = 7
         for i, p in enumerate(P):
@@ -112,7 +112,7 @@ def milodamals():  # Milo vor einem Jahr, nur auf dem Foto: gleiche Haare, gleic
     f = Figur(dict(name='Milo damals', makro=dict(gender=1, age=.43, muscle=.45, weight=.36, height=.55), form={**GROSS, 'head/head-oval': .8, 'lr:cheek/cheek-bones-incr': .3}, strecken=dict(Neck=1.12), farben=dict(haut='#ecc7a8', lippe='#c06a60', wange='#e09a86', ringstark=.25, ring='#b08478')))
     sommersprossen(f); f.striche_gesicht(ringe=0, brauen=.055, braue='#8a6a34').augen(rp=.12, ri=.38, iris='#5f9fce').mund(zahn='#f6f1e4', gross=1.1)
     f.haar(dict(pony=12, seite=-10, hinten=-36, langvorn=0, lang=0, farbe='#d8a548', breite=14, wild=1.8, dicke=.14, reihen=3, scheitel=-14))
-    f.kleid('toigo_wool_pants', ['#2f4a78']).kleid('shoes05', ['#e8e4da', '#3a3a3a']).kleid('toigo_fisherman_sweater', ['#c2302c'], lift=.10, falten=.05); return band(f, 'Right', FRISCH)
+    f.kleid('toigo_wool_pants', ['#2f4a78']).kleid('shoes05', ['#e8e4da', '#3a3a3a']).kleid('toigo_fisherman_sweater', ['#c2302c'], lift=.10, falten=.05); return band(f, 'Right', FRISCH, weit=.16)
 
 for _n in ('holz1', 'holz2', 'holz3', 'holz4', 'milo'): F[_n] = (lambda g, i: lambda: dreck(g(), i))(F[_n], len(_n) + ord(_n[-1]))
 
