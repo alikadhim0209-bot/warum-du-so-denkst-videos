@@ -31,7 +31,7 @@ def leg(ziel, t, x, g=1, pan=0, ort='kabine', nass=1):
     i = int(t*SR); a = max(0, -i); i = max(0, i); y = y[a:a + max(0, N - i)]; ziel[i:i + len(y)] += (y*g).astype(F4)
 D = lambda k, d=0: Z[k]['a'] + d
 E = lambda k, d=0: Z[k]['b'] + d
-W = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
+W = lambda k, i, d=0: Z[k]['w'][i].get('roh', [Z[k]['w'][i]['a']])[0] + d   # Geraeusche liegen auf den Zeiten des Textplans
 st, fx, bett, mus = (np.zeros((N, 2), F4) for _ in range(4)); HI = D('KLICK', .95); AUS = W('E6', 9, -.02); AN2 = W('E6', 13, -.05)
 # ---------------------------------------------------------------- Stimmen
 SPUR = {n: sf.read(f'{B}/spur_{n}.wav', dtype='float32')[0] for n in ('erz', 'stew', 'kind')}
