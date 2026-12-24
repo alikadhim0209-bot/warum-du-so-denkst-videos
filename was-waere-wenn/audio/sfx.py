@@ -27,6 +27,9 @@ def bp(x, lo=0, hi=0, o=2):
     return signal.sosfilt(s, x)
 
 
+def lp_(x, f): return bp(x, 0, f)
+
+
 def pink(d, slope=1.):
     n = int(d * SR); X = np.fft.rfft(R.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR); f[0] = f[1]; X /= np.maximum(f, 15) ** (slope / 2); return rms(np.fft.irfft(X, n))
 
@@ -362,6 +365,15 @@ def applause():
 
 # ---------------------------------------------------------------- Musikalisches
 def bell_(f, d, k=1.): return modal(f * np.array([.5, 1, 1.19, 1.5, 2, 2.74, 3.0, 4.07, 5.4]), k * np.array([1.1, .8, .55, .5, .45, .3, .22, .14, .08]), [.35, .8, .5, .3, 1, .5, .3, .3, .2], d, .001)
+@sfx
+def bling():  # winziges Gloeckchen: zwei helle Schlaege, der zweite leiser
+    a = modal(np.array([3150, 5290, 7420, 9800]), [.34, .2, .11, .06], [1, .5, .28, .12], 1.1)
+    return room(add(a, .45 * modal(np.array([3190, 5350, 7480]), [.26, .16, .09], [1, .45, .2], .9), .085), .25, .5)
+@sfx
+def tap():  # nackter Fuss auf Stein
+    return room(lp_(wn(.09), 900) * ex(.09, .014) + .5 * modal([170], [.02], [1], .09), .1, .2)
+
+
 @sfx
 def ding():
     d = 1.1; f = 1568; y = modal(f * np.array([1, 1.003, 2.0, 2.76, 5.4, 8.1]), [.34, .3, .16, .12, .05, .02], [1, .6, .35, .5, .3, .15], d, .0003) + .5 * bp(wn(d), 4000, 12000) * ex(d, .002, .0001) + .5 * nz(midi([(0, 1, 91, 100)], d, 9)); y = cut(y, .0002, .3); return room(y, .14, .5, 9000)

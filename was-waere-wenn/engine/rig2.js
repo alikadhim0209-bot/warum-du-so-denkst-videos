@@ -327,6 +327,7 @@ function beine3(name, B, st, t, w) {
     case 'kneel': r.L = P(-g * 1.0, 0, -L * .46, -70); r.R = P(g * 1.1, 0, L * .34); r.hip = L * .46; return r;
     case 'wide': r.L = P(-g * 1.9, 0, -L * .3 * Math.abs(s) * 1); r.R = P(g * 1.9, 0, L * .3 * Math.abs(s)); r.hip = L * .06; return r;
     case 'lunge': r.L = P(-g - L * .4 * Math.abs(z), 0, -L * .5 * Math.abs(s), 0); r.R = P(g + L * .4 * Math.abs(z), 0, L * .46 * Math.abs(s)); r.hip = L * .2; return r;
+    case 'sitkick': { const q = beine3('sit', B, st, t, w); q.R = P(q.R[0], 34, L * 1.12, 34); q.kR = [q.kR[0], q.kR[1] - 8, q.kR[2] + 10]; return q; } // sitzt und streckt den rechten Fuss vor
     case 'sit': case 'amputeesit': { const h = st.seat || L * .72, q = (st.swing || 0) * Math.sin(t * 4), u = st.dangle ? Math.max(0, h - L * .52) : 0; for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R'; r[S] = P(d * g * 1.12, u + (name === 'amputeesit' ? 26 : 0), L * (name === 'amputeesit' ? .68 : .56) + q * d * 14 + ab(d)); r['k' + S] = [d * g * 1.2, h - L * .02, L * (name === 'amputeesit' ? .6 : .5) + ab(d)]; } r.hipAbs = -h; r.sitz = 1; if (name === 'amputeesit') r.stump = 1; return r; }
     case 'sitfloor': for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R'; r[S] = P(d * g * 1.5, 6, L * .84 + ab(d), 52); r['k' + S] = [d * g * 1.5, 18 + L * .2, L * .46 + ab(d)]; } r.hipAbs = -18; r.sitz = 1; return r;
     case 'amputee': r.L = P(-g * .15, 0, 0); r.R = P(g, L * .5, 0); r.stump = 1; return r;
