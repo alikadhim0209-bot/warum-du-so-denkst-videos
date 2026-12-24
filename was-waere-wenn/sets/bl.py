@@ -703,7 +703,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     s = bpy.context.scene
     d = os.path.join(FAHRTEN, '%s_%s' % (name, id))
     os.makedirs(d, exist_ok=True)
-    mass = 1.0 if final else .5
+    mass = float(os.environ.get('FAHRT_MASS', 1)) if final else .5
     if exposure is not None:
         s.view_settings.exposure = exposure
     bw, bh = int(round(1920 * mass * rand / 2)) * 2, int(round(1080 * mass * rand / 2)) * 2
