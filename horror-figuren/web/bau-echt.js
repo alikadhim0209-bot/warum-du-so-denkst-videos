@@ -61,7 +61,7 @@ export class Ort extends Welt {
   teil(name, x = 0, y = 0, z = 0, ry = 0, ein) { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; g.userData.teil = true; g.name = name || ''; (ein || this.s).add(g); if (name) this.teile[name] = g; return g; }
   schein(...a) { const m = super.schein(...a); m.material.map = weichT(); m.scale.multiplyScalar(1.6); return m; }
   gruppe(x = 0, y = 0, z = 0, ry = 0, ein) { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; (ein || this.s).add(g); return g; }
-  geo(g, x, y, z, m, o = {}) { return this.dazu(o.uv === false || m.userData.eigen ? g : uvWelt(g, m.userData.sk, this.rz(), o.laengs), x, y, z, m, o); }
+  geo(g, x, y, z, m, o = {}) { return this.dazu(o.uv === false || m.userData.eigen ? g : uvWelt(g, m.userData.sk, o.fest ? 0 : this.rz(), o.laengs), x, y, z, m, o); }
   // gefaster Quader, y = Unterkante
   q(w, h, d, x, y, z, m, o = {}) { const r = Math.min(o.r ?? .005, w * .45, h * .45, d * .45); return this.geo(r < .0012 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, o.seg || 1, r), x, y + h / 2, z, m, o); }
   // Stab/Rohr zwischen Punkten; Drehteil aus Profil [[r,y],...]; Umrissplatte
