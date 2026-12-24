@@ -76,18 +76,18 @@ Vera steht in der Kabine, die Türen schließen sich vor ihrem Lächeln.
 ## Teil 3 · 2:05–2:55 · Die Stimme
 **Flur, 23:40 Uhr.** Lena geht ihre erste Runde an leeren Zimmern mit offenen Türen und abgezogenen Betten vorbei. *Geräusch: Neonsummen, ihre neuen Schuhe quietschen.* Das Ruflicht über der 9 geht an. Sie zögert, dann drückt sie den Knopf der Sprechanlage.
 
-> TOBIAS: Hallo? [pause] Das sind andere Schuhe. Sie sind neu hier.
+> TOBIAS: [tired] Hallo? … Das sind andere Schuhe. Sie sind neu hier.
 > LENA: Ich darf nicht mit Ihnen reden.
 > TOBIAS: Steht das auf dem Zettel? Fünf Regeln, die letzte mit den zwei Stimmen?
 
 Lena greift an ihre Brusttasche. Das gefaltete Blatt steckt noch darin.
 
-> LENA: Woher wissen Sie das?
+> LENA: [nervous] Woher wissen Sie das?
 > TOBIAS: Lena. Sie sind doch Lena Vogt? Sie wollten Pflegerin werden, seit Ihr Großvater im Krankenhaus lag.
 
 Lenas Gesicht: Das weiß hier niemand.
 
-> TOBIAS: Erschrecken Sie nicht, das weiß ich nur, weil ich Ihre
+> TOBIAS: Erschrecken Sie nicht, das weiß ich nur, weil ich Ihre —
 
 Sie zieht die Hand weg, der Satz reißt ab. *Geräusch: Knacken, Stille.* Sie weicht zurück bis an die Wand. Durch die dicke Tür nur noch dumpf seine Faust, dreimal.
 
@@ -96,7 +96,7 @@ Sie zieht die Hand weg, der Satz reißt ab. *Geräusch: Knacken, Stille.* Sie we
 
 > TOBIAS: Bitte nicht wieder loslassen. Ich bin kein Patient. Ich heiße Tobias Brandt, ich bin hier der Nachtpfleger.
 > LENA: [reading] Gibt sich als Pflegekraft aus. Sehr überzeugend.
-> TOBIAS: [quietly] Das Schild hängt noch? Nein. Lena, das Schild ist doch nicht
+> TOBIAS: [quietly] Das Schild hängt noch? Nein. Lena, das Schild ist doch nicht —
 
 Sie lässt los, atmet durch. Dann siegt der Zweifel, sie drückt noch einmal.
 
@@ -110,7 +110,7 @@ Sie lässt los, atmet durch. Dann siegt der Zweifel, sie drückt noch einmal.
 > LENA: Das wissen Sie, weil Sie lange genug hier liegen.
 > TOBIAS: Dann fragen Sie doch Ihre Kollegin!
 > LENA: Schwester Ines hat mich vor Ihnen gewarnt.
-> TOBIAS: Ines? Hier gibt es keine Ines. [shouting] Machen Sie die Tür auf! Sie wissen nicht, wen Sie da
+> TOBIAS: Ines? Hier gibt es keine Ines. [shouting] Machen Sie die Tür auf! Sie wissen nicht, wen Sie da —
 
 Etwas kracht von innen gegen die Tür. Lena reißt die Hand weg. Man hört nur noch dumpfes Schlagen.
 
@@ -125,7 +125,7 @@ Zwei leise Stimmen, unverständlich, eine tiefe und eine helle. Lena hebt langsa
 
 Nur ein Satz ist zu verstehen:
 
-> TOBIAS: [pleading, far away] Bitte. Nicht sie auch noch.
+> TOBIAS: [pleading] Bitte. Nicht auch noch sie.
 
 Klappe zu. Das Schlurfen kommt zurück und hält vor Lenas Tür. Zwei Schatten im Spalt, die Spitzen von Hausschuhen. Die Klinke senkt sich, bleibt unten, hebt sich wieder. Das Schlurfen entfernt sich. Lena hält sich mit beiden Händen den Mund zu.
 
@@ -138,14 +138,14 @@ Klappe zu. Das Schlurfen kommt zurück und hält vor Lenas Tür. Zwei Schatten i
 > LENA: Schicken Sie mir bitte Schwester Ines hoch.
 > WOLFF: Ines? Habe ich nicht.
 > LENA: Sie hat mich vorhin eingewiesen. Die muss im Dienstplan stehen.
-> WOLFF: Frau Vogt, ich habe das ganze Haus vor mir. In keinem Plan steht eine Ines. Auf der Vier sind heute zwei eingetragen. Sie und Brandt.
+> WOLFF: Frau Vogt, ich habe den Plan fürs ganze Haus vor mir. In keinem Plan steht eine Ines. Auf der Vier sind heute zwei eingetragen. Sie und Brandt.
 > LENA: Brandt?
 > WOLFF: Tobias Brandt, der Nachtpfleger. Ist der nicht bei Ihnen?
 
 Lena dreht sich zur Tafel: „NACHT: BRANDT“, grün. Sie redet es sich aus:
 
 > LENA: Den Namen kann er hier gelesen haben.
-> WOLFF: Wie bitte? Hören Sie, ich komme hoch. Zehn Minuten. Und lassen Sie bloß die Neun zu, da steht hier dick unterstrichen
+> WOLFF: Wie bitte? Hören Sie, ich komme hoch. Zehn Minuten. Und lassen Sie bloß die Neun zu, da steht hier dick unterstrichen —
 
 Die Leitung ist tot. *Geräusch: Knacken, nichts mehr.* Lena legt auf. Ihr Blick fällt auf das gerahmte Foto mit schwarzem Band: „Schwester Ines Hartwig · 1961–2015 · Wir vergessen dich nicht.“ Musik setzt aus.
 
@@ -161,7 +161,7 @@ Sie weicht zurück und stößt gegen einen schmalen Spind: „BRANDT“. Die Tü
 
 Sie sieht langsam zum Flur, zur 9. Falscher Schluss:
 
-> LENA: [whispering] Er hat seinen Namen. Was hat er mit ihm gemacht?
+> LENA: [whispering] Der Mann in der Neun benutzt seinen Namen. Was hat er mit ihm gemacht?
 
 ## Teil 7 · 6:45–7:20 · Der Aufzug
 **Schwesternzimmer, Flur, Aufzug.** Lena reißt die Schublade auf: Büroklammern, ein Pflaster, keine Karte, kein Handy. Sie rüttelt an der Tür zum Treppenhaus: Kartenleser, rotes Licht. Sie läuft zum Aufzug und drückt. Die Türen öffnen sich sofort, die Kabine steht schon da. Leer. Sie drückt „E“. Ein rotes Licht: „KARTE“. Lena tritt zurück und sieht zur Anzeige hinauf: 4.
@@ -178,8 +178,8 @@ Die zweite Lampe erlischt. Lena läuft in die einzige Richtung, die bleibt: zur 
 **Zimmertür.** Lena öffnet die Klappe. Dahinter Tobias’ müde Augen, zum ersten Mal zu sehen.
 
 > LENA: Woher wissen Sie das mit meinem Großvater?
-> TOBIAS: Aus Ihrer Bewerbung. Ich sollte Sie heute einarbeiten.
-> LENA: Und wo ist dann der echte Tobias Brandt?
+> TOBIAS: [urgent] Aus Ihrer Bewerbung. Ich sollte Sie heute einarbeiten.
+> LENA: [breathless] Und wo ist dann der echte Tobias Brandt?
 > TOBIAS: Der steht vor Ihnen! In einem Hemd, das ihm nicht gehört.
 > LENA: Beweisen Sie es!
 > TOBIAS: Der Zettel. Grüne Tinte, oder?
@@ -187,13 +187,13 @@ Die zweite Lampe erlischt. Lena läuft in die einzige Richtung, die bleibt: zur 
 Er schiebt ein Stück Papier durch die Klappe. Grün: „ZIMMER 9“, die Neun mit dem Haken. Kurzer Rückblick auf Veras Zettel: dieselbe Neun.
 
 > LENA: Sie haben die Regeln geschrieben?
-> TOBIAS: Geschrieben, ja. Diktiert hat sie sie. Was man selbst schreibt
+> TOBIAS: Geschrieben, ja. Aber diktiert hat sie. Was man selbst schreibt —
 
-> LENA: vergisst man nicht.
+> LENA: [stunned] … vergisst man nicht.
 
 Dritte Lampe aus. Tobias sieht an ihr vorbei.
 
-> TOBIAS: Lena. Hinter Ihnen.
+> TOBIAS: [whispering] Lena. Hinter Ihnen.
 
 Am Ende des Flurs steht im Dunkeln eine Gestalt, ganz ruhig, die Hände gefaltet. Lena greift den Knauf, dreht, drückt sich hinein und zieht die Tür hinter sich zu.
 
@@ -204,7 +204,7 @@ Am Ende des Flurs steht im Dunkeln eine Gestalt, ganz ruhig, die Hände gefaltet
 ## Teil 9 · 8:05–9:05 · Zimmer neun
 **Zimmer 9.** Kleines Nachtlicht, Bett, Tisch, Tabletts. Tobias barfuß im Patientenhemd und in Schlafanzughose. Lena tastet die Tür ab: glatt.
 
-> TOBIAS: Innen ist keine Klinke.
+> TOBIAS: [exhausted] Innen ist keine Klinke.
 
 Er setzt sich aufs Bett. Lena fährt noch einmal mit beiden Händen über die Tür, als müsste dort etwas sein. Dann sieht sie auf dem Tisch ein durchgeschnittenes Patientenarmband, nimmt es auf, liest.
 
@@ -215,13 +215,13 @@ Lena versteht. Kurze Rückblicke ohne Worte: umgeschlagene Hose, verdrehtes Name
 
 > LENA: Gibt sich als Pflegekraft aus.
 > TOBIAS: Seit drei Nächten. Sie hat um Hilfe gerufen, und ich bin rein, ohne die Tür festzuhalten. Fünf Sekunden. Mehr hat sie nicht gebraucht.
-> LENA: Und die Regeln?
+> LENA: [softly] Und die Regeln?
 > TOBIAS: Durch die Klappe diktiert. Für jede Regel gab es ein Glas Wasser. Ich dachte, sie spielt nur Krankenhaus. [bitter] Kein Telefon, damit dich keiner warnt. Keine Karte, damit du nicht gehst. Kein Licht, damit du nicht siehst, wer mir das Essen bringt.
 > LENA: Und die zwei Stimmen?
 
 Tobias sieht sie an, dann die Tür.
 
-> TOBIAS: Die habe ich auch nie verstanden. Bis eben.
+> TOBIAS: [quietly] Die habe ich auch nie verstanden. Bis eben.
 
 ## Teil 10 · 9:05–10:15 · Zwei Stimmen
 *Geräusch: Aufzug, „Pling“. Feste Schritte.* Lena springt auf und hämmert an die Tür.
@@ -231,7 +231,7 @@ Tobias sieht sie an, dann die Tür.
 **Flur.** Licht ist wieder an. Wolff mit Mütze und Schlüsselbund. Vor der 9 steht Vera, gerade, freundlich, Lenas Karte an der Brust, das Namensschild ist weg. Aus der Tür nur dumpfes Klopfen.
 
 > WOLFF: Frau Vogt?
-> VERA: Ja. Lena Vogt. Entschuldigen Sie, es ist meine erste Nacht.
+> VERA: [friendly] Ja. Lena Vogt. Entschuldigen Sie, es ist meine erste Nacht.
 > WOLFF: Am Telefon klangen Sie anders.
 > VERA: Die Leitung ist alt.
 
@@ -243,7 +243,7 @@ Wolff sieht auf die Karte: Name, kein Foto. Er nickt.
 Sein Finger drückt die Sprechanlage.
 
 > LENA: [desperate] Ich bin Lena Vogt! Das ist die Patientin!
-> TOBIAS: Ich bin der Nachtpfleger! Machen Sie auf!
+> TOBIAS: [shouting] Ich bin der Nachtpfleger! Machen Sie auf!
 
 Wolff lässt erschrocken los.
 
@@ -257,7 +257,7 @@ Wolff beugt sich zum Schild.
 Er geht. Der Aufzug schließt sich. Zum ersten Mal wechselt die Anzeige: 4, 3, 2.
 **Zimmer 9.** Stille. Die Klappe geht auf, ein Streifen Licht fällt auf Lena.
 
-> VERA: [warmly, close] Lena? Morgen kommt wieder eine Neue. Ich brauche deinen Zettel.
+> VERA: [warmly] Lena? Morgen kommt wieder eine Neue. Ich brauche deinen Zettel.
 
 Eine offene Hand schiebt sich durch die Klappe und wartet. Lena zieht das gefaltete Blatt aus der Brusttasche und faltet es auf.
 **Letztes Bild:** Lenas Augen über dem Blatt, dann das Blatt groß: fünf Regeln, blau, rund, in ihrer eigenen Schrift. Die Kamera bleibt auf Regel 5: „Auch nicht bei zwei Stimmen.“ Licht aus.
@@ -325,7 +325,7 @@ Vier Aufnahmen, eine je Figur. Haut, Kleidung und Hintergrund klar voneinander a
 Musik und Geräusche selbst erzeugen. Leitklang: der Rufsummer; tiefer Ton unter Veras Sätzen. Stille ist gewollt in Teil 5, vor dem Foto in Teil 6 und nach dem Klacken in Teil 8.
 
 ## Umfang
-Gesprochener Text mit Angaben für die Stimme: **4.682 Zeichen** (Tobias 1.586, Lena 1.551, Vera 926, Wolff 619), Grenze 7.000. Dazu kommen die Pausen zwischen den Zeilen in den Aufnahmen. Geschätzt rund 6 Minuten Sprache und 4 Minuten Bild, Stille und Geräusch, zusammen etwa 10:15. Die genaue Länge steht erst mit den Stimmen fest.
+Gesprochener Text mit Angaben für die Stimme: **4.819 Zeichen** (Vera 930, Lena 1.617, Tobias 1.641, Wolff 631), Grenze 7.000. Dazu kommen die Pausen zwischen den Zeilen in den Aufnahmen. Geschätzt rund 6 Minuten Sprache und 4 Minuten Bild, Stille und Geräusch, zusammen etwa 10:15. Die genaue Länge steht erst mit den Stimmen fest.
 
 ## Stand
-Abschnitt 1 fertig. Abschnitt 2 (Stimmen, Figuren, Orte, Rendern) beginnt erst auf „weiter“.
+Abschnitt 1 fertig, Stimmen aufgenommen (`film/stimme/station4-*`): Lena = Emily, Vera = Alina, Tobias = Ben Zimmer, Wolff = Volker. Die Zeilen sind in den Zeitdateien durch `[long pause]` getrennt, in der Reihenfolge des Drehbuchs. Figuren, Orte und Rendern erst auf „weiter“.
