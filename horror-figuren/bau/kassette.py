@@ -9,7 +9,7 @@ def jule():        # die Schwester, 29: Brille, blonder Dutt, Sommersprossen, zi
     f = Figur(dict(name='Jule', makro=dict(gender=0, age=.43, muscle=.4, weight=.42, height=.48), form={**GROSS, 'lr:eyes/eye-scale-incr': 1.45, 'head/head-oval': .5, 'nose/nose-point-up': .7, 'nose/nose-scale-vert-decr': .3, 'chin/chin-width-decr': .3, 'mouth/mouth-scale-horiz-incr': .5, 'lr:cheek/cheek-bones-incr': .5}, strecken=dict(Neck=1.15), farben=dict(haut='#ecd0ba', lippe='#b5605c', wange='#dc9484', ringstark=.3, ring='#a8747a')))
     sommersprossen(f); f.striche_gesicht(ringe=1, wimpern=3, form='angst', brauen=.055, braue='#7d5a30').augen(rp=.12, ri=.40, iris='#4b7391').mund(zahn='#f6f1e6')
     f.haar(dict(pony=30, seite=-14, hinten=-40, langvorn=.5, lang=.3, farbe='#c49a55', breite=16, wild=.7, dicke=.11, scheitel=16)); dutt(f, '#c49a55', .50); brille(f, '#5a2030')
-    f.kleid('toigo_wool_pants', ['#2f3f5e']).kleid('shoes05', ['#e0d9cc', '#4a6a8a']).kleid('toigo_fisherman_sweater', ['#b5472f'], lift=.12, falten=.05); return kragenring(f, '#8f3524', .26, 0, .52, .70)
+    f.kleid('toigo_wool_pants', ['#2f3f5e'], lift=.07).kleid('shoes05', ['#e0d9cc', '#4a6a8a']).kleid('toigo_fisherman_sweater', ['#b5472f'], lift=.12, falten=.05); return kragenring(f, '#8f3524', .26, 0, .52, .70)
 
 @neu
 def tom():         # der Bruder, 33: kraeftig, dunkle Locken, kurzer Bart, Jeansjacke
@@ -31,7 +31,7 @@ def bart2(f, farbe):   # dichter kurzer Vollbart, Mund bleibt frei
 def dritter():     # der Dritte: lang, duerr, schwarzer Mantel, breiter Hut, milchige Augen
     f = Figur(dict(name='Der Dritte', makro=dict(gender=1, age=.80, muscle=.25, weight=.10, height=.98), form={**GROSS, 'head/head-fat-decr': 1., 'head/head-scale-vert-incr': .5, 'lr:cheek/cheek-volume-decr': 1.3, 'lr:cheek/cheek-bones-incr': 1.1, 'nose/nose-scale-vert-incr': .5, 'chin/chin-height-incr': .7, 'mouth/mouth-scale-horiz-incr': 1.2}, strecken=dict(Neck=1.5, Arm=1.12, ForeArm=1.25, Hand=1.15), farben=dict(haut='#a9aca4', lippe='#5b5558', ringstark=1.2, ring='#26222c'), mimikstaerke=dict(grinsen=1.3)))
     f.striche_gesicht(falten=3, ringe=3, stirn=3, brauen=.03, braue='#4a4a4a').augen(weiss='#eef2ea', iris='#dfe6dc', pupille='#8f9a92', rand='#a9b3aa', ri=.30, rp=.07, adern=False).mund(zahn='#b9b08c', gross=1.3)
-    f.haar(dict(pony=16, seite=-20, hinten=-44, langvorn=.5, lang=.8, farbe='#8d8f8c', wild=1.1, dicke=.05, breite=11)); f.kleid('toigo_wool_pants', ['#17161b']).kleid('shoes03', ['#0f0d10']); mantel(f, '#25232c', .17, 4.0, .18)
+    f.haar(dict(pony=16, seite=-20, hinten=-44, langvorn=.5, lang=.8, farbe='#8d8f8c', wild=1.1, dicke=.05, breite=11)); f.kleid('toigo_wool_pants', ['#17161b'], lift=.07).kleid('shoes03', ['#0f0d10']); mantel(f, '#25232c', .17, 4.0, .18)
     return hut(f, [(1.62, -.02), (1.66, .06), (1.06, .10), (1.06, .16), (1.04, .30), (.98, .74), (.70, .88), (0, .82)], ['#1b1a21', '#1b1a21', '#1b1a21', '#141318', '#1f1e26', '#1f1e26', '#1f1e26'], e=30, neig=-4)
 
 if __name__ == '__main__':
