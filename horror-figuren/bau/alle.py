@@ -222,7 +222,7 @@ def nele():        # Film "Der letzte Schaffner": Studentin, hellbraune Haut, sc
     f = Figur(dict(name='Nele', makro=dict(gender=0, age=.41, muscle=.4, weight=.46, height=.5), form={**GROSS, 'head/head-round': .8, 'nose/nose-scale-vert-decr': .6, 'nose/nose-width2-incr': .5, 'chin/chin-height-decr': .5, 'mouth/mouth-lowerlip-volume-incr': .8, 'mouth/mouth-upperlip-volume-incr': .6, 'lr:cheek/cheek-volume-incr': .4}, strecken=dict(Neck=1.12), farben=dict(haut='#c99a78', lippe='#a04a4a', wange='#bf7a62', ringstark=.3, ring='#8a5a54')))
     f.striche_gesicht(ringe=1, wimpern=4, form='angst', brauen=.062, braue='#17110f').augen(rp=.13, ri=.41, iris='#6b3f1e').mund(zahn='#f6f1e6')
     f.haar(dict(pony=9, seite=-34, hinten=-42, langvorn=.75, lang=.55, farbe='#1b1620', breite=20, wild=.35, dicke=.15, bausch=.7, scheitel=0))
-    f.kleid('toigo_wool_pants', ['#3a3440']).kleid('shoes05', ['#e0d9cc', '#a83a3a']).kleid('toigo_fisherman_sweater', ['#1f7a63'], lift=.12, falten=.05); return kragenring(f, '#8e2438', .40, 0, .40, .60)
+    f.kleid('toigo_wool_pants', ['#3a3440']).kleid('shoes05', ['#e0d9cc', '#a83a3a']).kleid('toigo_fisherman_sweater', ['#1f7a63'], lift=.12, falten=.05); return kragenring(f, '#8e2438', .44, 0, .50, .68)
 
 @figur
 def fremder():     # Film "Der letzte Schaffner": breit, muede, dunkle Augenringe, grauer Stoppelbart, Wollmuetze, alter Parka
@@ -230,7 +230,7 @@ def fremder():     # Film "Der letzte Schaffner": breit, muede, dunkle Augenring
     f.striche_gesicht(falten=3, ringe=3, stirn=3, brauen=.095, braue='#4a443f').augen(rp=.11, ri=.31, iris='#4a5a4a', adern=True).mund(zahn='#cfc29a')
     f.haar(dict(stirn=52, pony=46, seite=-16, hinten=-38, dicke=.07, farbe='#6e6962', reihen=2, breite=12, wild=1.4)); vollbart(f)
     f.kleid('toigo_wool_pants', ['#2b2a2c']).kleid('shoes03', ['#1b1714']); kragenring(f, '#5a3530', .40, 0, .40, .60); mantel(f, '#565a38', .17, 4.6, .16); kapuze(f, '#565a38', '#3c3f28', unten=True)
-    return hut(f, [(1.06, -.20), (1.10, -.04), (1.09, .14), (1.02, .28), (.84, .44), (.48, .54), (0, .57)], ['#33363f', '#33363f', '#3f434e', '#3f434e', '#3f434e', '#3f434e'], e=30, neig=-8)
+    return hut(f, [(1.10, -.20), (1.14, -.02), (1.13, .18), (1.06, .36), (.88, .54), (.50, .66), (0, .70)], ['#33363f', '#33363f', '#3f434e', '#3f434e', '#3f434e', '#3f434e'], e=22, neig=-10)
 
 @figur
 def kontrolleur(): # Film "Der letzte Schaffner": freundlicher Alter, rosige Wangen, weisse Haare und Koteletten, rote Muetze, alte blaue Uniform mit Goldknoepfen
