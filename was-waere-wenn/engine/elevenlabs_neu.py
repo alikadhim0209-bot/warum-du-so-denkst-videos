@@ -30,6 +30,9 @@ if sys.argv[2] == 'hoeren':
         json.dump([[w.word.strip(), w.start, w.end] for s in S for w in s.words], open(o, 'w'), ensure_ascii=False); print(key, flush=True)
     sys.exit()
 
+# Rueckblenden: Kapitel irmi wiederholt zwei Saetze von Tante Irmi; dafuer gibt es keine eigene Aufnahme, sie werden kopiert
+RUECK = [(id, t) for id, t in G.get('IRMI', []) if id.startswith('irmi.') and any(u == t and not i.startswith('irmi.') for i, u in G['IRMI'])]
+if RUECK: G['IRMI'] = [z for z in G['IRMI'] if z not in RUECK]
 for key, L in G.items():
     x = ton(f'{SRC}/{key}.mp3', SR); H = json.load(open(f'{B}/hoeren/{key}.json')); h = 480; e = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); th = max(.003, np.percentile(e, 90) * .035); laut = e > th
     # Zeichen fuer Zeichen ausrichten: Skript <-> Gehoertes; jedes Zeichen bekommt eine Zeit
@@ -80,3 +83,8 @@ for key, L in G.items():
         r = len(t) / (len(y) / SR)
         if r < 8 or r > 24: print('  Tempo auffaellig', id, '%.1f Z/s %.2f s' % (r, len(y) / SR), t[:50])
     print(key, 'gehoert %.0f%%' % (q * 100))
+import shutil
+for id, t in RUECK:
+    von = next(i for i, u in G['IRMI'] if u == t)
+    for e in ('wav', 'json'): shutil.copy(f'{B}/eigene/{von}.{e}', f'{B}/eigene/{id}.{e}')
+    print('Rueckblende', id, '=', von)
