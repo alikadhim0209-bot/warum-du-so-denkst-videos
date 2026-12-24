@@ -1,13 +1,13 @@
 // Akt 2: Dales Fahrdienst: LATE?, Braut, Chirurg, Flieger; Lichthupe; Anschnallen; Einsteigen in den Flieger ueber Ohio
 import * as THREE from 'three';
-import { Kamera, klemm, weich, spur, stoss, zitter } from './folge.js';
+import { Kamera, klemm, weich, spur, zitter } from './folge.js';
 import { autobahn, vorstadt, tafel } from './orte_aussen.js';
 import { cockpit } from './orte_innen.js';
 import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, Ding, IchHaende, LOOKS, posenspur, redet, variante } from './figur.js';
 import { imWagen, bewegung } from './helfer.js';
 import { effekt, requisite } from './effekte.js';
-import { V, welt, buehne, imCockpit, Huete, bogen, u01, puls, feder, COP, DALE, DALEB, flugzeug, bahn3d, dachschild, BRAUT, CHIRURG, STEWARDESS, schleier, mundschutz, amKopf } from './blitzer_hilfe.js';
+import { stoss, V, welt, buehne, imCockpit, Huete, bogen, u01, puls, feder, COP, DALE, DALEB, flugzeug, bahn3d, dachschild, BRAUT, CHIRURG, STEWARDESS, schleier, mundschutz, amKopf } from './blitzer_hilfe.js';
 
 const MED = { text: 'SAFEST DRIVER', r: 0.42 };
 export const szenen = (plan) => {

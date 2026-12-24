@@ -81,11 +81,11 @@ const haustuer = (plan) => ({ id: 'haustuer', ab: plan.an('An') - 0.05, bau(R, p
   const L = limo(o, null, li, { kasten: true }); L.g.position.set(4.35, 0.05, 8.6); L.g.rotation.y = -Math.PI / 2 - 0.35; L.a.zeige({ lenk: -0.35 });
   const blatt = H.malflaeche(0.62, 0.78, (c, w, h) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, h); H.schreibe(c, 'WANTED', w / 2, h * 0.12, h * 0.15, { max: w * 0.86 }); c.strokeStyle = '#181420'; c.lineWidth = 5; c.strokeRect(w * 0.07, h * 0.22, w * 0.86, h * 0.6); H.schreibe(c, 'HAVE YOU SEEN THIS CAR?', w / 2, h * 0.9, h * 0.058, { max: w * 0.86 });
     c.strokeStyle = '#e0202c'; c.lineCap = 'round'; for (let i = 0; i < 9; i++) { c.lineWidth = 9 - (i % 4); c.globalAlpha = 0.85; c.beginPath(); c.moveTo(w * (0.1 + 0.02 * (i % 3)), h * (0.5 + i * 0.011)); c.bezierCurveTo(w * 0.35, h * (0.46 + i * 0.012), w * 0.6, h * (0.53 + i * 0.01), w * (0.9 - 0.03 * (i % 4)), h * (0.47 + i * 0.012)); c.stroke(); } c.globalAlpha = 1; }, { doppel: true, leucht: 0.5 }); blatt.userData.male(1); o.scene.add(blatt);
-  for (const l of [o.licht([1.7, 1.9, 15.4], { k: 16, weite: 9, farbe: 0xfff0d8 }), o.licht([1.4, 2.4, 19.6], { k: 6, weite: 6, farbe: 0xffe2b8 })]) if (l) l.userData.meins = true;
+  const LP = o.licht([1.7, 3.1, 14.2], { k: 26, weite: 11, farbe: 0xfff0d8 }), LP0 = LP.intensity; o.licht([2.3, 2.2, 21.4], { k: 3, weite: 6, farbe: 0xffe2b8 });
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const a = t < t2, u0 = weich(S.ab, S.ab + 0.62, t);
     if (a) cam.stelle([[S.ab, [1.75, 1.75, 13.6], [1.75, 1.62, 18], 44], [S.ab + 0.9, [1.8, 1.7, 13.9], [1.78, 1.55, 18], 44], [t2, [1.3, 1.65, 14.5], [1.72, 1.55, 18], 42]], t, { schlag: 0.4 * H.stoss(t, S.ab + 0.62, 0.3) });
-    else cam.stelle([[t2, [1.95, 1.72, 21.7], [1.5, 1.52, 15], 47], [tZ, [1.85, 1.7, 21.5], [1.5, 1.5, 15], 46], [tZ + 0.35, [1.62, 1.68, 21.05], [1.5, 1.55, 15], 46], [tW, [1.6, 1.68, 20.95], [1.5, 1.55, 15], 46], [tW + 0.12, [1.6, 1.68, 20.9], [1.5, 1.55, 15], 46], [S.bis - 0.12, [1.72, 1.6, 20.2], [2.25, 1.42, 15], 41]], t);
+    else cam.stelle([[t2, [1.95, 1.72, 21.7], [1.5, 1.52, 15], 47], [tZ, [1.85, 1.7, 21.5], [1.5, 1.5, 15], 46], [tZ + 0.35, [1.62, 1.68, 21.05], [1.5, 1.55, 15], 46], [tW, [1.6, 1.68, 20.95], [1.5, 1.55, 15], 46], [tW + 0.12, [1.6, 1.68, 20.9], [1.5, 1.55, 15], 46], [S.bis - 0.1, [1.5, 1.55, 20.0], [2.62, 1.3, 15], 43]], t);
     const tuer = weich(S.ab + 0.75, S.ab + 1.15, t); H1.tuer(tuer);
     dale.g.position.set(a ? 2.18 : 1.88, 0.34, a ? 17.55 : 17.0); const raus = weich(S.ab + 1.0, S.ab + 1.5, t); frau.g.position.set(a ? 1.5 - 0.42 * raus : 0.92, 0.34, a ? 19.5 - 0.75 * raus : 19.1);
     const wort = (w, n) => plan.an(w, n), kling = t < S.ab + 0.95 ? weich(S.ab + 0.55, S.ab + 0.68, t) * (1 - weich(S.ab + 0.85, S.ab + 0.95, t)) : 0;
@@ -103,9 +103,19 @@ const haustuer = (plan) => ({ id: 'haustuer', ab: plan.an('An') - 0.05, bau(R, p
       const zeigt = weich(tZ, tZ + 0.22, t), ab = weich(tW - 0.02, tW + 0.22, t); frau.zeige({ haltung: 'steht', nach: [2.1, 0, 17], hand: { r: H.misch2(H.misch2([0.2, 0.9], [0.5, 1.32], zeigt), [0.3, 0.7], ab) }, gesicht: 'streng' }, cam, t);
       const p = H.misch3([1.45, 0.9, 19.0], [1.405, 1.4, 19.2], zeigt); blatt.visible = zeigt > 0.02; blatt.position.set(...p); blatt.position.y -= 0.75 * ab; blatt.position.x += -0.2 * ab; blatt.lookAt(cam.position); blatt.rotateZ(0.05 * Math.sin(t * 7) + 0.1 - 0.05 * zeigt); blatt.scale.setScalar(0.5 + 0.24 * zeigt - 0.2 * ab);
     }
-    o.fokus = new V(1, 0, 14); o.zeige(t, cam);
+    o.fokus = new V(1, 0, 14); o.zeige(t, cam); LP.intensity = LP0 * (0.08 + 0.92 * weich(S.ab + 0.1, S.ab + 0.55, t));
   } };
 } });
+
+// Riesenkuchen mit lesbarer Schrift; biss(1) laesst ein angebissenes Stueck fehlen
+const heldenkuchen = (r) => { const g = new H.THREE.Group(), T3 = H.THREE, kr = H.mat(0xe0953a, { roughness: 0.7 }), hell = H.mat(0xf6bd62, { roughness: 0.7 }), B = [0.56, -0.86, 0.5];
+  g.add(H.mesh(new T3.LatheGeometry([[0, 0], [0.8, 0], [1.02, 0.24], [1.12, 0.25], [1.12, 0.28], [0.98, 0.28], [0.78, 0.02], [0, 0.02]].map(([x, y]) => new T3.Vector2(x * r, y * r)), 48), H.mat(0xc3cbdb, { roughness: 0.35, metalness: 0.5, envMapIntensity: 1.4, side: T3.DoubleSide })));
+  const kugeln = Array.from({ length: 26 }, (_, i) => { const w = (i / 26) * 6.2832, k = H.mesh(new T3.SphereGeometry(r * 0.135, 14, 10), i % 2 ? kr : hell, { p: [Math.cos(w) * r * 1.0, r * 0.3, Math.sin(w) * r * 1.0], r: [0, -w, 0] }); k.scale.set(1, 0.8, 1.1); k.userData.weg = Math.hypot(Math.cos(w) - B[0], Math.sin(w) - B[1]) < B[2]; g.add(k); return k; });
+  const deckel = H.malflaeche(2 * r, 2 * r, (c, w, h, k) => { const R = w / 2, tinte = '#2a120c'; c.save(); c.beginPath(); c.arc(R, R, R * 0.98, 0, 7); c.clip(); c.fillStyle = '#c01f30'; c.fillRect(0, 0, w, h); c.fillStyle = '#e0465a'; const z = H.rng(8); for (let i = 0; i < 60; i++) { c.beginPath(); c.arc(z() * w, z() * h, w * 0.022, 0, 7); c.fill(); }
+    for (const q of [0, 1]) for (let i = -3; i <= 3; i++) { const m = R + i * R * 0.29, b = R * 0.15; c.fillStyle = q ? '#f6bd62' : '#e8a044'; c.strokeStyle = tinte; c.lineWidth = w * 0.008; c.beginPath(); q ? c.rect(0, m - b / 2, w, b) : c.rect(m - b / 2, 0, b, h); c.fill(); c.stroke(); }
+    c.lineJoin = 'round'; [['MY', 0.32, 0.27], ['HERO', 0.62, 0.27]].forEach(([s, y, g0]) => { c.font = `900 ${h * g0}px ${H.SCHRIFT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.letterSpacing = `${w * 0.012}px`; c.lineWidth = h * 0.105; c.strokeStyle = tinte; c.strokeText(s, R, h * y); c.lineWidth = h * 0.07; c.strokeStyle = '#ffd487'; c.strokeText(s, R, h * y); c.fillStyle = '#5a1c0c'; c.fillText(s, R, h * y); }); c.restore();
+    if (k) { const bx = R + B[0] * R, by = R + B[1] * R, zahn = (f) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = 1.0 + i * 0.52; c.moveTo(bx + Math.cos(a) * B[2] * R * 0.82, by + Math.sin(a) * B[2] * R * 0.82); c.arc(bx + Math.cos(a) * B[2] * R * 0.82, by + Math.sin(a) * B[2] * R * 0.82, R * 0.17 * f, 0, 7); } c.moveTo(bx, by); c.arc(bx, by, B[2] * R * 0.86 * f, 0, 7); }; c.fillStyle = tinte; zahn(1.16); c.fill(); c.fillStyle = '#f7d08a'; zahn(1.1); c.fill(); c.globalCompositeOperation = 'destination-out'; zahn(0.95); c.fill(); } }, { px: 640, durch: true, leucht: 0.22 }); deckel.rotation.x = -Math.PI / 2; deckel.position.y = 0.3 * r; deckel.material.alphaTest = 0.4; g.add(deckel);
+  return { g, biss(k) { deckel.userData.male(k ? 1 : 0); kugeln.forEach((q) => (q.visible = !(k && q.userData.weg))); } }; };
 
 // ---------- 3: acht neue Briefkaesten, dann der Kuchen ----------
 const verkauft = (plan) => ({ id: 'verkauft', ab: plan.an('They') - 0.05, rein: { art: 'reiss', dauer: 0.26 }, bau(R, plan, S) {
@@ -115,24 +125,25 @@ const verkauft = (plan) => ({ id: 'verkauft', ab: plan.an('They') - 0.05, rein: 
     const s = H.malflaeche(0.42, 0.22, (x, w, h) => { x.strokeStyle = '#d3141f'; x.lineWidth = h * 0.09; x.strokeRect(h * 0.08, h * 0.08, w - h * 0.16, h * 0.84); H.schreibe(x, 'SOLD', w / 2, h * 0.54, h * 0.74, { f: '#d3141f', max: w * 0.8 }); }, { durch: true, leucht: 0.6 }); s.userData.male(1); s.rotation.set(0, 0, 0.18 - 0.09 * (i % 4)); s.scale.setScalar(1.5); k.gruppe.add(s); s.position.set(0, 1.62, 0.2); return { k, s }; });
   const dale = new Figur(VERKAEUFER, { licht: li }), oma = new Figur(LOOKS.kuchendame, { licht: li }), volk = [1, 3, 5, 7].map((i, j) => { const f = new Figur(LOOKS['nachbar' + (j * 2 + 1)], { licht: li }); f.g.position.set(X0 + i * D + 0.55, 0.05, -5.35); o.scene.add(f.g); return f; }); o.scene.add(dale.g, oma.g);
   const geld = effekt.scheine({ ort: [0, 2.0, -7], breite: 14, hoehe: 3.4, tiefe: 3, n: 90, fall: 1.1, groesse: 0.17 }); o.scene.add(geld.g);
-  const XK = 12.4, pie = requisite('kuchen', { art: 'pie', r: 0.52 }), wort = H.malflaeche(0.86, 0.6, (c, w, h) => { c.lineJoin = 'round'; ['MY', 'HERO'].forEach((z, i) => { const y = h * (0.25 + i * 0.47), g = h * 0.5; c.font = `900 ${g}px ${H.SCHRIFT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.strokeStyle = '#5a2a10'; c.lineWidth = g * 0.3; c.strokeText(z, w / 2, y); c.strokeStyle = '#ffd98c'; c.lineWidth = g * 0.13; c.strokeText(z, w / 2, y); c.fillStyle = '#ffe9b8'; c.fillText(z, w / 2, y); }); }, { durch: true, leucht: 0.2 }); wort.userData.male(1); wort.rotation.x = -Math.PI / 2; wort.position.y = 0.27; pie.add(wort); o.scene.add(pie); const dampf = effekt.dampf({ ort: () => [pie.position.x, pie.position.y + 0.3, pie.position.z], groesse: 0.75, dichte: 0.5 }); o.scene.add(dampf.g);
-  const krumen = effekt.scheine({ art: 'x', ort: [XK - 0.4, 1.0, -8.8], breite: 0.9, hoehe: 1.1, tiefe: 0.4, n: 60, fall: 1.6, groesse: 0.15, t0: plan.an('fast') - 0.1 }); o.scene.add(krumen.g); const vio = H.vorhang(0x9a5fd0);
+  const XK = 12.4, pie = heldenkuchen(0.56); o.scene.add(pie.g); const dampf = effekt.dampf({ ort: () => [pie.g.position.x + 0.1, pie.g.position.y + 0.45, pie.g.position.z + 0.15], groesse: 0.75, dichte: 0.4 }); o.scene.add(dampf.g);
+  const krumen = effekt.scheine({ art: 'x', ort: [XK - 0.1, 1.9, -9.2], breite: 1.7, hoehe: 2.2, tiefe: 0.6, n: 90, fall: 1.3, groesse: 0.17, t0: plan.an('fast') - 0.1 }); o.scene.add(krumen.g); const vio = H.vorhang(0x9a5fd0);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const a = t < tK, xD = X0 + (t - S.ab - 0.14) / 0.115 * D * 0.99;
     KA.forEach(({ k, s }, i) => { const u = an(takt(i) - 0.02, takt(i) + 0.3, t), f = feder(u); k.gruppe.visible = u > 0; k.gruppe.position.y = 0.05 - 1.3 * (1 - f); k.gruppe.scale.set(1 + 0.25 * (1 - f), 1, 1 + 0.25 * (1 - f)); const v = an(takt(i) + 0.05, takt(i) + 0.12, t); s.visible = v > 0; s.scale.setScalar(1.5 + 1.6 * (1 - v)); });
-    dale.g.visible = true; oma.g.visible = pie.visible = !a; dampf.g.visible = krumen.g.visible = !a; volk.forEach((f) => (f.g.visible = a)); geld.g.visible = a;
+    dale.g.visible = true; oma.g.visible = pie.g.visible = !a; dampf.g.visible = krumen.g.visible = !a; if (a) volk.forEach((f, i) => f.g.position.set(X0 + (1 + i * 2) * D + 0.55, 0.05, -5.35)); geld.g.visible = a;
     if (a) {
       const x = X0 - 1 + (n * D + 0.5) * an(S.ab, tK, t); cam.stelle([[0, [x + 1.7, 1.55, -10.2], [x - 0.95, 1.12, -4.8], 48]], 0, { rollen: 0.02 }); cam.position.y += 0.03 * Math.sin(t * 13);
       dale.g.position.set(x + 0.0, 0.05, -6.5); const nr = ((t - S.ab - 0.14) / 0.115) % 1; dale.zeige({ haltung: 'rennt', richtung: -1, gesicht: 'gierig', haelt: { l: { was: 'grossstempel', text: 'SOLD', gross: 0.8 } }, arme: { l: 'haelthoch', r: 'haelthoch' }, laufphase: x / 1.9, wind: 0.8 }, cam, t);
       volk.forEach((f, j) => f.zeige({ haltung: 'reicht', nach: [f.g.position.x, 0, -20], haelt: { r: 'geldschein' }, gesicht: 'freude', versatz: [0, 0.05 * Math.abs(Math.sin(t * 9 + j))] }, cam, t)); geld.zeige(t, cam);
     } else {
-      const tB = plan.an('for') - 0.02, biss = weich(tB, tB + 0.16, t) * (1 - weich(tB + 0.22, tB + 0.4, t)), her = weich(tK + 0.1, tK + 0.55, t);
-      cam.stelle([[tK, [XK + 0.3, 1.5, -13.6], [XK, 1.2, -8.5], 42], [S.bis, [XK - 0.05, 1.42, -12.9], [XK - 0.0, 1.18, -8.5], 41]], t);
-      dale.g.position.set(XK - 0.74, 0.05, -9.2); oma.g.position.set(XK + 0.9, 0.05, -8.5);
-      pie.position.set(XK + 0.55 - 0.45 * her, 0.86 + 0.06 * her - 0.02 * Math.sin(t * 5), -8.95); pie.rotation.set(0.85, Math.PI, 0); pie.rotation.order = 'YXZ';
-      const kaut = t > tB + 0.35;
-      dale.zeige({ haltung: 'haelt', richtung: -0.5, neigung: -0.05 - 0.5 * biss, hand: { l: [-0.5, 0.78], r: [-0.22, 0.7] }, gesicht: biss > 0.4 ? { augen: 'zu', brauen: 'hoch', mund: 'offen' } : kaut ? { augen: 'strahlend', brauen: 'hoch', mund: 'grinsen' } : { augen: 'gross', brauen: 'hoch', mund: 'o' }, sprechen: kaut ? 0.3 + 0.3 * Math.sin(t * 24) : 0, versatz: [0, -0.02 * her] }, cam, t);
-      oma.zeige({ haltung: 'reicht', richtung: 0.5, hand: { r: H.misch2([0.1, 0.85], [0.45, 0.8], her), l: H.misch2([-0.1, 0.78], [0.2, 0.72], her) }, gesicht: 'freude', kopfneig: -0.08 }, cam, t);
+      const tB = plan.an('for') - 0.06, biss = weich(tB, tB + 0.13, t) * (1 - weich(tB + 0.2, tB + 0.4, t)), her = weich(tK + 0.05, tK + 0.5, t), tF = plan.an('fast') - 0.08, ab = t > tB + 0.14, freude = weich(tF, tF + 0.14, t);
+      cam.stelle([[tK, [XK + 0.42, 0.95, -14.9], [XK + 0.12, 1.5, -8.8], 43], [tB, [XK + 0.1, 0.98, -14.2], [XK, 1.42, -8.8], 42], [S.bis, [XK - 0.2, 0.96, -13.7], [XK - 0.2, 1.3, -8.8], 41]], t, { schlag: 0.35 * H.stoss(t, tB + 0.13, 0.25) });
+      dale.g.position.set(XK - 0.86 + 0.16 * biss, 0.05, -9.15); oma.g.position.set(XK + 1.75 - 0.8 * her, 0.05, -8.75);
+      pie.g.position.set(XK + 0.95 - 0.88 * her, 0.86 + 0.04 * Math.sin(t * 5) - 0.05 * biss, -9.3); pie.g.rotation.set(1.02, Math.PI, 0, 'YXZ'); pie.biss(ab ? 1 : 0);
+      const kaut = t > tB + 0.36;
+      dale.zeige({ haltung: 'haelt', richtung: -0.45, neigung: -0.04 - 0.42 * biss, hand: freude > 0.1 ? { l: H.misch2([-0.42, 0.74], [-0.62, 1.72], freude), r: H.misch2([0.3, 0.8], [0.52, 1.75], freude) } : { l: [-0.42, 0.74], r: [-0.05, 0.62] }, gesicht: biss > 0.4 ? { augen: 'zu', brauen: 'hoch', mund: 'schrei' } : freude > 0.5 ? { augen: 'dollar', brauen: 'hoch', mund: 'grinsen' } : kaut ? { augen: 'strahlend', brauen: 'hoch', mund: 'laecheln' } : { augen: 'gross', brauen: 'hoch', mund: 'staunen' }, sprechen: kaut && freude < 0.4 ? 0.3 + 0.3 * Math.sin(t * 26) : undefined, stoss: 0.35 * H.stoss(t, tK + 0.5, 0.3, 5) }, cam, t);
+      oma.zeige({ haltung: 'reicht', richtung: 0.5, hand: { r: [0.42, 0.62], l: [-0.02, 0.6] }, gesicht: 'freude', kopfneig: -0.08 + 0.05 * Math.sin(t * 6), versatz: [0, 0.03 * Math.abs(Math.sin(t * 7))] }, cam, t);
+      volk.forEach((f, j) => { f.g.position.set(XK + [2.6, -2.5, 0.95, -0.35][j], 0.05, -4.9 - 0.3 * (j % 2)); f.zeige({ haltung: ['jubelt', 'klatscht', 'winkt', 'jubelt'][j], nach: [XK, 0, -12], gesicht: 'freude', versatz: [0, 0.07 * Math.abs(Math.sin(t * 8 + j * 1.3))] }, cam, t); });
       dampf.zeige(t, cam); krumen.zeige(t, cam);
     }
     vio.zeige(0.9 * weich(S.bis - 0.28, S.bis + 0.1, t), cam);

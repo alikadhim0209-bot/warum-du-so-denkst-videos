@@ -1,18 +1,18 @@
 // Akt 4: Regenmorgen, zwei Schlaeuche, der Blitz, das Foto, und wie es funktioniert
 import * as THREE from 'three';
 import { mat, mesh, canvasTex } from './engine.js';
-import { Kamera, klemm, weich, spur, stoss, zitter } from './folge.js';
+import { Kamera, klemm, weich, spur, zitter } from './folge.js';
 import { cockpit } from './orte_innen.js';
 import { Figur, Ding, IchHaende, LOOKS, posenspur, redet } from './figur.js';
 import { effekt, requisite } from './effekte.js';
-import { V, buehne, imCockpit, u01, puls, feder, DALEB, schnappschuss, bildTex, SCHRIFT } from './blitzer_hilfe.js';
+import { stoss, V, buehne, imCockpit, u01, puls, feder, DALEB, schnappschuss, bildTex, SCHRIFT } from './blitzer_hilfe.js';
 import { wald, TEE, MED } from './blitzer_wald.js';
 
 // Dales Beweisstueck: selbstgemaltes Schild
 const dreissig = (k) => (c) => { c.save(); c.translate(0, -21 * k); c.rotate(-0.1); c.scale(k, k); c.beginPath(); c.rect(-20, -17, 40, 34); c.fillStyle = '#fffaf0'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#17121f'; c.stroke(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#c3202c'; c.font = `900 27px ${SCHRIFT}`; c.fillText('30', 0, -3); c.fillStyle = '#17121f'; c.font = `900 7.6px ${SCHRIFT}`; c.fillText('I SWEAR', 0, 12); c.restore(); };
 export const szenen = (plan) => {
   const an = (w, n) => plan.an(w, n), T12 = an('then early') - 0.08, T12b = an('there', 2) - 0.1, T12c = an('just') - 0.04, T13 = an('so he floors') - 0.06, T13b = an('something') - 0.1, T13m = an('floors') + 0.34, tB = an('flashes', 2) + 0.03, T14 = an('he backs') - 0.06, T15 = an('the guy nods') - 0.08, tF = an('photo') - 0.12, T16 = an('the first') - 0.1, T16b = an('starts') - 0.06, T16c = an('the second') - 0.05, T16d = an('stops', 1) - 0.06, T16e = an('and a camera') - 0.08, tK = an('picture') + 0.06;
-  const regenfahrt = (R, blick = 'seite') => { const o = cockpit(R, { typ: 'sport', blick, stimmung: 'rain', anhaenger: null, handy: null }); return o; };
+  const regenfahrt = (R, blick = 'seite') => { const o = cockpit(R, { typ: 'sport', blick, stimmung: 'rain', anhaenger: null, handy: null }); const H = o.punkte.huefte, l1 = new THREE.PointLight(0xa8ccff, 4.2, 3.6, 1.0), l2 = new THREE.PointLight(0x9fb8ff, 1.4, 2.6, 1.0); l1.position.set(H[0] + 0.75, H[1] + 0.42, H[2] + 0.75); l2.position.set(H[0] + 0.35, H[1] - 0.12, H[2] + 0.35); o.gruppe.add(l1, l2); return o; };
   return [
     // 12a: der gruene Wagen im Regen
     { id: 'regen', ab: T12, rein: { art: 'blende', dauer: 0.34 }, bau(R, plan, S) {
@@ -36,11 +36,11 @@ export const szenen = (plan) => {
     } },
     // 13a: der Fuss tritt durch
     { id: 'pedal', ab: T13, rein: { art: 'reiss', dauer: 0.24 }, bau(R, plan, S) {
-      const o = regenfahrt(R), cam = new Kamera(), tG = an('floors') + 0.02, G = o.punkte.gas, fu = new THREE.Group(), sch = mat(0xb8232c, { roughness: 0.4, emissive: 0x4a0a10, emissiveIntensity: 0.5 }), bein = mat(0x1b1520, { roughness: 0.4 }), so = mat(0xf3ead6, { roughness: 0.6 }), li = new THREE.PointLight(0xffe2b8, 3.2, 2.2, 1.2), tl = effekt.tempolinien({ art: 'bild', staerke: 0.9 }), st = effekt.staub({ ort: [G[0] + 0.02, G[1] - 0.04, G[2]], t0: tG, groesse: 0.1, n: 7 });
+      const o = regenfahrt(R), cam = new Kamera(), tG = an('floors') + 0.02, G = o.punkte.gas, fu = new THREE.Group(), sch = mat(0xb8232c, { roughness: 0.4, emissive: 0x4a0a10, emissiveIntensity: 0.5 }), bein = mat(0x1b1520, { roughness: 0.4 }), so = mat(0xf3ead6, { roughness: 0.6 }), li = new THREE.PointLight(0xffe2b8, 1.2, 2.2, 1.2), tl = effekt.tempolinien({ art: 'bild', staerke: 0.9 }), st = effekt.staub({ ort: [G[0] + 0.02, G[1] - 0.04, G[2]], t0: tG, groesse: 0.1, n: 7 });
       const form = new THREE.SphereGeometry(1, 40, 28); { const q = form.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i); q.setXYZ(i, 0.1 + 0.145 * x, y > 0 ? y * (0.066 - 0.018 * x) + 0.012 : y * 0.012 + 0.012, z * (0.049 + 0.01 * x)); } form.computeVertexNormals(); }
       const um = new THREE.Shape(); for (let i = 0; i <= 40; i++) { const w = (i / 40) * 2 * Math.PI, x = Math.cos(w); um[i ? 'lineTo' : 'moveTo'](0.1 + 0.153 * x, Math.sin(w) * (0.053 + 0.011 * x)); } const sohle = new THREE.ExtrudeGeometry(um, { depth: 0.022, bevelEnabled: false, curveSegments: 40 }).rotateX(Math.PI / 2);
       fu.add(mesh(form, sch), mesh(sohle, so, { p: [0, 0.012, 0] }), ...[0, 1, 2].map((i) => mesh(new THREE.CapsuleGeometry(0.0045, 0.045, 6, 10).rotateX(Math.PI / 2), so, { p: [0.095 + i * 0.03, 0.079 - i * 0.006, 0], r: [0, i % 2 ? 0.25 : -0.25, 0] })), mesh(new THREE.TorusGeometry(0.034, 0.011, 12, 28), so, { p: [0.0, 0.072, 0], r: [Math.PI / 2, 0.75, 0] }), mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.9, 18), bein, { p: [-0.29, 0.43, 0], r: [0, 0, 0.7] })); li.position.set(G[0] - 0.42, G[1] + 0.5, G[2] + 0.28); o.gruppe.add(fu, li); o.scene.add(tl.g, st.g);
-      return { ...o, cam, zeige(t) { const g = weich(tG - 0.07, tG, t), hub = 0.42 * (1 - g) + 0.05 * Math.sin(t * 14) * (1 - g), nach = 0.05 * stoss(t, tG, 0.35, 10);
+      return { ...o, cam, zeige(t) { const g = weich(tG - 0.07, tG, t), hub = 0.2 * (1 - g) + 0.05 * Math.sin(t * 14) * (1 - g), nach = 0.05 * stoss(t, tG, 0.35, 10);
         fu.position.set(G[0] - 0.155, G[1] - 0.12 + 0.05 * (1 - g), G[2]); fu.rotation.z = 0.5 + hub - 0.2 * g + nach;
         cam.stelle([[S.ab, [G[0] - 0.5, G[1] + 0.42, G[2] + 0.3], [G[0] - 0.09, G[1] - 0.04, G[2] - 0.02], 46], [tG, [G[0] - 0.48, G[1] + 0.4, G[2] + 0.29], [G[0] - 0.08, G[1] - 0.04, G[2] - 0.02], 43], [tG + 0.12, [G[0] - 0.4, G[1] + 0.32, G[2] + 0.24], [G[0] - 0.06, G[1] - 0.05, G[2]], 50, 'raus'], [T13m, [G[0] - 0.38, G[1] + 0.31, G[2] + 0.23], [G[0] - 0.06, G[1] - 0.05, G[2]], 50]], t, { wackeln: 0.004 + 0.012 * g, rollen: -0.07 * g, schlag: 0.8 * stoss(t, tG, 0.35, 11) });
         tl.zeige(t, cam); tl.g.visible = t > tG; st.zeige(t, cam); o.zeige(t, cam, { tempo: 48, drehzahl: 2.5 + 4 * g, gas: g, strecke: -120 + 20 * (t - S.ab), regen: 0.8, wischer: 1 }); } };

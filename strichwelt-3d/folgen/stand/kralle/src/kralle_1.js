@@ -18,7 +18,7 @@ function block(R, plan, S) {
   const wagen = hotdogwagen(o); wagen.position.set(-9.4, 0.14, 8.1); B.L.push(wagen);
   // Zeiten
   const tSmash = w('smash'), tFen = w('windows'), cutB = w('firemen') + 0.1, cutC = w('and', 1) + 0.02, tWasser = w('car', 1) - 0.05, cutD = w('He', 2) - 0.05, tGriff = w('wipes') - 0.12, tMund = w('wipes') + 0.12, cutE = w('drives') - 0.05, tPapier = w('paper'), cutF = w('So', 2) - 0.06, tTor = w('week'), tBrems = w('firehouse');
-  const xEin = (t) => ENDX - 9 * (1 - klemm(t / 0.66)) ** 2;   // Einfahrt
+  const xEin = (t) => ENDX - 9 * (1 - klemm((t + 0.6) / 1.26)) ** 2;   // Einfahrt
   // Effekte
   const fx = {
     qualm: effekt.reifenqualm({ quelle: [(t) => [xEin(t) - 1.4, 0, Z0 - 0.8], (t) => [xEin(t) + 1.4, 0, Z0 - 0.8]], t0: 0, t1: 0.6, art: 'dick', groesse: 0.8 }),
@@ -45,7 +45,8 @@ function block(R, plan, S) {
     const b = bewegung(xEin, t), auf = weich(0.5, 0.68, t) - weich(1.15, 1.4, t), raus = t > 0.66;
     B.an(a, fx.qualm, fx.rauch, fx.feuer, fx.feuer2); parkt(b.x, Z0, { nick: b.nick * 1.2 + 0.05 * stoss(t, 0.62, 0.5, 4), bremslicht: b.brems, licht: 1, tuerFL: auf, federn: 0.05 * Math.sin(klemm((t - 0.1) / 0.18) * 3.14) }, t);
     if (t < 0.3) { a.g.position.y += 0.1 * Math.sin(klemm(t / 0.26) * 3.14); a.g.rotation.x = -0.087 * klemm(t / 0.2); }
-    cam.stelle([[0, [3.5, 0.72, 6.3], [-3, 1.05, 5.35], 52], [0.62, [3.2, 0.78, 6.2], [-3, 1.1, 5.35], 52], [1.3, [3.4, 1.0, 5.45], [-2, 1.2, 5.05], 52], [2.3, [3.3, 1.2, 5.1], [-2, 1.28, 4.95], 50]], t, { schlag: 1.4 * stoss(t, 0.6, 0.35, 9) });
+    P.verbotsschild.position.set(-1.0, 0.14, 6.42);
+    cam.stelle([[0, [2.2, 0.62, 6.2], [-3, 1.2, 5.42], 56], [0.5, [2.45, 0.66, 6.15], [-3, 1.22, 5.35], 55], [0.72, [2.6, 0.72, 6.0], [-3, 1.22, 5.1], 54], [0.98, [3.15, 0.95, 5.55], [-2, 1.18, 4.72], 53, 'sanft'], [1.4, [3.35, 1.05, 5.35], [-2, 1.24, 4.82], 52], [2.3, [3.2, 1.2, 5.1], [-2, 1.3, 4.9], 50]], t, { schlag: 1.4 * stoss(t, 0.6, 0.35, 9) });
     if (!raus) dale.zeige({ gesicht: 'dreist', lenk: 0.3 * Math.sin(t * 9) }, cam, t); else dale.zeige({ sichtbar: false }, cam, t);
     if (raus) { const u = klemm((t - 0.66) / 0.24), g = Math.max(0, t - 0.95), x = misch(ENDX + 0.35, ENDX + 1.0, u) + Math.min(1.95 * g, 1.98 + 0.12 * Math.max(0, g - 1.0)), z = misch(Z0 - 0.7, 3.95, u) + 0.72 * weich(0.95, 1.7, t), h = 0.55 * Math.sin(u * 3.14);
       const lauf = x - ENDX;
@@ -119,6 +120,6 @@ function block(R, plan, S) {
   const S0b = cutB, S0c = cutC;
   const L = [[0, s0a], [cutB, s0b], [cutC, s0c], [cutD, s1a], [cutE, s1b], [cutF, s2a]];
   return { scene: o.scene, look: o.look, cam, zeige(T) {
-    B.leer(); immer(T); linse.zeige(cam, { an: false }); P.wache.tor(0); einstellung(L, T); B.figuren(cam, T); for (const k in fx) if (fx[k].g.visible) fx[k].zeige(T, cam); if (wasser.g.visible) wasser.zeige(T, cam); o.zeige(T, cam);
+    B.leer(); immer(T); P.verbotsschild.position.set(0.0, 0.14, 6.62); linse.zeige(cam, { an: false }); P.wache.tor(0); einstellung(L, T); B.figuren(cam, T); for (const k in fx) if (fx[k].g.visible) fx[k].zeige(T, cam); if (wasser.g.visible) wasser.zeige(T, cam); o.zeige(T, cam);
   } };
 }

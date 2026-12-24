@@ -175,3 +175,19 @@ export function raeume(o, K) {
   o.scene.traverse((m) => { const g = m.geometry; if (!m.isMesh || m.isInstancedMesh || !g?.attributes.position || fertig.has(g)) return; fertig.add(g); const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count; let da = false;
     for (let i = 0; i < n; i += 3) { const q = [0, 1, 2].map((k) => (ix ? ix.getX(i + k) : i + k)); if (q.every((k) => drin(p, m.matrixWorld, k))) { for (const k of q) p.setXYZ(k, 0, -50, 0); da = true; } } if (da) p.needsUpdate = true; });
 }
+
+// Kofferraum von innen: Filz mit Naht, Schwelle mit Gummidichtung und Blech, kleine Lampe, Verbandtasche. Haengt am Wagen (kofferLeer)
+export function kofferinnen(a) {
+  const { x0, x1, y0, y1, w } = a.kofferMass, P = a.punkt('kofferraum'), g = new THREE.Group(), L = x1 - x0, h = y1 - y0; g.position.set(-(x0 + x1) / 2, -y0 - 0.01, 0); P.add(g);
+  const filz = canvasTex(512, 512, (c) => { c.fillStyle = '#6d6f86'; c.fillRect(0, 0, 512, 512); let q = 7; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 5200; i++) { c.fillStyle = r() < 0.5 ? 'rgba(40,40,64,.28)' : 'rgba(190,194,220,.24)'; c.fillRect(r() * 512, r() * 512, 2 + r() * 3, 2); } c.strokeStyle = 'rgba(28,26,44,.75)'; c.lineWidth = 5; c.setLineDash([18, 12]); c.strokeRect(34, 34, 444, 444); });
+  const fm = new THREE.MeshStandardMaterial({ map: filz, roughness: 1, emissive: 0xffffff, emissiveMap: filz, emissiveIntensity: 0.22, side: THREE.DoubleSide }), auf = (geo, m, p, r = [0, 0, 0], o = {}) => { const x = mesh(geo, m, { p, r, cast: false, ...o }); g.add(x); return x; };
+  auf(new THREE.PlaneGeometry(L - 0.02, 2 * w - 0.02), fm, [(x0 + x1) / 2, y0 + 0.027, 0], [-Math.PI / 2, 0, 0]);
+  auf(new THREE.PlaneGeometry(2 * w - 0.02, h - 0.02), fm, [x1 - 0.012, y0 + h / 2, 0], [0, -Math.PI / 2, 0]); auf(new THREE.PlaneGeometry(2 * w - 0.02, h * 0.8), fm, [x0 + 0.012, y0 + h * 0.4, 0], [0, Math.PI / 2, 0]);
+  for (const s of [-1, 1]) auf(new THREE.PlaneGeometry(L - 0.02, h - 0.02), fm, [(x0 + x1) / 2, y0 + h / 2, s * (w - 0.012)], [0, s > 0 ? Math.PI : 0, 0]);
+  // Verbandtasche in der Ecke
+  const rot = mat(0xe0262e, { roughness: 0.6, emissive: 0x400608 }), weiss = new THREE.MeshBasicMaterial({ color: 0xffffff }), vx = x1 - 0.13, vz = -w + 0.2; auf(new THREE.BoxGeometry(0.16, 0.13, 0.26), rot, [vx, y0 + 0.08, vz], [0, 0.25, 0], { oid: newId(), cast: true }); for (const q of [[0.1, 0.004, 0.032], [0.032, 0.004, 0.1]]) auf(new THREE.BoxGeometry(...q), weiss, [vx, y0 + 0.148, vz], [0, 0.25, 0], { kind: 'noink' });
+  // Lampe an der Seitenwand
+  const lampe = auf(new THREE.BoxGeometry(0.1, 0.035, 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.1, 1.5) }), [(x0 + x1) / 2, y1 - 0.06, w - 0.02]);
+  const licht = new THREE.PointLight(0xffe6bc, 0, 1.6, 1.4); licht.position.set((x0 + x1) / 2, y1 + 0.12, 0.1); g.add(licht);
+  return { g, licht, lampe, an(k) { g.visible = k > 0; licht.intensity = k; } };
+}

@@ -137,5 +137,6 @@
   {"wort": "floors", "versatz": 0.0, "name": "aufprall", "laut": -3, "optionen": {"art": "dumpf"}},
   {"wort": "thirty", "nr": 2, "versatz": -0.05, "name": "plopp", "laut": -7, "pan": 0.2},
   {"wort": "photo", "versatz": 0.02, "name": "papier", "dauer": 0.3, "laut": -6, "optionen": {"art": "auf_tisch"}},
-  {"wort": "invented", "versatz": 0.1, "name": "plopp", "laut": -9, "pan": 0.2, "optionen": {"hoehe": 0.7}}
+  {"wort": "invented", "versatz": 0.1, "name": "plopp", "laut": -9, "pan": 0.2, "optionen": {"hoehe": 0.7}},
+  {"t": 2.3, "name": "schritte", "dauer": 0.7, "laut": -9, "pan": 0.3, "optionen": {"n": 5}}
 ]

@@ -1,6 +1,6 @@
 // Akt 1: Gas, Hut im Baum, Stoppuhr, Tempo 30, Medaille
 import * as THREE from 'three';
-import { Kamera, klemm, weich, spur, stoss, zitter } from './folge.js';
+import { Kamera, klemm, weich, spur, zitter } from './folge.js';
 import { autobahn } from './orte_aussen.js';
 import { cockpit } from './orte_innen.js';
 import { Fahrzeug } from './fahrzeuge.js';
@@ -8,7 +8,7 @@ import { Figur, Ding, LOOKS, posenspur, redet } from './figur.js';
 import { imWagen, bewegung } from './helfer.js';
 import { effekt, requisite } from './effekte.js';
 import { mat, mesh } from './engine.js';
-import { V, welt, buehne, imCockpit, Huete, bogen, schnecke, podest, kanone, u01, puls, feder, COP, DALE, DALEB } from './blitzer_hilfe.js';
+import { stoss, V, welt, buehne, imCockpit, Huete, bogen, schnecke, podest, kanone, u01, puls, feder, COP, DALE, DALEB } from './blitzer_hilfe.js';
 
 const HB = 7.2; // x des Hutbaums
 const strasse = (R) => welt('autobahntag', () => autobahn(R, { stimmung: 'tag', eigene: 0, hutbaum: [HB], werbung: [58], donut: [], bruecken: [170], portal: [], sonne: [-8, 20, -10], tafeltext: [['TIRED OF BEING', 0.7], ['LATE?', 1.5, '#ffe04a'], ['SO IS EVERYONE.', 0.7]] }));
@@ -45,12 +45,12 @@ export const szenen = (plan) => {
       const v = 50, x = (t) => (t - tK) * v, q = effekt.reifenqualm({ quelle: [(t) => [x(t) - 1.6, 0, 3.0], (t) => [x(t) - 1.6, 0, 4.4]], t0: tK - 0.4, t1: tK + 1.2, art: 'zart' }), st = effekt.staub({ ort: [0.9, 0, 4.9], t0: tK, groesse: 0.8, n: 9, richtung: [1, 0.3, 0] }); X1.add(q.g, st.g);
       const flug = (t) => { const u = klemm((t - tK) / (tH - tK)), w = 1 - (1 - u) ** 1.7; return bogen(new V(cp.x, 1.83, cp.z), ast, 1.5, w); };
       return { scene: o.scene, look: o.look, cam, zeige(t) {
-        B.vor(); X1.visible = true; o.stoppB && (o.stoppB.visible = false); const s = t - tK, X = x(t); rot.g.position.set(X, 0, 3.7); rot.zeige({ strecke: X, licht: 1, zittern: 0.4 }, t); c.g.position.copy(cp);
+        B.vor(); X1.visible = true; o.stoppB && (o.stoppB.visible = false); const s = t - tK, X = x(t); rot.g.position.set(X, 0, 3.7); rot.zeige({ strecke: X, licht: 1, zittern: 0.4 }, t); c.g.position.copy(cp); const lauf = weich(tK + 0.32, tH - 0.2, t); c.g.position.lerp(new V(4.85, 0, 4.15), lauf); const sprung = Math.max(0, t - tH + 0.16), hops = Math.abs(Math.sin(sprung * 7.4));
         pol.zeige({ blaulicht: s > 0.5, roll: s > 0 ? 0.05 * Math.exp(-s * 4) * Math.sin(s * 24) : 0 }, t);
-        const dr = s <= 0 ? 0 : 6.2832 * 2 * (1 - (1 - klemm(s / 1.0)) ** 2.4), H = flug(t - 0.02), w = weich(tK + 0.12, tK + 0.5, t), z0 = [0.2 + 0.5 * klemm(s / 0.3), 1.38 + 0.35 * klemm(s / 0.3), 5.7], zz = z0.map((a, i) => a + ((i ? (i > 1 ? H.z : H.y - 0.3) : H.x) - a) * w);
-        cam.stelle([[S.ab, [3.3, 1.35, 1.35], [0, 0, 0], 47], [tK - 0.02, [3.0, 1.35, 1.6], [0, 0, 0], 45], [tK + 0.3, [3.0, 1.3, 1.6], [0, 0, 0], 50], [tH - 0.2, [2.9, 3.4, 0.6], [0, 0, 0], 46], [T2, [3.4, 4.3, 1.4], [0, 0, 0], 34]].map((k) => (k[2] = t < tK ? [spur([[S.ab, -0.5], [tK, 0.2]], t), 1.4, 5.65] : zz, k)), t, { wackeln: 0.014, schlag: 1.6 * stoss(t, tK, 0.55, 8), rollen: s > 0 ? 0.05 * Math.exp(-s * 5) * Math.sin(s * 20) : 0 });
+        const dr = s <= 0 ? 0 : 6.2832 * 2 * (1 - (1 - klemm(s / 1.0)) ** 2.4), H = flug(t - 0.02), w = weich(tK + 0.12, tK + 0.5, t), z0 = [0.2 + 0.5 * klemm(s / 0.3), 1.38 + 0.35 * klemm(s / 0.3), 5.7], zz = z0.map((a, i) => a + ((i ? (i > 1 ? H.z : H.y - 0.3 - 2.15 * weich(tK + 0.35, tH - 0.05, t)) : H.x) - a) * w);
+        cam.stelle([[S.ab, [3.3, 1.35, 1.35], [0, 0, 0], 47], [tK - 0.02, [3.0, 1.35, 1.6], [0, 0, 0], 45], [tK + 0.3, [3.0, 1.3, 1.6], [0, 0, 0], 50], [tH - 0.12, [3.6, 1.1, 1.9], [0, 0, 0], 57], [T2, [3.95, 1.06, 2.3], [0, 0, 0], 54]].map((k) => (k[2] = t < tK ? [spur([[S.ab, -0.5], [tK, 0.2]], t), 1.4, 5.65] : zz, k)), t, { wackeln: 0.014, schlag: 1.6 * stoss(t, tK, 0.55, 8), rollen: s > 0 ? 0.05 * Math.exp(-s * 5) * Math.sin(s * 20) : 0 });
         const wach = s > -0.3, weg = s > 0.02, uh = klemm(s / (tH - tK));
-        c.zeige(s <= 0.02 ? { haltung: 'lehnt', nach: wach ? new V(-9, 1, 3.7) : cam, haelt: { r: 'becher' }, gesicht: wach ? 'staunt' : 'zufrieden', arme: { r: 'trinkt' }, trink: wach ? 0.3 : 0.9 } : { haltung: s < 1.0 ? 'fassungslos' : 'steht', nach: -1.9 + dr, gesicht: s < 1.05 ? 'schreck' : { augen: 'weit', brauen: 'hoch', mund: 'wellig' }, hut: null, wind: Math.exp(-s * 1.5), stoss: 0.6 * Math.exp(-s * 6) * Math.sin(s * 30), dreh: 0.16 * Math.exp(-s * 2) * Math.sin(s * 9) }, cam, t);
+        c.zeige(s <= 0.02 ? { haltung: 'lehnt', nach: wach ? new V(-9, 1, 3.7) : cam, haelt: { r: 'becher' }, gesicht: wach ? 'staunt' : 'zufrieden', arme: { r: 'trinkt' }, trink: wach ? 0.3 : 0.9 } : { haltung: s < 1.0 ? 'fassungslos' : 'steht', ...(lauf > 0.02 && lauf < 0.98 ? { haltung: 'rennt', laufphase: lauf * 4.2, nach: new V(9, 1, 3) } : lauf >= 0.98 ? { haltung: 'steht', beine: hops > 0.25 ? 'springt' : 'steht', nach: cam, versatz: [0, 0.34 * hops], nick: -0.45, arme: 'haendehoch', hand: { l: [-0.26, 1.95 + 0.1 * hops], r: [0.26, 2.0 + 0.1 * hops] }, handform: 'offen' } : { nach: -1.9 + dr }), gesicht: s < 1.05 ? 'schreck' : { augen: 'weit', brauen: 'hoch', mund: 'wellig' }, hut: null, wind: Math.exp(-s * 1.5), stoss: 0.6 * Math.exp(-s * 6) * Math.sin(s * 30), dreh: 0.16 * Math.exp(-s * 2) * Math.sin(s * 9) }, cam, t);
         const nach = t - tH; hut.g.position.copy(flug(t)); hut.zeige({ sichtbar: weg, dreh: uh < 1 ? s * 13 : 0.2 + Math.exp(-nach * 3) * Math.sin(nach * 15) * 0.8, gross: 1 + 0.5 * uh }, cam, t); if (nach > 0) hut.g.position.y += 0.18 * Math.exp(-nach * 6) * Math.cos(nach * 24);
         const bp = new V(0.95 + 2.6 * s, 1.2 + 3.0 * s - 4.9 * s * s, 5.2 - 1.6 * s); becher.g.position.copy(bp); becher.zeige({ sichtbar: weg && bp.y > 0.05, dreh: s * 11, gross: 1.1 }, cam, t);
         kaffee.forEach((m, i) => { const a = i * 2.4, r = 0.4 + ((i * 13) % 7) / 6, e = s - 0.02 - (i % 6) * 0.012; m.visible = e > 0 && e < 1.2; m.position.set(0.85 + (2.0 + Math.cos(a) * r) * e, 1.3 + (3.2 + Math.sin(a) * r * 1.4) * e - 4.9 * e * e, 5.2 - (0.8 + Math.sin(a * 1.7) * r * 0.7) * e); m.scale.set(1, 1 + 2 * Math.abs(3.2 - 9.8 * e) * 0.12, 1); });

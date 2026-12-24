@@ -1,10 +1,10 @@
 // Akt 5: Rennfahrer, die Polizei will es sehen, zwei Strafzettel, das letzte Foto
 import * as THREE from 'three';
 import { mat, mesh, canvasTex } from './engine.js';
-import { Kamera, klemm, weich, spur, stoss, zitter } from './folge.js';
+import { Kamera, klemm, weich, spur, zitter } from './folge.js';
 import { Figur, Ding, LOOKS, posenspur, redet, variante } from './figur.js';
 import { effekt, requisite } from './effekte.js';
-import { V, buehne, Huete, bogen, u01, puls, feder, DALEB, schnappschuss, bildTex, SCHRIFT } from './blitzer_hilfe.js';
+import { stoss, V, buehne, Huete, bogen, u01, puls, feder, DALEB, schnappschuss, bildTex, SCHRIFT } from './blitzer_hilfe.js';
 import { wald, TEE, MED, RUHIG, RENN } from './blitzer_wald.js';
 
 export const szenen = (plan) => {
@@ -18,7 +18,7 @@ export const szenen = (plan) => {
       return { scene: o.scene, look: o.look, cam, zeige(t) { B.vor(); const auf = feder(u01(t, kl - 0.05, kl + 0.35)), u = weich(tR - 0.05, tR + 0.12, t), h = weich(tD - 0.16, tD, t);
         cam.stelle([[S.ab, w(8.0, 1.5, 4.9), w(13.0, 1.35, 6.0), 47], [tR, w(8.6, 1.45, 4.9), w(13.0, 1.32, 5.95), 45], [T17b, w(9.0, 1.42, 4.9), w(12.6, 1.36, 5.85), 43]], t, { wackeln: 0.008, schlag: 0.5 * stoss(t, kl + 0.15, 0.3, 9) });
         o.stelle(t, cam, { auto: null, kombi: [15.6, 6.95, 0, { kofferraum: Math.min(1, auf) }], ruhig: null, klar: 0.35 * weich(S.ab, T17b, t), regen: 1 - 0.7 * weich(S.ab, T17b, t) });
-        rn.g.position.copy(o.v(12.3, 0.07, 5.35)); rn.zeige({ haltung: 'steht', richtung: 0.12, schaut: t > tR ? cam : undefined, gesicht: t > tD ? 'streng' : { augen: 'halb', brauen: 'normal', mund: t > tR ? 'laecheln' : 'zu' }, ...(h > 0.6 ? { hut: { art: 'rennhelm' }, hand: { r: [0.3, 1.5 - 0.6 * u01(t, tD + 0.12, tD + 0.35)] }, arme: { l: 'inhueften' } } : { hand: { r: [0.55 - 0.25 * h, 0.95 + 0.75 * h] }, arme: { l: 'inhueften' } }), stoss: 0.35 * Math.exp(-Math.max(0, t - tR) * 7) * Math.sin(Math.max(0, t - tR) * 26) + 0.3 * stoss(t, tD, 0.25, 8), wind: 0.4 * u * Math.exp(-(t - tR) * 2) }, cam, t);
+        rn.g.position.copy(o.v(12.3, 0.07, 5.35)); rn.zeige({ haltung: 'steht', richtung: 0.12, schaut: t > tR ? cam : undefined, gesicht: t > tD ? 'streng' : { augen: 'halb', brauen: 'normal', mund: t > tR ? 'laecheln' : 'zu' }, ...(h > 0.6 ? { hut: { art: 'rennhelm' }, hand: { r: { ziel: [0.52, 1.42 - 0.5 * u01(t, tD + 0.08, tD + 0.3)], vor: false } }, arme: { l: 'inhueften' } } : { hand: { r: { ziel: [0.55 - 0.05 * h, 0.95 + 0.6 * h], vor: false } }, arme: { l: 'inhueften' } }), stoss: 0.35 * Math.exp(-Math.max(0, t - tR) * 7) * Math.sin(Math.max(0, t - tR) * 26) + 0.3 * stoss(t, tD, 0.25, 8), wind: 0.4 * u * Math.exp(-(t - tR) * 2) }, cam, t);
         pk.forEach((p, i) => { const s = t - kl - 0.12 - i * 0.045, z = o.v(12.75 - ((i * 7) % 11) * 0.12, 0, 5.95 + ((i * 5) % 11) * 0.1), a = o.v(13.3, 0.95 + (i % 3) * 0.1, 6.95 + ((i % 5) - 2) * 0.2), e = klemm(s / 0.42), l = Math.max(0, s - 0.42), hop = l > 0 && l < 0.22 ? 0.12 * Math.sin((l / 0.22) * Math.PI) : 0; p.visible = s > -0.2 || t > kl; if (s < 0) { p.position.copy(a); p.rotation.set(0.4 * i, i, 1.2); p.visible = auf > 0.1; return; } p.position.copy(bogen(a, z, 0.28, e)); p.position.y = Math.max(0.11, p.position.y) + hop; const r = 1 - Math.exp(-l * 9); p.rotation.set((1 - r) * (s * 9 + i) + r * (i % 2 ? 1.5 : 0.0), i * 1.3 + (1 - r) * s * 5, (1 - r) * 1.2 + r * (i % 2 ? 0.2 * i : 0)); if (i % 2 === 0 && r > 0.4) p.position.y = 0.07 + 0.04 * (1 - r); });
         gl.zeige(t, cam); o.zeige(t, cam); } };
     } },
