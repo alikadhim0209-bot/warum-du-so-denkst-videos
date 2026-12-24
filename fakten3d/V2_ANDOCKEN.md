@@ -23,7 +23,7 @@ new Mensch({gesicht:7});                       // feste Zufallsmischung Nr. 7 (o
 - Haut: `alter` steuert Falten und Altersflecken, `sommersprossen` die Tupfen. Muttermale entstehen fest aus Alter und Augenfarbe. Unter 14 Jahren wirken die Lachmuskeln schwächer, sonst wulstet die Wange.
 - Haare: Atlas `straehnen_fein.png`; `FEIN` in `haare.js` regelt Kartenzahl und Breite aller Frisuren (mehr Karten = langsamer), `feinLagen` legt Flaum am Ansatz und fliegende Haare dazu. `lageBauen` teilt jede gekämmte Strähne in schmale Bänder (`faser` = Zielbreite, `fein:0` schaltet es je Lage ab); `sparsam` zeichnet aus der Entfernung nur die äußeren Bänder und lässt nur sie Schatten werfen.
 - Scheitel: `teil` (Seitenlage in q-Maß) an einer Lage zieht den hellen Strich; `NAHT(x0)` deckt den Streifen daneben. Zöpfe kämmen mit `zuSeite`.
-- Zähne und Zunge: `mimik.js` färbt sie um (Elfenbein, Mundtiefe dunkelrot). Untere Zahnreihe = Attribut `unten` (zusammenhängende Stücke), sie sinkt mit `jawOpen` über `m._kiU` (x Zähne, y Zunge). `STIL.weit` dämpft alle `eyeWide`, `m._eig` macht Lachen je Person und Seite 5–10 % verschieden.
+- Zähne und Zunge: `mund.js` baut beides selbst (`mundBauen(m)` -> `m.zaehne`, `m.zunge`): gewölbte Zahnbögen, Milchzähne unter 6, Wechselgebiss 6 bis 12, dunkle Mundhöhle. Der Unterkiefer kippt als Ganzes mit dem Mund, `tongueOut` streckt die Zunge heraus. `STIL.weit` dämpft alle `eyeWide`, `m._eig` macht Lachen je Person und Seite 5–10 % verschieden.
 - Schatten: `licht.js` verteilt die PCSS-Proben auf 2x2 Bildpunkte; Haut (`streuLicht`, Kennzeichen `EIGENMITTEL`) und Haar (`ruhigerSchatten`) mitteln selbst darüber, alle übrigen Stoffe in `getShadow` (`ST_STOFF`). Haarmaterial setzt `HAARKARTEN` und kommt mit weniger Proben aus. Beim Zusammenführen `licht.js`, `haut.js` und `haare.js` nur gemeinsam übernehmen.
 - Weitere Regler für Typen: `alter` (Jahre), `muskel` 0–1, `gewicht` 0–1, `herkunft:[europa,asien,afrika]`, `koerper:{Form:Gewicht}`, `brauen` 1–12, `wimpern` 1–4, `sommersprossen`, `stoppel`, `lippenfarbe`, `lippenstaerke`, `brauenfarbe`, `bart:'voll'|'kurz'|'schnauz'|'kinn'`, `brille:true|Farbe`.
 
@@ -83,19 +83,18 @@ m.stehen(t); m.geste('daumenhoch', t, u);
 ## 4. Kleidung, Haare, Zubehör
 
 ```js
-import {ladeTeil, teil, stoffMat, HAARTEILE, KOERPERDATEN} from './mensch.js';
-await ladeTeil('bob02');                       // aus daten/mensch/teile, erzeugt mit werkzeug/teile.py
-new Mensch({haar:'bob02'});                    // jeder geladene Name geht als haar
-HAARTEILE.pagenkopf = 'bob02';                 // kurzer Name (Teile vorher laden; Standardfrisuren: Abschnitt 1b)
+import {ladeTeil, teil, stoffMat, KOERPERDATEN} from './mensch.js';
+await ladeTeil('meinHaar');                    // eigenes Paket in daten/mensch/teile (Format und Beispiel: werkzeug/eigene_teile.py); nur Eigenes oder eindeutig CC0
+new Mensch({haar:'meinHaar'});                 // jeder geladene Name geht als haar
 
 const m = new Mensch({kleidung:false, frisur:false});           // nackter Körper als Unterlage
 m.teilAnpassen('jacke', 'meineJacke', material, {fein:1, abstand:.002});
-m.teilAnpassen('haar', teil('bob02'), material, {amKopf:true, fein:1});
+m.teilAnpassen('haar', teil('meinHaar'), material, {amKopf:true, fein:1});
 m.verdecke([v => KOERPERDATEN.pos[v*3+1] > .3 && KOERPERDATEN.pos[v*3+1] < 5]);  // Haut darunter ausblenden
 m.entferne('jacke');
 ```
 
-- `teilAnpassen` bindet ein MakeHuman-Teil an die aktuelle Körperform: Versatz, Skin-Gewichte und Mimik kommen mit. `fein:1` = eine Glättungsstufe, `amKopf` = folgt nur dem Kopf und skaliert mit ihm, `mimik:false` für Teile fern vom Gesicht.
+- `teilAnpassen` bindet ein Teil an die aktuelle Körperform: Versatz, Skin-Gewichte und Mimik kommen mit. `fein:1` = eine Glättungsstufe, `amKopf` = folgt nur dem Kopf und skaliert mit ihm, `mimik:false` für Teile fern vom Gesicht.
 - `verdecke(liste)` ersetzt die bisherige Liste. Die Funktion bekommt die Nummer eines Körperpunkts; `KOERPERDATEN.pos` liegt in dm, Nullpunkt etwa Beckenhöhe. Wer eigene Kleidung baut, nimmt `kleidung:false` und verdeckt selbst. Funktionen mit gleichem Text, aber anderen Außenwerten brauchen ein eigenes `fn.key`, sonst greift der Zwischenspeicher.
 - Eigene Netze mit Skin-Attributen: `m.netzTeil(name, geometrie, material, {amKopf})`.
 - Starres Zubehör: an `m.kopf` (Ursprung Kopfmitte, Schädelradius etwa .1), `m.griff('r')` (Handknochen) oder einen Knochen `m.k.*` hängen. Hut-Beispiel: Zylinder r=.115 bei `position.y=.13` sitzt.
@@ -103,7 +102,7 @@ m.entferne('jacke');
 - Eigene Shader: Skinning läuft über einen ausgetauschten Baustein in `figur_skelett.js`. `onBeforeCompile` darf ergänzen, aber `<skinning_vertex>`/`<skinbase_vertex>` nicht ersetzen.
 - Entfernungsstufe: Teile mit `index.teil=[fein,grob]` wechseln unter `DICHTE.kopfPixel` (Kopfhöhe im Bild) auf das grobe Netz. Wer `geometry.index` ausliest, nimmt nur `index.array.subarray(0, index.teil[0])`.
 
-**Neue Kleidung (Standard):** `new Mensch({outfit:'anzug', farben:{anzug:'#5a2430'}, hut:'melone', brille:'horn'})`, frei kombinierbar mit `teile:[…]`. Alle Namen, Farbrollen und Bilder in `KATALOG_KLEIDUNG.md`. Alte Farbangaben (`oben, unten, hose, rock, jacke, schuhe`) ziehen die neuen Stücke an, `kleidung:'alt'` die Übergangskleidung, `kleidung:false` nichts.
+**Neue Kleidung (Standard):** `new Mensch({outfit:'anzug', farben:{anzug:'#5a2430'}, hut:'melone', brille:'horn'})`, frei kombinierbar mit `teile:[…]`. Alle Namen, Farbrollen und Bilder in `KATALOG_KLEIDUNG.md`. Alte Farbangaben (`oben, unten, hose, rock, jacke, schuhe`) ziehen die neuen Stücke an, `kleidung:false` nichts.
 
 ## 5. Umstellung von v1
 

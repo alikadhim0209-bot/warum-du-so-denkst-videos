@@ -1,7 +1,7 @@
 """Gemeinsames für die Umwandlung: Pfade, Binärformat (Kopf-JSON + Felder, gzip)."""
 import gzip,json,os,struct,numpy as np
 S=os.environ.get('ROHDATEN','/tmp/claude-0/s/456509403387/scratchpad')
-MPFB=f'{S}/anny/anny/data/mpfb2'; MIMIK=f'{S}/anny/anny/data/faceunits01/targets/faceunits'; MHD=f'{S}/mhd/package/public/data'
+MPFB=f'{S}/anny/anny/data/mpfb2'; MIMIK=f'{S}/anny/anny/data/faceunits01/targets/faceunits'
 ZIEL=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','daten','mensch'))
 TYP={'uint8':'Uint8Array','int8':'Int8Array','uint16':'Uint16Array','int16':'Int16Array','uint32':'Uint32Array','float32':'Float32Array'}
 class Paket:

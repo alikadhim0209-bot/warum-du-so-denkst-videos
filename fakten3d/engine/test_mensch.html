@@ -1,7 +1,7 @@
 <body style="margin:0;background:#888"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","fakten3d":"./buehne.js","mensch":"./mensch.js","sdf":"./sdf.js"}}</script>
 <script type="module">
 // Prüfseite Figur: node schau.mjs "test_mensch.html" aus/x "'gesicht:0:0'" ; bild('ansicht:figur:mimik')
-import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import * as MM from './mensch.js';const {Mensch}=MM;window.MM=MM;await Promise.all(['short01','short03','bob01','bob02','Braid01'].map(MM.ladeTeil));
+import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import * as MM from './mensch.js';const {Mensch}=MM;window.MM=MM;
 const W=innerWidth,H=innerHeight,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NeutralToneMapping;document.body.append(r.domElement);r.domElement.style.display='block';
 const s=window.S=new T.Scene();s.background=new T.Color('#7f9fb8');s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.42;
 const l=window.L=new T.DirectionalLight('#ffe9cf',3.2);l.position.set(2.5,4.2,4);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=4;l.shadow.normalBias=.008;l.shadow.bias=-.0003;for(const k of ['left','bottom'])l.shadow.camera[k]=-1.6;for(const k of ['right','top'])l.shadow.camera[k]=1.6;s.add(l,l.target);const rl=new T.DirectionalLight('#a9ccff',2.6);rl.position.set(-3,3,-4);s.add(rl);

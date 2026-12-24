@@ -1,6 +1,7 @@
 // Fertige Zusammenstellungen: outfit:'name', Farben über farben:{rolle:'#hex' | {farbe,gewebe,muster,...}}.
 // Jedes Outfit: {r:{rolle:Vorgabefarbe}, t:(c,o)=>[Teile von innen nach außen], hut?, brille?, kopfhoerer?}
 // Bilder und Rollen: ../KATALOG_KLEIDUNG.md
+import {person} from './gesichter.js';
 const dunkler=(h,f=.72)=>{const n=parseInt(String(h).slice(1),16);if(!/^#[0-9a-f]{6}$/i.test(h))return h;return'#'+[n>>16,n>>8&255,n&255].map(x=>Math.round(Math.min(255,x*f)).toString(16).padStart(2,'0')).join('')};
 const blau=h=>{const n=parseInt(String(h).slice(1),16),r=n>>16,b=n&255;return b>r+14&&b<190};
 const KN={farbe:'#e9e6dc',gewebe:'knopf'},DK={farbe:'#1d1b1a',gewebe:'knopf'},ME={farbe:'#b9bcc2',gewebe:'metall'},MG={farbe:'#b08d57',gewebe:'metall'},FU={farbe:'#2a2a2e',gewebe:'seide'};
@@ -114,7 +115,7 @@ export function auswahl(o){let teile,X={};
   if(o.teile)teile=o.teile;
   else if(o.outfit){const w=typeof o.outfit==='string'?{name:o.outfit}:o.outfit,O=OUTFITS[w.name];if(!O)throw new Error(`Unbekanntes Outfit "${w.name}". Vorhanden: ${OUTFITNAMEN.join(' ')}`);const c={...O.r},f={...w.farben,...o.farben};for(const k in f){if(!(k in c))throw new Error(`Outfit "${w.name}" kennt die Farbrolle "${k}" nicht. Rollen: ${Object.keys(c).join(' ')}`);c[k]=typeof f[k]==='object'&&typeof c[k]==='object'?{...c[k],...f[k]}:typeof c[k]==='object'&&typeof f[k]==='string'?{...c[k],farbe:f[k]}:f[k]}
     // Kurzwege oben/unten/schuhe auch beim Outfit
-    const setz=(k,l)=>{if(o[k]&&typeof o[k]==='string'&&o[k]!==VOR[k])for(const r of l)if(r in c&&!(r in f)){c[r]=typeof c[r]==='object'?{...c[r],farbe:o[k]}:o[k];return}};setz('oben',['oben','anzug','jacke','weste','kittel','hemd','kleid','mantel','uniform','stoff']);setz('unten',['hose','rock','latzhose']);setz('schuhe',['schuhe','stiefel']);
+    const setz=(k,l)=>{if(o[k]&&typeof o[k]==='string'&&o[k]!==VOR[k])for(const r of l)if(r in c&&!(r in f)){c[r]=typeof c[r]==='object'?{...c[r],farbe:o[k]}:o[k];return}};/* Oberteilfarbe der Person färbt nur Alltagskleidung, nie Anzug, Uniform oder Arbeitsschutz; ausdrücklich angegebenes `oben` gilt immer */const eigen=o.person!==undefined&&person(o.person)?.optionen.oben===o.oben;if(!eigen)setz('oben',['oben','anzug','jacke','weste','kittel','hemd','kleid','mantel','uniform','stoff']);else if(/^(alltag|hemd|hoodie|pullover|rolli|polo|bluse|sommer|kleid|rock|abendkleid|labor|handwerker|jogger|sport|schule|jacke|mantel|schlafanzug)$/.test(w.name))setz('oben',['oben','shirt','hemd','kleid','stoff']);setz('unten',['hose','rock','latzhose']);setz('schuhe',['schuhe','stiefel']);
     teile=O.t(c,o);const fl=k=>typeof O[k]==='function'?O[k](c,o):O[k];X={hut:fl('hut'),brille:fl('brille'),kopfhoerer:fl('kopfhoerer')};if(o.schuhe===false||o.barfuss)teile=teile.filter(e=>!SCHUHNAMEN.includes(e.schnitt)&&e.schnitt!=='socken')}
   else{teile=[];const a=o.aermel??'kurz',H=o.hose??'lang';if(!o.barfuss&&o.schuhe!==false)teile.push({schnitt:'sneaker',farbe:o.schuhe,farbe_z:o.sohle});
     const u=o.unten,un=o.rock?{schnitt:'rock',farbe:u}:H==='kurz'||H==='knie'?{schnitt:'shorts',farbe:u}:{schnitt:'jeans',farbe:u,...(blau(u)?{}:{gewebe:'baumwolle',steppfarbe:dunkler(u,.7),verwaschen:0})};teile.push(un);

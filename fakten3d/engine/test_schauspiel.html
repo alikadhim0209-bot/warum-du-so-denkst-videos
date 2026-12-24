@@ -2,7 +2,7 @@
 <script type="module">
 // Kontaktbögen Schauspiel. node schau2.mjs test_schauspiel.html BxH aus "name=>mimikBogen(['freude',…],[0,1],spalten)" oder "name=>gesteBogen(['winken',…],{fig,ansicht,zeiten})"
 import * as T from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import * as MM from './mensch.js';import * as MI from './mimik.js';import * as GE from './gestik.js';Object.assign(window,{T,MM,MI,GE});const {Mensch}=MM,V=window.V=(x,y,z)=>new T.Vector3(x,y,z);
-await Promise.all(['short01','short02','short03'].map(MM.ladeTeil));const q=new URLSearchParams(location.search);
+const q=new URLSearchParams(location.search);
 const W=innerWidth,H=innerHeight,r=window.R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NeutralToneMapping;r.domElement.style.cssText='position:absolute;left:0;top:0';document.body.append(r.domElement);r.setScissorTest(true);
 const u=document.createElement('canvas');u.width=W;u.height=H;u.style.cssText='position:absolute;left:0;top:0';document.body.append(u);const g=u.getContext('2d');
 const s=window.S=new T.Scene();s.background=new T.Color('#86a6bd');s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.42;

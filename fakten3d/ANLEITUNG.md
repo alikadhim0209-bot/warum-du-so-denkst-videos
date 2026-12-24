@@ -1,7 +1,14 @@
-# Fakten-Shorts in 3D: Bauanleitung
+# Fakten-Shorts in 3D: Bauanleitung (v2)
 
-20 deutsche Kurzvideos (1080×1920, 30 fps, 29–40 s). Drehbuch und Stimme sind fertig; pro Video fehlt nur **`videos/<id>/szene.js`**.
-Vorbild fürs Handwerk: `videos/11-gullydeckel/szene.js` (zuerst lesen, dann die Bilder dazu rendern und anschauen).
+20 deutsche Kurzvideos (1080×1920, 30 fps, 29–40 s). Drehbuch, Stimme und Wortzeiten sind fertig; pro Video fehlt nur **`videos/<id>/szene.js`**.
+Vorbild: `videos/11-gullydeckel/szene.js`. Zuerst lesen, dann die Bilder dazu rendern und ansehen.
+
+| Datei | Inhalt |
+|---|---|
+| `KATALOG_WELT.md` | Orte, Requisiten, Fahrzeuge, Natur, eigene Netze mit `Bauer` |
+| `KATALOG_KLEIDUNG.md` | Outfits mit Farbrollen, Hüte, Brillen, Beiwerk |
+| `KATALOG_SCHAUSPIEL.md` | Gesichtsausdrücke, Gesten, Lippenbewegung |
+| `V2_ANDOCKEN.md` | Innenleben der Figur: Gesichter, Haare, eigene Teile, Knochen |
 
 ## Einrichten (einmal pro Container)
 ```
@@ -10,71 +17,189 @@ cd fakten3d/engine && npm i && cd .. && pip install -q numpy scipy pillow
 Chromium/Playwright und ffmpeg sind schon da.
 
 ## Ablauf pro Video
-1. `skripte.json` → `<id>` lesen: `skript`, `aenderungen` (Bildhinweise der Faktenprüfung **beachten**), dazu `videos/<id>/timing.json` (Satznummern, Wortzeiten).
+1. In `skripte.json` das Video lesen: `skript`, `aenderungen` (Bildhinweise der Faktenprüfung **beachten**). Dazu `videos/<id>/timing.json` (Satznummern, Wortzeiten).
 2. Bildplan: 8–12 Szenen, jede 1,5–4 s. Jedes Bild zeigt **genau das, was gerade gesagt wird**.
 3. `szene.js` schreiben.
-4. `node engine/render.mjs <id> --bilder szenen --aus <ordner>` → `bogen.jpg` und einzelne Bilder **wirklich ansehen**. Fehler beheben, wiederholen (3–5 Runden sind normal). Einzelne Zeiten: `--bilder 0.1,3.2,7`.
-5. Bewegung prüfen: dichte Zeiten einer Szene rendern (z. B. `--bilder 3.0,3.2,3.4,3.6,3.8`).
-6. `node engine/render.mjs <id> --film` (im Hintergrund, ca. 5 min bei 4 Kernen, macht nach Abbruch weiter; nach Änderungen `--neu`) → `fertig/<id>.mp4`. Nie zwei Filme gleichzeitig rendern.
+4. Bilder rendern und **wirklich ansehen**, erst die Übersicht `bogen.jpg`, dann Gesichter und Hände einzeln in groß. Drei bis fünf Runden sind normal.
+5. Bewegung prüfen: dichte Folge je Szene.
+6. Film rendern. Nie zwei Filme gleichzeitig.
+
+```
+node engine/render.mjs <id> --bilder szenen --aus <ordner>          # Anfang, Mitte, Ende jeder Szene
+node engine/render.mjs <id> --bilder s4,7.2 --aus <ordner>          # Szene 4 und ein Zeitpunkt
+node engine/render.mjs <id> --bilder 3-3.8/.1 --aus <ordner>        # Folge von–bis/Schritt
+node engine/render.mjs <id> --bilder 7.2 --breite 1080 --aus <ordner>   # Filmgröße, für Hände und Gesichter
+node engine/render.mjs <id> --film                                  # im Hintergrund; macht nach Abbruch weiter, nach Änderungen --neu
+```
+Der Film landet in `fertig/<id>.mp4`.
+
+**Meldungen**
+- Syntaxfehler kommen sofort mit Datei und Zeile, noch bevor der Browser startet. Fehler in einer Szene nennen Szene und Sekunde.
+- `Mensch.hand('l'): Ziel … 8 cm außer Reichweite`: Die Hand kommt nicht an, sie greift in die Luft. Nicht ignorieren; Abhilfe unter „Anfassen“.
 
 ## Qualitätsregeln
-- **Hook**: Bild 0,0 s zeigt schon die Sensation in Bewegung, kein ruhiger Aufbau.
-- Untertitel liegen bei 66 % Höhe. Gesichter, Hände und das Erklärobjekt gehören ins **obere 60 %** (Kameraziel eher tief setzen). Eigene Schrift im Bild nur kurz (Zahl, Maß), nie im Untertitelband, nie abgeschnitten.
-- Hauptobjekt groß: mindestens halbe Bildbreite. Viele Nahaufnahmen, Querschnitte, Röntgenblicke. Farbig, hell, klare Silhouette.
-- Kein leerer Hintergrund bei Alltagsszenen (Raum, Straße, Natur). Für Erklärungen `b.studio(farbe)`.
+- **Hook:** Das stärkste Bild steht in den ersten 2 Sekunden. Bild 0,0 s zeigt die Sensation schon in Bewegung.
+- Untertitel liegen bei 66 % Höhe. Gesichter, Hände und Erklärobjekt gehören ins **obere 60 %** (Kameraziel eher tief setzen). Eigene Schrift nur kurz (Zahl, Maß), nie im Untertitelband, nie abgeschnitten.
+- Drehende Muster (Räder, Deckel mit Noppen): je Bild (1/30 s) höchstens 0,45 eines Musterabstands weiterdrehen, sonst scheint das Rad rückwärts zu laufen.
+- Hauptobjekt mindestens halbe Bildbreite. Gesichter groß. Farbig, klare Silhouette.
+- Bei Alltagsszenen ein Ort aus dem Welt-Katalog, kein leerer Hintergrund. Für reine Erklärungen `b.studio(farbe)`.
 - Immer Bewegung: Kamera und Objekt. Harte Schnitte.
-- Nichts schwebt, nichts durchdringt sich, niemand geht durch Wände. Finger berühren, was sie halten (nah prüfen!); Arme nicht durch den Körper. Kopf max. 70° drehen.
-- Jede Person hat ein eigenes Gesicht, passende Kleidung zu Beruf, Ort, Zeit. Frauen haben lange Haare.
-- Tiere, Maschinen, Körperteile: anatomisch/technisch richtig (Zehenzahl, Schnabelform, Streifen …). Organische Formen mit `sdf` bauen (`netz` + `smin`), nicht aus Kugeln stapeln.
-- Eigene Bildideen. Keine Szenen, Figuren oder Gags aus fremden Videos nachbauen. Keine echten Markenlogos.
-- Nichts Blutiges, Verletzungen nur andeuten.
-- Behauptungen im Bild (Zahlen, Größen) nur, wenn sie in Skript oder Quellen stehen.
+- Nichts schwebt, nichts durchdringt sich, niemand geht durch Wände. Finger berühren, was sie halten. Kopf höchstens 70° drehen.
+- Jede Person hat ein eigenes Gesicht (`gesicht`) und Kleidung passend zu Beruf, Ort, Wetter und Zeit. Dieselbe Person behält im ganzen Video dieselben Angaben.
+- Helm- und Mützenschirme verdecken das Gesicht, sobald jemand nach unten schaut und die Kamera höher steht: Blick zur Kamera heben oder Kamera senken.
+- Tiere, Maschinen, Körperteile anatomisch und technisch richtig. Organische Formen mit `sdf` bauen, nicht aus Kugeln stapeln.
+- Eigene Bildideen, nichts aus fremden Videos nachbauen. Keine Markenlogos. Nichts Blutiges.
+- Zahlen im Bild nur, wenn sie in Skript oder Quellen stehen.
 
-## Vertrag von szene.js
+## Vollständiges Beispiel
+Lauffähig als `videos/<id>/szene.js`, wenn Satz 0 bis 2 existieren.
+
 ```js
-import {T,V,kf,lerp,clamp,stufe,raus,rein,feder,zufall,rausch} from 'fakten3d';
+// beispiel: ganze Datei
+import {T,V,kf,lerp,stufe,feder,zufall,griffziel,hinlangen} from 'fakten3d';
 import {Mensch} from 'mensch';
-import {netz,smin,smax,kugel,ellipsoid,kapsel,quader,faerben} from 'sdf';
+import * as W from 'welt';
+
+const LENA={gesicht:'Mirela',outfit:'warnweste',hut:{form:'bauhelm',farbe:'#f4f4f4'}};
+
 export default {
-  stimmung:'neugier',                       // neugier|spannung|lustig|dunkel (Musikbett)
-  szenen:[{name:'Hook', ab:{satz:0}, bau(b){ /* aufbauen */ return (t,u)=>{ /* t=Szenensekunden, u=0..1 */ } }},
-          {name:'…',   ab:{satz:3,wort:'Loch',nr:0,versatz:-.1}, bau(b){…}}],
-  ton:[{sfx:'whoosh', ab:{satz:1}, vol:.5, versatz:0}]
-}
+  stimmung:'neugier',                       // Musikbett: neugier|spannung|lustig|dunkel
+  szenen:[
+    {name:'Zeigt auf uns', ab:{satz:0}, bau(b){
+      const w=W.strasseStadt(b,{stand:'gehweg',zeit:'mild'}), m=new Mensch(LENA); b.add(m);
+      m.position.set(...w.plaetze.mitte); b.aufheller(.6);
+      return t=>{
+        m.gestik('erklaeren',t,{mimik:false});
+        m.schau([.4,1.6,3],.9); m.mimik('neugierig',1,{t}); m.reden(t,{worte:b.worte(0)});
+        b.fokus(m.kopf,{blende:.8});
+        b.kamera(kf(t,[[0,[.7,1.6,2.3]],[2,[.3,1.6,1.6]]]),[0,1.4,0],38,{t});
+      };
+    }},
+    {name:'Hebt die Kiste', ab:{satz:1}, bau(b){
+      b.studio('#7fb2c9');
+      const m=new Mensch(LENA), k=b.quader(.5,.34,.34,b.stoff('holz',{meter:true}),[0,.17,.42]); b.add(m);
+      return t=>{
+        k.position.y=.17+.45*stufe(.4,1.6,t); k.updateMatrixWorld(true);
+        // Griffpunkte an der Kiste, dann so weit bücken, bis beide Arme reichen
+        const G=[['l',1],['r',-1]].map(([n,s])=>[n,griffziel(k.localToWorld(V(s*.25,0,0)),[0,-.4,1],[-s,0,0])]);
+        hinlangen(m,s=>{m.pose({beugen:.1+1.05*s,tief:.05+.45*s,kopf:[-.3*s,0,0]});m.fuss('l',V(.17,0,0)).fuss('r',V(-.17,0,0))},G);
+        for(const [n,g] of G) m.hand(n,g.ziel,g).finger(n,.3);
+        m.schau([.3,1.1,2.4],.9); m.mimik('anstrengung',1,{t});
+        b.fokus(m.kopf); b.kamera([.9,1.2,3-.2*t],[0,.75,.1],40,{t});
+      };
+    }},
+    {name:'Zahl', ab:{satz:2}, bau(b){
+      b.studio('#f0c96a'); const s=b.schrift('60 cm',{hoehe:.19,pos:[0,1.5,0]});
+      b.funken([0,1.2,0],{start:.1,n:80});
+      return t=>{ s.scale.setScalar(Math.max(.001,feder(t/.4))); b.kamera([0,1.4,3-.1*t],[0,1.2,0],36,{t}); };
+    }}
+  ],
+  ton:[{sfx:'whoosh',ab:{satz:1},vol:.5,versatz:-.1},{sfx:'ding',ab:{satz:2},vol:.5}]
+};
 ```
-- **Der Tick darf keinen Zustand merken**: alles nur aus `t` berechnen (Bilder werden parallel und in beliebiger Reihenfolge gerendert). Kein `Math.random`, stattdessen `zufall(i,s)`.
-- `wort` matcht per Wortanfang im Satz, `nr` = wievieltes Vorkommen. In `bau`: `b.zeit(satz,wort,nr)` = Zeitpunkt in Szenensekunden, `b.dauer` = Szenenlänge.
-- Einheit Meter, y oben, Figuren schauen nach +z. Kleine Dinge (Fuß, Schnabel, Zelle) ruhig groß bauen (1 m) und als Makro filmen.
+
+- **Der Tick darf sich nichts merken:** alles nur aus `t` berechnen, Bilder werden parallel und in beliebiger Reihenfolge gerendert. Kein `Math.random`, kein `Date`; stattdessen `zufall(i,s)`.
+- `ab:{satz,wort,nr,versatz}`: `wort` ist ein Wortanfang im Satz, `nr` das wievielte Vorkommen (ab 0). Die Szene beginnt 0,06 s vor dem Wort, Szene 0 bei 0.
+- In `bau`: `b.zeit(satz,wort,nr)` = Zeitpunkt in Szenensekunden, `b.dauer` = Szenenlänge, `b.worte(satz)` = Wortzeiten für `m.reden`.
+- Einheit Meter, y oben, Figuren schauen nach +z, ihre linke Seite ist +x. Kleine Dinge (Fuß, Schnabel, Zelle) groß bauen (1 m) und als Makro filmen.
 
 ## Bühne `b`
-`licht({sonne:[x,y,z],farbe,staerke,umgebung,weite,ziel})` (weite = halbe Schattenfläche; bei Makro klein wählen) · `punkt(pos,farbe,staerke,weite)` · `himmel(oben,unten,{nebel})` · `studio(farbe)` · `hintergrund(farbe)`
-`mat(farbe,{rau,metall,lack})` · `stoff(name,{wdh,farbe,rau,metall})` mit beton asphalt erde sand gras holz dielen ziegel fliesen pflaster metall rinde · `glas(farbe,{deck})` · `leucht(farbe)`
-`quader(w,h,t,mat,pos,rot,{r,eltern})` · `kugel(r,mat,pos,eltern)` · `zylinder(r,h,mat,pos,rot,{oben,seg,offen,eltern})` · `rohr(punkte,r,mat,{seg,eltern,zu})` · `dreh(profil,mat,pos,rot)` (Drehkörper) · `form(punkte,tiefe,mat,pos,rot,{fase,loecher})` (Extrusion) · `netz(geo,mat,pos,rot,eltern)` · `boden(mat,größe)`
-`schrift(text,{hoehe,farbe,pos,immerVorn})` · `pfeil(von,nach,farbe,r)` · `viele(n,geo,mat,(i,t)=>({p:[x,y,z],r:[rx,ry,rz],s:1}))` → `.setze(t)` im Tick (Partikel, Tropfen, Menge; `null` = unsichtbar)
-`kamera(pos,ziel,fov,{t,wackeln,roll,schuettel})` **in jedem Tick aufrufen**. `b.s` Szene, `b.cam` Kamera, `b.add(obj)`.
-`kf(t,[[0,wert],[1,wert]])` weiche Keyframes (Zahl oder Array), `stufe(a,b,x)` Smoothstep, `feder(u)` Aufploppen, `raus/rein(u)` Easing.
+**Formen:** `quader(w,h,t,mat,pos,rot,{r,eltern})` · `kugel(r,mat,pos,eltern)` · `zylinder(r,h,mat,pos,rot,{oben,seg,offen,eltern})` · `rohr(punkte,r,mat,{seg,eltern,zu})` · `dreh(profil,mat,pos,rot)` (Profil von unten nach oben = Außenfläche, umgekehrt = Innenwand) · `form(punkte,tiefe,mat,pos,rot,{fase,loecher})` · `netz(geo,mat,pos,rot,eltern)` · `boden(mat,größe)` · `schrift(text,{hoehe,farbe,pos,immerVorn})` · `pfeil(von,nach,farbe,r)` · `viele(n,geo,mat,(i,t)=>({p,r,s}))`, im Tick `.setze(t)`; `null` = unsichtbar. `b.add(obj)`, `b.s` Szene, `b.cam` Kamera.
 
-### Bühne: Bild, Licht, Stoffe, Effekte, Fahrten (V2)
-- **Umgebung:** `b.umgebung('park'|'studio'|'sonnenuntergang'|'nacht'|…,{staerke,drehung,hintergrund})`, vor `licht()`. `hintergrund:.08` zeigt das Panorama weichgezeichnet. Namen in `UMGEBUNGEN`. `himmel(oben,unten,{umgebung,wolken:0–1})`.
-- **Licht:** `licht({…,weich:5,kante:.35})` bringt Führungslicht, Umgebung als Fülllicht und Kantenlicht mit. `weite` und `ziel` eng um das Motiv legen, sonst werden Schatten grob. Bei Gegenlicht oder Nacht `b.aufheller(.7)` für Gesichter.
-- **Stoffe:** `stoff(name,{meter:true})` legt den Stoff in echter Größe auf (empfohlen; `wdh` geht weiter). `meter:.6` = kleiner, dazu `farbe,rau,tiefe,metall,nass:0–1`. Namen in `STOFFE`, u. a. marmor putz fels moos laub schnee leder textil holzparkett blech gusseisen rost papier haut fell sichtbeton kies klinker nussbaum riffelblech leinen samt teppich karton.
-- `glas(farbe,{deck,brechung})`: `brechung:true` nur für Großaufnahmen (rendert die Szene zweimal). `wasser(w,t,pos,{farbe,tief,wellen})`. `leucht(farbe,staerke)` strahlt mit Bloom.
-- **Bild:** `b.look('neutral'|'neugier'|'lustig'|'spannung'|'dunkel'|'warm'|'kalt'|'alt')`. `b.fokus(objekt|[x,y,z],{blende})`: Schärfe, `blende` 0 = alles scharf, .8 = Vorgabe, 2+ = starkes Bokeh. Ohne `fokus` liegt die Schärfe auf dem Kameraziel. `b.dunst(farbe,{dichte,hoehe,sonne})`, `b.blende(farbe,anteil)`.
-- **Effekte** (in `bau` aufrufen, laufen danach von selbst mit der Szenenzeit): `explosion(pos,{start,groesse})` `feuer(pos,{groesse})` `rauch` `funken` `spritzer` `staub` `staubwolke` `konfetti` `regen({staerke})` `schneefall` `strahl` `nebel`. Eigene Teilchen: `b.teilchen(n,'ballen'|'strich'|'tropfen'|'punkt'|'zettel',(i,t)=>({p,s,a,c}))`.
-- **Fahrten** (im Tick statt `kamera`): `b.fahrt('orbit',t,{ziel:[0,1.3,0],abstand:3.4,hoehe:.2,winkel:.4,dauer:3,fov:32,kurve:'weich'})`. Arten: orbit kran zoomcrash schwenk reissschwenk hand anflug rueckzug vertigo topdown enthuellung. Kurven: weich linear rein raus knall ueber feder. Bei zoomcrash und reissschwenk kommt Bewegungsunschärfe dazu. Beim zoomcrash `ziel` auf Augenhöhe legen, sonst ist der Kopf angeschnitten.
-- Eigene Testseiten: nach dem Aufbau `await b.bereit()`, dann je Bild `b.zeichne(t)` statt `renderer.render`.
+**Stoffe:** `stoff(name,{meter:true,farbe,rau,tiefe,metall,nass})` legt den Stoff in echter Größe auf. Namen in `STOFFE`, u. a. beton asphalt erde sand gras holz dielen ziegel fliesen pflaster marmor putz fels moos schnee leder textil blech gusseisen rost papier kies riffelblech leinen karton. `mat(farbe,{rau,metall,lack})` · `glas(farbe,{deck,brechung})` (`brechung` nur für Großaufnahmen, rendert doppelt) · `leucht(farbe,staerke)` · `wasser(w,t,pos,{farbe,tief,wellen})`.
+
+**Licht:** Orte aus `welt.js` bringen Licht mit. Sonst `licht({sonne:[x,y,z],farbe,staerke,umgebung,weite,ziel,weich,kante,karte})`.
+- `weite` = halbe Schattenfläche, `ziel` = ihre Mitte. Eng ums Motiv legen, bei Makro klein. Ab `weite` über 10 nimmt die Bühne von selbst eine 4096er Schattenkarte; Lichtabstand und Reichweite wachsen mit. `karte:2048` erzwingt die kleine.
+- `aufheller(.7)` für Gesichter bei Gegenlicht oder im Hausschatten, `punkt(pos,farbe,staerke,weite)` für Lampen.
+- `umgebung('park'|'studio'|'sonnenuntergang'|'nacht'|…,{staerke,drehung,hintergrund})` vor `licht()`. `himmel(oben,unten,{nebel,umgebung,wolken})` · `studio(farbe)` · `hintergrund(farbe)` · `dunst(farbe,{dichte,hoehe,sonne})`.
+- Bei Stadtstraßen die Sonne längs der Straße stellen, sonst stehen Figuren im Hausschatten: `W.strasseStadt(b,{zeit:'mild',himmel:{sonne:[-.35,.44,.62]}})`.
+
+**Optionen an Orten und Look:** `decke:false` (Innenräume ohne Decke, z. B. für Blick von oben) · `aussicht:'echt'` (Fenster von Kabine und Flugfenster) · `schilder:'de'|'en'|false` (strasse1900) · `blick:[x,z]`, `pos:[x,y,z]` (Orte im Freien drehen, verschieben) · `himmelswelt(b,{nebelWeite,wolkenArt:'natur',wolkenHinten})` · `look(name,{farbtreu,bloom})`. Eigene Tafeln direkt vor der Kamera brauchen `layers.set(1)`, sonst werden sie unscharf. `b.studio` hat den Boden immer bei y=0.
+
+**Reihenfolge:** `film.html` ruft den Tick je Bild zweimal auf, damit Blicke zur Kamera die Kamera dieses Bildes kennen. Ein Tick darf deshalb nichts aufaddieren, nur aus t rechnen.
+
+**Kamera** (in jedem Tick genau eins davon): `kamera(pos,ziel,fov,{t,wackeln,roll,schuettel})` oder `fahrt(art,t,{ziel,abstand,hoehe,winkel,dauer,fov,kurve})`. Arten: orbit kran zoomcrash schwenk reissschwenk hand anflug rueckzug vertigo topdown enthuellung. Kurven: weich linear rein raus knall ueber feder.
+`fokus(objekt|[x,y,z],{blende})`: 0 alles scharf, .8 Vorgabe, ab 2 starkes Bokeh. Ohne `fokus` ist das Kameraziel scharf. `look('neutral'|'neugier'|'lustig'|'spannung'|'dunkel'|'warm'|'kalt'|'alt')` · `blende(farbe,anteil)`.
+
+**Effekte** (in `bau` aufrufen, laufen von selbst): `funken(pos,{start,dauer,n,tempo,auf,leben,groesse,richtung,boden})` · `staubwolke(pos,{start,groesse,n,farbe,dauer})` · `staub({mitte,groesse,n,hell})` · `rauch` · `feuer` · `explosion(pos,{start,groesse})` · `spritzer` · `konfetti` · `regen({staerke})` · `schneefall` · `strahl(von,nach,{r1,r2,staerke})` · `nebel`. Eigene Teilchen: `teilchen(n,'ballen'|'strich'|'tropfen'|'punkt'|'zettel',(i,t)=>({p,s,a,c}))`. Staubwolken sollen Hände und Gesicht nicht zudecken: `groesse` klein halten.
+
+**Loch oder Querschnitt:** `b.ausschneiden(gruppe,[x0,x1,z0,z1],{von,bis})` schneidet einen Quader aus allen Netzen einer Gruppe, z. B. ein Loch in die Straße. Das Innere (Wände, Boden, Schichten) baut man selbst dazu, sonst sieht man den Himmel; Muster dafür: `schacht` und `querschnitt` in `videos/11-gullydeckel/szene.js`.
+```js
+// beispiel: in bau(b)
+const ort=W.strasseStadt(b,{stand:'fahrbahn'});
+b.ausschneiden(ort,[-.6,.6,-.6,.6],{von:-1,bis:.2});
+```
+
+**Rechnen:** `kf(t,[[0,wert],[1,wert]])` weiche Keyframes (Zahl oder Array) · `stufe(a,b,x)` Smoothstep · `feder(u)` Aufploppen · `raus/rein(u)` · `lerp` · `clamp` · `rausch`.
+Eigene Testseiten: nach dem Aufbau `await b.bereit()`, dann je Bild `b.zeichne(t)`.
 
 ## Mensch
-`new Mensch({haut:'hell|mittel|oliv|braun|dunkel', haar:'kurz|scheitel|locken|lang|zopf|glatze', haarfarbe, auge, frau, bauch:0–1, breit, groesse, oben, unten, schuhe, aermel:'kurz|lang|ohne', hose:'lang|kurz', rock, jacke:farbe, bart:'voll|schnauz', kiefer, nase, wange, lippen (≈1), brille})`
-Pro Tick zuerst Körper, dann Hände, dann Kopf/Gesicht:
-`stehen(t,{beugen,tief,drehen,neigen})` | `gehen(phase,{laenge,rennen,beugen})` (1 Phase ≈ 1,24 m; Position selbst mitführen) | `sitzen(t,sitzhöhe)` | `pose({...})` + `fuss('l',ziel)`
-`hand('l'|'r', weltziel(Handgelenk), {ellbogen, finger:[richtung], flaeche:[richtung der Handfläche]})` · `finger('l',0–1,{zei,mit,rin,kle,dau})` · `handpunkt('l')` = Punkt vor der Handfläche (Dinge dort anheften) · `griff('l')` = Knochen zum Einhängen
-`schau(weltziel,anteil)` · `mimik({offen,laecheln,lid,braue,zorn,blick})` · `blinzeln(t)` als `lid`. Weltpunkt relativ zur Figur: `m._p(x,y,z)`. Links der Figur = +x.
-Kopfschmuck an `m.kopf` hängen (Ursprung Kopfmitte, Schädelradius ≈ .1; Haar braucht ≈ .125). Figuren kosten 1–2 s Aufbau, gleiche Optionen sind gecacht.
+```js
+// beispiel: in bau(b)
+const a=new Mensch({gesicht:17,outfit:'anzug'});                          // Person 0–59 oder Name, siehe V2_ANDOCKEN.md
+const c=new Mensch({gesicht:'Mirela',outfit:'bauarbeiter',farben:{}});    // Kleidung: KATALOG_KLEIDUNG.md
+const d=new Mensch({haut:'dunkel',haar:'locken',oben:'#e0a52e',unten:'#2c3442'}); // alte Angaben gehen weiter
+```
+Weitere Regler: `frau alter groesse gewicht muskel bauch haar haarfarbe bart auge brille hut`. Eine Figur kostet 1–2 s Aufbau, gleiche Angaben sind zwischengespeichert.
 
-## SFX
-alarm blubb bohren boing ding falsch flamme grollen herz holz huf klack klick klirr knack knall kratzen lachen matsch metall motor naehen platsch plopp puff richtig schlag schnitt schritt spannung spritz tick trommeln whoosh wind wumms zisch
-8–16 Einsätze pro Video, vol .3–.7, auf Schnitte und sichtbare Aktionen.
+**Reihenfolge je Tick:** Körper → `gestik` → `hand` → `finger` → `schau` → `mimik` → `reden`. Wer den Rumpf nach der Hand bewegt, verschiebt die Hand.
+- Körper: `stehen(t,{beugen,tief,drehen,neigen})` | `sitzen(t,sitzhöhe)` | `pose({beugen,tief,kopf})` + `fuss('l',Bodenpunkt)` | `gehen(phase,{laenge,rennen,beugen})`. Beim Gehen den Weg mitführen, sonst rutschen die Füße: `m.position.z=m.gehWeg(phase,{laenge})`, umgekehrt `m.gehPhase(weg)`.
+- `gestik(name,t,{mimik})`, `mimik(name,stärke,{t})`, `mimikFolge`, `reden`: `KATALOG_SCHAUSPIEL.md`. `gestik` bringt passende Mimik mit, mit `mimik:false` nicht.
+- `schau(weltziel,anteil)` dreht Augen und Kopf.
+- `m._p(x,y,z)` = Weltpunkt aus Figurkoordinaten, `m._r_(x,y,z)` = Richtung. Damit passt eine Haltung zu jeder Größe und Drehung.
+- Dinge an die Figur hängen: `m.kopf`, `m.griff('r')`. Kopfbedeckungen als `hut` angeben, dann wird das Haar angepasst.
+
+### Anfassen
+`hand(n,ziel,{finger,flaeche,ellbogen})` setzt das **Handgelenk**, nicht die Finger. Deshalb:
+- `griffziel(P,finger,flaeche,{vor:.085,ab:.03})` rechnet einen Berührpunkt `P` in das Handgelenkziel um. `finger` = Richtung der Finger, `flaeche` = wohin die Handfläche zeigt (zum Gegenstand hin). `vor` = Abstand Handgelenk–Berührpunkt entlang der Finger, `ab` = Dicke der Hand; mit Handschuhen .032.
+- `hinlangen(m,haltung,ziele)` sucht die bequemste Haltung, in der die Arme reichen. `haltung(s)` stellt die Figur: s=0 aufrecht, s=1 tief gebückt. Reicht auch s=1 nicht, die Figur näher stellen (Armreichweite etwa .53 m ab Schulter bis Handgelenk, bei 1,68 m etwa .47 m).
+- `finger(n,0–1,{zei,mit,rin,kle,dau,spreiz})`: 0 gestreckt, 1 Faust; `dau` negativ = Daumen ab. Flach auflegen .05–.15, Kante umgreifen .5, Kette oder Stange .9.
+- `handpunkt('l')` = Punkt vor der Handfläche, um lose Dinge anzuheften.
+- Danach immer in `--breite 1080` ansehen.
+
+## Ton
+SFX: alarm blubb bohren boing ding falsch flamme grollen herz holz huf klack klick klirr knack knall kratzen lachen matsch metall motor naehen platsch plopp puff richtig schlag schnitt schritt spannung spritz summen tick trommeln whoosh wind wumms zisch.
+8–16 Einsätze pro Video, `vol` .3–.7, auf Schnitte und sichtbare Aktionen.
+
+## Von v1 auf v2 umstellen
+Alte Szenen laufen ohne Änderung (geprüft mit der v1-Fassung von `11-gullydeckel`). Weil die Figur andere Maße hat, müssen aber alle Kontakte neu angesehen werden.
+
+**Maße** (Standardfigur in `pose({})`, Meter, gemessen; v1 → v2):
+
+| | Mann 1,80 | Frau 1,68 |
+|---|---|---|
+| Kopfmitte `m.kopf`, Höhe | 1.645 → 1.710 | 1.535 → 1.581 |
+| Kopfmitte nach vorn (z) | .01 → .07 | .01 → .03 |
+| Schulter `oa_`, Höhe | 1.39 → 1.46 | 1.30 → 1.35 |
+| Schulter, seitlich | .166 → .193 | .155 → .162 |
+| Hüftgelenk `os_`, Höhe | .92 → .98 | .86 → .88 |
+| Oberarm + Unterarm | .270+.245 → .261+.268 | .252+.229 → .244+.222 |
+| Oberschenkel + Unterschenkel | .425+.411 → .440+.452 | .397+.383 → .391+.398 |
+
+Folgen: Kameraziele auf Gesichter 5–7 cm höher. Bei Männern reicht der Arm 1,5 cm weiter, bei Frauen 1,5 cm kürzer, die Schulter sitzt höher: Griffe am Boden brauchen mehr Beugung (`hinlangen`). Figuren mit `gesicht` bringen eigene Größe und Statur mit und weichen ab.
+
+**Hände**
+- Unverändert: `hand()` zielt aufs Handgelenk; `handpunkt(n)` liegt 8 cm fingerwärts und 3 cm vor der Handfläche, mal Figurgröße.
+- Die Ruhehaltung der Arme ist anders (Hand weiter vorn und innen). Wer nur eine Hand setzt, prüft die andere.
+- `finger`: `dau` negativ und `spreiz` sind neu. Die Finger schließen anders als in v1: jeden Griff nah ansehen und den Wert anpassen.
+- Zu weite Ziele zieht erst das Schlüsselbein nach, dann kommt die Meldung in der Konsole.
+- `m.scale.multiplyScalar()` wird in der Armrechnung berücksichtigt; Maße dann mit dem Faktor malnehmen.
+
+**Interne Zugriffe**
+- `m.k`: 74 statt 47 Knochen. Neu u. a. Schlüsselbein `sb_`, Schulterblatt `sg_`, Hals `hals2`, Verdrehungsknochen, Zehen. Alte Namen gelten weiter, die Ruhedrehungen nicht: keine festen Winkel auf Knochen schreiben, sondern `pose`, `hand`, `fuss` benutzen.
+- `m.teile.*` sind Skin-Netze in Ruhelage; ihre Punkte liegen nicht in der Pose. Szenen, die daraus Kleidung berechnet haben (Mantel, Weste, Kittel), auf `outfit`/`teile` umstellen.
+- `m.teile.oben`, `.unten`, `.schuhe` zeigen auf die äußersten Stücke. Einfärben über `farben`, nicht über das Material.
+- Selbst gebaute Helme und Hüte an `m.kopf` durch `hut` ersetzen, sonst schaut Haar heraus.
+
+**Bühne und Bild**
+- Selbst gebaute Straßen, Räume, Himmel durch Orte aus `welt` ersetzen.
+- `licht({weite})` über 10 hatte in v1 abgeschnittene, grobe Schatten; das ist behoben, eigene Umgehungen können weg.
+- Nach dem eigenen Rendern nicht mehr `renderer.render`, sondern `b.zeichne(t)` (Schärfe, Bloom, Look).
+- `wort` trifft jetzt zuerst Wortanfänge, erst dann Treffer mitten im Wort. Steht das Wort nicht im Satz, bricht das Rendern mit einer Meldung ab.
+- Untertitel enden am Szenenschnitt, wenn ihr letztes Wort dort gesprochen ist.
+
+**Reihenfolge beim Umstellen:** Szene unverändert rendern → Konsolenmeldungen zu Händen beheben → Figuren auf `gesicht` + `outfit` → Ort aus `welt` → `gestik`, `mimik`, `reden` → Schärfe, Look, Effekte.
+Alte Figur zum Vergleich: `engine/mensch_v1.js`.
 
 ## Abgabe
 Nur die eigenen Ordner `videos/<id>/` und `fertig/<id>.mp4` anfassen. Fehler in `engine/` nicht selbst ändern (andere bauen parallel darauf), sondern in `szene.js` umgehen und im Bericht nennen. `git add` nur diese Pfade. Vor dem Push: `git pull --no-rebase --no-edit origin <branch>`. Nichts auf YouTube o. Ä. hochladen.

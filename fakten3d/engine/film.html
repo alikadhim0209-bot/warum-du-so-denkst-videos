@@ -6,19 +6,30 @@ const q=new URLSearchParams(location.search),id=q.get('id'),W=+q.get('w')||1080,
 await document.fonts.load('900 100px Montserrat');
 const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});r.setSize(W,H);document.body.append(r.domElement);
 const u=document.createElement('canvas');u.width=W;u.height=H;document.body.append(u);const g=u.getContext('2d');
+window.fehler=null;addEventListener('error',e=>window.fehler??=String(e.error?.stack||e.message)+(e.filename?'\n    '+e.filename+':'+e.lineno+':'+e.colno:''));
+try{
 const Z=await (await fetch(`/videos/${id}/timing.json`)).json();const film=(await import(`/videos/${id}/szene.js`)).default;
-const wort=(s,f,n=0)=>{const l=Z.saetze[s].woerter.filter(w=>w.w.toLowerCase().includes(f.toLowerCase()));if(!l[n])throw new Error(`Wort "${f}" nicht in Satz ${s}: ${Z.saetze[s].text}`);return l[n]};
+// Wortanfang zählt; nur wenn es den n-ten so nicht gibt, Treffer mitten im Wort (alte Szenen)
+const wort=(s,f,n=0)=>{if(!Z.saetze[s])throw new Error(`Satz ${s} gibt es nicht (0–${Z.saetze.length-1})`);const q=f.toLowerCase(),W=Z.saetze[s].woerter,a=W.filter(w=>w.w.toLowerCase().replace(/^[^\p{L}\p{N}]+/u,'').startsWith(q)),l=a[n]?a:W.filter(w=>w.w.toLowerCase().includes(q));if(!l[n])throw new Error(`Wort "${f}" nicht in Satz ${s}: ${Z.saetze[s].text}`);return l[n]};
 const zeit=a=>typeof a==='number'?a:a.wort?wort(a.satz,a.wort,a.nr||0).start+(a.versatz||0):Z.saetze[a.satz].start+(a.versatz||0);
 const SZ=film.szenen.map((s,i)=>({...s,von:i===0?0:Math.max(0,zeit(s.ab)-.06)}));SZ.forEach((s,i)=>s.bis=SZ[i+1]?SZ[i+1].von:Z.dauer);for(const s of SZ)if(s.bis<=s.von)throw new Error('Szenen nicht in Reihenfolge bei '+s.von);
 window.DAUER=Z.dauer;window.SZENEN=SZ.map(s=>[s.von,s.bis,s.name||'']);window.TON=(film.ton||[]).map(t=>({...t,zeit:zeit(t.ab)+(t.versatz||0)}));window.STIMMUNG=film.stimmung||'neugier';
 // Untertitel-Gruppen: 1–3 Wörter
 const G=[];for(const s of Z.saetze){let c=[];const fertig=()=>{if(c.length)G.push(c);c=[]};s.woerter.forEach((w,i)=>{const l=c.reduce((a,x)=>a+x.w.length+1,0);if(c.length&&(l+w.w.length>15||c.length>=3))fertig();c.push(w);if(/[,.?!:]$/.test(w.w))fertig()});fertig()}
 const GE=G.map((c,i)=>({w:c,von:c[0].start,bis:Math.min(G[i+1]?G[i+1][0].start:1e9,c[c.length-1].ende+.35)}));
-function untertitel(t){g.clearRect(0,0,W,H);if(!UT)return;const c=GE.find(c=>t>=c.von-.02&&t<c.bis);if(!c)return;const k=W/1080;let fs=96*k;const F=s=>`900 ${s}px Montserrat`;g.font=F(fs);const ws=c.w.map(w=>w.w.replace(/[.,:]$/,'').toUpperCase());let b=g.measureText(ws.join(' ')).width;const max=W*.86;if(b>max){fs*=max/b;g.font=F(fs);b=g.measureText(ws.join(' ')).width}
+// Untertitel endet am Szenenschnitt, wenn das letzte Wort dort schon gesprochen ist
+for(const g of GE){const e=g.w[g.w.length-1].ende;for(const s of SZ)if(s.von>e-.12&&s.von<g.bis)g.bis=s.von}
+// Lange Zahlwörter erscheinen im Untertitel als Ziffern, gesprochen bleibt das Wort.
+const ZAHLEN={neunzehnhundertdreiundsiebzig:'1973',neunzehnhundertfünfzig:'1950',zweitausendeins:'2001',neunzehntausend:'19.000',neuntausend:'9.000',hunderttausend:'100.000',hundertzwanzig:'120',zweihundert:'200',fünfundsiebzig:'75',achtundzwanzig:'28',einundzwanzig:'21'};
+const ziffern=w=>{const m=/^([\p{L}]+)([^\p{L}]*)$/u.exec(w),z=m&&ZAHLEN[m[1].toLowerCase()];return z?z+m[2]:w};
+function untertitel(t){g.clearRect(0,0,W,H);if(!UT)return;const c=GE.find(c=>t>=c.von-.02&&t<c.bis);if(!c)return;const k=W/1080;let fs=96*k;const F=s=>`900 ${s}px Montserrat`;g.font=F(fs);const ws=c.w.map(w=>ziffern(w.w.replace(/[.,:]$/,'')).toUpperCase());let b=g.measureText(ws.join(' ')).width;const max=W*.86;if(b>max){fs*=max/b;g.font=F(fs);b=g.measureText(ws.join(' ')).width}
   const p=Math.min(1,(t-c.von+.02)/.12),z=.82+.18*(1-(1-p)**3)+.05*Math.sin(p*Math.PI);g.save();g.translate(W/2,H*.665);g.scale(z,z);g.lineJoin='round';g.textBaseline='middle';let x=-b/2;const sp=g.measureText(' ').width;
   ws.forEach((w,i)=>{g.lineWidth=fs*.24;g.strokeStyle='#0b0b0b';g.strokeText(w,x,0);x+=g.measureText(w).width+sp});x=-b/2;ws.forEach((w,i)=>{const a=t>=c.w[i].start-.03&&(i===ws.length-1||t<c.w[i+1].start-.03);g.fillStyle=a?'#ffd21f':'#fff';g.fillText(w,x,0);x+=g.measureText(w).width+sp});g.restore()}
 let akt=-1,cur=null;
-window.bild=async(t)=>{let i=SZ.findIndex(s=>t<s.bis);if(i<0)i=SZ.length-1;const s=SZ[i];if(i!==akt){if(cur)cur.b.s.traverse(o=>{o.geometry&&!o.isSkinnedMesh&&o.geometry.dispose?.()});const b=new Buehne(r,W,H);b.stimmung=film.look||film.stimmung||'neugier';b.zeit=(satz,w,nr)=>(w?wort(satz,w,nr||0).start:Z.saetze[satz].start)-s.von;b.worte=satz=>(satz===undefined?Z.saetze.flatMap(x=>x.woerter):Z.saetze[satz].woerter).map(w=>({...w,start:w.start-s.von,ende:w.ende-s.von}));b.dauer=s.bis-s.von;const ret=await s.bau(b);await b.bereit();cur={b,tick:typeof ret==='function'?ret:ret.tick};akt=i}
-  const lt=t-s.von;cur.b.weltTicks?.forEach(f=>f(lt));cur.tick(lt,lt/(s.bis-s.von));cur.b.zeichne(lt,t);untertitel(t);return i};
+// Freigeben beim Szenenwechsel: nur was der Szene allein gehört. Puffer von Figuren sind zwischengespeichert und werden wieder gebraucht
+const GETEILT=new WeakSet(),puffer=g=>[g.index,...Object.values(g.attributes)].filter(Boolean),frei=s=>{const L=new Set();s.traverse(o=>{if(!o.geometry)return;let fig=o.isSkinnedMesh;for(let q=o;q&&!fig;q=q.parent)fig=!!q.skelett||!!q._schau;if(fig)puffer(o.geometry).forEach(a=>GETEILT.add(a));else L.add(o.geometry)});for(const g of L)if(!puffer(g).some(a=>GETEILT.has(a)))g.dispose();s.traverse(o=>o.shadow?.map&&(o.shadow.map.dispose(),o.shadow.map=null))};
+window.bild=async(t)=>{let i=-1;try{i=SZ.findIndex(s=>t<s.bis);if(i<0)i=SZ.length-1;const s=SZ[i];if(i!==akt){if(cur)frei(cur.b.s);akt=-1;const b=new Buehne(r,W,H);b.stimmung=film.look||film.stimmung||'neugier';b.zeit=(satz,w,nr)=>(w?wort(satz,w,nr||0).start:Z.saetze[satz].start)-s.von;b.worte=satz=>(satz===undefined?Z.saetze.flatMap(x=>x.woerter):Z.saetze[satz].woerter).map(w=>({...w,start:w.start-s.von,ende:w.ende-s.von}));b.dauer=s.bis-s.von;const ret=await s.bau(b);await b.bereit();cur={b,tick:typeof ret==='function'?ret:ret.tick};akt=i}
+  const lt=t-s.von;const an=lt/(s.bis-s.von);cur.tick(lt,an);cur.b.weltTicks?.forEach(f=>f(lt));cur.tick(lt,an); /* zweimal: der zweite Lauf kennt Kamera und Figuren dieses Bildes, das Ergebnis hängt so nicht vom vorigen Bild ab */cur.b.zeichne(lt,t);untertitel(t);return i}catch(e){e.message=`Szene ${i} "${SZ[i]?.name||''}" bei ${t.toFixed(2)} s: ${e.message}`;throw new Error(e.message+'\n'+(e.stack||'').split('\n').slice(0,4).join('\n'))}};
 window.AKT=()=>cur;window.R3=r;window.ok=1;
+}catch(e){window.fehler??=String(e.stack||e)}
 </script>

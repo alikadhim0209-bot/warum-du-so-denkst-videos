@@ -49,7 +49,7 @@ Eigener Ausdruck: `registriereAusdruck('hämisch', {r:{mouthSmileLeft:.8, browDo
 - `t` zählt ab Beginn der Geste: `m.gestik('winken', t - 1.2)`.
 - Allein aufgerufen stellt sie die Figur hin. Nach `m.gehen(...)` oder `m.sitzen(...)` im selben Bild legt sie sich nur auf Oberkörper, Arme und Kopf. `sitzend:true` oder `sitzend:.45` (Sitzhöhe in m) setzt die Figur.
 - `mimik:'freude'` tauscht den Ausdruck, `mimik:false` lässt das Gesicht in Ruhe.
-- `ding:false` ohne Requisite, `ding:meinObjekt` mit eigener.
+- `ding:false` ohne Requisite, `ding:meinObjekt` mit eigener. Bei Tasse, Apfel, Messer, Handy, Zahnbürste, Block, Stift, Schlüssel und Buch schließen sich die Finger von selbst, bis sie den Gegenstand berühren, auch bei eigener Form (gerechnet wird mit Quader, Zylinder oder Kugel je Netz). In eigenen Gesten: nach `ding` und `hand` `.greif('h','tasse')` aufrufen.
 - `ziel` ist ein Weltpunkt `[x,y,z]` oder Vektor.
 - „läuft einmal": mit Rückweg in den Stand. „hält an" und „Schleife": laufen unbegrenzt weiter, mit `dauer:3` geht die Figur bis Sekunde 3 zurück in den Stand. Die Spalte Dauer nennt die sinnvolle Mindestlänge im Bild.
 - Fortbewegung läuft auf der Stelle. Mitbewegen, sonst rutschen die Füße:

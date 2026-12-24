@@ -17,7 +17,7 @@ new Mensch({teile:['halbschuh',{schnitt:'hemd',farbe:'#cfe0f2',rein:true},{schni
 ```
 
 Angaben je Stück: `schnitt`, `farbe`, `farbe_z` (Bündchen, Kragen, Zweitstoff), `gewebe`, `muster`, `farbe2` (Musterfarbe), `rein`, `dick` (gleichmäßig weiter, in Metern).
-Die alten Angaben (`oben, unten, schuhe, aermel, hose, rock, jacke, brille`) gelten weiter und benutzen die neue Kleidung. `kleidung:'alt'` holt die Übergangskleidung zurück.
+Die alten Angaben (`oben, unten, schuhe, aermel, hose, rock, jacke, brille`) gelten weiter und benutzen die neue Kleidung.
 `m.teile.oben`, `.unten`, `.schuhe`, `.sohle` zeigen auf die äußersten Stücke, jedes Stück liegt zusätzlich unter seinem Schnittnamen (`m.teile.sakko`). `m.sohle` ist die Höhe der Schuhsohle. Hüte, Brillen und Kopfhörer stehen in `m.zubehoer`.
 Namenslisten: `OUTFITNAMEN, KLEIDERNAMEN(), SCHUHNAMEN, HUTNAMEN, BRILLENNAMEN, GEWEBE, MUSTER` aus `kleidung.js`.
 
