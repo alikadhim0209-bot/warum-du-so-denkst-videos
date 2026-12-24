@@ -135,3 +135,17 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 ## Lippen: Zeiten und Monster (Pflicht)
 - Die Messung schreibt nur `p` (je Laut). `a` und `b` der Wörter bleiben unverändert, denn daran hängen Schnitte, Untertitel und Geräusche.
 - `lippenpruefe.py` prüft nur die Steuerwerte. Bei Monstern mit hängendem Kiefer, Wunden am Mund oder Dauerlächeln zusätzlich Standbilder bei m/b/p ansehen. Bleibt ein Spalt, für dieses Gesicht den Kiefer weiter schließen.
+
+## Häufige Fehler aus der Endprüfung (Pflicht, vor dem Rechnen ansehen)
+Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert als Standbild prüfen, bei Bewegungen auch die Bilder dazwischen (1/24 s).
+- **Zuhören:** Wer nicht spricht, hat die Lippen zu. Kein halb offener Mund mit ineinandergeschobenen Zähnen, kein Lächeln bei Angst.
+- **Hände groß im Bild:** fünf ganze Finger mit Nägeln, Daumen sichtbar, Handgelenk gerade aus einem geschlossenen Bündchen. Gestreckte Finger, die nichts greifen, wirken aufgeklebt: lieber Faust oder echter Griff.
+- **Greifen:** Finger liegen von Anfang an um das Rohr, den Stab, die Zange. Sie fahren nicht hindurch und springen nicht um. Was gehalten wird, hängt ab dem ersten Bild fest an der Hand.
+- **Arme:** bleiben ganz im Raum (nicht durch Tür, Fenster, Dach), beide Arme sind erkennbar, kein Ellbogen neben dem Gesicht.
+- **Hand am Gesicht:** Kontur und Schatten zwischen Hand und Haut, Daumen verschmilzt nicht mit der Nase. Eine Hand vor dem Mund deckt beide Lippen.
+- **Schatten im Gesicht:** dunkler Hautton, nie schwarz, grau oder grün. Kein Kasten unter der Nase, kein Schatten, der wie ein Bart aussieht.
+- **Tränen:** dünn und durchsichtig, eine je Auge, sie laufen von oben nach unten und bleiben auf der Haut.
+- **Kleidung:** Haar, Kragen, Gurte und Taschen stoßen nicht durch Stoff oder Haut.
+- **Glas:** Hinter beschlagenem Glas keine Konturlinien, nur weiche Schatten.
+- **Untertitel:** liegen nie auf Augen oder Mund.
+- **Erzähltes sehen:** Was der Sprecher sagt (Wind, Klopfen, Aufhören, offene Tür), ist in genau diesem Moment zu sehen.
