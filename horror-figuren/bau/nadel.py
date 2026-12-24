@@ -160,7 +160,7 @@ def dunkler(h, d=.72): return '#' + ''.join('%02x' % int(int(h[i:i+2], 16)*d) fo
 @fig
 def frau():       # Anfang dreissig, dunkelbraune schulterlange Haare, weinroter Mantel, heller Schal, dunkle Jeans, Stiefeletten
     f = Figur(dict(name='Die Frau', makro=dict(gender=0, age=.46, muscle=.42, weight=.40, height=.52), form={**GROSS, 'head/head-oval': .8, 'nose/nose-point-up': .4, 'nose/nose-scale-horiz-decr': .4, 'chin/chin-width-decr': .4, 'mouth/mouth-lowerlip-volume-incr': .6, 'mouth/mouth-upperlip-volume-incr': .4, 'lr:cheek/cheek-bones-incr': .6}, strecken=dict(Neck=1.15), farben=dict(haut='#e9c6ae', lippe='#b4545a', wange='#dc8f80', ringstark=.35, ring='#94646c', nagel='#8e2f3c')))
-    f.striche_gesicht(ringe=1, wimpern=4, form='normal', brauen=.055, braue='#33201a').augen(rp=.13, ri=.41, iris='#5b7a46').mund(zahn='#f6f1e6')
+    f.striche_gesicht(jung=1, ringe=1, wimpern=4, form='normal', brauen=.055, braue='#33201a').augen(rp=.13, ri=.41, iris='#5b7a46').mund(zahn='#f6f1e6')
     f.haar(dict(pony=26, seite=-24, hinten=-44, langvorn=1.25, lang=1.0, farbe='#3a2219', breite=18, wild=.8, dicke=.13, bausch=.35, scheitel=22, stirn=40))
     f.kleid('toigo_wool_pants', ['#2a2c36']).kleid('toigo_ankle_boots_female', ['#3b2219'])
     mantel(f, '#8c2231', .19, 5.2, .22); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*.14; guertel(f, naht(f), '#3b2219', '#c9a550'); schal(f, '#e6dcc4'); return schalende(f, '#e6dcc4')
