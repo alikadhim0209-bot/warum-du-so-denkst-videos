@@ -5,6 +5,7 @@ import * as W from 'welt';
 import {Hand,F as FI,welt as hw,fingerSdf} from './hand.js';
 import {Faden,fadenMat,Knoten,weich,lichtGrund} from './teile.js';
 import {schaf} from './schaf.js';
+import {hookText} from './hooktext.js';
 const PI=Math.PI;
 export const MANN={gesicht:0,outfit:'hemd',farben:{hemd:'#4f86b8',hose:'#3a4250'}};
 // Gegenstand in die Faust: Griffachse (lokal +y) zeigt zur Daumenseite; lokal +z = Handfläche nach außen
@@ -19,20 +20,22 @@ function laib(b,pos){const g=new T.Group();b.add(g);g.position.set(...pos);const
 function kueche(b,o={}){const w=W.kueche(b,{tisch:false,...o});return w}
 function tischMitBrot(b,{z=.32,h=.75}={}){W.tisch(b,{l:1.5,t:.72,h,pos:[0,0,z],holz:'holz:#b98450'});W.brett(b,{b:.46,t:.27,pos:[.02,h,z-.12]});W.tasse(b,{pos:[.55,h,z+.12],farbe:'#d8553a'});W.frucht(b,{art:'tomate',pos:[-.44,h,z+.10]});W.frucht(b,{art:'tomate',pos:[-.53,h,z+.02]});W.obstschale(b,{pos:[.52,h,z-.15]})}
 const Z0=.95; // Aktionsebene vor der Hängelampe
-export function hookBrot(b){const D=b.dauer;kueche(b);const G=Z0;tischMitBrot(b,{z:G+.32,h:.97});const m=new Mensch(MANN);b.add(m);m.position.set(0,0,G-.34);const bz=G+.20,l=laib(b,[.12,.992,bz]);const me=brotmesser(b);const ts=.07;
+// vor=true: letzte Sekundenbruchteile vor Bild 0 (Schleife): dasselbe Bild, das Messer sägt noch
+export const hookVor=b=>hookBrot(b,true);
+export function hookBrot(b,vor=false){const D=b.dauer;if(!vor)hookText(b,'Wo bleibt der Faden?',{y:.07,breite:.92,wort:'Faden',bis:b.dauer+9});kueche(b);const G=Z0;tischMitBrot(b,{z:G+.32,h:.97});const m=new Mensch(MANN);b.add(m);m.position.set(0,0,G-.34);const bz=G+.20,l=laib(b,[.12,.992,bz]);const me=brotmesser(b);const ts=.07;
   b.staubwolke([-.0,1.02,bz+.03],{start:ts+.12,groesse:.07,n:8,farbe:'#e8cf9c',dauer:.7});const kr=b.viele(30,new T.IcosahedronGeometry(.0035,0),b.mat('#d9a861'),(i,t)=>{const a=t-ts-.06;if(a<0)return{p:[-.045+.05*zufall(i,1),1.002,bz-.06+.14*zufall(i,2)]};const v=[-.5+zufall(i,3),.6+.9*zufall(i,4),-.2+.9*zufall(i,5)];return{p:[-.02+v[0]*a*.6,Math.max(1.002,1.02+v[1]*a-4.9*a*a),bz+.02+v[2]*a*.4]}});
-  return t=>{const r=stufe(ts,ts+.12,t),z=stufe(ts+.15,ts+.42,t),s=t<ts?.032*Math.sin(t*17+.6):0;m.stehen(t,{beugen:.62-.22*z,drehen:-.03-.12*z});
+  return t0=>{const t=vor?t0-D:t0;const r=stufe(ts,ts+.12,t),z=stufe(ts+.15,ts+.42,t),s=t<ts?.032*Math.sin(t*17+.6):0;m.stehen(t,{beugen:.62-.22*z,drehen:-.03-.12*z});
     const ro=raus((t-ts)/.09);const hr=V(lerp(-.024,.070,r*r)-.20*z,lerp(1.088-.03*clamp(t/ts),1.145,ro)+.02*z,bz+lerp(-.225+s,-.16,r)-.05*z);m.hand('r',hr,{finger:[lerp(.05,.3,r),-1,lerp(-.02,.1,r)],flaeche:[1,.05,0],ellbogen:[-.7,.5,-.7]}).finger('r',.86,{dau:.75});
     const hl=V(.185,1.165,bz-.10).lerp(V(.215,1.30,bz-.10),z);m.hand('l',hl,{finger:[lerp(-.30,-.2,z),lerp(-.72,.9,z),lerp(.62,.3,z)],flaeche:[lerp(-.35,-.15,z),lerp(-.6,-.1,z),lerp(-.70,.9,z)],ellbogen:[.8,.6,-.6]}).finger('l',lerp(.36,.22,z),{dau:lerp(.05,-.1,z),spreiz:.4*z});
-    m.schau(z>.3?[.19,1.38,bz]:[.05,1.08,bz+.12],.45);m.mimikFolge(t,[[0,'schock',1.15]]);halte(me,m,'r',{a:.075,b:.026,c:.03,kipp:0});kr.setze(t);
-    const k=stufe(ts+.10,ts+.48,t),n=stufe(ts+.48,D,t);b.fokus([.05,1.2,bz-.08],{blende:.35});b.kamera([lerp(-.24,-.10,k),lerp(1.20,1.30,k),bz+lerp(.80,.86,k)-.12*n],[lerp(.05,.05,k),lerp(1.135,1.29,k),bz-.14],lerp(51,49,k),{t,schuettel:t>ts&&t<ts+.35?.005:0})}}
+    m.schau(z>.3?[.19,1.38,bz]:[.05,1.08,bz+.12],.45);m.mimikFolge(t,vor?[[-9,'konzentriert',.7]]:[[0,'schock',1.15]]);halte(me,m,'r',{a:.075,b:.026,c:.03,kipp:0});kr.setze(t);
+    const k=stufe(ts+.10,ts+.48,t),n=vor?0:stufe(ts+.48,D,t);b.fokus([.05,1.2,bz-.08],{blende:.35});b.kamera([lerp(-.24,-.10,k),lerp(1.20,1.30,k),bz+lerp(.80,.86,k)-.12*n],[lerp(.05,.05,k),lerp(1.25,1.37,k),bz-.14],lerp(55,51,k),{t,schuettel:t>ts&&t<ts+.35?.005:0})}}
 // Handgelenk so setzen, dass der Punkt vor der Handfläche auf ziel liegt
 function greif(m,n,ziel,op,{a=.07,b=.028,c=0,finger=.7,je={}}={}){const z=ziel.isVector3?ziel:V(...ziel);let p=z.clone();for(let i=0;i<3;i++){m.hand(n,p,op);p.add(z.clone().sub(m.handpunkt(n,a,b,c)))}m.hand(n,p,op).finger(n,finger,je);return m}
-export function hookDaumen(b){const D=b.dauer,G=Z0;kueche(b);tischMitBrot(b,{z:G+.32});const m=new Mensch(MANN);b.add(m);m.position.set(0,0,G-.34);laib(b,[.12,.772,G+.2]);const me=brotmesser(b);me.position.set(-.27,.785,G+.12);me.rotation.set(PI/2,0,1.2);
+export function hookDaumen(b){const D=b.dauer,G=Z0;hookText(b,'Wo bleibt der Faden?',{y:.07,breite:.92,wort:'Faden',bis:.80});kueche(b);tischMitBrot(b,{z:G+.32});const m=new Mensch(MANN);b.add(m);m.position.set(0,0,G-.34);laib(b,[.12,.772,G+.2]);const me=brotmesser(b);me.position.set(-.27,.785,G+.12);me.rotation.set(PI/2,0,1.2);
   return t=>{const w=Math.exp(-t*2.2),z=.010*Math.sin(t*34)*w;m.stehen(t,{beugen:.20+.10*Math.sin(t*7)*w,neigen:.05*Math.sin(t*5),drehen:.10});
     const li=m._p(.10,1.27+z,.27);m.hand('l',li,{finger:m._r_(-.78,.28,.35),flaeche:m._r_(-.25,.1,-1),ellbogen:m._r_(.9,-.7,.1)}).finger('l',.62,{dau:-.15,zei:.55});const T3=m.k.dau3_l.getWorldPosition(V());
     greif(m,'r',T3,{finger:m._r_(.55,.25,-.35),flaeche:m._r_(.2,-.1,-1),ellbogen:m._r_(-.9,-.7,.1)},{a:.075,b:.018,finger:.78,je:{dau:.55}});
-    m.schau(t<.55?T3:[.5,1.5,3],.7);m.mimikFolge(t,[[0,'schmerz',1.1],[.7,'schmerz',.9],[.95,'leidend',.8,.25]]);b.fokus(m.kopf);b.kamera([lerp(.36,.16,t/D),lerp(1.50,1.50,t/D),G+lerp(1.02,.86,raus(t/D))],[.02,lerp(1.36,1.38,t/D),G-.25],38,{t,schuettel:.004*w})}}
+    m.schau(t<.55?T3:[.5,1.5,3],.7);m.mimikFolge(t,[[0,'schmerz',1.1],[.7,'schmerz',.9],[.95,'leidend',.8,.25]]);b.fokus(m.kopf);b.kamera([lerp(.36,.16,t/D),lerp(1.50,1.50,t/D),G+lerp(1.02,.86,raus(t/D))],[.02,lerp(1.45,1.50,t/D),G-.25],42,{t,schuettel:.004*w})}}
 // ---------- Makrohände (1 Einheit = 10 cm) ----------
 const basis=(u,p)=>{u=u.clone().normalize();p=p.clone().addScaledVector(u,-p.dot(u)).normalize();return new T.Matrix4().makeBasis(u.clone().cross(p),u,p)};
 function richte(h,U,P,f=null){const s=h.links?-1:1,u=f?V(f.u[0]*s,f.u[1],f.u[2]):V(0,1,0),p=f?V(f.p[0]*s,f.p[1],f.p[2]):V(0,0,1);h.quaternion.setFromRotationMatrix(basis(V(...U),V(...P)).multiply(basis(u,p).transpose()));return h}
