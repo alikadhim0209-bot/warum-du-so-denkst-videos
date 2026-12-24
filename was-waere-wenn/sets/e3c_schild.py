@@ -10,7 +10,7 @@ KOORDINATEN (Meter; x rechts = hinaus ins Weite, -x = zum Dorf, y nach hinten, z
   Zaun           Linie y = 3.4 von x = 1 bis 37, Hoehe 1.08; seitlich von (1, 3.4) nach hinten bis (1, 30). Gatter bei x 12.6..15.4.
   Kuh            (4.6, 5), 1.9 m rundum frei. Traenke (alte Badewanne) bei (9.4, 7.6). Maulwurfshuegel bei (2.6, 9) und (7.2, 11).
   Standplaetze   du nach drei Schritten (2.4, 1.2); drei Schritte zurueck, am Schild (-.55, 1.2); Filz am Schild (-1.75, 1.35); auf dem Weg (-6, .9).
-  Laterne        (-9.8, 3.1), Bank (-6.9, 4.15), Hecke hinter dem Gehweg x -38..-11, Obstbaeume bei (-6.5, 11), (-13, 9), (-10.5, 17), (-19, 13).
+  Laterne        (-9.8, -3.1), Bank (-6.9, 4.15), Hecke hinter dem Gehweg x -38..-11, Obstbaeume bei (-6.5, 11), (-13, 9), (-10.5, 17), (-19, 13).
   Dorf           x -160..-84, y -45..80 auf einem flachen Huegel; Turm (Groesse 1.3, Uhr zum Schild gedreht) bei TURM = (-104, 30).
   Sueden (-y)    Wiese ohne Hindernisse bis y = -12 (Kameraplatz), dahinter Heuballen, Birken, Hecken, Scheune (-34, -75).
   Weite (+x)     Schlaengelstrasse, Felder, Hochsitz (46, 17), Hof (150, 32).
@@ -314,7 +314,7 @@ for x, y, r in ((2.6, 9, .3), (3.3, 9.5, .22), (7.2, 11, .32), (12.5, 13, .3), (
     ball(x, y, .02, r, mat('#8a5f3c', 1, noise=.3, noise_scale=8), scale=(1, 1, .55), lumpy=.35, sub=3)
 
 # ---------- Laterne, Bank, Kuebel (Dorfseite) ----------
-lamp_post(-9.8, 3.12, 3.5, on=True)
+lamp_post(-9.8, -3.12, 3.5, on=True)
 bench(-6.9, 4.15, 0, '#c4763c')
 for x in (-3.4,):
     cyl(x, 3.0, .1, .24, .36, mat('#d9693a', .8, noise=.08), r2=.31, bevel=.02)
