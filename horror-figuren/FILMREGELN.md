@@ -43,6 +43,9 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - **Rechter Arm:** In der Grundfigur saß das rechte Schultergelenk 2 cm falsch und die rechte Seite war anders am Skelett befestigt. Behoben in `bau/mensch.py` (rechts ist jetzt das Spiegelbild von links). **Jede Figur für einen neuen Film neu bauen**, alte `.glb`-Dateien haben den Fehler noch.
 - **Fingernägel** kommen automatisch aus `bau/figur.py`; Nagellack über `farben: nagel, nagelrand`. In jeder Nahaufnahme einer Hand ansehen.
 - **Gang** (`web/gang.js`), **Mund** (`web/lippen.js`), **Arme** (`web/bewegung.js`): keine eigenen Nachbauten im Filmskript. Vor dem Rendern mit `SEITE=spieltest node film/blatt.js …` als Bildfolge ansehen: linker und rechter Arm, voller Doppelschritt, ein gesprochener Satz in Nahaufnahme.
+- Was die Bausteine jetzt selbst können: Schrittlänge aus Tempo und Beinlänge (`weg.art`: gehen, schleichen, rennen, humpeln), Hände weichen Rumpf und anderen Händen aus, Mund schließt bei m/b/p und in Pausen. `tritte(weg, spieler)` gibt die genauen Zeiten der Fußaufsätze für die Schrittgeräusche.
+- **Darauf im Drehbuch achten:** großen Gesten und schnellen Griffen genug Zeit geben (unter 0,4 s wirkt der Arm gerissen); Figur mitdrehen statt den Kopf weit nach hinten; Taschenlampe in der Faust und Hand am Handy immer als Einzelbild prüfen.
+- Ältere Filme neu gerendert: Schrittgeräusche neu setzen, weil sich die Fußaufsätze leicht verschoben haben.
 
 ## Bild
 - Kein Loch in der Haarkappe, kein Flackern deckungsgleicher Flächen, kein heller Fleck auf der Stirn, kein Schatten im Gesicht, der wie ein Bart aussieht.
