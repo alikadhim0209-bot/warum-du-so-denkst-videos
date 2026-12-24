@@ -13,6 +13,9 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - **Schlüssel, Tür, Zettel:** Greifen, Drehen, Abziehen und Hochhalten sind einzelne, nachvollziehbare Schritte mit Kontakt zwischen Fingern und Gegenstand. Nichts springt in die Hand oder schwebt. Ist das nicht sauber hinzubekommen, Einstellung anders schneiden (Nahaufnahme, Ergebnis zeigen).
 - Telefonhörer: Hörmuschel am Ohr, Sprechmuschel zeigt auf den Mund.
 
+- **Gegenstände sind fest (Nutzer, 24.12.).** Eine Hand geht nie durch einen Gegenstand, sie greift richtig hinein oder herum: Daumen auf der einen, Finger auf der anderen Seite, sichtbarer Kontakt, nichts schwebt. Das gilt für alles: Lenkrad, Stift, Geldschein, Papier, Türklinke, Gurt, Tasse, Werkzeug, Lampe, Hörer, Handy. Ebenso gehen Hände, Arme und Beine nicht durch die andere Hand, den Körper, Kleidung, Tisch, Stuhl oder Wand; Füße stehen auf dem Boden, Sitzende sitzen auf der Fläche.
+- **Physik prüfen, bevor gerendert und bevor abgegeben wird:** jede Stelle, an der etwas berührt, gehalten, bewegt oder losgelassen wird, einzeln vergrößert ansehen (Anfang, Mitte, Ende der Berührung). Was fällt, liegt oder aufgeht, bewegt sich glaubhaft.
+
 ## Figuren
 - Jede Figur ist einzigartig: Gesicht, Alter, Haare, Körperbau, Kleidung. Gut und Böse sind sofort zu unterscheiden.
 - Mimik passt zu jedem Satz und wechselt innerhalb des Satzes. Augen beim Sprechen offen. Tränen klar als Tränen erkennbar (nicht wie Schminke), sie verschwinden nicht plötzlich.
