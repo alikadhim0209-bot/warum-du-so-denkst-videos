@@ -108,7 +108,7 @@ hand: { r: { ziel: griff, form: 'offen', vor: true, ellbogen: -1, zeig: 1.57, wi
 ```
 
 Der Schlauch-Arm biegt sich von selbst; ist das Ziel zu weit, streckt er sich (Cartoon). `ellbogen` 1/-1 kippt die Seite, `vor: true/false` zwingt den Arm vor/hinter den Kopf, `zeig` ist der Fingerwinkel, `winkel` dreht die Requisite.
-Nach `zeige()`: `f.hand('r')`, `f.kopfpunkt()`, `f.punkt(x, y)` liefern Weltpunkte (z. B. um 3D-Teile oder Funken anzusetzen).
+Nach `zeige()`: `f.hand('r')`, `f.kopfpunkt()`, `f.punkt(x, y)` liefern Weltpunkte (z. B. um 3D-Teile oder Funken anzusetzen). Vor dem ersten `zeige()` gelten die Punkte der stehenden Grundhaltung.
 
 ## 6. Requisiten
 

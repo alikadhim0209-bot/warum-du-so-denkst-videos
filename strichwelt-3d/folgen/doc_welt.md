@@ -53,9 +53,21 @@ Rueckgabe: `{ gruppe, hoehe(x, z), wasser(x, z), wege }`. Nur einmal je Ort aufr
 - Leute naeher als 1,7 m an der Kamera blenden weich aus. Trotzdem Kameraweg als `weg` oder `sperre` eintragen.
 
 ## Gut zu wissen
-- Stadt: Wagen kommen vom Platz bei x = -98, fahren z = +-1,6 und biegen bei x = 40 in die Querstrasse (+z) ab. Oestlich davon faehrt niemand.
+- Stadt: Wagen kommen vom Platz bei x = -98, fahren z = +-1,6 und biegen bei x = 40 in die Querstrasse (+z) ab. Zwischen dort und x = 133 faehrt niemand.
+- Stadt: Die Hauptstrasse laeuft in beiden Richtungen frei weiter (gebaut bis x = +-210, dahinter Fernstrasse bis zu den Huegeln). In der Achse steht nichts mehr: Fahrten und Blicke laengs der Strasse sind nach +x und -x moeglich. Wagen kommen dort aus den Seitenstrassen bei x = 133 und x = -144.
 - Geht der Ort mit `o.mische()` in eine andere Stimmung ueber, die Figuren mitnehmen: `l.licht('nacht')` ab der Mitte des Uebergangs.
+- **Nacht zu Tag ueberblenden** (`o.mische('tag', u)` oder `'morgen'`, `'nachmittag'`, `'mittag'`): Fenster, Laternen, Lichtkegel, Scheine, Leuchtschilder und die Tuerme der Fernwelt gehen zwischen u = 0,15 und 0,85 von selbst aus. Umgekehrt (Tag zu Nacht) gehen keine Lichter an: den Ort dann in der Nachtstimmung bauen und von dort mischen. Lampen, deren `intensity` die Szene selbst setzt, bleiben Sache der Szene.
+  Eigene Nachtlichter anmelden: `o.nachts(kegel(...))`, ebenso fuer `lichtflecken`, `scheine` und Netze. Eigenes im Stoff `'leucht'`: Tagfarbe mit `tag: 0x7288a8` angeben, sonst wird sie aus der Nachtfarbe geschaetzt.
+- **Wolken**: Orte mit hohen Haeusern koennen Wolken zusaetzlich hoch in den Himmel setzen: `new Ort(R, { wolkenOben: 36 })` (Grad ueber dem Horizont; die Stadt hat es schon).
 - Renderzeit je Bild (1080x1920, beide Module zusammen, geteilter Rechner): Vorstadt ca. +13 %, Stadt ca. +10 %, Autobahn ca. +15 %, Landstrasse ca. +7 %. Aufbau zusammen 0,1 bis 0,15 s, erstes Bild einmalig ca. 1 s laenger.
+
+## Tuschelinien hinter Rauch und Nebel
+Die Linien werden erst nach dem Bild gezeichnet; was durchsichtig ist, deckt sie von allein nicht ab.
+- Rauch, Staub, Qualm, Dampf aus `effekte.js` und der Qualm der Fahrzeuge (`qualm:`) unterdruecken die Linien dahinter selbst: im dichten Kern keine, am duennen Rand einzelne. Nichts weiter noetig.
+- Dunst: Linien laufen zwischen 0,35 x `far` und `far` (Meter) aus. `nebelabend` hat `far: 74` wie seine Nebelgrenze, alle anderen 130. Dichterer Dunst in einer Szene: `look: { ...o.look, far: 50 }` zurueckgeben. Mit `o.mische()` dagegen `o.look` selbst zurueckgeben oder je Bild neu lesen (`get look() {...}`): eine Kopie aus bau() macht den Uebergang von Farbe und Linien nicht mit. Linienwerte (`line`, `thick`, `far`), die eine Szene nicht nennt, stehen immer auf 0,62 / 1,15 / 130 und nicht mehr auf dem Wert der Szene davor.
+- Die flachen Nebelbaenke (`nebel()`, landstrasse) decken die Linien NICHT ab; sie liegen weit hinten, wo die Linien schon duenn sind. Stoert dort eine Linie: das Teil dahinter ohne Linie bauen (`fertig({ linie: false })` oder `userData.kind = 'noink'`).
+- Eigene durchsichtige Teile, die Linien verdecken sollen: `m.userData.kind = 'figure'` und `m.userData.idm` = ShaderMaterial, das `gl_FragColor = vec4(0., 0., -1., Tiefe)` schreibt und durchsichtige Stellen per `discard` auslaesst (Muster: `qualmMaske` in auto_teile.js). Tiefe = Abstand zur Kamera, was davor steht, behaelt seine Linie.
+- `Schwaden` (schwaden.js) und `Smoke` (world.js) haben diese Maske nicht; stattdessen `effekt.rauch`, `.staub`, `.dampf` nehmen.
 
 ## Ansehen
 `python3 bild.py . welt_schau 0,1,2 ../tmp_x.jpg --w 540 --q "ort=stadt&stimmung=nacht&sicht=auge,vier,hoch"`

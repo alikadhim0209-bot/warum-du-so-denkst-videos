@@ -152,5 +152,5 @@ pickup.zeige({ licht: Math.sin(t * 25) > 0 ? 2 : 0.3 }, t);
 
 - Ein ausfuehrlicher Wagen hat 150 000 bis 280 000 Dreiecke, Bauzeit 1 bis 2,5 s, kostet je Bild rund 0,5 s bei voller Breite. Hoechstens 3 ausfuehrliche Wagen je Szene, Rest mit `grob: true` (Bauzeit ca. 0,4 s, kaum messbare Bildzeit).
 - Wagen einmal in `bau()` bauen, nie in `zeige()`. `dellen` rechnet nur neu, wenn sich der Wert aendert.
-- Rauch und Lichthoefe sind durchsichtig: Tuschelinien dahinter bleiben sichtbar. Dichten Qualm neben oder hinter das Auto legen.
+- Dichter Qualm deckt die Tuschelinien dahinter ab, duenner Rand laesst einzelne durch. Lichthoefe sind durchsichtig: Linien dahinter bleiben sichtbar.
 - `car.js` mit `makeCar` bleibt unveraendert vorhanden, ist aber deutlich schlichter. Fuer neue Szenen `Fahrzeug` nehmen.

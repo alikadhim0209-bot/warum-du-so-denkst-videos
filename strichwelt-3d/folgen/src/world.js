@@ -52,7 +52,7 @@ export const MOODS = {
     wolken: [0xa9aecb, 0x6474a8, 0], decke: [0.42, 0xb0b4d0, 0x4a5890, 1.6],
     sun: 0xcfc6ee, sunI: 1.1, sky: 0x7c88d0, gnd: 0x4c4660, hemi: 1.0,
     fog: 0x9aa2c6, fogD: [7, 74], cloud: ['#a9aecb', '#6474a8'], sunPos: [-13, 15, -11],
-    look: { sat: 1.16, con: 1.1, lift: [0.004, 0.004, 0.04], expo: 1.0, vig: 0.3, bloom: 0.62, ink: 0x0a0a18 },
+    look: { sat: 1.16, con: 1.1, lift: [0.004, 0.004, 0.04], expo: 1.0, vig: 0.3, bloom: 0.62, ink: 0x0a0a18, far: 74 }, // far wie fogD: Tuschelinien enden im Dunst
     fig: 0xe2e0f4, env: 0.35, nacht: 1,
   },
   rain: {
@@ -83,6 +83,7 @@ export const MOODS = {
     fig: 0xfff2e2, env: 0.4,
   },
 };
+for (const k in MOODS) MOODS[k].look.far ??= 130; // Tuschelinien laufen von 0,35 * far bis far aus
 export const STIMMUNG = { tag: 'day', mittag: 'day', nachmittag: 'afternoon', sonnenuntergang: 'dusk', nacht: 'night', regen: 'rain', regenmorgen: 'rain', regennacht: 'rainnight', morgen: 'morning', nebelabend: 'mist' };
 export const stimmung = (n) => MOODS[n] || MOODS[STIMMUNG[n]] || MOODS.day;
 
