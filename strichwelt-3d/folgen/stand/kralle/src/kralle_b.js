@@ -7,8 +7,13 @@ import { parkende } from './aussen_verkehr.js';
 import { fernwelt } from './fernwelt.js';
 import { leben } from './leben.js';
 
-// Dales Wagen vor der Buehnentuer: schraeg auf den Gehweg geworfen, Nase zur Wand. Gemeinsam fuer alle Szenen ab 'one rainy night'
-export const WP = [4.0, 0.14, 7.25], WR = -0.35;
+// Dales Wagen genau vor der Buehnentuer (x 5,06 bis 6,94): dicht an der Wand, die Tuer schlaegt ans Blech. Gemeinsam fuer alle Szenen ab 'one rainy night'
+export const WP = [6.1, 0.14, 7.95], WR = -0.17;
+// Winkel weich drehen, immer den kurzen Weg
+export const drehe = (a, b, u) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return a + d * u; };
+export const zurKamera = (p, cam) => Math.atan2(-(cam.position.z - p[2]), cam.position.x - p[0]);
+// Gelb der Kralle leuchtet im Dunkeln nach, damit sie die hellste Farbe im Bild ist
+export const gelbHell = (kr, u) => { kr.gelb.emissive.setRGB(0.045 + 0.62 * u, 0.016 + 0.36 * u, 0.0 + 0.01 * u); kr.gelb.emissiveIntensity = 0.5 + 0.35 * u; };
 const c0 = Math.cos(WR), s0 = Math.sin(WR);
 export const amW = (x, y, z) => new V(WP[0] + x * c0 + z * s0, WP[1] + y, WP[2] - x * s0 + z * c0);
 export const RADP = amW(1.45, 0.37, -0.82); // Mitte des linken Vorderrads, dort sitzt die Kralle

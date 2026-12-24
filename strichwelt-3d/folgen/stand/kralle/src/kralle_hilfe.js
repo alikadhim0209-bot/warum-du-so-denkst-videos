@@ -5,7 +5,7 @@ import { klemm, weich, misch } from './folge.js';
 import { Ding } from './figur.js';
 import { flaeche, linie, kreis, text } from './figur_mal.js';
 import { zettelBild } from './requisiten.js';
-import { V, Bau, tafel } from './aussen_basis.js';
+import { V, Bau, tafel, hydrant } from './aussen_basis.js';
 export { klemm, weich, misch };
 export const an = (a, b, t) => klemm((t - a) / (b - a || 1e-6));            // linear 0..1
 export const rasch = (a, b, t) => { const u = an(a, b, t); return 1 - (1 - u) ** 3; }; // schnell los, weich an
@@ -92,7 +92,9 @@ export { effekt, requisite } from './effekte.js';
 import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, LOOKS } from './figur.js';
 export const GLAS = { glasFront: 0.35, glasSeite: 0.4 };
-export const limo = (o = {}) => new Fahrzeug('limo', { schild: 'PAYLTR', ...GLAS, ...o });
+// Die Auspuffrohre hingen frei unter der Stossstange: hoeher, weiter unter den Wagen und dunkel
+const ROHR = new THREE.MeshStandardMaterial({ color: 0x2b2c34, roughness: 0.5, metalness: 0.4 });
+export const limo = (o = {}) => { const a = new Fahrzeug('limo', { schild: 'PAYLTR', ...GLAS, ...o }), T = a.T; a.g.traverse((m) => { if (!m.isMesh || m.material !== a.m?.chrom) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, mx = (b.min.x + b.max.x) / 2, w = b.max.x - b.min.x, h = b.max.y - b.min.y; if (Math.abs(mx + T.L / 2 - 0.11) < 0.02 && w < 0.2 && h < 0.09 && b.max.y < T.sill + 0.12) { m.position.y += 0.045; m.position.x += 0.1; m.material = ROHR; } }); return a; };
 // Verwaltet, was in welcher Einstellung zu sehen ist: jedes Bild leer(), dann an(...)
 export class Buehne {
   constructor(o, licht) { this.o = o; this.licht = licht; this.L = []; this.F = new Map(); }
@@ -137,7 +139,7 @@ export const KX = 4.2, KZ = 8.1, RAD = [5.65, 0.51, 7.3];
 // Wortzeit: erstes Vorkommen nach der Filmzeit t0 (statt abzuzaehlen, das wievielte es ist)
 export const wort = (plan, s, t0 = 0) => { for (let n = 1; n < 40; n++) { const t = plan.an(s, n); if (t >= t0) return t; } throw new Error('Wort fehlt: ' + s); };
 // ---------- Papierbahn aus Strafzetteln (Einstellung 18) ----------
-const bahnTex = () => { const T = canvasTex(256, 1600, (c) => { [['#fff2a8', '$40'], ['#ffd0d4', '$110'], ['#fff2a8', '$60'], ['#ffe08a', '$110']].forEach(([grund, betrag], i) => { c.save(); c.translate(0, i * 400); zettelBild(c, 256, 400, { grund, betrag, seed: i + 3 }); c.fillStyle = 'rgba(120,90,60,.5)'; c.fillRect(0, 396, 256, 4); c.restore(); }); }); T.wrapS = T.wrapT = THREE.RepeatWrapping; return T; };
+const bahnTex = () => { const T = canvasTex(256, 1600, (c) => { [['#fff2a8', '$40'], ['#ffd0d4', '$110'], ['#fff2a8', '$60'], ['#ffe08a', '$110']].forEach(([grund, betrag], i) => { c.save(); c.translate(256, (i + 1) * 400); c.rotate(Math.PI); zettelBild(c, 256, 400, { grund, betrag, seed: i + 3 }); c.fillStyle = 'rgba(120,90,60,.5)'; c.fillRect(0, 396, 256, 4); c.restore(); }); }); T.wrapS = T.wrapT = THREE.RepeatWrapping; return T; };
 // P: Punkte [x,y]; Breite laeuft in z. setze(m) schiebt die Zettel um m Meter weiter
 export function papierbahn(P, { b = 0.56, z = 0, wellen = 0 } = {}) {
   const K = new THREE.CatmullRomCurve3(P.map((p) => new V(p[0], p[1], z)), false, 'centripetal'), n = 160, L = K.getLength(), pos = [], uv = [], ix = []; for (let i = 0; i <= n; i++) { const p = K.getPointAt(i / n); for (const s of [-1, 1]) { pos.push(p.x, p.y + wellen * Math.sin(i * 0.9 + s), p.z + (s * b) / 2); uv.push(s < 0 ? 0 : 1, (i / n) * L); } if (i < n) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
@@ -222,3 +224,7 @@ export function beetblumen(o, x0, x1, z0, z1, y, n = 60) {
   for (let i = 0; i < n; i++) { const b = new THREE.Group(), h = 0.2 + r() * 0.24, id = newId(), f = (r() * 5) | 0, s = 0.9 + r() * 0.5; b.position.set(x0 + r() * (x1 - x0), y, z0 + r() * (z1 - z0)); const S = mesh(st, gr, { oid: id, p: [0, h / 2, 0] }); S.scale.y = h; b.add(S); const k = new THREE.Group(); k.position.y = h; k.rotation.set(0, Math.PI / 2 + (r() - 0.5) * 0.9, 0); k.scale.setScalar(s); for (let j = 0; j < 6; j++) { const m = mesh(bl, F[f], { oid: id, p: [0.062 * Math.cos(j * 1.047), 0.062 * Math.sin(j * 1.047), 0] }); m.scale.z = 0.4; k.add(m); } k.add(mesh(ke, f === 1 ? gelb : kern, { oid: id, p: [0, 0, 0.022] })); b.add(k); b.rotation.z = (r() - 0.5) * 0.35; b.rotation.x = (r() - 0.5) * 0.35; g.add(b); }
   o.scene.add(g); return g;
 }
+// Halteverbotsschild mit eigenem Text statt der drei Baukasten-Zeilen (deutsch: HALTEVERBOT / FEUERWEHRZUFAHRT / JEDERZEIT)
+export function halteverbot(P) { const S = P.verbotsschild, alt = S.children[S.children.length - 1], T = tafel(0.62, 0.62, [['NO PARKING', 1, '#d8241c'], ['FIRE ACCESS', 0.8, '#d8241c'], ['ANY TIME', 0.8, '#d8241c']], { grund: '#fff', rand: '#d8241c' }); T.position.copy(alt.position); T.position.y = 2.05; S.remove(alt); S.add(T); return S; }
+// Eigener Hydrant (die Stadt baut ihren fest ein): kann wackeln, kippen und wegfliegen
+export function hydrantLos(o, x, z, gross = 1.3) { const H = new Bau(o.W); hydrant(H, [0, 0, 0]); const g = H.fertig(); g.scale.setScalar(gross); g.position.set(x, 0.14, z); g.rotation.order = 'YXZ'; o.scene.add(g); return g; }
