@@ -33,7 +33,30 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 - **Prüfen:** jeden Hauptgegenstand und jeden Ort einzeln groß und bei Filmlicht ansehen, bevor gerendert wird. Frage: „Erkennt man ihn sofort, und sieht er aus wie im echten Leben?“ Sonst nachbessern. Gute Stücke so ablegen (`web/requisiten-<film>.js`), dass andere Filme sie wieder nutzen können.
 
 ## Figuren
-- Jede Figur ist einzigartig: Gesicht, Alter, Haare, Körperbau, Kleidung. Gut und Böse sind sofort zu unterscheiden.
+### Jede Figur ist einzigartig (feste Regel, Nutzer, 24.12.)
+Wörtlich: „Bitte keinen Charakter zweimal nutzen. Bitte immer unterschiedlich, außer die Geschichte geht weiter. Auch Kopfformen, Gesicht, Augen, Nase, Mund. Es muss nicht immer alles haben. Jeder soll einzigartig sein.“ – „Auch muss nicht jeder Augenringe haben. Auch Körperformen. Manche haben Jawline, manche nicht. Manche haben Dreieckskinn, manche nicht. Manche lange Ohren, kurze Ohren.“
+- **Keine Figur kommt in zwei Filmen vor**, auch nicht umgezogen oder mit anderen Haaren. Einzige Ausnahme: Die Geschichte geht ausdrücklich weiter.
+- **Andere Haare und Kleidung reichen nicht.** Zwei Figuren unterscheiden sich immer in Kopfform, Kiefer und Kinn, Augen, Nase, Mund, Ohren **und** Körperbau. Man erkennt sie auch ohne Haare, Farbe und Kleidung am Umriss.
+- **Nicht jeder hat alles.** Augenringe, Falten, Wangenrot, Jawline, Kinngrübchen, Doppelkinn, dicke Brauen, Wimpern: jeweils nur bei wenigen. Augenringe höchstens bei einer von fünf Figuren und nur mit Grund (krank, übermüdet, böse).
+- **So geht es:** Für jede neue Figur ein Eintrag in `bau/koepfe.py`, Schlüssel `<bauskript>.<funktion>`; Teile aus `bau/gesicht.py` (Kopf, Kiefer, Augen, Nase, Mund, Ohr, Wange, Stirn, Körper; ansehen mit `bau/labor.py`). Vorher das Register lesen: Eine Mischung, die es dort schon gibt, nicht wieder nehmen.
+- **Pflicht vor dem Rendern:** `python3 film/vergleich.py aus.jpg <alle Figuren des Films>` zeigt sie nebeneinander von vorn und schräg. Sehen sich zwei ähnlich, wird eine umgebaut.
+- Gut und Böse sind sofort zu unterscheiden.
+
+### Monster und Bösewichte: extrem verstörend (feste Regel, Nutzer, 24.12.)
+Wörtlich: „Die Monster oder Bösewichte sollten sehr verstörend sein. Vor allem die Monster sollten extrem ekelhaft und verstörend sein.“
+- **Monster:** falsche Anatomie statt grauer Haut mit dunklen Augen. Bausteine in `bau/monster.py`: Maul bis zu den Ohren, Mund an der falschen Stelle, zugewachsene Augen, Löcher mit etwas darin, viele ungleiche Augen, Beulen, Zähne außerhalb des Mundes, hängende Haut, Schleimfäden, hängender Kiefer. Jedes Monster bekommt eine eigene Idee; keine wird wiederholt. Neue Ideen als neue `art` ergänzen.
+- **Menschliche Bösewichte:** bleiben Menschen, aber etwas stimmt nicht: zu breites Lächeln, lidlose Augen, winzige Pupillen, keine Brauen, zu langer Hals, falsche Proportionen. Freundlich und falsch wirkt schlimmer als wütend.
+- Bewegung passt dazu: zu ruhig, ruckartig, Kopf zu weit gedreht, Blick bleibt an der Kamera.
+- Der Ekel kommt aus der Gestalt, nicht aus Blut oder gezeigter Gewalt, sonst sperren TikTok und YouTube das Video für Jüngere.
+
+### Zähne (feste Regel, Nutzer, 24.12.)
+- Zähne sind ein festes Gebiss: Die obere Reihe sitzt am Schädel, die untere dreht sich mit dem Kiefer. Sie verbiegen sich nie, ragen nie durch Lippe oder Wange, und hinten im Mund wird es dunkel. Das macht `mund()` in `bau/figur.py`; keine eigenen Zähne im Filmskript (außer bei Monstern).
+- **Pflicht für jede Figur, die den Mund öffnet:** `python3 film/mundtest.py <figuren> aus.jpg gefuehl` und `… laut 25`, danach `film/zahnlupe.py` und die Münder groß ansehen. Im fertigen Film jede Nahaufnahme mit offenem Mund vergrößern.
+
+### Was erzählt wird, ist zu sehen (feste Regel, Nutzer, 24.12.)
+- Beim Spritzen-Film fehlte die Spritze. Deshalb vor dem Rendern alle Gegenstände und Handlungen aus Text und Titel als Liste aufschreiben und zu jedem die Sekunde notieren, in der man ihn groß und klar erkennt. Fehlt eine Sekunde, fehlt eine Einstellung.
+
+### Mimik und Bewegung
 - Mimik passt zu jedem Satz und wechselt innerhalb des Satzes. Augen beim Sprechen offen. Tränen klar als Tränen erkennbar (nicht wie Schminke), sie verschwinden nicht plötzlich.
 - Gang mit Gewicht, Armschwung und festem Fuß, kein Rutschen. Keine Figur geht durch Wände, Möbel oder andere Figuren; Abstand lassen.
 - Kinder immer vollständig bekleidet.

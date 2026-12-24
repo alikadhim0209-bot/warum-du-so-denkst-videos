@@ -2,6 +2,8 @@
 
 Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `einmal-hawaii.mp4`, `schaffner.mp4`, `zimmer13.mp4`: gleiche Figuren-Machart, 9:16, 1080 × 1920, 24 Bilder/s, Stimmen, Musik, Geräusche, Untertitel. `FILMREGELN.md` gilt vollständig (Gegenstände sind fest, Hände greifen richtig, nichts geht hindurch). `FILMAUFTRAG.md` gilt für Dateien, Prüfungen und Abgabe, soweit hier nichts anderes steht.
 
+> **Neu und verbindlich (Nutzer, 24.12.):** Jede Figur einzigartig in Kopf, Gesicht und Körper und nie in zwei Filmen, Monster extrem verstörend, Zähne als festes Gebiss, alles Erzählte ist zu sehen. Einzelheiten und Pflichtprüfungen stehen in `FILMREGELN.md`, Abschnitt „Figuren“ (`bau/koepfe.py`, `bau/monster.py`, `film/vergleich.py`, `film/mundtest.py`).
+
 ## Zwei Abschnitte
 **Abschnitt 1, sofort:** Drehbuch und Plan. Danach anhalten.
 **Abschnitt 2, freigegeben am 24.12. vom Nutzer („Die sollen jetzt gebaut werden“):** Figuren, Orte, Requisiten, Ton, Rendern. Stimmen sind fertig (`film/stimme/`, Zweig `claude/affectionate-gates-2uiy6z` oder eigener Zweig). Das Claude-Wochenlimit ist bis So 27.12., 17:00 Uhr fast aufgebraucht: sparsam arbeiten, keine Agenten, nach jedem fertigen Stück committen und pushen, damit bei einer Unterbrechung nichts verloren geht und sofort weitergemacht werden kann.
