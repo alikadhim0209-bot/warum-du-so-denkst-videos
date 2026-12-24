@@ -1,8 +1,8 @@
-"""Ton fuer "Der Schluesseldienst": Stimmen + echte Geraeusche aus der Klangsammlung (klaenge/KATALOG.json, als WAV geladen mit klaenge/holen.py).
-python3 ton-schluesseldienst.py <build> <klangordner> -> roh.wav"""
-import json, sys, numpy as np, soundfile as sf
+"""Ton fuer "Der Schluesseldienst": Stimmen, Geraeusche von ElevenLabs, Musik des Nutzers. Nichts wird selbst erzeugt, Aufnahmen werden nur bearbeitet (Hall, Filter, Blenden, Tonhoehe).
+python3 ton-schluesseldienst.py <build> <klangordner mit WAV> <musikordner> -> roh.wav   (Klaenge und Musik liegen im privaten Repo, nicht hier)"""
+import json, os, subprocess, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-B = sys.argv[1]; KO = sys.argv[2]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(29)
+B = sys.argv[1]; KO = sys.argv[2]; ND = sys.argv[3]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(29)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i: Z[k]['w'][i]['a']; schwarz = next(t for t, o in SZ if o == 'schwarz')
 def filt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x)
@@ -27,12 +27,6 @@ def klang(name, von=0, bis=None, tempo=1., lo=None, hi=None, ein=4, aus=60, raum
     x = x/np.sqrt(fftconvolve((x**2).mean(1), np.ones(2400)/2400, 'same').max() + 1e-12)
     if raum: x = np.pad(x, ((0, int(d*SR)), (0, 0))); x = np.stack([hall(x[:, c], d, 2600, raum) for c in (0, 1)], 1)
     return x
-def bett(name, blende=2., lo=None, hi=None, tempo=1.):   # lange Aufnahme mit weichen Ueberblendungen ueber den ganzen Film
-    x = sf.read(f'{KO}/{name}.wav')[0]
-    if tempo != 1: i = np.arange(0, len(x) - 1, tempo); x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
-    x = x[int(.3*SR):-int(.3*SR)]; n = int(blende*SR); h = np.ones(len(x)); h[:n] = np.sin(np.linspace(0, np.pi/2, n)); h[-n:] = np.cos(np.linspace(0, np.pi/2, n)); y = np.zeros((N, 2)); i = -n
-    while i < N: s = max(0, -i); q = (x*h[:, None])[s:N - i]; y[i + s:i + s + len(q)] += q; i += len(x) - n
-    y = np.stack([filt(y[:, c], lo, hi) for c in (0, 1)], 1); return y/np.sqrt((y**2).mean())
 tief = lambda t, g, tempo=1., d=2.6: leg(t - .06, klang('schlag_tief', 0, d*tempo, tempo, aus=1200), g)
 HOLZ = [(.0, .60), (1.02, 1.62), (2.02, 2.62), (3.02, 3.62), (3.99, 4.59), (4.98, 5.58), (6.98, 7.58), (7.92, 8.5), (8.86, 9.4)]; FLUR = [(1.44, 1.98), (2.08, 2.62), (2.75, 3.3), (3.41, 3.95)]
 def schritt(t, i, g, pan=0, raum=.12, tempo=1.): leg(t - .05, klang('schritte_holz', *HOLZ[i % len(HOLZ)], tempo=tempo, raum=raum), g, pan)
@@ -47,13 +41,9 @@ for n in ('mann', 'schlosser', 'anna'):
     if n == 'mann': i = int(a('M12', -.2)*SR); y[i:] = (hall(x, 1.1, 2600, .22) + filt(x, None, 420)*.35)[i:]   # vom Dachboden herab
     st += np.stack([y*np.sqrt((1 - PAN[n])/2), y*np.sqrt((1 + PAN[n])/2)], 1)*1.414
 huelle = glatt(np.sqrt(filt(st.mean(1)**2, None, 12).clip(0)), 60); duck = 1 - .62*np.clip(huelle/.06, 0, 1)
-# ---- Raum: Treppenhaus-Brummen, Wind; in der dunklen Wohnung leiser und dumpfer, am Ende Dachboden
-trep = kurve([[0, 1], [a('WEG'), 1], [a('S12'), .45], [a('LICHT'), .30], [a('M12', -.3), .30], [schwarz, .5], [schwarz + .02, 0], [D, 0]])
-dach = kurve([[0, 0], [a('LUKE'), 0], [a('LUKE', .6), .7], [a('M12'), 1], [schwarz - .05, 1], [schwarz, 0], [D, 0]])
-r = bett('wind', 3, 80, 1400)*(.0035*trep + .011*dach)[:, None] + bett('neonroehre', 1.2, 90, 2600)*(.0028*trep*(T < a('WEG')))[:, None]
 # ---- Geraeusche
-for i, (k, g) in enumerate(((0.04, .05), (.46, .045))): leg(k, klang('schritte_flur', *FLUR[i], raum=.3, d=.9), g, -.3)
-tief(.05, .15); tief(w('M0', 7), .07, 1.1); leg(w('S0', 1) - .05, klang('stoff', .05, .45, hi=3800, ein=50, aus=120), .016, .3)
+for i, (k, g) in enumerate(((0.04, .022), (.46, .026))): leg(k, klang('schritte_flur', *FLUR[i], raum=.3, d=.9), g, -.3)
+tief(.25, .035); tief(w('M0', 7), .07, 1.1); leg(w('S0', 1) - .05, klang('stoff', .05, .45, hi=3800, ein=50, aus=120), .016, .3)
 for i, (k, d) in enumerate((('M1', -.30), ('M4', -.30), ('M10', -.42))): leg(a(k, d), klang('atem_mann', *((.15, .55), (2.9, 3.35), (8.2, 8.62))[i], ein=60, aus=120), .010, -.1)
 leg(a('A3', -.42), klang('atem_frau', .15, .60, ein=40, aus=100), .018)
 leg(a('S2', -.12), klang('stoff', .6, 1.0, hi=3800, ein=50, aus=120), .018, .3); leg(w('S2', 3) - .02, klang('klinke_ruettelt', .86, 1.02, 1.3, 500), .022, .4); tief(w('S2', 3), .08, 1.05)   # Finger tippt ans Klingelschild
@@ -94,12 +84,30 @@ def herz(v, b, s0, s1, g0, g1):
     t = v; i = 0
     while t < b - .3: q = (t - v)/(b - v); leg(t, klang('herzschlag', *SCHLAEGE[i % 3], tempo=1.15, hi=400, aus=120), .16*(g0 + (g1 - g0)*q)); t += s0 + (s1 - s0)*q; i += 1
 herz(w('M9', 3), a('KLICK', .3), .95, .74, .14, .30); herz(a('AUF', .3), a('LICHT', .6), 1.0, .78, .18, .38); herz(w('A1', 5), a('A3', -.1), .90, .62, .18, .42); herz(a('LUKE', 1.3), zu - .5, .78, .50, .30, .50)
-# ---- Musikbett: tiefer Klang, tickende Treppenhausuhr, Puls in den Frage-Antwort-Stellen
-stk = kurve([[0, .8], [a('M1'), .6], [a('S2'), .8], [a('M5'), 1.0], [a('S5', -.1), .7], [a('M7'), .9], [a('S8'), .6], [a('WERK'), .8], [a('M9'), 1.0], [w('M10', 5), 1.3], [a('KLICK'), .7], [a('KLICK', .5), .25], [a('AUF', .3), 1.0], [a('WEG'), 1.0], [a('S12'), .9], [a('KNARZ', 1.1), .5], [a('S13'), 1.1], [a('LICHT', .6), 1.3], [a('A0'), .7], [a('S14'), .45], [w('A1', 5), 1.1], [a('A2'), .9], [e('A2'), 1.1], [a('S16'), .5], [a('POCH', -.1), .12], [a('POCH', 1.4), .3], [w('A3', 4), 1.2], [a('LUKE'), .8], [a('M12'), 1.1], [w('M12', 9), 1.4], [a('M13', -.1), .5], [zu - .3, 1.3], [zu, .0], [zu + .8, .35], [D - .8, .35], [D, 0]])
-mus += (bett('drone_dunkel', 4) + .5*bett('drone_dunkel', 3, tempo=.667))*(stk*.022)[:, None]
-uhr = bett('wanduhr', .05, 300)*.0060; uhr *= (T < a('AUF'))[:, None]; fx += uhr   # Uhr im Treppenhaus
-m = st*.92 + mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.60 + .40*duck[:, None]); m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR))[:, None]
-m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT'); q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
-print('Stimme %.1f dB, Musik+Raum %.1f, Effekte %.1f, Spitze %.2f' % (q(st), q(mus + r), q(fx), np.abs(m).max()))
-sb = lambda x: filt(filt(x.mean(1), 300), None, 4000); s1, s2 = sb(st*.92), sb(mus*duck[:, None] + r*(.55 + .45*duck[:, None]) + fx*(.60 + .40*duck[:, None]))
-print('Abstand Stimme dB:', ' '.join(f"{k}:{q(s1[int(z['a']*SR):int(z['b']*SR)]) - q(s2[int(z['a']*SR):int(z['b']*SR)]):.0f}" for k, z in Z.items() if z.get('w')))
+# ---- Musik des Nutzers, nach Spannung gesetzt; Stille vor den Schreckstellen
+STUECK = {k: next(os.path.join(ND, f) for f in sorted(os.listdir(ND)) if f.startswith(v)) for k, v in dict(doppel='Doppelg', unten='The_Sound_From', steigt='Suspense_Sound', horror='Horror_Music').items()}
+def stueck(a, b, name, ab, db, ein=2., aus=2.):
+    """Musik von a bis b, im Stueck ab Sekunde ab; Lautheit geglaettet und im Mittel auf db gesetzt"""
+    d = b - a; x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ab), '-t', str(d), '-i', STUECK[name], '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
+    assert len(x) > (d - .1)*SR, (name, ab, d); x = np.stack([filt(x[:, c], 40, 5500) for c in (0, 1)], 1); h = 480; k = len(x)//h; q = (x[:k*h]**2).mean(1).reshape(k, h).mean(1); f = np.hanning(401); f /= f.sum(); r = np.sqrt(np.convolve(np.pad(q, 200, mode='edge'), f, 'valid') + 1e-9)
+    x *= np.interp(np.arange(len(x)), np.arange(k)*h, (r/np.median(r))**-.65)[:, None]; x *= 10**(db/20)/np.sqrt((x**2).mean()); n1, n2 = int(ein*SR), int(aus*SR); x[:n1] *= np.linspace(0, 1, n1)[:, None]**1.5; x[-n2:] *= np.linspace(1, 0, n2)[:, None]; leg(a, x, 1, 0, mus)
+for q in [(.3, a('S2', -.1), 'doppel', 120, -40, 3, .5), (w('S2', 3), a('S5', -.2), 'unten', 100, -39, 1.5, 1), (a('S5', -.4), a('S8'), 'doppel', 180, -39, 2, 1.2), (a('WERK'), a('KLICK', .45), 'steigt', 30, -38, 2, .1),
+          (a('AUF', .1), a('LICHT', .70), 'unten', 30, -37, 1.5, .06), (a('A0', -.1), a('S14', -.1), 'horror', 12, -36, .3, 1), (w('A1', 5), a('S16', -.1), 'doppel', 440, -38, 1.5, .4), (w('A3', 4), a('LUKE', 1.2), 'horror', 40, -36, .1, .3),
+          (a('M12', -.3), zu - .02, 'steigt', 92, -36, 1., .02), (zu + .9, D - .05, 'unten', 60, -38, 1., 1.)]: stueck(*q)
+# ---- Mischung: Musik in jedem Satz mindestens 20 dB unter der Stimme, Geraeusche mindestens 14
+nl = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); SATZ = [z for z in Z.values() if z.get('w')]
+def senke(x, ziel, tief):
+    tk = np.arange(N//480 + 1)*.01; gk = np.ones(len(tk))
+    for z in SATZ:
+        i, j = int(z['a']*SR), int(z['b']*SR); f = nl(st[i:j]*.92) - nl(x[i:j]) - ziel
+        if f < 0: g = 10**(max(f, -tief)/20); gk = np.minimum(gk, np.interp(tk, [z['a'] - .3, z['a'] - .02, z['b'], z['b'] + .5], [1, g, g, 1]))
+    return x*np.interp(T, tk, gk)[:, None]
+grund = senke(mus*.85*duck[:, None]**.5, 20, 14); fx = senke(fx*(.60 + .40*duck[:, None]), 14, 8)
+m = st*.92 + grund + fx; m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR))[:, None]
+m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT')
+rede = np.zeros(N, bool)
+for z in SATZ: rede[int(z['a']*SR):int(z['b']*SR)] = True
+ref = nl(st[rede]*.92); A = [(k, nl(st[int(z['a']*SR):int(z['b']*SR)]*.92) - nl(grund[int(z['a']*SR):int(z['b']*SR)]), nl(st[int(z['a']*SR):int(z['b']*SR)]*.92) - nl(fx[int(z['a']*SR):int(z['b']*SR)])) for k, z in Z.items() if z.get('w')]
+P5 = [ref - nl(grund[i:i + SR//2]) for i in range(0, N - SR//2, SR//2) if not rede[i:i + SR//2].any()]
+print('Stimme in den Saetzen %.1f dB; Musik darunter: in Saetzen mindestens %.1f dB, in Pausen mindestens %.1f dB, Spitze %.2f' % (ref, min(x[1] for x in A), min(P5), np.abs(m).max()))
+print('Abstand Musik/Geraeusche je Satz:', ' '.join(f'{k}:{x:.0f}/{y:.0f}' for k, x, y in A))
