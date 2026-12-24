@@ -12,5 +12,11 @@
  "VERKAEUFER": {"name": "Timon",       "voice_id": "0i5UT3fATBWphA0jBZug", "rolle": "Verkaeufer"},
  "JULE":       {"name": "Merle",       "voice_id": "QXHnki3JKYlV5gTqZISB", "rolle": "beste Freundin"},
  "POLIZIST":   {"name": "Volker",      "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Polizist"},
- "AERZTIN":    {"name": "Nina Berg",   "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Aerztin"}
+ "AERZTIN":    {"name": "Nina Berg",   "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Aerztin"},
+ "MATTI":      {"name": "Quirky",      "voice_id": "D2z0vTYS2LVarc0bUt1u", "rolle": "kleiner Bruder (Folge 6)", "regie": "[childlike voice] [quiet, deadpan]"},
+ "OLE":        {"name": "Simon Sunday", "voice_id": "7EKf9tDpNnyY22oEtrvq", "rolle": "Pizzabote (Folge 6)"},
+ "STOLL":      {"name": "Irene",       "voice_id": "NkMe1eztMQReztnhYfeX", "rolle": "Amt (Folge 6)"},
+ "SCHIRI":     {"name": "Volker",      "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Schiedsrichter (Folge 6)"},
+ "BLEI":       {"name": "Reinhardt",   "voice_id": "xTKpeAf5MDgnOmAFEywI", "rolle": "Drucker (Folge 7), kostet mehr je Zeichen"},
+ "KRANZ":      {"name": "Hobbs",       "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "alter Nachbar (Folge 7)"}
 }

@@ -25,8 +25,10 @@ def parse():
     return out
 
 
+# leicht gestrafft (Tonhoehe bleibt): Ziel 165-185 Woerter/min
+TEMPO = {'ep05-temperatur': 1.06, 'ep06-haus-zieht-um': 1.06, 'ep07-zeitung': 1.06}.get(EP, 1)
 def load(f):
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, *(['-af', 'rubberband=tempo=%g' % TEMPO] if TEMPO != 1 else []), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32).copy()
 
 
@@ -42,7 +44,7 @@ def hoeren(key):
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()
         s, _ = MODEL.transcribe(a, language='de', word_timestamps=True, beam_size=3, condition_on_previous_text=False)
         json.dump([[w.word.strip(), round(w.start, 3), round(w.end, 3)] for q in s for w in q.words], open(c, 'w'), ensure_ascii=False)
-    return json.load(open(c))
+    return [[w, a / TEMPO, b / TEMPO] for w, a, b in json.load(open(c))]
 
 
 def sim(a, b):

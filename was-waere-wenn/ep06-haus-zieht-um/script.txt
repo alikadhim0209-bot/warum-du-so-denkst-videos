@@ -1,0 +1,378 @@
+# Was wäre, wenn dein HAUS jede Nacht UMZIEHT?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn dein Haus jede Nacht umzieht?
+N: Heute steht es mitten in einem Kreisverkehr.
+N: In neunzehn Minuten schreibst du Mathe, einunddreißig Kilometer von hier. Vor eurer Haustür fahren sechzig Autos im Kreis, und keins lässt dich rüber.
+N: Mama lehnt aus dem Küchenfenster.
+MAMA: Entschuldigung! Haben Sie vielleicht ein Ei?
+N: Der Mann im roten Auto ist schon vorbei. Nach zwanzig Sekunden kommt er wieder.
+SCHIRI: Welche Größe? [p0.3]
+N: Noch eine Runde.
+MAMA: Mittel!
+N: Beim vierten Mal bremst er. Sechzig Autos bremsen. Das Ei geht durchs Fenster, und du gehst über die Straße. In Skischuhen. [p0.3]
+N: Deine Turnschuhe standen gestern Abend vor der Tür. Die Tür ist mitgekommen. [p0.3]
+N: Oben am Fenster sitzt dein kleiner Bruder Matti. Unten im Beet sind frische Reifenspuren und ein Reiterdenkmal. Zwischen Pferd und Hauswand passt noch eine Hand. Matti misst mit Daumen und Zeigefinger.
+MATTI: Knapp. [p0.3]
+
+## 02 schuhe
+N: Zwei Tage vorher steht euer Haus noch in der Lindenstraße. Auf dem Klingelschild: Familie Standfest.
+N: Papa fährt Lastwagen. Er findet jede Stadt. Nur nie die Ausfahrt. [p0.3]
+N: Morgen früh muss er los, zum ersten Mal für zwei Wochen, quer durch Europa.
+N: Punkt zehn steht er in karierten Hausschuhen im Flur und zählt die Schuhe. Vier Paar heißt: Alle sind da. Fünf Paar heißt: Deine beste Freundin Jule muss nach Hause. [p0.3]
+N: Dann schließt er ab. Klack.
+N: Matti sitzt auf der Treppe. Er ist sechs und redet nicht viel. Er hebt die Faust und zieht an einer Schnur, die es nicht gibt. Und Papa hupt. Mit dem Mund.
+PAPA: Möp.
+N: Das heißt bei den beiden: Ich hab dich gesehen.
+PAPA: Wenn ich weg bin, hupst du.
+DU: Möp?
+PAPA: Tiefer. [p0.3]
+MATTI: Weckst du mich, wenn Papa fährt?
+DU: Klar. [p0.3]
+
+## 03 halbsechs
+N: Montag, halb sechs. Draußen brummt der Laster. Du stehst in Mattis Tür. Er schläft. Der Mund ist ein bisschen offen, die Faust liegt neben dem Ohr.
+N: Du machst die Tür leise wieder zu. [p0.3]
+N: Um sechs steht er am Fenster.
+MATTI: Warum hast du mich nicht geweckt?
+DU: Du hast so schön geschlafen. [p0.3]
+N: Er guckt noch eine Weile auf die leere Straße. Dann stellst du ihm die Cornflakes hin. Die mit Schokolade.
+MAMA: Die sind für Geburtstage.
+DU: Ist ein Notfall. [p0.3]
+
+## 04 margherita
+N: Am Abend, zehn vor zehn. Mama verkauft Häuser, und so bestellt sie auch Pizza.
+MAMA: Standfest, Lindenstraße sieben. Ruhige Lage. Da bewegt sich nichts. [p0.3]
+N: Um zehn macht das Türschloss Klack. Dabei ist Papa gar nicht da.
+N: Fünf nach zehn knattert die Pizza an, auf einem Dreirad mit Motor. Am Lenker sitzt Ole, Jules großer Bruder. Er hat noch jede Pizza abgeliefert. Immer fünf Minuten zu spät.
+N: Nummer fünf ist da. Nummer neun auch. Dazwischen liegt eine Fußmatte. [p0.3]
+N: Ole liest noch mal seinen Zettel. Dann klingelt er vorsichtshalber. In die Luft.
+OLE: Einmal Margherita? [p0.5]
+N: Bei euch drinnen sind alle Fenster schwarz. Keine Straße, nichts. Bis sechs Uhr früh.
+N: Rums. Mama zieht den Vorhang auf.
+MAMA: Verkehrsgünstig. [p0.3]
+N: So geht das ab jetzt jede Nacht. Um zweiundzwanzig Uhr verschwindet dein Haus, und um sechs steht es woanders. Was drin ist, fährt mit. Was draußen ist, bleibt zurück. Das gilt auch für dich.
+N: Wo soll dein Haus morgen früh stehen? Schreib es leserlich in die Kommentare, Ole will da klingeln. [p0.3]
+
+## 05 formular
+N: Zwanzig vor zehn bist du in der Schule. Frau Stoll hat für alles ein Formular.
+STOLL: Grund der Verspätung?
+DU: Mein Haus steht im Kreisverkehr.
+N: Sie sucht die passende Spalte.
+STOLL: Welche Ausfahrt? [p0.3]
+N: In der Pause drängeln sich zweihundert Kinder an der Tür vorbei. Von Matti sieht man nur die Faust. Sie zieht an der Schnur.
+DU: Möp.
+N: Ganz leise. Hundertneunundneunzig Kinder hören nichts. [p0.3]
+
+## 06 acht
+N: Abends geht Mama mit der Kabeltrommel rüber zur Tankstelle.
+MAMA: Guten Abend, wir sind die Neuen. Hätten Sie Strom? [p0.3]
+N: Punkt acht ruft Papa an. Sein Handy macht er nur abends an. Das Ladekabel hängt bei euch im Flur.
+PAPA: Achtundneunzig Prozent. Zuletzt geladen im Januar. [p0.3]
+PAPA: Na? Steht das Haus noch?
+N: Draußen fahren sechzig Autos mit Licht im Kreis.
+MAMA: Ja. [p0.3]
+N: Dann hält sie die Hand übers Handy.
+DU: Warum sagst du es ihm nicht?
+MAMA: Dann kommt er sofort nach Hause.
+DU: Und?
+MAMA: Wohin denn? [p0.3]
+N: Matti guckt aus dem Fenster, dann zu Mama.
+MATTI: Ich sag nichts.
+N: Er kriegt das Handy aufs Kissen, und Papa erzählt ihn in den Schlaf. Du hörst durch die Tür nur die Hälfte.
+PAPA: Stimmt! Dem Pferd fehlt ein Ohr. Dass du dir das alles merkst!
+N: Über dem Bett klebt eine Europakarte. Darauf parkt ein kleiner Laster aus Holz.
+N: Im Flur stehen Papas Hausschuhe. Mama rückt sie im Vorbeigehen gerade. [p0.3]
+
+## 07 stadion
+N: Donnerstag, sechs Uhr. Rums. Du gehst mit der Zahnbürste ans Fenster. Davor sind sechzigtausend leere Sitze.
+MAMA: Großzügiger Außenbereich. Mit Sitzgelegenheiten. [p0.3]
+N: Am Rasen klebt noch der Lieferschein. Von gestern. Daneben kniet Matti und misst nach.
+MATTI: Knapp. [p0.3]
+N: Zweihundertzwölf Kilometer zur Schule. Der Mannschaftsbus nimmt euch mit.
+STOLL: Grund der Verspätung?
+DU: Auswärtsspiel. [p0.3]
+STOLL: Anschrift?
+DU: Bis zehn oder ab sechs?
+N: Sie legt den Kugelschreiber weg und nimmt einen Bleistift. [p0.3]
+N: Abends ist Spiel, und euer Haus ist noch da. Der Schiedsrichter klingelt. Von ihm war das Ei.
+SCHIRI: Heim oder Gast?
+MAMA: Heim. [p0.3]
+MAMA: Bis zehn.
+N: Also spielen sie drumherum. Auf der Anzeigetafel erscheint euer Klingelschild, und sechzigtausend Leute lesen es laut vor.
+N: Standfest. Standfest. Standfest.
+N: Mama macht das Fenster auf.
+MAMA: Ja, bitte? [p0.3]
+N: Dann setzt sie Teewasser auf. [p0.3]
+N: Alle Flutlichter gehen aus. [p0.3]
+
+## 08 drin
+N: Einundzwanzig Uhr neunundfünfzig. Das Licht geht wieder. Weitschuss. Der Ball fliegt durch euer Küchenfenster und landet in der Suppe.
+N: Der Schiedsrichter kommt rein und guckt in den Topf.
+SCHIRI: War der drin? [p0.3]
+N: Klack. [p0.5]
+N: Im Stadion gucken sechzigtausend Leute auf ein Viereck ohne Haus. [p0.3]
+N: Fünf nach zehn rollt ein Dreirad über den Rasen, bis zum Mittelkreis.
+OLE: Einmal Margherita? [p0.5]
+N: Am nächsten Morgen sitzt der Schiedsrichter bei euch am Frühstückstisch.
+MAMA: Ihr Ei. [p0.3]
+MAMA: Mittel. [p0.3]
+
+## 09 theorie
+N: In der Schule hast du die Lösung.
+DU: Am Mittwoch hab ich im Bett Fußball geguckt. Am Donnerstag: Stadion! Das Haus fährt dahin, woran ich beim Einschlafen denke.
+JULE: Denk doch an den Schulhof. Dann kannst du länger schlafen. [p0.3]
+N: Also liegst du abends im Bett und denkst mit aller Kraft. Schulhof. Schulhof. Schulhof.
+N: In der Tür steht Matti, in Schlafanzug und Gummistiefeln.
+DU: Warum gehst du in Stiefeln ins Bett?
+MATTI: Falls. [p0.3]
+MATTI: Weckst du mich, wenn wir da sind?
+DU: Um sechs? Da schlaf ich selber. Und jetzt psst. Ich lenke.
+
+## 10 tasse
+N: Am Samstag klingelt nebenan ein Wecker. Den hat Matti sich selber gestellt. Dann macht es Rums.
+N: Kein Schulhof. Vor dem Fenster steht eine gelbe Kaffeetasse, höher als euer Dach. Sie gehört zu einer Raststätte, und vorne ist eine Uhr drin.
+MAMA: Kaffee fußläufig.
+DU: Ich hab beim Denken Kakao getrunken. [p0.3]
+N: Draußen sind dreiundsiebzig Parkplätze für Laster. Auf dem letzten steht ihr.
+N: An der Schranke steht: Ausfahrt ab halb sechs. Daneben kniet ein Mann mit Schraubenzieher. Nach dem ersten Laster hat sie geklemmt.
+N: Jetzt geht sie auf. Matti stellt sich an den Bordstein, hebt die Faust und zieht. Der erste hupt. Der zweite auch. Zweiundsiebzig Laster fahren raus, und zweiundsiebzig hupen.
+N: Matti lächelt nicht. Er zählt. [p0.3]
+MATTI: Einer fehlt. [p0.3]
+
+## 11 zahnweh
+N: Montag, sechs Uhr. Nebenan klingeln inzwischen drei Wecker. Dann ist es still. Kein Rums. [p0.3]
+N: In der Küche sitzt Matti mit einer dicken Backe. Zahnweh. Er hat die ganze Nacht nicht geschlafen.
+N: Um halb acht ist vor dem Fenster immer noch alles schwarz.
+MAMA: Es ist heute spät dran. [p0.3]
+N: Zwanzig nach acht nickt Matti über seinem Kakao ein.
+N: Rums. [p0.3]
+N: Jetzt ist alles weiß. Und im Kakao schwimmt ein Zahn. [p0.3]
+
+## 12 eis
+MAMA: Unverbaubarer Blick. [p0.3]
+N: Ihr wohnt auf einer Eisscholle. Neunhundertzehn Kilometer zur Schule.
+DU: Ich hatte heute Nacht kalte Füße. [p0.3]
+N: Mama steht mit dem Stecker in der Hand auf dem Eis und dreht sich einmal um sich selbst. [p0.3]
+N: Einen Balken Netz gibt es noch. Also Unterricht per Video. Hinter dir schiebt sich eine Robbe ins Bild und hebt die Flosse.
+STOLL: Wenigstens einer meldet sich. [p0.3]
+N: Quer durchs Eis geht eine breite Rinne, wie von einem Schiff. Matti nimmt Daumen und Zeigefinger. Dann beide Arme.
+MATTI: Nicht knapp. [p0.3]
+N: Punkt acht.
+PAPA: Siebenundneunzig Prozent. Steht das Haus noch?
+N: Die Scholle macht eine halbe Drehung.
+MAMA: Ja. [p0.3]
+PAPA: Im Radio sagen sie, im Stadion stand ein Haus. [p0.3]
+PAPA: Leute gibt's. [p0.3]
+
+## 13 strand
+N: Am Dienstagabend denkst du zum dritten Mal an Strand. Zur Sicherheit mit Taucherbrille.
+N: Mittwoch. Rums. Meer. Mama holt Luft.
+MATTI: Erste Reihe. [p0.3]
+N: Mama macht den Mund wieder zu.
+N: Heute ist Wandertag. Auf dem Zettel steht: Treffpunkt wird um sechs bekannt gegeben. [p0.3]
+N: Am Strand stehen vierzig Strandkörbe, alle noch in Folie. Die ganze Klasse sitzt trotzdem auf eurem Dach, und in der Mitte sitzt du. In Skischuhen.
+JULE: Und wo steht es morgen?
+DU: Freizeitpark. Mach ich mit dem Kopf. [p0.3]
+N: Sie jubeln so laut, dass zwei Ziegel runterfallen. [p0.3]
+
+## 14 gestern
+N: Von hier oben siehst du Matti. Er steht am Wasser, neben zwei breiten Reifenspuren. Er hebt die Faust und zieht. Dann zieht er noch mal. Alle Köpfe drehen sich zu dir.
+DU: Möp!
+N: Diesmal laut, mit beiden Armen. Die anderen lachen und machen es nach.
+N: Achtundzwanzig Leute. Achtundzwanzig Möp. [p0.5]
+N: Matti nimmt den Arm runter. [p0.8]
+N: Als der Bus weg ist, sitzt Matti im Sand, genau zwischen den Reifenspuren. Du setzt dich daneben.
+MATTI: Papa war gestern hier. [p0.9]
+DU: Papa ist weit weg, Matti.
+MATTI: Heute ja. [p1.1]
+N: Am Abend zieht er seine Wecker auf. Alle drei.
+DU: Soll ich dich morgen wecken?
+MATTI: Nein. Mach ich selber. [p0.7]
+
+## 15 baumarkt
+N: Donnerstag. Statt Freizeitpark ist es ein Baumarkt. Im Dach fehlen zwei Ziegel.
+MAMA: Passt. [p0.3]
+DU: Ich hab kurz an die Schrauben von der Achterbahn gedacht. [p0.3]
+N: Nach der Schule feiert Jule Geburtstag. Der letzte Zug zum Baumarkt fährt um neunzehn Uhr zweiundfünfzig.
+JULE: Zehn Minuten noch? [p0.4]
+DU: Klar. [p0.5]
+
+## 16 bahnsteig
+N: Einundzwanzig Uhr achtundfünfzig, ein leerer Bahnsteig. Seit zwei Stunden wartest du auf einen Zug, der schon weg ist. Angerufen hast du nicht. Du wolltest erst eine Lösung haben. [p0.3]
+N: Dein Handy klingelt. Matti müsste längst schlafen.
+MATTI: Wo bist du?
+DU: Am Bahnhof.
+MATTI: Beim Baumarkt?
+DU: Nein. [p0.5]
+MATTI: Ist es knapp?
+DU: Nein. [p0.6]
+MATTI: Schläfst du bei Jule?
+DU: Nein. Zu Hause.
+MATTI: Da ist doch nichts. [p0.4]
+DU: Ich weiß. [p0.5]
+N: Klack. [p0.4]
+N: Tut. Tut. Tut. [p0.7]
+
+## 17 luecke
+N: In eurer Lücke in der Lindenstraße hängt jetzt Frau Beckers Wäsche.
+BECKER: Euer Haus ist nicht da.
+DU: Ich weiß.
+BECKER: Soll ich ihm was ausrichten? [p0.4]
+DU: Ich warte lieber selber. Falls. [p0.4]
+N: Du setzt dich auf die Fußmatte, neben deine Turnschuhe. Im Briefkasten stecken ein Strafzettel, Parken im Kreisverkehr, und fünf Postkarten von Papa.
+PAPA: Montag. Ein großer Kreisverkehr. Seit sechs Uhr früh such ich die Ausfahrt. Jetzt ist es dunkel. Ich schlaf in der Mitte, neben einem Pferd mit einem Ohr. [p0.5]
+N: Neuer Rasen fürs Stadion, eine gelbe Tasse, ein Schiff im Eis, vierzig Strandkörbe. Und unten auf jeder Karte derselbe Satz.
+PAPA: Halb sechs geht's weiter. [p0.7]
+N: Und um sechs kommt ihr. [p0.6]
+N: Dienstag, Matti am Fenster. Er misst nicht das Pferd. Er misst die Reifenspuren. [p0.6]
+N: Du hältst Daumen und Zeigefinger zwischen zwei Karten.
+DU: Knapp. [p0.9]
+
+## 18 sechs
+N: Jeden Abend liegt ein Handy auf Mattis Kissen. Papa erzählt, wo er heute steht, und Matti schläft ein.
+N: Und nebenan liegst du, mit Taucherbrille, und lenkst. [p0.6]
+N: Hierher kommt das Haus also nicht. Du bleibst trotzdem sitzen.
+N: Um zwei gehen die Laternen aus. Um vier bringt dir Frau Becker eine Decke. Dem Haus legt sie auch eine hin. [p0.3]
+N: Um sechs hältst du die Luft an. [p0.6]
+N: Rums. [p0.6]
+N: Die Haustür steht direkt vor deiner Nase. Matti macht auf und misst nach.
+MATTI: Knapp. [p0.4]
+DU: Wieso seid ihr hier?
+MATTI: Ich hab an dich gedacht. [p0.8]
+N: Du ziehst an der Schnur, die es nicht gibt. Er lässt dich warten. [p0.6]
+MATTI: Möp. [p0.5]
+MATTI: Dich haben wir gekriegt. Du hast gewartet. [p0.4]
+MATTI: Papa fährt immer weiter. [p0.8]
+
+## 19 stehen
+N: Freitagabend, Punkt acht. Heute sagt ihr es ihm.
+PAPA: Sechsundneunzig Prozent. Na? Steht das Haus noch?
+MAMA: Bis zehn. [p0.3]
+PAPA: Ich steh wieder bei der gelben Tasse. Halb sechs geht's weiter, um sechs fährt die Fähre. Der Chef hat noch drei Wochen drangehängt. Hinter dem Eis. Da gibt's kein Netz mehr. [p0.3]
+N: Matti fährt mit dem Finger über seine Karte, bis auf die Tapete.
+MATTI: Dann weiß ich nicht, wohin. [p0.5]
+DU: Papa, du musst stehen bleiben!
+PAPA: Ich steh doch. [p0.3]
+DU: Morgen früh! Bis sechs! Da kommt unser Haus zu dir! [p0.3]
+PAPA: Ach, ihr. [p0.3]
+PAPA: Ihr fehlt mir auch. [p0.6]
+PAPA: Fünfundneunzig Pro... [p0.6]
+N: Mehr kommt nicht, auch nicht beim neunten Anruf. Bei der Raststätte geht erst ab sechs jemand ran.
+DU: Matti, denk an die Fähre!
+MATTI: Die fährt um sechs.
+MAMA: Wir kommen um sechs. [p0.3]
+DU: Dann denk an da, wo sie ankommt!
+MATTI: Da ist Tapete. [p0.3]
+DU: Dann nur an Papa!
+MATTI: Ohne Wo geht's nicht. [p0.5]
+N: Der letzte Zug ist weg, wie gestern. Beim Taxi lachen sie. Ein Auto habt ihr nicht. Ihr habt einen Lastwagen. [p0.3]
+
+## 20 zentimeter
+N: Zwei vor zehn. Mattis Bett ist leer. Die Karte ist weg, die drei Wecker auch, und die Haustür steht offen.
+N: Ganz hinten, unter der letzten Laterne, läuft ein Schlafanzug in Gummistiefeln.
+DU: Matti! Das sind dreihundertzwanzig Kilometer!
+N: Er hält die Karte hoch. Und Daumen und Zeigefinger.
+MATTI: Es sind nur neun Zentimeter! [p0.5]
+N: Einundzwanzig Uhr neunundfünfzig. Bis zu ihm sind es hundert Schritte. Und hundert zurück. [p0.3]
+N: Du stehst in Socken auf der Schwelle. Auf der Treppe steht Mama und holt Luft. Seit elf Abenden geht es nur darum, rechtzeitig drin zu sein. [p0.7]
+N: Du gehst raus. [p0.8]
+N: Klack. [p0.8]
+N: Hinter dir liegt eine Fußmatte. [p0.5]
+
+## 21 dreirad
+N: Fünf nach zehn biegt ein Dreirad in die Lindenstraße ein. Ole guckt auf die Lücke. Dann auf euch. [p0.3]
+OLE: Ach. Ihr seid zu Hause. [p0.4]
+N: Matti zeigt ihm auf der Karte neun Zentimeter.
+OLE: Bei fünfundvierzig Sachen sind wir um fünf Uhr vierundzwanzig da.
+MATTI: Und mit deiner Verspätung?
+OLE: Neunundzwanzig. [p0.4]
+N: Landstraße. Regen. Ihr sitzt hinten zwischen den warmen Taschen.
+DU: Du musst schlafen. Sonst kommt Mama nirgends an.
+MATTI: Wenn ich schlafe, weckst du mich nicht. [p1.0]
+N: Montag vor elf Tagen. Um halb sechs fährt Papa, und du machst Mattis Tür wieder zu. [p0.5]
+N: Um sechs steht er am Fenster. Eine halbe Stunde zu spät. [p0.6]
+N: Und genau diese halbe Stunde fehlt eurem Haus seitdem. [p1.0]
+DU: Diesmal weck ich dich. [p0.5]
+N: Von seinen drei Weckern stellt er zwei ab. Den dritten stellt er fünf Minuten nach dir.
+MATTI: Falls. [p0.4]
+MATTI: Woran soll ich denken?
+DU: An uns. Alle vier. Bei der Tasse.
+N: Nach drei Kurven schläft er auf deinem Arm. Den bewegst du jetzt sieben Stunden lang nicht. [p0.5]
+
+## 22 ausfahrt
+N: Fünf Uhr neunundzwanzig. An der Hintereinfahrt steht: Nur für Lieferanten. Ole hält die Pizza hoch.
+OLE: Bin ich. [p0.4]
+N: Du setzt dich mit Matti auf den Bordstein. Vor der Schranke stehen dreiundsiebzig Laster. Einer sieht aus wie der andere.
+N: Halb sechs. Heute klemmt die Schranke nicht. [p0.3]
+N: Matti schläft. Der Mund ist ein bisschen offen, die Faust liegt neben dem Ohr. Er schläft so schön. [p1.2]
+DU: Matti. Aufwachen. [p0.5]
+DU: Papa fährt. [p0.8]
+N: Matti guckt auf die Uhr in der Tasse.
+MATTI: Halb sechs. [p0.5]
+N: Er stellt sich an den Bordstein, hebt die Faust und zieht. Der erste Laster hupt. Der zweite auch. Zehn. Zwanzig. Keiner ist Papa. Sein Arm wird schwer. Du stellst dich daneben und ziehst mit. [p0.4]
+N: Einundzwanzig. [p0.6]
+N: Der zweiundzwanzigste hupt nicht. [p0.9]
+N: Der zweiundzwanzigste bremst. [p1.0]
+N: Dann steht Papa auf dem Asphalt, in Socken. Wie du. [p0.6]
+N: Matti zieht noch einmal. [p0.7]
+N: Papa geht in die Hocke, bis er so klein ist wie Matti.
+PAPA: Möp. [p1.4]
+N: In Mattis Rucksack klingelt der dritte Wecker. Er macht ihn aus und lässt Papa dabei nicht los. [p0.7]
+
+## 23 lage
+N: Hinter Papa hupen einundfünfzig Laster. Matti antwortet jedem einzeln.
+N: Einundfünfzig Möp. [p0.3]
+PAPA: Und wo ist Mama?
+N: Matti guckt auf die Uhr. Eine Minute vor sechs.
+MATTI: Kommt gleich. [p0.4]
+N: Rums. [p0.6]
+N: Zwischen Papas Stoßstange und der Schranke steht euer Haus.
+MATTI: Knapp. [p0.4]
+PAPA: Na. Steht ja noch. [p0.3]
+N: Die Tür fliegt auf. Mama hat den Mantel schon an. Seit gestern Abend. Sie packt dich, sie packt Matti, und dann sieht sie Papa. [p0.6]
+N: Sie geht wieder rein. [p0.3]
+N: Sie holt seine Hausschuhe, stellt sie ihm auf den Asphalt und rückt sie gerade. [p0.8]
+N: Dann klingelt es an der offenen Tür. Nach zwölf Tagen.
+OLE: Einmal Margherita? [p0.4]
+MAMA: Ist die noch warm?
+OLE: Wieder. [p0.4]
+N: Ihr esst sie zu fünft auf der Stufe.
+PAPA: Ich hab jeden Abend gedacht, ich fahr von euch weg. [p0.7]
+N: Matti zeigt ihm, wie weit. Mit Daumen und Zeigefinger. [p0.7]
+N: Die Fähre ist weg. Papa ruft mit Mamas Handy seinen Chef an.
+PAPA: Ich komm hier nicht raus. Da steht ein Haus. [p0.4]
+PAPA: Meins. [p0.7]
+PAPA: Habt ihr auch was Kürzeres? [p0.3]
+N: Er legt auf. An der Hintereinfahrt winkt Ole die anderen Laster raus.
+OLE: Sind Sie Lieferant? [p0.3]
+N: Er fragt jeden. Nur Papa nicht. [p0.4]
+PAPA: Wie lange bleibt ihr?
+MAMA: Bis zehn.
+PAPA: Dann bleib ich auch bis zehn. [p0.4]
+N: Abends zählt er im Flur die Schuhe. Vier Paar. Sogar die Gummistiefel. [p0.3]
+PAPA: Und? Wie ist die Lage?
+MAMA: Unverkäuflich. [p0.6]
+N: Klack. [p0.7]
+
+## 24 epilog
+N: Sonntag steht das Haus wieder in der Lindenstraße. Papa sucht seinen Laster.
+MAMA: Der war um zehn nicht drin. [p0.3]
+N: Am Montag sitzt du um acht auf deinem Platz.
+STOLL: Grund der Pünktlichkeit? [p0.3]
+N: Papa fährt jetzt Kies, vier Kilometer hin, vier zurück. Matti denkt abends an sein Bett. Meistens. [p0.3]
+N: Am nächsten Sonntag steht es im Kreisverkehr. Matti will Papa die Ausfahrt zeigen. [p0.3]
+N: Das rote Auto kommt vorbei.
+SCHIRI: Entschuldigung! Haben Sie vielleicht einen Ball?
+N: Noch eine Runde.
+MAMA: Welche Größe? [p0.5]
+N: Um elf steht Papa in der Haustür, im Schlafanzug und in Hausschuhen. Er hat dreizehn Stunden geschlafen.
+PAPA: Warum hat mich denn keiner geweckt? [p0.3]
+N: Matti stellt ihm die Cornflakes hin. Die mit Schokolade. [p0.6]
+MATTI: Du hast so schön geschlafen. [p1.6]
+
+# Titel 1: Was wäre, wenn dein HAUS jede Nacht UMZIEHT?
+# Titel 2: Was wäre, wenn du jeden Morgen WOANDERS aufwachst?
+# Titel 3: Was wäre, wenn du um zehn nicht DRIN bist und dein HAUS ohne dich losfährt?
+# Thumbnail: Dein Haus steht auf einer Eisscholle, links davor du im Schlafanzug und in Skischuhen, mit dem Stecker vom Haus in der Hand, rechts guckt eine Robbe auf den Stecker; über der Tür groß in Gelb „22:00"; oben am Fenster misst Matti mit Daumen und Zeigefinger, ein gelber Pfeil zeigt auf ihn.

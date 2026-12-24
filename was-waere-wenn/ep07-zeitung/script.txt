@@ -1,0 +1,372 @@
+# Was wäre, wenn du heute einen SATZ in die ZEITUNG VON MORGEN schreiben könntest?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn du heute einen Satz in die Zeitung von morgen schreiben könntest?
+N: Deiner steht schon drin. Mathe fällt ab heute in der Schule aus. [p0.3]
+N: Zweiter Stock, noch eine Minute bis acht. Du hast keine Hausaufgaben und sehr gute Laune.
+N: Punkt acht geht das Fenster auf.
+N: Und Mathe fällt aus. [p0.5]
+N: Erst achtundzwanzig Mathebücher. Dann das große Geodreieck. Dann Herr Brandt. [p0.4]
+N: Unten liegen zwölf Turnmatten. Herr Brandt gibt auch Sport.
+BRANDT: Das sind ja meine! Wer hat die denn hier hingelegt? [p0.4]
+N: Die ganze Klasse guckt runter. Keiner meldet sich. Neben dir gähnt Jule.
+DU: Ich wollte doch nur, dass Mathe ausfällt.
+JULE: Fällt doch. [p0.5]
+N: Vier Minuten später steht Herr Brandt wieder an der Tafel, mit Laub im Haar.
+BRANDT: So. Bruchrechnen. [p0.6]
+N: Das Fenster ist noch offen. [p0.6]
+
+## 02 druckerei
+N: Am Abend davor gehst du mit Jule in die Druckerei. Jule ist deine beste Freundin und trägt die Zeitung aus. Die liest nur noch deine Straße. Vierzig Stück.
+N: Die Maschine von Herrn Blei ist laut. Herr Blei deshalb auch. Auf der Theke liegt ein gelber Block mit acht Kästchen.
+BLEI: Kleinanzeige! Acht Wörter! Und morgen früh ist es wahr!
+DU: Wieso denn wahr?
+BLEI: Steht ja in der Zeitung! [p0.4]
+N: An der Wand hängt die einzige Kleinanzeige, sechs Jahre alt. Herr Kranz sucht seit gestern seinen kleinen Hund. [p0.3]
+N: Draußen geht Herr Kranz vorbei. Er sucht. Zwei Meter hinter ihm läuft der Hund. [p0.4]
+BLEI: Einwurf bis acht! Ein Satz pro Abend! Und der gilt so lange, bis...
+N: Ratter, ratter, ratter. [p0.3]
+BLEI: ...kommt!
+DU: Bis was kommt?
+BLEI: Genau! [p0.4]
+N: Jule lässt es sich ins Ohr brüllen. Bei dir kommen nur Fetzen an.
+BLEI: ...mit der Hand! ...erst am Tag danach!
+DU: Was sagt er?
+JULE: Viel. Pass auf.
+N: Du zählst schon Wörter. [p0.3]
+N: Jule füllt auch einen Zettel aus, in Schönschrift. Als sie fertig ist, steckt deiner schon im Schlitz.
+JULE: Ein Satz pro Abend?
+BLEI: Ein Satz pro Abend!
+N: Sie faltet ihren zusammen und steckt ihn in die Zeitungstasche. [p0.5]
+
+## 03 klappe
+N: Auf dem Heimweg zeigt sie dir ihre Runde. Zwanzig Häuser hoch, zwanzig wieder runter. Nummer eins ist ihres. Gegenüber ist das letzte, Nummer vierzig. Das seid ihr.
+JULE: Kannst du mir morgen früh mal die Klappe halten? [p0.4]
+DU: Was?
+JULE: Vom Briefkasten. Eure beißt. [p0.3]
+N: Papa hat da eine Feder eingebaut. Gegen Werbung. An Jules Finger klebt ein Pflaster.
+JULE: Zwei Hände für die Zeitung, eine für die Klappe. Mir fehlt immer eine.
+DU: Um wie viel Uhr denn?
+JULE: Kurz vor sechs. [p0.3]
+JULE: Wenn die letzte Zeitung im Kasten liegt, ist es wahr. [p0.3]
+JULE: Nach dem sechsten Schlag ist es nur noch Altpapier.
+N: In so einem steckt ihr Butterbrot. Vorne steht: Heute schneit es im ganzen Ort nur Vanilleeis. [p0.3]
+JULE: Hat Herr Blei selber geschrieben. Kam eine Minute zu spät. Er stand schon draußen. Mit Löffel. [p0.4]
+DU: Kurz vor sechs schlaf ich.
+JULE: Ich weiß. Man hört's bis zum Gartentor. [p0.5]
+
+## 04 leicht
+N: An diesem Dienstag fällt Herr Brandt noch dreimal aus. Danach unterrichtet er gleich von unten.
+N: Mittags hängt das Gebüsch voller Mathebücher.
+JULE: Und wer macht das wieder weg?
+DU: Das geht von alleine weg. [p0.4]
+N: Acht Wörter abends in die Zeitung, und am Morgen sind sie wahr. Wörtlich.
+N: Und deine acht? Zähl an den Fingern mit, ohne Daumen, und schreib sie in die Kommentare.
+BLEI: Das waren neun! [p0.3]
+N: Mittwoch, kurz vor sechs. Du schläfst. Draußen kommt die letzte Zeitung in den Kasten.
+N: Klapp. [p0.3]
+JULE: Au. [p0.5]
+N: Beim Frühstück liest du die Vorderseite. Papa liest die Rückseite.
+PAPA: Berichtigung. Es heißt nicht aus. Es heißt leicht.
+PAPA: Die sollten da mal jemanden einstellen. [p0.3]
+N: Unten ist eine Ecke umgeknickt. Du streichst sie glatt. Der Briefkasten beißt also auch Zeitungen. [p0.3]
+N: In der Schule bleibt Herr Brandt drin. Das Gebüsch ist leer. Und Mathe fällt leicht. Du kannst auf einmal Bruchrechnen.
+DU: Ich bin begabt. [p0.3]
+JULE: Praktisch. [p0.5]
+
+## 05 kohle
+N: Du schreibst jetzt jeden Abend. Am Mittwoch schreibst du: Papa verdient ab heute endlich richtig viel Kohle.
+N: Donnerstagabend kommt Papa von der Arbeit und stellt seinen Lohn ins Wohnzimmer. [p0.3]
+N: Elf Säcke. [p0.3]
+MAMA: Ist das brutto oder netto?
+PAPA: Netto. Fünf Säcke hat das Finanzamt. [p0.4]
+N: Am Freitag steht die Kohle draußen neben der Mülltonne.
+PAPA: Berichtigung. Es heißt nicht Kohle. Es heißt Applaus.
+PAPA: Und immer nur mit Bleistift. Die sparen, wo sie können.
+N: Dann bringt er den Müll raus, und die ganze Straße klatscht. Er verbeugt sich.
+MAMA: Den Müll bring ich seit zwölf Jahren raus. [p0.5]
+
+## 06 eselsohr
+N: In Mathe hat Jule Druckerschwärze bis hinter die Ohren. Hinter dem einen klemmt ein Bleistift.
+N: Sie schiebt dir einen Zettel rüber. Vorne steht: Radiergummi? Unten hat er ein Eselsohr.
+N: Herr Brandt liest die Vorderseite und legt dir einen Radiergummi hin. [p0.3]
+N: Das Eselsohr habt ihr in der zweiten Klasse erfunden. Es heißt: Dreh um. Hinten steht, was stimmt.
+N: Du drehst um. Dein Pulli ist falsch rum. [p0.4]
+N: Seit heute früh. Vierhundert Leute haben es gesehen. Gesagt hat es dir eine. [p0.5]
+
+## 07 wanne
+N: Zweite Woche. In neun Tagen ist Schulsprecherwahl. Letztes Jahr hattest du zwei Stimmen. Deine und die von Jule. Also erst mal pünktlich sein.
+DU: Ich komme ab heute nie wieder zu spät.
+N: Montag, zwei Minuten vor acht. Du liegst noch in der Badewanne, bis zum Kinn im Schaum.
+N: Punkt acht auch. [p0.3]
+N: Nur jetzt im Klassenzimmer. [p0.4]
+BRANDT: Pünktlich. Geht doch. [p0.3]
+N: Jule hält dir ein Handtuch hin.
+DU: Wieso hast du denn ein Handtuch?
+JULE: Hab ich dabei. [p0.4]
+N: Dienstag, Frühstück.
+PAPA: Nicht spät. Es heißt kurz.
+N: Du kommst nie wieder zu kurz. Mama verteilt das Rührei. Alles auf deinen Teller.
+N: In der Pause hast du auch noch Jules Butterbrot in der Hand.
+JULE: Passt schon. [p0.5]
+
+## 08 broetchen
+N: Der Bäcker bleibt jeden Tag auf seinen Brötchen sitzen. Also schreibst du: Beim Bäcker gehen die Brötchen jetzt schnell weg.
+N: Freitag früh hüpfen sie vom Blech, durch die Tür und die Straße runter. An der Ampel warten sie. [p0.3]
+PAPA: Vier Stück, bitte. Die langsamen. [p0.4]
+N: Hinter den Brötchen rennt Jule mit einem Kescher. Zwei Pflaster.
+JULE: Kannst du mir morgen mal die Klappe halten?
+N: Du zählst gerade Wörter an den Fingern.
+DU: Sechs, sieben, acht.
+JULE: Nein. Kurz vor sechs!
+N: Samstag, kurz vor sechs. Jule steht vor eurem Kasten und guckt zu deinem Fenster hoch. Eine volle Minute. [p0.7]
+N: Klapp. [p0.3]
+JULE: Au. [p0.5]
+N: Frühstück, Rückseite.
+PAPA: Nicht weg. Es heißt auf.
+PAPA: Schöne Schrift haben die da.
+N: Seitdem gehen beim Bäcker die Brötchen auf. So groß wie Sofakissen.
+PAPA: Ein halbes, bitte. [p0.5]
+
+## 09 opa
+N: Opa hat seit Ostern nicht gelacht. Da hat die Kegelbahn zugemacht. Also schreibst du: Opa ist ab heute endlich wieder gut drauf.
+N: Sonntag, sechs Uhr. Opa ist auf dem Schrank. Papa hebt ihn runter.
+N: Jetzt ist Opa auf Papa. [p0.5]
+N: Mittags ist er auf der Garage. Abends ist er auf dem Rathaus.
+OPA: Man sieht bis zur Kegelbahn! Hat immer noch zu! [p0.3]
+N: Es wird dunkel und kalt.
+DU: Geht bis morgen von alleine weg.
+N: Jule kommt um die Ecke. Mit einer Leiter und zwei Decken.
+DU: Wieso hast du denn eine Leiter?
+JULE: Hab ich dabei. [p0.4]
+DU: Kommst du nicht mit heim?
+JULE: Geh schon mal vor. [p0.9]
+
+## 10 butter
+N: Montag früh sitzt Opa wieder am Tisch und lacht.
+OPA: Guckt mal, die Butter! Die ist ganz gelb! [p0.4]
+PAPA: Nicht drauf. Es heißt gelaunt.
+PAPA: Hinten geben die sich viel mehr Mühe als vorne. [p0.4]
+N: Am Gartentor lehnt Jule und schläft im Stehen. Drei Pflaster.
+DU: Sag mal, die Zeitung hat jeden Morgen unten so einen Knick.
+N: Jule ist sofort wach.
+JULE: Fällt dir also auf.
+DU: Ja. Nervt ein bisschen. [p0.8]
+JULE: Gut zu wissen. [p0.6]
+
+## 11 stadt
+N: Mittwoch, Schulsprecherwahl. Diesmal reichen dir zwei Stimmen nicht.
+DU: Die ganze Stadt steht ab heute hinter mir.
+N: Klapp. [p0.2]
+JULE: Au. [p0.2]
+N: Du stehst im Flur vorm Spiegel und kämmst dich. Hinter dir steht Mama. Hinter Mama steht Papa. Hinter Papa steht Herr Kranz.
+N: Hinter Herrn Kranz steht der Hund. [p0.5]
+N: Du drehst dich um. Dreitausend Leute rennen einmal ums Haus.
+N: Dann stehen sie wieder hinter dir. [p0.3]
+N: In der Schule wirst du einstimmig gewählt. Auch von Leuten, die gar nicht auf die Schule gehen.
+N: Gesehen hast du dabei kein einziges Gesicht. [p0.5]
+
+## 12 rede
+N: Abends um halb acht, Marktplatz, deine Dankesrede. Vor dem Mikrofon liegt ein leerer Platz.
+N: Dreitausend Leute stehen hinter dir. Die Bühne biegt sich.
+N: Du redest zwanzig Minuten. Der Brunnen hört zu. [p0.3]
+DU: Wer einen Wunsch hat: Einfach sagen! Ich schreib ihn in die Zeitung!
+N: Ganz hinten geht eine Hand hoch. Drei Pflaster. [p0.2]
+JULE: Kannst du mir morgen mal die Klappe halten? [p1.0]
+N: Einer lacht. Dann lachen dreitausend.
+JULE: Also, vom... [p0.2]
+N: Den Rest hört keiner. [p0.4]
+N: Du drehst dich um. Alle laufen mit. Vor dir ist wieder nur der Brunnen. [p0.4]
+N: Das Mikrofon ist noch an. Man hört, wie du schluckst. [p0.8]
+
+## 13 tapete
+N: Vier Minuten vor acht, die Druckerei. Hinter dreitausend Leuten ruft Jule dir was zu. Bei dir kommt nur ein Wort an. [p0.3]
+JULE: ...Klappe! [p0.6]
+DU: Jule kann mir ab heute wirklich gestohlen bleiben. [p0.7]
+N: Acht Finger, kein Daumen. Dreitausend Leute haben es gesehen. Gesagt hat keiner was. [p0.5]
+N: Du wirfst den Zettel ein. [p0.6]
+N: Schlafenszeit. Papa steht hinter dir. Die anderen auch.
+PAPA: Schläfst du heute bitte zur Wand? Dann kann Herr Kranz auch heim. [p0.3]
+N: Hinter der Wand ist nur noch Feld. So hast du alle im Rücken, jeden in seinem Zimmer. [p0.3]
+N: Geschlafen wird im Stehen. Neben dem Bett. [p0.5]
+N: Dreitausend Leute hinter dir. Und du guckst auf Tapete. [p0.9]
+
+## 14 fleck
+N: Donnerstag, kurz vor sechs. [p0.4]
+N: Klapp. [p1.2]
+N: Sonst nichts. [p1.0]
+N: Beim Frühstück sitzen alle wieder ganz normal vor dir.
+PAPA: Berichtigung. Es heißt nicht hinter. Es heißt zu.
+PAPA: Zu was denn? [p0.3]
+N: Unten ist heute kein Knick. Endlich mal. [p0.3]
+N: Vor dem Briefkasten liegt Jules Tasche. Am Zaun lehnt ihr Fahrrad, mit zwei Schlössern.
+N: Dazwischen ist ein heller Fleck auf dem Gehweg. So einer bleibt an der Wand, wenn man ein Bild abhängt. [p0.7]
+N: In der Schule ist der Fleck auf ihrem Stuhl. Und auf dem Klassenfoto, gleich neben dir. [p0.8]
+
+## 15 polizei
+DU: Jule ist gestohlen worden!
+N: Der Polizist auf dem Marktplatz holt ein Formular.
+POLIZIST: Farbe? [p0.3]
+DU: Türkis. Also, die Jacke.
+POLIZIST: Wert? [p0.5]
+DU: Das passt da nicht rein. [p0.3]
+N: Daneben liegt das Formular von ihrer Mutter. Da ist das Kästchen auch leer. [p0.7]
+POLIZIST: Ich steh ja voll zu dir. Aber hier steht: gestohlen bleiben. Bleiben. Da brauch ich gar nicht zu suchen. [p0.4]
+DU: Dann warte ich bis morgen. Das geht immer von alleine weg. [p0.8]
+
+## 16 altpapier
+N: Zur Sicherheit wirfst du abends noch einen Satz ein. Diesmal denkst du mit.
+DU: Jule ist ab heute wieder da, am Stück. [p0.3]
+N: Freitag, kurz vor sechs. Du stehst wach am Fenster und wartest auf das Klapp.
+N: Es schlägt sechs. Kein Klapp. [p0.4]
+N: Da fällt dir ein, wer die Zeitung austrägt. [p0.6]
+N: In der Druckerei liegen vierzig Stück, noch verschnürt.
+DU: Dann trag ich sie jetzt aus!
+BLEI: Hat schon geschlagen! Altpapier!
+N: Neben der Maschine steht ein leerer Hocker mit Kissen.
+BLEI: Da sitzt sie sonst! Halb fünf! Jede Nacht! [p0.8]
+
+## 17 voll
+N: Freitagabend, zehn vor acht. Derselbe Satz noch mal. Austragen willst du ihn diesmal selbst.
+N: Der Schlitz ist zu.
+BLEI: Ein Satz pro Abend! Ist schon einer drin! [p0.3]
+N: Auf der Bank davor sitzt Opa und strahlt.
+OPA: Ich hab auch mal was geschrieben! Dreimal nachgezählt! [p0.4]
+DU: Schön, Opa. [p0.5]
+N: Du faltest deinen Zettel zusammen und steckst ihn in Jules Tasche.
+N: Da ist schon einer drin. In Schönschrift. Ganz weich vom vielen Falten. [p0.5]
+JULE: Bei Nummer vierzig hält mir jemand die Klappe. [p1.0]
+N: Nummer vierzig seid ihr. [p0.3]
+DU: Vom Briefkasten. [p0.6]
+N: Gesagt hat sie es dir schon am ersten Abend. [p1.0]
+
+## 18 rueckseite
+N: Nachts, Küche. Du hast alle siebzehn Zeitungen aufgehoben. Wegen der Vorderseite.
+N: Fünfzehn davon haben unten einen Knick. [p0.3]
+N: Eselsohr heißt: Dreh um. [p0.8]
+N: Du drehst um. Ganz unten, mit Bleistift: Berichtigung. Es heißt nicht aus. Es heißt leicht. [p0.3]
+N: Die Schrift kennst du seit der zweiten Klasse. [p0.7]
+N: Kohle, Applaus. Spät, kurz. Weg, auf. Drauf, gelaunt. Sechzehn Stück. [p0.5]
+N: Dienstag, sieben Uhr früh. Zwölf Turnmatten auf einem Fahrrad. Eine Stunde später steht sie neben dir und gähnt. [p0.6]
+N: Elf Säcke Kohle durch euer Wohnzimmerfenster. Zwei Leute auf dem Rathaus, unter zwei Decken. [p0.5]
+DU: Das geht von alleine weg. [p1.1]
+N: Die letzte hat keinen Knick. Vorne steht der Satz mit Jule. Du drehst trotzdem um.
+DU: Die ganze Stadt steht ab heute zu mir. [p0.6]
+N: Als sie das geschrieben hat, lag dein Satz schon vor ihr. Vierzigmal. [p1.2]
+
+## 19 leise
+N: Halb fünf, Druckerei. Als die vierzig gedruckt sind, macht Herr Blei die Maschine aus. [p0.5]
+BLEI: Das gilt so lange, bis eine Berichtigung kommt. Da hilft auch kein neuer Satz. Hab ich dir doch gesagt.
+DU: Da war es laut.
+BLEI: Jule hat dreimal nachgefragt. [p0.4]
+DU: Und wie berichtigt man?
+BLEI: Hinten, mit der Hand, in alle vierzig. Ein Wort raus, eins rein. Eine Berichtigung pro Zeitung. Und das macht, wer austrägt.
+DU: Und warum hat sie den über sich nicht berichtigt?
+BLEI: Geht erst am Tag danach. Vorher ist es ja noch nicht falsch. [p0.6]
+N: Raus muss das sechste Wort. Welches da reinkommt, weißt du sofort.
+N: Du schreibst es vierzigmal. Ab Nummer zwanzig tut die Hand weh.
+BLEI: Da nimmt sie immer die andere. [p0.6]
+
+## 20 runde
+N: Zehn nach fünf. Zwei Hände für die Zeitung, eine für die Klappe. Du nimmst das Kinn. Du nimmst das Knie. Ab Nummer neun die Zähne.
+N: Nach zwanzig Häusern bleiben noch zehn Minuten.
+N: Da kommt Herr Kranz.
+KRANZ: Strolch! Strolch!
+DU: Herr Kranz! Können Sie mir mal die Klappe halten?
+N: Herr Kranz macht den Mund zu. Er nickt. Und geht weiter. [p0.4]
+DU: Vom Briefkasten! [p0.3]
+N: Einundzwanzig. Zweiundzwanzig. Dreiundzwanzig. Dann rutscht dir der Stapel weg.
+N: Noch siebzehn Zeitungen. Noch zwei Minuten. [p0.3]
+N: Du bleibst stehen. [p0.3]
+JULE: Wenn die letzte Zeitung im Kasten liegt, ist es wahr. [p0.4]
+N: Die letzte. [p0.3]
+N: Nicht alle. [p0.6]
+N: Du ziehst die unterste raus, die für Nummer vierzig. Den Rest lässt du liegen und rennst. Vorbei an sechzehn leeren Kästen.
+N: Es schlägt. Eins. [p0.4]
+
+## 21 vierzig
+N: Euer Haus. Euer Kasten. Zwei.
+N: Du schiebst einen Finger unter die Klappe. Sie beißt zu.
+DU: Au. [p0.3]
+N: Drei. Du lässt ihn drin. [p0.4]
+N: Mit der anderen Hand schiebst du die Zeitung rein. Sie klemmt, unten an der Ecke. Vier. [p0.3]
+N: Zum Zählen hast du den Daumen nie gebraucht. Jetzt knickt er die Ecke um. Fünf. [p0.3]
+N: Die Zeitung fällt. [p0.5]
+N: Sechs. [p1.4]
+N: Neben deinem Finger steckt noch eine Hand. Mit drei Pflastern. [p0.9]
+N: Auf dem hellen Fleck stehen zwei Schuhe. Darüber eine türkise Jacke. Darüber Jule. [p0.6]
+N: Sie zieht den Kopf ein und wartet auf den Biss. [p0.5]
+N: Kein Biss. Sie guckt auf die Klappe. Dann auf deinen Finger. [p0.4]
+JULE: Du hältst ja die Klappe. [p1.2]
+
+## 22 nicht
+JULE: Wieso bist du donnerstags um sechs wach?
+DU: Samstag. [p0.2]
+JULE: Und wo war ich?
+DU: Gestohlen.
+JULE: Von wem? [p0.5]
+DU: Von mir. [p1.0]
+N: Du schließt den Kasten auf und hältst ihr die Zeitung hin. Unten hat sie ein Eselsohr. [p0.3]
+N: Jule dreht um. [p0.4]
+JULE: Berichtigung. Es heißt nicht wirklich. Es heißt nicht. [p0.5]
+JULE: Das versteht ja kein Mensch. [p0.4]
+N: Dann nimmt sie die Finger zu Hilfe. [p0.3]
+JULE: Jule kann mir ab heute... [p0.8]
+JULE: ...nicht gestohlen bleiben. [p0.9]
+JULE: Acht. [p0.5]
+N: Sie holt ein Pflaster aus ihrer Tasche. Für dich.
+JULE: Hab ich dabei. [p0.6]
+
+## 23 bordstein
+N: Eine Minute nach sechs gehen sechzehn Haustüren auf. Da fehlt die Zeitung, schon zum zweiten Mal. Sechzehn Leute im Schlafanzug stehen am Kasten und halten die Klappe. [p0.9]
+DU: Die stehen zu mir. War dein Wort.
+JULE: Ich hatte erst neben. Aber dafür ist der Gehweg zu schmal. [p0.4]
+N: Nur Jules Mutter hält keine Klappe. Sie hält Jule. [p0.9]
+N: Um sieben sitzt ihr beim Bäcker auf dem Bordstein, jeder auf einem Brötchen.
+DU: Es reicht übrigens die letzte Zeitung. Eine von vierzig. [p0.3]
+N: Jule guckt die Straße hoch. Und wieder runter. [p0.5]
+JULE: Gut zu wissen. [p0.6]
+DU: Du hast den Satz gelesen. Und trotzdem ausgetragen.
+JULE: Vierzigmal. Ich dachte, die klauen mein Fahrrad. Ich hab's zweimal abgeschlossen.
+DU: Das hat geklappt. [p0.5]
+N: Du hältst ihr den weichen Zettel hin.
+DU: Warum hast du den nie eingeworfen?
+JULE: Ein Satz pro Abend. Deiner war immer schon drin. [p0.7]
+DU: Und die Knicke? Ich dachte, das war der Briefkasten.
+JULE: Ich dachte, du liest das. Und es nervt ein bisschen. [p0.7]
+JULE: Sonst hab ich immer gewusst, was du eigentlich meinst. [p0.6]
+JULE: Bei dem letzten dachte ich... [p0.4]
+JULE: ...da ist kein Fehler drin. [p1.3]
+N: Du ziehst ihr den Bleistift vom Ohr und schreibst auf die Brötchentüte: Kurz vor sechs schlaf ich. [p0.3]
+N: Dann knickst du unten die Ecke um. [p0.3]
+N: Jule dreht um. [p0.4]
+JULE: Berichtigung. Es heißt nicht schlaf. Es heißt komm. [p0.9]
+JULE: Da ist noch ein Brötchen drin. [p0.5]
+N: Diesmal kriegt sie es. [p0.8]
+
+## 24 epilog
+N: Vorne drauf steht ja noch Opas Satz: Die Kegelbahn ist ab heute endlich wieder offen. [p0.3]
+N: Nach allen Seiten. [p0.4]
+N: Eine Berichtigung will er nicht. Also ist am Sonntag hinten endlich mal Platz für Herrn Kranz.
+PAPA: Berichtigung. Es heißt nicht sucht. Es heißt hat.
+N: Draußen bleibt Herr Kranz stehen. Er dreht sich um. Der Hund setzt sich. [p0.3]
+KRANZ: Wo warst du denn die ganze Zeit? [p0.4]
+KRANZ: Haben Sie vielleicht meine Leine gesehen? [p0.4]
+N: Abends schiebst du Jule in der Druckerei den Block hin.
+DU: Heute bist du dran.
+N: Sie schreibt in Schönschrift. Du wartest.
+JULE: Wir beide halten ab heute ganz fest zusammen. [p0.3]
+DU: Du weißt, was die daraus machen.
+JULE: Ja. [p0.4]
+N: Montag, kurz vor sechs, Nummer vierzig. Du hältst die Klappe, Jule wirft ein.
+N: Kein Klapp. Kein Au. Dafür klebt dein Ärmel an ihrem.
+N: Du ziehst. Sie zieht. Das hält. [p0.3]
+DU: Und wer macht das wieder weg? [p0.6]
+N: Jule nimmt den Bleistift vom Ohr und steckt ihn in die Tasche. Ganz nach unten. [p0.5]
+JULE: Das geht von alleine weg. [p1.4]
+
+# Titel 1: Was wäre, wenn du heute einen SATZ in die ZEITUNG VON MORGEN schreiben könntest?
+# Titel 2: Was wäre, wenn du nur ACHT WÖRTER hast und die ganze Welt sie wörtlich nimmt?
+# Titel 3: Was wäre, wenn du die Zeitung von MORGEN schon HEUTE schreiben dürftest?
+# Thumbnail: In der Mitte fällt Herr Brandt waagerecht aus dem Schulfenster, um ihn herum Mathebücher; links du mit halb geschlossenen Augen und einer riesigen Zeitung, Schlagzeile „MATHE FÄLLT AUS“; rechts unten schiebt Jule gähnend eine blaue Turnmatte zurecht; ein gelber Pfeil zeigt auf die Matte.

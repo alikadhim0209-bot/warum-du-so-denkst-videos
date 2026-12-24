@@ -1,0 +1,363 @@
+# Was wäre, wenn du jeden Morgen deine TEMPERATUR einstellen könntest?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Was wäre, wenn du jeden Morgen deine Temperatur einstellen könntest?
+N: Du stehst im Schwimmbad auf dem Startblock. Deine Haut hat dreihundert Grad. [p0.3]
+N: Das war wegen der Pizza. [p0.3]
+N: Hinter dir wartet die ganze Klasse, sehr weit hinter dir. Und Herr Brandt zählt schon.
+BRANDT: Fünf! Vier!
+DU: Ich hab dreihundert Grad!
+BRANDT: Dann stell's runter! Drei!
+DU: Geht erst, wenn ich geschlafen hab!
+BRANDT: Geschlafen wird in Mathe! Zwei! Eins!
+N: Du springst. Zisch. [p0.8]
+N: Als der Dampf weg ist, ist auch das Wasser weg. Und die ganze Klasse hat Locken. [p0.3]
+N: Du gehst zu Fuß auf die andere Seite. Herr Brandt guckt auf die Stoppuhr.
+BRANDT: Und die Wende? [p0.4]
+N: Daneben repariert Papa den Getränkeautomaten. In Wollhandschuhen.
+N: Dir rutscht der glühende Spindschlüssel aus der Hand. Papa fängt ihn. [p0.3]
+N: Als er die Hand aufmacht, glüht nichts mehr. Aber im Handschuh ist ein Loch. Ein Finger guckt raus.
+PAPA: Jetzt zieht's. [p0.3]
+N: Und er geht einen Schritt zurück. [p0.4]
+
+## 02 juli
+N: Papa trägt immer Handschuhe. Er hat siebenundvierzig Paar.
+N: Bei vierunddreißig Grad steht er am Grill. Die Würstchen schwitzen, Papa nicht.
+BECKER: Sie haben ja Handschuhe an! Im Juli!
+PAPA: Es zieht. [p0.4]
+N: Frau Becker leckt ihren Zeigefinger an und hält ihn hoch. Lange. [p0.5]
+N: Andere Eltern umarmen. Papa macht Daumen hoch. Auf dreizehn Familienfotos steht er einen Schritt daneben, als wäre er zufällig vorbeigekommen.
+N: Und dein erstes Wort war Kalt. Mama hatte fest mit Mama gerechnet. [p0.3]
+N: Nur um eine Sache bittet er dich. Er nimmt das große Laken von der Leine.
+PAPA: Fasst du mal mit an?
+N: Zum Falten muss man aufeinander zugehen. Vier Schritte. Drei. Zwei. Vor dem letzten bleibt Papa stehen.
+N: Die Ecken nimmt er dir mit der Grillzange ab. [p0.3]
+N: Glatt wird es so nie. [p0.3]
+
+## 03 fenster
+N: Morgens muss Papa als Erster los. Er repariert Kühlschränke.
+N: Draußen zieht er einen Handschuh aus und legt die Hand ans Küchenfenster. Hand drauf. Hand weg. Aber auf deiner Seite ist sie noch da. Fünf Finger aus Nebel.
+N: Du tippst einen Punkt in die Mitte. Hand heißt: Bin weg. Punkt heißt: Hab's gesehen. [p0.3]
+N: Mit Jule hast du das auch probiert. Sie ist deine beste Freundin und friert immer. Elf Fenster habt ihr angefasst, ihr Hamster hat zugeguckt. Nichts.
+JULE: Ihr habt halt gute Fenster. [p0.3]
+
+## 04 kiste
+N: Eine Woche vor der Sache im Schwimmbad schneit es, und du brauchst Handschuhe. Papa hat ja welche.
+N: Ganz unten in seiner Kiste liegt ein brauner Fäustling, an einer Schnur. Darin steckt ein altes Fieberthermometer, mit einem Rädchen zum Drehen. Von minus fünfzig bis tausend. [p0.3]
+N: So krank war noch keiner. [p0.3]
+N: Das Rädchen steht auf acht. Du drehst es zum Spaß auf zweihundert.
+N: Draußen wirft Jule einen Schneeball. Du fängst ihn. Zisch. Sie wirft den nächsten. Zisch.
+N: Nach dem vierzehnten guckt sie hinter deinen Rücken.
+JULE: Wo tust du die denn alle hin? [p0.3]
+N: Deine Hand leuchtet orange. Auf dem Handrücken steht: zweihundert.
+N: Und wie viel Grad hast du? Leg mal jemandem die Hand in den Nacken. Ohne Vorwarnung. [p0.9]
+N: Schreib in die Kommentare, was du dann gehört hast.
+
+## 05 regel
+N: Beim Abendbrot toastest du dir das Brot in der Hand. Papa legt die Gabel hin. [p0.3]
+PAPA: Das geht doch gar nicht mehr.
+N: Er dreht das Thermometer um.
+PAPA: Immer erst die Anleitung lesen. [p0.3]
+N: Hinten ist eingeritzt: Deine Haut hat die Temperatur, die du einstellst, bis du einschläfst.
+N: Und darunter: Wer eine Nacht nicht schläft, bleibt so.
+DU: Ist das schon mal einem passiert?
+N: Mama hört auf zu kauen. [p0.3]
+PAPA: Dein Brot brennt an. [p0.3]
+PAPA: Das Thermometer darfst du behalten. Aber du schläfst. Jede Nacht. Bevor es hell wird.
+N: Bis du einschläfst, sitzt das Rädchen fest. Und was du anfasst, hat sofort deine Temperatur. Nur was du anhast, bleibt heil.
+N: Für dich fühlt sich alles lauwarm an. Sogar Schnee. Sogar Pizza.
+N: Nur umarmen darf dich keiner mehr. Das geht bloß bei siebenunddreißig.
+N: Mama streichelt dir den Kopf. Mit dem dicken Topflappen aus Wolle.
+N: Nach einer Minute kommt es durch. Der Topflappen qualmt.
+MAMA: Mehr schafft der bei Kuchen auch nicht. [p0.3]
+
+## 06 anleitung
+N: Jeden Abend sitzt Papa auf dem Stuhl in deiner Tür. Hinter ihm trägt Mama vier Wärmflaschen vorbei.
+DU: Vier?
+MAMA: Ich hab viel Rücken. [p0.3]
+N: Dann liest Papa dir vor. Er hat nur das eine Buch.
+PAPA: Kühlschrank, zweitürig. Kapitel eins. Vor dem ersten Gebrauch.
+N: Kapitel zwei hast du noch nie gehört. [p0.3]
+N: Ritsch. [p0.4]
+N: Das Rädchen springt auf siebenunddreißig. Das heißt: aus. Papa guckt auf die Zahl. Erst dann macht er die Tür zu. [p0.3]
+
+## 07 eier
+N: Montag, erster Dezember. Im Klassenzimmer steht ein Kühlschrank. Papa hat ihn umgebaut, auf siebenunddreißig.
+N: Drin liegen neun Eier, nummeriert. Herr Brandt gibt Sport, Bio und Mathe, alles mit Pfeife.
+BRANDT: Einundzwanzig Tage, dann sind das Küken! Unter achtundzwanzig Grad: vorbei! Über zweiundvierzig: Frühstück!
+N: Nummer neun ist deins. Du kriegst den Eierdienst und den Schlüssel für die Schule.
+BRANDT: Du guckst! Anfassen tun die anderen!
+DU: Und wenn doch?
+BRANDT: Siehe Frühstück! [p0.3]
+N: Dann malt er zwei Eimer an die Tafel.
+BRANDT: Einer neunzig Grad, einer zehn! Zusammenkippen! Wie warm wird das?
+JULE: Fünfzig. Zusammenzählen, durch zwei.
+N: Du guckst gerade nach Nummer neun.
+BRANDT: Und bei dir? Was kommt raus? [p0.4]
+DU: Noch nichts. [p0.4]
+BRANDT: Das bleibt stehen, bis es alle können! [p0.3]
+
+## 08 tee
+N: Donnerstag. Im Schwimmbad füllen sie seit gestern Wasser nach. Mit dem Gartenschlauch.
+N: Heute hast du hundert Grad. Der Tee kocht über, sobald du die Tasse nimmst.
+PAPA: Gib mal her.
+N: Er trägt immer noch die Handschuhe mit dem Loch. Kurz haltet ihr die Tasse beide fest. [p0.3]
+N: Der Tee hört auf zu kochen. Mama hält das Thermometer rein.
+MAMA: Vierundfünfzig. Genau richtig.
+N: Papa lässt los. Der Tee kocht wieder. [p0.3]
+MAMA: Schade.
+PAPA: Das liegt an der Tasse. [p0.3]
+N: Dann geht er raus. Hand drauf. Hand weg. Du tippst deinen Punkt in die Mitte. Mit hundert Grad. [p0.3]
+N: Da ist keine Hand mehr. [p0.3]
+N: Papa guckt noch eine Weile auf die leere Scheibe. [p0.4]
+
+## 09 buegeln
+N: Am Samstag nimmst du zweihundertzwanzig, denn Mama hat Bügelwäsche. Nasses Hemd an. Hemd aus. Glatt.
+MAMA: Das nächste ist Seide. Denk an was Kühles. [p0.3]
+N: Durchs Fenster schiebt Frau Becker einen gefrorenen Rollbraten.
+BECKER: Nur antauen! [p0.3]
+N: Und in der Tür steht Papa mit dem Laken.
+PAPA: Fasst du mal mit an?
+DU: Ich hab zweihundertzwanzig Grad.
+PAPA: Nur die Ecke. [p0.3]
+N: Es riecht angebrannt. [p0.4]
+N: Jetzt ist deine Hand auf dem Laken. Braun, mit fünf Fingern.
+PAPA: Dann wissen wir wenigstens, wem's gehört. [p0.3]
+N: Den Rest faltet er mit der Türklinke. [p0.3]
+
+## 10 eisbahn
+N: Montag ist das Becken wieder voll. Und du hast Herrn Brandt versprochen: nie wieder heiß. Also nimmst du minus fünfzig.
+N: Du hältst einen Finger rein. Knister. [p0.4]
+N: Die Klasse fährt Schlittschuh, in Badesachen. In der Mitte steckt Herr Brandt, bis zum Bauch im Eis.
+JULE: Frieren Sie?
+BRANDT: Noch zehn Bahnen! [p0.3]
+N: Am Abend sägt die Feuerwehr ihn raus. Er klopft gegen die Stoppuhr.
+BRANDT: Eingefroren. Zählt nicht. Mittwoch noch mal! [p0.3]
+
+## 11 bus
+N: Jule trägt drei Schals.
+JULE: Nimm doch mal was Normales. Fünfundvierzig.
+N: Dienstag, Bushaltestelle, minus acht Grad. Jule hält sich an deiner Jacke fest. Dann noch eine Frau. Dann ein Mann mit Hund. Dann der Hund. [p0.3]
+N: Der Bus kommt. Die Türen gehen auf. Die Türen gehen zu. Der Bus fährt.
+JULE: Wir nehmen den nächsten. [p0.4]
+N: Das war der vierte. [p0.3]
+
+## 12 fieber
+N: Mittwoch schwimmen im Becken noch Eisschollen. Herr Brandt will trotzdem starten. Also bist du heute krank. Neununddreißig Komma fünf, im Bett.
+N: Die Ärztin misst im Ohr, unterm Arm und am großen Zeh.
+AERZTIN: Neununddreißig fünf. Überall. [p0.3]
+AERZTIN: Die Bettdecke auch. [p0.3]
+MAMA: Es steht auf deiner Hand.
+N: In der Tür steht Papa. Ihm ist gerade eine Tasse runtergefallen. [p0.3]
+N: Er setzt sich mit einem Lappen an dein Bett. Lappen drauf. Lappen weg. [p0.4]
+N: Um neun macht es ritsch. Papa bleibt trotzdem sitzen, bis es hell wird. [p0.3]
+N: Als du aufwachst, ist der Lappen immer noch eiskalt. Eine Schüssel hat er gar nicht dabei. [p0.5]
+DU: Papa? Das war doch gar nicht echt.
+PAPA: Weiß ich. [p0.5]
+PAPA: Man weiß ja nie. [p0.6]
+
+## 13 tausend
+N: Samstag, minus vierzehn. In der ganzen Stadt ist die Heizung ausgefallen.
+JULE: Wie weit geht das Rädchen eigentlich? [p0.3]
+N: Tausend. [p0.5]
+N: Du sitzt auf dem Marktplatz und leuchtest weiß. Um dich herum ist Juli. Liegestühle, Sonnencreme, vierhundert Leute in Badehose.
+N: Der Eisverkäufer hat seit Oktober nichts verkauft.
+VERKAEUFER: Waffel oder Strohhalm? [p0.3]
+N: Mittendrin sitzt Jule, mit fünf Schals.
+JULE: Wird langsam. [p0.4]
+N: Frau Becker hat ihren Rollbraten dabei.
+BECKER: Drehst du dich mal? Der wird nur von einer Seite braun. [p0.3]
+N: Vierhundert Leute sind wegen dir da. Der nächste sitzt zehn Meter weit weg, hinter einem Kreidestrich. [p0.3]
+N: Dann geht doch einer über den Strich. Papa, mit einem Glas Wasser. Drei Meter vor dir ist es leer.
+PAPA: Ich hol noch eins. [p0.4]
+N: Elfmal. Er schwitzt nicht mal. [p0.3]
+N: Abends nehmen sie ihre Kinder auf den Arm und gehen heim. Papa bleibt am Strich und liest dir vor.
+PAPA: Kapitel eins! Vor dem ersten Gebrauch!
+N: Ritsch. [p0.6]
+
+## 14 umarmen
+N: Am Sonntag will die ganze Stadt dich drücken. Also drehst du heute gar nicht. Siebenunddreißig. Die Schlange geht bis zur Bäckerei. Der Eisverkäufer stellt sich zweimal an.
+N: Abends, Wohnzimmer. Auf dem Ständer hängt das Laken.
+PAPA: Fasst du mal mit an?
+N: Heute geht das ja. Vier Schritte. Drei. Zwei. [p0.3]
+N: Papa bleibt stehen und streckt dir die Grillzange hin. [p0.4]
+DU: Ich hab siebenunddreißig.
+PAPA: Ich weiß. [p0.4]
+DU: Mich hat heute jeder umarmt. Sogar der Busfahrer. Du noch nie.
+PAPA: Doch. [p0.5]
+DU: Wann denn? [p0.5]
+PAPA: Beim letzten Mal hast du dein erstes Wort gesagt. [p1.1]
+N: Dein erstes Wort war Kalt. [p1.1]
+N: Du lässt deine Seite los. [p0.8]
+
+## 15 scheibe
+N: Montag früh. Hand drauf. Hand weg. Fünf Finger aus Nebel. [p0.4]
+N: Du hast noch siebenunddreißig. Heute würde nichts schmelzen. [p0.4]
+N: Du tippst nicht. [p0.4]
+N: Draußen steht Papa am Auto und wartet. [p0.8]
+N: Erst verschwindet der Daumen. Dann die anderen vier. [p0.8]
+N: Du drehst auf minus vierzig. [p0.5]
+
+## 16 hamster
+N: Jule sitzt vor ihrer Haustür im Schnee. Auf dem Schoß hat sie ein Hamsterrad. Da läuft keiner drin. [p0.4]
+JULE: Er war drei. Das sind hundert, in Hamster. [p0.4]
+N: Sie steht auf und macht die Arme auf.
+N: Du gehst einen Schritt zurück. [p0.4]
+DU: Geht nicht. Ich hab minus vierzig.
+N: Sie lässt die Arme noch ein bisschen oben. Du machst Daumen hoch. [p0.5]
+JULE: Was soll ich denn damit? [p1.0]
+
+## 17 fragen
+DU: Mama, warum fasst Papa mich nie an?
+MAMA: Frag Papa. [p0.3]
+N: Du fragst Papa.
+PAPA: Es zieht. [p0.3]
+N: Er steht auf und macht das Fenster zu. Es war schon zu. [p0.4]
+N: Beim Abendbrot legst du ihm das Thermometer neben den Teller. Er schiebt es weg, mit dem Finger, der aus dem Loch guckt. Die Anzeige rutscht.
+N: Zwanzig. Zwölf. Acht. [p0.5]
+PAPA: Kaputt. [p0.5]
+N: Das Laken faltet er jetzt allein. Er fragt dich nicht mehr. [p0.8]
+
+## 18 winterfest
+N: Einundzwanzigster Dezember, Winterfest vor der Schule. Euer Laken ist die Tischdecke. Man erkennt es an der Hand.
+N: Auf dem Punschtopf steht: bei sechsundsechzig Grad servieren. Also hast du sechsundsechzig.
+N: Acht Küken sind schon da. Herr Brandt trägt sie in der Trainingsjacke.
+BRANDT: Nummer neun hat erst einen Riss! Noch eine Nacht im Kühlschrank! Verlängerung! [p0.3]
+N: Dann kommt der Sturm. Der Punschtopf rollt über den Schulhof und ist weg. Du rettest das Laken ins Klassenzimmer, und alle rennen heim.
+
+## 19 dunkel
+N: Papa hat Notdienst, Mama ist bei Frau Becker, und in der Küche brummt der Kühlschrank.
+N: Dann brummt er nicht mehr. [p0.5]
+N: Die ganze Stadt ist schwarz. Du guckst den Kühlschrank an. In der Schule steht auch einer. [p0.4]
+N: Kein Netz. Du schreibst einen Zettel: Bin beim Ei. Dann schnappst du dir Thermometer, Fäustling und Schulschlüssel und rennst.
+N: Hinter dir liegt ein nasser, schwarzer Weg im Schnee. [p0.3]
+
+## 20 minuten
+N: Im Klassenzimmer schneit es. Ein dicker Ast hat ein Fenster eingeschlagen und die Kühlschranktür gleich mit.
+N: Hinter dir drückt der Wind die Tür zum Flur zu. Du ziehst. Er ist stärker.
+N: Im Kühlschrank liegt Nummer neun. Und klopft. [p0.4]
+N: Du hältst das Thermometer an der Schnur daneben. Dreiunddreißig. Bei achtundzwanzig ist es vorbei.
+N: Strom hat heute keiner. Nach Hause sind es zehn Minuten, das Ei hat vier. Und anfassen darfst du es nicht. Siehe Frühstück. [p0.3]
+N: Danebenhalten bringt nichts, der Wind nimmt die Wärme gleich mit. Also stülpst du den braunen Fäustling über das Ei. Hand drauf. Siebenunddreißig! Nach einer Minute kommt es durch. Zweiundvierzig! Hand weg. Der Wind bläst rein. Neunundzwanzig.
+N: Noch mal. Aber jetzt ist die Wolle nass vom Schnee. Nach zwei Sekunden: zweiundvierzig! Hand weg.
+N: Ein drittes Mal traust du dich nicht. [p0.3]
+N: Wenn du schläfst, hast du siebenunddreißig. Also legst du dich auf den Lehrertisch, den Kopf auf euer Laken.
+DU: Kapitel eins. Vor dem ersten Gebrauch. Bitte. [p0.4]
+N: Du warst noch nie so wach. [p0.4]
+N: Das andere Fenster ist dick vereist. Und im Eis taut etwas auf. [p0.3]
+N: Ein Daumen. Vier Finger. Eine Hand. [p0.8]
+N: Hand heißt eigentlich: Bin weg. [p0.4]
+N: Du tippst einen Punkt in die Mitte. [p0.8]
+
+## 21 acht
+N: Papa steigt durch das kaputte Fenster, voller Schnee.
+PAPA: Das Auto steckt fest. Dein Weg war noch frei. Hier zieht's.
+DU: Ja, Papa. [p0.3]
+N: Siebenundvierzig Paar Handschuhe, und er hat keins an. [p0.4]
+N: Auf seinem Handrücken steht eine Zahl. Blau. [p0.3]
+N: Acht. [p0.8]
+N: Der Schlüssel. Die Scheibe. Der Lappen. [p0.5]
+PAPA: Erst das Ei. Bei mir wird's ein Kühlschrankei.
+DU: Bei mir ein Frühstücksei. Dann lies mich in den Schlaf!
+PAPA: Das dauert zehn Minuten. Das Ei hat noch eine. [p0.3]
+N: Du guckst auf seine Hand, dann auf deine.
+DU: Der Tee!
+PAPA: Jetzt? [p0.3]
+DU: Ich hatte hundert, du hast mit angefasst, und da waren's vierundfünfzig!
+N: An der Tafel stehen immer noch die zwei Eimer. Du nimmst die Kreide. Sechsundsechzig plus acht. Vierundsiebzig. Durch zwei. [p0.3]
+N: Siebenunddreißig. [p0.5]
+PAPA: Dreizehn Jahre. Und dann ist es Mathe. [p0.4]
+
+## 22 schritt
+DU: Dann fassen wir das Ei zusammen an!
+PAPA: Und wer ist zuerst dran? [p0.3]
+N: Also haltet ihr beide den Fäustling fest. Papa mit zwei Fingern, am langen Arm. Dreißig. Wo ihr anfasst, stimmt es. Überall sonst bläst der Wind rein. Achtundzwanzig Komma vier. [p0.3]
+DU: Du bist zu weit weg.
+PAPA: Ich bin immer so weit weg. [p0.8]
+N: Auf dem Lehrertisch guckt eine braune Hand aus dem Schnee. Das Laken. Du hängst dir den Fäustling mit dem Ei um und nimmst zwei Ecken. [p0.3]
+DU: Fasst du mal mit an? [p0.5]
+N: Vier Ecken, vier Hände. Für das Ei bleibt keine übrig. [p0.3]
+N: Vier Schritte. Drei. Zwei. Vor dem letzten bleibt Papa stehen. Nur die Grillzange fehlt. [p0.4]
+PAPA: Und wenn dir kalt wird?
+DU: Rechne nach. [p0.4]
+N: Achtundzwanzig Komma eins. [p0.4]
+PAPA: Nur wegen dem Ei.
+DU: Nur wegen dem Ei. [p0.5]
+N: Dann geht er den Schritt. [p1.3]
+N: Das Laken ist zu, und zwischen euch steckt das Ei. Einunddreißig. Siebenunddreißig. Und da bleibt es stehen. [p0.4]
+N: Den ganzen Tag hat sich alles gleich angefühlt. Sogar Schnee. Das hier nicht. [p0.5]
+N: Seine Hand liegt offen auf deinem Rücken. Du tippst ihm einen Punkt auf seinen. [p0.8]
+PAPA: Warm. [p1.2]
+
+## 23 nacht
+N: Ihr rutscht an der Tafel runter, bis ihr sitzt. Solange es stürmt, darfst du nicht einschlafen. Nach dem Ritsch muss Papa dich loslassen, und du frierst mit dem Ei um die Wette. Aber bevor es hell wird, musst du schlafen. Sonst bleibst du so.
+PAPA: Kapitel eins. Vor dem ersten...
+DU: Nicht das! Da schlaf ich ein!
+PAPA: Dafür ist es ja da. [p0.3]
+DU: Dann erzähl das mit der Acht. [p0.4]
+PAPA: Du warst vier Monate alt. Einundvierzig Fieber. Schnee wie heute. Der Arzt kam nicht durch.
+PAPA: Ich hatte nur dieses Ding, aus einem alten Kühlschrank. Ich dreh dran, und meine Hand wird kalt.
+PAPA: Da hab ich acht genommen. Ich kenn mich nur mit Kühlschränken aus. [p0.3]
+DU: Du hättest mich drehen müssen!
+PAPA: Drehen muss man selber. Du konntest noch nicht mal sitzen. [p0.3]
+PAPA: Hand drauf. Hand weg. Die ganze Nacht. Ich durfte ja nicht einschlafen. [p0.4]
+PAPA: Dann wurde es hell. Du hattest siebenunddreißig. [p0.4]
+PAPA: Ich nicht. [p1.0]
+PAPA: Seitdem kann ich drehen, so viel ich will.
+DU: Aber das steht doch hinten drauf!
+PAPA: Das hab ich dann auch gelesen. Am Morgen. [p0.3]
+DU: Und mein erstes Wort? [p0.3]
+PAPA: Da hatte ich drei Jacken an. Nach einer Minute kam's durch.
+DU: Dann lässt man eben nach einer halben los. [p0.4]
+PAPA: Hab ich nicht geschafft. [p1.0]
+DU: Im Schwimmbad bist du zurückgegangen. Ich dachte, ich bin dir zu heiß.
+PAPA: Ich war dir zu kalt. [p0.5]
+DU: Das hättest du mir sagen müssen.
+PAPA: Dann hättest du gedacht, es ist wegen dir.
+DU: Ist es ja.
+PAPA: Eben. [p0.5]
+N: Du fragst bis fünf Uhr früh, und kein einziges Mal zieht es. Dann hört der Sturm auf. Ihr sagt beide nichts. [p0.4]
+N: Um sieben guckt etwas Gelbes aus dem Fäustling. Ihr sagt wieder nichts. [p0.4]
+DU: Papa? Das Ei ist leer.
+PAPA: Ja. [p0.3]
+PAPA: Nur noch kurz. Zur Sicherheit. [p0.8]
+PAPA: Gleich wird es hell. Du musst schlafen.
+DU: Und wenn nicht? Dann bleib ich sechsundsechzig, und das hier geht immer. [p0.5]
+PAPA: Und Jule? [p0.4]
+PAPA: Einer reicht. [p0.8]
+DU: Und wir? [p0.4]
+PAPA: So ein Laken wird ja wieder schmutzig. [p0.8]
+PAPA: Kapitel eins. Vor dem ersten Gebrauch. Lesen Sie zuerst die Anleitung. [p0.4]
+N: Weiter kommt er nicht. Ritsch. [p0.4]
+N: Papa lässt dich los. Sofort. Das Laken lässt er dir, das Küken auch. [p0.4]
+N: Er geht einen Schritt zurück. Dann stellt er sich in das kaputte Fenster, damit es bei dir nicht zieht. [p0.8]
+N: Hinter ihm geht die Sonne auf. [p0.8]
+
+## 24 epilog
+N: Um neun schaufeln sie die Schultür frei. Draußen steht Jule und macht vorsichtshalber Daumen hoch.
+N: Du gehst an dem Daumen vorbei und nimmst sie in den Arm. [p0.4]
+JULE: Du bist ja warm. [p0.3]
+N: Sie zieht einen Schal aus. [p0.3]
+N: Mama liest zweimal die Tafel. Dann nimmt sie dir das Thermometer ab und steckt Herrn Brandt vier Wärmflaschen zu den Küken in die Jacke.
+MAMA: Samstags bin ich dran. [p0.4]
+N: Herr Brandt liest auch.
+BRANDT: Und die Einheit? [p0.3]
+DU: Grad. [p0.4]
+N: Im Januar musst du vor Papa los. Du drehst auf acht. Hand drauf. Hand weg. Papa macht den Punkt. [p0.4]
+N: Im Juli trägt Papa keine Handschuhe mehr. Auf seinen Armen liegen Butter, drei Melonen und die Limo. Frau Becker legt ihren Rollbraten obendrauf.
+BECKER: Nur kühl halten!
+PAPA: Kapitel zwei. Nicht überladen. [p0.4]
+N: Nummer neun heißt jetzt Punkt, ist ein ausgewachsenes Huhn und schläft immer noch im Fäustling. [p0.3]
+N: Sonntags nimmst du sechsundsechzig. Papa holt das Laken von der Leine.
+PAPA: Fasst du mal mit an?
+N: Vier Schritte. Drei. Zwei. Einer. [p0.8]
+N: Glatt wird es so nie. [p0.4]
+BECKER: Ihr umarmt euch ja! Im Juli! [p0.4]
+N: Papa holt schon Luft. Aber du bist schneller. [p0.3]
+DU: Es zieht. [p1.3]
+
+# Titel 1: Was wäre, wenn du jeden Morgen deine TEMPERATUR einstellen könntest?
+# Titel 2: Was wäre, wenn deine Haut TAUSEND GRAD heiß werden kann?
+# Titel 3: Was wäre, wenn dich bei 1000 Grad NIEMAND mehr umarmen darf?
+# Thumbnail: Links du, orange glühend im leeren Schwimmbecken, eine gelbe „1000°" über der Hand; in der Mitte das riesige alte Fieberthermometer mit Rädchen; rechts Papa in dicken Wollhandschuhen, der mit trockenem Gesicht einen Schritt zurückgeht; ein gelber Pfeil zeigt auf die Handschuhe.
