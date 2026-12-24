@@ -40,8 +40,16 @@ def mutterm():     # auf der Flucht: roter Wollmantel ueber dem Pulli, Umhaenget
     f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_ankle_boots_female', ['#3a2a26']); rolli(f, '#d49a2e', .07); mantel(f, '#b5323a', .19, 4.0, .18); knoepfe(f, '#3a1418', 4, .22, True); return handtasche(f, '#3d5a4c', '#263a31')
 @fe
 def taeter():      # gross, hager, sauber gescheitelt, wachsblass, freundliches Laecheln, langer schwarzer Mantel, grauer Rollkragen
-    f = Figur(dict(name='Der Mann von gegenüber', makro=dict(gender=1, age=.66, muscle=.45, weight=.24, height=.60), form={**GROSS, 'head/head-rectangular': .7, 'head/head-fat-decr': .8, 'head/head-scale-vert-incr': .4, 'nose/nose-scale-vert-incr': .5, 'nose/nose-hump-incr': .4, 'nose/nose-scale-horiz-decr': .5, 'lr:cheek/cheek-volume-decr': 1.1, 'lr:cheek/cheek-bones-incr': 1.1, 'chin/chin-prominent-incr': .5, 'mouth/mouth-scale-horiz-incr': 1.3}, strecken=dict(Neck=1.22, ForeArm=1.05), farben=dict(haut='#d3cdbd', lippe='#80585a', ringstark=1.15, ring='#4b4056'), mimikstaerke=dict(grinsen=1.45)))
-    f.striche_gesicht(falten=2, ringe=3, stirn=0, form='duenn', brauen=.036, braue='#26232a').augen(weiss='#f1ede0', rp=.07, ri=.26, iris='#a8b8b4').mund(zahn='#e6dfc6', gross=1.35)
+    f = Figur(dict(name='Der Mann von gegenüber', makro=dict(gender=1, age=.66, muscle=.45, weight=.24, height=.60), form={**GROSS, 'head/head-rectangular': .7, 'head/head-fat-decr': .8, 'head/head-scale-vert-incr': .4, 'nose/nose-scale-vert-incr': .5, 'nose/nose-hump-incr': .4, 'nose/nose-scale-horiz-decr': .5, 'lr:cheek/cheek-volume-decr': 1.1, 'lr:cheek/cheek-bones-incr': 1.1, 'chin/chin-prominent-incr': .5, 'mouth/mouth-scale-horiz-incr': 1.3}, strecken=dict(Neck=1.22, ForeArm=1.05), farben=dict(haut='#d3cdbd', lippe='#b49f96', ringstark=1.15, ring='#4b4056'), mimikstaerke=dict(grinsen=1.45)))
+    K = type(f.st); alt = K.strich   # Laechelfalte endet ueber dem Mundwinkel, sonst reisst sie beim breiten Laecheln
+    def kurz(S, P, d, *a, **k):
+        if tuple(P[0]) == (.175, 6.97): P, d = [(.175, 6.97), (.225, 6.915), (.275, 6.845)], .013
+        return alt(S, P, d, *a, **k)
+    K.strich = kurz
+    try: f.striche_gesicht(falten=0, ringe=3, stirn=0, form='duenn', brauen=.036, braue='#26232a', mund=0)
+    finally: K.strich = alt
+    S = f.st; S.strich([(.47, 6.98), (.505, 6.84), (.485, 6.70)], .012, '#0b090c', 14, 'mitte', True); S.strich([(-.09, 6.40), (0, 6.385), (.09, 6.40)], .014, '#0b090c', 12, 'mitte')
+    f.augen(weiss='#f1ede0', rp=.07, ri=.26, iris='#a8b8b4').mund(zahn='#d9d2bb', fleisch='#4a1f24', zunge='#4f2429', gross=1.35)
     f.haar(dict(pony=46, seite=2, hinten=-32, farbe='#5c5a62', wild=.12, dicke=.07, reihen=2, stirn=50, scheitel=26))
     f.kleid('toigo_wool_pants', ['#1d1d24']).kleid('shoes03', ['#0e0d11']); rolli(f, '#6b707c'); return mantel(f, '#1a1b24', .17, 2.6, .14)
 @fe
