@@ -8,6 +8,8 @@ import { Figur, Ding, LOOKS, posenspur, redet, variante } from './figur.js';
 import { imWagen, bewegung } from './helfer.js';
 import { effekt, requisite } from './effekte.js';
 import { fliege } from './fahrten.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import { Wald } from './aussen_natur.js';
 import { stimmung as moodVon } from './world.js';
 import { mat, mesh, canvasTex } from './engine.js';
@@ -57,13 +59,13 @@ export const szenen = (plan) => {
     } },
     // 11: in vier Minuten zu Hause
     { id: 'heim', ab: T11, rein: { art: 'reiss', dauer: 0.24 }, bau(R, plan, S) {
-      const o = vorstadt(R, { stimmung: 'tag', kreuzung: false }), W = o.scene, cam = new Kamera(), a = new Fahrzeug('sport', { schild: 'IM SLOW', glasFront: 0.35, glasSeite: 0.4 }), d = new Figur(DALEB, { licht: 'tag' }); W.add(a.g, d.g);
+      const o = vorstadt(R, { stimmung: 'tag', kreuzung: false }), W = o.scene, cam = new Kamera(), a = new Fahrzeug('sport', { schild: 'IM SLOW', glasFront: 0.35, glasSeite: 0.4 }), d = new Figur(DALEB, { licht: 'tag' }); W.add(a.g, d.g); fernwelt(o, { ort: 'vorstadt', skyline: [[-760, 760, 1.3], [1010, -120, 0.8]] }); leben(o, { ort: 'vorstadt', autos: 0, raeder: 0, dichte: 0.8, sperre: [[-8, 14, -8, 14], [-60, 60, -4, 4]] });
       const tA = S.ab + 0.2, tV = an('four') - 0.04, z = (t) => spur([[S.ab - 0.1, -14, 'linear'], [tA, 9.6, 'linear'], [tA + 0.14, 10.6, 'raus']], t), hm = requisite('hammer', {}); a.punkt('heck').add(hm);
       const q = effekt.reifenqualm({ quelle: [(t) => [-4.4, 0.05, z(t) - 1.4], (t) => [-2.4, 0.05, z(t) - 1.4]], t0: S.ab - 0.1, t1: tA + 0.25, art: 'dick', groesse: 0.8 }), st = effekt.staub({ ort: [-3.4, 0.05, 11.5], t0: tA + 0.08, groesse: 1.1 }), sp = effekt.bremsspur({ bahn: [[-3.4, -6], [-3.4, 4], [-3.4, 9.4]], spur: 1.6, breite: 0.2, t0: S.ab, t1: tA }); W.add(q.g, st.g, sp.g);
       return { scene: W, look: o.look, cam, zeige(t) {
         const Z = z(t); a.g.position.set(-3.4, 0.03, Z); a.g.rotation.y = -Math.PI / 2; a.zeige({ strecke: Z, licht: 0, nick: t > tA - 0.1 ? -0.05 * Math.exp(-Math.max(0, t - tA) * 5) * Math.cos(Math.max(0, t - tA) * 20) : 0, bremslicht: 1, fluegelL: feder(u01(t, tA + 0.08, tA + 0.5)) }, t); hm.position.set(0.1, 0.12, -0.45); hm.rotation.set(0.3, 0, 2.1);
         fliege(cam, [[S.ab - 0.1, [10.5, 6.2, -5.5], [-3.5, 1.6, 9.5], 54], [tA + 0.25, [6.0, 3.4, 0.6], [-3.0, 1.7, 10.2], 52], [an('then early') + 0.15, [1.7, 1.7, 4.8], [-1.75, 1.75, 9.9], 48]], t, { schlag: 0.6 * stoss(t, tA + 0.05, 0.3) });
-        const u = u01(t, tA + 0.08, tV); d.g.position.set(-2.2 + 0.75 * u, 0.05, 9.7 - 0.2 * u); d.zeige({ sichtbar: t > tA + 0.08, ...(t < tV ? { haltung: 'rennt', richtung: -0.7, gesicht: 'freude', versatz: [0, 0.35 * Math.sin(Math.PI * u)] } : { haltung: 'steht', richtung: -0.15, schaut: cam, gesicht: 'dreist', hand: { r: [0.5, 1.45] }, arme: { l: 'inhueften' }, haelt: { r: { was: 'stoppuhr', text: '4:00', gross: 2.9 } }, stoss: 0.3 * Math.exp(-(t - tV) * 8) * Math.cos((t - tV) * 20) }), brille: 'auf', medaille: MED }, cam, t);
+        const u = u01(t, tA + 0.08, tV); d.g.position.set(-2.2 + 1.1 * u, 0.05, 9.7 + 0.02 * u); d.zeige({ sichtbar: t > tA + 0.08, ...(t < tV ? { haltung: 'rennt', richtung: -0.7, gesicht: 'freude', versatz: [0, 0.35 * Math.sin(Math.PI * u)] } : { haltung: 'steht', richtung: -0.15, schaut: cam, gesicht: 'dreist', hand: { r: [0.5, 1.45] }, arme: { l: 'inhueften' }, haelt: { r: { was: 'stoppuhr', text: '4:00', gross: 2.9 } }, stoss: 0.3 * Math.exp(-(t - tV) * 8) * Math.cos((t - tV) * 20) }), brille: 'auf', medaille: MED }, cam, t);
         for (const e of [q, st, sp]) e.zeige(t, cam); o.zeige(t, cam);
       } };
     } },

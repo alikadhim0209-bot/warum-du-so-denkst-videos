@@ -10,6 +10,8 @@ import { effekt, requisite } from './effekte.js';
 import { schwung, umkreise } from './fahrten.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mat, mesh } from './engine.js';
+import { fernwelt } from './fernwelt.js';
+import { leben } from './leben.js';
 import { stoss, V, welt, buehne, imCockpit, Huete, bogen, schnecke, podest, kanone, u01, puls, feder, COP, DALE, DALEB } from './blitzer_hilfe.js';
 
 const HB = 7.2; // x des Hutbaums
@@ -17,6 +19,7 @@ const strasse = (R) => welt('autobahntag', () => autobahn(R, { stimmung: 'tag', 
 // Polizist, Streifenwagen, rote Limousine und der Hut im Baum fuer alle Einstellungen an dieser Strasse
 function truppe(R) {
   const o = strasse(R); if (o.truppe) return o.truppe;
+  fernwelt(o, { ort: 'autobahn', skyline: [[980, 210, 1.25], [-1060, 620, 0.8]] }); leben(o, { ort: 'autobahn', autos: 0, raeder: 0 });
   const B = buehne(o), pol = new Fahrzeug('polizei', {}), rot = new Fahrzeug('limo', { schild: 'IM SLOW', glasFront: 0.35, glasSeite: 0.4 }), da = imWagen(rot, DALE, 'fahrer', { licht: 'tag' }), c = new Figur(COP, { licht: 'tag' }), hut = new Ding({ hut: 'polizei' });
   B.add(pol.g, rot.g, c.g, hut.g); pol.g.position.set(-1.3, 0, 7.15);
   const ast = new V(4.7, 6.35, 9.5);
