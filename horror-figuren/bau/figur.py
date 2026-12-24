@@ -433,7 +433,10 @@ class Figur:
         def hinter(Q, d=.035): z = hz(Q[:, :2]); z = np.where(np.isnan(z), 1e9, z); Q = Q.copy(); Q[:, 2] = np.minimum(Q[:, 2], z - d*k[2]); return Q
         zu = np.nan_to_num(P[:, 2] - (hz(P[:, :2]) - .012*k[2]), nan=-1.); lu = P[unten & (art == 2), 1]; ran = unten & (art == 2) & (P[:, 1] < (lu.min() + lu.max())/2); P[unten, 2] -= np.clip(zu[ran].max() if ran.any() else 0, 0, .10)
         P = np.where((art == 0)[:, None], hinter(P), P)
-        W = np.tile(s.nur('Head'), (len(P), 1)); N = normalen(P, T); stark = {'kiefer': 1., 'offen': .6, 'schrei': 1.35}; J = dreh(P)*unten[:, None]
+        W = np.tile(s.nur('Head'), (len(P), 1)); N = normalen(P, T)
+        # Licht laeuft weich ueber die ganze Zahnreihe (runder Bogen statt einzelner Zahnkanten), sonst entstehen dunkle Streifen zwischen den Zaehnen
+        bo = np.stack([P[:, 0]/.30, 0*P[:, 0], np.clip((P[:, 2] - P[:, 2].max())/k[2] + .30, .05, 1)/.30], 1); bo /= np.linalg.norm(bo, axis=1, keepdims=True); N = np.where((art > 0)[:, None], .12*N + .88*bo, N); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        stark = {'kiefer': 1., 'offen': .6, 'schrei': 1.35}; J = dreh(P)*unten[:, None]
         tief = np.where(unten, P[unten, 2].max() if unten.any() else 0, P[~unten, 2].max()) - P[:, 2]; tief = tief/k[2]; sch = np.where(unten, np.clip((tief - .06)/.055, 0, 1)*.97, np.clip((tief - .05)/.15, 0, 1)*.94)   # Backenzaehne liegen im Dunkeln
         for nr, col in ((1, zahn), (0, fleisch)):
             q = T[(art[T[:, 0]] > 0) == (nr == 1)]
@@ -443,6 +446,9 @@ class Figur:
                 h = np.zeros(len(u))
                 for r in np.unique(w[u]): i = w[u] == r; y = P[u][i, 1]; f = (y - y.min())/max(np.ptp(y), 1e-6); h[i] = f if not unten[u][i][0] else 1 - f
                 a = np.maximum(a, np.clip((h - .55)/.45, 0, 1)*.35)
+                ka = np.zeros(len(u))   # feiner Schatten an den Seitenkanten jedes Zahns: Zaehne bleiben einzeln erkennbar
+                for r in np.unique(w[u]): i = w[u] == r; q2 = P[u][i][:, [0, 2]]; m = q2.mean(0); t_ = np.array([m[1] - (P[:, 2].max() - .30*k[2]), -m[0]]); e = (q2 - m) @ (t_/max(np.linalg.norm(t_), 1e-9)); ka[i] = np.abs(e)/max(np.abs(e).max(), 1e-6)
+                a = np.maximum(a, np.clip((ka - .62)/.38, 0, 1)*.42)
             else: a = np.maximum(a, .45)
             C = C*(1 - a[:, None]) + hexm*a[:, None]
             s.dazu('mund', Teil(P[u], inv.reshape(-1, 3), C, W[u], {k_: J[u]*v for k_, v in stark.items()}, N[u], kante=.22 if nr else .1))
