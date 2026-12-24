@@ -41,7 +41,7 @@ module.exports = (S, T) => {
   const uhrzeit = (k, h, m) => H.uhr(k, [-2.1, 3.38, 2.32], h, m, .27, { art: 'wand' });
 
   // ================= Zeile 1, 2: der Satz =================
-  Z(1, 'DR.block', k => { k.weg(.5); maschine(k); k.sfx('zip', .1, .12); k.sfx('engine', 0, .1);
+  Z(1, 'DR.block', k => { k.weg(.5); k.mood('neugierig'); maschine(k); k.sfx('zip', .1, .12); k.sfx('engine', 0, .1);
     H.voll(k, 'e7_hand', { art: 'stift', wer: 'du', s: 1.2, x: [[0, 1000], [.12, 985], [.6, 690, 'io'], [.72, 672, 'io'], [1.2, 668]], y: [[0, 500], [.12, 470], [.4, 408, 'io'], [.6, 408, 'io'], [.74, 428, 'in'], [1.2, 426]], rot: [[0, 3], [.6, 1], [.74, 3], [1.2, 3]] });
   }, { cam: [[0, 1010, 600, 1.3], [1.2, 1000, 590, 1.38, 'lin']] });
   Z([1, 'wenn'], 'DR.nah', k => { k.weg(.5); maschine(k);
