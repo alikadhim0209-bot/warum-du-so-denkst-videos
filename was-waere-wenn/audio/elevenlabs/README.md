@@ -7,13 +7,13 @@
 **Neue Folge aufnehmen:** Erzähler je Kapitel ein Aufruf (eleven_v4, 1 Take), jede Nebenfigur ein Aufruf für die ganze Folge.
 Zeilen in Skript-Reihenfolge, getrennt durch ` [pause]` + Zeilenumbruch. Eine Folge von 16 Minuten kostet rund 7.000 Credits.
 
-**Die Stimme muss gut klingen, zur Emotion passen und darf nie langweilig sein** (Vorgabe von Ali, gilt ab Folge 8; Folgen 5 bis 7 bleiben, wie sie sind):
+**Die Stimme muss gut klingen, zur Emotion passen und darf nie langweilig sein** (feste Vorgabe, gilt ab Folge 8; Folgen 5 bis 7 bleiben, wie sie sind):
 - Nicht eine Regie für das ganze Kapitel. Die Anweisung wechselt, sobald die Stimmung wechselt, beim Erzähler etwa alle 2 bis 4 Zeilen, bei Figuren je Zeile passend.
 - Grundton trocken, aber hörbar lebendig: Staunen, Hektik, Schadenfreude, Verlegenheit, Stolz, Wärme. Pointe knapp, davor Schwung.
 - Leise Stellen nicht nur „quiet, sad“, das wurde in Folge 5 bis 7 oft flach. Besser eine Haltung: „trying to sound casual, hurt underneath“, „warm, a little unsure“.
 - Regie von jemand anderem gegenlesen lassen, bevor aufgenommen wird. Vorher den Preis mit `estimate_only` abfragen.
 - Danach `python3 engine/betonung.py <folge>`: zeigt flache Zeilen. Wichtige davon einmal neu aufnehmen, bevor Szenen gebaut werden. Dafür `<SPRECHER>_neu.mp3` und `stimmen/<folge>/austausch.json` (`{"PAPA_neu": ["schritt.5"]}`), dann `engine/elevenlabs_zeiten.py <folge>`.
-- Ali vor dem Szenenbau eine kurze Hörprobe schicken.
+- Vor dem Szenenbau eine kurze Hörprobe in den Chat schicken.
 
 **Zeiten einer neuen Folge aus den Aufnahmen holen** (braucht `pip install faster-whisper`):
 1. `python3 engine/elevenlabs_neu.py <folge> hoeren`

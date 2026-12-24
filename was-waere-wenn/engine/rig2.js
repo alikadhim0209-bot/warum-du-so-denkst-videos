@@ -180,7 +180,7 @@ function gesicht2(c, sp, st, t, w, wm) {
   if (sp.scar && da(64)) { line(g, [[58, ey - 72], [74, ey - 42]], 5, WC(.55)); line(g, [[58, ey - 54], [74, ey - 60]], 4, WC(.55)); }
   const my = ey + 74 + st.pitch * 6;
   if (sp.lips && st.talk <= .06) { gm.beginPath(); gm.ellipse(0, my + 5, 19, 10, 0, 0, 7); gm.fillStyle = col(sp.lips); gm.fill(); }
-  if (da(0, wm, 84)) { const q = Math.pow(Math.abs(Math.sin(w * D)), 2); gm.save(); gm.translate(0, my); gm.scale(1 + .55 * q, 1 + .2 * q); mouth(gm, mt, 0, 0, st.talk, t); gm.restore(); }
+  if (da(0, wm, 84)) { const q = Math.pow(Math.abs(Math.sin(w * D)), 2); gm.save(); gm.translate(0, my); gm.scale(1 + .55 * q, 1 + .2 * q); mouth(gm, mt, 0, 0, st.talk, t); if (sp.mundteil) sp.mundteil(gm, mt, st.talk || 0, t); gm.restore(); }
   if (sp.freckles) for (const d of [-1, 1]) if (da(d * sp2 * 1.2, w, 76)) for (const [a, b] of [[0, 0], [11, 7], [-10, 8]]) { g.beginPath(); g.arc(d * sp2 * 1.2 + a, ey + 38 + b, 3, 0, 7); g.fillStyle = col('rgba(190,100,60,.7)'); g.fill(); }
   if (e.tears) for (const d of [-1, 1]) { const ph = (t * 1.1 + (d > 0 ? .4 : 0)) % 1; c.globalAlpha = 1 - ph * .6; drop(g, d * sp2 * 1.15, ey + 30 + ph * 66, .85); c.globalAlpha = 1; }
   if (e.sweat) { const ph = (t * .7) % 1; drop(g, -sgn(w) * 82, -66 + ph * 34, 1.1); }
@@ -264,6 +264,7 @@ function kopf2(c, sp, st, t, W) {
   const ey = 2 + st.pitch * 26, dn = st.pitch * 8;
   if (sp.gehoer) gehoer(c, sp.gehoer, w, false);
   if (sp.hat) hut2(c, sp, w, false);
+  const teil = sp.kopfteil ? vorn => { c.save(); sp.kopfteil(c, vorn, { w, wm, W, t, st, sp, ey, z, s: Math.sin(w * D), g: (r = 150, q = w) => new Wickel(c, kugel(q, r)) }); c.restore(); } : null; if (teil) teil(false); // eigene Kopfteile (Brille, Schal, Handtuch): hinter und vor dem Kopf
   c.save(); c.translate(0, dn * .4); haareHinten(c, sp, w, t, W); c.restore();
   for (const d of [-1, 1]) ohr(c, sp, d, w, skin, false);
   if (Math.abs(w) > 92) nase(c, sp, st, w, ey);
@@ -282,6 +283,7 @@ function kopf2(c, sp, st, t, W) {
   if (Math.abs(w) <= 92) nase(c, sp, st, w, ey);
   if (sp.glasses) brille(c, sp, w, ey, false);
   if (sp.hat) hut2(c, sp.hat === 'mask' ? { ...sp, _ges: () => gesicht2(c, sp, st, t, w, wm) } : sp, w, true);
+  if (teil) teil(true);
   if (sp.gehoer) gehoer(c, sp.gehoer, w, true);
   if (sp.headset) { line(c, [[-150 * z, 0], [0, -330], [150 * z, 0]], 16, INK); for (const d of [-1, 1]) if (Math.cos(norm(d * 92 + w) * D) > -.2) shape(c, rr(Math.sin(norm(d * 92 + w) * D) * 152 - lerp(34, 20, Math.abs(z)), -36, lerp(68, 40, Math.abs(z)), 74, 16), sp.headset, { shW: 12 }); }
 }
@@ -397,7 +399,8 @@ const ik3 = (a, b, l1, l2, h) => { // Gelenk zwischen a und b, h = Richtungshinw
 
 // ---------- Schuh: Richtung aus dem Drehwinkel ----------
 function schuhlage(w, d, neig) { const S = Math.sin(w * D), z = Math.cos(w * D), r = S + d * .45 * Math.abs(z) * (z < 0 ? -1 : 1), q = Math.abs(r), L = q < .45 ? lerp(.3, .62, q / .45) : lerp(.62, 1, cl((q - .45) / .5)), m = sgn(r), a = -neig * D * m * cl(Math.abs(S) * 1.2, .25, 1), ho = p => p[0] * m * Math.sin(a) + p[1] * Math.cos(a); return { L, m, a, dy: 16 - Math.max(ho([-36, 16]), ho([80 * L - 2, 16])) }; }
-function schuh(c, x, y, q, sp, s) { const { L, m, a } = q, f = sp.shoes || '#ffffff'; c.save(); c.translate(x, y); c.rotate(a); c.scale(s * m, s);
+function schuh(c, x, y, q, sp, s, knie, d) { const { L, m, a } = q, f = sp.shoes || '#ffffff'; c.save(); c.translate(x, y); c.rotate(a); c.scale(s * m, s);
+  if (sp.schuh) { const kx = knie[0] - x, ky = knie[1] - y; sp.schuh(c, { L, m, d, knie: [(kx * Math.cos(a) + ky * Math.sin(a)) / s * m, (ky * Math.cos(a) - kx * Math.sin(a)) / s], sp }); c.restore(); return; } // eigenes Schuhwerk: Knoechel (0, -34), Sohle y 16, Spitze 80 L, vorn = +x
   if (sp.zehen) { // nackter, schmutziger Fuss: Haut am Spann, Zehen statt Sohle
     const w = 36 + 80 * L, fuss = k => { k.moveTo(-26, -36); k.lineTo(22 * L, -36); k.quadraticCurveTo(34 * L, -20, 58 * L, -10); k.quadraticCurveTo(76 * L, -4, 72 * L, 14); k.lineTo(-26, 14); k.quadraticCurveTo(-42, 8, -34, -8); k.quadraticCurveTo(-28, -18, -26, -36); k.closePath(); };
     shape(c, fuss, f, { shW: 14, lw: 8 }); c.save(); c.beginPath(); fuss(c); c.clip(); c.fillStyle = col(sp.skin); c.beginPath(); c.moveTo(-60, -50); c.lineTo(80, -50); c.lineTo(80, -30); [[40, -22], [28, -27], [16, -19], [4, -25], [-8, -17], [-20, -23], [-60, -18]].forEach(p => c.lineTo(p[0] * (p[0] > 0 ? L : 1), p[1])); c.closePath(); c.fill(); c.restore();
@@ -428,7 +431,7 @@ function drawChar(c, sp, st, t) {
     const auf = (20 + 18 * Math.min(1, Math.abs(sl.a) * 1.6)) * lz, so = [F[0], F[1] + 20 * lz], m = [[h[0], h[1]], [k[0], k[1]], [so[0] + Math.sin(sl.a) * auf, so[1] - Math.cos(sl.a) * auf]];
     if (lp.cast && d > 0) { const mi = [(m[0][0] + m[2][0]) / 2, (m[0][1] + m[2][1]) / 2], a = [lerp(m[0][0], m[2][0], .75), lerp(m[0][1], m[2][1], .75)], q = sgn(s + .3), y = m[2]; tube(c, m[0], mi, mi, B.lw, hose); tube(c, mi, a, y, B.lw * 1.28, '#f4f6ff'); const Lf = lerp(.6, 1, Math.abs(s)); shape(c, p => { p.moveTo(y[0] - q * 40 * lz, y[1] - 14 * lz); p.lineTo(y[0] + q * 30 * lz * Lf, y[1] - 14 * lz); p.quadraticCurveTo(y[0] + q * 82 * lz * Lf, y[1] - 8 * lz, y[0] + q * 80 * lz * Lf, y[1] + 26 * lz); p.lineTo(y[0] - q * 40 * lz, y[1] + 26 * lz); p.closePath(); }, '#f4f6ff', { shW: 16 }); if (sp.castArt) sp.castArt(c, lerp(m[0][0], y[0], .76), lerp(m[0][1], y[1], .76)); return; }
     if (bar) { tube(c, ...m, B.lw * .74, sp.tights || skin); if (sp.shorts) tube(c, m[0], [lerp(m[0][0], m[1][0], .5), lerp(m[0][1], m[1][1], .5)], [lerp(m[0][0], m[1][0], .95), lerp(m[0][1], m[1][1], .95)], B.lw * 1.06, hose); } else tube(c, ...m, B.lw, hose);
-    if (sp.shoes !== 'none') schuh(c, so[0], so[1], sl, sp.socke && d > 0 ? { ...sp, shoes: sp.socke } : sp, B.lw / 62); // sp.socke: ein Schuh fehlt
+    if (sp.shoes !== 'none') schuh(c, so[0], so[1], sl, sp.socke && d > 0 ? { ...sp, shoes: sp.socke } : sp, B.lw / 62, k, d); // sp.socke: ein Schuh fehlt
   };
   // Arme
   const LEN = B.arm[0] + B.arm[1], hk = [neck[0] + s * B.hr * .05, neck[1] - B.hr * .9], kw = gesicht(W), ks = B.hr / 150, HS = B.aw / 54 * (sp.handS || 1) * 1.02;
@@ -460,15 +463,16 @@ function drawChar(c, sp, st, t) {
     if (vorn && z <= -.25) shape(c, rr(-W2 * .46 - s * W2 * .3, -B.th * .98, W2 * .92, B.th * .86, 34), f);
     if (vorn && z > -.25) { const k = new Wickel(c, zylinder(w, W2 * .52, W2 * .4)); for (const d of [-1, 1]) { const p = [[d * W2 * .32, -B.th + 4], [d * W2 * .4, -B.th * .7], [d * W2 * .42, -B.th * .35]]; line(k, p, 24); line(k, p, 13, f); } } c.restore(); };
   // --- Zeichenreihenfolge ---
-  if (st.behind) st.behind(c, { hip, neck, B, dreh: w });
+  const kleid = wo => { if (sp.koerperteil) { c.save(); sp.koerperteil(c, wo, { hip, neck, B, dreh: w, lean, t, st, sp, sitz: !!lp.sitz, knie, zyl: (a, b) => new Wickel(c, zylinder(w, a, b)) }); c.restore(); } }; // eigene Kleidungsstuecke der Figur: 'hinten' | 'mitte' | 'vorn'
+  kleid('hinten'); if (st.behind) st.behind(c, { hip, neck, B, dreh: w });
   if (sp.cape) shape(c, smooth([[neck[0] - 60 * Math.abs(z) - 20, neck[1]], [neck[0] + 60 * Math.abs(z) + 20, neck[1]], [neck[0] + 120 * Math.abs(z) - s * 160 + Math.sin(t * 6) * 20, hip[1] + 90], [neck[0] - 120 * Math.abs(z) - s * 200 + Math.sin(t * 6 + 1) * 20, hip[1] + 90]]), sp.cape);
   rucksack(false); ebene('hinten2'); ebene('hinten'); for (const d of reihe) bein(d);
   c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); c.scale(1, 1 + br * .006); shape(c, rr(-B.hr * .2 + s * B.hr * .02, -B.th - B.hr * .3, B.hr * .4, B.hr * .42, 12), skin, { shW: 16, shC: 'rgba(90,50,190,.35)', hi: false });
   const S = lp.sitz ? { L: [knie.L[0] - hip[0], knie.L[1] - hip[1]], R: [knie.R[0] - hip[0], knie.R[1] - hip[1]] } : null; rumpf(c, sp, B, { ...st, legsw: lp.schwung }, t, w, S); c.restore();
-  rucksack(true); if (st.mid) st.mid(c, { hip, neck, B, dreh: w }); if (st.nah && Math.abs(s) < .3) st.nah(c, { hip, neck, B, dreh: w }); ebene('mitte'); if (st.nah && Math.abs(s) >= .3) st.nah(c, { hip, neck, B, dreh: w });
+  kleid('mitte'); rucksack(true); if (st.mid) st.mid(c, { hip, neck, B, dreh: w }); if (st.nah && Math.abs(s) < .3) st.nah(c, { hip, neck, B, dreh: w }); ebene('mitte'); if (st.nah && Math.abs(s) >= .3) st.nah(c, { hip, neck, B, dreh: w });
   const ht = lean * .5 + (st.tilt + Math.sin(t * 1.3 + (sp.seed || 1) * 2) * 1.1 * W0) * D, h0 = dr([0, -B.hr * .9], ht), hc = [neck[0] + h0[0] + s * B.hr * .05, neck[1] + h0[1] - (st.talk || 0) * (ru ? 1.2 : 3)];
   c.save(); c.translate(hc[0], hc[1]); c.rotate(ht); c.scale(ks, ks); kopf2(c, sp, st, t, W); if (st.overHead) st.overHead(c); c.restore();
-  ebene('vorn'); ebene('kopf'); if (st.front) st.front(c, { hip, neck, B, head: hc, aL: arme.L, aR: arme.R, dreh: w }); c.restore();
+  ebene('vorn'); ebene('kopf'); kleid('vorn'); if (st.front) st.front(c, { hip, neck, B, head: hc, aL: arme.L, aR: arme.R, dreh: w }); c.restore();
   return { head: hc, hip, neck, handL: arme.L.h, handR: arme.R.h, B, tempo: lp.tempo || 0, nah: seite(nah) };
 }
 // ---------- Spiel: aus den Optionen eines Shots die Werte fuer genau diesen Zeitpunkt machen (keine Zufallszahlen, kein Gedaechtnis) ----------

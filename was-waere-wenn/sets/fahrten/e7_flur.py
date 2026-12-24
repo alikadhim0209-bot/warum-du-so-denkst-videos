@@ -1,0 +1,21 @@
+"""Fahrten im Flur, Folge 7 (nur Ansicht a, Tag). Diese Kopfzeilen gelten vor der Tabelle in ep07-zeitung/REGIE.md.
+Aufruf: python3 sets/e7_flur.py --view a --fahrt reihe,spiegel,zurueck
+Standorte, mit Testfiguren geprueft, alle blick 180, z 0: DU (-1.85, .1), MAMA (-1.0, .15), PAPA (-.2, .1), KRANZ (.7, .1), HUND (1.6, .05); wer noch ansteht: (2.5, .1), (3.4, .1), (4.2, .05), (5.0, .15) bis vors Tor.
+Der Standspiegel ist nur bei "spiegel" ausgeblendet (die Kamera steht dort, wo sein Glas ist).
+Abweichungen vom Plan: spiegel und zurueck stehen weiter vorn (y -.75 und -1.35), sonst verdeckt der Erste alle anderen."""
+from e7_g2hilfe import fahrten
+_leute = [(-1.85, .1, 0, 1.7, 180, '#1f7f78'), (-1.0, .15, 0, 1.72, 180, '#e0806a'), (-.2, .1, 0, 1.85, 180, '#c0563a'), (.7, .1, 0, 1.95, 180, '#8a6a4a'), (1.6, .05, 0, .5, 180, '#a87a4a'),
+          (2.5, .1, 0, 1.6, 180, '#7fb0e0'), (3.4, .1, 0, 1.75, 180, '#c9a0d8'), (4.2, .05, 0, 1.6, 180, '#e8b050'), (5.0, .15, 0, 1.7, 180, '#7fb0e0')]
+
+
+def _weg(v):
+    def f():
+        for o in SPIEGEL:
+            o.hide_render = v
+    return f
+
+
+F = {'spiegel': ([((-3.08, -.75, 1.55), (.6, .75, 1.12), 25), ((-3.0, -.72, 1.54), (.6, .75, 1.12), 25)], _leute, {'vorher': _weg(True), 'nachher': _weg(False)}),
+     'reihe': ([((-1.7, -2.5, 1.4), (-1.4, .2, 1.1), 28), ((-.2, -2.55, 1.38), (.1, .2, 1.05), 28), ((1.3, -2.5, 1.35), (1.6, .2, .95), 28)], _leute),
+     'zurueck': ([((2.8, -1.35, 1.6), (-1.5, .1, 1.15), 28), ((2.5, -1.4, 1.6), (-1.5, .1, 1.15), 28)], _leute[:5])}
+fahrten('e7_flur', F)
