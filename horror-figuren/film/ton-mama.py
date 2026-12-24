@@ -192,7 +192,7 @@ for n, t in enumerate(alle('schuesse_wald') + [e('letzter_schuss')]): schuss(t, 
 w0, w1 = alle('wesen_kommt'); t = w0; n = 0
 while t < w1: q = (t - w0)/(w1 - w0); (tritt(t, 'kies', .07 + .13*q, .25 - .25*q, 2600) if n % 2 == 0 else G(t, K('station4_schlurfen', (n*1.7) % 9, (n*1.7) % 9 + .7, hi=2400, ein=.05, aus=.25), .07 + .10*q, .25 - .25*q)); t += (.62, .86)[n % 2]; n += 1
 for n, t in enumerate((e('kralle1'), e('kralle2'))): G(t - .75, K('diele_knarrt', .1, .6, 200, 3000, tempo=1.25), .10, .1); G(t - .38, K('tuer_knarrt', 3.0, 3.5, 200, 3000, tempo=1.2), .10, .1); G(t, K('diele_knarrt', .88, 1.3, 200, 4200, tempo=1.1 + .1*n), .26, .1)
-G(e('kralle_faellt'), K('schluessel_faellt', 0, .5, hi=2600, tempo=.8, aus=.3) if os.path.exists(KD[0] + '/klassentreffen_schluessel_faellt.ogg') else K('muenzen_1', 0, .4), .08, .1); G(e('kralle2', 0, 1.7), K('muenzen_2', 0, .35, hi=2200, tempo=.75, aus=.2), .06, .1)
+for t, g, q in ((e('kralle_faellt'), .11, .8), (339.7, .09, .92)): G(t, K('schluessel_faellt', 1.14, 1.75, 500, 3200, tempo=q, aus=.3), g, .1)   # die Krallen fallen auf den Asphalt (Aufnahme hat vorn 1,15 s Stille)
 s, t = alle('gesicht_rutscht'); G(s, K('stoff', .3, 1.4, 100, 1500, tempo=.62), .13); s, t = alle('gesicht_hoch'); G(s, K('stoff', 1.2, 2.2, 100, 1900, tempo=.75), .14); G(t - .1, K('diele_knarrt', .9, 1.15, 200, 2500, tempo=1.5), .08)
 G(e('bueckt'), K('diele_knarrt', 0, .8, 120, 1800, tempo=.75), .11); G(e('bueckt', 0, .4), K('atem_mann', 0, 2.4, hi=2000, tempo=.75, aus=.5), .09); G(e('legt_sich', 0, .5), K('koerper_faellt_2', hi=1600), .18); G(e('legt_sich', 0, .2), K('stoff', 0, 1.4), .09)
 s, t = alle('kriecht'); t = min(t, 358.2); n = 0
