@@ -22,8 +22,8 @@ module.exports = (S, T) => {
   const NAH = (k, wer, f) => { const x0 = { kalleb: -.25 - 3 * .62, mamab: -.2 - 4 * .62, zoellnerb: -.2 - 6 * .62 }[wer]; REIHE(k, x0, (n, i) => n === wer ? f : { emo: 'tired', look: [i < 5 ? .4 : -.4, 0] }); };
   Z(3, 'p.hf2', k => { NAH(k, 'kalleb', { emo: 'neutral', noblink: true, blick: -72 }); }, { weg: [.2, .6, 'lin'], amb: HELL });
   Z(4, 'p.hf2', k => { NAH(k, 'mamab', { emo: 'touched', blick: -72 }); }, { weg: [.2, .7, 'lin'], amb: HELL });
-  Z([4, 'Du', 2], 's.snw1', k => { k.prop('spur', { welt: [9, 9] }); H.schlaf(k, 'du4p', [-.3, .2], -80, { ...NACHT4, emo: 'sleep' }); }, { weg: [.4, .7, 'lin'], tint: '#cfc4ee', trans: ['white', .3] });
-  Z([4, 'Und'], 's.snn9', k => { A(k, 'du4p', [-.35, 1.9], -75, { ...NACHT4, emo: 'sleep', arms: H.SCHLAF.arms }); }, { weg: .6, tint: '#cfc4ee' });
+  Z([4, 'Du', 2], 's.snw1', k => { k.prop('spur', { welt: [9, 9] }); H.schlaf(k, 'du4p', [-.3, .2], -80, { ...NACHT4, emo: 'sleep' }); }, { weg: [.4, .7, 'lin'], tint: '#ece6fb', trans: ['white', .3] });
+  Z([4, 'Und'], 's.snn9', k => { A(k, 'du4p', [-.35, 1.9], -75, { ...NACHT4, emo: 'sleep', arms: H.SCHLAF.arms }); }, { weg: .6, tint: '#ece6fb' });
   Z(5, 'p.hf2', k => { HINTEN(k); A(k, 'du14s', [.25, .25], -72, { emo: 'worried', noblink: true }); }, { weg: [.6, .8, 'lin'], amb: HELL });
   Z(6, 'p.hf2', k => { NAH(k, 'zoellnerb', { emo: 'tired', blick: -60, arms: [[0, BEIDE(.5, .5)], [.7, BEIDE(.4, .95)]], hold: { R: { p: 'heft', s: 1.2 } } }); }, { weg: [.1, .4, 'lin'], amb: HELL });
   Z([6, 'Auf'], 'p.hf2', k => { k.screen(c => { c.fillStyle = 'rgba(30,20,60,.25)'; c.fillRect(-60, -60, 2040, 1200); c.save(); c.translate(960, 560); const s = k.kf([[0, 3.9], [7, 4.4]]), z = k.w('Zwölf'), h = k.w('Zehn'), q = [.1, .75, 1.35].map(b => (k.t - b) / .45).find(u => u > 0 && u < 1); c.scale(s, s); T.P.draw(c, 'heftoffen_e', { zeile: k.t < z ? undefined : k.t < h ? 0 : 1, blatt: q || 0 }, k.t); c.restore(); }); k.sfx('paper', .1, .6); }, { weg: .4, amb: HELL });
