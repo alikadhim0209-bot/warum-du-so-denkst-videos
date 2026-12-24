@@ -20,6 +20,21 @@ module.exports = (S, T) => {
   });
   P.reg('zahnweh_uhr', c => { shape(c, rr(-15, -21, 30, 42, 5), '#6b3b22', { lw: 5, sh: false }); shape(c, ell(0, 0, 21), '#fffaf0', { lw: 6, sh: false }); line(c, [[0, 0], [0, -12]], 5); line(c, [[0, 0], [8, 4]], 5); });
 
+  // Nachttisch groß: drei Wecker drängeln sich; fall: der blaue kippt nach vorn herunter; still: danach
+  P.reg('zahnweh_weckernah', (c, o, t) => {
+    c.fillStyle = col('#c9a868'); c.fillRect(-1000, -600, 2000, 1200); c.fillStyle = col('#e6cfa4'); c.fillRect(-1000, -470, 2000, 34); c.fillStyle = col('#a9a583'); c.fillRect(-1000, -600, 2000, 130);
+    const wk = (f, x, y, r, an, s = 4.1, tt = t) => { c.save(); c.translate(x, y); c.rotate(r * Math.PI / 180); c.scale(s, s); P.draw(c, 'e6_wecker', { f, h: 6, m: 0, klingelt: an ? 1 : 0 }, tt); c.restore(); };
+    const sch = (x, y, w, a = .28) => { c.beginPath(); c.ellipse(x, y, w, w * .13, 0, 0, 7); c.fillStyle = col(`rgba(80,30,30,${a})`); c.fill(); };
+    const an = !o.still, nach = an ? 0 : Math.exp(-t * 7) * Math.sin(t * 34), w = i => an ? Math.sin(t * 13 + i * 2.1) * 34 : 0, h = i => an ? -Math.abs(Math.sin(t * 17 + i * 1.7)) * 30 : 0, q = i => an ? Math.sin(t * 15 + i * 2.6) * 7 : nach * (i ? -7 : 7);
+    shape(c, rr(-840, 215, 1680, 70, 18), '#f0a05c', { lw: 11, shW: 16 }); shape(c, rr(-790, 285, 1580, 420, 0), '#e8842f', { lw: 11, shW: 26 }); shape(c, rr(-690, 345, 1380, 330, 18), '#f29a3e', { lw: 9, shW: 18 }); shape(c, ell(0, 455, 34), '#fff0d8', { lw: 9, shW: 10 });
+    sch(-420 + w(0), 236, 210); sch(20 + w(1), 236, 210);
+    wk(0, -420 + w(0), 232 + h(0), q(0), an); wk(1, 20 + w(1), 232 + h(1), q(1), an);
+    if (o.still) return;
+    const f = o.fall, u = Math.max(0, t - f), p = Math.min(1, t / f), x = 445 + w(2) * (1 - p * .5) + p * p * 190;
+    if (u <= 0) { sch(x, 236, 210); wk(2, x, 232 + h(2), q(2) + p * p * 14, 1); }
+    else wk(2, x + u * 260, 232 - 260 * u + 3300 * u * u, 14 + u * 230, 1);
+  });
+
   // ---------- Figuren und Tisch ----------
   // Augenringe zur dicken Backe
   const RINGE = (c, vorn, i) => { BACKE(c, vorn, i); if (!vorn) return; const g = i.g(151); for (const d of [-1, 1]) { if (Math.cos((d * 21 + i.w) * Math.PI / 180) < .25) continue; for (const [r, b, f] of [[31, 8, 'rgba(110,70,150,.75)'], [25, 5, 'rgba(110,70,150,.45)']]) { const q = []; for (let n = 0; n <= 12; n++) { const a = (25 + n * 130 / 12) * Math.PI / 180; q.push([d * 54 + Math.cos(a) * r * 1.05, i.ey + (f.includes('.75') ? 6 : 15) + Math.sin(a) * r * 1.2]); } line(g, q, b, f); } } };
@@ -40,19 +55,19 @@ module.exports = (S, T) => {
     else k.prop('e6_wecker', { ...o, welt: [x + w, y, .5] }); });
 
   // ================= Kinderzimmer: 6:00 =================
-  // 1 Das Bett ist leer
-  Z(1, 'zimmer_ma_bett', k => { H.uhr(k, '6:00', .3); wecker(k); }, { mood: 'schleich' });
-  // 2 Drei Wecker tanzen, einer fällt
-  Z([1, 'Nebenan'], 'zimmer_ma_bett', k => { wecker(k, .1, 1.2); k.sfx('bell', .1, .6); k.sfx('thud', 1.7, .35); }, { weg: .5, cam: [1250, 560, 1.2] });
+  // 1 Das Bett ist leer, die Kamera fährt zum Nachttisch
+  Z(1, 'zimmer_ma_bett', k => { H.uhr(k, '6:00', .3); wecker(k); }, { mood: 'schleich', cam: [[0, 960, 540, 1], [1.2, 960, 540, 1], [2.2, 1110, 550, 1.2, 'io']] });
+  // 2 Groß: Drei Wecker toben, drängeln, der blaue fällt
+  Z([1, 'klingeln'], 'zimmer_ma_bett', k => { H.gross(k, 'zahnweh_weckernah', { fall: 1.05, s: [[0, 1.04], [2, 1, 'lin']], pop: 0 }); k.sfx('bell', 0, .6); k.sfx('thud', 1.62, .4); }, { weg: .5, off: -.06 });
+  // 3 Hart still: zwei stehen, der dritte liegt
+  Z([1, 'Dann'], 'zimmer_ma_bett', k => { H.gross(k, 'zahnweh_weckernah', { still: 1, s: [[0, 1], [1, 1.05, 'lin']], pop: 0 }); }, { weg: .5 });
 
   // ================= Küche: warten auf den Rums =================
   // Beide stehen hinter dem leeren Tisch und greifen die Tischkante
   const fest = (a, b) => ({ L: [a, b, 'grip', 0, 'front', undefined, .35], R: [a, b, 'grip', 0, 'front', undefined, .35] });
   const klammern = (k, o = {}) => { A(k, 'mamah', [1.05, 1.34], -55, { arms: { ...fest(.48, .33), R: fest(.4, .72).R }, noblink: true, emo: 'determined', ...o.mama }); A(k, 'du13p', [1.92, 1.42], -62, { arms: fest(.4, .16), noblink: true, emo: 'worried', ...o.du }); };
-  // 3 Festhalten
-  Z([1, 'Dann'], 'kueche_sw_tischg', k => klammern(k, { du: { look: [.1, -.8] }, mama: { look: [-.1, -.7] } }), { weg: .5 });
-  // 4 Es kommt keiner. Nur die Augen gehen
-  Z([1, 'Kein'], 'kueche_sw_tischg', k => { klammern(k, { du: { emo: 'neutral', look: [[0, .1, -.8], [.35, .1, -.8], [.55, -.9, -.1]] }, mama: { emo: 'deadpan', look: [[0, -.1, -.7], [.15, -.1, -.7], [.35, .9, .1]] } }); k.sfx('tick', .3, .3); }, { weg: .5, cam: [1060, 440, 1.2] });
+  // 4 Beide halten sich fest. Es kommt keiner, nur die Augen gehen
+  Z([1, 'Kein'], 'kueche_sw_tischg', k => { const n = k.w('Kein'); klammern(k, { du: { emo: [[0, 'worried'], [n + .45, 'neutral']], look: [[0, .1, -.8], [n + .4, .1, -.8], [n + .6, -.9, -.1]] }, mama: { emo: [[0, 'determined'], [n + .3, 'deadpan']], look: [[0, -.1, -.7], [n + .2, -.1, -.7], [n + .4, .9, .1]] } }); k.sfx('tick', n + .3, .3); }, { weg: .5, off: -.25, cam: [1060, 440, 1.2] });
 
   // ================= Am Tisch =================
   // 5 Dicke Backe, Schal, Kakao
