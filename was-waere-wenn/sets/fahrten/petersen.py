@@ -19,6 +19,15 @@ if ANSICHT == 'a':
         Q(_p + 'k4', ((1.7, .55, 1.35), (1.98, 3.35, .45), 30), ((1.75, 1.1, 1.25), (1.98, 3.35, .4), 30))      # durch die Tuer zum Koffer
         Q(_p + 'k5', ((-.35, -1.75, .62), (.3, .2, .34), 37))                                                # unter dem Tisch: Fuss und Stuhl (steht)
         Q(_p + 'k6', ((.0, -.85, 1.25), (.3, .3, .76), 34), ((.12, -.8, 1.2), (.3, .3, .76), 34))                # Tassen auf dem Tisch
+    if 'ks' in sys.argv[sys.argv.index('--fahrt') + 1] and ART in 'te':                                    # Kamera k5, Stuhl rutscht unter dem Tisch hervor: ks0 (angeschoben) bis ks8 (Endlage)
+        _e = STUEHLE[0 if ART == "t" else 1][0]
+        while _e.parent:
+            _e = _e.parent
+        _x, _r = _e.location.x, 1 if ART == 't' else -1
+        for _i in range(9):
+            _e.location.x = _x + _r * .42 * (1 - _i / 8)
+            bpy.context.view_layer.update()
+            Q(ART + 'ks%d' % _i, ((-.35, -1.75, .62), (.3, .2, .34), 37), flicken=0)
     Q('tk7', ((2.25, 3.55, 1.5), (.35, .2, .8), 28), ((2.1, 3.0, 1.45), (.3, .2, .8), 28))                  # aus dem Flur in die Kueche
 if ANSICHT == 'b':
     for _p in 'tane':

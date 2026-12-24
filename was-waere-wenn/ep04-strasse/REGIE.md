@@ -16,7 +16,7 @@
 
 1. `git fetch` und `claude/folge4-strasse` mergen. Bei Konflikten in `shots3d/` gilt die Fassung der Leitung. `mkdir -p build/ep04-strasse && cp ep04-strasse/timeline.json build/ep04-strasse/`.
 2. Fahrten endgültig rechnen: Befehle unten (`--final`). Die Aufrufe so lassen, nicht zusammenlegen: Licht und Türen hängen von der Gruppe ab.
-3. `V2=1 node engine/cli.js check ep04-strasse <kapitel>` und `… sheet …` ansehen, dann `V2=1 node engine/render.js ep04-strasse --ch <kapitel> --crf 20 --audio /nix --out …`.
+3. `V2=1 node engine/cli.js check ep04-strasse <kapitel>` und `… sheet …` ansehen, dann `V2=1 node engine/render.js ep04-strasse --ch <kapitel> --crf 20 --audio /ohne-ton.wav --out …`.
 4. Video in 4 Bilder je Sekunde zerlegen, ganz ansehen, grobe Fehler in `shots3d/` beheben. Zeiten und Sätze nicht ändern.
 5. Auf den eigenen Branch pushen: `uebergabe/ep04/<kapitel>.mp4` und geänderte `shots3d/`-Dateien. Geänderte Geräusche (`k.sfx`) in der Meldung nennen, der Ton wird am Ende neu gemischt.
 
