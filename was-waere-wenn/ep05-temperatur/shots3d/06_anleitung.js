@@ -73,10 +73,10 @@ module.exports = (S, T) => {
   Z([5, 'Vor'], 'p', k => { k.weg([.1, 1, 'lin']); k.cam([960, 520, 1.12]); steht(k, { wert: 200 }); papa(k, { emo: 'calm', tilt: [[0, 0], [.8, 4]] }); });
   // 6 Kapitel zwei hast du noch nie gehoert: Kopf faellt um
   Z(6, 'd', k => {
-    k.mood('ruhig'); k.weg([.6, 1, 'lin']); du(k, { ...SCHLAF, emo: [[0, 'tired'], [.35, 'sleep']], lean: [[0, -46], [.4, -46], [.85, -58]], tilt: [[0, -2], [.4, 0], [.85, 8], [1.05, 4]] }); k.sfx('snow', .75, .2);
+    k.mood('ruhig'); k.weg([.6, 1, 'lin']); du(k, { ...SCHLAF, emo: [[0, 'tired'], [.2, 'sleep']], lean: [[0, -46], [.2, -46], [.62, -58]], tilt: [[0, -2], [.2, 0], [.62, 8], [.8, 4]] }); k.sfx('snow', .55, .2);
   });
   // das Lesebaendchen steckt unberuehrt
-  Z([6, 'nie'], 'p', k => {
+  Z([6, 'hast'], 'p', k => {
     k.weg(.5); k.schaerfe(.5, 12); H.mitLicht(k, .85, () => H.gross(k, 'anleitung_offen', { x: 960, y: 560, s: [[0, 3.0], [k.d, 3.14, 'lin']], rot: -3 }));
   });
   // 7 Ritsch
