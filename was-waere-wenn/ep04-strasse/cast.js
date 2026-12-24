@@ -12,7 +12,7 @@ const guertel = f => (c, r) => { c.save(); c.translate(0, 40); r.shape(c, r.rr(-
 const reflex = (c, r) => { for (const y of [-6, 44]) { c.fillStyle = r.col('#f2f7c0'); c.fillRect(-112, y, 224, 20); } };
 
 const C = {};
-const HAUT = { shoes: '#e9b48a', sole: '#d99f74' }, SCHWARZ = { shoes: '#2d2740', sole: '#1d1830' };
+const HAUT = { shoes: '#e9b48a', sole: '#d99f74' }, SCHWARZ = { shoes: '#3b3450', sole: '#1d1830', zehen: 1 };
 const alter = { 4: { build: 'toddler', h: 1.06 }, 7: { build: 'kid', h: 1.2 }, 8: { build: 'kid', h: 1.26 }, 10: { build: 'kid', h: 1.38 }, 11: { build: 'kid', h: 1.44 }, 12: { build: 'kid', h: 1.5 }, 14: { build: 'teen', h: 1.7 } };
 const pulli = { 4: { outfit: 'tshirt', top: '#1f9d8f', shorts: 1 }, 7: { outfit: 'tshirt', top: '#1f9d8f' }, 8: {}, 10: {}, 11: {}, 12: {}, 14: { pants: '#2f3352' } };
 for (const a in alter) {
