@@ -1,0 +1,471 @@
+{
+ "vorlaeufig": true,
+ "dauer": 29.913,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Dieser Würfel zeigt viel zu oft die Sechs.",
+   "start": 0.12,
+   "ende": 2.607,
+   "woerter": [
+    {
+     "w": "Dieser",
+     "start": 0.12,
+     "ende": 0.501
+    },
+    {
+     "w": "Würfel",
+     "start": 0.53,
+     "ende": 0.91
+    },
+    {
+     "w": "zeigt",
+     "start": 0.939,
+     "ende": 1.265
+    },
+    {
+     "w": "viel",
+     "start": 1.29,
+     "ende": 1.562
+    },
+    {
+     "w": "zu",
+     "start": 1.583,
+     "ende": 1.746
+    },
+    {
+     "w": "oft",
+     "start": 1.758,
+     "ende": 1.976
+    },
+    {
+     "w": "die",
+     "start": 1.992,
+     "ende": 2.21
+    },
+    {
+     "w": "Sechs.",
+     "start": 2.226,
+     "ende": 2.607
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Dabei sieht er normal aus.",
+   "start": 2.885,
+   "ende": 4.445,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 2.885,
+     "ende": 3.212
+    },
+    {
+     "w": "sieht",
+     "start": 3.236,
+     "ende": 3.563
+    },
+    {
+     "w": "er",
+     "start": 3.587,
+     "ende": 3.751
+    },
+    {
+     "w": "normal",
+     "start": 3.763,
+     "ende": 4.144
+    },
+    {
+     "w": "aus.",
+     "start": 4.173,
+     "ende": 4.445
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Aber innen ist die Seite der Eins schwerer.",
+   "start": 4.715,
+   "ende": 7.248,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 4.715,
+     "ende": 4.987
+    },
+    {
+     "w": "innen",
+     "start": 5.008,
+     "ende": 5.334
+    },
+    {
+     "w": "ist",
+     "start": 5.359,
+     "ende": 5.576
+    },
+    {
+     "w": "die",
+     "start": 5.593,
+     "ende": 5.81
+    },
+    {
+     "w": "Seite",
+     "start": 5.827,
+     "ende": 6.153
+    },
+    {
+     "w": "der",
+     "start": 6.178,
+     "ende": 6.395
+    },
+    {
+     "w": "Eins",
+     "start": 6.412,
+     "ende": 6.684
+    },
+    {
+     "w": "schwerer.",
+     "start": 6.704,
+     "ende": 7.248
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Deshalb liegt sie öfter unten, und oben die Sechs.",
+   "start": 7.539,
+   "ende": 10.614,
+   "woerter": [
+    {
+     "w": "Deshalb",
+     "start": 7.539,
+     "ende": 7.974
+    },
+    {
+     "w": "liegt",
+     "start": 8.007,
+     "ende": 8.333
+    },
+    {
+     "w": "sie",
+     "start": 8.358,
+     "ende": 8.576
+    },
+    {
+     "w": "öfter",
+     "start": 8.592,
+     "ende": 8.918
+    },
+    {
+     "w": "unten,",
+     "start": 8.943,
+     "ende": 9.324
+    },
+    {
+     "w": "und",
+     "start": 9.473,
+     "ende": 9.69
+    },
+    {
+     "w": "oben",
+     "start": 9.707,
+     "ende": 9.979
+    },
+    {
+     "w": "die",
+     "start": 9.999,
+     "ende": 10.217
+    },
+    {
+     "w": "Sechs.",
+     "start": 10.233,
+     "ende": 10.614
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Stell dir vor, du prüfst ihn.",
+   "start": 10.893,
+   "ende": 12.747,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 10.893,
+     "ende": 11.219
+    },
+    {
+     "w": "dir",
+     "start": 11.244,
+     "ende": 11.461
+    },
+    {
+     "w": "vor,",
+     "start": 11.478,
+     "ende": 11.75
+    },
+    {
+     "w": "du",
+     "start": 11.89,
+     "ende": 12.053
+    },
+    {
+     "w": "prüfst",
+     "start": 12.066,
+     "ende": 12.446
+    },
+    {
+     "w": "ihn.",
+     "start": 12.475,
+     "ende": 12.747
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Ein Magnet findet nichts, das Gewicht ist nicht magnetisch.",
+   "start": 13.018,
+   "ende": 16.598,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 13.018,
+     "ende": 13.235
+    },
+    {
+     "w": "Magnet",
+     "start": 13.252,
+     "ende": 13.632
+    },
+    {
+     "w": "findet",
+     "start": 13.661,
+     "ende": 14.042
+    },
+    {
+     "w": "nichts,",
+     "start": 14.071,
+     "ende": 14.506
+    },
+    {
+     "w": "das",
+     "start": 14.659,
+     "ende": 14.876
+    },
+    {
+     "w": "Gewicht",
+     "start": 14.893,
+     "ende": 15.328
+    },
+    {
+     "w": "ist",
+     "start": 15.361,
+     "ende": 15.578
+    },
+    {
+     "w": "nicht",
+     "start": 15.595,
+     "ende": 15.921
+    },
+    {
+     "w": "magnetisch.",
+     "start": 15.946,
+     "ende": 16.598
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Also hängst du ihn locker an zwei Ecken auf.",
+   "start": 16.898,
+   "ende": 19.51,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 16.898,
+     "ende": 17.17
+    },
+    {
+     "w": "hängst",
+     "start": 17.19,
+     "ende": 17.571
+    },
+    {
+     "w": "du",
+     "start": 17.6,
+     "ende": 17.763
+    },
+    {
+     "w": "ihn",
+     "start": 17.775,
+     "ende": 17.993
+    },
+    {
+     "w": "locker",
+     "start": 18.009,
+     "ende": 18.39
+    },
+    {
+     "w": "an",
+     "start": 18.419,
+     "ende": 18.582
+    },
+    {
+     "w": "zwei",
+     "start": 18.594,
+     "ende": 18.866
+    },
+    {
+     "w": "Ecken",
+     "start": 18.887,
+     "ende": 19.213
+    },
+    {
+     "w": "auf.",
+     "start": 19.238,
+     "ende": 19.51
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Ein ehrlicher bleibt stehen, dieser dreht sich von allein.",
+   "start": 19.78,
+   "ende": 23.319,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 19.78,
+     "ende": 19.998
+    },
+    {
+     "w": "ehrlicher",
+     "start": 20.014,
+     "ende": 20.558
+    },
+    {
+     "w": "bleibt",
+     "start": 20.599,
+     "ende": 20.98
+    },
+    {
+     "w": "stehen,",
+     "start": 21.009,
+     "ende": 21.444
+    },
+    {
+     "w": "dieser",
+     "start": 21.597,
+     "ende": 21.977
+    },
+    {
+     "w": "dreht",
+     "start": 22.006,
+     "ende": 22.332
+    },
+    {
+     "w": "sich",
+     "start": 22.357,
+     "ende": 22.629
+    },
+    {
+     "w": "von",
+     "start": 22.65,
+     "ende": 22.867
+    },
+    {
+     "w": "allein.",
+     "start": 22.884,
+     "ende": 23.319
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Darum sind Casinowürfel meist durchsichtig.",
+   "start": 23.602,
+   "ende": 26.118,
+   "woerter": [
+    {
+     "w": "Darum",
+     "start": 23.602,
+     "ende": 23.928
+    },
+    {
+     "w": "sind",
+     "start": 23.953,
+     "ende": 24.225
+    },
+    {
+     "w": "Casinowürfel",
+     "start": 24.245,
+     "ende": 24.952
+    },
+    {
+     "w": "meist",
+     "start": 25.006,
+     "ende": 25.332
+    },
+    {
+     "w": "durchsichtig.",
+     "start": 25.357,
+     "ende": 26.118
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Die zeigen die Sechs nie, wenn du sie brauchst.",
+   "start": 26.426,
+   "ende": 29.313,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 26.426,
+     "ende": 26.643
+    },
+    {
+     "w": "zeigen",
+     "start": 26.66,
+     "ende": 27.04
+    },
+    {
+     "w": "die",
+     "start": 27.069,
+     "ende": 27.287
+    },
+    {
+     "w": "Sechs",
+     "start": 27.303,
+     "ende": 27.629
+    },
+    {
+     "w": "nie,",
+     "start": 27.654,
+     "ende": 27.926
+    },
+    {
+     "w": "wenn",
+     "start": 28.067,
+     "ende": 28.339
+    },
+    {
+     "w": "du",
+     "start": 28.359,
+     "ende": 28.522
+    },
+    {
+     "w": "sie",
+     "start": 28.535,
+     "ende": 28.752
+    },
+    {
+     "w": "brauchst.",
+     "start": 28.769,
+     "ende": 29.313
+    }
+   ]
+  }
+ ]
+}

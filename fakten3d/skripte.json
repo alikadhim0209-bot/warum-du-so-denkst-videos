@@ -9,7 +9,11 @@
    "https://pubs.rsc.org/en/content/articlehtml/2021/sm/d0sm01230k",
    "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped",
    "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975"
-  ]
+  ],
+  "hook_text": "Runder Po, eckige Haufen",
+  "erstes_bild": "Wombat von hinten in Bodennähe, ein scharfkantiger brauner Würfel hängt schon halb in der Luft, zwei weitere kullern eckig über den Waldboden. Keine Anfahrt, der Würfel fällt ab Bild 1.",
+  "schleife": "Schlussbild: Auf dem Stein liegt der Würfel fest. Die Kamera schwenkt zum Wombat-Hintern dahinter, der nächste Würfel löst sich. Genau dort setzt Bild 1 ein, und 'Dieses Tier kackt Würfel' passt als Fortsetzung.",
+  "einstieg_problem": "Der Einstieg ist stark: vier Wörter, ein konkretes Bild, sofort klar. Schwach ist die Mitte. Von 7,5 bis 12,5 s kommt nur Darm-Erklärung ohne neuen Widerspruch. 'Dabei ist sein Hintern ganz normal rund' muss im Bild als Rätsel wirken (runde Öffnung, eckiger Würfel) und die Darmzonen müssen sich sichtbar bewegen."
  },
  "02-specht": {
   "id": "02-specht",
@@ -21,7 +25,11 @@
    "https://www.science.org/content/article/contrary-popular-belief-woodpeckers-don-t-protect-their-brains-when-headbanging-trees",
    "https://zoology.ubc.ca/article/woodpeckers-minimize-cranial-absorption-shocks-wassenbergh-et-al-current-biology",
    "https://www.allaboutbirds.org/news/how-to-recognize-woodpeckers-by-their-drumming-sounds/"
-  ]
+  ],
+  "hook_text": "Warum kein K.o.?",
+  "erstes_bild": "Extreme Nahaufnahme von der Seite: Der Schnabel steckt gerade im Stamm, Späne fliegen auf die Kamera zu, Kopf und Nackenfedern sind mitten im Schlag verwischt. Kein ruhender Specht vorab.",
+  "schleife": "Der Specht schaut kurz unbeeindruckt in die Kamera, holt mit dem Kopf aus, und der Schnitt auf Bild 1 liegt genau auf dem Einschlag. Das Trommelgeräusch läuft über den Schnitt weiter.",
+  "einstieg_problem": "Der Einstieg braucht 3,4 s bis zum Punkt, und die eigentliche Wucht ('Mit dem Kopf') kommt erst im zweiten Satz. Die Einblendung 'ÜBER 20×' wiederholt nur das Gesprochene und sollte dem hook_text weichen. Die Mitte sitzt gut (Helm-Mythos, dann 'da federt nichts' nach rund 12 s). Der Schluss endet als Messprotokoll ohne Pointe. Der neue Schluss ersetzt den letzten Satz."
  },
  "03-gecko": {
   "id": "03-gecko",
@@ -33,7 +41,11 @@
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC129431",
    "https://www.nature.com/articles/35015073",
    "https://www.scientificamerican.com/article/how-do-gecko-lizards-unst/"
-  ]
+  ],
+  "hook_text": "Trüge theoretisch auch dich",
+  "erstes_bild": "Blick von unten durch die Glasscheibe: Der Gecko klebt kopfüber direkt über der Kamera, ein Fuß löst sich gerade und klatscht wieder auf. Die Zehenrillen sind riesig im Vordergrund.",
+  "schleife": "Der Gecko rollt die Zehen ab, flitzt aus dem Bild und klatscht im selben Moment von der anderen Seite wieder ans Glas. Diese Landung ist Bild 1.",
+  "einstieg_problem": "Der erste Satz ist wahr, aber bekannt und mit 3,6 s langsam. Dass Geckos an Glas hängen, überrascht kaum jemanden. Die stärkste Aussage (könnten theoretisch einen Menschen tragen) kommt erst spät und gehört als Text ins erste Bild. In der Mitte reihen sich Rillen, Härchen und Spitzen als 'und dann' aneinander. Der Zoom muss jede Stufe steigern."
  },
  "04-faultier": {
   "id": "04-faultier",
@@ -45,7 +57,11 @@
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3906947",
    "https://www.slothconservation.org/blog/what-do-sloths-eat-sloth-diet-food-and-digestion",
    "https://repositorioslatinoamericanos.uchile.cl/handle/2250/8823252"
-  ]
+  ],
+  "hook_text": "Klogang mit Todesgefahr",
+  "erstes_bild": "Das Dreifinger-Faultier hockt am Fuß des Stamms und klammert sich fest, dicht hinter ihm leuchten zwei Jaguaraugen im Unterholz, eine Pranke ist schon nach vorn gesetzt.",
+  "schleife": "Während die Forscher noch streiten, geht der Blick hinter ihnen am Stamm hoch: Das Faultier klettert schon wieder langsam nach unten. Damit beginnt 'Einmal pro Woche' nahtlos von vorn.",
+  "einstieg_problem": "Sehr guter Einsatz plus komische Auflösung im zweiten Satz. Danach fällt 'Oben im Baum ist es gut getarnt' als Vorgeschichte ab, und die Todesgefahr kehrt erst nach dem Kot-Teil zurück. Um 8 bis 12 s sollte der Jaguar im Bild wieder auftauchen, während das Tier herunterklettert. Der Schluss lässt das Warum offen, das ist ehrlich und darf nicht als gelöst angekündigt werden."
  },
  "05-oktopus": {
   "id": "05-oktopus",
@@ -57,7 +73,11 @@
    "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
    "https://www.smithsonianmag.com/science-nature/ten-curious-facts-about-octopuses-7625828/",
    "https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/"
-  ]
+  ],
+  "hook_text": "Und das Blut? Blau.",
+  "erstes_bild": "Der Oktopus schießt schräg auf die Kamera zu, der Körper ist halb durchsichtig, drei Herzen leuchten darin. Zwei schlagen, das dritte flackert gerade aus.",
+  "schleife": "Die leuchtenden Nervenbahnen laufen aus den Armen zurück in den Körper und enden in den drei Herzen, der Oktopus stößt sich ab. Das ist der Anfang von 'Dieses Tier hat drei Herzen'.",
+  "einstieg_problem": "Kurzer Satz mit Zahl, dann sofort die Steigerung mit dem aussetzenden Herz. Danach wird es zur Faktenliste (Herzen, Blut, Arme) ohne 'aber' oder 'deshalb'. Um 8 bis 12 s braucht das Bild einen Ruck: Das dritte Herz bleibt sichtbar dunkel, der Oktopus sackt ab und krabbelt."
  },
  "06-finger": {
   "id": "06-finger",
@@ -69,7 +89,11 @@
    "https://pubmed.ncbi.nlm.nih.gov/24416318/",
    "https://www.binghamton.edu/news/story/5547/do-your-fingers-wrinkle-the-same-way-every-time-youre-in-the-water-too-long-new-research-says-yes",
    "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/"
-  ]
+  ],
+  "hook_text": "Nervensache, nicht nur Wasser",
+  "erstes_bild": "Eine Hand stößt aus dem Badewasser direkt vor die Kamera, die Fingerkuppen ziehen sich in dem Moment sichtbar in Falten, Tropfen hängen in der Luft.",
+  "schleife": "Die schrumpelige Hand mit der Murmel taucht ins Wasser zurück, die Oberfläche schließt sich, und im nächsten Bild stößt sie wieder heraus.",
+  "einstieg_problem": "Guter Widerspruch gegen das, was viele glauben, aber mit 3,8 s lang, und die Auflösung ('weil dein Körper es befiehlt') steht schon im ersten Satz. Der starke Mitte-Haken mit dem durchtrennten Nerv sitzt richtig um 8 bis 12 s. Der Schluss 'Das Rätsel ist noch offen' läuft ins Leere und greift das Versprechen nicht auf. Der neue Schluss ersetzt den letzten Satz."
  },
  "07-knacken": {
   "id": "07-knacken",
@@ -81,7 +105,11 @@
    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4398549/",
    "https://chiro.org/Stroke/Real-Time_Visualization.shtml",
    "https://www.scientificamerican.com/article/crack-research/"
-  ]
+  ],
+  "hook_text": "Fünfzig Jahre geknackt: Arthrose?",
+  "erstes_bild": "Zwei Hände formatfüllend, eine zieht am Zeigefinger der anderen, das Gelenk springt gerade auf. Im Hintergrund verzieht jemand unscharf das Gesicht.",
+  "schleife": "Der Arzt hält beide Hände nebeneinander hoch, greift dann wieder zum linken Finger und zieht. Das Knacken liegt genau auf dem Schnitt zu Bild 1.",
+  "einstieg_problem": "Der Einstieg sagt nur, was es nicht ist, und dauert 3,6 s. Der Alltagsbezug rettet ihn. Die spannendste Frage (Arthrose) kommt erst im letzten Drittel und sollte als Text ins erste Bild. Der Druckabfall um 10 bis 12 s ist ein guter Höhepunkt. Der jetzige Schluss hat eine kleine Pointe, verschweigt aber, dass es ein Selbstversuch mit einer Person war. Der neue Schluss ersetzt die letzten zwei Sätze."
  },
  "08-zwiebel": {
   "id": "08-zwiebel",
@@ -93,7 +121,11 @@
    "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article",
    "https://arxiv.org/abs/2505.06016",
    "https://www.smithsonianmag.com/smart-news/whats-the-best-way-to-cut-onions-without-crying-new-research-suggests-that-thin-sharp-blades-are-key-to-minimizing-tears-180986650/"
-  ]
+  ],
+  "hook_text": "Schuld ist dein Messer",
+  "erstes_bild": "Makro auf Brettebene: Die Klinge drückt sich gerade durch die Zwiebel, feine Tröpfchen spritzen hoch, dahinter ein tränendes, zusammengekniffenes Auge.",
+  "schleife": "Die Tröpfchen steigen vom Brett zum Auge, eine Träne läuft los und fällt neben die nächste Zwiebel. Das Messer setzt wieder an, das ist Bild 1.",
+  "einstieg_problem": "Der Einstieg ist eine Schulbuchfrage, die jeder schon gehört hat, ohne Einsatz oder Überraschung. Satz zwei ('passiert nichts') bremst zusätzlich. Text und Bild müssen den Dreh vorziehen: Es ist das Messer. Um 8 bis 12 s reißt das Messer die Zellen auf, das muss der sichtbare Höhepunkt sein. Der Schluss endet als Küchentipp, die beste Pointe ('weil dein Auge putzt') steht davor. Der neue Schluss ersetzt den letzten Satz."
  },
  "09-kitzeln": {
   "id": "09-kitzeln",
@@ -105,7 +137,11 @@
    "https://link.springer.com/article/10.1038/2870",
    "https://www.scientificamerican.com/article/why-cant-a-person-tickle/",
    "https://pubmed.ncbi.nlm.nih.gov/28500871/"
-  ]
+  ],
+  "hook_text": "Dein Gehirn verrät dich",
+  "erstes_bild": "Eine Person kitzelt mit einer Feder die eigene Fußsohle, Hand und Fuß sind klar derselben Person zuzuordnen, und schaut dabei völlig gelangweilt in die Kamera. Der Fuß bewegt sich kein Stück.",
+  "schleife": "Der Roboter kitzelt verzögert, der Fuß zuckt weg. Die Person schiebt den Roboter beiseite, nimmt selbst die Feder, und nichts passiert. Damit ist das Video wieder beim ersten Satz.",
+  "einstieg_problem": "Direkter Bezug und Mitmach-Aufforderung wirken sofort. Schwach ist nur, dass die Erklärung mit dem Kleinhirn um 8 bis 12 s trocken wird. Dort sollte das Bild die Vorhersage als Vorschau zeigen, bevor die Hand ankommt. Das Bild im Einstieg zeigt eine gekitzelte Sohle, ohne Ton ist aber nicht klar, dass es die eigene Hand ist."
  },
  "15-treibsand": {
   "id": "15-treibsand",
@@ -117,7 +153,11 @@
    "https://www.nature.com/articles/news050926-9",
    "https://www.nationalgeographic.com/science/article/quicksand-science-why-it-traps-how-to-escape/",
    "https://www.livescience.com/9373-quicksand-myth-debunked-float-free.html"
-  ]
+  ],
+  "hook_text": "Trotzdem steckst du fest",
+  "erstes_bild": "Eine Person steckt bis zur Hüfte im Sand, zerrt mit beiden Händen an einem Bein, Matsch spritzt, das Bein kommt keinen Zentimeter hoch.",
+  "schleife": "Der Sand lässt los, die Person krabbelt erleichtert heraus, steht auf, macht einen Schritt und sackt mit einem Platsch wieder bis zur Hüfte ein.",
+  "einstieg_problem": "Klarer Bruch mit einem Filmklischee, und 'Filme lügen' sitzt. Danach nimmt die Definition von Treibsand Tempo raus. Um 8 bis 12 s kommt 'nur bis zur Hüfte' als Entwarnung, deshalb muss 'Gefährlich ist es trotzdem' direkt danach als harter Umschwung kommen. Text im ersten Bild hält diese Gefahr offen."
  },
  "10-flugzeugfenster": {
   "id": "10-flugzeugfenster",
@@ -129,7 +169,11 @@
    "https://www.aerointernational.de/?p=267193",
    "https://time.com/4725944/tiny-hole-airplane-windows-travel",
    "https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433"
-  ]
+  ],
+  "hook_text": "Nur eine Scheibe trägt",
+  "erstes_bild": "Makro auf das kleine Loch in der Scheibe, Eisblumen wachsen sternförmig darum herum, dahinter weit unten Wolken. Ein Finger tippt gerade direkt daneben ans Fenster.",
+  "schleife": "Der Kopf rutscht am Kratzschutz nach unten und hinterlässt einen Fettfleck. Die Kamera fährt durch den Fleck ins Glas und landet beim Loch in der mittleren Scheibe, also in Bild 1.",
+  "einstieg_problem": "Hervorragend: Alltag, leiser Schreck und Auflösung 'soll so sein' in wenigen Sekunden. Um 8 bis 12 s folgt reine Physik (dünne Luft, Druck). Dort muss die Gefahr spürbar bleiben, etwa die äußere Scheibe, die sich unter Druck wölbt. Der Schluss 'Gegen dich' ist eine echte Pointe."
  },
  "11-gullydeckel": {
   "id": "11-gullydeckel",
@@ -141,7 +185,11 @@
    "https://www.livescience.com/32441-why-are-manhole-covers-round.html",
    "https://en.wikipedia.org/wiki/Manhole_cover",
    "https://www.pamline.com/sites/pamline/files/assets/datasheet/de-de/MD40MCDVIA410_SchachtabdeckungVIATOPMNIVEAU140KlasseD400einwalzbar-ohneL%C3%BCftung_de-de.pdf"
-  ]
+  ],
+  "hook_text": "Eckig kann reinfallen",
+  "erstes_bild": "Blick aus dem Schacht nach oben: Ein eckiger Deckel kippt schräg durch die Öffnung auf die Kamera zu, der Arbeiter mit Helm reißt gerade die Arme hoch.",
+  "schleife": "Der runde Deckel rollt die Straße hinunter, kippt um und fällt satt in seine Öffnung. Die Kamera rutscht mit in den Schacht, von unten sieht man den nächsten Deckel, diesmal eckig.",
+  "einstieg_problem": "Die Frage allein ist altbekannt, erst Satz zwei ('könnte dich umbringen') macht sie stark. Das erste Bild muss diese Gefahr vorwegnehmen und darf keine ruhige Straße zeigen. Der Dreh mit dem hochkanten Deckel um 8 bis 12 s sitzt genau richtig. Achtung: Kein echter Unfall belegt, also 'kann' im Text lassen."
  },
  "12-airbag": {
   "id": "12-airbag",
@@ -153,7 +201,11 @@
    "https://www.nhtsa.gov/airbags",
    "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100706",
    "https://stammham.feuerwehren.bayern/media/filer_public/f1/11/f111ad98-cdbd-46f9-9763-6e8d37d032f4/thl-hinweise-bergungsarbeiten.pdf"
-  ]
+  ],
+  "hook_text": "Airbag: rund 0,05 Sekunden",
+  "erstes_bild": "Riesiges Auge füllt das Bild, das Lid ist halb geschlossen, in der Iris spiegelt sich ein Airbag, der gerade aus dem Lenkrad platzt.",
+  "schleife": "Der Airbag fällt schlaff zusammen, der Fahrer schaut verdutzt darüber hinweg. Die Kamera fährt auf sein Auge zu, das Lid senkt sich, und 'Blinzel einmal' beginnt erneut.",
+  "einstieg_problem": "Bester Mitmach-Einstieg der Reihe, nach gut einer Sekunde fertig. Von 7,5 bis 12,5 s läuft allerdings eine reine Ablaufkette (Sensor, Ladung, Gas), der Dreh 'Er wird sofort wieder weich' kommt danach und braucht einen klaren Bild- und Tonwechsel. Der Schluss ist eine trockene Folge ohne Rückgriff auf das Blinzeln. Der neue Schluss ersetzt den letzten Satz."
  },
  "13-sekundenkleber": {
   "id": "13-sekundenkleber",
@@ -165,7 +217,11 @@
    "https://www.spektrum.de/magazin/wissenschaft-im-alltag-der-sekundenkleber/826147",
    "https://www.tesa.com/de-ch/files/download/352807,5,erste-hilfe-sekundenkleber-cyanacrylate.pdf",
    "https://www.chm.bris.ac.uk/~paulmay/webprojects2002/hull/page4.htm"
-  ]
+  ],
+  "hook_text": "Er trocknet gar nicht",
+  "erstes_bild": "Zwei Fingerkuppen kleben zusammen und werden mit Kraft auseinandergezogen, die Haut spannt sich, Kleberfäden ziehen sich. Daneben tropft es flüssig aus der offenen Tube.",
+  "schleife": "Die steinharte Tube wird weggelegt, eine Hand greift nach der frischen, ein Tropfen landet auf dem Finger, und schon kleben zwei Finger zusammen wie in Bild 1.",
+  "einstieg_problem": "Schöner Widerspruch, aber er entsteht erst mit dem zweiten Satz. Der erste Satz allein ist banal. Das Bild muss deshalb Finger und Tube gleichzeitig zeigen. Um 8 bis 12 s kommt mit Feuchtigkeit und Säure die trockenste Stelle, dort hilft ein sichtbarer Wechsel von flüssig zu fest. Der Schluss ist nützlich und schließt den Kreis zur Tube."
  },
  "14-schloss": {
   "id": "14-schloss",
@@ -177,7 +233,11 @@
    "https://en.wikipedia.org/wiki/Pin_tumbler_lock",
    "https://dlib.nyu.edu/awdl/isaw/amheida-ii-house-b2/chapter18.xhtml",
    "https://www.smith.edu/bigbad/historyscitech/museum/ancient_inventions/hsc09b.htm"
-  ]
+  ],
+  "hook_text": "0,5 mm falsch? Zu.",
+  "erstes_bild": "Aufgeschnittenes Türschloss in Großaufnahme, der Schlüssel stößt gerade durch die Stifte, die nacheinander hochspringen. Ein Stift steht rot leuchtend noch falsch und blockiert.",
+  "schleife": "Der Holzschlüssel hebt die Holzstifte an, bei gleicher Kameraposition verwandelt sich Holz in Metall, und der moderne Schlüssel gleitet in deine Haustür.",
+  "einstieg_problem": "Der Einstieg ist eine Ankündigung ('Das passiert, wenn') statt einer Behauptung: kein Einsatz, keine Überraschung, 3,7 s lang. Danach folgt eine Bauteilliste. Der spannendste Punkt (ein halber Millimeter falsch und nichts geht) gehört als Text nach vorn. Um 8 bis 12 s sollte sichtbar etwas klemmen. Das alte Holzschloss am Ende ist eine gute Überraschung."
  },
  "16-ballonflucht": {
   "id": "16-ballonflucht",
@@ -189,7 +249,11 @@
    "https://de.wikipedia.org/wiki/Ballonflucht",
    "https://www.bundesarchiv.de/themen-entdecken/online-entdecken/themenbeitraege/spektakulaere-fluchtversuche/",
    "https://www.museum.bayern/en/collection/histories/peter-strelzyk-und-guenter-wetzel.html"
-  ]
+  ],
+  "hook_text": "Die Stasi fahndet schon",
+  "erstes_bild": "Nacht, Blick von oben: Der bunte Flickenballon hebt gerade ab, die Brennerflamme faucht, Kinder klammern sich an die Eckpfosten der Plattform, unten schrumpft der dunkle Wald.",
+  "schleife": "Nach dem 'Ja' der Polizisten schwenkt die Kamera erleichtert zur zusammengesunkenen Ballonhülle. Der Stoff bläht sich wieder auf und steigt in den Nachthimmel von Bild 1.",
+  "einstieg_problem": "Eine wahre Geschichte mit klarem Einsatz, das Versprechen wird voll eingelöst. Der erste Satz ist mit 4,5 s aber der zweitlängste der Reihe, und Ort und Jahr bremsen direkt danach. Der gescheiterte erste Versuch um 12 s ist der perfekte Mitte-Haken und braucht einen harten Schnitt. Beim ersten Versuch nur Familie Strelzyk zeigen."
  },
  "17-uboot-klo": {
   "id": "17-uboot-klo",
@@ -201,7 +265,11 @@
    "https://en.wikipedia.org/wiki/German_submarine_U-1206",
    "https://www.uboat.net/boats/patrols/patrol_3215.html",
    "https://www.militarytimes.com/off-duty/military-culture/2019/11/26/this-nazi-sub-was-sunk-when-its-captain-took-a-dump/"
-  ]
+  ],
+  "hook_text": "Wer hat gespült?",
+  "erstes_bild": "Enge U-Boot-Zelle: Aus der Kloschüssel schießt eine Wassersäule bis an die Decke, Ventilräder drehen sich, eine Klopapierrolle fliegt durchs Bild. Kein erkennbarer Verursacher.",
+  "schleife": "Der Kommandant zeigt auf den Maschinenraum, alle anderen zeigen auf ihn. In die Stille platzt ein Spülgeräusch, und die Fontäne aus Bild 1 schießt hoch.",
+  "einstieg_problem": "Absurder und zugleich konkreter Einstieg mit sauberem 'soll'. Danach bremsen Datum, Ort und Typenbezeichnung, gerade um 8 bis 12 s wird es technisch. Der Haken 'Aber die Ventile sind so kompliziert' muss im Bild schon tropfen. Weil der Hergang umstritten ist, darf keine Szene einen Schuldigen zeigen."
  },
  "18-melasse": {
   "id": "18-melasse",
@@ -213,7 +281,11 @@
    "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
    "https://www.history.com/news/the-great-molasses-flood-of-1919",
    "https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end"
-  ]
+  ],
+  "hook_text": "21 Tote durch Sirup",
+  "erstes_bild": "Straßenhöhe in Boston: Eine dunkelbraune, haushohe, zähe Wand schiebt sich um die Ecke auf die Kamera zu, vorn rennen Menschen, ein Pferdewagen wird gerade angehoben.",
+  "schleife": "Jemand schnuppert Jahrzehnte später den süßen Duft, der Blick folgt der Nase zu einem braunen Tropfen in der Mauerritze. Der Tropfen quillt an und wird zur Welle aus Bild 1.",
+  "einstieg_problem": "Unglaublich, aber wahr, mit klarem Bild. Die Jahreszahl steht jedoch vor dem Knaller, und der Satz braucht 5 s. Bis 'Welle aus Sirup' muss allein das Bild halten. Der Anstrich, der die Lecks verdeckt (8 bis 12 s), ist ein sehr guter Mitte-Haken. Bei 21 Toten Welle und Opfer nicht als Gag inszenieren."
  },
  "19-kluger-hans": {
   "id": "19-kluger-hans",
@@ -225,7 +297,11 @@
    "https://en.wikipedia.org/wiki/Clever_Hans",
    "https://gutenberg.org/files/33936/33936-h/33936-h.htm",
    "https://en.wikipedia.org/wiki/Oskar_Pfungst"
-  ]
+  ],
+  "hook_text": "Experten fanden keinen Trick",
+  "erstes_bild": "Der Huf knallt gerade aufs Pflaster, Staub spritzt, dahinter eine Tafel mit '3 + 4 = ?', und Männer mit Zylinder beugen sich fassungslos vor.",
+  "schleife": "Der Besitzer hebt unbewusst den Kopf, Hans stoppt mit dem Huf in der Luft. Der Besitzer senkt den Blick wieder auf die Tafel, und der Huf schlägt auf Bild 1 auf.",
+  "einstieg_problem": "Kurz und merkwürdig, das 'angeblich' weckt Misstrauen. Der Mitte-Haken sitzt genau richtig: Um 10 bis 12 s findet die Kommission keinen Trick. Einzige Schwäche ist das ruhige Berlin-1904-Bild direkt nach dem Einstieg. Der Huf sollte durchgehend weiterklopfen."
  },
  "20-pisa": {
   "id": "20-pisa",
@@ -237,7 +313,11 @@
    "https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/",
    "https://imperial.ac.uk/news/98928/prof-helped-save-leaning-tower-pisa",
    "https://www.ice.org.uk/what-is-civil-engineering/what-do-civil-engineers-do/stabilising-the-leaning-tower-of-pisa/"
-  ]
+  ],
+  "hook_text": "Weggraben statt abstützen",
+  "erstes_bild": "Froschperspektive am Fuß des Turms, er kippt gerade weiter in Richtung Kamera, Steinchen rieseln, zwei Touristen lassen vor Schreck die Stützpose fallen.",
+  "schleife": "Der Turm steht kerzengerade, die Touristin senkt enttäuscht die Kamera. Dann kippt er knarrend in die Schräge zurück und weiter, bis 'wäre fast umgekippt' wieder passt.",
+  "einstieg_problem": "Der erste Satz allein ist erwartbar, erst 'Gerettet haben ihn Löcher im Boden' ist der echte Haken. Text und Bild müssen das Paradox sofort liefern. Um 8 bis 12 s stehen Baugeschichte und Sperrung nebeneinander wie 'und dann'. Dort die Neigung sichtbar weiterwachsen lassen, damit die Gefahr steigt. Der Schluss ist stark."
  },
  "21-naht": {
   "id": "21-naht",
@@ -343,7 +423,11 @@
    "https://nursing.virginia.edu/news/flashback-stitches/",
    "https://jnj.com/our-heritage/history-of-sutures-ethicon"
   ],
-  "aenderungen": "85 Wörter. Geprüft anhand von Suchauszügen; die Volltexte waren in dieser Umgebung nicht abrufbar. Geändert: 'rund drei Prozent' ließ sich in der eigenen Suche nicht bestätigen. Gefunden wurden etwa 4 Prozent am siebten Tag (Rattenstudie) und weniger als 10 Prozent nach zwei Wochen (schwache Sekundärquelle, eine studentische Webseite der Universität Bristol). Deshalb jetzt 'nicht mal ein Zehntel', die Balkenbeschriftung wurde angepasst. Menschliche Messwerte für genau eine Woche habe ich nicht gefunden. 'diesen Faden' statt 'ihn', weil das nur für auflösbare Fäden gilt; dass andere gezogen werden, steht in der Beschreibung. Bestätigt: Synthetische auflösbare Fäden zerfallen durch Hydrolyse, also durch Wasser. Bei Handwunden sind auflösbare Fäden laut AAFP und einer Studie eine brauchbare Alternative. Die Dauer der Auflösung hängt vom Material ab, von Wochen bis zu mehreren Monaten. Schluss neu geschrieben, weil 'dafür' die antike Naht mit dem Zerfall durch Wasser verband: Darmfäden werden durch Enzyme abgebaut. Nur überliefert, daher 'soll': Der Arzt Galen habe Sehnen von Gladiatoren mit Darm oder Seide genäht. Das nennen nur Sekundärquellen, Galens Originaltext wurde nicht geprüft. Als Tiere nennen sie Schaf oder Pferd, das Schaf im Bild ist also eine Auswahl. Die letzten beiden Bilder wurden an die neue Pointe angepasst."
+  "aenderungen": "85 Wörter. Geprüft anhand von Suchauszügen; die Volltexte waren in dieser Umgebung nicht abrufbar. Geändert: 'rund drei Prozent' ließ sich in der eigenen Suche nicht bestätigen. Gefunden wurden etwa 4 Prozent am siebten Tag (Rattenstudie) und weniger als 10 Prozent nach zwei Wochen (schwache Sekundärquelle, eine studentische Webseite der Universität Bristol). Deshalb jetzt 'nicht mal ein Zehntel', die Balkenbeschriftung wurde angepasst. Menschliche Messwerte für genau eine Woche habe ich nicht gefunden. 'diesen Faden' statt 'ihn', weil das nur für auflösbare Fäden gilt; dass andere gezogen werden, steht in der Beschreibung. Bestätigt: Synthetische auflösbare Fäden zerfallen durch Hydrolyse, also durch Wasser. Bei Handwunden sind auflösbare Fäden laut AAFP und einer Studie eine brauchbare Alternative. Die Dauer der Auflösung hängt vom Material ab, von Wochen bis zu mehreren Monaten. Schluss neu geschrieben, weil 'dafür' die antike Naht mit dem Zerfall durch Wasser verband: Darmfäden werden durch Enzyme abgebaut. Nur überliefert, daher 'soll': Der Arzt Galen habe Sehnen von Gladiatoren mit Darm oder Seide genäht. Das nennen nur Sekundärquellen, Galens Originaltext wurde nicht geprüft. Als Tiere nennen sie Schaf oder Pferd, das Schaf im Bild ist also eine Auswahl. Die letzten beiden Bilder wurden an die neue Pointe angepasst.",
+  "hook_text": "Wo bleibt der Faden?",
+  "erstes_bild": "Das Messer ist gerade vom Brot abgerutscht, der Daumen zuckt zurück, das Gesicht dahinter erstarrt vor Schreck. Kein offenes Blut, das Messer steckt noch im Brett.",
+  "schleife": "Das Schaf schaut beleidigt in die Kamera und knabbert dann an einer Scheibe Brot. Schnitt auf das Brotbrett, auf dem das Messer schon wieder abrutscht.",
+  "einstieg_problem": "Der abgehackte Einstieg mitten im Unfall funktioniert, doch die eigentliche Frage (Wo ist der Faden hin?) wird erst nach rund 5 s klar. Der Text muss sie ab Bild 1 stellen. Um 8 bis 12 s erklärt das Skript die Faserbildung, die Spannung kommt erst mit 'Reißt der Faden jetzt' zurück. Der Schluss springt zu den Gladiatoren, hat aber eine echte Pointe."
  },
  "22-splitter": {
   "id": "22-splitter",
@@ -455,7 +539,11 @@
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366708/figure/F1",
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7368181"
   ],
-  "aenderungen": "84 Wörter. Geprüft anhand von Suchauszügen; die Volltexte waren in dieser Umgebung nicht abrufbar. Geändert: 'Sitzt er flach' zu 'Winzig und ganz oben', weil Seattle Children's und Cleveland Clinic das Herauswandern nur für sehr kleine Splitter in der obersten Hautschicht beschreiben. Den Satz zum Fressen gestrafft. Schluss auf zwei Sätze verdichtet und an das Einmauern angebunden ('So trug ein Mann'). Die Bildfolge im Schluss ist umgestellt: erst die Zeitreise, dann die Enthüllung der Kugel. 'Gewehrkugel' im Bild zu 'Kugel' geändert, weil der Waffentyp nicht belegt ist. Bestätigt: Eiter kann kleine Splitter mit hinausbefördern, aber nicht verlässlich, daher 'manchmal'. Zu große Fremdkörper werden von verschmolzenen Fresszellen umgeben und können eingekapselt werden. Holz versucht der Körper laut Radiopaedia eher abzubauen, eine Kapsel bildet sich, wenn das nicht ganz gelingt, daher 'kann'. Der Kugelfall ist ein einzelner Fallbericht von 2020: 84-jähriger früherer Bauer, Kugel in der linken Handfläche, 75 Jahre ohne Beschwerden dort, erst dann eine entzündete Beule. Eingetreten war sie als Abpraller am Handgelenk. An die Verletzung erinnerte er sich erst nach dem Befund, darauf beruht 'vergessen'. Sein Alter beim Schuss steht nicht in den Auszügen, die Kinderhand ist aus 84 minus 75 errechnet; den Schuss selbst nicht zeigen. Der Hinweis auf den Arzt bleibt in der Beschreibung."
+  "aenderungen": "84 Wörter. Geprüft anhand von Suchauszügen; die Volltexte waren in dieser Umgebung nicht abrufbar. Geändert: 'Sitzt er flach' zu 'Winzig und ganz oben', weil Seattle Children's und Cleveland Clinic das Herauswandern nur für sehr kleine Splitter in der obersten Hautschicht beschreiben. Den Satz zum Fressen gestrafft. Schluss auf zwei Sätze verdichtet und an das Einmauern angebunden ('So trug ein Mann'). Die Bildfolge im Schluss ist umgestellt: erst die Zeitreise, dann die Enthüllung der Kugel. 'Gewehrkugel' im Bild zu 'Kugel' geändert, weil der Waffentyp nicht belegt ist. Bestätigt: Eiter kann kleine Splitter mit hinausbefördern, aber nicht verlässlich, daher 'manchmal'. Zu große Fremdkörper werden von verschmolzenen Fresszellen umgeben und können eingekapselt werden. Holz versucht der Körper laut Radiopaedia eher abzubauen, eine Kapsel bildet sich, wenn das nicht ganz gelingt, daher 'kann'. Der Kugelfall ist ein einzelner Fallbericht von 2020: 84-jähriger früherer Bauer, Kugel in der linken Handfläche, 75 Jahre ohne Beschwerden dort, erst dann eine entzündete Beule. Eingetreten war sie als Abpraller am Handgelenk. An die Verletzung erinnerte er sich erst nach dem Befund, darauf beruht 'vergessen'. Sein Alter beim Schuss steht nicht in den Auszügen, die Kinderhand ist aus 84 minus 75 errechnet; den Schuss selbst nicht zeigen. Der Hinweis auf den Arzt bleibt in der Beschreibung.",
+  "hook_text": "Raus oder eingemauert?",
+  "erstes_bild": "Bodenhöhe: Der nackte Fuß setzt gerade auf der rauen Diele auf, ein langer Splitter steht genau unter der Ferse, die Zehen spreizen sich schon. Der Moment ist im Kontakt eingefroren.",
+  "schleife": "Der alte Mann zuckt mit den Schultern, steht barfuß auf und geht über alte Dielen davon. Die Kamera sinkt zu seinem Fuß, und der nächste Splitter wartet.",
+  "einstieg_problem": "Gutes Mitfühlen, aber 'Barfuß über alte Dielen' ist Anlauf. Der Haken ist das 'zack', das deshalb im ersten Bild schon passieren muss. Danach drei Fälle hintereinander, die wie eine Aufzählung wirken. Um 8 bis 12 s sollte 'Steckt er tiefer' als klare Verschärfung sichtbar sein. Die Kugel mit 75 Jahren am Ende ist sehr stark."
  },
  "23-blutgefaesse": {
   "id": "23-blutgefaesse",
@@ -566,7 +654,11 @@
    "https://www.bme.rochester.edu/research/red-blood-cells.html",
    "https://pubs.rsc.org/en/content/getauthorversionpdf/C5SM01282A"
   ],
-  "aenderungen": "Quellen nur als Suchauszüge gesehen, die Seiten selbst ließen sich hier nicht öffnen. GEÄNDERT: 'Da drin' hatte keinen klaren Bezug, jetzt 'Sie sind so eng'. Reihenfolge gedreht: erst die Zahl, dann das Gedankenspiel mit dem Blut, dann der Rechenfehler als Auflösung. Neu sind die fünfzig Kilo Muskeln samt eigenem Bild. BELEGT: Krogh kam auf 100.000 km und rechnete mit 2.000 Kapillaren pro Quadratmillimeter und 50 kg Muskeln. Die Übersichtsarbeit hält 300 und etwa 23 kg für realistischer. Das Drittel des Blutes ist ebenfalls belegt, gilt dort aber für das Kapillarnetz der Skelettmuskeln in Ruhe. OFFEN: Die 9.000 bis 19.000 km fand ich nur in Sekundärquellen (Wikipedia-Spiegel, ein Blog), die auf Poole und Kollegen 2021 verweisen. Die Originalarbeit bitte vor dem Upload prüfen. Kroghs Zahl bezieht sich auf Muskelkapillaren, die neue Spanne laut Sekundärquellen auf das Kapillarnetz des Körpers. Beide meinen nicht alle Blutgefäße, deshalb 'feinste Adern'. Der Titel spricht verkürzt von 'Adern', weil der Mythos so erzählt wird. EIGENE RECHNUNG: Berlin bis Tokio sind rund 8.920 km Luftlinie, passt also knapp auch zur unteren Schätzung. Bei rund 40.000 km Erdumfang bleiben selbst 19.000 km unter einer halben Runde. Der Forscher im Bild soll niemandem ähnlich sehen."
+  "aenderungen": "Quellen nur als Suchauszüge gesehen, die Seiten selbst ließen sich hier nicht öffnen. GEÄNDERT: 'Da drin' hatte keinen klaren Bezug, jetzt 'Sie sind so eng'. Reihenfolge gedreht: erst die Zahl, dann das Gedankenspiel mit dem Blut, dann der Rechenfehler als Auflösung. Neu sind die fünfzig Kilo Muskeln samt eigenem Bild. BELEGT: Krogh kam auf 100.000 km und rechnete mit 2.000 Kapillaren pro Quadratmillimeter und 50 kg Muskeln. Die Übersichtsarbeit hält 300 und etwa 23 kg für realistischer. Das Drittel des Blutes ist ebenfalls belegt, gilt dort aber für das Kapillarnetz der Skelettmuskeln in Ruhe. OFFEN: Die 9.000 bis 19.000 km fand ich nur in Sekundärquellen (Wikipedia-Spiegel, ein Blog), die auf Poole und Kollegen 2021 verweisen. Die Originalarbeit bitte vor dem Upload prüfen. Kroghs Zahl bezieht sich auf Muskelkapillaren, die neue Spanne laut Sekundärquellen auf das Kapillarnetz des Körpers. Beide meinen nicht alle Blutgefäße, deshalb 'feinste Adern'. Der Titel spricht verkürzt von 'Adern', weil der Mythos so erzählt wird. EIGENE RECHNUNG: Berlin bis Tokio sind rund 8.920 km Luftlinie, passt also knapp auch zur unteren Schätzung. Bei rund 40.000 km Erdumfang bleiben selbst 19.000 km unter einer halben Runde. Der Forscher im Bild soll niemandem ähnlich sehen.",
+  "hook_text": "Zweimal rum? Von wegen.",
+  "erstes_bild": "Ein Mann stemmt sich im All gegen die Erdkugel und zieht einen feinen roten Faden, der aus seinem Arm kommt, straff um den Globus. Der Faden ist gerade zu Ende, das lose Ende flattert vor der halben Runde.",
+  "schleife": "Der rote Faden reicht von Berlin nach Tokio, der Mann steht dort und zieht ihn noch ein Stück weiter um den Globus. Er wird straff, und Bild 1 beginnt.",
+  "einstieg_problem": "Starkes, absurdes Bild und schneller Bruch mit dem Mythos. Danach wird es sehr zahlenlastig (hunderttausend, ein Drittel, fünfzig Kilo, neuntausend bis neunzehntausend). Um 8 bis 12 s fehlt ein 'aber': Der Nobelpreisträger muss im Bild sichtbar falsch liegen, etwa mit einem viel zu muskulösen Modell. Es gibt noch keine Szene, und die Spanne 9.000 bis 19.000 km ist vor dem Upload an der Originalarbeit zu prüfen."
  },
  "24-ruestung": {
   "id": "24-ruestung",
@@ -672,7 +764,11 @@
    "https://wratislavia.antiqua.uwr.edu.pl/wp-content/uploads/sites/573/2025/02/10-What-can-scientific-analysis-tell-us-about-the-effectiveness-of-medieval-arms-and-armour.pdf",
    "https://firearmshistory.blogspot.com/2016/01/effectiveness-of-old-firearms-i.html"
   ],
-  "aenderungen": "Jetzt 81 Wörter. Einleitung neu: Der Schuss fällt sofort im ersten Bild, und der Widerspruch (der Schmied hat nichts dagegen) wirft die Frage auf. Der Hauptteil zeigt denselben Schuss in Zeitlupe. 'Muss vorher einen Treffer aushalten' zu 'wird vorher getestet' abgeschwächt. 'Nur der Panzer am Oberkörper' war zu eng: Laut Metropolitan Museum blieben vor allem Kopf, Oberkörper und Hände geschützt, deshalb 'Helm und Brustpanzer' mit 'oft'. Schluss auf zwei Sätze gestrafft. 'Ritter' aus Titel und Hashtag entfernt, weil es um Rüstungen um 1600 geht. PRÜFSTAND: Nur Wikipedia (Cuirassier) wurde als Seite abgefragt. Alle anderen Quellen, auch das Metropolitan Museum (Seite von hier nicht erreichbar), wurden nur über Suchauszüge gesehen. Belegt: Beschuss mit Pistole oder Muskete vor der Fertigstellung und Dellen als Nachweis der Stahlqualität (Metropolitan Museum), Dellen von Beschussproben an gelieferten Stücken (Landeszeughaus Graz), schwerere Rüstungen gegen Feuerwaffen (Metropolitan Museum), mehr Energie bei der Muskete (rund 4444 Joule gegen 917 Joule bei einer Radschlosspistole, Fachaufsatz von Williams). Das Plattdrücken und Verteilen der Wucht stützt sich auf den allgemeinen Wikipedia-Artikel zur Endballistik, nicht auf Messungen an Rüstungen. EINSCHRÄNKUNGEN: Nicht jede Rüstung wurde beschossen, und nicht jede hielt: In einem Grazer Versuch durchschlug eine Pistolenkugel einen alten Brustpanzer (nur über einen Blog gesehen). Deshalb 'Hält der Stahl'. Neben dem Gewicht nennt das Museum auch veränderte Taktik als Grund für das Weglassen von Teilen; das fehlt im Text aus Platzgründen. 'Kaum noch vorwärts' ist als Gedankenspiel zugespitzt. Die Reaktionen von Schmied und Käufer sind erfundene Szenen. Beim Probeschuss steckt nie ein Mensch in der Rüstung, das Laden wird nicht gezeigt."
+  "aenderungen": "Jetzt 81 Wörter. Einleitung neu: Der Schuss fällt sofort im ersten Bild, und der Widerspruch (der Schmied hat nichts dagegen) wirft die Frage auf. Der Hauptteil zeigt denselben Schuss in Zeitlupe. 'Muss vorher einen Treffer aushalten' zu 'wird vorher getestet' abgeschwächt. 'Nur der Panzer am Oberkörper' war zu eng: Laut Metropolitan Museum blieben vor allem Kopf, Oberkörper und Hände geschützt, deshalb 'Helm und Brustpanzer' mit 'oft'. Schluss auf zwei Sätze gestrafft. 'Ritter' aus Titel und Hashtag entfernt, weil es um Rüstungen um 1600 geht. PRÜFSTAND: Nur Wikipedia (Cuirassier) wurde als Seite abgefragt. Alle anderen Quellen, auch das Metropolitan Museum (Seite von hier nicht erreichbar), wurden nur über Suchauszüge gesehen. Belegt: Beschuss mit Pistole oder Muskete vor der Fertigstellung und Dellen als Nachweis der Stahlqualität (Metropolitan Museum), Dellen von Beschussproben an gelieferten Stücken (Landeszeughaus Graz), schwerere Rüstungen gegen Feuerwaffen (Metropolitan Museum), mehr Energie bei der Muskete (rund 4444 Joule gegen 917 Joule bei einer Radschlosspistole, Fachaufsatz von Williams). Das Plattdrücken und Verteilen der Wucht stützt sich auf den allgemeinen Wikipedia-Artikel zur Endballistik, nicht auf Messungen an Rüstungen. EINSCHRÄNKUNGEN: Nicht jede Rüstung wurde beschossen, und nicht jede hielt: In einem Grazer Versuch durchschlug eine Pistolenkugel einen alten Brustpanzer (nur über einen Blog gesehen). Deshalb 'Hält der Stahl'. Neben dem Gewicht nennt das Museum auch veränderte Taktik als Grund für das Weglassen von Teilen; das fehlt im Text aus Platzgründen. 'Kaum noch vorwärts' ist als Gedankenspiel zugespitzt. Die Reaktionen von Schmied und Käufer sind erfundene Szenen. Beim Probeschuss steckt nie ein Mensch in der Rüstung, das Laden wird nicht gezeigt.",
+  "hook_text": "Die Delle ist Absicht",
+  "erstes_bild": "Mündungsfeuer im Vordergrund, die Bleikugel drückt sich gerade am Brustpanzer auf dem Ständer platt, Funken sprühen, daneben steht der Schmied mit verschränkten Armen und nickt.",
+  "schleife": "Der Schmied poliert stolz die Delle, stellt die nächste blanke Rüstung auf den Ständer und tritt zur Seite. Der Schuss fällt genau auf dem Schnitt.",
+  "einstieg_problem": "Knall und Widerspruch zugleich (der Schmied hat nichts dagegen), mit 4,7 s aber etwas lang, 'fast fertige' kostet Tempo. Der Zeitlupeneinschlag um 8 bis 12 s hält gut. Danach springt der Text zu Musketen und Gewicht, das braucht im Bild ein klares 'aber'. Die Pointe mit dem Gütesiegel löst den Einstieg sauber ein. In der Rüstung darf nie ein Mensch stecken."
  },
  "25-saege": {
   "id": "25-saege",
@@ -776,7 +872,11 @@
    "https://cloud.wikis.utexas.edu/wiki/x/IoBIAg",
    "https://www.leevalley.com/en-us/discover/post-purchase/sawstop-table-saws/sawstop-table-saw-troubleshooting"
   ],
-  "aenderungen": "Jetzt 85 Wörter. Einleitung auf zwei Sätze gekürzt, die Frage entsteht nun durch den Widerspruch statt durch 'Wie geht das?'. 'Verändert es sich' zu 'wird das Signal schwächer' präzisiert (Wikipedia: Signal fällt bei Hautkontakt ab). Draht und Feder zu einem Satz verbunden, 'Aluminium' zu 'Aluminiumblock'. Pointe geschärft: 'Finger nicht'. Beschreibung um einen Warnhinweis ergänzt. PRÜFSTAND: Wikipedia (SawStop) wurde als Seite abgefragt, alle anderen Quellen nur über Suchauszüge gesehen. Belegt: schwaches Signal im Blatt, Abfall bei Hautkontakt, Feder mit Aluminiumblock, Abtauchen des Blatts, Bremskassette nur einmal verwendbar, Blatt laut Hersteller fast immer zu ersetzen. Der schmelzende Haltedraht ist bei Wikipedia beschrieben, dazu kommt nur eine Händlerbeschreibung; Herstellerunterlagen dazu habe ich nicht gesehen. EINSCHRÄNKUNGEN: Die Stoppzeit ist eine Herstellerangabe und so gekennzeichnet. 'Nur ein kleiner Schnitt' gilt für die gezeigte, gestellte Szene: Laut Wikipedia ist es typischerweise eine leichte statt einer schweren Verletzung, eine Garantie ist das nicht. Eine unabhängige Studie zur Schwere der Schnitte habe ich nicht gefunden. Beim Selbstversuch des Erfinders blieb der Finger heil, es tat aber weh und blutete stark; das bleibt im Skript weg, damit es niemand nachmacht. 'Trockenes Holz' bleibt, weil das System bei sehr nassem oder frischem Holz abgeschaltet werden muss und dann nicht schützt. 'Meistens' bezieht sich auf das Blatt, die Bremskassette ist immer verbraucht. Kein Markenname und kein Logo im Bild."
+  "aenderungen": "Jetzt 85 Wörter. Einleitung auf zwei Sätze gekürzt, die Frage entsteht nun durch den Widerspruch statt durch 'Wie geht das?'. 'Verändert es sich' zu 'wird das Signal schwächer' präzisiert (Wikipedia: Signal fällt bei Hautkontakt ab). Draht und Feder zu einem Satz verbunden, 'Aluminium' zu 'Aluminiumblock'. Pointe geschärft: 'Finger nicht'. Beschreibung um einen Warnhinweis ergänzt. PRÜFSTAND: Wikipedia (SawStop) wurde als Seite abgefragt, alle anderen Quellen nur über Suchauszüge gesehen. Belegt: schwaches Signal im Blatt, Abfall bei Hautkontakt, Feder mit Aluminiumblock, Abtauchen des Blatts, Bremskassette nur einmal verwendbar, Blatt laut Hersteller fast immer zu ersetzen. Der schmelzende Haltedraht ist bei Wikipedia beschrieben, dazu kommt nur eine Händlerbeschreibung; Herstellerunterlagen dazu habe ich nicht gesehen. EINSCHRÄNKUNGEN: Die Stoppzeit ist eine Herstellerangabe und so gekennzeichnet. 'Nur ein kleiner Schnitt' gilt für die gezeigte, gestellte Szene: Laut Wikipedia ist es typischerweise eine leichte statt einer schweren Verletzung, eine Garantie ist das nicht. Eine unabhängige Studie zur Schwere der Schnitte habe ich nicht gefunden. Beim Selbstversuch des Erfinders blieb der Finger heil, es tat aber weh und blutete stark; das bleibt im Skript weg, damit es niemand nachmacht. 'Trockenes Holz' bleibt, weil das System bei sehr nassem oder frischem Holz abgeschaltet werden muss und dann nicht schützt. 'Meistens' bezieht sich auf das Blatt, die Bremskassette ist immer verbraucht. Kein Markenname und kein Logo im Bild.",
+  "hook_text": "Finger noch dran",
+  "erstes_bild": "Die Hand rutscht gerade vom Brett auf das laufende Sägeblatt zu, die Fingerspitze ist noch einen Hauch entfernt, Späne fliegen auf die Kamera, die Augen des Mannes sind aufgerissen.",
+  "schleife": "Er wackelt erleichtert mit allen fünf Fingern, setzt ein neues Blatt ein und schiebt das nächste Brett vor. Die Säge heult auf, und die Hand rutscht ab.",
+  "einstieg_problem": "Höchster Einsatz in den ersten 3 s und sofort ein unerwarteter Ausgang. Das ist der stärkste Einstieg der zweiten Hälfte. Das Signal um 8 bis 12 s ist allerdings abstrakt, dort muss die Leitung durch den Finger im Bild sichtbar werden. 'Laut Hersteller' unbedingt beibehalten und keine Szene zeigen, die zum Nachmachen einlädt."
  },
  "26-biene": {
   "id": "26-biene",
@@ -890,7 +990,11 @@
    "https://www.wikipedia.org/wiki/Queen_substance",
    "https://eprints.whiterose.ac.uk/46213"
   ],
-  "aenderungen": "Quellen nur als Suchauszüge gesehen, die Seiten selbst ließen sich hier nicht öffnen. GEÄNDERT: Der Hummel-Satz ist jetzt ein echter 'Stell dir vor'-Moment mit zwei Einstellungen. Der Abriss folgt nun aus dem Wegziehen ('sobald die Honigbiene wegwill'), so beschreiben es die Quellen. Dreifaches 'Aber' und Satzlängen geglättet, Beschreibung genauer gefasst. BELEGT: Widerhaken halten in elastischer Haut, im harten Insektenpanzer nicht, deshalb kann die Honigbiene andere Insekten mehrmals stechen. Hummeln haben einen vergleichsweise glatten Stachel und können mehrmals stechen. Der abgerissene Stachel pumpt weiter: Die Studie von 2026 maß 15 bis 70 Sekunden kräftiges Pumpen in einem hautähnlichen Gel, nicht in echter Haut. Der Bienenkundler Eric Mussen nennt 45 bis 60 Sekunden. Deshalb 'manchmal noch eine Minute'. Der Alarmduft bleibt mit dem Stachel an der Einstichstelle; der Bananengeruch ist durch allgemeine Nachschlagequellen belegt, nicht durch eine Primärstudie. EINSCHRÄNKUNG: Dass Wächterbienen gegen fremde Bienen kämpfen, ist belegt, den einzelnen Stich mit problemlosem Weiterflug leite ich aus der allgemeinen Aussage über Insekten ab. Wie lange die Biene nach dem Stich noch lebt, geben die Quellen uneinheitlich an, darum nennt der Text keine Zeit und behauptet keinen sofortigen Tod. Das Schlussbild zeigt nur den gleichen Geruch als Gag. Dass Bananen Bienen anlocken, wird nicht behauptet."
+  "aenderungen": "Quellen nur als Suchauszüge gesehen, die Seiten selbst ließen sich hier nicht öffnen. GEÄNDERT: Der Hummel-Satz ist jetzt ein echter 'Stell dir vor'-Moment mit zwei Einstellungen. Der Abriss folgt nun aus dem Wegziehen ('sobald die Honigbiene wegwill'), so beschreiben es die Quellen. Dreifaches 'Aber' und Satzlängen geglättet, Beschreibung genauer gefasst. BELEGT: Widerhaken halten in elastischer Haut, im harten Insektenpanzer nicht, deshalb kann die Honigbiene andere Insekten mehrmals stechen. Hummeln haben einen vergleichsweise glatten Stachel und können mehrmals stechen. Der abgerissene Stachel pumpt weiter: Die Studie von 2026 maß 15 bis 70 Sekunden kräftiges Pumpen in einem hautähnlichen Gel, nicht in echter Haut. Der Bienenkundler Eric Mussen nennt 45 bis 60 Sekunden. Deshalb 'manchmal noch eine Minute'. Der Alarmduft bleibt mit dem Stachel an der Einstichstelle; der Bananengeruch ist durch allgemeine Nachschlagequellen belegt, nicht durch eine Primärstudie. EINSCHRÄNKUNG: Dass Wächterbienen gegen fremde Bienen kämpfen, ist belegt, den einzelnen Stich mit problemlosem Weiterflug leite ich aus der allgemeinen Aussage über Insekten ab. Wie lange die Biene nach dem Stich noch lebt, geben die Quellen uneinheitlich an, darum nennt der Text keine Zeit und behauptet keinen sofortigen Tod. Das Schlussbild zeigt nur den gleichen Geruch als Gag. Dass Bananen Bienen anlocken, wird nicht behauptet.",
+  "hook_text": "Bei dir stirbt sie",
+  "erstes_bild": "Makro am Flugloch: Zwei Bienen ringen ineinander verkrallt, der Stachel der vorderen dringt gerade zwischen zwei Panzerringe der fremden, Flügel verwischt.",
+  "schleife": "Der Bananenduft zieht als feine Spur zum Bienenstock zurück, Wächterbienen fahren herum, und am Flugloch beginnt der nächste Kampf aus Bild 1.",
+  "einstieg_problem": "Der Widerspruch (einmal harmlos, einmal tödlich) ist gut, aber erst nach dem zweiten Satz klar. Satz eins allein wirkt wie eine Naturdoku. Der Text muss den Bezug zum Zuschauer sofort herstellen. Die Widerhaken um 8 bis 12 s sind ein guter Mitte-Haken im Makro. Der Bananen-Schluss sitzt. Im Bild keinen sofortigen Tod zeigen, das ist nicht belegt."
  },
  "27-zapfpistole": {
   "id": "27-zapfpistole",
@@ -1000,7 +1104,11 @@
    "https://patents.google.com/patent/US4098306A/en",
    "https://www.scienceabc.com/pure-sciences/how-does-the-gas-pump-automatically-shut-off-when-the-tank-is-full.html"
   ],
-  "aenderungen": "Etwa 85 Wörter. Kein Sachfehler gefunden: Engstelle, Sog, angesaugte Luft, bedecktes Loch, Membran und federbelastetes Ventil sind durch Fachartikel und Patentschriften gedeckt. Sprachlich: 'Sie schlürft' zu 'Die Pistole schlürft', weil sich 'Sie' sonst auf Elektronik oder Membran bezogen hätte; dafür den Satz davor gekürzt ('saugt ... an' statt 'zieht ... ständig ... an'). Im Bild Größenangabe 'stecknadelklein' gestrichen (nicht belegt) und die Membran bewegt sich nur ein kleines Stück (laut Ratgeber etwa ein Millimeter). Einordnung: Die Pistole erkennt nur den Pegel an ihrer Spitze im Einfüllrohr, nicht den Tankinhalt, sie kann also auch früher abschalten. 'Ganz ohne Elektronik' gilt für die Abschaltung, nicht für die Tanksäule. Kein 'Stell dir vor'-Moment, weil ein verstopftes Loch zum Abschalten und nicht zum Überlaufen führen würde. Zwei Quellen des Entwurfs (howstuffworks, hagerty) entfernt, weil ich sie nicht selbst gesehen habe. Alle Quellen nur über Suchauszüge geprüft, der versuchte Seitenabruf (howstuffworks) war im Netz dieser Sitzung gesperrt."
+  "aenderungen": "Etwa 85 Wörter. Kein Sachfehler gefunden: Engstelle, Sog, angesaugte Luft, bedecktes Loch, Membran und federbelastetes Ventil sind durch Fachartikel und Patentschriften gedeckt. Sprachlich: 'Sie schlürft' zu 'Die Pistole schlürft', weil sich 'Sie' sonst auf Elektronik oder Membran bezogen hätte; dafür den Satz davor gekürzt ('saugt ... an' statt 'zieht ... ständig ... an'). Im Bild Größenangabe 'stecknadelklein' gestrichen (nicht belegt) und die Membran bewegt sich nur ein kleines Stück (laut Ratgeber etwa ein Millimeter). Einordnung: Die Pistole erkennt nur den Pegel an ihrer Spitze im Einfüllrohr, nicht den Tankinhalt, sie kann also auch früher abschalten. 'Ganz ohne Elektronik' gilt für die Abschaltung, nicht für die Tanksäule. Kein 'Stell dir vor'-Moment, weil ein verstopftes Loch zum Abschalten und nicht zum Überlaufen führen würde. Zwei Quellen des Entwurfs (howstuffworks, hagerty) entfernt, weil ich sie nicht selbst gesehen habe. Alle Quellen nur über Suchauszüge geprüft, der versuchte Seitenabruf (howstuffworks) war im Netz dieser Sitzung gesperrt.",
+  "hook_text": "Stoppt ganz ohne Elektronik",
+  "erstes_bild": "Schnitt durch den Einfüllstutzen: Der Sprit steigt schäumend bis knapp unter die Spitze der Zapfpistole, darüber unscharf eine Person, die nur aufs Handy starrt.",
+  "schleife": "Die Pistole wird eingehängt, eine Hand nimmt sie sofort wieder und steckt sie in den nächsten Tank, die andere zückt das Handy. 'Du tankst und starrst aufs Handy' schließt direkt an.",
+  "einstieg_problem": "Der Einstieg beginnt mit einer langweiligen Alltagsszene, der Haken ist das Klack und fällt erst im zweiten Satz. Das Bild muss die Gefahr des Überlaufens sofort zeigen. Um 8 bis 12 s kommen Engstelle, Sog und Luft schnell hintereinander, dort braucht es eine klare Ansicht pro Schritt. Der Strohhalm-Vergleich am Ende ist eine sehr gute Pointe."
  },
  "28-spinne-frosch": {
   "id": "28-spinne-frosch",
@@ -1119,7 +1227,11 @@
    "https://biographic.com/enemy-of-my-enemy/",
    "https://en.wikipedia.org/wiki/Chiasmocleis_ventrimaculata"
   ],
-  "aenderungen": "Etwa 85 Wörter. Einleitung endet jetzt mit der Frage 'Warum?', vorher blieb sie offen. 'Spinnenhöhlen' zu 'bei großen Vogelspinnen', weil sonst der Eindruck entstand, die junge Spinne vom Anfang habe die Eier. 'Dort liegen auch Spinneneier' zu 'In der Höhle liegen auch mal Eier' abgeschwächt, denn Eier gibt es nicht ständig. 'Deshalb' zu 'So' abgeschwächt, weil die Geschmackserklärung nicht endgültig bewiesen ist. Größenangabe von zwei Zentimetern aus dem Bild gestrichen, weil ich sie nicht nachprüfen konnte. Bestätigt: Junge Vogelspinnen heben die Frösche hoch, berühren sie mit dem Maul und setzen sie wieder ab; in Versuchen wurden andere Frösche gefressen, diese nicht; Schutz vor Schlangen wird in Sekundärquellen genannt. Nur Vermutung: der schlechte Geschmack ('vermutlich') und der Nutzen für die Spinneneier ('womöglich'); ob beide Seiten profitieren, ist weiter umstritten. Der 'Stell dir vor'-Moment ist zugespitzt: Laut der Übersichtsarbeit von 2024 beachten Treiberameisen Vogelspinnen oft gar nicht, und manche Arten schützen ihren Eikokon mit Brennhaaren. Die Spinnenart ist umstritten (Xenesthis oder Pamphobeteus), deshalb kein Artname. Mietfreiheit und Bodyguard sind erkennbar Scherz. Eine Quelle des Entwurfs (andesamazon) entfernt, weil ich sie nicht selbst gesehen habe. Alle Quellen nur über Suchauszüge geprüft, die versuchten Seitenabrufe (scientificamerican, biographic) waren gesperrt."
+  "aenderungen": "Etwa 85 Wörter. Einleitung endet jetzt mit der Frage 'Warum?', vorher blieb sie offen. 'Spinnenhöhlen' zu 'bei großen Vogelspinnen', weil sonst der Eindruck entstand, die junge Spinne vom Anfang habe die Eier. 'Dort liegen auch Spinneneier' zu 'In der Höhle liegen auch mal Eier' abgeschwächt, denn Eier gibt es nicht ständig. 'Deshalb' zu 'So' abgeschwächt, weil die Geschmackserklärung nicht endgültig bewiesen ist. Größenangabe von zwei Zentimetern aus dem Bild gestrichen, weil ich sie nicht nachprüfen konnte. Bestätigt: Junge Vogelspinnen heben die Frösche hoch, berühren sie mit dem Maul und setzen sie wieder ab; in Versuchen wurden andere Frösche gefressen, diese nicht; Schutz vor Schlangen wird in Sekundärquellen genannt. Nur Vermutung: der schlechte Geschmack ('vermutlich') und der Nutzen für die Spinneneier ('womöglich'); ob beide Seiten profitieren, ist weiter umstritten. Der 'Stell dir vor'-Moment ist zugespitzt: Laut der Übersichtsarbeit von 2024 beachten Treiberameisen Vogelspinnen oft gar nicht, und manche Arten schützen ihren Eikokon mit Brennhaaren. Die Spinnenart ist umstritten (Xenesthis oder Pamphobeteus), deshalb kein Artname. Mietfreiheit und Bodyguard sind erkennbar Scherz. Eine Quelle des Entwurfs (andesamazon) entfernt, weil ich sie nicht selbst gesehen habe. Alle Quellen nur über Suchauszüge geprüft, die versuchten Seitenabrufe (scientificamerican, biographic) waren gesperrt.",
+  "hook_text": "Und frisst ihn nicht",
+  "erstes_bild": "Die Vogelspinne ist im Sprung über dem winzigen Frosch, die Vorderbeine schließen sich gerade um ihn, seine Augen spiegeln die Kieferklauen.",
+  "schleife": "Der Frosch schnappt die letzte Ameise am Höhleneingang und hüpft hinaus. Dort lauert eine junge Vogelspinne, ihre Beine gehen hoch, und Bild 1 beginnt.",
+  "einstieg_problem": "Angriff im ersten Satz, Überraschung im zweiten, dann das 'Warum?'. Das ist sauber gebaut. Um 8 bis 12 s kommt mit 'schmeckt ihr vermutlich nicht' schon die Auflösung, danach muss das neue Versprechen (sie wohnen zusammen) im Bild sofort klar werden. Die Spannung sinkt sonst bis zu den Ameisen. 'Vermutlich' und 'womöglich' nicht durch das Bild überdecken."
  },
  "29-bonbons": {
   "id": "29-bonbons",
@@ -1232,7 +1344,11 @@
    "https://www.usni.org/magazines/naval-history-magazine/2010/december/70-miles-cold-hard-road",
    "https://health.mil/News/Articles/2023/12/14/The-Korean-War-Battle-of-Chosin-How-Military-Medics-Saved-the-Chosin-Frozen"
   ],
-  "aenderungen": "Prüfstand: Zwei Quellseiten wurden direkt aufgerufen und waren gesperrt, geprüft wurde deshalb nur über Suchauszüge, nicht am Volltext. GEÄNDERT: 1) Das Codewort steht jetzt mit 'soll', denn die Zeugen widersprechen sich: Veteran Szymciak nennt 60-mm-Mörsermunition, Veteran Pezzella dagegen Munition vom Kaliber .50. Beschreibung angepasst. 2) Der Satz erklärt jetzt die Verwechslung und schließt damit logisch an die Einleitung an. 3) Unklarer Bezug behoben: 'tauten Männer sie auf' las sich wie das Dosenessen, jetzt 'Bonbons'. 4) 'hier fror er fest' klang wie eine belegte Tatsache, jetzt 'wohl zerlaufen, hier wurde er hart'. Das ist die Fortsetzung des Gedankenspiels, kein eigener Beleg. 5) Rhythmus gekürzt, Bild 4 um den ratlosen Lageristen ergänzt. BESTÄTIGT: Bonbons als wichtige Nahrung (Szymciak), gefrorene Rationen (health.mil), minus 25 Grad Fahrenheit als üblich (USNI), das sind rund minus 32 Grad Celsius. Einige Marines sagten in den 1980ern, sie würden nie wieder Tootsie Rolls anrühren, weil sie so viele gegessen hatten (DePastino). NUR ÜBERLIEFERT ODER UMSTRITTEN: der Abwurf. Historiker DePastino hält ihn für wahrscheinlich nicht wahr, das National Museum of the Marine Corps bestätigte ihn gegenüber Snopes, konnte aber keine Belege vorlegen. Auch das Auftauen unter der Achsel und das Flicken von Tanks und Kühlern fanden sich nur in Nacherzählungen, nicht als direkte Zeugenaussage. Das Auftauen steht ohne 'soll' im Text, weil es breit berichtet wird. Wer strenger sein will, spricht 'sollen Männer Bonbons unter der Achsel aufgetaut haben'. Aussprache von 'Tootsie Rolls' (Tutsi Rohls) testen, keine Markenlogos zeigen. Rund 85 Wörter."
+  "aenderungen": "Prüfstand: Zwei Quellseiten wurden direkt aufgerufen und waren gesperrt, geprüft wurde deshalb nur über Suchauszüge, nicht am Volltext. GEÄNDERT: 1) Das Codewort steht jetzt mit 'soll', denn die Zeugen widersprechen sich: Veteran Szymciak nennt 60-mm-Mörsermunition, Veteran Pezzella dagegen Munition vom Kaliber .50. Beschreibung angepasst. 2) Der Satz erklärt jetzt die Verwechslung und schließt damit logisch an die Einleitung an. 3) Unklarer Bezug behoben: 'tauten Männer sie auf' las sich wie das Dosenessen, jetzt 'Bonbons'. 4) 'hier fror er fest' klang wie eine belegte Tatsache, jetzt 'wohl zerlaufen, hier wurde er hart'. Das ist die Fortsetzung des Gedankenspiels, kein eigener Beleg. 5) Rhythmus gekürzt, Bild 4 um den ratlosen Lageristen ergänzt. BESTÄTIGT: Bonbons als wichtige Nahrung (Szymciak), gefrorene Rationen (health.mil), minus 25 Grad Fahrenheit als üblich (USNI), das sind rund minus 32 Grad Celsius. Einige Marines sagten in den 1980ern, sie würden nie wieder Tootsie Rolls anrühren, weil sie so viele gegessen hatten (DePastino). NUR ÜBERLIEFERT ODER UMSTRITTEN: der Abwurf. Historiker DePastino hält ihn für wahrscheinlich nicht wahr, das National Museum of the Marine Corps bestätigte ihn gegenüber Snopes, konnte aber keine Belege vorlegen. Auch das Auftauen unter der Achsel und das Flicken von Tanks und Kühlern fanden sich nur in Nacherzählungen, nicht als direkte Zeugenaussage. Das Auftauen steht ohne 'soll' im Text, weil es breit berichtet wird. Wer strenger sein will, spricht 'sollen Männer Bonbons unter der Achsel aufgetaut haben'. Aussprache von 'Tootsie Rolls' (Tutsi Rohls) testen, keine Markenlogos zeigen. Rund 85 Wörter.",
+  "hook_text": "Granaten bestellt. Bonbons bekommen?",
+  "erstes_bild": "Im Schneesturm fällt eine aufgeplatzte Fallschirmkiste direkt auf die Kamera zu, hunderte Bonbons in neutralem Papier wirbeln heraus, unten reißt ein frierender Soldat verwirrt die Hände hoch.",
+  "schleife": "Die Enkelin wirft ein Bonbonpapier hoch, es trudelt nach unten, wird zu einer Schneeflocke und dann zu einem Bonbon im Sturm über Korea.",
+  "einstieg_problem": "Der Einstieg ist mit Ort, Jahreszeit, ausgeschriebener Jahreszahl und Truppe überladen, der Witz ('regnet es Bonbons') kommt erst im zweiten Satz. Text und Bild müssen ihn vorziehen, aber mit Fragezeichen, weil der Abwurf umstritten ist. Das Codewort um 8 bis 12 s ist ein guter Haken. Später folgen mehrere Fakten lose hintereinander. Der Schluss trägt."
  },
  "30-aschenbecher": {
   "id": "30-aschenbecher",
@@ -1337,6 +1453,1193 @@
    "https://www.aerotelegraph.com/geschichte/wie-es-zum-rauchverbot-auf-toiletten-kam/8wmq5tp",
    "https://public-inspection.federalregister.gov/2026-12922.pdf"
   ],
-  "aenderungen": "Prüfstand: Der direkte Abruf von Cornell Law und govinfo war gesperrt, geprüft wurde deshalb nur über Suchauszüge, nicht am Volltext. GEÄNDERT: 1) 'Genau so begann vermutlich' war zu stark, jetzt 'So könnte ... entstanden sein'. Die bei Aviation Safety Network zitierte Ursache nennt nur den Waschbeckenbereich der hinteren rechten Toilette. Aerotelegraph schreibt, die französische Untersuchungsbehörde habe eine Zigarette als wahrscheinlichste Ursache gesehen, andere Quellen nennen auch einen elektrischen Defekt. 2) 'die Behörde' heißt jetzt 'die Luftfahrtbehörde', damit klar ist, wer gemeint ist. 3) Beschreibung um 'in den USA' ergänzt. 4) In Bild 5 schnuppert statt eines Kindes eine Reisende, nach dem Unfallbild kommt eine Sekunde Pause vor der Pointe. BESTÄTIGT: 14 CFR 25.853(g) verlangt Aschenbecher an oder nahe der Eingangsseite jeder Toilettentür, egal ob Rauchen an Bord erlaubt ist. Einer darf mehrere Türen abdecken, wenn er gut sichtbar ist. Die FAA begründet das mit einem sicheren, offensichtlichen Ort für Zigaretten, falls das Rauchverbot missachtet wird. Unfall vom 11. Juli 1973 (Varig-Flug 820): 123 Tote laut den meisten Quellen, 124 laut NTSB-Brief, daher 'über hundertzwanzig'. NICHT BEHAUPTET: dass dieser Unfall allein die Aschenbecherpflicht auslöste, dass damals ein Aschenbecher fehlte oder dass ein Flugzeug ohne Aschenbecher nie starten darf, denn es gibt befristete Ausnahmen. VOR VERÖFFENTLICHUNG PRÜFEN: Ein FAA-Vorschlag vom Juni 2026 (Dokument 2026-12922) will Paragraf 25.853(g) neu fassen, Thema Entsorgung brennbarer Stoffe. Ob die Aschenbecherpflicht dabei entfällt, ließ sich nicht klären. Der gefundene eCFR-Auszug enthält sie noch, eine endgültige Regel zur Abschaffung fand sich nicht. 84 Wörter."
+  "aenderungen": "Prüfstand: Der direkte Abruf von Cornell Law und govinfo war gesperrt, geprüft wurde deshalb nur über Suchauszüge, nicht am Volltext. GEÄNDERT: 1) 'Genau so begann vermutlich' war zu stark, jetzt 'So könnte ... entstanden sein'. Die bei Aviation Safety Network zitierte Ursache nennt nur den Waschbeckenbereich der hinteren rechten Toilette. Aerotelegraph schreibt, die französische Untersuchungsbehörde habe eine Zigarette als wahrscheinlichste Ursache gesehen, andere Quellen nennen auch einen elektrischen Defekt. 2) 'die Behörde' heißt jetzt 'die Luftfahrtbehörde', damit klar ist, wer gemeint ist. 3) Beschreibung um 'in den USA' ergänzt. 4) In Bild 5 schnuppert statt eines Kindes eine Reisende, nach dem Unfallbild kommt eine Sekunde Pause vor der Pointe. BESTÄTIGT: 14 CFR 25.853(g) verlangt Aschenbecher an oder nahe der Eingangsseite jeder Toilettentür, egal ob Rauchen an Bord erlaubt ist. Einer darf mehrere Türen abdecken, wenn er gut sichtbar ist. Die FAA begründet das mit einem sicheren, offensichtlichen Ort für Zigaretten, falls das Rauchverbot missachtet wird. Unfall vom 11. Juli 1973 (Varig-Flug 820): 123 Tote laut den meisten Quellen, 124 laut NTSB-Brief, daher 'über hundertzwanzig'. NICHT BEHAUPTET: dass dieser Unfall allein die Aschenbecherpflicht auslöste, dass damals ein Aschenbecher fehlte oder dass ein Flugzeug ohne Aschenbecher nie starten darf, denn es gibt befristete Ausnahmen. VOR VERÖFFENTLICHUNG PRÜFEN: Ein FAA-Vorschlag vom Juni 2026 (Dokument 2026-12922) will Paragraf 25.853(g) neu fassen, Thema Entsorgung brennbarer Stoffe. Ob die Aschenbecherpflicht dabei entfällt, ließ sich nicht klären. Der gefundene eCFR-Auszug enthält sie noch, eine endgültige Regel zur Abschaffung fand sich nicht. 84 Wörter.",
+  "hook_text": "Vorschrift trotz Rauchverbot",
+  "erstes_bild": "Nahaufnahme der Toilettentür im Flugzeug: Das Rauchverbotsschild und direkt daneben der Aschenbecher, den ein Finger gerade aufklappt. Der Fluggast dahinter schaut ungläubig zwischen beiden hin und her.",
+  "schleife": "Der ertappte Raucher drückt die Kippe aus und schleicht weg, der Deckel klappt zu. Der nächste Fluggast stellt sich vor die Tür und stutzt über Schild und Aschenbecher.",
+  "einstieg_problem": "Klarer, sichtbarer Widerspruch an einem Ort, den jeder kennt. Der Aufbau dauert aber 3,9 s, und der Aschenbecher fällt erst im zweiten Satz. Er muss deshalb schon im ersten Bild groß zu sehen sein. Die Mitte (Vorschrift sogar in neuen Flugzeugen) hält gut. Nach den über hundertzwanzig Toten braucht die Pointe eine Atempause. Vor dem Upload prüfen, ob die US-Regel noch gilt."
+ },
+ "31-loeffel": {
+  "id": "31-loeffel",
+  "skript": "Du saugst am Eislöffel, und nichts kommt. Dabei ist der Stiel vom alten McFlurry-Löffel hohl! Er war nie ein Strohhalm. Das eckige Loch passte auf die Rührmaschine. Stell dir vor, es wäre rund: Der Löffel könnte stehen bleiben. Eckig drehte er mit und wirbelte Kekse durchs Eis. Aber einen festen Rührstab müsste man ständig putzen, deshalb rührte dein Löffel selbst. Du hast mit einem Maschinenteil gegessen! In den USA gab es später Gratiseis. Für alle, die gesaugt hatten.",
+  "einleitung": "Du saugst am Eislöffel, und nichts kommt. Dabei ist der Stiel vom alten McFlurry-Löffel hohl!",
+  "hauptteil": "Er war nie ein Strohhalm. Das eckige Loch passte auf die Rührmaschine. Stell dir vor, es wäre rund: Der Löffel könnte stehen bleiben. Eckig drehte er mit und wirbelte Kekse durchs Eis. Aber einen festen Rührstab müsste man ständig putzen, deshalb rührte dein Löffel selbst. Du hast mit einem Maschinenteil gegessen!",
+  "schluss": "In den USA gab es später Gratiseis. Für alle, die gesaugt hatten.",
+  "hook_text": "Warum ist der hohl?",
+  "erstes_bild": "Ein junger Mann mit tief eingesogenen Wangen und schielendem Blick saugt mit aller Kraft am eckigen Ende eines hohlen Plastiklöffels, der in einem neutralen Eisbecher steckt. Das Eis bewegt sich keinen Millimeter. Auch ohne Ton sofort klar: Er benutzt den Löffel falsch.",
+  "schleife": "Der letzte Satz \"Für alle, die gesaugt hatten\" geht direkt in \"Du saugst am Eislöffel\" über. Im letzten Bild saugt derselbe Mann in gleicher Pose und gleichem Ausschnitt wie in Bild 1 schon am nächsten Löffel.",
+  "hook_varianten": [
+   "Dieser Löffel gehört eigentlich in eine Maschine. (Untersucher)",
+   "Du hast jahrelang mit einem Maschinenteil gegessen. (Konsequenz für dich)",
+   "Alle halten diesen Löffel für einen Strohhalm. (Widerspruch zum Irrtum)",
+   "Schau in diesen Löffelstiel: Er ist eckig und hohl. (Magier, das Bild trägt)",
+   "Der Löffel dreht sich, und Kekse fliegen durchs Eis. (mitten in der Handlung)",
+   "Ein eckiges Loch macht diesen Löffel zum Werkzeug. (Untersucher)"
+  ],
+  "titel": "Der hohle McFlurry-Löffel war nie ein Strohhalm 🍦",
+  "beschreibung": "Der eckige, hohle Stiel wurde auf die Rührmaschine gesteckt, danach diente derselbe Löffel zum Essen. Im Mai 2021 gab es in den USA einen Tag lang Gratiseis für alle, die ihn mit einem Strohhalm verwechselt hatten, in Deutschland wird das Eis inzwischen mit Holzlöffel angeboten. #McFlurry #Alltagswissen #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Du saugst am Eislöffel, und nichts kommt.",
+    "bild": "Ein junger Mann saugt mit eingezogenen Wangen und schielenden Augen am eckigen Ende eines hohlen Plastiklöffels, der in einem neutralen weißen Eisbecher steckt. Das Eis rührt sich nicht.",
+    "kamera": "Nahaufnahme frontal, schneller Zoom auf die eingesogenen Wangen",
+    "ton": "Angestrengtes Sauggeräusch, dann leeres Quietschen"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Dabei ist der Stiel vom alten McFlurry-Löffel hohl!",
+    "bild": "Er zieht den Löffel heraus und späht verwirrt durch den Stiel wie durch ein Fernrohr. Sein Auge erscheint riesig im eckigen Loch.",
+    "kamera": "Blick durch den hohlen Stiel auf sein Auge, Schärfe wandert von der Kante zum Auge",
+    "ton": "Ploppen, neugieriges Hm"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Er war nie ein Strohhalm.",
+    "bild": "Der Löffel schwebt frei im Raum, ein gestreifter Strohhalm daneben zerplatzt zu Konfetti.",
+    "kamera": "Halbnah, der Löffel dreht sich einmal um die eigene Achse",
+    "ton": "Kurzes Plopp, Papierrascheln"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Das eckige Loch passte auf die Rührmaschine.",
+    "bild": "Schnittbild: Der hohle Stiel schiebt sich von unten über den eckigen Metallzapfen einer unbeschrifteten Rührmaschine und sitzt fest.",
+    "kamera": "Schnittbild von der Seite, Kamera fährt mit dem Stiel nach oben",
+    "ton": "Gleiten, sattes Klicken"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, es wäre rund:",
+    "bild": "Gedankenbild in blassen Farben: Das eckige Loch verformt sich zu einem runden, auch der Zapfen wird rund und beginnt wild zu rotieren.",
+    "kamera": "Nah von schräg unten, langsame Drehung um den Stiel",
+    "ton": "Gummiartiges Verformen, Motor surrt an"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Der Löffel könnte stehen bleiben.",
+    "bild": "Der Zapfen dreht durch, der Löffel darunter hängt still. Eine Mitarbeiterin ohne Logo auf der Schürze schaut ratlos in den ungerührten Becher.",
+    "kamera": "Schwenk vom Zapfen auf ihr Gesicht",
+    "ton": "Leerlaufendes Surren, trauriges Quietschen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Eckig drehte er mit",
+    "bild": "Der eckige Zapfen packt den Stiel, der Löffel beginnt zu rotieren.",
+    "kamera": "Extreme Nahaufnahme von schräg oben",
+    "ton": "Klack, Motor läuft hoch"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und wirbelte Kekse durchs Eis.",
+    "bild": "Blick in den durchsichtigen Becher: Der rotierende Löffel reißt dunkle Kekskrümel in Spiralen durch das helle Softeis.",
+    "kamera": "Schnittbild durch den Becher, Kamera kreist gegen die Drehrichtung",
+    "ton": "Cremiges Wirbeln, knuspriges Knacken"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber einen festen Rührstab müsste man ständig putzen,",
+    "bild": "Vergleich: Die Mitarbeiterin schrubbt hektisch einen klebrigen Metallstab, hinter ihr reicht die Warteschlange bis zur Tür, alle schauen genervt.",
+    "kamera": "Von nah am Rührstab schnell zurück in die Totale",
+    "ton": "Schrubben, Wasser, ungeduldiges Räuspern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "deshalb rührte dein Löffel selbst.",
+    "bild": "Der Becher senkt sich von der Maschine, der Löffel löst sich vom Zapfen und bleibt aufrecht im Eis stecken.",
+    "kamera": "Halbnah, Kamera sinkt mit dem Becher",
+    "ton": "Motor läuft aus, Klick"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Du hast mit einem Maschinenteil gegessen!",
+    "bild": "Der Mann erstarrt mit dem Löffel im Mund, die Augen weit aufgerissen. Neben ihm klappt die Maschine wie eine Explosionszeichnung auf, der Löffel leuchtet als fehlendes Teil.",
+    "kamera": "Schneller Zoom ins Gesicht, dann ruckartig zurück",
+    "ton": "Zahnräder rattern, Schlagakzent"
+   },
+   {
+    "teil": "schluss",
+    "satz": "In den USA gab es später Gratiseis.",
+    "bild": "Totale: Vor einem neutralen Eisstand ohne Schriftzug reicht die Mitarbeiterin mit entschuldigendem Lächeln Eisbecher über die Theke. Die Schlange reicht um den ganzen Block.",
+    "kamera": "Kranfahrt von der Theke nach oben über die lange Schlange",
+    "ton": "Fröhliches Stimmengewirr, Ladenglocke"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Für alle, die gesaugt hatten.",
+    "bild": "Alle in der Schlange heben verlegen die Hand. Ganz vorn bekommt der Mann seinen Becher, setzt die Lippen an den Stiel und zieht die Wangen ein, exakt wie in Bild 1.",
+    "kamera": "Fahrt an den Gesichtern entlang, endet im Ausschnitt von Bild 1",
+    "ton": "Verlegenes Räuspern, Sauggeräusch geht in den Anfang über"
+   }
+  ],
+  "quellen": [
+   "https://corporate.mcdonalds.com/corpmcd/our-stories/article/mcflurry-spindles-intheus-aregetting-more-sustainable-makeover.html (Hersteller, Umstellung in den USA)",
+   "https://www.mentalfloss.com/food/ice-cream/mcdonalds-mcflurry-spoon-square-hole-explained (Löffel als Rührer)",
+   "https://www.rd.com/?p=1648703 (Funktion des eckigen Stiels)",
+   "https://www.mashed.com/205984/the-real-reason-mcflurry-spoons-are-shaped-that-way (Form des Löffels)",
+   "https://www.nbcdfw.com/entertainment/the-scene/mcdonalds-is-giving-away-mcflurries-to-everyone-who-thought-the-spoon-was-a-straw/2621622/ (Gratisaktion am 4. Mai 2021)",
+   "https://www.foxnews.com/food-drink/mcdonalds-giving-free-mcflurry-people-mistaken-spoon-for-straw (Gratisaktion, Bedingungen)",
+   "https://www.mcdonalds.com/de/de-de/mcflurry.html (Holzlöffel in Deutschland)",
+   "https://www.kaufda.de/insights/welche-mcflurry-sorten-gibt-es-bei-mcdonalds-zu-kaufen/ (seit 2019 nicht mehr verrührt, Holzlöffel)"
+  ],
+  "aenderungen": "78 Wörter, 475 Zeichen. Alle Quellen nur über Suchzusammenfassungen gesehen, der direkte Seitenabruf war gesperrt. GEÄNDERT: Einstieg auf du umgestellt. \"Vom alten McFlurry-Löffel\" ergänzt und alles in die Vergangenheit gesetzt, weil der hohle Löffel in Deutschland, Kanada und den USA ersetzt wurde oder wird. Hook-Text getauscht, weil \"Kein Strohhalm!\" die Auflösung verriet und sich im Sprechertext wiederholte. Schwacher Holzlöffel-Schluss ersetzt durch die belegte Gratisaktion, die auch die Schleife trägt. Hauptteil auf sechs Sätze gekürzt. VEREINFACHT: Die Aktion lief am 4. Mai 2021 per App in teilnehmenden Filialen für eine Sorte, einmal pro Person, und richtete sich an alle, die den Löffel je für einen Strohhalm gehalten hatten. UNSICHER: Der Satz zum runden Loch ist eine eigene mechanische Überlegung ohne Quelle, daher \"könnte\". Der Grund mit dem Putzen stammt aus Presseberichten, passt aber dazu, dass der neue wiederverwendbare Rührstab in den USA nach jeder Bestellung gewechselt und gereinigt wird. Das Jahr 2019 für Deutschland steht nur bei kaufDA und fehlt deshalb in Sprechertext und Beschreibung. Der Markenname wird nur gesprochen und in Titel und Beschreibung genannt, die Bilder bleiben neutral."
+ },
+ "32-glocken": {
+  "id": "32-glocken",
+  "skript": "Nachts klingelt es auf dem Friedhof. Aus einem Grab! Vor zweihundert Jahren ging die Angst um, lebendig begraben zu werden. Also plante ein Arzt Schnüre von Händen und Füßen hinauf zu einer Glocke. Stell dir vor, du wachst unten auf: Du zuckst, es läutet, ein Wächter pumpt Luft hinunter. Aber auch Tote könnten läuten, weil Körper beim Zerfall anschwellen. Eine Rettung ist nicht belegt. Wer klingelt dann nachts? Bei einem ähnlichen Wecker warnte ein Arzt ausgerechnet vor Eulen.",
+  "einleitung": "Nachts klingelt es auf dem Friedhof. Aus einem Grab!",
+  "hauptteil": "Vor zweihundert Jahren ging die Angst um, lebendig begraben zu werden. Also plante ein Arzt Schnüre von Händen und Füßen hinauf zu einer Glocke. Stell dir vor, du wachst unten auf: Du zuckst, es läutet, ein Wächter pumpt Luft hinunter. Aber auch Tote könnten läuten, weil Körper beim Zerfall anschwellen. Eine Rettung ist nicht belegt.",
+  "schluss": "Wer klingelt dann nachts? Bei einem ähnlichen Wecker warnte ein Arzt ausgerechnet vor Eulen.",
+  "hook_text": "Wer läutet da unten?",
+  "erstes_bild": "Mondlicht auf einem alten Friedhof: Die kleine Glocke auf einem Rohr über einem frischen Grab schlägt gerade voll aus, die Schnur ist straff gespannt. Ein Nachtwächter mit Laterne ist mitten im Schritt erstarrt, Mund offen. Auch ohne Ton verständlich.",
+  "schleife": "Die Eule stößt im letzten Bild gegen die Glocke, sie schwingt aus wie in Bild 1. Derselbe Ausschnitt und derselbe Glockenton führen in \"Nachts klingelt es auf dem Friedhof\" zurück, und beim zweiten Sehen kennt man die mögliche Täterin.",
+  "hook_varianten": [
+   "Diese Glocke hängt an der Hand eines Toten. (Magier, das Bild trägt)",
+   "Aus diesem Grab ragt ein Rohr mit Glocke. (Untersucher)",
+   "Du wachst auf, und über dir liegt Erde. (Gefahr, mitten in der Handlung)",
+   "Dieser Sarg hatte eine Klingel. (Widerspruch)",
+   "Fünf Schnüre sollten dich aus dem Grab retten. (konkrete Zahl)",
+   "Der Nachtwächter hört eine Glocke und rennt los. (mitten in der Handlung)"
+  ],
+  "titel": "Warum man Glocken für Gräber erfand 🔔",
+  "beschreibung": "1829 entwarf der Arzt Johann Gottfried Taberger ein Rohr mit Glocke für Gräber, aus Angst vor dem Scheintod. Der Entwurf ist belegt, eine Rettung durch so eine Glocke nicht, unsere Friedhofsszene ist nachgestellt. #Geschichte #Erfindung #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Nachts klingelt es auf dem Friedhof.",
+    "bild": "Mondheller Friedhof um 1830: Eine kleine Glocke auf einem Rohr schlägt wild aus. Ein Nachtwächter mit Laterne erstarrt mitten im Schritt, die Augen weit offen.",
+    "kamera": "Totale, schnelle Fahrt auf die Glocke zu",
+    "ton": "Helles Glockenläuten, Wind, Schritte brechen ab"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Aus einem Grab!",
+    "bild": "Die Schnur unter der Glocke ist straff und verschwindet im Rohr in der Erde. Der Wächter beugt sich zitternd darüber.",
+    "kamera": "Nah, Schwenk von der Glocke am Rohr entlang nach unten",
+    "ton": "Schnur knarzt, scharfes Einatmen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Vor zweihundert Jahren ging die Angst um,",
+    "bild": "Gute Stube bei Kerzenlicht: Eine Familie liest gemeinsam ein Flugblatt, die Mutter hält sich den Mund zu.",
+    "kamera": "Halbnah, langsame Fahrt von Gesicht zu Gesicht",
+    "ton": "Papierrascheln, Kerze flackert"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "lebendig begraben zu werden.",
+    "bild": "Das Flugblatt zeigt einen gezeichneten Sarg, dessen Deckel sich einen Spalt hebt. Der Vater fasst sich erschrocken an den Hals.",
+    "kamera": "Nah auf die Zeichnung, dann hoch zum Gesicht des Vaters",
+    "ton": "Leises Holzknarren, Schlucken"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Also plante ein Arzt Schnüre von Händen und Füßen",
+    "bild": "Ein Arzt mit Backenbart zeichnet eifrig. Seine Skizze wird räumlich: eine bekleidete, friedlich liegende Figur, an der sich nacheinander fünf Schnüre festknoten, an beiden Händen, beiden Füßen und am Kopf.",
+    "kamera": "Von oben auf das Blatt, Kamera taucht in die Zeichnung",
+    "ton": "Federkratzen, fünf kurze Zupftöne"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "hinauf zu einer Glocke.",
+    "bild": "Schnittbild durch das Erdreich: Die Schnüre laufen im Rohr am Kopfende zusammen und enden oben an der Glocke.",
+    "kamera": "Schnelle Fahrt im Rohr nach oben bis ins Mondlicht",
+    "ton": "Aufsteigendes Sausen, einzelner Glockenton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, du wachst unten auf:",
+    "bild": "Aus deiner Sicht: Augenlider öffnen sich, dicht über dir Holzbretter, an deinem Handgelenk eine Schnur.",
+    "kamera": "Ich-Perspektive, leicht wackelnd",
+    "ton": "Dumpfer Herzschlag, gedämpfter Atem"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Du zuckst, es läutet,",
+    "bild": "Die Hand zuckt, die Schnur spannt sich, oben schlägt die Glocke aus.",
+    "kamera": "Harter Schnitt von der Hand zur Glocke",
+    "ton": "Zupfen, lautes Läuten"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "ein Wächter pumpt Luft hinunter.",
+    "bild": "Schnittbild: Oben tritt der Wächter mit rotem Kopf einen Blasebalg an einem zweiten Rohr am Fußende, unten wehen feine Luftwirbel in den Sarg, und die Figur atmet erleichtert auf.",
+    "kamera": "Schnittbild, Kamera sinkt mit der Luft nach unten",
+    "ton": "Blasebalg schnauft, Luft zischt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber auch Tote könnten läuten, weil Körper beim Zerfall anschwellen.",
+    "bild": "Schematische Darstellung ohne Details: Eine schlichte graue Silhouette dehnt sich ganz leicht, eine Schnur spannt sich. Oben klingelt es, und der Wächter lässt entnervt die Schaufel sinken.",
+    "kamera": "Seitliches Schnittbild, dann Schwenk nach oben auf sein Gesicht",
+    "ton": "Leises Knarzen, müdes Klingeln, Seufzer"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Eine Rettung ist nicht belegt.",
+    "bild": "Der Wächter blättert in einem dicken Buch mit der Überschrift Gerettet, jede Seite ist leer. Er zuckt mit den Schultern.",
+    "kamera": "Über seine Schulter, langsamer Zoom auf die leere Seite",
+    "ton": "Blättern, Stille"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Wer klingelt dann nachts?",
+    "bild": "Die Glocke schlägt wieder aus. Der Wächter fährt herum und hebt die Laterne.",
+    "kamera": "Schneller Schwenk mit dem Laternenlicht",
+    "ton": "Plötzliches Läuten, Laterne klappert"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Bei einem ähnlichen Wecker warnte ein Arzt ausgerechnet vor Eulen.",
+    "bild": "Im Lichtkegel sitzt eine runde Eule auf dem Rohr, legt den Kopf schief und stupst die Glocke an. Die Glocke schwingt genau wie in Bild 1.",
+    "kamera": "Nah auf die Eule, dann zurück in den Ausschnitt von Bild 1",
+    "ton": "Huhu auf dem letzten Wort, Glockenton geht in den Anfang über"
+   }
+  ],
+  "quellen": [
+   "https://hessen.museum-digital.de/pdf/object/8393.pdf?lang=de (Museum für Sepulkralkultur Kassel: Taberger 1829, Schnüre, Glocke, Blasebalg)",
+   "https://hessen.museum-digital.de/pdf/object/8394.pdf?lang=de (Museum für Sepulkralkultur Kassel, Inventarnummer M 2016/38.2: Peßlers Rettungswecker 1798, Hufelands Kritik mit Wind und Nachteule)",
+   "https://australian.museum/about/history/exhibitions/death-the-last-taboo/safety-coffins/ (Taberger, Entwürfe verkauft, kein Hinweis auf tatsächliche Nutzung)",
+   "https://dx.doi.org/10.1007/s12024-023-00644-z (rechtsmedizinischer Fachartikel: Schnüre und Bewegung durch Verwesung)",
+   "https://en.wikipedia.org/wiki/Safety_coffin (Fehlalarm, keine dokumentierte Rettung, dort ohne Einzelnachweis)",
+   "https://www.aerzteblatt.de/nachrichten/94626/Historische-Ausstellung-zum-Thema-Scheintot-eroeffnet (Verlauf der Scheintod-Angst)",
+   "https://regionalia.blb-karlsruhe.de/files/23986/BLB_Wegner_Angst_vor_dem_Scheintod.pdf (Angst vor dem Scheintod im 18. und 19. Jahrhundert)",
+   "https://journals.wlb-stuttgart.de/index.php/an/article/download/4262/4227/7906 (relativiert, wie verbreitet die Angst war)"
+  ],
+  "aenderungen": "78 Wörter, 481 Zeichen. Alle Quellen nur über Suchzusammenfassungen gesehen, der direkte Seitenabruf war gesperrt. GEÄNDERT: \"Um achtzehnhundert\" wurde zu \"vor zweihundert Jahren\", weil der Entwurf von 1829 stammt. \"Fürchteten viele\" wurde zu \"ging die Angst um\", weil eine Archivstudie bezweifelt, dass die Angst allgemein so groß war. \"Spottete\" wurde zu \"warnte\", weil das Museum nur Kritik beschreibt. Der Schluss hat jetzt zwei statt drei Sätze, das Wort Eulen steht als Pointe ganz am Ende. BESTÄTIGT: Tabergers Entwurf mit Rohr, Schnüren und Blasebalg. Objekt 8394 ist Peßlers Wecker mit Hufelands Kritik. AUSGELASSEN: Schnüre gab es auch am Kopf, das Bild zeigt sie. Hufeland meinte Peßlers älteren Wecker, der die Kirchenglocke anschlagen sollte, und nannte neben der Eule auch Wind und mutwillige Menschen. UNSICHER: \"Nicht belegt\" heißt nur, dass keine Rettung dokumentiert ist. Das Australian Museum sieht keinen Hinweis, dass je ein Toter in so einem Sarg lag, deshalb \"plante\" und \"könnten\". Die Anfangsszene ist nachgestellt und kein überlieferter Vorfall, das steht auch in der Beschreibung."
+ },
+ "33-kofferraum": {
+  "id": "33-kofferraum",
+  "skript": "Der Deckel knallt zu, und du liegst im Kofferraum. Im Dunkeln leuchtet ein Griff. Zieh daran, und das Schloss springt auf. In den USA ist so ein Ausweg für neue Limousinen seit zweitausendeins Pflicht. Vorher starben dort elf Kinder in Kofferräumen, binnen drei Wochen. Aber in Europa fehlt so eine Pflicht offenbar. Stell dir vor, nichts leuchtet: Dann versuch die Rückbank oder die Notentriegelung. Wo die sitzt, steht im Handbuch. Das liegt vorn, und du liegst hinten.",
+  "einleitung": "Der Deckel knallt zu, und du liegst im Kofferraum. Im Dunkeln leuchtet ein Griff.",
+  "hauptteil": "Zieh daran, und das Schloss springt auf. In den USA ist so ein Ausweg für neue Limousinen seit zweitausendeins Pflicht. Vorher starben dort elf Kinder in Kofferräumen, binnen drei Wochen. Aber in Europa fehlt so eine Pflicht offenbar. Stell dir vor, nichts leuchtet: Dann versuch die Rückbank oder die Notentriegelung.",
+  "schluss": "Wo die sitzt, steht im Handbuch. Das liegt vorn, und du liegst hinten.",
+  "hook_text": "Such das Leuchten",
+  "erstes_bild": "Blick aus dem Kofferraum nach oben: Der Deckel ist nur noch einen Spalt offen, ein letzter Streifen Tageslicht fällt auf das erschrockene Gesicht einer Frau, die die Hand ausstreckt. Neben ihr beginnt ein Griff grünlich zu leuchten.",
+  "schleife": "Der letzte Satz \"und du liegst hinten\" führt direkt zu \"und du liegst im Kofferraum\". Im letzten Bild ist die Frau wieder im dunklen Kofferraum, der Lichtstreifen wird schmal wie in Bild 1.",
+  "hook_varianten": [
+   "In diesem Kofferraum leuchtet ein Griff. (Untersucher)",
+   "Dieser kleine Griff kann dein Leben retten. (Einsatz)",
+   "Elf Kinder starben, dann kam dieser Griff. (Zahl und Gefahr)",
+   "Klack. Dunkel. Du steckst im Kofferraum fest. (mitten in der Handlung)",
+   "Amerikanische Limousinen haben einen Notausgang im Kofferraum. (Widerspruch)",
+   "Dein Kofferraum hat vielleicht einen geheimen Ausgang. (Untersucher)"
+  ],
+  "titel": "So kommst du aus einem Kofferraum wieder raus",
+  "beschreibung": "In den USA müssen neue Autos mit klassischem Kofferraum seit September 2001 von innen zu öffnen sein, 1998 waren dort elf Kinder in Kofferräumen gestorben. Schau jetzt im Handbuch nach, was dein Auto hat, lass Kinder nie am Kofferraum spielen, probier es nicht eingesperrt aus und ruf im Notfall die 112. #Auto #Sicherheit #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Der Deckel knallt zu,",
+    "bild": "Blick aus dem Kofferraum einer neutralen Limousine nach oben: Der Deckel fällt, der letzte Lichtstreifen trifft das erschrockene Gesicht einer Frau, die vergeblich die Hand ausstreckt.",
+    "kamera": "Ich-nahe Perspektive von innen, der Lichtspalt wird schnell schmal",
+    "ton": "Lauter Blechschlag, Schloss klackt"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "und du liegst im Kofferraum.",
+    "bild": "Schnittbild durch das Auto: Die Frau liegt zusammengerollt zwischen Einkaufstasche und Warndreieck und tastet um sich.",
+    "kamera": "Seitliches Schnittbild, Fahrt vom Heck nach innen",
+    "ton": "Dumpfe Stille, hastiger Atem"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Im Dunkeln leuchtet ein Griff.",
+    "bild": "Schwarz, dann glimmt ein grünlicher Griff mit einem einfachen Fluchtsymbol auf. Sein Schein spiegelt sich in ihren hoffnungsvollen Augen.",
+    "kamera": "Schärfe springt vom Griff auf ihre Augen",
+    "ton": "Leises Glimmen, erleichtertes Ah"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Zieh daran, und das Schloss springt auf.",
+    "bild": "Schnittbild durch den Deckel: Der Griff zieht an einem Seil, das Seil bewegt den Riegel, das Schloss schnappt auf und Tageslicht flutet herein.",
+    "kamera": "Kamera saust am Seil entlang bis zum Schloss",
+    "ton": "Seil surrt, Klack, Deckel federt auf"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "In den USA ist so ein Ausweg",
+    "bild": "Die Frau springt aus dem Kofferraum und blinzelt in die Sonne. Hinter ihr ein breiter amerikanischer Vorort mit neutralen Limousinen in den Einfahrten.",
+    "kamera": "Totale, Kamera fliegt rückwärts über die Straße",
+    "ton": "Aufatmen, Vogelzwitschern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "für neue Limousinen seit zweitausendeins Pflicht.",
+    "bild": "Montagehalle: Limousinen ohne Logo rollen vorbei, in jedem offenen Kofferraum leuchtet ein Griff. Eine Prüferin nickt und hakt ab.",
+    "kamera": "Halbnah, Kamera fährt am Band mit",
+    "ton": "Bandgeräusch, Stempel"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Vorher starben dort elf Kinder in Kofferräumen, binnen drei Wochen.",
+    "bild": "Ruhiges, respektvolles Bild ohne Personen: elf kleine Lichter vor einer leeren Einfahrt im Abendlicht, daneben ein Kalender, auf dem drei Wochen verblassen.",
+    "kamera": "Sehr langsame Fahrt zurück",
+    "ton": "Musik setzt aus, leiser Wind"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber in Europa fehlt so eine Pflicht offenbar.",
+    "bild": "Zwei gleiche graue Limousinen nebeneinander, eine über der Karte der USA, eine über Europa. Links leuchtet der Griff, rechts bleibt es dunkel.",
+    "kamera": "Von oben, Schwenk von links nach rechts",
+    "ton": "Glimmen links, rechts dumpfes Aus"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, nichts leuchtet:",
+    "bild": "Wieder im Kofferraum, fast völlig schwarz. Nur die weit offenen Augen der Frau sind zu sehen, sie blinzelt.",
+    "kamera": "Extreme Nahaufnahme der Augen",
+    "ton": "Herzschlag, Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dann versuch die Rückbank",
+    "bild": "Schnittbild: Sie drückt gegen die Rückenlehne, die klappt nach vorn, Licht aus dem Innenraum fällt herein.",
+    "kamera": "Seitliches Schnittbild, Fahrt mit der Lehne nach vorn",
+    "ton": "Drücken, Klappen, Polster fällt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "oder die Notentriegelung.",
+    "bild": "Ihre Finger tasten die Innenseite der Klappe ab und finden eine kleine Abdeckung, dahinter liegt ein Seilzug.",
+    "kamera": "Nah auf die Finger, kleine Kamerafahrt hinter die Abdeckung",
+    "ton": "Tasten, Plastik knackt"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Wo die sitzt, steht im Handbuch.",
+    "bild": "Ein dickes Handbuch klappt auf, eine Zeichnung zeigt die Entriegelung mit rotem Kreis.",
+    "kamera": "Von oben, Zoom auf die Zeichnung",
+    "ton": "Blättern, freundliches Pling"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Das liegt vorn,",
+    "bild": "Das Handbuch liegt im offenen Handschuhfach, weit vorn im leeren Auto.",
+    "kamera": "Schnelle Rückfahrt vom Handschuhfach durch den ganzen Innenraum nach hinten",
+    "ton": "Handschuhfach klappt zu"
+   },
+   {
+    "teil": "schluss",
+    "satz": "und du liegst hinten.",
+    "bild": "Schnittbild: Hinter der Rückbank liegt die Frau im Kofferraum und verdreht die Augen. Der Lichtstreifen wird schmal wie in Bild 1.",
+    "kamera": "Fahrt endet auf ihrem Gesicht, gleicher Ausschnitt wie Bild 1",
+    "ton": "Trockenes Klack, geht in den Blechschlag vom Anfang über"
+   }
+  ],
+  "quellen": [
+   "https://www.federalregister.gov/documents/2000/10/20/00-27038/federal-motor-vehicle-safety-standards-interior-trunk-release (US-Pflicht seit 1. September 2001)",
+   "https://www.govinfo.gov/content/pkg/FR-1999-12-17/html/99-32752.htm (NHTSA: elf Kinder in drei Vorfällen binnen drei Wochen, Juli und August 1998)",
+   "https://www.govinfo.gov/content/pkg/FR-2001-08-17/html/01-20831.htm (Griff muss im geschlossenen Kofferraum gut sichtbar sein, etwa beleuchtet oder nachleuchtend)",
+   "https://www.nhtsa.gov/interpretations/23604 (Auslegungen der US-Behörde zur Vorschrift)",
+   "https://www.echo24.de/leben/auto/passagier-im-kofferraum-diese-strafen-drohen-in-deutschland-zr-93367538.html (keine entsprechende Regelung in Europa)",
+   "https://www.echo24.de/leben/auto/kofferraum-geht-nicht-auf-trick-notentriegelung-lifehack-von-innen-griff-heckklappe-lasche-92829873.html (Rückbank, Seilzug hinter Abdeckung)",
+   "https://www.giga.de/artikel/kofferraum-per-notentriegelung-oeffnen-das-solltet-ihr-darueber-wissen--xpr3qhwqf8 (Notentriegelung, Handbuch)",
+   "https://www.yourmechanic.com/article/how-to-escape-from-the-trunk-of-a-car-by-jason-unrau (Rückbank als Ausweg, wenn es keinen Griff gibt)",
+   "https://www.safekids.org/node/1902 (Vorbeugung bei Kindern)"
+  ],
+  "aenderungen": "77 Wörter, 471 Zeichen. Alle Quellen nur über Suchzusammenfassungen gesehen, der direkte Seitenabruf war gesperrt. GEÄNDERT: \"Denn dort starben\" wurde zu \"Vorher starben dort\", weil der US-Kongress die Untersuchung schon im Juni 1998 verlangt hatte, also vor den elf Todesfällen im Juli und August. Der unklare Bezug \"fehlt sie\" heißt jetzt \"fehlt so eine Pflicht\". Der Schluss hat zwei statt drei Sätze und wiederholt am Ende das \"du liegst\" vom Anfang. Die Beschreibung nennt jetzt auch die 112. VEREINFACHT: \"Limousinen\" steht für neue Pkw mit abgeschlossenem Kofferraum, Schräghecktüren sind ausgenommen. Erlaubt ist auch eine automatische Öffnung, daher \"so ein Ausweg\". Leuchten ist nur ein Beispiel der Vorschrift dafür, dass der Griff im Dunkeln gut sichtbar sein muss. UNSICHER: Dass es in Europa keine Pflicht gibt, sagt ausdrücklich nur ein Medienbericht, eine EU-Vorschrift habe ich weder dafür noch dagegen gefunden, deshalb \"offenbar\". Die Rückbank lässt sich nicht bei jedem Auto von hinten öffnen und kann viel Kraft kosten, deshalb nur \"versuch\". Auch eine von innen erreichbare Notentriegelung hat nicht jedes Modell. Die Todesfälle werden ohne Personen gezeigt."
+ },
+ "34-wuerfel": {
+  "id": "34-wuerfel",
+  "skript": "Dieser Würfel zeigt viel zu oft die Sechs. Dabei sieht er normal aus. Aber innen ist die Seite der Eins schwerer. Deshalb liegt sie öfter unten, und oben die Sechs. Stell dir vor, du prüfst ihn. Ein Magnet findet nichts, das Gewicht ist nicht magnetisch. Also hängst du ihn locker an zwei Ecken auf. Ein ehrlicher bleibt stehen, dieser dreht sich von allein. Darum sind Casinowürfel meist durchsichtig. Die zeigen die Sechs nie, wenn du sie brauchst.",
+  "einleitung": "Dieser Würfel zeigt viel zu oft die Sechs. Dabei sieht er normal aus.",
+  "hauptteil": "Aber innen ist die Seite der Eins schwerer. Deshalb liegt sie öfter unten, und oben die Sechs. Stell dir vor, du prüfst ihn. Ein Magnet findet nichts, das Gewicht ist nicht magnetisch. Also hängst du ihn locker an zwei Ecken auf. Ein ehrlicher bleibt stehen, dieser dreht sich von allein.",
+  "schluss": "Darum sind Casinowürfel meist durchsichtig. Die zeigen die Sechs nie, wenn du sie brauchst.",
+  "hook_text": "Siehst du den Betrug?",
+  "erstes_bild": "Ein undurchsichtiger roter Würfel steht auf einer Kante, kurz vor dem Umkippen auf die Sechs. Vor ihm liegt eine Reihe von Würfen als blasse Nachbilder, alle mit der Sechs oben. Dahinter reißt ein Spieler ungläubig die Augen auf.",
+  "schleife": "Der letzte Satz handelt von der Sechs, die nie kommt, der erste vom Würfel, der sie viel zu oft zeigt. Im letzten Bild greift der enttäuschte Spieler wieder zum roten Würfel, der direkt in Bild 1 auf die Kante kippt.",
+  "hook_varianten": [
+   "Untersucher: Bevor das Casino öffnet, sucht ein Magnet nach Betrügern.",
+   "Mitten in der Szene: Drei Sechsen hintereinander, und der Prüfer greift zum Magneten.",
+   "Widerspruch: Dieser Würfel ist durchsichtig, weil jemand schummeln könnte.",
+   "Gegen die Erwartung: Dieser Würfel lügt, und sein Gewicht verrät ihn.",
+   "Gefahr: Eine Seite zu schwer, und der Abend ist gelaufen.",
+   "Zeigen statt erklären: Schau genau hin, dieser Würfel dreht sich von allein."
+  ],
+  "titel": "Dieser Würfel würfelt zu oft die Sechs 🎲",
+  "beschreibung": "Ein gezinkter Würfel ist auf einer Seite schwerer, und an zwei Ecken aufgehängt verrät er sich selbst. Deshalb sind Casinowürfel meist durchsichtig und werden vor dem Spiel geprüft. #Würfel #Physik #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Dieser Würfel zeigt viel zu oft die Sechs.",
+    "bild": "Grüner Filztisch ohne Schriftzüge. Ein undurchsichtiger roter Würfel kippt über die Kante und bleibt mit der Sechs oben liegen, blasse Nachbilder früherer Würfe zeigen ebenfalls die Sechs. Ein Spieler dahinter reißt die Augen auf.",
+    "kamera": "Nah auf Tischhöhe, schneller Schub auf den kippenden Würfel",
+    "ton": "Würfelklackern, kurzer tiefer Schlag beim Liegenbleiben"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Dabei sieht er normal aus.",
+    "bild": "Der Spieler hält zwei gleiche rote Würfel nebeneinander vors Gesicht, kneift ein Auge zu und vergleicht misstrauisch.",
+    "kamera": "Halbnah, kurzer Bogen um die Hände",
+    "ton": "Leises Raunen im Raum"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber innen ist die Seite der Eins schwerer.",
+    "bild": "Der Würfel wird als Schnittbild gläsern. Die Seite mit der Eins leuchtet orange als schwerer Bereich, rein schematisch und ohne erkennbare Bauweise.",
+    "kamera": "Fahrt durch die Oberfläche ins Innere",
+    "ton": "Dumpfes Summen, das tiefer wird"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Deshalb liegt sie öfter unten, und oben die Sechs.",
+    "bild": "Zeitlupe: Der gläserne Würfel rollt aus, die orange Seite sinkt auf den Filz, die Sechs zeigt nach oben.",
+    "kamera": "Seitliche Mitfahrt, dann Schwenk nach oben auf die Sechs",
+    "ton": "Verlangsamtes Rollen, weicher Aufprall"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, du prüfst ihn.",
+    "bild": "Totale: ruhiger Prüfraum, helle Lampe, Messwerkzeuge ordentlich auf einem Tuch. Eine Prüferin zieht Handschuhe an und hebt skeptisch eine Augenbraue.",
+    "kamera": "Totale, Kamera gleitet in die Ich-Perspektive am Tisch",
+    "ton": "Lampe klickt an, Raum wird still"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Ein Magnet findet nichts, das Gewicht ist nicht magnetisch.",
+    "bild": "Ein Stabmagnet wandert über den verdächtigen Würfel. Eine Büroklammer daneben springt sofort an den Magneten, der Würfel rührt sich nicht. Die Prüferin runzelt die Stirn.",
+    "kamera": "Nah von der Seite, langsame Fahrt mit dem Magneten",
+    "ton": "Klick der Büroklammer, dann verräterische Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Also hängst du ihn locker an zwei Ecken auf.",
+    "bild": "Der Würfel sitzt an zwei gegenüberliegenden Ecken locker in einer kleinen zangenartigen Halterung und kann sich frei drehen.",
+    "kamera": "Makro, langsamer Bogen um die Halterung",
+    "ton": "Leises Einrasten"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Ein ehrlicher bleibt stehen,",
+    "bild": "Ein ehrlicher Würfel in der Halterung ruht völlig still. Die Prüferin nickt zufrieden.",
+    "kamera": "Halbnah, ruhig, ganz leichter Schub",
+    "ton": "Kurzer Moment Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "dieser dreht sich von allein.",
+    "bild": "Schnitt auf den gezinkten Würfel: Er pendelt ohne Berührung los, die orange leuchtende Seite sinkt nach unten, die Sechs dreht sich schräg nach oben. Die Augen der Prüferin werden schmal.",
+    "kamera": "Nah, die Kamera dreht mit dem Würfel mit",
+    "ton": "Ansteigendes Surren, dann ein satter Stopp"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Darum sind Casinowürfel meist durchsichtig.",
+    "bild": "Die Prüferin hält einen durchsichtigen roten Würfel gegen das Licht. Durch ihn hindurch sieht man ihr stark vergrößertes, blinzelndes Auge.",
+    "kamera": "Extrem nah, Schärfe wandert vom Würfel zum Auge",
+    "ton": "Feines gläsernes Klingen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Die zeigen die Sechs nie, wenn du sie brauchst.",
+    "bild": "Wieder am Filztisch: Der Spieler wirft durchsichtige Würfel, oben liegt die Eins. Er sackt zusammen, dann wandert sein Blick zum undurchsichtigen roten Würfel, der auf die Kante kippt wie in Bild 1.",
+    "kamera": "Schneller Schwenk vom Wurf zum Gesicht, dann nahtlos in die Einstellung von Bild 1",
+    "ton": "Klackern, kleiner komischer Abwärtston, dann wieder Würfelklackern"
+   }
+  ],
+  "quellen": [
+   "Michigan Admin. Code R. 432.1814, Dice specifications (durchsichtig, Zellulose, Gewicht gleichmäßig verteilt): https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-432-1814",
+   "Michigan Admin. Code R. 432.1818, Inspection of dice (Mikrometer, Balancing Caliper, Winkel, Magnet): https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-432-1818",
+   "New Jersey Administrative Code 13:69E-1.16 (gleiche Prüfwerkzeuge): https://regulations.justia.com/states/new-jersey/title-13/chapter-69e/subchapter-1/section-13-69e-1-16",
+   "Ohio Administrative Code 3772-11-23, Card and dice specifications (durchsichtig): https://codes.ohio.gov/ohio-administrative-code/rule-3772-11-23",
+   "Caltech, Engineering and Science, Artikel zu beschwerten Würfeln (Seite nahe am Schwerpunkt landet öfter unten): https://calteches.library.caltech.edu/3485/1/Werner.pdf",
+   "US-Justizministerium, Preliminary Field Tests for Crooked Dice (meist Blei, manchmal magnetisches Material): https://ojp.gov/ncjrs/virtual-library/abstracts/preliminary-field-tests-crooked-dice-0",
+   "HowStuffWorks, How do they test casino dice: https://entertainment.howstuffworks.com/how-do-they-test-casino-dice.htm",
+   "Wikipedia, Dice (durchsichtiges Material macht Manipulation leichter erkennbar): https://en.wikipedia.com/wiki/Dice"
+  ],
+  "aenderungen": "77 Wörter, 450 Zeichen. Alle Belege aus Suchergebnis-Auszügen, die Seiten selbst waren hier nicht abrufbar. Logikfehler behoben: Ein undurchsichtiger Würfel würde im Casino sofort auffallen, deshalb prüft man ihn jetzt allgemein, und die Durchsichtigkeit ist die Auflösung am Schluss. Magnet korrigiert: Er findet nur magnetisches Metall, beschwerte Würfel enthalten laut US-Justizministerium meist Blei. Das Magnetbild wurde passend geändert (Würfel ruckt nicht mehr), und der erfolglose Magnet dient als Mitte-Haken. Dass ein Magnet Blei nicht findet, ist Schulphysik, keine der Quellen sagt es wörtlich. Neue Pointe mit Rückbezug auf den ersten Satz, sie ist ein Scherz: Ehrliche Würfel zeigen die Sechs natürlich so oft wie jede andere Zahl. Die Regeln sind für mehrere US-Bundesstaaten belegt, daher \"meist\". Prüfwerkzeug: Der genaue Ablauf mit zwei gegenüberliegenden Ecken stammt aus einem Fachblog, die Vorschriften nennen nur das Gerät. Im Bild liegt die Sechs in der Halterung schräg oben, nicht genau oben. Keine Angaben, wie man Würfel präpariert."
+ },
+ "35-wattestaebchen": {
+  "id": "35-wattestaebchen",
+  "skript": "Dieses Wattestäbchen stopft dein Ohr gerade zu. Warum fühlt sich das trotzdem herrlich an? Vermutlich wegen der vielen Nerven im Gehörgang. Manche müssen davon sogar husten. Doch die Watte schiebt Ohrenschmalz oft tiefer. Stell dir vor, du fegst den Flur und stopfst den Dreck vor die letzte Tür. Diese Tür ist dein Trommelfell. Die Haut kann austrocknen und jucken, deshalb willst du wieder ran. Dabei hilft schon Kauen dem Schmalz nach draußen. Also lieber ein Butterbrot. Aber nicht im Ohr.",
+  "einleitung": "Dieses Wattestäbchen stopft dein Ohr gerade zu. Warum fühlt sich das trotzdem herrlich an?",
+  "hauptteil": "Vermutlich wegen der vielen Nerven im Gehörgang. Manche müssen davon sogar husten. Doch die Watte schiebt Ohrenschmalz oft tiefer. Stell dir vor, du fegst den Flur und stopfst den Dreck vor die letzte Tür. Diese Tür ist dein Trommelfell. Die Haut kann austrocknen und jucken, deshalb willst du wieder ran.",
+  "schluss": "Dabei hilft schon Kauen dem Schmalz nach draußen. Also lieber ein Butterbrot. Aber nicht im Ohr.",
+  "hook_text": "Fühlt sich zu gut an",
+  "erstes_bild": "Geteiltes Bild mitten in der Drehung: links eine Frau im Badezimmer mit Wattestäbchen am Ohr, ein Auge schon zu, der Mund selig verzogen. Rechts das Schnittbild ihres Ohrs, in dem die Watte einen honigfarbenen Pfropf vor sich herschiebt.",
+  "schleife": "Der Schluss endet auf \"herrlich\", dem Wort aus der Einstiegsfrage. Das letzte Bild zeigt dasselbe genießende Gesicht mit geschlossenen Augen beim Kauen und geht direkt in das Gesicht aus Bild 1 über.",
+  "hook_varianten": [
+   "Mitten in der Szene: Das Wattestäbchen dreht sich, und deine Augen fallen zu.",
+   "Gegen die Erwartung: Dieses Wattestäbchen macht dein Ohr nicht sauber.",
+   "Kurioser Fakt: Manche Menschen husten, sobald ein Wattestäbchen ihr Ohr kitzelt.",
+   "Gefahr: Ein Stück zu tief, und das Trommelfell hat ein Problem.",
+   "Untersucher: Hinter dieser Watte türmt sich gerade ein Pfropf auf.",
+   "Widerspruch: Je öfter du putzt, desto voller kann dein Ohr werden."
+  ],
+  "titel": "Warum sich Wattestäbchen so gut anfühlen 👂",
+  "beschreibung": "Viele Nerven machen den Gehörgang empfindlich, doch das Stäbchen schiebt Ohrenschmalz oft nur tiefer hinein. Das Butterbrot ist ein Scherz und keine Behandlung: Bei Jucken, Druck, Schmerzen oder schlechtem Hören hilft eine HNO-Praxis. #Ohren #Körperwissen #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Dieses Wattestäbchen stopft dein Ohr gerade zu.",
+    "bild": "Geteiltes Bild: Links dreht eine Frau im Badezimmer ein Wattestäbchen am Ohr, ein Auge fällt zu. Rechts im sauberen Schnittbild schiebt die Watte eine honigfarbene, stilisierte Masse vor sich her.",
+    "kamera": "Nah, schneller Schub, beide Bildhälften bewegen sich im gleichen Takt",
+    "ton": "Weiches Rascheln, dumpfes Stopfgeräusch"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Warum fühlt sich das trotzdem herrlich an?",
+    "bild": "Die Frau seufzt selig. Ihr Spiegelbild hat die Augen offen und schüttelt streng den Kopf, sie blinzelt ertappt.",
+    "kamera": "Schneller Schwenk vom Gesicht zum Spiegel",
+    "ton": "Wohliges Seufzen, dann bricht die Musik ab"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Vermutlich wegen der vielen Nerven im Gehörgang.",
+    "bild": "Flug in den hellen, sauberen Gehörgang, feine Nervenbahnen leuchten in der Wand auf.",
+    "kamera": "Fahrt vom Ohreingang nach innen",
+    "ton": "Feines elektrisches Kribbeln"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Manche müssen davon sogar husten.",
+    "bild": "Ein Mann mit Wattestäbchen am Ohr hustet plötzlich los und schaut verdutzt auf das Stäbchen. Ein Lichtpunkt läuft vom Ohr zum Hals.",
+    "kamera": "Halbnah, kleiner Ruck beim Husten",
+    "ton": "Trockenes Husten, kurzer Komikton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Doch die Watte schiebt Ohrenschmalz oft tiefer.",
+    "bild": "Schnittbild von der Seite: Die Watte arbeitet wie ein Kolben, die honigfarbene Masse wird dichter und rückt nach innen.",
+    "kamera": "Seitliche Mitfahrt mit der Watte",
+    "ton": "Dumpfes Schieben, Umgebung klingt wie unter Watte"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, du fegst den Flur",
+    "bild": "Langer schmaler Hausflur, ein Mann fegt mit riesigem runden Besen und strahlt stolz.",
+    "kamera": "Totale mit Rückwärtsfahrt durch den Flur",
+    "ton": "Rhythmisches Fegen, beschwingte Musik"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und stopfst den Dreck vor die letzte Tür.",
+    "bild": "Am Flurende stemmt er sich gegen den Besen, ein Staubberg wächst vor einer runden Tür. Sein Grinsen kippt ins Ratlose.",
+    "kamera": "Tiefe Kamera, Schub auf den wachsenden Berg",
+    "ton": "Knarren, Stopfen, ein Plopp"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Diese Tür ist dein Trommelfell.",
+    "bild": "Die runde Tür verwandelt sich in ein zartes, schimmerndes Trommelfell. Der Berg davor wird honigfarben.",
+    "kamera": "Nah, Verwandlung ohne Schnitt, leichter Rückzug",
+    "ton": "Sanfter Trommelschlag, dann gedämpft"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Die Haut kann austrocknen und jucken,",
+    "bild": "Makro auf die Gehörgangswand: Der glänzende Schutzfilm verschwindet, die Haut wirkt matt, kleine Juckfunken springen auf.",
+    "kamera": "Makro, Gleitfahrt entlang der Wand",
+    "ton": "Leises Knistern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "deshalb willst du wieder ran.",
+    "bild": "Die Hand der Frau wandert wie ferngesteuert zur Dose mit den Wattestäbchen. Sie starrt die eigene Hand empört an.",
+    "kamera": "Halbnah, schneller Schwenk von der Hand zum Gesicht",
+    "ton": "Ansteigendes Kribbeln, Dose klappert"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Dabei hilft schon Kauen dem Schmalz nach draußen.",
+    "bild": "Schnittbild von Kiefer und Ohr: Mit jeder Kaubewegung wandern kleine honigfarbene Krümel Richtung Ohrausgang.",
+    "kamera": "Seitlich, Bewegung im Takt des Kauens",
+    "ton": "Knuspriges Kauen im Takt der Musik"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Also lieber ein Butterbrot. Aber nicht im Ohr.",
+    "bild": "Die Frau beißt in ein dickes Butterbrot, Kopf schief, ein Auge fällt zu wie in Bild 1.",
+    "kamera": "Nah, gleicher Ausschnitt und Schub wie Bild 1",
+    "ton": "Knuspern, dasselbe wohlige Seufzen wie am Anfang"
+   }
+  ],
+  "quellen": [
+   "Barmer, Ohrhygiene (Schmalz wird tiefer geschoben, Trommelfell kann verletzt werden): https://www.barmer.de/presse/presseinformationen/newsletter-gesundheit-im-blick/ohrhygiene-wattestaebchen-1070038",
+   "MSD Manuals, Ohrverstopfungen (Wattestäbchen können einen Pfropf bilden): https://www.msdmanuals.com/de/heim/kurzinformationen-hals-nasen-und-ohrenerkrankungen/erkrankungen-des-äußeren-ohres/ohrverstopfungen",
+   "Amerikanische HNO-Akademie, Mitteilung zur Leitlinie Ohrenschmalz (Kauen, Kieferbewegung und nachwachsende Haut befördern Schmalz nach außen): https://www.eurekalert.org/news-releases/695864",
+   "AOK, Ohren richtig reinigen (Kieferbewegung): https://www.aok.de/pk/magazin/koerper-psyche/organe/ohrenschmalz-entfernen-so-reinigen-sie-ihre-ohren-richtig/",
+   "UPMC, How to properly clean ears (zu häufiges Reinigen kann zu trockenen, juckenden Ohren führen): https://www.upmc.com/healthbeat/family-health/how-to-properly-clean-ears",
+   "Dicpinigaitis u. a. 2018, Hustenreflex über den Ohrnerv (rund zwei Prozent der Gesunden): https://read.qxmd.com/read/30445192/prevalence-of-arnold-nerve-reflex-in-subjects-with-and-without-chronic-cough-relevance-to-cough-hypersensitivity-syndrome",
+   "Upworthy mit Aussagen von Fachleuten (Nervenenden im Gehörgang als Erklärung für das gute Gefühl): https://www.upworthy.com/eargasm-science-explained/?nb=1",
+   "StatPearls (mehrere Hirnnerven versorgen den Gehörgang, Husten möglich): https://www.ncbi.nlm.nih.gov/books/NBK470359/"
+  ],
+  "aenderungen": "78 Wörter. Alle Belege aus Suchergebnis-Auszügen, die Seiten selbst waren hier nicht abrufbar. Einstieg neu: Der alte erste Satz beschrieb nur eine Szene ohne Risiko, jetzt stehen Gefahr und Widerspruch sofort da, und die Frage wird im Hauptteil beantwortet. Bild 1 zeigt Genuss und Verstopfung gleichzeitig, damit es ohne Ton funktioniert. Der erste Satz beschreibt die gezeigte Szene. Nicht jedes Stäbchen verstopft ein Ohr, daher später \"oft\". Das gute Gefühl durch Nerven ist nur durch Fachleute in Medien belegt, nicht durch eine Studie, daher \"vermutlich\". Husten betrifft in Studien etwa zwei bis vier Prozent der Gesunden, daher \"manche\". Trockene, juckende Haut durch zu viel Reinigen ist jetzt durch eine Klinikquelle belegt, der Drang zum erneuten Putzen durch eine Gesundheitskolumne. \"Kauen schiebt raus\" abgeschwächt zu \"hilft\", weil auch die nachwachsende Haut das Schmalz transportiert. Das Butterbrot klingt nicht mehr wie ein Behandlungstipp, die Beschreibung stellt das klar."
+ },
+ "36-samen": {
+  "id": "36-samen",
+  "skript": "Ärzte suchen Krebs und finden eine Erbse. Sie keimt, mitten in der Lunge eines Mannes. Er hat sie vermutlich eingeatmet. In der Lunge ist es warm und feucht, deshalb wächst ein Trieb, gut einen Zentimeter lang. Aber stell dir vor, du verschluckst einen Melonenkern: Im Magen wartet Säure, da keimt praktisch nichts. Manche Tomatenkerne überstehen die ganze Reise trotzdem und sprießen im Klärwerk. Dem Mann ging es danach besser. Er lachte sogar über sein Krankenhausessen: Es gab Erbsen.",
+  "einleitung": "Ärzte suchen Krebs und finden eine Erbse. Sie keimt, mitten in der Lunge eines Mannes.",
+  "hauptteil": "Er hat sie vermutlich eingeatmet. In der Lunge ist es warm und feucht, deshalb wächst ein Trieb, gut einen Zentimeter lang. Aber stell dir vor, du verschluckst einen Melonenkern: Im Magen wartet Säure, da keimt praktisch nichts. Manche Tomatenkerne überstehen die ganze Reise trotzdem und sprießen im Klärwerk.",
+  "schluss": "Dem Mann ging es danach besser. Er lachte sogar über sein Krankenhausessen: Es gab Erbsen.",
+  "hook_text": "Das ist kein Tumor",
+  "erstes_bild": "Eine Ärztin hält ein Röntgenbild gegen das Licht und erstarrt mit offenem Mund: Im Lungenflügel sitzt ein kleiner runder Fleck, aus dem ein winziger grüner Trieb ragt.",
+  "schleife": "Das letzte Wort ist \"Erbsen\", das letzte Bild eine einzelne Erbse auf der Gabel. Sie wird per Formübergang zum runden Fleck auf dem Röntgenbild aus Bild 1.",
+  "hook_varianten": [
+   "Zahl: Fünfundsiebzig Jahre alt, und in seiner Lunge keimt Gemüse.",
+   "Mitten in der Szene: Der Arzt zieht einen Trieb aus der Lunge.",
+   "Gegen die Erwartung: Im Magen keimt nichts, in der Lunge schon.",
+   "Untersucher: Auf diesem Röntgenbild versteckt sich eine Erbse.",
+   "Gefahr: Einmal falsch verschluckt, und die Erbse beginnt zu keimen.",
+   "Direkt an dich: Du hast einen Kern verschluckt, wächst da jetzt was?"
+  ],
+  "titel": "In seiner Lunge keimte eine Erbse 🌱",
+  "beschreibung": "In den USA fanden Ärzte 2010 in der Lunge eines Mannes statt des befürchteten Tumors eine gekeimte Erbse. Verschluckte Kerne keimen im Magen dagegen praktisch nicht. #Medizin #Körperwissen #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Ärzte suchen Krebs und finden eine Erbse.",
+    "bild": "Eine Ärztin hält ein Röntgenbild gegen das Licht, ein runder Fleck mit winzigem Trieb sitzt in der Lunge. Ihr besorgter Blick kippt in völlige Verblüffung.",
+    "kamera": "Halbnah, schneller Schub über ihre Schulter auf den Fleck",
+    "ton": "Tiefer Spannungston, der abrupt abbricht"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Sie keimt, mitten in der Lunge eines Mannes.",
+    "bild": "Sauberes Schnittbild der Lunge: In einem Atemweg liegt eine Erbse, ihre Hülle platzt auf und ein Trieb schiebt sich heraus.",
+    "kamera": "Fahrt durch das Röntgenbild in den Atemweg",
+    "ton": "Leises Aufplatzen, sanftes Wachsgeräusch"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Er hat sie vermutlich eingeatmet.",
+    "bild": "Rückblende am Esstisch: Ein älterer Mann lacht mit vollem Löffel, stutzt und hustet mit großen Augen. Im Schnittbild rollt die Erbse in die Luftröhre statt in die Speiseröhre.",
+    "kamera": "Halbnah, dann Übergang ins Schnittbild am Hals",
+    "ton": "Lachen, Verschlucken, kleines Kullern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "In der Lunge ist es warm und feucht,",
+    "bild": "Der Atemweg wirkt wie ein kleines Gewächshaus: warmes Licht, feiner Nebel, Luft strömt im Atemtakt an der Erbse vorbei.",
+    "kamera": "Langsame Umrundung der Erbse",
+    "ton": "Ruhiges Ein- und Ausatmen, feines Tropfen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "deshalb wächst ein Trieb, gut einen Zentimeter lang.",
+    "bild": "Zeitraffer: Der Trieb streckt sich, ein schlichtes Lineal ohne Beschriftung schiebt sich als Größenvergleich daneben.",
+    "kamera": "Makro, Kamera wächst mit nach oben",
+    "ton": "Quietschendes Wachsen, kurzes Pling"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber stell dir vor, du verschluckst einen Melonenkern:",
+    "bild": "Ein junger Mann isst Melone, schluckt, erstarrt und tastet panisch seinen Bauch ab. In seiner Gedankenblase wächst ihm eine Ranke aus dem Ohr.",
+    "kamera": "Nah auf das Gesicht, kleiner Ruckzoom",
+    "ton": "Lautes Schlucken, erschrockenes Luftholen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Im Magen wartet Säure,",
+    "bild": "Schnittbild des Magens: Der Kern plumpst in eine gelblich blubbernde Flüssigkeit, sauber und stilisiert.",
+    "kamera": "Fall mit dem Kern nach unten, Aufprall von der Seite",
+    "ton": "Platsch, dumpfes Blubbern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "da keimt praktisch nichts.",
+    "bild": "Der Kern treibt reglos in der Säure, das Licht wird dunkler. Schnitt auf den jungen Mann, der erleichtert zusammensackt.",
+    "kamera": "Langsamer Rückzug, dann harter Schnitt nah",
+    "ton": "Stille, dann erleichtertes Ausatmen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Manche Tomatenkerne überstehen die ganze Reise trotzdem",
+    "bild": "Ein Tomatenkern mit durchsichtiger Schutzhülle rauscht wie auf einer Wasserrutsche durch eine Röhre und ein Abflussrohr.",
+    "kamera": "Rasante Verfolgungsfahrt hinter dem Kern",
+    "ton": "Rauschendes Wasser, Rutschgeräusch"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und sprießen im Klärwerk.",
+    "bild": "Totale eines Klärwerks in der Morgensonne: Zwischen Betonbecken steht eine Tomatenpflanze mit roten Früchten. Ein Mitarbeiter mit Helm kratzt sich am Kopf.",
+    "kamera": "Weite Totale, Kran nach unten zur Pflanze",
+    "ton": "Vögel, Wasserrauschen, komischer Zupfton"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Dem Mann ging es danach besser.",
+    "bild": "Krankenzimmer: Der ältere Mann sitzt aufrecht im Bett, atmet tief durch und lächelt. Eine Pflegerin bringt ein Tablett mit Deckel.",
+    "kamera": "Halbtotale, sanfte Fahrt zum Bett",
+    "ton": "Freies Atmen, Rollwagen quietscht"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Er lachte sogar über sein Krankenhausessen: Es gab Erbsen.",
+    "bild": "Der Deckel geht hoch: ein Berg Erbsen. Der Mann stutzt, prustet los und hebt mit der Gabel eine einzelne Erbse vors Gesicht. Sie wird zum runden Fleck im Röntgenbild.",
+    "kamera": "Nah auf den Teller, hoch zum Gesicht, Formübergang zu Bild 1",
+    "ton": "Deckel klirrt, kurze Pause, Lachen, einzelner Zupfton"
+   }
+  ],
+  "quellen": [
+   "Associated Press über Washington Times, 12.08.2010: https://m.washingtontimes.com/news/2010/aug/12/docs-discover-sprouting-pea-in-mass-mans-lung/",
+   "Discover Magazine, Diagnosis: Pea Plant Growing in Lung: https://www.discovermagazine.com/diagnosis-pea-plant-growing-in-lung-29219",
+   "Inside Edition (Lunge ist laut Lungenfachmann warm und feucht): https://insideedition.com/1053-man-sprouts-a-pea-in-his-lung",
+   "TNT Magazine (Trieb etwa einen halben Zoll lang): https://www.tntmagazine.com/archive/pea-plant-in-mans-lung-was-half-an-inch",
+   "Newser (Erbsen beim ersten Krankenhausessen nach der Operation, er lachte): https://img1-azrcdn.newser.com/story/97807/pea-plant-grows-in-mans-lung.html",
+   "Medical Daily (Erbsen im Krankenhaus, Zitat des Patienten): https://www.medicaldaily.com/pea-sprouts-growing-manaeutms-lung-removed-231905",
+   "Indiana Public Media, A Moment of Science zu verschluckten Melonenkernen: https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds",
+   "The Takeout zu Melonenkernen im Bauch: https://thetakeout.com/is-it-safe-to-swallow-watermelon-seeds-1847245767",
+   "Northern Ireland Water, Tomatoes Growing in Sewage Works: https://www.niwater.com/about-us/news/2010/tomatoes-growing-in-sewage-works",
+   "Discover Magazine, Tomaten in Kläranlagen: https://www.discovermagazine.com/planet-earth/poop-derived-fruits-are-known-to-grow-in-sewage-plants"
+  ],
+  "aenderungen": "78 Wörter. Alle Belege aus Suchergebnis-Auszügen, die Seiten selbst waren hier nicht abrufbar. \"Ärzte fürchten Krebs\" wurde zu \"Ärzte suchen Krebs\": Belegt sind Untersuchungen und negative Gewebeproben, die Angst schildern vor allem der Mann und seine Frau. Verkürzt ist, dass der Krebsverdacht vor dem Fund der Erbse schon weitgehend ausgeräumt war. \"Eines Mannes\" ergänzt, weil der Bezug fehlte. \"Kaum Sauerstoff\" im Magen gestrichen, dafür fand sich kein Beleg, ebenso \"luftig\". \"Bald besser\" zu \"danach besser\" korrigiert, denn er lag drei Wochen im Krankenhaus und war dann in der Reha. Der Schluss nutzt jetzt sein überliefertes Lachen über die Erbsen, das ist eine Selbstauskunft aus Presseberichten. Wie die Erbse in die Lunge kam, vermuten die Ärzte nur. Die Länge wird meist mit einem halben Zoll angegeben, einzelne Berichte nennen anderthalb Zoll. Einen begutachteten Fallbericht habe ich nicht gefunden. Dass Kerne im Magen nicht keimen, stützt sich auf populärwissenschaftliche Quellen, die Tomaten im Klärwerk auf Angaben von Wasserbetrieben."
+ },
+ "37-nacht": {
+  "id": "37-nacht",
+  "skript": "Dieser Mann rennt vor der Nacht davon. In Berlin fehlen ihm rund tausend Kilometer pro Stunde. Denn so schnell dreht die Erde die Stadt in den Schatten. Aber Richtung Pol werden die Kreise kleiner, deshalb schrumpft das Tempo. Bei Stockholm hält ein Passagierjet nach Westen mit. Stell dir vor, du stehst knapp zwanzig Kilometer vor dem Nordpol: Da reicht ein Spaziergang. Nur geht die Sonne dort für rund ein halbes Jahr unter. Dann hilft auch kein Rennen mehr.",
+  "einleitung": "Dieser Mann rennt vor der Nacht davon. In Berlin fehlen ihm rund tausend Kilometer pro Stunde.",
+  "hauptteil": "Denn so schnell dreht die Erde die Stadt in den Schatten. Aber Richtung Pol werden die Kreise kleiner, deshalb schrumpft das Tempo. Bei Stockholm hält ein Passagierjet nach Westen mit. Stell dir vor, du stehst knapp zwanzig Kilometer vor dem Nordpol: Da reicht ein Spaziergang.",
+  "schluss": "Nur geht die Sonne dort für rund ein halbes Jahr unter. Dann hilft auch kein Rennen mehr.",
+  "hook_text": "Wer gewinnt: Mann oder Nacht?",
+  "erstes_bild": "Ein Jogger mitten im Sprung auf einer Straße in Berlin, panischer Blick über die Schulter. Direkt hinter seinen Fersen rollt eine scharfe, dunkelblaue Schattenkante über den Asphalt, vor ihm glüht der Abendhimmel.",
+  "schleife": "Der Schluss endet mit Rennen, das letzte Bild zeigt den Mann wieder im Sprint vor der Schattenkante, in derselben Einstellung wie am Anfang. Der erste Satz (Dieser Mann rennt vor der Nacht davon) schließt direkt an.",
+  "hook_varianten": [
+   "Zahl: Unter deinen Füßen rast der Boden mit tausend Sachen.",
+   "Gegenteil: Der Nacht kannst du davonlaufen, sogar im Spaziergang.",
+   "Frage: Wie schnell musst du rennen, damit es hell bleibt?",
+   "Magier: Siehst du diese Schattenkante? Sie überholt jeden Sportwagen.",
+   "Experiment: Ein Jogger, ein Jet und ein Sonnenuntergang.",
+   "Entdecker: Kurz vor dem Nordpol bist du schneller als die Nacht."
+  ],
+  "titel": "Kannst du der Nacht davonlaufen? 🌍",
+  "beschreibung": "In Berlin hast du keine Chance, kurz vor dem Nordpol reicht rechnerisch ein Spaziergang nach Westen, solange die Sonne dort noch am Horizont steht. Danach bleibt sie rund ein halbes Jahr weg. #Erde #Physik #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Dieser Mann rennt vor der Nacht davon.",
+    "bild": "Jogger um die vierzig sprintet nach Westen durch eine Berliner Straße, Augen aufgerissen, Schweiß auf der Stirn. Eine dunkle Schattenkante kriecht hinter ihm über Asphalt und Hauswände.",
+    "kamera": "Tiefe Nahaufnahme von vorn, fährt rückwärts vor ihm her",
+    "ton": "Schnelle Schritte, Keuchen, dunkles Grollen"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "In Berlin fehlen ihm rund tausend Kilometer pro Stunde.",
+    "bild": "Der Schatten zieht mühelos über ihn hinweg, Straßenlaternen springen an. Er bleibt stehen und schaut enttäuscht auf seine Turnschuhe.",
+    "kamera": "Totale von oben, der Schatten überholt den Mann",
+    "ton": "Langes Wusch, Laternen klicken an"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Denn so schnell dreht die Erde die Stadt in den Schatten.",
+    "bild": "Erdkugel im All, ein leuchtender Punkt an der Stelle Berlins wandert mit der Drehung von der Tagseite über die Schattengrenze.",
+    "kamera": "Schneller Zoom von der Straße hinaus ins All, dann ruhige Totale",
+    "ton": "Tiefer Weltraumton, sanftes Rauschen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber Richtung Pol werden die Kreise kleiner,",
+    "bild": "Blick ins Innere: Die Erdkugel ist in waagerechte Scheiben geschnitten. Die Scheiben werden zum Pol hin immer kleiner und drehen sich gemeinsam, auf jedem Rand leuchtet eine Kreislinie.",
+    "kamera": "Kamera steigt am Schnittmodell entlang vom Äquator zum Pol",
+    "ton": "Leises Klacken je Scheibe, Tonhöhe steigt"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "deshalb schrumpft das Tempo.",
+    "bild": "Drei kleine Figuren fahren auf den Scheibenrändern mit, jede hält einen runden Tacho. Am Äquator steht die Nadel am Anschlag, in der Mitte halb hoch, am Pol fast auf null. Die Figur am Pol gähnt.",
+    "kamera": "Schwenk von der großen zur kleinen Scheibe",
+    "ton": "Surren wird immer langsamer und tiefer"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Bei Stockholm hält ein Passagierjet nach Westen mit.",
+    "bild": "Neutral weißes Passagierflugzeug fliegt über Schären in Richtung Abendsonne. Die Sonne klebt unbewegt am Horizont, ein Kind am Fenster staunt.",
+    "kamera": "Seitliche Fahrt parallel zum Flugzeug, Sonne bleibt an derselben Bildstelle",
+    "ton": "Gleichmäßiges Triebwerksrauschen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, du stehst knapp zwanzig Kilometer vor dem Nordpol:",
+    "bild": "Ich-Perspektive: dicke Handschuhe, dampfender Atem, vor dir endloses Packeis und eine goldene Sonne knapp über dem Horizont.",
+    "kamera": "Ich-Perspektive, der Blick hebt sich von den Stiefeln zum Horizont",
+    "ton": "Knirschender Schnee, ruhiger Atem"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Da reicht ein Spaziergang.",
+    "bild": "Derselbe Mann im Daunenanzug schlendert zufrieden grinsend mit einer Thermoskanne, der Schatten hinter ihm kommt keinen Schritt näher.",
+    "kamera": "Totale von der Seite, Mann bleibt in der Bildmitte, Eis zieht vorbei",
+    "ton": "Fröhliches Pfeifen"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Nur geht die Sonne dort für rund ein halbes Jahr unter.",
+    "bild": "Die Sonne sinkt langsam unter den Eisrand, das goldene Licht wird zu blauer Dämmerung. Sein Grinsen gefriert, die Thermoskanne rutscht ihm aus der Hand.",
+    "kamera": "Langsame Fahrt auf sein Gesicht",
+    "ton": "Pfeifen bricht ab, dumpfer Ton"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Dann hilft auch kein Rennen mehr.",
+    "bild": "Er schaut in die Kamera, dreht sich um und sprintet trotzdem los, dieselbe Laufhaltung wie im ersten Bild, die Schattenkante direkt hinter ihm.",
+    "kamera": "Tiefe Nahaufnahme von vorn, identisch mit Einstellung eins",
+    "ton": "Schnelle Schritte setzen ein und laufen in den Anfang über"
+   }
+  ],
+  "quellen": [
+   "https://www.almanac.com/fact/what-is-the-speed-of-the-earths (Drehgeschwindigkeit am Äquator, Abnahme mit dem Breitengrad)",
+   "https://people.atmos.ucla.edu/alexhall/as1_downloads_winter2004/lecture4_files/v3_slide0009.htm (UCLA, unterschiedliche Geschwindigkeit je Breitengrad)",
+   "https://flyawaysimulation.com/ask/answers/aircraft-keep-up-sunset-sunrise/ (Flugzeug und Sonnenuntergang, nötiges Tempo sinkt mit der Breite)",
+   "https://en.wikipedia.org/wiki/Cruise_(aeronautics) (Großraumjets rund 900 km/h)",
+   "https://pmel.noaa.gov/arctic-zone/gallery_np_seasons.html (NOAA, Sonnenaufgang und Sonnenuntergang am Nordpol)",
+   "https://www.space.com/astronomy/earth/autumnal-equinox-2025-brings-fall-to-the-northern-hemisphere-on-sept-22 (völlige Dunkelheit nur knapp elf Wochen)",
+   "Eigene Rechnung: 1670 km/h mal Kosinus der Breite ergibt für Berlin rund 1017 km/h und für Stockholm rund 850 km/h. In 19 km Abstand vom Pol ist der Kreis rund 119 km lang, das sind rund 5 km/h."
+  ],
+  "aenderungen": "Geändert: Der zweite Satz ist kürzer und klarer. Der Schluss (Viel Spaß beim Rennen) wurde durch eine Pointe ersetzt, die die Eingangsfrage auflöst und in den Anfang zurückführt. Halbes Jahr heißt jetzt rund ein halbes Jahr. Der Hook-Text stellt eine Frage, statt den ersten Satz zu wiederholen. Das Bild mit Comicwind wurde durch Tachos ersetzt, weil die Erddrehung keinen solchen Fahrtwind erzeugt. Geprüft und haltbar: Tempo in Berlin, Jet auf der Breite von Stockholm, Spaziergang kurz vor dem Pol. Vereinfacht: Die Werte sind eigene Rechnungen ohne Wind und Jahreszeit. Der Spaziergang funktioniert nur um die Tagundnachtgleiche, wenn die Sonne dort am Horizont steht. Nach dem Sonnenuntergang folgt erst lange Dämmerung, völlig dunkel ist es nur knapp elf Wochen. Der Text sagt deshalb nur, dass die Sonne untergeht. Die Quellen waren nur als Suchergebnisse mit Zusammenfassung lesbar, der direkte Seitenabruf war gesperrt. 78 Wörter."
+ },
+ "38-ambra": {
+  "id": "38-ambra",
+  "skript": "Dieser Klumpen stinkt. Wert: rund anderthalb Millionen Dollar. Fischer im Jemen holten ihn aus einem toten Pottwal. Pottwale fressen Tintenfische, aber deren Schnäbel sind unverdaulich. Manche rutschen in den Darm, deshalb entsteht dort wohl eine wachsige Schutzmasse: Ambra. Frisch stinkt sie. Doch nach Jahren im Meer duftet sie süßlich. Stell dir vor, du findest sie am Strand: In der EU kann das legal Geld bringen, in Australien Ärger. Und irgendwo tupft sich jemand Walverdauung hinters Ohr.",
+  "einleitung": "Dieser Klumpen stinkt. Wert: rund anderthalb Millionen Dollar. Fischer im Jemen holten ihn aus einem toten Pottwal.",
+  "hauptteil": "Pottwale fressen Tintenfische, aber deren Schnäbel sind unverdaulich. Manche rutschen in den Darm, deshalb entsteht dort wohl eine wachsige Schutzmasse: Ambra. Frisch stinkt sie. Doch nach Jahren im Meer duftet sie süßlich. Stell dir vor, du findest sie am Strand: In der EU kann das legal Geld bringen, in Australien Ärger.",
+  "schluss": "Und irgendwo tupft sich jemand Walverdauung hinters Ohr.",
+  "hook_text": "Gold aus dem Wal",
+  "erstes_bild": "Vier Fischer stemmen auf einem Holzboot einen riesigen grauschwarzen, wachsigen Klumpen hoch. Zwei halten sich die Nase zu, einer starrt mit offenem Mund auf ein dickes Geldbündel in seiner Hand.",
+  "schleife": "Die Frau im Schlussbild stellt den Flakon neben einen grauen Klumpen. Der Klumpen füllt das Bild und wird zum Klumpen im ersten Bild (Dieser Klumpen stinkt).",
+  "hook_varianten": [
+   "Gegenteil: Dieser Klumpen stinkt erst und duftet Jahre später.",
+   "Szene: Ein Fischer hält sich die Nase zu und jubelt.",
+   "Magier: Das sieht aus wie ein Stein. Es ist Walverdauung.",
+   "Zahl: Hundertsiebenundzwanzig Kilo Gestank machten Fischer reich.",
+   "Frage: Würdest du dir Walverdauung hinters Ohr tupfen?",
+   "Gefahr: Dieser Strandfund kann dir in Australien Ärger bringen."
+  ],
+  "titel": "Dieser Klumpen aus dem Wal ist ein Vermögen wert 🐋",
+  "beschreibung": "Ambra entsteht im Darm von Pottwalen und war lange ein begehrter Parfümstoff, heute wird sie meist künstlich ersetzt. Die Regeln sind je nach Land verschieden: Frag bei einem Fund die Naturschutzbehörde und lass gestrandete Wale in Ruhe. #Pottwal #Ambra #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Dieser Klumpen stinkt.",
+    "bild": "Fischer auf einem Holzboot stemmen einen großen grauschwarzen Klumpen hoch, Nasen gerümpft, einer dreht das Gesicht weg.",
+    "kamera": "Schneller Zoom auf den Klumpen",
+    "ton": "Wellen, Ächzen, angewidertes Uff"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Wert: rund anderthalb Millionen Dollar.",
+    "bild": "Schnitt auf einen der Fischer: Er lässt die Hand von der Nase sinken und schaut fassungslos auf ein dickes Geldbündel.",
+    "kamera": "Nah auf das staunende Gesicht, dann auf das Geld",
+    "ton": "Kassenklingeln, kurzes Luftholen"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Fischer im Jemen holten ihn aus einem toten Pottwal.",
+    "bild": "Vogelblick: Neben dem kleinen Boot treibt der große dunkle Körper eines Pottwals ruhig im Meer. Keine Wunde sichtbar.",
+    "kamera": "Kamera steigt senkrecht auf, die Größe wird sichtbar",
+    "ton": "Tiefer Walton, Möwen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Pottwale fressen Tintenfische,",
+    "bild": "Rückblende in der dunklen Tiefsee: Ein lebender Pottwal schießt mit offenem Maul auf einen Kalmar zu, dessen Augen sich weiten.",
+    "kamera": "Fahrt seitlich mit dem Wal, dann ins Dunkel",
+    "ton": "Klicklaute, dumpfes Wasserrauschen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "aber deren Schnäbel sind unverdaulich.",
+    "bild": "Ein harter, brauner, papageienartiger Kalmarschnabel dreht sich vor neutralem Hintergrund. Magensaft perlt daran ab, er bleibt unversehrt.",
+    "kamera": "Makroaufnahme, der Schnabel dreht sich langsam",
+    "ton": "Kleines Zischen, dann ein hartes Klack"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Manche rutschen in den Darm,",
+    "bild": "Blick ins Innere, saubere Schnittgrafik des Wals: Einige Schnäbel gleiten durch einen rosafarbenen Tunnel.",
+    "kamera": "Kamera fährt mit den Schnäbeln durch den Tunnel",
+    "ton": "Weiches Gleiten, leises Klappern"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "deshalb entsteht dort wohl eine wachsige Schutzmasse: Ambra.",
+    "bild": "Graue, wachsige Masse legt sich Schicht für Schicht um die Schnäbel und wächst zu einem Klumpen, die Darmwand entspannt sich.",
+    "kamera": "Nahaufnahme im Zeitraffer, langsame Umkreisung",
+    "ton": "Weiches Schmatzen, tiefer werdender Ton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Frisch stinkt sie.",
+    "bild": "Eine Möwe landet auf einem dunklen, schwimmenden Klumpen, schnuppert und kippt mit verdrehten Augen ins Wasser.",
+    "kamera": "Kurzer Schnitt, nah auf das Gesicht der Möwe",
+    "ton": "Möwenschrei, Platsch"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Doch nach Jahren im Meer duftet sie süßlich.",
+    "bild": "Zeitraffer: Sonne, Mond und Wellen jagen über den Klumpen, er wird fester, krustig und silbergrau. Ein goldener Duftschleier steigt auf, die Möwe kommt zurück und schnuppert selig.",
+    "kamera": "Fester Blick auf den Klumpen, der Himmel rast im Zeitraffer",
+    "ton": "Wellen im Zeitraffer, heller Glockenton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, du findest sie am Strand:",
+    "bild": "Ich-Perspektive: Deine Hand hebt einen grauen Brocken aus dem nassen Sand, ein Hund schnuppert begeistert daran.",
+    "kamera": "Ich-Perspektive, Hand kommt ins Bild",
+    "ton": "Brandung, Hundeschnüffeln"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "In der EU kann das legal Geld bringen, in Australien Ärger.",
+    "bild": "Geteiltes Bild: Links freut sich eine Strandspaziergängerin im Regenmantel vor der Nordsee, rechts nimmt eine Rangerin einem enttäuschten Mann in Badehose den Klumpen ab.",
+    "kamera": "Schneller Schwenk von links nach rechts",
+    "ton": "Links Ping, rechts Trillerpfeife"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Und irgendwo tupft sich jemand Walverdauung hinters Ohr.",
+    "bild": "Elegante Frau im Abendkleid tupft sich Duft hinters Ohr und lächelt selig. Im Fenster hinter ihr taucht ein Pottwal auf und zieht eine Augenbraue hoch. Neben dem namenlosen Flakon liegt ein grauer Klumpen.",
+    "kamera": "Nah auf das Ohr, dann Fahrt auf den Klumpen, bis er das Bild füllt",
+    "ton": "Sanftes Klavier, trockener Walton als Pointe"
+   }
+  ],
+  "quellen": [
+   "https://gulfnews.com/world/gulf/yemen/yemen-fishermen-hit-jackpot-with-million-dollar-find-in-whales-belly-1.79987613 (Fund 2021 im Golf von Aden, 127 Kilogramm, mehr als 1,5 Millionen Dollar)",
+   "https://thenationalnews.com/mena/yemeni-fishermen-spend-whale-vomit-fortunes-on-cars-boats-and-homes-1.1173822 (Folgen für die Fischer)",
+   "https://foxnews.com/great-outdoors/yemen-fishermen-found-million-dollar-whale-vomit-ambergris (unter Berufung auf die BBC: Der Geruch brachte die Fischer auf die Spur)",
+   "https://ocean.si.edu/node/111015 (Smithsonian Ocean, Bildung um Tintenfischschnäbel im Darm)",
+   "https://www.nhm.ac.uk/discover/what-is-ambergris.html (Natural History Museum, Entstehung, künstlicher Ersatz außer in den teuersten Parfüms)",
+   "https://www.smithsonianmag.com/science-nature/brief-fascinating-history-ambergris-180978517/ (Geschichte, frischer Zustand, künstlicher Ersatz)",
+   "https://en.wikipedia.org/wiki/Ambergris (frisch starker Kotgeruch, Reifung über Monate bis Jahre, meist werden Schnäbel erbrochen)",
+   "https://lawplayer.com/eu/act/32009R0407 (Verordnung EG 407/2009: Ambra als Abfallprodukt, ohne Einwirkung auf das Tier gewonnen, fällt nicht unter die Artenschutzverordnung; Zweitabdruck)",
+   "https://au.news.yahoo.com/dads-incredibly-rare-find-on-aussie-beach-worth-over-59000-a-kilo-055842885.html (Australien: Besitz und Verkauf laut Bericht verboten, Fund melden)",
+   "https://www.mcgill.ca/oss/article/general-science/do-some-perfumes-actually-contain-whale-excrement (McGill University, Ambra in Parfüm)"
+  ],
+  "aenderungen": "Geändert: Der Haken ist in drei kurze Stöße zerlegt (Gestank, Wert, Herkunft) und nennt jetzt den Jemen. Der Hook-Text wurde ersetzt, weil unbezahlbar dem genannten Preis widersprach. Duftet wie Parfüm wurde zu süßlich abgeschwächt, die Quellen beschreiben moschusartig, erdig und süß. Der Rechtssatz ist vorsichtiger: In der EU kann der Verkauf legal sein, in Australien droht Ärger. Das und am Ende im Schluss wurde zu und irgendwo, weil Ambra heute nur noch selten in Parfüm steckt. Unsicher: Die Entstehung ist nicht abschließend geklärt, daher wohl. Die meisten Schnäbel werden erbrochen, nur manche gelangen in den Darm. Die EU-Ausnahme gilt nur für Ambra, die ohne Einwirkung auf den Wal gewonnen wurde, also nicht einfach für Funde aus einem Kadaver. Strengere Landesregeln sind möglich, einen deutschen Behördentext nur zu Ambra habe ich nicht gefunden. Zu Australien fand ich nur Presseberichte, keinen Gesetzestext zu Ambra. Der Preis stammt aus Medienberichten, die Zahl der Fischer schwankt zwischen 35 und 37 und steht deshalb nicht im Text. Die Quellen waren nur als Suchergebnisse mit Zusammenfassung lesbar. 76 Wörter."
+ },
+ "39-zaepfchen": {
+  "id": "39-zaepfchen",
+  "skript": "Dieser Zipfel in deinem Hals sabbert. Wozu baumelt der da? Das Zäpfchen hilft beim Schlucken, die Nase abzudichten. Aber bei anderen Säugetieren fanden Forscher es fast nie, nur in Mini beim Pavian. Was kann deins also Besonderes? Es steckt voller Drüsen und liefert schnell viel dünnen Speichel. Damit ölt es vermutlich deinen Rachen beim Sprechen. Stell dir vor, es wäre weg: Dein Hals wäre womöglich öfter trocken. Und das hinten gerollte R könntest du vergessen. Probier mal: Rachen.",
+  "einleitung": "Dieser Zipfel in deinem Hals sabbert. Wozu baumelt der da?",
+  "hauptteil": "Das Zäpfchen hilft beim Schlucken, die Nase abzudichten. Aber bei anderen Säugetieren fanden Forscher es fast nie, nur in Mini beim Pavian. Was kann deins also Besonderes? Es steckt voller Drüsen und liefert schnell viel dünnen Speichel. Damit ölt es vermutlich deinen Rachen beim Sprechen. Stell dir vor, es wäre weg: Dein Hals wäre womöglich öfter trocken.",
+  "schluss": "Und das hinten gerollte R könntest du vergessen. Probier mal: Rachen.",
+  "hook_text": "Fast kein Tier hat ihn",
+  "erstes_bild": "Ein Mann reißt vor dem Badezimmerspiegel den Mund weit auf und leuchtet mit der Taschenlampe hinein. Ganz hinten baumelt das rosa Zäpfchen, ein glänzender Tropfen hängt daran, seine Augen schielen verblüfft.",
+  "schleife": "Das letzte Wort Rachen führt zurück in den Hals. Im Schlussbild reißt der Mann den Mund wieder vor dem Spiegel auf, die Kamera fährt zum Zäpfchen, und der erste Satz (Dieser Zipfel in deinem Hals sabbert) setzt ein.",
+  "hook_varianten": [
+   "Mitmachen: Sag mal Rachen, und hinten flattert vielleicht dein Zäpfchen.",
+   "Szene: Er leuchtet sich in den Hals und erschrickt.",
+   "Gegenteil: Fast jedes Tier kommt ohne dieses Ding aus.",
+   "Rätsel: In deinem Hals baumelt ein Rätsel, und es sabbert.",
+   "Frage: Was baumelt da eigentlich in deinem Hals?",
+   "Magier: Das sieht aus wie ein Boxsack. Es ist eine Ölkanne."
+  ],
+  "titel": "Wozu baumelt dieses Ding in deinem Hals? 👅",
+  "beschreibung": "Das Zäpfchen hilft beim Abdichten der Nase, enthält viele Speicheldrüsen und schwingt beim gerollten Zäpfchen-R mit. Ganz geklärt ist seine Aufgabe bis heute nicht, und die meisten Menschen kommen auch ohne gut zurecht. #Zäpfchen #Körperwissen #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Dieser Zipfel in deinem Hals sabbert.",
+    "bild": "Mann Mitte dreißig vor dem Badezimmerspiegel, Mund weit offen, Taschenlampe in der Hand, Augen schielen nach unten. Hinten baumelt das saubere rosa Zäpfchen, ein klarer Tropfen löst sich.",
+    "kamera": "Rasante Fahrt vom Gesicht in den offenen Mund bis zum Zäpfchen",
+    "ton": "Langgezogenes Aaah, Plopp des Tropfens"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Wozu baumelt der da?",
+    "bild": "Er stupst sein Spiegelbild fragend an, zieht die Augenbrauen hoch und zuckt mit den Schultern.",
+    "kamera": "Halbnah über die Schulter in den Spiegel",
+    "ton": "Quietschen auf Glas, kurzer fragender Ton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Das Zäpfchen hilft beim Schlucken, die Nase abzudichten.",
+    "bild": "Seitlicher Schnitt durch den Kopf: Eine bunte Limo fließt nach hinten, weicher Gaumen und Zäpfchen klappen hoch und schließen den Weg zur Nase, die Limo fließt nach unten.",
+    "kamera": "Seitliche Totale des Schnittmodells, Schwenk mit der Limo nach unten",
+    "ton": "Glucksen, weiches Klappen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber bei anderen Säugetieren fanden Forscher es fast nie,",
+    "bild": "Mehrere Säugetiere, darunter ein Schaf, stehen vor demselben Spiegel, reißen nacheinander das Maul auf und schauen verdutzt, weil nichts baumelt. Eine Forscherin leuchtet hinein und schüttelt den Kopf.",
+    "kamera": "Fahrt an der Tierreihe entlang",
+    "ton": "Blöken, Schnaufen, Klicken der Taschenlampe"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "nur in Mini beim Pavian.",
+    "bild": "Ein Pavian am Ende der Reihe zeigt stolz seinen winzigen Zipfel, die Forscherin hält eine Lupe davor.",
+    "kamera": "Schneller Zoom durch die Lupe",
+    "ton": "Kurzer Affenlaut, kleines Pling"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Was kann deins also Besonderes?",
+    "bild": "Die Forscherin dreht sich mit der Lupe zur Kamera, ihr Auge wird riesig, sie schaut dir direkt in den Mund.",
+    "kamera": "Nah auf das vergrößerte Auge, Fahrt nach vorn",
+    "ton": "Musik stoppt kurz, neugieriges Hm"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Es steckt voller Drüsen und liefert schnell viel dünnen Speichel.",
+    "bild": "Blick ins Innere: Das Zäpfchen wird durchsichtig, lauter kleine Bläschen mit feinen Kanälen leuchten auf und pumpen klare Tröpfchen nach außen.",
+    "kamera": "Fahrt durch die Oberfläche hinein, vorbei an den Drüsen",
+    "ton": "Viele kleine Pumpgeräusche, feines Sprühen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Damit ölt es vermutlich deinen Rachen beim Sprechen.",
+    "bild": "Das Zäpfchen schwingt wie ein kleines Ölkännchen und verteilt einen glänzenden Film auf der Rachenwand. Schnitt auf den Mann, der gut gelaunt telefoniert.",
+    "kamera": "Nah im Rachen, dann Schnitt auf halbnah",
+    "ton": "Weiches Tröpfeln, munteres Gemurmel"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, es wäre weg:",
+    "bild": "Das Zäpfchen verschwindet mit einem kleinen Funkeln, zurück bleibt ein glatter Gaumenbogen. Kein Eingriff, kein Blut.",
+    "kamera": "Feste Einstellung, Zäpfchen blendet aus",
+    "ton": "Kurzes Pling, dann Stille"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Dein Hals wäre womöglich öfter trocken.",
+    "bild": "Der Rachen verwandelt sich in eine kleine Wüste mit rollendem Steppenläufer. Außen greift der Mann mit zerknautschtem Gesicht nach einem Wasserglas.",
+    "kamera": "Totale der Miniwüste, dann Schnitt nah auf sein Gesicht",
+    "ton": "Trockener Wind, Räuspern"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Und das hinten gerollte R könntest du vergessen.",
+    "bild": "Schnittansicht: Der Zungenrücken hebt sich, das zurückgekehrte Zäpfchen flattert schnell darauf, kleine Schallwellen steigen auf. Dann verblasst es wieder und die Wellen brechen ab.",
+    "kamera": "Makroaufnahme in Zeitlupe",
+    "ton": "Deutlich gerolltes R, das plötzlich abbricht"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Probier mal: Rachen.",
+    "bild": "Der Mann schaut dich auffordernd an, übt das Wort vor dem Spiegel und reißt den Mund dabei wieder weit auf, genau wie im ersten Bild.",
+    "kamera": "Halbnah, dann Fahrt in den offenen Mund, nahtlos zum Anfang",
+    "ton": "Übertriebenes Rachen, dann wieder langes Aaah"
+   }
+  ],
+  "quellen": [
+   "https://pubmed.ncbi.nlm.nih.gov/1408233/ (Finkelstein und andere 1992, The riddle of the uvula: Vergleich mehrerer Säugetiere, nur zwei Paviane mit kleinem Zäpfchen, mögliches Hilfsorgan der Sprache)",
+   "https://pubmed.ncbi.nlm.nih.gov/15533161/ (Übersichtsarbeit 2004, Why do we have a uvula: viele Drüsen, viel dünner Speichel, Theorie zur Befeuchtung)",
+   "https://www.smithsonianmag.com/smart-news/here-are-possible-reasons-we-have-dangling-thing-back-our-throats-180953732/ (offene Theorien zur Aufgabe)",
+   "https://my.clevelandclinic.org/health/body/22674-uvula (Befeuchtung, Leben ohne Zäpfchen meist unproblematisch)",
+   "https://flexikon.doccheck.com/de/Uvula_palatina (Verschluss des Nasenrachenraums beim Schlucken)",
+   "https://www.webmd.com/oral-health/what-is-purpose-of-uvula (Laute im Deutschen und Französischen)",
+   "https://www.phonetik.uni-muenchen.de/studium/skripten/languagedemos/Demos/german.html (LMU München, Varianten des deutschen R)",
+   "https://en.wikipedia.org/wiki/Voiced_uvular_trill (gerolltes Zäpfchen-R)"
+  ],
+  "aenderungen": "Geändert: Der Haken nennt statt des abstrakten Rätsels ein konkretes Ding (Zipfel, der sabbert) und ist kürzer. Der Hook-Text wiederholt die Frage nicht mehr, sondern verschärft sie. Neu ist ein Mitte-Haken (Was kann deins also Besonderes?). Die meisten Säugetiere wurde auf das begrenzt, was Forscher in ihrem Vergleich fanden, inklusive Pavian. Blitzschnell wurde zu schnell. Der Schluss ist jetzt zum Mitmachen und führt zurück in den Hals. Tiere im Bild: Nur Schaf und Pavian sind aus der Berichterstattung über die Studie belegt. Unsicher: Untersucht wurden nur wenige Arten, laut Kurzfassung acht, in Presseberichten neun, deshalb steht keine Zahl im Text. Schmieren ist eine Theorie, daher vermutlich und womöglich. Viele sprechen das deutsche R ohnehin nur als Reibelaut, der Satz betrifft nur das gerollte Zäpfchen-R. Laut Cleveland Clinic haben die meisten Menschen ohne Zäpfchen keine Probleme beim Sprechen und Schlucken, das steht jetzt in der Beschreibung. Die Quellen waren nur als Suchergebnisse mit Zusammenfassung lesbar. 78 Wörter."
+ },
+ "40-haar": {
+  "id": "40-haar",
+  "skript": "Diese Frau hängt nur an ihren Haaren. Warum reißt da nichts? Ein Haar trägt bis zu hundert Gramm, eine ganze Tafel Schokolade. Denn innen liegen Keratinfasern, gebündelt wie im Seil. Stell dir vor, alle hunderttausend Haare ziehen mit: Rechnerisch wären das zehn Tonnen. Aber die Wurzel gibt oft früher nach. Deshalb wird der Zopf an einem Ring befestigt, und die ganze Kopfhaut trägt mit. Rapunzel war schlauer: Bei Grimm wickelt sie den Zopf zuerst um einen Fensterhaken.",
+  "einleitung": "Diese Frau hängt nur an ihren Haaren. Warum reißt da nichts?",
+  "hauptteil": "Ein Haar trägt bis zu hundert Gramm, eine ganze Tafel Schokolade. Denn innen liegen Keratinfasern, gebündelt wie im Seil. Stell dir vor, alle hunderttausend Haare ziehen mit: Rechnerisch wären das zehn Tonnen. Aber die Wurzel gibt oft früher nach. Deshalb wird der Zopf an einem Ring befestigt, und die ganze Kopfhaut trägt mit.",
+  "schluss": "Rapunzel war schlauer: Bei Grimm wickelt sie den Zopf zuerst um einen Fensterhaken.",
+  "hook_text": "Kein versteckter Gurt",
+  "erstes_bild": "Artistin im roten Kostüm schwebt mitten in einer Drehung hoch über der Manege, nur ihr straff gespannter Haarknoten hängt an einem Stahlring. Unten starrt das Publikum mit offenen Mündern hinauf.",
+  "schleife": "Im Schlussbild spannt sich Rapunzels Zopf um den eisernen Fensterhaken. Die Kamera fährt nah an den Haken, er wird zum Stahlring mit dem Haarknoten der Artistin aus dem ersten Bild (Diese Frau hängt nur an ihren Haaren).",
+  "hook_varianten": [
+   "Zahl: Ein einziges Haar trägt eine Tafel Schokolade.",
+   "Gegenteil: Dein Haar ist oft stärker als seine Wurzel.",
+   "Szene: Sie schwebt über der Manege, gehalten vom Zopf.",
+   "Frage: Würde Rapunzels Zopf wirklich einen Prinzen tragen?",
+   "Zahl: Zehn Tonnen könnte dein Schopf rechnerisch halten.",
+   "Gefahr: Zieht der Zopf ungleich, reißt es Haare aus."
+  ],
+  "titel": "Wie viel hält dein Haar wirklich aus? 💇",
+  "beschreibung": "Ein einzelnes Haar trägt bis zu rund hundert Gramm, die Schwachstelle ist oft die Wurzel. Haarakrobatik ist lange trainiert, schmerzhaft und gefährlich, bitte niemals nachmachen. #Haare #Zirkus #Shorts",
+  "bilder": [
+   {
+    "teil": "einleitung",
+    "satz": "Diese Frau hängt nur an ihren Haaren.",
+    "bild": "Artistin im roten Kostüm dreht sich hoch über der Manege, Arme ausgebreitet, ruhiges Lächeln. Der Haarknoten ist an einem Stahlring straff gespannt.",
+    "kamera": "Schneller Zoom vom Gesicht auf den Ring, dann Drehung um sie herum",
+    "ton": "Trommelwirbel, Raunen im Publikum"
+   },
+   {
+    "teil": "einleitung",
+    "satz": "Warum reißt da nichts?",
+    "bild": "Ein Junge im Publikum fasst sich mit schmerzverzerrtem Gesicht an die eigenen Haare, neben ihm fällt Popcorn aus der Tüte.",
+    "kamera": "Nah auf das Gesicht des Jungen",
+    "ton": "Popcorn rieselt, leises Aua"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Ein Haar trägt bis zu hundert Gramm, eine ganze Tafel Schokolade.",
+    "bild": "Ein einzelnes, stark vergrößertes Haar hängt senkrecht, daran baumelt eine Tafel Schokolade ohne Aufdruck. Das Haar dehnt sich ein wenig und hält.",
+    "kamera": "Fahrt am Haar entlang nach unten bis zur Schokolade",
+    "ton": "Gespanntes Knarzen, kurzer Zupfton"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Denn innen liegen Keratinfasern,",
+    "bild": "Blick ins Innere: Das Haar wird aufgeschnitten, unter der schuppigen Hülle liegen unzählige goldene Fasern.",
+    "kamera": "Kamera taucht durch die Schuppenschicht ins Haar",
+    "ton": "Sanftes Wusch, feines Klingen"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "gebündelt wie im Seil.",
+    "bild": "Die Fasern bündeln sich, das Bild geht über in ein dickes Schiffstau mit ähnlicher Struktur.",
+    "kamera": "Überblendung in gleicher Bewegung, langsame Drehung",
+    "ton": "Knarrendes Tau"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Stell dir vor, alle hunderttausend Haare ziehen mit:",
+    "bild": "Von oben auf einen Haarschopf, alle Haare richten sich gleichzeitig auf und spannen sich wie lauter kleine Seile. Der Mann darunter schaut besorgt nach oben.",
+    "kamera": "Vogelblick, schnell steigend",
+    "ton": "Anschwellendes Zupfen vieler Saiten"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Rechnerisch wären das zehn Tonnen.",
+    "bild": "Gedankenbild in Blaupausen-Optik: Am dicken Haarbündel hängt ein unbeschrifteter Doppeldeckerbus in der Luft, daneben schlägt eine Waage voll aus.",
+    "kamera": "Kamera kippt nach unten und zeigt die ganze Größe",
+    "ton": "Schweres Metallächzen, tiefer Schlag"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Aber die Wurzel gibt oft früher nach.",
+    "bild": "Schnitt durch die Kopfhaut als saubere Grafik: Ein Haar zieht, die Wurzel lockert sich und flutscht heraus. Kein Blut.",
+    "kamera": "Makroaufnahme in der Hautschicht, Haar zieht nach oben weg",
+    "ton": "Metallächzen bricht ab, kleines Plopp"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "Deshalb wird der Zopf an einem Ring befestigt,",
+    "bild": "Garderobe im Zirkus: Geübte Hände arbeiten das Haar der Artistin fest um einen Stahlring, sie sitzt konzentriert vor dem Spiegel. Die genaue Technik bleibt verdeckt.",
+    "kamera": "Nah auf die Hände, dann ihr Blick im Spiegel",
+    "ton": "Rascheln der Strähnen, metallisches Klicken"
+   },
+   {
+    "teil": "hauptteil",
+    "satz": "und die ganze Kopfhaut trägt mit.",
+    "bild": "Leuchtende Linien laufen vom Ring gleichmäßig über den ganzen Kopf, sie steigt langsam vom Boden auf, presst kurz die Lippen zusammen und atmet ruhig aus.",
+    "kamera": "Umkreisung des Kopfes, dann Aufwärtsfahrt mit ihr",
+    "ton": "Warmer Ton steigt an, Seilwinde summt"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Rapunzel war schlauer:",
+    "bild": "Märchenturm bei Sonnenschein: Ein Prinz klettert schnaufend am langen blonden Zopf nach oben. Oben lehnt Rapunzel völlig entspannt am Fenster und trinkt Tee.",
+    "kamera": "Fahrt von unten am Zopf entlang bis zu ihrem Gesicht",
+    "ton": "Märchenharfe, Klettergeräusche"
+   },
+   {
+    "teil": "schluss",
+    "satz": "Bei Grimm wickelt sie den Zopf zuerst um einen Fensterhaken.",
+    "bild": "Schwenk zur Seite: Der Zopf ist mehrfach um einen eisernen Haken am Fensterrahmen gewickelt und trägt die ganze Last. Rapunzel zwinkert.",
+    "kamera": "Schneller Schwenk auf den Haken, dann ganz nah, bis er zum Stahlring der Artistin wird",
+    "ton": "Tau knarrt, Pling beim Zwinkern, geht in Trommelwirbel über"
+   }
+  ],
+  "quellen": [
+   "https://www.scientificamerican.com/article/test-the-strength-of-hair/ (ein Haar trägt rund 100 Gramm, abhängig von Dicke und Zustand)",
+   "https://www.taylorfrancis.com/books/9780429066177/chapters/10.3109/9781841847580-14 (Fachbuchkapitel, 50 bis 100 Gramm je Haar)",
+   "https://wissenschaft.de/artikel/rapunzels-geheimnis (Keratin, Faserbündel, nasses Haar reißt schon bei 60 bis 70 Gramm)",
+   "https://phys.org/news/2010-11-tangled-physics.pdf (Haar würde eher aus der Kopfhaut gerissen als zerreißen, Rat: Zopf an einem festen Gegenstand sichern)",
+   "https://journals.le.ac.uk/index.php/pst/article/download/2015/1917/3025 (University of Leicester, vorsichtigere Modellrechnung mit gut 2750 Kilogramm bei 140.000 Haaren)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4265249 (Studie zur Verankerung: Versagen beginnt eher an der Wurzelscheide als am Haarschaft, gemessen an Schweinehaut)",
+   "https://jemds.com/data_pdf/kumaresanmar-25-.pdf (Ausziehkraft wachsender Kopfhaare im Mittel rund 50 bis 75 Gramm)",
+   "https://entertainment.howstuffworks.com/arts/circus-arts/hair-hanging.htm (Haarhängen, Gefahr bei ungleichem Zug, geheime Technik)",
+   "https://www.scienceabc.com/eyeopeners/how-can-performers-hang-by-their-hair.html (Verteilung des Gewichts auf die Kopfhaut)",
+   "https://www.mit-erzaehlen-schule-machen.germanistik.uni-muenchen.de/downloads/erzaehlgut/grimm/khm012_rapunzel.pdf (LMU München, Märchentext der Brüder Grimm; der Satz mit dem Fensterhaken wurde in der Suche bestätigt)"
+  ],
+  "aenderungen": "Geändert: Die alte Pointe (Rapunzels Haar hätte den Prinzen gehalten, sie hätte nur geschrien) war fachlich wacklig, weil das Haar beim Klettern eher aus der Kopfhaut gerissen würde. Die neue Pointe ist belegt und überraschender: Bei den Brüdern Grimm wickelt Rapunzel die Zöpfe um einen Fensterhaken. Der Haken führt im Bild direkt zum Stahlring zurück. Der Hook-Text wurde ersetzt, weil Kein Seil nicht stimmte, der Ring hängt ja an einem Seil. Geflochten wurde zu befestigt, weil die genaue Knüpftechnik ein Berufsgeheimnis ist. Die Busrekord-Variante beim Haken und die Rekordquelle wurden entfernt, weil der Text davon nichts einlöst. Vereinfacht: Hundert Gramm ist der obere Bereich, die Quellen nennen meist fünfzig bis hundert Gramm, nasses Haar hält weniger. Zehn Tonnen ist nur Multiplikation und als rechnerisch markiert, eine Modellrechnung aus Leicester kommt auf knapp drei Tonnen. Bei Grimm steht Zöpfe in der Mehrzahl, und das Wickeln wird beim Besuch der Zauberin beschrieben, der Prinz im Bild ist eine freie Illustration. Die Quellen waren nur als Suchergebnisse mit Zusammenfassung lesbar. 77 Wörter."
  }
 }

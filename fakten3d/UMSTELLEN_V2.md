@@ -17,3 +17,13 @@
 
 ## Ablauf
 Szenen bauen und mit Einzelbildern (`--bilder`) und kurzen dichten Folgen prüfen, committen, pushen. **Ganze Filme erst rendern, wenn die Meldung "Engine final" kommt.** Ein Bild kostet etwa 2 s, höchstens ein Browser je zwei Kerne.
+
+## Einstieg und Schleife (neu, gilt für alle Videos)
+In `skripte.json` stehen je Video jetzt `hook_text`, `erstes_bild`, `schleife` (und bei 01–30 `einstieg_problem`).
+- **Bild 0** sieht aus wie mitten in der Handlung angehalten und ist ohne Ton verständlich. Kein Aufblenden, kein Anlauf, die Gefahr oder das Seltsame ist sofort sichtbar.
+- **`hook_text`** als kräftige Einblendung im oberen Drittel (gleiche Schrift wie Untertitel, ab Bild 0 bis etwa 1,8 s, danach schnell weg), nie über Gesicht oder Hauptmotiv, nicht im Untertitelband.
+- **Mitte-Haken** um 8 bis 12 s: sichtbarer Bruch (neuer Ort, neuer Maßstab, Gefahr), nicht nur weitere Erklärung.
+- **Schleife:** Das letzte Bild führt in Ausschnitt, Haltung oder Bewegung ins erste zurück. Nicht schwarz enden.
+- Die Hinweise sind Vorschläge: Was die Fakten oder die Szene verschlechtert, weglassen und kurz melden.
+
+Videos 31–40: `timing.json` mit `"vorlaeufig": true` enthält geschätzte Sprechzeiten, `stimme.mp3` fehlt noch. Szenen deshalb nur an Sätze und Wörter binden, nie an feste Sekunden. Nach der Aufnahme wird timing.json ersetzt.

@@ -1,0 +1,455 @@
+{
+ "vorlaeufig": true,
+ "dauer": 30.862,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Diese Frau hängt nur an ihren Haaren.",
+   "start": 0.12,
+   "ende": 2.31,
+   "woerter": [
+    {
+     "w": "Diese",
+     "start": 0.12,
+     "ende": 0.446
+    },
+    {
+     "w": "Frau",
+     "start": 0.471,
+     "ende": 0.743
+    },
+    {
+     "w": "hängt",
+     "start": 0.764,
+     "ende": 1.09
+    },
+    {
+     "w": "nur",
+     "start": 1.115,
+     "ende": 1.332
+    },
+    {
+     "w": "an",
+     "start": 1.349,
+     "ende": 1.512
+    },
+    {
+     "w": "ihren",
+     "start": 1.524,
+     "ende": 1.85
+    },
+    {
+     "w": "Haaren.",
+     "start": 1.875,
+     "ende": 2.31
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Warum reißt da nichts?",
+   "start": 2.593,
+   "ende": 3.906,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 2.593,
+     "ende": 2.919
+    },
+    {
+     "w": "reißt",
+     "start": 2.944,
+     "ende": 3.27
+    },
+    {
+     "w": "da",
+     "start": 3.295,
+     "ende": 3.458
+    },
+    {
+     "w": "nichts?",
+     "start": 3.47,
+     "ende": 3.906
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Ein Haar trägt bis zu hundert Gramm, eine ganze Tafel Schokolade.",
+   "start": 4.188,
+   "ende": 8.12,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 4.188,
+     "ende": 4.406
+    },
+    {
+     "w": "Haar",
+     "start": 4.422,
+     "ende": 4.695
+    },
+    {
+     "w": "trägt",
+     "start": 4.715,
+     "ende": 5.041
+    },
+    {
+     "w": "bis",
+     "start": 5.066,
+     "ende": 5.284
+    },
+    {
+     "w": "zu",
+     "start": 5.3,
+     "ende": 5.463
+    },
+    {
+     "w": "hundert",
+     "start": 5.476,
+     "ende": 5.911
+    },
+    {
+     "w": "Gramm,",
+     "start": 5.944,
+     "ende": 6.324
+    },
+    {
+     "w": "eine",
+     "start": 6.473,
+     "ende": 6.745
+    },
+    {
+     "w": "ganze",
+     "start": 6.766,
+     "ende": 7.092
+    },
+    {
+     "w": "Tafel",
+     "start": 7.117,
+     "ende": 7.443
+    },
+    {
+     "w": "Schokolade.",
+     "start": 7.468,
+     "ende": 8.12
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Denn innen liegen Keratinfasern, gebündelt wie im Seil.",
+   "start": 8.42,
+   "ende": 11.791,
+   "woerter": [
+    {
+     "w": "Denn",
+     "start": 8.42,
+     "ende": 8.692
+    },
+    {
+     "w": "innen",
+     "start": 8.712,
+     "ende": 9.038
+    },
+    {
+     "w": "liegen",
+     "start": 9.063,
+     "ende": 9.444
+    },
+    {
+     "w": "Keratinfasern,",
+     "start": 9.473,
+     "ende": 10.289
+    },
+    {
+     "w": "gebündelt",
+     "start": 10.47,
+     "ende": 11.014
+    },
+    {
+     "w": "wie",
+     "start": 11.055,
+     "ende": 11.273
+    },
+    {
+     "w": "im",
+     "start": 11.289,
+     "ende": 11.452
+    },
+    {
+     "w": "Seil.",
+     "start": 11.465,
+     "ende": 11.791
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Stell dir vor, alle hunderttausend Haare ziehen mit: Rechnerisch wären das zehn Tonnen.",
+   "start": 12.066,
+   "ende": 17.421,
+   "woerter": [
+    {
+     "w": "Stell",
+     "start": 12.066,
+     "ende": 12.392
+    },
+    {
+     "w": "dir",
+     "start": 12.417,
+     "ende": 12.634
+    },
+    {
+     "w": "vor,",
+     "start": 12.651,
+     "ende": 12.923
+    },
+    {
+     "w": "alle",
+     "start": 13.063,
+     "ende": 13.335
+    },
+    {
+     "w": "hunderttausend",
+     "start": 13.356,
+     "ende": 14.172
+    },
+    {
+     "w": "Haare",
+     "start": 14.233,
+     "ende": 14.559
+    },
+    {
+     "w": "ziehen",
+     "start": 14.584,
+     "ende": 14.965
+    },
+    {
+     "w": "mit:",
+     "start": 14.994,
+     "ende": 15.266
+    },
+    {
+     "w": "Rechnerisch",
+     "start": 15.406,
+     "ende": 16.059
+    },
+    {
+     "w": "wären",
+     "start": 16.108,
+     "ende": 16.434
+    },
+    {
+     "w": "das",
+     "start": 16.459,
+     "ende": 16.677
+    },
+    {
+     "w": "zehn",
+     "start": 16.693,
+     "ende": 16.965
+    },
+    {
+     "w": "Tonnen.",
+     "start": 16.986,
+     "ende": 17.421
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Aber die Wurzel gibt oft früher nach.",
+   "start": 17.704,
+   "ende": 19.902,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 17.704,
+     "ende": 17.976
+    },
+    {
+     "w": "die",
+     "start": 17.996,
+     "ende": 18.214
+    },
+    {
+     "w": "Wurzel",
+     "start": 18.23,
+     "ende": 18.611
+    },
+    {
+     "w": "gibt",
+     "start": 18.64,
+     "ende": 18.912
+    },
+    {
+     "w": "oft",
+     "start": 18.932,
+     "ende": 19.15
+    },
+    {
+     "w": "früher",
+     "start": 19.166,
+     "ende": 19.547
+    },
+    {
+     "w": "nach.",
+     "start": 19.576,
+     "ende": 19.902
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Deshalb wird der Zopf an einem Ring befestigt, und die ganze Kopfhaut trägt mit.",
+   "start": 20.177,
+   "ende": 25.015,
+   "woerter": [
+    {
+     "w": "Deshalb",
+     "start": 20.177,
+     "ende": 20.612
+    },
+    {
+     "w": "wird",
+     "start": 20.645,
+     "ende": 20.917
+    },
+    {
+     "w": "der",
+     "start": 20.937,
+     "ende": 21.155
+    },
+    {
+     "w": "Zopf",
+     "start": 21.171,
+     "ende": 21.443
+    },
+    {
+     "w": "an",
+     "start": 21.464,
+     "ende": 21.627
+    },
+    {
+     "w": "einem",
+     "start": 21.639,
+     "ende": 21.965
+    },
+    {
+     "w": "Ring",
+     "start": 21.99,
+     "ende": 22.262
+    },
+    {
+     "w": "befestigt,",
+     "start": 22.283,
+     "ende": 22.881
+    },
+    {
+     "w": "und",
+     "start": 23.046,
+     "ende": 23.264
+    },
+    {
+     "w": "die",
+     "start": 23.28,
+     "ende": 23.498
+    },
+    {
+     "w": "ganze",
+     "start": 23.514,
+     "ende": 23.84
+    },
+    {
+     "w": "Kopfhaut",
+     "start": 23.865,
+     "ende": 24.355
+    },
+    {
+     "w": "trägt",
+     "start": 24.392,
+     "ende": 24.718
+    },
+    {
+     "w": "mit.",
+     "start": 24.743,
+     "ende": 25.015
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Rapunzel war schlauer: Bei Grimm wickelt sie den Zopf zuerst um einen Fensterhaken.",
+   "start": 25.285,
+   "ende": 30.262,
+   "woerter": [
+    {
+     "w": "Rapunzel",
+     "start": 25.285,
+     "ende": 25.775
+    },
+    {
+     "w": "war",
+     "start": 25.812,
+     "ende": 26.029
+    },
+    {
+     "w": "schlauer:",
+     "start": 26.046,
+     "ende": 26.59
+    },
+    {
+     "w": "Bei",
+     "start": 26.751,
+     "ende": 26.968
+    },
+    {
+     "w": "Grimm",
+     "start": 26.985,
+     "ende": 27.311
+    },
+    {
+     "w": "wickelt",
+     "start": 27.336,
+     "ende": 27.771
+    },
+    {
+     "w": "sie",
+     "start": 27.804,
+     "ende": 28.021
+    },
+    {
+     "w": "den",
+     "start": 28.038,
+     "ende": 28.255
+    },
+    {
+     "w": "Zopf",
+     "start": 28.272,
+     "ende": 28.544
+    },
+    {
+     "w": "zuerst",
+     "start": 28.564,
+     "ende": 28.945
+    },
+    {
+     "w": "um",
+     "start": 28.974,
+     "ende": 29.137
+    },
+    {
+     "w": "einen",
+     "start": 29.149,
+     "ende": 29.475
+    },
+    {
+     "w": "Fensterhaken.",
+     "start": 29.5,
+     "ende": 30.262
+    }
+   ]
+  }
+ ]
+}
