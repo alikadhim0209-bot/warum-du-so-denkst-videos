@@ -54,7 +54,7 @@ module.exports = (S, T) => {
   // 16 "Papa guckt in die Hecke, ob da vielleicht ein Dachs ist."
   Z([6, 'Papa', 2], 'f15', k => { const t = k.w('Hecke'), d = k.w('Dachs');
     A(k, 'n3t', [-2.55, 4.25, .14], [[0, -80], [d - .1, -80], [d + .45, 178, 'io']], { emo: 'neutral', noblink: true });
-    A(k, 'papa', [-3.35, 3.55, .14], [[0, -40], [.25, -40], [t + .1, 118, 'io']], { emo: 'neutral', noblink: true, arms: [[0, RUHIG], [t + .2, 'hips']], lean: [[0, 0], [t + .3, 0], [t + .9, 9, 'io']], crouch: [[0, 0], [t + .3, 0], [t + .9, .22, 'io']] }); }, { weg: 0 });
+    A(k, 'papa', [-3.35, 3.55, .14], [[0, -40], [.25, -40], [t + .1, 118, 'io']], { emo: 'neutral', noblink: true, arms: RUHIG, lean: [[0, 0], [t + .3, 0], [t + .9, 9, 'io']], crouch: [[0, 0], [t + .3, 0], [t + .9, .22, 'io']] }); }, { weg: 0 });
   // 17 "Dann lasst mich halt in Ruhe." leise
   Z(7, 'f13', k => { du(k, { emo: 'sad', look: [[0, 0, 0], [.8, 0, .45]], pitch: [[0, .05], [1, .3]] }); }, { weg: 1 });
   // 18 "Alle." Totale: DU steigt herunter und geht weg
