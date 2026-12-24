@@ -223,7 +223,7 @@ def adele():       # Film Zimmer 13: Hotelgast, 71 – Lockenwickler, Morgenmant
     f.striche_gesicht(falten=2, stirn=2, ringe=1, wimpern=3, brauen=.04, braue='#8d8490').augen(rp=.12, ri=.38, iris='#4f7f9c').mund(zahn='#efe6d2')
     f.haar(dict(pony=40, seite=2, hinten=-34, farbe='#c9c4d2', dicke=.14, wild=.6, reihen=2, stirn=42)); wickler(f, '#e07a9a', '#a84a6c')
     f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', ab=.6), .13, '#e9dccb', falten=.05, glatt=4, mu=['streifen', '#d9a3a8', 3.2]).kleid('toigo_flats', ['#c2566f'])
-    mantel(f, '#2f8f8a', .20, 4.6, .16); return f
+    mantel(f, '#2f8f8a', .20, 4.6, .16); guertel(f, '#2f8f8a', '#1c5f63'); return f
 
 def wickler(f, farbe, innen):   # drei Reihen Lockenwickler oben auf dem Kopf
     K = f.kf; S = K.skal
@@ -261,6 +261,28 @@ def mantel(f, farbe, ab, bis, weite, saum=None, mu=None):
         for x in (.02, .075): V.append((x, y, zz)); u = np.clip((y - f.g('Hips')[1])/2, 0, 1); ww.append(f.nur('Hips')*(1-u) + f.nur('Spine1')*u)
     for i in range(25): a = 2*i; T += [(a, a+1, a+2), (a+1, a+3, a+2)]
     f.dazu('leiste', Teil(V, T, hexc('#0b090c'), np.array(ww), art='tusche', kante=0)); kragenring(f, farbe); return f
+
+def guertel(f, stoff, farbe):   # Bund ueber der Naht zwischen Oberteil und Rock + Bindeguertel mit Knoten
+    from scipy.spatial import cKDTree
+    from scipy.ndimage import gaussian_filter
+    ob, ro = f.teile['kleidung'][-2:]; h = f.g('Hips')[1]; u = np.clip((ro.V[:, 1] - h + 1.1)/.9, 0, 1)[:, None]; u = u*u*(3 - 2*u); ro.W = np.asarray(ro.W)*(1 - u) + f.nur('Hips')*u   # Rockbund bleibt beim Sitzen an der Huefte
+    Q = np.vstack([ob.V, ro.V]); W = np.vstack([ob.W, ro.W]); y0 = f.g('Hips')[1]; arm = [i for i, n in enumerate(f.kn) if any(k in n for k in ('Arm', 'Hand', 'Shoulder'))]; ok = W[:, arm].sum(1) < .02
+    q = Q[ok]; w = W[ok]; vorn = ob.V[(abs(ob.V[:, 0]) < .5) & (ob.V[:, 2] > 0) & (abs(ob.V[:, 1] - y0) < 3)][:, 1].min(); na = 72; b = q[abs(q[:, 1] - y0) < .4]; c = np.array([0, (b[:, 2].max() + b[:, 2].min())/2])
+    a = np.arctan2(q[:, 0], q[:, 2] - c[1]); r = np.hypot(q[:, 0], q[:, 2] - c[1]); ys = np.linspace(vorn - .30, y0 + 1.05, 15); A = np.arange(na)/na*2*np.pi; R = np.zeros((15, na))
+    for i, y in enumerate(ys):
+        for j, x in enumerate(A): d = abs((a - x + np.pi) % (2*np.pi) - np.pi); m = (d < .13) & (abs(q[:, 1] - y) < .22); R[i, j] = r[m].max() if m.any() else np.nan
+        R[i] = np.interp(A, A[~np.isnan(R[i])], R[i][~np.isnan(R[i])], period=2*np.pi)
+    R = gaussian_filter(R, (1.0, 1.6), mode=('nearest', 'wrap')); baum = cKDTree(q); rb = cKDTree(ro.V)
+    def haften(P, oben): _, i1 = baum.query(P, 10); _, i2 = rb.query(P, 6); u = np.clip((np.asarray(P)[:, 1] - oben)/.5, 0, 1)[:, None]; return w[i1].mean(1)*u + ro.W[i2].mean(1)*(1 - u)   # unten folgt der Stoff dem Rock (Sitzen)
+    def band(u, o, fa, name, k):
+        P = np.array([(np.sin(x)*(R[i, j] + o(t)), ys[i], c[1] + np.cos(x)*(R[i, j] + o(t))) for t, i in zip(np.linspace(0, 1, len(u)), u) for j, x in enumerate(A)]); T = []
+        for i in range(len(u) - 1):
+            for j in range(na): e, g = i*na + j, i*na + (j + 1) % na; T += [(e, g, e + na), (g, g + na, e + na)]
+        f.dazu(name, Teil(P, T, hexc(fa), haften(P, y0 + .1), kante=k))
+    band([9, 10, 11, 12, 13, 14], lambda t: .12 + .05*np.sin(np.pi*t), farbe, 'guertel', 1.)
+    zz = c[1] + R[12, 0] + .16; ye = ys[12]; f.an('Hips', quader(.42, .46, .20, p=(.10, ye, zz), farbe=farbe, rot=rotz(8)), name='guertel'); f.an('Hips', quader(.62, .95, .10, p=(.02, ye - .62, zz - .06), farbe=farbe), name='guertel')   # kurzes Ende, deckt die Rockfalte beim Sitzen
+    m = ob.V[:, 1] < ys[12]; e = (ob.V - [0, 0, c[1]])*[1, 0, 1]; rr = np.linalg.norm(e, axis=1); m &= ob.W[:, arm].sum(1) < .02; ob.V[m] -= (e/rr[:, None]*np.minimum(.45, rr*.4)[:, None]*np.clip((ys[12] - ob.V[:, 1])/.25, 0, 1)[:, None])[m]   # zackiger Saum des Oberteils verschwindet unter dem Rock
+    t = f.teile['leiste'][-1]; t.T = np.array([d for d in t.T if t.V[list(d), 1].min() > ys[11]]); m = t.V[:, 1] < ys[-1] + .05; t.V[m, 2] = np.maximum(t.V[m, 2], c[1] + np.interp(t.V[m, 1], ys, R[:, 0]) + .04); return f
 
 def kapuze(f, farbe, innen, unten=False):
     if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
