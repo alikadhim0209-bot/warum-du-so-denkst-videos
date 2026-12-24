@@ -12,5 +12,10 @@
  "VERKAEUFER": {"name": "Timon",       "voice_id": "0i5UT3fATBWphA0jBZug", "rolle": "Verkaeufer"},
  "JULE":       {"name": "Merle",       "voice_id": "QXHnki3JKYlV5gTqZISB", "rolle": "beste Freundin"},
  "POLIZIST":   {"name": "Volker",      "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Polizist"},
- "AERZTIN":    {"name": "Nina Berg",   "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Aerztin"}
+ "AERZTIN":    {"name": "Nina Berg",   "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Aerztin"},
+ "IRMI":       {"name": "Oma's Naehkaestchen", "voice_id": "p2Wol3C7j3rHbfOrbL18", "rolle": "Tante Irmi (Folge 2)"},
+ "PELIN":      {"name": "Lotte",       "voice_id": "Hd5gIq4mVkoFXV4qmsRZ", "rolle": "Pelin, Geschaeftsfrau in der Klasse (Folge 2)"},
+ "QUAST":      {"name": "Reinhardt",   "voice_id": "xTKpeAf5MDgnOmAFEywI", "rolle": "Nachbar mit Laermprotokoll (Folge 2); kostet je Zeichen rund das 2,6-Fache"},
+ "WITTKAMP":   {"name": "Dr. Hansen",  "voice_id": "rCc3ncX1QOxPUph04Gkc", "rolle": "Lehrerin (Folge 2)"},
+ "SPRENGMEISTER": {"name": "Marek",    "voice_id": "VatflTWtrbEh3nBzvwpy", "rolle": "trauriger Sprengmeister (Folge 2)"}
 }
