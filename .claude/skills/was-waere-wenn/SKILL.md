@@ -19,3 +19,4 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - Ruhiges Spiel: trockene Gesichter, kleine Gesten, Figuren halb seitlich oder im Profil, langsame Kamerafahrt mit Tiefe.
 - Skript vor dem Vertonen mit dem Test aus `HUMOR.md` prüfen, fertige Szenen ohne Ton ansehen: Versteht man den Witz?
 - Beim Abliefern ehrlich sagen, was geprüft wurde und was nicht.
+- Stimmen und Geräusche kommen von ElevenLabs. Besetzung, voice_ids und Ablauf stehen in `was-waere-wenn/audio/elevenlabs/README.md`; für neue Folgen dieselben Stimmen nehmen.

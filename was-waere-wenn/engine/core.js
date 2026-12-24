@@ -164,6 +164,7 @@ class K {
     const st = { emo, arms, arms2, armsK: EASE.out(ak), legs, legs2, legsK: EASE.io(lk), talk, back, yaw: num(o.yaw, 0), pitch: num(o.pitch, 0), look: isKf(o.look) ? kf(o.look, tt, 'out') : o.look || [0, 0],
       lean: num(o.lean, 0), tilt: num(o.tilt, 0), rot: num(o.rot, 0), crouch: num(o.crouch, 0), freq: num(o.freq, undefined), squash: num(o.squash, 0) + (ea < .16 && isKf(o.emo) ? Math.sin(ea / .16 * Math.PI) * .035 : 0),
       seat: o.seat, dangle: o.dangle, swing: o.swing, noidle: frozen || o.noidle, noblink: frozen || o.noblink, freezeFace: frozen, behind: o.behind, mid: o.mid, front: o.front, overHead: o.overHead };
+    if (process.env.RUHIG === '1' && o.ruhig === undefined && !this.q3) o = { ...o, ruhig: true }; // Uebergangsfassung: alte Shots mit neuer, ruhiger Figur
     const v2 = o.dreh !== undefined || o.kopf !== undefined || !!o.ruhig; // Version 2: siehe ENGINE.md
     if (v2) st.nah = o.nah;
     if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });

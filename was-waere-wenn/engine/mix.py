@@ -6,7 +6,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP = sys.argv[1]; B = os.path.join(ROOT, 'build', EP)
-SR = 48000; E = json.load(open(B + '/events.json')); N = int(E['total'] * SR) + SR
+SR = 48000; E = json.load(open(os.environ.get('EVENTS', B + '/events.json'))); N = int(E['total'] * SR) + SR
 MUSIK_DB = float(os.environ.get('MUSIK_DB', '-5'))
 
 
