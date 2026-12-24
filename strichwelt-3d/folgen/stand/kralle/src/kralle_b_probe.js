@@ -2,7 +2,7 @@
 import * as H from './kralle_hilfe.js';
 import * as THREE from 'three';
 export async function build(R, plan, q) {
-  const A = await import('./orte_aussen.js'), o = A[q.get('ort') || 'stadt'](R, JSON.parse(q.get('o') || '{}')), cam = new H.Kamera(50), K = JSON.parse(q.get('K')), P = o.punkte;
+  const A = { ...(await import('./orte_aussen.js')), ...(await import('./orte_innen.js')) }, o = A[q.get('ort') || 'stadt'](R, JSON.parse(q.get('o') || '{}')), cam = new H.Kamera(50), K = JSON.parse(q.get('K')), P = o.punkte;
   if (q.get('auto')) { const [x, y, z, r] = JSON.parse(q.get('auto')), a = H.limo(); a.g.position.set(x, y, z); a.g.rotation.y = r; a.zeige({ licht: 1, nass: o.nass }, 0); o.scene.add(a.g); }
   const F = q.get('fig') ? JSON.parse(q.get('fig')).map(([n, x, y, z]) => { const f = new H.Figur(H.LOOKS[n], { licht: o.nacht ? 'nacht' : 'tag' }); f.g.position.set(x, y, z); o.scene.add(f.g); return f; }) : [];
   const mach = q.get('mach') ? new Function('o', 'P', 't', 'cam', 'H', 'THREE', q.get('mach')) : null;
