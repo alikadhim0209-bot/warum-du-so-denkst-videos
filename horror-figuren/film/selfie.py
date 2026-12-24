@@ -1,26 +1,21 @@
-"""Drehbuch "Sie schläft doch neben dir" (DREHBUECHER-3.md). Geruest: Reihenfolge stimmt, Pausen und Bildstellen (EXTRA) setzt der Film-Chat."""
+"""Drehbuch "Sie schläft doch neben dir" (DREHBUECHER-3.md)."""
 # (Sprecher, Zeile, Pause davor)
 FOLGE = [
-  ('erz', 0, 0.45),   # Deine beste Freundin schläft neben dir. Und schickt dir gera
-  ('erz', 1, 0.45),   # Drei Uhr siebzehn. Auf dem Bild liegt Jule in ihrem eigenen 
-  ('nachricht', 0, 0.45),   # Ich bin längst zu Hause. Wer liegt da bei dir?
-  ('erz', 2, 0.45),   # Du beugst dich über die Matratze. Jules Locken. Jules Leberf
-  ('erz', 3, 0.45),   # Dabei war der Abend wie immer. Rotwein, alte Fotos. Sie hat 
-  ('jule', 0, 0.45),   # Du, ich bin plötzlich total müde.
-  ('nachricht', 1, 0.45),   # Das da unten bin ich nicht. Geh raus. Leise.
-  ('erz', 4, 0.45),   # Du siehst dir das Selfie genauer an. Hinter Jule scheint die
-  ('du', 0, 0.45),   # Beweis mir, dass du echt bist.
-  ('nachricht', 2, 0.45),   # Erst du. Zeig mir deine Hand.
-  ('erz', 5, 0.45),   # Du setzt dich auf. Das Bett knarrt. Und unten hört das Atmen
-  ('erz', 6, 0.45),   # Du hebst die Hand. Du lächelst. Senden.
-  ('erz', 7, 0.45),   # Und unter Jules Decke geht ein Licht an.
-  ('du', 1, 0.45),   # Jule! Das warst die ganze Zeit du?
-  ('erz', 8, 0.45),   # Ein altes Selfie. Ein blöder Scherz. Aber Jule lacht nicht. 
-  ('jule', 1, 0.45),   # Ich hab dir fünf Nägel lackiert. Und dann war da noch ein Fi
+  ('erz', 0, 0.45), ('erz', 1, 0.30),
+  ('VIB1', 0, 0.10),                       # Wandlicht, Vibration, Nachricht
+  ('nachricht', 0, 0.0), ('erz', 2, 0.55), ('erz', 3, 0.50),
+  ('PINSEL', 0, 0.05),                     # Pinsel stockt, Tropfen, Jules Hand verdeckt die Stelle
+  ('jule', 0, 0.45), ('LAECHELN', 0, 0.05),
+  ('VIB2', 0, 0.0), ('nachricht', 1, 0.0), ('erz', 4, 0.55),
+  ('du', 0, 0.75), ('GELESEN', 0, 0.0), ('TIPPT', 0, 0.0),
+  ('nachricht', 2, 0.05), ('erz', 5, 0.60), ('KNARZ', 0, 0.0),
+  ('erz', 6, 0.35), ('NICHTS', 0, 0.35), ('erz', 7, 0.0),
+  ('du', 1, 0.90), ('SCHNITTE', 0, 0.10), ('erz', 8, 0.0),
+  ('DREHT', 0, 0.0), ('jule', 1, 0.55), ('FINGER', 0, 0.0), ('GESICHT', 0, 0.0),
 ]
-EXTRA = {}
+EXTRA = dict(VIB1=1.5, PINSEL=1.2, LAECHELN=1.0, VIB2=1.0, GELESEN=1.5, TIPPT=1.9, KNARZ=1.0, NICHTS=1.1, SCHNITTE=2.1, DREHT=.7, FINGER=.75, GESICHT=1.15)
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "nachricht": "highpass=f=300,lowpass=f=3400", "jule": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
-NACH = 3.0
+NACH = 2.8
 PRAE = 'selfie-'
 TEMPO = 1.0
 LAUT = {}

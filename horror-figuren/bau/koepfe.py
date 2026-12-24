@@ -63,6 +63,11 @@ KOEPFE = {
  'fenster.polizist': k(dict(kopf='eckig', kiefer='kantig', augen='schmal', nase='gerade', mund='duenn', ohr='klein', koerper=['v', 'stiernacken']), dict(form='tief', brauen=.06, braue='#7a4520', nase='gerade', lidform='normal', ecken=0, kinn=0)),
  'fenster.frau': k(dict(kopf=('oval', .8), augen=['mittel', ('tiefsitzend', .8)], nase='kurz', mund=('voll', .5), ohr='klein'), dict(jung=1, form='duenn', brauen=.035, nase='fluegel', wimpern=3, ecken=0)),
  'fenster.du': k(dict(kopf=('breit', .5), kiefer='kurz', augen='schlupf', nase='kurz', mund=('breit', .5), ohr='rund'), dict(jung=1, form='bogen', brauen=.05, nase='fluegel', lidform='schlupf', ecken=0)),
+ # ---- Sie schlaeft doch neben dir
+ 'selfie.jule': k(dict(kopf=('rund', .85), kiefer=('weich', 1.), augen=[('gross', .7)], nase=('breit', .55), mund=[('schmoll', .7), ('voll', .3)], ohr='klein', wange=('pausbacken', .55), koerper=['kurzhals', ('fass', .35)]),
+    dict(jung=1, form='gerade', brauen=.065, braue='#2a1812', lidform='rund', nase='breit', wimpern=4, ecken=0, kinn=0), augen=dict(rp=.14, ri=.44, iris='#5a3a20')),
+ 'selfie.freundin': k(dict(kopf=[('lang', .35), ('schmal', .35)], augen=[('mandel', .5), ('gross', .55)], nase=[('schmal', .5), ('lang', .3)], mund=[('breit', 1.25), ('hoch', .6)], ohr='anliegend', wange=('hoch', .6), koerper='schwanenhals'),
+    dict(jung=1, form='gerade', brauen=.05, braue='#a37a44', lidform='mandel', nase='fluegel', wimpern=4, ecken='hoch', kinn=0), augen=dict(rp=.14, ri=.44, iris='#5f86a0')),
 }
 def such(sp, tiefe=2):
     """Eintrag zur Figur: sp['id'], sp['name'] oder <bauskript>.<funktion> des Aufrufers."""

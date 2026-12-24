@@ -96,8 +96,85 @@ def kiefer_haengt(f, a=.3):
     for t in f.teile.get('mund', []):
         if 'kiefer' in t.M: t.V = t.V + t.M['kiefer']*a
 
+def _komp(t):
+    """zusammenhaengende Stuecke eines Teils (einzelne Zaehne)"""
+    w = np.arange(len(t.V))
+    def wu(i):
+        while w[i] != i: w[i] = w[w[i]]; i = w[i]
+        return i
+    for a, b, c in np.asarray(t.T): a, b, c = wu(a), wu(b), wu(c); w[b] = a; w[wu(c)] = a
+    w = np.array([wu(i) for i in range(len(w))]); return [np.where(w == r)[0] for r in np.unique(w[np.asarray(t.T)])]
+
+def nagel(p, runter, aus, br, la, kr=.30, haken=.16, rng=None, bett='#e08f8c', platte='#e9b3a8', ende='#efe6c8'):
+    """Fingernagel als Zahn: gewoelbte Platte mit Nagelbett, hellem Halbmond und freiem Rand. p = Wurzel, runter = Wuchsrichtung, aus = nach vorn. Rueckgabe V, T, C"""
+    runter = np.array(runter, float); runter /= np.linalg.norm(runter); aus = np.array(aus, float); aus -= runter*(aus @ runter); aus /= np.linalg.norm(aus); q = np.cross(runter, aus); nx, ny = 9, 15; V = []; T = []; C = []
+    for seite in (1, 0):
+        for j in range(ny):
+            v = j/(ny - 1)
+            for i in range(nx):
+                x = i/(nx - 1)*2 - 1; e = 1 - .10*(1 - v)**2 - .10*max(0, (v - .8)/.2)**2; y = v - (.075*x*x if v > .8 else 0)*((v - .8)/.2); V.append(p + q*x*br/2*e + runter*la*y + aus*(br*kr*(1 - x*x) - haken*la*v*v + (0 if seite else -.10*br)))
+                mond = y < .30 - .13*x*x; c = hexc('#f8ece6') if mond else hexc(platte)*(1 - max(0, y - .3)*.25) + hexc('#d98a84')*max(0, y - .3)*.25
+                if y < .07 + .05*x*x: c = hexc(bett)
+                if y > .80 + .05*x*x: c = hexc(ende)
+                if abs(x) > .93: c = c*.72
+                C.append(c if seite else c*.45)
+    n = nx*ny
+    for s_ in (0, 1):
+        for j in range(ny - 1):
+            for i in range(nx - 1): a = s_*n + j*nx + i; f_ = [(a, a + nx, a + 1), (a + 1, a + nx, a + nx + 1)]; T += f_ if s_ else [t[::-1] for t in f_]
+    m = 9; o = len(V)   # wulstiges Nagelbett um die Wurzel
+    P = [p + q*br*.60*np.sin(a) + runter*la*(.13*np.sin(a)**2 - .03) + aus*(br*kr*(np.cos(a)*.5 + .5) - .01*br) for a in np.linspace(-1.5, 1.5, m)]; v2, t2, c2 = _rohr(np.array(P), br*.17*np.sin(np.linspace(.35, np.pi - .35, m))**.6, hexc(bett)); return np.vstack([V, v2]), np.vstack([T, np.asarray(t2) + o]), np.vstack([C, c2])
+
+def kuppe(p, r, richt, oben, l, farbe='#e6bda8', nagelf='#efd2c6'):
+    """Fingerkuppe mit kleinem Nagel, blass. Rueckgabe V, T, C"""
+    z = np.array(richt, float); z /= np.linalg.norm(z); b = np.array(oben, float); b -= z*(b @ z); b /= np.linalg.norm(b); a = np.cross(b, z); V = []; T = []; C = []; m, k = 14, 9
+    for i in range(k):
+        u = i/(k - 1); y = l*min(1, u*1.8) if u < .55 else l + r*1.05*np.sin((u - .55)/.45*np.pi/2); rr = r*(1 - .06*np.sin(u*9)) if u < .55 else r*max(.02, np.cos((u - .55)/.45*np.pi/2))
+        for j in range(m): t = 2*np.pi*j/m; V.append(p + z*y + rr*(np.cos(t)*a + np.sin(t)*b*.88)); C.append(hexc(farbe)*(.45 + .55*min(1, u*2.2)) + np.array([.05, -.02, -.02])*(u > .7))
+    for i in range(k - 1):
+        for j in range(m): A, B = i*m + j, i*m + (j + 1) % m; T += [(A, B, A + m), (B, B + m, A + m)]
+    o = len(V); nx, ny = 5, 6
+    for j in range(ny):
+        for i in range(nx): x = i/(nx - 1)*2 - 1; v = j/(ny - 1); V.append(p + z*(l*.72 + v*(l*.28 + r*.92)) + a*x*r*.62*(1 - .25*(v > .9)) + b*(r*(.98 - .34*x*x) - r*.40*v*v)); C.append(hexc(nagelf)*(1.08 if v < .25 else 1) if v < .9 else hexc('#f3ead2'))
+    for j in range(ny - 1):
+        for i in range(nx - 1): q = o + j*nx + i; T += [(q, q + 1, q + nx), (q + 1, q + nx + 1, q + nx)]
+    return np.array(V), np.array(T), np.clip(np.array(C), 0, 1)
+
+def _weich(v, t, r):
+    n = normalen(v, np.asarray(t)); n = .35*n + .65*np.asarray(r); return n/np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+
+def naegelmaul(f, rng):
+    """Statt Zaehnen zwei Reihen gewoelbter Fingernaegel im eigenen Nagelbett, statt der Zunge dicht gedraengte Fingerkuppen, eine drueckt die Wange von innen aus. Kein Blut."""
+    mu = f.teile['mund']; t = mu[0]; zunge = mu[-1]; k = f.ks; K = _komp(t); V = np.asarray(t.V); mz = V[:, 2].max(); st = {n: m for n, m in t.M.items()}; neu = []
+    K = sorted(K, key=lambda i: V[i, 0].mean()); un_ = [np.abs(st['kiefer'][i]).max() > 1e-6 for i in K]; reihen = [[k_ for k_, u_ in zip(K, un_) if u_ == w_] for w_ in (False, True)]
+    for lage in (1, 0):
+        for idx in [np.concatenate(R[i:i + 2]) for R in reihen for i in range(lage, len(R) - 1, 2)]:   # ein Nagel ist so breit wie anderthalb Zaehne, das liest sich als Nagel
+            q = V[idx]; m = q.mean(0); unten = np.abs(st['kiefer'][idx]).max() > 1e-6; r = np.array([m[0], 0, m[2] - (mz - .30*k[2])]); r /= max(np.linalg.norm(r), 1e-6); tg = np.array([r[2], 0, -r[0]]); br = np.ptp(q @ tg); ho = np.ptp(q[:, 1]); d = 1 if unten else -1
+            if m[2] < mz - .34*k[2]: continue
+            br = br*(.97 if not lage else .85); la = ho*(rng.uniform(1.18, 1.38) if not lage else rng.uniform(1.35, 1.65)); w = np.array([m[0], q[:, 1].min() if unten else q[:, 1].max(), m[2]]) + r*(-.016*k[2] - lage*.055*k[2]) + tg*(lage*br*.5) + np.array([0, d*ho*.10, 0])
+            v, tt, c = nagel(w, np.array([0, d, 0]) + tg*rng.normal(0, .07 + .05*lage) + r*rng.uniform(-.03, .07), r, br, la, rng=rng); c = c*(1 if not lage else .62)*rng.uniform(.93, 1.04)
+            if unten: A = np.c_[V, np.ones(len(V))]; un = np.abs(st['kiefer']).max(1) > 1e-6; M = {n: np.c_[v, np.ones(len(v))] @ np.linalg.lstsq(A[un], x[un], rcond=None)[0] for n, x in st.items()}
+            else: M = {}
+            neu.append(Teil(v, tt, np.clip(c, 0, 1), np.tile(f.nur('Head'), (len(v), 1)), M, N=_weich(v, tt, r), kante=.55))
+    Z = np.asarray(zunge.V); vo = Z[:, 2].max(); A = np.c_[Z, np.ones(len(Z))]; X = {n: np.linalg.lstsq(A, x, rcond=None)[0] for n, x in zunge.M.items()}; top = Z[:, 1].max(); bx = np.ptp(Z[:, 0])/2
+    for reihe, (n, z, y) in enumerate(((6, -.05, -.030), (5, -.13, .035), (4, -.22, .085))):
+        for i in range(n):
+            x = (i - (n - 1)/2)/(n/2)*bx*.92; p = np.array([x, top + y*k[1] - .035*k[1]*abs(x/bx)**2, vo + z*k[2] - .10*k[2]*(x/bx)**2]); v, tt, c = kuppe(p, rng.uniform(.040, .050)*k[0], (x*.8 + rng.normal(0, .10), rng.uniform(.05, .35), 1), (rng.normal(0, .35), 1, -.1), rng.uniform(.07, .12)*k[2]); M = {q: np.c_[v, np.ones(len(v))] @ B for q, B in X.items()}; neu.append(Teil(v, tt, c*(1 - .14*reihe), np.tile(f.nur('Head'), (len(v), 1)), M, kante=.4))
+    f.teile['mund'] = [mu[1]] + neu if len(mu) > 2 else neu
+
+def wangenfinger(f, a=(.31, 6.76), b=(.50, 6.93), r=.058, hoch=.105):
+    """Eine Fingerkuppe drueckt die Wange von innen nach aussen"""
+    k = f.masst() if hasattr(f, 'masst') else 1; h = Haft(f); pa, na, *_ = h.punkt(*a); pb, nb, *_ = h.punkt(*b); d = pb - pa; L = np.linalg.norm(d); u = np.clip((f.V - pa) @ d/L**2, 0, 1); q = f.V - pa - u[:, None]*d; e = np.linalg.norm(q, axis=1); s = np.where(f.V[:, 0] > 0, 1, 0)*np.exp(-(e/(r*1.25))**4); f.V = f.V + (na*(1 - u[:, None]) + nb*u[:, None])*(hoch*s*(.50 + .50*u + .10*np.cos(u*11)))[:, None]
+    h = Haft(f); q = np.array([-(b[1] - a[1]), b[0] - a[0]]); q /= np.linalg.norm(q); e = np.array(b, float) - a; e /= np.linalg.norm(e); U = [(-2.4, 1), (-1.6, 1.0), (-.8, 1.0), (0, 1.02)]; W = [np.array(b) + r*1.04*(x*e + y*q*(.80 + .10*x/2.4 + .1)) for x, y in U] + [np.array(b) + 1.04*r*(np.cos(t)*e + np.sin(t)*q*.94) for t in np.linspace(1.3, -1.3, 9)] + [np.array(b) + r*1.04*(x*e - y*q*(.80 + .10*x/2.4 + .1)) for x, y in U[::-1]]   # Falte rings um den Finger unter der Haut
+    for P, d, c in ((W, .0085, '#9c5647'),):
+        X = [h.punkt(*x) for x in P]; V, T, C = _rohr(np.array([x[0] + x[1]*.002 for x in X]), d*np.sin(np.linspace(.2, np.pi - .2, len(X)))**.7, hexc(c), 6); w = np.repeat(np.arange(len(X)), 6)
+        if len(V) != len(w): w = np.minimum(np.arange(len(V))//6, len(X) - 1)
+        f.dazu('ekelstoff', Teil(V, T, C, np.array([X[i][2] for i in w]), {n: np.array([X[i][3][n] for i in w]) for n in X[0][3]}, art='stoff', kante=.0))
+
 def ekel(f, art='maul', seed=0):
-    rng = np.random.default_rng(seed); h = Haft(f)
+    rng = np.random.default_rng(seed)
+    if art == 'naegel': wangenfinger(f); naegelmaul(f, rng); return f   # Fingernaegel statt Zaehne, Fingerkuppen statt Zunge
+    h = Haft(f)
     if art == 'maul':        # Maul bis hinter die Wangen aufgerissen, Zaehne kreuz und quer, Schleim
         kiefer_haengt(f, .55)
         for s_ in (1, -1):

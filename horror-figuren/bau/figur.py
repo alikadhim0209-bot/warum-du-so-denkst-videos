@@ -264,7 +264,7 @@ class Figur:
         for k in ('spitz', 'stuelp', 'kiefer', 'offen', 'schrei'):
             if k in s.M: s.M[k] = s.M[k] + wl[:, None]*np.array([0, max(0, s.M[k][494, 1] - s.M[k][496, 1]), 0])
         s.Nk = normalen(V, koerper()); s.Ng = s.glatte_normalen(); s.bones = None; s.teile = {}; s.weg = set(); s.st = Striche()
-        s.W = np.hstack([W, np.zeros((len(W), 2))]); s.kn = names + ['Auge_L', 'Auge_R']
+        s.extra = sp.get('knochen', {}); s.W = np.hstack([W, np.zeros((len(W), 2 + len(s.extra)))]); s.kn = names + ['Auge_L', 'Auge_R'] + list(s.extra)   # knochen: {Name: Elternknochen}, Lage spaeter in s.J
         for i, g_ in enumerate(('helper-l-eye', 'helper-r-eye')): J['Auge_LR'[:5] + 'LR'[i]] = [V[gruppe(g_)].mean(0)]*2
         s.haut(); 
     def glatte_normalen(s):
@@ -472,7 +472,7 @@ class Figur:
         if falten:
             a = np.sin(P[:, 1]*5.3 + np.sin(P[:, 0]*3.1 + P[:, 2]*2.2)*2.1)*np.sin(P[:, 0]*2.7 + P[:, 1]*1.9 + P[:, 2]*3.3); P = P + N*(falten*a)[:, None]; N = normalen(P, T)
         if lift: P = P + N*lift
-        W = np.hstack([c.skin(s.W0), np.zeros((len(P), 2))])
+        W = np.hstack([c.skin(s.W0), np.zeros((len(P), 2 + len(s.extra)))])
         if weg: s.weg |= c.delete
         for i in sorted(set(L)):
             q = T[L == i]; u, inv = np.unique(q, return_inverse=True); col = np.tile(hexc(farben[min(i, len(farben)-1)]), (len(u), 1))
@@ -536,8 +536,8 @@ class Figur:
         for _, t, _ in out: t.V = mv(t.V); t.M = {k: v*.1 for k, v in t.M.items() if np.abs(v).max() > 1e-4}
         R = rig(); order = []; 
         def lauf(n): order.append(n); [lauf(k) for k in sorted(R) if R[k]['parent'] == n]
-        lauf('mixamorig:Hips'); order += ['Auge_L', 'Auge_R']; ix = {n: i for i, n in enumerate(order)}
-        bones = [(n, ix[R[n]['parent']] if n in R and R[n]['parent'] else (ix['mixamorig:Head'] if n not in R else -1), mv(s.J[n][0])) for n in order]
+        lauf('mixamorig:Hips'); order += ['Auge_L', 'Auge_R'] + list(s.extra); ix = {n: i for i, n in enumerate(order)}
+        bones = [(n, ix[R[n]['parent']] if n in R and R[n]['parent'] else (ix[s.extra.get(n, 'mixamorig:Head')] if n not in R else -1), mv(s.J[n][0])) for n in order]
         pm = [s.kn.index(n) for n in order]
         for _, t, _ in out: t.W = t.W[:, pm]
         ey = float(mv(s.J['Auge_L'][0])[1]); hoch = float(max(t.V[:, 1].max() for _, t, _ in out))
