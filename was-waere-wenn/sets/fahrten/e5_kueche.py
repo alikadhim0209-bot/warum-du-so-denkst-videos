@@ -17,3 +17,8 @@ for _id in ('t5', 't6', 't7', 't8', 'a1', 'a2', 'a3', 'a4', 'a6', 'a9', 's2', 's
         vis(BETT.o + MOB.o, _id != 'r5'); vis(BETT5.o, _id == 'r5')
     vis(VAN.o, _id != 's6o')
     fahrt('e5_kueche', _id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in _K[int(_id[1])]], flicken=int(os.environ.get('FAHRT_FLICKEN', 3)) if _FIN else 0, samples=5 if _FIN else 3)
+# Kapitel 05 (regel): a3 und a4 als echte kurze Fahrt, etwa 0,35 m. Erstes Stuetzbild = a3 bzw. a4.
+for _id, _z in (('a_e5a3', ((.1, 1.12, 1.5), (2.1, 1.2, 1.18), 32)), ('a_e5a4', ((3.1, 1.4, 1.48), (1.2, .4, 1.17), 32))):
+    if ZUSTAND == 'a' and _id in sys.argv[sys.argv.index('--fahrt') + 1].split(','):
+        vis(VAN.o, True)
+        fahrt('e5_kueche', _id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in _K[int(_id[-1])] + [_z]], flicken=int(os.environ.get('FAHRT_FLICKEN', 3)) if _FIN else 0, samples=5 if _FIN else 3)
