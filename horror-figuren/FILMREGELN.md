@@ -41,7 +41,7 @@ Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen
 ## Natürliche Bewegung und Nägel (Nutzer, 24.12.)
 Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und Laufen, die rechte Hand bzw. der Arm ist oft komisch, die Charaktere haben auch keine Nägel.“
 - **Rechter Arm:** In der Grundfigur saß das rechte Schultergelenk 2 cm falsch und die rechte Seite war anders am Skelett befestigt. Behoben in `bau/mensch.py` (rechts ist jetzt das Spiegelbild von links). **Jede Figur für einen neuen Film neu bauen**, alte `.glb`-Dateien haben den Fehler noch.
-- **Fingernägel** kommen automatisch aus `bau/figur.py`; Nagellack über `farben: nagel, nagelrand`. In jeder Nahaufnahme einer Hand ansehen.
+- **Fingernägel** kommen automatisch aus `bau/figur.py`; Nagellack über `farben: nagel, nagelrand`. In jeder Nahaufnahme einer Hand ansehen. Der Nagel ist eine glatte ovale Platte (`nagelplatte`); eine gezackte Umrisslinie heißt, dass die Figur noch mit altem Stand gebaut ist: neu bauen.
 - **Gang** (`web/gang.js`), **Mund** (`web/lippen.js`), **Arme** (`web/bewegung.js`): keine eigenen Nachbauten im Filmskript. Vor dem Rendern mit `SEITE=spieltest node film/blatt.js …` als Bildfolge ansehen: linker und rechter Arm, voller Doppelschritt, ein gesprochener Satz in Nahaufnahme.
 - Was die Bausteine jetzt selbst können: Schrittlänge aus Tempo und Beinlänge (`weg.art`: gehen, schleichen, rennen, humpeln), Hände weichen Rumpf und anderen Händen aus, Mund schließt bei m/b/p und in Pausen. `tritte(weg, spieler)` gibt die genauen Zeiten der Fußaufsätze für die Schrittgeräusche.
 - **Darauf im Drehbuch achten:** großen Gesten und schnellen Griffen genug Zeit geben (unter 0,4 s wirkt der Arm gerissen); Figur mitdrehen statt den Kopf weit nach hinten; Taschenlampe in der Faust und Hand am Handy immer als Einzelbild prüfen.
@@ -87,3 +87,9 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - **Erster Kommentar kurz, mit einer echten Frage zur Geschichte** (z. B. „Hättest du ihm geöffnet?“), ohne die Wendung zu verraten. Höchstens ein kurzer Dank mit einer einzigen Bitte dahinter, nicht Like, Abo und Kommentar auf einmal.
 - **3 bis 5 passende Hashtags**, keine allgemeinen wie #viral oder #fyp.
 - **Werbe-Clip zu jedem langen Film:** 30 bis 45 Sekunden aus dem ersten Drittel, Schluss an der spannendsten Stelle, Wendung nicht zeigen. Oben 3 Sekunden ein kurzer Satz, am Ende 3 Sekunden „Der ganze Film ist auf meinem Kanal“ mit Filmtitel. Vorlage: `film/werbeclip.py`. Erst nach dem langen Film veröffentlichen, Link in den angepinnten Kommentar.
+
+## Aus der Durchsicht des Mama-Films (24.12.)
+- **Figuren nicht überbelichten:** In Nachtszenen behalten Haut und Kleidung ihre Schattenstufen und nehmen die Farbe der Umgebung an (Blaulicht, Feuer von unten). Flach weiße Haut wirkt wie ein Aufkleber.
+- **Feuer:** keine Tuschelinien von Körpern durch die Flammen. Flammen kleinteilig, am Rand durchsichtig, mit Glühen, Rauch und Funken.
+- **Hände auf dem Boden:** flach, alle Finger sichtbar. Regenringe nur auf der Straße, nie auf Händen.
+- **Handy-Bilder:** Untertitel verdeckt weder die wichtige Nachricht noch Tasten.
