@@ -1,12 +1,15 @@
 // Besetzung der vier Folgen (und des Originals). Felder siehe doc_figur.md.
-const dale = {
+import { besetzung, passant } from './figur_besetzung.js';
+const B = besetzung(), dale = {
   haar: 'dale', haarfarbe: '#634639', kleidung: 'hemd', farbe: '#f2c511', knoepfe: 2, hose: '#dccfb9', guertel: '#6a3a1c', schnalle: '#e8c34a', nase: true, glanz: '#cdb09d', saat: 0.2,
   brille: { art: 'sonne', farbe: '#eabd2e' }, brillensitz: 'weg', gesicht: { augen: 'halb', brauen: 'normal', mund: 'schief' },
+  ...(B.held || {}),
 };
 const V = (a, b) => ({ ...a, ...b, gesicht: { ...(a.gesicht || {}), ...(b.gesicht || {}) } });
 const polizist = {
   haar: 'seite', haarfarbe: '#5b4334', kleidung: 'uniform', farbe: '#9298b0', hose: '#3b3743', krawatte: '#2c2833', hut: { art: 'polizei' }, saat: 1.1, statur: { breit: 1.06 }, bein: 1.06,
   gesicht: { augen: 'halb', brauen: 'wuetend', mund: 'klein' },
+  ...(B.polizist || {}),
 };
 const oma = { haar: 'dutt', haarfarbe: '#c9c6cf', kleidung: 'kleid', farbe: '#8a4fa8', muster: 'blumen', kragen: '#fbf6fb', perlen: true, brille: { art: 'halb', farbe: '#d8a63a' }, brillensitz: 'nase', wimpern: true, saat: 2.1, groesse: 0.9, statur: { breit: 1.06, bauch: 0.05 }, gesicht: { augen: 'offen', brauen: 'normal', mund: 'laecheln' } };
 const feuerwehr = { haar: 'kurz', haarfarbe: '#4a3328', kleidung: 'overall', farbe: '#3a3f55', streifen: '#ffd83a', hose: '#2c3044', hut: { art: 'feuerwehr', text: '9' }, bart: 'schnauzer', saat: 0.7, statur: { breit: 1.1 }, gesicht: { augen: 'halb', brauen: 'wuetend', mund: 'zu' } };
@@ -16,7 +19,7 @@ export const LOOKS = {
   dale,
   daleBrille: V(dale, { brillensitz: 'auf', gesicht: { mund: 'grinsen' } }),
   daleHoch: V(dale, { brillensitz: 'hoch' }),
-  dalePelz: V(dale, { kleidung: 'pelzmantel', farbe: '#8a5a38', innen: '#f2c511', aermel: '#8a5a38', brillensitz: 'auf', goldkette: true, uhr: 'l', gesicht: { mund: 'grinsen' } }),
+  dalePelz: V(dale, { kleidung: 'pelzmantel', farbe: '#8a5a38', innen: dale.farbe, aermel: '#8a5a38', brillensitz: 'auf', goldkette: true, uhr: 'l', gesicht: { mund: 'grinsen' } }),
   daleUhr: V(dale, { brillensitz: 'auf', uhr: 'l' }),
   daleVerkaeufer: V(dale, { krawatte: '#c8303a', knoepfe: 0, bart: 'klebe', bartfarbe: '#2c1c18', kragen: true, gesicht: { augen: 'offen', mund: 'laecheln' } }),
   daleMedaille: V(dale, { brillensitz: 'auf', medaille: { text: 'SAFEST DRIVER' }, gesicht: { mund: 'grinsen' } }),
@@ -82,7 +85,8 @@ export const LOOKS = {
   { haar: 'dutt', haarfarbe: '#8a8088', kleidung: 'strickjacke', farbe: '#b0567a', innen: '#fdf6ee', hose: '#4a4458', wimpern: true },
   { haar: 'zottel', haarfarbe: '#7a4a2a', kleidung: 'tshirt', farbe: '#7a4fc0', guertel: null, hose: '#3b4a5a' },
   { haar: 'grau', haarfarbe: '#cfcbca', kleidung: 'hemd', farbe: '#6fb6d8', knoepfe: 4, hose: '#8a7a60', bart: 'schnauzer', bartfarbe: '#cfcbca' },
-].forEach((l, i) => {
+].forEach((l0, i) => {
+  const l = passant(B, l0, i);
   LOOKS['passant' + (i + 1)] = { saat: (i * 1.31) % 3, groesse: 0.92 + ((i * 37) % 17) / 100, bein: 0.95 + ((i * 23) % 13) / 100, gesicht: { augen: ['offen', 'halb', 'offen', 'halb', 'offen'][i % 5], brauen: ['normal', 'hoch', 'normal', 'skeptisch'][i % 4], mund: ['zu', 'laecheln', 'klein'][i % 3] }, ...l };
   LOOKS['nachbar' + (i + 1)] = LOOKS['passant' + (i + 1)];
 });
