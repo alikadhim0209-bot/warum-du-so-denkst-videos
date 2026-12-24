@@ -6,6 +6,16 @@ Du baust einen Block Kapitel einer Folge, von der Szene bis zum geprüften stumm
 
 **Zuerst lesen:** SITZUNG.md (einrichten), HUMOR.md, ENGINE.md (Version 2), TEAM.md, `<folge>/plan.md`, `<folge>/REGIE.md` ganz (Einstellungsplan, Hinweise und Fallen, Fahrten-Befehle), `<folge>/cast.js`, `<folge>/shots3d/_*.js`. Muster für fertige V2-Szenen: `ep01-ein-bein/shots3d/`.
 
+## Entwurfsrunde (gilt für die Folgen 8, 9 und 10)
+Die Stimmen in `timeline.json` sind **Platzhalter**. Mit den echten Stimmen verschiebt sich jede Zeile um 5 bis 15 Prozent. Diese Runde liefert deshalb fertig inszenierte, geprüfte Kapitel als Entwurf. Fertig gerechnet wird später. Dafür gilt hier abweichend vom Ablauf unten:
+- **Kein `--final`.** Alle Fahrten nur als Entwurf. Weiche Hintergründe sind in Ordnung, alles andere muss sitzen.
+- Kapitelvideo: `V2=1 node engine/render.js <folge> --ch <kapitel> --crf 28 --audio /ohne-ton.wav --out uebergabe/<epNN>/entwurf/<kapitel>.mp4`, 1920x1080, unter 25 MB. Prüfung wie in Punkt 5: ganz ansehen lassen, 4 Bilder je Sekunde.
+- **Alles hängt an Zeile und Wort**, nie an einer Sekunde der Folge oder an einer Bildnummer. Dauern innerhalb eines Shots relativ zu `k.d` oder zum nächsten Wort. Fahrten mit rund 25 Prozent Längenreserve.
+- **Dehnprobe je Kapitel, Pflicht:** mit einer Kopie von `timeline.json`, in der alle Zeiten um 12 Prozent länger sind, und einer mit 8 Prozent kürzeren einmal `check` und einen Bogen rechnen. Kein Fehler, nichts läuft aus dem Bild, keine Einstellung unter 0,45 s. Danach die richtige `build/<folge>/timeline.json` zurücklegen. `<folge>/timeline.json` nie ändern.
+- Eigene Helfer eines Teils kommen in eine eigene Datei `shots3d/_teil_<a|b|c|d>.js`. `_h.js`, `cast.js` und `engine/` nur anfassen, wenn dort ein echter Fehler steckt. Dann klein halten und melden, denn vier Chats arbeiten gleichzeitig daran.
+- Fertige Fahrtenbefehle für später in `uebergabe/<epNN>/final_<teil>.txt` ablegen: genau die Fahrten, die der Teil wirklich benutzt, eine Zeile je Kulisse und Ansicht, mit `--final`.
+- Nach der Schlussmeldung den Turn beenden. Die Leitung meldet sich, wenn die echten Stimmen da sind.
+
 ## Ablauf
 1. Einrichten nach SITZUNG.md, dann `mkdir -p build/<folge> && cp <folge>/timeline.json build/<folge>/`. Immer `V2=1`. Fehlt `bpy` eine Systembibliothek (libtbb), per apt nachinstallieren.
 2. Alle Fahrten des eigenen Teils als Entwurf rechnen, Befehle aus REGIE.md, nicht zusammenlegen.

@@ -70,7 +70,9 @@ for v in ev:
     if not v['vol'] or v['name'] == 'stopp': continue
     f = os.path.join(ROOT, 'audio/sfx', v['name'] + '.wav')
     if not os.path.exists(f): miss.add(v['name']); continue
-    x = S[v['name']] if v['name'] in S else S.setdefault(v['name'], ausgleich(rd(f))); a = max(0, int(v['t'] * SR)); b = min(N, a + len(x)); p = v.get('pan', 0)
+    x = S[v['name']] if v['name'] in S else S.setdefault(v['name'], ausgleich(rd(f)))
+    if v.get('halbton'): q = np.arange(0, len(x) - 1, 2 ** (v['halbton'] / 12)); x = np.stack([np.interp(q, np.arange(len(x)), x[:, j]) for j in (0, 1)], 1).astype(np.float32)  # k.sfx(name, t, vol, { halbton: 2 }): Tonhoehe in Halbtoenen
+    a = max(0, int(v['t'] * SR)); b = min(N, a + len(x)); p = v.get('pan', 0)
     for q in stopps:
         n = int(q['t'] * SR) - a
         if q['was'] == v['name'] and 0 < n < b - a: r = min(n, int(.05 * SR)); x = x[:n].copy(); x[n - r:] *= np.linspace(1, 0, r, dtype=np.float32)[:, None]; b = a + n

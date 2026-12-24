@@ -369,6 +369,8 @@ function beine3(name, B, st, t, w) {
     case 'amputee': r.L = P(-g * .15, 0, 0); r.R = P(g, L * .5, 0); r.stump = 1; return r;
     case 'amputeehop': { const j = Math.max(0, Math.sin(ph * 2 * Math.PI)); r.L = P(-g * .15, 0, 0); r.R = P(g, L * .5, 0); r.root = -j * L * .16; r.stump = 1; return r; }
     case 'cast': case 'casthop': { const j = name === 'casthop' ? Math.max(0, Math.sin(ph * 2 * Math.PI)) : 0; r.L = P(-g * .15, 0, 0); r.R = P(g * 1.15, L * .14, L * .2); r.root = -j * L * .16; r.cast = 1; return r; }
+    case 'baumelt': { const q = Math.sin(t * 2.3) * L * .09, u = Math.sin(t * 2.3 + .9) * L * .09; r.L = P(-g * .8, L * .03, L * .03 + q, -34); r.R = P(g * .8, L * .06, -L * .05 + u, -40); return r; } // haengt frei: Beine baumeln, Fussspitzen nach unten
+    case 'fliegt': { const q = Math.sin(t * 8.3) * L * .08; r.L = P(-g * .55, L * .02, -L * .05 + q, -58); r.R = P(g * .55, L * .1, -L * .16 - q, -64); return r; } // wird waagerecht gezogen: Beine lang nach hinten, Fuesse gestreckt
     default: r.L = P(-g, 0, ab(-1)); r.R = P(g, 0, ab(1)); return r;
   }
 }
@@ -446,7 +448,7 @@ function drawChar(c, sp, st, t) {
     const e = [d * a * LEN, u * LEN, v * LEN]; return [sh[0] + e[0] * z + e[2] * s, sh[1] + e[1], sh[2] + e[2] * z - e[0] * s]; };
   const arm = d => { const S = seite(d), ns = Math.abs(s) < .1 ? 'R' : seite(nah), q = armdaten(st.arms, S, ns), q2 = st.arms2 && ak < 1 ? armdaten(st.arms2, S, ns) : null, l0 = d * (B.tw * .5 - B.aw * .22), sx = l0 * z * (1 - .1 * s2) + s * B.tw * .02, p = dr([sx, -B.th + B.aw * .62 - br * 1.2], lean), sh = [hip[0] + p[0], hip[1] + p[1], -l0 * s];
     let b = ziel(q, d, sh); if (st['hand' + S]) b = [...st['hand' + S], 40]; if (q2) { const a = ziel(q2, d, sh); b = b.map((v, i) => lerp(a[i], v, ak)); const m = Math.sin(cl(ak) * Math.PI) * LEN * .05; b[1] += m; }
-    const aus = q.aus ? [d, 0, -.25] : [d * .9, .1, -.9], hi = [aus[0] * z + aus[2] * s, aus[1], aus[2] * z - aus[0] * s], r = ik3(sh, b, B.arm[0], B.arm[1], hi), hz = r.b[2], ferner = d === -nah && Math.abs(s) > .3, qz = q2 && ak < .5 ? q2 : q; let eb;
+    const aus = q.aus === 'oben' ? [0, -1, -.1] : q.aus ? [d, 0, -.25] : [d * .9, .1, -.9], hi = [aus[0] * z + aus[2] * s, aus[1], aus[2] * z - aus[0] * s], r = ik3(sh, b, B.arm[0], B.arm[1], hi), hz = r.b[2], ferner = d === -nah && Math.abs(s) > .3, qz = q2 && ak < .5 ? q2 : q; let eb;
     const kopfnah = !!qz.k, hoch = r.b[1] < neck[1] - B.hr * .2, vornam = qz.z === 'front' || kopfnah;
     if (qz.z === 'weg' || (qz.z === 'back' && z > -.2)) eb = 'hinten'; /* 'weg' = immer hinter dem Rumpf, z. B. Griff von der Kamera weg */ else if (kopfnah) eb = hz > 0 ? 'kopf' : 'hinten2'; else if (ferner && (Math.abs(s) > .88 || !vornam)) eb = 'hinten'; else if (z < -.3 && (hz + r.k[2]) / 2 < -B.tw * .16) eb = 'hinten'; else eb = vornam || hoch ? (z < -.3 && !hoch ? 'mitte' : 'vorn') : 'mitte';
     if (ferner && hoch && Math.abs(s) > .5 && !kopfnah) eb = 'hinten';
@@ -456,14 +458,14 @@ function drawChar(c, sp, st, t) {
     if (sp.short) { tube(c, a.s, a.k, a.h, B.aw * .72, skin); tube(c, a.s, [lerp(a.s[0], a.k[0], .4), lerp(a.s[1], a.k[1], .4)], [lerp(a.s[0], a.k[0], .62), lerp(a.s[1], a.k[1], .62)], B.aw * 1.02, f); }
     else { tube(c, a.s, a.k, a.h, B.aw, f); if (sp.outfit === 'track') line(c, [a.s, a.k, a.h], 7, '#ffffff'); c.save(); c.translate(a.h[0], a.h[1]); c.rotate(a.ang); shape(c, rr(-6, -B.aw * .54, 18, B.aw * 1.08, 7), sp.cuff || shade(f, -.12), { lw: 7, shW: 8 }); c.restore(); }
     const hx = a.h[0] + Math.cos(a.ang) * 16, hy = a.h[1] + Math.sin(a.ang) * 16, hd = Math.abs(s) > .5 ? sgn(s) : a.d * sgn(z), g = st.held && st.held[a.S], G = () => { c.save(); c.translate(hx, hy); g.draw(c, a.ang); c.restore(); };
-    if (g && g.under) G(); hand(c, a.type, hx, hy, a.ang, hd, sp.handschuh ? HS * 1.42 : HS, sp.handschuh || skin); if (g && !g.under) G(); };
+    if (g && g.under) G(); hand(c, a.type, hx, hy, a.ang, hd, sp.handschuh ? HS * 1.42 : HS, sp.handFarbe && sp.handFarbe[a.S] || sp.handschuh || skin); /* handFarbe: { L, R } faerbt eine Hand, z. B. grau */ if (g && !g.under) G(); };
   const ebene = e => { for (const d of reihe) { const a = arme[seite(d)]; if (a.eb === e) malArm(a); } };
   const rucksack = (vorn) => { if (!sp.backpack) return; const f = sp.backpack, W2 = B.tw; c.save(); c.translate(hip[0], hip[1]); c.rotate(lean);
     if (!vorn && z > -.25) shape(c, rr(lerp(-W2 * .66, s > 0 ? -W2 * .86 : W2 * .06, s2), -B.th * .97, lerp(W2 * 1.32, W2 * .8, s2), B.th * .8, 34), f);
     if (vorn && z <= -.25) shape(c, rr(-W2 * .46 - s * W2 * .3, -B.th * .98, W2 * .92, B.th * .86, 34), f);
     if (vorn && z > -.25) { const k = new Wickel(c, zylinder(w, W2 * .52, W2 * .4)); for (const d of [-1, 1]) { const p = [[d * W2 * .32, -B.th + 4], [d * W2 * .4, -B.th * .7], [d * W2 * .42, -B.th * .35]]; line(k, p, 24); line(k, p, 13, f); } } c.restore(); };
   // --- Zeichenreihenfolge ---
-  const kleid = wo => { if (sp.koerperteil) { c.save(); sp.koerperteil(c, wo, { hip, neck, B, dreh: w, lean, t, st, sp, sitz: !!lp.sitz, knie, zyl: (a, b) => new Wickel(c, zylinder(w, a, b)) }); c.restore(); } }; // eigene Kleidungsstuecke der Figur: 'hinten' | 'mitte' | 'vorn'
+  const kleid = wo => { if (sp.koerperteil) { c.save(); sp.koerperteil(c, wo, { hip, neck, B, dreh: w, lean, t, st, sp, sitz: !!lp.sitz, knie, aL: arme.L, aR: arme.R, zyl: (a, b) => new Wickel(c, zylinder(w, a, b)) }); c.restore(); } }; // eigene Kleidungsstuecke der Figur: 'hinten' | 'mitte' | 'vorn'
   kleid('hinten'); if (st.behind) st.behind(c, { hip, neck, B, dreh: w });
   if (sp.cape) shape(c, smooth([[neck[0] - 60 * Math.abs(z) - 20, neck[1]], [neck[0] + 60 * Math.abs(z) + 20, neck[1]], [neck[0] + 120 * Math.abs(z) - s * 160 + Math.sin(t * 6) * 20, hip[1] + 90], [neck[0] - 120 * Math.abs(z) - s * 200 + Math.sin(t * 6 + 1) * 20, hip[1] + 90]]), sp.cape);
   rucksack(false); ebene('hinten2'); ebene('hinten'); for (const d of reihe) bein(d);

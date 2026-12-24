@@ -154,6 +154,25 @@ const BODEN = Object.assign({ petersen: { rgb: [34, 26, 58], schlag: .52, kontak
   // Folge 7, Kulissen Gruppe 2
   e7_strasse: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 }, e7_strasse_b: { rgb: [22, 20, 62], schlag: .42, kontakt: .72 }, e7_tor: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 }, e7_tor_b: { rgb: [22, 20, 62], schlag: .42, kontakt: .72 },
   e7_markt: { rgb: [40, 22, 58], schlag: .54, kontakt: .74 }, e7_markt_b: { rgb: [30, 16, 52], schlag: .46, kontakt: .74 }, e7_flur: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, e7_baeckerei: { rgb: [48, 24, 50], schlag: .54, kontakt: .74 },
+  e9_festwiese: { rgb: [6, 32, 34], schlag: .58, kontakt: .8, gras: .09 }, e9_garten: { rgb: [6, 32, 34], schlag: .58, kontakt: .8, gras: .09 }, // Folge 9
+  e9_bushalt: { rgb: [40, 24, 58], schlag: .52, kontakt: .74 }, e9_schulhof: { rgb: [40, 24, 58], schlag: .52, kontakt: .74 }, e9_markt: { rgb: [40, 24, 58], schlag: .52, kontakt: .74 },
+  e9_wohnzimmer: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, e9_klasse: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, e9_umkleide: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, e9_aula: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 },
+  e9_sportnacht: { rgb: [14, 16, 48], schlag: .5, kontakt: .74, gras: .05 },
+  // Folge 10, Kulissen Gruppe 1
+  e10_tuer: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, e10_tuer_c: { rgb: [18, 16, 54], schlag: .44, kontakt: .74 }, e10_treppe: { rgb: [58, 24, 34], schlag: .5, kontakt: .72 }, e10_garderobe: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 },
+  e10_garderobe_b: { rgb: [18, 14, 48], schlag: .46, kontakt: .74 }, e10_bahnhof: { rgb: [40, 24, 58], schlag: .5, kontakt: .72 },
+  // Folge 10, Kulissen Gruppe 2 (Werte der Vorlagen)
+  e10_markt: { rgb: [40, 22, 58], schlag: .54, kontakt: .74 }, e10_markt_b: { rgb: [30, 16, 52], schlag: .46, kontakt: .74 }, e10_strasse: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 },
+  e10_kita: { rgb: [6, 30, 34], schlag: .6, kontakt: .8, gras: .1 }, e10_see: { rgb: [6, 30, 34], schlag: .6, kontakt: .8, gras: .1 },
+  // Folge 8, Kulissen Gruppe 2 (Schluessel mit Ansicht geht vor)
+  e8_gondel: { rgb: [58, 22, 34], schlag: .5, kontakt: .74 }, e8_gondel_s: { rgb: [44, 18, 60], schlag: .44, kontakt: .74 }, e8_gondel_b: { rgb: [18, 16, 54], schlag: .42, kontakt: .74 },
+  e8_strasse: { rgb: [40, 24, 58], schlag: .52, kontakt: .74 }, e8_strasse_h: { rgb: [26, 20, 62], schlag: .44, kontakt: .74 },
+  e8_klasse: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 }, e8_wartezimmer: { rgb: [58, 28, 40], schlag: .48, kontakt: .7 }, e8_kueche: { rgb: [58, 22, 34], schlag: .5, kontakt: .72 },
+  e8_garten: { rgb: [20, 30, 24], schlag: .58, kontakt: .8, gras: .16 }, e8_garten_n: { rgb: [10, 16, 44], schlag: .5, kontakt: .8, gras: .16 },
+  // Folge 8, Kulissen Gruppe 1 (Schluessel mit Ansicht geht vor)
+  e8_rummel: { rgb: [44, 24, 58], schlag: .52, kontakt: .74 }, e8_rummel_d: { rgb: [34, 16, 58], schlag: .44, kontakt: .74 }, e8_rummel_x: { rgb: [16, 16, 56], schlag: .42, kontakt: .74 }, e8_oben: { rgb: [44, 24, 58], schlag: .52, kontakt: .74 },
+  e8_stadion: { rgb: [6, 32, 34], schlag: .58, kontakt: .8, gras: .06 }, e8_sportplatz: { rgb: [24, 26, 30], schlag: .56, kontakt: .8, gras: .07 }, e8_bushalt: { rgb: [40, 28, 58], schlag: .54, kontakt: .74 }, e8_bushalt_d: { rgb: [28, 16, 58], schlag: .46, kontakt: .74 },
+  e8_treppe: { rgb: [48, 18, 38], schlag: .5, kontakt: .72 },
   e3e_garten: { rgb: [10, 22, 44], schlag: .5, kontakt: .8, gras: .1 },
   e3c_sportplatz: { rgb: [8, 34, 30], schlag: .56, kontakt: .78, gras: .08 },
   e3c_strasse: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 },
@@ -172,6 +191,7 @@ function setzen(k, p, male, o = {}) {
   q.tiefe(); if (!k.zb) { k.zb = q.zb || (q.zb = new Float32Array(W * H)); k.zb.set(q.z); }
   if (!ebene) { ebene = createCanvas(W, H); halb = createCanvas(W / 2, H / 2); sil = createCanvas(SW, SH); sil2 = createCanvas(SW, SH); weichE = createCanvas(W, H); }
   if (o.schatten !== 0) schatten(k, p, male, o, dx, dy);
+  if (o.umriss && o.umriss.nur) { if (o.umriss.linie) umrisslinie(k, p, male, stelle, o.umriss.linie); return; } // nur der Schattenriss (oder seine Linie), keine Figur
   let e = ebene.getContext('2d'), bl = o.weich || 0; e.setTransform(1, 0, 0, 1, 0, 0); e.globalAlpha = 1; e.clearRect(0, 0, W, H); e.save();
   if (q.schaerfe) { const [f, st] = q.schaerfe, r = Math.max(0, st * (1 - f / p.z) - .12 * st) * .8; if (r > .8 && o.weich === undefined) bl = r; }
   stelle(e); male(e); e.restore(); // unscharf erst als Ganzes (ctx.filter gilt sonst je Einzelform)
@@ -179,6 +199,7 @@ function setzen(k, p, male, o = {}) {
   if (ti || o.licht) { const v = weichE.getContext('2d'), X = v2 => { v2.setTransform(1, 0, 0, 1, 0, 0); v2.globalAlpha = 1; v2.globalCompositeOperation = 'source-over'; };
     if (ti) { X(v); v.clearRect(0, 0, W, H); v.drawImage(ebene, 0, 0); X(e); e.globalCompositeOperation = 'multiply'; e.fillStyle = ti; e.fillRect(0, 0, W, H); e.globalCompositeOperation = 'destination-in'; e.drawImage(weichE, 0, 0); X(e); }
     if (o.licht) { const [lx, ly, lc, la] = o.licht; X(v); v.clearRect(0, 0, W, H); v.drawImage(ebene, 0, 0); v.globalCompositeOperation = 'destination-out'; v.filter = 'blur(3px)'; v.drawImage(ebene, -lx * p.ppm, ly * p.ppm); v.filter = 'none'; v.globalCompositeOperation = 'source-in'; v.fillStyle = lc; v.fillRect(0, 0, W, H); X(v); e.save(); e.setTransform(1, 0, 0, 1, 0, 0); e.globalCompositeOperation = 'source-atop'; e.globalAlpha = la; e.drawImage(weichE, 0, 0); e.restore(); X(e); } }
+  if (o.ton) { const v = weichE.getContext('2d'); v.setTransform(1, 0, 0, 1, 0, 0); v.globalAlpha = 1; v.globalCompositeOperation = 'source-over'; v.clearRect(0, 0, W, H); v.drawImage(ebene, 0, 0); e.save(); e.setTransform(1, 0, 0, 1, 0, 0); e.globalCompositeOperation = 'multiply'; e.fillStyle = o.ton; e.fillRect(0, 0, W, H); e.globalCompositeOperation = 'destination-in'; e.drawImage(weichE, 0, 0); e.restore(); } // o.ton: diese eine Figur einfaerben (steht im Schatten)
   if (o.wand) { // weicher Schatten auf die Flaeche dicht dahinter (Schrank, Wand): [m nach rechts, m nach unten, Staerke]
     const [wx, wy, wa] = o.wand, v = halb.getContext('2d'); v.clearRect(0, 0, W / 2, H / 2); v.filter = `blur(${(.012 * p.ppm).toFixed(1)}px)`; v.drawImage(ebene, wx * p.ppm / 2, wy * p.ppm / 2, W / 2, H / 2); v.filter = 'none'; v.globalCompositeOperation = 'source-in'; v.fillStyle = 'rgb(34,14,52)'; v.fillRect(0, 0, W / 2, H / 2); v.globalCompositeOperation = 'source-over'; ctx.save(); ctx.globalAlpha = wa; ctx.drawImage(halb, 0, 0, W, H); ctx.restore(); }
   if (bl) { const v = weichE.getContext('2d'); v.setTransform(1, 0, 0, 1, 0, 0); v.clearRect(0, 0, W, H); v.filter = `blur(${bl.toFixed(1)}px)`; v.drawImage(ebene, 0, 0); v.filter = 'none'; e = v; }
@@ -198,9 +219,22 @@ function setzen(k, p, male, o = {}) {
   }
   ctx.save(); if (o.alpha !== undefined) ctx.globalAlpha = o.alpha; ctx.drawImage(e.canvas, x0, y0, w, h, x0, y0, w, h); ctx.restore();
 }
+// ---------- Eigener Umriss (o.umriss, siehe ENGINE.md): der Schatten hat eine andere Haltung, Farbe und Lichtquelle als die Figur. Ohne o.umriss rechnet schatten() genau wie immer. ----------
+// { rgb, kraft, kante, sonne: [x, y, z] | [[..], ..], lampe: [x, y, z], karte: false, weit, lift, nur: true, linie: { farbe, px, rand, alpha } }
+let riss = null, riss2 = null, linE = null; const UQ = 2; // Schattenriss doppelt aufgeloest (scharfer Rand)
+function umrisslinie(k, p, male, stelle, li) { // duenne Linie aussen um die Figur
+  if (!linE) linE = createCanvas(W, H); const { farbe = '#4fa8ff', px = 7, rand = 3, alpha = 1 } = li, e = ebene.getContext('2d'), v = weichE.getContext('2d'), l = linE.getContext('2d');
+  for (const c of [e, v, l]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H); }
+  e.save(); stelle(e); male(e); e.restore(); const ring = (c, r, f) => { const n = 28; for (let i = 0; i < n; i++) c.drawImage(ebene, Math.cos(i / n * 2 * Math.PI) * r, Math.sin(i / n * 2 * Math.PI) * r); c.globalCompositeOperation = 'source-in'; c.fillStyle = f; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; };
+  ring(l, px + rand, 'rgba(255,255,255,.5)'); ring(v, px, farbe); l.globalCompositeOperation = 'destination-out'; l.drawImage(weichE, 0, 0); l.globalCompositeOperation = 'source-over'; l.drawImage(weichE, 0, 0); l.globalCompositeOperation = 'destination-out'; l.drawImage(ebene, 0, 0); l.globalCompositeOperation = 'source-over';
+  const c = k.ctx; c.save(); c.globalAlpha *= alpha; c.drawImage(linE, 0, 0); c.restore();
+}
+// Wo schon ein Schatten liegt, zaehlt der dunklere (sonst wuerden sich blauer und normaler Schatten addieren). Nur wirksam, sobald im Bild ein eigener Umriss liegt.
+const schattenlage = k => { if (!k.sk || k.sk.zb !== k.zb) k.sk = { n: new Float32Array(W * H / 4), u: null, zb: k.zb }; return k.sk; };
 // Schlagschatten: von jedem Kulissenpunkt aus zur Sonne schauen; trifft der Strahl die Figur (Schattenriss auf einer Tafel quer zum Licht), wird es dunkler.
 // So faellt der Schatten richtig ueber Boden, Stufen, Moebel und Waende. Dazu Kontaktschatten am Fuss. Wo die Kulisse schon im Schatten liegt, wirkt nur der Kontakt.
 function schatten(k, p, male, o, dx, dy) {
+  const U = o.umriss; if (U) { if (U.sonne && Array.isArray(U.sonne[0])) { for (const sonne of U.sonne) schatten(k, p, male, { ...o, umriss: { ...U, sonne } }, dx, dy); return; } return umrissschatten(k, p, male, o, dx, dy); }
   const q = k.q3, K = q.kam, so = q.F.sonne, sc = sil.getContext('2d'), P = p.P, lift = -dy / p.ppm + (o.lift || 0), st = o.schatten === undefined ? 1 : o.schatten;
   sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, SW, SH); sc.save(); sc.translate(SX, SY); sc.scale(SM / p.ppm, SM / p.ppm); male(sc); sc.restore();
   const s2 = sil2.getContext('2d'); s2.clearRect(0, 0, SW, SH); s2.filter = 'blur(3.2px)'; s2.drawImage(sil, 0, 0); s2.filter = 'none'; const S = s2.getImageData(0, 0, SW, SH).data; for (let i = 3; i < S.length; i += 4) if (S[i]) S[i] = Math.min(255, S[i] * 1.75); // etwas kraeftiger als der Umriss: duenne Beine sollen sichtbar Schatten werfen
@@ -222,8 +256,30 @@ function schatten(k, p, male, o, dx, dy) {
   if (!etwas) return;
   for (let y = 0; y < h; y++) for (let x = 0, i = y * w; x < w; x++, i++) { // 3x3 weich, ohne ueber Figuren oder Tiefenspruenge hinaus Lichthoefe zu machen
     let v = DK[i] * 4; if (x && x < w - 1 && y && y < h - 1) v = (v + 2 * (DK[i - 1] + DK[i + 1] + DK[i - w] + DK[i + w]) + DK[i - w - 1] + DK[i - w + 1] + DK[i + w - 1] + DK[i + w + 1]) / 16; else v /= 4;
+    { const lg = schattenlage(k), g = (y + y0) * (W / 2) + x + x0, v0 = v; if (lg.u && lg.u[g] > 0) v = Math.max(0, (v - lg.u[g]) / (1 - lg.u[g])); if (v0 > lg.n[g]) lg.n[g] = v0; }
     const n = i * 4; A[n] = rgb[0]; A[n + 1] = rgb[1]; A[n + 2] = rgb[2]; A[n + 3] = v * 255;
   }
+  const hc = halb.getContext('2d'); hc.clearRect(0, 0, W / 2, H / 2); hc.putImageData(new ImageData(A, w, h), x0, y0);
+  const c = k.ctx; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.beginPath(); c.rect(0, 0, W, H); c.clip(); c.drawImage(halb, x0, y0, w, h, x0 * 2, y0 * 2, w * 2, h * 2); c.restore();
+}
+// Schatten mit eigener Haltung. `male` ist hier die Ansicht VON DER LICHTQUELLE AUS (dreh 90 = schaut von der Sonne gesehen nach rechts). Haengt am Fusspunkt, knickt an Stufe und Wand von selbst um.
+function umrissschatten(k, p, male, o, dx, dy) {
+  const U = o.umriss, q = k.q3, K = q.kam, P = p.P, st = o.schatten === undefined ? 1 : o.schatten, kd = (U.kraft === undefined ? .62 : U.kraft) * st, lift = -dy / p.ppm + (U.lift || 0); if (kd < .004) return;
+  const sm = SM * UQ, sw = SW * UQ, sh = SH * UQ, sx0 = SX * UQ, sy0 = SY * UQ; if (!riss) { riss = createCanvas(sw, sh); riss2 = createCanvas(sw, sh); }
+  const sc = riss.getContext('2d'); sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, sw, sh); sc.save(); sc.translate(sx0, sy0); sc.scale(sm / p.ppm, sm / p.ppm); male(sc); sc.restore();
+  const s2 = riss2.getContext('2d'); s2.clearRect(0, 0, sw, sh); s2.filter = `blur(${((U.kante === undefined ? 1.2 : U.kante) * UQ / 2).toFixed(2)}px)`; s2.drawImage(riss, 0, 0); s2.filter = 'none'; const S = s2.getImageData(0, 0, sw, sh).data; for (let i = 3; i < S.length; i += 4) if (S[i]) S[i] = Math.min(255, S[i] * 1.5);
+  const mx = dx / p.ppm, fx = P[0] + mx * K[3], fy = P[1] + mx * K[4], La = U.lampe; let so = U.sonne || q.F.sonne || [.4, .6, -.64], D0 = 0, zl = 0; if (La) { so = [fx - La[0], fy - La[1], 0]; D0 = Math.max(.15, Math.hypot(so[0], so[1])); zl = La[2] - P[2]; }
+  const L = Math.hypot(so[0], so[1]) || 1e-3, lx = so[0] / L, ly = so[1] / L, lz = La ? 0 : -so[2] / L, rx = ly, ry = -lx; // rechts, von der Sonne aus gesehen: fest, haengt nicht an der Kamera
+  const hoch = 2 + lift, weit = Math.min(U.weit || (La ? 6 : 9), La ? zl > hoch + .1 ? D0 / (1 - hoch / zl) - D0 : 99 : lz > .03 ? hoch / lz : 99), br = 1.3 * (La ? (D0 + weit) / D0 : 1), B = [];
+  for (const t of [-.3, weit]) for (const w of [-br, br]) for (const h of [-.1, t > 0 ? 2.4 : .2]) { const u = [fx + lx * t + rx * w, fy + ly * t + ry * w, P[2] + h], z = K[9] * (u[0] - K[0]) + K[10] * (u[1] - K[1]) + K[11] * (u[2] - K[2]); if (z < .15) B.push({ x: -9, y: -9 }, { x: 9999, y: 9999 }); else B.push(projekt(K, u)); }
+  const x0 = Math.max(0, Math.floor(Math.min(...B.map(b => b.x)) / 2)), x1 = Math.min(W / 2, Math.ceil(Math.max(...B.map(b => b.x)) / 2)), y0 = Math.max(0, Math.floor(Math.min(...B.map(b => b.y)) / 2)), y1 = Math.min(H / 2, Math.ceil(Math.max(...B.map(b => b.y)) / 2)), w = x1 - x0, h = y1 - y0; if (w < 2 || h < 2) return;
+  const f = 1 / K[12], A = new Uint8ClampedArray(w * h * 4), DK = new Float32Array(w * h), Z = q.z, ZB = k.zb, SO = q.s, rgb = k.frozen ? [30, 52, 92] : U.rgb || [22, 40, 122]; let etwas = 0;
+  const wert = (X, Y) => { const j = Y * W + X, z = Z[j]; if (z > 80 || ZB[j] < z - .02) return 0; const li = U.karte === false ? 3 : SO[j]; if (!li) return 0; const vx = (X + .5 - W / 2) * f, vy = (Y + .5 - H / 2) * f, wx = K[0] + z * (K[3] * vx + K[6] * vy + K[9]) - fx, wy = K[1] + z * (K[4] * vx + K[7] * vy + K[10]) - fy, wz = K[2] + z * (K[5] * vx + K[8] * vy + K[11]) - P[2];
+    const t = wx * lx + wy * ly; if (t < -.04 || t > weit) return 0; let v = wx * rx + wy * ry, hh; if (La) { const e = D0 / (D0 + Math.max(0, t)); v *= e; hh = zl + (wz - zl) * e - lift; } else hh = wz + t * lz - lift;
+    const a0 = sx0 + v * sm, b0 = sy0 - hh * sm; if (!(a0 > 1 && a0 < sw - 2 && b0 > 1 && b0 < sh - 2)) return 0; const i = a0 | 0, m = b0 | 0, a = a0 - i, b = b0 - m, n = (m * sw + i) * 4 + 3, e = (S[n] * (1 - a) + S[n + 4] * a) * (1 - b) + (S[n + sw * 4] * (1 - a) + S[n + sw * 4 + 4] * a) * b; return e / 255 * li / 3 * cl((weit - t) / .4 + (weit < (U.weit || 99) ? 1 : 0)); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = (x + x0) * 2, Y = (y + y0) * 2, d = (wert(X, Y) + wert(X + 1, Y) + wert(X, Y + 1) + wert(X + 1, Y + 1)) / 4 * kd; if (d > .004) { DK[y * w + x] = d; etwas = 1; } }
+  if (!etwas) return; const lg = schattenlage(k); if (!lg.u) lg.u = new Float32Array(W * H / 4);
+  for (let y = 0; y < h; y++) for (let x = 0, i = y * w; x < w; x++, i++) { let v = DK[i]; const g = (y + y0) * (W / 2) + x + x0, alt = Math.max(lg.n[g], lg.u[g]), v0 = v; if (!v) continue; v = Math.max(0, (v - alt) / (1 - alt)); if (v0 > lg.u[g]) lg.u[g] = v0; const n = i * 4; A[n] = rgb[0]; A[n + 1] = rgb[1]; A[n + 2] = rgb[2]; A[n + 3] = v * 255; }
   const hc = halb.getContext('2d'); hc.clearRect(0, 0, W / 2, H / 2); hc.putImageData(new ImageData(A, w, h), x0, y0);
   const c = k.ctx; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.beginPath(); c.rect(0, 0, W, H); c.clip(); c.drawImage(halb, x0, y0, w, h, x0 * 2, y0 * 2, w * 2, h * 2); c.restore();
 }
