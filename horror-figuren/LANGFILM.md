@@ -4,7 +4,7 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Zwei Abschnitte
 **Abschnitt 1, sofort:** Drehbuch und Plan. Danach anhalten.
-**Abschnitt 2, erst wenn `@parent` oder der Nutzer in der Sitzung „weiter“ sagt:** Stimmen, Figuren, Orte, Rendern. Grund: Das Wochenlimit des Nutzers ist bis So 27.12., 17:00 Uhr fast aufgebraucht, und das Stimmen-Guthaben reicht für die langen Filme noch nicht. Bis dahin keine Stimmen erzeugen, nichts rendern, keine Agenten starten.
+**Abschnitt 2, freigegeben am 24.12. vom Nutzer („Die sollen jetzt gebaut werden“):** Figuren, Orte, Requisiten, Ton, Rendern. Stimmen sind fertig (`film/stimme/`, Zweig `claude/affectionate-gates-2uiy6z` oder eigener Zweig). Das Claude-Wochenlimit ist bis So 27.12., 17:00 Uhr fast aufgebraucht: sparsam arbeiten, keine Agenten, nach jedem fertigen Stück committen und pushen, damit bei einer Unterbrechung nichts verloren geht und sofort weitergemacht werden kann.
 
 ## Abschnitt 1
 1. `film/<name>.md`: vollständiges Drehbuch mit jeder gesprochenen Zeile, Figur, Ort, sichtbarer Handlung und Geräusch. Gesprochener Text höchstens 7.000 Zeichen einschließlich Regieanweisungen; der Rest der Zeit lebt von Bild, Stille und Geräusch.
@@ -15,7 +15,12 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Abschnitt 2 (Vorgaben)
 - In Teilen von 60 bis 90 Sekunden bauen, prüfen und rendern, jeden Teil sofort committen, damit bei einer Unterbrechung nichts verloren geht. Langes Rendern im Hintergrund, 4 Prozesse.
-- Stimmen: je Figur wenige Aufnahmen, nie wiederholen, vorher Guthaben prüfen.
+- **Drei Chats je Film (Wunsch des Nutzers, 24.12.: so schnell wie möglich).** Jeder pusht nur auf seinen eigenen Zweig und ändert nur seine eigenen Dateien; Stände werden mit `git fetch` und `git merge` geholt.
+  - **Haupt-Chat** (`claude/langfilm-<name>`): Figuren, Zeitplan, Kamera, Bewegung, Mimik, Griffe, Zusammenbau, Abnahme, Abgabe.
+  - **Chat Orte** (`claude/langfilm-<name>-orte`): alle Orte mit Möbeln und Licht in `web/welten-<name>.js`, exportiert als `WELTEN_<NAME>` in derselben Form wie `WELTEN` in `web/welten.js` (1 Einheit = 1 Meter, Boden y = 0). Bewegliches (Türen, Lampen, Klappen) als benannte Griffe an der Welt (`w.teile.<name>`) mit Drehpunkt an der richtigen Stelle. Je Ort oben als Kommentar: Maße, Standplätze der Figuren, bewegliche Teile.
+  - **Chat Ton und Requisiten** (`claude/langfilm-<name>-ton`): alle Gegenstände, die in die Hand genommen werden oder groß im Bild sind, in `web/requisiten-<name>.js` (je Gegenstand eine Funktion, die eine `THREE.Group` liefert; Ursprung am Greifpunkt; Maße und Greifpunkt als Kommentar), dazu Musik, Geräusche und Mischung in `film/ton-<name>.py`.
+  - **Rendern zu dritt:** Meldet der Haupt-Chat „bereit zum Rendern“ mit Commit und Bildbereich, rendert jeder ein Drittel vom selben Commit und legt sein Stück ohne Ton als Videodatei (unter 90 MB) auf seinen Zweig. Der Haupt-Chat fügt zusammen, legt den Ton darunter und prüft den ganzen Film.
+- Stimmen: je Figur wenige Aufnahmen, nie wiederholen, vorher Guthaben prüfen. Reicht es nicht für den ganzen Film, mit Platzhalter-Stimme fertig bauen und auf das Nachfüllen durch den Nutzer warten; so nie hochladen.
 - Fertige Datei unter 95 MB ins Repo (Grenze von GitHub: 100 MB), Bildqualität dabei ansehen.
 - Nichts hochladen oder einplanen ohne Ja des Nutzers.
 
