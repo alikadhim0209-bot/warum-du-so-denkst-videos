@@ -102,10 +102,13 @@ module.exports = (S, H) => {
   const becher = (o = {}) => ({ p: 'e_becher', voll: 1, s: 1.9, y: 30, ...o });
   const HALT_D = { L: [.1, .3, 'grip', 0, 'front', undefined, .7], R: [-.1, .74, 'relax', 0, 'front', undefined, .4] }, HALT_I = { R: [.1, .3, 'grip', 0, 'front', undefined, .7], L: [-.1, .74, 'relax', 0, 'front', undefined, .4] };
   const TRINK_D = { ...HALT_D, L: [-.3, -.06, 'grip', 0, 'front', undefined, .62] }, TRINK_I = { ...HALT_I, R: [-.3, -.06, 'grip', 0, 'front', undefined, .62] };
-  // Von schraeg vorn saehe die Sitzhaltung wie Stehen aus: kurze baumelnde Beine, etwas weiter hinten auf der Bank. Huefte bleibt auf Sitzhoehe.
-  const vorne = (k, name, platz) => { const hoch = .15, p = E.See.im(V, platz), q = b(platz === 'du' ? -.1 : .1, 0, 0), n = b(0, 0, 0); return { welt: [p[0] + q[0] - n[0], p[1] + q[1] - n[1], p[2] + hoch], seat: E.See.sitzE(k, name, .4 - hoch) }; };
   const du = (k, o = {}) => E.See.sitzt(k, DU, V, 'du', { emo: 'smile', arms: HALT_D, hold: { L: becher() }, ...o });
   const irmi = (k, o = {}) => E.See.sitzt(k, IRMI, V, 'gegenueber', { emo: 'smile', arms: HALT_I, hold: { R: becher() }, look: [0, .12], ...o });
+  // Von vorn im Boot: Oberschenkel kommen auf die Kamera zu (Blick von oben), sonst wirkt die Figur wie stehend
+  const schoss = (k, name) => (c, i) => { const s = Math.sin(i.dreh * D), z = Math.cos(i.dreh * D), L = i.B.leg, w = i.B.lw * 1.16, h = k.E.cast[name].pants || '#33336b'; if (z < .3) return;
+    for (const d of s >= 0 ? [1, -1] : [-1, 1]) { const x = i.hip[0] + d * i.B.tw * .2 * z, y = i.hip[1] - 4, kx = i.hip[0] + d * i.B.tw * .31 * z + s * L * .34, ky = i.hip[1] + L * .27;
+      const r0 = w * .47, r1 = w * .56, dx = kx - x, dy = ky - y, n = Math.hypot(dx, dy), al = Math.atan2(dy, dx), be = Math.acos((r0 - r1) / n);
+      shape(c, q => { q.moveTo(x + Math.cos(al + be) * r0, y + Math.sin(al + be) * r0); q.arc(x, y, r0, al + be, al - be + Math.PI * 2); q.arc(kx, ky, r1, al - be, al + be); q.closePath(); }, shade(h, .06), { lw: 9, shW: 16 }); } };
   const taube = (k, o = {}) => { const u = o.auf === undefined ? 0 : Math.max(0, k.t - o.auf); k.prop('pigeon', { welt: [TAUBE[0], TAUBE[1] + u * 2.2, TAUBE[2]], hoch: .13 + u * 2.0, fly: u > 0 ? 1 : 0, s: 1.05, schatten: 0, tiefe: -.05, flip: o.flip, rot: u > 0 ? -16 : 0 }); };
   // Pflaster am Hals: Punkte der Halslinie (sets/e2d_see.py), Winkel um den Hals; nur, was zur Kamera zeigt
   const HALS = [[1.62, .92, .215], [1.69, 1.1, .2], [1.695, 1.3, .185], [1.6, 1.52, .165], [1.47, 1.72, .15], [1.385, 1.95, .135]], WO = [[0, -70, 20], [0, -20, -35], [1, -100, -30], [1, -42, 40], [2, -65, -8], [3, -95, 35], [3, -30, -30], [4, -60, 25], [5, -80, -20], [0, -165, 15], [1, 172, -35], [2, -150, 30], [3, 178, -12], [4, -160, 35], [5, 170, -25]];
@@ -122,9 +125,9 @@ module.exports = (S, H) => {
   // 17 ein neues Pedal
   see([9, 'neues'], 'e24i', { off: -.12 }, k => { k.weg(.5); du(k, { arms: 'lap', hold: undefined }); const q = k.p3(...b(-.12, .34, .3)); k.fx('stars', { x: q.x, y: q.y, r: 90 }); k.sfx('ding', k.w('Pedal'), .5); });
   // 18 fuenfzig kleine Loecher im Hals
-  see([9, 'und'], 'e24b', { off: -.03 }, k => { k.weg([0, 1, 'lin']); taube(k); du(k, { ...vorne(k, DU, 'du') }); irmi(k); pflaster(k); k.sfx('wind', .2, .25); });
+  see([9, 'und'], 'e24b', { off: -.03 }, k => { k.weg([0, 1, 'lin']); taube(k); du(k, { mid: schoss(k, DU) }); irmi(k); pflaster(k); k.sfx('wind', .2, .25); });
   // 19 Tante Irmi sitzt dir gegenueber
-  see(10, 'e24d', { off: -.05 }, k => { k.mood('ruhig'); k.weg([0, .8, 'lin']); pflaster(k); irmi(k, { ...vorne(k, IRMI, 'gegenueber') }); du(k, { weich: 3 }); });
+  see(10, 'e24d', { off: -.05 }, k => { k.mood('ruhig'); k.weg([0, .8, 'lin']); pflaster(k); irmi(k, { mid: schoss(k, IRMI) }); du(k, { weich: 3 }); });
   // 20 Zwei Becher Kakao: anstossen, dann trinken beide
   see([10, 'Zwei'], 'e24c', { off: -.25 }, k => {
     const t = .5, v = k.kf([[0, .7], [t, .53, 'io'], [t + .3, .53], [t + .6, .62, 'io']]), ort = x => E.See.im(V, [x, .34, .06]), hin = a => ({ ...a, [a === HALT_D ? 'L' : 'R']: [.1, .12, 'grip', 0, 'front', undefined, .95] }); k.weg(1); k.cam([960, 480, 1.16]); taube(k);
@@ -139,7 +142,7 @@ module.exports = (S, H) => {
   // 23b Fuer zwei Leute reicht das
   see([10, 'Für'], 'e24g', { off: .0 }, k => { k.weg(.3); pflaster(k); irmi(k, { overHead: Bart, pitch: [[0, 0], [.55, 0], [.85, .2, 'io'], [1.15, 0, 'io']] }); });
   // 24 Ihr redet
-  see(11, 'e24f', { off: -.05 }, k => { k.weg([0, .7, 'lin']); taube(k); du(k, { ...vorne(k, DU, 'du'), overHead: Bart, hold: undefined, emo: 'smile', talk: plapper(.05, k.d, .24, .7), arms: { L: [.55, .3, 'palm', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] } }); irmi(k, { weich: 3 }); });
+  see(11, 'e24f', { off: -.05 }, k => { k.weg([0, .7, 'lin']); taube(k); du(k, { mid: schoss(k, DU), overHead: Bart, hold: undefined, emo: 'smile', talk: plapper(.05, k.d, .24, .7), arms: { L: [.55, .3, 'palm', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] } }); irmi(k, { weich: 3 }); });
   // 25 den ganzen Nachmittag
   see([11, 'ganzen'], 'e24c', { off: -.05, spaet: 1 }, k => { k.weg([.6, .2, 'lin']); taube(k); irmi(k, { emo: 'smile', talk: plapper(.1, 1.4, .26, .6), arms: { R: [.5, .15, 'open', 0, 'front'], L: [.3, .4, 'open', 0, 'front'] }, hold: undefined }); du(k, { emo: 'joy' }); pflaster(k); });
   // 26 Am Ufer: Quast horcht
@@ -153,12 +156,12 @@ module.exports = (S, H) => {
     du(k, { emo: [[0, 'joy'], [l + .5, 'laugh']] }); pflaster(k); k.sfx('laugh', l, .3); k.sfx('flap', l + .2, .6);
   });
   // 29 Was macht eigentlich mein kaputter Wecker?
-  see(12, 'e24d', { spaet: 1, off: -.1 }, k => { k.mood('gemuetlich'); k.weg([.3, 1, 'lin']); pflaster(k); irmi(k, { ...vorne(k, IRMI, 'gegenueber'), emo: [[0, 'neutral'], [1.4, 'smile']], tilt: [[0, 0], [1.4, 0], [1.9, 5, 'io']] }); du(k, { weich: 3 }); });
+  see(12, 'e24d', { spaet: 1, off: -.1 }, k => { k.mood('gemuetlich'); k.weg([.3, 1, 'lin']); pflaster(k); irmi(k, { mid: schoss(k, IRMI), emo: [[0, 'neutral'], [1.4, 'smile']], tilt: [[0, 0], [1.4, 0], [1.9, 5, 'io']] }); du(k, { weich: 3 }); });
   // Die Taube ist seit dem Lachen weg und erst im Schlussbild zurueck
   // 30 Der war nie kaputt
   see(13, 'e24h', { spaet: 1, off: -.08 }, k => { k.weg(.6); du(k, { emo: 'deadpan' }); });
   // 31 Neun Jahre lang
-  see([13, 'Der', 2], 'e24f', { spaet: 1, off: -.08 }, k => { k.weg([.2, .9, 'lin']); const n = k.w('Neun'); du(k, { ...vorne(k, DU, 'du'), emo: [[0, 'neutral'], [n, 'deadpan']], arms: [[0, HALT_D], [.5, { ...HALT_D, R: [.5, .25, 'palm', 0, 'front'] }], [n + .3, HALT_D]], noblink: true }); irmi(k, { weich: 3 }); });
+  see([13, 'Der', 2], 'e24f', { spaet: 1, off: -.08 }, k => { k.weg([.2, .9, 'lin']); const n = k.w('Neun'); du(k, { mid: schoss(k, DU), emo: [[0, 'neutral'], [n, 'deadpan']], arms: [[0, HALT_D], [.5, { ...HALT_D, R: [.5, .25, 'palm', 0, 'front'] }], [n + .3, HALT_D]], noblink: true }); irmi(k, { weich: 3 }); });
   // 32 Und da hat keiner was gesagt?
   see(14, 'e24g', { spaet: 1, off: -.1 }, k => { k.weg([.2, .8, 'lin']); pflaster(k); irmi(k, { emo: [[0, 'deadpan'], [.9, 'annoyed']], noblink: true }); });
   // 33 Doch. Herr Quast
@@ -166,7 +169,7 @@ module.exports = (S, H) => {
   // 34 Dreihundertmal. Durch die Hecke
   see([15, 'Dreihundertmal'], 'e24c', { spaet: 1, off: -.08 }, k => { k.weg(1); k.cam([960, 480, 1.16]); irmi(k, { emo: 'deadpan', noblink: true }); du(k, { emo: 'deadpan', noblink: true }); pflaster(k); });
   // 35 Schluck Kakao
-  see(16, 'e24d', { spaet: 1, off: -.1 }, k => { const t = k.w('Schluck') - .45; k.weg([.6, 1, 'lin']); pflaster(k); irmi(k, { ...vorne(k, IRMI, 'gegenueber'), emo: [[0, 'deadpan'], [t + .5, 'calm'], [t + 1.55, 'deadpan']], arms: [[0, HALT_I], [t, TRINK_I], [t + 1.35, HALT_I]], overHead: (c, i) => { if (k.t > t + .9) Bart(c, i); } }); du(k, { weich: 3 }); k.sfx('sip', t + .5, .7); });
+  see(16, 'e24d', { spaet: 1, off: -.1 }, k => { const t = k.w('Schluck') - .45; k.weg([.6, 1, 'lin']); pflaster(k); irmi(k, { mid: schoss(k, IRMI), emo: [[0, 'deadpan'], [t + .5, 'calm'], [t + 1.55, 'deadpan']], arms: [[0, HALT_I], [t, TRINK_I], [t + 1.35, HALT_I]], overHead: (c, i) => { if (k.t > t + .9) Bart(c, i); } }); du(k, { weich: 3 }); k.sfx('sip', t + .5, .7); });
   // 36 Dann soll er mich angucken
   see(17, 'e24g', { spaet: 1, off: -.2 }, k => { k.weg([.2, .6, 'lin']); pflaster(k); irmi(k, { emo: 'deadpan', overHead: Bart, noblink: true, look: [0, 0] }); });
   // 37 Schlussbild: steht
