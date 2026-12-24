@@ -5,6 +5,11 @@
 //   falsch.wesen(t, { ort: [x, z, grad], blick: [x, y, z], maul: .3, hals: 0, ... })      // je Bild einmal aufrufen
 //   Die Art (falsch | doppel) erkennt neuesWesen am Modell. Werte bei hals, maul, rutsch, schwarz, y: Zahl, Funktion von t oder Spur [[Zeit, Wert, Dauer], ...]
 //
+// KURZWEG FUER DEN FILM: const { falsch, falsch2, doppel } = await wesenLaden(plan, woerter); const kr = await krallen();
+//   falsch und falsch2 sind Spieler (koerper, arme, gesicht wie gewohnt) mit den zusaetzlichen Optionen unten (maul, hals, rutsch, umdrehen, klettern, weg.art 'rennen' | 'schleichen'). Arme 'haengen' = ihre langen tastenden Arme.
+//   doppel.stelle(t, {art: 'steht|geht|rennt|hocke|sprung|kriecht|liegt|aufgerichtet|taumelt|bueckt|haengt|geisel', ort, y, weg, blick, maul, schwarz, gesicht 0..1, kralle 0..1, ...alles unter DOPPEL}); .obj .kopfW .kopf2W .r
+//     haengt: griff {Left: [x,y,z], Right: [x,y,z]} = Punkte, an denen die aeusseren Haende hangeln (griffK 0..1 blendet), y = Hoehe der Fuesse
+//   kr.durch(w, punkt, richtung, k 0..1, t, quer) Finger durch einen Spalt (Lamelle, Riss im Dach; quer = Laengsrichtung des Spalts, sonst waagerecht) | kr.zu(k) kruemmt | kr.lege(p, F, N) Hand frei legen | kr.obj
 // GEMEINSAM: ort [x, z, grad] (grad 0 = schaut nach +z) | weg {t0, t1, von:[x,z], nach:[x,z] oder punkte:[[x,z],...], gang, an, aus (Sekunden Anlauf/Auslauf), start, blick (Grad)}
 //            blick = Punkt [x,y,z], Funktion oder Spur | emo (Spur wie bei Spieler) | y = Standhoehe | maul 0..1 | rutsch 0..1 | hals 0..1 (bis 60 cm laenger)
 // FALSCH:    weg.gang 'gehen' (wie Mama) | 'schleichen' (langsam, vorgebeugt, haengende lange Arme) | 'rennen' (Arme nach vorn)
@@ -19,7 +24,7 @@
 //            halte [x,y,z]  Punkt, um den die inneren Arme greifen (Geisel) | greif {t0, t1, ziel:[x,y,z]} rechter Vorderarm schlaegt zu und reisst zurueck
 //   Masse: aufrecht 2,7 m, auf allen vieren Ruecken rund 1,6 m, Laenge rund 1,9 m. Ursprung (ort) liegt zwischen Haenden und Fuessen am Boden.
 // Rueckgabe: { kopf, kopf2, mund, haende, fuesse, tempo, auftritt }  (Welt; auftritt = Zahl der Bodenkontakte bisher, fuer Geraeusche)
-import * as THREE from 'three';
+import * as M from '/maschine.js'; import * as THREE from 'three';
 import { Spieler, v, ns, cl, zug, spur, mix, weich } from './bewegung.js';
 const V3 = THREE.Vector3, Q = THREE.Quaternion, E3 = THREE.Euler, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos, UP = new V3(0, 1, 0);
 const zw = (t, a, b) => weich((t - a) / (b - a)), eq = (x, y, z) => new Q().setFromEuler(new E3(x * G, y * G, z * G, 'YXZ')), qw = (b) => { b.updateWorldMatrix(true, false); return b.getWorldQuaternion(new Q()); }, pw = (b) => { b.updateWorldMatrix(true, false); return b.getWorldPosition(new V3()); };
@@ -62,12 +67,14 @@ export const FINGER = { lang: F_([[6, 10, 8], [4, 12, 9], [6, 14, 10], [10, 18, 
 const zuck = (p, s, t, fi) => ({ ...fi, f: fi.f.map((x, i) => x.map((y, j) => y + 7 * ns(t * 1.7 + i * .6 + j * .2, p.s + (s === 'Left' ? 30 : 40) + i))) });   // Finger tasten einzeln
 
 // ============================================================ Die Falsche
-class Falsch {
-  constructor(f, reden, art = {}) { this.f = f; this.p = new Spieler(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); }
-  arme(o, t, x) { const p = this.p, A = o.arme || {}, h = (s, sg) => (tt) => { const a = pw(p.k[s + 'Arm']), y = p.f.obj.rotation.y, R = (...q) => v(...q).applyAxisAngle(UP, y), L = p.ruhe[s + 'ForeArm'].length() + p.ruhe[s + 'Hand'].length(), g = p.gang ? p.gang.arm * -sg * .28 : 0, w = g + .05 * ns(tt * .5, p.s + sg); return { p: a.add(R(sg * .07, -cos(w) * L * .972, sin(w) * L + .06)), F: R(-sg * .04, -1, .20 + w * .6), N: R(-sg, -.1, -.35), pol: R(sg * .5, 0, -1), fi: zuck(p, s, tt, FINGER.lang) }; };
-    p.arme(t, A.L || [[0, x?.L || h('Left', 1)]], A.R || [[0, x?.R || h('Right', -1)]]); }
-  wesen(t, o) {
-    const p = this.p, f = this.f, K = p.k; for (const n of HK.slice(1, 4)) { K[n].quaternion.identity(); }
+class Falsch extends Spieler {
+  constructor(f, reden, art = {}) { super(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); this.p = this; }
+  get obj() { return this.f.obj; }
+  arme(t, L0, R0) { const p = this, x = this.lage_, eigen = (K) => K && !(K.length === 1 && K[0][1] === 'haengen'), h = (s, sg) => (tt) => { const a = pw(p.k[s + 'Arm']), y = p.f.obj.rotation.y, R = (...q) => v(...q).applyAxisAngle(UP, y), L = p.ruhe[s + 'ForeArm'].length() + p.ruhe[s + 'Hand'].length(), g = p.gang ? p.gang.arm * -sg * .28 : 0, w = g + .05 * ns(tt * .5, p.s + sg); return { p: a.add(R(sg * .07, -cos(w) * L * .972, sin(w) * L + .06)), F: R(-sg * .04, -1, .20 + w * .6), N: R(-sg, -.1, -.35), pol: R(sg * .5, 0, -1), fi: zuck(p, s, tt, FINGER.lang) }; };
+    super.arme(t, eigen(L0) ? L0 : [[0, x?.L || h('Left', 1)]], eigen(R0) ? R0 : [[0, x?.R || h('Right', -1)]]); }
+  wesen(t, o) { this.koerper(t, o); this.arme(t, o.arme?.L, o.arme?.R); return this.gesicht(t); }
+  koerper(t, o) {
+    const p = this, f = this.f, K = p.k; if (o.weg?.art && !o.weg.gang) o = { ...o, weg: { ...o.weg, gang: o.weg.art } }; for (const n of HK.slice(1, 4)) { K[n].quaternion.identity(); }
     let hals = wert(o.hals, t), maul = wert(o.maul, t), k = weich(hals / .12), max = 80, bogen = o.halsbogen || [26 * hals, 0, 8 * hals], ziel = punkt(o.blick, t, null), P = { ...o, blick: o.blick === undefined ? undefined : istSpur(o.blick) ? o.blick : [[0, typeof o.blick === 'function' ? o.blick : v(o.blick)]] }, x = null, w = null, r = { tempo: 0, auftritt: 0 };
     if (o.umdrehen) { const u = o.umdrehen, d = u.dauer || 3.4, dr = ((u.nach - u.von + 540) % 360) - 180, a = u.t0 + d * .42; P.ort = [...u.ort, u.von + dr * zw(t, a, u.t0 + d * .96)]; delete P.weg; x = { nach: () => this.umtreten(t, u, d, dr) };
       // Kopf: ruckt kurz an, haelt inne, dreht dann langsam viel zu weit
@@ -75,13 +82,16 @@ class Falsch {
     else if (o.klettern) x = this.klettern(t, o, P, (h, b, m) => { hals = Math.max(hals, h); bogen = b; maul = Math.max(maul, m); k = 1; max = 120; });
     else if (o.weg && o.weg.gang === 'rennen') { w = weg({ an: .35, aus: .05, ...o.weg }); const s = w.s(t), q = w.pos(s); delete P.weg; P.ort = [q.x, q.y, w.grad(t)]; P.rumpf = o.rumpf || [[0, [16, 0, 0, 0, 0, 0]]]; k = Math.max(k, .8); }
     else if (o.weg && o.weg.gang === 'schleichen') { P.weg = { schritt: .50, breit: .9, ...o.weg }; P.rumpf = o.rumpf || [[0, [11, 0, 4, 0, -.035, 0]]]; k = Math.max(k, .85); }
-    p.koerper(t, P);
+    super.koerper(t, P);
     if (w) x = this.rennen(t, w, r); if (x?.nach) x.nach();
     if (o.y) f.obj.position.y = o.y;
     f.obj.updateMatrixWorld(true);
-    const zitt = o.zittern ? (typeof o.zittern === 'function' ? o.zittern(t) : o.zittern) : 0; this.arme(o, t, x);
-    halskette(p, { lang: hals * .60, ziel, k: ziel ? k : 0, bogen, roll: (o.neig0 ?? 0) + 5 * ns(t * .23, p.s) * k, max, wellen: 1.6 + 5 * hals + zitt * 2, t });
-    if (ziel) p.blickW = ziel; const l = p.lippen(t), m = maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0), alt = o.dazu, Fm = f.mimik.bind(f); let mm = null; const fang = p.f; p.f = { mimik: (q) => (mm = q) }; p.gesicht(t, { ...P, dazu: alt }); p.f = fang; mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (1 - cl(maul * 2)); Fm(mm);
+    const zitt = o.zittern ? (typeof o.zittern === 'function' ? o.zittern(t) : o.zittern) : 0, kipp = o.neig && k ? wert(o.neig, t) : 0; this.lage_ = x;
+    halskette(p, { lang: hals * .60, ziel, k: ziel ? k : 0, bogen, roll: (o.neig0 ?? 0) + kipp + 5 * ns(t * .23, p.s) * k, max, wellen: 1.6 + 5 * hals + zitt * 2, t }); if (ziel) p.blickW = ziel; this.g_ = { o, P, maul, r };
+  }
+  gesicht(t) {
+    const p = this, f = this.f, K = p.k, { o, P, maul, r } = this.g_;
+    const l = p.lippen(t), m = maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0), alt = o.dazu, Fm = f.mimik.bind(f); let mm = null; const fang = p.f; p.f = { mimik: (q) => (mm = q) }; super.gesicht(t, { ...P, dazu: alt }); p.f = fang; mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (1 - cl(maul * 2)); Fm(mm);
     f.obj.updateMatrixWorld(true); return { ...r, kopf: p.kopfW, mund: p.mundP(), haende: ['Left', 'Right'].map((s) => pw(K[s + 'Hand'])), fuesse: ['Left', 'Right'].map((s) => pw(K[s + 'Foot'])), spieler: p };
   }
   // Kleine Tritte auf der Stelle: jeder Fuss hebt ab, dreht, setzt auf; Gewicht geht vorher auf das andere Bein
@@ -122,15 +132,24 @@ const HALTUNG = {
   taumeln: { y: 1.17, z: -.46, n: 12, c: 52, r: 7, fz: -.44, fb: .32, hz: .42, hb: .52, k: 0, ax: .14, ay: -1.05, az: .26, ix: .16, iy: .02, iz: .30, kn: .35, ell: .5 },
   buecken: { y: 1.02, z: -.62, n: 66, c: 66, r: 6, fz: -.46, fb: .40, hz: .40, hb: .60, k: 1, ax: .3, ay: -.7, az: .5, ix: .24, iy: .20, iz: .34, kn: .6, ell: 1.1 },
   kriechen: { y: .30, z: -.62, n: 84, c: 2, r: 0, fz: -1.40, fb: .62, hz: .62, hb: .58, k: 1, ax: .3, ay: -.3, az: .8, ix: .34, iy: .42, iz: .16, kn: 2.2, ell: 1.6 },
+  haengt: { y: 1.02, z: -.10, n: 8, c: 22, r: 0, fz: -.34, fb: .22, hz: .42, hb: .52, k: 0, ax: .16, ay: .9, az: .1, ix: .18, iy: .10, iz: .40, kn: .5, ell: .5, luft: .42 },
   geisel: { y: 1.29, z: -.44, n: 2, c: 32, r: 0, fz: -.44, fb: .36, hz: .42, hb: .52, k: 0, ax: .22, ay: -1.0, az: .30, ix: .20, iy: -.10, iz: .50, kn: .2, ell: .5 },
 };
 const GANG = { galopp: { L: 3.5, du: .26, off: [0, .12, .46, .58], hoch: .34, hin: 1 }, schritt: { L: 1.45, du: .66, off: [0, .5, .25, .75], hoch: .17, hin: .3 }, taumeln: { L: 1.05, du: .68, off: [0, .54, .2, .7], hoch: .10, hin: .2 }, kriechen: { L: 1.05, du: .62, off: [.5, 0, 0, .5], hoch: .11, hin: 0 } };
-const mP = (a, b, k) => { const r = {}; for (const q in a) r[q] = mix(a[q], b[q], k); return r; };
+const mP = (a, b, k) => { const r = {}; for (const q in { ...a, ...b }) r[q] = mix(a[q] || 0, b[q] || 0, k); return r; };
 class Doppel {
   constructor(f, reden, art = {}) {
     this.f = f; const K = f.knochen, kA = {}, kB = {}; for (const n in K) if (n.startsWith('B_')) kB[n.slice(2)] = K[n]; else kA[n] = K[n]; this.K = K; const teil = (k, nm) => { const q = { obj: f.obj, knochen: k, netze: f.netze.filter((o) => (nm === 'B') === (o.name.startsWith('B_') || o.name.endsWith('b'))), info: f.info, nm, mimik: (m) => (q.m = m) }; return q; };
     const a = { tempo: 1.1, atem: .34, blinzeln: 11, unruhe: .7, nick: .4, kopf: .6, ...art }; this.fA = teil(kA, 'wA'); this.fB = teil(kB, 'B'); this.A = new Spieler(this.fA, a, reden); this.B = new Spieler(this.fB, a, (reden || []).map((w) => ({ ...w, a: w.a + .045, b: w.b + .05 })));
     this.ruhe = {}; for (const n in K) this.ruhe[n] = K[n].position.clone(); this.schulterY = this.A.w0.RightArm.y - this.A.w0.Hips.y;
+  }
+  get obj() { return this.f.obj; }
+  // Schnittstelle des Haupt-Chats: art statt zustand, kralle und gesicht als Fortschritt 0..1
+  stelle(t, o) {
+    const q = { ...o }, art = wert(o.art, t, 'steht'); q.zustand = o.zustand || { steht: 'vier', geht: 'vier', rennt: 'vier', hocke: 'hocken', sprung: 'vier', kriecht: 'kriechen', liegt: 'kriechen', aufgerichtet: 'aufrecht', taumelt: 'taumeln', bueckt: 'buecken', haengt: 'haengt', geisel: 'geisel' }[art] || 'vier';
+    if (o.weg && art === 'sprung' && !o.sprung) { const p3 = (p) => (p.length > 2 ? p : [p[0], wert(o.y, t), p[1]]); q.sprung = { hoch: .9, ...o.weg, von: p3(o.weg.von), nach: p3(o.weg.nach) }; delete q.weg; } else if (o.weg) q.weg = { ...o.weg, gang: o.weg.gang || { rennt: 'galopp', kriecht: 'kriechen', taumelt: 'taumeln', aufgerichtet: 'taumeln' }[art] || 'schritt' };
+    for (const [n, d] of [['kralle', 4.4], ['gesicht', 3.6]]) if (typeof o[n] === 'number' || typeof o[n] === 'function') { const k = wert(o[n], t); delete q[n]; if (n === 'gesicht') q.rutsch = Math.max(k, wert(o.rutsch, t)); else if (k > 0) q.kralle = { t0: t - k * d, finger: o.finger || 'Index' }; }
+    this.r = this.wesen(t, q); return this;
   }
   haltung(t, z) { z = z || 'vier'; if (typeof z === 'function') z = z(t); if (typeof z === 'string') return HALTUNG[z]; return spur(z.map(([a, n, d]) => [a, HALTUNG[n], d]), t, mP, .9, .05); }
   wesen(t, o) {
@@ -150,6 +169,7 @@ class Doppel {
     // Hinterbeine: A rechts, B links
     const erde = (z, b, sg, T_) => { const q = w ? w.pos(T_.ort) : new THREE.Vector2(pos.x, pos.z), r = v(q.x, 0, q.y).addScaledVector(dir, z).addScaledVector(quer, sg * b); r.y = y; return r; }, fuesse = [], haende = [];
     for (const [sd, sg, Tf] of T) { const p = sg < 0 ? A : B, y0 = p.w0[sd + 'Foot'].y, lahm = tau && sg > 0 ? .35 : 1, z = sp ? v(...(t < sp.t0 ? sp.von : sp.nach)).addScaledVector(dir, h.fz).addScaledVector(quer, sg * h.fb) : erde(h.fz, h.fb, sg, Tf); let pitch = 0; z.y = (sp ? (t < sp.t0 ? sp.von[1] : sp.nach[1]) : y) + y0; const lift = Tf.heb * vn;
+      if (h.luft) { z.y += h.luft * (sg < 0 ? .8 : 1) + .05 * ns(t * .9, sg + 60); z.addScaledVector(dir, .10 * sin(t * 1.9 + sg)); pitch = 38 * cl(h.luft / .3); }
       z.y += lift * g.hoch * lahm; if (lift) { z.addScaledVector(dir, -.22 * g.hin * cl(1 - Tf.q * 1.6) * vn); pitch = mix(62, -8, weich(Tf.q * 1.2)) * lift * (kri ? .3 : 1); } else if (Tf.last > .6 && vn) pitch = 40 * weich((Tf.last - .6) / .4) * vn * (kri ? 0 : 1);
       if (flug) { const q = cl(fu), l = v(0, 0, 0).copy(pos).addScaledVector(dir, mix(-1.42, -.10, zw(q, .30, .95))).addScaledVector(quer, sg * h.fb); l.y = y + mix(.12, .16, q) + .30 * sin(PI * q); z.lerp(l, flug); pitch = mix(pitch, mix(75, 5, zw(q, .3, .95)), flug); }
       const lieg = cl((h.kn - 1) / 1.2); pitch = mix(pitch, 74, lieg); z.y += lieg * .04; const kp = dir.clone().multiplyScalar(1 - lieg * .7).add(v(0, .35 - lieg * .35, 0)).addScaledVector(quer, sg * h.kn); p.kette(sd + 'UpLeg', sd + 'Leg', sd + 'Foot', z, kp); p.fuss(sd, yaw + sg * (9 + 26 * h.kn * .5), pitch); fuesse.push(z); }
@@ -158,6 +178,7 @@ class Doppel {
       let z = { p: hz, F: dir.clone().addScaledVector(quer, sg * .22).add(v(0, -.05 - .9 * roll * cl(1 - Th.q * 1.3) * vn, 0)), N: v(0, -1, 0), pol: quer.clone().multiplyScalar(sg * h.ell).add(v(0, .35, 0)).addScaledVector(dir, -.8), fi: mischF(FINGER.boden, FINGER.klaue, roll * .8) };
       if (h.k < 1) { const sw = vn * .16 * sin(w2 + (sg > 0 ? 0 : PI)) + .04 * ns(t * .5, sg + 8), l = { p: S.clone().addScaledVector(quer, sg * h.ax).add(v(0, h.ay, 0)).addScaledVector(dir, h.az + sw), F: v(0, -1, 0).addScaledVector(dir, .35 + sw), N: quer.clone().multiplyScalar(-sg).addScaledVector(dir, -.3), pol: quer.clone().multiplyScalar(sg * .8).addScaledVector(dir, -1), fi: zuck(p, sd, t, FINGER.lang) }; z = mH(l, z, h.k); }
       if (flug) { const q = cl(fu), l = pos.clone().addScaledVector(dir, mix(.95, 1.15, q)).addScaledVector(quer, sg * mix(.42, .60, q)); l.y = y + mix(1.75, .25, zw(q, .35, 1)); z = mH(z, { ...z, p: l, F: dir.clone().add(v(0, .2 - q * .6, 0)), N: v(0, -1, 0).addScaledVector(dir, .5), fi: FINGER.klaue }, flug); }
+      const gr = o.griff?.[sd] && punkt(o.griff[sd], t); if (gr) { const d = gr.clone().sub(S).normalize(); z = mH(z, { p: gr.clone().addScaledVector(d, -.13), F: d.clone().add(v(0, .3, 0)), N: dir.clone().negate().add(v(0, -.4, 0)), pol: quer.clone().multiplyScalar(sg).addScaledVector(dir, -.5), fi: FINGER.kante }, wert(o.griffK, t, 1)); }
       if (o.greif && sd === 'Right') { const q = o.greif, a = zw(t, q.t0, q.t0 + .16), e = zw(t, q.t1 ?? q.t0 + .5, (q.t1 ?? q.t0 + .5) + .35), k = a * (1 - e), Z = punkt(q.ziel, t), hol = zw(t, q.t0 - .45, q.t0 - .02) * (1 - a); if (hol) z = mH(z, { ...z, p: S.clone().addScaledVector(quer, -.35).addScaledVector(dir, -.10).add(v(0, .45, 0)), F: v(0, 1, 0).addScaledVector(dir, .4), N: dir, fi: FINGER.klaue }, hol); if (k) { const d = Z.clone().sub(S).normalize(); z = mH(z, { ...z, p: Z.clone().addScaledVector(d, -.22), F: d, N: v(0, -1, 0), pol: v(0, 1, 0).addScaledVector(quer, -.6), fi: mischF(FINGER.klaue, FINGER.kante, zw(t, q.t0 + .12, q.t0 + .24)) }, k); } }
       p.schulter = 0; this.zAussen ||= {}; this.zAussen[sd] = z; p.arm(sd, z); haende.push(z.p); }
     f.obj.updateMatrixWorld(true);
@@ -178,7 +199,7 @@ class Doppel {
     for (let i = 1; i <= 10; i++) { const b = K['Fetzen' + i], pq = qw(b.parent), weh = cl(vt * 9 + (flug ? 40 : 0), 0, 72), sw = 9 * ns(t * 1.3 + i * .7, 50 + i) + vn * 12 * sin(2 * w2 + i), ra = eq(weh + sw, yaw * 0, 0), welt = new Q().setFromAxisAngle(UP, yaw * G).multiply(ra).multiply(eq(0, 0, 8 * ns(t * 1.1, 60 + i))); const halb = pq.clone().slerp(welt, .82); b.quaternion.copy(pq.invert().multiply(halb)); }
     // Gesichter
     const maul = wert(o.maul, t), maul2 = wert(o.maul2 ?? o.maul, t - .05), M = {}; for (const [p, fx, pre, z, ma, ru, bl] of [[A, this.fA, '', Z, maul, rA, 0], [B, this.fB, 'B_', Zb, maul2, rB, .3]]) { p.t = t; p.o = { zittern: 0 }; p.e = p.gefuehl(t, o.emo); p.gang = null; p.blickW = z; p.gesicht(t, { dazu: o.dazu, blick: [] }); const m = { ...fx.m }, l = p.lippen(t), auf = cl(ma + (l ? .30 * l.laut * l.kiefer * (.5 + ma) : 0) + (ma > .1 ? .05 * ns(t * 2.3, 70 + bl * 10) : 0)); if (ma > .12) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) m[q] = (m[q] || 0) * (1 - cl(ma * 2)); m.maul = auf; m.rutsch = cl(ru + .03 * ns(t * 1.9, 80 + bl * 10) * (ru > .1 ? 1 : 0), 0, 1.15); for (const q in m) M[pre + q] = m[q]; }
-    M.schwarz = wert(o.schwarz, t); f.mimik(M); f.obj.updateMatrixWorld(true);
+    M.schwarz = wert(o.schwarz, t); f.mimik(M); f.obj.updateMatrixWorld(true); this.kopfW = A.kopfW; this.kopf2W = B.kopfW;
     return { kopf: A.kopfW, kopf2: B.kopfW, mund: A.mundP(), haende, fuesse, tempo: vt, auftritt: g.off.reduce((n, a) => n + Math.max(0, Math.floor(s / L - a + g.du / 2) + 1), 0) };
   }
   // Kralle ziehen: B streckt die linke Hand vor, die innere linke Hand von A greift eine Kralle, zwei Rucke, heraus, zeigen, fallen lassen
@@ -200,4 +221,23 @@ class Doppel {
 }
 function mH(a, b, k) { if (k <= 0) return a; if (k >= 1) return b; const r = (x, y) => { const q = v(x).normalize().lerp(v(y).normalize(), k); return q.lengthSq() < 1e-4 ? v(y) : q.normalize(); }, p = a.p.clone().lerp(b.p, k); p.y += sin(PI * k) * a.p.distanceTo(b.p) * .10; return { p, F: r(a.F, b.F), N: r(a.N, b.N), pol: r(a.pol, b.pol), fi: mischF(a.fi, b.fi, k) }; }
 
+// ============================================================ Krallenhand allein
+// Unterarm und Hand des Doppelwesens. zu(k) 0..1 schliesst die Finger; durch(w, punkt, richtung, k, t): Finger schieben sich in richtung durch einen Spalt an punkt 
+class Krallen {
+  constructor(f, mensch) {
+    this.f = f; const s = this.s = mensch ? 'Right' : 'Left', nah = (n) => (mensch ? !n.startsWith('B_') : n.startsWith('B_')) && n.includes(s) && /Hand|ForeArm|Kralle/.test(n); this.k = {}; for (const n in f.knochen) if (n.startsWith('B_') !== !!mensch) this.k[n.replace(/^B_/, '')] = f.knochen[n]; this.nm = 'krallen';
+    for (const o of f.netze) { if (!o.skeleton || !o.geometry.index) { o.visible = false; continue; } const g = o.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bn = o.skeleton.bones.map((b) => nah(b.name.replace(/mixamorig:?/, ''))), ok = new Uint8Array(si.count); for (let i = 0; i < si.count; i++) { let w = 0; for (let q = 0; q < 4; q++) if (bn[si.getComponent(i, q)]) w += sw.getComponent(i, q); ok[i] = w > .6; } const a = g.index.array, n = []; for (let i = 0; i < a.length; i += 3) if (ok[a[i]] && ok[a[i + 1]] && ok[a[i + 2]]) n.push(a[i], a[i + 1], a[i + 2]); if (!n.length) { o.visible = false; continue; } g.setIndex(n); }
+    this.sp = new Spieler({ obj: f.obj, knochen: this.k, netze: f.netze.filter((o) => o.visible), info: f.info, nm: 'krallen', mimik() {} }, {}, []); this.obj = f.obj; this.k_ = 0; f.obj.visible = false; }
+  zu(k) { this.k_ = k; return this; }
+  // p = Handgelenk, F = Fingerrichtung, N = Handflaeche (Welt)
+  lege(p, F, N, t = 0, fi = null) {
+    const sp = this.sp, s = this.s, sg = s === 'Left' ? 1 : -1; for (const n in this.f.knochen) this.f.knochen[n].quaternion.identity(); this.k[s + 'HandThumb1'].scale.setScalar(1); this.obj.visible = true; this.obj.position.set(0, 0, 0); this.obj.rotation.set(0, 0, 0); this.obj.updateMatrixWorld(true); const f = v(F).normalize(), S = pw(this.k[s + 'Arm']), L = sp.ruhe[s + 'ForeArm'].length() + sp.ruhe[s + 'Hand'].length(), ziel = v(p); this.obj.position.copy(ziel).addScaledVector(f, -L * .985).sub(S); this.obj.updateMatrixWorld(true); sp.schulter = 0;
+    sp.arm(s, { p: ziel, F: f, N: v(N), pol: v(N).negate().addScaledVector(UP, -.4), fi: fi || mischF({ ...FINGER.lang, s: 9 }, FINGER.klaue, this.k_) }); this.obj.updateMatrixWorld(true); return this; }
+  durch(w, punktP, richtung, k, t = 0, quer = null) {   // quer = Richtung, in der der Spalt lang ist (Vorgabe: waagerecht)
+    if (w && this.obj.parent !== w.s) w.s.add(this.obj); const F = v(richtung).normalize(), z = quer ? v(quer).normalize() : Math.abs(F.y) > .8 ? v(1, 0, 0) : new V3().crossVectors(UP, F), N = new V3().crossVectors(z, F).normalize(), reich = this.sp.hand[this.s].m3 + .20, tast = (i) => 5 * ns(t * 1.9 + i * .8, 7 + i), zu = this.k_;
+    // im Spalt liegen die Finger flach uebereinander, erst dahinter kruemmen sie sich
+    const vor = mix(-reich - .02, -this.sp.hand[this.s].lang - .012, k), kr = zw(k, .55, 1), fi = { f: [0, 1, 2, 3].map((i) => [-7 - 13 * kr, -12 + 46 * kr + tast(i) * kr + 14 * zu, -24 + 34 * kr + tast(i + 4) * kr + 14 * zu]), d: [-10, -10], s: 2 + 4 * kr }; if (k <= 0) { this.obj.visible = false; return this; } this.lege(v(punktP).addScaledVector(F, vor), F, N, t, fi); this.k[this.s + 'HandThumb1'].scale.setScalar(.02); this.obj.updateMatrixWorld(true); return this; }   // Daumen bleibt hinter dem Spalt
+}
+export async function krallen(o = {}) { const f = await M.ladeFigur('/modelle/mm-doppel.glb'); return new Krallen(f, o.seite === 'rechts'); }
 export function neuesWesen(f, reden = [], art = {}) { f.nm ||= 'wesen'; return f.info.doppel ? new Doppel(f, reden, art) : new Falsch(f, reden, art); }
+export async function wesenLaden(plan, woerter) { const [a, b, d] = await Promise.all(['falsch', 'falsch', 'doppel'].map((n) => M.ladeFigur(`/modelle/mm-${n}.glb`))); a.nm = 'wesen'; b.nm = 'wesen2'; d.nm = 'doppel'; for (const f of [a, b, d]) f.obj.visible = false; const W = plan && woerter ? woerter(plan, 'wesen') : []; return { falsch: neuesWesen(a, W), falsch2: neuesWesen(b, W, { tempo: 1.4 }), doppel: neuesWesen(d, W) }; }
