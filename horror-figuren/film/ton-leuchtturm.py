@@ -3,28 +3,28 @@ python3 ton-leuchtturm.py <build> <klaenge-ordner> -> roh.wav   (braucht spur_*.
 import json, os, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 B, KL = sys.argv[1], sys.argv[2]; H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; P = json.load(open(H + '/leuchtturm-plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); DA = P['dauer']; N = int(DA*SR); T = np.arange(N, dtype=np.float32)/SR; R = np.random.default_rng(28)
-D = lambda k, d=0.: Z[k]['a'] + d; E = lambda k, d=0.: Z[k]['b'] + d; W = lambda k, i: Z[k]['w'][i]['a']
+D = lambda k, d=0.: Z[k]['a'] + d; E = lambda k, d=0.: Z[k]['b'] + d; W = lambda k, i: Z[k]['w'][min(i, len(Z[k]['w']) - 1)]['a']
 def filt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, 'high', fs=SR, output='sos'), x, axis=0)
     if hi: x = sosfilt(butter(o, hi, 'low', fs=SR, output='sos'), x, axis=0)
-    return x
+    return x.astype(np.float32)
 zeit = lambda d: np.arange(int(d*SR))/SR
 rausch = lambda d: R.standard_normal(int(d*SR))
 def stufen(p, gl=.05):   # Treppenkurve [(t, wert)], kurz geglaettet
     y = np.zeros(N, np.float32)
     for (t, v), (t2, _) in zip(p, p[1:] + [(DA, 0)]): y[int(t*SR):int(t2*SR)] = v
-    n = int(gl*SR); c = np.cumsum(np.pad(y, (n, n), 'edge')); return ((c[2*n:] - c[:-2*n])/(2*n))[:N].astype(np.float32)
+    n = int(gl*SR); c = np.cumsum(np.pad(y, (n, n), 'edge'), dtype=np.float64); return ((c[2*n:] - c[:-2*n])/(2*n))[:N].astype(np.float32)
 def kurve(p): p = np.array(p, float); return np.interp(T, p[:, 0], p[:, 1]).astype(np.float32)
 _c = {}
 def kl(n):
     if n not in _c:
-        x, sr = sf.read(f'{KL}/{n}.ogg'); assert sr == SR, n; x = x if x.ndim > 1 else np.stack([x, x], 1); _c[n] = x/np.abs(x).max()
+        x, sr = sf.read(f'{KL}/{n}.ogg'); assert sr == SR, n; x = x if x.ndim > 1 else np.stack([x, x], 1); _c[n] = (x/np.abs(x).max()).astype(np.float32)
     return _c[n]
-fx = np.zeros((N, 2)); mus = np.zeros((N, 2)); bett = np.zeros((N, 2))
+leer = lambda n=N: np.zeros((n, 2), np.float32); fx = leer(); mus = leer(); bett = leer()
 def leg(t, x, g=1., pan=0., ziel=None):
     ziel = fx if ziel is None else ziel; x = x if x.ndim > 1 else np.stack([x, x], 1); i = int(t*SR)
     if i < 0: x = x[-i:]; i = 0
-    x = x[:max(0, N - i)]; ziel[i:i+len(x)] += x*g*np.array([min(1, 1 - pan), min(1, 1 + pan)])
+    x = x[:max(0, len(ziel) - i)]; ziel[i:i+len(x)] += x*g*np.array([min(1, 1 - pan), min(1, 1 + pan)])
 def hall(x, d=1.2, hell=3500, g=.3, tief=150):
     x = x if x.ndim > 1 else np.stack([x, x], 1); h = np.stack([filt(rausch(d)*np.exp(-zeit(d)*6.9/d), tief, hell) for _ in (0, 1)], 1); h /= np.sqrt((h**2).sum(0)); x = np.pad(x, ((0, int(d*SR)), (0, 0)))
     return x + g*np.stack([fftconvolve(x[:, c], h[:, c])[:len(x)] for c in (0, 1)], 1)
@@ -47,21 +47,20 @@ auf = kurve([[0, 0], [D('REIN1', .05), 0], [D('REIN1', .5), 1], [D('SCHLAG14', .
 ende = D('AUS', .25)
 
 # ---- Stimmen
-def spur(n): x = sf.read(f'{B}/spur_{n}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); return np.pad(x[:N], (0, max(0, N - len(x))))
+def spur(n): x = sf.read(f'{B}/spur_{n}.wav', dtype='float32')[0]; x = x if x.ndim == 1 else x.mean(1); return np.pad(x[:N], (0, max(0, N - len(x))))
 S = {n: spur(n) for n in ('enno', 'jette1', 'spaet', 'tom', 'xtom', 'funk')}
-def fen(*ab): m = np.zeros(N, np.float32); [m.__setitem__(slice(int((a - .02)*SR), int((b + .02)*SR)), 1) for a, b in ab]; return m
 tuer = lambda x: filt(x, 110, 780, 2)*1.9 + filt(x, 1500, 3200)*.10   # durch die schwere Tuer
-fern = {'jette1': [(D('J0', -.1), E('J0', .1))] + [(D('J1', -.1), E('J1', .1))], 'tom': [(D('T1', -.1), E('T1', .1)), (D('T2', -.1), E('T2', .1))], 'xtom': [(D('X0', -.1), E('X0', .1)), (D('T0', -.1), E('T0', .1))]}
-st = np.zeros((N, 2)); raum = {'stube': (.35, 3800, .10), 'steg': (.25, 2500, .03), 'schacht': (2.3, 3000, .34), 'lampe': (1.1, 4500, .20)}; PAN = dict(enno=.06, jette1=-.04, spaet=-.03, tom=.08, xtom=0, funk=.10)
-for n, x in S.items():
-    if n == 'funk': y = np.tanh(filt(x, 420, 2900, 4)*4)*.34; st += np.stack([y*(1 - PAN[n]), y*(1 + PAN[n])], 1); continue
-    if n == 'xtom': st += hall(tuer(x), .5, 1200, .12)[:N]; continue
-    f = fen(*fern.get(n, [])) * im['stube']; nah = x*(1 - f); y = np.zeros((N, 2))
-    for o, (d, h, g) in raum.items(): y += hall(nah*im[o], d, h, g)[:N]
-    y += hall(tuer(x*f), .4, 1200, .10)[:N]; st += y*np.array([1 - PAN[n], 1 + PAN[n]])
-# T0 (derselbe Ruf am Schluss) liegt in tom oder xtom; Kamera ist draussen, er drinnen -> gedaempft
-i0, i1 = int(D('T0', -.05)*SR), int(E('T0', .1)*SR)
-if np.abs(S['tom'][i0:i1]).max() > .01: st[i0:i1] = hall(tuer(S['tom'][i0:i1]), .5, 1200, .12)[:i1-i0]
+raum = {'stube': (.35, 3800, .10), 'steg': (.25, 2500, .03), 'schacht': (2.3, 3000, .34), 'lampe': (1.1, 4500, .20)}; PAN = dict(enno=.06, jette1=-.04, spaet=-.03, tom=.08, xtom=0, funk=.10); st = leer()
+for k, z in Z.items():   # Zeile fuer Zeile: Raumklang nach Kamera-Ort, hinter der Tuer gedaempft
+    if not z.get('w'): continue
+    i0, i1 = max(0, int((z['a'] - .12)*SR)), min(N, int((z['b'] + .25)*SR)); n = max(S, key=lambda q: float((S[q][i0:i1]**2).sum())); x = S[n][i0:i1]
+    if n == 'funk': y = np.tanh(filt(x, 420, 2900, 4)*4)*.34; leg(i0/SR, np.stack([y]*2, 1), 1, PAN[n], st); continue
+    if k in ('X0', 'T0'): leg(i0/SR, hall(tuer(x), .5, 1200, .12), 1, 0, st); continue
+    f = im['stube'][i0:i1] if k in ('J0', 'J1', 'T1', 'T2') else np.zeros(len(x), np.float32)
+    for o, (d, h, g) in raum.items():
+        q = x*(1 - f)*im[o][i0:i1]
+        if np.abs(q).max() > 1e-4: leg(i0/SR, hall(q, d, h, g), 1, PAN[n], st)
+    if f.max() > 0: leg(i0/SR, hall(tuer(x*f), .4, 1200, .10), 1, PAN[n], st)
 # Echo im Funk: dieselbe Aufnahme, zerhackt, nur die Uhrzeiten
 tele = lambda x: np.tanh(filt(x, 480, 2600, 4)*6)*.30
 tE = D('ECHO', .45)
@@ -69,9 +68,9 @@ for (a, b), t in zip(((W('S8', 7) - .03, W('S8', 10) - .04), (W('S8', 14) - .03,
     x = tele(S['spaet'][int(a*SR):int(b*SR)]); n = len(x); m = np.repeat(R.random(n//1700 + 1) > .13, 1700)[:n]; m = np.convolve(m, np.ones(200)/200, 'same'); leg(tE + t, np.stack([x*m]*2, 1), 1., .10, st)
 
 # ---- Wetter: mehrere Aufnahmen in wechselnden Stuecken ueberblendet, damit nichts als Schleife hoerbar wird
-def bettspur(namen, saat, lg=11., ueb=3.5):
-    r = np.random.default_rng(saat); y = np.zeros((N, 2)); t = -2.; k = 0
-    while t < DA:
+def bettspur(namen, saat, lg=11., ueb=3.5, dau=DA):
+    r = np.random.default_rng(saat); y = leer(int(dau*SR)); t = -2.; k = 0
+    while t < dau:
         x = kl(namen[k % len(namen)]); x = x/np.sqrt((x**2).mean()); d = min(len(x)/SR - .1, lg + 4*r.random()); a = r.random()*(len(x)/SR - d); s = x[int(a*SR):int((a + d)*SR)].copy(); u = int(ueb*SR); ra = np.sin(np.linspace(0, np.pi/2, u))[:, None]; s[:u] *= ra; s[-u:] *= ra[::-1]
         if r.random() > .5: s = s[:, ::-1]
         leg(t, s, 1, 0, y); t += d - ueb; k += 1
@@ -82,14 +81,13 @@ c = lambda k: k[:, None]
 nurfunk = kurve([[0, 1], [D('ECHO', -.2), 1], [D('ECHO', .2), .45], [D('S9'), .6], [D('S10'), 1], [D('RUECKEN'), 1], [DA, 1]])
 bett += c(im['steg'])*(wind*.030 + meer*.042) + c(im['stube']*nurfunk)*(drin*.014 + regen*.0050 + c(auf)*(wind*.018 + meer*.020)) + c(im['schacht'])*(filt(wind, 90, 900)*.020) + c(im['lampe'])*(wind*.013 + regen*.011 + filt(meer, None, 900)*.010)
 gal = stufen([(0, 0.), (D('GALERIE'), 1.), (D('DREHT7'), .55), (D('STIEFEL'), .0)], .05); bett += c(gal)*(wind*.020 + meer*.016)
-ticken = bettspur(['turm_ticken'], 11, 6., .02)   # nur Vorlage: das Ticken legen wir selbst im Sekundentakt
 for s in np.arange(29.0, 569, 1.0):   # Wanduhr: ein Tick je Sekunde, nur in der Stube; um vier Uhr steht sie
     if ORT(s) == 'stube' and s < ende and not (D('REIN1') < s < D('UHRSTELL', 2.3)) and not (D('VIER', .3) < s < D('SCHLAG94', 2.2)) and not D('FINGER') < s < D('SPRUNG1', .4):
         q = int(s) % 2; laut = 2.4 if D('WARTEN', .3) < s < D('ATMET') else 1.; an(s, 'wanduhr', (1.08, 3.08, 5.08, 7.10)[int(s*7) % 4], .035*laut, .25, .16, (1., .94)[q], 5200)
 for a, b, g in ((D('RUHE', -.5), D('SPRUNG1', .4), .030), (D('STUBE4'), D('KNARR'), .022), (D('OFEN'), D('SCHLAG3', 3.5), .085), (D('FOTO8'), D('ECHO'), .022), (D('TOMALLEIN'), ende, .024)):   # Ofen
-    x = bettspur(['turm_ofen'], int(a), 9, 1.5)[:int((b - a)*SR)]; e = int(.4*SR); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-e:] *= np.linspace(1, 0, e)[:, None]; leg(a, x*.35, g, -.35)
+    x = bettspur(['turm_ofen'], int(a), 9, 1.5, b - a); e = int(.4*SR); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-e:] *= np.linspace(1, 0, e)[:, None]; leg(a, x*.35, g, -.35)
 for a, b, g in ((D('OBEN1'), D('SICHERUNG', 1.0), 0), (D('LINSE', .35), D('AMFUNK', -.03), .05), (D('HOCH5', 4.7), D('RUNTER', -.03), .035), (D('GALERIE'), D('OFEN', -.03), .028)):   # Linse dreht
-    if g: x = bettspur(['turm_linse'], int(a) + 1, 5, 1.)[:int((b - a)*SR)]; e = int(.6*SR); x[:e] *= np.linspace(0, 1, e)[:, None]; leg(a, x*.35, g)
+    if g: x = bettspur(['turm_linse'], int(a) + 1, 5, 1., b - a); e = int(.6*SR); x[:e] *= np.linspace(0, 1, e)[:, None]; leg(a, x*.35, g)
 
 # ---- Klopfen: immer dieselben drei Schlaege
 HIEB = [D('KLOPF1', .55), D('KLOPF1', 1.35), D('KLOPF1', 2.15), D('J0', -.42), D('J1', -.25), D('J1', 2.2), D('DREI6', .25), D('DREI6', 1.05), D('DREI6', 1.85), D('X0', 1.95), D('WEICHT', .5), D('DREI8', .25), D('DREI8', 1.05), D('DREI8', 1.85), D('T1', -.38), D('T2', -.25), D('DREI10', .2), D('DREI10', 1.0), D('DREI10', 1.8), D('T0', 2.0)]
@@ -168,7 +166,7 @@ for t, g in ((9.2, .16), (D('STEGLEER', 1.2), .20), (D('STEG6', .6), .26), (D('G
 
 # ---- Musik: tiefer Dauerton, Spannung, Motiv fuer Lene (vier Toene, erst am Schluss vollstaendig)
 stk = kurve([[0, .5], [D('J0'), .7], [D('WELLE1'), 1.0], [D('RIEGEL1'), .8], [D('E2'), .45], [D('SCHLAG12'), .7], [D('E6', 1), .45], [D('SCHLAG13'), .7], [D('SCHLAG14', .5), 1.1], [D('SCHLAG14', .9), .3], [D('GIBTNACH'), .7], [D('RUHE', -.5), .5], [D('RUHE'), .12], [D('J11'), .2], [D('SCHRIFT'), .55], [D('FINGER'), .8], [D('SPRUNG1', .3), 1.0], [D('TREPPE1'), .7], [D('LINSE', .4), .35], [D('AMFUNK'), .2], [D('F2'), .4], [D('F3'), .8], [D('RIEGEL2'), .8], [D('STUBE4'), .3], [D('WARTEN'), .5], [D('WARTEN', 4.6), .8], [D('ATMET'), .15], [D('PFIFF'), .1], [D('KLIRR', .2), 1.0], [D('J22'), .8], [D('SPUREN'), .7], [D('ENDE5'), .9], [D('J24'), .4], [D('J25'), .7], [D('SCHRITTE'), 1.0], [D('RENNT'), 1.3], [D('STEG6'), .6], [D('DREI6', -.1), .25], [D('DREI6', .3), 1.1], [D('S1'), .7], [D('WELLE6'), 1.1], [D('LEER6'), .6], [D('ZU7'), .9], [D('WIE5'), .8], [D('S2'), .6], [D('S3'), .9], [D('ROT'), .8], [D('S4'), .5], [D('SCHLAG3'), .9], [D('FOTO8'), .35], [D('LISTE'), .7], [D('S7'), .8], [D('S8'), .5], [W('S8', 24), .8], [D('WARNT'), .5], [D('TROPFEN'), .3], [D('ERSTARRT'), 1.0], [D('ECHO', .3), .3], [D('S9'), .5], [D('S10'), 1.2], [D('VIER', .3), 1.4], [D('VIER', .5), .3], [D('DREI8'), .9], [D('S11'), .6], [D('WELLE9'), 1.1], [D('STILL9'), .3], [D('RIEGEL9'), .8], [D('T3'), .5], [D('S15'), .4], [D('T6'), .3], [D('LANGE'), .35], [D('SCHLAG93'), .7], [D('S17'), .5], [D('SCHLAG94', .5), 1.1], [D('STEG10'), .3], [D('DREI10', .2), 1.0], [D('ERKENNT'), .8], [D('GEHT10'), .35], [D('LICHT10'), .25], [D('TOMALLEIN'), .3], [D('T8'), .5], [D('SEITE10'), 1.0], [D('AUS'), 1.5], [ende, 0], [DA, 0]])
-def drone(s): return sum(np.sin(2*np.pi*f*(1 + .0011*s)*T + s*2 + 2.2*np.sin(2*np.pi*v*T + s))*g for f, v, g in ((36.7, .05, .9), (55., .07, .7), (73.4, .09, .5), (82.4, .11, .22), (110., .13, .22), (116.5, .06, .12), (164.8, .10, .06)))
+def drone(s): return sum(np.sin(2*np.pi*f*(1 + .0011*s)*np.arange(N)/SR + s*2 + 2.2*np.sin(2*np.pi*v*T + s))*g for f, v, g in ((36.7, .05, .9), (55., .07, .7), (73.4, .09, .5), (82.4, .11, .22), (110., .13, .22), (116.5, .06, .12), (164.8, .10, .06)))
 mus += np.stack([np.tanh(drone(s)*.8)*stk*.050 for s in (0, 1)], 1)
 def streich(t, fs, d, auf_=.1, ab=.4, g=.05, zit=.004, hell=3400):
     q = zeit(d); y = np.zeros((len(q), 2))
@@ -193,7 +191,7 @@ for d in (1.35, 2.15, 2.95): hieb(ende + d, .5)   # nach dem Schwarz: es klopft
 
 # ---- Mischung: Umgebung weicht der Stimme
 h = np.sqrt(np.clip(filt(st.mean(1)**2, None, 10), 0, None)); duck = 1 - .55*np.clip(h/.05, 0, 1); duck = filt(duck, None, 5) if False else np.convolve(duck[::48], np.hanning(121)/60, 'same'); duck = np.interp(T, np.arange(len(duck))*48/SR, duck)
-aus = kurve([[0, 1], [ende, 1], [ende + .04, 0], [DA, 0]]); m = st*.95 + c(aus)*(mus*c(duck) + bett*c(.35 + .65*duck)) + fx*c(.45 + .55*duck)
+del wind, meer, regen, rau; aus = kurve([[0, 1], [ende, 1], [ende + .04, 0], [DA, 0]]); m = st*.95 + c(aus)*(mus*c(duck) + bett*c(.35 + .65*duck)) + fx*c(.45 + .55*duck)
 m = filt(m, 28); k = int(.5*SR); m[-k:] *= np.linspace(1, 0, k)[:, None]; m = np.tanh(m*1.4)/1.4; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT')
 q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sb = lambda x: filt(x.mean(1), 300, 4000); a, b = sb(st*.95), sb(c(aus)*(mus*c(duck) + bett*c(.35 + .65*duck)) + fx*c(.45 + .55*duck)); cut = lambda x, t0, t1: x[int(t0*SR):int(t1*SR)]
 print('Stimme %.1f  Musik %.1f  Bett %.1f  Effekte %.1f  Spitze %.2f' % (q(st), q(mus), q(bett), q(fx), np.abs(m).max()))
