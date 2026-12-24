@@ -13,7 +13,7 @@ def lea():         # Fahrgast: blass, lange nasse schwarze Haare, roter Mantel
 def fahrer():      # Taxifahrer, 62: rundlich, olivbraune Haut, dichter schwarzgrauer Schnauzer, Schiebermuetze, Lederweste
     f = Figur(dict(name='Der Taxifahrer', makro=dict(gender=1, age=.72, muscle=.5, weight=.78, height=.42), form={**GROSS, 'head/head-round': .7, 'head/head-fat-incr': .5, 'nose/nose-hump-incr': .9, 'nose/nose-volume-incr': .9, 'nose/nose-scale-horiz-incr': .3, 'lr:eyes/eye-bag-incr': 1.1, 'chin/chin-width-incr': .5, 'lr:ears/ear-scale-incr': .7}, farben=dict(haut='#c08f6c', lippe='#8f5648', wange='#b0705a', ringstark=.9, ring='#5e3f42')))
     f.striche_gesicht(falten=2, ringe=2, stirn=2, brauen=.10, braue='#2c2826').augen(rp=.11, ri=.37, iris='#4a2f1c').mund(zahn='#e8dfc6')
-    f.haar(dict(stirn=52, pony=46, seite=-10, hinten=-32, dicke=.07, farbe='#4d4a4a', reihen=2, breite=12, wild=.7)); schwarzbart(f); schweiss(f)
+    f.haar(dict(stirn=52, pony=46, seite=-10, hinten=-32, dicke=.07, farbe='#4d4a4a', reihen=2, breite=12, wild=.7)); schwarzbart(f)
     f.kleid('toigo_wool_pants', ['#2b2620']).kleid('shoes03', ['#15110f']).kleid('toigo_fisherman_sweater', ['#3f6f8f'], lift=.08, falten=.04)
     h = f.g('Hips')[1]; o = f.g('Neck')[1]
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', ab=.55) & (V[:, 1] > h - .45) & (V[:, 1] < o - .25) & (abs(V[:, 0]) < 1.75), .28, '#5a3a22', glatt=6, falten=.02, weg=False)

@@ -54,15 +54,15 @@ def rauschfunk(d, auf=1): x = filt(rausch(d), 700, 3200); return x*np.minimum(1,
 klick = lambda f=1500: hall(lang(filt(rausch(.03)*np.exp(-zeit(.03)*160), f, 8000) + ton(f*1.3, .03, 90)*.3, .1), .1, 6000, .2)
 leg(0, schlag(46, 2.0, .3), .34); leg(.02, hall(lang(filt(rausch(.16)*np.exp(-zeit(.16)*26), 60, 1400), .4), .3, 2000, .3), .42, -.5)   # Wagentuer faellt zu
 leg(w('T0', 0) - .08, schlag(42, 1.8, .2), .28); leg(w('T0', 0) - .08, streich([233, 247], 2.2, .1, 1.6), .045, 0, mus)
-leg(a('GURT', -.05), stoff(.7), .16, -.3); leg(a('GURT', .1), filt(rausch(.5)*(.5 + .5*np.sin(2*np.pi*44*zeit(.5)))*np.hanning(int(.5*SR)), 900, 5000), .07, -.3); leg(a('GURT', .55), klick(1300), .60, -.3); leg(a('GURT', .58), klick(900), .5, -.3)
+leg(a('GURT', -.05), stoff(.7), .16, -.3); leg(a('GURT', .50), filt(rausch(.95)*(.5 + .5*np.sin(2*np.pi*38*zeit(.95)))*np.hanning(int(.95*SR)), 900, 5000), .09, -.3); leg(a('GURT', .34), klick(1800), .20, -.3); leg(a('GURT', 1.66), klick(1300), .60, -.3); leg(a('GURT', 1.69), klick(900), .5, -.3)
 leg(a('L2', -.1), stoff(.5), .14, -.3); leg(w('L2', 4) - .3, atem(.45), .045, -.2)
 leg(w('L3', 0) - .1, stoff(.3), .08, -.2)
 leg(a('FUNK', .05), klick(1100), .35); leg(a('FUNK', .08), rauschfunk(a('Z0') - a('FUNK') + .1), .055); leg(a('Z0'), rauschfunk(e('Z0') - a('Z0') + .15), .010); leg(e('Z0', .1), rauschfunk(.25), .045); leg(w('Z0', 6), schlag(40, 1.8, .2), .28)
 leg(a('T3', -.24), klick(1500), .45); leg(a('T3', .17) if False else w('T3', 1) - .2, klick(1200), .35)
 leg(w('T3', 3) - .05, schlag(38, 2.2, .3), .44); leg(w('T3', 3), streich([220, 233, 311], 2.8, .3, 1.6), .070, 0, mus)
 leg(a('BLICK', .05), stoff(.4), .08); leg(a('BLICK', .05), schlag(44, 1.6, .1), .22); leg(w('T6', 4) - .06, schlag(36, 2.4, .4), .48); leg(w('T6', 4), streich([208, 220, 311, 330], 2.6, .05, 1.8, .006, 4200), .075, 0, mus)
-for k in range(5): leg(a('ABBIEGEN', -.5) + k*.42, klick(1000 if k % 2 else 1350), .22, .2)   # Blinker
-leg(a('ABBIEGEN', .55), filt(rausch(1.1)*np.hanning(int(1.1*SR)), 500, 2600)*.7 + np.sin(2*np.pi*np.cumsum(640 + 40*np.sin(2*np.pi*3*zeit(1.1)))/SR)*np.hanning(int(1.1*SR))*.06, .13, -.2)
+for k in range(9): leg(a('ABBIEGEN', -.5) + k*.42, klick(1000 if k % 2 else 1350), .22, .2)   # Blinker
+leg(a('ABBIEGEN', 1.9), filt(rausch(1.1)*np.hanning(int(1.1*SR)), 500, 2600)*.7 + np.sin(2*np.pi*np.cumsum(640 + 40*np.sin(2*np.pi*3*zeit(1.1)))/SR)*np.hanning(int(1.1*SR))*.06, .13, -.2)
 leg(w('L8', 6) - .06, schlag(42, 1.6, .7), .40); leg(a('T8', -.06), schlag(38, 1.6, .5), .34)
 for o in (0, .14, .29, .42, .58, .72, 1.05, 1.2, 1.36, 1.6, 1.75): leg(a('RUETTELN', .02) + o, filt(rausch(.10)*np.exp(-zeit(.10)*50), 180, 3200) + ton(320, .1, 45)*.4, .34*(.7 + .4*R.random()), -.6)
 leg(a('RUETTELN'), schlag(42, 1.8, .6), .40); leg(w('L9', 5) - .08, schlag(40, 2.0, .6), .42); leg(a('L9'), streich([233, 247, 262, 349], e('L9') - a('L9') + .2, .5, .3, .012, 5000), .075, 0, mus)
