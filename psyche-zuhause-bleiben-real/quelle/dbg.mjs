@@ -1,0 +1,6 @@
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import {execFileSync} from 'child_process';
+const PW=createRequire(execFileSync('npm',['root','-g']).toString().trim()+'/x.js')('playwright');const R=import.meta.dirname;
+const typ={'.js':'text/javascript','.html':'text/html','.json':'application/json','.ttf':'font/ttf'};
+const srv=http.createServer((q,r)=>{const f=path.join(R,q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':typ[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);await new Promise(r=>srv.once('listening',r));
+const b=await PW.chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:480,height:270}});p.on('console',m=>/GPU stall|GL Driver|favicon|404/.test(m.text())||console.log(m.text().slice(0,3000)));p.on('pageerror',e=>console.log('FEHLER',e.stack.slice(0,900)));await p.goto(`http://localhost:${srv.address().port}/film/film.html?w=480&h=270`);await p.waitForFunction('window.ok');
+await p.evaluate(`bild(${process.argv[2]})`);console.log(await p.evaluate(process.argv[3]));await b.close();srv.close();process.exit(0)
