@@ -1,11 +1,11 @@
 // Kapitel 23 ufer: das ruhige Gespraech. DU auf der Parkbank (ein Schuh, ein Socken, Decke), Irmi gegenueber auf ihrem mitgebrachten Klappstuhl.
 // Kamera immer auf der Seite -x: Irmi links, DU rechts. Fahrten: sets/fahrten/e2d_see_e23.py
-const DU = 'du13', IRMI = 'irmimantel', QUAST = 'quastangel', PELIN = 'pelin', MAMA = 'mama';
+const DU = 'du13', IRMI = 'irminass', QUAST = 'quastangel', PELIN = 'pelin', MAMA = 'mama';
 module.exports = (S, H) => {
   const E = require('./_teil_e')(S, H), { P, rnd, shape, line, rr, ell, poly, smooth, shade } = H, R = require('../../engine/rig');
   const D = Math.PI / 180, U = (ab, f, g, o = {}) => S(ab, 'e2d_see_leer', { fahrt: 'e2d_see_' + f, ...o }, g);
   // ---------- Orte ----------
-  const BANK = [-6.35, -5.17, .566], STUHL = [-6.25, -3.6, .445], QP = [-4.25, -4.95, .54], PP = [-4.75, -4.05, .47], MP = [3.4, -3.3, .393], MITTE = [-6.3, -4.4];
+  const BANK = [-6.35, -5.17, .566], STUHL = [-6.25, -3.6, .445], QP = [-4.25, -4.95, .54], PP = [-4.75, -4.18, .48], MP = [3.4, -3.3, .393], MITTE = [-6.3, -4.4];
   // ---------- Requisiten ----------
   const reg = (n, f) => { if (!P.names().includes(n)) P.reg(n, f); };
   const DECKE = '#5fb0d8';
@@ -17,13 +17,15 @@ module.exports = (S, H) => {
   reg('ufer_stoepsel', c => { shape(c, rr(-11, -17, 22, 34, 10), '#ffb13d', { lw: 6, shW: 7 }); });
   reg('ufer_stuhlzu', c => { for (const x of [-52, 52]) { line(c, [[x, -190], [x * .8, 190]], 17); line(c, [[x, -190], [x * .8, 190]], 8, '#9aa5b3'); } shape(c, rr(-60, -180, 120, 150, 10), '#d9527a', { shW: 16 }); shape(c, rr(-54, -10, 108, 120, 10), '#d9527a', { shW: 16 }); });
   // ---------- Nass, ein Schuh, ein Socken ----------
-  // Die Figur zeichnet ihre Fuesse nacheinander; der behind-Haken merkt sich den Drehwinkel, der Fuss d = +1 bekommt statt des Schuhs einen Socken.
-  const nassDu = (cast, extra = {}) => { const id = DU + '_ufer' + (extra.nr || ''), z = { n: 0, c: null, w: 0 }; if (cast[id]) return id; const b = cast[DU], sp = { ...b, ...(b.hairC ? { hairC: shade(b.hairC, -.28) } : {}), top: shade(b.top || '#ff8a1f', -.2), pants: shade(b.pants || '#33336b', -.22), ...extra }, schuh = b.shoes || '#ff7a3d', sole = b.sole;
+  // Nasse (dunklere) Fassung von dusocke bzw. DU mit vier Jahren (trocken, beide Schuhe).
+  // Der Socken der Engine hat Schuhform mit Sohle und liest sich in der Nahaufnahme als weisser Schuh. Darum hier ein echter Socken in derselben Farbe:
+  // rig2 fragt je Fuss zweimal nach shoes und zuletzt, schon im Koordinatensystem des Fusses, nach shoeC2; dort wird er darueber gezeichnet. merke = behind-Haken.
+  const nassDu = (cast, klein) => { const id = DU + (klein ? '_vier' : '_nass'); if (cast[id]) return id; const b = cast[klein ? DU : 'dusocke']; if (klein) { cast[id] = { ...b, build: 'toddler', h: 1.02 }; return id; }
+    const z = { n: 0, c: null, w: 0 }, f = b.socke || '#f4efe2', sp = { ...b, socke: undefined, hairC: shade(b.hairC, -.28), top: shade(b.top, -.2), pants: shade(b.pants, -.22) }, schuh = b.shoes || '#ffffff';
     const fuss = () => { const s = Math.sin(z.w * D), nah = s >= 0 ? -1 : 1, r = Math.abs(s) < .12 ? [-1, 1] : [-nah, nah]; return r[Math.max(0, Math.min(1, Math.ceil(z.n / 2) - 1))]; };
-    if (extra.nr) { cast[id] = sp; return id; }
-    Object.defineProperties(sp, { shoes: { enumerable: true, get() { z.n++; return fuss() > 0 ? '#ffffff' : schuh; } }, sole: { enumerable: true, get() { return sole; } },
+    Object.defineProperties(sp, { shoes: { enumerable: true, get() { z.n++; return fuss() > 0 ? f : schuh; } },
       shoeC2: { enumerable: true, get() { if (fuss() < 0 || !z.c) return b.shoeC2; const w = z.w * D, q = Math.abs(Math.sin(w) + .45 * Math.abs(Math.cos(w)) * (Math.cos(w) < 0 ? -1 : 1)), L = q < .45 ? .3 + .32 * q / .45 : .62 + .38 * Math.min(1, (q - .45) / .5), c = z.c;
-        shape(c, smooth([[-31, -62], [24 * L + 4, -62], [34 * L, -30], [70 * L, -20], [92 * L, 0], [78 * L, 18], [-18, 18], [-38, 4]]), '#fbfbff', { shW: 16, lw: 9 }); shape(c, smooth([[66 * L, -20], [92 * L, -2], [80 * L, 17], [60 * L, 17]]), '#e8553c', { lw: 6, sh: false }); line(c, [[-28, -48], [26 * L, -48]], 8, '#e8553c'); return undefined; } } });
+        shape(c, smooth([[-31, -62], [24 * L + 4, -62], [34 * L, -30], [70 * L, -20], [92 * L, 0], [78 * L, 18], [-18, 18], [-38, 4]]), f, { shW: 16, lw: 9 }); shape(c, smooth([[66 * L, -20], [92 * L, -2], [80 * L, 17], [60 * L, 17]]), '#e8553c', { lw: 6, sh: false }); line(c, [[-28, -48], [26 * L, -48]], 8, '#e8553c'); return undefined; } } });
     sp.merke = (c, i) => { z.n = 0; z.c = c; z.w = i.dreh; }; cast[id] = sp; return id; };
   // Tropfen aus Haar und Kinn, Kopfkoordinaten (Radius 150)
   const tropfen = (k, m = 1) => c => { if (!m) return; for (let i = 0; i < 4; i++) { const T = 1.9 + rnd(i + 3) * 1.1, u = ((k.t + rnd(i + 20) * T) % T) / T, x = [-128, 118, -40, 74][i], y0 = [50, 30, 128, 118][i], g = Math.min(1, u / .45), f = Math.max(0, u - .45) / .55, y = y0 + f * f * 620, r = 11 * g; if (f > .75 || r < 1) continue; c.beginPath(); c.moveTo(x, y - r * 1.8); c.quadraticCurveTo(x + r * 1.1, y - r * .1, x + r * .8, y + r * .35); c.arc(x, y + r * .35, r * .8, 0, Math.PI); c.quadraticCurveTo(x - r * 1.1, y - r * .1, x, y - r * 1.8); c.fillStyle = '#c4ecff'; c.fill(); c.strokeStyle = '#4b7fb5'; c.lineWidth = 4; c.stroke(); } };
@@ -32,7 +34,7 @@ module.exports = (S, H) => {
     shape(c, smooth([[-w * .8, -h * .9], [-w * .3, -h * 1.06], [w * .3, -h * 1.06], [w * .8, -h * .9], [w * 1.02 + Math.max(0, v), -h * .3], [w * 1.04 + Math.max(0, v * 1.5), 26], [v, 44], [-w * 1.04 + Math.min(0, v * 1.5), 26], [-w * 1.02 + Math.min(0, v), -h * .3]]), DECKE, { shW: 30 });
     for (const y of [-h * .62, -h * .2]) line(c, [[-w * .96 + Math.min(0, v * .7), y], [v * .4, y + 8], [w * .96 + Math.max(0, v * .7), y]], 11, shade(DECKE, .45)); if (z > -.2) line(c, [[s * w * .7, -h * .98], [s * w * .78 + v * .3 + 5, -h * .4], [v * .9, 38]], 7, shade(DECKE, -.35)); c.restore(); };
   // ---------- Figuren ----------
-  const du = (k, o = {}) => { const { klein, ohneDecke, tropf, ...r } = o, id = nassDu(k.E.cast, klein ? { nr: '4', build: 'toddler', h: 1.02 } : {}), sp = k.E.cast[id];
+  const du = (k, o = {}) => { const { klein, ohneDecke, tropf, ...r } = o, id = nassDu(k.E.cast, klein), sp = k.E.cast[id];
     return k.actor(id, { welt: BANK, blick: 90, legs: 'sit', seat: E.sitzE(k, id, .49), dangle: !!klein, ruhig: true, emo: 'neutral', arms: 'lap', look: [0, 0], tiefe: -.14, schatten: .6, ...r, behind: sp.merke, nah: ohneDecke ? undefined : decke, overHead: tropfen(k, tropf === undefined ? 1 : tropf) }); };
   const stuhl = (k, teil) => (c, i) => { const q = R.unitsTall(i.B) / (k.E.cast[IRMI].h || i.B.h) / 400; c.save(); c.scale(q, q); P.draw(c, 'e_klappstuhl', { dreh: i.dreh, teil }, 0); c.restore(); };
   const irmi = (k, o = {}) => k.actor(IRMI, { welt: STUHL, blick: -90, legs: 'sit', seat: E.sitzE(k, IRMI, .45), ruhig: true, emo: 'neutral', arms: 'lap', look: [0, .15], behind: stuhl(k, 'hinten'), nah: stuhl(k, 'vorn'), ...o });
