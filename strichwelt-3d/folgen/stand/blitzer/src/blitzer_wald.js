@@ -7,7 +7,7 @@ import { temposchild } from './aussen_vorstadt.js';
 import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, LOOKS, variante } from './figur.js';
 import { imWagen } from './helfer.js';
-import { requisite } from './effekte.js';
+import { requisite, effekt } from './effekte.js';
 import { schwung } from './fahrten.js';
 import { V, welt, DALEB, Huete, SCHRIFT } from './blitzer_hilfe.js';
 
@@ -36,7 +36,7 @@ export function wald(R) {
     // steht: { auto:[s,q,{..}], kombi:[s,q,dreh,{..}], ruhig: pose|null, stuhl: true, regen: 0..1, klar: 0..1, blitz: 0..1, druck:[t0,t1], zeitlupe }
     o.stelle = (t, cam, z) => {
       o.klart(z.klar || 0); o.staerke = z.regen ?? 1; o.zeitlupe = z.zeitlupe ?? 1; P.blitz(z.blitz || 0); uhr.stelle(z.uhr || 0); uhr.scale.setScalar(z.uhrgross || 1); const D = z.druck || [1e9, 1e9]; P.schlaeuche.forEach((h, i) => h.druck((t - D[i]) * (z.lupe || 1), z.rad ?? 2.6, z.v ?? 7));
-      a.g.visible = !!z.auto; if (z.auto) { const [s, q, p = {}, dr = 0] = z.auto, b = bahn(s, q); a.g.position.copy(b.p); a.g.position.y += p.hub || 0; a.g.rotation.y = b.r + dr; a.zeige({ strecke: s, licht: 1, wischer: (z.klar || 0) < 0.5, ...p }, t); }
+      P.tafel.gruppe.visible = !!z.tafel; a.g.visible = !!z.auto; if (z.auto) { const [s, q, p = {}, dr = 0] = z.auto, b = bahn(s, q); a.g.position.copy(b.p); a.g.position.y += p.hub || 0; a.g.rotation.y = b.r + dr; a.zeige({ strecke: s, licht: 1, wischer: (z.klar || 0) < 0.5, ...p }, t); }
       { const [s, q, dr, p] = z.kombi || [15.5, 7.0, 0, {}], b = bahn(s, q, q > 4 ? 0.07 : 0); k.g.position.copy(b.p); k.g.rotation.y = b.r + (dr || 0); k.g.visible = z.kombi !== null; k.zeige({ strecke: s, ...p }, t); rk.zeige({ sichtbar: !!(p && p.fahrer), gesicht: 'streng', ...(p?.fahrer || {}) }, cam, t); }
       st.visible = z.stuhl !== false; sch.visible = z.schild !== false; mr.g.position.copy(z.ruhigort || P.stuhl.p); const r = z.ruhig; mr.zeige(r ? { haltung: 'sitzt', nach: P.stuhl.r + 1.35, ...r } : { sichtbar: false }, cam, t);
       const m = z.dale; d.zeige(m ? { brille: 'auf', medaille: MED, gesicht: 'dreist', ...m } : { sichtbar: false }, cam, t); if (z.dalesteht) ds.g.position.copy(z.dalesteht.ort); ds.zeige(z.dalesteht ? { medaille: MED, ...z.dalesteht } : { sichtbar: false }, cam, t); if (z.dalelehnt) dc.g.position.copy(z.dalelehnt.ort); dc.zeige(z.dalelehnt ? { medaille: MED, ...z.dalelehnt } : { sichtbar: false }, cam, t);
@@ -46,6 +46,10 @@ export function wald(R) {
 }
 // Haltungen des stillen Mannes: Schirm links, Tee rechts
 // Fahrt in Strassenkoordinaten: K = [[t, [s,y,quer], [s,y,quer], fov], ...]; s0/z0 = mitfahrender Anteil (z. B. Ort des Wagens)
+// Blitz fuers ganze Bild: hoechstens ein Bild ganz weiss, dann ausklingen
+export const weissblitz = (t0, dauer = 0.34, staerke = 0.2) => effekt.kamerablitz({ t0, dauer, halt: 0, staerke });
+// Glanzstern, der von Baeumen und Wagen verdeckt wird
+export const glanzstern = (p) => { const st = effekt.glanz(p); st.g.traverse((x) => { if (x.material) { x.material.depthTest = true; x.material.needsUpdate = true; } }); return st; };
 export function strassenfahrt(cam, o, K, t, { s0 = 0, ruheAus = false, ruheAn = false, ...r } = {}) {
   const W = schwung(K.map(([a, p, z, f = 50]) => [a, [...p, ...z, f]]), t, { ruheAus, ruheAn }), hoch = Math.max(0.28, W[1]);
   return cam.stelle([[0, o.w(W[0] + s0, hoch, W[2]), o.w(W[3] + s0, W[4], W[5]), W[6]]], t, r);
