@@ -4,7 +4,7 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 ## Zwei Abschnitte
 **Abschnitt 1, sofort:** Drehbuch und Plan. Danach anhalten.
-**Abschnitt 2, erst wenn `@parent` oder der Nutzer in der Sitzung „weiter“ sagt:** Stimmen, Figuren, Orte, Rendern. Grund: Das Wochenlimit des Nutzers ist bis So 27.12., 17:00 Uhr fast aufgebraucht, und das Stimmen-Guthaben reicht für die langen Filme noch nicht. Bis dahin keine Stimmen erzeugen, nichts rendern, keine Agenten starten.
+**Abschnitt 2, freigegeben am 24.12. vom Nutzer („Die sollen jetzt gebaut werden“):** Figuren, Orte, Requisiten, Ton, Rendern. Stimmen sind fertig (`film/stimme/`, Zweig `claude/affectionate-gates-2uiy6z` oder eigener Zweig). Das Claude-Wochenlimit ist bis So 27.12., 17:00 Uhr fast aufgebraucht: sparsam arbeiten, keine Agenten, nach jedem fertigen Stück committen und pushen, damit bei einer Unterbrechung nichts verloren geht und sofort weitergemacht werden kann.
 
 ## Abschnitt 1
 1. `film/<name>.md`: vollständiges Drehbuch mit jeder gesprochenen Zeile, Figur, Ort, sichtbarer Handlung und Geräusch. Gesprochener Text höchstens 7.000 Zeichen einschließlich Regieanweisungen; der Rest der Zeit lebt von Bild, Stille und Geräusch.
