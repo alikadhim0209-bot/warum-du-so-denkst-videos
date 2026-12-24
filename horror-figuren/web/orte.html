@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// Orte ansehen: window.zeig(ort, {p,z,fov}, {t, tu:'w.fluegel(1)', figuren:[[name,{ort,sitz,..}],..]})
+import * as M from '/maschine.js'; import { Spieler, v } from '/bewegung.js'; import { LOOKS } from '/paare.js'; const { THREE } = M, F = {}, WE = {}; let ma, mod;
+window.zeig = async (ort, cam, o = {}) => { const W = o.w || 1080, H = o.h || 1920; ma ||= new M.Maschine(document.getElementById('c'), { w: W, h: H, ss: 1, erhalten: true }); mod ||= await import('/welten-klassentreffen.js'); const w = WE[ort] ||= mod.baueKlassentreffen(ort); if (o.tu) new Function('w', 'THREE', o.tu)(w, THREE); w.zeit(o.t || 0);
+  for (const k in F) F[k].f.obj.removeFromParent(); for (const [n, q] of o.figuren || []) { const s = F[n] ||= new Spieler(Object.assign(await M.ladeFigur('/modelle/' + n + '.glb'), { nm: n }), {}, []); w.s.add(s.f.obj); s.koerper(1, { blick: [[0, v(0, 1.2, 0)]], emo: [[0, 'nervoes', .5]], ...q }); s.arme(1, [[0, q.sitz ? 'ruhig' : 'haengen']], [[0, q.sitz ? 'ruhig' : 'haengen']]); s.gesicht(1); }
+  const c = { ...w.cam, ...cam }, k = new THREE.PerspectiveCamera(c.fov, W / H, .05, 120); k.position.set(...c.p); k.lookAt(...c.z); ma.look(LOOKS[o.look] || { kontrast: 1.04, vig: .72, linie: 2.7 }); const a = performance.now(); ma.zeichne(w.s, k, o.t || 0); const px = new Uint8Array(4), gl = ma.r.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return { ms: Math.round(performance.now() - a), rufe: ma.r.info.render.calls }; };
+window.bereit = true;
+</script>
