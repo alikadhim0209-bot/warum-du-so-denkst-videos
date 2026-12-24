@@ -14,6 +14,7 @@ Drehbuch, rund 10 Minuten, 9:16. Erfundene Geschichte.
 
 ## Die Seite im Logbuch (muss gut lesbar sein)
 ```
+14. November
 22:00  Ich bin angekommen.
 23:10  Das Licht geht aus.
 00:15  Die Tasse zerbricht.
@@ -37,29 +38,29 @@ JETTE: [shouting] Die Wellen kommen über den Steg! Machen Sie auf!
 
 *Eine Welle kracht. Draußen ein Schrei, dann nichts. Enno kämpft mit sich, zieht den Riegel auf. Jette fällt fast herein, gelbe Regenjacke, triefend. Auf der Schwelle bleiben ihre nassen Abdrücke, im Absatz ein kleiner Stern (nur kurz im Bild). Hinter ihm an der Wand: Die Uhr zeigt vier.*
 
-ENNO: Wie spät ist es? Bei Ihnen. Da draußen.
+ENNO: [exhausted] Wie spät ist es? Bei Ihnen. Da draußen.
 JETTE: [out of breath] Zehn. Zehn Uhr abends.
 
 *Erster Schlag der Wanduhr. Enno schließt die Augen.*
 
 ENNO: Und was haben Sie gehört, am Funk?
-JETTE: Nur Uhrzeiten. Der Rest war Rauschen. Ich dachte, hier braucht jemand Hilfe.
+JETTE: [still breathless] Nur Uhrzeiten. Der Rest war Rauschen. Ich dachte, hier braucht jemand Hilfe.
 
 *Er fasst sie am Ärmel und zieht sie zur offenen Tür.*
 
 ENNO: [urgent] Vier Schläge, dann ist die Tür zu. Kommen Sie. Wir gehen beide.
-JETTE: Da raus? Nie im Leben. Ich bin die neue Wärterin. Mir hat man gesagt, hier ist niemand.
+JETTE: [indignant] Da raus? Nie im Leben. Ich bin die neue Wärterin. Mir hat man gesagt, hier ist niemand.
 
 *Zweiter Schlag.*
 
-JETTE: Wartet drüben jemand auf Sie? Am Hafen steht eine Frau mit einer Laterne.
+JETTE: [calmer] Wartet drüben jemand auf Sie? Am Hafen steht eine Frau mit einer Laterne.
 ENNO: [softly] Wie sieht sie aus?
 JETTE: Alt. Ganz weiße Haare.
-ENNO: Dann ist sie es nicht. Meine Frau ist dreißig. Sie bekommt nächste Woche unser Kind.
+ENNO: [relieved] Dann ist sie es nicht. Meine Frau ist dreißig. Sie bekommt nächste Woche unser Kind.
 
 *Seine Hand lässt ihren Ärmel los. Dritter Schlag. Er geht zum Tisch, schreibt eine Zeile ins Logbuch (seine Hand verdeckt das Ende), schlägt es zu, legt den Schlüssel darauf.*
 
-ENNO: Lesen Sie das Logbuch. Ich habe alles aufgeschrieben.
+ENNO: [flat, quiet] Lesen Sie das Logbuch. Ich habe alles aufgeschrieben.
 JETTE: Wo wollen Sie hin? Bei dem Wetter, ohne Jacke?
 ENNO: [voice breaking] Verzeihen Sie mir.
 
@@ -69,17 +70,17 @@ JETTE: [shouting] Hallo? Die Tür klemmt! Bitte, machen Sie auf!
 
 *Die Tür gibt nach. Der Steg ist leer, eine kleine Bootslampe verschwindet im Regen.*
 
-JETTE: Das war mein Boot.
+JETTE: [stunned] Das war mein Boot.
 
 ### Teil 2 · 22:20 bis 23:10 · Stube · 1:40 bis 2:35
 *Ruhe, Ofen knackt. Sie stellt die Uhr von vier auf zwanzig nach zehn. An der Wand ein heller Fleck mit Reißzwecke, wo lange etwas hing. Dort heftet sie eine Kinderzeichnung an: ein Leuchtturm, zwei Figuren, oben „LENE“.*
 
 JETTE: [warm] So, Lene. Zum Frühstück ist Mama wieder da.
 
-*Sie schlägt das Logbuch auf und liest, erst beiläufig.*
+*Sie schlägt das Logbuch auf. Oben steht das heutige Datum, 14. November, ohne Jahr. Sie liest, erst beiläufig.*
 
-JETTE: Zweiundzwanzig Uhr. Ich bin angekommen. [confused] Das ist ja heute.
-JETTE: Dreiundzwanzig Uhr zehn. Das Licht geht aus.
+JETTE: [calm] Zweiundzwanzig Uhr. Ich bin angekommen. [confused] Das ist ja heute.
+JETTE: [reading slowly] Dreiundzwanzig Uhr zehn. Das Licht geht aus.
 
 *Sie stutzt, nimmt den Stift, schreibt auf einen Zettel „Ich bin angekommen“ und hält ihn neben die Seite. Strich für Strich gleich.*
 
@@ -87,15 +88,15 @@ JETTE: [whispers] Das ist meine Schrift.
 
 *Ihr Finger fährt nach unten. Eine Zeile ist verwischt. Darunter die letzte.*
 
-JETTE: Vier Uhr. Ich habe ihm geöffnet. [pause] Wem?
+JETTE: [uneasy] Vier Uhr. Ich habe ihm geöffnet … Wem?
 
 *Die Uhr springt auf zehn nach elf. Draußen bricht der große Lichtstrahl ab. Dunkel.*
 
 ### Teil 3 · 23:10 · Treppe, Lampenraum, Stube · 2:35 bis 3:45
 *Taschenlampe. Wendeltreppe, ihr Atem, Wind im Schacht. Oben im Lampenraum legt sie den Schalter der Sicherung um. Die Linse läuft an, der Strahl geht wieder übers Meer. Am Horizont nur schwarzes Wasser und drei Hafenlichter (wichtig für später). Zurück in der Stube, am Funkgerät.*
 
-JETTE: Küstenfunk, hier Leuchtturm. Hören Sie mich?
-FUNK: Leuchtturm? Da draußen ist doch gar keiner.
+JETTE: [firm] Küstenfunk, hier Leuchtturm. Hören Sie mich?
+FUNK: [surprised] Leuchtturm? Da draußen ist doch gar keiner.
 JETTE: Doch, ich. Jette Brandt. Mein Vorgänger hat mein Boot genommen. Ist er angekommen?
 FUNK: Welcher Vorgänger?
 JETTE: Der Wärter. Mitte dreißig, Bart, Hosenträger.
@@ -104,7 +105,7 @@ FUNK: Frau Brandt. Der Turm steht seit achtundzwanzig Jahren leer.
 *Stille. Nur das Rauschen.*
 
 FUNK: Der letzte hieß Enno Harms. Der ist da draußen verschwunden. In seiner ersten Nacht.
-JETTE: Und wer hat mir dann die Tür aufgemacht?
+JETTE: [quietly] Und wer hat mir dann die Tür aufgemacht?
 FUNK: [serious] Schließen Sie ab. Vor sechs kommt bei dem Sturm niemand zu Ihnen raus.
 
 *Das Funkgerät erstickt im Rauschen. Jette schiebt den Riegel vor.*
@@ -112,11 +113,11 @@ FUNK: [serious] Schließen Sie ab. Vor sechs kommt bei dem Sturm niemand zu Ihne
 ### Teil 4 · 00:10 · Stube · 3:45 bis 4:35
 *Sie redet mit der Zeichnung, um sich zu beruhigen.*
 
-JETTE: Da spielt einer Gespenst, Lene. Den Dienstplan habe ich von Hand geschrieben. Daher kennt er meine Schrift.
+JETTE: [annoyed] Da spielt einer Gespenst, Lene. Meine Bewerbung war von Hand geschrieben. Daher kennt er meine Schrift.
 
 *Blick ins Buch.*
 
-JETTE: Null Uhr fünfzehn. Die Tasse zerbricht. [scoffs] Na dann.
+JETTE: [reading] Null Uhr fünfzehn. Die Tasse zerbricht. [scoffs] Na dann.
 
 *Sie stellt die Tasse genau in die Tischmitte, setzt sich davor, verschränkt die Arme. Sekunden. Der Zeiger rückt auf Viertel nach. Nichts. Sie atmet auf. Hinter ihr pfeift schrill das Funkgerät, sie fährt herum. Klirren. Sie dreht sich zurück: Scherben am Boden, der Tisch leer.*
 
@@ -133,7 +134,7 @@ JETTE: [whispers] Halb zwei. Nasse Spuren auf der Treppe.
 
 *Sie folgt ihnen, Stufe für Stufe. Lampenraum: Die Spuren enden an der Tür zur Galerie. Niemand da. Am Haken hängt eine schwere alte Wärterjacke, trocken. In der Tasche ein Foto: Enno, genau wie vorhin, den Arm um eine schwangere Frau.*
 
-JETTE: Er hat nicht gelogen.
+JETTE: [surprised] Er hat nicht gelogen.
 
 *Sie leuchtet die Spuren zurück.*
 
@@ -148,7 +149,7 @@ JETTE: [panting] Lieber der Sturm als der da drin.
 
 *Drei harte Schläge. Die Tür zittert, sie kommen von innen.*
 
-TOM: [muffled, shouting] Hallo? Die Tür klemmt! Bitte, machen Sie auf!
+TOM: [shouting] Hallo? Die Tür klemmt! Bitte, machen Sie auf!
 
 *Jette weicht zurück, bis der Steg zu Ende ist.*
 
@@ -169,14 +170,14 @@ JETTE: [whispers] Das waren meine.
 
 *Hinter ihr am Horizont blinken lange Reihen roter Lichter: Windräder. Vorhin war dort nur schwarzes Wasser. Sie bemerkt es, die Kamera erklärt es nicht. Stube: Sie reißt die Seite heraus und hält sie vor den offenen Ofen.*
 
-JETTE: Drei Uhr. Ich verbrenne die Seite. [bitter laugh] Sehr gern.
+JETTE: [cold] Drei Uhr. Ich verbrenne die Seite. [bitter laugh] Sehr gern.
 
 *Das Papier wird schwarz. Das Letzte, was man noch lesen kann: „geöffnet“. Die Uhr schlägt drei.*
 
 ### Teil 8 · 03:10 bis 03:59 · Stube · 7:05 bis 8:20
 *Das Foto liegt mit der Rückseite nach oben auf dem Tisch. Ein Datum.*
 
-JETTE: November neunzehnhundertachtundneunzig.
+JETTE: [quietly] November neunzehnhundertachtundneunzig.
 
 *Sie dreht es um. Dasselbe Gesicht, kein Tag älter. Sie blättert im Logbuch ganz nach vorn: eine Liste. 1942, 1970, 1998 E. Harms. Darunter 2026, in ihrer Schrift: Jette Brandt.*
 
@@ -185,12 +186,12 @@ JETTE: [trembling] Um vier kommt keiner, der mir etwas tut, Lene. Um vier kommt 
 
 *Sie weiß, was sie tun muss. Sie nimmt den Stift, schreibt auf die leere Seite die Uhrzeiten auf und zieht das Mikrofon heran.*
 
-JETTE: An alle, die mich hören. Hier Leuchtturm. Dreiundzwanzig Uhr zehn, das Licht geht aus. Null Uhr fünfzehn, die Tasse zerbricht. Zwei Uhr, es klopft. [pleading] Es stimmt alles! Kommen Sie nicht her! Egal, was Sie hören, kommen Sie nicht her!
+JETTE: [firm, urgent] An alle, die mich hören. Hier Leuchtturm. Dreiundzwanzig Uhr zehn, das Licht geht aus. Null Uhr fünfzehn, die Tasse zerbricht. Zwei Uhr, es klopft. [pleading] Es stimmt alles! Kommen Sie nicht her! Egal, was Sie hören, kommen Sie nicht her!
 
 *Sie schreibt die nächste Zeile: „03:40 Ich warne ihn.“ Aus ihrem nassen Haar fällt ein Tropfen auf die Tinte und verwischt die Zeile. Sie erstarrt: Es ist die Seite. Dieselbe Seite, jeder Strich. Im Funkgerät kommt ihre eigene Stimme zurück, zerhackt, nur Fetzen: „Dreiundzwanzig Uhr zehn … null Uhr fünfzehn … zwei Uhr …“ (dieselbe Aufnahme, neu geschnitten).*
 
 JETTE: [horrified whisper] Nur die Uhrzeiten. Der Rest war Rauschen.
-JETTE: [into the radio, screaming] Nein! Bleiben Sie weg!
+JETTE: [screaming] Nein! Bleiben Sie weg!
 
 *Rauschen. Die Uhr springt auf vier. Drei harte Schläge an der Tür.*
 
@@ -204,7 +205,7 @@ TOM: [shouting] Hier lag ein Schlüssel auf dem Steg, aber da ist ein Riegel vor
 
 *Eine Welle kracht. Ein Schrei, dann nichts.*
 
-JETTE: Hallo? [pause] Hallo!
+JETTE: [frightened] Hallo? … Hallo!
 
 *Keine Antwort. Sie sieht die Zeichnung an. Dann zieht sie den Riegel auf. Tom hängt am Geländer, sie zieht ihn herein. Er ist jung, freundlich, außer Atem.*
 
@@ -213,19 +214,19 @@ TOM: [out of breath] Danke. Ihre Uhr geht übrigens falsch. Es ist zehn.
 *Erster Schlag. Sie packt ihn am Ärmel.*
 
 JETTE: [urgent] Vier Schläge, dann ist die Tür zu. Kommen Sie. Wir gehen beide.
-TOM: Da raus? Nie im Leben. Die Frau am Hafen hatte recht.
+TOM: [laughs] Da raus? Nie im Leben. Die Frau am Hafen hatte recht.
 
 *Zweiter Schlag.*
 
-JETTE: Welche Frau?
-TOM: Die mit der Laterne. Sie steht jedes Jahr da, in dieser Nacht.
+JETTE: [startled] Welche Frau?
+TOM: [friendly] Die mit der Laterne. Sie steht jedes Jahr da, in dieser Nacht.
 JETTE: [softly] Wie sieht sie aus?
 TOM: Na ja. Ungefähr so alt wie Sie. Sie wartet auf ihre Mutter.
 
 *Lange Stille. Jette sieht die Zeichnung an. Ihre Hand lässt seinen Ärmel los. Dritter Schlag. Sie geht zum Tisch, schreibt die letzte Zeile: „04:00 Ich habe ihm geöffnet.“ Sie schlägt das Buch zu und nimmt die Zeichnung von der Wand.*
 
-JETTE: Lesen Sie das Logbuch. Ich habe alles aufgeschrieben.
-TOM: Wo wollen Sie hin? Bei dem Wetter?
+JETTE: [flat, quiet] Lesen Sie das Logbuch. Ich habe alles aufgeschrieben.
+TOM: [confused] Wo wollen Sie hin? Bei dem Wetter?
 JETTE: [voice breaking] Verzeihen Sie mir.
 
 *Vierter Schlag. Die Tür fällt zu.*
@@ -233,7 +234,7 @@ JETTE: [voice breaking] Verzeihen Sie mir.
 ### Teil 10 · Steg, Stube · 9:40 bis 10:20
 *Jette auf dem Steg, auf Socken, wie Enno ohne Jacke ging. Die Zeichnung unter der Jacke. Hinter ihr drei harte Schläge von innen.*
 
-TOM: [muffled, shouting] Hallo? Die Tür klemmt! Bitte, machen Sie auf!
+TOM: [shouting] Hallo? Die Tür klemmt! Bitte, machen Sie auf!
 
 *Dieselbe Aufnahme wie um 2 Uhr. Sie bleibt stehen, dreht den Kopf, erkennt es. Sie geht weiter zu Toms Boot. Weit weg, unter den roten Lichtern, ein kleines warmes Licht am Hafen.*
 
@@ -241,7 +242,7 @@ JETTE: [in tears, softly] Zum Frühstück, Lene.
 
 *Stube. Tom gibt die Tür auf, hängt seine Jacke über den Stuhl, schlägt neugierig das Logbuch auf.*
 
-TOM: Zweiundzwanzig Uhr. Ich bin angekommen. [confused] Das ist ja meine Schrift.
+TOM: [curious, reading] Zweiundzwanzig Uhr. Ich bin angekommen. [confused] Das ist ja meine Schrift.
 
 *Die Kamera fährt die Seite hinunter. Eine andere, eckige Handschrift. Letzte Zeile: „04:00 Ich habe ihr geöffnet.“ Das Licht geht aus.*
 
@@ -310,15 +311,15 @@ Alle Stimmen sollen sich von den bisherigen Filmen unterscheiden. Lene, Ennos Fr
 ## Klang
 Sturm und Brandung durchgehend, drinnen gedämpft. Immer dasselbe Klopfen (drei Schläge). Wanduhr: Ticken in der Stube, tiefer Schlag, bei vier Uhr unnatürlich langsam (rund 8 Sekunden Abstand). Funk: Rauschen, Pfeifen, zerhackte Stimme. Musik: tiefer Dauerton, dazu ein einfaches Motiv aus vier Tönen für Lene, das erst am Schluss vollständig erklingt.
 
-## Sprechtext
-| Figur | Zeilen | Zeichen mit Regie |
-|---|---|---|
-| Jette | 46 | 2.442 |
-| Tom | 9 | 581 |
-| Enno | 9 | 456 |
-| Funk | 5 | 285 |
-| **Summe** | **69** | **3.764** |
+## Stimmen (aufgenommen am 24.12.)
+ElevenLabs `eleven_v4`, je eine Aufnahme, zusammen etwa 2.460 Credits. Dateien: `film/stimme/turm-<name>.mp3` und `.json` (Wortzeiten, `[long pause]` trennt die Zeilen, übrige Regie entfernt). `PRAE = 'turm-'`.
 
-Dazu rund 910 Zeichen für `[long pause]` zwischen den Zeilen, also **etwa 4.700 Zeichen** insgesamt (erlaubt: 7.000). Reiner Text: 3.268 Zeichen, rund 4 Minuten Sprache; der Rest der Zeit ist Handlung, Stille und Geräusch. Toms Ruf „Die Tür klemmt!“ wird einmal aufgenommen und zweimal benutzt, das Echo im Funk kommt aus Jettes Aufnahme.
+| Datei | Zeilen | Länge | Stimme |
+|---|---|---|---|
+| `turm-enno` | 9 | 33,5 s | Marek |
+| `turm-jette1` (Teil 1 bis 5) | 26 | 106,5 s | Sabine |
+| `turm-jette2` (Teil 6 bis 10) | 20 | 76,4 s | Sabine |
+| `turm-tom` | 9 | 42,2 s | Erik Johannsen |
+| `turm-funk` | 5 | 22,3 s | Dr. Hansen |
 
-Aufnahmen: Jette 2 (ruhig bis Teil 5, dann Teil 6 bis 10), Enno 1, Tom 1, Funk 1.
+Toms erste Zeile („Die Tür klemmt!“) wird zweimal benutzt und im Ton gedämpft (hinter der Tür).
