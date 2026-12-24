@@ -12,5 +12,17 @@
  "VERKAEUFER": {"name": "Timon",       "voice_id": "0i5UT3fATBWphA0jBZug", "rolle": "Verkaeufer"},
  "JULE":       {"name": "Merle",       "voice_id": "QXHnki3JKYlV5gTqZISB", "rolle": "beste Freundin"},
  "POLIZIST":   {"name": "Volker",      "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Polizist"},
- "AERZTIN":    {"name": "Nina Berg",   "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Aerztin"}
+ "AERZTIN":    {"name": "Nina Berg",   "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Aerztin"},
+ "LOTTE": {"name": "Quirky", "voice_id": "D2z0vTYS2LVarc0bUt1u", "rolle": "Lotte, 6 (kleine Schwester)", "folge": "ep03"},
+ "FILZ": {"name": "Rupert", "voice_id": "ePq0nhpHQHo8zKNrjiFX", "rolle": "Herr Filz", "folge": "ep03"},
+ "OBST": {"name": "Annika", "voice_id": "4iNvKTplcvykAhCiMnqz", "rolle": "Frau Obst", "folge": "ep03"},
+ "MANN": {"name": "FlorisSchuris", "voice_id": "8TnaL0xoMY3RHKYoYTKt", "rolle": "Mann mit Hut", "folge": "ep03"},
+ "FAHRER": {"name": "Crivo", "voice_id": "Fu1ia734Gm7rNhp4N2FN", "rolle": "Mann mit grauem Auto", "folge": "ep03"},
+ "KUBITSCHEK": {"name": "Reinhardt", "voice_id": "xTKpeAf5MDgnOmAFEywI", "rolle": "Herr Kubitschek im Bad", "folge": "ep03"},
+ "SAENGER": {"name": "Waldfried", "voice_id": "qUshSPhEV0CeAvEdLFJq", "rolle": "Chor", "folge": "ep03"},
+ "PATIENT": {"name": "Georg Meister", "voice_id": "353NZhE0RsQTksFuUR82", "rolle": "Patient", "folge": "ep03"},
+ "LEHRERIN": {"name": "Dr. Hansen", "voice_id": "rCc3ncX1QOxPUph04Gkc", "rolle": "Lehrerin", "folge": "ep03"},
+ "WIRTIN": {"name": "Linda", "voice_id": "uQ0GYs7czQMXuLnoBhfc", "rolle": "Wirtin", "folge": "ep03"},
+ "TRAINER": {"name": "Kalle", "voice_id": "LvlM6UD7pLIgPGDeuuxU", "rolle": "Trainer Rot", "folge": "ep03"},
+ "TRAINERIN": {"name": "Kimi", "voice_id": "oZ93adalcGPeqhpETMt5", "rolle": "Trainerin Gruen", "folge": "ep03"}
 }
