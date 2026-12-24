@@ -7,6 +7,11 @@
 **Neue Folge aufnehmen:** Erzähler je Kapitel ein Aufruf (eleven_v4, 1 Take), jede Nebenfigur ein Aufruf für die ganze Folge.
 Zeilen in Skript-Reihenfolge, getrennt durch ` [pause]` + Zeilenumbruch. Eine Folge von 16 Minuten kostet rund 7.000 Credits.
 
+**Zeiten einer neuen Folge aus den Aufnahmen holen** (braucht `pip install faster-whisper`):
+1. `python3 engine/elevenlabs_neu.py <folge> hoeren`
+2. `python3 engine/elevenlabs_neu.py <folge> schneiden`
+3. `python3 engine/tts.py <folge>` erzeugt `voice.wav` und `timeline.json`; danach stehen alle Zeiten fest.
+
 **Auf vorhandene Bilder legen** (Bildzeiten bleiben, Mund wird neu berechnet):
 `python3 engine/elevenlabs_stimme.py <folge> audio/elevenlabs/stimmen/<folge>`
 
