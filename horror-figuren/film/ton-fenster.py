@@ -74,7 +74,7 @@ for i in range(9):
     if t < w('E12', 2): G(t, K('lichtschalter_4', hi=2500), .05, .45)
 G(w('E13', 2), K('klinke_ruettelt', 0, 1.2, aus=.3), .38, -.1); G(w('E13', 4, -.1), K('klinke_ruettelt', 0, .9, aus=.3, tempo=1.1), .30, -.1); G(w('E13', 8), K('aufzug_ding_1', 0, 1.8, aus=1), .26, .2); G(a('AUFGEHT', -.35), K('aufzugtuer_1', .5, 3.6, aus=.6), .42, .2); G(a('AUFGEHT', .4), K('neonroehre', 0, 2.2, aus=.8), .05, .1)
 G(w('E14', 2), schlag(1.8), .26); G(a('M9', -.4), K('herzschlag', 0, 3.4, hi=500, aus=.6), .30)
-for i, t in enumerate((a('HORCH', .5), a('HORCH', 1.25), w('E15', 3, .35), w('E15', 8, .5), w('E15', 13, .75), a('HAND', .15), a('HAND', .85))): G(t, K(f'schritt_stein_{(i*3) % 4 + 1}', hi=2200 + 350*i), .15 + .045*i, .1*(-1)**i, 'treppe', 1.8)
+for i, t in enumerate((a('HORCH', .5), a('HORCH', 1.25), w('E15', 3, .35), w('E15', 8, .5), w('E15', 13, .75), a('HAND', .15), a('HAND', .85))): t < 155 and G(t, K(f'schritt_stein_{(i*3) % 4 + 1}', hi=2200 + 350*i), .15 + .045*i, .1*(-1)**i, 'treppe', 1.8)
 G(a('HAND', .45), K('schreck', 0, 1.9), .14); G(w('E16', 2, -.05), K('sprechanlage_1', .05, .5), .15); G(w('E16', 2), K('stahltuer_2', 0, 2, tempo=1.15), .40); G(w('E16', 3), K('wind', 5, 8.5, ein=.3, aus=1.5), .20); G(w('E16', 5), K('erschrecken_1', 0, 1.2), .16); G(w('E16', 5, .1), K('stoff', 0, .9), .35)
 G(w('E17', 6), K('reissverschluss_1', 0, .8), .12); G(b('E17', -3.2), K('fenster_haarspray', .45, 2.15, aus=.2), .34); G(w('E17', 23), K('koerper_faellt_2', hi=2600), .30)
 for i, t in enumerate((w('E17', 14), a('M10', -.2))): leg(fx, t, K('polizei_fern_1', 1 + 4*i, 6 + 4*i, ein=1, aus=1.5), .055 + .05*i, .4, 'hof', 1)
@@ -87,6 +87,8 @@ G(w('E20', 8), schlag(2), .22)
 # Schritte aus dem Bild: [Zeit, Boden, Seite, Naehe]
 VA = {'schnee': [(4.35, 5.6), (5.75, 6.55), (6.55, 7.3), (7.75, 8.45), (8.55, 9.4)], 'stein': 4, 'holz': 4, 'metall': 4}; li = 0
 for t, bo, pan, nah in SCHRITTE:
+    if t > a('E20', -.3): continue   # dort Hausschuhe
+    if a('E15') < t < b('HAND', .3): pan, nah = pan + .1, nah + .35   # er allein auf der Treppe, gut hoerbar
     li += 1; o = wo(t)
     x = K('fenster_schnee_schritte', *VA['schnee'][li*2 % 5], aus=.15, tempo=1 + R.normal(0, .04)) if bo == 'schnee' else K(f'schritt_{"holz" if bo == "holz" else "stein"}_{li*3 % 4 + 1}', hi=2200 + 5000*nah, tempo=1 + R.normal(0, .05))
     G(t, x, .06 + .20*nah, pan, o, 1.4 - .5*nah)
