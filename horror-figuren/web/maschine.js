@@ -175,7 +175,7 @@ export class Maschine {
       if (!o.isMesh || !o.visible) { if ((o.isPoints || o.isLine || o.isSprite) && o.visible) { o.visible = false; weg.push(o); } return; }
       const u = o.material.userData || {};
       if (u.art === 'glas' || u.art === 'tusche') { o.visible = false; weg.push(o); return; }
-      if (o.userData.kf === undefined) { o.userData.kf = 1; o.userData.gid = o.userData.gid ?? u.id ?? neueId(); o.onBeforeRender = function (_r, _s, _c, _g, m) { if (m === gMat) { gMat.uniforms.uId.value = o.userData.gid; gMat.uniforms.uKante.value = o.userData.kante ?? 1; gMat.uniformsNeedUpdate = true; } }; o.userData.kante = u.kante ?? 1; }
+      if (o.userData.kf === undefined) { o.userData.kf = 1; o.userData.gid = o.userData.gid ?? u.id ?? neueId(); o.onBeforeRender = function (_r, _s, _c, _g, m) { if (m === gMat) { gMat.polygonOffset = !!o.userData.vor; gMat.polygonOffsetFactor = -3; gMat.polygonOffsetUnits = -24000; gMat.uniforms.uId.value = o.userData.gid; gMat.uniforms.uKante.value = o.userData.kante ?? 1; gMat.uniformsNeedUpdate = true; } }; o.userData.kante = o.userData.kante0 ?? u.kante ?? 1; }
       alt.push([o, o.material]); o.material = gMat;
     });
     const sm = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
