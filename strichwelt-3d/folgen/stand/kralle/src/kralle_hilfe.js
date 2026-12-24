@@ -225,6 +225,6 @@ export function beetblumen(o, x0, x1, z0, z1, y, n = 60) {
   o.scene.add(g); return g;
 }
 // Halteverbotsschild mit eigenem Text statt der drei Baukasten-Zeilen (deutsch: HALTEVERBOT / FEUERWEHRZUFAHRT / JEDERZEIT)
-export function halteverbot(P) { const S = P.verbotsschild, alt = S.children[S.children.length - 1], T = tafel(0.62, 0.62, [['NO PARKING', 1, '#d8241c'], ['FIRE ACCESS', 0.8, '#d8241c'], ['ANY TIME', 0.8, '#d8241c']], { grund: '#fff', rand: '#d8241c' }); T.position.copy(alt.position); T.position.y = 2.05; S.remove(alt); S.add(T); return S; }
+export function halteverbot(P) { const S = P.verbotsschild, alt = S.children[S.children.length - 1], r = '#d8241c', de = globalThis.uebersetzt, T = de ? tafel(0.94, 0.88, [['HALTE-', 1.45, r], ['VERBOT', 1.45, r], ['FIRE LANE', 0.72, '#1a1420'], ['ANY TIME', 0.72, '#1a1420']], { grund: '#fff', rand: r, px: 560 }) : tafel(0.62, 0.62, [['NO PARKING', 1, r], ['FIRE ACCESS', 0.8, r], ['ANY TIME', 0.8, r]], { grund: '#fff', rand: r }); T.position.copy(alt.position); T.position.y = de ? 2.12 : 2.05; S.remove(alt); S.add(T); return S; }
 // Eigener Hydrant (die Stadt baut ihren fest ein): kann wackeln, kippen und wegfliegen
 export function hydrantLos(o, x, z, gross = 1.3) { const H = new Bau(o.W); hydrant(H, [0, 0, 0]); const g = H.fertig(); g.scale.setScalar(gross); g.position.set(x, 0.14, z); g.rotation.order = 'YXZ'; o.scene.add(g); return g; }
