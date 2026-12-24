@@ -201,7 +201,11 @@ def matti(v):
     for x in (DX0 - .045, DX1 + .045):
         box(x, B - .01, 0, .1, .18, DH + .05, CREME, .012)
     box((DX0 + DX1) / 2, B - .01, DH, DX1 - DX0 + .19, .18, .1, CREME, .012)
-    flur(); place(tuerblatt, DX1 - .005, B - .03, 0, TUERWINKEL)
+    flur(); _vor = set(bpy.data.objects); place(tuerblatt, DX1 - .005, B - .03, 0, TUERWINKEL)
+    if os.environ.get('E6A_OHNETUER'):                    # Kap. 3: Tuerblatt nur fuer die Kamera unsichtbar (Licht und Schatten bleiben), es wird gezeichnet
+        for o in bpy.data.objects:
+            if o not in _vor:
+                o.visible_camera = False
     place(mattibett, -1.62, B - .54, 0); nachttisch(); fenster(not abend)
     # rechte Wand: Kommode, Bild; linke Wand: Regal
     regal2(-W / 2 + .19, .3, 90)

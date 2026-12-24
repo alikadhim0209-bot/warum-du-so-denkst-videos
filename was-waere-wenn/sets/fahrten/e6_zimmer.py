@@ -8,3 +8,5 @@ if v == 'm6':
 if v == 'ma':
     Q(N_, 'ma_karte', ((-.55, .5, 1.5), (-1.2, 2.38, 1.6), 35))
     Q(N_, 'ma_gegen', ((-1.9, 1.9, 1.3), (-.3, .2, .9), 28), ((-1.72, 1.98, 1.3), (-.3, .2, .9), 28))
+if os.environ.get('E6A_OHNETUER') and v == 'm5':         # E6A_OHNETUER=1 python3 sets/e6_zimmer.py --view m5 --fahrt m5_offen: Mitte von m5_tuer ohne Tuerblatt
+    Q('e6a_zimmer', 'm5_offen', ((-1.41, -1.65, 1.25), (.45, 1.6, 1.0), 28))
