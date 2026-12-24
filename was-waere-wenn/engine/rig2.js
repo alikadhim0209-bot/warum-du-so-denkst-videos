@@ -387,7 +387,7 @@ function drawChar(c, sp, st, t) {
     const auf = (20 + 18 * Math.min(1, Math.abs(sl.a) * 1.6)) * lz, so = [F[0], F[1] + 20 * lz], m = [[h[0], h[1]], [k[0], k[1]], [so[0] + Math.sin(sl.a) * auf, so[1] - Math.cos(sl.a) * auf]];
     if (lp.cast && d > 0) { const mi = [(m[0][0] + m[2][0]) / 2, (m[0][1] + m[2][1]) / 2], a = [lerp(m[0][0], m[2][0], .75), lerp(m[0][1], m[2][1], .75)], q = sgn(s + .3), y = m[2]; tube(c, m[0], mi, mi, B.lw, hose); tube(c, mi, a, y, B.lw * 1.28, '#f4f6ff'); const Lf = lerp(.6, 1, Math.abs(s)); shape(c, p => { p.moveTo(y[0] - q * 40 * lz, y[1] - 14 * lz); p.lineTo(y[0] + q * 30 * lz * Lf, y[1] - 14 * lz); p.quadraticCurveTo(y[0] + q * 82 * lz * Lf, y[1] - 8 * lz, y[0] + q * 80 * lz * Lf, y[1] + 26 * lz); p.lineTo(y[0] - q * 40 * lz, y[1] + 26 * lz); p.closePath(); }, '#f4f6ff', { shW: 16 }); if (sp.castArt) sp.castArt(c, lerp(m[0][0], y[0], .76), lerp(m[0][1], y[1], .76)); return; }
     if (bar) { tube(c, ...m, B.lw * .74, sp.tights || skin); if (sp.shorts) tube(c, m[0], [lerp(m[0][0], m[1][0], .5), lerp(m[0][1], m[1][1], .5)], [lerp(m[0][0], m[1][0], .95), lerp(m[0][1], m[1][1], .95)], B.lw * 1.06, hose); } else tube(c, ...m, B.lw, hose);
-    if (sp.shoes !== 'none') schuh(c, so[0], so[1], sl, sp, B.lw / 62);
+    if (sp.shoes !== 'none') schuh(c, so[0], so[1], sl, sp.socke && d > 0 ? { ...sp, shoes: sp.socke } : sp, B.lw / 62); // sp.socke: ein Schuh fehlt
   };
   // Arme
   const LEN = B.arm[0] + B.arm[1], hk = [neck[0] + s * B.hr * .05, neck[1] - B.hr * .9], kw = gesicht(W), ks = B.hr / 150, HS = B.aw / 54 * (sp.handS || 1) * 1.02;
