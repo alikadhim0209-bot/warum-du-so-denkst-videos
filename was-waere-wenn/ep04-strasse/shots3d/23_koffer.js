@@ -4,6 +4,7 @@ module.exports = (S, T) => {
   const M = { zoellnerb: ['adult', 1.64], papab: ['adult', 1.8], kalleb: ['big', 1.95], mamab: ['woman', 1.72], marquardtb: ['woman', 1.66], timob: ['adult', 1.84], n8: ['woman', 1.62] };
   const LEUTE = ['n2', 'timob', 'n1', 'kalleb', 'mamab', 'papab', 'zoellnerb', 'marquardtb', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'];
   const N8 = { hair: 'bun', hairC: '#c9572f', stache: undefined, lash: 1, build: 'woman', h: 1.62, skin: '#8a5636', top: '#e2c04a', collar: '#f3dc8a', pants: '#8a5636', nose: 'rund', seed: 38 }; // 14. Nachbarin, gezeichnet auf n5
+  const NACHT4 = { sp: { badge: undefined } }; // erste Nacht: Schlafanzug, noch ohne Gloeckchen
   const REIHE = (k, von, o = {}) => LEUTE.forEach((n, i) => { const x = von + i * .62, m = M[n] || ['adult', 1.72]; A(k, n === 'n8' ? 'n5' : n, [x, 1.0], -90, { ...(n === 'n8' ? { sp: N8 } : {}), legs: 'sit', seat: H.sitz(m[1], m[0]), arms: 'lap', emo: 'tired', ...(typeof o === 'function' ? o(n, i, x) : o) }); });
   // Hinter DU sitzt die ganze Reihe und sieht dich an (DU steht bei .25/.25 davor)
   const HINTEN = (k, o = {}) => { k.schaerfe(1.9, 5); REIHE(k, -4.4, (n, i, x) => ({ emo: 'tired', noblink: true, talk: false, blick: Math.max(-125, Math.min(-55, Math.atan2(-.75, .25 - x) * 180 / Math.PI)), look: [x < .25 ? .3 : -.3, -.1], ...o })); };
@@ -21,8 +22,8 @@ module.exports = (S, T) => {
   const NAH = (k, wer, f) => { const x0 = { kalleb: -.25 - 3 * .62, mamab: -.2 - 4 * .62, zoellnerb: -.2 - 6 * .62 }[wer]; REIHE(k, x0, (n, i) => n === wer ? f : { emo: 'tired', look: [i < 5 ? .4 : -.4, 0] }); };
   Z(3, 'p.hf2', k => { NAH(k, 'kalleb', { emo: 'neutral', noblink: true, blick: -72 }); }, { weg: [.2, .6, 'lin'], amb: HELL });
   Z(4, 'p.hf2', k => { NAH(k, 'mamab', { emo: 'touched', blick: -72 }); }, { weg: [.2, .7, 'lin'], amb: HELL });
-  Z([4, 'Du', 2], 's.snw1', k => { k.prop('spur', { welt: [9, 9] }); H.schlaf(k, 'du4', [-.3, .2], -80, { emo: 'sleep' }); }, { weg: [.4, .7, 'lin'], tint: '#cfc4ee', trans: ['white', .3] });
-  Z([4, 'Und'], 's.snn9', k => { A(k, 'du4', [-.35, 1.9], -75, { emo: 'sleep', arms: H.SCHLAF.arms }); }, { weg: .6, tint: '#cfc4ee' });
+  Z([4, 'Du', 2], 's.snw1', k => { k.prop('spur', { welt: [9, 9] }); H.schlaf(k, 'du4p', [-.3, .2], -80, { ...NACHT4, emo: 'sleep' }); }, { weg: [.4, .7, 'lin'], tint: '#cfc4ee', trans: ['white', .3] });
+  Z([4, 'Und'], 's.snn9', k => { A(k, 'du4p', [-.35, 1.9], -75, { ...NACHT4, emo: 'sleep', arms: H.SCHLAF.arms }); }, { weg: .6, tint: '#cfc4ee' });
   Z(5, 'p.hf2', k => { HINTEN(k); A(k, 'du14s', [.25, .25], -72, { emo: 'worried', noblink: true }); }, { weg: [.6, .8, 'lin'], amb: HELL });
   Z(6, 'p.hf2', k => { NAH(k, 'zoellnerb', { emo: 'tired', blick: -60, arms: [[0, BEIDE(.5, .5)], [.7, BEIDE(.4, .95)]], hold: { R: { p: 'heft', s: 1.2 } } }); }, { weg: [.1, .4, 'lin'], amb: HELL });
   Z([6, 'Auf'], 'p.hf2', k => { k.screen(c => { c.fillStyle = 'rgba(30,20,60,.25)'; c.fillRect(-60, -60, 2040, 1200); c.save(); c.translate(960, 560); const s = k.kf([[0, 3.9], [7, 4.4]]), z = k.w('Zwölf'), h = k.w('Zehn'), q = [.1, .75, 1.35].map(b => (k.t - b) / .45).find(u => u > 0 && u < 1); c.scale(s, s); T.P.draw(c, 'heftoffen_e', { zeile: k.t < z ? undefined : k.t < h ? 0 : 1, blatt: q || 0 }, k.t); c.restore(); }); k.sfx('paper', .1, .6); }, { weg: .4, amb: HELL });
@@ -38,8 +39,8 @@ module.exports = (S, T) => {
   Z(14, 'x.sk2', k => { P(k, { emo: 'sad', look: [[0, 0, .7], [1.6, .3, .2]] }); }, { weg: [.7, .9, 'lin'], amb: HELL });
   Z([14, 'Ich'], 'p.ek4', k => { k.sfx('tick', .4, .3); k.sfx('tick', 1.4, .3); }, { weg: [0, .8, 'lin'], trans: ['white', .3], tint: '#cfc4ee' });
   Z([14, 'Um'], 'p.ek1', k => { A(k, 'petersen0', [1.24, .2], 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'sad', look: [0, .6] }); }, { weg: [0, .5, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
-  Z(15, 'p.ek1', k => { A(k, 'petersen0', [1.24, .2], 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'surprised', noblink: true }); H.schlaf(k, 'du4', [[0, -.9, -1.6], [2.6, -.62, -.6, 'lin']], 60, { legs: 'walk' }); k.sfx('bling', .3, .5); k.sfx('bling', 1.2, .4); }, { weg: [.4, .8, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
-  Z([15, 'Im'], 'p.ek3', k => { A(k, 'du4', [-.62, .2], -20, { legs: 'sit', seat: H.duSitz(4, .46), emo: 'sleep', arms: 'lap' }); }, { weg: [.2, .6, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
+  Z(15, 'p.ek1', k => { A(k, 'petersen0', [1.24, .2], 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'surprised', noblink: true }); H.schlaf(k, 'du4p', [[0, -.9, -1.6], [2.6, -.62, -.6, 'lin']], 60, { ...NACHT4, legs: 'walk' }); k.sfx('bling', .3, .5); k.sfx('bling', 1.2, .4); }, { weg: [.4, .8, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
+  Z([15, 'Im'], 'p.ek3', k => { A(k, 'du4p', [-.62, .2], -20, { ...NACHT4, legs: 'sit', seat: H.duSitz(4, .46), emo: 'sleep', arms: 'lap' }); }, { weg: [.2, .6, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
   Z([15, 'Und', 2], 'p.ek2', k => { A(k, 'petersen0', [1.24, .2], -155, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: [[0, 'surprised'], [.9, 'calm']], noblink: true, look: [-.2, .3] }); }, { weg: [.2, .6, 'lin'], tint: '#cfc4ee', amb: [.85, .78, .8] });
   Z(16, 'x.sk1', k => { k.mood('ruhig'); P(k, { emo: 'neutral', look: [.4, 0] }); ST(k, { emo: 'touched', noblink: true }); }, { weg: [.6, .9, 'lin'], amb: HELL });
   Z(17, 'x.sk2', k => { const e = k.we('weg'); P(k, { noblink: k.t < e + 1.2, emo: [[0, 'neutral'], [e + 1.1, 'calm']], look: [.4, .05] }); }, { weg: [.7, 1, 'lin'], amb: HELL, cam: [[0, 1010, 470, 1.12], [3.4, 1015, 440, 1.3, 'io']] }); // lange auf seinem Gesicht bleiben

@@ -5,7 +5,7 @@ import bl
 
 W, H, YB = 5.2, 2.75, 2.2
 ART = (sys.argv[sys.argv.index('--fahrt') + 1] if '--fahrt' in sys.argv else 't')[0]
-NACHT = ART in 'nex'
+NACHT = ART in 'nexy'  # y = Epilog wie x (Koffer leer auf dem Schrank), aber beide Stuehle an ihrem Platz; yr... = ohne Petersens Stuhl
 
 
 def gruppe(fn, x, y, z=0, rot=0, kipp=(0, 0)):
@@ -153,7 +153,7 @@ def kueche():
             box(TX + sx, TY + sy, 0, .07, .07, .7, mat('#a8653a', wood=True), .012)
     # Stuehle: DU links (wird in den Fahrten verschoben), Petersen rechts
     S1 = gruppe(stuhl, TX - (.62 if ART == 'x' else .98), TY, 0, 90)                                                             # Lehne nach -x: Blick nach +x
-    S2 = gruppe(stuhl, TX + .98, TY, 0, -90)
+    S2 = gruppe(stuhl, TX + (60 if ART == 'y' and 'yr' in sys.argv[sys.argv.index('--fahrt') + 1] else .98), TY, 0, -90)
     # Teppich, Pendellampe
     cyl(TX, TY, .0, 1.5, .012, mat('#d9e4ea', .95, noise=.1), bevel=.004); cyl(TX, TY, .002, 1.32, .013, mat('#4f8fb0', .95, noise=.1), bevel=.004); cyl(TX, TY, .004, 1.2, .014, mat('#d9e4ea', .95, noise=.1), bevel=.004)
     tube([(TX, TY, 2.0), (TX, TY, H)], .012, '#3a3f55')
@@ -164,7 +164,7 @@ def kueche():
         box(TL - .35, (y0 + y1) / 2, 0, .1, y1 - y0, H, fl, 0); box(W / 2 - .015, (y0 + y1) / 2, 0, .03, y1 - y0, H, fl, 0)
         box(1.9, y1 + .06, 0, 2.2, .12, H, fl, 0)
     box(1.5, 4.12, 0, .95, .08, 2.05, mat('#2f6378', .5), .02); cyl(1.5, 4.06, 1.55, .17, .05, mat('#ffe9b0' if not NACHT else '#2c3a80', .3, emit=.5), rot=(90, 0, 0))
-    if ART == 'x':                                                                                        # Epilog: Koffer liegt offen und leer auf dem Schrank
+    if ART in 'xy':                                                                                        # Epilog: Koffer liegt offen und leer auf dem Schrank
         hz = mat('#a8653a', wood=True); box(2.02, 3.5, 0, 1.0, .44, 1.36, hz, .02); box(2.02, 3.5, 1.36, 1.08, .5, .05, mat('#8a4f2c', wood=True), .01)
         for _s in (-1, 1): box(2.02 + _s * .245, 3.27, .1, .46, .02, 1.18, mat('#c07a48', wood=True), .012); ball(2.02 + _s * .05, 3.25, .75, .025, mat('#e0b050', .3, .6), sub=2)
         kf, kd = mat('#8a4f2c', .7, noise=.12), mat('#c9a878', .9); z = 1.41

@@ -28,10 +28,16 @@ module.exports = (S, T) => {
   Z(8, 'p.ev2', k => { A(k, 'petersenG', [-.16, -.5, .48], -62, { emo: 'confused' }); A(k, 'du14p', [.66, -1.45, .16], -128, { emo: 'smug', noblink: true }); }, { weg: 1, amb: K });
   Z(9, 'p.xk4', k => { }, { weg: [0, .7, 'lin'] });
   Z([9, 'Er'], 'p.xk7', k => { }, { weg: .5 });
-  Z(10, 'p.ek5', k => { const s = k.w('schiebst'); A(k, 'du14p', [-.62, .2], 0, { emo: 'neutral', arms: 'lap', seat: H.duSitz(14), legs: [[0, 'sit'], [s - .1, 'sitkick'], [s + 1.0, 'sit']] }); k.sfx('creak', s + .05, .8); }, { weg: .5, amb: K });
-  Z([10, 'Mit'], 'p.xk1', k => { TA(k); SD(k); A(k, 'petersenG', [1.75, -.5], 160, { emo: 'calm', noblink: true }); }, { weg: [0, .3, 'lin'], amb: K });
-  Z([10, 'Zwei'], 'p.ek6', k => { k.prop('tasse', { welt: [.1, .25, .755], art: 'ente', dampf: 1, s: 1.3 }); k.prop('tasse', { welt: [.65, .25, .755], art: 'anker', dampf: 1, s: 1.3 }); }, { weg: [.2, .7, 'lin'] });
+  // Petersens Stuhl rutscht raus: Kulisse ohne Stuhl (yrk5), der Stuhl selbst ist aus dem Bild mit Stuhl (yk5) ausgeschnitten
+  let RUT; const rutsch = () => RUT || (RUT = (() => { const { Image } = require('@napi-rs/canvas'), { createCanvas } = require('../../engine/core'), R = f => { const i = new Image(); i.src = require('fs').readFileSync(require('path').join(__dirname, '../../build/fahrten', f, 'k0.png')); const q = createCanvas(2016, 1134), c = q.getContext('2d'); c.drawImage(i, 0, 0, 2016, 1134); return [q, c, c.getImageData(0, 0, 2016, 1134)]; };
+    const [q, c, a] = R('petersen_yk5'), b = R('petersen_yrk5')[2]; for (let j = 0; j < a.data.length; j += 4) { const d = Math.max(Math.abs(a.data[j] - b.data[j]), Math.abs(a.data[j + 1] - b.data[j + 1]), Math.abs(a.data[j + 2] - b.data[j + 2])); a.data[j + 3] = Math.max(0, Math.min(255, (d - 9) * 14)); } c.clearRect(0, 0, 2016, 1134); c.putImageData(a, 0, 0); return q; })());
+  T.P.reg('stuhl_rutscht', (c, o) => { c.drawImage(rutsch(), o.x0, o.y0, 2016 / o.f, 1134 / o.f); });
+  Z(10, 'p.yrk5', k => { const s = k.w('schiebst'), S0 = [1.28, .2], p = k.p3(...S0), f = p.ppm / 400, x = k.kf([[0, -.42], [s + .12, -.42], [s + .7, 0, 'out']]);
+    k.prop('stuhl_rutscht', { welt: [S0[0] + x, S0[1]], f, x0: (-48 - p.x) / f, y0: (-27 - p.y) / f, s: 1, schatten: 0, weit: 4, gross: 4 });
+    A(k, 'du14p', [-.62, .2], 0, { emo: 'neutral', arms: 'lap', seat: H.duSitz(14), legs: [[0, 'sit'], [s - .1, 'sitkick'], [s + 1.0, 'sit']] }); k.sfx('creak', s + .05, .8); }, { weg: .5, amb: K });
+  Z([10, 'Mit'], 'p.yk1', k => { TA(k); SD(k); A(k, 'petersenG', [1.75, -.5], 160, { emo: 'calm', noblink: true }); }, { weg: [0, .3, 'lin'], amb: K });
+  Z([10, 'Zwei'], 'p.yk6', k => { k.prop('tasse', { welt: [.1, .25, .755], art: 'ente', dampf: 1, s: 1.3 }); k.prop('tasse', { welt: [.65, .25, .755], art: 'anker', dampf: 1, s: 1.3 }); }, { weg: [.2, .7, 'lin'] });
   Z([10, 'Und'], 'p.ev1', k => { H.schein(k, 0, -.5, 2.6, 2.6, .35); k.sfx('chirp', .4, .2); }, { weg: [.2, .7, 'lin'] });
   Z(11, 'p.ek2', k => { TA(k); A(k, 'petersenG', [1.24, .2], -155, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'neutral', noblink: true }); }, { weg: [.4, .7, 'lin'], amb: K });
-  Z(12, 'p.ek3', k => { TA(k); A(k, 'du14p', [-.62, .2], -25, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: [[0, 'deadpan'], [1.6, 'smug']], noblink: true }); }, { weg: [.4, .8, 'lin'], amb: K, off: -.35 });
+  Z(12, 'p.ek3', k => { TA(k); A(k, 'du14p', [-.62, .2], -25, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: [[0, 'deadpan'], [1.6, 'smug']], noblink: true }); }, { weg: [0, .3, 'lin'], amb: K, off: -.35 });
 };
