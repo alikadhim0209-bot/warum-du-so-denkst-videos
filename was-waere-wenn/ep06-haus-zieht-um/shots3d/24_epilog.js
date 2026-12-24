@@ -36,7 +36,7 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
     k.prop('e6d_wanduhr', { welt: [2.62, 3.41, 2.72], schatten: 0, unten: .5 });
     const p = H.vor(k, 2.15, .12, .3);
     A(k, 'du13', [p[0], p[1], -.22], 0, { dreh: 158, kopf: [[0, 0], [1.6, 0], [2.0, -14]], schatten: 0, noblink: true });
-    H.uhr(k, '8:00', .15, 'links'); H.km(k, 0, .75, { x: 1480, d: 1.6 }); k.sfx('tick', .1, .4);
+    k.text('8:00', { at: [330, 830], size: 170, t0: .15, t1: 1.65, color: '#ffe28a', style: 'pop' }); H.km(k, 0, .75, { x: 1480, d: 1.6 }); k.sfx('tick', .1, .4);
   }, { mood: 'gemuetlich', weg: [0, .5, 'lin'] });
   Z(4, 'klasse_e2t2', k => {
     const z = Math.sin(k.t * 46) * .012 + Math.sin(k.t * 71) * .006;
@@ -59,8 +59,10 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
     A(k, 'mattiz', [2.88, .6, 3.3], -105, { schatten: 0, arms: [[0, z], [.35, zeig]], dreh: -8, kopf: [[0, 0], [.3, -30], [1.2, -30], [1.6, 8]], look: [[0, 0, .5], [.3, -.7, 0], [1.2, -.7, 0], [1.6, 0, .9]], pitch: [[0, .2], [.3, 0], [1.2, 0], [1.6, .35]] });
   });
   Z(7, 'kreisel_t_halb', k => { tonne(k); A(k, 'mama', 'kueche', -100, { arms: 'down', look: [-.5, 0] }); auto(k, 0, -10, 5, -.15, 1.55, -5.4, { f: ROT, fahrer: 'schirip' }); k.sfx('engine', .1, .5); }, { weg: .5 });
+  P.reg('e6d_autoschatten', c => { c.save(); c.filter = 'none'; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(0, 6, 860 - i * 34, 74 - i * 11, 0, 0, 7); c.fillStyle = 'rgba(26,20,60,.13)'; c.fill(); } c.restore(); });
   Z(8, 'kreisel_t_quer', k => {
-    tonne(k); A(k, 'mama', 'kueche', -90, { look: [-.3, .2] }); auto(k, 0, -2.7, -.2, 0, k.d + .1, -9.5, { schlag: .2, f: ROT, fahrer: 'schirip', offen: 1, fw: 45, fpose: { emo: 'deadpan', talk: H.stimme(k, 'SCHIRI') } });
+    k.prop('e6d_autoschatten', { welt: [[0, -2.7, -9.5], [k.d + .1, -.2, -9.5, 'lin']], schatten: 0, weit: 2.6, unten: .7, tiefe: .06 });
+    tonne(k); A(k, 'mama', 'kueche', -90, { look: [-.3, .2] }); auto(k, 0, -2.7, -.2, 0, k.d + .1, -9.5, { schlag: 0, f: ROT, fahrer: 'schirip', offen: 1, fw: 45, fpose: { emo: 'deadpan', talk: H.stimme(k, 'SCHIRI') } });
   });
   const BALL = { arms: { R: [.18, .93, 'relax'], L: [.34, .42, 'palm', 0, 'front', undefined, .45] }, hold: { L: { p: 'e6_ball', nudel: 1, y: -40, x: 0, under: false } } };
   const mamaBall = (k, o = {}) => A(k, 'mama', 'kueche', -100, { ...BALL, emo: 'deadpan', noblink: true, ...o });
