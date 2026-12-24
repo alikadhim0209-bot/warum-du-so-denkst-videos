@@ -10,6 +10,10 @@ module.exports = (S, T) => {
   P.reg('e7c_leise_hebel', (c, o) => { const u = o.um || 0; shape(c, rr(-56, -112, 112, 224, 14), '#4d5a78', { lw: 7, shW: 18 }); shape(c, rr(-13, -72, 26, 150, 13), '#1f2238', { lw: 5, sh: false });
     const an = u < .8; shape(c, ell(-34, -88, 11), an ? '#7be07a' : '#3c5a48', { lw: 4, sh: false }); shape(c, ell(34, -88, 11), an ? '#6a3030' : '#ff5a44', { lw: 4, sh: false });
     const y = mix(-56, 62, u); line(c, [[0, 3], [0, y]], 25); line(c, [[0, 3], [0, y]], 13, '#dfe4ee'); shape(c, ell(0, y, 27), '#e2392c', { lw: 7, shW: 12 }); });
+  // DUs linke Hand, flach, kommt von links unten (e7_hand kennt kein Spiegeln)
+  P.reg('e7c_leise_linke', (c, o, t) => { c.scale(-1, 1); P.draw(c, 'e7_hand', { wer: 'du', art: 'flach', rot: 15 }, t); });
+  // Tasse mit Bleis Fingern am Henkel (Ursprung = Hand)
+  P.reg('e7c_leise_tasse', (c, o, t) => { c.save(); c.translate(-38, 27); P.draw(c, 'e7_tasse', { dampf: 1 }, t); c.restore(); for (let i = 0; i < 3; i++) { const y = -13 + i * 12; shape(c, rr(-20, y, 40, 13, 6.5), '#efb894', { lw: 4.5, sh: false }); shape(c, rr(-20, y, 14, 13, 6.5), '#3a3546', { lw: 4.5, sh: false }); } });
   // Blatt flach auf eine waagrechte Flaeche legen (Mitte welt, breit m, dreh Grad)
   const flach = (k, n, [x, y, z], br, dreh, o) => { const w = dreh * Math.PI / 180, p = (a, b) => k.p3(x + a * Math.cos(w) - b * Math.sin(w), y + a * Math.sin(w) + b * Math.cos(w), z), m = br / 140, L = p(-br / 2, 0), R = p(br / 2, 0), V = p(0, -100 * m), O = p(0, 100 * m), M = p(0, 0); k.draw((c, t) => { c.save(); c.transform((R.x - L.x) / 140, (R.y - L.y) / 140, (V.x - O.x) / 200, (V.y - O.y) / 200, M.x, M.y); P.draw(c, n, o, t); c.restore(); }); };
 
@@ -25,8 +29,9 @@ module.exports = (S, T) => {
 
   // ---------- Wiederkehrendes ----------
   const UHRV = [.82, -2.88, 1.35];
-  const raum = (k, { um = 1, blatt = 0, stapel = 40 } = {}) => { H.uhr(k, [.32, 2.84, 2.42], 4, 30, .215, { art: 'wand' }); k.prop('e7_kalender', { welt: [.32, 2.84, 1.95], s: 1.55, tag: 'Fr', naechster: 'Sa', blatt, schatten: 0 }); k.prop('e7c_leise_hebel', { welt: [.64, 1.66, 0], hoch: 1.2, um, schatten: 0, tiefe: -.3 }); if (stapel) k.prop('e7_stapel', { welt: [1.42, 1.44, 0], hoch: .8, n: stapel, s: .85, schatten: 0, tiefe: -.2 }); };
-  const vorn = k => H.uhr(k, UHRV, 4, 30, .185, { art: 'wand' });   // zweite gebaute Uhr neben der Tuer
+  const ENDE = 1.1;   // Stand der Bahn, wenn die Walze steht (Shot 3), danach immer derselbe
+  const raum = (k, { um = 1, blatt = 0, stapel = 40, bahn = um === 1 ? ENDE : null } = {}) => { if (bahn !== null) walze(k, bahn); H.uhr(k, [.32, 2.84, 2.42], 4, 30, .225, { art: 'wand', tiefe: -.25 }); k.prop('e7_kalender', { welt: [.32, 2.84, 1.95], s: 1.55, tag: 'Fr', naechster: 'Sa', blatt, schatten: 0 }); k.prop('e7c_leise_hebel', { welt: [.64, 1.66, 0], hoch: 1.2, um, schatten: 0, tiefe: -.3 }); if (stapel) k.prop('e7_stapel', { welt: [1.42, 1.44, 0], hoch: .8, n: stapel, s: .85, schatten: 0, tiefe: -.2 }); };
+  const vorn = k => H.uhr(k, UHRV, 4, 30, .19, { art: 'wand', tiefe: -.4 });   // zweite gebaute Uhr neben der Tuer
   const AUF = { L: [.12, .72, 'relax', 0, 'front', undefined, .6], R: [.12, .72, 'relax', 0, 'front', undefined, .6] };   // Haende ruhen auf der Theke
   const blei = (k, o = {}) => { const { welt = [-.5, 1.25, .3], blick = -100, ...r } = o; return A(k, 'blei', welt, blick, { arms: AUF, ...r }); };
   const du = (k, o = {}) => { const { welt = [-.9, -.35, 0], blick = 90, ...r } = o; return H.du(k, welt, blick, { n: 'du14n', extra: { tasche: 1 }, ...r }); };
@@ -37,11 +42,10 @@ module.exports = (S, T) => {
     const m = (a, b, u) => a.map((v, i) => typeof v === 'number' ? mix(v, b[i], es(u)) : u < .5 ? v : b[i]), u1 = cl(wx * 2), u2 = cl(wx * 2 - 1), drueben = wx > .5;
     const L = weh ? m(schreib(1), schuett, cl(weh * 1.4)) : drueben ? m(mitte(), halt, u2) : m(schreib(1), mitte(), u1), R = drueben ? m(mitte(), schreib(-1), u2) : m(halt, mitte(), u1);
     const stift = seite => H.halt('du14n', 'e7_bleistift', { rot: seite === 'L' ? -50 : -130, x: 0, y: 14, s: 1.25 });
-    return H.sitz(k, 'du14n', H.PL.DR.HOCKER, { arms: { L, R }, hold: drueben ? { R: stift('R') } : { L: stift('L') }, look: [-.15, 1], pitch: .5,
+    return H.sitz(k, 'du14n', H.PL.DR.HOCKER, { arms: { L, R }, hold: drueben ? { R: stift('R') } : { L: stift('L') }, look: [-.15, 1], pitch: .5, extra: { tasche: 1 },
       nah: (c, i) => { c.save(); c.translate(i.hip[0], i.hip[1] + 4); c.transform(1.15, 0, 0, -.36, 0, 0); P.draw(c, 'e7_zeitung', { seite: 'h', berichtigt: false }); c.restore(); }, ...r }); };
   // Der Stapel wandert: links ungeschrieben auf der Ablage, rechts davon fertig auf der Kiste
   const fertig = (k, n) => { k.prop('e7c_leise_kiste', { welt: [1.72, .85, 0], s: .9 }); if (n >= 1) k.prop('e7_stapel', { welt: [1.72, .83, 0], hoch: .45, n: Math.floor(n), s: .9, schatten: 0 }); };
-  const tasche = k => k.prop('e7_tasche', { welt: [2.72, .3, 0], art: 'liegt', s: 1 });
 
   // 1 Halb fuenf. Nur die Lampe, die Maschine laeuft noch
   Z(1, 'DR.tot', k => { k.sfx('engine', 0, .22); k.shake(0, k.d, 1.2); raum(k, { um: 0, stapel: 38 }); walze(k, k.t * .9); blei(k); du(k, { welt: [-1.7, -.2, 0], blick: 62 }); }, { weg: [.5, 1, 'lin'], mood: 'keine' });
@@ -50,7 +54,7 @@ module.exports = (S, T) => {
     if (u < 1) k.prop('e7c_leise_blatt', { welt: [1.42, 1.44, 0], hoch: mix(1.75, 1.12, u * u), s: .85, rot: mix(-14, 0, u), schatten: 0, tiefe: -.4 }); }, { weg: [0, .4, 'lin'], cam: [820, 560, 1.15] });
   // 3 Hebel um: Walze laeuft aus und steht, Lampe rot. Stille
   Z([1, 'macht'], 'DR.zwischen', k => { const a = k.w('aus') - .3, u = es((k.t - a) / .35), b = a + .3, w = t => t < b ? t * .9 : b * .9 + .9 * .22 * (1 - Math.exp(-(t - b) / .22)); k.sfx('engine', 0, .18); k.sfx('click', b, .5); k.shake(0, b, 1.2);
-    raum(k, { um: u }); walze(k, w(k.t)); const f = es((k.t - b - .3) / .5), P1 = [.56, mix(-.42, -.06, u), 'grip', 0, 'front', undefined, .2]; blei(k, { welt: [.04, 1.3, .3], blick: -62, arms: { L: AUF.L, R: [mix(P1[0], .12, f), mix(P1[1], .72, f), f > .5 ? 'relax' : 'grip', 0, 'front', undefined, mix(.2, .6, f)] }, look: [.7, .2] }); du(k, { welt: [-1.12, -.35, 0], noblink: true }); }, { weg: .2, cam: [1080, 520, 1.12] });
+    raum(k, { um: u, bahn: w(k.t) + ENDE - (b + .22) * .9 }); const f = es((k.t - b - .3) / .5), P1 = [.56, mix(-.42, -.06, u), 'grip', 0, 'front', undefined, .2]; blei(k, { welt: [.04, 1.3, .3], blick: -62, arms: { L: AUF.L, R: [mix(P1[0], .12, f), mix(P1[1], .72, f), f > .5 ? 'relax' : 'grip', 0, 'front', undefined, mix(.2, .6, f)] }, look: [.7, .2] }); du(k, { welt: [-1.12, -.35, 0], noblink: true }); }, { weg: .2, cam: [1080, 520, 1.12] });
   // 4 Blei redet leise
   Z(2, 'DR.blei', k => { raum(k); const H0 = [.42, -.98, 'grip', 0, 'front', undefined, .3]; blei(k, { arms: [[0, { L: AUF.L, R: H0 }], [.7, AUF]] }); }, { weg: [0, .8, 'lin'] });
   // 5 DU hoert zu
@@ -64,7 +68,8 @@ module.exports = (S, T) => {
   // 9
   Z(5, 'DR.nah', k => { nah(k, { blick: 55, kopf: 22, look: [[0, .2, .5], [.35, 0, 0]] }); }, { weg: .5, cam: [900, 470, 1.17] });
   // 10 Rueckseite auf der Theke, Finger auf dem leeren Feld
-  Z(6, 'DR.block', k => { flach(k, 'e7_zeitung', [-.62, .42, .958], .5, 3, { seite: 'h', berichtigt: false, fein: 1 }); H.voll(k, 'e7_hand', { wer: 'blei', x: [[0, 1500], [.5, 1090, 'out']], y: [[0, 1250], [.5, 800, 'out']] }); k.sfx('paper', .1, .3); }, { weg: .5, cam: [960, 560, 1.12] });
+  Z(6, 'DR.block', k => { flach(k, 'e7_zeitung', [-.62, .57, .958], .4, 3, { seite: 'h', berichtigt: false, fein: 1 }); const z = mix(1.14, 1.2, cl(k.t / 1.7)), q = k.p3(-.6, .385, .958), X = (q.x - 960) * z + 960, Y = (q.y - 580) * z + 540, tipp = a => -34 * Math.sin(cl((k.t - a) / .3) * Math.PI), ein = 1 - Math.pow(1 - cl(k.t / .45), 3);
+    H.voll(k, 'e7_hand', { wer: 'blei', x: X + 420 * (1 - ein), y: Y + 470 * (1 - ein) + tipp(.6) + tipp(1.0) }); k.sfx('paper', .1, .3); }, { weg: .5, cam: [[0, 960, 580, 1.14], [1.7, 960, 580, 1.2, 'lin']] });
   // 11 Der Stapel daneben
   Z([6, 'alle'], 'DR.zwischen', k => { raum(k, { stapel: 0 }); blei(k, { arms: { L: AUF.L, R: [.62, .5, 'relax', 0, 'front', undefined, .4] }, look: [.5, .3] }); k.prop('e7_stapel', { welt: [.02, .62, .95], n: 40, s: 1 }); du(k, { welt: [-1.12, -.35, 0], kopf: -25 }); }, { weg: [.6, .8, 'lin'], cam: [1060, 520, 1.15] });
   // 12 Ein Wort raus, eins rein: der Finger zeigt es in der Luft
@@ -76,25 +81,25 @@ module.exports = (S, T) => {
   // 14 Hand am Riemen von Jules Tasche
   Z(7, 'DR.nah', k => { nah(k, { blick: 112, arms: { L: [.18, .93, 'relax'], R: [-.1, .3, 'grip', 0, 'front', undefined, .5] }, look: [[0, 0, .6], [.7, 0, 0]] }); }, { weg: .5, cam: [[0, 960, 540, 1], [2.2, 960, 560, 1.07, 'lin']] });
   // 15 Ein Kalenderblatt weiter
-  Z(8, 'DR.blei', k => { const a = .55; raum(k, { blatt: es((k.t - a) / .6) }); k.sfx('flap', a + .1, .4); blei(k, { welt: [-.42, 1.45, .3], arms: { L: AUF.L, R: [.95, mix(-.02, -.5, es((k.t - a) / .5)), 'point', 0, 'front', undefined, .1] }, blick: -80 }); }, { weg: .5 });
+  Z(8, 'DR.blei', k => { const a = .72; raum(k, { blatt: es((k.t - a) / .5) }); k.sfx('flap', a + .05, .4); blei(k, { welt: [-.42, 1.45, .3], arms: { L: AUF.L, R: [mix(.34, .93, es((k.t - .22) / .36)), mix(-.1, -.62, es((k.t - .08) / .36)) + .22 * es((k.t - a) / .2), 'point', 0, 'front', undefined, .1] }, blick: -80 }); }, { weg: [.45, .6, 'lin'] });
   // 16 DU versteht
-  Z([8, 'Vorher'], 'DR.ueberblei', k => { vorn(k); du(k, { welt: [-.5, -.35, 0], blick: 100, noblink: true, look: [[0, 0, 0], [.9, 0, .5]] }); }, { weg: .9, cam: [1000, 500, 1.2] });
+  Z([8, 'Vorher'], 'DR.ueberblei', k => { vorn(k); du(k, { welt: [-.5, -.35, 0], blick: 100, noblink: true, look: [[0, 0, 0], [.9, 0, .5]] }); }, { weg: [.8, .98, 'lin'], cam: [1000, 500, 1.2] });
   // 17 Das sechste Wort, mit dem Finger abgezaehlt
   H.bild(9, k => { const pos = i => [960 + 9.5 * (-59.78 + (i % 4) * 30.52 + 16), -60 + 9.5 * (42.4 + (i > 3 ? 24.4 : 0) + 17)], T0 = i => .2 + i * .21; H.voll(k, 'e7_zeitung', { fein: 1, satz: SATZ, s: 9.5, y: -60, seite: 'v' });
-    let x = pos(0)[0], y = pos(0)[1]; for (let i = 0; i < 6; i++) { const u = es((k.t - T0(i) + .1) / .12); x = mix(x, pos(i)[0], u); y = mix(y, pos(i)[1], u); const v = (k.t - T0(i)) / .16; if (i < 5 && v > -.8 && v < .4) y -= 26 * Math.sin(cl((v + .8) / 1.2) * Math.PI); k.sfx('click', T0(i), i === 5 ? .4 : .22); } const q = cl((k.t - .9) / .01);
+    let x = pos(0)[0], y = pos(0)[1]; for (let i = 0; i < 6; i++) { const u = es((k.t - T0(i) + .1) / .12); x = mix(x, pos(i)[0], u); y = mix(y, pos(i)[1], u); const v = (k.t - T0(i)) / .16; if (i < 5 && v > -.8 && v < .4) y -= 26 * Math.sin(cl((v + .8) / 1.2) * Math.PI); k.sfx('click', T0(i), i === 5 ? .4 : .22); } for (const a of [1.5, 1.8]) y -= 20 * Math.sin(cl((k.t - a) / .28) * Math.PI);
     const s6 = es((k.t - T0(5)) / .25); if (s6 > 0) k.draw(c => { const [X, Y] = pos(5); c.save(); c.globalAlpha = s6; c.beginPath(); rr(960 + 9.5 * (-59.78 + 30.52) - 6, -60 + 9.5 * 66.8 - 6, 278, 202, 14)(c); c.lineWidth = 13; c.strokeStyle = '#1f9d8f'; c.stroke(); c.restore(); }, true);
-    H.voll(k, 'e7_hand', { wer: 'du', x, y }); }, { grund: '#a98672', off: -.35, mood: 'spannung' });
+    H.voll(k, 'e7_hand', { wer: 'du', x, y }); }, { grund: '#a98672', off: -.35, mood: 'spannung', cam: [[0, 960, 540, 1], [2.2, 960, 560, 1.04, 'lin']] });
   // 18 Sofort sicher
-  Z([9, 'Welches'], 'DR.nah', k => { nah(k, { blick: 46, kopf: 14, look: [[0, .1, .7], [.45, .1, .7], [.75, 0, 0]], noblink: true, arms: { L: [.62, -.12, 'grip', 0, 'front', undefined, .3], R: [.18, .93, 'relax'] }, hold: { L: H.halt('du14n', 'e7_bleistift', { rot: -70, y: 10, s: 1.25 }) } }); }, { weg: .5, cam: [960, 560, 1.04] });
+  Z([9, 'Welches'], 'DR.nah', k => { nah(k, { blick: 46, kopf: 14, look: [[0, .1, .7], [.45, .1, .7], [.75, 0, 0]], noblink: true, arms: { L: [.62, -.12, 'grip', 0, 'front', undefined, .3], R: [.18, .93, 'relax'] }, hold: { L: H.halt('du14n', 'e7_bleistift', { rot: -70, y: 10, s: 1.25 }) } }); }, { weg: .5, cam: [[0, 960, 560, 1.03], [1.4, 960, 560, 1.08, 'lin']] });
   // 19 Das alte Wort raus. Das neue verdeckt die Hand
   H.bild([9, 'sofort'], k => { const t = k.t; H.voll(k, 'e7_rueckseite', { alt: 'wirklich', neu: ' ', hand: 'DU', stift: 0, strich: [[.1, 0], [.4, 1, 'lin']], rein: [[.42, 0], [.62, 1, 'lin']], y: 440, rot: -2 }); k.sfx('swish', .1, .2); k.sfx('zip', .7, .25);
-    H.voll(k, 'e7_hand', { wer: 'du', art: 'stift', x: t < .7 ? mix(640, 1290, cl((t - .1) / .3)) - 390 * es((t - .42) / .28) : 900 + Math.sin((t - .7) * 17) * 22, y: mix(556, 532, cl((t - .1) / .3)) + 60 * es((t - .42) / .28) }); H.voll(k, 'e7_hand', { wer: 'du', art: 'flach', x: 700, y: [[.35, 1500], [.66, 520, 'out']] }); }, { grund: '#a98672' });
+    H.voll(k, 'e7_hand', { wer: 'du', art: 'stift', x: t < .7 ? mix(640, 1290, cl((t - .1) / .3)) - 320 * es((t - .42) / .28) : 970 + Math.sin((t - .7) * 17) * 22, y: mix(556, 532, cl((t - .1) / .3)) + 60 * es((t - .42) / .28) }); H.voll(k, 'e7c_leise_linke', { x: [[.35, 700], [.66, 1075, 'out']], y: [[.35, 1300], [.66, 500, 'out']] }); }, { grund: '#a98672' });
   // 20 Vierzigmal
-  Z([10, 'vierzigmal'], 'DR.hocker', k => { const n = 6 + k.t * 9; raum(k, { blatt: 1, stapel: Math.round(40 - n) }); fertig(k, n); tasche(k); SITZT(k); k.sfx('zip', .1, .25); k.sfx('paper', .6, .2); }, { weg: [0, .3, 'lin'] });
+  Z([10, 'vierzigmal'], 'DR.hocker', k => { const n = 6 + k.t * 9; raum(k, { blatt: 1, stapel: Math.round(40 - n) }); fertig(k, n); SITZT(k); k.sfx('zip', .1, .25); k.sfx('paper', .6, .2); }, { weg: [0, .3, 'lin'] });
   // 21 Die Hand tut weh
-  Z([10, 'Ab'], 'DR.hocker', k => { const a = k.w('tut') - .1, w = k.t < a ? 0 : cl((k.t - a) / .35); raum(k, { blatt: 1, stapel: 20 }); fertig(k, 20); tasche(k); SITZT(k, { schreibt: 1 - w, weh: w, look: [[0, -.15, 1], [a, -.15, 1], [a + .3, -.7, .5]], pitch: [[0, .5], [a, .5], [a + .4, .2]] }); }, { weg: .8, cam: [1130, 500, 1.2] });
+  Z([10, 'Ab'], 'DR.hocker', k => { const a = k.w('tut') - .1, w = k.t < a ? 0 : cl((k.t - a) / .35); raum(k, { blatt: 1, stapel: 20 }); fertig(k, 20); SITZT(k, { schreibt: 1 - w, weh: w, look: [[0, -.15, 1], [a, -.15, 1], [a + .3, -.7, .5]], pitch: [[0, .5], [a, .5], [a + .4, .2]] }); }, { weg: .8, cam: [1130, 500, 1.2] });
   // 22 Blei haelt eine Tasse hin
-  Z(11, 'DR.blei', k => { raum(k, { blatt: 1, stapel: 20 }); const b = blei(k, { blick: -62, arms: { L: AUF.L, R: [.5, .36, 'grip', 0, 'front', undefined, .7] }, noblink: true }); H.an(k, b, 'R', 'e7_tasse', { dampf: 1, s: 1.3, dy: 14 }); }, { weg: .3, cam: [1010, 540, 1.1] });
+  Z(11, 'DR.blei', k => { raum(k, { blatt: 1, stapel: 20 }); const b = blei(k, { blick: -62, arms: { L: AUF.L, R: [.5, .36, 'grip', 0, 'front', undefined, .7] }, noblink: true }); H.an(k, b, 'R', 'e7c_leise_tasse', { s: 1.35, dx: 4 }); }, { weg: .3, cam: [1010, 540, 1.1] });
   // 23 Stift in die andere Hand. Halten
-  Z(11, 'DR.hocker', k => { const wx = cl((k.t - .15) / .65); raum(k, { blatt: 1, stapel: 20 }); fertig(k, 20); tasche(k); SITZT(k, { wx, schreibt: wx < 1 || k.t > 1.2 ? 0 : .8, noblink: true }); k.sfx('zip', 1, .15); }, { weg: .5, off: .9, cam: [1130, 540, 1.13] });
+  Z(11, 'DR.hocker', k => { const wx = cl((k.t - .15) / .65); raum(k, { blatt: 1, stapel: 20 }); fertig(k, 20); SITZT(k, { wx, schreibt: wx < 1 || k.t > 1.2 ? 0 : .8, noblink: true }); k.sfx('zip', 1, .15); }, { weg: .5, off: .9, cam: [1130, 540, 1.13] });
 };
