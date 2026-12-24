@@ -164,3 +164,23 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
         P('pau8', ((1.05, -1.95, .2), (.36, -.85, .19), 31))                                                                                               # Schuhe (steht)
         P('pau9', ((-.95, .4, 1.42), (-2.05, -1.15, 1.2), 24))                                                                                              # durchs Auto auf DU (steht)
         P('pau10', ((.85, -5.0, 1.32), (-1.2, -.9, 1.12), 32), ((.5, -4.75, 1.3), (-1.2, -.9, 1.12), 32))                                                    # ueber DUs Schulter zum Fahrer
+# ---------- Folge 3 (shots3d/09_post.js), Fahrten n* : nur wenn verlangt ----------
+if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    def N(id, *S, **k):
+        fahrt('strasse', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
+    N('n1', ((-2.6, -6.5, 1.35), (-.7, 0, 1.3), 28), ((-1.9, -6.6, 1.35), (-.4, 0, 1.3), 28))            # Gehweg: Post, Filz
+    N('n2', ((2.6, -6.3, 1.4), (-.5, 0, 1.2), 28), ((2.2, -6.2, 1.38), (-.6, 0, 1.2), 28))                # Gegenseite: graues Auto
+    # Ententeich am Ende der Strasse (erst nach n1/n2 bauen)
+    _T = (7.3, -.3)
+    for _i in range(26):
+        _a = _i / 26 * 6.283
+        ball(_T[0] + math.cos(_a) * 2.95, _T[1] + math.sin(_a) * 2.05, .0, .34, mat(('#6cbd38', '#7fca48', '#5fae3d')[_i % 3], .95), scale=(1.3, 1.1, .45), sub=3)
+    _o = cyl(_T[0], _T[1], .0, 2.9, .1, mat('#5cc0e6', .12), seg=64); _o.scale = (1, .69, 1)
+    for _r, _q, _z in ((2.1, '#74cdee', .096), (1.2, '#8bd9f4', .106)):
+        _o = cyl(_T[0] - .2, _T[1] + .1, _z, _r, .008, mat(_q, .12), seg=64); _o.scale = (1, .62, 1)
+    for _x, _y in ((4.75, 1.0), (5.3, 1.45), (9.6, 1.0), (9.9, .5), (8.8, 1.5), (4.6, -1.2)):
+        for _j in range(4):
+            _h = .7 + (_j * 37 % 5) * .1; cyl(_x + _j * .09, _y + (_j % 2) * .08, 0, .014, _h, mat('#5fae3d'), seg=8); cyl(_x + _j * .09, _y + (_j % 2) * .08, _h - .05, .035, .2, mat('#8a5a32'), seg=12, bevel=.012)
+    for _x, _y in ((6.0, -1.3), (8.7, -1.2), (6.3, .8)):
+        cyl(_x, _y, .1, .2, .015, mat('#4fa23a', .7), seg=24)
+    N('n3', ((3.9, -6.6, 1.9), (7.1, 0, .75), 28), ((4.3, -6.3, 1.8), (7.15, 0, .75), 28))                # Ententeich

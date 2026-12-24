@@ -13,3 +13,9 @@ if ANSICHT == 'a' and any(_w.startswith('cs') for _w in sys.argv[sys.argv.index(
         fahrt('flur', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
     Q('cs1', ((-1.25, -.95, 1.38), (.12, 1.5, 1.12), 30), ((-.75, -1.05, 1.3), (.12, 1.5, 1.14), 30))      # Tuerrahmen von links
     Q('cs2', ((1.25, -.75, 1.3), (-.15, 1.4, 1.1), 30))                                               # Tuerrahmen von rechts (steht)
+# ---------- Folge 3 (shots3d/04_zuhause.js), Fahrten n* : nur wenn verlangt ----------
+if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    def N(id, *S, **k):
+        fahrt('flur', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
+    N('n1', ((-1.75, -2.45, 1.4), (.35, 1.2, 1.12), 28), ((-1.05, -2.6, 1.36), (.35, 1.2, 1.12), 28))    # der Chor im Flur
+    N('n2', ((1.5, -1.9, 1.4), (-.6, 1.3, 1.2), 29), ((1.15, -1.95, 1.36), (-.6, 1.3, 1.2), 29))        # Gegenseite, Garderobe
