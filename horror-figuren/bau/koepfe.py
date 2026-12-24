@@ -5,6 +5,9 @@ from gesicht import form
 R = 'ringstark'
 def k(gesicht, striche={}, farben={}, **w): return dict(form=form(**gesicht), striche=striche, farben={R: .06, **farben}, **w)
 KOEPFE = {
+ # ---- Frisch geflochten
+ 'zopf.frau': k(dict(kopf=('dreieck', 1.), kiefer=[('spitz', .35), ('kurz', .3)], augen=['gross', ('weit', .55)], nase=[('winzig', .35), ('knolle', .22)], mund=('voll', .75), ohr=('abstehend', .45), stirn=('niedrig', .7), wange=('hoch', .35)),
+    dict(jung=1, lidform='rund', form='bogen', brauen=.048, braue='#5e2f1c', nase='stups', wimpern=4, ecken=0, kinn=0), dict(haut='#f1cbb2', lippe='#bb5a57', wange='#e79a84'), augen=dict(rp=.14, ri=.43, iris='#7f9a84')),
  # ---- Der Rettungswagen kam zu frueh
  'nadel.frau': k(dict(kopf=('dreieck', .8), kiefer=('spitz', .7), augen='mandel', nase=[('schmal', .7), ('lang', .4)], mund=('voll', .4), ohr='klein', wange=('hoch', .8), koerper='schmal'),
     dict(jung=1, lidform='mandel', form='bogen', brauen=.042, braue='#7a5a34', nase='fluegel', wimpern=3, ecken=0, kinn=0), dict(haut='#f0cfb4', lippe='#b8525e', wange='#e39a86'), augen=dict(rp=.13, ri=.42, iris='#4f7d8c'), haar=dict(farbe='#a87c42', pony=30, lang=.35, langvorn=.55, wild=.5, scheitel=-26)),
