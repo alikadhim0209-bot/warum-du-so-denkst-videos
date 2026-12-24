@@ -51,3 +51,9 @@ if ANSICHT == 'a' and any(_w.startswith('pau') for _w in sys.argv[sys.argv.index
 if ANSICHT == 'a' and any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
     bpy.context.scene.view_settings.exposure = .1
     fahrt('kueche', 'cs1', [{'pos': (-1.15, -1.75, 1.2), 'ziel': (.45, 1.1, .92), 'linse': 28}], samples=4 if '--final' in sys.argv else 3)                 # Ei in Ruhe (steht)
+# ---------- Folge 3 (shots3d/05_muetze.js), Fahrten n* : nur wenn verlangt ----------
+if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    def N(id, *S, **k):
+        fahrt('kueche', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
+    N('n1', ((1.2, -1.75, 1.2), (1.95, .95, .92), 29), ((1.45, -1.45, 1.14), (1.96, .95, .92), 29))      # Esstisch von vorn
+    N('n2', ((2.75, -1.55, 1.32), (.7, 1.25, 1.02), 28), ((2.45, -1.5, 1.28), (.7, 1.25, 1.02), 28))     # Gegenseite, Kuechenzeile
