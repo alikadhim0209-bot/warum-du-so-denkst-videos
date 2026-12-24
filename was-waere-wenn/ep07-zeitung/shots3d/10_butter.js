@@ -46,14 +46,15 @@ module.exports = (S, T) => {
     du(k, { noblink: true, look: [.2, .8] }); papa(k, { noblink: true, look: [-.2, .8] }); butter(k);
   }, { weg: .8, cam: [[0, 960, 560, 1.12], [2.2, 960, 560, 1.145, 'lin']] });
   // 5 Berichtigung
-  H.bild(3, k => { H.berichtigung(k, 'drauf', 'gelaunt'); });
+  // ohne Welle: das neue Wort ist die Pointe und steht bis zum harten Schnitt frei (H.berichtigung legt sonst die Rasterwelle darueber)
+  H.bild(3, k => { k.sfx('swish', .2, .2); k.sfx('plopp', .52, .25); H.voll(k, 'e7_rueckseite', { alt: 'drauf', neu: 'gelaunt', hand: 'JULE', y: 520, rot: -2, s: [[0, 1], [2.6, 1.03, 'lin']], strich: [[.2, 0], [.5, 1, 'lin']], rein: [[.5, 0], [.501, .2], [.8, 1, 'lin']] }); });
   // 6 Papa: hinten viel mehr Muehe
   Z(4, 'KU.e2k4', k => {
     const w = k.kf([[0, 180], [.4, 180], [.95, 0, 'io']]), U = H.mass('papa').U, tipp = k.w('Mühe'); k.sfx('paper', .4, .35);
     const HALT = ARM(.0, .2, 'grip', .85);
     papa(k, { welt: [2.95, .82], schlag: 0, phase: .5, look: [-.5, .5], arms: [[0, { L: HALT, R: HALT }], [tipp - .45, { L: ARM(-.12, .02, 'point', .93), R: HALT }], [tipp + .75, { L: HALT, R: HALT }]],
       nah: (c, i) => { const x = i.neck[0] + Math.sin(i.dreh * D) * 285, y = i.neck[1] - 40, q = Math.cos(w * D); c.save(); c.translate(x, y); c.rotate(-5 * D); c.scale(U * 1.15 * Math.max(.04, Math.abs(q)), U * 1.15); P.draw(c, 'e7_zeitung', { seite: q < 0 ? 'v' : 'h', ecke: 1, alt: 'drauf', neu: 'gelaunt' }, k.t); c.restore(); } });
-  }, { weg: .5, cam: [[0, 900, 540, 1.0], [2.2, 900, 540, 1.03, 'lin']] });
+  }, { off: .24, weg: .5, cam: [[0, 900, 540, 1.0], [2.2, 900, 540, 1.03, 'lin']] });
 
   // ---------- Gartentor ----------
   const JW = [-.33, 4.2], DW = [1.35, 4.15];
