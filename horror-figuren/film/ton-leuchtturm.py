@@ -1,6 +1,6 @@
 """Ton fuer "Das Logbuch": python3 ton-leuchtturm.py <build> [klang-ordner] -> roh.wav
 Braucht plan.json und spur_*.wav (plan.py). Aufnahmen (ElevenLabs, flow uk9nI05IMIWqLHjGKcsB) liegen NICHT im oeffentlichen Repo:
-Ordner als 2. Angabe, in $KLANG oder <build>/klang. Musik ist selbst gerechnet.
+Sie liegen im privaten Repo Claude-AI, Zweig claude/klaenge-leuchtturm, als klaenge/turm_<name>.ogg. Ordner als 2. Angabe, in $KLANG oder <build>/klang. Musik ist selbst gerechnet.
 Alle Zeitpunkte sind Handlung + Versatz aus plan.json. Wird im Bild etwas verschoben: nur hier den Versatz aendern."""
 import json, os, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
@@ -24,9 +24,9 @@ def kurve(pts, weich=.08):
 def stufen(pts, weich=.08): p = []; [p.extend([(t - .001, alt), (t, v)]) for (t, v), alt in zip(pts, [pts[0][1]] + [v for _, v in pts])]; return kurve(p, weich)
 def tempo(x, f): return np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x)   # f < 1: tiefer und langsamer
 # ---- Aufnahmen: (Name, von, bis) auf Spitze 1
-_c = {}
+_c = {}; datei = lambda n: next(p for p in (f"{K}/{n}.ogg", f"{K}/turm_{n}.ogg") if os.path.exists(p))
 def auf(n, von=0, bis=None, stereo=False):
-    if n not in _c: _c[n] = sf.read(f'{K}/{n}.ogg')[0]
+    if n not in _c: _c[n] = sf.read(datei(n))[0]
     x = _c[n]; x = x if stereo else x.mean(1); x = x[int(von*SR):None if bis is None else int(bis*SR)]; x = rand(x, .003, min(.15, len(x)/SR/4)); return x/np.abs(x).max()
 HOLZ = [auf('schritt_holz', t - .02, t + .5) for t in (2.03, 2.92, 4.86, 5.75, 6.85)]; EISEN = [auf('schritt_eisen', t - .02, t + .7) for t in (.9, 1.7, 3.22, 4.02, 4.75, 5.52)]
 TICK = [auf('ticken', t - .01, t + .3) for t in (2.03, 2.96, 3.97, 4.96, 5.97, 9.03)]; SCHLAG1 = auf('klopfen', 1.35, 2.5)
@@ -58,7 +58,7 @@ def echo():
 echo()
 huelle = np.abs(st.mean(1)); m = int(.02*SR); h = huelle[:N//m*m].reshape(-1, m).max(1); h = np.convolve(h, np.hanning(17)/np.hanning(17).sum(), 'same'); duck = (1 - .72*np.clip(np.interp(np.arange(N), np.arange(len(h))*m, h)/.07, 0, 1)).astype('f4')
 # ---- Sturm: zwei Lagen mit verschiedenen Laengen, damit sich nichts hoerbar wiederholt
-x = sf.read(K + '/sturm.ogg')[0]; x /= np.sqrt((x**2).mean())
+x = sf.read(datei("sturm"))[0]; x /= np.sqrt((x**2).mean())
 def lage(x, start, lang):
     y = np.roll(x, -int(start*SR), 0)[:int(lang*SR)]; f = int(2*SR); u = np.sqrt(np.linspace(0, 1, f))[:, None]; s = y[:-f].copy(); s[:f] = s[:f]*u + y[-f:]*u[::-1]; return np.tile(s, (int(np.ceil(N/len(s))), 1))[:N]
 wind = .7*lage(x, 0, 22) + .6*lage(x, 9.3, 17.4)[:, ::-1]; boe = kurve([(t, .8 + .35*R.random()) for t in np.arange(0, D + 4, 3.7)], 1.5)
