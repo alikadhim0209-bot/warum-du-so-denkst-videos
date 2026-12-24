@@ -27,7 +27,7 @@ module.exports = (S, L) => {
   S(9, K, F('f4'), k => { const m = k.w('richtige'); k.weg([.2, .6, 'lin']); k.schaerfe(2.8, 6); du(k, { welt: vor(k, 2.6, .08, .4), dreh: 20, emo: [[0, 'neutral'], [m + .5, 'worried']], look: [[0, 0, .7], [m + .5, .5, .1]], pitch: .3, noblink: true, talk: [[m, 0], [m + .15, .4], [m + .55, .4], [m + .75, 0]] }); }); // der Mund geht auf und wieder zu
   // Gegenschnitt: Lotte wartet
   S([9, 'Sie'], K, F('f3'), k => { menge(k, .25, 3.8); k.weg(.7); k.schaerfe(2.6, 6); O.lotte(k, { welt: vor(k, 1.8, .02, .7), dreh: -18, emo: 'neutral', look: [-.2, -.5], pitch: -.2, noblink: true, arms: 'down' }); });
-  S(10, 'obernicken_a', { fahrt: 'obernicken_a_hoch' }, k => { k.weg([0, .7, 'lin']); k.sfx('wind', .1, .4); });
+  S(10, 'obernicken_a', { fahrt: 'obernicken_a_hoch' }, k => { k.weg([0, .7, 'lin']); O.glocke(k); k.sfx('wind', .1, .4); });
   S(11, K, F('f4'), k => { k.weg(.8); k.schaerfe(2.8, 6); du(k, { welt: vor(k, 2.6, .08, .5), dreh: 20, emo: 'sad', look: [[0, 0, .7], [.9, -.4, .9]], pitch: [[0, .3], [1, .55]], noblink: true }); });
   // 12 Muetze
   S(12, K, F('f3'), k => { menge(k, .25, 3.8); const n = k.w('nickt'), z = k.w('zieht'), e = k.w('Nase') + .75; k.weg([.7, 1, 'lin']); k.schaerfe(2.6, 6); O.lotte(k, { welt: vor(k, 1.85, .02, .8), dreh: -12, emo: 'sad', noblink: true, look: [0, .2], pitch: [[n - .1, 0], [n + .25, .5], [n + .55, 0]], runter: [[z, 0], [e, 1, 'io']], arms: [[0, 'down'], [z - .45, O.ZIEH]] }); k.sfx('creak', z + .1, .15); });
