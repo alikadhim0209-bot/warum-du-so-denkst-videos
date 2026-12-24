@@ -35,7 +35,7 @@ export function kreideKorn(g, w, h, s = 7) { const r = zufall(s); g.save(); g.gl
 
 // ================================================================ Baukasten
 // keine unendlichen Bildpunkte an streifend gesehenen Kanten
-const heil = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nvec3 hq = gl_FragColor.rgb; if (!(hq.r >= 0. && hq.r < 6. && hq.g >= 0. && hq.g < 6. && hq.b >= 0. && hq.b < 6.)) gl_FragColor.rgb = diffuseColor.rgb * .12;'); };
+const heil = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nvec3 hq = gl_FragColor.rgb; if (!(hq.r >= 0. && hq.r < 900. && hq.g >= 0. && hq.g < 900. && hq.b >= 0. && hq.b < 900.)) gl_FragColor.rgb = diffuseColor.rgb * .12; else gl_FragColor.rgb = min(hq, vec3(5.));'); };
 const randglas = () => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'varying vec3 n, p; void main(){ vec4 q = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; p = -q.xyz; gl_Position = projectionMatrix * q; }', fragmentShader: 'varying vec3 n, p; void main(){ float f = pow(1. - abs(dot(normalize(n), normalize(p))), 2.2); gl_FragColor = vec4(vec3(.13, .16, .20), f * .75 + .035); }' }); m.userData = { art: 'glas' }; return m; };
 const cache = new Map(); let nr = 1;
 export class Req {
