@@ -14,6 +14,7 @@ const c = w.kameras.sims;                  // { p, z, fov } fertig für 9:16
 - Alle Schalter laufen von 0 bis 1, setzen einen Zustand und dürfen in jedem Bild in beliebiger Reihenfolge gerufen werden. Weiche An- und Abläufe macht der Film (z. B. `weich()`).
 - Kamera: `near` .05, `far` 260 (Orte mit Blick nach draußen). Look der Testbilder: `{ kontrast: 1.04, vig: .72, linie: 2.7 }`.
 - `w.wind` 0..1 treibt den Schnee zur Seite, `w.schneeNetz.visible = false` schaltet ihn ab.
+- Schaut die Kamera in `wohnzimmer`, `nachbar` oder `krankenhaus` nicht zum Fenster, spart `w.aussen.visible = false` rund 0,3 s je Bild (sonst wieder auf `true`).
 - Prüfen: `NODE_PATH=$(npm root -g) node film/ort-fenster.js <ausgabe> hof` rechnet alle empfohlenen Kamerapunkte (Seite `web/orte-fenster.html`, vorher `npm i three@0.170.0` in `web/`).
 
 **Gemeinsamer Grundriss (Weltmaße):** Haus A (Du und Mutter) hat die Hoffront bei z = 0 und die Ecke bei (0, 0). Der 12. Stock liegt bei y = 33,6 (2,8 m je Stockwerk). Haus B steht 30 m gegenüber. Wohnzimmer, Hof, Nachbar und Flur passen genau aneinander.
@@ -36,6 +37,16 @@ Ursprung = Fußboden unter der Fenstermitte an der Außenkante der Fassade, Fens
 - **Punkte:** `mutterFenster`, `duFenster`, `tisch`, `tasse1`, `tasse2` (fällt), `vorTuer`, `hinterTuer`, `fensterbank`, `sims`, `taeterB` (im Zimmer gegenüber), `klinke`, `stuhl1`, `stuhl2`.
 - **Kameras:** `totale`, `fenster`, `spalt` (Tele durch den Vorhangspalt auf das helle Fenster, dazu `vorhang(1, .12)`), `tisch`, `tassen`, `tuer`, `kette`, `tuerspalt`, `vonTuer` (aus dem Flur, dazu `tuer(1)`), `hinunter` (aus dem offenen Fenster in die Tiefe), `boden` (Scherben, dazu `tasse(2)`).
 - Rechenzeit: 1,1 bis 1,6 s je Bild bei 1080 × 1920.
+
+## 3. `nachbar`: Wohnung des Nachbarn, 12. Stock
+Ursprung = Fußboden unter der Fenstermitte an der Außenkante der **Seitenfassade**, Fenster nach +x. Raum x −4,3 bis −0,3, z −2,3 bis 2,2, Höhe 2,5. In Weltmaße: + (0 / 33,6 / −7,6). Vor dem Fenster läuft der Sims weiter (Ankunft von +z).
+
+- **Fenster:** 1,8 × 1,5 m, Brüstung 0,8, steht offen, Vorhänge wehen. **Tür zum Hausflur:** Wand x = −4,3, Mitte z = −1,6, geht nach innen auf (Band bei z = −1,15, Klinke bei z = −1,99).
+- **Laufweg:** Sims (0,16 / 0) → Fensterbank → `amFenster` (−0,75 / 0) → über den runden Teppich (Mitte −2,2 / −0,15) → Tür (−3,75 / −1,6). Links von der Tür Anrichte mit Aquarium (z = −2,3), Sessel und Stehlampe in der Ecke x −0,7, z 1,9, Regal und Tisch an der Rück- und Südwand.
+- **Schalter:** `fensterNachbar(l, r)` (voreingestellt 1 / .85), `wehVorhang(k)`, `wehen(k)` Schnee im Zimmer, `lampe(k)` **0 = Lampe aus**: nur noch Nachtlicht vom Fenster und das Aquarium, `aquarium(k)`, `tuer(k)`, `klinke(k)`, `flurlicht(k)`, `uhr(h, m)`.
+- **Punkte:** `sims`, `fensterbank`, `amFenster`, `mitte`, `mutter`, `du`, `nachbar`, `taeter` (direkt vor dem Fenster), `vorTuer`, `hinterTuer`, `klinke`, `lampe`.
+- **Kameras:** `totale`, `fenster`, `hinein` (vom Sims ins warme Zimmer), `nachbar` (Halbnah), `umriss` (Umriss vor dem Fenster, dazu `lampe(0)`), `tuer` (dazu `tuer(1)`), `lampe`, `aquarium`, `boden`.
+- Rechenzeit: 1,5 bis 2,1 s je Bild bei 1080 × 1920.
 
 ## 5. `treppenhaus`: Treppenhaus, Erdgeschoss bis 13
 Ursprung = Mitte des Treppenauges, y = 0 ist das Erdgeschoss, Stockwerk n liegt bei y = 2,8 n (12. Stock = 33,6). Innen x −1,4 bis 1,4, z −2,3 bis 2,4, das Auge ist 50 cm breit und von 12 bis ganz unten offen.
