@@ -36,3 +36,14 @@ Ursprung = Fußboden unter der Fenstermitte an der Außenkante der Fassade, Fens
 - **Punkte:** `mutterFenster`, `duFenster`, `tisch`, `tasse1`, `tasse2` (fällt), `vorTuer`, `hinterTuer`, `fensterbank`, `sims`, `taeterB` (im Zimmer gegenüber), `klinke`, `stuhl1`, `stuhl2`.
 - **Kameras:** `totale`, `fenster`, `spalt` (Tele durch den Vorhangspalt auf das helle Fenster, dazu `vorhang(1, .12)`), `tisch`, `tassen`, `tuer`, `kette`, `tuerspalt`, `vonTuer` (aus dem Flur, dazu `tuer(1)`), `hinunter` (aus dem offenen Fenster in die Tiefe), `boden` (Scherben, dazu `tasse(2)`).
 - Rechenzeit: 1,1 bis 1,6 s je Bild bei 1080 × 1920.
+
+## 5. `treppenhaus`: Treppenhaus, Erdgeschoss bis 13
+Ursprung = Mitte des Treppenauges, y = 0 ist das Erdgeschoss, Stockwerk n liegt bei y = 2,8 n (12. Stock = 33,6). Innen x −1,4 bis 1,4, z −2,3 bis 2,4, das Auge ist 50 cm breit und von 12 bis ganz unten offen.
+
+- **Aufbau je Stockwerk:** Podest vor der Tür (z 1 bis 2,4), rechts (x > 0) acht Stufen hinunter nach −z, Zwischenpodest mit Glasbausteinen (z −2,3 bis −1), links (x < 0) acht Stufen weiter hinunter. Stufe 17,5 × 28,6 cm, Lauf 1,15 m breit. Große Stockwerkzahl links neben der Tür (x = −0,78, Mitte 1,72 m hoch), unten ein „E“.
+- **Türen:** Mitte x = 0,55, z = 2,4, Stahltür mit Drahtglas, 0,95 m. Beweglich in 12, 7 und 0: `tuer(k, stock)` (Vorgabe Stock 12), geht zum Podest hin auf, dahinter ein Stück Hausflur.
+- **Laufweg:** `w.weg(u)` mit u = Stockwerk als Kommazahl; 12 = Podest 12, 11,5 = Zwischenpodest darunter, 11 = Podest 11. Abwärts laufen heißt u wird kleiner. Liefert `{ p, ry, stock, stufe }` (Mittellinie des Laufs, Laufrichtung). Ein Stockwerk sind rund 9,6 m Weg (`STOCKMETER()`). `w.boden(x, z, y)` gibt die Höhe der Stufe unter einem Fuß, `w.griff(u)` den Punkt auf dem Handlauf mit Richtung `{ p, d }` (Rohr Ø 4,2 cm), z. B. für die Hand auf dem Geländer.
+- **Licht:** je Stockwerk eine Lampe, `licht(k)` alle zusammen, `lampeStock(n, k)` eine einzelne (Flackern, Ausfall). **`w.folge(p)` in jedem Bild mit der Hauptfigur oder dem Ort der Handlung rufen**, das Licht mit Schatten läuft dann mit.
+- **Punkte:** `podest12`, `vorTuer12`, `hinterTuer12`, `podest7`, `unten`, `haustuerSeite`, `auge`, `zahl12`.
+- **Kameras:** `oben`, `tuer`, `laufen` (hinter der Mutter die Treppe hinunter), `wende`, `verfolgt` (Blick zurück nach oben), `zahl`, `schacht` (von 12 in die Tiefe), `hinauf` (von unten bis oben), `hand` (Geländer schräg von unten), `unten`.
+- Rechenzeit: 1,0 bis 1,3 s je Bild bei 1080 × 1920.
