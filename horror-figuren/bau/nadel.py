@@ -6,6 +6,39 @@ FM = {}
 def fig(fn): FM[fn.__name__] = fn; return fn
 HAND = [x + n for x in ('',) for n in ('Hand',)] + [f'{n}{i}' for n in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb') for i in (1, 2, 3)]
 NITRIL = '#1f8fe8'
+def kapuze_weich(f, farbe, innen):
+    """Stoffkapuze: liegt dicht am Kopf, Saum rahmt das Gesicht, weiche Falten, faellt hinten und seitlich auf die Schultern"""
+    if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
+    K = f.kf; S = K.skal; na, ne = 72, 30; A0 = np.radians(46); hk = K.c - f.g('Neck'); FA = hexc(farbe); V = []; C = []; T = []; W = []; u0, u1 = f.nur('Head'), f.nur('Spine2')*.6 + f.nur('Neck')*.4
+    def pkt(q, w, dick):   # q 0..1 vom linken Saum ueber den Hinterkopf zum rechten, w 0..1 Scheitel bis Schulter
+        a = A0 + (2*np.pi - 2*A0)*q; e = np.radians(90 - 150*w); rand = min(q, 1-q)*2; hinten = np.sin(np.pi*q)**2
+        falte = .030*np.sin(q*31 + w*7) *np.clip(w*2 - .5, 0, 1) + .026*np.sin(w*26 + 5*rand)*np.exp(-(rand/.55)**2) + .034*np.sin(w*19 - q*9)*hinten*np.clip(w*1.6 - .35, 0, 1)
+        r = K.r(a, max(e, np.radians(-14))) + (dick + .10*hinten + falte)*S; p = K.c + K.richt(a, e)*r
+        if e < np.radians(-14): t = (np.radians(-14) - e)/np.radians(46); h = np.array([np.sin(a), 0, np.cos(a)]); y0 = K.c[1] + np.sin(np.radians(-14))*r; t2 = t*t*(3 - 2*t); p = np.array([0, y0 - 1.30*S*t, K.c[2] - .10*S*t]) + h*(r*.97*(1 - t2) + (1.28 + falte*2.6)*S*t2)
+        p[2] -= .10*S*hinten*max(0, np.sin(e))**.5; p[1] += .06*S*hinten*max(0, np.sin(e)); return p
+    for i in range(na + 1):
+        for j in range(ne + 1): w = j/ne; V.append(pkt(i/na, w, .19)); t = np.clip((w - .69)/.3, 0, 1); W.append(u0*(1-t) + u1*t); C.append(FA*(1 - .10*(np.sin(i/na*31 + w*7) > .82)*(w > .45)))
+    m = ne + 1
+    for i in range(na):
+        for j in range(ne): a, b = i*m + j, (i+1)*m + j; T += [(a, b, a+1), (a+1, b, b+1)]
+    V = np.array(V); f.dazu('kapuze', Teil(V, T, np.array(C), np.array(W), kante=.9)); I = V - (V - K.c)/np.linalg.norm(V - K.c, axis=1, keepdims=True)*.07*S; f.dazu('kapuze', Teil(I, [(a, c, b) for a, b, c in T], hexc(innen), np.array(W), kante=0))
+    # Stirnbogen: schliesst oben von Saum zu Saum, weicher Wulst als Rand
+    V = []; T = []; W = []; nb, nt = 24, 8
+    for i in range(nb + 1):
+        a = -A0 + 2*A0*i/nb
+        for j in range(nt + 1): e = np.radians(38 + 52*j/nt); V.append(K.c + K.richt(a, e)*(K.r(a, e) + (.19 + .016*np.sin(j*1.9 + a*3))*S)); W.append(u0)
+    for i in range(nb):
+        for j in range(nt): a, b = i*(nt+1) + j, (i+1)*(nt+1) + j; T += [(a, b, a+1), (a+1, b, b+1)]
+    V = np.array(V); f.dazu('kapuze', Teil(V, T, FA, np.array(W), kante=.6)); f.dazu('kapuze', Teil(V - (V - K.c)/np.linalg.norm(V - K.c, axis=1, keepdims=True)*.07*S, [(a, c, b) for a, b, c in T], hexc(innen), np.array(W), kante=0))
+    L = [pkt(0, w, .19) for w in np.linspace(.96, .36, 16)] + [K.c + K.richt(a, np.radians(37))*(K.r(a, np.radians(37)) + .19*S) for a in np.linspace(A0*.93, -A0*.93, 13)] + [pkt(1, w, .19) for w in np.linspace(.36, .96, 16)]
+    L = np.array(L); L = np.vstack([L[:1], .25*L[:-2] + .5*L[1:-1] + .25*L[2:], L[-1:]]); V = []; T = []; W = []; nr = 10
+    for i, p in enumerate(L):
+        d = L[min(i+1, len(L)-1)] - L[max(i-1, 0)]; d /= np.linalg.norm(d); o = p - K.c; o -= d*(o @ d); o /= np.linalg.norm(o); q = np.cross(d, o); r = .062*S*(1 + .13*np.sin(i*2.1))
+        t = np.clip((K.c[1] - p[1] - .55*S)/(1.0*S), 0, 1)
+        for j in range(nr): b = 2*np.pi*j/nr; V.append(p + (o*np.cos(b) + q*np.sin(b))*r); W.append(u0*(1-t) + u1*t)
+    for i in range(len(L)-1):
+        for j in range(nr): a, b, c, e = i*nr + j, i*nr + (j+1) % nr, (i+1)*nr + j, (i+1)*nr + (j+1) % nr; T += [(a, c, b), (b, c, e)]
+    f.dazu('kapuze', Teil(np.array(V), T, hexc(farbe)*1.12, np.array(W), kante=.8)); return f
 def handschuhe(f, farbe=NITRIL):
     """Einmalhandschuhe: duenne Huelle ueber der ganzen Hand, Rollrand am Handgelenk"""
     f.huelle(lambda V: region(f, *HAND, ab=.35), .030, farbe, glatt=0, name='handschuh', kante=1.); t = f.teile['handschuh'][-1]
@@ -142,7 +175,7 @@ def mann():       # der Verfolger: gross, dunkle Kapuzenjacke, schwarzes Tuch vo
     for n in list(f.teile):
         if 'maskenfalte' in n: 
             for t in f.teile[n]: t.C = t.C*0 + hexc('#0c0d10')
-    schal(f, '#1b1c21', .34, .66, -.12); schal(f, '#1b1c21', .26, .56, .34); kapuze(f, '#2c2e35', '#17181d'); return handschuhe(f)
+    schal(f, '#1b1c21', .34, .66, -.12); schal(f, '#1b1c21', .26, .56, .34); kapuze_weich(f, '#2c2e35', '#17181d'); return handschuhe(f)
 
 @fig
 def sani():       # der falsche Sanitaeter: Mitte vierzig, freundlich, kurzer dunkler Bart, rote Einsatzjacke mit Leuchtstreifen, blaue Handschuhe
