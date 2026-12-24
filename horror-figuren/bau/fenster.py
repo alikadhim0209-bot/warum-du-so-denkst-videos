@@ -27,6 +27,24 @@ def handtasche(f, farbe='#7a2f3a', dunkel='#521d27'):
     for z in (-.86, .86): f.an('Hips', dreh([(.10, -.03), (.13, 0), (.10, .03), (.07, 0), (.10, -.03)], 12, p=c + [0, .58, z*.95], farbe='#d3a94a', rot=rotz(90)), name='tasche', kante=.5)
     return f
 
+def buendchen(f, farbe, rand=None, lang=.62, ueber=.10, ab=.045):
+    """runde Manschette am Aermelende: schliesst den gezackten Netzrand ein, folgt nur dem Unterarm"""
+    for s in ('Left', 'Right'):
+        h, e = f.g(s + 'Hand'), f.g(s + 'ForeArm'); d = (h - e)/np.linalg.norm(h - e); K = [t for t in f.teile['kleidung'] if len(t.V) > 200]; P = np.vstack([t.V for t in K]); r = P - h; w = r @ d; q = np.linalg.norm(r - np.outer(w, d), axis=1); ok = (q < 1.3) & (w > -1.6) & (w < .9); P = P[ok]; w = w[ok]; ende = np.percentile(w, 99.5)
+        u = np.cross(d, [0, 0, 1.]); u /= np.linalg.norm(u); v_ = np.cross(d, u); N = 28; t0, t1 = ende - lang, ende + ueber; Z = P[(w > ende - lang*1.1)]; H = f.V[(np.linalg.norm(f.V - h, axis=1) < 1.6)]; wh = (H - h) @ d; H = H[(wh > t0) & (wh < t1 + .05)]; Q = np.vstack([Z, H]) - h; m = np.median(Q @ np.array([u, v_]).T, axis=0); X = Q @ np.array([u, v_]).T - m; an = np.arctan2(X[:, 1], X[:, 0]); rr = np.hypot(*X.T); R = []
+        for i in range(N): a = 2*np.pi*i/N; k = np.abs((an - a + np.pi) % (2*np.pi) - np.pi) < .32; R.append(rr[k].max() if k.any() else np.nan)
+        R = np.array(R); R = np.where(np.isnan(R), np.nanmean(R), R)
+        for _ in range(4): R = .5*R + .25*(np.roll(R, 1) + np.roll(R, -1))
+        R += ab; prof = [(t0, -.02), (t0 + .02, .03), ((t0 + t1)/2, .045), (t1 - .05, .04), (t1, .0), (t1 - .01, -.07), (t1 - .22, -.16)]; V = []; T = []
+        for (z, dr) in prof:
+            for i in range(N): a = 2*np.pi*i/N; k = R[i] + dr; V.append(h + d*z + u*(m[0] + k*np.cos(a)) + v_*(m[1] + k*np.sin(a)))
+        for j in range(len(prof) - 1):
+            for i in range(N): a, b = j*N + i, j*N + (i + 1) % N; T += [(a, a + N, b), (b, a + N, b + N)]
+        V = np.array(V); T = np.array(T); n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); c = V[T].mean(1) - (h + d*((t0 + t1)/2)); c -= np.outer(c @ d, d); 
+        if (n[:N*4]*c[:N*4]).sum() < 0: T = T[:, ::-1]
+        f.dazu('kleidung', Teil(V, T, np.tile(hexc(farbe), (len(V), 1)), np.tile(f.nur(s + 'ForeArm'), (len(V), 1)), kante=.8))
+    return f
+
 def rolli(f, farbe, hoch=.42, ab=.07):
     ny = f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', ab=.5) & (V[:, 1] > ny - 1.1) & (V[:, 1] < ny + hoch), ab, farbe, glatt=2, weg=False); borte(f, f.teile['kleidung'][-1], hexc(ton(farbe, .85)), .035); return f
 def mutter_kopf():
@@ -35,17 +53,17 @@ def mutter_kopf():
     f.haar(dict(pony=23, seite=-2, hinten=-12, farbe='#3a2c2c', breite=18, wild=.8, dicke=.14, scheitel=-22, stirn=40)); feinhaar(f, '#3a2c2c', 8); knoten(f, '#4a3a38', 5); return f
 @fe
 def mutter():      # zu Hause: senfgelber Strickpulli, graue Hose, Hausschuhe
-    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_flats', ['#8a3b46']).kleid('toigo_fisherman_sweater', ['#d49a2e'], lift=.12, falten=.05); hy = f.g('Hips')[1]; t = f.teile['kleidung'][-1]; t.T = t.T[t.V[t.T][:, :, 1].min(1) > hy - .16]; f.huelle(lambda V: region(f, 'Spine', 'Hips', 'UpLeg', ab=.5) & (V[:, 1] > hy - .62) & (V[:, 1] < hy + .40), .42, '#b9811f', glatt=10, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#a87318'), .05); return kragenring(f, '#b9811f', .30, 0, .46, .62)
+    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_flats', ['#8a3b46']).kleid('toigo_fisherman_sweater', ['#d49a2e'], lift=.12, falten=.05); hy = f.g('Hips')[1]; t = f.teile['kleidung'][-1]; t.T = t.T[t.V[t.T][:, :, 1].min(1) > hy - .16]; f.huelle(lambda V: region(f, 'Spine', 'Hips', 'UpLeg', ab=.5) & (V[:, 1] > hy - .62) & (V[:, 1] < hy + .40), .42, '#b9811f', glatt=10, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#a87318'), .05); kragenring(f, '#b9811f', .30, 0, .46, .62); return buendchen(f, '#b9811f')
 @fe
-def mutterm():     # auf der Flucht: roter Wollmantel ueber dem Pulli, Umhaengetasche, feste Schuhe
-    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_ankle_boots_female', ['#3a2a26']); rolli(f, '#d49a2e', .07); mantel(f, '#b5323a', .19, 4.0, .18); knoepfe(f, '#3a1418', 4, .22, True); return handtasche(f, '#3d5a4c', '#263a31')
+def mutterm():     # auf der Flucht: roter Wollmantel mit Manschetten ueber dem Pulli (Haarspray steckt in der Manteltasche), feste Schuhe
+    f = mutter_kopf(); f.kleid('toigo_wool_pants', ['#4c5566']).kleid('toigo_ankle_boots_female', ['#3a2a26']); rolli(f, '#d49a2e', .07); mantel(f, '#b5323a', .19, 4.0, .18); knoepfe(f, '#3a1418', 4, .22, True); return buendchen(f, '#9c2a32')
 @fe
 def taeter():      # gross, hager, sauber gescheitelt, wachsblass, freundliches Laecheln, langer schwarzer Mantel, grauer Rollkragen
     f = Figur(dict(name='Der Mann von gegenüber', makro=dict(gender=1, age=.66, muscle=.45, weight=.24, height=.60), form={**GROSS, 'head/head-rectangular': .7, 'head/head-fat-decr': .8, 'head/head-scale-vert-incr': .4, 'nose/nose-scale-vert-incr': .5, 'nose/nose-hump-incr': .4, 'nose/nose-scale-horiz-decr': .5, 'lr:cheek/cheek-volume-decr': 1.1, 'lr:cheek/cheek-bones-incr': 1.1, 'chin/chin-prominent-incr': .5, 'mouth/mouth-scale-horiz-incr': 1.3}, strecken=dict(Neck=1.22, ForeArm=1.05), farben=dict(haut='#d3cdbd', lippe='#b49f96', ringstark=1.15, ring='#4b4056'), mimikstaerke=dict(grinsen=1.45)))
     f.striche_gesicht(falten=0, ringe=3, stirn=0, form='duenn', brauen=.036, braue='#26232a', mund=0)
     f.augen(weiss='#f1ede0', rp=.07, ri=.26, iris='#a8b8b4').mund(zahn='#d9d2bb', fleisch='#4a1f24', zunge='#4f2429', gross=1.35)
     f.haar(dict(pony=46, seite=2, hinten=-32, farbe='#5c5a62', wild=.12, dicke=.07, reihen=2, stirn=50, scheitel=26))
-    f.kleid('toigo_wool_pants', ['#1d1d24']).kleid('shoes03', ['#0e0d11']); rolli(f, '#6b707c'); return mantel(f, '#1a1b24', .17, 2.6, .14)
+    f.kleid('toigo_wool_pants', ['#1d1d24']).kleid('shoes03', ['#0e0d11']); rolli(f, '#6b707c'); mantel(f, '#1a1b24', .17, 2.6, .14); return buendchen(f, '#22232e')
 @fe
 def nachbar():     # Anfang 60, rundlich, Glatze mit weissem Kranz, Schnauzer, Brille, gestreifter Schlafanzug, gruener Morgenmantel
     f = Figur(dict(name='Der Nachbar', makro=dict(gender=1, age=.80, muscle=.4, weight=.84, height=.42), form={**GROSS, 'head/head-round': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-width2-incr': .6, 'neck/neck-double-incr': .7, 'lr:cheek/cheek-volume-incr': .8, 'lr:ears/ear-scale-incr': .6}, farben=dict(haut='#e9b79c', lippe='#ad665c', wange='#db8270', ringstark=.45, ring='#9a6a68')))
