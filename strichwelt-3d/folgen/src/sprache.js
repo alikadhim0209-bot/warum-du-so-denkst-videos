@@ -1,5 +1,5 @@
 // Zweite Sprachfassung: Der Film laeuft weiter in der englischen Zeit, die Bruecke <folge>.de.json {dauer, anker:[[tDeutsch,tFilm],...]} bildet die neue Sprecherzeit darauf ab.
-// Aufruf ueber page.html?lang=de. Schrift im Bild wird ueber schilder_de.json {"ENGLISCH":"DEUTSCH"} ausgetauscht, ohne dass eine Szene geaendert werden muss.
+// Aufruf ueber page.html?lang=de. Schrift im Bild wird ueber schilder_de.json {"ENGLISCH":"DEUTSCH","folge:ENGLISCH":"nur in dieser Folge"} ausgetauscht, ohne dass eine Szene geaendert werden muss.
 // Monotone kubische Kurve durch die Anker (Fritsch/Carlson): kein Zuruecklaufen, keine Tempospruenge
 export function bruecke(A) {
   const n = A.length, X = A.map((a) => a[0]), Y = A.map((a) => a[1]), d = [], m = [];
@@ -14,8 +14,8 @@ export function bruecke(A) {
   };
 }
 // Schrift im Bild austauschen; gesammelt wird jeder gemalte Text in window.schriften (zum Nachpruefen)
-export function schilder(W = {}) {
-  const P = CanvasRenderingContext2D.prototype, S = (window.schriften = new Set()), de = (s) => (Object.hasOwn(W, s) ? W[s] : s), mess = P.measureText; let gemessen = null;
+export function schilder(W = {}, folge = '') {
+  const P = CanvasRenderingContext2D.prototype, S = (window.schriften = new Set()), de = (s) => W[folge + ':' + s] ?? (Object.hasOwn(W, s) ? W[s] : s), mess = P.measureText; let gemessen = null;
   P.measureText = function (s) { gemessen = String(s); return mess.call(this, de(gemessen)); };
   for (const f of ['fillText', 'strokeText']) {
     const alt = P[f];

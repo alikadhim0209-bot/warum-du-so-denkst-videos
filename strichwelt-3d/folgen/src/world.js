@@ -10,7 +10,7 @@ import { mat, glow, mesh, newId, canvasTex, rng, lerp, clamp } from './engine.js
 export const MOODS = {
   day: {
     top: 0x0c5abc, mid: 0x2a90e2, hor: 0xb9d6ea,
-    verlauf: [[-4, 0xc4dcea], [0, 0xd3e6f2], [2.2, 0x9ccdf2], [5, 0x4fa9f0], [8.5, 0x2590ee], [13, 0x137ae6], [19, 0x0e68da], [30, 0x0c60d0], [90, 0x0a50bc]],
+    verlauf: [[-4, 0xc4dcea], [0, 0xd3e6f2], [2.2, 0x9ccdf2], [5, 0x58b4f4], [8.5, 0x2e9ff1], [13, 0x1f90ef], [19, 0x167ee5], [30, 0x0f69d6], [90, 0x0b56c2]],
     wolken: [0xdfe7fa, 0xa9c6f0, 0.97], decke: null,
     sun: 0xfff3dc, sunI: 3.1, sky: 0xa2c4fa, gnd: 0xb0a69c, hemi: 1.68,
     fog: 0xc3e0ec, fogD: [22, 400], cloud: ['#f3f6fc', '#a9bbe2'], sunPos: [9, 20, 13],
@@ -29,12 +29,12 @@ export const MOODS = {
   },
   dusk: {
     top: 0x3b2fb0, mid: 0x8a5bd8, hor: 0xffb7b0,
-    verlauf: [[-4, 0xc98f98], [0, 0xf0c2b6], [2.2, 0xecb6cc], [5.2, 0xd29adf], [8, 0xa57ff0], [11, 0x8068e6], [15, 0x6a53d6], [20, 0x5644c0], [34, 0x3f35a6], [90, 0x2a2380]],
+    verlauf: [[-4, 0xc98f98], [0, 0xf2c4b8], [4.6, 0xe6b2d8], [7.6, 0xcc97e6], [10.4, 0xa480f0], [13.2, 0x856cea], [16.5, 0x725cdb], [21, 0x5d4ac9], [36, 0x4437ac], [90, 0x2a2380]],
     wolken: [0xd6b2ea, 0x977fdf, 0.95], haufen: 1.45, decke: null,
-    sun: 0xffb070, sunI: 3.0, sky: 0x8a78ff, gnd: 0x4a3a66, hemi: 0.9,
+    sun: 0xffc88a, sunI: 2.9, sky: 0x8a78ff, gnd: 0x4a3a66, hemi: 0.9,
     fog: 0xd8a4cf, fogD: [60, 420], cloud: ['#f6d9f2', '#a58bd8'], sunPos: [-18, 9, 10],
     look: { sat: 1.3, con: 1.12, lift: [0.01, 0, 0.05], expo: 1.0, vig: 0.28, bloom: 0.5, ink: 0x0d0a12 },
-    fig: 0xf4e4f6, env: 0.5,
+    fig: 0xf4e4f6, env: 0.5, asphalt: 0xb0a4c8,
   },
   night: {
     top: 0x000a50, mid: 0x04107a, hor: 0x1a3cae,
@@ -43,7 +43,7 @@ export const MOODS = {
     sun: 0xd2c4f2, sunI: 1.35, sky: 0x4a50c4, gnd: 0x3a2c50, hemi: 0.6,
     fog: 0x1a3cae, fogD: [30, 330], cloud: ['#39417e', '#16267c'], sunPos: [-13, 17, 12],
     look: { sat: 1.18, con: 1.1, lift: [0.0, 0.002, 0.045], expo: 1.0, vig: 0.3, bloom: 0.6, ink: 0x02020c },
-    fig: 0xd6d4f4, env: 0.3, nacht: 1,
+    fig: 0xd6d4f4, env: 0.3, nacht: 1, asphalt: 0x8a94c4,
   },
   // Nebelabend: graublaue Daemmerung, Lampen an, alles versinkt nach 60 m im Dunst
   mist: {
@@ -101,32 +101,30 @@ export function bildfarbe(hex, look = {}) {
   return f.setRGB(...lin, THREE.LinearSRGBColorSpace);
 }
 
-// Wolkenformen: R = Lichtseite, A = Form (Farbe kommt aus der Stimmung)
+// Wolkenformen: R = Licht (Kuppen oben hell, Unterseite im Schatten), A = Form (Farbe kommt aus der Stimmung). 12 Zellen: 0-6 Haufen, 7-11 Einzelwolken
 let WOLKEN;
 function wolkenAtlas() {
-  return (WOLKEN ??= canvasTex(1536, 1024, (c) => {
-    c.clearRect(0, 0, 1536, 1024);
+  return (WOLKEN ??= canvasTex(2304, 1536, (c) => {
+    c.clearRect(0, 0, 2304, 1536); c.scale(1.5, 1.5);
     for (let k = 0; k < 12; k++) {
-      const R = rng(k * 131 + 7), linse = k >= 7, X = (k % 3) * 512, Y = ((k / 3) | 0) * 256, B = 470, x0 = X + 21, base = Y + (linse ? 138 : 196);
-      // wenige breite, weiche Buckel; Ende laeuft in einer waagerechten Spitze aus
-      const m0 = 0.3 + R() * 0.36, g = linse
-        ? [[m0, 0.2, 62 + R() * 22], [m0 < 0.5 ? m0 + 0.36 : m0 - 0.36, 0.13, R() < 0.6 ? 22 + R() * 16 : 0]]
-        : [[m0, 0.19, 92 + R() * 30], [m0 - 0.27, 0.15, 48 + R() * 30], [m0 + 0.27, 0.16, 44 + R() * 34], [m0 + 0.47, 0.14, 30 + R() * 24], [m0 - 0.46, 0.14, 30 + R() * 24], [m0 + 0.13, 0.07, 84 + R() * 20], [m0 - 0.14, 0.08, 66 + R() * 30]];
-      const rand = Array.from({ length: 30 }, () => R() - 0.5), roh = (u) => { const q = clamp(u) * 28, i = q | 0, f = q - i; return lerp(rand[i], rand[i + 1], f * f * (3 - 2 * f)); };
-      const huelle = (u) => Math.pow(clamp(Math.sin(Math.PI * clamp(u))), linse ? 0.8 : 0.45);
-      const oben = (u) => { let h = 0; for (const [m, b, H] of g) { const q = Math.abs((u - m) / b); h = Math.max(h, H * Math.exp(-Math.pow(q, 2.7) * 0.6)); } return (h + 9 + roh(u) * (linse ? 5 : 15)) * huelle(u); };
-      const unten = (u) => ((linse ? 30 : 34) + roh(u * 0.8 + 0.1) * (linse ? 11 : 24)) * huelle(u);
-      const form = () => { c.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120; c.lineTo(x0 + u * B, base - oben(u)); } for (let i = 120; i >= 0; i--) { const u = i / 120; c.lineTo(x0 + u * B, base + unten(u)); } c.closePath(); };
-      form(); c.fillStyle = '#000'; c.fill();
-      if (linse || k % 2) { c.fillRect(x0 - 4, base - 2, 120, 3); c.fillRect(x0 + B - 90, base + 5, 92, 3); }
-      c.save(); form(); c.clip();
-      const grenze = (u, k1, d) => base - oben(clamp(u)) * k1 + d + roh(clamp(u * 0.9 + 0.05)) * 16;
-      c.beginPath(); c.moveTo(x0 - 9, Y);
-      for (let i = 0; i <= 120; i++) { const u = i / 120; c.lineTo(x0 + u * B, grenze(u, linse ? 0.16 : 0.5, linse ? 4 : 2)); }
-      c.lineTo(x0 + B + 9, Y); c.closePath(); c.fillStyle = '#f00'; c.fill(); c.restore();
-      { // unten in den Dunst auslaufen
-        c.save(); c.globalCompositeOperation = 'destination-out'; const h = linse ? 60 : 56, v = c.createLinearGradient(0, base - (linse ? 6 : 34), 0, base + (linse ? 90 : 34)); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, linse ? 'rgba(0,0,0,.45)' : 'rgba(0,0,0,1)'); c.fillStyle = v; c.fillRect(X, base - 34, 512, h + 40); c.restore();
-      }
+      const R = rng(k * 131 + 7), linse = k >= 7, X = (k % 3) * 512, Y = ((k / 3) | 0) * 256, base = Y + (linse ? 150 : 186), B = [];
+      // Buckel: [x, y ueber der Grundlinie, Halbbreite, Halbhoehe]; grosse Kuppe, zu den Seiten kleiner werdend
+      if (linse) { const m = 190 + R() * 130, r = 62 + R() * 26; B.push([m, 20, r * 1.2, r * 0.86]); for (const s of [-1, 1]) { B.push([m + s * r * (1.05 + R() * 0.3), 8, r * (0.85 + R() * 0.35), r * (0.46 + R() * 0.2)]); if (R() < 0.75) B.push([m + s * r * (1.9 + R() * 0.35), 0, r * (0.6 + R() * 0.4), r * (0.2 + R() * 0.12)]); } }
+      else { const m = 170 + R() * 170, r = 82 + R() * 22; B.push([m, 44, r, r]); for (const s of [-1, 1]) { let x = m, q = r; for (let i = 0; i < 5; i++) { const n = q * (0.62 + R() * 0.3); x += s * (q * 0.62 + n * 0.42); if (x - n < X * 0 + 26 || x + n > 486) break; B.push([x, n * (0.3 + R() * 0.25), n * 1.12, n * (0.9 + R() * 0.2)]); q = Math.max(26, n); } } }
+      const buckel = ([x, y, a, b], dx = 0, dy = 0, k1 = 1) => { const o = x * 0.7; c.beginPath(); for (let i = 0; i <= 60; i++) { const w = (i / 60) * 6.2832, u = 1 + 0.035 * Math.sin(w * 5 + o) + 0.03 * Math.sin(w * 3 + o * 1.7) + 0.014 * Math.sin(w * 11 + o * 2.3); c.lineTo(X + x + dx + Math.cos(w) * a * k1 * u, base - y + dy + Math.sin(w) * b * k1 * u); } c.closePath(); c.fill(); };
+      const li = Math.min(...B.map((b) => b[0] - b[2])), re = Math.max(...B.map((b) => b[0] + b[2])), dick = linse ? 24 + R() * 8 : 22;
+      c.save(); c.beginPath(); c.rect(X + 2, Y + 2, 508, base - Y - 2 + (linse ? dick * 1.6 : 44)); c.clip();
+      // Form: Buckel oberhalb der Grundlinie, darunter flacher, leicht welliger Bauch
+      c.fillStyle = '#000'; c.save(); c.beginPath(); c.rect(X, Y, 512, base - Y + 1); c.clip(); for (const b of B) buckel(b); c.restore();
+      c.beginPath(); for (let i = 0; i <= 80; i++) { const u = i / 80; c.lineTo(X + li + (re - li) * u, base - 1); } for (let i = 80; i >= 0; i--) { const u = i / 80, e = Math.pow(Math.sin(Math.PI * u), 0.5); c.lineTo(X + li + (re - li) * u, base + e * dick * (0.8 + 0.22 * Math.sin(u * 13 + k) + 0.14 * Math.sin(u * 29 + k * 2))); } c.closePath(); c.fill();
+      if (linse || k % 2) { c.fillRect(X + li - 22, base - 1, 80, 3); c.fillRect(X + re - 62, base + 4, 84, 3); } // ausgezogene Enden
+      // Licht: jede Kuppe hell, darunter ihr Schatten; vordere Buckel liegen davor
+      c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#f00'; c.fillRect(X, Y, 512, 256); c.fillStyle = '#000';
+      const tief = (x) => 1 + 0.16 * Math.sin(x * 0.041 + k) + 0.1 * Math.sin(x * 0.097 + k * 2); for (const b of B) { const q = [b[0], b[1], b[2] * 1.06, b[3] * 0.86]; buckel(q, b[2] * 0.1, b[3] * (linse ? 0.74 : 0.62) * tief(b[0])); }
+if (!linse && k % 3 === 0) { const b = B[0], q = [b[0] - b[2] * 0.45, b[1] * 0.25, b[2] * 0.5, b[3] * 0.2]; c.fillStyle = '#700000'; buckel(q); c.fillStyle = '#000'; buckel(q, q[2] * 0.14, q[3] * 0.5, 1.06); } // kleiner Bausch im Schatten
+      c.fillStyle = '#000'; c.fillRect(X, base + (linse ? 2 : -4), 512, 90);
+      // Unterseite laeuft in den Dunst aus (Haufen stark, Einzelwolken kaum)
+      c.globalCompositeOperation = 'destination-out'; const v = c.createLinearGradient(0, base - (linse ? 4 : 40), 0, base + (linse ? 60 : 30)); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, linse ? 'rgba(0,0,0,.4)' : k > 3 ? 'rgba(0,0,0,.55)' : 'rgba(0,0,0,1)'); c.fillStyle = v; c.fillRect(X, base - 40, 512, 130); c.restore();
     }
   }));
 }
@@ -182,7 +180,7 @@ export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0,
   plan.forEach((q, j) => {
     const gr = M.haufen || 1, linse = q.art === 0, el = linse ? 0.15 + q.r[0] * 0.11 : q.art === 1 ? 0.07 * gr + q.r[0] * (gr > 1 ? 0.12 : 0.03) : 0.026 + q.r[0] * 0.034, s = linse ? (62 + q.r[1] * q.r[1] * 130) * gr : q.art === 1 ? 210 + q.r[1] * 110 : 150 + q.r[1] * 130, f = linse ? 7 + (((q.i / 4) | 0) % 5) : (q.i * 5) % 7;
     O.position.set(Math.cos(q.a) * Math.cos(el) * 820, Math.sin(el) * 820, Math.sin(q.a) * Math.cos(el) * 820);
-    O.lookAt(0, 0, 0); O.scale.set(s * (q.r[2] > 0.5 ? 1 : -1), s * (linse ? 0.5 : 0.42), 1); O.updateMatrix(); WI.setMatrixAt(j, O.matrix);
+    O.lookAt(0, 0, 0); O.scale.set(s * (q.r[2] > 0.5 ? 1 : -1), s * 0.5, 1); O.updateMatrix(); WI.setMatrixAt(j, O.matrix);
     Z.set([f % 3, 3 - ((f / 3) | 0), linse ? 0.93 : q.art === 1 ? 0.95 : 0.72], j * 3);
   });
   wg.setAttribute('zelle', new THREE.InstancedBufferAttribute(Z, 3));

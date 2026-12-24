@@ -10,7 +10,7 @@ try{plan=new Zeitplan(await (await fetch(name+'.zeit.json')).json())}catch(e){}
 try{caps=await (await fetch(name+'.untertitel.json')).json()}catch(e){}
 const lang=q.get('lang');let zeit=(t)=>t,dauerNeu=0;
 if(lang){const {bruecke,schilder}=await import('./sprache.js'),hol=async(n)=>{const r=await fetch(n);if(!r.ok)throw new Error(n+' fehlt');return r.json()};
- const Z=await hol(name+'.'+lang+'.json');zeit=bruecke(Z.anker);dauerNeu=Z.dauer;caps=await hol(name+'.'+lang+'.untertitel.json');schilder(await hol('schilder_'+lang+'.json'))}
+ const Z=await hol(name+'.'+lang+'.json');zeit=bruecke(Z.anker);dauerNeu=Z.dauer;caps=await hol(name+'.'+lang+'.untertitel.json');schilder(await hol('schilder_'+lang+'.json'),name)}
 const M=await (await import('./'+name+'.js')).build(E.r,plan,q);
 const c=document.getElementById('c'),x=c.getContext('2d');window.dur=dauerNeu||M.duration;
 const zieh=(cv,L,hoch)=>{ // Bewegungsunschaerfe: Verdoppeln und Mitteln
