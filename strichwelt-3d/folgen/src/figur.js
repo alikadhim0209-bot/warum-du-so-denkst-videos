@@ -585,7 +585,7 @@ export class IchHaende {
   }
   zeige(H, cam, t) {
     const hoch = bildhoehe(), br = Math.round((hoch * 9) / 16), c = this.cv.getContext('2d');
-    if (this.cv.width !== br) { this.cv.width = br; this.cv.height = hoch; this.tex.dispose(); }
+    if (this.cv.width !== br || this.cv.height !== hoch) { this.cv.width = br; this.cv.height = hoch; this.tex.dispose(); }
     cam.updateMatrixWorld();
     const a = H.abstand || this.abstand, h = 2 * a * Math.tan((cam.fov * Math.PI) / 360), welt = new THREE.Matrix4().multiplyMatrices(cam.matrixWorld, new THREE.Matrix4().compose(new V3(0, 0, -a), new THREE.Quaternion(), new V3((h * 9) / 16, h, 1)));
     if (this.g.parent) { this.g.parent.updateWorldMatrix(true, false); welt.premultiply(this.g.parent.matrixWorld.clone().invert()); }
