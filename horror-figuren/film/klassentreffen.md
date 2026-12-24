@@ -466,15 +466,11 @@ Acht Teile wie oben, 60 bis 80 Sekunden, jeder Teil einzeln gebaut, geprüft, ge
 
 
 ## Baustand
-- [x] Drehbuch, Stimmen
-- [x] Sieben Figuren: `bau/klassentreffen.py` → `web/modelle/{kai,vera,steffi,marco,dennis,miriam,felix}.glb`
-- [x] Requisiten und Orte: `web/requisiten-klassentreffen.js`, `web/orte-klassentreffen.js`
-- [x] Zeitplan `film/klassentreffen.py` (fertig als `film/klassentreffen-plan.json`, 9:32), Rahmen `web/film-klassentreffen.js`, Spiel und Kamera `web/spiel-klassentreffen.js`
-- [x] Testbild jeder der 213 Einstellungen geprüft, Sprünge an den Schnitten geprüft
-- [ ] Rendern in drei Teilen: `bash film/teil-klassentreffen.sh <1|2|3> <build-ordner>` (Teil 1: Hauptchat, Teile 2 und 3: Helfer, je eigener Branch `claude/klassentreffen-teil2` und `-teil3`). Alle aus demselben Commit, danach nichts mehr am Bild ändern.
-- [ ] Ton `film/ton-klassentreffen.py` (Katalog aus dem privaten Repo, höchstens 25 neue Geräusche)
-- [ ] Zusammensetzen, mischen, ganz prüfen, dann an den zentralen Chat melden (nichts hochladen)
-- Ton: Zeitliste fertig (`film/klassentreffen-tonplan.json`, `film/klassentreffen-szenen.json`, erzeugt mit `schritte.js` + `tonplan-klassentreffen.py`). Mischen macht der Ton-Chat mit `ton-klassentreffen.py` (Zweig `claude/langfilm-klassentreffen-ton`).
-- Rendern läuft aus Commit c994ac8: Teil 1 hier, Teil 2 Orte-Chat (`claude/klassentreffen-teil2`), Teil 3 Ton-Chat (`claude/klassentreffen-teil3`).
-- Korrekturen nach Durchsicht (nach c994ac8): Ellbogen und Hände stecken nicht mehr im Pulli (`web/rumpf.js`, Prüfung `film/rumpfpruefe.js`), Jeans, Haut und Hosen stechen nicht mehr durch Pulli und Mantel, Foto neutraler, Felix weicht der Tür aus und ist weniger überstrahlt, Flur ohne Gleichschritt. Betroffene Bilder stehen in `film/klassentreffen-neu.txt`: erst `python3 film/neu-klassentreffen.py <build>` (löscht sie einmalig), dann `teil-klassentreffen.sh` noch einmal.
-- [x] Ton fertig gemischt: `horror-figuren/klassentreffen-ton.m4a` auf `claude/langfilm-klassentreffen-ton`.
+- [x] Drehbuch, Stimmen, sieben Figuren, Requisiten und Orte, Zeitplan (9:32), Spiel und Kamera (213 Einstellungen)
+- [x] Gerendert in drei Teilen (`film/teil-klassentreffen.sh`): Teil 1 hier, Teil 2 auf `claude/langfilm-klassentreffen-orte` (e5583023), Teil 3 auf `claude/langfilm-klassentreffen-ton` (230bb9c0). Bildstand: ef0dda5
+- [x] Ton: `film/ton-klassentreffen.py`, fertig gemischt als `klassentreffen-ton.m4a` auf `claude/langfilm-klassentreffen-ton`. 18 neue Geräusche, Namen und Nummern in `KATALOG-klassentreffen.json` im privaten Repo
+- [x] Prüfungen ohne Rendern: Hände und Ellbogen im Körper `film/rumpfpruefe.js`, Kamera zu nah an Figuren `film/kamerapruefe.js`, Sprünge `pruefe.js`
+- [x] Zusammengesetzt mit `film/zusammen-klassentreffen.sh` zu `klassentreffen.mp4`
+- [ ] Freigabe durch den Nutzer. Nichts hochladen oder einplanen ohne sein Ja.
+
+**Korrigierte Einzelbilder nachrechnen:** Bereiche in `film/klassentreffen-neu*.txt` eintragen, `python3 film/neu-klassentreffen.py <build> [Nummer der Liste]` löscht sie einmalig, danach `teil-klassentreffen.sh` erneut starten.
