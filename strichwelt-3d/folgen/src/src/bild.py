@@ -1,0 +1,23 @@
+"""Testbilder einer Szene als Bogen. python3 bild.py SRC SZENE ZEITEN AUS.jpg [--q "a=b"] [--w 540] [--orig 3.5,7.0]  (Zeiten: 1,2.5 oder 0:4:0.5)
+--orig legt Bilder des Originalvideos (Sekunden) als untere Reihe darunter."""
+import sys, os, subprocess, tempfile, glob, argparse, fcntl, time
+D = '/tmp/claude-0/s/368286664060/scratchpad/'
+a = argparse.ArgumentParser(); [a.add_argument(x) for x in ('src', 'szene', 'zeiten', 'aus')]; a.add_argument('--q', default=''); a.add_argument('--w', default='540'); a.add_argument('--orig'); a.add_argument('--hoch', type=int, default=560); a = a.parse_args()
+if ':' in a.zeiten: v, b, s = map(float, a.zeiten.split(':')); Z = [round(v + i * s, 3) for i in range(int((b - v) / s + 1e-6) + 1)]
+else: Z = [float(x) for x in a.zeiten.split(',')]
+f = None
+while not f:
+    for k in range(3):
+        g = open(D + f'w/slot{k}.lock', 'w')
+        try: fcntl.flock(g, fcntl.LOCK_EX | fcntl.LOCK_NB); f = g; break
+        except OSError: g.close()
+    else: time.sleep(.5)
+T = tempfile.mkdtemp(dir=D + 'f'); r = subprocess.run(['node', 'render.js', a.szene, T], cwd=a.src, env={**os.environ, 'TIMES': ','.join(map(str, Z)), 'W': a.w, 'Q': a.q}, capture_output=True, text=True, timeout=400); f.close(); print(r.stdout[-1500:], r.stderr[-500:])
+from PIL import Image, ImageDraw
+B = [Image.open(x).convert('RGB') for x in sorted(glob.glob(T + '/t_*.jpg'))]
+if not B: sys.exit('keine Bilder')
+h = a.hoch; w = h * 9 // 16; O = [float(x) for x in a.orig.split(',')] if a.orig else []; n = min(8, max(len(B), len(O))); reihen = -(-len(B) // n)
+S = Image.new('RGB', (n * w, (reihen + (-(-len(O) // n))) * h)); d = ImageDraw.Draw(S)
+for i, (z, b) in enumerate(zip(Z, B)): p = (i % n * w, i // n * h); S.paste(b.resize((w, h), Image.LANCZOS), p); d.text((p[0] + 6, p[1] + 4), f'{z:g}', fill=(255, 255, 0))
+for i, z in enumerate(O): p = (i % n * w, (reihen + i // n) * h); S.paste(Image.open(D + f'v4/alle/s_{int(z * 5) + 1:04d}.jpg').resize((w, h), Image.LANCZOS), p); d.text((p[0] + 6, p[1] + 4), f'orig {z:g}', fill=(255, 255, 0))
+S.save(a.aus, quality=88); subprocess.run(['rm', '-r', T])

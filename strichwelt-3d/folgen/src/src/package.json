@@ -1,0 +1,3 @@
+{ "name": "strichwelt-3d", "private": true, "version": "1.0.0",
+  "description": "Strichfiguren in 3D-Comicwelt (Three.js + Playwright)",
+  "dependencies": { "three": "0.170.0", "@fontsource/libre-franklin": "5.1.0" } }
