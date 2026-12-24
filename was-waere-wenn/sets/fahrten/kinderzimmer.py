@@ -100,3 +100,99 @@ if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('
     N('n1', ((.5, -1.65, 1.4), (-1.4, 1.6, .85), 28), ((.15, -1.75, 1.36), (-1.4, 1.6, .85), 28))          # Bett mit Ehepaar
     N('n2', ((.75, -1.45, 1.15), (1.66, 1.8, .95), 28), ((1.0, -1.1, 1.08), (1.68, 1.8, .92), 28))      # vor dem Schrank
     N('n3', ((-.2, -1.0, 1.0), (1.55, 1.7, .86), 29), ((.05, -.85, 1.0), (1.55, 1.7, .86), 29))          # schraeg von links, tief (Lotte)
+# ---------- Folge 5 (shots3d/06_anleitung.js), Fahrten e5a_* : Bett mit silberner Loeschdecke, Papas Kuechenstuhl auf der Schwelle ----------
+_W5 = [_w for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',') if _w.startswith('e5a_')]
+if ANSICHT == 'b' and _W5:
+    from mathutils import noise as _nz
+    _FIN5 = '--final' in sys.argv
+    bpy.context.scene.view_settings.exposure = .55
+    bl._world('#8fa6f0', '#8fa6f0', .62)
+
+    def V5(id, *S, **k):
+        fahrt('kinderzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 3 if _FIN5 else 0, 'samples': 6 if _FIN5 else 3, **k})
+
+    def _in5(o, x0, x1, y0, y1, z0, z1):
+        if o.type not in ('MESH', 'CURVE', 'FONT'):
+            return False
+        P = [o.matrix_world @ bl.Vector(c) for c in o.bound_box]
+        return all(x0 <= p.x <= x1 and y0 <= p.y <= y1 and z0 <= p.z <= z1 for p in P)
+    bpy.context.view_layer.update()
+    for _o in [o for o in bpy.data.objects if _in5(o, -2.64, -.58, 1.28, 2.4, .37, .8)]:          # Bettzeug weg (haelt 200 Grad nicht aus)
+        bpy.data.objects.remove(_o)
+    _ag = mat('#d3dce8', .34, .45, noise=.12, noise_scale=9)
+    box(-1.62, 1.86, .505, 1.9, .95, .035, _ag, .015)
+    _k5 = box(-2.40, 1.86, .53, .17, .72, .44, _ag, .075); _k5.rotation_euler = (0, math.radians(-20), 0)
+
+    def _decke5():
+        """Loeschdecke: Kniffe wie Folie, darunter liegt DU (Hueften -1.95, Fuesse -.85)"""
+        nx, ny, me, bm = 110, 86, bpy.data.meshes.new('ld'), bmesh.new()
+        G, fall, tief = [], .36, 1.02
+        for i in range(nx + 1):
+            x = -1.88 + 1.21 * i / nx; R = []
+            for j in range(ny + 1):
+                s = (fall + tief) * j / ny; t = max(0, s - fall)
+                y, z = 1.335 + t, .585 - max(0, fall - s)
+                if t < .09:
+                    z -= .05 * (1 - t / .09) ** 2
+                u = min(1, max(0, (-.76 - x) / .2)); u = u * u * (3 - 2 * u)
+                b = math.exp(-((y - 1.84) / .21) ** 4) * u
+                z += b * (.13 + .03 * math.exp(-((x + 1.36) / .2) ** 2) + .05 * math.exp(-((x + .95) / .1) ** 2))
+                n = _nz.noise((x * 5, s * 5, 1.3)) * .022 + abs(_nz.noise((x * 13, s * 13, 4.1))) * .022 + _nz.noise((x * 31, s * 31, 7.7)) * .006
+                R.append(bm.verts.new((x + (.03 * _nz.noise((s * 4, 3.3, 0)) if i in (0, nx) else 0), y - (n * 1.6 if t < .02 else 0), z + (n if t >= .02 else 0))))
+            G.append(R)
+        for i in range(nx):
+            for j in range(ny):
+                bm.faces.new((G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1]))
+        bm.to_mesh(me); bm.free(); return _lk(bpy.data.objects.new('ld', me), _ag)
+    _decke5()
+    box(3.0, B + .8, 0, .1, 1.7, H, mat('#f2b866', noise=.05), 0)
+    # Nachttisch wie in e2b
+    box(-.36, B - .26, 0, .4, .4, .5, mat('#c98746', wood=True), .02); box(-.36, B - .475, .22, .32, .02, .22, mat('#e0a062', wood=True), .01); ball(-.36, B - .5, .33, .022, mat('#e2ab3c', .3, .6), sub=3)
+
+    def _stuhl5():
+        h = mat('#d99a52', wood=True)
+        for x in (-.18, .18):
+            box(x, -.18, 0, .04, .04, .45, h, .008); box(x, .19, 0, .04, .04, .92, h, .008)
+        box(0, 0, .43, .43, .43, .035, mat('#e8b06a', wood=True), .015)
+        for z in (.6, .78):
+            box(0, .195, z, .36, .025, .09, h, .01)
+    _alt5 = set(o.name for o in bpy.data.objects); place(_stuhl5, .46, 2.1, 0, -52); _st5 = [o for o in bpy.data.objects if o.name not in _alt5]
+    V5('e5a_w', ((-.05, -2.15, 1.5), (-.78, 2.0, .84), 26), ((-.25, -1.75, 1.42), (-.8, 2.0, .84), 26))       # Bett links, Tuer rechts
+    V5('e5a_d', ((-.72, -.12, 1.24), (-1.93, 1.9, .95), 32), ((-.88, .12, 1.2), (-1.95, 1.9, .95), 32))            # DU nah
+    V5('e5a_p', ((-1.2, .3, 1.36), (.42, 2.12, 1.08), 32), ((-1.02, .48, 1.34), (.42, 2.12, 1.08), 32))           # Papa nah
+    V5('e5a_m', ((.3, -1.0, 2.12), (.48, 2.5, 1.22), 37))                                                        # Papa auf der Schwelle, Mama dahinter (steht)
+    if 'e5a_f' in _W5:                                                                                          # aus dem Flur: Papa von hinten im Rahmen, Mama quer davor; hintere Flurwand unsichtbar
+        _alt5 = set(o.name for o in bpy.data.objects)
+        for _x0, _x1, _z0 in ((-3.2, DX0 - .1, 0), (DX1 + .1, 4.2, 0), (DX0 - .1, DX1 + .1, DH + .1)):
+            box((_x0 + _x1) / 2, B + .135, _z0, _x1 - _x0, .02, H - _z0, mat('#f2b866', noise=.05), 0)
+            if not _z0:
+                box((_x0 + _x1) / 2, B + .155, 0, _x1 - _x0, .025, .95, mat('#c9713e'), 0); box((_x0 + _x1) / 2, B + .165, .95, _x1 - _x0, .05, .05, '#fff6e6', .01)
+        for _x in (DX0 - .05, DX1 + .05):
+            box(_x, B + .15, 0, .1, .07, DH + .05, '#fff6e6', .012)
+        box((DX0 + DX1) / 2, B + .15, DH, DX1 - DX0 + .2, .07, .1, '#fff6e6', .012); picture(1.75, B + .12, 1.35, .5, .4, '#8fd0ff', '#ffe28a', rot=180)
+        box(.5, B + .15, -.052, 7.4, .34, .056, mat('#b8703c', wood=True), 0)                                     # Fuge zwischen Zimmer- und Flurboden schliessen
+        area(.4, B + 2.2, 2.4, 1.2, 26, '#ffc878')
+        gegenwand(-2.4, 6.0, H, mat('#6fa6d8', noise=.05), sockel=mat('#3b7cc0'), sockelh=1.0, leiste='#fff6e6', tuer=None, bilder=[(-.9, 1.45, .6, .5, '#ffcf5a'), (.1, 1.4, .5, .62, '#ff8a4a')])
+        bpy.context.view_layer.update(); _wl = [o for o in bpy.data.objects if _in5(o, -9, 9, 3.75, 9, -1, 9)]
+        for _o in _wl:
+            _o.hide_render = True
+        V5('e5a_f', ((1.35, 5.75, 1.5), (.3, 2.5, 1.06), 34))
+        for _o in _wl:
+            _o.hide_render = False
+        for _o in [o for o in bpy.data.objects if o.name not in _alt5]:
+            bpy.data.objects.remove(_o)
+    if any(_w.startswith('e5a_u') for _w in _W5):                                                              # ueber DU hinweg zur Tuer: linke Wand unsichtbar
+        bpy.context.view_layer.update(); _wl = [o for o in bpy.data.objects if _in5(o, -9, -2.86, -9, 9, -1, 9) or _in5(o, -3.0, -2.55, -.4, 1.3, -.1, 1.8)]
+        for _o in _wl:
+            _o.hide_render = True
+        V5('e5a_u', ((-4.05, 1.3, 1.62), (.35, 2.1, .84), 33), ((-3.85, 1.34, 1.58), (.35, 2.1, .84), 33))
+        for _o in _wl:
+            _o.hide_render = False
+    if any(_w[:5] in ('e5a_n', 'e5a_t') for _w in _W5):                                                        # ohne Stuhl; t auch ohne Tuerblatt (wird gezeichnet)
+        for _o in _st5:
+            bpy.data.objects.remove(_o)
+        bpy.context.view_layer.update()
+        for _o in [o for o in bpy.data.objects if _in5(o, .5, 1.02, 1.42, 2.47, -.02, 2.1) and not _in5(o, .9, 1.1, 2.2, 2.6, -1, 3)]:
+            bpy.data.objects.remove(_o)
+        V5('e5a_n', ((1.0, 1.68, 1.24), (-1.35, 2.02, .66), 36))                                                  # Nachttisch nah, DU dahinter (steht)
+        V5('e5a_t', ((-.25, -1.75, 1.42), (-.8, 2.0, .84), 26))
