@@ -77,11 +77,11 @@ def ohne_traenen(f):
     alt = f.st.strich; f.st.strich = lambda P, dicke=.012, farbe='#0b090c', n=None, form='mitte', beide=False, heben=.012, wachs=None: None if wachs == {'traene': 1} else alt(P, dicke, farbe, n, form, beide, heben, wachs); return alt
 def traenen(f, strich):
     """je Auge zwei Spuren, jede aus Stuecken, die nacheinander wachsen (Regler tra0.. bis trd5): die Traene laeuft"""
-    for k, sg, x0, l, d in (('tra', 1, .275, .62, .034), ('trb', -1, .285, .58, .034), ('trc', 1, .425, .42, .026), ('trd', -1, .415, .46, .026)):
-        P = lambda u: (sg*(x0 + .030*np.sin(u*2.4)), 7.232 - l*u)
+    for k, sg, x0, l, d in (('tra', 1, .290, .60, .019), ('trb', -1, .300, .56, .019)):
+        P = lambda u: (sg*(x0 + .012*u), 7.232 - l*u)
         for i in range(6):
-            n = k + str(i); f.M[n] = np.zeros_like(f.V); a, b = i/6 - .015, (i + 1)/6 + .02; strich([P(a), P((a + b)/2), P(b)], d, '#a5c9d8', 8, 'voll', False, .022, {n: 1}); strich([(P(a)[0] - .005, P(a)[1]), (P(b)[0] - .005, P(b)[1])], d*.28, '#eef8fb', 6, 'mitte', False, .030, {n: 1})
-            if i == 5: x, y = P(1.); strich([(x, y + .07), (x, y + .01), (x, y - .05)], d*1.9, '#a5c9d8', 12, 'mitte', False, .024, {n: 1}); strich([(x - .010, y + .015), (x - .011, y - .02)], d*.5, '#eef8fb', 6, 'mitte', False, .034, {n: 1})
+            n = k + str(i); f.M[n] = np.zeros_like(f.V); a, b = i/6 - .015, (i + 1)/6 + .02; strich([P(a), P((a + b)/2), P(b)], d, '#b9d3dc', 8, 'voll', False, .022, {n: 1}); strich([(P(a)[0] - .003, P(a)[1]), (P(b)[0] - .003, P(b)[1])], d*.30, '#f6fbfc', 6, 'mitte', False, .030, {n: 1})
+            if i == 5: x, y = P(1.); strich([(x, y + .05), (x, y + .01), (x, y - .03)], d*1.8, '#b9d3dc', 12, 'mitte', False, .024, {n: 1}); strich([(x - .006, y + .01), (x - .007, y - .012)], d*.5, '#f6fbfc', 6, 'mitte', False, .034, {n: 1})
 
 @sm
 def frau():        # Mitte 20, kastanienbraune lange Wellen, grosse Augen, weinroter Wollmantel, senfgelber Schal
@@ -101,7 +101,7 @@ def mann():        # Ende 40, sehr gross, schmal, ruhig, grau meliert, langer du
     f = Figur(dict(name='Der Mann', makro=dict(gender=1, age=.62, muscle=.55, weight=.34, height=.74), form={**GROSS, 'head/head-rectangular': .8, 'head/head-fat-decr': .5, 'nose/nose-scale-vert-incr': .4, 'nose/nose-hump-incr': .5, 'chin/chin-prominent-incr': .5, 'chin/chin-width-incr': .4, 'lr:cheek/cheek-bones-incr': .9, 'lr:cheek/cheek-volume-decr': .7}, farben=dict(haut='#cfa88c', lippe='#8a5a52', ringstark=1.25, ring='#45323a'))); f.K['augen'] = {**(f.K.get('augen') or {}), 'iris': '#2e2622', 'rand': '#0c0a0e', 'pupille': '#050406', 'ri': .27, 'rp': .12}
     f.striche_gesicht(falten=2, ringe=2, stirn=1, brauen=.075, braue='#2a2624').augen(rp=.11, ri=.27, iris='#39332f').mund(zahn='#e6dcc4')
     f.haar(dict(pony=44, seite=-6, hinten=-30, farbe='#4a4644', wild=.25, dicke=.08, reihen=2, stirn=47, breite=11))
-    f.kleid('toigo_wool_pants', ['#23242c']).kleid('shoes03', ['#100f12']); rolli(f, '#59616f', .42); mantel(f, '#262b3a', .18, 2.8, .15); kragen_tief(f); return knoepfe(f, '#0f1016', 4, .20, True)
+    f.kleid('toigo_wool_pants', ['#23242c']).kleid('shoes03', ['#100f12']); rolli(f, '#59616f', .42); mantel(f, '#262b3a', .18, 2.8, .15); kragen_tief(f, .85, 1.30); return knoepfe(f, '#0f1016', 4, .20, True)
 @sm
 def kumpel():      # untersetzt, Mitte 30, rostrote Muetze, braune Arbeitsjacke, Vollbart
     f = Figur(dict(name='Der Kumpel', makro=dict(gender=1, age=.54, muscle=.75, weight=.72, height=.46), form={**GROSS, 'head/head-square': .9, 'nose/nose-volume-incr': .9, 'nose/nose-width2-incr': .7, 'chin/chin-width-incr': .8, 'lr:cheek/cheek-volume-incr': .5}, farben=dict(haut='#d9a283', lippe='#94574c', wange='#c47862', ringstark=.7, ring='#6a4a4a'))); f.K['augen'] = {**(f.K.get('augen') or {}), 'iris': '#4a3320', 'ri': .33}
