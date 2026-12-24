@@ -68,7 +68,7 @@ def enge_kapuze(f, farbe, innen):
             for i in range(na + 1):
                 a0 = max(offen(e), 0 if e > 0 else 16); a = np.radians(a0 + (360 - 2*a0)*i/na); hin = (1 - np.cos(a))/2; er = np.radians(e); r = K.r(a, max(er, np.radians(-22)))
                 falte = .018*np.sin(a*9 + e*.05)*np.clip((30 - e)/60, 0, 1) + .012*np.sin(a*4 + e*.11)
-                q = K.c + K.richt(a, er)*(r + (.080 + .07*hin + falte - ab + .20*np.exp(-((abs((np.degrees(a) + 180) % 360 - 180) - 95)/30)**2 - ((e + 10)/24)**2))*S); q[1] += .09*S*np.exp(-((e - 62)/22)**2)*hin; V.append(q); W.append(ko)
+                q = K.c + K.richt(a, er)*(r + (.080 + .07*hin + falte - ab + .15*np.exp(-((abs((np.degrees(a) + 180) % 360 - 180) - 95)/30)**2 - ((e + 10)/24)**2))*S); q[1] += .09*S*np.exp(-((e - 62)/22)**2)*hin; V.append(q); W.append(ko)
         unten = V[-(na + 1):]
         for k in range(1, 7):
             u = k/6
@@ -115,7 +115,10 @@ def holz2():       # die Frau mit den nassen Haaren, Reste eines dunkelblauen Kl
     f = Figur(dict(name='Die Zweite', makro=dict(gender=.1, age=.55, muscle=.25, weight=.08, height=.9), form={**GROSS, 'head/head-oval': 1., 'lr:cheek/cheek-volume-decr': 1.3, 'mouth/mouth-scale-horiz-incr': .9}, kopf=1.05, strecken=LANG, farben=dict(haut='#94938c', **HOLZ)))
     rinde(f, seed=7); f.striche_gesicht(falten=2, ringe=3, brauen=0, krank=1).augen(weiss='#d9d6c8', pupille='#0c0a0a', iris='#cfcbbb', rp=.05, ri=.2, glanz=False, adern=True).mund(zahn='#8d8567', gross=1.2)
     f.haar(dict(pony=46, seite=-24, hinten=-48, langvorn=3.4, lang=3.6, farbe='#14150f', breite=11, wild=1.5, dicke=.05, reihen=2, stirn=44, bausch=.1, scheitel=0))
-    f.kleid('toigo_camisole_top', ['#26365e'], weg=False, lift=.08); riss(f, 0, f.g('Hips')[1] - .1, 9, .68, .5); k = len(f.teile['kleidung'])
+    f.kleid('toigo_camisole_top', ['#26365e'], weg=False, lift=.08); riss(f, 0, f.g('Hips')[1] - .75, 9, .68, .3); k = len(f.teile['kleidung'])
+    y = f.V[:, 1] - f.g('Hips')[1]; f.hautfarbe[(y > -.6) & (y < 1.5) & (f.W0[:, [i for i, n in enumerate(f.names) if 'Arm' in n or 'Hand' in n]].sum(1) < .2)] = hexc('#1b2748')   # Unterkleid am Bund, nichts wirkt nackt
+    # Stirnmaul kann aufgehen: Haut weicht beidseits der Naht auseinander (Form 'stirnmaul', im Film an den Kiefer gekoppelt)
+    P = base()[0]; vorn = P[:, 2] > np.median(P[P[:, 1] > 7.2][:, 2]); q = np.tanh(P[:, 0]/.035)*np.exp(-(P[:, 0]/.30)**2)*np.exp(-((P[:, 1] - 7.78)/.21)**4)*vorn; M = np.zeros_like(f.V); M[:, 0] = q*.105; f.M['stirnmaul'] = M
     rock(f, 6.5, .35, '#22315a', falten=1); return riss(f, k, f.V[:, 1].min() + 8.2, 12, .66, 1.5)
 
 @figur
