@@ -90,7 +90,7 @@ class Falsch extends Spieler {
   }
   gesicht(t) {
     const p = this, f = this.f, K = p.k, { o, P, maul, r } = this.g_;
-    const l = p.lippen(t), m = maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0), alt = o.dazu, Fm = f.mimik.bind(f); let mm = null; const fang = p.f; p.f = { mimik: (q) => (mm = q) }; super.gesicht(t, { ...P, dazu: alt }); p.f = fang; mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (1 - cl(maul * 2)); Fm(mm);
+    const l = p.lippen(t), m = maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0), alt = o.dazu, Fm = f.mimik.bind(f); let mm = null; const fang = p.f; p.f = { mimik: (q) => (mm = q), netze: f.netze }; super.gesicht(t, { ...P, dazu: alt }); p.f = fang; mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (1 - cl(maul * 2)); Fm(mm); p.gebiss(mm.kiefer || 0, mm);
     f.obj.updateMatrixWorld(true); return { ...r, kopf: p.kopfW, mund: p.mundP(), haende: ['Left', 'Right'].map((s) => pw(K[s + 'Hand'])), fuesse: ['Left', 'Right'].map((s) => pw(K[s + 'Foot'])), spieler: p };
   }
   // Kleine Tritte auf der Stelle: jeder Fuss hebt ab, dreht, setzt auf; Gewicht geht vorher auf das andere Bein
