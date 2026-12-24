@@ -28,8 +28,8 @@ function raser(R, plan, S) {
     a.g.position.set(b.x, 0, z); a.zeige({ strecke: b.x, nick: b.nick, bremslicht: b.brems, lenk: 0.05 * Math.sin(t * 3) }, t);
     anAuto(cam, { p: [b.x, 0, z], r: 0 }, [                                          // Punkte in Autokoordinaten [vor, hoch, rechts]
       [0, [8.6, 1.75, 0.5], [-9, 2.3, -1.1], 46],                                    // frontal, Strasse laeuft bis zum Horizont
-      [tDann - 0.6, [6.9, 1.9, -3.4], [-5, 2.2, 0.7], 49],                          // langsam herum
-      [tDann + 0.9, [0.8, 2.0, -5.9], [0.2, 1.7, 1], 51],                            // neben dem Wagen her
+      [tDann - 1.6, [6.9, 1.9, -3.4], [-5, 2.2, 0.7], 49],                          // langsam herum
+      [tDann + 0.1, [0.8, 2.0, -5.9], [0.2, 1.7, 1], 51],                            // neben dem Wagen her
       [tHalt, [-6.0, 2.4, -2.9], [7, 1.5, 0.1], 50],                                 // von hinten: jetzt sieht man, wer da steht
       [plan.ende('Eisen') + 0.7, [-4.6, 2.1, -2.7], [7, 1.35, -0.3], 44],
     ], t, { schlag: 0.5 * stoss(t, tHalt + brems - 0.1, 0.3) });

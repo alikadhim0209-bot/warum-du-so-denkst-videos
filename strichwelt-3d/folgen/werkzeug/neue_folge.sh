@@ -1,6 +1,8 @@
 #!/bin/bash
 # neue_folge.sh KURZ            neue Folge anlegen: arbeit/KURZ mit Baukasten und Startvorlage, fehlende Programme installieren
 # neue_folge.sh KURZ stimme     src/KURZ.text.json -> Sprecher, Wortzeiten, Untertitel (nach jeder Textaenderung)
+# neue_folge.sh KURZ hoeren     Gegenprobe mit Spracherkennung: ist jedes Wort verstaendlich? (nur deutsche Stimme)
+# neue_folge.sh KURZ kamera     misst Schnitte, Einstellungslaengen, Kopfgroesse gegen die Zielwerte (rendert nichts)
 # neue_folge.sh KURZ bild ZEITEN [BREITE]   Testbogen arbeit/KURZ/bogen.jpg, z. B. 0.5,1,1.5 oder 0:6:0.5 (hoechstens 14 Bilder je Aufruf)
 # neue_folge.sh KURZ ton        Sprecher und Geraeusche mischen (src/KURZ.ton.json)
 # neue_folge.sh KURZ ablegen    alles nach stand/KURZ, danach: werkzeug/render_folge.sh KURZ vorschau|fertig [de]
@@ -18,6 +20,8 @@ anlegen)
   cd $A/src; [ -d node_modules/three ] || npm install --no-audit --no-fund --silent
   echo "bereit: $A   weiter: src/$K.text.json schreiben, dann  neue_folge.sh $K stimme" ;;
 stimme) cd $A/ton; python3 stimme.py ../src/$K.text.json </dev/null ;;
+hoeren) python3 -c 'import faster_whisper' 2>/dev/null || pip install -q faster-whisper --break-system-packages; cd $A/ton; timeout 170 python3 $Z/deutsch/hoer_de.py $K </dev/null ;;
+kamera) cd $A/src; timeout 170 python3 kamera_pruefen.py $K </dev/null ;;
 bild) cd $A/src; L=$(sprache); timeout 170 python3 bild.py . $K "$3" ../bogen.jpg --w ${4:-360} ${L:+--q lang=$L} </dev/null; echo $A/bogen.jpg ;;
 ton) cd $A/ton; L=$(sprache); python3 mischen.py $K ${L:+--sprache $L} --bild </dev/null ;;
 ablegen)

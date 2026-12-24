@@ -83,6 +83,6 @@ async def los(pfad):
     json.dump({'dauer': dauer, 'woerter': W, 'saetze': S}, open(f'{ziel}/{name}.zeit.json', 'w'), ensure_ascii=False, indent=0)
     U = gruppen(W, dauer); json.dump(U, open(f'{ziel}/{name}.untertitel.json', 'w'), ensure_ascii=False, indent=0)
     if J.get('stimme', '').startswith('de-'):  # Folge direkt auf Deutsch geschrieben: Zeitbruecke 1:1, damit lang=de (deutsche Schilder) und mischen.py --sprache de ohne Uebersetzung laufen
-        sf.write(f'{name}.de.stimme.wav', X, SR); json.dump({'dauer': dauer, 'anker': [[0, 0], [dauer, dauer]]}, open(f'{ziel}/{name}.de.json', 'w')); json.dump(U, open(f'{ziel}/{name}.de.untertitel.json', 'w'), ensure_ascii=False, indent=0)
+        json.dump(W, open(f'{name}.de.woerter.json', 'w'), ensure_ascii=False); sf.write(f'{name}.de.stimme.wav', X, SR); json.dump({'dauer': dauer, 'anker': [[0, 0], [dauer, dauer]]}, open(f'{ziel}/{name}.de.json', 'w')); json.dump(U, open(f'{ziel}/{name}.de.untertitel.json', 'w'), ensure_ascii=False, indent=0)
     print(name, dauer, 's', len(W), 'Woerter', round(len(W) / dauer, 2), 'je s;', len(U), 'Einblendungen'); print(' | '.join(u['s'] for u in U[:40]))
 if __name__ == '__main__': asyncio.run(los(sys.argv[1]))
