@@ -3,7 +3,7 @@ import {Mensch} from 'mensch';
 import * as W from 'welt';
 import {netz,smin,smax,kugel,ellipsoid,kapsel,quader,faerben} from 'sdf';
 // ---------- Leute (erfunden, ohne Abzeichen): feste Gesichter, Bordkleidung 1945
-const M1={gesicht:'Lukas',bart:'dreitage',haar:'kurz',haarfarbe:'#3a2719',teile:['schnuerstiefel',{schnitt:'stoffhose',farbe:'#3a4047'},{schnitt:'rolli',farbe:'#cfc8b6',gewebe:'strick'},{schnitt:'arbeitsjacke',farbe:'#59636b',gewebe:'leder'}],hut:{form:'muetze',farbe:'#4d6274'}};
+const M1={gesicht:'Lukas',bart:'dreitage',haar:'kurz',haarfarbe:'#3a2719',teile:['schnuerstiefel',{schnitt:'stoffhose',farbe:'#3a4047'},{schnitt:'rolli',farbe:'#5a626a',gewebe:'strick'},{schnitt:'arbeitsjacke',farbe:'#59636b',gewebe:'leder'}],hut:{form:'muetze',farbe:'#4d6274'}};
 const M2={gesicht:'Finn',alter:21,haar:'kurz',haarfarbe:'#b98a4a',teile:['schnuerstiefel',{schnitt:'stoffhose',farbe:'#4a4f55'},{schnitt:'rolli',farbe:'#2f4f78',gewebe:'strick'}],hut:{form:'muetze',farbe:'#22324c'}};
 const M3={gesicht:'Elias',haar:'kurz',haarfarbe:'#2b1c12',teile:['schnuerstiefel',{schnitt:'stoffhose',farbe:'#33383e'},{schnitt:'rolli',farbe:'#5c6470',gewebe:'strick'},{schnitt:'arbeitsjacke',farbe:'#5d4632',gewebe:'leder'}],hut:{form:'muetze',farbe:'#3d3a36'}};
 const KAP={gesicht:'Anton',haar:'scheitel',haarfarbe:'#6d4a2c',teile:['halbschuh',{schnitt:'stoffhose',farbe:'#232a35'},{schnitt:'rolli',farbe:'#d8d5ca',gewebe:'strick'},{schnitt:'zweireiher',farbe:'#26303f',farbe_z:'#26303f'}],hut:{form:'schirmmuetze',farbe:'#f3f1e9',band:'#1b212b',kordel:'#1b212b'}};
