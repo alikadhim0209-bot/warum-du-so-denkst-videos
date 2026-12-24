@@ -2,7 +2,7 @@
 module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, schlaf, HALTEN, BEIDE } = H, NT = '#7f8ad0', nacht = { tint: NT, amb: [.8, .82, 1] };
   const spur = (k, a, b, n = 12, q = 0) => { for (let i = 0; i < n; i++) { const u = i / (n - 1), x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, l = Math.hypot(b[0] - a[0], b[1] - a[1]), d = (i % 2 ? .09 : -.09); k.prop('spur', { welt: [x - (b[1] - a[1]) / l * d, y + (b[0] - a[0]) / l * d], schatten: 0, s: 1.15, f: '#6f7cc8', rot: q }); } };
-  Z(1, 'w.cg1', k => { k.mood('winter'); k.sfx('wind', 0, .4); }, { weg: [0, .5, 'lin'], ...nacht });
+  Z(1, 'w.cg1', k => { k.mood('neugierig'); k.sfx('wind', 0, .4); }, { weg: [0, .5, 'lin'], ...nacht });
   Z([1, 'Morgen'], 'w.sw2', k => { spur(k, [-1.9, 1.4], [1.0, -.7], 15); k.sfx('chirp', .4, .3); }, { weg: [0, .7, 'lin'] });
   Z([1, 'Kleine'], 'w.sw1', k => { spur(k, [-.9, -.6], [.7, -.9], 7); A(k, 'papa', [2.1, 1.0], 200, { sp: { hat: 'beanie', hatC: '#e2453a', scarf: '#e2453a' } }); }, { weg: [.3, .6, 'lin'] });
   Z([1, 'Von'], 'w.sw1', k => { spur(k, [-1.8, .1], [2.6, .8], 18); spur(k, [-1.8, -.35], [2.6, .35], 18); A(k, 'du10', [-1.95, .1], 10, { emo: 'curious', sp: { hat: 'beanie', hatC: '#3f7fd1' } }); }, { weg: [0, .7, 'lin'] });

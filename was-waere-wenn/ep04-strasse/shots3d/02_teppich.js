@@ -5,7 +5,7 @@ module.exports = (S, T) => {
   const gras = (k, l) => l.forEach(([x, y, r]) => k.prop('halme', { welt: [x, y, .6], rot: r, schatten: 0 }));
   T.P.reg('halme', c => { for (let i = 0; i < 6; i++) T.line(c, [[i * 11 - 30, 4], [i * 14 - 42 + (i % 2) * 12, -34 - (i % 3) * 14]], 9, i % 2 ? '#5db04a' : '#3f8f3a'); });
   T.P.reg('nadelfaden', (c, o) => T.P.draw(c, 'nadel', o, 0));
-  Z(1, 'z.sz1', k => { k.mood('warm'); k.text('vor zehn Jahren', { at: [960, 150], size: 92, t0: .3, color: '#fff3d6', style: 'pop' }); bett(k, { emo: [[0, 'sleep'], [1.4, 'tired']] }); k.sfx('chirp', .2, .4); }, { weg: [0, .8, 'lin'], trans: ['white', .4] });
+  Z(1, 'z.sz1', k => { k.mood('gemuetlich'); k.text('vor zehn Jahren', { at: [960, 150], size: 92, t0: .3, color: '#fff3d6', style: 'pop' }); bett(k, { emo: [[0, 'sleep'], [1.4, 'tired']] }); k.sfx('chirp', .2, .4); }, { weg: [0, .8, 'lin'], trans: ['white', .4] });
   Z([1, 'Da'], 'z.sz2', k => bett(k, { emo: [[0, 'tired'], [.9, 'surprised']], look: [[0, 0, 0], [.8, 0, 0], [1.0, 0, 1]], pitch: [[0, 0], [.8, 0], [1.1, .8]] }), { weg: .2 });
   Z([1, 'schwarzen'], 'z.sz4', k => { A(k, 'du4s', [-.4, .62], -75, { legs: 'stand', look: [0, 1], pitch: 1, emo: 'surprised' }); }, { weg: .5, off: -.1 });
   Z([1, 'In'], 'z.sz2', k => { gras(k, [[-1.75, 1.2, -20], [-2.05, 1.35, 8], [-.75, 1.2, 14], [-1.45, 1.05, 4]]); bett(k, { look: [[0, .8, .5], [1.1, .8, .5], [1.4, -.6, .6]], emo: 'confused' }); }, { weg: [0, .7, 'lin'] });

@@ -2,9 +2,9 @@
 module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H, VK = [1.45, 1.75];
   const MA = (k, o = {}) => A(k, 'marquardt', VK, -105, { emo: 'tired', ...o });
-  Z(1, 's.sdn9', k => { k.mood('strasse'); k.text('Du bist vierzehn', { at: [960, 150], size: 84, t0: .2, color: '#fff3d6', style: 'pop' }); A(k, 'du14', [-.1, .55], -74, { emo: [[0, 'neutral'], [1.0, 'annoyed']], arms: 'crossed' }); }, { weg: [0, .6, 'lin'] });
+  Z(1, 's.sdn9', k => { k.mood('froehlich'); k.text('Du bist vierzehn', { at: [960, 150], size: 84, t0: .2, color: '#fff3d6', style: 'pop' }); A(k, 'du14', [-.1, .55], -74, { emo: [[0, 'neutral'], [1.0, 'annoyed']], arms: 'crossed' }); }, { weg: [0, .6, 'lin'] });
   Z([1, 'auf'], 's.sdm2', k => { A(k, 'du14', [-.2, 1.0], -80, { emo: 'annoyed', arms: 'crossed', look: [-.7, 0] }); A(k, 'mama', [-1.7, 2.4], -45, { emo: 'happy', arms: 'wave' }); A(k, 'papa', [1.6, 2.4], -130, { emo: 'happy', arms: 'wave' }); }, { weg: [.4, .8, 'lin'] });
-  Z(2, 'b.sc1', k => { k.mood('baeckerei'); A(k, 'du14', [[0, -2.6, .3], [1.8, -1.9, .35, 'lin']], 10, { legs: [[0, 'walk'], [1.8, 'stand']], arms: 'down' }); k.sfx('ding', .1, .5); }, { weg: [0, .6, 'lin'] });
+  Z(2, 'b.sc1', k => { k.mood('gemuetlich'); A(k, 'du14', [[0, -2.6, .3], [1.8, -1.9, .35, 'lin']], 10, { legs: [[0, 'walk'], [1.8, 'stand']], arms: 'down' }); k.sfx('ding', .1, .5); }, { weg: [0, .6, 'lin'] });
   Z([2, 'Die'], 'b.sc4', k => { A(k, 'du14', [-1.35, .45], [[0, 60], [.6, 60], [1.2, -30]], { emo: 'curious', look: [[0, 0, -.1], [1.2, .5, 0]] }); }, { weg: [0, .6, 'lin'] });
   Z(3, 'b.sc4', k => { A(k, 'du14', [-1.0, .3], -25, { emo: 'curious', look: [.5, 0], arms: { L: [.2, .9, 'relax'], R: [.75, .25, 'thumb', 0, 'front'] } }); }, { weg: [.5, .9, 'lin'] });
   Z(4, 'b.sc3', k => { MA(k, { emo: 'smile', look: [-.3, .1] }); }, { weg: [0, .6, 'lin'] });

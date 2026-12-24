@@ -4,7 +4,7 @@ module.exports = (S, T) => {
   const SITZ = (k, n, o = {}) => A(k, n, [1.24, .2], 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', emo: 'neutral', ...o });
   const SD = (k, o = {}) => A(k, 'du14p', [-.62, .2], 0, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: 'neutral', ...o });
   const TA = k => { k.prop('tasse', { welt: [.1, .1, .755], art: 'ente', dampf: 1 }); k.prop('tasse', { welt: [.75, .1, .755], art: 'anker', dampf: 1 }); };
-  Z(1, 's.snw1', k => { k.mood('warm'); k.text('Sechs Wochen später', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); k.sfx('snore', .8, .4); }, { weg: [0, .4, 'lin'] });
+  Z(1, 's.snw1', k => { k.mood('ende'); k.text('Sechs Wochen später', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); k.sfx('snore', .8, .4); }, { weg: [0, .4, 'lin'] });
   Z([1, 'Du'], 'z.sz1', k => { k.sfx('snore', .3, .4); A(k, 'du14p', [-1.2, 1.25, .56], -58, { legs: 'sitfloor', arms: 'lap', emo: 'sleep' }); }, { weg: [0, .5, 'lin'], tint: '#7f8bd0' });
   Z([1, 'Seit'], 's.snn9', k => { k.sfx('wind', 0, .3); }, { weg: [0, .8, 'lin'] });
   Z([1, 'Kalle'], 's.sdn9', k => { A(k, 'kalle0', [-.15, .65], -72, { emo: 'happy' }); }, { weg: [0, .4, 'lin'] });

@@ -2,7 +2,7 @@
 module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H, PS = [1.24, .2], DS = [-.5, .2];
   const plan = (k, o = {}) => k.prop('plan', { welt: [-1.55, 4.9], hoch: .95, s: .62, schatten: .3, ...o });
-  Z(1, 's.sdz0', k => { k.mood('strasse'); k.text('Du bist acht', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); plan(k); A(k, 'du8', [[0, -3.0, 3.4], [1.8, -2.35, 3.95, 'lin']], [[0, 30], [1.8, 30], [2.2, 20]], { legs: [[0, 'walk'], [1.8, 'stand']], arms: [[0, 'walk'], [1.8, 'down']], emo: 'curious' }); }, { weg: [0, .6, 'lin'] });
+  Z(1, 's.sdz0', k => { k.mood('froehlich'); k.text('Du bist acht', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); plan(k); A(k, 'du8', [[0, -3.0, 3.4], [1.8, -2.35, 3.95, 'lin']], [[0, 30], [1.8, 30], [2.2, 20]], { legs: [[0, 'walk'], [1.8, 'stand']], arms: [[0, 'walk'], [1.8, 'down']], emo: 'curious' }); }, { weg: [0, .6, 'lin'] });
   Z([1, 'Montag'], 's.sdz0', k => { plan(k, { welt: [-1.0, 3.55], hoch: 1.28, s: .95 }); k.sfx('paper', .1, .4); }, { weg: [.6, 1, 'lin'] });
   Z([1, 'Immer'], 's.sdz0', k => { plan(k, { welt: [-1.55, 4.9] }); A(k, 'du8', [-2.35, 3.95], 20, { emo: 'confused', look: [[0, .3, -.2], [1.2, .3, .3], [2.0, .3, -.2]], kopf: [[0, 0], [2.3, 0], [2.8, -40]] }); }, { weg: [.3, .9, 'lin'] });
   Z(2, 's.sdz0', k => { plan(k); A(k, 'du8', [-2.35, 3.95], 5, { emo: 'curious', arms: { L: [.2, .9, 'relax'], R: [.5, .2, 'point', 0, 'front'] } }); A(k, 'zoellner', [-.55, 4.0], 180, { emo: 'worried', arms: 'behind' }); }, { weg: [.2, .5, 'lin'] });
@@ -17,7 +17,7 @@ module.exports = (S, T) => {
   Z([7, 'So'], 's.sdn9', k => { wisch(k, 'zoellner', -.35, .75, -35, 0, { emo: [[0, 'tired'], [1.7, 'deadpan']], look: [[0, .2, .8], [1.6, .2, .8], [1.8, .6, 0]] }); k.prop('eimer', { welt: [-1.35, .9], s: 1 }); k.sfx('squeak', .5, .2); }, { weg: [.2, .9, 'lin'] });
   const PE = (k, o = {}) => A(k, 'petersen', PS, 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', tiefe: -.05, ...o }), DU = (k, o = {}) => A(k, 'du8', DS, 0, { legs: 'sit', seat: H.duSitz(8), dangle: true, arms: 'lap', ...o });
   const T1 = (k, a, x, y, o = {}) => k.prop('tasse', { welt: [x, y, .755], art: a, s: .95, schatten: .5, ...o });
-  Z(8, 'p.tk1', k => { k.mood('petersen'); PE(k); A(k, 'du8', [[0, -1.6, -.55], [2, -1.25, -.2, 'lin']], 28, { legs: 'walk', arms: 'walk' }); }, { weg: [0, .6, 'lin'] });
+  Z(8, 'p.tk1', k => { k.mood('ruhig'); PE(k); A(k, 'du8', [[0, -1.6, -.55], [2, -1.25, -.2, 'lin']], 28, { legs: 'walk', arms: 'walk' }); }, { weg: [0, .6, 'lin'] });
   Z([8, 'Sein'], 'p.tk5', k => { PE(k, { legs: [[0, 'sit'], [.35, 'sitkick'], [1.4, 'sit']] }); k.sfx('creak', .5, .6); }, { weg: .5 });
   Z([8, 'setzt'], 'p.tk1', k => { PE(k); DU(k, { emo: 'neutral', lean: 4 }); T1(k, 'anker', .72, .1, { dampf: 1 }); T1(k, 'ente', .1, .1, { dampf: 1 }); }, { weg: [.2, .7, 'lin'] });
   Z([8, 'weil'], 'p.tk5', k => { PE(k); A(k, 'du8', [-.42, .2], 0, { legs: 'sit', seat: H.duSitz(8), arms: 'lap' }); k.sfx('creak', .7, .25); }, { weg: .5, off: -.05 });

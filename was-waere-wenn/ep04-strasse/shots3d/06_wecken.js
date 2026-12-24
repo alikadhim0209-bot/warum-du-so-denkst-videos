@@ -3,9 +3,9 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, gang, schlaf, HALTEN, BEIDE } = H;
   const WURST = { arms: { L: [.15, .9, 'relax'], R: [-.05, .25, 'grip', 0, 'front', undefined, .75] }, hold: { R: { p: 'wurst', rot: -20, x: 8 } } };
   const DU = (k, x = .05, y = -.55, b = -60, o = {}) => schlaf(k, 'du7p', [x, y], b, { ...WURST, talk: .5 + .5 * Math.sin(k.t * 9) > .5 ? .35 : 0, ...o });
-  Z(1, 's.sdm2', k => { k.mood('strasse'); k.text('Du bist sieben', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); gang(k, 'timo', [1.4, 3.4], [.2, 3.4], 0, 1.8, { emo: 'happy' }); }, { weg: [0, .5, 'lin'] });
+  Z(1, 's.sdm2', k => { k.mood('froehlich'); k.text('Du bist sieben', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); gang(k, 'timo', [1.4, 3.4], [.2, 3.4], 0, 1.8, { emo: 'happy' }); }, { weg: [0, .5, 'lin'] });
   Z([1, 'Dem'], 's.sdm2', k => { A(k, 'timo', [-.3, 1.6], -90, { emo: 'happy', arms: 'wave' }); [['kalle', -1.6, 2.9], ['zoellner', 1.1, 2.9], ['marquardt', 1.95, 2.8]].forEach(([n, x, y]) => A(k, n, [x, y], x < 0 ? -50 : -130, { emo: 'awkward', look: [[0, x < 0 ? .5 : -.5, 0], [1, x < 0 ? -.8 : .8, 0]] })); }, { weg: [.5, .9, 'lin'] });
-  Z(2, 't.gn1', k => { k.mood('nacht'); schlaf(k, 'du7p', [-.1, .1], 20, { arms: 'down', alpha: 1 }); k.sfx('snore', .2, .25); }, { weg: [0, .5, 'lin'], tint: '#7d86b8' });
+  Z(2, 't.gn1', k => { k.mood('schleich'); schlaf(k, 'du7p', [-.1, .1], 20, { arms: 'down', alpha: 1 }); k.sfx('snore', .2, .25); }, { weg: [0, .5, 'lin'], tint: '#7d86b8' });
   Z([2, 'Licht'], 't.gn1', k => { H.schein(k, -1.3, 1.2, 1.6, 2.6, .3); DU(k, -.1, .1, -60); k.sfx('tick', .02, .7); }, { weg: [.5, .7, 'lin'], amb: [.9, .86, .92] });
   Z([2, 'Und'], 't.gn2', k => { DU(k, -.35, .5, -62); k.sfx('munch', .2, .7); A(k, 'timob', [-2.3, .85], -20, { emo: 'shocked', noblink: true }); }, { weg: [.5, 1, 'lin'], amb: [.86, .82, .95] });
   Z(3, 't.gn1', k => { A(k, 'timob', [-.75, .1], -8, { emo: [[0, 'worried']], look: [.2, .5], arms: { L: [.2, .92, 'relax'], R: [.3, .45, 'palm', 0, 'front'] } }); DU(k, .5, -.25, -70); }, { weg: [.2, .6, 'lin'], amb: [.86, .82, .95] });

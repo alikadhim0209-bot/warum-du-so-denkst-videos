@@ -238,7 +238,7 @@ def eingang():
             cyl(s * .88, y, z, .022, .9, '#2f3550')
         tube([(s * .88, -.12, PZ + .9), (s * .88, -1.02, PZ + .9), (s * .88, -1.68, .92)], .026, '#2f3550')
     box(0, -.06, PZ, 1.2, .12, 2.2, '#ffffff', .02)
-    offen = ART in 'eat' and not (ART == 't' and '--fahrt' in sys.argv and 'zu' in sys.argv[sys.argv.index('--fahrt') + 1])
+    offen = ART in 'eat' and not (ART in 'at' and '--fahrt' in sys.argv and 'zu' in sys.argv[sys.argv.index('--fahrt') + 1])
     tm = mat('#2f6378', .5)
     def tuer():
         box(.48, 0, 0, .96, .07, 2.04, tm, .02)

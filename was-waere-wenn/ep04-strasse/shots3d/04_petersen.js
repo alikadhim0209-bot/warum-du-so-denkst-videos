@@ -3,7 +3,7 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H, PS = [1.24, .2], DS = [-.62, .2];
   const PE = (k, o = {}) => A(k, 'petersen', PS, 180, { legs: 'sit', seat: H.sitz(1.76, 'old'), arms: 'lap', tiefe: -.05, ...o }), DU = (k, o = {}) => A(k, 'du4', DS, 0, { legs: 'sit', seat: H.duSitz(4), dangle: true, arms: 'lap', ...o });
   const T1 = (k, a, x, y, o = {}) => k.prop('tasse', { welt: [x, y, .755], art: a, s: .95, schatten: .5, tiefe: -.02, ...o });
-  Z(1, 'p.av1', k => { k.mood('petersen'); A(k, 'petersen', [0, -.45, .48], -90, { emo: 'neutral', arms: { L: [.2, .92, 'relax'], R: [.5, -.35, 'grip', 0, 'front'] } }); A(k, 'du4', [.1, -5.5], 90); }, { weg: [0, .5, 'lin'] });
+  Z(1, 'p.av1', k => { k.mood('ruhig'); A(k, 'petersen', [0, -.45, .48], -90, { emo: 'neutral', arms: { L: [.2, .92, 'relax'], R: [.5, -.35, 'grip', 0, 'front'] } }); A(k, 'du4', [.1, -5.5], 90); }, { weg: [0, .5, 'lin'] });
   Z([1, 'vierzig'], 'p.av2', k => { A(k, 'petersen', [0, -.5, .48], -70, { emo: 'deadpan', arms: 'behind', look: [[0, .5, -.3], [2, .5, -.3]] }); k.sfx('wind', .1, .3); k.sfx('creak', 1.2, .15); }, { weg: [0, .6, 'lin'] });
   Z([1, 'Meer'], 'p.av3', k => { k.text('Meer: 400 km', { at: [1420, 170], size: 84, t0: .35, color: '#dff3ff', style: 'pop' }); A(k, 'petersen', [0, -.55, .48], [[0, -100]], { emo: 'neutral', arms: { L: [.2, .92, 'relax'], R: [.1, -.05, 'salute', 0, 'front'] }, look: [-.8, 0] }); }, { weg: [.2, .8, 'lin'] });
   Z([1, 'Lampe'], 'p.av4', k => { const a = k.t > .35; if (a) H.schein(k, 0, -.42, 2.74, 1.0, .22); k.sfx('tick', .33, .6); }, { weg: .5, off: -.2 });

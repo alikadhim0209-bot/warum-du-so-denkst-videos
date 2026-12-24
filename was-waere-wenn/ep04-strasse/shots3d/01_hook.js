@@ -3,7 +3,7 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, gang, schlaf, SCHLAF, HALTEN, BEIDE } = H;
   const LKW = (k, x, y = 1.55, o = {}) => k.prop('muellauto', { welt: Array.isArray(x) ? x.map(([t, q, e]) => [t, q, y, e]) : [x, y], dreh: Array.isArray(x) ? x.map(([t, q, e]) => [t, q * 2.3, e]) : 0, schatten: .8, breit: 2.6, dick: .5, ...o });
   // 1 Die leere Strasse, DU schlafwandelt
-  Z(1, 's.snw1', k => { k.mood('nacht'); schlaf(k, 'du14p', [[0, -2.6, .2], [3, -.6, .1, 'lin']], -8, { legs: 'walk' }); k.sfx('bling', .5, .35); k.sfx('bling', 1.5, .3); }, { weg: [0, .5, 'lin'] });
+  Z(1, 's.snw1', k => { k.mood('schleich'); schlaf(k, 'du14p', [[0, -2.6, .2], [3, -.6, .1, 'lin']], -8, { legs: 'walk' }); k.sfx('bling', .5, .35); k.sfx('bling', 1.5, .3); }, { weg: [0, .5, 'lin'] });
   // 2 "ein Geheimnis": hinter dem Zaun stehen alle
   Z([1, 'Kindheit'], 's.snm2', k => { [['papab', -2.5], ['mamab', -1.75], ['marquardtb', -.95], ['zoellnerb', -.2], ['timob', .55], ['n1', 2.35], ['n2', 3.05], ['n3', 3.7]].forEach(([n, x], i) => A(k, n, [x, 5.55 + (i % 2) * .25], [[0, -90], [.6 + i * .05, -90 - x * 6]], { emo: [[0, 'tired'], [1.1, 'deadpan']], noblink: true, look: [[0, 0, 0], [.7, 0, .3]] })); schlaf(k, 'du14p', [[0, -1.7, 1.0], [2.4, .5, 1.0, 'lin']], 0, { legs: 'walk' }); }, { weg: [.2, .8, 'lin'] });
   // 3 3:12
@@ -29,7 +29,7 @@ module.exports = (S, T) => {
   Z(8, 's.snw1', k => { LKW(k, [[0, -3.2], [3, -5.0, 'lin']], 1.75); schlaf(k, 'du14p', [.3, -.4], -50); [['mamab', 1.2, .5], ['zoellnerb', 2.0, .1], ['n1', 2.6, .9], ['marquardtb', 3.0, .1]].forEach(([n, x, y]) => A(k, n, [x, y], 185, { emo: 'tired' })); }, { weg: .6 });
   Z([8, 'Nur'], 's.snn9', k => { const b = k.w('bling') + .12; schlaf(k, 'du14p', [.02, .1], -72, { tilt: [[0, 5], [b, 5], [b + .15, 9, 'out'], [b + .6, 5]] }); if (k.t > b) { const p = k.p3(.1, .1, 1.05); k.text('bling', { at: [p.x + 430, p.y - 40], size: 100, t0: b, color: '#ffe28a', style: 'pop', rot: -6 }); } k.sfx('bling', b, .9); }, { weg: [.3, .8, 'lin'] });
   // 10 Fruehstueck
-  Z(9, 'k.st1', k => { k.mood('kueche'); const g = k.w('gähnt'); A(k, 'mama', [.12, 1.3], [[0, 158], [g, 158]], { emo: 'sleep', arms: BEIDE(.5, .5), lean: [[0, 4], [g, 4], [g + .5, 13, 'io'], [2.6, 13], [3, 8]], talk: [[0, 0], [g, 0], [g + .35, 1], [g + 1.3, 1], [g + 1.6, 0]] }); k.sfx('ding', 2.6, .5); }, { weg: [0, .8, 'lin'] });
+  Z(9, 'k.st1', k => { k.mood('neugierig'); const g = k.w('gähnt'); A(k, 'mama', [.12, 1.3], [[0, 158], [g, 158]], { emo: 'sleep', arms: BEIDE(.5, .5), lean: [[0, 4], [g, 4], [g + .5, 13, 'io'], [2.6, 13], [3, 8]], talk: [[0, 0], [g, 0], [g + .35, 1], [g + 1.3, 1], [g + 1.6, 0]] }); k.sfx('ding', 2.6, .5); }, { weg: [0, .8, 'lin'] });
   Z(10, 'k.st2', k => { A(k, 'mama', [2.75, 1.35], 205, { emo: 'tired', arms: HALTEN('R'), hold: { R: { p: 'tasse', art: 'anker', dampf: 1, s: .9 } } }); A(k, 'du14g', [1.05, .55], 12, { legs: 'sit', seat: H.duSitz(14), arms: 'lap', emo: 'neutral', tiefe: -.2 }); }, { weg: [.1, .6, 'lin'] });
   Z(11, 'k.st3', k => { A(k, 'du14g', [1.05, .55], [[0, -40]], { legs: 'sit', seat: H.duSitz(14), arms: [[0, 'lap'], [.2, { L: [.1, .6, 'relax'], R: [.75, .25, 'thumb', 0, 'front'] }]], emo: [[0, 'neutral'], [.3, 'smile']], noblink: true, tiefe: -.2 }); A(k, 'mama', [2.35, 1.6], -120, { emo: [[0, 'tired'], [1.3, 'deadpan']], look: [[0, -.6, .3], [1.5, -.6, .3], [1.7, 0, 0]] }); k.sfx('bling', 1.75, .5); }, { weg: .4 });
 };

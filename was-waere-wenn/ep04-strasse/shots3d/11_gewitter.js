@@ -2,7 +2,7 @@
 module.exports = (S, T) => {
   const H = require('./_h')(S, T), { Z, A, schlaf, HALTEN, BEIDE } = H;
   const hell = (k, t0, d = .16) => { if (k.t > t0 && k.t < t0 + d || k.t > t0 + d + .08 && k.t < t0 + d + .16) k.screen(c => { c.fillStyle = 'rgba(225,235,255,.55)'; c.fillRect(0, 0, 1920, 1080); }); };
-  Z(1, 's.snw1', k => { k.mood('gewitter'); H.regen(k); k.text('Du bist elf', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); hell(k, 1.6); k.sfx('wind', 0, .7); k.sfx('rumble', 1.9, .8); }, { weg: [0, .5, 'lin'] });
+  Z(1, 's.snw1', k => { k.mood('spannung'); H.regen(k); k.text('Du bist elf', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); hell(k, 1.6); k.sfx('wind', 0, .7); k.sfx('rumble', 1.9, .8); }, { weg: [0, .5, 'lin'] });
   Z([1, 'Also'], 'z.sz1', k => { schlaf(k, 'du11p', [-1.35, 1.22, .56], -40, { legs: 'sitfloor', arms: 'lap', tilt: 14 }); hell(k, 1.1); k.sfx('rumble', 1.3, .6); k.sfx('snore', .2, .4); }, { weg: [0, .5, 'lin'], tint: '#6f7cc4' });
   Z([1, 'Blitz'], 's.snh8', k => { H.regen(k); const a = k.p3(.4, 9, 8.6), t = .28; if (k.t > t && k.t < t + .3) H.blitz(k, [[a.x + 260, -20], [a.x + 120, a.y * .35], [a.x + 190, a.y * .45], [a.x + 30, a.y * .8], [a.x + 80, a.y * .86], [a.x, a.y]]); hell(k, t); k.sfx('crack', t, 1); k.sfx('rumble', t + .15, 1); k.shake(t, .5, 14); }, { weg: .5, off: -.1 });
   Z([1, 'Mülltonne'], 's.snm2', k => { H.regen(k); k.prop('tonneblau', { welt: [[0, 4.2, 1.2], [2.0, -5, 1.0, 'lin']], hoch: k.kf([[0, .5], [.5, .9, 'out'], [.9, .1, 'in'], [1.4, .8, 'out'], [2, .2, 'in']]), rot: k.t * -420, s: 1 }); k.sfx('metal', .15, .6); k.sfx('metal', .9, .6); k.sfx('crash', 1.6, .5); }, { weg: [.2, .7, 'lin'] });
@@ -15,7 +15,7 @@ module.exports = (S, T) => {
   const F = H.FENSTER14;
   Z(4, 's.slw1', k => { H.lichter(k, 'strasse_snw1', F.map(([x, y, r], i) => [x, y, r, .1 + i * .15])); schlaf(k, 'du11p', [-.4, .3], -40, { legs: 'walk' }); H.regen(k); F.forEach((q, i) => k.sfx('tick', .1 + i * .15, .45)); }, { weg: 0, off: -.05 });
   Z([4, 'In'], 's.slm2', k => { H.regen(k); schlaf(k, 'du11p', [-.3, .7], -80, {}); [['papab', -3.2, -1.2, 2.2], ['mamab', 2.8, .55, 2.0], ['kalleb', -4.2, -2.0, 1.7], ['zoellnerb', 3.7, 1.4, 1.7]].forEach(([n, a, b, y]) => A(k, n, [[0, a, y], [1.1, b, y, 'aus']], a < 0 ? 0 : 180, { legs: [[0, 'run'], [1.1, 'stand']], arms: [[0, 'run'], [1.1, 'down']], emo: 'tired' })); k.sfx('hop', .2, .3); }, { weg: [.2, .7, 'lin'] });
-  Z(5, 's.spw1', k => { k.mood('strasse'); k.sfx('drip', .2, .4); k.sfx('drip', 1.5, .4); A(k, 'kalle', [1.9, 1.3], 190, { emo: 'tired', arms: BEIDE(.4, .7) }); k.prop('besen', { welt: [1.45, 1.2], rot: -8, s: .8 }); }, { weg: [0, .7, 'lin'] });
+  Z(5, 's.spw1', k => { k.mood('froehlich'); k.sfx('drip', .2, .4); k.sfx('drip', 1.5, .4); A(k, 'kalle', [1.9, 1.3], 190, { emo: 'tired', arms: BEIDE(.4, .7) }); k.prop('besen', { welt: [1.45, 1.2], rot: -8, s: .8 }); }, { weg: [0, .7, 'lin'] });
   Z([5, 'Mittendrin'], 's.spm2', k => { A(k, 'du11', [-2.3, 1.7], -20, { emo: 'curious', look: [.4, .7] }); }, { weg: [0, .7, 'lin'] });
   Z(6, 's.spn9', k => { A(k, 'du11', [.05, .2], -76, { emo: 'curious', look: [-.7, -.2] }); }, { weg: [.2, .7, 'lin'] });
   Z(7, 's.spn9', k => { const i = k.w('Ich'); A(k, 'kalle', [-.35, .65], -66, { emo: 'tired', noblink: true, look: [[0, .5, .4], [i, .5, .4]], arms: BEIDE(.35, .6) }); k.prop('besen', { welt: [-.32, .3], rot: 5, s: .8 }); }, { weg: [.4, .8, 'lin'] });
