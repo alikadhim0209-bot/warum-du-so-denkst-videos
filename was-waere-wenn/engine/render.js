@@ -4,7 +4,7 @@
 const { spawn, spawnSync } = require('child_process'), fs = require('fs'), path = require('path'), C = require('./core');
 const A = process.argv, ep = A[2], opt = (n, d) => { const i = A.indexOf('--' + n); return i > 0 ? A[i + 1] : d; };
 async function part(f0, f1, out, crf) {
-  const E = C.loadEpisode(ep); await C.preload(E, E.shots.filter(s => s.t1 > f0 / C.FPS - 8 && s.t0 < f1 / C.FPS + 1));
+  const E = C.loadEpisode(ep); await C.preload(E, E.shots.filter(s => s.opt.fahrt ? s.t1 > f0 / C.FPS - .1 && s.t0 < f1 / C.FPS - .02 : s.t1 > f0 / C.FPS - 8 && s.t0 < f1 / C.FPS + 1));
   const ctx = C.createCanvas(C.W, C.H).getContext('2d'), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${C.W}x${C.H}`, '-r', C.FPS, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf, '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', '-threads', '2', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = f0; f < f1; f++) { C.frame(E, ctx, f / C.FPS); if (!ff.stdin.write(Buffer.from(ctx.canvas.data()))) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r()));
