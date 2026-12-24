@@ -2,7 +2,7 @@
 // Papa steht immer links, DU rechts. Vor Satz 16 leuchten beide (8 blau, 66 orange); erst wenn Haut an Haut liegt, geht beides in 0,6 s gemeinsam aus.
 const _h = require('./_h'), _d = require('./_d');
 module.exports = (S, T) => {
-  const H = _h(S, T), D = _d(H), R = require('../../engine/rig'), { P, shape, line, rr, ell, poly, smooth, tube, col, shade, clamp, kf } = T, Look = R.Look;
+  const H = _h(S, T), D = _d(H), R = require('../../engine/rig'), { P, shape, line, rr, ell, poly, smooth, tube, col, shade, clamp, kf } = T, Look = R.Look; D.mitTafel(H);
   // ---------- Stellung ----------
   const MITTE = [-.5, .9, 0], PA = [-1.05, .9], DA = [.05, .9], P0 = [-2.4, -.66], D0 = [-1.95, .30], DN = [.0, 1.2], M11 = { mitte: [-.52, 1.05, 0], achse: 16 }, P12 = [-1.15, 1.05], D12 = [.2, .5], M12 = { mitte: [-.475, .775, 0], achse: -22, start: 1.3 };
   const zug = (x, y, z = 1, v = .022) => [[0, x, y, z], [5, x, y, z + 5 * v, 'lin']]; // sehr langsames Herangehen im Bild (n9 bis n12 sind Standfahrten)

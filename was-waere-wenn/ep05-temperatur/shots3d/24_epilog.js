@@ -46,31 +46,31 @@ module.exports = (S, T) => {
 
   // ---------- Klasse am Morgen ----------
   const DUK = (k, w, b, o = {}) => { const f = H.A(k, 'du13', w, b, { ...CAPE, ...SCHAL, emo: 'calm', ...o }); faust(k, f); return f; };
-  H.S(5, 'klasse.m1', k => { H.tafel(k, 'voll');
+  H.S(5, 'klasse.m1', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] });
     H.A(k, 'mama', [-.35, 2.5], 88, { arms: 'hips', look: [0, -.4], tilt: -3 }); H.A(k, 'papast', [-1.75, 2.75], 20, { look: [.2, 0] }); H.A(k, 'brandtk', [-2.85, 1.15], 40, {}); DUK(k, [-1.25, .7], 70, { hold: { R: { p: 'e5_thermo', s: .35, wert: 37 } } }); }, { weg: [0, .35, 'lin'], off: -.2, trans: ['dissolve', .25] });
-  H.S([5, 'zweimal'], 'klasse.m4', k => { H.tafel(k, 'voll'); const u = k.t / k.d, x = -.9 + 1.7 * ((u * 2) % 1);
+  H.S([5, 'zweimal'], 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); const u = k.t / k.d, x = -.9 + 1.7 * ((u * 2) % 1);
     H.A(k, 'mama', [-.05, 2.0], 48, { look: [x, -.35], kopf: 6 * x, talk: .16 + .13 * Math.sin(k.t * 17) + .08 * Math.sin(k.t * 29), arms: 'hipL', noblink: true }); }, { weg: [.1, .5, 'lin'], cam: [960, 500, 1.1] });
-  H.S([5, 'Dann'], 'klasse.m1', k => { H.tafel(k, 'voll'); const t = k.w('Thermometer'), v = k.t < t;
+  H.S([5, 'Dann'], 'klasse.m1', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); const t = k.w('Thermometer'), v = k.t < t;
     H.A(k, 'brandtk', [1.35, 1.5], 170, {}); H.A(k, 'papast', [-2.55, 1.35], -10, {});
     const G = { L: [.18, .93, 'relax'], R: [.05, .32, 'grip', 0, 'front', undefined, .9] }, G2 = { R: [.18, .93, 'relax'], L: [.05, .32, 'grip', 0, 'front', undefined, .9] }, TH = { p: 'e5_thermo', s: .38, wert: 37, y: -10 };
     H.A(k, 'mama', [.28, .75], 180, { look: [0, .3], emo: 'neutral', arms: [[0, 'down'], [t - .55, G], [t + .45, H.HALTEN('R', .5)]], hold: v ? null : { R: TH } });
     DUK(k, [-.62, .75], 0, { emo: [[0, 'calm'], [t + .1, 'awkward']], arms: [[0, G2], [t + .3, 'down']], hold: v ? { L: TH } : null }); k.sfx('swish', t, .3); }, { weg: [.45, .95, 'lin'], cam: [940, 620, 1.2] });
   const stopf = (n, k) => ({ dims: { tw: mix(300, 372, n / 4), th: 268 } });
-  H.S([5, 'steckt'], 'klasse.m4', k => { H.tafel(k, 'voll'); const T4 = [.35, .8, 1.2, 1.6], n = T4.filter(t => k.t > t).length, L = T4.filter(t => k.t > t).pop(), p = L === undefined ? 0 : Math.max(0, 1 - (k.t - L) / .25);
+  H.S([5, 'steckt'], 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); const T4 = [.35, .8, 1.2, 1.6], n = T4.filter(t => k.t > t).length, L = T4.filter(t => k.t > t).pop(), p = L === undefined ? 0 : Math.max(0, 1 - (k.t - L) / .25);
     const b = H.A(k, 'brandtk', [.12, 2.05], -42, { sp: stopf(n), emo: 'deadpan', look: [-.4, .5], arms: 'behind', dy: 0, lean: -2 * p });
     const m = H.A(k, 'mama', [-.72, 1.85], 6, { look: [.3, .5], arms: H.BEIDE(.5 - .12 * p, .62 + .25 * p, 'palm') });
     const x = (m.handL[0] + m.handR[0]) / 2, y = (m.handL[1] + m.handR[1]) / 2; if (n < 4) PROP(k, m, 'e5_waermstapel', x, y, .95, { n: 4 - n }); T4.forEach((t, i) => k.sfx(i % 2 ? 'squeak' : 'chirp', t, .25)); }, { weg: .4 });
-  H.S([5, 'Küken'], 'klasse.m4', k => { H.tafel(k, 'voll'); H.A(k, 'brandtkw', [-.45, 2.5], -22, { emo: 'deadpan', noblink: true, look: [[0, 0, .6], [.6, 0, 0]], arms: { L: [.75, .55, 'relax'], R: [.75, .55, 'relax'] } }); k.sfx('chirp', .5, .3); }, { weg: [.5, .8, 'lin'] });
-  H.S(6, 'klasse.m4', k => { H.tafel(k, 'voll'); const i = k.w('ich');
+  H.S([5, 'Küken'], 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); H.A(k, 'brandtkw', [-.45, 2.5], -22, { emo: 'deadpan', noblink: true, look: [[0, 0, .6], [.6, 0, 0]], arms: { L: [.75, .55, 'relax'], R: [.75, .55, 'relax'] } }); k.sfx('chirp', .5, .3); }, { weg: [.5, .8, 'lin'] });
+  H.S(6, 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); const i = k.w('ich');
     H.A(k, 'papast', [-1.35, 2.75], -20, { emo: [[0, 'neutral'], [i + .25, 'calm']], look: [.1, .9], pitch: .4 });
     const TIPP = v => ({ L: [.18, .93, 'relax'], R: [-.34, .36, 'open', 0, 'front', undefined, v] }); H.A(k, 'mama', [-.1, 2.6], -28, { emo: 'smile', look: [.1, 0], arms: [[0, 'down'], [i - .3, TIPP(.5)], [i, TIPP(.22)], [i + .2, TIPP(.5)], [i + .4, TIPP(.22)]] }); k.sfx('thud', i, .12); k.sfx('thud', i + .4, .1); }, { weg: [.2, .6, 'lin'] });
-  H.S(7, 'klasse.m4', k => { H.tafel(k, 'voll'); H.A(k, 'brandtkw', [-.55, 2.2], 62, { emo: 'deadpan', look: [.4, -.3], kopf: -14, tilt: [[0, 0], [.7, 0], [1.1, 5]], arms: 'behind' }); }, { weg: .15 });
-  H.S(8, 'klasse.m4', k => { H.tafel(k, 'voll'); H.A(k, 'brandtkw', [.1, 2.0], -18, { emo: 'deadpan', arms: 'behind', look: [.2, 0], noblink: true }); k.sfx('whistle', 1.15, .12); }, { weg: .75, cam: [960, 470, 1.12] });
-  H.S(9, 'klasse.m4', k => { H.tafel(k, 'voll'); H.A(k, 'brandtkw', [-1.15, 2.75], 70, { look: [.3, 0] }); DUK(k, [.8, 2.55], -62, { emo: 'deadpan', look: [0, 0], noblink: true }); }, { weg: .6 });
+  H.S(7, 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); H.A(k, 'brandtkw', [-.55, 2.2], 62, { emo: 'deadpan', look: [.4, -.3], kopf: -14, tilt: [[0, 0], [.7, 0], [1.1, 5]], arms: 'behind' }); }, { weg: .15 });
+  H.S(8, 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); H.A(k, 'brandtkw', [.1, 2.0], -18, { emo: 'deadpan', arms: 'behind', look: [.2, 0], noblink: true }); k.sfx('whistle', 1.15, .12); }, { weg: .75, cam: [960, 470, 1.12] });
+  H.S(9, 'klasse.m4', k => { H.tafel(k, 'voll', { ort: [-.45, 3.385, 1.7] }); H.A(k, 'brandtkw', [-1.15, 2.75], 70, { look: [.3, 0] }); DUK(k, [.8, 2.55], -62, { emo: 'deadpan', look: [0, 0], noblink: true }); }, { weg: .6 });
   // Tafel beim Wischen: wie e5_tafelbild 'gewischt', aber der Schwamm bleibt in Reichweite von Brandts Hand (dort schwingt er 0,3 m ueber sie hinaus)
   P.reg('c24_wischen', (c, o, t) => { const u = o.u, x = -632 + u * 1100, y = -60 + Math.sin(u * 30) * 130, B = [x - 52, y - 12, 120, 84], teil = (rects, z, r) => { c.save(); c.beginPath(); for (const q of rects) c.rect(...q); c.clip(r); P.draw(c, 'e5_tafelbild', z, t); c.restore(); };
     teil([[-700, -320, 1400, 640], B], { zustand: 'gewischt', u }, 'evenodd'); teil([[x, B[1], B[0] + B[2] - x, B[3]]], { zustand: 'voll' }, 'nonzero'); T.shape(c, k => k.roundRect(x - 40, Math.sin(u * 30) * 70 - 30, 96, 60, 14), '#e8b84a', { lw: 7, shW: 12 }); });
-  H.S([9, 'Grad'], 'klasse.m1', k => { const v = cl((k.t - .04) / .74), u = .8 * v, sy = Math.sin(u * 30); const p = (k.q3.F.anker || {}).tafel || [-.45, 3.47, 1.7]; if (v < 1 && u > 0) H.wandbild(k, p, [p[0] + 1, p[1], p[2]], [p[0], p[1], p[2] + 1], (c, t) => P.draw(c, 'c24_wischen', { u }, t)); else H.tafel(k, 'gewischt', { u: v < 1 ? 0 : 1 }); // Schwamm haelt vor der Rechnung an
+  H.S([9, 'Grad'], 'klasse.m1', k => { const v = cl((k.t - .04) / .74), u = .8 * v, sy = Math.sin(u * 30); const p = (k.q3.F.anker || {}).tafel || [-.45, 3.47, 1.7]; if (v < 1 && u > 0) H.wandbild(k, p, [p[0] + 1, p[1], p[2]], [p[0], p[1], p[2] + 1], (c, t) => P.draw(c, 'c24_wischen', { u }, t)); else H.tafel(k, 'gewischt', { ort: [-.45, 3.385, 1.7], u: v < 1 ? 0 : 1 }); // Schwamm haelt vor der Rechnung an
     H.A(k, 'brandtkw', [-2.75 + 2.75 * u + (v < 1 ? .08 * (1 - sy) : 0), 2.95], 90, { arms: { R: [.18, .93, 'relax'], L: v < 1 ? [.62, -1 + sy * .6, 'grip', 0, 'mid', undefined, .52 - sy * .22] : [.18, .93, 'relax'] } });
     H.A(k, 'mama', [-2.2, 1.5], 40, { arms: 'hips' }); H.A(k, 'du13', [2.12, 1.05], 128, { ...CAPE, ...SCHAL, noblink: true }); k.sfx('swish', .1, .3); k.sfx('swish', .45, .25); }, { weg: .3, off: .64, cam: [1150, 470, 1.25] });
 
