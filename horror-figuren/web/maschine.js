@@ -39,8 +39,9 @@ export function mat(farbe, o = {}) {
 
 // G-Puffer: Normale + ID (Alpha 0 = keine Linie)
 const gMat = new THREE.ShaderMaterial({
-  uniforms: { uId: { value: 0 }, uKante: { value: 1 } }, side: THREE.DoubleSide,
+  uniforms: { uId: { value: 0 }, uKante: { value: 1 } }, side: THREE.DoubleSide, clipping: true,
   vertexShader: `#include <common>
+    #include <clipping_planes_pars_vertex>
     #include <morphtarget_pars_vertex>
     #include <skinning_pars_vertex>
     varying vec3 vN;
@@ -58,9 +59,14 @@ const gMat = new THREE.ShaderMaterial({
       #include <morphtarget_vertex>
       #include <skinning_vertex>
       #include <project_vertex>
+      #include <clipping_planes_vertex>
     }`,
-  fragmentShader: `varying vec3 vN; uniform float uId,uKante;
-    void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n.xy*.5+.5, uId/255., uKante); }`,
+  fragmentShader: `#include <common>
+    #include <clipping_planes_pars_fragment>
+    varying vec3 vN; uniform float uId,uKante;
+    void main(){
+      #include <clipping_planes_fragment>
+      vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n.xy*.5+.5, uId/255., uKante); }`,
 });
 
 // ---------------------------------------------------------------- Nachbearbeitung

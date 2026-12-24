@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Mont;src:url(/schrift/montserrat-latin-800-normal.woff2);font-weight:800}@font-face{font-family:Caveat;src:url(/schrift/caveat-latin-700-normal.woff2);font-weight:700}body{margin:0;background:#000}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as M from '/maschine.js'; const { THREE } = M; window.THREE = THREE; await document.fonts.load('700 60px Caveat', 'Äß'); await document.fonts.load('800 60px Mont');
+const O = await import('/ort-zopf.js'), c = document.getElementById('c'), ma = new M.Maschine(c, { w: 540, h: 960, erhalten: true }), kam = new THREE.PerspectiveCamera(50, .5625, .03, 60), W = {}; ma.look({ vig: .3, linie: 2.0, korn: .015 });
+window.zelle = async (o) => { const w = W[o.ort] ||= O[o.ort](); await Promise.all(O.laden); w.hemi.intensity = o.hemi ?? 1; kam.position.set(...o.k); kam.lookAt(...o.z); kam.fov = o.fov || 50; kam.updateProjectionMatrix(); w.key.position.copy(kam.position).add(new THREE.Vector3(-.8, .8, 0)); w.key.target.position.set(...o.z); w.key.target.updateMatrixWorld(); w.key.intensity = o.key ?? 3; o.f && new Function('w', o.f)(w); w.zeit(0); ma.zeichne(w.s, kam, 0); return c.toDataURL('image/jpeg', .93).slice(23); };
+window.bereit = true;
+</script>

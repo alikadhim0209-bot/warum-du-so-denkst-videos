@@ -50,12 +50,12 @@ export function haarstoff(o = {}) {
           #endif
           #if NUM_SPOT_LIGHTS > 0
           #pragma unroll_loop_start
-          for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) { vec3 L=normalize(spotLights[ i ].position+vViewPosition); a1+=gl(T1,L,Vw,170.); a2+=gl(T2,L,Vw,42.); }
+          for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) { a1+=gl(T1,normalize(spotLights[ i ].position+vViewPosition),Vw,170.); a2+=gl(T2,normalize(spotLights[ i ].position+vViewPosition),Vw,42.); }
           #pragma unroll_loop_end
           #endif
           #if NUM_POINT_LIGHTS > 0
           #pragma unroll_loop_start
-          for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { vec3 L=normalize(pointLights[ i ].position+vViewPosition); a1+=gl(T1,L,Vw,170.); a2+=gl(T2,L,Vw,42.); }
+          for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) { a1+=gl(T1,normalize(pointLights[ i ].position+vViewPosition),Vw,170.); a2+=gl(T2,normalize(pointLights[ i ].position+vViewPosition),Vw,42.); }
           #pragma unroll_loop_end
           #endif
           float hell=dot(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse*.25,vec3(.333))/max(.02,dot(diffuseColor.rgb,vec3(.333)));
