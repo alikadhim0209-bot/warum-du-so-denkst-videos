@@ -18,15 +18,18 @@ let RT=null;export const rauschTex=()=>{if(RT)return RT;const zz=(i,s)=>{const x
   for(let k=0;k<4;k++){const o=[0,1,2,3,4].map(i=>g(6*2**i,k*7+i));for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0,w=0,A=1;for(const f of o){s+=f(x/N,y/N)*A;w+=A;A*=.55}d[(y*N+x)*4+k]=Math.min(1,Math.max(0,(s/w-.5)*1.7+.5))*255}}
   RT=new T.DataTexture(d,N,N,T.RGBAFormat);RT.wrapS=RT.wrapT=T.RepeatWrapping;RT.minFilter=T.LinearMipmapNearestFilter;RT.magFilter=T.LinearFilter;RT.generateMipmaps=true;RT.needsUpdate=true;return RT};
 const geklont=(t,w)=>{const c=t.clone();c.repeat.set(...w);c.needsUpdate=false;return c};
-export function stoffMaterial(name,{wdh,meter,farbe,rau,tiefe,metall,nass=0,makro,entkacheln,belag,...x}={}){
+// hell = Helligkeitsfaktor der Farbkarte (altholz ist nah sehr dunkel: hell:1.8). flecken = Schwankung der Rauheit (1 = wie Karte, 0 = gleichmäßig; Metall spiegelt sonst nah in dunklen Flecken).
+// sichtbeton zeigt waagrechte Schalungsbretter und gehört an Wände; fugen:false = glatter Beton für Böden und Platten
+export function stoffMaterial(name,{wdh,meter,farbe,rau,tiefe,metall,nass=0,makro,entkacheln,belag,hell=1,flecken,fugen,...x}={}){
+  if(fugen===false&&name==='sichtbeton')name='beton';
   const s=STOFFE[name];if(!s)throw new Error(`Stoff "${name}" gibt es nicht. Vorhanden: ${Object.keys(STOFFE).join(' ')}`);
   const tf=holTex(name+'_f.avif',true),tn=holTex(name+'_n.avif');const box=meter!==undefined&&meter!==false,ph=!!(s.flor||x.clearcoat||x.sheen||x.transmission||x.iridescence);
-  const m=new (ph?T.MeshPhysicalMaterial:T.MeshStandardMaterial)({map:tf,normalMap:tn,color:farbe??s.farbe??'#ffffff',roughness:1,metalness:metall??s.metall??0,...x});
+  const m=new (ph?T.MeshPhysicalMaterial:T.MeshStandardMaterial)({map:tf,normalMap:tn,color:farbe??s.farbe??'#ffffff',roughness:1,metalness:metall??s.metall??0,...x});if(hell!==1)m.color.multiplyScalar(hell);
   if(s.flor&&x.sheen===undefined){m.sheen=s.flor;m.sheenRoughness=.5;m.sheenColor=new T.Color(m.color).lerp(new T.Color('#fff'),.45)}
   // alte Aufrufe übergaben tiefe als bumpScale (Vorgabe 1.2) -> relative Normalenstärke
   const st=(s.st??1)*(tiefe===undefined?1:tiefe/1.2);m.normalScale.set(st,st);m.envMapIntensity=x.envMapIntensity??1;
   const w=Array.isArray(wdh)?wdh:[wdh??1,wdh??1],ent=entkacheln??(!s.reg&&(box||Math.max(...w)>1.6)),sk=box?1/(s.m*(meter===true?1:meter)):1;
-  const U={uRa:{value:rau===undefined?0:rau-s.rau},uRt:{value:rauschTex()},uMk:{value:(makro??1)*(s.mak??1)},uSk:{value:box?new T.Vector2(sk*(w[0]||1),sk*(w[1]||1)):new T.Vector2(...w)},uNass:{value:nass}};m.userData.stoff=U;m.userData.name=name;
+  const U={uRa:{value:rau===undefined?0:rau-s.rau},uFl:{value:new T.Vector2(flecken??(s.metall>.5?.6:1),s.rau)},uRt:{value:rauschTex()},uMk:{value:(makro??1)*(s.mak??1)},uSk:{value:box?new T.Vector2(sk*(w[0]||1),sk*(w[1]||1)):new T.Vector2(...w)},uNass:{value:nass}};m.userData.stoff=U;m.userData.name=name;
   m.customProgramCacheKey=()=>`stoff${box?'B':''}${ent?'E':''}${nass?'N':''}`;
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOp;varying vec3 vOn;').replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -36,7 +39,7 @@ export function stoffMaterial(name,{wdh,meter,farbe,rau,tiefe,metall,nass=0,makr
       #endif
       vec3 sk=vec3(length(mm[0].xyz),length(mm[1].xyz),length(mm[2].xyz));vOp=position*sk;vOn=normal/max(sk,vec3(1e-5));}`);
     let f=sh.fragmentShader.replace('#include <common>',`#include <common>
-      varying vec3 vOp;varying vec3 vOn;uniform sampler2D uRt;uniform float uRa,uMk,uNass;uniform vec2 uSk;`);
+      varying vec3 vOp;varying vec3 vOn;uniform sampler2D uRt;uniform float uRa,uMk,uNass;uniform vec2 uSk,uFl;`);
     f=f.replace('#include <map_fragment>',`
       ${box?'vec3 an=abs(vOn);vec2 sUv=(an.y>=an.x&&an.y>=an.z)?vec2(vOp.x,-vOp.z*sign(vOn.y)):(an.x>an.z?vec2(-vOp.z*sign(vOn.x),vOp.y):vec2(vOp.x*sign(vOn.z),vOp.y));sUv*=uSk;':'vec2 sUv=vMapUv*uSk;'}
       vec2 dx_=dFdx(sUv)*1024.,dy_=dFdy(sUv)*1024.;float lodN=.5*log2(max(min(dot(dx_,dx_),dot(dy_,dy_))*4.+.5*max(dot(dx_,dx_),dot(dy_,dy_)),1e-4))-.7;
@@ -45,7 +48,7 @@ export function stoffMaterial(name,{wdh,meter,farbe,rau,tiefe,metall,nass=0,makr
         if(fm<.004)tx=textureLod(map,sUv+oA,lodN).rgb;else if(fm>.996)tx=textureLod(map,sUv+oB,lodN).rgb;else{vec3 ta=textureLod(map,sUv+oA,lodN).rgb,tb=textureLod(map,sUv+oB,lodN).rgb;fm=smoothstep(.15,.85,fm-.5*(ta.r+ta.g+ta.b-tb.r-tb.g-tb.b)*fm*(1.-fm));tx=mix(ta,tb,fm);}
         vec3 nx=textureLod(normalMap,sUv+(fm<.5?oA:oB),lodN).rgb;`
       :'vec3 tx=textureLod(map,sUv,lodN).rgb;vec3 nx=textureLod(normalMap,sUv,lodN).rgb;'}
-      float mv=(mk.r-.5)*.46+(mk.g-.5)*.22;tx*=max(.3,1.+mv*uMk);tx*=1.+vec3(.10,.01,-.12)*(mk.b-.5)*uMk;float sRau=clamp(nx.b+uRa+(mk.g-.5)*.12*uMk,.03,1.);
+      float mv=(mk.r-.5)*.46+(mk.g-.5)*.22;tx*=max(.3,1.+mv*uMk);tx*=1.+vec3(.10,.01,-.12)*(mk.b-.5)*uMk;float sRau=clamp(mix(uFl.y,nx.b,uFl.x)+uRa+(mk.g-.5)*.12*uMk,.03,1.);
       ${nass?'float pf=smoothstep(.62-uNass*.42,.74-uNass*.30,mk.r*.75+mk.b*.25)*step(.6,(inverseTransformDirection(normalize(vNormal),viewMatrix)).y);float ns=max(uNass*.75,pf);tx*=mix(1.,.52,ns);sRau=mix(sRau*mix(1.,.45,uNass),.035,pf);':''}
       diffuseColor.rgb*=tx;`);
     f=f.replace('#include <roughnessmap_fragment>','float roughnessFactor=sRau;');
@@ -56,10 +59,14 @@ export function stoffMaterial(name,{wdh,meter,farbe,rau,tiefe,metall,nass=0,makr
     sh.fragmentShader=f};
   return m}
 // Durchsichtig mit Fresnel: Kanten spiegeln, Mitte bleibt klar. brechung:true = echte Lichtbrechung (rendert die Szene ein zweites Mal, nur für Großaufnahmen)
-export function glasMaterial(farbe='#dff3ff',{deck=.22,rau=.04,brechung=false,dicke=.05,...x}={}){
+// spiegel = Stärke der Umgebungsspiegelung (0 = keine, 1 = normal, 2 = kräftig; envMapIntensity wirkt bei scene.environment nicht). Sonnenglanz bleibt, ist aber weich begrenzt
+export function glasMaterial(farbe='#dff3ff',{deck=.22,rau=.04,brechung=false,dicke=.05,spiegel=1,...x}={}){
   if(brechung)return new T.MeshPhysicalMaterial({color:farbe,roughness:rau,transmission:1,thickness:dicke,ior:1.45,envMapIntensity:1.4,specularIntensity:1,attenuationColor:new T.Color(farbe),attenuationDistance:dicke*8,...x});
   const m=new T.MeshPhysicalMaterial({color:farbe,roughness:rau,transparent:true,opacity:deck,envMapIntensity:1.7,side:T.DoubleSide,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor,...x});
-  m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`float fr=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),3.);float sp=max(max(totalSpecular.r,totalSpecular.g),totalSpecular.b);diffuseColor.a=clamp(mix(diffuseColor.a,.92,fr*.8)+sp*.55,0.,1.);outgoingLight=totalDiffuse*.35+totalSpecular/max(diffuseColor.a,.25);
+  const uGs=m.userData.spiegel={value:spiegel};
+  // Der weiße Schleier (Streulicht) wächst bei schrägem Blick nicht mit der Deckkraft mit, sonst wirkt klares Glas milchig
+  m.onBeforeCompile=s=>{s.uniforms.uGs=uGs;s.fragmentShader='uniform float uGs;\n'+s.fragmentShader.replace('#include <lights_fragment_maps>','#include <lights_fragment_maps>\n#if defined(RE_IndirectSpecular)\nradiance*=uGs;\n#endif').replace('#include <opaque_fragment>',`float fr=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),3.);float sp=max(max(totalSpecular.r,totalSpecular.g),totalSpecular.b);if(sp>1.4){float gk=(1.4+(sp-1.4)/(1.+(sp-1.4)*.45))/sp;totalSpecular*=gk;sp*=gk;}
+float dk0=diffuseColor.a;diffuseColor.a=clamp(mix(dk0,.92,fr*.62*(.25+.75*min(uGs,1.)))+sp*.55,0.,1.);outgoingLight=totalDiffuse*.35*mix(1.,dk0/max(diffuseColor.a,.001),.3)+totalSpecular/max(diffuseColor.a,.25);
 #include <opaque_fragment>`)};m.customProgramCacheKey=()=>'glas';return m}
 // Wasser: zwei wandernde Wellennormalen, Fresnel-Spiegelung, Tiefe über Blickwinkel. zeit = Uniform {value:t}
 export function wasserMaterial(zeit,{farbe='#1f7f92',tief='#063347',meter=2.6,wellen=1,deck=.88,rau=.09,fluss=[.03,.02],...x}={}){

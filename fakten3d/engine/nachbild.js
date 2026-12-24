@@ -5,7 +5,11 @@ import {TON,vorTon} from './licht.js';
 const VS='out vec2 u;void main(){u=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(u*2.-1.,0.,1.);}';
 const KOPF='precision highp float;precision highp sampler3D;in vec2 u;out vec4 o;';
 const mat=(fs,un,x={})=>new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:VS,fragmentShader:KOPF+fs,uniforms:un,depthTest:false,depthWrite:false,...x});
+// Durchsichtiges, das Tiefe schreibt (transparent:true ohne depthWrite:false), zählt als feste Fläche: der Hintergrund dahinter wird nach der Tiefe der Scheibe geschärft, und AO/Kontaktschatten legen einen dunklen Saum darum.
+// Am einfachsten depthWrite:false setzen (b.glas tut das). Braucht das Netz die Tiefe für die eigene Sortierung (durchsichtiger Körper): material.userData.tiefe=false = zählt weder für Schärfe noch AO,
+// material.userData.ao=false = behält seine Schärfe, wirft aber kein AO und keinen Kontaktschatten. Kostet einen zweiten Szenendurchgang, nur wenn benutzt.
 // ---------- Looks: Farbstimmung als 3D-LUT (Eingang log2, Ausgang sRGB) ----------
+// farbtreu 0–1 (Vorgabe 0): helle Farben und leucht() bleiben farbig statt nach Weiß zu laufen, z. B. b.look('neugier',{farbtreu:1,bloom:.6})
 export const LOOKS={
   neutral:{},
   neugier:{belichtung:1.0,kontrast:1.10,saett:1.10,schatten:[-.010,.002,.016],lichter:[.016,.006,-.014],vignette:.26},
@@ -16,9 +20,9 @@ export const LOOKS={
   kalt:{belichtung:1.0,kontrast:1.10,saett:.90,schatten:[-.018,.002,.030],lichter:[-.014,.004,.022],vignette:.32},
   alt:{belichtung:1.0,kontrast:.95,saett:.42,schatten:[.020,.010,-.006],lichter:[.040,.020,-.050],vignette:.5}};
 const LN=32,LMIN=-10,LMAX=4,luts=new Map();
-function lut(L){const k=JSON.stringify(L);if(luts.has(k))return luts.get(k);const {belichtung=1,kontrast=1,saett=1,schatten=[0,0,0],lichter=[0,0,0]}=L,d=new Uint8Array(LN**3*4),f=TON.f,s=x=>x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055,cl=x=>x<0?0:x>1?1:x;let i=0;
+function lut(L){const k=JSON.stringify(L);if(luts.has(k))return luts.get(k);const {belichtung=1,kontrast=1,saett=1,schatten=[0,0,0],lichter=[0,0,0],farbtreu=0}=L,d=new Uint8Array(LN**3*4),f=TON.f,MF=TON.inv(.93),s=x=>x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055,cl=x=>x<0?0:x>1?1:x;let i=0;
   const E=Array.from({length:LN},(_,k)=>k===0?0:2**(LMIN+(LMAX-LMIN)*k/(LN-1))*belichtung);
-  for(let z=0;z<LN;z++)for(let y=0;y<LN;y++)for(let x=0;x<LN;x++){const c=[E[x],E[y],E[z]],m=Math.max(...c,1e-6),fm=f(m),w=Math.min(1,Math.max(0,(m-2.5)/14));
+  for(let z=0;z<LN;z++)for(let y=0;y<LN;y++)for(let x=0;x<LN;x++){let c=[E[x],E[y],E[z]],m=Math.max(...c,1e-6);if(farbtreu&&m>MF){const q=1+(MF/m-1)*farbtreu;c=c.map(v=>v*q);m*=q}const fm=f(m),w=Math.min(1,Math.max(0,(m-2.5)/14));
     // Mischung aus Kanalkurve (filmische Entsättigung) und farbtreuer Kurve, Glanzlichter laufen nach Weiß
     let r=c.map(v=>{const a=f(v),b=v/m*fm;return .55*a+.45*(b+(fm-b)*w)}).map(v=>s(cl(v)));
     const l=.2126*r[0]+.7152*r[1]+.0722*r[2],sat=saett*(1-.35*l*l*Math.max(0,saett-1));r=r.map(v=>l+(v-l)*sat);
@@ -38,12 +42,13 @@ export class Nachbild{
   constructor(r,W,H){this.r=r;this.W=W;this.H=H;const hw=W>>1,hh=H>>1;this.hw=hw;this.hh=hh;
     const rt=(w,h,x={})=>new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,...x});
     this.bild=rt(W,H,{samples:4,depthBuffer:true});const dt=new T.DepthTexture(W,H,T.UnsignedIntType);dt.minFilter=dt.magFilter=T.NearestFilter;this.bild.depthTexture=dt;
+    this.neben=[0,1].map(()=>{let z;return()=>z??=(()=>{const t=new T.DepthTexture(W,H,T.UnsignedIntType);t.minFilter=t.magFilter=T.NearestFilter;return rt(W,H,{type:T.UnsignedByteType,depthBuffer:true,depthTexture:t})})()});
     this.ao=rt(hw,hh,{minFilter:T.NearestFilter,magFilter:T.NearestFilter});this.ao2=rt(hw,hh,{minFilter:T.NearestFilter,magFilter:T.NearestFilter});
     this.halb=rt(hw,hh);this.halb2=rt(hw,hh);this.halb3=rt(hw,hh);
     this.bl=[1,2,3,4,5].map(i=>rt(Math.max(2,hw>>i),Math.max(2,hh>>i)));this.bh=[1,2,3,4].map(i=>rt(Math.max(2,hw>>i),Math.max(2,hh>>i)));
     this.szene=new T.Scene();this.drei=new T.Mesh(new T.BufferGeometry(),null);this.drei.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(9),3));this.drei.frustumCulled=false;this.szene.add(this.drei);this.kam=new T.Camera();
     const U=this.U={tTiefe:{value:dt},tBild:{value:this.bild.texture},tAO:{value:this.ao.texture},uP:{value:new T.Vector4()},uNF:{value:new T.Vector2()},uHalb:{value:new T.Vector2(1/hw,1/hh)},uPx:{value:new T.Vector2(1/W,1/H)},uRad:{value:.3},uSonneV:{value:new T.Vector3()},uSonneF:{value:new T.Color()},uKon:{value:1},uAO:{value:1},
-      uDunst:{value:new T.Vector4()},uDunstF:{value:new T.Vector4()},uDunstOn:{value:0},uCamW:{value:new T.Matrix4()},uFok:{value:new T.Vector4()},uSch:{value:2.6},uS:{value:new T.Vector2()},tA:{value:null},tB:{value:null},uStaerke:{value:1}};
+      uDunst:{value:new T.Vector4()},uDunstF:{value:new T.Vector4()},uDunstOn:{value:0},uCamW:{value:new T.Matrix4()},uFok:{value:new T.Vector4()},uSch:{value:2.6},uZT:{value:0},uS:{value:new T.Vector2()},tA:{value:null},tB:{value:null},uStaerke:{value:1}};
     // Umgebungsverdeckung + Kontaktschatten (halbe Auflösung)
     this.mAO=mat(TIEFE+`uniform vec2 uHalb,uPx;uniform float uRad,uKon;uniform vec3 uSonneV;
       float Z(vec2 p){return zv(textureLod(tTiefe,p,0.).r);}
@@ -64,8 +69,8 @@ export class Nachbild{
     // Grundfarbe mit AO, Kontaktschatten, Dunst
     const FARBE=TIEFE+DUNST+`uniform sampler2D tBild,tAO;uniform vec2 uHalb;uniform float uAO;
       vec3 anw(vec3 c,vec2 a){float l=dot(c,vec3(.3,.59,.11));float k=mix(1.,a.x,uAO*(1.-smoothstep(.6,3.2,l)*.75));vec3 al=clamp(c/(max(max(c.r,c.g),c.b)+.0001),0.,1.);vec3 m=mix(vec3(k),pow(vec3(k),1.15-al*.45),.7);return c*m*mix(1.,mix(.42,1.,a.y),1.-smoothstep(2.4,3.2,max(max(c.r,c.g),c.b)));}`;
-    this.mHalb=mat(FARBE+`uniform vec4 uFok;float coc(float z){float d=1.-uFok.x/z;float k=d<0.?.42:(z>300.?.45:1.);return clamp(sign(d)*max(0.,abs(d)*(d<0.?.8:1.)-uFok.z)*uFok.y*k,-uFok.w,uFok.w);}
-      void main(){vec4 q=textureLod(tBild,u,0.);vec3 c=min(q.rgb,vec3(24.));vec4 a=texelFetch(tAO,ivec2(gl_FragCoord.xy),0);c=anw(c,mix(vec2(1.),a.xy,q.a*q.a));c=dunst(c,u,a.z*mix(.12,1.,q.a));o=vec4(c,coc(a.z)*smoothstep(.08,.72,q.a));}`,U);
+    this.mHalb=mat(FARBE+`uniform vec4 uFok;uniform float uZT;float coc(float z){float d=1.-uFok.x/z;float k=d<0.?.42:(z>300.?.45:1.);return clamp(sign(d)*max(0.,abs(d)*(d<0.?.8:1.)-uFok.z)*uFok.y*k,-uFok.w,uFok.w);}
+      void main(){vec4 q=textureLod(tBild,u,0.);q.a=min(q.a,1.);/* AdditiveBlending addiert auch Alpha (>1): AO würde sonst überzogen und schwarz */vec3 c=min(q.rgb,vec3(24.));vec4 a=texelFetch(tAO,ivec2(gl_FragCoord.xy),0);if(uZT>.5){float d=texelFetch(tTiefe,ivec2(gl_FragCoord.xy)*2,0).r;a.z=d>=.99999?1e4:zv(d);}c=anw(c,mix(vec2(1.),a.xy,q.a*q.a));c=dunst(c,u,a.z*mix(.12,1.,q.a));o=vec4(c,coc(a.z)*smoothstep(.08,.72,q.a));}`,U);
     // Bokeh: goldener Winkel, Streuen-als-Sammeln
     this.mDof=mat(`uniform sampler2D tA;uniform vec2 uHalb;uniform vec4 uFok;void main(){vec4 c=textureLod(tA,u,0.);float M=uFok.w;vec3 s=c.rgb;float W=1.;float nah=0.;ivec2 q=ivec2(gl_FragCoord.xy)&1;float n=float(q.x*2+q.y)*.25;
       float r0=0.;for(int i=0;i<6;i++){float w=float(i)*1.0472+.3;r0=max(r0,-textureLod(tA,u+vec2(cos(w),sin(w))*M*.6*uHalb,0.).a);}
@@ -85,7 +90,7 @@ export class Nachbild{
       float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
       void main(){ivec2 ip=ivec2(gl_FragCoord.xy);vec3 c;float dk=1.;float d=texelFetch(tTiefe,ip,0).r;float z=zv(d);
         if(uWischOn>.5){vec4 q=uWisch*vec4(u*2.-1.,d*2.-1.,1.);vec2 v=(q.xy/q.w*.5+.5-u);v*=min(1.,.12/max(length(v),1e-5));float n=h(gl_FragCoord.xy)-.5;c=vec3(0.);for(int i=0;i<9;i++)c+=textureLod(tBild,u+v*((float(i)+n)/9.),0.).rgb;c/=9.;}
-        else{vec4 q=texelFetch(tBild,ip,0);c=q.rgb;dk=q.a;}
+        else{vec4 q=texelFetch(tBild,ip,0);c=q.rgb;dk=min(q.a,1.);}
         if(d<.99999)c=anw(c,mix(vec2(1.),aoHoch(z),dk*dk));c=dunst(c,u,(d<.99999?z:120.)*mix(.12,1.,dk));
         if(uDofOn>.5){vec4 b=textureLod(tDof,u,0.);c=mix(c,b.rgb,smoothstep(0.,1.,b.a));}
         c+=textureLod(tBloom,u,0.).rgb*uBloom;
@@ -95,17 +100,22 @@ export class Nachbild{
         float g=h(gl_FragCoord.xy+fract(uT*7.13)*191.7)+h(gl_FragCoord.yx+fract(uT*3.71)*97.3)-1.;c+=g*uKorn*(1.-.6*dot(c,vec3(.33)));
         o=vec4(mix(c,uBlende.rgb,uBlende.a),1.);}`,U)}
   pass(m,ziel){this.drei.material=m;this.r.setRenderTarget(ziel);this.r.render(this.szene,this.kam)}
+  // Tiefe der Szene ohne die Materialien in weg
+  tiefeOhne(s,cam,weg,ziel){const aus=new Set(weg),r=this.r,bg=s.background;s.traverseVisible(o=>{for(const m of [].concat(o.material||[]))if(m.transparent&&!m.depthWrite)aus.add(m)});const zu=[...aus].filter(m=>m.visible);
+    for(const m of zu)m.visible=false;s.background=null;r.setRenderTarget(ziel);r.render(s,cam);s.background=bg;for(const m of zu)m.visible=true;return ziel.depthTexture}
   // o: {look,lookMehr,fokus:Abstand,blende,ao,kontakt,sonne:Vector3 (Weltrichtung zur Sonne),dunst,bloom,korn,t,wisch:Matrix4|null,blenden:[r,g,b,a],vorn:bool}
   zeichne(s,cam,o={}){const r=this.r,U=this.U,L={...(LOOKS[o.look]||LOOKS.neugier),...(o.lookMehr||{})};
     const alt=[r.toneMapping,r.autoClear,r.shadowMap.autoUpdate];r.toneMapping=T.NoToneMapping;r.autoClear=true;
     let bg=null;if(s.background?.isColor){bg=s.background;s.background=vorTon(bg.clone())}
     const lm=cam.layers.mask;cam.layers.set(0);r.setRenderTarget(this.bild);r.render(s,cam);if(bg)s.background=bg;
     const auto=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;
+    const oT=[],oA=[];s.traverseVisible(o=>{for(const m of [].concat(o.material||[]))if(m.userData.tiefe===false)oT.push(m);else if(m.userData.ao===false)oA.push(m)});
+    const tS=oT.length?this.tiefeOhne(s,cam,oT,this.neben[0]()):this.bild.depthTexture,tA=oA.length?this.tiefeOhne(s,cam,[...oT,...oA],this.neben[1]()):tS;U.tTiefe.value=tA;U.uZT.value=tA===tS?0:1;
     const e=cam.projectionMatrix.elements;U.uP.value.set(1/e[0],1/e[5],0,0);U.uNF.value.set(cam.near,cam.far);U.uCamW.value.copy(cam.matrixWorld);
     const f=Math.max(cam.near*2,o.fokus||3),bl=o.blende??1;U.uRad.value=o.aoRadius??Math.min(.5,Math.max(.012,f*.09));U.uAO.value=o.ao??1;
     if(o.sonne&&(o.kontakt??1)>0){U.uSonneV.value.copy(o.sonne).transformDirection(cam.matrixWorldInverse);U.uKon.value=1}else U.uKon.value=0;
     const D=o.dunst;U.uDunstOn.value=D?1:0;if(D){U.uDunst.value.set(D.dichte,D.abfall,D.hoehe,D.sonne);const c=vorTon(new T.Color(D.farbe));U.uDunstF.value.set(c.r,c.g,c.b,D.max??1);U.uSonneF.value.copy(vorTon(new T.Color(D.sonnenfarbe||'#ffe2b0')))}
-    this.pass(this.mAO,this.ao);U.tA.value=this.ao.texture;U.uS.value.set(1/this.hw,0);this.pass(this.mAOw,this.ao2);U.tA.value=this.ao2.texture;U.uS.value.set(0,1/this.hh);this.pass(this.mAOw,this.ao);U.tAO.value=this.ao.texture;
+    this.pass(this.mAO,this.ao);U.tA.value=this.ao.texture;U.uS.value.set(1/this.hw,0);this.pass(this.mAOw,this.ao2);U.tA.value=this.ao2.texture;U.uS.value.set(0,1/this.hh);this.pass(this.mAOw,this.ao);U.tAO.value=this.ao.texture;U.tTiefe.value=tS;
     // Tiefenschärfe: maximaler Zerstreuungskreis in halben Pixeln
     const kk=bl*this.hh*.021,mx=Math.min(this.hh*.02*Math.max(1,bl*.8),this.hh*.04);U.uFok.value.set(f,kk,(o.tiefe??.1)/Math.max(.5,bl),mx);this.pass(this.mHalb,this.halb);
     const dof=bl>.01;U.uDofOn.value=dof?1:0;if(dof){U.tA.value=this.halb.texture;this.pass(this.mDof,this.halb3);U.tA.value=this.halb3.texture;this.pass(this.mDofw,this.halb2)}

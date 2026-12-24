@@ -114,6 +114,13 @@ def _():
     for i in range(5):
         d=.09;t=T(d);f=310-14*i;s=sum(np.sin(2*np.pi*f*k*t)/k**1.2 for k in range(1,9));s=bp(s,500,2600)*np.sin(np.pi*t/d);a=int(i*.135*SR);o[a:a+len(s)]+=s
     return o
+@g('summen')
+def _():
+    # Biene/Fliege: Flügelschlag um 225 Hz mit Obertönen, Tonhöhe und Lautstärke schwanken leicht. Eigener Zufall, damit die anderen Geräusche unverändert bleiben
+    d=1.8;t=T(d);r=np.random.default_rng(225);w=lambda f:(lambda y:y/np.abs(y).max())(lp(np.pad(r.standard_normal(len(t)),(SR,0)),f)[SR:])
+    f=225*(1+.035*np.sin(2*np.pi*1.7*t+.6)+.03*w(5)+.008*np.sin(2*np.pi*23*t));p=2*np.pi*np.cumsum(f)/SR
+    s=sum(a*np.sin(k*p+k*k*.7) for k,a in enumerate([1,.62,.5,.3,.22,.13,.09,.06,.04,.025],1))*(1+.10*np.sin(p/2))+.10*bp(r.standard_normal(len(t)),500,3500)
+    return lp(s,4200)*(1+.16*np.sin(2*np.pi*2.3*t+1)+.12*w(9))*np.sin(np.pi/2*np.clip(np.minimum(t/.25,(d-t)/.45),0,1))**2
 # Musikbett: ruhiges Zupfen + Fläche. stimmung: neugier | spannung | lustig | dunkel
 STIM={'neugier':(98,[0,3,7,10,12,15],[0,-4,-2,-5]),'spannung':(84,[0,3,7,8,12],[0,0,-4,-1]),'lustig':(112,[0,4,7,9,12,16],[0,5,-3,-5]),'dunkel':(70,[0,3,7,12,14],[0,-2,-4,-4])}
 def musik(d,st,saat):
