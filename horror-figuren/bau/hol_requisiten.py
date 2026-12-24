@@ -3,8 +3,8 @@ Quelle: https://polyhaven.com/a/<name>, Lizenz: https://polyhaven.com/license (C
 import json, os, urllib.request, sys
 from concurrent.futures import ThreadPoolExecutor
 Z = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/cc0/')
-DINGE = 'wooden_table_02 painted_wooden_chair_02 vintage_radio_transceiver Lantern_01 power_box_01 painted_wooden_cabinet_02 hanging_industrial_lamp pot_enamel_01 wooden_crate_01 wooden_bucket_02 binoculars hanging_picture_frame_01 old_bed_frame rubber_boots life_jacket industrial_caged_sconce modular_wooden_pier seadogs_compass painted_wooden_shelves lifebuoy'.split()
-FLAECHEN = 'worn_plaster_wall whitewashed_brick old_wooden_floor_02 weathered_planks rough_pine_door green_metal_rust rusty_metal_02 brown_leather rough_linen wood_table_worn plastered_stone_wall blue_painted_planks metal_plate knitted_fleece'.split()
+DINGE = 'wooden_table_02 painted_wooden_chair_02 vintage_radio_transceiver Lantern_01 power_box_01 painted_wooden_cabinet_02 hanging_industrial_lamp pot_enamel_01 wooden_crate_01 wooden_bucket_02 old_bed_frame rubber_boots life_jacket industrial_caged_sconce modular_wooden_pier seadogs_compass painted_wooden_shelves'.split()
+FLAECHEN = 'worn_plaster_wall whitewashed_brick old_wooden_floor_02 weathered_planks rough_pine_door green_metal_rust rusty_metal_02 brown_leather rough_linen wood_table_worn plastered_stone_wall knitted_fleece'.split()
 def j(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'film-werkzeug'}), timeout=60))
 def lade(u, p):
     if os.path.exists(p): return

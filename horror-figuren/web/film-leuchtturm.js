@@ -1,0 +1,6 @@
+import * as M from '/maschine.js'; import * as RQ from '/requisiten-leuchtturm.js';
+const { THREE } = M; const ma = new M.Maschine(document.getElementById('c'), { w: 1080, h: 1920, ss: 1, erhalten: true }), kam = new THREE.PerspectiveCamera(36, 1080 / 1920, .05, 900), G = document.getElementById('o').getContext('2d');
+await document.fonts.load('60px Maschine').catch(() => 0); const env = RQ.spiegelung(ma.r); const ORT = {}; [ORT.stube, ORT.schacht, ORT.lampe, ORT.steg] = await Promise.all([RQ.stube(env), RQ.schacht(env), RQ.lampenraum(env), RQ.steg(env)]); await RQ.nachladen(); window.ORT = ORT;
+window.ansicht = (o, p, z, fov, t = 1) => { const w = ORT[o]; w.zeit(t); kam.position.set(...p); kam.fov = fov; kam.lookAt(...z); kam.updateProjectionMatrix(); ma.look({ stufen: [0, .45, .72, .9, 1], vig: .5, linie: 2.2, korn: .02 }); const t0 = performance.now(); ma.zeichne(w.s, kam, t); G.drawImage(ma.r.domElement, 0, 0); return [performance.now() - t0, ma.r.info.render.triangles]; };
+window.jpg = () => document.getElementById('o').toDataURL('image/jpeg', .9).slice(23); window.bereit = true;
+ORT.steg.boot1.position.set(.3, -1.35, 9.6); ORT.steg.boot1.rotation.y = 1.4; ORT.steg.boot2.visible = false;
