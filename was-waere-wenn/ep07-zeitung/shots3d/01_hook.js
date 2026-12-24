@@ -7,6 +7,8 @@ module.exports = (S, T) => {
   P.reg('e7a_kappe', c => { shape(c, smooth([[-62, 6], [-54, -34], [-14, -56], [34, -46], [58, -8], [58, 8], [0, 14]]), '#ffffff', { lw: 7, shW: 18 }); line(c, [[-8, -54], [-20, 8]], 4, 'rgba(120,120,150,.5)'); shape(c, smooth([[-60, 0], [-104, 8], [-112, 20], [-56, 18]]), '#ffffff', { lw: 7, shW: 8 }); shape(c, ell(6, -56, 8, 5), '#ffffff', { lw: 5, sh: false }); });
   P.reg('e7a_blatt', c => { shape(c, smooth([[-26, 0], [-10, -14], [14, -11], [30, 0], [14, 12], [-10, 13]]), '#e8a23a', { lw: 6, sh: false }); line(c, [[-20, 0], [24, 0]], 4, 'rgba(90,50,10,.5)'); });
 
+  P.reg('e7a_kreide', c => { shape(c, rr(-58, -15, 116, 30, 9), '#fdfbf2', { lw: 6, shW: 10 }); shape(c, ell(54, 0, 9, 15), '#dcd7e6', { lw: 6, sh: false }); shape(c, poly([[-58, -12], [-74, -3], [-72, 9], [-56, 13]]), '#fdfbf2', { lw: 6, sh: false }); line(c, [[-20, -5], [24, -5]], 4, '#ffffff'); for (const [x, y, r] of [[84, 14, 4], [98, 2, 3], [80, 28, 3]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#ffffff'; c.fill(); } });
+
   // ---------- Bild in der Kulisse umlegen (Fenster zu, bevor es aufgeht) ----------
   let kopie = null;
   const schnapp = c => { if (!kopie) kopie = createCanvas(1920, 1080); const e = kopie.getContext('2d'); e.clearRect(0, 0, 1920, 1080); e.drawImage(c.canvas, 0, 0, 1920, 1080); };
@@ -67,17 +69,18 @@ module.exports = (S, T) => {
   Z(4, 'K7.fenster', k => { const t0 = k.w('Fenster'); k.weg(.0); zuInnen(k, k.t < t0 ? 0 : kf([[0, 0], [t0, 0], [t0 + .42, 1.02, 'out']], k.t)); k.sfx('tick', .05, .5); k.sfx('tick', .5, .5); k.sfx('creak', t0 - .1, .4); k.sfx('wind', t0 + .1, .5); tischbuch(k, -1); });
 
   // ================= Zeile 5, 6: Mathe faellt aus =================
-  Z(5, 'K7.fenster', k => { k.sfx('zip', .15, .15); k.sfx('whoosh', .62, .35); const t = k.t; // Buch: liegt auf dem vorderen Tisch, rutscht ueber die Kante, kippt hoch, klappt auf und fliegt hinaus
+  const nahS = (at, f, fn, weg) => S(at, 'e7_klasse_a', { fahrt: 'e7_klasse_e7a_' + f }, k => { k.weg(weg); fn(k); }); // Buch, Geodreieck und Kreide gross
+  nahS(5, 'buch', k => { k.sfx('zip', .15, .15); k.sfx('whoosh', .62, .35); const t = k.t; // Buch: liegt auf dem vorderen Tisch, rutscht ueber die Kante, kippt hoch, klappt auf und fliegt hinaus
     if (t < .8) tischbuch(k, t);
-    else { const u = (t - .8) / .8; if (u < 1.2) { const e = u * u * (1.6 - .6 * u), a = [-2.4, -.56, .925], b = [-4.7, .5, 2.05]; k.prop('e7_mathebuch', { welt: [lerp(a[0], b[0], e), lerp(a[1], b[1], e), 0], hoch: lerp(a[2], b[2], e) + Math.sin(clamp(u) * Math.PI) * .14, art: 'flug', i: 1, s: .9 + .1 * u, schatten: 0, rot: -6 + Math.sin(u * 5) * 9 }); } } }, { weg: [0, .25, 'lin'] });
+    else { const u = (t - .8) / .8; if (u < 1.2) { const e = u * u * (1.6 - .6 * u), a = [-2.4, -.56, .925], b = [-4.7, .5, 2.05]; k.prop('e7_mathebuch', { welt: [lerp(a[0], b[0], e), lerp(a[1], b[1], e), 0], hoch: lerp(a[2], b[2], e) + Math.sin(clamp(u) * Math.PI) * .14, art: 'flug', i: 1, s: .9 + .1 * u, schatten: 0, rot: -6 + Math.sin(u * 5) * 9 }); } } }, [0, 1, 'lin']);
   Z(6, 'K7.tafel', k => { zweiHinten(k); for (const t of [.2, .8, 1.35]) k.sfx('flap', t, .3);
     A(k, 'brandt', [-.35, 2.5], [[0, -75], [.3, -75], [1.1, -125]], { hold: KREIDE(), emo: 'neutral', look: [-.6, 0] });
     for (let i = 0; i < 7; i++) buch(k, i, -.75 + i * .36, 1.5, [1.6, .6, 1.8], [-4.1, .5, 2.15], { gleich: 1, bogen: .18, s: 1.05 }); }, { weg: [0, .35, 'lin'] });
   Z([6, 'Mathebücher'], 'K7.fass', k => { k.sfx('flap', .1, .3); k.sfx('thud', .75, .2); for (let i = 0; i < 9; i++) { const t0 = -.6 + i * .17, u = (k.t - t0) / .8; if (u < 0 || u > 1) continue; k.prop('e7_mathebuch', { welt: [(rnd(i) - .5) * 1.1 + (rnd(i + 9) - .5) * 1.4 * u, 2.4 - .5 * Math.sin(u * 3), 7.4 + .5 * u - 6.7 * u * u], art: 'flug', i, s: 1.35, schatten: 0, rot: k.t * 160 * (i % 2 ? 1 : -1) }); }
     for (let i = 0; i < 6; i++) { const da = k.t - (.15 + i * .15); if (da < 0) continue; k.prop('e7_mathebuch', { welt: [-1.3 + i * .5, 1.35, .75 + (i % 2) * .28], art: 'busch', i, s: 1.1, schatten: 0, rot: (rnd(i) - .5) * 60 }); } }, { weg: [.3, .5, 'lin'] });
-  Z([6, 'Dann'], 'K7.fenster', k => { const an = .62, da = 1.05, t = k.t; k.sfx('knock', an, .5); k.sfx('whoosh', da + .45, .3);
+  nahS([6, 'Dann'], 'fnah', k => { const an = .62, da = 1.05, t = k.t; k.sfx('knock', an, .5); k.sfx('whoosh', da + .45, .3);
     const p = t < an ? [0, 1, 2].map(n => lerp([-1.1, 2.6, 1.5][n], [-3.22, .42, 1.72][n], Math.pow(t / an, 1.3))) : [-3.22 - gl((t - da - .4) / .34) * 2.5, .42 + gl((t - da - .4) / .34) * .08, 1.72 + gl((t - da) / .4) * .22]; const w = t < an ? 8 - 8 * t / an : 7 * Math.exp(-(t - an) * 7) * Math.sin((t - an) * 34) + gl((t - da) / .4) * 82;
-    k.prop('e7_geodreieck', { welt: [p[0], p[1], 0], hoch: p[2], s: 1.62, rot: w, schatten: 0, unten: 1.4 }); }, { weg: [.2, .45, 'lin'] });
+    k.prop('e7_geodreieck', { welt: [p[0], p[1], 0], hoch: p[2] - .16, s: 1.26, rot: w, schatten: 0, unten: 1.4 }); }, [0, .6, 'lin']);
   Z([6, 'Dann', 2], 'K7.fenster', k => { k.sfx('slide_down', .1, .45); k.sfx('whoosh', .2, .25); const bahn = (t0, d, z) => { const u = (k.t - t0) / d; if (u < 0 || u > 1) return; return [lerp(-1.1, -6.2, u), lerp(2.5, -.1, u) , z + Math.sin(u * 3.1) * .1 + u * .4]; };
     const b = bahn(.02, 1.2, 1.18); if (b) A(k, 'brandt', [b[0], b[1], 0], undefined, { dy: -b[2] * k.p3(b[0], b[1], 0).ppm, dreh: -38, kopf: 6, rot: -88, legs: 'stand', arms: { L: [.1, .95, 'relax', 0, 'front'], R: [.12, .95, 'grip', 0, 'front'] }, hold: KREIDE(), sp: { hat: undefined }, noblink: true, schatten: 0, noidle: true, dick: .02 });
     const q = bahn(.62, .86, 2.0); if (q) k.prop('e7a_kappe', { welt: [q[0], q[1], 0], hoch: q[2], s: 1.05, rot: -10 + Math.sin(k.t * 6) * 8, schatten: 0 }); }, { weg: [.45, .7, 'lin'] });
@@ -111,5 +114,6 @@ module.exports = (S, T) => {
   Z([12, 'Tafel'], 'K7.tafel', k => { k.weg(.75); k.sfx('plopp', 1.25, .18); A(k, 'brandtlaub', [-.35, 2.5], -70, { emo: 'neutral', noblink: true, look: [0, 0] }); const t = k.t - .45, u = clamp(t / .85); if (t > 0) k.prop('e7a_blatt', { welt: [-.1 + .75 * u, 2.35 + .85 * u, lerp(1.72, 1.06, u) ], s: 1.3, rot: Math.sin(u * 9) * 40 * (1 - u), schatten: 0 }); }, { cam: [1010, 520, 1.2] });
   Z(13, 'K7.tafel', k => { k.weg(.75); k.mood('pause'); k.sfx('zip', .15, .2); k.sfx('zip', .5, .2); tafelText(k, clamp((k.t - .1) / .75)); zweiHinten(k);
     A(k, 'brandtlaub', [-.42, 2.7], [[0, 128], [.85, 128], [1.5, -65]], { emo: 'neutral', noblink: true, hold: KREIDE('brandtlaub'), arms: [[0, { R: [.55, -.12 + Math.sin(k.t * 16) * .05, 'grip', 0, 'front'], L: [.18, .93, 'relax'] }], [.9, 'down']] }); });
-  Z(14, 'K7.fenster', k => { const e = k.d; k.sfx('wind', 0, .5); k.sfx('squeak', e - .75, .3); const u = clamp(k.t / e); const x = Math.pow(u, 1.25); k.prop('e7_kreide', { welt: [lerp(-1.55, -3.55, x), lerp(2.35, .62, x), 0], hoch: lerp(1.35, 1.85, x), s: 5, rot: -14 + Math.sin(k.t * 3) * 10, schatten: 0 }); }, { weg: [.5, 1, 'lin'] });
+  nahS(14, 'fnah', k => { const e = k.d; k.sfx('wind', 0, .5); k.sfx('squeak', e - .75, .3); const u = clamp((k.t - .1) / (e - .1)), x = .35 * u + .65 * Math.pow(u, 1.8);
+    k.prop('e7a_kreide', { welt: [lerp(-2.45, -3.5, x), lerp(1.62, .62, x), 0], hoch: lerp(1.42, 1.72, x), s: 1.5, rot: -14 + Math.sin(k.t * 3) * 10, schatten: 0 }); }, [0, 1, 'lin']);
 };
