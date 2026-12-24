@@ -52,6 +52,7 @@ Wörtlich: „Die Monster oder Bösewichte sollten sehr verstörend sein. Vor al
 ### Zähne (feste Regel, Nutzer, 24.12.)
 - Zähne sind ein festes Gebiss: Die obere Reihe sitzt am Schädel, die untere dreht sich mit dem Kiefer. Sie verbiegen sich nie, ragen nie durch Lippe oder Wange, und hinten im Mund wird es dunkel. Das macht `mund()` in `bau/figur.py`; keine eigenen Zähne im Filmskript (außer bei Monstern).
 - **Pflicht für jede Figur, die den Mund öffnet:** `python3 film/mundtest.py <figuren> aus.jpg gefuehl` und `… laut 25`, danach `film/zahnlupe.py` und die Münder groß ansehen. Im fertigen Film jede Nahaufnahme mit offenem Mund vergrößern.
+- Nach jedem Figurenbau `film/mundtest.py` mit Schrei, Lachen, Angst und Ekel ansehen: kein einzelner heller Backenzahn, keine dunklen Flecken neben dem Mund, kein Zahnfleisch im Kinn, Unterlippe nicht bis zum Kinn gezogen. Schmaler Mund: in `koepfe.py` `mund=dict(bogen=.76)` setzen.
 
 ### Was erzählt wird, ist zu sehen (feste Regel, Nutzer, 24.12.)
 - Beim Spritzen-Film fehlte die Spritze. Deshalb vor dem Rendern alle Gegenstände und Handlungen aus Text und Titel als Liste aufschreiben und zu jedem die Sekunde notieren, in der man ihn groß und klar erkennt. Fehlt eine Sekunde, fehlt eine Einstellung.
