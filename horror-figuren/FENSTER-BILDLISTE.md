@@ -47,7 +47,7 @@
 | Er war hinter euch | 154,8–160,6: Gesicht und Hand am Geländer |
 | Tür springt auf | 160,6–162,1 |
 | Mantel gefasst | 162,1–164,1 |
-| Haarspray | 166,6–169,3 aus der Tasche, 168,4 gesprüht |
+| Haarspray | 166,6–169,3 aus der Manteltasche, 168,4 gesprüht |
 | Er schreit nicht, geht in die Knie | 169,3–172,2 |
 | Polizei | 172,2 Blaulicht, 173,9 Polizist |
 | Messer | ab 162,2 in der rechten Hand, groß 175,0–178,8, fällt 180 |
