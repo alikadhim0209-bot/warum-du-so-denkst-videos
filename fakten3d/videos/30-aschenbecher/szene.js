@@ -94,7 +94,7 @@ function tuerbild(b){kabine(b);modul(b);const A=asche(b,b.s,ASC),m=new Mensch(GA
   const gast=(t,auf,blick,her=1,hd=1)=>{A.auf(auf);A.updateMatrixWorld(true);m.position.set(lerp(-.85,-.05,her),0,.36);m.rotation.y=PI/2-.60;if(her<1)m.gehen(.1+her*.62,{laenge:.5});else m.stehen(t,{beugen:.17,drehen:.10,versatz:[0,0,0]});
     const L=A.lippe().add(V(-.014,.0065,0)),z=V(.10,1.02,.42).lerp(L,hd);if(hd>0)greife(m,'r',z,{finger:[.62,.26,-.74],flaeche:[.05,-1,-.28],ellbogen:[-.1,-1,.35]},{zei:.16,mit:.75,rin:.9,kle:1,dau:.5},zeiSpitze);
     m.schau([lerp(ASC[0]+.10,SCH[0]+.12,blick),lerp(1.42,1.60,blick),lerp(.30,.14,blick)],.55);return A};
-  return{A,m,gast,kam:(t,u)=>b.kamera([.36,1.475,lerp(1.62,1.52,u)],[.245,lerp(1.440,1.436,u),.0],41,{t,wackeln:.002})}}
+  return{A,m,gast,kam:(t,u)=>b.kamera([.34,1.50,lerp(2.36,2.30,u)],[.215,lerp(1.465,1.462,u),.0],41,{t,wackeln:.002})}}
 
 // ---------- zerknülltes Papier ----------
 const glatteKugel=(r,n)=>{const g=new T.SphereGeometry(r,n*2,n);return g};
@@ -204,7 +204,7 @@ export default {
  stimmung:'neugier',
  szenen:[
  // ===== EINLEITUNG =====
- {name:'Hook Tür',ab:{satz:0},bau(b){const S=tuerbild(b),h=hookText(b,[['VORSCHRIFT TROTZ',0],['RAUCHVERBOT',1]],{bis:Math.min(1.8,b.dauer-.05)});
+ {name:'Hook Tür',ab:{satz:0},bau(b){const S=tuerbild(b),h=hookText(b,[['VORSCHRIFT TROTZ',0],['RAUCHVERBOT',1]],{y:.022,max:.80,bis:Math.min(1.8,b.dauer-.05)});
    return(t,u)=>{const auf=AUF0+(1-AUF0)*raus(t/.45)+.03*Math.sin(t*24)*Math.exp(-t*4),bl=kf(t,[[0,.1],[.22,.1],[.42,1],[.85,1],[1.05,0],[1.45,0],[1.65,1]]);S.gast(t,auf,bl);S.m.mimikFolge(t,[[0,'verwirrt',1.1],[1.0,'skeptisch',1.2]]);S.kam(t,u);h.setze(t)}}},
  {name:'Gang',ab:{satz:0,wort:'an'},bau(b){kabine(b);modul(b);const A=asche(b,b.s,ASC);melder(b,[-.12,2.09,-.02]);const m=new Mensch(GAST);b.add(m);
    // andere Reisende: Köpfe über den Lehnen, Blick nach vorn; Turbulenz
