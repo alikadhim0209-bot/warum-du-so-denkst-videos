@@ -46,5 +46,17 @@ Rueckgabe: `{ gruppe, hoehe(x, z), wasser(x, z), wege }`. Nur einmal je Ort aufr
 - **landstrasse**: zwei Radfahrer, Wanderer am Rand. **abschlepphof**: Gehweg vor dem Zaun, Wagen auf der Strasse. **flughafen**: Reisende mit Koffern vor der Glasfront. **autobahn**: Leute auf den Bruecken; der Verkehr gehoert zum Ort selbst.
 
 ## Kamera
-Die Welt lohnt sich ab 4 m Hoehe: Kran auf 12 bis 25 m, Blick 5 bis 12 Grad nach unten, dann liegen Skyline, Huegel und Fluss im oberen Bilddrittel. Weite Brennweite (fov 50 bis 60) fuer Kran und Mitfahrt. Hoechstens etwa 40 m hoch und 150 m vom Ortsmittelpunkt weg (Autobahn: in x unbegrenzt).
-Ansehen: `python3 bild.py . welt_schau 0,1,2 ../tmp_x.jpg --w 540 --q "ort=stadt&stimmung=nacht&sicht=auge,vier,hoch"`
+- **Kran mit `kran()` aus fahrten.js: immer `blickweit: 60` (bis 90) angeben.** Mit der Vorgabe 14 schaut er am Ende steil nach unten und zeigt nur Dach und Rasen; mit 60 liegen Huegel, Skyline und Ballon im oberen Bilddrittel. Beispiel Vorstadt: `kran(cam, [14, 0, 2], t, { t0: 0, t1: 3, richtung: 185, dreh: 25, weit: 40, hoch: 16, blickweit: 60 })`.
+- Hoehe 10 bis 25 m, Blick 5 bis 12 Grad nach unten, fov 50 bis 60. Hoechstens etwa 40 m hoch und 150 m vom Ortsmittelpunkt weg (Autobahn: in x unbegrenzt).
+- Weg vorher ansehen: Baumkronen stehen in der Vorstadt bei z = +-5,25, in der Stadt bei z = +-6,25, Hauswaende der Stadt bei z = +-9,6. Fahrten ueber der Strassenmitte bleiben frei.
+- Schoene Blickrichtungen: vorstadt entlang +x (Skyline) oder -x (Haengebruecke, Dorf); autobahn entlang +x (Skyline) oder schraeg nach +z; landstrasse von oben nach -x (Skyline, Dorf); abschlepphof nach -z; flughafen nach +x.
+- Leute naeher als 1,7 m an der Kamera blenden weich aus. Trotzdem Kameraweg als `weg` oder `sperre` eintragen.
+
+## Gut zu wissen
+- Stadt: Wagen kommen vom Platz bei x = -98, fahren z = +-1,6 und biegen bei x = 40 in die Querstrasse (+z) ab. Oestlich davon faehrt niemand.
+- Geht der Ort mit `o.mische()` in eine andere Stimmung ueber, die Figuren mitnehmen: `l.licht('nacht')` ab der Mitte des Uebergangs.
+- Renderzeit je Bild 1080x1920: siehe Messung unten. Aufbau zusammen ca. 0,1 bis 0,15 s.
+
+## Ansehen
+`python3 bild.py . welt_schau 0,1,2 ../tmp_x.jpg --w 540 --q "ort=stadt&stimmung=nacht&sicht=auge,vier,hoch"`
+Sicht `k:x_y_z:x_y_z:fov` = eigene Kamera, `K:x_y_z_richtung_weit_hoch_blickweit` = Kran, `f3` = Figur 3 begleiten; `pruef=1` meldet Hindernisse auf den Wegen und Abstaende der Wagen; `r=t0,x,y,z` = Reaktion; `l={"dichte":0.5}` = Optionen fuer leben.
