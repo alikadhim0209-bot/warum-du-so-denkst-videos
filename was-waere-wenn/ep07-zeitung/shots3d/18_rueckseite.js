@@ -92,7 +92,7 @@ module.exports = (S, T) => {
   // 20 Das Bild aus 01: Jule gaehnt
   const GAEHNT = v => ({ mundteil: c => { if (v > .05) { shape(c, ell(0, 6 + 14 * v, 15 + 15 * v, 8 + 32 * v), '#6d1036', { lw: 8, sh: false }); H.fl(c, ell(0, 10 + 32 * v, 13 + 6 * v, 9 * v), '#ff6f91'); } } });
   const gaehn = (t, t0) => es((t - t0) / .45) * (1 - es((t - t0 - 1.6) / .5));
-  const klasse = (k, v) => { H.sitz(k, 'du14', { ...H.PL.KL.DU, welt: [-.62, .62, 0] }, { blick: -150, kopf: -35, look: [-.6, -.1] }); return jule(k, 'matten', [.56, .62, 0], -90, { legs: 'sit', seat: 150, emo: 'sleep', sp: GAEHNT(v), noblink: true, tilt: -5 * v, arms: { L: [-.02, .74, 'relax', 0, 'front', undefined, .5], R: [.34, .02, 'fist', 0, 'front', undefined, .55] }, extra: { fussel: 1 } }); };
+  const klasse = (k, v) => { H.uhr(k, [-2.1, 3.42, 2.32], 7, 59, .29, { art: 'wand' }); H.sitz(k, 'du14', { ...H.PL.KL.DU, welt: [-.62, .62, 0] }, { blick: -150, kopf: -35, look: [-.6, -.1] }); return jule(k, 'matten', [.56, .62, 0], -90, { legs: 'sit', seat: 150, emo: 'sleep', sp: GAEHNT(v), noblink: true, tilt: -5 * v, arms: { L: [-.02, .74, 'relax', 0, 'front', undefined, .5], R: [.34, .02, 'fist', 0, 'front', undefined, .55] }, extra: { fussel: 1 } }); };
   Z([7, '=Eine'], 'KL.e2k6', k => { klasse(k, gaehn(k.t, .9)); }, { tint: NACHT, weg: .5, cam: [990, 520, 1.01] });
   // 21 Weiter gefasst: DU guckt aus dem Fenster
   Z([7, 'gähnt'], 'KL.e2k1', k => { klasse(k, gaehn(k.t, -.8)); }, { tint: NACHT, weg: [.45, .7, 'lin'], cam: [960, 520, 1.01] });
