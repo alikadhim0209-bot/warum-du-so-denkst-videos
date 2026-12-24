@@ -61,7 +61,7 @@ export const szenen = (plan) => {
       return { scene: W, look: o.look, cam, zeige(t) {
         const X = x(t), P = X + rel(t), an_ = blink(t); pu.g.position.set(P, 0, -0.3); pu.zeige({ strecke: P, licht: an_ ? 2 : 0.5, dachlicht: an_ ? 2 : 0, zittern: 0.2 }, t);
         a.g.position.set(X, 0, 3.7); a.zeige({ strecke: X, licht: 1, bremslicht: t > tL ? 1 : 0, nick: -0.045 * puls(t, tL + 0.05, tX, 0.15), fensterFL: 1 }, t); pol.g.position.set(xd + 1.6, 0, 10.9); pol.g.rotation.y = Math.PI / 2 + 0.35; pol.zeige({ licht: 0.4 }, t);
-        anAuto(cam, { p: [X, 0, 3.7] }, [[S.ab - 0.1, [9.6, 1.75, -0.6], [-9, 2.0, -2.4], 52], [tF + 0.1, [9.2, 1.8, -1.1], [-9, 2.05, -2.0], 52], [tX, [7.8, 1.9, -1.9], [-7, 2.05, 2.2], 51], [T6, [7.2, 1.95, -1.7], [-6, 2.0, 3.3], 50]], t, { wackeln: 0.014 });
+        anAuto(cam, { p: [X, 0, 3.7] }, [[S.ab - 0.1, [10.0, 1.75, -0.6], [-9, 2.0, -1.9], 54], [tF + 0.1, [9.6, 1.8, -1.0], [-9, 2.05, -1.5], 54], [tX, [7.8, 1.9, -1.9], [-7, 2.05, 2.2], 51], [T6, [7.2, 1.95, -1.7], [-6, 2.0, 3.3], 50]], t, { wackeln: 0.014 });
         strahl.position.set(P + 4, 2.4, 0.6); strahl.intensity = an_ ? 55 : 0;
         ku.zeige({ gesicht: { augen: 'halb', brauen: 'normal', mund: 'grinsen' }, brille: 'auf', nick: 0.1 * Math.sin(t * 8) }, cam, t);
         const brav = t > tL + 0.3; d.zeige(brav ? { gesicht: 'unschuld', brille: 'hoch', schaut: cam, medaille: MED, haltung: 'sitztamsteuer', hand: { r: { ziel: new V(X + 0.55, 1.3 + 0.03 * Math.cos(t * 13), 2.45 + 0.1 * Math.sin(t * 13)), form: 'offen', vor: true } } } : { gesicht: t < tF + 0.1 ? { augen: 'strahlend', brauen: 'wuetend', mund: 'grinsen' } : 'schreck', brille: t < tL ? 'auf' : 'nase', wind: 0.6, medaille: MED, gier: t > tF + 0.1 ? 0.8 : 0 }, cam, t);
