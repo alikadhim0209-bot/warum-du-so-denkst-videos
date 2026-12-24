@@ -57,6 +57,7 @@ F={
  b=['Keine fremden Fotos. Alle Bilder sind eigene Animation.'],
  k='Hersh, Eden, Carmel, Almog, Alexander und Ori: Ich wollte, dass man in diesem Video zuerst ihre Namen hört. In diesem Krieg haben auf beiden Seiten sehr viele Familien Menschen verloren, und kein Leid macht das andere kleiner. Glaubst du, dass irgendwann alles aufgeklärt wird? Bitte schreibt respektvoll miteinander. Wenn du solche ruhigen Dokus wichtig findest, hilft mir ein Like, ein Abo oder ein geteilter Link. Danke, Ali',
  tags='Geiseln, Rafah, Doku, Hersh Goldberg-Polin, Recherche, Israel, Gaza, Mordakte')}
+GERM={'hauser','geiseln'}  # Filme mit Geraeusche-Sammlung
 MIT={'djatlow'}  # Filme mit Stimme
 KA='Karten: Natural Earth, Terrain Tiles (Mapzen/AWS).'
 if __name__=='__main__':
@@ -64,5 +65,5 @@ if __name__=='__main__':
         P=json.load(open(d+'/plan.json'));ks=['0:00 '+{'djatlow':'Das Zelt','flannan':'Die Insel','somerton':'Der Mann am Strand','zodiac':'Die Streife','hauser':'Der Stich','rafah':'Die Kolonne','geiseln':'Die Kerzen'}[d]]
         for c in P['T']:
             if c['s']=='card':ks.append(f"{int(c['t'])//60}:{int(c['t'])%60:02d} {c['p'].get('t') or c['p'].get('a') or c['p']}")
-        b=f"{x['h']}\n\n{x['i']}\n\nKAPITEL\n"+'\n'.join(ks)+f"\n\nWICHTIG\n{x['w']}\n\n{x['f']}\n\nQUELLEN\n{x['q']}\n\nBILDER\n"+'\n'.join(x['b'])+('\nÜber Wikimedia Commons, teils zugeschnitten' if len(x['b'])>1 or d=='rafah' else '')+f"\n\n{'Stimme: KI-Stimme (ElevenLabs). ' if d in MIT else ''}Musik: KI-generiert mit Soundza. Sound effects: soundza.com\n3D-Szenen: eigene Animation. Figuren: MakeHuman (CC0) / ara3d. Bewegungen: mocap.cs.cmu.edu (NSF EIA-0196217).\n{KA}"
+        b=f"{x['h']}\n\n{x['i']}\n\nKAPITEL\n"+'\n'.join(ks)+f"\n\nWICHTIG\n{x['w']}\n\n{x['f']}\n\nQUELLEN\n{x['q']}\n\nBILDER\n"+'\n'.join(x['b'])+('\nÜber Wikimedia Commons, teils zugeschnitten' if len(x['b'])>1 or d=='rafah' else '')+f"\n\n{'Stimme: KI-Stimme (ElevenLabs). ' if d in MIT else ''}{'Geräusche: teils KI-generiert mit ElevenLabs. ' if d in GERM else ''}Musik: KI-generiert mit Soundza. Sound effects: soundza.com\n3D-Szenen: eigene Animation. Figuren: MakeHuman (CC0) / ara3d. Bewegungen: mocap.cs.cmu.edu (NSF EIA-0196217).\n{KA}"
         assert len(b)<4900 and len(x['t'])<=100 and '<' not in b;open(d+'/BESCHREIBUNG.txt','w').write(f"TITEL:\n{x['t']}\n\nBESCHREIBUNG:\n{b}\n\nERSTER KOMMENTAR (bitte anpinnen):\n{x['k']}\n");x['b2']=b;print(d,len(b),len(x['t']),ks)

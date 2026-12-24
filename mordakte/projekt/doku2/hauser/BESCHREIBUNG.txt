@@ -36,7 +36,7 @@ Lord Stanhope: Stich von S. W. Reynolds nach William Haines, gemeinfrei
 Porträts (Laminit, Kreul), Feuerbach, Geleitbrief, Spiegelschriftzettel: gemeinfrei
 Über Wikimedia Commons, teils zugeschnitten
 
-Musik: KI-generiert mit Soundza. Sound effects: soundza.com
+Geräusche: teils KI-generiert mit ElevenLabs. Musik: KI-generiert mit Soundza. Sound effects: soundza.com
 3D-Szenen: eigene Animation. Figuren: MakeHuman (CC0) / ara3d. Bewegungen: mocap.cs.cmu.edu (NSF EIA-0196217).
 Karten: Natural Earth, Terrain Tiles (Mapzen/AWS).
 

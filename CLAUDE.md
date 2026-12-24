@@ -21,6 +21,7 @@ Außerdem:
 ## Feste Vorgaben
 - Stimme: ElevenLabs „Vincent Crowe“ (voice_id 18X2yBovneA0q06wd8E9), immer mit voller Emotion, nie neutral.
 - Musik: nur ruhige Krimi-Musik, keine epische Musik.
+- Geräusche: dürfen mit ElevenLabs erzeugt werden und kommen in Alis Sammlung `/home/user/geraeusche/` (Kopie im Repo: `mordakte/geraeusche/`), für alle Videos wiederverwenden. Erst in `LISTE.md` schauen, nur Fehlendes neu erzeugen, dann dort eintragen.
 - **Viele echte Fotos in jedem Video (sehr wichtig für Ali, soll realistisch wirken):** in jedem Kapitel mindestens ein echtes Foto oder Dokument (Orte, Akten, Zeitungen, Porträts), nur frei nutzbare Bilder, immer mit Quelle. Echte Aufnahmen, wo möglich.
 - Englischer Originalton: deutsche Übersetzung zeitgenau unten einblenden.
 - Shorts: im Bild „Ganze Doku auf YouTube – auf meinem Kanal“ plus Endkarte, dasselbe in der Beschreibung.

@@ -35,11 +35,17 @@ def feuer(d=20):
     return pk(x,1)
 S['fire']=feuer()
 w=lambda k,t,v,d=None: put(fade(S[k][:int(d*SR)],.02,.4) if d else S[k],t,v)
+GER='/home/user/geraeusche/'  # Alis Geraeusche-Sammlung, siehe LISTE.md
+for _k in 'schritte_kies schritte_schnee schritte_holz tuer_knarrt papier telefon_alt kirchenglocke'.split():
+    if os.path.exists(GER+_k+'.mp3'):S[_k]=pk(ld(GER+_k+'.mp3'),1)
 AMB=dict(wind=(250,2200,.13),nacht=(120,900,.1),raum=(90,450,.06),see=(60,700,.2),jet=(40,420,.24),sturm=(150,3000,.22),motor=(40,180,.2))
 for b in T:
     s,p,t,d=b['s'],b.get('p') or {},b['t'],b['d'];z=p.get('z') or []
     if p.get('amb'):
-        lo,hi,v=AMB[p['amb']];put(fade(noise(d,lo,hi),.6,.6),t,v)
+        lo,hi,v=AMB[p['amb']];y=noise(d,lo,hi);f=f"{GER}{p['amb']}.mp3"
+        if os.path.exists(f):  # echte Atmosphaere aus der Sammlung, gleich laut wie bisher
+            x=ld(f);y=nrm(np.tile(x,(len(y)//len(x)+1,1))[:len(y)],np.sqrt((y**2).mean()))
+        put(fade(y,.6,.6),t,v)
     for q in p.get('snd',[]):
         k,at,v=q[0],q[1],q[2];at=z[at[0]] if isinstance(at,list) else at
         if k=='geh':[w('thud',t+u,v,.18) for u in np.arange(at,min(d-.2,q[3]),.56)]
