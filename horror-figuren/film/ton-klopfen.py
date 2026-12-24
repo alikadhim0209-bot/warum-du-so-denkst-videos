@@ -65,6 +65,7 @@ VIER = ((-.8, 1.0, 0), (.8, .93, -1), (.15, .88, -4), (-.3, 1.07, -3))
 zeichen(K1, -12, VIER); zeichen(K1b, -9.5, VIER); schlag_(K1 + .80, .42); schlag_(K1b + .80, .62)
 zeichen(a('E8', .15), -27, VIER, dumpf_=2500); zeichen(a('E8', 2.5), -29, VIER, dumpf_=2500)
 for q in (-.55, -.28): klopf(a('E10', q), -17, -.4)
+zeichen(W('E6', 'geklopft', .60), -25, ((.15, .8, 0),), dumpf_=1800, saal=.4)   # Milo klopft damals an die Zimmertuer
 zeichen(W('E6', 'Zweimal', .05), -30, ((0, .8, 0),), dumpf_=1500, saal=.6)   # Erinnerung: fern und dumpf
 zeichen(K2, -8, ((.55, 1.0, 0),), saal=.3)   # ganz nah
 # ---- Einstieg: die Hand kriecht
