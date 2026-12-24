@@ -295,12 +295,12 @@ class Figur:
 
     def striche_gesicht(s, **o):
         """Tuschestriche im Grundgesicht. Augenmitte (.31,7.28), Mundwinkel (.27,6.61), Nasenspitze (0,6.95)."""
-        S = s.st; g = dict(braue='#17131a', brauen=.055, form='normal', lid=.030, unter=.012, ringe=2, nase=1, falten=0, mund=.016, narbe=0, stirn=0, wimpern=0, krank=0); g.update(o); ink = '#0b090c'; g['ink'] = ink
+        S = s.st; g = dict(braue='#17131a', brauen=.055, form='normal', lid=.030, unter=.012, ringe=2, nase=1, falten=0, mund=.016, narbe=0, stirn=0, wimpern=0, krank=0, jung=0); g.update(o); ink = '#0b090c'; g['ink'] = ink; jung = g['jung']  # jung=1: Figur unter etwa 35, Gefuehl zeichnet nur zarte Linien (sonst wirkt ein Laecheln wie sechzig)
         # Oberlid / Unterlid
         S.strich([(.165, 7.265), (.215, 7.33), (.30, 7.362), (.39, 7.352), (.47, 7.30), (.515, 7.262)], g['lid'], ink, 26, 'anfang', True)
         S.strich([(.20, 7.415), (.30, 7.44), (.41, 7.42), (.49, 7.36)], g['unter'], ink, 20, 'mitte', True)
         if g['unter']: S.strich([(.21, 7.222), (.30, 7.198), (.40, 7.208), (.47, 7.245)], g['unter'], ink, 18, 'mitte', True)
-        for i in range(g['ringe']): d = .05*i; S.strich([(.17 + d*.4, 7.17 - d), (.25, 7.115 - d*1.1), (.36, 7.10 - d), (.45 - d*.6, 7.13 - d*.6)], .013 - .002*i, ink, 18, 'mitte', True)
+        for i in range(0 if jung else g['ringe']): d = .05*i; S.strich([(.17 + d*.4, 7.17 - d), (.25, 7.115 - d*1.1), (.36, 7.10 - d), (.45 - d*.6, 7.13 - d*.6)], .013 - .002*i, ink, 18, 'mitte', True)
         if g['wimpern']:
             for x, y, dx, dy in [(.42, 7.345, .06, .07), (.47, 7.31, .075, .055), (.51, 7.27, .075, .03), (.35, 7.362, .035, .075), (.27, 7.36, 0, .07)][:g['wimpern']]: S.strich([(x, y), (x + dx*.6, y + dy*.4), (x + dx, y + dy)], .014, ink, 6, 'ende', True)
         # Brauen
@@ -330,14 +330,19 @@ class Figur:
             S.strich([(sg*.20, 7.212), (sg*.31, 7.19), (sg*.45, 7.225)], .026, '#bfe2f4', 18, 'mitte', False, .024, {'traene': 1})
         # Falten, die erst mit dem Gefuehl entstehen
         st = lambda P, d, w, form='mitte', beide=True, n=16: S.strich(P, d, ink, n, form, beide, wachs=w)
-        for i, y in enumerate((7.80, 7.89, 7.98)): st([(.03, y + .012), (.16, y + .03), (.30, y + .01 - .01*i)], .017 - .002*i, {'b_hoch_*': .8, 'b_innen_*': .55, 'angst': .7, 'brauen_hoch': .8}, n=18)
-        st([(.045, 7.44), (.062, 7.52), (.048, 7.62)], .022, {'b_runter_*': .8, 'wut': 1.0, 'b_innen_*': .25}); st([(.105, 7.47), (.118, 7.53), (.11, 7.59)], .013, {'b_runter_*': .7, 'wut': .9})
+        for i, y in enumerate((7.83,) if jung else (7.80, 7.89, 7.98)): st([(.03, y + .012), (.16, y + .03), (.30, y + .01 - .01*i)], .010 if jung else .017 - .002*i, {'b_hoch_*': .8, 'b_innen_*': .55, 'angst': .7, 'brauen_hoch': .8}, n=18)
+        st([(.045, 7.46), (.056, 7.51), (.048, 7.56)] if jung else [(.045, 7.44), (.062, 7.52), (.048, 7.62)], .012 if jung else .022, {'b_runter_*': .8, 'wut': 1.0, 'b_innen_*': 0 if jung else .25})
+        if not jung: st([(.105, 7.47), (.118, 7.53), (.11, 7.59)], .013, {'b_runter_*': .7, 'wut': .9})
         st([(-.05, 7.40), (0, 7.415), (.05, 7.40)], .015, {'n_kraus': .8, 'wut': .5}, beide=False)
         for y in (7.20, 7.13): st([(.075, y + .03), (.115, y), (.13, y - .045)], .013, {'n_kraus': .7, 'n_hoch_*': .5, 'oberlippe_*': .5})
+        if jung: st([(.325, 6.735), (.352, 6.67), (.350, 6.61)], .011, {'laecheln_*': .7, 'oberlippe_*': .4, 'grinsen': .8}, n=12); return s.gesicht_ende(g, st)  # nur ein kleines Gruebchen am Mundwinkel
         if g['falten'] < 1: st([(.175, 6.97), (.27, 6.85), (.345, 6.70), (.352, 6.61)], .018, {'laecheln_*': .6, 'oberlippe_*': .7, 'n_hoch_*': .3, 'grinsen': .8, 'breit_*': .25}, n=18)
         st([(.41, 6.78), (.445, 6.66), (.425, 6.54)], .014, {'laecheln_*': .5, 'grinsen': .7})
         st([(.24, 7.135), (.34, 7.10), (.45, 7.135)], .013, {'laecheln_*': .5, 'kneif_*': .6, 'grinsen': .5})
         if g['falten'] < 2: st([(.565, 7.31), (.61, 7.34), (.645, 7.385)], .012, {'laecheln_*': .5, 'kneif_*': .7, 'grinsen': .5}, 'ende'); st([(.565, 7.255), (.615, 7.25), (.66, 7.262)], .012, {'laecheln_*': .5, 'kneif_*': .7, 'grinsen': .5}, 'ende')
+        return s.gesicht_ende(g, st)
+    def gesicht_ende(s, g, st):
+        S = s.st
         st([(.315, 6.55), (.335, 6.47), (.315, 6.39)], .015, {'ecke_runter_*': .8, 'traurig': .7}); st([(-.09, 6.335), (0, 6.36), (.09, 6.335)], .015, {'kinn_hoch': .7, 'traurig': .4}, beide=False)
         if g['krank']:
             for P in [[(.60, 7.15), (.66, 7.02), (.62, 6.90), (.68, 6.78)], [(.62, 7.02), (.56, 6.94), (.58, 6.86)], [(.57, 7.62), (.60, 7.74), (.55, 7.86)], [(-.60, 7.56), (-.64, 7.70), (-.58, 7.80), (-.60, 7.92)], [(-.50, 6.62), (-.56, 6.50), (-.50, 6.40)]]: S.strich(P, .012, '#4b3a55', 14, 'ende')

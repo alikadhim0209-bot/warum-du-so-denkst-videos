@@ -93,3 +93,4 @@ Wörtlich: „Achte bitte auf natürliche Bewegungen von Mund und Körper und La
 - **Feuer:** keine Tuschelinien von Körpern durch die Flammen. Flammen kleinteilig, am Rand durchsichtig, mit Glühen, Rauch und Funken.
 - **Hände auf dem Boden:** flach, alle Finger sichtbar. Regenringe nur auf der Straße, nie auf Händen.
 - **Handy-Bilder:** Untertitel verdeckt weder die wichtige Nachricht noch Tasten.
+- **Junge Gesichter:** Figuren unter etwa 35 immer mit `striche_gesicht(jung=1, ...)` bauen. Sonst zeichnen Lächeln, Angst und Sorge tiefe Falten, und eine Frau von 25 sieht aus wie 55.
