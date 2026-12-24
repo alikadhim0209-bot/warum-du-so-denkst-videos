@@ -329,5 +329,6 @@ Gesprochener Text mit Angaben für die Stimme: **4.819 Zeichen** (Vera 930, Lena
 
 ## Stand
 **Fertig:** Drehbuch · Stimmen (`film/stimme/station4-*`; Lena = Emily, Vera = Alina, Tobias = Ben Zimmer, Wolff = Volker) · Figuren (`bau/station4.py`) · Zeitplan (`film/station4.py`, 611,6 s = 10:12, 14.678 Bilder) · Requisiten (`web/requisiten-station4.js`, einzeln groß geprüft) · Foto von Ines (`web/bilder/s4-ines.jpg`).
-**Als Nächstes:** Orte und Einstellungen in `web/film-station4.js`, Testbild jeder Einstellung, Griffe, dann Meldung an den zentralen Chat (Rendern zu dritt), Ton in `film/ton-station4.py`.
+· Orte, 254 Einstellungen, Griffe und Bewegungen (`web/film-station4.js`, `web/regie-station4.js`, `web/orte-station4.js`): Testbild jeder Einstellung angesehen, `pruefe.js` ohne Durchdringung und ohne Sprung in einer Einstellung.
+**Als Nächstes:** Rendern (`python3 film/station4.py` legt den Zeitplan an, dann `FILM=station4 node film/render.js /tmp/s4 <von> <bis>`, 14.678 Bilder, etwa 1,1 s je Bild und Prozess, 4 Prozesse), dann Ton in `film/ton-station4.py`, zusammenfügen, ganzen Film prüfen, Meldung an den zentralen Chat. Nichts hochladen.
 **Schriften:** Patrick Hand (Lena) und Kalam (Tobias), beide freie Lizenz (OFL), Lizenztexte in `web/schrift/`.
