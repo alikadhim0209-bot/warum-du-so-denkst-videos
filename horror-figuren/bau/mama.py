@@ -168,13 +168,28 @@ def muttergrund(name, haut, falsch=False, **o):
 def mutterkleid(f, zerrissen=False):
     hose(f, BLAU, .15, .95, umschlag=None); kasack(f, BLAU, .17, .78, .70, saum=SAUM, falten=.045); tasche(f, .70, 1.45, .62, .62, '#2b5b9d', SAUM); tasche(f, .82, 3.85, .88, .76, '#2b5b9d', SAUM); tasche(f, -.82, 3.85, .88, .76, '#2b5b9d', SAUM); return f
 HAAR = '#5b3823'
-def mutterhaar(f): f.haar(dict(pony=21, seite=-2, hinten=-10, langvorn=0, lang=0, farbe=HAAR, breite=20, wild=.9, dicke=.15, scheitel=24, stirn=40)); return knoten(f, HAAR)
+def mutterhaar(f): f.haar(dict(pony=21, seite=-2, hinten=-10, langvorn=0, lang=0, farbe=HAAR, breite=20, wild=.9, dicke=.15, scheitel=24, stirn=40)); feinhaar(f, HAAR); return knoten(f, HAAR)
+def feinhaar(f, farbe, seed=5):
+    """weicher Haaransatz: feine, nach hinten gestrichene Straehnen wachsen spitz aus Stirn und Schlaefen und decken die gerade Kante"""
+    K = f.kf; S = K.skal; rng = np.random.default_rng(seed); col = hexc(farbe); V = []; T = []; C = []; o = 0
+    for i in range(150):
+        a = (i + rng.uniform(-.4, .4))/149*200 - 100; ad = abs(a); r0 = np.interp(ad, [0, 14, 34, 52, 66, 82, 100], [23, 22, 24, 17, 6, -3, -8]) + rng.uniform(-6, 4)*(1 if ad > 8 else .6); n = 13; L = np.linspace(0, 1, n); hoch = rng.uniform(26, 44)
+        A = np.radians(a + np.sign(a)*L*rng.uniform(4, 16)*(ad > 6)); E = np.radians(np.minimum(r0 + hoch*L, 80)); D = .012 + .115*glattstufe(L, .0, .55) + .02*np.sin(L*np.pi) - .10*glattstufe(L, .78, 1.)
+        P = [K.p(x, y, d) for x, y, d in zip(A, E, D)]; v, t = rohr(P, S*rng.uniform(.030, .052)*np.sin(np.pi*np.clip(L*.90 + .03, 0, 1))**.9 + .0015, 5); V.append(v); T.append(t + o); C.append(np.tile(col*rng.uniform(.80, 1.22), (len(v), 1))); o += len(v)
+    for a, e, l, b in ((47, 17, .42, .05), (-50, 16, .36, -.04), (60, 11, .80, .05), (-58, 12, .66, -.06)):   # einzelne lose Haerchen
+        q = K.p(np.radians(a), np.radians(e), .03); r = K.richt(np.radians(a), 0); L = np.linspace(0, 1, 11); v, t = rohr([q + np.array([b*np.sin(u*2.4)*S, -l*u*S + .06*S*np.sin(u*np.pi), 0]) + r*S*(.05 + .10*np.sin(u*np.pi) - .02*u) for u in L], S*.017*(1 - L)**.5 + .002, 5); V.append(v); T.append(t + o); C.append(np.tile(col*1.05, (len(v), 1))); o += len(v)
+    f.an('Head', (np.vstack(V), np.vstack(T), np.vstack(C)), name='knoten', kante=.0); return f
+def turnschuhe(f, oben, sohle):
+    """schlichte helle Turnschuhe: einfarbig, nur die Sohle abgesetzt"""
+    b = f.V[:, 1].min(); f.kleid('shoes05', [oben, sohle], teilung=lambda P: P[:, 1] < b + .26); A, B = f.teile['kleidung'][-2:]; k = lambda t: [tuple(x) for x in np.round(t.V*1e4).astype(int).tolist()]; ka, kb = k(A), k(B); g = set(ka) & set(kb)
+    for t, kk in ((A, ka), (B, kb)): t.V[[x in g for x in kk], 1] = b + .26   # gerade Sohlenkante
+    return f
 
 # ------------------------------------------------------------------ Regler maul und rutsch
 def maulregler(f, tief=1.25):
     """Unterkiefer sinkt bis zum Schluesselbein, die Wangen ziehen mit. Vor mund() aufrufen."""
     V0 = base()[0]; d = target(EXPR + 'mouth-open'); m = np.clip(-d[:, 1]/np.quantile(-d[d[:, 1] < 0, 1], .97), 0, 1); hw = f.W0[:, f.names.index('mixamorig:Head')]
-    m = glattstufe(m, .02, .92)*glattstufe(hw, .55, .98)
+    m = glattstufe(m, .02, .92)*glattstufe(hw, .30, .98)
     ey = f.J['Auge_L'][0][1]; S = f.kopf; my = f.V[f.hinten].mean(0)[1]; T = koerper(); E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); deg = np.zeros(len(m)); np.add.at(deg, E.ravel(), 1)
     zu = np.zeros(len(m), bool); zu[f.hinten] = True; lip = (abs(V0[:, 0]) < .34) & (V0[:, 1] > 6.44) & (V0[:, 1] < 6.78) & (V0[:, 2] > .9)
     for _ in range(10): a = np.zeros_like(m); np.add.at(a, E[:, 0], m[E[:, 1]]); np.add.at(a, E[:, 1], m[E[:, 0]]); g = .5*m + .5*a/np.maximum(deg, 1); m = np.where(lip | zu | (hw < .6), m, g)
@@ -193,7 +208,7 @@ def rutschregler(f):
 
 # ------------------------------------------------------------------ Hals als Knochenkette: glb() wird vor dem Schreiben ergaenzt
 _glb = _fig.glb; HK = ('Hals1', 'Hals2', 'Hals3')
-def teilen(t, wo):
+def teilen(t, wo, auch=None):
     """Dreiecke, die 'wo' beruehren, einmal vierteln (gemeinsame Kanten bleiben dicht)"""
     T = t.T; an = wo[T].any(1); ed = {}; neu = []; n = len(t.V)
     def mi(a, b):
@@ -201,6 +216,11 @@ def teilen(t, wo):
         if k not in ed: ed[k] = n + len(neu); neu.append(k)
         return ed[k]
     for a, b, c in T[an]: mi(a, b), mi(b, c), mi(c, a)
+    if auch is not None:   # Kanten, die das Nachbarnetz teilt, mitteilen (sonst reisst die Naht)
+        K = [tuple(x) for x in np.round(t.V*2e4).astype(int).tolist()]
+        for a, b, c in T:
+            for p, q in ((a, b), (b, c), (c, a)):
+                if (min(K[p], K[q]), max(K[p], K[q])) in auch: mi(p, q)
     R = []
     for a, b, c in T:
         k = [ed.get((min(p, q), max(p, q))) for p, q in ((a, b), (b, c), (c, a))]; s = sum(x is not None for x in k)
@@ -215,17 +235,33 @@ def mit_hals(out, bones):
     """fuegt Hals1..3 zwischen Neck und Head ein und verteilt die Gewichte der Halshaut darauf. Kleidung am Hals folgt dem Rumpf"""
     ix = {n.replace('mixamorig:', ''): i for i, (n, _, _) in enumerate(bones)}; iN, iH = ix['Neck'], ix['Head']; pN, pH = bones[iN][2], bones[iH][2]; nb = len(bones); out2 = []
     y0, y1 = pN[1] - .010, pH[1] + .012
+    out = [list(x) for x in out]; haut = [x for x in out if x[0] in ('kopf', 'koerper')]
+    for _ in range(2):
+        Z = [(t.W[:, iN] > .02) & (t.V[:, 1] > y0 - .02) & (t.V[:, 1] < y1 + .02) for _, t, _ in haut]; auch = set()
+        for z, (_, t, _) in zip(Z, haut):
+            K = [tuple(x) for x in np.round(t.V*2e4).astype(int).tolist()]
+            for a, b, c in t.T[z[t.T].any(1)]:
+                for p, q in ((a, b), (b, c), (c, a)): auch.add((min(K[p], K[q]), max(K[p], K[q])))
+        for z, x in zip(Z, haut): x[1] = teilen(x[1], z, auch)
     for nm, t, mx in out:
         w = t.W; s = w[:, iN] + w[:, iH]
-        if nm in ('kopf', 'koerper'):
-            for _ in range(2): z = (t.W[:, iN] > .02) & (t.V[:, 1] > y0 - .02) & (t.V[:, 1] < y1 + .02); t = teilen(t, z)
-            w = t.W; s = w[:, iN] + w[:, iH]
         W = np.hstack([w, np.zeros((len(w), 3))]); da = s > 1e-4
         if nm in ('kopf', 'koerper'):
             hw = w[:, iH]/np.maximum(s, 1e-9); u = np.maximum(glattstufe(t.V[:, 1], y0, y1)*.25 + .75*np.clip((t.V[:, 1] - y0)/(y1 - y0), 0, 1), glattstufe(hw, .55, .97)); k = u*4; ke = [iN, nb, nb+1, nb+2, iH]; W[:, [iN, iH]] = 0
             for j, b in enumerate(ke): W[:, b] += s*np.clip(1 - np.abs(k - j), 0, 1)*da
         t.W = W; out2.append((nm, t, mx))
-    b2 = list(bones); L = [pN + (pH - pN)*q for q in (.25, .5, .75)]; b2 += [('Hals1', iN, L[0]), ('Hals2', nb, L[1]), ('Hals3', nb+1, L[2])]; n, _, p = b2[iH]; b2[iH] = (n, nb+2, p); return out2, b2
+    out2 = halsbasis(out2, iN, pN[1]); b2 = list(bones); L = [pN + (pH - pN)*q for q in (.25, .5, .75)]; b2 += [('Hals1', iN, L[0]), ('Hals2', nb, L[1]), ('Hals3', nb+1, L[2])]; n, _, p = b2[iH]; b2[iH] = (n, nb+2, p); return out2, b2
+def halsbasis(out, iN, y):
+    """Gewichte am Halsansatz ueber Kopf- und Koerpernetz gemeinsam glaetten: der gebeugte Hals laeuft weich in die Brust statt zu knicken"""
+    ii = [i for i, (nm, _, _) in enumerate(out) if nm in ('kopf', 'koerper')]; ts = [out[i][1] for i in ii]; V = np.vstack([t.V for t in ts]); W = np.vstack([t.W for t in ts]); n0 = np.cumsum([0] + [len(t.V) for t in ts]); _, inv = np.unique(np.round(V*2e4).astype(int), axis=0, return_inverse=True); inv = inv.ravel(); n = inv.max() + 1
+    X = np.zeros((n, W.shape[1])); X[inv] = W; Y = np.zeros(n); Y[inv] = V[:, 1]; T = np.vstack([inv[t.T + o] for t, o in zip(ts, n0)]); E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); E = E[E[:, 0] != E[:, 1]]; deg = np.maximum(np.bincount(E.ravel(), minlength=n), 1)[:, None]; m = (glattstufe(Y, y - .075, y - .035)*(1 - glattstufe(Y, y + .005, y + .035)))[:, None]
+    for _ in range(40): A = np.zeros_like(X); np.add.at(A, E[:, 0], X[E[:, 1]]); np.add.at(A, E[:, 1], X[E[:, 0]]); X = X + .6*m*(A/deg - X)
+    for j, i in enumerate(ii): nm, t, mx = out[i]; t.W = X[inv[n0[j]:n0[j+1]]]
+    if len(ii) == 2:   # an der Naht zum Koerpernetz darf sich kein Regler bewegen, sonst klafft sie
+        naht = np.isin(inv[n0[0]:n0[1]], inv[n0[1]:n0[2]]); g = np.isin(inv[n0[1]:n0[2]], inv[n0[0]:n0[1]])
+        for t, q in zip(ts, (naht, g)):
+            for k in t.M: t.M[k] = np.where(q[:, None], 0, t.M[k])
+    return out
 def rumpf_zuerst(bones):   # glb erwartet beliebige Reihenfolge: Eltern werden ueber den Index gefunden
     return bones
 def glb_hals(pfad, out, bones, extras): out, bones = mit_hals(out, bones); _glb(pfad, out, bones, {**extras, 'hals': 1})
@@ -235,6 +271,8 @@ UNI, UNIH, WEST = '#24365f', '#1b2745', '#14161d'
 def uniform(f, dienst='4712'):
     """dunkelblaue Uniform mit langen Aermeln, Schutzweste mit POLICE vorn und hinten, Funkgeraet links an der Schulter, Koppel, Stiefel"""
     hy, ny, b = f.g('Hips')[1], f.g('Neck')[1], f.V[:, 1].min(); f.kleid('toigo_ankle_boots_male', ['#0e0f13'], lift=.03); hose(f, UNIH, .21, .50, falten=.06, umschlag=None, oben=.62)
+    for t in f.teile['kleidung'][:-2]:   # Stiefelschaft endet unter dem Hosenbein, sonst sticht er am Rist durch
+        t.T = t.T[t.V[t.T][:, :, 1].max(1) < b + .78]
     f.huelle(lambda V: (armmaske(f, V, 1.90) | region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'UpLeg', ab=.5)) & (V[:, 1] > hy - .45) & (V[:, 1] < ny + .02), .15, UNI, glatt=6, falten=.045); borte(f, f.teile['kleidung'][-1], hexc('#192645'), .045); kragenring(f, '#2a3e6c', .40, 14, .60, .82)
     f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', ab=.5) & (V[:, 1] > ny - .8) & (V[:, 1] < ny + .34), .06, '#e8ebee' if 0 else '#10131b', glatt=2, weg=False)
     def west(V): return region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', ab=.6) & (V[:, 1] > hy + .95) & (V[:, 1] < ny - .10 - .55*np.clip(1 - np.abs(V[:, 0])/.62, 0, 1)*(V[:, 2] > 0)) & (abs(V[:, 0]) < 1.55 - .45*glattstufe(V[:, 1], ny - 1.6, ny - .7))
@@ -293,7 +331,7 @@ def helm(f, farbe='#1a2136', visier=True):
 def mama():       # Ende 30, muede und warm, braune Haare lose hochgesteckt, blauer Pflegekittel, Ausweis, helle Turnschuhe
     f = muttergrund('Mama', dict(haut='#e6c2a8', lippe='#b8635f', wange='#d98f7c', ringstark=.55, ring='#94646c'))
     f.striche_gesicht(ringe=2, wimpern=3, form='normal', brauen=.052, braue='#4a2c1c', falten=0).augen(rp=.13, ri=.40, iris='#6b4a2a').mund(zahn='#f2ebda')
-    mutterhaar(f); mutterkleid(f); f.kleid('shoes05', ['#efeee8', '#c9ced4']); return ausweis(f)
+    mutterhaar(f); mutterkleid(f); turnschuhe(f, '#efeee8', '#c3c9d0'); return ausweis(f)
 
 @fig
 def falsch():     # die erste Falsche: gleiche Kleidung und Frisur, Gesicht zu lang, blass, Augen zu weit auseinander, Arme und Finger zu lang
@@ -301,7 +339,7 @@ def falsch():     # die erste Falsche: gleiche Kleidung und Frisur, Gesicht zu l
     f = muttergrund('Mama?', dict(haut='#cfcabd', lippe='#8f6a66', wange=None, ringstark=1.05, ring='#4e4353', mund='#120508'), strecken=dict(Neck=1.18, Arm=1.10, ForeArm=1.26, Hand=1.12, **fi), kopfform=(.97, 1.13, 1.0),
         form={**GROSS, 'head/head-oval': .9, 'head/head-scale-vert-incr': .9, 'head/head-fat-decr': .5, 'lr:eyes/eye-trans-out': 1.5, 'lr:cheek/cheek-volume-decr': .7, 'chin/chin-height-incr': .8, 'mouth/mouth-lowerlip-volume-incr': .4, 'mouth/mouth-upperlip-volume-incr': .3, 'mouth/mouth-scale-horiz-incr': .5})
     maulregler(f); f.striche_gesicht(ringe=3, wimpern=0, form='duenn', brauen=.036, braue='#4a2c1c', falten=1, mund=.008).augen(weiss='#e9e6da', rp=.07, ri=.27, iris='#6b5a44').mund(zahn='#d8d0b4', gross=1.25)
-    mutterhaar(f); rutschregler(f); mutterkleid(f); f.kleid('shoes05', ['#e4e3dc', '#bfc4ca']); f.glb = glb_hals; return ausweis(f, foto='#c98f70')
+    mutterhaar(f); rutschregler(f); mutterkleid(f); turnschuhe(f, '#e4e3dc', '#b9bfc6'); f.glb = glb_hals; return ausweis(f, foto='#c98f70')
 
 @fig
 def cop1():       # Fahrer: kraeftig, Schnurrbart, kurzes dunkles Haar
@@ -349,7 +387,7 @@ def leib(aussen, schuh, seed):
     f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
     maulregler(f, 1.35); f.striche_gesicht(ringe=3, wimpern=0, form='duenn' if seed == 2 else 'angst', brauen=.036, braue='#4a2c1c', falten=2, mund=.008).augen(weiss='#e9e6da', rp=.06, ri=.25, iris='#6b5a44').mund(zahn='#cfc6a8', gross=1.35)
     f.haar(dict(pony=21, seite=-14, hinten=-40, langvorn=.7, lang=.9, farbe=HAAR, breite=15, wild=1.7, dicke=.12, scheitel=24, stirn=40, bausch=.2), seed); knoten(f, HAAR, seed); rutschregler(f)
-    if schuh: f.kleid('shoes05', ['#cfccc2', '#a9adb2'])
+    if schuh: turnschuhe(f, '#cfccc2', '#a4a8ad')
     return f
 def fange(f, pre):
     """Figur zusammenbauen lassen, aber nicht schreiben: liefert (Netze, Knochen)"""
