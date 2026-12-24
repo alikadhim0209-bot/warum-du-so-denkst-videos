@@ -10,7 +10,7 @@ const REISENDE={gesicht:'Valentina',outfit:'bluse',farben:{oben:'#e6b04a',hose:'
 const VERNUNFT={gesicht:'Svea',outfit:'strickjacke',farben:{jacke:'#7d3f58',hemd:'#efe6d8',hose:'#3a4257',schuhe:'#46362c'}};
 const TECHNIK={gesicht:'Priya',outfit:'handwerker',hut:false,farben:{latzhose:'#2f5f8f',oben:'#e9e4d8',schuhe:'#3b3029'}};
 const BEAMTER={gesicht:'Samuel',outfit:'anzug',farben:{anzug:'#39465c',hemd:'#f1efe9',krawatte:'#8f3b32'}};
-const CREW={gesicht:'Soraya',groesse:1.78,haar:'zopftief',hut:{form:'schiffchen',farbe:'#23395b'},teile:['ballerinas',{schnitt:'hemd',farbe:'#f3f1ea',rein:true},{schnitt:'stoffhose',farbe:'#23395b'},{schnitt:'weste',farbe:'#23395b'}]};
+const CREW={gesicht:'Soraya',groesse:1.78,haar:'seitlang',hut:{form:'schiffchen',farbe:'#23395b'},teile:['ballerinas',{schnitt:'hemd',farbe:'#f3f1ea',rein:true},{schnitt:'stoffhose',farbe:'#23395b'},{schnitt:'weste',farbe:'#23395b'}]};
 
 // ---------- Hook-Schrift: wie die Untertitel, oben im Bild, in Kamerakoordinaten ----------
 function hookText(b,zeilen,{y=.04,bis=1.8,max=.88}={}){const W0=1080,H0=520,c=document.createElement('canvas');c.width=W0;c.height=H0;const g=c.getContext('2d');let yy=14;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';for(const [txt,gelb,gr=128] of zeilen){let fs=gr;g.font=`900 ${fs}px Montserrat`;const w=g.measureText(txt).width+fs*.24;if(w>W0*max){fs*=W0*max/w;g.font=`900 ${fs}px Montserrat`}yy+=fs*.56;g.lineWidth=fs*.24;g.strokeStyle='#0b0b0b';g.strokeText(txt,W0/2,yy);g.fillStyle=gelb?'#ffd21f':'#fff';g.fillText(txt,W0/2,yy);yy+=fs*.52}
@@ -206,7 +206,7 @@ export default {
  // ===== EINLEITUNG =====
  {name:'Hook Tür',ab:{satz:0},bau(b){const S=tuerbild(b),h=hookText(b,[['VORSCHRIFT TROTZ',0],['RAUCHVERBOT',1]],{y:.022,max:.80,bis:Math.min(1.8,b.dauer-.05)});
    return(t,u)=>{const auf=AUF0+(1-AUF0)*raus(t/.45)+.03*Math.sin(t*24)*Math.exp(-t*4),bl=kf(t,[[0,.1],[.22,.1],[.42,1],[.85,1],[1.05,0],[1.45,0],[1.65,1]]);S.gast(t,auf,bl);S.m.mimikFolge(t,[[0,'verwirrt',1.1],[1.0,'skeptisch',1.2]]);S.kam(t,u);h.setze(t)}}},
- {name:'Gang',ab:{satz:0,wort:'an'},bau(b){kabine(b);modul(b);const A=asche(b,b.s,ASC);melder(b,[-.12,2.09,-.02]);const m=new Mensch(GAST);b.add(m);
+ {name:'Gang',ab:{satz:0,wort:'an'},bau(b){kabine(b);modul(b);const A=asche(b,b.s,ASC);melder(b,[-.46,2.07,-.02]);const m=new Mensch(GAST);b.add(m);
    // andere Reisende: Köpfe über den Lehnen, Blick nach vorn; Turbulenz
    const p=[new Mensch({gesicht:'Farida',outfit:'pullover'}),new Mensch({gesicht:'Takeshi',outfit:'hemd'})];p.forEach(x=>b.add(x));
    return(t,u)=>{const h=.012*Math.sin(t*7.3)*Math.exp(-t*.6),e=stufe(-.35,b.dauer*.80,t);A.auf(1);p.forEach((x,i)=>{x.position.set(i?-.98:.98,0,1.98+i*.82);x.rotation.y=PI;x.sitzen(t+i,.46);x.schau([i?-.6:.6,1.3,-2],.4)});
