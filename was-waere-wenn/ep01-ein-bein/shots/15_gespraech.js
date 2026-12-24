@@ -178,7 +178,7 @@ module.exports = (S, { P, EASE, rnd, clamp, shape, line, rr, ell, poly, smooth, 
   });
   S([9, 'Kann'], 'wohnzimmer_b', { blur: 3 }, k => { // ein Auge schielt zum Zuschauer
     k.freeze(true); const a = .3, c = k.ctx; k.cam([[0, 960, 480, 1.62], [k.d, 960, 475, 1.8]]);
-    const o = q => ({ at: 'opa', free: false, yaw: -.15, emo: 'deadpan', hold: { R: { p: 'cup' } }, arms: { R: [-.3, .34, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }, look: q });
+    const o = q => ({ at: 'opa', free: false, yaw: -.15, kopf: 0, emo: 'deadpan', hold: { R: { p: 'cup' } }, arms: { R: [-.3, .34, 'grip', 0, 'front'], L: [.3, .7, 'relax', 0, 'front'] }, look: q });
     const r = k.actor('opa', o([-1.5, .3])), e = k.kf([[a, 0], [a + .12, 1, 'out'], [a + 1.5, 1], [a + 1.6, 0]]), X = r.head[0] - 10;
     c.save(); c.beginPath(); c.rect(X, r.head[1] - 70, 300, 130); c.clip(); k.actor('opa', { ...o([-1.5 + e * 1.6, .3 - e * .3]), shadow: false }); c.restore();
     k.sfx('squeak', a, .4);
