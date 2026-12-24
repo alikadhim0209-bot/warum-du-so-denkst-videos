@@ -323,3 +323,8 @@ ElevenLabs `eleven_v4`, je eine Aufnahme, zusammen etwa 2.460 Credits. Dateien: 
 | `turm-funk` | 5 | 22,3 s | Dr. Hansen |
 
 Toms erste Zeile („Die Tür klemmt!“) wird zweimal benutzt und im Ton gedämpft (hinter der Tür).
+
+## Stand
+- **24.12.: Bau fertig.** Figuren, vier Orte, Requisiten, Spiel, Kamera, Licht und Untertitel stehen (`web/film-leuchtturm.js`, `web/film-leuchtturm-spiel.js`, `web/requisiten-leuchtturm.js`). 282 Einstellungen, je zwei Testbilder angesehen, dazu Bewegungsfolgen (Tür, Welle, Treppe, Wurf, Tasse, Verbrennen, Schreiben).
+- **Rendern in Dritteln:** `bash film/teil-leuchtturm.sh <1|2|3> <Arbeitsordner>` (Zeitplan liegt fest in `film/leuchtturm-plan.json`). Teil 1 = Bild 0 bis 4600, Teil 2 = 4601 bis 9201, Teil 3 = 9202 bis 13803. Etwa 45 bis 60 Minuten je Drittel mit vier Prozessen. Ergebnis `leuchtturm-teilN.mp4` (ohne Ton) nach `horror-figuren/film/teile/`.
+- **Als Nächstes:** Ton (`film/ton-leuchtturm.py`), Stücke zusammensetzen, ganzen Film prüfen.
