@@ -8,23 +8,27 @@ import { Regen, naesse, kegel, lichtflecken, scheine, nebel } from './aussen_wet
 export const V = THREE.Vector3;
 
 export class Ort {
-  constructor(R, { stimmung = 'tag', sonne = null, schatten = 26, karte = 3072, seed = 4, fokusWeite = 11, regen = null, yaw = 0 } = {}) {
+  constructor(R, { stimmung = 'tag', sonne = null, schatten = 26, karte = 3072, seed = 4, fokusWeite = 11, regen = null, yaw = 0, wolkenOben = 0 } = {}) {
     this.R = R; this.name = stimmung; this.scene = new THREE.Scene(); this.gruppe = new THREE.Group(); this.scene.add(this.gruppe);
-    this.K = sky(this.scene, stimmung, R, { sonne, schatten, karte, seed, yaw }); this.M = this.K.M; this.look = this.K.look; this.nacht = !!this.M.nacht; this.nass = !!this.M.regen; this.dunkel = this.nacht || STIMMUNG[stimmung] === 'dusk' || stimmung === 'dusk';
-    this.W = werkstoffe(this.M); this.B = new Bau(this.W); this.F = new Bau(this.W); /* F: flache Fugen und Striche ohne Tuschelinie */ this.punkte = {}; this.fokus = null; this.fokusWeite = fokusWeite; this.takt = []; this.rasen = []; this.wald = []; this.spiegel = []; this.staerke = regen ?? (this.nass ? 1 : 0);
+    this.K = sky(this.scene, stimmung, R, { sonne, schatten, karte, seed, yaw, oben: wolkenOben }); this.M = this.K.M; this.look = this.K.look; this.nacht = !!this.M.nacht; this.nass = !!this.M.regen; this.dunkel = this.nacht || STIMMUNG[stimmung] === 'dusk' || stimmung === 'dusk';
+    this.W = werkstoffe(this.M); this.B = new Bau(this.W); this.F = new Bau(this.W); /* F: flache Fugen und Striche ohne Tuschelinie */ this.punkte = {}; this.fokus = null; this.fokusWeite = fokusWeite; this.takt = []; this.rasen = []; this.wald = []; this.spiegel = []; this.nachtlichter = []; this.lampen = []; this.fernfarben = []; this.aus = 0; this.staerke = regen ?? (this.nass ? 1 : 0);
     if (this.nass) { this.regen = new Regen(); this.scene.add(this.regen.g); }
   }
   tusche(m) { return tusche(m, { instanzen: true }); }
   // Farbe fuer Bild -> linear, passend zum Look
   farbe(hex) { return bildfarbe(hex, this.M.look); }
   dazu(...o) { this.gruppe.add(...o); return o[0]; }
+  // Nachtlicht des Ortes (scheine, lichtflecken, kegel): geht mit, wenn mische() von dunkel nach hell blendet
+  nachts(o) { this.nachtlichter.push(o); return o; }
+  // eigener Werkstoffsatz fuer Tuerme im Dunst; ihre Nachtfarbe hellt beim Blenden zum Tag auf. v = Verhaeltnis Tag/Nacht [r,g,b], b = dasselbe fuer den Boden
+  fernstoff(v = [5.6, 7.1, 3.9], b = null) { if (!this.dunkel) return this.W; const W = { ...this.W, farbe: this.W.farbe.clone(), beton: this.W.beton.clone() }; this.fernfarben.push([W.farbe, v]); if (b) this.fernfarben.push([W.beton, b]); return W; }
   wiese(flaechen, o = {}) { const nacht = this.nacht; const r = new Rasen(flaechen, { nass: this.nass, wind: this.nass ? 1.8 : 1, ...o }); this.rasen.push(r); this.dazu(r.g); return r; }
   pflanze(liste, o = {}) { const w = new Wald(this.M, liste, { ton: this.nacht ? new THREE.Color(0.72, 0.98, 1.4) : this.nass ? new THREE.Color(0.55, 0.70, 0.84) : this.dunkel ? new THREE.Color(0.98, 1.36, 0.92) : 0xffffff, schattenradius: this.K.sun.shadow.camera.right * 1.1, ...o }); this.wald.push(w); this.dazu(w.g); return w; }
   spiegelboden(b, t, o = {}) { const s = naesse(b, t, o); this.spiegel.push(s); this.dazu(s); return s; }
-  licht(p, { farbe = 0xffdca0, k = 20, weite = 14, abfall = 1.7 } = {}) { const l = new THREE.PointLight(farbe, k, weite, abfall); l.position.set(...p); l.userData.k = k; this.dazu(l); return l; }
-  strahler(p, ziel, { farbe = 0xffe6bc, k = 60, winkel = 0.75, weich = 0.6, weite = 22, abfall = 1.5, schatten = false } = {}) { const l = new THREE.SpotLight(farbe, k, weite, winkel, weich, abfall); l.position.set(...p); l.target.position.set(...ziel); l.userData.k = k; if (schatten) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.001; l.shadow.normalBias = 0.03; } this.dazu(l, l.target); return l; }
+  licht(p, { farbe = 0xffdca0, k = 20, weite = 14, abfall = 1.7 } = {}) { const l = new THREE.PointLight(farbe, k, weite, abfall); l.position.set(...p); l.userData.k = k; this.lampen.push(l); this.dazu(l); return l; }
+  strahler(p, ziel, { farbe = 0xffe6bc, k = 60, winkel = 0.75, weich = 0.6, weite = 22, abfall = 1.5, schatten = false } = {}) { const l = new THREE.SpotLight(farbe, k, weite, winkel, weich, abfall); l.position.set(...p); l.target.position.set(...ziel); l.userData.k = k; this.lampen.push(l); if (schatten) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.001; l.shadow.normalBias = 0.03; } this.dazu(l, l.target); return l; }
   // wenige echte Lichter, die stets an den naechsten Lampen stehen; Blende ohne Sprung (Abstand zur naechstferneren Lampe)
-  lampenpool(L, { n = 3, k = 14, weite = 12, farbe = 0xffd49a, rand = 7, unten = 0.35 } = {}) { const G = Array.from({ length: n }, () => this.licht([0, -9, 0], { farbe, k: 0, weite })); G.forEach((l) => (l.userData.pool = 1)); this.pool = { G, k }; this.takt.push((t, cam, c) => { const f = cam.getWorldDirection(new V()), x = c.x + f.x * 7, z = c.z + f.z * 7, D = L.map((q) => [Math.hypot(q[0] - x, q[2] - z), q]).sort((a, b) => a[0] - b[0]), g = D[n] ? D[n][0] : 1e9; G.forEach((l, i) => { const [d, q] = D[i] || [1e9, [0, -9, 0]]; l.position.set(q[0], q[1] - unten, q[2]); l.intensity = this.pool.k * clamp((g - d) / rand); }); }); return this.pool; }
+  lampenpool(L, { n = 3, k = 14, weite = 12, farbe = 0xffd49a, rand = 7, unten = 0.35 } = {}) { const G = Array.from({ length: n }, () => this.licht([0, -9, 0], { farbe, k: 0, weite })); G.forEach((l) => (l.userData.pool = 1)); this.pool = { G, k }; this.takt.push((t, cam, c) => { const f = cam.getWorldDirection(new V()), x = c.x + f.x * 7, z = c.z + f.z * 7, D = L.map((q) => [Math.hypot(q[0] - x, q[2] - z), q]).sort((a, b) => a[0] - b[0]), g = D[n] ? D[n][0] : 1e9; G.forEach((l, i) => { const [d, q] = D[i] || [1e9, [0, -9, 0]]; l.position.set(q[0], q[1] - unten, q[2]); l.intensity = this.pool.k * clamp((g - d) / rand) * (1 - this.aus); }); }); return this.pool; }
   // je Bild aufrufen, NACH dem Setzen der Kamera
   zeige(t, cam) {
     cam.layers.enable(1); cam.updateMatrixWorld();
@@ -39,7 +43,20 @@ export class Ort {
     return this;
   }
   // Stimmung ueberblenden (z. B. 'regen' -> 'morgen'); Regen und Naesse gehen mit
-  mische(ziel, u) { this.K.mische(ziel, u); const B = moodVon(ziel); const r0 = this.M.regen ? 1 : 0, r1 = B.regen ? 1 : 0; this.staerke = lerp(r0, r1, clamp(u * 1.6)); return this; }
+  mische(ziel, u) {
+    this.K.mische(ziel, u); const B = moodVon(ziel); const r0 = this.M.regen ? 1 : 0, r1 = B.regen ? 1 : 0; this.staerke = lerp(r0, r1, clamp(u * 1.6));
+    const hell = !B.nacht && !B.regen && STIMMUNG[ziel] !== 'dusk' && ziel !== 'dusk', q = clamp((u - 0.15) / 0.7); this.lichtaus(this.dunkel && hell ? q * q * (3 - 2 * q) : 0); return this;
+  }
+  // Licht des Ortes loeschen (0 = Nacht wie gebaut, 1 = Tag): Fenster, Lampen, Scheine, Lichtkegel, Schilder, Tuerme im Dunst. Lampen, die eine Szene selbst regelt, bleiben in Ruhe
+  lichtaus(a) {
+    if (a === this.aus) return this; this.aus = a; this.W.leucht.userData.aus.value = a; this.W.glas.envMapIntensity = lerp(this.glas0 ??= this.W.glas.envMapIntensity, 1.5, a);
+    for (const o of this.nachtlichter) o.userData.anteil(1 - a);
+    for (const l of this.lampen) { if (l.userData.pool || l.intensity !== (l.userData.soll ?? l.userData.k)) continue; l.intensity = l.userData.soll = l.userData.k * (1 - a); }
+    for (const [m, v] of this.fernfarben) m.color.setRGB(lerp(1, v[0], a), lerp(1, v[1], a), lerp(1, v[2], a), THREE.LinearSRGBColorSpace);
+    if (!this.schilder) { this.schilder = []; this.gruppe.traverse((o) => { const m = o.userData.tafel && o.material; if (m && m.emissiveIntensity > 0.4) this.schilder.push([m, m.emissiveIntensity, m.emissiveIntensity]); }); }
+    for (const s of this.schilder) if (s[0].emissiveIntensity === s[2]) s[0].emissiveIntensity = s[2] = lerp(s[1], 0.16, a);
+    return this;
+  }
 }
 
 // ---------- Strassenmoebel (nehmen einen Bau auf) ----------

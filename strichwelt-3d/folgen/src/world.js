@@ -101,33 +101,41 @@ export function bildfarbe(hex, look = {}) {
   return f.setRGB(...lin, THREE.LinearSRGBColorSpace);
 }
 
-// Wolkenformen: R = Licht (Kuppen oben hell, Unterseite im Schatten), A = Form (Farbe kommt aus der Stimmung). 12 Zellen: 0-6 Haufen, 7-11 Einzelwolken
+// Wolkenformen: R = Licht (Kuppen oben hell, Unterseite im Schatten), A = Form (Farbe kommt aus der Stimmung).
+// 15 Zellen: 0-6 Haufen, 7-11 Einzelwolken, 12-14 breite Wolkenbaenke. Jede Form wird in ihre Zelle eingepasst und laeuft zu beiden Seiten klein aus
 let WOLKEN;
 function wolkenAtlas() {
-  return (WOLKEN ??= canvasTex(2304, 1536, (c) => {
-    c.clearRect(0, 0, 2304, 1536); c.scale(1.5, 1.5);
-    for (let k = 0; k < 12; k++) {
-      const R = rng(k * 131 + 7), linse = k >= 7, X = (k % 3) * 512, Y = ((k / 3) | 0) * 256, base = Y + (linse ? 150 : 186), B = [];
+  return (WOLKEN ??= canvasTex(2304, 1920, (c) => {
+    c.clearRect(0, 0, 2304, 1920); c.scale(1.5, 1.5);
+    for (let k = 0; k < 15; k++) {
+      const R = rng(k * 131 + 7), bank = k >= 12, linse = k >= 7, X = (k % 3) * 512, Y = ((k / 3) | 0) * 256, base = Y + (bank ? 176 : linse ? 150 : 186), B = [];
       // Buckel: [x, y ueber der Grundlinie, Halbbreite, Halbhoehe]; grosse Kuppe, zu den Seiten kleiner werdend
-      if (linse) { const m = 190 + R() * 130, r = 62 + R() * 26; B.push([m, 20, r * 1.2, r * 0.86]); for (const s of [-1, 1]) { B.push([m + s * r * (1.05 + R() * 0.3), 8, r * (0.85 + R() * 0.35), r * (0.46 + R() * 0.2)]); if (R() < 0.75) B.push([m + s * r * (1.9 + R() * 0.35), 0, r * (0.6 + R() * 0.4), r * (0.2 + R() * 0.12)]); } }
-      else { const m = 170 + R() * 170, r = 82 + R() * 22; B.push([m, 44, r, r]); for (const s of [-1, 1]) { let x = m, q = r; for (let i = 0; i < 5; i++) { const n = q * (0.62 + R() * 0.3); x += s * (q * 0.62 + n * 0.42); if (x - n < X * 0 + 26 || x + n > 486) break; B.push([x, n * (0.3 + R() * 0.25), n * 1.12, n * (0.9 + R() * 0.2)]); q = Math.max(26, n); } } }
+      if (linse && !bank) { const r = 62 + R() * 26; B.push([0, 20, r * 1.2, r * 0.86]); for (const s of [-1, 1]) { B.push([s * r * (1.05 + R() * 0.3), 8, r * (0.85 + R() * 0.35), r * (0.46 + R() * 0.2)]); if (R() < 0.75) B.push([s * r * (1.9 + R() * 0.35), 0, r * (0.6 + R() * 0.4), r * (0.2 + R() * 0.12)]); } }
+      else { const r = bank ? 66 + R() * 16 : 82 + R() * 22; B.push([0, bank ? 34 : 44, r * (bank ? 1.12 : 1), r]); const lang = R() < 0.5 ? -1 : 1; for (const s of [-1, 1]) { const zu = s === lang ? 0.8 : 0.66; let x = 0, q = r; for (let i = 0; i < 7 && q > 24; i++) { const n = q * (zu - 0.1 + R() * 0.24) * (bank && i === 1 ? 1.25 : 1); x += s * (q * 0.62 + n * 0.42) * (bank ? 1.18 : 1); B.push([x, n * (0.3 + R() * 0.25), n * (bank ? 1.35 : 1.12), n * (0.9 + R() * 0.2) * (bank ? 0.86 : 1)]); q = n; } } }
+      { const l = Math.min(...B.map((b) => b[0] - b[2])), r = Math.max(...B.map((b) => b[0] + b[2])), f = Math.min(1, 436 / (r - l)), m = 256 + (R() - 0.5) * (436 - (r - l) * f); for (const b of B) { b[0] = m + (b[0] - (l + r) / 2) * f; b[2] *= f; } }
       const buckel = ([x, y, a, b], dx = 0, dy = 0, k1 = 1) => { const o = x * 0.7; c.beginPath(); for (let i = 0; i <= 60; i++) { const w = (i / 60) * 6.2832, u = 1 + 0.035 * Math.sin(w * 5 + o) + 0.03 * Math.sin(w * 3 + o * 1.7) + 0.014 * Math.sin(w * 11 + o * 2.3); c.lineTo(X + x + dx + Math.cos(w) * a * k1 * u, base - y + dy + Math.sin(w) * b * k1 * u); } c.closePath(); c.fill(); };
-      const li = Math.min(...B.map((b) => b[0] - b[2])), re = Math.max(...B.map((b) => b[0] + b[2])), dick = linse ? 24 + R() * 8 : 22;
+      const li = Math.min(...B.map((b) => b[0] - b[2])), re = Math.max(...B.map((b) => b[0] + b[2])), dick = bank ? 30 : linse ? 24 + R() * 8 : 22;
       c.save(); c.beginPath(); c.rect(X + 2, Y + 2, 508, base - Y - 2 + (linse ? dick * 1.6 : 44)); c.clip();
       // Form: Buckel oberhalb der Grundlinie, darunter flacher, leicht welliger Bauch
       c.fillStyle = '#000'; c.save(); c.beginPath(); c.rect(X, Y, 512, base - Y + 1); c.clip(); for (const b of B) buckel(b); c.restore();
       c.beginPath(); for (let i = 0; i <= 80; i++) { const u = i / 80; c.lineTo(X + li + (re - li) * u, base - 1); } for (let i = 80; i >= 0; i--) { const u = i / 80, e = Math.pow(Math.sin(Math.PI * u), 0.5); c.lineTo(X + li + (re - li) * u, base + e * dick * (0.8 + 0.22 * Math.sin(u * 13 + k) + 0.14 * Math.sin(u * 29 + k * 2))); } c.closePath(); c.fill();
-      if (linse || k % 2) { c.fillRect(X + li - 22, base - 1, 80, 3); c.fillRect(X + re - 62, base + 4, 84, 3); } // ausgezogene Enden
+      if (linse || k % 2) for (const [x, s, y] of [[li, -1, 0], [re, 1, 3]]) { c.beginPath(); c.moveTo(X + x + s * 24, base + y); c.lineTo(X + x - s * 40, base + y - 5); c.lineTo(X + x - s * 52, base + y + 5); c.closePath(); c.fill(); } // spitz ausgezogene Enden
       // Licht: jede Kuppe hell, darunter ihr Schatten; vordere Buckel liegen davor
       c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#f00'; c.fillRect(X, Y, 512, 256); c.fillStyle = '#000';
       const tief = (x) => 1 + 0.16 * Math.sin(x * 0.041 + k) + 0.1 * Math.sin(x * 0.097 + k * 2); for (const b of B) { const q = [b[0], b[1], b[2] * 1.06, b[3] * 0.86]; buckel(q, b[2] * 0.1, b[3] * (linse ? 0.74 : 0.62) * tief(b[0])); }
-if (!linse && k % 3 === 0) { const b = B[0], q = [b[0] - b[2] * 0.45, b[1] * 0.25, b[2] * 0.5, b[3] * 0.2]; c.fillStyle = '#700000'; buckel(q); c.fillStyle = '#000'; buckel(q, q[2] * 0.14, q[3] * 0.5, 1.06); } // kleiner Bausch im Schatten
-      c.fillStyle = '#000'; c.fillRect(X, base + (linse ? 2 : -4), 512, 90);
-      // Unterseite laeuft in den Dunst aus (Haufen stark, Einzelwolken kaum)
-      c.globalCompositeOperation = 'destination-out'; const v = c.createLinearGradient(0, base - (linse ? 4 : 40), 0, base + (linse ? 60 : 30)); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, linse ? 'rgba(0,0,0,.4)' : k > 3 ? 'rgba(0,0,0,.55)' : 'rgba(0,0,0,1)'); c.fillStyle = v; c.fillRect(X, base - 40, 512, 130); c.restore();
+      if (!linse && k % 3 === 0) { const b = B[0], q = [b[0] - b[2] * 0.45, b[1] * 0.25, b[2] * 0.5, b[3] * 0.2]; c.fillStyle = '#700000'; buckel(q); c.fillStyle = '#000'; buckel(q, q[2] * 0.14, q[3] * 0.5, 1.06); } // kleiner Bausch im Schatten
+      c.fillStyle = '#000'; c.fillRect(X, base + (linse ? 2 : -4), 512, 90); c.restore(); // der Auslauf der Unterseite in den Dunst steht im Shader (WOLKE_FS)
     }
   }));
 }
+// Deckende Wolken: durchscheinende Teile werden mit der Himmelsfarbe dahinter gemischt, nicht mit der Wolke dahinter - Ueberlappungen bleiben sauber.
+// Nur ueber einer gemalten Wolkendecke (decke, beim Mischen zu Regen/Nacht) blenden sie wie gewohnt durch.
+const WOLKE_VS = 'attribute vec3 zelle; varying vec2 v, q; varying float o,y,z; void main(){ q=uv; z=zelle.x+3.*(4.-zelle.y); v=(uv+zelle.xy)/vec2(3.,5.); o=zelle.z; vec4 w=instanceMatrix*vec4(position,1.); y=normalize(w.xyz).y; gl_Position=projectionMatrix*modelViewMatrix*w; }';
+const WOLKE_FS = `varying vec2 v, q; varying float o,y,z; uniform sampler2D t; uniform vec3 hell,dunkel,dunst; uniform float k; uniform vec3 f[10]; uniform float h[10]; uniform vec4 decke;
+void main(){ vec4 a=texture2D(t,v); if(a.a<.004) discard; float l=a.r/max(a.a,.01); vec3 c=mix(dunkel,hell,clamp(l,0.,1.)); c=mix(c,dunst,.62*(1.-smoothstep(.015,.10,y)));
+  float e=degrees(asin(clamp(y,-1.,1.))); vec3 s=f[0]; for(int i=0;i<9;i++) s=mix(s,f[i+1],smoothstep(h[i],h[i+1],e));
+  float p=(1.-q.y)*256.; float aus=z>11.5?1.-.4*clamp((p-172.)/60.,0.,1.):z>6.5?1.-.4*clamp((p-146.)/64.,0.,1.):1.-(z>3.5?.55:1.)*clamp((p-146.)/70.,0.,1.);
+  float d=aus*o*k, u=clamp(decke.x*4.,0.,1.); gl_FragColor=vec4(mix(mix(s,c,d),c,u),a.a*mix(smoothstep(0.,.25,k),d,u)); }`;
 
 const HIMMEL_FS = `varying vec3 p; uniform vec3 f[10]; uniform float h[10]; uniform vec4 decke; uniform vec3 dh, dd; uniform float zug;
 float zf(vec2 q){ vec3 a=fract(vec3(q.xyx)*.1031); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
@@ -140,7 +148,7 @@ void main(){ vec3 n=normalize(p); float e=degrees(asin(clamp(n.y,-1.,1.))); vec3
     k=mix(k,dd,tief*decke.w); k=mix(k,mix(dh*.78,dh,smoothstep(.35,.7,r)),m*decke.z); }
   gl_FragColor=vec4(k,1.); }`;
 
-export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0, sonne = null, schatten = 26, karte = 3072 } = {}) {
+export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0, sonne = null, schatten = 26, karte = 3072, oben = 0 } = {}) {
   const M = stimmung(moodName);
   const g = new THREE.Group();
   const stufen = (Q) => { const v = Q.verlauf.map(([h, f]) => [h, bildfarbe(f, Q.look)]); while (v.length < 10) v.push([v[v.length - 1][0] + 1, v[v.length - 1][1].clone()]); return v; };
@@ -168,21 +176,20 @@ export function sky(scene, moodName, renderer, { clouds = 96, seed = 4, yaw = 0,
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(es, 0, 0.1, 2000).texture;
   scene.environmentIntensity = M.env;
-  // Wolken: ein einziges instanziertes Netz
+  // Wolken: ein einziges instanziertes Netz; oben: Zahl zusaetzlicher grosser Wolken hoch am Himmel (rundum, 14 bis 34 Grad ueber dem Horizont)
+  if (!(M.wolken[2] > 0.01)) oben = 0;
   const R = rng(seed), wg = new THREE.PlaneGeometry(1, 1), wm = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
-    uniforms: { t: { value: wolkenAtlas() }, hell: { value: bildfarbe(M.wolken[0], M.look) }, dunkel: { value: bildfarbe(M.wolken[1], M.look) }, k: { value: M.wolken[2] }, dunst: { value: v0[2][1].clone() } },
-    vertexShader: 'attribute vec3 zelle; varying vec2 v; varying float o; varying float y; void main(){ v=(uv+zelle.xy)/vec2(3.,4.); o=zelle.z; vec4 w=instanceMatrix*vec4(position,1.); y=normalize(w.xyz).y; gl_Position=projectionMatrix*modelViewMatrix*w; }',
-    fragmentShader: 'varying vec2 v; varying float o,y; uniform sampler2D t; uniform vec3 hell,dunkel,dunst; uniform float k; void main(){ vec4 a=texture2D(t,v); float l=a.a>.01?a.r/max(a.a,.01):0.; vec3 c=mix(dunkel,hell,clamp(l,0.,1.)); c=mix(c,dunst,.62*(1.-smoothstep(.015,.10,y))); gl_FragColor=vec4(c,a.a*o*k); }',
+    transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, vertexShader: WOLKE_VS, fragmentShader: WOLKE_FS,
+    uniforms: { t: { value: wolkenAtlas() }, hell: { value: bildfarbe(M.wolken[0], M.look) }, dunkel: { value: bildfarbe(M.wolken[1], M.look) }, k: { value: M.wolken[2] }, dunst: { value: v0[2][1].clone() }, f: u.f, h: u.h, decke: u.decke },
   });
-  const WI = new THREE.InstancedMesh(wg, wm, clouds), Z = new Float32Array(clouds * 3), O = new THREE.Object3D();
+  const WI = new THREE.InstancedMesh(wg, wm, clouds + oben), Z = new Float32Array((clouds + oben) * 3), O = new THREE.Object3D();
+  const setze = (j, a, el, s, f, deckung, links) => { O.position.set(Math.cos(a) * Math.cos(el) * 820, Math.sin(el) * 820, Math.sin(a) * Math.cos(el) * 820); O.lookAt(0, 0, 0); O.scale.set(s * (links ? 1 : -1), s * 0.5, 1); O.updateMatrix(); WI.setMatrixAt(j, O.matrix); Z.set([f % 3, 4 - ((f / 3) | 0), deckung], j * 3); };
   const plan = Array.from({ length: clouds }, (_, i) => { const art = i % 4 === 0 ? 0 : i % 4 === 1 ? 1 : 2; return { art, i, a: yaw + (i / clouds + R() * 0.02) * Math.PI * 2, r: [R(), R(), R()] }; }).sort((a, b) => b.art - a.art);
   plan.forEach((q, j) => {
     const gr = M.haufen || 1, linse = q.art === 0, el = linse ? 0.15 + q.r[0] * 0.11 : q.art === 1 ? 0.07 * gr + q.r[0] * (gr > 1 ? 0.12 : 0.03) : 0.026 + q.r[0] * 0.034, s = linse ? (62 + q.r[1] * q.r[1] * 130) * gr : q.art === 1 ? 210 + q.r[1] * 110 : 150 + q.r[1] * 130, f = linse ? 7 + (((q.i / 4) | 0) % 5) : (q.i * 5) % 7;
-    O.position.set(Math.cos(q.a) * Math.cos(el) * 820, Math.sin(el) * 820, Math.sin(q.a) * Math.cos(el) * 820);
-    O.lookAt(0, 0, 0); O.scale.set(s * (q.r[2] > 0.5 ? 1 : -1), s * 0.5, 1); O.updateMatrix(); WI.setMatrixAt(j, O.matrix);
-    Z.set([f % 3, 3 - ((f / 3) | 0), linse ? 0.93 : q.art === 1 ? 0.95 : 0.72], j * 3);
+    setze(j, q.a, el, s, f, linse ? 0.93 : q.art === 1 ? 0.95 : 0.72, q.r[2] > 0.5);
   });
+  { const S = rng(seed + 90); for (let i = 0; i < oben; i++) { const el = 0.25 + ((i * 0.618) % 1) * 0.33 + S() * 0.02, gross = i % 3 !== 1; setze(clouds + i, yaw + ((i + 0.5 * S()) / oben) * Math.PI * 2, el, (gross ? 200 + S() * 120 : 110 + S() * 60) * (1 - (el - 0.25) * 0.5), gross ? 12 + (((i * 2) / 3) | 0) % 3 : 7 + (i % 5), 0.95, S() > 0.5); } }
   wg.setAttribute('zelle', new THREE.InstancedBufferAttribute(Z, 3));
   WI.frustumCulled = false; WI.renderOrder = -8; WI.userData.kind = 'noink'; WI.visible = M.wolken[2] > 0.01;
   g.add(WI);

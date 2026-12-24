@@ -63,7 +63,7 @@ export function autobahn(R, o = {}) {
   // ---- Einzelstuecke an festen x ----
   const aus = []; P.werbetafeln = werbung.map((x, i) => { const g = werbetafel(W, tafeltext, { licht: dunkel }); g.position.set(x, 0, GZ + 5.2); g.rotation.y = -Math.PI / 2 - 0.32; O.dazu(g); aus.push([x - 9, x + 4, GZ + 2, GZ + 13]); return { gruppe: g, x, hinten: new V(x + 1.4, 0, GZ + 3.4), kante: new V(x - 0.4, 0, GZ + 1.6) }; });
   P.bruecken = bruecken.map((x) => { const g = bruecke(W); g.position.x = x; O.dazu(g); aus.push([x - 8, x + 8, -60, GZ + 26]); return { gruppe: g, x, unten: new V(x - 4.7, 5.15, 0), oben: new V(x, 6.5, 0) }; });
-  P.donutwagen = donut.map((x) => { const g = donutwagen(W, { nacht: dunkel }); g.position.set(x, 0, GZ + 4.4); g.rotation.y = Math.PI + 0.12; O.dazu(g); aus.push([x - 6, x + 6, GZ + 0.8, GZ + 13]); const B = new Bau(W); B.boden('kies', 11, 6.4, [x, 0.03, GZ + 4], { c: 0xd8cbb8 }); O.dazu(B.fertig({ schatten: false })); if (dunkel) { O.dazu(scheine([[x + 0.4, 2.0, GZ + 3.1, 1.8]], { farbe: 0xffc890, k: 0.5 })); } return { gruppe: g, x, theke: new V(x + 0.4, 0, GZ + 2.2) }; });
+  P.donutwagen = donut.map((x) => { const g = donutwagen(W, { nacht: dunkel }); g.position.set(x, 0, GZ + 4.4); g.rotation.y = Math.PI + 0.12; O.dazu(g); aus.push([x - 6, x + 6, GZ + 0.8, GZ + 13]); const B = new Bau(W); B.boden('kies', 11, 6.4, [x, 0.03, GZ + 4], { c: 0xd8cbb8 }); O.dazu(B.fertig({ schatten: false })); if (dunkel) { O.dazu(O.nachts(scheine([[x + 0.4, 2.0, GZ + 3.1, 1.8]], { farbe: 0xffc890, k: 0.5 }))); } return { gruppe: g, x, theke: new V(x + 0.4, 0, GZ + 2.2) }; });
   P.portale = portal.map((q) => { const [x, a, b] = Array.isArray(q) ? q : [q]; const g = schilderbruecke(W, a, b); g.position.x = x; O.dazu(g); return { gruppe: g, x }; });
   P.hutbaum = hutbaum.map((x) => { aus.push([x - 5, x + 5, GZ + 1, GZ + 12]); return hutbaumBei(O, x, GZ + 3.6); });
   P.streifenplatz = new V(20, 0, 7.0);
@@ -73,6 +73,7 @@ export function autobahn(R, o = {}) {
   // Nachts Laternen am Standstreifen (alle 48 m, wandern im Raster mit der Kamera)
   if (O.nacht) { const lb = new Bau(W), LP = [], G = new THREE.Group(); for (let i = -4; i <= 6; i++) LP.push(laterne(lb, [i * 48 + 30, 0, GZ + 0.95], Math.PI, { nacht: true, h: 8.6, arm: 3.2, c: 0x6a7080 })); const X0 = LP.map((q) => q[0]);
     G.add(lb.fertig({ schatten: false }), scheine(LP.map(([x, y, z]) => [x, y, z, 1.5]), { k: 0.62 }), lichtflecken(LP.flatMap(([x, , z]) => [[x, z - 2.2, 8.5], [x, z + 1.5, 5]]), { k: nass ? 0.2 : 0.3, y: 0.026 })); for (const [x, y, z] of LP) G.add(kegel([x, y, z], [x, 0, z - 0.8], 4.6, { k: nass ? 0.2 : 0.1 })); O.dazu(G);
+    for (const l of G.children) if (l.userData.anteil) O.nachts(l);
     O.takt.push((t, cam, c) => { const g = Math.round(c.x / 48) * 48; G.position.x = g; LP.forEach((q, i) => (q[0] = X0[i] + g)); }); O.lampenpool(LP, { k: 60, weite: 20 }); }
   if (nass) { const s = O.spiegelboden(420, 32, { p: [0, 0.02, -7.5], grund: 0.24, pfuetzen: 0.3 }); O.takt.push((t, cam, c) => { s.position.x = c.x; }); }
   return O;

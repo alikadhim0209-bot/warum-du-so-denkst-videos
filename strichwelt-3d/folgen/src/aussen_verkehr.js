@@ -40,7 +40,7 @@ export class Verkehr {
     this.weit = weit; this.g = new THREE.Group(); const R = rng(seed), N = Object.keys(ART), G = Object.fromEntries(N.map((a) => [a, []])); this.y = y;
     for (const s of spuren) for (let i = 0; i < s.n; i++) { const a = s.art || N[R() < 0.36 ? 0 : R() < 0.45 ? 1 : R() < 0.4 ? 2 : R() < 0.55 ? 3 : 4]; G[a].push({ s, x: ((i + 0.15 + R() * 0.7) / s.n) * 2 * weit, c: LACK[(R() * LACK.length) | 0], z: s.z + (R() - 0.5) * 0.3, dreh: s.v < 0 ? Math.PI : s.dreh ?? 0 }); }
     this.A = N.filter((a) => G[a].length).map((a) => { const B = wagenBau(O.W, a, { licht }), h = B.hoehe, v = B.vorn, g = vielfach(B, G[a].map((q) => ({ p: [0, -50, 0] }))); g.children.forEach((I) => { if (I.material.name === 'glanz') G[a].forEach((q, i) => I.setColorAt(i, new THREE.Color(q.c))); }); this.g.add(g); return { g, L: G[a], h, v }; });
-    if (licht) { this.S = scheine(this.A.flatMap((a) => a.L.flatMap(() => [[0, -50, 0, 1.1], [0, -50, 0, 1.1]])), { farbe: 0xfff0d8, k: O.nacht ? 0.8 : 0.55 }); this.g.add(this.S); }
+    if (licht) { this.S = O.nachts(scheine(this.A.flatMap((a) => a.L.flatMap(() => [[0, -50, 0, 1.1], [0, -50, 0, 1.1]])), { farbe: 0xfff0d8, k: O.nacht ? 0.8 : 0.55 })); this.g.add(this.S); }
     this.M = new THREE.Matrix4(); this.M2 = new THREE.Matrix4(); this.aus = [];
   }
   zeige(t, cx) {

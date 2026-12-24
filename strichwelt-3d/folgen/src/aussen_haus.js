@@ -28,7 +28,7 @@ export function fenster(B, x, y, z, b, h, { laden, licht = 0, quer = 1, laengs =
   if (licht) {
     B.kasten('leucht', [b, h, 0.02], [x, y, z + 0.075], { c: licht === 2 ? 0xffb35c : 0xffcf83, l: 1.35, farbe: undefined });
     const R = rng(seed * 77); // Vorhang als dunklere Bahnen
-    for (const s of [-1, 1]) B.kasten('leucht', [b * (0.16 + R() * 0.12), h, 0.012], [x + s * b * 0.4, y, z + 0.09], { c: 0xe08a3e, l: 0.9 });
+    for (const s of [-1, 1]) B.kasten('leucht', [b * (0.16 + R() * 0.12), h, 0.012], [x + s * b * 0.4, y, z + 0.09], { c: 0xe08a3e, l: 0.9, tag: 0x7288a8 });
   } else {
     B.kasten('glas', [b, h, 0.02], [x, y, z + 0.075], { c: glas });
     B.profil('glas', [[x - b * 0.42, y - h * 0.5], [x - b * 0.12, y - h * 0.5], [x + b * 0.42, y + h * 0.5], [x + b * 0.12, y + h * 0.5]], 0.004, { p: [0, 0, z + 0.086], c: 0x8fa6c4, id: 0 });
@@ -125,7 +125,7 @@ export function haus(B, o = {}) {
   });
   // ---- Rolltor (4 Felder) ----
   const FE = [], fh = TOR.h / 4;
-  for (let i = 0; i < 4; i++) { const b = new Bau(B.W); b.kasten('farbe', [TOR.b, fh - 0.012, 0.05], [0, 0, 0], { c: 0xf4f4f2 }); for (let k = 0; k < 4; k++) { const x = -TOR.b / 2 + ((k + 0.5) * TOR.b) / 4; if (i === 3) { b.kasten('farbe', [1.02, 0.42, 0.02], [x, 0, 0.03], { c: 0xffffff }); if (licht) b.kasten('leucht', [0.92, 0.33, 0.02], [x, 0, 0.036], { c: 0xffe6b0, l: 1.2 }); else { b.kasten('glas', [0.92, 0.33, 0.02], [x, 0, 0.036], { c: 0x93aece }); b.profil('glas', [[x - 0.34, -0.165], [x - 0.12, -0.165], [x + 0.3, 0.165], [x + 0.08, 0.165]], 0.003, { p: [0, 0, 0.047], c: 0xc2d6ee, id: 0 }); } b.kasten('farbe', [0.035, 0.33, 0.02], [x, 0, 0.048], { c: 0xffffff }); } else { b.kasten('farbe', [1.02, 0.42, 0.02], [x, 0, 0.024], { c: 0xe6e6ea }); b.kasten('farbe', [0.88, 0.29, 0.02], [x, 0, 0.034], { c: 0xffffff }); } } if (i === 0) b.kasten('metall', [0.26, 0.04, 0.04], [0, -0.1, 0.055], { c: 0x2a2a30 }); const g = b.fertig(); G.add(g); FE.push(g); }
+  for (let i = 0; i < 4; i++) { const b = new Bau(B.W); b.kasten('farbe', [TOR.b, fh - 0.012, 0.05], [0, 0, 0], { c: 0xf4f4f2 }); for (let k = 0; k < 4; k++) { const x = -TOR.b / 2 + ((k + 0.5) * TOR.b) / 4; if (i === 3) { b.kasten('farbe', [1.02, 0.42, 0.02], [x, 0, 0.03], { c: 0xffffff }); if (licht) b.kasten('leucht', [0.92, 0.33, 0.02], [x, 0, 0.036], { c: 0xffe6b0, l: 1.2, tag: 0x7f9cc0 }); else { b.kasten('glas', [0.92, 0.33, 0.02], [x, 0, 0.036], { c: 0x93aece }); b.profil('glas', [[x - 0.34, -0.165], [x - 0.12, -0.165], [x + 0.3, 0.165], [x + 0.08, 0.165]], 0.003, { p: [0, 0, 0.047], c: 0xc2d6ee, id: 0 }); } b.kasten('farbe', [0.035, 0.33, 0.02], [x, 0, 0.048], { c: 0xffffff }); } else { b.kasten('farbe', [1.02, 0.42, 0.02], [x, 0, 0.024], { c: 0xe6e6ea }); b.kasten('farbe', [0.88, 0.29, 0.02], [x, 0, 0.034], { c: 0xffffff }); } } if (i === 0) b.kasten('metall', [0.26, 0.04, 0.04], [0, -0.1, 0.055], { c: 0x2a2a30 }); const g = b.fertig(); G.add(g); FE.push(g); }
   H.tor = (u) => { const hub = clamp(u) * (TOR.h - 0.02); FE.forEach((g, i) => { const s = (i + 0.5) * fh + hub, ueber = s - (TOR.h - 0.02), q = clamp((ueber + fh * 0.5) / fh); if (ueber < -fh * 0.5) { g.position.set(TOR.x, s, -0.05); g.rotation.x = 0; } else { const w = (q * Math.PI) / 2; g.position.set(TOR.x, TOR.h - 0.02 - fh * 0.5 + Math.sin(w) * fh * 0.72, -0.05 - Math.max(0, ueber) - (1 - Math.cos(w)) * fh * 0.25); g.rotation.x = w; } }); return H; };
   H.tor(0);
   // ---- Haustuer ----

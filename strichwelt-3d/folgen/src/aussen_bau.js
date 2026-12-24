@@ -64,6 +64,17 @@ export const TEX = {
   tupfen: () => { if (T.tupfen) return T.tupfen; const t = canvasTex(512, 512, (c, w, h) => { c.fillStyle = 'rgb(128,128,120)'; c.fillRect(0, 0, w, h); const R = rng(31); for (let i = 0; i < 1500; i++) { const x = R() * w, y = R() * h, r = 9 + R() * 17, a = R() * 6.28; c.fillStyle = `rgb(${128 + (R() - 0.5) * 210},${128 + (R() - 0.5) * 210},${60 + R() * 195})`; for (const [dx, dy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { const R2 = rng(i * 7 + 1); c.beginPath(); for (let q = 0; q < 6; q++) { const b = a + q * 1.047, rr = r * (0.55 + R2() * 0.7) * (q % 3 === 0 ? 1.25 : 0.85); c.lineTo(x + dx + Math.cos(b) * rr, y + dy + Math.sin(b) * rr); } c.fill(); } } }, { repeat: [1, 1] }); t.colorSpace = THREE.NoColorSpace; return (T.tupfen = t); },
 };
 
+// ---------- Leuchtendes, das am Tag ausgeht ----------
+// Jede Ecke traegt neben ihrer Nachtfarbe (color) die Farbe bei Tag (tagf); aus = 0..1 blendet um (Ort.mische). Netze ohne tagf bleiben, wie sie sind.
+function leuchtstoff() {
+  const m = new THREE.MeshBasicMaterial({ vertexColors: true }), aus = { value: 0 }; m.userData.aus = aus;
+  m.onBeforeCompile = (s) => { s.uniforms.aus = aus; s.vertexShader = s.vertexShader.replace('void main() {', 'attribute vec3 tagf; varying vec3 vTagf; void main() { vTagf=tagf;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform float aus; varying vec3 vTagf; void main() {').replace('#include <color_fragment>', 'diffuseColor.rgb*=dot(vTagf,vec3(1.))<.0001?vColor.rgb:mix(vColor.rgb,vTagf,aus);'); };
+  return m;
+}
+const LAMPE = new THREE.Color(0xf2ecd8).multiplyScalar(0.92), GLAS = new THREE.Color(0x46607e);
+// Tagesfarbe aus der Nachtfarbe: helle Lampen werden zu weissem Lampenglas, warme Fenster zu dunklem Glas, alles andere wird nur gedeckelt
+function tagfarbe(r, g, b) { const h = Math.max(r, g, b, 1e-4), y = g / h, z = b / h; return h > 1.9 && y > 0.6 ? LAMPE : h > 0.85 && r === h && y > 0.4 && y < 0.72 && z < 0.3 ? GLAS : h > 0.95 ? { r: (r / h) * 0.95, g: y * 0.95, b: z * 0.95 } : { r, g, b }; }
+
 // ---------- Werkstoffe ----------
 // Alle Werkstoffe tragen Eckfarben, deshalb darf ein Netz beliebig viele Farben enthalten.
 export function werkstoffe(M) {
@@ -87,7 +98,7 @@ export function werkstoffe(M) {
     kies: ruhig(new S({ ...std, map: TEX.kies(), roughness: w ? 0.6 : 1 }), 'vec3(.55,.53,.5)', 0.42),
     hecke: new S({ ...std, map: TEX.hecke(), roughness: 1, envMapIntensity: 0.25 }),
     glas: new S({ ...std, roughness: 0.12, metalness: 0.1, envMapIntensity: n ? 0.8 : 1.5 }),
-    leucht: new THREE.MeshBasicMaterial({ vertexColors: true }),
+    leucht: leuchtstoff(),
   };
   for (const k in L) L[k].name = k;
   return L;
@@ -103,7 +114,7 @@ export class Bau {
     fn(this); this.lage = alt; return this;
   }
   // Geometrie aufnehmen. c Farbe (hex/Color), l Leuchtfaktor, id gemeinsame Kennung (keine Linie dazwischen)
-  geo(w, g, { c = 0xffffff, p, r, s, id, l = 1, uv = 'meter', farbe } = {}) {
+  geo(w, g, { c = 0xffffff, p, r, s, id, l = 1, uv = 'meter', farbe, tag } = {}) { // tag: Farbe bei Tag (nur 'leucht')
     g = g.index ? g.toNonIndexed() : g.clone();
     for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
     const n = g.attributes.position.count, P = g.attributes.position, N = g.attributes.normal, m = this.W[w];
@@ -121,6 +132,7 @@ export class Bau {
     if (farbe) for (let i = 0; i < n; i++) { farbe(_c, P.getX(i), P.getY(i), P.getZ(i), i); C.set([_c.r * l, _c.g * l, _c.b * l], i * 3); }
     else { _c.set(c); for (let i = 0; i < n; i++) C.set([_c.r * l, _c.g * l, _c.b * l], i * 3); }
     g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('kenn', new THREE.BufferAttribute(K, 1));
+    if (w === 'leucht') { const D = new Float32Array(n * 3), q = tag === undefined ? null : new THREE.Color(tag); for (let i = 0; i < n * 3; i += 3) { const d = q || tagfarbe(C[i], C[i + 1], C[i + 2]); D[i] = d.r; D[i + 1] = d.g; D[i + 2] = d.b; } g.setAttribute('tagf', new THREE.BufferAttribute(D, 3)); }
     if (!this.L.has(w)) this.L.set(w, []);
     this.L.get(w).push(g);
     return this;
