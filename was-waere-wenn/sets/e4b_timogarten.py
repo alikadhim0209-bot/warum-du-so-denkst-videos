@@ -393,7 +393,7 @@ def laterne(x, y, h=3.6, an=True, p=60):
     """Strassenlaterne mit Schaumstoff-Pulli (Kapitel "laterne")."""
     f = mat('#3b4770', .5)
     cyl(x, y, 0, .055, h, f)
-    dreh([(.12, 0), (.11, .06), (.125, .1), (.125, 1.72), (.1, 1.78), (.05, 1.78)], x, y, .04, mat('#f0d9a2', .95, noise=.12, noise_scale=14, bump=.3), 24)
+    dreh([(.12, 0), (.11, .06), (.125, .1), (.125, 1.72), (.1, 1.78), (.05, 1.78)], x, y, .04, mat('#62b57e', .95, noise=.12, noise_scale=14, bump=.3), 24)
     for z in (.32, .95, 1.55):
         cyl(x, y, z, .13, .06, mat('#d9dde8', .5), seg=24)
     cyl(x, y, h - .02, .07, .06, f, r2=.17)
