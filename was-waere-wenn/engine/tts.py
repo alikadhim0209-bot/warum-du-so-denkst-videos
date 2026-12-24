@@ -68,7 +68,8 @@ def load(f):
 
 def main():
     L = parse()
-    asyncio.run(synth(L))
+    eigen = lambda l: any(os.path.exists(os.path.join(OUT, 'eigene', l['id'] + e)) for e in ('.mp3', '.wav'))
+    asyncio.run(synth([l for l in L if not eigen(l)]))
     t, track, prev = .35, [], None
     for l in L:
         own = [os.path.join(OUT, 'eigene', l['id'] + e) for e in ('.mp3', '.wav')]
@@ -81,7 +82,10 @@ def main():
         act = np.abs(x)[np.abs(x) > .01]
         x *= .11 / max(1e-4, np.sqrt((act ** 2).mean()))
         n = int(.008 * SR); x[:n] *= np.linspace(0, 1, n); n = int(.04 * SR); x[-n:] *= np.linspace(1, 0, n)
-        if own:
+        oj = os.path.join(OUT, 'eigene', l['id'] + '.json')
+        if own and os.path.exists(oj):
+            words = [[w, max(0, p - a / SR), min(len(x) / SR, q - a / SR)] for w, p, q in json.load(open(oj))]
+        elif own:
             W = l['text'].split(); tot = sum(len(w) + 1.5 for w in W); c = 0; words = []
             for w in W:
                 words.append([w, c / tot * len(x) / SR, (c + len(w)) / tot * len(x) / SR]); c += len(w) + 1.5
