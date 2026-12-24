@@ -38,7 +38,8 @@ const inHand = (t) => t >= TA && (t < C.fall || t >= C.beide);
 const FT = D('FALL', .12), LANDE = FT + .46;   // Fall und Aufschlag
 
 // ------------------------------------------------------------ Spiel der Frau
-const armGriff = () => { const p = wp(a, 'LeftArm').lerp(wp(a, 'LeftForeArm'), .50); return { p: p.add(a.dir(-.062, -.030, .135, 'Spine2')), F: a.dir(.86, .22, -.42, 'Spine2'), N: a.dir(.30, -.05, -1, 'Spine2'), pol: a.rd(-.9, -.8, .75), fi: { f: [[14, 24, 14], [16, 26, 16], [18, 28, 16], [20, 30, 18]], d: [0, 8], s: 3 }, fest: true }; };
+// Rechte Hand umfasst den linken Oberarm: Handflaeche liegt vorn auf dem Aermel, Finger laufen aussen herum, Daumen innen
+const armGriff = () => { const A = wp(a, 'LeftArm'), B_ = wp(a, 'LeftForeArm'), ax = B_.clone().sub(A).normalize(), c = A.lerp(B_, .60), n = a.dir(.42, .05, .90, 'Spine2'); n.addScaledVector(ax, -n.dot(ax)).normalize(); const F = n.clone().cross(ax); if (F.dot(a.dir(1, 0, 0, 'Spine2')) < 0) F.negate(); F.addScaledVector(ax, -.22).normalize(); return { p: c.addScaledVector(n, .068).addScaledVector(F, -.070), F, N: n.clone().negate(), pol: a.rd(-.7, -.7, 1.3), fi: { f: [[34, 44, 26], [36, 46, 28], [38, 48, 28], [40, 48, 30]], d: [6, 14, 16], s: 3 }, fest: true }; };
 const KF = w.kiosk.front, gitterH = (x, y) => () => ({ p: v(x, y - .085, KF - .045), F: v(-.10, 1, .10), N: v(0, -.05, 1), pol: v(1, -1, -.3), fi: { f: [[10, 16, 10], [10, 16, 10], [12, 18, 10], [14, 20, 12]], d: [-6, 8], s: 7 }, fest: true });
 const schlaff = () => { const h = a.rd(.155, 0, .13).add(wp(a, 'Spine1')); return { p: h.add(v(0, -.02 + .004 * sin(a.t * 23), 0)), F: a.rd(-.25, -.35, 1), N: a.rd(-.25, 1, .35), pol: a.rd(.9, -1, -.4), fi: { f: [[18, 26, 16], [24, 32, 20], [28, 36, 22], [32, 38, 24]], d: [6, 16, 18], s: -1 }, takt: .6 }; };
 // linker Zeigefinger tippt 1, 1, 2 und Gruen. Fingerspitze ueber der Taste, beim Druck knapp ueber dem Glas
@@ -77,7 +78,7 @@ function stoff(q) {   // Mantelstoff an der Nadelspitze eindruecken
 }
 const RM = { emo: [[0, 'ruhig'], [C.geht, 'lauern', .8], [C.zwei, 'lauern', .25]], blick: [[0, v(.4, 1.6, -30)], [C.geht, () => a.kopfW], [C.zwei, () => a.kopfW], [w0('E7', 7, .1), v(-.46, 1.56, 4.74)]], links: [[0, spLauf, .01], [C.nah, spStich, .01], [C.au, spWeg, .01], [C.ruf, 'haengen', .01], [w0('E7', 5, -.1), () => greifM('Left')(), .9]], rechts: [[0, 'haengen'], [w0('E7', 8), () => greifM('Right')(), .9]], rumpf: [[0, [4, 0, 0, 0, 0, 0]], [C.zwei, [5, 0, 0, 0, 0, 0]]] };
 // die blaue Hand des Verfolgers, neben ihrer Schulter, ohne sie zu beruehren
-const greifM = (sd) => () => { const sg = sd === 'Left' ? 1 : -1; return sd === 'Right' ? { p: m.brust(sg * .27, .06, .42), F: m.dir(-sg * .12, .35, 1), N: m.dir(-sg * .75, -.45, 0), pol: m.rd(sg, -1, -.2), fi: 'gespreizt', takt: .8 } : { p: m.brust(sg * .28, -.02, .34), F: m.dir(-sg * .1, .25, 1), N: m.dir(-sg * .8, -.4, 0), pol: m.rd(sg, -1, -.2), fi: 'gespreizt', takt: .8 }; };
+const greifM = (sd) => () => { const sg = sd === 'Left' ? 1 : -1; return sd === 'Right' ? { p: m.brust(sg * .20, .20, .43), F: m.dir(-sg * .12, .35, 1), N: m.dir(-sg * .75, -.45, 0), pol: m.rd(sg, -1, -.2), fi: 'gespreizt', takt: .8 } : { p: m.brust(sg * .30, -.13, .33), F: m.dir(-sg * .1, .25, 1), N: m.dir(-sg * .8, -.4, 0), pol: m.rd(sg, -1, -.2), fi: 'gespreizt', takt: .8 }; };
 const reicht = (tief = 0) => () => ({ p: s.brust(-.13, .02 - tief, .43 + .012 * sin(s.t * 1.6)), F: s.dir(-.02, .10, 1), N: s.dir(.25, 1, -.02), pol: s.rd(-.7, -1, -.4), fi: { f: [[6, 10, 6], [8, 12, 8], [10, 14, 9], [13, 17, 10]], d: [-14, 4], s: 3 }, takt: .9 });
 const RS = { emo: [[0, 'freude', .8], [C.sani, 'freude', .8], [C.steig, 'freude', 1], [C.zwei, 'falsch', .9]], blick: [[0, () => a.kopfW]], rumpf: [[0, [5, 0, 0, 0, 0, 0]], [C.steig, [9, 0, 3, 0, 0, 0]], [C.zwei, [8, 0, 0, 0, 0, 0]]], links: [[0, 'haengen'], [D('S0', .1), 'ruhig', .7], [w0('S0', 4), 'haengen', .8], [w0('S0', 7, -.1), ['offen', {}], .6], [B('S0', .2), 'haengen', .8]], rechts: [[0, reicht(.05)], [C.steig, reicht()]] };
 // Passanten im Gedraenge
@@ -106,9 +107,9 @@ const SCH = [], E_ = (t0, wer, fn) => SCH.push([t0, Object.assign(fn, { wer })])
 E_(C.stich, { m: 1, p: 1 }, (t, u, q, X) => { const h = spOrt(t); cam([h.x + .17 - .02 * u, h.y + .15, h.z - .42 + .05 * u], [h.x - .015, h.y - .005, h.z], 38, .8); return { key: [h, [.5, .9, -.9], 1.05] }; });
 E_(C.rempel, { m: 1, p: 1 }, (t, u, q, X) => { const p = wp(a, 'LeftArm'); cam(V([p.x + .10, 1.40, X.F.z + 1.34], [p.x + .16, 1.40, X.F.z + 1.16], u), V([p.x + .03, 1.25, p.z], [p.x + .0, 1.32, p.z], u), 40, 1.6); return { key: [X.F, [-.25, .95, 1.25], 1.0] }; });
 E_(C.nah, { m: 1 }, (t, u, q, X) => { const c = armStelle(), z = c.c.clone().addScaledVector(c.n, .078), o = [.17, .18, -.35]; cam([z.x + o[0], z.y + o[1], z.z + o[2]], [z.x, z.y - .012, z.z], 34, .4); return { key: [z, [o[0] + .3, .9, o[2] * .9], 1.0] }; });
-E_(C.au, { m: 1, p: 1 }, (t, u, q, X) => nah(X.F, [.12, .02, 1.02], [.10, .02, .90], u, [.03, -.11, 0], 38, 1.8));
+E_(C.au, { m: 1, p: 1 }, (t, u, q, X) => nah(X.F, [0.175, 0.02, 1.08], [0.155, 0.02, 0.96], u, [0.085, -.11, 0], 38, 1.8));
 E_(C.hand, { m: 1 }, (t, u, q, X) => { const h = spr.position; cam(spKam(.14 - .02 * u, .46 - .06 * u, .20), [h.x, h.y - .01, h.z], 36, .8); return { key: [h, [-.7, 1.0, 1.0], 1.2] }; });
-E_(C.ruf, { m: 1, p: 1 }, (t, u, q, X) => vorS(X.F, 176, [.16, -.02, 1.18], [.12, -.02, .98], u, [0, -.12, 0], 40, 1.6));
+E_(C.ruf, { m: 1, p: 1 }, (t, u, q, X) => vorS(X.F, 176, [.21, -.02, 1.22], [.18, -.02, 1.06], u, [.055, -.13, 0], 40, 1.6));
 E_(C.weg, { m: 1, p: 1 }, (t, u, q, X) => { cam(V([.22, 1.66, X.F.z + .98], [.16, 1.62, X.F.z + .80], u), [.16, 1.28, -19], 40); return { key: [v(.3, 1, m.f.obj.position.z), [-1.2, 2.2, -2.2], 1.3], kant: .5 }; });
 E_(C.herz, { m: 1 }, (t, u, q, X) => vorS(X.F, 176, [-.14, .0, 1.05], [-.08, .0, .76], u, [0, -.05, 0], 36, 1.2));
 E_(C.wahl, {}, (t, u, q, X) => { const p = tel.position; cam(V([p.x - .05, p.y + .16, p.z - .19], [p.x - .035, p.y + .145, p.z - .175], u), [p.x, p.y - .012, p.z], 52, .8); return { key: [p, [-.8, 1.0, -.6], .8] }; });

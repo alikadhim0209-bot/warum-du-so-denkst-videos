@@ -141,7 +141,7 @@ def guertel(f, y, farbe, schnalle, h=.30):
     K = f.teile['kleidung']; n = 64; V = []; T = []; A = np.arange(n)*2*np.pi/n; D = np.c_[np.sin(A), np.cos(A)]; J, Ro = K[-2].V, K[-1].V
     q = J[(abs(J[:, 0]) < 2) & (abs(J[:, 1] - y) < .15)]; z0 = (q[:, 2].max() + q[:, 2].min())/2
     def umriss(P): C = P[abs(P[:, 0]) < 2][:, [0, 2]] - [0, z0]; tr = (C @ D.T).max(0); return np.min(np.where(D @ D.T > .05, tr[None]/np.maximum(D @ D.T, .05), 99), 1)
-    ob = umriss(J[(J[:, 1] > y + h/2 - .10) & (J[:, 1] < y + h/2 + .25)]) + .02; un = np.maximum(umriss(np.vstack([J, Ro])[(np.r_[J, Ro][:, 1] > y - h/2 - .06) & (np.r_[J, Ro][:, 1] < y + .02)]), ob - .02) + .02
+    ob = umriss(J[(J[:, 1] > y + h/2 - .10) & (J[:, 1] < y + h/2 + .25)]) + .06; un = np.maximum(umriss(np.vstack([J, Ro])[(np.r_[J, Ro][:, 1] > y - h/2 - .06) & (np.r_[J, Ro][:, 1] < y + .02)]), ob - .02) + .06
     rz = (ob[0] + un[0])/2
     for r_, yy in ((-.10, -h/2), (.03, -h/2), (.05, -h/2 + .04), (.05, h/2 - .04), (.03, h/2), (-.14, h/2)):
         k = yy/h + .5; R = un*(1-k) + ob*k
