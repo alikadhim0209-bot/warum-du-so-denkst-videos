@@ -5,7 +5,7 @@ module.exports = (S, T) => {
   // Schlange hinter dem Gelaender: keiner ruhig, solange das Talent bei Papa zu Hause ist; danach gaehnen die Naechsten
   const S8 = [['m3', -3.35, 3.75, -50], ['m9', -.15, 3.8, -110], ['m14', -4.5, 3.6, -40], ['m20', -5.6, 3.9, -30], ['m6', -1.75, 4.6, -90], ['m17', .9, 4.6, -120]].map(([n, x, y, blick], i) => ({ n, welt: [x, y], blick, saat: [4, 13, 7, 22, 9, 17][i] }));
   const schlange = (k, m, n = 6) => H.ruhe(k, S8.slice(0, n), m), KO = [2.7, 3.2], ko = (k, o = {}, n = 'koschel') => A(k, n, KO, -115, { emo: 'neutral', arms: { L: RUHT, R: RUHT }, ...o });
-  const hinten = k => H.leute(k, 41, 4, { x: [4.9, 7.2], y: [2.4, 3.3], blick: 90, abstand: 1.1 });
+  const hinten = k => H.leute(k, 41, 4, { x: [4.9, 7.2], y: [2.4, 3.3], blick: 90, abstand: 1.1, art: ['m2', 'm9', 'm14', 'm11'] });
 
   Z(1, 'KUALT.e2k4', k => { H.einblend(k, 'DONNERSTAG', { at: [440, 200], size: 125 }); const r = sitz(k, 'papa', P, { blick: -140, talk: false, emo: [[0, 'curious'], [1, 'confused']], look: [-.2, .7], pitch: .2, arms: { L: [-.05, .4, 'grip', 0, 'front', undefined, .7], R: [-.05, .44, 'grip', 0, 'front', undefined, .7] } }), m = [(r.handL[0] + r.handR[0]) / 2, (r.handL[1] + r.handR[1]) / 2]; H.an(k, r, m, 'e8b_dreher', { rot: [[0, 150], [.8, 205], [1.5, 160]], dy: -20, s: 1.3 }); }, { mood: 'gemuetlich' });
   H.bild([1, 'Er'], k => H.druck(k, { links: 'papa', rechts: 'du', talent: 'papa', t: .3, grund: 'kueche' }));
