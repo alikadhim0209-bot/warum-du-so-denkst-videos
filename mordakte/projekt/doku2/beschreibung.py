@@ -57,8 +57,8 @@ F={
  b=['Keine fremden Fotos. Alle Bilder sind eigene Animation.'],
  k='Hersh, Eden, Carmel, Almog, Alexander und Ori: Ich wollte, dass man in diesem Video zuerst ihre Namen hört. In diesem Krieg haben auf beiden Seiten sehr viele Familien Menschen verloren, und kein Leid macht das andere kleiner. Glaubst du, dass irgendwann alles aufgeklärt wird? Bitte schreibt respektvoll miteinander. Wenn du solche ruhigen Dokus wichtig findest, hilft mir ein Like, ein Abo oder ein geteilter Link. Danke, Ali',
  tags='Geiseln, Rafah, Doku, Hersh Goldberg-Polin, Recherche, Israel, Gaza, Mordakte')}
-GERM={'hauser','geiseln'}  # Filme mit Geraeusche-Sammlung
-MIT={'djatlow'}  # Filme mit Stimme
+GERM={'hauser','geiseln','flannan','somerton','zodiac','rafah'}  # Filme mit Geraeusche-Sammlung
+MIT={'djatlow','flannan','somerton','zodiac','hauser','rafah','geiseln'}  # Filme mit Stimme
 KA='Karten: Natural Earth, Terrain Tiles (Mapzen/AWS).'
 if __name__=='__main__':
     for d,x in F.items():

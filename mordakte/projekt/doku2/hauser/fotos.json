@@ -28,10 +28,13 @@
  },
  "30": "laminit",
  "31": "kreul",
- "32": [
-  "spiegel",
-  "geleit"
- ],
+ "32": {
+  "fb": [
+   "spiegel",
+   "geleit"
+  ],
+  "fk": 0.2
+ },
  "33": "grab",
  "34": {
   "fb": "grab",

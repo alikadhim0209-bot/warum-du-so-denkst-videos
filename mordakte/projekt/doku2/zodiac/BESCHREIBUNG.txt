@@ -30,7 +30,7 @@ Akten und Autotür: FBI, gemeinfrei
 Fahndungsplakat: Polizei San Francisco, Oktober 1969, gemeinfrei
 Über Wikimedia Commons, teils zugeschnitten
 
-Musik: KI-generiert mit Soundza. Sound effects: soundza.com
+Stimme: KI-Stimme (ElevenLabs). Geräusche: teils KI-generiert mit ElevenLabs. Musik: KI-generiert mit Soundza. Sound effects: soundza.com
 3D-Szenen: eigene Animation. Figuren: MakeHuman (CC0) / ara3d. Bewegungen: mocap.cs.cmu.edu (NSF EIA-0196217).
 Karten: Natural Earth, Terrain Tiles (Mapzen/AWS).
 
