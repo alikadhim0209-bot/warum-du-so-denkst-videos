@@ -43,9 +43,9 @@ export function stoff(f, { tx, sk = 1, bump = 0, gl = 18, sp = .05, env = 0, k =
 }
 const mk = (f, o) => merk(() => stoff(f, o));
 export const MT = {
-  eiche: mk('#7a4a26', { tx: 'holz', sk: .8, bump: .35, gl: 26, sp: .10 }), eicheDunkel: mk('#4a2a17', { tx: 'holz', sk: .9, bump: .35, gl: 30, sp: .12 }), buche: mk('#b98a55', { tx: 'holz', sk: .6, bump: .25, gl: 34, sp: .12 }), brett: mk('#8a7355', { tx: 'holz', sk: 1, bump: .9, gl: 8, sp: .03 }),
-  messing: mk('#8a6526', { tx: 'lack', sk: .5, gl: 70, sp: .55, env: .30 }), chrom: mk('#6f757b', { tx: 'lack', sk: .5, gl: 90, sp: .6, env: .32 }), stahl: mk('#5d646a', { tx: 'lack', sk: .7, bump: .4, gl: 40, sp: .25, env: .06 }), eisen: mk('#26282b', { tx: 'lack', sk: .6, bump: .5, gl: 24, sp: .14 }), rohr: mk('#8d8a80', { tx: 'rost', sk: .9, bump: 1.5, gl: 16, sp: .10 }),
-  weissLack: mk('#cfc9b8', { tx: 'lack', sk: 1.1, bump: .5, gl: 36, sp: .14 }), porzellan: mk('#e8e4da', { gl: 80, sp: .35, env: .08 }), wachs: mk('#eadfc4', { gl: 30, sp: .12, glimm: '#8a4a18' }), gummi: mk('#17171a', { gl: 10, sp: .04 }), papier: mk('#e4dcc6', { tx: 'putz', sk: .6, gl: 4, sp: .01, seite: THREE.DoubleSide }), schwarz: mk('#08080a', { gl: 4, sp: .01 }),
+  eiche: mk('#7a4a26', { tx: 'holz', sk: .8, bump: .35, gl: 26, sp: .035 }), eicheDunkel: mk('#4a2a17', { tx: 'holz', sk: .9, bump: .35, gl: 30, sp: .03 }), buche: mk('#b98a55', { tx: 'holz', sk: .6, bump: .25, gl: 34, sp: .05 }), brett: mk('#8a7355', { tx: 'holz', sk: 1, bump: .9, gl: 8, sp: .03 }),
+  messing: mk('#8a6526', { tx: 'lack', sk: .5, gl: 70, sp: .55, env: .30 }), chrom: mk('#6f757b', { tx: 'lack', sk: .5, gl: 90, sp: .6, env: .32 }), stahl: mk('#5d646a', { tx: 'lack', sk: .7, bump: .4, gl: 40, sp: .25, env: .06 }), eisen: mk('#26282b', { tx: 'lack', sk: .6, bump: .3, gl: 24, sp: .06 }), rohr: mk('#8d8a80', { tx: 'rost', sk: .9, bump: .5, gl: 16, sp: .05 }),
+  weissLack: mk('#cfc9b8', { tx: 'lack', sk: 1.1, bump: .3, gl: 36, sp: .07 }), porzellan: mk('#e8e4da', { gl: 80, sp: .35, env: .08 }), wachs: mk('#eadfc4', { gl: 30, sp: .12, glimm: '#8a4a18' }), gummi: mk('#17171a', { gl: 10, sp: .04 }), papier: mk('#e4dcc6', { tx: 'putz', sk: .6, gl: 4, sp: .01, seite: THREE.DoubleSide }), schwarz: mk('#08080a', { gl: 4, sp: .01 }),
 };
 
 // ---------------------------------------------------------------- Geometrie
