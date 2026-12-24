@@ -87,7 +87,7 @@ for k, z, s in SATZ:
 # Rueckblende: drei alte Tonstellen, je 4 s (RUECKBLENDE darf auch drei Zeiten enthalten)
 RB = E['RUECKBLENDE'] if len(E['RUECKBLENDE']) == 3 else [e('RUECKBLENDE', i*3.1) for i in range(3)]
 RUECK = [(RB[0] + 1.6, 'Für mich auch', 'felix', 0, .85, None), (RB[1] + .05, 'Zeig mal', 'felix', 0, .85, None), (RB[2], 'Ich war auch', 'felix', 0, .85, None), (P.get('ton', {}).get('HALLO', RB[2] + 2.7) + .15, 'Dann rufen wir', 'steffi', 4, .34, 1500)]   # Versatz wie im Bild; zuletzt ihr Rufen, fern
-for t, q, wer, w, g, hi in RUECK: z = satz(q); a = z['w'][w]['a'] - .04; x = raute(SPUR[wer][int(a*SR):int((z['b'] + .06)*SR)], .02, .04); leg(st, t, filt(x, 200, hi) if hi else x, g, 0, 'aula', 2.6)
+for t, q, wer, w, g, hi in RUECK: z = satz(q); a = z['w'][w]['a'] - .04; x = raute(SPUR[wer][int(a*SR):int((z['b'] + .06)*SR)], .02, .04); leg(st, t, filt(x, 200, hi) if hi else x, g, 0, 'klasse' if q == 'Ich war auch' else 'aula', 2.6)
 h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.sum(), 'same')); duck = 1 - np.clip(h/.055, 0, 1); duck = np.interp(np.arange(N), np.arange(len(duck))*48, duck).astype(F4)[:, None]   # 1 = niemand spricht
 # ---------------------------------------------------------------- Grundton der Orte
 GR = {'aula': [('regen_fenster', .070, 200, 6000), ('wind', .030, 80, 700)], 'morgen': [('wind', .030, 80, 900)], 'flur': [('regen_fenster', .042, 150, 2600), ('wind', .050, 80, 800)], 'klasse': [('regen_fenster', .055, 200, 4500), ('neonroehre', .012, 90, 5000)], 'treppe': [('keller_raumton', .05, 40, 3000), ('wind', .030, 60, 400)], 'gang': [('keller_raumton', .070, 40, 5000)], 'keller': [('keller_raumton', .075, 40, 5000)], 'schwarz': []}
