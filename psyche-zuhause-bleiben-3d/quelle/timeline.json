@@ -1,0 +1,843 @@
+{
+ "total": 277.490125,
+ "secs": [
+  {
+   "name": "hook",
+   "start": 0.25,
+   "end": 31.97,
+   "cost": 4.02,
+   "phr": [
+    {
+     "t": "31. Dezember,",
+     "s": 0.25,
+     "e": 1.645
+    },
+    {
+     "t": "kurz vor acht.",
+     "s": 2.125,
+     "e": 2.875
+    },
+    {
+     "t": "Dein Handy leuchtet:",
+     "s": 3.7,
+     "e": 4.56
+    },
+    {
+     "t": "„Wo bleibst du?",
+     "s": 4.915,
+     "e": 5.635
+    },
+    {
+     "t": "Alle sind schon da!“",
+     "s": 5.795,
+     "e": 6.685
+    },
+    {
+     "t": "Und du?",
+     "s": 7.55,
+     "e": 7.91
+    },
+    {
+     "t": "Du sitzt in deiner besten Jogginghose auf dem Sofa und spürst nur eins:",
+     "s": 8.585,
+     "e": 12.7
+    },
+    {
+     "t": "Erleichterung.",
+     "s": 13.32,
+     "e": 13.97
+    },
+    {
+     "t": "Und direkt danach das schlechte Gewissen.",
+     "s": 14.51,
+     "e": 16.83
+    },
+    {
+     "t": "Ist das noch normal?",
+     "s": 17.655,
+     "e": 18.55
+    },
+    {
+     "t": "Kurze Antwort:",
+     "s": 19.285,
+     "e": 20.005
+    },
+    {
+     "t": "ja.",
+     "s": 20.64,
+     "e": 20.85
+    },
+    {
+     "t": "Die lange ist viel spannender.",
+     "s": 21.525,
+     "e": 23.17
+    },
+    {
+     "t": "Denn es gibt sieben typische Zeichen für Menschen,",
+     "s": 23.6,
+     "e": 26.075
+    },
+    {
+     "t": "die gerne zu Hause bleiben.",
+     "s": 26.415,
+     "e": 27.595
+    },
+    {
+     "t": "Zähl mit.",
+     "s": 28.16,
+     "e": 28.645
+    },
+    {
+     "t": "Zeichen fünf verwechseln fast alle mit Arroganz.",
+     "s": 29.155,
+     "e": 31.97
+    }
+   ]
+  },
+  {
+   "name": "exp",
+   "start": 33.04,
+   "end": 59.985,
+   "cost": 2.47,
+   "phr": [
+    {
+     "t": "Zuerst ein Experiment.",
+     "s": 33.04,
+     "e": 34.59
+    },
+    {
+     "t": "2014 setzten Forscher Menschen allein in einen leeren Raum.",
+     "s": 35.595,
+     "e": 39.665
+    },
+    {
+     "t": "Kein Handy,",
+     "s": 40.18,
+     "e": 40.74
+    },
+    {
+     "t": "kein Buch.",
+     "s": 40.875,
+     "e": 41.29
+    },
+    {
+     "t": "Fünfzehn Minuten,",
+     "s": 41.87,
+     "e": 42.842
+    },
+    {
+     "t": "nur sie und ihre Gedanken.",
+     "s": 42.842,
+     "e": 44.315
+    },
+    {
+     "t": "Und ein Knopf.",
+     "s": 44.805,
+     "e": 45.96
+    },
+    {
+     "t": "Wer ihn drückte,",
+     "s": 46.575,
+     "e": 47.382
+    },
+    {
+     "t": "bekam einen Stromschlag.",
+     "s": 47.382,
+     "e": 48.58
+    },
+    {
+     "t": "Zwölf von achtzehn Männern drückten ihn.",
+     "s": 49.27,
+     "e": 51.345
+    },
+    {
+     "t": "Freiwillig.",
+     "s": 51.71,
+     "e": 52.315
+    },
+    {
+     "t": "Bei den Frauen war es jede vierte.",
+     "s": 52.825,
+     "e": 54.165
+    },
+    {
+     "t": "So schwer fällt es vielen,",
+     "s": 55.315,
+     "e": 56.502
+    },
+    {
+     "t": "mit sich allein zu sein.",
+     "s": 56.502,
+     "e": 57.6
+    },
+    {
+     "t": "Du nennst das:",
+     "s": 58.385,
+     "e": 59.11
+    },
+    {
+     "t": "Samstagabend.",
+     "s": 59.3,
+     "e": 59.985
+    }
+   ]
+  },
+  {
+   "name": "z1",
+   "start": 61.055,
+   "end": 86.35,
+   "cost": 2.56,
+   "phr": [
+    {
+     "t": "Zeichen eins:",
+     "s": 61.055,
+     "e": 61.87
+    },
+    {
+     "t": "Dein Akku leert sich erst später.",
+     "s": 62.28,
+     "e": 63.985
+    },
+    {
+     "t": "Auf der Party bist du gut drauf.",
+     "s": 64.78,
+     "e": 66.18
+    },
+    {
+     "t": "Du redest,",
+     "s": 66.47,
+     "e": 67.188
+    },
+    {
+     "t": "du lachst,",
+     "s": 67.188,
+     "e": 67.905
+    },
+    {
+     "t": "alles echt.",
+     "s": 68.125,
+     "e": 68.705
+    },
+    {
+     "t": "Aber ein paar Stunden danach bist du platt.",
+     "s": 69.11,
+     "e": 71.675
+    },
+    {
+     "t": "Genau das fand eine finnische Studie:",
+     "s": 72.445,
+     "e": 74.385
+    },
+    {
+     "t": "Wer gesellig war,",
+     "s": 74.71,
+     "e": 76.01
+    },
+    {
+     "t": "fühlte sich im Moment besser,",
+     "s": 76.115,
+     "e": 77.805
+    },
+    {
+     "t": "und etwa drei Stunden später müder.",
+     "s": 78.205,
+     "e": 80.13
+    },
+    {
+     "t": "Und zwar Introvertierte und Extravertierte.",
+     "s": 80.6,
+     "e": 83.085
+    },
+    {
+     "t": "Du bildest dir das also nicht ein.",
+     "s": 83.7,
+     "e": 85.0
+    },
+    {
+     "t": "Das ist eins.",
+     "s": 85.74,
+     "e": 86.35
+    }
+   ]
+  },
+  {
+   "name": "z2",
+   "start": 87.07,
+   "end": 105.615,
+   "cost": 18.79,
+   "phr": [
+    {
+     "t": "Zeichen zwei:",
+     "s": 87.07,
+     "e": 88.075
+    },
+    {
+     "t": "Absagen sind Geschenke.",
+     "s": 88.615,
+     "e": 90.22
+    },
+    {
+     "t": "Das Telefon klingelt.",
+     "s": 90.86,
+     "e": 92.03
+    },
+    {
+     "t": "„Du,",
+     "s": 92.205,
+     "e": 92.344
+    },
+    {
+     "t": "ich schaffe es heute leider nicht.“",
+     "s": 92.344,
+     "e": 93.71
+    },
+    {
+     "t": "Du sagst:",
+     "s": 94.205,
+     "e": 95.67
+    },
+    {
+     "t": "„Ach,",
+     "s": 96.545,
+     "e": 96.587
+    },
+    {
+     "t": "wie schade!“",
+     "s": 96.587,
+     "e": 96.695
+    },
+    {
+     "t": "Und innerlich tanzt du Polonaise durchs Wohnzimmer.",
+     "s": 96.785,
+     "e": 98.82
+    },
+    {
+     "t": "Das heißt nicht,",
+     "s": 99.435,
+     "e": 100.65
+    },
+    {
+     "t": "dass du den Menschen nicht magst.",
+     "s": 100.65,
+     "e": 103.115
+    },
+    {
+     "t": "Du hast nur gerade einen ganzen Abend zurückbekommen.",
+     "s": 103.205,
+     "e": 104.195
+    },
+    {
+     "t": "Das ist zwei.",
+     "s": 105.045,
+     "e": 105.615
+    }
+   ]
+  },
+  {
+   "name": "z3",
+   "start": 106.3,
+   "end": 131.64,
+   "cost": 1.84,
+   "phr": [
+    {
+     "t": "Zeichen drei:",
+     "s": 106.3,
+     "e": 107.005
+    },
+    {
+     "t": "Dir fehlen nicht Menschen.",
+     "s": 107.625,
+     "e": 108.88
+    },
+    {
+     "t": "Dir fehlt Ruhe.",
+     "s": 109.415,
+     "e": 110.18
+    },
+    {
+     "t": "Einsamkeit kennt jeder.",
+     "s": 111.475,
+     "e": 112.575
+    },
+    {
+     "t": "Aber es gibt auch das Gegenteil:",
+     "s": 113.095,
+     "e": 114.42
+    },
+    {
+     "t": "zu wenig Zeit für dich allein.",
+     "s": 114.77,
+     "e": 116.31
+    },
+    {
+     "t": "Der Psychologe Robert Coplan gab diesem Gefühl 2019 sogar einen Namen:",
+     "s": 117.2,
+     "e": 120.865
+    },
+    {
+     "t": "Aloneliness.",
+     "s": 121.28,
+     "e": 122.15
+    },
+    {
+     "t": "Und je stärker es ist,",
+     "s": 122.89,
+     "e": 123.77
+    },
+    {
+     "t": "desto gestresster sind die Menschen.",
+     "s": 124.095,
+     "e": 125.28
+    },
+    {
+     "t": "Wenn du nach drei Tagen Familienbesuch im Bad sitzt,",
+     "s": 126.255,
+     "e": 128.81
+    },
+    {
+     "t": "nur um kurz allein zu sein:",
+     "s": 128.91,
+     "e": 130.275
+    },
+    {
+     "t": "Das ist drei.",
+     "s": 130.745,
+     "e": 131.64
+    }
+   ]
+  },
+  {
+   "name": "z4",
+   "start": 132.36,
+   "end": 156.14,
+   "cost": 2.28,
+   "phr": [
+    {
+     "t": "Zeichen vier:",
+     "s": 132.36,
+     "e": 133.3
+    },
+    {
+     "t": "Du hast einen Platz.",
+     "s": 134.05,
+     "e": 135.53
+    },
+    {
+     "t": "Nicht irgendeinen.",
+     "s": 136.225,
+     "e": 137.005
+    },
+    {
+     "t": "Deinen.",
+     "s": 137.485,
+     "e": 137.755
+    },
+    {
+     "t": "Diese Sofaecke,",
+     "s": 138.57,
+     "e": 139.52
+    },
+    {
+     "t": "diese Tasse,",
+     "s": 140.035,
+     "e": 140.705
+    },
+    {
+     "t": "diese Lampe.",
+     "s": 141.405,
+     "e": 141.925
+    },
+    {
+     "t": "Draußen musst du ständig reagieren:",
+     "s": 142.785,
+     "e": 144.955
+    },
+    {
+     "t": "auf Lärm,",
+     "s": 145.3,
+     "e": 145.88
+    },
+    {
+     "t": "auf Blicke,",
+     "s": 146.04,
+     "e": 146.515
+    },
+    {
+     "t": "auf Smalltalk.",
+     "s": 146.925,
+     "e": 147.655
+    },
+    {
+     "t": "Hier bestimmst du alles selbst.",
+     "s": 148.415,
+     "e": 149.705
+    },
+    {
+     "t": "Deshalb klingt der Satz „Ich bin gerade in der Gegend“ für dich wie eine Drohung.",
+     "s": 150.225,
+     "e": 154.61
+    },
+    {
+     "t": "Das ist vier.",
+     "s": 155.43,
+     "e": 156.14
+    }
+   ]
+  },
+  {
+   "name": "z5",
+   "start": 156.825,
+   "end": 179.62,
+   "cost": 2.4,
+   "phr": [
+    {
+     "t": "Zeichen fünf,",
+     "s": 156.825,
+     "e": 157.535
+    },
+    {
+     "t": "das mit der Arroganz:",
+     "s": 157.91,
+     "e": 158.935
+    },
+    {
+     "t": "Dein Kreis ist klein.",
+     "s": 159.49,
+     "e": 160.6
+    },
+    {
+     "t": "Du kennst viele,",
+     "s": 160.98,
+     "e": 161.748
+    },
+    {
+     "t": "aber du vertraust wenigen.",
+     "s": 161.748,
+     "e": 162.98
+    },
+    {
+     "t": "Von außen wirkt das kühl.",
+     "s": 163.505,
+     "e": 164.645
+    },
+    {
+     "t": "In Wahrheit teilst du deine Kraft gut ein.",
+     "s": 165.065,
+     "e": 167.27
+    },
+    {
+     "t": "Der Forscher Robin Dunbar schätzt den engsten Kreis eines Menschen auf etwa fünf Personen.",
+     "s": 168.03,
+     "e": 172.395
+    },
+    {
+     "t": "Nicht fünfzig.",
+     "s": 173.025,
+     "e": 173.495
+    },
+    {
+     "t": "Fünf.",
+     "s": 174.005,
+     "e": 174.35
+    },
+    {
+     "t": "Du hast also nicht zu wenige Freunde.",
+     "s": 174.665,
+     "e": 176.73
+    },
+    {
+     "t": "Du nennst nur nicht jeden Bekannten so.",
+     "s": 176.94,
+     "e": 178.415
+    },
+    {
+     "t": "Das ist fünf.",
+     "s": 179.08,
+     "e": 179.62
+    }
+   ]
+  },
+  {
+   "name": "z6",
+   "start": 180.34,
+   "end": 204.155,
+   "cost": 4.82,
+   "phr": [
+    {
+     "t": "Zeichen sechs:",
+     "s": 180.34,
+     "e": 181.945
+    },
+    {
+     "t": "Du konntest das schon als Kind.",
+     "s": 182.765,
+     "e": 184.13
+    },
+    {
+     "t": "Stundenlang bauen,",
+     "s": 184.49,
+     "e": 186.017
+    },
+    {
+     "t": "malen,",
+     "s": 186.017,
+     "e": 186.554
+    },
+    {
+     "t": "träumen.",
+     "s": 186.554,
+     "e": 187.255
+    },
+    {
+     "t": "Bis jemand die Tür aufriss:",
+     "s": 187.9,
+     "e": 189.315
+    },
+    {
+     "t": "„Geh doch mal raus zu den anderen!“",
+     "s": 189.485,
+     "e": 190.81
+    },
+    {
+     "t": "Der Kinderarzt Donald Winnicott sah das schon 1958 anders.",
+     "s": 191.815,
+     "e": 195.59
+    },
+    {
+     "t": "Für ihn war es ein Zeichen von Reife,",
+     "s": 195.86,
+     "e": 198.37
+    },
+    {
+     "t": "allein sein zu können.",
+     "s": 198.58,
+     "e": 199.53
+    },
+    {
+     "t": "Du warst nicht komisch.",
+     "s": 200.17,
+     "e": 201.095
+    },
+    {
+     "t": "Du warst früh dran.",
+     "s": 201.715,
+     "e": 202.505
+    },
+    {
+     "t": "Das ist sechs.",
+     "s": 203.275,
+     "e": 204.155
+    }
+   ]
+  },
+  {
+   "name": "z7",
+   "start": 204.875,
+   "end": 226.655,
+   "cost": 1.79,
+   "phr": [
+    {
+     "t": "Zeichen sieben ist das wichtigste:",
+     "s": 204.875,
+     "e": 207.14
+    },
+    {
+     "t": "Du bleibst nicht zu Hause,",
+     "s": 208.005,
+     "e": 209.165
+    },
+    {
+     "t": "weil du musst.",
+     "s": 209.165,
+     "e": 209.8
+    },
+    {
+     "t": "Sondern weil du willst.",
+     "s": 210.365,
+     "e": 211.26
+    },
+    {
+     "t": "2022 zeigte eine Studie:",
+     "s": 212.465,
+     "e": 215.0
+    },
+    {
+     "t": "Ob jemand das Alleinsein wirklich genießt,",
+     "s": 215.43,
+     "e": 217.795
+    },
+    {
+     "t": "hängt nicht daran,",
+     "s": 218.235,
+     "e": 219.036
+    },
+    {
+     "t": "wie introvertiert er ist.",
+     "s": 219.036,
+     "e": 220.14
+    },
+    {
+     "t": "Es hängt daran,",
+     "s": 220.76,
+     "e": 221.519
+    },
+    {
+     "t": "ob er nach seinen eigenen Werten lebt,",
+     "s": 221.519,
+     "e": 223.405
+    },
+    {
+     "t": "statt nach dem Druck der anderen.",
+     "s": 223.57,
+     "e": 224.825
+    },
+    {
+     "t": "Das ist sieben.",
+     "s": 225.695,
+     "e": 226.655
+    }
+   ]
+  },
+  {
+   "name": "grenze",
+   "start": 227.685,
+   "end": 253.54,
+   "cost": 1.37,
+   "phr": [
+    {
+     "t": "Und jetzt der Teil,",
+     "s": 227.685,
+     "e": 228.541
+    },
+    {
+     "t": "den solche Videos gern weglassen.",
+     "s": 228.541,
+     "e": 230.01
+    },
+    {
+     "t": "In Chicago sollten Pendler im Zug mit Fremden reden.",
+     "s": 230.675,
+     "e": 233.775
+    },
+    {
+     "t": "Erwartet wurde:",
+     "s": 234.2,
+     "e": 234.88
+    },
+    {
+     "t": "furchtbar.",
+     "s": 235.215,
+     "e": 235.755
+    },
+    {
+     "t": "In Wahrheit hatten genau sie die schönere Fahrt.",
+     "s": 236.24,
+     "e": 239.19
+    },
+    {
+     "t": "Menschen tun uns oft besser,",
+     "s": 240.105,
+     "e": 241.303
+    },
+    {
+     "t": "als wir denken.",
+     "s": 241.303,
+     "e": 241.955
+    },
+    {
+     "t": "Also frag dich:",
+     "s": 242.66,
+     "e": 243.42
+    },
+    {
+     "t": "Kommst du aufgeladen wieder raus?",
+     "s": 244.0,
+     "e": 245.675
+    },
+    {
+     "t": "Dann ist es ein Zuhause.",
+     "s": 246.205,
+     "e": 247.26
+    },
+    {
+     "t": "Oder wird die Tür jede Woche schwerer?",
+     "s": 247.92,
+     "e": 249.615
+    },
+    {
+     "t": "Dann ist es ein Versteck.",
+     "s": 250.225,
+     "e": 251.285
+    },
+    {
+     "t": "Und dann darfst du dir Hilfe holen.",
+     "s": 251.88,
+     "e": 253.54
+    }
+   ]
+  },
+  {
+   "name": "schluss",
+   "start": 254.61,
+   "end": 276.77,
+   "cost": 1.94,
+   "phr": [
+    {
+     "t": "Wenn also um Mitternacht alle draußen frieren,",
+     "s": 254.61,
+     "e": 257.545
+    },
+    {
+     "t": "und du stehst drinnen mit Tee am Fenster,",
+     "s": 258.28,
+     "e": 260.59
+    },
+    {
+     "t": "dann verpasst du nichts.",
+     "s": 261.485,
+     "e": 262.35
+    },
+    {
+     "t": "Du bist genau da,",
+     "s": 263.06,
+     "e": 264.175
+    },
+    {
+     "t": "wo du sein willst.",
+     "s": 264.535,
+     "e": 265.34
+    },
+    {
+     "t": "Wie viele Zeichen waren es bei dir?",
+     "s": 266.185,
+     "e": 267.645
+    },
+    {
+     "t": "Schreib nur die Zahl in die Kommentare.",
+     "s": 268.505,
+     "e": 269.93
+    },
+    {
+     "t": "Und schick das Video dem einen Menschen,",
+     "s": 270.86,
+     "e": 272.645
+    },
+    {
+     "t": "der heute auch nicht kommt.",
+     "s": 273.015,
+     "e": 273.935
+    },
+    {
+     "t": "Guten Rutsch.",
+     "s": 274.9,
+     "e": 275.44
+    },
+    {
+     "t": "Auf dem Sofa.",
+     "s": 276.225,
+     "e": 276.77
+    }
+   ]
+  }
+ ]
+}
