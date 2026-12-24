@@ -25,6 +25,7 @@ export function s1(R, plan) {
   const km = (t) => 9000 + 303000 * (1 - an(t, -0.15, tS - 0.25)) ** 1.15;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const rast = 1 - sm(t, tS - 0.4, tS - 0.2);
+    c.gruppe.position.set(-3.4, 0.03 + 0.004 * rast * Math.sin(t * 90), 10.2); c.gruppe.updateMatrixWorld(true);
     cam.stelle([
       [0, w(-0.285, 1.075, -0.13), w(-0.292, 0.945, -0.56), 60], [0.64, w(-0.27, 1.09, -0.05), w(-0.292, 0.95, -0.56), 63],
       [0.92, w(1.1, 1.21, -0.22), w(-0.12, 1.1, -0.17), 75, 'raus'], [tS - 0.08, w(1.0, 1.21, -0.2), w(-0.14, 1.11, -0.15), 72, 'linear'],
