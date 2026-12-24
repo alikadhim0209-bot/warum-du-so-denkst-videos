@@ -47,3 +47,16 @@ if ANSICHT == 'a':
 if ANSICHT == 'b':
     L('cb5', ((-1.7, -2.6, 1.3), (1.15, 1.5, 1.12), 28), ((-.6, -2.9, 1.35), (.75, 1.5, 1.12), 28), ((.5, -2.95, 1.4), (.35, 1.5, 1.12), 28))  # vor dem Laden
     L('cb6', ((1.9, -1.75, 1.45), (.05, .9, 1.22), 30))                                                   # Wache/Zeuge (steht)
+# ---------- Folge 4: das Extrabrett mit vierzehn Kuchen links neben der Theke ----------
+if ANSICHT == 'a' and sys.argv[sys.argv.index('--fahrt') + 1][:2] == 'sc':
+    with cap() as _c:
+        for _z in (.78, 1.14):
+            box(-1.0, 1.75, _z, 2.5, .4, .045, mat('#d99a52', .6, wood=True), .012)
+        for _s in (-1, 1):
+            box(-1.0 + _s * 1.2, 1.75, 0, .06, .36, 1.5, mat('#c47d42', .7, wood=True), .012)
+        for _i in range(14):
+            kuchen3d(-2.05 + (_i % 7) * .35, 1.72, .826 if _i < 7 else 1.186, _i * 5 + _i // 6)
+    L('sc1', ((.9, -2.2, 1.45), (-.85, 1.3, 1.05), 28), ((.4, -2.3, 1.42), (-.8, 1.3, 1.05), 28), **({'samples': 5} if _FIN else {}))       # Brett mit Kuchen, DU davor
+    L('sc2', ((-2.6, -1.7, 1.45), (.55, .75, 1.1), 28), ((-2.1, -1.95, 1.42), (.6, .75, 1.1), 28), **({'samples': 5} if _FIN else {}))      # Theke mit Verkaeuferin
+    L('sc3', ((-.35, -.35, 1.3), (1.55, 1.35, 1.2), 32), ((-.2, -.45, 1.3), (1.55, 1.35, 1.2), 32), **({'samples': 5} if _FIN else {}))      # Verkaeuferin nah
+    L('sc4', ((1.1, -.9, 1.45), (-.75, .5, 1.2), 32), ((.9, -1.0, 1.43), (-.75, .5, 1.2), 32), **({'samples': 5} if _FIN else {}))           # DU nah

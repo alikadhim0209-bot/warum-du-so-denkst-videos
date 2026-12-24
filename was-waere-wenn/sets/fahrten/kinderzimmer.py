@@ -26,3 +26,23 @@ if any(_w.startswith('cs') for _w in sys.argv[sys.argv.index('--fahrt') + 1].spl
         Q('cs4', ((-1.35, -1.75, 1.42), (.28, 1.9, .92), 29), ((-.85, -1.5, 1.32), (.34, 1.9, .94), 29))      # ueber DUs Ruecken zur Tuer
         Q('cs5', ((.62, 3.42, 1.28), (-.42, .0, .82), 27))                                               # aus dem Flur zurueck (steht)
         Q('cs6', ((-.42, .95, 1.22), (.5, 3.0, 1.0), 30), ((-.25, 1.25, 1.16), (.5, 3.0, 1.0), 30))           # Opa in der Tuer, nah
+
+# ---------- Folge 4 (ep04-strasse) ----------
+def Q4(id, *S, **k):
+    fahrt('kinderzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
+_W4 = sys.argv[sys.argv.index('--fahrt') + 1]
+if ANSICHT == 'c':
+    Q4('sb1', ((-1.5, -2.2, 1.4), (.45, .7, 1.25), 28), ((-1.1, -2.3, 1.4), (.45, .7, 1.25), 28))         # vor dem Spiegel
+    Q4('sb2', ((1.35, -1.5, 1.45), (-.3, .5, 1.2), 30), ((1.1, -1.6, 1.42), (-.3, .5, 1.2), 30))          # Gegenseite
+if ANSICHT == 'a' and _W4[:2] in ('sz', 'sj'):
+    rug(-.1, .0, 1.6, .9, '#ffd23e', '#fff0c9')                                                     # der gelbe Teppich
+    for _o in bpy.context.scene.collection.objects[-3:]:
+        _o.location.z += .008
+    if _W4[:2] == 'sj':                                                                             # Jules Matratze
+        box(.75, .35, .02, 1.9, .85, .16, mat('#ffffff', .9), .06); box(1.42, .35, .18, .46, .66, .1, mat('#fff3dc', .95), .045); box(.4, .35, .15, 1.2, .9, .07, mat('#7cc6c0', .95, noise=.08), .03)
+    for _p in ('sz', 'sj'):
+        Q4(_p + '1', ((1.35, -2.0, 1.3), (-.75, 1.0, .75), 28), ((.75, -2.15, 1.25), (-.7, 1.0, .75), 28))       # Bett, frontal schraeg
+        Q4(_p + '2', ((.15, -.55, 1.0), (-1.3, 1.5, .78), 32), ((-.1, -.65, 1.0), (-1.3, 1.5, .78), 32))         # DU auf dem Bett, nah
+        Q4(_p + '3', ((-2.1, -1.35, 1.35), (.45, 1.4, 1.0), 28), ((-1.6, -1.5, 1.3), (.45, 1.4, 1.0), 28))       # zur Tuer
+        Q4(_p + '4', ((.8, -1.6, .62), (-.35, .5, .46), 28))                                               # Teppich und Fuesse (steht)
+        Q4(_p + '5', ((-.95, -1.8, 1.15), (.5, .45, .6), 30), ((-.6, -1.9, 1.1), (.5, .45, .6), 30))             # Matratze / Zimmermitte
