@@ -36,7 +36,7 @@ g(.12, 'stoppuhr', 1.5, -5, rate=16); g(an('sells') + .02, 'wusch', .3, -9); g(a
 # 2 Motor faellt heraus
 g(s('and the engine'), 'wusch'); g(s('and the engine') + .1, 'vorbeifahrt', 1.0, -8, v=16); g(an('falls') + .1, 'aufprall', 1.0, 0, vorn=True, art='schwer', glas=.2); g(an('falls') + .3, 'dampf', 1.0, -12); g(an('corner'), 'blechtonne', .5, -10, n=1)
 # 3 und 4 Lenkrad, Klopfen, Zahl, Buchstabe, Koffer
-g(an('storms') - .3, 'schritte', 1.1, -8, n=5, tempo=4.6, boden='asphalt'); g(an('taps'), 'klick', .12, -5); g(an('taps') + .22, 'klick', .12, -5); g(an('it says'), 'stoppuhr', .8, -8, rate=18); g(an('nine') + .02, 'klingeln', .7, -9, f=1500, n=1)
+g(an('storms') - .3, 'schritte', 1.1, -8, n=5, tempo=4.6, boden='asphalt'); g(an('taps'), 'klick', .12, -5); g(an('taps') + .22, 'klick', .12, -5); g(an('it says'), 'stoppuhr', .8, -8, rate=18); g(an('nine') + .02, 'klingeln', .7, -9, f=1500, n=1); g(an('thousand') + .02, 'klingeln', .7, -12, f=2000, n=1)
 g(an('tell you'), 'kofferraum', .5, -7, art='auf'); g(an('tell you') + .22, 'papier', .45, -5, art='reissen'); g(an('been') - .02, 'aufprall', .5, -8, .4, art='dumpf')
 # 5 Kasse
 g(s('She pays'), 'wusch'); [g(an(*q), 'kasse', .7, -4) for q in (('for the car',), ('the tow',), ('a fine',))]; [g(an(*q) - .2, 'wusch', .22, -13) for q in (('the tow',), ('a fine',))]; g(an('for leaving'), 'papier', .3, -8, art='auf_tisch'); g(an('road') - .12, 'geldrascheln', 1.0, -4, art='schwall'); [g(an('road') + .16 + i * .12, 'papier', .2, -8, art='auf_tisch') for i in range(3)]
@@ -55,7 +55,7 @@ g(an('religious') + .02, 'wusch', .35, -7); g(an('religious') + .16, 'klingeln',
 # 12 Verhoer
 g(s('But the only') + .02, 'klick', .15, -6); g(s('But the only') + .1, 'hubbrummen', 2.9, -19, hoch=2); g(an('dashboard', 2) - .5, 'stoppuhr', 1.0, -12, rate=22); g(an('works for') - .26, 'boing', .5, -10); g(an('works for') + .12, 'papier', .3, -8, art='auf_tisch'); g(an('works for') + .44, 'plopp', .15, -8)
 # 13 Regen, Kombi
-g(s('On a wet') - .02, 'garagentor', 1.0, -7); g(an('Monday') + .1, 'vorbeifahrt', 1.5, -9, v=12); g(an('wagon'), 'platschen', .6, -8); g(an('pulls up') + .1, 'bremsen', .5, -9); g(an('gets out') - .42, 'tuer_auf', .4, -7); g(an('gets out') + .14, 'wusch', .25, -9); g(an('gets out') + .3, 'plopp', .15, -11); g(an('gets out') + .52, 'tuer_zu', .35, -8)
+g(s('On a wet') - .02, 'garagentor', .85, -7); g(an('Monday') + .1, 'vorbeifahrt', 1.5, -9, v=12); g(an('wagon'), 'platschen', .6, -8); g(an('pulls up') + .1, 'bremsen', .5, -9); g(an('gets out') - .42, 'tuer_auf', .4, -7); g(an('gets out') + .14, 'wusch', .25, -9); g(an('gets out') + .3, 'plopp', .15, -11); g(an('gets out') + .52, 'tuer_zu', .35, -8)
 # 14 Oma, Mann geht vorbei
 g(an('kisses') + .02, 'kuss', .4, -3); g(an('kisses') + .5, 'schritte', .6, -12, n=2, boden='nass'); g(an('The man') - .1, 'schritte', 1.2, -7, [.5, -.4], n=4, tempo=3.2, boden='nass'); g(an('mileage') + .3, 'donner', 1.6, -10, fern=.6)
 # 15 Seriennummer, Fax
@@ -69,5 +69,5 @@ g(s('The numbers'), 'motor', 1.9, -9, art='alt', drehzahl=[[0, 1400], [1.7, 4600
 # 18 Abrechnung
 g(s('Apparently') + .02, 'drucker', .6, -7); g(an('grandma', 5) - .15, 'wusch', .35, -8); g(an('three') - .1, 'papier', .5, -8, art='flattern'); g(an('hundred') + .1, 'stoppuhr', 1.2, -11, rate=14); g(an('airport') + .1, 'aufprall', .4, -3, .4, art='dumpf'); g(an('airport') + .2, 'boing', .5, -9)
 # 19 Schluss
-g(s("And that's"), 'wischer', .9, -11); g(an('invented') + .52, 'klingeln', .5, -9, f=1500, n=1)
+g(s("And that's"), 'wischer', .9, -11); g(an('report') - .32, 'wusch', .28, -11); g(an('report') - .04, 'papier', .35, -6, art='auf_tisch'); g(an('invented') + .52, 'klingeln', .5, -9, f=1500, n=1)
 L = [x for x in L if x]; json.dump(L, open(H + 'tacho.ton.json', 'w'), ensure_ascii=False, indent=0); print(len(L), 'Eintraege, davon Betten', sum('von' in x for x in L))

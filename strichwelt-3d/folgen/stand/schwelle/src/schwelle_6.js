@@ -16,18 +16,18 @@ const weg = (P) => { P.tonnen.forEach((k) => k.zeige(false)); P.zwerge?.forEach(
 // ---------- 17: Bodenkamera hinter dem Huegel ----------
 const neunzig = (plan) => ({ id: 'neunzig', ab: plan.an('And here') - 0.06, rein: { art: 'reisshoch', dauer: 0.22 }, bau(R, plan, S) {
   const st = 'nebelabend', o = vorstadt(R, { stimmung: st, zaun: false, kreuzung: false }), cam = new Kamera(40), li = licht(o, 'morgen'), HG = huegel(o), L = limo(o, BRILLE, li, { zwerg: true, orgel: true }), z0 = 0.4, tA = S.bis + 0.0; weg(o.punkte); HG.g.position.set(XH, 0, 0);
-  const x = (t) => XH - 3.35 + V90 * (t - tA), LK = ['nachbarin', 'nachbar1', 'kuchendame', 'nachbar3', 'nachbar4', 'nachbar6', 'nachbar8', 'nachbar5'], leute = LK.map((n, i) => { const f = new Figur(LOOKS[n], { licht: li }); o.scene.add(f.g); f.g.position.set(XH - 5.6 - Math.floor(i / 2) * 3.1, 0.05, (i % 2 ? -1 : 1) * (4.62 + (i % 3) * 0.25)); return f; });
+  const x = (t) => XH - 3.35 + 26 * (t - tA), LK = ['nachbarin', 'nachbar1', 'kuchendame', 'nachbar3', 'nachbar4', 'nachbar6', 'nachbar8', 'nachbar5'], leute = LK.map((n, i) => { const f = new Figur(LOOKS[n], { licht: li }); o.scene.add(f.g); f.g.position.set(XH - 5.6 - Math.floor(i / 2) * 3.1, 0.05, (i % 2 ? -1 : 1) * (4.62 + (i % 3) * 0.25)); return f; });
   // Nebelschwaden, die der Wagen aufreisst
-  const nebel = [0, 1, 2, 3, 4].map((i) => { const e = effekt.rauch({ ort: [XH - 26 + i * 1.2, 0.8, -3 + i * 1.6], t0: S.ab - 3, groesse: 2.4, farbe: 0xdfe0ee }); o.scene.add(e.g); return e; });
+  const nebel = [0, 1, 2, 3, 4].map((i) => { const e = effekt.rauch({ ort: [XH - 19 + i * 1.2, 0.8, -3 + i * 1.6], t0: S.ab - 3, groesse: 2.4, farbe: 0xdfe0ee }); o.scene.add(e.g); return e; });
   const RZ = H.rng(4), kiesel = Array.from({ length: 26 }, () => { const m = H.mesh(new THREE.IcosahedronGeometry(0.01 + 0.014 * RZ(), 0), H.mat(0xc9c4cc)); m.userData.d = [XH - 0.6 + 1.7 * RZ(), -1.8 + 4.2 * RZ(), RZ(), 0.6 + RZ()]; o.scene.add(m); return m; });
   const fl = flammen(o, L, S.ab - 1), linien = effekt.tempolinien({ art: 'bild', staerke: 0.45 }); o.scene.add(linien.g);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    const nah = klemm((x(t) - (XH - 45)) / 42), beb = nah * nah; L.g.position.set(x(t), 0.02, z0); L.a.zeige({ strecke: x(t), licht: 2, nick: 0.02, zittern: 1 }, t); L.orgel.stelle(1, 0.4 + 0.4 * Math.sin(t * 60));
-    cam.stelle([[S.ab, [XH + 3.1, 0.24, 0.9], [XH - 6, 1.1, 0.4], 62], [S.bis, [XH + 2.0, 0.2, 0.7], [XH - 6, 1.35, 0.35], 66, 'rein']], t, { wackeln: 0.003 + 0.02 * beb }); cam.position.y += 0.012 * beb * Math.sin(t * 90); cam.updateMatrixWorld();
+    const nah = klemm((x(t) - (XH - 30)) / 27), beb = nah * nah; L.g.position.set(x(t), 0.02, z0); L.a.zeige({ strecke: x(t), licht: 2, nick: 0.02, zittern: 1 }, t); L.orgel.stelle(1, 0.4 + 0.4 * Math.sin(t * 60));
+    cam.stelle([[S.ab, [XH + 3.1, 0.24, 0.9], [XH - 6, 1.0, 0.4], 51], [S.bis, [XH + 2.0, 0.2, 0.7], [XH - 6, 1.35, 0.35], 66, 'rein']], t, { wackeln: 0.003 + 0.02 * beb }); cam.position.y += 0.012 * beb * Math.sin(t * 90); cam.updateMatrixWorld();
     HG.stelle(1, 1); L.f.zeige({ gesicht: { augen: 'halb', brauen: 'frech', mund: 'zaehne' }, brille: 'auf', lenk: 0.02 }, cam, t);
     leute.forEach((f, i) => f.zeige({ haltung: 'steht', haelt: { r: 'tasse' }, hand: { r: [0.06, 1.12], l: [-0.1, 1.06] }, gesicht: t > S.ab + 0.35 ? 'schreck' : 'gleichgueltig', versatz: [0.012 * beb * Math.sin(t * 70 + i), 0], richtung: i % 2 ? -0.3 : 0.3 }, cam, t));
     kiesel.forEach((m) => { const [a, z, p, h] = m.userData.d, q = (t * (4.5 + p * 2) + p * 3) % 1; m.position.set(a, 0.02 + beb * h * 0.34 * 4 * q * (1 - q), z); m.rotation.set(t * 9 * p, t * 7, 0); });
-    nebel.forEach((e) => e.zeige(t, cam)); fl.forEach((e) => e.zeige(t, cam)); linien.g.visible = t > S.ab + 0.55; linien.zeige(t, cam); o.mische('morgen', 0.45 + 0.4 * weich(S.ab, S.bis, t)); o.fokus = new V(XH - 4, 0, 0); o.zeige(t, cam);
+    nebel.forEach((e) => e.zeige(t, cam)); fl.forEach((e) => e.zeige(t, cam)); linien.g.visible = t > S.ab + 0.55; linien.zeige(t, cam); o.mische('morgen', 0.62 + 0.38 * an(S.ab, S.bis - 0.1, t)); o.fokus = new V(XH - 4, 0, 0); o.zeige(t, cam);
   } };
 } });
 
@@ -40,7 +40,7 @@ const flug = (plan) => ({ id: 'flug', ab: plan.an('This time') - 0.2, rein: { ar
   // Bahn: Zeitlupe bis tK, dann der Rest in Normaltempo; s = Anteil 0..1 von Huegel bis Stand
   const T0 = plan.an('This time') - 0.2, s = (t) => (t < tK ? 0.02 + 0.63 * an(T0, tK, t) : 0.65 + 0.35 * an(tK, tB, t)), ort = (u) => new V(XH - 1.4 + (XS - XH + 0.4) * u, 0.05 + 4 * 3.05 * u * (1 - u) * (1 - 0.06 * u), 0.6 + (ZS - 0.7) * weich(0, 0.3, u, 1));
   const stand = verkaufsstand(o.W); stand.position.set(XS + 1.2, 0.05, ZS); stand.rotation.y = -Math.PI / 2; o.scene.add(stand);
-  const krach = effekt.splitter({ ort: [XS + 1.2, 1.2, ZS], t0: tB, n: 90, farbe: 0xb9773e }), staub = effekt.staub({ ort: () => [XS + 0.6, 0.3, ZS - 0.4], t0: tB, groesse: 1.5, dauer: 0.55 }), staub2 = effekt.staub({ ort: () => [XS + 2.4, 0.6, ZS + 1.2], t0: tB + 0.02, groesse: 2.4, dauer: 0.8 }), post = effekt.zettelsturm({ art: 'explosion', sorte: 'brief', ort: [XS + 1, 1.2, ZS], t0: tB, n: 60, hoch: 4, weit: 4 }); o.scene.add(krach.g, staub.g, staub2.g, post.g);
+  const krach = effekt.splitter({ ort: [XS + 1.2, 1.2, ZS], t0: tB - 0.06, n: 90, farbe: 0xb9773e }), staub = effekt.staub({ ort: () => [XS + 0.2, 0.5, ZS - 0.9], t0: tB - 0.1, groesse: 2.3, dauer: 0.34 }), staub2 = effekt.staub({ ort: () => [XS + 2.4, 0.8, ZS + 1.2], t0: tB - 0.07, groesse: 3.0, dauer: 0.8 }), post = effekt.zettelsturm({ art: 'explosion', sorte: 'brief', ort: [XS + 1, 1.2, ZS], t0: tB - 0.05, n: 60, hoch: 4, weit: 4 }); o.scene.add(krach.g, staub.g, staub2.g, post.g);
   // Blechhaufen: verbeulte Kaesten, Bretter, Markise
   const RZ = H.rng(12), haufen = new THREE.Group(); for (let i = 0; i < 30; i++) { const k = H.briefkasten(o.W, { c: [0xf4f4f0, 0x3f7fc0, 0xe0483a, 0xf2c43a, 0x3f7a4a][i % 5], nummer: 2 + i }).kasten, a = RZ() * 6.28, r = 0.35 + 1.25 * Math.sqrt(RZ()); k.position.set(Math.cos(a) * r, 0.08 + Math.max(0, 0.95 - r * 0.62) * RZ() + 0.12 * RZ(), Math.sin(a) * r * 1.1); k.rotation.set(RZ() * 3, RZ() * 6, RZ() * 3); k.scale.setScalar(1.15); haufen.add(k); }
   for (let i = 0; i < 9; i++) haufen.add(H.mesh(new THREE.BoxGeometry(1.5, 0.05, 0.12), H.mat([0xb9773e, 0xe03a2e, 0xffffff][i % 3]), { p: [(RZ() - 0.5) * 2.4, 0.15 + RZ() * 0.55, (RZ() - 0.5) * 2.4], r: [RZ() * 1.2, RZ() * 6, (RZ() - 0.5) * 1.4] }));

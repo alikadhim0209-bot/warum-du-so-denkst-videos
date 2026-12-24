@@ -65,7 +65,7 @@ function hof(R, plan, S) {
   };
   // 6b Blick aus dem Kofferraum
   const s6b = (t, T) => {
-    B.an(a); const k = auf(T, tOn - 0.12), gasp = tOn + 0.5; wagen(T, { kofferraum: k, federn: 0.02 * stoss(T, tOn, 0.5, 5) }); dale2.zeige({ sichtbar: false }, cam, T); W.kippt = D.kippt = 0;
+    B.an(a); const k = auf(T, tOn - 0.165), gasp = tOn + 0.5; wagen(T, { kofferraum: k, federn: 0.02 * stoss(T, tOn, 0.5, 5) }); dale2.zeige({ sichtbar: false }, cam, T); W.kippt = D.kippt = 0;
     cam.stelle([[0, [0.0, 0.8, 11.08], [0.0, 1.15, 9.4], 66], [0.16, [0.0, 0.86, 11.06], [0.0, 1.2, 9.4], 66], [0.34, [0.0, 1.0, 11.0], [0.0, 1.24, 9.4], 64], [t6c - t6b, [0.0, 1.02, 10.9], [0.0, 1.25, 9.4], 62]], t, { schlag: 0.5 * stoss(T, tOn + 0.15, 0.4, 9) });
     const heb = weich(w('and', 4) - 0.22, w('and', 4) + 0.02, T);
     B.stell(D, [0.31, 0, 9.5], posenspur([[0, { haltung: 'steht', gesicht: 'dreist', kopfneig: -0.08, neigung: 0.06 }], [gasp, { haltung: 'fassungslos', gesicht: { art: 'schreck', mund: 'schrei' }, stoss: 0.1, sprechen: 1 }, 0.14], [w('and', 4) - 0.16, { haltung: 'steht', gesicht: 'betroffen', hand: { l: { ziel: [-0.3, 1.3], vor: true }, r: [0.6, 1.0] }, haelt: { l: heb > 0.9 ? { was: 'fernbedienung', gross: 1.2 } : null } }, 0.14]], T));

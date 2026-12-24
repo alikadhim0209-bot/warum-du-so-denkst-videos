@@ -7,6 +7,7 @@ import { Fahrzeug } from './fahrzeuge.js';
 import { Figur, Ding, LOOKS, posenspur, redet } from './figur.js';
 import { imWagen, bewegung } from './helfer.js';
 import { effekt, requisite } from './effekte.js';
+import { mat, mesh } from './engine.js';
 import { V, welt, buehne, imCockpit, Huete, bogen, schnecke, podest, kanone, u01, puls, feder, COP, DALE, DALEB } from './blitzer_hilfe.js';
 
 const HB = 7.2; // x des Hutbaums
@@ -16,20 +17,23 @@ function truppe(R) {
   const o = strasse(R); if (o.truppe) return o.truppe;
   const B = buehne(o), pol = new Fahrzeug('polizei', {}), rot = new Fahrzeug('limo', { schild: 'IM SLOW', glasFront: 0.35, glasSeite: 0.4 }), da = imWagen(rot, DALE, 'fahrer', { licht: 'tag' }), c = new Figur(COP, { licht: 'tag' }), hut = new Ding({ hut: 'polizei' });
   B.add(pol.g, rot.g, c.g, hut.g); pol.g.position.set(-1.3, 0, 7.15);
-  const ast = new V(HB - 0.5, 6.1, 8.0);
+  const ast = new V(HB - 0.75, 5.75, 6.75);
   return (o.truppe = { o, B, pol, rot, da, c, hut, ast });
 }
 
+// Urkunde in der Hand des Polizisten: gross genug zum Lesen
+const urkunde = (c) => { c.save(); c.rotate(0.05); c.translate(0, -26); c.beginPath(); c.rect(-25, -21, 50, 42); c.fillStyle = '#fffaf0'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#17121f'; c.stroke(); c.lineWidth = 1.3; c.strokeStyle = '#c3202c'; c.strokeRect(-22, -18, 44, 36); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#17121f'; c.font = '900 11px "Libre Franklin"'; c.fillText('SAFEST', 0, -8.5); c.fillText('DRIVER', 0, 3); c.fillStyle = '#c3202c'; c.font = '900 6.4px "Libre Franklin"'; c.fillText('0 TICKETS', 0, 12.6); c.restore(); };
 export const szenen = (plan) => {
-  const an = (w, n) => plan.an(w, n), T1 = 1.0, tK = an('fast') + 0.24, tH = an('tree') + 0.2, T2 = an('by the time') - 0.16, tU = an('comes'), T3 = an('because') - 0.06, T4 = an('on paper') - 0.1;
+  const an = (w, n) => plan.an(w, n), T1 = 1.0, tK = an('fast') + 0.24, tH = an('tree') + 0.2, T2 = an('by the time') - 0.16, tU = an('comes'), T3 = an('thirty') + 0.12, T3b = an('nobody') - 0.04, T4 = an('on paper') - 0.1;
   return [
     // 1a: Vollgas im Cockpit
     { id: 'gas', ab: 0, bau(R, plan, S) {
-      const o = cockpit(R, { typ: 'limo', blick: 'seite', stimmung: 'day', anhaenger: null, handy: null }), cam = new Kamera(), d = imCockpit(o, DALE, 'innen');
+      const o = cockpit(R, { typ: 'limo', blick: 'seite', stimmung: 'day', anhaenger: null, handy: null }), cam = new Kamera(), d = imCockpit(o, DALE, 'innen'), tl = effekt.tempolinien({ art: 'bild', staerke: 0.75 }), kram = [['becher', 0.5, 0.92, -0.05, 1.0], ['strafzettel', 0.62, 1.3, -0.72, 1.15], ['strafzettel', 0.74, 1.42, -0.3, 0.9], ['donut', 0.58, 1.02, 0.22, 1.1]].map(([was, x, y, z, gr], i) => { const k = new Ding({ was }, { licht: 'innen', schatten: false }); o.scene.add(k.g); return { k, x, y, z, gr, i }; }); o.scene.add(tl.g);
       return { ...o, cam, zeige(t) {
-        const g = weich(0.05, 0.3, t), st = -60 + 26 * t + 22 * t * t;
-        cam.stelle([[0, [0.44, 1.26, 1.06], [0.16, 0.99, 0.0], 72], [T1 + 0.2, [0.32, 1.2, 0.66], [0.24, 1.06, -0.5], 70, 'rein']], t, { wackeln: 0.018, rollen: -0.04 - 0.05 * g });
-        d.zeige({ gesicht: t < 0.16 ? 'frech' : { augen: 'strahlend', brauen: 'wuetend', mund: 'grinsen' }, lenk: 0.12 * Math.sin(t * 9), wind: -0.4, kopfneig: -0.12 * g, neigung: 0.1 * (1 - g) }, cam, t);
+        const g = weich(0.05, 0.3, t), st = -60 + 34 * t + 40 * t * t;
+        cam.stelle([[0, [0.42, 1.24, 0.98], [0.1, 1.1, -0.1], 50], [0.09, [0.42, 1.24, 0.98], [0.1, 1.1, -0.1], 50], [0.34, [0.44, 1.25, 0.84], [0.17, 1.02, -0.05], 80, 'raus'], [T1 + 0.2, [0.32, 1.2, 0.6], [0.24, 1.06, -0.5], 76, 'rein']], t, { wackeln: 0.012 + 0.028 * g, rollen: -0.03 - 0.07 * g, schlag: 0.7 * stoss(t, 0.1, 0.45, 9) });
+        tl.zeige(t, cam); tl.g.visible = t > 0.14; for (const { k, x, y, z, gr, i } of kram) { const u = Math.max(0, t - 0.1 - i * 0.03); k.g.position.set(x - 2.1 * u * u - 0.5 * u, y + 0.35 * u + 0.05 * Math.sin(t * 11 + i * 2) * (u > 0 ? 1 : 0), z + 0.12 * Math.sin(t * 7 + i)); k.zeige({ dreh: (i % 2 ? 1 : -1) * u * 7, gross: gr }, cam, t); }
+        d.zeige({ gesicht: t < 0.16 ? 'frech' : { augen: 'strahlend', brauen: 'wuetend', mund: 'grinsen' }, lenk: 0.12 * Math.sin(t * 9), wind: -0.3 - 0.7 * g, kopfneig: -0.12 * g, neigung: 0.1 * (1 - g) }, cam, t);
         o.zeige(t, cam, { tempo: 55 + 58 * weich(0.1, 0.75, t), drehzahl: 6.4, gas: g, strecke: st, lenk: 0.12 * Math.sin(t * 9), nick: 0.03 * g });
       } };
     } },
@@ -70,20 +74,27 @@ export const szenen = (plan) => {
         hut.g.position.copy(ast); hut.zeige({ dreh: 0.2, gross: 1.5 }, cam, t); da.zeige({ gesicht: 'unschuld' }, cam, t); q.zeige(t, cam); o.zeige(t, cam);
       } };
     } },
-    // 2b: Tacho zeigt 30, Dale sitzt kerzengerade, eine Schnecke ueberholt
-    { id: 'dreissig', ab: T3, rein: { art: 'blende', dauer: 0.3 }, bau(R, plan, S) {
-      const o = cockpit(R, { typ: 'limo', blick: 'seite', stimmung: 'day', anhaenger: null, handy: null }), cam = new Kamera(), d = imCockpit(o, DALE, 'innen'), sn = schnecke(), W = o.scene; sn.scale.setScalar(2.6);
-      const snG = new THREE.Group(); snG.add(sn); W.add(snG);
-      const planke = new THREE.Group(), stahl = new THREE.MeshStandardMaterial({ color: 0xc6ced8, roughness: 0.4, metalness: 0.3 }); for (const [y, z, h] of [[1.0, -1.72, 0.09], [0.92, -1.69, 0.05], [0.83, -1.72, 0.09]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(60, h, 0.06), stahl); m.position.set(0, y, z); planke.add(m); } for (let i = 0; i < 24; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1, 0.12), stahl); m.position.set(-28 + i * 2.4, 0.5, -1.82); planke.add(m); } W.add(planke);
-      const rauch = effekt.rauch({ ort: [0.3, 0.95, -0.62], t0: S.ab - 1, t1: S.ab + 1.0, groesse: 0.16, hoehe: 0.5, dichte: 0.25, art: 'weiss' }); W.add(rauch.g);
-      const tS = an('nobody') + 0.1;
+    // 2b: Tacho faellt auf 30
+    { id: 'dreissig', ab: T3, rein: { art: 'blende', dauer: 0.24 }, bau(R, plan, S) {
+      const o = cockpit(R, { typ: 'limo', blick: 'tacho', stimmung: 'day', anhaenger: null, handy: null }), cam = new Kamera();
       return { ...o, cam, zeige(t) {
-        const s = t - S.ab, st = -20 + 3.2 * s;
-        cam.stelle([[S.ab - 0.2, [0.13, 1.115, -0.235], [0.54, 0.985, -0.262], 34], [S.ab + 0.3, [0.08, 1.12, -0.22], [0.54, 0.98, -0.265], 40], [an('nobody') + 0.05, [0.44, 1.26, 1.06], [0.1, 1.0, -0.05], 70], [T4 + 0.2, [0.3, 1.24, 0.86], [0.04, 1.05, -0.2], 66]], t, { wackeln: 0.006 });
-        planke.position.x = -(((3.2 * s) % 2.4) + 2.4) % 2.4; const xs = spur([[tS, -1.5], [an('weren\'t'), -0.25, 'linear'], [an('weren\'t') + 0.55, -0.12, 'linear'], [T4 + 0.3, 0.9, 'rein']], t); snG.position.set(xs, 1.045, -1.72); sn.kriecht(t); sn.schaut(-0.2 - 1.3 * puls(t, an("weren't") - 0.05, T4, 0.15)); 
-        const wedel = puls(t, S.ab + 0.35, S.ab + 1.15, 0.12), zu = t > an('clocks') - 0.1 && t < an("weren't") + 0.1, sch = t > an("weren't") + 0.15;
-        d.zeige({ gesicht: zu ? { augen: 'halb', augenR: t > an('clocks') + 0.2 ? 'zu' : 'halb', brauen: 'frech', mund: 'grinsen' } : sch ? 'unschuld' : { augen: 'offen', brauen: 'hoch', mund: 'klein' }, neigung: -0.03, ...(zu ? { schaut: cam } : {}), blick: sch ? [-0.9, -0.1] : [0.2, 0], kopfversatz: [0, 0.02], ...(wedel > 0.05 ? { hand: { r: new V(0.24 + 0.1 * Math.sin(t * 26), 1.24 + 0.05 * Math.sin(t * 13), -0.2) }, handform: { r: 'offen' } } : {}) }, cam, t);
-        rauch.zeige(t, cam); o.zeige(t, cam, { tempo: 30 + 0.4 * Math.sin(t * 5), drehzahl: 1.2, strecke: st, lenk: 0.02 * Math.sin(t * 2) });
+        const s = t - S.ab, f = weich(S.ab - 0.05, S.ab + 0.3, t);
+        cam.stelle([[S.ab - 0.2, [0.1, 1.115, -0.24], [0.54, 0.985, -0.265], 32], [T3b + 0.1, [0.06, 1.12, -0.24], [0.54, 0.985, -0.265], 40]], t, { wackeln: 0.004, schlag: 0.25 * stoss(t, S.ab + 0.28, 0.3, 9) });
+        o.zeige(t, cam, { tempo: 112 - 82 * f + 3 * Math.exp(-Math.max(0, s - 0.3) * 9) * Math.sin(s * 40) * (f >= 1 ? 1 : 0), drehzahl: 6 - 4.8 * f, strecke: -20 + 3.2 * s, lenk: 0.02 * Math.sin(t * 2) });
+      } };
+    } },
+    // 2c: von aussen: Dale schleicht unschuldig dahin, eine Schnecke auf der Leitplanke ueberholt
+    { id: 'schnecke', ab: T3b, bau(R, plan, S) {
+      const { o, B, pol, rot, da, c, hut, ast } = truppe(R), cam = new Kamera(), X4 = new THREE.Group(); X4.userData.nur1 = true; B.add(X4);
+      const sn = schnecke(), stahl = new THREE.MeshStandardMaterial({ color: 0xc6ced8, roughness: 0.4, metalness: 0.3 }), prof = new THREE.Shape([[0.02, 0.88], [-0.05, 0.92], [-0.05, 1.04], [0.0, 1.08], [0.06, 1.08], [0.06, 0.88]].map((q) => new THREE.Vector2(...q))), planke = mesh(new THREE.ExtrudeGeometry(prof, { depth: 40, bevelEnabled: false }).rotateY(Math.PI / 2), stahl, { p: [2, 0, -5.7] }), knopf = mat(0x7d8698, { roughness: 0.4 }), katze = mat(0xffa21a, { emissive: 0xb05a00, emissiveIntensity: 0.6 }); X4.add(planke); for (let i = 0; i < 60; i++) for (const y of [0.98]) X4.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 10).rotateX(Math.PI / 2), knopf, { p: [14 + i * 0.32, y, -5.76], cast: false })); for (let i = 0; i < 8; i++) X4.add(mesh(new THREE.BoxGeometry(0.1, 0.07, 0.03), katze, { p: [15.6 + i * 1.28, 0.98, -5.785], cast: false })); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.9, 0.12), stahl); m.position.set(4 + i * 3, 0.45, -5.6); X4.add(m); } X4.add(sn); sn.scale.setScalar(1.12);
+      const x = (t) => 18 + 1.5 * (t - S.ab), tW = an("weren't"), rel = (t) => spur([[S.ab, -0.4], [an('clocks') + 0.1, -0.22, 'linear'], [tW, -0.05, 'linear'], [tW + 0.45, 0.02, 'linear'], [T4 + 0.1, 0.25, 'linear']], t);
+      return { scene: o.scene, look: o.look, cam, zeige(t) {
+        B.vor(); B.children.forEach((k) => { if (k.isGroup && k.userData.nur1) k.visible = k === X4; }); o.stoppB && (o.stoppB.visible = false);
+        const X = x(t), s = t - S.ab; rot.g.position.set(X - 0.35, 0, -3.35); rot.zeige({ strecke: X, licht: 1, fensterFL: 1, nick: 0.004 * Math.sin(t * 5) }, t); pol.zeige({ blaulicht: true }, t); c.g.position.set(0.9, 0, 5.05); c.zeige({ haltung: 'steht', hut: null, gesicht: 'staunt', nach: 0 }, cam, t); hut.g.position.copy(ast); hut.zeige({ dreh: 0.2, gross: 1.5 }, cam, t);
+        cam.stelle([[S.ab, [X - 0.1, 1.64, -7.1], [X - 0.04, 0.88, -3.7], 43], [T4 + 0.1, [X - 0.2, 1.62, -6.98], [X - 0.06, 0.88, -3.7], 40]], t, { wackeln: 0.004 });
+        const zu = t > an('clocks') - 0.06 && t < tW - 0.02, schiel = t >= tW - 0.02; sn.position.set(X + rel(t) + 0.012 * Math.sin(t * 9), 1.08, -5.7); sn.kriecht(t); sn.scale.multiplyScalar(1.12); sn.rotation.y = 0.42; sn.schaut(schiel && t < tW + 0.62 ? -0.6 : 0.9 * puls(t, tW + 0.62, T4 + 1, 0.12));
+        da.zeige({ haltung: 'sitztamsteuer', gesicht: zu ? { augen: 'halb', augenR: t > an('clocks') + 0.1 ? 'zu' : 'halb', brauen: 'frech', mund: 'grinsen' } : schiel ? { augen: 'weit', brauen: 'hoch', mund: 'klein' } : 'unschuld', ...(schiel ? { gier: -0.1, blick: [-0.5 - 0.5 * weich(tW, T4, t), 0.7] } : { schaut: cam }), kopfversatz: [0, 0.015 * Math.sin(t * 6)] }, cam, t);
+        o.zeige(t, cam);
       } };
     } },
     // 3: Siegerpodest vor dem Hutbaum
@@ -99,9 +110,9 @@ export const szenen = (plan) => {
         po.hoch(u); po.visible = true; const oben = po.position.y + po.oben; d.g.position.set(px, oben, pz - 0.1);
         const tB = an('safest'), auf = weich(tB - 0.25, tB, t), kippt = kl > 0 ? Math.min(1, kl / 0.18) : 0;
         d.zeige(kl > 0 ? { haltung: 'beugtvor', richtung: 0.35, dreh: 0.42 * kippt + 0.05 * Math.sin(kl * 24) * Math.exp(-kl * 5), gesicht: { augen: 'weit', brauen: 'hoch', mund: 'schrei' }, brille: 'nase', medaille: { text: 'SAFEST DRIVER', r: 0.98, tief: -1.15, pendel: 0.25 * Math.sin(kl * 13) * Math.exp(-kl * 3) }, arme: 'haendehoch', stoss: -0.5 * Math.exp(-kl * 6) }
-          : posenspur([[0, { haltung: 'steht', gesicht: 'staunt', stoss: 0.5 * Math.sin(s * 14) * Math.exp(-s * 4) }], [tB - 0.42, { haltung: 'steht', gesicht: 'frech', hand: { r: [0.2, 1.52] }, brille: auf > 0.5 ? 'auf' : null }, 0.18], [tB + 0.12, { haltung: 'inhueften', gesicht: 'dreist', brille: 'auf' }, 0.2], [an('state'), { haltung: 'jubelt', gesicht: 'freude', brille: 'auf' }, 0.22], [tG - 0.1, { haltung: 'inhueften', gesicht: 'dreist', brille: 'auf', kopfneig: 0.12 }, 0.2]], t), cam, t);
+          : posenspur([[0, { haltung: 'steht', gesicht: 'staunt', brille: 'hoch', stoss: 0.5 * Math.sin(s * 14) * Math.exp(-s * 4) }], [tB - 0.42, { haltung: 'steht', gesicht: 'frech', arme: 'inhueften', nick: 0.35 * Math.sin(Math.PI * auf), brille: auf > 0.6 ? 'auf' : 'hoch' }, 0.18], [tB + 0.12, { haltung: 'inhueften', gesicht: 'dreist', brille: 'auf' }, 0.2], [an('state'), { haltung: 'jubelt', gesicht: 'freude', brille: 'auf' }, 0.22], [tG - 0.1, { haltung: 'inhueften', gesicht: 'dreist', brille: 'auf', kopfneig: 0.12 }, 0.2]], t), cam, t);
         c.g.position.set(px + 1.02, po.position.y + 0.39, pz - 0.15); const hebt = weich(an('they') - 0.3, tM - 0.02, t);
-        c.zeige({ haltung: 'steht', richtung: 0.55, hut: null, gesicht: t < an('they') ? 'streng' : 'neutral', ...(t < an('they') - 0.35 ? { arme: { l: 'haelt', r: 'haelt' }, hand: { r: [0.36, 1.02 + 0.02 * Math.sin(t * 5)] }, haelt: { r: { was: 'zettel', kopf: 'OFFICIAL', text: '#1 SAFEST DRIVER', gross: 2.1, winkel: 0.06 } } } : kl > 0 ? { haltung: 'klatscht', gesicht: 'neutral' } : { hand: { r: [0.45 + 0.35 * hebt, 0.9 + 1.5 * hebt] }, haelt: { r: { was: 'medaille', gross: 2.5 } } }) }, cam, t);
+        c.zeige({ haltung: 'steht', richtung: 0.55, hut: null, gesicht: t < an('they') ? 'streng' : 'neutral', ...(t < an('they') - 0.35 ? { arme: { l: 'haelt', r: 'haelt' }, hand: { r: { ziel: [0.46, 0.93 + 0.02 * Math.sin(t * 5)], vor: true } }, haelt: { r: urkunde } } : kl > 0 ? { haltung: 'klatscht', gesicht: 'neutral' } : { hand: { r: [0.4 + 0.4 * hebt, 1.42 + 0.98 * hebt] }, haelt: { r: { was: 'medaille', gross: 2.5 } } }) }, cam, t);
         c2.g.position.set(0.95, 0, 3.15); c2.zeige({ haltung: 'kniet', richtung: 0.6, gesicht: 'zufrieden', hand: { r: [0.42 + 0.1 * Math.sin(t * 15), 0.42 + 0.12 * Math.cos(t * 15)] }, haelt: { r: 'lappen' }, schweiss: 0.4 }, cam, t);
         ka.rohr.position.x = t > tG ? -0.16 * Math.exp(-(t - tG) * 5) : 0;
         for (const e of [ko, ko2, ra, qm, gl, st]) e.zeige(t, cam); da.zeige({ sichtbar: false }, cam, t); o.zeige(t, cam);
