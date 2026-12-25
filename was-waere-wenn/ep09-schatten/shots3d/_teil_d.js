@@ -33,3 +33,10 @@ module.exports = (H, T) => {
     if (mitUhr) k.prop('e9_eieruhr', { welt: [.32, -.2, 0], hoch: .055, s: 1.25, rest: 0, breit: .06, dick: .06, ...(typeof mitUhr === 'object' ? mitUhr : {}) }); return f; };
   return { at, uhr, volk, paar22 };
 };
+// ---------- Ergaenzung (Kapitel 22): Zeiger auf den leeren Zifferblaettern der Festwiese ----------
+//   D.turmuhr(k, [h, m])   ZUERST im Shot aufrufen (vor den Figuren). Ansicht b: Uhr am Schulhaus, Ansicht a: beide sichtbaren Seiten des Kirchturms
+const ohneUhr = module.exports;
+module.exports = (H, T) => { const { P } = T, W = Math.SQRT1_2;
+  const blatt = (k, m, r, R, zeit) => H.inwelt(k, [[m[0] - r[0] * R, m[1] - r[1] * R, m[2] + R], [m[0] + r[0] * R, m[1] + r[1] * R, m[2] + R], [m[0] - r[0] * R, m[1] - r[1] * R, m[2] - R]], 2 * R, 2 * R, c => { c.translate(R, R); c.scale(R / 100, R / 100); P.draw(c, 'e9_zeiger', { h: zeit[0], m: zeit[1] }, 0); }, { spiel: .6 });
+  const turmuhr = (k, zeit) => { const f = k.shot.opt.fahrt || ''; if (!/^e9_festwiese/.test(f)) return; if (/_b_/.test(f)) return blatt(k, [17.68, -25.54, 8.1], [-.822, -.569, 0], .85, zeit); blatt(k, [14.68, 28.68, 10.73], [W, -W, 0], 1.28, zeit); blatt(k, [17.32, 28.68, 10.73], [W, W, 0], 1.28, zeit); };
+  return { ...ohneUhr(H, T), turmuhr }; };
