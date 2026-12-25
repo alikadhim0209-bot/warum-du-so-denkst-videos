@@ -46,7 +46,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 30.8 s: Unter dem Bett: nur Staub
 - 33.3 s: Handy nimmt auf
 - 35.7 s: Nachtvideo 03:12, sie liegt auf dem Bauch
-- 37.5 s: Hinsetzen, Augen zu
+- 37.5 s: Uhr steht auf 03:14, Hinsetzen, Augen zu
 - 39.8 s: Uhr steht auf 03:19, eigene Hände flechten
 - 46.7 s: Anruf mit Mareike
 - 50.0 s: Mund im Video ist zu
