@@ -1,0 +1,1444 @@
+{
+ "film": "aceleben01",
+ "quelle": "tonliste.md, Abschnitt c (Musik je Akt). Gebaut mit werkzeug/baue_tonplan.py.",
+ "hinweise": [
+  "Die Musik ist ein Plan. Es wurde noch kein Stück erzeugt.",
+  "Neun Stücke, je Abschnitt des Skripts eines (A bis I), sind ein Vorschlag der Tonliste. I07 nimmt das Stück von A wieder auf.",
+  "Die Tonliste nennt kein Tempo in Zahlen. tempo ist ein Wort. tempo_quelle sagt, ob das Wort in der Tonliste steht (tonliste) oder aus der Stimmung geschlossen ist (abgeleitet). tempo_bpm_vorschlag ist nur ein Vorschlag.",
+  "marken hängen an einem Wort wie die Töne: satz und wort (null = Satzanfang).",
+  "eigenes_stueck_moeglich_ab: Gibt ein Stück den Bruch nicht her (B05, D04, I03), darf an der Grenze zu dieser Szene ein eigenes Stück beginnen."
+ ],
+ "zeiten": {
+  "geschaetzt": true,
+  "echt_bis_satz": 44,
+  "dauer_s": 395.325
+ },
+ "pegelregeln": {
+  "durchgehend_musik": true,
+  "wechsel_nur_an_szenengrenzen": true,
+  "unter_stimme_lu": [
+   21,
+   25
+  ],
+  "unter_stimme_regel": "Solange gesprochen wird, liegt die Musik 21 bis 25 LU unter der Stimme.",
+  "sprechpause_anhebung_db": 6,
+  "steigerung": "Die Musik steigert sich zur Wendung.",
+  "fluestersaetze": [
+   12,
+   17,
+   38,
+   42,
+   95
+  ],
+  "fluestersaetze_regel": "Bei den fünf „Merk dir“-Sätzen bleibt die Musik am unteren Rand (25 LU unter der Stimme). In der Mischung prüfen.",
+  "stille_i03_i04": {
+   "unter_stimme_lu": 25,
+   "sprechpause_anhebung_db": 0,
+   "hinweis": "Vorschlag der Tonliste, in der Mischung prüfen."
+  },
+  "ausklang_s": 0.4,
+  "blende_min_ms": 30,
+  "ziel_lufs": -14,
+  "spitze_dbfs_max": -1,
+  "je_teil_einzeln_mischen": true,
+  "stimme_immer_vorn": true
+ },
+ "motive": [
+  {
+   "id": "frage_motiv",
+   "name": "Frage-Motiv (Anfangsmotiv)",
+   "klang": "Vier bis fünf gezupfte Töne, die offen enden, wie eine Frage",
+   "zuerst": "A01",
+   "wieder": [
+    "B02",
+    "C06",
+    "I07"
+   ]
+  },
+  {
+   "id": "bruder_motiv",
+   "name": "Bruder-Motiv",
+   "klang": "Warm, schlicht, Klavier",
+   "zuerst": "B05 (S28)",
+   "wieder": [
+    "C01",
+    "C05",
+    "G02",
+    "I01",
+    "I03 und I04 (nur Bruchstücke)",
+    "I05",
+    "I06"
+   ]
+  },
+  {
+   "id": "vater_motiv",
+   "name": "Vater-Motiv",
+   "klang": "Breit und ruhig, tiefe Streicher und Horn",
+   "zuerst": "D04 (S58)",
+   "wieder": [
+    "E03",
+    "E04",
+    "F03 (in Moll)",
+    "H03"
+   ]
+  }
+ ],
+ "akte": [
+  {
+   "akt": 1,
+   "teil": 1,
+   "von_szene": "A01",
+   "bis_szene": "C06",
+   "von_satz": 1,
+   "bis_satz": 44,
+   "stimmung": "neugierig und warm, ab C03 ernst",
+   "stuecke": [
+    {
+     "id": "musik_a",
+     "abschnitt": "A",
+     "von_szene": "A01",
+     "bis_szene": "A03",
+     "von_satz": 1,
+     "bis_satz": 12,
+     "stimmung": "Neugierig, ein wenig frech",
+     "instrumente": [
+      "gezupfte Gitarre",
+      "leise Handtrommel",
+      "warme Streicher (ab A02)"
+     ],
+     "tempo": "mittel, locker",
+     "motive": [
+      "frage_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "A01–A03",
+       "von_szene": "A01",
+       "bis_szene": "A03",
+       "von_satz": 1,
+       "bis_satz": 12,
+       "stimmung": "Neugierig, ein wenig frech",
+       "instrumente": [
+        "gezupfte Gitarre",
+        "leise Handtrommel",
+        "warme Streicher (ab A02)"
+       ],
+       "instrumente_text": "Gezupfte Gitarre, leise Handtrommel. Ab A02 warme Streicher darunter.",
+       "tempo": "mittel, locker",
+       "tempo_bpm_vorschlag": [
+        96,
+        108
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "frage_motiv"
+       ],
+       "hinweis": "Das Frage-Motiv beginnt bei Sekunde 0 mit seinem ersten Ton. Kein Vorspiel.",
+       "marken": [
+        {
+         "satz": 1,
+         "wort": null,
+         "was": "Das Frage-Motiv beginnt bei Sekunde 0 mit seinem ersten Ton. Kein Vorspiel."
+        },
+        {
+         "satz": 6,
+         "wort": null,
+         "was": "Ab A02 warme Streicher darunter."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_b",
+     "abschnitt": "B",
+     "von_szene": "B01",
+     "bis_szene": "B05",
+     "von_satz": 13,
+     "bis_satz": 28,
+     "stimmung": "Leicht, verspielt → Angespannt, dann warm",
+     "instrumente": [
+      "Gitarre",
+      "Flöte",
+      "Hand-Percussion",
+      "tiefer gehaltener Ton",
+      "Klavier (ab S27)"
+     ],
+     "tempo": "mittel bis lebhaft → frei, dann langsam",
+     "motive": [
+      "frage_motiv",
+      "bruder_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [
+      "B05"
+     ],
+     "verlauf": [
+      {
+       "szenen": "B01–B04",
+       "von_szene": "B01",
+       "bis_szene": "B04",
+       "von_satz": 13,
+       "bis_satz": 23,
+       "stimmung": "Leicht, verspielt",
+       "instrumente": [
+        "Gitarre",
+        "Flöte",
+        "Hand-Percussion"
+       ],
+       "instrumente_text": "Gitarre, Flöte, Hand-Percussion",
+       "tempo": "mittel bis lebhaft",
+       "tempo_bpm_vorschlag": [
+        104,
+        116
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "frage_motiv"
+       ],
+       "hinweis": "In B02 (Klippe) nur Gitarre mit dem Frage-Motiv.",
+       "marken": [
+        {
+         "satz": 15,
+         "wort": null,
+         "was": "B02 (Klippe): nur Gitarre mit dem Frage-Motiv."
+        },
+        {
+         "satz": 18,
+         "wort": null,
+         "was": "Ab B03 wieder Gitarre, Flöte, Hand-Percussion."
+        }
+       ]
+      },
+      {
+       "szenen": "B05",
+       "von_szene": "B05",
+       "bis_szene": "B05",
+       "von_satz": 24,
+       "bis_satz": 28,
+       "stimmung": "Angespannt, dann warm",
+       "instrumente": [
+        "tiefer gehaltener Ton",
+        "Klavier (ab S27)"
+       ],
+       "instrumente_text": "Ein tiefer gehaltener Ton. Ab S27 Klavier.",
+       "tempo": "frei, dann langsam",
+       "tempo_bpm_vorschlag": [
+        60,
+        72
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bei S24 fällt alles auf den gehaltenen Ton. Bei S28 „Bruder“ setzt das Bruder-Motiv ein.",
+       "marken": [
+        {
+         "satz": 24,
+         "wort": null,
+         "was": "Alles fällt auf den gehaltenen Ton."
+        },
+        {
+         "satz": 27,
+         "wort": null,
+         "was": "Ab S27 Klavier."
+        },
+        {
+         "satz": 28,
+         "wort": "Bruder",
+         "was": "Das Bruder-Motiv setzt ein."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_c",
+     "abschnitt": "C",
+     "von_szene": "C01",
+     "bis_szene": "C06",
+     "von_satz": 29,
+     "bis_satz": 44,
+     "stimmung": "Warm → Ernst → Aufbruch",
+     "instrumente": [
+      "Klavier",
+      "Gitarre",
+      "leise Streicher",
+      "tiefe Streicher",
+      "dunkle Trommel (in C03)",
+      "Klavier (in C05)",
+      "Streicher",
+      "Horn"
+     ],
+     "tempo": "ruhig → langsam → mittel, breit",
+     "motive": [
+      "bruder_motiv",
+      "frage_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "C01–C02",
+       "von_szene": "C01",
+       "bis_szene": "C02",
+       "von_satz": 29,
+       "bis_satz": 32,
+       "stimmung": "Warm",
+       "instrumente": [
+        "Klavier",
+        "Gitarre",
+        "leise Streicher"
+       ],
+       "instrumente_text": "Klavier, Gitarre, leise Streicher",
+       "tempo": "ruhig",
+       "tempo_bpm_vorschlag": [
+        72,
+        84
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bruder-Motiv ausgebreitet. Bei S32 „zurück“ kippt es nach Moll.",
+       "marken": [
+        {
+         "satz": 29,
+         "wort": null,
+         "was": "Bruder-Motiv ausgebreitet."
+        },
+        {
+         "satz": 32,
+         "wort": "zurück",
+         "was": "Es kippt nach Moll."
+        }
+       ]
+      },
+      {
+       "szenen": "C03–C05",
+       "von_szene": "C03",
+       "bis_szene": "C05",
+       "von_satz": 33,
+       "bis_satz": 42,
+       "stimmung": "Ernst",
+       "instrumente": [
+        "tiefe Streicher",
+        "dunkle Trommel (in C03)",
+        "Klavier (in C05)"
+       ],
+       "instrumente_text": "Tiefe Streicher, in C03 eine dunkle Trommel",
+       "tempo": "langsam",
+       "tempo_bpm_vorschlag": [
+        60,
+        72
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bei S38 „tot“ bleibt nur ein gehaltener Ton. In C05 das Bruder-Motiv langsam am Klavier.",
+       "marken": [
+        {
+         "satz": 38,
+         "wort": "tot",
+         "was": "Es bleibt nur ein gehaltener Ton."
+        },
+        {
+         "satz": 39,
+         "wort": null,
+         "was": "C05: das Bruder-Motiv langsam am Klavier."
+        }
+       ]
+      },
+      {
+       "szenen": "C06",
+       "von_szene": "C06",
+       "bis_szene": "C06",
+       "von_satz": 43,
+       "bis_satz": 44,
+       "stimmung": "Aufbruch",
+       "instrumente": [
+        "Gitarre",
+        "Streicher",
+        "Horn"
+       ],
+       "instrumente_text": "Gitarre, Streicher, Horn",
+       "tempo": "mittel, breit",
+       "tempo_bpm_vorschlag": [
+        92,
+        104
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "frage_motiv"
+       ],
+       "hinweis": "Das Frage-Motiv in Dur, breiter.",
+       "marken": [
+        {
+         "satz": 43,
+         "wort": null,
+         "was": "Das Frage-Motiv in Dur, breiter."
+        },
+        {
+         "satz": 44,
+         "wort": "Namen",
+         "was": "Die Musik steigt."
+        },
+        {
+         "satz": 44,
+         "wort": "Vaters",
+         "was": "Nach „Vaters“ ein offener Akkord, der nicht auflöst. Er steht in der Pause nach S44 und klingt in 0,4 s aus."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ende": {
+    "nach_satz": 44,
+    "text": "Die Musik steigt bei „Namen“ und hält nach „Vaters“ einen offenen Akkord, der nicht auflöst. Darunter klingt der Roger-Ton aus. Der Akkord steht in der Pause nach S44 und klingt in 0,4 s aus. Diese Pause ist laut Bauplan v2 etwa 1,0 s lang (statt 0,5 s). Sie gehört zu C06 und ist der Nachlauf von Teil 1: Das Bild läuft weiter. So steht es auch in `stimme_bloecke.md`. Der Zuschauer bleibt mit einer offenen Frage zurück.",
+    "ausklang_s": 0.4,
+    "pause_nach_satz_s": "etwa 1,0",
+    "schleife": false,
+    "regel": "Offen, ohne Auflösung. Die Pause gehört zur letzten Szene und ist der Nachlauf des Teils."
+   }
+  },
+  {
+   "akt": 2,
+   "teil": 2,
+   "von_szene": "D01",
+   "bis_szene": "F04",
+   "von_satz": 45,
+   "bis_satz": 88,
+   "stimmung": "Abenteuer, breit, ab F02 dunkel",
+   "stuecke": [
+    {
+     "id": "musik_d",
+     "abschnitt": "D",
+     "von_szene": "D01",
+     "bis_szene": "D04",
+     "von_satz": 45,
+     "bis_satz": 59,
+     "stimmung": "Abenteuer, schnell, breit → Schwer, dann offen",
+     "instrumente": [
+      "Hörner",
+      "Streicher",
+      "Trommeln mit treibendem Puls",
+      "Pauken",
+      "tiefe Streicher"
+     ],
+     "tempo": "schnell, treibend → langsam, schwer",
+     "motive": [
+      "vater_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [
+      "D04"
+     ],
+     "verlauf": [
+      {
+       "szenen": "D01–D03",
+       "von_szene": "D01",
+       "bis_szene": "D03",
+       "von_satz": 45,
+       "bis_satz": 54,
+       "stimmung": "Abenteuer, schnell, breit",
+       "instrumente": [
+        "Hörner",
+        "Streicher",
+        "Trommeln mit treibendem Puls"
+       ],
+       "instrumente_text": "Hörner, Streicher, Trommeln mit treibendem Puls",
+       "tempo": "schnell, treibend",
+       "tempo_bpm_vorschlag": [
+        126,
+        140
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [],
+       "hinweis": "Neues Stück ab D01, S45 „Du“. Stärkster Schlag bei S47 „Faust“.",
+       "marken": [
+        {
+         "satz": 45,
+         "wort": null,
+         "was": "Neues Stück ab D01."
+        },
+        {
+         "satz": 47,
+         "wort": "Faust",
+         "was": "Stärkster Schlag."
+        }
+       ]
+      },
+      {
+       "szenen": "D04",
+       "von_szene": "D04",
+       "bis_szene": "D04",
+       "von_satz": 55,
+       "bis_satz": 59,
+       "stimmung": "Schwer, dann offen",
+       "instrumente": [
+        "Pauken",
+        "tiefe Streicher"
+       ],
+       "instrumente_text": "Pauken und tiefe Streicher",
+       "tempo": "langsam, schwer",
+       "tempo_bpm_vorschlag": [
+        60,
+        72
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "vater_motiv"
+       ],
+       "hinweis": "Bei S56 „Schlag“ bricht der Puls ab. Bei S58 „Hand“ setzt das Vater-Motiv ein.",
+       "marken": [
+        {
+         "satz": 56,
+         "wort": "Schlag",
+         "was": "Der Puls bricht ab."
+        },
+        {
+         "satz": 58,
+         "wort": "Hand",
+         "was": "Das Vater-Motiv setzt ein."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_e",
+     "abschnitt": "E",
+     "von_szene": "E01",
+     "bis_szene": "E04",
+     "von_satz": 60,
+     "bis_satz": 75,
+     "stimmung": "Komisch, leicht → Ruhig, nah → Feierlich → Warm, voll",
+     "instrumente": [
+      "gezupfte Streicher",
+      "leichte Percussion",
+      "Gitarre",
+      "leises Akkordeon",
+      "Horn",
+      "Streicher",
+      "Klavier"
+     ],
+     "tempo": "lebhaft, leicht → ruhig → getragen",
+     "motive": [
+      "vater_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "E01",
+       "von_szene": "E01",
+       "bis_szene": "E01",
+       "von_satz": 60,
+       "bis_satz": 64,
+       "stimmung": "Komisch, leicht",
+       "instrumente": [
+        "gezupfte Streicher",
+        "leichte Percussion"
+       ],
+       "instrumente_text": "Gezupfte Streicher, leichte Percussion",
+       "tempo": "lebhaft, leicht",
+       "tempo_bpm_vorschlag": [
+        112,
+        124
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Kleiner Tusch je Angriff bei „Schlaf“, „Essen“, „Feuer“.",
+       "marken": [
+        {
+         "satz": 62,
+         "wort": "Schlaf",
+         "was": "Kleiner Tusch (Angriff 1)."
+        },
+        {
+         "satz": 62,
+         "wort": "Essen",
+         "was": "Kleiner Tusch (Angriff 2)."
+        },
+        {
+         "satz": 62,
+         "wort": "Feuer",
+         "was": "Kleiner Tusch (Angriff 3)."
+        }
+       ]
+      },
+      {
+       "szenen": "E02",
+       "von_szene": "E02",
+       "bis_szene": "E02",
+       "von_satz": 65,
+       "bis_satz": 66,
+       "stimmung": "Ruhig, nah",
+       "instrumente": [
+        "Gitarre",
+        "leises Akkordeon"
+       ],
+       "instrumente_text": "Gitarre, leises Akkordeon",
+       "tempo": "ruhig",
+       "tempo_bpm_vorschlag": [
+        66,
+        78
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [],
+       "hinweis": "Seemanns-Farbe. Sehr leise.",
+       "marken": []
+      },
+      {
+       "szenen": "E03",
+       "von_szene": "E03",
+       "bis_szene": "E03",
+       "von_satz": 67,
+       "bis_satz": 69,
+       "stimmung": "Feierlich",
+       "instrumente": [
+        "Horn",
+        "Streicher"
+       ],
+       "instrumente_text": "Horn, Streicher",
+       "tempo": "getragen",
+       "tempo_bpm_vorschlag": [
+        72,
+        84
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "vater_motiv"
+       ],
+       "hinweis": "Vater-Motiv groß bei S68 „Zeichen“.",
+       "marken": [
+        {
+         "satz": 68,
+         "wort": "Zeichen",
+         "was": "Das Vater-Motiv groß."
+        }
+       ]
+      },
+      {
+       "szenen": "E04",
+       "von_szene": "E04",
+       "bis_szene": "E04",
+       "von_satz": 70,
+       "bis_satz": 75,
+       "stimmung": "Warm, voll",
+       "instrumente": [
+        "Streicher",
+        "Klavier"
+       ],
+       "instrumente_text": "Streicher, Klavier",
+       "tempo": "ruhig",
+       "tempo_bpm_vorschlag": [
+        66,
+        78
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "vater_motiv"
+       ],
+       "hinweis": "Vater-Motiv ruhig ab S72 „lacht“. Wärmster Punkt des Films bei S75 „Familie“.",
+       "marken": [
+        {
+         "satz": 72,
+         "wort": "lacht",
+         "was": "Das Vater-Motiv ruhig ab hier."
+        },
+        {
+         "satz": 75,
+         "wort": "Familie",
+         "was": "Wärmster Punkt des Films."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_f",
+     "abschnitt": "F",
+     "von_szene": "F01",
+     "bis_szene": "F04",
+     "von_satz": 76,
+     "bis_satz": 88,
+     "stimmung": "Hell mit einem Schatten → Dunkel → Gespannt → Treibend und dunkel",
+     "instrumente": [
+      "gezupfte Streicher",
+      "leichte Percussion",
+      "tiefer Liegeton",
+      "tiefe Streicher",
+      "Cello",
+      "tiefe Streicher mit langsamem Puls",
+      "Streicher",
+      "dunkle Trommel"
+     ],
+     "tempo": "lebhaft, leicht → langsam → schnell, treibend",
+     "motive": [
+      "vater_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "F01",
+       "von_szene": "F01",
+       "bis_szene": "F01",
+       "von_satz": 76,
+       "bis_satz": 77,
+       "stimmung": "Hell mit einem Schatten",
+       "instrumente": [
+        "gezupfte Streicher",
+        "leichte Percussion",
+        "tiefer Liegeton"
+       ],
+       "instrumente_text": "Wie E01, dazu ein tiefer Liegeton",
+       "tempo": "lebhaft, leicht",
+       "tempo_bpm_vorschlag": [
+        112,
+        124
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Der Liegeton kündigt Teach an.",
+       "marken": [
+        {
+         "satz": 76,
+         "wort": null,
+         "was": "Wie E01, dazu ein tiefer Liegeton. Er kündigt Teach an."
+        }
+       ]
+      },
+      {
+       "szenen": "F02",
+       "von_szene": "F02",
+       "bis_szene": "F02",
+       "von_satz": 78,
+       "bis_satz": 80,
+       "stimmung": "Dunkel",
+       "instrumente": [
+        "tiefe Streicher",
+        "Cello"
+       ],
+       "instrumente_text": "Tiefe Streicher, Cello, kein Schlagzeug",
+       "tempo": "langsam",
+       "tempo_bpm_vorschlag": [
+        54,
+        66
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Dunkel ab Szenenbeginn (Bauplan: ab F02). Bei S80 „tötet“ nur ein Liegeton.",
+       "marken": [
+        {
+         "satz": 78,
+         "wort": null,
+         "was": "Dunkel ab Szenenbeginn. Kein Schlagzeug."
+        },
+        {
+         "satz": 80,
+         "wort": "tötet",
+         "was": "Nur noch ein Liegeton."
+        }
+       ]
+      },
+      {
+       "szenen": "F03",
+       "von_szene": "F03",
+       "bis_szene": "F03",
+       "von_satz": 81,
+       "bis_satz": 85,
+       "stimmung": "Gespannt",
+       "instrumente": [
+        "tiefe Streicher mit langsamem Puls"
+       ],
+       "instrumente_text": "Tiefe Streicher mit langsamem Puls",
+       "tempo": "langsam",
+       "tempo_bpm_vorschlag": [
+        60,
+        72
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [
+        "vater_motiv"
+       ],
+       "hinweis": "Das Vater-Motiv in Moll bei S82 „fest“.",
+       "marken": [
+        {
+         "satz": 82,
+         "wort": "fest",
+         "was": "Das Vater-Motiv in Moll."
+        }
+       ]
+      },
+      {
+       "szenen": "F04",
+       "von_szene": "F04",
+       "bis_szene": "F04",
+       "von_satz": 86,
+       "bis_satz": 88,
+       "stimmung": "Treibend und dunkel",
+       "instrumente": [
+        "Streicher",
+        "dunkle Trommel"
+       ],
+       "instrumente_text": "Streicher, dunkle Trommel",
+       "tempo": "schnell, treibend",
+       "tempo_bpm_vorschlag": [
+        120,
+        132
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [],
+       "hinweis": "Steigert sich bis S88.",
+       "marken": [
+        {
+         "satz": 86,
+         "wort": null,
+         "was": "Steigert sich bis S88."
+        },
+        {
+         "satz": 88,
+         "wort": "zerstört",
+         "was": "Die Musik fällt auf einen einzelnen tiefen Ton. Er steht in der Pause nach S88 und klingt in 0,4 s aus."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ende": {
+    "nach_satz": 88,
+    "text": "Bei „zerstört“ fällt die Musik auf einen einzelnen tiefen Ton. Der ferne Donner rollt darüber. Keine Auflösung. Der Ton steht in der Pause nach S88 und klingt in 0,4 s aus. Die Pause ist laut Bauplan v2 etwa 1,0 s lang (statt 0,5 s). Sie gehört zu F04 und ist der Nachlauf von Teil 2.",
+    "ausklang_s": 0.4,
+    "pause_nach_satz_s": "etwa 1,0",
+    "schleife": false,
+    "regel": "Offen, ohne Auflösung. Die Pause gehört zur letzten Szene und ist der Nachlauf des Teils."
+   }
+  },
+  {
+   "akt": 3,
+   "teil": 3,
+   "von_szene": "G01",
+   "bis_szene": "I07",
+   "von_satz": 89,
+   "bis_satz": 133,
+   "stimmung": "spannend und schwer, ab I03 still mit einem einzelnen Instrument, I07 zurück zum Anfang",
+   "stuecke": [
+    {
+     "id": "musik_g",
+     "abschnitt": "G",
+     "von_szene": "G01",
+     "bis_szene": "G03",
+     "von_satz": 89,
+     "bis_satz": 101,
+     "stimmung": "Treibend → Warm, kurz hell → Dunkel, schwer",
+     "instrumente": [
+      "Streicher",
+      "Trommel",
+      "Klavier",
+      "Gitarre",
+      "tiefe Bläser",
+      "tiefe Streicher"
+     ],
+     "tempo": "schnell, treibend → ruhig → langsam, schwer",
+     "motive": [
+      "bruder_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "G01",
+       "von_szene": "G01",
+       "bis_szene": "G01",
+       "von_satz": 89,
+       "bis_satz": 89,
+       "stimmung": "Treibend",
+       "instrumente": [
+        "Streicher",
+        "Trommel"
+       ],
+       "instrumente_text": "Streicher, Trommel",
+       "tempo": "schnell, treibend",
+       "tempo_bpm_vorschlag": [
+        126,
+        138
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [],
+       "hinweis": "Neues Stück ab G01, S89 „Du“.",
+       "marken": [
+        {
+         "satz": 89,
+         "wort": null,
+         "was": "Neues Stück ab G01."
+        }
+       ]
+      },
+      {
+       "szenen": "G02",
+       "von_szene": "G02",
+       "bis_szene": "G02",
+       "von_satz": 90,
+       "bis_satz": 95,
+       "stimmung": "Warm, kurz hell",
+       "instrumente": [
+        "Klavier",
+        "Gitarre"
+       ],
+       "instrumente_text": "Klavier, Gitarre",
+       "tempo": "ruhig",
+       "tempo_bpm_vorschlag": [
+        76,
+        88
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bruder-Motiv. Bei S95 „Zettel“ ein offener Ton.",
+       "marken": [
+        {
+         "satz": 90,
+         "wort": null,
+         "was": "Bruder-Motiv."
+        },
+        {
+         "satz": 95,
+         "wort": "Zettel",
+         "was": "Ein offener Ton."
+        }
+       ]
+      },
+      {
+       "szenen": "G03",
+       "von_szene": "G03",
+       "bis_szene": "G03",
+       "von_satz": 96,
+       "bis_satz": 101,
+       "stimmung": "Dunkel, schwer",
+       "instrumente": [
+        "tiefe Bläser",
+        "tiefe Streicher"
+       ],
+       "instrumente_text": "Tiefe Bläser, tiefe Streicher",
+       "tempo": "langsam, schwer",
+       "tempo_bpm_vorschlag": [
+        56,
+        68
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Steigt bis S100. Bei „alles“ bricht die Musik bis auf einen sehr leisen Liegeton ab.",
+       "marken": [
+        {
+         "satz": 96,
+         "wort": null,
+         "was": "Steigt bis S100."
+        },
+        {
+         "satz": 100,
+         "wort": "alles",
+         "was": "Die Musik bricht bis auf einen sehr leisen Liegeton ab."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_h",
+     "abschnitt": "H",
+     "von_szene": "H01",
+     "bis_szene": "H04",
+     "von_satz": 102,
+     "bis_satz": 116,
+     "stimmung": "Leer, kalt → Schwer → Großer Aufschwung → Die Schlacht tritt zurück",
+     "instrumente": [
+      "tiefes Dröhnen",
+      "einzelne Klaviertöne",
+      "tiefe Streicher",
+      "leise Marschtrommel",
+      "Blech",
+      "Chor ohne Wörter",
+      "Pauken",
+      "Streicher allein",
+      "eine Geige (bei S115)"
+     ],
+     "tempo": "frei, ohne Puls → langsam, Marsch → mittel, breit → langsam",
+     "motive": [
+      "vater_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "H01",
+       "von_szene": "H01",
+       "bis_szene": "H01",
+       "von_satz": 102,
+       "bis_satz": 106,
+       "stimmung": "Leer, kalt",
+       "instrumente": [
+        "tiefes Dröhnen",
+        "einzelne Klaviertöne"
+       ],
+       "instrumente_text": "Tiefes Dröhnen, einzelne Klaviertöne",
+       "tempo": "frei, ohne Puls",
+       "tempo_bpm_vorschlag": null,
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Viel Raum.",
+       "marken": []
+      },
+      {
+       "szenen": "H02",
+       "von_szene": "H02",
+       "bis_szene": "H02",
+       "von_satz": 107,
+       "bis_satz": 109,
+       "stimmung": "Schwer",
+       "instrumente": [
+        "tiefe Streicher",
+        "leise Marschtrommel"
+       ],
+       "instrumente_text": "Tiefe Streicher, leise Marschtrommel",
+       "tempo": "langsam, Marsch",
+       "tempo_bpm_vorschlag": [
+        66,
+        76
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Bei S109 „Mutter“ kurz warm.",
+       "marken": [
+        {
+         "satz": 109,
+         "wort": "Mutter",
+         "was": "Kurz warm."
+        }
+       ]
+      },
+      {
+       "szenen": "H03",
+       "von_szene": "H03",
+       "bis_szene": "H03",
+       "von_satz": 110,
+       "bis_satz": 113,
+       "stimmung": "Großer Aufschwung",
+       "instrumente": [
+        "Blech",
+        "Chor ohne Wörter",
+        "Pauken"
+       ],
+       "instrumente_text": "Blech, Chor ohne Wörter, Pauken",
+       "tempo": "mittel, breit",
+       "tempo_bpm_vorschlag": [
+        84,
+        96
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "vater_motiv"
+       ],
+       "hinweis": "Vater-Motiv bei S110 „taucht“. Stärkster Musik-Moment des Films.",
+       "marken": [
+        {
+         "satz": 110,
+         "wort": "taucht",
+         "was": "Vater-Motiv. Stärkster Musik-Moment des Films."
+        }
+       ]
+      },
+      {
+       "szenen": "H04",
+       "von_szene": "H04",
+       "bis_szene": "H04",
+       "von_satz": 114,
+       "bis_satz": 116,
+       "stimmung": "Die Schlacht tritt zurück",
+       "instrumente": [
+        "Streicher allein",
+        "eine Geige (bei S115)"
+       ],
+       "instrumente_text": "Streicher allein",
+       "tempo": "langsam",
+       "tempo_bpm_vorschlag": [
+        60,
+        72
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Bei S115 „weinst“ fast nur eine Geige. Bei S116 „leben“ steigt sie.",
+       "marken": [
+        {
+         "satz": 115,
+         "wort": "weinst",
+         "was": "Fast nur eine Geige."
+        },
+        {
+         "satz": 116,
+         "wort": "leben",
+         "was": "Sie steigt."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_i",
+     "abschnitt": "I",
+     "von_szene": "I01",
+     "bis_szene": "I06",
+     "von_satz": 117,
+     "bis_satz": 132,
+     "stimmung": "Hoffnung, schnell → Kippt → Still → Still → Ein Funke → Ruhig, klar",
+     "instrumente": [
+      "volles Orchester",
+      "Orchester mit dünner werdendem Puls",
+      "Liegeton (ab S122)",
+      "Liegeton",
+      "ein einzelnes Klavier (ab S125)",
+      "dasselbe Klavier allein",
+      "Klavier allein",
+      "Klavier",
+      "leise Streicher"
+     ],
+     "tempo": "schnell → schnell, der Puls wird dünner → frei, ohne Puls → ruhig",
+     "motive": [
+      "bruder_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [
+      "I03"
+     ],
+     "verlauf": [
+      {
+       "szenen": "I01",
+       "von_szene": "I01",
+       "bis_szene": "I01",
+       "von_satz": 117,
+       "bis_satz": 119,
+       "stimmung": "Hoffnung, schnell",
+       "instrumente": [
+        "volles Orchester"
+       ],
+       "instrumente_text": "Volles Orchester",
+       "tempo": "schnell",
+       "tempo_bpm_vorschlag": [
+        132,
+        144
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bruder-Motiv groß bei S118 „Seite“.",
+       "marken": [
+        {
+         "satz": 118,
+         "wort": "Seite",
+         "was": "Das Bruder-Motiv groß."
+        }
+       ]
+      },
+      {
+       "szenen": "I02",
+       "von_szene": "I02",
+       "bis_szene": "I02",
+       "von_satz": 120,
+       "bis_satz": 122,
+       "stimmung": "Kippt",
+       "instrumente": [
+        "Orchester mit dünner werdendem Puls",
+        "Liegeton (ab S122)"
+       ],
+       "instrumente_text": "Der Puls wird dünner",
+       "tempo": "schnell, der Puls wird dünner",
+       "tempo_bpm_vorschlag": [
+        132,
+        144
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [],
+       "hinweis": "Bei S122 „stehen“ stoppt das Schlagzeug. Es bleibt ein Liegeton.",
+       "marken": [
+        {
+         "satz": 122,
+         "wort": "stehen",
+         "was": "Das Schlagzeug stoppt. Es bleibt ein Liegeton."
+        }
+       ]
+      },
+      {
+       "szenen": "I03",
+       "von_szene": "I03",
+       "bis_szene": "I03",
+       "von_satz": 123,
+       "bis_satz": 127,
+       "stimmung": "Still",
+       "instrumente": [
+        "Liegeton",
+        "ein einzelnes Klavier (ab S125)"
+       ],
+       "instrumente_text": "Liegeton, dann ein einzelnes Klavier",
+       "tempo": "frei, ohne Puls",
+       "tempo_bpm_vorschlag": null,
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "S123–S124: nur der Liegeton, er wird leiser. Bei S125 „dazwischen“ endet der Liegeton hart, zusammen mit dem dumpfen Schlag. Danach bleibt **ein einzelnes Instrument**: Klavier, einzelne lange Töne, sehr leise. Es sind Bruchstücke des Bruder-Motivs, die nicht zu Ende geführt werden.",
+       "marken": [
+        {
+         "satz": 123,
+         "wort": null,
+         "was": "S123 bis S124: nur der Liegeton, er wird leiser."
+        },
+        {
+         "satz": 125,
+         "wort": "dazwischen",
+         "was": "Der Liegeton endet hart, zusammen mit dem dumpfen Schlag. Danach nur ein einzelnes Klavier: einzelne lange Töne, sehr leise, Bruchstücke des Bruder-Motivs."
+        }
+       ]
+      },
+      {
+       "szenen": "I04",
+       "von_szene": "I04",
+       "bis_szene": "I04",
+       "von_satz": 128,
+       "bis_satz": 130,
+       "stimmung": "Still",
+       "instrumente": [
+        "dasselbe Klavier allein"
+       ],
+       "instrumente_text": "Dasselbe Klavier allein",
+       "tempo": "frei, ohne Puls",
+       "tempo_bpm_vorschlag": null,
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Noch weniger Töne. Unter Aces Zeile in S129 kein neuer Einsatz. Bei S130 „Lächeln“ ein letzter Ton, dann nur noch die ferne Glocke.",
+       "marken": [
+        {
+         "satz": 128,
+         "wort": null,
+         "was": "Noch weniger Töne."
+        },
+        {
+         "satz": 129,
+         "wort": null,
+         "was": "Unter Aces Zeile kein neuer Einsatz."
+        },
+        {
+         "satz": 130,
+         "wort": "Lächeln",
+         "was": "Ein letzter Ton, dann nur noch die ferne Glocke."
+        }
+       ]
+      },
+      {
+       "szenen": "I05",
+       "von_szene": "I05",
+       "bis_szene": "I05",
+       "von_satz": 131,
+       "bis_satz": 131,
+       "stimmung": "Ein Funke",
+       "instrumente": [
+        "Klavier allein"
+       ],
+       "instrumente_text": "Klavier allein",
+       "tempo": "ruhig",
+       "tempo_bpm_vorschlag": [
+        66,
+        76
+       ],
+       "tempo_quelle": "abgeleitet",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bei S131 „Sabo“ spielt das Klavier das Bruder-Motiv zum ersten Mal wieder ganz, leise. Das Publikum der Arena bleibt leise darunter.",
+       "marken": [
+        {
+         "satz": 131,
+         "wort": "Sabo",
+         "was": "Das Klavier spielt das Bruder-Motiv zum ersten Mal wieder ganz, leise."
+        }
+       ]
+      },
+      {
+       "szenen": "I06",
+       "von_szene": "I06",
+       "bis_szene": "I06",
+       "von_satz": 132,
+       "bis_satz": 132,
+       "stimmung": "Ruhig, klar",
+       "instrumente": [
+        "Klavier",
+        "leise Streicher"
+       ],
+       "instrumente_text": "Klavier, dazu leise Streicher",
+       "tempo": "ruhig",
+       "tempo_bpm_vorschlag": [
+        66,
+        76
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [
+        "bruder_motiv"
+       ],
+       "hinweis": "Bruder-Motiv zur Botschaft. Höhepunkt bei „liebt“.",
+       "marken": [
+        {
+         "satz": 132,
+         "wort": null,
+         "was": "Bruder-Motiv zur Botschaft."
+        },
+        {
+         "satz": 132,
+         "wort": "liebt",
+         "was": "Höhepunkt."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "musik_a_wieder",
+     "abschnitt": "I07",
+     "nimmt_auf": "musik_a",
+     "von_szene": "I07",
+     "bis_szene": "I07",
+     "von_satz": 133,
+     "bis_satz": 133,
+     "stimmung": "Zurück zum Anfang",
+     "instrumente": [
+      "gezupfte Gitarre",
+      "leise Handtrommel"
+     ],
+     "tempo": "wie A01 (gleiches Tempo, gleiche Tonart)",
+     "motive": [
+      "frage_motiv"
+     ],
+     "eigenes_stueck_moeglich_ab": [],
+     "verlauf": [
+      {
+       "szenen": "I07",
+       "von_szene": "I07",
+       "bis_szene": "I07",
+       "von_satz": 133,
+       "bis_satz": 133,
+       "stimmung": "Zurück zum Anfang",
+       "instrumente": [
+        "gezupfte Gitarre",
+        "leise Handtrommel"
+       ],
+       "instrumente_text": "Gezupfte Gitarre, leise Handtrommel",
+       "tempo": "wie A01 (gleiches Tempo, gleiche Tonart)",
+       "tempo_bpm_vorschlag": [
+        96,
+        108
+       ],
+       "tempo_quelle": "tonliste",
+       "motive": [
+        "frage_motiv"
+       ],
+       "hinweis": "Das Frage-Motiv wie in A01, gleiche Tonart, gleiches Tempo.",
+       "marken": [
+        {
+         "satz": 133,
+         "wort": null,
+         "was": "Das Frage-Motiv wie in A01. Sein letzter Ton ist der erste Ton von A01."
+        },
+        {
+         "satz": 133,
+         "wort": "stellte",
+         "was": "Danach Nachlauf: Die Musik hält den Schlusston, kein neuer Ton."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ende": {
+    "nach_satz": 133,
+    "schleife": true,
+    "text": "Der Film endet auf dem Startbild. Siehe loop."
+   }
+  }
+ ],
+ "stille_stellen": {
+  "bedeutung": "Still heißt: kein Orchester, kein Schlachtlärm, keine Glut. Es bleiben Wind und Asche bei −32 dB und ein einzelnes Klavier. Die Musik reißt nicht ganz ab.",
+  "stellen": [
+   {
+    "szene": "G03",
+    "von_satz": 100,
+    "von_wort": "alles",
+    "bis_satz": 101,
+    "musik": "Ein sehr leiser Liegeton.",
+    "instrument": "Liegeton",
+    "atmo_sound_id": "wind_nur_leise",
+    "atmo_db": -30
+   },
+   {
+    "szene": "I03",
+    "von_satz": 125,
+    "von_wort": "dazwischen",
+    "bis_satz": 127,
+    "musik": "Ein einzelnes Klavier: einzelne lange Töne, sehr leise. Bruchstücke des Bruder-Motivs, die nicht zu Ende geführt werden.",
+    "instrument": "Klavier",
+    "davor": "S123 bis S124 nur der Liegeton, er wird leiser. Er endet hart bei „dazwischen“, zusammen mit dem dumpfen Schlag.",
+    "atmo_sound_id": "wind_asche_still",
+    "atmo_db": -32
+   },
+   {
+    "szene": "I04",
+    "von_satz": 128,
+    "von_wort": null,
+    "bis_satz": 130,
+    "musik": "Dasselbe Klavier allein, noch weniger Töne. Unter Aces Zeile in S129 kein neuer Einsatz. Bei S130 „Lächeln“ ein letzter Ton, dann nur noch die ferne Glocke.",
+    "instrument": "Klavier",
+    "atmo_sound_id": "wind_asche_still",
+    "atmo_db": -32
+   }
+  ],
+  "regeln": [
+   "Das Klavier liegt am unteren Rand: 25 LU unter der Stimme, in den Sprechpausen nicht angehoben (Vorschlag, in der Mischung prüfen).",
+   "Die Spur ist nie ganz leer. Nie digitale Null.",
+   "Die Stille darf den Film nicht länger machen. Die Stimme wird nie gedehnt.",
+   "Nach der Stille ist der Wirbel zu I05 der erste kräftige Ton. Er setzt weich ein, Pegel −20.",
+   "In I05 bleibt das Publikum der Arena leise unter dem Klavier."
+  ],
+  "offen": "Ali entscheidet, ob I03 und I04 ganz ohne Musik sein sollen. Das wäre eine Abweichung von „durchgehend Musik“."
+ },
+ "loop": {
+  "von_szene": "I07",
+  "nach_szene": "A01",
+  "startbild": "Das Bild bei Sekunde 0 von A01. I07 endet ab „Frage“ auf genau diesem Bild. Keine Schritte.",
+  "musik": "I07 spielt das Frage-Motiv so, dass sein letzter Ton der erste Ton von A01 ist. Gleiche Tonart, gleiches Tempo.",
+  "nachlauf": "Nach „stellte“ kommt kein neuer Ton dazu. Die Musik hält den Schlusston, die Atmo läuft.",
+  "atmo_sound_id": "gasse_abend",
+  "atmo_db": -27,
+  "atmo_regel": "In I07 und A01 dieselbe Datei mit demselben Pegel. Sie endet ohne Ausblenden und beginnt ohne Einblenden. Nur die Pflicht-Blende von 30 ms.",
+  "naht_ton_sound_id": "laterne_quietscht",
+  "naht_ton_regel": "Die Laterne quietscht nur bei Sekunde 0 von A01. So klingt sie im Loop einmal, nicht doppelt.",
+  "kein_ausklang_auf_null": true,
+  "kein_schlussakkord_mit_hall": true,
+  "kein_schlusseffekt": true,
+  "gilt_fuer": [
+   "langer Film",
+   "Teil 3"
+  ]
+ },
+ "kurzteile": {
+  "schnitt_am_beginn_von_satz": [
+   45,
+   89
+  ],
+  "pause_davor_s": "etwa 1,0 (nach S44 und nach S88). Sie ist der Nachlauf der Kurzteile.",
+  "langer_film": "Der Übergang von D01 und G01 bleibt mit seinem Ton. Er beginnt 0,45 s vor der Grenze, also nach dem letzten Wort.",
+  "ohne_uebergang": "Die Kurzteile haben an der Grenze keinen Übergang. Dann entfällt dort auch der Übergangs-Ton von D01 und G01 (im Tonplan: nur_langfilm = true).",
+  "notweg": "Wird nicht neu gerendert: Teil 1 und Teil 2 enden ein Bild, bevor der Übergang beginnt. Für die Anfänge von Teil 2 und Teil 3 gibt es keinen Notweg.",
+  "ende_teil_1_und_2": "Frei von Wisch-Tönen. Musik und Geräusche klingen in 0,4 s aus, das letzte Wort klingt mindestens 0,1 s nach. Offen, ohne Schleife.",
+  "neustart": "Jedes Musikstück beginnt an der Aktgrenze neu. So startet jeder Teil mit Musik ab Sekunde 0.",
+  "lautheit": "Jeder Teil wird für sich auf −14 LUFS gemischt, Spitzen höchstens −1 dBFS.",
+  "offen": "Ali muss zum Neu-Rendern der Grenzen noch Ja sagen."
+ }
+}
