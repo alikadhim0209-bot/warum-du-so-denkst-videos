@@ -54,3 +54,4 @@ Teile aus fertigen Filmen in die eigene `film.py` kopieren oder importieren; fre
 - `Mo.attach` überschreibt die Fingerhaltung mit der des Griffs; bei sehr dünnen Dingen `fingers=False` und eigene Haltung. `Mo.set_pose(h, .., frame, blend)` ist erst bei frame+blend angekommen: um einen Blend früher setzen.
 - Höchstens zwei Blender-Prozesse gleichzeitig (eine Person in Straßenkleidung braucht beim Bauen bis 5 GB).
 - Bündchen steht am abgeknickten Handgelenk offen: `buendchen()` aus `fakten/gummihand/film.py`.
+- Karim (Pullover mit Hemd) mit beiden Armen über Schulterhöhe: der weiße Hemdkragen versinkt im Hals. Arme niedriger halten oder Kragen in dieser Einstellung ausblenden; Bild mit der höchsten Armstellung groß ansehen.
