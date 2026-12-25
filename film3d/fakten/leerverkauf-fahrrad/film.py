@@ -136,19 +136,23 @@ def s1(t):          # he pats the saddle, price at the handlebar, the name tag g
     for f in range(1, t.N+1): u = min(1, max(0, (f-gar+7)/8)); g.rotation_euler = (0, math.radians(5*math.sin(f*.5)), math.radians(178*(1-ez(u))+(22*math.exp(-(f-gar-1)/7)*math.sin((f-gar-1)*.8) if f > gar+1 else 0)+6*math.sin(f*.31)*(1-u))); g.keyframe_insert('rotation_euler', frame=f)
     kam([(1, KA, BR, 8, 3), (18, (.02, 0, 1.03), 1.04, 5, 3), (gar-12, (-.04, 0, 1.0), .94, 2, 4), (gar+3, (-.24, 0, .855), .46, -4, 6), (t.N, (-.245, 0, .850), .40, -5, 6)], 58)
 def muenzpaar(): e = leer(name='muenzen'); a, b = muenze(.0135), muenze(.0120, m='kupfer'); a.location = (-.003, .008, -.0022); b.location = (.005, .007, .0004); return an(e, [a, b])
+SCHALE = dict(curl=(17, 19, 22, 26), thumb=(4, 8, 10), thumb_in=2, joints=(.9, 1.1, .8), spread=1.5)
+def auf_handflaeche(h, s, f, p=(0, 0), hoch=.016):
+    """world matrix lying on the open palm: z = palm normal, x = fingers; p along (fingers, thumb side) from the palm centre"""
+    import motion as Mo; v, n, x, c = (Vector(q) for q in Mo._hand_axes(h, s)); n = n.normalized(); a = (v-n*v.dot(n)).normalized(); b = n.cross(a); q = c+a*p[0]+x*p[1]+n*hoch
+    return hand_m(h, s, f) @ Matrix(((a.x, b.x, n.x, q.x), (a.y, b.y, n.y, q.y), (a.z, b.z, n.z, q.z), (0, 0, 0, 1)))
 def uebergabe(t):
     platz(None); r = fahrrad(staender=False); return r
 def s2(t):          # Ruth pushes the bicycle over, wants her fee
     r = uebergabe(t); gl, ge = t.wort('geliehen'), t.wort('Gebühr'); r['wurzel'].location.x = -.10; bpy.context.view_layer.update(); x1 = .16
     ru, e2, Mo = person(t, 'ruth', -.39, .40, 6, 2, licht_=.42); k, e1, _ = person(t, 'karim', .45, .74, -6, 4, licht_=.45); sa = lambda x: am_sattel(x, 0, 'L')
-    reib = haelt((-.455, -.02, 1.33), 'R', (.18, 1), .066, GELD)
+    auf = lambda z: arm((-.47, .02, 1.17+z), (.36, -.72, -.58), (.05, -.62, .78), (-.6, .4, -.9), SCHALE)      # open palm, coins lie on it
     Mo.emotion(ru, 'freundlich', 0, 1.2); Mo.look(ru, k, 0, head=.2); Mo.look(ru, (.1, -3, 1.45), ge+4, head=.6); Mo.emotion(ru, 'schmunzelt', ge-6, 1.4); Mo.emotion(k, 'strahlt', 0, 1.2); Mo.look(k, (-.05, .1, 1.0), 0, head=.25); Mo.look(k, (-.40, 0, 1.26), ge-4, head=.25); Mo.emotion(k, 'lacht', ge, .9)
-    haltung(ru, 0, 'haengt', sa(-.10), chest=(8, 0, 3)); haltung(ru, 2, 'haengt', sa(x1), 15, chest=(12, 0, -4)); haltung(ru, ge-9, reib, sa(x1), 8, chest=(5, 0, 0))
+    haltung(ru, 0, 'haengt', sa(-.10), chest=(8, 0, 3)); haltung(ru, 2, 'haengt', sa(x1), 15, chest=(12, 0, -4)); haltung(ru, ge-9, auf(0), sa(x1), 8, chest=(5, 0, 0))
     g = Vector(r['griffL']); ziel = am_griff((g.x+x1, g.y, g.z), (0, -1, -.12), pole=(-.6, .7, -.7)); haltung(k, 0, arm((.27, .34, 1.18), (-.2, -.95, .1), (0, -.1, -1), (-.6, .7, -.7), OFFEN), 'haengt', chest=(5, 0, 0)); haltung(k, gl-4, ziel, 'haengt', 8, chest=(8, 0, 4))
-    rad_folgt(r, ru, 'L', 1, 26, t.N); m = muenzpaar(); m.scale = (1.7,)*3; in_hand(m, ru, 'R', 1, t.N, t.N, (90, 0, 0), a=(.050, .022, .012))
-    for f in range(ge, t.N+1): m.delta_location = (.004*math.sin(f*1.7), 0, .003*math.cos(f*1.7)); m.keyframe_insert('delta_location', frame=f)
+    rad_folgt(r, ru, 'L', 1, 26, t.N); m = leer(name='muenzen'); a, b = muenze(.0135), muenze(.0120, m='kupfer'); a.location = (-.006, -.007, 0); b.location = (.007, .006, .0023); an(m, [a, b]); m.scale = (1.5,)*3; in_hand(m, ru, 'R', 1, t.N, t.N, W=auf_handflaeche(ru, 'R', t.N) @ Matrix.Scale(1, 4))
     for i, f in enumerate((ge+2, ge+6, ge+10)): haltung(k, f, ziel, 'haengt', 4, chest=(8, 0, 4), head=(8 if i % 2 == 0 else -2, 0, 0))
-    kam([(1, (-.02, 0, 1.05), 1.08, -6, 2), (ge-13, (.02, 0, 1.08), 1.08, 1, 2), (ge+1, (-.25, 0, 1.24), .74, -3, 2), (t.N, (-.27, 0, 1.25), .69, -5, 2)], 58)
+    kam([(1, (-.02, 0, 1.05), 1.08, -6, 2), (ge-13, (.02, 0, 1.08), 1.08, 1, 2), (ge+1, (-.25, 0, 1.24), .74, -3, 11), (t.N, (-.27, 0, 1.25), .69, -5, 14)], 58)
 def s3(t):          # five notes change hands, the bicycle leaves
     platz(None); r = fahrrad((-.02, 0), 180, staender=False); za, fu = t.wort('zahlt'), t.wort('fünfhundert')
     j, e1, Mo = person(t, 'jonas', -.42, .42, 10, 3, licht_=.42); k, e2, _ = person(t, 'karim', .46, .42, -12, 4, licht_=.45); g = Vector(r['wurzel'].matrix_world @ Vector(r['griffR']))
@@ -173,9 +177,11 @@ def s5(t):          # three equal bicycles roll up, 300 on the first one, Karim 
     platz(None); markise(); gl, dr = t.wort('gleiche'), t.wort('dreihundert'); w = -58; d = Vector((math.cos(math.radians(w)), math.sin(math.radians(w)), 0)); q = Vector((-d.y, d.x, 0)); Rr = []
     for i in range(3):
         r = fahrrad(tuple((Vector((-.16, .28, 0))+q*.0+Vector((.52, .30, 0))*i-d*.55).xy), w, einschlag=[0, -4, 5][i], staender=False); f0 = 1+4*i; rollen(r, [(1, 0), (f0, 0), (f0+15, .55), (t.N, .55)], 'weich', t.N); Rr.append(r)
-    v = Rr[0]; W = v['wurzel']; p = pappschild('300 €', w=.34, h=.20, farbe=(214, 24, 34)); p.parent = v['basis']; bx, bz = v['bar']; p.location = (bx+.045, 0, bz+.012); p.rotation_euler = (0, 0, math.radians(90))
-    p2 = p; f1 = dr-1                                                                         # the card is folded up behind the bar and flips forward
-    for f in range(1, t.N+1): u = ez((f-f1)/6); a = math.radians(-32-140*(1-u)-abs(26*math.exp(-(f-f1-6)/6)*math.sin((f-f1-6)*.75) if f > f1+6 else 0)); p2.rotation_mode = 'QUATERNION'; p2.rotation_quaternion = Matrix.Rotation(math.radians(90), 3, 'Z').to_quaternion() @ Matrix.Rotation(a, 3, 'X').to_quaternion(); p2.keyframe_insert('rotation_quaternion', frame=f)
+    v = Rr[0]; W = v['wurzel']; p = pappschild('500 €', '300 €', w=.34, h=.20); p.parent = v['basis']; bx, bz = v['bar']; p.location = (bx+.045, 0, bz+.012); p.rotation_euler = (0, 0, math.radians(90))
+    f1 = dr; p.rotation_mode = 'QUATERNION'                                                    # hangs from the first frame; on the word it flaps up on its string until it is seen edge-on and drops back with the new price
+    for f in range(1, t.N+1):
+        n = f-f1-5; auf = ez((f-f1+5)/5) if f <= f1 else 1-max(0, min(1, (f-f1)/5))**2; nick = -32-61*auf+5*math.exp(-f/16)*math.sin(f*.5)-(abs(26*math.exp(-n/6)*math.sin(n*.7)) if n > 0 else 0)
+        p.rotation_quaternion = (Matrix.Rotation(math.radians(90), 3, 'Z') @ Matrix.Rotation(math.radians(nick), 3, 'X') @ Matrix.Rotation(math.pi*(f > f1), 3, 'Z')).to_quaternion(); p.keyframe_insert('rotation_quaternion', frame=f)
     X, Y = -.27, 1.13; k, e, Mo = person(t, 'karim', X, Y, 8, 4, licht_=0); haltung(k, 0, 'haengt', 'haengt', chest=(6, 0, 0)); zeig = lambda z: arm((X-.17, Y-.42, 1.30+z), (.45, -.75, .35), (.1, .5, .9), (-.7, .3, -.8), OFFEN); haltung(k, dr+4, zeig(.0), 'haengt', 8, chest=(9, 0, 0)); haltung(k, dr+14, zeig(.05), 'haengt', 7, chest=(4, 0, 0))
     Mo.emotion(k, 'strahlt', 0, 1.4); Mo.look(k, (.10, -.75, 1.05), 0); Mo.look(k, (-.02, -3, 1.45), dr+13)
     for f in range(1, t.N+1): u = min(1, max(0, (f-dr)/11)); q = 1-(1-u)**2; k.rig.location = (X-1.35*(1-q), Y, .030*abs(math.sin(u*TAU))*(1-u*.5)); k.rig.keyframe_insert('location', frame=f)      # he hurries in behind the bicycles
