@@ -40,12 +40,12 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 20.8 s: Zettel, Zeile 1
 - 22.6 s: Shampoo, Dusche
 - 24.5 s: Zettel, Zeile 2
-- 25.5 s: Sie schläft auf dem Rücken
+- 25.5 s: Sie schläft noch auf dem Rücken
 - 27.4 s: Zettel, Zeile 3
 - 28.6 s: Schnelles Umdrehen, Kette hängt noch
 - 30.8 s: Unter dem Bett: nur Staub
 - 33.3 s: Handy nimmt auf
-- 35.7 s: Nachtvideo 03:12
+- 35.7 s: Nachtvideo 03:12, sie liegt auf dem Bauch
 - 37.5 s: Hinsetzen, Augen zu
 - 39.8 s: Eigene Hände flechten
 - 46.7 s: Anruf mit Mareike
@@ -58,7 +58,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 71.8 s: Haar fällt über das zweite Gesicht
 - 75.9 s: Hände teilen das Haar
 - 77.9 s: Das zweite Gesicht
-- 82.5 s: Freitag: Zöpfe wie im ersten Bild
-- 85.7 s: Kinn und Hände: Es ist die Vorderseite
+- 82.5 s: Freitag: Zöpfe wie im ersten Bild, aber Augenhöhlen und Mund zeichnen sich unter dem Haar ab
+- 85.7 s: Nah an Gesicht und Knöpfe: Es ist die Vorderseite, der Mund öffnet sich unter dem Haar
 - 88.1 s: Dunkler Spiegel, zweites Gesicht am Hinterkopf
 - 93.2 s: Zurück zum ersten Bild, Frage
