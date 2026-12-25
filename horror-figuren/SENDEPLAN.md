@@ -1,7 +1,7 @@
 # Sendeplan Dunkle.Akte: 25.12. bis 15.01., 3 Videos am Tag (Nutzer, 25.12.)
 
 Uhrzeiten: **10:00, 14:00, 18:00** (Berlin). 22 Tage, 66 Plätze. Ein ganzer Film auf YouTube und TikTok zählt als ein Platz.
-Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fertig, Bild fehlt · 📖 Buch fertig, Stimmen fehlen · ✏️ Buch wird geschrieben · ❓ wartet auf Ja des Nutzers
+Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant · 🔧 wird repariert · 🎙 Stimmen fertig, Bild fehlt · 📖 Buch fertig, Stimmen fehlen · ✏️ Buch wird geschrieben · ❓ wartet auf Ja des Nutzers
 
 | Tag | 10:00 | 14:00 | 18:00 |
 |---|---|---|---|
@@ -10,11 +10,11 @@ Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fert
 | So 27.12. | ✅ Sein Klopfen | ✅ Ankunft in 47 Minuten | ✅ Fenster Teil 1 |
 | Mo 28.12. | ✅ Fenster Teil 2 | ✅ Fenster Teil 3 | ✅ Fenster ganz (TikTok) |
 | Di 29.12. | ✅ Klassentreffen Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
-| Mi 30.12. | ✅ Klassentreffen ganz | 🔧 Frisch geflochten (Abgabe 28.12. abends) | ✅ Sie schläft doch neben dir (neuer Schluss drin, id 485090845; letzte kleine Runde bis 29.12. abends, dann Datei erneut tauschen) |
-| Do 31.12. | 🔧 Leuchtturm Teil 1 | 🔧 Teil 2 | 🔧 Teil 3 |
-| Fr 01.01. | 🔧 Leuchtturm ganz | 🎙 Drei Personen | 🎙 Der Fotoautomat |
+| Mi 30.12. | ✅ Klassentreffen ganz | 🎬 Frisch geflochten | ✅ Sie schläft doch neben dir (neuer Schluss drin, id 485090845; letzte kleine Runde bis 29.12. abends, dann Datei erneut tauschen) |
+| Do 31.12. | 🎬 Leuchtturm Teil 1 | 🎬 Teil 2 | 🎬 Teil 3 |
+| Fr 01.01. | 🎬 Leuchtturm ganz | 🎬 Drei Personen | 🎬 Der Fotoautomat |
 | Sa 02.01. | ✅ Station vier Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
-| So 03.01. | ✅ Station vier ganz | 🎙 Grab zwölf | 🎙 Das vierte Date |
+| So 03.01. | ✅ Station vier ganz | 🎬 Grab zwölf | 🎙 Das vierte Date |
 | Mo 04.01. | ❓ Mama Teil 1 | ❓ Teil 2 | ❓ Teil 3 |
 | Di 05.01. | ❓ Mama ganz | 🎙 Die Besichtigung | 🎙 Er hat meine Schuhe |
 | Mi 06.01. | 🎙 Wenn der Regen verstummt | 🎙 An beiden Türen | 🎙 Der Schacht |
@@ -56,4 +56,4 @@ Abstand halten: tunnel, nachtwache und stausee haben alle einen falschen freundl
 
 **Fertig, noch nicht eingeplant (Freigabe in Metricool offen):** Frisch geflochten, 30.12. 14 Uhr, Datei `zopf.mp4` in Commit 999f8ee8c1a7e597ae80add7bff0339bbfbcdb55, Texte in `zopf-texte.md`. Grab zwölf, 3.1. 14 Uhr, Datei `glocke.mp4` in Commit a9b6a534c87ca3c2f2212b7dcf8af97a0815ef89, Texte in `glocke-texte.md`. Drei Personen, 1.1. 14 Uhr, Datei `fahrstuhl.mp4` in Commit 53f838ec9a7eabad23d20d8e453496f98f8fd082, Texte in `fahrstuhl-texte.md`. Der Fotoautomat, 1.1. 18 Uhr, Datei `fotoautomat.mp4` in Commit 76754471b0a656b5d47ad051b43818bbff87c6b9, Texte in `fotoautomat-texte.md`.
 
-**In Arbeit:** Der Leuchtturm (Endfassung wird gerechnet; danach drei Teile für den 31.12., ganzer Film 1.1. 10 Uhr). Fundlisten in `pruefung/`.
+**Fertig, noch nicht eingeplant (25.12. vormittags):** Der Leuchtturm: `leuchtturm.mp4`, `leuchtturm-teil1/2/3.mp4`, Texte in `leuchtturm-texte.md`, Titelbild `titelbilder/leuchtturm.jpg`. Fundlisten in `pruefung/`.
