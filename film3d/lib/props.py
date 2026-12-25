@@ -221,7 +221,7 @@ def _mug(b, c, mat, r=.041, h=.092, drink='kaffee', handle=180, rim=None, sc=1.)
         g = np.random.default_rng(3)
         for i in range(26): a = g.normal(1, .9); sph(b, c+np.array((math.cos(a)*(r-t-.0016), math.sin(a)*(r-t-.0016), h*.86+.0004)), .0005+.0009*g.random(), pbr('schaum', '#8a5a34', .2, var=.2), 10, 6)
     if handle is not None:
-        a = np.linspace(-1.28, 1.28, 26); q = rz(handle); p = np.c_[r*.93+np.cos(a)*r*.70-r*.20, np.zeros(26), h*.52+np.sin(a)*h*.36]; b.tube(p @ q.T+c, .0052*sc*(1+.35*np.abs(np.linspace(-1, 1, 26))**3), mat, 20)
+        a = np.linspace(-1.28, 1.28, 26); q = rz(handle); p = np.c_[r*.93+np.cos(a)*r*.70-r*.20, np.zeros(26), h*.52+np.sin(a)*h*.36]; b.tube(p @ q.T+c, .0052*sc*(1+.35*np.abs(np.linspace(-1, 1, 26))**3), mat, 20, ref=q @ np.array((0, 1., 0)))
 def tasse(farbe='#e9e4d8', drink='kaffee', untertasse=False, **k):
     b = MB(1); m = china(farbe); z = .012 if untertasse else 0; _mug(b, (0, 0, z), m, drink=drink)
     if untertasse: lathe(b, [(0, .004), (.03, .003), (.034, 0), (.038, .002), (.066, .012), (.0745, .0165), (.0752, .0178), (.074, .0184), (.062, .0145), (.034, .0075), (0, .0075)], (0, 0, 0), m)

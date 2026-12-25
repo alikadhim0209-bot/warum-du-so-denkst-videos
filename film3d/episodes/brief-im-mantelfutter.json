@@ -176,7 +176,7 @@
     {
      "name": "papier_knistern",
      "line": "l1",
-     "word": 3,
+     "word": 0,
      "prompt": "old paper envelope crackling inside fabric, close",
      "secs": 1.2
     }
@@ -672,7 +672,7 @@
     {
      "name": "klingel",
      "line": "l11",
-     "word": 2,
+     "word": 1,
      "prompt": "apartment door bell, single ding dong",
      "secs": 1.4
     }
