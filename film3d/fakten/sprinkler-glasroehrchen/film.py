@@ -378,7 +378,7 @@ def schwall(f0, x0, x1, z0, y0=-RT/2, dauer=9, tief=.09, weit=1.5):
         o.data.vertices.foreach_set('co', np.stack([xm+(xx[None]-xm)*(1+rand*(.16*np.sin(s*6-f*.8)+.10*np.sin(s*13-f*1.3+1)-.30*np.clip(s/(fall*1.15), 0, 1))), y, z], 2).reshape(-1).astype('f4')); o.data.update(); o.hide_render = f < f0
     jedesbild(neu); return o
 def _hauslicht():
-    studio(s=8, mitte=(0, 0, 4.4), key=.8); from common import area
+    _MINI.clear(); studio(s=8, mitte=(0, 0, 4.4), key=.8); from common import area
     a = area(Vector((0, -13, 6)), Vector((0, 0, 4.4)), 6, 900, (1, .97, .92), 'front'); a.visible_camera = False
 def s10(t):         # film version: every sprinkler in the hotel goes off
     _hauslicht(); d, h = t.wort('duscht'), t.wort('Hotel'); P = haus(lambda f: 1.-.45*rampe(f, d+4, t.N), [True]*9)
@@ -494,7 +494,13 @@ def s1(t):          # Jonas hangs his shirt on the sprinkler
     schwung(ST, [(1, -.3), (a+4, .5), (a+12, -.4), (sp, .1), (sp+7, .8), (sp+15, -.6), (sp+24, .4), (t.N, -.1)]); key(D['g'], 'rotation_euler', [(1, (0, 0, g0)), (sp-1, (0, 0, g0)), (sp+2, (.0, .07, g0)), (sp+5, (0, -.04, g0)), (sp+8, (0, 0, g0))])
     kamera([(1, (.22, -2.05, 1.66), (-.085, 0, 1.735)), (sp, (.14, -1.78, 1.74), (-.08, 0, 1.80)), (t.N, (.08, -1.50, 1.82), (-.065, 0, 1.880))], 60, fstop=3.2, scharf=(0, -.05, 2.0))
     if os.environ.get('OHNE'): return
-    h = _jonas(t); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.02, -.20, .415))); Mo.set_pose(h, 'steht', a, 7, arm_L=_greif((.055, -.16, .44))); Mo.set_pose(h, 'steht', sp-6, 12, arm_L=_greif((.13, -.07, .20), dir=(.0, -.3, 1))); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', sp-3); Mo.look(h, tuple(z), 0)
+    h = _jonas(t); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.02, -.20, .415))); Mo.set_pose(h, 'steht', a, 7, arm_L=_greif((.055, -.16, .44))); Mo.set_pose(h, 'steht', sp-6, 12, arm_L=_greif((.13, -.07, .20), dir=(.0, -.3, 1))); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', sp-3); Mo.look(h, tuple(z), 0); _aermel_weg()
+def _aermel_weg():
+    """the left lower jacket sleeve is always behind the shirt; without it nothing can poke through the cloth"""
+    import bmesh
+    for nm in ('jonas_coat', 'jonas_top'):
+        o = bpy.data.objects[nm]; gs = {g.index for g in o.vertex_groups if g.name in ('lowerarm01.L', 'lowerarm02.L')}; bm = bmesh.new(); bm.from_mesh(o.data); d = bm.verts.layers.deform.active
+        weg = [v for v in bm.verts if sum(v[d].get(g, 0) for g in gs) > .45]; bmesh.ops.delete(bm, geom=weg, context='VERTS'); bm.to_mesh(o.data); bm.free()
 def _jonas(t):
     import motion as Mo; from actors import eyes
     h = mensch('jonas', 'drinnen', loc=(-.27, .12), dreh=16); Mo.idle(h, 0, t.N, seed=2); gesichtslicht(eyes(h), .55); print('Augen', eyes(h)); return h
@@ -518,7 +524,7 @@ def s12(t):         # and that is where the shirt hangs
     st = Vector((e[0]+.03, e[1]-.03, e[2]+.055)); T = kugel(.013, st, tropfen_m(), (1, 1, 1.35), 4, 'tropfen'); f = he+3; key(T, 'location', [(1, st+Vector((0, 0, .26))), (f-5, st+Vector((0, 0, .26))), (f, st)], 'rein'); key(T, 'scale', [(1, (0, 0, 0)), (f-6, (0, 0, 0)), (f-4, (1, 1, 1.4)), (f, (1, 1, 1.3)), (f+1, (0, 0, 0))], 'linear')
     rg = np.random.RandomState(3); n = 22; a = rg.uniform(0, 6.3, n); v = rg.uniform(.004, .013, n); vz = rg.uniform(.004, .014, n); s = rg.uniform(.0015, .0036, n)
     def fn(q): tau = np.clip(q-f, 0, 99); return np.stack([st.x+v*np.cos(a)*tau, st.y-.01+v*np.sin(a)*tau*.8-.002*tau, st.z+vz*tau-.0011*tau**2], 1), None, s*(tau > 0)*(tau < 16)
-    schwarm(kugel(1, sub=2), n, fn, tropfen_m()); _nassmachen(h)
+    schwarm(kugel(1, sub=2), n, fn, tropfen_m()); _nassmachen(h); _aermel_weg()
 def _nassmachen(h):
     """wet look: skin, hair and clothes shine"""
     for o in bpy.data.objects:

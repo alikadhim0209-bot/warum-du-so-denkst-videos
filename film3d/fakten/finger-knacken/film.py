@@ -371,8 +371,8 @@ def uhr(r=1.35):
 def s10(t):
     studio(s=2.4, mitte=(0, 0, .5)); N = t.N; a, b = t.wort('klappt')-4, t.wort('Minuten')+4
     G = Gelenk(lambda f: dict(g=folge([(a, .24), (b, .0)], f), e=folge([(a, .11), (b, 0)], f))); Blase(G, lambda f: folge([(a, 1), (b-10, 0)], f)); gaspunkte(G, 120, zu=lambda f: 1-folge([(a+4, 0), (b-6, 1)], f))
-    u, mi, st = uhr(1.22); u.location = (1.50, -1.1, 3.0); key(mi, 'rotation_euler', [(a, (0, 0, 0)), (b, (0, math.radians(120), 0))]); key(st, 'rotation_euler', [(a, (0, math.radians(60), 0)), (b, (0, math.radians(70), 0))])
-    kamera([(1, (.0, -13.2, 1.9), (.80, 0, 1.45)), (N, (1.0, -12.4, 1.6), (.80, 0, 1.40))], 58)
+    u, mi, st = uhr(1.22); u.location = (1.44, -1.1, 3.0); key(mi, 'rotation_euler', [(a, (0, 0, 0)), (b, (0, math.radians(120), 0))]); key(st, 'rotation_euler', [(a, (0, math.radians(60), 0)), (b, (0, math.radians(70), 0))])
+    kamera([(1, (.0, -13.2, 1.9), (.80, 0, 1.45)), (N, (.55, -12.6, 1.6), (.84, 0, 1.40))], 58)
 def haende_paar(k=1.):
     l = linke(wrist=(-.070, 0, 0), dir=(.045, 0, 1), curl={**LINKS['curl'], 1: (14, 0, 8, 8)}); g1, e1 = glashand(l); r = linke(side='R', wrist=(.070, 0, 0), dir=(-.045, 0, 1), curl={**LINKS['curl'], 1: (14, 0, 8, 8)}); g2, e2 = glashand(r, 'R'); return (l, e1, 'L'), (r, e2, 'R')
 def s12(t):

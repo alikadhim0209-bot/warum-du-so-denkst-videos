@@ -307,7 +307,7 @@ def s10(t):         # Beschlag zieht durch das Loch ab, Sicht wird klar
         if l < .25: continue
         d = kugel(r, (X_M[1]+.01+woelb(z), y, z), tropfenmat(), (.55, 1, 1.12), 3); s = f+int(l*9)+g.randint(0, 6); p0 = d.location.copy(); hx = X_M[1]+woelb(ZL)
         key(d, 'location', [(1, p0), (s, p0+Vector((0, 0, -.03))), (s+16, (hx, 0, ZL)), (s+22, (X_M[0]-.35+woelb(ZL), g.uniform(-.1, .1), ZL+g.uniform(0, .25)))], 'rein'); key(d, 'scale', [(1, (.55, 1, 1.12)), (s+8, (.55, 1, 1.3)), (s+16, (.5, .5, .5)), (s+22, (.02,)*3)], 'weich')
-    kamera([(1, (-8.9, -2.2, .5), (0, 0, -.18)), (t.N, (-7.6, -1.1, .15), (0, 0, -.22))], 62)
+    kamera([(1, (-8.9, -2.2, .5), (0, 0, -.18)), (t.N, (-8.0, -1.1, .15), (0, 0, -.22))], 62).data.shift_y = -.09          # Bild angehoben: das Loch bleibt ueber dem Untertitel
 # ------------------------------------------------------------------ Karim am Fenster, von draussen gesehen
 def fleck(name, mitte, gr, staerke, x, korn=8, farbe='#ffffff', rillen=False):
     """weicher Fleck auf der Scheibe (Hauch, Fettabdruck): Flaeche in Metern mit ovalem, verrauschtem Rand; gibt den Deckungs-Knoten zurueck"""

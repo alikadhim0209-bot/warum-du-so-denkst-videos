@@ -501,9 +501,9 @@ def halbrad():
     """wheel, inflator and shaft cut at y = 0, without pad"""
     import bpy; alle_ = kranz()+speichen(); weg = [o for o in alle_ if o.name.startswith(('draht', 'taste'))]; W = [halb(o, 1, KERN()) for o in alle_ if o not in weg]; [bpy.data.objects.remove(o) for o in weg]; G = gehaeuse(); bpy.data.objects.remove(G.pop('polster')); D = dose(tabletten=False); return W+alle(G)+alle(D)+kabel()+[halbdreh([(185+5.5*math.cos(a)-0, 95+5.5*math.sin(a)) for a in np.linspace(0, 2*PI, 16, endpoint=False)], 'stahl', innen='schnittmetall')]
 def aufprall(t, versatz, staerke):
-    sim_kopf(); ms = [(1, 1+versatz), (t.N, t.N+versatz)]; B = sack('kopf', ms, halb=True, dick=.0034, material=stoff()); B.data.materials.append(mat('kante', '#ffffff', .8)); O = halbrad(); g = gruppe(O+[B]); L, p, n = loch('kopf', ms, 1, t.N); A = anker('kopf', ms, *LOCH[1], t.N); L.parent = g; stell(g, 'profil'); import bpy; bpy.context.view_layer.update(); R = g.matrix_world.to_3x3()
+    sim_kopf(); ms = [(1, 1+versatz), (t.N, t.N+versatz)]; B = sack('kopf', ms, halb=True, dick=.0034, material=stoff()); B.data.materials.append(mat('kante', '#ffffff', .8)); O = halbrad(); g = gruppe(O+[B]); L, p, n = loch('kopf', ms, 0, t.N); A = anker('kopf', ms, *LOCH[0], t.N); L.parent = g; stell(g, 'profil'); import bpy; bpy.context.view_layer.update(); R = g.matrix_world.to_3x3()
     from mathutils import Vector
-    J = strahl(R @ Vector(A[0][1]), R @ Vector(A[0][2]), -20, t.N, .30, .016, .060, 5, [(q+20, w) for q, w in staerke])
+    J = strahl(R @ Vector(A[0][1]), R @ Vector(A[0][2]), -20, t.N, .44, .018, .085, 5, [(q+20, w) for q, w in staerke])
     for f, c, m in A: J.location = R @ Vector(c); J.rotation_quaternion = (R @ Vector(m)).to_track_quat('Z', 'Y'); J.keyframe_insert('location', frame=f); J.keyframe_insert('rotation_quaternion', frame=f)
     return g, R, A
 def innengas(A, R, N, n=60, tempo=26):

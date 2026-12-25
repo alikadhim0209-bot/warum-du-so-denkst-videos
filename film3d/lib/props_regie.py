@@ -11,7 +11,7 @@ WER = dict(lena=('frau', '#6f4a42'), ruth=('oma', '#5f6e66'), viktor=('opa', '#2
 MANTEL = dict(WER, lena=('frau', '#91775d'), ruth=('oma', '#4c252b'), karim=('mann', '#474647'))      # sleeves of the street coats (cast.py), for shots outdoors: d['aussen']
 STILLE = {}
 def wer(S, d, std='lena'):
-    n = d.get('wer') or next((k for k in WER if k in str(d.get('hand', '')).lower()), None) or std; w = (MANTEL if d.get('aussen') else WER)[n]; return (w[0], d['aermel']) if d.get('aermel') else w      # data aermel = '#rrggbb': sleeve like the outfit in this episode
+    n = d.get('wer') or next((k for k in WER if k in str(d.get('hand', '')).lower()), None) or std; w = (MANTEL if d.get('aussen') else WER)[n]; return (w[0], d['aermel']) if str(d.get('aermel')).startswith('#') else w      # data aermel = '#rrggbb': sleeve like the outfit in this episode
 def hand(c, wrist, dir, palm, w, **k): from props_hand import hand as H; return H(c, wrist, dir, palm, who=w[0], sleeve=w[1], **k)
 def ding(n, x=0., y=0., z=0., yaw=0., flat=False, lift=0., **k): return lay(D.ding(n, **k) if n in D.DINGE else make(n, **k), x, y, z, yaw=yaw, flat=flat, lift=lift)
 def kam(S, t, width, pitch, yaw=0., lens=85, blur=.16, roll=0.): S.cam([float(q) for q in t], width/S.z, S.o['winkel'] or pitch, S.o['dreh'] or yaw, lens, S.o['unsch'] or blur, roll=roll)
