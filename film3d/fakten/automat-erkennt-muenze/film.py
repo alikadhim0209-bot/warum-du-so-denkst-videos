@@ -192,7 +192,7 @@ def s12(t):         # he wins a can and sees the scratch; then the next coin: fi
     # grip fitted by measurement: every finger segment and the palm lie on the can (radius 3.33 cm), thumb opposite
     G = lambda x, z: dict(space='sh', at=(x, -.290, z), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(33.9, 42.8, 31., 3.), thumb=(-35.4, 38.3, 41.5), thumb_in=70.6, joints=(.38, .52, .62), spread=0)
     for f, x, z, b in ((0, -.075, -.02, 0), (6, -.095, .09, 6), (15, -.092, .068, 6), (22, -.095, .092, 5), (30, -.092, .072, 6), (40, -.095, .085, 7)): Mo.set_pose(h, 'haelt_hoch', f, mirror=True, arm_R=G(x, z), **(dict(blend=b) if b else {}))
-    Mo.attach(h, g, 'L', 'becher', offset=(-.0055, .0043, 0)); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
+    Mo.attach(h, g, 'L', 'becher', offset=(-.0055, .0043, 0), fingers=False); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
     l2 = neue(licht_aussen)[1]; m = muenze(); H, h1 = neue(lambda: hand_reibt(m)); h1.append(m)
     reiben(H, cut, N, ph=-2*math.pi*(N+1-cut)/8.)         # ends in the phase in which s1 begins
     feinrelief(); nur(h2+l1, 1, cut-1, N); nur(h1+l2, cut, N, N)
