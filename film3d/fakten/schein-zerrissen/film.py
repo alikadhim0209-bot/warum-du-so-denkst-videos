@@ -192,19 +192,19 @@ def szene_zug(t, f_riss, ziehen, hand2=None):
     def yt(f): return NH*(1.02-1.06*s_(f))                      # tip of the tear
     def auf(f, y): return glatt(0, .010, y-yt(f)) if f < T0+7 else np.ones_like(y)
     def fk(f, x, y):
-        X, Y, Z = zug(x, y, f, .85 if f < T0 else 0.); u = ab(f); o = .16*s_(f)*(1 if f < T0+5 else 0)
+        X, Y, Z = zug(x, y, f, .85 if f < T0 else .1); X = X+(ziehen(f)*glatt(.0, .13, x) if f < T0+4 else 0); u = ab(f); o = .16*s_(f)*(1 if f < T0+5 else 0)
         fl = 0 if f < T0+4 else (1-math.exp(-u/3.))                                   # springs back, then hangs a little
         w = .20*s_(f)+fl*(-.10+.55*math.exp(-u/7)*math.cos(u*.85)); X, Z = dreh2(X, Z, w*glatt(.004, .05, x)*.9+0*o, .012, 0); Y = Y-fl*(.35+.35*math.exp(-u/9)*math.sin(u*.9))*(np.maximum(0, x-.012)**2)*9; return X-.003*fl, Y, Z
     def fg(f, x, y):
         X, Y, Z = zug(x, y, f, .85 if f < T0 else .1); z = ziehen(f); u = ab(f); fl = 0 if f < T0+4 else (1-math.exp(-u/3.)); fern = glatt(.125, .05, x); X = X+z*(1 if f >= T0+4 else glatt(.0, .13, x)); w = -.22*s_(f)*(1-fl)+fl*(.16+.30*math.exp(-u/8)*math.cos(u*.8+.5)+.10*math.sin(f*.55)); X, Z = dreh2(X, Z, w*fern*1.0, NB-.012+z, 0); Y = Y-fl*(1.3+.8*math.sin(f*.45))*np.maximum(0, .125-x)**2*5; return X, Y, Z
     kl.lauf(fk, auf); gr.lauf(fg, auf)
     for f in range(1, t.N+1):
-        z = ziehen(f); d.w.location = (NB-.013+z, .004, -.004+.0006*math.sin(f*1.9)); d.w.rotation_euler = (math.radians(4+2.5*math.sin(f*.62)*(1 if f > T0+4 else .4)), math.radians(8-900*z*.6), math.radians(32+(5*math.sin(f*.55) if f > T0+6 else 0)))
+        z = ziehen(f); d.w.location = (NB-.013+z, .004, -.004+.0006*math.sin(f*1.9)); d.w.rotation_euler = (math.radians(4+(6*math.sin(f*.95) if f > T0+4 else 1.5*math.sin(f*.62))), math.radians(8-900*z*.6), math.radians(32+(7*math.sin(f*.95+.6)*(float(glatt(T0+4, T0+10, f)) if T0 > 0 else .45) if f > T0+4 else 0)))
         for w in ('location', 'rotation_euler'): d.w.keyframe_insert(w, frame=f)
         H.location = (.010-(.004*fl if (fl := (1-math.exp(-ab(f)/3)) if f > T0+4 else 0) else -.10*z), 0, -.006); H.keyframe_insert('location', frame=f)
         for i, o in enumerate(d.ohren): s = (-1, 1)[i]; o.rotation_euler = (s*math.radians(-4+9*math.sin(f*.55-.9)*(1 if f > T0+4 else .35)), math.radians(-6+700*z), 0); o.keyframe_insert('rotation_euler', frame=f)
         d.kiefer.rotation_euler = (0, math.radians(2.5+1.2*math.sin(f*.9)), 0); d.kiefer.keyframe_insert('rotation_euler', frame=f)
-    lidschlag(d, [t.N-14] if t.N > 70 else [6]); teile = [H, d.w, kl.ob, gr.ob]
+    lidschlag(d, [22, t.N-14] if t.N > 70 else [6]); teile = [H, d.w, kl.ob, gr.ob]
     if hand2: teile += hand2()
     for o in teile: kind(o, R)
     R.rotation_euler = (0, math.radians(-34), 0); return R, d, H
@@ -218,13 +218,13 @@ def ruck(f, fs, a=.007): return sum(a*math.exp(-(f-q)/5.)*abs(math.sin((f-q)*.62
 C1 = ((.02, -.59, .063), (.080, 0, .038))
 def s1(t):
     licht(); r = t.wort('zerreißt')+1
-    def z(f): return ruck(f, (1, 10)) if f < r else .004*min(1, (f-r)/6)+(.016*(1-math.exp(-(f-r-5)/3.)) if f > r+5 else 0)
+    def z(f): return ruck(f, (-2, 9), .013) if f < r else .004*min(1, (f-r)/6)+(.016*(1-math.exp(-(f-r-5)/3.)) if f > r+5 else 0)
     szene_zug(t, r, z); a, b = C1; kamera([(1, a, b), (r, (.03, -.55, .063), (.082, 0, .040)), (r+7, (.02, -.64, .063), (.082, 0, .038)), (t.N, (.03, -.59, .068), (.084, 0, .042))], 62)
 def s12(t):
     licht(); g = t.wort('Stück'); h = t.wort('Hund')
     def z(f): return .010+.0015*math.sin(f*.5)+ruck(f, (g+8, h, h+9), .012)
     def h2():
-        o = gruppe(greif((.075, 0, -.012), dir=(-.25, .1, 1), palm=(-.2, -1, .1), side='R', wr=(.030, .028, -.105), sp=-.004, tips={1: (.078, -.009, -.012), 2: (.070, .009, .020), 3: (.084, .009, .024), 4: (.097, .010, .018), 5: (.108, .011, .004)}), (.075, 0, -.012), 'hand2'); key(o, 'location', [(1, (.10, -.02, -.20)), (g-7, (.10, -.02, -.20)), (g+5, (.079, 0, -.030)), (h, (.080, 0, -.030)), (h+5, (.083, 0, -.030)), (h+11, (.089, 0, -.036)), (t.N, (.084, 0, -.030))]); return [o]
+        o = gruppe(greif((.075, 0, -.012), dir=(-.25, .1, 1), palm=(-.2, -1, .1), side='R', wr=(.030, .028, -.105), sp=-.004, tips={1: (.078, -.009, -.016), 2: (.068, .015, .004), 3: (.080, .015, .008), 4: (.092, .016, .002), 5: (.104, .017, -.008)}), (.075, 0, -.012), 'hand2'); key(o, 'location', [(1, (.15, .0, -.32)), (g-12, (.15, .0, -.32)), (g+5, (.079, 0, -.030)), (h, (.080, 0, -.030)), (h+5, (.083, 0, -.030)), (h+11, (.089, 0, -.036)), (t.N, (.084, 0, -.030))]); return [o]
     szene_zug(t, None, z, h2); a, b = C1; kamera([(1, (.05, -.48, .08), (.094, 0, .052)), (g, (.03, -.56, .068), (.085, 0, .042)), (t.N, a, b)], 62)
 # ================================================================= measuring table (s3 s4 s6): vertical plate, note plane y=0, grid centre at origin
 GX = lambda x: x-NB/2; GZ = lambda y: y-NH/2
@@ -457,30 +457,30 @@ def s10(t):
     dreh([(0, 0), (.062, 0), (.064, .004), (.062, .010), (.050, .014), (.034, .020), (.016, .030), (.0085, .044), (.0072, .10), (.0095, .150), (.0125, .158), (.0095, .166), (.0068, .175), (.0060, .29), (.0095, .296), (.0120, .306), (.0085, .315), (0, .322)], me, 96)
     B = leer((0, 0, .300), 'balken'); n = 61; V = []; F = []
     for i in range(n):
-        x = -.112+.224*i/(n-1); q = abs(x)/.112; h = .0105*(1-q)**.7+.0032; zc = .006*(1-q*q)-.004*math.sin(q*math.pi)*0; d = .0030
+        x = -.088+.176*i/(n-1); q = abs(x)/.088; h = .0105*(1-q)**.7+.0032; zc = .006*(1-q*q)-.004*math.sin(q*math.pi)*0; d = .0030
         V += [(x, -d, zc-h), (x, -d, zc+h), (x, d, zc+h), (x, d, zc-h)]
     for i in range(n-1):
         for k in range(4): a = i*4+k; b = i*4+(k+1) % 4; F.append((a, a+4, b+4, b))
     F += [(0, 1, 2, 3), (4*n-1, 4*n-2, 4*n-3, 4*n-4)]; bo = _mesh('balken', V, F, me); fase(bo, .0010, 3); kn = zyl(.012, .016, (0, 0, .004), me, 'y'); zg = dreh([(0, -.10), (.0016, -.09), (.0022, 0), (0, .004)], M('dunkelstahl'), 16); zg.location = (0, -.0095, 0)
     for q in (bo, kn, zg): kind(q, B, False)
-    ende = [kugel(.0052, (sx*.112, 0, 0), me, sub=3) for sx in (-1, 1)]
+    ende = [kugel(.0052, (sx*.088, 0, 0), me, sub=3) for sx in (-1, 1)]
     for q in ende: kind(q, B, False)
     S = []
     for sx in (-1, 1):
-        E = leer((sx*.112, 0, .300), 'schale'); T = -.175; R = .070; sc = dreh([(0, T-.010), (.030, T-.0095), (.055, T-.005), (R, T+.004), (R+.0015, T+.0055), (R, T+.0065), (.054, T-.0025), (.030, T-.0070), (0, T-.0075)], me, 96); kind(sc, E, False)
+        E = leer((sx*.088, 0, .300), 'schale'); T = -.175; R = .070; sc = dreh([(0, T-.010), (.030, T-.0095), (.055, T-.005), (R, T+.004), (R+.0015, T+.0055), (R, T+.0065), (.054, T-.0025), (.030, T-.0070), (0, T-.0075)], me, 96); kind(sc, E, False)
         for a in (90, 210, 330): kind(schlauch([(0, 0, -.004), (.5*R*math.cos(math.radians(a)), .5*R*math.sin(math.radians(a)), T*.49), (R*.985*math.cos(math.radians(a)), R*.985*math.sin(math.radians(a)), T+.006)], .0009, me), E, False)
         S.append(E)
-    def wink(f): u = max(0, f-f1); return math.radians(1.0*math.sin(f*.25)*(f < f1)+(15*(1-math.exp(-u/3.2)*math.cos(u*.55))))
+    def wink(f): u = max(0, f-f1); return math.radians(4.2*math.sin(f*.26)*glatt(4, 14, f)*(f < f1)+4.2*math.sin(f1*.26)*max(0, 1-(f-f1)/3)*(f >= f1)+(15*(1-math.exp(-u/3.2)*math.cos(u*.55))))
     def lage(f):
         a = wink(f); B.rotation_euler = (0, a, 0)
-        for sx, E in zip((-1, 1), S): E.location = (sx*.112*math.cos(a), 0, .300-sx*.112*math.sin(a)); E.rotation_euler = (0, .10*math.exp(-max(0, f-f1)/8)*math.sin((f-f1)*.5)*(f > f1), 0)
+        for sx, E in zip((-1, 1), S): E.location = (sx*.088*math.cos(a), 0, .300-sx*.088*math.sin(a)); E.rotation_euler = (0, .10*math.exp(-max(0, f-f1)/8)*math.sin((f-f1)*.5)*(f > f1), 0)
     handler(lage)
     for teil, sx, x0, xm in (('klein', -1, 0, .028), ('gross', 1, .056, .098)):
         b = Blatt(teil); g = math.radians(-8 if sx < 0 else 6)
         def fo(f, x, y, sx=sx, xm=xm, g=g):
-            q = 1-float(glatt(-4, 15+(3 if sx > 0 else 0), f)); a = wink(f); px, pz = sx*.112*math.cos(a), .300-sx*.112*math.sin(a)-.175; u = (x-xm); w = (y-MITTE); k = 1.18; r2 = (u*u+w*w); X = u*math.cos(g)-w*math.sin(g); Y = u*math.sin(g)+w*math.cos(g); Z = 2.4*r2*(1-q)-.0055+.0012*np.sin(x*60+y*50); t_ = math.radians(38); Yt = Y*math.cos(t_)-Z*math.sin(t_)*0; Zt = Z+(w+u*0)*.45; return px+X+-sx*.03*q, Y*.92-.07*q, pz+Zt+.012+.12*q+.02*q*np.sin(X*30+f*.4)
+            q = 1-float(glatt(-4, 15+(3 if sx > 0 else 0), f)); a = wink(f); px, pz = sx*.088*math.cos(a), .300-sx*.088*math.sin(a)-.175; u = (x-xm); w = (y-MITTE); k = 1.18; r2 = (u*u+w*w); X = u*math.cos(g)-w*math.sin(g); Y = u*math.sin(g)+w*math.cos(g); Z = 2.4*r2*(1-q)-.0055+.0012*np.sin(x*60+y*50); t_ = math.radians(38); Yt = Y*math.cos(t_)-Z*math.sin(t_)*0; Zt = Z+(w+u*0)*.45; return px+X+-sx*.03*q, Y*.92-.07*q, pz+Zt+.012+.12*q+.02*q*np.sin(X*30+f*.4)
         b.lauf(fo)
-    kamera([(1, (-.04, -1.20, .32), (0, 0, .175)), (f1, (.0, -1.12, .30), (.0, 0, .175)), (t.N, (.05, -1.09, .28), (.010, 0, .170))], 62)
+    kamera([(1, (-.05, -1.02, .33), (0, 0, .172)), (f1, (.0, -.97, .31), (.0, 0, .172)), (t.N, (.04, -.95, .29), (.004, 0, .172))], 62)
 # ================================================================= one note never becomes two (s11)
 def geistmat():
     m = bpy.data.materials.new('geist'); m.use_nodes = True; T = m.node_tree; N = T.nodes; L = T.links.new; o = next(q for q in N if q.type == 'OUTPUT_MATERIAL'); tx = N.new('ShaderNodeTexImage'); tx.image = _tex(); a = N.new('ShaderNodeAttribute'); a.attribute_name = 'deck'; tr = N.new('ShaderNodeBsdfTransparent'); e = N.new('ShaderNodeEmission'); mi = N.new('ShaderNodeMix'); mi.data_type = 'RGBA'; mi.inputs[0].default_value = .55; mi.inputs[7].default_value = (.85, .97, 1, 1); mx = N.new('ShaderNodeMixShader'); L(tx.outputs[0], mi.inputs[6]); L(mi.outputs[2], e.inputs[0]); L(a.outputs['Fac'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(e.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0]); return m

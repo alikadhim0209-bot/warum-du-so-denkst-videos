@@ -71,10 +71,10 @@ def fallschirm():
     for i in range(k): p = A(fn((i+.0)/k, 1)); L.append(schlauch([p, p*.5+A([0, 0, -.24]), (0, 0, -.52)], .0035, fd, n=4))
     sa = mat('sack', '#c79a5b', .85, relief=.5, korn=60, fleck=.25); s = dreh([(0, 0), (.10, .004), (.155, .05), (.165, .11), (.14, .18), (.085, .235), (.045, .262), (.040, .275), (.062, .305), (.075, .325), (.055, .322), (0, .30)], sa, 48, 'sack'); st = dreh([(.040, .258), (.052, .262), (.052, .276), (.040, .28)], mat('kordel', '#7a4a1c', .7), 32, 'kordel'); G_ = gruppe([s, st], name='sackg')
     mz = muenze(); mz.scale = (.055,)*3; mz.location = (.0, -.158, .11); mz.rotation_euler = (PI/2-.15, 0, 0); mz.parent = G_; return gruppe(L, name='schirmg'), G_
-def muenzlauf(C, t0, v=.066, abst=.125, r=.044, stopp=None, n=30, mund=True):
+def muenzlauf(C, t0, v=.066, abst=.125, r=.044, stopp=None, n=60, mund=True):
     """coins run up through the pipes, front coin enters at t0; stopp = frame at which the supply ends"""
     for i, (Q, s) in enumerate(C):
-        L_ = s[-1]; g = np.random.default_rng(i); w0, w1 = g.uniform(0, 6, n), g.uniform(.10, .22, n)
+        L_ = s[-1]; g = np.random.default_rng(i); w0, w1 = g.uniform(0, 6, 30), g.uniform(.10, .22, 30); w0, w1 = np.concatenate([w0, w0[::-1]]), np.concatenate([w1, w1[::-1]])
         def fn(f, Q=Q, s=s, L_=L_, w0=w0, w1=w1, i=i):
             u = (f-t0-i*1.5)*v-np.arange(n)*abst; u = np.where((u > L_) & (n*abst > L_), u, u); se = (u > -.02) & (u < L_+.015)
             if stopp: se &= (np.arange(n)*abst < (stopp-t0)*v)
@@ -106,20 +106,22 @@ def s3(t):
     def rt(f): w = ez(f, wa+4, t.N); return [(0, 0, OBEN+.015*abs(math.sin(f*.5))*w)], HO['rot'], np.stack([[0], [.07*math.sin(f*.45)*w], [.3*math.sin(f*.10)]], 1)
     roter(rt)
     kamera([(1, (-1.75, -3.7, 1.95), (-.70, 0, .42)), (za+8, (-1.45, -3.6, 1.75), (-.62, 0, .40)), (wa+4, (-.40, -6.9, 2.75), (0, 0, 1.02)), (t.N, (.25, -4.5, 2.75), (0, 0, 1.55))], 56)
+def beben(f, kr): return .020*math.sin(f*1.25)*min(1., f/kr*1.3)*(f < kr) if kr > 0 else 0.
+def kippe(P, w): return np.stack([P[..., 0]+w*P[..., 2], P[..., 1], P[..., 2]-w*P[..., 0]], -1)
 def truemmer(T, D, f0, dy=0., rohrglas=True, frei=-99.):
     """pieces, pawns, coins and pipes follow the computed collapse; f0 = frame of the crack"""
     L, Q = D['L'], D['Q']; nt, nf, nm = int(D['nt']), int(D['nf']), int(D['nm']); K = lambda f: min(len(L)-1., max(0., f-f0)); d = A([0, dy, 0])
     for o, *_ in T: P = np.array([v.co for v in o.data.vertices]); o.data.transform(Matrix.Translation(-Vector((P.min(0)+P.max(0))/2))); o.rotation_mode = 'QUATERNION'
     def st(f):
-        k = int(K(f))
-        for i, (o, *_) in enumerate(T): o.location = Vector((L[k, i]+d).tolist()); o.rotation_quaternion = Quaternion(Q[k, i].tolist())
+        k = int(K(f)); w = beben(f, f0); B = Quaternion((0, 1, 0), w)
+        for i, (o, *_) in enumerate(T): o.location = B @ Vector((L[k, i]+d).tolist()); o.rotation_quaternion = B @ Quaternion(Q[k, i].tolist())
     takt(st); F = turmfiguren(); j = nt
     for n, P in F.items():
         ya = blick(P, len(P)); m = len(P); h = HO[n]
         def fn(f, j=j, m=m, h=h, ya=ya):
-            k = int(K(f)); q = Q[k, j:j+m]; R = euler_m(q, ya); return L[k, j:j+m]+d-R[1]*.45*h, h*(L[k, j:j+m, 1]+dy > frei), R[0]
+            k = int(K(f)); q = Q[k, j:j+m]; R = euler_m(q, ya); return kippe(L[k, j:j+m]+d-R[1]*.45*h, beben(f, f0)), h*(L[k, j:j+m, 1]+dy > frei), R[0]
         schwarm(figur(n, n != 'gruen'), m, fn); j += m
-    schwarm(muenze(False), nm, lambda f, j=j: (L[int(K(f)), j:j+nm]+d, .043*(L[int(K(f)), j:j+nm, 1]+dy > frei), quer(Q[int(K(f)), j:j+nm]))); j += nm
+    schwarm(muenze(False), nm, lambda f, j=j: (kippe(L[int(K(f)), j:j+nm]+d, beben(f, f0)), .043*(L[int(K(f)), j:j+nm, 1]+dy > frei), quer(Q[int(K(f)), j:j+nm]))); j += nm
     g = klarglas('rohrglas', '#e2f8ff', .62, .07)
     for i, (c, l) in enumerate(glieder()):
         o = rohr(RR, RR*.9, l, (0, 0, 0), g, n=28); o.rotation_mode = 'QUATERNION'
@@ -147,12 +149,14 @@ def s8(t):
     schwarm(muenze(), 1, mz); kamera([(1, (-2.28, -2.55, .68), (-1.38, -.25, .20)), (ni, (-2.18, -2.42, .66), (-1.44, -.25, .19)), (t.N, (-2.04, -2.12, .62), (-1.48, -.3, .19))], 44)
 def s9(t):
     anfang(); turmlicht(); kr, zu = t.wort('kracht'), t.wort('zusammen'); podest(); T = turmteile(); C, L = leitungen(); D = einsturz(); truemmer(T, D, kr)
+    LG = gruppe(L, name='leitungen')
     def weg_(f):
+        LG.rotation_euler = (0, beben(f, kr), 0)
         for o in L: o.hide_render = f >= kr+3
     takt(weg_); SG, SA = fallschirm()
     def flug(f):
         u = max(0, f-kr)/24; w = ez(f, kr+1, kr+8); return A([.0+.30*u*u+.05*math.sin(u*5), -.55*w, OBEN+.78*u-.05*u*u]), w, .16*math.sin(f*.35)*w
-    def rot(f): p, w, k = flug(f); zi = .012*math.sin(f*2.4)*(f < kr)*f/kr; return [p+A([zi, 0, 0])], HO['rot'], np.array([[0, k, .25*w]])
+    def rot(f): p, w, k = flug(f); b = beben(f, kr); return [kippe(p, b)], HO['rot'], np.array([[0, k+b*2.5, .25*w]])
     roter(rot)
     def sch(f): p, w, k = flug(f); s = float(ez(f, kr, kr+6)); q = min(1., .25+s); SG.location = p+A([.5*math.sin(k)*s, 0, .43+.60*s]); SG.scale = (max(.001, 1.15*s*q), max(.001, 1.15*s*q), max(.001, 1.15*s)); SG.rotation_euler = (0, k, 0); SA.location = p+A([.25, -.12, .02]); SA.rotation_euler = (0, -.25+k, .1); SA.scale = (max(.001, .95*float(ez(f, kr-1, kr+3))),)*3
     takt(sch); c = kamera([(1, (.30, -7.4, 1.75), (0, 0, 1.12)), (kr-2, (.18, -6.7, 1.70), (0, 0, 1.12)), (kr+10, (0, -8.0, 1.75), (.06, 0, 1.48)), (t.N, (-.12, -7.9, 1.75), (.10, 0, 1.52))], 54); zi = bpy.data.objects['ziel']

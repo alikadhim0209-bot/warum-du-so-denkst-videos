@@ -119,34 +119,66 @@
     {
      "name": "ablegen_leicht",
      "wort": 0,
-     "versatz": 1.083,
+     "versatz": 1.063,
      "sekunden": 0.3,
      "prompt": "ball gently bumping into a wooden peg doll",
      "gain": 0.8
     },
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.526,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.438
+    },
+    {
      "name": "holzball_rollt",
      "wort": 0,
-     "versatz": 1.113,
-     "sekunden": 0.93,
+     "versatz": 1.093,
+     "sekunden": 0.82,
      "prompt": "wooden ball rolling across a wooden table",
      "gain": 0.8
     },
     {
      "name": "ablegen_leicht",
      "wort": 0,
-     "versatz": 2.243,
+     "versatz": 2.083,
      "sekunden": 0.3,
      "prompt": "ball gently bumping into a wooden peg doll",
      "gain": 0.8
     },
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.573,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.486
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.777,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.40599999999999997
+    },
+    {
      "name": "holzball_rollt",
      "wort": 0,
-     "versatz": 2.273,
-     "sekunden": 0.86,
+     "versatz": 2.113,
+     "sekunden": 0.91,
      "prompt": "wooden ball rolling across a wooden table",
      "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 2.744,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.414
     }
    ]
   },
@@ -161,34 +193,58 @@
     {
      "name": "ablegen_leicht",
      "wort": 0,
-     "versatz": 0.481,
+     "versatz": 0.381,
      "sekunden": 0.3,
      "prompt": "ball gently bumping into a wooden peg doll",
      "gain": 0.8
     },
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.199,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.494
+    },
+    {
      "name": "holzball_rollt",
      "wort": 0,
-     "versatz": 0.511,
-     "sekunden": 1.09,
+     "versatz": 0.411,
+     "sekunden": 1.22,
      "prompt": "wooden ball rolling across a wooden table",
      "gain": 0.8
     },
     {
      "name": "ablegen_leicht",
      "wort": 0,
-     "versatz": 1.841,
+     "versatz": 1.901,
      "sekunden": 0.3,
      "prompt": "ball gently bumping into a wooden peg doll",
      "gain": 0.8
     },
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.749,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.598
+    },
+    {
      "name": "holzball_rollt",
      "wort": 0,
-     "versatz": 1.871,
-     "sekunden": 0.94,
+     "versatz": 1.931,
+     "sekunden": 0.86,
      "prompt": "wooden ball rolling across a wooden table",
      "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 2.463,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.518
     }
    ]
   },
@@ -203,16 +259,24 @@
     {
      "name": "ablegen_leicht",
      "wort": 0,
-     "versatz": 0.33,
+     "versatz": 0.29,
      "sekunden": 0.3,
      "prompt": "ball gently bumping into a wooden peg doll",
      "gain": 0.8
     },
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.009,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.414
+    },
+    {
      "name": "holzball_rollt",
      "wort": 0,
-     "versatz": 0.36,
-     "sekunden": 1.03,
+     "versatz": 0.32,
+     "sekunden": 1.06,
      "prompt": "wooden ball rolling across a wooden table",
      "gain": 0.8
     },
@@ -223,6 +287,30 @@
      "sekunden": 0.3,
      "prompt": "ball gently bumping into a wooden peg doll",
      "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.849,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.422
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.141,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.486
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.354,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.39799999999999996
     },
     {
      "name": "taste_klick",
