@@ -34,15 +34,22 @@ module.exports = (H, D, T, S) => {
   const klappe = k => k.draw(c => { const p = (x, z) => { const q = k.p3(x, TY, z); return [q.x, q.y]; }; shape(c, poly([p(.32, .05), p(.32, .76), p(1.02, .76), p(1.02, .05)]), '#4a2b1c', { lw: 7, sh: false }); });
   const TY = .2;
 
-  // Ihr Mantel liegt ueber der Thekenkante, in allen Bildern an derselben Stelle. heb 0..1 = an der Falte hochgezogen
-  const MX = -.86, STOFF = '#5a7fa8';
-  const mantel = (k, heb = 0) => { const V = TY - .06, o = k.p3(MX, V, .96), mi = k.p3(MX, V, .74), r = .48 * o.ppm; H.schicht(k, [{ x: mi.x, y: mi.y, r, z: o.z - .22 }], c => { const a = k.p3(MX + .1, V, .96), b = k.p3(MX, V, .86), h = heb * 17, U = 10; c.transform((a.x - o.x) / U, (a.y - o.y) / U, (b.x - o.x) / U, (b.y - o.y) / U, o.x, o.y); // cm auf der Thekenfront
-    const lw = 7 / (o.ppm / 100), L = 44 - h * .7;
-    shape(c, smooth([[-20, -2], [-10, -7 - h * .3], [2, -7 - h * .7], [10, -8 - h], [17, -6 - h * .7], [21, 0 - h * .2], [22, 16], [25, L - 5], [15, L - 1], [4, L - 5], [-8, L], [-21, L - 6], [-20, 18]]), STOFF, { lw, shW: 9 }); // Rumpf
-    shape(c, smooth([[-6, -7 - h * .4], [10, -9 - h], [16, -5 - h * .8], [10, 3 - h * .6], [2, 6 - h * .4], [-5, 0 - h * .3]]), shade(STOFF, -.34), { lw: lw * .85, sh: false }); line(c, [[3, 6 - h * .4], [2, 20], [4, L - 5]], lw * .7, shade(STOFF, -.35)); // Kragen, Knopfleiste
-    for (let i = 0; i < 3; i++) shape(c, ell(-2.5, 13 + i * 9 - h * .3, 1.8), '#fff0c8', { lw: lw * .6, sh: false });
-    const a2 = [[-15, -4 - h * .2], [-24, 6], [-27, 24], [-25, 45 - h * .3], [-17, 45 - h * .3], [-15, 26], [-10, 8]]; shape(c, smooth(a2), shade(STOFF, .1), { lw, shW: 4 }); shape(c, rr(-26.5, 42 - h * .3, 11.5, 6, 1.5), shade(STOFF, -.3), { lw: lw * .8, sh: false }); // Aermel haengt herunter
-    line(c, [[14, -3 - h * .7], [15, 14]], lw * .55, shade(STOFF, -.25)); }); };
+  // Ihr Mantel haengt auf einem Buegel an einem Kleiderstaender vor der Theke, in allen Bildern an derselben Stelle. heb 0..1 = samt Buegel vom Haken gehoben
+  const MX = -.9, STOFF = '#5a7fa8', HOLZD = '#7a4526', MESSING = '#e0ab3f';
+  const mantel = (k, heb = 0) => { const V = TY - .06, o = k.p3(MX, V, .96), z = o.z - .22, st = [1.32, 1.1, .85, .6, .35, .1].map(h => { const p = k.p3(MX, V, h); return { x: p.x, y: p.y, r: .36 * o.ppm, z }; }); H.schicht(k, st, c => { const a = k.p3(MX + .1, V, .96), b = k.p3(MX, V, .86), h = heb * 16, U = 10; c.transform((a.x - o.x) / U, (a.y - o.y) / U, (b.x - o.x) / U, (b.y - o.y) / U, o.x, o.y); // Zentimeter, Ursprung in Hoehe der Thekenplatte
+    const lw = 7 / (o.ppm / 100), stab = (p, w, f) => { line(c, p, w + lw * 1.9); line(c, p, w, f); };
+    // Staender: Fuss, Stange, Knauf, zwei Haken zur Seite, einer nach vorn
+    for (const d of [-1, 1]) stab([[0, 84], [d * 17, 95]], 3, HOLZD); stab([[0, 92], [0, -36]], 3.6, HOLZD); shape(c, ell(0, -39, 3.8), HOLZD, { lw, sh: false });
+    for (const d of [-1, 1]) { stab([[0, -25], [d * 7, -24], [d * 11, -27], [d * 12, -32]], 1.7, MESSING); shape(c, ell(d * 12, -33, 1.9), MESSING, { lw: lw * .7, sh: false }); }
+    shape(c, ell(0, -23, 2.7), MESSING, { lw: lw * .8, sh: false });
+    // Buegel und Mantel
+    c.translate(0, -h); c.rotate(-.09 * heb);
+    c.beginPath(); c.moveTo(0, -9); c.lineTo(0, -16); c.bezierCurveTo(5, -18, 5, -26, 0, -26); c.bezierCurveTo(-3.6, -26, -4, -23, -3.6, -21); c.lineCap = 'round'; for (const [w, f] of [[1.5 + lw * 1.6, T.INK], [1.5, '#c9ced8']]) { c.lineWidth = w; c.strokeStyle = T.col(f); c.stroke(); }
+    stab([[-17, -2], [0, -10], [17, -2]], 2.4, '#d9a45a');
+    for (const d of [-1, 1]) { shape(c, smooth([[d * 13, -5], [d * 21, 0], [d * 26, 18], [d * 26, 41], [d * 17, 42], [d * 15, 20]]), shade(STOFF, d < 0 ? .1 : -.1), { lw, shW: 4 }); shape(c, rr(d * 21.5 - 6, 38, 12, 6, 1.5), shade(STOFF, -.3), { lw: lw * .8, sh: false }); }
+    shape(c, smooth([[-5, -8], [-17, -3], [-20, 4], [-19, 24], [-21, 43], [-8, 45], [4, 43], [21, 44], [19, 24], [20, 4], [17, -3], [5, -8], [0, -4]]), STOFF, { lw, shW: 9 });
+    line(c, [[1, 8], [2, 43]], lw * .7, shade(STOFF, -.35)); for (let i = 0; i < 3; i++) shape(c, ell(-3, 14 + i * 9, 1.8), '#fff0c8', { lw: lw * .6, sh: false });
+    for (const d of [-1, 1]) shape(c, poly([[0, 9], [d * 4.5, -9], [d * 11, -4], [d * 9, 3]]), shade(STOFF, -.34), { lw: lw * .8, sh: false }); }); };
   // Zwei Kinderbeine von vier Jahren: eins im Schuh, eins nur in der Socke (Farben von du4)
   const beine = k => H.voll(k, 'e21b_beine', { tt: k.t });
   T.P.reg('e21b_beine', (c, o, t) => { const HO = cast.du4.pants, SCH = cast.du4.shoes, hebt = 1.5 * Math.max(0, Math.sin((t - .35) * 9)) * (t > .35 && t < 1.75 ? 1 : 0);
