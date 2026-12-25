@@ -24,6 +24,8 @@ def fahre(o, fn, f0, f1, was=('location', 'rotation_euler', 'scale')):
     return o
 def kam(N, fn, lens=50, f0=1, dichte=None):
     """camera baked from fn(frame) -> (position, target[, lens])"""
+    for o in bpy.data.objects:
+        if o.type in ('MESH', 'CURVE', 'CURVES') and not o.name.startswith(('schein', 'bogen', 'buendel')): o.cycles.use_motion_blur = False      # hair and clothes with blur cost three times the render time
     a = fn(1); c = kamera([(1, a[0], a[1])], lens, hand=0); z = c.constraints[0].target
     for q in (c, z, c.data): q.animation_data_clear()
     hd = lambda f, s: Vector((math.sin(f*.11+s)*.6+math.sin(f*.23+s*2)*.3, 0, math.cos(f*.13+s*1.7)*.6)); d = (Vector(a[0])-Vector(a[1])).length
@@ -137,8 +139,14 @@ class Maschine:
     def __init__(s, alt=False, auf=False, hebel=True):
         L, I, C, FB = (GM('eisen'), GM('eisen_innen'), GM('altmessing'), GM('farbe_braun')) if alt else (GM('rot'), GM('rot_innen'), GM('chrom'), GM('farbe_gruen')); T = []; s.alt = alt
         a = fest(prisma(KOERPER, -.30, .30, L, .032, seg=5)); b = prisma(innenform(), -.288, .288, I, None); mu = prisma(mund(), -.40, -.05, I, None, achse='y'); bohren(a, b, mu)
-        if auf: c = prisma([(-1, -1), (1, -1), (1, 1), (-1, 1)], -2, -.10, mat('schnittrot', '#ff6a60', .4) if not alt else GM('altmessing'), None); bohren(a, c)
-        k = fest(a); glatt(k, 32); T.append(k); s.koerper = k; [bpy.data.objects.remove(q) for q in ((b, mu, c) if auf else (b, mu))]
+        k = fest(a); T.append(k); s.koerper = k; [bpy.data.objects.remove(q) for q in (b, mu)]
+        if auf:                           # plane cut with a real cap (bisect: the boolean solver fails here now and then)
+            import bmesh; k.data.materials.append(mat('schnittrot', '#ff6a60', .4) if not alt else GM('altmessing')); bm_ = bmesh.new(); bm_.from_mesh(k.data); bmesh.ops.remove_doubles(bm_, verts=bm_.verts, dist=1e-5); q = bmesh.ops.bisect_plane(bm_, geom=bm_.verts[:]+bm_.edges[:]+bm_.faces[:], plane_co=(-.10, 0, 0), plane_no=(-1, 0, 0), clear_outer=True)
+            e = [x for x in q['geom_cut'] if isinstance(x, bmesh.types.BMEdge)]; q = bmesh.ops.triangle_fill(bm_, use_beauty=True, edges=e, normal=(-1, 0, 0))
+            for x in q['geom']:
+                if isinstance(x, bmesh.types.BMFace): x.material_index = len(k.data.materials)-1; x.smooth = False
+            bm_.to_mesh(k.data); bm_.free()
+        glatt(k, 32)
         cut = lambda x: auf and x < -.10
         if not auf:
             T.append(schlauch([(x, -.229, z) for x, z in mund(1.035, 40)], .0135, C, zyklisch=True, n=14)); T.append(schlauch([(x, -.222, z) for x, z in mund(.965, 40)], .0065, GM('gummi_'), zyklisch=True))
@@ -172,7 +180,7 @@ class Maschine:
         rng = random.Random(4); T.append(box((.215, .13, .008), (0, .115, .088), C, r=.002))
         for k_ in range(13): T.append(box((NW*SK, NH*SK, .0078), (rng.uniform(-.0022, .0022), .115+rng.uniform(-.003, .003), .097+.0085*k_), GM('weiss'), r=.0012))
         for y in (.075, .155): T.append(schlauch([(-.07+.010*math.cos(w), y+.010*math.sin(w), .048+w*.036/25) for w in np.linspace(0, 25, 90)], .0018, GM('walze')))
-        T.append(box((.22, .10, .003), (0, .005, NIPZ-.0035), C, r=.001)); T.append(box((.22, .075, .003), (0, NIPY-.078, NIPZ-.0035), C, r=.001)) if auf else None
+        T.append(box((.22, .10, .003), (0, .005, NIPZ-.0125), C, r=.001)); T.append(box((.22, .075, .003), (0, NIPY-.078, NIPZ-.0125), C, r=.001)) if auf else None
         T.append(box((.012, .36, .34), (.178, 0, .235), GM('dunkel') if alt else mat('g_rahmen', '#5b6573', .4, .5), r=.004))
         s.hebel = None
         if hebel:
@@ -183,7 +191,7 @@ class Maschine:
     def lid(s, N, fn):                      # 0 = open (lid behind the lamp), 1 = closed
         for e in s.lider: fahre(e, lambda f: ((math.radians(100*fn(f)-100), 0, 0),), 1, N, ('rotation_euler',))
 def mundlicht(z=0., s=1.):
-    from common import area; a = area(Vector((0, -.215, .262+z)), Vector((0, NIPY, NIPZ+z)), .10, 1.6*s, (1, .97, .92), 'mundlicht'); a.visible_camera = False; b = area(Vector((0, -.70, NIPZ+z+.05)), Vector((0, NIPY, NIPZ+z)), .22, 2.6*s, (1, .97, .93), 'mund2'); b.visible_camera = False; return a
+    from common import area; a = area(Vector((0, -.215, .262+z)), Vector((0, NIPY, NIPZ+z)), .10, 1.6*s, (1, .97, .92), 'mundlicht'); a.visible_camera = False; b = area(Vector((0, -.70, NIPZ+z+.05)), Vector((0, NIPY, NIPZ+z)), .22, 1.0*s, (1, .97, .93), 'mund2'); b.visible_camera = False; return a
 def tisch(z=0., y0=-.75, y1=.55, b=1.3): return box((b, y1-y0, .05), (0, (y0+y1)/2, z-.025), GM('theke'), r=.010)
 # ================================================================= loaf
 _B = {}
@@ -357,10 +365,10 @@ def s5(t):          # ten become twenty, both cheer
         x, y, p, v, d = rng.uniform(-.68, .68), rng.uniform(-.1, .5), rng.uniform(0, 6), rng.uniform(.030, .045), rng.uniform(-6, 26); y = y-1.0 if k % 4 == 0 and .5 < abs(x) else y; fahre(note(k % 5), lambda f, x=x, y=y, p=p, v=v, d=d: ((x+.05*math.sin(f*.3+p), y, 2.35-v*(f-j-d+14)), (1.0+.8*math.sin(f*.35+p), .7*math.cos(f*.3+p), p+f*.06), 0 if f < j+d-14 else 1), 1, N)
     kam(N, lambda f: (mix((.05, -2.86, 1.52), (-.0, -2.66, 1.55), st(f, 1, N))+Vector((0, 0, .045*feder(f, j-2, 6, .6))), mix((0, -.4, 1.40), (0, -.4, 1.47), st(f, j-10, j+4))), 52)
 # ================================================================= machine shots
-Z0 = .93; KM = ((.0, -1.42, Z0+.36), (0, -.05, Z0+.275))      # first picture = last picture
+Z0 = .93; KM = ((.0, -1.66, Z0+.36), (0, -.05, Z0+.275))      # first picture = last picture
 def maschinenbild(t, laufen, lid=lambda f: .22, wack=lambda f: 1., freude=True):
     import motion as Mo; from actors import eyes
-    studio(s=1.2, mitte=(0, -.05, Z0+.30), key=.40, fuell=.60, kante=.8); tisch(Z0, -.62, .30, 1.5); m = Maschine(); mundlicht(Z0); N = t.N; m.drehen(N, laufen); m.lid(N, lid)
+    studio(s=1.2, mitte=(0, -.05, Z0+.30), key=.30, fuell=.50, kante=.7); tisch(Z0, -.62, .30, 1.5); box((1.42, .04, .80), (0, -.55, Z0-.45), GM('weiss'), r=.01); m = Maschine(); mundlicht(Z0); N = t.N; m.drehen(N, laufen); m.lid(N, lid)
     fahre(m.g, lambda f: ((.0018*math.sin(f*2.3)*wack(f), 0, Z0+.0022*abs(math.sin(f*1.9))*wack(f)), (0, .006*math.sin(f*1.7)*wack(f), 0), (1, 1, 1+.006*math.sin(f*1.9)*wack(f))), 1, N)
     fahre(m.nadel, lambda f: ((0, 1.2*math.sin(f*.5)*min(1, wack(f))+.5*math.sin(f*1.7)*min(1, wack(f)), 0),), 1, N, ('rotation_euler',)); fahre(m.hebel, lambda f: ((.5+.03*math.sin(f*1.8)*wack(f), 0, 0),), 1, N, ('rotation_euler',))
     J = mensch('jonas', 'drinnen', loc=(0, .56), seed=5); Mo.idle(J, 0, N, seed=6); return m, J, eyes(J), Mo
@@ -378,7 +386,7 @@ def spuck(o, f0, ziel, dauer=15, x0=0., seed=0, sk=SK, halt=None):
 def s1(t):          # the red mouth spits money at the camera from the first picture on
     N = t.N; al, re = t.wort('alle'), t.wort('reich'); m, J, e, Mo = maschinenbild(t, lambda f: .021*f, lambda f: .20-.18*st(f, al-4, al+1)+.75*max(0, 1-abs(f-22)/2.5), lambda f: 1+2.2*st(f, al-3, al))
     Mo.emotion(J, 'strahlt', 0, 1.1); Mo.look(J, (0, -.8, Z0+.3), 0); Mo.emotion(J, 'lacht', al-4, 1.3); gesichtslicht(e, .6); Mo.set_pose(J, 'steht', 0); rng = random.Random(11)
-    cam = lambda f: (mix(KM[0], (0, -1.16, Z0+.31), st(f, 1, re+4)), mix(KM[1], (0, -.05, Z0+.235), st(f, 1, re+4))); K = Vector(cam(re+4)[0])
+    cam = lambda f: (mix(KM[0], (0, -1.32, Z0+.31), st(f, 1, re+4)), mix(KM[1], (0, -.05, Z0+.235), st(f, 1, re+4))); K = Vector(cam(re+4)[0])
     n = 0
     for f0 in np.arange(-16, al-2, 1.35):
         w = rng.uniform(0, 2*PI); r = rng.uniform(.27, .42); z = K+Vector((math.cos(w)*r*.9, -.05, math.sin(w)*r*1.5-.03)); fahre(note(n % 5, sk=SK), spuck(None, f0, z, rng.uniform(13, 17), rng.choice((-.075, .075, 0))+rng.uniform(-.012, .012), n), 1, N); n += 1
@@ -398,9 +406,9 @@ def s12(t):         # the machine is full, the plate is not
         u = lin(f, d, d+4); v = lin(f, d+3, d+12); a = Vector((0, -.17, Z0+NIPZ)).lerp(Vector((0, -.38, Z0+NIPZ+.05)), u); p = a.lerp(Vector((.0, -.405, Z0+.030)), v*v); return p, (-.25*u*(1-v)+.35*math.sin(v*9)*(1-v), .3*math.sin(v*7)*(1-v), .12*v), 0 if f < d else SK*.86
     fahre(note(3, wehen=.4, sk=1), ruelps, 1, N); n = 0; rng = random.Random(4); K = Vector(KM[0])
     for f0 in np.arange(ende-3, N, 1.3): w = rng.uniform(0, 2*PI); z = K+Vector((math.cos(w)*.26, -.05, math.sin(w)*.42)); fahre(note(n % 5, sk=SK), spuck(None, f0, z, 13, rng.uniform(-.08, .08), n+50), 1, N); n += 1
-    kam(N, lambda f: (mix((.03, -1.78, Z0+.42), KM[0], st(f, 1, N)), mix((0, -.05, Z0+.30), KM[1], st(f, 1, N))), 50)
+    kam(N, lambda f: (mix((.03, -1.92, Z0+.42), KM[0], st(f, 1, N)), mix((0, -.05, Z0+.30), KM[1], st(f, 1, N))), 50)
 def s4(t):          # cut open: white paper in, green note out
-    N = t.N; l = t.wort('läuft'); studio(s=.5, mitte=(0, -.05, .28), key=.55, fuell=.8, kante=.8); tisch(0, -1.1, .7, 1.4); m = Maschine(auf=True); nip = gruppe([], (0, NIPY, NIPZ), 'nip')
+    N = t.N; l = t.wort('läuft'); studio(s=.5, mitte=(0, -.05, .28), key=.55, fuell=.8, kante=.30); tisch(0, -1.1, .7, 1.4); m = Maschine(auf=True); nip = gruppe([], (0, NIPY, NIPZ), 'nip')
     from common import area; a = area(Vector((-.75, -.25, .75)), Vector((0, -.02, .25)), .4, 9, (1, .97, .92), 'schnittlicht'); a.visible_camera = False
     weg = lambda f: .003*f+.0205*max(0, f-l-1)-(.0205*2*(1-math.exp(-max(0, f-l-1)/2))); m.drehen(N, weg); m.lid(N, lambda f: .55-.5*st(f, l-1, l+3))
     fahre(m.hebel, lambda f: ((-.62+1.25*st(f, l-4, l+2)+.10*stoss(f, l+2, 3, 1.4),)+(0, 0),), 1, N, ('rotation_euler',)); fahre(m.g, lambda f: ((0, .0015*math.sin(f*2.1)*st(f, l, l+3), .0015*abs(math.sin(f*1.7))*st(f, l, l+3)), (0, 0, 0), 1), 1, N)
@@ -413,7 +421,7 @@ def s4(t):          # cut open: white paper in, green note out
             z = zs+(NIPZ-zs)*st(-y, -.10, .0)
             if y < -.235: q = (-.235-y); return (0, -.235-q*1.05, NIPZ-5.5*q*q), (min(1.2, 9*q)*(1 if k % 2 else .8), 0, 0), SK
             return (0, y, z), (0, 0, 0), SK
-        o = bpy.data.objects.new('bogen', notenmesh(k % 2, False, nip, .12)); bpy.context.scene.collection.objects.link(o); fahre(o, fn, 1, N)
+        o = bpy.data.objects.new('bogen', notenmesh(k % 2, False, nip, .10)); bpy.context.scene.collection.objects.link(o); fahre(o, fn, 1, N)
     kam(N, lambda f: (mix((-1.08, .28, .62), (-1.00, -.52, .58), st(f, l-2, N+3)), mix((0, .03, .30), (0, -.10, .26), st(f, l-2, N+3))), 50)
 # ================================================================= oven
 def s8(t):          # money goes in, no bread comes out
