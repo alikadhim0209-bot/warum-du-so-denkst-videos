@@ -391,10 +391,10 @@ def s7(t):
     anfang(); a = t.wort('sägen'); studio(s=.34, mitte=(0, 0, -.05)); O = np.zeros(3); r = A([0, 0, -1.]); ph = lambda f: 2*PI*max(0, f-a)/9.
     hub = lambda f, s_: .024*s_*math.sin(ph(f))*ez(f, a, a+4); tief = lambda f: -.030-.10*(1-raus(f, -2, a-3))+.27*max(0, min(1, (f-a)/(t.N-a+2)))+.006*math.sin(2*ph(f))*ez(f, a, a+4)
     for s_ in (1, -1): borste('saege', lambda f, u, s_=s_: np.stack([0*u+s_*(.024+.0015*math.sin(f*1.1)), 0*u-.012, .9-u*(.9+tief(f)+hub(f, s_)+.020)], 1), .036, seite=-s_, zaehne=12, ref=(0, -1, 0))
-    borste('trink', lambda f, u: np.stack([0*u, 0*u-.004, .9-u*(.9+tief(f)-.045)], 1), .019); borste('spuck', lambda f, u: np.stack([0*u, 0*u+.012, .9-u*(.9+tief(f)-.07)], 1), .03)
+    borste('trink', lambda f, u: np.stack([0*u, 0*u-.004, .9-u*(.9+tief(f)-.045)], 1), .019)
     def feld(P, f):
         T = tief(f); q = P[:, 0]; z = P[:, 2]; vorn = np.exp(-np.clip(P[:, 1], 0, None)/.12); k = np.clip((T-(-z)+.0)/.05, 0, 1); auf = .040*k*np.exp(-np.abs(q)/.055)*vorn; zug_ = (hub(f, 1)*np.exp(-np.abs(q-.05)/.03)+hub(f, -1)*np.exp(-np.abs(q+.05)/.03))*.35*np.clip((T+.02+z)/.03, 0, 1)*vorn; dz = -.022*ez(f, 1, a)*np.exp(-np.abs(q)/.05)*vorn*np.exp(np.clip(z, None, 0)/.10)
-        P[:, 0] += np.sign(q)*auf; P[:, 1] += .055*k*np.exp(-(q/.016)**4)*(P[:, 1] < .03); P[:, 2] += -zug_+dz; return P
+        P[:, 0] += np.tanh(q/.009)*auf; P[:, 1] += .045*k*np.exp(-(q/.016)**4)*np.exp(-np.clip(P[:, 1], 0, None)/.10); P[:, 2] += -zug_+dz; return P
     g = Gewebe((-.42, .42), -.75, .55, feld=feld, dicht=((0, .05, 5),), nx=420, horn=.022, haut=.135, pap=.028, welle=34, fett=-2, fasern=230, faser_r=(.004, .010), faser_l=(.08, .30), felder=16., nz=50)
     g.kapillaren([-.27, .24], -.60, .011); g.haar(-.36, tief=.6, r=.012, neig=.12, oben=.32) if False else None
     k = 34; rng = np.random.default_rng(4); V, F = ico(1); fo = rng.uniform(V.min(1)[:, None]*0+.7, 1.3); st = a+rng.uniform(0, t.N-a, k); vx = rng.uniform(-1, 1, k); vx = np.sign(vx)*(.35+.65*np.abs(vx)); vz = rng.uniform(.5, 1., k); g_ = rng.uniform(.004, .009, k); ax, w0, dw = drehungen(k, 2)       # winzige Hornschueppchen
