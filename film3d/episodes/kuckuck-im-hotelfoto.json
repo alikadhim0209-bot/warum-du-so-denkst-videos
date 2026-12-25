@@ -561,7 +561,7 @@
    "pause": 0.0,
    "set": "flur",
    "variant": "abend",
-   "door": "zu",
+   "kamera": [[-1.45, -1.45, 1.5], [-0.1, 0.2, 1.05], 1.9, 4.0], "focus": "lena", "licht": 1, "door": "zu",
    "move": "rein",
    "actors": [
     {
