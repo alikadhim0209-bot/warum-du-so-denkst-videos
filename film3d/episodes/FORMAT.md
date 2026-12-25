@@ -32,7 +32,7 @@ Ein Film = 45-60 s, 9:16, Deutsch. Prüfen mit `python3 check_episode.py episode
 - Jede Zeile gehört zu genau einer Einstellung; die Reihenfolge der Einstellungen ergibt die Reihenfolge der Zeilen. Einstellungen ohne Zeile brauchen `pause` (0.6-1.6 s).
 - Eine Einstellung dauert 1,5-5 s. 14-22 Einstellungen pro Film. Mindestens 5 `insert`, 1-2 `totale` (Standbilder mit Kamerafahrt, billig), Rest `actor` (animiert, teuer: zusammen höchstens etwa 32 s). Höchstens 2 Figuren im Bild.
 - Spricht eine Figur, ist sie im `focus` der Einstellung und sichtbar (oder ausdrücklich off: `"off": true` an der Zeile, z. B. Stimme im Telefon).
-- Sitzmarken: supermarkt kassierer; cafe tisch1_a tisch1_b tisch2; buero chef gast platz2; wohnung sofa_l sofa_r tisch_a tisch_b; altstadt bank. Alle anderen sind Stehmarken. Marken: supermarkt kunde kunde2 kassierer leiter regal | cafe tisch1_a tisch1_b tisch2 steht theke tuer | buero chef gast steht platz2 kollege schlange beamer | wohnung sofa_l sofa_r tisch_a tisch_b kueche wand raum | flur davor kind offen nachbar treppe | altstadt mitte links rechts stand bank.
+- Sitzmarken: supermarkt kassierer; cafe tisch1_a tisch1_b tisch2; buero chef gast platz2; wohnung sofa_l sofa_r tisch_a tisch_b; altstadt bank. Alle anderen sind Stehmarken. Marken: supermarkt kunde kunde2 kassierer leiter regal | cafe tisch1_a tisch1_b tisch2 steht theke tuer | buero chef gast steht platz2 kollege schlange beamer neben | wohnung sofa_l sofa_r tisch_a tisch_b kueche wand raum | flur davor kind offen nachbar treppe | altstadt mitte links rechts stand bank.
 - Varianten: supermarkt tag abend | cafe tag abend | buero buero abend bank | wohnung tag abend nacht | flur tag abend | altstadt tag daemmerung.
 - Figuren und Outfits: lena strasse drinnen buero kellnerin | karim strasse drinnen buero | ruth strasse drinnen | jonas drinnen buero strasse | viktor anzug drinnen | emil drinnen strasse.
 - Posen: steht steht_arme_verschraenkt steht_hand_huefte sitzt telefon_ohr handy_schauen papier_lesen reicht zeigt hand_offen haende_tisch tippt trinkt hand_mund achselzucken abwehr klingelt.
@@ -60,3 +60,6 @@ Eigene Fassung: Grundidee und Aufbau des viralen Vorbilds nutzen, aber eigene Fi
 - Tischrequisite: `"hand": "tisch"` = steht auf dem Tisch statt in der Hand, `"at": [nach links, nach vorn]` in m von der Marke, `"dreh"` Grad, `"flach": 1` = liegt; weitere Dinge in `"props"`. `"ohne": ["tisch1_tassen"]` an der Einstellung = dieses nahe Objekt weglassen.
 - `"staerke": 0.6` neben `emotion` (auch in `beats`) = schwächerer/stärkerer Ausdruck; `"grade": [Kelvin, Blende]` an der Einstellung = eigener Farbton (danach Hintergrund mit `force=1`).
 - Insert `data`: `"hoch": .1` = Bild um 10 % der Höhe nach oben (Text über die Untertitel), `"hell"` = Blenden heller, `"zoom"`.
+- Figur: `"empty": "R"` (oder "RL") = kein Kaffeebecher, keine Tasche aus dem Straßen-Outfit in dieser Hand.
+- Büro, Marke `neben`: Kunde steht neben dem Stuhl `gast` (`steht` ist HINTER dem Bankschalter, also nur für Personal).
+- `look` darf eine Figur nennen, die nicht im Bild ist: Blick zu ihrem Platz in der nächstgelegenen Einstellung desselben Ortes.
