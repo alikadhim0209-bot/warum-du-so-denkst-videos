@@ -152,7 +152,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "tassenreihe",
     "variant": "tag",
@@ -221,6 +221,9 @@
     ],
     1.25,
     4.0
+   ],
+   "weg": [
+    "tisch_glas"
    ]
   },
   {
@@ -333,6 +336,9 @@
     ],
     0.8,
     4.0
+   ],
+   "weg": [
+    "tisch_glas"
    ]
   },
   {
@@ -355,7 +361,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "offen",
-     "pose": "steht",
+     "pose": "steht_arme_verschraenkt",
      "emotion": "besorgt",
      "look": "weg"
     }
@@ -928,7 +934,7 @@
    ],
    "type": "insert",
    "pause": 0.4,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "tassenreihe",
     "variant": "abend",
