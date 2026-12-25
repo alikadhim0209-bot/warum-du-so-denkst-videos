@@ -485,7 +485,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "handy",
     "variant": "tag",
@@ -514,7 +514,7 @@
    "set": "flur",
    "variant": "tag",
    "door": "offen",
-   "move": "rechts",
+   "move": "ruhig",
    "actors": [
     {
      "key": "lena",
@@ -681,7 +681,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s11", "grade": [1.4, -0.14],
    "lines": [
     "l11"
    ],
@@ -848,7 +848,7 @@
    ]
   },
   {
-   "id": "s14",
+   "id": "s14", "grade": [1.25, -0.16],
    "lines": [
     "l14"
    ],
@@ -884,13 +884,13 @@
    "note": "Der Stift zieht gerade die Unterschrift: großer Schwung am V, sehr langer Strich. Text lesbar: 'Miete nicht bekommen.' Diese Form muss man sich merken."
   },
   {
-   "id": "s15",
+   "id": "s15", "grade": [1.25, -0.16],
    "lines": [
     "l15"
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "abend",
@@ -1016,13 +1016,13 @@
    ]
   },
   {
-   "id": "s18",
+   "id": "s18", "grade": [1.4, -0.14],
    "lines": [
     "l18"
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "abend",
@@ -1144,13 +1144,13 @@
    ]
   },
   {
-   "id": "s20",
+   "id": "s20", "grade": [1.25, -0.16],
    "lines": [
     "l20"
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "abend",

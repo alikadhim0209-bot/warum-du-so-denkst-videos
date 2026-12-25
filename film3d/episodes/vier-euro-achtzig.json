@@ -223,7 +223,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -457,7 +457,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "bon",
@@ -839,7 +839,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "bon",
@@ -1350,7 +1350,7 @@
    ],
    "type": "insert",
    "pause": 0.3,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
