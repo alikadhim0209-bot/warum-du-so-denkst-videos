@@ -336,12 +336,14 @@ def _kartenbild(wert=None, farbe='herz', w=590, h=910):
         n = int(wert); L = {7: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1), (0, -.5)], 8: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1), (0, -.5), (0, .5)], 9: [(a, b) for a in (-1, 1) for b in (-1, -.34, .34, 1)]+[(0, 0)], 10: [(a, b) for a in (-1, 1) for b in (-1, -.34, .34, 1)]+[(0, -.67), (0, .67)]}.get(n, [(0, 0)]); [sym(w/2+a*105, h/2+b*255, 62, b > 0) for a, b in L]
     else: sym(w/2, h/2, 150)
     return im
-def spielkarten(stapel=24, offen=(('7', 'herz'), ('10', 'pik'), ('A', 'herz')), blatt=(1, 1), abstand=.36, seed=2, **k):
+def _kartendatei(*a):
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cache', 'gfx'); os.makedirs(d, exist_ok=True); fn = os.path.join(d, 'karte_'+'_'.join(map(str, a or ('rueck',)))+'.png'); _kartenbild(*a).save(fn); return fn
+def spielkarten(stapel=24, offen=(('7', 'herz'), ('10', 'pik'), ('9', 'karo'), ('8', 'pik'), ('A', 'herz')), blatt=(1, 1), abstand=.36, seed=2, **k):
     """card game on a table: face-down pile, face-up cards beside it, a face-down hand of cards in front of the players at -X and +X (blatt = which of the two). z = 0 is the table top"""
-    b = MB(2); g = np.random.default_rng(seed); W, H = .059, .091; mt = lambda *a: imgmat(_kartenbild(*a), 'karte'); hi = mt(); rand = pbr('kartenrand', '#ece7da', .6); dn = rx(-90)
+    b = MB(2); g = np.random.default_rng(seed); W, H = .059, .091; mt = lambda *a: imgmat(_kartendatei(*a), 'karte'); hi = mt(); rand = pbr('kartenrand', '#ece7da', .6); dn = rx(-90)
     def karte(m, x, y, z, yaw): slab(b, W, H, .0004, .004, .0001, m, rand, rand, c=(x, y, z+.0003), rot=rz(yaw) @ dn, k=5, nb=1)
     for i in range(stapel): karte(hi if i == stapel-1 else rand, g.normal(0, .0006), .055+g.normal(0, .0006), i*.00042, 88+g.normal(0, 1.2))
-    for i, (w_, f_) in enumerate(offen): karte(mt(w_, f_), g.normal(0, .010)+(i-(len(offen)-1)/2)*.022, -.052+g.normal(0, .006), i*.0005, 90+g.normal(0, 11))
+    for i, (w_, f_) in enumerate(offen): karte(mt(w_, f_), g.normal(0, .010)+(i-(len(offen)-1)/2)*.050, -.075+g.normal(0, .008), i*.0005, g.normal(0, 9))
     for s, an in zip((-1, 1), blatt):
         for i in range(5 if an else 0): a = (i-2)*9; karte(hi, s*(abstand-.030*math.cos(math.radians(a))), (i-2)*.017, i*.0005, 90*s+a*s)
     return done(b, 'spielkarten', (0, 0, 0))
