@@ -1,7 +1,7 @@
 // Kapitel 08, Folge 8: DU hoert so gut zu, dass sogar Herr Koschel weint, und denkt dabei an Mandeln.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 8), B = require('./_teil_b')(H, T), { Z, A, RE, LI, sitz, PL, halt, ZUHOER } = H, { rnd, clamp } = T, RUHT = [.18, .93, 'relax'], SCH = [-.02, .74, 'relax', 0, 'front', undefined, .5], P = PL.KU.PAPA, GE = H.HOEHE('edda', .87), GD = H.HOEHE('du14', 1.05);
-  const edda = (k, o = {}) => A(k, 'edda', [-2.25, 2.95, .18], -75, { emo: 'worried', arms: GE, talk: undefined, ...o }), duA = o => ({ arms: GD, leucht: 'papa', ...o }), du = (k, o = {}) => A(k, 'du14', [-1.2, 2.95], -80, duA(o));
+  const H = require('./_h')(S, T, 8), B = require('./_teil_b')(H, T), { Z, A, RE, LI, sitz, PL, halt, ZUHOER } = H, { rnd, clamp } = T, RUHT = [.18, .93, 'relax'], SCH = [-.02, .74, 'relax', 0, 'front', undefined, .5], P = PL.KU.PAPA, GE = H.HOEHE('edda', .85), GD = H.HOEHE('du14', 1.05);
+  const edda = (k, o = {}) => (B.tritt(k), A)(k, 'edda', [-2.25, 2.95, B.TRITT], -75, { emo: 'worried', arms: GE, talk: undefined, ...o }), duA = o => ({ arms: GD, leucht: 'papa', ...o }), du = (k, o = {}) => A(k, 'du14', [-1.2, 2.95], -80, duA(o));
   // Schlange hinter dem Gelaender: keiner ruhig, solange das Talent bei Papa zu Hause ist; danach gaehnen die Naechsten
   const S8 = [['m3', -3.35, 3.75, -50], ['m9', .15, 4.35, -110], ['m14', -4.5, 3.6, -40], ['m20', -5.6, 3.9, -30], ['m6', -4.0, 4.8, -60], ['m17', .9, 4.6, -120]].map(([n, x, y, blick], i) => ({ n, welt: x === .15 ? [x, y, .3] : [x, y], blick, saat: [18, 6, 7, 22, 9, 17][i] }));
   const schlange = (k, m, n = 6) => H.ruhe(k, S8.slice(0, n), m), KO = [2.7, 3.2], ko = (k, o = {}, n = 'koschel') => A(k, n, KO, -115, { emo: 'neutral', arms: { L: RUHT, R: RUHT }, ...o });

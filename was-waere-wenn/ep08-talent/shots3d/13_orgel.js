@@ -43,7 +43,7 @@ module.exports = (S, T) => {
   Z(8, 'RU.t_eimer', k => { const e = k.w('Edda'); eimer(k); du(k, { blick: -20, emo: [[0, 'joy'], [e - .1, 'happy']], look: [[0, 0, 0], [.3, .8, 0]], arms: [[0, HOCH], [e - .3, { [RE]: [.3, .3, 'open', 0, 'front', undefined, .5], [LI]: [.9, -.05, 'point', 0, 'front', undefined, .3] }]] }); }, { mood: 'kapelle', weg: .6 });
   const NEUN = { L: [1.0, -.85, 'open', 0, 'front', undefined, .15], R: [1.0, -.85, 'open', 0, 'front', undefined, .15] };
   const hinten = (k, m) => H.ruhe(k, [{ n: 'm3', welt: [-4.5, 4.1], blick: -40, saat: 4 }, { n: 'm20', welt: [.4, 4.4], blick: -110, saat: 13 }], m);
-  const edda = (k, o = {}) => A(k, 'edda', [-2.25, 2.95, .3], -78, { emo: 'worried', arms: NEUN, talk: false, ...o });
+  const edda = (k, o = {}) => (B.tritt(k), A)(k, 'edda', [-2.25, 2.95, B.TRITT], -78, { emo: 'worried', arms: NEUN, talk: false, ...o });
   Z([8, 'Sie'], 'RU.t_geln', k => { hinten(k, null); edda(k, { look: [-.6, 0], arms: [[0, { L: [.2, .3, 'open', 0, 'front', undefined, .6], R: [.2, .3, 'open', 0, 'front', undefined, .6] }], [.2, NEUN]] }); }, { mood: 'kapelle' });
   const neun = (k, o = {}) => H.finger(k, { wer: 'edda', kante: 'luft', n: 9, zaehler: true, gesicht: 'edda', gesichtO: { emo: 'worried', look: [0, 0] }, ...o });
   H.bild([8, 'neun'], k => { k.sfx('tick', .15, .25); neun(k); }, { mood: 'kapelle' });

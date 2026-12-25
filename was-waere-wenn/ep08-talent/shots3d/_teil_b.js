@@ -48,6 +48,10 @@ module.exports = (H, T) => {
   let kopie = null; const hinterBank = (k, a, b, fn) => { k.draw(c => { const w = c.canvas.width, h = c.canvas.height; if (!kopie || kopie.width !== w || kopie.height !== h) kopie = createCanvas(w, h); const e = kopie.getContext('2d'); e.clearRect(0, 0, w, h); e.drawImage(c.canvas, 0, 0); }); const r = fn(); k.draw(c => { const p = k.p3(...a), q = k.p3(...b); c.save(); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.lineTo(q.x, q.y + 600); c.lineTo(p.x, p.y + 600); c.closePath(); c.clip(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(kopie, 0, 0); c.restore(); }); return r; };
   // rote Hundeleine von der Hand einer Figur zu einem Bildpunkt (dx, dy in m von der Hand aus)
   const schnur = (k, r, seite = 'links', dx = .5, dy = .9) => k.draw(c => { const h = r[seite], m = r.ppm; for (const [d, f] of [[.03, '#2a1468'], [.016, '#e2453a']]) { c.beginPath(); c.moveTo(...h); c.quadraticCurveTo(h[0] + dx * .2 * m, h[1] + dy * .8 * m, h[0] + dx * m, h[1] + dy * m); c.lineWidth = d * m; c.lineCap = 'round'; c.strokeStyle = f; c.stroke(); } });
+  // Holztritt fuer EDDA am Gelaender, gleich wie C.tritt in Teil C (Kapitel 19): sonst liegt das gelbe Rohr vor ihrem Mund
+  const TRITT = .2;
+  P.reg('e8b_tritt', c => { shape(c, k => k.rect(-150, -80, 300, 80), '#c98d55', { lw: 9, shW: 30 }); line(c, [[-150, -52], [150, -52]], 6, 'rgba(90,45,15,.45)'); shape(c, k => k.rect(-162, -92, 324, 26), '#dba56c', { lw: 9, shW: 8 }); });
+  const tritt = (k, x = -2.25, y = 2.95) => k.prop('e8b_tritt', { welt: [x, y + .02, 0] });
   const BRILLE = { dx: 62, dy: 8, r: 46, ox: -31 };
-  return { BRILLE, schnur, abend, hinterBank, rad, rot, misch, kappe, kappeHinten, mitspieler, karton, stuehle };
+  return { TRITT, tritt, BRILLE, schnur, abend, hinterBank, rad, rot, misch, kappe, kappeHinten, mitspieler, karton, stuehle };
 };
