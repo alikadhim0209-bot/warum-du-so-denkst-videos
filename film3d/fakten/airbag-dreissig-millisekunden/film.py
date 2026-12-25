@@ -674,11 +674,12 @@ def s13(t):
     hu, vo = t.wort('hupst'), t.wort('vorbei'); a = math.radians(25); c, s = math.cos(a), math.sin(a); nab = Vector((0, sh[1]-.50, sh[2]-.13)); O = rad_offen([(1, 152)]); O[-3].hide_render = True; ms = [(1, 84), (hu, 96), (t.N, 128)]; S = sack('schlaff', ms); L = [loch('schlaff', ms, k, t.N) for k in (0, 1)]; g = gruppe(O+[S]+[q[0] for q in L]); R = Matrix(((0, -1, 0), (s, 0, c), (-c, 0, s))); M4 = R.to_4x4(); M4.translation = nab-R @ Vector((0, 0, .10)); g.matrix_world = M4
     Mo.idle(h, 0, t.N, seed=4, blinks=False, amount=.7); fl = dict(space='sh', dir=(-.42, -.62, .66), palm=(-.05, -.88, -.46), pole=(.75, .35, -1), **__import__('_poses')._h((8, 9, 11, 14), (4, 6, 8), 0, (1, 1, .8), 2.)); z = nab-Vector(sh); at = lambda d: (-(z[0]-0)*1.0-.0 if False else -abs(z[0]), z[1]+d*c, z[2]+d*s-.02)
     kor = Vector((0, 0, 0))
-    def pose(q):
+    def pose(q, tief=.035):
         def arm(d): v = Vector(at(d))+q; return dict(fl, at=tuple(v))
-        Mo.clear(h, 'pose'); Mo.set_pose(h, 'sitzt', 0); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.15)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(.035)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.030))
+        Mo.clear(h, 'pose'); Mo.set_pose(h, 'sitzt', 0); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.15)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(tief)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.054))
     for _ in range(3):        # the pose data scale with the body: measure the palm and correct it onto the pad
-        pose(kor); bpy.context.scene.frame_set(hu+6); bpy.context.view_layer.update(); P_ = lambda n: h.rig.matrix_world @ B[n].head; hd = (P_('wrist.R')+P_('finger3-1.R'))*.5; soll = nab+Vector((0, c, s))*.035; d = soll-hd; print('Hand daneben', tuple(round(x, 3) for x in d)); kor = kor+Vector((-d[0], d[1], d[2]))
+        pose(kor); alt = kor; bpy.context.scene.frame_set(hu+6); bpy.context.view_layer.update(); P_ = lambda n: h.rig.matrix_world @ B[n].head; hd = (P_('wrist.R')+P_('finger3-1.R'))*.5; soll = nab+Vector((0, c, s))*.035; d = soll-hd; print('Hand daneben', tuple(round(x, 3) for x in d)); kor = kor+Vector((-d[0], d[1], d[2]))
+    pose(alt, .056)        # measured with .035, pressed only as far as the cloth allows
     Mo.emotion(h, 'geschockt', 0, strength=.7); Mo.emotion(h, 'misstrauisch', max(2, hu-12)); Mo.emotion(h, 'genervt', vo+2); Mo.look(h, tuple(nab), 0, head=.6); Mo.look(h, (1.16, -.42, e[2]+.36), vo+3, head=.62); gesichtslicht(e, 1.)
     A = anker('schlaff', ms, *LOCH[0], t.N); p, n = Vector(A[vo-1][1]), Vector(A[vo-1][2]); strahl(M4 @ p, R @ n, vo, t.N, .26, .014, .055, 9, [(0, .5), (3, 1.2), (8, .8), (13, .15), (17, .0)], '#f2fbff')
     rng = random.Random(3); st = mat('flocke', '#ffffff', .9)
