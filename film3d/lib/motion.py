@@ -565,7 +565,7 @@ def _face(h, frames, sp, gz):
     for b in _blinks(h, frames, sp, gz):
         x = fr-b; bl = np.maximum(bl, np.interp(x, [-.6, 1, 2, 3, 4, 5, 6.5, 8], [0, .62, 1, 1, .72, .38, .10, 0]))
     for s in ('left', 'right'):
-        c = f'eye-{s}-closure'; ch[c] = np.clip(ch[c], 0, .9)*(1-bl)+.95*bl; ch[f'eye-{s}-opened-up'] *= 1-bl; ch[f'eye-{s}-slit'] *= 1-.55*bl
+        c = f'eye-{s}-closure'; ch[f'eye-{s}-slit'] = np.minimum(ch[f'eye-{s}-slit'], .34)*.7; ch[f'eye-{s}-opened-up'] += .10; ch[c] = np.clip(ch[c], 0, .08)*(1-bl)+.95*bl; ch[f'eye-{s}-opened-up'] *= 1-bl; ch[f'eye-{s}-slit'] *= 1-.55*bl
     for u, v in bk.items(): ch[u] = ch[u]-v
     return ch
 def _emo_target(bk, name, s, nz=1.):

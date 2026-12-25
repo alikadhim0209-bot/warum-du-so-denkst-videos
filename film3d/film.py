@@ -75,7 +75,7 @@ def post_off(sc):
     if hasattr(sc, 'use_nodes'):
         try: sc.use_nodes = False
         except Exception: pass
-GRADE = dict(abend=(4600, .85), nacht=(4800, .85), daemmerung=(5200, .2), bank=(6200, 0.), buero=(6200, 0.), tag=(5900, .1))      # variant -> white balance (K), extra exposure
+GRADE = dict(abend=(4600, .85), nacht=(4800, 1.75), daemmerung=(5200, .2), bank=(6200, 0.), buero=(6200, 0.), tag=(5900, .1))      # variant -> white balance (K), extra exposure
 def grade(sc, s, exp):
     k, x = S_GRADE.get((s['set'], s['variant'])) or GRADE.get(s['variant'], (6500, 0)); v = sc.view_settings; v.use_white_balance = True; v.white_balance_temperature = k; v.white_balance_tint = 10; return exp+x
 S_GRADE = {}
