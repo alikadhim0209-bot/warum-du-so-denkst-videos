@@ -1,0 +1,16 @@
+flock /tmp/ww-schwer2 python3 sets/e9_schulhof.py --view a --fahrt t_banknah,t_boden,t_tot --final
+flock /tmp/ww-schwer2 python3 sets/e9_bushalt.py --view b --fahrt boden,hinten,prof,tot --final
+flock /tmp/ww-schwer2 python3 sets/e9_bushalt.py --view b --fahrt mastfrei --final
+flock /tmp/ww-schwer2 python3 sets/e9_markt.py --view a --fahrt boden,brunnen,nah,turm,volk --final
+flock /tmp/ww-schwer2 python3 sets/e9_garten.py --view a --fahrt beet,du,monika,sonne,strahl --final
+flock /tmp/ww-schwer2 python3 sets/e9_garten.py --view a --fahrt tot --final
+flock /tmp/ww-schwer2 python3 sets/e9_garten.py --view a --fahrt e9b_boden --final
+flock /tmp/ww-schwer2 python3 sets/e9_garten.py --view a --fahrt e9b_schub0,e9b_schub1,e9b_schub2,e9b_schub3,e9b_schub4,e9b_schub5,e9b_schub6 --final
+flock /tmp/ww-schwer2 python3 sets/e9_wohnzimmer.py --view a --fahrt l_papa,l_tot,l_wand --final
+flock /tmp/ww-schwer2 python3 sets/e9_wohnzimmer.py --view a --fahrt f_film,f_sofa,f_tv --final
+flock /tmp/ww-schwer2 python3 sets/e9_wohnzimmer.py --view a --fahrt f_e9b_prof --final
+flock /tmp/ww-schwer2 python3 sets/kinderzimmer.py --view b --fahrt e2b4 --final
+flock /tmp/ww-schwer2 python3 sets/e9_aula.py --view a --fahrt b_saal,b_tisch --final
+flock /tmp/ww-schwer2 python3 sets/e9_aula.py --view a --fahrt v_hinten,v_laken,v_saal --final
+flock /tmp/ww-schwer2 python3 sets/e9_sportnacht.py --view a --fahrt s_boden,s_stand,s_tor,s_tornah,s_tot --final
+flock /tmp/ww-schwer2 python3 sets/e9_sportnacht.py --view a --fahrt s_wurst --final

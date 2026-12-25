@@ -9,7 +9,9 @@ module.exports = (S, T) => {
   const SO = [.95, .06, -.56], HOF = [-.42, -.72], HOF2 = [-1.25, 3.1];
   // ---------- Bushaltestelle ----------
   const DU = [.32, .5], WV = [.7, -.36], WAB = [-.3, -.46], WM = [-.51, .5], WMJ = [-.31, .46], FR = [-1.72, .22];
-  const BLAU = '#1f6f8f';
+  const FAUST = { L: F(.0, .12, 1, 'grip'), R: F(.0, -.14, 1, 'grip') }, BLAU = '#1f6f8f', DUM = [1.75, 1.0];
+  // DUs Schatten an der Haltestelle (16:10) zeigt 17:10: DU geht nach Hause. Licht je Kamera von Hand, damit der Umriss ganz und lesbar neben DU liegt
+  const GEHT = k => { const q = .62 * Math.cos(k.t * 1.5 * Math.PI); return { legs: 'walk', freq: 1.5, arms: { L: F(0, .72, .1 + q, 'relax'), R: F(0, .72, .1 - q, 'relax') } }; };
   // Schild als Tafel am Mast: gier (Grad um den Mast), roll (Grad in der Tafelebene)
   const tafel = (k, z, w, h, gier, roll, male, rueck) => { const a = gier * D, r = roll * D, n = [Math.sin(a), -Math.cos(a)], u = [Math.cos(a), Math.sin(a)], ecken = (v, m) => { const C = [-.9 + n[0] * v, .35 + n[1] * v, z], e = (x, y) => { const X = x * Math.cos(r) - y * Math.sin(r), Y = x * Math.sin(r) + y * Math.cos(r); return [C[0] + u[0] * X, C[1] + u[1] * X, C[2] + Y]; }; return [e(-w / 2 - m, h / 2 + m), e(w / 2 + m, h / 2 + m), e(-w / 2 - m, -h / 2 - m)]; };
     H.inwelt(k, ecken(.05, 0), w, h, rueck, { spiel: .12 }); H.inwelt(k, ecken(.075, 0), w, h, rueck, { spiel: .12 }); H.inwelt(k, ecken(.1, 0), w, h, male, { spiel: .12 }); };
@@ -32,7 +34,9 @@ module.exports = (S, T) => {
   }, { mood: 'gemuetlich', weg: .5, cam: [960, 540, 1.0] });
   // 2 flackert, weg
   Z([1, 'flackert'], 'HO.t_boden', k => {
-    const an = H.wackelkontakt(k, .22, { tasche: 1 }), du = H.du(k, HOF, -28, { look: [.4, .6], emo: [[0, 'neutral'], [.75, 'curious']], tilt: [[0, 0], [.75, 0], [1.1, 7]] });
+    // Wiebkes Hand in der Jackentasche: kleiner und tiefer angeschnitten als in H.tasche
+    const tu = k.t - .17, e = Math.max(0, Math.min(1, tu / .14, (.7 - tu) / .14)), ee = e * e * (3 - 2 * e); if (e > 0) k.screen(c => { c.translate(1950, 1080 + lerp(330, 62, ee)); c.scale(.64, .64); P.draw(c, 'e9_tasche', { dreh: tu }, k.t); });
+    const an = H.wackelkontakt(k, .22), du = H.du(k, HOF, -28, { look: [.4, .6], emo: [[0, 'neutral'], [.75, 'curious']], tilt: [[0, 0], [.75, 0], [1.1, 7]] });
     H.schatten(k, du, { an, sonne: SO, karte: true, legs: 'stand', arms: AKIMBO, dreh: 8, tilt: -10 });
   }, { weg: .5, cam: [960, 540, 1.0] });
   // 3 Einmal um die leere Stelle herum, zaehlt an den Fingern
@@ -54,7 +58,7 @@ module.exports = (S, T) => {
 
   // 6 Bushaltestelle
   Z(3, 'BU.tot', k => {
-    const du = H.du(k, [.75, .45], 200, {}); H.schatten(k, du, { legs: 'stand', ...H.POSE.liest }); const s = schubb(k.t);
+    const du = H.du(k, [2.1, -.4], 200, {}); H.schatten(k, du, { ...GEHT(k), sonne: [-.52, .5, -.56] }); const s = schubb(k.t);
     H.A(k, 'frau', FR, -14, { arms: 'front' }); H.wiebke(k, [-.38, .4], -30, { crouch: .3 + .3 * s, emo: 'calm', arms: 'down', noblink: true });
     const p = k.p3(-2.3, -.94, .28); tropfen(k, p.x, p.y, p.ppm, { p: .7, fall: .26, gr: 1.5 }); k.sfx('drip', .4, .2); k.sfx('drip', 1.5, .2);
   }, { weg: [0, .8, 'lin'] });
@@ -62,9 +66,9 @@ module.exports = (S, T) => {
   const amMast = (k, o = {}) => { // Wiebke schubbert, Schilder schaukeln
     const { hub = 1, frau = {}, wi = {}, du = {}, stopp = 1e9, halb = 0, mit = 0 } = o, t = k.t, st = clamp((t - stopp) / .55), am = (1 - st) * hub, s = schubb(t + (o.ph || 0)), nach = schubb(t + (o.ph || 0) - .09), g = { h: 13 * nach * am + 27 * halb, l: 9 * nach * am - 14 * halb, f: (o.fest === undefined ? 1 : o.fest) * 20 * nach * am };
     if (o.davor) schilder(k, g);
-    const w = H.wiebke(k, o.wm || WM, -52, { crouch: .26 + .3 * s * am + .25 * halb, dx: 5 * nach * am, emo: 'calm', arms: 'down', noblink: true, ...wi });
+    const w = H.wiebke(k, o.wm || WM, -52, { crouch: .26 + .3 * s * am + .25 * halb, dx: 5 * nach * am, emo: 'calm', arms: 'down', noblink: true, ...wi, extra: { zopf: 0 } });
     if (!o.davor) schilder(k, g);
-    if (o.mitdu !== 0) H.du(k, [.68, .12], 168, { look: [0, 1], pitch: .6, ...du });
+    if (o.mitdu !== 0) H.schatten(k, H.du(k, DUM, 168, { look: [0, 1], pitch: .6, ...du }), { ...GEHT(k), sonne: [-.72, .5, -.92] });
     const kipp = 9 * nach * am; if (o.mitfrau !== 0) H.A(k, 'frau', FR, -14, { lean: 10, tilt: kipp * (1 - mit * .4), dx: mit * 16 * nach * am, arms: 'behind', look: [.35, .1 + nach * am * .3], ...frau });
     return { w, g, nach }; };
   // 7 Wiebke schubbert
@@ -74,15 +78,16 @@ module.exports = (S, T) => {
   // 9 Eine Frau will den Fahrplan lesen
   Z([3, 'Eine'], 'BU.mastfrei', k => { amMast(k, { ph: .1, frau: { lean: [[0, 2], [.2, 2], [.7, 14]] } }); k.sfx('creak', .5, .1); k.sfx('creak', 1.3, .1); }, { weg: [.5, 1, 'lin'], scharf: [5, 3] });
   // 10 Sie haelt ihn fest und schaukelt mit
-  Z([3, 'Fahrplan'], 'BU.mastfrei', k => { const m = k.p01(.12, .42, 'io'), g = { L: F(.0, -.2, .96, 'grip'), R: F(.0, -.5, .9, 'grip') }; amMast(k, { ph: .2, mit: m, frau: { lean: 14, arms: [[0, 'behind'], [.1, g]], emo: [[0, 'neutral'], [.4, 'deadpan']] } }); k.sfx('squeak', .5, .1); }, { weg: 1, scharf: [5, 3], cam: [800, 450, 1.2] });
+  Z([3, 'Fahrplan'], 'BU.mastfrei', k => { const m = k.p01(.12, .42, 'io'), g = FAUST; amMast(k, { ph: .2, mit: m, frau: { lean: 14, arms: [[0, 'behind'], [.1, g]], emo: [[0, 'neutral'], [.4, 'deadpan']] } }); k.sfx('squeak', .5, .1); }, { weg: 1, scharf: [5, 3], cam: [800, 450, 1.2] });
   // 11 Jetzt? Gleich.
   Z(4, 'BU.mastfrei', k => {
-    const g = k.l(5); amMast(k, { hub: .25, ph: .1, wm: [[0, ...WM], [.25, ...WMJ]], frau: { lean: 14, arms: { L: F(.0, -.2, .96, 'grip'), R: F(.0, -.5, .9, 'grip') } }, mit: 1, wi: { emo: 'smug', look: [.5, .1], arms: { L: [.84, -.06, 'thumb', 0, 'front', undefined, .05], R: RUHE } }, du: { arms: H.abwinken(Math.max(.2, g - .12)) } });
+    const g = k.l(5); amMast(k, { hub: .25, ph: .1, wm: [[0, ...WM], [.25, ...WMJ]], frau: { lean: 14, arms: FAUST }, mit: 1, wi: { emo: 'smug', look: [.5, .1], arms: { L: [.84, -.06, 'thumb', 0, 'front', undefined, .05], R: RUHE } }, du: { arms: H.abwinken(Math.max(.2, g - .12)) } });
   }, { weg: .85, scharf: [5, 3], cam: [1180, 470, 1.15] });
   // 12 Es klingelt
   Z(6, 'BU.mastfrei', k => {
     const t0 = Math.min(.5, k.d * .3); H.eieruhr(k, t0, 'ding');
-    amMast(k, { hub: .8, ph: .1, stopp: t0, wm: [[0, ...WMJ], [.35, ...WM]], wi: { emo: [[0, 'calm'], [t0 + .15, 'neutral']], pitch: [[0, 0], [t0 + .15, 0], [t0 + .5, .35]], look: [[0, 0, 0], [t0 + .1, 0, 0], [t0 + .25, .1, .7]] }, frau: { arms: [[0, { L: F(.0, -.2, .96, 'grip'), R: F(.0, -.5, .9, 'grip') }], [t0 + .5, 'down']], lean: [[0, 14], [t0 + .5, 14], [t0 + .95, 3]], emo: [[0, 'neutral'], [t0 + .5, 'calm']] } });
+    const kl = clamp((k.t - t0) / .06) * clamp((t0 + .75 - k.t) / .15), { w } = amMast(k, { hub: .8, ph: .1, stopp: t0, wm: [[0, ...WMJ], [.35, ...WM]], wi: { emo: [[0, 'calm'], [t0 + .15, 'neutral']], pitch: [[0, 0], [t0 + .15, 0], [t0 + .5, .35]], look: [[0, 0, 0], [t0 + .1, 0, 0], [t0 + .25, .1, .7]] }, frau: { arms: [[0, FAUST], [t0 + .5, 'down']], lean: [[0, 14], [t0 + .5, 14], [t0 + .95, 3]], emo: [[0, 'neutral'], [t0 + .5, 'calm']] } });
+    if (kl > .01) k.draw(c => { const g = w.ppm, z = Math.sin(k.t * 70) * g * .008, X = w.hip[0] + g * .1 + z, Y = w.hip[1] - g * .1; c.save(); c.globalAlpha *= kl; shape(c, smooth([[X - g * .06, Y - g * .05], [X, Y - g * .075], [X + g * .06, Y - g * .05], [X + g * .062, Y + g * .05], [X, Y + g * .075], [X - g * .062, Y + g * .05]]), '#8fd6b4', { lw: 6, shW: 10 }); c.lineCap = 'round'; for (const a of [-70, -35, 0, 35]) { const q = a * D, r0 = g * (.13 + .02 * Math.sin(k.t * 40)), r1 = r0 + g * .075; c.beginPath(); c.moveTo(X + Math.cos(q) * r0, Y + Math.sin(q) * r0); c.lineTo(X + Math.cos(q) * r1, Y + Math.sin(q) * r1); c.lineWidth = g * .026; c.strokeStyle = INK; c.stroke(); c.lineWidth = g * .013; c.strokeStyle = '#ffd23e'; c.stroke(); } c.restore(); });
   }, { weg: .7, scharf: [5, 3] });
 
   // ---------- Profil ----------
@@ -96,17 +101,18 @@ module.exports = (S, T) => {
     c.save(); c.beginPath(); c.rect(q > 0 ? X(.1) : X(3), -h - 30, W * 2.9, h + 80); c.clip(); jacke(c); c.lineWidth = 11 * (T.Look && T.Look.strich || 1); c.lineJoin = 'round'; c.strokeStyle = INK; c.stroke(); c.restore(); c.restore(); };
   const wNass = { flecken: 2, nass: 1, nah: seite, extra: { top: '#6fb396', cuff: '#7fc2a5', hairC: '#b96f2a' } };
   const zopfTropf = (k, w) => { tropfen(k, w.head[0] + w.ppm * .5, w.head[1] + w.ppm * .56, w.ppm, { p: .5, ab: .12, gr: 1.9 }); tropfen(k, w.head[0] + w.ppm * .5, w.head[1] + w.ppm * .56, w.ppm, { p: .83, ab: .3, gr: 1.5 }); };
+  const SP = [.38, .8, -.68]; // Profil: Schatten quer zur Kamera nach links
   const duP = (k, { blick = -90, wo = DU, ...o } = {}) => H.du(k, wo, blick, { imschatten: 1, look: [.1, .62], pitch: .3, noblink: true, ...o });
   // 13 Dein Ei ist fertig
   Z(7, 'BU.prof', k => {
-    duP(k, { imschatten: 0 }); H.wiebke(k, WAB, 100, { arms: H.TASCHEN, look: [0, .6], pitch: .3 });
-  }, { weg: .3 });
+    H.schatten(k, duP(k, { imschatten: 0 }), { ...GEHT(k), dreh: 62, sonne: SP }); H.wiebke(k, WAB, 100, { arms: H.TASCHEN, look: [0, .6], pitch: .3 });
+  }, { weg: 0 });
   // 14 Sie seufzt, macht einen Schritt, stellt sich davor
   Z(8, 'BU.prof', k => {
     const a = k.w('macht'), b = Math.max(a + .7, Math.min(k.w('stellt') + .45, k.d - .7)), an = [[0, 0], [lerp(a, b, .55), 0], [b, 1]];
     const w = H.wiebke(k, [[0, ...WAB], [a, ...WAB], [b, ...WV]], [[0, 100], [a, 100], [a + .3, 12], [b - .25, 12], [b + .3, 90]], { legs: [[0, 'stand'], [a, 'walk'], [b, 'stand']], arms: H.TASCHEN, dy: [[0, 0], [.2, -9], [.55, -9], [Math.max(.7, a - .1), 5], [a + .15, 0]], emo: [[0, 'neutral'], [.2, 'tired'], [a, 'neutral']], pitch: .1 });
-    duP(k, { imschatten: an }); k.sfx('thud', b, .15);
-  }, { weg: .3, mood: 'keine', cam: undefined });
+    const d14 = duP(k, { imschatten: an }), weg = lerp(a, b, .62); H.schatten(k, d14, { ...GEHT(k), dreh: 62, sonne: SP, an: [[0, 1], [weg, 1], [weg + .22, 0]] }); k.sfx('thud', b, .15);
+  }, { weg: 0, mood: 'keine', cam: undefined });
   // 15 Du stehst mir im Licht!
   Z(9, 'BU.prof', k => { duP(k, { emo: 'angry', lean: [[0, 0], [.15, 0], [.4, 5]], arms: { L: [.3, .8, 'fist'], R: [.3, .8, 'fist'] } }); H.wiebke(k, WV, 90, { arms: H.TASCHEN, look: [0, -.1], noblink: true }); }, { weg: .3, cam: [900, 500, 1.14] });
   // 16 Ich weiss
@@ -124,7 +130,7 @@ module.exports = (S, T) => {
   Z(11, 'BU.hinten', k => {
     const t0 = .1, t1 = k.d - .2;
     H.A(k, 'frau', [-1.62, .5], -20, { arms: 'front', noblink: true }); duP(k); H.wiebke(k, WV, 90, { arms: H.TASCHEN, noblink: true });
-    k.prop('e9_laster', { welt: [[0, 7, -2.6, -.12, 'lin'], [t0, 6.5, -2.6, -.12, 'lin'], [t1, -5.5, -2.6, -.12, 'lin']], links: 1, fahr: 1, schatten: .5 });
+    k.prop('e9_laster', { welt: [[0, 7, -2.6, -.12, 'lin'], [t0, 6.5, -2.6, -.12, 'lin'], [t1, -5.5, -2.6, -.12, 'lin']], links: 1, fahr: 1, weit: 4.6, gross: 3.8, schatten: .5 });
     wasserwand(k, k.d * .6); k.shake(.4, Math.max(.3, k.d - .6), 4); k.sfx('engine', .1, .35); k.sfx('horn', t0, .15);
   }, { mood: 'ruhig', weg: .5 });
   // Welle im Profil: trifft Wiebkes Ruecken und fliegt links und rechts an ihr vorbei, hinter ihr bleibt es trocken. vorn: auf der Kameraseite (tief, nie vor den Gesichtern)
@@ -154,20 +160,16 @@ module.exports = (S, T) => {
       const rand = [[-1.95, -.88], [-1.75, -.2], [-1.9, .5], [-1.5, 1.15], [-1.25, 1.75], [-.7, 2.1], [-.1, 2.4], [.6, 2.42], [1.2, 2.2], [1.75, 2.25], [2.2, 1.7], [2.7, 1.3], [2.75, .6], [3.15, 0], [3.1, -.88]]; c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip(); c.beginPath(); smooth([...rand, [2.9, -1.4], [-1.7, -1.4]].map(([a, b]) => [X(a), Y(b)]))(c); for (let i = 0; i < 22; i++) { const a = rand[i % rand.length], q = .04 + .07 * rnd(i + 3), px = X(a[0] * 1.07 + (rnd(i) - .5) * .4), py = Y(a[1] * 1.05 + .15 * rnd(i + 8)); c.moveTo(px + q, py); c.arc(px, py, q, 0, 7); } c.fillStyle = 'rgba(44,38,66,.5)'; c.fill(); c.globalCompositeOperation = 'source-atop';
       for (const [a, b, l, d] of [[-1.2, .1, .34, .15], [-.6, -.5, .4, .16], [1.5, .2, .36, .15], [1.3, 1.5, .34, .13], [2.2, -.4, .34, .14]]) { const g = c.createLinearGradient(X(a) - l, 0, X(a) + l, 0); g.addColorStop(0, 'rgba(168,214,246,0)'); g.addColorStop(.5, 'rgba(168,214,246,.26)'); g.addColorStop(1, 'rgba(168,214,246,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(X(a), Y(b), l, d, -.12, 0, 7); c.fill(); }
       c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 4; i++) c.drawImage(v, 0, 0, w, h); c.restore(); }, { spiel: .06, alpha: an }); };
-  // 19 DU sucht hinter dem eigenen Schuh, daneben liegt schon der trockene Umriss
+  // 19 DU sucht hinter dem eigenen Schuh, erst links, dann rechts. Daneben liegt der trockene Umriss, keiner sieht hin
   Z([11, 'suchst'], 'BU.boden', k => {
-    nasserBoden(k); const w = H.wiebke(k, WV, 90, { arms: 'down', ...wNass, noblink: true, schlag: .1 }); tropfen(k, w.handL[0], w.handL[1], w.ppm, { p: .5, fall: .8, gr: 1.4 });
-    duP(k, { blick: 150, wo: [-.1, -.02], tilt: [[0, -6], [.15, -6], [.55, -17]], legs: 'crouch', crouch: .3, lean: [[0, 26], [.15, 26], [.55, 54]], arms: { L: F(.1 + .16 * Math.sin(k.t * 5), .75, .5 + .12 * Math.cos(k.t * 5), 'open'), R: F(.1 + .14 * Math.sin(k.t * 5 + 2), .8, .4, 'open') }, pitch: .7, look: [0, 1] });
+    nasserBoden(k); const m = k.d * .5, q = k.t * 5, w = H.wiebke(k, WV, 90, { arms: 'down', ...wNass, noblink: true, schlag: .1 }); for (const [p2, ab] of [[.5, 0], [.74, .2]]) tropfen(k, w.handR[0], w.handR[1], w.ppm, { p: p2, ab, fall: .62, gr: 1.9 });
+    duP(k, { blick: [[0, 150], [m, 150], [m + .55, 262]], wo: [-.1, -.02], legs: 'crouch', crouch: .3, lean: [[0, 26], [.15, 26], [.55, 54], [m, 54], [m + .28, 34], [m + .6, 50]], tilt: [[0, -6], [.15, -6], [.55, -17], [m, -17], [m + .55, 12]], arms: { L: F(.1 + .16 * Math.sin(q), .75, .5 + .12 * Math.cos(q), 'open'), R: F(.1 + .14 * Math.sin(q + 2), .8, .4, 'open') }, pitch: .7, look: [0, 1] }); k.sfx('drip', .3, .15); k.sfx('drip', 1.3, .15);
   }, { weg: .5 });
-  // 20 Der trockene Umriss. Keiner sieht hin
-  Z([11, 'deinen'], 'BU.boden', k => {
-    nasserBoden(k); const w = H.wiebke(k, WV, 90, { ...wNass, noblink: true, schlag: .1 }); duP(k, { blick: -60, look: [0, .8], pitch: .3, legs: [[0, 'stand'], [k.d * .3, 'stand'], [k.d * .3 + .3, 'oneleg'], [k.d * .3 + .75, 'stand']], arms: { L: [.2 + .12 * Math.max(0, Math.sin(k.t * 7)), .86 - .1 * Math.max(0, Math.sin(k.t * 7)), 'open', 0, 'front'], R: RUHE } }); for (const [q, p2, ab] of [[w.handR, .46, 0], [w.handR, .7, .2]]) tropfen(k, q[0] - w.ppm * .03, q[1] + w.ppm * .04, w.ppm, { p: p2, ab, fall: .62, gr: 2.2 }); tropfen(k, w.hip ? w.hip[0] : w.x, w.y - w.ppm * .72, w.ppm, { p: .6, ab: .1, fall: .7, gr: 2 }); k.sfx('drip', .2, .15);
-  }, { weg: .5, cam: [840, 480, 1.14] });
-  // 21 Warum bist du denn nass? Blick auf den tropfenden Aermel
+  // 20 Warum bist du denn nass? Blick auf den tropfenden Aermel
   Z(12, 'BU.prof', k => {
     nasserBoden(k); duP(k, { emo: 'curious', look: [.6, .15], pitch: .1 }); const w = H.wiebke(k, WV, 90, { arms: 'down', emo: 'deadpan', ...wNass, noblink: true }); tropfen(k, w.handR[0], w.handR[1], w.ppm, { p: .45, fall: .7, gr: 1.9 }); tropfen(k, w.handL[0], w.handL[1], w.ppm, { p: .6, ab: .2, fall: .7, gr: 1.6 }); zopfTropf(k, w); nassglanz(k, w, 5); k.sfx('drip', .3, .25); k.sfx('drip', .9, .2);
   }, { weg: .3, cam: [900, 500, 1.14] });
-  // 22 Regnet.
+  // 21 Regnet.
   Z(13, 'BU.prof', k => {
     nasserBoden(k); duP(k, { emo: 'neutral', look: [.5, .4] }); const w = H.wiebke(k, WV, 90, { emo: 'deadpan', ...wNass, look: [0, -.05], noblink: true }); tropfen(k, w.head[0] - w.ppm * .385, w.head[1] + w.ppm * .15, w.ppm, { p: .62, ab: .1, fall: 1, gr: 2.1 }); tropfen(k, w.handR[0], w.handR[1], w.ppm, { p: .5, fall: .7, gr: 1.8 }); zopfTropf(k, w); nassglanz(k, w, 5); k.sfx('drip', .55, .25); k.sfx('drip', 1.15, .2);
   }, { weg: .3, cam: [1010, 440, 1.2] });
