@@ -17,9 +17,9 @@ POSES = {
  'steht_frei': dict(arm_L='haengt', arm_R='haengt'),
  'sitzt': dict(),
  'steht_arme_verschraenkt': dict(chest=(-1.5, 0, 0), clav=(0, 1, -5),
-   arm_R=dict(space='chest', at=(-.095, -.205, -.175), coat=(0, -.014, 0), dir=(-.90, .30, .30), palm=(.10, 1, .05), pole=(.9, .0, -.75), still=1, **_h((16, 18, 22, 26), (8, 10, 12), 6)),
-   arm_L=dict(space='chest', at=(-.075, -.165, -.228), coat=(0, -.012, 0), dir=(-.96, .26, .06), palm=(.05, 1, .1), pole=(.9, .0, -.75), still=1, **_h((20, 24, 28, 32), (8, 10, 12), 10))),
- 'steht_hand_huefte': dict(chest=(0, 1.5, 0), arm_R=dict(space='hip', at=(.082, -.020, .120), coat=(.030, -.005, .01), dir=(-.22, -.80, -.52), palm=(-1, .10, -.12), pole=(1, .55, .05), **_h((16, 22, 28, 34), (4, 6, 8), -8))),
+   arm_R=dict(space='chest', at=(-.160, -.165, -.140), coat=(0, -.014, 0), dir=(-.88, .36, .18), palm=(.35, .93, 0), pole=(.9, .0, -.75), still=1, **_h((12, 13, 14, 15), (6, 8, 8), 30, (1, 1, .7), -4)),        # flat on the left upper arm, thumb behind the fingers
+   arm_L=dict(space='chest', at=(-.095, -.075, -.175), coat=(0, -.012, 0), dir=(-.88, .30, .36), palm=(.1, 1, 0), pole=(.9, .0, -.75), still=1, **_h((8, 9, 10, 12), (4, 6, 8), 20, spread=0))),   # tucked under the right upper arm
+ 'steht_hand_huefte': dict(chest=(0, 1.5, 0), arm_R=dict(space='hip', at=(.083, -.058, .128), coat=(.022, -.030, 0), dir=(-.38, -.90, -.15), palm=(-.85, .40, -.2), pole=(1, .55, .05), **_h((14, 16, 18, 20), (25, 20, 15), 35, spread=-2))),      # four fingers on the front of the hip, thumb behind
  'telefon_ohr': dict(head=(0, -3, 0), arm_R=dict(space='head', at=(.103, -.039, -.080), dir=(.075, -.237, .968), palm=(-.715, .664, .218), pole=(.55, -.35, -1), **_h((17.2, 9.3, 19.3, 29.9), (20.3, 11.5, 15.7), -11.6, (.46, .82, .81)))),
  'handy_schauen': dict(head=(9, 0, -2), neck=(8, 0, -2), chest=(2, 0, 0), arm_R=dict(space='sh', at=(-.075, -.300, -.165), dir=(-.40, -.52, .62), palm=(-.12, .74, .62), pole=(.55, .55, -1), **_h((17.2, 9.3, 19.3, 29.9), (20.3, 11.5, 15.7), -11.6, (.46, .82, .81)))),
  'papier_lesen': dict(head=(9, 0, 0), neck=(8, 0, 0), chest=(2, 0, 0), arms=dict(space='sh', at=(-.060, -.330, -.175), dir=(-.42, -.62, .55), palm=(-.70, .35, .52), pole=(.65, .45, -1), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7)))),
@@ -30,7 +30,7 @@ POSES = {
  'haelt_hoch': dict(chest=(1, 0, 4), arm_R=dict(space='sh', at=(.045, -.330, .105), dir=(-.30, -.35, .88), palm=(-.45, .75, .10), pole=(.45, .45, -1), **_h((34, 38, 42, 46), (12, 14, 14), 24, (.8, 1.05, .7)))),      # shows a small thing to the camera at shoulder height
  'zeigt': dict(chest=(3, 0, 6), arm_R=dict(space='sh', at=(-.035, -.490, -.050), dir=(-.10, -1, .04), palm=(-.55, .0, -.84), pole=(.55, .35, -1), **POINT)),
  'hand_offen': dict(chest=(3, 0, 3), arm_R=dict(space='sh', at=(.005, -.365, -.255), dir=(.02, -.97, .10), palm=(-.30, .12, .95), pole=(.40, .6, -1), **OPEN)),
- 'haende_tisch': dict(chest=(4, 0, 0), arms=dict(space='table', at=(.070, -.400, .028), dir=(-.66, -.75, -.03), palm=(-.14, 0, -1), pole=(.55, .55, -1), **_h((14, 18, 22, 26), (6, 8, 10), 8))),
+ 'haende_tisch': dict(chest=(4, 0, 0), arms=dict(space='table', at=(.085, -.400, .031), coat=(0, 0, .004), dir=(-.55, -.83, -.02), palm=(-.03, 0, -1), pole=(.75, .55, -.6), **_h((3, 4, 6, 8), (0, 0, 0), -10, (1, 1, .8), 2))),      # finger tips rest on the table (1 to 5 mm above it, never inside), palm slightly raised
  'tippt': dict(chest=(5, 0, 0), neck=(5, 0, 0), head=(4, 0, 0), dyn='tippt', arms=dict(space='table', at=(.075, -.375, .062), dir=(-.24, -.96, -.14), palm=(-.10, .05, -1), pole=(.8, .55, -.6), **_h((22, 25, 26, 25), (8, 10, 12), 10, (.7, 1.2, .8)))),
  'trinkt': dict(head=(-7, 0, 0), neck=(-2, 0, 0), arm_R=HANDS['_trinkt']),
  'hand_mund': dict(chest=(-3, 0, 0), head=(2, 0, 0), arm_R=dict(space='head', at=(.030, -.150, -.080), dir=(-.62, .20, .72), palm=(-.10, 1, .12), pole=(.6, .0, -1), **_h((12, 14, 18, 24), (6, 10, 12), 4))),
