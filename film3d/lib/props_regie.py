@@ -227,11 +227,12 @@ def _(S, d): o = blatt(S, d['img'], .15, d, yaw=-3, breite=.170, deko=False, fok
 def _(S, d): ding('fertiggericht', -.035, -.070, yaw=5, img=graphic('karte', text='FERTIG-\nGERICHT\n1 £', w=1500, h=1125, rand=False, farbe='#f0dfae')); ding('nudeln', .03, .165, r=.12); kam(S, (-.030, .030, .02), .345, 42, 0, 85, .05)
 # --- bild ueber dem klo
 @rez(K+'s5')
-def _(S, d): b_bild(S, dict(d, img=X.druck_kreis())); kam(S, (0, -.02, 0), .50, 2, -10, 70, .03)
+def _(S, d): S.exp += .8; b_bild(S, dict(d, img=X.druck_kreis())); kam(S, (0, -.02, 0), .50, 2, -10, 70, .03)
 @rez(K+'s7', K+'s9', K+'s11')
 def _(S, d): ding('geldstapel', 0, -.025, yaw=-6, betrag=d['betrag'], v=100 if d['betrag'] < 900 else 50, seed=2); ding('tasse', .058, .115, yaw=330, untertasse=True, drink='milchkaffee'); kam(S, (.004, .020, .014), .215, 40, 0, 85, .12)
 @rez(K+'s13')
 def _(S, d):
+    S.exp += .4
     for o in list(S.col.objects):
         if o.name.startswith('wand'): bpy.data.objects.remove(o)
     b = MB(3); g = np.random.default_rng(3); fu = p.pbr('fuge', '#cfc6bd', .9); b.quad([(-1.5, .004, -1.6), (1.5, .004, -1.6), (1.5, .004, 1.6), (-1.5, .004, 1.6)], fu); T = [p.pbr(f'fliese{i}', c, .10, coat=.6, var=.05, rvar=.04) for i, c in enumerate(('#dba7a6', '#d59d9d', '#dfb0ad'))]
