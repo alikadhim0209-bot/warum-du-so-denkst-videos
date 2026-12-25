@@ -15,7 +15,7 @@ module.exports = (H, D, T, S) => {
     H.faden(k, d, m, { schatten: 0 });
     if (o.nach) { H.duSchnuere(k, d, k._du.find(e => e.fig === d).o); o.nach(k, m); } return { d, m }; }; // Schnuere sonst am Ende des Shots von selbst
 
-  Z('13', 'TU.s_links', k => { paar(k, { du: { hoch: 8, emo: [[0, 'worried'], ['13.kommst', 'neutral'], ['13.immer', 'confused']], look: [[.1, -.3, -1], ['13.du', 0, -.8]] } }); }, { weg: [.3, .7, 'lin'] });
+  Z('13', 'TU.s_schlitz', k => { paar(k, { du: { hoch: 5, emo: [[0, 'worried'], ['13.mir', 'neutral']], look: [[.1, -.3, -1], ['13.du', 0, -.8]] }, mama: { emo: 'neutral', look: [['13.mir', -.4, 0], ['13.doch', -.2, 1], ['13.nach', -.2, 1], ['13.nach+.35', -.4, 0]], pitch: [['13.mir', 0], ['13.doch', .4], ['13.nach', .4], ['13.nach+.35', 0]].map(([a, v]) => [k.at(a), v]) } }); }, { weg: [.14, 0, 'lin'], cam: [842, 494, 1.14] });
   Z('14', 'TU.s_rechts', k => { const hoch = { L: [.06, .62, 'open', 0, 'front', undefined, .55], R: [.06, .62, 'open', 0, 'front', undefined, .55] }; // kleines Schulterzucken
     paar(k, { mama: { emo: [[0, 'neutral'], ['14.dich', 'smile']], arms: [[0, RUHT], ['14.schleichst', hoch], ['14.auch', RUHT]], dy: [['14.schleichst', 0], ['14.schleichst+.25', -9], ['14.auch', -9], ['14.auch+.3', 0]] } }); }, { weg: [.2, .6, 'lin'] });
   Z('14.nicht', 'TU.s_schlitz', k => { paar(k, { du: { emo: 'neutral', look: [[.7, 0, -.7], [1, .6, -.1]] }, mama: { emo: 'neutral', look: [[.4, -.4, 0], [.7, -.3, .6]] } }); }, { weg: [0, .25, 'lin'] });
@@ -36,13 +36,13 @@ module.exports = (H, D, T, S) => {
 
   // Ihr Mantel liegt ueber der Thekenkante, in allen Bildern an derselben Stelle. heb 0..1 = an der Falte hochgezogen
   const MX = -.86, STOFF = '#5a7fa8';
-  const mantel = (k, heb = 0) => k.draw(c => { const o = k.p3(MX, TY, .96), a = k.p3(MX + .1, TY, .96), b = k.p3(MX, TY, .86), h = heb * 17, U = 10; c.transform((a.x - o.x) / U, (a.y - o.y) / U, (b.x - o.x) / U, (b.y - o.y) / U, o.x, o.y); // cm auf der Thekenfront
+  const mantel = (k, heb = 0) => { const V = TY - .06, o = k.p3(MX, V, .96), mi = k.p3(MX, V, .74), r = .48 * o.ppm; H.schicht(k, [{ x: mi.x, y: mi.y, r, z: o.z - .22 }], c => { const a = k.p3(MX + .1, V, .96), b = k.p3(MX, V, .86), h = heb * 17, U = 10; c.transform((a.x - o.x) / U, (a.y - o.y) / U, (b.x - o.x) / U, (b.y - o.y) / U, o.x, o.y); // cm auf der Thekenfront
     const lw = 7 / (o.ppm / 100), L = 44 - h * .7;
     shape(c, smooth([[-20, -2], [-10, -7 - h * .3], [2, -7 - h * .7], [10, -8 - h], [17, -6 - h * .7], [21, 0 - h * .2], [22, 16], [25, L - 5], [15, L - 1], [4, L - 5], [-8, L], [-21, L - 6], [-20, 18]]), STOFF, { lw, shW: 9 }); // Rumpf
     shape(c, smooth([[-6, -7 - h * .4], [10, -9 - h], [16, -5 - h * .8], [10, 3 - h * .6], [2, 6 - h * .4], [-5, 0 - h * .3]]), shade(STOFF, -.34), { lw: lw * .85, sh: false }); line(c, [[3, 6 - h * .4], [2, 20], [4, L - 5]], lw * .7, shade(STOFF, -.35)); // Kragen, Knopfleiste
     for (let i = 0; i < 3; i++) shape(c, ell(-2.5, 13 + i * 9 - h * .3, 1.8), '#fff0c8', { lw: lw * .6, sh: false });
     const a2 = [[-15, -4 - h * .2], [-24, 6], [-27, 24], [-25, 45 - h * .3], [-17, 45 - h * .3], [-15, 26], [-10, 8]]; shape(c, smooth(a2), shade(STOFF, .1), { lw, shW: 4 }); shape(c, rr(-26.5, 42 - h * .3, 11.5, 6, 1.5), shade(STOFF, -.3), { lw: lw * .8, sh: false }); // Aermel haengt herunter
-    line(c, [[14, -3 - h * .7], [15, 14]], lw * .55, shade(STOFF, -.25)); });
+    line(c, [[14, -3 - h * .7], [15, 14]], lw * .55, shade(STOFF, -.25)); }); };
   // Zwei Kinderbeine von vier Jahren: eins im Schuh, eins nur in der Socke (Farben von du4)
   const beine = k => H.voll(k, 'e21b_beine', { tt: k.t });
   T.P.reg('e21b_beine', (c, o, t) => { const HO = cast.du4.pants, SCH = cast.du4.shoes, hebt = 1.5 * Math.max(0, Math.sin((t - .35) * 9)) * (t > .35 && t < 1.75 ? 1 : 0);
@@ -65,18 +65,17 @@ module.exports = (H, D, T, S) => {
   H.bild('15.Meine', k => { H.knopf(k, { ort: 'garderobe', wer: 'mamaj', finger: 'mama', sitz: 'schief', zu: 0, zittern: 1.3, daneben: [['15.haben', .1], ['15.gezittert', .8], ['15.hab', .15], ['15.Knopf', 1]] }); farbe(k); k.sfx('shiver', .1, .2); }); // sitz schief: zwei Knopfloecher wie in 16
   G('15.Knopf', k => { mantel(k); warte(k); jung(k, [-.75, -.35], -85, { arms: KRAGEN, look: [[.2, .1, .8], ['15.nicht', .9, 0]] }); }, { weg: [0, .3, 'lin'] });
   G('15.ich#2', k => { const g = k.at('15.schon'), a = k.at('15.absagen'), heb = [[0, 0], [a, 0], [a + .4, 1]]; warte(k); mantel(k, T.kf(heb, k.t)); jung(k, [-.75, -.35], [[.1, -85], [.65, -188]], { emo: 'worried', look: [[.1, .3, .4], [.4, -.6, .8]], arms: [[0, KRAGEN], [g - .1, GREIF], [a, GREIFH]] }); }, { weg: [.4, .8, 'lin'], cam: [800, 520, 1.2] });
-  G('16', k => { const w = k.at('16.kommst'); klappe(k); warte(k); mantel(k, T.kf([[w, 1], [w + .35, 0]], k.t)); jung(k, [-.75, -.35], [[w - .1, -188], [w + .4, -88]], { emo: [[0, 'worried'], ['16.kommst', 'surprised']], look: [.4, .9], arms: [[0, GREIFH], [w, 'down']] }); vier(k, [[.1, .66, .08], [.8, .2, -.5]], 180, { legs: 'crouch', emo: 'neutral', tiefe: -.4 }); k.sfx('pop', .12, .2); }, { weg: [0, .3, 'lin'], cam: [930, 637, 1.22] });
+  G('16', k => { const w = k.at('16.kommst'); klappe(k); warte(k); mantel(k, T.kf([[w, 1], [w + .35, 0]], k.t)); jung(k, [-.66, -.12], [[w - .1, -188], [w + .4, -88]], { tiefe: -.35, crouch: .16, emo: [[0, 'worried'], ['16.kommst', 'surprised']], look: [.4, .9], arms: [[0, GREIFH], [w, 'down']] }); vier(k, [[.1, .66, .08], [.8, .2, -.5]], 180, { legs: 'crouch', emo: 'neutral', tiefe: -.4 }); k.sfx('pop', .12, .2); }, { weg: [0, .12, 'lin'] });
   H.bild('16.Vier', k => { beine(k); farbe(k); }, { cam: [[0, 960, 540, 1.01], [2.5, 960, 550, 1.06]] });
   H.bild('16.Machst', k => { H.knopf(k, { ort: 'garderobe', wer: 'mamaj', finger: 'klein', sitz: 'schief', zu: [['16.Knopf', 0], ['16.falsche', .5], ['16.Loch', 1]], fern: [[0, .5], ['16.den', 0]] }); farbe(k); k.sfx('plopp', k.at('16.Loch'), .35); });
-  G('16.Den#2', k => { k.schaerfe(2.6, 5); mantel(k); warte(k); const m = jung(k, [-.75, -.35], -98, { kopf: 30, extra: { knopf: 'schief' }, legs: 'kneel', emo: 'touched', look: [.5, .2] }); vier(k, [.35, -.62], 150, { emo: 'determined', look: [-.6, -.3] });
-    k.draw(c => { const x = m.neck[0], y = m.neck[1], z = m.s; c.translate(x, y); c.scale(z, z); const f = '#8a2436', lw = 5; shape(c, poly([[34, 26], [36, -6], [70, -24], [87, 4], [61, 24]]), f, { lw, shW: 7 }); line(c, [[43, -2], [68, -15], [78, 3]], 3, '#c9566a'); }); // falsches Loch: der Kragen steht auf einer Seite hoch
+  G('16.Den#2', k => { k.schaerfe(2.6, 5); mantel(k); warte(k); jung(k, [-.75, -.35], -98, { kopf: 30, extra: { knopf: 'schief' }, legs: 'kneel', emo: 'touched', look: [.5, .2] }); vier(k, [.35, -.62], 150, { emo: 'determined', look: [-.6, -.3] });
   }, { weg: [.4, .9, 'lin'] });
   H.bild('16$', k => { const z = H.zupp(k, '17.Zupp'); H.handgelenk(k, { wer: 'klein', seite: 'rechts', ort: 'garderobe', nah: 1.2, schnuere: k.t < z.t0 ? [] : [{ farbe: 'gruen', ende: 'knoten', t0: z.t0, dick: [['17.Zupp+.28', 2], ['17.Zupp+.52', 0]] }] }); });
 
   // ---------- wieder an der Tuer ----------
   Z('18', 'TU.s_links', k => { paar(k, { du: { hoch: 8, emo: 'deadpan', look: [[.2, 0, -.2], ['18.einem', 0, -.8]] } }); }, { mood: 'pause', weg: [.1, .4, 'lin'] });
   Z('19', 'TU.s_rechts', k => { paar(k, { mama: { emo: 'neutral', look: [-.5, 0] } }); }, { weg: .8, cam: [880, 500, 1.14] });
-  Z('20', 'TU.s_links', k => { paar(k, { du: { hoch: 8, emo: [[0, 'neutral'], ['20.wolltest', 'annoyed']] } }); }, { weg: [.5, .9, 'lin'] });
+  Z('20', 'TU.s_tot', k => { paar(k, { du: { emo: [[0, 'neutral'], ['20.wolltest', 'annoyed']] }, mama: { emo: [[0, 'neutral'], ['20.mir', 'smile']] } }); }, { weg: [.5, .9, 'lin'], cam: [900, 520, 1.18] });
   Z('21', 'TU.s_rechts', k => { paar(k, { mama: { emo: 'smile' } }); }, { weg: [.2, .4, 'lin'] });
   Z('22', 'TU.s_rechts', k => { // streicht die Gruene glatt: die Hand liegt auf der Schnur und gleitet zweimal an ihr entlang
     const st = (u, v) => ({ L: [-.12, u, 'grip', 0, 'front', undefined, v], R: RUHT.R }), nah = st(.32, .55), fern = st(.07, .87);
