@@ -364,11 +364,11 @@ def s7(t):          # air goes through the hole down into the lungs
     for q in L: key(q, 'scale', [(1, (1, 1, 1)), (l-3, (.97, .97, .97)), (t.N, (1.08, 1.08, 1.06))])
     kamera([(1, (.8, -9.5, 2.2), (0, 0, 1.6)), (f-3, (.4, -10.5, .4), (0, 0, -.4)), (l+2, (-1.5, -44, -5), (0, 0, -7.4)), (t.N, (-2, -46, -5), (0, 0, -7.6))], 62)
 def s8(t):          # eight litres per minute
-    studio(s=16, mitte=(0, 0, 14), dreh=30); f, g, e = t.wort('mindestens'), t.wort('acht'), t.wort('Minute'); pruefstand(t, t.wort('Norm')+10); a = 10.4; i = 0
+    studio(s=16, mitte=(0, 0, 14), dreh=30); f, g, e = t.wort('mindestens'), t.wort('acht'), t.wort('durchpassen')-3; pruefstand(t, t.wort('Norm')+10); a = 10.4; i = 0
     for z, xs in ((0, (-1, 1)), (1, (-1, 0, 1)), (2, (-1, 0, 1))):
-        for x in xs: G, q = liter(); G.location = (x*a, 0, z*a); ff = f+4+i*(e-f)/7; i += 1; key(q, 'scale', [(1, (.98, .98, .001)), (ff, (.98, .98, .001)), (ff+7, (1, 1, 1))], 'federnd'); key(G, 'scale', [(1, (1, 1, 1)), (ff+2, (1, 1, 1)), (ff+6, (1.05, 1.05, 1.05)), (ff+11, (1, 1, 1))])
+        for x in xs: G, q = liter(); G.location = (x*a, 0, z*a); ff = f+4+i*(e-f)/7; i += 1; key(q, 'scale', [(1, (.98, .98, .001)), (ff, (.98, .98, .001)), (ff+7, (1, 1, 1))], 'federnd'); key(G, 'scale', [(1, (1, 1, 1)), (ff+2, (1, 1, 1)), (ff+6, (1.05, 1.05, 1.05)), (ff+11, (1, 1, 1)), (max(ff+12, e+9+2*x+2*z), (1, 1, 1)), (max(ff+15, e+13+2*x+2*z), (1.06, 1.06, 1.06)), (max(ff+19, e+18+2*x+2*z), (1, 1, 1))])
     for z in (1, 2): box((32.2, 10.2, .34), (0, 0, z*a-.36), geist('regal', '#ffffff', .5, .9), .1)
-    kamera([(1, (3.5, -23, 7.5), (-.3, 0, 4.0)), (t.wort('müssen'), (2.0, -21, 6.5), (-.3, 0, 4.2)), (g+8, (-9, -108, 24), (0, 0, 8.4)), (t.N, (-14, -103, 26), (0, 0, 8.6))], 62)
+    kamera([(1, (3.5, -23, 7.5), (-.3, 0, 4.0)), (t.wort('müssen'), (2.0, -21, 6.5), (-.3, 0, 4.2)), (g+8, (-9, -108, 24), (0, 0, 8.4)), (t.N, (-30, -97, 24), (.6, 0, 8.2))], 62)
 def s9(t):          # a sitting adult breathes about as much
     studio(s=.75, mitte=(.1, 0, 1.0), dreh=40); import actors, cast, bpy; h = cast.build_body('jonas'); h.spec = dict(h.spec, pose=actors.sit_pose('jonas')); actors._fit_seat(h); cast.pose_member(h); q = mesh(h.body); [bpy.data.objects.remove(o) for o in list(h.col.objects) if o.type in ('MESH', 'CURVES') and o is not q]; q.data.materials.clear(); q.data.materials.append(geist('glasmensch', '#bfe6ff', .14, .97, .1))
     f = t.wort('atmet'); m = welle('bronchien', '#fbe3da'); o, tips = bronchien(m); bl = blaeschen(tips, m); front(m, [(1, -1), (f+5, -1), (f+22, 13), (t.N, 22)]); L = []; pl = mat('lunge9', '#f07f8a', .3, lack=.6, relief=.12, korn=3, fleck=.25)
@@ -378,11 +378,11 @@ def s9(t):          # a sitting adult breathes about as much
     luft = rohr(1.0, .9, 7, (0, 0, .4), m); G = gruppe([o, bl, zw, luft]+L, name='brust'); G.scale = (.0200,)*3; G.location = (0, -.015, 1.115)
     x0 = .33; i = 0; W = []
     for z in range(4):
-        for x in range(2): g, fu = liter(); g.scale = (.0098,)*3; g.location = (x0+x*.102, .06, .74+z*.102); ff = f+(7-i)*3.6; key(fu, 'scale', [(1, (1, 1, 1)), (ff, (1, 1, 1)), (ff+8, (.98, .98, .001))]); W.append((x0+x*.102, .06, .74+z*.102, ff)); i += 1
+        for x in range(2): g, fu = liter(); g.scale = (.0098,)*3; g.location = (x0+x*.102, .06, .74+z*.102); ff = f+(7-i)*3.6; key(fu, 'scale', [(1, (1, 1, 1)), (ff, (1, 1, 1)), (ff+8, (.98, .98, .001))]); n0 = 2+(7-i)*2.4; key(g, 'scale', [(1, (.0098,)*3), (n0, (.0098,)*3), (n0+4, (.0108,)*3), (n0+9, (.0098,)*3)]); W.append((x0+x*.102, .06, .74+z*.102, ff)); i += 1
     box((.24, .2, .74), (x0+.051, .06, .365), mat('podest', '#eef3f7', .4, lack=.3), .015); box((.44, .40, .06), (0, .0, .40), mat('hocker', '#e9b872', .45, lack=.3), .025)
     e = actors.eyes(h); mu = (e[0], e[1]-.02, e[2]-.072); n = (e[0], e[1]-.035, e[2]-.045)
     for k, (x, y, z, ff) in enumerate(W): strom([(x, y-.05, z+.05), (x-.10, y-.20, z+.12), ((x+mu[0])/2-.02, e[1]-.16, (z+mu[2])/2+.10), (mu[0]+.04, e[1]-.10, mu[2]+.01), mu if k % 3 else n], 16, .0065, 'luft', ff, ff+26, 24, .014, seed=k, einmal=False)
-    kamera([(1, (.42, -2.60, 1.22), (.12, 0, .955)), (t.N, (.22, -2.25, 1.16), (.12, 0, .97))], 62)
+    kamera([(1, (.80, -1.18, 1.06), (.375, 0, .88)), (f-10, (.70, -1.22, 1.04), (.365, 0, .885)), (f+5, (.40, -2.45, 1.20), (.12, 0, .96)), (t.N, (.20, -2.24, 1.16), (.125, 0, .975))], 62)
 def s10(t):         # rigid tube and forceps take the cap out
     studio(s=4, mitte=(0, 0, 6), dreh=60); o, form, R = kehlkopf(); K = kappe_sitzt(kappe()); z, p, k, x = t.wort('Zeit'), t.wort('muss'), t.wort('Kappe'), t.wort('raus')
     neue_form(o, form(lambda z, th: stimme(z, th, .50) if z > 6.2 else .605), 'auf'); neue_form(o, form(lambda z, th: stimme(z, th, .68) if z > 4.4 else .605), 'weit'); fkey(o, 'auf', [(1, .0), (6, 0), (18, 1), (k, 1), (k+5, 0)]); fkey(o, 'weit', [(k, 0), (k+5, 1), (x+4, 1), (t.N, .3)])
