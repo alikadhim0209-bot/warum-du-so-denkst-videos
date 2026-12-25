@@ -256,7 +256,7 @@
      "outfit": "drinnen",
      "mark": "tisch1_b",
      "pose": "haende_tisch",
-     "emotion": "freundlich",
+     "emotion": "schmunzelt",
      "look": "jonas",
      "beats": [
       {
@@ -269,7 +269,21 @@
    ],
    "sfx": [],
    "note": "Der ältere Mann stellt das Rätsel und erklärt ruhig das Spiel.",
-   "partner": "tisch1_a"
+   "partner": "tisch1_a",
+   "kamera": [
+    [
+     -0.55,
+     -0.58,
+     1.26
+    ],
+    [
+     0.66,
+     -0.03,
+     1.16
+    ],
+    0.62,
+    2.8
+   ]
   },
   {
    "id": "s4",
@@ -409,13 +423,27 @@
      "outfit": "drinnen",
      "mark": "tisch1_a",
      "pose": "hand_offen",
-     "emotion": "strahlt",
+     "emotion": "lacht",
      "look": "viktor"
     }
    ],
    "sfx": [],
    "note": "Jonas glaubt, er hat gewonnen, und hält schon die Hand für den Schein auf.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "kamera": [
+    [
+     0.55,
+     -0.55,
+     1.28
+    ],
+    [
+     -0.66,
+     -0.03,
+     1.14
+    ],
+    0.66,
+    2.8
+   ]
   },
   {
    "id": "s8",
@@ -547,7 +575,8 @@
    ],
    "sfx": [],
    "note": "Neue Figur: ein Junge am Nebentisch blickt vom Schulheft auf und hat eine Idee.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "hell": 0.55
   },
   {
    "id": "s12",
@@ -594,7 +623,8 @@
     }
    ],
    "sfx": [],
-   "note": "Emil steht jetzt am Tisch seines Opas und fragt etwas, das gar nicht nach plus zwei aussieht."
+   "note": "Emil steht jetzt am Tisch seines Opas und fragt etwas, das gar nicht nach plus zwei aussieht.",
+   "hell": 0.55
   },
   {
    "id": "s13",
@@ -696,7 +726,8 @@
    ],
    "sfx": [],
    "note": "Emil fragt absichtlich etwas, das nicht passen soll: rückwärts.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "hell": 0.55
   },
   {
    "id": "s16",
@@ -731,7 +762,21 @@
    ],
    "sfx": [],
    "note": "Viktor sagt zum ersten Mal Nein und lächelt dabei. Er merkt: Der Junge hat es.",
-   "partner": "steht"
+   "partner": "steht",
+   "kamera": [
+    [
+     -0.62,
+     0.3,
+     1.26
+    ],
+    [
+     0.66,
+     0.02,
+     1.19
+    ],
+    0.48,
+    2.8
+   ]
   },
   {
    "id": "s17",
@@ -798,7 +843,8 @@
    ],
    "sfx": [],
    "note": "Emil strahlt und nennt die Regel.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "hell": 0.55
   },
   {
    "id": "s19",
@@ -879,7 +925,8 @@
     }
    ],
    "sfx": [],
-   "note": "Vater und Sohn: Jonas schaut ihn verblüfft an, Emil antwortet freundlich, ohne Triumph."
+   "note": "Vater und Sohn: Jonas schaut ihn verblüfft an, Emil antwortet freundlich, ohne Triumph.",
+   "hell": 0.55
   },
   {
    "id": "s21",

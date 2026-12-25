@@ -196,7 +196,11 @@
      "mark": "chef",
      "pose": "tippt",
      "emotion": "ueberheblich",
-     "look": "hand",
+     "look": [
+      0.3,
+      0.72,
+      -0.25
+     ],
      "beats": [
       {
        "line": "l2",
@@ -271,7 +275,22 @@
     }
    ],
    "sfx": [],
-   "note": "Rückblick: Lena ganz allein im abendlichen Büro am zweiten Schreibtisch, sie arbeitet noch. Es ist ihre Arbeit."
+   "note": "Rückblick: Lena ganz allein im abendlichen Büro am zweiten Schreibtisch, sie arbeitet noch. Es ist ihre Arbeit.",
+   "focus": "lena",
+   "kamera": [
+    [
+     -0.6,
+     3.15,
+     1.5
+    ],
+    [
+     0.5,
+     4.95,
+     1.0
+    ],
+    2.7,
+    4.0
+   ]
   },
   {
    "id": "s5",
@@ -294,12 +313,15 @@
      "mark": "chef",
      "pose": "haende_tisch",
      "emotion": "neutral",
-     "look": "viktor"
+     "look": [
+      -0.8,
+      1.0,
+      0.2
+     ]
     }
    ],
    "sfx": [],
-   "note": "Derselbe Schreibtisch wie am Abend, jetzt heller Morgen. Auf Viktors Platz sitzt Karim und schaut zur Leinwand: Er ist hier der Wichtigste.",
-   "partner": "beamer"
+   "note": "Derselbe Schreibtisch wie am Abend, jetzt heller Morgen. Auf Viktors Platz sitzt Karim und schaut zur Leinwand: Er ist hier der Wichtigste."
   },
   {
    "id": "s6",
@@ -374,7 +396,21 @@
    ],
    "sfx": [],
    "note": "Viktor steht stolz neben der Leinwand, auf der sein Name steht.",
-   "partner": "chef"
+   "partner": "chef",
+   "kamera": [
+    [
+     -0.9,
+     0.2,
+     1.5
+    ],
+    [
+     -2.195,
+     1.828,
+     1.3
+    ],
+    1.95,
+    4.0
+   ]
   },
   {
    "id": "s8",
@@ -502,7 +538,7 @@
    "variant": "buero",
    "focus": "karim",
    "size": "nah",
-   "angle": "links",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -512,12 +548,15 @@
      "mark": "chef",
      "pose": "zeigt",
      "emotion": "misstrauisch",
-     "look": "viktor"
+     "look": [
+      -0.8,
+      1.0,
+      0.2
+     ]
     }
    ],
    "sfx": [],
-   "note": "Karim zeigt ruhig nach vorn auf die Folie. Eine ganz einfache Frage.",
-   "partner": "beamer"
+   "note": "Karim zeigt ruhig nach vorn auf die Folie. Eine ganz einfache Frage."
   },
   {
    "id": "s12",
@@ -570,7 +609,21 @@
    ],
    "sfx": [],
    "note": "Viktor sucht nach einer Antwort und erfindet eine. Hinter ihm steht die Zahl vom März.",
-   "partner": "chef"
+   "partner": "chef",
+   "kamera": [
+    [
+     -0.9,
+     0.2,
+     1.5
+    ],
+    [
+     -2.123,
+     1.883,
+     1.35
+    ],
+    1.7,
+    4.0
+   ]
   },
   {
    "id": "s13",
@@ -593,7 +646,11 @@
      "mark": "chef",
      "pose": "sitzt",
      "emotion": "misstrauisch",
-     "look": "viktor"
+     "look": [
+      -0.8,
+      1.0,
+      0.2
+     ]
     }
    ],
    "sfx": [
@@ -605,8 +662,7 @@
      "word": 1
     }
    ],
-   "note": "Karim glaubt ihm kein Wort. Trocken, dann Stille.",
-   "partner": "beamer"
+   "note": "Karim glaubt ihm kein Wort. Trocken, dann Stille."
   },
   {
    "id": "s14",
@@ -709,7 +765,21 @@
    ],
    "sfx": [],
    "note": "Viktor steht neben der letzten Folie und erstarrt. Kein Wort. Neben ihm Lenas Name.",
-   "partner": "chef"
+   "partner": "chef",
+   "kamera": [
+    [
+     -0.9,
+     0.2,
+     1.5
+    ],
+    [
+     -2.137,
+     1.872,
+     1.37
+    ],
+    1.55,
+    4.0
+   ]
   },
   {
    "id": "s17",
@@ -723,7 +793,7 @@
    "variant": "buero",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "schulter",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -733,28 +803,27 @@
      "mark": "chef",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
-     "look": "viktor",
+     "look": [
+      -0.8,
+      1.0,
+      0.2
+     ],
      "beats": [
       {
        "line": "l16",
        "word": 0,
        "emotion": "freundlich",
-       "look": "lena"
+       "look": [
+        0.9,
+        1.0,
+        0
+       ]
       }
      ]
-    },
-    {
-     "key": "lena",
-     "outfit": "buero",
-     "mark": "platz2",
-     "pose": "sitzt",
-     "emotion": "neutral",
-     "look": "karim"
     }
    ],
    "sfx": [],
-   "note": "Karim schaut erst streng zu Viktor. Dann dreht er den Kopf weg von ihm und hin zu Lena.",
-   "partner": "beamer"
+   "note": "Karim schaut erst streng zu Viktor. Dann dreht er den Kopf weg von ihm und hin zu Lena."
   },
   {
    "id": "s18",
@@ -863,7 +932,21 @@
    ],
    "sfx": [],
    "note": "Viktors Ausrede, kleinlaut, eine Hand offen. Neben ihm immer noch Lenas Folie.",
-   "partner": "chef"
+   "partner": "chef",
+   "kamera": [
+    [
+     -0.9,
+     0.2,
+     1.5
+    ],
+    [
+     -2.166,
+     1.85,
+     1.33
+    ],
+    1.8,
+    4.0
+   ]
   },
   {
    "id": "s21",

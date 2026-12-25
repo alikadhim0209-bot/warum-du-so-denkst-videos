@@ -85,3 +85,11 @@ Mit `surface=` geht `props.insert(kind, variant, out, w, h, spp, surface=, img=,
 `film.py` nimmt diese JPG zuerst. Ändert sich ein Text im Drehbuch, das passende Bild mit `force=1` neu rendern.
 
 Weitere Dateien: `props_texte.py` (Grafiken im Wortlaut der Drehbücher), `props_dinge.py` (Zusatz-Requisiten, auch über `props.make(name)`), `props_fotos.py` (kleine Fotos in `assets/props/fotos/`).
+
+## Moving close-ups (`lib/props_bewegt.py`)
+`python3 inserts.py <slug> <shot> film=1 [spp=14] [w=720] [nur=0,12,24] [out=dir]` writes `inserts/<slug>/<shot>/NNNN.jpg` (number = frame at 24 fps); `edit.py` plays them and holds the last one. The still `<shot>.jpg` stays.
+- The scene is the one of the still (recipe in `props_regie.py`). `@bew('slug/shot') fn(S, d, rec)` returns `(frames, setter(frame), border)`: the setter moves things by matrix (`fest`, `setze`, `um`, `dreh`) or swaps a graphic (`bild`). `rec` = everything the recipe built, `gruppe(rec, 'handy', 'hand')` picks from it.
+- Setter returns a key -> pictures with the same key are rendered once and copied (buzzing phone, message that pops up).
+- Fast hands and anything that changes from one frame to the next (digits, letters, new message) need a picture for every frame there: optical flow smears it otherwise. `*weg(a)` in `schritte(...)` = frames for a hand that leaves from frame a on.
+- `einsatz(id, i)` = frame at which the i-th spoken line of the shot starts.
+- `nur=` renders single frames and leaves the others in place; without it the old pictures are deleted first.

@@ -19,7 +19,7 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'bu
 X0, X1, Y0, Y1, H, YG = -5.0, 3.5, -8.0, 9.5, 2.85, 2.75
 Rz = lambda a: np.array(Matrix.Rotation(a, 3, 'Z')); Rx = lambda a: np.array(Matrix.Rotation(a, 3, 'X')); Ry = lambda a: np.array(Matrix.Rotation(a, 3, 'Y'))
 
-MARKS = dict(chef=(0, .78, .47, 0, 'sit'), gast=(-.34, -.98, .47, 180, 'sit'), steht=(-1.42, .42, 0, 14, 'stand'), neben=(-1.06, -1.16, 0, 122, 'stand'), platz2=(.75, 5.25, .47, 0, 'sit'), kollege=(1.98, 4.92, 0, 300, 'stand'), schlange=(-1.55, -2.55, 0, 152, 'stand'), beamer=(-1.95, 2.0, 0, 340, 'stand'))
+MARKS = dict(chef=(0, .78, .47, 0, 'sit'), gast=(-.34, -.98, .47, 180, 'sit'), steht=(-1.42, .42, 0, 14, 'stand'), neben=(-1.06, -1.16, 0, 122, 'stand'), platz2=(.75, 5.13, .47, 0, 'sit'), kollege=(1.98, 4.92, 0, 300, 'stand'), schlange=(-1.55, -2.55, 0, 152, 'stand'), beamer=(-1.95, 2.0, 0, 340, 'stand'))
 CAMS = dict(totale=((-2.35, -4.15, 1.42), (.22, .9, 1.02), 27, 5.6), chef=((.42, -1.75, 1.30), (0, .74, 1.10), 50, 2.8), gast=((.48, 1.62, 1.34), (-.32, -.95, 1.10), 50, 2.8), steht=((-.72, -2.35, 1.52), (-1.40, .42, 1.36), 50, 2.8), platz2=((1.25, 2.55, 1.32), (.76, 5.2, 1.10), 50, 2.8),
     schlange=((-.95, .10, 1.55), (-1.54, -2.52, 1.40), 50, 2.8), beamer=((-2.15, -2.35, 1.45), (-2.72, 2.2, 1.38), 34, 4.0), zwei=((-2.55, -.35, 1.25), (.05, -.08, 1.02), 30, 4.0), schulter_chef=((-.02, 1.75, 1.42), (-.34, -.95, 1.12), 42, 2.8), schulter_gast=((-.80, -1.95, 1.38), (.0, .76, 1.12), 45, 2.8))
 
@@ -378,7 +378,7 @@ def counter(S):
 def back_office(S, variant):
     """second office behind the glass: platz2, two more desks, shelves, tea kitchen"""
     M = S.M; Z = .7302; n = dict(near=1, zone='platz2'); x, y = .75, 4.42; eve = variant == 'abend'
-    S.put('desk', (x, y, 0), wd=1.6, d=.8, top='eiche', leg='metall_w', **n); S.put('chair', (x, 5.25, 0), 0, cloth='stoff_bl', **n); S.put('monitor', (x-.48, y+.02, Z), math.pi+.52, scr='schirm1', **n); S.put('keyboard', (x-.22, y+.20, Z), math.pi+.15, mat='hell', **n); S.put('mouse', (x+.10, y+.22, Z), math.pi, mat='hell', **n); S.put('mug', (x+.42, y+.06, Z), 1.0, mat='keramik_g', **n); S.put('papers', (x+.20, y-.12, Z), math.pi-.2, n=5, seed=8, k0=4, **n); S.put('pens', (x+.66, y-.18, Z), 0, seed=6, **n); S.put('phone', (x+.60, y+.14, Z), math.pi-.4, **n); S.put('tray', (x-.62, y-.18, Z), math.pi, seed=2, **n)
+    S.put('desk', (x, y, 0), wd=1.6, d=.8, top='eiche', leg='metall_w', **n); S.put('chair', (x, 5.13, 0), 0, cloth='stoff_bl', **n); S.put('monitor', (x-.48, y+.02, Z), math.pi+.52, scr='schirm1', **n); S.put('keyboard', (x-.22, y+.20, Z), math.pi+.15, mat='hell', **n); S.put('mouse', (x+.10, y+.22, Z), math.pi, mat='hell', **n); S.put('mug', (x+.42, y+.06, Z), 1.0, mat='keramik_g', **n); S.put('papers', (x+.20, y-.12, Z), math.pi-.2, n=5, seed=8, k0=4, **n); S.put('pens', (x+.66, y-.18, Z), 0, seed=6, **n); S.put('phone', (x+.60, y+.14, Z), math.pi-.4, **n); S.put('tray', (x-.62, y-.18, Z), math.pi, seed=2, **n)
     b = MB(140); [S.P.ordner(b, (k-1)*.08, 0, 0, i) for k, i in enumerate((8, 4, 7))]; S.add(b, 'ordner3', (x+.20, y-.02-.34, Z), 0) if False else None
     S.put('drawers', (x+.54, y+.12, 0), math.pi, mat='weiss', near=1, zone='platz2'); S.put('bin', (x-1.0, y+.5, 0))
     # block of two desks further back, facing each other
