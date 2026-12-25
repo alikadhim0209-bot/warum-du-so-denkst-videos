@@ -392,7 +392,7 @@
      }
     }
    },
-   "move": "rein",
+   "move": "ruhig",
    "sfx": [],
    "note": "Vorderseite des Briefs, zittrige Handschrift. Der Sohn hat den Mantel weggegeben, seine Adresse steht darunter."
   },
@@ -658,7 +658,8 @@
     "surface": "wand",
     "data": {
      "name": "J. Brandt",
-     "finger": true, "schraeg": true
+     "finger": true,
+     "schraeg": true
     }
    },
    "move": "rein",
@@ -974,7 +975,7 @@
    "size": "halbnah",
    "angle": "front",
    "height": "unten",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
@@ -982,7 +983,20 @@
      "mark": "offen",
      "pose": "papier_lesen",
      "emotion": "besorgt",
-     "over": {"arm_R": {"at": [-0.15, -0.33, -0.19]}}, "look": [-0.04, 0.36, -0.30],
+     "over": {
+      "arm_R": {
+       "at": [
+        -0.15,
+        -0.33,
+        -0.19
+       ]
+      }
+     },
+     "look": [
+      -0.04,
+      0.36,
+      -0.3
+     ],
      "prop": {
       "kind": "papier",
       "hand": "R",
@@ -1013,7 +1027,8 @@
    ],
    "sfx": [],
    "note": "Jonas liest die Rückseite (wir sehen die Vorderseite), dazu die Stimme seiner Mutter. Er begreift, dass eine einzige Umarmung gereicht hätte.",
-   "hell": 1.35
+   "hell": 1.35,
+   "rand": 1.03
   },
   {
    "id": "s20",
@@ -1034,7 +1049,7 @@
      }
     }
    },
-   "move": "rein",
+   "move": "ruhig",
    "sfx": [],
    "note": "Rückseite des Briefs, gleiche Handschrift. Unten bricht der Text beim Wort \"aber\" ab, der Daumen verdeckt den Rest."
   },
