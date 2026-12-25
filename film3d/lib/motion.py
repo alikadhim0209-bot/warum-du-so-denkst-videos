@@ -39,9 +39,14 @@ def batch(*hs):
             h._mo.hold -= 1
             if not h._mo.hold: bake(h)
 def clear(h, what=None):
-    """forget all events (or only 'pose','emo','look','talk','idle','att')"""
-    m = _mo(h)
-    for k in ([what] if what else ('pose', 'emo', 'look', 'talk', 'idle')): setattr(m, k, [])
+    """forget all events and let go of all props (or only 'pose','emo','look','talk','idle','att')"""
+    m = _mo(h); m.lower = {}
+    for k in ([what] if what else ('pose', 'emo', 'look', 'talk', 'idle', 'att')):
+        for x in (m.att if k == 'att' else []):
+            p, o = bpy.data.objects.get(x['prop']), bpy.data.objects.get(x['grip_ob'])
+            if p and o: [p.constraints.remove(c) for c in [c for c in p.constraints if getattr(c, 'target', None) == o]]
+            if o: bpy.data.objects.remove(o)
+        setattr(m, k, [])
 def _changed(h):
     if not _mo(h).hold: bake(h)
 def _measure(h):
@@ -101,8 +106,12 @@ def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0
         if g.get('hand_x') and (-fr).cross(up).dot(p) < 0: fr = -fr                          # handle prop: its body is on the palm side for both hands
         R = Matrix(((-fr).cross(up), -fr, up)).transposed(); o = Vector(g['at']); T = c+(f*o.x+p*o.y+a*o.z)*k
     T = T+f*off.x+p*off.y+a*off.z; M = Matrix.Translation(T) @ (R @ _eul(rot)).to_4x4(); b = h.rig.data.bones['wrist.'+hand]
-    con = prop.constraints.new('CHILD_OF'); con.name = f'hand_{h.name}_{hand}'; con.target = h.rig; con.subtarget = b.name
-    bpy.context.view_layer.update(); con.inverse_matrix = b.matrix_local.inverted() @ M @ _noscale(prop.matrix_basis).inverted()
+    bpy.context.view_layer.update(); o = bpy.data.objects.new(f'griff_{h.name}_{hand}_{prop.name}', None); o.empty_display_size = .02; (prop.users_collection or [bpy.context.scene.collection])[0].objects.link(o); o.scale = prop.matrix_basis.to_scale()
+    q = o.constraints.new('CHILD_OF'); q.target = h.rig; q.subtarget = b.name; q.inverse_matrix = b.matrix_local.inverted() @ M       # helper empty in the hand; the prop copies it, so two hands can cross-fade
+    con = prop.constraints.new('COPY_TRANSFORMS'); con.name = o.name; con.target = o; o['ab'] = -1e6 if frame is None else float(frame); ab = lambda c: (getattr(c, 'target', None) or {}).get('ab', -1e9); n = len(prop.constraints)-1; i = n
+    while i > 0 and ab(prop.constraints[i-1]) > o['ab']: i -= 1                                             # the later hand has the last word
+    if i != n: prop.constraints.move(n, i); con = prop.constraints[i]
+    rec['grip_ob'] = o.name
     if frame is not None or until is not None:
         path = f'constraints["{con.name}"].influence'; K = []
         if frame is not None: K += [(frame-3, 0.), (frame, 1.)]
