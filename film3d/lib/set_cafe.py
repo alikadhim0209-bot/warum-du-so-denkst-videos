@@ -302,7 +302,7 @@ def build(variant='tag', wandbild=None):
     pillow(b, M['cush_b'], (X0+.17, .62, .62), .38, .38, .13, Rz(.1) @ Ry(1.25), 3); pillow(b, M['cush_r'], (X0+.17, 1.95, .62), .40, .40, .13, Rz(-.1) @ Ry(1.22), 5); b.obj('sitzbank', col)
     if wandbild: print_wall(col, M, wandbild)
     # ---- things on the tables
-    b = MB(34); z = .7505; bud_vase(b, M, (.02, .23, z), rng, M['blue_glass'], [M['petal_w'], M['petal_r'], M['petal_w']], 4, .11); candle(b, M, (-.10, .29, z)); sugar(b, M, (.13, .30, z)); stand_card(b, (-.24, .33, z), .25, .105, .15, M['karte'], M['karte'], .15); cup(b, M, (-.20, -.27, z), 2.6); cup(b, M, (.21, -.25, z), .5); flag(b.obj('tisch1_dinge', col), near=True)
+    b = MB(34); z = .7505; bud_vase(b, M, (.02, .23, z), rng, M['blue_glass'], [M['petal_w'], M['petal_r'], M['petal_w']], 4, .11); candle(b, M, (-.10, .29, z)); sugar(b, M, (.13, .30, z)); stand_card(b, (-.24, .33, z), .25, .105, .15, M['karte'], M['karte'], .15); flag(b.obj('tisch1_dinge', col), near=True); b = MB(37); cup(b, M, (-.20, -.27, z), 2.6); cup(b, M, (.21, -.25, z), .5); flag(b.obj('tisch1_tassen', col), near=True)      # shot: "ohne": ["tisch1_tassen"]
     b = MB(35); cup(b, M, (1.93, 1.46, z), 2.4); tumbler(b, M, (2.11, 1.48, z), fill=.55); bud_vase(b, M, (1.73, 1.14, z), rng, M['clear'], [M['petal_b'], M['petal_w']], 3, .10); candle(b, M, (1.83, 1.08, z)); b.lathe([(.001, .004), (.06, .003), (.095, .013), (.096, .015), (.06, .007), (.001, .007)], (2.17, 1.22, z), M['china'], 36)
     for i in range(9): b.box((2.17+rng.normal()*.022, 1.22+rng.normal()*.02, z+.0095), (rng.uniform(.002, .007),)*3, M['cakec'], Rz(rng.random()*3), .0006, np.array(srgb('#b9803f')[:3]))
     spoon_(b, M, (2.15, 1.24, z+.009), .8); flag(b.obj('tisch2_dinge', col), near=True)
