@@ -1,0 +1,522 @@
+{
+"dur": 31.964,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Der",
+"start": 0.037,
+"end": 0.162
+},
+{
+"word": "Dieb",
+"start": 0.187,
+"end": 0.411
+},
+{
+"word": "hat",
+"start": 0.486,
+"end": 0.61
+},
+{
+"word": "das",
+"start": 0.636,
+"end": 0.76
+},
+{
+"word": "Geld.",
+"start": 0.785,
+"end": 1.458
+},
+{
+"word": "Nur",
+"start": 1.533,
+"end": 1.682
+},
+{
+"word": "ist",
+"start": 1.757,
+"end": 1.907
+},
+{
+"word": "es",
+"start": 1.981,
+"end": 2.056
+},
+{
+"word": "plötzlich",
+"start": 2.093,
+"end": 2.579
+},
+{
+"word": "lila.",
+"start": 2.654,
+"end": 3.29
+}
+],
+"end": 3.427
+},
+{
+"id": "s2",
+"start": 3.427,
+"words": [
+{
+"word": "Das",
+"start": 3.477,
+"end": 3.626
+},
+{
+"word": "war",
+"start": 3.701,
+"end": 3.776
+},
+{
+"word": "eine",
+"start": 3.85,
+"end": 4.0
+},
+{
+"word": "kleine",
+"start": 4.075,
+"end": 4.299
+},
+{
+"word": "Patrone",
+"start": 4.374,
+"end": 4.897
+},
+{
+"word": "voller",
+"start": 4.972,
+"end": 5.196
+},
+{
+"word": "Farbe.",
+"start": 5.271,
+"end": 5.907
+}
+],
+"end": 6.043
+},
+{
+"id": "s3",
+"start": 6.043,
+"words": [
+{
+"word": "Sie",
+"start": 6.093,
+"end": 6.243
+},
+{
+"word": "sitzt",
+"start": 6.28,
+"end": 6.542
+},
+{
+"word": "in",
+"start": 6.617,
+"end": 6.692
+},
+{
+"word": "manchen",
+"start": 6.766,
+"end": 6.991
+},
+{
+"word": "Geldautomaten,",
+"start": 7.065,
+"end": 8.112
+},
+{
+"word": "direkt",
+"start": 8.224,
+"end": 8.561
+},
+{
+"word": "in",
+"start": 8.598,
+"end": 8.636
+},
+{
+"word": "der",
+"start": 8.71,
+"end": 8.785
+},
+{
+"word": "Geldkassette.",
+"start": 8.822,
+"end": 9.533
+}
+],
+"end": 9.706999999999999
+},
+{
+"id": "s4",
+"start": 9.706999999999999,
+"words": [
+{
+"word": "Im",
+"start": 9.757,
+"end": 9.832
+},
+{
+"word": "Alltag",
+"start": 9.907,
+"end": 10.355
+},
+{
+"word": "liegt",
+"start": 10.393,
+"end": 10.505
+},
+{
+"word": "sie",
+"start": 10.579,
+"end": 10.654
+},
+{
+"word": "still",
+"start": 10.729,
+"end": 11.028
+},
+{
+"word": "neben",
+"start": 11.103,
+"end": 11.327
+},
+{
+"word": "den",
+"start": 11.402,
+"end": 11.477
+},
+{
+"word": "Scheinen.",
+"start": 11.551,
+"end": 12.224
+}
+],
+"end": 12.212
+},
+{
+"id": "s5",
+"start": 12.212,
+"words": [
+{
+"word": "Aber",
+"start": 12.262,
+"end": 12.523
+},
+{
+"word": "wehe,",
+"start": 12.673,
+"end": 13.047
+},
+{
+"word": "jemand",
+"start": 13.084,
+"end": 13.346
+},
+{
+"word": "bricht",
+"start": 13.383,
+"end": 13.57
+},
+{
+"word": "die",
+"start": 13.607,
+"end": 13.645
+},
+{
+"word": "Kassette",
+"start": 13.72,
+"end": 14.093
+},
+{
+"word": "auf.",
+"start": 14.168,
+"end": 14.579
+}
+],
+"end": 14.642
+},
+{
+"id": "s6",
+"start": 14.642,
+"words": [
+{
+"word": "Dann",
+"start": 14.692,
+"end": 14.916
+},
+{
+"word": "spritzt",
+"start": 14.991,
+"end": 15.364
+},
+{
+"word": "die",
+"start": 15.402,
+"end": 15.439
+},
+{
+"word": "Farbe",
+"start": 15.514,
+"end": 15.813
+},
+{
+"word": "zwischen",
+"start": 15.888,
+"end": 16.187
+},
+{
+"word": "die",
+"start": 16.224,
+"end": 16.262
+},
+{
+"word": "Scheine.",
+"start": 16.336,
+"end": 16.822
+}
+],
+"end": 16.884999999999998
+},
+{
+"id": "s7",
+"start": 16.884999999999998,
+"words": [
+{
+"word": "Sie",
+"start": 16.935,
+"end": 17.084
+},
+{
+"word": "zieht",
+"start": 17.159,
+"end": 17.308
+},
+{
+"word": "ins",
+"start": 17.383,
+"end": 17.458
+},
+{
+"word": "Papier",
+"start": 17.533,
+"end": 17.907
+},
+{
+"word": "ein",
+"start": 17.981,
+"end": 18.206
+},
+{
+"word": "und",
+"start": 18.28,
+"end": 18.43
+},
+{
+"word": "bleibt",
+"start": 18.505,
+"end": 18.729
+},
+{
+"word": "drin.",
+"start": 18.804,
+"end": 19.103
+}
+],
+"end": 19.277
+},
+{
+"id": "s8",
+"start": 19.277,
+"words": [
+{
+"word": "Und",
+"start": 19.327,
+"end": 19.477
+},
+{
+"word": "Auswaschen?",
+"start": 19.551,
+"end": 20.15
+},
+{
+"word": "Blasse",
+"start": 20.374,
+"end": 20.748
+},
+{
+"word": "Scheine",
+"start": 20.785,
+"end": 21.121
+},
+{
+"word": "sind",
+"start": 21.159,
+"end": 21.346
+},
+{
+"word": "genauso",
+"start": 21.421,
+"end": 21.794
+},
+{
+"word": "verdächtig.",
+"start": 21.869,
+"end": 22.542
+}
+],
+"end": 22.642
+},
+{
+"id": "s9",
+"start": 22.642,
+"words": [
+{
+"word": "So",
+"start": 22.692,
+"end": 22.841
+},
+{
+"word": "einen",
+"start": 22.916,
+"end": 23.14
+},
+{
+"word": "Schein",
+"start": 23.178,
+"end": 23.439
+},
+{
+"word": "solltest",
+"start": 23.477,
+"end": 23.813
+},
+{
+"word": "du",
+"start": 23.85,
+"end": 23.888
+},
+{
+"word": "nicht",
+"start": 24.037,
+"end": 24.262
+},
+{
+"word": "annehmen.",
+"start": 24.336,
+"end": 25.047
+}
+],
+"end": 25.258
+},
+{
+"id": "s10",
+"start": 25.258,
+"words": [
+{
+"word": "Gestoppt",
+"start": 25.308,
+"end": 25.832
+},
+{
+"word": "hat",
+"start": 25.869,
+"end": 25.907
+},
+{
+"word": "den",
+"start": 25.981,
+"end": 26.056
+},
+{
+"word": "Dieb",
+"start": 26.131,
+"end": 26.28
+},
+{
+"word": "also",
+"start": 26.355,
+"end": 26.579
+},
+{
+"word": "kein",
+"start": 26.654,
+"end": 26.804
+},
+{
+"word": "Stahl,",
+"start": 26.878,
+"end": 27.477
+},
+{
+"word": "sondern",
+"start": 27.551,
+"end": 27.85
+},
+{
+"word": "Tinte.",
+"start": 27.925,
+"end": 28.561
+}
+],
+"end": 28.698
+},
+{
+"id": "s11",
+"start": 28.698,
+"words": [
+{
+"word": "An",
+"start": 28.748,
+"end": 28.822
+},
+{
+"word": "der",
+"start": 28.86,
+"end": 28.897
+},
+{
+"word": "Kasse",
+"start": 28.972,
+"end": 29.196
+},
+{
+"word": "sagt",
+"start": 29.271,
+"end": 29.495
+},
+{
+"word": "er:",
+"start": 29.57,
+"end": 29.72
+},
+{
+"word": "Mein",
+"start": 29.944,
+"end": 30.093
+},
+{
+"word": "Füller",
+"start": 30.168,
+"end": 30.393
+},
+{
+"word": "ist",
+"start": 30.467,
+"end": 30.542
+},
+{
+"word": "ausgelaufen.",
+"start": 30.617,
+"end": 31.514
+}
+],
+"end": 31.964
+}
+]
+}

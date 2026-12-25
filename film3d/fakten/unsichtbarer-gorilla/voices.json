@@ -1,0 +1,443 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Zähl",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "mit:",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "Wie",
+    "start": 1.04,
+    "end": 1.2
+   },
+   {
+    "text": "oft",
+    "start": 1.28,
+    "end": 1.52
+   },
+   {
+    "text": "rollt",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "der",
+    "start": 1.8,
+    "end": 1.84
+   },
+   {
+    "text": "rote",
+    "start": 1.92,
+    "end": 2.16
+   },
+   {
+    "text": "Ball",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "rüber?",
+    "start": 2.48,
+    "end": 3.12
+   },
+   {
+    "text": "Der",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "schwarze",
+    "start": 3.36,
+    "end": 3.76
+   },
+   {
+    "text": "zählt",
+    "start": 3.84,
+    "end": 4.16
+   },
+   {
+    "text": "nicht,",
+    "start": 4.2,
+    "end": 4.56
+   },
+   {
+    "text": "bleib",
+    "start": 4.64,
+    "end": 4.88
+   },
+   {
+    "text": "am",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "roten",
+    "start": 5.12,
+    "end": 5.36
+   },
+   {
+    "text": "dran.",
+    "start": 5.44,
+    "end": 6
+   },
+   {
+    "text": "Nicht",
+    "start": 6.08,
+    "end": 6.32
+   },
+   {
+    "text": "blinzeln.",
+    "start": 6.36,
+    "end": 7.08
+   },
+   {
+    "text": "Und",
+    "start": 7.28,
+    "end": 7.76
+   },
+   {
+    "text": "Stopp.",
+    "start": 7.92,
+    "end": 8.56
+   },
+   {
+    "text": "Sechs",
+    "start": 8.8,
+    "end": 9.12
+   },
+   {
+    "text": "Mal,",
+    "start": 9.2,
+    "end": 9.68
+   },
+   {
+    "text": "sehr",
+    "start": 9.76,
+    "end": 9.92
+   },
+   {
+    "text": "gut.",
+    "start": 10,
+    "end": 10.4
+   },
+   {
+    "text": "Und",
+    "start": 10.72,
+    "end": 10.8
+   },
+   {
+    "text": "der",
+    "start": 10.88,
+    "end": 10.96
+   },
+   {
+    "text": "Gorilla?",
+    "start": 11,
+    "end": 11.52
+   },
+   {
+    "text": "Der",
+    "start": 11.84,
+    "end": 12
+   },
+   {
+    "text": "hier.",
+    "start": 12.08,
+    "end": 12.48
+   },
+   {
+    "text": "Er",
+    "start": 12.64,
+    "end": 12.72
+   },
+   {
+    "text": "lief",
+    "start": 12.8,
+    "end": 12.96
+   },
+   {
+    "text": "gerade",
+    "start": 13.04,
+    "end": 13.36
+   },
+   {
+    "text": "mitten",
+    "start": 13.44,
+    "end": 13.68
+   },
+   {
+    "text": "durchs",
+    "start": 13.72,
+    "end": 14
+   },
+   {
+    "text": "Bild.",
+    "start": 14.107,
+    "end": 14.64
+   },
+   {
+    "text": "Im",
+    "start": 14.96,
+    "end": 15.12
+   },
+   {
+    "text": "Originalversuch",
+    "start": 15.2,
+    "end": 16.24
+   },
+   {
+    "text": "zählten",
+    "start": 16.32,
+    "end": 16.72
+   },
+   {
+    "text": "Leute",
+    "start": 16.8,
+    "end": 17.12
+   },
+   {
+    "text": "Ballpässe.",
+    "start": 17.2,
+    "end": 17.92
+   },
+   {
+    "text": "Etwa",
+    "start": 18.24,
+    "end": 18.48
+   },
+   {
+    "text": "die",
+    "start": 18.56,
+    "end": 18.64
+   },
+   {
+    "text": "Hälfte",
+    "start": 18.72,
+    "end": 19.12
+   },
+   {
+    "text": "übersah",
+    "start": 19.2,
+    "end": 19.68
+   },
+   {
+    "text": "den",
+    "start": 19.76,
+    "end": 19.84
+   },
+   {
+    "text": "Menschen",
+    "start": 19.92,
+    "end": 20.24
+   },
+   {
+    "text": "im",
+    "start": 20.32,
+    "end": 20.4
+   },
+   {
+    "text": "Gorillakostüm.",
+    "start": 20.44,
+    "end": 21.6
+   },
+   {
+    "text": "Später",
+    "start": 21.84,
+    "end": 22.24
+   },
+   {
+    "text": "zeigte",
+    "start": 22.32,
+    "end": 22.64
+   },
+   {
+    "text": "ein",
+    "start": 22.72,
+    "end": 22.8
+   },
+   {
+    "text": "Test:",
+    "start": 22.96,
+    "end": 23.52
+   },
+   {
+    "text": "Manche",
+    "start": 23.6,
+    "end": 23.84
+   },
+   {
+    "text": "schauten",
+    "start": 23.92,
+    "end": 24.32
+   },
+   {
+    "text": "direkt",
+    "start": 24.44,
+    "end": 24.72
+   },
+   {
+    "text": "hin",
+    "start": 24.8,
+    "end": 25.04
+   },
+   {
+    "text": "und",
+    "start": 25.12,
+    "end": 25.28
+   },
+   {
+    "text": "merkten",
+    "start": 25.36,
+    "end": 25.76
+   },
+   {
+    "text": "nichts.",
+    "start": 25.8,
+    "end": 26.64
+   },
+   {
+    "text": "Das",
+    "start": 26.72,
+    "end": 26.8
+   },
+   {
+    "text": "Bild",
+    "start": 26.88,
+    "end": 27.12
+   },
+   {
+    "text": "kommt",
+    "start": 27.2,
+    "end": 27.36
+   },
+   {
+    "text": "im",
+    "start": 27.48,
+    "end": 27.6
+   },
+   {
+    "text": "Auge",
+    "start": 27.68,
+    "end": 28
+   },
+   {
+    "text": "an,",
+    "start": 28.12,
+    "end": 28.48
+   },
+   {
+    "text": "aber",
+    "start": 28.6,
+    "end": 28.72
+   },
+   {
+    "text": "dein",
+    "start": 28.76,
+    "end": 28.96
+   },
+   {
+    "text": "Kopf",
+    "start": 29.04,
+    "end": 29.36
+   },
+   {
+    "text": "zählt",
+    "start": 29.52,
+    "end": 29.76
+   },
+   {
+    "text": "gerade.",
+    "start": 29.84,
+    "end": 30.56
+   },
+   {
+    "text": "Aufmerksamkeit",
+    "start": 30.68,
+    "end": 31.44
+   },
+   {
+    "text": "ist",
+    "start": 31.52,
+    "end": 31.6
+   },
+   {
+    "text": "eine",
+    "start": 31.68,
+    "end": 31.92
+   },
+   {
+    "text": "Taschenlampe:",
+    "start": 31.973,
+    "end": 32.96
+   },
+   {
+    "text": "Daneben",
+    "start": 33.067,
+    "end": 33.52
+   },
+   {
+    "text": "bleibt",
+    "start": 33.56,
+    "end": 33.76
+   },
+   {
+    "text": "es",
+    "start": 33.84,
+    "end": 33.92
+   },
+   {
+    "text": "dunkel.",
+    "start": 33.96,
+    "end": 34.64
+   },
+   {
+    "text": "Genau",
+    "start": 34.76,
+    "end": 35.04
+   },
+   {
+    "text": "so",
+    "start": 35.12,
+    "end": 35.28
+   },
+   {
+    "text": "suchst",
+    "start": 35.44,
+    "end": 35.68
+   },
+   {
+    "text": "du",
+    "start": 35.76,
+    "end": 35.84
+   },
+   {
+    "text": "die",
+    "start": 35.92,
+    "end": 36
+   },
+   {
+    "text": "Butter",
+    "start": 36.08,
+    "end": 36.24
+   },
+   {
+    "text": "im",
+    "start": 36.32,
+    "end": 36.48
+   },
+   {
+    "text": "Kühlschrank.",
+    "start": 36.507,
+    "end": 37.28
+   }
+  ]
+ }
+]

@@ -1,0 +1,494 @@
+{
+"dur": 34.132,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Warum",
+"start": 0.037,
+"end": 0.411
+},
+{
+"word": "druckt",
+"start": 0.486,
+"end": 0.71
+},
+{
+"word": "uns",
+"start": 0.785,
+"end": 0.935
+},
+{
+"word": "der",
+"start": 0.972,
+"end": 1.009
+},
+{
+"word": "Staat",
+"start": 1.084,
+"end": 1.383
+},
+{
+"word": "nicht",
+"start": 1.421,
+"end": 1.607
+},
+{
+"word": "einfach",
+"start": 1.682,
+"end": 1.907
+},
+{
+"word": "alle",
+"start": 1.981,
+"end": 2.131
+},
+{
+"word": "reich?",
+"start": 2.206,
+"end": 2.953
+}
+],
+"end": 3.128
+},
+{
+"id": "s2",
+"start": 3.128,
+"words": [
+{
+"word": "Stell",
+"start": 3.178,
+"end": 3.402
+},
+{
+"word": "dir",
+"start": 3.477,
+"end": 3.551
+},
+{
+"word": "einen",
+"start": 3.651,
+"end": 3.85
+},
+{
+"word": "winzigen",
+"start": 3.925,
+"end": 4.374
+},
+{
+"word": "Laden",
+"start": 4.449,
+"end": 4.748
+},
+{
+"word": "vor.",
+"start": 4.897,
+"end": 5.234
+}
+],
+"end": 5.371
+},
+{
+"id": "s3",
+"start": 5.371,
+"words": [
+{
+"word": "Zehn",
+"start": 5.421,
+"end": 5.57
+},
+{
+"word": "Brote,",
+"start": 5.645,
+"end": 6.243
+},
+{
+"word": "zehn",
+"start": 6.318,
+"end": 6.467
+},
+{
+"word": "Scheine,",
+"start": 6.542,
+"end": 7.065
+},
+{
+"word": "also",
+"start": 7.14,
+"end": 7.439
+},
+{
+"word": "kostet",
+"start": 7.589,
+"end": 7.888
+},
+{
+"word": "jedes",
+"start": 7.963,
+"end": 8.187
+},
+{
+"word": "Brot",
+"start": 8.262,
+"end": 8.486
+},
+{
+"word": "einen.",
+"start": 8.561,
+"end": 9.121
+}
+],
+"end": 9.258
+},
+{
+"id": "s4",
+"start": 9.258,
+"words": [
+{
+"word": "Dann",
+"start": 9.308,
+"end": 9.533
+},
+{
+"word": "läuft",
+"start": 9.607,
+"end": 9.832
+},
+{
+"word": "die",
+"start": 9.869,
+"end": 9.907
+},
+{
+"word": "Druckmaschine.",
+"start": 9.981,
+"end": 10.804
+}
+],
+"end": 10.902999999999999
+},
+{
+"id": "s5",
+"start": 10.902999999999999,
+"words": [
+{
+"word": "Aus",
+"start": 10.953,
+"end": 11.103
+},
+{
+"word": "zehn",
+"start": 11.178,
+"end": 11.402
+},
+{
+"word": "Scheinen",
+"start": 11.477,
+"end": 11.776
+},
+{
+"word": "werden",
+"start": 11.85,
+"end": 12.075
+},
+{
+"word": "zwanzig.",
+"start": 12.15,
+"end": 12.822
+},
+{
+"word": "Alle",
+"start": 12.972,
+"end": 13.196
+},
+{
+"word": "jubeln.",
+"start": 13.346,
+"end": 13.981
+}
+],
+"end": 14.117999999999999
+},
+{
+"id": "s6",
+"start": 14.117999999999999,
+"words": [
+{
+"word": "Im",
+"start": 14.168,
+"end": 14.243
+},
+{
+"word": "Regal",
+"start": 14.318,
+"end": 14.617
+},
+{
+"word": "liegen",
+"start": 14.692,
+"end": 14.991
+},
+{
+"word": "immer",
+"start": 15.103,
+"end": 15.215
+},
+{
+"word": "noch",
+"start": 15.29,
+"end": 15.364
+},
+{
+"word": "zehn",
+"start": 15.439,
+"end": 15.626
+},
+{
+"word": "Brote.",
+"start": 15.664,
+"end": 16.299
+}
+],
+"end": 16.436
+},
+{
+"id": "s7",
+"start": 16.436,
+"words": [
+{
+"word": "Jetzt",
+"start": 16.486,
+"end": 16.785
+},
+{
+"word": "kostet",
+"start": 16.822,
+"end": 17.159
+},
+{
+"word": "jedes",
+"start": 17.234,
+"end": 17.383
+},
+{
+"word": "Brot",
+"start": 17.458,
+"end": 17.682
+},
+{
+"word": "zwei",
+"start": 17.757,
+"end": 17.981
+},
+{
+"word": "Scheine.",
+"start": 18.056,
+"end": 18.617
+}
+],
+"end": 18.753999999999998
+},
+{
+"id": "s8",
+"start": 18.753999999999998,
+"words": [
+{
+"word": "Mehr",
+"start": 18.804,
+"end": 18.953
+},
+{
+"word": "Geld",
+"start": 19.028,
+"end": 19.327
+},
+{
+"word": "backt",
+"start": 19.402,
+"end": 19.626
+},
+{
+"word": "kein",
+"start": 19.701,
+"end": 20.0
+},
+{
+"word": "einziges",
+"start": 20.075,
+"end": 20.523
+},
+{
+"word": "Brot.",
+"start": 20.598,
+"end": 21.196
+}
+],
+"end": 21.371
+},
+{
+"id": "s9",
+"start": 21.371,
+"words": [
+{
+"word": "In",
+"start": 21.421,
+"end": 21.57
+},
+{
+"word": "echt",
+"start": 21.682,
+"end": 21.869
+},
+{
+"word": "läuft",
+"start": 21.944,
+"end": 22.168
+},
+{
+"word": "das",
+"start": 22.243,
+"end": 22.318
+},
+{
+"word": "langsamer",
+"start": 22.393,
+"end": 22.916
+},
+{
+"word": "und",
+"start": 22.991,
+"end": 23.14
+},
+{
+"word": "holpriger.",
+"start": 23.252,
+"end": 23.925
+}
+],
+"end": 24.061999999999998
+},
+{
+"id": "s10",
+"start": 24.061999999999998,
+"words": [
+{
+"word": "Neunzehnhundertdreiundzwanzig",
+"start": 24.112,
+"end": 25.458
+},
+{
+"word": "druckte",
+"start": 25.533,
+"end": 25.832
+},
+{
+"word": "Deutschland",
+"start": 25.907,
+"end": 26.355
+},
+{
+"word": "aber",
+"start": 26.467,
+"end": 26.579
+},
+{
+"word": "immer",
+"start": 26.654,
+"end": 26.878
+},
+{
+"word": "weiter.",
+"start": 26.953,
+"end": 27.477
+}
+],
+"end": 27.576
+},
+{
+"id": "s11",
+"start": 27.576,
+"words": [
+{
+"word": "Am",
+"start": 27.626,
+"end": 27.776
+},
+{
+"word": "Ende",
+"start": 27.85,
+"end": 28.075
+},
+{
+"word": "kostete",
+"start": 28.224,
+"end": 28.598
+},
+{
+"word": "ein",
+"start": 28.673,
+"end": 28.822
+},
+{
+"word": "Brot",
+"start": 28.897,
+"end": 29.196
+},
+{
+"word": "rund",
+"start": 29.234,
+"end": 29.495
+},
+{
+"word": "zweihundert",
+"start": 29.57,
+"end": 30.168
+},
+{
+"word": "Milliarden",
+"start": 30.243,
+"end": 30.841
+},
+{
+"word": "Mark.",
+"start": 30.916,
+"end": 31.477
+}
+],
+"end": 31.614
+},
+{
+"id": "s12",
+"start": 31.614,
+"words": [
+{
+"word": "Satt",
+"start": 31.664,
+"end": 31.963
+},
+{
+"word": "wurde",
+"start": 32.112,
+"end": 32.336
+},
+{
+"word": "nur",
+"start": 32.411,
+"end": 32.486
+},
+{
+"word": "die",
+"start": 32.561,
+"end": 32.635
+},
+{
+"word": "Druckmaschine.",
+"start": 32.71,
+"end": 33.682
+}
+],
+"end": 34.132000000000005
+}
+]
+}

@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Der",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Dieb",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "hat",
+    "start": 0.48,
+    "end": 0.613
+   },
+   {
+    "text": "das",
+    "start": 0.64,
+    "end": 0.773
+   },
+   {
+    "text": "Geld.",
+    "start": 0.8,
+    "end": 1.52
+   },
+   {
+    "text": "Nur",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "ist",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "es",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "plötzlich",
+    "start": 2.2,
+    "end": 2.72
+   },
+   {
+    "text": "lila.",
+    "start": 2.8,
+    "end": 3.48
+   },
+   {
+    "text": "Das",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "war",
+    "start": 3.92,
+    "end": 4
+   },
+   {
+    "text": "eine",
+    "start": 4.08,
+    "end": 4.24
+   },
+   {
+    "text": "kleine",
+    "start": 4.32,
+    "end": 4.56
+   },
+   {
+    "text": "Patrone",
+    "start": 4.64,
+    "end": 5.2
+   },
+   {
+    "text": "voller",
+    "start": 5.28,
+    "end": 5.52
+   },
+   {
+    "text": "Farbe.",
+    "start": 5.6,
+    "end": 6.28
+   },
+   {
+    "text": "Sie",
+    "start": 6.48,
+    "end": 6.64
+   },
+   {
+    "text": "sitzt",
+    "start": 6.68,
+    "end": 6.96
+   },
+   {
+    "text": "in",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "manchen",
+    "start": 7.2,
+    "end": 7.44
+   },
+   {
+    "text": "Geldautomaten,",
+    "start": 7.52,
+    "end": 8.64
+   },
+   {
+    "text": "direkt",
+    "start": 8.76,
+    "end": 9.12
+   },
+   {
+    "text": "in",
+    "start": 9.16,
+    "end": 9.2
+   },
+   {
+    "text": "der",
+    "start": 9.28,
+    "end": 9.36
+   },
+   {
+    "text": "Geldkassette.",
+    "start": 9.4,
+    "end": 10.16
+   },
+   {
+    "text": "Im",
+    "start": 10.56,
+    "end": 10.64
+   },
+   {
+    "text": "Alltag",
+    "start": 10.72,
+    "end": 11.2
+   },
+   {
+    "text": "liegt",
+    "start": 11.24,
+    "end": 11.36
+   },
+   {
+    "text": "sie",
+    "start": 11.44,
+    "end": 11.52
+   },
+   {
+    "text": "still",
+    "start": 11.6,
+    "end": 11.92
+   },
+   {
+    "text": "neben",
+    "start": 12,
+    "end": 12.24
+   },
+   {
+    "text": "den",
+    "start": 12.32,
+    "end": 12.4
+   },
+   {
+    "text": "Scheinen.",
+    "start": 12.48,
+    "end": 13.2
+   },
+   {
+    "text": "Aber",
+    "start": 13.24,
+    "end": 13.52
+   },
+   {
+    "text": "wehe,",
+    "start": 13.68,
+    "end": 14.08
+   },
+   {
+    "text": "jemand",
+    "start": 14.12,
+    "end": 14.4
+   },
+   {
+    "text": "bricht",
+    "start": 14.44,
+    "end": 14.64
+   },
+   {
+    "text": "die",
+    "start": 14.68,
+    "end": 14.72
+   },
+   {
+    "text": "Kassette",
+    "start": 14.8,
+    "end": 15.2
+   },
+   {
+    "text": "auf.",
+    "start": 15.28,
+    "end": 15.72
+   },
+   {
+    "text": "Dann",
+    "start": 15.84,
+    "end": 16.08
+   },
+   {
+    "text": "spritzt",
+    "start": 16.16,
+    "end": 16.56
+   },
+   {
+    "text": "die",
+    "start": 16.6,
+    "end": 16.64
+   },
+   {
+    "text": "Farbe",
+    "start": 16.72,
+    "end": 17.04
+   },
+   {
+    "text": "zwischen",
+    "start": 17.12,
+    "end": 17.44
+   },
+   {
+    "text": "die",
+    "start": 17.48,
+    "end": 17.52
+   },
+   {
+    "text": "Scheine.",
+    "start": 17.6,
+    "end": 18.12
+   },
+   {
+    "text": "Sie",
+    "start": 18.24,
+    "end": 18.4
+   },
+   {
+    "text": "zieht",
+    "start": 18.48,
+    "end": 18.64
+   },
+   {
+    "text": "ins",
+    "start": 18.72,
+    "end": 18.8
+   },
+   {
+    "text": "Papier",
+    "start": 18.88,
+    "end": 19.28
+   },
+   {
+    "text": "ein",
+    "start": 19.36,
+    "end": 19.6
+   },
+   {
+    "text": "und",
+    "start": 19.68,
+    "end": 19.84
+   },
+   {
+    "text": "bleibt",
+    "start": 19.92,
+    "end": 20.16
+   },
+   {
+    "text": "drin.",
+    "start": 20.24,
+    "end": 20.56
+   },
+   {
+    "text": "Und",
+    "start": 20.88,
+    "end": 21.04
+   },
+   {
+    "text": "Auswaschen?",
+    "start": 21.12,
+    "end": 21.76
+   },
+   {
+    "text": "Blasse",
+    "start": 22.08,
+    "end": 22.48
+   },
+   {
+    "text": "Scheine",
+    "start": 22.52,
+    "end": 22.88
+   },
+   {
+    "text": "sind",
+    "start": 22.92,
+    "end": 23.12
+   },
+   {
+    "text": "genauso",
+    "start": 23.2,
+    "end": 23.6
+   },
+   {
+    "text": "verdächtig.",
+    "start": 23.68,
+    "end": 24.4
+   },
+   {
+    "text": "So",
+    "start": 24.56,
+    "end": 24.72
+   },
+   {
+    "text": "einen",
+    "start": 24.8,
+    "end": 25.04
+   },
+   {
+    "text": "Schein",
+    "start": 25.08,
+    "end": 25.36
+   },
+   {
+    "text": "solltest",
+    "start": 25.4,
+    "end": 25.76
+   },
+   {
+    "text": "du",
+    "start": 25.8,
+    "end": 25.84
+   },
+   {
+    "text": "nicht",
+    "start": 26,
+    "end": 26.24
+   },
+   {
+    "text": "annehmen.",
+    "start": 26.32,
+    "end": 27.08
+   },
+   {
+    "text": "Gestoppt",
+    "start": 27.36,
+    "end": 27.92
+   },
+   {
+    "text": "hat",
+    "start": 27.96,
+    "end": 28
+   },
+   {
+    "text": "den",
+    "start": 28.08,
+    "end": 28.16
+   },
+   {
+    "text": "Dieb",
+    "start": 28.24,
+    "end": 28.4
+   },
+   {
+    "text": "also",
+    "start": 28.48,
+    "end": 28.72
+   },
+   {
+    "text": "kein",
+    "start": 28.8,
+    "end": 28.96
+   },
+   {
+    "text": "Stahl,",
+    "start": 29.04,
+    "end": 29.68
+   },
+   {
+    "text": "sondern",
+    "start": 29.76,
+    "end": 30.08
+   },
+   {
+    "text": "Tinte.",
+    "start": 30.16,
+    "end": 30.84
+   },
+   {
+    "text": "An",
+    "start": 31.04,
+    "end": 31.12
+   },
+   {
+    "text": "der",
+    "start": 31.16,
+    "end": 31.2
+   },
+   {
+    "text": "Kasse",
+    "start": 31.28,
+    "end": 31.52
+   },
+   {
+    "text": "sagt",
+    "start": 31.6,
+    "end": 31.84
+   },
+   {
+    "text": "er:",
+    "start": 31.92,
+    "end": 32.08
+   },
+   {
+    "text": "Mein",
+    "start": 32.4,
+    "end": 32.56
+   },
+   {
+    "text": "Füller",
+    "start": 32.64,
+    "end": 32.88
+   },
+   {
+    "text": "ist",
+    "start": 32.96,
+    "end": 33.04
+   },
+   {
+    "text": "ausgelaufen.",
+    "start": 33.12,
+    "end": 34.08
+   }
+  ]
+ }
+]

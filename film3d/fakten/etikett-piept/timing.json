@@ -1,0 +1,517 @@
+{
+"dur": 31.964,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "hast",
+"start": 0.262,
+"end": 0.411
+},
+{
+"word": "bezahlt,",
+"start": 0.561,
+"end": 1.234
+},
+{
+"word": "und",
+"start": 1.308,
+"end": 1.383
+},
+{
+"word": "die",
+"start": 1.421,
+"end": 1.458
+},
+{
+"word": "Ladentür",
+"start": 1.533,
+"end": 2.056
+},
+{
+"word": "piept",
+"start": 2.131,
+"end": 2.355
+},
+{
+"word": "trotzdem.",
+"start": 2.43,
+"end": 3.402
+}
+],
+"end": 3.3890000000000002
+},
+{
+"id": "s2",
+"start": 3.3890000000000002,
+"words": [
+{
+"word": "Daran",
+"start": 3.439,
+"end": 3.701
+},
+{
+"word": "ist",
+"start": 3.776,
+"end": 3.85
+},
+{
+"word": "ein",
+"start": 3.925,
+"end": 4.0
+},
+{
+"word": "Aufkleber",
+"start": 4.15,
+"end": 4.673
+},
+{
+"word": "auf",
+"start": 4.748,
+"end": 4.822
+},
+{
+"word": "der",
+"start": 4.86,
+"end": 4.897
+},
+{
+"word": "Packung",
+"start": 4.972,
+"end": 5.271
+},
+{
+"word": "schuld.",
+"start": 5.346,
+"end": 5.944
+}
+],
+"end": 5.931
+},
+{
+"id": "s3",
+"start": 5.931,
+"words": [
+{
+"word": "Darin",
+"start": 5.981,
+"end": 6.243
+},
+{
+"word": "steckt",
+"start": 6.318,
+"end": 6.542
+},
+{
+"word": "oft",
+"start": 6.654,
+"end": 6.766
+},
+{
+"word": "eine",
+"start": 6.841,
+"end": 6.991
+},
+{
+"word": "flache",
+"start": 7.028,
+"end": 7.29
+},
+{
+"word": "Metallspirale,",
+"start": 7.402,
+"end": 8.486
+},
+{
+"word": "ganz",
+"start": 8.586,
+"end": 8.785
+},
+{
+"word": "ohne",
+"start": 8.86,
+"end": 9.009
+},
+{
+"word": "Batterie.",
+"start": 9.047,
+"end": 9.832
+}
+],
+"end": 9.818999999999999
+},
+{
+"id": "s4",
+"start": 9.818999999999999,
+"words": [
+{
+"word": "Die",
+"start": 9.869,
+"end": 9.907
+},
+{
+"word": "Schranken",
+"start": 9.981,
+"end": 10.355
+},
+{
+"word": "am",
+"start": 10.43,
+"end": 10.505
+},
+{
+"word": "Ausgang",
+"start": 10.579,
+"end": 11.028
+},
+{
+"word": "senden",
+"start": 11.178,
+"end": 11.477
+},
+{
+"word": "Funkwellen.",
+"start": 11.514,
+"end": 12.299
+}
+],
+"end": 12.399
+},
+{
+"id": "s5",
+"start": 12.399,
+"words": [
+{
+"word": "Kommt",
+"start": 12.449,
+"end": 12.598
+},
+{
+"word": "die",
+"start": 12.636,
+"end": 12.673
+},
+{
+"word": "Spirale",
+"start": 12.748,
+"end": 13.196
+},
+{
+"word": "dazwischen,",
+"start": 13.234,
+"end": 13.869
+},
+{
+"word": "funkt",
+"start": 13.907,
+"end": 14.168
+},
+{
+"word": "sie",
+"start": 14.243,
+"end": 14.318
+},
+{
+"word": "zurück.",
+"start": 14.355,
+"end": 14.991
+}
+],
+"end": 15.014999999999999
+},
+{
+"id": "s6",
+"start": 15.014999999999999,
+"words": [
+{
+"word": "Das",
+"start": 15.065,
+"end": 15.14
+},
+{
+"word": "merkt",
+"start": 15.215,
+"end": 15.439
+},
+{
+"word": "die",
+"start": 15.477,
+"end": 15.514
+},
+{
+"word": "Schranke",
+"start": 15.589,
+"end": 15.963
+},
+{
+"word": "und",
+"start": 16.037,
+"end": 16.187
+},
+{
+"word": "schlägt",
+"start": 16.262,
+"end": 16.486
+},
+{
+"word": "Alarm.",
+"start": 16.71,
+"end": 17.234
+}
+],
+"end": 17.258
+},
+{
+"id": "s7",
+"start": 17.258,
+"words": [
+{
+"word": "An",
+"start": 17.308,
+"end": 17.383
+},
+{
+"word": "der",
+"start": 17.421,
+"end": 17.458
+},
+{
+"word": "Kasse",
+"start": 17.533,
+"end": 17.832
+},
+{
+"word": "kriegt",
+"start": 17.907,
+"end": 18.131
+},
+{
+"word": "der",
+"start": 18.168,
+"end": 18.206
+},
+{
+"word": "Aufkleber",
+"start": 18.28,
+"end": 18.804
+},
+{
+"word": "einen",
+"start": 18.879,
+"end": 19.028
+},
+{
+"word": "starken",
+"start": 19.103,
+"end": 19.477
+},
+{
+"word": "Impuls.",
+"start": 19.589,
+"end": 20.299
+}
+],
+"end": 20.361
+},
+{
+"id": "s8",
+"start": 20.361,
+"words": [
+{
+"word": "Der",
+"start": 20.411,
+"end": 20.523
+},
+{
+"word": "legt",
+"start": 20.598,
+"end": 20.748
+},
+{
+"word": "die",
+"start": 20.785,
+"end": 20.822
+},
+{
+"word": "Spirale",
+"start": 20.897,
+"end": 21.346
+},
+{
+"word": "lahm,",
+"start": 21.458,
+"end": 21.944
+},
+{
+"word": "der",
+"start": 22.019,
+"end": 22.093
+},
+{
+"word": "Aufkleber",
+"start": 22.168,
+"end": 22.617
+},
+{
+"word": "bleibt",
+"start": 22.692,
+"end": 22.916
+},
+{
+"word": "stumm.",
+"start": 22.953,
+"end": 23.514
+}
+],
+"end": 23.500999999999998
+},
+{
+"id": "s9",
+"start": 23.500999999999998,
+"words": [
+{
+"word": "Klappt",
+"start": 23.551,
+"end": 23.813
+},
+{
+"word": "das",
+"start": 23.888,
+"end": 23.963
+},
+{
+"word": "nicht,",
+"start": 24.037,
+"end": 24.486
+},
+{
+"word": "funkt",
+"start": 24.561,
+"end": 24.785
+},
+{
+"word": "er",
+"start": 24.822,
+"end": 24.86
+},
+{
+"word": "weiter.",
+"start": 24.935,
+"end": 25.458
+}
+],
+"end": 25.557
+},
+{
+"id": "s10",
+"start": 25.557,
+"words": [
+{
+"word": "Er",
+"start": 25.607,
+"end": 25.682
+},
+{
+"word": "weiß",
+"start": 25.757,
+"end": 25.981
+},
+{
+"word": "ja",
+"start": 26.019,
+"end": 26.056
+},
+{
+"word": "nicht,",
+"start": 26.131,
+"end": 26.318
+},
+{
+"word": "dass",
+"start": 26.355,
+"end": 26.43
+},
+{
+"word": "du",
+"start": 26.467,
+"end": 26.505
+},
+{
+"word": "bezahlt",
+"start": 26.617,
+"end": 26.953
+},
+{
+"word": "hast.",
+"start": 27.028,
+"end": 27.551
+}
+],
+"end": 27.614
+},
+{
+"id": "s11",
+"start": 27.614,
+"words": [
+{
+"word": "Und",
+"start": 27.664,
+"end": 27.776
+},
+{
+"word": "du",
+"start": 27.85,
+"end": 27.925
+},
+{
+"word": "stehst",
+"start": 28.0,
+"end": 28.299
+},
+{
+"word": "da",
+"start": 28.374,
+"end": 28.523
+},
+{
+"word": "wie",
+"start": 28.598,
+"end": 28.748
+},
+{
+"word": "ein",
+"start": 28.86,
+"end": 28.972
+},
+{
+"word": "Dieb.",
+"start": 29.047,
+"end": 29.72
+},
+{
+"word": "Wegen",
+"start": 29.757,
+"end": 30.019
+},
+{
+"word": "einer",
+"start": 30.093,
+"end": 30.318
+},
+{
+"word": "Zahnbürste.",
+"start": 30.467,
+"end": 31.514
+}
+],
+"end": 31.964
+}
+]
+}

@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Früher",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "konntest",
+    "start": 0.48,
+    "end": 0.8
+   },
+   {
+    "text": "du",
+    "start": 0.84,
+    "end": 0.88
+   },
+   {
+    "text": "eine",
+    "start": 0.92,
+    "end": 1.12
+   },
+   {
+    "text": "Münze",
+    "start": 1.2,
+    "end": 1.52
+   },
+   {
+    "text": "beklauen",
+    "start": 1.64,
+    "end": 2.16
+   },
+   {
+    "text": "und",
+    "start": 2.28,
+    "end": 2.4
+   },
+   {
+    "text": "trotzdem",
+    "start": 2.44,
+    "end": 2.88
+   },
+   {
+    "text": "mit",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "ihr",
+    "start": 3.08,
+    "end": 3.2
+   },
+   {
+    "text": "bezahlen.",
+    "start": 3.32,
+    "end": 4.16
+   },
+   {
+    "text": "Münzen",
+    "start": 4.2,
+    "end": 4.56
+   },
+   {
+    "text": "waren",
+    "start": 4.64,
+    "end": 4.88
+   },
+   {
+    "text": "oft",
+    "start": 5,
+    "end": 5.12
+   },
+   {
+    "text": "aus",
+    "start": 5.2,
+    "end": 5.28
+   },
+   {
+    "text": "Silber",
+    "start": 5.36,
+    "end": 5.76
+   },
+   {
+    "text": "oder",
+    "start": 5.84,
+    "end": 6
+   },
+   {
+    "text": "Gold.",
+    "start": 6.08,
+    "end": 6.88
+   },
+   {
+    "text": "Diebe",
+    "start": 7,
+    "end": 7.28
+   },
+   {
+    "text": "feilten",
+    "start": 7.36,
+    "end": 7.68
+   },
+   {
+    "text": "am",
+    "start": 7.76,
+    "end": 7.84
+   },
+   {
+    "text": "Rand",
+    "start": 7.92,
+    "end": 8.16
+   },
+   {
+    "text": "ein",
+    "start": 8.24,
+    "end": 8.32
+   },
+   {
+    "text": "bisschen",
+    "start": 8.373,
+    "end": 8.64
+   },
+   {
+    "text": "ab,",
+    "start": 8.72,
+    "end": 9.2
+   },
+   {
+    "text": "schmolzen",
+    "start": 9.28,
+    "end": 9.68
+   },
+   {
+    "text": "die",
+    "start": 9.72,
+    "end": 9.76
+   },
+   {
+    "text": "Späne",
+    "start": 9.84,
+    "end": 10.16
+   },
+   {
+    "text": "ein",
+    "start": 10.24,
+    "end": 10.48
+   },
+   {
+    "text": "und",
+    "start": 10.64,
+    "end": 10.8
+   },
+   {
+    "text": "bezahlten",
+    "start": 10.88,
+    "end": 11.28
+   },
+   {
+    "text": "ganz",
+    "start": 11.36,
+    "end": 11.68
+   },
+   {
+    "text": "normal",
+    "start": 11.88,
+    "end": 12.08
+   },
+   {
+    "text": "mit",
+    "start": 12.16,
+    "end": 12.24
+   },
+   {
+    "text": "dem",
+    "start": 12.32,
+    "end": 12.4
+   },
+   {
+    "text": "Rest.",
+    "start": 12.6,
+    "end": 13.2
+   },
+   {
+    "text": "Am",
+    "start": 13.28,
+    "end": 13.36
+   },
+   {
+    "text": "glatten",
+    "start": 13.4,
+    "end": 13.68
+   },
+   {
+    "text": "Rand",
+    "start": 13.76,
+    "end": 14.08
+   },
+   {
+    "text": "fiel",
+    "start": 14.12,
+    "end": 14.24
+   },
+   {
+    "text": "das",
+    "start": 14.32,
+    "end": 14.48
+   },
+   {
+    "text": "kaum",
+    "start": 14.52,
+    "end": 14.72
+   },
+   {
+    "text": "auf.",
+    "start": 14.8,
+    "end": 15.52
+   },
+   {
+    "text": "Bis",
+    "start": 15.56,
+    "end": 15.76
+   },
+   {
+    "text": "die",
+    "start": 15.84,
+    "end": 15.92
+   },
+   {
+    "text": "Rillen",
+    "start": 16,
+    "end": 16.32
+   },
+   {
+    "text": "kamen:",
+    "start": 16.4,
+    "end": 17.12
+   },
+   {
+    "text": "Wer",
+    "start": 17.24,
+    "end": 17.36
+   },
+   {
+    "text": "hier",
+    "start": 17.44,
+    "end": 17.6
+   },
+   {
+    "text": "feilt,",
+    "start": 17.68,
+    "end": 18.16
+   },
+   {
+    "text": "hinterlässt",
+    "start": 18.24,
+    "end": 18.72
+   },
+   {
+    "text": "sofort",
+    "start": 18.84,
+    "end": 19.2
+   },
+   {
+    "text": "eine",
+    "start": 19.28,
+    "end": 19.52
+   },
+   {
+    "text": "kahle",
+    "start": 19.6,
+    "end": 19.84
+   },
+   {
+    "text": "Stelle.",
+    "start": 19.92,
+    "end": 20.52
+   },
+   {
+    "text": "Heute",
+    "start": 20.8,
+    "end": 21.12
+   },
+   {
+    "text": "steckt",
+    "start": 21.2,
+    "end": 21.44
+   },
+   {
+    "text": "in",
+    "start": 21.52,
+    "end": 21.6
+   },
+   {
+    "text": "deinem",
+    "start": 21.64,
+    "end": 21.84
+   },
+   {
+    "text": "Kleingeld",
+    "start": 21.92,
+    "end": 22.4
+   },
+   {
+    "text": "weder",
+    "start": 22.48,
+    "end": 22.8
+   },
+   {
+    "text": "Silber",
+    "start": 22.88,
+    "end": 23.28
+   },
+   {
+    "text": "noch",
+    "start": 23.36,
+    "end": 23.6
+   },
+   {
+    "text": "Gold.",
+    "start": 23.8,
+    "end": 24.4
+   },
+   {
+    "text": "Rillen",
+    "start": 24.48,
+    "end": 24.88
+   },
+   {
+    "text": "haben",
+    "start": 24.96,
+    "end": 25.2
+   },
+   {
+    "text": "viele",
+    "start": 25.28,
+    "end": 25.52
+   },
+   {
+    "text": "Münzen",
+    "start": 25.56,
+    "end": 25.84
+   },
+   {
+    "text": "trotzdem.",
+    "start": 25.92,
+    "end": 26.8
+   },
+   {
+    "text": "Sie",
+    "start": 26.88,
+    "end": 26.96
+   },
+   {
+    "text": "machen",
+    "start": 27.04,
+    "end": 27.2
+   },
+   {
+    "text": "Fälschern",
+    "start": 27.28,
+    "end": 27.76
+   },
+   {
+    "text": "Arbeit,",
+    "start": 27.84,
+    "end": 28.48
+   },
+   {
+    "text": "und",
+    "start": 28.6,
+    "end": 28.72
+   },
+   {
+    "text": "blinde",
+    "start": 28.88,
+    "end": 29.2
+   },
+   {
+    "text": "Menschen",
+    "start": 29.28,
+    "end": 29.6
+   },
+   {
+    "text": "ertasten",
+    "start": 29.68,
+    "end": 30.24
+   },
+   {
+    "text": "damit",
+    "start": 30.36,
+    "end": 30.56
+   },
+   {
+    "text": "den",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "Wert.",
+    "start": 30.8,
+    "end": 31.52
+   },
+   {
+    "text": "Und",
+    "start": 31.6,
+    "end": 31.68
+   },
+   {
+    "text": "feilen?",
+    "start": 31.76,
+    "end": 32.56
+   },
+   {
+    "text": "Die",
+    "start": 32.6,
+    "end": 32.64
+   },
+   {
+    "text": "Feile",
+    "start": 32.8,
+    "end": 33.12
+   },
+   {
+    "text": "kostet",
+    "start": 33.28,
+    "end": 33.68
+   },
+   {
+    "text": "mehr",
+    "start": 33.76,
+    "end": 34
+   },
+   {
+    "text": "als",
+    "start": 34.08,
+    "end": 34.24
+   },
+   {
+    "text": "die",
+    "start": 34.28,
+    "end": 34.32
+   },
+   {
+    "text": "Münze.",
+    "start": 34.4,
+    "end": 35.12
+   }
+  ]
+ }
+]

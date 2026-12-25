@@ -1,0 +1,529 @@
+{
+"dur": 33.684,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "reißt",
+"start": 0.262,
+"end": 0.486
+},
+{
+"word": "die",
+"start": 0.561,
+"end": 0.636
+},
+{
+"word": "Chipstüte",
+"start": 0.71,
+"end": 1.308
+},
+{
+"word": "auf,",
+"start": 1.383,
+"end": 1.832
+},
+{
+"word": "und",
+"start": 1.907,
+"end": 1.981
+},
+{
+"word": "sie",
+"start": 2.019,
+"end": 2.056
+},
+{
+"word": "ist",
+"start": 2.131,
+"end": 2.28
+},
+{
+"word": "halb",
+"start": 2.393,
+"end": 2.505
+},
+{
+"word": "leer.",
+"start": 2.579,
+"end": 3.252
+}
+],
+"end": 3.277
+},
+{
+"id": "s2",
+"start": 3.277,
+"words": [
+{
+"word": "Zahlst",
+"start": 3.327,
+"end": 3.626
+},
+{
+"word": "du",
+"start": 3.664,
+"end": 3.701
+},
+{
+"word": "etwa",
+"start": 3.776,
+"end": 4.0
+},
+{
+"word": "für",
+"start": 4.075,
+"end": 4.15
+},
+{
+"word": "Luft?",
+"start": 4.224,
+"end": 4.972
+}
+],
+"end": 4.997
+},
+{
+"id": "s3",
+"start": 4.997,
+"words": [
+{
+"word": "Nein.",
+"start": 5.047,
+"end": 5.794
+},
+{
+"word": "In",
+"start": 5.832,
+"end": 5.869
+},
+{
+"word": "der",
+"start": 5.944,
+"end": 6.019
+},
+{
+"word": "Tüte",
+"start": 6.093,
+"end": 6.318
+},
+{
+"word": "steckt",
+"start": 6.393,
+"end": 6.692
+},
+{
+"word": "meist",
+"start": 6.729,
+"end": 6.991
+},
+{
+"word": "Stickstoff.",
+"start": 7.065,
+"end": 8.037
+}
+],
+"end": 8.1
+},
+{
+"id": "s4",
+"start": 8.1,
+"words": [
+{
+"word": "Normale",
+"start": 8.15,
+"end": 8.486
+},
+{
+"word": "Luft",
+"start": 8.561,
+"end": 8.785
+},
+{
+"word": "enthält",
+"start": 8.86,
+"end": 9.159
+},
+{
+"word": "Sauerstoff,",
+"start": 9.196,
+"end": 9.981
+},
+{
+"word": "und",
+"start": 10.056,
+"end": 10.131
+},
+{
+"word": "der",
+"start": 10.243,
+"end": 10.355
+},
+{
+"word": "macht",
+"start": 10.43,
+"end": 10.654
+},
+{
+"word": "Fett",
+"start": 10.692,
+"end": 10.879
+},
+{
+"word": "ranzig.",
+"start": 10.991,
+"end": 11.776
+}
+],
+"end": 11.875
+},
+{
+"id": "s5",
+"start": 11.875,
+"words": [
+{
+"word": "Stickstoff",
+"start": 11.925,
+"end": 12.374
+},
+{
+"word": "hält",
+"start": 12.449,
+"end": 12.523
+},
+{
+"word": "ihn",
+"start": 12.636,
+"end": 12.748
+},
+{
+"word": "fern,",
+"start": 12.897,
+"end": 13.271
+},
+{
+"word": "die",
+"start": 13.308,
+"end": 13.346
+},
+{
+"word": "Chips",
+"start": 13.495,
+"end": 13.72
+},
+{
+"word": "bleiben",
+"start": 13.794,
+"end": 14.093
+},
+{
+"word": "frisch.",
+"start": 14.168,
+"end": 14.841
+}
+],
+"end": 14.902999999999999
+},
+{
+"id": "s6",
+"start": 14.902999999999999,
+"words": [
+{
+"word": "Und",
+"start": 14.953,
+"end": 15.065
+},
+{
+"word": "er",
+"start": 15.14,
+"end": 15.215
+},
+{
+"word": "dient",
+"start": 15.29,
+"end": 15.439
+},
+{
+"word": "als",
+"start": 15.514,
+"end": 15.664
+},
+{
+"word": "Kissen.",
+"start": 15.738,
+"end": 16.411
+}
+],
+"end": 16.399
+},
+{
+"id": "s7",
+"start": 16.399,
+"words": [
+{
+"word": "Fällt",
+"start": 16.449,
+"end": 16.636
+},
+{
+"word": "etwas",
+"start": 16.71,
+"end": 16.935
+},
+{
+"word": "auf",
+"start": 17.009,
+"end": 17.084
+},
+{
+"word": "die",
+"start": 17.159,
+"end": 17.234
+},
+{
+"word": "pralle",
+"start": 17.271,
+"end": 17.458
+},
+{
+"word": "Tüte,",
+"start": 17.533,
+"end": 18.056
+},
+{
+"word": "federt",
+"start": 18.168,
+"end": 18.43
+},
+{
+"word": "das",
+"start": 18.505,
+"end": 18.579
+},
+{
+"word": "Gas.",
+"start": 18.654,
+"end": 19.252
+}
+],
+"end": 19.277
+},
+{
+"id": "s8",
+"start": 19.277,
+"words": [
+{
+"word": "Ohne",
+"start": 19.327,
+"end": 19.477
+},
+{
+"word": "Gas",
+"start": 19.551,
+"end": 19.925
+},
+{
+"word": "gibt",
+"start": 20.0,
+"end": 20.15
+},
+{
+"word": "es",
+"start": 20.224,
+"end": 20.299
+},
+{
+"word": "Krümel.",
+"start": 20.374,
+"end": 21.121
+}
+],
+"end": 21.146
+},
+{
+"id": "s9",
+"start": 21.146,
+"words": [
+{
+"word": "Verkauft",
+"start": 21.196,
+"end": 21.645
+},
+{
+"word": "wird",
+"start": 21.694,
+"end": 21.794
+},
+{
+"word": "sowieso",
+"start": 21.832,
+"end": 22.243
+},
+{
+"word": "nach",
+"start": 22.318,
+"end": 22.467
+},
+{
+"word": "Gewicht.",
+"start": 22.542,
+"end": 23.29
+}
+],
+"end": 23.314
+},
+{
+"id": "s10",
+"start": 23.314,
+"words": [
+{
+"word": "Manche",
+"start": 23.364,
+"end": 23.589
+},
+{
+"word": "Packungen",
+"start": 23.664,
+"end": 24.037
+},
+{
+"word": "sind",
+"start": 24.112,
+"end": 24.262
+},
+{
+"word": "trotzdem",
+"start": 24.336,
+"end": 24.785
+},
+{
+"word": "viel",
+"start": 24.86,
+"end": 25.009
+},
+{
+"word": "zu",
+"start": 25.084,
+"end": 25.159
+},
+{
+"word": "leer,",
+"start": 25.234,
+"end": 25.607
+},
+{
+"word": "sagen",
+"start": 25.645,
+"end": 25.907
+},
+{
+"word": "Verbraucherschützer.",
+"start": 25.981,
+"end": 27.103
+}
+],
+"end": 27.09
+},
+{
+"id": "s11",
+"start": 27.09,
+"words": [
+{
+"word": "Ehrlich",
+"start": 27.14,
+"end": 27.477
+},
+{
+"word": "ist",
+"start": 27.551,
+"end": 27.701
+},
+{
+"word": "nur",
+"start": 27.776,
+"end": 27.925
+},
+{
+"word": "der",
+"start": 27.963,
+"end": 28.0
+},
+{
+"word": "Preis",
+"start": 28.15,
+"end": 28.374
+},
+{
+"word": "pro",
+"start": 28.449,
+"end": 28.598
+},
+{
+"word": "Kilo.",
+"start": 28.673,
+"end": 29.421
+}
+],
+"end": 29.445
+},
+{
+"id": "s12",
+"start": 29.445,
+"words": [
+{
+"word": "Randvolle",
+"start": 29.495,
+"end": 29.944
+},
+{
+"word": "Tüten",
+"start": 30.019,
+"end": 30.318
+},
+{
+"word": "gäbe",
+"start": 30.355,
+"end": 30.542
+},
+{
+"word": "es",
+"start": 30.617,
+"end": 30.766
+},
+{
+"word": "auch.",
+"start": 30.804,
+"end": 31.364
+},
+{
+"word": "Die",
+"start": 31.439,
+"end": 31.514
+},
+{
+"word": "hießen",
+"start": 31.589,
+"end": 31.888
+},
+{
+"word": "dann",
+"start": 31.925,
+"end": 32.112
+},
+{
+"word": "Paniermehl.",
+"start": 32.262,
+"end": 33.234
+}
+],
+"end": 33.684000000000005
+}
+]
+}

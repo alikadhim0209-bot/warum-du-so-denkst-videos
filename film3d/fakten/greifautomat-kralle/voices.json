@@ -1,0 +1,458 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Gleich",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "hast",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "du",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "den",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "Fuchs,",
+    "start": 0.96,
+    "end": 1.6
+   },
+   {
+    "text": "da",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "lässt",
+    "start": 1.8,
+    "end": 2
+   },
+   {
+    "text": "die",
+    "start": 2.04,
+    "end": 2.08
+   },
+   {
+    "text": "Kralle",
+    "start": 2.16,
+    "end": 2.48
+   },
+   {
+    "text": "los.",
+    "start": 2.56,
+    "end": 3.2
+   },
+   {
+    "text": "Das",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "liegt",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "oft",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "nicht",
+    "start": 3.92,
+    "end": 4.16
+   },
+   {
+    "text": "an",
+    "start": 4.24,
+    "end": 4.32
+   },
+   {
+    "text": "dir.",
+    "start": 4.52,
+    "end": 4.92
+   },
+   {
+    "text": "In",
+    "start": 5.12,
+    "end": 5.2
+   },
+   {
+    "text": "der",
+    "start": 5.24,
+    "end": 5.28
+   },
+   {
+    "text": "Kralle",
+    "start": 5.44,
+    "end": 5.76
+   },
+   {
+    "text": "sitzt",
+    "start": 5.84,
+    "end": 6.16
+   },
+   {
+    "text": "eine",
+    "start": 6.2,
+    "end": 6.4
+   },
+   {
+    "text": "Kupferspule.",
+    "start": 6.48,
+    "end": 7.52
+   },
+   {
+    "text": "Fließt",
+    "start": 7.68,
+    "end": 8.08
+   },
+   {
+    "text": "Strom,",
+    "start": 8.16,
+    "end": 8.72
+   },
+   {
+    "text": "zieht",
+    "start": 8.8,
+    "end": 8.96
+   },
+   {
+    "text": "sie",
+    "start": 9.04,
+    "end": 9.12
+   },
+   {
+    "text": "einen",
+    "start": 9.2,
+    "end": 9.36
+   },
+   {
+    "text": "Stab",
+    "start": 9.44,
+    "end": 9.76
+   },
+   {
+    "text": "hoch,",
+    "start": 9.84,
+    "end": 10.32
+   },
+   {
+    "text": "und",
+    "start": 10.4,
+    "end": 10.48
+   },
+   {
+    "text": "die",
+    "start": 10.56,
+    "end": 10.64
+   },
+   {
+    "text": "Finger",
+    "start": 10.72,
+    "end": 11.04
+   },
+   {
+    "text": "schließen",
+    "start": 11.12,
+    "end": 11.52
+   },
+   {
+    "text": "sich.",
+    "start": 11.56,
+    "end": 12
+   },
+   {
+    "text": "Viel",
+    "start": 12.16,
+    "end": 12.4
+   },
+   {
+    "text": "Strom:",
+    "start": 12.48,
+    "end": 13
+   },
+   {
+    "text": "Sie",
+    "start": 13.12,
+    "end": 13.28
+   },
+   {
+    "text": "packt",
+    "start": 13.4,
+    "end": 13.6
+   },
+   {
+    "text": "fest",
+    "start": 13.68,
+    "end": 14
+   },
+   {
+    "text": "zu.",
+    "start": 14.12,
+    "end": 14.32
+   },
+   {
+    "text": "Wenig",
+    "start": 14.64,
+    "end": 14.96
+   },
+   {
+    "text": "Strom:",
+    "start": 15.04,
+    "end": 15.6
+   },
+   {
+    "text": "Sie",
+    "start": 15.76,
+    "end": 15.92
+   },
+   {
+    "text": "streichelt",
+    "start": 16,
+    "end": 16.48
+   },
+   {
+    "text": "nur.",
+    "start": 16.52,
+    "end": 16.8
+   },
+   {
+    "text": "Bei",
+    "start": 17.28,
+    "end": 17.44
+   },
+   {
+    "text": "vielen",
+    "start": 17.48,
+    "end": 17.68
+   },
+   {
+    "text": "Geräten",
+    "start": 17.76,
+    "end": 18.24
+   },
+   {
+    "text": "stellt",
+    "start": 18.32,
+    "end": 18.56
+   },
+   {
+    "text": "der",
+    "start": 18.6,
+    "end": 18.64
+   },
+   {
+    "text": "Betreiber",
+    "start": 18.72,
+    "end": 19.2
+   },
+   {
+    "text": "die",
+    "start": 19.28,
+    "end": 19.36
+   },
+   {
+    "text": "Kraft",
+    "start": 19.44,
+    "end": 19.68
+   },
+   {
+    "text": "ein.",
+    "start": 19.76,
+    "end": 20.32
+   },
+   {
+    "text": "Manche",
+    "start": 20.4,
+    "end": 20.8
+   },
+   {
+    "text": "packen",
+    "start": 20.88,
+    "end": 21.2
+   },
+   {
+    "text": "erst",
+    "start": 21.28,
+    "end": 21.52
+   },
+   {
+    "text": "fest",
+    "start": 21.72,
+    "end": 21.92
+   },
+   {
+    "text": "und",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "werden",
+    "start": 22.24,
+    "end": 22.48
+   },
+   {
+    "text": "dann",
+    "start": 22.52,
+    "end": 22.72
+   },
+   {
+    "text": "schwächer.",
+    "start": 22.8,
+    "end": 23.28
+   },
+   {
+    "text": "In",
+    "start": 23.6,
+    "end": 23.76
+   },
+   {
+    "text": "einer",
+    "start": 23.8,
+    "end": 24
+   },
+   {
+    "text": "amerikanischen",
+    "start": 24.12,
+    "end": 24.8
+   },
+   {
+    "text": "Anleitung",
+    "start": 24.88,
+    "end": 25.36
+   },
+   {
+    "text": "stand:",
+    "start": 25.56,
+    "end": 25.92
+   },
+   {
+    "text": "ein",
+    "start": 26.08,
+    "end": 26.24
+   },
+   {
+    "text": "fester",
+    "start": 26.4,
+    "end": 26.72
+   },
+   {
+    "text": "Griff",
+    "start": 26.8,
+    "end": 27.12
+   },
+   {
+    "text": "auf",
+    "start": 27.24,
+    "end": 27.36
+   },
+   {
+    "text": "achtzehn",
+    "start": 27.52,
+    "end": 27.92
+   },
+   {
+    "text": "Spiele.",
+    "start": 28,
+    "end": 28.56
+   },
+   {
+    "text": "Bei",
+    "start": 28.72,
+    "end": 28.88
+   },
+   {
+    "text": "schwachem",
+    "start": 28.96,
+    "end": 29.36
+   },
+   {
+    "text": "Griff",
+    "start": 29.44,
+    "end": 29.76
+   },
+   {
+    "text": "hilft",
+    "start": 29.84,
+    "end": 30.08
+   },
+   {
+    "text": "auch",
+    "start": 30.12,
+    "end": 30.32
+   },
+   {
+    "text": "gutes",
+    "start": 30.4,
+    "end": 30.72
+   },
+   {
+    "text": "Zielen",
+    "start": 30.8,
+    "end": 31.12
+   },
+   {
+    "text": "wenig.",
+    "start": 31.24,
+    "end": 31.8
+   },
+   {
+    "text": "Deine",
+    "start": 32,
+    "end": 32.24
+   },
+   {
+    "text": "Münze",
+    "start": 32.32,
+    "end": 32.64
+   },
+   {
+    "text": "hat",
+    "start": 32.72,
+    "end": 32.8
+   },
+   {
+    "text": "der",
+    "start": 32.88,
+    "end": 32.96
+   },
+   {
+    "text": "Automat",
+    "start": 33.12,
+    "end": 33.44
+   },
+   {
+    "text": "noch",
+    "start": 33.56,
+    "end": 33.68
+   },
+   {
+    "text": "nie",
+    "start": 33.76,
+    "end": 33.92
+   },
+   {
+    "text": "fallen",
+    "start": 34,
+    "end": 34.24
+   },
+   {
+    "text": "lassen.",
+    "start": 34.32,
+    "end": 34.96
+   }
+  ]
+ }
+]

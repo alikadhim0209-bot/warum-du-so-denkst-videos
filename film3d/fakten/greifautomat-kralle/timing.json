@@ -1,0 +1,532 @@
+{
+"dur": 32.786,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Gleich",
+"start": 0.037,
+"end": 0.336
+},
+{
+"word": "hast",
+"start": 0.411,
+"end": 0.561
+},
+{
+"word": "du",
+"start": 0.598,
+"end": 0.636
+},
+{
+"word": "den",
+"start": 0.71,
+"end": 0.86
+},
+{
+"word": "Fuchs,",
+"start": 0.935,
+"end": 1.533
+},
+{
+"word": "da",
+"start": 1.607,
+"end": 1.682
+},
+{
+"word": "lässt",
+"start": 1.72,
+"end": 1.907
+},
+{
+"word": "die",
+"start": 1.944,
+"end": 1.981
+},
+{
+"word": "Kralle",
+"start": 2.056,
+"end": 2.355
+},
+{
+"word": "los.",
+"start": 2.43,
+"end": 3.028
+}
+],
+"end": 3.0530000000000004
+},
+{
+"id": "s2",
+"start": 3.0530000000000004,
+"words": [
+{
+"word": "Das",
+"start": 3.103,
+"end": 3.178
+},
+{
+"word": "liegt",
+"start": 3.252,
+"end": 3.402
+},
+{
+"word": "oft",
+"start": 3.477,
+"end": 3.626
+},
+{
+"word": "nicht",
+"start": 3.701,
+"end": 3.925
+},
+{
+"word": "an",
+"start": 4.0,
+"end": 4.075
+},
+{
+"word": "dir.",
+"start": 4.262,
+"end": 4.636
+}
+],
+"end": 4.772
+},
+{
+"id": "s3",
+"start": 4.772,
+"words": [
+{
+"word": "In",
+"start": 4.822,
+"end": 4.897
+},
+{
+"word": "der",
+"start": 4.935,
+"end": 4.972
+},
+{
+"word": "Kralle",
+"start": 5.121,
+"end": 5.421
+},
+{
+"word": "sitzt",
+"start": 5.495,
+"end": 5.794
+},
+{
+"word": "eine",
+"start": 5.832,
+"end": 6.019
+},
+{
+"word": "Kupferspule.",
+"start": 6.093,
+"end": 7.065
+}
+],
+"end": 7.165
+},
+{
+"id": "s4",
+"start": 7.165,
+"words": [
+{
+"word": "Fließt",
+"start": 7.215,
+"end": 7.589
+},
+{
+"word": "Strom,",
+"start": 7.664,
+"end": 8.187
+},
+{
+"word": "zieht",
+"start": 8.262,
+"end": 8.411
+},
+{
+"word": "sie",
+"start": 8.486,
+"end": 8.561
+},
+{
+"word": "einen",
+"start": 8.636,
+"end": 8.785
+},
+{
+"word": "Stab",
+"start": 8.86,
+"end": 9.159
+},
+{
+"word": "hoch,",
+"start": 9.234,
+"end": 9.682
+},
+{
+"word": "und",
+"start": 9.757,
+"end": 9.832
+},
+{
+"word": "die",
+"start": 9.907,
+"end": 9.981
+},
+{
+"word": "Finger",
+"start": 10.056,
+"end": 10.355
+},
+{
+"word": "schließen",
+"start": 10.43,
+"end": 10.804
+},
+{
+"word": "sich.",
+"start": 10.841,
+"end": 11.252
+}
+],
+"end": 11.351999999999999
+},
+{
+"id": "s5",
+"start": 11.351999999999999,
+"words": [
+{
+"word": "Viel",
+"start": 11.402,
+"end": 11.626
+},
+{
+"word": "Strom:",
+"start": 11.701,
+"end": 12.187
+},
+{
+"word": "Sie",
+"start": 12.299,
+"end": 12.449
+},
+{
+"word": "packt",
+"start": 12.561,
+"end": 12.748
+},
+{
+"word": "fest",
+"start": 12.822,
+"end": 13.121
+},
+{
+"word": "zu.",
+"start": 13.234,
+"end": 13.421
+}
+],
+"end": 13.594999999999999
+},
+{
+"id": "s6",
+"start": 13.594999999999999,
+"words": [
+{
+"word": "Wenig",
+"start": 13.645,
+"end": 13.944
+},
+{
+"word": "Strom:",
+"start": 14.019,
+"end": 14.542
+},
+{
+"word": "Sie",
+"start": 14.692,
+"end": 14.841
+},
+{
+"word": "streichelt",
+"start": 14.916,
+"end": 15.364
+},
+{
+"word": "nur.",
+"start": 15.402,
+"end": 15.664
+}
+],
+"end": 15.838
+},
+{
+"id": "s7",
+"start": 15.838,
+"words": [
+{
+"word": "Bei",
+"start": 15.888,
+"end": 16.037
+},
+{
+"word": "vielen",
+"start": 16.075,
+"end": 16.262
+},
+{
+"word": "Geräten",
+"start": 16.336,
+"end": 16.785
+},
+{
+"word": "stellt",
+"start": 16.86,
+"end": 17.084
+},
+{
+"word": "der",
+"start": 17.121,
+"end": 17.159
+},
+{
+"word": "Betreiber",
+"start": 17.234,
+"end": 17.682
+},
+{
+"word": "die",
+"start": 17.757,
+"end": 17.832
+},
+{
+"word": "Kraft",
+"start": 17.907,
+"end": 18.131
+},
+{
+"word": "ein.",
+"start": 18.206,
+"end": 18.729
+}
+],
+"end": 18.753999999999998
+},
+{
+"id": "s8",
+"start": 18.753999999999998,
+"words": [
+{
+"word": "Manche",
+"start": 18.804,
+"end": 19.178
+},
+{
+"word": "packen",
+"start": 19.252,
+"end": 19.551
+},
+{
+"word": "erst",
+"start": 19.626,
+"end": 19.85
+},
+{
+"word": "fest",
+"start": 20.037,
+"end": 20.224
+},
+{
+"word": "und",
+"start": 20.299,
+"end": 20.449
+},
+{
+"word": "werden",
+"start": 20.523,
+"end": 20.748
+},
+{
+"word": "dann",
+"start": 20.785,
+"end": 20.972
+},
+{
+"word": "schwächer.",
+"start": 21.047,
+"end": 21.495
+}
+],
+"end": 21.669999999999998
+},
+{
+"id": "s9",
+"start": 21.669999999999998,
+"words": [
+{
+"word": "In",
+"start": 21.72,
+"end": 21.869
+},
+{
+"word": "einer",
+"start": 21.907,
+"end": 22.093
+},
+{
+"word": "amerikanischen",
+"start": 22.206,
+"end": 22.841
+},
+{
+"word": "Anleitung",
+"start": 22.916,
+"end": 23.364
+},
+{
+"word": "stand:",
+"start": 23.551,
+"end": 23.888
+},
+{
+"word": "ein",
+"start": 24.037,
+"end": 24.187
+},
+{
+"word": "fester",
+"start": 24.336,
+"end": 24.636
+},
+{
+"word": "Griff",
+"start": 24.71,
+"end": 25.009
+},
+{
+"word": "auf",
+"start": 25.121,
+"end": 25.234
+},
+{
+"word": "achtzehn",
+"start": 25.383,
+"end": 25.757
+},
+{
+"word": "Spiele.",
+"start": 25.832,
+"end": 26.355
+}
+],
+"end": 26.455
+},
+{
+"id": "s10",
+"start": 26.455,
+"words": [
+{
+"word": "Bei",
+"start": 26.505,
+"end": 26.654
+},
+{
+"word": "schwachem",
+"start": 26.729,
+"end": 27.103
+},
+{
+"word": "Griff",
+"start": 27.178,
+"end": 27.477
+},
+{
+"word": "hilft",
+"start": 27.551,
+"end": 27.776
+},
+{
+"word": "auch",
+"start": 27.813,
+"end": 28.0
+},
+{
+"word": "gutes",
+"start": 28.075,
+"end": 28.374
+},
+{
+"word": "Zielen",
+"start": 28.449,
+"end": 28.748
+},
+{
+"word": "wenig.",
+"start": 28.86,
+"end": 29.383
+}
+],
+"end": 29.52
+},
+{
+"id": "s11",
+"start": 29.52,
+"words": [
+{
+"word": "Deine",
+"start": 29.57,
+"end": 29.794
+},
+{
+"word": "Münze",
+"start": 29.869,
+"end": 30.168
+},
+{
+"word": "hat",
+"start": 30.243,
+"end": 30.318
+},
+{
+"word": "der",
+"start": 30.393,
+"end": 30.467
+},
+{
+"word": "Automat",
+"start": 30.617,
+"end": 30.916
+},
+{
+"word": "noch",
+"start": 31.028,
+"end": 31.14
+},
+{
+"word": "nie",
+"start": 31.215,
+"end": 31.364
+},
+{
+"word": "fallen",
+"start": 31.439,
+"end": 31.664
+},
+{
+"word": "lassen.",
+"start": 31.738,
+"end": 32.336
+}
+],
+"end": 32.786
+}
+]
+}

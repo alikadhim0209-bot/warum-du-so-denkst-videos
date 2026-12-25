@@ -1,0 +1,428 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.12
+   },
+   {
+    "text": "willst",
+    "start": 0.16,
+    "end": 0.44
+   },
+   {
+    "text": "nur",
+    "start": 0.48,
+    "end": 0.6
+   },
+   {
+    "text": "Schwarz",
+    "start": 0.64,
+    "end": 1.04
+   },
+   {
+    "text": "drucken,",
+    "start": 1.12,
+    "end": 1.52
+   },
+   {
+    "text": "der",
+    "start": 1.68,
+    "end": 1.813
+   },
+   {
+    "text": "Drucker",
+    "start": 1.84,
+    "end": 2.24
+   },
+   {
+    "text": "will",
+    "start": 2.36,
+    "end": 2.48
+   },
+   {
+    "text": "Blau.",
+    "start": 2.52,
+    "end": 3.12
+   },
+   {
+    "text": "Ein",
+    "start": 3.36,
+    "end": 3.44
+   },
+   {
+    "text": "Satz",
+    "start": 3.52,
+    "end": 3.76
+   },
+   {
+    "text": "Patronen",
+    "start": 3.88,
+    "end": 4.4
+   },
+   {
+    "text": "kostet",
+    "start": 4.48,
+    "end": 4.8
+   },
+   {
+    "text": "manchmal",
+    "start": 4.88,
+    "end": 5.28
+   },
+   {
+    "text": "mehr",
+    "start": 5.36,
+    "end": 5.6
+   },
+   {
+    "text": "als",
+    "start": 5.72,
+    "end": 5.84
+   },
+   {
+    "text": "der",
+    "start": 5.92,
+    "end": 6
+   },
+   {
+    "text": "Drucker.",
+    "start": 6.08,
+    "end": 6.76
+   },
+   {
+    "text": "Innen",
+    "start": 7.04,
+    "end": 7.36
+   },
+   {
+    "text": "steckt",
+    "start": 7.44,
+    "end": 7.68
+   },
+   {
+    "text": "viel",
+    "start": 7.76,
+    "end": 8
+   },
+   {
+    "text": "Plastik,",
+    "start": 8.08,
+    "end": 8.88
+   },
+   {
+    "text": "ein",
+    "start": 8.96,
+    "end": 9.04
+   },
+   {
+    "text": "dicker",
+    "start": 9.12,
+    "end": 9.28
+   },
+   {
+    "text": "Schwamm",
+    "start": 9.36,
+    "end": 9.76
+   },
+   {
+    "text": "und",
+    "start": 9.84,
+    "end": 10.08
+   },
+   {
+    "text": "manchmal",
+    "start": 10.16,
+    "end": 10.48
+   },
+   {
+    "text": "nur",
+    "start": 10.56,
+    "end": 10.8
+   },
+   {
+    "text": "vier",
+    "start": 10.88,
+    "end": 11.04
+   },
+   {
+    "text": "Milliliter",
+    "start": 11.12,
+    "end": 11.76
+   },
+   {
+    "text": "Tinte,",
+    "start": 11.84,
+    "end": 12.4
+   },
+   {
+    "text": "nicht",
+    "start": 12.48,
+    "end": 12.64
+   },
+   {
+    "text": "mal",
+    "start": 12.72,
+    "end": 12.8
+   },
+   {
+    "text": "ein",
+    "start": 12.88,
+    "end": 12.96
+   },
+   {
+    "text": "Teelöffel.",
+    "start": 13.12,
+    "end": 13.92
+   },
+   {
+    "text": "Hochgerechnet",
+    "start": 14.16,
+    "end": 14.88
+   },
+   {
+    "text": "kostet",
+    "start": 14.92,
+    "end": 15.28
+   },
+   {
+    "text": "ein",
+    "start": 15.36,
+    "end": 15.52
+   },
+   {
+    "text": "Liter",
+    "start": 15.6,
+    "end": 15.92
+   },
+   {
+    "text": "mehrere",
+    "start": 16.08,
+    "end": 16.48
+   },
+   {
+    "text": "tausend",
+    "start": 16.64,
+    "end": 17.04
+   },
+   {
+    "text": "Euro.",
+    "start": 17.2,
+    "end": 17.6
+   },
+   {
+    "text": "Der",
+    "start": 18.08,
+    "end": 18.16
+   },
+   {
+    "text": "Trick:",
+    "start": 18.24,
+    "end": 18.76
+   },
+   {
+    "text": "Der",
+    "start": 18.96,
+    "end": 19.04
+   },
+   {
+    "text": "Drucker",
+    "start": 19.12,
+    "end": 19.52
+   },
+   {
+    "text": "ist",
+    "start": 19.6,
+    "end": 19.76
+   },
+   {
+    "text": "der",
+    "start": 19.8,
+    "end": 19.84
+   },
+   {
+    "text": "Köder.",
+    "start": 20,
+    "end": 20.56
+   },
+   {
+    "text": "Er",
+    "start": 20.72,
+    "end": 20.8
+   },
+   {
+    "text": "wird",
+    "start": 20.853,
+    "end": 20.96
+   },
+   {
+    "text": "oft",
+    "start": 21.08,
+    "end": 21.2
+   },
+   {
+    "text": "billig",
+    "start": 21.28,
+    "end": 21.52
+   },
+   {
+    "text": "verkauft,",
+    "start": 21.6,
+    "end": 22.32
+   },
+   {
+    "text": "manchmal",
+    "start": 22.4,
+    "end": 22.72
+   },
+   {
+    "text": "mit",
+    "start": 22.8,
+    "end": 22.88
+   },
+   {
+    "text": "Verlust.",
+    "start": 22.96,
+    "end": 23.76
+   },
+   {
+    "text": "Verdient",
+    "start": 23.88,
+    "end": 24.24
+   },
+   {
+    "text": "wird",
+    "start": 24.28,
+    "end": 24.4
+   },
+   {
+    "text": "danach,",
+    "start": 24.48,
+    "end": 25.04
+   },
+   {
+    "text": "Patrone",
+    "start": 25.16,
+    "end": 25.68
+   },
+   {
+    "text": "für",
+    "start": 25.76,
+    "end": 25.84
+   },
+   {
+    "text": "Patrone.",
+    "start": 25.92,
+    "end": 26.56
+   },
+   {
+    "text": "Und",
+    "start": 26.96,
+    "end": 27.12
+   },
+   {
+    "text": "ein",
+    "start": 27.2,
+    "end": 27.28
+   },
+   {
+    "text": "Chip",
+    "start": 27.36,
+    "end": 27.6
+   },
+   {
+    "text": "kann",
+    "start": 27.68,
+    "end": 27.92
+   },
+   {
+    "text": "Fremdtinte",
+    "start": 28,
+    "end": 28.64
+   },
+   {
+    "text": "aussperren.",
+    "start": 28.72,
+    "end": 29.6
+   },
+   {
+    "text": "Manche",
+    "start": 29.68,
+    "end": 29.92
+   },
+   {
+    "text": "Geräte",
+    "start": 30,
+    "end": 30.32
+   },
+   {
+    "text": "streiken,",
+    "start": 30.4,
+    "end": 30.96
+   },
+   {
+    "text": "sobald",
+    "start": 31,
+    "end": 31.36
+   },
+   {
+    "text": "eine",
+    "start": 31.4,
+    "end": 31.52
+   },
+   {
+    "text": "Farbe",
+    "start": 31.6,
+    "end": 31.84
+   },
+   {
+    "text": "leer",
+    "start": 31.92,
+    "end": 32.16
+   },
+   {
+    "text": "ist.",
+    "start": 32.32,
+    "end": 32.64
+   },
+   {
+    "text": "Du",
+    "start": 32.8,
+    "end": 32.88
+   },
+   {
+    "text": "kaufst",
+    "start": 32.96,
+    "end": 33.28
+   },
+   {
+    "text": "also",
+    "start": 33.4,
+    "end": 33.52
+   },
+   {
+    "text": "Blau.",
+    "start": 33.6,
+    "end": 34.08
+   },
+   {
+    "text": "Jetzt",
+    "start": 34.24,
+    "end": 34.56
+   },
+   {
+    "text": "fehlt",
+    "start": 34.64,
+    "end": 34.88
+   },
+   {
+    "text": "Gelb.",
+    "start": 34.96,
+    "end": 35.52
+   }
+  ]
+ }
+]

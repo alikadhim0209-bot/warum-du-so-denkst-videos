@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Eine",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "Million",
+    "start": 0.44,
+    "end": 0.8
+   },
+   {
+    "text": "sofort?",
+    "start": 0.92,
+    "end": 1.76
+   },
+   {
+    "text": "Nein,",
+    "start": 1.92,
+    "end": 2.64
+   },
+   {
+    "text": "du",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "nimmst",
+    "start": 2.88,
+    "end": 3.08
+   },
+   {
+    "text": "diesen",
+    "start": 3.12,
+    "end": 3.36
+   },
+   {
+    "text": "einen",
+    "start": 3.52,
+    "end": 3.84
+   },
+   {
+    "text": "Cent.",
+    "start": 3.92,
+    "end": 4.64
+   },
+   {
+    "text": "Denn",
+    "start": 4.693,
+    "end": 4.8
+   },
+   {
+    "text": "der",
+    "start": 4.92,
+    "end": 5.04
+   },
+   {
+    "text": "verdoppelt",
+    "start": 5.2,
+    "end": 5.68
+   },
+   {
+    "text": "sich",
+    "start": 5.76,
+    "end": 5.92
+   },
+   {
+    "text": "jeden",
+    "start": 6,
+    "end": 6.32
+   },
+   {
+    "text": "Tag,",
+    "start": 6.4,
+    "end": 6.96
+   },
+   {
+    "text": "dreißig",
+    "start": 7.08,
+    "end": 7.44
+   },
+   {
+    "text": "Tage",
+    "start": 7.6,
+    "end": 7.84
+   },
+   {
+    "text": "lang.",
+    "start": 7.92,
+    "end": 8.48
+   },
+   {
+    "text": "Zwei,",
+    "start": 8.52,
+    "end": 9.2
+   },
+   {
+    "text": "vier,",
+    "start": 9.4,
+    "end": 9.92
+   },
+   {
+    "text": "acht.",
+    "start": 10.12,
+    "end": 10.64
+   },
+   {
+    "text": "Wie",
+    "start": 10.72,
+    "end": 10.96
+   },
+   {
+    "text": "süß.",
+    "start": 11.04,
+    "end": 11.68
+   },
+   {
+    "text": "An",
+    "start": 11.84,
+    "end": 11.92
+   },
+   {
+    "text": "Tag",
+    "start": 12,
+    "end": 12.16
+   },
+   {
+    "text": "zehn:",
+    "start": 12.24,
+    "end": 12.72
+   },
+   {
+    "text": "gut",
+    "start": 12.88,
+    "end": 13.04
+   },
+   {
+    "text": "fünf",
+    "start": 13.2,
+    "end": 13.44
+   },
+   {
+    "text": "Euro.",
+    "start": 13.52,
+    "end": 14.08
+   },
+   {
+    "text": "An",
+    "start": 14.24,
+    "end": 14.32
+   },
+   {
+    "text": "Tag",
+    "start": 14.4,
+    "end": 14.56
+   },
+   {
+    "text": "zwanzig:",
+    "start": 14.64,
+    "end": 15.44
+   },
+   {
+    "text": "gut",
+    "start": 15.48,
+    "end": 15.76
+   },
+   {
+    "text": "fünftausend.",
+    "start": 15.84,
+    "end": 16.96
+   },
+   {
+    "text": "Der",
+    "start": 17.12,
+    "end": 17.28
+   },
+   {
+    "text": "Koffer",
+    "start": 17.44,
+    "end": 17.76
+   },
+   {
+    "text": "lacht",
+    "start": 17.84,
+    "end": 18
+   },
+   {
+    "text": "dich",
+    "start": 18.08,
+    "end": 18.24
+   },
+   {
+    "text": "aus.",
+    "start": 18.32,
+    "end": 18.8
+   },
+   {
+    "text": "Sogar",
+    "start": 18.96,
+    "end": 19.2
+   },
+   {
+    "text": "an",
+    "start": 19.28,
+    "end": 19.36
+   },
+   {
+    "text": "Tag",
+    "start": 19.48,
+    "end": 19.6
+   },
+   {
+    "text": "siebenundzwanzig",
+    "start": 19.68,
+    "end": 20.48
+   },
+   {
+    "text": "führt",
+    "start": 20.56,
+    "end": 20.8
+   },
+   {
+    "text": "noch",
+    "start": 20.88,
+    "end": 20.96
+   },
+   {
+    "text": "die",
+    "start": 21,
+    "end": 21.04
+   },
+   {
+    "text": "Million.",
+    "start": 21.12,
+    "end": 21.76
+   },
+   {
+    "text": "Einen",
+    "start": 21.92,
+    "end": 22.16
+   },
+   {
+    "text": "Tag",
+    "start": 22.24,
+    "end": 22.4
+   },
+   {
+    "text": "später",
+    "start": 22.48,
+    "end": 22.88
+   },
+   {
+    "text": "ist",
+    "start": 23.04,
+    "end": 23.2
+   },
+   {
+    "text": "sie",
+    "start": 23.28,
+    "end": 23.36
+   },
+   {
+    "text": "geschlagen.",
+    "start": 23.48,
+    "end": 24.24
+   },
+   {
+    "text": "Verdoppelt",
+    "start": 24.32,
+    "end": 24.88
+   },
+   {
+    "text": "wird",
+    "start": 24.933,
+    "end": 25.04
+   },
+   {
+    "text": "ja",
+    "start": 25.12,
+    "end": 25.2
+   },
+   {
+    "text": "immer",
+    "start": 25.28,
+    "end": 25.36
+   },
+   {
+    "text": "der",
+    "start": 25.44,
+    "end": 25.52
+   },
+   {
+    "text": "ganze",
+    "start": 25.6,
+    "end": 25.92
+   },
+   {
+    "text": "Haufen:",
+    "start": 26,
+    "end": 26.64
+   },
+   {
+    "text": "Jeder",
+    "start": 26.72,
+    "end": 26.96
+   },
+   {
+    "text": "Tag",
+    "start": 27.04,
+    "end": 27.28
+   },
+   {
+    "text": "bringt",
+    "start": 27.36,
+    "end": 27.6
+   },
+   {
+    "text": "so",
+    "start": 27.68,
+    "end": 27.76
+   },
+   {
+    "text": "viel",
+    "start": 27.92,
+    "end": 28.16
+   },
+   {
+    "text": "wie",
+    "start": 28.28,
+    "end": 28.4
+   },
+   {
+    "text": "alle",
+    "start": 28.48,
+    "end": 28.64
+   },
+   {
+    "text": "davor",
+    "start": 28.72,
+    "end": 29.04
+   },
+   {
+    "text": "zusammen.",
+    "start": 29.12,
+    "end": 29.84
+   },
+   {
+    "text": "An",
+    "start": 29.92,
+    "end": 30
+   },
+   {
+    "text": "Tag",
+    "start": 30.12,
+    "end": 30.24
+   },
+   {
+    "text": "dreißig:",
+    "start": 30.32,
+    "end": 31.04
+   },
+   {
+    "text": "über",
+    "start": 31.12,
+    "end": 31.44
+   },
+   {
+    "text": "fünf",
+    "start": 31.6,
+    "end": 31.84
+   },
+   {
+    "text": "Millionen.",
+    "start": 31.92,
+    "end": 32.72
+   },
+   {
+    "text": "Nur",
+    "start": 32.88,
+    "end": 33.12
+   },
+   {
+    "text": "schafft",
+    "start": 33.28,
+    "end": 33.52
+   },
+   {
+    "text": "das",
+    "start": 33.6,
+    "end": 33.84
+   },
+   {
+    "text": "keine",
+    "start": 33.92,
+    "end": 34.16
+   },
+   {
+    "text": "echte",
+    "start": 34.24,
+    "end": 34.48
+   },
+   {
+    "text": "Geldanlage.",
+    "start": 34.56,
+    "end": 35.36
+   },
+   {
+    "text": "Und",
+    "start": 35.6,
+    "end": 35.76
+   },
+   {
+    "text": "du?",
+    "start": 35.88,
+    "end": 36.16
+   },
+   {
+    "text": "Hast",
+    "start": 36.32,
+    "end": 36.56
+   },
+   {
+    "text": "an",
+    "start": 36.64,
+    "end": 36.72
+   },
+   {
+    "text": "Tag",
+    "start": 36.84,
+    "end": 36.96
+   },
+   {
+    "text": "siebenundzwanzig",
+    "start": 37.04,
+    "end": 37.68
+   },
+   {
+    "text": "getauscht.",
+    "start": 37.76,
+    "end": 38.56
+   }
+  ]
+ }
+]
