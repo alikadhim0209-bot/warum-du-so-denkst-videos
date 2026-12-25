@@ -15,7 +15,7 @@ FOLGE = [
   ('DREHT', 0, 0.0), ('schluss', 0, 0.55), ('schluss', 1, 0.50), ('GESICHT', 0, 0.10), ('schluss', 2, 0.10),
   ('BODEN', 0, 0.55),                      # die echte Hand unter deinem Bett, darueber die Schlusstafel
 ]
-EXTRA = dict(VIB1=1.5, PINSEL=1.2, LAECHELN=1.0, VIB2=1.0, GELESEN=1.5, TIPPT=1.9, KNARZ=1.0, NICHTS=1.1, SCHNITTE=2.1, DREHT=.7, GESICHT=1.25, BODEN=3.6)
+EXTRA = dict(VIB1=1.5, PINSEL=1.2, LAECHELN=1.0, VIB2=1.0, GELESEN=1.5, TIPPT=1.9, KNARZ=1.0, NICHTS=1.1, SCHNITTE=2.1, DREHT=.7, GESICHT=1.25, BODEN=4.1)
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "nachricht": "highpass=f=300,lowpass=f=3400", "jule": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "schluss": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = .8
 PRAE = 'selfie-'

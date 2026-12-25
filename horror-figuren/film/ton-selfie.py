@@ -78,7 +78,7 @@ LI = w('E7', 6, .02); tipp(LI, .07); schlag(LI, .55); S(LI - .05, 'schreck', .10
 S(a('D1', -.4), 'stoff', .09, 0, von=.3, bis=1.5, aus=.4); S(a('D1', .2), 'atem_frau', .05, .3, 'decke', von=2.6, bis=4.2, hi=2200, ein=.1, aus=.3)
 # ---- Schnitte: Jule unter der Decke
 for i in range(6): tipp(a('SCHNITTE', .06 + i*.12), .04)
-for q in (0, .85, 1.75): S(a('SCHNITTE', q), 'foto_druck_1', .06, 0, None, von=None, bis=.22, aus=.08)
+for q in (0, .75, 1.22): S(a('SCHNITTE', q), 'foto_druck_1', .06, 0, None, von=None, bis=.22, aus=.08)
 S(w('E8', 3, -.1), 'stoff', .15, .2, von=.2, bis=1.5, aus=.3); S(w('E8', 7, -.4), 'stoff', .12, .2, von=1.0, bis=2.2, aus=.3)
 S(a('DREHT', .0), 'atem_frau', .08, .1, von=2.6, bis=3.4, tempo=1.2, ein=.1, aus=.2)
 # ---- weiche Uebergaenge: leiser Stoff statt voelliger Stille, unter der Decke Stoff und Jules flacher Atem

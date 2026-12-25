@@ -144,10 +144,26 @@ def jule():        # Ende 20, klein und kraeftig, dichte dunkle Locken bis zum K
     f.haar(dict(pony=44, seite=2, hinten=-34, farbe='#2c1a13', wild=.4, dicke=.10, stirn=38)); locken(f, '#3d241a'); leberfleck(f, seite=-1, r=.034, hoch=1.22, winkel=30, wange=True)
     f.kleid('toigo_wool_pants', ['#6d7180']); f.weg |= set(np.where(region(f, 'Hips', 'LeftUpLeg', 'RightUpLeg', ab=.7))[0].tolist()); f.huelle(lambda V: (armmaske(f, V, .60) | rumpf(f, V)) & (V[:, 1] < f.g('Neck')[1] - .02), lambda P: .17 + .16*glattstufe(-P[:, 1], -f.g('Hips')[1] - .5, -f.g('Hips')[1] + .4), '#1f5a44', glatt=6, falten=.05); borte(f, f.teile['kleidung'][-1], hexc('#d8e2cf'), .038); return f
 SECHS = {'LeftHandSechs1': 'mixamorig:LeftHand', 'LeftHandSechs2': 'LeftHandSechs1', 'LeftHandSechs3': 'LeftHandSechs2'}
+def elfenbein(f):
+    """Fingernagelzaehne einheitlich elfenbein, Rosa nur am Nagelbett. Keine aufgesetzte Falte auf der Wange, die Beule selbst bleibt. Fingerkuppen dahinter dunkel"""
+    f.teile.pop('ekelstoff', None); n = 9*15; z = 0
+    for t in f.teile['mund']:
+        C = np.array(t.C, float)
+        if len(C) > 2*n and len(C) < 2*n + 90:   # nagel(): Rueckseite und Vorderseite je 9 x 15 Punkte, dann das Nagelbett
+            z += 1; tief = .62 if z <= 12 else 1   # erst die hintere, dann die vordere Lage
+            for j in range(15):
+                for i in range(9):
+                    x = i/4 - 1; y = j/14; c = hexc('#fff0c8')*(1 - .10*max(0, .35 - y)/.35); c = hexc('#c9706c') if y < .06 + .05*x*x else hexc('#fffbea') if y < .27 - .12*x*x else c
+                    if abs(x) > .93: c = c*.80
+                    C[n + j*9 + i] = c*tief; C[j*9 + i] = c*.45
+            t.C = np.clip(C, 0, 1)
+        elif len(C) == 14*9 + 30: t.C = C*.5
+    k = [i for i, t in enumerate(f.teile['mund']) if len(t.C) == 14*9 + 30][:6]   # die vorderste Reihe Fingerkuppen lag vor den Zaehnen und las sich als rosa Zaehne
+    f.teile['mund'] = [t for i, t in enumerate(f.teile['mund']) if i not in k]
 def freundin(rot, sechs, monster=False):
     f = Figur(dict(name='Du' if sechs else 'Die Freundin', knochen=SECHS if sechs else {}, makro=dict(gender=0, age=.47, muscle=.4, weight=.34, height=.60), farben=dict(haut='#ecc7ae', lippe='#c26a6c', wange='#e79d8c', ringstark=0, **(dict(nagel='#b80f20') if rot else dict(nagel='#edbfae', nagelrand='#f7ebe0')))))
     f.striche_gesicht(jung=1, wimpern=4, form='gerade', brauen=.05, braue='#a37a44').augen(rp=.14, ri=.44, iris='#5f86a0').mund(zahn='#f6f1e6')
-    if monster: ekel(f, 'naegel', 7)
+    if monster: ekel(f, 'naegel', 7); elfenbein(f)
     f.haar(dict(pony=36, seite=2, hinten=-34, farbe='#b8924f', wild=.1, dicke=.05, stirn=34)); glatthaar(f, '#d8b26a')
     f.kleid('toigo_wool_pants', ['#c9952c']); pyjama(f, '#d39a22', '#b07c14', '#f2e6c8'); return sechster(f) if sechs else f
 @sf
