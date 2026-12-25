@@ -70,6 +70,8 @@ def buehne(s=5., mitte=(0, 0, 0), key=1., fuell=.8, karten=True, **k):
     if karten:
         for ort, gr, st in (((-1.5, -2.0, .9), (.28, 2.4), 7.), ((1.9, -1.5, .3), (.18, 2.2), 4.5), ((0, -.6, 2.6), (2.2, .5), 4.), ((0, 3.2, 1.3), (5., 1.7), 1.7)):
             o = bpy.data.objects.new('karte', bpy.data.meshes.new('karte')); w, h = gr[0]*s/2, gr[1]*s/2; o.data.from_pydata([(-w, -h, 0), (w, -h, 0), (w, h, 0), (-w, h, 0)], [], [(0, 1, 2, 3)]); o.data.materials.append(licht(f'karte{st}', '#fff6e6', st)); bpy.context.scene.collection.objects.link(o); o.location = c+Vector(ort)*s; o.rotation_euler = (c-o.location).to_track_quat('Z', 'Y').to_euler(); o.visible_camera = False; o.visible_diffuse = False; o.visible_shadow = False
+def karte(ort, ziel, gr, st):
+    w, h = gr[0]/2, gr[1]/2; o = kern._mesh('karte', [(-w, -h, 0), (w, -h, 0), (w, h, 0), (-w, h, 0)], [(0, 1, 2, 3)], licht(f'karte{st}', '#fff3df', st)); o.location = ort; o.rotation_euler = (Vector(ziel)-Vector(ort)).to_track_quat('Z', 'Y').to_euler(); o.visible_camera = o.visible_diffuse = o.visible_shadow = False; return o
 def tisch(z, r=9., m='tisch', loc=(0, 0)): return dreh([(0, -.8), (r-.3, -.8), (r, -.6), (r, -.22), (r-.22, 0), (0, 0)], G(m), 160, 'tisch', (loc[0], loc[1], z))
 # ================================================================= the bar
 def umriss(l, b, r, n=14):                     # rounded rectangle, ccw
@@ -173,12 +175,12 @@ def kamsprung(cam, f, N, a, b, lens):            # hard cut inside the shot
                 for q in c.keyframe_points: q.interpolation = 'CONSTANT' if abs(q.co.x-(f-1)) < .5 else 'SINE'
 # ================================================================= shots
 def s1(t):          # upright bar, the wire runs through it from top to bottom, the front half tips over: grey
-    buehne(6., (0, 0, 0)); i, g = t.wort('innen'), t.wort('grau')
-    hi = leg(teil(True, ((0, 0, 0), (0, 0, 1)), False)); vo = leg(teil(True, ((0, 0, .075), (0, 0, -1)))); stehend(hi); stehend(vo)
-    P = umriss(L+.012, B+.012, .42); n = len(P); fu = kern._mesh('naht', [(-y, .004-.083*k, x) for k in (0, 1) for x, y in P], [(j, (j+1) % n, n+(j+1) % n, n+j) for j in range(n)], G('gold')); base = np.array([v.co[:] for v in fu.data.vertices])
+    buehne(6., (0, 0, 0)); karte((15, -7.5, 5), (0, 0, 1), (7, 13), 1.9); karte((13, -9, -7), (0, 0, -2), (5, 5), 1.1); i, g = t.wort('innen'), t.wort('grau')
+    hi = leg(teil(True, ((0, 0, 0), (0, 0, 1)), False)); vo = leg(teil(True, ((0, 0, .11), (0, 0, -1)))); stehend(hi); stehend(vo)
+    du = kern._mesh('spalt', [(-y*.985, -y0, x*.99) for y0 in (.01, .10) for x, y in umriss(L, B, .42)], [tuple(range(60))[::-1], tuple(range(60, 120))]+[(j, (j+1) % 60, 60+(j+1) % 60, 60+j) for j in range(60)], mat('spaltdunkel', '#191307', .9)); P = umriss(L+.003, B+.003, .42); n = len(P); fu = kern._mesh('naht', [(-y*(1-.0034*k), .004-.118*k, x*(1-.0034*k)) for k in (0, 1) for x, y in P], [(j, (j+1) % n, n+(j+1) % n, n+j) for j in range(n)], G('gold'), False); base = np.array([v.co[:] for v in fu.data.vertices])
     dr = gruppe(draht_bauen()); weg = lambda f: 3.55-7.9*(sm(-14, i-2, f)-sm(-14, i-2, 1))/(1-sm(-14, i-2, 1))
     def lauf(f):
-        z = weg(f); V = base.copy(); V[:, 2] = np.minimum(V[:, 2], z); fu.data.vertices.foreach_set('co', V.astype('f4').ravel()); fu.data.update(); fu.hide_render = f > i-3; dr.location = (.35*math.sin(f*1.9), -.037, z)
+        z = weg(f); V = base.copy(); V[:, 2] = np.minimum(V[:, 2], z); fu.data.vertices.foreach_set('co', V.astype('f4').ravel()); fu.data.update(); fu.hide_render = f > i-3; du.hide_render = f > i-2; dr.location = (.35*math.sin(f*1.9), -.055, z)
     jedes(lauf); sichtbar(alle(dr), 1, i+1)
     A = gruppe([], (0, -.03, -4.0)); vo.parent = A; vo.matrix_parent_inverse = Matrix.Translation((0, .03, 4.0)); key(A, 'rotation_euler', [(1, (0, 0, 0)), (i-2, (0, 0, 0)), (g+1, (math.radians(104), 0, 0)), (g+4, (math.radians(98), 0, 0)), (g+7, (math.radians(104), 0, 0))], 'rein')
     sp = random.Random(4)
@@ -186,7 +188,7 @@ def s1(t):          # upright bar, the wire runs through it from top to bottom, 
         c = kugel(sp.uniform(.03, .06), m=G('goldrelief'), gr=(1, .5, 1.6), sub=1); f0 = 1+q; sd = sp.choice((-1, 1)); vx, vy = sd*sp.uniform(.04, .12), -sp.uniform(.02, .12)
         for f in range(f0, f0+15): d = f-f0; c.location = (sd*2.0+vx*d, vy*d, weg(f0)+.05*d-.022*d*d); c.rotation_euler = (d*.8, d*.5, 0); c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_euler', frame=f)
         sichtbar([c], f0, f0+14)
-    W = gruppe([hi, A, fu, dr]); key(W, 'rotation_euler', [(1, (0, math.radians(-7), math.radians(37))), (i, (0, math.radians(-5), math.radians(24))), (g+3, (0, math.radians(-2), math.radians(5))), (t.N, (0, math.radians(-2), math.radians(1)))])
+    W = gruppe([hi, A, fu, dr, du]); key(W, 'rotation_euler', [(1, (0, math.radians(-7), math.radians(37))), (i, (0, math.radians(-5), math.radians(24))), (g+3, (0, math.radians(-2), math.radians(5))), (t.N, (0, math.radians(-2), math.radians(1)))])
     kamera([(1, (1.0, -17.2, 2.2), (0, 0, -.35)), (i, (.6, -16.6, 1.8), (0, 0, -.45)), (g+3, (.1, -17.2, 1.2), (0, 0, -.75)), (t.N, (0, -16.3, 1.0), (0, 0, -.35))], 62)
 def s2(t):          # exploded: two golden shells, grey core between
     buehne(6.5, (0, 0, 0)); a, w = t.wort('Gold'), t.wort('Wolfram')
