@@ -592,7 +592,7 @@
    "set": "buero",
    "variant": "buero",
    "focus": "viktor",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "front",
    "height": "augen",
    "move": "ruhig",
@@ -651,9 +651,9 @@
        "over": {
         "arm_R": {
          "at": [
-          -0.05,
-          -0.42,
-          -0.02
+          -0.14,
+          -0.43,
+          0.0
          ]
         }
        }
@@ -677,8 +677,8 @@
       "arm_R": {
        "at": [
         -0.12,
-        -0.3,
-        -0.17
+        -0.32,
+        -0.04
        ]
       }
      }
@@ -970,7 +970,8 @@
       {
        "line": "l22",
        "word": 2,
-       "emotion": "strahlt"
+       "emotion": "strahlt",
+       "staerke": 1.2
       }
      ]
     }
