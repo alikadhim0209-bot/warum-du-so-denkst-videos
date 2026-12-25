@@ -4,3 +4,5 @@ cache/work/
 out/
 __pycache__/
 *.blend1
+_*.png
+cache/gfx/
