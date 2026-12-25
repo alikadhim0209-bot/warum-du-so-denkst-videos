@@ -3,7 +3,7 @@
 Kurzer Film (1:30), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. Sendetermin 1.1. um 18 Uhr. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Noch nichts eingeplant oder hochgeladen.
 
 ## Titelbild (Bild ohne Text, zwei Vorschläge)
-1. `titelbilder/fotoautomat-1.jpg`: Jana und Pia lachen in die Kamera, hinter ihnen steht die Gestalt mit den vier Gesichtern. **Empfehlung**, weil man sofort versteht, worum es geht.
+1. `titelbilder/fotoautomat-1.jpg`: Das Foto, auf dem die Gestalt mit den vier Gesichtern direkt zwischen Jana und Pia steht. **Empfehlung**, weil man sofort versteht, worum es geht.
 2. `titelbilder/fotoautomat-2.jpg`: Beide Fotostreifen nebeneinander, die Gestalt kommt von Bild zu Bild näher.
 
 Falls Schrift dazu soll: „WER IST DAS?“
