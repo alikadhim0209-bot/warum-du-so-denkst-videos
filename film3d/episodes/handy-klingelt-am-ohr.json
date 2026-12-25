@@ -894,7 +894,7 @@
      1.68
     ],
     [
-     1.78,
+     1.735,
      2.55,
      1.63
     ],
@@ -1013,7 +1013,12 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "erleichtert",
-     "look": "karim"
+     "look": "karim",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
     },
     {
      "key": "karim",
@@ -1021,7 +1026,12 @@
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "freundlich",
-     "look": "jonas"
+     "look": "jonas",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
     }
    ],
    "sfx": [],
@@ -1037,7 +1047,7 @@
      -0.35,
      1.0
     ],
-    2.35,
+    2.6,
     5.6
    ]
   },
