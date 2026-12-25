@@ -69,3 +69,6 @@ Nur das Video ist neu, Texte und Zeiten gleich. Dateigrößen bei Metricool stim
 | Station vier ganz YouTube / TikTok | 485951444 / 485951580 | -3484352609457648637 / -6187670989658043852 | wie oben |
 
 Fundlisten in `pruefung/`.
+
+## Für die Zusammenschnitte (7.1. und 13.1.)
+„Zimmer 13“ nur in der Fassung bb2a83c nehmen (Zweig claude/horrorfilm-hotel, echte Geräusche). Dort sind Musik, tiefe Akzente, Grundrauschen, Anstieg am Schluss und Besetztzeichen noch berechnet, bei „Der letzte Schaffner“ Streicher, Spieluhr, Gong und Telefontöne. Das vor dem Einbau durch ElevenLabs-Geräusche oder die Musik des Nutzers ersetzen (Regel: keine eigenen Geräusche).

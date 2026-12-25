@@ -106,6 +106,7 @@ Wörtlich: „Achte bei den nächsten Videos drauf, dass wenn jemand zum Beispie
 - Rund 2 Minuten, 9:16, 1080 × 1920, deutsch. Erster Satz fesselt, dann Spannung im Dialog, Wendung ganz am Ende.
 - Erfundene Geschichte, nie als echter Fall ausgeben. Keine geschützten Figuren.
 - Ton rund −14 bis −16 LUFS, Spitze unter −1 dBTP, Sprache immer gut verständlich.
+- Ton im fertigen Video immer mit 320k speichern und die Spitze **am fertigen Video** messen, nicht nur an der Mischung: Mit 192 bis 256k übersteuerte „Zimmer 13“ bei harten Klangeinsätzen bis 0 dB (25.12.).
 - **Nur Klänge von ElevenLabs (`klaenge/`) oder aus den Dateien des Nutzers (`klaenge-nutzer/`), beide im privaten Repo.** Nichts selbst erzeugen: keine Sinustöne, kein Rauschen, keine berechnete Musik. Erlaubt ist nur Nachbearbeitung echter Aufnahmen (Hall, Filter, Blenden, Tonhöhe). Vorlage: `film/ton-klassentreffen.py`.
 - **Hintergrund leise:** Musik und Raum mindestens 18 dB unter den Stimmen, in Sprechpausen mindestens 14 dB darunter. Die ersten 15 Sekunden besonders ruhig und weich eingeblendet. Laut dürfen nur gewollte Schreckmomente sein.
 - **Kein durchlaufendes Rauschen:** Regen, Meer, Wind und Funk nur kurz und wenn das Bild sie zeigt, nicht als Teppich unter den Gesprächen.

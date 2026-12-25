@@ -30,5 +30,5 @@ for i,S in enumerate(P['teile'],1):
     m=len(S); c+=['-i',f'{a}-m{i}.png','-i',f'{a}-e{i}.png']
     f+=f"{k}concat=n={m}:v=1:a=1[v][a];[v]setpts=N/({24*T:.6f}*TB),fps={24*T:.6f}"+(f",tpad=stop_mode=clone:stop_duration={e}" if e else '')+f"[p];[p][{m}:v]overlay=enable='lt(t,{D:.3f}){W}'[q];"
     f+=f"[q][{m+1}:v]overlay=enable='gte(t,{D:.3f})*{1 if e else 0}',format=yuv420p[o];[a]atempo={T},"+(f"afade=t=out:st={D+.1:.3f}:d={e-.1:.3f}" if N else f"afade=t=out:st={D-.25:.3f}:d=0.25,apad=pad_dur={e}" if e else 'anull')+"[ao]"
-    c+=['-filter_complex',f,'-map','[o]','-map','[ao]','-t',f'{D+e:.3f}','-c:v','libx264','-preset','faster','-crf','19','-maxrate','4000k','-bufsize','8000k','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart',f'{a}-teil{i}.mp4']
+    c+=['-filter_complex',f,'-map','[o]','-map','[ao]','-t',f'{D+e:.3f}','-c:v','libx264','-preset','faster','-crf','19','-maxrate','4000k','-bufsize','8000k','-c:a','aac','-b:a','320k','-ar','48000','-movflags','+faststart',f'{a}-teil{i}.mp4']
     subprocess.run(c,check=True); print(i,round(D+e,2),flush=True)
