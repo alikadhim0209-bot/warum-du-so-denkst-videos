@@ -50,3 +50,5 @@ somerton=dict(film='somerton',v=1,mus='d',titel='Der Somerton-Mann, 1948',haken=
 
 from kurz_spec2 import S2
 S.update(S2)
+from kurz_spec3 import S3
+S.update(S3)
