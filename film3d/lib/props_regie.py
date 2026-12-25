@@ -8,9 +8,10 @@ import props as p, props_gfx as G, props_texte as X, props_dinge as D
 from props import MB, lay, onpt, make, graphic, rx, ry, rz
 ORT = dict(hand='holz', holztisch='holz', cafetisch='cafe', kassenband='kasse', kueche='kueche', schreibtisch='schreibtisch', wand='wand')
 WER = dict(lena=('frau', '#6f4a42'), ruth=('oma', '#5f6e66'), viktor=('opa', '#23262e'), karim=('mann', '#2f4448'), jonas=('mann', '#4d4c38'), emil=('kind', '#8c3f36'), falk=('opa', '#23262e'), fremder=('mann', '#3a3c42'))
+MANTEL = dict(WER, lena=('frau', '#91775d'), ruth=('oma', '#4c252b'), karim=('mann', '#474647'))      # sleeves of the street coats (cast.py), for shots outdoors: d['aussen']
 STILLE = {}
 def wer(S, d, std='lena'):
-    n = d.get('wer') or next((k for k in WER if k in str(d.get('hand', '')).lower()), None) or std; return WER[n]
+    n = d.get('wer') or next((k for k in WER if k in str(d.get('hand', '')).lower()), None) or std; return (MANTEL if d.get('aussen') else WER)[n]
 def hand(c, wrist, dir, palm, w, **k): from props_hand import hand as H; return H(c, wrist, dir, palm, who=w[0], sleeve=w[1], **k)
 def ding(n, x=0., y=0., z=0., yaw=0., flat=False, lift=0., **k): return lay(D.ding(n, **k) if n in D.DINGE else make(n, **k), x, y, z, yaw=yaw, flat=flat, lift=lift)
 def kam(S, t, width, pitch, yaw=0., lens=85, blur=.16, roll=0.): S.cam([float(q) for q in t], width/S.z, S.o['winkel'] or pitch, S.o['dreh'] or yaw, lens, S.o['unsch'] or blur, roll=roll)
@@ -154,7 +155,7 @@ def rez(*ids):
         return fn
     return f
 B = 'bank-anruf-schreibtisch/'; Q = 'bestes-restaurant-gibt-es-nicht/'; K = 'bild-ueber-dem-klo/'; M = 'brief-im-mantelfutter/'; V = 'da-ist-kein-vogel/'; SC = 'das-schild-am-schalstand/'; J = 'der-junge-der-klingelt/'; E = 'elf-sekunden-bonus/'; FK = 'falscher-kommissar-zimmer-214/'; FO = 'fotos-auf-dem-einkaufszettel/'; HH = 'halbe-halbe-sechs-steaks/'; HK = 'handy-klingelt-am-ohr/'; KU = 'kuckuck-im-hotelfoto/'; LA = 'laptop-bleibt-im-buero/'; LK = 'letzter-klick-chef/'; MI = 'miete-nie-angekommen/'; PA = 'papa-luegt-jeden-tag/'; RM = 'reichster-mann-eine-aktie/'; TG = 'trading-guru-erster-mai/'; VE = 'vier-euro-achtzig/'; VK = 'vier-kekse-tisch-acht/'; ZV = 'zwei-vier-acht-ein-nein/'; ZW = 'zweiundzwanzig-jahre/'; ZT = 'zwoelf-tassen-niemand-kommt/'
-WERS = {B: 'ruth', Q: 'jonas', K+'s18': 'viktor', V+'s6': 'viktor', V+'s10': 'emil', FK: 'ruth', FO+'s9': 'karim', HH+'s5': 'jonas', HH+'s13': 'lena', HH+'s20': 'karim', HK+'s2': 'lena', HK+'s21': 'lena', HK+'s11': 'karim', KU: 'lena', MI+'s7': 'lena', MI+'s11': 'viktor', MI+'s15': 'lena', MI+'s20': 'ruth', RM: 'jonas', TG+'s9': 'jonas', VK: 'viktor', J+'s5': 'emil', M: 'lena', LK+'s1': 'viktor', LK+'s3': 'viktor', LK+'s14': 'lena', LK+'s22': 'lena', HK+'s7': 'lena', VE+'s21': 'jonas', ZT+'s10': 'karim', KU+'s17': 'lena', M+'s11': 'lena'}
+WERS = {SC+'s9': 'lena', B: 'ruth', Q: 'jonas', K+'s18': 'viktor', V+'s6': 'viktor', V+'s10': 'emil', FK: 'ruth', FO+'s9': 'karim', HH+'s5': 'jonas', HH+'s13': 'lena', HH+'s20': 'karim', HK+'s2': 'lena', HK+'s21': 'lena', HK+'s11': 'karim', KU: 'lena', MI+'s7': 'lena', MI+'s11': 'viktor', MI+'s15': 'lena', MI+'s20': 'ruth', RM: 'jonas', TG+'s9': 'jonas', VK: 'viktor', J+'s5': 'emil', M: 'lena', LK+'s1': 'viktor', LK+'s3': 'viktor', LK+'s14': 'lena', LK+'s22': 'lena', HK+'s7': 'lena', VE+'s21': 'jonas', ZT+'s10': 'karim', KU+'s17': 'lena', M+'s11': 'lena'}
 # --- vier-kekse
 @rez(VK+'s4', VK+'s8', VK+'s10', VK+'s17')
 def _(S, d):
@@ -315,7 +316,7 @@ def _(S, d): lay(D.ding('schal', seed=2, schief=1., farbe='#2a4468'), 0, .01, fl
 @rez(SC+'s19')
 def _(S, d): img = graphic('pappschild', text='30 Winter, 30 Schals\nfür meinen Mann.\nBlau wie seine Augen.\nEr friert nicht mehr.\nAber Sie vielleicht.', w=1500, h=1500, handschrift='ruth'); gehalten_schild(S, img, .30, d)
 def gehalten_schild(S, img, w, d):
-    sz = groesse(img, w); o = make('schild', img=img, w=sz[0], h=sz[1]); o.matrix_world = Matrix.Translation((0, -.02, .16)) @ Matrix.Rotation(math.radians(-10), 4, 'X'); bpy.context.view_layer.update(); W_ = wer(S, d, 'ruth'); R3 = o.matrix_world.to_3x3(); g = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: g(.088, -.020, -.004), 2: g(.080, .014, .030), 3: g(.100, .014, .032), 4: g(.118, .014, .026)}, g(.128, -.006, -.110), v(-.22, 0, 1), v(-.25, -1, .1), W_, curl={5: (0, 40, 50, 30)}); import props_insert as I; schale(S, 6, 0, .28, je=2); t = g(0, -.005, sz[1]/2-.045); kam(S, t, w*1.06, 12, 0, 70, .08)
+    sz = groesse(img, w); o = make('schild', img=img, w=sz[0], h=sz[1]); o.matrix_world = Matrix.Translation((0, -.02, .16)) @ Matrix.Rotation(math.radians(-10), 4, 'X'); bpy.context.view_layer.update(); W_ = wer(S, d, 'ruth'); R3 = o.matrix_world.to_3x3(); g = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: g(.088, -.020, -.004), 2: g(.080, .014, .030), 3: g(.100, .014, .032), 4: g(.118, .014, .026)}, g(.128, -.006, -.110), v(-.22, 0, 1), v(-.25, -1, .1), W_, curl={5: (0, 40, 50, 30)}); t = g(0, -.005, sz[1]/2-.045); kam(S, t, w*1.06, 12, 0, 70, .08)
 @rez(SC+'s22')
 def _(S, d): lay(D.ding('schal', seed=2, schief=1., farbe='#2a4468', tile=.055), 0, .01, flat=False, yaw=-5); flach(S, (.030, .020), wer(S, d, 'ruth'), z=.036); kam(S, (-.010, .008, .036), .180, 52, 0, 85, .10)
 # --- junge
@@ -574,6 +575,7 @@ def bau(S, kind, d, id=None):
     if id:
         w = WERS.get(id) or WERS.get(id.split('/')[0]+'/')
         if w and not d.get('wer') and not (d.get('hand') and any(k in str(d['hand']).lower() for k in WER)): d['wer'] = w
+        if id.startswith(SC): d['aussen'] = 1
     f = R.get(id) or KINDER.get(kind)
     if f is None: raise KeyError(f'insert {kind!r}: no direction')
     return f(S, d)

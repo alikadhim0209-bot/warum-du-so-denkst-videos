@@ -127,7 +127,7 @@ def plates(e, only, res=720, spp=24):
         if s['type'] == 'insert' or (only and s['id'] not in only): continue
         k = key_of(s)
         if os.path.exists(f'{W}/plates/{k}.json') and not FORCE: continue
-        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ())+((json.dumps(s['dinge']),) if s.get('dinge') else ())+((json.dumps(s['weg']),) if s.get('weg') else ())+((s['wandbild'],) if s.get('wandbild') else ()), {})[k] = s
+        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ())+((json.dumps(s['dinge']),) if s.get('dinge') else ())+((json.dumps(s['weg']),) if s.get('weg') else ())+((s['wandbild'],) if s.get('wandbild') else ())+((s['ware'],) if s.get('ware') else ()), {})[k] = s
     for g, D in G.items():
         common.reset(); t = time.time(); m, S = build_set(next(iter(D.values()))); sc = bpy.context.scene; print('SET', g, round(time.time()-t), 's', flush=True)
         exp = grade(sc, next(iter(D.values())), S.get('exposure', 0)); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()

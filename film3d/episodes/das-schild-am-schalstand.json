@@ -354,7 +354,7 @@
    "set": "altstadt",
    "variant": "tag",
    "focus": "ruth",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "links",
    "height": "augen",
    "move": "rein",
@@ -383,7 +383,7 @@
    "variant": "tag",
    "focus": "lena",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -406,12 +406,7 @@
    ],
    "sfx": [],
    "note": "Lena bleibt als Erste stehen und fragt, ehrlich neugierig. Über Ruths Schulter gesehen, blaue Schals zwischen beiden.",
-   "ware": "schild",
-   "schulter": [
-    0.75,
-    0.31,
-    -0.05
-   ]
+   "ware": "schild"
   },
   {
    "id": "s7",
@@ -447,7 +442,21 @@
    "sfx": [],
    "note": "Ruth ist überrascht, dann wird ihr Gesicht weich. Mit dieser Frage hat sie nicht gerechnet.",
    "partner": "kunde",
-   "ware": "schild"
+   "ware": "schild",
+   "kamera": [
+    [
+     1.52,
+     2.665,
+     1.461
+    ],
+    [
+     1.462,
+     3.7026,
+     1.39
+    ],
+    0.5,
+    4.0
+   ]
   },
   {
    "id": "s8",
@@ -634,7 +643,7 @@
    "variant": "tag",
    "focus": "ruth",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -657,12 +666,7 @@
    ],
    "sfx": [],
    "note": "Ruth versteht nicht, warum er zu viel gibt. Blick über Karims Schulter.",
-   "ware": "schals",
-   "schulter": [
-    0.75,
-    0.31,
-    0.04
-   ]
+   "ware": "schals"
   },
   {
    "id": "s14",
@@ -768,7 +772,7 @@
    "variant": "tag",
    "focus": "ruth",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -798,12 +802,7 @@
    ],
    "sfx": [],
    "note": "Lena ist zurück. Ruth fragt sie fassungslos, was auf dem Schild steht.",
-   "ware": "leer",
-   "schulter": [
-    0.75,
-    0.31,
-    0.04
-   ]
+   "ware": "leer"
   },
   {
    "id": "s18",
@@ -849,7 +848,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "schild",
     "variant": "tag",
