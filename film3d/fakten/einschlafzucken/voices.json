@@ -1,0 +1,443 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "schläfst",
+    "start": 0.24,
+    "end": 0.56
+   },
+   {
+    "text": "gerade",
+    "start": 0.64,
+    "end": 0.96
+   },
+   {
+    "text": "ein,",
+    "start": 1.16,
+    "end": 1.6
+   },
+   {
+    "text": "und",
+    "start": 1.72,
+    "end": 1.84
+   },
+   {
+    "text": "plötzlich",
+    "start": 1.92,
+    "end": 2.48
+   },
+   {
+    "text": "fällst",
+    "start": 2.56,
+    "end": 2.88
+   },
+   {
+    "text": "du.",
+    "start": 3,
+    "end": 3.28
+   },
+   {
+    "text": "Ein",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "Ruck,",
+    "start": 3.68,
+    "end": 4.16
+   },
+   {
+    "text": "und",
+    "start": 4.24,
+    "end": 4.32
+   },
+   {
+    "text": "du",
+    "start": 4.4,
+    "end": 4.48
+   },
+   {
+    "text": "liegst",
+    "start": 4.52,
+    "end": 4.8
+   },
+   {
+    "text": "hellwach",
+    "start": 4.96,
+    "end": 5.28
+   },
+   {
+    "text": "im",
+    "start": 5.36,
+    "end": 5.44
+   },
+   {
+    "text": "Bett.",
+    "start": 5.52,
+    "end": 6
+   },
+   {
+    "text": "Das",
+    "start": 6.24,
+    "end": 6.4
+   },
+   {
+    "text": "kennen",
+    "start": 6.44,
+    "end": 6.64
+   },
+   {
+    "text": "die",
+    "start": 6.72,
+    "end": 6.8
+   },
+   {
+    "text": "meisten.",
+    "start": 6.88,
+    "end": 7.36
+   },
+   {
+    "text": "Beim",
+    "start": 7.68,
+    "end": 7.92
+   },
+   {
+    "text": "Einschlafen",
+    "start": 7.96,
+    "end": 8.56
+   },
+   {
+    "text": "werden",
+    "start": 8.64,
+    "end": 8.8
+   },
+   {
+    "text": "deine",
+    "start": 8.88,
+    "end": 9.04
+   },
+   {
+    "text": "Muskeln",
+    "start": 9.12,
+    "end": 9.52
+   },
+   {
+    "text": "locker.",
+    "start": 9.6,
+    "end": 10.16
+   },
+   {
+    "text": "Vermutlich",
+    "start": 10.32,
+    "end": 10.8
+   },
+   {
+    "text": "feuern",
+    "start": 10.88,
+    "end": 11.2
+   },
+   {
+    "text": "dabei",
+    "start": 11.28,
+    "end": 11.44
+   },
+   {
+    "text": "Nerven",
+    "start": 11.52,
+    "end": 11.92
+   },
+   {
+    "text": "im",
+    "start": 12,
+    "end": 12.08
+   },
+   {
+    "text": "Hirnstamm",
+    "start": 12.16,
+    "end": 12.72
+   },
+   {
+    "text": "zur",
+    "start": 12.76,
+    "end": 12.88
+   },
+   {
+    "text": "falschen",
+    "start": 12.96,
+    "end": 13.28
+   },
+   {
+    "text": "Zeit.",
+    "start": 13.36,
+    "end": 14.08
+   },
+   {
+    "text": "Der",
+    "start": 14.16,
+    "end": 14.24
+   },
+   {
+    "text": "Stoß",
+    "start": 14.32,
+    "end": 14.72
+   },
+   {
+    "text": "rast",
+    "start": 14.8,
+    "end": 15.12
+   },
+   {
+    "text": "durchs",
+    "start": 15.16,
+    "end": 15.36
+   },
+   {
+    "text": "Rückenmark",
+    "start": 15.44,
+    "end": 16
+   },
+   {
+    "text": "bis",
+    "start": 16.12,
+    "end": 16.24
+   },
+   {
+    "text": "ins",
+    "start": 16.36,
+    "end": 16.48
+   },
+   {
+    "text": "Bein.",
+    "start": 16.56,
+    "end": 17.12
+   },
+   {
+    "text": "Das",
+    "start": 17.2,
+    "end": 17.28
+   },
+   {
+    "text": "Bein",
+    "start": 17.36,
+    "end": 17.52
+   },
+   {
+    "text": "tritt,",
+    "start": 17.6,
+    "end": 18.16
+   },
+   {
+    "text": "die",
+    "start": 18.24,
+    "end": 18.32
+   },
+   {
+    "text": "Decke",
+    "start": 18.48,
+    "end": 18.72
+   },
+   {
+    "text": "fliegt.",
+    "start": 18.88,
+    "end": 19.36
+   },
+   {
+    "text": "Oft",
+    "start": 19.76,
+    "end": 20.08
+   },
+   {
+    "text": "träumt",
+    "start": 20.16,
+    "end": 20.4
+   },
+   {
+    "text": "dein",
+    "start": 20.44,
+    "end": 20.56
+   },
+   {
+    "text": "Gehirn",
+    "start": 20.64,
+    "end": 20.96
+   },
+   {
+    "text": "den",
+    "start": 21.04,
+    "end": 21.2
+   },
+   {
+    "text": "Sturz",
+    "start": 21.28,
+    "end": 21.6
+   },
+   {
+    "text": "gleich",
+    "start": 21.64,
+    "end": 21.84
+   },
+   {
+    "text": "dazu.",
+    "start": 21.88,
+    "end": 22.52
+   },
+   {
+    "text": "Andere",
+    "start": 22.72,
+    "end": 23.04
+   },
+   {
+    "text": "Idee:",
+    "start": 23.12,
+    "end": 23.52
+   },
+   {
+    "text": "Es",
+    "start": 23.84,
+    "end": 24
+   },
+   {
+    "text": "verwechselt",
+    "start": 24.08,
+    "end": 24.56
+   },
+   {
+    "text": "lockere",
+    "start": 24.64,
+    "end": 25.04
+   },
+   {
+    "text": "Muskeln",
+    "start": 25.12,
+    "end": 25.52
+   },
+   {
+    "text": "mit",
+    "start": 25.6,
+    "end": 25.76
+   },
+   {
+    "text": "echtem",
+    "start": 25.84,
+    "end": 26.16
+   },
+   {
+    "text": "Fallen.",
+    "start": 26.24,
+    "end": 26.8
+   },
+   {
+    "text": "Ganz",
+    "start": 26.96,
+    "end": 27.2
+   },
+   {
+    "text": "geklärt",
+    "start": 27.28,
+    "end": 27.6
+   },
+   {
+    "text": "ist",
+    "start": 27.68,
+    "end": 27.76
+   },
+   {
+    "text": "das",
+    "start": 27.84,
+    "end": 28
+   },
+   {
+    "text": "nicht,",
+    "start": 28.04,
+    "end": 28.56
+   },
+   {
+    "text": "meistens",
+    "start": 28.64,
+    "end": 29.04
+   },
+   {
+    "text": "ist",
+    "start": 29.12,
+    "end": 29.2
+   },
+   {
+    "text": "es",
+    "start": 29.28,
+    "end": 29.44
+   },
+   {
+    "text": "harmlos.",
+    "start": 29.52,
+    "end": 30.16
+   },
+   {
+    "text": "Du",
+    "start": 30.32,
+    "end": 30.48
+   },
+   {
+    "text": "fällst",
+    "start": 30.6,
+    "end": 30.88
+   },
+   {
+    "text": "zehn",
+    "start": 30.92,
+    "end": 31.12
+   },
+   {
+    "text": "Meter",
+    "start": 31.2,
+    "end": 31.44
+   },
+   {
+    "text": "tief",
+    "start": 31.6,
+    "end": 31.92
+   },
+   {
+    "text": "und",
+    "start": 32,
+    "end": 32.08
+   },
+   {
+    "text": "triffst",
+    "start": 32.12,
+    "end": 32.4
+   },
+   {
+    "text": "trotzdem",
+    "start": 32.48,
+    "end": 33.04
+   },
+   {
+    "text": "jedes",
+    "start": 33.12,
+    "end": 33.44
+   },
+   {
+    "text": "Mal",
+    "start": 33.52,
+    "end": 33.68
+   },
+   {
+    "text": "das",
+    "start": 33.76,
+    "end": 33.84
+   },
+   {
+    "text": "Bett.",
+    "start": 33.92,
+    "end": 34.48
+   }
+  ]
+ }
+]

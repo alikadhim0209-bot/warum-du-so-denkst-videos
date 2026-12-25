@@ -1,0 +1,527 @@
+{
+"dur": 33.011,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "liest",
+"start": 0.299,
+"end": 0.411
+},
+{
+"word": "im",
+"start": 0.486,
+"end": 0.561
+},
+{
+"word": "Auto",
+"start": 0.636,
+"end": 0.86
+},
+{
+"word": "eine",
+"start": 0.897,
+"end": 1.084
+},
+{
+"word": "Nachricht,",
+"start": 1.159,
+"end": 1.981
+},
+{
+"word": "und",
+"start": 2.056,
+"end": 2.131
+},
+{
+"word": "dein",
+"start": 2.168,
+"end": 2.28
+},
+{
+"word": "Magen",
+"start": 2.355,
+"end": 2.654
+},
+{
+"word": "meldet",
+"start": 2.766,
+"end": 3.028
+},
+{
+"word": "sich.",
+"start": 3.065,
+"end": 3.626
+}
+],
+"end": 3.6510000000000002
+},
+{
+"id": "s2",
+"start": 3.6510000000000002,
+"words": [
+{
+"word": "Der",
+"start": 3.701,
+"end": 3.776
+},
+{
+"word": "Fahrer",
+"start": 3.813,
+"end": 4.075
+},
+{
+"word": "neben",
+"start": 4.15,
+"end": 4.374
+},
+{
+"word": "dir",
+"start": 4.486,
+"end": 4.598
+},
+{
+"word": "pfeift.",
+"start": 4.636,
+"end": 5.495
+}
+],
+"end": 5.4830000000000005
+},
+{
+"id": "s3",
+"start": 5.4830000000000005,
+"words": [
+{
+"word": "Schuld",
+"start": 5.533,
+"end": 5.794
+},
+{
+"word": "ist",
+"start": 5.869,
+"end": 5.944
+},
+{
+"word": "vermutlich",
+"start": 6.019,
+"end": 6.467
+},
+{
+"word": "ein",
+"start": 6.542,
+"end": 6.617
+},
+{
+"word": "Streit",
+"start": 6.692,
+"end": 6.991
+},
+{
+"word": "im",
+"start": 7.065,
+"end": 7.215
+},
+{
+"word": "Kopf.",
+"start": 7.252,
+"end": 8.037
+}
+],
+"end": 8.024999999999999
+},
+{
+"id": "s4",
+"start": 8.024999999999999,
+"words": [
+{
+"word": "Deine",
+"start": 8.075,
+"end": 8.262
+},
+{
+"word": "Augen",
+"start": 8.336,
+"end": 8.561
+},
+{
+"word": "hängen",
+"start": 8.636,
+"end": 8.86
+},
+{
+"word": "am",
+"start": 8.935,
+"end": 9.009
+},
+{
+"word": "Handy",
+"start": 9.084,
+"end": 9.383
+},
+{
+"word": "und",
+"start": 9.458,
+"end": 9.533
+},
+{
+"word": "melden:",
+"start": 9.607,
+"end": 10.056
+},
+{
+"word": "Alles",
+"start": 10.28,
+"end": 10.579
+},
+{
+"word": "steht",
+"start": 10.654,
+"end": 10.953
+},
+{
+"word": "still.",
+"start": 11.028,
+"end": 11.626
+}
+],
+"end": 11.799999999999999
+},
+{
+"id": "s5",
+"start": 11.799999999999999,
+"words": [
+{
+"word": "Tief",
+"start": 11.85,
+"end": 12.075
+},
+{
+"word": "im",
+"start": 12.15,
+"end": 12.224
+},
+{
+"word": "Ohr",
+"start": 12.299,
+"end": 12.523
+},
+{
+"word": "liegen",
+"start": 12.598,
+"end": 12.822
+},
+{
+"word": "drei",
+"start": 12.86,
+"end": 13.121
+},
+{
+"word": "Bogengänge",
+"start": 13.196,
+"end": 13.794
+},
+{
+"word": "voller",
+"start": 13.869,
+"end": 14.168
+},
+{
+"word": "Flüssigkeit.",
+"start": 14.243,
+"end": 15.065
+}
+],
+"end": 15.165
+},
+{
+"id": "s6",
+"start": 15.165,
+"words": [
+{
+"word": "In",
+"start": 15.215,
+"end": 15.364
+},
+{
+"word": "jeder",
+"start": 15.439,
+"end": 15.664
+},
+{
+"word": "Kurve",
+"start": 15.738,
+"end": 16.112
+},
+{
+"word": "hinkt",
+"start": 16.15,
+"end": 16.374
+},
+{
+"word": "sie",
+"start": 16.411,
+"end": 16.486
+},
+{
+"word": "hinterher",
+"start": 16.523,
+"end": 17.009
+},
+{
+"word": "und",
+"start": 17.084,
+"end": 17.234
+},
+{
+"word": "verbiegt",
+"start": 17.308,
+"end": 17.682
+},
+{
+"word": "feine",
+"start": 17.757,
+"end": 18.056
+},
+{
+"word": "Härchen.",
+"start": 18.093,
+"end": 18.879
+}
+],
+"end": 18.866
+},
+{
+"id": "s7",
+"start": 18.866,
+"words": [
+{
+"word": "Dein",
+"start": 18.916,
+"end": 19.028
+},
+{
+"word": "Ohr",
+"start": 19.103,
+"end": 19.252
+},
+{
+"word": "meldet:",
+"start": 19.364,
+"end": 19.701
+},
+{
+"word": "Wir",
+"start": 19.925,
+"end": 20.075
+},
+{
+"word": "fahren",
+"start": 20.224,
+"end": 20.374
+},
+{
+"word": "Slalom.",
+"start": 20.449,
+"end": 21.271
+}
+],
+"end": 21.296
+},
+{
+"id": "s8",
+"start": 21.296,
+"words": [
+{
+"word": "Das",
+"start": 21.346,
+"end": 21.495
+},
+{
+"word": "passt",
+"start": 21.57,
+"end": 21.794
+},
+{
+"word": "nicht",
+"start": 21.869,
+"end": 22.019
+},
+{
+"word": "zusammen,",
+"start": 22.056,
+"end": 22.692
+},
+{
+"word": "und",
+"start": 22.766,
+"end": 22.916
+},
+{
+"word": "vielen",
+"start": 22.991,
+"end": 23.364
+},
+{
+"word": "wird",
+"start": 23.414,
+"end": 23.514
+},
+{
+"word": "schlecht.",
+"start": 23.589,
+"end": 24.336
+}
+],
+"end": 24.323999999999998
+},
+{
+"id": "s9",
+"start": 24.323999999999998,
+"words": [
+{
+"word": "Der",
+"start": 24.374,
+"end": 24.411
+},
+{
+"word": "Fahrer",
+"start": 24.486,
+"end": 24.86
+},
+{
+"word": "sieht",
+"start": 24.935,
+"end": 25.084
+},
+{
+"word": "jede",
+"start": 25.159,
+"end": 25.383
+},
+{
+"word": "Kurve",
+"start": 25.458,
+"end": 25.757
+},
+{
+"word": "kommen,",
+"start": 25.832,
+"end": 26.355
+},
+{
+"word": "ihn",
+"start": 26.43,
+"end": 26.654
+},
+{
+"word": "trifft",
+"start": 26.729,
+"end": 26.953
+},
+{
+"word": "es",
+"start": 27.028,
+"end": 27.103
+},
+{
+"word": "selten.",
+"start": 27.178,
+"end": 27.551
+}
+],
+"end": 27.726
+},
+{
+"id": "s10",
+"start": 27.726,
+"words": [
+{
+"word": "Schau",
+"start": 27.776,
+"end": 27.925
+},
+{
+"word": "auf",
+"start": 28.0,
+"end": 28.075
+},
+{
+"word": "die",
+"start": 28.15,
+"end": 28.224
+},
+{
+"word": "Straße,",
+"start": 28.374,
+"end": 28.897
+},
+{
+"word": "das",
+"start": 28.972,
+"end": 29.047
+},
+{
+"word": "kann",
+"start": 29.122,
+"end": 29.196
+},
+{
+"word": "helfen.",
+"start": 29.271,
+"end": 29.944
+}
+],
+"end": 29.931
+},
+{
+"id": "s11",
+"start": 29.931,
+"words": [
+{
+"word": "Und",
+"start": 29.981,
+"end": 30.019
+},
+{
+"word": "die",
+"start": 30.093,
+"end": 30.168
+},
+{
+"word": "wichtige",
+"start": 30.243,
+"end": 30.542
+},
+{
+"word": "Nachricht?",
+"start": 30.654,
+"end": 31.29
+},
+{
+"word": "Ein",
+"start": 31.365,
+"end": 31.439
+},
+{
+"word": "Daumen",
+"start": 31.589,
+"end": 31.888
+},
+{
+"word": "hoch.",
+"start": 31.963,
+"end": 32.561
+}
+],
+"end": 33.011
+}
+]
+}

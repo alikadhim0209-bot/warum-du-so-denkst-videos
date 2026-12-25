@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "liest",
+    "start": 0.28,
+    "end": 0.4
+   },
+   {
+    "text": "im",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "Auto",
+    "start": 0.64,
+    "end": 0.88
+   },
+   {
+    "text": "eine",
+    "start": 0.92,
+    "end": 1.12
+   },
+   {
+    "text": "Nachricht,",
+    "start": 1.2,
+    "end": 2.08
+   },
+   {
+    "text": "und",
+    "start": 2.16,
+    "end": 2.24
+   },
+   {
+    "text": "dein",
+    "start": 2.28,
+    "end": 2.4
+   },
+   {
+    "text": "Magen",
+    "start": 2.48,
+    "end": 2.8
+   },
+   {
+    "text": "meldet",
+    "start": 2.92,
+    "end": 3.2
+   },
+   {
+    "text": "sich.",
+    "start": 3.24,
+    "end": 3.84
+   },
+   {
+    "text": "Der",
+    "start": 3.92,
+    "end": 4
+   },
+   {
+    "text": "Fahrer",
+    "start": 4.04,
+    "end": 4.32
+   },
+   {
+    "text": "neben",
+    "start": 4.4,
+    "end": 4.64
+   },
+   {
+    "text": "dir",
+    "start": 4.76,
+    "end": 4.88
+   },
+   {
+    "text": "pfeift.",
+    "start": 4.92,
+    "end": 5.84
+   },
+   {
+    "text": "Schuld",
+    "start": 5.88,
+    "end": 6.16
+   },
+   {
+    "text": "ist",
+    "start": 6.24,
+    "end": 6.32
+   },
+   {
+    "text": "vermutlich",
+    "start": 6.4,
+    "end": 6.88
+   },
+   {
+    "text": "ein",
+    "start": 6.96,
+    "end": 7.04
+   },
+   {
+    "text": "Streit",
+    "start": 7.12,
+    "end": 7.44
+   },
+   {
+    "text": "im",
+    "start": 7.52,
+    "end": 7.68
+   },
+   {
+    "text": "Kopf.",
+    "start": 7.72,
+    "end": 8.56
+   },
+   {
+    "text": "Deine",
+    "start": 8.6,
+    "end": 8.8
+   },
+   {
+    "text": "Augen",
+    "start": 8.88,
+    "end": 9.12
+   },
+   {
+    "text": "hängen",
+    "start": 9.2,
+    "end": 9.44
+   },
+   {
+    "text": "am",
+    "start": 9.52,
+    "end": 9.6
+   },
+   {
+    "text": "Handy",
+    "start": 9.68,
+    "end": 10
+   },
+   {
+    "text": "und",
+    "start": 10.08,
+    "end": 10.16
+   },
+   {
+    "text": "melden:",
+    "start": 10.24,
+    "end": 10.72
+   },
+   {
+    "text": "Alles",
+    "start": 11.04,
+    "end": 11.36
+   },
+   {
+    "text": "steht",
+    "start": 11.44,
+    "end": 11.76
+   },
+   {
+    "text": "still.",
+    "start": 11.84,
+    "end": 12.48
+   },
+   {
+    "text": "Tief",
+    "start": 12.72,
+    "end": 12.96
+   },
+   {
+    "text": "im",
+    "start": 13.04,
+    "end": 13.12
+   },
+   {
+    "text": "Ohr",
+    "start": 13.2,
+    "end": 13.44
+   },
+   {
+    "text": "liegen",
+    "start": 13.52,
+    "end": 13.76
+   },
+   {
+    "text": "drei",
+    "start": 13.8,
+    "end": 14.08
+   },
+   {
+    "text": "Bogengänge",
+    "start": 14.16,
+    "end": 14.8
+   },
+   {
+    "text": "voller",
+    "start": 14.88,
+    "end": 15.2
+   },
+   {
+    "text": "Flüssigkeit.",
+    "start": 15.28,
+    "end": 16.16
+   },
+   {
+    "text": "In",
+    "start": 16.32,
+    "end": 16.48
+   },
+   {
+    "text": "jeder",
+    "start": 16.56,
+    "end": 16.8
+   },
+   {
+    "text": "Kurve",
+    "start": 16.88,
+    "end": 17.28
+   },
+   {
+    "text": "hinkt",
+    "start": 17.32,
+    "end": 17.56
+   },
+   {
+    "text": "sie",
+    "start": 17.6,
+    "end": 17.68
+   },
+   {
+    "text": "hinterher",
+    "start": 17.72,
+    "end": 18.24
+   },
+   {
+    "text": "und",
+    "start": 18.32,
+    "end": 18.48
+   },
+   {
+    "text": "verbiegt",
+    "start": 18.56,
+    "end": 18.96
+   },
+   {
+    "text": "feine",
+    "start": 19.04,
+    "end": 19.36
+   },
+   {
+    "text": "Härchen.",
+    "start": 19.4,
+    "end": 20.24
+   },
+   {
+    "text": "Dein",
+    "start": 20.28,
+    "end": 20.4
+   },
+   {
+    "text": "Ohr",
+    "start": 20.48,
+    "end": 20.64
+   },
+   {
+    "text": "meldet:",
+    "start": 20.76,
+    "end": 21.12
+   },
+   {
+    "text": "Wir",
+    "start": 21.36,
+    "end": 21.52
+   },
+   {
+    "text": "fahren",
+    "start": 21.68,
+    "end": 21.84
+   },
+   {
+    "text": "Slalom.",
+    "start": 21.92,
+    "end": 22.8
+   },
+   {
+    "text": "Das",
+    "start": 22.88,
+    "end": 23.04
+   },
+   {
+    "text": "passt",
+    "start": 23.12,
+    "end": 23.36
+   },
+   {
+    "text": "nicht",
+    "start": 23.44,
+    "end": 23.6
+   },
+   {
+    "text": "zusammen,",
+    "start": 23.64,
+    "end": 24.32
+   },
+   {
+    "text": "und",
+    "start": 24.4,
+    "end": 24.56
+   },
+   {
+    "text": "vielen",
+    "start": 24.64,
+    "end": 25.04
+   },
+   {
+    "text": "wird",
+    "start": 25.093,
+    "end": 25.2
+   },
+   {
+    "text": "schlecht.",
+    "start": 25.28,
+    "end": 26.08
+   },
+   {
+    "text": "Der",
+    "start": 26.12,
+    "end": 26.16
+   },
+   {
+    "text": "Fahrer",
+    "start": 26.24,
+    "end": 26.64
+   },
+   {
+    "text": "sieht",
+    "start": 26.72,
+    "end": 26.88
+   },
+   {
+    "text": "jede",
+    "start": 26.96,
+    "end": 27.2
+   },
+   {
+    "text": "Kurve",
+    "start": 27.28,
+    "end": 27.6
+   },
+   {
+    "text": "kommen,",
+    "start": 27.68,
+    "end": 28.24
+   },
+   {
+    "text": "ihn",
+    "start": 28.32,
+    "end": 28.56
+   },
+   {
+    "text": "trifft",
+    "start": 28.64,
+    "end": 28.88
+   },
+   {
+    "text": "es",
+    "start": 28.96,
+    "end": 29.04
+   },
+   {
+    "text": "selten.",
+    "start": 29.12,
+    "end": 29.52
+   },
+   {
+    "text": "Schau",
+    "start": 29.84,
+    "end": 30
+   },
+   {
+    "text": "auf",
+    "start": 30.08,
+    "end": 30.16
+   },
+   {
+    "text": "die",
+    "start": 30.24,
+    "end": 30.32
+   },
+   {
+    "text": "Straße,",
+    "start": 30.48,
+    "end": 31.04
+   },
+   {
+    "text": "das",
+    "start": 31.12,
+    "end": 31.2
+   },
+   {
+    "text": "kann",
+    "start": 31.28,
+    "end": 31.36
+   },
+   {
+    "text": "helfen.",
+    "start": 31.44,
+    "end": 32.16
+   },
+   {
+    "text": "Und",
+    "start": 32.2,
+    "end": 32.24
+   },
+   {
+    "text": "die",
+    "start": 32.32,
+    "end": 32.4
+   },
+   {
+    "text": "wichtige",
+    "start": 32.48,
+    "end": 32.8
+   },
+   {
+    "text": "Nachricht?",
+    "start": 32.92,
+    "end": 33.6
+   },
+   {
+    "text": "Ein",
+    "start": 33.68,
+    "end": 33.76
+   },
+   {
+    "text": "Daumen",
+    "start": 33.92,
+    "end": 34.24
+   },
+   {
+    "text": "hoch.",
+    "start": 34.32,
+    "end": 34.96
+   }
+  ]
+ }
+]

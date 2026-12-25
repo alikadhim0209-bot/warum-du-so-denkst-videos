@@ -1,0 +1,542 @@
+{
+"dur": 31.889,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "hörst",
+"start": 0.262,
+"end": 0.411
+},
+{
+"word": "deine",
+"start": 0.449,
+"end": 0.636
+},
+{
+"word": "Sprachnachricht",
+"start": 0.748,
+"end": 1.458
+},
+{
+"word": "ab",
+"start": 1.533,
+"end": 1.607
+},
+{
+"word": "und",
+"start": 1.682,
+"end": 1.757
+},
+{
+"word": "denkst:",
+"start": 1.832,
+"end": 2.206
+},
+{
+"word": "Wer",
+"start": 2.43,
+"end": 2.579
+},
+{
+"word": "ist",
+"start": 2.692,
+"end": 2.804
+},
+{
+"word": "das",
+"start": 2.916,
+"end": 3.028
+},
+{
+"word": "denn?",
+"start": 3.103,
+"end": 3.402
+}
+],
+"end": 3.576
+},
+{
+"id": "s2",
+"start": 3.576,
+"words": [
+{
+"word": "Beim",
+"start": 3.626,
+"end": 3.776
+},
+{
+"word": "Reden",
+"start": 3.85,
+"end": 4.224
+},
+{
+"word": "hörst",
+"start": 4.299,
+"end": 4.449
+},
+{
+"word": "du",
+"start": 4.523,
+"end": 4.598
+},
+{
+"word": "dich",
+"start": 4.673,
+"end": 4.822
+},
+{
+"word": "doppelt.",
+"start": 4.86,
+"end": 5.458
+}
+],
+"end": 5.595
+},
+{
+"id": "s3",
+"start": 5.595,
+"words": [
+{
+"word": "Einmal",
+"start": 5.645,
+"end": 6.019
+},
+{
+"word": "durch",
+"start": 6.068,
+"end": 6.168
+},
+{
+"word": "die",
+"start": 6.243,
+"end": 6.318
+},
+{
+"word": "Luft,",
+"start": 6.43,
+"end": 6.916
+},
+{
+"word": "außen",
+"start": 6.991,
+"end": 7.215
+},
+{
+"word": "herum",
+"start": 7.327,
+"end": 7.514
+},
+{
+"word": "ins",
+"start": 7.589,
+"end": 7.738
+},
+{
+"word": "Ohr.",
+"start": 7.813,
+"end": 8.224
+}
+],
+"end": 8.360999999999999
+},
+{
+"id": "s4",
+"start": 8.360999999999999,
+"words": [
+{
+"word": "Und",
+"start": 8.411,
+"end": 8.561
+},
+{
+"word": "einmal",
+"start": 8.635,
+"end": 8.86
+},
+{
+"word": "von",
+"start": 8.935,
+"end": 9.084
+},
+{
+"word": "innen,",
+"start": 9.159,
+"end": 9.607
+},
+{
+"word": "weil",
+"start": 9.645,
+"end": 9.757
+},
+{
+"word": "dein",
+"start": 9.794,
+"end": 9.907
+},
+{
+"word": "Schädel",
+"start": 9.981,
+"end": 10.28
+},
+{
+"word": "mitschwingt.",
+"start": 10.392,
+"end": 10.878
+}
+],
+"end": 11.052999999999999
+},
+{
+"id": "s5",
+"start": 11.052999999999999,
+"words": [
+{
+"word": "Der",
+"start": 11.103,
+"end": 11.178
+},
+{
+"word": "Knochen",
+"start": 11.252,
+"end": 11.626
+},
+{
+"word": "verstärkt",
+"start": 11.701,
+"end": 12.075
+},
+{
+"word": "wohl",
+"start": 12.112,
+"end": 12.224
+},
+{
+"word": "vor",
+"start": 12.299,
+"end": 12.374
+},
+{
+"word": "allem",
+"start": 12.449,
+"end": 12.598
+},
+{
+"word": "tiefe",
+"start": 12.748,
+"end": 13.047
+},
+{
+"word": "Töne.",
+"start": 13.121,
+"end": 13.72
+}
+],
+"end": 13.782
+},
+{
+"id": "s6",
+"start": 13.782,
+"words": [
+{
+"word": "Darum",
+"start": 13.832,
+"end": 14.093
+},
+{
+"word": "klingst",
+"start": 14.168,
+"end": 14.392
+},
+{
+"word": "du",
+"start": 14.467,
+"end": 14.542
+},
+{
+"word": "für",
+"start": 14.579,
+"end": 14.617
+},
+{
+"word": "dich",
+"start": 14.766,
+"end": 14.991
+},
+{
+"word": "voll",
+"start": 15.14,
+"end": 15.439
+},
+{
+"word": "und",
+"start": 15.514,
+"end": 15.663
+},
+{
+"word": "warm.",
+"start": 15.738,
+"end": 16.486
+}
+],
+"end": 16.511
+},
+{
+"id": "s7",
+"start": 16.511,
+"words": [
+{
+"word": "Das",
+"start": 16.561,
+"end": 16.635
+},
+{
+"word": "Handy",
+"start": 16.71,
+"end": 17.009
+},
+{
+"word": "bekommt",
+"start": 17.084,
+"end": 17.383
+},
+{
+"word": "nur",
+"start": 17.421,
+"end": 17.533
+},
+{
+"word": "die",
+"start": 17.57,
+"end": 17.607
+},
+{
+"word": "Luft",
+"start": 17.682,
+"end": 17.906
+},
+{
+"word": "ab.",
+"start": 17.981,
+"end": 18.43
+}
+],
+"end": 18.416999999999998
+},
+{
+"id": "s8",
+"start": 18.416999999999998,
+"words": [
+{
+"word": "Dort",
+"start": 18.467,
+"end": 18.654
+},
+{
+"word": "klingst",
+"start": 18.729,
+"end": 18.953
+},
+{
+"word": "du",
+"start": 19.028,
+"end": 19.103
+},
+{
+"word": "dünner",
+"start": 19.178,
+"end": 19.477
+},
+{
+"word": "und",
+"start": 19.551,
+"end": 19.626
+},
+{
+"word": "höher.",
+"start": 19.701,
+"end": 20.075
+}
+],
+"end": 20.249
+},
+{
+"id": "s9",
+"start": 20.249,
+"words": [
+{
+"word": "Im",
+"start": 20.299,
+"end": 20.449
+},
+{
+"word": "Test",
+"start": 20.523,
+"end": 20.822
+},
+{
+"word": "bewerteten",
+"start": 20.897,
+"end": 21.421
+},
+{
+"word": "Leute",
+"start": 21.495,
+"end": 21.72
+},
+{
+"word": "Stimmen.",
+"start": 21.794,
+"end": 22.392
+},
+{
+"word": "Keiner",
+"start": 22.542,
+"end": 22.841
+},
+{
+"word": "sagte",
+"start": 22.878,
+"end": 23.14
+},
+{
+"word": "ihnen:",
+"start": 23.215,
+"end": 23.551
+},
+{
+"word": "Die",
+"start": 23.663,
+"end": 23.738
+},
+{
+"word": "eigene",
+"start": 23.888,
+"end": 24.262
+},
+{
+"word": "ist",
+"start": 24.336,
+"end": 24.411
+},
+{
+"word": "dabei.",
+"start": 24.449,
+"end": 25.159
+}
+],
+"end": 25.184
+},
+{
+"id": "s10",
+"start": 25.184,
+"words": [
+{
+"word": "Sie",
+"start": 25.234,
+"end": 25.308
+},
+{
+"word": "fanden",
+"start": 25.383,
+"end": 25.607
+},
+{
+"word": "sich",
+"start": 25.682,
+"end": 25.832
+},
+{
+"word": "schöner,",
+"start": 25.906,
+"end": 26.355
+},
+{
+"word": "als",
+"start": 26.467,
+"end": 26.579
+},
+{
+"word": "andere",
+"start": 26.654,
+"end": 26.953
+},
+{
+"word": "sie",
+"start": 27.028,
+"end": 27.178
+},
+{
+"word": "fanden.",
+"start": 27.215,
+"end": 27.925
+}
+],
+"end": 27.913
+},
+{
+"id": "s11",
+"start": 27.913,
+"words": [
+{
+"word": "Die",
+"start": 27.963,
+"end": 28.0
+},
+{
+"word": "Stimme",
+"start": 28.075,
+"end": 28.299
+},
+{
+"word": "aus",
+"start": 28.374,
+"end": 28.449
+},
+{
+"word": "dem",
+"start": 28.523,
+"end": 28.598
+},
+{
+"word": "Handy",
+"start": 28.673,
+"end": 29.047
+},
+{
+"word": "ertragen",
+"start": 29.121,
+"end": 29.645
+},
+{
+"word": "alle",
+"start": 29.72,
+"end": 29.944
+},
+{
+"word": "anderen",
+"start": 30.019,
+"end": 30.392
+},
+{
+"word": "seit",
+"start": 30.467,
+"end": 30.617
+},
+{
+"word": "Jahren.",
+"start": 30.692,
+"end": 31.439
+}
+],
+"end": 31.889
+}
+]
+}

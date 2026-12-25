@@ -1,0 +1,517 @@
+{
+"dur": 32.413,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "schläfst",
+"start": 0.262,
+"end": 0.561
+},
+{
+"word": "gerade",
+"start": 0.636,
+"end": 0.935
+},
+{
+"word": "ein,",
+"start": 1.121,
+"end": 1.533
+},
+{
+"word": "und",
+"start": 1.645,
+"end": 1.757
+},
+{
+"word": "plötzlich",
+"start": 1.832,
+"end": 2.355
+},
+{
+"word": "fällst",
+"start": 2.43,
+"end": 2.729
+},
+{
+"word": "du.",
+"start": 2.841,
+"end": 3.103
+}
+],
+"end": 3.202
+},
+{
+"id": "s2",
+"start": 3.202,
+"words": [
+{
+"word": "Ein",
+"start": 3.252,
+"end": 3.402
+},
+{
+"word": "Ruck,",
+"start": 3.477,
+"end": 3.925
+},
+{
+"word": "und",
+"start": 4.0,
+"end": 4.075
+},
+{
+"word": "du",
+"start": 4.15,
+"end": 4.224
+},
+{
+"word": "liegst",
+"start": 4.262,
+"end": 4.523
+},
+{
+"word": "hellwach",
+"start": 4.673,
+"end": 4.972
+},
+{
+"word": "im",
+"start": 5.047,
+"end": 5.121
+},
+{
+"word": "Bett.",
+"start": 5.196,
+"end": 5.645
+}
+],
+"end": 5.819
+},
+{
+"id": "s3",
+"start": 5.819,
+"words": [
+{
+"word": "Das",
+"start": 5.869,
+"end": 6.019
+},
+{
+"word": "kennen",
+"start": 6.056,
+"end": 6.243
+},
+{
+"word": "die",
+"start": 6.318,
+"end": 6.393
+},
+{
+"word": "meisten.",
+"start": 6.467,
+"end": 6.916
+}
+],
+"end": 7.09
+},
+{
+"id": "s4",
+"start": 7.09,
+"words": [
+{
+"word": "Beim",
+"start": 7.14,
+"end": 7.364
+},
+{
+"word": "Einschlafen",
+"start": 7.402,
+"end": 7.963
+},
+{
+"word": "werden",
+"start": 8.037,
+"end": 8.187
+},
+{
+"word": "deine",
+"start": 8.262,
+"end": 8.411
+},
+{
+"word": "Muskeln",
+"start": 8.486,
+"end": 8.86
+},
+{
+"word": "locker.",
+"start": 8.935,
+"end": 9.458
+}
+],
+"end": 9.556999999999999
+},
+{
+"id": "s5",
+"start": 9.556999999999999,
+"words": [
+{
+"word": "Vermutlich",
+"start": 9.607,
+"end": 10.056
+},
+{
+"word": "feuern",
+"start": 10.131,
+"end": 10.43
+},
+{
+"word": "dabei",
+"start": 10.505,
+"end": 10.654
+},
+{
+"word": "Nerven",
+"start": 10.729,
+"end": 11.103
+},
+{
+"word": "im",
+"start": 11.178,
+"end": 11.252
+},
+{
+"word": "Hirnstamm",
+"start": 11.327,
+"end": 11.85
+},
+{
+"word": "zur",
+"start": 11.888,
+"end": 12.0
+},
+{
+"word": "falschen",
+"start": 12.075,
+"end": 12.374
+},
+{
+"word": "Zeit.",
+"start": 12.449,
+"end": 13.121
+}
+],
+"end": 13.145999999999999
+},
+{
+"id": "s6",
+"start": 13.145999999999999,
+"words": [
+{
+"word": "Der",
+"start": 13.196,
+"end": 13.271
+},
+{
+"word": "Stoß",
+"start": 13.346,
+"end": 13.72
+},
+{
+"word": "rast",
+"start": 13.794,
+"end": 14.093
+},
+{
+"word": "durchs",
+"start": 14.131,
+"end": 14.318
+},
+{
+"word": "Rückenmark",
+"start": 14.393,
+"end": 14.916
+},
+{
+"word": "bis",
+"start": 15.028,
+"end": 15.14
+},
+{
+"word": "ins",
+"start": 15.252,
+"end": 15.364
+},
+{
+"word": "Bein.",
+"start": 15.439,
+"end": 15.963
+}
+],
+"end": 15.986999999999998
+},
+{
+"id": "s7",
+"start": 15.986999999999998,
+"words": [
+{
+"word": "Das",
+"start": 16.037,
+"end": 16.112
+},
+{
+"word": "Bein",
+"start": 16.187,
+"end": 16.336
+},
+{
+"word": "tritt,",
+"start": 16.411,
+"end": 16.935
+},
+{
+"word": "die",
+"start": 17.009,
+"end": 17.084
+},
+{
+"word": "Decke",
+"start": 17.234,
+"end": 17.458
+},
+{
+"word": "fliegt.",
+"start": 17.607,
+"end": 18.056
+}
+],
+"end": 18.23
+},
+{
+"id": "s8",
+"start": 18.23,
+"words": [
+{
+"word": "Oft",
+"start": 18.28,
+"end": 18.579
+},
+{
+"word": "träumt",
+"start": 18.654,
+"end": 18.878
+},
+{
+"word": "dein",
+"start": 18.916,
+"end": 19.028
+},
+{
+"word": "Gehirn",
+"start": 19.103,
+"end": 19.402
+},
+{
+"word": "den",
+"start": 19.477,
+"end": 19.626
+},
+{
+"word": "Sturz",
+"start": 19.701,
+"end": 20.0
+},
+{
+"word": "gleich",
+"start": 20.037,
+"end": 20.224
+},
+{
+"word": "dazu.",
+"start": 20.262,
+"end": 20.86
+}
+],
+"end": 20.997
+},
+{
+"id": "s9",
+"start": 20.997,
+"words": [
+{
+"word": "Andere",
+"start": 21.047,
+"end": 21.346
+},
+{
+"word": "Idee:",
+"start": 21.421,
+"end": 21.794
+},
+{
+"word": "Es",
+"start": 22.019,
+"end": 22.168
+},
+{
+"word": "verwechselt",
+"start": 22.243,
+"end": 22.692
+},
+{
+"word": "lockere",
+"start": 22.766,
+"end": 23.14
+},
+{
+"word": "Muskeln",
+"start": 23.215,
+"end": 23.589
+},
+{
+"word": "mit",
+"start": 23.664,
+"end": 23.813
+},
+{
+"word": "echtem",
+"start": 23.888,
+"end": 24.187
+},
+{
+"word": "Fallen.",
+"start": 24.262,
+"end": 24.785
+}
+],
+"end": 24.884999999999998
+},
+{
+"id": "s10",
+"start": 24.884999999999998,
+"words": [
+{
+"word": "Ganz",
+"start": 24.935,
+"end": 25.159
+},
+{
+"word": "geklärt",
+"start": 25.234,
+"end": 25.533
+},
+{
+"word": "ist",
+"start": 25.607,
+"end": 25.682
+},
+{
+"word": "das",
+"start": 25.757,
+"end": 25.907
+},
+{
+"word": "nicht,",
+"start": 25.944,
+"end": 26.43
+},
+{
+"word": "meistens",
+"start": 26.505,
+"end": 26.878
+},
+{
+"word": "ist",
+"start": 26.953,
+"end": 27.028
+},
+{
+"word": "es",
+"start": 27.103,
+"end": 27.252
+},
+{
+"word": "harmlos.",
+"start": 27.327,
+"end": 27.925
+}
+],
+"end": 28.025
+},
+{
+"id": "s11",
+"start": 28.025,
+"words": [
+{
+"word": "Du",
+"start": 28.075,
+"end": 28.224
+},
+{
+"word": "fällst",
+"start": 28.336,
+"end": 28.598
+},
+{
+"word": "zehn",
+"start": 28.635,
+"end": 28.822
+},
+{
+"word": "Meter",
+"start": 28.897,
+"end": 29.121
+},
+{
+"word": "tief",
+"start": 29.271,
+"end": 29.57
+},
+{
+"word": "und",
+"start": 29.645,
+"end": 29.72
+},
+{
+"word": "triffst",
+"start": 29.757,
+"end": 30.019
+},
+{
+"word": "trotzdem",
+"start": 30.093,
+"end": 30.617
+},
+{
+"word": "jedes",
+"start": 30.692,
+"end": 30.991
+},
+{
+"word": "Mal",
+"start": 31.065,
+"end": 31.215
+},
+{
+"word": "das",
+"start": 31.29,
+"end": 31.364
+},
+{
+"word": "Bett.",
+"start": 31.439,
+"end": 31.963
+}
+],
+"end": 32.413000000000004
+}
+]
+}
