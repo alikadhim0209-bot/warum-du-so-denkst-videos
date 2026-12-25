@@ -102,7 +102,7 @@ def wandmat(name='wand', innen='#f0868c', innen2='#e0646e', naht='#ffd9c4', musk
     m2 = new('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.blend_type = 'MULTIPLY'; L(nur.outputs[0], m2.inputs['Factor']); L(mx.outputs['Result'], m2.inputs['A']); L(vr.outputs[0], m2.inputs['B']); L(m2.outputs['Result'], p.inputs['Base Color'])
     mp = new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = faser; L(tc.outputs['Object'], mp.inputs[0]); n3 = new('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = korn*1.6; n3.inputs['Detail'].default_value = 4; L(mp.outputs[0], n3.inputs['Vector']); bu = new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .30; bu.inputs['Distance'].default_value = .25/korn; L(n3.outputs[0], bu.inputs['Height']); L(bu.outputs[0], p.inputs['Normal'])
     return m
-def fluessig(name='saft', farbe='#ffe98a', rand='#fff6c8', klar=.74, spiegel=.9, rau=.03):
+def fluessig(name='saft', farbe='#fff0a0', rand='#fff6c8', klar=.80, spiegel=.9, rau=.03):
     """clear coloured liquid without refraction: quick, no noise. klar = how much light passes"""
     import bpy
     if name in kern._M: return kern._M[name]
@@ -113,9 +113,9 @@ def geist(name='geist', farbe='#dff4ff', rand='#ffffff', staerke=.95, exp=2.2):
     """glass skin: only the outline glows, the middle stays clear"""
     import bpy
     if name in kern._M: return kern._M[name]
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); new = nt.nodes.new; L = nt.links.new; out = new('ShaderNodeOutputMaterial'); tr = new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (*rgb(farbe), 1); em = new('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb(rand), 1); em.inputs[1].default_value = 1.
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); new = nt.nodes.new; L = nt.links.new; out = new('ShaderNodeOutputMaterial'); tr = new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (*rgb('#f8fdff'), 1); em = new('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb(rand), 1); em.inputs[1].default_value = 1.
     lw = new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; po = new('ShaderNodeMath'); po.operation = 'POWER'; po.inputs[1].default_value = exp; L(lw.outputs['Facing'], po.inputs[0]); mu = new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = staerke; L(po.outputs[0], mu.inputs[0])
-    mx = new('ShaderNodeMixShader'); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); gl = new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .08; m2 = new('ShaderNodeMixShader'); m2.inputs[0].default_value = .035; L(mx.outputs[0], m2.inputs[1]); L(gl.outputs[0], m2.inputs[2]); L(m2.outputs[0], out.inputs[0]); kern._M[name] = m; return m
+    mx = new('ShaderNodeMixShader'); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); gl = new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .08; m2 = new('ShaderNodeMixShader'); m2.inputs[0].default_value = .018; L(mx.outputs[0], m2.inputs[1]); L(gl.outputs[0], m2.inputs[2]); L(m2.outputs[0], out.inputs[0]); kern._M[name] = m; return m
 def gummimat(name='kaugummi', farbe='#ff5fa8', tief='#f0408e', rau=.34, lack=.45, leucht=0.):
     if name in kern._M: return kern._M[name]
     m = mat(name, farbe, rau, sss=.35, sss_farbe=(1, .35, .45), sss_r=.10, lack=lack, relief=.35, korn=7, fleck=.35, fleck_farbe=tief)
@@ -185,7 +185,7 @@ def schlingen(seed=5, n=520, lo=(-1.06, -.38, -3.50), hi=(1.06, .28, -1.70), r=.
     g = np.random.default_rng(seed); lo, hi = np.array(lo)+r, np.array(hi)-r; c = (lo+hi)/2; rz = np.linspace(hi[2], lo[2]+.1, 5); W = [(sx*(hi[0]-.12)*(1 if (k % 2 == 0) == (sx > 0) else 1)*q, .14*(-1)**k, z) for k, z in enumerate(rz) for sx, q in (((-1, 1), (-1, .35), (1, .35), (1, 1)) if k % 2 == 0 else ((1, 1), (1, .35), (-1, .35), (-1, 1)))]; P = spline(W, n)+g.normal(size=(n, 3))*.02; a0, a1 = P[0].copy(), P[-1].copy()
     l0 = np.linalg.norm(np.diff(P, axis=0), axis=1).mean(); I = np.arange(n); weit = np.abs(I[:, None]-I[None]) > 9
     for it in range(900):
-        l = l0+(.056-l0)*min(1, it/650); D = P[:, None]-P[None]; d = np.sqrt((D**2).sum(-1))+1e-6; w = np.where(weit & (d < 2.12*r), (2.12*r-d)/d, 0); F = (D*w[..., None]).sum(1)*.22
+        l = l0+(.066-l0)*min(1, it/650); D = P[:, None]-P[None]; d = np.sqrt((D**2).sum(-1))+1e-6; w = np.where(weit & (d < 2.12*r), (2.12*r-d)/d, 0); F = (D*w[..., None]).sum(1)*.22
         e = np.diff(P, axis=0); q = np.linalg.norm(e, axis=1)+1e-6; k = (e*((q-l)/q)[:, None])*.45; F[:-1] += k; F[1:] -= k; F[1:-1] += .16*(P[:-2]+P[2:]-2*P[1:-1]); P = P+np.clip(F, -.03, .03)+g.normal(size=P.shape)*.002*(it < 500); P = np.clip(P, lo, hi); P[0], P[-1] = a0, a1
     _DD[seed] = spline(P[::3], 900); os.makedirs(os.path.dirname(pf), exist_ok=True); np.save(pf, _DD[seed]); return _DD[seed]
 def duenndarm(m=None, r=.128):
@@ -198,13 +198,16 @@ def rumpf(m=None, hoehe=12.2, z=-15.1, y=.10):
     """glass mannequin around the organs"""
     import human as H, bpy; from mathutils import Matrix
     h = H.Human('rumpf', macro=dict(gender=.75, age=.5, muscle=.5, weight=.42, height=.55, proportions=.7)); o = h.body; bpy.context.view_layer.update(); me = o.data; n = len(me.vertices); co = np.empty(n*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); q = bpy.data.meshes.new('rumpf_m')
-    F = [tuple(p.vertices) for p in me.polygons]; keep = co[:, 2] > .55; F = [f for f in F if all(keep[i] for i in f)]; q.from_pydata([tuple(v) for v in co], [], F); q.update(); q.polygons.foreach_set('use_smooth', [True]*len(q.polygons)); b = bpy.data.objects.new('glasrumpf', q); bpy.context.scene.collection.objects.link(b)
+    F = [tuple(p.vertices) for p in me.polygons]; keep = co[:, 2] > .55; from mathutils.bvhtree import BVHTree; from mathutils import Vector; bv = BVHTree.FromPolygons([tuple(v) for v in co], F); top = co[:, 2].max(); mitte = np.array([0, float(np.median(co[co[:, 2] > top-.12, 1])), top-.11])
+    for i in np.nonzero(co[:, 2] > top-.27)[0]:       # vertices with skin further out belong to eye sockets, mouth, nostrils
+        d = Vector(co[i]-mitte); d.z *= .4; d.normalize(); hit = bv.ray_cast(Vector(co[i])+d*.0015, d, .2); keep[i] = hit[0] is None
+    F = [f for f in F if all(keep[i] for i in f)]; q.from_pydata([tuple(v) for v in co], [], F); q.update(); q.polygons.foreach_set('use_smooth', [True]*len(q.polygons)); b = bpy.data.objects.new('glasrumpf', q); bpy.context.scene.collection.objects.link(b)
     s = b.modifiers.new('glatt', 'SMOOTH'); s.factor = .5; s.iterations = 14; u = b.modifiers.new('sub', 'SUBSURF'); u.levels = u.render_levels = 1; b.scale = (hoehe,)*3; b.location = (0, y, z); q.materials.append(m or geist()); bpy.data.objects.remove(o); bpy.data.objects.remove(h.rig); return b
 # ================================================================= oesophagus with muscle wave (1 unit = 2 cm)
 def speiseroehre(zg, auf, kraft=None, m=None):
     """zg(f) = height of the gum, auf(f) = opening 0..1 of the lower ring (at z = -5). Mesh is computed per frame"""
     zs = np.r_[np.linspace(5, -4.4, 190), np.linspace(-4.4, -5.35, 50)[1:]]; k = 60; w = np.linspace(0, 1, k)[1:]; R0 = 2.6
-    glocke_z = -5.35-.55*np.sin(w*pi/2)**1.6-1.6*w**4; mat_ = m or wandmat('speise', '#f58f92', '#e0646e', korn=2.2, adern=.35, faser=(1, 1, 3)); ob = [None]
+    glocke_z = -5.35-.55*np.sin(w*pi/2)**1.6-3.4*w**3; mat_ = m or wandmat('speise', '#f58f92', '#e0646e', korn=2.2, adern=.14, faser=(1, 1, 3)); ob = [None]
     def bau(f):
         g = zg(f); o = auf(f); d = zs-g; ri = .17+.27*np.exp(-(d/.42)**2)+.13*np.exp(-((d+.75)/.6)**2)-.13*np.exp(-((d-.92)/.42)**2)-.04*smoothstep(.9, 2., d)                 # wide around the lump, squeezed above it
         s = np.exp(-((zs+5.)/.26)**2); ri = ri*(1-s)+s*(.045+.42*o); ri = np.maximum(ri, .04)
@@ -219,12 +222,12 @@ def speiseroehre(zg, auf, kraft=None, m=None):
         else: setzen(ob[0].data, v, q)
     live(neu); return ob[0]
 # ================================================================= pylorus passage (1 unit = 2 cm): stomach end top right -> small bowel lower left
-PASS_C = spline([(2.5, 0, 3.2), (1.75, 0, 1.75), (.85, 0, .62), (0, 0, 0), (-.75, 0, -.62), (-1.22, 0, -1.6), (-1.30, 0, -2.9), (-1.2, 0, -4.4)], 420); PASS_L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(PASS_C, axis=0), axis=1))]; PASS_0 = float(PASS_L[np.argmin(np.linalg.norm(PASS_C, axis=1))])
+PASS_C = spline([(3.6, 0, 5.4), (2.6, 0, 3.4), (1.75, 0, 1.75), (.85, 0, .62), (0, 0, 0), (-.75, 0, -.62), (-1.22, 0, -1.6), (-1.30, 0, -2.9), (-1.2, 0, -4.4)], 420); PASS_L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(PASS_C, axis=0), axis=1))]; PASS_0 = float(PASS_L[np.argmin(np.linalg.norm(PASS_C, axis=1))])
 def auf_weg(s):                                      # place on the passage, s = way from the pylorus (positive = already in the small bowel)
     q = np.clip(PASS_0+s, 0, PASS_L[-1]); return np.array([np.interp(q, PASS_L, PASS_C[:, i]) for i in range(3)])
 def passage(welle, auf, m=None):
     """welle(f) = place of the muscle ring that squeezes (way from the pylorus), auf(f) = opening of the pylorus 0..1"""
-    s = PASS_L-PASS_0; ob = [None]; mat_ = m or wandmat('passage', korn=2.4, adern=.35, faser=(1, 1, 1)); N = Rausch(8, 12, .5, 1.2)
+    s = PASS_L-PASS_0; ob = [None]; mat_ = m or wandmat('passage', korn=2.4, adern=.12, faser=(1, 1, 1)); N = Rausch(8, 12, .5, 1.2)
     def neu(f):
         w, o = welle(f), auf(f); r0 = np.where(s < 0, .50+.95*smoothstep(0, -2.7, s), .50+.16*smoothstep(0, .9, s)); ring = np.exp(-(s/.26)**2); sq = np.exp(-((s-w)/.42)**2)*smoothstep(.1, -.35, w); r = r0*(1-.62*sq); r = r*(1-ring)+ring*(.05+.44*o); dick = .24-.05*smoothstep(0, 1, s)+.26*np.exp(-(s/.30)**2)*(1-.35*o)+.20*sq
         T = np.gradient(PASS_C, axis=0)
@@ -245,7 +248,7 @@ def schulbank(alt=True):
 def klasse():
     """bright wall, green board, window light"""
     from common import area; from mathutils import Vector
-    wand = box((7, .1, 3.2), (0, 2.3, 1.6), mat('klassenwand', '#f6ead0', .8), 0); tafel = box((2.3, .03, 1.15), (.25, 2.22, 1.55), mat('tafel', '#1f6b4c', .55, fleck=.35, fleck_farbe='#2f7f5e', korn=6), .01); rah = [box((2.4, .05, .05), (.25, 2.21, 1.55+q*.60), mat('leiste', '#c8955a', .5), .01) for q in (-1, 1)]+[box((.05, .05, 1.25), (.25+q*1.18, 2.21, 1.55), mat('leiste', '#c8955a', .5), .01) for q in (-1, 1)]
+    wand = box((9, .1, 7), (0, 2.3, 2.4), mat('klassenwand', '#f6ead0', .8), 0); tafel = box((2.3, .03, 1.15), (.25, 2.22, 1.55), mat('tafel', '#1f6b4c', .55, fleck=.35, fleck_farbe='#2f7f5e', korn=6), .01); rah = [box((2.4, .05, .05), (.25, 2.21, 1.55+q*.60), mat('leiste', '#c8955a', .5), .01) for q in (-1, 1)]+[box((.05, .05, 1.25), (.25+q*1.18, 2.21, 1.55), mat('leiste', '#c8955a', .5), .01) for q in (-1, 1)]
     k = mat('kreide', '#f7f7f0', .9); rng = random.Random(4)
     strich = lambda P: schlauch([(a, 2.20, b) for a, b in P], .009, k)
     strich([(-.55+.20*cos(q*pi/8), 1.72+.20*sin(q*pi/8)) for q in range(17)]); [strich([(-.55+.25*cos(a), 1.72+.25*sin(a)), (-.55+.36*cos(a), 1.72+.36*sin(a))]) for a in [q*pi/4 for q in range(8)]]
@@ -285,7 +288,7 @@ def magenwand_block(bx=3.4, by=1.7, tief=1.55, m=None):
 def schleimfilm(weg, bx=3.36, by=1.66, dick=.20, m=None):
     """clear film on the block; the lump at weg(f) = (x, y, depth) presses a dent and pushes a small wave ahead"""
     nx, ny = 200, 90; x = np.linspace(-bx, bx, nx); y = np.linspace(-by, by, ny); X, Y = np.meshgrid(x, y, indexing='ij'); rand = np.minimum(np.minimum(bx-np.abs(X), by-np.abs(Y)), .16)/.16; ob = [None]; i, j = np.meshgrid(np.arange(nx-1), np.arange(ny-1), indexing='ij'); a = i*ny+j; F = np.stack([a, a+ny, a+ny+1, a+1], -1).reshape(-1, 4)
-    H0 = _hoehe(X, Y)+.012; mm = m or fluessig('schleim', '#f2fffb', '#ffffff', .95, 1.8, .02); K = [(k, 0) for k in range(nx)]
+    H0 = _hoehe(X, Y)+.012; mm = m or fluessig('schleim', '#fafffd', '#ffffff', .95, 1.2, .02); K = [(k, 0) for k in range(nx)]
     ix = np.r_[np.arange(nx)*ny, (nx-1)*ny+np.arange(1, ny), (np.arange(nx-2, -1, -1))*ny+ny-1, np.arange(ny-2, 0, -1)]; R = np.stack([ix, np.roll(ix, -1), np.roll(ix, -1)+nx*ny, ix+nx*ny], -1)[:, ::-1]
     def neu(f):
         px, py, t = weg(f); d = np.sqrt((X-px)**2+(Y-py)**2); bug = np.sqrt((X-px-.62)**2+((Y-py)*.8)**2); D = dick*np.sqrt(np.maximum(0, 1-(1-rand)**2))*(1+.12*np.sin(1.3*X+f*.05)*np.sin(1.9*Y)); D = D*(1-.75*t*np.exp(-(d/.55)**4))+.13*t*np.exp(-(bug/.26)**2)+.05*t*np.cos((d-.6)*9-f*.9)*np.exp(-((d-.9)/.6)**2)*(d > .4); D = np.maximum(D, .006)
@@ -306,7 +309,7 @@ def enzym(r=.4, seed=1, m=None):
     def feld(X, Y, Z):
         d = np.sqrt(X*X+Y*Y+Z*Z)-.72
         for k in K: d = smin(d, np.sqrt((X-k[0])**2+(Y-k[1])**2+(Z-k[2])**2)-.36, .16)
-        t = np.sqrt((X+.82)**2+(Z*1.15)**2+(Y*.35)**2)-.50; return smax(d, -t, .10)+.012*N(X, Y, Z, 1.6)
+        t = np.sqrt((X+.72)**2+(Z*1.5)**2+(Y*.30)**2)-.50; return smax(d, -t, .10)+.012*N(X, Y, Z, 1.6)
     v, f, _ = huelle(feld, (-1.15,)*3, (1.15,)*3, .05); return netz('enzym', v*r, f, m or mat('enzym', '#2a62f0', .28, sss=.2, lack=.6, relief=.3, korn=5, fleck=.4, fleck_farbe='#1636b8'))
 # ================================================================= toilet, cut lengthwise (1 unit = 10 cm, rim at z = 0, floor at z = -4)
 KLO_T = spline([(-.10, 0, -1.9), (.16, 0, -2.42), (.80, 0, -2.80), (1.42, 0, -2.42), (1.62, 0, -1.78), (2.04, 0, -1.36), (2.50, 0, -1.70), (2.62, 0, -2.6), (2.62, 0, -5.2)], 60)
@@ -362,10 +365,10 @@ def kopf_karte():
     B2 = B.copy(); inn = prof+.16                                                                # skull
     hirn = np.maximum(np.maximum(prof+.25, .70-Zg+.10*np.sin(Xg*3)-.28*smoothstep(.2, .9, Xg)*1.), -ell(-1.05, .75, .30, .22)); knochen = np.maximum(hirn-.085, prof+.13)
     leg(knochen, '#f3e6c6'); leg(np.maximum(knochen+.03, -(hirn-.03)), '#e2bf90'); leg(hirn-.012, '#b9484f'); leg(hirn, '#f0a9a6'); g = np.abs(np.sin(n1*3.2+Xg*5.5+1.5*np.sin(Zg*6+n1)))-.16; leg(np.maximum(g, hirn+.03), '#d07a7e', .05); bal = np.maximum(np.abs(ell(.05, 1.02, .55, .34))-.045, .98-Zg); leg(bal, '#fbe3d8', .012); kl = ell(.74, .60, .25, .20, -.4); leg(np.maximum(kl, hirn), '#e99a94', .012); leg(np.maximum(np.maximum(np.abs(np.sin((Xg*.8+Zg)*26+n1*2))-.3, kl+.02), hirn), '#c96f70', .1); st = weg([(.36, .72), (.50, .35), (.66, -.05), (.76, -.6), (.79, -1.4), (.86, -2.9)], (.10, .055)); leg(st-.03, '#a9434a'); leg(st, '#fbe6bf', .012)
-    for i in range(9): z = -.02-i*.325; x = .585+.055*max(0, i-3)*.35; d = ell(x, z, .105, .13); d = np.maximum(np.abs(Xg-x)-.085, np.abs(Zg-z)-.115)-.02; leg(d-.0, '#f6ead0', .01); leg(np.maximum(d+.035, .0*d-.1), '#e9c79b', .03, .8); leg(np.maximum(np.abs(Xg-x)-.085, np.abs(Zg-z+.1625)-.022)-.015, '#c9dfe6', .01)
+    for i in range(9): z = -.02-i*.325; x = .585+.055*max(0, i-3)*.35; d = ell(x, z, .105, .13); d = np.maximum(np.abs(Xg-x)-.085, np.abs(Zg-z)-.115)-.02; leg(d-.0, '#f6ead0', .01); leg(np.maximum(d+.035, .0*d-.1), '#e9c79b', .03, .8); leg(np.maximum(np.abs(Xg-x)-.085, np.abs(Zg-z+.1625)-.022)-.015, '#dcc3cf', .01)
     leg(np.maximum(ell(-.42, .115, .56, .045), -.0*Xg-1), '#f6ead0'); leg(ell(-.94, -.86, .10, .15, .25), '#f6ead0'); leg(ell(-.94, -.86, .06, .10, .25), '#e9c79b', .02); leg(ell(-.05, -1.12, .09, .04, .3), '#f6ead0')     # palate, jaw, hyoid
-    for d in ((.03+luft-.10),): leg(np.maximum(np.maximum(d, -(luft-.012)), -.95-(-Zg)*-1 if False else Zg+1.15), '#a9d3e2', .01)
-    leg(np.maximum(np.maximum(luft-.075, Zg+1.12), np.abs(np.mod(Zg, .16)-.08)-.058), '#8fc3d8', .01)
+    for d in ((.03+luft-.10),): leg(np.maximum(np.maximum(d, -(luft-.012)), -.95-(-Zg)*-1 if False else Zg+1.15), '#fbeecb', .01)
+    leg(np.maximum(np.maximum(luft-.075, Zg+1.12), np.abs(np.mod(Zg, .16)-.08)-.058), '#efd9a6', .01)
     leg(hohl-.035, '#ffb3b0', .01); leg(hohl-.004, '#f47f86', .012); leg(speise-.10, '#b3262f', .01, 1.) if False else None
     ring = np.maximum(np.maximum(speise-.105, -(speise-.045)), Zg+1.2); leg(ring, '#b3262f', .01)
     leg(prof+.034, '#000000', .0001, 0); a = np.clip(.5+(prof+.05)/.012, 0, 1)[..., None]; B[:] = B*(1-a)+np.array(rgb('#f2b394'), 'f4')*a
@@ -416,6 +419,7 @@ def licht(mitte, s=1., key=1., kante=1.):
     """same key + rim light as studio(), for a second place in the same shot"""
     from common import area; from mathutils import Vector; m = Vector(mitte)
     for o in (area(m+Vector((-2.2, -3., 3.2))*s, m, 2.2*s, 190*s*s*key, (1, .965, .91), 'key2'), area(m+Vector((2.8, 1.8, 2.2))*s, m, 1.4*s, 150*s*s*kante, (.86, .94, 1), 'rim2')): o.visible_camera = False
+GB = 1                                               # shape of the pale lump
 def blass(): return gummimat('blass', '#ffb0cd', '#f78fb8', .30, .55)
 def rollen(o, tempo=.05, seed=0):
     live(lambda f: setattr(o, 'rotation_euler', (seed+.6*sin(f*tempo), seed*2+f*tempo*.7, .4*sin(f*tempo*1.3+seed))))
@@ -437,32 +441,32 @@ def lena_im_bild(N, stimmung, blick, kaugummi, lachen=1.5):
     for f, n, st in stimmung: Mo.emotion(h, n, f, strength=st)
     e = Mo.eye_point(h, 1); Mo.look(h, blick(e), 0, head=.55)
     for k in ('top', 'collar'): farbton(h.parts[k], '#ffc21f')
-    g = gummi(.0125, 2, h=.09); a, b = kaugummi; P = []; sc = bpy.context.scene; z = h.parts['teeth']
+    g = gummi(.0145, 5, h=.06); g.rotation_euler = (.5, .35, .3); a, b = kaugummi; P = []; sc = bpy.context.scene; z = h.parts['teeth']
     for f in range(a, b+1, 3):
-        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); ev = z.evaluated_get(dg); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear(); M_ = np.array(z.matrix_world); co = co @ M_[:3, :3].T+M_[:3, 3]; v = co[co[:, 1] < co[:, 1].min()+.006]; P.append((f, (float(np.median(v[:, 0])), float(v[:, 1].min()+.016), float((v[:, 2].max()*.42+v[:, 2].min()*.58)))))
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); ev = z.evaluated_get(dg); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear(); M_ = np.array(z.matrix_world); co = co @ M_[:3, :3].T+M_[:3, 3]; v = co[co[:, 1] < co[:, 1].min()+.012]; mx = float(np.median(v[:, 0])); v = v[np.abs(v[:, 0]-mx) < .012]; zz = np.sort(v[:, 2]); k = int(np.argmax(np.diff(zz))); P.append((f, (mx, float(v[:, 1].min()+.014), float(zz[k]+.40*(zz[k+1]-zz[k])+.001))))      # rests on the lower teeth, in the gap between the rows
     sc.frame_set(1); return h, e, g, P
 def s1(t):          # Lena laughs with the gum in her mouth -> cut into the head: it slips over the tongue into the throat
     import bpy; studio(s=1.2, mitte=(0, 0, 1.1), key=.42, kante=.6, fuell=.62); klasse(); schulbank(); c = t.wort('rutscht')-1
     h, e, g, P = lena_im_bild(t.N, [(0, 'lacht', 1.5), (t.wort('lachst')+4, 'lacht', 1.75), (t.wort('und'), 'lacht', 1.35), (t.wort('Kaugummi')-1, 'lacht', 1.7)], lambda e: (.05, e[1]-1.2, e[2]), (1, c)); key(g, 'location', P, 'linear'); gesichtslicht(e, .55)
     sicht([o for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE', 'CURVES')], 1, c); O = np.array([40., 0, 0]); alt = set(bpy.context.scene.objects)
     kopf(); r, k = t.wort('rutscht'), t.wort('Hals'); zunge([(c, 'ruhe'), (r+3, 'heben'), (r+9, 'heben'), (k-1, 'schluck'), (k+9, 'schluck'), (k+17, 'ruhe')]); kopf_kleinteile(lambda f: ein(f, k-8, k-2)*(1-ein(f, k+9, k+16)))
-    g2 = gummi(.125, 2, h=.09); W = spline([(-.72, .07, -.18), (-.45, .07, -.04), (-.10, .07, -.12), (.22, .07, -.12), (.42, .06, -.50), (.44, .05, -.95), (.42, .04, -1.45), (.42, .04, -2.1)], 200); Z = [(c, 0), (r+3, .06), (r+9, .30), (k, .52), (k+5, .66), (t.N+6, 1.)]
+    g2 = gummi(.15, 2, h=.07); W = spline([(-.72, .07, -.18), (-.45, .07, -.04), (-.10, .07, -.12), (.22, .07, -.12), (.42, .06, -.50), (.44, .05, -.95), (.42, .04, -1.45), (.42, .04, -2.1)], 200); Z = [(c, 0), (r+3, .06), (r+9, .30), (k, .52), (k+5, .66), (t.N+6, 1.)]
     live(lambda f: (setattr(g2, 'location', tuple(O+W[int(np.interp(f, *zip(*Z))*199)])), setattr(g2, 'rotation_euler', (.2, np.interp(f, *zip(*Z))*7, 0)), setattr(g2, 'scale', (1-.25*ein(f, k+2, k+8),)*2+(1+.25*ein(f, k+2, k+8),))))
     neu = [o for o in bpy.context.scene.objects if o not in alt and o.type == 'MESH']; gruppe([o for o in neu if o != g2], tuple(O)); [setattr(o, 'matrix_parent_inverse', __import__('mathutils').Matrix.Identity(4)) for o in neu if o != g2]; sicht(neu, c+1, t.N+1); licht(O, 1.7, .8)
-    m = P[0][1]; kamera([(1, (.05, e[1]-.60, m[2]+.035), (0, e[1], m[2]+.045)), (c, (.03, e[1]-.42, m[2]+.02), (0, e[1], m[2]+.03)), (c+1, tuple(O+(-.3, -6.6, -.15)), tuple(O+(-.22, 0, -.10))), (t.N, tuple(O+(.15, -4.9, -.75)), tuple(O+(.08, 0, -.75)))], 62)
+    m = P[0][1]; kamera([(1, (.05, e[1]-.52, m[2]+.03), (0, e[1], m[2]+.032)), (c, (.03, e[1]-.38, m[2]+.02), (0, e[1], m[2]+.022)), (c+1, tuple(O+(-.3, -6.6, -.15)), tuple(O+(-.22, 0, -.10))), (t.N, tuple(O+(.15, -4.9, -.75)), tuple(O+(.08, 0, -.75)))], 62)
 def s2(t):          # glass body, the gum sinks
-    import bpy; studio(s=3, mitte=(0, 0, 1)); mg = magen(False, h=.02, unten=-1.5, oben=5.); ko, _ = kolon(y=-.15); du, _ = duenndarm(); ru = rumpf(); g = gummi(.21, 2, gummimat('leuchtgummi', '#ff4fa0', '#ff2f8c', leucht=.9), h=.09); G = gruppe([mg, ko, du, ru, g]); key(G, 'rotation_euler', [(1, (0, 0, -.30)), (t.N, (0, 0, .22))])
-    ro = spline([(p[0], p[1]-.16, p[2]) for p in ROHR_C[:, :3]], 200); live(lambda f: setattr(g, 'location', tuple(ro[int(np.interp(f, [1, t.N], [.14, .66])*199)])))
+    import bpy; studio(s=3, mitte=(0, 0, 1)); mg = magen(False, h=.02, unten=-1.5, oben=5.); ko, _ = kolon(y=-.15); du, _ = duenndarm(); ru = rumpf(); g = gummi(.27, 2, gummimat('leuchtgummi', '#ff3f9e', '#ff1f86', leucht=1.6), h=.07); G = gruppe([mg, ko, du, ru, g]); key(G, 'rotation_euler', [(1, (0, 0, -.30)), (t.N, (0, 0, .22))])
+    ro = spline([(p[0], p[1]-.19, p[2]) for p in ROHR_C[:, :3]], 200); live(lambda f: setattr(g, 'location', tuple(ro[int(np.interp(f, [1, t.N], [.30, .86])*199)])))
     for q, a, p in ((mg, .012, 0), (du, .015, 2), (ko, .010, 4)): live(lambda f, q=q, a=a, p=p: setattr(q, 'scale', (1+a*sin(f*.25+p), 1+a*sin(f*.25+p+1), 1+a*.6*sin(f*.25+p+2))))
-    kamera([(1, (0, -9.5, 4.0), (0, 0, 3.4)), (t.wort('sieben'), (0, -13.5, 1.0), (0, 0, .6)), (t.N, (0, -14.5, .1), (0, 0, -.05))], 58)
+    kamera([(1, (0, -9.2, 3.0), (0, 0, 2.35)), (t.wort('sieben'), (0, -13.5, 1.0), (0, 0, .6)), (t.N, (0, -14.5, .1), (0, 0, -.05))], 58)
 def s3(t):          # the muscle ring presses the gum down, the lower ring opens
-    studio(s=1.6, mitte=(0, 0, -2)); m = t.wort('Magen'); W = [(1, 2.9), (t.wort('drückt'), .2), (m-4, -3.75), (m+1, -4.55), (m+5, -5.4), (m+11, -8.2)]; zg = lambda f: float(np.interp(f, *zip(*W))); speiseroehre(zg, lambda f: ein(f, m-5, m+2)*(1-ein(f, m+7, m+13)))
+    studio(s=1.6, mitte=(0, 0, -2)); m = t.wort('Magen'); W = [(1, 2.9), (t.wort('drückt'), .2), (m-4, -3.7), (m+2, -4.7), (m+6, -5.55), (t.N+1, -7.15)]; zg = lambda f: float(np.interp(f, *zip(*W))); speiseroehre(zg, lambda f: ein(f, m-5, m+2)*(1-ein(f, m+7, m+13)))
     g = gummi(.40, 2, h=.07); live(lambda f: (setattr(g, 'location', (.02*sin(f*.4), .0, zg(f))), setattr(g, 'rotation_euler', (.15*sin(f*.2), .25*sin(f*.23), 0)), setattr(g, 'scale', (.95, .95, 1.08))))
-    d = t.wort('drückt'); P = [pfeil((q*1.25, -.12, 0), (q*.72, -.12, 0), .045) for q in (-1, 1)]; G = gruppe(P)
+    d = t.wort('drückt'); P = [pfeil((q*1.02, -.12, 0), (q*.60, -.12, 0), .05) for q in (-1, 1)]; G = gruppe(P)
     for p in P: key(p, 'scale', [(1, (0, 0, 0)), (d-1, (0, 0, 0)), (d+4, (1, 1, 1)), (m-3, (1, 1, 1)), (m, (0, 0, 0))])
-    live(lambda f: setattr(G, 'location', (0, 0, zg(f)+.95))); kamera([(1, (.9, -8.4, 3.1), (0, 0, 2.6)), (d, (.5, -7.6, .5), (0, 0, .05)), (m, (.1, -7.8, -4.0), (0, 0, -4.3)), (t.N, (-.2, -8.6, -5.0), (0, 0, -5.2))], 62)
+    live(lambda f: setattr(G, 'location', (0, 0, zg(f)+.95))); kamera([(1, (.9, -6.4, 3.1), (0, 0, 2.55)), (d, (.5, -6.0, .5), (0, 0, -.05)), (m, (.1, -6.4, -4.0), (0, 0, -4.5)), (t.N, (-.2, -7.4, -5.6), (0, 0, -6.1))], 62)
 def saftblasen(n, lo, hi, r, seed=1, m=None, tempo=1.):
-    g = np.random.default_rng(seed); m = m or fluessig('blase', '#fffbe6', '#ffffff', .85, 2.2, .02); lo, hi = np.array(lo, float), np.array(hi, float)
+    g = np.random.default_rng(seed); m = m or mat('blase', '#ffe48a', .10, lack=1., leucht=.35); lo, hi = np.array(lo, float), np.array(hi, float)
     for i in range(n):
         o = kugel(r*g.uniform(.4, 1.3), (0, 0, 0), m, sub=3, name='blase'); p = lo+(hi-lo)*g.uniform(size=3); v = g.uniform(.5, 1.2)*tempo; live(lambda f, o=o, p=p, v=v, i=i: setattr(o, 'location', (p[0]+.06*(hi[0]-lo[0])*sin(f*.07*v+i), p[1], lo[2]+(p[2]-lo[2]+f*v*.004*(hi[2]-lo[2])) % (hi[2]-lo[2]))))
 def s4(t):          # in the stomach: sugar and flavour come off
@@ -477,22 +481,23 @@ def s4(t):          # in the stomach: sugar and flavour come off
     for k in range(70): teil(I[k], k, zu, 26, w, True)
     for k in range(34): teil(I[100+k], k, ar, 26, gr, False)
     saftblasen(14, (-.35, .02, -.75), (.55, .02, st-.03), .012, 4); kamera([(1, (.25, -4.6, .35), (.12, 0, .05)), (12, (.2, -3.4, .10), (.10, 0, -.10)), (t.N, (.06, -1.65, -.10), (.09, 0, -.24))], 60)
-def dehnen(o, v, a, k=.55):
-    """rubber stretch along x by factor 1+a with a thin middle, volume roughly kept"""
-    d = 1/math.sqrt(1+max(a, -.4)); n = 1-np.clip(k*a*np.exp(-(v[:, 0]/.42)**2), -.3, .62); q = v.copy(); q[:, 0] *= 1+a; q[:, 1] *= d*n; q[:, 2] *= d*n; q[:, 2] += .10*a*np.sin(v[:, 0]*1.8); setzen(o.data, q, np.empty((len(o.data.polygons), 3), 'i4')) if False else (o.data.vertices.foreach_set('co', q.astype('f4').ravel()), o.data.update())
+def dehnen(o, v, a, w=.24):
+    """pulled apart like real gum: the two ends stay lumps, the middle becomes a thin string. a = how far the ends move out"""
+    x = v[:, 0]; n = 1-min(.86, 1.25*abs(a))*np.exp(-(np.abs(x+.05)/.36)**2.4) if a > 0 else 1-.35*a*np.exp(-(x/.5)**2); q = v.copy(); q[:, 0] = x+a*np.tanh((x+.05)/w)*(1 if a > 0 else .5); q[:, 1] = v[:, 1]*n; q[:, 2] = v[:, 2]*n-.16*max(a, 0)*np.exp(-(q[:, 0]/.5)**2)
+    o.data.vertices.foreach_set('co', q.astype('f4').ravel()); o.data.update()
 def saftwelt(s=2.): studio(s=s, oben='#ffc22e', unten='#fff0a4', fuell=.9)
 def s5(t):          # only the tough base is left: pulled long, snaps back
-    saftwelt(1.6); v, _ = gummi_form(2, .035); v = v*.80; g = gummi(.80, 2, blass(), h=.035); z = t.wort('zähe')+3; a = lambda f: 1.05*ein(f, 1, z)*(f < z)+(1.05*(1-feder(f, z, 9, 1.6)) if f >= z else 0)
-    live(lambda f: (dehnen(g, v, a(f)), setattr(g, 'rotation_euler', (.25*sin(f*.07), -.42+.05*sin(f*.1), .10*sin(f*.09))), setattr(g, 'location', (0, 0, .05*sin(f*.13)))))
-    saftblasen(26, (-1.7, -.6, -2.6), (1.7, 1.6, 2.6), .07, 7, tempo=1.6); kamera([(1, (-1.5, -5.6, .9), (0, 0, 0)), (z, (-.2, -5.4, .5), (0, 0, 0)), (t.N, (.7, -4.3, .3), (0, 0, 0))], 58)
+    saftwelt(1.6); v, _ = gummi_form(GB, .035); v = v*.80; g = gummi(.80, GB, blass(), h=.035); z = t.wort('zähe')+3; a = lambda f: (.80*ein(f, -16, 16)+.05*sin(f*.55)*ein(f, 12, 18)) if f < z else .80*(1-feder(f, z, 9, 1.6))
+    live(lambda f: (dehnen(g, v, a(f)), setattr(g, 'rotation_euler', (.25*sin(f*.07), -.66+.05*sin(f*.1), .10*sin(f*.09))), setattr(g, 'location', (0, 0, .05*sin(f*.13)))))
+    saftblasen(26, (-1.7, -.6, -2.6), (1.7, 1.6, 2.6), .07, 7, tempo=1.6); kamera([(1, (-1.5, -7.6, .9), (0, 0, 0)), (14, (-.9, -8.7, .7), (0, 0, 0)), (z, (-.2, -8.3, .5), (0, 0, 0)), (t.N, (.7, -5.2, .3), (0, 0, 0))], 58)
 def s6(t):          # enzymes cannot grip the gum threads
-    saftwelt(2.); F = faeden(8, 3, .15); ni = t.wort('nicht'); E = [((-.55, -1.0, .62), ni-11, (-1., .15, .8), 1), ((.18, -1.15, -.10), ni, (.9, -.3, .55), 2), ((-.25, -1.0, -1.05), ni+13, (-1., -.1, -.5), 3)]
+    saftwelt(2.); F = faeden(8, 3, .15); ni = t.wort('nicht'); E = [((-.18, -1.0, .15), ni-11, (-.30, -.35, .9), 1), ((.42, -1.0, .40), ni, (.25, -.40, .85), 2), ((.10, -1.0, -.55), ni+11, (.45, -.55, .60), 3)]
     sto = []
     for (p, f0, w, sd) in E:
-        P = np.array(p); A = np.concatenate([q[2] for q in F]); i = int(np.argmin(((A-P)*np.array([1, .35, 1])).__pow__(2).sum(1))); K = A[i]; r = .46 if sd == 2 else .38; e = enzym(r, sd); w = np.array(w); w = w/np.linalg.norm(w); n = np.array([.80, -.42, .35 if sd != 3 else -.35]); n = n/np.linalg.norm(n); an = K+n*(r*.62+.10); sto.append((K, f0)); s0 = an+n*np.array([2.1, 1.2, 2.2]); ry = math.atan2(-n[2], n[0])
+        P = np.array(p); A = np.concatenate([q[2] for q in F]); i = int(np.argmin(((A-P)*np.array([1, .35, 1])).__pow__(2).sum(1))); K = A[i]; r = .56 if sd == 2 else .42; e = enzym(r, sd); w = np.array(w); w = w/np.linalg.norm(w); n = w; an = K+n*(r*.62+.10); sto.append((K, f0)); s0 = an+n*np.array([1.9, 1.0, 1.9]); ry = math.atan2(-n[2], n[0])
         def zug(f, e=e, an=an, s0=s0, f0=f0, w=w, ry=ry, sd=sd):
             if f <= f0: x = (max(0, (f-(f0-17))/17)); p = s0+(an-s0)*(x**1.5); rot = (0, ry+.6*(1-x), 0)
-            else: x = (f-f0)/14; ab = np.array([.75, -.75, .85 if sd != 3 else -.8]); p = an+ab*(1.45*(1-math.exp(-1.6*x)))+np.array([0, 0, -.12*x]); rot = (.5*x*2, ry+3.4*(1-math.exp(-1.3*x)), .4*x)
+            else: x = (f-f0)/14; ab = np.array([n[0]*.7+(.55 if sd == 2 else -.4 if sd == 1 else .5), -.55, n[2]*.75]); p = an+ab*(1.05*(1-math.exp(-1.9*x))+.12*x)+np.array([0, 0, -.12*x]); rot = (.35*x, ry+(1.25 if sd != 1 else -1.25)*(1-math.exp(-1.6*x)), .2*x)
             q = math.exp(-abs(f-f0)/1.6)*.22; e.location = tuple(p+np.array([.04*sin(f*.2+sd), 0, .04*sin(f*.17+sd)])); e.rotation_euler = rot; e.scale = (1-q, 1+q*.5, 1+q*.5)
         live(zug)
     def wackel(f):
@@ -503,63 +508,65 @@ def s6(t):          # enzymes cannot grip the gum threads
             o.data.vertices.foreach_set('co', q.astype('f4').ravel()); o.data.update()
     live(wackel); saftblasen(12, (-1.6, .8, -2.4), (1.6, 2.4, 2.4), .06, 9, tempo=1.5); kamera([(1, (.9, -6.4, .5), (0, 0, 0)), (t.N, (-.25, -5.2, .1), (.05, 0, -.05))], 56, fstop=.35, scharf=(0, -.9, 0))
 def s7(t):          # no hold on the slippery film
-    studio(s=2.4); magenwand_block(4.2, 1.7, 1.7); ni, gl = t.wort('nicht'), t.wort('glitschig'); W = [(1, -1.05), (10, -1.0), (ni-2, -.80), (ni+7, .05), (gl-1, .16), (gl+4, .55), (gl+15, 6.2), (t.N+2, 8)]
+    studio(s=2.4); magenwand_block(4.2, 1.7, 1.7); ni, gl = t.wort('nicht'), t.wort('glitschig'); W = [(1, -1.05), (10, -1.0), (ni-2, -.80), (ni+7, .05), (gl-1, .16), (gl+4, .45), (gl+10, 1.35), (t.N, 3.3), (t.N+2, 4.)]
     from scipy.interpolate import PchipInterpolator; fx = PchipInterpolator(*zip(*W)); py = -.55; weg = lambda f: (float(fx(f)), py, float(ein(f, 4, 10)))
-    schleimfilm(weg, 4.16, 1.66, .20); g = gummi(.66, 2, blass(), h=.05); hh = lambda x: float(_hoehe(np.array(x), np.array(py)))
+    schleimfilm(weg, 4.16, 1.66, .20); g = gummi(.66, GB, blass(), h=.05); hh = lambda x: float(_hoehe(np.array(x), np.array(py)))
     def zug(f):
-        x = weg(f)[0]; v = (float(fx(f+.5))-float(fx(f-.5))); fall = 2.6*max(0, 1-(f-1)/6.)**1.6; q = .22*math.exp(-max(0, f-7)/5)*cos((f-7)*.95) if f >= 7 else -.08; kl = .05*sin(f*.35)*(f > 14)*(f < gl); g.location = (x, py, hh(x)+.44+fall); g.scale = (1+q*.5+min(.35, v*.5), 1+q*.5, .82*(1-q)-min(.15, v*.2)); g.rotation_euler = (0, -.10+kl+min(.5, v*.55)*.5-.10*sin(f*.25)*(f > ni)*math.exp(-abs(f-ni-7)/6), .25+x*.18)
+        x = weg(f)[0]; v = (float(fx(f+.5))-float(fx(f-.5))); fall = 1.25*max(0, 1-(f-1)/6.)**1.4; q = .22*math.exp(-max(0, f-7)/5)*cos((f-7)*.95) if f >= 7 else -.08; kl = .05*sin(f*.35)*(f > 14)*(f < gl); g.location = (x, py, hh(x)+.44+fall); g.scale = (1+q*.5+min(.35, v*.5), 1+q*.5, .82*(1-q)-min(.15, v*.2)); g.rotation_euler = (0, -.10+kl+min(.5, v*.55)*.5-.10*sin(f*.25)*(f > ni)*math.exp(-abs(f-ni-7)/6), .25+x*.18)
     live(zug); kamera([(1, (-1.0, -7.2, 1.9), (-.75, 0, -.05)), (ni, (-.5, -6.6, 1.5), (-.45, 0, -.02)), (gl, (.1, -6.3, 1.2), (.1, 0, -.02)), (t.N, (1.5, -6.4, 1.3), (1.0, 0, -.05))], 56)
 def s8(t):          # muscle wave pushes it through the pylorus
-    studio(s=1.8); a, d = t.wort('schieben'), t.wort('Dünndarm'); W = [(1, -2.7), (a, -2.25), (d-5, -.75), (d, .0), (d+7, 1.15), (t.N+3, 2.9)]; sg = lambda f: float(np.interp(f, *zip(*W))); passage(lambda f: min(sg(f)-1.12, -.32) if f > a-8 else -4, lambda f: ein(f, d-9, d-2)*(1-ein(f, d+4, d+10)))
-    g = gummi(.44, 2, blass(), h=.06); live(lambda f: (setattr(g, 'location', tuple(auf_weg(sg(f))+np.array([0, .02, -.10*(sg(f) < -.6)]))), setattr(g, 'rotation_euler', (.1, .6+sg(f)*.8, .2)), setattr(g, 'scale', (1, 1, 1)))); p = [auf_weg(sg(q)) for q in (1, d, t.N)]
-    kamera([(1, (.9, -8.6, 1.5), (.75, 0, .85)), (d, (.1, -7.0, .4), (-.05, 0, .0)), (t.N, (-.9, -7.2, -1.0), (-.75, 0, -.95))], 58)
+    studio(s=1.8); a, d = t.wort('schieben'), t.wort('Dünndarm'); W = [(1, -2.3), (a, -1.85), (d-5, -.70), (d, .0), (d+7, 1.15), (t.N+3, 2.9)]; sg = lambda f: float(np.interp(f, *zip(*W))); passage(lambda f: min(sg(f)-1.12, -.32) if f > a-8 else -4, lambda f: ein(f, d-9, d-2)*(1-ein(f, d+4, d+10)))
+    g = gummi(.44, GB, blass(), h=.06); live(lambda f: (setattr(g, 'location', tuple(auf_weg(sg(f))+np.array([0, .02, -.10*(sg(f) < -.6)]))), setattr(g, 'rotation_euler', (.1, .6+sg(f)*.8, .2)), setattr(g, 'scale', (1, 1, 1)))); p = [auf_weg(sg(q)) for q in (1, d, t.N)]
+    kamera([(1, (1.6, -8.4, 1.9), (1.15, 0, 1.0)), (a, (1.2, -8.0, 1.6), (.95, 0, .75)), (d, (.1, -7.0, .4), (-.05, 0, .0)), (t.N, (-.9, -7.2, -1.0), (-.80, 0, -.95))], 58)
 def s9(t):          # flight behind it through the small bowel
-    import bpy; studio(s=.6, oben='#ffb0a8', unten='#ffb0a8', fuell=1.1, key=0., kante=0.); w = lambda f: .20+.40*(f-1)/t.N; tunnel(lambda f, u: 1-.20*np.exp(-((u-w(f)+.055)/.022)**2)+.03*np.sin(u*60-f*.3)); g = gummi(.44, 2, gummimat('blasshell', '#ffb0cd', '#f78fb8', .30, .55, .22), h=.06); live(lambda f: (setattr(g, 'location', tuple(im_tunnel(w(f))+np.array([.05*sin(f*.3), 0, -.12+.04*sin(f*.4)]))), setattr(g, 'rotation_euler', (f*.09, .3*sin(f*.12), f*.03))))
+    import bpy; studio(s=.6, oben='#ffb0a8', unten='#ffb0a8', fuell=1.1, key=0., kante=0.); w = lambda f: .20+.40*(f-1)/t.N; tunnel(lambda f, u: 1-.20*np.exp(-((u-w(f)+.055)/.022)**2)+.03*np.sin(u*60-f*.3)); g = gummi(.44, GB, gummimat('blasshell', '#ffb0cd', '#f78fb8', .30, .55, .22), h=.06); live(lambda f: (setattr(g, 'location', tuple(im_tunnel(w(f))+np.array([.05*sin(f*.3), 0, -.12+.04*sin(f*.4)]))), setattr(g, 'rotation_euler', (f*.09, .3*sin(f*.12), f*.03))))
     L = []
-    for dx, e, r in ((-.115, 55, .35), (-.03, 60, .25), (.075, 110, .3), (.17, 150, .4)): l = bpy.data.lights.new('innen', 'POINT'); l.energy = e; l.color = (1, .95, .90); l.shadow_soft_size = r; o = bpy.data.objects.new('innen', l); bpy.context.scene.collection.objects.link(o); o.visible_camera = False; live(lambda f, o=o, dx=dx: setattr(o, 'location', tuple(im_tunnel(w(f)+dx)+np.array([0, 0, .50])))); L.append(o)
+    for dx, e, r in ((-.115, 34, .35), (-.03, 50, .25), (.075, 85, .3), (.17, 110, .4)): l = bpy.data.lights.new('innen', 'POINT'); l.energy = e; l.color = (1, .95, .90); l.shadow_soft_size = r; o = bpy.data.objects.new('innen', l); bpy.context.scene.collection.objects.link(o); o.visible_camera = False; live(lambda f, o=o, dx=dx: setattr(o, 'location', tuple(im_tunnel(w(f)+dx)+np.array([0, 0, .50])))); L.append(o)
     kamera([(f, tuple(im_tunnel(w(f)-.125)+np.array([0, 0, .16])), tuple(im_tunnel(w(f)+.02))) for f in range(1, t.N+6, 5)], 27, hand=0)
 def s10(t):         # whole gut from the front, colon opened
     studio(s=2.2, mitte=(0, 0, -2.6)); ko, C = kolon(True, y=-.12); du, _ = duenndarm(); L = len(C)-1; w = lambda f: np.interp(f, [1, t.wort('Dickdarm'), t.N], [.035, .17, .40]); g = gummi(.20, 2, gummimat('blassglut', '#ff8fbe', '#ff6fa8', .30, .5, .35), h=.07); live(lambda f: (setattr(g, 'location', tuple(C[int(w(f)*L)]+np.array([.015*sin(f*.7), -.14, .02*sin(f*.5)]))), setattr(g, 'rotation_euler', (0, f*.12, .2)))); R = random.Random(5); br = mat('rest', '#a8693c', .45, sss=.2, lack=.3, relief=.4, korn=14)
-    for u in (.012, .055, .30, .345, .47, .53, .60, .66, .71): v, f_ = gummi_form(3, .11); o = netz('rest', v*np.array([1.1, .9, .9])*R.uniform(.09, .13), f_, br); p = C[int(u*L)]; o.rotation_euler = (R.random()*3, R.random()*3, 0); live(lambda f, o=o, p=p, u=u: setattr(o, 'location', (p[0]+.02*sin(f*.3+u*40), -.10, p[2]-.03+.02*sin(f*.25+u*30))))
+    for u in (.012, .055, .30, .345, .47, .53, .60, .66, .71): v, f_ = gummi_form(3, .065, False); o = netz('rest', v*np.array([1.1, .9, .9])*R.uniform(.09, .13), f_, br); p = C[int(u*L)]; o.rotation_euler = (R.random()*3, R.random()*3, 0); live(lambda f, o=o, p=p, u=u: setattr(o, 'location', (p[0]+.02*sin(f*.3+u*40), -.10, p[2]-.03+.02*sin(f*.25+u*30))))
     for q, a, p in ((du, .012, 2),): live(lambda f: setattr(q, 'scale', (1+a*sin(f*.35+p), 1, 1+.4*a*sin(f*.35+p+2))))
     kamera([(1, (-1.5, -7.6, -2.6), (-.55, 0, -2.75)), (t.N, (.35, -9.6, -2.1), (0, 0, -2.75))], 60)
 def s11(t):         # and gone
-    studio(s=3.4, mitte=(.6, 0, -1), key=.75, fuell=.75); klo(); dr = t.wort('draußen'); klowasser(lambda f: -1.75+.28*ein(f, 4, 20)-.62*ein(f, dr-6, dr+10), lambda f: .30+.75*ein(f, 14, 27)); v = gummi(.26, 2, blass(), h=.07)
-    W = [(1, (-.35, .16, -1.62)), (10, (.12, .42, -1.5)), (18, (-.30, .55, -1.42)), (dr-9, (-.42, .2, -1.55)), (dr-3, (.05, .12, -2.15)), (dr+1, (.80, .10, -2.72)), (dr+4, (1.50, .10, -2.2)), (dr+7, (2.04, .10, -1.40)), (dr+10, (2.60, .10, -2.2)), (dr+16, (2.62, .10, -5.6)), (t.N+4, (2.62, .1, -8))]; from scipy.interpolate import PchipInterpolator; pw = PchipInterpolator([a for a, _ in W], np.array([b for _, b in W])); live(lambda f: (setattr(v, 'location', tuple(map(float, pw(f)))), setattr(v, 'rotation_euler', (f*.15, f*.22, 0))))
+    studio(s=3.4, mitte=(.6, 0, -1), key=.75, fuell=.75); klo(); dr = t.wort('draußen'); klowasser(lambda f: -1.75+.28*ein(f, 4, 20)-.62*ein(f, dr-6, dr+10), lambda f: .30+.75*ein(f, 14, 27)); v = gummi(.26, GB, blass(), h=.07)
+    W = [(1, (-.35, .16, -1.62)), (10, (.12, .42, -1.5)), (18, (-.30, .55, -1.42)), (dr-9, (-.42, .2, -1.55)), (dr-3, (.05, .12, -2.15)), (dr+1, (.80, .10, -2.72)), (dr+4, (1.50, .10, -2.2)), (dr+7, (2.04, .10, -1.40)), (dr+10, (2.58, .10, -2.0)), (dr+17, (2.62, .10, -3.55)), (t.N+4, (2.62, .1, -4.2))]; from scipy.interpolate import PchipInterpolator; pw = PchipInterpolator([a for a, _ in W], np.array([b for _, b in W])); live(lambda f: (setattr(v, 'location', tuple(map(float, pw(f)))), setattr(v, 'rotation_euler', (f*.15, f*.22, 0))))
     ws = fluessig('strahl', '#d6f1ff', '#ffffff', .45, 1.4, .02); R = random.Random(2)
-    for i in range(16):
-        a = .10+(pi-.2)*i/15; r0 = 1.42; P = [(r*1.22*cos(a+.22*k), r*sin(a+.22*k), z) for k, (r, z) in enumerate([(1.45, -.16), (1.36, -.42), (1.16, -.80), (.86, -1.22), (.52, -1.70)])]; o = schlauch(P, .055*R.uniform(.7, 1.4), ws, [.7, 1.2, 1.1, 1.3, 1.6]); key(o, 'data.bevel_factor_end', [(1, .0), (R.randint(2, 4), 0.), (R.randint(9, 13), 1.)], 'rein'); key(o, 'data.bevel_factor_start', [(1, 0.), (dr-4, 0.), (dr+8, 1.)]); wackeln(o, 'location', .02, 6, i)
+    for i in range(24):
+        a = .34+(pi-.80)*i/23+R.uniform(-.03, .03); r0 = 1.42; P = [(r*1.22*cos(a+.22*k), r*sin(a+.22*k), z) for k, (r, z) in enumerate([(1.56, -.13), (1.40, -.33), (1.14, -.80), (.86, -1.22), (.52, -1.70)])]; o = schlauch(P, .036*R.uniform(.6, 1.7), ws, [.8, 1.5, 1.0, 1.5, 1.9]); key(o, 'data.bevel_factor_end', [(1, .0), (R.randint(2, 4), 0.), (R.randint(9, 13), 1.)], 'rein'); key(o, 'data.bevel_factor_start', [(1, 0.), (dr-4, 0.), (dr+8, 1.)]); wackeln(o, 'location', .02, 6, i)
     saftblasen(26, (-1., .03, -2.2), (1.0, .03, -1.55), .035, 3, mat('schaum', '#ffffff', .2, lack=.5), 3.)
-    kamera([(1, (.1, -13.2, .6), (.35, 0, -1.2)), (dr-6, (.3, -11., .2), (.45, 0, -1.65)), (t.N, (1.3, -9.8, -.6), (1.35, 0, -2.2))], 58)
-def klumpen_lauf(N, f0, f1, fk, n=26, r=.125, seed=4):
+    kamera([(1, (.3, -16.5, .8), (.55, 0, -1.25)), (dr-6, (.3, -12.2, .2), (.55, 0, -1.75)), (t.N, (1.3, -10.6, -.6), (1.45, 0, -2.25))], 58)
+def klumpen_lauf(N, f0, f1, fk, n=26, r=.108, seed=4):
     """small physics: lumps fall through the gullet into the stomach, then stick together to a ball in front of the exit. returns pos[frame][i]"""
     from scipy.ndimage import map_coordinates; h = .04; lo = np.array([-1., -.05, -1.3]); ax = [np.arange(a, b, h, dtype='f4') for a, b in ((-1., 1.1), (-.05, .7), (-1.3, 2.4))]; G = np.meshgrid(*ax, indexing='ij'); D = magen_teile(G, .15, 0., darm=False)[0]; g = np.random.default_rng(seed); gr = np.gradient(D, h); les = lambda K, P: map_coordinates(K, ((P-lo)/h).T, order=1, mode='nearest')
-    st = np.sort(g.uniform(f0, f1, n)); st[0] = f0-3; P = np.tile([-.27, .10, 2.2], (n, 1))+g.normal(size=(n, 3))*.03; V = np.zeros((n, 3)); A = []; rr = r*g.uniform(.85, 1.1, n); S = 8; Zi = np.array([-.10, .10, -.60]); kk = np.arange(n)+.5; ph = np.arccos(1-2*kk/n); th = pi*(1+5**.5)*kk; kug = np.stack([np.cos(th)*np.sin(ph), np.sin(th)*np.sin(ph)*.8, np.cos(ph)], 1)*np.where(kk > 7, .30, .14)[:, None]
-    for f in range(1, N+1):
+    st = np.linspace(-13, f1, n)+g.uniform(-.6, .6, n); P = np.tile([-.27, .10, 2.2], (n, 1))+g.normal(size=(n, 3))*.03; V = np.zeros((n, 3)); A = []; rr = r*g.uniform(.85, 1.1, n); S = 8; Zi = np.array([-.10, .04, -.60]); kk = np.arange(n)+.5; ph = np.arccos(1-2*kk/n); th = pi*(1+5**.5)*kk; kug = np.stack([np.cos(th)*np.sin(ph), np.sin(th)*np.sin(ph)*.8, np.cos(ph)], 1)*np.where(kk > 7, .235, .09)[:, None]
+    for f in range(-14, N+1):
         for _ in range(S):
             an = st <= f; V[an, 2] -= .055/S; na = P[:, 2] < -.35; V[na] *= .985; V *= .998
-            if f >= fk-14: k = ein(f, fk-14, fk); V[an] = V[an]*(1-.12*k)+((Zi+kug-P)*.055*k)[an]
+            if f >= fk-14: k = ein(f, fk-14, fk); V[an] = V[an]*(1-.30*k)+((Zi+kug-P)*.17*k)[an]
             Q = P+V*an[:, None]*(1/S)*1.
             for _ in range(3):
-                d = Q[:, None]-Q[None]; l = np.sqrt((d**2).sum(-1))+1e-6; m = (rr[:, None]+rr[None])*(.90-.16*ein(f, fk-14, fk)); w = np.where((l < m) & an[:, None] & an[None], (m-l)/l*.5, 0); np.fill_diagonal(w, 0); Q += (d*w[..., None]).sum(1)*.7
-                q = les(D, Q)+rr*.80; b = (q > 0) & an; nn = np.stack([les(k, Q) for k in gr], 1); nn /= np.linalg.norm(nn, axis=1)[:, None]+1e-6; Q[b] -= nn[b]*q[b][:, None]*.8; Q[:, 1] = np.clip(Q[:, 1], .03, .45)
+                d = Q[:, None]-Q[None]; l = np.sqrt((d**2).sum(-1))+1e-6; m = (rr[:, None]+rr[None])*(.90-.42*ein(f, fk-14, fk)); fr = an & (Q[:, 2] < .85); w = np.where((l < m) & fr[:, None] & fr[None], (m-l)/l*.5, 0); np.fill_diagonal(w, 0); Q += (d*w[..., None]).sum(1)*.7
+                q = les(D, Q)+rr*.80; b = (q > 0) & an; nn = np.stack([les(k, Q) for k in gr], 1); nn /= np.linalg.norm(nn, axis=1)[:, None]+1e-6; Q[b] -= nn[b]*q[b][:, None]*.8; Q[:, 1] = np.clip(Q[:, 1], .03-.25*ein(f, fk-14, fk), .45)
             V = np.where(an[:, None], np.clip((Q-P)*S, -.22, .22), V)*np.where(an, .995, 1)[:, None]; P = Q
-        A.append(np.where(an[:, None], P, 9.))
+        
+        if f >= 1: A.append(np.where(an[:, None], P, 9.))
     return np.array(A), st, rr
 def s12(t):         # many gums make a clump that gets stuck
-    from common import area; studio(s=1.3); magen(); magensaft(-.52, wellen=lambda X, Y: .01*np.sin(X*15)); st_, sl, k = t.wort('ständig'), t.wort('schluckt'), t.wort('Klumpen'); A, st, rr = klumpen_lauf(t.N, st_, sl+4, k); n = A.shape[1]
+    from common import area; studio(s=1.3); magen(); magensaft(-.52, wellen=lambda X, Y: .01*np.sin(X*15)); st_, sl, k = t.wort('ständig'), t.wort('schluckt'), t.wort('Klumpen'); A, st, rr = klumpen_lauf(t.N, st_, sl+6, k); n = A.shape[1]
     F = [('g_rosa', '#ff5fa8', '#f0408e'), ('g_weiss', '#ffffff', '#e4eef5'), ('g_gruen', '#4fd98a', '#2fbf70'), ('g_blau', '#4aa3ff', '#2f86ec'), ('g_gelb', '#ffd23f', '#f5b81f')]; R = random.Random(6)
     for i in range(n):
-        g = gummi(rr[i]*1.22, 1+i % 6, gummimat(*F[i % 5]), h=.09); a, b, c = [R.uniform(0, 6) for _ in range(3)]
+        g = gummi(rr[i]*1.24, 1+i % 6, gummimat(*F[(i+i//5) % 5]), h=.09); a, b, c = [R.uniform(0, 6) for _ in range(3)]
         def zug(f, g=g, i=i, a=a, b=b, c=c):
-            p = A[min(f, t.N)-1][i]; w = ein(f, k+2, k+8); s_ = w*math.exp(-((f-k-6)/26)**2)*.05; an = sin((f-k)*.75); Z = np.array([-.10, .10, -.60]); d = p-Z; wi = an*s_*2.2; p = Z+np.array([d[0]*cos(wi)-d[2]*sin(wi), d[1], d[0]*sin(wi)+d[2]*cos(wi)])+np.array([-.035*abs(an)*w, 0, 0]) if f >= k and p[0] < 5 else p; g.location = tuple(p); q = min(1., max(0., (f-st[i])/30)); g.rotation_euler = (a+q*5, b+q*4, c)
+            p = A[min(f, t.N)-1][i]; w = ein(f, k+2, k+8); s_ = w*math.exp(-((f-k-6)/26)**2)*.05; an = sin((f-k)*.75); Z = np.array([-.10, .04, -.60]); d = p-Z; wi = an*s_*2.2; p = Z+np.array([d[0]*cos(wi)-d[2]*sin(wi), d[1], d[0]*sin(wi)+d[2]*cos(wi)])+np.array([-.035*abs(an)*w, 0, 0]) if f >= k and p[0] < 5 else p; g.location = tuple(p); q = min(1., max(0., (f-st[i])/30)); g.rotation_euler = (a+q*5, b+q*4, c)
         live(zug)
-    l = area((-1.6, -1.6, -.2), (-.4, 0, -.6), .7, 1., (1, .12, .08), 'rot'); l.visible_camera = False; key(l, 'data.energy', [(1, 0.), (k-2, 0.), (k+6, 95.), (k+14, 45.), (k+22, 95.), (t.N, 60.)]); kamera([(1, (.2, -5.2, .75), (.05, 0, .55)), (sl, (.0, -4.8, .15), (-.02, 0, .02)), (k-2, (-.15, -4.2, -.25), (-.12, 0, -.32)), (k+5, (-.25, -3.0, -.38), (-.22, 0, -.52)), (t.N, (-.3, -2.75, -.36), (-.25, 0, -.52))], 58)
+    l = area((-1.6, -1.6, -.2), (-.4, 0, -.6), .7, 1., (1, .12, .08), 'rot'); l.visible_camera = False; key(l, 'data.energy', [(1, 0.), (k-2, 0.), (k+6, 95.), (k+14, 45.), (k+22, 95.), (t.N, 60.)]); kamera([(1, (.2, -5.2, .75), (.05, 0, .55)), (sl, (.0, -4.8, .15), (-.02, 0, .02)), (k-2, (-.15, -4.2, -.25), (-.12, 0, -.32)), (k+5, (-.22, -3.3, -.38), (-.17, 0, -.50)), (t.N, (-.28, -2.95, -.36), (-.18, 0, -.50))], 58)
 def altgummi(m, r, loc, seed):
-    v, f = gummi_form(seed, .05); o = netz('altgummi', v*np.array([1, .86, .42])*r, f, m); o.location = loc; return o
+    v, f = gummi_form(seed, .035); v = v*np.array([1, .9, -.60]); N = Rausch(seed+5, 14, 1.2, 2.6); v = v*(1+.10*N(v[:, 0], v[:, 1], v[:, 2], 1.)[:, None]*np.array([1, 1, .6])); oben = smoothstep(.05, .45, v[:, 2]); v[:, :2] *= (1+.35*oben)[:, None]        # squashed against the wood, wider foot
+    o = netz('altgummi', v*r, f[:, ::-1], m); o.location = loc; return o
 def s13(t):         # the only one that sticks: under the desk. finger taps it, camera swings up to Lena
     import bpy, props_hand as PH, motion as Mo; from common import area; studio(s=1.2, mitte=(0, 0, 1.1), key=.42, kante=.6, fuell=.62); klasse(); schulbank(); kl, sb = t.wort('klebt'), t.wort('Schulbank'); c = sb+5
     h, e, g, P = lena_im_bild(t.N, [(0, 'misstrauisch', 1.), (c, 'geschockt', 1.), (c+7, 'lacht', 1.5)], lambda e: (.05, e[1]-1.2, e[2]), (c, t.N)); key(g, 'location', P, 'linear'); gesichtslicht(e, .55); zu = TISCH[2]-.025; q = np.array([.01, -.735, zu-.004])
-    grau = mat('altgrau', '#a3a097', .78, relief=.8, korn=130, fleck=.6, fleck_farbe='#77736b'); altgummi(grau, .021, tuple(q), 2); altgummi(mat('altgruen', '#93a88c', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#6f8069'), .013, (.075, -.70, zu-.002), 4); altgummi(mat('altrosa', '#b98f96', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#8f6a70'), .012, (-.07, -.755, zu-.002), 3)
+    grau = mat('altgrau', '#e58fa8', .5, relief=.5, korn=170, fleck=.6, fleck_farbe='#c07488'); altgummi(grau, .022, tuple(q), 1); altgummi(mat('altgruen', '#8fc7a0', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#6f8069'), .013, (.046, -.715, zu-.002), 4); altgummi(mat('altrosa', '#b98f96', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#8f6a70'), .012, (-.045, -.762, zu-.002), 3)
     H = PH.hand({2: tuple(q+(.004, .002, -.012))}, tuple(q+(.05, .085, -.135)), (-.25, -.35, .9), (.1, -.92, -.35), 'R', curl={1: (0, 25, 30, 20), 3: (0, 70, 85, 50), 4: (0, 78, 90, 55), 5: (0, 80, 90, 55)}, who='frau', sleeve='#e8b020'); b = H.rig.location.copy(); T = lambda x, y, z: (b[0]+x, b[1]+y, b[2]+z); key(H.rig, 'location', [(1, T(.012, .02, -.05)), (kl-3, T(.01, .012, -.022)), (kl, T(0, 0, 0)), (kl+3, T(.004, .006, -.016)), (kl+7, T(0, 0, 0)), (kl+10, T(.004, .006, -.014)), (kl+15, T(0, 0, 0)), (sb-4, T(0, 0, 0)), (sb+4, T(.06, .10, -.16))]); l = area((.15, -1.1, .42), tuple(q), .25, 2.2, (1, .96, .9), 'unten'); l.visible_camera = False
-    m = P[-1][1]; kamera([(1, (.05, -1.02, .565), (.008, -.72, zu-.012)), (kl, (.03, -.99, .575), (.008, -.725, zu-.012)), (sb, (.0, -.985, .59), (.005, -.73, zu-.01)), (c, (.0, -1.12, .80), (0, -.6, .95)), (c+7, (.05, e[1]-.66, m[2]+.02), (0, e[1], m[2]+.04)), (t.N, (.05, e[1]-.60, m[2]+.035), (0, e[1], m[2]+.045))], 62)
+    m = P[-1][1]; kamera([(1, (.05, -1.02, .565), (.008, -.72, zu-.012)), (kl, (.03, -.99, .575), (.008, -.725, zu-.012)), (sb, (.0, -.985, .59), (.005, -.73, zu-.01)), (c, (.0, -1.12, .80), (0, -.6, .95)), (c+7, (.05, e[1]-.66, m[2]+.02), (0, e[1], m[2]+.04)), (t.N, (.05, e[1]-.52, m[2]+.03), (0, e[1], m[2]+.032))], 62)
