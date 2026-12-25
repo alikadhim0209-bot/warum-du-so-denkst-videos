@@ -5,7 +5,7 @@ import numpy as np, bpy
 import props as p, props_gfx as G, props_texte as X
 from props import MB, pbr, texmat, lathe, slab, plane_img, imgmat, sheet, sph, rx, ry, rz, done, steel, brass, china, black, graphic, noise2, food, _steak_piece, _plate, cardboard, wood
 from world import srgb
-GRUEN = '#33503c'; BLAU = '#243a5e'
+GRUEN = '#33453a'; BLAU = '#243a5e'
 def karte_img(text, w=1500, h=1000, **k): return graphic('karte', text=text, w=w, h=h, **k)
 def tischschild(img=None, w=.090, h=.066, leer=False, **k):
     """tent sign: printed front, plain back; leer=True shows the blank side"""
@@ -71,23 +71,26 @@ def schalstapel(anzahl=8, farbe=BLAU, je=6, **k):
 def wolle(farbe=GRUEN):
     import wardrobe as W; return W.fabric_mat('p_wolle'+farbe, 'wool', srgb(farbe)[:3], seams=False, vary=.16)
 def _tuch(b, x0, x1, y0, y1, mat, z=.004, amp=.010, n=110, seed=1, f=None, uvs=1.):
-    x, y = np.meshgrid(np.linspace(x0, x1, n), np.linspace(y0, y1, n), indexing='ij'); Z = z+amp*(.55*noise2((n, n), 34, seed)+.30*noise2((n, n), 15, seed+3)+.55); 
+    x, y = np.meshgrid(np.linspace(x0, x1, n), np.linspace(y0, y1, n), indexing='ij'); c = n/120 if n > 150 else 1; Z = z+amp*(.55*noise2((n, n), 34*c, seed)+.30*noise2((n, n), 15*c, seed+3)+.55); 
     if f: x, y, Z = f(x, y, Z)
     b.grid(np.stack([x, y, Z], -1), mat, np.stack([x, y], -1)*uvs, True); return x, y, Z
 def mantel_offen(farbe=GRUEN, futter='#3d2227', **k):
     """lying open coat: wool at the left and right, satin lining with a seam that is undone; z of the opening ~ .012, opening centre = origin, things slide out towards -Y"""
-    b = MB(2); wo = wolle(farbe); m, nt = None, None; st = pbr('futter'+futter, futter, .24, .18, var=.10, bump=.12, bscale=2200, rvar=.05, spec=.8, coat=.15)
+    b = MB(2); wo = wolle(farbe); m, nt = None, None; st = pbr('futter'+futter, futter, .44, .06, var=.10, bump=.12, bscale=2200, rvar=.05, spec=.5)
+    def falten(x, y): w = lambda a, k, s: (.5+.5*np.sin((x*math.cos(a)+y*math.sin(a)+.010*np.sin(y*9+s))*k+s))**2; return .0030*w(.22, 48, 1.)*(.4+.6*np.sin(y*7+1)**2)+.0016*w(-.30, 71, 2.4)*(.5+.5*np.sin(y*6+x*8+4))
     _tuch(b, -.55, .55, -.55, .60, wo, .001, .007, 130, 3)
     sl = lambda x: .012*np.sin(x*22+.5)      # seam line
-    def lower(x, y, Z): return x, y, Z+.004*np.exp(-((y+.03)/.05)**2)*0
-    _tuch(b, -.135, .150, -.40, .05, st, .010, .008, 120, 7, lower)
+    def lower(x, y, Z): return x, y, Z+falten(x, y)*np.clip((.02-y)/.05, 0, 1)
+    _tuch(b, -.135, .150, -.40, .05, st, .010, .008, 260, 7, lower)
     def upper(x, y, Z):     # flap: front edge follows the seam and gapes in the middle
-        t = (y-y.min())/(y.max()-y.min()); gap = np.exp(-(x/.090)**4); y2 = sl(x)+t*(.46-sl(x)); edge = np.exp(-(t/.10)); return x, y2+.018*gap*edge, Z+.004+gap*edge*.021+.0022*np.sin(x*150+2*np.sin(x*30))*edge
-    _tuch(b, -.135, .150, 0, .46, st, .012, .008, 150, 12, upper); g = np.random.default_rng(5)
+        t = (y-y.min())/(y.max()-y.min()); gap = np.exp(-(x/.090)**4); y2 = sl(x)+t*(.46-sl(x)); edge = np.exp(-(t/.10)); return x, y2+.018*gap*edge, Z+.004+gap*edge*.021+.0022*np.sin(x*150+2*np.sin(x*30))*edge+falten(x, y2+.3)*np.clip(t*7, 0, 1)
+    _tuch(b, -.135, .150, 0, .46, st, .012, .008, 260, 12, upper); g = np.random.default_rng(5)
     for s, x0 in ((-1, -.122), (1, .136)):       # wool facing (lapels) over the lining edges
-        def facing(x, y, Z, s=s, x0=x0): u = (x-x.min())/(x.max()-x.min()); u = u if s > 0 else 1-u; return x0+s*(.004+u*.40)+.010*np.sin(y*9+s), y, .021+.006*np.sin(math.pi*np.clip(u*4, 0, 1))+Z*.8-.016*np.clip(u*1.6-.4, 0, 1)
-        _tuch(b, 0, 1, -.50, .60, wo, .004, .010, 110, 20+s, facing)
-        for i in range(42): y = -.46+i*.024; xx = x0+s*.012+.010*math.sin(y*9+s); b.tube([(xx, y, .0335), (xx+s*.002, y+.005, .0345), (xx, y+.010, .0335)], .0006, pbr('naht_h', '#c9b98e', .7), 6)
+        def facing(x, y, Z, s=s, x0=x0): u = (x-x.min())/(x.max()-x.min()); u = u if s > 0 else 1-u; return x0+s*(.004+u*.40)+.010*np.sin(y*9+s), y, .021+.006*np.sin(math.pi*np.clip(u*4, 0, 1))+Z*.8-.016*np.clip(u*1.6-.4, 0, 1)-.013*np.exp(-u*70)
+        X, Y, H = _tuch(b, 0, 1, -.50, .60, wo, .004, .010, 260, 20+s, facing); P = np.stack([X, Y, H], -1).reshape(-1, 3); from scipy.spatial import cKDTree; tr = cKDTree(P[:, :2]); garn = pbr('naht_ton', '#43574a', .75)
+        def auf(x, y): dd, ii = tr.query((x, y), 4); return float((P[ii, 2]/(dd+1e-5)).sum()/(1/(dd+1e-5)).sum())
+        for i in range(120):   # tone-on-tone top stitching, pulled into the cloth
+            y = -.46+i*.0078; q = np.linspace(0, 1, 5); yy = y+.0056*q; xx = x0+s*.011+.010*np.sin(yy*9+s); b.tube(np.c_[xx, yy, [auf(u_, v_) for u_, v_ in zip(xx, yy)]+.0003*np.sin(math.pi*q)-.0001], .00042, garn, 6)
     for i in range(15):       # torn threads at the opening
         x = g.uniform(-.10, .10); L = g.uniform(.008, .024); q = np.linspace(0, 1, 8); a = g.normal(-1.5, .7); zz = .034-.013*q+.004*np.sin(q*5+i); b.tube(np.c_[x+L*q*np.cos(a)+.002*np.sin(q*7+i), sl(x)+.016+L*q*np.sin(a), zz], .00035, pbr('naht_h', '#c9b98e', .7), 5)
     for i, yy in enumerate((-.24, .10)): lathe(b, [(0, .0045), (.006, .004), (.0095, .005), (.0110, .003), (.0112, 0)], (.170, yy, .036), pbr('knopf', '#2a1c12', .25, coat=.5), 48)
