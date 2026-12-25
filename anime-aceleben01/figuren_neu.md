@@ -960,7 +960,7 @@ Jeder Chat schreibt nur neue, eigene Dateien. Niemand ändert eine vorhandene Da
 - A, B, C, D und E können gleichzeitig starten.
 - **Vor dem Start einmal festlegen** (ein Chat, wenige Minuten): Film-Maßstab von Whitebeard und Blackbeard (Abschnitt 3.1) und die Hauttöne. Sonst passen die Figuren nebeneinander nicht.
 - **Nicht parallel:** das Vergleichsbild Ace – Jinbe – Blackbeard – Whitebeard. Es braucht A und B und entsteht zum Schluss.
-- **Renders nacheinander**, nie zwei gleichzeitig (START_HIER). Bei fünf Chats in derselben Umgebung absprechen, wer rendert.
+- **Rendern darf parallel laufen:** Jeder Chat kann alleine rendern (Alis Ansage vom 25.12.2026, `alis-zusatzregeln.md` Abschnitt 4).
 - **Jede Figur einzeln an Ali**, auf „passt“ warten, dann in die Szenen. Höchstens drei Runden je Figur, dann abgeben und Offenes nennen.
 - Die Szenen-Chats für Akt 1 können starten, sobald D mit Rouge, Roger und Sabos Vater fertig ist. Akt 2 braucht A, B (`bord`), C, E und von D die Whitebeard-Wolke, die Schattenwand F02 und Ace von hinten. Akt 3 braucht A, B (`mantel`), D (Marine-Chef, Rouge im Erinnerungsbild) und E (Piraten-Menge).
 

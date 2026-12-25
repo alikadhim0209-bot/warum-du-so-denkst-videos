@@ -16,7 +16,7 @@ Der Stil ist Code. Ohne das Paket `anime_tusche_plus` lässt sich nichts rendern
 
 1. Im Repository suchen: `anime_tusche_plus/` (darin `code/`, `doku/`, `beispiel_ruffyleben01/`, `bilder/`). Auch in den anderen Branches nachsehen.
 2. Liegt es da: `code/LIESMICH.md` folgen (installieren, Schnelltest, ein Figurenbild und ein Filmbild rendern).
-3. Liegt es nicht da: Es liegt in Alis Google Drive im Ordner **„Anime_Stil_Paket“** als `anime_tusche_plus_v1.zip` (ca. 109 MB). Der Drive-Zugriff lädt nur Dateien bis 10 MB. Darum Ali in einem Satz bitten, dass der PC-Chat den Ordner ins Repository schiebt (ohne Videos) oder eine ZIP nur mit `code/`, `beispiel_ruffyleben01/` und den `.md`-Heften unter 10 MB in den Drive-Ordner legt.
+3. Liegt es nicht da: Es liegt in Alis Google Drive im Ordner **„Anime_Stil_Paket“** als `anime_tusche_plus_v2.zip` (ca. 109 MB). Der Drive-Zugriff lädt nur Dateien bis 10 MB. Ali nicht bitten, etwas am PC zu tun (`references/alis-zusatzregeln.md`, Abschnitt 5). Weg ohne PC: die Umgebung für `drive.google.com` und `drive.usercontent.google.com` freigeben lassen, Ali fragen, ob die ZIP für „jeder mit dem Link“ lesbar sein darf, dann direkt laden, entpacken und den Code (ohne Videos) ins Repository legen, damit er in jeder späteren Sitzung da ist.
 4. **Den Zeichner, die Figuren oder den Film-Motor nicht aus dem Gedächtnis oder aus den Heften nachbauen.** Das ergäbe einen zweiten, abweichenden Stil neben Alis echten Filmen. Bis das Paket da ist, nur die Schritte machen, die keinen Code brauchen: Skript, Bauplan, Stimmen-Blöcke, Geräuschliste, Titel, Thumbnail-Idee.
 
 ## 1. Nachschlagen (nur lesen, was die Aufgabe braucht)
@@ -61,7 +61,7 @@ Für alle: Titel als Frage, die das Ende nicht verrät. Loop immer. Endfrage und
 5. **Szenen bauen**, je Abschnitt eine Datei. Danach je Abschnitt ein frischer, unabhängiger Prüfer: Vorschau, Kontaktblatt, Messmodus. Höchstens zwei Korrekturrunden.
 6. **Echte Stimme** erst, wenn der Wortlaut fest ist: Blöcke von 3–6 Sätzen, jeder Satz mit Gefühls-Tag, je Block eine Aufnahme, nie stauchen oder dehnen. Vorher das Guthaben prüfen. Dann Wortzeiten messen und `zeiten.json` tauschen.
 7. **Geräuschliste, Musikplan, Mischung:** Stimme immer vorn, −14 LUFS, jedes sichtbare Ding, das klingt, hat sein Geräusch.
-8. **Rendern in Stücken** von ca. 600 Bildern, nie zwei Renders gleichzeitig. Nach Änderungen nur die betroffenen Stücke neu.
+8. **Rendern in Stücken** von ca. 600 Bildern. Rendern darf parallel laufen: Jeder Chat kann alleine rendern (Alis Ansage vom 25.12.2026, geht der Regel „nie zwei Renders gleichzeitig“ aus den Heften vor). Nach Änderungen nur die betroffenen Stücke neu.
 9. **Loop prüfen:** erstes und letztes Bild nebeneinander.
 10. **Teile schneiden, hochladen, Thumbnail:** nach `references/alis-zusatzregeln.md`.
 
@@ -75,7 +75,8 @@ Ali hat beim Ace-Film (25.12.2026) Ja dazu gesagt, die Arbeit auf mehrere Helfer
 - **Mit Code-Paket, gleichzeitig:** je neue Figur ein Helfer, je neuer Ort ein Helfer. Sobald Ali die Blätter abgenommen hat: je Abschnitt des Bauplans (A, B, C …) ein Helfer für die Szenen-Datei.
 - **Jeder Helfer schreibt nur seine eigenen Dateien.** Gemeinsame Dateien (`szene.js`, `daten/zeiten.json`, Zeichner, Baukästen) ändert nur der Hauptchat.
 - **Jede Arbeit prüft ein zweiter, frischer Helfer,** der sie nicht selbst gebaut hat.
-- **Nacheinander bleibt:** Alis „passt“ zu Skript und Figurenblättern, die echte Stimme, das Rendern (nie zwei Renders gleichzeitig).
+- **Rendern mit verteilen:** Jeder Chat rendert seine eigenen Stücke selbst, zum Beispiel je Teil oder je Abschnitt. Am Ende setzt der Hauptchat die Stücke zusammen.
+- **Nacheinander bleibt:** Alis „passt“ zu Skript und Figurenblättern und die echte Stimme.
 
 ## 5. Bewegung: natürlich, nicht verdreht (Alis Ansage)
 

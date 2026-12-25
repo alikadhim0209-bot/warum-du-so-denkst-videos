@@ -47,3 +47,14 @@ Alis Worte: Das Video in 3 Teile schneiden, „also maximal 3 Minuten“. Geteil
 - **Texte je Upload:** Titel als Frage, die das Ende nicht verrät. Beschreibung mit den Hashtags zuerst. Erster Kommentar als Text dazu.
 - **Hochladen** über den verbundenen Upload-Dienst (Metricool). Vorher nachsehen, welche Konten verbunden sind. Ist keiner verbunden: die Dateien und Texte fertig liefern und sagen, dass der Upload offen ist.
 - Nicht festgelegt hat Ali die Uhrzeiten und auf welchen Kanälen die drei Teile laufen. Beim ersten Mal kurz fragen, dann hier eintragen.
+
+## 4. Rendern darf parallel laufen (25.12.2026)
+
+Ali: „Rendern darf parallel laufen. Jeder Chat kann alleine rendern.“ Das geht der Regel „nie zwei Renders gleichzeitig“ aus Heft 03 und START_HIER vor.
+
+- Wird die Arbeit auf mehrere Chats verteilt, rendert jeder Chat seine eigenen Stücke selbst (zum Beispiel je Teil oder je Abschnitt).
+- Der Hauptchat setzt die Stücke am Ende zusammen und prüft die Nahtstellen und den Loop.
+
+## 5. Alles in der Cloud, ohne PC (25.12.2026)
+
+Ali: „Du kannst es mittlerweile alles digital machen, ohne PC. Du brauchst keinen PC dafür.“ Also nicht darum bitten, dass ein Chat am PC etwas schiebt oder erledigt. Fehlt etwas (zum Beispiel das Code-Paket), einen Weg suchen, der ohne PC geht, und Ali höchstens um eine Freigabe bitten, die er am Handy geben kann.
