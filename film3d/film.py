@@ -34,10 +34,18 @@ def build_set(s):
 def eye_of(key, mark):
     from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
     return Vector((x, y, z+(st if k == 'stand' else si)))+fw*(.11 if k == 'stand' else .18), fw
+def shifted(s, marks):
+    """actor['shift'] = [dx, dy, turn]: moved on his mark (metres along his left hand side / backwards, degrees); for this shot only"""
+    M = dict(marks)
+    for a in s.get('actors', []):
+        if a.get('shift'): x, y, z, hd, k = marks[a['mark']]; dx, dy, tu = a['shift']; h = math.radians(hd); M[a['mark']] = (x+dx*math.cos(h)-dy*math.sin(h), y+dx*math.sin(h)+dy*math.cos(h), z, hd+tu, k)
+    return M
 def solve_cam(s, S):
     """-> (loc, target, lens, fstop, focus point)"""
     from mathutils import Vector, Matrix
     M = S['marks']; up = Vector((0, 0, 1))
+    if s.get('kamera'):       # camera by hand: [loc, target, frame height in metres at the focus (width = 9/16 of it), fstop]
+        l, z, hh, fs = s['kamera']; l, z = Vector(l), Vector(z); q = eye_of(s['focus'], M[next(a for a in s['actors'] if a['key'] == s['focus'])['mark']])[0] if s.get('focus') else z; return l, z, 36*(q-l).dot((z-l).normalized())/hh, fs, q
     if s['type'] == 'totale' and not s.get('focus'):
         c = S['cams'][s.get('cam') or 'totale']; return Vector(c[0]), Vector(c[1]), c[2], c[3], Vector(c[1])
     H, lens, fs = SIZE[s.get('size') or 'nah']; A = {a['key']: a for a in s['actors']}; f = s['focus']; e, fw = eye_of(f, M[A[f]['mark']]); ot = [k for k in A if k != f]; ang = s.get('angle') or 'front'
@@ -67,7 +75,7 @@ def solve_cam(s, S):
 def cam_obj(c, extra=1.10):
     """The frame is rendered a bit wider (extra) so that the 2D move has room."""
     import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
-def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else []), sort_keys=True).encode()).hexdigest()[:12]
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')], sort_keys=True).encode()).hexdigest()[:12]
 def pano_key(s):
     f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
 def post_off(sc):
@@ -115,9 +123,10 @@ def plates(e, only, res=720, spp=24):
         nk = hashlib.md5(json.dumps(g).encode()).hexdigest()[:10]; nf = f'{W}/plates/near_{nk}.blend'
         for o in near: o['mw'] = [x for r in o.matrix_world for x in r]
         bpy.data.libraries.write(nf, set(near), fake_user=True) if near else None
+        S0 = S
         for k, s in D.items():
-            c = solve_cam(s, S); hid = []; dg = bpy.context.evaluated_depsgraph_get()
-            if s.get('focus') and blocked(sc, dg, c):           # camera stands in a shelf or behind furniture: take the next free angle
+            S = dict(S0, marks=shifted(s, S0['marks'])); c = solve_cam(s, S); hid = []; dg = bpy.context.evaluated_depsgraph_get()
+            if s.get('focus') and not s.get('kamera') and blocked(sc, dg, c):           # camera stands in a shelf or behind furniture: take the next free angle
                 for q in [dict(s, angle=x) for x in ('front', 'links', 'rechts')]+[dict(s, angle='front', size='halbnah')]:
                     c2 = solve_cam(q, S)
                     if not blocked(sc, dg, c2): c = c2; print('  KAMERA VERSTELLT', s['id'], q['angle'], q.get('size'), flush=True); break
@@ -147,6 +156,11 @@ def plates(e, only, res=720, spp=24):
             for o in hid: o.visible_camera = True; o.hide_viewport = False
             for g in ghosts: bpy.data.objects.remove(g)
 # ---------------------------------------------------------------- actors
+def pose_over(a):
+    """actor['over'] = changes of single pose entries (lib/_poses.py), e.g. {"arm_R": {"at": [-.06, -.44, -.2]}, "chest": [3, 0, 7]}; an arm keeps the other values of the pose (or of the pose named in "base")"""
+    from _poses import POSES; P = POSES[a.get('pose') or 'steht']; tu = lambda v: tuple(tu(x) for x in v) if isinstance(v, list) else {k: tu(x) for k, x in v.items()} if isinstance(v, dict) else v; out = {}
+    for k, v in (a.get('over') or {}).items(): v = dict(v) if isinstance(v, dict) else v; B = POSES[v.pop('base')] if isinstance(v, dict) and 'base' in v else P; b = B.get(k) or B.get('arms'); out[k] = {**b, **tu(v)} if isinstance(v, dict) and k.startswith('arm') and isinstance(b, dict) else tu(v)
+    return out
 def actor_blend(a, sit, close):
     """Dressed actor at the origin, cached as .blend (built in a child process)."""
     f = f"{W}/actors/{a['key']}_{a['outfit']}_{'sit' if sit else 'steh'}_{'close' if close else 'mid'}.blend"; os.makedirs(W+'/actors', exist_ok=True)
@@ -176,7 +190,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             return ey+fw*2
         for i, a in enumerate(s['actors']):
             h = H[a['key']]; motion.idle(h, 0, N+8, seed=e['slug'].__len__()*7+i)
-            motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0); motion.emotion(h, a.get('emotion') or 'neutral', 0, blend=0); motion.look(h, tgt(a, None), 0, blend=0)
+            motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0, **pose_over(a)); motion.emotion(h, a.get('emotion') or 'neutral', 0, blend=0); motion.look(h, tgt(a, None), 0, blend=0)
             for b in a.get('beats', []):
                 l = T['lines'][b['line']]; w = l['words']; fb = round(w[min(b.get('word', 0), len(w)-1)]['start']*FPS)-f0 if w else round(l['start']*FPS)-f0; fb = max(1, fb-4)
                 if b.get('pose'): motion.set_pose(h, b['pose'], fb)
@@ -187,13 +201,13 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
             if a.get('prop'):
                 import adapt; p = a['prop']; ob = adapt.prop(p)
-                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'))
+                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
             for o in dst.objects:
                 if 'mw' not in o or not is_near(o, s): continue          # without mw: prototypes of scattered goods
                 sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
-        if s['type'] == 'totale' or s.get('size') == 'halbtotal':       # furniture between camera and actor cuts him out (camera only, no influence on the light)
+        if s['type'] == 'totale' or s.get('size') == 'halbtotal' or s.get('verdeckt'):       # shot['verdeckt'] = 1 (somebody stands in a doorway): furniture between camera and actor cuts him out (camera only, no influence on the light)
             old = set(sc.objects); build_set(s)
             for o in list(sc.objects):
                 if o in old: continue
@@ -203,7 +217,8 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         m = importlib.import_module('set_'+s['set'])
         for k, h in H.items():
             a = next(a for a in s['actors'] if a['key'] == k)
-            if k == s.get('focus') or len(H) > 1: m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'])
+            if k == s.get('focus') or len(H) > 1 or s.get('licht'):      # licht = 1: also in a wide shot with one person
+                m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'])
         grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
         print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
         for q, f in enumerate(todo):

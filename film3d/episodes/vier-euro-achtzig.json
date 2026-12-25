@@ -176,7 +176,11 @@
     }
    ],
    "sfx": [],
-   "note": "Aus Ruths Sicht: Ein ernster junger Mann mit Mappe steht vor der Tür. Es klingt wie eine Drohung. Gleicher Ausschnitt wie das letzte Bild (Schleife)."
+   "note": "Aus Ruths Sicht: Ein ernster junger Mann mit Mappe steht vor der Tür. Es klingt wie eine Drohung. Gleicher Ausschnitt wie das letzte Bild (Schleife).",
+   "names": [
+    "Sommer",
+    "S. Keller"
+   ]
   },
   {
    "id": "s2",
@@ -273,7 +277,11 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth in der offenen Tür, aus Jonas' Sicht. Sie verteidigt sich, sie denkt an Mietschulden."
+   "note": "Ruth in der offenen Tür, aus Jonas' Sicht. Sie verteidigt sich, sie denkt an Mietschulden.",
+   "names": [
+    "Sommer",
+    "S. Keller"
+   ]
   },
   {
    "id": "s5",
@@ -320,7 +328,11 @@
     }
    ],
    "sfx": [],
-   "note": "Erste Wendung: Nicht sie schuldet etwas, sondern er. Beim Wort 'Meine' wird sein Gesicht weich. Ruth nur von hinten."
+   "note": "Erste Wendung: Nicht sie schuldet etwas, sondern er. Beim Wort 'Meine' wird sein Gesicht weich. Ruth nur von hinten.",
+   "names": [
+    "Sommer",
+    "S. Keller"
+   ]
   },
   {
    "id": "s6",
@@ -1000,7 +1012,11 @@
     }
    ],
    "sfx": [],
-   "note": "Exakt derselbe Ausschnitt wie das erste Bild, dieselbe ernste Miene, aber statt der Mappe eine Tüte mit Kuchen und Schild 'ZINSEN'. Schnitt direkt zurück auf Bild 1."
+   "note": "Exakt derselbe Ausschnitt wie das erste Bild, dieselbe ernste Miene, aber statt der Mappe eine Tüte mit Kuchen und Schild 'ZINSEN'. Schnitt direkt zurück auf Bild 1.",
+   "names": [
+    "Sommer",
+    "S. Keller"
+   ]
   }
  ]
 }
