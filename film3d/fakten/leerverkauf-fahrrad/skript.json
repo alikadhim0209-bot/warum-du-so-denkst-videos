@@ -1,0 +1,381 @@
+{
+ "slug": "leerverkauf-fahrrad",
+ "kanal": "goat",
+ "title": "Er verkauft ein Fahrrad, das ihm nicht gehört",
+ "question": "Wie verdient man Geld, wenn ein Preis fällt?",
+ "description": "Leerverkauf erklärt mit einem geliehenen Fahrrad (im Alltag nur mit Erlaubnis der Besitzerin) statt mit Aktien. Keine Anlageberatung.",
+ "hashtags": [
+  "#Börse",
+  "#Leerverkauf",
+  "#Finanzwissen",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "Leerverkauf erklärt",
+  "Short Selling",
+  "Börse einfach erklärt",
+  "Aktien leihen",
+  "Finanzwissen",
+  "3D Animation"
+ ],
+ "first_comment": "Ich habe das erst mit dem Fahrrad wirklich verstanden. Hättest du beim steigenden Preis die Nerven behalten? Wenn dir das Video geholfen hat, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Verkauft, aber geliehen",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "Understanding Short Selling",
+   "views": 2314844,
+   "url": "https://www.youtube.com/watch?v=Z1LctxzEREE"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Beim Leerverkauf leiht man sich Aktien und verkauft sie sofort.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzglossar/leerverkauf.html",
+   "zitat": "Bei einem Leerverkauf leiht sich eine Traderin oder ein Trader Aktien oder andere Wertpapiere von einem Dritten, meist einer Bank oder einem institutionellen Anleger, und verkauft sie sofort am Markt."
+  },
+  {
+   "aussage": "Danach wird zurückgekauft und zurückgegeben; fällt der Preis, bleibt die Differenz abzüglich Leihgebühr.",
+   "url": "https://www.lynxbroker.de/service/produkte-und-regularien/aktien/leerverkauf-aktien/",
+   "zitat": "Gewinn ist die Differenz zwischen Verkaufs- und Rückkaufpreis, abzüglich Leihgebühr (sinngemäß)."
+  },
+  {
+   "aussage": "Solange nicht zurückgekauft ist, kostet das Leihen Geld.",
+   "url": "https://goldesel.de/artikel/leerverkauf",
+   "zitat": "Solange du nicht eingedeckt hast, läuft die Leihgebühr weiter und dein Verlust ist nicht begrenzt."
+  },
+  {
+   "aussage": "Mit vorher geliehenen Aktien ist es erlaubt, ohne Leihe in der EU verboten.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzglossar/leerverkauf.html",
+   "zitat": "Ungedeckte Leerverkäufe: Hier werden Wertpapiere verkauft, ohne dass sie geliehen wurden – das ist in der EU verboten"
+  },
+  {
+   "aussage": "Steigt der Preis, gibt es für den Verlust theoretisch keine Grenze.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzglossar/leerverkauf.html",
+   "zitat": "Da der Kurs eines Wertpapiers theoretisch unbegrenzt steigen kann, ist auch der mögliche Verlust unbegrenzt."
+  },
+  {
+   "aussage": "Wer kauft, kann höchstens alles Eingesetzte verlieren.",
+   "url": "https://goldesel.de/artikel/leerverkauf",
+   "zitat": "Beim Kauf einer Aktie ist das Schlimmste, was passieren kann, der Totalverlust"
+  },
+  {
+   "aussage": "Für Privatleute meist ungeeignet.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzglossar/leerverkauf.html",
+   "zitat": "Für Privatanlegerinnen und Privatanleger sind Leerverkäufe daher in der Regel nicht geeignet."
+  },
+  {
+   "aussage": "Verlust beim Leerverkauf theoretisch ohne Grenze (zweite Quelle).",
+   "url": "https://www.ig.com/at/trading-strategien/short-selling--wie-funktionieren-leerverkaeufe--190122",
+   "zitat": "der Betrag, den man verlieren kann, ist theoretisch nicht begrenzt (sinngemäß)"
+  },
+  {
+   "aussage": "Rechenbeispiel wie im Film: fällt der Kurs, bleibt die Differenz.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzglossar/leerverkauf.html",
+   "zitat": "Er kauft die Aktien zurück, gibt sie an den Verleiher zurück und erzielt 10.000 Euro Gewinn"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Er verkauft ein Fahrrad, das ihm gar nicht gehört.",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Karim steht rechts neben einem türkisfarbenen Fahrrad (seitlich im Bild, Räder 70 cm, 1,75 m lang) und grinst. Am Lenker hängt ein weißes Pappschild '500 €' (20 x 14 cm).",
+   "bewegung": "Ab dem ersten Bild schwingt das Schild. Auf 'verkauft' klopft Karim auf den Sattel. Auf 'gar' dreht sich ein kleiner Schlüsselanhänger am Rahmen nach vorn: ein Schildchen mit dem Namen 'Ruth'. Karim deckt es schnell mit der Hand ab.",
+   "kamera": "Beginn nah auf Schild und Lenker, Fahrt seitlich zurück bis Karim im Bild ist, Ende nah auf 'Ruth'.",
+   "sfx": [
+    {
+     "name": "papier_schwer",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "cardboard sign swinging"
+    },
+    {
+     "name": "fahrradklingel",
+     "wort": 8,
+     "sekunden": 0.8,
+     "prompt": "single bright classic bicycle bell ring, close, dry",
+     "neu": true
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Er hat es nur geliehen, gegen Gebühr.",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Ruth links, Karim rechts, das Fahrrad zwischen ihnen. Sein Schild fehlt noch.",
+   "bewegung": "Auf 'geliehen' schiebt Ruth das Rad zu Karim hinüber, seine Hand übernimmt den Lenker. Auf 'Gebühr' hält Ruth die offene Hand hin, reibt Daumen und Finger aneinander und zeigt zwei vereinfachte Münzen dazwischen; Karim nickt eifrig. Bezahlt wird erst in s7.",
+   "kamera": "Halbnah auf Lenker und Hände, kleine Fahrt mit dem Rad von links nach rechts.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 4,
+     "sekunden": 0.9,
+     "prompt": "bicycle freewheel ticking slowly"
+    },
+    {
+     "name": "muenze",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "two coins rubbed together"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Der Käufer zahlt fünfhundert Euro.",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Jonas steht links, Karim rechts, Fahrrad dazwischen. Jonas hält einen Fächer aus fünf frei erfundenen, grünen Scheinen (Kreis und zwei Balken, keine echte Banknote).",
+   "bewegung": "Auf 'zahlt' wandern die Scheine in Karims Hand, auf 'fünfhundert' zieht Jonas das Rad zu sich und aus dem Bild. Karim steht allein mit dem Geld da und grinst breit.",
+   "kamera": "Nah auf die Geldübergabe, dann kurzer Zug zurück.",
+   "sfx": [
+    {
+     "name": "scheine_zaehlen",
+     "wort": 2,
+     "sekunden": 1.0,
+     "prompt": "banknotes counted by hand"
+    },
+    {
+     "name": "rad_surrt",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "bicycle rolling away"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Dann fällt der Preis.",
+   "ort": "studio",
+   "bild": "Riesiges Preisschild (60 x 40 cm, weiß, runde Ecken, rote Schnur) hängt neben einem gleichen türkisfarbenen Rad. Ziffern auf Klapptafeln wie früher am Bahnhof: '500 €'.",
+   "bewegung": "Auf 'fällt' rattern die Klappziffern 480, 420, 350, 300, dabei sackt das ganze Schild an seiner Schnur ruckweise nach unten.",
+   "kamera": "Frontal, Kamera sinkt mit dem Schild.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "split flap display rattering down"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Das gleiche Modell kostet nur noch dreihundert.",
+   "ort": "einfaches helles Schaufenster",
+   "bild": "Drei gleiche türkisfarbene Räder hintereinander in einer Reihe. Am vordersten das Schild '300 €'.",
+   "bewegung": "Auf 'gleiche' rollen die Räder nacheinander einen halben Meter vor und bleiben stehen. Auf 'dreihundert' klappt das Schild nach vorn, Karims Gesicht taucht hinter dem Sattel auf, Augenbrauen hoch.",
+   "kamera": "Schräg an der Reihe entlang, Ende nah auf dem Schild.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "several bicycles rolling a short way"
+    },
+    {
+     "name": "papier_schwer",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "cardboard sign flips"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Er kauft eins und gibt es zurück.",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Karim rechts mit dem neuen Rad, Ruth links, gleiche Stellung wie bei der Übergabe in s2.",
+   "bewegung": "Auf 'kauft' verschwinden drei der fünf grünen Scheine aus seiner Hand, auf 'zurück' schiebt er das Rad zu Ruth. Sie klingelt einmal und lächelt.",
+   "kamera": "Gleicher Ausschnitt wie s2, Fahrt diesmal von rechts nach links.",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 1,
+     "sekunden": 0.5,
+     "prompt": "banknote handed over"
+    },
+    {
+     "name": "fahrradklingel",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "single bright classic bicycle bell ring",
+     "neu": true
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Zweihundert Euro bleiben übrig, minus Leihgebühr.",
+   "ort": "studio",
+   "bild": "Ganz nah: Karims offene Hand mit zwei grünen Fantasiescheinen und ein paar Münzen.",
+   "bewegung": "Auf 'Zweihundert' fächern sich die zwei Scheine auf. Auf 'minus' greift Ruths Hand von links ins Bild und nimmt die Münzen weg. Karims Finger zucken hinterher.",
+   "kamera": "Makro auf die Hand, langsamer Schub.",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 0,
+     "sekunden": 0.5,
+     "prompt": "two banknotes fanned out"
+    },
+    {
+     "name": "muenzen_kasse",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "coins picked up"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Mit Aktien heißt das Leerverkauf.",
+   "ort": "studio",
+   "bild": "Das Fahrrad steht frei im Raum. Darüber eine leuchtende, dicke blaue Kurslinie (Rohr, 3 cm dick) mit Zacken.",
+   "bewegung": "Auf 'Aktien' klappt das Rad flach wie ein Bastelbogen zusammen und wird zu einem Stapel aus drei weißen Papieren mit gezeichnetem Fahrrad. Auf 'heißt' läuft die Kurslinie von links oben nach rechts unten durch. Auf 'Leerverkauf' knallt ein Holzstempel auf das oberste Blatt und hinterlässt ein rotes Kästchen.",
+   "kamera": "Halbnah, Kamera kreist langsam um 20 Grad.",
+   "sfx": [
+    {
+     "name": "papier_schwer",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "big paper sheets folding"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "rubber stamp thump"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Und wenn der Preis steigt?",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Karim allein, wartet mit den fünf Scheinen in der Hand. Neben ihm hängt das große Klappschild '500 €'.",
+   "bewegung": "Auf 'wenn' zittert das Schild. Auf 'steigt' klappt es auf 600, 800, 1.100 und ruckt nach oben. Karims Grinsen fällt zusammen, sein Blick folgt nach oben.",
+   "kamera": "Brustbild, schneller Schub auf sein Gesicht.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "split flap display rattering up"
+    },
+    {
+     "name": "spannung_knarren",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "rope creaking under tension"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Wer normal kauft, verliert höchstens seinen Einsatz.",
+   "ort": "studio",
+   "bild": "Glasröhre senkrecht (10 cm dick, 60 cm hoch), gefüllt mit grünen Fantasiescheinen. Unten ein dicker weißer Boden. Daneben steht klein das türkise Rad.",
+   "bewegung": "Auf 'verliert' sinkt der Scheinstapel in der Röhre nach unten. Auf 'höchstens' setzt er auf dem Boden auf und ist leer; der Boden leuchtet weiß auf. Es geht nicht tiefer.",
+   "kamera": "Fahrt mit dem Stapel nach unten, harter Halt am Boden.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "stack sliding down a tube"
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 4,
+     "sekunden": 0.5,
+     "prompt": "solid stop on a metal floor"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Er aber muss das Rad zurückgeben, egal wie teuer.",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Karim links, rechts das türkise Rad auf einem kleinen runden Sockel, bewacht vom Klappschild '2.000 €'.",
+   "bewegung": "Auf 'zurückgeben' greift Karim nach dem Lenker, eine rote Samtkordel spannt sich davor. Auf 'teuer' klappt das Schild auf 5.000 und er dreht seine leeren Hosentaschen nach außen.",
+   "kamera": "Halbnah, leichte Untersicht, Schub auf das Schild.",
+   "sfx": [
+    {
+     "name": "gummi_spannen",
+     "wort": 5,
+     "sekunden": 0.5,
+     "prompt": "rope snapping taut"
+    },
+    {
+     "name": "klick_reihe",
+     "wort": 8,
+     "sekunden": 0.8,
+     "prompt": "split flap display rattering up"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Nach oben gibt es keine Grenze.",
+   "ort": "studio",
+   "bild": "Das große Klappschild an der roten Schnur vor Himmelblau, unten klein Karim von hinten, Kopf im Nacken.",
+   "bewegung": "Auf 'oben' schießt das Schild samt drehender Ziffern senkrecht aus dem Bild. Die Kamera jagt hinterher, vorbei an drei Wölkchen, holt es aber nicht ein.",
+   "kamera": "Schnelle Fahrt nach oben, am Ende leichtes Zurückfallen.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "fast whoosh upwards"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 4,
+     "sekunden": 0.9,
+     "prompt": "airy wave passing"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "text": "Und ausgerechnet dieses Modell ist seit heute ein Sammlerstück.",
+   "ort": "heller Platz vor einfacher heller Hauswand",
+   "bild": "Gleicher Ausschnitt wie s1: das türkise Rad, jetzt mit goldener Schleife am Lenker, am Lenker das Pappschild. Daneben Karim, hinter ihm wartet Ruth mit offener Hand.",
+   "bewegung": "Auf 'heute' flattert das Schild herum: aus '500 €' wird '50.000 €'. Auf 'Sammlerstück' klingelt Ruth, Karim schaut langsam in die Kamera und schluckt. Das schwingende Schild führt zurück zum ersten Bild.",
+   "kamera": "Rückwärts zu s1: von Karims Gesicht nah auf Schild und Lenker.",
+   "sfx": [
+    {
+     "name": "papier_schwer",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "cardboard sign flips over"
+    },
+    {
+     "name": "fahrradklingel",
+     "wort": 8,
+     "sekunden": 0.8,
+     "prompt": "single bright classic bicycle bell ring",
+     "neu": true
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Fahrrad: einfaches Stadtrad, 1,75 m lang, Räder 70 cm mit je 20 Speichen, Rahmenrohre 3 cm, Lenker 1,05 m hoch, brauner Sattel, runde Metallklingel 5 cm, türkis, keine Marke; dreimal kopiert in s5. Rollbar über leeren Achspunkt",
+  "Pappschild 20 x 14 cm an Schnur mit den Aufschriften '500 €', '300 €', '50.000 €'; Schildchen 'Ruth' 5 x 2 cm",
+  "Klapptafel-Preisschild 60 x 40 cm mit vier bis fünf drehbaren Ziffernfeldern und Euro-Zeichen, an roter Schnur",
+  "Frei erfundene Scheine 14 x 7,5 cm, hellgrün, Kreis und zwei Balken, keine Zahlen und keine Ähnlichkeit mit echten Banknoten; Münzen vereinfacht",
+  "Glasröhre 10 x 60 cm mit weißem Boden, Kurslinie als Rohr, Papierstapel mit Fahrradzeichnung, Holzstempel, Sockel mit roter Kordel, goldene Schleife, drei Wölkchen",
+  "Menschen: karim (Hauptfigur), ruth (Besitzerin), jonas (Käufer), nie mehr als zwei im Bild. Übergaben als Schieben am Lenker und als nahe Hände"
+ ],
+ "offene_punkte": [
+  "Stand 25.12.2026: Die Seiten selbst ließen sich aus der Cloud nicht öffnen (Netzsperre). Alle Belege stammen aus den Textauszügen der Websuche; Zitate mit dem Zusatz (sinngemäß) sind keine wörtlichen Übernahmen.",
+  "Ein geliehenes Fahrrad dürfte man ohne Erlaubnis der Besitzerin nicht verkaufen. Das steht in der Beschreibung; im Film ist es nur das Gleichnis für die Wertpapierleihe.",
+  "500, 300 und 200 Euro sind Beispielzahlen aus dem Auftrag. Keine Aussage dazu, ob man das tun soll.",
+  "'Normal kauft' heißt: mit eigenem Geld, ohne Kredit oder Hebel. Mit Kredit kann man auch beim Kauf mehr verlieren.",
+  "'Keine Grenze' gilt für den Preis und damit theoretisch für den Verlust; in der Praxis schließt der Broker die Position oft vorher zwangsweise.",
+  "Gegengeprüft am 25.12.2026 durch zweite Websuche (nur Textauszüge, Seiten in der Cloud nicht abrufbar)."
+ ]
+}

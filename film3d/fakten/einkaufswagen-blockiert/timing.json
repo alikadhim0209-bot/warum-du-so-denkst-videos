@@ -1,0 +1,537 @@
+{
+"dur": 32.338,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Dein",
+"start": 0.037,
+"end": 0.262
+},
+{
+"word": "Einkaufswagen",
+"start": 0.299,
+"end": 1.009
+},
+{
+"word": "bremst",
+"start": 1.084,
+"end": 1.533
+},
+{
+"word": "plötzlich",
+"start": 1.57,
+"end": 1.981
+},
+{
+"word": "von",
+"start": 2.056,
+"end": 2.131
+},
+{
+"word": "allein.",
+"start": 2.28,
+"end": 2.953
+}
+],
+"end": 2.9410000000000003
+},
+{
+"id": "s2",
+"start": 2.9410000000000003,
+"words": [
+{
+"word": "Kaputt",
+"start": 2.991,
+"end": 3.327
+},
+{
+"word": "ist",
+"start": 3.402,
+"end": 3.477
+},
+{
+"word": "er",
+"start": 3.551,
+"end": 3.626
+},
+{
+"word": "nicht,",
+"start": 3.75,
+"end": 4.224
+},
+{
+"word": "er",
+"start": 4.262,
+"end": 4.299
+},
+{
+"word": "wird",
+"start": 4.336,
+"end": 4.523
+},
+{
+"word": "bewacht.",
+"start": 4.598,
+"end": 5.421
+}
+],
+"end": 5.445
+},
+{
+"id": "s3",
+"start": 5.445,
+"words": [
+{
+"word": "Am",
+"start": 5.495,
+"end": 5.57
+},
+{
+"word": "Rand",
+"start": 5.645,
+"end": 5.869
+},
+{
+"word": "mancher",
+"start": 5.944,
+"end": 6.243
+},
+{
+"word": "Parkplätze",
+"start": 6.318,
+"end": 6.916
+},
+{
+"word": "liegt",
+"start": 6.953,
+"end": 7.14
+},
+{
+"word": "ein",
+"start": 7.215,
+"end": 7.29
+},
+{
+"word": "Magnetstreifen",
+"start": 7.327,
+"end": 8.112
+},
+{
+"word": "im",
+"start": 8.187,
+"end": 8.262
+},
+{
+"word": "Boden.",
+"start": 8.299,
+"end": 9.009
+}
+],
+"end": 9.033999999999999
+},
+{
+"id": "s4",
+"start": 9.033999999999999,
+"words": [
+{
+"word": "Rollt",
+"start": 9.084,
+"end": 9.234
+},
+{
+"word": "das",
+"start": 9.308,
+"end": 9.383
+},
+{
+"word": "Vorderrad",
+"start": 9.458,
+"end": 9.907
+},
+{
+"word": "darüber,",
+"start": 9.981,
+"end": 10.505
+},
+{
+"word": "löst",
+"start": 10.542,
+"end": 10.804
+},
+{
+"word": "er",
+"start": 10.841,
+"end": 10.879
+},
+{
+"word": "eine",
+"start": 10.928,
+"end": 11.028
+},
+{
+"word": "Sperre",
+"start": 11.103,
+"end": 11.402
+},
+{
+"word": "aus.",
+"start": 11.477,
+"end": 12.075
+}
+],
+"end": 12.1
+},
+{
+"id": "s5",
+"start": 12.1,
+"words": [
+{
+"word": "Sie",
+"start": 12.15,
+"end": 12.224
+},
+{
+"word": "rastet",
+"start": 12.262,
+"end": 12.598
+},
+{
+"word": "ein,",
+"start": 12.673,
+"end": 13.047
+},
+{
+"word": "und",
+"start": 13.121,
+"end": 13.196
+},
+{
+"word": "das",
+"start": 13.271,
+"end": 13.346
+},
+{
+"word": "Rad",
+"start": 13.421,
+"end": 13.645
+},
+{
+"word": "sitzt",
+"start": 13.682,
+"end": 13.944
+},
+{
+"word": "fest.",
+"start": 14.019,
+"end": 14.692
+}
+],
+"end": 14.716
+},
+{
+"id": "s6",
+"start": 14.716,
+"words": [
+{
+"word": "Anderswo",
+"start": 14.766,
+"end": 15.29
+},
+{
+"word": "liegt",
+"start": 15.364,
+"end": 15.514
+},
+{
+"word": "dort",
+"start": 15.551,
+"end": 15.664
+},
+{
+"word": "ein",
+"start": 15.738,
+"end": 15.813
+},
+{
+"word": "Kabel,",
+"start": 15.963,
+"end": 16.336
+},
+{
+"word": "das",
+"start": 16.411,
+"end": 16.486
+},
+{
+"word": "ein",
+"start": 16.561,
+"end": 16.636
+},
+{
+"word": "Signal",
+"start": 16.822,
+"end": 17.009
+},
+{
+"word": "sendet.",
+"start": 17.084,
+"end": 17.757
+}
+],
+"end": 17.782
+},
+{
+"id": "s7",
+"start": 17.782,
+"words": [
+{
+"word": "Ein",
+"start": 17.832,
+"end": 17.907
+},
+{
+"word": "Empfänger",
+"start": 18.019,
+"end": 18.355
+},
+{
+"word": "im",
+"start": 18.43,
+"end": 18.505
+},
+{
+"word": "Rad",
+"start": 18.579,
+"end": 18.879
+},
+{
+"word": "zieht",
+"start": 18.953,
+"end": 19.103
+},
+{
+"word": "die",
+"start": 19.14,
+"end": 19.178
+},
+{
+"word": "Bremse",
+"start": 19.252,
+"end": 19.551
+},
+{
+"word": "an.",
+"start": 19.626,
+"end": 20.15
+}
+],
+"end": 20.137
+},
+{
+"id": "s8",
+"start": 20.137,
+"words": [
+{
+"word": "Zurück",
+"start": 20.187,
+"end": 20.449
+},
+{
+"word": "am",
+"start": 20.523,
+"end": 20.598
+},
+{
+"word": "Laden",
+"start": 20.636,
+"end": 20.972
+},
+{
+"word": "lässt",
+"start": 21.009,
+"end": 21.196
+},
+{
+"word": "sich",
+"start": 21.234,
+"end": 21.346
+},
+{
+"word": "die",
+"start": 21.421,
+"end": 21.495
+},
+{
+"word": "Sperre",
+"start": 21.533,
+"end": 21.869
+},
+{
+"word": "lösen.",
+"start": 21.944,
+"end": 22.467
+}
+],
+"end": 22.642
+},
+{
+"id": "s9",
+"start": 22.642,
+"words": [
+{
+"word": "Warum",
+"start": 22.692,
+"end": 22.991
+},
+{
+"word": "der",
+"start": 23.065,
+"end": 23.14
+},
+{
+"word": "Aufwand?",
+"start": 23.29,
+"end": 24.112
+},
+{
+"word": "Ein",
+"start": 24.187,
+"end": 24.262
+},
+{
+"word": "Wagen",
+"start": 24.336,
+"end": 24.561
+},
+{
+"word": "kostet",
+"start": 24.636,
+"end": 24.935
+},
+{
+"word": "oft",
+"start": 25.009,
+"end": 25.159
+},
+{
+"word": "hundert",
+"start": 25.234,
+"end": 25.533
+},
+{
+"word": "Euro",
+"start": 25.607,
+"end": 25.907
+},
+{
+"word": "und",
+"start": 25.981,
+"end": 26.056
+},
+{
+"word": "mehr.",
+"start": 26.131,
+"end": 26.579
+}
+],
+"end": 26.679
+},
+{
+"id": "s10",
+"start": 26.679,
+"words": [
+{
+"word": "Du",
+"start": 26.729,
+"end": 26.804
+},
+{
+"word": "hast",
+"start": 26.879,
+"end": 27.028
+},
+{
+"word": "nur",
+"start": 27.065,
+"end": 27.178
+},
+{
+"word": "eine",
+"start": 27.252,
+"end": 27.477
+},
+{
+"word": "Münze",
+"start": 27.514,
+"end": 27.776
+},
+{
+"word": "hineingesteckt.",
+"start": 27.813,
+"end": 28.822
+}
+],
+"end": 28.884999999999998
+},
+{
+"id": "s11",
+"start": 28.884999999999998,
+"words": [
+{
+"word": "Für",
+"start": 28.935,
+"end": 29.047
+},
+{
+"word": "einen",
+"start": 29.084,
+"end": 29.271
+},
+{
+"word": "Euro",
+"start": 29.346,
+"end": 29.72
+},
+{
+"word": "gehört",
+"start": 29.794,
+"end": 30.093
+},
+{
+"word": "er",
+"start": 30.131,
+"end": 30.168
+},
+{
+"word": "dir",
+"start": 30.243,
+"end": 30.318
+},
+{
+"word": "eben",
+"start": 30.393,
+"end": 30.542
+},
+{
+"word": "nur",
+"start": 30.617,
+"end": 30.841
+},
+{
+"word": "bis",
+"start": 30.991,
+"end": 31.14
+},
+{
+"word": "hierhin.",
+"start": 31.215,
+"end": 31.888
+}
+],
+"end": 32.338
+}
+]
+}

@@ -1,0 +1,522 @@
+{
+"dur": 32.861,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Jemand",
+"start": 0.037,
+"end": 0.411
+},
+{
+"word": "kitzelt",
+"start": 0.486,
+"end": 0.785
+},
+{
+"word": "dich",
+"start": 0.822,
+"end": 0.935
+},
+{
+"word": "mit",
+"start": 1.009,
+"end": 1.084
+},
+{
+"word": "einer",
+"start": 1.159,
+"end": 1.308
+},
+{
+"word": "Feder",
+"start": 1.458,
+"end": 1.682
+},
+{
+"word": "am",
+"start": 1.757,
+"end": 1.832
+},
+{
+"word": "Fuß,",
+"start": 1.981,
+"end": 2.318
+},
+{
+"word": "und",
+"start": 2.355,
+"end": 2.505
+},
+{
+"word": "du",
+"start": 2.579,
+"end": 2.654
+},
+{
+"word": "zappelst",
+"start": 2.729,
+"end": 3.252
+},
+{
+"word": "los.",
+"start": 3.439,
+"end": 3.813
+}
+],
+"end": 3.95
+},
+{
+"id": "s2",
+"start": 3.95,
+"words": [
+{
+"word": "Machst",
+"start": 4.0,
+"end": 4.15
+},
+{
+"word": "du",
+"start": 4.187,
+"end": 4.224
+},
+{
+"word": "es",
+"start": 4.299,
+"end": 4.374
+},
+{
+"word": "selbst,",
+"start": 4.486,
+"end": 4.972
+},
+{
+"word": "passiert",
+"start": 5.084,
+"end": 5.346
+},
+{
+"word": "fast",
+"start": 5.458,
+"end": 5.57
+},
+{
+"word": "nichts.",
+"start": 5.645,
+"end": 6.393
+}
+],
+"end": 6.417
+},
+{
+"id": "s3",
+"start": 6.417,
+"words": [
+{
+"word": "Schuld",
+"start": 6.467,
+"end": 6.766
+},
+{
+"word": "ist",
+"start": 6.841,
+"end": 6.916
+},
+{
+"word": "dein",
+"start": 6.991,
+"end": 7.14
+},
+{
+"word": "Kleinhirn,",
+"start": 7.215,
+"end": 7.963
+},
+{
+"word": "hinten",
+"start": 8.075,
+"end": 8.262
+},
+{
+"word": "im",
+"start": 8.336,
+"end": 8.411
+},
+{
+"word": "Kopf.",
+"start": 8.486,
+"end": 8.972
+}
+],
+"end": 9.109
+},
+{
+"id": "s4",
+"start": 9.109,
+"words": [
+{
+"word": "Bewegst",
+"start": 9.159,
+"end": 9.458
+},
+{
+"word": "du",
+"start": 9.495,
+"end": 9.533
+},
+{
+"word": "die",
+"start": 9.607,
+"end": 9.682
+},
+{
+"word": "Hand,",
+"start": 9.757,
+"end": 10.206
+},
+{
+"word": "sagt",
+"start": 10.28,
+"end": 10.505
+},
+{
+"word": "es",
+"start": 10.542,
+"end": 10.579
+},
+{
+"word": "voraus,",
+"start": 10.654,
+"end": 11.078
+},
+{
+"word": "was",
+"start": 11.128,
+"end": 11.178
+},
+{
+"word": "du",
+"start": 11.252,
+"end": 11.327
+},
+{
+"word": "gleich",
+"start": 11.402,
+"end": 11.551
+},
+{
+"word": "spürst.",
+"start": 11.626,
+"end": 12.449
+}
+],
+"end": 12.472999999999999
+},
+{
+"id": "s5",
+"start": 12.472999999999999,
+"words": [
+{
+"word": "Und",
+"start": 12.523,
+"end": 12.598
+},
+{
+"word": "dein",
+"start": 12.636,
+"end": 12.748
+},
+{
+"word": "Gehirn",
+"start": 12.822,
+"end": 13.196
+},
+{
+"word": "dreht",
+"start": 13.271,
+"end": 13.495
+},
+{
+"word": "das",
+"start": 13.57,
+"end": 13.645
+},
+{
+"word": "Gefühl",
+"start": 13.72,
+"end": 14.019
+},
+{
+"word": "leiser.",
+"start": 14.093,
+"end": 14.916
+}
+],
+"end": 14.940999999999999
+},
+{
+"id": "s6",
+"start": 14.940999999999999,
+"words": [
+{
+"word": "Fremde",
+"start": 14.991,
+"end": 15.364
+},
+{
+"word": "Finger",
+"start": 15.439,
+"end": 15.738
+},
+{
+"word": "kommen",
+"start": 15.813,
+"end": 16.112
+},
+{
+"word": "voll",
+"start": 16.262,
+"end": 16.486
+},
+{
+"word": "durch.",
+"start": 16.561,
+"end": 17.234
+}
+],
+"end": 17.407999999999998
+},
+{
+"id": "s7",
+"start": 17.407999999999998,
+"words": [
+{
+"word": "In",
+"start": 17.458,
+"end": 17.533
+},
+{
+"word": "einem",
+"start": 17.607,
+"end": 17.757
+},
+{
+"word": "Versuch",
+"start": 17.832,
+"end": 18.206
+},
+{
+"word": "kitzelten",
+"start": 18.28,
+"end": 18.729
+},
+{
+"word": "sich",
+"start": 18.766,
+"end": 18.953
+},
+{
+"word": "Leute",
+"start": 19.028,
+"end": 19.252
+},
+{
+"word": "über",
+"start": 19.327,
+"end": 19.477
+},
+{
+"word": "einen",
+"start": 19.551,
+"end": 19.701
+},
+{
+"word": "Roboter",
+"start": 19.776,
+"end": 20.15
+},
+{
+"word": "selbst.",
+"start": 20.224,
+"end": 20.972
+}
+],
+"end": 20.997
+},
+{
+"id": "s8",
+"start": 20.997,
+"words": [
+{
+"word": "Folgte",
+"start": 21.047,
+"end": 21.346
+},
+{
+"word": "er",
+"start": 21.421,
+"end": 21.495
+},
+{
+"word": "sofort,",
+"start": 21.607,
+"end": 22.243
+},
+{
+"word": "kitzelte",
+"start": 22.355,
+"end": 22.692
+},
+{
+"word": "es",
+"start": 22.766,
+"end": 22.841
+},
+{
+"word": "kaum.",
+"start": 22.916,
+"end": 23.514
+}
+],
+"end": 23.500999999999998
+},
+{
+"id": "s9",
+"start": 23.500999999999998,
+"words": [
+{
+"word": "Kam",
+"start": 23.551,
+"end": 23.738
+},
+{
+"word": "er",
+"start": 23.776,
+"end": 23.813
+},
+{
+"word": "einen",
+"start": 23.888,
+"end": 24.112
+},
+{
+"word": "Wimpernschlag",
+"start": 24.187,
+"end": 24.785
+},
+{
+"word": "zu",
+"start": 24.86,
+"end": 24.935
+},
+{
+"word": "spät,",
+"start": 25.009,
+"end": 25.607
+},
+{
+"word": "viel",
+"start": 25.682,
+"end": 25.907
+},
+{
+"word": "mehr.",
+"start": 25.981,
+"end": 26.505
+}
+],
+"end": 26.492
+},
+{
+"id": "s10",
+"start": 26.492,
+"words": [
+{
+"word": "Die",
+"start": 26.542,
+"end": 26.579
+},
+{
+"word": "Vorhersage",
+"start": 26.654,
+"end": 27.327
+},
+{
+"word": "passte",
+"start": 27.402,
+"end": 27.776
+},
+{
+"word": "nicht",
+"start": 27.813,
+"end": 28.0
+},
+{
+"word": "mehr.",
+"start": 28.037,
+"end": 28.411
+}
+],
+"end": 28.548
+},
+{
+"id": "s11",
+"start": 28.548,
+"words": [
+{
+"word": "Du",
+"start": 28.598,
+"end": 28.673
+},
+{
+"word": "brauchst",
+"start": 28.748,
+"end": 28.972
+},
+{
+"word": "also",
+"start": 29.047,
+"end": 29.271
+},
+{
+"word": "Freunde.",
+"start": 29.346,
+"end": 29.869
+},
+{
+"word": "Oder",
+"start": 30.093,
+"end": 30.318
+},
+{
+"word": "einen",
+"start": 30.393,
+"end": 30.617
+},
+{
+"word": "Roboter",
+"start": 30.692,
+"end": 31.065
+},
+{
+"word": "mit",
+"start": 31.14,
+"end": 31.215
+},
+{
+"word": "schlechtem",
+"start": 31.29,
+"end": 31.664
+},
+{
+"word": "Empfang.",
+"start": 31.776,
+"end": 32.411
+}
+],
+"end": 32.861000000000004
+}
+]
+}

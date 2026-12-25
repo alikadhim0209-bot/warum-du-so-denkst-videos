@@ -1,0 +1,360 @@
+{
+ "slug": "automat-erkennt-muenze",
+ "kanal": "goat",
+ "title": "Münze am Automaten reiben? Bringt nichts",
+ "question": "Woran erkennt der Automat eine echte Münze, und hilft Reiben?",
+ "description": "Im Automaten rollt die Münze an Spulen vorbei, die Metall, Größe und Dicke prüfen. Reiben ändert daran nichts. Keine Anlageberatung.",
+ "hashtags": [
+  "#Automat",
+  "#Münzen",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "Münze am Automaten reiben",
+  "Münze fällt durch",
+  "Münzprüfer",
+  "wie erkennt der Automat Münzen",
+  "Magnetfeld",
+  "Alltag Fakten",
+  "3D Animation"
+ ],
+ "first_comment": "Ich habe das jahrelang gemacht und war fest überzeugt, dass es hilft. Rubbelst du auch? Ein Like nehme ich als Geständnis.",
+ "cover_text": "Rubbeln hilft nicht",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "How To Trick Old Vending Machines 😮",
+   "views": 57360841,
+   "url": "https://www.youtube.com/watch?v=5G_2m87Pfuk"
+  },
+  {
+   "title": "How Do Vending Machines Detect Fake Coins?",
+   "views": 20036137,
+   "url": "https://www.youtube.com/watch?v=0AkcWjB0UBE"
+  },
+  {
+   "title": "Why Vending Machines Used to Take Washers",
+   "views": 17772020,
+   "url": "https://www.youtube.com/watch?v=v-K--ioiXms"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Reiben bringt nichts, beschädigt aber die Automaten.",
+   "url": "https://catering.de/vending-news/munzen-am-automaten-reiben-bringts-was",
+   "zitat": "an der Oberfläche der Automaten entsteht durch das Reiben und Kratzen jedes Jahr ein nicht unerheblicher Schaden",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; laut Auszug nennt der Artikel das Reiben physikalisch wirkungslos"
+  },
+  {
+   "aussage": "Zweite Quelle: Reiben macht keinen Unterschied.",
+   "url": "https://www.giga.de/artikel/muenze-am-automaten-reiben-bringt-das-wirklich-was--jg683pmwc9",
+   "zitat": "Das scheint am Ende aber keinen Unterschied zu machen.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Die Münze rollt hochkant an einer Messstelle vorbei und fällt dann auf eine Weiche.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7549525",
+   "zitat": "a coin run-down path 2 along which coins under test pass edgewise from an inlet 3 through a coin sensing station 4 and then fall towards a gate 5",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Das Magnetfeld der Spule löst in der Münze Wirbelströme aus, die gemessen werden.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5568855",
+   "zitat": "detects the eddy currents induced in the coin by measuring the eddy currents through the coil",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; steht so auch im Patent 5823315"
+  },
+  {
+   "aussage": "Das Signal hängt von Durchmesser, Dicke, Gewicht und Metall ab.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9447515",
+   "zitat": "The EMSs are dependent on the size (diameter), mass (edge thickness and weight) and type of metals (or alloys) used to make the coins.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Nur wenn die Werte in den erlaubten Bereich passen, wird die Münze angenommen, sonst abgewiesen.",
+   "url": "https://patents.google.com/patent/DE69510140T2/cg-RX-API-DMAC10.html",
+   "zitat": "only considered to be genuine and accepted by the test device if these values match predetermined values within predetermined tolerances, otherwise it is rejected",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; Patent DE69510140T2"
+  },
+  {
+   "aussage": "Eine Münze, die taumelt statt sauber zu laufen, wird anders gemessen.",
+   "url": "https://www.antwort.net/a/tutorial/troubleshooting-guide-unzuverlaessige-muenzerkennung-beim-coinin-muenzpruefer-beheben.html",
+   "zitat": "Die Münze soll nicht taumeln, sondern gerade in den Prüfer fallen (sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; einzige Quelle dafür, deshalb im Text nur \"wohl\""
+  },
+  {
+   "aussage": "Eine abgewiesene Münze wird beim nächsten Einwurf oft angenommen, auch ohne Reiben.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7048108",
+   "zitat": "Whenever someone inserts a coin or banknote into a validator and finds that it is rejected, there is a very high likelihood that the person will insert the article at least one more time",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar; laut Auszug beschreibt das Patent, dass der erneute Einwurf dann wahrscheinlich angenommen wird. Es ist eine bestimmte Bauart, deshalb im Text \"wohl\""
+  },
+  {
+   "aussage": "Getrennte Spulen messen vor allem Metall, Dicke und Durchmesser; danach steuert die Schaltung eine Klappe.",
+   "url": "https://patents.google.com/patent/US6398001",
+   "zitat": "sensors 1, 2, 3 which are used to obtain measurements that are predominantly dependent on the, coin material, coin thickness and coin diameter respectively",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar; Patent aus einer Gruppe ähnlicher Treffer, Zuordnung nicht ganz sicher"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du rubbelst die Münze am Automaten wie ein Rubbellos.",
+   "ort": "helle Hauswand mit Getränkeautomat",
+   "bild": "Makro: Emils Daumen und Zeigefinger pressen eine Ein-Euro-Münze gegen das zerkratzte Blech neben dem Münzschlitz. Um den Schlitz ist der blaue Lack blank gescheuert. Emil dahinter mit verbissenem Gesicht und Zunge im Mundwinkel.",
+   "bewegung": "Vom ersten Bild an rubbelt die Hand hektisch auf und ab, Lackstaub rieselt. Auf 'Rubbellos' pustet Emil die Krümel weg und schaut erwartungsvoll auf die Stelle.",
+   "kamera": "Sehr nah auf Münze und Blech, dann schneller Ruck zurück auf Emils Gesicht",
+   "sfx": [
+    {
+     "name": "kratzen",
+     "wort": 1,
+     "sekunden": 1.6,
+     "prompt": "coin scraping on painted metal"
+    },
+    {
+     "name": "luftstrahl_fein",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "short puff of breath"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Drinnen interessiert das niemanden.",
+   "ort": "studio",
+   "bild": "Automat (90 cm breit, 183 cm hoch, 80 cm tief, blau, kein Logo) seitlich aufgeschnitten: hinten Reihen einfacher bunter Dosen, vorn hinter der Tür der Münzprüfer als kleines schwarzes Kästchen.",
+   "bewegung": "Auf 'Drinnen' schiebt Emil die Münze ein und die Seitenwand klappt weg, die Kamera taucht mit der Münze durch den Schlitz. Auf 'niemanden' klappt der Deckel des schwarzen Kästchens auf.",
+   "kamera": "Von außen durch den Schlitz nach innen, eine durchgehende Fahrt",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "camera dive through slot"
+    },
+    {
+     "name": "riegel",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "small cover opening"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Dort rollt sie eine kleine Rampe hinunter,",
+   "ort": "studio",
+   "bild": "Münzprüfer im Schnitt: Gehäuse 9 x 9 x 5 cm, Vorderwand weg. Von links oben nach rechts unten eine Schiene mit etwa zwölf Grad Gefälle, die Rückwand leicht nach hinten geneigt, so dass die Münze anliegt.",
+   "bewegung": "Auf 'rollt' fällt die Ein-Euro-Münze hochkant auf die Schiene und kullert los, auf 'Rampe' läuft sie sauber die Schräge hinab.",
+   "kamera": "Seitlich, Kamera läuft auf Höhe der Münze mit",
+   "sfx": [
+    {
+     "name": "muenze_rollt",
+     "wort": 1,
+     "sekunden": 1.3,
+     "prompt": "single coin rolling on its edge down a short plastic ramp, light metallic rattle",
+     "neu": true
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "an Spulen mit einem Magnetfeld vorbei.",
+   "ort": "studio",
+   "bild": "Gleiche Schiene. Vorn und hinten je eine Spule aus Kupferdraht (14 mm Durchmesser, rund achtzig Windungen, schwarzer Kern). Zwischen ihnen feine, hellblau leuchtende Bögen als Magnetfeld.",
+   "bewegung": "Auf 'Spulen' glimmen beide auf, auf 'Magnetfeld' spannen sich die blauen Bögen quer über die Bahn, die Münze rollt mitten hinein und die Bögen verbiegen sich um sie.",
+   "kamera": "Fahrt von der Münze zur Spule, dann durch die Spule hindurch",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "soft rising electric hum"
+    },
+    {
+     "name": "nerv_zap",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "tiny electric tick"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Das Feld löst in der Münze winzige Ströme aus,",
+   "ort": "studio",
+   "bild": "Die Münze ganz groß von der Seite, halb durchsichtig. Darin laufen dünne, helle, geschlossene Kreise wie Strudel.",
+   "bewegung": "Auf 'löst' greifen die blauen Bögen durch die Münze, auf 'Ströme' beginnen im Metall gelbe Kringel zu kreisen und werden schneller.",
+   "kamera": "Extremes Makro frontal auf die Münze, langsame Drehung",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 7,
+     "sekunden": 0.6,
+     "prompt": "soft swirling electric crackle"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "die je nach Metall anders ausfallen.",
+   "ort": "studio",
+   "bild": "Drei gleich große, erfundene Münzen ohne Prägung nebeneinander zwischen drei Spulenpaaren: kupferrot, goldgelb, silbrig grau. Unter jeder eine schwebende Leuchtlinie.",
+   "bewegung": "Auf 'Metall' leuchten in allen dreien die Kringel auf: in der roten hell und schnell (Kupfer leitet am besten), in der gelben mittel, in der grauen schwach. Auf 'anders' springen die drei Linien auf drei deutlich verschiedene Höhen.",
+   "kamera": "Frontal, Fahrt von links nach rechts",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 3,
+     "sekunden": 0.9,
+     "prompt": "three distinct clicks"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Auch Größe und Dicke prüft der Automat.",
+   "ort": "studio",
+   "bild": "Wieder die Ein-Euro-Münze auf der Schiene, in Zeitlupe zwischen den Spulen. Dünne weiße Maßlinien am oberen Rand und an der Kante.",
+   "bewegung": "Auf 'Größe' misst eine weiße Linie die Höhe der Münze ab, auf 'Dicke' dreht sich die Kamera auf den Rand und zwei Linien nehmen ihn in die Zange. Beide werden grün.",
+   "kamera": "Von der Seite in einem Viertelbogen auf die Kante",
+   "sfx": [
+    {
+     "name": "taste_klick",
+     "wort": 1,
+     "sekunden": 0.3,
+     "prompt": "soft click"
+    },
+    {
+     "name": "taste_klick",
+     "wort": 3,
+     "sekunden": 0.3,
+     "prompt": "soft click"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Passt alles, klappt die Weiche zur Kasse.",
+   "ort": "studio",
+   "bild": "Ende der Schiene im Schnitt: eine orangefarbene Klappe (25 mm) über zwei Schächten, links der zur Kasse, rechts der zur Rückgabe. In Ruhe liegt die Klappe schräg über dem linken Schacht. Unten links ein Behälter voller Münzen.",
+   "bewegung": "Auf 'klappt' schwenkt die Klappe nach rechts, der linke Schacht wird frei, auf 'Kasse' plumpst die Münze zu den anderen, eine Dose rollt im Hintergrund los.",
+   "kamera": "Kamera fällt mit der Münze in den Schacht",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "small solenoid flap"
+    },
+    {
+     "name": "muenzen_kasse",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "coin landing among coins"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Wenn nicht, fällt sie unten wieder raus.",
+   "ort": "studio und Außenseite in einem Bild",
+   "bild": "Gleicher Schnitt, jetzt mit einer fremden Urlaubsmünze (Loch in der Mitte, frei erfunden). Rechts der Rückgabeschacht bis zur Mulde an der Außenseite, davor Emils Gesicht.",
+   "bewegung": "Auf 'nicht' bleibt die Klappe über dem Kassenschacht liegen und die Münze rutscht über sie nach rechts hinunter, auf 'raus' klimpert sie in die Mulde, Emil verzieht das Gesicht.",
+   "kamera": "Mit der Münze nach unten, Ende in der Mulde mit Emil dahinter",
+   "sfx": [
+    {
+     "name": "muenze_rollt",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "coin rattling down a chute",
+     "neu": true
+    },
+    {
+     "name": "muenze",
+     "wort": 6,
+     "sekunden": 0.4,
+     "prompt": "coin dropping in metal tray"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Rubbeln macht aus ihr kein anderes Metall.",
+   "ort": "studio",
+   "bild": "Die Ein-Euro-Münze in der Mitte durchgeschnitten, sehr groß: gelblicher Ring, grauer Kern in drei Schichten. Emils Finger rubbelt außen am Rand.",
+   "bewegung": "Auf 'Rubbeln' reibt der Finger, oben löst sich nur ein Hauch Staub. Auf 'kein' zeigt die Schnittfläche: innen bewegt sich nichts, die drei Schichten bleiben, wie sie sind.",
+   "kamera": "Makro von außen auf die Schnittfläche",
+   "sfx": [
+    {
+     "name": "kratzen",
+     "wort": 0,
+     "sekunden": 0.8,
+     "prompt": "short rubbing"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Klappt es danach doch, lag es wohl nur am zweiten Versuch.",
+   "ort": "studio",
+   "bild": "Schiene zweimal übereinander im selben Schnitt, dieselbe Ein-Euro-Münze. Oben der erste Versuch: Sie taumelt schräg und schlägt an die Wand. Unten der zweite: Sie läuft gerade.",
+   "bewegung": "Auf 'Klappt' eiert oben die Münze durch die blauen Bögen, das Licht wird rot. Auf 'zweiten' läuft unten dieselbe Münze glatt durch, auf 'Versuch' wird das Licht grün.",
+   "kamera": "Frontal, beide Bahnen im Bild, Kamera läuft mit",
+   "sfx": [
+    {
+     "name": "muenze_rollt",
+     "wort": 0,
+     "sekunden": 1.2,
+     "prompt": "coin wobbling down the ramp",
+     "neu": true
+    },
+    {
+     "name": "taste_klick",
+     "wort": 10,
+     "sekunden": 0.3,
+     "prompt": "soft confirming click"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Gewonnen hast du trotzdem: einen Kratzer am Automaten.",
+   "ort": "helle Hauswand mit Getränkeautomat",
+   "bild": "Emil hält strahlend eine kalte Dose hoch. Neben dem Münzschlitz im blauen Lack ein frischer, blanker Kratzer zwischen hundert alten.",
+   "bewegung": "Auf 'Gewonnen' reckt er die Dose in die Höhe, auf 'Kratzer' fährt sein Blick zur zerkratzten Stelle, das Grinsen wird schief. Dann holt er die nächste Münze heraus und setzt sie am Blech an: Anfang von s1.",
+   "kamera": "Vom Gesicht hinunter zur zerkratzten Stelle, Ende im gleichen Ausschnitt wie s1",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 0,
+     "sekunden": 0.8,
+     "prompt": "small winning chime"
+    },
+    {
+     "name": "kratzen",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "coin scrape"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Getränkeautomat 90 x 183 x 80 cm, blau, abgerundet, ohne Marke; Seitenwand wegklappbar; Münzschlitz 28 x 3 mm mit Edelstahlrahmen, Rückgabemulde, zerkratzter Lack als Textur mit blankem Metall.",
+  "Münzprüfer 9 x 9 x 5 cm, schwarzer Kunststoff, Vorderwand abnehmbar: Einlauf, Schiene 7 cm lang mit zwölf Grad Gefälle, zwei Spulenpaare, Klappe 25 mm, zwei Schächte.",
+  "Spule: Kupferdraht um schwarzen Kern, 14 mm Durchmesser, 5 mm hoch. Feldlinien als dünne leuchtende Schläuche, verformbar.",
+  "Ein-Euro-Münze vereinfacht 23,25 x 2,33 mm (nur Zahl, keine Landkarte, keine Sterne), auch halbiert mit drei Kernschichten; drei erfundene glatte Münzen für s6 (je 23 mm, kupferrot, goldgelb, grau); erfundene Urlaubsmünze 22 mm mit Loch.",
+  "Getränkedosen einfarbig 33 cl (66 x 115 mm), Münzbehälter.",
+  "Mensch: nur Emil (s1, s2 Hand, s9, s10 Finger, s12)."
+ ],
+ "neue_sfx": [
+  {
+   "name": "muenze_rollt",
+   "prompt": "single coin rolling on its edge down a short hard plastic ramp, light metallic rattle, close up, no music",
+   "sekunden": 1.4
+  }
+ ],
+ "hinweis": "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (Netzwerkregeln). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Original gegengelesen. Bewusst nicht gezeigt: wie man Automaten täuscht, welche fremden Münzen durchgehen oder wie genau die Grenzwerte sind. s11 steht mit \"wohl\", weil keine Quelle das Reiben im direkten Versuch vergleicht; dass ein zweiter Einwurf oft klappt und taumelnde Münzen schlechter gemessen werden, ist belegt. Laut GIGA fallen Münzen oft auch wegen Schmutz oder Feuchtigkeit durch (eignet sich für eine Antwort im Kommentar)."
+}

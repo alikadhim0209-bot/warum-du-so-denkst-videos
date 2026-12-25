@@ -1,0 +1,502 @@
+{
+"dur": 33.31,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.15
+},
+{
+"word": "willst",
+"start": 0.187,
+"end": 0.449
+},
+{
+"word": "nur",
+"start": 0.486,
+"end": 0.598
+},
+{
+"word": "Schwarz",
+"start": 0.636,
+"end": 1.009
+},
+{
+"word": "drucken,",
+"start": 1.084,
+"end": 1.458
+},
+{
+"word": "der",
+"start": 1.607,
+"end": 1.732
+},
+{
+"word": "Drucker",
+"start": 1.757,
+"end": 2.131
+},
+{
+"word": "will",
+"start": 2.243,
+"end": 2.355
+},
+{
+"word": "Blau.",
+"start": 2.393,
+"end": 2.953
+}
+],
+"end": 3.128
+},
+{
+"id": "s2",
+"start": 3.128,
+"words": [
+{
+"word": "Ein",
+"start": 3.178,
+"end": 3.252
+},
+{
+"word": "Satz",
+"start": 3.327,
+"end": 3.551
+},
+{
+"word": "Patronen",
+"start": 3.664,
+"end": 4.15
+},
+{
+"word": "kostet",
+"start": 4.224,
+"end": 4.523
+},
+{
+"word": "manchmal",
+"start": 4.598,
+"end": 4.972
+},
+{
+"word": "mehr",
+"start": 5.047,
+"end": 5.271
+},
+{
+"word": "als",
+"start": 5.383,
+"end": 5.495
+},
+{
+"word": "der",
+"start": 5.57,
+"end": 5.645
+},
+{
+"word": "Drucker.",
+"start": 5.72,
+"end": 6.355
+}
+],
+"end": 6.567
+},
+{
+"id": "s3",
+"start": 6.567,
+"words": [
+{
+"word": "Innen",
+"start": 6.617,
+"end": 6.916
+},
+{
+"word": "steckt",
+"start": 6.991,
+"end": 7.215
+},
+{
+"word": "viel",
+"start": 7.29,
+"end": 7.514
+},
+{
+"word": "Plastik,",
+"start": 7.589,
+"end": 8.336
+},
+{
+"word": "ein",
+"start": 8.411,
+"end": 8.486
+},
+{
+"word": "dicker",
+"start": 8.561,
+"end": 8.71
+},
+{
+"word": "Schwamm",
+"start": 8.785,
+"end": 9.159
+}
+],
+"end": 9.184
+},
+{
+"id": "s4",
+"start": 9.184,
+"words": [
+{
+"word": "und",
+"start": 9.234,
+"end": 9.458
+},
+{
+"word": "manchmal",
+"start": 9.533,
+"end": 9.832
+},
+{
+"word": "nur",
+"start": 9.907,
+"end": 10.131
+},
+{
+"word": "vier",
+"start": 10.206,
+"end": 10.355
+},
+{
+"word": "Milliliter",
+"start": 10.43,
+"end": 11.028
+},
+{
+"word": "Tinte,",
+"start": 11.103,
+"end": 11.626
+},
+{
+"word": "nicht",
+"start": 11.701,
+"end": 11.85
+},
+{
+"word": "mal",
+"start": 11.925,
+"end": 12.0
+},
+{
+"word": "ein",
+"start": 12.075,
+"end": 12.15
+},
+{
+"word": "Teelöffel.",
+"start": 12.299,
+"end": 13.047
+}
+],
+"end": 13.221
+},
+{
+"id": "s5",
+"start": 13.221,
+"words": [
+{
+"word": "Hochgerechnet",
+"start": 13.271,
+"end": 13.944
+},
+{
+"word": "kostet",
+"start": 13.981,
+"end": 14.318
+},
+{
+"word": "ein",
+"start": 14.393,
+"end": 14.542
+},
+{
+"word": "Liter",
+"start": 14.617,
+"end": 14.916
+},
+{
+"word": "mehrere",
+"start": 15.065,
+"end": 15.439
+},
+{
+"word": "tausend",
+"start": 15.589,
+"end": 15.963
+},
+{
+"word": "Euro.",
+"start": 16.112,
+"end": 16.486
+}
+],
+"end": 16.66
+},
+{
+"id": "s6",
+"start": 16.66,
+"words": [
+{
+"word": "Der",
+"start": 16.71,
+"end": 16.785
+},
+{
+"word": "Trick:",
+"start": 16.86,
+"end": 17.346
+},
+{
+"word": "Der",
+"start": 17.533,
+"end": 17.607
+},
+{
+"word": "Drucker",
+"start": 17.682,
+"end": 18.056
+},
+{
+"word": "ist",
+"start": 18.131,
+"end": 18.28
+},
+{
+"word": "der",
+"start": 18.318,
+"end": 18.355
+},
+{
+"word": "Köder.",
+"start": 18.505,
+"end": 19.028
+}
+],
+"end": 19.128
+},
+{
+"id": "s7",
+"start": 19.128,
+"words": [
+{
+"word": "Er",
+"start": 19.178,
+"end": 19.252
+},
+{
+"word": "wird",
+"start": 19.302,
+"end": 19.402
+},
+{
+"word": "oft",
+"start": 19.514,
+"end": 19.626
+},
+{
+"word": "billig",
+"start": 19.701,
+"end": 19.925
+},
+{
+"word": "verkauft,",
+"start": 20.0,
+"end": 20.673
+},
+{
+"word": "manchmal",
+"start": 20.748,
+"end": 21.047
+},
+{
+"word": "mit",
+"start": 21.121,
+"end": 21.196
+},
+{
+"word": "Verlust.",
+"start": 21.271,
+"end": 22.019
+}
+],
+"end": 22.081
+},
+{
+"id": "s8",
+"start": 22.081,
+"words": [
+{
+"word": "Verdient",
+"start": 22.131,
+"end": 22.467
+},
+{
+"word": "wird",
+"start": 22.505,
+"end": 22.617
+},
+{
+"word": "danach,",
+"start": 22.692,
+"end": 23.215
+},
+{
+"word": "Patrone",
+"start": 23.327,
+"end": 23.813
+},
+{
+"word": "für",
+"start": 23.888,
+"end": 23.963
+},
+{
+"word": "Patrone.",
+"start": 24.037,
+"end": 24.636
+}
+],
+"end": 24.81
+},
+{
+"id": "s9",
+"start": 24.81,
+"words": [
+{
+"word": "Und",
+"start": 24.86,
+"end": 25.009
+},
+{
+"word": "ein",
+"start": 25.084,
+"end": 25.159
+},
+{
+"word": "Chip",
+"start": 25.234,
+"end": 25.458
+},
+{
+"word": "kann",
+"start": 25.533,
+"end": 25.757
+},
+{
+"word": "Fremdtinte",
+"start": 25.832,
+"end": 26.43
+},
+{
+"word": "aussperren.",
+"start": 26.505,
+"end": 27.327
+}
+],
+"end": 27.352
+},
+{
+"id": "s10",
+"start": 27.352,
+"words": [
+{
+"word": "Manche",
+"start": 27.402,
+"end": 27.626
+},
+{
+"word": "Geräte",
+"start": 27.701,
+"end": 28.0
+},
+{
+"word": "streiken,",
+"start": 28.075,
+"end": 28.598
+},
+{
+"word": "sobald",
+"start": 28.636,
+"end": 28.972
+},
+{
+"word": "eine",
+"start": 29.009,
+"end": 29.121
+},
+{
+"word": "Farbe",
+"start": 29.196,
+"end": 29.421
+},
+{
+"word": "leer",
+"start": 29.495,
+"end": 29.72
+},
+{
+"word": "ist.",
+"start": 29.869,
+"end": 30.168
+}
+],
+"end": 30.268
+},
+{
+"id": "s11",
+"start": 30.268,
+"words": [
+{
+"word": "Du",
+"start": 30.318,
+"end": 30.393
+},
+{
+"word": "kaufst",
+"start": 30.467,
+"end": 30.766
+},
+{
+"word": "also",
+"start": 30.879,
+"end": 30.991
+},
+{
+"word": "Blau.",
+"start": 31.065,
+"end": 31.514
+},
+{
+"word": "Jetzt",
+"start": 31.664,
+"end": 31.963
+},
+{
+"word": "fehlt",
+"start": 32.037,
+"end": 32.262
+},
+{
+"word": "Gelb.",
+"start": 32.336,
+"end": 32.86
+}
+],
+"end": 33.31
+}
+]
+}

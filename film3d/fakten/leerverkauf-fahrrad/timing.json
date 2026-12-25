@@ -1,0 +1,526 @@
+{
+"dur": 32.637,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Er",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "verkauft",
+"start": 0.262,
+"end": 0.561
+},
+{
+"word": "ein",
+"start": 0.636,
+"end": 0.71
+},
+{
+"word": "Fahrrad,",
+"start": 0.785,
+"end": 1.383
+},
+{
+"word": "das",
+"start": 1.458,
+"end": 1.533
+},
+{
+"word": "ihm",
+"start": 1.607,
+"end": 1.72
+},
+{
+"word": "gar",
+"start": 1.757,
+"end": 1.832
+},
+{
+"word": "nicht",
+"start": 1.907,
+"end": 2.056
+},
+{
+"word": "gehört.",
+"start": 2.168,
+"end": 2.729
+}
+],
+"end": 2.829
+},
+{
+"id": "s2",
+"start": 2.829,
+"words": [
+{
+"word": "Er",
+"start": 2.879,
+"end": 2.953
+},
+{
+"word": "hat",
+"start": 3.028,
+"end": 3.103
+},
+{
+"word": "es",
+"start": 3.14,
+"end": 3.178
+},
+{
+"word": "nur",
+"start": 3.252,
+"end": 3.327
+},
+{
+"word": "geliehen,",
+"start": 3.402,
+"end": 4.0
+},
+{
+"word": "gegen",
+"start": 4.037,
+"end": 4.224
+},
+{
+"word": "Gebühr.",
+"start": 4.262,
+"end": 4.748
+}
+],
+"end": 4.922000000000001
+},
+{
+"id": "s3",
+"start": 4.922000000000001,
+"words": [
+{
+"word": "Der",
+"start": 4.972,
+"end": 5.121
+},
+{
+"word": "Käufer",
+"start": 5.159,
+"end": 5.421
+},
+{
+"word": "zahlt",
+"start": 5.495,
+"end": 5.794
+},
+{
+"word": "fünfhundert",
+"start": 5.869,
+"end": 6.318
+},
+{
+"word": "Euro.",
+"start": 6.467,
+"end": 7.028
+}
+],
+"end": 7.165
+},
+{
+"id": "s4",
+"start": 7.165,
+"words": [
+{
+"word": "Dann",
+"start": 7.215,
+"end": 7.439
+},
+{
+"word": "fällt",
+"start": 7.514,
+"end": 7.738
+},
+{
+"word": "der",
+"start": 7.813,
+"end": 7.888
+},
+{
+"word": "Preis.",
+"start": 7.963,
+"end": 8.486
+}
+],
+"end": 8.585999999999999
+},
+{
+"id": "s5",
+"start": 8.585999999999999,
+"words": [
+{
+"word": "Das",
+"start": 8.636,
+"end": 8.71
+},
+{
+"word": "gleiche",
+"start": 8.785,
+"end": 9.009
+},
+{
+"word": "Modell",
+"start": 9.084,
+"end": 9.383
+},
+{
+"word": "kostet",
+"start": 9.458,
+"end": 9.757
+},
+{
+"word": "nur",
+"start": 9.832,
+"end": 9.907
+},
+{
+"word": "noch",
+"start": 9.981,
+"end": 10.056
+},
+{
+"word": "dreihundert.",
+"start": 10.131,
+"end": 11.178
+}
+],
+"end": 11.202
+},
+{
+"id": "s6",
+"start": 11.202,
+"words": [
+{
+"word": "Er",
+"start": 11.252,
+"end": 11.327
+},
+{
+"word": "kauft",
+"start": 11.364,
+"end": 11.626
+},
+{
+"word": "eins",
+"start": 11.701,
+"end": 12.0
+},
+{
+"word": "und",
+"start": 12.075,
+"end": 12.224
+},
+{
+"word": "gibt",
+"start": 12.262,
+"end": 12.449
+},
+{
+"word": "es",
+"start": 12.523,
+"end": 12.598
+},
+{
+"word": "zurück.",
+"start": 12.636,
+"end": 13.346
+}
+],
+"end": 13.370999999999999
+},
+{
+"id": "s7",
+"start": 13.370999999999999,
+"words": [
+{
+"word": "Zweihundert",
+"start": 13.421,
+"end": 13.869
+},
+{
+"word": "Euro",
+"start": 13.944,
+"end": 14.168
+},
+{
+"word": "bleiben",
+"start": 14.243,
+"end": 14.542
+},
+{
+"word": "übrig,",
+"start": 14.617,
+"end": 15.215
+},
+{
+"word": "minus",
+"start": 15.29,
+"end": 15.589
+},
+{
+"word": "Leihgebühr.",
+"start": 15.664,
+"end": 16.262
+}
+],
+"end": 16.436
+},
+{
+"id": "s8",
+"start": 16.436,
+"words": [
+{
+"word": "Mit",
+"start": 16.486,
+"end": 16.635
+},
+{
+"word": "Aktien",
+"start": 16.785,
+"end": 17.084
+},
+{
+"word": "heißt",
+"start": 17.159,
+"end": 17.383
+},
+{
+"word": "das",
+"start": 17.458,
+"end": 17.533
+},
+{
+"word": "Leerverkauf.",
+"start": 17.682,
+"end": 18.654
+}
+],
+"end": 18.828
+},
+{
+"id": "s9",
+"start": 18.828,
+"words": [
+{
+"word": "Und",
+"start": 18.878,
+"end": 19.028
+},
+{
+"word": "wenn",
+"start": 19.053,
+"end": 19.103
+},
+{
+"word": "der",
+"start": 19.178,
+"end": 19.252
+},
+{
+"word": "Preis",
+"start": 19.327,
+"end": 19.551
+},
+{
+"word": "steigt?",
+"start": 19.664,
+"end": 20.075
+}
+],
+"end": 20.249
+},
+{
+"id": "s10",
+"start": 20.249,
+"words": [
+{
+"word": "Wer",
+"start": 20.299,
+"end": 20.374
+},
+{
+"word": "normal",
+"start": 20.449,
+"end": 20.822
+},
+{
+"word": "kauft,",
+"start": 20.897,
+"end": 21.321
+},
+{
+"word": "verliert",
+"start": 21.371,
+"end": 21.645
+},
+{
+"word": "höchstens",
+"start": 21.67,
+"end": 22.019
+},
+{
+"word": "seinen",
+"start": 22.093,
+"end": 22.318
+},
+{
+"word": "Einsatz.",
+"start": 22.392,
+"end": 23.065
+}
+],
+"end": 23.165
+},
+{
+"id": "s11",
+"start": 23.165,
+"words": [
+{
+"word": "Er",
+"start": 23.215,
+"end": 23.364
+},
+{
+"word": "aber",
+"start": 23.439,
+"end": 23.664
+},
+{
+"word": "muss",
+"start": 23.738,
+"end": 23.888
+},
+{
+"word": "das",
+"start": 23.963,
+"end": 24.037
+},
+{
+"word": "Rad",
+"start": 24.112,
+"end": 24.262
+},
+{
+"word": "zurückgeben,",
+"start": 24.336,
+"end": 25.084
+},
+{
+"word": "egal",
+"start": 25.308,
+"end": 25.533
+},
+{
+"word": "wie",
+"start": 25.607,
+"end": 25.682
+},
+{
+"word": "teuer.",
+"start": 25.757,
+"end": 26.355
+}
+],
+"end": 26.416999999999998
+},
+{
+"id": "s12",
+"start": 26.416999999999998,
+"words": [
+{
+"word": "Nach",
+"start": 26.467,
+"end": 26.579
+},
+{
+"word": "oben",
+"start": 26.654,
+"end": 26.953
+},
+{
+"word": "gibt",
+"start": 27.028,
+"end": 27.252
+},
+{
+"word": "es",
+"start": 27.327,
+"end": 27.402
+},
+{
+"word": "keine",
+"start": 27.477,
+"end": 27.701
+},
+{
+"word": "Grenze.",
+"start": 27.776,
+"end": 28.224
+}
+],
+"end": 28.399
+},
+{
+"id": "s13",
+"start": 28.399,
+"words": [
+{
+"word": "Und",
+"start": 28.449,
+"end": 28.598
+},
+{
+"word": "ausgerechnet",
+"start": 28.673,
+"end": 29.346
+},
+{
+"word": "dieses",
+"start": 29.421,
+"end": 29.72
+},
+{
+"word": "Modell",
+"start": 29.794,
+"end": 30.168
+},
+{
+"word": "ist",
+"start": 30.243,
+"end": 30.392
+},
+{
+"word": "seit",
+"start": 30.43,
+"end": 30.617
+},
+{
+"word": "heute",
+"start": 30.654,
+"end": 30.916
+},
+{
+"word": "ein",
+"start": 30.991,
+"end": 31.14
+},
+{
+"word": "Sammlerstück.",
+"start": 31.215,
+"end": 32.187
+}
+],
+"end": 32.637
+}
+]
+}

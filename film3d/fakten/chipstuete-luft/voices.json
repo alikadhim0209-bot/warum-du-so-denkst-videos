@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "reißt",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "die",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "Chipstüte",
+    "start": 0.72,
+    "end": 1.36
+   },
+   {
+    "text": "auf,",
+    "start": 1.44,
+    "end": 1.92
+   },
+   {
+    "text": "und",
+    "start": 2,
+    "end": 2.08
+   },
+   {
+    "text": "sie",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "ist",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "halb",
+    "start": 2.52,
+    "end": 2.64
+   },
+   {
+    "text": "leer.",
+    "start": 2.72,
+    "end": 3.44
+   },
+   {
+    "text": "Zahlst",
+    "start": 3.52,
+    "end": 3.84
+   },
+   {
+    "text": "du",
+    "start": 3.88,
+    "end": 3.92
+   },
+   {
+    "text": "etwa",
+    "start": 4,
+    "end": 4.24
+   },
+   {
+    "text": "für",
+    "start": 4.32,
+    "end": 4.4
+   },
+   {
+    "text": "Luft?",
+    "start": 4.48,
+    "end": 5.28
+   },
+   {
+    "text": "Nein.",
+    "start": 5.36,
+    "end": 6.16
+   },
+   {
+    "text": "In",
+    "start": 6.2,
+    "end": 6.24
+   },
+   {
+    "text": "der",
+    "start": 6.32,
+    "end": 6.4
+   },
+   {
+    "text": "Tüte",
+    "start": 6.48,
+    "end": 6.72
+   },
+   {
+    "text": "steckt",
+    "start": 6.8,
+    "end": 7.12
+   },
+   {
+    "text": "meist",
+    "start": 7.16,
+    "end": 7.44
+   },
+   {
+    "text": "Stickstoff.",
+    "start": 7.52,
+    "end": 8.56
+   },
+   {
+    "text": "Normale",
+    "start": 8.68,
+    "end": 9.04
+   },
+   {
+    "text": "Luft",
+    "start": 9.12,
+    "end": 9.36
+   },
+   {
+    "text": "enthält",
+    "start": 9.44,
+    "end": 9.76
+   },
+   {
+    "text": "Sauerstoff,",
+    "start": 9.8,
+    "end": 10.64
+   },
+   {
+    "text": "und",
+    "start": 10.72,
+    "end": 10.8
+   },
+   {
+    "text": "der",
+    "start": 10.92,
+    "end": 11.04
+   },
+   {
+    "text": "macht",
+    "start": 11.12,
+    "end": 11.36
+   },
+   {
+    "text": "Fett",
+    "start": 11.4,
+    "end": 11.6
+   },
+   {
+    "text": "ranzig.",
+    "start": 11.72,
+    "end": 12.56
+   },
+   {
+    "text": "Stickstoff",
+    "start": 12.72,
+    "end": 13.2
+   },
+   {
+    "text": "hält",
+    "start": 13.28,
+    "end": 13.36
+   },
+   {
+    "text": "ihn",
+    "start": 13.48,
+    "end": 13.6
+   },
+   {
+    "text": "fern,",
+    "start": 13.76,
+    "end": 14.16
+   },
+   {
+    "text": "die",
+    "start": 14.2,
+    "end": 14.24
+   },
+   {
+    "text": "Chips",
+    "start": 14.4,
+    "end": 14.64
+   },
+   {
+    "text": "bleiben",
+    "start": 14.72,
+    "end": 15.04
+   },
+   {
+    "text": "frisch.",
+    "start": 15.12,
+    "end": 15.84
+   },
+   {
+    "text": "Und",
+    "start": 15.96,
+    "end": 16.08
+   },
+   {
+    "text": "er",
+    "start": 16.16,
+    "end": 16.24
+   },
+   {
+    "text": "dient",
+    "start": 16.32,
+    "end": 16.48
+   },
+   {
+    "text": "als",
+    "start": 16.56,
+    "end": 16.72
+   },
+   {
+    "text": "Kissen.",
+    "start": 16.8,
+    "end": 17.52
+   },
+   {
+    "text": "Fällt",
+    "start": 17.56,
+    "end": 17.76
+   },
+   {
+    "text": "etwas",
+    "start": 17.84,
+    "end": 18.08
+   },
+   {
+    "text": "auf",
+    "start": 18.16,
+    "end": 18.24
+   },
+   {
+    "text": "die",
+    "start": 18.32,
+    "end": 18.4
+   },
+   {
+    "text": "pralle",
+    "start": 18.44,
+    "end": 18.64
+   },
+   {
+    "text": "Tüte,",
+    "start": 18.72,
+    "end": 19.28
+   },
+   {
+    "text": "federt",
+    "start": 19.4,
+    "end": 19.68
+   },
+   {
+    "text": "das",
+    "start": 19.76,
+    "end": 19.84
+   },
+   {
+    "text": "Gas.",
+    "start": 19.92,
+    "end": 20.56
+   },
+   {
+    "text": "Ohne",
+    "start": 20.64,
+    "end": 20.8
+   },
+   {
+    "text": "Gas",
+    "start": 20.88,
+    "end": 21.28
+   },
+   {
+    "text": "gibt",
+    "start": 21.36,
+    "end": 21.52
+   },
+   {
+    "text": "es",
+    "start": 21.6,
+    "end": 21.68
+   },
+   {
+    "text": "Krümel.",
+    "start": 21.76,
+    "end": 22.56
+   },
+   {
+    "text": "Verkauft",
+    "start": 22.64,
+    "end": 23.12
+   },
+   {
+    "text": "wird",
+    "start": 23.173,
+    "end": 23.28
+   },
+   {
+    "text": "sowieso",
+    "start": 23.32,
+    "end": 23.76
+   },
+   {
+    "text": "nach",
+    "start": 23.84,
+    "end": 24
+   },
+   {
+    "text": "Gewicht.",
+    "start": 24.08,
+    "end": 24.88
+   },
+   {
+    "text": "Manche",
+    "start": 24.96,
+    "end": 25.2
+   },
+   {
+    "text": "Packungen",
+    "start": 25.28,
+    "end": 25.68
+   },
+   {
+    "text": "sind",
+    "start": 25.76,
+    "end": 25.92
+   },
+   {
+    "text": "trotzdem",
+    "start": 26,
+    "end": 26.48
+   },
+   {
+    "text": "viel",
+    "start": 26.56,
+    "end": 26.72
+   },
+   {
+    "text": "zu",
+    "start": 26.8,
+    "end": 26.88
+   },
+   {
+    "text": "leer,",
+    "start": 26.96,
+    "end": 27.36
+   },
+   {
+    "text": "sagen",
+    "start": 27.4,
+    "end": 27.68
+   },
+   {
+    "text": "Verbraucherschützer.",
+    "start": 27.76,
+    "end": 28.96
+   },
+   {
+    "text": "Ehrlich",
+    "start": 29,
+    "end": 29.36
+   },
+   {
+    "text": "ist",
+    "start": 29.44,
+    "end": 29.6
+   },
+   {
+    "text": "nur",
+    "start": 29.68,
+    "end": 29.84
+   },
+   {
+    "text": "der",
+    "start": 29.88,
+    "end": 29.92
+   },
+   {
+    "text": "Preis",
+    "start": 30.08,
+    "end": 30.32
+   },
+   {
+    "text": "pro",
+    "start": 30.4,
+    "end": 30.56
+   },
+   {
+    "text": "Kilo.",
+    "start": 30.64,
+    "end": 31.44
+   },
+   {
+    "text": "Randvolle",
+    "start": 31.52,
+    "end": 32
+   },
+   {
+    "text": "Tüten",
+    "start": 32.08,
+    "end": 32.4
+   },
+   {
+    "text": "gäbe",
+    "start": 32.44,
+    "end": 32.64
+   },
+   {
+    "text": "es",
+    "start": 32.72,
+    "end": 32.88
+   },
+   {
+    "text": "auch.",
+    "start": 32.92,
+    "end": 33.52
+   },
+   {
+    "text": "Die",
+    "start": 33.6,
+    "end": 33.68
+   },
+   {
+    "text": "hießen",
+    "start": 33.76,
+    "end": 34.08
+   },
+   {
+    "text": "dann",
+    "start": 34.12,
+    "end": 34.32
+   },
+   {
+    "text": "Paniermehl.",
+    "start": 34.48,
+    "end": 35.52
+   }
+  ]
+ }
+]

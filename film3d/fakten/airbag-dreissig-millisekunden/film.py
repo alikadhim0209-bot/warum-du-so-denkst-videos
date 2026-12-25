@@ -381,10 +381,20 @@ def s8(t):
     studio(s=.62, mitte=(.2, 0, .1)); sim_auf(); p = t.wort('prall'); O = rad_offen(); ms = [(1, 6), (p-22, 14.5), (p-8, 21), (p, 27), (p+6, 36), (t.N, 60)]; B = sack('auf', ms); L = [loch('auf', ms, k, t.N)[0] for k in (0, 1)]; g = gruppe(O+[B]+L); stell(g, 'profil')
     u, h, b = uhr(.125); u.location = (.225, -.10, .41); uhr_laeuft(h, b, [(1, 1), (p, 30), (t.N, 30)], t.N); key(u, 'scale', [(1, (1, 1, 1)), (p-1, (1, 1, 1)), (p+2, (1.10, 1.10, 1.10)), (p+7, (1, 1, 1))], 'weich')
     kamera([(1, (.46, -1.45, .34), (.19, 0, .17)), (p, (.42, -1.78, .24), (.185, 0, .065)), (t.N, (.36, -1.72, .20), (.185, 0, .07))], 60)
+def lider(Mo, wer, zu):
+    """eyelids of this person follow zu(f) 0..1 all the way down (motion.py closes them fully only in its own short blinks)"""
+    alt = Mo._face
+    def neu(h, frames, sp, gz):
+        ch = alt(h, frames, sp, gz)
+        if h is not wer: return ch
+        z = np.array([zu(f) for f in frames])
+        for q in ('left', 'right'): ch[f'eye-{q}-closure'] = np.maximum(ch[f'eye-{q}-closure'], .97*z); ch[f'eye-{q}-slit'] *= 1-z; ch[f'eye-{q}-opened-up'] *= 1-z
+        return ch
+    Mo._face = neu
 def s9(t):
-    import motion as Mo, _poses; from actors import eyes; studio(s=.5, mitte=(0, 0, 1.6)); h = mensch('jonas', 'drinnen', detail='close'); _poses.EMO['zu'] = _poses._e(clo=.97, _keep=0, _brow=0); b, e = t.wort('Blinzeln'), t.wort('hundert'); Mo.idle(h, 0, t.N, seed=2, blinks=False, amount=.4); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'zu', b, blend=14); Mo.emotion(h, 'neutral', b+19, blend=16)
-    q = eyes(h); gesichtslicht(q, 1.); Mo.look(h, (q[0]+.02, -3, q[2]-.05), 0); u, z, B = uhr(.030); u.location = (q[0]+.034, q[1]-.07, q[2]+.056); uhr_laeuft(z, B, [(1, 0), (b, 0), (e+2, 100), (t.N, 100)], t.N); key(u, 'scale', [(1, (1, 1, 1)), (e+1, (1, 1, 1)), (e+4, (1.1, 1.1, 1.1)), (e+9, (1, 1, 1))], 'weich')
-    kamera([(1, (q[0]+.05, q[1]-.44, q[2]+.02), (q[0]+.030, q[1], q[2]+.006)), (t.N, (q[0]+.04, q[1]-.36, q[2]+.015), (q[0]+.030, q[1], q[2]+.008))], 62)
+    import motion as Mo; from actors import eyes; studio(s=.5, mitte=(0, 0, 1.6)); h = mensch('jonas', 'drinnen', detail='close'); b, e = t.wort('Blinzeln'), t.wort('hundert'); print('Blinzeln', b, e, t.N); w = lambda x: (lambda q: q*q*(3-2*q))(min(1, max(0, x))); lider(Mo, h, lambda f: (lambda u: min(w((u-.04)/.40), w((1-u)/.42)))((f-b)/(e+2-b))); Mo.idle(h, 0, t.N, seed=2, blinks=False, amount=.4); Mo.emotion(h, 'neutral', 0);
+    q = eyes(h); gesichtslicht(q, 1.); Mo.look(h, (q[0]+.02, -3, q[2]-.05), 0); u, z, B = uhr(.030); u.location = (q[0], q[1]-.07, q[2]+.074); uhr_laeuft(z, B, [(1, 0), (b, 0), (e+2, 100), (t.N, 100)], t.N); key(u, 'scale', [(1, (1, 1, 1)), (e+1, (1, 1, 1)), (e+4, (1.1, 1.1, 1.1)), (e+9, (1, 1, 1))], 'weich')
+    kamera([(1, (q[0]+.03, q[1]-.53, q[2]+.03), (q[0], q[1], q[2]+.008)), (t.N, (q[0]+.012, q[1]-.46, q[2]+.022), (q[0], q[1], q[2]+.010))], 62)
 def s10(t):
     studio(s=.6, mitte=(.2, 0, 0)); sim_auf(); l = t.wort('Löcher'); ms = [(1, 40), (t.N, 66)]; O = rad_offen(); B = sack('auf', ms); g = gruppe(O+[B]); L = [loch('auf', ms, k, t.N) for k in (0, 1)]
     for q, _, _ in L: q.parent = g
@@ -676,7 +686,7 @@ def s13(t):
     kor = Vector((0, 0, 0))
     def pose(q, tief=.035):
         def arm(d): v = Vector(at(d))+q; return dict(fl, at=tuple(v))
-        Mo.clear(h, 'pose'); Mo.set_pose(h, 'sitzt', 0); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.15)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(tief)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.054))
+        Mo.clear(h, 'pose'); Mo.set_pose(h, 'zeigt', 0, arm_R=arm(.21)); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.13)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(tief)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.054))
     for _ in range(3):        # the pose data scale with the body: measure the palm and correct it onto the pad
         pose(kor); alt = kor; bpy.context.scene.frame_set(hu+6); bpy.context.view_layer.update(); P_ = lambda n: h.rig.matrix_world @ B[n].head; hd = (P_('wrist.R')+P_('finger3-1.R'))*.5; soll = nab+Vector((0, c, s))*.035; d = soll-hd; print('Hand daneben', tuple(round(x, 3) for x in d)); kor = kor+Vector((-d[0], d[1], d[2]))
     pose(alt, .056)        # measured with .035, pressed only as far as the cloth allows

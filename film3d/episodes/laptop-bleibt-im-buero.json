@@ -260,7 +260,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -360,13 +360,14 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "uhr",
     "variant": "tag",
     "surface": "wand",
     "data": {
-     "zeit": "18:00"
+     "zeit": "18:00",
+     "hoch": 0.09
     }
    },
    "sfx": [
@@ -408,10 +409,9 @@
    "sfx": [
     {
      "name": "vibration",
-     "line": "l8",
-     "word": 5,
      "prompt": "smartphone vibrating on wooden table",
-     "secs": 1.6
+     "secs": 1.6,
+     "at": 0.0
     }
    ],
    "note": "Lenas Handy auf dem Wohnzimmertisch neben einer Teetasse: Anruf vom Chef, 21:40."
@@ -619,7 +619,8 @@
     {
      "name": "tasse_ab",
      "prompt": "ceramic tea mug set down softly on a wooden table, quiet room",
-     "secs": 0.8
+     "secs": 0.8,
+     "at": 0.88
     }
    ],
    "note": "Stille in der Leitung. Lena stellt in aller Ruhe ihre Teetasse ab (dieselbe Tasse wie neben dem Handy bei 21:40). Das Handy bleibt an ihrem Ohr, deshalb nur die Tasse im Bild."
@@ -691,7 +692,7 @@
    ],
    "type": "insert",
    "pause": 0.6,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "schrank_schublade",
     "variant": "abend",

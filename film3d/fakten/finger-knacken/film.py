@@ -386,8 +386,8 @@ def s12(t):
                 for f in range(1, N+1, 2):
                     x = (f-w-4-(k-2)*2)/12; an = .30*math.sin(math.pi*2*x)*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(a, an*(1 if sd == 'L' else -1)); pb.keyframe_insert('rotation_quaternion', frame=f)
     b = box((.34, .004, .0035), (0, -.055, .22), mat('balken', '#eafcff', .3, leucht=6), .0015); sch = _mesh('schein', [(-.17, -.055, 0), (.17, -.055, 0), (.17, -.055, .05), (-.17, -.055, .05)], [(0, 1, 2, 3)], mat('schein', '#bdf2ff', .5, leucht=.9, alpha=.22))
-    key(b, 'location', [(1, (0, -.055, .235)), (w, (0, -.055, -.01)), (w+3, (0, -.055, -.12))]); key(sch, 'location', [(1, (0, 0, .235)), (w, (0, 0, -.01)), (w+3, (0, 0, -.12))])
-    kamera([(1, (.04, -.68, .16), (0, 0, .058)), (N, (-.03, -.77, .16), (0, 0, .056))], 56)
+    key(b, 'location', [(1, (0, -.055, .235)), (w, (0, -.055, -.01)), (w+3, (0, -.055, -.12)), (w+7, (0, -.055, -.30))]); key(sch, 'location', [(1, (0, 0, .235)), (w, (0, 0, -.01)), (w+3, (0, 0, -.12)), (w+7, (0, 0, -.30))])
+    kamera([(1, (.04, -.68, .16), (0, 0, .058)), (N, (-.03, -.69, .16), (0, 0, .066))], 56)
 def als_mesh(obs, name):          # joins evaluated objects into one mesh datablock with their materials
     import bmesh; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); V = []; F_ = []; MI = []; ms = []
     for o in obs:
@@ -413,9 +413,9 @@ def s13(t):
     jedes(st); mehr_durchsicht(48); kamera([(1, (-.40, -.56, .38), (-.06, .16, .055)), (N, (.32, -.50, .36), (.08, .16, .055))], 46)
 # ================================================================= people
 def _faust(c, thumb=(20, 34, 34), tin=34): return dict(curl=c, thumb=thumb, thumb_in=tin, joints=(.75, 1.30, .75), spread=0)
-def knackpose(dz=0., links=None):
+def knackpose(dz=0., links=None, hoch=0.):
     """both hands in front of the chest: the left one upright with its back to the camera, the right fist round the middle finger"""
-    return dict(arm_L=links or dict(space='mid', at=(.005, -.300, -.215), dir=(.05, -.10, 1), palm=(.05, 1, .05), pole=(.75, .35, -1), curl=(8, 1, 12, 16), thumb=(4, 6, 8), thumb_in=0, joints=(1, 1.2, .8), spread=4.), arm_R=dict(space='mid', at=(.012, -.335, -.150+dz), dir=(-1, .06, .10), palm=(-.05, 1, .02), pole=(.85, .35, -.8), **_faust((62, 66, 68, 70))))
+    return dict(arm_L=links or dict(space='mid', at=(.005, -.300, -.215+hoch), dir=(.05, -.10, 1), palm=(.05, 1, .05), pole=(.75, .35, -1), curl=(8, 1, 12, 16), thumb=(4, 6, 8), thumb_in=0, joints=(1, 1.2, .8), spread=4.), arm_R=dict(space='mid', at=(.012, -.335, -.150+dz+hoch), dir=(-1, .06, .10), palm=(-.05, 1, .02), pole=(.85, .35, -.8), **_faust((62, 66, 68, 70))))
 def haarton(h, paare):
     """absorption of all hair on the head scaled: 1 = own colour, small = white"""
     for m in {q for o in h.col.objects if getattr(o.data, 'materials', None) for q in o.data.materials if q and q.node_tree}:
@@ -445,6 +445,6 @@ def s14(t):
     bl0 = Mo._blinks; Mo._blinks = lambda h, *q: list(bl0(h, *q))+(list(range(l+2, l+18, 2)) if h is a else [])          # she keeps her eyes shut
     with Mo.batch(j, a):
         Mo.idle(j, 0, N, seed=1); Mo.idle(a, 0, N, seed=5); Mo.emotion(j, 'schmunzelt', 0); Mo.emotion(j, 'strahlt', l+6); Mo.emotion(a, 'misstrauisch', 0); Mo.emotion(a, 'geschockt', w, 1.35, blend=3); Mo.emotion(a, 'ekel', l, 1.15, blend=4)
-        Mo.set_pose(j, 'sitzt', 0, **knackpose()); Mo.set_pose(j, 'sitzt', w-1, blend=3, **knackpose(.022)); Mo.set_pose(j, 'sitzt', w+9, blend=7, **knackpose())
+        Mo.set_pose(j, 'sitzt', 0, **knackpose(hoch=.075)); Mo.set_pose(j, 'sitzt', w-1, blend=3, **knackpose(.022, hoch=.075)); Mo.set_pose(j, 'sitzt', w+9, blend=7, **knackpose(hoch=.075))
         Mo.set_pose(a, 'sitzt', 0); Mo.set_pose(a, 'abwehr', l-3, blend=7, sit=True, chest=(-6, 7, -8), clav=(0, -13, 0)); Mo.look(j, (e[0], -.45, 1.0), 0); Mo.look(a, (e[0]+.1, -.35, 1.05), 0); Mo.look(a, (g[0]+.25, -1.6, 1.2), l-2)
-    gesichtslicht(e, .4); gesichtslicht(g, .4, 1); kamera([(1, (.10, -2.75, 1.25), (.01, 0, .93)), (l+12, (.12, -2.35, 1.24), (.09, 0, .97)), (N, (-.27, -1.25, 1.05), (-.25, -.2, .90))], 54)
+    gesichtslicht(e, .4); gesichtslicht(g, .4, 1); kamera([(1, (.10, -2.75, 1.25), (.01, 0, .93)), (l+12, (.12, -2.35, 1.24), (.09, 0, .97)), (N, (-.27, -1.62, 1.103), (-.26, -.2, .983))], 54)

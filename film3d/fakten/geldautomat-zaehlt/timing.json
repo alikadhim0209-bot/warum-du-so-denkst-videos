@@ -1,0 +1,524 @@
+{
+"dur": 32.114,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Zwei",
+"start": 0.037,
+"end": 0.336
+},
+{
+"word": "Scheine",
+"start": 0.411,
+"end": 0.785
+},
+{
+"word": "kleben",
+"start": 0.86,
+"end": 1.159
+},
+{
+"word": "zusammen.",
+"start": 1.196,
+"end": 1.981
+},
+{
+"word": "Schenkt",
+"start": 2.056,
+"end": 2.28
+},
+{
+"word": "dir",
+"start": 2.355,
+"end": 2.43
+},
+{
+"word": "der",
+"start": 2.467,
+"end": 2.505
+},
+{
+"word": "Automat",
+"start": 2.579,
+"end": 3.028
+},
+{
+"word": "jetzt",
+"start": 3.103,
+"end": 3.252
+},
+{
+"word": "Geld?",
+"start": 3.327,
+"end": 4.075
+}
+],
+"end": 4.1000000000000005
+},
+{
+"id": "s2",
+"start": 4.1000000000000005,
+"words": [
+{
+"word": "Nein.",
+"start": 4.15,
+"end": 4.748
+},
+{
+"word": "Das",
+"start": 4.972,
+"end": 5.121
+},
+{
+"word": "fliegt",
+"start": 5.159,
+"end": 5.421
+},
+{
+"word": "drinnen",
+"start": 5.458,
+"end": 5.72
+},
+{
+"word": "auf.",
+"start": 5.794,
+"end": 6.355
+}
+],
+"end": 6.492
+},
+{
+"id": "s3",
+"start": 6.492,
+"words": [
+{
+"word": "Hinter",
+"start": 6.542,
+"end": 6.766
+},
+{
+"word": "der",
+"start": 6.841,
+"end": 6.916
+},
+{
+"word": "Klappe",
+"start": 6.991,
+"end": 7.29
+},
+{
+"word": "stehen",
+"start": 7.364,
+"end": 7.589
+},
+{
+"word": "Kassetten",
+"start": 7.664,
+"end": 8.187
+},
+{
+"word": "voller",
+"start": 8.336,
+"end": 8.636
+},
+{
+"word": "Scheine.",
+"start": 8.71,
+"end": 9.458
+}
+],
+"end": 9.482999999999999
+},
+{
+"id": "s4",
+"start": 9.482999999999999,
+"words": [
+{
+"word": "Sauger",
+"start": 9.533,
+"end": 9.981
+},
+{
+"word": "oder",
+"start": 10.056,
+"end": 10.206
+},
+{
+"word": "Rollen",
+"start": 10.28,
+"end": 10.654
+},
+{
+"word": "ziehen",
+"start": 10.729,
+"end": 10.953
+},
+{
+"word": "sie",
+"start": 11.028,
+"end": 11.103
+},
+{
+"word": "einzeln",
+"start": 11.14,
+"end": 11.477
+},
+{
+"word": "heraus.",
+"start": 11.589,
+"end": 12.299
+}
+],
+"end": 12.286
+},
+{
+"id": "s5",
+"start": 12.286,
+"words": [
+{
+"word": "Dann",
+"start": 12.336,
+"end": 12.523
+},
+{
+"word": "wird",
+"start": 12.561,
+"end": 12.673
+},
+{
+"word": "meist",
+"start": 12.748,
+"end": 12.972
+},
+{
+"word": "gemessen,",
+"start": 13.084,
+"end": 13.458
+},
+{
+"word": "wie",
+"start": 13.495,
+"end": 13.57
+},
+{
+"word": "dick",
+"start": 13.72,
+"end": 13.869
+},
+{
+"word": "jeder",
+"start": 13.944,
+"end": 14.243
+},
+{
+"word": "ist.",
+"start": 14.393,
+"end": 14.841
+}
+],
+"end": 14.866
+},
+{
+"id": "s6",
+"start": 14.866,
+"words": [
+{
+"word": "Ein",
+"start": 14.916,
+"end": 15.065
+},
+{
+"word": "Schein",
+"start": 15.14,
+"end": 15.364
+},
+{
+"word": "ist",
+"start": 15.439,
+"end": 15.589
+},
+{
+"word": "nur",
+"start": 15.626,
+"end": 15.738
+},
+{
+"word": "gut",
+"start": 15.776,
+"end": 15.963
+},
+{
+"word": "ein",
+"start": 16.075,
+"end": 16.187
+},
+{
+"word": "Zehntel",
+"start": 16.262,
+"end": 16.561
+},
+{
+"word": "Millimeter",
+"start": 16.636,
+"end": 17.084
+},
+{
+"word": "dick.",
+"start": 17.159,
+"end": 17.682
+}
+],
+"end": 17.669999999999998
+},
+{
+"id": "s7",
+"start": 17.669999999999998,
+"words": [
+{
+"word": "Kommen",
+"start": 17.72,
+"end": 17.981
+},
+{
+"word": "zwei",
+"start": 18.019,
+"end": 18.206
+},
+{
+"word": "auf",
+"start": 18.28,
+"end": 18.43
+},
+{
+"word": "einmal,",
+"start": 18.505,
+"end": 19.028
+},
+{
+"word": "ist",
+"start": 19.103,
+"end": 19.178
+},
+{
+"word": "das",
+"start": 19.29,
+"end": 19.402
+},
+{
+"word": "doppelt",
+"start": 19.439,
+"end": 19.701
+},
+{
+"word": "so",
+"start": 19.776,
+"end": 19.85
+},
+{
+"word": "dick.",
+"start": 19.888,
+"end": 20.449
+}
+],
+"end": 20.436
+},
+{
+"id": "s8",
+"start": 20.436,
+"words": [
+{
+"word": "Sofort",
+"start": 20.486,
+"end": 20.897
+},
+{
+"word": "klappt",
+"start": 20.935,
+"end": 21.121
+},
+{
+"word": "eine",
+"start": 21.196,
+"end": 21.346
+},
+{
+"word": "Weiche",
+"start": 21.421,
+"end": 21.72
+},
+{
+"word": "um,",
+"start": 21.794,
+"end": 22.019
+}
+],
+"end": 22.081
+},
+{
+"id": "s9",
+"start": 22.081,
+"words": [
+{
+"word": "und",
+"start": 22.131,
+"end": 22.243
+},
+{
+"word": "beide",
+"start": 22.318,
+"end": 22.542
+},
+{
+"word": "landen",
+"start": 22.617,
+"end": 22.916
+},
+{
+"word": "im",
+"start": 22.991,
+"end": 23.065
+},
+{
+"word": "Extrafach.",
+"start": 23.14,
+"end": 24.037
+}
+],
+"end": 24.025
+},
+{
+"id": "s10",
+"start": 24.025,
+"words": [
+{
+"word": "Dann",
+"start": 24.075,
+"end": 24.262
+},
+{
+"word": "zieht",
+"start": 24.336,
+"end": 24.486
+},
+{
+"word": "er",
+"start": 24.561,
+"end": 24.636
+},
+{
+"word": "neu,",
+"start": 24.71,
+"end": 25.159
+},
+{
+"word": "diesmal",
+"start": 25.196,
+"end": 25.607
+},
+{
+"word": "nur",
+"start": 25.657,
+"end": 25.757
+},
+{
+"word": "einen.",
+"start": 25.832,
+"end": 26.505
+}
+],
+"end": 26.529
+},
+{
+"id": "s11",
+"start": 26.529,
+"words": [
+{
+"word": "Im",
+"start": 26.579,
+"end": 26.654
+},
+{
+"word": "selben",
+"start": 26.729,
+"end": 27.028
+},
+{
+"word": "Fach",
+"start": 27.103,
+"end": 27.252
+},
+{
+"word": "landet",
+"start": 27.327,
+"end": 27.626
+},
+{
+"word": "oft",
+"start": 27.738,
+"end": 27.85
+},
+{
+"word": "auch",
+"start": 27.888,
+"end": 28.0
+},
+{
+"word": "vergessenes",
+"start": 28.075,
+"end": 28.523
+},
+{
+"word": "Geld.",
+"start": 28.598,
+"end": 29.196
+}
+],
+"end": 29.184
+},
+{
+"id": "s12",
+"start": 29.184,
+"words": [
+{
+"word": "Geschenkt",
+"start": 29.234,
+"end": 29.794
+},
+{
+"word": "kriegst",
+"start": 29.869,
+"end": 30.093
+},
+{
+"word": "du",
+"start": 30.168,
+"end": 30.243
+},
+{
+"word": "hier",
+"start": 30.318,
+"end": 30.467
+},
+{
+"word": "höchstens",
+"start": 30.493,
+"end": 30.841
+},
+{
+"word": "die",
+"start": 30.916,
+"end": 30.991
+},
+{
+"word": "Quittung.",
+"start": 31.065,
+"end": 31.664
+}
+],
+"end": 32.114000000000004
+}
+]
+}

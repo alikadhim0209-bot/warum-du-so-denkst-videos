@@ -1,0 +1,539 @@
+{
+"dur": 31.216,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Dein",
+"start": 0.037,
+"end": 0.262
+},
+{
+"word": "Hund",
+"start": 0.336,
+"end": 0.636
+},
+{
+"word": "zerreißt",
+"start": 0.748,
+"end": 1.134
+},
+{
+"word": "deinen",
+"start": 1.184,
+"end": 1.383
+},
+{
+"word": "Fünfziger.",
+"start": 1.533,
+"end": 2.206
+}
+],
+"end": 2.3800000000000003
+},
+{
+"id": "s2",
+"start": 2.3800000000000003,
+"words": [
+{
+"word": "Ist",
+"start": 2.43,
+"end": 2.579
+},
+{
+"word": "der",
+"start": 2.654,
+"end": 2.729
+},
+{
+"word": "Schein",
+"start": 2.766,
+"end": 3.028
+},
+{
+"word": "jetzt",
+"start": 3.103,
+"end": 3.252
+},
+{
+"word": "wertlos?",
+"start": 3.327,
+"end": 4.224
+}
+],
+"end": 4.2490000000000006
+},
+{
+"id": "s3",
+"start": 4.2490000000000006,
+"words": [
+{
+"word": "Nein,",
+"start": 4.299,
+"end": 4.822
+},
+{
+"word": "es",
+"start": 4.935,
+"end": 5.047
+},
+{
+"word": "zählt",
+"start": 5.121,
+"end": 5.346
+},
+{
+"word": "die",
+"start": 5.383,
+"end": 5.421
+},
+{
+"word": "Fläche.",
+"start": 5.57,
+"end": 6.131
+}
+],
+"end": 6.268
+},
+{
+"id": "s4",
+"start": 6.268,
+"words": [
+{
+"word": "Hast",
+"start": 6.318,
+"end": 6.467
+},
+{
+"word": "du",
+"start": 6.542,
+"end": 6.617
+},
+{
+"word": "mehr",
+"start": 6.666,
+"end": 6.766
+},
+{
+"word": "als",
+"start": 6.841,
+"end": 6.991
+},
+{
+"word": "die",
+"start": 7.028,
+"end": 7.065
+},
+{
+"word": "Hälfte,",
+"start": 7.14,
+"end": 7.664
+}
+],
+"end": 7.688000000000001
+},
+{
+"id": "s5",
+"start": 7.688000000000001,
+"words": [
+{
+"word": "ersetzt",
+"start": 7.738,
+"end": 8.112
+},
+{
+"word": "dir",
+"start": 8.187,
+"end": 8.262
+},
+{
+"word": "die",
+"start": 8.299,
+"end": 8.336
+},
+{
+"word": "Bundesbank",
+"start": 8.411,
+"end": 8.935
+},
+{
+"word": "den",
+"start": 9.009,
+"end": 9.084
+},
+{
+"word": "vollen",
+"start": 9.234,
+"end": 9.533
+},
+{
+"word": "Wert.",
+"start": 9.57,
+"end": 10.206
+}
+],
+"end": 10.205
+},
+{
+"id": "s6",
+"start": 10.205,
+"words": [
+{
+"word": "Hast",
+"start": 10.255,
+"end": 10.355
+},
+{
+"word": "du",
+"start": 10.393,
+"end": 10.43
+},
+{
+"word": "nur",
+"start": 10.505,
+"end": 10.579
+},
+{
+"word": "die",
+"start": 10.654,
+"end": 10.729
+},
+{
+"word": "Hälfte",
+"start": 10.766,
+"end": 11.103
+},
+{
+"word": "oder",
+"start": 11.178,
+"end": 11.252
+},
+{
+"word": "weniger,",
+"start": 11.327,
+"end": 12.0
+},
+{
+"word": "gibt",
+"start": 12.05,
+"end": 12.15
+},
+{
+"word": "es",
+"start": 12.224,
+"end": 12.299
+},
+{
+"word": "nichts.",
+"start": 12.374,
+"end": 12.972
+}
+],
+"end": 12.997
+},
+{
+"id": "s7",
+"start": 12.997,
+"words": [
+{
+"word": "Außer",
+"start": 13.047,
+"end": 13.421
+},
+{
+"word": "du",
+"start": 13.495,
+"end": 13.57
+},
+{
+"word": "beweist,",
+"start": 13.645,
+"end": 14.056
+},
+{
+"word": "dass",
+"start": 14.093,
+"end": 14.168
+},
+{
+"word": "der",
+"start": 14.243,
+"end": 14.318
+},
+{
+"word": "Rest",
+"start": 14.393,
+"end": 14.617
+},
+{
+"word": "vernichtet",
+"start": 14.729,
+"end": 15.14
+},
+{
+"word": "ist.",
+"start": 15.29,
+"end": 15.589
+}
+],
+"end": 15.687999999999999
+},
+{
+"id": "s8",
+"start": 15.687999999999999,
+"words": [
+{
+"word": "Der",
+"start": 15.738,
+"end": 15.888
+},
+{
+"word": "Hund",
+"start": 15.963,
+"end": 16.112
+},
+{
+"word": "hat",
+"start": 16.187,
+"end": 16.262
+},
+{
+"word": "ihn",
+"start": 16.336,
+"end": 16.411
+},
+{
+"word": "gefressen?",
+"start": 16.486,
+"end": 17.234
+},
+{
+"word": "Das",
+"start": 17.346,
+"end": 17.458
+},
+{
+"word": "reicht",
+"start": 17.533,
+"end": 17.757
+},
+{
+"word": "als",
+"start": 17.832,
+"end": 17.907
+},
+{
+"word": "Beweis",
+"start": 17.981,
+"end": 18.355
+},
+{
+"word": "nicht.",
+"start": 18.393,
+"end": 18.953
+}
+],
+"end": 18.977999999999998
+},
+{
+"id": "s9",
+"start": 18.977999999999998,
+"words": [
+{
+"word": "Und",
+"start": 19.028,
+"end": 19.103
+},
+{
+"word": "wer",
+"start": 19.178,
+"end": 19.252
+},
+{
+"word": "Scheine",
+"start": 19.29,
+"end": 19.551
+},
+{
+"word": "mit",
+"start": 19.664,
+"end": 19.776
+},
+{
+"word": "Absicht",
+"start": 19.888,
+"end": 20.224
+},
+{
+"word": "zerreißt,",
+"start": 20.299,
+"end": 20.822
+},
+{
+"word": "geht",
+"start": 20.86,
+"end": 20.972
+},
+{
+"word": "normalerweise",
+"start": 21.047,
+"end": 21.72
+},
+{
+"word": "leer",
+"start": 21.757,
+"end": 21.944
+},
+{
+"word": "aus.",
+"start": 22.019,
+"end": 22.692
+}
+],
+"end": 22.679
+},
+{
+"id": "s10",
+"start": 22.679,
+"words": [
+{
+"word": "Mehr",
+"start": 22.729,
+"end": 22.916
+},
+{
+"word": "als",
+"start": 22.991,
+"end": 23.065
+},
+{
+"word": "die",
+"start": 23.14,
+"end": 23.215
+},
+{
+"word": "Hälfte",
+"start": 23.29,
+"end": 23.664
+},
+{
+"word": "hat",
+"start": 23.776,
+"end": 23.888
+},
+{
+"word": "immer",
+"start": 23.963,
+"end": 24.187
+},
+{
+"word": "nur",
+"start": 24.262,
+"end": 24.411
+},
+{
+"word": "einer.",
+"start": 24.486,
+"end": 25.084
+}
+],
+"end": 25.108999999999998
+},
+{
+"id": "s11",
+"start": 25.108999999999998,
+"words": [
+{
+"word": "So",
+"start": 25.159,
+"end": 25.234
+},
+{
+"word": "werden",
+"start": 25.308,
+"end": 25.607
+},
+{
+"word": "aus",
+"start": 25.682,
+"end": 25.757
+},
+{
+"word": "einem",
+"start": 25.832,
+"end": 25.981
+},
+{
+"word": "Schein",
+"start": 26.056,
+"end": 26.355
+},
+{
+"word": "nie",
+"start": 26.43,
+"end": 26.654
+},
+{
+"word": "zwei.",
+"start": 26.729,
+"end": 27.402
+}
+],
+"end": 27.389
+},
+{
+"id": "s12",
+"start": 27.389,
+"words": [
+{
+"word": "Blöd",
+"start": 27.439,
+"end": 27.701
+},
+{
+"word": "nur:",
+"start": 27.776,
+"end": 28.224
+},
+{
+"word": "Das",
+"start": 28.336,
+"end": 28.449
+},
+{
+"word": "größere",
+"start": 28.523,
+"end": 28.972
+},
+{
+"word": "Stück",
+"start": 29.047,
+"end": 29.271
+},
+{
+"word": "hat",
+"start": 29.346,
+"end": 29.57
+},
+{
+"word": "gerade",
+"start": 29.682,
+"end": 29.944
+},
+{
+"word": "der",
+"start": 30.019,
+"end": 30.093
+},
+{
+"word": "Hund.",
+"start": 30.168,
+"end": 30.766
+}
+],
+"end": 31.215999999999998
+}
+]
+}
