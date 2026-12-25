@@ -83,21 +83,27 @@
    "text": "Er verkauft ein Fahrrad, das ihm gar nicht gehört.",
    "ort": "heller Platz vor einfacher heller Hauswand",
    "bild": "Karim steht rechts neben einem türkisfarbenen Fahrrad (seitlich im Bild, Räder 70 cm, 1,75 m lang) und grinst. Am Lenker hängt ein weißes Pappschild '500 €' (20 x 14 cm).",
-   "bewegung": "Ab dem ersten Bild schwingt das Schild. Auf 'verkauft' klopft Karim auf den Sattel. Auf 'gar' dreht sich ein kleiner Schlüsselanhänger am Rahmen nach vorn: ein Schildchen mit dem Namen 'Ruth'. Karim deckt es schnell mit der Hand ab.",
+   "bewegung": "Ab dem ersten Bild schwingt das Schild. Auf 'verkauft' klopft Karim auf den Sattel. Auf 'gar' dreht sich unter dem Sattel ein rotes Schildchen nach vorn: 'Ruths Rad'. Karim deckt es mit der Hand ab.",
    "kamera": "Beginn nah auf Schild und Lenker, Fahrt seitlich zurück bis Karim im Bild ist, Ende nah auf 'Ruth'.",
    "sfx": [
     {
      "name": "papier_schwer",
-     "wort": 1,
+     "wort": 0,
      "sekunden": 0.6,
      "prompt": "cardboard sign swinging"
     },
     {
-     "name": "fahrradklingel",
-     "wort": 8,
-     "sekunden": 0.8,
-     "prompt": "single bright classic bicycle bell ring, close, dry",
-     "neu": true
+     "name": "dumpf_weich",
+     "wort": 1,
+     "versatz": 0.25,
+     "sekunden": 0.3,
+     "prompt": "pat on a leather saddle"
+    },
+    {
+     "name": "papier_schwer",
+     "wort": 6,
+     "sekunden": 0.4,
+     "prompt": "name tag turning over"
     }
    ]
   },
@@ -166,7 +172,7 @@
    "text": "Das gleiche Modell kostet nur noch dreihundert.",
    "ort": "einfaches helles Schaufenster",
    "bild": "Drei gleiche türkisfarbene Räder hintereinander in einer Reihe. Am vordersten das Schild '300 €'.",
-   "bewegung": "Auf 'gleiche' rollen die Räder nacheinander einen halben Meter vor und bleiben stehen. Auf 'dreihundert' klappt das Schild nach vorn, Karims Gesicht taucht hinter dem Sattel auf, Augenbrauen hoch.",
+   "bewegung": "Auf 'gleiche' rollen die Räder nacheinander einen halben Meter vor und bleiben stehen. Auf 'dreihundert' klappt das Schild nach vorn, Karim eilt von links hinter die Räder und strahlt.",
    "kamera": "Schräg an der Reihe entlang, Ende nah auf dem Schild.",
    "sfx": [
     {
@@ -202,7 +208,8 @@
      "wort": 6,
      "sekunden": 0.8,
      "prompt": "single bright classic bicycle bell ring",
-     "neu": true
+     "neu": true,
+     "versatz": 0.17
     }
    ]
   },
@@ -299,7 +306,7 @@
    "text": "Er aber muss das Rad zurückgeben, egal wie teuer.",
    "ort": "heller Platz vor einfacher heller Hauswand",
    "bild": "Karim links, rechts das türkise Rad auf einem kleinen runden Sockel, bewacht vom Klappschild '2.000 €'.",
-   "bewegung": "Auf 'zurückgeben' greift Karim nach dem Lenker, eine rote Samtkordel spannt sich davor. Auf 'teuer' klappt das Schild auf 5.000 und er dreht seine leeren Hosentaschen nach außen.",
+   "bewegung": "Auf 'zurückgeben' greift Karim nach dem Lenker, eine rote Samtkordel spannt sich davor. Auf 'teuer' klappt das Schild auf 5.000, er hält nur noch zwei Scheine und breitet ratlos die Hand aus.",
    "kamera": "Halbnah, leichte Untersicht, Schub auf das Schild.",
    "sfx": [
     {
@@ -321,7 +328,7 @@
    "text": "Nach oben gibt es keine Grenze.",
    "ort": "studio",
    "bild": "Das große Klappschild an der roten Schnur vor Himmelblau, unten klein Karim von hinten, Kopf im Nacken.",
-   "bewegung": "Auf 'oben' schießt das Schild samt drehender Ziffern senkrecht aus dem Bild. Die Kamera jagt hinterher, vorbei an drei Wölkchen, holt es aber nicht ein.",
+   "bewegung": "Auf 'oben' schießt das Schild samt drehender Ziffern senkrecht los. Die Kamera jagt hinterher, vorbei an Wolken; auf 'Grenze' verschwindet es endgültig nach oben.",
    "kamera": "Schnelle Fahrt nach oben, am Ende leichtes Zurückfallen.",
    "sfx": [
     {
@@ -357,7 +364,8 @@
      "wort": 8,
      "sekunden": 0.8,
      "prompt": "single bright classic bicycle bell ring",
-     "neu": true
+     "neu": true,
+     "versatz": 0.12
     }
    ]
   }
