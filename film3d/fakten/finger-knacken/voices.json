@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "ziehst",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "an",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "deinem",
+    "start": 0.68,
+    "end": 0.88
+   },
+   {
+    "text": "Finger,",
+    "start": 1.04,
+    "end": 1.68
+   },
+   {
+    "text": "und",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "es",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "knackt.",
+    "start": 2.08,
+    "end": 2.76
+   },
+   {
+    "text": "Da",
+    "start": 2.96,
+    "end": 3.12
+   },
+   {
+    "text": "bricht",
+    "start": 3.2,
+    "end": 3.52
+   },
+   {
+    "text": "nichts.",
+    "start": 3.56,
+    "end": 4.2
+   },
+   {
+    "text": "In",
+    "start": 4.4,
+    "end": 4.48
+   },
+   {
+    "text": "deinem",
+    "start": 4.52,
+    "end": 4.72
+   },
+   {
+    "text": "Gelenk",
+    "start": 4.8,
+    "end": 5.12
+   },
+   {
+    "text": "liegen",
+    "start": 5.2,
+    "end": 5.44
+   },
+   {
+    "text": "zwei",
+    "start": 5.52,
+    "end": 5.76
+   },
+   {
+    "text": "glatte",
+    "start": 5.84,
+    "end": 6.16
+   },
+   {
+    "text": "Knorpelflächen,",
+    "start": 6.24,
+    "end": 7.44
+   },
+   {
+    "text": "dazwischen",
+    "start": 7.52,
+    "end": 8
+   },
+   {
+    "text": "ein",
+    "start": 8.08,
+    "end": 8.24
+   },
+   {
+    "text": "dünner",
+    "start": 8.32,
+    "end": 8.56
+   },
+   {
+    "text": "Film",
+    "start": 8.64,
+    "end": 8.88
+   },
+   {
+    "text": "Gelenkflüssigkeit.",
+    "start": 8.92,
+    "end": 10.2
+   },
+   {
+    "text": "Darin",
+    "start": 10.4,
+    "end": 10.8
+   },
+   {
+    "text": "steckt",
+    "start": 10.88,
+    "end": 11.12
+   },
+   {
+    "text": "gelöstes",
+    "start": 11.2,
+    "end": 11.68
+   },
+   {
+    "text": "Gas.",
+    "start": 11.84,
+    "end": 12.44
+   },
+   {
+    "text": "Du",
+    "start": 12.64,
+    "end": 12.8
+   },
+   {
+    "text": "ziehst,",
+    "start": 12.96,
+    "end": 13.68
+   },
+   {
+    "text": "doch",
+    "start": 13.76,
+    "end": 13.84
+   },
+   {
+    "text": "die",
+    "start": 13.88,
+    "end": 13.92
+   },
+   {
+    "text": "Flächen",
+    "start": 14,
+    "end": 14.32
+   },
+   {
+    "text": "haften",
+    "start": 14.4,
+    "end": 14.72
+   },
+   {
+    "text": "noch.",
+    "start": 14.8,
+    "end": 15.12
+   },
+   {
+    "text": "Plötzlich",
+    "start": 15.44,
+    "end": 15.92
+   },
+   {
+    "text": "schnappen",
+    "start": 16.08,
+    "end": 16.4
+   },
+   {
+    "text": "sie",
+    "start": 16.48,
+    "end": 16.56
+   },
+   {
+    "text": "auseinander,",
+    "start": 16.68,
+    "end": 17.36
+   },
+   {
+    "text": "der",
+    "start": 17.4,
+    "end": 17.44
+   },
+   {
+    "text": "Druck",
+    "start": 17.52,
+    "end": 17.76
+   },
+   {
+    "text": "fällt,",
+    "start": 17.84,
+    "end": 18.32
+   },
+   {
+    "text": "und",
+    "start": 18.4,
+    "end": 18.48
+   },
+   {
+    "text": "eine",
+    "start": 18.56,
+    "end": 18.72
+   },
+   {
+    "text": "Gasblase",
+    "start": 18.8,
+    "end": 19.44
+   },
+   {
+    "text": "entsteht.",
+    "start": 19.52,
+    "end": 20
+   },
+   {
+    "text": "Genau",
+    "start": 20.32,
+    "end": 20.8
+   },
+   {
+    "text": "dabei",
+    "start": 20.88,
+    "end": 21.28
+   },
+   {
+    "text": "knackt",
+    "start": 21.36,
+    "end": 21.76
+   },
+   {
+    "text": "es.",
+    "start": 21.88,
+    "end": 22.2
+   },
+   {
+    "text": "Nochmal",
+    "start": 22.4,
+    "end": 22.88
+   },
+   {
+    "text": "klappt",
+    "start": 22.96,
+    "end": 23.2
+   },
+   {
+    "text": "es",
+    "start": 23.28,
+    "end": 23.36
+   },
+   {
+    "text": "erst",
+    "start": 23.4,
+    "end": 23.6
+   },
+   {
+    "text": "nach",
+    "start": 23.653,
+    "end": 23.76
+   },
+   {
+    "text": "etwa",
+    "start": 23.84,
+    "end": 24
+   },
+   {
+    "text": "zwanzig",
+    "start": 24.08,
+    "end": 24.4
+   },
+   {
+    "text": "Minuten.",
+    "start": 24.48,
+    "end": 25.24
+   },
+   {
+    "text": "Ein",
+    "start": 25.52,
+    "end": 25.68
+   },
+   {
+    "text": "Arzt",
+    "start": 25.76,
+    "end": 26.08
+   },
+   {
+    "text": "knackte",
+    "start": 26.16,
+    "end": 26.64
+   },
+   {
+    "text": "fünfzig",
+    "start": 26.68,
+    "end": 27.12
+   },
+   {
+    "text": "Jahre",
+    "start": 27.2,
+    "end": 27.44
+   },
+   {
+    "text": "lang",
+    "start": 27.56,
+    "end": 27.68
+   },
+   {
+    "text": "nur",
+    "start": 27.76,
+    "end": 27.92
+   },
+   {
+    "text": "mit",
+    "start": 28,
+    "end": 28.08
+   },
+   {
+    "text": "der",
+    "start": 28.16,
+    "end": 28.24
+   },
+   {
+    "text": "linken",
+    "start": 28.4,
+    "end": 28.64
+   },
+   {
+    "text": "Hand.",
+    "start": 28.72,
+    "end": 29.28
+   },
+   {
+    "text": "Arthritis",
+    "start": 29.36,
+    "end": 30
+   },
+   {
+    "text": "bekam",
+    "start": 30.08,
+    "end": 30.32
+   },
+   {
+    "text": "er",
+    "start": 30.4,
+    "end": 30.48
+   },
+   {
+    "text": "in",
+    "start": 30.56,
+    "end": 30.64
+   },
+   {
+    "text": "keiner",
+    "start": 30.72,
+    "end": 30.96
+   },
+   {
+    "text": "der",
+    "start": 31.04,
+    "end": 31.12
+   },
+   {
+    "text": "beiden",
+    "start": 31.16,
+    "end": 31.36
+   },
+   {
+    "text": "Hände.",
+    "start": 31.44,
+    "end": 32.16
+   },
+   {
+    "text": "Auch",
+    "start": 32.2,
+    "end": 32.4
+   },
+   {
+    "text": "größere",
+    "start": 32.48,
+    "end": 32.88
+   },
+   {
+    "text": "Studien",
+    "start": 32.96,
+    "end": 33.36
+   },
+   {
+    "text": "fanden",
+    "start": 33.4,
+    "end": 33.76
+   },
+   {
+    "text": "keinen",
+    "start": 33.8,
+    "end": 34
+   },
+   {
+    "text": "Zusammenhang.",
+    "start": 34.08,
+    "end": 35.12
+   },
+   {
+    "text": "Wer",
+    "start": 35.2,
+    "end": 35.28
+   },
+   {
+    "text": "neben",
+    "start": 35.36,
+    "end": 35.6
+   },
+   {
+    "text": "dir",
+    "start": 35.68,
+    "end": 35.76
+   },
+   {
+    "text": "sitzt,",
+    "start": 35.84,
+    "end": 36.4
+   },
+   {
+    "text": "leidet",
+    "start": 36.48,
+    "end": 36.8
+   },
+   {
+    "text": "trotzdem.",
+    "start": 36.84,
+    "end": 37.68
+   }
+  ]
+ }
+]

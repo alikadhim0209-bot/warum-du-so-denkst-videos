@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "liegst",
+    "start": 0.2,
+    "end": 0.4
+   },
+   {
+    "text": "im",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "Bett,",
+    "start": 0.64,
+    "end": 1.28
+   },
+   {
+    "text": "und",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "das",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "Summen",
+    "start": 1.68,
+    "end": 2.08
+   },
+   {
+    "text": "hört",
+    "start": 2.16,
+    "end": 2.4
+   },
+   {
+    "text": "plötzlich",
+    "start": 2.44,
+    "end": 2.88
+   },
+   {
+    "text": "auf.",
+    "start": 2.96,
+    "end": 3.6
+   },
+   {
+    "text": "Jetzt",
+    "start": 3.84,
+    "end": 4.16
+   },
+   {
+    "text": "sitzt",
+    "start": 4.2,
+    "end": 4.44
+   },
+   {
+    "text": "die",
+    "start": 4.48,
+    "end": 4.56
+   },
+   {
+    "text": "Mücke",
+    "start": 4.64,
+    "end": 4.96
+   },
+   {
+    "text": "auf",
+    "start": 5.04,
+    "end": 5.12
+   },
+   {
+    "text": "deinem",
+    "start": 5.2,
+    "end": 5.44
+   },
+   {
+    "text": "Arm.",
+    "start": 5.52,
+    "end": 6.04
+   },
+   {
+    "text": "Ihr",
+    "start": 6.24,
+    "end": 6.4
+   },
+   {
+    "text": "Rüssel",
+    "start": 6.44,
+    "end": 6.8
+   },
+   {
+    "text": "sieht",
+    "start": 6.88,
+    "end": 7.04
+   },
+   {
+    "text": "aus",
+    "start": 7.12,
+    "end": 7.36
+   },
+   {
+    "text": "wie",
+    "start": 7.44,
+    "end": 7.52
+   },
+   {
+    "text": "eine",
+    "start": 7.6,
+    "end": 7.76
+   },
+   {
+    "text": "Nadel.",
+    "start": 7.84,
+    "end": 8.52
+   },
+   {
+    "text": "Doch",
+    "start": 8.72,
+    "end": 8.88
+   },
+   {
+    "text": "das",
+    "start": 8.96,
+    "end": 9.04
+   },
+   {
+    "text": "ist",
+    "start": 9.12,
+    "end": 9.28
+   },
+   {
+    "text": "nur",
+    "start": 9.307,
+    "end": 9.36
+   },
+   {
+    "text": "die",
+    "start": 9.44,
+    "end": 9.52
+   },
+   {
+    "text": "Hülle.",
+    "start": 9.6,
+    "end": 10.24
+   },
+   {
+    "text": "Sie",
+    "start": 10.32,
+    "end": 10.4
+   },
+   {
+    "text": "biegt",
+    "start": 10.48,
+    "end": 10.64
+   },
+   {
+    "text": "sich",
+    "start": 10.72,
+    "end": 10.88
+   },
+   {
+    "text": "beim",
+    "start": 10.92,
+    "end": 11.12
+   },
+   {
+    "text": "Stich",
+    "start": 11.2,
+    "end": 11.44
+   },
+   {
+    "text": "zurück.",
+    "start": 11.52,
+    "end": 12.32
+   },
+   {
+    "text": "Darin",
+    "start": 12.36,
+    "end": 12.72
+   },
+   {
+    "text": "liegen",
+    "start": 12.8,
+    "end": 13.12
+   },
+   {
+    "text": "sechs",
+    "start": 13.16,
+    "end": 13.44
+   },
+   {
+    "text": "feine",
+    "start": 13.52,
+    "end": 13.76
+   },
+   {
+    "text": "Borsten.",
+    "start": 13.92,
+    "end": 14.8
+   },
+   {
+    "text": "Zwei",
+    "start": 14.88,
+    "end": 15.2
+   },
+   {
+    "text": "sägen",
+    "start": 15.36,
+    "end": 15.6
+   },
+   {
+    "text": "sich",
+    "start": 15.68,
+    "end": 15.84
+   },
+   {
+    "text": "mit",
+    "start": 15.96,
+    "end": 16.08
+   },
+   {
+    "text": "winzigen",
+    "start": 16.2,
+    "end": 16.64
+   },
+   {
+    "text": "Zähnen",
+    "start": 16.72,
+    "end": 17.2
+   },
+   {
+    "text": "in",
+    "start": 17.28,
+    "end": 17.36
+   },
+   {
+    "text": "deine",
+    "start": 17.4,
+    "end": 17.6
+   },
+   {
+    "text": "Haut.",
+    "start": 17.68,
+    "end": 18.32
+   },
+   {
+    "text": "Zwei",
+    "start": 18.4,
+    "end": 18.72
+   },
+   {
+    "text": "halten",
+    "start": 18.8,
+    "end": 19.12
+   },
+   {
+    "text": "das",
+    "start": 19.2,
+    "end": 19.28
+   },
+   {
+    "text": "Gewebe",
+    "start": 19.36,
+    "end": 19.76
+   },
+   {
+    "text": "auseinander.",
+    "start": 19.88,
+    "end": 20.8
+   },
+   {
+    "text": "Eine",
+    "start": 21,
+    "end": 21.2
+   },
+   {
+    "text": "tastet",
+    "start": 21.28,
+    "end": 21.68
+   },
+   {
+    "text": "nach",
+    "start": 21.733,
+    "end": 21.84
+   },
+   {
+    "text": "einem",
+    "start": 21.92,
+    "end": 22.08
+   },
+   {
+    "text": "Blutgefäß",
+    "start": 22.12,
+    "end": 22.88
+   },
+   {
+    "text": "und",
+    "start": 23,
+    "end": 23.12
+   },
+   {
+    "text": "trinkt.",
+    "start": 23.16,
+    "end": 23.92
+   },
+   {
+    "text": "Die",
+    "start": 24,
+    "end": 24.08
+   },
+   {
+    "text": "letzte",
+    "start": 24.2,
+    "end": 24.56
+   },
+   {
+    "text": "spuckt",
+    "start": 24.64,
+    "end": 24.96
+   },
+   {
+    "text": "Speichel",
+    "start": 25.08,
+    "end": 25.44
+   },
+   {
+    "text": "hinein,",
+    "start": 25.52,
+    "end": 26.08
+   },
+   {
+    "text": "damit",
+    "start": 26.16,
+    "end": 26.32
+   },
+   {
+    "text": "dein",
+    "start": 26.36,
+    "end": 26.48
+   },
+   {
+    "text": "Blut",
+    "start": 26.56,
+    "end": 26.8
+   },
+   {
+    "text": "flüssig",
+    "start": 26.88,
+    "end": 27.28
+   },
+   {
+    "text": "bleibt.",
+    "start": 27.36,
+    "end": 28
+   },
+   {
+    "text": "Darauf",
+    "start": 28.04,
+    "end": 28.48
+   },
+   {
+    "text": "reagiert",
+    "start": 28.56,
+    "end": 28.96
+   },
+   {
+    "text": "deine",
+    "start": 29,
+    "end": 29.2
+   },
+   {
+    "text": "Haut:",
+    "start": 29.28,
+    "end": 29.92
+   },
+   {
+    "text": "Sie",
+    "start": 30,
+    "end": 30.08
+   },
+   {
+    "text": "schwillt",
+    "start": 30.16,
+    "end": 30.48
+   },
+   {
+    "text": "an",
+    "start": 30.64,
+    "end": 30.8
+   },
+   {
+    "text": "und",
+    "start": 30.88,
+    "end": 30.96
+   },
+   {
+    "text": "juckt.",
+    "start": 31.04,
+    "end": 31.76
+   },
+   {
+    "text": "Du",
+    "start": 31.84,
+    "end": 31.92
+   },
+   {
+    "text": "kratzt.",
+    "start": 32,
+    "end": 32.8
+   },
+   {
+    "text": "Am",
+    "start": 32.92,
+    "end": 33.04
+   },
+   {
+    "text": "Ohr",
+    "start": 33.12,
+    "end": 33.36
+   },
+   {
+    "text": "summt",
+    "start": 33.44,
+    "end": 33.68
+   },
+   {
+    "text": "schon",
+    "start": 33.72,
+    "end": 33.92
+   },
+   {
+    "text": "die",
+    "start": 33.96,
+    "end": 34
+   },
+   {
+    "text": "Nächste.",
+    "start": 34.08,
+    "end": 34.8
+   }
+  ]
+ }
+]

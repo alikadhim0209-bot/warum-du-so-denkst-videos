@@ -228,6 +228,10 @@
    "note": "Die Tat: Jonas hält seinem Chef den Umschlag mit 500 Euro wieder hin. Der Chef ist baff.",
    "ohne": [
     "b_chair"
+   ],
+   "figur": [
+    0.95,
+    0.06
    ]
   },
   {
@@ -256,7 +260,11 @@
    ],
    "sfx": [],
    "note": "Rücksprung: derselbe Mann, kurz vorher, strahlt über das ganze Gesicht.",
-   "partner": "chef"
+   "partner": "chef",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s3",
@@ -265,7 +273,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -282,7 +290,8 @@
     }
    },
    "sfx": [],
-   "note": "Der Beweis für später: gleiche Arbeit, gleiche Zahl. Jonas 200, Lena 200."
+   "note": "Der Beweis für später: gleiche Arbeit, gleiche Zahl. Jonas 200, Lena 200.",
+   "text_y": 1490
   },
   {
    "id": "s4",
@@ -327,6 +336,10 @@
     ],
     2.3,
     5.6
+   ],
+   "figur": [
+    0.95,
+    0.06
    ]
   },
   {
@@ -399,7 +412,11 @@
    ],
    "sfx": [],
    "note": "Jonas ist ehrlich überrascht und glücklich. Fünfhundert Euro sind für ihn viel Geld.",
-   "partner": "chef"
+   "partner": "chef",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s7",
@@ -481,6 +498,11 @@
     ],
     2.55,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.95,
+    0.06
    ]
   },
   {
@@ -541,7 +563,8 @@
      "line": "l9",
      "word": 0,
      "prompt": "single dry stopwatch click",
-     "secs": 0.4
+     "secs": 0.4,
+     "at": 1.2
     }
    ],
    "note": "Eine Stoppuhr bleibt bei 00:11 stehen. So lange dauerte die Freude."
@@ -580,7 +603,11 @@
    ],
    "sfx": [],
    "note": "Das Lächeln ist weg. Jonas schaut von Lena zu Viktor und spricht ruhig, nicht laut.",
-   "partner": "chef"
+   "partner": "chef",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s11",
@@ -616,7 +643,11 @@
    ],
    "sfx": [],
    "note": "Viktor versteht das Problem nicht: Jonas hat doch mehr als vorher.",
-   "partner": "gast"
+   "partner": "gast",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s12",
@@ -686,7 +717,12 @@
    ],
    "sfx": [],
    "note": "Jonas hat den Umschlag in der Hand, schaut darauf, trifft eine Entscheidung und hält ihn Viktor hin. Wir sind wieder beim ersten Bild.",
-   "partner": "chef"
+   "partner": "chef",
+   "text_y": 1490,
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s13",
@@ -696,7 +732,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "raus",
+   "move": "ruhig",
    "insert": {
     "kind": "umschlag",
     "variant": "tag",
@@ -833,7 +869,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "links",
+   "move": "ruhig",
    "insert": {
     "kind": "umschlag",
     "variant": "tag",
@@ -904,7 +940,11 @@
     }
    ],
    "sfx": [],
-   "note": "Zurück im Büro: Viktor winkt ab. Er hält Jonas' Ärger für albern."
+   "note": "Zurück im Büro: Viktor winkt ab. Er hält Jonas' Ärger für albern.",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s18",
@@ -913,7 +953,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "tag",
@@ -977,7 +1017,11 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor strahlt genau wie Jonas vorhin und sagt sogar dasselbe Wort."
+   "note": "Viktor strahlt genau wie Jonas vorhin und sagt sogar dasselbe Wort.",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s20",
@@ -986,7 +1030,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "tag",
@@ -1051,7 +1095,11 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor starrt auf den Bildschirm und sagt empört fast denselben Satz wie Jonas vorhin."
+   "note": "Viktor starrt auf den Bildschirm und sagt empört fast denselben Satz wie Jonas vorhin.",
+   "figur": [
+    0.95,
+    0.06
+   ]
   },
   {
    "id": "s22",
@@ -1076,7 +1124,8 @@
      "line": "l25",
      "word": 0,
      "prompt": "single dry stopwatch click",
-     "secs": 0.4
+     "secs": 0.4,
+     "at": 1.2
     }
    ],
    "note": "Dieselbe Stoppuhr, wieder 00:11. Harter Schnitt zurück auf Jonas mit dem Umschlag."

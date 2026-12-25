@@ -1,0 +1,319 @@
+{
+ "slug": "aufzug-seil-reisst",
+ "title": "Was passiert, wenn das Aufzugseil reißt?",
+ "question": "Warum fällt ein Aufzug nicht ab, wenn alle Tragseile reißen?",
+ "description": "Ein Seilaufzug hängt meist an mehreren Stahlseilen. Reißen alle, lösen ein Fliehkraftregler und zwei Stahlkeile die Notbremse an den Führungsschienen aus.",
+ "hashtags": [
+  "#aufzug",
+  "#technik",
+  "#wissen",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "aufzug",
+  "aufzug seil reißt",
+  "fahrstuhl",
+  "fangvorrichtung",
+  "geschwindigkeitsbegrenzer",
+  "elisha otis",
+  "technik erklärt",
+  "3d animation",
+  "wie funktioniert",
+  "fakten"
+ ],
+ "first_comment": "Treppe oder Aufzug: Ab welchem Stockwerk gibst du auf?",
+ "cover_text": "Seil reißt!",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "What Happens If Elevator Cables Snap With This Technique?",
+   "views": 11519905,
+   "url": "https://www.youtube.com/watch?v=ctzGApeibmQ"
+  },
+  {
+   "title": "What If an Elevator Cable Snaps? #Elevator #Engineering",
+   "views": 246386,
+   "url": "https://www.youtube.com/watch?v=W_ip4M0978A"
+  },
+  {
+   "title": "Si se rompe el cable del ascensor, quédate adentro",
+   "views": 178428,
+   "url": "https://www.youtube.com/watch?v=6MObasotgx4"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Seilaufzüge hängen meist an mehreren Stahlseilen (vier bis acht), oft reicht schon eines.",
+   "url": "https://science.howstuffworks.com/science-vs-myth/everyday-myths/question730.htm",
+   "zitat": "between four and eight total ... just one cable is usually enough"
+  },
+  {
+   "aussage": "Ein eigenes Reglerseil ist an der Kabine befestigt und dreht oben im Schacht ein Rad. Bei Übergeschwindigkeit schwingen Fliehgewichte nach außen, greifen in Sperrzähne und stoppen den Regler.",
+   "url": "https://science.howstuffworks.com/transport/engines-equipment/elevator5.htm",
+   "zitat": "the hooked ends of the flyweights catch hold of ratchets mounted to a stationary cylinder surrounding the sheave. This works to stop the governor."
+  },
+  {
+   "aussage": "Steht das Reglerseil, zieht es die Keile (relativ zur fallenden Kabine) nach oben in eine sich verengende Führung, bis sie beide Seiten der Führungsschiene packen.",
+   "url": "https://arlweb.msha.gov/s&hinfo/paper7.htm",
+   "zitat": "When the governor rope is stopped, the safeties wedges are pulled upward along a tapered, flexible guide until they contact the elevator guide rails."
+  },
+  {
+   "aussage": "Der Regler löst mechanisch bei etwa 125 Prozent der Nenngeschwindigkeit aus, der Fall endet also früh (nur Hintergrund, wird nicht gesprochen).",
+   "url": "https://arlweb.msha.gov/s&hinfo/paper7.htm",
+   "zitat": "At approximately 125% of normal operating speed, the governor jaws trip"
+  },
+  {
+   "aussage": "Elisha Otis zeigte seine Sperre 1854 im New Yorker Crystal Palace.",
+   "url": "https://liftescalatorlibrary.org/paper_indexing/abstract_pages/00000465.html",
+   "zitat": "Lee E. Gray, A Brief History of Lift Safety Devices 1835-1935 (2021): Ratschen-Sperre, vorgeführt 1854 im New York Crystal Palace (sinngemäß)"
+  },
+  {
+   "aussage": "Otis stand selbst auf der Plattform, das Seil wurde gekappt, sie sackte nur wenige Zentimeter ab. TÜV NORD nennt '1853 oder 1854'; die Ausstellung eröffnete 1853, die Vorführungen sind für 1854 belegt.",
+   "url": "https://www.tuev-nord.de/de/wissen/explore/eine-kurze-geschichte-des-aufzugs/",
+   "zitat": "sackt der Aufzug ab, allerdings nur ein paar Zentimeter, dann bleibt die Plattform stecken"
+  },
+  {
+   "aussage": "Otis nutzte eine Wagenfeder, deren Enden bei Seilriss in gezahnte Schienen griffen (Aufbau für s9 bis s11).",
+   "url": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "zitat": "The heavy platform fell only a few inches before it was stopped by the safety device"
+  },
+  {
+   "aussage": "Datum und Werkzeug: Vorführung Ende Mai 1854; ASME und die Firma nennen eine Axt, eine alte Zeichnung zeigt ein Messer. Darum im Text nur \"kappen\".",
+   "url": "https://vtdigger.org/?p=447296",
+   "zitat": "a crowd gathered at the Crystal Palace on May 30, 1854 [...] the Otis Elevator Co. says it was an ax (Suchauszug, gekürzt)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du drückst auf die Zehn, und über dir reißt ein Seil.",
+   "ort": "studio",
+   "bild": "Aufzugkabine frontal aufgeschnitten (Vorderwand fehlt), hellblauer Hintergrund. Untere zwei Drittel: Lena steht darin, vor ihr das Tastenfeld mit Taste 10. Oberes Drittel: über dem Kabinendach laufen fünf graue Stahlseile nach oben, am mittleren stehen schon im ersten Bild einzelne gerissene Drähte ab.",
+   "bewegung": "Am mittleren Seil springen von Anfang an einzelne Drähte auf. Auf 'Zehn' drückt Lenas Finger, die Taste leuchtet orange. Auf 'reißt' springt das Seil ganz auf, beide Enden peitschen weg, die Kabine wackelt 2 cm, Lena schaut mit großen Augen hoch.",
+   "kamera": "Halbtotale, Lena und Seile gleichzeitig im Bild, langsam heran; auf 'reißt' schneller Schub nach oben zum Seil",
+   "sfx": [
+    {
+     "name": "taste",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "single elevator button click with soft chime, close"
+    },
+    {
+     "name": "seilriss",
+     "wort": 8,
+     "sekunden": 1.0,
+     "prompt": "thick steel cable snapping under tension with metallic whip crack"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Zum Glück hängt deine Kabine meist an mehreren.",
+   "ort": "studio",
+   "bild": "Blick schräg von oben auf Kabinendach und Seilaufhängung: vier gespannte Seile in einer Reihe, daneben der ausgefranste Stumpf des gerissenen.",
+   "bewegung": "Die Kabine pendelt aus und hängt ruhig. Auf 'mehreren' zittern die vier Seile nacheinander kurz wie Saiten.",
+   "kamera": "Nah, langsame Fahrt an den Seilen entlang",
+   "sfx": [
+    {
+     "name": "saiten",
+     "wort": 7,
+     "sekunden": 1.0,
+     "prompt": "four taut steel cables humming one after another, low metallic twang"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Reißen alle, sackt sie ab.",
+   "ort": "studio",
+   "bild": "Schacht seitlich aufgeschnitten, 9:16 hoch: Kabine in der Mitte, links und rechts Führungsschienen, daneben das dünne orange Extraseil als geschlossene Schleife.",
+   "bewegung": "Auf 'alle' reißen die vier Seile gleichzeitig, auf 'sackt' fällt die Kabine los, Stockwerksmarken ziehen nach oben vorbei.",
+   "kamera": "Totale, Kamera fällt etwas verzögert mit",
+   "sfx": [
+    {
+     "name": "vier_risse",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "four steel cables snapping almost at once, sharp metallic cracks"
+    },
+    {
+     "name": "fall",
+     "wort": 2,
+     "sekunden": 1.4,
+     "prompt": "heavy elevator cabin dropping, rushing air whoosh and rail rattle"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Ein dünnes Extraseil dreht dabei oben ein Rad.",
+   "ort": "studio",
+   "bild": "Reglerrad (Durchmesser 25 cm, gelb) im Schachtkopf, das orange Extraseil (6 mm) liegt in seiner Rille und führt nach unten zur Kabine.",
+   "bewegung": "Die Kabine unten zieht das Seil auf ihrer Seite nach unten, das Rad dreht sich in dieselbe Richtung und wird schneller.",
+   "kamera": "Startet unten an der Kabine, wo das Seil am Hebel sitzt, fährt am Seil hoch bis zum Rad",
+   "sfx": [
+    {
+     "name": "rad_dreht",
+     "wort": 3,
+     "sekunden": 1.6,
+     "prompt": "small metal pulley wheel spinning faster and faster, rising whir"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Läuft es zu schnell, klappen Gewichte heraus und blockieren es.",
+   "ort": "studio",
+   "bild": "Frontal ins offene Reglerrad: zwei rote sichelförmige Fliehgewichte mit Haken an der Radnabe, darum ein feststehender grauer Ring mit Innenzähnen.",
+   "bewegung": "Auf 'klappen' schwingen beide Gewichte nach außen, auf 'blockieren' haken sie in die Zähne, das Rad steht schlagartig, kurzes Nachzittern.",
+   "kamera": "Makro frontal, kleiner Ruck beim Einrasten",
+   "sfx": [
+    {
+     "name": "gewichte",
+     "wort": 4,
+     "sekunden": 0.5,
+     "prompt": "two metal weights swinging outward, quick metallic swish"
+    },
+    {
+     "name": "einrasten",
+     "wort": 8,
+     "sekunden": 0.6,
+     "prompt": "heavy ratchet locking hard, loud steel clunk"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Das Extraseil steht, die Kabine fällt weiter.",
+   "ort": "studio",
+   "bild": "Seitenansicht: links das straffe orange Extraseil mit weißer Markierung, rechts die fallende Kabine mit Hebel in Höhe des Kabinenbodens.",
+   "bewegung": "Die Markierung am Seil bleibt auf 'steht' unbewegt, die Kabine gleitet daneben weiter nach unten, weißer Pfeil nach unten.",
+   "kamera": "Halbnah, Kamera bleibt auf Höhe der Seilmarkierung stehen",
+   "sfx": [
+    {
+     "name": "seil_straff",
+     "wort": 2,
+     "sekunden": 0.6,
+     "prompt": "thin steel rope pulled taut, creaking tension"
+    },
+    {
+     "name": "rutschen",
+     "wort": 5,
+     "sekunden": 1.0,
+     "prompt": "metal cabin sliding down guide rails, rumbling"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "So zieht es einen Hebel hoch,",
+   "ort": "studio",
+   "bild": "Nah auf den gelben Hebel am Kabinenrahmen, das Extraseil ist an seinem Ende angeklemmt, eine Stange führt zu den zwei Stahlkeilen.",
+   "bewegung": "Auf 'Hebel' kippt das Hebelende nach oben (gegenüber der Kabine), die Stange schiebt die Keile nach oben.",
+   "kamera": "Nah, leichte Bewegung mit dem Hebel nach oben",
+   "sfx": [
+    {
+     "name": "hebel",
+     "wort": 4,
+     "sekunden": 0.5,
+     "prompt": "solid steel lever swinging up with a mechanical clack"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "und Stahlkeile klemmen sich an die Schienen.",
+   "ort": "studio",
+   "bild": "Fangvorrichtung längs aufgeschnitten: T-Schiene in der Mitte, links und rechts je ein roter Stahlkeil in einem Gehäuse, dessen Führung nach oben enger wird.",
+   "bewegung": "Die Keile laufen im Gehäuse nach oben und dabei zur Schiene hin. Auf 'klemmen' packen sie den Steg von beiden Seiten, Funken, die Kabine rutscht noch ein Stück und steht.",
+   "kamera": "Makro-Schnittbild, langsam näher, beim Stopp kurzes Wackeln",
+   "sfx": [
+    {
+     "name": "bremse",
+     "wort": 2,
+     "sekunden": 1.5,
+     "prompt": "steel wedges clamping onto rail, screeching metal brake ending in a heavy stop"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Achtzehnhundertvierundfünfzig zeigte Elisha Otis in New York seine Fangbremse.",
+   "ort": "helle Ausstellungshalle aus Glas und Eisenbögen",
+   "bild": "Viktor als Otis (dunkler Gehrock, Zylinder, Bart) auf einer offenen Holzplattform zwischen zwei gezahnten Holzschienen, hoch über dem Boden. Über ihm der Querbalken mit der Blattfeder, an der ein einziges gespanntes Hanfseil zieht.",
+   "bewegung": "Die Plattform schwankt leicht am Seil, auf 'Otis' legt er stolz eine Hand an den Zylinder, auf 'Fangbremse' zeigt er nach oben auf die Feder am Querbalken.",
+   "kamera": "Untersicht, langsame Fahrt nach oben",
+   "sfx": [
+    {
+     "name": "halle",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "large 19th century exhibition hall ambience, murmuring crowd, creaking wooden hoist"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Er ließ das Seil kappen",
+   "ort": "helle Ausstellungshalle aus Glas und Eisenbögen",
+   "bild": "Makro auf das gespannte Hanfseil (4 cm dick) oberhalb der Plattform, eine Axtklinge ragt von rechts ins Bild. Keine Person sichtbar.",
+   "bewegung": "Auf 'kappen' schlägt die Klinge durch, die Fasern springen auf, das untere Ende fällt weg.",
+   "kamera": "Ganz nah, kurzer Ruck beim Schlag",
+   "sfx": [
+    {
+     "name": "axt",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "axe chopping through thick taut rope, fibers snapping"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "und fiel nur ein paar Zentimeter.",
+   "ort": "helle Ausstellungshalle aus Glas und Eisenbögen",
+   "bild": "Ganze Plattform frontal: Viktor als Otis steht darauf, über ihm der Querbalken mit der Blattfeder, deren Enden vor den Zahnschienen links und rechts sitzen. Vom Balken hängt das lose Seilende.",
+   "bewegung": "Auf 'fiel' entspannt sich die Feder, ihre Enden schnappen nach außen in die Zähne, die Plattform fällt eine Zahnteilung (8 cm) und steht. Sein Zylinder hüpft hoch und landet schief wieder auf dem Kopf, er schaut stolz.",
+   "kamera": "Halbtotale, fällt mit der Plattform mit und stoppt hart, danach kleiner Schub auf Federende und Zähne",
+   "sfx": [
+    {
+     "name": "feder",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "leaf spring releasing and iron pawls catching wooden ratchet teeth, loud clack"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Nur gegen Fahrstuhlmusik hilft bis heute nichts.",
+   "ort": "studio",
+   "bild": "Wieder die aufgeschnittene Kabine aus Einstellung eins, an allen fünf Seilen. Lena steht neben dem Tastenfeld, oben ein kleiner Lautsprecher mit wippenden Notenzeichen. Ganz am Ende steht am mittleren Seil wieder ein Draht ab.",
+   "bewegung": "Auf 'Fahrstuhlmusik' hüpfen Noten aus dem Lautsprecher, Lena verzieht das Gesicht. Auf 'nichts' hebt sie den Finger zur Taste 10: exakt die Anfangshaltung von Einstellung eins.",
+   "kamera": "Gleicher Ausschnitt wie der Anfang von Einstellung eins, sehr langsamer Schub, nahtlose Schleife",
+   "sfx": [
+    {
+     "name": "fahrstuhlmusik",
+     "wort": 2,
+     "sekunden": 2.0,
+     "prompt": "cheesy soft bossa nova elevator music from a tiny speaker"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Maße ohne Quellenhinweis sind übliche Baumaße für das Modell und werden im Film nicht behauptet.",
+  "Aufzugkabine: innen 1,10 m breit, 1,40 m tief, 2,20 m hoch, Vorderwand per Boolean offen, Stahlrahmen (oberer und unterer Träger, zwei Seitenholme), Rollenführungen, Tastenfeld mit Taste 10 (30 mm), kleiner Deckenlautsprecher",
+  "Fünf Tragseile: je 10 mm, als verdrillte Kurven (6 Litzen), 40 mm Abstand; Variante gerissen mit ausgefransten Drähten",
+  "Aufzugschacht als Schnitt: 1,8 m x 1,9 m, drei Stockwerke zu je 3 m sichtbar, Stockwerksmarken",
+  "Zwei Führungsschienen als T-Profil: Fuß 89 mm, Höhe 62 mm, Steg 16 mm; der Steg zeigt zur Kabine",
+  "Geschwindigkeitsbegrenzer: Rillenrad 250 mm Durchmesser, 40 mm breit, zwei sichelförmige Fliehgewichte je 90 mm auf Drehbolzen, feststehender Ring mit Innenverzahnung (12 Zähne), Halterung",
+  "Reglerseil: 6 mm, geschlossene Schleife über das Rad oben und eine Spannrolle (250 mm) in der Grube, an der Kabine am Hebel festgeklemmt",
+  "Fangvorrichtung am unteren Kabinenrahmen: Gehäuse 200 x 120 x 200 mm, nach oben enger werdende Führung (etwa 8 Grad), zwei Keile 130 mm hoch, unten 35 mm, oben 17 mm dick, breites Ende unten, geriffelte Fläche zur Schiene; Hebel 250 mm mit Zugstange. Keile bewegen sich relativ zur Kabine NACH OBEN",
+  "Otis-Plattform von 1854: Holzplattform 2 x 2 m mit Querbalken auf zwei Pfosten (2,2 m), zwei Zahnschienen aus Holz (Zahnteilung 80 mm), Blattfeder 1,6 m mit Eisenenden; unter Seilzug mittig hochgebogen, Enden eingezogen, ohne Seil flach, Enden in den Zähnen; Hanfseil 40 mm, Axt",
+  "Ausstellungshalle: Eisenbögen und Glasflächen, unscharf, ohne Schriftzüge",
+  "Lena (Einstellung 1 und 12), Viktor mit Gehrock, Zylinder und Bart (Einstellung 9 und 11, Zylinder als eigenes Teil)"
+ ],
+ "gegenpruefung": "Direktes Öffnen der Seiten war gesperrt; gegengeprüft mit einer zweiten, unabhängigen Websuche. Seilzahl, Regler mit Fliehgewichten, Keile an den Schienen und Otis 1854 bestätigt. Otis hatte eine Feder mit Zahnschienen, keinen Fliehkraftregler: Text nennt deshalb nur \"seine Fangbremse\"."
+}

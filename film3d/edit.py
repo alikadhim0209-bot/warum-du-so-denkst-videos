@@ -122,7 +122,10 @@ def captions(e):
     """groups of 1-3 words: [(start, end, text, who)]"""
     G = []
     for l in e['lines']:
-        w = e['T']['lines'][l['id']]['words']; cur = []
+        w = []; cur = []
+        for q in e['T']['lines'][l['id']]['words']:          # a lone "…" or dash stays with the word before it
+            if w and not re.search(r'\w', q['word']): w[-1] = dict(w[-1], word=w[-1]['word']+q['word'], end=q['end'])
+            else: w.append(q)
         for i, q in enumerate(w):
             cur.append(q); tx = ' '.join(z['word'] for z in cur); last = i == len(w)-1
             if last or len(cur) == 3 or len(tx) > 13 or re.search(r'[.,!?:…]$', q['word']) or len(tx)+len(w[i+1]['word']) > 17: G.append([cur[0]['start'], q['end'], tx, l['who']]); cur = []
@@ -173,7 +176,7 @@ def final(slug, strict=True):
             if not nm: continue
             fp = f"{SF}/{nm}.mp3"
             if not os.path.exists(fp): print('Geräusch fehlt:', q['name']); continue
-            y = rd(fp); y = y/(np.abs(y).max()+1e-6)*.34*q.get('gain', 1.); w = T['lines'][q['line']]['words'] if q.get('line') else None; t = w[min(q.get('word', 0) or 0, len(w)-1)]['start'] if w else a+.05; mx = int(max(q.get('secs', 2), .4)*SR*1.3); y = y[:mx].copy(); f = min(len(y)//3, int(.15*SR)); y[-f:] *= np.linspace(1, 0, f); i = int(t*SR); y = y[:max(0, n-i)]; X[i:i+len(y)] += y[:, None]
+            y = rd(fp); y = y/(np.abs(y).max()+1e-6)*.34*q.get('gain', 1.); w = T['lines'][q['line']]['words'] if q.get('line') else None; t = w[min(q.get('word', 0) or 0, len(w)-1)]['start'] if w else a+.05; t = a+q['at'] if 'at' in q else t; mx = int(max(q.get('secs', 2), .4)*SR*1.3); y = y[:mx].copy(); f = min(len(y)//3, int(.15*SR)); y[-f:] *= np.linspace(1, 0, f); i = int(t*SR); y = y[:max(0, n-i)]; X[i:i+len(y)] += y[:, None]
     wr(f'{W}/{slug}/mix.wav', X/max(1, np.abs(X).max()*1.02)); pic = f'{W}/{slug}/pic.mp4'; mp = f'{o}/{slug}.mp4'
     subprocess.check_call(f'ffmpeg -v error -y -i "{pic}" -i "{W}/{slug}/mix.wav" -af "loudnorm=I=-14:TP=-3:LRA=9,aresample={SR}" -c:v libx264 -preset slow -crf 22 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -shortest "{mp}"', shell=True)
     subprocess.check_call(f'ffmpeg -v error -y -i "{mp}" -vf "fps=2,scale=216:-1,tile=12x11" -frames:v 1 "{o}/sheet.jpg"', shell=True); print('->', mp, round(os.path.getsize(mp)/1e6, 1), 'MB'); print(subprocess.run(f'ffmpeg -hide_banner -i "{mp}" -af ebur128 -f null - 2>&1 | tail -8', shell=True, capture_output=True, text=True).stdout)
