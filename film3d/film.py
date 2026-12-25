@@ -80,6 +80,11 @@ def grade(sc, s, exp):
     k, x = S_GRADE.get((s['set'], s['variant'])) or GRADE.get(s['variant'], (6500, 0)); v = sc.view_settings; v.use_white_balance = True; v.white_balance_temperature = k; v.white_balance_tint = 10; return exp+x
 S_GRADE = {}
 # ---------------------------------------------------------------- plates
+def see_through(o):
+    """glass panes and the like"""
+    ms = [m.material for m in o.material_slots if m.material] if hasattr(o, 'material_slots') else []
+    def g(m): return any((n.type == 'BSDF_PRINCIPLED' and n.inputs['Transmission Weight'].default_value > .4) or n.type in ('BSDF_GLASS', 'BSDF_TRANSPARENT') for n in m.node_tree.nodes) if m.node_tree else False
+    return bool(ms) and all(g(m) for m in ms)
 def is_near(o, s): return not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', []))     # obj['marks']: near only for these marks
 def ghost(key, mark):
     """rough invisible body that throws the actor's shadow into the plate"""
@@ -124,7 +129,7 @@ def plates(e, only, res=720, spp=24):
                     for g in ghosts: g.hide_render = True
                     r = sc.render; sc.camera = po; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.resolution_x, r.resolution_y = 768, 384; sc.cycles.samples = 24; r.filepath = f'{W}/plates/pano_{pk}.exr'
                     t = time.time(); bpy.ops.render.render(write_still=True); r.image_settings.file_format = 'PNG'; sc.camera = cam; print('pano', round(time.time()-t), 's', flush=True)
-            json.dump(dict(cam=[list(c[0]), list(c[1]), c[2], c[3], list(c[4])], exposure=exp, near=near and nf or None, marks={n: list(v) for n, v in S['marks'].items()}, pano=pano_key(s)), open(f'{W}/plates/{k}.json', 'w'))
+            json.dump(dict(hid=[o.name for o in hid], cam=[list(c[0]), list(c[1]), c[2], c[3], list(c[4])], exposure=exp, near=near and nf or None, marks={n: list(v) for n, v in S['marks'].items()}, pano=pano_key(s)), open(f'{W}/plates/{k}.json', 'w'))
             for o in hid: o.visible_camera = True; o.hide_viewport = False
             for g in ghosts: bpy.data.objects.remove(g)
 # ---------------------------------------------------------------- actors
@@ -174,6 +179,12 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             for o in dst.objects:
                 if 'mw' not in o or not is_near(o, s): continue          # without mw: prototypes of scattered goods
                 sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
+        if s['type'] == 'totale' or s.get('size') == 'halbtotal':       # furniture between camera and actor cuts him out (camera only, no influence on the light)
+            old = set(sc.objects); build_set(s)
+            for o in list(sc.objects):
+                if o in old: continue
+                if o.type == 'LIGHT' or o.type == 'CAMERA' or o.get('near') or o.name in P.get('hid', []) or see_through(o): bpy.data.objects.remove(o); continue
+                o.is_holdout = True; o.visible_diffuse = o.visible_glossy = o.visible_transmission = o.visible_shadow = o.visible_volume_scatter = False
         w = bpy.data.worlds.new('env'); w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); en = n.new('ShaderNodeTexEnvironment'); en.image = bpy.data.images.load(f"{W}/plates/pano_{P['pano']}.exr"); w.node_tree.links.new(en.outputs[0], bg.inputs[0]); sc.world = w
         m = importlib.import_module('set_'+s['set'])
         for k, h in H.items():
