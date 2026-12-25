@@ -126,7 +126,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
     for s in e['shots']:
         if s['type'] == 'insert' or not s.get('actors') or (only and s['id'] not in only): continue
         P = json.load(open(f'{W}/plates/{key_of(s)}.json')); od = out or f"{W}/{e['slug']}/{s['id']}"; os.makedirs(od, exist_ok=True); f0, f1 = frames(e, s); N = f1-f0
-        st = 6 if s['type'] == 'totale' else step; todo = fr if fr is not None else list(range(0, N+st, st)); 
+        st = 6 if s['type'] == 'totale' else step; todo = [N//2-N//2 % 2] if fr == 'mid' else fr if fr is not None else list(range(0, N+st, st)); 
         if fr is None and not FORCE: todo = [f for f in todo if not os.path.exists(f'{od}/{f:04d}.png')]
         if not todo: continue
         t = time.time(); common.reset(); sc = bpy.context.scene; sc.render.fps = FPS; H = {}; M = {k: tuple(v) for k, v in P['marks'].items()}
@@ -194,7 +194,7 @@ if __name__ == '__main__':
         print('unique plates', len({key_of(s) for s in e['shots'] if s['type'] != 'insert'}), 'animated frames', sum((frames(e, s)[1]-frames(e, s)[0])//2 for s in e['shots'] if s['type'] == 'actor'))
     elif mode == 'plates': plates(e, only, **{k: int(v) for k, v in O.items()})
     elif mode == 'inserts': inserts(e, only, **{k: int(v) for k, v in O.items()})
-    elif mode == 'actors': fr = O.pop('frames', None); actors(e, only, fr=[int(x) for x in fr.split(',')] if fr else None, **{k: int(v) for k, v in O.items()})
+    elif mode == 'actors': fr = O.pop('frames', None); actors(e, only, fr='mid' if fr == 'mid' else [int(x) for x in fr.split(',')] if fr else None, **{k: int(v) for k, v in O.items()})
     elif mode == 'still':
         s = next(x for x in e['shots'] if x['id'] == only[0]); f = int(only[1]) if len(only) > 1 else (frames(e, s)[1]-frames(e, s)[0])//2; o = f'{ROOT}/out/{slug}'; os.makedirs(o, exist_ok=True); plates(e, only[:1], res=540, spp=24)
         if s.get('actors'): actors(e, only[:1], fr=[f], out=f'{o}/_layer')
