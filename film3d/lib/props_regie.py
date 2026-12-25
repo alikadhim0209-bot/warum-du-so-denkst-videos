@@ -427,17 +427,43 @@ def _(S, d):
         sz = groesse(im, .150); o = p.papier(im, sz, curl=.0, wave=.0012); o.matrix_world = Matrix.Translation((x, -.004, 0)) @ Matrix.Rotation(math.radians(1 if x < 0 else -1), 4, 'Y'); o['bw'], o['bh'] = sz; bpy.context.view_layer.update(); o.matrix_world.translation.z -= ecke(o, .5, .5).z; bpy.context.view_layer.update(); s = 1 if sd == 'R' else -1; c = ecke(o, .5+s*.18, 1.02); q = lambda a, b: (c.x+s*a, -.0125, c.z+b); hand({2: q(-.006, .016), 3: q(.014, .022), 4: q(.033, .014), 1: q(-.018, -.034)}, (c.x+s*.052, -.050, c.z-.135), (-s*.16, .12, 1), (0, 1, .1), wer(S, d, 'lena'), side=sd, arm=.34, curl={5: (0, 16, 18, 10)})
     kam(S, (0, -.01, -.002), .335, 2, -4, 80, .03)
 # --- papa
+def echter_mantel(S, key, teile, haken, farbe=None, breit=.86, tief=.50, dreh=0.):
+    """the simulated street coat of an actor without the actor, arms hanging, pressed flat against the wall (y=0); haken = where the collar hangs"""
+    import actors, cast, motion; C = actors.CAST[key]; alt = set(bpy.data.objects); h = cast.build_body(key); h.key, h.outfit, h.sit, h.seat, h.cloth_fuzz = key, 'strasse', False, .46, 0.; o = C['outfits']['strasse']
+    if callable(o): o(h, False)
+    else: actors.dress_with(h, o)
+    cast.pose_member(h); motion.set_pose(h, 'steht_frei', 1); bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); neu = []
+    for q in [q for q in bpy.data.objects if q not in alt and q.type == 'MESH' and any(q.name.startswith(key+'_'+t) for t in teile)]:
+        e = q.evaluated_get(dg); m = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg); m.transform(e.matrix_world); neu.append(bpy.data.objects.new('haengt_'+q.name, m))
+    for q in [q for q in bpy.data.objects if q not in alt and q not in neu]: bpy.data.objects.remove(q)
+    V = np.concatenate([p.bounds(q) if False else np.array([v.co for v in q.data.vertices]) for q in neu]); hals = V[V[:, 2] > V[:, 2].max()-.05]; cx = (hals[:, 0].min()+hals[:, 0].max())/2; top = V[:, 2].max(); T = Matrix.Translation(haken) @ Matrix.Rotation(math.radians(dreh), 4, 'Y') @ Matrix.Diagonal((breit, tief, 1, 1)) @ Matrix.Translation((-cx, -V[:, 1].max(), -top))
+    for q in neu:
+        S.col.objects.link(q); q.data.transform(T)
+        if farbe and 'coat' in q.name or farbe and 'pocket' in q.name or farbe and 'hood' in q.name: q.data.materials.clear(); q.data.materials.append(farbe)
+    print('Mantel', key, [q.name for q in neu], flush=True); return neu
+def _haken(S, x, z):
+    b = MB(1); st = D.steel(); D.sph(b, (x, -.024, z+.016), .011, st); b.tube([(x, 0, z), (x, -.022, z-.004), (x, -.032, z+.004), (x, -.030, z+.018)], .0045, st, 14); D.lathe(b, [(0, .0), (.016, 0), (.016, .004), (0, .005)], (x, -.021, z), st); b.obj('haken', S.col)
+def gross_tisch(S):
+    """deeper table top: no dark edge at the upper border of the picture"""
+    for o in [o for o in S.col.objects if o.name.startswith('tisch')]: bpy.data.objects.remove(o)
+    getattr(S, 'o_'+S.ort)(1.1)
 @rez(PA+'s4')
-def _(S, d): a = D.ding('mantel_haengend', farbe='#e3b51e', kapuze=True, nass=True, L=.60, B=.36, kind='regen'); a.location = (-.215, -.002, .34); m = D.ding('mantel_haengend', L=.92, B=.46); m.location = (.185, -.002, .40); b = MB(1); b.box((0, -.010, .36), (.95, .02, .09), p.wood('eiche'), bevel=.004); b.obj('leiste', S.col); a.location.y -= .02; m.location.y -= .02; kam(S, (-.01, -.05, .015), .86, 2, -7, 60, .02)
+def _(S, d):
+    gelb = p.pbr('regenjacke', '#e0ac12', .20, coat=.8, var=.05, rvar=.05, bump=.06, bscale=90)
+    a = echter_mantel(S, 'emil', ('coat', 'pocket', 'band', 'buttons', 'zip', 'collar_coat'), (-.235, -.022, .315), gelb, breit=.92, dreh=1.5); echter_mantel(S, 'karim', ('coat', 'lapels', 'pocket', 'buttons'), (.185, -.022, .385), breit=.80, dreh=-1.)
+    b = MB(1); b.box((0, -.010, .36), (1.4, .02, .09), p.wood('eiche'), bevel=.004); b.obj('leiste', S.col); _haken(S, -.235, .330); _haken(S, .185, .395)
+    k = next(q for q in a if 'coat' in q.name); g = np.random.default_rng(4); n = [v for v in k.data.vertices if v.normal.y < -.25]; dr = p.glass('tropfen', (1, 1, 1)); b = MB(1)
+    for i in g.choice(len(n), min(len(n), 330), replace=False): v = n[i]; r = .0011+.0030*g.random()**2.5; D.sph(b, tuple(v.co+v.normal*r*.25), r, dr, 12, 8, sq=(1, .6, 1.3))
+    b.obj('tropfen', S.col); kam(S, (-.01, -.05, -.03), .97, 2, -7, 60, .02)
 @rez(PA+'s9', VE+'s2')
 def _(S, d): im = neu(d['img']); o = blatt(S, im, .21, d, yaw=-3, fold=[(.34, 9), (.67, 9)], deko=False); a = ecke(o, .5, 0); u = D.ding('kuvert', w=.20, h=.10, knick=.8, offen=True); lay(u, a.x+.015, a.y+.050, 0, yaw=9, flat=False)
 @rez(PA+'s13')
-def _(S, d): ding('nudeln', -.010, .03, fuellung='halb', yaw=0); ding('gabel', -.135, .02, .012, yaw=-12); hand({1: (.098, -.062, .026), 2: (.126, -.018, .012), 3: (.122, -.036, .008), 4: (.110, -.052, .006)}, (.170, -.150, .040), (-.45, .88, -.10), (-.62, .10, -.75), wer(S, d, 'emil'), curl={5: (0, 40, 50, 30)}); kam(S, (.0, .005, .012), .325, 52, 0, 85, .06)
+def _(S, d): gross_tisch(S); ding('nudeln', -.010, .03, fuellung='halb', yaw=0); ding('gabel', -.135, .02, .012, yaw=-12); hand({1: (.098, -.062, .026), 2: (.126, -.018, .012), 3: (.122, -.036, .008), 4: (.110, -.052, .006)}, (.170, -.150, .040), (-.45, .88, -.10), (-.62, .10, -.75), wer(S, d, 'emil'), curl={5: (0, 40, 50, 30)}); kam(S, (.0, .005, .012), .325, 52, 0, 85, .06)
 @rez(PA+'s18')
-def _(S, d): ding('nudeln', -.150, .10); ding('nudeln', .150, .10, seed=2); im = graphic('brief', text='KÜNDIGUNG\nWir beenden Ihr\nArbeitsverhältnis.', handschrift=False); o = p.papier(im, groesse(im, .215), fold=[(.34, 9), (.67, 9)]); lay(o, .0, -.235, yaw=-3); dampf(S, ((-.15, .03), (.15, .03))); kam(S, (0, -.085, .012), .49, 55, 0, 70, .02)
+def _(S, d): gross_tisch(S); ding('nudeln', -.150, .10); ding('nudeln', .150, .10, seed=2); im = graphic('brief', text='KÜNDIGUNG\nWir beenden Ihr\nArbeitsverhältnis.', handschrift=False); o = p.papier(im, groesse(im, .215), fold=[(.34, 9), (.67, 9)]); lay(o, .0, -.235, yaw=-3); dampf(S, ((-.15, .03), (.15, .03))); kam(S, (0, -.085, .012), .49, 55, 0, 70, .02)
 def dampf(S, pt): return
 @rez(PA+'s20')
-def _(S, d): ding('nudeln', -.142, .06, fuellung='leer'); ding('nudeln', .142, .06, fuellung='leer', seed=2); ding('gabel', -.120, .055, .012, yaw=28); ding('gabel', .165, .055, .012, yaw=-22); b = MB(1); p.slab(b, .148, .21, .006, .003, .001, p.pbr('heft', '#2f6aa0', .5), c=(0, -.165, .003), rot=rz(-6) @ rx(-90)); im = graphic('karte', text='Deutsch\nEmil', stil='kind', w=1500, h=900, rand=False); p.plane_img(b, .10, .060, .002, p.imgmat(im, 'karte'), (.003, -.130, .0064), rz(-6) @ rx(-90)); b.obj('heft', S.col); kam(S, (0, -.030, .012), .47, 55, 0, 70, .02)
+def _(S, d): gross_tisch(S); ding('nudeln', -.142, .06, fuellung='leer'); ding('nudeln', .142, .06, fuellung='leer', seed=2); ding('gabel', -.120, .055, .012, yaw=28); ding('gabel', .165, .055, .012, yaw=-22); b = MB(1); p.slab(b, .148, .21, .006, .003, .001, p.pbr('heft', '#2f6aa0', .5), c=(0, -.165, .003), rot=rz(-6) @ rx(-90)); im = graphic('karte', text='Deutsch\nEmil', stil='kind', w=1500, h=900, rand=False); p.plane_img(b, .10, .060, .002, p.imgmat(im, 'karte'), (.003, -.130, .0064), rz(-6) @ rx(-90)); b.obj('heft', S.col); kam(S, (0, -.030, .012), .47, 55, 0, 70, .02)
 @rez(PA+'s1', PA+'s11', PA+'s22')
 def _(S, d): b_schulheft(S, d)
 # --- reichster mann
