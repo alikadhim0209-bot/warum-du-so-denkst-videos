@@ -8,7 +8,7 @@ module.exports = (S, T) => {
   const brandt = (k, o = {}) => A(k, 'brandt', BRP, -110, { emo: 'calm', arms: H.TASCHEN, talk: false, ...o });
   const AMHEFT = [.1, .5, 'grip', 0, 'front', undefined, .3];
   const edda = (k, { ort, ...o } = {}) => A(k, 'edda', ort || EDP, -100, { emo: 'neutral', arms: { [RE]: [.3, .74, 'grip', 0, 'front', undefined, .95], [LI]: AMHEFT }, sp: { heft: 1 }, ...o });
-  const POM = { [RE]: [-.08, .5, 'grip', 0, 'front', undefined, .62] };
+  const POM = { [RE]: [.12, .1, 'grip', 0, 'front', undefined, .7] };
   const du = (k, { ball, ...o } = {}) => { const r = H.sitz(k, 'du14s', PL.ST.DU, { leucht: 'torwart', emo: 'smile', arms: { ...POM, [LI]: RUHT }, hold: { [RE]: H.halt('du14s', 'e8_pommes', { y: -8 }) }, ...o }); if (ball) H.an(k, r, 'links', 'e8_ball', { dy: -24 }); return r; };
   const papa = (k, o = {}) => H.sitz(k, 'papaj', PL.ST.PAPA, { emo: 'calm', blick: -96, ...o });
   const sonne = k => k.screen(c => { c.globalCompositeOperation = 'soft-light'; H.schein(c, 0, 260, 1300, '#ffc04a', .95); }); // tiefe Sonne von links
@@ -47,7 +47,7 @@ module.exports = (S, T) => {
   const reihe = (k, d, p, o = {}) => TA.fans(k, { reihen: [11, 12, 13, 14], von: 0, bis: 14, vorn: [{ welt: PL.ST.DU.welt, fn: () => du(k, d) }, { welt: PL.ST.PAPA.welt, fn: () => papa(k, p) }, ...(o.dazu || [])], ...o });
   Z(5, 'ST.reihe', k => { reihe(k, { look: [[0, .2, 0], [1, -.2, 0]] }, { look: [-.3, 0] }); }, { mood: 'froehlich', scharf: [4, 4] });
   const iss = (t, u = .55) => ({ [RE]: [[0, POM[RE]]], ...POM, [LI]: RUHT });
-  Z([5, 'Reihe'], 'ST.reihen', k => { const f = { art: 'eine' }; reihe(k, { hold: { [RE]: H.halt('du14s', 'e8_pommes', { y: -8 }), [LI]: H.halt('du14s', 'e8_pommes', f) }, arms: [[0, { ...POM, [LI]: [.1, .4, 'grip', 0, 'front', undefined, .6] }], [.12, { ...POM, [LI]: [-.36, -.14, 'grip', 0, 'front', undefined, .5] }]], talk: .2 + .2 * Math.sin(k.t * 14), look: [.3, .1] }, {}); k.sfx('munch', .3, .35); }, { scharf: [3, 5] });
+  Z([5, 'Reihe'], 'ST.reihen', k => { const f = { art: 'eine' }; reihe(k, { hold: { [RE]: H.halt('du14s', 'e8_pommes', { y: -8 }), [LI]: H.halt('du14s', 'e8_pommes', f) }, arms: [[0, { ...POM, [LI]: [.1, .4, 'grip', 0, 'front', undefined, .6] }], [.12, { ...POM, [LI]: [-.3, -.2, 'grip', 0, 'front', undefined, .5] }]], talk: .2 + .2 * Math.sin(k.t * 14), look: [.3, .1] }, {}); k.sfx('munch', .3, .35); }, { scharf: [3, 5] });
   Z([5, 'neben'], 'ST.reihe', k => { reihe(k, { look: [.3, 0], talk: .12 + .12 * Math.sin(k.t * 12) }, { pitch: [[.3, 0], [.5, .35], [.75, 0], [1, .3], [1.25, 0]], emo: 'proud' }); }, { weg: [.7, 1, 'lin'], scharf: [4, 4], cam: [1000, 540, 1.12] });
 
   // ---------- Z6 und Z7: links gefangen ----------
