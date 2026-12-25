@@ -210,6 +210,23 @@ def finger(f, h, nr, P, r, farbe, na):
         for j in range(6): p = a*7 + j; NT += [(p, p+1, p+7), (p+1, p+8, p+7)]
     N = np.array(N); f.dazu('finger', Teil(N, np.array(NT), np.array(NC), np.tile(kw, (len(N), 1)), {f'griff{nr}': beug(N, np.repeat(ku, 7)) - N}, kante=.3))
 
+def buendchen(f, farbe, K=28):   # Aermelabschluss, der bis ans Handgelenk reicht: keine schwarze Luecke zwischen Aermel und Hand
+    haut = f.V; stoff = np.vstack([t.V for t in f.teile['kleidung']])
+    for s in ('Left', 'Right'):
+        a, h = f.g(s + 'ForeArm'), f.g(s + 'Hand'); L = np.linalg.norm(h - a); e = (h - a)/L; u = np.cross(e, [0, 0, 1.]); u /= np.linalg.norm(u); q = np.cross(e, u); wi = np.arange(K)/K*2*np.pi
+        def ring(P, m, b, plus):
+            d = P - a; x = d @ e; o = d - np.outer(x, e); P2 = np.stack([o @ u, o @ q], 1); ok = (abs(x - m) < b) & (np.linalg.norm(P2, axis=1) < 1.1); P2 = P2[ok]; c = (P2.min(0) + P2.max(0))/2; r = np.array([((P2 - c) @ [np.cos(w), np.sin(w)]).max() for w in wi]); return c, r + plus
+        d = stoff - a; x = d @ e; nah = np.linalg.norm(d - np.outer(x, e), axis=1) < 1.1; ende = x[nah & (x > L*.6) & (x < L*1.5)].max(); c0, r0 = ring(stoff, ende - .10, .14, -.012); c1, r1 = ring(haut, ende + .12, .12, .030); V = []; W = []
+        for m, k, dr, gh in ((ende - .16, 0, 0, 0), (ende - .01, 0, 0, .1), (ende + .06, .55, .02, .3), (ende + .15, .95, .02, .6), (ende + .20, 1, .0, .75), (ende + .19, 1, -.05, .75)):
+            c = c0 + (c1 - c0)*k; r = r0 + (r1 - r0)*k + dr
+            for w, rr in zip(wi, r): V.append(a + e*m + u*(c[0] + rr*np.cos(w)) + q*(c[1] + rr*np.sin(w))); W.append(f.nur(s + 'ForeArm')*(1 - gh) + f.nur(s + 'Hand')*gh)
+        T = []; n = len(V)//K
+        for i in range(n - 1):
+            for k in range(K): A = i*K + k; B = i*K + (k + 1) % K; T += [(A, B, A + K), (B, B + K, A + K)]
+        V = np.array(V); T = np.array(T); nn = np.cross(V[T[0][1]] - V[T[0][0]], V[T[0][2]] - V[T[0][0]])
+        if nn @ (V[T[0][0]] - (a + e*(ende - .16) + u*c0[0] + q*c0[1])) < 0: T = T[:, ::-1]
+        f.dazu('kleidung', Teil(V, T, np.tile(hexc(farbe), (len(V), 1)), np.array(W), kante=.6)); print('Buendchen', s, round(ende/L, 3), r0.mean().round(3), r1.mean().round(3))
+
 def flicken(t):   # ein kleines Loch bleibt im Netz: schmaler Streifen gleicher Farbe direkt dahinter
     V = np.asarray(t.V); y0, y1 = V[:, 1].min(), V[:, 1].max(); ys = np.linspace(y0 + .25*(y1 - y0), y1 - .16*(y1 - y0), 40); nv = []; nt = []; ix = []; n = len(V)
     for i, y in enumerate(ys):
@@ -249,7 +266,7 @@ def dritter():
         U = np.linspace(0, 1, 16); G = [K.p(np.radians(a0 + (a1 - a0)*u), np.radians(e0 + (4 - e0)*u), .022 + .012*np.sin(u*9 + i)) for u in U]; q = G[-1]; ri = K.richt(np.radians(a1), 0); G += [q + np.array([.04*np.sin(u*5 + i), -fall*u, 0])*hs + ri*hs*(.05*np.sin(u*3) - .02) for u in np.linspace(.08, 1, 12)]
         v, t = rohr(G, hs*rng.uniform(.014, .030)*np.r_[np.linspace(.4, 1, 6), np.ones(14), np.linspace(1, .15, 8)], 5); HV.append(v); HT.append(t + o); HC.append(np.tile(hexc('#2b2723')*rng.uniform(.7, 1.3), (len(v), 1))); o += len(v)
     f.an('Head', (np.vstack(HV), np.vstack(HT), np.vstack(HC)), name='haare', kante=.2)
-    f.kleid('toigo_male_suit_tie_and_jacket', ['#22242b', '#5a1f24', '#a9b4c4'], 3); schlips(f); f.kleid('shoes03', ['#0f0e11'])
+    f.kleid('toigo_male_suit_tie_and_jacket', ['#22242b', '#5a1f24', '#a9b4c4'], 3); schlips(f); buendchen(f, '#22242b'); f.kleid('shoes03', ['#0f0e11'])
     # Nase eingefallen: Haut darueber glattgezogen
     V0 = _fig.base()[0]; g = np.clip(1.6 - np.sqrt((V0[:, 0]/.17)**2 + ((V0[:, 1] - 6.98)/.16)**2), 0, 1)*(V0[:, 2] > 1.0); TT = _fig.koerper(); E_ = np.unique(np.sort(np.vstack([TT[:, [0, 1]], TT[:, [1, 2]], TT[:, [2, 0]]]), 1), axis=0); dg = np.zeros(len(V0)); np.add.at(dg, E_.ravel(), 1)
     for _ in range(160): A = np.zeros_like(f.V); np.add.at(A, E_[:, 0], f.V[E_[:, 1]]); np.add.at(A, E_[:, 1], f.V[E_[:, 0]]); f.V = f.V + (A/np.maximum(dg, 1)[:, None] - f.V)*(g*.8)[:, None]
