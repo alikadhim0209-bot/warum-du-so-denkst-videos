@@ -706,7 +706,11 @@
    "sfx": [],
    "note": "Der eine Satz. Emil sagt ihn ganz ruhig und ernst. Danach kurz Stille auf seinem Gesicht.",
    "partner": "tisch1_b",
-   "wandbild": "kreis"
+   "wandbild": "kreis",
+   "figur": [
+    0.92,
+    0.05
+   ]
   },
   {
    "id": "s13",
