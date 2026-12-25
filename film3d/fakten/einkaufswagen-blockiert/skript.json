@@ -168,6 +168,18 @@
    "kamera": "Von der Parkfläche in einem Zug seitlich an die Schnittkante.",
    "sfx": [
     {
+     "name": "whoosh",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "block slides away"
+    },
+    {
+     "name": "ablegen_weich",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "strip settles into groove"
+    },
+    {
      "name": "druck_welle",
      "wort": 6,
      "sekunden": 0.9,
@@ -294,6 +306,12 @@
    "kamera": "Bodennah vor dem Rad, Kamera steigt mit dem Turm nach oben.",
    "sfx": [
     {
+     "name": "muenze_rollt",
+     "wort": 0,
+     "sekunden": 1.0,
+     "prompt": "coin rolls and falls over"
+    },
+    {
      "name": "stahl_schlag",
      "wort": 4,
      "sekunden": 0.4,
@@ -311,7 +329,7 @@
    "id": "s10",
    "text": "Du hast nur eine Münze hineingesteckt.",
    "ort": "supermarkt-parkplatz",
-   "bild": "Münzschloss am Griff, längs aufgeschnitten: graues Kästchen (9 x 5 x 3 cm), darin ein Schieber, eine Feder und der Schlüssel der Kette vom Vorderwagen. Eine einzelne Münze zwischen zwei Fingern.",
+   "bild": "Münzschloss am Griff, längs aufgeschnitten: Kasten, roter Schieber, Sperrstift mit Feder, Schlüssel mit Kette. Ein Zeigefinger schiebt die Münze über die Schiene hinein.",
    "bewegung": "Auf 'Münze' drückt der Finger sie in den Schieber. Auf 'hineingesteckt' springt hinten der Schlüssel samt Kette heraus.",
    "kamera": "Makro auf das Schloss, leichte Kreisfahrt.",
    "sfx": [
@@ -334,7 +352,7 @@
    "text": "Für einen Euro gehört er dir eben nur bis hierhin.",
    "ort": "supermarkt-parkplatz",
    "bild": "Totale tief am Boden: der Wagen steht mit dem Vorderrad genau auf dem dunklen Streifen am Gehweg. Jonas dahinter, bis zur Hüfte, eine Orange rollt über die Linie davon.",
-   "bewegung": "Auf 'Euro' schaut er auf die Münze im Schloss, auf 'hierhin' zeigt sein Finger auf die Linie am Boden. Er drückt den Griff noch einmal, der Boden setzt sich in Bewegung wie zu Beginn von s1.",
+   "bewegung": "Auf 'Euro' schaut er auf die Münze im Schloss, auf 'gehört' zeigt sein Finger auf die Linie am Boden, auf 'hierhin' ist die Kamera beim Rad auf dem Streifen. Er stößt noch einmal, der Wagen ruckt nur.",
    "kamera": "Vom Wagen hinunter auf das Rad, Endausschnitt gleich dem Anfang von s1.",
    "sfx": [
     {
@@ -344,10 +362,11 @@
      "prompt": "single coin clink"
     },
     {
-     "name": "rad_surrt",
+     "name": "ruetteln",
      "wort": 9,
-     "sekunden": 0.6,
-     "prompt": "cart wheels starting to rattle"
+     "versatz": 0.75,
+     "sekunden": 0.5,
+     "prompt": "locked cart is pushed once more"
     }
    ]
   }
