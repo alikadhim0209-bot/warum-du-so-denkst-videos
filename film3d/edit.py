@@ -109,7 +109,7 @@ def shot_frames(e, s, strict=False):
         im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
         if layers:
             l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp, hy*1.25, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); im = im*(1-al)+l[..., :3]
-        if s.get('grade'):          # shot["grade"] = [brightness, warmth], e.g. [1.4, .12]: lifts the finished picture without a new render
+        if s.get('grade') and s['grade'][0] < 1000:          # shot["grade"] = [brightness, warmth], e.g. [1.4, .12]: lifts the finished picture without a new render
             g, wm = s['grade']; im = 255*(np.clip(im, 0, 255)/255)**(1/g)*np.float32([1-wm, 1, 1+wm*.6])
         im = np.clip(im, 0, 255); sm = cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(sm-190, 0, 65), (0, 0), 9), (OW, OH)); im = im+bl*.35
         sh = cv2.GaussianBlur(im, (0, 0), 1.6); im = im+(im-sh)*.45; gr = cv2.resize(rng.normal(0, 1, (960, 540)).astype('f4'), (OW, OH), interpolation=cv2.INTER_LINEAR); im = im*vig+(gr*2.3)[..., None]; yield np.clip(im, 0, 255).astype('u1')
@@ -171,7 +171,7 @@ def final(slug, strict=True):
             if not os.path.exists(fp): print('Geräusch fehlt:', q['name']); continue
             y = rd(fp); y = y/(np.abs(y).max()+1e-6)*.34*q.get('gain', 1.); w = T['lines'][q['line']]['words'] if q.get('line') else None; t = w[min(q.get('word', 0) or 0, len(w)-1)]['start'] if w else a+.05; mx = int(max(q.get('secs', 2), .4)*SR*1.3); y = y[:mx].copy(); f = min(len(y)//3, int(.15*SR)); y[-f:] *= np.linspace(1, 0, f); i = int(t*SR); y = y[:max(0, n-i)]; X[i:i+len(y)] += y[:, None]
     wr(f'{W}/{slug}/mix.wav', X/max(1, np.abs(X).max()*1.02)); pic = f'{W}/{slug}/pic.mp4'; mp = f'{o}/{slug}.mp4'
-    subprocess.check_call(f'ffmpeg -v error -y -i "{pic}" -i "{W}/{slug}/mix.wav" -af "loudnorm=I=-14:TP=-1.2:LRA=9,aresample={SR}" -c:v libx264 -preset slow -crf 22 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart -shortest "{mp}"', shell=True)
+    subprocess.check_call(f'ffmpeg -v error -y -i "{pic}" -i "{W}/{slug}/mix.wav" -af "loudnorm=I=-14:TP=-3:LRA=9,aresample={SR}" -c:v libx264 -preset slow -crf 22 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -shortest "{mp}"', shell=True)
     subprocess.check_call(f'ffmpeg -v error -y -i "{mp}" -vf "fps=2,scale=216:-1,tile=12x11" -frames:v 1 "{o}/sheet.jpg"', shell=True); print('->', mp, round(os.path.getsize(mp)/1e6, 1), 'MB'); print(subprocess.run(f'ffmpeg -hide_banner -i "{mp}" -af ebur128 -f null - 2>&1 | tail -8', shell=True, capture_output=True, text=True).stdout)
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=') for a in sys.argv[1:] if '=' in a); st = O.get('strict', '0') == '1'
