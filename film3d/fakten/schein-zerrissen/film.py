@@ -357,7 +357,7 @@ def s5(t):
         q = float(glatt(-3, 11, f)); w = -.150+.222*q+zieh(f)+.26*float(glatt(16, 21, f))+(y-MITTE); return x-.098, w, ZT+.0012+.0012*np.sin(x*60+y*40+1)+.0010+ab_(w)
     A.lauf(al)
     def ne(f, x, y):
-        q = 1-float(glatt(19, 25, f)); r = float(glatt(v-2, v+10, f)); sp = (f-v)*.06; u = x-NB/2; w = y-MITTE; a = math.radians(1+75*r); bi = .010*r*np.cos(u*20+.4)*math.cos((f-v)*.25); dY = w*math.cos(a)+bi; dZ = w*math.sin(a); g = math.radians(-9*r+7*r*math.sin(sp*1.6)); X, dY = u*math.cos(g)-dY*math.sin(g), u*math.sin(g)+dY*math.cos(g); Y = .072+zieh(f)*(f >= 19)+.10*(f < 19)+.26*q-.22*r+dY; return X, Y, ZT+.0030+.0008*np.sin(x*50)+(.105*r)+dZ+ab_(Y)
+        q = 1-float(glatt(19, 25, f)); r = float(glatt(v-2, v+10, f)); sp = (f-v)*.06; u = x-NB/2; w = y-MITTE; a = math.radians(1+75*r); bi = .010*r*np.cos(u*20+.4)*math.cos((f-v)*.25); dY = w*math.cos(a)+bi; dZ = w*math.sin(a); g = math.radians(-9*r+7*r*math.sin(sp*1.6)); X, dY = u*math.cos(g)-dY*math.sin(g), u*math.sin(g)+dY*math.cos(g); Y = .072+zieh(f)*(f >= 19)+.10*(f < 19)+.26*q-.22*r+dY; return X, Y, ZT+.0030+.0008*np.sin(x*50)+(.165*r)+dZ+ab_(Y)
     N.lauf(ne)
     for f in range(1, t.N+1):
         for g in G: g.location = (0, zieh(f), .010*float(1-glatt(1, 9, f))+.004*float(glatt(v-3, v+3, f))); g.keyframe_insert('location', frame=f)
