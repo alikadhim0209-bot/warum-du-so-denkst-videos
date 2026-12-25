@@ -17,7 +17,7 @@ _JONAS = dict(
       # long straight nose with a small bump, narrow bridge
       'nose/nose-hump': .26, 'nose/nose-scale-vert': .12, 'nose/nose-width1': -.12, 'nose/nose-width2': -.10, 'nose/nose-width3': -.08, 'nose/nose-point': .10, 'nose/nose-point-width': -.12, 'nose/nose-volume': -.10, 'nose/nose-flaring': -.05, 'nose/nose-scale-depth': .04, 'nose/nose-septumangle': .05, 'nose/nose-trans-in': .03,
       'mouth/mouth-scale-horiz': .26, 'mouth/mouth-upperlip-volume': -.02, 'mouth/mouth-upperlip-height': .02, 'mouth/mouth-lowerlip-volume': .16, 'mouth/mouth-cupidsbow': .20, 'mouth/mouth-philtrum-volume': .15, 'mouth/mouth-laugh-lines': .20, 'mouth/mouth-dimples': .25, 'mouth/mouth-trans-in': .05,
-      'ears/l-ear-wing': .30, 'ears/r-ear-wing': .16, 'ears/l-ear-lobe': -.10, 'ears/r-ear-lobe': -.05, 'ears/l-ear-scale': .06, 'ears/r-ear-scale': .10,
+      'ears/l-ear-wing': -.48, 'ears/r-ear-wing': -.54, 'ears/l-ear-lobe': -.10, 'ears/r-ear-lobe': -.05, 'ears/l-ear-scale': .06, 'ears/r-ear-scale': .10,
       'neck/neck-scale-horiz': -.18, 'neck/neck-scale-vert': .12, 'torso/torso-vshape': .10, 'stomach/stomach-tone': .10, 'armslegs/l-hand-fingers-length': .08, 'armslegs/r-hand-fingers-length': .08},
     expression={'mouth-corner-puller': .42, 'mouth-retraction': .06, 'eye-left-slit': .10, 'eye-right-slit': .16, 'eyebrows-left-up': .06, 'eyebrows-right-up': .14, 'eyebrows-left-inner-up': .20, 'eyebrows-right-inner-up': .24, 'nose-right-elevation': .04},
     skin='young_caucasian_male', eyes='green', brows='eyebrow008', lashes='eyelashes01',
@@ -48,7 +48,7 @@ _VIKTOR = dict(
       # strong, fleshy, slightly aquiline nose
       'nose/nose-hump': .48, 'nose/nose-scale-vert': .06, 'nose/nose-scale-depth': .12, 'nose/nose-scale-horiz': .14, 'nose/nose-width1': .22, 'nose/nose-width2': .26, 'nose/nose-width3': .30, 'nose/nose-point': -.12, 'nose/nose-point-width': .45, 'nose/nose-volume': .25, 'nose/nose-flaring': .22, 'nose/nose-septumangle': -.20, 'nose/nose-base': -.10,
       'mouth/mouth-scale-horiz': .28, 'mouth/mouth-upperlip-volume': -.38, 'mouth/mouth-upperlip-height': -.30, 'mouth/mouth-lowerlip-volume': -.08, 'mouth/mouth-angles': -.18, 'mouth/mouth-laugh-lines': .75, 'mouth/mouth-philtrum-volume': -.05, 'mouth/mouth-trans-in': .04,
-      'ears/l-ear-scale': .30, 'ears/r-ear-scale': .24, 'ears/l-ear-lobe': .60, 'ears/r-ear-lobe': .50, 'ears/l-ear-wing': .05, 'ears/r-ear-wing': .20,
+      'ears/l-ear-scale': -.10, 'ears/r-ear-scale': -.14, 'ears/l-ear-lobe': .24, 'ears/r-ear-lobe': .18, 'ears/l-ear-wing': -.52, 'ears/r-ear-wing': -.42,
       'neck/neck-scale-horiz': .28, 'neck/neck-scale-vert': -.12, 'stomach/stomach-tone': -.45, 'stomach/stomach-pregnant': .24, 'torso/torso-scale-horiz': .10, 'armslegs/l-hand-scale': .10, 'armslegs/r-hand-scale': .10, 'armslegs/l-hand-fingers-diameter': .20, 'armslegs/r-hand-fingers-diameter': .20},
     expression={'mouth-corner-puller': .16, 'mouth-compression': .12, 'eye-left-slit': .16, 'eye-right-slit': .22, 'eyebrows-left-down': .10, 'eyebrows-right-down': .04, 'eyebrows-left-inner-up': .10, 'eyebrows-right-inner-up': .14, 'eyebrows-right-up': .08},
     skin='old_caucasian_male', eyes='grey', brows='eyebrow008', lashes='eyelashes01',
@@ -63,7 +63,8 @@ _VIKTOR_LOOK = dict(
     hair=dict(style='short_side', color='darkbrown', grey=.62, seed=9, density=1.6, hairline='boss', thin=.08, top=.044, back=.6, sweep=-1, side=.013, tex=.7, vol=.9, fade=0),
     brows=dict(color='black', grey=.30, thickness=1.6, density=1.5, length=1.2, seed=3), lashes=dict(length=.65), fuzz=1)
 
-import hair as _H
+import hair as _H, ohren as _O
+_O.einhaengen()                                                    # soft sideburns, no strands on the ears
 import numpy as _np
 _H.HAIRLINES['boss'] = [(a[0], .55*b+.45*_np.interp(a[0], [q[0] for q in _H.HAIRLINES['male']], [q[1] for q in _H.HAIRLINES['male']])) for a in _H.HAIRLINES['old'] for b in [a[1]]]      # moderately receding
 CAST_EXTRA = dict(jonas=dict(build=_JONAS, look=_JONAS_LOOK, default='drinnen'), viktor=dict(build=_VIKTOR, look=_VIKTOR_LOOK, default='anzug'))

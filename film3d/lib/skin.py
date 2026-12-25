@@ -21,6 +21,8 @@ import human as _H
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cache', 'skin')
 U0, V0, UW, VH = .636, .144, .364, .680          # head island crop in UV space
 VERSION = 1
+BAKE = 2                                         # raise when the painted head maps must be rebuilt everywhere
+SRC = open(os.path.abspath(__file__)).read()     # read once at import: a running render must not store old maps under the key of a newer file
 
 
 # ------------------------------------------------------------------ human.py workaround
@@ -247,12 +249,46 @@ def bake_body(skin, tone):
     return fn
 
 
+# ears: hair ends around them (image units s = distance from the face midline, u = from the crown down, same as hair.py); outside = no scalp dots
+_HAAR_SEITE = np.array([(60, 600), (60, 770), (80, 789), (90, 803), (98, 816), (107, 829), (114, 836), (123, 838), (130, 832), (139, 818), (150, 807), (168, 804), (184, 809), (195, 826), (202, 848), (209, 870), (223, 889), (250, 902), (300, 907), (420, 908), (420, 600)], 'f8')
+_ohr = {}
+def ear_maps(res=3072):
+    """(ear 0..1, occlusion 0..1, distance inside the side hairline in image units) per texel of the head maps; the two ears of the canonical head"""
+    if res in _ohr: return _ohr[res]
+    import cv2; from scipy.spatial import cKDTree; from mathutils.bvhtree import BVHTree
+    fn = os.path.join(CACHE, f'ohr_{VERSION}_{BAKE}_{res}.npz')
+    if not os.path.exists(fn):
+        c = canon(res); P, mask, mm = c['pos'], c['mask'], float(c['mm']); h, w = mask.shape; D = np.zeros((19158, 3)); [_add_target(D, 'ears/l-ear-'+n, 1.) for n in ('wing-incr', 'flap-incr')]; Q = topo()['Q'][:13380]
+        fl = (np.abs(D[:13380]).max(1) > 6e-3).astype('f4'); near = (Q[:, 0] > .03) & (np.abs(Q[:, 1]+.04) < .06) & (np.abs(Q[:, 2]-.712) < .06); t = cKDTree(Q[near]); fn_ = fl[near]; q = 4; p = P[::q, ::q]; hh, ww = p.shape[:2]
+        A = np.abs(p)*[1, 0, 0]+p*[0, 1, 1]; box = (A[..., 0] > .045) & (np.abs(A[..., 1]+.04) < .045) & (np.abs(A[..., 2]-.712) < .045) & mask[::q, ::q]; ear = np.zeros((hh, ww), 'f4'); yy, xx = np.nonzero(box)
+        d, k = t.query(A[yy, xx], k=4); wt = 1/(d+3e-4)**2; ear[yy, xx] = (fn_[k]*wt).sum(1)/wt.sum(1); ear = cv2.GaussianBlur(ear, (0, 0), 2.2/mm/q)
+        # occlusion of the folds: short rays against the ear surface itself
+        nr = np.cross(np.gradient(p, axis=1), np.gradient(p, axis=0)); nr /= np.linalg.norm(nr, axis=2, keepdims=True)+1e-12; ck = (np.abs(p[..., 0]) < .03) & (p[..., 1] < -.12) & (p[..., 2] > .74) & mask[::q, ::q]; nr *= np.sign(np.median(nr[ck][:, 1])*-1)
+        id_ = np.full((hh, ww), -1); b2 = cv2.dilate(box.astype('u1'), np.ones((3, 3), 'u1')) > 0; id_[b2] = np.arange(b2.sum()); a = np.stack([id_[:-1, :-1], id_[:-1, 1:], id_[1:, 1:], id_[1:, :-1]], -1).reshape(-1, 4); a = a[(a >= 0).all(1)]; V = p[b2]; a = a[np.linalg.norm(V[a[:, 0]]-V[a[:, 2]], axis=1) < .006]
+        bv = BVHTree.FromPolygons(V.tolist(), a.tolist()); rng = np.random.default_rng(1); R = rng.normal(size=(40, 3)); R /= np.linalg.norm(R, axis=1, keepdims=True); occ = np.zeros((hh, ww), 'f4'); step = 2; ys, xs = np.nonzero((ear > .02) | (cv2.dilate((ear > .3).astype('u1'), np.ones((15, 15), 'u1')) > 0)); m = (ys % step == 0) & (xs % step == 0); ys, xs = ys[m], xs[m]
+        for y, x in zip(ys, xs):
+            n = nr[y, x]; o = Vector((p[y, x]+n*.0006).tolist()); s = R+n*1.02; s /= np.linalg.norm(s, axis=1, keepdims=True); g = 0.
+            for v in s.tolist():
+                z = bv.ray_cast(o, Vector(v), .016)[3]
+                if z is not None: g += 1-.5*z/.016
+            occ[y, x] = g/len(s)
+        g = np.zeros((hh, ww), 'f4'); g[ys, xs] = 1; occ = cv2.GaussianBlur(occ, (0, 0), 1.4)/np.maximum(cv2.GaussianBlur(g, (0, 0), 1.4), .02)
+        up = lambda a: np.clip(cv2.resize(a.astype('f4'), (w, h), interpolation=cv2.INTER_LINEAR), 0, 1)
+        U = (U0+(np.arange(ww)*q+.5)/w*UW)*1000; K = (1-(V0+VH*(1-(np.arange(hh)*q+.5)/h)))*1000; U, K = np.meshgrid(U, K); S = np.abs(K-516.7); X = np.stack([S, U], -1); L = _HAAR_SEITE; e = np.full((hh, ww), 1e9); ins = np.zeros((hh, ww), bool)
+        for i, (a_, b_) in enumerate(zip(L, np.roll(L, -1, 0))):
+            c_ = (a_[1] > U) != (b_[1] > U); ins ^= c_ & (S < (b_[0]-a_[0])*(U-a_[1])/((b_[1]-a_[1]) or 1e-9)+a_[0])
+            if 1 <= i < len(L)-2: v = b_-a_; tt = np.clip(((X-a_)@v)/(v@v), 0, 1); e = np.minimum(e, np.linalg.norm(X-a_-tt[..., None]*v, axis=2))
+        e = np.where(ins, e, -e); e = np.where(S < 74, np.maximum(e, 30*_ss(74, 62, S)+e*(1-_ss(74, 62, S))), e); e = cv2.resize(np.clip(e, -60, 60).astype('f4'), (w, h), interpolation=cv2.INTER_LINEAR)
+        tmp = f'{fn}.{os.getpid()}.npz'; np.savez(tmp, ear=up(ear), occ=up(occ)*up(ear*1.5), e=e); os.replace(tmp, fn)
+    z = np.load(fn); _ohr[res] = tuple(z[k] for k in ('ear', 'occ', 'e')); return _ohr[res]
+
+
 def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles=.1, freckles=0., moles=.4, stubble=0., scalp_stubble=.35, redness=.5, under_eye=.4, lips=.5, lip_tint=None,
               pores=.5, blotches=.5, age_spots=None, hair_color=(.035, .022, .016), crease=1., seed=1, res=3072):
     """Paint the head maps. Returns dict(color=png, height=png16 (+-3 mm, bump), fold=png16 (+-3 mm, real displacement), rough=png(R rough offset, G wetness, B sss)). Cached by parameters."""
     import cv2
     age_spots = max(0., age_wrinkles-.45) if age_spots is None else age_spots
-    key = hashlib.md5(json.dumps([VERSION, open(os.path.abspath(__file__)).read().split('\n# ---BAKE-END')[0].split('\nclass _N')[0], skin, tone, age_wrinkles, freckles, moles, stubble, scalp_stubble, redness, under_eye, lips, lip_tint, pores, blotches, age_spots, hair_color, crease, seed, res]).encode()).hexdigest()[:12]
+    key = hashlib.md5(json.dumps([VERSION, BAKE, SRC.split('\n# ---BAKE-END')[0].split('\nclass _N')[0], skin, tone, age_wrinkles, freckles, moles, stubble, scalp_stubble, redness, under_eye, lips, lip_tint, pores, blotches, age_spots, hair_color, crease, seed, res]).encode()).hexdigest()[:12]
     fn = {k: os.path.join(CACHE, f'{skin}_{key}_{k}.png') for k in ('color', 'height', 'rough', 'fold')}
     if all(os.path.exists(f) for f in fn.values()): return fn
     c = canon(res); P, rE, rM, mask, mm = c['pos'], c['rE'], c['rM'], c['mask'], float(c['mm']); h, w = mask.shape; rng = np.random.default_rng(seed); X, Y, Z = P[..., 0], P[..., 1], P[..., 2]; aX = np.abs(X)
@@ -264,6 +300,7 @@ def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles
     im, ba = np.clip(box(_tone_map(skin, im, tone)), .002, .95), np.clip(box(_tone_map(skin, ba, tone)), .002, .95)
     hairline = .792-.35*np.maximum(aX-.045, 0)**1.0*1.0+.0035*n2                             # height of the front hairline
     ear = np.maximum(_ss(.073, .079, aX)*_ss(.655, .667, Z)*(1-_ss(.738, .75, Z))*(1-_ss(-.04, -.015, Y))*_ss(-.09, -.075, Y), 0)
+    ear2, occ, seite = ear_maps(res)
     side = _ss(-.088, -.070, Y+.10*np.maximum(.735-Z, 0)*0)*_ss(.688, .705, Z)
     back = _ss(-.045, -.02, Y)*_ss(.60, .64, Z)
     scalp = np.clip(np.maximum(np.maximum(_ss(-.006, .008, Z-hairline), side), back), 0, 1)*(1-ear)
@@ -282,7 +319,7 @@ def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles
     dark = 'african' in skin; he = np.zeros((h, w), 'f4'); me = he.copy(); bl = he.copy(); R = redness*(.45 if dark else .55 if 'asian' in skin else 1.); blotches = blotches*(.7 if 'asian' in skin else 1.)
     cheek = _blob(P, (.043, -.128, .692), (.021, .03, .019)); alar = _blob(P, (.0175, -.147, .690), (.006, .008, .010)); tip = _blob(P, (0, -.166, .692), (.013, .014, .013)); chin = _blob(P, (0, -.15, .636), (.018, .02, .012)); lid = 1-_ss(4.5, 10, rE)
     front = 1-_ss(-.09, -.05, Y)
-    he += R*(.52*cheek+.46*alar+.40*tip+.20*chin+.50*ear+.12*_blob(P, (0, -.15, .745), (.012, .02, .012)))*(1+.45*n2+.25*n3)
+    he += R*(.52*cheek+.46*alar+.40*tip+.20*chin+.20*ear2+.12*_blob(P, (0, -.15, .745), (.012, .02, .012)))*(1+.45*n2+.25*n3)
     he += blotches*(.10*n1+.11*n2+.075*n3+.05*n4)*mask; me += blotches*(.07*np.roll(n1, 371, 0)+.05*np.roll(n2, 211, 0)+.03*np.roll(n3, 97, 1))
     me -= .10*_blob(P, (0, -.15, .775), (.03, .05, .018))*front; me += .10*_blob(P, (0, -.14, .655), (.040, .04, .022))
     ue = _blob(P, (.0265, -.138, .7145), (.0125, .02, .0048)); bl += under_eye*(.36*ue+.18*_blob(P, (.0165, -.135, .725), (.004, .02, .008))); he += under_eye*.30*ue; me += under_eye*.16*ue
@@ -327,7 +364,10 @@ def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles
     if stubble > 0:
         cov = np.maximum(_dots((h, w), P, beard**1.6, 55+45*min(stubble, 1), rng, .15+.45*stubble, .08, dirf, mm), .8*_dots((h, w), P, beard**2.5, 60, rng, .10+.25*stubble, .07, dirf, mm))*min(1, .30+.75*stubble); bl += beard**1.3*stubble*.62*(1+.35*n2+.3*n6); me += beard*stubble*.10
     if scalp_stubble > 0:
+        scalp = scalp*(1-_ss(.05, .5, ear2))*_ss(1, 13, seite+3*n3+2*n2)                    # only where hair grows: nothing on, in front of or behind the ear
         cd = _dots((h, w), P, scalp*np.clip(.9+.3*n1, 0, 1), 130, rng, .55, .08, dirf, mm); cov = np.maximum(cov, cd*scalp_stubble); bl += scalp*scalp_stubble*.16
+    # ---- ear: folds and hollow in shade, rim a little warmer
+    of = _ss(.09, .33, occ)*ear2; he += .30*of; me += .20*of; bl += .55*of
     # ---- compose
     col = base*np.exp(-(he[..., None]*HEME+lh[..., None]*np.array([.20, 1.0, .46], 'f4')+me[..., None]*MELA+bl[..., None]*BLUE*.62)); col = col*(1+.035*n5[..., None]+.03*n4[..., None]); col = col*(1-lp[..., None]*(1-tint))
     col = col*(1-deep[..., None]*np.array([.80, .93, .94], 'f4')); col = col*(1-cov[..., None]*.92)+hc*cov[..., None]*.92
@@ -360,7 +400,7 @@ def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles
     # ---- roughness offset / wetness / sss
     tz = np.clip(.9*tip+.7*alar+.8*_blob(P, (0, -.15, .765), (.024, .05, .025))+.55*_blob(P, (0, -.16, .715), (.008, .03, .02))+.4*chin+.35*_blob(P, (.040, -.135, .708), (.012, .03, .008)), 0, 1)
     ro = .5-.30*tz+.12*cheek*(1-tz)+.10*n3+.08*n4+.06*n2+.10*pore*pzone; ro = ro*(1-lp)+lp*(.12+.12*n4+.10*np.clip(1-np.abs(lc)*2.2, 0, 1)); ro += .1*cov
-    wet = np.exp(-((rE-1.4)/.8)**2)+canth*.15+(1-_ss(1.5, 3.2, rM))*.8; ro = ro*(1-np.clip(wet, 0, 1)); sss = np.clip(.5+.35*ear+.15*tip-.10*lp-.45*cov-.2*scalp-.42*(1-_ss(5, 9, rE))-.45*_ss(.1, .5, nos), 0, 1)
+    wet = np.exp(-((rE-1.4)/.8)**2)+canth*.15+(1-_ss(1.5, 3.2, rM))*.8; ro = ro*(1-np.clip(wet, 0, 1)); sss = np.clip(.5-.42*ear2+.15*tip-.10*lp-.45*cov-.2*scalp-.42*(1-_ss(5, 9, rE))-.45*_ss(.1, .5, nos), 0, 1)
     os.makedirs(CACHE, exist_ok=True); i8 = lambda a: (np.clip(a, 0, 1)*255+.5).astype('u1')
     cv2.imwrite(fn['color'], i8(_srgb(col))[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 2]); [cv2.imwrite(fn[k_], (np.clip(a_/6+.5, 0, 1)*65535+.5).astype('u2'), [cv2.IMWRITE_PNG_COMPRESSION, 2]) for k_, a_ in (('height', H), ('fold', F))]; cv2.imwrite(fn['rough'], i8(np.stack([ro, wet, sss], -1))[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 2])
     return fn

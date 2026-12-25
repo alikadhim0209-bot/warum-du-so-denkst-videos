@@ -259,10 +259,10 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             if a.get('licht', 1) and (k == s.get('focus') or len(H) > 1 or s.get('licht')):          # actor['licht'] = 0: no key light (somebody's back in the foreground)
                      # licht = 1: also in a wide shot with one person
                 for l in m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'], **(dict(strength=s['lichtstaerke']) if 'lichtstaerke' in s else {})) or []: l.data.energy *= s.get('hell', 1.)      # shot['hell'] = 1.5: brighter light on the people, works in every set
-        grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
+        grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'ACCURATE'; sc.cycles.denoising_quality = 'BALANCED'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
         print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
         for q, f in enumerate(todo):
-            t = time.time(); sc.frame_set(f); common.render(f'{od}/{f:04d}.png', res, res*16//9, spp, 0, exposure=P['exposure']); sc.cycles.denoising_prefilter = 'FAST'
+            t = time.time(); sc.frame_set(f); common.render(f'{od}/{f:04d}.png', res, res*16//9, spp, 0, exposure=P['exposure']); sc.cycles.denoising_prefilter = 'ACCURATE'; sc.cycles.denoising_quality = 'BALANCED'
             if q < 3 or q % 20 == 0: print(f"  {s['id']} frame {f} {time.time()-t:.1f} s ({q+1}/{len(todo)})", flush=True)
 def clean_layer(i):
     """Actor layer (h, w, 4; 0-255, straight alpha) -> premultiplied float picture without the sampling noise of the alpha channel: only the soft edge is smoothed, stronger where it is wide (hair, out of focus)."""

@@ -182,10 +182,11 @@ def _frames(P, C):
 def _radius(n, k, r, rng, tip=.25, start=.8):
     t = np.linspace(0, 1, k); f = 1-(1-tip)*np.clip((t-start)/(1-start), 0, 1)**1.3; return (r*rng.normal(1, .13, n).clip(.6, 1.5)[:, None]*f).astype('f4')
 
-def hair_material(name='hair', roughness=.34, radial=.45, coat=0., rand_color=.06, rand_rough=.25, offset=2.5, ior=1.55, ash=.30):
+def hair_material(name='hair', roughness=.42, radial=.58, coat=0., rand_color=.06, rand_rough=.08, offset=2.5, ior=1.55, ash=.30):
     """Principled Hair (Chiang) with an explicit absorption coefficient. Per point attributes hair_mel (melanin 0..1, Cycles' scale) and hair_red
     (0 = brown eumelanin, 1 = red pheomelanin, >1 dyed red), hair_ash (1 = neutral grey absorption, used for white hairs) drive the colour; ash 0..1 pulls the absorption towards neutral, because
-    pure melanin multiply scattered through a dense groom turns far more orange than photographed hair."""
+    pure melanin multiply scattered through a dense groom turns far more orange than photographed hair.
+    The highlight is deliberately soft (roughness .42, radial .58, nearly no random roughness): sharp lobes on sub-pixel strands glitter from frame to frame."""
     m = bpy.data.materials.new(name)
     if m.node_tree is None: m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear(); L = nt.links; N = nt.nodes.new; o = N('ShaderNodeOutputMaterial'); b = N('ShaderNodeBsdfHairPrincipled'); b.model = 'CHIANG'; b.parametrization = 'ABSORPTION'
@@ -258,7 +259,7 @@ def groom(human, style='long_wavy', color='brown', grey=0., seed=1, density=1., 
     if grey > 0: g = rng.random(n) < grey
     M = np.where(g[:, None], rng.uniform(.012, .075, n)[:, None], mel[:, None]*melf); Rd = np.where(g, .2, red*rng.uniform(.85, 1.15, n))
     if radius: R = R*radius
-    return _curves(human, key, P, R, M, np.repeat(Rd[:, None], k, 1), hair_material(f'{human.name}_{key}', **(dict(roughness=.33) if grey > .5 else {})), np.where(g, .9, .55 if color in ('grey', 'white') else 0.))
+    return _curves(human, key, P, R, M, np.repeat(Rd[:, None], k, 1), hair_material(f'{human.name}_{key}', **(dict(roughness=.44) if grey > .5 else {})), np.where(g, .9, .55 if color in ('grey', 'white') else 0.))
 def _roots(H, rng, per_cm2, line, soft=7, noise=5., extra=None):
     """scalp roots with an irregular soft hairline. adds 'e' = distance inside the hairline (image units)"""
     f = _hairline(line); n1, n2 = _Noise(rng, 60), _Noise(rng, 170)
@@ -432,7 +433,7 @@ def brows(human, color='brown', grey=0., seed=1, density=1., thickness=1., lengt
         res.append((nm, np.array(Pa, 'f4')))
     P = res[0][1]; n = len(P); m, red = _color(color); m = _deep(min(.97, m*1.08+.07)); g = rng.random(n) < grey; mel = np.where(g, .06, np.clip(m*rng.normal(1, .07, n), 0, .98)); R = _radius(n, 7, .000043, rng, .12, .3)
     if keys: return _tube(human, key, P, R, mel, red, 4, dict(res[1:]))
-    return _curves(human, key, P, R, mel, red, hair_material(human.name+'_'+key, .32, .45), np.where(g, .85, 0.))
+    return _curves(human, key, P, R, mel, red, hair_material(human.name+'_'+key, .42, .58), np.where(g, .85, 0.))
 _LID_UP = np.array([[493.5, 838.2], [490.5, 836.8], [487.5, 835.6], [484.5, 834.8], [481.5, 834.6], [478.5, 834.8], [477.0, 835.2], [475.5, 835.7], [473.8, 837.0]])   # (k, u) front edge of the lid margins, left eye
 _LID_LO = np.array([[490.5, 842.0], [487.5, 842.6], [484.5, 842.9], [481.5, 842.9], [478.5, 842.7], [476.5, 842.2], [473.8, 841.7]])
 def lashes(human, color='black', seed=1, density=1., length=1., keys=None, lower=True, key='lashes', female=None):
@@ -483,11 +484,11 @@ def beard(human, style='stubble', color='brown', grey=0., seed=1, density=1., le
     else: L = length*rng.uniform(.0008, .0024, n); P = _short(H, r, d, L, 3, rng, rng.uniform(.3, .7, n), .1)
     k = P.shape[1]
     if full: P, _ = _clump(P, r['p'], rng, n//9, .45*np.linspace(0, 1, k), .0005, .6)
-    m, red = _color(color); m = _deep(m); g = rng.random(n) < grey; mel = np.where(g, .04, 1-(1-m)**rng.normal(1.0, .16, n).clip(.5, 1.6)); return _curves(human, key, P, _radius(n, k, .000052, rng, .35, .5), mel, red*1.2+.05, hair_material(human.name+'_'+key, .34, .5), np.where(g, .85, 0.))
+    m, red = _color(color); m = _deep(m); g = rng.random(n) < grey; mel = np.where(g, .04, 1-(1-m)**rng.normal(1.0, .16, n).clip(.5, 1.6)); return _curves(human, key, P, _radius(n, k, .000052, rng, .35, .5), mel, red*1.2+.05, hair_material(human.name+'_'+key, .43, .62), np.where(g, .85, 0.))
 def fuzz(human, seed=1, density=1., length=1., color=.12, key='fuzz'):
     """very fine pale vellus hair on cheeks, jaw, forehead, upper lip and neck - only visible in rim / grazing light"""
     H = Head(human, sdf=False); rng = np.random.default_rng(seed+130); f = _hairline('female')
     def dens(u, s, k):
         lip = _ss(1.0, 1.2, (s/33)**2+((u-908.5)/12.5)**2); eye = _ss(1., 1.4, ((s-34)/22)**2+((u-838)/14)**2); nose = 1-.8*_ss(15, 9, s)*_ss(845, 855, u)*_ss(892, 886, u); ear = _ss(134, 128, s)+_ss(200, 206, s)*0; return lip*eye*nose*ear*_ss(8, -3, f(s, u))*(.55+.45*_ss(60, 90, s))
     r = H.scatter(rng, 55*density, dens, (745, 991)); n = len(r['p']); L = length*rng.gamma(6, 1/6, n)*(.0011+.0013*_ss(55, 100, r['s'])+.0008*_ss(790, 765, r['u'])); d = _flowdir(r, H, rng, .35); P = _short(H, r, d, L, 4, rng, rng.uniform(.25, .7, n), .15)
-    m, red = _color(color); return _curves(human, key, P, _radius(n, 5, .000011, rng, .3, .3), m, .6, hair_material(human.name+'_'+key, .3, .5))
+    m, red = _color(color); return _curves(human, key, P, _radius(n, 5, .000011, rng, .3, .3), m, .6, hair_material(human.name+'_'+key, .40, .60))
