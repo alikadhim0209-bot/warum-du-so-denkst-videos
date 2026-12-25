@@ -29,6 +29,10 @@ def papiermat(kohle=False, glanz=False):
         r2 = N.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].position = .10; r2.color_ramp.elements[1].position = .52; L(ad.outputs[0], r2.inputs[0]); m2 = N.new('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.blend_type = 'MULTIPLY'; L(r2.outputs[0], m2.inputs[0]); L(aus, m2.inputs[6]); m2.inputs[7].default_value = (*rgb('#6b3b1c'), 1); aus = m2.outputs[2]
     L(aus, I['Base Color']); b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .25; b.inputs['Distance'].default_value = .0002; n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 90; L(uv.outputs[0], n2.inputs[0]); L(n2.outputs[0], b.inputs['Height']); L(b.outputs[0], I['Normal'])
     I['Subsurface Weight'].default_value = 0; kern._M[n] = m; return m
+def blanke_rueckseite(b):          # plain pale back with one darker band instead of the print
+    m = b.ob.data.materials[0].copy(); m.name = 'rueck'; T = m.node_tree; N = T.nodes; tx = next(n for n in N if n.type == 'TEX_IMAGE'); mx = next(n for n in N if n.type == 'MIX'); uv = next(n for n in N if n.type == 'UVMAP')
+    sp = N.new('ShaderNodeSeparateXYZ'); r = N.new('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; r.color_ramp.elements[0].color = (*rgb('#f3cda6'), 1); r.color_ramp.elements[1].position = .80; r.color_ramp.elements[1].color = (*rgb('#d58a5c'), 1); T.links.new(uv.outputs[0], sp.inputs[0]); T.links.new(sp.outputs[1], r.inputs[0]); T.links.new(r.outputs[0], mx.inputs[6]); N.remove(tx)
+    b.ob.data.materials.append(m); P = b.ob.data.polygons; q = 149*73; ix = np.zeros(len(P), 'i4'); ix[q:2*q] = 1; P.foreach_set('material_index', ix); return b
 def risslinie(mitte=RISS, seed=5):
     """x of the tear for y in 0..NH: one fixed curve for the whole film"""
     g = np.random.default_rng(seed); y = np.linspace(0, NH, 1200); x = np.zeros(1200)
@@ -372,12 +376,14 @@ def test_viktor(t): studio(s=.8, mitte=(0, .0, 1.35), key=.45, fuell=.7); h, e, 
 
 # ================================================================= Lena (s2)
 def s2(t):
-    import motion as Mo; from actors import eyes; studio(s=1., mitte=(0, 0, 1.5), key=.5, fuell=.7); w = t.wort('wertlos'); h = mensch('lena', None); Mo.idle(h, 0, t.N, seed=5); e = eyes(h); g = leer(name='griff'); b = Blatt('klein')
+    import motion as Mo; from actors import eyes; studio(s=1., mitte=(0, 0, 1.5), key=.5, fuell=.7); w = t.wort('wertlos'); h = mensch('lena', None); Mo.idle(h, 0, t.N, seed=5); e = eyes(h); g = leer(name='griff'); b = blanke_rueckseite(Blatt('klein'))
     def fo(f, x, y):       # local: origin = lower corner held by the fingers, upright; flops over on "wertlos"
         q = float(glatt(w-1, w+5, f)); wob = math.exp(-max(0, f-w-5)/5)*math.sin((f-w-5)*.9)*(f > w+5); a = (.12+.05*math.sin(f*.3)+2.35*q+.35*wob); L = np.maximum(0, y-.016); k = a/.050; Z = np.minimum(y, .016)+np.sin(np.minimum(L, .050)*k)/k+np.maximum(0, L-.05)*math.cos(a); Y = -(1-np.cos(np.minimum(L, .050)*k))/k-np.maximum(0, L-.05)*math.sin(a); return x-.046, Y-.0010*np.sin(x*110), Z-.012
-    b.lauf(fo); b.ob.parent = g
+    b.lauf(fo); b.ob.parent = g; g.location = (-.118, -.36, 1.412); q = Vector((-.134, -.36, 1.411))       # her hand: thumb in front, fingers behind the lower edge, forearm leaves the frame at the left
+    T = {1: (q.x+.002, q.y-.0085, q.z-.002), 2: (q.x+.004, q.y+.0085, q.z+.008), 3: (q.x-.014, q.y+.0090, q.z+.008), 4: (q.x-.032, q.y+.014, q.z-.004), 5: (q.x-.046, q.y+.022, q.z-.018)}
+    gruppe(greif(q, dir=(.42, 0, .9), side='R', wr=(-.062, .030, -.098), sleeve='#c09468', tips=T), q, 'hand')
     with Mo.batch(h):
-        A_ = dict(__import__('_poses').POSES['zeigt_schein']['arm_R']); A_['at'] = (-.030, -.300, .065); Mo.set_pose(h, 'zeigt_schein', 0, arm_R=A_); Mo.attach(h, g, 'R', 'schein'); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (-.30, -.42, 1.50), 0); Mo.emotion(h, 'geschockt', w, 1.7, blend=4); Mo.look(h, (.05, -3, e[2]), w+4)
+        Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (-.30, -.42, 1.50), 0); Mo.emotion(h, 'geschockt', w, 1.7, blend=4); Mo.look(h, (.05, -3, e[2]), w+4)
     gesichtslicht(e); d = hund(); d.w.scale = (.0125,)*3; d.w.location = (.018, -.36, 1.405); d.w.rotation_euler = (0, math.radians(6), math.radians(38)); gr = Blatt('gross', nx=40, ny=80); key_ = lambda f: 1.4+1.2*math.sin(f*.85)
     gr.lauf(lambda f, x, y: (lambda X, Y, Z: (X-NB+.012-.0, Y-.9*np.maximum(0, .125-x)**2*5, Z-3.2*np.maximum(0, .125-x)**2+.004*np.sin(f*.85)*glatt(.12, .06, x)))(*zug(x, y, f, .2))); gr.ob.parent = leer((.018, -.36, 1.405)); gr.ob.parent.rotation_euler = (0, 0, math.radians(10))
     for f in range(1, t.N+1): d.kiefer.rotation_euler = (0, math.radians(3+3*math.sin(f*.85)), 0); d.kiefer.keyframe_insert('rotation_euler', frame=f); d.w.rotation_euler = (math.radians(2*math.sin(f*.4)), math.radians(6+2*math.sin(f*.85)), math.radians(38+3*math.sin(f*.2))); d.w.keyframe_insert('rotation_euler', frame=f)

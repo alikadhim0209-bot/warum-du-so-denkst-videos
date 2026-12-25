@@ -212,7 +212,7 @@ def tshirt(h, farbe='#ffffff', unten=.86):
     gl(1)
     bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(mat('hemd', farbe, .92, relief=.5, korn=34, fleck=.18))
     for g in b.vertex_groups: o.vertex_groups.new(name=g.name) if g.name not in o.vertex_groups else None
-    a = o.modifiers.new('rig', 'ARMATURE'); a.object = h.rig; so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .004; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; o.parent = b.parent; weg = b.vertex_groups.new(name='unterm_hemd'); inn = drin*(arm_ < .37)*(hd > .086)*((V[:, 2] < hals[2]-.030)|(W[:, 0] > .080))*(V[:, 2] > unten+.02); weg.add([int(i) for i in np.nonzero(inn)[0]], 1., 'REPLACE'); ma = b.modifiers.new('verdeckt', 'MASK'); ma.vertex_group = weg.name; ma.invert_vertex_group = True; ma.show_viewport = False; return o
+    a = o.modifiers.new('rig', 'ARMATURE'); a.object = h.rig; so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .004; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; o.parent = b.parent; weg = b.vertex_groups.new(name='unterm_hemd'); inn = drin*(arm_ < .32)*(hd > .086)*((V[:, 2] < hals[2]-.030)|(W[:, 0] > .080))*(V[:, 2] > unten+.02); weg.add([int(i) for i in np.nonzero(inn)[0]], 1., 'REPLACE'); ma = b.modifiers.new('verdeckt', 'MASK'); ma.vertex_group = weg.name; ma.invert_vertex_group = True; ma.show_viewport = False; return o
 def an_knochen(h, o, bone='head'):
     """haengt o (in Ruhelage der Figur gebaut) an einen Knochen"""
     o.parent = h.rig; o.parent_type = 'BONE'; o.parent_bone = bone; b = h.rig.data.bones[bone]; o.matrix_parent_inverse = (b.matrix_local@Matrix.Translation((0, b.length, 0))).inverted(); return o
@@ -519,12 +519,17 @@ def raum(m=(0, 0, 1.45)):
     for i in range(2):
         for j in range(3): x0, z0 = -.62+i*.47, 1.02+j*.44; k = lambda x, z: (x+.32*(z-1.2), 1.045, z-.20*x); netz('sonnenfleck', [k(x0, z0), k(x0+.42, z0), k(x0+.42, z0+.39), k(x0, z0+.39)], [(0, 1, 2, 3)], s, glatt=[False])
 def finger(c): import _poses as Po; return Po._h(c, (8, 12, 14), 10)
+def thermometer(c, auf):
+    """grosses Wandthermometer ohne Schrift: helles Brett, Glasrohr, rote Saeule. auf(f) -> Stand 0..1"""
+    c = A(c); H = .19; brett = box((.105, .016, .50), tuple(c), mat('th_brett', '#fbfbf7', .4, lack=.5), r=.030); rot = mat('th_rot', '#e8201c', .25, lack=.8, leucht=.08); grau = mat('th_strich', '#38424c', .5); z0 = c[2]-.165
+    for i in range(13): L = .030 if i % 3 == 0 else .018; box((L, .003, .0042), (c[0]+.018+L/2, c[1]-.009, z0+.055+i*.026), grau, r=.001)
+    kugel(.026, (c[0]-.010, c[1]-.020, z0), rot); w = np.linspace(0, 1, 2); ro = lambda f: zugV(np.stack([0*w+c[0]-.010, 0*w+c[1]-.018, z0+w*(.02+.35*auf(f))], 1), kreis(16)*.0085, (0, 1, 0)).reshape(-1, 3); o = netz('th_saeule', ro(1), zugF(2, 16), rot); lebt(o, ro); kugel(.0085, (c[0]-.010, c[1]-.018, z0+.02), rot)
+    k = kugel(.0085, (0, 0, 0), rot); st = lambda f: setattr(k, 'location', (c[0]-.010, c[1]-.018, z0+.02+.35*auf(f))); takt(st); st(1)
 def s2(t):
-    anfang(); ga, ka = t.wort('gar'), t.wort('kalt'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .8); armhaare(h, lambda f: 1.+.06*math.sin(f*1.7), n=420, L=(.007, .012), dick=.00011)
-    AR = lambda dz, dy=0.: dict(space='chest', at=(-.02, -.30+dy, .005+dz), dir=(-.96, -.05, .22), palm=(.02, 1, -.25), pole=(1., -.25, -.30), still=1, **finger((16, 20, 24, 30)))
+    anfang(); ga, ka = t.wort('gar'), t.wort('kalt'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .8); thermometer((.222, e[1]+.30, e[2]+.035), lambda f: .30+.45*ez(f, 1, ga)+.22*feder(f, ka-2, 4, 10)+.006*math.sin(f*.9))
     with Mo.batch(h):
-        Mo.idle(h, 0, t.N, seed=5, blinks=False); Mo.set_pose(h, 'steht_frei', 0, arm_L=AR(-.05)); Mo.set_pose(h, 'steht_frei', 2, blend=9, arm_L=AR(.03, -.02), head=(9, 0, -4)); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (.05, -.40, e[2]-.22), 0, head=.4); Mo.emotion(h, 'geschockt', ga+1, blend=4); Mo.look(h, (.02, -1.5, e[2]), ga, head=.9, blend=4); Mo.set_pose(h, 'achselzucken', ka-3, blend=6, arm_L=AR(.03, -.02), head=(-3, 9, 0))
-    kamera([(1, (.03, e[1]-1.22, e[2]-.02), (.0, e[1], e[2]-.105)), (t.N, (-.02, e[1]-1.02, e[2]-.01), (.0, e[1], e[2]-.090))], 61)
+        Mo.idle(h, 0, t.N, seed=5, blinks=False); Mo.set_pose(h, 'steht_frei', 0, head=(9, 6, -4)); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (.25, -.35, e[2]-.40), 0, head=.4); Mo.emotion(h, 'geschockt', ga-2, blend=4); Mo.look(h, (.40, -.30, e[2]+.03), ga-6, head=.55, blend=5); Mo.look(h, (.02, -1.5, e[2]), ka-2, head=.9, blend=4); Mo.set_pose(h, 'steht_frei', ka-3, blend=6, head=(-3, 9, 0), clav=(0, -9, 0))
+    kamera([(1, (.07, e[1]-1.22, e[2]-.01), (.052, e[1], e[2]-.050)), (t.N, (.03, e[1]-1.10, e[2]+.0), (.046, e[1], e[2]-.045))], 60)
 def s3(t):
     anfang(); a, b = t.wort('stecken'), t.wort('schräg'); studio(s=5, mitte=(0, 0, 0)); w = lambda f: .16*math.sin((f-b)*.55)*math.exp(-max(0, f-b)/16)*(f >= b); B = Block(lambda f: A([0, 0, 0.])); B.wank = lambda f: A([.03*math.sin(f*.4), .03*math.sin(f*.4+1)+w(f)*1.3, .03*math.sin(f*.4+2)])
     V = Block(haare=False, muskeln=False, hinten=3.3, hinterhaare=17, seed=9, fasern=260); g = gruppe(V.teile); g.location = (0, -3.3, 0); key(g, 'location', [(a-3, (0, -3.3, 0)), (a+4, (0, -5.0, -2.2)), (a+11, (0, -9.5, -17))], 'rein'); key(g, 'rotation_euler', [(a-3, (0, 0, 0)), (a+11, (.75, 0, 0))], 'rein')
@@ -582,9 +587,9 @@ def s5(t):
         q = lambda n, k=0: A(B[n+'.L'][k])*A([s, 1, 1]); O_, E_, H_ = q('upperarm01'), q('lowerarm01'), q('wrist'); start = T_[22]; P = faden([start, start+A([s*.55, -.1, .25]), O_+A([-s*.1, 0, -.1]), lerp(O_, E_, .5), E_, lerp(E_, H_, .5), H_, H_+(H_-E_)*.28], .060, .028, k=150); wege[s] = np.vstack([A([[0, .0, top-1.5], [s*.10, .12, 15.1]]), T_[2:22], P]); wege[s, 'tief'] = T_
         ax = (H_-E_)/np.linalg.norm(H_-E_); qa = np.cross(ax, [0, 1, 0]); qa /= np.linalg.norm(qa); qb = np.cross(ax, qa)
         for i in range(56, 142, 3):
-            w = g.uniform(0, 2*PI); L = g.uniform(.24, .40)*(1. if i < 100 else .55); d = qa*math.cos(w)+qb*math.sin(w); faden([P[i], P[i]+d*L*.45+ax*.16, P[i]+d*L+ax*.26+A(g.normal(0, .05, 3))], .020, .010, k=14)
+            w = g.uniform(0, 2*PI); L = g.uniform(.17, .28)*(1. if i < 96 else .62 if i < 112 else .42); d = qa*math.cos(w)+qb*math.sin(w); faden([P[i], P[i]+d*L*.45+ax*.16, P[i]+d*L+ax*.26+A(g.normal(0, .03, 3))], .020, .001, k=14)
     # Alarm: Lichtpunkte
-    gl = mat('alarm', '#fff04a', .4, leucht=4.); L_ = {k: np.r_[0, np.cumsum(np.linalg.norm(np.diff(v, axis=0), axis=1))] for k, v in wege.items()}; V2, F2 = ico(2); n = 15
+    gl = mat('alarm', '#fff04a', .4, leucht=4.); L_ = {k: np.r_[0, np.cumsum(np.linalg.norm(np.diff(v, axis=0), axis=1))] for k, v in wege.items()}; V2, F2 = ico(3); n = 15
     for k, v in wege.items():
         def punkte(f, k=k, v=v):
             out = []
@@ -596,4 +601,4 @@ def s5(t):
     for a, k in ((wk, .8), (ws, 1.05), (wg, 1.35)):
         for j in range(5+int(k*2)):
             w = -1.25+2.5*j/(4+int(k*2)); d = A([math.sin(w), 0, math.cos(w)]); c = A([0, -.3, top-.98]); Q = [c+d*r+A([d[2], 0, -d[0]])*z for r, z in ((1.34, 0), (1.34+.13*k, .07), (1.34+.18*k, -.05), (1.34+.36*k, .02))]; o = netz('blitz', roehre(A(Q), A([.035, .05, .05, .008])*k**.5, 6).reshape(-1, 3), zugF(4, 6), gl); key(o, 'hide_render', [(1, True), (a, False), (a+6, True)], 'ruck')
-    H_ = lerp(B['lowerarm01.L'][0], B['wrist.L'][0], .55); kamera([(1, (.9, -8.6, top-.7), (0, 0, top-1.05)), (wg, (-.5, -8.0, top-.9), (0, 0, top-1.15)), (al, (.1, -10.5, top-1.8), (.25, 0, top-2.1)), (al+9, (1.2, -9.0, 12.9), (1.7, -.3, 12.9)), (t.N, (H_[0]+.3, -6.6, H_[2]+.5), (H_[0]+.15, H_[1], H_[2]))], 50)
+    H_ = lerp(B['lowerarm01.L'][0], B['wrist.L'][0], .40); kamera([(1, (.9, -8.6, top-.7), (0, 0, top-1.05)), (wg, (-.5, -8.0, top-.9), (0, 0, top-1.15)), (al, (.1, -10.5, top-1.8), (.25, 0, top-2.1)), (al+9, (1.2, -9.0, 12.9), (1.7, -.3, 12.9)), (t.N, (H_[0]+.3, -6.6, H_[2]+.5), (H_[0]+.15, H_[1], H_[2]))], 50)
