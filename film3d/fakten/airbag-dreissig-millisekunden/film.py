@@ -257,9 +257,20 @@ def hand_auf(loc, dir=(-1, .25, 0), hoch=.034, daumen=(.052, .040), frei=.0085, 
     for k, (l, s) in {1: daumen, 2: (.108, .030), 3: (.118, .008), 4: (.108, -.015), 5: (.084, -.036)}.items(): p = L+d*l+q*s; K[k] = (p[0], p[1], z(p))
     h = props_hand.hand(K, tuple(w), tuple(d+np.array((0, 0, -.10))), (0, 0, -1), who='mann', sleeve=sleeve, wander=False, skin_kw=dict(res=1024)); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]; return gruppe(neu, name='hand')
 # ================================================================= shots
+def daumenfalte(p=(-.4936, -.2832, 1.0735), r=.017):
+    """irons out the sharp fold in the web of the thumb"""
+    import bpy; o = bpy.data.objects['handR_body']; bpy.context.view_layer.update(); an = [m for m in o.modifiers if m.type in ('SUBSURF', 'MULTIRES', 'MASK')]; alt = [m.show_viewport for m in an]
+    for m in an: m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).data; n = len(e.vertices); print('Hand', n, len(o.data.vertices), [m.type for m in o.modifiers]); V = np.empty(n*3, 'f4'); e.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+    for m, a in zip(an, alt): m.show_viewport = a
+    if n != len(o.data.vertices): return
+    g = o.vertex_groups.new(name='falte'); D = np.linalg.norm(V-np.array(p), axis=1)
+    for i in np.where(D < r)[0]: g.add([int(i)], float(min(1, 1.6*(1-D[i]/r))), 'REPLACE')
+    m = o.modifiers.new('falte', 'SMOOTH'); m.factor = .5; m.iterations = 40; m.vertex_group = 'falte'; k = next((i for i, q in enumerate(o.modifiers) if q.type == 'SUBSURF'), None)
+    if k is not None: o.modifiers.move(len(o.modifiers)-1, k)
 def s1(t):
-    studio(s=.30, mitte=(0, 0, .09), key=1.); O = kranz()+speichen()+nabe()+saeule(); p = [polster()]+hupe_zeichen(); d = t.wort('drückst')+2; P = gruppe(p); H = hand_auf((.034, .004, .0955), (-1, .16, 0), hoch=.040, daumen=(.066, .052)); H2 = gruppe([H]); G = gruppe(O+[P, H2])
-    key(H2, 'location', [(1, (.030, -.012, .062)), (d-1, (0, 0, .001)), (d+1, (0, 0, -.0045)), (t.wort('Hupe'), (0, 0, -.0045)), (t.N, (0, 0, -.003))], 'rein'); key(P, 'location', [(1, (0, 0, 0)), (d-1, (0, 0, 0)), (d+1, (0, 0, -.005)), (t.N, (0, 0, -.004))], 'raus')
+    studio(s=.30, mitte=(0, 0, .09), key=1.); O = kranz()+speichen()+nabe()+saeule(); p = [polster()]+hupe_zeichen(); d = t.wort('drückst')+2; P = gruppe(p); H = hand_auf((.034, .004, .0955), (-1, .16, 0), hoch=.040, daumen=(.066, .052)); daumenfalte(); H2 = gruppe([H]); G = gruppe(O+[P, H2])
+    key(H2, 'location', [(1, (.055, .020, .075)), (d-1, (0, 0, .001)), (d+1, (0, 0, -.0045)), (t.wort('Hupe'), (0, 0, -.0045)), (t.N, (0, 0, -.003))], 'rein'); key(P, 'location', [(1, (0, 0, 0)), (d-1, (0, 0, 0)), (d+1, (0, 0, -.005)), (t.N, (0, 0, -.004))], 'raus')
     kamera([(1, (.26, -.33, .46), (.012, 0, .10)), (d, (.24, -.30, .43), (.012, 0, .10)), (t.N, (.20, -.27, .37), (.01, 0, .10))], 50)
 def s2(t):
     studio(s=.16, mitte=(0, 0, .03), key=1.05); D = dose(); Gh = gehaeuse(); hin = alle(D)+alle(Gh)+[paket()]+kabel(); vor = alle(dose(True))+alle(gehaeuse(True))+[paket(True)]; V = gruppe(vor); u = t.wort('unter'); e = t.wort('Treibsatz')
@@ -660,7 +671,7 @@ def _kopie(o):
 def s13(t):
     import bpy, motion as Mo; from actors import eyes; from mathutils import Matrix, Vector
     import actors; h = mensch('jonas', 'drinnen', pose='sitzt'); actors.place(h, (0, 0, .42, 0, 'sit')); bpy.context.view_layer.update(); e = eyes(h); studio(s=.8, mitte=(0, -.2, e[2]-.3)); sim_schlaff(); W = 'upperarm01.R'; bpy.context.view_layer.update(); B = h.rig.pose.bones; nm = next((n for n in (W, 'shoulder01.R') if n in B), None); sh = h.rig.matrix_world @ B[nm].head; print('Schulter', tuple(round(q, 3) for q in sh), 'Augen', tuple(round(q, 3) for q in e), 'sitz', getattr(h, 'seat', None))
-    hu, vo = t.wort('hupst'), t.wort('vorbei'); a = math.radians(25); c, s = math.cos(a), math.sin(a); nab = Vector((0, sh[1]-.50, sh[2]-.13)); O = rad_offen([(1, 152)]); ms = [(1, 84), (hu, 96), (t.N, 128)]; S = sack('schlaff', ms); L = [loch('schlaff', ms, k, t.N) for k in (0, 1)]; g = gruppe(O+[S]+[q[0] for q in L]); R = Matrix(((0, -1, 0), (s, 0, c), (-c, 0, s))); M4 = R.to_4x4(); M4.translation = nab-R @ Vector((0, 0, .10)); g.matrix_world = M4
+    hu, vo = t.wort('hupst'), t.wort('vorbei'); a = math.radians(25); c, s = math.cos(a), math.sin(a); nab = Vector((0, sh[1]-.50, sh[2]-.13)); O = rad_offen([(1, 152)]); O[-3].hide_render = True; ms = [(1, 84), (hu, 96), (t.N, 128)]; S = sack('schlaff', ms); L = [loch('schlaff', ms, k, t.N) for k in (0, 1)]; g = gruppe(O+[S]+[q[0] for q in L]); R = Matrix(((0, -1, 0), (s, 0, c), (-c, 0, s))); M4 = R.to_4x4(); M4.translation = nab-R @ Vector((0, 0, .10)); g.matrix_world = M4
     Mo.idle(h, 0, t.N, seed=4, blinks=False, amount=.7); fl = dict(space='sh', dir=(-.42, -.62, .66), palm=(-.05, -.88, -.46), pole=(.75, .35, -1), **__import__('_poses')._h((8, 9, 11, 14), (4, 6, 8), 0, (1, 1, .8), 2.)); z = nab-Vector(sh); at = lambda d: (-(z[0]-0)*1.0-.0 if False else -abs(z[0]), z[1]+d*c, z[2]+d*s-.02)
     kor = Vector((0, 0, 0))
     def pose(q):
@@ -672,9 +683,8 @@ def s13(t):
     A = anker('schlaff', ms, *LOCH[0], t.N); p, n = Vector(A[vo-1][1]), Vector(A[vo-1][2]); strahl(M4 @ p, R @ n, vo, t.N, .26, .014, .055, 9, [(0, .5), (3, 1.2), (8, .8), (13, .15), (17, .0)], '#f2fbff')
     rng = random.Random(3); st = mat('flocke', '#ffffff', .9)
     for k in range(20): o = kugel(rng.uniform(.0014, .0030), (0, 0, 0), st, (1, 1, .5), 1); p = (rng.uniform(-.45, .45), rng.uniform(-.75, .15), e[2]+rng.uniform(-.45, .35)); key(o, 'location', [(1, p), (t.N, (p[0]+rng.uniform(-.04, .04), p[1]+rng.uniform(-.03, .03), p[2]-rng.uniform(.05, .14)))], 'linear')
-    bpy.context.scene.frame_set(t.N//2); koe = verbinde([_kopie(bpy.data.objects[q]) for q in ('jonas_coat', 'jonas_top')], 'huelle'); koe.hide_render = True; zs = sh[2]
-    gt = bandstreifen([(.13, .10, zs+.05), (.115, .0, zs+.085), (.10, -.09, zs+.03), (.055, -.16, zs-.09), (-.01, -.18, zs-.22), (-.08, -.17, zs-.34), (-.15, -.10, zs-.44)], .048, koe, off=.010); si = sitz(0, 0); si.rotation_euler = (0, 0, PI/2); si.location = (0, .03, .49)
-    kamera([(1, (1.34, -.24, e[2]+.50), (0, -.255, e[2]-.20)), (hu, (1.28, -.24, e[2]+.46), (0, -.255, e[2]-.20)), (t.N, (1.16, -.30, e[2]+.42), (0, -.25, e[2]-.19))], 47)
+    si = sitz(0, 0); si.rotation_euler = (0, 0, PI/2); si.location = (0, .03, .49)
+    kamera([(1, (1.42, -.24, e[2]+.50), (0, -.255, e[2]-.20)), (hu, (1.36, -.24, e[2]+.46), (0, -.255, e[2]-.20)), (t.N, (1.28, -.34, e[2]+.42), (0, -.235, e[2]-.19))], 47)
 _C = r'''/*C
 // cloth for the airbag: small step XPBD, unit dm, z = towards the driver
 #include <math.h>

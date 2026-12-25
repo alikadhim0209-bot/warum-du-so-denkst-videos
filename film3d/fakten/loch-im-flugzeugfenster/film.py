@@ -87,7 +87,8 @@ def biegen(o, paare, art='weich'):
         for f, v in paare: c.location.x = x0+v*g; c.keyframe_insert('location', index=0, frame=f)
         kv += kurven(c)
     for c in kv:
-        for q in c.keyframe_points: q.interpolation = ip; q.easing = ea
+        P = list(c.keyframe_points)
+        for q, w in zip(P, P[1:]+P[-1:]): q.interpolation = ip if abs(q.co.y-w.co.y) > 1e-6 else 'LINEAR'; q.easing = ea          # gleiche Werte: Ruhe (elastisch wuerde sonst schwingen)
 def verschmelzen(teile, m, name='teile'):
     """viele kleine (V, F) zu einem Netz"""
     V, F = [], []
