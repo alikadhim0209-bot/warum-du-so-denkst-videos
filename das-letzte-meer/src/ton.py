@@ -71,7 +71,7 @@ def wind(d,seed=0,hell=1.0):
 def donner(d=4.0,nah=1.0,seed=0):
     r=np.random.RandomState(seed); n=int(d*sr); t=np.arange(n)/sr; x=rs.randn(n); g=langsam(n,7,0.15,1,seed)**1.6*np.exp(-t*0.95); y=lp(x,140,2)*5*g+lp(x,420,1)*1.6*g*np.exp(-t*1.2); kr=np.zeros(n)
     for _ in range(int(26*nah)): i=int(r.rand()**2*0.35*sr); L_=int(r.uniform(.004,.03)*sr); kr[i:i+L_]+=r.randn(L_)*np.exp(-np.linspace(0,5,L_))*r.uniform(.3,1)
-    y+=hp(kr,500)*2.4*nah; return norm(np.tanh(y*1.3))
+    y+=lp(hp(kr,400),4800,2)*1.9*nah; return norm(np.tanh(y*1.3))
 def gebruell(d=2.6,tief=46,seed=3):
     n=int(d*sr); t=np.arange(n)/sr; u=t/d; e=np.minimum(1,t/0.16)*np.clip((1-u)/0.45,0,1)**0.8; j=langsam(n,22,-1,1,seed); f=tief*(1+0.55*np.sin(np.pi*np.minimum(1,u*1.25))**1.0)*(1+0.10*j); s=sum(saw(f*q,n,rs.rand())*g for q,g in ((1,1),(1.503,.7),(2.01,.6),(0.5,.9),(2.98,.3))); kn=0.55+0.45*sg.square(2*np.pi*np.cumsum(f*0.5)/sr,0.4); x=rs.randn(n); s=s*0.55*kn+bp(x,300,2600,1)*1.3*(0.4+0.6*langsam(n,40,0,1,seed+1))*kn; auf=np.sin(np.pi*np.clip(u*1.15,0,1))
     y=bp(s,150,420,1)*1.5+bp(s,480,900,1)*1.4*auf+bp(s,1100,1900,1)*1.0*auf**2+bp(s,2600,4200,1)*0.35*auf**2+lp(s,120)*1.6; y=np.tanh(y*2.2)*e; return norm(y)

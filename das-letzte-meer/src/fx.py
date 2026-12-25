@@ -14,7 +14,7 @@ def P(name,t):
     if name in('S2','S3','S4'):
         b=dict(S2=(0.55-0.63,0.25),S3=(0.03,0.2),S4=(math.pi+0.1,0.18))[name]
         p=dict(sky='tot',skyp=dict(yaw0=b[0]-0.05 if name!='S4' else -0.05,hspan=1.25,vh=0.665,vspan=1.38,spin=-0.035*t,center=(0.55,0.60),zoom=1.0+0.01*t),fog=46 if name!='S4' else 34,fog0=6,bloom=0.75,parts=[ash],mist=dict(h=0.9,amt=0.75,d=14,mul=1.35),grade=dict(sh=(0.030,0.014,0.0),hi=(-0.02,0.015,0.0),sat=1.12),sun=dict(dir=(0.02,1,0.10),col=(0.72,0.95,0.80),rays=0.55,halo=0.18))
-        if name=='S2': p['skyp']['yaw0']=-0.56; p['sun']['dir']=(-0.56,1,0.10); p['flash']=max(0,1-t/0.35)*1.0; p['flashcol']=(0.9,1.0,0.9); p['mist'].update(h=1.6,d=30,near=8)
+        if name=='S2': p['skyp']['yaw0']=-0.56; p['sun']['dir']=(-0.56,1,0.10); p['flash']=max(0,1-t/0.35)*1.0; p['flashcol']=(0.9,1.0,0.9); p['mist'].update(h=1.3,d=34,near=10,amt=0.42,mul=1.15); p['fog']=150; p['fog0']=12; p['line']=1.0; p['grade'].update(con=1.10,br=0.015); p['bloom']=0.55
         if name=='S4': p['mist'].update(near=3); p['dof']=(2.6,1.2)
     if name in('S5','S7'): p=dict(sky='rot',skyp=dict(yaw0=0.12,hspan=1.7,vh=0.50,vspan=1.6,spin=0.05*t,center=(0.5,0.55)),fog=200,fog0=30,bloom=1.0,parts=[dict(wind=(3.0,0.6,0.5),n=170,col=(0.12,0.42,1.0),size=0.003)],grade=dict(sh=(0.03,0.0,0.02),hi=(0.0,0.0,0.02),sat=1.1),vig=0.75)
     if name=='S5': s=shake(t,0.0022*(1+2.2*ez((t-0.9)/0.1)*(1-ez((t-1.4)/0.5)))); z2=(1.02,)+s; p['flash']=0.9*max(0,1-abs(t-1.10)/0.14)
