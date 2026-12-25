@@ -199,14 +199,15 @@ def wheel_shot(t, W, roll, phase=0.):
 ENDE4 = -.02                                                            # position of the strip under the wheel at the end of s4 = start of s5
 def s4(t):          # rolls onto the strip, the field pulls at the bolt
     studio(s=1.15, mitte=(0, 0, -.1)); W = rad_a(); gabel(); l = t.wort('löst'); sp = t.wort('Sperre')
-    x = lambda f: lin([(0, 1.45), (l-10, .30), (l, .10), (t.N, ENDE4)], f); G = gruppe(bodenblock(-3.2, 5.6, -.02, 2.4, [0], seed=3)+streifen(0, -.03, 2.4)); bahn(G, 'location', lambda f: (x(f), 0, -R), t.N)
-    fl = feldlinien(0, -.05, 0, .40, 2, t.N, stufen=(1, .66), breite=.9); fl.parent = G; fg = feldlinien(0, .04, 0, .80, l, t.N, .009, (1,), .55, 10); fg.parent = G
+    x = lambda f: lin([(0, 1.12), (l-10, .28), (l, .10), (t.N, ENDE4)], f); G = gruppe(bodenblock(-3.2, 5.6, -.02, 2.4, [0], seed=3)+streifen(0, -.03, 2.4)); bahn(G, 'location', lambda f: (x(f), 0, -R), t.N)
+    fl = feldlinien(0, -.05, 0, .30, 2, t.N, stufen=(1, .62), breite=1.25, mitte=False); fl.parent = G; fg = feldlinien(0, .125, 0, .80, l, t.N, .009, (1,), .55, 10); fg.parent = G
     wheel_shot(t, W, lambda f: -(x(f)-ENDE4)/R, -.30*T_); u = UNTEN; feder_auf(W, lambda f: u['oben']+(u['bereit']-u['oben'])*(.25*st(f, sp-1, sp+1)+.75*st(f, sp+4, t.N-3))+(.003*sin(f*2.4) if l+2 < f < sp else 0), t.N)
     kamera([(1, (1.0, -4.9, .55), (.10, 0, -.13)), (l, (.55, -4.2, .15), (.02, 0, -.13)), (t.N, (.25, -2.95, -.12), (.0, 0, -.27))], 60)
 def s5(t):          # the bolt snaps between two teeth, the wheel is locked and scrapes over the ground
     studio(s=1.0, mitte=(0, 0, -.2)); W = rad_a(); gabel(); r = t.wort('rastet')+1; w = t.wort('Rad'); fe = t.wort('fest'); u = UNTEN; a = .30*T_
     x = lambda f: ENDE4-lin([(0, 0), (r+1, a*R), (r+3, a*R+.012), (w, .02+a*R), (fe-1, .03+a*R), (fe+3, .36+a*R), (t.N, .46+a*R)], f)
-    G = gruppe(bodenblock(-3.2, 4.0, -.02, 2.4, [0], seed=3)+streifen(0, -.03, 2.4)); bahn(G, 'location', lambda f: (x(f), 0, -R), t.N); fl = feldlinien(0, -.05, 0, .40, -30, t.N, stufen=(1, .66), breite=.9); fl.parent = G
+    G = gruppe(bodenblock(-3.2, 4.0, -.02, 2.4, [0], seed=3)+streifen(0, -.03, 2.4)); bahn(G, 'location', lambda f: (x(f), 0, -R), t.N); fl = feldlinien(0, -.05, 0, .30, -30, t.N, stufen=(1, .62), breite=1.25, mitte=False); fl.parent = G; fg = feldlinien(0, .125, 0, .80, -30, t.N, .009, (1,), .55, 10); fg.parent = G
+    for g in (fl, fg): bahn(g, 'scale', lambda f: ((1+.05*sin(f*.55))*(1-st(f, r+4, r+16))+1e-4,)*3, t.N)
     wheel_shot(t, W, lambda f: -a*(1-lin([(0, 0), (r+1, 1)], f))+stoss(f, r+1, .045, 3, 2.1)+stoss(f, fe, .05, 5, 1.7)); feder_auf(W, lambda f: weg([(0, u['bereit']), (r, u['bereit']+.002)], f) if f <= r else u['rast']-stoss(f, r+1, .012, 2, 2.2)-(.03 if f < r+1 else 0), t.N)
     # rubber mark that grows behind the locked wheel
     gm = mat('gummistrich', '#17181b', .9, relief=.6, korn=30); s = platte([rechteck(0, 1, 0, .012, .004)], -.012, .14, gm, .002); s.location.z = 0; s.parent = G; xs = lambda f: -x(f); f_ = fe-1; bahn(s, 'scale', lambda f: (max(.001, xs(f)-xs(f_)+.16) if f > f_ else .001, 1, 1), t.N); bahn(s, 'location', lambda f: (xs(f_)-.10, s.location.y, .0), t.N)
@@ -244,7 +245,11 @@ def auto(farbe, loc, w=0., s=1.):
     r = [zyl(.078, .05, (x, y, .078), 'gummi', 'y', .015, 32) for x in (-.29, .30) for y in (-.18, .18)]+[zyl(.045, .054, (x, y, .078), 'stahl', 'y', .006, 24) for x in (-.29, .30) for y in (-.18, .18)]; li = [box((.02, .07, .035), (.475, y, .20), 'licht_weiss', .008) for y in (-.13, .13)]+[box((.02, .07, .035), (-.468, y, .21), 'plastik_rot', .008) for y in (-.13, .13)]
     G = gruppe([k, f, ws, hs]+r+li); G.location = loc; G.rotation_euler = (0, 0, w); G.scale = (s,)*3; return G
 def baum(loc, s=1., seed=1):
-    r = random.Random(seed); g = mat('laub', '#3fa33c', .8, relief=.9, korn=9, fleck=.5, fleck_farbe='#2c7d30'); O = [schlauch([(0, 0, 0), (.01, 0, .25), (0, .01, .45)], .035, 'holz', [1.2, 1, .8])]+[kugel(r.uniform(.15, .22), (r.uniform(-.13, .13), r.uniform(-.13, .13), .55+r.uniform(-.08, .16)), g, sub=3) for _ in range(8)]; G = gruppe(O); G.location = loc; G.scale = (s,)*3; return G
+    r = random.Random(seed); g = mat('laub', '#3fa33c', .8, relief=.9, korn=9, fleck=.5, fleck_farbe='#2c7d30'); O = [schlauch([(0, 0, 0), (.01, 0, .25), (0, .01, .45)], .035, 'holz', [1.2, 1, .8])]
+    import bpy; K = [(r.uniform(-.14, .14), r.uniform(-.14, .14), .58+r.uniform(-.10, .18)) for _ in range(7)]; O.append(kugel(.20, (0, 0, .60), g, sub=3)); me = kugel(1, (0, 0, -9), g, (0, 0, 0), 2).data
+    for i in range(150):
+        v = A_([r.gauss(0, 1) for _ in range(3)]); v /= np.linalg.norm(v); q = bpy.data.objects.new('laub', me); bpy.context.scene.collection.objects.link(q); q.location = A_(K[i % 7])+v*.15; q.scale = [r.uniform(.035, .062) for _ in range(3)]; q.rotation_euler = v*3; O.append(q)
+    G = gruppe(O); G.location = loc; G.scale = (s,)*3; return G
 def s6(t):          # model car park: the cable runs once around it and sends
     studio(s=2.7, mitte=(0, 0, 0)); ka = t.wort('Kabel'); si = t.wort('Signal'); B, H0, H1 = 1.75, -2.2, 2.6; weiss = mat('strich', '#f2f4f5', .7); zk = -.20
     sch = [(-.40, 0, None, None)]; O = [box((2*B, H1-H0, .40), (0, (H0+H1)/2, -.20), asphalt(46), .012)]
@@ -267,7 +272,7 @@ def s6(t):          # model car park: the cable runs once around it and sends
     # cable: runs in the cut faces, once around
     P = []; r = .16
     for (cx, cy), a0 in (((B-r, H0+r), -pi/2), ((B-r, H1-r), 0), ((-B+r, H1-r), pi/2), ((-B+r, H0+r), pi)): P += [(cx+(r+.004)*cos(a0+q), cy+(r+.004)*sin(a0+q)) for q in np.linspace(0, pi/2, 7)]
-    P = [(-.4, H0-.018), (B-r, H0-.018)]+[(x*1.004, y-(.012 if y < H0+.05 else 0)) for x, y in P if y > H0+.03]+[(-B+r+.2, H0-.018), (-.42, H0-.018)]
+    P = [(-.4, H0-.018), (B-r, H0-.018)]+[(x*1.004, y-(.012 if y < H0+.05 else 0)) for x, y in P if y > H0+.03]+[(-B+r+.2, H0-.018), (-.34, H0-.018)]
     def dicht(P, n=260): P = A_(P); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = np.linspace(0, L[-1], n); return np.c_[np.interp(u, L, P[:, 0]), np.interp(u, L, P[:, 1])]
     import bpy; c = bpy.data.curves.new('kabel', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = .034; c.bevel_resolution = 4; c.use_fill_caps = True; sp = c.splines.new('POLY'); D = dicht(P); sp.points.add(len(D)-1)
     for q, (x, y) in zip(sp.points, D): q.co = (x, y, zk, 1)
@@ -377,13 +382,13 @@ def parkplatz(x_linien=(-1.7, .8, 3.3), bord=None, hinten=9.):
     O.append(box((30, .16, .14), (0, hinten, .07), mat('bordstein', '#d3d0c8', .75, relief=.3, korn=22, fleck=.2), .02)); O.append(box((30, 1.0, 1.0), (0, hinten+.8, .55), he, .22))
     for i, x in enumerate((-4.6, -1.9, 2.6, 5.3)): O.append(baum((x, hinten+2.2, 0), 4.2, i))
     if bord is not None:                                                 # strip and pavement in front of the cart
-        O += [box((30, .10, .14), (0, bord-.05-.02, .03), mat('bordstein', '#d3d0c8', .75, relief=.3, korn=22, fleck=.2), .015)]+[box((.39, .39, .12), (x, bord-.29-.4*j, .035), mat('pflaster', '#b9bec4', .8, relief=.3, korn=60, fleck=.25), .008) for x in np.arange(-3, 3.1, .4) for j in range(4)]
+        O += [box((30, .10, .14), (0, bord-.07, -.050), mat('bordstein', '#d3d0c8', .75, relief=.3, korn=22, fleck=.2), .015)]+[box((.39, .39, .12), (x, bord-.32-.4*j, -.045), mat('pflaster', '#b9bec4', .8, relief=.3, korn=60, fleck=.25), .008) for x in np.arange(-3, 3.1, .4) for j in range(4)]
     return gruppe(O, name='boden')
 def rollen(C, weg_, N):
     for d in C['raeder']: bahn(d, 'rotation_euler', lambda f: (0, weg_(f)/.0625, 0), N)
-KAM1 = ((.74, -1.30, .400), (.045, -.16, .400)); L1 = 28
+KAM1 = ((.78, -1.36, .400), (.045, -.16, .335)); L1 = 28
 def s1(t):          # rolls, stops dead, tips forward, everything slides to the front
-    b = t.wort('bremst')+1; B = parkplatz(); C = einkaufswagen(); E = einkauf(); fahrt = lambda f: .062*min(f, b)+.02*st(f, b, b+3); bahn(B, 'location', lambda f: (0, -2.0+fahrt(f), 0), t.N); rollen(C, lambda f: .062*min(f, b), t.N); G = C['G']; inn = gruppe(list(E.values()), (0, 0, 0), 'inhalt'); inn.parent = G; inn.matrix_parent_inverse = G.matrix_world.inverted()
+    b = t.wort('bremst')+1; B = parkplatz(bord=-.46); sr = box((30, .030, .010), (0, VA[1], .0005), ROT_M(), .001); sr.parent = B; C = einkaufswagen(); E = einkauf(); fahrt = lambda f: .062*min(f, b)+.02*st(f, b, b+3); bahn(B, 'location', lambda f: (0, fahrt(f)-fahrt(b+4), 0), t.N); rollen(C, lambda f: .062*min(f, b), t.N); G = C['G']; inn = gruppe(list(E.values()), (0, 0, 0), 'inhalt'); inn.parent = G; inn.matrix_parent_inverse = G.matrix_world.inverted()
     def kipp(f):
         if f < b: return .004*sin(f*2.1)
         u = f-b; return .30*sin(pi*min(1, u/17))**.8 if u < 17 else stoss(f, b+17, .035, 4, .95)
@@ -393,20 +398,18 @@ def s1(t):          # rolls, stops dead, tips forward, everything slides to the 
         o = E[k]; p0 = A_(o.location); r0 = A_(o.rotation_euler); q = lambda f, i=i: st(f, b+1+i*.4, b+7+i*.5)
         bahn(o, 'location', lambda f, p0=p0, d=d, q=q, i=i: tuple(p0+A_(d)*q(f)+(0, 0, .035*sin(pi*q(f))+(.002*sin(f*2.3+i) if f < b else 0))), t.N); rr = {'o': 4., 'm': .9, 'b': .2}[k[0]]*(0 if k.startswith('milch') else 1); bahn(o, 'rotation_euler', lambda f, r0=r0, rr=rr, q=q, k=k: tuple(r0+A_((rr+(.55 if k.startswith('milch') else 0), 0, 0))*q(f)), t.N)
     o = E['o3']; p0 = A_(o.location); o.parent = None; f0 = b+2
-    def flug(f):
+    def flug(f):                          # over the front rim, past the lens
         if f < f0: return tuple(p0+(0, 0, .002*sin(f*2.3)))
-        u = f-f0; T1 = 11.
-        if u <= T1: q = u/T1; return tuple(p0+A_((.10, -.56, 0))*q+(0, 0, .62*q-1.05*q*q+.0))
-        q = u-T1; z0 = p0[2]+.62-1.05; h = .11*abs(sin(pi*min(1, q/9)))+.03*abs(sin(pi*max(0, min(1, (q-9)/6)))); return (p0[0]+.10+.004*q, p0[1]-.56-.012*q, .039+max(0, z0-.039)*max(0, 1-q/2)+h)
+        q = (f-f0)/15.; return tuple(p0+A_((.38, -.80, 0))*q+(0, 0, 1.55*q-1.88*q*q))
     bahn(o, 'location', flug, t.N); bahn(o, 'rotation_euler', lambda f: (max(0, f-f0)*.42, .3, 0), t.N)
-    c = kamera([(1, *KAM1), (b, (.71, -1.26, .385), (.045, -.18, .405)), (t.N, (.60, -1.27, .40), (.03, -.24, .44))], L1, fstop=5.6, scharf=(VA[0], VA[1], .10)); ruck(c, lambda f: (.0012*sin(f*2.9) if f < b else stoss(f, b, .016, 3, 2.4), 0, .0015*sin(f*3.7) if f < b else stoss(f, b, .022, 3.5, 2.1)), t.N)
+    c = kamera([(1, *KAM1), (b, (.75, -1.33, .385), (.045, -.18, .345)), (t.N, (.60, -1.30, .40), (.03, -.24, .355))], L1, fstop=5.6, scharf=(VA[0], VA[1], .10)); ruck(c, lambda f: (.0012*sin(f*2.9) if f < b else stoss(f, b, .016, 3, 2.4), 0, .0015*sin(f*3.7) if f < b else stoss(f, b, .022, 3.5, 2.1)), t.N)
 
 def text(q, gr, loc, m, rot=(pi/2, 0, 0), tief=.002):
     import bpy; c = bpy.data.curves.new('text', 'FONT'); c.body = q; c.size = gr; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = tief; c.font = bpy.data.fonts.load(ROOT+'/assets/fonts/Montserrat-800.ttf', check_existing=True); o = bpy.data.objects.new('text', c); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; c.materials.append(M(m) if isinstance(m, str) else m); return o
 def fantasiemuenze():
     """invented coin, 1 unit = 1 mm: silver centre, gold rim with beads, only a 1. axis z, origin in the middle. returns the parts"""
-    g = mat('muenzgold', '#e9b53f', .22, 1.); si = mat('muenzsilber', '#d9dee4', .22, 1.); r = dreh([(7.9, -1.0), (10.9, -1.0), (11.1, -1.15), (11.6, -1.15), (11.75, -1.0), (11.75, 1.0), (11.6, 1.15), (11.1, 1.15), (10.9, 1.0), (7.9, 1.0)], g, 96); k = dreh([(0, -.95), (7.9, -.95), (7.9, .95), (0, .95)], si, 96); P = [r, k]
-    for s in (-1, 1): P.append(text('1', 9.5, (0, 0, s*1.0), si, (0 if s > 0 else pi, 0, 0), .18)); P += [kugel(.45, (9.4*cos(a), 9.4*sin(a), s*1.0), g, (1, 1, .5), 2) for a in np.linspace(0, 2*pi, 24, endpoint=False)]
+    g = mat('muenzgold', '#ffcf5a', .34, .8); si = mat('muenzsilber', '#e6eaee', .28, .9); r = dreh([(7.9, -1.0), (10.7, -1.0), (10.9, -1.15), (11.25, -1.15), (11.75, -.7), (11.75, .7), (11.25, 1.15), (10.9, 1.15), (10.7, 1.0), (7.9, 1.0)], g, 96); k = dreh([(0, -.95), (7.9, -.95), (7.9, .95), (0, .95)], si, 96); P = [r, k]
+    for s in (-1, 1): P.append(text('1', 11, (0, 0, s*1.0), g, (0 if s > 0 else pi, 0, 0), .18)); P += [kugel(.45, (9.4*cos(a), 9.4*sin(a), s*1.0), g, (1, 1, .5), 2) for a in np.linspace(0, 2*pi, 24, endpoint=False)]
     return P
 def eine_muenze(): return vereint(fantasiemuenze(), 'muenze')
 def s9(t):          # a coin rolls up and falls over; the cart hops; the coin grows into a tower of a hundred
@@ -429,7 +432,7 @@ def s9(t):          # a coin rolls up and falls over; the cart hops; the coin gr
         if q0 is not None and q.dot(q0) < 0: q = -q
         q0 = q; c0.rotation_quaternion = q; c0.keyframe_insert('rotation_quaternion', frame=f)
     def sway(f, k): return .010*k*k*(sin((f-hu)*.55)*exp(-max(0, f-hu-6)/14)+.55*sin((f-me)*.5)*(f > me)) if f > hu else 0
-    vers = [(rng.gauss(0, .00045), rng.gauss(0, .00045)) for _ in O]
+    vers = [(rng.gauss(0, .0008), rng.gauss(0, .0008)) for _ in O]
     bahn(c0, 'location', lambda f: lage(f), t.N)
     for i, o in enumerate(O[1:], 1):
         o.rotation_euler = (0, 0, rng.uniform(0, 6)); a, b = vers[i]
@@ -437,31 +440,32 @@ def s9(t):          # a coin rolls up and falls over; the cart hops; the coin gr
         else:
             f1 = me+(i-100)*2.2
             bahn(o, 'location', lambda f, i=i, a=a, b=b, f1=f1: (T0[0]+3*a+sway(f, i/100), T0[1]+3*b+.4*sway(f+3, i/100), h/2+i*h+.16*max(0, 1-((f-f1+5)/5)**2) if f >= f1-5 else -.03), t.N)
-    c = kamera([(1, (.60, -.98, .085), (.245, -.43, .070)), (w, (.56, -.96, .100), (.245, -.43, .070)), (hu, (.55, -.98, .115), (.250, -.43, .080)), (hu+12, (.57, -1.12, .190), (.245, -.43, .108)), (t.N, (.50, -1.14, .230), (.245, -.43, .112))], 58, fstop=8, scharf=tuple(T0+A_((0, 0, .03)))); ruck(c, lambda f: (0, 0, stoss(f, w+6, .006, 3, 2.2)), t.N)
+    c = kamera([(1, (.62, -.93, .085), (.258, -.43, .040)), (w, (.58, -.93, .100), (.255, -.43, .042)), (hu, (.57, -.95, .115), (.258, -.43, .050)), (hu+12, (.57, -1.14, .170), (.250, -.43, .072)), (t.N, (.50, -1.14, .210), (.250, -.43, .072))], 58, fstop=8, scharf=tuple(T0+A_((0, 0, .03)))); ruck(c, lambda f: (0, 0, stoss(f, w+6, .006, 3, 2.2)), t.N)
 def schlosskasten():
     """coin lock on the handle, 1 unit = 1 cm, cut open at y = 0. returns dict"""
-    k = mat('schlossgrau', '#5c656f', .4); ks = mat('schlossschnitt', '#aeb8c2', .55, relief=.06, korn=20); H = [platte([rund([(-4.6, 1.38), (-3.4, 1.38), (1.75, 1.38), (1.75, 2.35), (2.55, 2.35), (2.55, .98), (4.6, .98), (4.6, 2.85), (-4.6, 2.85)], .10, 4)], 0, 1.35, k, .05, ks), platte([rund([(-4.6, -1.38), (4.6, -1.38), (4.6, -2.7), (-4.6, -2.7)], .10, 4)], 0, 1.35, k, .05, ks), platte([rund([(1.4, -1.3), (4.6, -1.3), (4.6, -.75), (1.4, -.75)], .06, 4)], .02, 1.33, k, .04, ks), platte([rechteck(-4.6, 4.6, -2.7, 2.85, .35)], 1.34, 1.62, k, .05)]
+    k = mat('schlossgrau', '#5c656f', .4); ks = mat('schlossschnitt', '#aeb8c2', .55, relief=.06, korn=20); H = [platte([rund([(-4.6, 1.38), (-3.4, 1.38), (1.75, 1.38), (1.75, 2.35), (2.55, 2.35), (2.55, .98), (4.6, .98), (4.6, 2.85), (-4.6, 2.85)], .10, 4)], 0, 1.35, k, .05, ks), platte([rund([(-6.9, -.95), (-6.7, -.95), (-6.55, -1.19), (4.6, -1.19), (4.6, -2.7), (-4.8, -2.7), (-6.9, -1.75)], .10, 4)], 0, 1.35, k, .05, ks), platte([rund([(1.4, -1.22), (4.6, -1.22), (4.6, -.75), (1.4, -.75)], .06, 4)], .02, 1.33, k, .04, ks), platte([rechteck(-4.6, 4.6, -2.7, 2.85, .35)], 1.34, 1.62, k, .05)]
     H.append(platte([rechteck(-4.45, 4.45, 3.0, 3.35, .15)], .1, 1.5, mat('schlossgelb', '#ffc21c', .35, lack=.4), .05)); H += [zyl(.17, .12, (x, -.04, z), 'stahl', 'y', .03, 24) for x in (-4.1, 4.1) for z in (-2.2, 2.35)]
     ro = mat('schieber', '#e4322b', .32, lack=.35); a = 1.175; auss = [(-3.10+a*(1-cos(q))*-1+a*.0, 0) for q in (0,)]
-    bogen = [(-4.33+1.20*cos(q), 1.20*sin(q)) for q in np.linspace(-1.35, 1.35, 21)]
-    S = [platte([bogen[:]+[(-3.9, 1.32), (.75, 1.32), (1.05, 1.06), (1.05, 1.02), (.2, 1.02), (.2, -.62), (-.05, -1.32), (-3.9, -1.32)]], .10, 1.05, ro, .04, mat('schieberschnitt', '#ff6a5e', .5))]; SG = gruppe(S, name='schieber')
+    bogen = [(-4.33+1.20*cos(q), 1.20*sin(q)) for q in np.linspace(-1.28, 1.35, 21)]
+    S = [platte([bogen[:]+[(-3.9, 1.32), (.75, 1.32), (1.05, 1.06), (1.05, 1.02), (.2, 1.02), (.2, -.62), (-.05, -1.16), (-3.9, -1.16)]], .10, 1.05, ro, .04, mat('schieberschnitt', '#ff6a5e', .5))]; SG = gruppe(S, name='schieber')
     st__ = 'stahl'; P = [dreh([(0, .62), (.10, .62), (.30, .95), (.34, 1.0), (.34, 1.62), (.20, 1.66), (.20, 1.95), (0, 1.95)], st__, 48)]; PI_ = gruppe(P, name='stift'); PI_.location = (2.15, .50, 0); fs = feder((0, 0, 0), (0, 0, -1), .25, .035, 4.5, 'dunkelstahl'); fs.location = (2.15, .50, 2.42)
     # key: flat steel tongue with a notch, plastic grip, chain
     sl = platte([rund([(1.25, -.62), (4.95, -.62), (4.95, .66), (2.52, .66), (2.40, .42), (1.90, .42), (1.78, .66), (1.25, .66), (1.12, .3), (1.12, -.3)], .06, 4)], .32, .62, st__, .03); gr = platte([rechteck(4.75, 7.0, -1.15, 1.15, .5), kreis(.42, 6.25, 0, 32)], .12, .82, 'plastik_blau', .08); K = [sl, gr]
-    for i in range(7):
-        q = [(.62*cos(a)*1.0+(.42 if cos(a) > 0 else -.42), .40*sin(a)) for a in np.linspace(0, 2*pi, 40, endpoint=False)]; x = 7.0+1.45*i; o = schlauch([(u, v, 0) if i % 2 else (u, 0, v) for u, v in q[::2]], .13, 'stahl', zyklisch=True, n=10); o.location = (x, .47, 0); K.append(o)
+    ket = A_((6.30, .47, 0))
+    for i in range(9):
+        q = [(.62*cos(a)*1.0+(.42 if cos(a) > 0 else -.42), .40*sin(a)) for a in np.linspace(0, 2*pi, 40, endpoint=False)]; o = schlauch([(u, v, 0) if i % 2 else (u, 0, v) for u, v in q[::2]], .13, 'stahl', zyklisch=True, n=10); a = [.0, .45, .95, 1.35][min(i, 3)]; ket = ket+A_((.725*cos(a), 0, -.725*sin(a))); o.location = tuple(ket); ket = ket+A_((.725*cos(a), 0, -.725*sin(a))); o.rotation_euler = (0, a, 0); K.append(o)
     KG = gruppe(K, name='schluessel'); fk = feder((0, 0, 0), (1, 0, 0), .36, .05, 4.5, 'dunkelstahl'); fk.location = (.2, .47, 0)
     zyl(.85, 40, (0, 2.45, .1), mat('griffblau', '#1769e0', .32, lack=.4), 'x', .02); box((2.4, 1.0, 1.6), (0, 1.75, .1), k, .12)
     return dict(schieber=SG, stift=PI_, stiftfeder=fs, schluessel=KG, stoss=fk)
 def s10(t):         # coin pushes the slider, the pin lifts, key and chain jump out
     import bpy, props_hand; studio(s=6.5, mitte=(0, 0, 0)); S = schlosskasten(); mu = t.wort('Münze')+1; hi = t.wort('hineingesteckt')+3; m = eine_muenze(); m.scale = (.1,)*3; m.rotation_euler = (pi/2, 0, 0); m.location = (0, 0, 0); vor = set(bpy.data.objects)
-    props_hand.hand({2: (-.0098, -.0022, -.0010), 1: (-.0090, .0022, .0035)}, (-.112, .004, -.020), (1, -.03, .12), (.10, 1, -.05), side='R', curl={3: (0, 48, 62, 36), 4: (0, 58, 70, 40), 5: (0, 64, 72, 40)}, who='mann', sleeve='#2f6f78', wander=False, skin_kw=dict(res=2048)); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]
+    props_hand.hand({2: (-.0150, -.001, -.0005)}, (-.165, .004, -.022), (1, -.03, .10), (.10, 1, -.10), side='R', curl={1: (10, 20, 30, 25), 3: (0, 62, 80, 50), 4: (0, 68, 84, 52), 5: (0, 72, 84, 52)}, who='mann', sleeve='#2f6f78', wander=True, skin_kw=dict(res=2048)); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]
     H = gruppe(neu, name='hand'); H.scale = (100,)*3; A = gruppe([H, m], name='haelt'); x = lambda f: lin([(0, 0)], f)
     X = lambda f: -7.6+2.10*st(f, -6, mu-2)+(0 if f < mu else 1.20*st(f, mu, hi)); bahn(A, 'location', lambda f: (X(f), .55, .012*sin(f*.7)*(f < mu)), t.N); d = lambda f: max(0, X(f)+5.50)
     bahn(S['schieber'], 'location', lambda f: (d(f), 0, 0), t.N); hub = lambda f: .60*st(d(f), .72, 1.13); bahn(S['stift'], 'location', lambda f: (2.15, .50, hub(f)), t.N); bahn(S['stiftfeder'], 'scale', lambda f: (1, 1, .74-hub(f)), t.N)
-    def raus(f): u = max(0, f-hi+1); return min(3.4, .95*u)-stoss(f, hi+3, .4, 4, 1.0) if u else 0
+    def raus(f): u = max(0, f-hi+1); return min(2.6, .8*u)-stoss(f, hi+3, .4, 4, 1.0) if u else 0
     bahn(S['schluessel'], 'location', lambda f: (raus(f), 0, 0), t.N); bahn(S['schluessel'], 'rotation_euler', lambda f: (stoss(f, hi, .10, 5, 1.2), stoss(f, hi+2, .05, 5, 1.3), 0), t.N); bahn(S['stoss'], 'location', lambda f: (.2+d(f), .47, 0), t.N); bahn(S['stoss'], 'scale', lambda f: (max(.12, min(1.9, 1.12+raus(f)-.2-d(f))) if f >= hi-1 else max(.12, .92-d(f)*.62), 1, 1), t.N)
-    c = kamera([(1, (-5.5, -27, 7.0), (-1.9, 0, -1.7)), (mu, (-3, -26, 6.0), (-1.0, 0, -1.7)), (t.N, (5.0, -26, 5.0), (.9, 0, -1.7))], 62); ruck(c, lambda f: (0, 0, stoss(f, hi, .12, 3, 2.2)), t.N)
+    c = kamera([(1, (-11.5, -30, 9.0), (-6.8, 0, .3)), (mu, (-8, -30, 8.0), (-4.6, 0, .3)), (hi, (-1, -32, 7.0), (-.4, 0, .2)), (t.N, (8.5, -35, 6.5), (5.6, 0, -.8))], 62); ruck(c, lambda f: (0, 0, stoss(f, hi, .12, 3, 2.2)), t.N)
 GRIFF = lambda dz=0.: dict(space='table', at=(.165, -.385, .030+dz), dir=(-.06, -.80, -.55), palm=(-.05, .50, -.86), pole=(.75, .55, -.8), curl=(62, 66, 70, 74), joints=(1., 1.15, .8), spread=0, thumb=(22, 24, 24), thumb_in=34)
 JY = .50+.40                                                            # Jonas stands behind the handle
 def schieber(t, seed=2, detail='mid'):
@@ -470,13 +474,13 @@ def s2(t):          # he shakes the handle, nothing moves; then he looks at us
     parkplatz(x_linien=(-1.7,), hinten=7.); C = einkaufswagen(); E = einkauf(); h, Mo, e = schieber(t); be = t.wort('bewacht'); ni = t.wort('nicht'); inn = gruppe(list(E.values())); G = C['G']; inn.parent = G; inn.matrix_parent_inverse = G.matrix_world.inverted()
     Mo.emotion(h, 'wuetend', 0, .9); Mo.look(h, (.0, .1, .75), 0); Mo.emotion(h, 'besorgt', ni+4); Mo.emotion(h, 'geschockt', be-3, 1.25); Mo.look(h, (e[0]+.06, -3, e[2]-.08), be-7, head=.75, blend=7); Mo.set_pose(h, 'haende_tisch', be-4, 8, table=1.018, arms=GRIFF(), clav=(0, 14, 0)); gesichtslicht(e, 1.0)
     sch = lambda f: sin(f*1.55)*(1-st(f, ni+2, ni+12))*.020; g0 = G.location.copy(); r0 = h.rig.location.copy(); bahn(G, 'location', lambda f: (g0.x, g0.y+sch(f)*.25, g0.z), t.N); bahn(G, 'rotation_euler', lambda f: (sch(f)*.75, 0, sch(f+1)*.18), t.N); bahn(h.rig, 'location', lambda f: (r0.x, r0.y+sch(f)*.55, r0.z), t.N)
-    kamera([(1, (.42, -1.05, 1.62), (.02, .7, 1.27)), (ni, (.34, -.90, 1.62), (.02, .7, 1.30)), (t.N, (.10, -.42, e[2]+.02), (.0, e[1], e[2]-.13))], 56, fstop=5.6, scharf=tuple(e))
+    kamera([(1, (.42, -1.05, 1.62), (.02, .7, 1.27)), (ni, (.34, -.90, 1.62), (.02, .7, 1.30)), (t.N, (.07, -.08, e[2]+.02), (.0, e[1], e[2]-.09))], 56, fstop=3.5, scharf=tuple(e))
 def s11(t):         # looks at the coin in the lock, points at the line, pushes again: back to the first picture
     eu = t.wort('Euro'); hi = t.wort('hierhin'); B = parkplatz(bord=-.46); C = einkaufswagen(); E = einkauf(); h, Mo, e = schieber(t, 5); G = C['G']; inn = gruppe(list(E.values())); inn.parent = G; inn.matrix_parent_inverse = G.matrix_world.inverted()
-    sr = [box((30, .020, .010), (0, VA[1]-.0, .0005), ROT_M(), .001)]; sr[0].parent = B
-    los = t.N-9; fa = lambda f: .062*max(0, f-los)*st(f, los-2, los+5); bahn(B, 'location', lambda f: (0, fa(f), 0), t.N); rollen(C, fa, t.N)
+    sr = [box((30, .030, .010), (0, VA[1], .0005), ROT_M(), .001)]; sr[0].parent = B
+    los = t.N-12; sto = lambda f: .10*sin(pi*max(0, min(1, (f-los)/7)))+stoss(f, los+7, .02, 3, 1.5); bahn(G, 'rotation_euler', lambda f: (sto(f), 0, 0), t.N); r0 = h.rig.location.copy(); bahn(h.rig, 'location', lambda f: (r0.x, r0.y-.12*sto(f), r0.z), t.N)
     Mo.emotion(h, 'besorgt', 0); Mo.look(h, (0, .50, 1.06), 0); Mo.emotion(h, 'genervt', t.wort('er'), 1.4); ZEIG = dict(space='sh', at=(.02, -.38, -.30), dir=(-.05, -.80, -.62), palm=(-.55, .0, -.84), pole=(.55, .35, -1), curl=(4, 68, 74, 76), thumb=(18, 26, 30), thumb_in=30, joints=(.95, 1.25, .8), spread=0)
-    Mo.look(h, (.15, -.6, 0), t.wort('gehört'), head=.7, blend=8); Mo.set_pose(h, 'haende_tisch', t.wort('eben'), 9, table=1.018, arm_L=GRIFF(), arm_R=ZEIG); gesichtslicht(e, 1.)
+    Mo.look(h, (.15, -.6, 0), t.wort('gehört')+2, head=.7, blend=8); Mo.set_pose(h, 'haende_tisch', t.wort('gehört')+2, 9, table=1.018, arm_L=GRIFF(), arm_R=ZEIG); Mo.set_pose(h, 'haende_tisch', hi-2, 8, table=1.018, arms=GRIFF()); Mo.emotion(h, 'wuetend', hi, 1.1); gesichtslicht(e, 1.)
     o = orange((.31, -.52, .039), w=2.); bahn(o, 'location', lambda f: (.33-.0030*max(0, f-30), -.40-.0065*max(0, f-30), .039), t.N); bahn(o, 'rotation_euler', lambda f: (.17*max(0, f-30), .3, 0), t.N)
-    kamera([(1, (.62, -1.05, 1.50), (.02, .55, 1.15)), (eu+6, (.55, -.80, 1.52), (.02, .60, 1.18)), (t.wort('nur'), (.62, -1.10, 1.30), (.03, .30, .95)), (hi+5, (.66, -1.18, .36), (.10, -.35, .26)), (los, (.70, -1.26, .38), (.07, -.22, .37)), (t.N, *KAM1)], 40, fstop=5.6)
-    import bpy; c = bpy.context.scene.camera; key(c.data, 'lens', [(1, 44), (eu+6, 46), (t.wort('nur'), 36), (hi+5, 34), (t.N, L1)])
+    kamera([(1, (.62, -1.05, 1.50), (.02, .55, 1.15)), (eu+6, (.55, -.80, 1.52), (.02, .60, 1.18)), (t.wort('nur'), (.60, -1.10, 1.34), (.02, .45, 1.05)), (hi+1, (.66, -1.10, .34), (.13, -.39, .07)), (los-1, (.75, -1.32, .39), (.055, -.19, .33)), (t.N, *KAM1)], 40, fstop=5.6)
+    import bpy; c = bpy.context.scene.camera; key(c.data, 'lens', [(1, 44), (eu+6, 46), (t.wort('nur'), 36), (hi+1, 40), (los-1, 29), (t.N, L1)])
