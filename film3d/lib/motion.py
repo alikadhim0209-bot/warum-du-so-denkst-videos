@@ -579,14 +579,14 @@ def _emo_target(bk, name, s, nz=1.):
 def _blinks(h, frames, sp, gz):
     m = h._mo; o = []
     if m.idle and m.idle[0]['bl']:
-        e = m.idle[0]; rng = np.random.default_rng(e['seed']*101+7); f = e['f0']+rng.uniform(.5, 2.)*FPS
+        e = m.idle[0]; rng = np.random.default_rng(e['seed']*101+7); f = e['f0']+rng.uniform(.5, 3.)*FPS
         while f < e['f1']-6:
             q = [i for i, w in _xfade(m.emo, f, m) if w > .5 and i >= 0]; nm = m.emo[q[0]]['name'] if q else ''; k = EMO.get(nm, {}).get('_blink', 1.); o.append(round(f)); f += rng.gamma(4., .85)*FPS/k
             if rng.random() < .10: o.append(round(o[-1]+9))
         o += [b for b in sp['blinks'] if e['f0'] < b < e['f1']-6]
     o += gz; o.sort(); r = []
     for b in o:
-        if not r or b-r[-1] >= 9: r.append(b)
+        if not r or b-r[-1] >= (9 if b in gz else 14): r.append(b)
     sh = [e['f'] for e in m.emo if e['name'] in ('geschockt', 'aengstlich')]                                    # eyes stay wide right after a shock
     return [b for b in r if not any(-2 <= b-x < 26 for x in sh)]
 

@@ -189,7 +189,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             if s.get('partner'): return Vector(M[s['partner']][:3])+Vector((0, 0, 1.55 if M[s['partner']][4] == 'stand' else .74))
             return ey+fw*2
         for i, a in enumerate(s['actors']):
-            h = H[a['key']]; motion.idle(h, 0, N+8, seed=e['slug'].__len__()*7+i)
+            h = H[a['key']]; motion.idle(h, 0, N+8, seed=int(hashlib.md5((e['slug']+s['id']+a['key']).encode()).hexdigest()[:4], 16))
             motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0, **pose_over(a)); motion.emotion(h, a.get('emotion') or 'neutral', 0, blend=0); motion.look(h, tgt(a, None), 0, blend=0)
             for b in a.get('beats', []):
                 l = T['lines'][b['line']]; w = l['words']; fb = round(w[min(b.get('word', 0), len(w)-1)]['start']*FPS)-f0 if w else round(l['start']*FPS)-f0; fb = max(1, fb-4)
