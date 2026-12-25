@@ -62,25 +62,43 @@ def schulter(f, farbe, w=.98):
         for j in range(3): a, b = i*4 + j, (i + 1)*4 + j; T += [(a, b, a+1), (a+1, b, b+1)]
     f.dazu('kragen', Teil(np.array(V), T, hexc(farbe), np.array(W), kante=.5))
 
+def rand_glatt(t, y, unten=True, welle=.0, runden=6):
+    """Offenen Saum gerade ziehen: Randpunkte auf Hoehe y setzen und im Kreis glaetten (sonst zackig)."""
+    T = np.array(t.T); E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); u, n = np.unique(E, axis=0, return_counts=True); R = u[n == 1]; V = t.V; mal = V[R].mean(1)[:, 1]; R = R[(mal < y + .8) & (mal > y - .8)]
+    N = {}
+    for a, b in R: N.setdefault(a, []).append(b); N.setdefault(b, []).append(a)
+    i = np.array(sorted(N)); V[i, 1] = y + welle*np.sin(V[i, 0]*3.1 + V[i, 2]*2.3)
+    for _ in range(runden):
+        P = V.copy()
+        for a in i: P[a] = .5*V[a] + .5*V[N[a]].mean(0)
+        V[i] = P[i]
+    return t
+
+def nase_zart(f, d=.009):
+    """Nasenloecher duenner: von schraeg vorn wirkten sie wie ein schwarzer Fleck."""
+    alt = f.st.strich; f.st.strich = lambda P, dicke=.012, *a, **k: alt(P, d if dicke > d and all(6.86 < y < 6.93 for _, y in P) else dicke, *a, **k)
+
 @figur
 def anton():     # Totengraeber, Anfang 50: rotblondes kurzes Haar, Sommersprossen, Koteletten, rostorange Arbeitsjacke mit Leuchtstreifen
     f = Figur(dict(name='Anton Voss', id='glocke.anton', makro=dict(gender=1, age=.55, muscle=.62, weight=.52, height=.58),
         form=form(kopf=[('eckig', .6), ('lang', .35)], kiefer=[('kantig', .45), ('grube', .7)], augen=['mittel', ('haengend', .35)], nase=[('breit', .35), ('lang', .25)], mund=('normal', 1), ohr=('abstehend', .45), wange=('hoch', .4), koerper=('v', .45)),
         farben=dict(haut='#e3ad8b', lippe='#b0655a', wange='#d67f66', ringstark=0, nagel='#eec2ae')))
-    sommersprossen(f); f.striche_gesicht(form='gerade', brauen=.075, braue='#9a4f22', nase='fluegel', falten=0, stirn=1, ringe=0, lidform='normal', kinn='grube', ecken=0).augen(rp=.13, ri=.40, iris='#3f7f6e').mund(zahn='#f3ecdc')
+    sommersprossen(f); nase_zart(f); f.striche_gesicht(form='gerade', brauen=.075, braue='#9a4f22', nase='fluegel', falten=0, stirn=1, ringe=0, lidform='normal', kinn='grube', ecken=0).augen(rp=.13, ri=.40, iris='#3f7f6e').mund(zahn='#f3ecdc')
     f.haar(dict(stirn=46, pony=38, seite=-20, hinten=-30, farbe='#b5602a', dicke=.12, wild=1.1, reihen=3, breite=13, scheitel=24))
-    f.kleid('cortu_cargo_pants', ['#474a52'], falten=.03, ueber=4.05).kleid('scailman_semitransparent_water_boots', ['#3f5a34'], lift=.16); hy, ny = f.g('Hips')[1], f.g('Neck')[1]
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.6) & (V[:, 1] > hy - .95), lambda P: .21 + .07*np.clip((hy + 1.6 - P[:, 1])/2.2, 0, 1), '#d4622a', glatt=8, falten=.035); t = f.teile['kleidung'][-1]
+    f.kleid('scailman_semitransparent_water_boots', ['#2f4229'], lift=.16); b = f.teile['kleidung'][-1]; bo = f.V[:, 1].min(); bT = np.array(b.T); b.T = bT[(b.V[bT][:, :, 1] < bo + 4.35).all(1)]; rand_glatt(b, bo + 4.35); hoch = b.V[:, 1] > bo + 2.2
+    for s, sg in (('Left', 1), ('Right', -1)): q = hoch & (b.V[:, 0]*sg > 0); b.W[q] = f.nur(s + 'Leg')
+    f.huelle(lambda V: region(f, 'Hips', 'Spine', 'UpLeg', 'Leg', ab=.6) & (V[:, 1] < f.g('Hips')[1] + .7) & (V[:, 1] > bo + 1.6), lambda P: .09 + .09*np.clip((P[:, 1] - bo - 3)/4, 0, 1), '#474a52', glatt=5, falten=.03); hy, ny = f.g('Hips')[1], f.g('Neck')[1]
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.6) & (V[:, 1] > hy - .95), lambda P: .21 + .07*np.clip((hy + 1.6 - P[:, 1])/2.2, 0, 1), '#d4622a', glatt=8, falten=.035); t = f.teile['kleidung'][-1]; rand_glatt(t, hy - .80, welle=.03)
     ringband(f, t, hy + .55, hy + .95, '#e9ecec'); ringband(f, t, hy + .43, hy + .55, '#f0d83a', ab=.028); ringband(f, t, hy + .95, hy + 1.07, '#f0d83a', ab=.028)
     for s in ('Left', 'Right'): armband(f, t, s, .30, .46, '#e9ecec'); armband(f, t, s, .84, .97, '#38404a', .05)
-    leiste(f, t, '#38404a', -.10, .10, hy - .85, ny - .42); kragenring(f, '#38404a', .44, 0, .56, .70); schulter(f, '#38404a'); return f
+    leiste(f, t, '#38404a', -.10, .10, hy - .85, ny - .42); kragenring(f, '#38404a', .44, 0, .56, .70); schulter(f, '#d4622a', 1.0); c = f.g('Neck'); q = (f.V[:, 1] < ny + .35) & (f.W0[:, f.names.index('mixamorig:Head')] < .02) & (np.hypot(f.V[:, 0], f.V[:, 2] - c[2]) > .62) & (f.V[:, 1] > hy) & (abs(f.V[:, 0]) < 2.6); f.hautfarbe[q] = hexc('#38404a'); return f
 
 @figur
 def uwe():       # Kollege, Mitte 60: langes schmales Gesicht, silbernes Haar nach hinten, eckige Brille, brauner Strickpulli mit Hemdkragen
     f = Figur(dict(name='Uwe', id='glocke.uwe', makro=dict(gender=1, age=.76, muscle=.42, weight=.60, height=.60),
         form=form(kopf=[('birne', .7), ('lang', .3)], kiefer=[('weich', .6), ('lang', .35)], augen=['klein', ('tief', .3)], nase=[('haken', .55), ('gross', .3)], mund=('breit', .55), ohr=('lang', .7), wange=('haengend', .45), stirn=('hoch', .6), koerper=[('bauch', .5), ('rundruecken', .5)]),
         farben=dict(haut='#c99474', lippe='#9c5c50', wange='#b9725a', ringstark=0, nagel='#e0b39c')))
-    f.striche_gesicht(form='bogen', brauen=.07, braue='#b9b4aa', nase='fluegel', falten=2, stirn=2, ringe=0, lidform='rund', kinn=0, ecken=0).augen(rp=.13, ri=.40, iris='#5a3a1e').mund(zahn='#ece2c8')
+    nase_zart(f); f.striche_gesicht(form='bogen', brauen=.07, braue='#b9b4aa', nase='fluegel', falten=2, stirn=2, ringe=0, lidform='rund', kinn=0, ecken=0).augen(rp=.13, ri=.40, iris='#5a3a1e').mund(zahn='#ece2c8')
     f.haar(dict(stirn=52, pony=60, seite=10, hinten=-38, farbe='#d4d3cf', dicke=.15, wild=.55, reihen=3, breite=14, scheitel=0, bausch=.6)); brille(f, '#3a2a20', eckig=True)
     f.kleid('toigo_wool_pants', ['#4a4238']).kleid('shoes03', ['#2a1c14']).kleid('toigo_fisherman_sweater', ['#6d4a2e'], lift=.13, falten=.04)
     kragenring(f, '#dfe6ea', .40, 14, .56, .72); return f
