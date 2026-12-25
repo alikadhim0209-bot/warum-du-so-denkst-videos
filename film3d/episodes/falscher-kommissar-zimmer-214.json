@@ -215,7 +215,7 @@
    "variant": "tag",
    "focus": "ruth",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -353,7 +353,21 @@
      "secs": 3.0
     }
    ],
-   "note": "Ortswechsel: Ruth im Mantel am Schreibtisch der Bankangestellten Lena. Es geht um ihr ganzes Geld."
+   "note": "Ortswechsel: Ruth im Mantel am Schreibtisch der Bankangestellten Lena. Es geht um ihr ganzes Geld.",
+   "camera": [
+    [
+     -1.95,
+     -1.55,
+     1.5
+    ],
+    [
+     -0.06,
+     -0.24,
+     0.95
+    ],
+    30,
+    5.6
+   ]
   },
   {
    "id": "s6",
@@ -414,7 +428,7 @@
      "look": "lena",
      "prop": {
       "kind": "handy",
-      "hand": "R",
+      "hand": "L",
       "graphic": {
        "kind": "anruf",
        "data": {
@@ -435,7 +449,21 @@
      ]
     }
    ],
-   "note": "Ruth lügt schlecht: Beim Antworten wandert ihr Blick hinunter zum Handy."
+   "note": "Ruth lügt schlecht: Beim Antworten wandert ihr Blick hinunter zum Handy.",
+   "camera": [
+    [
+     0.15,
+     0.45,
+     1.22
+    ],
+    [
+     -0.34,
+     -0.98,
+     1.08
+    ],
+    72,
+    4
+   ]
   },
   {
    "id": "s8",
@@ -608,7 +636,7 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "ruth",
@@ -631,7 +659,7 @@
      "look": "karim",
      "prop": {
       "kind": "handy",
-      "hand": "R",
+      "hand": "L",
       "graphic": {
        "kind": "anruf",
        "data": {
@@ -643,7 +671,21 @@
      }
     }
    ],
-   "note": "Die leise Geste, die alles kippt: Der Fremde steht neben Ruth, Handfläche nach oben, ohne ein Wort."
+   "note": "Die leise Geste, die alles kippt: Der Fremde steht neben Ruth, Handfläche nach oben, ohne ein Wort.",
+   "camera": [
+    [
+     0.05,
+     0.52,
+     1.12
+    ],
+    [
+     -0.68,
+     -1.08,
+     1.13
+    ],
+    31,
+    4
+   ]
   },
   {
    "id": "s14",
@@ -669,7 +711,7 @@
      "look": "karim",
      "prop": {
       "kind": "handy",
-      "hand": "R",
+      "hand": "L",
       "graphic": {
        "kind": "anruf",
        "data": {
@@ -690,7 +732,21 @@
      ]
     }
    ],
-   "note": "Ruth ringt mit sich. Dann reicht sie dem Fremden das Handy."
+   "note": "Ruth ringt mit sich. Dann reicht sie dem Fremden das Handy.",
+   "camera": [
+    [
+     -1.0,
+     0.42,
+     1.32
+    ],
+    [
+     -0.45,
+     -0.88,
+     0.97
+    ],
+    42,
+    4
+   ]
   },
   {
    "id": "s15",
@@ -704,13 +760,13 @@
    "focus": "karim",
    "size": "nah",
    "angle": "front",
-   "height": "augen",
+   "height": "unten",
    "move": "ruhig",
    "actors": [
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "handy_schauen",
      "emotion": "freundlich",
      "look": "hand",
@@ -775,14 +831,14 @@
    "variant": "bank",
    "focus": "karim",
    "size": "gross",
-   "angle": "links",
-   "height": "augen",
+   "angle": "front",
+   "height": "unten",
    "move": "rein",
    "actors": [
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "hand",
@@ -794,7 +850,8 @@
        "emotion": "schmunzelt",
        "look": "hand"
       }
-     ]
+     ],
+     "empty": "RL"
     }
    ],
    "note": "Karim stellt eine harmlose Frage. Der Betrüger antwortet großspurig und läuft in die Falle; Karim schmunzelt."
@@ -817,10 +874,11 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "steht",
      "emotion": "neutral",
-     "look": "hand"
+     "look": "hand",
+     "empty": "RL"
     }
    ],
    "note": "Karim wird ernst: Er ist der, für den sich der Anrufer ausgibt."
@@ -939,7 +997,7 @@
      "key": "ruth",
      "outfit": "strasse",
      "mark": "gast",
-     "pose": "haende_tisch",
+     "pose": "sitzt",
      "emotion": "neutral",
      "look": "hand",
      "beats": [
@@ -955,10 +1013,21 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "steht",
      "emotion": "freundlich",
-     "look": "ruth"
+     "look": "ruth",
+     "empty": "RL",
+     "prop": {
+      "kind": "ausweis",
+      "hand": "R",
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "DIENSTAUSWEIS\nKriminalpolizei\nKarim Demir"
+       }
+      }
+     }
     }
    ],
    "sfx": [
@@ -970,7 +1039,21 @@
      "secs": 0.8
     }
    ],
-   "note": "Ruth antwortet dem Betrüger auf seine allererste Frage. Zuerst Blick zum Handy, dann hoch zu Karim, der neben ihr steht. Schleife zu Bild 1."
+   "note": "Ruth antwortet dem Betrüger auf seine allererste Frage. Zuerst Blick zum Handy, dann hoch zu Karim, der neben ihr steht. Schleife zu Bild 1.",
+   "camera": [
+    [
+     -1.0,
+     1.0,
+     1.38
+    ],
+    [
+     -0.68,
+     -1.05,
+     1.13
+    ],
+    31,
+    4
+   ]
   }
  ]
 }
