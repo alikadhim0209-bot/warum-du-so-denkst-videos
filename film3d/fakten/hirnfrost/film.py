@@ -382,7 +382,7 @@ def brett(y0, z0, zahl, treffer, seed, breite=4.7):
 def s11(t):         # 13 of 100 slow eaters, 27 of 100 fast ones
     studio(s=4.2, mitte=(0, 0, 1)); h = t.wort('halb'); a = t.wort('versuch'); z1 = [round(a+i*(h-a)/12) for i in range(13)]; z2 = [round(a+i*(t.N-16-a)/26) for i in range(27)]
     brett(2.95, 0., 100, z1, 4); brett(-2.35, 0., 100, z2, 9); sn = schnecke((0, 0, 0), 1.5); key(sn, 'location', [(1, (1.7, 5.45, -.05)), (t.N, (.0, 5.45, -.05))], 'linear'); g = eistuete(True, 18.); g.location = (.9, .32, .45); g.rotation_mode = 'ZYX'; g.rotation_euler = (0, -1.35, 1.45); wackeln(g, 'rotation_euler', .03, 1.6)
-    kamera([(1, (-1.4, -11.5, 17.5), (0, .55, .2)), (t.N, (1.2, -10.6, 16.6), (0, .55, .2))], 62)
+    kamera([(1, (-1.6, -15.6, 20.2), (0, -1.45, .2)), (t.N, (1.4, -14.6, 19.2), (0, -1.45, .2))], 62)
 # ================================================================== Lena and her ice
 def eistuete(biss=False, gr=1.):
     """waffle cone (10.5 cm) with a scoop (6 cm), origin = where the hand holds it, metres x gr"""
