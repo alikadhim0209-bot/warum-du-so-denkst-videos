@@ -65,7 +65,7 @@ def shot_frames(e, s, strict=False):
     if bg is None:
         if strict: raise SystemExit('fehlt: '+bgp)
         print('FEHLT', bgp); bg = np.full((1280, 720, 3), 70, 'u1'); cv2.putText(bg, s['id'], (200, 640), 0, 4, (255, 255, 255), 6)
-    base = 1.0 if s['type'] == 'insert' else 1.10; bg = bg.astype('f4'); layers = None; ld = f"{W}/{e['slug']}/{s['id']}"
+    base = 1.0 if s['type'] == 'insert' else s.get('rand', 1.10); bg = bg.astype('f4'); layers = None; ld = f"{W}/{e['slug']}/{s['id']}"
     if s.get('actors') and s['type'] != 'insert':
         fl = sorted(f for f in os.listdir(ld) if f.endswith('.png')) if os.path.isdir(ld) else []
         if not fl and strict: raise SystemExit('fehlt: '+ld)
