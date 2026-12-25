@@ -493,7 +493,7 @@ def arm_szene(auf, P, za=1.36, **k):
     hh = unterarm(E_MM, auf, P, **{**dict(dick=.11, hub=1.2, felder=1.5, farbe='#d39a4e'), **k}); next(q for q in hh[0].data.materials[0].node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Subsurface Weight'].default_value = .10; g = gruppe(hh); g.scale = (E_MM,)*3; g.location = (0, 0, za); return g
 def lena_hinten(t, seed, emo):
     """Lena unscharf hinter dem Arm"""
-    h, Mo, e = lena(t); leichte_haut(h, False); H_ = duenner(bpy.data.objects['lena_hair'], 3, 14, 1.75).data; H_.materials.clear(); H_.materials.append(mat('haar_unscharf', '#2b1a12', .38)); h.rig.location.y += .60; h.rig.location.x += .035; h.rig.location.z -= .10; bpy.context.view_layer.update(); return h, Mo, e+A([.035, .60, -.10])
+    h, Mo, e = lena(t); leichte_haut(h, False); H_ = duenner(bpy.data.objects['lena_hair'], 1, 14, 1.7).data; H_.materials.clear(); H_.materials.append(mat('haar_unscharf', '#2b1a12', .38)); h.rig.location.y += .60; h.rig.location.x += .035; h.rig.location.z -= .10; bpy.context.view_layer.update(); return h, Mo, e+A([.035, .60, -.10])
 def s1(t):
     anfang(); an, st, auf = t.wort('Arm'), t.wort('stehen'), t.wort('auf'); studio(s=.35, mitte=(0, .1, 1.42), key=.6, kante=1.7, fuell=.6); h, Mo, e = lena_hinten(t, 2, None); gesichtslicht(tuple(e), .4); P = haut_punkte(260, 5, ph=(-1.15, 1.15)); g = np.random.default_rng(1).uniform(-3, 3, len(P))
     def au(f, x, ph, i): w = st-4+(x+26)/52*(auf+5-st)+g; return np.array([feder(f, q, 3.2, 11) for q in w])+.05*np.sin(f*1.9+i*2.1)*(.35+.65*(i % 3 == 0))+(1-ez(f, st-10, st-4))*.30*np.maximum(0, np.sin((f+4)/12*2*PI-x*.10))**2     # im Takt der Musik zucken sie schon
