@@ -367,7 +367,7 @@ N: Du stellst eine Getränkekiste vor sie hin und steigst drauf.
 N: Dann legst du ihr den Ellenbogen auf den Kopf. [p0.7]
 WIEBKE: Du stehst mir im Licht. [p0.5]
 N: Pock. [p0.7]
-DU: Ich weiß. [p1.2]
+DU: Ich weiß. [p2.6]
 
 # Titel 1: Was wäre, wenn dein SCHATTEN dir eine STUNDE voraus wäre?
 # Titel 2: Was wäre, wenn dein SCHATTEN plötzlich weg ist und du noch EINE Stunde hast?
