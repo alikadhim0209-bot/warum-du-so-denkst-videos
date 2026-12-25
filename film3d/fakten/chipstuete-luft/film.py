@@ -387,7 +387,7 @@ def s6(t):          # two bags plump down, the full one gives way under the arro
     for G_, x, d in ((GA, -1.06, 0), (GB, 1.12, 2)): G_.rotation_euler = (0, 0, pi/2+(.07 if d else -.06)); key(G_, 'location', [(1, (x, 0, .75+.35*d/2)), (4+d, (x, 0, 0))], 'rein'); G_.scale = (1, 1, 1)
     def stell(f):
         stelle(a, X[min(len(X)-1, f-1)]); GA.scale = (1+.05*stoss(f, 4, 1, 4, 1.3), 1+.05*stoss(f, 4, 1, 4, 1.3), 1-.16*stoss(f, 4, 1, 4, 1.3)); GB.scale = (1, 1, 1-.12*stoss(f, 6, 1, 1.5, 1.3)); z = Z[min(len(Z)-1, f-1)] if f >= k-2 else 1.0+1.1*(1-raus(f, k-10, k-2)); z += .55*rein(f, k+8, t.N) if f > k+8 else 0; pf.location = (-1.06, 0, z+1.45+.02); pf.scale = [st(f, k-11, k-6)]*3
-    jedes(stell); fahrt(lambda f: (A_(.7-.5*st(f, 1, t.N), -10.6+.6*st(f, 1, t.N), 4.6)+zitter(f, 5)+A_(0, 0, stoss(f, 4, .06, 3)), A_(.03, 0, .10), 47+3*st(f, 1, t.N)), 48)
+    jedes(stell); fahrt(lambda f: (A_(.7-.5*st(f, 1, t.N), -8.9+.5*st(f, 1, t.N), 7.4)+zitter(f, 5)+A_(0, 0, stoss(f, 4, .06, 3)), A_(.03, -.25, .0), 45+2*st(f, 1, t.N)), 48)
 def gasform_liegt(X, zu, n=60):
     """borders of the gas in the lying cut bag: x from seam to seam, z from the crisps up to the upper sheet"""
     q = X.shape[1]//4; o = X[14:-14, q][::-1]; x = np.linspace(o[0, 0]+.04, o[-1, 0]-.04, n); z = np.interp(x, o[:, 0], o[:, 2]); return np.stack([x, np.minimum(zu, z-.02)], 1), np.stack([x, z-.012], 1)
@@ -458,4 +458,4 @@ def s11(t):         # shelf: only the price per kilo tells the truth
     for q, x in ((T1, -1.16), (T2, 1.16)):
         key(q[2], 'location', [(1, (x, -.314, -.85)), (p-2, (x, -.314, -.85)), (p+6, (x, -.62, -.70))], 'federnd'); key(q[2], 'scale', [(1, (1, 1, 1)), (p-2, (1, 1, 1)), (p+6, (1.62, 1.62, 1.62))], 'federnd'); kt = box((2.12, .03, .42), (x, -.55, -.70), mat('fahne', '#ffe14d', .5), r=.05); key(kt, 'scale', [(1, (0, 0, 0)), (p-3, (0, 0, 0)), (p+5, (1, 1, 1))], 'federnd'); key(kt, 'location', [(1, (x, -.306, -.85)), (p-2, (x, -.306, -.85)), (p+6, (x, -.55, -.70))], 'federnd'); key(q[1], 'location', [(1, (x, -.312, -.40)), (p-2, (x, -.312, -.40)), (p+5, (x, -.312, -.32))])
     def stell(f): c = f-k; h = .42*abs(sin(pi*min(2, c/8)))*(.45 if c > 8 else 1) if 0 < c < 16 else 0; GB.location = (1.16, .62, .03+h); GB.scale = (.90*(1-.06*h), .95, .86*(1+.10*h-(.10*stoss(f, k+8, 1, 3) if c >= 8 else 0))); GA.rotation_euler = (0, .012*sin(f*.2), 0)
-    jedes(stell); fahrt(lambda f: (A_(-1.0+1.2*st(f, 1, p+4), -9.6, 1.55)+zitter(f, 5), A_(-.75+.80*st(f, 1, p+4), 0, .62-.34*st(f, 1, p+4)), 66-24*st(f, 1, p+4)+2*st(f, p+4, t.N)), 66)
+    jedes(stell); fahrt(lambda f: (A_(-1.0+1.2*st(f, 1, p+4), -9.6, 1.55)+zitter(f, 5), A_(-.75+.80*st(f, 1, p+4), 0, .18+.10*st(f, 1, p+4)), 50-8*st(f, 1, p+4)+2*st(f, p+4, t.N)), 66)
