@@ -81,7 +81,7 @@ def grade(sc, s, exp):
 S_GRADE = {}
 # ---------------------------------------------------------------- plates
 def is_near(o, s): return not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', []))     # obj['marks']: near only for these marks
-def plates(e, only, res=720, spp=40):
+def plates(e, only, res=720, spp=24):
     import bpy, common; from mathutils import Vector; os.makedirs(W+'/plates', exist_ok=True); G = {}
     for s in e['shots']:
         if s['type'] == 'insert' or (only and s['id'] not in only): continue
