@@ -72,7 +72,7 @@ def skelett(h, side='L'):
         o = kiesel((0, 0, 0), (gr[1], gr[0], gr[2]), i); a = w+f*u*1.15+ac*v-pn*.002; setz(o, a, a+f, -pn, 'wrist'); o.scale = o.scale; o.matrix_world = o.matrix_world @ Matrix.Diagonal((gr[1], gr[0], gr[2], 1)); obs[f'c{i}'] = o
     e = J('lowerarm01'); A = (e-w)/np.linalg.norm(e-w)
     for n, s, r in (('speiche', .011, 1.35), ('elle', -.013, .95)):        # forearm stumps
-        o = knochen(.12, .021*r, 'mhk'); a = w+ac*s+A*.003-pn*.002; setz(o, a, a+A, -pn, 'lowerarm02'); obs[n] = o
+        o = knochen(.20, .021*r, 'mhk'); a = w+ac*s+A*.003-pn*.002; setz(o, a, a+A, -pn, 'lowerarm02'); obs[n] = o
     return obs, gel
 def gelenkpunkt(h, gel, k, j=1):
     b, p = gel[(k, j)]; pb = h.rig.pose.bones[b]; return h.rig.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted() @ Vector(p)
@@ -132,8 +132,10 @@ def platte(name, P, m, y=0., tiefe=.25, b=.014, ds=.035, gitter=.07, rel=None):
         inner = G.buffer(-b*1.05); x0, z0, x1, z1 = G.bounds; g = np.stack(np.meshgrid(np.arange(x0, x1, gitter), np.arange(z0, z1, gitter)), -1).reshape(-1, 2)+np.random.default_rng(1).uniform(-.2, .2, (len(np.arange(x0, x1, gitter))*len(np.arange(z0, z1, gitter)), 2))*gitter; ig = G.buffer(-b-gitter*.45); g = g[contains_xy(ig, g[:, 0], g[:, 1])] if len(g) and not ig.is_empty else np.zeros((0, 2))
         Q = np.concatenate(R2+[g]); T = Delaunay(Q).simplices; c = Q[T].mean(1); pr = G.buffer(-b*.6); T = T[contains_xy(pr, c[:, 0], c[:, 1])]; o = len(vf); nb = sum(map(len, R2)); h = np.zeros(len(Q))
         if rel is not None: h[nb:] = rel(Q[nb:, 0], Q[nb:, 1])
-        vf += [(x, y-hh, z) for (x, z), hh in zip(Q, h)]; a = Q[T]; e1, e2 = a[:, 1]-a[:, 0], a[:, 2]-a[:, 0]; s = e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0]; ff += [tuple(o+t) if ss > 0 else tuple(o+t[::-1]) for t, ss in zip(T, s)]
-    k = len(V); return _mesh(name, V+vf, F_+[tuple(k+i for i in f) for f in ff], m)
+        vf += [(x, y-hh, z) for (x, z), hh in zip(Q, h)]; a = Q[T]; e1, e2 = a[:, 1]-a[:, 0], a[:, 2]-a[:, 0]; s = e1[:, 0]*e2[:, 1]-e1[:, 1]*e2[:, 0]; ok = np.abs(s) > .06*np.maximum((e1**2).sum(1), (e2**2).sum(1))*.2; T, s = T[ok], s[ok]; ff += [tuple(o+t) if ss > 0 else tuple(o+t[::-1]) for t, ss in zip(T, s)]
+    k = len(V); o = _mesh(name, V+vf, F_+[tuple(k+i for i in f) for f in ff], m)
+    if rel is None: o.data.polygons.foreach_set('use_smooth', [min(p.vertices) < k for p in o.data.polygons])       # flat face: thin triangles would cancel the vertex normals (black spots)
+    return o
 def rueckseite(name, P, m, tiefe=1., n=26, y=0.):
     """rounded back of a cut body: the outline shrinks towards the middle line while it goes back"""
     q, no = _ring(P, .05); c = P.representative_point(); V = []; F_ = []; N = len(q); mitte = np.array([[x*.0+0, z] for x, z in q])
@@ -197,14 +199,14 @@ class Gelenk:
         def lappen(x, z): D, _ = tr.query(np.stack([x, z], 1), 3); u = np.clip(1-(D[:, 0]/.17)**2, 0, 1); v = np.clip((D[:, 1]-D[:, 0])/.05, 0, 1); return .085*np.sqrt(u)*(.55+.45*v*(2-v))
         if haut:
             s._w(rueckseite('haut_aussen', F['haut'], M_('haut_o'), tiefe)); s._w(platte('haut', d(F['haut'], F['leder']), M_('haut_s'), 0, .1, ds=.022, b=.008)); s._w(platte('leder', d(F['leder'], F['fett']), M_('leder'), .0, .1, ds=.022))
-            s._w(platte('grund', d(F['leder'].buffer(-.02), syn.buffer(-.02)), mat('grund', '#e9b99a', .6), .10, .05))
-            s._w(platte('fett', d(F['fett'], kap, *[q.buffer(eps) for q in st], kno, pl), M_('fett'), .02, .15, gitter=.026, rel=lappen))
+            s._w(platte('grund', d(F['leder'].buffer(-.02), syn.buffer(-.02)), mat('grund', '#f0b45a', .6, leucht=.18), .125, .05))
+            s._w(platte('fett', d(F['fett'], kap, *[q.buffer(eps) for q in st], kno, pl).buffer(-.024).buffer(.022), M_('fett'), .02, .15, gitter=.026, rel=lappen))
             for q, y in zip(st, (0, 0, 0)): s._w(platte('sehne', d(q, pl, kap), M_('sehne'), -.05, .2, b=.024, ds=.022))
         s._w(platte('kapsel', d(kap, syn, kno.buffer(eps), pl), M_('kap'), -.02, .5, b=.025)); s._w(platte('innenhaut', d(syn, raum, kno.buffer(eps), pl.buffer(eps)), M_('syn'), -.045, .4, b=.02)); s._w(platte('faserplatte', d(pl, syn, kno), M_('faser'), -.05, .3, b=.035))
         s._w(s._mulde(d(raum, Point(0, 9))))                                                                     # pink back wall of the joint space
         # bones: shell, spongy inside, cartilage
         for nm, B, K, ob in (('u', U, ku, None), ('o', O, ko, s.fest)):
-            inn = d(B, K).buffer(-.075); inn = max(inn.geoms, key=lambda g: g.area) if inn.geom_type != 'Polygon' else inn; P = [platte('rinde', d(d(B, K.buffer(.004)), inn), M_('rinde'), -.085, .35, b=.028), platte('mark', inn.buffer(.02), M_('mark'), .10, .05), s._schwammobj(nm, inn), platte('knorpel', K, M_('knorp'), -.10, .3, b=.034, ds=.025)]
+            inn = d(B, K).buffer(-.075); inn = max(inn.geoms, key=lambda g: g.area) if inn.geom_type != 'Polygon' else inn; P = [platte('rinde', d(d(B, K.buffer(.004)), inn), M_('rinde'), -.085, .35, b=.028), platte('mark', inn.buffer(.02), M_('mark'), .10, .05), s._schwammobj(nm, inn), platte('knorpel', K.buffer(-.042).buffer(.042), M_('knorp'), -.10, .3, b=.034, ds=.025)]
             if ob:
                 for q in P: q.parent = ob
         q = drehhaelfte('kopf', bogenpkt((0, 0), RK-.002, 90, -36, 40)+[(.60, -.72), (.50, -1.05), (.45, -1.7), (.45, -4.2)], M_('knorp')); cz = RK+SP0-1.02; p = drehhaelfte('pfanne', bogenpkt((0, cz), 1.02+.001, 90, 47, 30)+[(.79, .95), (.72, 1.12), (.52, 1.42), (.41, 1.95), (.38, 4.6)], M_('knorp')); p.parent = s.fest
@@ -241,7 +243,7 @@ def rechte(**kw):
     return hand(**{**dict(contacts={1: (-.018, -.040, .205)}, wander=False, wrist=(.088, .024, .180), dir=(-1, -.10, .02), palm=(.10, -1, 0), side='R', curl={1: (10, 20, 30, 25), 2: (0, 62, 88, 48), 3: (0, 66, 90, 50), 4: (0, 70, 92, 52), 5: (0, 74, 92, 52)}, who='mann', sleeve='#1f6f74', seed=4), **kw})
 def nagelmat():
     if 'nagel' in _M: return _M['nagel']
-    m, nt, p, N, L = _nt('nagel'); a = N('ShaderNodeAttribute'); a.attribute_name = 'laenge'; r = N('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb('#f4dcd0'), 1); e[1].position = .2; e[1].color = (*rgb('#e3a88d'), 1); q = e.new(.90); q.color = (*rgb('#e2a489'), 1); q = e.new(.95); q.color = (*rgb('#f3e0d0'), 1); L(a.outputs['Fac'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .22; p.inputs['Coat Weight'].default_value = .6; _M['nagel'] = m; return m
+    m, nt, p, N, L = _nt('nagel'); a = N('ShaderNodeAttribute'); a.attribute_name = 'laenge'; r = N('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb('#f4dcd0'), 1); e[1].position = .2; e[1].color = (*rgb('#d9a083'), 1); q = e.new(.90); q.color = (*rgb('#d89c80'), 1); q = e.new(.95); q.color = (*rgb('#f3e0d0'), 1); L(a.outputs['Fac'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .22; p.inputs['Coat Weight'].default_value = .6; _M['nagel'] = m; return m
 def naegel(h, side, wer=(1, 2, 3, 4, 5), skala=1.):
     """finger nails: curved plates laid onto the evaluated skin of the last joints, parented to the bones"""
     from mathutils.bvhtree import BVHTree; S = '.'+side; rig = h.rig; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); ev = h.body.evaluated_get(dg); me = ev.to_mesh(); mw = h.body.matrix_world; bv = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); ev.to_mesh_clear(); B = rig.data.bones; J = lambda n, t=False: Vector(B[n+S].tail_local if t else B[n+S].head_local); w = J('wrist'); f = (J('finger3-1')-w).normalized(); ac = J('finger2-1')-J('finger5-1'); pn = f.cross(ac); tip = J('finger3-3', True)-J('finger3-1'); pn = pn*(1 if (tip-f*tip.dot(f)).dot(pn) > 0 else -1); pn.normalize(); ac.normalize()
@@ -281,7 +283,7 @@ def s1(t):
         zug = float(sm(2, 24, f))*.0035+float(sm(24, k-1, f))*.0025; sn = 0 if f < k else (1-math.exp(-(f-k+1)/1.2)*math.cos((f-k+1)*1.1)); z = zug+.0075*sn; zi = .00035*g[int(f)]*(sm(12, k-2, f) if f < k else 0); r.rig.matrix_world = Matrix.Translation((zi, 0, z+zi)) @ Matrix.Translation((.088, .02, .18)) @ Matrix.Rotation(-.05*float(sm(2, 24, f))-.05*sn, 4, 'Y') @ Matrix.Translation((-.088, -.02, -.18)) @ base; pb.location = ax*(z*.9); l.rig.matrix_world = Matrix.Translation((0, 0, z*.25-.003*sn)) @ lb
     jedes(st); c = kamera([(1, (.05, -.53, .15), (.012, 0, .112)), (k-1, (.0, -.455, .14), (.008, 0, .122)), (N, (-.01, -.44, .14), (.008, 0, .124))], 58); ruck(c, k, .006)
 def s2(t):
-    studio(s=.13, mitte=(0, 0, .10)); h = linke(); g, gel = glashand(h); N = t.N; w = t.wort('nichts'); P = gelenkpunkt(h, gel, 3); m = halo('gluehen', '#ff8a14', 2.2); gelenklicht(h, gel, m, .013, [(3, 1)]); glimmen(m, [(1, 0), (6, .55), (10, .3), (15, .75), (w, .6), (N, .85)])
+    studio(s=.13, mitte=(0, 0, .10)); h = linke(); g, gel = glashand(h); N = t.N; w = t.wort('nichts'); P = gelenkpunkt(h, gel, 3); m = halo('gluehen', '#ffae1a', 2.4); gelenklicht(h, gel, m, .013, [(3, 1)]); glimmen(m, [(1, 0), (6, .55), (10, .3), (15, .75), (w, .6), (N, .85)])
     base = h.rig.matrix_world.copy(); jedes(lambda f: setattr(h.rig, 'matrix_world', Matrix.Rotation(-.42*(1-folge([(1, 0), (N, 1)], f))+.10, 4, 'Z') @ base)); q = P
     kamera([(1, (0, -.52, .14), (.008, 0, .105)), (w-2, (0, -.44, .13), (.004, 0, .105)), (N, (q.x, q.y-.105, q.z+.006), tuple(q))], 58)
 CZ = RK+SP0-1.02
@@ -349,7 +351,7 @@ def s8(t):
 def welle(f0, mitte, m, y=-.5, v=.32, dicke=.05, n=3):
     """bright rings that run outwards from the gap"""
     for i in range(n):
-        o = dreh([(.93, -.03), (1, -.05), (1.0, .05), (.93, .03)], m, 96, 'ring', mitte, 'y'); o.location = (mitte[0], y, mitte[2]); a = f0+i*3; key(o, 'scale', [(a-1, (0, 0, 0)), (a, (.3, .3, 1)), (a+22, (5.2, 5.2, 1))], 'raus')
+        o = dreh([(.965, -.02), (1, -.04), (1.0, .04), (.965, .02)], m, 96, 'ring', mitte, 'y'); o.location = (mitte[0], y, mitte[2]); a = f0+i*3; key(o, 'scale', [(a-1, (0, 0, 0)), (a, (.3, .3, 1)), (a+22, (5.2, 5.2, 1))], 'raus')
 def s9(t):
     studio(s=2.2, mitte=(0, 0, .5)); N = t.N; w = t.wort('knackt'); G = Gelenk(lambda f: dict(g=.24, e=.11)); Blase(G, lambda f: 1+.10*math.exp(-max(0, f-w)/4)*math.sin((f-w)*1.3)*(f >= w)); gaspunkte(G, 60)
     G.welle = lambda f: ((f-w)*.42, .10) if f >= w else None
@@ -364,10 +366,10 @@ def uhr(r=1.35):
 def s10(t):
     studio(s=2.4, mitte=(0, 0, .5)); N = t.N; a, b = t.wort('klappt')-4, t.wort('Minuten')+4
     G = Gelenk(lambda f: dict(g=folge([(a, .24), (b, .0)], f), e=folge([(a, .11), (b, 0)], f))); Blase(G, lambda f: folge([(a, 1), (b-10, 0)], f)); gaspunkte(G, 120, zu=lambda f: 1-folge([(a+4, 0), (b-6, 1)], f))
-    u, mi, st = uhr(1.22); u.location = (1.62, -1.1, 3.0); key(mi, 'rotation_euler', [(a, (0, 0, 0)), (b, (0, math.radians(120), 0))]); key(st, 'rotation_euler', [(a, (0, math.radians(60), 0)), (b, (0, math.radians(70), 0))])
+    u, mi, st = uhr(1.22); u.location = (1.50, -1.1, 3.0); key(mi, 'rotation_euler', [(a, (0, 0, 0)), (b, (0, math.radians(120), 0))]); key(st, 'rotation_euler', [(a, (0, math.radians(60), 0)), (b, (0, math.radians(70), 0))])
     kamera([(1, (.0, -13.2, 1.9), (.80, 0, 1.45)), (N, (1.0, -12.4, 1.6), (.80, 0, 1.40))], 58)
 def haende_paar(k=1.):
-    l = linke(wrist=(-.074, 0, 0), dir=(-.05, 0, 1), curl={**LINKS['curl'], 1: (14, 0, 8, 8)}); g1, e1 = glashand(l); r = linke(side='R', wrist=(.074, 0, 0), dir=(.05, 0, 1), curl={**LINKS['curl'], 1: (14, 0, 8, 8)}); g2, e2 = glashand(r, 'R'); return (l, e1, 'L'), (r, e2, 'R')
+    l = linke(wrist=(-.070, 0, 0), dir=(.045, 0, 1), curl={**LINKS['curl'], 1: (14, 0, 8, 8)}); g1, e1 = glashand(l); r = linke(side='R', wrist=(.070, 0, 0), dir=(-.045, 0, 1), curl={**LINKS['curl'], 1: (14, 0, 8, 8)}); g2, e2 = glashand(r, 'R'); return (l, e1, 'L'), (r, e2, 'R')
 def s12(t):
     studio(s=.17, mitte=(0, 0, .10)); H = haende_paar(); N = t.N; w = t.wort('keiner'); m = halo('gruen', '#2fe06a', 2.6); glimmen(m, [(1, 0), (w-2, 0), (w+3, 1.5), (w+12, .8), (N, .95)]); mehr_durchsicht(20)
     for h, e, sd in H:
@@ -380,7 +382,7 @@ def s12(t):
                     x = (f-w-4-(k-2)*2)/12; an = .30*math.sin(math.pi*2*x)*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(a, an*(1 if sd == 'L' else -1)); pb.keyframe_insert('rotation_quaternion', frame=f)
     b = box((.34, .004, .0035), (0, -.055, .22), mat('balken', '#eafcff', .3, leucht=6), .0015); sch = _mesh('schein', [(-.17, -.055, 0), (.17, -.055, 0), (.17, -.055, .05), (-.17, -.055, .05)], [(0, 1, 2, 3)], mat('schein', '#bdf2ff', .5, leucht=.9, alpha=.22))
     key(b, 'location', [(1, (0, -.055, .235)), (w, (0, -.055, -.01)), (w+3, (0, -.055, -.12))]); key(sch, 'location', [(1, (0, 0, .235)), (w, (0, 0, -.01)), (w+3, (0, 0, -.12))])
-    kamera([(1, (.04, -.76, .16), (0, 0, .078)), (N, (-.03, -.86, .16), (0, 0, .076))], 56)
+    kamera([(1, (.04, -.68, .16), (0, 0, .058)), (N, (-.03, -.77, .16), (0, 0, .056))], 56)
 def als_mesh(obs, name):          # joins evaluated objects into one mesh datablock with their materials
     import bmesh; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); V = []; F_ = []; MI = []; ms = []
     for o in obs:
@@ -393,11 +395,11 @@ def s13(t):
     gm = mat('gelenkgruen', '#35e070', .4, leucht=.0); e = next(q for q in gm.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Emission Strength']; e.default_value = .5; e.keyframe_insert('default_value', frame=1)
     for f, v in ((w-2, .5), (w+4, 1.3), (N, .8)): e.default_value = v; e.keyframe_insert('default_value', frame=f)
     ks = [kugel(.0062 if j == 1 else .0048, gelenkpunkt(h, gel, k, j), gm, sub=2) for (k, j) in gel if not (k == 1 and j == 1)]
-    band = [mesh(schlauch([(.0262*math.cos(a)+.001, .0195*math.sin(a), -.006) for a in np.linspace(0, 2*math.pi, 16, endpoint=False)], .0055, mat('band', '#ffc61a', .35, lack=.4), zyklisch=True))]
+    band = [mesh(schlauch([(.0262*math.cos(a)+.001, .0195*math.sin(a), -.012) for a in np.linspace(0, 2*math.pi, 16, endpoint=False)], .0055, mat('band', '#ffc61a', .35, lack=.4), zyklisch=True))]
     glashaut('#d5f1ff', '#ffffff', .20, .9); me1 = als_mesh([h.body]+list(g.values())+ks, 'hand1'); me2 = als_mesh([h.body]+list(g.values())+ks+band, 'hand2')
     for o in list(bpy.data.objects):
         if o.type in ('MESH', 'CURVE'): bpy.data.objects.remove(o)
-    bo = _mesh('boden', [(-6, -3, -.035), (6, -3, -.035), (6, 6, -.035), (-6, 6, -.035)], [(0, 1, 2, 3)], mat('boden', '#8fd0f2', .5)); O = []; k = 0
+    bo = _mesh('boden', [(-20, -3, -.065), (20, -3, -.065), (20, 40, -.065), (-20, 40, -.065)], [(0, 1, 2, 3)], mat('boden', '#6fbfea', 1., leucht=.42)); O = []; k = 0
     for r in range(8):
         for c in range(-6, 7):
             o = bpy.data.objects.new('hand', me2 if (r*13+c+6) % 5 == 2 else me1); bpy.context.scene.collection.objects.link(o); O.append((o, c*.16+(r % 2)*.08, r*.24, r, c)); k += 1
@@ -408,7 +410,7 @@ def s13(t):
 def _faust(c, thumb=(20, 34, 34), tin=34): return dict(curl=c, thumb=thumb, thumb_in=tin, joints=(.75, 1.30, .75), spread=0)
 def knackpose(dz=0., links=None):
     """both hands in front of the chest: the left one upright with its back to the camera, the right fist round the middle finger"""
-    return dict(arm_L=links or dict(space='mid', at=(.005, -.300, -.215), dir=(.05, -.10, 1), palm=(.05, 1, .05), pole=(.75, .35, -1), curl=(8, 1, 12, 16), thumb=(4, 6, 8), thumb_in=0, joints=(1, 1.2, .8), spread=4.), arm_R=dict(space='mid', at=(.058, -.330, -.125+dz), dir=(-1, .06, .10), palm=(-.05, 1, .02), pole=(.85, .35, -.8), **_faust((62, 66, 68, 70))))
+    return dict(arm_L=links or dict(space='mid', at=(.005, -.300, -.215), dir=(.05, -.10, 1), palm=(.05, 1, .05), pole=(.75, .35, -1), curl=(8, 1, 12, 16), thumb=(4, 6, 8), thumb_in=0, joints=(1, 1.2, .8), spread=4.), arm_R=dict(space='mid', at=(.012, -.335, -.150+dz), dir=(-1, .06, .10), palm=(-.05, 1, .02), pole=(.85, .35, -.8), **_faust((62, 66, 68, 70))))
 def haarton(h, paare):
     """absorption of all hair on the head scaled: 1 = own colour, small = white"""
     for m in {q for o in h.col.objects if getattr(o.data, 'materials', None) for q in o.data.materials if q and q.node_tree}:
@@ -426,16 +428,18 @@ def s11(t):
         Mo.idle(h, 0, N, seed=3); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'schmunzelt', k1+3); Mo.emotion(h, 'strahlt', li)
         Mo.set_pose(h, 'steht', 0, **knackpose())
         for k in (k1, k2): Mo.set_pose(h, 'steht', k-1, blend=3, **knackpose(.022)); Mo.set_pose(h, 'steht', k+6, blend=7, **knackpose())
-        Mo.set_pose(h, 'steht', li-2, blend=9, arm_L=dict(space='mid', at=(.115, -.36, -.02), dir=(.08, -.10, 1), palm=(.05, -1, .05), pole=(.6, .3, -1), curl=(5, 6, 8, 12), thumb=(4, 6, 8), thumb_in=-4, joints=(1, 1.2, .8), spread=4.), arm_R=dict(space='mid', at=(.14, -.26, -.36), dir=(-.8, -.4, -.1), palm=(-.1, .6, -.6), pole=(.8, .4, -.8), curl=(18, 22, 26, 30), thumb=(8, 10, 12), thumb_in=6, joints=(1, 1.2, .8), spread=1.))
+        Mo.set_pose(h, 'steht', li-2, blend=9, arm_L=dict(space='mid', at=(.065, -.36, -.03), dir=(.04, -.10, 1), palm=(.05, -1, .05), pole=(.6, .3, -1), curl=(5, 6, 8, 12), thumb=(4, 6, 8), thumb_in=-4, joints=(1, 1.2, .8), spread=4.), arm_R=dict(space='mid', at=(.14, -.26, -.36), dir=(-.8, -.4, -.1), palm=(-.1, .6, -.6), pole=(.8, .4, -.8), curl=(18, 22, 26, 30), thumb=(8, 10, 12), thumb_in=6, joints=(1, 1.2, .8), spread=1.))
     haarton(h, [(1, 2.6), (k1, 2.6), (k1+3, .55), (k2, .55), (k2+3, .03)]); e = eyes(h); gesichtslicht(e, .45); Mo.look(h, (e[0], -3, e[2]-.05), 0); kamera([(1, (.18, e[1]-1.95, e[2]-.05), (0, 0, e[2]-.20)), (N, (-.05, e[1]-1.55, e[2]-.03), (0, 0, e[2]-.17))], 60)
-def sitzend(k, x, seed=1):
-    import actors; h = actors.actor(k, 'drinnen', pose='sitzt', seed=seed, detail='mid'); actors.place(h, (x, 0, actors.SEAT, 0, 'sit')); return h
+def sitzend(k, x, seed=1, y=0., z=0.):
+    import actors; h = actors.actor(k, 'drinnen', pose='sitzt', seed=seed, detail='mid'); actors.place(h, (x, y, actors.SEAT+z, 0, 'sit')); return h
 def s14(t):
     import motion as Mo, innen; from props import MB; from actors import eyes; studio(s=1.5, mitte=(0, 0, 1.), key=.5, fuell=.6); N = t.N; w, l = t.wort('neben'), t.wort('leidet')
     b = MB(12); innen.sofa(b, dict(sofa=innen.fabric('sofa', '#e9b53c', 'floor.carpet-wool', 2.6, .9, .9, .3, .35, .8), eiche=M('holz')), w=1.9, seed=4); so = b.obj('sofa', bpy.context.scene.collection)
-    j = sitzend('jonas', -.33); a = sitzend('lena', .33, 2); e, g = eyes(j), eyes(a)
+    j = sitzend('jonas', -.27); a = sitzend('lena', .29, 2, -.07, .025); e, g = eyes(j), eyes(a)
+    import _poses as PO; Mo.EMO['ekel'] = PO._e(clo=.80, slit=.75, down=.45, nel=.35, el=.35, op=.03, rt=.45, _keep=0, _brow=0, _blink=.2); PO.EMO_BODY['ekel'] = (-2, 8, 6, -4, 0, 0, -3, 9, 5, 0, 0, .3)          # squeezed eyes, shoulders up
+    bl0 = Mo._blinks; Mo._blinks = lambda h, *q: list(bl0(h, *q))+(list(range(l+2, l+18, 2)) if h is a else [])          # she keeps her eyes shut
     with Mo.batch(j, a):
-        Mo.idle(j, 0, N, seed=1); Mo.idle(a, 0, N, seed=5); Mo.emotion(j, 'schmunzelt', 0); Mo.emotion(j, 'strahlt', l+6); Mo.emotion(a, 'misstrauisch', 0); Mo.emotion(a, 'geschockt', w, blend=3); Mo.emotion(a, 'aengstlich', l, blend=4)
+        Mo.idle(j, 0, N, seed=1); Mo.idle(a, 0, N, seed=5); Mo.emotion(j, 'schmunzelt', 0); Mo.emotion(j, 'strahlt', l+6); Mo.emotion(a, 'misstrauisch', 0); Mo.emotion(a, 'geschockt', w, 1.35, blend=3); Mo.emotion(a, 'ekel', l, 1.15, blend=4)
         Mo.set_pose(j, 'sitzt', 0, **knackpose()); Mo.set_pose(j, 'sitzt', w-1, blend=3, **knackpose(.022)); Mo.set_pose(j, 'sitzt', w+9, blend=7, **knackpose())
-        Mo.set_pose(a, 'sitzt', 0); Mo.set_pose(a, 'abwehr', l-3, blend=7, sit=True, chest=(-6, 10, -14), clav=(0, -9, 0)); Mo.look(j, (e[0], -.45, 1.0), 0); Mo.look(a, (e[0]+.1, -.35, 1.05), 0); Mo.look(a, (g[0]+1.2, -1.6, 1.3), l-2)
-    gesichtslicht(e, .4); gesichtslicht(g, .4, 1); kamera([(1, (.05, -3.5, 1.25), (0, 0, .90)), (l+10, (.0, -3.2, 1.22), (0, 0, .92)), (N, (-.33, -1.30, 1.05), (-.33, -.2, .92))], 54)
+        Mo.set_pose(a, 'sitzt', 0); Mo.set_pose(a, 'abwehr', l-3, blend=7, sit=True, chest=(-6, 7, -8), clav=(0, -13, 0)); Mo.look(j, (e[0], -.45, 1.0), 0); Mo.look(a, (e[0]+.1, -.35, 1.05), 0); Mo.look(a, (g[0]+.25, -1.6, 1.2), l-2)
+    gesichtslicht(e, .4); gesichtslicht(g, .4, 1); kamera([(1, (.10, -2.75, 1.25), (.01, 0, .93)), (l+12, (.12, -2.35, 1.24), (.09, 0, .97)), (N, (-.27, -1.25, 1.05), (-.25, -.2, .90))], 54)
