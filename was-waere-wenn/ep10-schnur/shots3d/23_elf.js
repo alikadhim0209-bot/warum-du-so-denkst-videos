@@ -143,7 +143,9 @@ module.exports = (S, T) => {
   Z('17', 'MA.f_mama', k => nah(k, { welt: [-10.4, -2.42, .75], blick: -46 }), { weg: .9 });
 
   // ==================== das leere Bild, Zupp ====================
-  H.bild('18', k => H.handgelenke(k, { n: 300 }), { mood: 'pause' });
+  // Pause, aber kein Standbild: einzelne Finger zucken versetzt und liegen am Ende wieder wie in 04 und 15
+  const zuckt = (k, L) => { for (const [u, i, g] of L) { const v = (k.t - u * k.d) / .34; if (v > 0 && v < 1) { const w = Math.round(g * Math.sin(v * Math.PI) * 2) / 2; if (w) return [i, w]; } } };
+  H.bild('18', k => H.handgelenke(k, { n: 300, zuckL: zuckt(k, [[.1, 1, -5], [.46, 3, 5], [.78, 0, -4]]), zuckR: zuckt(k, [[.27, 2, 5], [.62, 0, -5]]) }), { mood: 'pause' });
   const GEL = [1838, 574, 0];
   H.bild('19', k => { const z = H.zupp(k, '19.Zupp'); H.handgelenke(k, { n: 300 });   // Bild bleibt gleich; die Schlaufe kommt an Reihe r = 1, Index i = 3 in reihen(): Haut #c98f66 wie der Braeutigam, Aermel blaugrau #8fb7c9
     const t = k.t - z.t0, u = clamp(t / (5 / 30)); if (t < 0) return; const w = t > .13 && t < 1 ? Math.exp(-(t - .13) * 5) * Math.sin((t - .13) * 38) : 0; k.draw(c => { const P = []; for (let i = 0; i <= 30; i++) { const v = i / 30, a = 1 - v; P.push([a ** 3 * 1705 + 3 * a * a * v * 1700 + 3 * a * v * v * 1725 + v ** 3 * GEL[0] + w * 34 * Math.sin(v * Math.PI), a ** 3 * 1180 + 3 * a * a * v * 900 + 3 * a * v * v * 700 + v ** 3 * (GEL[1] + 10)]); }
