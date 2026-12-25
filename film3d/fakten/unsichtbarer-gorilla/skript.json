@@ -111,16 +111,74 @@
     {
      "name": "holzball_rollt",
      "wort": 0,
-     "sekunden": 1.8,
-     "prompt": "wooden ball rolling across a wooden table and softly bumping into a wooden peg doll",
-     "neu": true
+     "versatz": -0.037,
+     "sekunden": 0.98,
+     "prompt": "wooden ball rolling across a wooden table",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.063,
+     "sekunden": 0.3,
+     "prompt": "ball gently bumping into a wooden peg doll",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.526,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.438
     },
     {
      "name": "holzball_rollt",
-     "wort": 6,
-     "sekunden": 1.6,
-     "prompt": "wooden ball rolling across a wooden table and softly bumping into a wooden peg doll",
-     "neu": true
+     "wort": 0,
+     "versatz": 1.093,
+     "sekunden": 0.82,
+     "prompt": "wooden ball rolling across a wooden table",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 2.083,
+     "sekunden": 0.3,
+     "prompt": "ball gently bumping into a wooden peg doll",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.573,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.486
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.777,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.40599999999999997
+    },
+    {
+     "name": "holzball_rollt",
+     "wort": 0,
+     "versatz": 2.113,
+     "sekunden": 0.91,
+     "prompt": "wooden ball rolling across a wooden table",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 2.744,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.414
     }
    ]
   },
@@ -133,18 +191,60 @@
    "kamera": "Gleiche Kamera, kein Schnitt sichtbar, kein Schwenk zum Gorilla",
    "sfx": [
     {
-     "name": "holzball_rollt",
-     "wort": 1,
-     "sekunden": 1.8,
-     "prompt": "wooden ball rolling across a wooden table and softly bumping into a wooden peg doll",
-     "neu": true
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.381,
+     "sekunden": 0.3,
+     "prompt": "ball gently bumping into a wooden peg doll",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.199,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.494
     },
     {
      "name": "holzball_rollt",
-     "wort": 5,
-     "sekunden": 1.5,
-     "prompt": "wooden ball rolling across a wooden table and softly bumping into a wooden peg doll",
-     "neu": true
+     "wort": 0,
+     "versatz": 0.411,
+     "sekunden": 1.22,
+     "prompt": "wooden ball rolling across a wooden table",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.901,
+     "sekunden": 0.3,
+     "prompt": "ball gently bumping into a wooden peg doll",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.749,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.598
+    },
+    {
+     "name": "holzball_rollt",
+     "wort": 0,
+     "versatz": 1.931,
+     "sekunden": 0.86,
+     "prompt": "wooden ball rolling across a wooden table",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 2.463,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.518
     }
    ]
   },
@@ -157,11 +257,60 @@
    "kamera": "Gleiche Kamera, auf 'Stopp' winziger Ruck",
    "sfx": [
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.29,
+     "sekunden": 0.3,
+     "prompt": "ball gently bumping into a wooden peg doll",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.009,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.414
+    },
+    {
      "name": "holzball_rollt",
      "wort": 0,
-     "sekunden": 1.0,
+     "versatz": 0.32,
+     "sekunden": 1.06,
      "prompt": "wooden ball rolling across a wooden table",
-     "neu": true
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.62,
+     "sekunden": 0.3,
+     "prompt": "ball gently bumping into a wooden peg doll",
+     "gain": 0.8
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 0.849,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.422
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.141,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.486
+    },
+    {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "versatz": 1.354,
+     "sekunden": 0.25,
+     "prompt": "ball landing on the board after a hop",
+     "gain": 0.39799999999999996
     },
     {
      "name": "taste_klick",
@@ -235,9 +384,9 @@
    "id": "s7",
    "text": "Etwa die Hälfte übersah den Menschen im Gorillakostüm.",
    "ort": "studio",
-   "bild": "Zehn Holzfiguren in zwei Reihen zu fünf vor einer kleinen weißen Leinwand, von hinten schräg gesehen. Neben der Leinwand steht der Plüschgorilla mit einem sichtbaren Reißverschluss am Rücken.",
-   "bewegung": "Auf 'Hälfte' drehen fünf Figuren die Köpfe zum Gorilla und bekommen große Augen, die anderen fünf schauen stur weiter geradeaus. Auf 'Gorillakostüm' dreht sich der Gorilla um, der Reißverschluss geht einen Spalt auf.",
-   "kamera": "Schräg von oben, Fahrt an der Reihe entlang zum Gorilla",
+   "bild": "Zehn Holzfiguren im Halbkreis auf einem runden weißen Podest, in der Mitte der Plüschgorilla, vorn rollt der rote Ball.",
+   "bewegung": "Auf 'Hälfte' hüpfen die fünf linken Figuren, drehen die Köpfe zum Gorilla und bekommen große Augen, die fünf rechten folgen stur dem Ball. Auf 'Gorillakostüm' nimmt der Gorilla seinen Kopf ab, darunter grinst ein Holzkopf.",
+   "kamera": "Schräg von oben, Fahrt zum Gorilla",
    "sfx": [
     {
      "name": "knack_viele",
@@ -247,10 +396,10 @@
      "gain": 0.6
     },
     {
-     "name": "naht_reissen",
+     "name": "plopp_hohl",
      "wort": 7,
      "sekunden": 0.5,
-     "prompt": "short zipper sound"
+     "prompt": "hollow pop, the costume head comes off"
     }
    ]
   },

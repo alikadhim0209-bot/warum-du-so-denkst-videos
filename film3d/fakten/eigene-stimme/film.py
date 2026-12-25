@@ -155,7 +155,7 @@ def kehlkopf(tiefe=1.7):
         t = N('ShaderNodeTexImage'); t.image = bpy.data.images.load(f'{Z}/{n}.png', check_existing=True); t.extension = 'EXTEND'; L(at.outputs['Vector'], t.inputs[0])
         if wo == 'c': L(t.outputs[0], p.inputs['Base Color'])
         else: t.image.colorspace_settings.name = 'Non-Color'; b = N('ShaderNodeBump'); b.inputs['Strength'].default_value = .7; b.inputs['Distance'].default_value = .02; L(t.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
-    schleim = mat('kehl_schleim', '#ea8e8a', .16, sss=.3, sss_r=.04, lack=.9, relief=.1, korn=5); weiss = mat('kehl_lippe', '#fff3e0', .12, sss=.25, sss_r=.03, lack=1.); aussen = mat('kehl_aussen', '#c4474c', .35, lack=.4, relief=.3, korn=6); Kb = []; P0, P1 = O.luftprofil(0.), O.luftprofil(1.); ok = (P0[:, 1] > -3.3) & (P0[:, 1] < 3.2); P0, P1 = P0[ok], P1[ok]; nz = len(P0)
+    schleim = mat('kehl_schleim', '#ea8e8a', .16, sss=.3, sss_r=.04, lack=.9, relief=.1, korn=5); weiss = mat('kehl_lippe', '#fff3e0', .12, sss=.25, sss_r=.03, lack=1.); aussen = mat('kehl_aussen', '#c4474c', .35, lack=.4, relief=.3, korn=6); Kb = []; P0, P1 = O.luftprofil(0.), O.luftprofil(1.35); ok = (P0[:, 1] > -3.3) & (P0[:, 1] < 3.2); P0, P1 = P0[ok], P1[ok]; nz = len(P0)
     aussenx = lambda z: float(np.interp(z, [-3.4, -2.2, -.8, .6, 2.2, 3.3], [1.95, 2.0, 2.2, 2.3, 2.45, 2.55]))
     for s in (-1, 1):
         def bau(PP):        # inner wall over the depth: slit is spindle shaped, closed at the front end
@@ -212,6 +212,7 @@ def offene_schnecke():
 def szene(obs, von, bis):
     """shows objects only between two frames (hard cut inside a shot)"""
     for o in obs:
+        if o.hide_render: continue
         for f, v in ((0, von > 1), (von, False), (bis+1, True)): o.hide_render = v; o.keyframe_insert('hide_render', frame=f)
         for c in kurven(o):
             if c.data_path == 'hide_render':
@@ -222,13 +223,13 @@ def schnittkameras(liste, *mehr):
     def um(f): bpy.context.scene.camera = [c for a, c in liste if a <= max(1, f)][-1]
     takt(um, *mehr)
 def alles(): import bpy; return set(bpy.context.scene.objects)
-def glashaut(): hf.geist('haut_geist', '#d4f1ff', .10, .85, 2.0); return hf.nahhaut()
-def ohr_nah(gr=1.7):
-    """middle and inner ear of the near side, sitting in the see-through half of the head"""
-    from mathutils import Matrix, Vector; import bpy; vor = alles(); mo = mittelohr(); io = innenohr(); g = hf.geist('gang_geist', '#ffb7a8', .28, .85, 1.6); gang = schlauch([cm(-7.1, 0, -2.3), cm(-6.4, 0, -2.24), cm(-5.6, 0, -2.18), cm(-4.8, 0, -2.25)], .50*C, g, [1.1, .85, .85, 1.1], 'gang'); bpy.context.view_layer.update(); e = bpy.data.objects.new('ohrgruppe', None); bpy.context.scene.collection.objects.link(e)
+def glashaut(): hf.geist('haut_geist', '#d4f1ff', .035, .7, 2.6); return hf.nahhaut()
+def ohr_nah(gr=2.3, vorn=-1.7):
+    """inner ear of the near side, enlarged, floats in front of the cut plane at its true place"""
+    from mathutils import Matrix; import bpy; vor = alles(); innenohr(); x, y, z = O.SCHN; bpy.context.view_layer.update(); e = bpy.data.objects.new('ohrgruppe', None); bpy.context.scene.collection.objects.link(e)
     for o in alles()-vor-{e}:
         if o.parent is None: o.parent = e
-    e.matrix_world = Matrix(((0, gr, 0, O.XC*C), (gr, 0, 0, (gr-1)*.70), (0, 0, gr, (gr-1)*.23), (0, 0, 0, 1))); return mo, io, e
+    e.matrix_world = Matrix(((0, gr, 0, O.XC*C), (gr, 0, 0, vorn*C-gr*x*C), (0, 0, gr, (1-gr)*z*C), (0, 0, 0, 1))); return e
 MUNDWEG = [(-1.6, -.2, -6.6), (-4, -.4, -6.9), (-8, -.6, -7.3), (-13, -.8, -7.8)]
 def aussenkopf(P):
     """whole head from outside, same skin as the cut one; speaks"""
@@ -238,18 +239,12 @@ def aussenkopf(P):
 def s2(t):          # speaking: the mouth opens, the folds flutter, two waves start
     studio(s=1.35, mitte=cm(6.8, 0, -1.2)); k = Kopf(); r = t.wort('reden'); d = t.wort('doppelt'); k.mund([(1, .1)]+sprechen(max(4, r-3), t.N)); k.flattern(r-2, t.N+1); ringe(MUNDWEG, [(0, 1.0), (1, 4.4)], d-3, t.N+1, 17, 4, .10)
     wellen(k.wm, [(1, 0.), (d-3, 0.), (d, 1.)], [(d-3, 0.), (d+11, 24.)]); k.beben([(1, 0.), (d+3, 0.), (d+8, .85), (t.N+1, .95)])
-    kamera([(1, cm(-6, -40, -8), cm(3.4, 0, -8.2)), (d-4, cm(-9, -53, -6), cm(4.4, 0, -7.4)), (t.N, cm(-12, -62, -5), cm(3.6, 0, -7.6))], 62)
-def s3(t):          # through the air around the cheek, then into the ear canal
-    studio(s=1.35, mitte=cm(5, 0, -1.2)); vor = alles(); x = t.wort('ins')-1; aussenkopf(sprechen(1, x))
-    W = [(-1.4, -.4, -6.6), (-4.6, -3.6, -6.5), (-4.4, -8.4, -5.8), (.2, -11.2, -4.6), (4.6, -11.2, -3.2), (7.4, -9.8, -2.5), (7.75, -7.2, -2.3)]; ringe(W, [(0, .9), (.25, 2.1), (.65, 2.2), (.92, 1.0), (1, .6)], -14, x+2, 30, 5, .085, ein=.06, aus=.05); teil1 = alles()-vor; v2 = alles()
-    o = ohrblock(); mo = mittelohr(); io = innenohr(); schwingen(mo, x+3, t.N+1, 1.9); ringe([(-10.6, -.1, -2.1), (-8.6, -.05, -2.3), (-7.0, -.02, -2.32), (-6.2, 0, -2.24), (-5.6, 0, -2.18), (-4.95, 0, -2.25)], [(0, 1.7), (.38, .75), (.55, .40), (1, .42)], x-9, t.N+2, 13, 3, .10, ein=.05, aus=.03); teil2 = alles()-v2
-    import bpy; e = gruppe([q for q in teil2 if q.parent is None]); e.scale = (2.4,)*3; m = kern._M['schnecke']; hf.faerben(m, 'an', (0, 0, 0), (99, 99, 99), '#8fe9ff', .35); hf.wert(m, 'an', [(1, 0.), (x+9, 0.), (x+13, .8), (t.N, .5)])
-    szene(teil1, 1, x-1); szene(teil2-{e}, x, t.N+5); a = kamera([(1, cm(-24, -46, -5), cm(.6, -3, -7.2)), (x, cm(-13, -52, -5), cm(5.6, -5, -5.6))], 62); q = 2.4; b = kamera([(x, cm(-6.0*q, -21*q, -1.2*q), cm(-5.7*q, 0, -2.6*q)), (t.N, cm(-4.3*q, -17*q, -1.4*q), cm(-4.7*q, 0, -2.55*q))], 62); schnittkameras([(1, a), (x, b)])
+    kamera([(1, cm(-6, -40, -8), cm(3.4, 0, -8.2)), (d-4, cm(-9, -53, -6), cm(4.4, 0, -7.4)), (t.N, cm(-13, -58, -5), cm(1.6, 0, -6.9))], 62)
 def s4(t):          # the folds themselves, then the whole skull trembles and the warm wave climbs to the inner ear
     studio(s=1.35, mitte=cm(5, 0, -1.2)); vor = alles(); x = t.wort('weil'); sch = t.wort('schädel'); kb, m = kehlkopf(); T_ = 8.
     for q in kb: hf.skey(q, [(f, .5-.5*math.cos(f*2*PI/T_)) for f in range(0, x+2)], 'linear')
     wellen([m], [(1, .0), (3, .9)], [(1, .2), (x-6, 6.)], .8); luft = ringe([(0, .55, -3.6), (0, .55, -1.2), (0, .55, .2), (0, .55, 1.4), (0, .55, 3.6)], [(0, .7), (.35, .42), (.47, .13), (.62, .5), (1, 1.0)], -18, x+1, 22, 8, .10, flach=.55, s=1.); teil1 = alles()-vor; v2 = alles(); g = gruppe([q for q in teil1 if q.parent is None]); g.scale = (.42,)*3; g.location = cm(4, 0, -4)
-    k = Kopf(ohne=('hypophyse',)); glashaut(); mo, io, e = ohr_nah(); k.mund(sprechen(x, t.N, seed=3)); k.flattern(x-1, t.N+1); wellen(k.wm, [(1, 1.)], [(x-4, 0.), (sch+4, 16.), (t.N, 26.)], .75); k.beben([(x-1, .1), (sch-1, .3), (sch+3, 1.25), (t.N+1, 1.15)]); m = kern._M['schnecke']; hf.faerben(m, 'an', (0, 0, 0), (99, 99, 99), ORANGE, .8); hf.wert(m, 'an', [(1, 0.), (sch+4, 0.), (sch+8, 1.1), (sch+13, .6), (t.N, 1.1)])
+    k = Kopf(ohne=('hypophyse',)); glashaut(); e = ohr_nah(); k.mund(sprechen(x, t.N, seed=3)); k.flattern(x-1, t.N+1); wellen(k.wm, [(1, 1.)], [(x-4, 0.), (sch+4, 16.), (t.N, 26.)], .75); k.beben([(x-1, .1), (sch-1, .3), (sch+3, 1.25), (t.N+1, 1.15)]); m = kern._M['schnecke']; hf.faerben(m, 'an', (0, 0, 0), (99, 99, 99), ORANGE, .8); hf.wert(m, 'an', [(1, 0.), (sch+4, 0.), (sch+8, 1.1), (sch+13, .6), (t.N, 1.1)])
     teil2 = alles()-v2; szene(teil1, 1, x-1); szene(teil2-{e}, x, t.N+5); a = kamera([(1, cm(1.0, -40, 7), cm(4, 0, -6.6)), (x, cm(5.0, -31, 6), cm(4, 0, -5.8))], 62); b = kamera([(x, cm(-6, -44, -9), cm(4.8, 0, -8.6)), (sch+4, cm(-10, -56, -3), cm(5.8, 0, -5.4)), (t.N, cm(-9, -46, -1), cm(6.6, -2, -4.4))], 62); schnittkameras([(1, a), (x, b)])
 def s5(t):          # inside the opened cochlea: low notes move the innermost turn
     studio(s=3.0, mitte=(0, 0, 0)); kn = t.wort('knochen'); ti = t.wort('tiefe'); o, m2, keys, ms, mk = offene_schnecke(); wellen([mk], [(1, .0), (kn-4, .0), (kn, 1.)], [(1, 0.), (kn-4, 0.), (kn+12, 4.2)], .42)
@@ -265,12 +260,12 @@ def platte(w, h, d, R, r, m, name='platte', hart=True):
     for y, i in lag:
         for cx, cz, a0 in ((1, 1, 0), (-1, 1, PI/2), (-1, -1, PI), (1, -1, 1.5*PI)):
             for a in np.linspace(a0, a0+PI/2, n): V.append((cx*(w/2-R)+(R-i)*math.cos(a), y, cz*(h/2-R)+(R-i)*math.sin(a)))
-    k = 4*n; F = [(j*k+i, j*k+(i+1) % k, (j+1)*k+(i+1) % k, (j+1)*k+i) for j in range(len(lag)-1) for i in range(k)]+[tuple(range(k))[::-1], tuple(range((len(lag)-1)*k, len(lag)*k))]; o = kern._mesh(name, V, F, m); 
+    k = 4*n; F = [(j*k+i, j*k+(i+1) % k, (j+1)*k+(i+1) % k, (j+1)*k+i) for j in range(len(lag)-1) for i in range(k)]+[tuple(range(k))[::-1], tuple(range((len(lag)-1)*k, len(lag)*k))]; o = kern._mesh(name, V, F, m); import bmesh; b_ = bmesh.new(); b_.from_mesh(o.data); bmesh.ops.recalc_face_normals(b_, faces=b_.faces); b_.to_mesh(o.data); b_.free()
     if hart: e = o.modifiers.new('k', 'EDGE_SPLIT'); e.split_angle = math.radians(35)
     return o
 def handy(offen=False, N=60, laut=None, seed=1, ruhig=.12):
     """phone with a dancing sound wave on the screen; offen = lower right corner cut open, shows the microphone. laut(f) 0..1. returns (back plate, everything hangs on it; dict)"""
-    alu = mat('handy_alu', '#c9d2da', .28, metall=1.); ru = mat('handy_rueck', '#27303c', .3, lack=.5); gl = mat('handy_glas', '#0a0d14', .06, lack=1.); sc = mat('handy_schirm', '#0b2566', .18, lack=.6, leucht=.30); ba = mat('handy_balken', '#7fe3ff', .3, leucht=1.5); w, h, d = 7.2, 15., .86; aus = {}
+    alu = mat('handy_alu', '#c9d2da', .28, metall=1.); ru = mat('handy_rueck', '#27303c', .3, lack=.5); gl = mat('handy_glas', '#0a0d14', .06, lack=1.); sc = mat('handy_schirm', '#0b2566', .18, lack=.6, leucht=.55); ba = mat('handy_balken', '#7fe3ff', .3, leucht=1.5); w, h, d = 7.2, 15., .86; aus = {}
     rueck = platte(w, h, .3, 1.05, .14, ru, 'handy'); rueck.data.transform(__import__('mathutils').Matrix.Translation((0, d/2-.15, 0))); T = [rueck]; rand = platte(w+.02, h+.02, d-.04, 1.06, .14, alu, 'rand', False); inn = platte(w-.44, h-.44, d*1.4, .86, .02, alu, 'inn', False); bohren(rand, inn); T += [rand, inn]
     loch = [zyl(.11, 1.2, (2.35, -.02, -h/2), ru, 'z')]+[zyl(.07, 1.2, (q, -.02, -h/2), ru, 'z') for q in (-1.5, -1.85, -2.2, -2.55)]; bohren(rand, *loch); w_ = rand.modifiers.new('k', 'EDGE_SPLIT'); w_.split_angle = math.radians(30); T += loch
     front = platte(w-.40, h-.40, .16, .88, .05, gl, 'glas', not offen); front.location = (0, -d/2+.10, 0); schirm = platte(w-.72, h-.72, .06, .74, .02, sc, 'schirm', not offen); schirm.location = (0, -d/2+.0, 0); T += [front, schirm]
@@ -300,15 +295,15 @@ def seil(weg, dick, m, nu=220, nv=20, name='seil'):
 def s7(t):          # the phone only gets the rings from the mouth, the warm wave stays inside
     studio(s=1.35, mitte=cm(0, 0, -3)); k = Kopf(ohne=('hypophyse', 'mitte', 'balken')); ha = t.wort('handy'); nu = t.wort('nur'); lu = t.wort('luft'); k.mund([(1, .8)]+sprechen(4, t.N, seed=5)); k.flattern(1, t.N+1); g, q = handy(True, t.N); g.scale = (C,)*3; g.location = cm(-10.6, -1.4, -2.2); g.rotation_euler = (0, -.42, .10); import bpy; bpy.context.view_layer.update(); mi = g.matrix_world @ __import__('mathutils').Vector((2.35, -.05, -7.4)); mi = A_(*mi)/C
     ringe([(-1.7, -.2, -6.6), (-3.0, -.6, -6.9), tuple((mi+A_(-3.0, -.6, -6.9))/2+A_(0, 0, -.35)), tuple(mi+A_(.25, 0, -.55)), tuple(mi+A_(-.1, 0, .2))], [(0, .8), (.35, 1.35), (.8, .55), (1, .13)], -12, t.N+1, 15, 4, .10, ein=.08, aus=.02); kapselzittern(q, 3, t.N+1)
-    wellen(k.wm, [(1, .9), (nu, 1.), (t.N, 1.)], [(1, 22.), (t.N, 26.)], .75); k.beben([(1, .7), (t.N+1, .7)]); kamera([(1, cm(-10, -45, -9), cm(-1.8, 0, -8.6)), (lu, cm(-9, -33, -11), cm(-4.4, 0, -10.0)), (t.N, cm(-8.6, -27, -11.5), cm(-5.2, 0, -10.0))], 62)
+    wellen(k.wm, [(1, .9), (nu, 1.), (t.N, 1.)], [(1, 22.), (t.N, 26.)], .75); k.beben([(1, .7), (t.N+1, .7)]); kamera([(1, cm(-10, -45, -9), cm(-1.8, 0, -7.4)), (lu, cm(-10, -39, -10), cm(-3.0, 0, -7.8)), (t.N, cm(-10, -33, -10.5), cm(-4.4, 0, -8.0))], 62)
 def s8(t):          # the wide golden band goes in, a thin thread comes out
-    studio(s=1.3, mitte=(0, 0, 0)); du = t.wort('dünner'); ho = t.wort('höher'); g, q = handy(False, t.N, seed=4); g.scale = (.092,)*3; W = .62; n_ = A_(math.sin(W), 0, math.cos(W)); M_ = A_(.20, 0, .10)
+    studio(s=1.3, mitte=(0, 0, 0)); du = t.wort('dünner'); ho = t.wort('höher'); g, q = handy(False, t.N, seed=4); g.scale = (.112,)*3; W = .62; n_ = A_(math.sin(W), 0, math.cos(W)); M_ = A_(.20, 0, .10)
     for f in range(0, t.N+2): a = ez(f, ho-2, ho+1); h_ = .05*abs(math.sin(f*1.05))*(.3+.7*a); g.location = (M_[0]+.02*math.sin(f*1.7), 0, M_[2]+h_); g.rotation_euler = (0, W+.06*a*math.sin(f*2.1), .22); g.keyframe_insert('location', frame=f); g.keyframe_insert('rotation_euler', frame=f)
-    gold = glanz('gold', GOLD, .22, rau=.18); fad = glanz('faden', '#d8f8ff', .9, rau=.2); an = hf.bahn([(-1.75, -.35, 1.75), (-1.30, -.40, .85), (-1.28, -.40, -.05), (-1.12, -.30, -.85), tuple(M_+n_*-1.02+A_(-.03, -.04, 0)), tuple(M_+n_*-.60)])
+    gold = glanz('gold', GOLD, .22, rau=.18); fad = glanz('faden', '#d8f8ff', .9, rau=.2); an = hf.bahn([(-1.25, -.35, 2.3), (-.74, -.40, 1.35), (-.88, -.40, .3), (-.86, -.30, -.90), tuple(M_+n_*-1.20+A_(-.03, -.04, 0)), tuple(M_+n_*-.75)])
     def dg(u, f): e = 1-.82*ez(f, du-1, du+5)*st(.10, .75, u); return (.36*e*(.60+.40*math.sin(u*34-f*.75)))*(1-.62*st(.66, .90, u))*st(0, .02, 1.0-u)
-    o1, u1 = seil(lambda u, f: an(u)[0]+A_(.05*math.sin(u*9-f*.4), 0, 0), dg, gold, 260, 28); ab = hf.bahn([tuple(M_+n_*.55), tuple(M_+n_*.84), tuple(M_+n_*1.05), (.80, -.10, 1.35), (.45, -.15, 1.75), (.55, -.15, 2.2), (.45, -.1, 2.8)])
+    o1, u1 = seil(lambda u, f: an(u)[0]+A_(.05*math.sin(u*9-f*.4), 0, 0), dg, gold, 260, 28); ab = hf.bahn([tuple(M_+n_*.7), tuple(M_+n_*.95), tuple(M_+n_*1.10), (.55, -.10, 1.35), (.25, -.15, 1.65), (.30, -.15, 2.1), (.2, -.1, 2.9)])
     def wf(u, f): a = ez(f, ho-3, ho+3); p, d = ab(u); return p+A_(1, 0, -.25)*(.06+.10*a)*st(.10, .3, u)*math.sin(u*(44+36*a)-f*1.9)
-    lauf = lambda f: .25+.75*ez(f, du-6, du+7); o2, u2 = seil(wf, lambda u, f: .024 if u < lauf(f) else 1e-5, fad, 420, 10); takt(u1, u2); kamera([(1, (-1.5, -5.6, .1), (-.40, 0, -.32)), (du, (-.7, -5.9, .1), (-.18, 0, -.22)), (t.N, (.5, -5.9, .3), (-.05, 0, -.10))], 62)
+    lauf = lambda f: .25+.75*ez(f, du-6, du+7); o2, u2 = seil(wf, lambda u, f: .024 if u < lauf(f) else 1e-5, fad, 420, 10); takt(u1, u2); kamera([(1, (-1.2, -5.6, .1), (.0, 0, -.16)), (du, (-.5, -5.7, .1), (.10, 0, -.10)), (t.N, (.7, -5.5, .3), (.18, 0, .04))], 62)
 # ================================================================== people
 def person(t, wer, seed=1, outfit='drinnen', pose='steht', loc=(0, 0), dreh=0., zu=None, blinks=True):
     """actor with idle motion; zu(f) = eyes shut 0..1"""
@@ -325,11 +320,11 @@ def person(t, wer, seed=1, outfit='drinnen', pose='steht', loc=(0, 0), dreh=0., 
         Mo._face = neu
     h.zu = zu; Mo.idle(h, 0, t.N, seed=seed, blinks=blinks and zu is None); return h, Mo, eyes(h)
 import_h = lambda c, th=(10, 12, 14), tin=22, j=(.8, 1.05, .7): dict(curl=c, thumb=th, thumb_in=tin, joints=j, spread=0)
-PHONE = import_h((34, 36, 40, 46))
+PHONE = import_h((4, 5, 6, 8), (8, 10, 12), 10, (.8, 1., .8))
 AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(-.12, .12, .98), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
-WEG = dict(space='sh', at=(.130, -.440, .120), dir=(-.10, -.10, .98), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
+WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.10, -.10, .98), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
 def telefon(t, h, Mo, seed=1, laut=None):
-    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 0, 0), offset=(.02, .004, 0)); return g
+    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 0, 0), offset=(.03, .004, 0), fingers=False); return g
 def schallringe(quelle, richtung, f0, f1, alle=6, dauer=16, r=(.03, .15), weite=.26, dick=.045):
     """rings in metres that leave a small loudspeaker; quelle(f) -> point"""
     from mathutils import Vector; m = glanz('schall', BLAU, .85, rau=.2); d = A_(*richtung); d /= np.linalg.norm(d); j = f0
@@ -339,20 +334,98 @@ def schallringe(quelle, richtung, f0, f1, alle=6, dauer=16, r=(.03, .15), weite=
         for c in kurven(o):
             for q in c.keyframe_points: q.interpolation = 'LINEAR'
         j += alle
+def klang(g, f0, f1, **k):
+    """rings out of the upper end of the phone"""
+    import bpy; sc = bpy.context.scene; sc.frame_set(max(1, int(f0)+4)); bpy.context.view_layer.update(); M_ = A_(*[list(r) for r in g.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world]); sc.frame_set(1); o = M_[:3, 3]+M_[:3, 2]*7.9; u = M_[:3, 2]/np.linalg.norm(M_[:3, 2]); schallringe(lambda f: o+A_(0, -.02, 0)-u*.012, u*.35+A_(0, -1, 0), f0, f1, 5, 16, (.010, .062), .05, .06)
 def zimmer():
     """bright living room of the film3d kit, sofa"""
     import set_wohnung, bpy; S = set_wohnung.build('tag'); bpy.context.scene.view_settings.exposure = S['exposure']; return S
 def s1(t):          # own voice message: what is that?
     import bpy, actors, set_wohnung; S = zimmer(); w = t.wort('wer'); d = t.wort('denkst'); h, Mo, e = person(t, 'lena', 3, pose='sitzt'); actors.place(h, S['marks']['sofa_l']); bpy.context.view_layer.update(); e = actors.eyes(h); g = telefon(t, h, Mo)
-    with Mo.batch(h): Mo.set_pose(h, 'sitzt', 0, arm_R=AM_OHR, head=(0, -4, 0)); Mo.set_pose(h, 'sitzt', w, blend=5, arm_R=WEG, chest=(-5, 0, 0)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'misstrauisch', d-6, blend=5); Mo.emotion(h, 'geschockt', w, blend=3)
-    print('AUGEN', tuple(e), S['marks']['sofa_l'])
-    a = math.radians(S['marks']['sofa_l'][3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); set_wohnung.light_actor(tuple(e), S['marks']['sofa_l'][3], tuple(E+v*1.3), 'tag'); kamera([(1, tuple(E+v*1.35+r*.20+A_(0, 0, .02)), tuple(E+A_(0, 0, -.13))), (w-2, tuple(E+v*1.05+r*.15), tuple(E+A_(0, 0, -.10))), (w+4, tuple(E+v*1.30+r*.15), tuple(E+A_(0, 0, -.13))), (t.N, tuple(E+v*1.24+r*.12), tuple(E+A_(0, 0, -.12)))], 55)
+    with Mo.batch(h): Mo.set_pose(h, 'sitzt', 0, arm_R=AM_OHR, head=(0, -4, 0)); Mo.set_pose(h, 'sitzt', w, blend=5, arm_R=WEG, chest=(-5, 0, 0)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'misstrauisch', d-6, blend=5); Mo.emotion(h, 'geschockt', w, blend=3); Mo.look(h, tuple(A_(*e)+A_(-.10, -.45, -.16)), w, head=.35)
+    klang(g, -14, w-3); klang(g, w+3, t.N+1)
+    a = math.radians(S['marks']['sofa_l'][3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); set_wohnung.light_actor(tuple(e), S['marks']['sofa_l'][3], tuple(E+v*1.3), 'tag'); kamera([(1, tuple(E+v*1.04+r*.18+A_(0, 0, .02)), tuple(E+A_(0, 0, -.13))), (w-2, tuple(E+v*.86+r*.15), tuple(E+A_(0, 0, -.08))), (w+4, tuple(E+v*1.40+r*.15), tuple(E+A_(0, 0, -.13))), (t.N, tuple(E+v*1.32+r*.12), tuple(E+A_(0, 0, -.12)))], 55)
 def s6(t):          # full and warm
     studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); vo = t.wort('voll'); wa = t.wort('warm'); h, Mo, e = person(t, 'lena', 4, zu=lambda f: ez(f, wa-3, wa+2)); BR = dict(space='chest', at=(-.045, -.158, -.085), dir=(-.86, .12, .48), palm=(.10, 1, .02), pole=(.9, .0, -.75), still=1, **import_h((12, 14, 18, 22), (8, 10, 12), 8, (1, 1, .8))); AR = dict(space='sh', at=(.21, -.33, -.10), dir=(.35, -.75, .55), palm=(-.10, -.15, 1), pole=(.5, .6, -1), **import_h((9, 13, 17, 22), (4, 6, 8), 0, (1, 1.2, .8)))
     h.extra = {'mouth-open': [(1, .05), (5, .22), (9, .06), (13, .26), (18, .08), (vo, .10), (vo+4, .40), (vo+12, .34), (wa, .20), (wa+4, .44), (t.N, .40)]}
     with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_R=BR, arm_L='haengt'); Mo.set_pose(h, 'steht', vo-4, blend=9, arm_R=BR, arm_L=AR, head=(-5, 3, 0), chest=(-3, 0, 0)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'geruehrt', vo)
     E = A_(*e); gesichtslicht(e, 1.1, 1); og = glanz('band_o', ORANGE, .2, rau=.2); bl = glanz('band_b', BLAU, .7, rau=.2); go = glanz('gold', GOLD, .22, rau=.18); mx = lambda f: ez(f, vo-3, vo+3)
-    def bahn_(ver): return lambda u, f: (lambda a: A_(E[0]+(.33+.02*math.sin(a*2))*math.cos(a), E[1]+.10+.30*math.sin(a), E[2]-.27+.15*(u-.5)+ver*(1-mx(f))*(.5+.5*math.sin(a*1.0+1))+.012*math.sin(a*5-f*.4)))(-3.6+u*5.2)
+    def bahn_(ver): return lambda u, f: (lambda a: A_(E[0]+(.33+.02*math.sin(a*2))*math.cos(a), E[1]+.10+.30*math.sin(a), E[2]-.225+.15*(u-.5)+ver*(1-mx(f))*(.5+.5*math.sin(a*1.0+1))+.012*math.sin(a*5-f*.4)))(-3.6+u*5.2)
     lauf = lambda f, u: st(0, .06, ez(f, -22, vo+2)*1.12-u)*st(0, .05, u)
-    _, u1 = seil(bahn_(.075), lambda u, f: .034*lauf(f, u)*(1-mx(f))*(.68+.32*math.sin(u*42-f*.6)), og); _, u2 = seil(bahn_(-.055), lambda u, f: .012*lauf(f, u)*(1-mx(f))*(.6+.4*math.sin(u*130-f*1.3)), bl, 300, 12); _, u3 = seil(bahn_(0), lambda u, f: .058*mx(f)*(1+.12*math.sin(f*.55))*st(0, .05, u)*st(0, .05, 1-u)*(.74+.26*math.sin(u*46-f*.6)), go, 260, 24); takt(u1, u2, u3)
-    kamera([(1, (E[0]-.40, E[1]-1.30, E[2]-.02), (E[0], E[1], E[2]-.14)), (t.N, (E[0]+.30, E[1]-1.18, E[2]-.02), (E[0], E[1], E[2]-.135))], 55)
+    _, u1 = seil(bahn_(.075), lambda u, f: .029*lauf(f, u)*(1-mx(f))*(.68+.32*math.sin(u*60-f*.7)), og, 320); _, u2 = seil(bahn_(-.055), lambda u, f: .012*lauf(f, u)*(1-mx(f))*(.6+.4*math.sin(u*130-f*1.3)), bl, 300, 12); _, u3 = seil(bahn_(0), lambda u, f: (.030+.014*st(.45, .7, u))*mx(f)*(1+.12*math.sin(f*.55))*st(0, .05, u)*st(0, .05, 1-u)*(.72+.28*math.sin(u*64-f*.7)), go, 320, 24); takt(u1, u2, u3)
+    kamera([(1, (E[0]-.34, E[1]-1.12, E[2]-.02), (E[0], E[1], E[2]-.17)), (t.N, (E[0]+.26, E[1]-1.0, E[2]-.02), (E[0], E[1], E[2]-.155))], 55)
+def s3(t):          # through the air around the cheek, then into the ear canal
+    studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); vor = alles(); x = t.wort('ins')-1; h, Mo, e = person(t, 'jonas', 5); E = A_(*e); au = t.wort('außen')
+    r = random.Random(3); h.extra = {'mouth-open': [(f, r.uniform(.25, .55) if i % 2 else .06) for i, f in enumerate(range(0, x+4, 3))]}
+    with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_L='haengt', arm_R='haengt'); Mo.emotion(h, 'freundlich', 0)
+    gesichtslicht(e, 1.2, -1); W = [(-2.6, -.4, -6.6), (-5.6, -3.4, -6.5), (-5.0, -8.6, -5.8), (.2, -11.4, -4.6), (4.6, -11.4, -3.4), (7.4, -10.2, -2.7), (7.9, -7.6, -2.5)]
+    ringe([(E[0]/.01+y, E[1]/.01+x_, E[2]/.01+z) for x_, y, z in W], [(0, .9), (.25, 2.1), (.65, 2.2), (.92, 1.0), (1, .6)], -14, x+2, 30, 5, .085, ein=.06, aus=.05, s=.01); teil1 = alles()-vor; v2 = alles()
+    o = ohrblock(); mo = mittelohr(); io = innenohr(); schwingen(mo, x+3, t.N+1, 1.9); ringe([(-10.6, -.1, -2.1), (-8.6, -.05, -2.3), (-7.0, -.02, -2.32), (-6.2, 0, -2.24), (-5.6, 0, -2.18), (-4.95, 0, -2.25)], [(0, 1.7), (.38, .75), (.55, .40), (1, .42)], x-9, t.N+2, 13, 3, .10, ein=.05, aus=.03); teil2 = alles()-v2
+    q = .5; g = gruppe([w for w in teil2 if w.parent is None]); g.scale = (q,)*3; g.location = (0, 0, 1.5); P = lambda x_, y, z: (x_*C*q, y*C*q, 1.5+z*C*q); m = kern._M['schnecke']; hf.faerben(m, 'an', (0, 0, 0), (99, 99, 99), '#8fe9ff', .35); hf.wert(m, 'an', [(1, 0.), (x+9, 0.), (x+13, .8), (t.N, .5)])
+    szene(teil1, 1, x-1); szene(teil2-{g}, x, t.N+5); a = kamera([(1, (E[0]-.52, E[1]-.80, E[2]+.02), (E[0]-.02, E[1]+.02, E[2]-.085)), (au, (E[0]-.73, E[1]-.61, E[2]+.02), (E[0]-.03, E[1]+.03, E[2]-.075)), (x, (E[0]-.88, E[1]-.33, E[2]+.01), (E[0]-.04, E[1]+.05, E[2]-.065))], 62)
+    b = kamera([(x, P(-6.0, -21, -1.2), P(-5.7, 0, -2.6)), (t.N, P(-4.3, -17, -1.4), P(-4.7, 0, -2.55))], 62); schnittkameras([(1, a), (x, b)])
+def stern(gr=1., m=None):
+    """five-pointed star, 1 unit across, puffy"""
+    V = [(0, -.13, 0), (0, .13, 0)]+[((.5 if i % 2 == 0 else .235)*math.sin(i*PI/5), 0, (.5 if i % 2 == 0 else .235)*math.cos(i*PI/5)) for i in range(10)]
+    F = [(0, 2+(i+1) % 10, 2+i) for i in range(10)]+[(1, 2+i, 2+(i+1) % 10) for i in range(10)]; o = kern._mesh('stern', V, F, m or mat('stern', '#ffc917', .22, lack=.8, leucht=.18), False); o.scale = (gr,)*3; fase(o, .035, 3); return o
+def hopp(o, f, gr): key(o, 'scale', [(1, (0, 0, 0)), (f-1, (0, 0, 0)), (f+5, (gr,)*3)], 'federnd')
+def hoerer(h, e, farbe='#ff7a2f'):
+    """big headphones without a brand, sit on the head bone. call before any pose"""
+    import bpy; E = A_(*e); w = mat('kh_weiss', '#f4f5f6', .3, lack=.4); f = mat('kh_farbe'+farbe, farbe, .3, lack=.5); p = mat('kh_polster', '#2b2d33', .7); O_ = E+A_(0, .088, -.022)
+    T = [schlauch([tuple(O_+A_(.092*math.cos(a), .004, .135*math.sin(a))) for a in np.linspace(.18, PI-.18, 11)], .0085, w, None, 'buegel')]
+    for s in (-1, 1):
+        for r, d, q, m in ((.038, .018, .083, p), (.040, .020, .098, w), (.030, .006, .111, f)): T.append(zyl(r, d, tuple(O_+A_(s*q, 0, -.002)), m, 'x', d*.3))
+    bpy.context.view_layer.update(); b = h.rig.pose.bones.get('head') or next(q for q in h.rig.pose.bones if q.name.startswith('head')); inv = (h.rig.matrix_world @ b.matrix).inverted()
+    for o in T: c = o.constraints.new('CHILD_OF'); c.target = h.rig; c.subtarget = b.name; c.inverse_matrix = inv
+    return T
+def wuerfel(foto=None):
+    """grey loudspeaker cube, 8 cm, cone to -Y; foto = picture on the back (+Y). origin = middle of the base"""
+    import bpy; k = box((.08, .08, .08), (0, 0, .042), mat('wuerfel', '#8f98a3', .45, lack=.15), .009); lo = zyl(.030, .03, (0, -.04, .042), mat('membran_ls', '#23262b', .6), 'y'); bohren(k, lo); T = [k, lo]
+    for q in (dreh([(.0345, -.001), (.0345, .003), (.029, .003), (.029, -.001)], mat('sicke', '#d6dbe0', .3, metall=.6), 64, 'ring'), dreh([(0, -.014), (.008, -.014), (.030, -.003), (.030, 0), (.008, -.010), (0, -.010)], mat('membran_ls'), 64, 'konus')): q.rotation_euler = (PI/2, 0, 0); q.location = (0, -.040, .042); T.append(q)
+    T.append(kugel(.011, (0, -.034, .042), mat('kalotte', '#3f8fe8', .25, lack=.6), (1, .6, 1)))
+    if foto:
+        m = mat('foto', '#ffffff', .4); nt = m.node_tree; i = nt.nodes.new('ShaderNodeTexImage'); i.image = bpy.data.images.load(foto, check_existing=True); a = nt.nodes.new('ShaderNodeAttribute'); a.attribute_name = 'bild'; nt.links.new(a.outputs['Vector'], i.inputs[0]); nt.links.new(i.outputs[0], next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color']); n = .031
+        o = kern._mesh('foto', [(n, .0435, .042-n), (-n, .0435, .042-n), (-n, .0435, .042+n), (n, .0435, .042+n)], [(0, 1, 2, 3)], m, False); attr(o, 'bild', A_((.2, .24, 0), (.8, .24, 0), (.8, .9, 0), (.2, .9, 0)), 'FLOAT_VECTOR'); T += [o, box((.069, .0024, .069), (0, .0415, .042), mat('fotopapier', '#ffffff', .5), .0006)]
+    return gruppe(T)
+def foto_karim():
+    f = Z+'/karim.png'
+    if not os.path.exists(f): subprocess.check_call([sys.executable, os.path.abspath(__file__), 'foto', f], env=dict(os.environ, PYTHONPATH=os.pathsep.join(q for q in sys.path if q)))
+    return f
+ZT = 1.12
+def tisch(z=ZT):
+    m = mat('tisch', '#c98246', .4, lack=.3, fleck=.25, fleck_farbe='#b06c34', korn=6); box((1.5, .55, .04), (0, -.52, z-.02), m, .012); box((1.46, .03, z-.04), (0, -.765, (z-.04)/2), mat('tischfront', '#a8672f', .5, lack=.15), .006)
+def s9(t):          # the test: rate the voices, nobody says that your own is among them
+    studio(s=.8, mitte=(0, -.2, 1.35), key=.8, fuell=.75); x = t.wort('keiner'); ei = t.wort('eigene'); da = t.wort('dabei'); fo = foto_karim(); h, Mo, e = person(t, 'karim', 6); hoerer(h, e); tisch(); W = [wuerfel(fo if i == 4 else None) for i in range(6)]; X = [-.30+.12*i for i in range(6)]; Y = -.60; r = 24
+    with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_L='haengt', arm_R='haengt', head=(3, 0, 0)); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'schmunzelt', x-4); Mo.emotion(h, 'strahlt', da-2); [Mo.look(h, (X[i], Y, ZT+.05), max(0, 2+i*7), head=.35) for i in range(6)]; Mo.look(h, (.14, -1.6, 1.66), x, head=.6)
+    for i, w in enumerate(W):
+        P = [(1, (X[i], Y, ZT))]
+        for f in range(2+i*7, x-6, 42): P += [(f, (X[i], Y, ZT)), (f+3, (X[i], Y, ZT+.045)), (f+6, (X[i], Y, ZT))]; schallringe(lambda f_, i=i: (X[i], Y-.045, ZT+.042), (0, -1, .10), f+2, f+4, 9, 16, (.02, .062), .17)
+        key(w, 'location', P)
+        for k in range((3, 2, 4, 3, 5, 2)[i]): o = stern(); o.location = (X[i], Y, ZT+.118+k*.031); hopp(o, 6+i*7+k*2, .036)
+    if x+4 < ei: schallringe(lambda f: (X[4], Y-.045, ZT+.042), (0, -1, .1), x, ei-6, 6, 16, (.02, .062), .17)
+    key(W[4], 'rotation_euler', [(1, (0, 0, 0)), (ei-3, (0, 0, 0)), (ei+6, (0, 0, PI))], 'federnd'); gesichtslicht(e, 1., -1)
+    a = kamera([(1, (-.24, -1.85, 1.62), (-.07, -.35, 1.35)), (x, (.10, -1.72, 1.60), (.05, -.35, 1.36))], 50); b = kamera([(x, (.42, -1.75, 1.46), (.08, -.4, 1.36)), (ei-2, (.36, -1.66, 1.42), (.10, -.45, 1.35)), (t.N, (.25, -1.52, 1.40), (.11, -.45, 1.335))], 50); schnittkameras([(1, a), (x, b)])
+def s10(t):         # five stars for myself, three from the others
+    studio(s=.8, mitte=(0, -.2, 1.35), key=.8, fuell=.75); sc = t.wort('schöner'); an = t.wort('andere'); k, Mo, ek = person(t, 'karim', 6, loc=(-.215, .02), dreh=8); l, _, el = person(t, 'lena', 8, loc=(.225, .13), dreh=-8); hoerer(k, ek); hoerer(l, el, '#2f9fe0'); tisch(ZT); w = wuerfel(foto_karim()); w.location = (0, -.66, ZT); w.rotation_euler = (0, 0, PI)
+    key(w, 'scale', [(1, (1.35,)*3)]+[(4+i*4, (1.35, 1.35, 1.35*(1.07 if i % 2 else .96))) for i in range(t.N//4)])
+    for v, n_, bis in ((-1, 5, sc+4), (1, 3, an+4)): schallringe(lambda f, v=v: (v*.05, -.66, ZT+.06), (v, .2, .35), 2, bis, 7, 14, (.02, .05), .13)
+    for x, n, f in ((-.155, 5, sc-3), (.155, 3, an-3)):
+        for i in range(n): o = stern(); o.location = (x, -.66, ZT+.042+i*.062); hopp(o, max(3, f+i*3), .074)
+    with Mo.batch(k, l):
+        H = dict(arm_L='haengt', arm_R='haengt')
+        for h in (k, l): Mo.set_pose(h, 'steht', 0, **H); Mo.look(h, (0, -.66, 1.15), 0, head=.4)
+        Mo.emotion(k, 'freundlich', 0); Mo.emotion(k, 'strahlt', sc-3); Mo.emotion(l, 'neutral', 0); Mo.emotion(l, 'misstrauisch', an-4)
+        for i, a in enumerate((9, -5, 8, -3)): Mo.set_pose(k, 'steht', sc+i*8, blend=7, head=(a, 5, 0), **H)
+        for i, a in enumerate((9, -8, 8)): Mo.set_pose(l, 'steht', an+i*8, blend=7, head=(0, a, 0), **H)
+    gesichtslicht(ek, .7, -1); gesichtslicht(el, .7, 1); kamera([(1, (-.20, -1.95, 1.58), (-.03, -.3, 1.31)), (an-4, (-.08, -1.82, 1.56), (-.03, -.3, 1.32)), (t.N, (.14, -1.72, 1.56), (.0, -.3, 1.32))], 50)
+def s11(t):         # the others know that voice; last frame = first frame of s1
+    import bpy, actors, set_wohnung; S = zimmer(); ha = t.wort('handy'); er = t.wort('ertragen'); ja = t.wort('jahren'); m = S['marks']['sofa_l']; h, Mo, e = person(t, 'lena', 3, pose='sitzt'); actors.place(h, m); j, _, ej = person(t, 'jonas', 9, pose='sitzt'); actors.place(j, (m[0]+.60, m[1], *m[2:])); bpy.context.view_layer.update(); e = actors.eyes(h); ej = actors.eyes(j); g = telefon(t, h, Mo)
+    HA = dict(space='sh', at=(.255, -.105, .030), dir=(.93, .22, -.10), palm=(-.10, .12, -1), pole=(.3, -.5, -1), **import_h((14, 17, 20, 24), (8, 10, 12), 6))
+    with Mo.batch(h, j):
+        Mo.set_pose(h, 'sitzt', 0, arm_R=WEG, chest=(-3, 0, 0)); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, tuple(A_(*e)+A_(-.10, -.45, -.16)), 0, head=.4); Mo.look(h, tuple(ej), er+5, head=.5); Mo.emotion(h, 'schmunzelt', er+8); Mo.look(h, None, ja-3); Mo.emotion(h, 'freundlich', ja); Mo.set_pose(h, 'sitzt', ja-4, blend=12, arm_R=AM_OHR, head=(0, -4, 0))
+        Mo.set_pose(j, 'sitzt', 0); Mo.emotion(j, 'neutral', 0); Mo.look(j, tuple(e), 0, head=.6); Mo.emotion(j, 'schmunzelt', er-4)
+        for i, a in enumerate((12, -3, 9, 0)): Mo.set_pose(j, 'sitzt', er-2+i*8, blend=8, arm_R=HA, head=(a, 0, 0), chest=(2, 0, 6))
+    klang(g, ha-10, ja-4); a = math.radians(m[3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); J = (E+A_(*ej))/2; set_wohnung.light_actor(tuple(e), m[3], tuple(E+v*1.3), 'tag'); gesichtslicht(ej, .35, 1)
+    kamera([(1, tuple(J+v*2.35+A_(-.05, 0, .04)), tuple(J+A_(-.10, 0, -.20))), (er+14, tuple(J+v*2.2+A_(-.10, 0, .04)), tuple(J+A_(-.11, 0, -.18))), (ja+4, tuple(E+v*1.3+r*.20+A_(.05, 0, .02)), tuple(E+A_(.04, 0, -.13))), (t.N, tuple(E+v*1.04+r*.18+A_(0, 0, .02)), tuple(E+A_(0, 0, -.13)))], 55)
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'foto':
+    import bpy; reset(); t = type('T', (), dict(N=5))(); studio('#ffd27a', '#ffe9b8', s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.8); h, Mo, e = person(t, 'karim', 2, zu=lambda f: 0.); Mo.set_pose(h, 'steht', 0); Mo.emotion(h, 'strahlt', 0); gesichtslicht(e, 1.); kamera([(1, (e[0], e[1]-1.2, e[2]), (e[0], e[1], e[2]-.03))], 105, hand=0); einstellen(.5, 16); r = bpy.context.scene.render; r.resolution_x = r.resolution_y = 512; bpy.context.scene.frame_set(1); r.filepath = sys.argv[2]; bpy.ops.render.render(write_still=True)
