@@ -121,7 +121,7 @@ def _(S, d, rec):
     ruf = lambda f, a: math.sin(lin(f, a, a+9)*math.pi)
     def set_(f):
         o = aus(f, 2, 11); r = aus(f, 6, 15); setze(tuer, um(an, dreh(-112*o, (0, 0, 1)))); n = 13*(ruf(f, 16)+ruf(f, 28)+ruf(f, 46)+ruf(f, 58)); setze(vogel, Matrix.Translation((0, .052*(1-r), 0)) @ um(piv, dreh(n, (1, 0, 0)))); setze(pend, um((0, f0+.018, -.0525), dreh(6*math.cos(f/24*2*math.pi/1.1), (0, 1, 0))))
-    return schritte((0, 16, 2), (18, 72, 3)), set_, None
+    return schritte((0, 10, 1), (12, 16, 2), (18, 72, 3), (76, 100, 4)), set_, None
 
 def schiebehand(x, y, z, wer, yaw=0., k=1.):
     """hand lying with three finger tips at x, y (height z), pointing away from the camera, turned by yaw round the tips"""
