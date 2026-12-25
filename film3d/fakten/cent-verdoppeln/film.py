@@ -91,6 +91,8 @@ def cent(lod=0):
         for q in range(8): c = q*math.pi/4; o = kugel(.0021, (.0036*math.cos(c), .0036*math.sin(c), -f), m, (1, .42, .09), 3 if lod == 0 else 2); o.rotation_euler = (0, 0, c); O.append(o)
         O.append(kugel(.0012, (0, 0, -f), m, (1, 1, .16), 3 if lod == 0 else 2))
     bpy.context.view_layer.update(); o = verein(O, f'cent{lod}'); return glaetten(mesh(o), 40)
+def fernvorbild():
+    o = vorbild(2); o.data.materials.clear(); o.data.materials.append(fernkupfer()); o.data.polygons.foreach_set('material_index', [0]*len(o.data.polygons)); return o
 def vorbild(lod): o = mesh(cent(lod)); o.name = f'vorbild{lod}'; o.hide_render = True; o.location = (0, 0, -500); return o
 # ================================================================= instances
 def _gn(protos):
@@ -188,7 +190,7 @@ class Kalender:
         for q in [g]+list(g.children): q.hide_render = False; q.keyframe_insert('hide_render', frame=1); q.hide_render = True; q.keyframe_insert('hide_render', frame=f+dauer)
 def tassenglas():
     if 'tglas' in kern._M: return kern._M['tglas']
-    m = mat('tglas', '#ffffff', .02); nt = m.node_tree; N = nt.nodes; L = nt.links.new; out = next(q for q in N if q.type == 'OUTPUT_MATERIAL'); lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; ra = N.new('ShaderNodeValToRGB'); ra.color_ramp.elements[0].color = (.97, .99, 1, 1); ra.color_ramp.elements[1].color = (.40, .66, .82, 1); ra.color_ramp.elements[0].position = .45; L(lw.outputs['Facing'], ra.inputs[0])
+    m = mat('tglas', '#ffffff', .02); nt = m.node_tree; N = nt.nodes; L = nt.links.new; out = next(q for q in N if q.type == 'OUTPUT_MATERIAL'); lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; ra = N.new('ShaderNodeValToRGB'); ra.color_ramp.elements[0].color = (.97, .99, 1, 1); ra.color_ramp.elements[1].color = (.12, .36, .52, 1); ra.color_ramp.elements[0].position = .50; L(lw.outputs['Facing'], ra.inputs[0])
     tr = N.new('ShaderNodeBsdfTransparent'); L(ra.outputs[0], tr.inputs[0]); gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .03; fr = N.new('ShaderNodeMapRange'); fr.inputs[1].default_value = .35; fr.inputs[3].default_value = .05; fr.inputs[4].default_value = .42; mx = N.new('ShaderNodeMixShader'); L(lw.outputs['Facing'], fr.inputs[0]); L(fr.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); return m
 def tasse():
     """clear glass mug 8 x 9 cm"""
@@ -220,6 +222,7 @@ def s1(t):          # lid springs open over the money, he waves it away, the cen
     K.klappe([(1, -.55), (t.wort('Million')-2, -.95), (t.wort('Million')+5, -2.0), (t.wort('Million')+9, -1.78), (t.wort('Million')+13, -1.86), (t.N, -1.86)]); key(K.g, 'location', [(1, KS[0]), (n+2, KS[0]), (n+12, (KS[0][0]-.20, KS[0][1]+.03, TZ)), (t.N, (KS[0][0]-.205, KS[0][1]+.03, TZ))], 'raus')
     h, Mo = jonas('sitzt', loc=(.13, .74)); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'ueberheblich', 0); Mo.set_pose(h, 'sitzt', 0); Mo.emotion(h, 'strahlt', d, 1., 8); e = eyes_(h); gesichtslicht(e, .42)
     Mo.look(h, (-.35, 0, .9), 0); Mo.look(h, (.05, -1.2, 1.12), n)
+    key(h.rig, 'location', [(1, (-.22, .53, 0)), (n-8, (-.22, .53, 0)), (n+6, (.13, .74, 0)), (t.N, (.13, .74, 0))])      # starts where s12 ends, leans over while the camera whips
     ort = Vector((.055, -.34, 1.085)); H, m = handmuenze(ort); key(H, 'location', [(1, ort+Vector((.05, .08, -.42))), (n-4, ort+Vector((.05, .08, -.42))), (n+12, ort+Vector((0, .03, 0))), (c-3, ort+Vector((0, .02, .001))), (c+6, ort+Vector((-.002, -.030, .003))), (t.N, ort+Vector((-.002, -.033, .003)))]); key(H, 'rotation_euler', [(1, (0, 0, 0)), (d, (0, 0, -.32)), (c, (0, 0, .22)), (c+9, (0, 0, -.04)), (t.N, (0, 0, -.10))])
     L = common.area(ort+Vector((-.25, -.40, .18)), ort, .10, .1, (1, .95, .85), 'blitz'); L.visible_camera = False; key(L, 'data.energy', [(1, .1), (c+1, .1), (c+5, 6.), (c+13, .7), (t.N, .7)])
     kamera([(1, *KAM_S), (n-7, (-.24, -.60, 1.10), (-.335, -.08, .875)), (n+9, (.05, -.66, 1.110), (.053, 0, 1.095)), (d+4, (.055, -.55, 1.100), (.056, 0, 1.078)), (c+3, (.055, -.500, 1.094), (.057, 0, 1.070)), (t.N, (.055, -.486, 1.092), (.057, 0, 1.067))], 50, fstop=9, scharf=None)
@@ -234,10 +237,10 @@ def huepf(o, a, b, f0, d=9, hoch=.016, dreh_=1):
 def s2(t):          # macro: a second coin jumps out of the first, the calendar turns
     neu(); studio(s=.16, mitte=(0, .02, .02), fuell=.85, key=.8); wand(.21, h=(-.4, 1)); tisch(0, (1.6, .42), (0, 0)); v = t.wort('verdoppelt'); d = t.wort('dreißig'); a = cent(0); b = bpy.data.objects.new('b', a.data); bpy.context.scene.collection.objects.link(b); [b.modifiers.new('k', 'EDGE_SPLIT')]; z = D/2
     a.rotation_euler = (0, 0, .15); key(a, 'location', [(1, (0, 0, z)), (v, (0, 0, z)), (v+8, (-.0098, 0, z)), (t.N, (-.0098, 0, z))], 'raus'); b.rotation_euler = (0, 0, -.35); huepf(b, (0, 0, z), (.0098, -.001, z), v, 11, .020)
-    key(a, 'rotation_euler', [(1, (0, 0, .5)), (v-1, (0, 0, .15)), (t.N, (0, 0, .10))]); K = Kalender([1, 2, 3, 4, 5, 6], (0, .204, .083), .58); K.reiss(0, v, 12)
+    key(a, 'rotation_euler', [(1, (0, 0, .5)), (v-1, (0, 0, .15)), (t.N, (0, 0, .10))]); K = Kalender([1, 2, 3, 4, 5, 6], (0, .204, .066), .52); K.reiss(0, v, 12)
     for i in range(1, 6):
         g = K.b[i]; w = -(1.05-.17*i); key(g, 'rotation_euler', [(1, (0, 0, 0)), (d-3+i, (0, 0, 0)), (d+4+i, (w, 0, 0)), (d+9+i, (w*.45, 0, 0)), (d+14+i, (w*.8, 0, 0)), (d+22+i, (0, 0, 0)), (t.N+10, (0, 0, 0))])
-    kamera([(1, (.012, -.098, .058), (0, .03, .0225)), (v+6, (.004, -.108, .060), (0, .03, .0245)), (t.N, (-.006, -.094, .054), (0, .03, .0255))], 33, fstop=16, scharf=(0, -.002, 0))
+    kamera([(1, (.012, -.098, .058), (0, .03, .0085)), (v+6, (.004, -.108, .060), (0, .03, .0105)), (t.N, (-.006, -.094, .054), (0, .03, .0120))], 33, fstop=16, scharf=(0, -.002, 0))
 def finger(ort, sleeve='#2f6f78'):
     """hand from the right with a stretched index finger, tip at ort"""
     import props_hand as ph; vor = set(bpy.data.objects); c = Vector(ort); ph.hand({2: tuple(c)}, (c.x+.105, c.y+.095, c.z+.085), (-.66, -.58, -.42), (-.30, -.20, -.93), side='L', curl={1: (0, 30, 30, 20), 3: (0, 66, 80, 45), 4: (0, 72, 84, 45), 5: (0, 74, 84, 45)}, who='mann', sleeve=sleeve, wander=True); return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], ort, 'finger')
@@ -253,20 +256,20 @@ def s3(t):          # two, four, eight: copies hop out, a finger pats them
     w = t.wort('süß'); F = finger((0, 0, 0)); Z = .0085; k = [(1, (.16, .12, .10)), (f0[3]+9, (.16, .12, .10)), (w-3, (.030, -.008, .018))]
     for i, x in enumerate((.028, .010, -.009, -.027)): k += [(w-1+i*4, (x, -.008, Z)), (w+1+i*4, (x, -.008, .015))]
     key(F, 'location', k); k2 = [(1, (0, 0, 0))]
-    kamera([(1, (.004, -.088, .076), (0, .018, .010)), (f0[2]-1, (.004, -.091, .078), (0, .018, .010)), (f0[2]+4, (.002, -.110, .098), (0, .024, .012)), (f0[3]-1, (.002, -.112, .099), (0, .024, .012)), (f0[3]+4, (-.006, -.140, .128), (.002, .036, .019)), (t.N, (-.010, -.130, .118), (.002, .034, .018))], 37, fstop=14, scharf=(0, -.01, 0))
+    kamera([(1, (.004, -.088, .076), (0, .018, .006)), (f0[2]-1, (.004, -.091, .078), (0, .018, .010)), (f0[2]+4, (.002, -.110, .098), (0, .024, .012)), (f0[3]-1, (.002, -.112, .099), (0, .024, .012)), (f0[3]+4, (-.006, -.140, .128), (.002, .036, .019)), (t.N, (-.010, -.130, .118), (.002, .034, .018))], 37, fstop=14, scharf=(0, -.01, 0))
 def kreisel(o, m, f0, ende, r=R, D_=D):
     """Euler's disc: coin at m circles on its rim, faster and flatter until it lies"""
     ph = 0
     for f in range(f0, ende+3):
         u = min(1, (f-f0)/(ende-f0)); th = .95*(1-u)**.6; ph += .9+1.9*u; n = Vector((math.sin(th)*math.cos(ph), math.sin(th)*math.sin(ph), math.cos(th))); q = Quaternion((math.cos(th/2), -math.sin(th/2)*math.sin(ph), math.sin(th/2)*math.cos(ph), 0)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q; o.location = Vector((m[0], m[1], 0))+Vector((0, 0, r*math.sin(th)+D_/2*math.cos(th))); o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion', frame=f)
 def s4(t):          # 512 real coins (rigid bodies) rush into a glass mug
-    neu(); studio(s=.2, mitte=(0, 0, .05), fuell=.95, key=.85); wand(.42, h=(-.4, 1)); tisch(0, (1.6, .8), (0, .02)); K = Koffer(loc=(.33, .20, 0), dreh_=-.5); Kalender([10], (-.055, .414, .150), .9); tasse().rotation_euler = (0, 0, -.5); P, Q = _phys('tasse'); p = vorbild(1); z = t.wort('zehn'); fu = t.wort('fünf'); nn = len(P); o = streu(P[0], Q[0], [p])
+    neu(); studio(s=.2, mitte=(0, 0, .05), fuell=.95, key=.85); wand(.42, h=(-.4, 1)); tisch(0, (1.6, .8), (0, .02)); K = Koffer(loc=(.33, .20, 0), dreh_=-.5); Kalender([10], (-.055, .414, .118), .9); tasse().rotation_euler = (0, 0, -.5); P, Q = _phys('tasse'); p = vorbild(1); z = t.wort('zehn'); fu = t.wort('fünf'); nn = len(P); o = streu(P[0], Q[0], [p])
     def lauf(f): x = min(nn-1.001, 2+max(0, f-1)*.80); i = int(x); u = x-i; q0, q1 = Q[i], Q[i+1]; q1 = q1*np.sign((q0*q1).sum(1, keepdims=True)+1e-9); q = q0*(1-u)+q1*u; setze(o, P[i]*(1-u)+P[i+1]*u, q/np.linalg.norm(q, axis=1, keepdims=True))
     jedes(lauf); c = cent(0); c.rotation_mode = 'QUATERNION'; a = Vector((-.010, -.030, .094)); b = Vector((-.034, -.074, R)); f1 = fu-6
     for f in range(1, f1+8):
         u = max(0, (f-f1)/7); q = a.lerp(b, u); q.z = a.z+(b.z-a.z)*u*u+.012*4*u*(1-u)*(1-u*.5); c.location = q; c.rotation_quaternion = Quaternion((1, .3, 0), .5+u*6.6); c.hide_render = f < f1; [c.keyframe_insert(w, frame=f) for w in ('location', 'rotation_quaternion', 'hide_render')]
     kreisel(c, (-.034, -.074), f1+8, t.N+3)
-    kamera([(1, (.09, -.36, .150), (.002, 0, .054)), (z+4, (.05, -.34, .125), (.002, 0, .050)), (t.N, (-.03, -.315, .110), (-.004, 0, .044))], 46, fstop=16, scharf=(0, -.035, .05))
+    kamera([(1, (.09, -.36, .150), (.002, 0, .030)), (z+4, (.05, -.34, .125), (.002, 0, .024)), (t.N, (-.03, -.315, .110), (-.004, 0, .018))], 46, fstop=16, scharf=(0, -.035, .05))
 def zimmer(kal=None, y=1.5): 
     fl = foto('dielen', 'innen/tex/floor.oak_diff.jpg', 'innen/tex/floor.oak_nor_gl.jpg', 1.6, .42, (1.45, 1.32, 1.12), .2, .4); box((9, 9, .1), (0, y-4, -.05), fl, .001); O = wand(y, '#6fbbe8', h=(0, 3.4), b=4); O.append(box((8, .02, .10), (0, y-.01, .05), M('plastik_weiss'), .004)); return Kalender(kal, (-.40, y-.004, 1.52), 2.2) if kal else None
 def wachshaufen(rad, ho, f0, seed=3, k0=.794, dauer=9, regen=700, lod=2, hoch=1.6):
@@ -281,20 +284,21 @@ def wachshaufen(rad, ho, f0, seed=3, k0=.794, dauer=9, regen=700, lod=2, hoch=1.
 def s5(t):          # knee-high heap, then the case laughs with its lid
     neu(); studio(s=1.3, mitte=(0, 0, .8), fuell=.75, key=.72, kante=.6); K = zimmer([20], 1.35); z = t.wort('zwanzig'); la = t.wort('lacht'); de = t.wort('Der'); wachshaufen(.75, .5, z, 3)
     h, Mo = jonas('steht', loc=(.34, .80), dreh=-.1); Mo.idle(h, 0, t.N, seed=4); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', z, 1., 5); Mo.set_pose(h, 'steht_hand_huefte', 0); Mo.look(h, (0, 0, .4), 0, head=.9); Mo.look(h, (.05, -1.2, .3), de+2, head=.9); Mo.emotion(h, 'genervt', la-2, 1., 6); Mo.set_pose(h, 'steht_arme_verschraenkt', la-6); e = eyes_(h); gesichtslicht(e, .5)
-    C = Koffer(loc=(-.42, -1.00, 0), dreh_=.06); auf = -1.85; C.klappe([(1, auf), (de+3, auf), (de+8, auf-.12), (la-3, auf)]+[(la-3+4*i+(0 if i % 2 else 0), (-.28, -1.35)[i % 2]) for i in range(1, 7)]+[(t.N, -1.0)]); k = [(1, (0, 0, .06)), (la-2, (0, 0, .06))]+[(la-2+4*i, (-.10 if i % 2 else .05, 0, .06+.05*(-1)**i)) for i in range(1, 6)]+[(t.N, (-.02, 0, .06))]; key(C.g, 'rotation_euler', k); key(C.g, 'location', [(1, (-.34, -.98, 0)), (de, (-.34, -.98, 0)), (la-3, (-.02, -1.27, 0))]+[(la-3+2*i, (-.02, -1.27, .028*(i % 2))) for i in range(1, 12)])
-    kamera([(1, (-.10, -3.0, 1.20), (.02, .1, .66)), (z+8, (-.06, -3.05, 1.12), (.02, .1, .66)), (de-3, (-.04, -2.95, 1.05), (.03, .1, .66)), (la-4, (-.12, -2.55, .52), (.03, 0, .52)), (t.N, (-.10, -2.40, .46), (.03, 0, .52))], 38)
+    C = Koffer(loc=(-.42, -1.00, 0), dreh_=.06); auf = -1.85; C.klappe([(1, auf), (de+3, auf), (de+8, auf-.12), (la-3, auf)]+[(la-3+4*i+(0 if i % 2 else 0), (-.28, -1.35)[i % 2]) for i in range(1, 7)]+[(t.N, -1.0)]); k = [(1, (0, 0, .06)), (la-2, (0, 0, .06))]+[(la-2+4*i, (-.10 if i % 2 else .05, 0, .06+.05*(-1)**i)) for i in range(1, 6)]+[(t.N, (-.02, 0, .06))]; key(C.g, 'rotation_euler', k); key(C.g, 'location', [(1, (-.44, -.92, 0)), (de, (-.44, -.92, 0)), (la-3, (-.02, -1.27, 0))]+[(la-3+2*i, (-.02, -1.27, .028*(i % 2))) for i in range(1, 12)])
+    kamera([(1, (-.10, -3.0, 1.20), (.02, .1, .60)), (z+8, (-.06, -3.05, 1.12), (.02, .1, .60)), (de-3, (-.04, -2.95, 1.05), (.03, .1, .60)), (la-4, (-.12, -2.55, .52), (.03, 0, .47)), (t.N, (-.10, -2.40, .46), (.03, 0, .47))], 38)
 # ================================================================= the doll's house room: 3 x 4.5 x 3 m inside; 2^26 coins = 38.7 m3 -> 2.87 m deep
 RB, RT, RH, PEGEL = 3., 4.5, 3., 2.87
 def scheibe_kachel(tief=.016):
     """coins as they lie against a pane (front side = -y at 0): x, z in 0..L"""
-    P, Q = _phys('scheibe'); P, Q = P[-1], Q[-1]; P = P-(0, -.022, 0); k = (P[:, 1] < tief) & (np.abs(P[:, 0]) < .115) & (P[:, 2] > .015) & (P[:, 2] < np.percentile(P[:, 2], 97)-.012); P, Q = P[k], Q[k]; P = P+(.115, 0, -.015); return P, Q, .23, float(P[:, 2].max())
+    P, Q = _phys('scheibe'); P, Q = P[-1], Q[-1]; P = P-(0, -.022, 0); k = (P[:, 1] < tief) & (np.abs(P[:, 0]) < .115) & (P[:, 2] > .003) & (P[:, 2] < np.percentile(P[:, 2], 95)-.004); P, Q = P[k], Q[k]; P = P+(.115, 0, -.003); return P, Q, .23, float(P[:, 2].max())
 def schnittwand(b, h, seed=1):
     P, Q, lx, lz = scheibe_kachel(); g = np.random.default_rng(seed); A = []; B = []
-    for i in range(int(math.ceil(b/lx))):
+    off = g.uniform(0, lx, 999)
+    for i in range(int(math.ceil(b/lx))+1):
         for j in range(int(math.ceil(h/lz))):
             p = P.copy(); q = Q.copy()
             if g.random() < .5: p[:, 0] = lx-p[:, 0]; q = q*(1, 1, -1, -1)       # mirrored in x
-            A.append(p+(i*lx-b/2, 0, j*lz)); B.append(q)
+            A.append(p+(i*lx-b/2-off[j], 0, j*lz)); B.append(q)
     A = np.concatenate(A); B = np.concatenate(B); k = (np.abs(A[:, 0]) < b/2-.004) & (A[:, 2] < h) & (A[:, 2] > .006); return A[k], B[k]
 def puppenhaus():
     """floor, three walls and ceiling, 12 cm thick, cut open at y = 0"""
@@ -320,7 +324,7 @@ def fall(P, n0, f0, f1, seed):   # coins raining inside the room behind the pane
     g = np.random.default_rng(seed); return np.stack([g.uniform(-RB/2+.05, RB/2-.05, n0), g.uniform(.0, .6, n0), np.zeros(n0)], 1), g.uniform(f0, f1, n0), g.normal(size=(n0, 3)), g.uniform(6, 16, n0)
 def fuellung(pegel, regen=None, f0=1):
     """coins behind the pane up to pegel(f)"""
-    P, Q = schnittwand(RB, PEGEL+.02, 5); w = lambda x, y: .035*wellen(8, x, y, 1.6); T, Tq = belag(w, -RB/2+.01, RB/2-.01, 0, 1.6, 4, .006); P[:, 1] += .004; top = w(P[:, 0], P[:, 1]); p = vorbild(2); o = streu(P, Q, [p]); core = box((RB-.01, RT-.05, 1.), (0, RT/2+.03, -.5), kernmat(), 0); core.scale = (1, 1, 1); N0 = 900; X, tt, ax, sp = fall(P, N0, *(regen or (0, 1)), 3)
+    P, Q = schnittwand(RB, PEGEL+.02, 5); w = lambda x, y: .035*wellen(8, x, y, 1.6); T, Tq = belag(w, -RB/2+.01, RB/2-.01, 0, 1.6, 4, .006); P[:, 1] += .004; top = w(P[:, 0], P[:, 1]); p = fernvorbild(); o = streu(P, Q, [p]); core = box((RB-.01, RT-.05, 1.), (0, RT/2+.03, -.5), kernmat(), 0); core.scale = (1, 1, 1); N0 = 900; X, tt, ax, sp = fall(P, N0, *(regen or (0, 1)), 3)
     g = np.random.default_rng(1); am = g.normal(0, .5, len(P)); axp = g.normal(size=(len(P), 3)); ph = g.uniform(0, 6.28, len(P))
     def fn(f):
         z = pegel(f); v = abs(pegel(f+.5)-pegel(f-.5)); k = P[:, 2] < z+top; Pk = P[k]; Qk = Q[k]
@@ -332,33 +336,36 @@ def raumlicht(): l = common.area((0, 2.2, RH-.05), (0, 2.2, 0), 1.6, 50, (1, .96
 def s6(t):          # day 27: the room fills up to a hand below the ceiling
     neu(); studio(s=2.4, mitte=(0, 0, 1.4), fuell=1.05); boden(); puppenhaus(); raumlicht(); g, k = scheibe(); z = t.wort('siebenundzwanzig'); mi = t.wort('Million'); fuellung(lambda f: PEGEL*(.5+.5*float(feder(f, z, 13, .25))), (z-9, z+8)); key(k, 'value', [(1, .0), (z+3, .0), (z+14, .42), (z+20, .34), (mi, .40), (mi+6, .36), (t.N, .46)])
     KL = Kalender([26, 27], (0, -.09, RH+.38), 3.4); KL.reiss(0, z-3, 14)
-    h, Mo = jonas('steht', loc=(.80, -1.0), dreh=-.25); Mo.idle(h, 0, t.N, seed=6); Mo.emotion(h, 'freundlich', 0); Mo.set_pose(h, 'steht_arme_verschraenkt', 0); Mo.look(h, (0, -.2, 3.2), 0, head=.9); Mo.emotion(h, 'genervt', z+6, 1., 6); Mo.look(h, (-.35, -2.2, .2), mi-4, head=.9); gesichtslicht(eyes_(h), .7)
+    h, Mo = jonas('steht', loc=(.62, -1.0), dreh=-.25); Mo.idle(h, 0, t.N, seed=6); Mo.emotion(h, 'freundlich', 0); Mo.set_pose(h, 'steht_arme_verschraenkt', 0); Mo.look(h, (0, -.2, 3.2), 0, head=.9); Mo.emotion(h, 'genervt', z+6, 1., 6); Mo.look(h, (-.35, -2.2, .2), mi-4, head=.9); gesichtslicht(eyes_(h), .7)
     a = Vector((-.60, -1.35, -.12)); C = Koffer(loc=a, dreh_=.12); key(C.g, 'location', [(1, a), (mi-2, a), (mi+7, a+Vector((.10, -.62, 0))), (t.N, a+Vector((.10, -.64, 0)))], 'raus'); L = common.area(a+Vector((.3, -1.6, 1.4)), a+Vector((0, -.5, .2)), .5, .1, (1, .97, .9), 'blitz'); L.visible_camera = False; key(L, 'data.energy', [(1, 1), (mi+2, 1), (mi+6, 60), (mi+14, 18), (t.N, 18)])
-    kamera([(1, (-.35, -4.7, 1.95), (-.12, 0, 1.70)), (z+4, (-.25, -5.2, 1.95), (-.05, 0, 1.70)), (mi-2, (-.12, -6.9, 1.85), (0, 0, 1.42)), (t.N, (-.10, -7.15, 1.80), (0, 0, 1.36))], 43)
+    kamera([(1, (-.20, -5.0, 1.95), (-.02, 0, 1.72)), (z+4, (-.25, -5.2, 1.95), (-.05, 0, 1.70)), (mi-2, (-.12, -6.9, 1.85), (0, 0, 1.42)), (t.N, (-.10, -7.15, 1.80), (0, 0, 1.36))], 43)
 def flut(t0, tempo=2.05, H0=PEGEL, drin=RT):
     """dam break: heap surface over (x, s) with s = distance in front of the room (negative: inside), time since the pane went"""
     def h(x, s, f):
         T = max(1e-3, (f-t0)/FPS); c = tempo*T; u = np.clip((2-s/c)/3, 0, 1); z = H0*u*u; front = 2*c*(1-.10*np.abs(x)-.05*np.sin(x*5+1)-.03*np.sin(x*13)); z = z+.16*np.sqrt(np.clip(front-s, 0, .25)/.25)*np.clip(s/.3, 0, 1); br = RB/2+.55*np.clip(s, 0, None)+.01; q = np.clip(1.-(np.abs(x)/br), 0, 1); z = np.where(s > 0, z*np.clip(q*3.2, 0, 1)**.7, z); z = z+.05*wellen(int(5), x+0*s, s-1.2*c, .9)*np.clip(z/.3, 0, 1); return np.where((s < front) & (z > .004) & ((s > 0) | (np.abs(x) < RB/2)), z, -.2)
-    return h
+    h.front = lambda x, f: 2*tempo*max(1e-3, (f-t0)/FPS)*(1-.10*np.abs(x)-.05*np.sin(x*5+1)-.03*np.sin(x*13)); return h
 def s7(t):          # day 28: the pane pops out, the coins bury the case
     neu(); studio(s=2.4, mitte=(0, 0, 1.4), fuell=1.05); boden(); puppenhaus(); raumlicht(); g, k = scheibe(); b = t.wort('später')+1; ge = t.wort('geschlagen'); dz = -.12
     o, core = fuellung(lambda f: PEGEL); key(k, 'value', [(1, .46), (b-5, .60), (b-1, 1.0), (b+3, .3), (t.N, .1)]); KL = Kalender([27, 28], (0, -.09, RH+.38), 3.4); KL.reiss(0, 2, 12)
     key(g, 'location', [(1, (0, -.05, 0)), (b-1, (0, -.06, 0)), (b+4, (.1, -1.1, .55)), (b+9, (.3, -2.9, 1.7)), (b+15, (.7, -6.0, 3.6)), (b+20, (1.2, -9.5, 5.6))], 'linear'); key(g, 'rotation_euler', [(1, (0, 0, 0)), (b-1, (0, 0, 0)), (b+20, (-1.9, .25, .5))], 'linear')
     zi = [(f, (.02*math.sin(f*2.6), 0, .012*math.sin(f*3.3))) for f in range(b-9, b)]; key(g, 'delta_location', [(1, (0, 0, 0))]+zi+[(b+1, (0, 0, 0))], 'linear')
-    h = flut(b-1); G = np.random.default_rng(4); B, Bq = bett(.007); n0 = 150000; X = G.uniform(-3.1, 3.1, n0); S = G.uniform(-2.6, 5.6, n0); j = G.integers(len(B), size=n0); dzz = B[j, 2]*.9; q0 = qmul(qachse(np.tile((0, 0, 1.), (n0, 1)), G.uniform(0, 6.28, n0)), Bq[j]); ax = G.normal(size=(n0, 3)); ph = G.uniform(0, 6.28, n0); p = vorbild(2); w = streu(np.zeros((1, 3)), [(1, 0, 0, 0)], [p]); km = kernmat(); nx, ny = 150, 190; XX = np.linspace(-3.1, 3.1, nx); SS = np.linspace(-RT+.05, 6.6, ny); xx, yy = np.meshgrid(XX, SS); wk = kern._mesh('wellenkern', np.stack([xx.ravel(), -yy.ravel(), 0*xx.ravel()-1], 1), [(a*nx+i, a*nx+nx+i, a*nx+nx+i+1, a*nx+i+1) for a in range(ny-1) for i in range(nx-1)], km)
+    h = flut(b-1); G = np.random.default_rng(4); B, Bq = bett(.007); n0 = 150000; X = G.uniform(-3.1, 3.1, n0); S = G.uniform(-2.6, 5.6, n0); j = G.integers(len(B), size=n0); dzz = B[j, 2]*.9; q0 = qmul(qachse(np.tile((0, 0, 1.), (n0, 1)), G.uniform(0, 6.28, n0)), Bq[j]); ax = G.normal(size=(n0, 3)); ph = G.uniform(0, 6.28, n0); p = fernvorbild(); w = streu(np.zeros((1, 3)), [(1, 0, 0, 0)], [p]); km = kernmat(); nx, ny = 150, 190; XX = np.linspace(-3.1, 3.1, nx); SS = np.linspace(-RT+.05, 6.6, ny); xx, yy = np.meshgrid(XX, SS); wk = kern._mesh('wellenkern', np.stack([xx.ravel(), -yy.ravel(), 0*xx.ravel()-1], 1), [(a*nx+i, a*nx+nx+i, a*nx+nx+i+1, a*nx+i+1) for a in range(ny-1) for i in range(nx-1)], km)
     ns = 5000; sx = G.uniform(-1.5, 1.5, ns); sz = G.uniform(.1, 2.8, ns); st = b+G.uniform(0, 9, ns); vy = G.uniform(1.5, 6.5, ns); vx = sx*G.uniform(.1, 1.1, ns); vz = G.uniform(-.5, 2.6, ns); sa = G.normal(size=(ns, 3)); sp = G.uniform(6, 20, ns)
+    nl = 7000; lu = G.uniform(-1, 1, nl); lg = G.exponential(.09, nl); lp = G.uniform(0, 6.28, nl); la = G.normal(size=(nl, 3)); lr = (G.random(nl) < .5)*1.; noten = []; an_ = b+11
     def fn(f):
         an = f >= b; o.hide_render = core.hide_render = an; w.hide_render = wk.hide_render = not an
         if not an: return
         T = (f-b+1)/FPS; s = (S+2.6+2.2*T) % 8.2-2.6; x = X*(1+.10*np.clip(s, 0, 4)/2); H = h(x, s, f); e = .02; hx = (h(x+e, s, f)-h(x-e, s, f))/(2*e); hs = (h(x, s+e, f)-h(x, s-e, f))/(2*e); m = H > .006; nn = np.stack([-np.clip(hx, -2, 2), np.clip(hs, -2.5, 2.5), np.ones(n0)], 1); nn /= np.linalg.norm(nn, axis=1, keepdims=True); P = np.stack([x, -s, H+dz], 1)+nn*dzz[:, None]; unr = .55*np.sin(ph+f*.55); q = qmul(qz(nn), qmul(qachse(ax, unr), q0)); P[:, 2] += .025*np.abs(np.sin(ph+f*.7))*(s > -.5)
-        d = np.clip((f-st)/FPS, 0, 9); Y = np.stack([sx+vx*d, -.02-vy*d, sz+vz*d-4.9*d*d], 1); hh = h(Y[:, 0], -Y[:, 1], f)+dz; ok = (f > st) & (Y[:, 2] > np.maximum(hh, dz)); setze(w, np.concatenate([P[m], Y[ok]]), np.concatenate([q[m], qachse(sa, sp*d)[ok]]))
-        z = h(xx.ravel(), yy.ravel(), f)+dz-.010; V = np.stack([xx.ravel(), -yy.ravel(), z], 1); wk.data.vertices.foreach_set('co', V.astype('f4').ravel()); wk.data.update(); wk.data.update_tag()
-    jedes(fn); C = Koffer(loc=(-.10, -1.75, dz), dreh_=.10, auf=-1.8); a = Vector((-.10, -1.75, dz)); an = b+11; C.klappe([(1, -1.8), (an, -1.8), (an+4, -.25), (t.N, -.12)])
+        d = np.clip((f-st)/FPS, 0, 9); Y = np.stack([sx+vx*d, -.02-vy*d, sz+vz*d-4.9*d*d], 1); hh = h(Y[:, 0], -Y[:, 1], f)+dz; ok = (f > st) & (Y[:, 2] > np.maximum(hh, dz)); br = 1.5+.5*np.clip(h.front(0, f), 0, 9); lx = lu*br; lv = np.maximum(0, h.front(lx, f)*(1-.10*np.abs(lu)**3)-.10)+lg*min(1, T*3); L_ = np.stack([lx, -lv, np.full(nl, dz+.002)+.05*np.abs(np.sin(lp+f*.8))*(lg > .05)*min(1, T*2)], 1); lq = qachse(la, .5*lp+f*.45*lr)
+        setze(w, np.concatenate([P[m], Y[ok], L_]), np.concatenate([q[m], qachse(sa, sp*d)[ok], lq]))
+        for i_, s_ in enumerate(noten): s_.location.z = max(s_.location.z*0+dz+.05, float(h(np.array([s_.location.x]), np.array([-s_.location.y]), f)[0])+dz+.035+(.35 if i_ else .28)*math.sin(math.pi*float(np.clip((f-an_)/12, 0, 1))))
+        z = h(xx.ravel(), yy.ravel(), f)+dz; z = z-.010-.16*np.clip(1-(z-dz)/.16, 0, 1)*(yy.ravel() > .02); V = np.stack([xx.ravel(), -yy.ravel(), z], 1); wk.data.vertices.foreach_set('co', V.astype('f4').ravel()); wk.data.update(); wk.data.update_tag()
+    jedes(fn); C = Koffer(loc=(-.10, -1.75, dz), dreh_=.10, auf=-1.8); a = Vector((-.10, -1.75, dz)); an = b+11; C.klappe([(1, -1.8), (an, -1.8), (an+4, -.45), (an+9, 0), (t.N, 0)])
     for f in range(1, t.N+1):          # carried by the wave, sinks in until only the handle side looks out
-        u = max(0, f-an); y = a.y-.115*u*math.exp(-u/16.); ob = float(h(np.array([a.x]), np.array([-y]), f)[0]) if f >= b else -1; q = float(ss(u, 0, 9)); C.g.location = (a.x+.012*u*math.exp(-u/12), y, max(a.z, a.z+max(0, ob)*.96-.10*q)); C.g.rotation_euler = (1.12*q, .16*q+.05*math.sin(u*.8)*q, .10+.24*q); C.g.keyframe_insert('location', frame=f); C.g.keyframe_insert('rotation_euler', frame=f)
+        u = max(0, f-an); y = a.y-.115*u*math.exp(-u/16.); ob = float(h(np.array([a.x]), np.array([-y]), f)[0]) if f >= b else -1; q = float(ss(u, 0, 9)); C.g.location = (a.x+.012*u*math.exp(-u/12), y, max(a.z, a.z+max(0, ob)*.96-.075*q)); C.g.rotation_euler = (-.62*q, .16*q+.05*math.sin(u*.8)*q, .10+.24*q); C.g.keyframe_insert('location', frame=f); C.g.keyframe_insert('rotation_euler', frame=f)
     import props_dinge as Qd
     for i, (x0, y0, x1, y1, r) in enumerate(((-.25, -1.75, -.48, -3.05, .5), (.05, -1.75, .42, -3.15, -.6))):
-        bm = Qd.MB(1); Qd.scheine(bm, 100, (0, 0, 0), Qd.rx(-90), 2+i, curl=.02, wave=.006); s_ = Qd.done(bm, 'schein', (0, 0, 0)); K = [(1, (x0, y0, dz+.07)), (an, (x0, y0, dz+.07)), (an+5, ((x0+x1)/2, (y0+y1)/2, .85)), (an+12, (x1, y1, .80)), (t.N+4, (x1, y1-.1, .52))]; key(s_, 'location', K); key(s_, 'rotation_euler', [(1, (0, 0, r)), (an, (0, 0, r)), (an+6, (1.2, r, 2*r)), (an+12, (.4, -r, 3*r)), (t.N, (.55, -r*.6, 3*r))])
+        bm = Qd.MB(1); Qd.scheine(bm, 100, (0, 0, 0), Qd.rx(-90), 2+i, curl=.02, wave=.006); s_ = Qd.done(bm, 'schein', (0, 0, 0)); noten.append(s_); K = [(1, (x0, y0, dz+.07)), (an, (x0, y0, dz+.07)), (an+5, ((x0+x1)/2, (y0+y1)/2, .85)), (an+12, (x1, y1, .80)), (t.N+4, (x1, y1-.1, .52))]; [key(s_, 'location', [(f_, q_[c_]) for f_, q_ in K], i=c_) for c_ in (0, 1)]; key(s_, 'rotation_euler', [(1, (0, 0, r)), (an, (0, 0, r)), (an+6, (1.2, r, 2*r)), (an+12, (.25, -r*.3, 2*r)), (t.N, (.30, -r*.25, 2*r))])
     cam = kamera([(1, (.10, -6.9, 1.30), (0, 0, 1.55)), (b, (.08, -6.6, 1.20), (0, 0, 1.50)), (b+12, (.05, -6.4, 1.15), (0, -.8, 1.05)), (t.N, (.0, -5.95, 1.45), (0, -2.2, .30))], 42)
     for f in range(1, t.N+1): u = math.exp(-(f-b)/3.5)*math.cos((f-b)*2.2) if f >= b else 0; cam.delta_location = (.03*u, 0, .06*u); cam.keyframe_insert('delta_location', frame=f)
 # ================================================================= studio pictures
@@ -400,7 +407,7 @@ def s9(t):          # all days so far on the left weigh as much as the one new d
         for s, gg in zip((-1, 1), G): gg.location = (s*.096*math.cos(w), 0, hz+s*.096*math.sin(w))
         for x in (gl, ol): x.location = G[0].location
         d = max(0, (au-f)/FPS); er.location = G[1].location+Vector((0, 0, 4.9*d*d*1.5+d*.7)); er.hide_render = f < ta-8
-    jedes(fn); kamera([(1, (.12, -.72, .30), (0, 0, .125)), (au, (.06, -.68, .27), (0, 0, .120)), (t.N, (-.03, -.62, .24), (0, 0, .116))], 50)
+    jedes(fn); kamera([(1, (.12, -.72, .30), (0, 0, .125)), (au, (.06, -.68, .27), (0, 0, .120)), (t.N, (-.03, -.66, .24), (0, 0, .110))], 50)
 def zaun(x0, x1, y, n):
     w = M('plastik_weiss'); O = []
     for i in range(n):
@@ -419,24 +426,27 @@ def haus(loc):
     g = gruppe(O, (0, 0, 0), 'haus'); g.location = loc; return g
 def wiese(y0=-14, y1=40):
     m = farbe('gras', '#4c9634', .9, fleck=.6, fleck_farbe='#67b043', relief=.6, korn=22); return box((90, 90, .2), (0, 10, -.1), m, 0)
+TEIL = 4
 def grosskachel(seed):
-    """one tile of settled coins as a single mesh (about 700 coins)"""
-    P, Q = bett(.0075); c = vorbild(2); me = c.data; n = len(me.vertices); v = np.empty(n*3); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); F = [tuple(p.vertices) for p in me.polygons]; m = len(P); V = (qrot(np.repeat(Q, n, 0), np.tile(v, (m, 1)))+np.repeat(P, n, 0)); FF = [tuple(i+k*n for i in f) for k in range(m) for f in F]; o = kern._mesh('kachel', V, FF, None, False); o.data.materials.append(fernkupfer()); a = o.data.attributes.new('cf', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.repeat(np.random.default_rng(seed).uniform(0, 1, m), n).astype('f4')); o.location = (0, 0, -600); o.hide_render = True; return o
+    """the settled tile cut into TEIL x TEIL small tiles, each a single mesh"""
+    return [_kachel(seed, i, j) for i in range(TEIL) for j in range(TEIL)]
+def _kachel(seed, i, j):
+    P, Q = bett(.0075); st = KACHEL/TEIL; k = (np.floor((P[:, 0]+KACHEL/2)/st) == i) & (np.floor((P[:, 1]+KACHEL/2)/st) == j); P, Q = P[k]-((i+.5)*st-KACHEL/2, (j+.5)*st-KACHEL/2, 0), Q[k]; c = vorbild(2); me = c.data; n = len(me.vertices); v = np.empty(n*3); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3); F = [tuple(p.vertices) for p in me.polygons]; m = len(P); V = (qrot(np.repeat(Q, n, 0), np.tile(v, (m, 1)))+np.repeat(P, n, 0)); FF = [tuple(i+k*n for i in f) for k in range(m) for f in F]; o = kern._mesh('kachel', V, FF, None, False); o.data.materials.append(fernkupfer()); a = o.data.attributes.new('cf', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.repeat(np.random.default_rng(seed*100+i*10+j).uniform(0, 1, m), n).astype('f4')); o.location = (0, 0, -600); o.hide_render = True; return o
 def kachelberg(h, x0, x1, y0, y1, maske, seed=1, sk=2.6):
     """height field covered with merged tiles"""
-    g = np.random.default_rng(seed); st = KACHEL*.80*sk; X, Y = np.meshgrid(np.arange(x0, x1, st), np.arange(y0, y1, st)); x = X.ravel()+g.uniform(-.03, .03, X.size); y = Y.ravel()+g.uniform(-.03, .03, X.size); k = maske(x, y); x, y = x[k], y[k]; n = len(x); P, Q = auflegen(h, np.stack([x, y, g.uniform(-.006, .006, n)], 1), qachse(np.tile((0, 0, 1.), (n, 1)), g.uniform(0, 6.28, n)), .05); return P, qmul(Q, qachse(g.normal(size=(n, 3)), g.normal(0, .06, n)))
+    g = np.random.default_rng(seed); st = KACHEL/TEIL*.92*sk; X, Y = np.meshgrid(np.arange(x0, x1, st), np.arange(y0, y1, st)); x = X.ravel()+g.uniform(-.012, .012, X.size); y = Y.ravel()+g.uniform(-.012, .012, X.size); k = maske(x, y); x, y = x[k], y[k]; n = len(x); P, Q = auflegen(h, np.stack([x, y, g.uniform(-.006, .006, n)], 1), qachse(np.tile((0, 0, 1.), (n, 1)), g.uniform(0, 6.28, n)), .05); return P, qmul(Q, qachse(g.normal(size=(n, 3)), g.normal(0, .05, n)))
 def berg(rad, ho):
     k = kegel(rad, ho, 5, .03); return lambda x, y: (lambda z: np.where(z > 0, z+(.10*wellen(11, x, y, 2.2)+.05*wellen(12, x, y, .8))*np.clip(z/.8, 0, 1), z))(k(x, y))
 def s10(t):         # day 30: 310 m3 of coins in the front garden
-    neu(); studio(s=9., mitte=(0, 2, 2), fuell=.9, key=.85, oben='#1f8fe0', unten='#c9ecff'); wiese(); z = t.wort('dreißig'); mi = t.wort('Millionen'); haus((1.2, 7.6, 0)); rad, ho = 9., 3.65; m0 = Vector((0, 3.0, 0)); h = berg(rad, ho); ma = lambda x, y: h(x, y) > .02; P, Q = kachelberg(h, -9.6, 9.6, -9.6, 9.6, ma); print('Kacheln', len(P)); ka = grosskachel(1); SK = np.full(len(P), 2.6); o = streu(P, Q, [ka], SK); core = feldnetz(h, -9.6, 9.6, -9.6, 9.6, 170, .03); o.location = core.location = m0; H0 = h(P[:, 0], P[:, 1])
+    neu(); studio(s=9., mitte=(0, 2, 2), fuell=.9, key=.85, oben='#1f8fe0', unten='#c9ecff'); wiese(); z = t.wort('dreißig'); mi = t.wort('Millionen'); haus((1.2, 7.6, 0)); rad, ho = 9., 3.65; m0 = Vector((0, 3.0, 0)); h = berg(rad, ho); ma = lambda x, y: h(x, y) > .02; P, Q = kachelberg(h, -9.6, 9.6, -9.6, 9.6, ma); print('Kacheln', len(P)); ka = grosskachel(1); SK = np.full(len(P), 2.6); WK = np.random.default_rng(1).integers(len(ka), size=len(P)); o = streu(P, Q, ka, SK, WK); core = feldnetz(h, -9.6, 9.6, -9.6, 9.6, 170, .03); o.location = core.location = m0; H0 = h(P[:, 0], P[:, 1])
     kf = lambda f: .794+.206*float(feder(f, z, 12, .5))
     # the last wave of single coins runs out to his shoes
-    g = np.random.default_rng(6); nw = 16000; wx = g.uniform(-2.6, 2.6, nw); wu = g.beta(1.4, 2.2, nw); B, Bq = bett(.006); j = g.integers(len(B), size=nw); wq = qmul(qachse(np.tile((0, 0, 1.), (nw, 1)), g.uniform(0, 6.28, nw)), Bq[j]); wa = g.normal(size=(nw, 3)); wp = g.uniform(0, 6.28, nw); wo = streu(np.zeros((1, 3)), [(1, 0, 0, 0)], [vorbild(2)]); Jy = -7.35
+    g = np.random.default_rng(6); nw = 42000; wx = g.uniform(-3.4, 3.4, nw); wu = g.beta(1.4, 2.2, nw); B, Bq = bett(.006); j = g.integers(len(B), size=nw); wq = qmul(qachse(np.tile((0, 0, 1.), (nw, 1)), g.uniform(0, 6.28, nw)), Bq[j]); wa = g.normal(size=(nw, 3)); wp = g.uniform(0, 6.28, nw); wo = streu(np.zeros((1, 3)), [(1, 0, 0, 0)], [fernvorbild()]); NS = np.full(nw, 1.7)
     def fn(f):
-        k = kf(f); X = P*(k, k, 1); X[:, 2] = H0*k+(P[:, 2]-H0); setze(o, X, Q, SK); core.scale = (k,)*3
-        u = float(ss(f, mi-7, mi+11)); reich = .15+1.75*u*(1-.10*np.abs(wx)-.12*np.sin(wx*4)); s = wu*reich; y = m0.y-rad*np.sqrt(np.clip(1-(wx/rad)**2, 0, 1))*k+.35-s; zz = .012+.11*np.clip(1-wu, 0, 1)**1.5*g.permutation(1)[0]+.10*(1-wu)*((wp/6.28)**2)*min(1, u*2+.2); v = 1. if 0 < u < 1 else 0.; setze(wo, np.stack([wx, y, zz+v*.02*np.abs(np.sin(wp+f))], 1), qmul(qachse(wa, .8*v*np.sin(wp+f*.9)), wq))
+        k = kf(f); X = P*(k, k, 1); X[:, 2] = H0*k+(P[:, 2]-H0); setze(o, X, Q, SK, WK); core.scale = (k,)*3
+        u = float(ss(f, mi-7, mi+11)); reich = .15+2.75*u*(1-.10*np.abs(wx)-.12*np.sin(wx*4)); s = wu*reich; y = m0.y-rad*np.sqrt(np.clip(1-(wx/rad)**2, 0, 1))*k+.35-s; zz = .012+.11*np.clip(1-wu, 0, 1)**1.5*g.permutation(1)[0]+.10*(1-wu)*((wp/6.28)**2)*min(1, u*2+.2); v = 1. if 0 < u < 1 else 0.; setze(wo, np.stack([wx, y, zz+v*.02*np.abs(np.sin(wp+f))], 1), qmul(qachse(wa, .8*v*np.sin(wp+f*.9)), wq), NS)
     jedes(fn); Z = zaun(-3.2, 3.2, -6.05, 33); key(Z, 'rotation_euler', [(1, (0, 0, 0)), (z+3, (0, 0, 0)), (z+9, (1.05, 0, .02)), (z+13, (1.52, 0, .02)), (t.N, (1.50, 0, .02))]); Z.location.y = -5.55; key(Z, 'location', [(1, (0, -5.55, 0)), (z+3, (0, -5.55, 0)), (z+12, (0, -5.95, .03)), (t.N, (0, -5.95, .03))])
-    h_, Mo = jonas('steht', loc=(.55, -8.35), dreh=.15); Mo.idle(h_, 0, t.N, seed=3); Mo.emotion(h_, 'strahlt', 0); Mo.set_pose(h_, 'steht', 0); Mo.look(h_, (.2, -12, 1.8), 0); Mo.emotion(h_, 'geschockt', z+2, 1., 5); Mo.set_pose(h_, 'abwehr', z+3); e = eyes_(h_); gesichtslicht(e, .5); Koffer(loc=(-.55, -8.75, 0), dreh_=.15)
+    h_, Mo = jonas('steht', loc=(.55, -8.35), dreh=.15, detail='close'); Mo.idle(h_, 0, t.N, seed=3); Mo.emotion(h_, 'strahlt', 0); Mo.set_pose(h_, 'steht', 0); Mo.look(h_, (.2, -12, 1.8), 0); Mo.emotion(h_, 'geschockt', z+2, 1., 5); Mo.set_pose(h_, 'abwehr', z+3); e = eyes_(h_); gesichtslicht(e, .5); Koffer(loc=(-.55, -8.75, 0), dreh_=.15)
     kamera([(1, (e.x-.10, e.y-1.0, e.z+.02), (e.x-.10, e.y, e.z-.06), 52), (z-1, (e.x-.12, e.y-1.05, e.z+.06), (e.x-.12, e.y, e.z-.06), 52), (z+15, (-.7, -14.6, 3.0), (.05, -2.5, 2.35), 36), (t.N, (-.95, -15.4, 3.3), (.05, -2.5, 2.35), 36)], 52)
 def sparschwein():
     """pink ceramic pig, 18 cm, looks towards -Y/-X; origin between its feet"""
@@ -447,18 +457,18 @@ def sparschwein():
     for y in (-1, 1): e = dreh([(0, .030), (.004, .026), (.0125, .004), (.0125, 0), (0, 0)][::-1], ke, 32, 'ohr', (-.062, y*.026, .108)); e.scale = (.55, 1, 1); e.rotation_euler = (-y*.55, -.35, 0); K.append(e)
     K.append(box((.034, .0055, .004), (.004, 0, .1275), du, .0012)); K.append(schlauch([(.076, 0, .080), (.088, .004, .086), (.090, -.004, .094), (.083, -.003, .096), (.082, .005, .090), (.094, .006, .088)], .0026, ke)); return gruppe(K, (0, 0, 0), 'schwein')
 def s11(t):         # the heap dissolves, the single cent fails to split, the pig tilts its head
-    neu(); studio(s=.22, mitte=(0, .02, .05), fuell=.9, key=.8); wand(.72, h=(-.4, 1.2)); tisch(0, (1.6, 1.3), (0, .06)); S = sparschwein(); S.location = (.066, .135, 0); S.rotation_euler = (0, 0, .62); sf = t.wort('schafft'); ke = t.wort('keine')
+    neu(); studio(s=.22, mitte=(0, .02, .05), fuell=.9, key=.8); wand(.72, h=(-.4, 1.2)); tisch(0, (1.6, 1.3), (0, .06)); S = sparschwein(); S.location = (.076, .245, 0); S.rotation_euler = (0, 0, .62); sf = t.wort('schafft'); ke = t.wort('keine')
     h = kegel(.26, .17, 7); P, Q = belag(h, -.29, .29, -.29, .29, 3, .012, maske=lambda x, y: h(x, y) > .003); m0 = np.array((-.16, .36, 0)); P = P+m0; o = streu(P, Q, [vorbild(2)]); core = feldnetz(h, -.28, .28, -.28, .28, 90, .009); core.location = tuple(m0); g = np.random.default_rng(3); n = len(P); T = sf-3+(1-P[:, 2]/P[:, 2].max())*8+g.uniform(0, 4, n); V = g.normal(size=(n, 3))*(.16, .12, .10)+(0, 0, .42)+(P-m0)*(1.2, .6, 0); ax = g.normal(size=(n, 3)); sp = g.uniform(5, 18, n)
     def fn(f):
         d = np.clip((f-T)/FPS, 0, 9); X = P+V*d[:, None]; X[:, 2] -= .25*d*d; s = np.clip(1-d/.62, 0, 1)**.7; setze(o, X, qmul(qachse(ax, sp*d), Q), s); k = 1-float(ss(f, sf-3, sf+8)); core.scale = (max(.001, .4+.6*k), max(.001, .4+.6*k), max(.001, k)); core.hide_render = k < .02
-    jedes(fn); a = cent(0); b = bpy.data.objects.new('b', a.data); bpy.context.scene.collection.objects.link(b); b.modifiers.new('k', 'EDGE_SPLIT'); z = D/2; p0 = Vector((-.012, -.030, z)); f = ke; key(a, 'location', [(1, p0), (f-3, p0)]+[(f-2+i, p0+Vector((.0007*(-1)**i, 0, 0))) for i in range(6)]+[(f+6, p0+Vector((-.0040, 0, 0))), (f+11, p0+Vector((-.0052, 0, 0))), (f+14, p0+Vector((.0012, 0, .0022))), (f+16, p0), (t.N, p0)]); key(a, 'rotation_euler', [(1, (0, 0, .5)), (f, (0, 0, .12)), (f+11, (0, -.05, .10)), (f+14, (0, .16, .12)), (f+17, (0, -.08, .12)), (f+20, (0, 0, .12)), (t.N, (0, 0, .12))])
+    jedes(fn); a = cent(0); b = bpy.data.objects.new('b', a.data); bpy.context.scene.collection.objects.link(b); b.modifiers.new('k', 'EDGE_SPLIT'); z = D/2; p0 = Vector((-.012, -.012, z)); f = ke; key(a, 'location', [(1, p0), (f-3, p0)]+[(f-2+i, p0+Vector((.0007*(-1)**i, 0, 0))) for i in range(6)]+[(f+6, p0+Vector((-.0040, 0, 0))), (f+11, p0+Vector((-.0052, 0, 0))), (f+14, p0+Vector((.0012, 0, .0022))), (f+16, p0), (t.N, p0)]); key(a, 'rotation_euler', [(1, (0, 0, .5)), (f, (0, 0, .12)), (f+11, (0, -.05, .10)), (f+14, (0, .16, .12)), (f+17, (0, -.08, .12)), (f+20, (0, 0, .12)), (t.N, (0, 0, .12))])
     b.rotation_euler = (0, 0, -.25); key(b, 'location', [(1, p0), (f+3, p0), (f+6, p0+Vector((.0040, 0, .0002))), (f+11, p0+Vector((.0054, 0, .0002))), (f+14, p0), (t.N, p0)])
     for fr, hi in ((1, True), (f+3, False), (f+14, True)): b.hide_render = hi; b.keyframe_insert('hide_render', frame=fr)
     key(S, 'rotation_euler', [(1, (0, 0, .62)), (f+13, (0, 0, .62)), (f+21, (.12, .04, .78)), (t.N, (.13, .04, .78))], 'federnd')
-    kamera([(1, (-.018, -.230, .100), (.012, .05, .040)), (f, (-.014, -.160, .074), (.010, .05, .026)), (t.N, (-.012, -.140, .066), (.010, .05, .024))], 36, fstop=14, scharf=(-.012, -.030, .004))
+    kamera([(1, (-.018, -.230, .100), (.012, .05, .026)), (f, (-.014, -.140, .078), (.008, .05, .012)), (t.N, (-.012, -.130, .076), (.008, .05, .014))], 36, fstop=14, scharf=(-.012, -.010, .004))
 def s12(t):         # he hugs the case, sees the mountain outside, the smile falls; the last picture is the first one again
     neu(); tischszene(t, fenster=FE); si = t.wort('siebenundzwanzig'); ge = t.wort('getauscht'); K = Koffer(loc=KS[0], dreh_=KS[1]); K.klappe([(1, 0), (ge+4, 0), (ge+9, -.34), (t.N, -.55)])
-    h_ = berg(9., 3.65); m0 = Vector((1.5, 13.5, 0)); P, Q = kachelberg(h_, -9.4, 9.4, -9.4, 2.5, lambda x, y: h_(x, y) > .3); o = streu(P, Q, [grosskachel(1)], np.full(len(P), 2.6)); c = feldnetz(h_, -9.4, 9.4, -9.4, 9.4, 120, .03); o.location = c.location = m0; box((60, 40, .1), (0, 24, -.05), farbe('gras', '#4c9634', .9), 0); common.area((-6, 3, 9), (1.5, 11, 1), 5, 5200, (1, .96, .88), 'sonne').visible_camera = False
+    h_ = berg(9., 3.65); m0 = Vector((1.5, 13.5, 0)); P, Q = kachelberg(h_, -9.4, 9.4, -9.4, 2.5, lambda x, y: h_(x, y) > .3); o = streu(P, Q, grosskachel(1), np.full(len(P), 2.6), np.random.default_rng(1).integers(TEIL*TEIL, size=len(P))); c = feldnetz(h_, -9.4, 9.4, -9.4, 9.4, 120, .03); o.location = c.location = m0; box((60, 40, .1), (0, 24, -.05), farbe('gras', '#4c9634', .9), 0); common.area((-6, 3, 9), (1.5, 11, 1), 5, 5200, (1, .96, .88), 'sonne').visible_camera = False
     m = cent(1); m.location = (.03, -.34, TZ+D/2); m.rotation_euler = (0, 0, .2)
-    h, Mo = jonas('sitzt', loc=(-.22, .53)); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'strahlt', 0); Mo.set_pose(h, 'haende_tisch', 0, table=TZ+.146); Mo.set_pose(h, 'sitzt', ge, blend=8); Mo.look(h, (.0, -1.4, 1.2), 0); Mo.look(h, (1.1, 1.6, 1.45), si-2, head=.95, blend=12); Mo.emotion(h, 'traurig', si+9, 1., 7); Mo.look(h, (.12, -.3, .8), ge+3, head=.8, blend=8); e = eyes_(h); gesichtslicht(e, .42)
+    h, Mo = jonas('sitzt', loc=(-.22, .53), detail='close'); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'strahlt', 0); Mo.set_pose(h, 'haende_tisch', 0, table=TZ+.146); Mo.set_pose(h, 'sitzt', ge, blend=8); Mo.look(h, (.0, -1.4, 1.2), 0); Mo.look(h, (1.1, 1.6, 1.45), si-2, head=.95, blend=12); Mo.emotion(h, 'traurig', si+9, 1., 7); Mo.look(h, (.12, -.3, .8), ge+3, head=.8, blend=8); e = eyes_(h); gesichtslicht(e, .42)
     kamera([(1, (-.10, -1.02, 1.24), (-.13, .3, 1.09)), (si+8, (-.08, -.88, 1.25), (-.11, .3, 1.12)), (ge+2, (-.08, -.86, 1.25), (-.11, .3, 1.11)), (t.N, *KAM_S)], 50, fstop=9); f = gruppe([], e, 'scharf'); key(f, 'location', [(1, e), (ge+2, e), (t.N, (-.33, -.10, .85))]); bpy.context.scene.camera.data.dof.focus_object = f
