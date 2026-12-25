@@ -122,9 +122,11 @@ def _basic_materials(h, spec):
 
 def build_body(key):
     """Naked rigged body + eyes/teeth/brows/lashes in rest pose with expression and placeholder materials."""
-    s = CAST[key]; assert s['macro']['age'] >= .5
+    s = CAST[key]; child = s['macro'].get('child', False); assert s['macro']['age'] >= .5 or child
     h = H.Human(key, macro=s['macro'], detail=s['detail'], expression=s['expression']); h.spec = s
-    h.standard_parts(brows=s['brows'], lashes=s['lashes']); _basic_materials(h, s); return h
+    h.standard_parts(brows=s['brows'], lashes=s['lashes']); _basic_materials(h, s)
+    if child: import wardrobe; _hide_body(h, wardrobe.Body(h))           # a child exists only dressed: everything under the clothes is masked from the start
+    return h
 
 # ------------------------------------------------------------------ posing (FK in rest-world axes + analytic two-bone IK)
 def _frame(d, hinge):
