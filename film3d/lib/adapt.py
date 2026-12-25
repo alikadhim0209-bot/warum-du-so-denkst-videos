@@ -86,7 +86,8 @@ def prop(p):
     if im: d['screen' if k in ('handy', 'laptop', 'monitor') else 'img'] = im
     elif k == 'handy': d['screen'] = props.graphic('sperrbildschirm', nachrichten=())
     elif k == 'papier' and d.get('size') == 'bon': d['img'] = props.graphic('bon')
-    if k not in props.MAKE: print('adapt: Requisite unbekannt, Hand bleibt leer:', k); return None
+    import props_dinge
+    if k not in props.MAKE and k not in props_dinge.DINGE: print('adapt: Requisite unbekannt, Hand bleibt leer:', k); return None
     try: return props.make(k, **d)
     except Exception as e: print('adapt:', k, d, 'geht nicht:', repr(e), '-> Standard'); return props.make(k)
 GRIP = dict(handy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', ordner='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier')
