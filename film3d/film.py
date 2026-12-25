@@ -76,6 +76,7 @@ def post_off(sc):
         try: sc.use_nodes = False
         except Exception: pass
 # ---------------------------------------------------------------- plates
+def is_near(o, s): return not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', []))     # obj['marks']: near only for these marks
 def plates(e, only, res=720, spp=40):
     import bpy, common; from mathutils import Vector; os.makedirs(W+'/plates', exist_ok=True); G = {}
     for s in e['shots']:
@@ -98,7 +99,7 @@ def plates(e, only, res=720, spp=40):
                     if not hit: break
                     if ob.get('near'): break
                     ob.visible_camera = False; ob.hide_viewport = True; hid.append(ob); dg = bpy.context.evaluated_depsgraph_get(); print('  hidden for camera:', ob.name, '' if ob.get('wild') else '(NOT marked wild)', flush=True)
-            for o in near: o.hide_render = bool(s.get('actors'))
+            for o in near: o.hide_render = bool(s.get('actors')) and is_near(o, s)
             cam = cam_obj(c); t = time.time(); common.render(f'{W}/plates/{k}.png', res, res*16//9, spp, 0, exposure=exp); print('plate', s['id'], k, round(time.time()-t), 's', flush=True)
             if s.get('actors'):
                 pk = pano_key(s)
@@ -156,7 +157,9 @@ def actors(e, only, res=540, spp=8, step=2, fr=None, out=None):
                 ob = props.make(p['kind'], **d); motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or dict(handy='phone', papier='papier', umschlag='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier').get(p['kind'], 'klein'))
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
-            for o in dst.objects: sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
+            for o in dst.objects:
+                if not is_near(o, s): continue
+                sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
         w = bpy.data.worlds.new('env'); w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); en = n.new('ShaderNodeTexEnvironment'); en.image = bpy.data.images.load(f"{W}/plates/pano_{P['pano']}.exr"); w.node_tree.links.new(en.outputs[0], bg.inputs[0]); sc.world = w
         m = importlib.import_module('set_'+s['set'])
         for k, h in H.items():

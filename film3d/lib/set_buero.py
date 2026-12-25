@@ -8,7 +8,7 @@
 
 Room: x -5..3.5 (window front at +X), y -8..9.5, ceiling 2.85.  Main desk at the origin, glass partition at y=2.75, second office behind it,
 entrance / copier / lounge zone at y < -3.  'bank': advisor desk plus a 1.05 m service counter, cash machine, waiting seats.
-Flags: obj['near']=1 desk, things on it and marked chairs, obj['zone']='chef'|'platz2'|'theke' tells which desk they belong to; obj['wild']=1 + obj['gruppe'].
+Flags: obj['near']=1 desk, things on it and marked chairs, obj['marks']='chef,gast,steht' = near only when somebody acts on one of these marks (else part of the plate); obj['wild']=1 + obj['gruppe'].
 Assets: assets/buero (CC0 or drawn by make_tex.py / rendered by make_aussicht.py) and assets/world."""
 import bpy, os, math, time as _time
 import numpy as np
@@ -242,7 +242,7 @@ class Set:
     def __init__(self, variant): self.col = bpy.data.collections.new('SET'); bpy.context.scene.collection.children.link(self.col); self.M = materials(variant); self.P = Parts(self.M); self.me = {}; self.tmp = bpy.data.collections.new('b_tmp')
     def tag(self, o, near=0, wild=None, zone=None):
         if near: o['near'] = 1
-        if zone: o['zone'] = zone
+        if near and zone: o['marks'] = dict(chef='chef,gast,steht', platz2='platz2', theke='steht,beamer')[zone]   # near only in shots with somebody on one of these marks
         if wild: o['wild'] = 1; o['gruppe'] = wild
         return o
     def put(self, kind, loc, rot=0, near=0, wild=None, zone=None, **k):
@@ -346,7 +346,7 @@ def clutter(S, z, seed, zone, x0=0, y0=0, rot=0, big=True): pass
 
 def main_desk(S, variant):
     M = S.M; bank, eve = variant == 'bank', variant == 'abend'; Z = .7302; n = dict(near=1, zone='chef')
-    S.put('desk', (0, -.02, 0), wd=1.9, d=.82, top='nuss' if not bank else 'eiche', leg='metall_d' if not bank else 'metall_w', **n); S.put('chair', (0, .78, 0), .0, cloth='leder' if not bank else 'stoff', high=not bank, **n); S.put('freischwinger', (-.34, -.98, 0), math.pi, cloth='leder' if not bank else 'stoff_ak', near=1, zone='chef'); S.put('freischwinger', (.52, -1.10, 0), math.pi+.42, cloth='leder' if not bank else 'stoff_ak')
+    S.put('desk', (0, -.02, 0), wd=1.9, d=.82, top='nuss' if not bank else 'eiche', leg='metall_d' if not bank else 'metall_w', **n); S.put('chair', (0, .78, 0), .0, cloth='leder' if not bank else 'stoff', high=not bank, **n); S.put('freischwinger', (-.34, -.98, 0), math.pi, cloth='leder' if not bank else 'stoff_ak', near=1, zone='chef'); S.put('freischwinger', (.52, -1.10, 0), math.pi+.42, cloth='leder' if not bank else 'stoff_ak', **n)
     S.put('monitor', (.60, .06, Z), math.pi-.55*-1-1.10+0, scr='schirm0', **n); S.put('keyboard', (.42, .19, Z), math.pi-.28, **n); S.put('mouse', (.13, .22, Z), math.pi-.1, **n)
     S.put('phone', (-.70, .10, Z), math.pi+.35, **n); S.put('mug', (-.40, .02, Z), 2.6, mat='keramik_b' if not bank else 'keramik_g', **n); S.put('pens', (.80, -.28, Z), 0, seed=1, **n); S.put('papers', (-.06, -.10, Z), math.pi+.12, n=4, seed=3, k0=0, **n); S.put('stack', (-.62, -.22, Z), .1, h=.04, seed=2, **n)
     b = MB(120); S.P.ordner(b, 0, 0, 0, 10); o = S.add(b, 'ordner_liegend', (0, 0, 0), **n); o.matrix_world = Matrix.Translation((.66, -.42+.36, Z+.0)) @ Matrix.Rotation(0, 4, 'Z') @ Matrix.Rotation(0, 4, 'X'); bpy.data.objects.remove(o)
