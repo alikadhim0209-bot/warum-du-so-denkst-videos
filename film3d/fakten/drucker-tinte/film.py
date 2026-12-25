@@ -34,7 +34,7 @@ def s1(t):          # the sheet rattles out, jams on "Schwarz"; the display asks
 # ================================================================= money
 def muenzen_(n, r=.30, h=.075): return teilt(muenze_netz(r, h), n, 'muenze')
 def s2(t):          # scales: four cartridges with coins outweigh the printer
-    studio(s=2.6, mitte=(0, 0, 1.6), key=.72, fuell=.7); pa, me = t.wort('Patronen'), t.wort('mehr'); w = mat('waage', '#f4f6f8', .32, lack=.3); mt = mat('waage2', '#ff5a36', .35, lack=.3); H = 3.05; A = 1.30
+    studio(s=2.6, mitte=(0, 0, 1.6), key=.72, fuell=.7); pa, me = t.wort('Patronen'), t.wort('mehr'); w = mat('waage', '#f4f6f8', .32, lack=.3); mt = mat('waage2', '#ff5a36', .35, lack=.3); H = 3.05; A = 1.12
     dreh([(0, -.55), (.95, -.55), (1.0, -.50), (.95, -.40), (.35, -.30), (.13, -.05), (.10, .4), (.10, H-.15), (.16, H-.05), (.16, H+.10), (0, H+.18)], w, 64, 'fuss'); zyl(.13, .34, (0, -.02, H), mt, 'y')
     b = prisma(rund([(-A-.10, -.05), (0, -.12), (A+.10, -.05), (A+.10, .05), (0, .13), (-A-.10, .05)], .05), -.06, .06, w, 'y', .02); bg = gruppe([b], (0, 0, H), 'balken'); b.location = (0, 0, 0); b.matrix_parent_inverse = Matrix()
     def schale(x):
@@ -45,13 +45,13 @@ def s2(t):          # scales: four cartridges with coins outweigh the printer
     def bew(f):
         a = math.radians(neig(f)); bg.rotation_euler = (0, -a, 0); c, s = math.cos(a)*A, math.sin(a)*A
         for q, sg in ((L, -1), (R, 1)): q.location = (sg*c, 0, H-1.94+sg*s)
-        for q, sg in ((L, -1), (R, 1)): v = (neig(f+1)-neig(f-1))*.004; q.rotation_euler = (0, -v, 0); q.location = (sg*c+1.94*math.sin(v), 0, H+sg*s-1.94*math.cos(v))
+        for q, sg in ((L, -1), (R, 1)): v = (neig(f+1)-neig(f-1))*.002; q.rotation_euler = (0, -v, 0); q.location = (sg*c+1.94*math.sin(v), 0, H+sg*s-1.94*math.cos(v))
         D['g'].location.z = .05+.22*max(0, math.sin((f-me-4)/9*pi) if me+4 < f < me+13 else 0)
     jedesbild(bew); M_ = muenzen_(12, .19, .05); C = []; PL = [(-.50, .16), (-.17, .02), (.17, .16), (.50, .02)]
     for i, fa in enumerate(('schwarz', 'blau', 'rot', 'gelb')):
         p = patrone(fa); p.scale = (.86,)*3; p.parent = R; f = pa+i*6-2; x, y = PL[i]; z = math.radians((8, -10, 6, -7)[i]); key(p, 'location', [(1, (x, y, 6)), (f-8, (x, y, 6)), (f+3, (x, y, .05)), (f+5, (x, y, .12)), (f+7, (x, y, .05))], 'rein'); key(p, 'rotation_euler', [(f-3, (.5, .4, z+.6)), (f+3, (0, 0, z))], 'linear')
         for k in range(3): c = M_[i*3+k]; c.parent = R; q = f+3+k; cx, cy = x*1.05+(.02 if k % 2 else -.02), -.42-(i % 2)*.12; zz = .05+.05*k; key(c, 'location', [(1, (cx, cy, 6)), (q-8, (cx, cy, 6)), (q+3, (cx, cy, zz)), (q+4, (cx, cy, zz+.05)), (q+6, (cx, cy, zz))], 'rein'); c.rotation_euler = (0, 0, random.uniform(-.7, .7))
-    kamera([(1, (.5, -10.0, 3.6), (0, 0, 1.02)), (me-1, (.2, -9.5, 3.3), (0, 0, 1.04)), (me+6, (-.1, -9.6, 3.0), (0, 0, 1.10)), (t.N, (-.2, -9.2, 2.9), (0, 0, 1.12))], 44)
+    kamera([(1, (.5, -9.6, 3.5), (0, 0, 1.14)), (me-1, (.2, -9.3, 3.3), (0, 0, 1.16)), (me+6, (-.1, -9.3, 3.0), (0, 0, 1.20)), (t.N, (-.2, -9.0, 2.9), (0, 0, 1.22))], 44)
 # ================================================================= the cartridge
 def patronenlicht(m=(0, 0, .3)): return studio(s=.55, mitte=m, key=1.0, fuell=.95, kante=1.2)
 def s3(t):          # cut open: shell, sponge
@@ -202,7 +202,7 @@ def griffhand(x, y, z):       # Karim's right index finger pushes the cartridge 
     return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'hand')
 def s11(t):         # blue goes in, now yellow is missing; last picture leads back to the first one
     import motion as Mo; from _poses import POSES
-    bl, je, ge = t.wort('Blau'), t.wort('Jetzt'), t.wort('Gelb'); C = bl-1; Z = ge-1; dr = bl+7; OHNE = os.environ.get('OHNE'); zimmer(); raum = set(bpy.data.objects)
+    bl, je, ge = t.wort('Blau'), t.wort('Jetzt'), t.wort('Gelb'); C = bl-1; Z = ge-1; dr = bl+7; OHNE = os.environ.get('OHNE'); LE = eval(os.environ.get('LE', '(38, 5, -4)')); zimmer(); raum = set(bpy.data.objects)
     aus = ruckweise([(1, 1.55), (dr+3, 1.55), (dr+10, 1.85), (200, 1.85)]); D = tischdrucker([(1, 'blau'), (dr+1, 'druckt'), (ge, 'gelb')], aus, schacht=True); L0 = E_((0, -.02, .741))
     kl = [box((.270, .190, .0012), (0, .006, .9013), hell(), .002), box((.06, .005, .003), (0, -.082, .9015), hell(), .0012)]; zeigen(kl, [(1, True), (C, False), (Z, True)])
     kp = [box((.270, .190, .004), (0, .108, .996), hell(), .002)]; kp[0].rotation_euler = (math.radians(82), 0, 0); X = [-.078, -.026, .026, .078]; py = L0.y-.040; zt = .741+.171
@@ -213,6 +213,6 @@ def s11(t):         # blue goes in, now yellow is missing; last picture leads ba
     ruetteln(D['g'], lambda f: 1. if dr+3 < f < dr+10 else 2.2*feder(f, ge+10, 3, 1.) if f >= ge+10 else 0, L0, .0016, t.N)
     if not OHNE:
         vor = set(bpy.data.objects); h, e, Mo = karim_sitzt(t, .42); p = patrone('blau'); p.data.transform(Matrix.Rotation(pi, 4, 'Z') @ Matrix.Translation((0, 0, -.42))); p.scale = (.125,)*3; Mo.attach(h, p, 'R', 'klein'); a = {**POSES['haelt_hoch']['arm_R'], 'at': (-.055, -.300, .070)}
-        Mo.set_pose(h, 'haelt_hoch', 0, arm_R=a, head=(-3, 0, 5)); Mo.set_pose(h, 'haende_tisch', C+2, 4, table=.74); Mo.set_pose(h, 'haende_tisch', ge+3, 8, table=.74, lean=42, neck=(10, 0, 0), head=(4, 0, 0)); Mo.emotion(h, 'strahlt', 0, 1.25); Mo.emotion(h, 'geschockt', Z-3, 1.2); Mo.emotion(h, 'traurig', ge+6, 1.2); Mo.look(h, (0, -3, e[2]), 0); Mo.look(h, (0, -.2, .86), Z-4); Mo.look(h, None, ge+4)
+        Mo.set_pose(h, 'haelt_hoch', 0, arm_R=a, head=(-3, 0, 5)); Mo.set_pose(h, 'haende_tisch', C+2, 4, table=.74); Mo.set_pose(h, 'haende_tisch', ge+3, 8, table=.74, lean=LE[0], neck=(LE[1], 0, 0), head=(LE[2], 0, 0)); Mo.emotion(h, 'strahlt', 0, 1.25); Mo.emotion(h, 'geschockt', Z-3, 1.2); Mo.emotion(h, 'traurig', ge+6, 1.2); Mo.look(h, (0, -3, e[2]), 0); Mo.look(h, (0, -.2, .86), Z-4); Mo.look(h, None, ge+4)
         k = [o for o in bpy.data.objects if o not in vor and o.type != 'EMPTY' and not o.hide_render]; zeigen(k, [(1, True), (C, False), (Z, True)]); zeigen(p, [(1, True), (C, False)])
-    cam = kamera([(1, (.05, -.98, 1.20), (-.035, .02, 1.10)), (C-1, (.03, -.86, 1.19), (-.035, .02, 1.11))], 50, hand=.3); sprung(cam, C, Z-1, ((.13, -.62, 1.22), (-.012, -.075, .885)), 50, ((.09, -.56, 1.16), (-.005, -.09, .865))); sprung(cam, Z, t.N, ((.05, -1.05, 1.12), (0, .0, .960)), 50, ((.10, -.86, 1.12), (0, -.08, .885)))
+    cam = kamera([(1, (.05, -.98, 1.20), (-.035, .02, 1.10)), (C-1, (.03, -.86, 1.19), (-.035, .02, 1.11))], 50, hand=.3); sprung(cam, C, Z-1, ((.13, -.62, 1.22), (-.012, -.075, .885)), 50, ((.09, -.56, 1.16), (-.005, -.09, .865))); sprung(cam, Z, t.N, ((.05, -1.05, 1.12), (0, .0, .960)), 50, ((.10, -.90, 1.03), (0, -.08, .885)))

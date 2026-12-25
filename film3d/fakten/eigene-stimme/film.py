@@ -420,11 +420,10 @@ def s10(t):         # five stars for myself, three from the others
     gesichtslicht(ek, .7, -1); gesichtslicht(el, .7, 1); kamera([(1, (-.20, -1.95, 1.58), (-.03, -.3, 1.31)), (an-4, (-.08, -1.82, 1.56), (-.03, -.3, 1.32)), (t.N, (.14, -1.72, 1.56), (.0, -.3, 1.32))], 50)
 def s11(t):         # the others know that voice; last frame = first frame of s1
     import bpy, actors, set_wohnung; S = zimmer(); ha = t.wort('handy'); er = t.wort('ertragen'); ja = t.wort('jahren'); m = S['marks']['sofa_l']; h, Mo, e = person(t, 'lena', 3, pose='sitzt'); actors.place(h, m); j, _, ej = person(t, 'jonas', 9, pose='sitzt'); actors.place(j, (m[0]+.60, m[1], *m[2:])); bpy.context.view_layer.update(); e = actors.eyes(h); ej = actors.eyes(j); g = telefon(t, h, Mo)
-    HA = dict(space='sh', at=(.255, -.105, .030), dir=(.93, .22, -.10), palm=(-.10, .12, -1), pole=(.3, -.5, -1), **import_h((14, 17, 20, 24), (8, 10, 12), 6))
     with Mo.batch(h, j):
-        Mo.set_pose(h, 'sitzt', 0, arm_R=WEG, chest=(-3, 0, 0)); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, tuple(A_(*e)+A_(-.10, -.45, -.16)), 0, head=.4); Mo.look(h, tuple(ej), er+5, head=.5); Mo.emotion(h, 'schmunzelt', er+8); Mo.look(h, None, ja-3); Mo.emotion(h, 'freundlich', ja); Mo.set_pose(h, 'sitzt', ja-4, blend=12, arm_R=AM_OHR, head=(0, -4, 0))
-        Mo.set_pose(j, 'sitzt', 0); Mo.emotion(j, 'neutral', 0); Mo.look(j, tuple(e), 0, head=.6); Mo.emotion(j, 'schmunzelt', er-4)
-        for i, a in enumerate((12, -3, 9, 0)): Mo.set_pose(j, 'sitzt', er-2+i*8, blend=8, arm_R=HA, head=(a, 0, 0), chest=(2, 0, 6))
+        Mo.set_pose(h, 'sitzt', 0, arm_R=WEG, chest=(-3, 0, 0)); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, tuple(A_(*e)+A_(-.10, -.45, -.16)), 0, head=.4); Mo.look(h, tuple(ej), er+9, head=.5); Mo.emotion(h, 'schmunzelt', er+16); Mo.look(h, None, ja-3); Mo.emotion(h, 'freundlich', ja); Mo.set_pose(h, 'sitzt', ja-4, blend=12, arm_R=AM_OHR, head=(0, -4, 0))
+        Mo.set_pose(j, 'sitzt', 0); Mo.emotion(j, 'neutral', 0); Mo.look(j, tuple(e), 0, head=.6); Mo.emotion(j, 'schmunzelt', er+14)
+        for i, a in enumerate((12, -3, 9, 0)): Mo.set_pose(j, 'sitzt', er-2+i*8, blend=8, head=(a, 0, 0)); Mo.look(j, (m[0]+.25, m[1]-2.2, ej[2]+.03), er+1, head=.75)
     klang(g, ha-10, ja-4); a = math.radians(m[3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); J = (E+A_(*ej))/2; set_wohnung.light_actor(tuple(e), m[3], tuple(E+v*1.3), 'tag'); gesichtslicht(ej, .35, 1)
     kamera([(1, tuple(J+v*2.35+A_(-.05, 0, .04)), tuple(J+A_(-.10, 0, -.20))), (er+14, tuple(J+v*2.2+A_(-.10, 0, .04)), tuple(J+A_(-.11, 0, -.18))), (ja+4, tuple(E+v*1.3+r*.20+A_(.05, 0, .02)), tuple(E+A_(.04, 0, -.13))), (t.N, tuple(E+v*1.04+r*.18+A_(0, 0, .02)), tuple(E+A_(0, 0, -.13)))], 55)
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'foto':
