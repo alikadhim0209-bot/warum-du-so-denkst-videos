@@ -1,0 +1,25 @@
+// Kapitel 22, gemeinsam fuer _22a.js und _22b.js: const K22 = require('./_22h')(H, T);
+// K22.abend(k, licht)      Abendhimmel und Stadt in den Farben von GO.s als Grund der Handbilder (dann { grundlos: 1 } an die Requisite geben); licht 0..1 oder Kurve = Stadtlichter
+// K22.kopfFrei(k, fn)      fn zeichnet genau EINE Figur (return A(...)); Streben und Gelaender liegen dann hinter ihrem Kopf statt davor, vor dem Koerper bleibt alles, wie es ist
+// K22.LID                  kopfteil fuer Edda: geschlossene Augen als kraeftiger Lidbogen hinter der Brille;  K22.lid(d, zu) nur ein Auge (d -1 links im Bild, 1 rechts)
+// sp: K22.sitz('eddaf')    Sitzen auf der Gondelbank von vorn: Schoss und Knie sichtbar (die Rigbeine sehen von vorn wie stehend aus); ebenso 'du14'
+const CORE = require('../../engine/core');
+module.exports = (H, T) => {
+  const { line, shape, smooth, poly, rnd, shade } = T, { fl } = H.E8, cast = require('../cast.js'), K = {}, mini = CORE.createCanvas(8, 8).getContext('2d');
+  let grund = null;
+  const malGrund = () => { const a = CORE.createCanvas(480, 270), x = a.getContext('2d'); x.scale(.25, .25); const g = x.createLinearGradient(0, 0, 0, 640); for (const [u, f] of [[0, '#8f84c7'], [.36, '#c392c4'], [.62, '#ea98ad'], [.84, '#fb9c78'], [1, '#fda15c']]) g.addColorStop(u, f); x.fillStyle = g; x.fillRect(0, 0, 1920, 1080);
+    fl(x, smooth([[-200, 610], [180, 560], [620, 598], [1060, 545], [1500, 590], [2100, 555], [2100, 1300], [-200, 1300]]), '#7d5a86'); for (let r = 0; r < 5; r++) for (let i = 0; i < 27; i++) { const s = .45 + r * .27, w = (54 + rnd(i * 3 + r) * 36) * s, X = -90 + i * 78 + rnd(i * 7 + r) * 50, y = 640 + r * 88 + rnd(i + r * 9) * 26; fl(x, k => k.rect(X, y, w, 90 * s), ['#8d6f96', '#a5809c', '#7b6290'][(i + r) % 3]); fl(x, poly([[X - 8, y], [X + w / 2, y - 34 * s], [X + w + 8, y]]), ['#93445a', '#7e3c58', '#a3505a'][(i * 5 + r) % 3]); }
+    grund = CORE.createCanvas(1920, 1080); const b = grund.getContext('2d'); b.imageSmoothingEnabled = true; b.filter = 'blur(8px)'; b.drawImage(a, -60, -34, 2040, 1148); b.filter = 'none'; };
+  K.abend = (k, licht = 0) => { const mal = c => { if (!grund) malGrund(); c.drawImage(grund, -40, -23, 2000, 1125); const u = Array.isArray(licht) ? k.kf(licht) : licht; if (u > 0) { c.save(); c.translate(960, 540); H.E8.lichter2d(c, u, k.t); c.restore(); } }; if (k.shot.opt.fahrt) k.screen(mal); else k.draw(mal, true); };
+  K.kopfFrei = (k, fn) => { if (k.rec || !k.q3 || !k.q3.tiefe) return fn(); const q = k.q3, c = k.ctx, z0 = k.zb, W = 1920, HH = 1080;
+    k.ctx = mini; k.q3 = { kam: q.kam, F: q.F }; const m = fn(); k.ctx = c; k.q3 = q; k.zb = z0; q.tiefe(); if (!k.zb) { k.zb = q.zb || (q.zb = new Float32Array(W * HH)); k.zb.set(q.z); }
+    const [hx, hy] = m.head, r = m.r, alt = [], zb = k.zb; for (let y = Math.max(0, Math.floor(hy - 1.9 * r)); y < Math.min(HH, hy + 1.06 * r); y++) for (let x = Math.max(0, Math.floor(hx - 1.7 * r)); x < Math.min(W, hx + 1.7 * r); x++) { const dx = x - hx, dy = y - hy; if (dy > .1 * r && Math.hypot(dx, dy) > 1.06 * r && dy > .75 * r) continue; const j = y * W + x; alt.push(j, zb[j]); zb[j] = 1e9; }
+    const e = fn(); for (let i = 0; i < alt.length; i += 2) if (zb[alt[i]] >= 1e8) zb[alt[i]] = alt[i + 1]; return e; };
+  const lider = (c, i, L) => { const g = i.g(150), y = i.ey, h = cast.eddaf.skin; for (const d of L) { const x = d * 60; g.save(); g.beginPath(); g.ellipse(x, y, 42, 40, 0, 0, 7); g.fillStyle = T.col(shade(h, .1)); g.fill(); g.restore(); line(g, [[x - 34, y + 2], [x - 18, y + 15], [x, y + 20], [x + 18, y + 15], [x + 34, y + 2]], 11, '#1c0d3e'); for (const [a, b] of [[-20, -25], [0, 0], [20, 25]]) line(g, [[x + a, y + 18 - Math.abs(a) * .2], [x + b, y + 33 - Math.abs(a) * .35]], 6, '#1c0d3e'); } };
+  K.lid = (d, zu = 1) => ({ kopfteil: (c, vorn, i) => { if (vorn && zu) lider(c, i, d ? [d] : [-1, 1]); cast.eddaf.kopfteil(c, vorn, i); } }); K.LID = K.lid(0);
+  // Oberschenkel in Verkuerzung ueber die Beine der Rigfigur: Schoss, runde Knie, darunter die Unterschenkel im Schatten. fig 'eddaf' | 'du14'
+  const schoss = fig => (c, wo, i) => { const C = cast[fig]; if (C.koerperteil) C.koerperteil(c, wo, i); if (wo !== 'mitte' || !i.sitz) return; const B = i.B, w = i.dreh * Math.PI / 180, z = Math.cos(w), lw = B.lw, y0 = i.hip[1] + 15, tief = B.leg * .4, f = C.pants || '#33336b', R = Math.sin(w) >= 0 ? ['R', 'L'] : ['L', 'R']; if (z < .2) return;
+    c.save(); c.beginPath(); c.rect(-600, y0, 1200, 600); c.clip(); for (const S of R) { const d = S === 'L' ? -1 : 1, kn = i.knie[S], h = [i.hip[0] + d * B.tw * .23 * z, y0 - 44], k = [kn[0] + d * 7 * z, y0 + tief - lw * .5]; line(c, [[k[0], k[1] + 16], [k[0], k[1] + 34]], lw * .96, 'rgba(30,14,70,.42)'); line(c, [h, k], lw * 1.2 + 15, '#2a1468'); line(c, [h, k], lw * 1.2, shade(f, .1)); line(c, [[k[0] - lw * .3, k[1] + lw * .1], [k[0] - lw * .12, k[1] + lw * .32]], 7, 'rgba(255,255,255,.15)'); } c.restore(); };
+  K.sitz = fig => ({ koerperteil: schoss(fig) });
+  return K;
+};
