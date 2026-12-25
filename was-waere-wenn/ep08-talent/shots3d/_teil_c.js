@@ -61,5 +61,9 @@ module.exports = (H, T) => {
     // vordere Bank von hinten, ganz rechts, damit EDDA und der Schlaefer frei bleiben
     setz('mit8', 2.76, 1.42, 122, kaut(2)); setz('mit3', 2.6, 1.42, 118, { emo: 'calm' }); setz('mit4', 2.44, 1.42, 116, { emo: 'doest' });
     return r; };
-  return { hebelhand, sonne, tritt, TRITT, tisch };
+  // Haende fest um die Gondelstange: an jeder Rig-Hand reicht der Handruecken bis zur Stange, die Finger liegen vorn darum. e, d = Rueckgaben von EDDA (links) und DU (rechts), eines darf fehlen. pink: 1 = DUs Rechte
+  const umStange = (k, e, d, o = {}) => { const { pink = 1, nur = 'beide', welt = [0, .05, 1] } = o, st = k.p3(...welt), m = (e || d).ppm / 400, DUH = WER.du ? WER.du.haut : H.E8.wer('du').haut, ED = '#7a4a2e', L = [];
+    if (e) { if (nur !== 'rechts') L.push([e.links, ED, 1]); if (nur !== 'links') L.push([e.rechts, ED, 1]); } if (d) { if (nur !== 'rechts') L.push([d.links, DUH, -1]); if (nur !== 'links') L.push([d.rechts, pink ? H.mixc(DUH, H.FARBE.koschel, .4) : DUH, -1]); }
+    k.draw(c => { for (const [h, f, s] of L.sort((a, b) => a[0][1] - b[0][1])) { const w = Math.max(40, Math.abs(st.x - h[0]) / m + 26); c.save(); c.translate(st.x, h[1]); c.scale(m * s, m); shape(c, T.rr(-w, -27, w, 54, 24), f, { lw: 5, shW: 6 }); for (let i = 0; i < 4; i++) shape(c, T.rr(-16, -27 + i * 13.5, 42 - Math.abs(i - 1.5) * 4, 14.5, 7), f, { lw: 4, shW: 3 }); c.restore(); } }); if (d && pink && nur !== 'links') H.glimm(k, d, 'koschel', .8); };
+  return { umStange, hebelhand, sonne, tritt, TRITT, tisch };
 };

@@ -1,0 +1,12 @@
+python3 sets/e8_bushalt.py --view d --fahrt d_bank,d_banknah,d_heck,d_tot --final
+python3 sets/e8_garten.py --view n --fahrt n_nah,n_tot --final
+python3 sets/e8_garten.py --view t --fahrt t_laub,t_nah,t_tot --final
+python3 sets/e8_gondel.py --view n --fahrt n_bank,n_dach,n_du,n_edda,n_paar,n_rand,n_tot --final
+python3 sets/e8_gondel.py --view u --fahrt u_bank,u_bd,u_be,u_paar --final
+python3 sets/e8_gondel.py --view w --fahrt w_bank --final
+python3 sets/e8_klasse.py --view c --fahrt c_e2k2,c_e2k4,c_edda,c_fenster,c_tot --final
+python3 sets/e8_klasse.py --view k --fahrt k_du,k_edda,k_tot --final
+python3 sets/e8_kueche.py --view t --fahrt t_du,t_e2k4,t_fenster,t_tisch --final
+python3 sets/e8_rummel.py --view d --fahrt d_gel --final
+python3 sets/e8_rummel.py --view t --fahrt t_einst,t_fern,t_gel,t_geln,t_hand,t_hebel,t_kasse,t_neben,t_platz,t_pult,t_pulth,t_rad,t_tot --final
+python3 sets/e8_rummel.py --view z --fahrt z_du,z_tot --final

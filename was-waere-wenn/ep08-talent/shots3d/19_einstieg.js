@@ -3,7 +3,9 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T, 19), { Z, A, RE, LI, bild, finger, halt, gang, sitz, PL } = H, R = require('./_rueck_c')(H), C = require('./_teil_c')(H, T), K22 = require('./_22h')(H, T);
   const RUHT = [.18, .93, 'relax'], mx = Math.max;
   // Edda steht auf dem Tritt, sonst laege das Rohr genau vor ihrem Mund
-  const eg = (k, o = {}) => { C.tritt(k); return sitzLos(k, 'edda', { welt: [-2.25, 2.95, C.TRITT], blick: -80 }, { arms: H.HOEHE('edda', .8), ...o }); };
+  const eg = (k, o = {}) => { C.tritt(k); const f = sitzLos(k, 'eddaf', { welt: [-2.25, 2.95, C.TRITT], blick: -80 }, { arms: H.HOEHE('edda', .8), ...o }); rohrgriff(k, f); return f; };
+  // Finger vorn ueber dem gelben Rohr (wie in Kapitel 15): die Rig-Haende liegen dahinter
+  function rohrgriff(k, f) { const a = k.p3(-3, 2.6, 1.02), b = k.p3(-1.5, 2.6, 1.02), m = (a.ppm + b.ppm) / 800; for (const s of [-1, 1]) { const x = f.head[0] + s * 68 * m, u = (x - a.x) / (b.x - a.x), y = a.y + (b.y - a.y) * u; k.draw(c => { c.save(); c.translate(x, y); c.rotate(Math.atan2(b.y - a.y, b.x - a.x)); c.scale(m, m); T.shape(c, T.rr(-42, -36, 84, 30, 14), '#7a4a2e', { lw: 4.5, shW: 4 }); for (let i = 0; i < 4; i++) T.shape(c, T.rr(-40 + i * 20, -27, 21, 42 - Math.abs(i - 1.5) * 4, 10), '#7a4a2e', { lw: 4, shW: 3 }); c.restore(); }); } }
   function sitzLos(k, n, p, o) { const { blick = p.blick, ...q } = o; return A(k, n, p.welt, blick, q); }
   const wehen = k => 3 * Math.sin(k.t * 2.6) + 1.5 * Math.sin(k.t * 5.3);
   const ko = (k, o = {}) => A(k, 'koschel', [2.7, 3.2, 0], -110, { emo: 'happy', talk: false, ...o });
@@ -30,22 +32,22 @@ module.exports = (S, T) => {
   bild(6, k => { finger(k, { kante: 'rummel', licht: 'tag', n: [[0, 10], [k.w('Acht'), 8], [k.w('Fünf'), 5], [k.w('Zwei'), 2]], zaehler: true }); });
   // 7 Einsteigen
   Z(7, 'RU.t_einst', k => { const a = k.w('ein') + .1, b = mx(a + .5, k.w('setzt') + .1), x = -1.3 + .1 * k.t; ko(k);
-    H.gondel(k, [[0, -1.3, 5, .3], [6, -.7, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false, emo: 'neutral', look: [.6, .2] },
-      { n: 'du14', x: k.kf([[0, .34], [a, .34], [b, .48]]), blick: -80, legs: [[0, 'stand'], [b, 'sit']], arms: [[0, 'down'], [b, H.SCHOSS]], emo: 'neutral', look: [-.5, .2] }], { lampe: 'gruen', buegel: k.kf([[0, 0], [b + .2, 0], [b + .6, 1]]) }); k.sfx('creak', .2, .25); }, { cam: [760, 560, 1.18], weg: [0, .2, 'lin'] });
-  Z([7, 'Das'], 'RU.t_platz', k => { H.gondel(k, [[0, -1.3, 5, .3], [4, -.7, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false }, { n: 'du14', x: .48, emo: 'neutral', look: [.5, 0] }], { lampe: 'gruen' });
+    H.gondel(k, [[0, -1.3, 5, .3], [6, -.7, 5, .3, 'lin']], [{ n: 'eddaf', x: -.48, talk: false, emo: 'neutral', look: [.6, .2] },
+      { n: 'du14', x: k.kf([[0, .34], [a, .34], [b, .48]]), blick: -80, legs: [[0, 'stand'], [b, 'sit']], arms: [[0, 'down'], [b, H.SCHOSS]], emo: 'neutral', look: [-.5, .2] }], { lampe: 'gruen', buegel: 0 }); k.sfx('creak', .2, .25); }, { cam: [760, 560, 1.18], weg: [0, .2, 'lin'] });
+  Z([7, 'Das'], 'RU.t_platz', k => { H.gondel(k, [[0, -1.3, 5, .3], [4, -.7, 5, .3, 'lin']], [{ n: 'eddaf', x: -.48, talk: false }, { n: 'du14', x: .48, emo: 'neutral', look: [.5, 0] }], { lampe: 'gruen', buegel: 0 });
     A(k, 'koschel', [[0, 2.5, 3.7, 0], [2.6, .7, 3.95, 0, 'lin']], 178, { legs: 'walk', arms: 'walk', emo: 'happy', talk: false }); k.sfx('engine', .1, .12); }, { cam: [860, 610, 1.2], weg: [.3, .8, 'lin'] });
-  Z([7, 'Herr'], 'RU.t_neben', k => { const v = .42, x = -1.05; H.gondel(k, [[0, x, 5, .3], [6, x + 6 * v, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false, look: [.6, 0] }, { n: 'du14', x: .48, blick: -62, emo: 'neutral', look: [.7, .1] }], { lampe: 'gruen' });
-    A(k, 'koschel', [[0, x + 1.35, 3.95, 0], [6, x + 1.35 + 6 * v, 3.95, 0, 'lin']], 8, { legs: 'walk', arms: 'walk', kopf: k.kf([[.3, 0], [.8, -70]]), emo: 'happy', look: [-.3, 0], talk: false }); }, { weg: [0, .8, 'lin'] });
-  Z([7, 'hält'], 'RU.t_einst', k => { R.hand(k, { phase: 'hin' }); }, { weg: R.WEG, cam: [880, 580, 1.2] });
+  Z([7, 'Herr'], 'RU.t_neben', k => { const v = .42, x = -1.05; H.gondel(k, [[0, x, 5, .3], [6, x + 6 * v, 5, .3, 'lin']], [{ n: 'eddaf', x: -.48, talk: false, look: [.6, 0] }, { n: 'du14', x: .48, blick: -62, emo: 'neutral', look: [.7, .1] }], { lampe: 'gruen', buegel: 0 });
+    A(k, 'koschel', [[0, x + 1.35, 3.95, 0], [6, x + 1.35 + 6 * v, 3.95, 0, 'lin']], 8, { legs: 'walk', arms: 'walk', kopf: k.kf([[.3, 0], [.8, -70]]), emo: 'happy', look: [-.3, 0], talk: false, dick: .9 }); }, { weg: [0, .8, 'lin'] });
+  Z([7, 'hält'], 'RU.t_hand', k => { R.hand(k, { phase: 'hin', nah: 1, hin: .2 }); }, { weg: [.05, .75, 'lin'] });
   // 8 Hoch
   // Lampenschein liegt hinter den Figuren (sonst werden die Haare gruen), nur die Lampe selbst darueber
-  const bank = (k, e, d, nur) => { H.lampe(k, 'gruen', { staerke: .4 }); const r = [nur === 'd' ? null : sitz(k, 'edda', { ...PL.GO.EDDA, welt: [-.55, .74, 0] }, { emo: 'neutral', dick: 1, sp: K22.sitz('edda'), ...e }), nur === 'e' ? null : sitz(k, 'du14', PL.GO.DU, { emo: 'neutral', dick: 1, sp: K22.sitz('du14'), ...d })]; H.lampe(k, 'gruen', { nurLampe: 1 }); return r; };
+  const bank = (k, e, d, nur) => { H.lampe(k, 'gruen', { staerke: .4 }); const r = [nur === 'd' ? null : sitz(k, 'eddaf', { ...PL.GO.EDDA, welt: [-.55, .74, 0] }, { emo: 'neutral', dick: 1, sp: K22.sitz('eddaf'), ...e }), nur === 'e' ? null : sitz(k, 'du14', PL.GO.DU, { emo: 'neutral', dick: 1, sp: K22.sitz('du14'), ...d })]; H.lampe(k, 'gruen', { nurLampe: 1 }); return r; };
   Z(8, 'GO.u_bank', k => { bank(k, { look: [.6, .1] }, { look: [0, -1], pitch: k.kf([[0, 0], [.5, -.5]]), emo: 'curious' }); }, { mood: 'pause' });
   Z([8, 'Zweiundvierzig'], 'RU.t_rad', k => { k.cam([[0, 960, 580, 1.06], [k.d, 960, 500, 1.12, 'lin']]); k.sfx('wind', .1, .35); });
   const zeig = { [RE]: [.42, -.12, 'pointup', 0, 'front', undefined, .5], [LI]: H.SCHOSS[LI] };
   Z(9, 'GO.u_bank', k => { bank(k, { emo: 'worried', look: [.9, .2], blick: -62, arms: [[0, H.SCHOSS], [.12, zeig]] }, { look: [.8, .1], blick: -50, talk: false }); }, { cam: [840, 560, 1.15] });
-  Z(10, 'RU.t_einst', k => { R.hand(k, { phase: 'zu' }); }, { weg: R.WEG, cam: [930, 590, 1.2] });
-  Z(11, 'GO.u_bank', k => { const e = k.we('Hand'); bank(k, { emo: [[0, 'worried'], [e, 'shocked']], look: [.9, .3], blick: -62, arms: zeig, noblink: true }, { look: [.6, .1], blick: -50, talk: false, noblink: true }); }, { cam: [760, 540, 1.2], weg: .5 });
+  Z(10, 'RU.t_hand', k => { R.hand(k, { phase: 'zu', nah: 1, zu: Math.max(.05, k.w('nimmst') - .1) }); }, { weg: [.45, .9, 'lin'], cam: [960, 560, 1.12] });
+  Z(11, 'GO.u_be', k => { const e = k.we('Hand'); bank(k, { emo: [[0, 'worried'], [e, 'shocked']], look: [.9, .3], blick: -62, arms: zeig, noblink: true }, {}, 'e'); k.cam([[0, 960, 540, 1.02], [k.d, 960, 530, 1.1, 'lin']]); }, { weg: .5 });
   bild(12, k => H.druck(k, { links: 'koschel', rechts: 'du', geber: 'links', talent: 'koschel', t: .06, los: .8, grund: 'nachmittag' }), { off: -.4, mood: 'froehlich' });
   Z([12, 'Sofort'], 'RU.t_einst', k => { R.hand(k); }, { off: .1, weg: R.WEG, cam: [980, 590, 1.2] });
   // 13 Auf der Bank, DUs Rechte ist pink
@@ -75,6 +77,8 @@ module.exports = (S, T) => {
   bild(24, k => { const u = k.kf([[0, 0], [.08, 0], [.38, 1, 'io']]), W = 1900, alt = k.draw, x = q => (q - u) * W;
     for (const [i, wer] of ['edda', 'du'].entries()) { k.draw = function (f, ...r) { return alt.call(k, (c, t) => { c.save(); c.beginPath(); c.rect(x(i), -200, W + 2, 1500); c.clip(); c.translate(x(i), 0); f(c, t); c.restore(); }, ...r); }; finger(k, { wer, kante: 'gondel', licht: 'tag', nah: 3.3, n: 10, ton: 0, zaehler: true, zaehlerWer: wer }); }
     k.draw = alt; k.draw((c, t) => { const h = 1 + .06 * Math.sin(t * 5); H.schein(c, x(1) + 395, 460, 420 * h, H.FARBE.koschel, .6); H.schein(c, x(1) + 395, 560, 260 * h, H.FARBE.koschel, .5); }); });
-  Z([24, 'auch'], 'GO.w_bank', k => { const zu = { L: [-.2, .3, 'grip', 0, 'front', undefined, 1], R: [-.2, .3, 'grip', 0, 'front', undefined, 1] }, f = { emo: 'shocked', look: [0, 0], noblink: true, talk: false, arms: zu }, z = Math.sin(k.t * 40) * 1.2;
-    bank(k, { ...f, blick: -52, dx: 52 + z }, du({ ...f, blick: -128, dx: -52 - z })); k.cam([[0, 960, 540, 1.12], [k.d, 960, 535, 1.16, 'lin']]); }, { off: .42, weg: .5 });
+  Z([24, 'auch'], 'GO.w_bank', k => { const zu = q => ({ L: [-.2, q, 'grip', 0, 'front', undefined, 1], R: [-.2, q + .34, 'grip', 0, 'front', undefined, 1] }), f = { emo: 'shocked', look: [0, 0], noblink: true, talk: false }, z = Math.sin(k.t * 40) * 1.2;
+    const [e, d] = bank(k, { ...f, arms: zu(.12), blick: -52, dx: 44 + z }, du({ ...f, arms: zu(.29), blick: -128, dx: -44 - z }));
+    C.umStange(k, e, d);
+    k.cam([[0, 960, 540, 1.12], [k.d, 960, 535, 1.16, 'lin']]); }, { off: .42, weg: .5 });
 };
