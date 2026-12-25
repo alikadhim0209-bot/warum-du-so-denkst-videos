@@ -3,3 +3,4 @@ tex/*_1K-JPG_* : ambientCG.com (CC0 1.0), taken from npm package com.mavrodiev.a
 fonts/* : from npm @fontsource packages, converted woff2 -> ttf (latin subset); SIL Open Font License 1.1 or Apache 2.0, see fonts/LICENSE-*.txt
 Everything else in lib/props*.py is procedural.
 fotos/* : small photos, rendered with lib/props_fotos.py (own work, CC0-1.0)
+raum_wand_abend.hdr : painted room light (radiance picture), made with room() in lib/props_insert.py (own work, CC0-1.0)

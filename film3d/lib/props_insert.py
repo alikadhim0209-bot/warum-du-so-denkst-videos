@@ -13,9 +13,11 @@ from props_gfx import euro
 OUT = p.OUT
 # ------------------------------------------------------------------ painted room (equirect radiance)
 def _lin(h): return np.array(srgb(h)[:3], 'f4')
+_SRC = open(os.path.abspath(__file__)).read(); _SRC = _SRC[_SRC.index('\ndef room(')+1:_SRC.index('\n# -- end room')]        # read at import: the name must belong to the code that is running
 def room(ort, variant, w=1536):
     """equirect HDR of a room around the table, table top centre = origin, camera looks to +Y"""
-    src = open(os.path.abspath(__file__)).read(); src = src[src.index('def room('):src.index('# -- end room')]; f = os.path.join(OUT, f'raum_{ort}_{variant}_'+hashlib.md5(src.encode()).hexdigest()[:8]+'.hdr')
+    f = os.path.join(OUT, f'raum_{ort}_{variant}_'+hashlib.md5(_SRC.encode()).hexdigest()[:8]+'.hdr')
+    if (ort, variant) == ('wand', 'abend'): return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'props', 'raum_wand_abend.hdr')       # fixed picture: warm lamp light, the pictures of Kuckuck and Miete were made with it
     if os.path.exists(f): return f
     os.makedirs(OUT, exist_ok=True); h = w//2; tag = variant != 'abend'; v, u = np.mgrid[0:h, 0:w].astype('f4'); az = -((u+.5)/w-.5)*2*math.pi; el = (.5-(v+.5)/h)*math.pi; D = np.stack([np.cos(el)*np.cos(az), np.cos(el)*np.sin(az), np.sin(el)], -1)
     B = np.array([[-1.9, 2.6], [-2.4, 3.4], [-.75, 1.8]]); t = np.full((h, w), 1e9, 'f4'); I = np.zeros((h, w), int)
