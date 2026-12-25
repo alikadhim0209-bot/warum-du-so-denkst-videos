@@ -151,7 +151,7 @@ def s3(t):
 def s4(t):
     anfang(40); studio(s=1.0, mitte=(1.0, 0, .1), key=.9); mu, lo = t.wort('muskeln'), t.wort('locker'); F = Figur(nerven=()); k = F.k; Ks = k.pose(arm_L=(.20, -.02, -1), unter_L=(.10, -.10, -1), arm_R=(-.24, .0, -1), griff_L=.25); o, top, y0, T = liege(k, Ks, .48); g = liegend(F.teile()+T, 0.)
     def bew(f):
-        l = ez(f, lo, lo+12); an = .35*(1-l)+.65*ez(f, mu-2, mu+3)*(1-l)+.06*math.sin(f*2.1)*(1-l)*(f > mu); si = .034*l-.010*ez(f, mu-2, mu+3)*(1-l); K = k.pose(arm_L=(.20+.10*l, -.02, -1), unter_L=(.10+.06*l, -.16*(1-l)+.02*l, -1), arm_R=(-.24, .0, -1), bein_L=(.05+.03*l, -.03*(1-l), -1), knie_L=(.03+.06*l, .03*(1-l), -1), griff_L=.55*(1-l)+.18*l, ort=(0, si, 0), kopf=(0, 0, 8*l)); F.setzen(K, spannung=an, schlaff=1.15*l, blass=.62*l, an=.10*ez(f, mu-2, mu+3)*(1-l)); setz(o, top(si))
+        l = ez(f, lo, lo+12); an = .35*(1-l)+.65*ez(f, mu-2, mu+3)*(1-l)+.06*math.sin(f*2.1)*(1-l)*(f > mu); si = .034*l-.010*ez(f, mu-2, mu+3)*(1-l); K = k.pose(arm_L=(.20+.10*l, -.02-.03*l, -1), unter_L=(.10+.06*l, -.16*(1-l)-.09*l, -1), hand_L=(.10+.08*l, -.14*(1-l)-.03*l, -1), arm_R=(-.24, .0, -1), bein_L=(.05+.03*l, -.03*(1-l), -1), knie_L=(.03+.06*l, .03*(1-l), -1), griff_L=.55*(1-l)+.10*l, ort=(0, si, 0), kopf=(0, 0, 8*l)); F.setzen(K, spannung=an, schlaff=1.15*l, blass=.62*l, an=.10*ez(f, mu-2, mu+3)*(1-l)); setz(o, top(si))
     takt(bew); kamera([(1, (2.02, -.86, .74), (1.22, -.16, .03)), (mu-2, (1.62, -.92, .70), (.86, -.15, .03)), (t.N, (1.26, -.96, .66), (.58, -.13, .0))], 44)
 def hirn():
     """film.py of hirnfrost as a module"""
