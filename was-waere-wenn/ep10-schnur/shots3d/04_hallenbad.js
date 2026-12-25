@@ -24,7 +24,7 @@ module.exports = (S, T) => {
   P.reg('a_hallenbad_wickel', (c, o) => { const w = o.w || 0, Y = -262, RY = 206, RX = 84, st = (p, q, f) => { line(c, p, q + 11); line(c, p, q, f); }, rad = (x, y) => { shape(c, ell(x, y, 27), '#4a4f6a', { lw: 8, shW: 8 }); shape(c, ell(x, y, 11), '#d9a45a', { lw: 5, sh: false }); };
     st([[-140, Y], [-222, -30]], 20, '#a8692f'); st([[-140, Y], [-66, -30]], 20, '#a8692f'); rad(-222, -28); shape(c, ell(-140, Y, RX, RY), '#b8773a', { lw: 9, sh: false });
     if (o.ende) SN.strang(c, [[-96, Y + 120], [-150, -96], [-236, -54], [-360, -46], [-520, -46]], { farbe: 'seil', dick: 3, w: 78, kontur: 5 });
-    for (let i = 0; i < 5; i++) { const x = -116 + i * 58, ry = RY - 22, rx = RX - 8; shape(c, ell(x, Y, rx, ry), '#cdb78f', { lw: 8, sh: false }); for (let j = 0; j < 11; j++) { const a = 1.98 + ((j / 11 + w * .05) % 1) * 2.32, X = x + Math.cos(a) * rx, V = Y + Math.sin(a) * ry; c.beginPath(); c.moveTo(X + 5, V - 17); c.bezierCurveTo(X + 24, V - 15, X + 24, V + 13, X + 50, V + 15); c.lineWidth = 8; c.lineCap = 'round'; c.strokeStyle = col('#8a6c3c'); c.stroke(); } }
+    for (let i = 0; i < 5; i++) { const x = -116 + i * 58, ry = RY - 22, rx = RX - 8; shape(c, ell(x, Y, rx, ry), '#cdb78f', { lw: 8, sh: false }); for (let j = 0; j < 11; j++) { const a = 2.2 + ((j / 11 + w * .05) % 1) * 2.08, X = x + Math.cos(a) * rx, V = Y + Math.sin(a) * ry; c.beginPath(); c.moveTo(X + 5, V - 17); c.bezierCurveTo(X + 24, V - 15, X + 24, V + 13, X + 50, V + 15); c.lineWidth = 8; c.lineCap = 'round'; c.strokeStyle = col('#8a6c3c'); c.stroke(); } }
     for (const [x, y, q] of [[-158, -330, 1], [-92, -418, .8], [-140, -190, .8]]) { c.save(); c.translate(x, y); c.scale(q, q); shape(c, smooth([[-26, 4], [-14, -12], [12, -14], [28, 0], [12, 12], [-12, 12]]), '#7f9a5f', { lw: 5, sh: false }); c.restore(); }
     shape(c, ell(150, Y, RX, RY), '#d9a05a', { lw: 10, shW: 30 }); shape(c, ell(150, Y, RX * .78, RY * .8), '#e6b873', { lw: 6, sh: false }); for (let i = 0; i < 6; i++) { const a = w + i * 1.0472; line(c, [[150, Y], [150 + Math.cos(a) * RX * .76, Y + Math.sin(a) * RY * .78]], 11, '#b8773a'); }
     st([[150, Y], [66, -30]], 22, '#d9a05a'); st([[150, Y], [232, -30]], 22, '#d9a05a'); if (o.griff) st([[196, -o.griff + 26], [268, -o.griff]], 15, '#6b7290'); rad(66, -28); rad(232, -28); shape(c, ell(150, Y, 21), '#8a90a6', { lw: 7, sh: false }); });
@@ -51,7 +51,7 @@ module.exports = (S, T) => {
     const V = L.map((p, i) => { const r = rad(i), bo = o.boden === undefined ? 0 : o.boden, z = (o.zitter ? Math.sin(k.t * 80 + weg[i] * 5) * .016 * o.zitter * Math.min(1, weg[i] * 2) : 0) + o.stufen ? p[2] : Math.max(p[2] - (R - r) * 0, bo + r), q = k.p3(p[0], p[1], z); return { x: q.x, y: q.y, z: q.z - vor * gl((weg[i] - .3) / .4), ppm: q.ppm, w: 2 * r * q.ppm, r, hoch: z - r }; }).filter(q => q.z > .35 && q.x > -900 && q.x < 2820); if (V.length < 3) return;
     if (!o.stufen) H.schicht(k, V.map(q => ({ x: q.x, y: q.y + q.w * .55, r: q.w * .9, z: q.z - .02 })), c => { c.globalAlpha = .26; for (let i = 1; i < V.length; i++) { const p = V[i - 1], q = V[i]; if (q.hoch > .25) continue; c.beginPath(); c.moveTo(p.x + p.w * .12, p.y + p.w * .44); c.lineTo(q.x + q.w * .12, q.y + q.w * .44); c.lineWidth = q.w * .72; c.lineCap = 'butt'; c.strokeStyle = '#2a1a3a'; c.stroke(); } }, { nurBild: true });
     const m = V[V.length >> 1]; H.schicht(k, V.map(q => ({ x: q.x, y: q.y, r: q.w * .62 + 10, z: q.z - q.r * .7 })), c => { SN.strang(c, V, { farbe: 'seil', dick: 3, kontur: clamp(m.ppm * .016, 2.5, 7) }); for (let i = 3; i < V.length - 2; i++) { const q = V[i], e = rnd(i * 3 + 1); if (e > .11 || q.r < VOLL * .8) continue; const p = V[i + 1], w = q.w, l = Math.atan2(p.y - q.y, p.x - q.x); c.save(); c.translate(q.x, q.y); c.rotate(Math.abs(l) > 1.57 ? l + Math.PI : l); c.translate(0, -w * (.14 + e)); shape(c, smooth([[-w * .42, w * .04], [-w * .26, -w * .13], [w * .1, -w * .16], [w * .42, -w * .02], [w * .2, w * .15], [-w * .12, w * .09]]), '#7f9a5f', { lw: clamp(w * .03, 1.6, 5), sh: false }); c.restore(); } });
-    for (const e of [a, b]) if (e.g && (o.vorn || !/^hinten/.test(e.g.eb || ''))) { const g = e.g, art = e.f.n === 'bm' ? 'knoten' : 'schlaufe', w = 2 * D0 * e.f.ppm; H.schicht(k, [{ x: g.x, y: g.y, r: g.aw * 3 + w * 3, z: e.f.z - .2 - vor }], c => { c.translate(g.x, g.y); c.rotate(g.ang - Math.PI / 2); SN.kringel(c, art, 'seil', 2.6, w * (art === 'knoten' ? 1 : .7), g.aw * 1.05, { fein: .7, locker: .9 }); }); } };
+    for (const e of [a, b]) if (e.g && (o.vorn || !/^hinten/.test(e.g.eb || ''))) { const g = e.g, art = e.f.n === 'bm' ? 'knoten' : 'schlaufe', w = 2 * D0 * e.f.ppm; H.schicht(k, [{ x: g.x, y: g.y, r: g.aw * 3 + w * 3, z: e.f.z - .2 - (o.vorK || vor) }], c => { c.translate(g.x, g.y); c.rotate(g.ang - Math.PI / 2); SN.kringel(c, art, 'seil', 2.6, w * (art === 'knoten' ? 1 : .7), g.aw * 1.05, { fein: .7, locker: .9 }); }); } };
 
   // Buergermeister mit Wickelgestell davor; dir 1 = schiebt nach rechts (Bild)
   const SCHIEB = { L: [.02, .34, 'fist', 0, 'front', undefined, .95], R: [.02, .34, 'fist', 0, 'front', undefined, .95] };
@@ -60,32 +60,37 @@ module.exports = (S, T) => {
   const SCHAU = { ...BREIT, R: [.3, .16, 'fist', 0, 'front', undefined, .8] };
   const reden = (k, o = {}) => A(k, 'bm', H.PL.MA.REDNER.welt, -45, { arms: BREIT, emo: 'smile', ...o });
   // vom Podest ueber die Stufen hinunter auf den Platz
+  // Schiebestange vom Gestell genau in beide Faeuste; danach die Faeuste noch einmal darueber. w Weltpunkt und s Groesse des Gestells
+  const stange = (k, b, w, s) => { if (!b.gel) return; const q = k.p3(w[0], w[1], 0), z = q.ppm / 400 * s, L = b.gel.L, R = b.gel.R, x = q.x + 178 * z, y = q.y - 214 * z, m = [(L.hx + R.hx) / 2, (L.hy + R.hy) / 2], v = b.ppm / 400; let dx = R.hx - L.hx, dy = R.hy - L.hy; const l = Math.hypot(dx, dy) || 1; dx = dx / l * 26 * v; dy = dy / l * 26 * v;
+    H.schicht(k, [{ x: (x + m[0]) / 2, y: (y + m[1]) / 2, r: Math.hypot(x - m[0], y - m[1]) / 2 + .35 * b.ppm, z: b.z - 1.3 }], c => { const p = [[[x, y], m], [[L.hx - dx, L.hy - dy], [R.hx + dx, R.hy + dy]]]; for (const [g, f] of [[23, '#2a1468'], [13, '#6b7290']]) for (const e of p) line(c, e, g * v, f); for (const [g, h] of [[L, 1], [R, -1]]) T.hand(c, 'fist', g.hx, g.hy, g.ang, h, g.aw / 54, U.cast.bm.skin); }); };
   const podestSeil = (k, b) => tau(k, [b, 'rechts'], [-6.2, -.2, 0], { ueber: [[-11.05, -2.1, .78], [-10.4, -1.7, .52], [-9.2, -1.0, .06], [-7.6, -.5, 0]], stufen: 1, lang: .9 });
 
   // ==================== 1: Wickelgestell ====================
   Z('1', 'MA.t_rat', k => {
     const f = s => [-9.63 + .649 * s, -3.28 + .757 * s], a = f(3.05), b = f(1.95), v = [-.92, -1.07]; // Boden 4,8 m vor der Kamera; schiebt nach links
     H.leute(k, 10, 3, { x: [-7, -4.6], y: [2, 4.5], blick: -120, streu: 40 });
-    k.prop('a_hallenbad_wickel', { welt: [[0, a[0] + v[0], a[1] + v[1]], [k.d, b[0] + v[0], b[1] + v[1], 'lin']], s: 1.5, w: -k.t * .5, griff: 222, breit: .8, tiefe: -.8 });
+    k.prop('a_hallenbad_wickel', { welt: [[0, a[0] + v[0], a[1] + v[1]], [k.d, b[0] + v[0], b[1] + v[1], 'lin']], s: 1.5, w: -k.t * .5, breit: .8, tiefe: -.8 });
     const b0 = A(k, 'bm', [[0, ...a], [k.d, ...b, 'lin']], 229, { legs: 'walk', arms: SCHIEB, tiefe: -.9, lean: -7, emo: [[0, 'strain'], [.6 * k.d, 'smile']], kopf: [[.55 * k.d, 0], [.8 * k.d, 40]] });
-    { const u = clamp(k.t / k.d), x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), n = (s, d, z = 0) => [x + .649 * s + .757 * d, y + .757 * s - .649 * d, z]; tau(k, n(-1.35, -.35, .1), [b0, 'rechts'], { ueber: [n(-1.1, .1, 0), n(-.75, .3, 0), n(-.42, .3, .2)], lang: 1.0, r: .11, duenn: .045, vorn: 1, vor: 1.5 }); }
+    { const u = clamp(k.t / k.d), x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), n = (s, d, z = 0) => [x + .649 * s + .757 * d, y + .757 * s - .649 * d, z]; stange(k, b0, [x + v[0], y + v[1]], 1.5); /* hinter dem Rad entlang unter die Trommel */ tau(k, n(-1.12, -.45, .5), [b0, 'rechts'], { ueber: [n(-.86, -.42, .04), n(-.55, -.3, 0), n(-.38, -.1, .22)], lang: .9, r: .13, duenn: .05, vorn: 1, vorK: 1.5 }); }
     k.sfx('squeak', .15, .3); k.sfx('squeak', .5 * k.d, .26);
   }, { mood: 'kapelle', cam: [1010, 560, 1.06] });
 
   Z('1.Darauf', 'MA.t_kiosk', k => {
     ringkind(k, 8.5, 1.1, 185); const b = A(k, 'bm', [2.5, .55, 0], -20, { arms: { L: [.12, .56, 'fist', 0, 'front', undefined, .5], R: [.5, .1, 'palm', 0, 'front', undefined, .6] }, emo: 'smile', kopf: [[.3, 10], [.9, -45]] });
     k.prop('a_hallenbad_wickel', { welt: [4.0, -.35, 0], s: 1.8, w: k.t * .35, breit: 1 });
+    k.prop('a_hallenbad_nest', { welt: [4.0, -.4, 1.93], s: .7, schatten: 0, kopf: .4 });
     tau(k, [4.25, -.05, .35], [b, 'rechts'], { ueber: [[3.95, -.4, .06], [3.4, -.85, 0], [2.75, -.6, 0], [2.4, -.05, .15]], lang: 1.0, duenn: .055, vorn: 1 });
     k.sfx('rumble', .1, .2);
   }, { cam: [[0, 990, 560, 1.12], [1.6, 990, 540, 1.2]] });
 
   Z('1.Baumstamm', 'MA.t_hoch', k => {
-    tau(k, [1.4, 1.1], [-8.6, -.6], { ueber: [[-.6, .5], [-2.6, 1.1], [-4.6, .3], [-6.6, .5]] });
-    k.prop('a_hallenbad_wickel', { welt: [1.95, 1.3, 0], s: 1.6, griff: 210, breit: .9 });
-    A(k, 'bm', [3.2, 1.1, 0], 185, { arms: SCHIEB, emo: 'smile' });
+    tau(k, [2.1, 1.6, .2], [-8.5, -8], { ueber: [[1.3, 1.05], [-.6, .5], [-2.6, 1.1], [-4.6, .3], [-6.4, .5], [-7.7, -.3], [-8.4, -2], [-8.5, -4.5]] });
+    k.prop('a_hallenbad_wickel', { welt: [1.95, 1.3, 0], s: 1.6, breit: .9 });
+    const b = A(k, 'bm', [3.2, 1.1, 0], 185, { arms: SCHIEB, emo: 'smile' }); stange(k, b, [1.95, 1.3], 1.6);
+    tau(k, [1.73, 1.68, .5], [b, 'rechts'], { ueber: [[2.15, 1.86, .04], [2.42, 1.95], [2.68, 1.9, .2]], lang: .9, r: .13, duenn: .05, vorn: 1, vorK: 1.5 });
     const steig = (n, x, y0, y1, t0, d) => { const yt = lerp(y0, y1, .5), h = k.p3(x, yt, 0).ppm * .34; A(k, n, [[t0, x, y0], [t0 + d, x + .1, y1, 'lin']], y1 > y0 ? 88 : -92, { legs: 'walk', arms: 'walk', dy: [[t0 + d * .22, 0], [t0 + d * .5, -h], [t0 + d * .78, 0]], look: [0, .6] }); };
     steig('m5', -3.6, -.6, 1.9, -.25 * k.d, 1.2 * k.d); steig('m9', -5.6, 1.7, -.9, -.1 * k.d, 1.25 * k.d); steig('m14', -1.5, 2.1, -.4, .1 * k.d, 1.2 * k.d);
-    for (const [n, x, y, b] of [['m2', -7.95, -.02, -80], ['m17', -6.85, .34, -110]]) H.sitz(k, n, { welt: [x, y, 0], blick: b, z: .34 }, { emo: 'neutral', kopf: n === 'm2' ? 35 : -30 });
+    for (const [n, x, y, b] of [['m2', -7.75, -.55, -80], ['m17', -6.6, .28, -110]]) H.sitz(k, n, { welt: [x, y, 0], blick: b, z: .34 }, { emo: 'neutral', kopf: n === 'm2' ? 35 : -30 });
     H.leute(k, 12, 6, { x: [-9, -1], y: [3.2, 5.6], streu: 80 });
   }, { cam: [1010, 560, 1.16] });
 
@@ -96,11 +101,11 @@ module.exports = (S, T) => {
   }, { cam: [[0, 960, 560, 1.22], [1.5, 960, 545, 1.3]] });
 
   Z('2', 'MA.t_kiosk', k => {
-    H.gang(k, 'm20', [9.3, 1.1], [7.9, 1.9], 0, k.d + .6); H.gang(k, 'm8', [10.5, .4], [9.1, 1.2], 0, k.d + .6); ringkind(k, 7.3, .5, 185);
+    H.gang(k, 'm8', [10.5, .4], [9.1, 1.2], 0, k.d + .6); ringkind(k, 7.3, .5, 185);
     k.prop('a_hallenbad_wickel', { welt: [4.6, .75, 0], s: 2.3, breit: 1.1, ende: 0 });
     const b = A(k, 'bm', [2.75, .2, 0], -68, { arms: { L: [.55, .5, 'fist', 0, 'front', undefined, .35], R: [.42, .52, 'fist', 0, 'mid'] }, emo: 'smile', noblink: true });
     tau(k, [4.9, 1.05, .4], [b, 'rechts'], { ueber: [[4.4, .55, .06], [3.6, -.2, 0], [2.7, -.45, 0], [2.15, -.15, .1]], lang: 1.0, duenn: .055, vorn: 1 });
-    k.prop('a_hallenbad_nest', { welt: [4.42, .7, 2.6], s: .85, schatten: 0, kopf: .4 });
+    k.prop('a_hallenbad_nest', { welt: [4.6, .7, 2.47], s: .85, schatten: 0, kopf: .4 });
   }, { weg: .5, cam: [960, 540, 1.05] });
 
   // ==================== 3: Knoten und Schlaufe ====================
@@ -163,10 +168,10 @@ module.exports = (S, T) => {
   const HINTEN = (k, senk = 1, dx = 0) => { menge(k, -6.0, 5.2, 13, { reihen: 3, saat: 5, fern: .1, senk }); H.leute(k, 14, 6, { x: [-8.6, -3.2], y: [1.4, 3.4], blick: 215, streu: 22, abstand: 1.05, pitch: senk * 1.1, look: [0, senk], noblink: true, je: (i, n, p) => p[0] > -4 && p[1] < 2.6 ? { dx } : {} }); };
   const GELENK = s => ({ [s]: [-.02, .36, 'relax', 0, 'front', undefined, .75], [s === 'L' ? 'R' : 'L']: [.18, .93, 'relax'] });
   const JU = [-5.3, -.55, 0], DU = [-4.05, -.5, 0];
-  Z('8', 'MA.t_reihe', k => { HINTEN(k); A(k, 'jule12', JU, -55, { emo: 'deadpan', arms: GELENK('L'), pitch: 1.5, look: [0, 1], noblink: true, kopf: [[0, 0], [.5 * k.d, 14]] }); H.du(k, DU, 220, { arms: GELENK('R'), pitch: [[0, .8], [.45 * k.d, .8], [.75 * k.d, .1]], look: [[0, 0, .9], [.4 * k.d, 0, .9], [.6 * k.d, -.6, 0]] }); }, { mood: 'neugierig' });
+  Z('8', 'MA.t_reihe', k => { HINTEN(k); A(k, 'jule12', JU, -70, { emo: 'deadpan', arms: GELENK('L'), pitch: 1.5, look: [0, 1], noblink: true, kopf: [[0, 0], [.5 * k.d, -7]] }); H.du(k, DU, 220, { arms: GELENK('R'), pitch: [[0, .8], [.45 * k.d, .8], [.75 * k.d, .1]], look: [[0, 0, .9], [.4 * k.d, 0, .9], [.6 * k.d, -.6, 0]] }); }, { mood: 'neugierig' });
   const LEHR = { L: [.34, .2, 'open', 0, 'front', undefined, .7], R: [.5, .02, 'palm', 0, 'front', undefined, .6] }, OHR = { L: [.18, .93, 'relax'], R: [.18, .93, 'relax'] };
-  Z('9', 'MA.t_reihe', k => { HINTEN(k); A(k, 'jule12', JU, -50, { emo: 'deadpan', arms: GELENK('L'), pitch: 1.5, look: [0, 1] }); H.du(k, DU, [[0, 215], [.7, 285]], { emo: 'smile', arms: arme(k, [[0, KI], [.15, LEHR]]) }); }, { weg: .4, cam: [1150, 520, 1.28] });
-  Z('9.Morgen', 'MA.t_reihe', k => { HINTEN(k, 1, 150); const t = .35; A(k, 'jule12', JU, [[t, -50], [t + .7, -68]], { emo: [[0, 'deadpan'], [t, 'smile']], arms: 'down', pitch: [[t, 1.5], [t + .5, 0]], look: [[t, 0, 1], [t + .3, 0, 0]], noblink: true }); H.du(k, DU, 285, { emo: 'smile', noblink: true, arms: arme(k, [[0, LEHR], ['9$+.05', OHR]]), tilt: [['9$', 0], ['9$+.5', 6]] }); }, { weg: .5, cam: [900, 440, 1.38] });
+  Z('9', 'MA.t_reihe', k => { HINTEN(k); A(k, 'jule12', JU, -70, { emo: 'deadpan', arms: GELENK('L'), pitch: 1.5, look: [0, 1] }); H.du(k, DU, [[0, 215], [.7, 285]], { emo: 'smile', arms: arme(k, [[0, KI], [.15, LEHR]]) }); }, { weg: .4, cam: [1150, 520, 1.28] });
+  Z('9.Morgen', 'MA.t_reihe', k => { HINTEN(k, 1, 150); const t = .35; A(k, 'jule12', JU, -69, { emo: [[0, 'deadpan'], [t, 'smile']], arms: 'down', pitch: [[t, 1.5], [t + .5, 0]], look: [[t, 0, 1], [t + .3, 0, 0]], noblink: true }); H.du(k, DU, 285, { emo: 'smile', noblink: true, arms: arme(k, [[0, LEHR], ['9$+.05', OHR]]), tilt: [['9$', 0], ['9$+.5', 6]] }); }, { weg: .5, cam: [900, 440, 1.38] });
 
   H.bild('10', k => { H.handgelenke(k, { n: 1 }); k.sfx('tick', k.at('10$', -.1), .18); });
 
