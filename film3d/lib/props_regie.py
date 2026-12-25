@@ -404,7 +404,7 @@ def _(S, d): ding('geschlossen_laptop', 0, 0, yaw=-3); z = graphic('blatt', text
 def _(S, d): d['hand'] = d.get('hand') or 'Viktors Hand'; b_laptop(S, d)
 @rez(LK+'s14')
 def _(S, d): 
-    o = lay(make('laptop', screen=d['img'], strength=.7), 0, .06, yaw=-3, flat=False); T = o.matrix_world; t = T @ Vector((-.010, .038, .0190)); hand({2: tuple(t)}, tuple(T @ Vector((.075, -.090, .062))), (-.52, .80, -.30), (-.22, -.28, -.93), wer(S, d, 'lena'), arm=.36, curl={2: (0, 24, 24, 12), 1: (.0, 25, 35, 30), 3: (0, 50, 70, 40), 4: (0, 58, 76, 42), 5: (0, 62, 78, 44)}); kam(S, t+Vector((0, .010, .020)), .235, 30, 0, 70, .10)
+    o = lay(make('laptop', screen=d['img'], strength=.7), 0, .06, yaw=-3, flat=False); T = o.matrix_world; t = T @ Vector((-.010, .038, .0190)); hand({2: tuple(t), 1: tuple(t+Vector((-.006, -.048, .016)))}, tuple(T @ Vector((.062, -.108, .056))), (-.42, .88, -.22), (-.30, -.20, -.93), wer(S, d, 'lena'), arm=.36, curl={2: (0, 24, 24, 12), 3: (0, 26, 42, 26), 4: (0, 32, 48, 28), 5: (0, 36, 50, 30)}); kam(S, t+Vector((0, .010, .020)), .235, 30, 0, 70, .10)
 @rez(LK+'s18', LK+'s6')
 def _(S, d): im = neu(d['img'], hand=['Lena'], betont='Lena') if 'Lena' in str(G.meta(d['img'])['data']['zeilen']) else d['img']; o = blatt(S, im, .21, d, yaw=-3, fold=None); b = ecke(o, .5, .80); stift(b.x-.04, b.y, .003, yaw=10)
 @rez(LK+'s21')
