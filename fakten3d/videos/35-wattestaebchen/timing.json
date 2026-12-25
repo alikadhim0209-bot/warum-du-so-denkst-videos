@@ -1,492 +1,491 @@
 {
- "vorlaeufig": true,
- "dauer": 32.339,
+ "dauer": 31.616,
  "saetze": [
   {
    "nr": 0,
    "text": "Dieses Wattestäbchen stopft dein Ohr gerade zu.",
    "start": 0.12,
-   "ende": 2.912,
+   "ende": 3.112,
    "woerter": [
     {
      "w": "Dieses",
      "start": 0.12,
-     "ende": 0.501
+     "ende": 0.5
     },
     {
      "w": "Wattestäbchen",
-     "start": 0.53,
-     "ende": 1.291
+     "start": 0.561,
+     "ende": 1.331
     },
     {
      "w": "stopft",
-     "start": 1.349,
-     "ende": 1.729
+     "start": 1.411,
+     "ende": 1.811
     },
     {
      "w": "dein",
-     "start": 1.758,
-     "ende": 2.03
+     "start": 1.842,
+     "ende": 1.992
     },
     {
      "w": "Ohr",
-     "start": 2.05,
-     "ende": 2.268
+     "start": 2.092,
+     "ende": 2.211
     },
     {
      "w": "gerade",
-     "start": 2.284,
-     "ende": 2.665
+     "start": 2.272,
+     "ende": 2.702
     },
     {
      "w": "zu.",
-     "start": 2.694,
-     "ende": 2.912
+     "start": 2.782,
+     "ende": 3.112
     }
    ]
   },
   {
    "nr": 1,
    "text": "Warum fühlt sich das trotzdem herrlich an?",
-   "start": 3.178,
-   "ende": 5.677,
+   "start": 3.153,
+   "ende": 5.274,
    "woerter": [
     {
      "w": "Warum",
-     "start": 3.178,
-     "ende": 3.504
+     "start": 3.153,
+     "ende": 3.473
     },
     {
      "w": "fühlt",
-     "start": 3.529,
-     "ende": 3.855
+     "start": 3.533,
+     "ende": 3.763
     },
     {
      "w": "sich",
-     "start": 3.88,
-     "ende": 4.152
+     "start": 3.793,
+     "ende": 3.943
     },
     {
      "w": "das",
-     "start": 4.173,
-     "ende": 4.39
+     "start": 3.983,
+     "ende": 4.113
     },
     {
      "w": "trotzdem",
-     "start": 4.407,
-     "ende": 4.896
+     "start": 4.163,
+     "ende": 4.584
     },
     {
      "w": "herrlich",
-     "start": 4.933,
-     "ende": 5.423
+     "start": 4.644,
+     "ende": 4.964
     },
     {
      "w": "an?",
-     "start": 5.46,
-     "ende": 5.677
+     "start": 5.014,
+     "ende": 5.274
     }
    ]
   },
   {
    "nr": 2,
    "text": "Vermutlich wegen der vielen Nerven im Gehörgang.",
-   "start": 5.944,
-   "ende": 8.765,
+   "start": 5.524,
+   "ende": 8.086,
    "woerter": [
     {
      "w": "Vermutlich",
-     "start": 5.944,
-     "ende": 6.542
+     "start": 5.524,
+     "ende": 6.095
     },
     {
      "w": "wegen",
-     "start": 6.587,
-     "ende": 6.913
+     "start": 6.135,
+     "ende": 6.365
     },
     {
      "w": "der",
-     "start": 6.938,
-     "ende": 7.156
+     "start": 6.395,
+     "ende": 6.505
     },
     {
      "w": "vielen",
-     "start": 7.172,
-     "ende": 7.553
+     "start": 6.555,
+     "ende": 6.816
     },
     {
      "w": "Nerven",
-     "start": 7.582,
-     "ende": 7.962
+     "start": 6.855,
+     "ende": 7.236
     },
     {
      "w": "im",
-     "start": 7.991,
-     "ende": 8.154
+     "start": 7.276,
+     "ende": 7.356
     },
     {
      "w": "Gehörgang.",
-     "start": 8.167,
-     "ende": 8.765
+     "start": 7.416,
+     "ende": 8.086
     }
    ]
   },
   {
    "nr": 3,
    "text": "Manche müssen davon sogar husten.",
-   "start": 9.06,
-   "ende": 11.016,
+   "start": 8.167,
+   "ende": 10.118,
    "woerter": [
     {
      "w": "Manche",
-     "start": 9.06,
-     "ende": 9.441
+     "start": 8.167,
+     "ende": 8.527
     },
     {
      "w": "müssen",
-     "start": 9.47,
-     "ende": 9.85
+     "start": 8.577,
+     "ende": 8.857
     },
     {
      "w": "davon",
-     "start": 9.879,
-     "ende": 10.205
+     "start": 8.898,
+     "ende": 9.198
     },
     {
      "w": "sogar",
-     "start": 10.23,
-     "ende": 10.556
+     "start": 9.237,
+     "ende": 9.498
     },
     {
      "w": "husten.",
-     "start": 10.581,
-     "ende": 11.016
+     "start": 9.528,
+     "ende": 10.118
     }
    ]
   },
   {
    "nr": 4,
    "text": "Doch die Watte schiebt Ohrenschmalz oft tiefer.",
-   "start": 11.299,
-   "ende": 14.074,
+   "start": 10.368,
+   "ende": 13.591,
    "woerter": [
     {
      "w": "Doch",
-     "start": 11.299,
-     "ende": 11.571
+     "start": 10.368,
+     "ende": 10.648
     },
     {
      "w": "die",
-     "start": 11.592,
-     "ende": 11.809
+     "start": 10.709,
+     "ende": 10.809
     },
     {
      "w": "Watte",
-     "start": 11.826,
-     "ende": 12.152
+     "start": 10.859,
+     "ende": 11.159
     },
     {
      "w": "schiebt",
-     "start": 12.177,
-     "ende": 12.612
+     "start": 11.219,
+     "ende": 11.519
     },
     {
      "w": "Ohrenschmalz",
-     "start": 12.645,
-     "ende": 13.352
+     "start": 11.649,
+     "ende": 12.45
     },
     {
      "w": "oft",
-     "start": 13.405,
-     "ende": 13.623
+     "start": 12.58,
+     "ende": 12.9
     },
     {
      "w": "tiefer.",
-     "start": 13.639,
-     "ende": 14.074
+     "start": 13.03,
+     "ende": 13.591
     }
    ]
   },
   {
    "nr": 5,
    "text": "Stell dir vor, du fegst den Flur und stopfst den Dreck vor die letzte Tür.",
-   "start": 14.357,
-   "ende": 18.844,
+   "start": 13.821,
+   "ende": 18.805,
    "woerter": [
     {
      "w": "Stell",
-     "start": 14.357,
-     "ende": 14.683
+     "start": 13.821,
+     "ende": 14.082
     },
     {
      "w": "dir",
-     "start": 14.708,
-     "ende": 14.926
+     "start": 14.132,
+     "ende": 14.242
     },
     {
      "w": "vor,",
-     "start": 14.942,
-     "ende": 15.214
+     "start": 14.282,
+     "ende": 14.653
     },
     {
      "w": "du",
-     "start": 15.355,
-     "ende": 15.518
+     "start": 14.703,
+     "ende": 14.833
     },
     {
      "w": "fegst",
-     "start": 15.53,
-     "ende": 15.856
+     "start": 14.912,
+     "ende": 15.233
     },
     {
      "w": "den",
-     "start": 15.881,
-     "ende": 16.099
+     "start": 15.263,
+     "ende": 15.373
     },
     {
      "w": "Flur",
-     "start": 16.115,
-     "ende": 16.387
+     "start": 15.433,
+     "ende": 15.793
     },
     {
      "w": "und",
-     "start": 16.408,
-     "ende": 16.625
+     "start": 16.043,
+     "ende": 16.204
     },
     {
      "w": "stopfst",
-     "start": 16.642,
-     "ende": 17.077
+     "start": 16.254,
+     "ende": 16.724
     },
     {
      "w": "den",
-     "start": 17.11,
-     "ende": 17.327
+     "start": 16.854,
+     "ende": 17.094
     },
     {
      "w": "Dreck",
-     "start": 17.344,
-     "ende": 17.67
+     "start": 17.135,
+     "ende": 17.415
     },
     {
      "w": "vor",
-     "start": 17.695,
-     "ende": 17.912
+     "start": 17.504,
+     "ende": 17.695
     },
     {
      "w": "die",
-     "start": 17.929,
-     "ende": 18.146
+     "start": 17.745,
+     "ende": 17.855
     },
     {
      "w": "letzte",
-     "start": 18.163,
-     "ende": 18.543
+     "start": 17.905,
+     "ende": 18.336
     },
     {
      "w": "Tür.",
-     "start": 18.572,
-     "ende": 18.844
+     "start": 18.386,
+     "ende": 18.805
     }
    ]
   },
   {
    "nr": 6,
    "text": "Diese Tür ist dein Trommelfell.",
-   "start": 19.115,
-   "ende": 20.933,
+   "start": 18.866,
+   "ende": 20.878,
    "woerter": [
     {
      "w": "Diese",
-     "start": 19.115,
-     "ende": 19.441
+     "start": 18.866,
+     "ende": 19.236
     },
     {
      "w": "Tür",
-     "start": 19.466,
-     "ende": 19.683
+     "start": 19.296,
+     "ende": 19.606
     },
     {
      "w": "ist",
-     "start": 19.7,
-     "ende": 19.917
+     "start": 19.697,
+     "ende": 19.877
     },
     {
      "w": "dein",
-     "start": 19.934,
-     "ende": 20.206
+     "start": 19.907,
+     "ende": 20.057
     },
     {
      "w": "Trommelfell.",
-     "start": 20.226,
-     "ende": 20.933
+     "start": 20.117,
+     "ende": 20.878
     }
    ]
   },
   {
    "nr": 7,
    "text": "Die Haut kann austrocknen und jucken, deshalb willst du wieder ran.",
-   "start": 21.237,
-   "ende": 25.314,
+   "start": 20.937,
+   "ende": 24.801,
    "woerter": [
     {
      "w": "Die",
-     "start": 21.237,
-     "ende": 21.454
+     "start": 20.937,
+     "ende": 21.098
     },
     {
      "w": "Haut",
-     "start": 21.471,
-     "ende": 21.743
+     "start": 21.148,
+     "ende": 21.398
     },
     {
      "w": "kann",
-     "start": 21.763,
-     "ende": 22.035
+     "start": 21.458,
+     "ende": 21.638
     },
     {
      "w": "austrocknen",
-     "start": 22.056,
-     "ende": 22.708
+     "start": 21.698,
+     "ende": 22.409
     },
     {
      "w": "und",
-     "start": 22.758,
-     "ende": 22.975
+     "start": 22.489,
+     "ende": 22.599
     },
     {
      "w": "jucken,",
-     "start": 22.992,
-     "ende": 23.427
+     "start": 22.659,
+     "ende": 23.099
     },
     {
      "w": "deshalb",
-     "start": 23.58,
-     "ende": 24.015
+     "start": 23.179,
+     "ende": 23.65
     },
     {
      "w": "willst",
-     "start": 24.048,
-     "ende": 24.428
+     "start": 23.71,
+     "ende": 23.99
     },
     {
      "w": "du",
-     "start": 24.457,
-     "ende": 24.62
+     "start": 24.02,
+     "ende": 24.08
     },
     {
      "w": "wieder",
-     "start": 24.633,
-     "ende": 25.013
+     "start": 24.13,
+     "ende": 24.38
     },
     {
      "w": "ran.",
-     "start": 25.042,
-     "ende": 25.314
+     "start": 24.411,
+     "ende": 24.801
     }
    ]
   },
   {
    "nr": 8,
    "text": "Dabei hilft schon Kauen dem Schmalz nach draußen.",
-   "start": 25.585,
-   "ende": 28.473,
+   "start": 25.051,
+   "ende": 28.054,
    "woerter": [
     {
      "w": "Dabei",
-     "start": 25.585,
-     "ende": 25.911
+     "start": 25.051,
+     "ende": 25.411
     },
     {
      "w": "hilft",
-     "start": 25.936,
-     "ende": 26.262
+     "start": 25.471,
+     "ende": 25.711
     },
     {
      "w": "schon",
-     "start": 26.287,
-     "ende": 26.613
+     "start": 25.742,
+     "ende": 25.931
     },
     {
      "w": "Kauen",
-     "start": 26.638,
-     "ende": 26.964
+     "start": 25.992,
+     "ende": 26.362
     },
     {
      "w": "dem",
-     "start": 26.989,
-     "ende": 27.206
+     "start": 26.452,
+     "ende": 26.662
     },
     {
      "w": "Schmalz",
-     "start": 27.223,
-     "ende": 27.658
+     "start": 26.742,
+     "ende": 27.162
     },
     {
      "w": "nach",
-     "start": 27.691,
-     "ende": 27.963
+     "start": 27.223,
+     "ende": 27.393
     },
     {
      "w": "draußen.",
-     "start": 27.983,
-     "ende": 28.473
+     "start": 27.423,
+     "ende": 28.054
     }
    ]
   },
   {
    "nr": 9,
    "text": "Also lieber ein Butterbrot.",
-   "start": 28.76,
-   "ende": 30.348,
+   "start": 28.184,
+   "ende": 29.935,
    "woerter": [
     {
      "w": "Also",
-     "start": 28.76,
-     "ende": 29.032
+     "start": 28.184,
+     "ende": 28.564
     },
     {
      "w": "lieber",
-     "start": 29.052,
-     "ende": 29.433
+     "start": 28.734,
+     "ende": 29.024
     },
     {
      "w": "ein",
-     "start": 29.462,
-     "ende": 29.679
+     "start": 29.064,
+     "ende": 29.154
     },
     {
      "w": "Butterbrot.",
-     "start": 29.696,
-     "ende": 30.348
+     "start": 29.215,
+     "ende": 29.935
     }
    ]
   },
   {
    "nr": 10,
    "text": "Aber nicht im Ohr.",
-   "start": 30.648,
-   "ende": 31.739,
+   "start": 29.995,
+   "ende": 31.066,
    "woerter": [
     {
      "w": "Aber",
-     "start": 30.648,
-     "ende": 30.92
+     "start": 29.995,
+     "ende": 30.275
     },
     {
      "w": "nicht",
-     "start": 30.94,
-     "ende": 31.266
+     "start": 30.316,
+     "ende": 30.525
     },
     {
      "w": "im",
-     "start": 31.291,
-     "ende": 31.454
+     "start": 30.566,
+     "ende": 30.636
     },
     {
      "w": "Ohr.",
-     "start": 31.467,
-     "ende": 31.739
+     "start": 30.766,
+     "ende": 31.066
     }
    ]
   }

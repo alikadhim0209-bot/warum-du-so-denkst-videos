@@ -1,469 +1,468 @@
 {
- "vorlaeufig": true,
- "dauer": 29.913,
+ "dauer": 29.744,
  "saetze": [
   {
    "nr": 0,
    "text": "Dieser Würfel zeigt viel zu oft die Sechs.",
    "start": 0.12,
-   "ende": 2.607,
+   "ende": 2.792,
    "woerter": [
     {
      "w": "Dieser",
      "start": 0.12,
-     "ende": 0.501
+     "ende": 0.461
     },
     {
      "w": "Würfel",
-     "start": 0.53,
-     "ende": 0.91
+     "start": 0.511,
+     "ende": 0.901
     },
     {
      "w": "zeigt",
-     "start": 0.939,
-     "ende": 1.265
+     "start": 0.98,
+     "ende": 1.271
     },
     {
      "w": "viel",
-     "start": 1.29,
-     "ende": 1.562
+     "start": 1.351,
+     "ende": 1.611
     },
     {
      "w": "zu",
-     "start": 1.583,
-     "ende": 1.746
+     "start": 1.692,
+     "ende": 1.801
     },
     {
      "w": "oft",
-     "start": 1.758,
-     "ende": 1.976
+     "start": 1.881,
+     "ende": 2.102
     },
     {
      "w": "die",
-     "start": 1.992,
-     "ende": 2.21
+     "start": 2.132,
+     "ende": 2.242
     },
     {
      "w": "Sechs.",
-     "start": 2.226,
-     "ende": 2.607
+     "start": 2.292,
+     "ende": 2.792
     }
    ]
   },
   {
    "nr": 1,
    "text": "Dabei sieht er normal aus.",
-   "start": 2.885,
-   "ende": 4.445,
+   "start": 2.853,
+   "ende": 4.534,
    "woerter": [
     {
      "w": "Dabei",
-     "start": 2.885,
-     "ende": 3.212
+     "start": 2.853,
+     "ende": 3.242
     },
     {
      "w": "sieht",
-     "start": 3.236,
-     "ende": 3.563
+     "start": 3.292,
+     "ende": 3.493
     },
     {
      "w": "er",
-     "start": 3.587,
-     "ende": 3.751
+     "start": 3.553,
+     "ende": 3.613
     },
     {
      "w": "normal",
-     "start": 3.763,
-     "ende": 4.144
+     "start": 3.653,
+     "ende": 4.073
     },
     {
      "w": "aus.",
-     "start": 4.173,
-     "ende": 4.445
+     "start": 4.134,
+     "ende": 4.534
     }
    ]
   },
   {
    "nr": 2,
    "text": "Aber innen ist die Seite der Eins schwerer.",
-   "start": 4.715,
-   "ende": 7.248,
+   "start": 4.724,
+   "ende": 7.827,
    "woerter": [
     {
      "w": "Aber",
-     "start": 4.715,
-     "ende": 4.987
+     "start": 4.724,
+     "ende": 5.124
     },
     {
      "w": "innen",
-     "start": 5.008,
-     "ende": 5.334
+     "start": 5.254,
+     "ende": 5.595
     },
     {
      "w": "ist",
-     "start": 5.359,
-     "ende": 5.576
+     "start": 5.725,
+     "ende": 5.945
     },
     {
      "w": "die",
-     "start": 5.593,
-     "ende": 5.81
+     "start": 5.975,
+     "ende": 6.086
     },
     {
      "w": "Seite",
-     "start": 5.827,
-     "ende": 6.153
+     "start": 6.136,
+     "ende": 6.436
     },
     {
      "w": "der",
-     "start": 6.178,
-     "ende": 6.395
+     "start": 6.496,
+     "ende": 6.616
     },
     {
      "w": "Eins",
-     "start": 6.412,
-     "ende": 6.684
+     "start": 6.676,
+     "ende": 7.026
     },
     {
      "w": "schwerer.",
-     "start": 6.704,
-     "ende": 7.248
+     "start": 7.156,
+     "ende": 7.827
     }
    ]
   },
   {
    "nr": 3,
    "text": "Deshalb liegt sie öfter unten, und oben die Sechs.",
-   "start": 7.539,
-   "ende": 10.614,
+   "start": 7.957,
+   "ende": 11.229,
    "woerter": [
     {
      "w": "Deshalb",
-     "start": 7.539,
-     "ende": 7.974
+     "start": 7.957,
+     "ende": 8.417
     },
     {
      "w": "liegt",
-     "start": 8.007,
-     "ende": 8.333
+     "start": 8.498,
+     "ende": 8.698
     },
     {
      "w": "sie",
-     "start": 8.358,
-     "ende": 8.576
+     "start": 8.728,
+     "ende": 8.837
     },
     {
      "w": "öfter",
-     "start": 8.592,
-     "ende": 8.918
+     "start": 8.887,
+     "ende": 9.198
     },
     {
      "w": "unten,",
-     "start": 8.943,
-     "ende": 9.324
+     "start": 9.258,
+     "ende": 9.688
     },
     {
      "w": "und",
-     "start": 9.473,
-     "ende": 9.69
+     "start": 9.748,
+     "ende": 9.888
     },
     {
      "w": "oben",
-     "start": 9.707,
-     "ende": 9.979
+     "start": 10.018,
+     "ende": 10.359
     },
     {
      "w": "die",
-     "start": 9.999,
-     "ende": 10.217
+     "start": 10.489,
+     "ende": 10.659
     },
     {
      "w": "Sechs.",
-     "start": 10.233,
-     "ende": 10.614
+     "start": 10.709,
+     "ende": 11.229
     }
    ]
   },
   {
    "nr": 4,
    "text": "Stell dir vor, du prüfst ihn.",
-   "start": 10.893,
-   "ende": 12.747,
+   "start": 11.29,
+   "ende": 13.092,
    "woerter": [
     {
      "w": "Stell",
-     "start": 10.893,
-     "ende": 11.219
+     "start": 11.29,
+     "ende": 11.579
     },
     {
      "w": "dir",
-     "start": 11.244,
-     "ende": 11.461
+     "start": 11.61,
+     "ende": 11.71
     },
     {
      "w": "vor,",
-     "start": 11.478,
-     "ende": 11.75
+     "start": 11.75,
+     "ende": 12.12
     },
     {
      "w": "du",
-     "start": 11.89,
-     "ende": 12.053
+     "start": 12.17,
+     "ende": 12.3
     },
     {
      "w": "prüfst",
-     "start": 12.066,
-     "ende": 12.446
+     "start": 12.361,
+     "ende": 12.761
     },
     {
      "w": "ihn.",
-     "start": 12.475,
-     "ende": 12.747
+     "start": 12.841,
+     "ende": 13.092
     }
    ]
   },
   {
    "nr": 5,
    "text": "Ein Magnet findet nichts, das Gewicht ist nicht magnetisch.",
-   "start": 13.018,
-   "ende": 16.598,
+   "start": 13.171,
+   "ende": 16.434,
    "woerter": [
     {
      "w": "Ein",
-     "start": 13.018,
-     "ende": 13.235
+     "start": 13.171,
+     "ende": 13.401
     },
     {
      "w": "Magnet",
-     "start": 13.252,
-     "ende": 13.632
+     "start": 13.451,
+     "ende": 13.861
     },
     {
      "w": "findet",
-     "start": 13.661,
-     "ende": 14.042
+     "start": 13.922,
+     "ende": 14.222
     },
     {
      "w": "nichts,",
-     "start": 14.071,
-     "ende": 14.506
+     "start": 14.273,
+     "ende": 14.623
     },
     {
      "w": "das",
-     "start": 14.659,
-     "ende": 14.876
+     "start": 14.662,
+     "ende": 14.832
     },
     {
      "w": "Gewicht",
-     "start": 14.893,
-     "ende": 15.328
+     "start": 14.892,
+     "ende": 15.263
     },
     {
      "w": "ist",
-     "start": 15.361,
-     "ende": 15.578
+     "start": 15.313,
+     "ende": 15.413
     },
     {
      "w": "nicht",
-     "start": 15.595,
-     "ende": 15.921
+     "start": 15.453,
+     "ende": 15.653
     },
     {
      "w": "magnetisch.",
-     "start": 15.946,
-     "ende": 16.598
+     "start": 15.693,
+     "ende": 16.434
     }
    ]
   },
   {
    "nr": 6,
    "text": "Also hängst du ihn locker an zwei Ecken auf.",
-   "start": 16.898,
-   "ende": 19.51,
+   "start": 16.514,
+   "ende": 19.376,
    "woerter": [
     {
      "w": "Also",
-     "start": 16.898,
-     "ende": 17.17
+     "start": 16.514,
+     "ende": 16.854
     },
     {
      "w": "hängst",
-     "start": 17.19,
-     "ende": 17.571
+     "start": 16.914,
+     "ende": 17.185
     },
     {
      "w": "du",
-     "start": 17.6,
-     "ende": 17.763
+     "start": 17.215,
+     "ende": 17.274
     },
     {
      "w": "ihn",
-     "start": 17.775,
-     "ende": 17.993
+     "start": 17.365,
+     "ende": 17.454
     },
     {
      "w": "locker",
-     "start": 18.009,
-     "ende": 18.39
+     "start": 17.535,
+     "ende": 17.875
     },
     {
      "w": "an",
-     "start": 18.419,
-     "ende": 18.582
+     "start": 17.925,
+     "ende": 18.045
     },
     {
      "w": "zwei",
-     "start": 18.594,
-     "ende": 18.866
+     "start": 18.125,
+     "ende": 18.446
     },
     {
      "w": "Ecken",
-     "start": 18.887,
-     "ende": 19.213
+     "start": 18.526,
+     "ende": 18.816
     },
     {
      "w": "auf.",
-     "start": 19.238,
-     "ende": 19.51
+     "start": 18.896,
+     "ende": 19.376
     }
    ]
   },
   {
    "nr": 7,
    "text": "Ein ehrlicher bleibt stehen, dieser dreht sich von allein.",
-   "start": 19.78,
-   "ende": 23.319,
+   "start": 19.417,
+   "ende": 23.069,
    "woerter": [
     {
      "w": "Ein",
-     "start": 19.78,
-     "ende": 19.998
+     "start": 19.417,
+     "ende": 19.577
     },
     {
      "w": "ehrlicher",
-     "start": 20.014,
-     "ende": 20.558
+     "start": 19.706,
+     "ende": 20.177
     },
     {
      "w": "bleibt",
-     "start": 20.599,
-     "ende": 20.98
+     "start": 20.227,
+     "ende": 20.537
     },
     {
      "w": "stehen,",
-     "start": 21.009,
-     "ende": 21.444
+     "start": 20.567,
+     "ende": 21.098
     },
     {
      "w": "dieser",
-     "start": 21.597,
-     "ende": 21.977
+     "start": 21.228,
+     "ende": 21.629
     },
     {
      "w": "dreht",
-     "start": 22.006,
-     "ende": 22.332
+     "start": 21.679,
+     "ende": 21.989
     },
     {
      "w": "sich",
-     "start": 22.357,
-     "ende": 22.629
+     "start": 22.048,
+     "ende": 22.229
     },
     {
      "w": "von",
-     "start": 22.65,
-     "ende": 22.867
+     "start": 22.269,
+     "ende": 22.439
     },
     {
      "w": "allein.",
-     "start": 22.884,
-     "ende": 23.319
+     "start": 22.499,
+     "ende": 23.069
     }
    ]
   },
   {
    "nr": 8,
    "text": "Darum sind Casinowürfel meist durchsichtig.",
-   "start": 23.602,
-   "ende": 26.118,
+   "start": 23.319,
+   "ende": 26.362,
    "woerter": [
     {
      "w": "Darum",
-     "start": 23.602,
-     "ende": 23.928
+     "start": 23.319,
+     "ende": 23.8
     },
     {
      "w": "sind",
-     "start": 23.953,
-     "ende": 24.225
+     "start": 23.88,
+     "ende": 24.061
     },
     {
      "w": "Casinowürfel",
-     "start": 24.245,
-     "ende": 24.952
+     "start": 24.111,
+     "ende": 25.071
     },
     {
      "w": "meist",
-     "start": 25.006,
-     "ende": 25.332
+     "start": 25.151,
+     "ende": 25.451
     },
     {
      "w": "durchsichtig.",
-     "start": 25.357,
-     "ende": 26.118
+     "start": 25.481,
+     "ende": 26.362
     }
    ]
   },
   {
    "nr": 9,
    "text": "Die zeigen die Sechs nie, wenn du sie brauchst.",
-   "start": 26.426,
-   "ende": 29.313,
+   "start": 26.552,
+   "ende": 29.194,
    "woerter": [
     {
      "w": "Die",
-     "start": 26.426,
-     "ende": 26.643
+     "start": 26.552,
+     "ende": 26.723
     },
     {
      "w": "zeigen",
-     "start": 26.66,
-     "ende": 27.04
+     "start": 26.782,
+     "ende": 27.142
     },
     {
      "w": "die",
-     "start": 27.069,
-     "ende": 27.287
+     "start": 27.183,
+     "ende": 27.293
     },
     {
      "w": "Sechs",
-     "start": 27.303,
-     "ende": 27.629
+     "start": 27.343,
+     "ende": 27.623
     },
     {
      "w": "nie,",
-     "start": 27.654,
-     "ende": 27.926
+     "start": 27.713,
+     "ende": 27.954
     },
     {
      "w": "wenn",
-     "start": 28.067,
-     "ende": 28.339
+     "start": 27.993,
+     "ende": 28.173
     },
     {
      "w": "du",
-     "start": 28.359,
-     "ende": 28.522
+     "start": 28.204,
+     "ende": 28.294
     },
     {
      "w": "sie",
-     "start": 28.535,
-     "ende": 28.752
+     "start": 28.344,
+     "ende": 28.464
     },
     {
      "w": "brauchst.",
-     "start": 28.769,
-     "ende": 29.313
+     "start": 28.514,
+     "ende": 29.194
     }
    ]
   }

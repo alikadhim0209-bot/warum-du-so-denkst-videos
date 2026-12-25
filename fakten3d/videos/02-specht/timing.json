@@ -1,5 +1,5 @@
 {
- "dauer": 36.261,
+ "dauer": 35.38,
  "saetze": [
   {
    "nr": 0,
@@ -444,64 +444,77 @@
   },
   {
    "nr": 12,
-   "text": "Selbst die härtesten Schläge im Test blieben klar unter der Gefahrengrenze.",
-   "start": 30.506,
-   "ende": 35.711,
+   "text": "Er braucht also gar keinen Helm.",
+   "start": 30.766,
+   "ende": 32.618,
    "woerter": [
     {
-     "w": "Selbst",
-     "start": 30.506,
-     "ende": 30.997
+     "w": "Er",
+     "start": 30.766,
+     "ende": 30.887
     },
     {
-     "w": "die",
-     "start": 31.127,
-     "ende": 31.287
+     "w": "braucht",
+     "start": 30.926,
+     "ende": 31.317
     },
     {
-     "w": "härtesten",
-     "start": 31.337,
-     "ende": 31.848
+     "w": "also",
+     "start": 31.377,
+     "ende": 31.627
     },
     {
-     "w": "Schläge",
-     "start": 31.898,
-     "ende": 32.288
+     "w": "gar",
+     "start": 31.688,
+     "ende": 31.838
+    },
+    {
+     "w": "keinen",
+     "start": 31.897,
+     "ende": 32.138
+    },
+    {
+     "w": "Helm.",
+     "start": 32.228,
+     "ende": 32.618
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Er hat einfach wenig im Kopf.",
+   "start": 32.968,
+   "ende": 34.83,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 32.968,
+     "ende": 33.089
+    },
+    {
+     "w": "hat",
+     "start": 33.128,
+     "ende": 33.278
+    },
+    {
+     "w": "einfach",
+     "start": 33.358,
+     "ende": 33.708
+    },
+    {
+     "w": "wenig",
+     "start": 33.789,
+     "ende": 34.179
     },
     {
      "w": "im",
-     "start": 32.328,
-     "ende": 32.408
+     "start": 34.219,
+     "ende": 34.299
     },
     {
-     "w": "Test",
-     "start": 32.488,
-     "ende": 32.788
-    },
-    {
-     "w": "blieben",
-     "start": 32.868,
-     "ende": 33.179
-    },
-    {
-     "w": "klar",
-     "start": 33.229,
-     "ende": 33.579
-    },
-    {
-     "w": "unter",
-     "start": 33.669,
-     "ende": 33.949
-    },
-    {
-     "w": "der",
-     "start": 33.999,
-     "ende": 34.129
-    },
-    {
-     "w": "Gefahrengrenze.",
-     "start": 34.19,
-     "ende": 35.711
+     "w": "Kopf.",
+     "start": 34.379,
+     "ende": 34.83
     }
    ]
   }

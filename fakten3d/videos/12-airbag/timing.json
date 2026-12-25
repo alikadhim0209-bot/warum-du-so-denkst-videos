@@ -1,5 +1,5 @@
 {
- "dauer": 29.174,
+ "dauer": 34.998,
  "saetze": [
   {
    "nr": 0,
@@ -474,6 +474,92 @@
      "w": "zurückprallen.",
      "start": 27.554,
      "ende": 28.624
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Der Airbag fängt dich also auf, weil er schlappmacht.",
+   "start": 28.824,
+   "ende": 31.837,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 28.824,
+     "ende": 29.014
+    },
+    {
+     "w": "Airbag",
+     "start": 29.074,
+     "ende": 29.404
+    },
+    {
+     "w": "fängt",
+     "start": 29.484,
+     "ende": 29.755
+    },
+    {
+     "w": "dich",
+     "start": 29.785,
+     "ende": 29.925
+    },
+    {
+     "w": "also",
+     "start": 29.985,
+     "ende": 30.205
+    },
+    {
+     "w": "auf,",
+     "start": 30.265,
+     "ende": 30.565
+    },
+    {
+     "w": "weil",
+     "start": 30.606,
+     "ende": 30.846
+    },
+    {
+     "w": "er",
+     "start": 30.946,
+     "ende": 31.056
+    },
+    {
+     "w": "schlappmacht.",
+     "start": 31.096,
+     "ende": 31.837
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "So, jetzt darfst du weiterblinzeln.",
+   "start": 32.227,
+   "ende": 34.448,
+   "woerter": [
+    {
+     "w": "So,",
+     "start": 32.227,
+     "ende": 32.547
+    },
+    {
+     "w": "jetzt",
+     "start": 32.627,
+     "ende": 32.897
+    },
+    {
+     "w": "darfst",
+     "start": 32.927,
+     "ende": 33.197
+    },
+    {
+     "w": "du",
+     "start": 33.227,
+     "ende": 33.288
+    },
+    {
+     "w": "weiterblinzeln.",
+     "start": 33.338,
+     "ende": 34.448
     }
    ]
   }

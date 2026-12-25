@@ -1,453 +1,452 @@
 {
- "vorlaeufig": true,
- "dauer": 30.862,
+ "dauer": 32.614,
  "saetze": [
   {
    "nr": 0,
    "text": "Diese Frau hängt nur an ihren Haaren.",
    "start": 0.12,
-   "ende": 2.31,
+   "ende": 2.468,
    "woerter": [
     {
      "w": "Diese",
      "start": 0.12,
-     "ende": 0.446
+     "ende": 0.495
     },
     {
      "w": "Frau",
-     "start": 0.471,
-     "ende": 0.743
+     "start": 0.54,
+     "ende": 0.835
     },
     {
      "w": "hängt",
-     "start": 0.764,
-     "ende": 1.09
+     "start": 0.906,
+     "ende": 1.12
     },
     {
      "w": "nur",
-     "start": 1.115,
-     "ende": 1.332
+     "start": 1.192,
+     "ende": 1.468
     },
     {
      "w": "an",
-     "start": 1.349,
-     "ende": 1.512
+     "start": 1.522,
+     "ende": 1.629
     },
     {
      "w": "ihren",
-     "start": 1.524,
-     "ende": 1.85
+     "start": 1.701,
+     "ende": 1.924
     },
     {
      "w": "Haaren.",
-     "start": 1.875,
-     "ende": 2.31
+     "start": 1.968,
+     "ende": 2.468
     }
    ]
   },
   {
    "nr": 1,
    "text": "Warum reißt da nichts?",
-   "start": 2.593,
-   "ende": 3.906,
+   "start": 2.638,
+   "ende": 3.88,
    "woerter": [
     {
      "w": "Warum",
-     "start": 2.593,
-     "ende": 2.919
+     "start": 2.638,
+     "ende": 2.951
     },
     {
      "w": "reißt",
-     "start": 2.944,
-     "ende": 3.27
+     "start": 3.022,
+     "ende": 3.282
     },
     {
      "w": "da",
-     "start": 3.295,
-     "ende": 3.458
+     "start": 3.308,
+     "ende": 3.371
     },
     {
      "w": "nichts?",
-     "start": 3.47,
-     "ende": 3.906
+     "start": 3.442,
+     "ende": 3.88
     }
    ]
   },
   {
    "nr": 2,
    "text": "Ein Haar trägt bis zu hundert Gramm, eine ganze Tafel Schokolade.",
-   "start": 4.188,
-   "ende": 8.12,
+   "start": 4.049,
+   "ende": 7.604,
    "woerter": [
     {
      "w": "Ein",
-     "start": 4.188,
-     "ende": 4.406
+     "start": 4.049,
+     "ende": 4.192
     },
     {
      "w": "Haar",
-     "start": 4.422,
-     "ende": 4.695
+     "start": 4.264,
+     "ende": 4.434
     },
     {
      "w": "trägt",
-     "start": 4.715,
-     "ende": 5.041
+     "start": 4.505,
+     "ende": 4.782
     },
     {
      "w": "bis",
-     "start": 5.066,
-     "ende": 5.284
+     "start": 4.826,
+     "ende": 4.987
     },
     {
      "w": "zu",
-     "start": 5.3,
-     "ende": 5.463
+     "start": 5.058,
+     "ende": 5.148
     },
     {
      "w": "hundert",
-     "start": 5.476,
-     "ende": 5.911
+     "start": 5.192,
+     "ende": 5.488
     },
     {
      "w": "Gramm,",
-     "start": 5.944,
-     "ende": 6.324
+     "start": 5.541,
+     "ende": 5.916
     },
     {
      "w": "eine",
-     "start": 6.473,
-     "ende": 6.745
+     "start": 5.961,
+     "ende": 6.148
     },
     {
      "w": "ganze",
-     "start": 6.766,
-     "ende": 7.092
+     "start": 6.193,
+     "ende": 6.47
     },
     {
      "w": "Tafel",
-     "start": 7.117,
-     "ende": 7.443
+     "start": 6.515,
+     "ende": 6.836
     },
     {
      "w": "Schokolade.",
-     "start": 7.468,
-     "ende": 8.12
+     "start": 6.872,
+     "ende": 7.604
     }
    ]
   },
   {
    "nr": 3,
    "text": "Denn innen liegen Keratinfasern, gebündelt wie im Seil.",
-   "start": 8.42,
-   "ende": 11.791,
+   "start": 7.827,
+   "ende": 11.622,
    "woerter": [
     {
      "w": "Denn",
-     "start": 8.42,
-     "ende": 8.692
+     "start": 7.827,
+     "ende": 8.015
     },
     {
      "w": "innen",
-     "start": 8.712,
-     "ende": 9.038
+     "start": 8.095,
+     "ende": 8.381
     },
     {
      "w": "liegen",
-     "start": 9.063,
-     "ende": 9.444
+     "start": 8.452,
+     "ende": 8.685
     },
     {
      "w": "Keratinfasern,",
-     "start": 9.473,
-     "ende": 10.289
+     "start": 8.756,
+     "ende": 9.855
     },
     {
      "w": "gebündelt",
-     "start": 10.47,
-     "ende": 11.014
+     "start": 9.89,
+     "ende": 10.471
     },
     {
      "w": "wie",
-     "start": 11.055,
-     "ende": 11.273
+     "start": 10.551,
+     "ende": 10.855
     },
     {
      "w": "im",
-     "start": 11.289,
-     "ende": 11.452
+     "start": 10.971,
+     "ende": 11.132
     },
     {
      "w": "Seil.",
-     "start": 11.465,
-     "ende": 11.791
+     "start": 11.212,
+     "ende": 11.622
     }
    ]
   },
   {
    "nr": 4,
    "text": "Stell dir vor, alle hunderttausend Haare ziehen mit: Rechnerisch wären das zehn Tonnen.",
-   "start": 12.066,
-   "ende": 17.421,
+   "start": 11.828,
+   "ende": 17.543,
    "woerter": [
     {
      "w": "Stell",
-     "start": 12.066,
-     "ende": 12.392
+     "start": 11.828,
+     "ende": 12.069
     },
     {
      "w": "dir",
-     "start": 12.417,
-     "ende": 12.634
+     "start": 12.096,
+     "ende": 12.194
     },
     {
      "w": "vor,",
-     "start": 12.651,
-     "ende": 12.923
+     "start": 12.23,
+     "ende": 12.56
     },
     {
      "w": "alle",
-     "start": 13.063,
-     "ende": 13.335
+     "start": 12.676,
+     "ende": 12.926
     },
     {
      "w": "hunderttausend",
-     "start": 13.356,
-     "ende": 14.172
+     "start": 12.971,
+     "ende": 13.695
     },
     {
      "w": "Haare",
-     "start": 14.233,
-     "ende": 14.559
+     "start": 13.766,
+     "ende": 14.141
     },
     {
      "w": "ziehen",
-     "start": 14.584,
-     "ende": 14.965
+     "start": 14.212,
+     "ende": 14.481
     },
     {
      "w": "mit:",
-     "start": 14.994,
-     "ende": 15.266
+     "start": 14.561,
+     "ende": 14.954
     },
     {
      "w": "Rechnerisch",
-     "start": 15.406,
-     "ende": 16.059
+     "start": 15.177,
+     "ende": 15.855
     },
     {
      "w": "wären",
-     "start": 16.108,
-     "ende": 16.434
+     "start": 15.972,
+     "ende": 16.328
     },
     {
      "w": "das",
-     "start": 16.459,
-     "ende": 16.677
+     "start": 16.365,
+     "ende": 16.535
     },
     {
      "w": "zehn",
-     "start": 16.693,
-     "ende": 16.965
+     "start": 16.65,
+     "ende": 16.945
     },
     {
      "w": "Tonnen.",
-     "start": 16.986,
-     "ende": 17.421
+     "start": 17.025,
+     "ende": 17.543
     }
    ]
   },
   {
    "nr": 5,
    "text": "Aber die Wurzel gibt oft früher nach.",
-   "start": 17.704,
-   "ende": 19.902,
+   "start": 17.766,
+   "ende": 20.83,
    "woerter": [
     {
      "w": "Aber",
-     "start": 17.704,
-     "ende": 17.976
+     "start": 17.766,
+     "ende": 18.231
     },
     {
      "w": "die",
-     "start": 17.996,
-     "ende": 18.214
+     "start": 18.347,
+     "ende": 18.49
     },
     {
      "w": "Wurzel",
-     "start": 18.23,
-     "ende": 18.611
+     "start": 18.543,
+     "ende": 19.07
     },
     {
      "w": "gibt",
-     "start": 18.64,
-     "ende": 18.912
+     "start": 19.151,
+     "ende": 19.418
     },
     {
      "w": "oft",
-     "start": 18.932,
-     "ende": 19.15
+     "start": 19.535,
+     "ende": 19.838
     },
     {
      "w": "früher",
-     "start": 19.166,
-     "ende": 19.547
+     "start": 19.918,
+     "ende": 20.329
     },
     {
      "w": "nach.",
-     "start": 19.576,
-     "ende": 19.902
+     "start": 20.401,
+     "ende": 20.83
     }
    ]
   },
   {
    "nr": 6,
    "text": "Deshalb wird der Zopf an einem Ring befestigt, und die ganze Kopfhaut trägt mit.",
-   "start": 20.177,
-   "ende": 25.015,
+   "start": 20.91,
+   "ende": 26.447,
    "woerter": [
     {
      "w": "Deshalb",
-     "start": 20.177,
-     "ende": 20.612
+     "start": 20.91,
+     "ende": 21.455
     },
     {
      "w": "wird",
-     "start": 20.645,
-     "ende": 20.917
+     "start": 21.571,
+     "ende": 21.803
     },
     {
      "w": "der",
-     "start": 20.937,
-     "ende": 21.155
+     "start": 21.83,
+     "ende": 21.928
     },
     {
      "w": "Zopf",
-     "start": 21.171,
-     "ende": 21.443
+     "start": 21.999,
+     "ende": 22.312
     },
     {
      "w": "an",
-     "start": 21.464,
-     "ende": 21.627
+     "start": 22.402,
+     "ende": 22.491
     },
     {
      "w": "einem",
-     "start": 21.639,
-     "ende": 21.965
+     "start": 22.562,
+     "ende": 22.777
     },
     {
      "w": "Ring",
-     "start": 21.99,
-     "ende": 22.262
+     "start": 22.892,
+     "ende": 23.107
     },
     {
      "w": "befestigt,",
-     "start": 22.283,
-     "ende": 22.881
+     "start": 23.178,
+     "ende": 24.027
     },
     {
      "w": "und",
-     "start": 23.046,
-     "ende": 23.264
+     "start": 24.268,
+     "ende": 24.402
     },
     {
      "w": "die",
-     "start": 23.28,
-     "ende": 23.498
+     "start": 24.438,
+     "ende": 24.527
     },
     {
      "w": "ganze",
-     "start": 23.514,
-     "ende": 23.84
+     "start": 24.572,
+     "ende": 24.902
     },
     {
      "w": "Kopfhaut",
-     "start": 23.865,
-     "ende": 24.355
+     "start": 24.955,
+     "ende": 25.545
     },
     {
      "w": "trägt",
-     "start": 24.392,
-     "ende": 24.718
+     "start": 25.635,
+     "ende": 26.018
     },
     {
      "w": "mit.",
-     "start": 24.743,
-     "ende": 25.015
+     "start": 26.09,
+     "ende": 26.447
     }
    ]
   },
   {
    "nr": 7,
    "text": "Rapunzel war schlauer: Bei Grimm wickelt sie den Zopf zuerst um einen Fensterhaken.",
-   "start": 25.285,
-   "ende": 30.262,
+   "start": 26.67,
+   "ende": 32.064,
    "woerter": [
     {
      "w": "Rapunzel",
-     "start": 25.285,
-     "ende": 25.775
+     "start": 26.67,
+     "ende": 27.197
     },
     {
      "w": "war",
-     "start": 25.812,
-     "ende": 26.029
+     "start": 27.251,
+     "ende": 27.367
     },
     {
      "w": "schlauer:",
-     "start": 26.046,
-     "ende": 26.59
+     "start": 27.402,
+     "ende": 27.938
     },
     {
      "w": "Bei",
-     "start": 26.751,
-     "ende": 26.968
+     "start": 28.108,
+     "ende": 28.286
     },
     {
      "w": "Grimm",
-     "start": 26.985,
-     "ende": 27.311
+     "start": 28.358,
+     "ende": 28.662
     },
     {
      "w": "wickelt",
-     "start": 27.336,
-     "ende": 27.771
+     "start": 28.742,
+     "ende": 29.082
     },
     {
      "w": "sie",
-     "start": 27.804,
-     "ende": 28.021
+     "start": 29.117,
+     "ende": 29.233
     },
     {
      "w": "den",
-     "start": 28.038,
-     "ende": 28.255
+     "start": 29.278,
+     "ende": 29.421
     },
     {
      "w": "Zopf",
-     "start": 28.272,
-     "ende": 28.544
+     "start": 29.492,
+     "ende": 29.769
     },
     {
      "w": "zuerst",
-     "start": 28.564,
-     "ende": 28.945
+     "start": 29.885,
+     "ende": 30.358
     },
     {
      "w": "um",
-     "start": 28.974,
-     "ende": 29.137
+     "start": 30.43,
+     "ende": 30.502
     },
     {
      "w": "einen",
-     "start": 29.149,
-     "ende": 29.475
+     "start": 30.573,
+     "ende": 30.796
     },
     {
      "w": "Fensterhaken.",
-     "start": 29.5,
-     "ende": 30.262
+     "start": 30.868,
+     "ende": 32.064
     }
    ]
   }

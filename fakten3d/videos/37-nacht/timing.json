@@ -1,458 +1,457 @@
 {
- "vorlaeufig": true,
- "dauer": 29.891,
+ "dauer": 31.679,
  "saetze": [
   {
    "nr": 0,
    "text": "Dieser Mann rennt vor der Nacht davon.",
    "start": 0.12,
-   "ende": 2.373,
+   "ende": 2.494,
    "woerter": [
     {
      "w": "Dieser",
      "start": 0.12,
-     "ende": 0.501
+     "ende": 0.459
     },
     {
      "w": "Mann",
-     "start": 0.53,
-     "ende": 0.802
+     "start": 0.509,
+     "ende": 0.698
     },
     {
      "w": "rennt",
-     "start": 0.822,
-     "ende": 1.148
+     "start": 0.828,
+     "ende": 1.098
     },
     {
      "w": "vor",
-     "start": 1.173,
-     "ende": 1.391
+     "start": 1.157,
+     "ende": 1.327
     },
     {
      "w": "der",
-     "start": 1.407,
-     "ende": 1.625
+     "start": 1.377,
+     "ende": 1.477
     },
     {
      "w": "Nacht",
-     "start": 1.641,
-     "ende": 1.967
+     "start": 1.526,
+     "ende": 1.825
     },
     {
      "w": "davon.",
-     "start": 1.992,
-     "ende": 2.373
+     "start": 1.925,
+     "ende": 2.494
     }
    ]
   },
   {
    "nr": 1,
    "text": "In Berlin fehlen ihm rund tausend Kilometer pro Stunde.",
-   "start": 2.651,
-   "ende": 5.895,
+   "start": 2.723,
+   "ende": 6.264,
    "woerter": [
     {
      "w": "In",
-     "start": 2.651,
-     "ende": 2.815
+     "start": 2.723,
+     "ende": 2.863
     },
     {
      "w": "Berlin",
-     "start": 2.827,
-     "ende": 3.208
+     "start": 2.922,
+     "ende": 3.272
     },
     {
      "w": "fehlen",
-     "start": 3.236,
-     "ende": 3.617
+     "start": 3.352,
+     "ende": 3.641
     },
     {
      "w": "ihm",
-     "start": 3.646,
-     "ende": 3.864
+     "start": 3.721,
+     "ende": 3.85
     },
     {
      "w": "rund",
-     "start": 3.88,
-     "ende": 4.152
+     "start": 3.94,
+     "ende": 4.149
     },
     {
      "w": "tausend",
-     "start": 4.173,
-     "ende": 4.608
+     "start": 4.279,
+     "ende": 4.758
     },
     {
      "w": "Kilometer",
-     "start": 4.641,
-     "ende": 5.185
+     "start": 4.818,
+     "ende": 5.386
     },
     {
      "w": "pro",
-     "start": 5.226,
-     "ende": 5.443
+     "start": 5.446,
+     "ende": 5.605
     },
     {
      "w": "Stunde.",
-     "start": 5.46,
-     "ende": 5.895
+     "start": 5.666,
+     "ende": 6.264
     }
    ]
   },
   {
    "nr": 2,
    "text": "Denn so schnell dreht die Erde die Stadt in den Schatten.",
-   "start": 6.178,
-   "ende": 9.53,
+   "start": 6.533,
+   "ende": 9.536,
    "woerter": [
     {
      "w": "Denn",
-     "start": 6.178,
-     "ende": 6.45
+     "start": 6.533,
+     "ende": 6.733
     },
     {
      "w": "so",
-     "start": 6.47,
-     "ende": 6.633
+     "start": 6.773,
+     "ende": 6.892
     },
     {
      "w": "schnell",
-     "start": 6.646,
-     "ende": 7.081
+     "start": 6.942,
+     "ende": 7.301
     },
     {
      "w": "dreht",
-     "start": 7.114,
-     "ende": 7.44
+     "start": 7.381,
+     "ende": 7.701
     },
     {
      "w": "die",
-     "start": 7.465,
-     "ende": 7.682
+     "start": 7.8,
+     "ende": 7.91
     },
     {
      "w": "Erde",
-     "start": 7.699,
-     "ende": 7.971
+     "start": 7.97,
+     "ende": 8.229
     },
     {
      "w": "die",
-     "start": 7.991,
-     "ende": 8.209
+     "start": 8.289,
+     "ende": 8.398
     },
     {
      "w": "Stadt",
-     "start": 8.225,
-     "ende": 8.551
+     "start": 8.439,
+     "ende": 8.708
     },
     {
      "w": "in",
-     "start": 8.576,
-     "ende": 8.739
+     "start": 8.768,
+     "ende": 8.848
     },
     {
      "w": "den",
-     "start": 8.752,
-     "ende": 8.969
+     "start": 8.878,
+     "ende": 8.997
     },
     {
      "w": "Schatten.",
-     "start": 8.986,
-     "ende": 9.53
+     "start": 9.047,
+     "ende": 9.536
     }
    ]
   },
   {
    "nr": 3,
    "text": "Aber Richtung Pol werden die Kreise kleiner, deshalb schrumpft das Tempo.",
-   "start": 9.821,
-   "ende": 14.241,
+   "start": 9.805,
+   "ende": 15.121,
    "woerter": [
     {
      "w": "Aber",
-     "start": 9.821,
-     "ende": 10.093
+     "start": 9.805,
+     "ende": 10.224
     },
     {
      "w": "Richtung",
-     "start": 10.113,
-     "ende": 10.603
+     "start": 10.393,
+     "ende": 10.782
     },
     {
      "w": "Pol",
-     "start": 10.64,
-     "ende": 10.857
+     "start": 10.832,
+     "ende": 11.202
     },
     {
      "w": "werden",
-     "start": 10.874,
-     "ende": 11.254
+     "start": 11.331,
+     "ende": 11.69
     },
     {
      "w": "die",
-     "start": 11.283,
-     "ende": 11.501
+     "start": 11.73,
+     "ende": 11.84
     },
     {
      "w": "Kreise",
-     "start": 11.517,
-     "ende": 11.898
+     "start": 11.89,
+     "ende": 12.279
     },
     {
      "w": "kleiner,",
-     "start": 11.927,
-     "ende": 12.416
+     "start": 12.329,
+     "ende": 12.867
     },
     {
      "w": "deshalb",
-     "start": 12.573,
-     "ende": 13.008
+     "start": 12.946,
+     "ende": 13.465
     },
     {
      "w": "schrumpft",
-     "start": 13.041,
-     "ende": 13.585
+     "start": 13.595,
+     "ende": 14.164
     },
     {
      "w": "das",
-     "start": 13.626,
-     "ende": 13.844
+     "start": 14.294,
+     "ende": 14.513
     },
     {
      "w": "Tempo.",
-     "start": 13.86,
-     "ende": 14.241
+     "start": 14.593,
+     "ende": 15.121
     }
    ]
   },
   {
    "nr": 4,
    "text": "Bei Stockholm hält ein Passagierjet nach Westen mit.",
-   "start": 14.52,
-   "ende": 17.6,
+   "start": 15.37,
+   "ende": 19.24,
    "woerter": [
     {
      "w": "Bei",
-     "start": 14.52,
-     "ende": 14.737
+     "start": 15.37,
+     "ende": 15.519
     },
     {
      "w": "Stockholm",
-     "start": 14.754,
-     "ende": 15.298
+     "start": 15.56,
+     "ende": 16.108
     },
     {
      "w": "hält",
-     "start": 15.339,
-     "ende": 15.611
+     "start": 16.238,
+     "ende": 16.527
     },
     {
      "w": "ein",
-     "start": 15.631,
-     "ende": 15.849
+     "start": 16.607,
+     "ende": 16.776
     },
     {
      "w": "Passagierjet",
-     "start": 15.865,
-     "ende": 16.572
+     "start": 16.866,
+     "ende": 17.794
     },
     {
      "w": "nach",
-     "start": 16.626,
-     "ende": 16.898
+     "start": 17.923,
+     "ende": 18.243
     },
     {
      "w": "Westen",
-     "start": 16.918,
-     "ende": 17.299
+     "start": 18.332,
+     "ende": 18.801
     },
     {
      "w": "mit.",
-     "start": 17.328,
-     "ende": 17.6
+     "start": 18.831,
+     "ende": 19.24
     }
    ]
   },
   {
    "nr": 5,
    "text": "Stell dir vor, du stehst knapp zwanzig Kilometer vor dem Nordpol: Da reicht ein Spaziergang.",
-   "start": 17.87,
-   "ende": 23.497,
+   "start": 19.509,
+   "ende": 25.414,
    "woerter": [
     {
      "w": "Stell",
-     "start": 17.87,
-     "ende": 18.196
+     "start": 19.509,
+     "ende": 19.799
     },
     {
      "w": "dir",
-     "start": 18.221,
-     "ende": 18.439
+     "start": 19.829,
+     "ende": 19.938
     },
     {
      "w": "vor,",
-     "start": 18.455,
-     "ende": 18.727
+     "start": 19.978,
+     "ende": 20.277
     },
     {
      "w": "du",
-     "start": 18.868,
-     "ende": 19.031
+     "start": 20.307,
+     "ende": 20.427
     },
     {
      "w": "stehst",
-     "start": 19.043,
-     "ende": 19.424
+     "start": 20.477,
+     "ende": 20.786
     },
     {
      "w": "knapp",
-     "start": 19.453,
-     "ende": 19.779
+     "start": 20.846,
+     "ende": 21.165
     },
     {
      "w": "zwanzig",
-     "start": 19.804,
-     "ende": 20.239
+     "start": 21.255,
+     "ende": 21.833
     },
     {
      "w": "Kilometer",
-     "start": 20.272,
-     "ende": 20.816
+     "start": 21.873,
+     "ende": 22.482
     },
     {
      "w": "vor",
-     "start": 20.857,
-     "ende": 21.074
+     "start": 22.542,
+     "ende": 22.731
     },
     {
      "w": "dem",
-     "start": 21.091,
-     "ende": 21.308
+     "start": 22.761,
+     "ende": 22.891
     },
     {
      "w": "Nordpol:",
-     "start": 21.325,
-     "ende": 21.814
+     "start": 22.94,
+     "ende": 23.678
     },
     {
      "w": "Da",
-     "start": 21.971,
-     "ende": 22.134
+     "start": 23.948,
+     "ende": 24.077
     },
     {
      "w": "reicht",
-     "start": 22.147,
-     "ende": 22.527
+     "start": 24.137,
+     "ende": 24.416
     },
     {
      "w": "ein",
-     "start": 22.556,
-     "ende": 22.774
+     "start": 24.477,
+     "ende": 24.566
     },
     {
      "w": "Spaziergang.",
-     "start": 22.79,
-     "ende": 23.497
+     "start": 24.606,
+     "ende": 25.414
     }
    ]
   },
   {
    "nr": 6,
    "text": "Nur geht die Sonne dort für rund ein halbes Jahr unter.",
-   "start": 23.801,
-   "ende": 27.048,
+   "start": 25.684,
+   "ende": 28.616,
    "woerter": [
     {
      "w": "Nur",
-     "start": 23.801,
-     "ende": 24.018
+     "start": 25.684,
+     "ende": 25.863
     },
     {
      "w": "geht",
-     "start": 24.035,
-     "ende": 24.307
+     "start": 25.903,
+     "ende": 26.072
     },
     {
      "w": "die",
-     "start": 24.327,
-     "ende": 24.545
+     "start": 26.102,
+     "ende": 26.202
     },
     {
      "w": "Sonne",
-     "start": 24.561,
-     "ende": 24.887
+     "start": 26.242,
+     "ende": 26.511
     },
     {
      "w": "dort",
-     "start": 24.912,
-     "ende": 25.184
+     "start": 26.561,
+     "ende": 26.8
     },
     {
      "w": "für",
-     "start": 25.205,
-     "ende": 25.422
+     "start": 26.861,
+     "ende": 27.04
     },
     {
      "w": "rund",
-     "start": 25.439,
-     "ende": 25.711
+     "start": 27.069,
+     "ende": 27.289
     },
     {
      "w": "ein",
-     "start": 25.731,
-     "ende": 25.949
+     "start": 27.349,
+     "ende": 27.449
     },
     {
      "w": "halbes",
-     "start": 25.965,
-     "ende": 26.346
+     "start": 27.508,
+     "ende": 27.837
     },
     {
      "w": "Jahr",
-     "start": 26.375,
-     "ende": 26.647
+     "start": 27.917,
+     "ende": 28.067
     },
     {
      "w": "unter.",
-     "start": 26.667,
-     "ende": 27.048
+     "start": 28.157,
+     "ende": 28.616
     }
    ]
   },
   {
    "nr": 7,
    "text": "Dann hilft auch kein Rennen mehr.",
-   "start": 27.327,
-   "ende": 29.291,
+   "start": 28.845,
+   "ende": 31.129,
    "woerter": [
     {
      "w": "Dann",
-     "start": 27.327,
-     "ende": 27.599
+     "start": 28.845,
+     "ende": 29.184
     },
     {
      "w": "hilft",
-     "start": 27.619,
-     "ende": 27.945
+     "start": 29.314,
+     "ende": 29.693
     },
     {
      "w": "auch",
-     "start": 27.97,
-     "ende": 28.242
+     "start": 29.753,
+     "ende": 29.952
     },
     {
      "w": "kein",
-     "start": 28.263,
-     "ende": 28.535
+     "start": 30.002,
+     "ende": 30.262
     },
     {
      "w": "Rennen",
-     "start": 28.555,
-     "ende": 28.936
+     "start": 30.351,
+     "ende": 30.65
     },
     {
      "w": "mehr.",
-     "start": 28.965,
-     "ende": 29.291
+     "start": 30.71,
+     "ende": 31.129
     }
    ]
   }

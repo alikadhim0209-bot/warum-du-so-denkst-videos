@@ -1,458 +1,457 @@
 {
- "vorlaeufig": true,
- "dauer": 31.884,
+ "dauer": 31.66,
  "saetze": [
   {
    "nr": 0,
    "text": "Ärzte suchen Krebs und finden eine Erbse.",
    "start": 0.12,
-   "ende": 2.548,
+   "ende": 2.852,
    "woerter": [
     {
      "w": "Ärzte",
      "start": 0.12,
-     "ende": 0.446
+     "ende": 0.563
     },
     {
      "w": "suchen",
-     "start": 0.471,
-     "ende": 0.852
+     "start": 0.618,
+     "ende": 0.941
     },
     {
      "w": "Krebs",
-     "start": 0.881,
-     "ende": 1.207
+     "start": 0.997,
+     "ende": 1.393
     },
     {
      "w": "und",
-     "start": 1.232,
-     "ende": 1.449
+     "start": 1.513,
+     "ende": 1.643
     },
     {
      "w": "finden",
-     "start": 1.466,
-     "ende": 1.846
+     "start": 1.717,
+     "ende": 2.021
     },
     {
      "w": "eine",
-     "start": 1.875,
-     "ende": 2.147
+     "start": 2.095,
+     "ende": 2.261
     },
     {
      "w": "Erbse.",
-     "start": 2.167,
-     "ende": 2.548
+     "start": 2.308,
+     "ende": 2.852
     }
    ]
   },
   {
    "nr": 1,
    "text": "Sie keimt, mitten in der Lunge eines Mannes.",
-   "start": 2.827,
-   "ende": 5.547,
+   "start": 3.064,
+   "ende": 5.722,
    "woerter": [
     {
      "w": "Sie",
-     "start": 2.827,
-     "ende": 3.045
+     "start": 3.064,
+     "ende": 3.23
     },
     {
      "w": "keimt,",
-     "start": 3.061,
-     "ende": 3.442
+     "start": 3.285,
+     "ende": 3.747
     },
     {
      "w": "mitten",
-     "start": 3.591,
-     "ende": 3.971
+     "start": 3.867,
+     "ende": 4.227
     },
     {
      "w": "in",
-     "start": 4.0,
-     "ende": 4.163
+     "start": 4.3,
+     "ende": 4.384
     },
     {
      "w": "der",
-     "start": 4.176,
-     "ende": 4.393
+     "start": 4.43,
+     "ende": 4.55
     },
     {
      "w": "Lunge",
-     "start": 4.41,
-     "ende": 4.736
+     "start": 4.596,
+     "ende": 4.836
     },
     {
      "w": "eines",
-     "start": 4.761,
-     "ende": 5.087
+     "start": 4.882,
+     "ende": 5.131
     },
     {
      "w": "Mannes.",
-     "start": 5.112,
-     "ende": 5.547
+     "start": 5.215,
+     "ende": 5.722
     }
    ]
   },
   {
    "nr": 2,
    "text": "Er hat sie vermutlich eingeatmet.",
-   "start": 5.83,
-   "ende": 7.769,
+   "start": 5.934,
+   "ende": 7.697,
    "woerter": [
     {
      "w": "Er",
-     "start": 5.83,
-     "ende": 5.993
+     "start": 5.934,
+     "ende": 6.036
     },
     {
      "w": "hat",
-     "start": 6.005,
-     "ende": 6.223
+     "start": 6.072,
+     "ende": 6.192
     },
     {
      "w": "sie",
-     "start": 6.239,
-     "ende": 6.457
+     "start": 6.23,
+     "ende": 6.331
     },
     {
      "w": "vermutlich",
-     "start": 6.473,
-     "ende": 7.071
+     "start": 6.378,
+     "ende": 6.866
     },
     {
      "w": "eingeatmet.",
-     "start": 7.117,
-     "ende": 7.769
+     "start": 6.922,
+     "ende": 7.697
     }
    ]
   },
   {
    "nr": 3,
    "text": "In der Lunge ist es warm und feucht, deshalb wächst ein Trieb, gut einen Zentimeter lang.",
-   "start": 8.069,
-   "ende": 13.549,
+   "start": 7.946,
+   "ende": 13.17,
    "woerter": [
     {
      "w": "In",
-     "start": 8.069,
-     "ende": 8.232
+     "start": 7.946,
+     "ende": 8.066
     },
     {
      "w": "der",
-     "start": 8.244,
-     "ende": 8.462
+     "start": 8.103,
+     "ende": 8.196
     },
     {
      "w": "Lunge",
-     "start": 8.478,
-     "ende": 8.804
+     "start": 8.232,
+     "ende": 8.463
     },
     {
      "w": "ist",
-     "start": 8.829,
-     "ende": 9.047
+     "start": 8.509,
+     "ende": 8.657
     },
     {
      "w": "es",
-     "start": 9.063,
-     "ende": 9.226
+     "start": 8.712,
+     "ende": 8.786
     },
     {
      "w": "warm",
-     "start": 9.239,
-     "ende": 9.511
+     "start": 8.86,
+     "ende": 9.155
     },
     {
      "w": "und",
-     "start": 9.531,
-     "ende": 9.749
+     "start": 9.238,
+     "ende": 9.339
     },
     {
      "w": "feucht,",
-     "start": 9.765,
-     "ende": 10.2
+     "start": 9.413,
+     "ende": 9.903
     },
     {
      "w": "deshalb",
-     "start": 10.353,
-     "ende": 10.788
+     "start": 9.958,
+     "ende": 10.374
     },
     {
      "w": "wächst",
-     "start": 10.821,
-     "ende": 11.202
+     "start": 10.466,
+     "ende": 10.798
     },
     {
      "w": "ein",
-     "start": 11.231,
-     "ende": 11.448
+     "start": 10.872,
+     "ende": 10.982
     },
     {
      "w": "Trieb,",
-     "start": 11.465,
-     "ende": 11.845
+     "start": 11.056,
+     "ende": 11.463
     },
     {
      "w": "gut",
-     "start": 11.994,
-     "ende": 12.212
+     "start": 11.509,
+     "ende": 11.776
     },
     {
      "w": "einen",
-     "start": 12.228,
-     "ende": 12.554
+     "start": 11.868,
+     "ende": 12.192
     },
     {
      "w": "Zentimeter",
-     "start": 12.579,
-     "ende": 13.177
+     "start": 12.247,
+     "ende": 12.847
     },
     {
      "w": "lang.",
-     "start": 13.223,
-     "ende": 13.549
+     "start": 12.893,
+     "ende": 13.17
     }
    ]
   },
   {
    "nr": 4,
    "text": "Aber stell dir vor, du verschluckst einen Melonenkern: Im Magen wartet Säure, da keimt praktisch nichts.",
-   "start": 13.824,
-   "ende": 20.293,
+   "start": 13.289,
+   "ende": 20.451,
    "woerter": [
     {
      "w": "Aber",
-     "start": 13.824,
-     "ende": 14.096
+     "start": 13.289,
+     "ende": 13.502
     },
     {
      "w": "stell",
-     "start": 14.116,
-     "ende": 14.442
+     "start": 13.529,
+     "ende": 13.742
     },
     {
      "w": "dir",
-     "start": 14.467,
-     "ende": 14.685
+     "start": 13.779,
+     "ende": 13.889
     },
     {
      "w": "vor,",
-     "start": 14.701,
-     "ende": 14.973
+     "start": 13.936,
+     "ende": 14.268
     },
     {
      "w": "du",
-     "start": 15.114,
-     "ende": 15.277
+     "start": 14.314,
+     "ende": 14.434
     },
     {
      "w": "verschluckst",
-     "start": 15.289,
-     "ende": 15.996
+     "start": 14.49,
+     "ende": 14.96
     },
     {
      "w": "einen",
-     "start": 16.05,
-     "ende": 16.376
+     "start": 15.015,
+     "ende": 15.219
     },
     {
      "w": "Melonenkern:",
-     "start": 16.401,
-     "ende": 17.108
+     "start": 15.265,
+     "ende": 16.234
     },
     {
      "w": "Im",
-     "start": 17.281,
-     "ende": 17.444
+     "start": 16.482,
+     "ende": 16.64
     },
     {
      "w": "Magen",
-     "start": 17.457,
-     "ende": 17.783
+     "start": 16.668,
+     "ende": 17.092
     },
     {
      "w": "wartet",
-     "start": 17.808,
-     "ende": 18.188
+     "start": 17.175,
+     "ende": 17.655
     },
     {
      "w": "Säure,",
-     "start": 18.217,
-     "ende": 18.598
+     "start": 17.729,
+     "ende": 18.384
     },
     {
      "w": "da",
-     "start": 18.747,
-     "ende": 18.91
+     "start": 18.458,
+     "ende": 18.614
     },
     {
      "w": "keimt",
-     "start": 18.922,
-     "ende": 19.248
+     "start": 18.698,
+     "ende": 19.048
     },
     {
      "w": "praktisch",
-     "start": 19.273,
-     "ende": 19.817
+     "start": 19.141,
+     "ende": 19.713
     },
     {
      "w": "nichts.",
-     "start": 19.858,
-     "ende": 20.293
+     "start": 19.888,
+     "ende": 20.451
     }
    ]
   },
   {
    "nr": 5,
    "text": "Manche Tomatenkerne überstehen die ganze Reise trotzdem und sprießen im Klärwerk.",
-   "start": 20.576,
-   "ende": 25.332,
+   "start": 20.682,
+   "ende": 25.323,
    "woerter": [
     {
      "w": "Manche",
-     "start": 20.576,
-     "ende": 20.957
+     "start": 20.682,
+     "ende": 21.014
     },
     {
      "w": "Tomatenkerne",
-     "start": 20.986,
-     "ende": 21.693
+     "start": 21.069,
+     "ende": 21.863
     },
     {
      "w": "überstehen",
-     "start": 21.746,
-     "ende": 22.344
+     "start": 21.937,
+     "ende": 22.417
     },
     {
      "w": "die",
-     "start": 22.39,
-     "ende": 22.607
+     "start": 22.463,
+     "ende": 22.555
     },
     {
      "w": "ganze",
-     "start": 22.624,
-     "ende": 22.95
+     "start": 22.592,
+     "ende": 22.878
     },
     {
      "w": "Reise",
-     "start": 22.975,
-     "ende": 23.301
+     "start": 22.933,
+     "ende": 23.211
     },
     {
      "w": "trotzdem",
-     "start": 23.326,
-     "ende": 23.815
+     "start": 23.257,
+     "ende": 23.792
     },
     {
      "w": "und",
-     "start": 23.852,
-     "ende": 24.07
+     "start": 23.875,
+     "ende": 23.967
     },
     {
      "w": "sprießen",
-     "start": 24.086,
-     "ende": 24.576
+     "start": 24.004,
+     "ende": 24.484
     },
     {
      "w": "im",
-     "start": 24.613,
-     "ende": 24.776
+     "start": 24.53,
+     "ende": 24.604
     },
     {
      "w": "Klärwerk.",
-     "start": 24.788,
-     "ende": 25.332
+     "start": 24.678,
+     "ende": 25.323
     }
    ]
   },
   {
    "nr": 6,
    "text": "Dem Mann ging es danach besser.",
-   "start": 25.623,
-   "ende": 27.462,
+   "start": 25.554,
+   "ende": 27.215,
    "woerter": [
     {
      "w": "Dem",
-     "start": 25.623,
-     "ende": 25.841
+     "start": 25.554,
+     "ende": 25.776
     },
     {
      "w": "Mann",
-     "start": 25.857,
-     "ende": 26.129
+     "start": 25.804,
+     "ende": 26.006
     },
     {
      "w": "ging",
-     "start": 26.15,
-     "ende": 26.422
+     "start": 26.09,
+     "ende": 26.284
     },
     {
      "w": "es",
-     "start": 26.442,
-     "ende": 26.605
+     "start": 26.33,
+     "ende": 26.404
     },
     {
      "w": "danach",
-     "start": 26.618,
-     "ende": 26.998
+     "start": 26.45,
+     "ende": 26.708
     },
     {
      "w": "besser.",
-     "start": 27.027,
-     "ende": 27.462
+     "start": 26.754,
+     "ende": 27.215
     }
    ]
   },
   {
    "nr": 7,
    "text": "Er lachte sogar über sein Krankenhausessen: Es gab Erbsen.",
-   "start": 27.745,
-   "ende": 31.284,
+   "start": 27.428,
+   "ende": 31.11,
    "woerter": [
     {
      "w": "Er",
-     "start": 27.745,
-     "ende": 27.908
+     "start": 27.428,
+     "ende": 27.539
     },
     {
      "w": "lachte",
-     "start": 27.921,
-     "ende": 28.301
+     "start": 27.585,
+     "ende": 27.917
     },
     {
      "w": "sogar",
-     "start": 28.33,
-     "ende": 28.656
+     "start": 27.963,
+     "ende": 28.277
     },
     {
      "w": "über",
-     "start": 28.681,
-     "ende": 28.953
+     "start": 28.332,
+     "ende": 28.526
     },
     {
      "w": "sein",
-     "start": 28.974,
-     "ende": 29.246
+     "start": 28.563,
+     "ende": 28.711
     },
     {
      "w": "Krankenhausessen:",
-     "start": 29.266,
-     "ende": 30.245
+     "start": 28.766,
+     "ende": 29.855
     },
     {
      "w": "Es",
-     "start": 30.439,
-     "ende": 30.602
+     "start": 29.901,
+     "ende": 30.068
     },
     {
      "w": "gab",
-     "start": 30.615,
-     "ende": 30.832
+     "start": 30.141,
+     "ende": 30.335
     },
     {
      "w": "Erbsen.",
-     "start": 30.849,
-     "ende": 31.284
+     "start": 30.455,
+     "ende": 31.11
     }
    ]
   }

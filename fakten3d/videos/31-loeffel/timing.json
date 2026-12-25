@@ -1,474 +1,473 @@
 {
- "vorlaeufig": true,
- "dauer": 31.383,
+ "dauer": 31.671,
  "saetze": [
   {
    "nr": 0,
    "text": "Du saugst am Eislöffel, und nichts kommt.",
    "start": 0.12,
-   "ende": 2.668,
+   "ende": 2.463,
    "woerter": [
     {
      "w": "Du",
      "start": 0.12,
-     "ende": 0.283
+     "ende": 0.299
     },
     {
      "w": "saugst",
-     "start": 0.295,
-     "ende": 0.676
+     "start": 0.355,
+     "ende": 0.656
     },
     {
      "w": "am",
-     "start": 0.705,
-     "ende": 0.868
+     "start": 0.694,
+     "ende": 0.769
     },
     {
      "w": "Eislöffel,",
-     "start": 0.881,
-     "ende": 1.479
+     "start": 0.844,
+     "ende": 1.494
     },
     {
      "w": "und",
-     "start": 1.644,
-     "ende": 1.862
+     "start": 1.55,
+     "ende": 1.691
     },
     {
      "w": "nichts",
-     "start": 1.878,
-     "ende": 2.259
+     "start": 1.729,
+     "ende": 2.011
     },
     {
      "w": "kommt.",
-     "start": 2.288,
-     "ende": 2.668
+     "start": 2.058,
+     "ende": 2.463
     }
    ]
   },
   {
    "nr": 1,
    "text": "Dabei ist der Stiel vom alten McFlurry-Löffel hohl!",
-   "start": 2.947,
-   "ende": 5.964,
+   "start": 2.585,
+   "ende": 5.605,
    "woerter": [
     {
      "w": "Dabei",
-     "start": 2.947,
-     "ende": 3.273
+     "start": 2.585,
+     "ende": 2.943
     },
     {
      "w": "ist",
-     "start": 3.298,
-     "ende": 3.516
+     "start": 2.98,
+     "ende": 3.112
     },
     {
      "w": "der",
-     "start": 3.532,
-     "ende": 3.75
+     "start": 3.14,
+     "ende": 3.234
     },
     {
      "w": "Stiel",
-     "start": 3.766,
-     "ende": 4.092
+     "start": 3.281,
+     "ende": 3.545
     },
     {
      "w": "vom",
-     "start": 4.117,
-     "ende": 4.335
+     "start": 3.601,
+     "ende": 3.751
     },
     {
      "w": "alten",
-     "start": 4.351,
-     "ende": 4.677
+     "start": 3.827,
+     "ende": 4.09
     },
     {
      "w": "McFlurry-Löffel",
-     "start": 4.702,
-     "ende": 5.572
+     "start": 4.128,
+     "ende": 5.078
     },
     {
      "w": "hohl!",
-     "start": 5.638,
-     "ende": 5.964
+     "start": 5.153,
+     "ende": 5.605
     }
    ]
   },
   {
    "nr": 2,
    "text": "Er war nie ein Strohhalm.",
-   "start": 6.239,
-   "ende": 7.715,
+   "start": 5.84,
+   "ende": 7.233,
    "woerter": [
     {
      "w": "Er",
-     "start": 6.239,
-     "ende": 6.402
+     "start": 5.84,
+     "ende": 5.963
     },
     {
      "w": "war",
-     "start": 6.415,
-     "ende": 6.632
+     "start": 6.0,
+     "ende": 6.113
     },
     {
      "w": "nie",
-     "start": 6.649,
-     "ende": 6.866
+     "start": 6.169,
+     "ende": 6.329
     },
     {
      "w": "ein",
-     "start": 6.883,
-     "ende": 7.1
+     "start": 6.376,
+     "ende": 6.47
     },
     {
      "w": "Strohhalm.",
-     "start": 7.117,
-     "ende": 7.715
+     "start": 6.517,
+     "ende": 7.233
     }
    ]
   },
   {
    "nr": 3,
    "text": "Das eckige Loch passte auf die Rührmaschine.",
-   "start": 8.01,
-   "ende": 10.585,
+   "start": 7.355,
+   "ende": 9.99,
    "woerter": [
     {
      "w": "Das",
-     "start": 8.01,
-     "ende": 8.228
+     "start": 7.355,
+     "ende": 7.609
     },
     {
      "w": "eckige",
-     "start": 8.244,
-     "ende": 8.625
+     "start": 7.731,
+     "ende": 8.117
     },
     {
      "w": "Loch",
-     "start": 8.654,
-     "ende": 8.926
+     "start": 8.173,
+     "ende": 8.39
     },
     {
      "w": "passte",
-     "start": 8.946,
-     "ende": 9.327
+     "start": 8.474,
+     "ende": 8.851
     },
     {
      "w": "auf",
-     "start": 9.356,
-     "ende": 9.573
+     "start": 8.898,
+     "ende": 9.029
     },
     {
      "w": "die",
-     "start": 9.59,
-     "ende": 9.807
+     "start": 9.086,
+     "ende": 9.171
     },
     {
      "w": "Rührmaschine.",
-     "start": 9.824,
-     "ende": 10.585
+     "start": 9.218,
+     "ende": 9.99
     }
    ]
   },
   {
    "nr": 4,
    "text": "Stell dir vor, es wäre rund: Der Löffel könnte stehen bleiben.",
-   "start": 10.893,
-   "ende": 14.781,
+   "start": 10.112,
+   "ende": 13.414,
    "woerter": [
     {
      "w": "Stell",
-     "start": 10.893,
-     "ende": 11.219
+     "start": 10.112,
+     "ende": 10.366
     },
     {
      "w": "dir",
-     "start": 11.244,
-     "ende": 11.461
+     "start": 10.394,
+     "ende": 10.498
     },
     {
      "w": "vor,",
-     "start": 11.478,
-     "ende": 11.75
+     "start": 10.535,
+     "ende": 10.817
     },
     {
      "w": "es",
-     "start": 11.89,
-     "ende": 12.053
+     "start": 10.855,
+     "ende": 10.958
     },
     {
      "w": "wäre",
-     "start": 12.066,
-     "ende": 12.338
+     "start": 11.033,
+     "ende": 11.297
     },
     {
      "w": "rund:",
-     "start": 12.358,
-     "ende": 12.684
+     "start": 11.344,
+     "ende": 11.749
     },
     {
      "w": "Der",
-     "start": 12.829,
-     "ende": 13.047
+     "start": 11.871,
+     "ende": 12.031
     },
     {
      "w": "Löffel",
-     "start": 13.063,
-     "ende": 13.444
+     "start": 12.078,
+     "ende": 12.36
     },
     {
      "w": "könnte",
-     "start": 13.473,
-     "ende": 13.853
+     "start": 12.417,
+     "ende": 12.67
     },
     {
      "w": "stehen",
-     "start": 13.882,
-     "ende": 14.263
+     "start": 12.708,
+     "ende": 12.981
     },
     {
      "w": "bleiben.",
-     "start": 14.292,
-     "ende": 14.781
+     "start": 13.028,
+     "ende": 13.414
     }
    ]
   },
   {
    "nr": 5,
    "text": "Eckig drehte er mit und wirbelte Kekse durchs Eis.",
-   "start": 15.068,
-   "ende": 18.031,
+   "start": 13.649,
+   "ende": 16.97,
    "woerter": [
     {
      "w": "Eckig",
-     "start": 15.068,
-     "ende": 15.394
+     "start": 13.649,
+     "ende": 14.035
     },
     {
      "w": "drehte",
-     "start": 15.419,
-     "ende": 15.8
+     "start": 14.063,
+     "ende": 14.402
     },
     {
      "w": "er",
-     "start": 15.829,
-     "ende": 15.992
+     "start": 14.458,
+     "ende": 14.533
     },
     {
      "w": "mit",
-     "start": 16.004,
-     "ende": 16.222
+     "start": 14.59,
+     "ende": 14.778
     },
     {
      "w": "und",
-     "start": 16.238,
-     "ende": 16.456
+     "start": 14.9,
+     "ende": 15.032
     },
     {
      "w": "wirbelte",
-     "start": 16.472,
-     "ende": 16.962
+     "start": 15.117,
+     "ende": 15.568
     },
     {
      "w": "Kekse",
-     "start": 16.999,
-     "ende": 17.325
+     "start": 15.644,
+     "ende": 16.086
     },
     {
      "w": "durchs",
-     "start": 17.35,
-     "ende": 17.73
+     "start": 16.133,
+     "ende": 16.387
     },
     {
      "w": "Eis.",
-     "start": 17.759,
-     "ende": 18.031
+     "start": 16.509,
+     "ende": 16.97
     }
    ]
   },
   {
    "nr": 6,
    "text": "Aber einen festen Rührstab müsste man ständig putzen, deshalb rührte dein Löffel selbst.",
-   "start": 18.302,
-   "ende": 23.595,
+   "start": 17.225,
+   "ende": 22.521,
    "woerter": [
     {
      "w": "Aber",
-     "start": 18.302,
-     "ende": 18.574
+     "start": 17.225,
+     "ende": 17.478
     },
     {
      "w": "einen",
-     "start": 18.594,
-     "ende": 18.92
+     "start": 17.516,
+     "ende": 17.751
     },
     {
      "w": "festen",
-     "start": 18.945,
-     "ende": 19.326
+     "start": 17.827,
+     "ende": 18.203
     },
     {
      "w": "Rührstab",
-     "start": 19.355,
-     "ende": 19.844
+     "start": 18.278,
+     "ende": 18.89
     },
     {
      "w": "müsste",
-     "start": 19.881,
-     "ende": 20.262
+     "start": 18.965,
+     "ende": 19.238
     },
     {
      "w": "man",
-     "start": 20.291,
-     "ende": 20.508
+     "start": 19.285,
+     "ende": 19.435
     },
     {
      "w": "ständig",
-     "start": 20.525,
-     "ende": 20.96
+     "start": 19.473,
+     "ende": 19.868
     },
     {
      "w": "putzen,",
-     "start": 20.993,
-     "ende": 21.428
+     "start": 19.915,
+     "ende": 20.423
     },
     {
      "w": "deshalb",
-     "start": 21.581,
-     "ende": 22.016
+     "start": 20.498,
+     "ende": 20.931
     },
     {
      "w": "rührte",
-     "start": 22.049,
-     "ende": 22.429
+     "start": 21.016,
+     "ende": 21.345
     },
     {
      "w": "dein",
-     "start": 22.458,
-     "ende": 22.73
+     "start": 21.402,
+     "ende": 21.562
     },
     {
      "w": "Löffel",
-     "start": 22.751,
-     "ende": 23.131
+     "start": 21.637,
+     "ende": 21.919
     },
     {
      "w": "selbst.",
-     "start": 23.16,
-     "ende": 23.595
+     "start": 21.966,
+     "ende": 22.521
     }
    ]
   },
   {
    "nr": 7,
    "text": "Du hast mit einem Maschinenteil gegessen!",
-   "start": 23.878,
-   "ende": 26.294,
+   "start": 22.738,
+   "ende": 25.579,
    "woerter": [
     {
      "w": "Du",
-     "start": 23.878,
-     "ende": 24.041
+     "start": 22.738,
+     "ende": 22.992
     },
     {
      "w": "hast",
-     "start": 24.054,
-     "ende": 24.326
+     "start": 23.114,
+     "ende": 23.349
     },
     {
      "w": "mit",
-     "start": 24.346,
-     "ende": 24.564
+     "start": 23.425,
+     "ende": 23.575
     },
     {
      "w": "einem",
-     "start": 24.58,
-     "ende": 24.906
+     "start": 23.631,
+     "ende": 23.913
     },
     {
      "w": "Maschinenteil",
-     "start": 24.931,
-     "ende": 25.693
+     "start": 23.998,
+     "ende": 24.901
     },
     {
      "w": "gegessen!",
-     "start": 25.75,
-     "ende": 26.294
+     "start": 24.977,
+     "ende": 25.579
     }
    ]
   },
   {
    "nr": 8,
    "text": "In den USA gab es später Gratiseis.",
-   "start": 26.585,
-   "ende": 28.646,
+   "start": 25.701,
+   "ende": 29.192,
    "woerter": [
     {
      "w": "In",
-     "start": 26.585,
-     "ende": 26.748
+     "start": 25.701,
+     "ende": 25.87
     },
     {
      "w": "den",
-     "start": 26.761,
-     "ende": 26.978
+     "start": 25.908,
+     "ende": 26.096
     },
     {
      "w": "USA",
-     "start": 26.995,
-     "ende": 27.212
+     "start": 26.219,
+     "ende": 26.887
     },
     {
      "w": "gab",
-     "start": 27.229,
-     "ende": 27.446
+     "start": 27.009,
+     "ende": 27.263
     },
     {
      "w": "es",
-     "start": 27.463,
-     "ende": 27.626
+     "start": 27.338,
+     "ende": 27.395
     },
     {
      "w": "später",
-     "start": 27.638,
-     "ende": 28.019
+     "start": 27.423,
+     "ende": 27.903
     },
     {
      "w": "Gratiseis.",
-     "start": 28.048,
-     "ende": 28.646
+     "start": 28.025,
+     "ende": 29.192
     }
    ]
   },
   {
    "nr": 9,
    "text": "Für alle, die gesaugt hatten.",
-   "start": 28.941,
-   "ende": 30.783,
+   "start": 29.37,
+   "ende": 31.121,
    "woerter": [
     {
      "w": "Für",
-     "start": 28.941,
-     "ende": 29.159
+     "start": 29.37,
+     "ende": 29.558
     },
     {
      "w": "alle,",
-     "start": 29.175,
-     "ende": 29.501
+     "start": 29.587,
+     "ende": 29.926
     },
     {
      "w": "die",
-     "start": 29.646,
-     "ende": 29.864
+     "start": 29.973,
+     "ende": 30.114
     },
     {
      "w": "gesaugt",
-     "start": 29.88,
-     "ende": 30.315
+     "start": 30.161,
+     "ende": 30.603
     },
     {
      "w": "hatten.",
-     "start": 30.348,
-     "ende": 30.783
+     "start": 30.65,
+     "ende": 31.121
     }
    ]
   }

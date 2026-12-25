@@ -1,456 +1,455 @@
 {
- "vorlaeufig": true,
- "dauer": 32.673,
+ "dauer": 32.606,
  "saetze": [
   {
    "nr": 0,
    "text": "Dieser Klumpen stinkt.",
    "start": 0.12,
-   "ende": 1.433,
+   "ende": 1.228,
    "woerter": [
     {
      "w": "Dieser",
      "start": 0.12,
-     "ende": 0.501
+     "ende": 0.406
     },
     {
      "w": "Klumpen",
-     "start": 0.53,
-     "ende": 0.965
+     "start": 0.451,
+     "ende": 0.754
     },
     {
      "w": "stinkt.",
-     "start": 0.998,
-     "ende": 1.433
+     "start": 0.79,
+     "ende": 1.228
     }
    ]
   },
   {
    "nr": 1,
    "text": "Wert: rund anderthalb Millionen Dollar.",
-   "start": 1.716,
-   "ende": 4.143,
+   "start": 1.281,
+   "ende": 3.648,
    "woerter": [
     {
      "w": "Wert:",
-     "start": 1.716,
-     "ende": 2.042
+     "start": 1.281,
+     "ende": 1.674
     },
     {
      "w": "rund",
-     "start": 2.187,
-     "ende": 2.459
+     "start": 1.79,
+     "ende": 2.032
     },
     {
      "w": "anderthalb",
-     "start": 2.479,
-     "ende": 3.077
+     "start": 2.147,
+     "ende": 2.71
     },
     {
      "w": "Millionen",
-     "start": 3.123,
-     "ende": 3.667
+     "start": 2.764,
+     "ende": 3.228
     },
     {
      "w": "Dollar.",
-     "start": 3.708,
-     "ende": 4.143
+     "start": 3.272,
+     "ende": 3.648
     }
    ]
   },
   {
    "nr": 2,
    "text": "Fischer im Jemen holten ihn aus einem toten Pottwal.",
-   "start": 4.426,
-   "ende": 7.489,
+   "start": 3.888,
+   "ende": 7.175,
    "woerter": [
     {
      "w": "Fischer",
-     "start": 4.426,
-     "ende": 4.861
+     "start": 3.888,
+     "ende": 4.202
     },
     {
      "w": "im",
-     "start": 4.894,
-     "ende": 5.057
+     "start": 4.237,
+     "ende": 4.318
     },
     {
      "w": "Jemen",
-     "start": 5.069,
-     "ende": 5.395
+     "start": 4.398,
+     "ende": 4.746
     },
     {
      "w": "holten",
-     "start": 5.42,
-     "ende": 5.801
+     "start": 4.818,
+     "ende": 5.211
     },
     {
      "w": "ihn",
-     "start": 5.83,
-     "ende": 6.047
+     "start": 5.282,
+     "ende": 5.434
     },
     {
      "w": "aus",
-     "start": 6.064,
-     "ende": 6.281
+     "start": 5.488,
+     "ende": 5.675
     },
     {
      "w": "einem",
-     "start": 6.298,
-     "ende": 6.624
+     "start": 5.755,
+     "ende": 6.005
     },
     {
      "w": "toten",
-     "start": 6.649,
-     "ende": 6.975
+     "start": 6.077,
+     "ende": 6.443
     },
     {
      "w": "Pottwal.",
-     "start": 7.0,
-     "ende": 7.489
+     "start": 6.515,
+     "ende": 7.175
     }
    ]
   },
   {
    "nr": 3,
    "text": "Pottwale fressen Tintenfische, aber deren Schnäbel sind unverdaulich.",
-   "start": 7.776,
-   "ende": 11.934,
+   "start": 7.416,
+   "ende": 11.328,
    "woerter": [
     {
      "w": "Pottwale",
-     "start": 7.776,
-     "ende": 8.266
+     "start": 7.416,
+     "ende": 7.988
     },
     {
      "w": "fressen",
-     "start": 8.303,
-     "ende": 8.738
+     "start": 8.042,
+     "ende": 8.443
     },
     {
      "w": "Tintenfische,",
-     "start": 8.771,
-     "ende": 9.532
+     "start": 8.497,
+     "ende": 9.194
     },
     {
      "w": "aber",
-     "start": 9.71,
-     "ende": 9.982
+     "start": 9.229,
+     "ende": 9.426
     },
     {
      "w": "deren",
-     "start": 10.002,
-     "ende": 10.328
+     "start": 9.471,
+     "ende": 9.712
     },
     {
      "w": "Schnäbel",
-     "start": 10.353,
-     "ende": 10.843
+     "start": 9.748,
+     "ende": 10.203
     },
     {
      "w": "sind",
-     "start": 10.88,
-     "ende": 11.152
+     "start": 10.256,
+     "ende": 10.426
     },
     {
      "w": "unverdaulich.",
-     "start": 11.172,
-     "ende": 11.934
+     "start": 10.542,
+     "ende": 11.328
     }
    ]
   },
   {
    "nr": 4,
    "text": "Manche rutschen in den Darm, deshalb entsteht dort wohl eine wachsige Schutzmasse: Ambra.",
-   "start": 12.241,
-   "ende": 17.717,
+   "start": 11.552,
+   "ende": 17.151,
    "woerter": [
     {
      "w": "Manche",
-     "start": 12.241,
-     "ende": 12.622
+     "start": 11.552,
+     "ende": 11.873
     },
     {
      "w": "rutschen",
-     "start": 12.651,
-     "ende": 13.14
+     "start": 11.926,
+     "ende": 12.265
     },
     {
      "w": "in",
-     "start": 13.177,
-     "ende": 13.34
+     "start": 12.31,
+     "ende": 12.382
     },
     {
      "w": "den",
-     "start": 13.353,
-     "ende": 13.57
+     "start": 12.418,
+     "ende": 12.515
     },
     {
      "w": "Darm,",
-     "start": 13.587,
-     "ende": 13.913
+     "start": 12.569,
+     "ende": 13.069
     },
     {
      "w": "deshalb",
-     "start": 14.058,
-     "ende": 14.493
+     "start": 13.275,
+     "ende": 13.73
     },
     {
      "w": "entsteht",
-     "start": 14.526,
-     "ende": 15.015
+     "start": 13.811,
+     "ende": 14.204
     },
     {
      "w": "dort",
-     "start": 15.052,
-     "ende": 15.324
+     "start": 14.231,
+     "ende": 14.4
     },
     {
      "w": "wohl",
-     "start": 15.345,
-     "ende": 15.617
+     "start": 14.445,
+     "ende": 14.642
     },
     {
      "w": "eine",
-     "start": 15.637,
-     "ende": 15.909
+     "start": 14.713,
+     "ende": 14.918
     },
     {
      "w": "wachsige",
-     "start": 15.93,
-     "ende": 16.419
+     "start": 14.989,
+     "ende": 15.525
     },
     {
      "w": "Schutzmasse:",
-     "start": 16.456,
-     "ende": 17.163
+     "start": 15.57,
+     "ende": 16.347
     },
     {
      "w": "Ambra.",
-     "start": 17.337,
-     "ende": 17.717
+     "start": 16.588,
+     "ende": 17.151
     }
    ]
   },
   {
    "nr": 5,
    "text": "Frisch stinkt sie.",
-   "start": 17.996,
-   "ende": 19.087,
+   "start": 17.356,
+   "ende": 18.571,
    "woerter": [
     {
      "w": "Frisch",
-     "start": 17.996,
-     "ende": 18.377
+     "start": 17.356,
+     "ende": 17.705
     },
     {
      "w": "stinkt",
-     "start": 18.406,
-     "ende": 18.786
+     "start": 17.874,
+     "ende": 18.267
     },
     {
      "w": "sie.",
-     "start": 18.815,
-     "ende": 19.087
+     "start": 18.294,
+     "ende": 18.571
     }
    ]
   },
   {
    "nr": 6,
    "text": "Doch nach Jahren im Meer duftet sie süßlich.",
-   "start": 19.358,
-   "ende": 21.953,
+   "start": 18.794,
+   "ende": 21.661,
    "woerter": [
     {
      "w": "Doch",
-     "start": 19.358,
-     "ende": 19.63
+     "start": 18.794,
+     "ende": 18.999
     },
     {
      "w": "nach",
-     "start": 19.65,
-     "ende": 19.922
+     "start": 19.035,
+     "ende": 19.178
     },
     {
      "w": "Jahren",
-     "start": 19.943,
-     "ende": 20.323
+     "start": 19.222,
+     "ende": 19.588
     },
     {
      "w": "im",
-     "start": 20.352,
-     "ende": 20.515
+     "start": 19.642,
+     "ende": 19.722
     },
     {
      "w": "Meer",
-     "start": 20.528,
-     "ende": 20.8
+     "start": 19.776,
+     "ende": 20.098
     },
     {
      "w": "duftet",
-     "start": 20.82,
-     "ende": 21.201
+     "start": 20.321,
+     "ende": 20.785
     },
     {
      "w": "sie",
-     "start": 21.23,
-     "ende": 21.447
+     "start": 20.821,
+     "ende": 20.946
     },
     {
      "w": "süßlich.",
-     "start": 21.464,
-     "ende": 21.953
+     "start": 20.991,
+     "ende": 21.661
     }
    ]
   },
   {
    "nr": 7,
    "text": "Stell dir vor, du findest sie am Strand: In der EU kann das legal Geld bringen, in Australien Ärger.",
-   "start": 22.24,
-   "ende": 28.48,
+   "start": 21.884,
+   "ende": 28.278,
    "woerter": [
     {
      "w": "Stell",
-     "start": 22.24,
-     "ende": 22.566
+     "start": 21.884,
+     "ende": 22.125
     },
     {
      "w": "dir",
-     "start": 22.591,
-     "ende": 22.809
+     "start": 22.161,
+     "ende": 22.259
     },
     {
      "w": "vor,",
-     "start": 22.825,
-     "ende": 23.097
+     "start": 22.304,
+     "ende": 22.635
     },
     {
      "w": "du",
-     "start": 23.238,
-     "ende": 23.401
+     "start": 22.67,
+     "ende": 22.768
     },
     {
      "w": "findest",
-     "start": 23.413,
-     "ende": 23.848
+     "start": 22.84,
+     "ende": 23.143
     },
     {
      "w": "sie",
-     "start": 23.881,
-     "ende": 24.099
+     "start": 23.17,
+     "ende": 23.278
     },
     {
      "w": "am",
-     "start": 24.115,
-     "ende": 24.278
+     "start": 23.313,
+     "ende": 23.393
     },
     {
      "w": "Strand:",
-     "start": 24.291,
-     "ende": 24.726
+     "start": 23.447,
+     "ende": 23.992
     },
     {
      "w": "In",
-     "start": 24.879,
-     "ende": 25.042
+     "start": 24.197,
+     "ende": 24.322
     },
     {
      "w": "der",
-     "start": 25.054,
-     "ende": 25.272
+     "start": 24.358,
+     "ende": 24.474
     },
     {
      "w": "EU",
-     "start": 25.288,
-     "ende": 25.451
+     "start": 24.545,
+     "ende": 24.912
     },
     {
      "w": "kann",
-     "start": 25.464,
-     "ende": 25.736
+     "start": 25.028,
+     "ende": 25.206
     },
     {
      "w": "das",
-     "start": 25.756,
-     "ende": 25.974
+     "start": 25.242,
+     "ende": 25.43
     },
     {
      "w": "legal",
-     "start": 25.99,
-     "ende": 26.316
+     "start": 25.51,
+     "ende": 25.921
     },
     {
      "w": "Geld",
-     "start": 26.341,
-     "ende": 26.613
+     "start": 26.002,
+     "ende": 26.252
     },
     {
      "w": "bringen,",
-     "start": 26.634,
-     "ende": 27.123
+     "start": 26.305,
+     "ende": 26.707
     },
     {
      "w": "in",
-     "start": 27.28,
-     "ende": 27.443
+     "start": 26.752,
+     "ende": 26.868
     },
     {
      "w": "Australien",
-     "start": 27.456,
-     "ende": 28.054
+     "start": 26.939,
+     "ende": 27.627
     },
     {
      "w": "Ärger.",
-     "start": 28.099,
-     "ende": 28.48
+     "start": 27.742,
+     "ende": 28.278
     }
    ]
   },
   {
    "nr": 8,
    "text": "Und irgendwo tupft sich jemand Walverdauung hinters Ohr.",
-   "start": 28.759,
-   "ende": 32.073,
+   "start": 28.52,
+   "ende": 32.056,
    "woerter": [
     {
      "w": "Und",
-     "start": 28.759,
-     "ende": 28.976
+     "start": 28.52,
+     "ende": 28.672
     },
     {
      "w": "irgendwo",
-     "start": 28.993,
-     "ende": 29.482
+     "start": 28.743,
+     "ende": 29.27
     },
     {
      "w": "tupft",
-     "start": 29.519,
-     "ende": 29.845
+     "start": 29.35,
+     "ende": 29.681
     },
     {
      "w": "sich",
-     "start": 29.87,
-     "ende": 30.142
+     "start": 29.708,
+     "ende": 29.895
     },
     {
      "w": "jemand",
-     "start": 30.163,
-     "ende": 30.543
+     "start": 29.94,
+     "ende": 30.262
     },
     {
      "w": "Walverdauung",
-     "start": 30.572,
-     "ende": 31.279
+     "start": 30.377,
+     "ende": 31.225
     },
     {
      "w": "hinters",
-     "start": 31.333,
-     "ende": 31.768
+     "start": 31.279,
+     "ende": 31.592
     },
     {
      "w": "Ohr.",
-     "start": 31.801,
-     "ende": 32.073
+     "start": 31.708,
+     "ende": 32.056
     }
    ]
   }

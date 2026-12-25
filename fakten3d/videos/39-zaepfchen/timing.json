@@ -1,474 +1,473 @@
 {
- "vorlaeufig": true,
- "dauer": 32.085,
+ "dauer": 31.775,
  "saetze": [
   {
    "nr": 0,
    "text": "Dieser Zipfel in deinem Hals sabbert.",
    "start": 0.12,
-   "ende": 2.306,
+   "ende": 2.362,
    "woerter": [
     {
      "w": "Dieser",
      "start": 0.12,
-     "ende": 0.501
+     "ende": 0.424
     },
     {
      "w": "Zipfel",
-     "start": 0.53,
-     "ende": 0.91
+     "start": 0.495,
+     "ende": 0.862
     },
     {
      "w": "in",
-     "start": 0.939,
-     "ende": 1.102
+     "start": 0.915,
+     "ende": 0.978
     },
     {
      "w": "deinem",
-     "start": 1.115,
-     "ende": 1.495
+     "start": 1.022,
+     "ende": 1.263
     },
     {
      "w": "Hals",
-     "start": 1.524,
-     "ende": 1.796
+     "start": 1.317,
+     "ende": 1.638
     },
     {
      "w": "sabbert.",
-     "start": 1.817,
-     "ende": 2.306
+     "start": 1.808,
+     "ende": 2.362
     }
    ]
   },
   {
    "nr": 1,
    "text": "Wozu baumelt der da?",
-   "start": 2.593,
-   "ende": 3.805,
+   "start": 2.478,
+   "ende": 3.603,
    "woerter": [
     {
      "w": "Wozu",
-     "start": 2.593,
-     "ende": 2.865
+     "start": 2.478,
+     "ende": 2.772
     },
     {
      "w": "baumelt",
-     "start": 2.885,
-     "ende": 3.321
+     "start": 2.826,
+     "ende": 3.148
     },
     {
      "w": "der",
-     "start": 3.353,
-     "ende": 3.571
+     "start": 3.175,
+     "ende": 3.282
     },
     {
      "w": "da?",
-     "start": 3.587,
-     "ende": 3.805
+     "start": 3.326,
+     "ende": 3.603
     }
    ]
   },
   {
    "nr": 2,
    "text": "Das Zäpfchen hilft beim Schlucken, die Nase abzudichten.",
-   "start": 4.072,
-   "ende": 7.473,
+   "start": 3.719,
+   "ende": 6.898,
    "woerter": [
     {
      "w": "Das",
-     "start": 4.072,
-     "ende": 4.289
+     "start": 3.719,
+     "ende": 3.942
     },
     {
      "w": "Zäpfchen",
-     "start": 4.306,
-     "ende": 4.795
+     "start": 3.987,
+     "ende": 4.442
     },
     {
      "w": "hilft",
-     "start": 4.832,
-     "ende": 5.158
+     "start": 4.496,
+     "ende": 4.728
     },
     {
      "w": "beim",
-     "start": 5.183,
-     "ende": 5.455
+     "start": 4.773,
+     "ende": 4.925
     },
     {
      "w": "Schlucken,",
-     "start": 5.476,
-     "ende": 6.074
+     "start": 4.978,
+     "ende": 5.398
     },
     {
      "w": "die",
-     "start": 6.239,
-     "ende": 6.457
+     "start": 5.443,
+     "ende": 5.568
     },
     {
      "w": "Nase",
-     "start": 6.473,
-     "ende": 6.745
+     "start": 5.612,
+     "ende": 5.97
     },
     {
      "w": "abzudichten.",
-     "start": 6.766,
-     "ende": 7.473
+     "start": 6.015,
+     "ende": 6.898
     }
    ]
   },
   {
    "nr": 3,
    "text": "Aber bei anderen Säugetieren fanden Forscher es fast nie, nur in Mini beim Pavian.",
-   "start": 7.776,
-   "ende": 12.719,
+   "start": 7.122,
+   "ende": 12.819,
    "woerter": [
     {
      "w": "Aber",
-     "start": 7.776,
-     "ende": 8.048
+     "start": 7.122,
+     "ende": 7.488
     },
     {
      "w": "bei",
-     "start": 8.069,
-     "ende": 8.286
+     "start": 7.568,
+     "ende": 7.711
     },
     {
      "w": "anderen",
-     "start": 8.303,
-     "ende": 8.738
+     "start": 7.765,
+     "ende": 8.122
     },
     {
      "w": "Säugetieren",
-     "start": 8.771,
-     "ende": 9.423
+     "start": 8.166,
+     "ende": 8.827
     },
     {
      "w": "fanden",
-     "start": 9.473,
-     "ende": 9.853
+     "start": 8.898,
+     "ende": 9.167
     },
     {
      "w": "Forscher",
-     "start": 9.882,
-     "ende": 10.372
+     "start": 9.247,
+     "ende": 9.605
     },
     {
      "w": "es",
-     "start": 10.409,
-     "ende": 10.572
+     "start": 9.64,
+     "ende": 9.747
     },
     {
      "w": "fast",
-     "start": 10.584,
-     "ende": 10.856
+     "start": 9.818,
+     "ende": 10.051
     },
     {
      "w": "nie,",
-     "start": 10.877,
-     "ende": 11.149
+     "start": 10.131,
+     "ende": 10.426
     },
     {
      "w": "nur",
-     "start": 11.289,
-     "ende": 11.507
+     "start": 10.542,
+     "ende": 10.818
     },
     {
      "w": "in",
-     "start": 11.523,
-     "ende": 11.686
+     "start": 10.899,
+     "ende": 11.087
     },
     {
      "w": "Mini",
-     "start": 11.699,
-     "ende": 11.971
+     "start": 11.256,
+     "ende": 11.658
     },
     {
      "w": "beim",
-     "start": 11.991,
-     "ende": 12.263
+     "start": 11.775,
+     "ende": 12.007
     },
     {
      "w": "Pavian.",
-     "start": 12.284,
-     "ende": 12.719
+     "start": 12.096,
+     "ende": 12.819
     }
    ]
   },
   {
    "nr": 4,
    "text": "Was kann deins also Besonderes?",
-   "start": 13.002,
-   "ende": 14.824,
+   "start": 12.891,
+   "ende": 15.025,
    "woerter": [
     {
      "w": "Was",
-     "start": 13.002,
-     "ende": 13.219
+     "start": 12.891,
+     "ende": 13.123
     },
     {
      "w": "kann",
-     "start": 13.236,
-     "ende": 13.508
+     "start": 13.204,
+     "ende": 13.373
     },
     {
      "w": "deins",
-     "start": 13.528,
-     "ende": 13.854
+     "start": 13.445,
+     "ende": 13.766
     },
     {
      "w": "also",
-     "start": 13.879,
-     "ende": 14.151
+     "start": 13.838,
+     "ende": 14.097
     },
     {
      "w": "Besonderes?",
-     "start": 14.172,
-     "ende": 14.824
+     "start": 14.15,
+     "ende": 15.025
     }
    ]
   },
   {
    "nr": 5,
    "text": "Es steckt voller Drüsen und liefert schnell viel dünnen Speichel.",
-   "start": 15.124,
-   "ende": 18.944,
+   "start": 15.195,
+   "ende": 19.285,
    "woerter": [
     {
      "w": "Es",
-     "start": 15.124,
-     "ende": 15.287
+     "start": 15.195,
+     "ende": 15.347
     },
     {
      "w": "steckt",
-     "start": 15.299,
-     "ende": 15.68
+     "start": 15.374,
+     "ende": 15.651
     },
     {
      "w": "voller",
-     "start": 15.709,
-     "ende": 16.089
+     "start": 15.731,
+     "ende": 16.062
     },
     {
      "w": "Drüsen",
-     "start": 16.118,
-     "ende": 16.499
+     "start": 16.115,
+     "ende": 16.713
     },
     {
      "w": "und",
-     "start": 16.528,
-     "ende": 16.745
+     "start": 16.829,
+     "ende": 16.955
     },
     {
      "w": "liefert",
-     "start": 16.762,
-     "ende": 17.197
+     "start": 17.026,
+     "ende": 17.338
     },
     {
      "w": "schnell",
-     "start": 17.23,
-     "ende": 17.665
+     "start": 17.365,
+     "ende": 17.695
     },
     {
      "w": "viel",
-     "start": 17.698,
-     "ende": 17.97
+     "start": 17.785,
+     "ende": 18.125
     },
     {
      "w": "dünnen",
-     "start": 17.99,
-     "ende": 18.371
+     "start": 18.205,
+     "ende": 18.544
     },
     {
      "w": "Speichel.",
-     "start": 18.4,
-     "ende": 18.944
+     "start": 18.598,
+     "ende": 19.285
     }
    ]
   },
   {
    "nr": 6,
    "text": "Damit ölt es vermutlich deinen Rachen beim Sprechen.",
-   "start": 19.235,
-   "ende": 22.294,
+   "start": 19.508,
+   "ende": 22.42,
    "woerter": [
     {
      "w": "Damit",
-     "start": 19.235,
-     "ende": 19.561
+     "start": 19.508,
+     "ende": 19.83
     },
     {
      "w": "ölt",
-     "start": 19.586,
-     "ende": 19.803
+     "start": 19.946,
+     "ende": 20.241
     },
     {
      "w": "es",
-     "start": 19.82,
-     "ende": 19.983
+     "start": 20.295,
+     "ende": 20.375
     },
     {
      "w": "vermutlich",
-     "start": 19.995,
-     "ende": 20.593
+     "start": 20.428,
+     "ende": 20.955
     },
     {
      "w": "deinen",
-     "start": 20.639,
-     "ende": 21.019
+     "start": 21.0,
+     "ende": 21.241
     },
     {
      "w": "Rachen",
-     "start": 21.048,
-     "ende": 21.429
+     "start": 21.322,
+     "ende": 21.616
     },
     {
      "w": "beim",
-     "start": 21.458,
-     "ende": 21.73
+     "start": 21.661,
+     "ende": 21.812
     },
     {
      "w": "Sprechen.",
-     "start": 21.75,
-     "ende": 22.294
+     "start": 21.866,
+     "ende": 22.42
     }
    ]
   },
   {
    "nr": 7,
    "text": "Stell dir vor, es wäre weg: Dein Hals wäre womöglich öfter trocken.",
-   "start": 22.585,
-   "ende": 26.766,
+   "start": 22.643,
+   "ende": 26.707,
    "woerter": [
     {
      "w": "Stell",
-     "start": 22.585,
-     "ende": 22.911
+     "start": 22.643,
+     "ende": 22.866
     },
     {
      "w": "dir",
-     "start": 22.936,
-     "ende": 23.154
+     "start": 22.893,
+     "ende": 22.992
     },
     {
      "w": "vor,",
-     "start": 23.17,
-     "ende": 23.442
+     "start": 23.027,
+     "ende": 23.295
     },
     {
      "w": "es",
-     "start": 23.583,
-     "ende": 23.746
+     "start": 23.331,
+     "ende": 23.438
     },
     {
      "w": "wäre",
-     "start": 23.758,
-     "ende": 24.03
+     "start": 23.509,
+     "ende": 23.75
     },
     {
      "w": "weg:",
-     "start": 24.051,
-     "ende": 24.323
+     "start": 23.795,
+     "ende": 24.135
     },
     {
      "w": "Dein",
-     "start": 24.463,
-     "ende": 24.735
+     "start": 24.205,
+     "ende": 24.412
     },
     {
      "w": "Hals",
-     "start": 24.756,
-     "ende": 25.028
+     "start": 24.483,
+     "ende": 24.786
     },
     {
      "w": "wäre",
-     "start": 25.048,
-     "ende": 25.32
+     "start": 24.858,
+     "ende": 25.135
     },
     {
      "w": "womöglich",
-     "start": 25.341,
-     "ende": 25.885
+     "start": 25.179,
+     "ende": 25.724
     },
     {
      "w": "öfter",
-     "start": 25.926,
-     "ende": 26.252
+     "start": 25.795,
+     "ende": 26.135
     },
     {
      "w": "trocken.",
-     "start": 26.277,
-     "ende": 26.766
+     "start": 26.188,
+     "ende": 26.707
     }
    ]
   },
   {
    "nr": 8,
    "text": "Und das hinten gerollte R könntest du vergessen.",
-   "start": 27.053,
-   "ende": 29.874,
+   "start": 26.787,
+   "ende": 29.538,
    "woerter": [
     {
      "w": "Und",
-     "start": 27.053,
-     "ende": 27.271
+     "start": 26.787,
+     "ende": 26.938
     },
     {
      "w": "das",
-     "start": 27.287,
-     "ende": 27.505
+     "start": 26.975,
+     "ende": 27.118
     },
     {
      "w": "hinten",
-     "start": 27.521,
-     "ende": 27.902
+     "start": 27.189,
+     "ende": 27.502
     },
     {
      "w": "gerollte",
-     "start": 27.931,
-     "ende": 28.42
+     "start": 27.555,
+     "ende": 28.028
     },
     {
      "w": "R",
-     "start": 28.457,
-     "ende": 28.566
+     "start": 28.1,
+     "ende": 28.377
     },
     {
      "w": "könntest",
-     "start": 28.574,
-     "ende": 29.064
+     "start": 28.493,
+     "ende": 28.904
     },
     {
      "w": "du",
-     "start": 29.101,
-     "ende": 29.264
+     "start": 28.93,
+     "ende": 29.011
     },
     {
      "w": "vergessen.",
-     "start": 29.276,
-     "ende": 29.874
+     "start": 29.082,
+     "ende": 29.538
     }
    ]
   },
   {
    "nr": 9,
    "text": "Probier mal: Rachen.",
-   "start": 30.17,
-   "ende": 31.485,
+   "start": 29.573,
+   "ende": 31.225,
    "woerter": [
     {
      "w": "Probier",
-     "start": 30.17,
-     "ende": 30.605
+     "start": 29.573,
+     "ende": 29.939
     },
     {
      "w": "mal:",
-     "start": 30.638,
-     "ende": 30.91
+     "start": 29.984,
+     "ende": 30.288
     },
     {
      "w": "Rachen.",
-     "start": 31.05,
-     "ende": 31.485
+     "start": 30.458,
+     "ende": 31.225
     }
    ]
   }

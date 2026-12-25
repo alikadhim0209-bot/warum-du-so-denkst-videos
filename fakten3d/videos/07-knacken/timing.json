@@ -1,5 +1,5 @@
 {
- "dauer": 33.218,
+ "dauer": 37.211,
  "saetze": [
   {
    "nr": 0,
@@ -403,64 +403,94 @@
   {
    "nr": 8,
    "text": "Das Ergebnis:",
-   "start": 28.335,
-   "ende": 29.475,
+   "start": 28.414,
+   "ende": 29.525,
    "woerter": [
     {
      "w": "Das",
-     "start": 28.335,
-     "ende": 28.585
+     "start": 28.414,
+     "ende": 28.664
     },
     {
      "w": "Ergebnis:",
-     "start": 28.675,
-     "ende": 29.475
+     "start": 28.744,
+     "ende": 29.525
     }
    ]
   },
   {
    "nr": 9,
-   "text": "keine Arthrose.",
-   "start": 29.666,
-   "ende": 30.917,
+   "text": "Keine Arthrose, weder links noch rechts.",
+   "start": 29.715,
+   "ende": 32.548,
    "woerter": [
     {
-     "w": "keine",
-     "start": 29.666,
-     "ende": 30.066
+     "w": "Keine",
+     "start": 29.715,
+     "ende": 30.086
     },
     {
-     "w": "Arthrose.",
-     "start": 30.126,
-     "ende": 30.917
+     "w": "Arthrose,",
+     "start": 30.136,
+     "ende": 30.906
+    },
+    {
+     "w": "weder",
+     "start": 30.997,
+     "ende": 31.367
+    },
+    {
+     "w": "links",
+     "start": 31.417,
+     "ende": 31.717
+    },
+    {
+     "w": "noch",
+     "start": 31.777,
+     "ende": 31.967
+    },
+    {
+     "w": "rechts.",
+     "start": 32.007,
+     "ende": 32.548
     }
    ]
   },
   {
    "nr": 10,
-   "text": "Weder links noch rechts.",
-   "start": 31.047,
-   "ende": 32.668,
+   "text": "Kein Beweis, aber fünfzig Jahre Geduld.",
+   "start": 32.888,
+   "ende": 36.661,
    "woerter": [
     {
-     "w": "Weder",
-     "start": 31.047,
-     "ende": 31.417
+     "w": "Kein",
+     "start": 32.888,
+     "ende": 33.178
     },
     {
-     "w": "links",
-     "start": 31.467,
-     "ende": 31.778
+     "w": "Beweis,",
+     "start": 33.258,
+     "ende": 33.948
     },
     {
-     "w": "noch",
-     "start": 31.858,
-     "ende": 32.058
+     "w": "aber",
+     "start": 34.139,
+     "ende": 34.539
     },
     {
-     "w": "rechts.",
-     "start": 32.098,
-     "ende": 32.668
+     "w": "fünfzig",
+     "start": 34.669,
+     "ende": 35.36
+    },
+    {
+     "w": "Jahre",
+     "start": 35.39,
+     "ende": 35.78
+    },
+    {
+     "w": "Geduld.",
+     "start": 35.841,
+     "ende": 36.661
     }
    ]
   }
