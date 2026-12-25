@@ -112,8 +112,16 @@ def bench(col, M, K):
         for k in range(5): b.lathe([(.007, 0), (.006, .003), (.001, .004)], (x, -.235+k*.09, .4535-.004*k), I, 10)
     o = b.obj('bank', col, X); o['near'] = 1; o['marks'] = 'bank'; return o
 
+def back_walk(col, M):
+    """pavement in front of the house that closes the street behind the cameras (world.py leaves a gap there, seen from the mark kunde)"""
+    b = MB(330); g = np.random.default_rng(12); b.box((0, -13.65, .03), (18, 3.1, .10), M['stone_dark'], bevel=.004); y = -12.13
+    for x in np.arange(-8.6, 8.7, 1.0): b.box((x, y, .035), (.992, .15, .15), M['stone_grey'], Rz(g.normal()*.002), .012)
+    for j in range(5):
+        for x in np.arange(-8.8+.45*(j % 2), 8.8, .9): b.box((x, y-.38-j*.6, .062+g.normal()*.0015), (.892, .592, .08), M['stone_grey'], Rz(g.normal()*.002), .006)
+    b.obj('gehweg_hinten', col)
+
 def build(variant='daemmerung', people=True, quality='final'):
-    t0 = _time.time(); day = variant == 'tag'; W = w.build_world(quality, 'day' if day else 'dusk', people=people, post=False, wet=.09 if day else None); col = W['collection']; col.name = 'SET'; M = W['materials']; K = materials(M, day); obs, X = stall(col, M, K, day); bench(col, M, K)
+    t0 = _time.time(); day = variant == 'tag'; W = w.build_world(quality, 'day' if day else 'dusk', people=people, post=False, wet=.09 if day else None); col = W['collection']; col.name = 'SET'; M = W['materials']; K = materials(M, day); obs, X = stall(col, M, K, day); bench(col, M, K); back_walk(col, M)
     for o in col.objects:
         if o.type == 'MESH' and not o.get('near') and (o.name[:1] in 'LR' and o.name[1:2].isdigit() or o.name.startswith('back')): o['wild'] = 1; o['gruppe'] = o.name.split('.')[0]
     if day: daylight(W, M)
