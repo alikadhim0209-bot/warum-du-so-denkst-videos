@@ -24,11 +24,11 @@ def room(ort, variant, w=1536):
             with np.errstate(divide='ignore', invalid='ignore'): q = B[a, s]/D[..., a]
             m = (q > 0) & (q < t); t[m] = q[m]; I[m] = a*2+s
     X = D*t[..., None]; wall = _lin(dict(kueche='#d9d4c8', cafe='#8a6a50', kasse='#c9ccd0', schreibtisch='#cfd2d4').get(ort, '#d4c8b6')); floor = _lin(dict(kasse='#9a9a98', schreibtisch='#6f7276').get(ort, '#6b4a30')); L = np.ones((h, w, 3), 'f4')*wall; L[I == 4] = floor; L[I == 5] = _lin('#e6e3dc'); g = np.random.default_rng(3)
-    amb = .50 if tag else .13; tint = np.array((.96, 1., 1.06) if tag else (1.08, .90, .70), 'f4'); L = L*amb*tint*(.62+.38*np.clip((X[..., 2:3]+.75)/2.5, 0, 1))
+    amb = .50 if tag else .13; tint = np.array((.96, 1., 1.06) if tag else (1.04, .94, .83), 'f4'); L = L*amb*tint*(.62+.38*np.clip((X[..., 2:3]+.75)/2.5, 0, 1))
     def rect(face, a0, a1, b0, b1, col, k=1., soft=.02):
         ax = [i for i in range(3) if i != face//2]; A, C = X[..., ax[0]], X[..., ax[1]]; e = lambda x, l, r: np.clip((x-l)/soft+.5, 0, 1)*np.clip((r-x)/soft+.5, 0, 1); m = (e(A, a0, a1)*e(C, b0, b1)*(I == face))[..., None]; c = np.asarray(col if not isinstance(col, str) else _lin(col), 'f4')*k; L[:] = L*(1-m)+c*m
     def disc(c, r, col, k): c = np.array(c, float); n = np.linalg.norm(c); a = np.arccos(np.clip(D @ (c/n), -1, 1)); m = np.clip((r/n-a)/(.12*r/n)+.5, 0, 1)[..., None]; L[:] = L*(1-m)+np.array(col, 'f4')*k*m
-    warm = np.array((1., .70, .40)); sky = np.array((.80, .93, 1.12))
+    warm = np.array((1., .80, .58)); sky = np.array((.80, .93, 1.12))
     # window on the left (key), second window / door far right behind
     def fenster(face, a0, a1, b0, b1, k, n=2, mm=2):
         rect(face, a0-.07, a1+.07, b0-.07, b1+.07, '#efece4', amb*1.3 if tag else .10)
@@ -71,7 +71,7 @@ def _world(f, rot=0.):
 # ------------------------------------------------------------------ stage
 class Stage:
     def __init__(s, variant, ort, sun=None, tief=.42):
-        s.variant = variant; s.tag = variant != 'abend'; s.ort = ort; s.exp = 0. if ort != 'wand' else .15; s.col = p._col(); _world(room(ort, variant)); getattr(s, 'o_'+ort, s.o_holz)(tief)
+        s.variant = variant; s.tag = variant != 'abend'; s.ort = ort; s.exp = 0. if ort != 'wand' else .15 if s.tag else 1.15; s.col = p._col(); _world(room(ort, variant)); getattr(s, 'o_'+ort, s.o_holz)(tief)
         if sun is None: sun = ort in ('holz', 'nuss', 'cafe', 'kueche')
         if sun and s.tag: s.sun(az=-125, el=30) if ort == 'wand' else s.sun(); s.exp -= .15
     def plate(s, mat, d=.42, w=1.8, th=.032, y0=-.8, r=.004, c=0.):
@@ -93,12 +93,16 @@ class Stage:
         for x0, x1, y0, y1 in ((-S, -.24, -S, S), (.24, S, -S, S), (-.24, .24, .26, S), (-.24, .24, -S, -.30), (-.012, .012, -S, S), (-S, S, -.012, .012)): b.box(np.array(c)+Rz @ np.array(((x0+x1)/2, (y0+y1)/2, 0)), (x1-x0, y1-y0, .01), m, rot=Rz)
         g = b.obj('fensterkreuz', s.col); g.visible_camera = g.visible_diffuse = g.visible_glossy = False
     def key(s, loc, target, size, power, k=None, spec=1.):
-        o = common.area(loc, target, size, power, kelvin(k or (5600 if s.tag else 2900)), 'key'); o.visible_camera = False; o.data.specular_factor = spec; return o
+        o = common.area(loc, target, size, power, kelvin(k or (5600 if s.tag else 3700)), 'key'); o.visible_camera = False; o.data.specular_factor = spec; return o
     def cam(s, target, width, pitch=55, yaw=0, lens=85, blur=.16, roll=0., aspect=(720, 1280)):
         """width = metres across the frame at the target; pitch 90 = straight down; blur = background blur (fraction of the frame width)"""
         w, h = aspect; sw = 36*min(1, w/h); dist = width*lens/sw; a, e = math.radians(yaw), math.radians(pitch); t = Vector(target); loc = t+dist*Vector((-math.sin(a)*math.cos(e), -math.cos(a)*math.cos(e), math.sin(e))); c = common.camera(loc, t, lens, 4); c.data.clip_start = .005; c.data.sensor_width = 36; c.data.dof.aperture_fstop = lens/1000/max(1e-5, blur*width); c.data.dof.aperture_blades = 9; c.data.dof.focus_distance = dist
         if roll: c.rotation_euler = (c.rotation_euler.to_matrix() @ Matrix.Rotation(math.radians(roll), 3, 'Z')).to_euler()
         s.c = c; s.width = width; return c
+def _render(path, w, h, spp, exposure):
+    """like common.render, tuned for these small scenes: coarse adaptive threshold (OIDN cleans the rest), no light tree"""
+    s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .09; c.adaptive_min_samples = min(8, spp); c.use_light_tree = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'
+    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = exposure; s.render.image_settings.file_format = 'PNG'; s.render.filepath = path; bpy.ops.render.render(write_still=True)
 def _post(path, korn=1., bloom=1., vig=1.):
     im = cv2.imread(path).astype('f4')/255; h, w = im.shape[:2]; k = w/720
     if bloom: hi = np.clip(im-.80, 0, None)*2; im = im+cv2.GaussianBlur(hi, (0, 0), 14*k)*.35*bloom+cv2.GaussianBlur(hi, (0, 0), 3*k)*.10*bloom
@@ -224,12 +228,14 @@ I = dict(handy=(i_handy, 'holz'), anruf=(_ph('anruf'), 'holz'), chat=(_ph('chat'
          vertrag=(i_vertrag, 'schreibtisch'), schulheft=(i_schulheft, 'holz'), geld=(i_geld, 'kasse'), schluessel=(i_schluessel, 'holz'), paket=(i_paket, 'holz'), papiertuete=(i_papiertuete, 'kueche'), monitor=(i_monitor, 'schreibtisch'), laptop=(i_laptop, 'schreibtisch'), kalender=(i_kalender, 'wand'), uhr=(i_uhr, 'wand'), kuckucksuhr=(i_kuckucksuhr, 'wand'), klingel=(i_klingel, 'wand'),
          teller_steak=(i_teller_steak, 'cafe'), teller_salat=(i_teller_salat, 'cafe'), tassen=(i_tassen, 'schreibtisch'), tasse=(i_tasse, 'cafe'), keksdose=(i_keksdose, 'kueche'), bilderrahmen=(i_bilderrahmen, 'nuss'), preisschild=(i_preisschild, 'holz'), schild=(i_schild, 'holz'), ausweis=(i_ausweis, 'schreibtisch'), umschlag=(i_umschlag, 'nuss'), ordner=(i_ordner, 'schreibtisch'))
 ALIAS = dict(steak='teller_steak', salat='teller_salat', pappschild='schild', quittung='bon', depot='app_depot', foto='bilderrahmen', heft='schulheft', folie='laptop', sperrbildschirm='nachricht')
-def insert(kind, variant='tag', out='insert.png', w=720, h=1280, spp=32, **data):
+def insert(kind, variant='tag', out='insert.png', w=720, h=1280, spp=24, **data):
     kind = ALIAS.get(kind, kind)
     if kind not in I: raise KeyError(f'insert {kind!r}: unknown, use one of {sorted(I)}')
     fn, ort = I[kind]; d = dict(data); o = _take(d, ort=ort, zoom=1., winkel=None, dreh=0., unschaerfe=None, belichtung=0., korn=1., sonne=None, wandfarbe=None, hand=None); t = time.time(); common.reset(); p._mc.clear()
+    if isinstance(o['hand'], (list, tuple)): d['hand'] = o['hand']; o['hand'] = None      # klingel: indices of handwritten name plates
+    if 'handschrift' in d and kind == 'klingel': d['hand'] = d.pop('handschrift')
     if o['wandfarbe']: Stage.wandfarbe = o['wandfarbe']
     S = Stage.__new__(Stage); S.wandfarbe = o['wandfarbe'] or ('#ddd3c0' if kind != 'klingel' else '#c9b79c'); S.z = o['zoom']; S.hand = 'frau' if o['hand'] is True else o['hand']; S.o = dict(winkel=o['winkel'], dreh=o['dreh'], unsch=o['unschaerfe']); Stage.__init__(S, variant, o['ort'], o['sonne']); fn(S, d); sc = bpy.context.scene
     if h/w != 1280/720: a = sc.camera; k = min(1, w/h)/(720/1280); f = a.data.lens; a.data.lens = f*k if w <= h else f*(1/.5625)*.72
-    c = sc.cycles; c.max_bounces = 7; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 7; c.transparent_max_bounces = 10; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.blur_glossy = .5
-    sc.render.use_persistent_data = False; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); out = os.path.abspath(out); tb = time.time(); common.render(out, w, h, spp, exposure=.95+S.exp+o['belichtung'], look='AgX - Medium High Contrast'); _post(out, o['korn']); print(f'insert {kind} {variant}: build {tb-t:.0f} s, render {time.time()-tb:.0f} s -> {out}', flush=True); return out
+    c = sc.cycles; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 10; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.blur_glossy = .5
+    sc.render.use_persistent_data = False; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); out = os.path.abspath(out); tb = time.time(); _render(out, w, h, spp, .95+S.exp+o['belichtung']); _post(out, o['korn']); print(f'insert {kind} {variant}: build {tb-t:.0f} s, render {time.time()-tb:.0f} s -> {out}', flush=True); return out

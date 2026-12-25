@@ -479,6 +479,6 @@ def make(kind, **data):
     return MAKE[kind](**data)
 if __name__ == '__main__':
     import props_insert as I; a = sys.argv[1:]; print(I.insert(a[0], a[1], a[2], int(a[3]), int(a[4]), int(a[5]), **(json.loads(a[6]) if len(a) > 6 else {})))
-def insert(kind, variant, out, w=720, h=1280, spp=32, **data):
+def insert(kind, variant, out, w=720, h=1280, spp=24, **data):
     """finished close-up still -> png path.  Resets the open scene.  See props_insert.py"""
     import props_insert; return props_insert.insert(kind, variant, out, w, h, spp, **data)
