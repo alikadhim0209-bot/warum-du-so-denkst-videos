@@ -392,6 +392,17 @@ def greife(h, prop, arm, org, ziele, ding, rest=(), frei={}, spiel=.03, fest=2.)
         Mo._apply_arm = neu
     Mo._empty(h, 'R'); M_ = Matrix(D.T.tolist()).to_4x4(); M_.translation = Vector(c+D.T @ o); hl = bpy.data.objects.new('halter', None); bpy.context.scene.collection.objects.link(hl); b = B['wrist.R']; k = hl.constraints.new('CHILD_OF'); k.target = h.rig; k.subtarget = 'wrist.R'; k.inverse_matrix = b.matrix_local.inverted() @ M_; prop.parent = hl
     d_, p_ = D @ f, D @ pl; return dict(arm, dir=(-d_[0], d_[1], d_[2]), palm=(-p_[0], p_[1], p_[2])), hl
+def manschette(h, s='R', teile=(('top', .0030), ('coat', .0075)), ab=-.115, voll=-.050, ende=-.012):
+    """sleeve and shirt cuff lie around the wrist instead of standing open like a funnel. teile = (garment, distance to the skin); distances along the forearm, 0 = wrist"""
+    B = h.rig.data.bones; e, w = (np.array(B[n+s].head_local) for n in ('lowerarm01.', 'wrist.')); a = (w-e)/np.linalg.norm(w-e); u = np.cross(a, (0, 1., 0)); u /= np.linalg.norm(u); v = np.cross(a, u)
+    def lese(o): c = np.empty(len(o.data.vertices)*3, 'f4'); o.data.vertices.foreach_get('co', c); return c.reshape(-1, 3).astype('f8')
+    def pol(c): d = c-w; t = d @ a; x, y = d @ u, d @ v; return t, np.hypot(x, y), np.arctan2(y, x)
+    t, r, p = pol(lese(h.body)); m = (t > -.16) & (t < .012) & (r < .07); t, r, p = t[m], r[m], p[m]
+    def haut(T, P): d = ((T[:, None]-t)/.010)**2+((P[:, None]-p+math.pi) % (2*math.pi)-math.pi)**2/.35**2; g = np.exp(-d/2)+1e-9; return (g*r).sum(1)/g.sum(1)
+    for n, frei in teile:
+        o = bpy.data.objects[f'{h.name}_{n}']; c = lese(o); T, R_, P = pol(c); m = (T > ab) & (T < .13) & (R_ < .13); T, R_, P = T[m], R_[m], P[m]; k = np.clip((T-ab)/(voll-ab), 0, 1); k = k*k*(3-2*k)
+        lang = max(1e-4, T.max()-voll); en = ende-(.014 if n == 'coat' else 0); T2 = np.where(T > voll, voll+(T-voll)*min(1, (en-voll)/lang), T); z = haut(T2, P)+frei; print('MANSCHETTE', n, len(T), 'Ende', round(T.max(), 3), 'Radius', round(float(R_[T > voll].mean()), 3), '->', round(float(z[T > voll].mean()), 3)); R2 = R_+(z-R_)*k
+        c[m] = w+T2[:, None]*a+(R2*np.cos(P))[:, None]*u+(R2*np.sin(P))[:, None]*v; o.data.vertices.foreach_set('co', c.astype('f4').ravel()); o.data.update()
 def s7(t):          # Karim listens into the bar
     import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); h = mensch('karim', None); Mo.idle(h, 0, t.N, seed=3, amount=.5, blinks=True); bpy.context.view_layer.update(); e = eyes(h); ho, hi = t.wort('hören'), t.wort('hinein')
     for o in bpy.data.objects:
@@ -411,13 +422,13 @@ def s7(t):          # Karim listens into the bar
     zt = oben-H*.0125; box((1.6, .60, .70), (0, ruhe.y-.02, zt-.362), mat('platte', '#dfe7ec', .35, lack=.3), r=.008); box((.30, .20, .012), (ruhe.x-.0, ruhe.y, zt-.006), mat('matte', '#4d5862', .85, relief=.3, korn=200), r=.005)
     ba = leg(teil(True), s=.0125); ba.location = (ruhe.x-.018, ruhe.y, zt+H/2*.0125); ba.rotation_euler = (0, 0, math.radians(8))
     Mo.look(h, tuple(ruhe), 0); Mo.look(h, (.12, -2.5, e[2]-.05), hi+1, head=.15); gesichtslicht((e[0], e[1], e[2]-.1), .8); m = ((e[0]+ruhe.x)/2, -.1)
-    zm = ruhe.z+.115; kamera([(1, (.24, -2.50, ruhe.z+.40), (m[0], -.1, zm+.01)), (t.N, (.10, -2.20, ruhe.z+.36), (m[0], -.12, zm))], 60)
+    zm = ruhe.z+.15; kamera([(1, (.24, -2.50, ruhe.z+.40), (m[0], -.1, zm+.01)), (t.N, (.10, -2.20, ruhe.z+.36), (m[0], -.12, zm))], 60)
 def s12(t):         # the seller; the front half slips, the last picture is the bar of the first picture
     import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); metall('grauflaeche', '#4c5054', (.60, .70), .25, delle=0, kratz=.3, strich=(.07, 3., 3.)); metall('goldschnitt', (.80, .42, .06), (.48, .56), .88, delle=0, kratz=0, strich=(.05, 3.2, 3.2), tief=.13); h = mensch('viktor', 'anzug'); Mo.idle(h, 0, t.N, seed=5); bpy.context.view_layer.update(); e = eyes(h); au, ec, sw = t.wort('Außen'), t.wort('echt'), t.wort('schwört')
     hi = leg(teil(True, ((0, 0, 0), (0, 0, 1)), False)); vo = leg(teil(True, ((0, 0, .03), (0, 0, -1)))); g = gruppe([hi, vo]); key(vo, 'location', [(1, (0, 0, 0)), (ec, (0, 0, 0)), (ec+4, (-1.5, 0, .02)), (ec+6, (-1.3, 0, .02)), (t.N, (-1.55, 0, .02))], 'rein')
     g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = STEHT.to_quaternion(); prop = gruppe([g], name='barren'); E_ = .0135; prop.scale = (E_,)*3
-    SA, hl = greife(h, prop, dict(space='sh', at=(.02, -.31, .05), dir=(.50, -.06, .866), palm=(0, -1, -.05), pole=(.2, .3, -1)), (-.012, -.022, .020), {1: (.034, .003, .012), 2: (-.034, .003, .040), 3: (-.034, .003, .020), 4: (-.034, .003, .000), 5: (-.033, .004, -.020)}, quader((0, 0, 0), (B*E_/2, H*E_/2, L*E_/2)), fest=8.)
-    x, y, z = SA['at']; Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(SA, at=(x, y+.03, z-.05))); Mo.set_pose(h, 'zeigt_schein', au-4, blend=8, arm_R=SA, head=(2, 4, 5))
+    SA, hl = greife(h, prop, dict(space='sh', at=(.02, -.31, .05), dir=(.50, -.06, .866), palm=(0, -1, -.05), pole=(.2, .3, -1)), (-.008, -.042, .012), {1: (.017, -.0202, .010), 2: (-.034, .003, .028), 3: (-.034, .003, .008), 4: (-.034, .003, -.012), 5: (-.034, .003, -.032)}, quader((0, -.0007, 0), (B*E_/2, H*E_/2+.0007, L*E_/2)), fest=3.)
+    manschette(h); x, y, z = SA['at']; Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(SA, at=(x, y+.03, z-.05))); Mo.set_pose(h, 'zeigt_schein', au-4, blend=8, arm_R=SA, head=(2, 4, 5))
     Mo.emotion(h, 'ueberheblich', 0, 1.2); Mo.emotion(h, 'strahlt', sw, 1.2); Mo.emotion(h, 'geschockt', ec+3, 1.2); Mo.look(h, (0, -4, e[2]), 0); Mo.look(h, prop, ec+3); gesichtslicht(e, .9)
     bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); print('BARREN', prop.matrix_world.translation[:], tuple(e)); q = prop.matrix_world.translation
     bpy.context.scene.frame_set(t.N); bpy.context.view_layer.update(); q = prop.matrix_world.translation.copy(); print('ENDE', tuple(q)); karte((q.x-.1, -2.0, q.z-.35), tuple(q), (.9, .34), 1.5)
