@@ -19,7 +19,7 @@ BX, BY, BA = 1.50, -1.45, -18                                     # bench
 def _fw(a): h = math.radians(a); return Vector((math.sin(h), -math.cos(h), 0))
 def gz(x, y): return float(w.ground_height(np.array([float(x)]), np.array([float(y)]))[0])
 def _marks():
-    f = _fw(SA); s = (SX-f.x*.78, SY-f.y*.78); m = dict(mitte=(0, .1, 0, 0, 'stand'), links=(-.72, .08, 0, 14, 'stand'), rechts=(.70, .0, 0, -16, 'stand')); m['stand'] = (s[0], s[1], gz(*s), SA, 'stand'); m['kunde'] = (SX+f.x*.88, SY+f.y*.88, gz(SX+f.x*.88, SY+f.y*.88), SA+180, 'stand'); m['bank'] = (BX, BY, gz(BX, BY)+.455, BA, 'sit'); return m
+    f = _fw(SA); s = (SX-f.x*.78, SY-f.y*.78); m = dict(mitte=(0, .1, 0, 0, 'stand'), links=(-.72, .08, 0, 14, 'stand'), rechts=(.70, .0, 0, -16, 'stand')); m['stand'] = (s[0], s[1], gz(*s), SA, 'stand'); m['kunde'] = (SX+f.x*.88, SY+f.y*.88, gz(SX+f.x*.88, SY+f.y*.88), SA+180, 'stand'); m['paar_l'] = (-.52, .05, 0, 58, 'stand'); m['paar_r'] = (.56, .05, 0, -58, 'stand'); m['vor_bank'] = (.42, -2.75, 0, 140, 'stand'); m['bank'] = (BX, BY, gz(BX, BY)+.455, BA, 'sit'); return m
 CAMS = dict(totale=((-.10, -6.6, 1.55), (.22, 0, 1.52), 42, 5.6), mitte=((.12, -2.75, 1.58), (0, .1, 1.45), 60, 2.8), links=((-.20, -2.65, 1.58), (-.72, .08, 1.45), 60, 2.8), rechts=((.05, -2.70, 1.58), (.70, 0, 1.45), 60, 2.8), stand=((1.72, .55, 1.56), (1.54, 3.80, 1.36), 45, 2.8), kunde=((1.86, 5.15, 1.62), (1.30, 2.2, 1.40), 48, 2.8), bank=((1.05, -4.15, 1.20), (1.48, -1.45, .98), 45, 2.8), stand_total=((-.35, -1.35, 1.5), (1.25, 3.2, 1.12), 34, 4.0))
 
 def materials(M, day):
@@ -127,7 +127,7 @@ def build(variant='daemmerung', people=True, quality='final'):
     if day: daylight(W, M)
     else:                                                                          # lamps of the stall
         a = area(col, X @ Vector((0, -.18, 2.08)), X @ Vector((0, 0, .8)), 1.6, .25, 26, 2600, 'stand_licht', False); a.data.spread = math.radians(140); W['lights']['stand'] = a
-    bpy.context.view_layer.update(); print(f'set_altstadt {variant}: {_time.time()-t0:.1f}s'); return dict(col=col, marks=_marks(), cams=dict(CAMS), exposure=.35 if not day else 1.3, world=W, variant=variant)
+    bpy.context.view_layer.update(); print(f'set_altstadt {variant}: {_time.time()-t0:.1f}s'); return dict(col=col, marks=_marks(), cams=dict(CAMS), exposure=.35 if not day else 1.65, world=W, variant=variant)
 def daylight(W, M):
     """turns the sky so that its sun stands over the far end of the street, dims lamps that nobody would notice by day"""
     for n in W['sky'].node_tree.nodes:
@@ -151,6 +151,6 @@ def light_actor(target, heading, cam, variant='daemmerung', strength=1.2):
     st = (T_-Vector((SX, SY, T_.z))).length < 1.25 and v.dot(_fw(SA)) > 0; kz = lambda z: .10 if st else z; ks = 1.5 if st else 1.0                    # under the canopy: key from eye level, it would hit the sign otherwise
     if variant == 'tag':
         s = 1 if (R @ Vector((1, 0, 0))).y < 0 else -1; q = math.radians(SUN_AZ); sun = Vector((math.cos(q)*.67, math.sin(q)*.67, .74)); fr = float(np.clip(.6-1.1*v.normalized().dot(Vector((math.cos(q), math.sin(q), 0))), .06, 1))     # fr: the sun is a rim light only while it stands behind the actor
-        return [area(c, at(-1.5, -1.7, kz(.95)), T_, 1.7, 1.7, 27*k*(1+(ks-1)*.35), 5300, 'a_key'), area(c, at(1.9, -2.0, .5), T_, 2.0, 2.0, 9*k, 4300, 'a_fill', False), area(c, T_+sun*3.2, T_, .30, .30, 175*k*fr, 4000, 'a_rim', False)]
+        return [area(c, at(-1.5, -1.7, kz(.95)), T_, 1.7, 1.7, 13*k*(1+(ks-1)*.35), 5300, 'a_key'), area(c, at(1.9, -2.0, .5), T_, 2.0, 2.0, 4.5*k, 4300, 'a_fill', False), area(c, T_+sun*3.2, T_, .30, .30, 120*k*fr, 4000, 'a_rim', False)]
     return [area(c, at(-2.3*f, -1.75*f, kz(.55*f)), T_, 1.1, 1.5, 74*k*ks, 3100, 'a_key'), area(c, at(1.8, -2.6, 2.2), T_, 3.0, 2.2, 17*k, 7200, 'a_fill', False), area(c, at(1.5, 2.3, 1.35), T_, .45, .6, 80*k, 2700, 'a_rim', False)]
 def hide_wild(cam, target, col=None): return _hide(cam, target, col)
