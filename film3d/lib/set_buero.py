@@ -90,7 +90,7 @@ def materials(variant):
 def blob(b, c, s, mat, e=.32, R=None, fn=None, n=22, m=36):
     """rounded cushion (superellipsoid), fn deforms the local points"""
     a = np.linspace(-np.pi/2, np.pi/2, n); t = np.linspace(0, 2*np.pi, m+1); pw = lambda v, q: np.sign(v)*np.abs(v)**q; AA, TT = np.meshgrid(a, t, indexing='ij'); r = np.abs(np.cos(AA))**(e*1.5); Q = np.stack([r*pw(np.cos(TT), e), r*pw(np.sin(TT), e), pw(np.sin(AA), e*1.5)], -1)*np.asarray(s, float)/2
-    ax = np.argsort(s)[::-1][:2]; uv = Q[..., sorted(ax)].copy()+b.rng.random(2)*3
+    ax = np.argsort(s)[::-1][:2]; uv = Q[..., sorted(ax)].copy()+b.rng.random(2)*3; uv[..., 1] += Q[..., np.argsort(s)[0]]
     if fn: Q = fn(Q)
     if R is not None: Q = Q @ np.asarray(R).T
     b.grid(Q+np.asarray(c, float), mat, uv, flip=True)
