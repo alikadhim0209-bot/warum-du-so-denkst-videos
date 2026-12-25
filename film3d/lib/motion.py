@@ -203,6 +203,26 @@ def _cuffs(h):
         for i, W in add.items():
             for n, w in W.items(): (ob.vertex_groups.get(n) or ob.vertex_groups.new(name=n)).add([i], w, 'REPLACE')
         ob.data.vertices.foreach_set('co', co.ravel()); ob.data.update()
+    g = getattr(h, 'garments', {}).get('coat')                                                  # pockets, lapels, buttons: same weights as the coat under them (never the hand next to them)
+    if g is not None:
+        from scipy.spatial import cKDTree
+        bi = h.body_info.ix; nb = [None]*g.W.shape[1]
+        for n, i in bi.items(): nb[i] = n
+        ok = np.nonzero(~g.sleeve_v)[0]; low = [i for n, i in bi.items() if n.startswith(('lowerarm', 'wrist', 'finger', 'metacarpal'))]; ok = ok[g.W[ok][:, low].sum(1) < .02]; kd = cKDTree(g.posed[ok]); MB = np.array([mat(n)[:3] for n in nb])
+        for part, ob in h.parts.items():
+            if not part.startswith(('pocket', 'lapels', 'buttons')) or ob.type != 'MESH' or 'rig' not in ob.modifiers: continue
+            nv = len(ob.data.vertices); co = np.empty(nv*3, 'f4'); ob.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); nm = {q.index: q.name for q in ob.vertex_groups}; W0 = np.zeros((nv, len(nb)))
+            for v in ob.data.vertices:
+                for q in v.groups:
+                    if nm[q.group] in bi: W0[v.index, bi[nm[q.group]]] = q.weight
+            W0 /= np.maximum(W0.sum(1, keepdims=True), 1e-9); H1 = np.c_[co, np.ones(nv)]; px = np.einsum('vb,bij,vj->vi', W0, MB, H1, optimize=True)
+            dd, ii = kd.query(px, k=6); w = 1/np.maximum(dd, .003)**2; w /= w.sum(1, keepdims=True); W1 = (g.W[ok][ii]*w[..., None]).sum(1); W1 /= np.maximum(W1.sum(1, keepdims=True), 1e-9)
+            A = np.einsum('vb,bij->vij', W1, MB, optimize=True); co = np.linalg.solve(A[:, :, :3], (px-A[:, :, 3])[..., None])[..., 0]; ob.data.vertices.foreach_set('co', co.astype('f4').ravel())
+            for q in [q for q in ob.vertex_groups if q.name in bi]: ob.vertex_groups.remove(q)
+            for b_ in np.nonzero(W1.max(0) > .002)[0]:
+                q = ob.vertex_groups.new(name=nb[b_])
+                for i in np.nonzero(W1[:, b_] > .002)[0]: q.add([int(i)], float(W1[i, b_]), 'REPLACE')
+            ob.data.update()
     vg = h.body.vertex_groups.get('visible')
     if vg is None: return
     co = F._read(h.body); arm = {s: h.W[:F.N, [h.bones.index(n+'.'+s) for n in ('lowerarm01', 'lowerarm02', 'wrist')]].sum(1) for s in SIDES}; d_ = np.zeros((F.N, 3), 'f4')
