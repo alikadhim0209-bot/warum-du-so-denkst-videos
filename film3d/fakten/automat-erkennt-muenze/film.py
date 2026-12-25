@@ -142,14 +142,19 @@ def automat(fenster=True):
     q = text('1,00', .030, .0004, mat('ziffer', '#3dff7a', .5, leucht=1.8)); q.rotation_euler = (math.pi/2, 0, 0); q.location = (x+.030, -.0078, z+.085); O.append(q)
     for i in range(6): O += [box((.075, .012, .026), (x+.040, -.004, z+.150+i*.036), 'plastik_weiss', .005), box((.030, .003, .016), (x+.020, -.011, z+.150+i*.036), mat('knopf'+F[i], F[i], .3, lack=.5), .001)]
     O += [box((3.2, .1, 3.2), (.0, .86, 1.5), mat('hauswand', '#f3ead9', .8, relief=.25, korn=30), 0)]; return O
+def punkte(obs):                                    # world points of the skin that is really visible
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); k = max((o for o in obs if o.type == 'MESH'), key=lambda o: len(o.data.vertices)).evaluated_get(dg); me = k.data; V = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', V); M = np.array(k.matrix_world); return V.reshape(-1, 3) @ M[:3, :3].T+M[:3, 3]
 def hand_reibt(m, C=RUB, who='kind', sleeve='#c8452f'):
-    """hand that holds the coin m on edge against the plate; returns group with origin C"""
-    import props_hand as ph; vor = set(bpy.data.objects); c = Vector(C)+Vector((0, -.0128, 0))
-    ph.hand({1: (c.x-.0085, c.y-.0125, c.z+.0070), 2: (c.x+.0085, c.y-.0115, c.z+.0090)}, (c.x+.034, c.y-.100, c.z+.012), (-.16, .97, .02), (-.80, -.05, -.55), side='R', curl={3: (0, 52, 66, 40), 4: (0, 60, 72, 42), 5: (0, 64, 74, 42)}, who=who, sleeve=sleeve)
-    m.scale = (.01,)*3; m.location = c; m.rotation_euler = (0, 0, math.pi/2); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None]; return gruppe(neu+[m], C, 'reibhand')
-KAM1 = ((-.232, -.132, 1.232), (-.034, -.026, 1.200)); L1 = 50
-def reiben(H, f0, f1, hub=.017, takt=8.):
-    for f in range(f0, f1+1): w = 2*math.pi*(f-f0)/takt; H.location = RUB+Vector((.0035*math.sin(w*.37), 0, hub*math.sin(w))); H.rotation_euler = (math.radians(4)*math.sin(w+.8), 0, 0); H.keyframe_insert('location', frame=f); H.keyframe_insert('rotation_euler', frame=f)
+    """straight index finger presses the coin flat on the plate; finger tip and coin are fitted by measuring the skin. Returns group with origin C"""
+    import props_hand as ph; vor = set(bpy.data.objects); C = Vector(C)
+    ph.hand({}, (C.x+.03, C.y-.13, C.z-.09), (-.16, .78, .60), (-.05, .60, -.79), side='R', curl={1: (0, 34, 46, 40), 2: (0, 4, 18, 14), 3: (0, 66, 88, 50), 4: (0, 72, 90, 50), 5: (0, 76, 90, 50)}, who=who, sleeve=sleeve, wander=False)
+    neu = [o for o in bpy.data.objects if o not in vor and o.parent is None]; V = punkte([o for o in bpy.data.objects if o not in vor]); t = V[V[:, 1].argmax()]; d = Vector((C.x+.0015, -.0023+.0004, C.z-.0050))-Vector(t)
+    for o in neu: o.location += d
+    V = V+np.array(d); r = np.hypot(V[:, 0]-C.x, V[:, 2]-C.z); print('Hand reibt: Haut hinter dem Blech', int((V[:, 1] > 0).sum()), ' in der Muenze', round(float((V[r < .0116][:, 1]+.0023).max()*1000), 2), 'mm, uebrige Hand bis y =', round(float(V[r > .013][:, 1].max()*1000), 1), 'mm')
+    m.scale = (.01,)*3; m.location = (C.x, -.00125, C.z); m.rotation_euler = (0, math.radians(-14), 0); return gruppe(neu+[m], C, 'reibhand')
+KAM1 = ((-.150, -.205, 1.262), (-.036, -.020, 1.194)); L1 = 50
+def reiben(H, f0, f1, hub=.017, takt=8., ph=0.):
+    for f in range(f0, f1+1): w = 2*math.pi*(f-f0)/takt+ph; H.location = RUB+Vector((.0035*math.sin(w), 0, hub*math.sin(w))); H.keyframe_insert('location', frame=f)
 def licht_aussen(): studio(s=.16, mitte=(-.03, -.03, 1.21), key=1.2, fuell=1.0)
 
 def emil(t, loc, dr, seed=3, **k):
@@ -179,18 +184,19 @@ def s1(t):          # rubbing from the first picture on; on 'Rubbellos' Emil blo
     (h, e, Mo), h2 = neue(lambda: emil(t, (-.02, -.295), 180)); print('Augen', e); Mo.EMO['pustet'] = dict(_keep=0, _brow=.1, _blink=.5, **{'mouth-pursing': 1., 'mouth-protusion': .7, 'mouth-open': .06, 'eyebrows-left-down': .5, 'eyebrows-right-down': .5, 'eye-left-slit': .35, 'eye-right-slit': .35})
     Mo.emotion(h, 'pustet', 0); Mo.emotion(h, 'strahlt', lo+13, 1., 5); Mo.look(h, tuple(RUB), 0, head=.8); flocken(RUB, 60, lo-1, N, 9, .16, (-.3, -.5, .25), .0016, 16)
     feinrelief(); nur(h1+l1, 1, cut-1, N); nur(h2+l2, cut, N, N)
-    c = kamera([(1, *KAM1), (cut-1, (-.205, -.105, 1.226), (-.038, -.026, 1.202))], L1); sprung(c, cut, N, ((-.74, -.215, 1.270), (-.02, -.148, 1.190)), ((-.62, -.205, 1.265), (-.02, -.138, 1.195)), 50)
+    c = kamera([(1, *KAM1), (cut-1, (-.128, -.178, 1.250), (-.040, -.016, 1.198))], L1); sprung(c, cut, N, ((-.74, -.215, 1.270), (-.02, -.148, 1.190)), ((-.62, -.205, 1.265), (-.02, -.138, 1.195)), 50)
 def s12(t):         # he wins a can and sees the scratch; then the next coin: first picture of s1
     N = t.N; ge, kr, cut = t.wort('Gewonnen'), t.wort('Kratzer'), t.wort('Automaten')+1; import motion as Mo_, common
     l1 = neue(lambda: studio(s=1.1, mitte=(0, -.2, 1.25), key=.42, fuell=.55))[1]; automat()
     (h, e, Mo), h2 = neue(lambda: emil(t, (.105, -.24), 8)); l1 += list(neue(lambda: gesichtslicht(e, .28))[1]); d = dose('#e23a2e'); d.scale = (.01,)*3; g = gruppe([d]); d.location = (0, 0, -.060); h2 += [d, g]
-    Mo.set_pose(h, 'haelt_hoch', 0, mirror=True, arm_R=dict(space='sh', at=(-.075, -.285, -.02), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(34, 38, 42, 46), thumb=(12, 14, 14), thumb_in=24, joints=(.8, 1.05, .7), spread=0)); Mo.set_pose(h, 'haelt_hoch', 6, blend=6, mirror=True, arm_R=dict(space='sh', at=(-.095, -.290, .09), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(34, 38, 42, 46), thumb=(12, 14, 14), thumb_in=24, joints=(.8, 1.05, .7), spread=0)); Mo.attach(h, g, 'L', 'becher'); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
-    l2 = neue(licht_aussen)[1]; m = muenze(); H, h1 = neue(lambda: hand_reibt(m)); h1.append(m); f1 = cut+13
-    reiben(H, f1, N); p0 = H.location.copy()        # ends in the phase in which s1 begins
-    for f in range(cut, N+1):
-        w = 2*math.pi*(f-N-1)/8.; u = min(1, (f-cut)/(f1-cut)); u = 1-(1-u)**3; H.location = RUB+Vector((.0035*math.sin(w*.37)*u+.035*(1-u), -.075*(1-u), .017*math.sin(w)*u-.045*(1-u))); H.rotation_euler = (math.radians(4)*math.sin(w+.8)*u, 0, 0); H.keyframe_insert('location', frame=f); H.keyframe_insert('rotation_euler', frame=f)
+    # grip fitted by measurement: every finger segment and the palm lie on the can (radius 3.33 cm), thumb opposite
+    G = lambda x, z: dict(space='sh', at=(x, -.290, z), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(33.9, 42.8, 31., 3.), thumb=(-35.4, 38.3, 41.5), thumb_in=70.6, joints=(.38, .52, .62), spread=0)
+    for f, x, z, b in ((0, -.075, -.02, 0), (6, -.095, .09, 6), (15, -.092, .068, 6), (22, -.095, .092, 5), (30, -.092, .072, 6), (40, -.095, .085, 7)): Mo.set_pose(h, 'haelt_hoch', f, mirror=True, arm_R=G(x, z), **(dict(blend=b) if b else {}))
+    Mo.attach(h, g, 'L', 'becher', offset=(-.0055, .0043, 0)); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
+    l2 = neue(licht_aussen)[1]; m = muenze(); H, h1 = neue(lambda: hand_reibt(m)); h1.append(m)
+    reiben(H, cut, N, ph=-2*math.pi*(N+1-cut)/8.)         # ends in the phase in which s1 begins
     feinrelief(); nur(h2+l1, 1, cut-1, N); nur(h1+l2, cut, N, N)
-    c = kamera([(1, (-.04, -1.30, 1.31), (.085, -.18, 1.215)), (kr, (-.07, -1.24, 1.30), (.070, -.18, 1.215)), (cut-1, (-.14, -1.00, 1.27), (.015, -.12, 1.215))], 50); sprung(c, cut, N, ((-.212, -.112, 1.232), (-.040, -.022, 1.202)), KAM1, L1)
+    c = kamera([(1, (-.04, -1.30, 1.31), (.085, -.18, 1.215)), (kr, (-.07, -1.24, 1.30), (.070, -.18, 1.215)), (cut-1, (-.14, -1.00, 1.27), (.015, -.12, 1.215))], 50); sprung(c, cut, N, ((-.132, -.182, 1.252), (-.040, -.016, 1.198)), KAM1, L1)
 def feinrelief(s=.01):                              # bump depth of the cm materials for scenes in metres
     for n, m in kern._M.items():
         if n != 'lack' and m.node_tree:
