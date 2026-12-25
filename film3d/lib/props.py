@@ -142,7 +142,7 @@ def handy(screen_img=None, strength=1.5, case=None, **k):
     return done(b, 'handy', (0, 0, -.018), mitte=(0, 0, .018))
 def laptop(screen_img=None, winkel=108, strength=1.5, **k):
     """notebook; origin = centre of the bottom, screen faces -Y"""
-    img = k.get('screen', screen_img) or graphic('folie'); b = MB(2); w, dp = .325, .225; al = pbr('alu', '#a9abb0', .34, 1., var=.05, bump=.08, bscale=3000); key = pbr('taste', '#17181b', .5, bump=.1); kb = pbr('tastfeld', '#26282c', .6)
+    img = k.get('screen', screen_img) or graphic('folie'); b = MB(2); w, dp = .325, .225; al = pbr('alu', '#a9abb0', .42, 1., var=0, rvar=0, bump=.05, bscale=3000); key = pbr('taste', '#17181b', .5, bump=.1); kb = pbr('tastfeld', '#26282c', .6)
     slab(b, w, dp, .013, .010, .003, al, al, al, c=(0, 0, .0075), rot=rx(-90)); slab(b, w-.045, .100, .0006, .003, .0002, kb, c=(0, .035, .0141), rot=rx(-90))
     for r in range(5):
         n = 13; q = (w-.055)/n
@@ -154,7 +154,7 @@ def laptop(screen_img=None, winkel=108, strength=1.5, **k):
 def monitor(screen_img=None, strength=1.5, **k):
     """desktop screen; origin = foot, screen faces -Y"""
     img = k.get('screen', screen_img) or graphic('monitor_depot'); b = MB(3); w, h = .56, .36; pl = black(); z = .33
-    slab(b, w, h, .018, .008, .004, pl, pl, pl, c=(0, 0, z)); plane_img(b, w-.014, h-.020, .001, screen(img, strength, True), (0, -.0092, z+.003)); al = pbr('alu', '#a9abb0', .34, 1., var=.05); b.box((0, .035, .17), (.055, .02, .30), al, bevel=.004); slab(b, .24, .19, .008, .02, .003, al, c=(0, .03, .004), rot=rx(-90)); b.box((.25, -.0095, z-h/2+.006), (.004, .001, .001), pbr('led', '#7dffb0', .3), bevel=.0002)
+    slab(b, w, h, .018, .008, .004, pl, pl, pl, c=(0, 0, z)); plane_img(b, w-.014, h-.020, .001, screen(img, strength, True), (0, -.0092, z+.003)); al = pbr('alu', '#a9abb0', .42, 1., var=0, rvar=0); b.box((0, .035, .17), (.055, .02, .30), al, bevel=.004); slab(b, .24, .19, .008, .02, .003, al, c=(0, .03, .004), rot=rx(-90)); b.box((.25, -.0095, z-h/2+.006), (.004, .001, .001), pbr('led', '#7dffb0', .3), bevel=.0002)
     return done(b, 'monitor', (0, 0, 0), mitte=(0, -.0092, z+.003))
 # ------------------------------------------------------------------ paper
 SIZES = dict(a4=(.210, .297), brief=(.176, .250), bon=(.058, None), zettel=(.076, .076), karte=(.105, .148), quer=(.210, .149), a5=(.148, .210), bild=(None, None))
@@ -484,6 +484,10 @@ MAKE = dict(mantel=mantel, handy=handy, papier=papier, umschlag=umschlag, tasse=
             bilderrahmen=bilderrahmen, uhr=uhr, kuckucksuhr=kuckucksuhr, klingel=klingel, ausweis=ausweis, preisschild=preisschild, schulheft=schulheft, buch=buch, pflanze=pflanze, ware=_dose, zettel=zettel, bon=bon)
 def make(kind, **data):
     """prop as one mesh object in collection PROPS (flag near=1).  Origin = grip point, front faces -Y"""
+    if kind not in MAKE:
+        import props_dinge as D         # extra objects of the scripts: mantel, tastenhandy, blechdose, kuvert ...
+        if kind == 'mantel': data.pop('stoff', None); return D.ding('mantel_haengend', **{'L': .95, **data})
+        if kind in D.DINGE: return D.ding(kind, **data)
     if kind not in MAKE: raise KeyError(f'make {kind!r}: unknown, use one of {sorted(MAKE)}')
     return MAKE[kind](**data)
 if __name__ == '__main__':
