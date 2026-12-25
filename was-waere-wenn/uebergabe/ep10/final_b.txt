@@ -1,0 +1,8 @@
+python3 sets/e10_bahnhof.py --view a --fahrt t_fern,t_paar,t_saeule,t_tot,t_zwei --final
+python3 sets/e10_garderobe.py --view a --fahrt t_gegen,t_haken,t_knopf,t_saal,t_spule,t_tot --final
+python3 sets/e10_markt.py --view a --fahrt t_hoch,t_kiosk,t_rat,t_reihe,t_rosi,t_rosig --final
+python3 sets/e10_markt.py --view b --fahrt a_brunnen,a_jule,a_mama,a_rat,a_treppe,a_volk --final
+python3 sets/e10_see.py --view a --fahrt h_du,h_fels,h_ruecken,h_see,h_steg,h_ufer,h_wiese --final
+python3 sets/e10_see.py --view b --fahrt r_lager,r_nah,r_steg --final
+python3 sets/e10_strasse.py --view a --fahrt t_hof,t_hofn --final
+python3 sets/e10_treppe.py --view a --fahrt t_boden,t_haus,t_hauszu,t_knopf,t_ober,t_oberr,t_tot --final
