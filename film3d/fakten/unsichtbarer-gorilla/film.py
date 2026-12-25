@@ -282,7 +282,7 @@ def s10(t):
     for c in kurven(ke):
         if c.data_path == 'scale': [setattr(p, 'interpolation', 'CONSTANT') for p in c.keyframe_points]
     g = Gorilla(.52)
-    for b in range(1, t.N+2): u = st(da-3, da+3, b); w = math.sin((b-da)*.62); g.pose(b, (.36, -.55, B0), **{**misch(dict(kopf=(4, 0, -20+22*math.sin(b*.16)), roll=2.5*math.sin(b*.3)), winken(w, beide=True), u), 'gier': -14, 'heb': .05*abs(math.sin((b-da)*.31))*u})
+    for b in range(1, t.N+2): u = st(da-3, da+3, b); w = math.sin((b-da)*.62); g.pose(b, (.36+.11*u, -.55, B0), **{**misch(dict(kopf=(4, 0, -20+22*math.sin(b*.16)), roll=2.5*math.sin(b*.3)), winken(w, beide=True), u), 'gier': -14, 'heb': .05*abs(math.sin((b-da)*.31))*u})
     g.fertig(); from common import area; x = area(Vector((1.9, 1.9, .9)), Vector((.30, -.55, B0+.6)), .8, 85, (.55, .72, 1), 'umriss'); x.visible_camera = False; y = area(Vector((-.9, 2.0, .5)), Vector((.30, -.55, B0+.6)), .6, 40, (.55, .72, 1), 'umriss2'); y.visible_camera = False
     kamera([(1, (.45, -7.4, .5), (.06, 0, -.06)), (da, (.1, -7.0, .4), (.0, -.1, -.10)), (t.N, (-.25, -6.4, .25), (-.04, -.2, -.20))], 55)
 # ================================================================== the fridge, seen from inside (metres)
