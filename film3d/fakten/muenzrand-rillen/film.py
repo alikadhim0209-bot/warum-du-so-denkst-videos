@@ -263,20 +263,24 @@ C = Vector((0, 0, 4.6)); GIER = -.50; KI = .34; FG = .42
 def licht_bank(s=.05): return studio(s=s, mitte=(0, 0, .046), key=.48, fuell=.85, kante=1.2)
 _G = Matrix.Rotation(GIER, 3, 'Z'); FN = _G @ Vector((0, -math.sin(KI), math.cos(KI))); FT = _G @ Vector((1, 0, 0)); FX = (FT*math.cos(FG)+FN.cross(FT)*math.sin(FG)).normalized(); FM = Matrix((FX, FN.cross(FX), FN)).transposed()      # file axis, normal of the filed face
 def feile_an(fe, c, r, x, z, wipp=0.): fe.location = c+FN*(r+.225+z)+FX*(x+.4); fe.rotation_euler = (FM @ Matrix.Rotation(wipp, 3, 'Y')).to_euler()
+TT = -3.                              # table top, low enough for the whole hand
+BL = (-1.5, 4.6, -4.6, .15)            # wooden block in front of the hand, top at z = 0
+def block(G, m): x0, x1, y0, y1 = BL; b = box((x1-x0, y1-y0, -TT), ((x0+x1)/2, (y0+y1)/2, TT/2), m, r=.12, name='block'); b.parent = G; return b
 def haltehand(R=1.5, oeffnen=None):
     c = C*.01; ax = Vector((math.sin(-GIER)*-1, -math.cos(GIER), 0)); ax = (Matrix.Rotation(GIER, 3, 'Z') @ Vector((0, -1, 0))); qu = Matrix.Rotation(GIER, 3, 'Z') @ Vector((1, 0, 0)); P = lambda u, z, d: tuple(c+qu*u*.01+Vector((0, 0, z*.01))+ax*d*.01)
-    r = R/1.5; return hand_('halt', contacts={1: P(-.75*r, -.75*r, 1.02), 2: P(-.35*r, -.45*r, -1.05), 3: P(-.45*r, -1.25*r, -1.10)}, wrist=(-.105, .035, -.030), dir=(.80, .05, .42), palm=(.25, -.95, .10), side='L', curl={1: (0, 10, 18, 20), 4: (0, 88, 104, 66), 5: (0, 90, 106, 68)}, who='mann', sleeve='#6b6f76', skin_kw=dict(res=2048))
+    r = R/1.5; return hand_('halt', contacts={1: P(-.88*(R+.50), -.47*(R+.50), .02), 2: P(.985*(R+.60), -.17*(R+.60), -.10), 3: P(.62*(R+.64), -.78*(R+.64), -.10)}, wrist=(-.095, .060, -.020), dir=(.80, -.10, .60), palm=(-.05, -.98, -.05), side='L', curl={1: (0, 10, 18, 20), 4: (0, 58, 74, 46), 5: (0, 62, 78, 48)}, who='mann', sleeve='#6b6f76', skin_kw=dict(res=2048))
 def hub(P):                            # P = [(frame, x of the file, height above the coin)]
     return bahn([(f, x) for f, x, _ in P]), bahn([(f, z) for f, _, z in P])
 def s1(t):                             # the file robs the coin, then the thumb flicks it up
-    licht_bank(); G = leer(skala=.01); N = t.N; fb = t.wort('beklauen'); fu = t.wort('und'); fz = t.wort('bezahlen'); tisch_ = tisch(0., 60, 30, y0=8, bretter=5)
+    licht_bank(); G = leer(skala=.01); N = t.N; fb = t.wort('beklauen'); fu = t.wort('und'); fz = t.wort('bezahlen'); tisch_ = tisch(TT, 60, 30, y0=8, bretter=5)
     for o in tisch_: o.parent = G
+    block(G, HOLZ())
     tf = bahn([(1, .05), (fu, .15)], 'linear'); a = muenze(nr=200); a = stufen(a, befeilt(a, .03, kipp=KI), np.linspace(.05, .15, 9), tf, N); a.parent = G; a.location = C; a.rotation_euler = (pi/2, 0, GIER)
     h, H = haltehand(); fe, _ = feile(); fe.parent = G; X, Z = hub([(1, -1.0, 0), (9, 2.6, 0), (15, -2.2, .10), (16, -2.3, 0), (27, 2.7, 0), (33, -2.0, .10), (34, -2.1, 0), (fb+9, 2.6, 0), (fu, 3.4, .4), (fu+12, 15, 3.5)])
     def neu(f):
         d = tf(f); feile_an(fe, C, R0-d, X(f), Z(f), 0 if f < fu else -.12)
     jedes(neu); zug = lambda f: 1. if X(f+1) > X(f)+.05 and Z(f) < .02 else .0
-    q = lambda f: C+Vector((random.uniform(-.45, .45), random.uniform(-.3, 0)-.2, R0-.15)); riesel(q, 1, fu, 170, lambda x, y: .22*max(0, 1-math.hypot(x, y+.6)/1.5), g=.035, v0=(.05, -.03, .03), eltern=G, takt=zug); haufen(110, (0, -.5, 0), 1.3, .3, eltern=G)
+    q = lambda f: C+Vector((random.uniform(-.45, .45), random.uniform(-.3, 0)-.2, R0-.15)); riesel(q, 1, fu, 170, lambda x, y: (.22*max(0, 1-math.hypot(x-.35, y+.75)/1.4) if BL[0] < x < BL[1] and BL[2] < y < BL[3] else TT), g=.035, v0=(.05, -.03, .03), eltern=G, takt=zug); haufen(130, (.35, -.75, 0), 1.25, .3, eltern=G)
     V, Q = spanform(2.6, .10, .34, .15, .012, .16, 140, 8); gr = netz('grosser_span', V-V.mean(0), Q, spanmat()); gr.parent = G; key(gr, 'location', [(1, (0, 0, -9)), (fb-1, (0, 0, -9))], 'ruck')
     for f in range(fb, N+1): u = f-fb; gr.location = (1.0+.022*u, -2.3-.02*u, 5.7-.03*u-.0085*u*u); gr.rotation_euler = (.35+.05*u, .4+.05*u, .13*u); gr.keyframe_insert('location', frame=f); gr.keyframe_insert('rotation_euler', frame=f)
     for c in kurven(gr):
@@ -290,14 +294,15 @@ def s1(t):                             # the file robs the coin, then the thumb 
     zf = lambda f: .01*(C.z+(.95*flug(f)-.026*flug(f)**2)*.93); K = [(1, (.018, -.128, .094), (.001, 0, .0425)), (fu, (.004, -.110, .086), (.001, 0, .0435)), (fz, (0, -.110, .084), (.001, 0, .0420))]; K += [(f, (.0, -.110-.0008*(f-fz), .084+(zf(f)-.046)*.80), (.0005*(f-fz), 0, zf(f)-.005)) for f in range(fz+3, N+1, 3)]; kamera(K, 60, fstop=26, scharf=(0, -.010, .05), hand=.3); klein()
 def s12(t):                            # same picture with a one euro coin: the file costs more
     licht_bank(); G = leer(skala=.01); N = t.N; ff = t.wort('feilen'); fF = t.wort('Feile', 1) if False else [1+round(q['start']*FPS)-t.f0 for q in t.w if norm(q['word']) == 'feile'][-1]; fm = t.wort('mehr'); fz = t.wort('Münze')
-    for o in tisch(0., 60, 30, y0=8, bretter=5): o.parent = G
+    tisch_ = tisch(TT, 60, 30, y0=8, bretter=5); block(G, HOLZ())
+    for o in tisch_: o.parent = G
     R = 1.1625; c = C+Vector((0, 0, R0-R)); tf = bahn([(fz+2, 0), (fz+3, .022), (N, .055)], 'linear'); a = euro('1', 1.2); a = stufen(a, befeilt(a, -.05, R, kipp=KI), (-.2, .022, .033, .044, .055), lambda f: tf(f) if f > fz+2 else -.2, N); a.parent = G; a.location = C; a.rotation_euler = (pi/2, 0, GIER)
     h, H = haltehand(R*1.0); fe, _ = feile(); fe.parent = G
     X, Z = hub([(1, -4.5, 1.6), (ff+3, -2.2, .02), (ff+6, -2.0, .0), (ff+10, -2.2, .28), (fF, -2.3, .42), (fz-2, -2.2, .35), (fz+2, -1.6, 0), (N+2, 2.0, 0)])
     wk = lambda f: math.exp(-(f-fz+3)/7)*math.sin((f-fz+3)*1.25)*.16 if f >= fz-3 else 0
     def neu(f): d = tf(f); feile_an(fe, C, R-d, X(f), Z(f), .03*math.sin(f*.5) if f < fz else 0); a.rotation_euler = (pi/2+wk(f), wk(f)*.6, GIER)
-    jedes(neu); riesel(lambda f: C+Vector((random.uniform(-.4, .4), -.2, R-.05)), fz+2, N, 70, lambda x, y: 0, g=.035, v0=(.05, -.03, .03), eltern=G, m=euromat('m'))
-    rg = random.Random(7); T = [(R, .233, (1.3+rg.uniform(-.8, .8), -1.9+rg.uniform(-.6, .5), 11+i*.6), (rg.uniform(-.8, .8), rg.uniform(-.8, .8), 0)) for i in range(6)]; bo = ([(-40, -40, 0), (40, -40, 0), (40, 40, 0), (-40, 40, 0)], [(0, 1, 2, 3)])
+    jedes(neu); riesel(lambda f: C+Vector((random.uniform(-.4, .4), -.2, R-.05)), fz+2, N, 70, lambda x, y: 0 if BL[0] < x < BL[1] and BL[2] < y < BL[3] else TT, g=.035, v0=(.05, -.03, .03), eltern=G, m=euromat('m'))
+    rg = random.Random(7); T = [(R, .233, (1.3+rg.uniform(-.8, .8), -1.9+rg.uniform(-.6, .5), 11+i*.6), (rg.uniform(-.8, .8), rg.uniform(-.8, .8), 0)) for i in range(6)]; bo = ([(-40, -40, TT), (40, -40, TT), (40, 40, TT), (-40, 40, TT), (BL[0], BL[2], 0), (BL[1], BL[2], 0), (BL[1], BL[3], 0), (BL[0], BL[3], 0), (BL[0], BL[2], TT), (BL[1], BL[2], TT), (BL[1], BL[3], TT), (BL[0], BL[3], TT)], [(0, 1, 2, 3), (4, 5, 6, 7), (4, 8, 9, 5), (5, 9, 10, 6), (6, 10, 11, 7), (7, 11, 8, 4)])
     A = physik(T, [bo], N, 900, 1., [max(1, fF-3+i*3) for i in range(6)])
     for i in range(6):
         o = euro('1', .55); o.parent = G; folge(o, A, i); sicht([o], max(2, fF-3+i*3))
@@ -444,15 +449,15 @@ def s9(t):                             # coins drop into the palm; then the one 
     N = t.N; fk = t.wort('Kleingeld'); fw = t.wort('weder'); fs = t.wort('Silber'); fg = t.wort('Gold'); alle0 = set(bpy.data.objects); studio(s=.075, mitte=(0, 0, .03), key=1.1, fuell=1.1); G = leer(skala=.01)
     from props_hand import hand; h = hand(contacts={}, wrist=(.045, .085, -.004), dir=(-.42, -.90, -.04), palm=(.0, -.02, 1), side='R', curl={1: (-10, 6, 12, 10), 2: (4, 26, 24, 14), 3: (0, 28, 26, 16), 4: (-3, 32, 28, 16), 5: (-7, 36, 30, 18)}, who='frau', sleeve='#c9772f', wander=False, skin_kw=dict(res=2048)); V, F = welt_netz(h.body)
     W = [('1', (.3, .5)), ('50', (-.6, .1)), ('20', (.9, 1.6)), ('2', (.0, 1.4)), ('10', (-.8, 1.1)), ('10', (.5, 2.2)), ('50', (.6, .9)), ('1', (-.3, .9))]; rg = random.Random(4); MA = {'2': (1.2875, .22), '1': (1.1625, .233), '50': (1.2125, .238), '20': (1.1125, .214), '10': (.9875, .193)}
-    T = [(*MA[w], (x+.4, y+.6, 5.0+.5*i), (rg.uniform(-.7, .7), rg.uniform(-.7, .7), 0)) for i, (w, (x, y)) in enumerate(W)]; fall = [1, 1, 3, 5, 8, fk-6, fk-4, fk-2]; A = physik(T, [(V, F)], fw+1, 700, 1., fall)
+    T = [(*MA[w], (x+.4, y+.6, 5.0+.5*i+(2. if i > 4 else 0)), (rg.uniform(-.7, .7), rg.uniform(-.7, .7), 0)) for i, (w, (x, y)) in enumerate(W)]; fall = [1, 1, 3, 5, 8, fk-6, fk-4, fk-2]; A = physik(T, [(V, F)], fw+1, 700, 1., fall)
     for i, (w, _) in enumerate(W):
         o = euro(w, .62); o.parent = G; folge(o, A, i)
-        if fall[i] > 1: sicht([o], fall[i])
+        o['fallmuenze'] = 1; sicht([o], fall[i] if fall[i] > 1 else None, fw)
     eins = [o for o in bpy.data.objects if o not in alle0]; alt = set(bpy.data.objects); k = .01
     messing = schnittm('schnitt_messing', '#e0b64a'); grau = schnittm('schnitt_kn', '#b7bec6'); nik = schnittm('schnitt_nickel', '#6f7780'); nord = schnittm('schnitt_nordisch', '#c79326'); R = 1.1625; H = .233; r = .70*(R-.03); h_ = H/2
     P = [(-r, r, -h_+.012, -.038, grau), (-r, r, -.038, .038, nik), (-r, r, .038, h_-.012, grau)]
     B1 = buch(lambda: euro('1', .9), H, messing, fs, N, (-.35, 0, 1.25), .9, .25, -.1, P, .95); B2 = buch(lambda: euro('50', .9), .238, nord, fg, N, (.40, 0, -1.25), -1.0, -.3, .1, None, .95); S = leer(kinder=[B1, B2]); S.scale = (k*1.12,)*3; S.location = (0, 0, .03)
-    z = [o for o in bpy.data.objects if o not in alt]; sicht([o for o in eins if o.type != 'LIGHT'], None, fw); sicht([o for o in z if o.name.startswith(('muenze', 'platte'))], fw)
+    z = [o for o in bpy.data.objects if o not in alt]; sicht([o for o in eins if o.type != 'LIGHT' and 'fallmuenze' not in o], None, fw); sicht([o for o in z if o.name.startswith(('muenze', 'platte'))], fw)
     c = kamera([(1, (.050, -.150, .220), (.012, .014, -.012)), (fw-1, (.040, -.115, .185), (.014, .018, -.006))], 58, hand=.3); sprung(c, fw, N, (.018, -.160, .040), (-.004, -.148, .036), (0, 0, .0175), (0, 0, .0200), 62); klein()
 def s10(t):                            # five edges, all different; the fake wobbles in between
     studio(s=5., mitte=(0, 0, 1), key=.55, fuell=.8, kante=1.2); N = t.N; fr = t.wort('Rillen'); ft = t.wort('trotzdem'); ff = t.wort('Fälschern'); fa = t.wort('Arbeit'); box((400, 300, .4), (0, 120, -.2), mat('boden', '#66b9ea', .55), r=0)
@@ -494,12 +499,27 @@ def s5(t):                             # the buyer's hand puts the lighter coin 
     B = leer(mz, kinder=[]); key(H, 'location', [(1, H.location+Vector((.010, -.046, 0))), (fb+7, H.location.copy()), (fb+9, H.location.copy()), (fg+5, H.location+Vector((.005, -.03, .02)))]); key(G, 'location', [(1, P+Vector((.010, -.046, .0016))), (fb+7, P+Vector((0, 0, .0016))), (N, P+Vector((0, 0, .0016)))])
     hell = area(P+Vector((-.15, -.2, .3)), P, .15, .35, (1, .95, .88), 'macro'); hell.visible_camera = False
     fc = fg+1; sicht([o for o in H.children_recursive]+[a], None, fc)
-    m2 = muenze(nr=150); m2 = backen(m2, befeilt(m2, .10, winkel=60)); G2 = leer(skala=k*1.25, kinder=[m2]); m2.rotation_euler = (pi/2, 0, 0); sicht([m2], fc); G2['prop'] = 'muenze'
-    haelt_muenze(h, G2)
+    m2 = muenze(nr=150); m2 = backen(m2, befeilt(m2, .10, winkel=60)); G2 = leer(skala=k, kinder=[m2]); m2.rotation_euler = (pi/2, 0, 0); sicht([m2], fc); G2['prop'] = 'muenze'
+    haelt_muenze(h, G2, .015)
     Mo.look(h, (e[0]-.12, e[1]-.33, e[2]-.10), 0); Mo.emotion(h, 'misstrauisch', 0, 1.3); Mo.emotion(h, 'erleichtert', fn+1, 1.5); Mo.look(h, (e[0]+.05, -4, e[2]-.05), fn+6)
-    c = kamera([(1, (-.200, P.y+.075, TZ+.075), (-.05, P.y-.022, TZ-.006)), (fc-1, (-.170, P.y+.070, TZ+.066), (-.05, P.y-.010, TZ-.004))], 58, hand=.3); sprung(c, fc, N, (e[0]-.10, e[1]-1.16, e[2]+.02), (e[0]-.04, e[1]-.98, e[2]-.01), (e[0]-.05, e[1], e[2]-.115), (e[0]-.045, e[1], e[2]-.10), 58); klein()
-def haelt_muenze(h, G):                # coin between thumb and forefinger beside the face
-    import motion as Mo; Mo.set_pose(h, 'haelt_hoch', 0, arm_R=dict(space='sh', at=(-.020, -.300, .115), dir=(.12, -.22, .95), palm=(.55, -.78, -.10), pole=(.45, .45, -1), curl=(46, 52, 60, 66), thumb=(16, 18, 18), thumb_in=30, joints=(.8, 1.05, .7), spread=0)); c = G.constraints.new('COPY_LOCATION'); c.target = h.rig; c.subtarget = 'finger2-3.R'; c.head_tail = 1.; c.use_offset = True; G.location = (.004, -.012, .004); G.rotation_euler = (0, .1, .15)
+    c = kamera([(1, (-.200, P.y+.075, TZ+.075), (-.05, P.y-.022, TZ-.006)), (fc-1, (-.170, P.y+.070, TZ+.066), (-.05, P.y-.010, TZ-.004))], 58, hand=.3); sprung(c, fc, N, (e[0]-.10, e[1]-1.16, e[2]+.02), (e[0]-.07, e[1]-1.02, e[2]-.01), (e[0]-.05, e[1], e[2]-.115), (e[0]-.072, e[1], e[2]-.10), 58); klein()
+def zange(h, L, s='R', pad=.006):      # angles that open index finger and thumb exactly by L (m) between the pads: curl, joints, thumb, thumb_in
+    import motion as Mo; from scipy.optimize import minimize; F_ = Mo._finger_axes(h, s); b = h.rig.data.bones; q = '.'+s; ax_ = {n: np.array(v)/np.linalg.norm(v) for n, v in F_.items()}; F_ = ax_
+    from props_hand import _rot; rot = lambda ax, a: _rot(ax, math.radians(a)); seg = lambda n: np.array(b[n+q].tail_local-b[n+q].head_local); a2 = np.array(b['finger2-1'+q].head_local); a1 = np.array(b['finger1-1'+q].head_local)
+    def fk(v):
+        D = np.eye(3); x = a2.copy()
+        for j in (1, 2, 3): D = D @ rot(F_[f'finger2-{j}{q}'], v[j-1]); x = x+D @ seg(f'finger2-{j}')
+        E = rot(F_['in'], v[6]); y = a1.copy()
+        for j in (1, 2, 3): E = E @ rot(F_[f'finger1-{j}{q}'], v[2+j]); y = y+E @ seg(f'finger1-{j}')
+        return x, D @ seg('finger2-3'), y, E @ seg('finger1-3')
+    v0 = np.array([38, 42, 26, 6, 10, 12, 26.])
+    def fehler(v):
+        x, dx, y, dy = fk(v); l = x-y; n = np.linalg.norm(l); l = l/n; return ((n-L-2*pad)*1000)**2*2+6*((dx @ l/np.linalg.norm(dx))+.25)**2+6*((dy @ l/np.linalg.norm(dy))-.35)**2+.0012*np.sum((v-v0)**2)
+    v = minimize(fehler, v0, method='L-BFGS-B', bounds=[(5, 80), (8, 95), (0, 60), (-15, 40), (-10, 45), (-10, 50), (-10, 55)]).x; x, dx, y, dy = fk(v); print('zange', np.round(v), 'Abstand mm', round(1000*np.linalg.norm(x-y), 1)); return v
+def haelt_muenze(h, G, R=.015):        # coin held by its rim between the pads of thumb and forefinger beside the face
+    import motion as Mo; v = zange(h, 2*R); c0 = float(v[0]); Mo.set_pose(h, 'haelt_hoch', 0, arm_R=dict(space='sh', at=(-.020, -.300, .115), dir=(.12, -.22, .95), palm=(.55, -.78, -.10), pole=(.45, .45, -1), curl=(c0, c0+14, c0+24, c0+32), thumb=tuple(map(float, v[3:6])), thumb_in=float(v[6]), joints=(1., float(v[1])/c0, float(v[2])/c0), spread=0))
+    for n, inf in (('finger2-3.R', 1.), ('finger1-3.R', .5)): c = G.constraints.new('COPY_LOCATION'); c.target = h.rig; c.subtarget = n; c.head_tail = 1.; c.influence = inf
+    c = G.constraints.new('DAMPED_TRACK'); c.target = h.rig; c.subtarget = 'finger2-3.R'; c.head_tail = 1.; c.track_axis = 'TRACK_Z'; G.location = (0, 0, 0); G.rotation_euler = (0, 0, 0)
 def dunkle_brille(h, e):               # dark glasses, fixed to the head
     G = []; gm = mat('brillenglas', '#0b0c10', .30, .0); fm = mat('brillenrahmen', '#1a1416', .25, lack=.6); w, hh = .027, .021
     for s in (-1, 1):
@@ -509,9 +529,9 @@ def dunkle_brille(h, e):               # dark glasses, fixed to the head
 def s11(t):                            # Ruth feels the edge: ridged, smooth, ridged
     import motion as Mo; from actors import eyes; from common import area; N = t.N; fb = t.wort('blinde'); fe = t.wort('ertasten'); fw = t.wort('Wert'); studio(s=1.2, mitte=(0, 0, 1.4), key=.40, fuell=.62, oben='#6fbfe8', unten='#d9f1fc')
     h = mensch('ruth', 'drinnen'); e = eyes(h); br = dunkle_brille(h, e); Mo.idle(h, 0, N, seed=5); gesichtslicht(e, 1.); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', fb+4, .8); Mo.look(h, (e[0]+.12, -3, e[2]+.12), 0)
-    a = euro('1', .8); G2 = leer(skala=.0125, kinder=[a]); a.rotation_euler = (pi/2, 0, 0); haelt_muenze(h, G2); fc = fe-2
+    a = euro('1', .8); G2 = leer(skala=.01, kinder=[a]); a.rotation_euler = (pi/2, 0, 0); haelt_muenze(h, G2, .0116); fc = fe-2
     Q = Vector((3, 0, 1.0)); GG = leer(Q, skala=.01); b = euro('1', 1.3); st = stehend(b, .55); st.parent = GG; R = 1.1625*.01; key(b, 'rotation_euler', [(1, -.4), (fc, -.4), (N, 2.0)], i=2)
-    d1 = Matrix.Rotation(.55, 3, 'Z') @ Vector((1, 0, 0)); fr_ = Matrix.Rotation(.55, 3, 'Z') @ Vector((0, -1, 0)); ho, H = hand_('tast', contacts={2: tuple(Q+Vector((0, 0, R+.0066))+fr_*.002), 1: tuple(Q+Vector((0, 0, -R-.0085))+fr_*.002)}, wrist=tuple(Q+Vector((.110, .050, .034))), dir=(-.90, -.30, -.08), palm=(-.05, .20, -.96), side='R', curl={3: (0, 40, 52, 30), 4: (0, 52, 66, 36), 5: (0, 60, 74, 40)}, who='oma', sleeve='#a9576b', skin_kw=dict(res=2048))
+    d1 = Matrix.Rotation(.55, 3, 'Z') @ Vector((1, 0, 0)); fr_ = Matrix.Rotation(.55, 3, 'Z') @ Vector((0, -1, 0)); ho, H = hand_('tast', contacts={2: tuple(Q+(d1*-.42+Vector((0, 0, .91)))*(R+.0052)), 1: tuple(Q+(d1*.30-Vector((0, 0, .95)))*(R+.0062))}, wrist=tuple(Q+Vector((.140, .040, .050))), dir=(-.92, -.25, -.22), palm=(-.25, .15, -.95), side='R', curl={3: (0, 34, 40, 22), 4: (0, 42, 48, 26), 5: (0, 50, 56, 30)}, who='oma', sleeve='#a9576b', skin_kw=dict(res=2048))
     L = [area(Q+Vector((-.16, -.22, .22)), Q, .16, 1.5, (1, .96, .9), 'k'), area(Q+Vector((.2, .1, .2)), Q, .1, .9, (.86, .94, 1), 'r'), area(Q+Vector((.12, -.25, .02)), Q, .2, .9, (.95, .97, 1), 'f')]
     for l in L: l.visible_camera = False
-    c = kamera([(1, (e[0]-.12, e[1]-1.05, e[2]-.02), (e[0]-.05, e[1], e[2]-.10)), (fc-1, (e[0]-.08, e[1]-.88, e[2]-.04), (e[0]-.045, e[1], e[2]-.095))], 58, hand=.3); sprung(c, fc, N, tuple(Q+Vector((.040, -.100, .085))), tuple(Q+Vector((.030, -.082, .074))), tuple(Q+Vector((.003, 0, -.006))), tuple(Q+Vector((.002, 0, -.003))), 60); klein()
+    c = kamera([(1, (e[0]-.12, e[1]-1.05, e[2]-.02), (e[0]-.05, e[1], e[2]-.10)), (fc-1, (e[0]-.08, e[1]-.88, e[2]-.04), (e[0]-.045, e[1], e[2]-.095))], 58, hand=.3); sprung(c, fc, N, tuple(Q+Vector((-.020, -.130, .022))), tuple(Q+Vector((-.004, -.108, .018))), tuple(Q+Vector((.004, 0, -.008))), tuple(Q+Vector((.004, 0, -.006))), 60); klein()
