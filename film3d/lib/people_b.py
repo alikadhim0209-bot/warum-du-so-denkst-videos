@@ -220,6 +220,11 @@ def emil_strasse(h, sit=False):
     _wear(h, 'strasse', EMIL_OUT, sit, k=_E)
     if not sit: _school_bag(h)
     return _finish(h)
+def emil_strasse_glatt(h, sit=False):
+    """like 'strasse', plain jumper without the hood: clean neckline in close-ups"""
+    _wear(h, 'strasse_glatt', {k: v for k, v in EMIL_OUT.items() if k != 'hood'}, sit, k=_E)
+    if not sit: _school_bag(h)
+    return _finish(h)
 EMIL_OUT = dict(copy.deepcopy(EMIL_IN), outer=dict(front=(.050, .010, .078), break_=.20, fabric='twill', over=dict(bend=6., damp=8), rib=False, cuff_shrink=0., cuff_show=.030, spec=dict(below=.085, flare=.010, extra=.014, ease_t=.040, ease_a=.028, cuff=-.004, neck=(.010, .52), voxel=.0092), thick=.0040,
      band=dict(width=.022, thick=.0018), mat=dict(kind='twill', color=(.030, .075, .085), color2=(.022, .055, .065), tile=.012, stitch=(.006, .024), sheen=.10, rough=.72), pockets=((.105, .010, .105, .020, 62), (-.105, .010, .105, .020, -62))))
 del EMIL_OUT['cords']; del EMIL_OUT['top']['pocket']
@@ -257,6 +262,6 @@ KARIM_OFF = dict(shoes=cast.OUTFITS['karim']['shoes'], trousers=_mat(_T('karim')
      pockets=((.135, -.010, .145, .046, 4, .0015), (-.135, -.010, .145, .046, -4, .0015)), buttons=(-.020, .175, .10, 2, .0110)))
 def karim_buero(h, sit=False): return _wear(h, 'buero', KARIM_OFF, sit, k=1.05)
 
-OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
+OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('emil', 'strasse_glatt'): emil_strasse_glatt, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
     ('lena', 'drinnen'): lena_drinnen, ('karim', 'drinnen'): karim_drinnen}
 CAST_EXTRA = {'emil': dict(build=EMIL, look=EMIL_LOOK, default='drinnen')}
