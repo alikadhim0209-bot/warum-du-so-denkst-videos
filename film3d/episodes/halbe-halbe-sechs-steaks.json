@@ -871,10 +871,9 @@
    "sfx": [
     {
      "name": "zettel",
-     "line": "l13",
-     "word": 4,
      "prompt": "small piece of paper being folded",
-     "secs": 0.8
+     "secs": 0.8,
+     "at": 0.05
     }
    ],
    "note": "In Lenas Hand: Der Zettel lag in der Speisekarte, Karim hat nichts gemerkt. Nur diese Zeile ist zu lesen, der Rest ist weggeknickt: Was soll sie bringen?"
@@ -1260,7 +1259,8 @@
      "kind": "taschenrechner",
      "data": {
       "zeile": "184 − 58",
-      "ergebnis": "126 €"
+      "ergebnis": "126 €",
+      "uhr": "21:34"
      }
     }
    },

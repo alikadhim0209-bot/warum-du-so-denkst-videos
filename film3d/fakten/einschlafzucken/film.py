@@ -108,14 +108,14 @@ def s1(t):
     beine(Mo, lambda f: None if f < los+5 else (lambda w: dict(L=(.10*w, -.34*w-.10*w*z_(f), .34*w+.10*w*z_(f), -25*w), R=(-.12*w, -.22*w+.10*w*z_(f), .26*w-.10*w*z_(f), -15*w)))(ez(f, los+5, los+16)))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=2, blinks=False); Mo.set_pose(h, 'steht', 0, arm_L=ARM(), arm_R=ARM(), head=(2, 0, 6)); Mo.set_pose(h, 'steht', 8, blend=18, arm_L=ARM(), arm_R=ARM(), head=(4, 4, 15), neck=(0, 2, 4)); Mo.emotion(h, 'schlaeft', 0); Mo.emotion(h, 'schrei', pl+2, blend=3); Mo.look(h, None, 0)
-        Mo.set_pose(h, 'steht', auf-5, blend=6, arm_L=WURF(), arm_R=WURF(.1)); i = 0
-        for f in range(auf+8, t.N+4, 6): i += 1; Mo.set_pose(h, 'steht', f, blend=6, arm_L=WURF(.16 if i % 2 else -.12, -.02), arm_R=WURF(-.10 if i % 2 else .16, .02), head=(-6, 5*(-1)**i, 4*(-1)**i))
+        Mo.set_pose(h, 'steht', auf-5, blend=6, arm_L=WURF(.02, -.17), arm_R=WURF(.10, -.17)); i = 0          # narrow at first: the hands have to pass between the two open mattress halves
+        for f in range(los+9, t.N+4, 6): i += 1; Mo.set_pose(h, 'steht', f, blend=6, arm_L=WURF(.16 if i % 2 else -.12, -.02), arm_R=WURF(-.10 if i % 2 else .16, .02), head=(-6, 5*(-1)**i, 4*(-1)**i))
     d = Decke(oben=1.31); P = koerperpunkte(h, [1])[0]; H = d.H(P); d.bauen(d.V(H)); ki = kissen(); himmel(); W = []; rng = random.Random(4)
     for q in range(9): W.append((wolke((0, 0, 0), rng.uniform(.8, 1.5), q), rng.uniform(-2.6, 2.6), rng.uniform(4, 22), 1+rng.uniform(-3.0, 2.6)))
     fall = lambda f, g=1.: 0. if f < los else g*(.5*13*((f-los)/24)**2+.9*(f-los)/24)
     from common import area; sch = area((0, -2.2, 2.0), (0, 0, 1.1), 1.6, .1, (1, .95, .88), 'fall'); sch.visible_camera = False; sch.constraints.clear(); sch.rotation_euler = (math.radians(68), 0, 0); key(sch.data, 'energy', [(1, .1), (los, .1), (los+8, 125), (t.N, 210)])
     def bewegen(f):
-        sch.location = (.1, fall(f)-2.4, 2.1); klappe(halb, 96*raus(f, auf, auf+6)+8*wipp(f, auf+6, 6, 9)); y = fall(f); h.rig.location = (.10*math.sin(max(0, f-los)*.12), y, .0); h.rig.rotation_euler = (math.radians(-14*ez(f, los+7, t.N)), math.radians(22*ez(f, los+5, t.N+6)), 0)
+        sch.location = (.1, fall(f)-2.4, 2.1); klappe(halb, 96*raus(f, auf, auf+6)+8*wipp(f, auf+6, 6, 9)); y = fall(f); h.rig.location = (.10*math.sin(max(0, f-los-8)*.12), y, .0); h.rig.rotation_euler = (math.radians(-14*ez(f, los+7, t.N)), math.radians(22*ez(f, los+5, t.N+6)), 0)
         x = max(0, f-los-6)/24; w = ez(f, los+7, los+17); atm = .004*math.sin(f*.16)*np.exp(-((d.XX/.25)**2+((d.ZZ-1.2)/.3)**2)); V = d.V(H-atm); ph = f*.62; V[..., 1] += fall(f, .70)-.05*ez(f, los-2, los+2)-.12*w+w*(.13*np.sin(d.XX*6+ph)+.11*np.sin(d.ZZ*5-ph*1.2)+.05*np.sin(d.XX*9-d.ZZ*7+ph)); c = V.reshape(-1, 3).mean(0); a = w*x*1.1; V = V-c; V[..., 0] *= 1-.18*w; R = achsdreh((.5, .15, 1), a*.9); V = V@R.T+c+A([1.25, 0, -.80])*(x*1.25); setz(d.o, V)
         ki.location = (-.95*x*x-.45*x, LIEGE-.02+fall(f, 1.12), 1.74+2.6*x); ki.rotation_euler = (-1.4*x, .8*x, -1.9*x)
         for o, x_, y_, z in W: o.location = (x_, y_-max(0, f-auf)*.16, z)
@@ -124,7 +124,7 @@ def s2(t):
     ru, he = t.wort('ruck'), t.wort('hellwach'); h, Mo, halb = szene_bett(); a = ru-1; lider(Mo, lambda f: 1-ez(f, a+3, a+6) if f < he-9 else max(ez(f, he-9, he-6)*(1-ez(f, he-3, he)), 0)); k = lambda f: puls(f, a, 3, 5)
     beine(Mo, lambda f: None if f < a else dict(L=(.10*k(f), -.42*k(f), .30*k(f), -20*k(f)), R=(-.08*k(f), -.62*k(f), .52*k(f), -30*k(f))))
     with Mo.batch(h):
-        Mo.idle(h, 0, t.N, seed=2, blinks=False); Mo.set_pose(h, 'steht', 0, arm_L=ARM(), arm_R=ARM(), head=(4, 4, 15), neck=(0, 2, 4)); Mo.emotion(h, 'schlaeft', 0); Mo.set_pose(h, 'steht', a-1, blend=4, arm_L=WURF(-.05, .04), arm_R=WURF(.05, .04), head=(12, 0, 0), neck=(12, 0, 0), chest=(9, 0, 0)); Mo.emotion(h, 'geschockt', a+1, blend=3); Mo.set_pose(h, 'steht', a+9, blend=5, arm_L=KRALLE, arm_R=KRALLE, head=(2, 0, 0), neck=(2, 0, 0)); Mo.set_pose(h, 'steht', he-2, blend=5, arm_L=KRALLE, arm_R=KRALLE, head=(7, -3, -6), neck=(8, 0, 0), chest=(4, 0, 0)); Mo.emotion(h, 'wach', he-3, blend=3); Mo.look(h, (.0, -1.3, 1.45), 0); Mo.look(h, (.6, -1.2, 1.5), he+9, head=.4); Mo.look(h, (-.5, -1.2, 1.5), he+18, head=.4)
+        Mo.idle(h, 0, t.N, seed=2, blinks=False); Mo.set_pose(h, 'steht', 0, arm_L=ARM(), arm_R=ARM(), head=(4, 4, 15), neck=(0, 2, 4)); Mo.emotion(h, 'schlaeft', 0); Mo.set_pose(h, 'steht', a-2, blend=4, arm_L=WURF(-.05, .04), arm_R=WURF(.05, .04), head=(12, 0, 0), neck=(12, 0, 0), chest=(9, 0, 0)); Mo.emotion(h, 'geschockt', a+1, blend=3); Mo.set_pose(h, 'steht', a+9, blend=5, arm_L=KRALLE, arm_R=KRALLE, head=(2, 0, 0), neck=(2, 0, 0)); Mo.set_pose(h, 'steht', he-2, blend=5, arm_L=KRALLE, arm_R=KRALLE, head=(7, -3, -6), neck=(8, 0, 0), chest=(4, 0, 0)); Mo.emotion(h, 'wach', he-3, blend=3); Mo.look(h, (.0, -1.3, 1.45), 0); Mo.look(h, (.6, -1.2, 1.5), he+9, head=.4); Mo.look(h, (-.5, -1.2, 1.5), he+18, head=.4)
     ho = lambda f: -.13*puls(f, a, 3, 3.2)+.018*wipp(f, a+10, 6, 7); import bpy
     h.rig.rotation_mode = 'XYZ'; key(h.rig, 'location', [(f, (0, ho(f), 0)) for f in range(1, t.N+1)], 'linear'); d = Decke(oben=1.31); fr = list(range(1, min(t.N, a+34)+1)); PP = koerperpunkte(h, fr); HH = [d.H(p) for p in PP]; ki = kissen()
     G = []; alt = HH[0]; v = 0*alt
@@ -273,7 +273,7 @@ def s9(t):
 def s10(t):
     import bpy, actors; from mathutils import Vector; from common import area; anfang(); ni, me, ha = t.wort('nicht'), t.wort('meistens'), t.wort('harmlos'); studio('#16336b', '#24509a', s=1.4, mitte=(0, 0, 1.2), key=.0, kante=.0, fuell=.16); h, Mo = jonas('sitzt'); e = A(actors.eyes(h)); print('AUGEN', e)
     for ort, ziel, gr, st, fa in (((-1.8, -1.6, 2.3), e, 1.0, 46, (.45, .64, 1.)), ((1.3, -.9, 1.7), e, .5, 24, (1., .68, .36)), ((0, -2.4, 1.5), e, .9, 16, (1., .9, .8))): q = area(Vector(ort), Vector(ziel), gr, st, fa, 'nacht'); q.visible_camera = False
-    KI = dict(space='chest', at=(.175, -.37, -.20), dir=(-.80, -.42, .10), palm=(-.25, .95, .1), pole=(.9, .1, -.6), still=1, **_h((10, 13, 16, 20), (6, 8, 10), -4))
+    KI = dict(space='chest', at=(.175, -.37, -.20), dir=(-.80, -.42, .10), palm=(-.25, .95, .1), pole=(.9, .1, -.6), still=1, **_h((10, 13, 13, 16), (10, 12, 12), -2))
     lider(Mo, lambda f: ez(f, ha+1, ha+5))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=5, blinks=True); Mo.set_pose(h, 'sitzt', 0, arm_L=KI, arm_R=KI); Mo.emotion(h, 'fragend', 0); Mo.look(h, (-.35, -2, 1.45), 0, head=.4); Mo.look(h, (.0, -2.2, float(e[2])), 14, head=.7); Mo.set_pose(h, 'sitzt', ni-3, blend=6, arm_L=KI, arm_R=KI, clav=(0, -11, -3), head=(-3, 4, 9)); Mo.set_pose(h, 'sitzt', ni+8, blend=7, arm_L=KI, arm_R=KI, head=(3, 0, 0)); Mo.emotion(h, 'beruhigt', ni-3, blend=6); Mo.set_pose(h, 'sitzt', me+2, blend=8, arm_L=KI, arm_R=KI, head=(2, 0, 0)); Mo.emotion(h, 'beruhigt', me+5, blend=7); Mo.emotion(h, 'schlaeft', ha+4, blend=6)
