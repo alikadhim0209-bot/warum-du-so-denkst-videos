@@ -109,7 +109,7 @@ export default{
  // 5 ---- Prüfraum
  {name:'Im Prüfraum',ab:{satz:4},bau(b){pruefraum(b,{licht:{weite:1.0,ziel:[0,.3,-.3]}});const m=mensch(b,PRUEF),w=wuerfel(b);b.aufheller(.5);b.fokus(null,{blende:.7});rolle(w,0,[0,.004,.12],.5);
    return(t,u)=>{m.position.set(.02,-TISCHH,-.56);const e=stufe(.55,.85,u),zug=.5+.5*Math.sin(t*5.5);m.stehen(t,{beugen:.08+.05*e});m.hand('l',V(.09,.30,-.24),{finger:[-.55,.75,.30],flaeche:[-.4,-.1,1],ellbogen:[1,-.6,-.3]}).finger('l',.10,{spreiz:.4});m.hand('r',V(-.045+.012*zug,.225-.018*zug,-.195),{finger:[.85,.25,-.15],flaeche:[.2,.1,-1],ellbogen:[-1,-.6,-.2]}).finger('r',.55,{dau:.5});m.schau(u<.5?[.08,.33,-.2]:[0,.03,.14],.6);m.mimik('skeptisch',1,{t,seite:'l'});
-     b.kamera(kf(u,[[0,[.42,.62,1.55]],[1,[.10,.46,1.12]]]),kf(u,[[0,[0,.27,-.35]],[1,[.0,.26,-.30]]]),42,{t})}}},
+     b.kamera(kf(u,[[0,[.42,.62,1.55]],[1,[.12,.50,1.26]]]),kf(u,[[0,[0,.29,-.35]],[1,[.0,.315,-.32]]]),42,{t})}}},
  // 6 ---- Magnet: Büroklammer springt, Würfel nicht
  {name:'Magnet findet nichts',ab:{satz:5},bau(b){pruefraum(b,{licht:{weite:.3,ziel:[0,.05,.08]}});b.aufheller(.35);const w=wuerfel(b),m=mensch(b,PRUEF);rolle(w,0,[.040,.004,.14],.42);const mag=stabmagnet(b),kl=new T.Group();b.add(kl);b.rohr(klammer(),.0009,b.mat('#dfe4e8',{metall:.95,rau:.22}),{eltern:kl,seg:120});b.fokus([0,.03,.14],{blende:.5});const D=b.dauer,tk=Math.min(b.zeit(5,'findet')-.08,D*.45);
    return(t,u)=>{// Magnet senkt sich über der Klammer, zieht sie bei tk an und wandert weiter über den Würfel
@@ -128,7 +128,7 @@ export default{
  // 9 ---- ehrlicher Würfel bleibt stehen
  {name:'Ehrlicher bleibt stehen',ab:{satz:7},bau(b){pruefraum(b,{licht:{weite:.5,ziel:[0,.2,-.1]}});b.aufheller(.5);const w=wuerfel(b),h=halterung(b,S0,{pos:[0,.004,.27]}),m=mensch(b,PRUEF);b.fokus([0,.05,.22],{blende:.4});
    return(t,u)=>{h.setze(w,2.05,1);m.position.set(0,-1.280,-.36);const n=Math.sin(clamp(u*1.25-.15)*PI*2)*.5*(u>.12&&u<.92);m.stehen(t,{beugen:.14+.10*n,kopf:[0,0,0]});for(const [k,q] of [['l',1],['r',-1]])m.hand(k,V(q*.17,.03,.03),{finger:[-q*.6,-.1,.8],flaeche:[0,-1,0],ellbogen:[q,-.2,-.4]}).finger(k,.25);m.schau([0,.12+.10*n,.6],.5);m.mimik('schmunzeln',1,{t});
-     b.kamera([lerp(.05,.02,u),.150,lerp(.66,.61,u)],[0,.010,.0],54,{t})}}},
+     b.kamera([lerp(.05,.02,u),.150,lerp(.72,.67,u)],[0,.052,.0],56,{t})}}},
  // 10 --- gezinkter dreht sich von allein
  {name:'Dreht sich von allein',ab:{satz:7,wort:'dieser'},bau(b){pruefraum(b,{licht:{weite:.32,ziel:[0,.06,.12]}});b.aufheller(.45);const w=wuerfel(b),h=halterung(b,S0,{pos:[0,.004,.20]}),m=dunkel(mensch(b,PRUEF),.6),z=schwer(b,w,S0*1.0);w.koerper.material.transparent=true;w.koerper.material.depthWrite=false;w.koerper.renderOrder=2;w.koerper.material.envMapIntensity=.15;w.koerper.material.clearcoat=0;w.koerper.material.roughness=.6;w.koerper.material.specularIntensity=.25;z.mat.depthTest=false;z.children[0].renderOrder=2.5;const l=b.punkt([0,.03,.2],'#ff8a1e',0,.25);b.fokus([0,.05,.20],{blende:.35});
    return(t,u)=>{// Pendel: startet aus der Ruhe, schwere Seite schwingt nach unten und kommt dort zur Ruhe
