@@ -5,7 +5,7 @@ import kern, math, random, ctypes, subprocess, struct
 import numpy as np
 CA = kern.W+'/airbag-dreissig-millisekunden'; os.makedirs(CA, exist_ok=True); PI = math.pi
 # ================================================================= cloth
-SOLVER = 6         # raise after a change of the solver: old bakes are ignored
+SOLVER = 11         # raise after a change of the solver: old bakes are ignored
 def _lib():
     p = f'{CA}/tuch{SOLVER}'
     if not os.path.exists(p+'.so'): open(p+'.c', 'w').write(_C.split('/*C')[1].split('C*/')[0]); subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', '-o', p+f'.{os.getpid()}.so', p+'.c', '-lm']); os.replace(p+f'.{os.getpid()}.so', p+'.so')
@@ -25,8 +25,8 @@ def sacknetz(R=3.5, K=36, mund=.5):
 def gefaltet(X, S, ri=.20, ra=.60, lagen=5, z0=.50, z1=.86):
     rng = np.random.default_rng(3); r = np.hypot(*X.T); th = np.arctan2(X[:, 1], X[:, 0]); R = r.max(); s = np.where(S < 0, r/R, 2-r/R); rr = ri+(ra-ri)*np.abs((s*lagen % 2)-1); rr = np.where(S > 0, np.minimum(rr, r), rr); z = z0+(z1-z0)*s/2
     k = np.clip((r-.5)/.35, 0, 1); b = S < 0; rr = np.where(b, .5*(1-k)+rr*k, rr); z = np.where(b, .26+(z-.26)*k, z); o = np.stack([rr*np.cos(th), rr*np.sin(th), z], 1); return o+rng.normal(0, .012, o.shape)*(~(b & (r < .62)))[:, None]
-RADFORM = [(.42, .24), (.60, .26), (.63, .90), (.80, .99), (1.60, .87), (1.68, 1.0), (1.76, 1.08), (1.85, 1.10), (1.95, 1.06), (2.0, .95), (1.98, .84)]
-def tuch(name, start, N, druck, sub=60, grav=((0, 0),), pull=(0, 0, -1), dehn=1e-7, stauch=.1, bieg=.1, damp=.15, fr=.02, kugeln=None, selbst=0., masse=.01, form=RADFORM, vor=0):
+RADFORM = [(0, .45), (.46, .45), (.48, .27), (.60, .26), (.63, .90), (.80, .99), (1.60, .87), (1.68, 1.0), (1.76, 1.08), (1.85, 1.10), (1.95, 1.06), (2.0, .95), (1.98, .84)]
+def tuch(name, start, N, druck, sub=60, grav=((0, 0),), pull=(0, 0, -1), dehn=1e-7, stauch=.1, bieg=.1, damp=.15, fr=.02, kugeln=None, selbst=0., masse=.01, form=RADFORM, ziel=None, zug=((0, 0),)):
     """runs or loads one simulation: float32 array frames x verts x 3 (dm)"""
     p = f'{CA}/sim{SOLVER}_{name}.npy'
     if os.path.exists(p): return np.load(p, mmap_mode='r')
@@ -34,12 +34,18 @@ def tuch(name, start, N, druck, sub=60, grav=((0, 0),), pull=(0, 0, -1), dehn=1e
     for t in F:
         for i in range(3): M_.setdefault(tuple(sorted((int(t[i]), int(t[(i+1) % 3])))), []).append(int(t[(i+2) % 3]))
     bp = np.array([v for v in M_.values() if len(v) == 2], 'i4'); L = lambda e: np.hypot(*(X[e[:, 0]]-X[e[:, 1]]).T); h = L(ed).mean(); lb = L(bp); lb = np.where(lb < h*1.2, h*1.6, lb); w = np.where((S < 0) & (np.hypot(*X.T) < .62), 0., 1/masse)
-    rr = np.hypot(*X.T); zi = np.where((S > 0) & (rr < 1.12))[0].astype('i4'); zl = np.full(len(zi), 3.30)        # tether straps behind the inner seam
-    ip = lambda a: np.interp(np.arange(N), *zip(*a)); K = np.zeros((N, 0, 4)) if kugeln is None else kugeln; Q = [np.array(a, 'f8') for a in (L(ed), lb, w, start, ip(druck), ip(grav), np.tile(np.array(pull, float), (N, 1)), form, K)]; o = np.empty((N, n, 3), 'f4'); c = lambda a: a.ctypes.data_as(ctypes.c_void_p); d = ctypes.c_double; t0 = time.time()
-    _lib().lauf(n, len(F), c(F), len(ed), c(ed), c(Q[0]), len(bp), c(bp), c(Q[1]), c(Q[2]), c(Q[3]), N, sub, c(Q[4]), c(Q[5]), c(Q[6]), d(dehn), d(stauch), d(bieg), d(damp), len(form), c(Q[7]), d(fr), K.shape[1], c(Q[8]), len(zi), c(zi), c(zl), d(selbst), c(o)); print(f'Tuch {name}: {time.time()-t0:.1f} s, r {np.hypot(o[-1, :, 0], o[-1, :, 1]).max():.2f} z {o[-1, :, 2].max():.2f}', flush=True)
+    rr = np.hypot(*X.T); zi = np.where((S > 0) & (rr < 1.12))[0].astype('i4'); zl = np.full(len(zi), 3.15)        # tether straps behind the inner seam
+    ip = lambda a: np.interp(np.arange(N), *zip(*a)); K = np.zeros((N, 0, 4)) if kugeln is None else kugeln; Q = [np.array(a, 'f8') for a in (L(ed), lb, w, start, ip(druck), ip(grav), np.tile(np.array(pull, float), (N, 1)), form, K, start if ziel is None else ziel, ip(zug))]; o = np.empty((N, n, 3), 'f4'); c = lambda a: a.ctypes.data_as(ctypes.c_void_p); d = ctypes.c_double; t0 = time.time()
+    _lib().lauf(n, len(F), c(F), len(ed), c(ed), c(Q[0]), len(bp), c(bp), c(Q[1]), c(Q[2]), c(Q[3]), N, sub, c(Q[4]), c(Q[5]), c(Q[6]), d(dehn), d(stauch), d(bieg), d(damp), len(form), c(Q[7]), d(fr), K.shape[1], c(Q[8]), len(zi), c(zi), c(zl), c(Q[9]), c(Q[10]), d(selbst), c(o)); print(f'Tuch {name}: {time.time()-t0:.1f} s, r {np.hypot(o[-1, :, 0], o[-1, :, 1]).max():.2f} z {o[-1, :, 2].max():.2f}', flush=True)
     o = np.concatenate([np.array(start, 'f4')[None], o]); np.save(p[:-4]+f'.{os.getpid()}.npy', o); os.replace(p[:-4]+f'.{os.getpid()}.npy', p); return np.load(p, mmap_mode='r')
-def sim_auf(): X, F, S = sacknetz(); return tuch('auf', gefaltet(X, S), 70, [(0, .5), (10, 1.2), (34, 1.2), (40, .8)])
-LOCH = [(2.55, a) for a in (PI-.52, PI+.52)]        # vents in the back sheet: flat radius (dm), angle; pi = 12 o'clock
+def sim_auf():
+    """deployment from the folded packet; near the end the cloth is drawn to a cleanly inflated bag, so that no twisted fold survives"""
+    X, F, S = sacknetz(); r = np.hypot(*X.T); k = np.clip((r-.62)/.6, 0, 1); k = k*k*(3-2*k); rng = np.random.default_rng(1); z = np.where(S > 0, 1.5, np.where(S < 0, .26*(1-k)+1.40*k, 1.45))+rng.normal(0, .01, len(X))*(S >= 0)
+    R = tuch('rund', np.c_[X, z], 60, [(0, .3)], damp=.5)[-1]; Z = np.array(R, 'f8'); th = np.arctan2(X[:, 1], X[:, 0]); from scipy.ndimage import gaussian_filter1d as gf
+    q = np.round(r/3.5*36).astype(int); lauf_ = np.where(S < 0, q, 72-q); prof = np.array([(np.hypot(*Z[lauf_ == j, :2].T).mean(), Z[lauf_ == j, 2].mean()) for j in range(6, 73)]); prof[-1, 0] = 0      # mouth -> seam -> middle of the front sheet; averaged round the axis = no corners along the mesh directions
+    m = np.r_[prof, prof[-2::-1]*[-1, 1]]; m = gf(m, 2.2, axis=0)[:len(prof)]; m[:4] = prof[:4]; k_ = np.clip(lauf_-6, 0, 66); falte = .023*np.exp(-((lauf_-36)/7.)**2)*np.sin(40*th+1.3*np.sin(3*th))+.02*np.exp(-((lauf_-40)/16.)**2)*np.sin(13*th+2); rr = m[k_, 0]*(1+falte*.6); ziel = np.c_[rr*np.cos(th), rr*np.sin(th), m[k_, 1]+falte*.5]; ziel[(S < 0) & (r < .62)] = Z[(S < 0) & (r < .62)]
+    return tuch('auf', gefaltet(X, S), 70, [(0, .5), (10, 1.2), (20, 1.1), (30, .4), (40, .3)], ziel=ziel, zug=[(0, 0), (12, 0), (17, .0006), (24, .008), (30, .05), (70, .05)])
+LOCH = [(2.90, a) for a in (PI-.50, PI+.50)]        # vents in the back sheet: flat radius (dm), angle; pi = 12 o'clock
 def stoff(name='sackstoff', farbe='#f4f5f7', alpha=1.):
     """woven nylon: weave + soft crumple from the flat position (uv), stitched seam rings"""
     import bpy
@@ -76,7 +82,7 @@ def anker(name, zeit, r, a, N, art='linear', schritt=1):
     """follows a point of the back sheet: list of (frame, position, normal) in module metres"""
     B = np.load(f'{CA}/sim{SOLVER}_{name}.npy', mmap_mode='r'); X, F, S = sacknetz(); d = np.hypot(X[:, 0]-r*math.cos(a), X[:, 1]-r*math.sin(a))+(S >= 0)*9; ring = np.where((d > .15) & (d < .32))[0]; an = np.arctan2(X[ring, 1]-r*math.sin(a), X[ring, 0]-r*math.cos(a)); ring = ring[np.argsort(an)]; o = []
     for f in range(1, N+1, schritt):
-        t = np.interp(f, *zip(*zeit)); i = int(min(len(B)-2, max(0, math.floor(t)))); u = min(1, max(0, t-i)); P = (B[i][ring]*(1-u)+B[i+1][ring]*u)*.1; c = P.mean(0); q = P-c; n = np.linalg.svd(q)[2][2]; w = np.cross(q, np.roll(q, -3, 0)).sum(0); n = n*(-1 if n @ w > 0 else 1); o.append((f, c, n))
+        t = np.interp(f, *zip(*zeit)); i = int(min(len(B)-2, max(0, math.floor(t)))); u = min(1, max(0, t-i)); P = (B[i][ring]*(1-u)+B[i+1][ring]*u)*.1; c = P.mean(0); q = P-c; n = np.linalg.svd(q)[2][2]; w = np.cross(q, np.roll(q, -3, 0)).sum(0); n = n*(-1 if n @ np.array((-.5, math.sin(a)*.4, -.8)) < 0 else 1); n = n*.45+np.array((-.45, math.sin(a)*.5, -.75)); o.append((f, c, n/np.linalg.norm(n)))
     return o
 def loch(name, zeit, k, N):
     """reinforced rim + dark opening on vent k, follows the cloth; returns (group, last position, last normal)"""
@@ -233,7 +239,7 @@ def tablettenstoff():
     if 'front' in N: return m
     p = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); v = N.new('ShaderNodeValue'); v.name = 'front'; v.outputs[0].default_value = 0; g = N.new('ShaderNodeNewGeometry'); s = N.new('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); c = N.new('ShaderNodeCombineXYZ'); L(s.outputs[0], c.inputs[0]); L(s.outputs[1], c.inputs[1]); l = N.new('ShaderNodeVectorMath'); l.operation = 'LENGTH'; L(c.outputs[0], l.inputs[0])
     a = N.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; L(l.outputs['Value'], a.inputs[0]); a.inputs[1].default_value = -1000; L(v.outputs[0], a.inputs[2]); d = N.new('ShaderNodeMath'); d.operation = 'MULTIPLY'; d.use_clamp = True; d.inputs[1].default_value = 1/5.; L(a.outputs[0], d.inputs[0]); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 420; L(g.outputs['Position'], nz.inputs['Vector'])
-    r = N.new('ShaderNodeValToRGB'); E = r.color_ramp.elements; E[0].color = (*rgb('#ff7a00'), 1); E[1].color = (*rgb('#ffc021'), 1); E[0].position = .38; E[1].position = .62; L(nz.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Emission Color']); h = N.new('ShaderNodeValue'); h.name = 'hitze'; h.outputs[0].default_value = 3.4; k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; L(d.outputs[0], k.inputs[0]); L(h.outputs[0], k.inputs[1]); L(k.outputs[0], p.inputs['Emission Strength']); return m
+    r = N.new('ShaderNodeValToRGB'); E = r.color_ramp.elements; E[0].color = (*rgb('#ff5a00'), 1); E[1].color = (*rgb('#ffb400'), 1); E[0].position = .38; E[1].position = .62; L(nz.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Emission Color']); h = N.new('ShaderNodeValue'); h.name = 'hitze'; h.outputs[0].default_value = 3.4; k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; L(d.outputs[0], k.inputs[0]); L(h.outputs[0], k.inputs[1]); L(k.outputs[0], p.inputs['Emission Strength']); w = N.new('ShaderNodeMix'); w.data_type = 'RGBA'; kl = N.new('ShaderNodeMath'); kl.operation = 'MINIMUM'; kl.inputs[1].default_value = .93; L(k.outputs[0], kl.inputs[0]); w.inputs[6].default_value = (*rgb('#ffc62a'), 1); w.inputs[7].default_value = (.25, .02, 0, 1); L(kl.outputs[0], w.inputs[0]); L(w.outputs[2], p.inputs['Base Color']); return m
 def alle(D):
     o = []
     for v in (D.values() if isinstance(D, dict) else D): o += alle(v) if isinstance(v, (list, tuple, dict)) else [v]
@@ -251,15 +257,26 @@ def hand_auf(loc, dir=(-1, .25, 0), hoch=.034, daumen=(.052, .040), frei=.0085, 
     for k, (l, s) in {1: daumen, 2: (.108, .030), 3: (.118, .008), 4: (.108, -.015), 5: (.084, -.036)}.items(): p = L+d*l+q*s; K[k] = (p[0], p[1], z(p))
     h = props_hand.hand(K, tuple(w), tuple(d+np.array((0, 0, -.10))), (0, 0, -1), who='mann', sleeve=sleeve, wander=False, skin_kw=dict(res=1024)); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]; return gruppe(neu, name='hand')
 # ================================================================= shots
+def daumenfalte(p=(-.4936, -.2832, 1.0735), r=.017):
+    """irons out the sharp fold in the web of the thumb"""
+    import bpy; o = bpy.data.objects['handR_body']; bpy.context.view_layer.update(); an = [m for m in o.modifiers if m.type in ('SUBSURF', 'MULTIRES', 'MASK')]; alt = [m.show_viewport for m in an]
+    for m in an: m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg).data; n = len(e.vertices); print('Hand', n, len(o.data.vertices), [m.type for m in o.modifiers]); V = np.empty(n*3, 'f4'); e.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+    for m, a in zip(an, alt): m.show_viewport = a
+    if n != len(o.data.vertices): return
+    g = o.vertex_groups.new(name='falte'); D = np.linalg.norm(V-np.array(p), axis=1)
+    for i in np.where(D < r)[0]: g.add([int(i)], float(min(1, 1.6*(1-D[i]/r))), 'REPLACE')
+    m = o.modifiers.new('falte', 'SMOOTH'); m.factor = .5; m.iterations = 40; m.vertex_group = 'falte'; k = next((i for i, q in enumerate(o.modifiers) if q.type == 'SUBSURF'), None)
+    if k is not None: o.modifiers.move(len(o.modifiers)-1, k)
 def s1(t):
-    studio(s=.30, mitte=(0, 0, .09), key=1.); O = kranz()+speichen()+nabe()+saeule(); p = [polster()]+hupe_zeichen(); d = t.wort('drückst')+2; P = gruppe(p); H = hand_auf((.034, .004, .0955), (-1, .16, 0), hoch=.040, daumen=(.066, .052)); H2 = gruppe([H]); G = gruppe(O+[P, H2])
-    key(H2, 'location', [(1, (.030, -.012, .062)), (d-1, (0, 0, .001)), (d+1, (0, 0, -.0045)), (t.wort('Hupe'), (0, 0, -.0045)), (t.N, (0, 0, -.003))], 'rein'); key(P, 'location', [(1, (0, 0, 0)), (d-1, (0, 0, 0)), (d+1, (0, 0, -.005)), (t.N, (0, 0, -.004))], 'raus')
+    studio(s=.30, mitte=(0, 0, .09), key=1.); O = kranz()+speichen()+nabe()+saeule(); p = [polster()]+hupe_zeichen(); d = t.wort('drückst')+2; P = gruppe(p); H = hand_auf((.034, .004, .0955), (-1, .16, 0), hoch=.040, daumen=(.066, .052)); daumenfalte(); H2 = gruppe([H]); G = gruppe(O+[P, H2])
+    key(H2, 'location', [(1, (.055, .020, .075)), (d-1, (0, 0, .001)), (d+1, (0, 0, -.0045)), (t.wort('Hupe'), (0, 0, -.0045)), (t.N, (0, 0, -.003))], 'rein'); key(P, 'location', [(1, (0, 0, 0)), (d-1, (0, 0, 0)), (d+1, (0, 0, -.005)), (t.N, (0, 0, -.004))], 'raus')
     kamera([(1, (.26, -.33, .46), (.012, 0, .10)), (d, (.24, -.30, .43), (.012, 0, .10)), (t.N, (.20, -.27, .37), (.01, 0, .10))], 50)
 def s2(t):
     studio(s=.16, mitte=(0, 0, .03), key=1.05); D = dose(); Gh = gehaeuse(); hin = alle(D)+alle(Gh)+[paket()]+kabel(); vor = alle(dose(True))+alle(gehaeuse(True))+[paket(True)]; V = gruppe(vor); u = t.wort('unter'); e = t.wort('Treibsatz')
     H = hand_auf((.036, .050, .0955), (-1, .06, 0), hoch=.040, daumen=(.070, .040))
     key(V, 'location', [(1, (0, 0, 0)), (u, (0, 0, 0)), (u+9, (-.10, -.20, -.10))], 'rein'); key(V, 'rotation_euler', [(1, (0, 0, 0)), (u, (0, 0, 0)), (u+9, (.5, -.2, -1.1))], 'rein'); sichtbar_gruppe(vor, 0, u+10)
-    m = tablettenstoff(); fwert(m, 'front', [(1, 0), (e, 0), (e+7, 34), (t.N, 34)]); fwert(m, 'hitze', [(1, 0), (e, 0), (e+6, 1.5), (e+12, .75), (t.N, 1.05)])
+    m = tablettenstoff(); fwert(m, 'front', [(1, 0), (e, 0), (e+7, 34), (t.N, 34)]); fwert(m, 'hitze', [(1, 0), (e, 0), (e+6, 1.15), (e+12, .6), (t.N, .95)])
     kamera([(1, (.16, -.42, .33), (.005, 0, .09)), (u+8, (.05, -.44, .13), (0, 0, .045)), (t.N, (-.02, -.33, .07), (0, 0, .032))], 58)
 def sichtbar_gruppe(obs, f0, f1):
     for o in obs: sichtbar(o, f0, f1)
@@ -281,7 +298,7 @@ def gasstoff(ri=.030, ra=.042):
     m = mat('gas', '#7fe0ff', .5); nt = m.node_tree; N = nt.nodes; L = nt.links.new
     if 'grenze' in N: return m
     p = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); g = N.new('ShaderNodeObjectInfo'); s = N.new('ShaderNodeVectorMath'); s.operation = 'MULTIPLY'; s.inputs[1].default_value = (1, 1, 0); L(g.outputs['Location'], s.inputs[0]); l_ = N.new('ShaderNodeVectorMath'); l_.operation = 'LENGTH'; L(s.outputs[0], l_.inputs[0]); hz = N.new('ShaderNodeSeparateXYZ'); L(g.outputs['Location'], hz.inputs[0]); ob = N.new('ShaderNodeMath'); ob.operation = 'GREATER_THAN'; ob.inputs[1].default_value = .0425; L(hz.outputs[2], ob.inputs[0]); l = N.new('ShaderNodeMath'); l.operation = 'ADD'; L(l_.outputs['Value'], l.inputs[0]); L(ob.outputs[0], l.inputs[1]); q = N.new('ShaderNodeMapRange'); q.name = 'grenze'; q.inputs[1].default_value = ri; q.inputs[2].default_value = ra; L(l.outputs['Value'], q.inputs[0])
-    r = N.new('ShaderNodeValToRGB'); E = r.color_ramp.elements; E[0].color = (*rgb('#ff8a10'), 1); E[1].color = (*rgb('#6fdcff'), 1); e = E.new(.5); e.color = (*rgb('#ffe0a0'), 1); L(q.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); L(r.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = .85; return m
+    r = N.new('ShaderNodeValToRGB'); E = r.color_ramp.elements; E[0].color = (*rgb('#ff8a10'), 1); E[1].color = (*rgb('#6fdcff'), 1); e = E.new(.5); e.color = (*rgb('#ffe0a0'), 1); L(q.outputs[0], r.inputs[0]); dk = N.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.inputs[0].default_value = .7; dk.inputs[7].default_value = (0, 0, 0, 1); L(r.outputs[0], dk.inputs[6]); L(dk.outputs[2], p.inputs['Base Color']); L(r.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = .8; return m
 def fahne(ort, richtung, f0, f1, n=40, laenge=.24, r=.011, dauer=13, streu=.35, seed=1, m=None, start=.012, voll=None):
     """jet of growing soft air balls out of a hole; voll = frame from which the jet doubles"""
     import bpy; from mathutils import Vector; rng = random.Random(seed); m = m or mat('fahne', '#8fe4ff', .6, leucht=.75, alpha=.62); proto = kugel(r, (0, 0, 0), m, sub=2); me = proto.data; bpy.data.objects.remove(proto); d = Vector(richtung).normalized(); u = d.orthogonal().normalized(); v = d.cross(u); O = []
@@ -322,7 +339,7 @@ def rad_offen(auf=None, sauber=True):
     for o, s in ((a, -1), (b, 1)): key(o, 'rotation_euler', [(f, (0, s*math.radians(w), 0)) for f, w in (auf or [(1, 128)])], 'raus')
     return O
 def s5(t):
-    studio(s=.11, mitte=(0, 0, .02), key=.8, fuell=.6); D = dose(); Gh = gehaeuse(); paket(); kabel(); b = t.wort('blitzt'); br = t.wort('Treibsatz'); m = tablettenstoff(); fwert(m, 'front', [(1, 0), (b, 0), (b+3, 11), (br, 16), (t.wort('brennt')+4, 40), (t.N, 40)]); fwert(m, 'hitze', [(1, 1.2), (t.wort('brennt'), 1.25), (t.N, .95)])
+    studio(s=.11, mitte=(0, 0, .02), key=.8, fuell=.6); D = dose(); Gh = gehaeuse(); paket(); kabel(); b = t.wort('blitzt'); br = t.wort('Treibsatz'); m = tablettenstoff(); fwert(m, 'front', [(1, 0), (b, 0), (b+3, 11), (br, 16), (t.wort('brennt')+4, 40), (t.N, 40)]); fwert(m, 'hitze', [(1, .95), (t.wort('brennt'), 1.1), (t.N, .9)])
     leuchten(M_('pille'), [(1, 0), (b-1, 0), (b, 9), (b+3, 5), (b+9, 2), (t.N, .6)], '#ffd070'); leuchten(M_('pille2'), [(1, 0), (b-1, 0), (b, 9), (b+3, 5), (b+9, 2), (t.N, .6)], '#ffd070')
     rng = random.Random(3); fm = mat('funke', '#fff0b8', leucht=6.); F = []
     for k in range(22):
@@ -344,7 +361,7 @@ def strom_xz(P, n, r, m, f0, f1, dauer, streu, seed=1, y=.004, seiten=(1, -1), e
                 for k in c.keyframe_points: k.co[1] = max(-.0002, k.co[1])
     return O
 def s6(t):
-    studio(s=.13, mitte=(0, 0, .04), key=.95, fuell=.7); D = dose(); Gh = gehaeuse(beule=True); p = paket(form=True); kabel(); g = gasstoff(); st, si, sa = t.wort('strömt'), t.wort('Sieb'), t.wort('Sack'); m = tablettenstoff(); fwert(m, 'front', [(1, 40), (t.N, 40)]); fwert(m, 'hitze', [(1, 1.0), (t.N, .55)]); rng = random.Random(3)
+    studio(s=.13, mitte=(0, 0, .04), key=.95, fuell=.7); D = dose(); Gh = gehaeuse(beule=True); p = paket(form=True); kabel(); g = gasstoff(); st, si, sa = t.wort('strömt'), t.wort('Sieb'), t.wort('Sack'); m = tablettenstoff(); fwert(m, 'front', [(1, 40), (t.N, 40)]); fwert(m, 'hitze', [(1, .95), (t.N, .7)]); rng = random.Random(3)
     for o in D['tabletten']: q = rng.uniform(.3, .5); o.location[2] = .0045+(o.location[2]-.0045)*.72; key(o, 'scale', [(1, (q, q, q)), (t.N, (q*.45,)*3)], 'linear')
     lampe((0, -.022, .020), '#ffb45a', [(1, .16), (t.N, .08)])
     strom_xz([(12, 16), (20, 26), (27, 20), (24, 12), (16, 10)], 26, .0012, g, -30, t.N, 22, .005, 3)
@@ -362,8 +379,8 @@ def s7(t):
     stell(g, 'front'); kamera([(1, (.10, -.80, .12), (0, 0, 0)), (r, (.07, -.72, .10), (0, 0, 0)), (r+7, (.13, -1.12, .16), (0, 0, .0)), (t.N, (.17, -1.22, .19), (0, 0, .0))], 60)
 def s8(t):
     studio(s=.62, mitte=(.2, 0, .1)); sim_auf(); p = t.wort('prall'); O = rad_offen(); ms = [(1, 6), (p-22, 14.5), (p-8, 21), (p, 27), (p+6, 36), (t.N, 60)]; B = sack('auf', ms); L = [loch('auf', ms, k, t.N)[0] for k in (0, 1)]; g = gruppe(O+[B]+L); stell(g, 'profil')
-    u, h, b = uhr(.125); u.location = (.225, -.10, .43); uhr_laeuft(h, b, [(1, 1), (p, 30), (t.N, 30)], t.N); key(u, 'scale', [(1, (1, 1, 1)), (p-1, (1, 1, 1)), (p+2, (1.10, 1.10, 1.10)), (p+7, (1, 1, 1))], 'weich')
-    kamera([(1, (.46, -1.45, .34), (.19, 0, .17)), (p, (.42, -1.78, .24), (.185, 0, .055)), (t.N, (.36, -1.70, .20), (.185, 0, .06))], 60)
+    u, h, b = uhr(.125); u.location = (.225, -.10, .41); uhr_laeuft(h, b, [(1, 1), (p, 30), (t.N, 30)], t.N); key(u, 'scale', [(1, (1, 1, 1)), (p-1, (1, 1, 1)), (p+2, (1.10, 1.10, 1.10)), (p+7, (1, 1, 1))], 'weich')
+    kamera([(1, (.46, -1.45, .34), (.19, 0, .17)), (p, (.42, -1.78, .24), (.185, 0, .065)), (t.N, (.36, -1.72, .20), (.185, 0, .07))], 60)
 def s9(t):
     import motion as Mo, _poses; from actors import eyes; studio(s=.5, mitte=(0, 0, 1.6)); h = mensch('jonas', 'drinnen', detail='close'); _poses.EMO['zu'] = _poses._e(clo=.97, _keep=0, _brow=0); b, e = t.wort('Blinzeln'), t.wort('hundert'); Mo.idle(h, 0, t.N, seed=2, blinks=False, amount=.4); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'zu', b, blend=14); Mo.emotion(h, 'neutral', b+19, blend=16)
     q = eyes(h); gesichtslicht(q, 1.); Mo.look(h, (q[0]+.02, -3, q[2]-.05), 0); u, z, B = uhr(.030); u.location = (q[0]+.034, q[1]-.07, q[2]+.056); uhr_laeuft(z, B, [(1, 0), (b, 0), (e+2, 100), (t.N, 100)], t.N); key(u, 'scale', [(1, (1, 1, 1)), (e+1, (1, 1, 1)), (e+4, (1.1, 1.1, 1.1)), (e+9, (1, 1, 1))], 'weich')
@@ -384,11 +401,11 @@ def strahl(ort, richtung, f0, f1, laenge=.30, r0=.014, r1=.055, seed=0, staerke=
     uv = N.new('ShaderNodeUVMap'); mp = N.new('ShaderNodeMapping'); mp.vector_type = 'POINT'; mp.inputs['Scale'].default_value = (5., 2.2, 1); L(uv.outputs[0], mp.inputs[0]); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.6; nz.inputs['Detail'].default_value = 3; nz.inputs['Distortion'].default_value = .6; L(mp.outputs[0], nz.inputs['Vector']); sp = N.new('ShaderNodeSeparateXYZ'); L(uv.outputs[0], sp.inputs[0])
     for f in (1, f1): mp.inputs['Location'].default_value = (seed*1.7, -f*tempo*.35, seed); mp.inputs['Location'].keyframe_insert('default_value', frame=f)
     def mth(op, a, b, cl=True): q = N.new('ShaderNodeMath'); q.operation = op; q.use_clamp = cl; [L(x, q.inputs[i]) if hasattr(x, 'links') else setattr(q.inputs[i], 'default_value', x) for i, x in enumerate((a, b))]; return q.outputs[0]
-    lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; rand = mth('POWER', mth('SUBTRACT', 1., lw.outputs['Facing']), 1.5); ende = mth('POWER', mth('SUBTRACT', 1., sp.outputs[1]), 1.15); nn = mth('MULTIPLY', mth('SUBTRACT', nz.outputs[0], .30), 3.0); v = N.new('ShaderNodeValue'); v.name = 'staerke'; a = mth('MULTIPLY', mth('MULTIPLY', rand, ende), mth('MULTIPLY', nn, v.outputs[0], False)); L(mth('MULTIPLY', a, .85), mx.inputs[0])
+    lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .35; rand = mth('POWER', mth('SUBTRACT', 1., lw.outputs['Facing']), 1.5); ende = mth('POWER', mth('SUBTRACT', 1., sp.outputs[1]), 1.15); nn = mth('MULTIPLY', mth('SUBTRACT', nz.outputs[0], .30), 3.0); v = N.new('ShaderNodeValue'); v.name = 'staerke'; a = mth('MULTIPLY', mth('MULTIPLY', rand, ende), mth('MULTIPLY', nn, v.outputs[0], False)); L(mth('MULTIPLY', a, .92), mx.inputs[0])
     for fc in kurven(nt):
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
     O = []; st = [(f0-1, 0.)]+[(f0+f, w) for f, w in staerke]
-    for j, (a_, b_) in enumerate(((1, 1), (.62, 1.08), (.32, 1.15))):
+    for j, (a_, b_) in enumerate(((1, 1), (.50, 1.1))):
         n, k = 40, 26; V = []; F = []; U = []
         for i in range(k):
             u = i/(k-1); rr = (r0+(r1-r0)*u**.8)*a_
@@ -470,7 +487,7 @@ def sim_kopf():
         for c, r in SP: p = H+R(w) @ (np.array((0, 0, .752))+R(n) @ c); P.append((-p[2]*10, p[1]*10, p[0]*10, r*10))
         for c, r in BR: p = H+R(w) @ c; P.append((-p[2]*10, p[1]*10, p[0]*10, r*10))
         Q.append(P)
-    c, e = Z['kontakt'], Z['tief']; return tuch('kopf', np.array(B[60], 'f8'), N, [(0, 1.), (c, .9), (c+12, .45), (Z['n'], .30), (e, .12), (N, .09)], kugeln=np.array(Q), damp=.35)
+    c, e = Z['kontakt'], Z['tief']; return tuch('kopf', np.array(B[60], 'f8'), N, [(0, .3), (c, .28), (c+12, .16), (Z['n'], .11), (e, .05), (N, .035)], kugeln=np.array(Q), damp=.35)
 def puppe(t, versatz, geist=None, winkel=None):
     """dummy placed and keyed; versatz = simulation frame of shot frame 0"""
     Z = kopfzeit(); D = dummy(geist); o, k = D['ober'], D['kopf']; o.location = (HUEFTE[0], 0, HUEFTE[1])
@@ -594,7 +611,7 @@ def s3(t):
     import bpy; studio(s=2.3, mitte=(3.0, 0, .6), key=1.0); k = t.wort('kracht')+1; rng = random.Random(6); T, R = auto(); T = [mesh(o) for o in T]; bpy.context.view_layer.update(); K = [schluessel(o, knautschen) for o in T]; c = [(1, 0), (k, 0), (k+2, .55), (k+5, .92), (k+11, 1.0), (t.N, 1.03)]; f_ = lambda f: float(np.interp(f, *zip(*c)))
     for q in K:
         for f, v in c: q.value = v; q.keyframe_insert('value', frame=f)
-    C = gruppe(T+[g for g, _ in R], name='auto'); N = gruppe([C], (3.12, 0, 0), 'nick'); v = .165
+    C = gruppe(T+[g for g, _ in R], name='auto'); N = gruppe([C], (3.12, 0, 0), 'nick'); v = .13
     for f in range(1, t.N+1): N.location = (3.12+(v*(f-k) if f < k else KNAUTSCH*f_(f)), 0, 0); N.keyframe_insert('location', frame=f)
     key(N, 'rotation_euler', [(1, (0, .0, 0)), (k-1, (0, .012, 0)), (k+7, (0, .105, 0)), (k+13, (0, .112, 0)), (k+27, (0, .010, 0)), (k+31, (0, .022, 0)), (t.N, (0, .012, 0))])
     for i, (g, O) in enumerate(R):
@@ -608,9 +625,9 @@ def s3(t):
         m, gx = ((gm, .020), (lr, .030), (gr, .032), (M('plastik_schwarz'), .028))[i % 4]; r0 = rng.uniform(.5, 1.3)*gx; o = kugel(r0, (0, 0, 0), m, (1, rng.uniform(.5, 1), rng.uniform(.15, .6)), 1, 'splitter'); o.data.polygons.foreach_set('use_smooth', [False]*len(o.data.polygons)); p = np.array((3.82, rng.uniform(-.85, .85), rng.uniform(.3, .95))); vx = np.array((rng.uniform(-.050, -.008), rng.uniform(-.045, .045)+(-.02 if i % 3 else .0), rng.uniform(.010, .060)))
         for f in range(k-1, t.N+1, 2): d = max(0, f-k); d = d if d < 7 else 7+(d-7)*.45; q = p+vx*d+np.array((0, 0, -.0016*d*d)); q[2] = max(q[2], r0*.5); o.location = q; o.keyframe_insert('location', frame=f); o.rotation_euler = (d*vx[1]*9, d*vx[2]*7, i); o.keyframe_insert('rotation_euler', frame=f)
         sichtbar(o, k)
-    sm = puff('staub', '#e9ecee', .42)
+    sm = puff('staub', '#e9ecee', .27)
     for i in range(44): o = kugel(.20*rng.uniform(.6, 1.3), (0, 0, 0), sm, sub=2); s_ = 1 if i % 2 else -1; p = (3.86, rng.uniform(-.8, .8), rng.uniform(.1, 1.1)); key(o, 'location', [(k-1, p), (k+12, (p[0]-rng.uniform(.0, .30), p[1]*1.5, p[2]+rng.uniform(.0, .35))), (t.N, (p[0]-rng.uniform(.0, .42), p[1]*1.7, p[2]+rng.uniform(.1, .5)))], 'raus'); key(o, 'scale', [(k-1, (.1,)*3), (k+8, (1,)*3), (k+26, (1.3,)*3), (k+38, (.01,)*3)], 'raus'); sichtbar(o, k)
-    kamera([(1, (3.6, -7.4, 1.9), (2.62, 0, .52)), (k, (4.15, -6.5, 1.75), (3.05, 0, .52)), (k+2, (4.30, -6.3, 1.68), (3.21, .0, .58)), (k+4, (4.22, -6.3, 1.72), (3.12, 0, .52)), (t.N, (4.70, -5.5, 1.70), (3.20, 0, .50))], 60)
+    kamera([(1, (3.5, -7.0, 1.9), (2.62, 0, .52)), (k, (4.15, -6.5, 1.75), (3.05, 0, .52)), (k+2, (4.30, -6.3, 1.68), (3.21, .0, .58)), (k+4, (4.22, -6.3, 1.72), (3.12, 0, .52)), (t.N, (4.70, -5.5, 1.70), (3.20, 0, .50))], 60)
 KABEL = [(1.98, -.02, .300), (2.12, .06, .285), (2.36, .24, .30), (2.62, .36, .42), (2.60, .38, .62), (2.42, .38, .795), (2.33, .38, .860)]
 def sensor():
     """control box with the opened acceleration chip; origin = box centre, forward = +x. returns (group, moving block)"""
@@ -630,11 +647,13 @@ def sensor():
     F = []       # two spring tongues: thin blades clamped at their ends, the block hangs in the middle
     for s in (-1, 1): f = loft([oval((s*.0262, y, zz), (1, 0, 0), (0, 0, 1), .00055, .0016, 4, 12) for y in np.linspace(-.028, .028, 21)], go, 'feder', sub=0); fk = f.shape_key_add(name='Basis'); fk = f.shape_key_add(name='biegung'); a = np.empty(len(f.data.vertices)*3, 'f4'); f.data.vertices.foreach_get('co', a); a = a.reshape(-1, 3); a[:, 0] += .01*(np.cos(PI*np.clip(a[:, 1]/.028, -1, 1))+1)/2; fk.data.foreach_set('co', a.ravel()); F.append((f, fk)); O.append(f); O += [box((.006, .004, .0036), (s*.0262, q*.030, zz), si2, .0006) for q in (-1, 1)]
     G = gruppe(blk, name='block'); g = gruppe(O+[G], name='sensor'); return g, G, [k for _, k in F]
+def _strom():
+    m = mat('stromgelb', '#ffb200', leucht=.95); next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (.12, .04, 0, 1); return m
 def s4(t):
     import bpy; s0 = (1.90, -.02, .34); studio(s=1.6, mitte=(2.1, 0, .6), key=.9); r, st = t.wort('Ruck'), t.wort('Strom'); g, B, F = sensor(); g.location = s0; fl = frontlicht(s0, .25, 9); bew = [(1, 0), (r-1, 0), (r+1, .0095), (r+4, -.0035), (r+7, .0055), (r+10, -.0015), (r+13, .002), (r+17, 0), (t.N, 0)]
     q = bpy.data.objects['ziel'] if 'ziel' in bpy.data.objects else None; key(B, 'location', [(f, (v, 0, 0)) for f, v in bew])
     for k in F: key_wert(k, [(f, v/.01) for f, v in bew])
-    K, R = auto(geiststoff('huelle', '#f4fbff', .95, .42, .05)); A = [schlauch(KABEL, .0075, mat('kabelgrau', '#3a4654', .5)), schlauch(KABEL, .013, mat('stromgelb', '#ffb400', leucht=1.05))]; key(A[1], 'data.bevel_factor_end', [(1, 0), (st-1, 0), (st+13, 1), (t.N, 1)], 'linear'); sichtbar(A[1], st)
+    K, R = auto(geiststoff('huelle', '#f4fbff', .95, .42, .05)); A = [schlauch(KABEL, .0075, mat('kabelgrau', '#3a4654', .5)), schlauch(KABEL, .013, _strom())]; key(A[1], 'data.bevel_factor_end', [(1, 0), (st-1, 0), (st+13, 1), (t.N, 1)], 'linear'); sichtbar(A[1], st)
     rad = gruppe(kranz()+speichen()+nabe()+saeule(.55)+[polster()], name='lenkrad'); from mathutils import Matrix, Vector; c, s = math.cos(.42), math.sin(.42); rad.matrix_world = Matrix(((-s, 0, -c, 2.26), (0, 1, 0, .38), (-c, 0, s, .885), (0, 0, 0, 1)))
     m = POLSTER(); leuchten(m, [(1, 0), (st+12, 0), (st+14, 1.0), (t.N, .55)], '#ffae00')
     P = [Vector(p) for p in KABEL]; dot = kugel(.034, KABEL[0], mat('punkt', '#fff3a0', leucht=7.), sub=3); cu = A[1].data.splines[0].bezier_points; from mathutils.geometry import interpolate_bezier as ib; bpy.context.view_layer.update(); W = []
@@ -642,21 +661,30 @@ def s4(t):
     l = np.concatenate([[0], np.cumsum([(b-a).length for a, b in zip(W, W[1:])])]); l /= l[-1]
     for f in range(st-1, t.N+1): u = min(1, max(0, (f-st+1)/14)); dot.location = W[min(len(W)-1, int(np.searchsorted(l, u)))]; dot.keyframe_insert('location', frame=f)
     sichtbar(dot, st, st+15)
-    kamera([(1, (1.83, -.275, .60), (1.905, -.02, .34)), (r, (1.86, -.225, .545), (1.905, -.02, .34)), (r+8, (1.87, -.26, .56), (1.91, -.02, .34)), (st-1, (1.35, -6.6, 2.0), (2.20, .1, .62)), (st+9, (1.10, -5.0, 1.8), (2.28, .28, .70)), (t.N, (.95, -2.7, 1.5), (2.26, .34, .76))], 60)
+    kamera([(1, (1.83, -.275, .60), (1.905, -.02, .34)), (r, (1.86, -.225, .545), (1.905, -.02, .34)), (r+8, (1.87, -.26, .56), (1.91, -.02, .34)), (st-1, (1.35, -6.6, 2.0), (2.20, .1, .62)), (st+9, (1.10, -5.0, 1.8), (2.28, .28, .70)), (t.N, (.95, -2.7, 1.45), (2.26, .34, .66))], 60)
 def key_wert(k, paare):
     for f, v in paare: k.value = v; k.keyframe_insert('value', frame=f)
-def sim_schlaff(): B = sim_auf(); a = math.radians(25); return tuch('schlaff', np.array(B[60], 'f8'), 130, [(0, 1.), (5, .3), (22, .02), (130, .004)], grav=[(0, .02), (16, .06), (130, .06)], pull=(math.cos(a), 0, -math.sin(a)), damp=.30, fr=.10, form=[(.0, .93), (.80, .99), (1.60, .87), (1.68, 1.0), (1.76, 1.08), (1.85, 1.10), (1.95, 1.06), (2.03, .95), (1.95, .82)], selbst=.05)
+def sim_schlaff(): B = sim_auf(); a = math.radians(25); return tuch('schlaff', np.array(B[60], 'f8'), 130, [(0, .3), (5, .15), (22, .015), (130, .004)], grav=[(0, .02), (16, .06), (130, .06)], pull=(math.cos(a), 0, -math.sin(a)), damp=.30, fr=.10, form=[(.0, .93), (.80, .99), (1.60, .87), (1.68, 1.0), (1.76, 1.08), (1.85, 1.10), (1.95, 1.06), (2.03, .95), (1.95, .82)], selbst=.05)
+def _kopie(o):
+    """evaluated copy of a posed garment"""
+    import bpy; d = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(d)); q = bpy.data.objects.new('kopie', me); bpy.context.scene.collection.objects.link(q); q.matrix_world = o.matrix_world.copy(); return q
 def s13(t):
     import bpy, motion as Mo; from actors import eyes; from mathutils import Matrix, Vector
-    h = mensch('jonas', 'drinnen', pose='sitzt'); e = eyes(h); studio(s=.8, mitte=(0, -.2, e[2]-.3)); sim_schlaff(); W = 'upperarm01.R'; bpy.context.view_layer.update(); B = h.rig.pose.bones; nm = next((n for n in (W, 'shoulder01.R') if n in B), None); sh = h.rig.matrix_world @ B[nm].head; print('Schulter', tuple(round(q, 3) for q in sh), 'Augen', tuple(round(q, 3) for q in e), 'sitz', getattr(h, 'seat', None))
-    hu, vo = t.wort('hupst'), t.wort('vorbei'); a = math.radians(25); c, s = math.cos(a), math.sin(a); nab = Vector((0, sh[1]-.50, sh[2]-.20)); O = rad_offen([(1, 128)]); ms = [(1, 84), (hu, 96), (t.N, 128)]; S = sack('schlaff', ms); L = [loch('schlaff', ms, k, t.N) for k in (0, 1)]; g = gruppe(O+[S]+[q[0] for q in L]); R = Matrix(((0, -1, 0), (s, 0, c), (-c, 0, s))); M4 = R.to_4x4(); M4.translation = nab-R @ Vector((0, 0, .10)); g.matrix_world = M4
+    import actors; h = mensch('jonas', 'drinnen', pose='sitzt'); actors.place(h, (0, 0, .42, 0, 'sit')); bpy.context.view_layer.update(); e = eyes(h); studio(s=.8, mitte=(0, -.2, e[2]-.3)); sim_schlaff(); W = 'upperarm01.R'; bpy.context.view_layer.update(); B = h.rig.pose.bones; nm = next((n for n in (W, 'shoulder01.R') if n in B), None); sh = h.rig.matrix_world @ B[nm].head; print('Schulter', tuple(round(q, 3) for q in sh), 'Augen', tuple(round(q, 3) for q in e), 'sitz', getattr(h, 'seat', None))
+    hu, vo = t.wort('hupst'), t.wort('vorbei'); a = math.radians(25); c, s = math.cos(a), math.sin(a); nab = Vector((0, sh[1]-.50, sh[2]-.13)); O = rad_offen([(1, 152)]); O[-3].hide_render = True; ms = [(1, 84), (hu, 96), (t.N, 128)]; S = sack('schlaff', ms); L = [loch('schlaff', ms, k, t.N) for k in (0, 1)]; g = gruppe(O+[S]+[q[0] for q in L]); R = Matrix(((0, -1, 0), (s, 0, c), (-c, 0, s))); M4 = R.to_4x4(); M4.translation = nab-R @ Vector((0, 0, .10)); g.matrix_world = M4
     Mo.idle(h, 0, t.N, seed=4, blinks=False, amount=.7); fl = dict(space='sh', dir=(-.42, -.62, .66), palm=(-.05, -.88, -.46), pole=(.75, .35, -1), **__import__('_poses')._h((8, 9, 11, 14), (4, 6, 8), 0, (1, 1, .8), 2.)); z = nab-Vector(sh); at = lambda d: (-(z[0]-0)*1.0-.0 if False else -abs(z[0]), z[1]+d*c, z[2]+d*s-.02)
-    Mo.set_pose(h, 'sitzt', 0); Mo.set_pose(h, 'zeigt', max(2, hu-13), blend=9, arm_R=dict(fl, at=at(.13))); Mo.set_pose(h, 'zeigt', hu, blend=3, arm_R=dict(fl, at=at(.045)))
-    Mo.emotion(h, 'geschockt', 0, strength=.7); Mo.emotion(h, 'misstrauisch', max(2, hu-12)); Mo.emotion(h, 'genervt', vo+2); Mo.look(h, tuple(nab), 0, head=.6); Mo.look(h, (1.1, -1.4, e[2]+.02), vo+3, head=.5); gesichtslicht(e, 1.)
+    kor = Vector((0, 0, 0))
+    def pose(q):
+        def arm(d): v = Vector(at(d))+q; return dict(fl, at=tuple(v))
+        Mo.clear(h, 'pose'); Mo.set_pose(h, 'sitzt', 0); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.15)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(.035)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.030))
+    for _ in range(3):        # the pose data scale with the body: measure the palm and correct it onto the pad
+        pose(kor); bpy.context.scene.frame_set(hu+6); bpy.context.view_layer.update(); P_ = lambda n: h.rig.matrix_world @ B[n].head; hd = (P_('wrist.R')+P_('finger3-1.R'))*.5; soll = nab+Vector((0, c, s))*.035; d = soll-hd; print('Hand daneben', tuple(round(x, 3) for x in d)); kor = kor+Vector((-d[0], d[1], d[2]))
+    Mo.emotion(h, 'geschockt', 0, strength=.7); Mo.emotion(h, 'misstrauisch', max(2, hu-12)); Mo.emotion(h, 'genervt', vo+2); Mo.look(h, tuple(nab), 0, head=.6); Mo.look(h, (1.16, -.42, e[2]+.36), vo+3, head=.62); gesichtslicht(e, 1.)
     A = anker('schlaff', ms, *LOCH[0], t.N); p, n = Vector(A[vo-1][1]), Vector(A[vo-1][2]); strahl(M4 @ p, R @ n, vo, t.N, .26, .014, .055, 9, [(0, .5), (3, 1.2), (8, .8), (13, .15), (17, .0)], '#f2fbff')
     rng = random.Random(3); st = mat('flocke', '#ffffff', .9)
-    for k in range(46): o = kugel(rng.uniform(.0016, .0042), (0, 0, 0), st, (1, 1, .5), 1); p = (rng.uniform(-.45, .45), rng.uniform(-.75, .15), e[2]+rng.uniform(-.45, .35)); key(o, 'location', [(1, p), (t.N, (p[0]+rng.uniform(-.04, .04), p[1]+rng.uniform(-.03, .03), p[2]-rng.uniform(.05, .14)))], 'linear')
-    kamera([(1, (1.05, -1.30, e[2]+.10), (.0, -.25, e[2]-.22)), (hu, (.98, -1.12, e[2]+.12), (.0, -.27, e[2]-.22)), (t.N, (.85, -.98, e[2]+.18), (.0, -.28, e[2]-.20))], 50)
+    for k in range(20): o = kugel(rng.uniform(.0014, .0030), (0, 0, 0), st, (1, 1, .5), 1); p = (rng.uniform(-.45, .45), rng.uniform(-.75, .15), e[2]+rng.uniform(-.45, .35)); key(o, 'location', [(1, p), (t.N, (p[0]+rng.uniform(-.04, .04), p[1]+rng.uniform(-.03, .03), p[2]-rng.uniform(.05, .14)))], 'linear')
+    si = sitz(0, 0); si.rotation_euler = (0, 0, PI/2); si.location = (0, .03, .49)
+    kamera([(1, (1.42, -.24, e[2]+.50), (0, -.255, e[2]-.20)), (hu, (1.36, -.24, e[2]+.46), (0, -.255, e[2]-.20)), (t.N, (1.28, -.34, e[2]+.42), (0, -.235, e[2]-.19))], 47)
 _C = r'''/*C
 // cloth for the airbag: small step XPBD, unit dm, z = towards the driver
 #include <math.h>
@@ -675,7 +703,7 @@ static void linie(R*x,const R*P,int n,R th,R fr,const R*pv){
   for(int k=0;k<3;k++)x[k]-=(x[k]-pv[k])*fr;
 }
 void lauf(int n,int nf,const int*F,int ne,const int*E,const R*L,int nb,const int*B,const R*LB,const R*w,R*X,int N,int sub,
-  const R*druck,const R*grav,const R*pull,R dehn,R stauch,R bieg,R damp,int nl,const R*P,R fr,int nk,const R*K,int nz,const int*Zi,const R*Zl,R selbst,float*out){
+  const R*druck,const R*grav,const R*pull,R dehn,R stauch,R bieg,R damp,int nl,const R*P,R fr,int nk,const R*K,int nz,const int*Zi,const R*Zl,const R*Ziel,const R*zug,R selbst,float*out){
   R*x=malloc(sizeof(R)*3*n),*v=calloc(3*n,sizeof(R)),*p=malloc(sizeof(R)*3*n),*f=malloc(sizeof(R)*3*n);memcpy(x,X,sizeof(R)*3*n);
   R dt=1./sub; int HS=1<<16; int*head=malloc(4*HS),*nx=malloc(4*n);
   for(int fi=0;fi<N;fi++){ for(int s=0;s<sub;s++){
@@ -687,6 +715,7 @@ void lauf(int n,int nf,const int*F,int ne,const int*E,const R*L,int nb,const int
     for(int e=0;e<ne;e++){int a=E[2*e],b=E[2*e+1];R d[3],l=0;for(int k=0;k<3;k++){d[k]=p[3*a+k]-p[3*b+k];l+=d[k]*d[k];}l=sqrt(l)+1e-12;R C=l-L[e];R W=w[a]+w[b];if(W==0)continue;R al=(C>0?dehn:stauch)/(dt*dt);R la=C/(W+al)/l;for(int k=0;k<3;k++){p[3*a+k]-=w[a]*la*d[k];p[3*b+k]+=w[b]*la*d[k];}}
     for(int e=0;e<nb;e++){int a=B[2*e],b=B[2*e+1];R d[3],l=0;for(int k=0;k<3;k++){d[k]=p[3*a+k]-p[3*b+k];l+=d[k]*d[k];}l=sqrt(l)+1e-12;R C=l-LB[e];if(C>0)continue;R W=w[a]+w[b];if(W==0)continue;R la=C/(W+bieg/(dt*dt))/l;for(int k=0;k<3;k++){p[3*a+k]-=w[a]*la*d[k];p[3*b+k]+=w[b]*la*d[k];}}
     for(int e=0;e<nz;e++){int a=Zi[e];R d[3]={p[3*a],p[3*a+1],p[3*a+2]-.4};R l=sqrt(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);if(l>Zl[e])for(int k=0;k<3;k++)p[3*a+k]-=d[k]*(1-Zl[e]/l)*.5;}
+    if(zug[fi]>0){R q=zug[fi];for(int i=0;i<n;i++)if(w[i]>0)for(int k=0;k<3;k++)p[3*i+k]+=q*(Ziel[3*i+k]-p[3*i+k]);}
     if(selbst>0&&s%2==0){ for(int i=0;i<HS;i++)head[i]=-1; R c=selbst;
       #define HASH(a,b,q) (((a)*73856093^(b)*19349663^(q)*83492791)&(HS-1))
       for(int i=0;i<n;i++){int h=HASH((int)floor(p[3*i]/c),(int)floor(p[3*i+1]/c),(int)floor(p[3*i+2]/c));nx[i]=head[h];head[h]=i;}
