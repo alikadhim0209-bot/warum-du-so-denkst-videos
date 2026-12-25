@@ -265,7 +265,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -282,7 +282,8 @@
     }
    },
    "sfx": [],
-   "note": "Der Beweis für später: gleiche Arbeit, gleiche Zahl. Jonas 200, Lena 200."
+   "note": "Der Beweis für später: gleiche Arbeit, gleiche Zahl. Jonas 200, Lena 200.",
+   "text_y": 1490
   },
   {
    "id": "s4",
@@ -481,7 +482,8 @@
     ],
     2.55,
     4.0
-   ]
+   ],
+   "rand": 1.03
   },
   {
    "id": "s8",
@@ -686,7 +688,8 @@
    ],
    "sfx": [],
    "note": "Jonas hat den Umschlag in der Hand, schaut darauf, trifft eine Entscheidung und hält ihn Viktor hin. Wir sind wieder beim ersten Bild.",
-   "partner": "chef"
+   "partner": "chef",
+   "text_y": 1490
   },
   {
    "id": "s13",
@@ -833,7 +836,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "links",
+   "move": "ruhig",
    "insert": {
     "kind": "umschlag",
     "variant": "tag",
@@ -913,7 +916,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "tag",
@@ -986,7 +989,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "tag",
