@@ -355,31 +355,70 @@ def kopfhoerer_an(h, e):
     for o in O[1:]:
         if o.location.x < c.x: o.rotation_euler = (0, -math.pi/2, 0)
     g = gruppe(O, tuple(c)); bpy.context.view_layer.update(); k = g.constraints.new('CHILD_OF'); k.target = h.rig; k.subtarget = 'head'; b = h.rig.pose.bones['head']; k.inverse_matrix = (h.rig.matrix_world @ b.matrix).inverted(); return g
-GRIFF = dict(space='sh', at=(-.115, -.375, -.085), dir=(-.42, -.80, -.42), palm=(-.70, .16, -.62), pole=(.7, .4, -1), curl=(46, 54, 62, 68), thumb=(20, 24, 24), thumb_in=36, joints=(.8, 1.05, .7), spread=0)
+def quader(m, h): m, h = np.array(m), np.array(h); return lambda P: (lambda q: np.linalg.norm(np.maximum(q, 0), axis=-1)+np.minimum(q.max(-1), 0))(np.abs(P-m)-h)
+def zylinder(r, z0, z1): return lambda P: (lambda a, b: np.hypot(np.maximum(a, 0), np.maximum(b, 0))+np.minimum(np.maximum(a, b), 0))(np.hypot(P[..., 0], P[..., 1])-r, np.abs(P[..., 2]-(z0+z1)/2)-(z1-z0)/2)
+def greife(h, prop, arm, org, ziele, ding, rest=(), frei={}, spiel=.03, fest=2.):
+    """The right hand really holds the prop: finger joints, place and tilt are solved so that the finger tips lie ON the surface and no part of the hand is inside of it.
+    arm = arm data, org = origin of the prop seen from the palm centre (world axes, metres), ziele {finger 1-5: point beside the surface, prop axes}, ding / rest = distance functions. Returns the solved arm data"""
+    import motion as Mo; from scipy.optimize import minimize; f, pl, ac, c = (np.array(v) for v in Mo._hand_axes(h, 'R')); FA = Mo._finger_axes(h, 'R'); B = h.rig.data.bones; H_ = {k: np.array([*(B[f'finger{k}-{j}.R'].head_local for j in (1, 2, 3)), B[f'finger{k}-3.R'].tail_local]) for k in range(1, 6)}; w = np.array(B['wrist.R'].head_local)
+    rot = lambda ax, a: (lambda x, K: np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K @ K)(ax, np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])); AX = {k: [np.array(FA[f'finger{k}-{j}.R']) for j in (1, 2, 3)] for k in range(1, 6)}; IN = np.array(FA['in'])
+    fr = lambda a, b: (lambda x, y: np.stack([x, np.cross(y, x), y], 1))(*(lambda x, y: (x, (y-x*(x @ y))/np.linalg.norm(y-x*(x @ y))))(a/np.linalg.norm(a), b)); D0 = fr(np.array(arm['dir'], float)*(-1, 1, 1), np.array(arm['palm'], float)*(-1, 1, 1)) @ fr(f, pl).T
+    RAD = {k: np.array([.0100, .0088, .0080, .0070]) if k > 1 else np.array([.0125, .0105, .0095, .0080]) for k in range(1, 6)}; N0 = {1: (0, .2, .3, .3), 2: (0, .6, .7, .4), 3: (0, .65, .75, .45), 4: (0, .7, .8, .5), 5: (0, .75, .85, .5)} | frei; T_ = np.linspace(0, 1, 6)
+    Q = np.array([c+f*u+ac*v-pl*.004 for u in (-.05, -.03, -.01, .01) for v in (-.03, -.01, .01, .03)])       # palm
+    def kette(k, q):
+        R = rot(IN if k == 1 else pl, q[0]) @ rot(AX[k][0], q[1]); P = [H_[k][0], H_[k][0]+R @ (H_[k][1]-H_[k][0])]; R = R @ rot(AX[k][1], q[2]); P.append(P[-1]+R @ (H_[k][2]-H_[k][1])); R = R @ rot(AX[k][2], q[3]); P.append(P[-1]+R @ (H_[k][3]-H_[k][2])); return np.array(P)
+    def lage(x): D = rot(np.array((1., 0, 0)), x[3]) @ rot(np.array((0, 1., 0)), x[4]) @ rot(np.array((0, 0, 1.)), x[5]) @ D0; return D, np.array(org)+x[:3]*.01
+    def kosten(x, zeig=False):
+        D, o = lage(x); welt = lambda P: (P-c) @ D.T-o; e = .15*np.sum(x[:3]**2)*(.01/spiel)**2+fest*np.sum(x[3:6]**2); al = lambda P: np.min([g(P) for g in (ding, *rest)], 0); e += 4e4*np.sum(np.maximum(0, .009-al(welt(Q)))**2)
+        for k in range(1, 6):
+            q = x[6+(k-1)*4:10+(k-1)*4]; P = welt(kette(k, q)); S = np.concatenate([P[i]+(P[i+1]-P[i])*T_[:, None] for i in range(3)]); r = np.concatenate([RAD[k][i]+(RAD[k][i+1]-RAD[k][i])*T_ for i in range(3)]); d = al(S)-r; e += 1e5*np.sum(np.minimum(0, d)**2)+.08*np.sum((q-N0[k])**2)+.3*q[0]**2+.3*(q[3]-.6*q[2])**2*(k > 1)
+            if k in ziele: be = (ding(S)-r)[-6:].min(); e += 3e5*be**2+4e3*np.sum((S[-2]-np.array(ziele[k]))**2)
+            if zeig: print('  Finger', k, 'Abstand zum Ding mm', round(float((ding(S)-r)[-6:].min())*1000, 1), 'tiefster Punkt', round(float(d.min())*1000, 1), 'Winkel', [round(math.degrees(v)) for v in q])
+        return e
+    lo, hi = [], []
+    for k in range(1, 6): lo += [-.5, -.5, -.1, -.1] if k == 1 else [-.22, -.15, 0, 0]; hi += [.8, .8, .9, 1.1] if k == 1 else [.22, 1.5, 1.75, 1.1]
+    r = minimize(kosten, np.clip([0]*6+[v for k in range(1, 6) for v in N0[k]], [-9]*6+lo, [9]*6+hi), bounds=[(-spiel*100, spiel*100)]*3+[(-.6, .6)]*3+list(zip(lo, hi)), method='L-BFGS-B', options=dict(maxiter=400, maxfun=60000)); x = r.x; D, o = lage(x); print('GRIFF', h.name, round(float(r.fun), 2), 'Lage', [round(float(v), 3) for v in o], 'Drehung', [round(math.degrees(v)) for v in x[3:6]]); kosten(x, True)
+    F_ = {}
+    for k in range(1, 6):
+        q = x[6+(k-1)*4:10+(k-1)*4]
+        for j, M_ in enumerate((rot(IN if k == 1 else pl, q[0]) @ rot(AX[k][0], q[1]), rot(AX[k][1], q[2]), rot(AX[k][2], q[3]))): F_[f'finger{k}-{j+1}.R'] = Matrix(M_.tolist())
+    h._festgriff = F_
+    if not hasattr(Mo, '_arm_alt'):
+        Mo._arm_alt = Mo._apply_arm
+        def neu(h_, P, s, *a, **k_):
+            z = Mo._arm_alt(h_, P, s, *a, **k_)
+            if s == 'R' and hasattr(h_, '_festgriff'): P.local.update(h_._festgriff); P.flush()
+            return z
+        Mo._apply_arm = neu
+    Mo._empty(h, 'R'); M_ = Matrix(D.T.tolist()).to_4x4(); M_.translation = Vector(c+D.T @ o); hl = bpy.data.objects.new('halter', None); bpy.context.scene.collection.objects.link(hl); b = B['wrist.R']; k = hl.constraints.new('CHILD_OF'); k.target = h.rig; k.subtarget = 'wrist.R'; k.inverse_matrix = b.matrix_local.inverted() @ M_; prop.parent = hl
+    d_, p_ = D @ f, D @ pl; return dict(arm, dir=(-d_[0], d_[1], d_[2]), palm=(-p_[0], p_[1], p_[2])), hl
 def s7(t):          # Karim listens into the bar
     import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); h = mensch('karim', None); Mo.idle(h, 0, t.N, seed=3, amount=.5, blinks=True); bpy.context.view_layer.update(); e = eyes(h); ho, hi = t.wort('hören'), t.wort('hinein')
     for o in bpy.data.objects:
         if o.name.startswith(('karim_coat', 'karim_lapels', 'karim_collar', 'karim_pocket')): faerbe(o, '#eef2f5')
         if o.name.startswith('karim_cup'): o.hide_render = True
-    kopfhoerer_an(h, e); g = GRIFF; x, y, z = g['at']
-    Mo.set_pose(h, 'haelt_hoch', 0, chest=(3, 0, 2), neck=(4, 0, 0), arm_R=dict(g, at=(x, y, z+.075))); Mo.set_pose(h, 'haelt_hoch', 2, blend=ho-1, chest=(4, 0, 2), neck=(5, 0, 0), arm_R=g); Mo.set_pose(h, 'haelt_hoch', hi-3, blend=8, chest=(5, 0, 2), neck=(9, 0, 0), head=(3, 8, 9), arm_R=g)
-    Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', hi-2, 1.7); B = h.rig.pose.bones; sc = bpy.context.scene
-    def griff(): bpy.context.view_layer.update(); return h.rig.matrix_world @ (B['finger1-3.R'].tail*.5+B['finger2-3.R'].tail*.5)
+    kopfhoerer_an(h, e); E_ = .0125; p = pruefkopf(False); p.scale = (E_,)*3; W8 = math.radians(8)
+    g, hl = greife(h, p, dict(space='sh', at=(-.03, -.39, -.32), dir=(-.35, -.35, -.87), palm=(-.86, -.10, .38), pole=(.8, .35, -.6), still=1), (.050, -.035, -.085), {1: (-.006, -.0165, .030), 2: (.013, .011, .034), 3: (.001, .0175, .027)}, zylinder(.70*E_, .0135, .049), (zylinder(.0066, 0, .014), quader((-.018, 0, -H*E_/2), (.052, .029, H*E_/2)), quader((0, 0, -.5-H*E_), (1, 1, .5))), {4: (0, .9, 1.0, .6), 5: (0, 1.0, 1.05, .6)})
+    Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', hi-2, 1.); sc = bpy.context.scene; x, y, z = g['at']
+    def posen(d=(0, 0, 0)):                      # d: the frown moves the shoulders, the hand has to stay on the bar
+        Mo.clear(h, 'pose'); Mo.set_pose(h, 'haelt_hoch', 0, chest=(10, 0, 2), neck=(4, 0, 0), arm_R=dict(g, at=(x, y, z+.06))); Mo.set_pose(h, 'haelt_hoch', 2, blend=ho-1, chest=(10, 0, 2), neck=(5, 0, 0), arm_R=g); Mo.set_pose(h, 'haelt_hoch', hi-3, blend=8, chest=(10, 0, 2), neck=(5, 0, 0), head=(0, 8, 9), arm_R=dict(g, at=(x-d[0], y+d[1], z+d[2])))
+    def ort(f): sc.frame_set(f); bpy.context.view_layer.update(); return hl.matrix_world.translation.copy()
+    posen(); d = Vector((0, 0, 0))
+    for _ in range(3): d += ort(ho+5)-ort(t.N); posen(d)
     bahn = []
-    for f in range(1, t.N+1): sc.frame_set(f); bahn.append(griff())
-    ruhe = bahn[min(t.N-1, ho+2)].copy(); hoch = 3.0*.0125; oben = ruhe.z-hoch; print('GRIFF', tuple(ruhe), 'Weg', [round((q-ruhe).length*1000) for q in bahn[::4]])
-    p = pruefkopf(False); p.scale = (.0125,)*3
-    for f, q in enumerate(bahn, 1): u = sm(ho-2, ho+2, f); w = Vector((q.x, q.y, max(q.z-hoch, oben+.0006))); p.location = w.lerp(Vector((ruhe.x, ruhe.y, oben+.0006)), u); p.keyframe_insert('location', frame=f)
+    for f in range(1, t.N+1): sc.frame_set(f); bpy.context.view_layer.update(); bahn.append(hl.matrix_world.copy())
+    ruhe = min((m.translation for m in bahn), key=lambda q: q.z).copy(); oben = ruhe.z-.0004; ruhe = bahn[ho+4].translation.copy(); print('SPITZE', tuple(ruhe), 'Weg mm', [round((m.translation-ruhe).length*1000, 1) for m in bahn[::4]], 'Neigung', [round(math.degrees(m.to_quaternion().to_matrix().col[2].angle(Vector((0, 0, 1)))), 1) for m in bahn[::8]])
     zt = oben-H*.0125; box((1.6, .60, .70), (0, ruhe.y-.02, zt-.362), mat('platte', '#dfe7ec', .35, lack=.3), r=.008); box((.30, .20, .012), (ruhe.x-.0, ruhe.y, zt-.006), mat('matte', '#4d5862', .85, relief=.3, korn=200), r=.005)
     ba = leg(teil(True), s=.0125); ba.location = (ruhe.x-.018, ruhe.y, zt+H/2*.0125); ba.rotation_euler = (0, 0, math.radians(8))
-    Mo.look(h, tuple(ruhe), 0); Mo.look(h, (.12, -2.5, e[2]-.05), hi+1, head=.35); gesichtslicht((e[0], e[1], e[2]-.1), .8); m = ((e[0]+ruhe.x)/2, -.1)
-    kamera([(1, (.24, -1.86, e[2]+.06), (m[0], -.1, e[2]-.32)), (t.N, (.10, -1.60, e[2]+.06), (m[0], -.12, e[2]-.33))], 60)
+    Mo.look(h, tuple(ruhe), 0); Mo.look(h, (.12, -2.5, e[2]-.05), hi+1, head=.15); gesichtslicht((e[0], e[1], e[2]-.1), .8); m = ((e[0]+ruhe.x)/2, -.1)
+    zm = ruhe.z+.115; kamera([(1, (.24, -2.50, ruhe.z+.40), (m[0], -.1, zm+.01)), (t.N, (.10, -2.20, ruhe.z+.36), (m[0], -.12, zm))], 60)
 def s12(t):         # the seller; the front half slips, the last picture is the bar of the first picture
     import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); metall('grauflaeche', '#4c5054', (.60, .70), .25, delle=0, kratz=.3, strich=(.07, 3., 3.)); metall('goldschnitt', (.80, .42, .06), (.48, .56), .88, delle=0, kratz=0, strich=(.05, 3.2, 3.2), tief=.13); h = mensch('viktor', 'anzug'); Mo.idle(h, 0, t.N, seed=5); bpy.context.view_layer.update(); e = eyes(h); au, ec, sw = t.wort('Außen'), t.wort('echt'), t.wort('schwört')
     hi = leg(teil(True, ((0, 0, 0), (0, 0, 1)), False)); vo = leg(teil(True, ((0, 0, .03), (0, 0, -1)))); g = gruppe([hi, vo]); key(vo, 'location', [(1, (0, 0, 0)), (ec, (0, 0, 0)), (ec+4, (-1.5, 0, .02)), (ec+6, (-1.3, 0, .02)), (t.N, (-1.55, 0, .02))], 'rein')
-    g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = STEHT.to_quaternion(); prop = gruppe([g], name='barren'); prop.scale = (.0135,)*3
-    SA = dict(space='sh', at=(-.050, -.340, -.150), dir=(-.35, -.62, .70), palm=(-.66, -.42, -.30), pole=(.40, .55, -1), curl=(40, 44, 50, 54), thumb=(16, 18, 18), thumb_in=30, joints=(.8, 1.05, .7)); Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(SA, at=(-.03, -.33, -.05))); Mo.set_pose(h, 'zeigt_schein', au-4, blend=8, arm_R=dict(SA, at=(-.05, -.42, .02)), head=(2, 4, 5)); Mo.attach(h, prop, 'R', 'schein')
+    g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = STEHT.to_quaternion(); prop = gruppe([g], name='barren'); E_ = .0135; prop.scale = (E_,)*3
+    SA, hl = greife(h, prop, dict(space='sh', at=(.02, -.31, .05), dir=(.50, -.06, .866), palm=(0, -1, -.05), pole=(.2, .3, -1)), (-.012, -.022, .020), {1: (.034, .003, .012), 2: (-.034, .003, .040), 3: (-.034, .003, .020), 4: (-.034, .003, .000), 5: (-.033, .004, -.020)}, quader((0, 0, 0), (B*E_/2, H*E_/2, L*E_/2)), fest=8.)
+    x, y, z = SA['at']; Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(SA, at=(x, y+.03, z-.05))); Mo.set_pose(h, 'zeigt_schein', au-4, blend=8, arm_R=SA, head=(2, 4, 5))
     Mo.emotion(h, 'ueberheblich', 0, 1.2); Mo.emotion(h, 'strahlt', sw, 1.2); Mo.emotion(h, 'geschockt', ec+3, 1.2); Mo.look(h, (0, -4, e[2]), 0); Mo.look(h, prop, ec+3); gesichtslicht(e, .9)
     bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); print('BARREN', prop.matrix_world.translation[:], tuple(e)); q = prop.matrix_world.translation
-    bpy.context.scene.frame_set(t.N); bpy.context.view_layer.update(); q = prop.matrix_world.translation.copy(); print('ENDE', tuple(q))
-    kamera([(1, (.20, -1.75, e[2]-.04), (-.05, 0, e[2]-.16)), (ec-2, (.06, -1.42, e[2]-.06), (-.06, 0, e[2]-.15)), (ec+7, (.05, -1.38, e[2]-.06), (-.06, 0, e[2]-.15)), (t.N, (q.x+.02, q.y-.30, q.z+.03), (q.x, q.y, q.z-.008))], 60)
+    bpy.context.scene.frame_set(t.N); bpy.context.view_layer.update(); q = prop.matrix_world.translation.copy(); print('ENDE', tuple(q)); karte((q.x-.1, -2.0, q.z-.35), tuple(q), (.9, .34), 1.5)
+    kamera([(1, (.10, -1.85, e[2]-.04), (-.10, 0, e[2]-.16)), (ec-2, (-.02, -1.60, e[2]-.06), (-.115, 0, e[2]-.15)), (ec+7, (-.03, -1.56, e[2]-.06), (-.115, 0, e[2]-.15)), (t.N, (q.x+.02, q.y-.30, q.z+.03), (q.x, q.y, q.z-.008))], 60)
