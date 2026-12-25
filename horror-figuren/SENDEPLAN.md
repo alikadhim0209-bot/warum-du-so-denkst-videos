@@ -5,10 +5,10 @@ Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fert
 
 | Tag | 10:00 | 14:00 | 18:00 |
 |---|---|---|---|
-| Fr 25.12. | ✅ Wie jede Nacht | ✅ Omas Kassette | ✅ Schlüsseldienst |
+| Fr 25.12. | ✅ Wie jede Nacht (dazu 12:00 YouTube: ✅ Fenster ganz) | ✅ Omas Kassette | ✅ Schlüsseldienst |
 | Sa 26.12. | ✅ Keine Zukunft | ✅ Rettungswagen | ✅ Spiel mit |
 | So 27.12. | ✅ Sein Klopfen | ✅ Ankunft in 47 Minuten | ✅ Fenster Teil 1 |
-| Mo 28.12. | ✅ Fenster Teil 2 | ✅ Fenster Teil 3 | ✅ Fenster ganz |
+| Mo 28.12. | ✅ Fenster Teil 2 | ✅ Fenster Teil 3 | ✅ Fenster ganz (TikTok) |
 | Di 29.12. | 🔧 Klassentreffen Teil 1 | 🔧 Teil 2 | 🔧 Teil 3 |
 | Mi 30.12. | 🔧 Klassentreffen ganz | 🔧 Frisch geflochten | ✅🔧 Sie schläft doch neben dir (Datei wird getauscht) |
 | Do 31.12. | 🔧 Leuchtturm Teil 1 | 🔧 Teil 2 | 🔧 Teil 3 |
