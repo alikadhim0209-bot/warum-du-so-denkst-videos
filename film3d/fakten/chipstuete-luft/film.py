@@ -369,7 +369,7 @@ def s6(t):          # two bags plump down, the full one gives way under the arro
     for G_, x, d in ((GA, -1.06, 0), (GB, 1.12, 2)): G_.rotation_euler = (0, 0, pi/2+(.07 if d else -.06)); key(G_, 'location', [(1, (x, 0, .75+.35*d/2)), (4+d, (x, 0, 0))], 'rein'); G_.scale = (1, 1, 1)
     def stell(f):
         stelle(a, X[min(len(X)-1, f-1)]); GA.scale = (1+.05*stoss(f, 4, 1, 4, 1.3), 1+.05*stoss(f, 4, 1, 4, 1.3), 1-.16*stoss(f, 4, 1, 4, 1.3)); GB.scale = (1, 1, 1-.12*stoss(f, 6, 1, 1.5, 1.3)); z = Z[min(len(Z)-1, f-1)] if f >= k-2 else 1.0+1.1*(1-raus(f, k-10, k-2)); z += .55*rein(f, k+8, t.N) if f > k+8 else 0; pf.location = (-1.06, 0, z+1.45+.02); pf.scale = [st(f, k-11, k-6)]*3
-    jedes(stell); fahrt(lambda f: (A_(.7-.5*st(f, 1, t.N), -10.6+.6*st(f, 1, t.N), 4.6)+zitter(f, 5)+A_(0, 0, stoss(f, 4, .06, 3)), A_(.03, 0, .05)), 64)
+    jedes(stell); fahrt(lambda f: (A_(.7-.5*st(f, 1, t.N), -10.6+.6*st(f, 1, t.N), 4.6)+zitter(f, 5)+A_(0, 0, stoss(f, 4, .06, 3)), A_(.03, 0, .10), 47+3*st(f, 1, t.N)), 48)
 def gasform_liegt(X, zu, n=60):
     """borders of the gas in the lying cut bag: x from seam to seam, z from the crisps up to the upper sheet"""
     q = X.shape[1]//4; o = X[14:-14, q][::-1]; x = np.linspace(o[0, 0]+.04, o[-1, 0]-.04, n); z = np.interp(x, o[:, 0], o[:, 2]); return np.stack([x, np.minimum(zu, z-.02)], 1), np.stack([x, z-.012], 1)
