@@ -1,0 +1,973 @@
+{
+ "slug": "der-junge-der-klingelt",
+ "channel": "ali",
+ "title": "Er klingelt bei ALLEN und sucht einen Freund. Aber für wen?",
+ "question": "Für wen sucht Emil einen Freund?",
+ "description": "Jeden Tag um vier klingelt Emil im ganzen Haus und fragt, ob jemand einen Freund sucht. Alle halten ihn für einsam, bis Viktor die Tür aufreißt. (Erfundene Geschichte, die Einsamkeit dahinter ist echt: Laut Einsamkeitsbarometer waren 2021 in Deutschland 11,3 Prozent der Erwachsenen einsam.)",
+ "hashtags": [
+  "#kurzgeschichte",
+  "#nachbarn",
+  "#freundschaft",
+  "#einsamkeit",
+  "#shorts"
+ ],
+ "tags": [
+  "kurzgeschichte deutsch",
+  "nachbarn geschichte",
+  "freundschaft",
+  "einsamkeit",
+  "junge klingelt",
+  "rührende geschichte",
+  "geschichte mit wendung",
+  "kurzfilm deutsch",
+  "herz geschichte"
+ ],
+ "first_comment": "Beim Satz mit dem leeren Stuhl musste ich selbst schlucken. Bei wem würdet ihr morgen um vier klingeln? Wenn euch Emil berührt hat, lasst gern ein Like und ein Abo da.",
+ "cover_text": "Freund gesucht?",
+ "source_note": "Erfundene Geschichte. Anregung: ein Türklingel-Video aus Texas (Juli 2023), in dem ein Junge einen Nachbarn nach Freunden fragt, https://ksat.com/news/texas/2023/07/11/community-rallies-around-bullied-texas-boy-who-knocked-on-neighbors-door-to-look-for-friends (Name und Aussehen bewusst nicht verwendet). Wahrer Kern, nur in der Beschreibung: Einsamkeitsbelastung ab 18 Jahren 28,2 Prozent (2020) und 11,3 Prozent (2021), Einsamkeitsbarometer 2024, https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/alle-meldungen/erstes-einsamkeitsbarometer-fuer-deutschland-veroeffentlicht-240202",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "emil",
+   "text": "[curious] Entschuldigung, suchen Sie einen Freund?"
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Jeden Tag um vier klingelt Emil bei allen Nachbarn."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Alle denken: Der arme Junge hat keine Freunde."
+  },
+  {
+   "id": "l4",
+   "who": "ruth",
+   "text": "[warmly] Ach, einer wäre schön. [sad] Bist du so allein?"
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Emil antwortet nicht. Er schreibt es auf."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Nur bei Viktor fehlt die Antwort."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Denn der macht nie auf."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Bis heute."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[angry] Schluss jetzt! Such dir Freunde in deinem Alter!"
+  },
+  {
+   "id": "l10",
+   "who": "emil",
+   "text": "[softly] Der Freund ist nicht für mich."
+  },
+  {
+   "id": "l11",
+   "who": "emil",
+   "text": "[softly] Der ist für Sie."
+  },
+  {
+   "id": "l12",
+   "who": "viktor",
+   "text": "[coldly] Ich brauche niemanden."
+  },
+  {
+   "id": "l13",
+   "who": "emil",
+   "text": "Ich wohne nebenan. Die Wand ist dünn."
+  },
+  {
+   "id": "l14",
+   "who": "emil",
+   "text": "[softly] Jeden Abend höre ich Sie sagen: Du bist dran."
+  },
+  {
+   "id": "l15",
+   "who": "emil",
+   "text": "[whispers] Und dann antwortet niemand.",
+   "off": true
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[serious] Viktor spielt abends Karten. Gegen einen leeren Stuhl."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[sad] Dort saß früher seine Frau Helga."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Er spielt für sie mit. Und lässt sie gewinnen."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "Viktor macht die Tür zu. Ohne ein Wort."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[curious] Am nächsten Tag um vier klingelt es."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[surprised] Es ist Ruth von oben."
+  },
+  {
+   "id": "l22",
+   "who": "ruth",
+   "text": "[warmly] Der Junge sagt, Ihnen fehlt ein Mitspieler."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "Abends lauscht Emil an der Wand."
+  },
+  {
+   "id": "l24",
+   "who": "viktor",
+   "text": "Sie sind dran.",
+   "off": true
+  },
+  {
+   "id": "l25",
+   "who": "ruth",
+   "text": "[laughs softly] Ich weiß. Drängeln Sie nicht!"
+  },
+  {
+   "id": "l26",
+   "who": "erzaehler",
+   "text": "Emil macht einen Haken."
+  },
+  {
+   "id": "l27",
+   "who": "erzaehler",
+   "text": "[curious] Morgen um vier ist die nächste Tür dran."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "oben",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "kamera",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l1",
+       "word": 3,
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l1",
+     "word": 0,
+     "prompt": "old apartment doorbell, one short ding-dong, heard inside a stairwell",
+     "secs": 1.2
+    }
+   ],
+   "note": "Blick aus der Wohnung: Ein Junge mit Schulheft steht vor der offenen Tür, schaut hoch und stellt seine Frage direkt in die Kamera."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Lena",
+      "Karim",
+      "Ruth",
+      "Viktor"
+     ],
+     "finger": "kind"
+    }
+   },
+   "sfx": [
+    {
+     "name": "klingeln_mehrfach",
+     "line": "l2",
+     "word": 4,
+     "prompt": "three different apartment buzzers ringing one after another, muffled",
+     "secs": 2.0
+    }
+   ],
+   "note": "Kinderfinger am Klingelbrett mit vier Namen. Verstehen: Er klingelt bei jedem im Haus."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "emil",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "boden",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Kleiner Junge ganz allein im langen Flur vor einer geschlossenen Tür. Der Zuschauer soll denken: Er ist einsam."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "kamera",
+     "beats": [
+      {
+       "line": "l4",
+       "word": 4,
+       "emotion": "besorgt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth öffnet, wir sehen sie von unten mit Emils Augen. Erst freut sie sich, dann tut ihr der Junge leid. Gleiche Strickjacke wie später, damit man sie wiedererkennt."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Freund gesucht?\nLena: nein\nKarim: nein\nRuth: JA!\nViktor: ???"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "bleistift",
+     "line": "l5",
+     "word": 4,
+     "prompt": "pencil writing on paper, close, short",
+     "secs": 1.4
+    }
+   ],
+   "note": "Kinderhandschrift, groß lesbar. Hinter Ruth steht JA, hinter Viktor nur Fragezeichen. Kamera gleitet von Ruth zu Viktor."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l7",
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.5,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "BITTE NICHT KLINGELN!\nViktor"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l7",
+     "word": 4,
+     "prompt": "old apartment doorbell, one short ding-dong, heard inside a stairwell",
+     "secs": 1.2
+    },
+    {
+     "name": "schloss_auf",
+     "line": "l8",
+     "word": 1,
+     "prompt": "door lock snapping open, heavy apartment door yanked open",
+     "secs": 1.0
+    }
+   ],
+   "note": "Zettel an Viktors geschlossener Tür. Zwischen den beiden Sätzen klingelt es, dann geht das Schloss."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "unten",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "wuetend",
+     "look": "kamera",
+     "beats": [
+      {
+       "line": "l9",
+       "word": 2,
+       "pose": "abwehr"
+      },
+      {
+       "line": "l9",
+       "word": 6,
+       "pose": "steht"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor füllt wütend den Türrahmen, von unten mit Emils Augen gesehen. Eine kurze abwehrende Geste, dann Ruhe."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "oben",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "viktor",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l10",
+       "word": 3,
+       "emotion": "neutral"
+      },
+      {
+       "line": "l11",
+       "word": 2,
+       "emotion": "freundlich",
+       "look": "kamera"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Die Wendung: Emil bleibt ruhig stehen, drückt das Heft an sich und sagt es ganz einfach. Bei 'Sie' schaut er hoch."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht_arme_verschraenkt",
+     "emotion": "misstrauisch",
+     "look": "emil"
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "viktor",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Über Emils Schulter: Viktor verschränkt die Arme. Beide zusammen im Bild, Größenunterschied sichtbar."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "viktor",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l13",
+       "word": 2,
+       "look": "weg"
+      },
+      {
+       "line": "l13",
+       "word": 4,
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Emil schaut kurz zur Nachbartür, dort wohnt er. Verstehen: Er hört alles durch die Wand."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "emil",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Ganz nah an Emils Gesicht. 'Du bist dran' ist der wichtigste Satz, er spricht ihn leise nach."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 2,
+       "emotion": "traurig",
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Emils Stimme aus dem Off, wir sehen nur Viktors Gesicht: Die Wut fällt weg, er ist ertappt."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l16",
+    "l17"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "weg"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "karten",
+     "line": "l16",
+     "word": 2,
+     "prompt": "a single playing card laid down on a wooden table, quiet room",
+     "secs": 1.0
+    }
+   ],
+   "note": "Viktor sitzt abends allein am Küchentisch, der Stuhl gegenüber ist leer. Spielkarten nur, falls vorhanden. Kamera fährt auf den leeren Stuhl zu."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "kueche",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "KARTEN\nViktor: 58 Siege\nHelga: 61 Siege"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [],
+   "note": "Der leise Beweis: Spielstand in Handschrift. Helga führt, obwohl sie nicht mehr da ist. Kamera fährt auf Helgas Zahl."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "weg",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l19",
+       "word": 6,
+       "emotion": "schmunzelt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuer_zu",
+     "line": "l19",
+     "word": 3,
+     "prompt": "apartment door closing gently, soft click",
+     "secs": 1.0
+    }
+   ],
+   "note": "Emil allein vor der wieder geschlossenen Tür. Es wirkt gescheitert, dann schaut er ins Heft und hat eine Idee."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "16:00"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l20",
+     "word": 5,
+     "prompt": "old apartment doorbell, one short ding-dong, heard inside a stairwell",
+     "secs": 1.2
+    }
+   ],
+   "note": "Wanduhr genau auf vier Uhr. Verstehen: neuer Tag, gleiche Zeit."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l21",
+       "word": 2,
+       "emotion": "geschockt",
+       "look": "kamera"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor öffnet und schaut nach unten, wo sonst Emil steht. Dann hebt er überrascht den Blick."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "kamera",
+     "prop": {
+      "kind": "keksdose",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l22",
+       "word": 4,
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth steht mit einer Keksdose vor Viktors Tür, dieselbe Strickjacke wie vorher. Sie hat sich getraut."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l23",
+    "l24"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l24",
+       "word": 0,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Emil steht in seinem Zimmer still an der Wand und horcht. Viktors Satz kommt gedämpft durch die Wand."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l25"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l25",
+       "word": 2,
+       "emotion": "lacht"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l25",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Derselbe Tisch wie vorher, aber der Stuhl ist besetzt. Ruth antwortet, Viktor lächelt zum ersten Mal."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l26"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "abend",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Viktor + Ruth ✓\n\nMorgen:\nHerr Kern ???"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "haken",
+     "line": "l26",
+     "word": 3,
+     "prompt": "one quick pencil check mark on paper",
+     "secs": 0.6
+    }
+   ],
+   "note": "Haken hinter Viktor und Ruth, darunter schon der nächste Name."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l27"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Kern"
+     ],
+     "finger": "kind"
+    }
+   },
+   "sfx": [],
+   "note": "Kinderfinger kurz vor dem Klingelknopf mit dem neuen Namen. Schnitt genau vor dem Drücken: Das Klingeln am Filmanfang schließt die Schleife."
+  }
+ ]
+}

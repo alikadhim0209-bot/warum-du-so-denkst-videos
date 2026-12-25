@@ -1,0 +1,1005 @@
+{
+ "slug": "falscher-kommissar-zimmer-214",
+ "channel": "ali",
+ "title": "Der falsche Kommissar rief an. Dann hielt ein FREMDER die Hand auf",
+ "question": "Warum hält der Fremde in der Bank einfach die Hand auf?",
+ "description": "Am Telefon ist ein Kommissar, und Ruth soll ihr ganzes Geld abheben. Dann liest ein Fremder in der Bank den Namen auf ihrem Display. (Erfundene Geschichte, die Betrugsmasche ist echt: Die Polizei verlangt am Telefon niemals Geld oder Wertsachen. Im Zweifel auflegen und selbst die 110 wählen.)",
+ "hashtags": [
+  "#kurzgeschichte",
+  "#gerechtigkeit",
+  "#falscherpolizist",
+  "#telefonbetrug",
+  "#shorts"
+ ],
+ "tags": [
+  "falscher Polizist",
+  "falscher Kommissar",
+  "Telefonbetrug",
+  "Betrüger reingelegt",
+  "Schockanruf",
+  "Oma Betrug",
+  "Geschichte mit Wendung",
+  "Kurzfilm deutsch",
+  "Gerechtigkeit",
+  "Bank Geschichte"
+ ],
+ "first_comment": "Bei „Ja. Schon lange.“ musste ich beim Schreiben selbst schlucken. Wurde bei euch in der Familie schon mal so angerufen? Schickt das Video gern euren Großeltern, und wenn euch Ruth gefällt, lasst ein Like oder Abo da.",
+ "cover_text": "SIND SIE ALLEIN?",
+ "source_note": "Erfundene Geschichte; Namen, Bank und Zimmernummer sind frei erfunden. Wahrer Kern: Betrugsmasche 'Falsche Polizeibeamte'. Die Polizei bittet niemals um Geld und fordert niemanden auf, Geld oder Wertsachen herauszugeben; angezeigte Rufnummern sind kein sicherer Beweis (Hinweise der Polizei NRW): https://polizei.nrw/sites/default/files/2021-01/LKA%20Dokument%20Pr%C3%A4ventionshinweis%20Falsche%20Amtstr%C3%A4ger.pdf . Der Vorwand, Mitarbeiter der eigenen Bank seien Täter, ist belegt (Polizei Bonn): https://bonn.polizei.nrw/sites/default/files/2021-06/Artikel%2001_2021.pdf . Bewusst keine 110 im Display: Laut Polizei Berlin lässt sie sich inzwischen nicht mehr fälschen: https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.1560623.php . Im Film ist der Anrufer als Kontakt gespeichert. Alle Angaben über Suchauszüge geprüft, Seiten nicht im Volltext geöffnet. Idee nach einem viralen Video aus Everett, USA (The Daily Herald, 9. Mai 2024): https://www.heraldnet.com/news/everett-officer-catches-phone-scammer-in-the-act-goes-viral-on-tiktok",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "viktor",
+   "text": "[serious] Kommissar Demir, Kriminalpolizei. Sind Sie allein?",
+   "off": true
+  },
+  {
+   "id": "l2",
+   "who": "ruth",
+   "text": "[sad] Ja. Schon lange."
+  },
+  {
+   "id": "l3",
+   "who": "viktor",
+   "text": "[serious] Ihre Bank will Sie bestehlen. Heben Sie heute noch alles ab!",
+   "off": true
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "[whispers] Und kein Wort. Zu niemandem.",
+   "off": true
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[serious] Eine Stunde später sitzt Ruth in der Bank."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Achtzehntausend Euro. Alles, was sie hat."
+  },
+  {
+   "id": "l7",
+   "who": "lena",
+   "text": "[curious] So viel Bargeld? Frau Winter, ist alles in Ordnung?"
+  },
+  {
+   "id": "l8",
+   "who": "ruth",
+   "text": "[sad] Ja. Das ist für eine neue Küche."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[whispers] Gelogen. Denn ihr Handy ist noch an."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "Der Kommissar hört jedes Wort mit."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Also zählt Lena das Geld auf den Tisch."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "[curious] Hinter Ruth wartet ein Mann."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "Er liest den Namen auf dem Display."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[whispers] Und wird ganz still."
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "Dann hält er wortlos die Hand auf."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "Ruth zögert. Aber sie gibt ihm das Handy."
+  },
+  {
+   "id": "l17",
+   "who": "karim",
+   "text": "[curious] Guten Tag. Mit wem spreche ich?"
+  },
+  {
+   "id": "l18",
+   "who": "viktor",
+   "text": "[serious] Kommissar Demir, Kriminalpolizei. Und wer sind Sie?",
+   "off": true
+  },
+  {
+   "id": "l19",
+   "who": "karim",
+   "text": "[curious] Welches Zimmer, Herr Kommissar?"
+  },
+  {
+   "id": "l20",
+   "who": "viktor",
+   "text": "[annoyed] Zimmer zweihundertvierzehn. Und jetzt geben Sie mir Frau Winter!",
+   "off": true
+  },
+  {
+   "id": "l21",
+   "who": "karim",
+   "text": "[serious] Komisch. In Zimmer zweihundertvierzehn sitze ich."
+  },
+  {
+   "id": "l22",
+   "who": "karim",
+   "text": "[serious] Und Demir heiße ich auch.",
+   "off": true
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[whispers] Stille."
+  },
+  {
+   "id": "l24",
+   "who": "erzaehler",
+   "text": "Lena nimmt das Geld wieder an sich."
+  },
+  {
+   "id": "l25",
+   "who": "ruth",
+   "text": "[serious] Sie wollten wissen, ob ich allein bin."
+  },
+  {
+   "id": "l26",
+   "who": "ruth",
+   "text": "[softly] Nein. Jetzt nicht mehr."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Kommissar Demir",
+      "zeit": "00:41",
+      "status": "verbunden"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "leitungsrauschen",
+     "line": "l1",
+     "word": 0,
+     "prompt": "quiet phone line hiss, close telephone receiver",
+     "secs": 2.0
+    }
+   ],
+   "note": "Großaufnahme in Ruths Hand: Ein 'Kommissar Demir' ist am Telefon und fragt, ob sie allein ist. Sofort unheimlich."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "telefon_ohr",
+     "emotion": "traurig",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Kommissar Demir",
+        "zeit": "00:43",
+        "status": "verbunden"
+       }
+      }
+     }
+    }
+   ],
+   "note": "Ruth, 70, allein in ihrer Küche. Sie ist einsam und vertraut der Stimme."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "oben",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "telefon_ohr",
+     "emotion": "aengstlich",
+     "look": "boden",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Kommissar Demir",
+        "zeit": "00:47",
+        "status": "verbunden"
+       }
+      }
+     }
+    }
+   ],
+   "note": "Ganze Wohnung, Ruth klein am Tisch, der Stuhl gegenüber ist leer. Die Stimme im Telefon macht ihr Angst vor der Bank."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Kommissar Demir:\nALLES ABHEBEN!\nKEIN WORT!"
+     }
+    },
+    "data": {}
+   },
+   "move": "ruhig",
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l4",
+     "word": 0,
+     "prompt": "ballpoint pen writing on paper, close",
+     "secs": 1.5
+    }
+   ],
+   "note": "Ruths eigene Notiz zeigt den Befehl schwarz auf weiß: alles abheben, niemandem etwas sagen."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "rechts",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "aengstlich",
+     "look": "lena"
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "tippt",
+     "emotion": "freundlich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bankraum",
+     "line": "l5",
+     "word": 0,
+     "prompt": "quiet bank office room tone, distant keyboard",
+     "secs": 3.0
+    }
+   ],
+   "note": "Ortswechsel: Ruth im Mantel am Schreibtisch der Bankangestellten Lena, dahinter wartet ein Mann."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "kontoauszug",
+     "data": {
+      "rows": [
+       [
+        "heute",
+        "Auszahlung bar",
+        "-18.000,00 €"
+       ],
+       [
+        "heute",
+        "Rest",
+        "0,00 €"
+       ]
+      ]
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "note": "Es geht um 18.000 Euro. Danach steht ihr Konto auf null."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l7",
+       "word": 3,
+       "pose": "",
+       "emotion": "besorgt",
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "note": "Lena von der Bank merkt, dass etwas nicht stimmt, und fragt freundlich nach."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "verlegen",
+     "look": "lena",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Kommissar Demir",
+        "zeit": "58:06",
+        "status": "verbunden"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l8",
+       "word": 4,
+       "pose": "",
+       "emotion": "aengstlich",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "note": "Ruth lügt schlecht: Beim Antworten wandert ihr Blick hinunter zum Handy."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9",
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Kommissar Demir",
+      "zeit": "58:12",
+      "status": "verbunden"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "atem",
+     "line": "l10",
+     "word": 0,
+     "prompt": "faint male breathing through phone speaker",
+     "secs": 1.5
+    }
+   ],
+   "note": "Der Beweis in ihrer Hand: Der Anruf läuft seit fast einer Stunde, der Kommissar hört mit."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "geld",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "betrag": 18000
+    }
+   },
+   "move": "links",
+   "sfx": [
+    {
+     "name": "scheine",
+     "line": "l11",
+     "word": 1,
+     "prompt": "banknotes being counted by hand, crisp paper",
+     "secs": 2.0
+    }
+   ],
+   "note": "Die Geldbündel liegen schon auf dem Tisch. Gleich ist alles weg."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "schlange",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 3,
+       "pose": "",
+       "emotion": "neutral",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "note": "Neu: ein stiller Mann im Mantel, der Nächste in der Reihe. Er schaut nach vorn zu Ruth."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Kommissar Demir",
+      "zeit": "59:31",
+      "status": "verbunden"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "note": "Sein Blick: der Name 'Kommissar Demir', groß und deutlich lesbar."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "schlange",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l14",
+       "word": 1,
+       "pose": "",
+       "emotion": "misstrauisch",
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "note": "Sein Gesicht kippt. Dieser Name sagt ihm etwas. Der Zuschauer fragt sich: was?"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 2,
+       "pose": "hand_offen",
+       "emotion": "",
+       "look": "ruth"
+      }
+     ]
+    },
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "aengstlich",
+     "look": "karim",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Kommissar Demir",
+        "zeit": "59:48",
+        "status": "verbunden"
+       }
+      }
+     }
+    }
+   ],
+   "note": "Die leise Geste, die alles kippt: Der Fremde steht neben Ruth, Handfläche nach oben, ohne ein Wort."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "aengstlich",
+     "look": "karim",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Kommissar Demir",
+        "zeit": "59:52",
+        "status": "verbunden"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l16",
+       "word": 2,
+       "pose": "reicht",
+       "emotion": "besorgt",
+       "look": "karim"
+      }
+     ]
+    }
+   ],
+   "note": "Ruth ringt mit sich. Dann reicht sie dem Fremden das Handy."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "steht",
+     "pose": "handy_schauen",
+     "emotion": "freundlich",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Kommissar Demir",
+        "zeit": "59:58",
+        "status": "Lautsprecher an"
+       }
+      }
+     }
+    }
+   ],
+   "note": "Der Mann spricht ruhig und höflich ins Handy, als wüsste er von nichts."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Kommissar Demir",
+      "zeit": "60:03",
+      "status": "Lautsprecher an"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "handy_ablegen",
+     "line": "l18",
+     "word": 0,
+     "prompt": "smartphone placed gently on wooden desk",
+     "secs": 0.6
+    }
+   ],
+   "note": "Das Handy liegt jetzt laut gestellt auf dem Tisch, alle hören mit. Der Anrufer nennt selbst seinen Namen."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19",
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l20",
+       "word": 1,
+       "pose": "",
+       "emotion": "schmunzelt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "note": "Karim stellt eine harmlose Frage. Der Betrüger antwortet großspurig und läuft in die Falle; Karim schmunzelt."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "hand"
+    }
+   ],
+   "note": "Karim wird ernst: Er ist der, für den sich der Anrufer ausgibt."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "ausweis",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "DIENSTAUSWEIS\nKriminalpolizei\nDEMIR\nZimmer 214"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "ausweis",
+     "line": "l22",
+     "word": 0,
+     "prompt": "plastic card laid firmly on wooden desk",
+     "secs": 0.5
+    }
+   ],
+   "note": "Der Beweis: Karims Dienstausweis mit demselben Namen, daneben das Handy. Neutral, ohne Wappen und Logo."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l23"
+   ],
+   "type": "insert",
+   "pause": 0.9,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Kommissar Demir",
+      "zeit": "60:19",
+      "status": "Lautsprecher an"
+     }
+    },
+    "data": {}
+   },
+   "move": "ruhig",
+   "note": "Der Anruf läuft weiter, aber der Betrüger sagt nichts mehr."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l24"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "karim",
+     "prop": {
+      "kind": "geld",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l24",
+       "word": 2,
+       "pose": "",
+       "emotion": "erleichtert",
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "note": "Das Geld ist gerettet: Lena hält die Bündel wieder bei sich, erleichtert."
+  },
+  {
+   "id": "s23",
+   "lines": [
+    "l25",
+    "l26"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l26",
+       "word": 1,
+       "pose": "",
+       "emotion": "geruehrt",
+       "look": "karim"
+      }
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "aufgelegt",
+     "line": "l26",
+     "word": 3,
+     "prompt": "phone hang-up click followed by one short dial tone",
+     "secs": 0.8
+    }
+   ],
+   "note": "Ruth antwortet dem Betrüger auf seine allererste Frage. Zuerst Blick zum Handy, dann hoch zu Karim, der neben ihr steht. Schleife zu Bild 1."
+  }
+ ]
+}

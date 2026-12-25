@@ -1,0 +1,956 @@
+{
+ "slug": "halbe-halbe-sechs-steaks",
+ "channel": "ali",
+ "title": "Er isst Salat, sein Freund Steak. Bezahlt wird HALBE-HALBE",
+ "question": "Ist Jonas clever oder kleinlich?",
+ "description": "Jeden Freitag Salat gegen Steak, und jeden Freitag heißt es: halbe-halbe. Am siebten Freitag sagt Jonas wieder Ja. (Erfundene Geschichte, das Problem ist echt: In einem Restaurant-Experiment bestellten Gäste mehr, wenn die Rechnung geteilt wurde.)",
+ "hashtags": [
+  "#halbehalbe",
+  "#restaurant",
+  "#freundschaft",
+  "#geschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "halbe halbe",
+  "rechnung teilen",
+  "getrennt oder zusammen",
+  "restaurant geschichte",
+  "freunde und geld",
+  "steak",
+  "salat",
+  "gerechtigkeit",
+  "kurzgeschichte deutsch",
+  "kurzfilm"
+ ],
+ "first_comment": "Ich hätte wohl schon am zweiten Freitag \"getrennt, bitte\" gesagt. Und du: Ist Jonas clever oder kleinlich? Wenn du auch so einen Karim kennst, lass gern ein Like und ein Abo da.",
+ "cover_text": "Halbe-halbe?",
+ "source_note": "Handlung, Figuren und Preise sind erfunden. Rechenweg: 12+4+49+9 = 74, Hälfte 37, Jonas' Anteil 16, also 21 zu viel; 6 × 21 = 126. Siebter Freitag: 74 + 6 × 49 = 368, Hälfte 184, Karims Anteil 58, also 126 zu viel. Echter Kern: Gneezy, Haruvy, Yafe, 'The Inefficiency of Splitting the Bill', The Economic Journal 114 (2004), S. 265-280: Bei geteilter Rechnung wird mehr verzehrt, https://ideas.repec.org/a/ecj/econjl/v114y2004i495p265-280.html (über Websuche bestätigt, Volltext nicht geöffnet; Schekel-Beträge deshalb nicht genannt). Anstoß für das Thema: virale Debatte über geteilte Restaurantrechnungen, https://www.yahoo.com/news/mega-viral-argument-over-4-140423102.html",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Jonas isst Salat. Und zahlt Karims Steak mit."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Denn jeden Freitag, wenn die Rechnung kommt, sagt Karim denselben Satz:"
+  },
+  {
+   "id": "l3",
+   "who": "karim",
+   "text": "[excited] Komm, wir machen halbe-halbe. Ist einfacher!"
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Salat und Wasser: sechzehn Euro. Steak und Wein: achtundfünfzig."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Jonas zahlt siebenunddreißig. Einundzwanzig Euro zu viel."
+  },
+  {
+   "id": "l6",
+   "who": "jonas",
+   "text": "Karim, ich hatte doch nur Salat."
+  },
+  {
+   "id": "l7",
+   "who": "karim",
+   "text": "[laughs softly] Ach komm! Unter Freunden rechnet man nicht."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Also zahlt Jonas. Sechs Freitage lang."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[curious] Am siebten Freitag fragt Jonas schon vor dem Bestellen:"
+  },
+  {
+   "id": "l10",
+   "who": "jonas",
+   "text": "Heute wieder halbe-halbe? Egal, was auf der Rechnung steht?"
+  },
+  {
+   "id": "l11",
+   "who": "karim",
+   "text": "[excited] Klar! Wie immer!"
+  },
+  {
+   "id": "l12",
+   "who": "jonas",
+   "text": "Für mich bitte nur den Salat."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[whispers] Dann steckt er der Kellnerin heimlich einen Zettel zu."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "Nach dem Essen kommt die Rechnung. Und eine riesige Tüte."
+  },
+  {
+   "id": "l15",
+   "who": "lena",
+   "text": "So, sechs Steaks zum Mitnehmen. Für den Herrn mit dem Salat."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[surprised] Dreihundertachtundsechzig Euro. Halbe-halbe macht hundertvierundachtzig für jeden."
+  },
+  {
+   "id": "l17",
+   "who": "karim",
+   "text": "[surprised] Moment! Ich hatte doch nur ein Steak!"
+  },
+  {
+   "id": "l18",
+   "who": "jonas",
+   "text": "Ach komm. Unter Freunden rechnet man nicht."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "Aber Jonas hat gerechnet. Sechs Freitage, je einundzwanzig Euro: hundertsechsundzwanzig."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "Genau so viel zahlt Karim heute zu viel."
+  },
+  {
+   "id": "l21",
+   "who": "karim",
+   "text": "Nächsten Freitag zahlen wir getrennt, oder?"
+  },
+  {
+   "id": "l22",
+   "who": "jonas",
+   "text": "Wieso? Halbe-halbe ist doch einfacher."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "hand",
+     "prop": {
+      "kind": "teller_salat",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l1",
+       "word": 5,
+       "look": "karim"
+      }
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "strahlt",
+     "look": "hand",
+     "prop": {
+      "kind": "teller_steak",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "besteck",
+     "line": "l1",
+     "word": 0,
+     "prompt": "soft cutlery on a plate, quiet restaurant room tone",
+     "secs": 2.0
+    }
+   ],
+   "note": "Zwei Freunde am Tisch: links Jonas mit kleinem Salat, rechts Karim mit großem Steak. Beide Teller stehen auf dem Tisch und sind sofort zu erkennen. Der Unterschied ist die ganze Geschichte."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "rechts",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Das Lokal, die beiden am immer gleichen Tisch: Das ist ihr fester Freitag."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "hand_offen",
+     "emotion": "strahlt",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l3",
+       "word": 4,
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim sagt seinen Satz, charmant und selbstverständlich, eine offene Handfläche. Er meint es nicht böse, er denkt nur nie nach."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "rechnung",
+     "data": {
+      "items": [
+       [
+        "Salat",
+        "12 €"
+       ],
+       [
+        "Wasser",
+        "4 €"
+       ],
+       [
+        "Steak",
+        "49 €"
+       ],
+       [
+        "Wein",
+        "9 €"
+       ]
+      ],
+      "summe": "74 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l4",
+     "word": 0,
+     "prompt": "receipt paper placed on a wooden table",
+     "secs": 0.8
+    }
+   ],
+   "note": "Beweis 1: Salat und Wasser klein, Steak und Wein groß. Summe 74 €."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "taschenrechner",
+     "data": {
+      "zeile": "37 − 16",
+      "ergebnis": "21 € zu viel"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "tippen",
+     "line": "l5",
+     "word": 3,
+     "prompt": "two soft phone taps",
+     "secs": 0.6
+    }
+   ],
+   "note": "Taschenrechner in Jonas' Hand unter der Tischkante: 37 bezahlt, 16 verbraucht, 21 zu viel."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas versucht es leise und freundlich. Hände ruhig auf dem Tisch."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "abwehr",
+     "emotion": "lacht",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l7",
+       "word": 2,
+       "pose": "haende_tisch",
+       "emotion": "ueberheblich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim wischt es mit einer kleinen Geste weg. Diesen Satz muss man sich merken, er kommt zurück."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "kalender",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {
+     "kind": "notiz",
+     "data": {
+      "text": "FREITAG\nX  X  X\nX  X  X"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l8",
+     "word": 3,
+     "prompt": "felt pen drawing a cross on paper, twice",
+     "secs": 1.2
+    }
+   ],
+   "note": "Kalender mit sechs angekreuzten Freitagen: Es ist sechsmal passiert."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "move": "links",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "sitzt",
+     "emotion": "strahlt",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l9",
+     "word": 0,
+     "prompt": "small shop door bell, warm evening restaurant ambience",
+     "secs": 1.5
+    }
+   ],
+   "note": "Neuer Freitag, Abendlicht, Karim im Jackett. Der Tisch ist noch leer: Es wurde noch nichts bestellt."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l10",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas fragt freundlich und fast zu ruhig. Der Zuschauer ahnt: Er hat etwas vor."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "trinkt",
+     "emotion": "strahlt",
+     "look": "jonas",
+     "prop": {
+      "kind": "glas",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l11",
+       "word": 0,
+       "pose": "haende_tisch",
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim sagt sofort zu, das Weinglas in der Hand. Jetzt gilt die Abmachung."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "lena"
+    },
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Kellnerin Lena nimmt die Bestellung auf. Jonas bestellt wieder nur Salat. Karim ist nicht im Bild."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Bitte erst zum Schluss bringen!"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "zettel",
+     "line": "l13",
+     "word": 3,
+     "prompt": "small piece of paper being folded",
+     "secs": 0.8
+    }
+   ],
+   "note": "Der gefaltete Zettel wechselt die Hand. Nur diese Zeile ist zu lesen, der Rest ist weggeknickt: Was steht noch drauf?"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "raus",
+   "insert": {
+    "kind": "papiertuete",
+    "variant": "abend",
+    "surface": "cafetisch",
+    "data": {
+     "inhalt": "sechs Essensboxen",
+     "anzahl": 6
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuete",
+     "line": "l14",
+     "word": 7,
+     "prompt": "heavy paper bag set down on a wooden table",
+     "secs": 1.0
+    }
+   ],
+   "note": "Große Papiertüte neben dem leeren Salatteller, oben schauen sechs gestapelte Boxen heraus. Daneben die umgedrehte Rechnung."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "hand_offen",
+     "emotion": "freundlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 5,
+       "look": "jonas",
+       "emotion": "schmunzelt"
+      }
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena steht am Tisch, eine offene Hand zur Tüte, die schon auf dem Tisch steht. Sie sagt höflich, was drin ist. Karim versteht noch nicht."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "rechnung",
+     "data": {
+      "items": [
+       [
+        "Salat",
+        "12 €"
+       ],
+       [
+        "Wasser",
+        "4 €"
+       ],
+       [
+        "Steak",
+        "49 €"
+       ],
+       [
+        "Wein",
+        "9 €"
+       ],
+       [
+        "6 × Steak zum Mitnehmen",
+        "294 €"
+       ]
+      ],
+      "summe": "368 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "treffer",
+     "line": "l16",
+     "word": 0,
+     "prompt": "single low soft drum hit",
+     "secs": 1.0
+    }
+   ],
+   "note": "Beweis 2: dieselbe Rechnung wie immer, nur eine Zeile mehr. Summe 368 €."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "papier_lesen",
+     "emotion": "geschockt",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l17",
+       "word": 1,
+       "look": "jonas"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karims Lächeln ist weg. Er sagt jetzt genau das, was Jonas damals gesagt hat."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 2,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas gibt ihm seinen eigenen Satz zurück, Wort für Wort, ganz ruhig. Lacher und Höhepunkt."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "6 Freitage × 21 € = 126 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l19",
+     "word": 0,
+     "prompt": "small paper slid across a wooden table",
+     "secs": 0.8
+    }
+   ],
+   "note": "Jonas' kleiner handgeschriebener Zettel neben der Tüte: Es war keine Gier, sondern eine genaue Rechnung."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "taschenrechner",
+     "data": {
+      "zeile": "184 − 58",
+      "ergebnis": "126 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "tippen",
+     "line": "l20",
+     "word": 0,
+     "prompt": "two soft phone taps",
+     "secs": 0.6
+    }
+   ],
+   "note": "Karim rechnet auf seinem Handy nach: 184 zahlt er, 58 hatte er selbst. Dieselbe Zahl wie auf dem Zettel."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l21",
+       "word": 2,
+       "look": "jonas"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim hat verstanden, kleinlaut, aber nicht böse. Die beiden bleiben Freunde."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "cafe",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "karim",
+     "prop": {
+      "kind": "papiertuete",
+      "hand": "R"
+     }
+    },
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Gleicher Bildaufbau wie die erste Einstellung, aber vor Jonas steht jetzt die große Tüte statt des Salats, und er schmunzelt. Karims Lieblingssatz ist der Schluss und führt direkt in den Anfang zurück."
+  }
+ ]
+}

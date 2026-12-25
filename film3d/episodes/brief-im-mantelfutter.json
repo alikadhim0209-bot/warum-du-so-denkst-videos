@@ -1,0 +1,919 @@
+{
+ "slug": "brief-im-mantelfutter",
+ "channel": "ali",
+ "title": "Sie kauft einen Mantel für 12 Euro. Der Brief darin ist ein TEST.",
+ "question": "Würdest du ihm den Schlüssel trotzdem geben?",
+ "description": "Lena findet im Futter eines gebrauchten Mantels fünfhundert Euro, einen Schlüssel und den Brief einer Toten. Sie bringt den Mantel zum Sohn zurück, und ein einziger Satz von ihm entscheidet alles. (Erfundene Geschichte. Echt ist: Verstecktes Geld von Verstorbenen kann den Erben gehören, so das Landgericht Düsseldorf 2012.)",
+ "hashtags": [
+  "#kurzgeschichte",
+  "#geschichte",
+  "#secondhand",
+  "#mutterundsohn",
+  "#shorts"
+ ],
+ "tags": [
+  "kurzgeschichte deutsch",
+  "brief im mantel",
+  "second hand fund",
+  "geld im mantel gefunden",
+  "geschichte mit wendung",
+  "mutter und sohn",
+  "emotionale geschichte",
+  "schließfach schlüssel",
+  "erbe",
+  "kurzfilm deutsch"
+ ],
+ "first_comment": "Ich weiß ehrlich nicht, was ich an Lenas Stelle gemacht hätte. Würdest du Jonas den Schlüssel geben? Übrigens: 2012 hat das Landgericht Düsseldorf entschieden, dass Geld, das eine Verstorbene im Kachelofen versteckt hatte, ihrer Erbin gehört und nicht dem Finder (15 O 103/11). Zu einem gekauften Mantel habe ich kein Urteil gefunden. Wenn dich die Geschichte erwischt hat, lass gern ein Like oder ein Abo da.",
+ "cover_text": "Post einer Toten",
+ "source_note": "Erfundene Geschichte. Im Film wird keine Rechtslage behauptet. Echter Kern nur in Beschreibung und erstem Kommentar: LG Düsseldorf, Urteil vom 27.07.2012, 15 O 103/11, Geld im Kachelofen gehört zum Nachlass, kein Schatzfund nach § 984 BGB: https://www.lto.de/recht/nachrichten/n/geld-im-kachelofen-ist-kein-schatz-sondern-teil-einer-erbschaft und https://www.rechtslupe.de/zivilrecht/der-schatz-im-kachelofen-344365 (über Suchauszüge geprüft, Seiten hier nicht abrufbar). Kein Urteil zu gekaufter Kleidung gefunden. Aufbau angeregt durch den Handtaschen-Brief von @marthainfused: https://www.comicsands.com/purse-from-goodwill-inheritance-note",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] In diesem Mantel steckt Post von einer Toten."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Lena hat ihn gebraucht gekauft, für zwölf Euro."
+  },
+  {
+   "id": "l3",
+   "who": "lena",
+   "text": "[surprised] Moment. Da knistert doch was."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Unterm Futter: fünfhundert Euro."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Ein kleiner Schlüssel. Und ein Brief."
+  },
+  {
+   "id": "l6",
+   "who": "ruth",
+   "text": "[serious] Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben.",
+   "off": true
+  },
+  {
+   "id": "l7",
+   "who": "ruth",
+   "text": "Zwanzig Winter hab ich ihn getragen, damit Jonas studieren kann.",
+   "off": true
+  },
+  {
+   "id": "l8",
+   "who": "ruth",
+   "text": "Das Geld ist für Sie. Nur eine Bitte: Bringen Sie ihm den Mantel zurück."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[curious] Die Rückseite behält Lena erst mal für sich."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "Sie könnte jetzt einfach schweigen."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Stattdessen klingelt sie beim Sohn."
+  },
+  {
+   "id": "l12",
+   "who": "lena",
+   "text": "Hallo. Ich glaube, der Mantel war von Ihrer Mutter."
+  },
+  {
+   "id": "l13",
+   "who": "jonas",
+   "text": "[annoyed] Der alte Fetzen? Den hab ich weggegeben. Behalten Sie ihn."
+  },
+  {
+   "id": "l14",
+   "who": "lena",
+   "text": "[serious] Sicher? Mit allem, was drin ist?"
+  },
+  {
+   "id": "l15",
+   "who": "jonas",
+   "text": "[laughs softly] Was soll da schon drin sein?"
+  },
+  {
+   "id": "l16",
+   "who": "lena",
+   "text": "Das hier.",
+   "off": true
+  },
+  {
+   "id": "l17",
+   "who": "jonas",
+   "text": "[surprised] Mamas Schließfachschlüssel! Den such ich seit Monaten!"
+  },
+  {
+   "id": "l18",
+   "who": "lena",
+   "text": "Dann lesen Sie mal die Rückseite."
+  },
+  {
+   "id": "l19",
+   "who": "ruth",
+   "text": "[sad] Hätte er den Mantel einmal umarmt, hätte er es knistern gehört.",
+   "off": true
+  },
+  {
+   "id": "l20",
+   "who": "ruth",
+   "text": "Nimmt er ihn jetzt in den Arm, geben Sie ihm den Schlüssel.",
+   "off": true
+  },
+  {
+   "id": "l21",
+   "who": "ruth",
+   "text": "[serious] Sagt er aber: Behalten Sie ihn …",
+   "off": true
+  },
+  {
+   "id": "l22",
+   "who": "ruth",
+   "text": "Dann behalten Sie ihn. Mit allem, was drin ist.",
+   "off": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "mantel",
+    "variant": "",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "An den, der diesen Mantel kauft",
+      "handschrift": true
+     }
+    },
+    "data": {
+     "farbe": "dunkelgruen",
+     "futter_offen": true,
+     "inhalt": "umschlag"
+    }
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "papier_knistern",
+     "line": "l1",
+     "word": 3,
+     "prompt": "old paper envelope crackling inside fabric, close",
+     "secs": 1.2
+    }
+   ],
+   "note": "Alter dunkelgrüner Wollmantel liegt offen, die Futternaht ist ein Stück aufgetrennt, ein vergilbter Umschlag schaut heraus. Gleicher Bildausschnitt wie im letzten Bild (Schleife)."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "preisschild",
+    "variant": "",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "preisschild",
+     "data": {
+      "text": "12 €"
+     }
+    },
+    "data": {
+     "hintergrund": "dunkelgruener Wollstoff"
+    }
+   },
+   "move": "rein",
+   "sfx": [],
+   "note": "Preisschild am Mantelärmel: 12 Euro. Der Mantel ist gebraucht und billig."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "mantel",
+      "hand": "L",
+      "data": {
+       "farbe": "dunkelgruen",
+       "stoff": "wolle, abgetragen"
+      }
+     },
+     "beats": [
+      {
+       "line": "l3",
+       "word": 1,
+       "emotion": "misstrauisch",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "futter_knistern",
+     "line": "l3",
+     "word": 0,
+     "prompt": "hand squeezing coat lining with paper crackling inside",
+     "secs": 1.0
+    }
+   ],
+   "note": "Lena, die Käuferin, hält den Mantel und stutzt: Im Futter knistert etwas."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "geld",
+    "variant": "",
+    "surface": "holztisch",
+    "data": {
+     "betrag": 500,
+     "neben": "umschlag"
+    }
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "naht_reissen",
+     "line": "l4",
+     "word": 0,
+     "prompt": "seam thread ripping, soft fabric tear",
+     "secs": 0.8
+    }
+   ],
+   "note": "Der offene Umschlag, daneben zehn Fünfzig-Euro-Scheine aufgefächert auf dem Mantelstoff."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "schluessel",
+    "variant": "",
+    "surface": "holztisch",
+    "data": {
+     "nummer": "214",
+     "neben": "brief"
+    }
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "schluessel_klirren",
+     "line": "l5",
+     "word": 1,
+     "prompt": "one small metal key set down on wood",
+     "secs": 0.8
+    }
+   ],
+   "note": "Ein einzelner kleiner Schließfachschlüssel mit Nummer 214, daneben der gefaltete Brief. Den Schlüssel muss man sich merken."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "papier",
+    "variant": "",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+      "handschrift": true
+     }
+    }
+   },
+   "move": "rein",
+   "sfx": [],
+   "note": "Vorderseite des Briefs, zittrige Handschrift. Der Sohn hat den Mantel weggegeben, seine Adresse steht darunter."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "hand",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stift_schreibt",
+     "line": "l7",
+     "word": 0,
+     "prompt": "fountain pen writing slowly on paper, quiet room, clock ticking",
+     "secs": 3.0
+    }
+   ],
+   "note": "Rückblende: Ruth, die Mutter, schreibt abends allein am Küchentisch den Brief. Der dunkelgrüne Mantel hängt über dem freien Stuhl gegenüber. Wärmeres Licht als bei Lena."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "hand",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l8",
+       "word": 5,
+       "emotion": "traurig",
+       "look": "kamera"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth spricht ihren Brief leise mit und schaut bei der Bitte kurz zu uns. Wir mögen sie sofort."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "papier_lesen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "brief",
+       "data": {
+        "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+        "handschrift": true
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l9",
+       "word": 1,
+       "emotion": "geschockt"
+      },
+      {
+       "line": "l9",
+       "word": 5,
+       "emotion": "besorgt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "papier_umdrehen",
+     "line": "l9",
+     "word": 0,
+     "prompt": "single sheet of paper being turned over",
+     "secs": 0.7
+    }
+   ],
+   "note": "Lena liest die Rückseite, wir sehen nur die Vorderseite. Ihr Gesicht verrät: Da steht etwas Wichtiges."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "umschlag",
+    "variant": "",
+    "surface": "holztisch",
+    "data": {
+     "inhalt": "geld",
+     "betrag": 500
+    }
+   },
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Das Geld steckt wieder halb im Umschlag, das Handy liegt dunkel daneben. Niemand würde etwas merken."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "insert": {
+    "kind": "klingel",
+    "variant": "",
+    "surface": "wand",
+    "data": {
+     "name": "J. Brandt",
+     "finger": true
+    }
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "klingel",
+     "line": "l11",
+     "word": 2,
+     "prompt": "apartment door bell, single ding dong",
+     "secs": 1.4
+    }
+   ],
+   "note": "Finger auf der Türklingel, Namensschild Brandt. Lena geht trotzdem zu ihm."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "prop": {
+      "kind": "mantel",
+      "hand": "L",
+      "data": {
+       "farbe": "dunkelgruen",
+       "stoff": "wolle, abgetragen"
+      }
+     }
+    },
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Über Jonas' Schulter: Lena steht vor seiner offenen Tür, den dunkelgrünen Mantel über dem Arm."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "genervt",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l13",
+       "word": 0,
+       "look": "hand"
+      },
+      {
+       "line": "l13",
+       "word": 7,
+       "pose": "abwehr",
+       "emotion": "ueberheblich",
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas, der Sohn, sieht den Mantel kaum an und winkt ab. Genau dieser Satz entscheidet alles."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "jonas",
+     "prop": {
+      "kind": "mantel",
+      "hand": "L",
+      "data": {
+       "farbe": "dunkelgruen",
+       "stoff": "wolle, abgetragen"
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Lena gibt ihm eine zweite Chance. Sie weiß mehr als er."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "offen",
+     "pose": "achselzucken",
+     "emotion": "schmunzelt",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas zuckt mit den Schultern, für ihn ist das Müll."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.9,
+   "insert": {
+    "kind": "schluessel",
+    "variant": "",
+    "surface": "hand",
+    "data": {
+     "nummer": "214",
+     "hintergrund": "dunkelgruener Mantel, Tuer unscharf"
+    }
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "schluessel_klirren",
+     "line": "l16",
+     "word": 0,
+     "prompt": "one small key jingling once, dry, close",
+     "secs": 0.7
+    }
+   ],
+   "note": "Lenas offene Hand mit dem kleinen Schlüssel, Nummer 214 lesbar, dahinter unscharf der grüne Mantel. Kurz ganz still."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 3,
+       "pose": "hand_offen",
+       "emotion": "aengstlich",
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas erkennt den Schlüssel, das Grinsen ist weg. Er hält die Hand auf."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "reicht",
+     "emotion": "neutral",
+     "look": "jonas",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "brief",
+       "data": {
+        "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+        "handschrift": true
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Lena gibt ihm ruhig den Brief statt des Schlüssels."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "offen",
+     "pose": "papier_lesen",
+     "emotion": "besorgt",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "brief",
+       "data": {
+        "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+        "handschrift": true
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l19",
+       "word": 6,
+       "emotion": "traurig"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas liest, dazu die Stimme seiner Mutter. Er begreift, dass eine einzige Umarmung gereicht hätte."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "papier",
+    "variant": "",
+    "surface": "hand",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "Nimmt er ihn jetzt in den Arm, geben Sie ihm den Schlüssel. Sagt er aber:",
+      "handschrift": true
+     }
+    }
+   },
+   "move": "rein",
+   "sfx": [],
+   "note": "Rückseite des Briefs, gleiche Handschrift. Unten bricht der Text beim Wort \"aber\" ab, der Daumen verdeckt den Rest."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "offen",
+     "pose": "papier_lesen",
+     "emotion": "traurig",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "brief",
+       "data": {
+        "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+        "handschrift": true
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l21",
+       "word": 3,
+       "emotion": "geschockt",
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas liest seinen eigenen Satz und schaut langsam auf."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "insert": {
+    "kind": "mantel",
+    "variant": "",
+    "surface": "holztisch",
+    "data": {
+     "farbe": "dunkelgruen",
+     "futter_offen": true,
+     "inhalt": "schluessel",
+     "nummer": "214"
+    }
+   },
+   "move": "rein",
+   "sfx": [],
+   "note": "Der Mantel liegt wieder da wie im ersten Bild, auf dem offenen Futter jetzt der kleine Schlüssel. Bleibt offen, was Lena tut. Gleicher Ausschnitt wie Bild 1, damit der Film rund läuft."
+  }
+ ]
+}

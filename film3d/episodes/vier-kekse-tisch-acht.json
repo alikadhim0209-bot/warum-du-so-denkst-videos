@@ -1,0 +1,921 @@
+{
+ "slug": "vier-kekse-tisch-acht",
+ "channel": "ali",
+ "title": "Er hielt ihn für einen Keksdieb. Dann drehte sie das SCHILD um",
+ "question": "Wer hat hier wem die Kekse geklaut?",
+ "description": "Viktor kommt vom Telefonieren zurück, und ein Fremder nimmt sich vor seinen Augen einen Keks nach dem anderen. Dann dreht die Kellnerin das Tischschild um. (Erfundene Geschichte, frei nach einer alten Wanderlegende. Dass man Fremde zu schnell verurteilt, ist echt.)",
+ "hashtags": [
+  "#kurzgeschichte",
+  "#wendung",
+  "#vorurteile",
+  "#shorts"
+ ],
+ "tags": [
+  "kurzgeschichte",
+  "geschichte mit wendung",
+  "keksdieb",
+  "vorurteile",
+  "café geschichte",
+  "kurzfilm deutsch",
+  "überraschendes ende",
+  "freundlichkeit",
+  "wanderlegende"
+ ],
+ "first_comment": "Ich hätte an Viktors Stelle auch innerlich gekocht. Hättest du was gesagt oder still weitergegessen? Schreib es mir. Und wenn du schmunzeln musstest, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "MEINE Kekse!",
+ "source_note": "Fiktion, eigene Fassung einer Wanderlegende ('The Stolen Biscuits' / 'The Packet of Biscuits'); nicht als wahre Begebenheit ausgeben. Älter als die bekannteste Fassung: Douglas Adams erzählt sie 1984 in 'So Long, and Thanks for All the Fish' und verlegt sie auf 1976 nach Cambridge; laut Snopes kursiert sie in Großbritannien mindestens seit 1972 (eine andere Quelle nennt 1912; im Film wird nichts davon behauptet). Nur über Suchauszüge geprüft, Snopes-Seite selbst war nicht abrufbar: https://www.snopes.com/crime/safety/cookies.htm ; https://www.markmeynell.net/2013/07/25/douglas-adams-eats-biscuits-on-cambridge-station/",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "viktor",
+   "text": "[angry] Bedienung! Dieser Mann isst meine Kekse!"
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[curious] Dabei war Viktor nur kurz draußen, telefonieren."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Als er zurückkommt, sitzt ein Fremder am Tisch."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Viktor setzt sich dazu. Zwischen ihnen: eine Dose mit vier Keksen."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Der Fremde nickt. Und nimmt sich den ersten."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "[serious] Viktor schreibt seiner Frau: Hier klaut einer meine Kekse!"
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Sie antwortet: Dann iss schneller."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Also nimmt Viktor den zweiten. Ganz langsam. Mit Blickkontakt."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "Der Fremde lächelt nur. Und nimmt den dritten."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[whispers] Jetzt ist noch einer da."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Der Fremde nimmt ihn. Bricht ihn durch. Und hält Viktor die Hälfte hin."
+  },
+  {
+   "id": "l12",
+   "who": "karim",
+   "text": "[warm] Halbe-halbe?"
+  },
+  {
+   "id": "l13",
+   "who": "viktor",
+   "text": "[angry] Halbe-halbe? Das sind meine! Bedienung!"
+  },
+  {
+   "id": "l14",
+   "who": "lena",
+   "text": "[calm] Ihre Kekse sind noch alle da. Zeigen Sie mal Ihren Bon."
+  },
+  {
+   "id": "l15",
+   "who": "viktor",
+   "text": "[annoyed] Tisch sieben. Hier, bitte!"
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[curious] Da dreht sie das Tischschild um. Acht."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "Tisch sieben steht nebenan."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Mit Viktors Espresso. Und vier Keksen. Keiner fehlt."
+  },
+  {
+   "id": "l19",
+   "who": "viktor",
+   "text": "[embarrassed] Das waren Ihre? Warum haben Sie denn nichts gesagt?"
+  },
+  {
+   "id": "l20",
+   "who": "karim",
+   "text": "[warm] Sie sahen hungrig aus."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "Da holt Viktor seine volle Dose rüber."
+  },
+  {
+   "id": "l22",
+   "who": "viktor",
+   "text": "[softly] Halbe-halbe?"
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[curious] Später fragt seine Frau: Hast du den Dieb?"
+  },
+  {
+   "id": "l24",
+   "who": "erzaehler",
+   "text": "Viktor schreibt: Ja. Er trägt meinen Anzug."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "zeigt",
+     "emotion": "wuetend",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l1",
+       "word": 1,
+       "look": "karim"
+      }
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cafe_atmo",
+     "line": "l1",
+     "word": 0,
+     "prompt": "quiet cafe ambience, soft murmur and cups",
+     "secs": 3.0
+    }
+   ],
+   "note": "Mann im Anzug zeigt empört auf den ruhigen Mann gegenüber. Offene Keksdose zwischen beiden. Streit um Kekse, sofort klar."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tuer",
+     "pose": "telefon_ohr",
+     "emotion": "genervt",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Rückblende: Viktor steht abgelenkt an der Cafétür, Handy am Ohr."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "weg"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l3",
+     "word": 0,
+     "prompt": "small shop door bell, single soft ring",
+     "secs": 1.2
+    }
+   ],
+   "note": "Viktors Blick von der Tür: zwei fast gleiche Tische nebeneinander. An einem sitzt Karim mit Keksdose, der andere (tisch2) ist leer. Faire Spur: dort stehen schon Tasse und Dose, unscharf."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "keksdose",
+    "variant": "offen",
+    "surface": "cafetisch",
+    "data": {
+     "kekse": 4,
+     "tassen": 1,
+     "schild": "Rückseite, leer"
+    }
+   },
+   "sfx": [],
+   "note": "Offene kleine Blechdose von schräg oben, genau vier runde Kekse gut zählbar. Faire Spur: nur eine Tasse und ein kleines Tischschild, von dem man nur die leere Rückseite sieht."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l5",
+       "word": 4,
+       "look": "hand",
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim nickt freundlich und greift ruhig zur Dose, als wäre es das Normalste der Welt."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6",
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Renate",
+      "messages": [
+       {
+        "von": "ich",
+        "text": "Hier klaut einer meine Kekse!",
+        "zeit": "15:12"
+       },
+       {
+        "von": "er",
+        "text": "Dann iss schneller.",
+        "zeit": "15:12"
+       }
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "nachricht",
+     "line": "l7",
+     "word": 0,
+     "prompt": "short soft phone message vibration on hand",
+     "secs": 0.7
+    }
+   ],
+   "note": "Viktors Handy: Er hält den Fremden für einen Dieb. Die Antwort erscheint erst bei der Zeile der Frau."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l8",
+       "word": 5,
+       "emotion": "ueberheblich",
+       "look": "karim"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor nimmt sich betont langsam einen Keks und lässt Karim dabei nicht aus den Augen: Duell ohne Worte."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "keksdose",
+    "variant": "offen",
+    "surface": "cafetisch",
+    "data": {
+     "kekse": 1,
+     "hand": "nimmt gerade den dritten Keks"
+    }
+   },
+   "sfx": [
+    {
+     "name": "keks_dose",
+     "line": "l9",
+     "word": 6,
+     "prompt": "cookie lightly scraping out of a small metal tin",
+     "secs": 0.6
+    }
+   ],
+   "note": "Dieselbe Dose von oben: Eine Hand hebt den dritten Keks heraus, einer bleibt liegen."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "hand"
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "hand"
+    }
+   ],
+   "sfx": [],
+   "note": "Beide sitzen still und schauen auf den letzten Keks in der Dose zwischen ihnen."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "keksdose",
+    "variant": "offen",
+    "surface": "cafetisch",
+    "data": {
+     "kekse": 1,
+     "zustand": "in zwei Hälften gebrochen",
+     "kruemel": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "keks_bricht",
+     "line": "l11",
+     "word": 4,
+     "prompt": "single crisp cookie snapping in half",
+     "secs": 0.5
+    }
+   ],
+   "note": "In der Dose liegen nur noch zwei Hälften des letzten Kekses und ein paar Krümel."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.7,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "reicht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "prop": {
+      "kind": "keksdose",
+      "hand": "R",
+      "data": {
+       "kekse": 0.5
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Karim hält Viktor herzlich die Dose mit der Kekshälfte hin."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l13",
+       "word": 1,
+       "emotion": "wuetend"
+      },
+      {
+       "line": "l13",
+       "word": 4,
+       "pose": "zeigt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor platzt der Kragen. Wir sind wieder beim ersten Bild."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l14",
+       "word": 7,
+       "pose": "hand_offen"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Kellnerin mit Schürze steht am Tisch, bleibt ruhig und hält die offene Hand für den Bon hin."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "bon",
+    "surface": "hand",
+    "graphic": {
+     "kind": "bon",
+     "data": {
+      "items": [
+       [
+        "1 Espresso",
+        "2,80"
+       ],
+       [
+        "4 Kekse",
+        "3,60"
+       ]
+      ],
+      "summe": "6,40",
+      "notiz": "TISCH 7"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l15",
+     "word": 0,
+     "prompt": "small paper receipt put down on table",
+     "secs": 0.6
+    }
+   ],
+   "note": "Viktors Bon. Groß lesbar: TISCH 7, vier Kekse."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "tischschild",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "8"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "schild",
+     "line": "l16",
+     "word": 4,
+     "prompt": "small wooden sign turned and set down on table",
+     "secs": 0.6
+    }
+   ],
+   "note": "Das kleine Schild vom Tisch, jetzt mit der Vorderseite zu uns: eine große 8. Bon und Tisch passen nicht zusammen."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "links",
+   "insert": {
+    "kind": "schild",
+    "variant": "tischschild",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "7"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Gleiches Schild auf dem Nebentisch: eine große 7."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "raus",
+   "insert": {
+    "kind": "keksdose",
+    "variant": "offen",
+    "surface": "cafetisch",
+    "data": {
+     "kekse": 4,
+     "tassen": 1,
+     "schild": "7"
+    }
+   },
+   "sfx": [],
+   "note": "Auf Tisch 7: volle Dose mit vier unberührten Keksen, daneben ein voller Espresso und das Schild 7. Viktor hat aus der fremden Dose gegessen."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 1,
+       "look": "karim"
+      },
+      {
+       "line": "l19",
+       "word": 3,
+       "emotion": "verlegen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor begreift: Der Dieb war er selbst. Er schaut Karim beschämt an."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim ist nicht böse. Er meint es freundlich, mit einem kleinen Schmunzeln."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21",
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "reicht",
+     "emotion": "verlegen",
+     "look": "karim",
+     "prop": {
+      "kind": "keksdose",
+      "hand": "R",
+      "data": {
+       "kekse": 4
+      }
+     },
+     "beats": [
+      {
+       "line": "l22",
+       "word": 0,
+       "emotion": "freundlich"
+      }
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Spiegelbild von vorhin: Jetzt hält Viktor Karim seine volle Dose hin."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "handy_schauen",
+     "emotion": "verlegen",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l23",
+       "word": 5,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "nachricht",
+     "line": "l23",
+     "word": 0,
+     "prompt": "short soft phone message vibration on hand",
+     "secs": 0.7
+    }
+   ],
+   "note": "Viktor liest die Nachricht seiner Frau und muss über sich selbst schmunzeln."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l24"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Renate",
+      "messages": [
+       {
+        "von": "er",
+        "text": "Hast du den Dieb?",
+        "zeit": "15:31"
+       },
+       {
+        "von": "ich",
+        "text": "Ja. Er trägt meinen Anzug.",
+        "zeit": "15:32"
+       }
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Pointe im selben Chat: Viktor gibt zu, dass er der Dieb war. Harter Schnitt zurück auf den Ruf vom Anfang."
+  }
+ ]
+}

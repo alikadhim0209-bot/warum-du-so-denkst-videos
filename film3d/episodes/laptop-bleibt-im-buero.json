@@ -1,0 +1,890 @@
+{
+ "slug": "laptop-bleibt-im-buero",
+ "channel": "ali",
+ "title": "Ihr Chef sperrte den Laptop ein. Um 21:40 Uhr rief er PANISCH an",
+ "question": "Was passiert, wenn du die Regel deines Chefs ganz genau befolgst?",
+ "description": "Viktor schließt jeden Abend Lenas Laptop ein, ausnahmslos. Dann braucht er um 21:40 Uhr dringend etwas aus genau dieser Schublade. (Erfundene Geschichte, frei angeregt von einem Erlebnis, das eine Angestellte auf TikTok erzählt hat.)",
+ "hashtags": [
+  "#büro",
+  "#chef",
+  "#arbeit",
+  "#feierabend",
+  "#kurzgeschichte"
+ ],
+ "tags": [
+  "chef geschichte",
+  "büro geschichte",
+  "dienst nach vorschrift",
+  "feierabend",
+  "laptop im büro",
+  "chef ruft nach feierabend an",
+  "kollegen",
+  "arbeitsalltag",
+  "kurzgeschichte deutsch",
+  "gerechtigkeit"
+ ],
+ "first_comment": "Bei Lenas \"Gefunden?\" muss ich jedes Mal grinsen. Hättest du um 21:40 Uhr abgehoben? Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Wo ist der SCHLÜSSEL?",
+ "source_note": "Fiktion mit wahrem Kern. Angeregt vom TikTok einer Angestellten namens Melissa (laut Presse über 1 Mio. Aufrufe): Ihr Laptop musste im Büro bleiben, nach Feierabend war sie deshalb über Teams nicht erreichbar. https://www.themarysue.com/her-manager-told-her-to-keep-her-laptop-in-the-office-now-they-couldnt-reach-her-on-microsoft-teams-this-is-what-we-call-malicious-compliance/ (nur über Suchergebnisse geprüft). Figuren, Schlüssel, Präsentation und Schluss sind erfunden. Recht: Der Film behauptet nicht, man dürfe den Chef abends ignorieren; Lena geht ans Telefon und hilft. BAG, 23.8.2023, 5 AZR 349/22: Ist aufgrund betrieblicher Regelungen bekannt, dass der Dienst für den Folgetag konkretisiert wird, muss eine solche Weisung auch in der Freizeit zur Kenntnis genommen werden. https://www.bundesarbeitsgericht.de/entscheidung/5-azr-349-22/ . Ruhezeit (§ 5 ArbZG) kommt im Film nicht vor.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Dieser Chef schließt jeden Abend Lenas Laptop ein."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Und den einzigen Schlüssel behält er."
+  },
+  {
+   "id": "l3",
+   "who": "viktor",
+   "text": "[serious] Der Laptop bleibt im Büro. Ausnahmslos."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Denn Viktor traut keinem. Nicht mal Lena, nach sechs Jahren."
+  },
+  {
+   "id": "l5",
+   "who": "lena",
+   "text": "Und wenn abends mal was Dringendes ist?"
+  },
+  {
+   "id": "l6",
+   "who": "viktor",
+   "text": "Dann hat das Zeit bis morgen. Regel ist Regel."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Punkt achtzehn Uhr schließt er ab."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Aber um einundzwanzig Uhr vierzig klingelt ihr Handy."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[nervous] Lena! Morgen um acht kommt unser größter Kunde! Wo ist die Präsentation?"
+  },
+  {
+   "id": "l10",
+   "who": "lena",
+   "text": "In der Schublade. Beim Laptop."
+  },
+  {
+   "id": "l11",
+   "who": "viktor",
+   "text": "[angry] Die ist abgeschlossen!",
+   "off": true
+  },
+  {
+   "id": "l12",
+   "who": "lena",
+   "text": "[calm] Ja. Ausnahmslos."
+  },
+  {
+   "id": "l13",
+   "who": "viktor",
+   "text": "[angry] Und wer hat den Schlüssel?"
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[whispers] Dann greift er in seine Jackentasche."
+  },
+  {
+   "id": "l15",
+   "who": "lena",
+   "text": "[amused] Gefunden?"
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "In der Schublade liegt die fertige Präsentation. Mit einem Zettel von Lena."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "Am nächsten Morgen klebt ein neuer Zettel auf ihrem Laptop."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Aber Punkt achtzehn Uhr schließt Lena ihn selbst wieder ein."
+  },
+  {
+   "id": "l19",
+   "who": "viktor",
+   "text": "[embarrassed] Nehmen Sie ihn doch mit nach Hause!"
+  },
+  {
+   "id": "l20",
+   "who": "lena",
+   "text": "[amused] Nein, danke. Der Laptop bleibt im Büro. Ausnahmslos."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "reicht",
+     "emotion": "ueberheblich",
+     "look": "kamera",
+     "prop": {
+      "kind": "schluessel",
+      "hand": "R",
+      "data": {
+       "anhaenger": "rot"
+      }
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "schluesselbund",
+     "line": "l1",
+     "word": 0,
+     "prompt": "small metal key jingling once, close, dry",
+     "secs": 0.8
+    }
+   ],
+   "note": "Hook: Der Chef hält selbstzufrieden einen kleinen Schlüssel mit rotem Anhänger hoch, direkt in die Kamera. Der Schlüssel ist das hellste Ding im Bild."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schrank_schublade",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "offen": "halb",
+     "inhalt": [
+      "laptop"
+     ],
+     "schluessel": "steckt",
+     "anhaenger": "rot"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schloss",
+     "line": "l2",
+     "word": 3,
+     "prompt": "small desk drawer lock turning and clicking shut",
+     "secs": 0.8
+    }
+   ],
+   "note": "Die Schreibtischschublade mit Schloss, darin gut sichtbar ein flacher Laptop ohne Logo. Im Schloss steckt der Schlüssel mit rotem Anhänger."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "lena"
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Chef hinter dem Schreibtisch, Lena davor, Blick über ihre Schulter: klar, wer hier bestimmt."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "size": "a4"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "NEUE REGEL",
+      "zeilen": [
+       "Laptops bleiben im Büro.",
+       "Ausnahmslos.",
+       "Schlüssel nur beim Chef."
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Die Regel schwarz auf weiß. Auch ohne Ton lesbar."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "besorgt",
+     "look": "viktor"
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena fragt ehrlich nach, ohne Spott. Sie meint es gut."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 3,
+       "emotion": "ueberheblich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor winkt nur mit dem Gesicht ab. Diesen Satz bekommt er am Abend zurück."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "18:00"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schloss_ab",
+     "line": "l7",
+     "word": 5,
+     "prompt": "small desk drawer lock turning and clicking shut",
+     "secs": 0.8
+    }
+   ],
+   "note": "Bürouhr zeigt genau 18:00. Das Schloss klickt aus dem Off."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "beilage": "tasse"
+    },
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Chef",
+      "zeit": "21:40",
+      "status": "ruft an"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "vibration",
+     "line": "l8",
+     "word": 5,
+     "prompt": "smartphone vibrating on wooden table",
+     "secs": 1.6
+    }
+   ],
+   "note": "Lenas Handy auf dem Wohnzimmertisch neben einer Teetasse: Anruf vom Chef, 21:40."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "telefon_ohr",
+     "emotion": "aengstlich",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l9",
+       "word": 8,
+       "emotion": "wuetend"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Nachts, das Büro ist leer: Viktor steht allein da, Handy am Ohr, in Panik. Einsatz klar: größter Kunde, morgen um acht, keine Präsentation."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "telefon_ohr",
+     "emotion": "freundlich",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Lena entspannt auf dem Sofa. Sie geht ran und hilft sofort."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schrank_schublade",
+    "variant": "abend",
+    "surface": "schreibtisch",
+    "data": {
+     "offen": "zu",
+     "schluessel": "abgezogen",
+     "ausschnitt": "schloss"
+    }
+   },
+   "sfx": [
+    {
+     "name": "ruetteln",
+     "line": "l11",
+     "word": 0,
+     "prompt": "locked wooden drawer being rattled twice",
+     "secs": 1.0
+    }
+   ],
+   "note": "Die verschlossene Schublade, das leere Schloss ganz groß. Viktors Stimme kommt aus dem Off."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "telefon_ohr",
+     "emotion": "neutral",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l12",
+       "word": 1,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Sie gibt ihm sein eigenes Wort zurück, ruhig und freundlich."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.8,
+   "set": "buero",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "telefon_ohr",
+     "emotion": "wuetend",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l13",
+       "word": 4,
+       "emotion": "geschockt",
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Mitten in der eigenen Frage merkt er es. Das Gesicht kippt von wütend zu geschockt, dann Stille."
+  },
+  {
+   "id": "s14",
+   "lines": [],
+   "type": "actor",
+   "pause": 1.2,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "trinkt",
+     "emotion": "schmunzelt",
+     "look": "weg",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "schluck",
+     "prompt": "one quiet sip of hot tea",
+     "secs": 0.8
+    }
+   ],
+   "note": "Lena trinkt in aller Ruhe einen Schluck Tee und wartet."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "schluessel",
+    "variant": "abend",
+    "surface": "hand",
+    "data": {
+     "anhaenger": "rot",
+     "hintergrund": "sakko"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schluessel_leise",
+     "line": "l14",
+     "word": 5,
+     "prompt": "single small key soft metallic clink in quiet room",
+     "secs": 0.8
+    }
+   ],
+   "note": "Auf Viktors offener Hand, vor dem dunklen Sakko: der Schlüssel mit dem roten Anhänger aus Bild eins."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.7,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "telefon_ohr",
+     "emotion": "schmunzelt",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Ein einziges Wort, trocken. Der Lacher."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.6,
+   "move": "rein",
+   "insert": {
+    "kind": "schrank_schublade",
+    "variant": "abend",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "notiz",
+     "data": {
+      "text": "Für morgen. Alles fertig. Schönen Feierabend! Lena"
+     }
+    },
+    "data": {
+     "offen": "ganz",
+     "inhalt": [
+      "laptop",
+      "praesentation",
+      "zettel"
+     ],
+     "schluessel": "steckt",
+     "anhaenger": "rot"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schublade_auf",
+     "line": "l16",
+     "word": 0,
+     "prompt": "wooden desk drawer sliding open",
+     "secs": 0.9
+    }
+   ],
+   "note": "Schublade offen, der rote Schlüssel steckt. Auf dem Laptop liegt die ausgedruckte Präsentation, obendrauf groß lesbar Lenas handgeschriebener Zettel. Sie hatte längst alles erledigt."
+  },
+  {
+   "id": "s18",
+   "lines": [],
+   "type": "totale",
+   "pause": 1.4,
+   "set": "buero",
+   "variant": "abend",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "papier_lesen",
+     "emotion": "verlegen",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "notiz",
+       "data": {
+        "text": "Für morgen. Alles fertig. Schönen Feierabend! Lena"
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor ganz allein im dunklen, leeren Büro, den Zettel in der Hand. Er schämt sich. Kein Wort."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "laptop",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "zustand": "zu",
+     "aufkleber": "gelber Klebezettel"
+    },
+    "graphic": {
+     "kind": "notiz",
+     "data": {
+      "text": "Bitte mitnehmen! Viktor"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Lenas zugeklappter Laptop, darauf ein gelber Klebezettel in Viktors Schrift."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schrank_schublade",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "offen": "halb",
+     "inhalt": [
+      "laptop"
+     ],
+     "schluessel": "steckt",
+     "anhaenger": "rot",
+     "hand": "lena",
+     "aufkleber": "gelber Klebezettel"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schloss2",
+     "line": "l18",
+     "word": 9,
+     "prompt": "small desk drawer lock turning and clicking shut",
+     "secs": 0.8
+    }
+   ],
+   "note": "Wieder die Schublade: Lenas Hand am roten Schlüssel, der Laptop liegt drin, der gelbe Zettel klebt noch drauf. Diesmal ist es ihre Entscheidung."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "oben",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "hand_offen",
+     "emotion": "verlegen",
+     "look": "lena"
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor klein und verlegen hinter seinem Tisch, Lena steht jetzt über ihm."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "reicht",
+     "emotion": "schmunzelt",
+     "look": "viktor",
+     "prop": {
+      "kind": "schluessel",
+      "hand": "R",
+      "data": {
+       "anhaenger": "rot"
+      }
+     },
+     "beats": [
+      {
+       "line": "l20",
+       "word": 7,
+       "emotion": "strahlt",
+       "look": "kamera"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "sitzt",
+     "emotion": "verlegen",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena reicht ihm den roten Schlüssel zurück. Gleiche Haltung wie Viktor in Bild eins: Schleife."
+  }
+ ]
+}

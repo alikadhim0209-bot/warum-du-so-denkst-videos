@@ -1,0 +1,831 @@
+{
+ "slug": "kuckuck-im-hotelfoto",
+ "channel": "ali",
+ "title": "Sie tippt auf sein Hotelfoto und HÖRT etwas",
+ "question": "Was verrät ein Foto, auf dem nur ein leeres Bett zu sehen ist?",
+ "description": "Jonas schickt seiner Frau ein Foto aus dem Hotel: nur ein leeres Bett. Dann legt Lena den Finger darauf und hört die Uhr von nebenan. (Erfundene Geschichte, die Handyfunktion ist echt: Bewegte Fotos können kurze Momente vor und nach dem Auslösen speichern, je nach Gerät und Einstellung mit Ton.)",
+ "hashtags": [
+  "#kurzgeschichte",
+  "#beziehung",
+  "#wendung",
+  "#kurzfilm",
+  "#shorts"
+ ],
+ "tags": [
+  "kurzgeschichte",
+  "geschichte mit wendung",
+  "fremdgehen aufgeflogen",
+  "bewegtes foto mit ton",
+  "kuckucksuhr",
+  "hotelfoto",
+  "ehe",
+  "nachbarin",
+  "kurzfilm deutsch"
+ ],
+ "first_comment": "Ich habe danach erst mal meine eigenen Fotos angetippt und war überrascht, was da alles zu hören ist. An welcher Stelle hast du die Uhr erkannt? Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Hör GENAU hin",
+ "source_note": "Erfundene Geschichte, eigene Figuren und Einzelheiten. Wahrer Kern: Bewegte Handyfotos speichern bei manchen Geräten je 1,5 Sekunden vor und nach dem Auslösen, auch den Ton; abgespielt wird durch Gedrückthalten: https://support.apple.com/en-us/104966 und https://support.apple.com/guide/iphone/take-live-photos-iph17471d6de/ios (über Suchauszüge geprüft, Seiten nicht direkt geöffnet). Ob Bewegung und Ton beim Verschicken erhalten bleiben, hängt von Handy und Messenger ab, Beispiel mit Ton: https://www.macrumors.com/2025/09/30/whatsapp-ios-supports-live-photos/ . Viele Kuckucksuhren rufen zur vollen und zur halben Stunde: https://dewiki.de/Lexikon/Kuckucksuhr und https://www.hausder1000uhren.de/images/content/downloads/betriebsanleitung_mechanische_kuckucksuhren.pdf . Erzählidee angelehnt an einen viralen Clip von 2021, dessen Echtheit nicht belegt ist.",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[serious] Dieses leere Bett beendet gerade eine Ehe."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Das ist Lena. Ihr Mann Jonas ist im Hotel, vierhundert Kilometer weg. Sagt er."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Sieben nach neun ruft es durch die Wand."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Die Kuckucksuhr der neuen Nachbarin."
+  },
+  {
+   "id": "l5",
+   "who": "lena",
+   "text": "[annoyed] Schon wieder sieben Minuten zu spät."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Eine Minute später schickt Jonas ein Foto."
+  },
+  {
+   "id": "l7",
+   "who": "jonas",
+   "text": "[tired] Nur ein leeres Hotelzimmer. Du fehlst mir.",
+   "off": true
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "Lena lächelt und legt den Finger auf das Foto."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "Da bewegt es sich. Manche Handys filmen bei Fotos kurz mit."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[whispers] Mit Ton."
+  },
+  {
+   "id": "l11",
+   "who": "lena",
+   "text": "[whispers] Das ist doch die Uhr von nebenan."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "[serious] Vierhundert Kilometer? Jonas ist vier Meter weg. Hinter dieser Wand."
+  },
+  {
+   "id": "l13",
+   "who": "lena",
+   "text": "[calm] Na? Schön ruhig in deinem Hotel?",
+   "off": true
+  },
+  {
+   "id": "l14",
+   "who": "jonas",
+   "text": "[whispers] Totenstill. Ich schlafe gleich ein.",
+   "off": true
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "Lena schreit nicht. Sie packt."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "Eine halbe Stunde später steht sie vor der Tür der Nachbarin."
+  },
+  {
+   "id": "l17",
+   "who": "lena",
+   "text": "[excited] Überraschung! Zimmerservice für dich. Geh mal an die Tür!",
+   "off": true
+  },
+  {
+   "id": "l18",
+   "who": "jonas",
+   "text": "[laughs softly] Zimmerservice? Hier?"
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "Es klingelt. Und Jonas macht wirklich auf."
+  },
+  {
+   "id": "l20",
+   "who": "lena",
+   "text": "[calm] Zimmerservice."
+  },
+  {
+   "id": "l21",
+   "who": "jonas",
+   "text": "[nervous] Lena! Ich... ich kann das erklären."
+  },
+  {
+   "id": "l22",
+   "who": "lena",
+   "text": "[calm] Zu spät, Jonas. Sieben Minuten."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "Und auf dem Foto? Nur ein leeres Bett."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "type": "insert",
+   "lines": [
+    "l1"
+   ],
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Ein Handyfoto füllt das Bild: ein leeres Bett, sonst nichts. Frage: Was ist daran schlimm?"
+  },
+  {
+   "id": "s2",
+   "type": "actor",
+   "lines": [
+    "l2"
+   ],
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "weg"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena sitzt abends allein auf dem Sofa, der Platz neben ihr ist leer."
+  },
+  {
+   "id": "s3",
+   "type": "insert",
+   "lines": [
+    "l3"
+   ],
+   "pause": 0.0,
+   "insert": {
+    "kind": "uhr",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "zeit": "21:07"
+    }
+   },
+   "sfx": [
+    {
+     "name": "kuckuck_wand",
+     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, muffled through an apartment wall",
+     "secs": 1.6,
+     "line": "l3",
+     "word": 4
+    }
+   ],
+   "note": "Lenas eigene Wanduhr zeigt klar 9 Uhr 7 (kleiner Zeiger kurz nach 9, großer kurz nach 1)."
+  },
+  {
+   "id": "s4",
+   "type": "insert",
+   "lines": [
+    "l4"
+   ],
+   "pause": 0.2,
+   "insert": {
+    "kind": "kuckucksuhr",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "zeit": "21:00",
+     "kuckuck": "draussen"
+    }
+   },
+   "sfx": [
+    {
+     "name": "kuckuck",
+     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, close and clear",
+     "secs": 1.6,
+     "line": "l4",
+     "word": 1
+    }
+   ],
+   "note": "Der Kuckuck ist draußen, das Zifferblatt zeigt genau 9 Uhr. Die Uhr geht also sieben Minuten nach. Andere Wandfarbe als bei Lena."
+  },
+  {
+   "id": "s5",
+   "type": "actor",
+   "lines": [
+    "l5"
+   ],
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "sitzt",
+     "emotion": "genervt",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l5",
+       "word": 4,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena blickt zur Wand. Sie kennt die falsch gehende Uhr schon gut."
+  },
+  {
+   "id": "s6",
+   "type": "insert",
+   "lines": [
+    "l6",
+    "l7"
+   ],
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Jonas",
+      "messages": [
+       {
+        "von": "er",
+        "text": "Foto: Hotelzimmer",
+        "zeit": "21:08"
+       },
+       {
+        "von": "er",
+        "text": "Nur ein leeres Hotelzimmer. Du fehlst mir.",
+        "zeit": "21:08"
+       }
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "nachricht",
+     "line": "l6",
+     "word": 0,
+     "prompt": "short soft phone message chime",
+     "secs": 0.8
+    }
+   ],
+   "note": "Chat mit Jonas, 21:08 Uhr: das Foto und seine Nachricht, seine Stimme liest sie. Das Bett kennt man aus Einstellung 1 und sieht es gleich wieder groß."
+  },
+  {
+   "id": "s7",
+   "type": "actor",
+   "lines": [
+    "l8"
+   ],
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "handy_schauen",
+     "emotion": "geruehrt",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "foto",
+       "data": {
+        "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild"
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Sie glaubt ihm noch. Zärtlicher Blick auf das Handy."
+  },
+  {
+   "id": "s8",
+   "type": "insert",
+   "lines": [
+    "l9"
+   ],
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild, leicht verwackelt wie ein kurzer Film"
+     }
+    },
+    "data": {
+     "finger": "auf_bild"
+    }
+   },
+   "sfx": [],
+   "note": "Der Finger liegt auf dem Foto, das Bild ruckelt leicht. Zu sehen ist weiter nur das Bett."
+  },
+  {
+   "id": "s9",
+   "type": "insert",
+   "lines": [
+    "l10"
+   ],
+   "pause": 1.5,
+   "insert": {
+    "kind": "handy",
+    "variant": "nacht",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild, naeher heran, leicht verwackelt"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "kuckuck_handy",
+     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, through a small phone speaker",
+     "secs": 1.5
+    }
+   ],
+   "note": "Ganz nah am Handy. Musik weg, erst nach den Worten kommt aus dem Lautsprecher deutlich: Kuckuck."
+  },
+  {
+   "id": "s10",
+   "type": "actor",
+   "lines": [
+    "l11"
+   ],
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "sofa_l",
+     "pose": "handy_schauen",
+     "emotion": "misstrauisch",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "foto",
+       "data": {
+        "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l11",
+       "word": 3,
+       "emotion": "geschockt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Das Lächeln verschwindet. Ihr Blick geht vom Handy zur Wand."
+  },
+  {
+   "id": "s11",
+   "type": "totale",
+   "lines": [
+    "l12"
+   ],
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "move": "rein",
+   "actors": [],
+   "sfx": [],
+   "note": "Langsame Fahrt auf Lenas leere Wohnzimmerwand. Dahinter ist er."
+  },
+  {
+   "id": "s12",
+   "type": "insert",
+   "lines": [
+    "l13",
+    "l14"
+   ],
+   "pause": 0.2,
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Jonas",
+      "messages": [
+       {
+        "von": "ich",
+        "text": "Na? Schön ruhig in deinem Hotel?",
+        "zeit": "21:10"
+       },
+       {
+        "von": "er",
+        "text": "Totenstill. Ich schlafe gleich ein.",
+        "zeit": "21:10"
+       }
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Lena testet ihn: ihre Stimme liest die Frage, seine die Antwort. Die Lüge schwarz auf weiß."
+  },
+  {
+   "id": "s13",
+   "type": "insert",
+   "lines": [
+    "l15"
+   ],
+   "pause": 0.3,
+   "insert": {
+    "kind": "paket",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "aufschrift": "JONAS",
+     "zustand": "zugeklebter Karton, handbeschriftet"
+    }
+   },
+   "sfx": [
+    {
+     "name": "klebeband",
+     "line": "l15",
+     "word": 3,
+     "prompt": "packing tape pulled across a cardboard box, one strip",
+     "secs": 1.2
+    }
+   ],
+   "note": "Ein Karton mit seinen Sachen, groß mit JONAS beschriftet."
+  },
+  {
+   "id": "s14",
+   "type": "totale",
+   "lines": [
+    "l16"
+   ],
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "zu",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "reicht",
+     "emotion": "neutral",
+     "look": "weg",
+     "prop": {
+      "kind": "paket",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Hausflur, Tür zu. Lena steht mit dem Karton davor."
+  },
+  {
+   "id": "s15",
+   "type": "insert",
+   "lines": [
+    "l17"
+   ],
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Jonas",
+      "messages": [
+       {
+        "von": "ich",
+        "text": "Überraschung! Zimmerservice für dich. Geh mal an die Tür!",
+        "zeit": "21:36"
+       }
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Lenas Nachricht an Jonas, 21:36 Uhr. Die Falle."
+  },
+  {
+   "id": "s16",
+   "type": "actor",
+   "lines": [
+    "l18"
+   ],
+   "pause": 0.7,
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "handy_schauen",
+     "emotion": "schmunzelt",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l18",
+       "word": 1,
+       "emotion": "verlegen",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l18",
+     "word": 1,
+     "prompt": "apartment door bell, single ding dong, from the next room",
+     "secs": 1.4
+    }
+   ],
+   "note": "Jonas in der Wohnung der Nachbarin, eng und dunkel gefilmt, damit sie nicht wie Lenas Wohnung aussieht. Nach dem letzten Wort klingelt es, sein Lächeln kippt."
+  },
+  {
+   "id": "s17",
+   "type": "insert",
+   "lines": [
+    "l19"
+   ],
+   "pause": 0.0,
+   "insert": {
+    "kind": "klingel",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "name": "S. Brandt",
+     "finger": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuer_auf",
+     "line": "l19",
+     "word": 5,
+     "prompt": "apartment door lock clicks and door opens slowly",
+     "secs": 1.2
+    }
+   ],
+   "note": "Lenas Finger auf der Klingel der Nachbarin (Namensschild S. Brandt)."
+  },
+  {
+   "id": "s18",
+   "type": "actor",
+   "lines": [
+    "l20"
+   ],
+   "pause": 1.1,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "reicht",
+     "emotion": "neutral",
+     "look": "weg",
+     "prop": {
+      "kind": "paket",
+      "hand": "R",
+      "data": {
+       "aufschrift": "JONAS"
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Blick aus der offenen Tür auf Lena. Sie hält ihm ruhig den Karton JONAS hin."
+  },
+  {
+   "id": "s19",
+   "type": "actor",
+   "lines": [
+    "l21"
+   ],
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l21",
+       "word": 3,
+       "pose": "hand_offen",
+       "emotion": "verlegen"
+      }
+     ]
+    },
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Über Lenas Schulter: Jonas steht in der Tür der Nachbarin. Ertappt."
+  },
+  {
+   "id": "s20",
+   "type": "insert",
+   "lines": [],
+   "pause": 1.2,
+   "insert": {
+    "kind": "kuckucksuhr",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "zeit": "21:30",
+     "kuckuck": "draussen"
+    }
+   },
+   "sfx": [
+    {
+     "name": "kuckuck",
+     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, close and clear",
+     "secs": 1.3
+    }
+   ],
+   "note": "Die Uhr fällt ihm ins Wort. Zifferblatt halb zehn, in Wahrheit ist es 21:37, wieder sieben Minuten zu spät."
+  },
+  {
+   "id": "s21",
+   "type": "actor",
+   "lines": [
+    "l22"
+   ],
+   "pause": 0.5,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l22",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena bleibt ruhig. Nur ein kleines, müdes Lächeln."
+  },
+  {
+   "id": "s22",
+   "type": "insert",
+   "lines": [
+    "l23"
+   ],
+   "pause": 0.3,
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Genau dasselbe Bild wie in Einstellung 1, damit der Film nahtlos von vorn beginnt."
+  }
+ ]
+}

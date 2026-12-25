@@ -1,0 +1,196 @@
+"""Render engine. Episode json -> frames.
+ python3 film.py info   <slug>                      timeline + needed plates
+ python3 film.py plates <slug> [shot ids..]         background plate + panorama per shot (once, cached in cache/work/plates)
+ python3 film.py actors <slug> [shot ids..]         animated actor layer (every 2nd frame of 24 fps)   opts: res=540 spp=8 step=2 frames=a,b
+ python3 film.py inserts <slug> [shot ids..]        close-up stills
+ python3 film.py still  <slug> <shot> [frame]       quick composite check -> out/<slug>/check_<shot>.png
+Timing comes from episodes/<slug>.timing.json (edit.py timing), else it is estimated from the word count."""
+import sys, os, json, math, time, hashlib, re, importlib
+ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT+'/lib'); W = ROOT+'/cache/work'; FPS = 24
+SIZE = dict(gross=(.44, 85, 2.8), nah=(.66, 75, 2.8), halbnah=(1.05, 55, 3.2), halbtotal=(1.75, 40, 4.))      # frame height at the actor, lens, fstop
+EYE = dict(lena=(1.56, .72), karim=(1.67, .77), ruth=(1.50, .69), jonas=(1.71, .78), viktor=(1.66, .77), emil=(1.28, .60))   # eye height standing, above the seat; overwritten by cache/eyes.json
+if os.path.exists(ROOT+'/cache/eyes.json'): EYE.update({k: tuple(v) for k, v in json.load(open(ROOT+'/cache/eyes.json')).items()})
+def words(t): return re.sub(r'\[[^\]]*\]', '', t).split()
+def load(slug):
+    e = json.load(open(f'{ROOT}/episodes/{slug}.json')); L = {l['id']: l for l in e['lines']}; tp = f'{ROOT}/episodes/{slug}.timing.json'
+    if os.path.exists(tp): T = json.load(open(tp))
+    else:
+        T = dict(lines={}, shots={}); t = 0.
+        for s in e['shots']:
+            a = t; t += .1
+            for i in s.get('lines', []):
+                w = words(L[i]['text']); T['lines'][i] = dict(start=t, words=[dict(word=x, start=t+k*.31, end=t+k*.31+.27) for k, x in enumerate(w)]); t += .31*len(w); T['lines'][i]['end'] = t; t += .1
+            t += s.get('pause', 0); T['shots'][s['id']] = [a, t]
+    e['T'] = T; e['L'] = L; return e
+def frames(e, s): a, b = e['T']['shots'][s['id']]; return round(a*FPS), max(round(b*FPS), round(a*FPS)+2)
+# ---------------------------------------------------------------- camera
+def build_set(s):
+    m = importlib.import_module('set_'+s['set']); import inspect; k = {}
+    if 'door' in inspect.signature(m.build).parameters: k['door'] = s.get('door') or 'zu'
+    scr = s.get('screen')
+    if scr and 'screen' in inspect.signature(m.build).parameters: import props; k['screen'] = props.graphic(scr['kind'], **scr.get('data', {}))
+    return m, m.build(s['variant'], **k)
+def eye_of(key, mark):
+    from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
+    return Vector((x, y, z+(st if k == 'stand' else si)))+fw*(.09 if k == 'stand' else .13), fw
+def solve_cam(s, S):
+    """-> (loc, target, lens, fstop, focus point)"""
+    from mathutils import Vector, Matrix
+    M = S['marks']; up = Vector((0, 0, 1))
+    if s['type'] == 'totale' and not s.get('focus'):
+        c = S['cams'][s.get('cam') or 'totale']; return Vector(c[0]), Vector(c[1]), c[2], c[3], Vector(c[1])
+    H, lens, fs = SIZE[s.get('size') or 'nah']; A = {a['key']: a for a in s['actors']}; f = s['focus']; e, fw = eye_of(f, M[A[f]['mark']]); ot = [k for k in A if k != f]; ang = s.get('angle') or 'front'
+    tot = Vector(S['cams']['totale'][0]); right = Vector((-fw.y, fw.x, 0))      # right = actor's left hand side seen from above, sign fixed below
+    look = None; two = False
+    if ot: oe, ofw = eye_of(ot[0], M[A[ot[0]]['mark']]); look = (oe-e).normalized()
+    else:
+        k = A[f].get('look')
+        pm = s.get('partner')        # partner mark: the person he talks to is off camera
+        if pm: look = (Vector(M[pm][:3])+up*(e.z-M[pm][2])-e).normalized()
+    ax = look or fw; ax = Vector((ax.x, ax.y, 0)).normalized(); sd = Vector((-ax.y, ax.x, 0)); sg = 1 if (tot-e).dot(sd) >= 0 else -1     # stay on the side of the wide shot camera (180 degree rule)
+    d = H*lens/36
+    if ot and s.get('size') in ('halbnah', 'halbtotal') and ang != 'schulter':       # two shot
+        mid = (e+oe)/2; span = (e-oe).length; H = max(H, (span+.62)*16/9*.98); lens = min(lens, 45); d = min(H*lens/36, 3.3); lens = d*36/H
+        n = sd*sg*.94+ax*(-.34 if ang == 'links' else .34 if ang == 'rechts' else 0)
+        if abs(ax.dot(fw)) < .5: n = fw*.9+sd*sg*.3                                   # side by side people: from the front
+        n = n.normalized(); T = mid-up*.12*H; loc = mid+n*d; two = True
+    elif ot and ang == 'schulter':
+        loc = oe-(e-oe).normalized()*.55+sd*sg*.34+up*.04; n = None; d = (loc-e).length; lens = max(35, min(85, d*36/max(H, .8))); T = e-up*.10*max(H, .8)
+    else:
+        a = dict(front=14, links=38, rechts=-38, schulter=24)[ang]*(1 if not look else 1)
+        base = fw if not look or fw.dot(ax) < .3 else (fw+ax).normalized(); r = Matrix.Rotation(math.radians(a if ang != 'front' else 14), 3, 'Z')
+        c1 = r @ base; c2 = r.inverted() @ base; n = c1 if (c1-c2).dot(sd*sg) >= 0 or ang in ('links', 'rechts') else c2
+        loc = e+n*d; T = e-up*.135*H
+    dz = dict(augen=-.02, unten=-.28, oben=.32)[s.get('height') or 'augen']; loc = loc+up*dz*min(1, d)
+    return loc, T, lens, fs, e
+def cam_obj(c, extra=1.10):
+    """The frame is rendered a bit wider (extra) so that the 2D move has room."""
+    import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]], sort_keys=True).encode()).hexdigest()[:12]
+def pano_key(s):
+    f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
+def post_off(sc):
+    for a in ('compositing_node_group',):
+        if hasattr(sc, a): setattr(sc, a, None)
+    if hasattr(sc, 'use_nodes'):
+        try: sc.use_nodes = False
+        except Exception: pass
+# ---------------------------------------------------------------- plates
+def plates(e, only, res=720, spp=40):
+    import bpy, common; from mathutils import Vector; os.makedirs(W+'/plates', exist_ok=True); G = {}
+    for s in e['shots']:
+        if s['type'] == 'insert' or (only and s['id'] not in only): continue
+        k = key_of(s)
+        if os.path.exists(f'{W}/plates/{k}.json') and not FORCE: continue
+        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen'))), {})[k] = s
+    for g, D in G.items():
+        common.reset(); t = time.time(); m, S = build_set(next(iter(D.values()))); sc = bpy.context.scene; print('SET', g, round(time.time()-t), 's', flush=True)
+        exp = S.get('exposure', 0); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()
+        nk = hashlib.md5(json.dumps(g).encode()).hexdigest()[:10]; nf = f'{W}/plates/near_{nk}.blend'
+        for o in near: o['mw'] = [x for r in o.matrix_world for x in r]
+        bpy.data.libraries.write(nf, set(near), fake_user=True) if near else None
+        for k, s in D.items():
+            c = solve_cam(s, S); hid = []; dg = bpy.context.evaluated_depsgraph_get()
+            tg = [c[4]+Vector((0, 0, z)) for z in (.05, -.25, -.5)]
+            for tp in tg:                                       # take walls away that stand between camera and actor
+                for _ in range(8):
+                    d = c[0]-tp; hit, p, n, i, ob, mx = sc.ray_cast(dg, tp+d.normalized()*.25, d.normalized(), distance=max(.05, d.length-.2))
+                    if not hit: break
+                    if ob.get('near'): break
+                    ob.visible_camera = False; ob.hide_viewport = True; hid.append(ob); dg = bpy.context.evaluated_depsgraph_get(); print('  hidden for camera:', ob.name, '' if ob.get('wild') else '(NOT marked wild)', flush=True)
+            for o in near: o.hide_render = bool(s.get('actors'))
+            cam = cam_obj(c); t = time.time(); common.render(f'{W}/plates/{k}.png', res, res*16//9, spp, 0, exposure=exp); print('plate', s['id'], k, round(time.time()-t), 's', flush=True)
+            if s.get('actors'):
+                pk = pano_key(s)
+                if not os.path.exists(f'{W}/plates/pano_{pk}.exr') or FORCE:
+                    pc = bpy.data.cameras.new('pano'); po = bpy.data.objects.new('pano', pc); sc.collection.objects.link(po); po.location = c[4]-Vector((0, 0, .2)); po.rotation_euler = (math.pi/2, 0, 0); pc.type = 'PANO'
+                    try: pc.panorama_type = 'EQUIRECTANGULAR'
+                    except Exception: pc.cycles.panorama_type = 'EQUIRECTANGULAR'
+                    for o in near: o.hide_render = False
+                    r = sc.render; sc.camera = po; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.resolution_x, r.resolution_y = 1024, 512; sc.cycles.samples = 32; r.filepath = f'{W}/plates/pano_{pk}.exr'
+                    t = time.time(); bpy.ops.render.render(write_still=True); r.image_settings.file_format = 'PNG'; sc.camera = cam; print('pano', round(time.time()-t), 's', flush=True)
+            json.dump(dict(cam=[list(c[0]), list(c[1]), c[2], c[3], list(c[4])], exposure=exp, near=near and nf or None, marks={n: list(v) for n, v in S['marks'].items()}, pano=pano_key(s)), open(f'{W}/plates/{k}.json', 'w'))
+            for o in hid: o.visible_camera = True; o.hide_viewport = False
+# ---------------------------------------------------------------- actors
+def actor_blend(a, sit, close):
+    """Dressed actor at the origin, cached as .blend (built in a child process)."""
+    f = f"{W}/actors/{a['key']}_{a['outfit']}_{'sit' if sit else 'steh'}_{'close' if close else 'mid'}.blend"; os.makedirs(W+'/actors', exist_ok=True)
+    return f
+def actors(e, only, res=540, spp=8, step=2, fr=None, out=None):
+    import bpy, common, numpy as np; from mathutils import Vector, Matrix; import actors as AC, motion, hair
+    for s in e['shots']:
+        if s['type'] == 'insert' or not s.get('actors') or (only and s['id'] not in only): continue
+        P = json.load(open(f'{W}/plates/{key_of(s)}.json')); od = out or f"{W}/{e['slug']}/{s['id']}"; os.makedirs(od, exist_ok=True); f0, f1 = frames(e, s); N = f1-f0
+        todo = fr if fr is not None else list(range(0, N+step, step)); 
+        if fr is None and not FORCE: todo = [f for f in todo if not os.path.exists(f'{od}/{f:04d}.png')]
+        if not todo: continue
+        t = time.time(); common.reset(); sc = bpy.context.scene; sc.render.fps = FPS; H = {}; M = {k: tuple(v) for k, v in P['marks'].items()}
+        for i, a in enumerate(s['actors']):
+            h = AC.actor(a['key'], a['outfit'], pose='sitzt' if M[a['mark']][4] == 'sit' else 'steht', seed=1+i, detail='close' if s.get('size') == 'gross' and a['key'] == s['focus'] else 'mid'); AC.place(h, M[a['mark']]); H[a['key']] = h
+        bpy.context.view_layer.update(); print(s['id'], 'actors built', round(time.time()-t), 's', flush=True)
+        c = P['cam']; foc = AC.eyes(H[s['focus']]) if s.get('focus') else Vector(c[4]); cam = cam_obj((Vector(c[0]), Vector(c[1]), c[2], c[3], foc)); T = e['T']
+        def tgt(a, lk):
+            lk = lk or a.get('look') or 'kamera'; h = H[a['key']]; ey = AC.eyes(h); m = M[a['mark']]; hd = math.radians(m[3]); fw = Vector((math.sin(hd), -math.cos(hd), 0))
+            if lk == 'kamera': return Vector(c[0])
+            if lk in H: return AC.eyes(H[lk])
+            if lk == 'boden': return ey+fw*.9-Vector((0, 0, .75))
+            if lk == 'hand': return ey+fw*.38-Vector((0, 0, .34))
+            if lk == 'weg': return ey+Matrix.Rotation(.6, 3, 'Z') @ fw*2-Vector((0, 0, .1))
+            if lk in M: return Vector(M[lk][:3])+Vector((0, 0, EYE['lena'][0 if M[lk][4] == 'stand' else 1]))
+            if s.get('partner'): return Vector(M[s['partner']][:3])+Vector((0, 0, 1.55 if M[s['partner']][4] == 'stand' else .74))
+            return ey+fw*2
+        for i, a in enumerate(s['actors']):
+            h = H[a['key']]; motion.idle(h, 0, N+8, seed=e['slug'].__len__()*7+i)
+            motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0); motion.emotion(h, a.get('emotion') or 'neutral', 0, blend=0); motion.look(h, tgt(a, None), 0, blend=0)
+            for b in a.get('beats', []):
+                l = T['lines'][b['line']]; w = l['words']; fb = round(w[min(b.get('word', 0), len(w)-1)]['start']*FPS)-f0 if w else round(l['start']*FPS)-f0; fb = max(1, fb-4)
+                if b.get('pose'): motion.set_pose(h, b['pose'], fb)
+                if b.get('emotion'): motion.emotion(h, b['emotion'], fb)
+                if b.get('look'): motion.look(h, tgt(a, b['look']), fb)
+            for li in s.get('lines', []):
+                l = e['L'][li]
+                if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
+            if a.get('prop'):
+                import props; p = a['prop']; d = dict(p.get('data', {})); g = p.get('graphic')
+                if g: d['screen' if p['kind'] in ('handy', 'laptop', 'monitor') else 'img'] = props.graphic(g['kind'], **g.get('data', {}))
+                ob = props.make(p['kind'], **d); motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or dict(handy='phone', papier='papier', umschlag='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier').get(p['kind'], 'klein'))
+        if P['near']:
+            with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
+            for o in dst.objects: sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
+        w = bpy.data.worlds.new('env'); w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); en = n.new('ShaderNodeTexEnvironment'); en.image = bpy.data.images.load(f"{W}/plates/pano_{P['pano']}.exr"); w.node_tree.links.new(en.outputs[0], bg.inputs[0]); sc.world = w
+        m = importlib.import_module('set_'+s['set'])
+        for k, h in H.items():
+            a = next(a for a in s['actors'] if a['key'] == k)
+            if k == s.get('focus') or len(H) > 1: m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'])
+        hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
+        print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
+        for q, f in enumerate(todo):
+            t = time.time(); sc.frame_set(f); common.render(f'{od}/{f:04d}.png', res, res*16//9, spp, 0, exposure=P['exposure']); sc.cycles.denoising_prefilter = 'FAST'
+            if q < 3 or q % 20 == 0: print(f"  {s['id']} frame {f} {time.time()-t:.1f} s ({q+1}/{len(todo)})", flush=True)
+# ---------------------------------------------------------------- inserts
+def inserts(e, only, res=1080, spp=40):
+    import props
+    for s in e['shots']:
+        if s['type'] != 'insert' or (only and s['id'] not in only): continue
+        o = f"{W}/{e['slug']}/{s['id']}.png"; os.makedirs(os.path.dirname(o), exist_ok=True)
+        if os.path.exists(o) and not FORCE: continue
+        i = s['insert']; d = dict(i.get('data', {}))
+        if i.get('surface'): d['surface'] = i['surface']
+        g = i.get('graphic')
+        if g: d['img'] = props.graphic(g['kind'], **g.get('data', {}))
+        t = time.time(); props.insert(i['kind'], i.get('variant') or 'tag', o, res*2//3, res*2//3*16//9, spp, **d); print('insert', s['id'], round(time.time()-t), 's', flush=True)
+FORCE = False
+if __name__ == '__main__':
+    A = [a for a in sys.argv[1:] if '=' not in a]; O = {a.split('=')[0]: a.split('=')[1] for a in sys.argv[1:] if '=' in a}; FORCE = O.pop('force', '0') == '1'; mode, slug, only = A[0], A[1], A[2:]; e = load(slug)
+    if mode == 'info':
+        for s in e['shots']: a, b = frames(e, s); print(s['id'], s['type'], f'{(b-a)/FPS:.1f}s', s.get('set'), s.get('variant'), [x['key']+'@'+x['mark'] for x in s.get('actors', [])], s.get('size'), s['type'] != 'insert' and key_of(s))
+        print('unique plates', len({key_of(s) for s in e['shots'] if s['type'] != 'insert'}), 'animated frames', sum((frames(e, s)[1]-frames(e, s)[0])//2 for s in e['shots'] if s['type'] == 'actor'))
+    elif mode == 'plates': plates(e, only, **{k: int(v) for k, v in O.items()})
+    elif mode == 'inserts': inserts(e, only, **{k: int(v) for k, v in O.items()})
+    elif mode == 'actors': fr = O.pop('frames', None); actors(e, only, fr=[int(x) for x in fr.split(',')] if fr else None, **{k: int(v) for k, v in O.items()})
+    elif mode == 'still':
+        s = next(x for x in e['shots'] if x['id'] == only[0]); f = int(only[1]) if len(only) > 1 else (frames(e, s)[1]-frames(e, s)[0])//2; o = f'{ROOT}/out/{slug}'; os.makedirs(o, exist_ok=True); plates(e, only[:1], res=540, spp=24)
+        if s.get('actors'): actors(e, only[:1], fr=[f], out=f'{o}/_layer')
+        from PIL import Image; p = Image.open(f'{W}/plates/{key_of(s)}.png').convert('RGBA').resize((540, 960))
+        if s.get('actors'): p.alpha_composite(Image.open(f'{o}/_layer/{f:04d}.png').convert('RGBA').resize((540, 960)))
+        p.convert('RGB').save(f'{o}/check_{s["id"]}.png'); print('->', f'{o}/check_{s["id"]}.png')
