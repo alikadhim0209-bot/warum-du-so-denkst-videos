@@ -32,7 +32,7 @@ def build_set(s):
     return m, m.build(s['variant'], **k)
 def eye_of(key, mark):
     from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
-    return Vector((x, y, z+(st if k == 'stand' else si)))+fw*(.09 if k == 'stand' else .13), fw
+    return Vector((x, y, z+(st if k == 'stand' else si)))+fw*(.11 if k == 'stand' else .18), fw
 def solve_cam(s, S):
     """-> (loc, target, lens, fstop, focus point)"""
     from mathutils import Vector, Matrix
