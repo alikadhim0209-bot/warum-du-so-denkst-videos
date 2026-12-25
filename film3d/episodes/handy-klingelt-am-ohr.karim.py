@@ -11,4 +11,4 @@ def groom(h, *a, **k):
 hair.groom = groom
 if __name__ == '__main__':
     s = sys.argv[1]; o = [x[4:] for x in sys.argv[2:] if x.startswith('out=')]; f = [int(x) for x in sys.argv[2:] if x.isdigit()]
-    film.actors(film.load('handy-klingelt-am-ohr'), [s], fr=f or None, out=o[0] if o else None)
+    film.actors(film.load('handy-klingelt-am-ohr'), [s], fr=f or None, out=o[0] if o else None, spp=48 if s == 's12' else 12)      # s12: few frames, small heads -> more samples, calmer hair
