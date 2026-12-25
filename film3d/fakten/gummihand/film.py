@@ -191,14 +191,26 @@ def tuch(x0=GH.x, breite=.21, vorn=-.392, hinten=-.193, seed=1):
         if y > hinten: z = TZ+(z-TZ)*max(0, 1-(y-hinten)/.05)-(max(0, y-hinten)*1.6); y = hinten+.012*math.sin(min(1, (y-hinten)/.03)*1.57)+.004*math.sin(u*12+r[3])
         return (x0+x, y, z)
     o = flaeche(fn, 90, 80, mat('tuch', '#223a86', .85, relief=.5, korn=420, fleck=.2), 'tuch'); s = o.modifiers.new('d', 'SOLIDIFY'); s.thickness = .0025; s.offset = 1; return o
+def buendchen(r0=.0365):
+    """right cuff of the sweater: ends just behind the wrist joint and lies round the arm (it used to gape when the hand bends and let the skin through)"""
+    o = bpy.data.objects['karim_top']; rig = bpy.data.objects['karim_rig']; T = o.matrix_world.inverted() @ rig.matrix_world; B = rig.data.bones; a = T @ B['lowerarm02.R'].head_local; w = T @ B['wrist.R'].head_local; k = o.matrix_world.to_scale().x; ax = (w-a).normalized()
+    names = {g.index: g.name for g in o.vertex_groups}; ziel = o.vertex_groups['lowerarm02.R']; n = 0; rh = {v.index for v in o.data.vertices if sum(g.weight for g in v.groups if names[g.group].endswith('.R') and names[g.group].startswith(('lowerarm', 'wrist', 'metacarpal', 'finger'))) > .5}
+    for i in rh:
+        v = o.data.vertices[i]; d = v.co-w; u = d.dot(ax)*k; q = d-ax*d.dot(ax)
+        if u < -.085: continue
+        m = float(sm(-.085, -.045, u)); un = -.085+(u+.085)*(.080/.115) if u < .03 else -.005; r = q.length*k; v.co = w+ax*(un/k)+q.normalized()*((r+(r0-r)*m)/k); n += 1
+        if un > -.055:
+            for g in [g.group for g in v.groups]: o.vertex_groups[g].remove([i])
+            ziel.add([i], 1., 'REPLACE')
+    print('buendchen', n, 'k', k)
 def karim(t, seed=2, detail='mid'):
-    import motion as Mo; h = mensch('karim', 'drinnen', 'sitzt', detail=detail); Mo.idle(h, 0, t.N, seed=seed); return h, Mo
+    import motion as Mo; h = mensch('karim', 'drinnen', 'sitzt', detail=detail); buendchen(); Mo.idle(h, 0, t.N, seed=seed); return h, Mo
 def lege(Mo, h, f=0, bl=8, lean=11, **kw):
     """right hand flat on the table behind the partition, left hand in the lap"""
     Mo.set_pose(h, 'sitzt', f, bl, table=TZ, lean=lean, arm_L='schoss', arm_R=dict(space='table', at=(-EH.x, EH.y-.085, .026), dir=(-.05, -1, -.03), palm=(0, 0, -1), pole=(.8, .5, -.3), curl=(9, 10, 12, 15), thumb=(4, 5, 6), thumb_in=2, joints=(1, 1, .8), spread=2.5), **kw)
 def reisse(Mo, h, f, bl=7, **kw):
     """right hand pulled to the chest"""
-    Mo.set_pose(h, 'sitzt', f, bl, table=TZ, arm_L='schoss', chest=(-7, 0, 5), arm_R=dict(space='chest', at=(.010, -.205, -.130), dir=(-.70, -.05, .72), palm=(-.25, 1, .15), pole=(.8, .3, -.6), curl=(26, 32, 38, 44), thumb=(10, 14, 14), thumb_in=14), **kw)
+    Mo.set_pose(h, 'sitzt', f, bl, table=TZ, arm_L='schoss', chest=(-7, 0, 5), arm_R=dict(space='chest', at=(.010, -.172, -.115), dir=(-.80, .04, .60), palm=(-.08, 1, .05), pole=(.8, .3, -.6), curl=(10, 12, 14, 17), thumb=(6, 8, 8), thumb_in=6, spread=2), **kw)
 def weg_(Mo, h, f):
     """first part of the pull: straight back and up, so that the hand does not go through the partition"""
     Mo.set_pose(h, 'sitzt', f, 5, table=TZ, lean=2, arm_L='schoss', chest=(-3, 0, 2), arm_R=dict(space='table', at=(.185, -.285, .215), dir=(.05, -.62, .78), palm=(-.1, -.7, -.7), pole=(.9, .5, -.3), curl=(16, 20, 24, 28), thumb=(6, 8, 8), thumb_in=6))
@@ -319,7 +331,7 @@ def paar(t, form=None, gm=None):
     h, g = echte_hand(EH, skin_kw=dict(brightness=1.18, tone='light', redness=.7, saturation=1.12, warmth=.15)); return h, g, Gummi(form, gm, GH)
 MI = Vector(((GH.x+EH.x)/2+.004, -.475, TZ))
 def oben(t, wege, lens=50): kamera([(f, MI+Vector(p), MI+Vector(z)) for f, p, z in wege], lens)
-def fingerspiel(h, f0, a=.55):
+def fingerspiel(h, f0, a=.26):
     S_ = '.R'; jv = lambda n: Vector(h.rig.data.bones[n+S_].head_local); quer = (jv('finger5-1')-jv('finger2-1')).normalized()
     for k in range(2, 6):
         for j, st in ((1, 1.), (2, .55)):
@@ -366,9 +378,9 @@ def schweiss(h, f0, N):
                 u = sm(f0+4, N+3, f)*(len(W_)-1); a = min(len(W_)-2, int(u)); p = W_[a][0].lerp(W_[a+1][0], u-a); n = W_[a][1].lerp(W_[a+1][1], u-a); s = .0068*sm(f0-6, f0+4, f)
             nw = (M_.to_3x3() @ n).normalized(); ob.location = M_ @ p+nw*s*.35; ob.scale = (s, s*.8, s*1.1); ob.keyframe_insert('location', frame=f); ob.keyframe_insert('scale', frame=f)
 def s11(t):
-    buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 9); N = t.N; e, g = t.wort('entspannt'), t.wort('Gummihand'); reisse(Mo, h, 0, lean=16); Gummi(None, loc=GH)
-    c = schirm(None); c.scale = (1.35,)*3; c.location = GH+Vector((.053, -.106, .0)); c.rotation_mode = 'XYZ'
-    for f in range(1, N+1): w = schwing(f, e, .34, 14, 9, -1.57)+.03*math.sin(f*.35)+schwing(f, 6, .16, 9, 9, -1.57); c.rotation_euler = (-.30+.4*w, .34+w, .5*w); c.keyframe_insert('rotation_euler', frame=f)
+    buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 9); N = t.N; e, g = t.wort('entspannt'), t.wort('Gummihand'); lege(Mo, h); Gummi(None, loc=GH)
+    c = schirm(None); c.scale = (1.35,)*3; c.location = GH+Vector((.062, -.142, .0)); c.rotation_mode = 'XYZ'
+    for f in range(1, N+1): w = schwing(f, e, .34, 14, 9, -1.57)+.03*math.sin(f*.35)+schwing(f, 6, .16, 9, 9, -1.57); c.rotation_euler = (.02+.35*w, .20+.8*w, .5*w); c.keyframe_insert('rotation_euler', frame=f)
     schlag(bogenweg([(1, 88), (g-2, 88), (g+20, 60), (N-6, 58), (N+4, 0, 'r')])); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'misstrauisch', t.wort('völlig')); Mo.emotion(h, 'aengstlich', g+4); Mo.look(h, GH+Vector((0, -.09, .04)), 0); Mo.look(h, GH+Vector((.1, -.08, .32)), g+2, .4); gesichtslicht((0, -.15, 1.25), .62)
     kamera([(1, (-.03, -1.06, 1.27), (.0, -.33, .965)), (e, (-.02, -.97, 1.27), (.012, -.37, .94), 35), (g+4, (-.03, -.99, 1.28), (.005, -.36, .945), 35.5), (N, *KAM0)], 38)
 # ================================================================= eye and skin in section (1 unit = 1 cm for the eye, skin enlarged)
@@ -424,7 +436,7 @@ def s6(t):
     e = Vector(ME)
     for i, f0 in enumerate((a-6, a+9, a+24)): punktlauf([(-1.45, .5, 3.0), tuple(e+Vector((-1.5, -.12, .12))), tuple(e+Vector((-.6, -.14, .03))), tuple(e+Vector((.3, -.12, -.02))), tuple(e+Vector((1.0, -.12, -.05))), tuple(e+Vector((1.6, -.20, -.15))), tuple(e+Vector((3.0, -.22, -.62)))], .085, blau, f0, f0+22)
     dr = lambda f: (weg(f), .34*float(sm(h-9, h-2, f))); ne, kk = hautblock(MS, dr); b = pinsel(lambda f: (-.55-.35*float(sm(h-9, h-2, f)), .7*float(sm(h-9, h-2, f)))); b.scale = (42.,)*3
-    for f in range(1, N+1): x, dd = dr(f); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, math.radians(15), 0); ho = 1-float(sm(h-16, h-6, f)); b.location = (x+MS[0]+5.*ho, .42, MS[2]-.05-dd*.92+1.2*ho); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
+    for f in range(1, N+1): x, dd = dr(f); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, math.radians(5), 0); ho = 1-float(sm(h-16, h-6, f)); b.location = (x+MS[0]+5.*ho, .42, MS[2]-.05-dd*1.45+1.2*ho); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
     m = kk.data.materials[0]; p_ = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Emission Strength']
     for f, v in ((1, .1), (h-1, .1), (h+3, 3.), (h+10, .8), (fu+2, 3.), (N, 1.)): p_.default_value = v; p_.keyframe_insert('default_value', frame=f)
     for f0 in (h, h+10, h+20): punktlauf([tuple(Vector(MS)+Vector(q)+Vector((0, -.09, 0))) for q in ne], .11, gelb, f0, f0+18)

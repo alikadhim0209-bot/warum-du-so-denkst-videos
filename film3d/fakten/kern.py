@@ -202,16 +202,22 @@ def ton(slug, tempo=1.07):
 def bauen(slug, sid):
     """builds the shot in the open Blender session and returns its Zeit"""
     import importlib; sys.path.insert(0, f'{HIER}/{slug}'); film = importlib.import_module('film'); e, T = lade(slug); i = [s['id'] for s in e['shots']].index(sid); t = Zeit(T, i); reset(); import bpy; s = bpy.context.scene; s.render.fps = FPS; s.frame_start = 1; s.frame_end = t.N; random.seed(i); np.random.seed(i); getattr(film, sid)(t); return t
+HAAR_SPP = 7; STAND = 'haar2'        # samples as soon as hair is in the scene; version of the hair look (see bild)
 def einstellen(res=.7, spp=6, blur=0):
     import bpy; s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_prefilter = 'FAST'; c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 8; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.use_fast_gi = False; c.use_light_tree = False
     r.use_persistent_data = True; r.resolution_x = int(1080*res)//2*2; r.resolution_y = int(1920*res)//2*2; r.resolution_percentage = 100; r.use_motion_blur = bool(blur); r.motion_blur_shutter = blur or .5; s.view_settings.view_transform = 'Khronos PBR Neutral'; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.compression = 20
+    if any(o.type == 'CURVES' and not o.hide_render for o in s.objects): c.samples = max(spp, HAAR_SPP); c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'BALANCED'      # people: with a noisy guide picture (FAST) the denoiser smears the hair into other blotches in every frame = glitter
 def bild(slug, shots, res=.7, spp=6, f=None, neu=False, ziel=None):
     import bpy
     for sid in shots:
-        t0 = time.time(); t = bauen(slug, sid); einstellen(res, spp, getattr(sys.modules['film'], 'UNSCHAERFE', 0)); d = ziel or f'{W}/{slug}/{sid}'; os.makedirs(d, exist_ok=True); fr = dict(mid=[1+t.N//2], start=[1], end=[t.N]).get(f) or ([int(f)] if f else range(1, t.N+1)); tb = time.time()-t0; k = 0; t1 = time.time()
+        t0 = time.time(); t = bauen(slug, sid); einstellen(res, spp, getattr(sys.modules['film'], 'UNSCHAERFE', 0)); d = ziel or f'{W}/{slug}/{sid}'; os.makedirs(d, exist_ok=True); fr = dict(mid=[1+t.N//2], start=[1], end=[t.N]).get(f) or ([int(f)] if f else range(1, t.N+1)); tb = time.time()-t0; k = 0; t1 = time.time(); alt = 0
+        if not ziel and any(o.type == 'CURVES' for o in bpy.context.scene.objects):          # a shot begun with an older hair look is not continued with the new one (the hair would jump in the middle): its frames are made again. Complete shots stay as they are
+            mk = f'{d}/stand_{STAND}'; da = [q for q in range(1, t.N+1) if os.path.exists(f'{d}/{q:04d}.png')]
+            if not os.path.exists(mk) and (not da or (not f and len(da) < t.N) or neu and not f): open(mk, 'w').close()
+            alt = os.path.getmtime(mk) if os.path.exists(mk) else 0
         for q in fr:
             p = f'{d}/{q:04d}.png' if not ziel else f'{ziel}/{sid}_{q:04d}.png'
-            if os.path.exists(p) and not neu and not ziel: continue
+            if os.path.exists(p) and os.path.getmtime(p) >= alt and not neu and not ziel: continue
             bpy.context.scene.frame_set(q); bpy.context.scene.render.filepath = p[:-4]+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(p[:-4]+'.tmp.png', p); k += 1
         print(f'{slug} {sid}: Aufbau {tb:.0f} s, {k} Bilder, {(time.time()-t1)/max(1, k):.1f} s je Bild, {t.N} Bilder gesamt', flush=True)
 def bogen(slug, res=.35, spp=8, shots=None):
@@ -237,14 +243,16 @@ def gruppen(T):
             if last or len(cur) == 3 or len(tx) > 12 or re.search(r'[.,!?:;…]$', q['word']) or len(tx)+len(s['words'][i+1]['word']) > 17: G.append([cur[0]['start'], q['end'], tx]); cur = []
     for a, b in zip(G, G[1:]): a[1] = b[0] if b[0]-a[1] < .5 else a[1]+.15
     G[-1][1] += .3; return G
-def schnitt_film(slug, y_text=1345, musik=1.):
-    import cv2, edit, music; from scipy.signal import butter, sosfilt, sosfiltfilt; e, T = lade(slug); OW, OH = 1080, 1920; d = f'{W}/{slug}'; os.makedirs(HIER+'/fertig', exist_ok=True); pic = d+'/pic.mp4'; mp = f'{HIER}/fertig/{slug}.mp4'; G = gruppen(T); fehlt = []
+def schnitt_film(slug, y_text=1345, musik=1., ruhe=None):
+    """ruhe = 1: frame-to-frame glitter of the hair is averaged away along the motion (lib/ruhe.py, adds about 2.5 minutes for 800 frames on 4 cores), 0 = off (also: schnitt <slug> ruhe=0)"""
+    import cv2, edit, music, ruhe as RU; ruhe = float(next((a[5:] for a in sys.argv if a.startswith('ruhe=')), 1)) if ruhe is None else ruhe; from scipy.signal import butter, sosfilt, sosfiltfilt; e, T = lade(slug); OW, OH = 1080, 1920; d = f'{W}/{slug}'; os.makedirs(HIER+'/fertig', exist_ok=True); pic = d+'/pic.mp4'; mp = f'{HIER}/fertig/{slug}.mp4'; G = gruppen(T); fehlt = []
     for i, s in enumerate(T['shots']): fehlt += [f"{s['id']}/{q:04d}" for q in range(1, Zeit(T, i).N+1) if not os.path.exists(f"{d}/{s['id']}/{q:04d}.png")]
     if fehlt: raise SystemExit(f'{len(fehlt)} Bilder fehlen: {fehlt[:8]}')
     p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {OW}x{OH} -r {FPS} -i - -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p "{pic}"', shell=True, stdin=subprocess.PIPE); n = 0
     for i, s in enumerate(T['shots']):
-        for q in range(1, Zeit(T, i).N+1):
-            im = cv2.imread(f"{d}/{s['id']}/{q:04d}.png"); im = cv2.resize(im, (OW, OH), interpolation=cv2.INTER_LANCZOS4).astype('f4'); im += (im-cv2.GaussianBlur(im, (0, 0), 1.5))*.45; im = np.clip(im, 0, 255); t = n/FPS
+        P = [f"{d}/{s['id']}/{q:04d}.png" for q in range(1, Zeit(T, i).N+1)]          # one shot at a time: nothing is mixed across a cut
+        for im in RU.reihe(P, 2, ruhe) if ruhe else map(cv2.imread, P):
+            im = cv2.resize(im, (OW, OH), interpolation=cv2.INTER_LANCZOS4).astype('f4'); im += (im-cv2.GaussianBlur(im, (0, 0), 1.5))*.45; im = np.clip(im, 0, 255); t = n/FPS
             for g in G:
                 if g[0] <= t < g[1]:
                     c = edit.cap_img(g[2], 'erzaehler'); a = c[..., 3:]/255; r = im[y_text:y_text+200]; im[y_text:y_text+200] = r*(1-a)+c[..., 2::-1]*a; break

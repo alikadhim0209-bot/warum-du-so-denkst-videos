@@ -294,7 +294,7 @@ def s1(t):                             # the file robs the coin, then the thumb 
     zf = lambda f: .01*(C.z+(.95*flug(f)-.026*flug(f)**2)*.93); K = [(1, (.018, -.128, .094), (.001, 0, .0425)), (fu, (.004, -.110, .086), (.001, 0, .0435)), (fz, (0, -.110, .084), (.001, 0, .0420))]; K += [(f, (.0, -.110-.0008*(f-fz), .084+(zf(f)-.046)*.80), (.0005*(f-fz), 0, zf(f)-.005)) for f in range(fz+3, N+1, 3)]; kamera(K, 60, fstop=26, scharf=(0, -.010, .05), hand=.3); klein()
 def s12(t):                            # same picture with a one euro coin: the file costs more
     licht_bank(); G = leer(skala=.01); N = t.N; ff = t.wort('feilen'); fF = t.wort('Feile', 1) if False else [1+round(q['start']*FPS)-t.f0 for q in t.w if norm(q['word']) == 'feile'][-1]; fm = t.wort('mehr'); fz = t.wort('Münze')
-    tisch_ = tisch(TT, 60, 30, y0=8, bretter=5); block(G, HOLZ())
+    tisch_ = tisch(TT, 60, 30, y0=8, bretter=5); block(G, gestreckt('holzblock', '#a8703f', .5, 0, (.35, 5, 5), relief=.22, korn=2.4, fleck=.7, fleck_farbe='#7a4a26', lack=.15))
     for o in tisch_: o.parent = G
     R = 1.1625; c = C+Vector((0, 0, R0-R)); tf = bahn([(fz+2, 0), (fz+3, .022), (N, .055)], 'linear'); a = euro('1', 1.2); a = stufen(a, befeilt(a, -.05, R, kipp=KI), (-.2, .022, .033, .044, .055), lambda f: tf(f) if f > fz+2 else -.2, N); a.parent = G; a.location = C; a.rotation_euler = (pi/2, 0, GIER)
     h, H = haltehand(R*1.0); fe, _ = feile(); fe.parent = G
