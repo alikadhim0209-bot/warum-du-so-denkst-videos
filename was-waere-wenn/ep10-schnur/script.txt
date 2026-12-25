@@ -80,7 +80,7 @@ DU: Ich hab nur mal gucken gesagt!
 BECKER: Er hat genickt. [p0.4]
 DU: Muss es denn ein ganzes sein?
 BECKER: Wer will denn ein halbes Pferd? [p0.4]
-N: Neben der Rutsche steht Oskars Vater und bewegt sich nicht. An ihm hängen neun Kinder. Beim letzten Geburtstag hat er gesagt: Nächstes Jahr gibt's ein Pony. [p0.3]
+N: Neben der Rutsche steht Oskars Vater und bewegt sich nicht. An ihm hängen neun Kinder. Beim letzten Geburtstag hat er gesagt: Nächstes Jahr gibt's ein Pony. [p0.7]
 N: Jetzt ist nächstes Jahr. [p0.5]
 
 ## 07 zug
