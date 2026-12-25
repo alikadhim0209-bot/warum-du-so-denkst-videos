@@ -43,6 +43,7 @@ def dress(h, O):
         q = dict(O['shirt']['spec']); tk = q.pop('tuck', False); un = _bv(h, 'collar')+[g.bvh]; _put(h, W.shirt_collar(h, g, B, body0, under=un if tk else None, over=None if tk else un, **q), W.fabric_mat(nm+'_shirt', **O['shirt']['mat']))
     if kind == 'shirt':
         _put(h, W.shirt_collar(h, g, B, body0, over=[g.bvh], **t['leaf']), mt); _put(h, W.placket(h, g, B, x=.016, width=.032, thick=.0009, z_top=t['spec']['neck'][0]-.042, **t.get('placket', {})), mt)
+        if 'plk_low' in t: q = h.parts['placket']; W.mask_part(q, W._co(q.data)[:, 2] < N0[2]+t['plk_low'])            # ends under the apron bib
         z0 = N0[2]+t['spec']['neck'][0]-.075; n = t.get('nbtn') or int((z0-hemz-.05)/.082)+1; _put(h, W.buttons(h, g, 'shirtbuttons', [(0, -.16, z0-.082*i) for i in range(n)], r=.0056, off=.0055), W.horn_mat(nm+'_btn', t.get('btn', (.75, .73, .68))))
     if 'pocket' in t: _put(h, _kangaroo(h, g, B, **t['pocket']), mp)
     # --- outer layer
@@ -54,9 +55,9 @@ def dress(h, O):
         def wfix(co, w):
             z = W._ss(hz+.02, hz-.10, co[:, 2])*(np.abs(co[:, 0]) < .34*k)*(co[:, 2] < hz+.05); r = np.zeros_like(w); l = W._ss(-.08, .08, co[:, 0]); r[:, B.ix['root']] = 1-legk; r[:, B.ix['upperleg01.L']] = legk*l; r[:, B.ix['upperleg01.R']] = legk*(1-l); return w*(1-z[:, None])+r*z[:, None]
         def col(): tc = W.trunk_copy(h, top); c = W.collider(h, B, inflate=infl, thick=.004, extra=[tc], friction=4.); bpy.data.objects.remove(tc); return c
-        cuffk = t.get('cuff_shrink', 0.); sl = t.get('sleeve_pin', (.15, .60)); ed = t.get('edge_pin', .35)
-        G['coat'] = g = mk('coat', lambda **q: W.top_shell(h, B, 'coat', h.col, skirt=sk, front=front, **q), sp, col, t.get('fabric', 'coat'), pin=lambda co, hd: np.maximum.reduce([W._ss(.05, .015, hd)*(co[:, 2] > N0[2]-.055)*(np.abs(co[:, 0]) < .15*k)*(co[:, 1] > N0[1]-.035), sleeve(co)*(sl[0]+sl[1]*W._ss(.07, .03, hd)), (wt(co) > .5)*t.get('arm_pin', .06), ed*W._ss(.035, .0, hd)*(co[:, 1] < -.03)*(np.abs(co[:, 0]) < .11*k)*(co[:, 2] < N0[2]-.08)]), pin_k=8.,
-            shrink=(lambda co, hd: W._ss(rib+.012, rib-.004, hd)*(sleeve(co) | ((co[:, 2] < hem+.07)*(np.abs(co[:, 0]) > .06) & (not t.get('hem_free'))))) if cuffk else None, shrink_max=cuffk, inner=[top.trunk, body0, G['trousers'].bvh], margin=t.get('margin', .0060), fabric_over=dict(dict(bend=12., damp=10, friction=4.), **t.get('over', {})), smooth=3, self_col=t.get('self_col', False), limit=t.get('limit', (.0009, .0026, 50)), spread=60, wfix=wfix, tag=['b1', sk, fr, t['break_'], legk, sl, ed, t.get('arm_pin', .06), bool(t.get('hem_free'))], **dict(slow, f_end=74 if sit else 62, **t.get('sim', {})))
+        cuffk = t.get('cuff_shrink', 0.); sl = t.get('sleeve_pin', (.35, .50)); ap = t.get('arm_pin', .30); hp = t.get('hem_pin', .08 if sit else .25); ed = t.get('edge_pin', .35)
+        G['coat'] = g = mk('coat', lambda **q: W.top_shell(h, B, 'coat', h.col, skirt=sk, front=front, **q), sp, col, t.get('fabric', 'coat'), pin=lambda co, hd: np.maximum.reduce([W._ss(.05, .015, hd)*(co[:, 2] > N0[2]-.055)*(np.abs(co[:, 0]) < .15*k)*(co[:, 1] > N0[1]-.035), sleeve(co)*(sl[0]+sl[1]*W._ss(.07, .03, hd)), (wt(co) > .5)*ap, hp*W._ss(hz+.12, hem+.02, co[:, 2])*(np.abs(co[:, 0]) < .34*k)*(wt(co) < .3), ed*W._ss(.035, .0, hd)*(co[:, 1] < -.03)*(np.abs(co[:, 0]) < .11*k)*(co[:, 2] < N0[2]-.08)]), pin_k=8.,
+            shrink=(lambda co, hd: W._ss(rib+.012, rib-.004, hd)*(sleeve(co) | ((co[:, 2] < hem+.07)*(np.abs(co[:, 0]) > .06) & (not t.get('hem_free'))))) if cuffk else None, shrink_max=cuffk, inner=[top.trunk, body0, G['trousers'].bvh], margin=t.get('margin', .0060), fabric_over=dict(dict(bend=12., damp=10, friction=4.), **t.get('over', {})), smooth=3, self_col=t.get('self_col', False), limit=t.get('limit', (.0009, .0026, 50)), spread=60, wfix=wfix, tag=['b1', sk, fr, t['break_'], legk, sl, ed, ap, hp, bool(t.get('hem_free'))], **dict(slow, f_end=64 if sit else 62, **t.get('sim', {})))
         ta = top.W[:, [B.ix[b+S] for S in ('.L', '.R') for b in ('upperarm01', 'upperarm02', 'lowerarm01', 'lowerarm02', 'wrist')]].sum(1); tr = top.rest0; back = (ta < .6) & (tr[:, 2] < N0[2]-.09) & (tr[:, 1] > .02) & (tr[:, 2] > hem+.03); wd = np.min([np.linalg.norm(tr-B.J['wrist'+S_], axis=1) for S_ in ('.L', '.R')], 0)
         rd = W._get(top.ob.data, 'rib_d'); show = t.get('cuff_show', .012); poke = W.poking(top.posed, top.E, g, edge=.05, grow=1) & (rd > .036) & ((ta > .3) | (np.abs(tr[:, 0]) > fr[2]+.045*k) | (tr[:, 1] > 0)); W.mask_part(top.ob, ((ta > .6) & ((rd > show) | (wd > .10))) | back | poke)
         W.finish_cloth(h, g.ob, t.get('thick', .0026), .030, hem_factor=1.3); mc = W.fabric_mat(nm+'_outer', **(dict(rib_w=rib) if t.get('rib') else {}), **t['mat']); _put(h, g.ob, mc); outer = g
@@ -88,12 +89,12 @@ def _kangaroo(h, g, B, w=.24, l=.15, z=.05):
     for _ in range(4): V[1:-1] = V[1:-1]*.5+.25*(V[2:]+V[:-2]); V[:, 1:-1] = V[:, 1:-1]*.5+.25*(V[:, 2:]+V[:, :-2])
     V = np.array([W._out(g.trunk, q, .0025) for q in V.reshape(-1, 3)]); return W._attach(h, g, 'kangaroo', V, W._grid_faces(nx, ny), uv, attrs=dict(hem_d=hd, seam_d=np.array(hd)*0+9), sub=1, solid=.0024)
 
-def _hood(h, g, B, body0, inner=(), size=1., name='hood', n=110, gap=.006):
+def _hood(h, g, B, body0, inner=(), size=1., name='hood', n=110, gap=.006, opening=.04):
     """hood lying on the back: a soft double roll that starts at the neckline, stands a little at the sides and hangs down behind"""
     a, b = W.neck_axis(h); ax = (b-a)/np.linalg.norm(b-a); loop = W.neck_loop(h.garments['top'], B); P = W._smooth1(h.garments['top'].posed[loop], 8, True); c = P.mean(0); mw = np.array(h.rig.matrix_world)[:3, :3]; fr = mw @ [0, -1., 0]; fr -= ax*(fr @ ax); fr /= np.linalg.norm(fr); si = np.cross(ax, fr)
-    ang = np.array([math.atan2((p-c) @ si, (p-c) @ fr) for p in P]) % (2*np.pi); o = np.argsort(ang); th = np.linspace(.04, 2*np.pi-.04, n); Q = np.stack([np.interp(th, ang[o], P[o][:, j], period=2*np.pi) for j in range(3)], 1); rng = np.random.default_rng(5); ph = rng.random(12)*6.28; m = 34; V = np.zeros((n, m, 3)); s = size
+    ang = np.array([math.atan2((p-c) @ si, (p-c) @ fr) for p in P]) % (2*np.pi); o = np.argsort(ang); th = np.linspace(opening, 2*np.pi-opening, n); Q = np.stack([np.interp(th, ang[o], P[o][:, j], period=2*np.pi) for j in range(3)], 1); rng = np.random.default_rng(5); ph = rng.random(12)*6.28; m = 34; V = np.zeros((n, m, 3)); s = size
     for i, p in enumerate(Q):
-        e = min(th[i], 2*np.pi-th[i])/np.pi; f = W._ss(.05, .85, e); r = p-c; r -= ax*(r @ ax); r /= np.linalg.norm(r); wob = 1+.13*math.sin(3*th[i]+ph[0])+.10*math.sin(7*th[i]+ph[1])
+        e = (min(th[i], 2*np.pi-th[i])-opening*.9)/(np.pi-opening*.9); f = W._ss(.05, .85, e); r = p-c; r -= ax*(r @ ax); r /= np.linalg.norm(r); wob = 1+.13*math.sin(3*th[i]+ph[0])+.10*math.sin(7*th[i]+ph[1])
         q_ = .30+.70*W._ss(.02, .30, e); up, out, low = s*(.018+.016*W._ss(.12, .6, e))*wob*q_, s*(.010+.010*W._ss(.05, .45, e)+.030*W._ss(.5, 1, e))*wob*q_, s*(.022+.018*W._ss(.1, .5, e)+.085*W._ss(.55, 1, e))*q_
         K = np.array([[.004, -.008], [.003, up*.45], [.010, up*.95], [.010+out*.35, up*1.10], [.010+out*.80, up*.72], [.012+out*1.05, up*.10], [.012+out*1.0, -low*.55], [.010+out*.75, -low*.95], [.008+out*.35, -low*.92], [.006+out*.10, -low*.5]]); u = np.linspace(0, 1, len(K)); uu = np.linspace(0, 1, m); x = np.interp(uu, u, K[:, 0]); y = np.interp(uu, u, K[:, 1])
         for _ in range(3): x[1:-1] = x[1:-1]*.5+.25*(x[2:]+x[:-2]); y[1:-1] = y[1:-1]*.5+.25*(y[2:]+y[:-2])
@@ -117,16 +118,16 @@ def _cords(h, g, B, nm, color=(.75, .74, .70), x=.030, z=-.045, l=(.125, .105), 
 def _surf_ribbon(h, g, P, w, off, name, mat, bvs, m=5, thick=.0018, uvx=0., it=10, fit=True):
     """flat strap that runs over the posed points P and lies on the surfaces bvs"""
     P, t = W._resample(P, max(24, int(sum(np.linalg.norm(np.diff(np.asarray(P), axis=0), axis=1))/.008))); c = P.mean(0)
-    for _ in range(4 if fit else 0):
-        P = W._smooth1(P, it)
-        for bv in bvs: P = np.array([np.array(r[0]+r[1]*off) if (r := bv.find_nearest(Vector(p), .09))[0] is not None and ((Vector(p)-r[0]).dot(r[1]) < off or (Vector(p)-r[0]).length < .02) else p for p in P])
-    N = np.zeros_like(P)
-    for i, p in enumerate(P): r = min((bv.find_nearest(Vector(p)) for bv in bvs), key=lambda r: r[3] if r[0] is not None else 9); N[i] = r[1]
-    N = W._smooth1(N, 12); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N -= T*np.einsum('ij,ij->i', N, T)[:, None]; N /= np.linalg.norm(N, axis=1)[:, None]; S = np.cross(N, T); V = []; uv = []; hd = []
+    def normals(P): N = np.array([min((bv.find_nearest(Vector(p)) for bv in bvs), key=lambda r: r[3] if r[0] is not None else 9)[1] for p in P]); N = W._smooth1(N, 20); return N/np.linalg.norm(N, axis=1)[:, None]
+    def lay(q, n, o, only_up=False):                                                   # seen from outside: first surface along the normal
+        d = [x[3] for x in (bv.ray_cast(Vector(q+n*.07), Vector(-n), .13) for bv in bvs) if x[0] is not None]; return q if not d or (only_up and .07-min(d)+o <= 0) else q+n*(.07-min(d)+o)
+    for _ in range(4 if fit else 0): P = W._smooth1(P, it); N = normals(P); P = np.array([lay(p, n, off) for p, n in zip(P, N)])
+    if fit: P = W._smooth1(P, 3)
+    N = normals(P); N = W._smooth1(N, 12); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N -= T*np.einsum('ij,ij->i', N, T)[:, None]; N /= np.linalg.norm(N, axis=1)[:, None]; S = np.cross(N, T); V = []; uv = []; hd = []
     for i in range(len(P)):
         for j in range(m): u = (j/(m-1)-.5)*w; q = P[i]+S[i]*u; V.append(q); uv.append((u+uvx, t[i])); hd.append(w/2-abs(u))
     V = np.array(V)
-    for bv in bvs: V = np.array([W._out(bv, q, off*.8) for q in V])
+    V = np.array([lay(q, N[i//m], off*.8, True) for i, q in enumerate(V)])
     G = V.reshape(-1, m, 3); G[1:-1] = G[1:-1]*.5+.25*(G[2:]+G[:-2]); return _put(h, W._attach(h, g, name, G.reshape(-1, 3), W._grid_faces(len(P), m), uv, attrs=dict(hem_d=hd, seam_d=np.array(hd)*0+9), sub=1, solid=thick), mat)
 
 def _apron(h, B, nm, sit, mat, bib=.115, top_z=-.185, waist=.115, low=-.34, side=.235, vox=.0105):
@@ -148,7 +149,7 @@ def _apron(h, B, nm, sit, mat, bib=.115, top_z=-.185, waist=.115, low=-.34, side
     def wfix(co, w):
         z = W._ss(hz+.04, hz-.10, co[:, 2]); r = np.zeros_like(w); l = W._ss(-.09, .09, co[:, 0]); lk = .92 if sit else .35; r[:, B.ix['root']] = 1-lk; r[:, B.ix['upperleg01.L']] = lk*l; r[:, B.ix['upperleg01.R']] = lk*(1-l); return w*(1-z[:, None])+r*z[:, None]
     def col(): t1 = W.trunk_copy(h, g); c = W.collider(h, B, inflate=.004*(B.leg > .3), thick=.004, extra=[t1, tr.ob], friction=8.); bpy.data.objects.remove(t1); return c
-    G['apron'] = a = W.make_garment(h, B, 'apron', shell, dict(v=3, bib=bib, top_z=top_z, waist=waist, low=low, side=side, vox=vox), col, 'twill', pin=pin, pin_k=6., self_col=False, inner=[g.trunk, tr.bvh]+_bv(h, 'placket'), margin=.0060, spread=20, limit=(.0010, .0030, 12), wfix=wfix, hem_smooth=12, tag=[sit, round(float(g.posed.sum()), 0)], f_pose=34 if sit else 22, f_end=62 if sit else 44, fabric_over=dict(bend=2.2))
+    G['apron'] = a = W.make_garment(h, B, 'apron', shell, dict(v=3, bib=bib, top_z=top_z, waist=waist, low=low, side=side, vox=vox), col, 'twill', pin=pin, pin_k=6., self_col=False, inner=[g.trunk, tr.bvh], margin=.0060, spread=20, limit=(.0010, .0030, 12), wfix=wfix, hem_smooth=12, tag=[sit, round(float(g.posed.sum()), 0)], f_pose=34 if sit else 22, f_end=62 if sit else 44, fabric_over=dict(bend=2.2))
     W.finish_cloth(h, a.ob, .0011, .016); _put(h, a.ob, mat); P = a.posed.reshape(nz, nx, 3); iw = int(np.argmin(np.abs(zs-zw))); A = lambda x, y, z: g.at((x, y, z))[0]
     # neck strap: from the bib corners over the shoulders, under the collar; ties around the waist
     st = [P[0, nx-3], P[0, nx-4]+[0, 0, .02]]+[A(s*x, y, N0[2]+z) for s, x, y, z in ((1, .098, N0[1]-.10, -.075), (1, .078, N0[1]-.04, -.022), (1, .062, N0[1]+.03, .004), (0, 0, N0[1]+.075, -.004), (-1, .062, N0[1]+.03, .004), (-1, .078, N0[1]-.04, -.022), (-1, .098, N0[1]-.10, -.075))]+[P[0, 3]+[0, 0, .02], P[0, 2]]
@@ -180,7 +181,7 @@ def karim_drinnen(h, sit=False): return _wear(h, 'drinnen', KARIM_IN, sit, k=1.0
 # ------------------------------------------------------------------ ruth: long knitted cardigan over a light fine-knit top
 RUTH_IN = dict(shoes=cast.OUTFITS['ruth']['shoes'], trousers=_T('ruth'),
    top=dict(kind='knit', fabric='fine', rib=.030, shrink=.10, spec=dict(length=.055, cuff=-.02, ease_t=.019, ease_a=.009, neck=(.002, .55), voxel=.0095), collar=dict(height=.016, gap=.006), mat=dict(kind='knit', color=(.60, .55, .47), tile=.018, depth=.0006, sheen=.3)),
-   outer=dict(front=(.010, .010, .064), break_=.30, fabric='knit', over=dict(bend=2.5, damp=8, tension=28, shear=10), rib=True, cuff_shrink=.10, hem_free=True, sleeve_pin=(.14, .40), arm_pin=.28, edge_pin=.5, spec=dict(below=.16, flare=.012, extra=.012, ease_t=.030, ease_a=.018, cuff=.004, neck=(.012, .55), voxel=.0098), band=dict(width=.030),
+   outer=dict(front=(.010, .010, .064), break_=.30, fabric='coat', over=dict(bend=3.5, damp=8, tension=45, shear=16), rib=True, cuff_shrink=.10, hem_free=True, edge_pin=.5, spec=dict(below=.15, flare=.020, extra=.014, ease_t=.026, ease_a=.022, cuff=.004, neck=(.016, .52), voxel=.0100), band=dict(width=.030),
      mat=dict(kind='knit', color=(.115, .150, .135), color2=(.17, .21, .19), tile=.036, melange=.35, sheen=.4), buttons=(.004, .20, .085, 4, .0105), button_off=.0085, horn=(.10, .055, .025), pockets=((.115, -.035, .115, .120, 0), (-.115, -.035, .115, .120, 0))))
 def ruth_drinnen(h, sit=False): _wear(h, 'drinnen', RUTH_IN, sit, k=.96); _soften(h, .43); return _finish(h)
 
@@ -211,8 +212,8 @@ def emil_strasse(h, sit=False):
     return _finish(h)
 EMIL_OUT = dict(copy.deepcopy(EMIL_IN), outer=dict(front=(.050, .010, .078), break_=.20, fabric='twill', over=dict(bend=6., damp=8), rib=False, cuff_shrink=0., cuff_show=.030, spec=dict(below=.085, flare=.010, extra=.014, ease_t=.040, ease_a=.028, cuff=-.004, neck=(.010, .52), voxel=.0092), thick=.0040,
      band=dict(width=.022, thick=.0018), mat=dict(kind='twill', color=(.030, .075, .085), color2=(.022, .055, .065), tile=.012, stitch=(.006, .024), sheen=.10, rough=.72), pockets=((.105, .010, .105, .020, 62), (-.105, .010, .105, .020, -62))))
-del EMIL_OUT['cords']
-EMIL_OUT['hood'] = dict(size=.90)
+del EMIL_OUT['cords']; del EMIL_OUT['top']['pocket']
+EMIL_OUT['hood'] = dict(size=.92, opening=.62); EMIL_OUT['top']['collar'] = dict(height=.014, gap=.006)
 def _school_bag(h):
     """boxy school satchel on the back with two padded straps, side pocket, flap, reflective stripes"""
     B = h.body_info; g = h.garments.get('coat', h.garments['top']); N0 = B.J['neck01']; hz = B.J['upperleg01.L'][2]; blue, red, grey = (.018, .045, .16), (.50, .085, .02), (.10, .10, .11); f = lambda n, c, **k: W.fabric_mat(h.name+'_'+n, 'twill', c, tile=.010, seams=False, sheen=.12, **k)
@@ -224,17 +225,17 @@ def _school_bag(h):
     for n, o in obs: W.follow(h, o, 'spine02'); h.parts[n] = o
     A = lambda x, y, z: g.at((x, y, z))[0]; bv = [W.bvh_posed(h, g.ob)]
     for s, n in ((1, 'L'), (-1, 'R')):
-        xs = abs(B.J['upperarm01.L'][0]); P = [np.array([s*.070, yb+.010, zt-.030])]+[A(s*x, y, N0[2]+z) for x, y, z in ((xs*.60, .06, -.030), (xs*.64, .0, -.012), (xs*.68, -.06, -.040), (xs*.70, -.10, -.090), (xs*.72, -.12, -.140), (xs*.80, -.10, -.200), (xs*.95, -.04, -.245))]+[np.array([s*.125, yb+.004, zt-H*.80])]
-        _surf_ribbon(h, g, np.array(P), .042, .0065, 'strap'+n, strap, bv, m=7, thick=.0070, it=3)
+        xs = abs(B.J['upperarm01.L'][0]); P = [np.array([s*.070, yb+.010, zt-.030])]+[A(s*x, y, N0[2]+z) for x, y, z in ((xs*.74, .06, -.030), (xs*.80, .0, -.018), (xs*.84, -.06, -.045), (xs*.86, -.10, -.090), (xs*.88, -.12, -.140), (xs*.94, -.10, -.200), (xs*1.05, -.04, -.245))]+[np.array([s*.125, yb+.004, zt-H*.80])]
+        _surf_ribbon(h, g, np.array(P), .040, .0085, 'strap'+n, strap, bv, m=7, thick=.0070, it=2)
 
 # ------------------------------------------------------------------ lena: waitress and office
 _DARK = dict(fabric='twill', spec=dict(hem=.030, hem_r=.074, knee_r=.070, ease_t=.014, ease_w=.007, waist=.085, voxel=.0095), mat=dict(kind='twill', color=(.022, .022, .026), color2=(.014, .014, .017), stitch=(.028,), sheen=.14))
 _SHIRT = dict(kind='shirt', fabric='fine', rib=.055, shrink=.10, grow=.02, thick=.0011, over=dict(bend=.9, tension=30), leaf=dict(on_neck=True, raise_=.004, stand=.028, fall=.042, spread=.026, lean=.22, thick=.0010, close=.005), spec=dict(length=.030, cuff=.004, ease_t=.016, ease_a=.016, neck=(.032, .50), voxel=.0088))
-LENA_WAIT = dict(shoes=cast.OUTFITS['lena']['shoes'], trousers=_DARK, top=dict(_SHIRT, mat=dict(kind='poplin', color=(.020, .021, .026), color2=(.030, .031, .037), stitch=(.005,), sheen=.12), btn=(.03, .03, .035), nbtn=2))
+LENA_WAIT = dict(shoes=cast.OUTFITS['lena']['shoes'], trousers=_DARK, top=dict(_SHIRT, mat=dict(kind='poplin', color=(.020, .021, .026), color2=(.030, .031, .037), stitch=(.005,), sheen=.12), btn=(.03, .03, .035), nbtn=2, plk_low=-.205))
 def lena_kellnerin(h, sit=False):
     _wear(h, 'kellnerin', LENA_WAIT, sit); _soften(h); nm = 'lena_kellnerin'
     _apron(h, h.body_info, nm, sit, W.fabric_mat(nm+'_apron', 'denim', (.110, .062, .040), (.165, .105, .075), stitch=(.008, .013), stitch_color=(.45, .30, .18), wash=.10, sheen=.12)); return _finish(h)
-_JACKET = dict(break_=.33, arm_pin=.16, front=(.010, .010, .068), cuff_show=.014, over=dict(bend=9.))
+_JACKET = dict(break_=.33, front=(.010, .010, .068), cuff_show=.014, over=dict(bend=9.))
 LENA_OFF = dict(shoes=cast.OUTFITS['lena']['shoes'], trousers=_DARK, top=dict(kind='knit', fabric='fine', rib=.020, shrink=.08, spec=dict(length=.03, cuff=-.03, ease_t=.012, ease_a=.007, neck=(.001, .62), voxel=.0092), collar=dict(height=.012, gap=.005), thick=.0014, mat=dict(kind='poplin', color=(.70, .67, .62), color2=(.76, .73, .68), sheen=.25), band_kind='poplin'),
    outer=dict(_JACKET, spec=dict(below=.115, flare=.022, extra=.018, ease_t=.024, ease_a=.017, cuff=-.004, neck=(.014, .50), voxel=.0096), lapel=dict(lapel=.074, gorge=.044, tip=.028, fall=.050, stand=.026, thick=.0022), mat=dict(kind='twill', color=(.032, .045, .085), color2=(.024, .033, .062), tile=.020, stitch=(.006,), sheen=.16),
      pockets=((.118, -.005, .120, .042, 4, .0015), (-.118, -.005, .120, .042, -4, .0015)), buttons=(.018, .155, .09, 1, .0105), horn=(.02, .02, .03)))
