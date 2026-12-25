@@ -107,8 +107,8 @@
    "id": "s1",
    "text": "Dieser Goldbarren ist innen grau.",
    "ort": "studio",
-   "bild": "Ein satt glänzender Kilobarren (117 x 51 x 8,7 mm) steht hochkant schräg im Bild und füllt es zu achtzig Prozent. Ein dünner gespannter Schneidedraht liegt schon oben an.",
-   "bewegung": "Vom ersten Bild an läuft der Draht senkrecht quer durch den Barren. Auf 'innen' klappt die vordere Hälfte zur Kamera weg, auf 'grau' steht die Schnittfläche frontal: goldener Rand, stumpf grauer Kern.",
+   "bild": "Gegossener Kilobarren (80 x 40 x 18 mm) steht hochkant, füllt das Bild. Blanker Schneidedraht läuft in der Mitte der Dicke von oben nach unten.",
+   "bewegung": "Draht läuft vom ersten Bild an. Auf 'innen' kippt die vordere Hälfte nach vorn weg, auf 'grau' steht die Schnittfläche frontal: goldener Rand, grauer Kern.",
    "kamera": "Makro, schneller Schub auf die Schnittfläche.",
    "sfx": [
     {
@@ -151,7 +151,7 @@
    "id": "s3",
    "text": "Auf der Waage fällt das kaum auf:",
    "ort": "studio",
-   "bild": "Balkenwaage aus Messing. Links liegt ein echter Kilobarren (aufgeschnittene Ecke: durchgehend gold), rechts der falsche (aufgeschnittene Ecke: grauer Kern).",
+   "bild": "Balkenwaage aus Messing. Links ein echter, rechts der falsche Barren, beide quer durchgeschnitten, Schnittfläche zur Kamera.",
    "bewegung": "Auf 'Waage' setzt sich der rechte Barren auf die Schale, der Balken schwingt. Auf 'kaum' steht er fast waagerecht, der Zeiger liegt eine Haaresbreite neben der Mitte.",
    "kamera": "Frontal, dann Schub auf den Zeiger.",
    "sfx": [
@@ -173,7 +173,7 @@
    "id": "s4",
    "text": "Bei gleicher Größe wiegt Wolfram fast so viel wie Gold.",
    "ort": "studio",
-   "bild": "Zwei gleich große Würfel mit drei Zentimetern Kante, links gold, rechts grau, auf zwei gleichen Federkissen aus hellblauem Gummi. Zum Vergleich steht dahinter ein gleich großer Würfel aus hellem Stahl auf einem dritten Kissen.",
+   "bild": "Drei gleich große Würfel (3 cm): Gold, Wolfram, Stahl auf drei gleichen hellblauen Gummikissen nebeneinander; gestrichelte weiße Linie zeigt die gleiche Höhe von Gold und Wolfram.",
    "bewegung": "Auf 'Größe' fallen alle drei gleichzeitig auf die Kissen. Auf 'fast' sind Gold und Wolfram gleich tief eingesunken, der Stahlwürfel sitzt deutlich höher.",
    "kamera": "Flach von der Seite auf Höhe der Kissen, leichte Fahrt nach rechts.",
    "sfx": [
@@ -240,7 +240,7 @@
    "text": "Deshalb hören Profis hinein.",
    "ort": "studio",
    "bild": "Karim mit weißem Kittel und Kopfhörern, Brustbild, vor ihm liegt der Barren auf einer grauen Matte. In der Hand ein stabförmiger Prüfkopf mit Kabel.",
-   "bewegung": "Auf 'hören' setzt er den Prüfkopf auf den Barren, auf 'hinein' beugt er sich dicht heran und zieht misstrauisch eine Augenbraue hoch.",
+   "bewegung": "Auf 'hören' setzt er den Prüfkopf auf, auf 'hinein' hebt er den Kopf und schaut misstrauisch in die Kamera.",
    "kamera": "Halbnah auf Augenhöhe, Schub zum Prüfkopf.",
    "sfx": [
     {
@@ -293,7 +293,7 @@
    "id": "s10",
    "text": "Beim falschen meldet sich vorher der Kern.",
    "ort": "studio",
-   "bild": "Derselbe Ausschnitt, jetzt mit dem falschen Barren: oben Gold, in der Mitte der graue Kern, unten Gold. Die Anzeige rechts wie in s9.",
+   "bild": "Derselbe Ausschnitt, jetzt mit dem falschen Barren: oben Gold, in der Mitte der graue Kern, unten Gold. Die Anzeige rechts wie in s9. Die späte Zacke des echten Barrens steht als gestrichelte Linie zum Vergleich auf der Anzeige.",
    "bewegung": "Auf 'falschen' rutscht der Barren an die Stelle des echten. Auf 'vorher' prallt ein Teil der Welle rot an der Oberkante des grauen Kerns ab, auf 'Kern' zuckt die Linie viel früher als vorher und wird rot.",
    "kamera": "Gleicher Ausschnitt, kurzer Ruck auf die Grenze zwischen Gold und Grau.",
    "sfx": [
@@ -321,7 +321,7 @@
    "id": "s11",
    "text": "Auch Strom kann ihn verraten: Wolfram leitet schlechter als Gold.",
    "ort": "studio",
-   "bild": "Zwei gleich lange Stäbe übereinander, oben gold, unten grau, längs aufgeschnitten. Darin hellgelbe Ladungspunkte.",
+   "bild": "Erst zwei Messspitzen auf dem falschen Barren, dann zwei aufgeschnittene Stäbe nebeneinander, links gold, rechts grau, darin hellgelbe Ladungspunkte.",
    "bewegung": "Auf 'Strom' setzen sich die Punkte in beiden Stäben in Bewegung. Auf 'schlechter' sausen sie oben glatt durch, unten stauen sie sich und kommen nur mit weniger als halbem Tempo voran.",
    "kamera": "Seitlich, Kamera fährt mit den schnellen Punkten nach rechts und lässt die langsamen zurück.",
    "sfx": [
@@ -343,8 +343,8 @@
    "id": "s12",
    "text": "Der Verkäufer schwört trotzdem: Außen ist alles echt.",
    "ort": "studio",
-   "bild": "Viktor im dunklen Sakko hält den zugeklappten Barren mit beiden Händen vor die Brust und grinst schief. Der feine Schnittspalt ist noch zu sehen.",
-   "bewegung": "Auf 'Außen' reibt er den Barren am Ärmel blank. Auf 'echt' rutscht die vordere Hälfte ein Stück auf, der graue Kern schaut heraus, sein Grinsen friert ein. Kamera endet auf dem Barren wie zu Beginn von s1.",
+   "bild": "Viktor im dunklen Anzug hält den Barren neben sich hoch und grinst.",
+   "bewegung": "Auf 'Außen' streckt er ihn der Kamera entgegen. Auf 'echt' rutscht die vordere Hälfte ab, der graue Kern schaut heraus, sein Grinsen friert ein; Schub auf den Barren.",
    "kamera": "Brustbild, dann schneller Schub auf den Barren, Endausschnitt gleich dem Anfang von s1.",
    "sfx": [
     {
@@ -363,8 +363,8 @@
   }
  ],
  "modelle": [
-  "Kilobarren echt: 117 x 51 x 8,7 mm, Kanten 1,5 mm gerundet, leichte Gussmulden und Schrammen, Gold warm. Prägung nur als erfundenes Muster (Rahmen und kleine Ziege), keine echte Marke, kein Prüfstempel, keine Nummer.",
-  "Falscher Barren: gleiche Außenmaße, Haut 1,5 mm, Kern 114 x 48 x 5,7 mm, mattes helles Grau mit Schleifspuren. Rechnung: Der Kern macht den Barren rund zwei Gramm leichter als ein echtes Kilo. Zerlegbar in zwei Schalen und Kern; zweite Fassung quer durchgeschnitten; Längsschnitt für s6, s8 bis s10. Die Haut ist zum Zeigen einfach gezeichnet, kein Bauhinweis.",
+  "Kilobarren echt, gegossen: 80 x 40 x 18 mm, weich gerundet, leichte Mulden und Kratzer, erfundenes Relief (Rahmen, Ziegenkopf), keine Marke, keine Nummer.",
+  "Falscher Barren: gleiche Außenmaße, grauer Kern, zum Zeigen vereinfacht gezeichnet, kein Bauhinweis.",
   "Schneidedraht 0,5 mm, blank, gespannt zwischen zwei Haltern außerhalb des Bildes.",
   "Balkenwaage Messing: 32 cm breit, Schalen 14 cm Durchmesser, Zeiger mit Strichskala.",
   "Drei Würfel mit 3 cm Kante (Gold etwa 521 g, Wolfram etwa 520 g, Stahl etwa 212 g) auf Gummikissen 5 x 5 x 3 cm; Einsinktiefe Gold und Wolfram gleich 10 mm, Stahl 4 mm.",
