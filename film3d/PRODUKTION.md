@@ -35,3 +35,13 @@ Watch the finished film as a contact sheet and in ~12 large single frames (also 
 
 Report at the end: what was checked, what you could not check, what is still not perfect. Keep the machine busy but never run two renders at once (they share 4 cores).
 Long commands: run in the background with a log file and look at it now and then.
+
+## Known facts (25 Dec, from the pilot)
+- The whole chain has run once on the pilot: plates, actors, comp with subtitles, sound mix (-14.3 LUFS). Actor layers: ~20 s building per shot plus 10-20 s per frame, so ~2 h per episode.
+- `lib/adapt.py` translates the free prop words of the scripts into props.py calls. "adapt: ..." lines in the log tell what was left out. A prop that is missing (e.g. `mantel`) is reported, the hand stays empty: add it there or in props.py.
+- `size` halbtotal and type totale cut the actor out behind real furniture. In a totale pick a framing in which the person is clearly visible (not a tiny figure far away): with `focus`, `size`: halbtotal.
+- Changed a set module or GRADE? Then render the plates concerned again with `force=1` (the file name depends on the shot, not on the code).
+- Supermarket plates rendered before commit 5d158ed can show packs floating above the shelves: `force=1`.
+- Actor limits: Jonas seated in drinnen/strasse from the front or with the hip behind a table; see docs/API_actors.md.
+- `git pull` before you start and before the long render: shared modules still get fixes.
+- Do NOT publish or schedule anything. Finished = pushed to fertig/ and reported.
