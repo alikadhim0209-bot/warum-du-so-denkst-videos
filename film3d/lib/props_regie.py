@@ -123,7 +123,8 @@ def b_kalender(S, d):
         nah = d.get('nah'); return kam(S, pt(*(nah or (.5 if not d.get('hand_mit_stift') else .56, .47))), .272 if nah else .305 if not d.get('hand_mit_stift') else .345, 3, -5, 85, .08)
     o = blatt(S, img, .11, d, yaw=-5, breite=.135)
 def b_schulheft(S, d):
-    img = d['img']
+    img = d['img']; t_ = str(G.meta(img)['data'].get('text') or '')
+    if t_.startswith('Bestätigungsfehler:'): img = neu(img, text='Bestätigungs-\nfehler:\nnur das JA\nsuchen')
     if d.get('surface') == 'hand':
         w = wer(S, d, 'emil'); o = make('schulheft', img=img); o.matrix_world = Matrix.Translation((-.066, -.06, .20)) @ Matrix.Rotation(math.radians(-22), 4, 'X'); bpy.context.view_layer.update(); R3 = o.matrix_world.to_3x3(); T = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: T(.128, -.0175, -.070), 2: T(.118, .015, -.050), 3: T(.120, .016, -.070), 4: T(.126, .017, -.088)}, T(.236, -.022, -.150), v(-.80, .14, .58), v(.25, -1, 0), w, curl={5: (0, 44, 60, 34)}); import props_insert as I; S.exp += .32; I._deko(S, .14, .1); return kam(S, T(.074, 0, .0), .168, 20, 0, 80, .12)
     o = make('schulheft', img=img); lay(o, 0, 0, yaw=-3); import props_insert as I; I._deko(S, .145, .15); kam(S, (.074, -.002, .004), .165, 62, 0, 85, .15)
@@ -508,7 +509,7 @@ def _(S, d):
     ding('tasse', -.075, .20, yaw=200, untertasse=True); kam(S, (.004, .012, .008), .205, 46, 0, 85, .14)
 @rez(ZV+'s6', ZV+'s13', ZV+'s17')
 def _(S, d):
-    t = re.sub(r'  +', ' ', G.meta(d['img'])['data']['text']); im = graphic('blatt', text=t, form='hoch', eingekreist=d.get('eingekreist', '')); o = blatt(S, im, .15, d, yaw=-3, deko=False, breite=.162); b = ecke(o, .5, 1); stift(b.x-.04, b.y-.020, yaw=6); ding('tasse', .03, .22, yaw=200, untertasse=True)
+    t = re.sub(r' +(?=[JN])', '   ', re.sub(r'  +', ' ', G.meta(d['img'])['data']['text'])); im = graphic('blatt', text=t, form='hoch', eingekreist=d.get('eingekreist', '')); o = blatt(S, im, .15, d, yaw=-3, deko=False, breite=.162); b = ecke(o, .5, 1); stift(b.x-.04, b.y-.020, yaw=6); ding('tasse', .03, .22, yaw=200, untertasse=True)
 @rez(ZV+'s10')
 def _(S, d):
     for i in range(5):

@@ -66,7 +66,7 @@ def info(im, **k):
     return im
 def circled(im, ls, B, word, n, s, col=(196, 30, 34)):
     for l, b in zip(ls, B):
-        if word and word in l: x0 = b[0]+_w(l[:l.index(word)], F(n, s))*1.03; w = _w(word, F(n, s))*1.05; G.pen_circle(im, (x0+w/2, (b[1]+b[3])/2+s*.10), w/2+s*.30, s*.62, col, max(8, s*.07), 3); return
+        if word and word in l: x0 = b[0]+_w(l[:l.index(word)], F(n, s))*1.075; w = _w(word, F(n, s))*1.05; G.pen_circle(im, (x0+w/2, (b[1]+b[3])/2+s*.10), w/2+s*.30, s*.62, col, max(8, s*.07), 3); return
 # ------------------------------------------------------------------ screens
 def _zeile_card(d, im, x0, y, x1, h, t, f, fill=(22, 26, 34), bg=(255, 255, 255), anchor='l'): rr(d, (x0, y, x1, y+h), 34, fill=bg); T(d, x0+46 if anchor == 'l' else (x0+x1)/2, y+h/2, t, f, fill, 'lm' if anchor == 'l' else 'mm')
 def webseite(titel='', zeilen=(), form='handy', farbe='#23405c', uhr='14:32', **k):
