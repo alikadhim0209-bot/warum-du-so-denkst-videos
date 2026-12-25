@@ -79,27 +79,27 @@ A(D('B0', -.12), (t, u, q, X) => nah(X.b, 14, mix(.98, .90, u), .02, .10, 40, -.
 A(D('W0', -.12), (t, u, q, X) => nah(X.w, 34, mix(1.0, .92, u), .03, .11, 40, .03));
 A(D('DRUCK', .12), (t, u) => cam(V([.40, 1.36, .74], [.47, 1.33, .70], u), [.795, 1.235, .45], 34, .6), { nurHand: 1 });
 A(D('N0', -.12), (t, u, q, X) => cam(V([.66, 1.62, 1.62], [.62, 1.61, 1.50], u), [.015, 1.44, .02], 45));
-A(D('B1', -.12), (t, u, q, X) => nah(X.b, 40, mix(.92, .86, u), .01, .09, 38));
+A(D('B1', -.12), (t, u, q, X) => nah(X.b, 40, mix(.92, .86, u), .01, .09, 38), { lx: 0.95 });
 A(D('N1', -.12), (t, u) => cam(V([.02, .40, 1.10], [.01, .385, .98], weich(u)), [0, .345, 0], 42, .4), { ort: 'zen', uy: 1690, bild: { n: 3, kg: 211, zeit: '23:41', blink: 1 } });
 A(D('STUTZ', -.05), (t, u, q, X) => cam(V([.02, 1.60, 2.45], [.01, 1.59, 2.30], u), [.0, 1.40, 0], 43));
-A(D('B2', -.12), (t, u, q, X) => nah(X.b, 34, mix(.94, .88, u), .01, .09, 38));
+A(D('B2', -.12), (t, u, q, X) => nah(X.b, 34, mix(.94, .88, u), .01, .09, 38), { lx: 0.95 });
 A(D('N2', -.12), (t, u, q, X) => nah(X.w, 30, mix(1.02, .96, u), .0, .09, 38));
 A(w0('N2', 3, -.15), (t, u) => cam(V([.30, 1.76, .31], [.38, 1.77, .34], u), [.80, 1.765, .402], 34, .4), { real: '', uy: 1560 });
 A(D('W1', -.12), (t, u, q, X) => nah(X.w, 26, mix(.96, .88, u), .0, .09, 38));
-A(D('B3', -.12), (t, u, q, X) => nah(X.b, -22, mix(.94, .90, u), .01, .09, 38));
+A(D('B3', -.12), (t, u, q, X) => nah(X.b, -22, mix(.94, .90, u), .01, .09, 38), { lx: -.5 });
 A(D('W2', -.12), (t, u, q, X) => nah(X.w, 30, mix(1.0, .84, weich(u)), .0, mix(.05, .03, u), 38, -.045), { summe: 1 });
-A(D('STILL', .02), (t, u, q, X) => nah(X.b, -26, mix(.82, .74, u), .0, .05, 38));
-A(D('B4', -.02), (t, u, q, X) => nah(X.b, -30, mix(.96, .92, u), .01, .09, 38));
+A(D('STILL', .02), (t, u, q, X) => nah(X.b, -26, mix(.82, .74, u), .0, .05, 38), { lx: -.5 });
+A(D('B4', -.02), (t, u, q, X) => nah(X.b, -30, mix(.96, .92, u), .01, .09, 38), { lx: -.5 });
 A(w0('B4', 3, -.05), (t, u) => { const p = ta.position; cam([p.x + .42, p.y - .16, p.z + .92], [p.x + .02, p.y - .30, p.z], 38, .6); });
 A(D('W3', -.14), (t, u, q, X) => cam(V([.10, 1.40, 1.36], [.06, 1.36, 1.22], u), [-.24, 1.26, .08], 40));
 A(w0('W4', 2, -.12), (t, u, q, X) => nah(X.w, 34, mix(.98, .86, u), .0, .09, 38));
-A(D('B5', -.12), (t, u, q, X) => nah(X.b, -26, mix(.94, .84, u), .01, .09, 38));
+A(D('B5', -.12), (t, u, q, X) => nah(X.b, -26, mix(.94, .84, u), .01, .09, 38), { lx: -.5 });
 A(D('STARR', -.02), (t, u, q, X) => cam(V([.03, 1.62, 2.45], [.03, 1.61, 2.60], u), [.03, 1.40, 0], 47));
 A(D('N3', -.1), (t, u) => cam(V([.34, 1.62, .52], [.40, 1.63, .50], u), [.80, 1.69, .40], 33, .5), { real: '' });
 A(w0('N4', 0, -.1), (t, u, q, X) => cam(V([.04, 1.60, 2.55], [.04, 1.62, 2.25], weich(u)), [.05, 1.48, -.1], 49));
-A(D('B6', -.12), (t, u, q, X) => nah(X.b, 18, mix(.96, .84, u), .02, .06, 38, .0));
+A(D('B6', -.12), (t, u, q, X) => nah(X.b, 18, mix(.96, .84, u), .02, .06, 38, .0), { lx: 0.7 });
 A(D('N5', -.12), (t, u, q, X) => nah(X.w, 12, mix(.92, .82, u), .01, .07, 38));
-A(D('N6', -.12), (t, u, q, X) => nah(X.b, 16, mix(.90, .84, u), .01, .07, 38));
+A(D('N6', -.12), (t, u, q, X) => nah(X.b, 16, mix(.90, .84, u), .01, .07, 38), { lx: 0.7 });
 A(D('N7', -.10), (t, u, q, X) => cam(V([.05, 1.60, 2.45], [.05, 1.60, 2.32], u), [.06, 1.46, 0], 49));
 A(D('DREH', .30), (t, u) => cam(V([0, 1.60, -2.35], [0, 1.58, -2.05], u), [0, 1.42, .1], 50), { sp: '', vl: 1 });
 A(D('B7', -.16), (t, u, q, X) => cam(V([-.12, 1.68, .97], [-.11, 1.68, .93], u), v(-.12, 1.68, .95).add(v(sin(.235) * 2, -.22, -cos(.235) * 2)), 32, .7), { sp: 'bd', im: 1 });
@@ -122,7 +122,7 @@ const SCHWARZ = B('ENDE'); SCH.push([SCHWARZ, null]); SCH.sort((x, y) => x[0] - 
 // ------------------------------------------------------------ Licht: 1 = normal, 0 = aus
 const flack = (t) => { const r = D('RUCK', 1.0); if (t >= r && t < r + .92) { const u = t - r; return u < .06 ? 1.25 : u < .17 ? .08 : u < .30 ? .9 : u < .52 ? .10 : u < .62 ? 1 : u < .72 ? .25 : 1; } if (t > DUN - .42 && t < DUN + .06) return ns(t * 19, 5) > -.15 ? 1 : .35; if (t >= DUN && t < END) return 0; if (t >= END && t < END + .55) { const u = t - END; return u < .10 ? .9 : u < .20 ? .12 : u < .30 ? 1 : u < .40 ? .4 : 1; } return 1 - .035 * Math.max(0, ns(t * 6, 3)); };
 const LOOK = { kontrast: 1.05, vig: .55, linie: 2.5, korn: .024 };
-function licht(t, o) { kab.l.hint.position.set(-.05, o.vl ? 1.42 : 2.20, -.70); kab.l.not.castShadow = false; const k = flack(t), h = (o.im || o.vl) && t < END ? 1 : 0, l = kab.l; kab.hemi.intensity = mix(.10, 1.30, k); l.vorn.intensity = (h ? 2.2 : 9) * k; l.hint.intensity = (h ? 8.2 : t >= END ? 5.5 : .9) * k; l.kant.intensity = .9 * k; kab.leuchten.forEach((m) => m.color.copy(m.userData.f0).multiplyScalar(1.35 * Math.max(k, .03))); metallLicht(mix(.10, 1, k)); l.anz.intensity = mix(o.boden ? .9 : .42, .15, k); l.not.intensity = k < .2 ? (o.boden ? 5 : t > DUN + 1 ? .06 : .5) : 0; if (o.boden) kab.hemi.intensity = mix(.72, 1.3, k); const an = k < .2 ? .75 : 1; kab.anzM.color.setScalar(an); kab.anzTM.color.setScalar(an); ma.sF.uniforms.uL.value = mix(.05, 1, k);
+function licht(t, o) { kab.l.hint.position.set(-.05, o.vl ? 1.42 : 2.20, -.70); kab.l.not.castShadow = false; kab.l.vorn.position.x = o.lx ?? .10; const k = flack(t), h = (o.im || o.vl) && t < END ? 1 : 0, l = kab.l; kab.hemi.intensity = mix(.10, 1.30, k); l.vorn.intensity = (h ? 2.2 : 9) * k; l.hint.intensity = (h ? 8.2 : t >= END ? 5.5 : .9) * k; l.kant.intensity = .9 * k; kab.leuchten.forEach((m) => m.color.copy(m.userData.f0).multiplyScalar(1.35 * Math.max(k, .03))); metallLicht(mix(.10, 1, k)); l.anz.intensity = mix(o.boden ? .9 : .42, .15, k); l.not.intensity = k < .2 ? (o.boden ? 5 : t > DUN + 1 ? .06 : .5) : 0; if (o.boden) kab.hemi.intensity = mix(.72, 1.3, k); const an = k < .2 ? .75 : 1; kab.anzM.color.setScalar(an); kab.anzTM.color.setScalar(an); ma.sF.uniforms.uL.value = mix(.05, 1, k);
   const ruf = t > DR && t < END; kab.not.rm.color.copy(kab.not.rm.userData.f0).multiplyScalar(ruf ? 1.5 : .35); kab.not.kopf.position.z = -knopf(t); const spr = Object.entries(Zl).some(([kk, z]) => /^N\d/.test(kk) && t > z.a - .1 && t < z.b + .15); kab.sprech.color.copy(kab.sprech.userData.f0).multiplyScalar(spr ? 1.7 : ruf ? .5 : .12);
   const r = D('RUCK', 1.0), z = t < r ? { etage: t < r - .35 ? '2' : '3', pfeil: 1, zeile: 'AUFWÄRTS' } : t < D('N2', -.1) ? { etage: '– –', zeile: 'STÖRUNG', warn: 1 } : t < DUN ? { etage: '– –', zeile: 'LAST 211 kg', warn: 1 } : t < D('DUNKEL', 1.7) ? { etage: '– –', zeile: ' ' } : { etage: t < D('N8', .4) ? '3' : t < D('N9') ? '2' : '1', pfeil: -1, zeile: 'ABWÄRTS' }; kab.anz.mal(z); kab.anzT.mal({ ...z, zeile: z.zeile }); }
 
