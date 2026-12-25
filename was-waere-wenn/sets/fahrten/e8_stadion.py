@@ -14,4 +14,6 @@ fahrten('e8_stadion', {
     # Teil A: naeher am Rang als 'block', damit man die Koepfe in Reihe 10 bis 14 einzeln sieht
     'e8a_rang': ([((-1.2, 6.6, 8.3), (3.1, 13.8, 6.5), 28), ((-.8, 6.6, 8.3), (3.1, 13.8, 6.5), 28)], _Z),
     # Teil A: dicht ueber dem Rasen hinter dem rollenden Ball
-    'e8a_ball': ([((.95, -5.3, .62), (-.85, 0, 1.05), 28), ((.7, -5.0, .62), (-.75, 0, 1.05), 28)], [_T, _B, _E])})
+    'e8a_ball': ([((.95, -5.3, .62), (-.85, 0, 1.05), 28), ((.7, -5.0, .62), (-.75, 0, 1.05), 28)], [_T, _B, _E]),
+    # Teil A: Ball im Netz, Torwart rechts daneben
+    'e8a_netz': ([((-2.5, -3.7, 1.15), (-1.35, 1.1, .78), 30), ((-2.35, -3.35, 1.1), (-1.35, 1.1, .78), 30)], [_T, _B, _E])})
