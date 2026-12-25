@@ -516,6 +516,9 @@ def s7(t):          # no hold on the slippery film
     schleimfilm(weg, 4.16, 1.66, .20); g = gummi(.66, GB, blass(), h=.05); hh = lambda x: float(_hoehe(np.array(x), np.array(py)))
     def zug(f):
         x = weg(f)[0]; v = (float(fx(f+.5))-float(fx(f-.5))); fall = 1.25*max(0, 1-(f-1)/6.)**1.4; q = .22*math.exp(-max(0, f-7)/5)*cos((f-7)*.95) if f >= 7 else -.08; kl = .05*sin(f*.35)*(f > 14)*(f < gl); g.location = (x, py, hh(x)+.44+fall); g.scale = (1+q*.5+min(.35, v*.5), 1+q*.5, .82*(1-q)-min(.15, v*.2)); g.rotation_euler = (0, -.10+kl+min(.5, v*.55)*.5-.10*sin(f*.25)*(f > ni)*math.exp(-abs(f-ni-7)/6), .25+x*.18)
+    import bpy; nur = bpy.data.collections.new('ohne_film'); [nur.objects.link(o) for o in bpy.context.scene.objects if o.type == 'MESH' and not o.name.startswith('film')]        # lamps do not mirror in the film (burnt white glint)
+    for o in bpy.context.scene.objects:
+        if o.type == 'LIGHT': o.light_linking.receiver_collection = nur
     live(zug); kamera([(1, (-1.0, -7.2, 1.9), (-.75, 0, -.05)), (ni, (-.5, -6.6, 1.5), (-.45, 0, -.02)), (gl, (.1, -6.3, 1.2), (.1, 0, -.02)), (t.N, (1.5, -6.4, 1.3), (1.0, 0, -.05))], 56)
 def s8(t):          # muscle wave pushes it through the pylorus
     studio(s=1.8); a, d = t.wort('schieben'), t.wort('Dünndarm'); W = [(1, -2.3), (a, -1.85), (d-5, -.70), (d, .0), (d+7, 1.15), (t.N+3, 2.9)]; sg = lambda f: float(np.interp(f, *zip(*W))); passage(lambda f: min(sg(f)-1.12, -.32) if f > a-8 else -4, lambda f: ein(f, d-9, d-2)*(1-ein(f, d+4, d+10)))
