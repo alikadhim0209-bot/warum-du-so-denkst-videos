@@ -115,7 +115,7 @@ def geist(name='geist', farbe='#dff4ff', rand='#ffffff', staerke=.95, exp=2.2):
     if name in kern._M: return kern._M[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); new = nt.nodes.new; L = nt.links.new; out = new('ShaderNodeOutputMaterial'); tr = new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (*rgb('#f8fdff'), 1); em = new('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb(rand), 1); em.inputs[1].default_value = 1.
     lw = new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; po = new('ShaderNodeMath'); po.operation = 'POWER'; po.inputs[1].default_value = exp; L(lw.outputs['Facing'], po.inputs[0]); mu = new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = staerke; L(po.outputs[0], mu.inputs[0])
-    mx = new('ShaderNodeMixShader'); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); gl = new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .08; m2 = new('ShaderNodeMixShader'); m2.inputs[0].default_value = .018; L(mx.outputs[0], m2.inputs[1]); L(gl.outputs[0], m2.inputs[2]); L(m2.outputs[0], out.inputs[0]); kern._M[name] = m; return m
+    mx = new('ShaderNodeMixShader'); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); gl = new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .08; m2 = new('ShaderNodeMixShader'); m2.inputs[0].default_value = .0; L(mx.outputs[0], m2.inputs[1]); L(gl.outputs[0], m2.inputs[2]); L(m2.outputs[0], out.inputs[0]); kern._M[name] = m; return m
 def gummimat(name='kaugummi', farbe='#ff5fa8', tief='#f0408e', rau=.34, lack=.45, leucht=0.):
     if name in kern._M: return kern._M[name]
     m = mat(name, farbe, rau, sss=.35, sss_farbe=(1, .35, .45), sss_r=.10, lack=lack, relief=.35, korn=7, fleck=.35, fleck_farbe=tief)
@@ -435,19 +435,22 @@ def farbton(ob, farbe, fak=1.):
 def sicht(obs, a, b):
     """objects are rendered only in frames a..b"""
     for o in obs: key(o, 'hide_render', [(1, not a <= 1), (a, False), (b+1, True)] if a > 1 else [(1, False), (b+1, True)], 'ruck')
+SANFT = {'mouth-corner-puller': .39, 'mouth-upward-retraction': .20, 'mouth-elevation': .10, 'mouth-open': .16, 'mouth-depression-retraction': .12, 'nose-left-elevation': .02, 'nose-right-elevation': .02, 'eye-left-slit': .34, 'eye-right-slit': .31}      # softer laugh: no hard folds beside the mouth, mouth still open
 def lena_im_bild(N, stimmung, blick, kaugummi, lachen=1.5):
     """Lena at the desk; stimmung = [(frame, name, strength)]; gum between the teeth in the frames kaugummi = (a, b)"""
-    import bpy, motion as Mo; h = mensch('lena', 'drinnen', 'sitzt'); Mo.idle(h, 0, N, seed=2); Mo.set_pose(h, 'haende_tisch', 0, table=.765)
+    import bpy, motion as Mo; Mo.EMO['lacht'] = dict(Mo.EMO['lacht'], **SANFT); h = mensch('lena', 'drinnen', 'sitzt'); Mo.idle(h, 0, N, seed=2); Mo.set_pose(h, 'haende_tisch', 0, table=.765)
     for f, n, st in stimmung: Mo.emotion(h, n, f, strength=st)
     e = Mo.eye_point(h, 1); Mo.look(h, blick(e), 0, head=.55)
     for k in ('top', 'collar'): farbton(h.parts[k], '#ffc21f')
     g = gummi(.0145, 5, h=.06); g.rotation_euler = (.5, .35, .3); a, b = kaugummi; P = []; sc = bpy.context.scene; z = h.parts['teeth']
-    for f in range(a, b+1, 3):
-        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); ev = z.evaluated_get(dg); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear(); M_ = np.array(z.matrix_world); co = co @ M_[:3, :3].T+M_[:3, 3]; v = co[co[:, 1] < co[:, 1].min()+.012]; mx = float(np.median(v[:, 0])); v = v[np.abs(v[:, 0]-mx) < .012]; zz = np.sort(v[:, 2]); k = int(np.argmax(np.diff(zz))); P.append((f, (mx, float(v[:, 1].min()+.014), float(zz[k]+.40*(zz[k+1]-zz[k])+.001))))      # rests on the lower teeth, in the gap between the rows
-    sc.frame_set(1); return h, e, g, P
+    def zaehne(f): sc.frame_set(f); ev = z.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear(); M_ = np.array(z.matrix_world); return co @ M_[:3, :3].T+M_[:3, 3]
+    co = zaehne(a); I = np.nonzero(co[:, 1] < co[:, 1].min()+.012)[0]; mx = float(np.median(co[I, 0])); I = I[np.abs(co[I, 0]-mx) < .012]; zz = np.sort(co[I, 2]); k = int(np.argmax(np.diff(zz))); m0 = (zz[k]+zz[k+1])/2; ob, un = I[co[I, 2] > m0], I[co[I, 2] < m0]
+    ank = lambda co: .35*co[ob].mean(0)+.65*co[un].mean(0); ab = np.array([mx, co[I, 1].min()+.014, zz[k]+.40*(zz[k+1]-zz[k])+.001])-ank(co)      # fixed teeth points carry the gum: no jumping
+    for f in range(a, b+1): P.append((f, tuple(float(q) for q in ank(zaehne(f))+ab)))
+    print('zahnluecke', [(f, round(1000*p[1]), round(1000*p[2])) for f, p in P]); sc.frame_set(1); return h, e, g, P
 def s1(t):          # Lena laughs with the gum in her mouth -> cut into the head: it slips over the tongue into the throat
     import bpy; studio(s=1.2, mitte=(0, 0, 1.1), key=.42, kante=.6, fuell=.62); klasse(); schulbank(); c = t.wort('rutscht')-1
-    h, e, g, P = lena_im_bild(t.N, [(0, 'lacht', 1.5), (t.wort('lachst')+4, 'lacht', 1.75), (t.wort('und'), 'lacht', 1.35), (t.wort('Kaugummi')-1, 'lacht', 1.7)], lambda e: (.05, e[1]-1.2, e[2]), (1, c)); key(g, 'location', P, 'linear'); gesichtslicht(e, .55)
+    h, e, g, P = lena_im_bild(t.N, [(0, 'lacht', 1.5), (t.wort('lachst')+4, 'lacht', 1.6), (t.wort('und'), 'lacht', 1.4), (t.wort('Kaugummi')-1, 'lacht', 1.6)], lambda e: (.05, e[1]-1.2, e[2]), (1, c)); key(g, 'location', P, 'linear'); gesichtslicht(e, .55)
     sicht([o for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE', 'CURVES')], 1, c); O = np.array([40., 0, 0]); alt = set(bpy.context.scene.objects)
     kopf(); r, k = t.wort('rutscht'), t.wort('Hals'); zunge([(c, 'ruhe'), (r+3, 'heben'), (r+9, 'heben'), (k-1, 'schluck'), (k+9, 'schluck'), (k+17, 'ruhe')]); kopf_kleinteile(lambda f: ein(f, k-8, k-2)*(1-ein(f, k+9, k+16)))
     g2 = gummi(.15, 2, h=.07); W = spline([(-.72, .07, -.18), (-.45, .07, -.04), (-.10, .07, -.12), (.22, .07, -.12), (.42, .06, -.50), (.44, .05, -.95), (.42, .04, -1.45), (.42, .04, -2.1)], 200); Z = [(c, 0), (r+3, .06), (r+9, .30), (k, .52), (k+5, .66), (t.N+6, 1.)]
@@ -513,6 +516,9 @@ def s7(t):          # no hold on the slippery film
     schleimfilm(weg, 4.16, 1.66, .20); g = gummi(.66, GB, blass(), h=.05); hh = lambda x: float(_hoehe(np.array(x), np.array(py)))
     def zug(f):
         x = weg(f)[0]; v = (float(fx(f+.5))-float(fx(f-.5))); fall = 1.25*max(0, 1-(f-1)/6.)**1.4; q = .22*math.exp(-max(0, f-7)/5)*cos((f-7)*.95) if f >= 7 else -.08; kl = .05*sin(f*.35)*(f > 14)*(f < gl); g.location = (x, py, hh(x)+.44+fall); g.scale = (1+q*.5+min(.35, v*.5), 1+q*.5, .82*(1-q)-min(.15, v*.2)); g.rotation_euler = (0, -.10+kl+min(.5, v*.55)*.5-.10*sin(f*.25)*(f > ni)*math.exp(-abs(f-ni-7)/6), .25+x*.18)
+    import bpy; nur = bpy.data.collections.new('ohne_film'); [nur.objects.link(o) for o in bpy.context.scene.objects if o.type == 'MESH' and not o.name.startswith('film')]        # lamps do not mirror in the film (burnt white glint)
+    for o in bpy.context.scene.objects:
+        if o.type == 'LIGHT': o.light_linking.receiver_collection = nur
     live(zug); kamera([(1, (-1.0, -7.2, 1.9), (-.75, 0, -.05)), (ni, (-.5, -6.6, 1.5), (-.45, 0, -.02)), (gl, (.1, -6.3, 1.2), (.1, 0, -.02)), (t.N, (1.5, -6.4, 1.3), (1.0, 0, -.05))], 56)
 def s8(t):          # muscle wave pushes it through the pylorus
     studio(s=1.8); a, d = t.wort('schieben'), t.wort('Dünndarm'); W = [(1, -2.3), (a, -1.85), (d-5, -.70), (d, .0), (d+7, 1.15), (t.N+3, 2.9)]; sg = lambda f: float(np.interp(f, *zip(*W))); passage(lambda f: min(sg(f)-1.12, -.32) if f > a-8 else -4, lambda f: ein(f, d-9, d-2)*(1-ein(f, d+4, d+10)))
@@ -566,7 +572,7 @@ def altgummi(m, r, loc, seed):
     o = netz('altgummi', v*r, f[:, ::-1], m); o.location = loc; return o
 def s13(t):         # the only one that sticks: under the desk. finger taps it, camera swings up to Lena
     import bpy, props_hand as PH, motion as Mo; from common import area; studio(s=1.2, mitte=(0, 0, 1.1), key=.42, kante=.6, fuell=.62); klasse(); schulbank(); kl, sb = t.wort('klebt'), t.wort('Schulbank'); c = sb+5
-    h, e, g, P = lena_im_bild(t.N, [(0, 'misstrauisch', 1.), (c, 'geschockt', 1.), (c+7, 'lacht', 1.5)], lambda e: (.05, e[1]-1.2, e[2]), (c, t.N)); key(g, 'location', P, 'linear'); gesichtslicht(e, .55); zu = TISCH[2]-.025; q = np.array([.01, -.735, zu-.004])
-    grau = mat('altgrau', '#e58fa8', .5, relief=.5, korn=170, fleck=.6, fleck_farbe='#c07488'); altgummi(grau, .022, tuple(q), 1); altgummi(mat('altgruen', '#8fc7a0', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#6f8069'), .013, (.046, -.715, zu-.002), 4); altgummi(mat('altrosa', '#b98f96', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#8f6a70'), .012, (-.045, -.762, zu-.002), 3)
-    H = PH.hand({2: tuple(q+(.004, .002, -.012))}, tuple(q+(.05, .085, -.135)), (-.25, -.35, .9), (.1, -.92, -.35), 'R', curl={1: (0, 25, 30, 20), 3: (0, 70, 85, 50), 4: (0, 78, 90, 55), 5: (0, 80, 90, 55)}, who='frau', sleeve='#e8b020'); b = H.rig.location.copy(); T = lambda x, y, z: (b[0]+x, b[1]+y, b[2]+z); key(H.rig, 'location', [(1, T(.012, .02, -.05)), (kl-3, T(.01, .012, -.022)), (kl, T(0, 0, 0)), (kl+3, T(.004, .006, -.016)), (kl+7, T(0, 0, 0)), (kl+10, T(.004, .006, -.014)), (kl+15, T(0, 0, 0)), (sb-4, T(0, 0, 0)), (sb+4, T(.06, .10, -.16))]); l = area((.15, -1.1, .42), tuple(q), .25, 2.2, (1, .96, .9), 'unten'); l.visible_camera = False
+    h, e, g, P = lena_im_bild(t.N, [(0, 'lacht', 1.5)], lambda e: (.05, e[1]-1.2, e[2]), (c, t.N)); key(g, 'location', P, 'linear'); gesichtslicht(e, .55); zu = TISCH[2]-.025; q = np.array([.01, -.735, zu-.004])
+    grau = mat('altgrau', '#efa3bb', .45, relief=.4, korn=170, fleck=.4, fleck_farbe='#d488a0'); altgummi(grau, .029, tuple(q), 2); altgummi(mat('altgruen', '#8fc7a0', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#6f8069'), .013, (.058, -.712, zu-.002), 4); altgummi(mat('altrosa', '#b98f96', .8, relief=.8, korn=130, fleck=.6, fleck_farbe='#8f6a70'), .012, (-.045, -.762, zu-.002), 3)
+    H = PH.hand({2: tuple(q+(.004, .002, -.016))}, tuple(q+(.05, .085, -.135)), (-.25, -.35, .9), (.1, -.92, -.35), 'R', curl={1: (0, 25, 30, 20), 3: (0, 70, 85, 50), 4: (0, 78, 90, 55), 5: (0, 80, 90, 55)}, who='frau', sleeve='#e8b020'); b = H.rig.location.copy(); T = lambda x, y, z: (b[0]+x, b[1]+y, b[2]+z); key(H.rig, 'location', [(1, T(.012, .02, -.05)), (kl-3, T(.01, .012, -.022)), (kl, T(0, 0, 0)), (kl+3, T(.004, .006, -.016)), (kl+7, T(0, 0, 0)), (kl+10, T(.004, .006, -.014)), (kl+15, T(0, 0, 0)), (sb-4, T(0, 0, 0)), (sb+4, T(.06, .10, -.16))]); l = area((.15, -1.1, .42), tuple(q), .25, 2.2, (1, .96, .9), 'unten'); l.visible_camera = False
     m = P[-1][1]; kamera([(1, (.05, -1.02, .565), (.008, -.72, zu-.012)), (kl, (.03, -.99, .575), (.008, -.725, zu-.012)), (sb, (.0, -.985, .59), (.005, -.73, zu-.01)), (c, (.0, -1.12, .80), (0, -.6, .95)), (c+7, (.05, e[1]-.66, m[2]+.02), (0, e[1], m[2]+.04)), (t.N, (.05, e[1]-.52, m[2]+.03), (0, e[1], m[2]+.032))], 62)

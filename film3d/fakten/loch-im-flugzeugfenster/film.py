@@ -21,9 +21,9 @@ def weiss(): return mat('pfeilweiss', '#ffffff', rau=.4, leucht=.75)
 def lackweiss():
     """weisser Rumpf, unter dem Fenster ein blauer und ein schmaler roter Zierstreifen (Objektkoordinate z)"""
     if 'rumpflack' in K._M: return K._M['rumpflack']
-    m = mat('rumpflack', '#dfe7ee', rau=.24, lack=.8); nt = m.node_tree; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = -5; mr.inputs[2].default_value = 5; c = nt.nodes.new('ShaderNodeValToRGB'); r = c.color_ramp; r.interpolation = 'CONSTANT'; u = lambda z: (z+5)/10
-    r.elements[0].position = 0; r.elements[0].color = (*rgb('#1766c4'), 1); r.elements[1].position = u(-2.42); r.elements[1].color = (*rgb('#dfe7ee'), 1)
-    for z, h in ((-2.36, '#e23a2e'), (-2.24, '#dfe7ee')): e = r.elements.new(u(z)); e.color = (*rgb(h), 1)
+    m = mat('rumpflack', '#b4cbdf', rau=.24, lack=.8); nt = m.node_tree; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value = -5; mr.inputs[2].default_value = 5; c = nt.nodes.new('ShaderNodeValToRGB'); r = c.color_ramp; r.interpolation = 'CONSTANT'; u = lambda z: (z+5)/10
+    r.elements[0].position = 0; r.elements[0].color = (*rgb('#1766c4'), 1); r.elements[1].position = u(-2.42); r.elements[1].color = (*rgb('#b4cbdf'), 1)
+    for z, h in ((-2.36, '#e23a2e'), (-2.24, '#b4cbdf')): e = r.elements.new(u(z)); e.color = (*rgb(h), 1)
     L = nt.links.new; L(tc.outputs['Object'], sp.inputs[0]); L(sp.outputs['Z'], mr.inputs[0]); L(mr.outputs[0], c.inputs[0]); L(c.outputs[0], p.inputs['Base Color']); return m
 def innenplastik(): return mat('innenplastik', '#f1efe9', rau=.42, lack=.1, relief=.05, korn=30)
 def wolle(): return mat('wolle', '#ffcf5c', rau=.95, relief=1., korn=9, fleck=.55, fleck_farbe='#e8a02e')
@@ -87,7 +87,8 @@ def biegen(o, paare, art='weich'):
         for f, v in paare: c.location.x = x0+v*g; c.keyframe_insert('location', index=0, frame=f)
         kv += kurven(c)
     for c in kv:
-        for q in c.keyframe_points: q.interpolation = ip; q.easing = ea
+        P = list(c.keyframe_points)
+        for q, w in zip(P, P[1:]+P[-1:]): q.interpolation = ip if abs(q.co.y-w.co.y) > 1e-6 else 'LINEAR'; q.easing = ea          # gleiche Werte: Ruhe (elastisch wuerde sonst schwingen)
 def verschmelzen(teile, m, name='teile'):
     """viele kleine (V, F) zu einem Netz"""
     V, F = [], []
@@ -336,20 +337,22 @@ def sitzplatz(t, kopf, seite=((1, .062),)):
     F0 = -.322; key(hf, 'location', [(f, (F0-.13*d, float(np.interp(f, *zip(*seite))), .962)) for f, d in kopf]); key(hf, 'rotation_euler', [(f, (0, .13-.13*d, 0)) for f, d in kopf])
     Mo.idle(h, 0, t.N+2, seed=2, amount=.6); licht((1.5, -.42, ZF+.30), (-.12, 0, ZF), .40, 26, (1, .97, .92)); licht((-.09, -.24, ZF+.24), (-.24, .02, ZF), .16, 2.4, (1, .95, .88)); licht((-.45, .35, 2.25), (-.25, 0, ZF+.1), .3, 4, (.92, .96, 1))
     return h, Mo
-def schwaden(t, seed=1, n=5):
-    """Wolkenfetzen, die zwischen Kamera und Rumpf nach links vorbeiziehen"""
-    g = random.Random(seed)
-    for i in range(n): p, s = fleck('schwade', (0, 0), (.30*g.uniform(.8, 1.5), .06*g.uniform(.7, 1.4)), .55, .16+.05*i, 7); z = ZF+(-.21-.03*g.random() if i % 2 else .20+.03*g.random()); f0 = -10+i*22+g.randint(-4, 4); key(p, 'location', [(f0, (.16+.05*i, 1.1, z)), (f0+26, (.16+.05*i, -1.1, z))], 'linear')
-KAM = [((1.02, -.10, ZF+.03), (0, 0, ZF-.060)), ((.94, -.07, ZF+.02), (0, 0, ZF-.056))]
+def schwaden(t, seed=1):
+    """Wolkenfetzen, die zwischen Kamera und Rumpf schnell nach links vorbeiziehen: oben und unten dicht, vor dem Gesicht nur ein Hauch"""
+    g = random.Random(seed); f0 = -14; i = 0
+    while f0 < t.N:
+        lage = (-.215, .20, -.17, .0)[i % 4]; k = (.95, .8, .85, .28)[i % 4]; p, s = fleck('schwade', (0, 0), (.24*g.uniform(.9, 1.5), .055*g.uniform(.9, 1.4)), k, 0, 9); x = .10+.035*(i % 3); z = ZF+lage+g.uniform(-.02, .02); d = g.randint(13, 18)
+        key(p, 'location', [(f0, (x, .62, z)), (f0+d, (x, -.62, z))], 'linear'); key(p, 'hide_render', [(f0-1, True), (f0, False), (f0+d, True)], 'ruck'); f0 += g.randint(6, 10); i += 1
+KAM = [((.90, -.13, ZF+.03), (0, 0, ZF-.050)), ((.80, -.07, ZF+.02), (0, 0, ZF-.044))]
 def s1(t):          # Stirn an die Scheibe, dann der Blick auf das Loch
-    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, l = t.wort('Stirn'), t.wort('Loch'); h, Mo = sitzplatz(t, [(1, .50), (5, .45), (a, 0), (a+4, .08), (a+8, 0), (t.N, 0)])
+    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, l = t.wort('Stirn'), t.wort('Loch'); h, Mo = sitzplatz(t, [(-6, .80), (a-1, 0), (a+3, .10), (a+7, 0), (t.N, 0)])
     Mo.set_pose(h, 'steht', 0, head=(4, 0, 0)); Mo.set_pose(h, 'steht', a-9, head=(8, 0, 0), blend=9); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'neutral', a+3); Mo.emotion(h, 'geschockt', l-3, 1.25, blend=5)
     Mo.look(h, (3, -.4, ZF+.05), 0, head=0); Mo.look(h, (3, .5, ZF+.05), 40, head=0); Mo.look(h, (.12, .0, ZF-.10), l-10, head=0)
     p, s = fleck('hauch', (0, ZF-.075), (.055, .040), 0, -.058); knoten(s, [(1, 0), (a+2, 0), (a+10, .55), (a+26, .25), (a+36, .55), (a+54, .2), (l-2, .4), (t.N, .15)])
     q, s2_ = fleck('druck', (0, ZF+.050), (.036, .019), 0, -.057, 5, '#ffe3d2'); knoten(s2_, [(1, 0), (a-1, 0), (a+1, .5), (t.N, .5)]); schwaden(t)
     kamera([(1, *KAM[0]), (l-3, *KAM[1]), (l+9, (.42, -.05, ZF-.075), (0, 0, ZF-.118)), (t.N, (.40, -.045, ZF-.08), (0, 0, ZF-.118))], 62)
 def s11(t):         # fettiger Stirnabdruck, Ekel, Schulterzucken, wieder nach vorn (= Anfang von s1)
-    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, n = t.wort('Stirnabdruck'), t.wort('nicht'); h, Mo = sitzplatz(t, [(1, .25), (a, .25), (a+8, .75), (n, .75), (t.N, .50)], ((1, -.012), (n, -.012), (t.N, .062)))
+    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, n = t.wort('Stirnabdruck'), t.wort('nicht'); h, Mo = sitzplatz(t, [(1, .25), (a, .25), (a+8, .75), (n, .75), (t.N, .58)], ((1, -.012), (n, -.012), (t.N, .062)))
     Mo.set_pose(h, 'steht', 0, head=(4, 0, 0)); Mo.set_pose(h, 'achselzucken', n-14, blend=8); Mo.set_pose(h, 'steht', n+8, head=(4, 0, 0), blend=10); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', 4); Mo.emotion(h, 'geschockt', a+2, 1.2); Mo.emotion(h, 'genervt', a+20); Mo.emotion(h, 'freundlich', n+4)
     Mo.look(h, (.02, .05, ZF+.06), 0, head=.3); Mo.look(h, (3, -.4, ZF+.05), n+6, head=0)
     for nm, mi, gr, k in (('abdruck', (.050, ZF+.070), (.054, .038), 1.), ('nase', (.050, ZF+.018), (.013, .019), .9)):       # Stirn und Nase des Vorgaengers

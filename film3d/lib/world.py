@@ -105,9 +105,9 @@ class MB:
         if rot is not None: P = P @ np.asarray(rot).T
         self.raw(P+np.asarray(c, float), F, mat, np.concatenate(uv), False, glow)
     def bb(self, u0, u1, v0, v1, w0, w1, mat, **k): self.box(((u0+u1)/2, (v0+v1)/2, (w0+w1)/2), (abs(u1-u0), abs(v1-v0), abs(w1-w0)), mat, **k)
-    def tube(self, path, r, mat, n=8, glow=None, caps=True):
+    def tube(self, path, r, mat, n=8, glow=None, caps=True, ref=None):
         P = np.asarray(path, float); r = np.broadcast_to(r, len(P)); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)+1e-12
-        ref = np.array([0, 0, 1.]) if abs(T[:, 2]).mean() < .8 else np.array([1., 0, 0]); a = np.cross(T, ref); a /= np.linalg.norm(a, axis=1, keepdims=True)+1e-12; b = np.cross(T, a)
+        ref = np.asarray(ref, float) if ref is not None else np.array([0, 0, 1.]) if abs(T[:, 2]).mean() < .8 else np.array([1., 0, 0]); a = np.cross(T, ref); a /= np.linalg.norm(a, axis=1, keepdims=True)+1e-12; b = np.cross(T, a)
         th = np.linspace(0, 2*np.pi, n+1); Q = P[:, None]+r[:, None, None]*(np.cos(th)[None, :, None]*a[:, None]+np.sin(th)[None, :, None]*b[:, None])
         L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); uv = np.stack(np.broadcast_arrays(L[:, None], th[None]*max(r.max(), .01)), -1)
         self.grid(Q, mat, uv, True, None if glow is None else np.broadcast_to(glow, Q.shape))
