@@ -108,7 +108,9 @@ def shot_frames(e, s, strict=False):
         if seq: bg = moving(f)
         im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
         if layers:
-            l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp, hy*1.25, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); im = im*(1-al)+l[..., :3]
+            l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp, hy*1.25, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); q = l[..., :3]
+            if s.get('figur'): g, wm = s['figur']; q = 255*al*(np.clip(q/np.maximum(al*255, 1), 0, 1))**(1/g)*np.float32([1-wm, 1, 1+wm*.6])          # shot["figur"] = [brightness, warmth]: like grade, but only the people
+            im = im*(1-al)+q
         if s.get('grade') and s['grade'][0] < 1000:          # shot["grade"] = [brightness, warmth], e.g. [1.4, .12]: lifts the finished picture without a new render
             g, wm = s['grade']; im = 255*(np.clip(im, 0, 255)/255)**(1/g)*np.float32([1-wm, 1, 1+wm*.6])
         im = np.clip(im, 0, 255); sm = cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(sm-190, 0, 65), (0, 0), 9), (OW, OH)); im = im+bl*.35

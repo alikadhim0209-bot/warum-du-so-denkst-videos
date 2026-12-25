@@ -259,7 +259,11 @@
      "secs": 3.0
     }
    ],
-   "note": "Der Mann zum Zettel: erwachsen, steht ratlos vor dem Supermarktregal und schaut auf die Fotos. Widerspruch: So einer leitet ein Lager?"
+   "note": "Der Mann zum Zettel: erwachsen, steht ratlos vor dem Supermarktregal und schaut auf die Fotos. Widerspruch: So einer leitet ein Lager?",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s3",
@@ -580,7 +584,11 @@
     }
    ],
    "sfx": [],
-   "note": "Derselbe Mann, völlig verwandelt: aufrecht, sicher, sagt Regal, Fach und Stückzahl ohne Nachdenken. Auf einen Zettel schaut er dabei nicht."
+   "note": "Derselbe Mann, völlig verwandelt: aufrecht, sicher, sagt Regal, Fach und Stückzahl ohne Nachdenken. Auf einen Zettel schaut er dabei nicht.",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s11",
@@ -619,7 +627,11 @@
     }
    ],
    "sfx": [],
-   "note": "Karim telefoniert weiter und weiß sogar, was am Montag fehlen wird. Hinter ihm steht Lena und hört jedes Wort."
+   "note": "Karim telefoniert weiter und weiß sogar, was am Montag fehlen wird. Hinter ihm steht Lena und hört jedes Wort.",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s12",
@@ -655,7 +667,11 @@
     }
    ],
    "note": "Lena hat verstanden: Er kann es. Ihr Blick bleibt ruhig auf seinem Hinterkopf.",
-   "partner": "kunde"
+   "partner": "kunde",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s13",
@@ -730,6 +746,10 @@
     ],
     0.5,
     4.0
+   ],
+   "figur": [
+    0.8,
+    0.05
    ]
   },
   {
@@ -809,7 +829,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena hält ihm das leere Blatt hin. Ruhig, nicht böse. Ab jetzt ist er dran."
+   "note": "Lena hält ihm das leere Blatt hin. Ruhig, nicht böse. Ab jetzt ist er dran.",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s16",
@@ -1020,7 +1044,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena bekommt den neuen Zettel in die Hand und muss schmunzeln. Was draufklebt, sehen wir noch nicht."
+   "note": "Lena bekommt den neuen Zettel in die Hand und muss schmunzeln. Was draufklebt, sehen wir noch nicht.",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s22",
