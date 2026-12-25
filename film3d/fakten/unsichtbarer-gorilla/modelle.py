@@ -71,7 +71,7 @@ class Gorilla:
         def pelz(name, form, e, versatz=(0, 0, 0), k=.12, lang=.105, frei=None, ton=None, seed=1):
             v, t = _teil(name, form, k); v = v-np.array(versatz, 'f4'); an(kern._mesh(name, v, t, haut), e); an(fell(v, t, name+'_fell', dichte, lang, frei, ton, seed), e)
         gl = lambda x, a, b: np.clip((x-a)/(b-a), 0, 1)
-        pelz('rumpf', RUMPF, ru, (0, 0, .5), .16, .115, None, lambda P: .62*gl(-P[:, 1], .10, .30)*gl(.62-np.abs(P[:, 2]-.36)*1.35, 0, .3)*gl(.42-np.abs(P[:, 0]), 0, .18)+.75*gl(P[:, 1], .12, .32)*gl(P[:, 2], .05, .3), 1)
+        pelz('rumpf', RUMPF, ru, (0, 0, .5), .16, .115, None, lambda P: .34*gl(-P[:, 1], .10, .30)*gl(.62-np.abs(P[:, 2]-.36)*1.35, 0, .3)*gl(.42-np.abs(P[:, 0]), 0, .18)+.5*gl(P[:, 1], .12, .32)*gl(P[:, 2], .05, .3), 1)
         ko = leer('kopf', (0, -.03, 1.06), ru); vg, tg = _teil('gesicht', GESICHT, .07, .014)
         def frei(P):                                      # no fur on the felt face, shorter around it
             e = np.min([np.linalg.norm((P-np.array(c))/np.array(r), axis=1) for c, r in GESICHT], 0); aug = P[:, 2] > .30; return np.where(aug, np.clip((e-.9)/.25, 0, 1)*.75+.2*(e > .95), np.clip((e-1.02)/.45, 0, 1))
