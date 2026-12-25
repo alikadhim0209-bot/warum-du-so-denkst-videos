@@ -29,3 +29,10 @@ if ANSICHT == 'a':
     # Folge 10, Teil C, Kapitel 15: wie 'ueber', aber mit Mamas ganzem Kopf; und die Kuechenzeile mit dem Wasserkocher (Requisite) nah
     Q(_S, 'e10c_ueber', ((.12, -.62, 1.46), (2.1, .72, .98), 29), ((.22, -.6, 1.46), (2.1, .72, .98), 29), puppen=_p)
     Q(_S, 'e10c_kocher', ((-.05, .5, 1.42), (.86, 2.15, 1.08), 34), ((.03, .62, 1.41), (.86, 2.15, 1.08), 34))
+# ---------- Folge 9, Teil A, Kapitel armlehne ----------
+if ANSICHT == 'a':
+    Q(_S, 'e9a_tuer', ((-.15, -.5, 1.4), (1.72, 2.5, 1.12), 28), ((.1, -.1, 1.42), (1.72, 2.5, 1.14), 28))        # Tuer, Wiebke zieht den Kopf ein
+    Q(_S, 'e9a_fenster', ((1.0, -.75, 1.45), (-.6, 1.75, 1.35), 29), ((.75, -.55, 1.45), (-.6, 1.75, 1.37), 29))   # Papa am Fenster
+    Q(_S, 'e9a_bett', ((-.75, -2.7, 1.2), (.62, 0, .66), 28), ((-.6, -2.45, 1.15), (.62, 0, .66), 28))            # Entenbett vorn, dahinter der Tisch mit DU und Wiebke
+    Q(_S, 'e9a_brust', ((1.75, -.55, 1.4), (2.3, 1.32, 1.3), 32), ((1.82, -.4, 1.4), (2.3, 1.32, 1.31), 32))       # Wiebke halbnah ueber den Tisch
+    Q(_S, 'e9a_prof', ((1.2, -2.35, 1.42), (1.5, .8, 1.17), 28), ((1.45, -2.2, 1.42), (1.52, .8, 1.18), 28))       # Tisch von der Seite: DU links im Profil, Wiebke dahinter

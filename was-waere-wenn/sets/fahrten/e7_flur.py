@@ -18,4 +18,12 @@ def _weg(v):
 F = {'spiegel': ([((-3.08, -.75, 1.55), (.6, .75, 1.12), 25), ((-3.0, -.72, 1.54), (.6, .75, 1.12), 25)], _leute, {'vorher': _weg(True), 'nachher': _weg(False)}),
      'reihe': ([((-1.7, -2.5, 1.4), (-1.4, .2, 1.1), 28), ((-.2, -2.55, 1.38), (.1, .2, 1.05), 28), ((1.3, -2.5, 1.35), (1.6, .2, .95), 28)], _leute),
      'zurueck': ([((2.8, -1.35, 1.6), (-1.5, .1, 1.15), 28), ((2.5, -1.4, 1.6), (-1.5, .1, 1.15), 28)], _leute[:5])}
+# ---------- Folge 9, Teil A (shots3d/04_kissen.js), ohne Standspiegel: vorn = die Kissenreihe entlang auf DU zu, seite = quer zur Reihe, ganze Figur mit Boden ----------
+# spiegel_e9a: gleiche Kamera wie spiegel; bei allen e9a_-Fahrten steht im Wohnzimmer rechts eine Wand, sonst schaut dort das Gras von draussen durch
+if any(_w.startswith('e9a_') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    box(3.32, 3.5, 0, .05, 3.6, 2.6, mat('#e9a860', .8), .005)
+F['e9a_spiegel'] = (F['spiegel'][0], [], {'vorher': _weg(True), 'nachher': _weg(False)})
+F['e9a_schraeg'] = ([((-2.55, -2.7, 1.75), (.0, .45, .55), 25), ((-2.4, -2.62, 1.7), (.0, .45, .55), 25)], [], {'vorher': _weg(True), 'nachher': _weg(False)})
+F['e9a_vorn'] = ([((-2.95, -.95, 1.5), (-.2, .2, .62), 23), ((-2.8, -.9, 1.45), (-.2, .2, .62), 23)], [], {'vorher': _weg(True), 'nachher': _weg(False)})
+F['e9a_seite'] = ([((-1.6, -2.95, 1.35), (-1.5, .3, .72), 28), ((0, -3.0, 1.35), (.1, .3, .72), 28), ((1.6, -2.95, 1.35), (1.6, .3, .72), 28)], [], {'vorher': _weg(True), 'nachher': _weg(False)})
 fahrten('e7_flur', F)

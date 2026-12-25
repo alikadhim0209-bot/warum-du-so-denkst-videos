@@ -14,6 +14,8 @@ elif WAND:
     F9(_S, 'wand', (-2.5, -1.9, 1.5), (2.2, 1.3, 1.3), 25, .3, 0, _zwei)
 elif FZU:
     F9(_S, 'fensterzu', (1.5, -1.3, 1.4), (-3.4, 1.3, 1.35), 27, .3, 0, [P(DU, -2.95, .35)])
+elif FZ1 or FZ2:   # Zwischenstufen beim Zudruecken, gleiche Kamera wie fenster und fensterzu
+    F9(_S, 'fensterz1' if FZ1 else 'fensterz2', (1.5, -1.3, 1.4), (-3.4, 1.3, 1.35), 27, .3, 0, [P(DU, -2.75, .0)])
 else:
     F9(_S, 'beide', (-1.75, -1.95, 1.4), (-.05, .6, .95), 28, .7, 1, _alle)
     F9(_S, 'du', (-.85, -.75, 1.12), (-.4, .65, 1.05), 27, puppen=_alle)
