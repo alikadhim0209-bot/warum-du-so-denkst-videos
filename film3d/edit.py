@@ -104,11 +104,13 @@ def shot_frames(e, s, strict=False):
             v = f/max(1, N-1) if tc is None else (f/tc if f < tc else (f-tc)/max(1, N-1-tc)); v = v*v*(3-2*v)*.6+v*.4; st = .03*max(0, 1-f/5)**2; zb = dict(rein=1+.10*v, raus=1.11-.10*v, ruhig=1.01+.05*v).get(mv, 1.10)+st; px = px*2.4 if mv in ('links', 'rechts') else 0
             if tc is not None and f >= tc: zb = (1.17+.05*v if mv != 'raus' else 1.22-.05*v)+.03*max(0, 1-(f-tc)/5)**2
         if not ins and tc is not None and f >= tc: zf *= 1.13; zb *= 1.13
+        nx = ny = 0; ng = s.get('naeher')          # shot["naeher"] = {line, word, faktor, mitte: [x, y]}: cut to a closer framing on this word, also in a wide shot; mitte = picture point (0..1) that becomes the centre
+        if ng and f >= round(e['T']['lines'][ng['line']]['words'][ng.get('word', 0)]['start']*FPS)-f0: nk = ng.get('faktor', 1.3); zf *= nk; zb *= nk; nx, ny = (.5-ng.get('mitte', [.5, .42])[0])*OW*nk, (.42-ng.get('mitte', [.5, .42])[1])*OH*nk
         hx = 2.6*math.sin(tt*1.1+ph[1])+1.5*math.sin(tt*2.3+ph[2]); hy = 2.2*math.sin(tt*.9+ph[3])+1.4*math.sin(tt*2.0+ph[4])
         if seq: bg = moving(f)
-        im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
+        im = warp(bg, base*zb, hx+px*17*amp+nx, hy+ny, cv2.INTER_CUBIC)
         if layers:
-            l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp, hy*1.25, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); q = l[..., :3]
+            l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp+nx, hy*1.25+ny, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); q = l[..., :3]
             if s.get('figur'): g, wm = s['figur']; q = 255*al*(np.clip(q/np.maximum(al*255, 1), 0, 1))**(1/g)*np.float32([1-wm, 1, 1+wm*.6])          # shot["figur"] = [brightness, warmth]: like grade, but only the people
             im = im*(1-al)+q
         if s.get('grade') and s['grade'][0] < 1000:          # shot["grade"] = [brightness, warmth], e.g. [1.4, .12]: lifts the finished picture without a new render
