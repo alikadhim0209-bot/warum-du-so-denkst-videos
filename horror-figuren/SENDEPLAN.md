@@ -45,4 +45,13 @@ Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fert
 
 Abstand halten: tunnel, nachtwache und stausee haben alle einen falschen freundlichen Helfer; „Menge: null“ ähnelt tunnel, „Standort“ ähnelt stausee.
 
-**Station vier, Stand 25.12.:** Fassung 43d18b29 geprüft und besser als die eingeplante. Letzte drei Stellen (Telefon, Kopfbewegung) bis 30.12. abends, dann einmal neu schneiden und alle fünf Einträge tauschen. Kommt nichts mehr, 43d18b29 nehmen.
+## Offene Punkte, Stand 25.12. früh
+
+**Noch bei Metricool zu tauschen (Dateien fertig, Metricool verlangt eine Freigabe durch den Nutzer):** gleiche Texte und Zeiten, nur `media` neu.
+| Film | Einträge | Datei-Commit |
+|---|---|---|
+| Sie schläft doch neben dir | 485090845 | 49e8018cf26abe34d05cdee2b117f7fc605d5e26 |
+| Klassentreffen T1, T2, T3, ganz YouTube, ganz TikTok | 485056834, 485056978, 485057125, 485057231, 485057308 | 58682beba5a2bf0438fd1b01a77541557e57e64e |
+| Station vier T1, T2, T3, ganz YouTube, TikTok-Fassung | 485059628, 485059734, 485059860, 485060033, 485060166 | 58682beba5a2bf0438fd1b01a77541557e57e64e |
+
+**In letzter Runde:** Frisch geflochten (bis 28.12. abends), Drei Personen und Der Fotoautomat (bis 30.12. abends), Grab zwölf (bis 31.12. abends). Fundlisten in `pruefung/`. Danach prüfen, dem Nutzer schicken, einplanen.
