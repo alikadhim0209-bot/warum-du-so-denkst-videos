@@ -606,3 +606,11 @@ def s11(t):         # the important message: a thumb. Ends in the first picture
     for f, v in ((1, 32), (cut-1, 32), (cut, 48), (t.N, 48)): d_.lens = v; d_.keyframe_insert('lens', frame=f)
     for c in kurven(d_):
         for k in c.keyframe_points: k.interpolation = 'CONSTANT'
+if __import__('os').environ.get('PRUEFEN'):          # PRUEFEN=1 python3 fakten/haende.py ..: the hand checker skips meshes hidden in the viewport, person() hides them for speed
+    def _offen(g):
+        def neu(t):
+            r = g(t)
+            for o in __import__('bpy').data.objects: o.hide_viewport = False
+            return r
+        return neu
+    for _n in ('s1', 's2', 's9', 's10', 's11'): globals()[_n] = _offen(globals()[_n])
