@@ -324,7 +324,7 @@ PHONE = import_h((4, 5, 6, 8), (10, 13, 15), 12, (.8, 1., .8))
 AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(.20, .12, .97), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
 WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.35, -.10, .93), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
 def telefon(t, h, Mo, seed=1, laut=None):
-    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 20, 0), offset=(.018, .007, .026), fingers=False); return g
+    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 20, 0), offset=(.018, -.001, .026), fingers=False); return g
 def schallringe(quelle, richtung, f0, f1, alle=6, dauer=16, r=(.03, .15), weite=.26, dick=.045):
     """rings in metres that leave a small loudspeaker; quelle(f) -> point"""
     from mathutils import Vector; m = glanz('schall', BLAU, .85, rau=.2); d = A_(*richtung); d /= np.linalg.norm(d); j = f0
