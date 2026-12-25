@@ -282,7 +282,10 @@
     }
    ],
    "sfx": [],
-   "note": "Rückblende: derselbe Gang im Abendlicht. Karim steht allein zwischen vollen Regalen, noch ohne Fotozettel."
+   "note": "Rückblende: derselbe Gang im Abendlicht. Karim steht allein zwischen vollen Regalen, noch ohne Fotozettel.",
+   "focus": "karim",
+   "size": "halbtotal",
+   "angle": "links"
   },
   {
    "id": "s4",

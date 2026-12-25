@@ -69,7 +69,9 @@ def prop(p):
     if k == 'paket' and d.get('aufschrift'):
         t = d['aufschrift']
         if 'klein' in str(d.get('form', '')):
-            b = props.MB(1); m = props.pbr('papierpack', '#f4f1e8', .6, bump=.3); props.slab(b, .098, .150, .062, .006, .005, props.imgmat(_png('pack', t, lambda: _box_label(t, (70, 110, 170)))), m, m, c=(0, 0, .075)); return props.done(b, 'ware', (0, 0, .055))
+            b = props.MB(1); m = props.pbr('papierpack', '#f4f1e8', .6, bump=.3); im = props.imgmat(_png('pack', t, lambda: _box_label(t, (70, 110, 170)))); props.slab(b, .098, .150, .062, .006, .005, m, m, m, c=(0, 0, .075))
+            for r, w, q in ((0, .088, .0315), (180, .088, .0315), (90, .052, .0495), (-90, .052, .0495)): R = props.rz(r); props.plane_img(b, w, .138, .003, im, tuple(R @ props.np.array((0, -q, 0))+props.np.array((0, 0, .075))), R)
+            return props.done(b, 'ware', (0, 0, .055))
         d = dict(an=t, strasse='', ort='')
     if k == 'papier' and d.get('size', 'a4') not in props.SIZES: d.pop('size')
     if k == 'papier' and 'size' not in d and g: d['size'] = dict(karte='karte', notiz='karte', zettel='a5').get(g['kind'], 'a4')
