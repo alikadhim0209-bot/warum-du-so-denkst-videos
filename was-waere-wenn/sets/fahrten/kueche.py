@@ -90,3 +90,7 @@ if ANSICHT == 'a' and any(_w.startswith('n') for _w in sys.argv[sys.argv.index('
         fahrt('kueche', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
     N('n1', ((1.2, -1.75, 1.2), (1.95, .95, .92), 29), ((1.45, -1.45, 1.14), (1.96, .95, .92), 29))      # Esstisch von vorn
     N('n2', ((2.75, -1.55, 1.32), (.7, 1.25, 1.02), 28), ((2.45, -1.5, 1.28), (.7, 1.25, 1.02), 28))     # Gegenseite, Kuechenzeile
+# ---------- Folge 9, Teil A (ep09-schatten/shots3d/02_frueh.js): Ofen nah, nur Entwurf ohne Flicken ----------
+if ANSICHT == 'a' and any(_w.startswith('a_') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    fahrt('kueche', 'a_ofen', [{'pos': (-.75, .25, .95), 'ziel': (-1.6, 1.85, .55), 'linse': 30}, {'pos': (-.85, .42, .92), 'ziel': (-1.6, 1.85, .55), 'linse': 30}], **{'flicken': 2 if '--final' in sys.argv else 0})
+    fahrt('kueche', 'a_tresen', [{'pos': (.3, -.75, 1.3), 'ziel': (.8, 2.0, .92), 'linse': 30}, {'pos': (.36, -.45, 1.28), 'ziel': (.8, 2.0, .92), 'linse': 30}], **{'flicken': 2 if '--final' in sys.argv else 0})   # Arbeitsplatte rechts: der Pfeffer steht jetzt dort
