@@ -285,6 +285,8 @@ def wand(x0, x1, eng, weit, mitte=ZC, nx=110, xm=0., halb=True):
     for s in (1, -1):
         for a, b, m in ((0., .13, mat('intima', '#ffd9c2', .3, lack=.6)), (.13, .74, mat('media', '#b81d2a', .32, sss=.15, sss_r=.03, lack=.5, relief=.5, korn=16, fleck=.4)), (.74, 1.02, mat('adventitia', '#f2a9a0', .4, lack=.4, relief=.4, korn=14))): netz_(lambda x, v, ri, ro, s=s, a=a, b=b: (x, -.012, mitte(x)+s*(ri+(ro-ri)*(a+(b-a)*v))), 5, m)
     netz_(lambda x, v, ri, ro: (x, falte(x, math.pi*v, ri, ro)*math.sin(math.pi*v), mitte(x)+falte(x, math.pi*v, ri, ro)*math.cos(math.pi*v)), 72, mat('lumen', '#e0404a', .16, sss=.2, sss_r=.04, lack=.9, relief=.12, korn=9)); return alle
+def blutzelle(m):
+    return dreh([(0, -.030), (.045, -.036), (.085, -.050), (.115, -.046), (.130, -.022), (.133, 0), (.130, .022), (.115, .046), (.085, .050), (.045, .036), (0, .030)], m, 28, 'zelle')
 def zellstrom(n, lage, radius, x0, x1, m, seed=3, gr=1., N=60):
     """red blood cells: lage(f) = way run until frame f, radius(f) = free radius"""
     rng = random.Random(seed); me = blutzelle(m).data; import bpy; bpy.data.objects.remove(bpy.data.objects['zelle']); L_ = x1-x0
