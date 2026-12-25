@@ -44,3 +44,5 @@ Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fert
 | Station vier ganz YouTube / TikTok (Tempo 1,03) | 485060033 / 485060166 | -3484352609457648637 / -6187670989658043852 |
 
 Abstand halten: tunnel, nachtwache und stausee haben alle einen falschen freundlichen Helfer; „Menge: null“ ähnelt tunnel, „Standort“ ähnelt stausee.
+
+**Station vier, Stand 25.12.:** Fassung 43d18b29 geprüft und besser als die eingeplante. Letzte drei Stellen (Telefon, Kopfbewegung) bis 30.12. abends, dann einmal neu schneiden und alle fünf Einträge tauschen. Kommt nichts mehr, 43d18b29 nehmen.
