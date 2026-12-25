@@ -320,7 +320,7 @@ def person(t, wer, seed=1, outfit='drinnen', pose='steht', loc=(0, 0), dreh=0., 
         Mo._face = neu
     h.zu = zu; Mo.idle(h, 0, t.N, seed=seed, blinks=blinks and zu is None); return h, Mo, eyes(h)
 import_h = lambda c, th=(10, 12, 14), tin=22, j=(.8, 1.05, .7): dict(curl=c, thumb=th, thumb_in=tin, joints=j, spread=0)
-PHONE = import_h((4, 5, 6, 8), (8, 10, 12), 10, (.8, 1., .8))
+PHONE = import_h((4, 5, 6, 8), (10, 14, 18), 26, (.8, 1., .8))
 AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(-.12, .12, .98), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
 WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.10, -.10, .98), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
 def telefon(t, h, Mo, seed=1, laut=None):
