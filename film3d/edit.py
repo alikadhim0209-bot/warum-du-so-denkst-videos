@@ -122,7 +122,10 @@ def captions(e):
     """groups of 1-3 words: [(start, end, text, who)]"""
     G = []
     for l in e['lines']:
-        w = e['T']['lines'][l['id']]['words']; cur = []
+        w = []; cur = []
+        for q in e['T']['lines'][l['id']]['words']:          # a lone "…" or dash stays with the word before it
+            if w and not re.search(r'\w', q['word']): w[-1] = dict(w[-1], word=w[-1]['word']+q['word'], end=q['end'])
+            else: w.append(q)
         for i, q in enumerate(w):
             cur.append(q); tx = ' '.join(z['word'] for z in cur); last = i == len(w)-1
             if last or len(cur) == 3 or len(tx) > 13 or re.search(r'[.,!?:…]$', q['word']) or len(tx)+len(w[i+1]['word']) > 17: G.append([cur[0]['start'], q['end'], tx, l['who']]); cur = []
