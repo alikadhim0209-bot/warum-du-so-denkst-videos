@@ -209,16 +209,16 @@
    "note": "Mann im Anzug zeigt empört auf den ruhigen Mann gegenüber. Offene, fast leere Keksdose zwischen beiden. Streit um Kekse, sofort klar.",
    "kamera": [
     [
-     -1.5,
-     -1.4,
-     1.42
+     -1.6,
+     -1.6,
+     1.5
     ],
     [
+     -0.08,
      0,
-     0,
-     1.02
+     1.0
     ],
-    1.95,
+    2.45,
     4.0
    ]
   },
@@ -326,7 +326,8 @@
     ],
     3.6,
     8.0
-   ]
+   ],
+   "licht": 1
   },
   {
    "id": "s4",
@@ -376,7 +377,8 @@
        "line": "l5",
        "word": 4,
        "look": "hand",
-       "emotion": "schmunzelt"
+       "emotion": "schmunzelt",
+       "pose": "reicht"
       }
      ],
      "props": [
@@ -396,7 +398,21 @@
     }
    ],
    "sfx": [],
-   "note": "Karim nickt freundlich und greift ruhig zur Dose, als wäre es das Normalste der Welt."
+   "note": "Karim nickt freundlich und greift ruhig zur Dose, als wäre es das Normalste der Welt.",
+   "kamera": [
+    [
+     0.55,
+     -1.0,
+     1.5
+    ],
+    [
+     -0.3,
+     0,
+     1.0
+    ],
+    1.25,
+    4.0
+   ]
   },
   {
    "id": "s6",
@@ -467,6 +483,11 @@
      "beats": [
       {
        "line": "l8",
+       "word": 1,
+       "pose": "reicht"
+      },
+      {
+       "line": "l8",
        "word": 5,
        "emotion": "ueberheblich",
        "look": "karim"
@@ -489,7 +510,21 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor nimmt sich betont langsam einen Keks und lässt Karim dabei nicht aus den Augen: Duell ohne Worte."
+   "note": "Viktor nimmt sich betont langsam einen Keks und lässt Karim dabei nicht aus den Augen: Duell ohne Worte.",
+   "kamera": [
+    [
+     -0.55,
+     -1.0,
+     1.5
+    ],
+    [
+     0.3,
+     0,
+     1.0
+    ],
+    1.25,
+    4.0
+   ]
   },
   {
    "id": "s8",
@@ -639,12 +674,27 @@
       "data": {
        "kekse": 0.5,
        "deckel": false
-      }
+      },
+      "als": "paket"
      }
     }
    ],
    "sfx": [],
-   "note": "Karim hält Viktor herzlich die Dose mit der Kekshälfte hin."
+   "note": "Karim hält Viktor herzlich die Dose mit der Kekshälfte hin.",
+   "kamera": [
+    [
+     0.55,
+     -1.0,
+     1.5
+    ],
+    [
+     -0.3,
+     0,
+     1.0
+    ],
+    1.25,
+    4.0
+   ]
   },
   {
    "id": "s12",
@@ -762,11 +812,11 @@
      1.45
     ],
     [
-     0.34,
+     0.31,
      0.35,
-     1.12
+     1.1
     ],
-    2.3,
+    2.55,
     4.0
    ]
   },
@@ -1010,7 +1060,8 @@
       "data": {
        "kekse": 4,
        "deckel": false
-      }
+      },
+      "als": "paket"
      },
      "beats": [
       {
@@ -1033,16 +1084,16 @@
    "note": "Spiegelbild von vorhin: Jetzt hält Viktor Karim seine volle Dose hin.",
    "kamera": [
     [
-     -1.5,
-     -1.4,
-     1.42
+     -1.6,
+     -1.6,
+     1.5
     ],
     [
+     -0.08,
      0,
-     0,
-     1.02
+     1.0
     ],
-    1.95,
+    2.45,
     4.0
    ]
   },
@@ -1090,7 +1141,21 @@
      "secs": 0.7
     }
    ],
-   "note": "Viktor liest die Nachricht seiner Frau und muss über sich selbst schmunzeln."
+   "note": "Viktor liest die Nachricht seiner Frau und muss über sich selbst schmunzeln.",
+   "kamera": [
+    [
+     -0.45,
+     -1.0,
+     1.45
+    ],
+    [
+     0.48,
+     0,
+     1.02
+    ],
+    1.15,
+    4.0
+   ]
   },
   {
    "id": "s22",
