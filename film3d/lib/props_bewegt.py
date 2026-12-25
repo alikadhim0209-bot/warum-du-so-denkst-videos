@@ -269,3 +269,15 @@ def _(S, d, rec):
     def set_(f):
         u = max(.02, .62*weich(f, 6, 22)); g = 1-weich(f, 0, 6); im = graphic('strichkalender', n=d.get('striche', 24), voegel=False, letzter=round(u, 3)) if u < .619 else alt; bild(alt, im); l = Vector(G.meta(im)['letzter'])-l1; setze(H, Matrix.Translation((l.x*.297+.008*g, -.012*g, -l.y*.42)))
     return schritte((0, 24, 2)), set_, None
+@bew(Q.HH+'s5', Q.HH+'s20')
+def _(S, d, rec):
+    """the calculator shows its result when it is spoken"""
+    t = 46 if d['_id'].endswith('s5') else 8; vor = Q.neu(d['img'], ergebnis='')
+    def set_(f): bild(d['img'], vor if f < t else d['img']); return f >= t
+    return [0, t-1, t], set_, None
+@bew(Q.HH+'s13')
+def _(S, d, rec):
+    """the note is pulled up out of the menu"""
+    F = fest(gruppe(rec, 'hand')+[o for o in bpy.data.objects if 'bw' in o]); r, u, n = achsen(S)
+    def set_(f): k = 1-aus(f, 0, 24); setze(F, Matrix.Translation(u*(-.045*k)+r*(.012*k)))
+    return schritte((0, 24, 3)), set_, None
