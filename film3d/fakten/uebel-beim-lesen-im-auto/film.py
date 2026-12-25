@@ -394,6 +394,7 @@ def schein(tel, h, N, w=1.1):
 def jonas_faehrt(t, S, u, emo='freundlich'):
     from actors import eyes; j, Mo = person('jonas', t, SITZX, 5); q = eyes(j); fahren(j, Mo, lambda f: 26*S.neigung(u(f+4), 1)/math.radians(1), t.N, lambda f: -4*S.neigung(u(f+5), 1)/math.radians(1)); Mo.emotion(j, emo, 0); Mo.look(j, (q[0], -8, q[2]-.2), 0); return j
 def nah_lena(e): return ((e[0]-.66, e[1]-.86, e[2]+.04), (e[0]+.035, e[1]-.085, e[2]-.105))          # shared by the first and the last picture
+WEIT = ((-2.25, -2.50, 1.66), (.0, -.20, .83))          # the open car with both people: first and last picture
 KURVE1 = dict(amp=3.2, lang=62., v=.62)
 # ================================================================= shots
 def s1(t):          # reading, then the stomach
@@ -401,7 +402,7 @@ def s1(t):          # reading, then the stomach
     n = t.wort('Nachricht'); bl = {k: [(0, 0), (m+15, 0), (m+17, .95), (m+20, .95), (m+23, .0)] for k in ('eye-left-closure', 'eye-right-closure')}; h.extra = bl
     with Mo.batch(h): Mo.attach(h, tel, 'R', 'phone'); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'elend', m-12, blend=8); Mo.emotion(h, 'backen', m, blend=4); Mo.emotion(h, 'uff', m+15, blend=4); Mo.emotion(h, 'backen', m+22, blend=4); Mo.look(h, (e[0]+.03, e[1]-.30, e[2]-.34), 0, head=.25)
     gruen(h, [(1, .12), (n, .2), (m-3, .32), (m+9, 1.)]); backen(h, [(1, 0), (m-1, 0), (m+4, 1.15), (m+12, 1.), (m+17, .15), (m+22, .2), (m+26, 1.2), (t.N, 1.05)]); gesichtslicht(e, .62); A, B = nah_lena(e)
-    kamera([(1, A, B), (m-4, (A[0]+.06, A[1]+.14, A[2]), (B[0], B[1], B[2]+.02)), (m+5, (A[0]+.12, A[1]+.32, A[2]-.01), (B[0]-.02, B[1], B[2]+.055)), (t.N, (A[0]+.14, A[1]+.35, A[2]-.01), (B[0]-.02, B[1], B[2]+.058))], 50); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1), t.N)
+    kamera([(1, *WEIT), (n+2, (WEIT[0][0]+.22, WEIT[0][1]+.26, WEIT[0][2]-.05), (-.05, -.18, .90)), (m+1, (A[0]+.09, A[1]+.26, A[2]), (B[0]-.01, B[1], B[2]+.05)), (t.N, (A[0]+.14, A[1]+.35, A[2]-.01), (B[0]-.02, B[1], B[2]+.058))], 48); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1), t.N)
 def s2(t):          # the driver whistles
     from actors import eyes; S = Strasse(u0=20., **KURVE1); u = wagen(t, S); p = t.wort('pfeift'); nei = lambda f: S.neigung(u(f), 1)/math.radians(1); h, Mo = lena_im_auto(t, S, u); tel = handy(); e = eyes(h); j, _ = person('jonas', t, SITZX, 5); q = eyes(j)
     with Mo.batch(h): Mo.attach(h, tel, 'R', 'phone'); Mo.emotion(h, 'elend', 0); Mo.emotion(h, 'neid', p-6, blend=5); Mo.look(h, (e[0]+.05, e[1]-.3, e[2]-.3), 0, head=.3); Mo.look(h, tuple(q), p-8, head=.75, blend=5)
@@ -531,8 +532,14 @@ def s10(t):         # look up at the road, the green sinks
 def s11(t):         # the important message: a thumb. Ends in the first picture
     from actors import eyes; import bpy; n = t.wort('Nachricht'); d = t.wort('Daumen'); ho = t.wort('hoch'); S0 = Strasse(**KURVE1); S = Strasse(u0=6.-S0.v*t.N, **KURVE1); u = wagen(t, S); cut = ho-2; h, Mo = lena_im_auto(t, S, u); jonas_faehrt(t, S, u); tel = handy('leer'); e = eyes(h)
     with Mo.batch(h): Mo.attach(h, tel, 'R', 'phone'); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'genervt', d, blend=4); Mo.emotion(h, 'backen', ho+5, blend=4); Mo.emotion(h, 'schmunzelt', t.N-5, blend=5); Mo.look(h, (e[0]+.03, e[1]-.30, e[2]-.34), 0, head=.25)
-    gruen(h, [(1, .1), (ho+4, .15), (ho+11, .75), (t.N-8, .6), (t.N, .12)]); backen(h, [(1, 0), (ho+4, 0), (ho+9, 1.15), (t.N-9, 1.), (t.N-1, 0)]); daumen(tel, d); gesichtslicht(e, .62); V = __import__('mathutils').Vector; ort = lambda f: (bpy.context.scene.frame_set(f), bpy.context.view_layer.update(), (tel.matrix_world.translation.copy(), (tel.matrix_world.to_3x3() @ V((0, -1, 0))).normalized()))[2]; p, N_ = ort(1); p2, N2 = ort(cut-1); print('Handy', p, p2); A, B = nah_lena(e)
-    kamera([(1, tuple(p+N_*.185+__import__('mathutils').Vector((.07, 0, .01))), tuple(p)), (d-2, tuple((p+p2)/2+N2*.175+V((.05, 0, .01))), tuple((p+p2)/2)), (cut-1, tuple(p2+N2*.150+V((.02, 0, .0))), tuple(p2+V((0, 0, -.006))))], 50); springen(cut, [(cut, (A[0]+.12, A[1]+.30, A[2]-.01)), (t.N, A)], [(cut, (B[0]-.02, B[1], B[2]+.05)), (t.N, B)]); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1) if f >= cut else 0, t.N, 1); d_ = bpy.data.objects['cam'].data
-    for f, v in ((1, 32), (cut-1, 32), (cut, 50), (t.N, 50)): d_.lens = v; d_.keyframe_insert('lens', frame=f)
+    gruen(h, [(1, .1), (ho+4, .15), (ho+11, .75), (t.N-8, .6), (t.N, .12)]); backen(h, [(1, 0), (ho+4, 0), (ho+9, 1.15), (t.N-9, 1.), (t.N-1, 0)]); daumen(tel, d); gesichtslicht(e, .62); V = __import__('mathutils').Vector; ort = lambda f: (bpy.context.scene.frame_set(f), bpy.context.view_layer.update(), (tel.matrix_world.translation.copy(), (tel.matrix_world.to_3x3() @ V((0, -1, 0))).normalized()))[2]; A, B = nah_lena(e)
+    weg = []
+    for f in range(1, cut, 3):          # the camera rides along with the phone and closes in on it
+        p, N_ = ort(f); q_ = w01((f-1)/(cut-2)); weg.append((f, tuple(p+N_*(.192-.032*q_)+V((.07-.05*q_, 0, .01))), tuple(p+V((0, 0, .002-.006*q_)))))
+    p, N_ = ort(cut-1); weg = [w for w in weg if w[0] < cut-1]+[(cut-1, tuple(p+N_*.160+V((.02, 0, .01))), tuple(p+V((0, 0, -.004))))]; kamera(weg, 32); CP, ZP = [], []; c0 = np.array((A[0]+.12, A[1]+.30, A[2]-.01)); z0 = np.array((B[0]-.02, B[1], B[2]+.05)); c1, z1 = map(np.array, WEIT); d0, d1 = np.linalg.norm(c0-z0), np.linalg.norm(c1-z1); r0, r1 = (c0-z0)/d0, (c1-z1)/d1; g0 = ho+7
+    for f in range(cut, t.N+1):          # even pull-back: distance grows by the same factor per frame, Lena drifts evenly to her place at the left
+        q_ = w01((f-g0)/(t.N-g0)); ds = d0*(d1/d0)**q_; r = r0*(1-q_)+r1*q_; z_ = z0+(z1-z0)*q_*ds/d1; ZP.append((f, tuple(z_))); CP.append((f, tuple(z_+r/np.linalg.norm(r)*ds)))
+    springen(cut, CP, ZP); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1) if f >= cut else 0, t.N, 1); d_ = bpy.data.objects['cam'].data
+    for f, v in ((1, 32), (cut-1, 32), (cut, 48), (t.N, 48)): d_.lens = v; d_.keyframe_insert('lens', frame=f)
     for c in kurven(d_):
         for k in c.keyframe_points: k.interpolation = 'CONSTANT'
