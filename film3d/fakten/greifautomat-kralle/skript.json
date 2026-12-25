@@ -1,0 +1,366 @@
+{
+ "slug": "greifautomat-kralle",
+ "kanal": "goat",
+ "title": "Greifautomat: Warum die Kralle so oft loslässt",
+ "question": "Warum rutscht das Kuscheltier immer kurz vor dem Ziel aus der Kralle?",
+ "description": "Bei vielen Greifautomaten stellt der Betreiber ein, wie fest die Kralle zupackt. Ein Blick in die Spule zeigt, warum das Plüschtier so oft wieder herunterfällt. Keine Anlageberatung.",
+ "hashtags": [
+  "#greifautomat",
+  "#technik",
+  "#fakten",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "greifautomat",
+  "greifautomat trick",
+  "kralle",
+  "warum verliert man am greifautomaten",
+  "spule elektromagnet",
+  "kirmes",
+  "3d animation"
+ ],
+ "first_comment": "Ich würde trotzdem noch eine Münze einwerfen, der Fuchs schaut einfach zu lieb. Wie viel hast du schon in so einem Automaten versenkt? Wenn dich das tröstet, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Lässt sie extra los?",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "How Claw Machines Scam You 😠 (EXPLAINED)",
+   "views": 10049413,
+   "url": "https://www.youtube.com/watch?v=6LE6czht4cA"
+  },
+  {
+   "title": "It's not you. Claw machines are rigged.",
+   "views": 10032307,
+   "url": "https://www.youtube.com/watch?v=KnMKCHqXLow"
+  },
+  {
+   "title": "HACK To WIN at a Rigged Claw Machine #shorts",
+   "views": 2475101,
+   "url": "https://www.youtube.com/watch?v=aEgIM-is3vA"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "In der Kralle sitzt eine Spule (Elektromagnet), ihre Kraft hängt von der Spannung ab.",
+   "url": "https://www.neoteo.com/de/greifautomat-trick-kralle-steuerung",
+   "zitat": "Im Inneren befindet sich ein Solenoid, und die Kraft der Kralle ändert sich je nach angelegter Spannung.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Wie fest die Kralle greift, hängt davon ab, wie stark die Spule angesteuert wird.",
+   "url": "https://hackaday.com/2025/01/04/how-crane-games-are-playing-claw-games-with-the-player",
+   "zitat": "The strength of the claw is thus fully dependent on how strongly the solenoid is being driven, which, as [Clive] demonstrates, depends on the voltage and the duty cycle.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Patent: Der Betreiber stellt die Kraft so ein, dass es sich für ihn rechnet.",
+   "url": "https://patents.google.com/patent/US6283475",
+   "zitat": "the equipment operator presets the nominal strength of that solenoid so that the skill level required to win is consistent with the business economics of operating the equipment",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Betriebsanleitung mit zwei Kraftstufen: erst fest beim Zupacken, danach meist schwächer auf dem Weg zum Schacht.",
+   "url": "https://arcade-museum.com/manuals-arcade/F/Fun-Zone-User-Manual-REV-1_00004.pdf",
+   "zitat": "VR1 regelt die Kraft beim ersten Zupacken (meist höhere Spannung), VR2 die Kraft, wenn die Kralle den Preis hält und zum Schacht fährt (meist niedrigere Spannung). (Suchauszug, sinngemäß übersetzt)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Weitere Betriebsanleitung: Greifkraft und Haltekraft einzeln einstellbar, dazu eine Zielquote.",
+   "url": "https://www.betson.com/wp-content/uploads/2023/07/824MAN001-rB-Funzone-II-User-Manual.pdf",
+   "zitat": "Claw Strength Max / Min ... Target % (Suchauszug, Stichworte)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Amerikanische Anleitung (Captain Claw): Voreinstellung nur etwa ein fester Griff auf achtzehn Spieler, zufällig verteilt. Berichtet von ABC News, Anleitung selbst nicht eingesehen.",
+   "url": "https://abcnews.com/blogs/headlines/2012/10/arcade-claw-games-rigged",
+   "zitat": "randomly assign a claw strong enough to grab a toy to only one in every 18 people who play",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Auch ein deutscher Ratgeber (Geräte für zu Hause): Greifkraft bei den meisten einstellbar.",
+   "url": "https://dadslife.de/greifautomat/",
+   "zitat": "Bei den meisten Greifarm-Automaten lässt sich die Greifkraft und damit die Erfolgsrate individuell anpassen.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Rechtslage (nicht im Text): Wer Greifautomaten gewerblich aufstellt, braucht für ein \"anderes Spiel mit Gewinnmöglichkeit\" grundsätzlich eine Erlaubnis.",
+   "url": "https://www.gesetze-im-internet.de/gewo/__33d.html",
+   "zitat": "Wer gewerbsmäßig ein anderes Spiel mit Gewinnmöglichkeit veranstalten will, bedarf der Erlaubnis der zuständigen Behörde.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Rechtslage: Das Verwaltungsgericht Minden stufte im April 2026 einen Greifautomaten im Kiosk im Eilverfahren so ein, er musste weg.",
+   "url": "https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/vg-minden-3l194425-greifautomat-automatenkiosk-mystery-packs-2026-04-29",
+   "zitat": "Kiosk-Betreiber muss Greifautomaten entfernen (Titel des Artikels)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Stromlos hängt der Stab nach unten und die Kralle öffnet sich, unter Strom zieht die Spule ihn hoch (Bauart, Hackaday über ein zerlegtes Gerät).",
+   "url": "https://hackaday.com/2025/01/04/how-crane-games-are-playing-claw-games-with-the-player",
+   "zitat": "they are simply solenoids, with the metal rod inside providing the claw action (Suchauszug)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Gleich hast du den Fuchs, da lässt die Kralle los.",
+   "ort": "greifautomat innen: Glaskasten, bunte Lichter, helles Rosa und Blau",
+   "bild": "Im Automaten: dreifingrige Chromkralle (16 cm) hält einen orangefarbenen Plüschfuchs (18 cm) am Kopf, direkt neben dem runden Schacht. Darunter liegen weitere Plüschtiere. Hinter der Scheibe unscharf Lenas Gesicht mit offenem Mund.",
+   "bewegung": "Vom ersten Bild an fährt die Kralle mit dem pendelnden Fuchs zum Schacht. Auf 'lässt' gehen die Finger ein Stück auf, auf 'los' rutscht der Fuchs durch, prallt an die Schachtkante und kippt zurück in den Haufen.",
+   "kamera": "Nah auf Kralle und Fuchs, Kamera fällt mit ihm nach unten.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 0,
+     "sekunden": 0.9,
+     "prompt": "small arcade gantry motor whirring"
+    },
+    {
+     "name": "gummi_spannen",
+     "wort": 6,
+     "sekunden": 0.4,
+     "prompt": "plush slipping through metal fingers"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 9,
+     "sekunden": 0.4,
+     "prompt": "plush toy bouncing softly"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Das liegt oft nicht an dir.",
+   "ort": "greifautomat von außen, dahinter schlichter hellblauer Grund",
+   "bild": "Lena von innen durch die Scheibe gesehen, Nase und beide Handflächen platt ans Glas gedrückt. Unscharf im Vordergrund der Fuchs.",
+   "bewegung": "Auf 'liegt' rutschen die Hände mit einem Quietschen am Glas herunter. Auf 'dir' hebt sie den Blick misstrauisch nach oben zur leeren Kralle.",
+   "kamera": "Von innen nach außen, Brustbild, Kamera kippt mit ihrem Blick nach oben.",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "hands squeaking down glass"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "In der Kralle sitzt eine Kupferspule.",
+   "ort": "studio",
+   "bild": "Kralle senkrecht halbiert: oben Metallgehäuse (6 cm Durchmesser, 7 cm hoch), darin eine Spule aus leuchtend rotem Kupferdraht um ein Führungsrohr, in der Mitte ein blanker Metallstab (12 mm), unten ein Stern, an dem drei Finger mit Gelenken hängen.",
+   "bewegung": "Auf 'Kralle' klappt die vordere Hälfte des Gehäuses weg. Auf 'Kupferspule' läuft ein Glanz an den Drahtwindungen von oben nach unten.",
+   "kamera": "Makro, Viertelumkreisung um das Schnittmodell.",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "metal casing opening"
+    },
+    {
+     "name": "schimmer",
+     "wort": 5,
+     "sekunden": 0.7,
+     "prompt": "copper glint"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Fließt Strom, zieht sie einen Stab hoch, und die Finger schließen sich.",
+   "ort": "studio",
+   "bild": "Gleicher Schnitt. In den Windungen wandern hellgelbe Lichtpunkte, um die Spule liegen hellblaue Magnetlinien.",
+   "bewegung": "Auf 'Strom' leuchten die Punkte auf. Auf 'hoch' schnellt der Stab zwei Zentimeter in die Spule, der Stern geht mit. Auf 'schließen' klappen die drei Finger über ihre Gelenke zusammen.",
+   "kamera": "Frontal auf den Schnitt, leichte Fahrt vom Stab nach unten zu den Fingern.",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "electric buzz on"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 6,
+     "sekunden": 0.3,
+     "prompt": "plunger snapping into coil"
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 10,
+     "sekunden": 0.3,
+     "prompt": "three metal claws closing"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Viel Strom: Sie packt fest zu.",
+   "ort": "studio",
+   "bild": "Halbierte Kralle über dem Plüschfuchs. Die Spule leuchtet kräftig gelb, dichte Magnetlinien.",
+   "bewegung": "Auf 'Strom' flammt die Spule auf. Auf 'fest' drücken sich die Finger tief in den Plüschbauch, der Fuchs wird in der Mitte zusammengequetscht und seine Knopfaugen treten hervor.",
+   "kamera": "Nah von der Seite, kurzer Ruck beim Zupacken.",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "power surge hum"
+    },
+    {
+     "name": "quietschen",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "plush toy squeezed squeak"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Wenig Strom: Sie streichelt nur.",
+   "ort": "studio",
+   "bild": "Genau derselbe Ausschnitt. Die Spule glimmt nur schwach, zwei blasse Magnetlinien.",
+   "bewegung": "Auf 'Wenig' wird die Spule dunkler. Auf 'streichelt' gleiten die Finger sanft über den Fuchs nach oben, das Fell legt sich, er bleibt sitzen und wackelt.",
+   "kamera": "Gleicher Ausschnitt wie s5, Kamera geht mit der leeren Kralle hoch.",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 3,
+     "sekunden": 0.7,
+     "prompt": "soft brushing over fur"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Bei vielen Geräten stellt der Betreiber die Kraft ein.",
+   "ort": "studio",
+   "bild": "Aufgeklappte Tür an der Rückseite des Automaten: grüne Platine, daneben zwei runde Drehknöpfe mit Strichskala ohne Schrift. Viktors Hand mit Schraubendreher, sein Gesicht daneben im Halbprofil.",
+   "bewegung": "Auf 'Betreiber' setzt er den Schraubendreher an. Auf 'Kraft' dreht er den Knopf von rechts nach links, dahinter wird die Spule im Schnitt sichtbar schwächer. Er lächelt zufrieden.",
+   "kamera": "Nah auf den Knopf, dann hoch zu Viktors Gesicht.",
+   "sfx": [
+    {
+     "name": "schluessel_rein",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "screwdriver fitting into dial"
+    },
+    {
+     "name": "klick_reihe",
+     "wort": 7,
+     "sekunden": 0.7,
+     "prompt": "dial clicking down"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Manche packen erst fest und werden dann schwächer.",
+   "ort": "greifautomat innen",
+   "bild": "Kralle mit Fuchs, durchgehend halbiert gezeigt, damit man die Spule sieht. Hinten rechts der Schacht.",
+   "bewegung": "Auf 'fest' hebt sie den Fuchs mit gelb leuchtender Spule hoch. Sie fährt zum Schacht, auf 'schwächer' wird das Leuchten dunkler, die Finger geben nach und der Fuchs rutscht von Bauch auf Ohr.",
+   "kamera": "Seitliche Fahrt mit der Kralle.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 1,
+     "sekunden": 1.2,
+     "prompt": "gantry motor moving"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 7,
+     "sekunden": 0.7,
+     "prompt": "power hum fading down"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "In einer amerikanischen Anleitung stand: ein fester Griff auf achtzehn Spiele.",
+   "ort": "studio",
+   "bild": "Achtzehn gleiche Mini-Automaten (je 8 cm hoch) in drei Reihen zu sechs, in jedem eine kleine Kralle mit einem Fuchs.",
+   "bewegung": "Auf 'Anleitung' senken sich alle achtzehn Krallen gleichzeitig. Auf 'ein' leuchtet genau eine gelb und hebt ihren Fuchs, auf 'achtzehn' kommen die anderen siebzehn leer hoch, ihre Lichter gehen aus.",
+   "kamera": "Frontal, langsames Zurückfahren auf das ganze Raster.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 3,
+     "sekunden": 0.9,
+     "prompt": "row of tiny claws clicking"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "single winning ping"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Bei schwachem Griff hilft auch gutes Zielen wenig.",
+   "ort": "greifautomat innen",
+   "bild": "Blick von schräg oben in den Automaten: Kralle genau über dem Fuchs, ein feiner weißer Lichtpunkt sitzt mittig auf seinem Kopf. Vorn am Rand Lenas Hand am roten Steuerknüppel, durch die Scheibe zu sehen.",
+   "bewegung": "Auf 'schwachem' senkt sich die Kralle mit nur matt glimmender Spule. Auf 'Zielen' sitzt sie perfekt mittig, die Finger schließen sich um den Kopf. Auf 'wenig' fährt sie wieder hoch und hält nur einen einzigen orangefarbenen Fussel; Lenas Hand sackt vom Knüppel.",
+   "kamera": "Von oben, Kamera fährt mit der Kralle hinunter und mit dem Fussel wieder hoch.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "small arcade motor lowering claw"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 7,
+     "sekunden": 0.3,
+     "prompt": "tiny disappointing pop"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Deine Münze hat der Automat noch nie fallen lassen.",
+   "ort": "greifautomat von außen, dann innen",
+   "bild": "Münzschlitz riesig im Bild, zwei Finger mit einer Fantasiemünze davor. Dahinter durch die Scheibe Kralle und Fuchs.",
+   "bewegung": "Auf 'Münze' rollt sie in den Schlitz. Auf 'Automat' wird sie von einer winzigen Chromkralle dahinter blitzschnell und fest geschnappt. Auf 'fallen' geht das Licht an, die große Kralle packt den Fuchs und fährt los wie in s1.",
+   "kamera": "Vom Münzschlitz durch die Scheibe nach oben zur Kralle, Endausschnitt gleich dem Anfang von s1.",
+   "sfx": [
+    {
+     "name": "muenze",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "coin dropping into slot"
+    },
+    {
+     "name": "riegel",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "tiny claw snapping shut"
+    },
+    {
+     "name": "rad_surrt",
+     "wort": 7,
+     "sekunden": 0.5,
+     "prompt": "gantry motor starting"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Kralle: Gehäuse 6 cm Durchmesser, 7 cm hoch; drei gebogene Chromfinger, je 9 cm, Gelenke oben am Gehäuse und am Stern; Öffnung etwa 16 cm, geschlossen 3 cm. Senkrecht halbierbar. Innen: Führungsrohr, Spule mit etwa 30 sichtbaren Windungen Kupferdraht, Metallstab 12 mm, Hub 2 cm, schwache Rückholfeder. Mechanik: Stab geht hoch, Stern zieht die inneren Fingerenden hoch, die Spitzen gehen zusammen. Dasselbe Modell in allen Einstellungen.",
+  "Plüschfuchs: 18 cm hoch, orange und weiß, Knopfaugen, weiche Naht, Shape Keys für zusammengedrückt und hängend. Eigener Entwurf, keine bekannte Figur. Fünf bis sechs Farbvarianten (Fuchs grün, blau, rosa) als Haufen.",
+  "Automat: 80 x 80 x 180 cm, Glas auf drei Seiten, Kasten rosa mit hellblauen Leuchtleisten, Laufschiene oben, Schacht 20 cm Durchmesser mit 15 cm hohem Rand aus Klarglas, Bedienfeld mit rotem Knüppel und Knopf, Münzschlitz. Keine Schrift, keine Marke. Glas für die meisten Einstellungen weglassen.",
+  "Rückseite: Platine 12 x 8 cm, zwei Drehknöpfe 2 cm mit Strichskala.",
+  "Winzige Chromkralle (4 cm, verkleinerte Kopie) hinter dem Münzschlitz; Fantasiemünze 24 mm, nur eine 1, keine Landkarte, keine Sterne.",
+  "Mini-Automaten: vereinfachte Fassung, achtzehn Instanzen, Kralle und Fuchs aus den großen Modellen verkleinert.",
+  "Menschen: Lena (s1 unscharf, s2, Hand in s10 und s11), Viktor (s7)."
+ ],
+ "hinweis": "Bewusst vorsichtig: \"oft\", \"bei vielen\", \"manche\". Es gibt auch Geräte mit durchgehend fester Kralle. Für Deutschland fand sich keine offizielle Angabe, wie Aufsteller die Greifkraft einstellen; die Belege sind Anleitungen und ein Patent aus den USA, deshalb sagt der Text ausdrücklich \"amerikanische Anleitung\". Die Zahl achtzehn stammt aus einem Bericht von ABC News über die Anleitung. Rechtslage hier nur als Hintergrund: Erlaubnispflicht nach Paragraf 33d Gewerbeordnung mit Ausnahmen für Warengewinne (Paragraf 5a Spielverordnung, Gestehungskosten höchstens 60 Euro). Den Film deshalb nicht mit \"Betrug\" oder \"illegal\" betiteln. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (WebFetch: Host nicht erreichbar). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Originaltext gegengelesen. Untertitelzone (y 1345 bis 1545) in jeder Einstellung frei halten: Was fällt oder rutscht, wird oberhalb davon gezeigt oder die Kamera geht mit.",
+ "gegenpruefung": "25.12.2026: Direktes Öffnen der Seiten war weiter gesperrt (WebFetch), alle Aussagen mit neuen Websuchen gegengeprüft. Spule, zwei Kraftstufen, Einstellung durch den Betreiber und die Voreinstellung eins zu achtzehn (ABC News 2012 über Captain Claw) bestätigt; die Anleitung selbst wurde nicht eingesehen. Der Satz \"rechnet mit Kleingeld, nicht mit deinem Geschick\" war übertrieben (bei festem Griff zählt Zielen durchaus) und wurde ersetzt."
+}

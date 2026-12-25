@@ -1,0 +1,369 @@
+{
+ "slug": "einkaufswagen-blockiert",
+ "kanal": "goat",
+ "title": "Dieser Einkaufswagen bremst von allein",
+ "question": "Warum bleibt der Einkaufswagen am Rand des Parkplatzes plötzlich stehen?",
+ "description": "Manche Supermärkte sichern ihre Einkaufswagen mit einer Sperre im Rad, die am Rand des Parkplatzes ausgelöst wird. So funktioniert sie, und deshalb lohnt sie sich. Keine Anlageberatung.",
+ "hashtags": [
+  "#einkaufswagen",
+  "#supermarkt",
+  "#technik",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "einkaufswagen blockiert",
+  "wegfahrsperre einkaufswagen",
+  "einkaufswagen rad",
+  "magnetstreifen",
+  "supermarkt technik",
+  "was kostet ein einkaufswagen",
+  "3d animation"
+ ],
+ "first_comment": "Ich hätte geschworen, der Wagen ist einfach kaputt. Ist dir das auch schon passiert, und wo? Wenn du jetzt schlauer bist, lass gern ein Like oder ein Abo da.",
+ "cover_text": "Rad gesperrt",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Anti Theft Shopping Carts",
+   "views": 30353225,
+   "url": "https://www.youtube.com/watch?v=-DTOj9pYbgM"
+  },
+  {
+   "title": "How Smart Carts Stop Theft with Built-In Tech.",
+   "views": 27011564,
+   "url": "https://www.youtube.com/watch?v=tM5j-8tKOPs"
+  },
+  {
+   "title": "Why This Shopping Cart Wheel Suddenly Locks Up",
+   "views": 3586554,
+   "url": "https://www.youtube.com/watch?v=pi_XWlhsbRw"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Magnetstreifen am Rand des Geländes lösen die Sperre aus, das Vorderrad blockiert (Aldi Süd, einzelne Filialen).",
+   "url": "https://www.heidelberg24.de/verbraucher/eingang-kunde-teppich-aldi-filiale-einkaufswagen-discounter-funktion-diebstahl-zr-91409310.html",
+   "zitat": "Fährt oder hebt ein Kunde den Einkaufswagen über diese Grenze, lösen die Magnetstreifen die Wegfahrsperre aus. Das Vorderrad blockiert und der Wagen lässt sich nur noch unter großen Anstrengungen bewegen.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Die Grenze liegt am Übergang vom Parkplatz zum Gehweg.",
+   "url": "https://www.echo24.de/leben/verbraucher/geheimfunktion-discounter-parkplatz-aldi-sued-diebstahl-einkaufswagen-verhindern-sperre-kunden-92902488.html",
+   "zitat": "Die Begrenzung durch die Magnetstreifen befindet sich nämlich erst an der Grenze vom Parkplatz zum Gehweg.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Nicht in jedem Markt, sondern je nach Filiale.",
+   "url": "https://www.echo24.de/leben/verbraucher/aldi-verblueffende-enthuellung-diese-geheim-funktion-haben-einkaufswagen-zr-10534245.html",
+   "zitat": "„Grundsätzlich können unsere Filialen Einkaufswagen mit unterschiedlichen Wegfahrsperren einsetzen.“",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Auch Lidl nutzt die Sperre in einzelnen Filialen, mit Magnet- oder Induktionsschleife.",
+   "url": "https://www.t-online.de/leben/essen-und-trinken/einkaufen/id_100381526/aldi-lidl-rewe-edeka-geheime-funktion-bei-den-einkaufswagen.html",
+   "zitat": "blockiert eine Magnet- oder Induktionsschleife beim Verlassen eines festgelegten Bereichs die Räder an den Einkaufswagen",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Bauart mit Kabel: Eine vergrabene Leitung sendet ein Signal, das Rad erkennt es und sperrt (US-Hersteller Gatekeeper, mit Niederlassung in Deutschland).",
+   "url": "https://www.infosecurity-magazine.com/news/defcon-exploiting-physical/",
+   "zitat": "a buried wire around the perimeter of the parking lot that sends out a signal. When the cart crosses over this signal, it senses it and uses an internal mechanism to lock up the wheel.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Im gesperrten Rad drückt bei solchen Systemen ein kleiner Motor die Bremse an.",
+   "url": "https://hackaday.com/2025/02/28/tech-in-plain-sight-shopping-cart-locks",
+   "zitat": "a motor to press a brake pad against the wheel (Suchauszug, Zuordnung zu diesem Treffer nicht sicher)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Preis eines Wagens: Standard aus Stahl etwa hundert Euro, bessere bis hundertfünfzig, einzelne deutlich mehr.",
+   "url": "https://www.tagesspiegel.de/wirtschaft/was-kostet-eigentlich-ein-einkaufswagen-3637375.html",
+   "zitat": "Standardausstattung etwa 100 Euro, Luxusvariante bis zu 150 Euro (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Gleiche Größenordnung in der Fachpresse.",
+   "url": "https://lebensmittelpraxis.de/handel-aktuell/zentrale-management/3260-mehr-als-rohr-und-draht.html",
+   "zitat": "100 bis 150 Euro je nach Ausstattung (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Magnete lösen die Sperre auf dem Gelände auch wieder.",
+   "url": "https://data.epo.org/gpi/EP2057021B1",
+   "zitat": "Zum Lösen ist weniger Magnetkraft nötig als zum Sperren, schwache Streifen liegen innerhalb des erlaubten Bereichs (Zusammenfassung der Patentschrift, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Wieder lösen: Magnetrillen in der Eingangsmatte heben die Sperre auf, sonst hilft ein Stab an der Kasse.",
+   "url": "https://www.giga.de/tech/ihr-lauft-bei-jedem-einkauf-darueber-im-aldi-teppich-steckt-mehr-technik-als-ihr-denkt--01KABS1CWV4H5P6Q3MSMTKFGE2",
+   "zitat": "Die integrierten Magnetrillen heben die Sperre auf. (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Zweiter Beleg für den Preis eines Standardwagens.",
+   "url": "https://www.spektrum.de/kolumne/der-einkaufswagen-anthropologie-und-abgruende/1484715",
+   "zitat": "Das Standardmodell Einkaufswagen kostet rund 100 Euro. (Suchauszug)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Dein Einkaufswagen bremst plötzlich von allein.",
+   "ort": "supermarkt-parkplatz: grauer Asphalt, weiße Parklinien, hellblauer Himmel",
+   "bild": "Einkaufswagen aus Drahtgitter schräg von vorn, sehr groß und tief gesehen, das linke Vorderrad füllt den Vordergrund. Im Korb Orangen, ein Brot, eine Milchtüte ohne Schrift, eine Melone. Hinten nur zwei Hände am Griff.",
+   "bewegung": "Der Boden läuft von Anfang an unter dem Wagen durch, der Wagen selbst bleibt im Bild. Auf 'bremst' steht der Boden schlagartig still, das Rad ist starr, das Heck hebt sich drei Zentimeter und der ganze Einkauf rutscht nach vorn; eine Orange fliegt über den Rand auf die Kamera zu.",
+   "kamera": "Bodennah vor dem Rad, harter Ruck beim Stopp.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 0,
+     "sekunden": 0.7,
+     "prompt": "shopping cart wheels rattling on asphalt"
+    },
+    {
+     "name": "metall_bremse",
+     "wort": 2,
+     "sekunden": 0.9,
+     "prompt": "cart wheel locking, short harsh skid"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "groceries thudding forward"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Kaputt ist er nicht, er wird bewacht.",
+   "ort": "supermarkt-parkplatz",
+   "bild": "Jonas hinter dem Griff, Bauch am Wagen, Brustbild, schaut nach unten. Im Vordergrund unscharf der Korb.",
+   "bewegung": "Auf 'Kaputt' rüttelt er am Griff, nichts bewegt sich. Auf 'bewacht' schaut er langsam zur Kamera, Augen groß, Schultern hoch.",
+   "kamera": "Brustbild, langsamer Schub ins Gesicht.",
+   "sfx": [
+    {
+     "name": "ruetteln",
+     "wort": 0,
+     "sekunden": 0.7,
+     "prompt": "metal cart being shaken"
+    },
+    {
+     "name": "treffer_tief",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "soft low suspicious hit"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Am Rand mancher Parkplätze liegt ein Magnetstreifen im Boden.",
+   "ort": "studio",
+   "bild": "Senkrechter Schnitt durch die Ecke des Parkplatzes als Block (100 x 60 x 30 cm): oben 4 cm Asphalt, darunter Schotter, darunter braune Erde. Rechts beginnt ein heller Gehwegstein. Kurz davor liegt bündig in einer Rille ein dunkler Streifen, 2 x 2 cm.",
+   "bewegung": "Auf 'Rand' fährt der Block aufgeschnitten auseinander. Auf 'Magnetstreifen' leuchten vom Streifen hellblaue Bogenlinien nach oben aus dem Asphalt heraus, etwa 8 cm hoch.",
+   "kamera": "Von der Parkfläche in einem Zug seitlich an die Schnittkante.",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 6,
+     "sekunden": 0.9,
+     "prompt": "low magnetic hum"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Rollt das Vorderrad darüber, löst er eine Sperre aus.",
+   "ort": "studio",
+   "bild": "Vorderrad ganz nah und längs halbiert (Durchmesser 12,5 cm, grauer Gummireifen, Nabe innen mit Zahnkranz). Fest auf der Achse, die sich nicht mitdreht, sitzt eine kleine Führung mit einem senkrechten Stahlbolzen. An seinem unteren Teil ein kleiner blauer Magnet, die Spitze steht kurz über den unteren Zähnen. Unten im Asphaltschnitt der Streifen mit den hellblauen Linien.",
+   "bewegung": "Auf 'Rollt' dreht das Rad um die stehende Achse und fährt auf den Streifen. Auf 'löst' erreichen die Bogenlinien den Bolzen von unten, auf 'Sperre' ruckt er los und gleitet in seiner Führung nach unten.",
+   "kamera": "Makro von der Seite, Kamera läuft mit dem Rad.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 0,
+     "sekunden": 0.9,
+     "prompt": "small wheel rolling"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "tiny metal pin releasing"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Sie rastet ein, und das Rad sitzt fest.",
+   "ort": "studio",
+   "bild": "Gleicher Schnitt, noch näher: die Spitze des Stahlbolzens (8 mm) dicht über dem Zahnkranz der Nabe, unten im Rad.",
+   "bewegung": "Auf 'rastet' schnappt der Bolzen nach unten zwischen zwei Zähne, die Nabe ruckt und steht. Auf 'fest' zittert das Rad noch einmal nach und schiebt einen Gummistrich auf den Asphalt.",
+   "kamera": "Extremes Makro auf den Bolzen, Ruck beim Einrasten.",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "steel bolt snapping into gear"
+    },
+    {
+     "name": "quietschen",
+     "wort": 7,
+     "sekunden": 0.4,
+     "prompt": "rubber squeak"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Anderswo liegt dort ein Kabel, das ein Signal sendet.",
+   "ort": "studio",
+   "bild": "Derselbe Bodenblock wie in s3, statt des Streifens liegt im Schlitz 5 cm tief ein orangefarbenes Kabel (6 mm). Es läuft als leuchtende Linie um einen kleinen Modellparkplatz (Markt als weißer Klotz ohne Schrift).",
+   "bewegung": "Auf 'Kabel' zieht sich die orangefarbene Linie einmal rund um den Parkplatz. Auf 'Signal' pulsieren vom Kabel hellblaue Ringe nach oben.",
+   "kamera": "Von schräg oben auf den Modellparkplatz, dann hinunter an die Schnittkante.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "line drawing around"
+    },
+    {
+     "name": "nerv_zap",
+     "wort": 7,
+     "sekunden": 0.5,
+     "prompt": "soft electronic pulse"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Ein Empfänger im Rad zieht die Bremse an.",
+   "ort": "studio",
+   "bild": "Zweite Radfassung im Schnitt: in der Nabe eine grüne Platine (3 x 2 cm), Knopfzelle, kleiner Motor und eine gebogene rote Bremsbacke mit Belag, 2 mm vor der Innenseite der Nabe.",
+   "bewegung": "Auf 'Empfänger' treffen die hellblauen Ringe die Platine, ein Lämpchen blinkt. Auf 'Bremse' dreht der Motor und drückt die rote Backe gegen die Nabe, das Rad steht.",
+   "kamera": "Makro, Kamera schwenkt von der Platine zur Bremsbacke.",
+   "sfx": [
+    {
+     "name": "kasse_piep",
+     "wort": 1,
+     "sekunden": 0.2,
+     "prompt": "tiny receiver beep"
+    },
+    {
+     "name": "metall_bremse",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "small brake pad pressing on"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Zurück am Laden lässt sich die Sperre lösen.",
+   "ort": "studio",
+   "bild": "Der Radschnitt aus s5 mit eingerastetem Bolzen, darunter jetzt eine graue Eingangsmatte im Schnitt mit dünnen, schwächeren Magnetstreifen (kurze Bogenlinien).",
+   "bewegung": "Auf 'Laden' schleift das Rad auf die Matte. Auf 'lösen' drücken die kurzen Linien den Bolzen von unten hoch, er springt aus den Zähnen, bleibt oben in der Führung stehen und das Rad dreht frei.",
+   "kamera": "Makro von der Seite, Kamera fährt mit dem Rad an.",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "locked wheel dragging"
+    },
+    {
+     "name": "riegel",
+     "wort": 7,
+     "sekunden": 0.4,
+     "prompt": "bolt popping out"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Warum der Aufwand? Ein Wagen kostet oft hundert Euro und mehr.",
+   "ort": "supermarkt-parkplatz",
+   "bild": "Bodennah: das Vorderrad des leeren Wagens groß im Bild, daneben auf dem Asphalt eine einzelne Fantasiemünze (24 mm).",
+   "bewegung": "Auf 'Wagen' setzt der Wagen mit einem kleinen Hüpfer auf. Auf 'hundert' schießt aus der einen Münze ein Turm aus hundert Münzen hoch, in echter Größe rund 23 cm, fast doppelt so hoch wie das Rad. Auf 'mehr' klackern noch fünf oben drauf, der Turm schwankt.",
+   "kamera": "Bodennah vor dem Rad, Kamera steigt mit dem Turm nach oben.",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "metal cart landing"
+    },
+    {
+     "name": "muenzen_kasse",
+     "wort": 7,
+     "sekunden": 1.0,
+     "prompt": "stack of coins piling up"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Du hast nur eine Münze hineingesteckt.",
+   "ort": "supermarkt-parkplatz",
+   "bild": "Münzschloss am Griff, längs aufgeschnitten: graues Kästchen (9 x 5 x 3 cm), darin ein Schieber, eine Feder und der Schlüssel der Kette vom Vorderwagen. Eine einzelne Münze zwischen zwei Fingern.",
+   "bewegung": "Auf 'Münze' drückt der Finger sie in den Schieber. Auf 'hineingesteckt' springt hinten der Schlüssel samt Kette heraus.",
+   "kamera": "Makro auf das Schloss, leichte Kreisfahrt.",
+   "sfx": [
+    {
+     "name": "muenze",
+     "wort": 4,
+     "sekunden": 0.5,
+     "prompt": "coin inserted into slot"
+    },
+    {
+     "name": "schloss_klick",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "coin lock releasing chain key"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Für einen Euro gehört er dir eben nur bis hierhin.",
+   "ort": "supermarkt-parkplatz",
+   "bild": "Totale tief am Boden: der Wagen steht mit dem Vorderrad genau auf dem dunklen Streifen am Gehweg. Jonas dahinter, bis zur Hüfte, eine Orange rollt über die Linie davon.",
+   "bewegung": "Auf 'Euro' schaut er auf die Münze im Schloss, auf 'hierhin' zeigt sein Finger auf die Linie am Boden. Er drückt den Griff noch einmal, der Boden setzt sich in Bewegung wie zu Beginn von s1.",
+   "kamera": "Vom Wagen hinunter auf das Rad, Endausschnitt gleich dem Anfang von s1.",
+   "sfx": [
+    {
+     "name": "muenze",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "single coin clink"
+    },
+    {
+     "name": "rad_surrt",
+     "wort": 9,
+     "sekunden": 0.6,
+     "prompt": "cart wheels starting to rattle"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Einkaufswagen: 95 cm lang, 57 cm breit, 102 cm hoch, verchromter Draht 4 mm, Maschen 25 mm (Gitter als Instanzen), blauer Kunststoffgriff ohne Schrift, vier Lenkrollen. Korb kippt beim Stopp leicht, Einkauf als eigene Teile.",
+  "Rad A mit Magnetsperre: Durchmesser 12,5 cm, 3 cm breit, Gummireifen 1,5 cm, Nabe als Ring mit 16 Zähnen nach innen, sie dreht sich mit. Achse steht fest und trägt eine Führung mit senkrechtem Bolzen 8 mm samt Magnet, Hub 8 mm. Der Bolzen bleibt oben wie unten von selbst stehen: Der Bodenstreifen zieht ihn nach unten in die Zähne, die umgepolte, schwächere Matte drückt ihn wieder hoch. Längs halbiert. Vereinfachte Darstellung, die Bauarten unterscheiden sich.",
+  "Rad B mit Empfänger: gleiche Außenform, innen Platine, Batterie, kleiner Motor, rote Bremsbacke.",
+  "Bodenblock: 100 x 60 x 30 cm, Asphalt 4 cm, Schotter 12 cm, Erde; Gehwegstein als heller Block; Magnetstreifen 2 x 2 cm bündig in der Rille; zweite Fassung mit Schlitz und Kabel 6 mm in 5 cm Tiefe.",
+  "Modellparkplatz: 60 x 40 cm, weißer Klotz als Markt, sechs Parklinien, umlaufende Kabellinie.",
+  "Münzschloss: 9 x 5 x 3 cm, längs halbiert, Schieber, Feder, Schlüssel mit fünf Kettengliedern.",
+  "Fantasiemünze: 24 mm, silbern mit goldenem Rand, nur eine 1, keine Landkarte, keine Sterne, kein Adler.",
+  "Eingangsmatte grau 60 x 40 cm, 1,5 cm dick, dünne Magnetstreifen darin. Münzturm: hundert Fantasiemünzen zu je 2,3 mm Dicke, leicht versetzt gestapelt, 23 cm hoch.",
+  "Einkauf: Melone 22 cm, vier Orangen 8 cm, Brot, Milchtüte ohne Schrift.",
+  "Mensch: Jonas (s2, s11), sonst nur Hände. Er geht nie: Der Boden bewegt sich, nicht die Person."
+ ],
+ "hinweis": "Abweichung vom Auftrag: Für deutsche Märkte (Aldi Süd) sind vor allem Magnetstreifen belegt, das Funkkabel vor allem aus den USA; für einzelne Lidl-Filialen nennt t-online \"Magnet- oder Induktionsschleife\". Deshalb steht der Magnet vorn und das Kabel als andere Bauart dahinter. \"Rand mancher Parkplätze\", weil es nicht in jedem Markt vorkommt. Preisangaben in der Presse reichen von 40 bis 250 Euro, häufig werden etwa 100 bis 150 genannt. Zum Lösen je nach Markt Magnetrillen in der Matte, Stab an der Kasse oder Schlüssel des Personals. Keine Marktnamen im Film. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (WebFetch: Host nicht erreichbar). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Originaltext gegengelesen. Untertitelzone (y 1345 bis 1545) in jeder Einstellung frei halten: Was fällt oder rutscht, wird oberhalb davon gezeigt oder die Kamera geht mit.",
+ "gegenpruefung": "25.12.2026: Direktes Öffnen der Seiten war weiter gesperrt (WebFetch), alle Aussagen mit neuen Websuchen gegengeprüft. Magnetstreifen, blockiertes Vorderrad, Lösen über die Matte, Kabel mit Signal und Preis bestätigt (Handelsverband 80 bis 130 Euro, deshalb \"oft\"). Das Innenleben von Rad A ist ein erfundenes, in sich schlüssiges Prinzipmodell; belegt ist nur, dass Magnetkraft sperrt und schwächere Magnetkraft wieder löst (Patentschrift). Die Umpolung ist unsere Vereinfachung. Das Lösen steht jetzt vor dem Preis, damit Preis, Münze und Schlusswitz direkt aufeinander folgen."
+}

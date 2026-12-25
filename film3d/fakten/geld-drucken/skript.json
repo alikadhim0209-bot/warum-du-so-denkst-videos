@@ -1,0 +1,359 @@
+{
+ "slug": "geld-drucken",
+ "kanal": "goat",
+ "title": "Warum der Staat nicht einfach Geld druckt",
+ "question": "Warum macht mehr gedrucktes Geld nicht alle reich?",
+ "description": "Ein winziger Laden zeigt, was passiert, wenn es doppelt so viel Geld gibt, aber keine zusätzlichen Brote. Das Modell ist stark vereinfacht: Alles Geld wird für Brot ausgegeben. Keine Anlageberatung.",
+ "hashtags": [
+  "#geld",
+  "#inflation",
+  "#wirtschaft",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "warum nicht mehr geld drucken",
+  "geld drucken",
+  "inflation einfach erklärt",
+  "geldmenge",
+  "hyperinflation",
+  "brotpreis",
+  "wirtschaft erklärt",
+  "3d animation"
+ ],
+ "first_comment": "Ich hätte ja sofort das ganze Brotregal leer gekauft. Was hättest du dir als Erstes gekauft, bevor die Preise steigen? Wenn dir solche Filme gefallen, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Geld für alle?",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why Can't We Print Unlimited Money 😱",
+   "views": 79788551,
+   "url": "https://www.youtube.com/watch?v=KaxkPf-X2GE"
+  },
+  {
+   "title": "What Happens If You Try Printing Money? 😳",
+   "views": 11785100,
+   "url": "https://www.youtube.com/watch?v=DCsZLoSelr4"
+  },
+  {
+   "title": "WHY CAN'T WE PRINT INFINITE MONEY?",
+   "views": 4653221,
+   "url": "https://www.youtube.com/watch?v=TUxKXffEUL0"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Mehr Geld als Waren führt zu Inflation; eine Ursache kann zu viel gedrucktes Geld sein (Bundeszentrale für politische Bildung).",
+   "url": "https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/320520/inflation/",
+   "zitat": "Eine Inflation gibt es, wenn in einem Staat insgesamt mehr Geld vorhanden ist, als es Waren und Güter gibt. ... Es kann sein, dass die Zentralbank in einem Staat zu viel Geld drucken lässt.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Der Zusammenhang gilt auf lange Sicht, nicht sofort (Bundesbank).",
+   "url": "https://www.bundesbank.de/resource/blob/606038/5a6612ee8b34e6bffcf793d75eef6244/mL/geld-und%20-geldpolitik-data.pdf",
+   "zitat": "Langfristig beeinflusst das Wachstum der Geldmenge die Preisniveauentwicklung.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Kurzfristig ist der Zusammenhang nicht glatt, weil das Geld verschieden schnell umläuft; das Modell hält Umlauf und Warenmenge fest.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzglossar/quantitaetstheorie.html",
+   "zitat": "Bleiben Umlaufgeschwindigkeit und Gütermenge gleich, führt mehr Geld zu höheren Preisen. (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Vor und bis 1923 kam immer mehr Geld in Umlauf, ohne dass es entsprechend mehr Güter gab (Bundesbank).",
+   "url": "https://www.bundesbank.de/de/aufgaben/themen/inflation-lehren-aus-der-geschichte-614516",
+   "zitat": "die Reichsbank gab immer mehr Geld in Umlauf, ohne dass das Güterangebot in Deutschland im gleichen Maße gewachsen wäre. Die Folge waren massiv steigende Preise. (Suchauszug)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Brotpreis im November 1923 im Monatsmittel 201 Milliarden Mark (Deutscher Bundestag).",
+   "url": "https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722",
+   "zitat": "201 Milliarden Mark im November 1923, nach 174 Millionen im Oktober (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Gleiche Größenordnung an einem einzelnen Tag: 233 Milliarden Mark für ein Kilo Roggenbrot in Berlin am 19. November 1923.",
+   "url": "https://www.kettner-edelmetalle.de/wissen/hyperinflation-1923-brotpreis-preise-goldmark",
+   "zitat": "ein Kilo Roggenbrot 233 Milliarden Mark (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Heute dürfen die Notenbanken im Euroraum Staaten nicht direkt Geld geben (nur Hintergrund, nicht im Text).",
+   "url": "https://www.bundestag.de/resource/blob/406160/135af124a5a6a5ff78f0cde89e96dfd6/wd-11-120-10-pdf-data.pdf",
+   "zitat": "Nach der Verbotsnorm des Art. 123 AEUV ist es weder der EZB noch den nationalen Zentralbanken gestattet, der EU oder den Mitgliedstaaten direkte Kredite zu gewähren (Suchauszug; mehrere Bundestagsgutachten, genaue Zuordnung nicht sicher)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Warum druckt uns der Staat nicht einfach alle reich?",
+   "ort": "heller kleiner laden (Theke, ein Regal, helle Wand)",
+   "bild": "Eine knallrote Druckmaschine (60 cm breit) füllt das Bild. Aus ihrem breiten Schlitz, der wie ein Mund aussieht, schießen grüne Fantasiescheine direkt auf die Kamera zu.",
+   "bewegung": "Vom ersten Bild an rattern die Walzen und Scheine fliegen. Auf 'alle' spuckt sie einen dicken Schwall aus, auf 'reich' decken die Scheine kurz das ganze Bild zu.",
+   "kamera": "Frontal und tief, langsamer Schub auf den Schlitz.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 0,
+     "sekunden": 1.4,
+     "prompt": "printing press rollers whirring fast"
+    },
+    {
+     "name": "scheine_zaehlen",
+     "wort": 7,
+     "sekunden": 1.0,
+     "prompt": "many banknotes fluttering out quickly"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Stell dir einen winzigen Laden vor.",
+   "ort": "heller kleiner laden",
+   "bild": "Der ganze Laden als offene Puppenstube, 40 cm breit: Holztheke, dahinter ein Regal mit zwei Brettern, darauf zehn runde Brote. Vor der Theke Jonas als Kunde, dahinter Ruth mit Schürze (beide im Maßstab der Stube, bis zur Hüfte sichtbar).",
+   "bewegung": "Die Scheine aus s1 wehen weg und geben den Blick frei. Auf 'winzigen' klappt die Vorderwand der Stube auf wie bei einem Puppenhaus, auf 'Laden' winkt Ruth, und Jonas lehnt sich an die Theke.",
+   "kamera": "Schneller Zug zurück auf die ganze Stube, dann ruhig.",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "dollhouse front wall clicking open"
+    },
+    {
+     "name": "ladenglocke",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "small shop bell"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Zehn Brote, zehn Scheine, also kostet jedes Brot einen.",
+   "ort": "heller kleiner laden",
+   "bild": "Das Regal von vorn, bildfüllend: zwei Bretter, je fünf runde Brote. Vor jedem Brot eine kleine leere Holzklammer am Brettrand. Rechts oben ein Fächer aus genau zehn grünen Scheinen in Jonas’ Hand.",
+   "bewegung": "Auf 'Brote' hüpfen die zehn Brote der Reihe nach kurz hoch. Auf 'Scheine' flattern die zehn Scheine aus dem Fächer los, auf 'kostet' schnappt vor jedem Brot genau ein Schein in die Klammer. Die Hand ist leer.",
+   "kamera": "Frontal, langsames Heranfahren auf ein einzelnes Brot mit einem Schein.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "ten quick soft pops in a row"
+    },
+    {
+     "name": "scheine_zaehlen",
+     "wort": 3,
+     "sekunden": 0.7,
+     "prompt": "banknotes fluttering off one by one"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Dann läuft die Druckmaschine.",
+   "ort": "studio",
+   "bild": "Die rote Maschine seitlich aufgeschnitten (Schnittebene längs durch die Mitte): zwei gegenläufige Stahlwalzen, eine grüne Farbwalze, unten ein weißer Papierstapel, vorn der Schlitz.",
+   "bewegung": "Auf 'läuft' kippt ein großer Hebel, die Walzen drehen sich gegeneinander. Auf 'Druckmaschine' wandert weißes Papier hinein, wird grün bedruckt und kommt als Schein heraus.",
+   "kamera": "Querschnitt von der Seite, Kamera fährt mit dem Papier mit.",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "big lever clunk"
+    },
+    {
+     "name": "rad_surrt",
+     "wort": 3,
+     "sekunden": 1.2,
+     "prompt": "press rollers spinning up"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Aus zehn Scheinen werden zwanzig. Alle jubeln.",
+   "ort": "heller kleiner laden",
+   "bild": "Jonas hinter einem Bündel Scheine, Brustbild, neben ihm Ruth. Beide halten Fächer aus grünen Scheinen.",
+   "bewegung": "Auf 'zwanzig' verdoppelt sich der Fächer in Jonas’ Händen mit einem Schnapp. Auf 'jubeln' reißen beide die Arme mit den Scheinen hoch, Augen weit, Scheine regnen herunter.",
+   "kamera": "Brustbild beider, Kamera federt leicht nach oben.",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 4,
+     "sekunden": 0.5,
+     "prompt": "fan of banknotes snapping open"
+    },
+    {
+     "name": "lachen_kurz",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "short delighted laugh"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Im Regal liegen immer noch zehn Brote.",
+   "ort": "heller kleiner laden",
+   "bild": "Das Regal nah und schräg von der Seite: zwei Bretter, je fünf Brote, vor jedem ein Schein in der Klammer. Davor rieseln noch neue Scheine herunter, Jonas’ Hand mit dem frischen Fächer ragt von rechts hinein.",
+   "bewegung": "Auf 'Regal' fällt der letzte Schein und gibt den Blick frei. Auf 'zehn' hüpfen die Brote einmal kurz der Reihe nach, wie beim Abzählen. Es kommt keins dazu; der Fächer sinkt.",
+   "kamera": "Seitliche Fahrt an den Broten entlang.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "ten quick wooden ticks counting"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Jetzt kostet jedes Brot zwei Scheine.",
+   "ort": "heller kleiner laden",
+   "bild": "Das Regal von vorn wie in s3, unverändert zehn Brote, vor jedem ein Schein in der Klammer. Rechts der Fächer mit den zehn neuen Scheinen.",
+   "bewegung": "Auf 'kostet' fliegen die zehn neuen Scheine los. Auf 'zwei' klatscht vor jedem Brot ein zweiter Schein auf den ersten, von links nach rechts wie eine Welle. Die Hand ist wieder leer.",
+   "kamera": "Gleicher Ausschnitt wie s3, dann nah auf ein Brot mit zwei Scheinen.",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "banknotes flying in"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "soft clap"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Mehr Geld backt kein einziges Brot.",
+   "ort": "studio",
+   "bild": "Ein Steinofen von vorn aufgeschnitten: gewölbter Innenraum mit Glut, auf dem Schieber statt Teig ein Bündel grüner Scheine.",
+   "bewegung": "Auf 'Geld' schiebt der Holzschieber das Bündel hinein, auf 'backt' glüht der Ofen auf. Auf 'kein' kommt der Schieber wieder heraus: nur ein warmes, leicht angekokeltes Geldbündel mit Rauchkringel.",
+   "kamera": "Von der Ofenöffnung hinein und mit dem Schieber wieder heraus.",
+   "sfx": [
+    {
+     "name": "feuer_an",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "oven glow whoomp"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 3,
+     "sekunden": 0.3,
+     "prompt": "disappointing dry pop"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "In echt läuft das langsamer und holpriger.",
+   "ort": "heller kleiner laden",
+   "bild": "Das Regal in schräger Nahaufnahme, drei Brote groß im Vordergrund, dahinter die übrigen. Vor jedem Brot steckt wieder nur ein Schein, der zweite ist erst unterwegs.",
+   "bewegung": "Auf 'langsamer' kriecht der zweite Schein in Zeitlupe auf das vordere Brot zu. Auf 'holpriger' schnappt er beim ersten ein, beim zweiten bleibt er auf halbem Weg hängen und ruckelt, beim dritten rutscht er wieder ab und klettert neu hoch.",
+   "kamera": "Schräg von der Seite, langsame Fahrt von Brot zu Brot.",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "paper note creeping slowly"
+    },
+    {
+     "name": "spannung_knarren",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "jerky creaking movement"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Neunzehnhundertdreiundzwanzig druckte Deutschland aber immer weiter.",
+   "ort": "studio",
+   "bild": "Die rote Maschine aus s4, nun in Sepiabraun und Eisen, dahinter fünf weitere in einer Reihe. Davor ein hölzerner Schubkarren.",
+   "bewegung": "Auf 'druckte' springen alle Maschinen nacheinander an, bräunliche Fantasiescheine fliegen in Bögen in den Schubkarren. Auf 'weiter' quillt er über, das Rad knickt unter dem Papierberg ein.",
+   "kamera": "Seitliche Fahrt an der Maschinenreihe entlang bis zum Schubkarren.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 1,
+     "sekunden": 1.4,
+     "prompt": "many old presses rattling"
+    },
+    {
+     "name": "papier_schwer",
+     "wort": 5,
+     "sekunden": 0.7,
+     "prompt": "heavy pile of paper sliding off"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Am Ende kostete ein Brot rund zweihundert Milliarden Mark.",
+   "ort": "studio",
+   "bild": "Eine lange Holztheke vor hellblauem Grund: links ein einziges Brot, rechts daneben ein Turm aus bräunlichen Geldbündeln, höher als das Bild.",
+   "bewegung": "Auf 'Brot' plumpst das Brot auf die Theke. Auf 'zweihundert' schießt der Geldturm rechts nach oben aus dem Bild, die Kamera kommt kaum hinterher, auf 'Mark' schwankt der Turm oben bedrohlich.",
+   "kamera": "Start am Brot, dann schnelle Fahrt am Turm nach oben.",
+   "sfx": [
+    {
+     "name": "dumpf_weich",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "loaf thud on wooden counter"
+    },
+    {
+     "name": "geldstapel",
+     "wort": 6,
+     "sekunden": 0.9,
+     "prompt": "stacks of cash piling up quickly"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Satt wurde nur die Druckmaschine.",
+   "ort": "heller kleiner laden",
+   "bild": "Die rote Maschine aus s1 frontal. Vor ihr Jonas mit knurrendem Magen und leerem Teller. In ihrem Schlitz steckt noch ein Stück Papier.",
+   "bewegung": "Auf 'Satt' schlürft die Maschine das letzte Papier ein und wackelt zufrieden mit dem Gehäuse. Auf 'Druckmaschine' rülpst sie einen einzelnen Schein auf Jonas’ Teller, dann drehen die Walzen wieder los wie in s1.",
+   "kamera": "Frontal, Endausschnitt gleich dem Anfang von s1.",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 0,
+     "sekunden": 0.5,
+     "prompt": "paper slurped into slot"
+    },
+    {
+     "name": "bauch_knurren",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "low comic belly rumble"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Druckmaschine: 60 x 45 x 50 cm, rot lackiertes Blech mit runden Kanten, Schlitz 24 x 4 cm vorn, großer Hebel rechts, zwei Lampen oben (wirken wie Augen, ohne Gesicht). Innen: zwei Stahlwalzen und eine Farbwalze, je 8 cm Durchmesser, Papierstapel. Längs halbierbar. Zweite Fassung in dunklem Eisen, sechsmal als Instanz (s10).",
+  "Fantasieschein: 130 x 70 mm, grün, Wellenmuster und runde Rosette, keine Zahl, kein Wort, keine Sterne, keine echte Vorlage; dünn und wellbar, als Instanz bis etwa zweihundertmal. Zweite Farbe bräunlich für 1923, ebenfalls erfunden.",
+  "Brot: runder Laib 22 cm Durchmesser, 11 cm hoch, braune Kruste mit Mehl und Kreuzschnitt; lib/props_dinge.py brot() ist nur eine Scheibe beziehungsweise ein Stück und taugt höchstens als Farbvorlage.",
+  "Laden als Puppenstube: Theke 1,2 m, Regal 1,2 x 1,2 m mit zwei Brettern, je fünf Brote, zehn kleine Holzklammern am Brettrand für die Scheine, helle Wand, Vorderwand zum Aufklappen. Eine Szene für s1, s2, s3, s5, s6, s7, s9, s12.",
+  "Steinofen halbiert: Gewölbe innen 60 cm breit, 35 cm hoch, Glut, Holzschieber 12 cm breit.",
+  "Schubkarren aus Holz, 120 cm lang, ein Rad; Geldbündel mit Banderole ohne Schrift.",
+  "Menschen: Jonas (Kunde), Ruth (Bäckerin mit Schürze), beide in s2 und s5; Jonas allein in s12."
+ ],
+ "hinweis": "Abgrenzung zum Film Inflation im Tresor: Hier geht es nur um die Ursache (mehr Geld, gleich viele Waren), nicht um schrumpfendes Erspartes. Der Laden setzt voraus, dass alles Geld für Brot ausgegeben wird; das sagt die Beschreibung (\"stark vereinfacht\") und der Text mit \"In echt läuft das langsamer und holpriger\". Die Rolle der Geldmenge ist unter Fachleuten im Detail umstritten, für 1923 aber gut belegt. Der Brotpreis von 1923 ist das Monatsmittel November; je nach Tag und Laibgröße nennen Quellen etwa 200 bis 420 Milliarden Mark. Im Euroraum druckt nicht der Staat, sondern die Notenbanken geben das Geld aus; das kann in den Kommentaren kommen. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (WebFetch: Host nicht erreichbar). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Originaltext gegengelesen. Untertitelzone (y 1345 bis 1545) in jeder Einstellung frei halten: Was fällt oder rutscht, wird oberhalb davon gezeigt oder die Kamera geht mit.",
+ "gegenpruefung": "25.12.2026: Direktes Öffnen der Seiten war weiter gesperrt (WebFetch), alle Aussagen mit neuen Websuchen gegengeprüft. Zusammenhang Geldmenge und Güter für 1923 (Bundesbank, Zitat jetzt der Themenseite zugeordnet) und Monatsmittel 201 Milliarden Mark (Bundestag) bestätigt; Text sagt deshalb \"rund\". Waage und Glasröhren gestrichen: Brot gegen Scheine zu wiegen ergab kein stimmiges Bild, das Regal zeigt genau das Gesagte."
+}

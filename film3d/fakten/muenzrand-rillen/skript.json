@@ -1,0 +1,396 @@
+{
+ "slug": "muenzrand-rillen",
+ "kanal": "goat",
+ "title": "Warum Münzen Rillen am Rand haben",
+ "question": "Wozu sind die Rillen am Münzrand da?",
+ "description": "Als Münzen oft noch aus Silber oder Gold waren, feilten Diebe heimlich am Rand etwas ab. Die Rillen machten den Trick sichtbar. Keine Anlageberatung.",
+ "hashtags": [
+  "#Münzen",
+  "#Geld",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "Münzen Rillen",
+  "Münzrand",
+  "Rändelung",
+  "Warum haben Münzen Rillen",
+  "Euromünzen",
+  "Geld Geschichte",
+  "3D Animation"
+ ],
+ "first_comment": "Ich habe nach diesem Film erst mal alle Münzen aus der Hosentasche befühlt. Erkennst du ein Zwei-Euro-Stück mit geschlossenen Augen? Lass gern ein Like da, wenn du es gerade ausprobierst.",
+ "cover_text": "Wozu die Rillen?",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why Quarters Have Ridges 😕 (not what you think)",
+   "views": 28647573,
+   "url": "https://www.youtube.com/watch?v=CitM7hHWBM8"
+  },
+  {
+   "title": "Why are there grooves on the edges on coins? 🪙 #facts #shorts",
+   "views": 11696650,
+   "url": "https://www.youtube.com/watch?v=7sPuvgiYfbc"
+  },
+  {
+   "title": "Why Your Coins Have Ridges",
+   "views": 1631529,
+   "url": "https://www.youtube.com/watch?v=cmis4CPFHx0"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Rillen sollten verhindern, dass jemand am Rand Edelmetall abfeilt.",
+   "url": "https://www.usmint.gov/?p=22124",
+   "zitat": "to make sure no one would alter the coins and try to file off the edges to retrieve some of the precious metals",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Späne wurden gesammelt, eingeschmolzen und verkauft.",
+   "url": "https://learn.apmex.com/answers/why-do-coins-have-ridges-what-is-reeding/",
+   "zitat": "The shavings would be saved, melted together, and sold.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; Zuordnung zu genau dieser Trefferseite nicht sicher"
+  },
+  {
+   "aussage": "Die beschnittene Münze wurde danach zum alten Wert ausgegeben.",
+   "url": "https://www.rd.com/article/why-coins-have-ridged-edges/",
+   "zitat": "People then illegally spent the coin for its original value.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; Zuordnung zu genau dieser Trefferseite nicht sicher"
+  },
+  {
+   "aussage": "Am glatten, unregelmäßigen Rand fiel das kaum auf.",
+   "url": "https://en.wikipedia.org/wiki/Coin_edge",
+   "zitat": "The assumption would be that the clipped coin had become lighter as a result of circulation over time.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; Zuordnung zu genau dieser Trefferseite nicht sicher"
+  },
+  {
+   "aussage": "Am geriffelten Rand sieht man es sofort.",
+   "url": "https://www.mentalfloss.com/article/28044/how-many-ridges-are-quarter-and-why-are-they-there-first-place",
+   "zitat": "a shaved edge would be immediately obvious",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Deutsch: Rillen dienten früher als Schutz gegen das Beschneiden.",
+   "url": "https://utopia.de/ratgeber/rillen-in-euromuenzen-das-ist-ihr-zweck",
+   "zitat": "Früher dienten sie auch dazu, dass Münzen nicht am Rand beschnitten werden und damit weniger wertvoll gemacht werden konnten.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Der Rand erschwert bis heute das Fälschen.",
+   "url": "https://smb.museum-digital.de/pdf/object/146437.pdf?lang=de",
+   "zitat": "Dieser Rand soll Fälschungen erschweren und ist für Fälscher sehr schwer herzustellen.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; steht gleich in mehreren Museumseinträgen"
+  },
+  {
+   "aussage": "Euromünzen unterscheiden sich für Sehbehinderte auch durch die Riffelung am Rand.",
+   "url": "https://www.ecb.europa.eu/euro/visually/html/index.de.html",
+   "zitat": "Unterschiede bei Größe, Form, Farbe, Randriffelung und Gewicht (sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Echte Münzen haben je nach Wert unterschiedliche Riffelungen.",
+   "url": "https://www.bundesbank.de/de/aufgaben/bargeld/falschgeld/leitfaden-muenzen",
+   "zitat": "je nach Nennwert eine Randprägung mit unterschiedlichen Riffelungen (sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Kein Silber oder Gold im Kleingeld: Ein Euro ist aus Nickel-Messing und Kupfer-Nickel, fünfzig Cent aus Kupfer-Aluminium-Zink-Zinn.",
+   "url": "https://ecb.europa.eu/euro/coins/common/html/index.de.html",
+   "zitat": "1 Euro: 23,25 mm, 2,33 mm, 7,50 g, Rand gebrochen geriffelt; 50 Cent: 24,25 mm, 2,38 mm, 7,80 g",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Im sechzehnten und siebzehnten Jahrhundert wurde mit Schere, Messer oder Feile Silber vom Münzrand geholt; die fehlende Randgestaltung machte es leicht.",
+   "url": "https://www.ma-shops.com/constantin/item.php?id=3127",
+   "zitat": "Dabei wurden mit einer scharfen Schere, einem Messer oder einer Feile kleine Mengen Silber vom Münzrand entfernt. Begünstigt wurde diese Praxis durch die damals noch fehlende Randgestaltung vieler Großsilbermünzen.",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Randmuster der Euromünzen: zwei Euro fein geriffelt mit Schrift, ein Euro fein geriffelt mit drei glatten Abschnitten, fünfzig und zehn Cent grob, zwanzig Cent glatt mit sieben Kerben.",
+   "url": "https://ecb.europa.eu/euro/visually/html/index.nl.html",
+   "zitat": "Der Rand der 1-Euro-Münzen ist fein gekerbt, unterbrochen durch drei glatte Teile; 20 Cent glatt mit sieben Einkerbungen (übersetzt)",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Früher konntest du eine Münze beklauen und trotzdem mit ihr bezahlen.",
+   "ort": "studio, dunkler Holztisch mit warmem Licht",
+   "bild": "Extremes Makro: Eine Hand hält eine große Silbermünze (30 mm, glatter Rand) hochkant, eine alte Eisenfeile (18 cm, Holzgriff) liegt am Rand an. Darunter ein kleines Häufchen glänzender Silberspäne.",
+   "bewegung": "Vom ersten Bild an zieht die Feile über den Rand, Späne rieseln. Auf 'beklauen' fällt ein dicker Span groß vor die Kamera, auf 'bezahlen' schnippt der Daumen die Münze hoch, sie dreht sich in der Luft.",
+   "kamera": "Sehr nah, Kamera folgt der hochgeschnippten Münze",
+   "sfx": [
+    {
+     "name": "feile_metall",
+     "wort": 0,
+     "sekunden": 1.4,
+     "prompt": "small iron file rasping on soft silver coin edge, close, dry, rhythmic strokes",
+     "neu": true
+    },
+    {
+     "name": "ping_glas",
+     "wort": 10,
+     "sekunden": 0.5,
+     "prompt": "coin flick ping"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Münzen waren oft aus Silber oder Gold.",
+   "ort": "studio",
+   "bild": "Hellblauer Hintergrund. Eine Silbermünze und eine Goldmünze (je 30 mm, 2 mm dick) stehen hochkant, beide in der Mitte durchgeschnitten: Der Schnitt zeigt durchgehend massives Metall.",
+   "bewegung": "Auf 'Silber' klappt die linke Münze auf wie ein Buch, auf 'Gold' die rechte, die Schnittflächen glänzen auf.",
+   "kamera": "Halbkreis um beide Münzen, dann näher an die Schnittflächen",
+   "sfx": [
+    {
+     "name": "ping_glas",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "bright silver ring"
+    },
+    {
+     "name": "schimmer",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "warm golden shimmer"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Diebe feilten am Rand ein bisschen ab,",
+   "ort": "studio, dunkler Holztisch",
+   "bild": "Querschnitt durch den Münzrand, stark vergrößert: Münze liegt flach im Schnitt, die Feile mit ihren schrägen Zähnen greift von rechts an der Kante an. Eine dünne weiße Linie zeigt, wo der Rand vorher war.",
+   "bewegung": "Auf 'feilten' fährt die Feile dreimal über die Kante, jeder Zahn schält einen gekringelten Span ab. Auf 'bisschen' ist der Rand einen halben Millimeter hinter die weiße Linie zurückgewichen.",
+   "kamera": "Makro auf Höhe der Schnittkante, Kamera rüttelt leicht mit den Strichen",
+   "sfx": [
+    {
+     "name": "feile_metall",
+     "wort": 1,
+     "sekunden": 1.2,
+     "prompt": "file strokes on silver"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "schmolzen die Späne ein",
+   "ort": "studio, dunkler Holztisch",
+   "bild": "Kleiner grauer Schmelztiegel aus Ton (6 cm), vorn halb aufgeschnitten, unten Glut. Darin ein Berg Silberspäne.",
+   "bewegung": "Auf 'Späne' rutscht ein letzter Schwung hinein, auf 'ein' sacken die Späne zusammen und werden zu einer spiegelnden Silberpfütze.",
+   "kamera": "Von schräg oben in den Schnitt hinein",
+   "sfx": [
+    {
+     "name": "feuer_an",
+     "wort": 0,
+     "sekunden": 0.8,
+     "prompt": "small furnace flame"
+    },
+    {
+     "name": "blubb",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "thick molten blip"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "und bezahlten ganz normal mit dem Rest.",
+   "ort": "einfacher Marktstand aus Holz, heller Hintergrund",
+   "bild": "Viktor als Händler hinter einem Holzbrett mit drei Brotlaiben, eine Hand offen. Von vorn schiebt eine Hand mit grauem Ärmel die leicht kleinere Silbermünze hin.",
+   "bewegung": "Auf 'bezahlten' legt die Hand die Münze auf das Brett, auf 'normal' beißt Viktor prüfend hinein, nickt zufrieden und reicht ein Brot herüber.",
+   "kamera": "Halbnah über die Schulter des Käufers, langsamer Schub auf Viktors Gesicht",
+   "sfx": [
+    {
+     "name": "muenze",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "silver coin put on wooden board"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 3,
+     "sekunden": 0.3,
+     "prompt": "tooth on metal click"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Am glatten Rand fiel das kaum auf.",
+   "ort": "studio",
+   "bild": "Zwei Silbermünzen mit glattem Rand liegen aufeinander: unten die ganze, oben die befeilte, einen Millimeter kleiner im Durchmesser. Daneben schwebt ein goldgerahmtes Vergrößerungsglas.",
+   "bewegung": "Auf 'glatten' rollt sich der Rand der oberen Münze zu einem langen, völlig glatten Band ab. Auf 'kaum' fährt die Lupe das Band entlang, findet nichts und zuckt mit einem kleinen Kippen.",
+   "kamera": "Seitlich, Kamera fährt am Band entlang",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "thin metal band unrolling"
+    },
+    {
+     "name": "boing",
+     "wort": 5,
+     "sekunden": 0.5,
+     "prompt": "puzzled little boing"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Bis die Rillen kamen:",
+   "ort": "studio",
+   "bild": "Glatte Silbermünze steckt in einem dicken Stahlring mit innen eingeschnittenen Zähnen (Ring außen 60 mm, vorn aufgeschnitten).",
+   "bewegung": "Auf 'Rillen' drückt von oben ein Stempel, das Metall quetscht sich in die Zähne des Rings. Auf 'kamen' fährt der Stempel hoch und die Münze wird von unten aus dem Ring geschoben: ringsum gleichmäßige senkrechte Rillen.",
+   "kamera": "Makro von schräg oben, Ruck beim Druck, dann Umkreisung der fertigen Münze",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "heavy coin press stamp"
+    },
+    {
+     "name": "riegel",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "coin pushed up out of a steel ring, short metallic click"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Wer hier feilt, hinterlässt sofort eine kahle Stelle.",
+   "ort": "studio",
+   "bild": "Die geriffelte Silbermünze ganz groß hochkant, Rand zur Kamera. Die Feile liegt an.",
+   "bewegung": "Auf 'feilt' radiert ein einziger Strich sechs Rillen weg. Auf 'sofort' rollt sich der Rand zu einem Zahnband ab, auf 'kahle' blinkt die glatte Lücke mitten im gleichmäßigen Muster rot auf.",
+   "kamera": "Extremes Makro, dann seitliche Fahrt am Zahnband bis zur Lücke",
+   "sfx": [
+    {
+     "name": "feile_metall",
+     "wort": 2,
+     "sekunden": 0.7,
+     "prompt": "one short file stroke"
+    },
+    {
+     "name": "klick_reihe",
+     "wort": 4,
+     "sekunden": 0.9,
+     "prompt": "fast ticking along ridges, stops at gap"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Heute steckt in deinem Kleingeld weder Silber noch Gold.",
+   "ort": "studio, heller Holztisch",
+   "bild": "Eine offene Hand mit vereinfachten Euromünzen: zwei Euro, ein Euro, fünfzig, zwanzig und zehn Cent. Daneben eine Ein-Euro-Münze im Schnitt: gelblicher Ring, silbrig grauer Kern aus drei Schichten.",
+   "bewegung": "Auf 'Kleingeld' klirren die Münzen in der Hand, auf 'Silber' klappt der Ein-Euro-Schnitt auf, auf 'Gold' rollt die goldfarbene Fünfzig-Cent-Münze vor, zeigt ihren matten, gelben Schnitt und kippt enttäuscht um.",
+   "kamera": "Von oben auf die Hand, dann nah auf den Schnitt",
+   "sfx": [
+    {
+     "name": "muenzen_kasse",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "coins jingling in palm"
+    },
+    {
+     "name": "muenze",
+     "wort": 8,
+     "sekunden": 0.4,
+     "prompt": "coin tipping over"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Rillen haben viele Münzen trotzdem. Sie machen Fälschern Arbeit,",
+   "ort": "studio",
+   "bild": "Fünf Euromünzen stehen hochkant nebeneinander, Rand zur Kamera: zwei Euro fein geriffelt mit eingeprägter Schrift, ein Euro fein geriffelt mit drei glatten Abschnitten, fünfzig und zehn Cent grob geriffelt, zwanzig Cent glatt mit sieben Kerben.",
+   "bewegung": "Auf 'Rillen' drehen sich alle fünf gleichzeitig um die eigene Achse, die Muster laufen durch. Auf 'Fälschern' rollt eine plumpe graue Münze mit krummen, ungleichen Rillen dazwischen, auf 'Arbeit' eiert sie und fällt um.",
+   "kamera": "Flach auf Tischhöhe an der Reihe entlang",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 0,
+     "sekunden": 1.2,
+     "prompt": "ridges ticking while coins spin"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 8,
+     "sekunden": 0.3,
+     "prompt": "dull fake coin falling"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "und blinde Menschen ertasten damit den Wert.",
+   "ort": "heller, einfacher Raum",
+   "bild": "Ruth, ruhig und entspannt mit dunkler Brille, hält eine Ein-Euro-Münze zwischen Daumen und Zeigefinger. Am Ende der Fahrt ganz nah: Fingerkuppe auf dem Rand, die Haut drückt sich in die Rillen.",
+   "bewegung": "Auf 'ertasten' dreht sie die Münze, die Fingerkuppe gleitet über geriffelt, glatt, geriffelt. Auf 'Wert' lächelt sie und legt die Münze sicher auf den Tisch.",
+   "kamera": "Von ihrem Gesicht in einem Zug hinunter auf die Fingerkuppe, Makro",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 3,
+     "sekunden": 1.0,
+     "prompt": "very soft fingertip ticking over ridges"
+    },
+    {
+     "name": "muenze",
+     "wort": 6,
+     "sekunden": 0.4,
+     "prompt": "coin placed on table"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Und feilen? Die Feile kostet mehr als die Münze.",
+   "ort": "studio, dunkler Holztisch mit warmem Licht",
+   "bild": "Gleicher Ausschnitt wie s1, die Späne sind weg. Links die alte Feile mit Holzgriff, rechts hochkant in einer Hand eine einzelne Ein-Euro-Münze (vereinfacht, geriffelt).",
+   "bewegung": "Auf 'feilen' setzt die Hand die Feile an die Münze und stockt. Auf 'Feile' regnet neben die Feile ein Häufchen aus sechs Ein-Euro-Münzen: ihr Preis. Auf 'Münze' wackelt die einzelne Münze kläglich dagegen, dann zieht die Feile trotzig doch über den Rand, erste Späne fallen: Anfang von s1.",
+   "kamera": "Wie s1, sehr nah, am Ende gleiche Haltung von Feile und Münze",
+   "sfx": [
+    {
+     "name": "muenzen_kasse",
+     "wort": 3,
+     "sekunden": 0.7,
+     "prompt": "six coins dropping onto a wooden table"
+    },
+    {
+     "name": "feile_metall",
+     "wort": 8,
+     "sekunden": 0.6,
+     "prompt": "file dragged over coin edge"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Silbermünze alt: 30 mm Durchmesser, 2 mm dick, leicht unrund, frei erfundenes Bild (Krone und Punktkreis). Fassungen: glatter Rand; befeilt (29 mm, eine Seite flacher); geriffelt (etwa hundert senkrechte Rillen); geriffelt mit kahler Stelle von sechs Rillen. Goldfassung nur anderes Material.",
+  "Münzrand als Band: 94 x 2 mm, einmal glatt, einmal mit Rillen, einmal mit Lücke; rollt sich von der Münze ab (Biegen über Kurve).",
+  "Feile: Eisenblatt 18 cm x 15 mm x 4 mm mit schrägen Zähnen, gedrechselter Holzgriff 9 cm; Zähne für s3 als echtes Relief, vergrößert.",
+  "Silberspäne: gekringelte Streifen 1 bis 3 mm, etwa zweihundert Instanzen.",
+  "Prägering: Stahl, einteilig, außen 60 mm, innen 30 mm mit Zähnen, vorn für den Blick aufgeschnitten; Stempel von oben 30 mm, von unten schiebt ein zweiter die Münze heraus.",
+  "Euromünzen vereinfacht (nur Wertzahl, keine Landkarte, keine Sterne): zwei Euro 25,75 mm; ein Euro 23,25 x 2,33 mm, Ring gelblich, Kern silbergrau; fünfzig Cent 24,25 x 2,38 mm; zwanzig Cent 22,25 mm; zehn Cent 19,75 mm. Randmuster wie in s10 beschrieben. Grundform gibt es in lib/props_dinge.py (muenze), Rand muss neu als echtes Relief gebaut werden.",
+  "Schmelztiegel 6 cm im Schnitt, Marktbrett mit drei Broten, Lupe 5 cm.",
+  "Menschen: Viktor (s5), Ruth (s11), sonst nur Hände."
+ ],
+ "neue_sfx": [
+  {
+   "name": "feile_metall",
+   "prompt": "small iron hand file rasping on a soft silver coin edge, three dry rhythmic strokes, close up, no music",
+   "sekunden": 1.5
+  }
+ ],
+ "hinweis": "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (Netzwerkregeln). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Original gegengelesen. Nicht alle Münzen haben Rillen: Ein-, Zwei- und Fünf-Cent-Münzen sind am Rand glatt (zwei Cent mit einer umlaufenden Kerbe). Der Text sagt deshalb \"viele\". \"Kein Gold\" gilt auch für die goldfarbene Legierung der Zehn- bis Fünfzig-Cent-Münzen. Die Geschichte ist vor allem für England und die USA gut belegt, deshalb nennt der Text kein Land und kein Jahr. Prägen im Ring (s7) ist vereinfacht gezeigt. Der Schlusswitz rechnet mit einer einfachen neuen Feile für mehr als zwei Euro (Alltagspreis, keine Quelle)."
+}

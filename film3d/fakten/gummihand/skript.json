@@ -1,0 +1,341 @@
+{
+ "slug": "gummihand",
+ "kanal": "psyche",
+ "title": "Dein Gehirn hält eine Gummihand für deine",
+ "question": "Kann dein Gehirn eine Gummihand für die eigene halten?",
+ "description": "Die Gummihand-Illusion von Matthew Botvinick und Jonathan Cohen (Nature 1998): Sehen und Fühlen im gleichen Takt, und viele spüren die Berührung an der falschen Hand. Es klappt bei den meisten, aber nicht bei allen, und Forscher streiten, wie viel dabei Erwartung ist. Die Schreckreaktion maßen Armel und Ramachandran 2003 am Hautwiderstand.",
+ "hashtags": [
+  "#Gummihand",
+  "#Gehirn",
+  "#Psychologie",
+  "#Illusion",
+  "#Shorts"
+ ],
+ "tags": [
+  "Gummihand Illusion",
+  "rubber hand illusion",
+  "Gehirn austricksen",
+  "Psychologie Experiment",
+  "Botvinick Cohen",
+  "Wahrnehmung",
+  "Körpergefühl",
+  "Sinnestäuschung",
+  "Psychologie Fakten",
+  "3D Animation"
+ ],
+ "first_comment": "Ich hätte die Hand auch weggezogen, ganz ehrlich. Würdest du bei der Gummihand stillhalten? Wenn du kurz gezuckt hast, lass gern ein Like oder ein Abo da.",
+ "cover_text": "Nicht deine Hand",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "Rubber Hand Becomes Real Hand",
+   "views": 31525448,
+   "url": "https://www.youtube.com/watch?v=X-3aNHWiYu4"
+  },
+  {
+   "title": "the Rubber Hand Illusion 😮 || #shorts",
+   "views": 14436985,
+   "url": "https://www.youtube.com/watch?v=tlCf4XFNpjA"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Originalversuch: Botvinick und Cohen, Nature 391, 756 (1998); Berührungen werden an der Gummihand gespürt.",
+   "url": "https://www.doi.org/10.1038/35784",
+   "zitat": "tactile sensations are referred to a rubber hand (Suchauszug)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Beide Hände wurden mit zwei Pinseln möglichst gleichzeitig gestreichelt, die echte Hand war verdeckt.",
+   "url": "https://www.doi.org/10.1038/35784",
+   "zitat": "two paintbrushes, synchronising the timing of the brushing as closely as possible",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Versetztes Streicheln: die Täuschung bricht stark ein.",
+   "url": "https://www.doi.org/10.1038/35784",
+   "zitat": "mean 7% of the exposure period compared to 42% for the synchronously brushed group",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Meist nach etwa zehn bis fünfzehn Sekunden, bei den meisten, nicht bei allen.",
+   "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2022.834492/full",
+   "zitat": "the illusion occurring for most people within 10–15 s approximately",
+   "beleg": "Auszug aus der Websuche; Zuordnung zu genau diesem Frontiers-Artikel nicht sicher. Eine andere Übersicht nennt 'approximately eight out of ten' in weniger als fünfzehn Sekunden (PMC5345084)"
+  },
+  {
+   "aussage": "Ab etwa drei Zehntelsekunden Versatz spürt die Mehrheit die Täuschung nicht.",
+   "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2014.00404/full",
+   "zitat": "if the degree of asynchrony is greater than approximately 300 ms, then the illusion is not experienced by the majority of participants",
+   "beleg": "Auszug aus der Websuche; Zuordnung zu genau diesem Frontiers-Artikel nicht sicher"
+  },
+  {
+   "aussage": "Wird der Gummihand ein Schlag angedroht, zuckt der Mensch zusammen und schwitzt messbar.",
+   "url": "https://www.scientificamerican.com/article/the-phantom-hand-2008-05/",
+   "zitat": "the person winces and even starts sweating ... We demonstrated this reaction objectively by measuring a sudden decrease in electrical skin resistance",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Fachartikel dazu: Armel und Ramachandran 2003, starke Hautleitreaktion, obwohl der echten Hand nichts geschah.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1691405",
+   "zitat": "subjects displayed a strong skin conductance response when the table or rubber hand was 'injured' (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Hirnscanner: Drohung gegen die Gummihand weckt den Drang, sie wegzuziehen (Ehrsson u. a. 2007, PNAS).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1887585",
+   "zitat": "Medial wall motor areas showed activity linked to an urge to pull the artificial hand away when it was threatened (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Aufbau mit Trennwand und zwei Pinseln.",
+   "url": "https://www.jove.com/de/v/10291/studying-proprioception-using-the-rubber-hand-illusion",
+   "zitat": "Gummihand, zwei Pinsel und eine Trennwand, damit die Versuchsperson die echte Hand nicht sieht (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Einschränkung: Ein Teil des Effekts könnte Erwartung sein (Kritik von P. Lush).",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.901413/full",
+   "zitat": "demand characteristics provide a more probable and straightforward explanation (Suchauszug)",
+   "beleg": "Auszug aus der Websuche; Zuordnung zu genau diesem Artikel nicht sicher"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Ein Hammer saust auf die Gummihand, und du reißt deine echte weg.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Nah auf den Tisch, Blick schräg von vorn oben. Mitte: eine Gummihand (rechte Hand, 19 cm, glänzend, etwas zu rosa, gerader Schnitt am Handgelenk mit sichtbarem Gummirand), der Ansatz unter einem dunkelblauen Tuch. Kamera schaut Karim an, seine rechte Seite ist also links im Bild. Links neben der Gummihand steht eine undurchsichtige weiße Trennwand (30 cm hoch, 40 cm tief, 1 cm dick), ganz links dahinter, von vorn für die Zuschauer sichtbar, liegt die echte rechte Hand mit dunkelblauem Ärmel. Oben der große Spielzeughammer mit rotem weichen Kopf (12 cm breit) und gelbem Stiel, geführt von einer Hand mit hellem Ärmel (Lena, sonst nicht zu sehen). Hinter dem Tisch Karim.",
+   "bewegung": "Bild 1: Der Hammer ist schon auf halbem Weg nach unten. Auf 'Hammer' trifft er, die Gummihand staucht sich wie Gelee und federt zurück. Auf 'reißt' zieht Karim die echte Hand an die Brust, Augen weit aufgerissen, Mund offen.",
+   "kamera": "Nah auf den Einschlag, dann schneller Schwenk hoch auf Karims Gesicht",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "squeaky toy hammer hit",
+     "versatz": 0.25
+    },
+    {
+     "name": "whoosh",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "fast arm pulled away"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Getroffen hat er nur Gummi.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Makro: Der rote Hammerkopf liegt noch auf der Gummihand, die Finger der Gummihand stehen verbogen ab.",
+   "bewegung": "Auf 'Getroffen' hebt sich der Hammer, auf 'Gummi' schnippen die fünf Gummifinger nacheinander in ihre Form zurück und wackeln nach.",
+   "kamera": "Makro, leichter Schub",
+   "sfx": [
+    {
+     "name": "gummi_spannen",
+     "wort": 0,
+     "sekunden": 0.7,
+     "prompt": "rubber stretching"
+    },
+    {
+     "name": "boing",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "rubber wobble"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Dein Gehirn hatte die falsche Hand längst adoptiert.",
+   "ort": "studio",
+   "bild": "Kopf im Längsschnitt von der Seite (Körpermitte, Gesicht nach links), Gehirn rosa mit Windungen. Vor dem Gesicht schwebt klein die Gummihand auf einem Kissen.",
+   "bewegung": "Auf 'Gehirn' leuchtet das Gehirn warm auf. Auf 'adoptiert' wächst aus der Tastrinde oben ein gelber Nervenfaden, legt sich wie ein Lasso um die Gummihand und zieht sie sanft heran.",
+   "kamera": "Halbnah, langsame Fahrt vom Gehirn zur Gummihand",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "warm glowing shimmer"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 7,
+     "sekunden": 0.3,
+     "prompt": "soft suction pop"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Der Trick: Deine echte liegt hinter einer Wand.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Blick senkrecht von oben auf den Tisch. Links die Gummihand, in der Mitte die Trennwand von oben als weißer Strich, rechts die echte Hand in gleicher Haltung. Am unteren Bildrand Karims Schultern und Haaransatz, er schaut zur Gummihand. Abstand der beiden Hände etwa 15 cm.",
+   "bewegung": "Auf 'echte' winken die echten Finger kurz und legen sich flach hin. Auf 'Wand' senkt sich die Trennwand von oben zwischen die beiden Hände, das dunkelblaue Tuch rutscht über beide Handgelenke.",
+   "kamera": "Draufsicht, langsame Drehung um zehn Grad",
+   "sfx": [
+    {
+     "name": "ablegen_weich",
+     "wort": 7,
+     "sekunden": 0.3,
+     "prompt": "cardboard screen put down on a table"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Zwei Pinsel streicheln beide im gleichen Takt.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Gleiche Draufsicht, näher. Zwei gleiche Malerpinsel (3 cm breit, helle Borsten, Holzstiel), geführt von zwei Händen, die von oben ins Bild ragen (Lena, helle Ärmel).",
+   "bewegung": "Ab 'streicheln' streichen beide Pinsel exakt gleichzeitig vom Handrücken zur Spitze des Zeigefingers, heben ab, setzen neu an. Ein Strich dauert eine Sekunde. Auf 'Takt' ein kurzer weißer Lichtring an beiden Fingerspitzen im selben Moment.",
+   "kamera": "Draufsicht, sanfter Schub auf die Mitte zwischen den Händen",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 2,
+     "sekunden": 0.9,
+     "prompt": "soft paint brush stroking over skin"
+    },
+    {
+     "name": "papier_leicht",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "soft paint brush stroking over skin"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Dein Auge sieht den Strich, deine Haut fühlt ihn.",
+   "ort": "studio",
+   "bild": "Bild waagerecht geteilt durch Tiefe, nicht durch eine Linie: vorn oben ein Auge im Schnitt (Augapfel 2,4 cm, Hornhaut, Linse, Netzhaut), dahinter die Gummihand mit Pinsel; unten ein Hautschnitt der echten Fingerkuppe, darüber die Pinselborsten.",
+   "bewegung": "Auf 'Auge' läuft ein hellblauer Lichtpunkt durch die Linse zur Netzhaut und weiter in den Sehnerv. Auf 'Haut' drücken die Borsten die Fingerkuppe ein, ein Tastkörperchen blitzt gelb auf und schickt einen gelben Punkt in den Nerv.",
+   "kamera": "Kamera sinkt vom Auge hinunter zur Fingerkuppe",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 2,
+     "sekunden": 0.5,
+     "prompt": "small bright nerve zap"
+    },
+    {
+     "name": "nerv_zap",
+     "wort": 7,
+     "sekunden": 0.5,
+     "prompt": "small nerve zap"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Das passt, also macht dein Gehirn eine Hand daraus.",
+   "ort": "studio",
+   "bild": "Kopfschnitt groß. Von vorn kommt die hellblaue Punktreihe (Sehen), von unten durchs Rückenmark die gelbe (Fühlen), beide im selben Takt. Sie treffen sich oben im Gehirn. Darüber schweben zwei Handumrisse aus Licht, blau und gelb.",
+   "bewegung": "Auf 'passt' kommen beide Punkte genau gleichzeitig an und werden weiß. Auf 'eine' schieben sich die beiden Handumrisse übereinander und verschmelzen zu einer weißen Hand.",
+   "kamera": "Nah, kleiner Kreisbogen um den Treffpunkt",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 6,
+     "sekunden": 0.9,
+     "prompt": "two sounds merging into one warm shimmer"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Bald spüren viele den Pinsel im Gummi.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Karim von vorn, Brustbild hinter dem Tisch, unten im Bild die Gummihand mit Pinsel. Er sieht die Gummihand an.",
+   "bewegung": "Auf 'spüren' wandert ein warmes Leuchten vom Pinsel in die Gummihand hinein, sie wird für einen Moment hautfarben und bekommt feine Poren. Auf 'Gummi' schaut Karim verblüfft hoch in die Kamera.",
+   "kamera": "Von der Gummihand hoch auf sein Gesicht",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "soft paint brush stroking"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Streicheln sie versetzt, klappt es kaum noch.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Draufsicht wie zuvor, beide Hände, beide Pinsel.",
+   "bewegung": "Ab 'versetzt' laufen die Pinsel gegeneinander versetzt: Streicht der eine, hebt der andere ab. Auf 'kaum' verblasst das warme Leuchten in der Gummihand, sie sieht wieder nach Gummi aus und kippt leicht zur Seite.",
+   "kamera": "Gleiche Draufsicht, leichter Rückzug",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 2,
+     "sekunden": 0.6,
+     "prompt": "paint brush stroke out of rhythm"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 5,
+     "sekunden": 0.3,
+     "prompt": "dull soft rubber thud"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Wer der falschen Hand droht, bringt dich ins Schwitzen.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Karims Gesicht groß, davor unscharf der rote Hammer, der über der Gummihand schwebt.",
+   "bewegung": "Auf 'droht' hebt sich der Hammer langsam ins Bild, Karims Augen folgen ihm. Auf 'Schwitzen' rollt eine dicke Schweißperle von der Stirn über die Schläfe, er kneift ein Auge zu.",
+   "kamera": "Porträt, langsamer Schub, Schärfe springt vom Hammer aufs Gesicht",
+   "sfx": [
+    {
+     "name": "spannung_knarren",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "slow creaking tension"
+    },
+    {
+     "name": "wassertropfen",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "single small drop"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Nur eine bleibt völlig entspannt: die Gummihand.",
+   "ort": "heller Raum: weiße Wand, heller Holztisch",
+   "bild": "Totale des Tischs wie in Einstellung eins. Karim hält die echte Hand schützend an der Brust. Die Gummihand liegt ruhig da, zwischen Daumen und Zeigefinger steckt ein kleines buntes Papierschirmchen.",
+   "bewegung": "Auf 'entspannt' wackelt nur das Schirmchen. Auf 'Gummihand' saust der Hammer von oben wieder los, das letzte Bild endet auf halbem Weg nach unten (Schleife zu Bild 1).",
+   "kamera": "Langsamer Schub auf die Gummihand, letzter Ausschnitt gleich dem ersten",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "hammer swinging down fast"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Rechte Hand, 19 cm, aus lib/props_hand.py, zweimal benutzt: echt (Karims Hautton, dunkelblauer Ärmel, bewegliche Finger) und Gummi (rosa, glänzend, gerader Rand am Handgelenk, Shape Keys: ruhig, gestaucht, verbogen)",
+  "Spielzeughammer: weicher roter Kopf 12 cm breit, 8 cm Durchmesser, gelber Stiel 28 cm; Kopf staucht sich beim Aufprall",
+  "Trennwand weiß, 40 cm lang, 30 cm hoch, 1 cm dick, mit Fuß; dunkelblaues Tuch 50 mal 30 cm über beiden Handgelenken",
+  "Holztisch 120 mal 70 cm, weiße Wand",
+  "Zwei gleiche Pinsel: 3 cm breit, 20 cm lang, Borsten biegsam; zwei Hände mit hellen Ärmeln (Lena, sonst nicht zu sehen)",
+  "Kopf im Längsschnitt: Kinn bis Scheitel 23 cm, Stirn bis Hinterkopf 19 cm, Haut 4 mm, Schädel 6 mm, Großhirn, Kleinhirn, Hirnstamm, Rückenmark (gleiches Modell wie in den anderen Kopf-Filmen möglich)",
+  "Auge im Schnitt: Augapfel 2,4 cm, Hornhaut, Iris, Linse, Netzhaut, Sehnerv; Fingerkuppe im Schnitt mit Tastkörperchen und Nerv",
+  "Papierschirmchen 5 cm, Schweißperle 5 mm",
+  "Mensch: karim, sitzend hinter dem Tisch, Mienen geschockt, verblüfft, misstrauisch"
+ ],
+ "offene_punkte": [
+  "Originalseiten waren aus der Sitzung nicht abrufbar, Zitate aus Suchauszügen.",
+  "Einstellung eins zeigt den Versuch, nachdem die Täuschung wirkt. Nur Gummi wird getroffen, der Hammer ist ein weiches Spielzeug.",
+  "Seiten: beides rechte Hände, die echte liegt von Karim aus weiter außen rechts. Bei der Kamera von vorn ist sie links im Bild, in den Draufsichten (Karim unten) rechts.",
+  "Die Schweißperle auf der Stirn ist die lustige Fassung: Gemessen wurde das Schwitzen an der Haut der Hand (Hautleitwert)."
+ ]
+}

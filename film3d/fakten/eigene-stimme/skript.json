@@ -1,0 +1,333 @@
+{
+ "slug": "eigene-stimme",
+ "kanal": "psyche",
+ "title": "Warum deine Stimme auf Aufnahmen so fremd klingt",
+ "question": "Warum klingt deine Stimme auf Aufnahmen so fremd?",
+ "description": "Beim Sprechen hörst du dich über die Luft und über die Knochen, die Aufnahme kennt nur die Luft. Das ist die übliche Erklärung, aber wahrscheinlich nicht die einzige. Hughes und Harrison (2013) ließen achtzig Leute Stimmen bewerten: Die eigene fanden sie attraktiver, als andere sie fanden, die meisten hatten sich wohl gar nicht erkannt.",
+ "hashtags": [
+  "#Stimme",
+  "#Sprachnachricht",
+  "#Psychologie",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "eigene Stimme",
+  "Stimme auf Aufnahme",
+  "Sprachnachricht",
+  "warum klingt meine Stimme anders",
+  "Knochenschall",
+  "Knochenleitung",
+  "Innenohr",
+  "Psychologie Fakten",
+  "Hughes Harrison 2013",
+  "3D Animation"
+ ],
+ "first_comment": "Ich höre meine eigenen Sprachnachrichten grundsätzlich nie ab. Magst du deine Stimme oder spulst du weg? Wenn du dich ertappt fühlst, lass gern ein Like oder ein Abo da.",
+ "cover_text": "Das bin ich nicht",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why Does Our Voice Sound So Weird When We Hear It In Recordings?",
+   "views": 7674603,
+   "url": "https://www.youtube.com/watch?v=FgutOPqCfDg"
+  },
+  {
+   "title": "Why We HATE Our Voice 😱",
+   "views": 6828531,
+   "url": "https://www.youtube.com/watch?v=QqVusA4y7K8"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Beim Sprechen hört man sich über die Luft und über den Körper; der Kopf verstärkt tiefe Schwingungen, die Aufnahme hat nur die Luft (Timothy Hullar, Washington University).",
+   "url": "https://www.scientificamerican.com/article/why-does-my-voice-sound-different/",
+   "zitat": "the mechanical properties of your head enhance its deeper, lower-frequency vibrations (Suchauszug)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Deutsch: Ein Aufnahmegerät erfasst nur den Luftschall, für andere klingt die Stimme genau so.",
+   "url": "https://www.spektrum.de/frage/warum-hoert-sich-die-eigene-stimme-auf-dem-tonband-anders-an/940370",
+   "zitat": "Ein Aufnahmegerät erfasst nur den Luftschall, nicht den Knochenschall (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Eigene Stimme besteht für uns aus Knochen- und Luftschall, die Aufnahme nur aus Luftschall.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019673/",
+   "zitat": "Own-voice includes sounds from both bone conduction and air conduction, while the recorded-voice only includes sounds from air conduction.",
+   "beleg": "Auszug aus der Websuche; Zuordnung zu genau diesem Treffer nicht sicher"
+  },
+  {
+   "aussage": "Knochenschall hilft, die eigene Stimme zu erkennen; er ist mehr als nur ein Tieftonfilter, die Erklärung ist also nicht vollständig.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9929504/",
+   "zitat": "self-other but not familiar-other voice discrimination improved for stimuli presented using bone as compared with air conduction",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Fehlt der tiefe Anteil, klingt die Aufnahme dünner und höher.",
+   "url": "https://www.popsci.com/scitech/article/2009-06/why-your-voice-sounds-different-recordings/",
+   "zitat": "the sound we're used to hearing has a lower frequency from the bone vibrations",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Hughes und Harrison 2013 (Perception): achtzig Männer und Frauen bewerteten Stimmen, ohne zu wissen, dass die eigene dabei war.",
+   "url": "https://pure.psu.edu/en/publications/i-like-my-voice-better-self-enhancement-bias-in-perceptions-of-vo/",
+   "zitat": "were not told that their own recorded voices were included in the presentation",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Sie bewerteten die eigene Stimme besser, als andere sie bewerteten.",
+   "url": "https://pure.psu.edu/en/publications/i-like-my-voice-better-self-enhancement-bias-in-perceptions-of-vo/",
+   "zitat": "participants rated their own voices as sounding more attractive than others had rated their voices",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Die meisten erkannten sich nach Einschätzung der Forscherinnen nicht.",
+   "url": "https://sciencedaily.com/releases/2013/09/130912112733.htm",
+   "zitat": "researchers believe that most participants did not recognize or realize their own voices were included (Suchauszug)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Wie viel der Knochen beiträgt, hängt vom Ton ab. Messungen finden den Knochenanteil je nach Verfahren vor allem zwischen etwa 0,7 und 2 Kilohertz stark, also nicht nur im tiefen Bass. Darum im Text 'wohl'.",
+   "url": "https://research.chalmers.se/en/publication/125312",
+   "zitat": "The BC part of one's own voice dominated at frequencies between 1 and 2 kHz for most of the phonemes (Reinfeldt u. a. 2010)",
+   "beleg": "Auszug aus der Websuche bei der Gegenprüfung, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Fachüberblick: Durch die Betonung tiefer Töne hören wir uns tiefer, als andere uns hören.",
+   "url": "https://pubs.asha.org/doi/10.1044/2020_JSLHR-20-00097",
+   "zitat": "because of the low-frequency emphasis, we hear our voice as lower compared with how our voice sounds to others (Suchauszug)",
+   "beleg": "Auszug aus der Websuche bei der Gegenprüfung; Zuordnung zu genau diesem Treffer nicht sicher"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du hörst deine Sprachnachricht ab und denkst: Wer ist das denn?",
+   "ort": "helles Wohnzimmer, einfache helle Wand, Sofa",
+   "bild": "Lena auf dem Sofa, Brustbild. Sie hält ein Handy ohne Marke schräg neben ihr Ohr, Bildschirm halb zur Kamera, darauf eine blaue Sprachwelle ohne Schrift.",
+   "bewegung": "Ab Bild 1 schwingt die Sprachwelle auf dem Bildschirm und hellblaue Schallringe kommen aus dem Handy. Auf 'denkst' entgleitet ihr das Gesicht, auf 'Wer' reißt sie die Augen auf und hält das Handy mit gestrecktem Arm von sich weg.",
+   "kamera": "Brustbild, Schub auf ihr Gesicht, auf 'Wer' ruckartiger kleiner Rückzug",
+   "sfx": [
+    {
+     "name": "nachricht_ton",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "phone message ping"
+    },
+    {
+     "name": "boing",
+     "wort": 7,
+     "sekunden": 0.6,
+     "prompt": "comedic surprised spring"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Beim Reden hörst du dich doppelt.",
+   "ort": "studio",
+   "bild": "Kopf im Längsschnitt von der Seite, Gesicht nach links: Mundhöhle mit Zunge, Rachen, Kehlkopf mit zwei Stimmlippen, cremefarbener Schädelknochen, Gehirn. Das Ohr mit Gehörgang, Trommelfell und Schnecke ist als zweites Schnittfenster auf derselben Seite freigelegt.",
+   "bewegung": "Auf 'Reden' öffnet sich der Mund und die Stimmlippen flattern. Auf 'doppelt' gehen von ihnen zwei Wellen aus: eine hellblaue aus dem Mund, eine warm orange nach oben in den Knochen.",
+   "kamera": "Vom Profil in den Schnitt hinein, halbnah",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "soft whoosh into a head"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "warm low vocal hum pulse"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Einmal durch die Luft, außen herum ins Ohr.",
+   "ort": "studio",
+   "bild": "Derselbe Kopf, davor hellblaue Schallringe (dünne Bögen, Abstand etwa 3 cm).",
+   "bewegung": "Auf 'Luft' laufen die blauen Ringe aus dem Mund. Auf 'außen' wandern sie im Bogen um die Wange, auf 'Ohr' laufen sie in den Gehörgang, das Trommelfell zittert, dahinter bewegen sich die drei Gehörknöchelchen.",
+   "kamera": "Kamera folgt den Ringen vom Mund um die Wange zum Ohr",
+   "sfx": [
+    {
+     "name": "luftstrahl_fein",
+     "wort": 3,
+     "sekunden": 1.0,
+     "prompt": "airy light breath sound travelling"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Und einmal von innen, weil dein Schädel mitschwingt.",
+   "ort": "studio",
+   "bild": "Makro auf Kehlkopf und Schädel im Schnitt: Stimmlippen von hinten oben als zwei helle Falten (15 mm lang), darüber Rachen, Kiefer, Schädelbasis, das Innenohr mitten im Knochen.",
+   "bewegung": "Auf 'innen' öffnen und schließen sich die Stimmlippen schnell (Zeitlupe). Auf 'Schädel' zittert der ganze Knochen sichtbar in kleinen Wellen, das Orange läuft vom Hals durch Kiefer und Schädelbasis bis zur Schnecke und lässt sie warm aufleuchten.",
+   "kamera": "Fahrt vom Kehlkopf durch den Knochen hinauf zum Innenohr",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 6,
+     "sekunden": 0.9,
+     "prompt": "deep warm resonance through bone"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Der Knochen verstärkt wohl vor allem tiefe Töne.",
+   "ort": "studio",
+   "bild": "Schnecke im Schnitt groß (in echt 9 mm breit, zweieinhalb Windungen), eingebettet in cremefarbenen Knochen mit feinen Poren. Von außen kommen über den Knochen breite, träge orange Wellen.",
+   "bewegung": "Auf 'Knochen' schlägt die erste breite Welle an, auf 'tiefe' schwingt die innerste Windung (dort sitzen die tiefen Töne) am stärksten und leuchtet orange, die äußere bleibt fast ruhig.",
+   "kamera": "Makro, langsame Drehung um die Schnecke",
+   "sfx": [
+    {
+     "name": "treffer_tief",
+     "wort": 6,
+     "sekunden": 1.2,
+     "prompt": "deep warm bass tone",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Darum klingst du für dich voll und warm.",
+   "ort": "studio",
+   "bild": "Lena singt im Halbprofil, um sie herum mischen sich dicke orange und feine blaue Schallbänder zu einem breiten goldenen Band.",
+   "bewegung": "Auf 'voll' verschmelzen die Bänder und werden doppelt so dick, auf 'warm' schließt sie genießerisch die Augen, eine Hand an der Brust wie ein Opernstar.",
+   "kamera": "Halbnah, sanfter Bogen um sie herum",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "rich warm shimmering chord"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Das Handy bekommt nur die Luft ab.",
+   "ort": "studio",
+   "bild": "Kopfschnitt links, rechts ein Handy, senkrecht, unten die kleine Mikrofonöffnung (2 mm) groß erkennbar, Gehäuse an der Ecke aufgeschnitten, darin die Mikrofonkapsel.",
+   "bewegung": "Auf 'Handy' laufen blaue Ringe vom Mund zur Öffnung und hinein, die Kapsel zittert. Auf 'nur' kommt das orange Leuchten im Schädel bis an die Hautkante, prallt innen ab und bleibt im Kopf.",
+   "kamera": "Nah auf die Lücke zwischen Mund und Handy, Schub auf das Mikrofon",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 1,
+     "sekunden": 0.3,
+     "prompt": "small dry tap"
+    },
+    {
+     "name": "luftstrahl_fein",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "airy thin sound"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Dort klingst du dünner und höher.",
+   "ort": "studio",
+   "bild": "Das goldene breite Band aus Einstellung sechs läuft in das Handy hinein und kommt oben als dünner hellblauer Faden wieder heraus.",
+   "bewegung": "Auf 'dünner' schrumpft das Band am Handy auf ein Viertel, auf 'höher' zappelt der Faden schnell und steigt nach oben, das Handy hüpft wie ein quäkendes Radio.",
+   "kamera": "Seitliche Fahrt dem Band entlang durch das Handy hindurch",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "tiny squeaky thin tone"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Im Test bewerteten Leute Stimmen. Keiner sagte ihnen: Die eigene ist dabei.",
+   "ort": "studio",
+   "bild": "Tisch von oben schräg: Karim mit Kopfhörern, vor ihm sechs graue Lautsprecherwürfel (8 cm) in einer Reihe, in seiner Hand eine Karte mit Sternen (Symbole, keine Schrift).",
+   "bewegung": "Auf 'bewerteten' hüpfen die Würfel nacheinander und schicken Schallringe. Auf 'eigene' dreht sich der fünfte Würfel, auf seiner Rückseite klebt ein kleines Foto von Karim. Er merkt nichts.",
+   "kamera": "Fahrt an den Würfeln entlang, Stopp beim fünften",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 2,
+     "sekunden": 1.0,
+     "prompt": "small boxes popping in a row"
+    },
+    {
+     "name": "papier_leicht",
+     "wort": 9,
+     "sekunden": 0.5,
+     "prompt": "small card flip"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Sie fanden sich schöner, als andere sie fanden.",
+   "ort": "studio",
+   "bild": "Der fünfte Würfel in der Mitte. Links Karim mit Kopfhörern, rechts Lena mit Kopfhörern, vor jedem eine kleine Säule aus gelben Sternen.",
+   "bewegung": "Auf 'schöner' wächst Karims Sternsäule auf fünf, er nickt schwärmerisch. Auf 'andere' bleibt Lenas Säule bei drei stehen, sie wiegt höflich den Kopf.",
+   "kamera": "Halbnah, Schwenk von Karim zu Lena",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 3,
+     "sekunden": 0.7,
+     "prompt": "stars appearing sparkle"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 5,
+     "sekunden": 0.3,
+     "prompt": "dry tick"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Die Stimme aus dem Handy ertragen alle anderen seit Jahren.",
+   "ort": "helles Wohnzimmer, einfache helle Wand, Sofa",
+   "bild": "Lena wie in Einstellung eins auf dem Sofa mit Handy. Neben ihr sitzt Jonas mit gelassenem, leicht müdem Blick.",
+   "bewegung": "Auf 'Handy' kommen wieder blaue Ringe aus dem Gerät. Auf 'ertragen' nickt Jonas langsam und legt ihr tröstend die Hand auf die Schulter. Auf 'Jahren' hebt sie das Handy wieder ans Ohr, gleiche Haltung wie im ersten Bild (Schleife).",
+   "kamera": "Von Jonas zu Lena, Endausschnitt gleich dem ersten",
+   "sfx": [
+    {
+     "name": "nachricht_ton",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "phone message ping"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 5,
+     "sekunden": 0.3,
+     "prompt": "gentle pat on a shoulder"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Kopf im Längsschnitt von der Seite: Kinn bis Scheitel 23 cm, Stirn bis Hinterkopf 19 cm; Haut 4 mm, Schädelknochen 6 mm cremefarben und als eigenes Teil wellenfähig, Kiefer beweglich, Zunge, Rachen, Kehlkopf 4 cm hoch vorn am Hals; Gehirn",
+  "Stimmlippen: zwei helle Falten, 15 mm lang, öffnen und schließen (Shape Key)",
+  "Ohr im Schnitt: Ohrmuschel 6 cm, Gehörgang 2,5 cm lang, Trommelfell 9 mm, drei Gehörknöchelchen, Schnecke 9 mm breit mit zweieinhalb Windungen, im Schläfenbein eingebettet; Schnecke auch einzeln groß",
+  "Schallwellen: hellblaue dünne Bögen (Luft), breite orange Wellen im Knochen (Emission, wandernde Maske), goldenes Mischband als Kurve mit veränderlicher Dicke",
+  "Handy 15 mal 7 cm ohne Marke mit Sprachwelle auf dem Bildschirm, Mikrofonöffnung 2 mm, aufgeschnittene Ecke mit Mikrofonkapsel 4 mm",
+  "Sechs graue Lautsprecherwürfel 8 cm, einer mit kleinem Porträtfoto auf der Rückseite; gelbe Sterne 3 cm als Symbole",
+  "Sofa und helle Wand (set_wohnung), Menschen: lena (Hauptfigur), jonas in s11, karim in s9 und s10; große Kopfhörer ohne Marke"
+ ],
+ "offene_punkte": [
+  "Hörbarer Unterschied (freiwillig): Nach dem Ton-Schritt in voice.wav die Worte von Einstellung sechs im Bass leicht anheben (unter 200 Hz etwa vier Dezibel) und die von Einstellung acht unter 500 Hz abschneiden. Nur in der eigenen voice.wav, kern.py nicht ändern; ein neuer Ton-Schritt überschreibt das.",
+  "Die Schnecke: Tiefe Töne sitzen an der Spitze, also in der innersten Windung.",
+  "Mere Exposure und der schwarze Sack bleiben draußen (schon verfilmt).",
+  "Originalseiten waren aus der Sitzung nicht abrufbar, Zitate aus Suchauszügen."
+ ]
+}

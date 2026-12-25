@@ -1,0 +1,341 @@
+{
+ "slug": "selbst-kitzeln",
+ "kanal": "psyche",
+ "title": "Warum du dich nicht selbst kitzeln kannst",
+ "question": "Warum kitzelt es nur, wenn andere dich berühren?",
+ "description": "Dein Kleinhirn hilft vorherzusagen, was du durch deine eigene Bewegung gleich spürst, und dieses Gefühl wird gedämpft. Belege: Blakemore, Wolpert und Frith 1998 (Hirnscanner) und Blakemore, Frith und Wolpert 1999 (Roboter mit Verzögerung). Es waren kleine Laborversuche an der Handfläche, warum wir überhaupt kitzlig sind, ist weiter offen.",
+ "hashtags": [
+  "#Kitzeln",
+  "#Gehirn",
+  "#Psychologie",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "selbst kitzeln",
+  "warum kann man sich nicht selbst kitzeln",
+  "Kleinhirn",
+  "Gehirn",
+  "Psychologie Fakten",
+  "Blakemore",
+  "Roboter Experiment",
+  "Kitzeln Erklärung",
+  "3D Animation",
+  "Querschnitt Kopf"
+ ],
+ "first_comment": "Ich habe es beim Schreiben natürlich trotzdem noch mal probiert. Wo bist du am schlimmsten kitzlig: Fuß, Bauch oder Hals? Wenn du lachen musstest, lass gern ein Like oder ein Abo da.",
+ "cover_text": "Kitzel dich selbst",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why We Can't Tickle Ourselves 😱",
+   "views": 41959666,
+   "url": "https://www.youtube.com/watch?v=5ZEa8GeSrVI"
+  },
+  {
+   "title": "If You Can Tickle Yourself…😱",
+   "views": 1363171,
+   "url": "https://www.youtube.com/watch?v=kFVTEHC9eBg"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Selbst erzeugte Berührung kitzelt weniger als die gleiche Berührung von außen (Blakemore, Wolpert, Frith 1998, Nature Neuroscience).",
+   "url": "https://link.springer.com/article/10.1038/2870",
+   "zitat": "A self-produced tactile stimulus is perceived as less ticklish than the same stimulus generated externally.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Das Kleinhirn sagt die Folgen der eigenen Bewegung voraus und liefert das Signal zum Dämpfen.",
+   "url": "https://link.springer.com/article/10.1038/2870",
+   "zitat": "suggests that the cerebellum is involved in predicting the specific sensory consequences of movements, providing the signal that is used to cancel the sensory response to self-generated stimulation",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Mit wachsender Verzögerung zwischen eigener Bewegung und Berührung stieg die Kitzligkeit (Blakemore, Frith, Wolpert 1999, Journal of Cognitive Neuroscience; ein Roboter berührte die Handfläche).",
+   "url": "https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf",
+   "zitat": "(the tickliness rating increased) significantly with increasing delay and trajectory perturbation",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Ohne Verzögerung kaum kitzlig, mit einer bis drei Zehntelsekunden Verzögerung deutlich mehr.",
+   "url": "https://theconversation.com/why-we-cant-tickle-ourselves-59698",
+   "zitat": "When people tickled themselves in this way, they didn't rate the sensation as very ticklish. However, when the robot transferred the tickle-movements with a slight delay of 100-300 milliseconds, it felt a lot more ticklish.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Blakemore selbst: Je länger die Verzögerung, desto kitzliger.",
+   "url": "https://www.scientificamerican.com/article/why-cant-a-person-tickle/",
+   "zitat": "the longer the delay, the more tickly it feels (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Deutsch: Versuche am University College London, Roboterarm, Verzögerung bringt den Lacheffekt zurück, Kleinhirn als Vorwarnung.",
+   "url": "https://wissenschaft.de/artikel/warum-selbstkitzeln-nicht-zum-lachen-ist",
+   "zitat": "Bei einer Verzögerung von mehr als einer Fünftelsekunde setzte der Lacheffekt wieder ein (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Dämpfung geschieht in Tastrinde und weiteren Gebieten, nicht im Kleinhirn selbst; die Tastrinde war beim Selbstkitzeln weniger aktiv.",
+   "url": "https://www.scientificamerican.com/article/why-cant-a-person-tickle/",
+   "zitat": "somatosensory cortex and anterior cingulate cortex show lower activity during self-tickling (Suchauszug, sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Übersicht mit derselben Aussage (Blakemore, Wolpert, Frith 2000, NeuroReport).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10943682/",
+   "zitat": "as the discrepancy between predicted and actual sensory feedback increases during self-produced tactile stimulation there is a concomitant decrease in the level of sensory attenuation and an increase in tickliness",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Aufbau: Die linke Hand bewegt den Roboter, die rechte Handfläche spürt die Berührung.",
+   "url": "https://wolpertlab.neuroscience.columbia.edu/sites/default/files/content/papers/BlaWolFri99.pdf",
+   "zitat": "Subjects moved the arm of a robot with their left hand to produce the tactile stimulus on their right hand via a second robot",
+   "beleg": "Auszug aus der Websuche bei der Gegenprüfung, Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Jemand kitzelt dich mit einer Feder am Fuß, und du zappelst los.",
+   "ort": "studio",
+   "bild": "Riesige nackte Fußsohle (Fuß 25 cm lang) senkrecht im Bild, Ferse unten, Zehen oben, Sohle zur Kamera, warme Haut mit Hautlinien, Ballen und Ferse etwas rosiger. Der Unterschenkel liegt hinten auf einem weißen Hocker. Rechts kommt eine fremde Hand mit einer langen weißen Vogelfeder (22 cm) ins Bild.",
+   "bewegung": "Schon ab Bild 1 streicht die Federspitze langsam über die Ferse. Auf 'Feder' zieht sie schnell hoch zum Ballen, die feinen Federäste biegen sich an der Haut. Auf 'zappelst' krallen und spreizen sich die fünf Zehen nacheinander, der Fuß ruckt zweimal zur Seite.",
+   "kamera": "Nah, Sohle füllt drei Viertel der Breite, leichter Schub auf die Zehen",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "soft feather brushing over bare skin, close and dry"
+    },
+    {
+     "name": "lachen_kurz",
+     "wort": 10,
+     "sekunden": 0.9,
+     "prompt": "short helpless ticklish giggle"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Machst du es selbst, passiert fast nichts.",
+   "ort": "studio",
+   "bild": "Derselbe Fuß groß im Vordergrund (gleiches Einzelmodell), dieselbe Feder, jetzt geführt von Lenas eigener Hand mit hellem Ärmel. Lena sitzt frontal dahinter auf einem weißen Hocker, helles Oberteil; ihr Knie liegt außerhalb des Bildes, so dass niemand sieht, dass der Fuß ein eigenes Teil ist.",
+   "bewegung": "Auf 'selbst' streicht sie sich über die Sohle, gleiches Tempo wie vorher. Die Zehen bleiben still. Auf 'nichts' schaut sie gelangweilt in die Kamera und zieht eine Augenbraue hoch.",
+   "kamera": "Erst Fuß und Feder nah, dann Schwenk hoch auf ihr Gesicht",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "soft feather brushing over bare skin, close and dry"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 6,
+     "sekunden": 0.3,
+     "prompt": "single dry comedic tick"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Schuld ist dein Kleinhirn, hinten im Kopf.",
+   "ort": "studio",
+   "bild": "Kopf im Längsschnitt genau in der Körpermitte, Blick von der Seite, Gesicht nach links. Schnittflächen mit echter Dicke: Haut 4 mm, Schädelknochen 6 mm, Großhirn rosa mit Windungen, Balken, Hirnstamm. Unten hinten, unter dem Großhirn und hinter dem Hirnstamm, das Kleinhirn: etwa 5 cm hoch, fein gefächert wie ein Bäumchen.",
+   "bewegung": "Die Kamera fährt vom Gesicht zur Schnittfläche. Auf 'Kleinhirn' leuchtet das Kleinhirn warm gelb auf und pulsiert zweimal, das übrige Gehirn wird etwas blasser. Auf 'hinten' ist die Kamera ganz nah dran, die feinen Blätter zittern.",
+   "kamera": "Von halbnah in Makro auf das Kleinhirn",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "soft whoosh, camera diving into a head"
+    },
+    {
+     "name": "schimmer",
+     "wort": 3,
+     "sekunden": 0.9,
+     "prompt": "warm gentle glowing shimmer"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Bewegst du die Hand, sagt es voraus, was du gleich spürst.",
+   "ort": "studio",
+   "bild": "Kopfschnitt links oben (etwa halbe Bildbreite), rechts unten die eigene Hand mit Feder über der Fußsohle. Vom Kleinhirn führt ein dünner gelber Faden nach oben zur Tastrinde (Streifen oben in der Mitte des Großhirns).",
+   "bewegung": "Auf 'Hand' setzt sich die Hand mit der Feder in Bewegung, noch ohne Berührung. Auf 'voraus' löst sich im Kleinhirn eine gelbe Kopie derselben Streichbewegung (durchscheinende Feder aus gelbem Licht) und läuft zur Tastrinde. Erst auf 'spürst' berührt die echte Feder die Sohle.",
+   "kamera": "Halbnah, langsame Fahrt von der Hand zum Kopf",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 6,
+     "sekunden": 0.9,
+     "prompt": "light magical shimmer, small prediction appearing"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Und dein Gehirn dreht das Gefühl leiser.",
+   "ort": "studio",
+   "bild": "Makro auf die Tastrinde im Kopfschnitt. Von unten kommt der Nervenstrang aus dem Fuß mit hellroten Lichtpunkten an. Davor sitzt ein runder Drehregler (3 cm, weiß, schwarzer Strich als Zeiger, Kranz aus elf kleinen Lämpchen ohne Zahlen).",
+   "bewegung": "Auf 'dreht' dreht sich der Regler von rechts nach links, die Lämpchen gehen nacheinander aus. Auf 'leiser' schrumpfen die roten Punkte hinter dem Regler zu schwachen rosa Pünktchen, die Tastrinde glimmt nur noch.",
+   "kamera": "Makro, kleiner seitlicher Bogen um den Regler",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 3,
+     "sekunden": 1.0,
+     "prompt": "volume knob turning down with small clicks"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Fremde Finger kommen voll durch.",
+   "ort": "studio",
+   "bild": "Wieder Kopfschnitt links, Fußsohle rechts unten. Eine fremde Hand (anderer Ärmel, dunkelblau) krabbelt mit vier Fingern über die Sohle. Der Drehregler steht jetzt ganz rechts, alle Lämpchen an.",
+   "bewegung": "Auf 'Fremde' krabbeln die Finger los, vom Kleinhirn kommt diesmal keine gelbe Vorhersage. Auf 'voll' rasen große rote Lichtpunkte den Nervenstrang hinauf, die Tastrinde blitzt hell auf, die Zehen spreizen sich.",
+   "kamera": "Fahrt mit den Lichtpunkten vom Fuß hinauf zum Kopf",
+   "sfx": [
+    {
+     "name": "kratzen",
+     "wort": 0,
+     "sekunden": 0.8,
+     "prompt": "quick fingertips scratching lightly over skin",
+     "gain": 0.6
+    },
+    {
+     "name": "nerv_zap",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "bright nerve impulse zap"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "In einem Versuch kitzelten sich Leute über einen Roboter selbst.",
+   "ort": "studio",
+   "bild": "Labortisch, weiß. Links bewegt eine Hand einen kleinen Hebel (Metallstab, 12 cm, blauer Griff). Rechts liegt die andere Hand mit der Handfläche nach oben. Darüber ein einfacher Roboterarm aus zwei grauen Gliedern (je 18 cm), am Ende ein gelbes Schaumstoffstück (3 cm).",
+   "bewegung": "Auf 'kitzelten' schiebt die linke Hand den Hebel hin und her. Auf 'Roboter' zuckt der Arm an und senkt den Schaumstoff auf die Handfläche.",
+   "kamera": "Halbtotale von schräg oben, langsame Fahrt vom Hebel zum Roboterarm",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 8,
+     "sekunden": 1.2,
+     "prompt": "small robot arm servo whirr",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Folgte er sofort, kitzelte es kaum.",
+   "ort": "studio",
+   "bild": "Hebel links und Schaumstoff rechts groß im Bild, beide auf gleicher Höhe, darunter die Handfläche.",
+   "bewegung": "Hebel und Schaumstoff bewegen sich exakt gleichzeitig hin und her. Auf 'kaum' bleiben die Finger der Handfläche völlig ruhig, ein Finger klopft gelangweilt auf den Tisch.",
+   "kamera": "Nah, ruhig, leichter Schub",
+   "sfx": [
+    {
+     "name": "dumpf_weich",
+     "wort": 2,
+     "sekunden": 0.3,
+     "prompt": "soft foam touching a palm"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 5,
+     "sekunden": 0.3,
+     "prompt": "finger tapping a table once"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Kam er einen Wimpernschlag zu spät, viel mehr.",
+   "ort": "studio",
+   "bild": "Gleicher Ausschnitt wie eben, gleiche Kamera.",
+   "bewegung": "Der Hebel bewegt sich, der Schaumstoff folgt sichtbar verzögert (im Bild 8 Einzelbilder Versatz, damit man es sieht; in echt eine bis drei Zehntelsekunden). Auf 'spät' streicht er über die Handfläche. Auf 'mehr' zucken alle fünf Finger zusammen und die Hand will weg.",
+   "kamera": "Gleicher Ausschnitt, auf 'mehr' ruckartiger kurzer Schub auf die zuckenden Finger",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 0,
+     "sekunden": 1.0,
+     "prompt": "small robot arm servo whirr, slightly delayed",
+     "gain": 0.7
+    },
+    {
+     "name": "boing",
+     "wort": 7,
+     "sekunden": 0.6,
+     "prompt": "springy twitch"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Die Vorhersage passte nicht mehr.",
+   "ort": "studio",
+   "bild": "Kopfschnitt groß. Gelbe Lichtfeder (Vorhersage) und rote Lichtfeder (echtes Gefühl) laufen auf die Tastrinde zu, die gelbe ein Stück voraus.",
+   "bewegung": "Auf 'Vorhersage' kommt die gelbe an und verlischt, der Regler dreht zu und gleich wieder auf. Auf 'nicht' kommt die rote zu spät an, geht ungebremst durch, die Tastrinde blitzt.",
+   "kamera": "Makro, Kamera folgt den beiden Lichtfedern",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "knob clicks down and up again"
+    },
+    {
+     "name": "nerv_zap",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "bright nerve impulse zap"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Du brauchst also Freunde. Oder einen Roboter mit schlechtem Empfang.",
+   "ort": "studio",
+   "bild": "Der Roboterarm steht vor der riesigen Fußsohle aus der ersten Einstellung und hält jetzt die weiße Feder. Auf seinem oberen Gelenk sitzt eine kleine krumme Drahtantenne. Im Hintergrund sitzt Lena mit erwartungsvollem Gesicht.",
+   "bewegung": "Auf 'Roboter' ruckelt der Arm, bleibt hängen, die Antenne wackelt. Auf 'Empfang' schnellt die Feder an die Sohle, die Zehen krallen sich genau wie in Bild 1 (Schleife).",
+   "kamera": "Wie Einstellung eins, von etwas weiter nach nah, Endbild deckungsgleich mit dem Anfang",
+   "sfx": [
+    {
+     "name": "ruetteln",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "small machine stuttering and rattling"
+    },
+    {
+     "name": "lachen_kurz",
+     "wort": 9,
+     "sekunden": 0.8,
+     "prompt": "short helpless ticklish giggle"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Fuß mit Unterschenkel: 25 cm lang, 9,5 cm breit am Ballen, Sohle mit Hautlinien, fünf Zehen einzeln beweglich (Shape Keys: ruhig, gekrallt, gespreizt). Hauptmodell für s1, s2, s4, s6, s11",
+  "Vogelfeder weiß: 22 cm lang, Kiel 3 mm, Fahne 3,5 cm breit aus einzelnen feinen Ästen, biegsam (Kurvenmodifikator); durchscheinende Fassungen in gelbem und rotem Licht",
+  "Zwei Hände aus lib/props_hand.py: eigene Hand (heller Ärmel) und fremde Hand (dunkelblauer Ärmel); offene Handfläche nach oben mit fünf beweglichen Fingern",
+  "Kopf im Längsschnitt (Körpermitte): Kinn bis Scheitel 23 cm, Stirn bis Hinterkopf 19 cm; Haut, Schädel, Großhirn, Balken, Hirnstamm, Kleinhirn etwa 5 cm hoch und 4 cm tief mit feinen Blättern; Rückenmark nach unten als gelber Strang",
+  "Drehregler 3 cm mit Lämpchenkranz, ohne Zahlen",
+  "Hebel mit blauem Griff und Roboterarm aus zwei Gliedern je 18 cm, zwei Gelenke, Schaumstoffspitze 3 cm, später Feder und Drahtantenne; weißer Labortisch",
+  "Mensch: lena, sitzend, in s2 und unscharf in s11"
+ ],
+ "offene_punkte": [
+  "Originalseiten waren aus der Sitzung nicht abrufbar, alle Zitate stammen aus Suchauszügen.",
+  "Beide Versuche liefen an der Handfläche, nicht am Fuß. Deshalb zeigt der Film beim Versuch die Handfläche; der Roboter am Fuß im letzten Bild ist nur der Witz.",
+  "'Sofort kitzelte es kaum' meint: weniger als bei fremder Berührung. Einzelne Menschen berichten, sich selbst kitzeln zu können.",
+  "Links im Bild muss die linke Hand am Hebel sein, rechts die rechte Handfläche nach oben, so war es im Versuch."
+ ]
+}

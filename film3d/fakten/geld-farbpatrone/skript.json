@@ -1,0 +1,332 @@
+{
+ "slug": "geld-farbpatrone",
+ "kanal": "goat",
+ "title": "Warum gestohlenes Geld plötzlich bunt ist",
+ "question": "Was macht gestohlene Scheine wertlos?",
+ "description": "In manchen Geldautomaten färbt eine Farbpatrone die Scheine ein, sobald jemand die Geldkassette aufbricht. Keine Anlageberatung.",
+ "hashtags": [
+  "#Geld",
+  "#Bargeld",
+  "#Geldautomat",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "eingefärbte Geldscheine",
+  "Farbpatrone Geldautomat",
+  "Geldkassette",
+  "Bargeld Fakten",
+  "Sicherheitstinte",
+  "3D Animation"
+ ],
+ "first_comment": "Ich hätte nicht gedacht, dass im Geldautomaten Tinte lauern kann. Hattest du schon mal einen Schein mit Farbflecken in der Hand? Wenn du mehr davon sehen willst, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Geklaut und lila",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "How ATM Dye Security Works",
+   "views": 39172365,
+   "url": "https://www.youtube.com/watch?v=jKivklRB1nw"
+  },
+  {
+   "title": "How Explosive Bank Money Works 🤔",
+   "views": 5175922,
+   "url": "https://www.youtube.com/watch?v=lYK0435xby8"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "In Deutschland im Einsatz: Beim gewaltsamen Öffnen werden die Scheine eingefärbt.",
+   "url": "https://www.dsgv.de/content/dam/dsgv-de/positionen/downloads/fokuspapiere/230706_Fokuspapier_GA_Sprengungen.pdf",
+   "zitat": "Darüber hinaus setzen Sparkassen die Einfärbetechnik ein. Hier werden beim gewaltsamen Öffnen von Geldkassetten Scheine mit Farbe besprüht."
+  },
+  {
+   "aussage": "Die Systeme lösen beim Aufbrechen der Kassette aus.",
+   "url": "https://www.ecb.europa.eu/euro/banknotes/damaged/html/index.de.html",
+   "zitat": "Banknoten-Neutralisierungssysteme werden aktiviert, wenn Straftäter eine gesicherte Bargeldkassette aufbrechen"
+  },
+  {
+   "aussage": "Die Farbe sitzt in einer Patrone in der Kassette.",
+   "url": "https://www.ratiodata.de/wp-content/uploads/Ratiodata_Passives-Banknotenfaerbesystem_One-Pager.pdf",
+   "zitat": "Eine Tintenpatrone in der Kassette platzt und färbt die Banknoten ein (sinngemäß, Datenblatt eines Anbieters)."
+  },
+  {
+   "aussage": "Die Tinte zieht ins Papier ein.",
+   "url": "https://www.ecb.europa.eu/euro/banknotes/damaged/html/index.de.html",
+   "zitat": "Wenn eine Banknote mit Sicherheitstinte eingefärbt wird, zieht diese in das Banknotenpapier ein."
+  },
+  {
+   "aussage": "Reinigungsversuche verändern auch die echten Farben des Scheins.",
+   "url": "https://www.ecb.europa.eu/euro/banknotes/damaged/html/index.de.html",
+   "zitat": "Dadurch können sich die ursprünglichen Farben der Banknoten verändern und einige der Sicherheitsmerkmale können beschädigt werden oder ganz verschwinden."
+  },
+  {
+   "aussage": "Verfärbte Scheine besser nicht annehmen, sie können aus einem Diebstahl stammen.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzplanung/finanzen-und-haushalt/bargeld/beschaedigte-geldscheine.html",
+   "zitat": "Verfärbte Geldscheine können ein Hinweis auf Diebstahl sein – z. B. aus Geldautomaten, die mit einer Tintensicherung (IBNS) ausgestattet sind. Vermeiden Sie es, solche Scheine anzunehmen."
+  },
+  {
+   "aussage": "Der Witz mit dem Füller: Kleine Flecken stammen wirklich oft von undichten Stiften.",
+   "url": "https://www.ecb.europa.eu/euro/banknotes/damaged/html/index.de.html",
+   "zitat": "Solche Flecken werden eher durch einen undichten Stift verursacht."
+  },
+  {
+   "aussage": "Bundesbank: Für durch Diebstahlschutzfarbe beschädigte Scheine gelten eigene Unterlagen.",
+   "url": "https://www.bundesbank.de/resource/blob/911982/eb5a98202011790feeeddaff1bd88e25/472B63F073F071307366337C94F8C870/3150-ausfuellhinweise-data.pdf",
+   "zitat": "ist ein Sicherheitsdatenblatt der verwendeten Diebstahlschutzfarbe (Tinte) beizufügen"
+  },
+  {
+   "aussage": "Übliche Farben sind leuchtend violett, grün, blau, rot oder schwarz; die Tinte läuft vom Rand zur Mitte.",
+   "url": "https://www.ecb.europa.eu/euro/banknotes/damaged/html/index.en.html",
+   "zitat": "Security ink usually flows from the edges towards the centre of the banknotes; bright violet, green, blue, red or black (sinngemäß)"
+  },
+  {
+   "aussage": "Auch ausgebleichte oder verfärbte Scheine ablehnen: Meist wurde versucht, die Tinte auszuwaschen.",
+   "url": "https://www.ecb.europa.eu/euro/banknotes/damaged/html/index.de.html",
+   "zitat": "Höchstwahrscheinlich wurde versucht, die Sicherheitstinte durch Waschen oder Bleichen der Banknoten zu entfernen."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Der Dieb hat das Geld. Nur ist es plötzlich lila.",
+   "ort": "studio",
+   "bild": "Ganz nah: Viktors Hände halten einen dicken Packen Scheine (14 x 7,5 cm, 3 cm hoch) zur Kamera. Die Scheine sind frei erfunden, hellgrün mit Kreis und zwei Balken, von den Rändern her nass lila. Dahinter unscharf sein Gesicht, normale dunkle Kleidung, keine Maske, keine Waffe.",
+   "bewegung": "Schon im ersten Bild tropft Lila. Auf 'Geld' fächert er den Packen auf, auf 'lila' ist jeder Schein bunt, ein Tropfen läuft über seinen Daumen. Sein Grinsen kippt.",
+   "kamera": "Makro auf die Scheine, auf 'lila' Schärfe auf sein Gesicht.",
+   "sfx": [
+    {
+     "name": "scheine_zaehlen",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "thick stack of banknotes riffled"
+    },
+    {
+     "name": "wassertropfen",
+     "wort": 9,
+     "sekunden": 0.6,
+     "prompt": "thick ink drip"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Das war eine kleine Patrone voller Farbe.",
+   "ort": "studio",
+   "bild": "Flache, durchsichtige Patrone (14 cm breit, 7 cm hoch, 1,5 cm dick, runde Ecken) steht frei im Raum, bis oben mit leuchtend lila Farbe gefüllt. An einer Kante eine Reihe von acht feinen Düsen.",
+   "bewegung": "Auf 'kleine' dreht sich die Patrone einmal halb, auf 'Farbe' schwappt die Flüssigkeit sichtbar mit einer Luftblase hin und her.",
+   "kamera": "Nah, Patrone füllt 75 Prozent der Breite, langsamer Schub.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.5,
+     "prompt": "object spinning in"
+    },
+    {
+     "name": "blubb",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "thick liquid slosh"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Sie sitzt in manchen Geldautomaten, direkt in der Geldkassette.",
+   "ort": "studio",
+   "bild": "Schlichte graue Geldkassette (36 x 18 x 12 cm, Griff vorn), vordere Längswand weggeschnitten: innen ein ordentlicher, stehender Scheinstapel, weiß bis hellgrün. Dahinter als einfacher grauer Umriss ein Geldautomat, ohne Marke.",
+   "bewegung": "Auf 'Geldautomaten' gleitet die Kassette aus dem Umriss nach vorn. Auf 'Geldkassette' senkt sich die lila Patrone von oben in ihren schmalen Schacht neben dem Stapel.",
+   "kamera": "Von der Totale des Umrisses in einem Zug nah an die offene Kassettenseite.",
+   "sfx": [
+    {
+     "name": "schublade_auf",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "metal drawer sliding out"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 8,
+     "sekunden": 0.2,
+     "prompt": "cartridge clicks into place"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Im Alltag liegt sie still neben den Scheinen.",
+   "ort": "studio",
+   "bild": "Seitlicher Schnitt durch die geschlossene Kassette. Links die Patrone, rechts der Stapel, dazwischen 5 mm Luft.",
+   "bewegung": "Auf 'Alltag' wandert vorn ein Schein nach dem anderen über zwei kleine Rollen nach rechts hinaus, der Stapel rückt nach. Auf 'still' ruht die Patrone, nur die Luftblase zittert.",
+   "kamera": "Ruhige seitliche Fahrt am Stapel entlang.",
+   "sfx": [
+    {
+     "name": "scheine_zaehlen",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "cash machine feeding notes one by one"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Aber wehe, jemand bricht die Kassette auf.",
+   "ort": "studio",
+   "bild": "Kassette allein, geschlossen, halb von vorn. Niemand und kein Werkzeug im Bild.",
+   "bewegung": "Auf 'bricht' ruckt die Kassette und der Deckel springt auf. Auf 'auf' leuchtet die Kante der Patrone im Inneren rot auf. Zeitlupe beginnt. Die Technik des Auslösens wird bewusst nicht gezeigt.",
+   "kamera": "Kurzer Ruck, dann schneller Schub durch den offenen Deckel auf die Patrone.",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 3,
+     "sekunden": 0.5,
+     "prompt": "metal lid springs open"
+    },
+    {
+     "name": "spannung_knarren",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "short rising tension creak"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Dann spritzt die Farbe zwischen die Scheine.",
+   "ort": "studio",
+   "bild": "Aufgeschnittene Kassette von der Seite, sehr nah, etwa 40 einzelne Scheinkanten sichtbar.",
+   "bewegung": "Zeitlupe. Auf 'spritzt' schießen acht lila Strahlen aus den Düsen gegen den Stapel. Auf 'zwischen' schieben sich lila Zungen in die Spalten, ein Schein nach dem anderen färbt sich von den Rändern zur Mitte. Tropfen fliegen.",
+   "kamera": "Seitlich, Kamera fährt mit der Farbfront durch den Stapel. Wichtigste Einstellung des Films.",
+   "sfx": [
+    {
+     "name": "gas_strahl",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "pressurized liquid spray burst"
+    },
+    {
+     "name": "nass_gleiten",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "thick ink running between paper sheets"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Sie zieht ins Papier ein und bleibt drin.",
+   "ort": "studio",
+   "bild": "Extremes Makro auf eine Scheinecke: helle Papierfasern wie ein dichtes Geflecht, darauf ein lila Tropfen (5 mm).",
+   "bewegung": "Auf 'zieht' sinkt der Tropfen in die Fasern, das Lila kriecht sternförmig nach außen. Auf 'bleibt' wischt ein weißes Tuch darüber: Das Tuch bleibt fast sauber, der Fleck unverändert.",
+   "kamera": "Fast senkrecht von oben, langsamer Schub bis zwischen die Fasern.",
+   "sfx": [
+    {
+     "name": "matsch_weich",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "ink soaking into paper"
+    },
+    {
+     "name": "kratzen",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "cloth rubbing paper"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Und Auswaschen? Blasse Scheine sind genauso verdächtig.",
+   "ort": "studio",
+   "bild": "Glasschale mit klarem Wasser (25 cm), darin schwimmt ein lila Fantasieschein. Daneben liegt trocken ein sauberer hellgrüner Fantasieschein.",
+   "bewegung": "Auf 'Auswaschen' schwappt das Wasser, nur wenig Lila löst sich. Auf 'Blasse' bleichen Kreis und Balken fleckig aus. Auf 'verdächtig' hebt sich der blasse, tropfende Schein neben den sauberen: Der Unterschied springt ins Auge. Keine Mittel, keine Anleitung zeigen.",
+   "kamera": "Schräg von oben, kleine Drehung.",
+   "sfx": [
+    {
+     "name": "sprudeln",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "paper swirling in water"
+    },
+    {
+     "name": "schimmer",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "colors fading away"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "So einen Schein solltest du nicht annehmen.",
+   "ort": "einfacher heller Kiosk: Tresen, helle Wand",
+   "bild": "Ruth steht frontal hinter dem Tresen. Vor ihr liegt ein fleckiger lila Schein.",
+   "bewegung": "Auf 'Schein' schiebt sie ihn mit einem Finger zurück, auf 'nicht' schüttelt sie den Kopf und hebt eine Augenbraue.",
+   "kamera": "Brustbild, leichter Schub auf ihr Gesicht.",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 2,
+     "sekunden": 0.6,
+     "prompt": "paper pushed across a counter"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Gestoppt hat den Dieb also kein Stahl, sondern Tinte.",
+   "ort": "studio",
+   "bild": "Links ein schwerer grauer Stahlwürfel mit runder Tresortür (50 cm), rechts die kleine leere Patrone in einer lila Pfütze.",
+   "bewegung": "Auf 'Stahl' schwingt die leere Tresortür offen und quietscht. Auf 'Tinte' fällt ein letzter Tropfen aus der Patrone und macht Ringe in der Pfütze.",
+   "kamera": "Schwenk von links nach rechts, Ende nah auf der Pfütze.",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "heavy steel door squeaks"
+    },
+    {
+     "name": "wassertropfen",
+     "wort": 8,
+     "sekunden": 0.6,
+     "prompt": "last drip into a puddle"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "An der Kasse sagt er: Mein Füller ist ausgelaufen.",
+   "ort": "einfacher heller Kiosk: Tresen, helle Wand",
+   "bild": "Viktor links am Tresen, Ruth rechts. Er streckt ihr den lila Packen aus dem ersten Bild hin, seine zehn Finger sind lila, ein lila Fleck auf der Nase.",
+   "bewegung": "Auf 'Füller' zuckt er mit den Schultern und lächelt gequält. Auf 'ausgelaufen' tropft es vom Packen auf den Tresen, Ruth schaut langsam von den Scheinen auf seine Finger. Ende: Der Packen füllt wieder das Bild wie in s1.",
+   "kamera": "Erst halbnah auf beide, dann Schub auf Hände und Scheine, gleicher Ausschnitt wie s1.",
+   "sfx": [
+    {
+     "name": "wassertropfen",
+     "wort": 8,
+     "sekunden": 0.7,
+     "prompt": "single comic ink drip on a counter"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Fantasieschein 14 x 7,5 cm, hellgrün, ein Kreis, zwei Balken, keine Zahlen, keine Ähnlichkeit mit echten Banknoten; Material mit steuerbarer Farbfront (Lila wandert von der Kante nach innen); Packen aus etwa 100 Lagen, als Stapel instanziert",
+  "Geldkassette vereinfacht, grau, 36 x 18 x 12 cm, 3 mm Wand, Deckel mit Scharnier, Griff, vordere Längswand abnehmbar, schmaler Schacht für die Patrone, zwei Rollen vorn; frei erfunden, keine echte Bauart",
+  "Farbpatrone 14 x 7 x 1,5 cm, durchsichtig, lila Füllung mit Luftblase, acht Düsen",
+  "Farbstrahlen und Tropfen (Zeitlupe), lila Pfütze, Papierfaser-Makro 3 x 3 cm, weißes Tuch, Glasschale, einfacher Automatenumriss, Tresorwürfel",
+  "Menschen: viktor (Dieb, Alltagskleidung 'drinnen', lila Finger als Material auf den Händen), ruth (Kassiererin)"
+ ],
+ "offene_punkte": [
+  "Stand 25.12.2026: Die Seiten selbst ließen sich aus der Cloud nicht öffnen (Netzsperre). Alle Belege stammen aus den Textauszügen der Websuche; Zitate mit dem Zusatz (sinngemäß) sind keine wörtlichen Übernahmen.",
+  "Kein Anteil genannt: Wie viele Automaten in Deutschland Farbpatronen haben, ist nicht belegt, deshalb 'manche'.",
+  "Lila ist keine Erfindung: Die EZB nennt leuchtend Violett als eine der üblichen Farben (daneben Grün, Blau, Rot, Schwarz).",
+  "Wertlos sind die Scheine für den Dieb. Wer sie rechtmäßig besitzt, kann sie über die Bundesbank ersetzen lassen; das sagt der Film nicht, also in Kommentaren nicht anders behaupten.",
+  "Bewusst ohne Angriffsweise, Werkzeug und Auslösetechnik.",
+  "Lage und Düsen der Patrone sind vereinfacht. Je nach System platzt eine Farbkartusche oder die Tinte wird herausgesprüht.",
+  "Gegengeprüft am 25.12.2026 durch zweite Websuche (nur Textauszüge, Seiten in der Cloud nicht abrufbar)."
+ ]
+}
