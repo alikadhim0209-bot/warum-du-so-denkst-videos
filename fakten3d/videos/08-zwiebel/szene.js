@@ -6,6 +6,8 @@ import * as Z from './teile.js';
 const BY=Z.BY,OY=BY+.0405;                       // Oberkante Brett, Achse der liegenden Zwiebel
 const FRAU={gesicht:'Mirela',outfit:'pullover',farben:{oben:'#c9563f',hose:'#39424f'},schuhe:'#f2efe9'};
 const heul=(m,t,st=1,o={})=>m.mimik('weinen',st,{t,kopf:false,traenen:0,regler:{eyeBlink:-.42,eyeSquint:-.3},...o}); // Augen einen Spalt offen
+// Tief gebeugt sticht die Haut von Schultern und Brust neben dem Kragen durch den Pullover: diese Flächen (in Ruhelage unter dem Stoff) weglassen; der sichtbare Hals gehört zum Kopfnetz
+const schulternWeg=m=>{for(const [g,oben] of [[m._hautGeo,1.7],[m.gesicht.geometry,1.50]]){const p=g.attributes.position,I=g.index.array,N=[],weg=v=>{const y=p.getY(v);return Math.abs(p.getX(v))<.32&&y>1.3&&y<oben};for(let i=0;i<I.length;i+=3)if(!(weg(I[i])||weg(I[i+1])||weg(I[i+2])))N.push(I[i],I[i+1],I[i+2]);g.setIndex(N)}};
 // Köchin hinter der Arbeitsplatte: rechte Hand führt das Messer (Schnittebene quer zu x), linke hält die Zwiebel
 function koechin(b,{stumpf=0,x0=-.012,op=FRAU}={}){const m=new Mensch(op);b.add(m);m.position.set(.02,0,-.33);const tr=Z.traenen(b,m,{richte:()=>m.mimik('weinen',.7,{t:0,leben:false,kopf:false,traenen:0})}),zw=Z.stueck(b,x0,.07);zw.position.set(.03,OY,.10);const k=Z.messer(b,{stumpf});
   return{m,tr,zw,k,x:.03+x0,haltung(t,hub,{beugen=.26,neigen=0}={}){m.stehen(t,{beugen,neigen});k.position.set(this.x-.003,BY+.004+.046*hub,.03);k.rotation.set(.0-.16*hub,0,0);
@@ -24,7 +26,7 @@ const HK=(b,u,t)=>b.kamera([lerp(-.10,-.15,u),lerp(BY+.115,BY+.14,u),lerp(.47,.5
 export default{
  stimmung:'lustig',
  szenen:[
-  {name:'Hook Klinge',ab:{satz:0},bau(b){Z.kueche(b,{blende:.9});Z.beiwerk(b);const q=koechin(b,{stumpf:.0012});vorn(b);const ti=einblendung(b,['Schuld ist','dein Messer'],{y:.85});const sz=spritz(b,140,t=>t+.22);
+  {name:'Hook Klinge',ab:{satz:0},bau(b){Z.kueche(b,{blende:.9});Z.beiwerk(b);const q=koechin(b,{stumpf:.0012});schulternWeg(q.m);vorn(b);const ti=einblendung(b,['Schuld ist','dein Messer'],{y:.85});const sz=spritz(b,140,t=>t+.22);
     return t=>{klinge(q,t,BEU);sz.setze(t);q.m.schau([-.10,BY+.10,.60],.85);heul(q.m,t+1,1.1,{offen:.2+.2*Math.abs(Math.sin(t*5.2))});q.tr(t+1,1,BY);HK(b,kf(t,[[0,0],[2.4,1]]),t);ti(t)}}},
   {name:'Ganz',ab:{satz:1},bau(b){Z.kueche(b,{weite:.4,ziel:[0,.95,.1]});const z=Z.zwiebel(b);const x=Z.zwiebel(b);x.position.set(.135,BY+.041,.04);x.rotation.set(0,.6,1.3);
     return t=>{const p=(t%1.05)/1.05;z.position.set(0,BY+.0425+.0*p,.13);z.rotation.set(.03*Math.sin(t*3),.4+t*1.5,.03*Math.cos(t*3));b.kamera([lerp(-.26,.12,t/2.1),lerp(.962,1.03,t/2.1),lerp(.50,.50,t/2.1)],[0,.930,.13],36,{t,roll:lerp(.06,0,t/2.1)})}}},
@@ -49,7 +51,7 @@ export default{
   {name:'Spritzt',ab:{satz:9,wort:'spritzt',versatz:-.05},bau(b){Z.kueche(b);Z.beiwerk(b);const q=koechin(b,{stumpf:.0022});Z.gehackt(b,40,[-.11,BY,.13],.05,.016);const W=new T.MeshPhysicalMaterial({color:'#f4f8d8',roughness:.04,clearcoat:1,transparent:true,opacity:.75,envMapIntensity:2});
     const P=.62,dr=b.viele(300,new T.SphereGeometry(1,14,10),W,(i,t)=>{const n=Math.floor(i/60),ts=.18+n*P;const u=t-ts-zufall(i)*.05;if(u<0||u>1.1)return null;const zg=i%3===0;const vx=(zufall(i,2)-.5)*1.1,vz=zg?-.35-zufall(i,3)*.35:.1+zufall(i,3)*.5,vy=1.5+zufall(i,4)*1.7;const y=.985+vy*u-3.6*u*u;if(y<BY)return null;const z=.12+vz*u;if(z<-.16&&y<1.5)return null;const r=.0014+.0030*zufall(i,5);return{p:[.02+vx*u,y,z],s:[r,r*1.25,r]}});
     return t=>{const p=((t-.18+P)%P)/P;const h=p<.45?.12+.0*p:p<.8?lerp(.12,1,stufe(.45,.8,p)):1-stufe(.8,1,p)*.88;const e=stufe(.15,.5,t);q.haltung(t,h,{beugen:lerp(.56,.46,e)});q.zw.scale.set(1,1-.10*(1-h),1+.07*(1-h));q.zw.position.y=BY+.0405*(1-.10*(1-h));q.m.schau([.25*e,1.45,1],.6);q.m.mimik('ekel',.2+.9*e,{t,kopf:false,traenen:0,lid:lerp(1.1,.25,e)});q.tr(t+.5,.9*stufe(.6,1.4,t),BY);dr.setze(t);b.kamera(kf(t,[[0,[-.34,1.08,.95]],[1.0,[-.36,1.2,1.10]],[b.dauer,[-.20,1.26,1.10]]]),kf(t,[[0,[.02,1.04,.0]],[1.0,[0,1.03,0]],[b.dauer,[0,1.03,.0]]]),kf(t,[[0,53],[1,52]]),{t,schuettel:.005*Math.exp(-p*8)*(t>.18)})}}},
-  {name:'Nächster Schnitt',ab:{satz:9,wort:'entgegen',versatz:.40},bau(b){Z.kueche(b,{blende:.9});Z.beiwerk(b);const q=koechin(b,{stumpf:.0012});vorn(b);const D=b.dauer,sz=spritz(b,140,t=>t-D+.22+TAKT*8);
+  {name:'Nächster Schnitt',ab:{satz:9,wort:'entgegen',versatz:.40},bau(b){Z.kueche(b,{blende:.9});Z.beiwerk(b);const q=koechin(b,{stumpf:.0012});schulternWeg(q.m);vorn(b);const D=b.dauer,sz=spritz(b,140,t=>t-D+.22+TAKT*8);
     return t=>{klinge(q,t-D,BEU);sz.setze(t);q.m.schau([-.10,BY+.10,.60],.85);heul(q.m,t-D+1,1.1,{offen:.2+.2*Math.abs(Math.sin((t-D)*5.2))});q.tr(t-D+1,1,BY);HK(b,.5*(1-stufe(0,D,t)),t)}}}
  ],
  ton:[{sfx:'schnitt',ab:{satz:0},vol:.5,versatz:.05},{sfx:'huf',ab:{satz:0},vol:.3,versatz:.45},{sfx:'huf',ab:{satz:0},vol:.3,versatz:.85},{sfx:'platsch',ab:{satz:0,wort:'Weinen'},vol:.35},
