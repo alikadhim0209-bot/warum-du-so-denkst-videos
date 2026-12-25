@@ -5,7 +5,7 @@ from common import *; import bpy, numpy as np
 
 LOOK = dict(
  lena=dict(skin=dict(freckles=.35, redness=.45, oiliness=.35, seed=11), hair=dict(style='long_wavy', color='darkbrown', seed=3), brows=dict(color='darkbrown', density=.8, thickness=.7), lashes=dict(length=1.), fuzz=1),
- karim=dict(skin=dict(tone='olive', stubble=.3, redness=.3, oiliness=.4, under_eye=.4, seed=4), hair=dict(style='short_side', color='black', grey=.15, seed=4), brows=dict(color='black'), lashes=dict(length=.75), beard=dict(style='full_short', color='black', grey=.2), fuzz=1),
+ karim=dict(skin=dict(tone='olive', stubble=.3, redness=.3, oiliness=.4, under_eye=.4, seed=4), hair=dict(style='short_side', color='black', grey=.15, seed=4, crown=2.5), brows=dict(color='black'), lashes=dict(length=.75), beard=dict(style='full_short', color='black', grey=.2), fuzz=1),
  ruth=dict(skin=dict(age_wrinkles=.9, redness=.5, oiliness=.28, seed=6), hair=dict(style='bob', color='brown', grey=.88, seed=6, volume=1.75, wave=.8), brows=dict(color='brown', grey=.75, thickness=.75, density=.8), lashes=dict(length=.8), fuzz=1))
 CAM = dict(lena=(.08, -1.4, 0), karim=(-.52, -1.32, .02), ruth=(.50, -1.32, .02))
 PLACE = dict(group=dict(lena=(-.70, .08, 14), karim=(.02, .24, 0), ruth=(.68, .0, -16)))
