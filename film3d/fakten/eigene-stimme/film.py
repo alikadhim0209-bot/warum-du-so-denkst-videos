@@ -320,11 +320,11 @@ def person(t, wer, seed=1, outfit='drinnen', pose='steht', loc=(0, 0), dreh=0., 
         Mo._face = neu
     h.zu = zu; Mo.idle(h, 0, t.N, seed=seed, blinks=blinks and zu is None); return h, Mo, eyes(h)
 import_h = lambda c, th=(10, 12, 14), tin=22, j=(.8, 1.05, .7): dict(curl=c, thumb=th, thumb_in=tin, joints=j, spread=0)
-PHONE = import_h((4, 5, 6, 8), (10, 14, 18), 26, (.8, 1., .8))
-AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(-.12, .12, .98), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
-WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.10, -.10, .98), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
+PHONE = import_h((4, 5, 6, 8), (10, 13, 15), 12, (.8, 1., .8))
+AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(.20, .12, .97), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
+WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.35, -.10, .93), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
 def telefon(t, h, Mo, seed=1, laut=None):
-    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 0, 0), offset=(.03, .004, 0), fingers=False); return g
+    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 20, 0), offset=(.018, .007, .026), fingers=False); return g
 def schallringe(quelle, richtung, f0, f1, alle=6, dauer=16, r=(.03, .15), weite=.26, dick=.045):
     """rings in metres that leave a small loudspeaker; quelle(f) -> point"""
     from mathutils import Vector; m = glanz('schall', BLAU, .85, rau=.2); d = A_(*richtung); d /= np.linalg.norm(d); j = f0

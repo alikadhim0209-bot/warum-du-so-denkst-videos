@@ -475,7 +475,11 @@ GRIFF = lambda dz=0.: dict(space='table', at=(.148, -.385, .030+dz), dir=(-.06, 
 OFFEN = lambda: {**GRIFF(.075), 'curl': (14, 16, 18, 20), 'thumb': (6, 8, 8), 'thumb_in': 10}      # hand opened and lifted off the handle
 JY = .50+.40                                                            # Jonas stands behind the handle
 def schieber(t, seed=2, detail='mid'):
-    import motion as Mo; from actors import eyes; h = mensch('jonas', 'drinnen', loc=(0, JY), detail=detail); Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'haende_tisch', 0, table=1.018, arms=GRIFF()); return h, Mo, eyes(h)
+    import motion as Mo; from actors import eyes; h = mensch('jonas', 'drinnen', loc=(0, JY), detail=detail)
+    r0 = h.garments['top'].rest0; g = h.parts['top'].vertex_groups.get('shown'); hals = h.body_info.J['neck01'][2]                            # shirt under the jacket shoulders would poke out with both arms forward
+    if g: g.remove([int(i) for i in np.nonzero((abs(r0[:, 0]) > .14) & (r0[:, 2] > hals-.12))[0]])
+    else: print('Hemd ohne Maske')
+    Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'haende_tisch', 0, table=1.018, arms=GRIFF()); return h, Mo, eyes(h)
 def s2(t):          # he shakes the handle, nothing moves; then he looks at us
     parkplatz(x_linien=(-1.7,), hinten=7.); C = einkaufswagen(); E = einkauf(); h, Mo, e = schieber(t); be = t.wort('bewacht'); ni = t.wort('nicht'); inn = gruppe(list(E.values())); G = C['G']; inn.parent = G; inn.matrix_parent_inverse = G.matrix_world.inverted()
     Mo.emotion(h, 'wuetend', 0, .9); Mo.look(h, (.0, .1, .75), 0); Mo.emotion(h, 'besorgt', ni+4); Mo.emotion(h, 'geschockt', be-3, 1.25); Mo.look(h, (e[0]+.06, -3, e[2]-.08), be-7, head=.75, blend=7); Mo.set_pose(h, 'haende_tisch', be-4, 8, table=1.018, arms=GRIFF(), clav=(0, 14, 0)); gesichtslicht(e, 1.0)
