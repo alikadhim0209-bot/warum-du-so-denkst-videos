@@ -391,10 +391,10 @@ def s7(t):
     anfang(); a = t.wort('sägen'); studio(s=.34, mitte=(0, 0, -.05)); O = np.zeros(3); r = A([0, 0, -1.]); ph = lambda f: 2*PI*max(0, f-a)/9.
     hub = lambda f, s_: .024*s_*math.sin(ph(f))*ez(f, a, a+4); tief = lambda f: -.030-.10*(1-raus(f, -2, a-3))+.27*max(0, min(1, (f-a)/(t.N-a+2)))+.006*math.sin(2*ph(f))*ez(f, a, a+4)
     for s_ in (1, -1): borste('saege', lambda f, u, s_=s_: np.stack([0*u+s_*(.024+.0015*math.sin(f*1.1)), 0*u-.012, .9-u*(.9+tief(f)+hub(f, s_)+.020)], 1), .036, seite=-s_, zaehne=12, ref=(0, -1, 0))
-    borste('trink', lambda f, u: np.stack([0*u, 0*u-.004, .9-u*(.9+tief(f)-.045)], 1), .019); borste('spuck', lambda f, u: np.stack([0*u, 0*u+.012, .9-u*(.9+tief(f)-.07)], 1), .03)
+    borste('trink', lambda f, u: np.stack([0*u, 0*u-.004, .9-u*(.9+tief(f)-.045)], 1), .019)
     def feld(P, f):
         T = tief(f); q = P[:, 0]; z = P[:, 2]; vorn = np.exp(-np.clip(P[:, 1], 0, None)/.12); k = np.clip((T-(-z)+.0)/.05, 0, 1); auf = .040*k*np.exp(-np.abs(q)/.055)*vorn; zug_ = (hub(f, 1)*np.exp(-np.abs(q-.05)/.03)+hub(f, -1)*np.exp(-np.abs(q+.05)/.03))*.35*np.clip((T+.02+z)/.03, 0, 1)*vorn; dz = -.022*ez(f, 1, a)*np.exp(-np.abs(q)/.05)*vorn*np.exp(np.clip(z, None, 0)/.10)
-        P[:, 0] += np.sign(q)*auf; P[:, 1] += .055*k*np.exp(-(q/.016)**4)*(P[:, 1] < .03); P[:, 2] += -zug_+dz; return P
+        P[:, 0] += np.tanh(q/.009)*auf; P[:, 1] += .045*k*np.exp(-(q/.016)**4)*np.exp(-np.clip(P[:, 1], 0, None)/.10); P[:, 2] += -zug_+dz; return P
     g = Gewebe((-.42, .42), -.75, .55, feld=feld, dicht=((0, .05, 5),), nx=420, horn=.022, haut=.135, pap=.028, welle=34, fett=-2, fasern=230, faser_r=(.004, .010), faser_l=(.08, .30), felder=16., nz=50)
     g.kapillaren([-.27, .24], -.60, .011); g.haar(-.36, tief=.6, r=.012, neig=.12, oben=.32) if False else None
     k = 34; rng = np.random.default_rng(4); V, F = ico(1); fo = rng.uniform(V.min(1)[:, None]*0+.7, 1.3); st = a+rng.uniform(0, t.N-a, k); vx = rng.uniform(-1, 1, k); vx = np.sign(vx)*(.35+.65*np.abs(vx)); vz = rng.uniform(.5, 1., k); g_ = rng.uniform(.004, .009, k); ax, w0, dw = drehungen(k, 2)       # winzige Hornschueppchen
@@ -485,7 +485,7 @@ def s11(t):
     g = Gewebe((-3.4, 3.4), -3.2, 4.2, feld=feld, dicht=((0, .9, 1.5),), nx=520, fasern=620, faser_r=(.010, .026), faser_l=(.25, .8), felder=6., nz=60, haut_name='quaddelhaut'); g.kapillaren([-2.7, -2.2, -1.75, -1.3, -.85, .95, 1.4, 1.85, 2.3, 2.75], -1.12, .014); g.haar(-1.95, neig=.25, oben=1.2); g.haar(2.05, neig=.25, oben=1.2)
     g.rohr('vene', [(-3.4, -.02, -1.22), (-1.8, -.03, -1.12), (-.4, -.03, -1.25), (.9, -.03, -1.14), (2.2, -.03, -1.26), (3.4, -.02, -1.16)], .055, 'ader_blau', 14, 90); g.rohr('arterie', [(-3.4, -.03, -1.10), (-1.7, -.04, -1.25), (-.3, -.04, -1.11), (1.0, -.04, -1.27), (2.3, -.04, -1.12), (3.4, -.03, -1.24)], .046, 'ader_rot', 14, 90)
     # Quaddel: blasse Mitte, roter Hof
-    m = haut_mat('quaddelhaut'); nt = m.node_tree; n = nt.nodes; p = next(q for q in n if q.type == 'BSDF_PRINCIPLED'); alt = p.inputs['Base Color'].links[0].from_socket; at = n.new('ShaderNodeAttribute'); at.attribute_name = 'ruhe'; sx = n.new('ShaderNodeVectorMath'); sx.operation = 'MULTIPLY'; sx.inputs[1].default_value = (1, 1, 0); le = n.new('ShaderNodeVectorMath'); le.operation = 'LENGTH'; rp = _rampe(n, [(0, '#f7cdb6'), (.26, '#f3b8a2'), (.40, '#e2503f'), (.56, '#e6705a'), (.78, '#e6ae8c')]); sk = n.new('ShaderNodeMath'); sk.operation = 'MULTIPLY'; sk.inputs[1].default_value = 1/3.; mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['Factor'].default_value = 0; Ln = nt.links.new
+    m = haut_mat('quaddelhaut'); nt = m.node_tree; n = nt.nodes; p = next(q for q in n if q.type == 'BSDF_PRINCIPLED'); alt = p.inputs['Base Color'].links[0].from_socket; at = n.new('ShaderNodeAttribute'); at.attribute_name = 'ruhe'; sx = n.new('ShaderNodeVectorMath'); sx.operation = 'MULTIPLY'; sx.inputs[1].default_value = (1, 1, 0); le = n.new('ShaderNodeVectorMath'); le.operation = 'LENGTH'; rp = _rampe(n, [(0, '#f7cdb6'), (.26, '#f3b8a2'), (.40, '#da3f30'), (.62, '#e0523f'), (.95, '#e6ae8c')]); sk = n.new('ShaderNodeMath'); sk.operation = 'MULTIPLY'; sk.inputs[1].default_value = 1/3.; mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['Factor'].default_value = 0; Ln = nt.links.new
     Ln(at.outputs['Vector'], sx.inputs[0]); Ln(sx.outputs[0], le.inputs[0]); Ln(le.outputs['Value'], sk.inputs[0]); Ln(sk.outputs[0], rp.inputs[0]); Ln(alt, mx.inputs[6]); Ln(rp.outputs[0], mx.inputs[7]); Ln(mx.outputs[2], p.inputs['Base Color']); fk = mx.inputs['Factor']
     for f, v in ((1, 0.), (sw-4, .1), (sw+10, .85)): fk.default_value = v; fk.keyframe_insert('default_value', frame=f)
     # Abwehrzellen mit gelben Koernchen
@@ -503,7 +503,7 @@ def s11(t):
     for i, (Q, r1) in enumerate(((St, (.034, .026)), (A1, (.020, .010)), (A2, (.020, .010)), (A3, (.020, .010)))):
         G = glattweg(Q, 60); g.teil('nerv', roehre(G, np.linspace(*r1, 60), 10).reshape(-1, 3), zugF(60, 10), M('nerv', sss_r=.02))
         def blitz(f, G=G, r1=r1, i=i):
-            x = ((f-ju+2)%9)/9*1.0 if f >= ju-2 else -9; c = .5+x*1.2 if i == 0 else (x-.40)*1.8; u = np.linspace(0, 1, 60); w = np.exp(-((u-c)/.16)**2); return feld(roehre(G-A([0, .004, 0]), np.linspace(*r1, 60)*(.6+2.4*w)*(f >= ju-2)+1e-5, 8).reshape(-1, 3), f)
+            x = ((f-ju+2)%9)/9*1.0 if f >= ju-2 else -9; c = .58+x*1.1 if i == 0 else (x-.40)*1.8; u = np.linspace(0, 1, 60); w = np.exp(-((u-c)/.16)**2); return feld(roehre(G-A([0, .004, 0]), np.linspace(*r1, 60)*(.6+2.4*w)*(f >= ju-2)+1e-5, 8).reshape(-1, 3), f)
         lebt(netz('blitz', blitz(1), zugF(60, 8), gl), blitz)
     kamera([(1, (-.25, -4.0, -.45), (0, 0, -.72)), (a+9, (-.1, -4.3, -.35), (0, 0, -.68)), (sw+3, (.3, -10.2, 4.4), (0, .2, -.35)), (t.N, (.8, -9.9, 5.6), (0, .3, -.42))], 62)
 # ================================================================= Schlafzimmer (Meter): die stehende Figur liegt, die Kamera schaut von oben; -y ist "oben"
