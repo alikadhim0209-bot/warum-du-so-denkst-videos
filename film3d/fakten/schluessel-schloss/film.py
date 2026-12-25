@@ -183,8 +183,10 @@ def s6(t):                            # wrong key: five joints off the edge, the
     e = {i: stift_hoehe(i, 0, FALSCH) for i in range(6)}; R = ringe('linie_rot', e, [i for i in range(6) if abs(e[i]-LANG[i]+RK) > .01])
     for n, (i, o) in enumerate(R.items()): an(o, fu+n*2)
     l = _rand(); key(l, 'scale', [(1, (.001, 1, 1)), (f1, (.001, 1, 1)), (fu, (1, 1, 1))])
-    G = gruppe([k, s]+list(p.k.values())); st = 4.; key(G, 'rotation_euler', [(1, (0, 0, 0)), (fk-1, (0, 0, 0))]+[(fk+1+q*2, (math.radians(st*v), 0, 0)) for q, v in enumerate((1, -.5, .9, -.3, .4, 0))], 'linear')
-    c = kamera([(1, (-2.0, -9.3, .75), (1.05, 0, -1.15)), (fr, (-.7, -8.9, .5), (1.30, 0, -1.24)), (fk+1, (-.6, -8.0, .45), (1.35, 0, -1.10)), (t.N, (-.4, -7.7, .4), (1.40, 0, -1.08))], 62)
+    G = gruppe([k, s]+list(p.k.values())); st = 4.; key(G, 'rotation_euler', [(1, (0, 0, 0)), (fk-1, (0, 0, 0))]+[(fk+1+q*2, (math.radians(st*v), 0, 0)) for q, v in enumerate((1.2, -.4, 1.1, -.3, .9, .7))], 'linear')
+    fc = t.wort('der'); a = rundpfeil(1.42, 58, 122, .06, x=-1.5); key(a, 'scale', [(1, (.001,)*3), (fc-1, (.001,)*3), (fc, (1, 1, 1))], 'ruck')
+    key(a, 'rotation_euler', [(1, (.35, 0, 0)), (fc, (.35, 0, 0)), (fk+1, (-.10, 0, 0)), (fk+3, (.12, 0, 0)), (fk+5, (-.08, 0, 0)), (fk+7, (.06, 0, 0)), (fk+9, (-.05, 0, 0)), (t.N, (-.02, 0, 0))])
+    c = kamera([(1, (-2.0, -9.3, .75), (1.05, 0, -1.15)), (fr, (-.7, -8.9, .5), (1.30, 0, -1.24)), (fc-1, (-.4, -8.3, .45), (1.40, 0, -1.16))], 62); sprung(c, fc, t.N, ((-8.6, -8.4, 2.9), (-.30, 0, -1.05)), 62)       # cut to the front: the bow hits the stop
 def s7(t):                            # right key: macro, pins hop and settle
     licht(); g, k, p, s = laengs('gruen', RICHTIG); fg = t.wort('genau'); fa = t.wort('richtigen'); b = bahn([(1, -2.75), (fa, -2.3), (t.wort('Kerbe'), -.72), (fg-1, -.38), (fg+4, 0)]); fahre(s, t.N, b)
     p.fahrt(t.N, b, RICHTIG)
