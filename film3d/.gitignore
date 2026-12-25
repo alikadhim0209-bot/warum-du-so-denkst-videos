@@ -1,0 +1,7 @@
+cache/*.blend*
+cache/skin/
+cache/work/
+out/
+__pycache__/
+*.blend1
+_*.png
