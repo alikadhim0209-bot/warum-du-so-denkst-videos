@@ -99,13 +99,13 @@ class Stage:
         w, h = aspect; sw = 36*min(1, w/h); dist = width*lens/sw; a, e = math.radians(yaw), math.radians(pitch); t = Vector(target); loc = t+dist*Vector((-math.sin(a)*math.cos(e), -math.cos(a)*math.cos(e), math.sin(e))); c = common.camera(loc, t, lens, 4); c.data.clip_start = .005; c.data.sensor_width = 36; c.data.dof.aperture_fstop = lens/1000/max(1e-5, blur*width); c.data.dof.aperture_blades = 9; c.data.dof.focus_distance = dist
         if roll: c.rotation_euler = (c.rotation_euler.to_matrix() @ Matrix.Rotation(math.radians(roll), 3, 'Z')).to_euler()
         s.c = c; s.width = width; return c
-def _render(path, w, h, spp, exposure):
+def _render(path, w, h, spp, exposure, warm=False):
     """like common.render, tuned for these small scenes: coarse adaptive threshold (OIDN cleans the rest), no light tree"""
     s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .09; c.adaptive_min_samples = min(8, spp); c.use_light_tree = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'
-    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = exposure; s.render.image_settings.file_format = 'PNG'; s.render.filepath = path; bpy.ops.render.render(write_still=True)
+    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = exposure; s.view_settings.use_white_balance = warm; s.view_settings.white_balance_temperature = 5200; s.view_settings.white_balance_tint = -8; s.render.image_settings.file_format = 'PNG'; s.render.filepath = path; bpy.ops.render.render(write_still=True)
 def _post(path, korn=1., bloom=1., vig=1.):
     im = cv2.imread(path).astype('f4')/255; h, w = im.shape[:2]; k = w/720
-    if bloom: hi = np.clip(im-.80, 0, None)*2; im = im+cv2.GaussianBlur(hi, (0, 0), 14*k)*.35*bloom+cv2.GaussianBlur(hi, (0, 0), 3*k)*.10*bloom
+    if bloom: lu = im @ np.array((.114, .587, .299), 'f4'); hi = im*(np.clip(lu-.80, 0, None)*2/np.maximum(lu, .01))[..., None]; im = im+cv2.GaussianBlur(hi, (0, 0), 14*k)*.35*bloom+cv2.GaussianBlur(hi, (0, 0), 3*k)*.10*bloom
     yy, xx = np.mgrid[-1:1:h*1j, -1:1:w*1j]; r = xx**2*.55+yy**2; im *= (1-.17*vig*np.clip(r, 0, 1.6)**1.3)[..., None]
     if korn: g = np.random.default_rng(7).standard_normal((h, w)).astype('f4'); g = cv2.GaussianBlur(g, (0, 0), max(.3, .65*k)); g /= g.std(); c = cv2.GaussianBlur(np.random.default_rng(8).standard_normal((h, w, 3)).astype('f4'), (0, 0), max(.3, .9*k)); lum = im.mean(-1); im += ((g*.011*korn)*(1-.55*lum))[..., None]+c*.006*korn
     cv2.imwrite(path, (im.clip(0, 1)*255+np.random.default_rng(1).random(im.shape)-.5).clip(0, 255).astype('u1'))
@@ -161,8 +161,8 @@ def i_zettel(S, d):
     if a['an'] == 'monitor': o = make('monitor'); o.location = (0, 0, 0); z = p.zettel(img); z.location = (-.19, -.016, .20); S.cam((-.19, -.012, .235), .105/S.z, 4, -12, 85, .2); return
     o = _doc(S, d, img, 'zettel', .088, yaw=-6, pitch=60, marks=False, focus=(.5, .5), corner=.007); lay(make('stift'), .052, -.004, yaw=-28, flat=False, lift=88)
 def i_vertrag(S, d):
-    a = _take(d, fokus=None); img = graphic('vertrag', **d); sg = a['fokus'] == 'unterschrift' or (a['fokus'] is None and d.get('unterschrift')); s = G.meta(img).get('sign', [.6, .85]); o = _doc(S, d, img, 'a4', .12 if sg else .182, focus=(s[0]+.17, s[1]-.045) if sg else None, yaw=-5, pitch=56, deko=not sg); st = make('stift')
-    if sg: t = onpt(o, min(.93, s[0]+.36), s[1]-.02, o['w'], o['h']); lay(st, t.x+.01, t.y-.005, flat=False, yaw=-35, lift=88); _deko(S, onpt(o, .5, .45, o['w'], o['h']).y+.10, .2)
+    a = _take(d, fokus=None); img = graphic('vertrag', **d); sg = a['fokus'] == 'unterschrift' or (a['fokus'] is None and d.get('unterschrift')); s = G.meta(img).get('sign', [.6, .85]); o = _doc(S, d, img, 'a4', .128 if sg else .192, focus=(s[0]+.21, s[1]-.045) if sg else None, yaw=-5, pitch=56, deko=not sg); st = make('stift')
+    if sg: t = onpt(o, min(.93, s[0]+.36)+.03, s[1]+.105, o['w'], o['h']); lay(st, t.x+.01, t.y-.005, flat=False, yaw=-35, lift=88); _deko(S, onpt(o, .5, .45, o['w'], o['h']).y+.10, .2)
     else: lay(st, .085, -.07, .001, flat=False, yaw=-25, lift=88)
 def i_schulheft(S, d):
     img = graphic('schulheft', **d); o = make('schulheft', img=img); lay(o, 0, 0, yaw=-5); S.cam((.066, .022, .004), .150/S.z, S.o['winkel'] or 57, S.o['dreh'], 85, S.o['unsch'] or .2); _deko(S, .13, .15); st = lay(make('stift', farbe='#c9a028'), .150, -.02, .002, flat=False, yaw=-15, lift=88)
@@ -197,12 +197,12 @@ def i_kalender(S, d):
 def i_uhr(S, d): o = make('uhr', **d); o.location = (0, -.001, 0); S.cam((0, -.01, 0), .375/S.z, S.o['winkel'] or -7, S.o['dreh'] or -13, 85, S.o['unsch'] or .10)
 def i_kuckucksuhr(S, d): o = make('kuckucksuhr', **d); o.location = (0, -.001, 0); S.cam((0, -.08, -.012), .315/S.z, S.o['winkel'] or -6, S.o['dreh'] or -19, 85, S.o['unsch'] or .10)
 def i_klingel(S, d):
-    a = _take(d, fokus=0); d = {**d, **(dict(gedrueckt=a['fokus']) if S.hand else {})}; o = make('klingel', **d); o.location = (0, -.0005, 0)
+    a = _take(d, fokus=d.get('gedrueckt') or 0); d = {**d, **(dict(gedrueckt=a['fokus']) if S.hand else {})}; o = make('klingel', **d); o.location = (0, -.0005, 0)
     if S.hand: _press(S, (.042, -.0125, o['H']/2-.056-a['fokus']*o['p']), S.hand); S.cam((.012, -.01, o['H']/2-.075-a['fokus']*o['p']), .135/S.z, S.o['winkel'] or 8, S.o['dreh'] or -20, 85, S.o['unsch'] or .18); return
     S.cam((-.002, -.008, o['H']/2-.058-a['fokus']*o['p']), .108/S.z, S.o['winkel'] or 2, S.o['dreh'] or -16, 100, S.o['unsch'] or .24)
 def i_teller_steak(S, d):
-    lay(make('teller_steak', **d), 0, 0, flat=False); _besteck(S, .165); _deko(S, .15, .25); S.cam((.0, .008, .018), .235/S.z, S.o['winkel'] or 38, S.o['dreh'], 85, S.o['unsch'] or .12)
-def i_teller_salat(S, d): lay(make('teller_salat', **d), 0, 0, flat=False); _besteck(S, .145); _deko(S, .14, .2); S.cam((.0, .0, .058), .195/S.z, S.o['winkel'] or 40, S.o['dreh'], 85, S.o['unsch'] or .13)
+    lay(make('teller_steak', **d), 0, 0, flat=False); _besteck(S, .165); _deko(S, .15, .25); hr = bool(d.get('haar')); S.cam((-.034, -.058, .018) if hr else (.0, .008, .018), (.120 if hr else .235)/S.z, S.o['winkel'] or 38, S.o['dreh'], 85, S.o['unsch'] or .12)
+def i_teller_salat(S, d): lay(make('teller_salat', **d), 0, 0, flat=False); _besteck(S, .145); _deko(S, .14, .2); hr = bool(d.get('haar')); S.cam((.008, -.055, .066) if hr else (.0, .0, .058), (.115 if hr else .195)/S.z, S.o['winkel'] or 40, S.o['dreh'], 85, S.o['unsch'] or .13)
 def _besteck(S, x):
     """fork left, knife right"""
     b = MB(1); m = p.steel(); y = np.linspace(-.095, .02, 20); b.grid(np.array([[(x+s*(.0045+.0035*np.clip((-q-.02)/.075, 0, 1)), q, .0035) for q in y] for s in (-1, 1)]), m); b.box((x, -.035, .0024), (.012, .12, .0030), m, bevel=.0012); K = np.array([[(x+dx*(1-.55*max(0, (t-.75)/.25)**2), .025+t*.10, zz) for t in np.linspace(0, 1, 14)] for dx, zz in ((-.0085, .0018), (-.006, .0036), (.0078, .0036), (.0085, .0018))]); b.grid(K, m, None, True)
@@ -215,7 +215,7 @@ def i_tassen(S, d):
     S.cam(((-(n-1)/2)*.050+.030, .015, .052), .185/S.z, S.o['winkel'] or 23, S.o['dreh'] or 13, 85, S.o['unsch'] or .13)
 def i_tasse(S, d): lay(make('tasse', **{**dict(untertasse=S.ort == 'cafe'), **d}), 0, 0, flat=False, yaw=210); _deko(S, .13, .2); S.cam((.01, 0, .048), .155/S.z, S.o['winkel'] or 28, S.o['dreh'], 85, S.o['unsch'] or .16)
 def i_keksdose(S, d): lay(make('keksdose', **d), .0, .02, flat=False); g = make('tasse', farbe='#e9e4d8', drink='tee'); lay(g, .14, -.12, flat=False, yaw=190); S.cam((.012, -.005, .055), .255/S.z, S.o['winkel'] or 36, S.o['dreh'], 85, S.o['unsch'] or .12)
-def i_bilderrahmen(S, d): o = make('bilderrahmen', **d); lay(o, 0, .03, flat=False, yaw=-12, lift=-9); lay(make('pflanze'), -.19, .20, flat=False); lay(make('buch'), .15, .16, yaw=70); S.cam((0, .02, .115), .215/S.z, S.o['winkel'] or 9, S.o['dreh'], 85, S.o['unsch'] or .16)
+def i_bilderrahmen(S, d): S.exp += .45 if S.tag else 1.; o = make('bilderrahmen', **d); lay(o, 0, .03, flat=False, yaw=-12, lift=-9); lay(make('pflanze'), -.19, .20, flat=False); lay(make('buch'), .15, .16, yaw=70); S.cam((0, .02, .115), .215/S.z, S.o['winkel'] or 9, S.o['dreh'], 85, S.o['unsch'] or .16)
 def i_preisschild(S, d):
     b = MB(1); k = p.texmat('strick', 'Fabric031_1K-JPG_Color.jpg', 'Fabric031_1K-JPG_NormalGL.jpg', .16, d.pop('stoff', '#b98a72'), (.8, .95), 1.6, .3, 1.5); n = 90; x = np.linspace(-.22, .22, n); y = np.linspace(-.22, .30, n); X, Y = np.meshgrid(x, y, indexing='ij'); Z = .012*np.sin(X*26+Y*9)+.007*np.sin(Y*41-X*17+1)+.006*np.sin(X*63+1.3*np.sin(Y*20)); b.grid(np.stack([X, Y, Z+.0215+.030*np.clip((Y-.05)/.2, 0, 1)], -1), k, None, True); b.obj('stoff', S.col); o = make('preisschild', **d); lay(o, 0, 0, .0390, yaw=-9, lift=3); S.cam((-.0, -.012, .040), .072/S.z, S.o['winkel'] or 58, S.o['dreh'], 85, S.o['unsch'] or .12)
 def i_schild(S, d): o = make('schild', **d); lay(o, 0, .06, flat=False, yaw=-6, lift=-11); _deko(S, .16, .4); S.cam((0, .05, .145), .46/S.z, S.o['winkel'] or 8, S.o['dreh'], 70, S.o['unsch'] or .10)
@@ -232,10 +232,13 @@ def insert(kind, variant='tag', out='insert.png', w=720, h=1280, spp=24, **data)
     kind = ALIAS.get(kind, kind)
     if kind not in I: raise KeyError(f'insert {kind!r}: unknown, use one of {sorted(I)}')
     fn, ort = I[kind]; d = dict(data); o = _take(d, ort=ort, zoom=1., winkel=None, dreh=0., unschaerfe=None, belichtung=0., korn=1., sonne=None, wandfarbe=None, hand=None); t = time.time(); common.reset(); p._mc.clear()
+    if o['ort'] not in ('holz', 'nuss', 'schreibtisch', 'kueche', 'kasse', 'cafe', 'wand'):       # paket: ort may also be the town on the label
+        if kind != 'paket': raise ValueError(f"ort {o['ort']!r}: unknown room")
+        d['ort'] = o['ort']; o['ort'] = ort
     if isinstance(o['hand'], (list, tuple)): d['hand'] = o['hand']; o['hand'] = None      # klingel: indices of handwritten name plates
     if 'handschrift' in d and kind == 'klingel': d['hand'] = d.pop('handschrift')
     if o['wandfarbe']: Stage.wandfarbe = o['wandfarbe']
     S = Stage.__new__(Stage); S.wandfarbe = o['wandfarbe'] or ('#ddd3c0' if kind != 'klingel' else '#c9b79c'); S.z = o['zoom']; S.hand = 'frau' if o['hand'] is True else o['hand']; S.o = dict(winkel=o['winkel'], dreh=o['dreh'], unsch=o['unschaerfe']); Stage.__init__(S, variant, o['ort'], o['sonne']); fn(S, d); sc = bpy.context.scene
     if h/w != 1280/720: a = sc.camera; k = min(1, w/h)/(720/1280); f = a.data.lens; a.data.lens = f*k if w <= h else f*(1/.5625)*.72
     c = sc.cycles; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 10; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.blur_glossy = .5
-    sc.render.use_persistent_data = False; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); out = os.path.abspath(out); tb = time.time(); _render(out, w, h, spp, .95+S.exp+o['belichtung']); _post(out, o['korn']); print(f'insert {kind} {variant}: build {tb-t:.0f} s, render {time.time()-tb:.0f} s -> {out}', flush=True); return out
+    sc.render.use_persistent_data = False; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); out = os.path.abspath(out); tb = time.time(); _render(out, w, h, spp, .95+S.exp+o['belichtung'], warm=not S.tag and S.ort in ('holz', 'nuss', 'cafe', 'wand')); _post(out, o['korn']); print(f'insert {kind} {variant}: build {tb-t:.0f} s, render {time.time()-tb:.0f} s -> {out}', flush=True); return out
