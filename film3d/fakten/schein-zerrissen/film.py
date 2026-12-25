@@ -177,17 +177,17 @@ def test_blatt(t):
 # ================================================================= tug of war (s1, s12): plane rotated round y, dog pulls from the upper right
 MITTE = NH/2
 def zug(x, y, f, zu=None):          # note hanging between fingers and teeth: pleats into the mouth on the right, waves that flatten under tension
-    z = 1. if zu is None else zu; k = 1-.62*glatt(.092, .136, x); a = 1-k; h = 1-.35*glatt(.020, .0, x); v = y-MITTE
+    z = 1. if zu is None else zu; k = 1-.62*glatt(.092, .136, x); a = 1-k; h = 1-.06*glatt(.020, .0, x); v = y-MITTE
     X = x-.004*(1-z)*glatt(0, .14, x); Z = v*k*h+.0006*np.sin(x*150+y*40)*a; Y = -(.0052*a*np.sin(y/NH*2*np.pi*2.6+.5)+(.0052-.0036*z)*np.sin(x*48+.6+f*.16)*glatt(0, .02, x)*glatt(.14, .10, x)+.0012*np.sin(y*85+x*35+f*.1)*(1-.6*z))
     return X, Y, Z
 def dreh2(X, Z, a, cx, cz): c, s = np.cos(a), np.sin(a); return cx+(X-cx)*c-(Z-cz)*s, cz+(X-cx)*s+(Z-cz)*c
-def greif(p, dir=(1, 0, .12), palm=(0, -1, 0), side='L', wr=(-.100, .030, -.045), who='frau', sleeve='#d9d2c3', dy=.0075, sp=.034, curl=None, tips=None):
+def greif(p, dir=(1, 0, .12), palm=(0, -1, 0), side='L', wr=(-.108, .030, -.045), who='frau', sleeve='#d9d2c3', dy=.0075, sp=.034, curl=None, tips=None):
     """thumb in front (-y), index and middle finger behind the paper at world point p. returns parentless objects"""
-    import props_hand as ph; p = Vector(p); vor = set(bpy.data.objects); c = {1: (p.x, p.y-dy-.0015, p.z), 2: (p.x+sp, p.y+dy+.001, p.z+.004), 3: (p.x+sp*1.08, p.y+dy+.002, p.z-.014), 4: (p.x+sp*.8, p.y+dy+.003, p.z-.030), 5: (p.x+sp*.15, p.y+dy+.005, p.z-.044)}; c = tips or c
+    import props_hand as ph; p = Vector(p); vor = set(bpy.data.objects); c = {1: (p.x, p.y-dy-.0015, p.z), 2: (p.x+sp, p.y+dy+.001, p.z+.004), 3: (p.x+sp*1.08, p.y+dy+.002, p.z-.014), 4: (p.x+sp*.8, p.y+dy+.003, p.z-.030), 5: (p.x+sp*.25, p.y+dy+.005, p.z-.040)}; c = tips or c
     ph.hand(c, p+Vector(wr), dir, palm, side=side, who=who, sleeve=sleeve, curl=curl); return [o for o in bpy.data.objects if o not in vor and o.parent is None]
-def szene_zug(t, f_riss, ziehen, hand2=None):
+def szene_zug(t, f_riss, ziehen, hand2=None, fg_=None):
     """ziehen(f) = displacement of the dog along the pull (m), f_riss = first frame of the tear (None: already torn)"""
-    R = leer(name='zug'); H = gruppe(greif((.010, 0, -.006)), (.010, 0, -.006), 'hand'); d = hund(); d.w.rotation_euler = (math.radians(4), math.radians(8), math.radians(32)); d.w.location = (NB-.013, .004, -.004); kl, gr = Blatt('klein'), Blatt('gross'); T0 = f_riss if f_riss else -100
+    R = leer(name='zug'); H = gruppe(greif((.010, 0, .010)), (.010, 0, .010), 'hand'); d = hund(); d.w.rotation_euler = (math.radians(4), math.radians(8), math.radians(32)); d.w.location = (NB-.013, .004, -.004); kl, gr = Blatt('klein'), Blatt('gross'); T0 = f_riss if f_riss else -100
     s_ = lambda f: float(glatt(T0, T0+6, f)); ab = lambda f: max(0., f-(T0+4))
     def yt(f): return NH*(1.02-1.06*s_(f))                      # tip of the tear
     def auf(f, y): return glatt(0, .010, y-yt(f)) if f < T0+7 else np.ones_like(y)
@@ -195,17 +195,18 @@ def szene_zug(t, f_riss, ziehen, hand2=None):
         X, Y, Z = zug(x, y, f, .85 if f < T0 else .1); X = X+(ziehen(f)*glatt(.0, .13, x) if f < T0+4 else 0); u = ab(f); o = .16*s_(f)*(1 if f < T0+5 else 0)
         fl = 0 if f < T0+4 else (1-math.exp(-u/3.))                                   # springs back, then hangs a little
         w = .20*s_(f)+fl*(-.10+.55*math.exp(-u/7)*math.cos(u*.85)); X, Z = dreh2(X, Z, w*glatt(.004, .05, x)*.9+0*o, .012, 0); Y = Y-fl*(.35+.35*math.exp(-u/9)*math.sin(u*.9))*(np.maximum(0, x-.012)**2)*9; return X-.003*fl, Y, Z
+    fest = lambda f: 1-.85*float(glatt(fg_-2, fg_+5, f)) if fg_ else 1.
     def fg(f, x, y):
-        X, Y, Z = zug(x, y, f, .85 if f < T0 else .1); z = ziehen(f); u = ab(f); fl = 0 if f < T0+4 else (1-math.exp(-u/3.)); fern = glatt(.125, .05, x); X = X+z*(1 if f >= T0+4 else glatt(.0, .13, x)); w = -.22*s_(f)*(1-fl)+fl*(.16+.30*math.exp(-u/8)*math.cos(u*.8+.5)+.10*math.sin(f*.55)); X, Z = dreh2(X, Z, w*fern*1.0, NB-.012+z, 0); Y = Y-fl*(1.3+.8*math.sin(f*.45))*np.maximum(0, .125-x)**2*5; return X, Y, Z
+        X, Y, Z = zug(x, y, f, .85 if f < T0 else .1); z = ziehen(f); u = ab(f); fl = 0 if f < T0+4 else (1-math.exp(-u/3.)); fern = glatt(.125, .05, x); X = X+z*(1 if f >= T0+4 else glatt(.0, .13, x)); w = -.22*s_(f)*(1-fl)+fl*(.16+.30*math.exp(-u/8)*math.cos(u*.8+.5)+.10*math.sin(f*.55)*fest(f)); X, Z = dreh2(X, Z, w*fern*1.0, NB-.012+z, 0); Y = Y-fl*(1.3+.8*math.sin(f*.45))*fest(f)*np.maximum(0, .125-x)**2*5; return X, Y, Z
     kl.lauf(fk, auf); gr.lauf(fg, auf)
     for f in range(1, t.N+1):
         z = ziehen(f); d.w.location = (NB-.013+z, .004, -.004+.0006*math.sin(f*1.9)); d.w.rotation_euler = (math.radians(4+(6*math.sin(f*.95) if f > T0+4 else 1.5*math.sin(f*.62))), math.radians(8-900*z*.6), math.radians(32+(7*math.sin(f*.95+.6)*(float(glatt(T0+4, T0+10, f)) if T0 > 0 else .45) if f > T0+4 else 0)))
         for w in ('location', 'rotation_euler'): d.w.keyframe_insert(w, frame=f)
-        H.location = (.010-(.004*fl if (fl := (1-math.exp(-ab(f)/3)) if f > T0+4 else 0) else -.10*z), 0, -.006); H.keyframe_insert('location', frame=f)
+        H.location = (.010-(.004*fl if (fl := (1-math.exp(-ab(f)/3)) if f > T0+4 else 0) else -.10*z), 0, .010); H.keyframe_insert('location', frame=f)
         for i, o in enumerate(d.ohren): s = (-1, 1)[i]; o.rotation_euler = (s*math.radians(-4+9*math.sin(f*.55-.9)*(1 if f > T0+4 else .35)), math.radians(-6+700*z), 0); o.keyframe_insert('rotation_euler', frame=f)
         d.kiefer.rotation_euler = (0, math.radians(2.5+1.2*math.sin(f*.9)), 0); d.kiefer.keyframe_insert('rotation_euler', frame=f)
     lidschlag(d, [22, t.N-14] if t.N > 70 else [6]); teile = [H, d.w, kl.ob, gr.ob]
-    if hand2: teile += hand2()
+    if hand2: teile += hand2(fg)
     for o in teile: kind(o, R)
     R.rotation_euler = (0, math.radians(-34), 0); return R, d, H
 def lidschlag(d, fs, offen=1.62, halb=0.):
@@ -223,9 +224,12 @@ def s1(t):
 def s12(t):
     licht(); g = t.wort('Stück'); h = t.wort('Hund')
     def z(f): return .010+.0015*math.sin(f*.5)+ruck(f, (g+8, h, h+9), .012)
-    def h2():
-        o = gruppe(greif((.075, 0, -.012), dir=(-.25, .1, 1), palm=(-.2, -1, .1), side='R', wr=(.030, .028, -.105), sp=-.004, tips={1: (.078, -.009, -.016), 2: (.068, .015, .004), 3: (.080, .015, .008), 4: (.092, .016, .002), 5: (.104, .017, -.008)}), (.075, 0, -.012), 'hand2'); key(o, 'location', [(1, (.15, .0, -.32)), (g-12, (.15, .0, -.32)), (g+5, (.079, 0, -.030)), (h, (.080, 0, -.030)), (h+5, (.083, 0, -.030)), (h+11, (.089, 0, -.036)), (t.N, (.084, 0, -.030))]); return [o]
-    szene_zug(t, None, z, h2); a, b = C1; kamera([(1, (.05, -.48, .08), (.094, 0, .052)), (g, (.03, -.56, .068), (.085, 0, .042)), (t.N, a, b)], 62)
+    def h2(fg):       # right hand slides up over the lower edge, thumb in front, fingers behind, then stays on that spot of the paper
+        X0, Y0 = .094, .016; q = lambda f: [float(v[0]) for v in np.broadcast_arrays(*fg(f, np.array([X0]), np.array([Y0])))]; p = (X0, 0, -.022); T = {1: (p[0], -.009, p[2]), 2: (p[0]+.004, .0085, p[2]+.034), 3: (p[0]-.014, .0095, p[2]+.037), 4: (p[0]-.030, .0105, p[2]+.027), 5: (p[0]-.040, .0125, p[2]+.009)}
+        o = gruppe(greif(p, dir=(.12, 0, 1), palm=(0, -1, 0), side='R', wr=(-.030, .030, -.108), tips=T), p, 'hand2')
+        for f in range(1, t.N+1): u = 1-float(glatt(g-9, g+5, f)); c = q(f); o.location = (c[0]+.05*u, c[1]+.004*u, c[2]-.26*u); o.keyframe_insert('location', frame=f)
+        return [o]
+    szene_zug(t, None, z, h2, g); a, b = C1; kamera([(1, (.05, -.48, .08), (.094, 0, .052)), (g, (.03, -.56, .068), (.085, 0, .042)), (t.N, a, b)], 62)
 # ================================================================= measuring table (s3 s4 s6): vertical plate, note plane y=0, grid centre at origin
 GX = lambda x: x-NB/2; GZ = lambda y: y-NH/2
 def lichtmat(name='zelle'):
@@ -328,22 +332,26 @@ def handschuh_mat(obs):
 def handschuhe(sl='#262b38'):
     import props_hand as ph; G = []
     for s, side in ((-1, 'R'), (1, 'L')):
-        vor = set(bpy.data.objects); p = Vector((s*.050, .100, ZT+.002)); ph.hand({1: (p.x-s*.020, p.y+.026, ZT+.004), 2: (p.x-s*.008, p.y-.006, ZT+.004), 3: (p.x+s*.012, p.y-.010, ZT+.004)}, (s*.095, .205, ZT+.045), (-s*.35, -1, -.25), (0, -.15, -1), side=side, who='mann', sleeve=sl, curl={4: (0, 20, 26, 16), 5: (0, 24, 28, 18)}); ob = [o for o in bpy.data.objects if o not in vor and o.parent is None]; handschuh_mat(ob); G.append(gruppe(ob, p, 'handschuh'))
+        vor = set(bpy.data.objects); x = s*.034; y = .092; z = ZT+.0085
+        ph.hand({1: (x-s*.012, y+.036, z+.002), 2: (x-s*.006, y+.004, z), 3: (x+s*.013, y, z), 4: (x+s*.031, y+.006, z), 5: (x+s*.047, y+.022, z)}, (x+s*.052, y+.165, ZT+.036), (-s*.28, -1, -.10), (0, -.10, -1), side=side, who='mann', sleeve=sl); ob = [o for o in bpy.data.objects if o not in vor and o.parent is None]; handschuh_mat(ob); G.append(gruppe(ob, (0, 0, 0), 'handschuh'))
     return G
 def ohne_spiegel(L):
     for o in L: o.visible_glossy = False
 def viktor(t, y=.42):
     import motion as Mo; from actors import eyes; h = mensch('viktor', None, loc=(0, y), dreh=0); Mo.idle(h, 0, t.N, seed=3); return h, eyes(h), Mo
 def s5(t):
-    ohne_spiegel(studio(s=.8, mitte=(0, .0, 1.35), key=.42, fuell=.7, kante=.7)); schalter(); h, e, Mo = viktor(t); Mo.emotion(h, 'freundlich', 0); Mo.look(h, (0, -.1, ZT), 0); v = t.wort('vollen'); b = t.wort('Bundesbank'); Mo.emotion(h, 'strahlt', v); Mo.look(h, (0, -2, e[2]-.05), v); gesichtslicht((e[0], e[1], e[2]), .7)
+    ohne_spiegel(studio(s=.8, mitte=(0, .0, 1.35), key=.42, fuell=.7, kante=.7)); schalter(); h, e, Mo = viktor(t, .60); Mo.emotion(h, 'freundlich', 0); Mo.look(h, (0, -.1, ZT), 0); v = t.wort('vollen'); b = t.wort('Bundesbank'); Mo.emotion(h, 'strahlt', v); Mo.look(h, (0, -2, e[2]-.05), v); gesichtslicht((e[0], e[1], e[2]), .7)
     A = Blatt('gross'); N = Blatt('ganz', glanz=True); G = handschuhe(); e0 = t.wort('ersetzt')
-    def al(f, x, y):       # the piece lies on the wood and slides through the slot
-        q = float(glatt(1, 14, f)); r = float(glatt(15, b+2, f)); d = -.150+.205*q+.20*r; return x-.098, d+(y-MITTE), ZT+.0012+.0012*np.sin(x*60+y*40+1)+.0015
+    zieh = lambda f: .10*float(glatt(12, 18, f)) if f < 26 else .10*(1-float(glatt(25, v-3, f)))       # way of both gloves
+    ab_ = lambda y: -.14*glatt(.285, .36, y)                                                    # drawer behind the counter
+    def al(f, x, y):       # the piece slides through the slot under the finger tips, is pulled in and drops into the drawer
+        q = float(glatt(-3, 11, f)); w = -.150+.222*q+zieh(f)+.26*float(glatt(16, 21, f))+(y-MITTE); return x-.098, w, ZT+.0012+.0012*np.sin(x*60+y*40+1)+.0010+ab_(w)
     A.lauf(al)
     def ne(f, x, y):
-        q = float(glatt(b+3, v+1, f)); r = float(glatt(v-1, v+11, f)); sp = (f-v)*.06; u = x-NB/2; w = y-MITTE; a = math.radians(4+72*r); bi = .010*r*np.cos(u*20+.4)*math.cos((f-v)*.25); X = u; dY = w*math.cos(a)+bi; dZ = w*math.sin(a); g = math.radians(-9*r+7*r*math.sin(sp*1.6)); X, dY = u*math.cos(g)-dY*math.sin(g), u*math.sin(g)+dY*math.cos(g); return X, .26-.33*q-.19*r+dY, ZT+.0030+.0010*np.sin(x*50)+(.105*r)+dZ
-    N.lauf(ne); G[0].location; g0 = [g.location.copy() for g in G]
-    for g, p in zip(G, g0): key(g, 'location', [(1, p+Vector((0, .02, .01))), (12, p), (15, p), (b+2, p+Vector((0, .15, 0))), (b+4, p+Vector((0, .15, 0))), (v, p+Vector((0, .02, 0))), (t.N, p+Vector((0, .05, .0)))])
+        q = 1-float(glatt(19, 25, f)); r = float(glatt(v-2, v+10, f)); sp = (f-v)*.06; u = x-NB/2; w = y-MITTE; a = math.radians(1+75*r); bi = .010*r*np.cos(u*20+.4)*math.cos((f-v)*.25); dY = w*math.cos(a)+bi; dZ = w*math.sin(a); g = math.radians(-9*r+7*r*math.sin(sp*1.6)); X, dY = u*math.cos(g)-dY*math.sin(g), u*math.sin(g)+dY*math.cos(g); Y = .072+zieh(f)*(f >= 19)+.10*(f < 19)+.26*q-.22*r+dY; return X, Y, ZT+.0030+.0008*np.sin(x*50)+(.105*r)+dZ+ab_(Y)
+    N.lauf(ne)
+    for f in range(1, t.N+1):
+        for g in G: g.location = (0, zieh(f), .010*float(1-glatt(1, 9, f))+.004*float(glatt(v-3, v+3, f))); g.keyframe_insert('location', frame=f)
     kamera([(1, (.06, -.76, ZT+.42), (0, .10, ZT+.195)), (b, (.03, -.78, ZT+.38), (0, .10, ZT+.195)), (v, (.02, -.80, ZT+.32), (0, .10, ZT+.20)), (t.N, (.0, -.76, ZT+.30), (0, .10, ZT+.195))], 46)
 def fetzen(kohle=False):       # small scrap of the note
     b = Blatt('gross', nx=26, ny=60); return b
@@ -367,9 +375,11 @@ def s2(t):
     import motion as Mo; from actors import eyes; studio(s=1., mitte=(0, 0, 1.5), key=.5, fuell=.7); w = t.wort('wertlos'); h = mensch('lena', None); Mo.idle(h, 0, t.N, seed=5); e = eyes(h); g = leer(name='griff'); b = Blatt('klein')
     def fo(f, x, y):       # local: origin = lower corner held by the fingers, upright; flops over on "wertlos"
         q = float(glatt(w-1, w+5, f)); wob = math.exp(-max(0, f-w-5)/5)*math.sin((f-w-5)*.9)*(f > w+5); a = (.12+.05*math.sin(f*.3)+2.35*q+.35*wob); L = np.maximum(0, y-.016); k = a/.050; Z = np.minimum(y, .016)+np.sin(np.minimum(L, .050)*k)/k+np.maximum(0, L-.05)*math.cos(a); Y = -(1-np.cos(np.minimum(L, .050)*k))/k-np.maximum(0, L-.05)*math.sin(a); return x-.046, Y-.0010*np.sin(x*110), Z-.012
-    b.lauf(fo); b.ob.parent = g
+    b.lauf(fo); b.ob.parent = g; g.location = (-.118, -.36, 1.412); q = Vector((-.134, -.36, 1.411))       # her hand: thumb in front, fingers behind the lower edge, forearm leaves the frame at the left
+    T = {1: (q.x+.002, q.y-.0085, q.z-.002), 2: (q.x+.004, q.y+.0085, q.z+.008), 3: (q.x-.014, q.y+.0090, q.z+.008), 4: (q.x-.032, q.y+.014, q.z-.004), 5: (q.x-.046, q.y+.022, q.z-.018)}
+    gruppe(greif(q, dir=(.42, 0, .9), side='R', wr=(-.062, .030, -.098), sleeve='#c09468', tips=T), q, 'hand')
     with Mo.batch(h):
-        A_ = dict(__import__('_poses').POSES['zeigt_schein']['arm_R']); A_['at'] = (-.030, -.300, .065); Mo.set_pose(h, 'zeigt_schein', 0, arm_R=A_); Mo.attach(h, g, 'R', 'schein'); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (-.30, -.42, 1.50), 0); Mo.emotion(h, 'geschockt', w, 1.7, blend=4); Mo.look(h, (.05, -3, e[2]), w+4)
+        Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (-.30, -.42, 1.50), 0); Mo.emotion(h, 'geschockt', w, 1.7, blend=4); Mo.look(h, (.05, -3, e[2]), w+4)
     gesichtslicht(e); d = hund(); d.w.scale = (.0125,)*3; d.w.location = (.018, -.36, 1.405); d.w.rotation_euler = (0, math.radians(6), math.radians(38)); gr = Blatt('gross', nx=40, ny=80); key_ = lambda f: 1.4+1.2*math.sin(f*.85)
     gr.lauf(lambda f, x, y: (lambda X, Y, Z: (X-NB+.012-.0, Y-.9*np.maximum(0, .125-x)**2*5, Z-3.2*np.maximum(0, .125-x)**2+.004*np.sin(f*.85)*glatt(.12, .06, x)))(*zug(x, y, f, .2))); gr.ob.parent = leer((.018, -.36, 1.405)); gr.ob.parent.rotation_euler = (0, 0, math.radians(10))
     for f in range(1, t.N+1): d.kiefer.rotation_euler = (0, math.radians(3+3*math.sin(f*.85)), 0); d.kiefer.keyframe_insert('rotation_euler', frame=f); d.w.rotation_euler = (math.radians(2*math.sin(f*.4)), math.radians(6+2*math.sin(f*.85)), math.radians(38+3*math.sin(f*.2))); d.w.keyframe_insert('rotation_euler', frame=f)
@@ -432,10 +442,10 @@ def s9(t):
             q = float(glatt(r0, r0+8, f)); u = max(0, f-r0-7); w = s*(.20*q)*(1 if u == 0 else math.exp(-u/6)); X = x-NB/2; Z = y-MITTE; Y = -((.0035+.002*math.sin(f*.45))*np.sin(x*50+f*.12)+.0012*np.sin(y*80+x*30)); a = GX(.012 if s < 0 else NB-.012); X, Z = dreh2(X, Z, w*.8, a, 0); weg = .004*q+.018*(1-math.exp(-u/5)); inn = glatt(.02, .07, x) if s < 0 else glatt(NB-.02, .07, x); Y = Y-.006*(1-math.exp(-u/5))*inn*1.2; return X+s*weg, Y, Z
         return fn
     fk, fg = seite(-1), seite(1); kl.lauf(fk, auf); gr.lauf(fg, auf); H = []
-    for s, sd in ((-1, 'L'), (1, 'R')): p = (s*(NB/2-.012), 0, -.004); H.append(gruppe(greif(p, dir=(-s, 0, .12), side=sd, wr=(s*.100, .030, -.045), sp=-s*.036, who='mann', sleeve='#2f4b78'), p, 'hand'))
+    for s, sd in ((-1, 'L'), (1, 'R')): p = (s*(NB/2-.010), 0, .010); H.append(gruppe(greif(p, dir=(-s, 0, .12), side=sd, wr=(s*.116, .030, -.045), sp=-s*.028, who='mann', sleeve='#2f4b78'), p, 'hand'))
     for f in range(1, t.N+1):
         q = float(glatt(r0, r0+8, f)); u = max(0, f-r0-7); weg = .004*q+.018*(1-math.exp(-u/5))
-        for s, h in zip((-1, 1), H): k = float(glatt(l, l+8, f)); h.location = (s*(NB/2-.012+weg+.016*k), 0, -.004-.004*k+.0015*math.sin(f*.5+s)*(f < r0)); h.rotation_euler = (0, 0, 0); h.keyframe_insert('location', frame=f)
+        for s, h in zip((-1, 1), H): k = float(glatt(l-1, l+9, f)); h.location = (s*(NB/2-.010+weg+.13*k), 0, .010-.010*k); h.rotation_euler = (0, 0, 0); h.keyframe_insert('location', frame=f)
     # both halves fall apart into scraps
     for b in (kl, gr): b.ob.keyframe_insert('hide_render', frame=1); b.ob.hide_render = True; b.ob.keyframe_insert('hide_render', frame=l+1); b.ob.hide_render = False; b.ob.keyframe_insert('hide_render', frame=l)
     g = np.random.default_rng(4); nx, ny = 14, 8; V = []; F = []; UV = []; info = []
