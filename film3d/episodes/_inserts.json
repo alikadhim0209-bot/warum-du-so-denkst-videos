@@ -1786,6 +1786,9 @@
 ],
 "summe": "74 €"
 }
+},
+"data": {
+"hoch": 0.05
 }
 },
 "note": "Beweis 1: Salat und Wasser klein, Steak und Wein groß. Summe 74 €."
@@ -1837,24 +1840,13 @@
 }
 },
 "data": {
-"hintergrund": "aufgeklappte Speisekarte"
+"hintergrund": "aufgeklappte Speisekarte",
+"hoch": 0.085,
+"zoom": 0.95,
+"hell": 0.35
 }
 },
 "note": "In Lenas Hand: Der Zettel lag in der Speisekarte, Karim hat nichts gemerkt. Nur diese Zeile ist zu lesen, der Rest ist weggeknickt: Was soll sie bringen?"
-},
-{
-"slug": "halbe-halbe-sechs-steaks",
-"shot": "s14",
-"insert": {
-"kind": "papiertuete",
-"variant": "abend",
-"surface": "cafetisch",
-"data": {
-"inhalt": "sechs Essensboxen",
-"anzahl": 6
-}
-},
-"note": "Große Papiertüte wird neben dem leeren Salatteller abgestellt, oben schauen Boxen heraus. Daneben die umgedrehte Rechnung."
 },
 {
 "slug": "halbe-halbe-sechs-steaks",
@@ -1890,6 +1882,10 @@
 ],
 "summe": "368 €"
 }
+},
+"data": {
+"hoch": 0.115,
+"hell": 0.45
 }
 },
 "note": "Beweis 2: dieselbe Rechnung wie immer, nur eine Zeile mehr. Summe 368 €."
@@ -1906,6 +1902,9 @@
 "data": {
 "text": "6 Freitage × 21 € = 126 €"
 }
+},
+"data": {
+"hell": 0.8
 }
 },
 "note": "Jonas' kleiner handgeschriebener Zettel neben der Tüte: Sechs Steaks waren keine Laune, die Zahl ist genau ausgerechnet."
