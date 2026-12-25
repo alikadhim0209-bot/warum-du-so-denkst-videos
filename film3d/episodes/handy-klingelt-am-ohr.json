@@ -612,7 +612,7 @@
    "set": "flur",
    "variant": "tag",
    "door": "offen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "lena",
@@ -679,7 +679,8 @@
     ],
     2.4,
     5.6
-   ]
+   ],
+   "rand": 1.03
   },
   {
    "id": "s13",
@@ -1006,7 +1007,7 @@
    "pause": 0.0,
    "set": "wohnung",
    "variant": "tag",
-   "move": "raus",
+   "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
@@ -1050,7 +1051,8 @@
     ],
     2.6,
     5.6
-   ]
+   ],
+   "rand": 1.03
   },
   {
    "id": "s21",
