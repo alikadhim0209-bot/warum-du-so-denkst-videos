@@ -1,0 +1,51 @@
+# Drehbuch-Format (episodes/<slug>.json)
+
+Ein Film = 45-60 s, 9:16, Deutsch. Prüfen mit `python3 check_episode.py episodes/<slug>.json` (muss "OK" melden).
+
+```json
+{
+ "slug": "", "channel": "ali|psyche|goat",
+ "title": "YouTube-Titel, höchstens 70 Zeichen, neugierig, wahr, ein Wort in GROSSBUCHSTABEN",
+ "question": "Titelfrage für die Beschreibung",
+ "description": "1-2 Sätze + (Wahre Geschichte: ...) oder (Erfundene Geschichte, ... ist echt.); goat zusätzlich 'Keine Anlageberatung.'",
+ "hashtags": ["#..."], "tags": ["youtube tags"],
+ "first_comment": "persönlich, mit einer Frage und kurzer Bitte um Like/Abo",
+ "cover_text": "2-4 Wörter", "source_note": "wahrer Kern + Quelle (URL)",
+ "music": "spannung|warm|traurig|verspielt|dunkel|entschlossen",
+ "lines": [{"id":"l1","who":"erzaehler","text":"[curious] ..."}],
+ "shots": [{
+   "id":"s1", "lines":["l1"], "type":"actor|totale|insert", "pause":0.0,
+   "set":"supermarkt|cafe|buero|wohnung|flur|altstadt", "variant":"", "door":"zu|offen",
+   "focus":"ruth", "size":"gross|nah|halbnah|halbtotal", "angle":"front|links|rechts|schulter", "height":"augen|unten|oben",
+   "move":"rein|raus|links|rechts|ruhig",
+   "actors":[{"key":"ruth","outfit":"strasse","mark":"kunde","pose":"telefon_ohr","emotion":"aengstlich","look":"kamera|<key>|boden|hand|weg","prop":{"kind":"handy","hand":"R","graphic":{"kind":"anruf","data":{}}},
+              "beats":[{"line":"l1","word":3,"pose":"","emotion":"","look":""}]}],
+   "insert":{"kind":"handy","variant":"tag","surface":"holztisch|schreibtisch|kueche|kassenband|cafetisch|hand|wand","graphic":{"kind":"chat","data":{}},"data":{}},
+   "sfx":[{"name":"tuerklingel","line":"l1","word":0,"prompt":"english sound description, short","secs":1.5}],
+   "note":"was der Zuschauer in dieser Einstellung verstehen muss"
+ }]
+}
+```
+
+## Regeln
+- **Zeilen**: `who` = erzaehler oder eine Figur. Kurze Sätze (höchstens 16 Wörter pro Zeile). Eleven-v4-Tags in eckigen Klammern erlaubt ([curious], [serious], [whispers], [surprised], [excited], [sad], [laughs softly]). Zahlen für die Stimme ausschreiben ("siebenundzwanzigtausend Euro"). Alle Wörter zusammen 135-185.
+- Jede Zeile gehört zu genau einer Einstellung; die Reihenfolge der Einstellungen ergibt die Reihenfolge der Zeilen. Einstellungen ohne Zeile brauchen `pause` (0.6-1.6 s).
+- Eine Einstellung dauert 1,5-5 s. 14-22 Einstellungen pro Film. Mindestens 5 `insert`, 1-2 `totale` (Standbilder mit Kamerafahrt, billig), Rest `actor` (animiert, teuer: zusammen höchstens etwa 32 s). Höchstens 2 Figuren im Bild.
+- Spricht eine Figur, ist sie im `focus` der Einstellung und sichtbar (oder ausdrücklich off: `"off": true` an der Zeile, z. B. Stimme im Telefon).
+- Sitzmarken: supermarkt kassierer; cafe tisch1_a tisch1_b tisch2; buero chef gast platz2; wohnung sofa_l sofa_r tisch_a tisch_b; altstadt bank. Alle anderen sind Stehmarken. Marken: supermarkt kunde kunde2 kassierer leiter regal | cafe tisch1_a tisch1_b tisch2 steht theke tuer | buero chef gast steht platz2 schlange beamer | wohnung sofa_l sofa_r tisch_a tisch_b kueche wand raum | flur davor kind offen nachbar treppe | altstadt mitte links rechts stand bank.
+- Varianten: supermarkt tag abend | cafe tag abend | buero buero abend bank | wohnung tag abend nacht | flur tag abend | altstadt tag daemmerung.
+- Figuren und Outfits: lena strasse drinnen buero kellnerin | karim strasse drinnen buero | ruth strasse drinnen | jonas drinnen buero strasse | viktor anzug drinnen | emil drinnen strasse.
+- Posen: steht steht_arme_verschraenkt steht_hand_huefte sitzt telefon_ohr handy_schauen papier_lesen reicht zeigt hand_offen haende_tisch tippt trinkt hand_mund achselzucken abwehr klingelt.
+- Emotionen: neutral freundlich strahlt lacht besorgt aengstlich geschockt wuetend genervt ueberheblich traurig geruehrt misstrauisch verlegen erleichtert schmunzelt.
+- Nicht zeigbar: gehen, rennen, kämpfen, umarmen, essen in Großaufnahme, Menschenmengen, Kinder in Gefahr, echte Marken, Logos, Wappen, echte Personen. Solche Momente über Schnitt, Insert, Geräusch oder Erzähler lösen.
+- Requisiten/Inserts (`kind`): handy papier umschlag tasse tablett geld schluessel paket papiertuete laptop monitor ordner stift kalender schild teller_steak teller_salat glas keksdose bilderrahmen mantel uhr kuckucksuhr tassenreihe klingel schulheft preisschild ausweis kasse mikro_garderobe schrank_schublade
+- Grafiken (`graphic.kind` mit `data`): anruf(name,zeit,status) chat(name,messages:[{von:'ich|er',text,zeit}]) foto(beschreibung) app_depot(gewinn,datum,zeilen) bon(items:[[name,preis]],summe,notiz) rechnung(items,summe) brief(text,handschrift) kontoauszug(rows:[[datum,text,betrag]]) zettel(text) folie(titel,zeilen,name) kalenderblatt(tag,monat,wochentag) vertrag(titel,zeilen) email(von,betreff,text,zeit) notiz(text) karte(text) preisschild(text) webseite(titel,zeilen) schulheft(text) taschenrechner(zeile,ergebnis)
+- Text auf Requisiten: kurz (höchstens 25 Wörter), groß lesbar.
+- Geräusche sparsam und passend, je Einstellung 0-2.
+
+## Dramaturgie (was auf diesen Kanälen funktioniert)
+Zeile 1 (höchstens 2,5 s) = die Tat oder das absurde Ergebnis, im Präsens, sofort verständlich, mit offener Frage. Dann eine Regel/ein Problem, Steigerung mit "Denn/Deshalb/Aber/Also", alle 5-8 s eine neue Wendung, ein leiser Beweis oder eine kleine Geste kippt alles, Auflösung in immer kürzeren Sätzen, letzter Satz sitzt und führt in den Anfang zurück (Schleife). Figuren sprechen selbst (4-8 Dialogzeilen), der Erzähler verbindet. Keine Moralpredigt, keine Floskeln, kein "Folge für mehr" gesprochen, keine gesprochene Anlageberatung-Formel, keine Kauf- oder Verkaufsempfehlung.
+psyche: genau ein echter Effekt, am Ende in höchstens zwei Sätzen benannt und richtig erklärt.
+goat: ein echter Finanz-, Rechts- oder Wirtschaftskern, genau und belegt.
+ali: reine Geschichte, stärkster Dreh, Herz oder Gerechtigkeit.
+Eigene Fassung: Grundidee und Aufbau des viralen Vorbilds nutzen, aber eigene Figuren, Orte, Einzelheiten, Sätze und Bilder. Nichts wörtlich übernehmen.
