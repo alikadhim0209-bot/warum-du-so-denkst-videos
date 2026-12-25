@@ -524,7 +524,7 @@ def s12(t):         # and that is where the shirt hangs
     st = Vector((e[0]+.03, e[1]-.03, e[2]+.055)); T = kugel(.013, st, tropfen_m(), (1, 1, 1.35), 4, 'tropfen'); f = he+3; key(T, 'location', [(1, st+Vector((0, 0, .26))), (f-5, st+Vector((0, 0, .26))), (f, st)], 'rein'); key(T, 'scale', [(1, (0, 0, 0)), (f-6, (0, 0, 0)), (f-4, (1, 1, 1.4)), (f, (1, 1, 1.3)), (f+1, (0, 0, 0))], 'linear')
     rg = np.random.RandomState(3); n = 22; a = rg.uniform(0, 6.3, n); v = rg.uniform(.004, .013, n); vz = rg.uniform(.004, .014, n); s = rg.uniform(.0015, .0036, n)
     def fn(q): tau = np.clip(q-f, 0, 99); return np.stack([st.x+v*np.cos(a)*tau, st.y-.01+v*np.sin(a)*tau*.8-.002*tau, st.z+vz*tau-.0011*tau**2], 1), None, s*(tau > 0)*(tau < 16)
-    schwarm(kugel(1, sub=2), n, fn, tropfen_m()); _nassmachen(h)
+    schwarm(kugel(1, sub=2), n, fn, tropfen_m()); _nassmachen(h); _aermel_weg()
 def _nassmachen(h):
     """wet look: skin, hair and clothes shine"""
     for o in bpy.data.objects:
