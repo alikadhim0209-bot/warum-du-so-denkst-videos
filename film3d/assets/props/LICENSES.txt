@@ -2,3 +2,4 @@ tex/{walnut,greyoak,linen,leather}_* : Poly Haven, taken from npm package fitout
 tex/*_1K-JPG_* : ambientCG.com (CC0 1.0), taken from npm package com.mavrodiev.asset-library 1.4.0
 fonts/* : from npm @fontsource packages, converted woff2 -> ttf (latin subset); SIL Open Font License 1.1 or Apache 2.0, see fonts/LICENSE-*.txt
 Everything else in lib/props*.py is procedural.
+fotos/* : small photos, rendered with lib/props_fotos.py (own work, CC0-1.0)

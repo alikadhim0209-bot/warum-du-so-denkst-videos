@@ -470,14 +470,17 @@ KINDS = dict(anruf=anruf, chat=chat, sperrbildschirm=sperrbildschirm, foto=foto,
              preisschild=preisschild, schild=schild, ausweis=ausweis, klingelschild=klingelschild, etikett=etikett, zifferblatt=zifferblatt, bastelblatt=bastelblatt)
 _src = None
 def graphic(kind, out=None, **data):
-    """draws a screen/document -> png path (cached by content).  See KINDS / docs/API_props.md for the parameters"""
+    """draws a screen/document -> png path (cached by content).  See KINDS, props_texte.NEU and docs/API_props.md.  Unknown keys are ignored"""
     global _src
-    if kind not in KINDS: raise KeyError(f'graphic {kind!r}: unknown, use one of {sorted(KINDS)}')
-    if _src is None: _src = hashlib.md5(open(os.path.abspath(__file__), 'rb').read()).hexdigest()
+    import inspect, props_texte as X
+    if kind not in KINDS and kind not in X.NEU and kind != 'notiz': raise KeyError(f'graphic {kind!r}: unknown, use one of {sorted([*KINDS, *X.NEU])}')
+    if _src is None: _src = hashlib.md5(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), q), 'rb').read() for q in ('props_gfx.py', 'props_texte.py'))).hexdigest()
     st = [os.path.getmtime(v) for v in data.values() if isinstance(v, str) and len(v) < 400 and os.path.isfile(v)]
     p = out or os.path.join(OUT, kind+'_'+hashlib.md5((_src+json.dumps(data, sort_keys=True, default=str)+str(st)).encode()).hexdigest()[:14]+'.png')
     if not os.path.exists(p) or out:
-        os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True); im = KINDS[kind](**data); q = f'{p}.{os.getpid()}.tmp'; im.save(q, 'PNG', compress_level=3); os.replace(q, p); json.dump({k: json.loads(v) for k, v in im.info.items() if k in ('marks', 'pos', 'sign')}, open(p+'.json', 'w'))
+        f, d = X.adapt(kind, data) or (KINDS[kind], data); sg = inspect.signature(f).parameters
+        if not any(q.kind == q.VAR_KEYWORD for q in sg.values()): d = {k: v for k, v in d.items() if k in sg}
+        os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True); im = f(**d); q = f'{p}.{os.getpid()}.tmp'; im.save(q, 'PNG', compress_level=3); m = {k: json.loads(v) for k, v in im.info.items() if k in ('marks', 'pos', 'sign', 'zeile', 'letzter', 'stift', 'notiz')}; m.update(kind=kind, data=data); json.dump(m, open(q+'j', 'w'), default=str); os.replace(q+'j', p+'.json'); os.replace(q, p)
     return p
 def meta(p):
     try: return json.load(open(p+'.json'))

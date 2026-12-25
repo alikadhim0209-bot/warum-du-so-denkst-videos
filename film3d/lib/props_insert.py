@@ -228,7 +228,11 @@ I = dict(handy=(i_handy, 'holz'), anruf=(_ph('anruf'), 'holz'), chat=(_ph('chat'
          vertrag=(i_vertrag, 'schreibtisch'), schulheft=(i_schulheft, 'holz'), geld=(i_geld, 'kasse'), schluessel=(i_schluessel, 'holz'), paket=(i_paket, 'holz'), papiertuete=(i_papiertuete, 'kueche'), monitor=(i_monitor, 'schreibtisch'), laptop=(i_laptop, 'schreibtisch'), kalender=(i_kalender, 'wand'), uhr=(i_uhr, 'wand'), kuckucksuhr=(i_kuckucksuhr, 'wand'), klingel=(i_klingel, 'wand'),
          teller_steak=(i_teller_steak, 'cafe'), teller_salat=(i_teller_salat, 'cafe'), tassen=(i_tassen, 'schreibtisch'), tasse=(i_tasse, 'cafe'), keksdose=(i_keksdose, 'kueche'), bilderrahmen=(i_bilderrahmen, 'nuss'), preisschild=(i_preisschild, 'holz'), schild=(i_schild, 'holz'), ausweis=(i_ausweis, 'schreibtisch'), umschlag=(i_umschlag, 'nuss'), ordner=(i_ordner, 'schreibtisch'))
 ALIAS = dict(steak='teller_steak', salat='teller_salat', pappschild='schild', quittung='bon', depot='app_depot', foto='bilderrahmen', heft='schulheft', folie='laptop', sperrbildschirm='nachricht')
+def _regie(kind, variant, out, w, h, spp, d):
+    """script inserts (surface=, img=, free keys): see props_regie.py"""
+    import props_regie as Q; t = time.time(); id = d.pop('_id', None) or Q.finde(kind, d); common.reset(); p._mc.clear(); S = Stage.__new__(Stage); S.wandfarbe = '#c4b8a4' if kind == 'klingel' else '#b9c4bd' if kind == 'kuckucksuhr' else '#e9e8e4' if (id or '').endswith(('klo/s19', 'klo/s20')) else '#ddd3c0'; S.z = 1.; S.hand = None; S.variante = variant; S.o = dict(winkel=None, dreh=0., unsch=None); Stage.__init__(S, 'abend' if variant == 'abend' else 'tag', Q.ORT.get(d.get('surface'), 'holz'), None, .42); Q.bau(S, kind, d, id); return _fertig(S, bpy.context.scene, kind, id or variant, out, w, h, spp, 0., 1., t)
 def insert(kind, variant='tag', out='insert.png', w=720, h=1280, spp=24, **data):
+    if 'surface' in data: return _regie(kind, variant, out, w, h, spp, dict(data))
     kind = ALIAS.get(kind, kind)
     if kind not in I: raise KeyError(f'insert {kind!r}: unknown, use one of {sorted(I)}')
     fn, ort = I[kind]; d = dict(data); o = _take(d, ort=ort, zoom=1., winkel=None, dreh=0., unschaerfe=None, belichtung=0., korn=1., sonne=None, wandfarbe=None, hand=None); t = time.time(); common.reset(); p._mc.clear()
@@ -239,6 +243,8 @@ def insert(kind, variant='tag', out='insert.png', w=720, h=1280, spp=24, **data)
     if 'handschrift' in d and kind == 'klingel': d['hand'] = d.pop('handschrift')
     if o['wandfarbe']: Stage.wandfarbe = o['wandfarbe']
     S = Stage.__new__(Stage); S.wandfarbe = o['wandfarbe'] or ('#ddd3c0' if kind != 'klingel' else '#c9b79c'); S.z = o['zoom']; S.hand = 'frau' if o['hand'] is True else o['hand']; S.o = dict(winkel=o['winkel'], dreh=o['dreh'], unsch=o['unschaerfe']); Stage.__init__(S, variant, o['ort'], o['sonne']); fn(S, d); sc = bpy.context.scene
+    return _fertig(S, sc, kind, variant, out, w, h, spp, o['belichtung'], o['korn'], t)
+def _fertig(S, sc, kind, variant, out, w, h, spp, bel, korn, t):
     if h/w != 1280/720: a = sc.camera; k = min(1, w/h)/(720/1280); f = a.data.lens; a.data.lens = f*k if w <= h else f*(1/.5625)*.72
     c = sc.cycles; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 10; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.blur_glossy = .5
-    sc.render.use_persistent_data = False; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); out = os.path.abspath(out); tb = time.time(); _render(out, w, h, spp, .95+S.exp+o['belichtung'], warm=not S.tag and S.ort in ('holz', 'nuss', 'cafe', 'wand')); _post(out, o['korn']); print(f'insert {kind} {variant}: build {tb-t:.0f} s, render {time.time()-tb:.0f} s -> {out}', flush=True); return out
+    sc.render.use_persistent_data = False; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); out = os.path.abspath(out); tb = time.time(); _render(out, w, h, spp, .95+S.exp+bel, warm=not S.tag and S.ort in ('holz', 'nuss', 'cafe', 'wand')); _post(out, korn); print(f'insert {kind} {variant}: build {tb-t:.0f} s, render {time.time()-tb:.0f} s -> {out}', flush=True); return out

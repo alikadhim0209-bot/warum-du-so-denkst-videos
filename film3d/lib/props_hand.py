@@ -10,7 +10,7 @@ def _rot(ax, a): ax = ax/np.linalg.norm(ax); K = np.array([[0, -ax[2], ax[1]], [
 def hand(contacts, wrist, dir, palm, side='R', curl=None, who='frau', sleeve='#6d7f8c', skin_kw=None, arm=.16, seed=2, wander=True):
     """contacts {1: thumb tip, 2: index, .. 5: little} world points (None = free finger with curl[k] degrees); wrist = world point; dir = finger direction; palm = palm normal (world)"""
     import human as H, skin
-    mac = dict(frau=dict(gender=0., age=.54, muscle=.45, weight=.45, height=.5), mann=dict(gender=1., age=.65, muscle=.55, weight=.5, height=.5), oma=dict(gender=0., age=.9, muscle=.4, weight=.45, height=.45))[who]
+    mac = dict(frau=dict(gender=0., age=.54, muscle=.45, weight=.45, height=.5), mann=dict(gender=1., age=.65, muscle=.55, weight=.5, height=.5), oma=dict(gender=0., age=.9, muscle=.4, weight=.45, height=.45), opa=dict(gender=1., age=.86, muscle=.5, weight=.55, height=.5), kind=dict(gender=1., age=.27, muscle=.4, weight=.5, height=.5))[who]
     h = H.Human('hand'+side, macro=dict(proportions=.6, **mac)); S = '.'+side; B = h.rig.data.bones; pt = lambda n, t=False: np.array(B[n+S].tail_local if t else B[n+S].head_local); J = {k: [pt(f'finger{k}-{j}') for j in (1, 2, 3)]+[pt(f'finger{k}-3', True)] for k in range(1, 6)}
     w = pt('wrist'); f = J[3][0]-w; f /= np.linalg.norm(f); ac = J[2][0]-J[5][0]; pn = np.cross(f, ac); tip = J[3][3]-J[3][0]; pn *= np.sign((tip-f*(tip @ f)) @ pn); pn /= np.linalg.norm(pn); ac = ac/np.linalg.norm(ac)
     R = _frame(dir, palm) @ _frame(f, pn).T; t = np.asarray(wrist, float)-R @ w; inv = lambda x: R.T @ (np.asarray(x, float)-t); rots = {}; curl = curl or {}
@@ -38,7 +38,7 @@ def hand(contacts, wrist, dir, palm, side='R', curl=None, who='frau', sleeve='#6
     M = Matrix(R.tolist()).to_4x4(); M.translation = Vector(t); h.rig.matrix_world = M
     # keep hand and forearm only
     W = h.W[:13380]; ix = [i for i, b in enumerate(h.bones) if b.endswith(S) and any(q in b for q in ('finger', 'wrist', 'metacarpal', 'lowerarm'))]; h.hide(np.nonzero(W[:, ix].sum(1) < .5)[0])
-    kw = dict(frau=dict(skin='young_caucasian_female', tone='light'), mann=dict(skin='middleage_caucasian_male', tone='olive'), oma=dict(skin='old_caucasian_female', tone='fair', age_wrinkles=.85))[who]; skin.apply_skin(h, **{**dict(res=1024, subdiv=3, oiliness=.3, redness=.5, seed=seed, seal=False), **kw, **(skin_kw or {})})
+    kw = dict(frau=dict(skin='young_caucasian_female', tone='light'), mann=dict(skin='middleage_caucasian_male', tone='olive'), oma=dict(skin='old_caucasian_female', tone='fair', age_wrinkles=.85), opa=dict(skin='old_caucasian_male', tone='light', age_wrinkles=.7), kind=dict(skin='young_caucasian_male', tone='fair'))[who]; skin.apply_skin(h, **{**dict(res=1024, subdiv=3, oiliness=.3, redness=.5, seed=seed, seal=False), **kw, **(skin_kw or {})})
     # sleeve round the forearm
     e = pt('lowerarm01'); A = w-e; L = np.linalg.norm(A); A /= L; V = np.array([x for x in h.bl(h.V0)[:13380]]); fa = W[:, [i for i, b in enumerate(h.bones) if b in ('lowerarm02'+S, 'lowerarm01'+S)]].sum(1) > .5; Q = V[fa]; s = (Q-e) @ A; rad = np.linalg.norm(Q-e-s[:, None]*A, axis=1); u = np.cross(A, pn); u /= np.linalg.norm(u); v = np.cross(A, u); th = np.linspace(0, 2*math.pi, 97); g = np.random.default_rng(seed); rows = []; a1 = L-.035
     for i, q in enumerate(np.linspace(a1, a1-arm-.06, 90)):
