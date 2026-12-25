@@ -10,9 +10,9 @@ from e9_g2hilfe import _g1
 import e9_g2hilfe as g2
 
 VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'a'
-WUNSCH = getrennt(('tafel', 'tuer', 'tuerauf') if VIEW == 'a' else ('beide', 'du', 'jule', 'fenster', 'fensterzu', 'klasse', 'wand'), lambda w: w if w in ('tuerauf', 'wand', 'fensterzu') else 'beide' if w in ('beide', 'du') else '')
+WUNSCH = getrennt(('tafel', 'tuer', 'tuerauf') if VIEW == 'a' else ('beide', 'du', 'jule', 'fenster', 'fensterzu', 'fensterz1', 'fensterz2', 'klasse', 'wand'), lambda w: w if w in ('tuerauf', 'wand', 'fensterzu', 'fensterz1', 'fensterz2') else 'beide' if w in ('beide', 'du') else '')
 RECHTS = any(w in ('beide', 'du') for w in WUNSCH)      # dort waere die linke Uhr angeschnitten neben der rechten zu sehen: ein Bild statt ihrer
-AUF, WAND, FZU = [any(w.startswith(p) for w in WUNSCH) for p in ('tuerauf', 'wand', 'fensterzu')]
+AUF, WAND, FZU, FZ1, FZ2 = [any(w.startswith(p) for w in WUNSCH) for p in ('tuerauf', 'wand', 'fensterzu', 'fensterz1', 'fensterz2')]   # z1, z2: Fluegel halb und fast zu (Teil A, 01)
 SONNE = '#ffd9a0'
 gbau = bau
 
@@ -98,7 +98,7 @@ def fluegel():
 def seite_links():
     """linke Wand: Fensterfluegel (nicht bei wand, sonst liegt sein Schatten im hellen Feld), Heizkoerper, zwei Bilder"""
     if not WAND:
-        place(fluegel, -W / 2 + .115, .4 + .64, 1.33, 90 if FZU else 90 + 38)
+        place(fluegel, -W / 2 + .115, .4 + .64, 1.33, 90 if FZU else 90 + (24 if FZ1 else 10 if FZ2 else 38))
     for y in (.4, 2.3):
         for i in range(9):
             cyl(-W / 2 + .1, y - .5 + i * .125, .18, .045, .62, mat('#fff3dc', .4), bevel=.02, seg=14)
