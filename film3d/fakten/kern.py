@@ -120,12 +120,13 @@ def key(o, was, paare, art='weich', i=-1):
         elif i >= 0: getattr(o, was)[i] = v
         else: setattr(o, was, v)
         o.keyframe_insert(was, index=i, frame=f)
+    pf = was if hasattr(o, 'animation_data') else o.path_from_id(was)
     for fc in kurven(o):
-        if fc.data_path == was and (i < 0 or fc.array_index == i):
+        if fc.data_path == pf and (i < 0 or fc.array_index == i):
             for k in fc.keyframe_points: k.interpolation = ip; k.easing = ea
     return o
 def kurven(o):
-    a = o.animation_data.action
+    a = (o if hasattr(o, 'animation_data') else o.id_data).animation_data.action  # shape keys, sockets: curves sit on the owner
     try: return list(a.fcurves)
     except AttributeError: return [c for l in a.layers for s in l.strips for b in s.channelbags for c in b.fcurves]
 def wackeln(o, was='location', staerke=.01, tempo=1., seed=0):
@@ -163,7 +164,7 @@ def kamera(wege, lens=60, fstop=None, scharf=None, hand=.6):
     bpy.context.scene.camera = c; return c
 def mensch(key_, outfit=None, pose='steht', loc=(0, 0), dreh=0., detail='mid', seed=1):
     """real person from the film3d cast, faces -Y, metres. Then use motion as Mo: Mo.idle / emotion / look / talk / set_pose (docs/API_motion.md)"""
-    import actors; h = actors.actor(key_, outfit, pose=pose, seed=seed, detail=detail); actors.place(h, (loc[0], loc[1], 0, dreh, 'sit' if pose == 'sitzt' else 'stand')); return h
+    import actors; h = actors.actor(key_, outfit, pose=pose, seed=seed, detail=detail); sit = pose == 'sitzt'; actors.place(h, (loc[0], loc[1], actors.SEAT if sit else 0, dreh, 'sit' if sit else 'stand')); return h  # seat height .46 m
 def gesichtslicht(ziel, staerke=1., seite=-1):
     """soft warm light from the front for faces and hands at world point `ziel` (metres)"""
     from common import area; from mathutils import Vector; z = Vector(ziel); a = area(z+Vector((.55*seite, -1.7, .45)), z, .9, 42*staerke, (1, .95, .89), 'gesicht'); b = area(z+Vector((-.9*seite, -1.4, .1)), z, 1.1, 14*staerke, (.93, .97, 1), 'gesicht2'); a.visible_camera = b.visible_camera = False; return a, b

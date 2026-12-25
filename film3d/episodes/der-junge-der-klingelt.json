@@ -199,7 +199,8 @@
        "word": 3,
        "emotion": "freundlich"
       }
-     ]
+     ],
+     "staerke": 1.4
     }
    ],
    "sfx": [
@@ -247,7 +248,8 @@
       "Viktor"
      ],
      "finger": "kind",
-     "schraeg": true
+     "schraeg": true,
+     "arm": 1.0
     }
    },
    "sfx": [
@@ -576,7 +578,8 @@
     ],
     1.28,
     4.0
-   ]
+   ],
+   "rand": 1.03
   },
   {
    "id": "s10",
@@ -750,13 +753,13 @@
    "kamera": [
     [
      1.0,
-     -4.2,
-     1.45
+     -4.1,
+     1.95
     ],
     [
      1.75,
      -0.35,
-     0.98
+     0.95
     ],
     3.0,
     4.0
@@ -786,10 +789,10 @@
    "naeher": {
     "line": "l17",
     "word": 0,
-    "faktor": 1.35,
+    "faktor": 1.2,
     "mitte": [
-     0.6,
-     0.52
+     0.583,
+     0.53
     ]
    },
    "rand": 1.02
@@ -1046,7 +1049,7 @@
       }
      ],
      "shift": [
-      1.25,
+      1.29,
       -1.26,
       180
      ],
@@ -1101,11 +1104,11 @@
      1.32
     ],
     [
-     1.8,
-     -3.27,
-     1.19
+     1.76,
+     -3.42,
+     1.17
     ],
-    0.74,
+    0.94,
     4.0
    ]
   },
@@ -1159,16 +1162,16 @@
    "note": "Derselbe Tisch wie vorher, aber der Stuhl ist besetzt. Ruth antwortet, Viktor lächelt zum ersten Mal.",
    "kamera": [
     [
-     1.0,
-     -4.2,
-     1.45
+     1.05,
+     -4.1,
+     1.8
     ],
     [
-     1.75,
+     1.78,
      -0.35,
-     0.98
+     1.0
     ],
-    3.0,
+    2.4,
     4.0
    ],
    "ohne": [
@@ -1267,7 +1270,8 @@
       "Aydin"
      ],
      "finger": "kind",
-     "schraeg": true
+     "schraeg": true,
+     "arm": 1.0
     }
    },
    "sfx": [],
