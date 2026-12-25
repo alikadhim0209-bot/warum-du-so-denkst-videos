@@ -190,8 +190,10 @@
      "prop": {
       "kind": "geld",
       "hand": "R",
+      "grip": "karte",
       "data": {
-       "betrag": 4000
+       "betrag": 4000,
+       "form": "buendel"
       }
      }
     },
@@ -201,7 +203,12 @@
      "mark": "steht",
      "pose": "steht",
      "emotion": "verlegen",
-     "look": "viktor"
+     "look": "viktor",
+     "shift": [
+      -0.2,
+      -0.16,
+      14
+     ]
     }
    ],
    "sfx": [
@@ -213,7 +220,22 @@
      "secs": 3.0
     }
    ],
-   "note": "Mann im Anzug hält der Wirtin ein Geldbündel hin. Hinter ihr an der Wand gut sichtbar das Bild (in allen Einstellungen dasselbe): abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen."
+   "note": "Mann im Anzug hält der Wirtin ein Geldbündel hin. Hinter ihr an der Wand gut sichtbar das Bild (in allen Einstellungen dasselbe): abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen.",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     -0.65,
+     -2.45,
+     1.38
+    ],
+    [
+     0.22,
+     0.35,
+     1.18
+    ],
+    2.1,
+    3.5
+   ]
   },
   {
    "id": "s2",
@@ -236,7 +258,7 @@
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
-     "look": "weg",
+     "look": "bild",
      "beats": [
       {
        "line": "l2",
@@ -249,7 +271,8 @@
    ],
    "sfx": [],
    "note": "Der Sohn: ein Junge mit Kakao-Tasse vor sich. Er schaut hoch zum Bild an der Wand, dann zu seinem Vater. Er weiß etwas.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "wandbild": "kreis"
   },
   {
    "id": "s3",
@@ -280,7 +303,22 @@
     }
    ],
    "sfx": [],
-   "note": "Ein paar Minuten früher: Vater im Anzug und Sohn am Cafétisch, das Bild hängt gut sichtbar über ihnen an der sonst leeren Wand. Noch kein Geld auf dem Tisch."
+   "note": "Ein paar Minuten früher: Vater im Anzug und Sohn am Cafétisch, das Bild hängt gut sichtbar über ihnen an der sonst leeren Wand. Noch kein Geld auf dem Tisch.",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     0.08,
+     -3.0,
+     1.32
+    ],
+    [
+     0.0,
+     0.4,
+     1.14
+    ],
+    3.1,
+    4
+   ]
   },
   {
    "id": "s4",
@@ -309,7 +347,21 @@
        "line": "l4",
        "word": 3,
        "pose": "zeigt",
-       "look": "weg"
+       "look": "bild",
+       "over": {
+        "arm_R": {
+         "at": [
+          0.3,
+          -0.36,
+          -0.02
+         ],
+         "dir": [
+          0.62,
+          -0.78,
+          0.08
+         ]
+        }
+       }
       }
      ]
     },
@@ -323,7 +375,22 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor belehrt seinen Sohn und zeigt auf das Bild an der Wand."
+   "note": "Viktor belehrt seinen Sohn und zeigt auf das Bild an der Wand.",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     -1.9,
+     -0.3,
+     1.36
+    ],
+    [
+     0.53,
+     0.02,
+     1.1
+    ],
+    1.35,
+    3.2
+   ]
   },
   {
    "id": "s5",
@@ -381,7 +448,22 @@
    ],
    "sfx": [],
    "note": "Die Wirtin mit Schürze ist überrascht: Damit hat sie nicht gerechnet.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     0.1,
+     -1.15,
+     1.52
+    ],
+    [
+     0.24,
+     0.82,
+     1.44
+    ],
+    1.15,
+    3.2
+   ]
   },
   {
    "id": "s7",
@@ -445,7 +527,22 @@
    ],
    "sfx": [],
    "note": "Die Wirtin will die Sache ehrlich aufklären, kommt aber nicht zu Wort.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     0.1,
+     -1.15,
+     1.52
+    ],
+    [
+     0.24,
+     0.82,
+     1.44
+    ],
+    1.15,
+    3.2
+   ]
   },
   {
    "id": "s9",
@@ -531,7 +628,22 @@
     }
    ],
    "sfx": [],
-   "note": "Emil will etwas Wichtiges sagen. Der Vater bremst ihn mit ruhiger Hand, ohne richtig hinzusehen."
+   "note": "Emil will etwas Wichtiges sagen. Der Vater bremst ihn mit ruhiger Hand, ohne richtig hinzusehen.",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     0.02,
+     -2.35,
+     1.27
+    ],
+    [
+     0.02,
+     0.0,
+     1.03
+    ],
+    2.5,
+    3.5
+   ]
   },
   {
    "id": "s11",
@@ -588,7 +700,8 @@
    ],
    "sfx": [],
    "note": "Der eine Satz. Emil sagt ihn ganz ruhig und ernst. Danach kurz Stille auf seinem Gesicht.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "wandbild": "kreis"
   },
   {
    "id": "s13",
@@ -650,7 +763,8 @@
    ],
    "sfx": [],
    "note": "Viktor ist sprachlos. Sein Blick geht zum Geld, er zieht den Stapel langsam zu sich.",
-   "partner": "tisch1_a"
+   "partner": "tisch1_a",
+   "wandbild": "kreis"
   },
   {
    "id": "s15",
@@ -717,7 +831,22 @@
    ],
    "sfx": [],
    "note": "Die Wirtin ist ehrlich und ein bisschen verlegen. Hinter ihr die leere Wand mit einem Nagel.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "wandbild": "nagel",
+   "kamera": [
+    [
+     0.1,
+     -1.15,
+     1.52
+    ],
+    [
+     0.24,
+     0.82,
+     1.44
+    ],
+    1.15,
+    3.2
+   ]
   },
   {
    "id": "s17",
@@ -765,7 +894,22 @@
     }
    ],
    "sfx": [],
-   "note": "Emil fragt ganz unschuldig. Viktor begreift: Er hat die ganze Zeit nur gegen sich selbst geboten."
+   "note": "Emil fragt ganz unschuldig. Viktor begreift: Er hat die ganze Zeit nur gegen sich selbst geboten.",
+   "wandbild": "nagel",
+   "kamera": [
+    [
+     -1.9,
+     -0.3,
+     1.36
+    ],
+    [
+     0.53,
+     -0.02,
+     1.1
+    ],
+    1.2,
+    3.2
+   ]
   },
   {
    "id": "s18",
@@ -859,10 +1003,10 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "tisch1_b",
+     "mark": "tisch1_a",
      "pose": "sitzt",
      "emotion": "misstrauisch",
-     "look": "weg"
+     "look": "bild"
     }
    ],
    "sfx": [
@@ -874,7 +1018,22 @@
      "secs": 1.2
     }
    ],
-   "note": "Nächster Tag, gleiches Café, gleicher Tisch: Das Bild hängt wieder. Ein neuer Gast sitzt davor und schaut es interessiert an. Es geht von vorn los."
+   "note": "Nächster Tag, gleiches Café, gleicher Tisch: Das Bild hängt wieder. Ein neuer Gast sitzt davor und schaut es interessiert an. Es geht von vorn los.",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     0.0,
+     -3.0,
+     1.32
+    ],
+    [
+     -0.12,
+     0.4,
+     1.16
+    ],
+    2.9,
+    4
+   ]
   },
   {
    "id": "s22",
@@ -909,7 +1068,22 @@
    ],
    "sfx": [],
    "note": "Gleiche Einstellung und gleicher Satz wie beim ersten Mal, nur schmunzelt sie jetzt. Harter Schnitt auf das Geldbündel vom Anfang.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "wandbild": "kreis",
+   "kamera": [
+    [
+     0.1,
+     -1.15,
+     1.52
+    ],
+    [
+     0.24,
+     0.82,
+     1.44
+    ],
+    1.15,
+    3.2
+   ]
   }
  ]
 }
