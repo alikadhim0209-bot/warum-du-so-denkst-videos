@@ -99,7 +99,7 @@ def ghost(key, mark):
     """rough invisible body that throws the actor's shadow into the plate"""
     import bpy; from mathutils import Matrix, Vector; x, y, z, hd, kind = mark; st, si = EYE[key]; k = st/1.6; R = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(hd), 4, 'Z'); out = []
     if kind == 'stand': B = [((0, 0, z+st+.02), (.09, .10, .12)), ((0, 0, z+st*.70), (.21*k, .12*k, .34*k)), ((-.09*k, 0, z+st*.27), (.075*k, .085*k, st*.29)), ((.09*k, 0, z+st*.27), (.075*k, .085*k, st*.29)), ((-.09*k, -.05, z+.04), (.045, .13, .04)), ((.09*k, -.05, z+.04), (.045, .13, .04))]
-    else: B = [((0, -.03, z+si+.02), (.09, .10, .12)), ((0, 0, z+si*.42), (.21*k, .13*k, si*.46))]+[q for sx in (-.10*k, .10*k) for q in [((sx, -.24*k, z+.05), (.08*k, .28*k, .075)), ((sx, -.45*k, z*.5), (.06*k, .065*k, z*.55)), ((sx, -.52*k, .04), (.045, .13, .04))]]
+    else: B = [((0, -.10, z+si+.02), (.09, .10, .12)), ((0, -.02, z+si*.42), (.21*k, .13*k, si*.46))]+[q for sx in (-.10*k, .10*k) for q in [((sx, -.24*k, z+.05), (.08*k, .28*k, .075)), ((sx, -.45*k, z*.5), (.06*k, .065*k, z*.55)), ((sx, -.52*k, .04), (.045, .13, .04))]]
     for c, r in B:
         bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12); o = bpy.context.object; o.matrix_world = R @ Matrix.Translation(c) @ Matrix.Diagonal((*r, 1)); o.name = 'ghost'; o.visible_camera = False; o.visible_glossy = False; out.append(o)
     return out
