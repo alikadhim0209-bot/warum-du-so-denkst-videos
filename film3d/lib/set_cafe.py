@@ -140,7 +140,18 @@ def coat(b, m, c, h=1.02, w=.42, rng=None, nrm=(0, -1)):
     for s in (-1, 1): b.tube(np.asarray(c, float)+spline([(s*w*.36, 0, -.14), (s*w*.50, -.02, -.32), (s*w*.52, -.035, -.52), (s*w*.49, -.03, -.72)], 14), np.linspace(.062, .05, 14), m, 12)
 
 # ------------------------------------------------------------------ the set
-def build(variant='tag'):
+def print_wall(col, M, what):
+    """short plastered wall behind table 1 (y=2) with the print of props_texte.druck_kreis ('kreis') or only its nail ('nagel')"""
+    import props_texte; x0, x1, y, t = -.86, 1.50, 2.0, .22; b = MB(50); f = Frame(b, (x0, y, 0), (1, 0, 0), (0, -1, 0)); w = x1-x0; wall_sheet(b, f.o, (1, 0, 0), w, H, [], M['wall'], nrm=(0, -1, 0)); wainscot(f, 0, w, 1.05, M['panel'])
+    wall_sheet(b, (x0, y+t, 0), (1, 0, 0), w, H, [], M['wall'], nrm=(0, 1, 0)); [wall_sheet(b, (x, y, 0), (0, 1, 0), t, H, [], M['wall'], nrm=(s, 0, 0)) for x, s in ((x0, -1), (x1, 1))]
+    pw, ph, r = .50, .65, .018; u, v = .62-x0-pw/2, 1.36
+    if what == 'nagel': f.tube([(u+pw/2, v+ph-.03, 0), (u+pw/2, v+ph-.024, .022)], .0022, M['steel'], 8)
+    else:
+        M['druck'] = picture('druck', props_texte.druck_kreis(), .4); f.pic(u, v, pw, ph, .012, M['druck'])
+        for a, c, d, e in ((u-r, u+pw+r, v-r, v), (u-r, u+pw+r, v+ph, v+ph+r), (u-r, u, v, v+ph), (u+pw, u+pw+r, v, v+ph)): f.box(a, c, d, e, 0, .026, M['black'], .002)
+    b.obj('bildwand', col)
+
+def build(variant='tag', wandbild=None):
     import time; t0 = time.time(); day = variant != 'abend'; sc = bpy.context.scene; world._glb.clear(); keep = world.GLB
     col = bpy.data.collections.new('SET'); sc.collection.children.link(col); M = materials(day); rng = np.random.default_rng(12); L = {}; ref = 5200 if day else 3300
     W, D = X1-X0, Y1-Y0
@@ -289,6 +300,7 @@ def build(variant='tag'):
     b = MB(33); bx, by0, by1 = X0+.29, .15, 2.35; b.box((bx, (by0+by1)/2, .43), (.46, by1-by0, .035), M['oak_dark'], bevel=.006); [b.box((bx+.02, y, .21), (.38, .035, .41), M['oak_dark'], bevel=.004) for y in (by0+.1, (by0+by1)/2, by1-.1)]
     b.box((X0+.07, (by0+by1)/2, .80), (.03, by1-by0, .10), M['oak_dark'], Ry(-.12), .006); pillow(b, M['cush_o'], (bx+.01, 1.27, .449), .44, 2.05, .055)                                # bench at the left window
     pillow(b, M['cush_b'], (X0+.17, .62, .62), .38, .38, .13, Rz(.1) @ Ry(1.25), 3); pillow(b, M['cush_r'], (X0+.17, 1.95, .62), .40, .40, .13, Rz(-.1) @ Ry(1.22), 5); b.obj('sitzbank', col)
+    if wandbild: print_wall(col, M, wandbild)
     # ---- things on the tables
     b = MB(34); z = .7505; bud_vase(b, M, (.02, .23, z), rng, M['blue_glass'], [M['petal_w'], M['petal_r'], M['petal_w']], 4, .11); candle(b, M, (-.10, .29, z)); sugar(b, M, (.13, .30, z)); stand_card(b, (-.24, .33, z), .25, .105, .15, M['karte'], M['karte'], .15); cup(b, M, (-.20, -.27, z), 2.6); cup(b, M, (.21, -.25, z), .5); flag(b.obj('tisch1_dinge', col), near=True)
     b = MB(35); cup(b, M, (1.93, 1.46, z), 2.4); tumbler(b, M, (2.11, 1.48, z), fill=.55); bud_vase(b, M, (1.73, 1.14, z), rng, M['clear'], [M['petal_b'], M['petal_w']], 3, .10); candle(b, M, (1.83, 1.08, z)); b.lathe([(.001, .004), (.06, .003), (.095, .013), (.096, .015), (.06, .007), (.001, .007)], (2.17, 1.22, z), M['china'], 36)
@@ -321,7 +333,7 @@ def build(variant='tag'):
     cy_ = sc.cycles; cy_.max_bounces = 7; cy_.diffuse_bounces = 4; cy_.glossy_bounces = 4; cy_.transmission_bounces = 4; cy_.transparent_max_bounces = 16; cy_.caustics_reflective = False; cy_.caustics_refractive = False; cy_.sample_clamp_indirect = 3; cy_.blur_glossy = .5; cy_.use_light_tree = True
     for o in col.objects:                                             # 'marks': near only for these marks, else part of the plate
         if o.get('near') and o.name.split('.')[0] in ('theke', 'kuchenvitrine', 'theke_dinge'): o['marks'] = 'theke'
-    print(f'cafe: built in {time.time()-t0:.1f}s, {len(col.objects)} objects', flush=True); return dict(col=col, marks=dict(MARKS), cams=dict(CAMS), exposure=.35 if day else .3, lights=L, materials=M, variant=variant)
+    print(f'cafe: built in {time.time()-t0:.1f}s, {len(col.objects)} objects', flush=True); return dict(col=col, marks=dict(MARKS, bild=(.62, 1.98, .12, 0, 'stand')) if wandbild else dict(MARKS), cams=dict(CAMS), exposure=.35 if day else .3, lights=L, materials=M, variant=variant)
 
 def light_actor(target, heading_deg, cam, variant='tag'):
     """day: big soft window key from the street front / left windows, warm lamp rim.  evening: warm pendant key, bluish window rim"""

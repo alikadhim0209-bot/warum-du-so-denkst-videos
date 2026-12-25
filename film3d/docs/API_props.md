@@ -70,6 +70,6 @@ anruf, chat, sperrbildschirm, foto, app_depot, app_bank, bon, rechnung, kontoaus
 - Time, 4 free cores, 720x1280, 24 spp: phone 39 s, letter 41 s, receipt 43 s, steak plate 68 s (over the 60 s target; use spp=16-20). First use of each hand type adds about a minute for the skin, later about 15 s.
 - Text size: 1/14 of the frame width counts from ascender to descender and holds for the MARKED line or headline. Plain lines are smaller. Long marked texts are shrunk to one line: keep them to about 12 characters (statement) or 18 (receipt), or use `zoom`.
 - Hands exist only for phone kinds, bon, geld, klingel. No hand holds a letter, key or cup.
-- `mantel` is not implemented (cloth belongs to the wardrobe module).
+- `make('mantel')` = old green coat folded over a forearm (`lib/props_mantel.py`, baked cloth); hold it with `hand` L or R, the arm bends by itself. Lying or hanging coats: `props_dinge.ding('mantel_offen' | 'mantel_haengend')`.
 - A letter unfolds as separate stills with `auf=`, not as an animated object.
 - Notes are an invented design marked "FILMGELD - KEIN ZAHLUNGSMITTEL"; the ID card has no coat of arms.

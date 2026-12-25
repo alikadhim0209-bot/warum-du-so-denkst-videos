@@ -89,6 +89,7 @@ def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0
     kind = str(prop.get('prop', '')); mode = KIND.get(kind) or {'tasse': 'cup', 'becher': 'cup', 'phone': 'phone', 'papier': 'papier', 'karte': 'klein', 'klein': 'klein'}.get(grip, '')
     if mode == 'cup' and grip in ('tasse', 'klein'): grip = 'tasse' if kind in ('', 'tasse') else 'becher'      # no handle: the hand closes around it
     elif grip == 'klein' and mode in ('phone', 'papier'): grip = mode
+    if mode == 'mantel': grip = 'mantel'
     if grip not in GRIPS: raise KeyError(f'grip {grip}: {sorted(GRIPS)}')
     m = _mo(h); B = _bounds(prop); wd = B[1].x-B[0].x if mode == 'papier' else 0.; rec = dict(prop=prop.name, hand=hand, grip=grip, mode=mode, w=wd, B=B, f=frame, u=until, fing=fingers)
     if frame is None: _empty(h, hand)
@@ -98,6 +99,7 @@ def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0
         w3 = lambda v: Vector((v[0]*X, v[1], v[2])); D = (_frame(w3(arm['dir']).normalized(), w3(arm['palm'])) @ _frame(f, p).transposed()).transposed(); R = Matrix(((-fr).cross(up), -fr, up)).transposed(); return D @ R, c+D @ org
     if mode == 'box':
         q, rel = _box_arm(rec); R, T = canon(q, Vector((0, 0, 1)), Vector((0, -1, 0)), Vector((-X*rel.x, -rel.y, -rel.z)))
+    elif mode == 'mantel': q = HOLD['mantel', 'neutral']; d_ = Vector((q['dir'][0]*X, q['dir'][1], 0)).normalized(); R, T = canon(q, Vector((0, 0, 1)), Vector((-d_.y*X, d_.x*X, 0)) if d_.x*X < 0 else Vector((d_.y*X, -d_.x*X, 0)), -d_*.205+Vector((0, 0, -.004)))          # over the middle of the forearm
     elif mode == 'folder': R, T = canon(HOLD['folder', 'neutral'], Vector((0, 0, 1)), Vector((0, -1, 0)), Vector((-X*(.004+max(-B[0].x, B[1].x)), 0, -B[0].z-.052)))
     elif mode == 'papier' and wd >= .17:                                                     # wide sheet: this hand holds the lower corner so that in 'papier_lesen' the other hand meets the other corner
         q = POSES['papier_lesen']['arms']; R, T = canon(q, Vector((0, -.60, .80)), Vector((0, .80, .60)), Vector((-X*(wd/2-.022), 0, 0))); T = T+p*.012+f*.055
@@ -579,14 +581,14 @@ def _emo_target(bk, name, s, nz=1.):
 def _blinks(h, frames, sp, gz):
     m = h._mo; o = []
     if m.idle and m.idle[0]['bl']:
-        e = m.idle[0]; rng = np.random.default_rng(e['seed']*101+7); f = e['f0']+rng.uniform(.5, 2.)*FPS
+        e = m.idle[0]; rng = np.random.default_rng(e['seed']*101+7); f = e['f0']+rng.uniform(.5, 3.)*FPS
         while f < e['f1']-6:
             q = [i for i, w in _xfade(m.emo, f, m) if w > .5 and i >= 0]; nm = m.emo[q[0]]['name'] if q else ''; k = EMO.get(nm, {}).get('_blink', 1.); o.append(round(f)); f += rng.gamma(4., .85)*FPS/k
             if rng.random() < .10: o.append(round(o[-1]+9))
         o += [b for b in sp['blinks'] if e['f0'] < b < e['f1']-6]
     o += gz; o.sort(); r = []
     for b in o:
-        if not r or b-r[-1] >= 9: r.append(b)
+        if not r or b-r[-1] >= (9 if b in gz else 14): r.append(b)
     sh = [e['f'] for e in m.emo if e['name'] in ('geschockt', 'aengstlich')]                                    # eyes stay wide right after a shock
     return [b for b in r if not any(-2 <= b-x < 26 for x in sh)]
 

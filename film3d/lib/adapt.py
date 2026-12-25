@@ -58,6 +58,9 @@ def prop(p):
     k = p['kind']; d = dict(p.get('data') or {}); g = p.get('graphic')
     if d.get('farbe') in COL: d['farbe'] = COL[d['farbe']]
     if isinstance(d.get('anhaenger'), str) and d['anhaenger'] in COL: d['anhaenger'] = COL[d['anhaenger']] if False else d['anhaenger']
+    if k == 'geld' and d.get('form') == 'buendel':          # banded bundle, held at one short end (grip karte)
+        import props_dinge as D; b = props.MB(1); D.buendel(b, d.get('schein', 50), (0, 0, 0), 0, int(d.get('n', 80)), 2); o = props.done(b, 'geldbuendel', (0, 0, 0)); from mathutils import Matrix
+        o.data.transform(Matrix.Translation((0, 0, .035)) @ Matrix(((0, 1, 0, 0), (0, 0, -1, 0), (-1, 0, 0, 0), (0, 0, 0, 1)))); return o
     if k == 'geld' and (d.get('form') or d.get('betrag', 50) < 5):
         b = props.MB(1); m = props.pbr('muenze', '#b99a52', .28, 1.); m2 = props.pbr('muenze2', '#b9b9b4', .25, 1.)
         for i, (x, y) in enumerate(((0, 0), (.024, .006), (-.018, .017), (.007, .025), (.012, -.018))): props.lathe(b, [(0, .0022), (.0105, .0022), (.0118, .0016), (.0118, 0), (0, 0)], (x, y, .0008*i), m if i % 2 else m2, 48, 0)

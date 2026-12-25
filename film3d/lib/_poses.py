@@ -43,6 +43,7 @@ GRIPS = {
  'becher': dict(at=(.012, .036, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
  'karte': dict(at=(.050, .020, .035), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),
  'klein': dict(at=(.052, .026, .030), up=(.4, 0, 1), front=(0, 1, 0), **_h((44, 48, 54, 58), (16, 20, 20), 32, (.8, 1.1, .7))),
+ 'mantel': dict(at=(0, 0, 0), up=(0, 1, 0), front=(0, 0, 1), **_h((30, 34, 38, 42), (12, 14, 16), 20)),
  'tuete': dict(at=(.020, .024, .0), up=(-1, 0, 0), front=(0, 1, 0), **_h((62, 66, 70, 74), (16, 20, 26), 22, (.75, 1.35, .75))),
 }
 # ---------------------------------------------------------------- emotions
@@ -88,8 +89,9 @@ HOLD = {
  ('papier', 'neutral'): dict(space='sh', at=(-.060, -.285, -.300), pole=(.45, .7, -1), **_RD, **_SG), ('papier', 'table'): dict(space='table', at=(.095, -.350, .085), pole=(.6, .6, -1), **_RD, **_SG),
  ('cup', 'neutral'): dict(space='sh', at=(-.030, -.285, -.265), pole=(.45, .7, -1), **_cu), ('cup', 'give'): dict(space='sh', at=(-.060, -.430, -.200), pole=(.45, .6, -1), **_cu), ('cup', 'table'): dict(space='table', at=(.105, -.370, 0), pole=(.6, .5, -1), **_cu),
  ('klein', 'table'): dict(space='table', at=(.085, -.370, .052), dir=(-.50, -.84, -.20), palm=(-.74, .10, -.66), pole=(.6, .5, -1), **_h((44, 48, 54, 58), (16, 20, 20), 32, (.8, 1.1, .7))),
+ ('mantel', 'neutral'): dict(space='sh', at=(-.165, -.275, -.270), dir=(-.86, -.50, .06), palm=(.10, .25, -1), pole=(.6, .5, -1), still=1, **_h((30, 34, 38, 42), (12, 14, 16), 20)),          # coat over the forearm
  ('folder', 'neutral'): dict(space='sh', at=(.118, -.045, -.530), dir=(-.06, -.12, -1), palm=(-1, 0, 0), pole=(.35, 1, 0), **_h((58, 62, 66, 70), (10, 14, 16), 12, (1., .9, .5))),
 }
 BOX = dict(dir=(-.12, -.97, -.16), palm=(-.90, .0, .44), pole=(.55, .8, -1), still=1, **_h((16, 20, 24, 28), (4, 6, 8), 4)); PLATE = dict(dir=(-.30, -.94, -.02), palm=(-.50, .0, .87), pole=(.55, .8, -1), still=1, **_h((16, 18, 22, 26), (14, 16, 14), 30))
-KIND = dict(paket='box', keksdose='box', tablett='box', teller_steak='box', teller_salat='box', laptop='box', pflanze='box', ordner='folder', buch='folder', tasse='cup', glas='cup', handy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', kalender='papier', bilderrahmen='papier', geld='papier',
+KIND = dict(mantel='mantel', paket='box', keksdose='box', tablett='box', teller_steak='box', teller_salat='box', laptop='box', pflanze='box', ordner='folder', buch='folder', tasse='cup', glas='cup', handy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', kalender='papier', bilderrahmen='papier', geld='papier',
             schluessel='klein', stift='klein', ausweis='klein', preisschild='klein')

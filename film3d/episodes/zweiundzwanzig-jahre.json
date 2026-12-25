@@ -162,16 +162,23 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "schulter",
-   "height": "augen",
+   "height": "oben",
    "move": "rein",
    "actors": [
     {
      "key": "karim",
      "outfit": "buero",
      "mark": "gast",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "besorgt",
-     "look": "hand"
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l1",
+       "word": 2,
+       "look": "hand"
+      }
+     ]
     },
     {
      "key": "viktor",
@@ -200,7 +207,7 @@
    "variant": "buero",
    "focus": "viktor",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -624,7 +631,7 @@
    "variant": "buero",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "rechts",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -788,7 +795,7 @@
    "variant": "buero",
    "focus": "viktor",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -825,7 +832,7 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "schulter",
-   "height": "augen",
+   "height": "oben",
    "move": "ruhig",
    "actors": [
     {
@@ -937,14 +944,14 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "schulter",
-   "height": "augen",
+   "height": "oben",
    "move": "rein",
    "actors": [
     {
      "key": "karim",
      "outfit": "buero",
      "mark": "gast",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "neutral",
      "look": "viktor",
      "beats": [

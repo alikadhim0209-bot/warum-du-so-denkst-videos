@@ -27,6 +27,7 @@ def frames(e, s): a, b = e['T']['shots'][s['id']]; return round(a*FPS), max(roun
 def build_set(s):
     m = importlib.import_module('set_'+s['set']); import inspect; k = {}
     if 'door' in inspect.signature(m.build).parameters: k['door'] = s.get('door') or 'zu'
+    if s.get('wandbild') and 'wandbild' in inspect.signature(m.build).parameters: k['wandbild'] = s['wandbild']      # set 'cafe': wall with one print beside table 1
     scr = s.get('screen')
     if scr and 'screen' in inspect.signature(m.build).parameters: import adapt; k['screen'] = adapt.gfx(scr)
     if s.get('names') and 'name' in inspect.signature(m.build).parameters: k['name'], k['name2'] = s['names']      # door plates of the set 'flur'
@@ -75,7 +76,7 @@ def solve_cam(s, S):
 def cam_obj(c, extra=1.10):
     """The frame is rendered a bit wider (extra) so that the 2D move has room."""
     import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
-def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')], sort_keys=True).encode()).hexdigest()[:12]
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['wandbild']] if s.get('wandbild') else []), sort_keys=True).encode()).hexdigest()[:12]
 def pano_key(s):
     f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
 def post_off(sc):
@@ -116,7 +117,7 @@ def plates(e, only, res=720, spp=24):
         if s['type'] == 'insert' or (only and s['id'] not in only): continue
         k = key_of(s)
         if os.path.exists(f'{W}/plates/{k}.json') and not FORCE: continue
-        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ()), {})[k] = s
+        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ())+((s['wandbild'],) if s.get('wandbild') else ()), {})[k] = s
     for g, D in G.items():
         common.reset(); t = time.time(); m, S = build_set(next(iter(D.values()))); sc = bpy.context.scene; print('SET', g, round(time.time()-t), 's', flush=True)
         exp = grade(sc, next(iter(D.values())), S.get('exposure', 0)); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()
@@ -180,6 +181,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         c = P['cam']; foc = AC.eyes(H[s['focus']]) if s.get('focus') else Vector(c[4]); cam = cam_obj((Vector(c[0]), Vector(c[1]), c[2], c[3], foc)); T = e['T']
         def tgt(a, lk):
             lk = lk or a.get('look') or 'kamera'; h = H[a['key']]; ey = AC.eyes(h); m = M[a['mark']]; hd = math.radians(m[3]); fw = Vector((math.sin(hd), -math.cos(hd), 0))
+            if isinstance(lk, list): return ey+Vector((fw.y*-lk[0], fw.x*lk[0], 0))+fw*lk[1]+Vector((0, 0, lk[2]))      # [to his left, forward, up] in metres from the eyes
             if lk == 'kamera': return Vector(c[0])
             if lk in H: return AC.eyes(H[lk])
             if lk == 'boden': return ey+fw*.9-Vector((0, 0, .75))
@@ -189,18 +191,18 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             if s.get('partner'): return Vector(M[s['partner']][:3])+Vector((0, 0, 1.55 if M[s['partner']][4] == 'stand' else .74))
             return ey+fw*2
         for i, a in enumerate(s['actors']):
-            h = H[a['key']]; motion.idle(h, 0, N+8, seed=e['slug'].__len__()*7+i)
+            h = H[a['key']]; motion.idle(h, 0, N+8, seed=int(hashlib.md5((e['slug']+s['id']+a['key']).encode()).hexdigest()[:4], 16))
             motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0, **pose_over(a)); motion.emotion(h, a.get('emotion') or 'neutral', 0, blend=0); motion.look(h, tgt(a, None), 0, blend=0)
             for b in a.get('beats', []):
                 l = T['lines'][b['line']]; w = l['words']; fb = round(w[min(b.get('word', 0), len(w)-1)]['start']*FPS)-f0 if w else round(l['start']*FPS)-f0; fb = max(1, fb-4)
-                if b.get('pose'): motion.set_pose(h, b['pose'], fb)
+                if b.get('pose'): motion.set_pose(h, b['pose'], fb, **pose_over(b))
                 if b.get('emotion'): motion.emotion(h, b['emotion'], fb)
                 if b.get('look'): motion.look(h, tgt(a, b['look']), fb)
             for li in s.get('lines', []):
                 l = e['L'][li]
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
-            if a.get('prop'):
-                import adapt; p = a['prop']; ob = adapt.prop(p)
+            for p in ([a['prop']] if a.get('prop') else [])+a.get('props', []):      # props: more things, e.g. a coat over the other arm
+                import adapt; ob = adapt.prop(p)
                 if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects

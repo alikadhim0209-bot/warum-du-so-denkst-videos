@@ -234,10 +234,7 @@
    ],
    "sfx": [],
    "note": "Jonas und Viktor sitzen sich im Café gegenüber, zwischen ihnen das Blatt und der Schein. Nur dieser Tisch ist im Bild; Emils Nebentisch bleibt außerhalb.",
-   "focus": "jonas",
-   "size": "halbtotal",
-   "angle": "front",
-   "height": "augen"
+   "cam": "tisch1_zwei"
   },
   {
    "id": "s3",
@@ -250,7 +247,7 @@
    "variant": "tag",
    "focus": "viktor",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -403,7 +400,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "nah",
-   "angle": "front",
+   "angle": "rechts",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -460,7 +457,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "gross",
-   "angle": "front",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -580,6 +577,11 @@
        "word": 4,
        "emotion": "neutral"
       }
+     ],
+     "shift": [
+      0,
+      0,
+      25
      ]
     },
     {
@@ -638,7 +640,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "nah",
-   "angle": "front",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -684,7 +686,12 @@
      "mark": "steht",
      "pose": "steht",
      "emotion": "schmunzelt",
-     "look": "viktor"
+     "look": "viktor",
+     "shift": [
+      0,
+      0,
+      25
+     ]
     }
    ],
    "sfx": [],
@@ -702,7 +709,7 @@
    "variant": "tag",
    "focus": "viktor",
    "size": "gross",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -781,7 +788,12 @@
      "mark": "steht",
      "pose": "steht",
      "emotion": "strahlt",
-     "look": "viktor"
+     "look": "viktor",
+     "shift": [
+      0,
+      0,
+      25
+     ]
     }
    ],
    "sfx": [],
@@ -850,6 +862,11 @@
        "word": 8,
        "emotion": "schmunzelt"
       }
+     ],
+     "shift": [
+      0,
+      0,
+      -25
      ]
     },
     {
