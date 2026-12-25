@@ -317,5 +317,33 @@ def topf(**k):
     b = MB(1); s = steel(); r = .095; lathe(b, [(0, .002), (r-.004, .002), (r, .006), (r, .115), (r+.003, .118), (r-.002, .118), (r-.002, .008), (0, .008)], (0, 0, 0), s, 96, 2); lathe(b, [(r-.002, .098), (0, .098)], (0, 0, 0), p.glass('wasser_t', (.95, .97, 1))); [b.tube([(q*r, -.03, .092), (q*(r+.028), -.028, .096), (q*(r+.028), .028, .096), (q*r, .03, .092)], .0055, black(), 14) for q in (-1, 1)]; return done(b, 'topf', (0, 0, 0))
 def brot(**k): b = MB(1); _steak_piece(b, (0, 0, .012), .115, .058, .060, food('brot', '#a9662c', '#8a4d1e', '#d9b07a', .7, 26, .9, .003, .1, 0.), 5); return done(b, 'brot', (0, 0, 0))
 def milch(**k): b = MB(1); m = pbr('milchkarton', '#eef0f2', .4, coat=.3, var=.02); b.box((0, 0, .095), (.070, .070, .19), m, bevel=.002); b.box((0, 0, .216), (.070, .004, .022), m, bevel=.001); [b.quad([(-.035, s*.035, .19), (.035, s*.035, .19), (.035, 0, .212), (-.035, 0, .212)], m) for s in (-1, 1)]; plane_img(b, .069, .10, .001, imgmat(X._druck('milch', lambda: G.Image.fromarray(np.asarray(X.karte('MILCH', 700, 1000, rand=False, farbe='#cfe0ee')))), 'karte'), (0, -.0353, .09)); return done(b, 'milch', (0, 0, 0))
+def _kartenbild(wert=None, farbe='herz', w=590, h=910):
+    """face of a playing card (own drawing); wert None = back"""
+    im = G.Image.new('RGB', (w, h), (246, 243, 234)); d = G.ImageDraw.Draw(im)
+    if wert is None:
+        d.rounded_rectangle([34, 34, w-34, h-34], 26, fill=(124, 32, 36)); [d.line([(x, 60), (x+h, 60+h)], fill=(196, 130, 122), width=5) for x in range(-h, w, 46)]; [d.line([(x, 60), (x-h, 60+h)], fill=(196, 130, 122), width=5) for x in range(0, w+h, 46)]
+        q = G.Image.new('L', (w, h), 0); G.ImageDraw.Draw(q).rounded_rectangle([46, 46, w-46, h-46], 20, fill=255); o = G.Image.new('RGB', (w, h), (246, 243, 234)); o.paste(im, (0, 0), q); return o
+    col = (176, 28, 32) if farbe in ('herz', 'karo') else (26, 26, 30)
+    def sym(x, y, r, um=False):
+        s = -1 if um else 1; P = lambda *a: [(x+u*r, y+s*v*r) for u, v in a]
+        if farbe == 'karo': d.polygon(P((0, -1), (.72, 0), (0, 1), (-.72, 0)), fill=col); return
+        k = 1 if farbe == 'herz' else -1; a = np.linspace(0, 2*math.pi, 60); d.polygon(P(*[(math.sin(b)**3, -k*(13*math.cos(b)-5*math.cos(2*b)-2*math.cos(3*b)-math.cos(4*b))/16) for b in a]), fill=col)
+        if farbe == 'pik': d.polygon(P((0, .1), (.30, 1.05), (-.30, 1.05)), fill=col)
+    f = X.F('inter7', 128)
+    for um in (0, 1):
+        e = G.Image.new('RGB', (150, 150), (246, 243, 234)); G.ImageDraw.Draw(e).text((75, 75), str(wert), font=f, anchor='mm', fill=col); e = e.rotate(180) if um else e; im.paste(e, (w-175, h-180) if um else (25, 30)); sym(w-100 if um else 100, h-222 if um else 222, 40, um)
+    if str(wert).isdigit():
+        n = int(wert); L = {7: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1), (0, -.5)], 8: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1), (0, -.5), (0, .5)], 9: [(a, b) for a in (-1, 1) for b in (-1, -.34, .34, 1)]+[(0, 0)], 10: [(a, b) for a in (-1, 1) for b in (-1, -.34, .34, 1)]+[(0, -.67), (0, .67)]}.get(n, [(0, 0)]); [sym(w/2+a*105, h/2+b*255, 62, b > 0) for a, b in L]
+    else: sym(w/2, h/2, 150)
+    return im
+def spielkarten(stapel=24, offen=(('7', 'herz'), ('10', 'pik'), ('A', 'herz')), blatt=(1, 1), abstand=.36, seed=2, **k):
+    """card game on a table: face-down pile, face-up cards beside it, a face-down hand of cards in front of the players at -X and +X (blatt = which of the two). z = 0 is the table top"""
+    b = MB(2); g = np.random.default_rng(seed); W, H = .059, .091; mt = lambda *a: imgmat(_kartenbild(*a), 'karte'); hi = mt(); rand = pbr('kartenrand', '#ece7da', .6); dn = rx(-90)
+    def karte(m, x, y, z, yaw): slab(b, W, H, .0004, .004, .0001, m, rand, rand, c=(x, y, z+.0003), rot=rz(yaw) @ dn, k=5, nb=1)
+    for i in range(stapel): karte(hi if i == stapel-1 else rand, g.normal(0, .0006), .055+g.normal(0, .0006), i*.00042, 88+g.normal(0, 1.2))
+    for i, (w_, f_) in enumerate(offen): karte(mt(w_, f_), g.normal(0, .010)+(i-(len(offen)-1)/2)*.022, -.052+g.normal(0, .006), i*.0005, 90+g.normal(0, 11))
+    for s, an in zip((-1, 1), blatt):
+        for i in range(5 if an else 0): a = (i-2)*9; karte(hi, s*(abstand-.030*math.cos(math.radians(a))), (i-2)*.017, i*.0005, 90*s+a*s)
+    return done(b, 'spielkarten', (0, 0, 0))
 DINGE = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and not k.startswith('_') and k not in ('keks', 'muenze', 'scheine', 'buendel', 'gurke', 'traube', 'strick', 'wolle', 'lathe_x', 'lathe_y', 'p_join', 'schalstapel', 'karte_img')}
 def ding(name, **k): return DINGE[name](**k)

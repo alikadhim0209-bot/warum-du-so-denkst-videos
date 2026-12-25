@@ -187,7 +187,7 @@
      "outfit": "drinnen",
      "mark": "davor",
      "pose": "steht",
-     "emotion": "verlegen",
+     "emotion": "freundlich",
      "look": "kamera",
      "prop": {
       "kind": "schulheft",
@@ -211,7 +211,21 @@
      "secs": 1.2
     }
    ],
-   "note": "Blick aus der Wohnung: Ein Junge mit Schulheft steht vor der offenen Tür, schaut hoch und stellt seine Frage direkt in die Kamera."
+   "note": "Blick aus der Wohnung: Ein Junge mit Schulheft steht vor der offenen Tür, schaut hoch und stellt seine Frage direkt in die Kamera.",
+   "kamera": [
+    [
+     0.066,
+     1.464,
+     1.6
+    ],
+    [
+     -0.27,
+     0.13,
+     1.165
+    ],
+    0.78,
+    4.0
+   ]
   },
   {
    "id": "s2",
@@ -232,7 +246,8 @@
       "Ruth",
       "Viktor"
      ],
-     "finger": "kind", "schraeg": true
+     "finger": "kind",
+     "schraeg": true
     }
    },
    "sfx": [
@@ -244,7 +259,8 @@
      "secs": 2.0
     }
    ],
-   "note": "Kinderfinger am Klingelbrett mit vier Namen. Verstehen: Er klingelt bei jedem im Haus."
+   "note": "Kinderfinger am Klingelbrett mit vier Namen. Verstehen: Er klingelt bei jedem im Haus.",
+   "text_y": 1490
   },
   {
    "id": "s3",
@@ -363,7 +379,8 @@
      "secs": 1.4
     }
    ],
-   "note": "Kinderhandschrift, groß lesbar. Hinter Ruth steht JA, hinter Viktor nur Fragezeichen. Kamera gleitet von Ruth zu Viktor."
+   "note": "Kinderhandschrift, groß lesbar. Hinter Ruth steht JA, hinter Viktor nur Fragezeichen. Kamera gleitet von Ruth zu Viktor.",
+   "text_y": 1490
   },
   {
    "id": "s6",
@@ -401,7 +418,8 @@
      "secs": 1.0
     }
    ],
-   "note": "Zettel an Viktors geschlossener Tür. Zwischen den beiden Sätzen klingelt es, dann geht das Schloss."
+   "note": "Zettel an Viktors geschlossener Tür. Zwischen den beiden Sätzen klingelt es, dann geht das Schloss.",
+   "text_y": 1490
   },
   {
    "id": "s7",
@@ -469,18 +487,13 @@
      "outfit": "drinnen",
      "mark": "davor",
      "pose": "steht",
-     "emotion": "verlegen",
+     "emotion": "neutral",
      "look": "viktor",
      "prop": {
       "kind": "schulheft",
       "hand": "L"
      },
      "beats": [
-      {
-       "line": "l10",
-       "word": 3,
-       "emotion": "neutral"
-      },
       {
        "line": "l11",
        "word": 2,
@@ -491,7 +504,21 @@
     }
    ],
    "sfx": [],
-   "note": "Die Wendung: Emil bleibt ruhig stehen, drückt das Heft an sich und sagt es ganz einfach. Bei 'Sie' schaut er hoch."
+   "note": "Die Wendung: Emil bleibt ruhig stehen, drückt das Heft an sich und sagt es ganz einfach. Bei 'Sie' schaut er hoch.",
+   "kamera": [
+    [
+     0.066,
+     1.464,
+     1.6
+    ],
+    [
+     -0.27,
+     0.13,
+     1.165
+    ],
+    0.78,
+    4.0
+   ]
   },
   {
    "id": "s9",
@@ -535,6 +562,20 @@
    "names": [
     "Viktor",
     "Emil"
+   ],
+   "kamera": [
+    [
+     0.42,
+     -1.42,
+     1.55
+    ],
+    [
+     -0.29,
+     0.58,
+     1.36
+    ],
+    1.28,
+    4.0
    ]
   },
   {
@@ -611,7 +652,21 @@
     }
    ],
    "sfx": [],
-   "note": "Ganz nah an Emils Gesicht. 'Du bist dran' ist der wichtigste Satz, er spricht ihn leise nach."
+   "note": "Ganz nah an Emils Gesicht. 'Du bist dran' ist der wichtigste Satz, er spricht ihn leise nach.",
+   "kamera": [
+    [
+     -0.021,
+     1.138,
+     1.271
+    ],
+    [
+     -0.272,
+     0.13,
+     1.2316
+    ],
+    0.46,
+    4.0
+   ]
   },
   {
    "id": "s12",
@@ -667,7 +722,7 @@
    "size": "halbtotal",
    "angle": "links",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -675,7 +730,11 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "traurig",
-     "look": "weg"
+     "look": [
+      0,
+      1.2,
+      -0.12
+     ]
     }
    ],
    "sfx": [
@@ -687,7 +746,53 @@
      "secs": 1.0
     }
    ],
-   "note": "Viktor sitzt abends allein am Küchentisch, der Stuhl gegenüber ist leer. Spielkarten nur, falls vorhanden. Kamera fährt auf den leeren Stuhl zu."
+   "note": "Viktor sitzt abends allein am Küchentisch, der Stuhl gegenüber ist leer. Spielkarten nur, falls vorhanden. Kamera fährt auf den leeren Stuhl zu.",
+   "kamera": [
+    [
+     1.0,
+     -4.2,
+     1.45
+    ],
+    [
+     1.75,
+     -0.35,
+     0.98
+    ],
+    3.0,
+    4.0
+   ],
+   "ohne": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "deko": [
+    {
+     "kind": "spielkarten",
+     "at": [
+      1.75,
+      -0.35,
+      0.752
+     ]
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.42,
+      -0.62,
+      0.752
+     ]
+    }
+   ],
+   "naeher": {
+    "line": "l17",
+    "word": 0,
+    "faktor": 1.35,
+    "mitte": [
+     0.6,
+     0.52
+    ]
+   },
+   "rand": 1.02
   },
   {
    "id": "s14",
@@ -712,7 +817,8 @@
     }
    },
    "sfx": [],
-   "note": "Der leise Beweis: Spielstand in Handschrift. Helga führt, obwohl sie nicht mehr da ist. Kamera fährt auf Helgas Zahl."
+   "note": "Der leise Beweis: Spielstand in Handschrift. Helga führt, obwohl sie nicht mehr da ist. Kamera fährt auf Helgas Zahl.",
+   "text_y": 1490
   },
   {
    "id": "s15",
@@ -768,16 +874,16 @@
    "note": "Emil allein vor der wieder geschlossenen Tür. Es wirkt gescheitert, dann schaut er ins Heft und hat eine Idee.",
    "kamera": [
     [
-     0.12,
-     -1.6,
+     0.1,
+     -1.75,
      1.22
     ],
     [
-     -0.3,
+     -0.38,
      0.1,
-     1.08
+     1.05
     ],
-    1.15,
+    1.32,
     4.0
    ],
    "names": [
@@ -889,7 +995,21 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth steht mit einer Keksdose vor Viktors Tür, dieselbe Strickjacke wie vorher. Sie hat sich getraut."
+   "note": "Ruth steht mit einer Keksdose vor Viktors Tür, dieselbe Strickjacke wie vorher. Sie hat sich getraut.",
+   "kamera": [
+    [
+     0.069,
+     1.464,
+     1.5
+    ],
+    [
+     -0.264,
+     0.13,
+     1.26
+    ],
+    0.96,
+    4.0
+   ]
   },
   {
    "id": "s19",
@@ -913,18 +1033,81 @@
      "mark": "wand",
      "pose": "steht",
      "emotion": "neutral",
-     "look": "weg",
+     "look": [
+      0.35,
+      1.5,
+      -0.12
+     ],
      "beats": [
       {
        "line": "l24",
        "word": 0,
        "emotion": "schmunzelt"
       }
-     ]
+     ],
+     "shift": [
+      1.25,
+      -1.26,
+      180
+     ],
+     "over": {
+      "head": [
+       2,
+       -9,
+       0
+      ],
+      "neck": [
+       1,
+       -7,
+       0
+      ],
+      "chest": [
+       1,
+       -3,
+       0
+      ],
+      "arm_R": {
+       "base": "abwehr",
+       "at": [
+        0.045,
+        -0.235,
+        0.02
+       ],
+       "dir": [
+        0.05,
+        -0.25,
+        1
+       ],
+       "palm": [
+        1,
+        0,
+        0
+       ],
+       "pole": [
+        0.1,
+        0.2,
+        -1
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
-   "note": "Emil steht in seinem Zimmer still an der Wand und horcht. Viktors Satz kommt gedämpft durch die Wand."
+   "note": "Emil steht in seinem Zimmer still an der Wand und horcht. Viktors Satz kommt gedämpft durch die Wand.",
+   "kamera": [
+    [
+     3.05,
+     -2.8,
+     1.32
+    ],
+    [
+     1.8,
+     -3.27,
+     1.19
+    ],
+    0.74,
+    4.0
+   ]
   },
   {
    "id": "s20",
@@ -973,7 +1156,63 @@
     }
    ],
    "sfx": [],
-   "note": "Derselbe Tisch wie vorher, aber der Stuhl ist besetzt. Ruth antwortet, Viktor lächelt zum ersten Mal."
+   "note": "Derselbe Tisch wie vorher, aber der Stuhl ist besetzt. Ruth antwortet, Viktor lächelt zum ersten Mal.",
+   "kamera": [
+    [
+     1.0,
+     -4.2,
+     1.45
+    ],
+    [
+     1.75,
+     -0.35,
+     0.98
+    ],
+    3.0,
+    4.0
+   ],
+   "ohne": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "deko": [
+    {
+     "kind": "spielkarten",
+     "at": [
+      1.75,
+      -0.35,
+      0.752
+     ]
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.42,
+      -0.62,
+      0.752
+     ]
+    },
+    {
+     "kind": "glas",
+     "at": [
+      2.05,
+      -0.08,
+      0.752
+     ]
+    },
+    {
+     "kind": "keksdose",
+     "at": [
+      1.76,
+      -0.03,
+      0.788
+     ],
+     "data": {
+      "offen": true
+     }
+    }
+   ],
+   "rand": 1.03
   },
   {
    "id": "s21",
@@ -1006,7 +1245,8 @@
      "secs": 0.6
     }
    ],
-   "note": "Haken hinter Viktor und Ruth, darunter schon das nächste Ziel: das Nachbarhaus."
+   "note": "Haken hinter Viktor und Ruth, darunter schon das nächste Ziel: das Nachbarhaus.",
+   "text_y": 1490
   },
   {
    "id": "s22",
@@ -1026,11 +1266,13 @@
       "Vogt",
       "Aydin"
      ],
-     "finger": "kind", "schraeg": true
+     "finger": "kind",
+     "schraeg": true
     }
    },
    "sfx": [],
-   "note": "Anderes Klingelbrett mit neuen Namen, also ein anderes Haus. Kinderfinger kurz vor dem Knopf. Schnitt genau vor dem Drücken: Das Klingeln am Filmanfang schließt die Schleife."
+   "note": "Anderes Klingelbrett mit neuen Namen, also ein anderes Haus. Kinderfinger kurz vor dem Knopf. Schnitt genau vor dem Drücken: Das Klingeln am Filmanfang schließt die Schleife.",
+   "text_y": 1490
   }
  ]
 }
