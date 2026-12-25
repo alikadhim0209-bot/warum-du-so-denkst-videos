@@ -503,7 +503,11 @@
      "secs": 2.5
     }
    ],
-   "note": "Spät am Abend: Lena sitzt allein am Küchentisch über dem Zettel. Die Arbeit liegt bei ihr."
+   "note": "Spät am Abend: Lena sitzt allein am Küchentisch über dem Zettel. Die Arbeit liegt bei ihr.",
+   "focus": "lena",
+   "size": "halbtotal",
+   "angle": "rechts",
+   "height": "augen"
   },
   {
    "id": "s9",
@@ -702,7 +706,12 @@
         "handschrift": "lena"
        }
       }
-     }
+     },
+     "shift": [
+      0,
+      0,
+      62
+     ]
     }
    ],
    "sfx": [],
