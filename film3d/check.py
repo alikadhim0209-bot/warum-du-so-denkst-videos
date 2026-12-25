@@ -1,7 +1,7 @@
 """python3 check.py <slug> out.jpg [shot[:frame] ..]   quick contact sheet of finished layers over their plates (default: middle frame of every shot)"""
 import sys, os, film; from PIL import Image, ImageDraw
 def tile(e, s, f=None, w=540):
-    h = w*16//9; bp = f"{film.W}/{e['slug']}/{s['id']}.png" if s['type'] == 'insert' else f'{film.W}/plates/{film.key_of(s)}.png'
+    h = w*16//9; bp = film.insert_path(e['slug'], s['id']) if s['type'] == 'insert' else f'{film.W}/plates/{film.key_of(s)}.png'
     im = Image.open(bp).convert('RGBA').resize((w, h), 3) if os.path.exists(bp) else Image.new('RGBA', (w, h), (90, 90, 90, 255)); d = f"{film.W}/{e['slug']}/{s['id']}"
     if s['type'] != 'insert' and s.get('actors') and os.path.isdir(d):
         L = sorted(x for x in os.listdir(d) if x.endswith('.png'))

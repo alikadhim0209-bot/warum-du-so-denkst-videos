@@ -175,12 +175,17 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             t = time.time(); sc.frame_set(f); common.render(f'{od}/{f:04d}.png', res, res*16//9, spp, 0, exposure=P['exposure']); sc.cycles.denoising_prefilter = 'FAST'
             if q < 3 or q % 20 == 0: print(f"  {s['id']} frame {f} {time.time()-t:.1f} s ({q+1}/{len(todo)})", flush=True)
 # ---------------------------------------------------------------- inserts
+def insert_path(slug, sid):
+    """finished close-up: committed picture first, else own render in the cache"""
+    for q in (f'{ROOT}/inserts/{slug}/{sid}.jpg', f'{ROOT}/inserts/{slug}/{sid}.png'):
+        if os.path.exists(q): return q
+    return f'{W}/{slug}/{sid}.png'
 def inserts(e, only, res=1080, spp=40):
     import props
     for s in e['shots']:
         if s['type'] != 'insert' or (only and s['id'] not in only): continue
         o = f"{W}/{e['slug']}/{s['id']}.png"; os.makedirs(os.path.dirname(o), exist_ok=True)
-        if os.path.exists(o) and not FORCE: continue
+        if os.path.exists(insert_path(e['slug'], s['id'])) and not FORCE: continue
         i = s['insert']; d = dict(i.get('data', {}))
         if i.get('surface'): d['surface'] = i['surface']
         g = i.get('graphic')
