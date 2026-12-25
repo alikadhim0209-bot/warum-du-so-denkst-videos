@@ -94,7 +94,7 @@ G(T('LEER', .75), K('stoff', 0, 1.5), .05, -.15, .5); G(T('W6', -.36), schlag(36
 # Hand auf der Schulter, dann Dunkel
 G(T('HAND', .1), K('stoff', 0, 1.2, tempo=.8), .09, 0, .6); G(T('HAND', 1.30), K('stoff', 1.6, 2.4), .14, -.05, .5); G(T('HAND', 1.30), schlag(35, 2.0, .15), .36); G(T('HAND', 1.4), K('erschrecken_1', 0, 1.4, aus=.4), .24, -.1, .8)
 G(DUN - .42, K('neonroehre', .5, 1.0, aus=.1), .12, 0, .5); G(DUN, K('stromausfall_1', 0, 3.0, aus=1.4), .40, 0, .6); G(DUN, schlag(40, 2.4, .3), .50)
-G(DUN + .30, K('koerper_faellt_2', 0, 1.6, hi=1500, aus=.5), .30, -.2, .8); G(DUN + .34, K('stoff', 0, .8), .12, -.2, .8); G(DUN + .72, K('schaufel_holz_1', 0, 1.0, hi=3500, aus=.4), .17, .1, 1)   # Tasche und Schirm fallen
+G(DUN + .30, K('koerper_faellt_2', 0, 1.6, hi=1500, aus=.5), .30, -.2, .8); G(DUN + .34, K('stoff', 0, .8), .12, -.2, .8); G(DUN + .66, K('schaufel_holz_1', 0, 1.0, hi=3500, aus=.4), .17, .1, 1)   # Tasche und Schirm fallen
 G(FA, K('aufzug_ruck_3', 0, 2.0, hi=1400, aus=.8), .22, 0, .6)
 for t in (T('N8', .4), T('N9')): G(t, K('aufzug_ding_1', 0, 2.4, aus=1), .085, .2, .8)
 G(END - .85, K('aufzug_ding_2', 0, .75, aus=.3), .07, .2, .8)

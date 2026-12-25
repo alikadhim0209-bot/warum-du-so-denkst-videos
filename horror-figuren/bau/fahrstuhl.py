@@ -136,13 +136,24 @@ def ben():
     f.striche_gesicht().augen().mund(zahn='#f4efe2')
     f.haar(dict(pony=34, seite=2, hinten=-24, farbe='#7d3f1a', wild=.6, dicke=.07, breite=15, reihen=2, scheitel=14, stirn=40)); locken(f, '#b0602a', .22)
     f.kleid('toigo_wool_pants', ['#35435c']).kleid('shoes05', ['#e9e4d8', '#3a3f4c']); rolli(f, '#4c5a68', .34, ab=.05, tief=.12)
+    hinten_glatt(f.teile['kleidung'][-3], f.g('Hips')[1] - 3.2, f.g('Hips')[1] + 1.2)
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mitte = f.g('Spine')
     def form(P):   # gerade geschnitten: faellt von der Brust bis zur Huefte statt an der Taille anzuliegen
         P = P.copy(); u = np.clip((ny - 1.7 - P[:, 1])/1.2, 0, 1)*(abs(P[:, 0]) < 2.2); c = mitte[[0, 2]]; d = P[:, [0, 2]] - c; r = np.linalg.norm(d, axis=1); w = np.arctan2(d[:, 1], d[:, 0]); soll = 1/np.sqrt((np.cos(w)/1.86)**2 + (np.sin(w)/1.42)**2); arm = ~region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'LeftUpLeg', 'RightUpLeg', ab=.0)
         n = np.maximum(r, soll); P[:, [0, 2]] = c + d*((1-u) + u*n/np.maximum(r, 1e-6))[:, None]; return P
     f.huelle(lambda V: (armmaske(f, V, 1.93) | rumpf(f, V)) & (V[:, 1] < ny + .05), .16, '#d99a26', glatt=6, falten=.05); t = f.teile['kleidung'][-1]; leib = (t.W[:, [f.kn.index('mixamorig:' + q) for q in ('LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm')]].sum(1) < .25)
-    t.V[leib] = form(t.V[leib]); t.N = _fig.normalen(t.V, t.T); borte(f, t, hexc('#8a5c14'), .07)
+    t.V[leib] = form(t.V[leib]); brust_glatt(t, leib, ny); t.N = np.asarray(_fig.normalen(t.V, t.T)); u = ny - t.V[:, 1]; g = (.85*leib*glattstufe(u, .7, 1.3)*(1 - glattstufe(u, 3.2, 3.9))*np.clip(t.N[:, 2]*3, 0, 1))[:, None]; N = t.N*(1 - g) + np.stack([t.V[:, 0]*.42, 0*u + .08, 0*u + 1], 1)*g; t.N = N/np.linalg.norm(N, axis=1)[:, None]; borte(f, t, hexc('#8a5c14'), .07)
     leiste(f, '#5c3d10', hy - .45, ny - .35); kapuze(f, '#c98a1e', '#8a5c14', unten=True); return f
+
+def brust_glatt(t, leib, ny):   # Jacke vorn ohne Falte unter der Brust (gab im Spiegelbild einen dunklen Strich)
+    T = np.asarray(t.T); E = np.unique(np.sort(np.concatenate([T[:, [i, (i+1) % T.shape[1]]] for i in range(T.shape[1])]), 1), axis=0); n = len(t.V); gr = np.bincount(E.ravel(), minlength=n); u = ny - t.V[:, 1]
+    g = leib*glattstufe(u, .9, 1.4)*(1 - glattstufe(u, 3.0, 3.6))*np.clip(np.asarray(_fig.normalen(t.V, t.T))[:, 2]*3, 0, 1)*(1 - glattstufe(abs(t.V[:, 0]), 1.2, 1.7)); z = t.V[:, 2].copy()
+    for _ in range(60): z += (( np.bincount(E[:, 0], z[E[:, 1]], n) + np.bincount(E[:, 1], z[E[:, 0]], n))/np.maximum(gr, 1) - z)*g*.7
+    t.V[:, 2] = np.maximum(z, t.V[:, 2] - .03)
+
+def hinten_glatt(t, a, b, st=.85):   # Gesaess: Licht wie auf einer glatten Woelbung (sonst dunkle Flecken beim Umdrehen)
+    N = np.asarray(t.N if t.N is not None else _fig.normalen(t.V, t.T), float); y = t.V[:, 1]; g = (st*glattstufe(y, a, a + .6)*(1 - glattstufe(y, b - .5, b))*np.clip(-N[:, 2]*3 + .4, 0, 1))[:, None]
+    M = N*(1 - g) + np.stack([N[:, 0]*.8, 0*y + .12, 0*y - 1], 1)*g; t.N = M/np.linalg.norm(M, axis=1)[:, None]
 
 def flach(f):   # Mantel faellt vorn als glatte Woelbung, statt die Brust nachzuzeichnen (sonst dunkle Schattenflecken)
     for t, d in ((f.teile['kleidung'][-2], 0), (f.teile['leiste'][-1], .03)):
@@ -160,7 +171,7 @@ def wolff(wild=.22, seed=1):
     t = f.teile['kleidung'][-2]; g = 1 - glattstufe(t.V[:, 1], f.g('Neck')[1] - .30, f.g('Neck')[1] + .02); t.V = t.V - np.asarray(_fig.normalen(t.V, t.T))*(.10*g)[:, None]; t = f.teile['kleidung'][-1]; t.T = np.asarray(t.T)[(t.V[np.asarray(t.T)][..., 1] > f.g('Neck')[1] - .10).all(1)]   # unter dem Mantel flach, ohne Saumwulst
     for t in f.teile['kleidung'][:1]:   # Hosenbund unter dem Mantel schmaler, sonst schaut er beim Beugen an der Taille heraus
         g = glattstufe(t.V[:, 1], f.g('Hips')[1] - 3.8, f.g('Hips')[1] - 1.8)[:, None]; m = np.array([0, 0, t.V[:, 2].mean()]); t.V = t.V*(1 - g) + ((t.V - m)*[.90, 1, .88] + m)*g
-    mantel(f, '#1f6a70', .16, 3.6, .15); flach(f)
+    mantel(f, '#1f6a70', .16, 3.6, .15); flach(f); hinten_glatt(f.teile['kleidung'][-2], f.g('Hips')[1] - 4.5, f.g('Hips')[1] + .8)
     for t in list(f.teile['kleidung'][-2:]):
         if np.abs(t.V[:, 0]).max() > 3: borte(f, t, hexc('#154c51'), .05)
     return knoepfe(f, '#d9c48a', 4, .20, True)
