@@ -194,7 +194,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "neutral",
      "look": "tisch_b",
      "beats": [
@@ -885,7 +885,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "lacht",
      "look": "karim"
     },
@@ -901,6 +901,11 @@
       "hand": "R",
       "data": {
        "farbe": "weiss"
+      }
+     },
+     "over": {
+      "arm_L": {
+       "base": "haende_tisch"
       }
      }
     }
