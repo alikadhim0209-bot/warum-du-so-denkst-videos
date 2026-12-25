@@ -159,7 +159,7 @@ def wolff(wild=.22, seed=1):
     f.kleid('toigo_wool_pants', ['#2b2b33']).kleid('toigo_ankle_boots_female', ['#4a2a22']); rolli(f, '#efe6d4', .40, tief=.75)
     t = f.teile['kleidung'][-2]; g = 1 - glattstufe(t.V[:, 1], f.g('Neck')[1] - .30, f.g('Neck')[1] + .02); t.V = t.V - np.asarray(_fig.normalen(t.V, t.T))*(.10*g)[:, None]; t = f.teile['kleidung'][-1]; t.T = np.asarray(t.T)[(t.V[np.asarray(t.T)][..., 1] > f.g('Neck')[1] - .10).all(1)]   # unter dem Mantel flach, ohne Saumwulst
     for t in f.teile['kleidung'][:1]:   # Hosenbund unter dem Mantel schmaler, sonst schaut er beim Beugen an der Taille heraus
-        g = glattstufe(t.V[:, 1], f.g('Hips')[1] - 1.6, f.g('Hips')[1] - .6)[:, None]; m = np.array([0, 0, t.V[:, 2].mean()]); t.V = t.V*(1 - g) + ((t.V - m)*[.90, 1, .88] + m)*g
+        g = glattstufe(t.V[:, 1], f.g('Hips')[1] - 3.8, f.g('Hips')[1] - 1.8)[:, None]; m = np.array([0, 0, t.V[:, 2].mean()]); t.V = t.V*(1 - g) + ((t.V - m)*[.90, 1, .88] + m)*g
     mantel(f, '#1f6a70', .16, 3.6, .15); flach(f)
     for t in list(f.teile['kleidung'][-2:]):
         if np.abs(t.V[:, 0]).max() > 3: borte(f, t, hexc('#154c51'), .05)
