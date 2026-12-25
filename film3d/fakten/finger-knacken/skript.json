@@ -127,7 +127,7 @@
    "kamera": "Von der ganzen Hand in einem Zug auf das Gelenk.",
    "sfx": [
     {
-     "name": "hinein",
+     "name": "whoosh",
      "wort": 0,
      "sekunden": 0.8,
      "prompt": "fast soft whoosh into a hand"
@@ -143,7 +143,7 @@
    "kamera": "Seitlicher Querschnitt, ruhige Fahrt von links nach rechts.",
    "sfx": [
     {
-     "name": "gleiten",
+     "name": "nass_gleiten",
      "wort": 3,
      "sekunden": 1.2,
      "prompt": "smooth wet glide, soft joint movement"
@@ -159,7 +159,7 @@
    "kamera": "Extremes Makro, Kamera gleitet in den Spalt hinein.",
    "sfx": [
     {
-     "name": "zaehfluessig",
+     "name": "nass_gleiten",
      "wort": 3,
      "sekunden": 1.0,
      "prompt": "thick clear fluid moving slowly, soft and wet"
@@ -175,7 +175,7 @@
    "kamera": "Kamera schwebt zwischen den Punkten, geringe Tiefenschärfe.",
    "sfx": [
     {
-     "name": "glitzern",
+     "name": "schimmer",
      "wort": 3,
      "sekunden": 0.7,
      "prompt": "tiny airy shimmer, many small particles"
@@ -191,7 +191,7 @@
    "kamera": "Halbnah, langsamer Schub auf den Spalt.",
    "sfx": [
     {
-     "name": "spannung",
+     "name": "gummi_spannen",
      "wort": 1,
      "sekunden": 1.4,
      "prompt": "rubber stretching under tension, rising creak"
@@ -207,7 +207,7 @@
    "kamera": "Nah, die Kamera ruckt kurz mit und fängt sich.",
    "sfx": [
     {
-     "name": "schnapp",
+     "name": "plopp_hohl",
      "wort": 1,
      "sekunden": 0.4,
      "prompt": "sharp suction pop, sudden release"
@@ -223,13 +223,13 @@
    "kamera": "Extremes Makro auf die Spaltmitte, langsame Kreisfahrt.",
    "sfx": [
     {
-     "name": "druckabfall",
+     "name": "druck_welle",
      "wort": 1,
      "sekunden": 0.8,
      "prompt": "air pressure dropping, short downward suck"
     },
     {
-     "name": "blase",
+     "name": "blubb",
      "wort": 5,
      "sekunden": 0.7,
      "prompt": "slow motion bubble blooming in thick fluid"
@@ -245,7 +245,7 @@
    "kamera": "Harter Schnitt zurück auf Halbnah, ein kleiner Stoß auf 'knackt'.",
    "sfx": [
     {
-     "name": "knack_tief",
+     "name": "knack_gross",
      "wort": 2,
      "sekunden": 0.7,
      "prompt": "deep resonant knuckle crack from inside, short body rumble"
@@ -261,13 +261,13 @@
    "kamera": "Halbnah, Schärfe wandert von der Uhr auf das Gelenk.",
    "sfx": [
     {
-     "name": "uhr_schnell",
+     "name": "klick_reihe",
      "wort": 2,
      "sekunden": 1.8,
      "prompt": "fast ticking wall clock, time lapse"
     },
     {
-     "name": "blubbern_klein",
+     "name": "sprudeln",
      "wort": 6,
      "sekunden": 0.6,
      "prompt": "tiny bubbles dissolving in liquid"
@@ -283,7 +283,7 @@
    "kamera": "Halbnah frontal, langsamer Schub.",
    "sfx": [
     {
-     "name": "knack_reihe",
+     "name": "knack_viele",
      "wort": 2,
      "sekunden": 1.2,
      "prompt": "two dry knuckle cracks in a row, spaced evenly"
@@ -299,7 +299,7 @@
    "kamera": "Frontal von oben, langsame Fahrt zurück.",
    "sfx": [
     {
-     "name": "abtasten",
+     "name": "rad_surrt",
      "wort": 0,
      "sekunden": 1.4,
      "prompt": "soft scanner sweep, clean electronic hum"
@@ -315,7 +315,7 @@
    "kamera": "Totale, Kamera fährt seitlich an den Reihen entlang.",
    "sfx": [
     {
-     "name": "viele_knacks",
+     "name": "knack_viele",
      "wort": 1,
      "sekunden": 1.2,
      "prompt": "wave of many small knuckle cracks passing by"
@@ -331,13 +331,13 @@
    "kamera": "Halbnah auf beide, dann Schub auf die Hände von Jonas, Endausschnitt gleich dem Anfang von s1.",
    "sfx": [
     {
-     "name": "knack_klein",
+     "name": "knack_gross",
      "wort": 1,
      "sekunden": 0.3,
      "prompt": "single crisp knuckle crack"
     },
     {
-     "name": "seufzer",
+     "name": "atem",
      "wort": 4,
      "sekunden": 0.7,
      "prompt": "short female disgusted shudder sound"
