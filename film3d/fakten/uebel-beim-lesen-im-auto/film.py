@@ -536,7 +536,10 @@ def s11(t):         # the important message: a thumb. Ends in the first picture
     weg = []
     for f in range(1, cut, 3):          # the camera rides along with the phone and closes in on it
         p, N_ = ort(f); q_ = w01((f-1)/(cut-2)); weg.append((f, tuple(p+N_*(.192-.032*q_)+V((.07-.05*q_, 0, .01))), tuple(p+V((0, 0, .002-.006*q_)))))
-    p, N_ = ort(cut-1); weg = [w for w in weg if w[0] < cut-1]+[(cut-1, tuple(p+N_*.160+V((.02, 0, .01))), tuple(p+V((0, 0, -.004))))]; kamera(weg, 32); springen(cut, [(cut, (A[0]+.12, A[1]+.30, A[2]-.01)), (ho+10, (A[0]+.09, A[1]+.25, A[2])), (t.N, WEIT[0])], [(cut, (B[0]-.02, B[1], B[2]+.05)), (ho+10, (B[0]-.02, B[1], B[2]+.05)), (t.N, WEIT[1])]); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1) if f >= cut else 0, t.N, 1); d_ = bpy.data.objects['cam'].data
+    p, N_ = ort(cut-1); weg = [w for w in weg if w[0] < cut-1]+[(cut-1, tuple(p+N_*.160+V((.02, 0, .01))), tuple(p+V((0, 0, -.004))))]; kamera(weg, 32); CP, ZP = [], []; c0 = np.array((A[0]+.12, A[1]+.30, A[2]-.01)); z0 = np.array((B[0]-.02, B[1], B[2]+.05)); c1, z1 = map(np.array, WEIT); d0, d1 = np.linalg.norm(c0-z0), np.linalg.norm(c1-z1); r0, r1 = (c0-z0)/d0, (c1-z1)/d1; g0 = ho+7
+    for f in range(cut, t.N+1):          # even pull-back: distance grows by the same factor per frame, Lena drifts evenly to her place at the left
+        q_ = w01((f-g0)/(t.N-g0)); ds = d0*(d1/d0)**q_; r = r0*(1-q_)+r1*q_; z_ = z0+(z1-z0)*q_*ds/d1; ZP.append((f, tuple(z_))); CP.append((f, tuple(z_+r/np.linalg.norm(r)*ds)))
+    springen(cut, CP, ZP); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1) if f >= cut else 0, t.N, 1); d_ = bpy.data.objects['cam'].data
     for f, v in ((1, 32), (cut-1, 32), (cut, 48), (t.N, 48)): d_.lens = v; d_.keyframe_insert('lens', frame=f)
     for c in kurven(d_):
         for k in c.keyframe_points: k.interpolation = 'CONSTANT'

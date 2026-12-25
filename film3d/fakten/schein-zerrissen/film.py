@@ -29,6 +29,10 @@ def papiermat(kohle=False, glanz=False):
         r2 = N.new('ShaderNodeValToRGB'); r2.color_ramp.elements[0].position = .10; r2.color_ramp.elements[1].position = .52; L(ad.outputs[0], r2.inputs[0]); m2 = N.new('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.blend_type = 'MULTIPLY'; L(r2.outputs[0], m2.inputs[0]); L(aus, m2.inputs[6]); m2.inputs[7].default_value = (*rgb('#6b3b1c'), 1); aus = m2.outputs[2]
     L(aus, I['Base Color']); b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .25; b.inputs['Distance'].default_value = .0002; n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 90; L(uv.outputs[0], n2.inputs[0]); L(n2.outputs[0], b.inputs['Height']); L(b.outputs[0], I['Normal'])
     I['Subsurface Weight'].default_value = 0; kern._M[n] = m; return m
+def blanke_rueckseite(b):          # plain pale back with one darker band instead of the print
+    m = b.ob.data.materials[0].copy(); m.name = 'rueck'; T = m.node_tree; N = T.nodes; tx = next(n for n in N if n.type == 'TEX_IMAGE'); mx = next(n for n in N if n.type == 'MIX'); uv = next(n for n in N if n.type == 'UVMAP')
+    sp = N.new('ShaderNodeSeparateXYZ'); r = N.new('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; r.color_ramp.elements[0].color = (*rgb('#f3cda6'), 1); r.color_ramp.elements[1].position = .80; r.color_ramp.elements[1].color = (*rgb('#d58a5c'), 1); T.links.new(uv.outputs[0], sp.inputs[0]); T.links.new(sp.outputs[1], r.inputs[0]); T.links.new(r.outputs[0], mx.inputs[6]); N.remove(tx)
+    b.ob.data.materials.append(m); P = b.ob.data.polygons; q = 149*73; ix = np.zeros(len(P), 'i4'); ix[q:2*q] = 1; P.foreach_set('material_index', ix); return b
 def risslinie(mitte=RISS, seed=5):
     """x of the tear for y in 0..NH: one fixed curve for the whole film"""
     g = np.random.default_rng(seed); y = np.linspace(0, NH, 1200); x = np.zeros(1200)
@@ -372,7 +376,7 @@ def test_viktor(t): studio(s=.8, mitte=(0, .0, 1.35), key=.45, fuell=.7); h, e, 
 
 # ================================================================= Lena (s2)
 def s2(t):
-    import motion as Mo; from actors import eyes; studio(s=1., mitte=(0, 0, 1.5), key=.5, fuell=.7); w = t.wort('wertlos'); h = mensch('lena', None); Mo.idle(h, 0, t.N, seed=5); e = eyes(h); g = leer(name='griff'); b = Blatt('klein')
+    import motion as Mo; from actors import eyes; studio(s=1., mitte=(0, 0, 1.5), key=.5, fuell=.7); w = t.wort('wertlos'); h = mensch('lena', None); Mo.idle(h, 0, t.N, seed=5); e = eyes(h); g = leer(name='griff'); b = blanke_rueckseite(Blatt('klein'))
     def fo(f, x, y):       # local: origin = lower corner held by the fingers, upright; flops over on "wertlos"
         q = float(glatt(w-1, w+5, f)); wob = math.exp(-max(0, f-w-5)/5)*math.sin((f-w-5)*.9)*(f > w+5); a = (.12+.05*math.sin(f*.3)+2.35*q+.35*wob); L = np.maximum(0, y-.016); k = a/.050; Z = np.minimum(y, .016)+np.sin(np.minimum(L, .050)*k)/k+np.maximum(0, L-.05)*math.cos(a); Y = -(1-np.cos(np.minimum(L, .050)*k))/k-np.maximum(0, L-.05)*math.sin(a); return x-.046, Y-.0010*np.sin(x*110), Z-.012
     b.lauf(fo); b.ob.parent = g; g.location = (-.118, -.36, 1.412); q = Vector((-.134, -.36, 1.411))       # her hand: thumb in front, fingers behind the lower edge, forearm leaves the frame at the left
