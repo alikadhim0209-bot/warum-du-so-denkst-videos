@@ -251,7 +251,7 @@ def nudeln(fuellung='voll', kraut=False, seed=1, r=.135, **k):
     if half: [_steak_piece(b, (x, y, z-.0007), a, b_, .0005, pbr('sosse_duenn', '#b23c1c', .2, coat=.6, var=.4), i, rz(i*50)) for i, (x, y, a, b_) in enumerate(((.035, .03, .012, .003), (.05, -.025, .008, .003), (.028, -.045, .010, .0025)))]
     mi = p.leafmat('basil', '#3a7a2c', '#8fbf6a'); [p._leaf(b, (c[0]+.004, -.004, z+H+.004), .028, .018, mi, rz(a) @ rx(16), i+5, .1, .4, .6) for i, a in enumerate((200, 80) if not half else ())]; return done(b, 'nudeln', (0, 0, 0))
 def gabel(**k):
-    b = MB(1); m = steel(); y = np.linspace(-.095, .02, 20); b.grid(np.array([[(s*(.0045+.0035*np.clip((-q-.02)/.075, 0, 1)), q, .0035) for q in y] for s in (-1, 1)]), m); b.box((0, -.035, .0024), (.012, .12, .0030), m, bevel=.0012); b.tube([(0, .02, .003), (0, .035, .004), (0, .045, .005)], [.004, .0032, .006], m, 16)
+    b = MB(1); m = pbr('stahl_glatt', '#b9babd', .22, 1., var=0, rvar=.03); y = np.linspace(-.095, .02, 20); b.grid(np.array([[(s*(.0045+.0035*np.clip((-q-.02)/.075, 0, 1)), q, .0035) for q in y] for s in (-1, 1)]), m); b.box((0, -.035, .0024), (.012, .12, .0030), m, bevel=.0012); b.tube([(0, .02, .003), (0, .035, .004), (0, .045, .005)], [.004, .0032, .006], m, 16)
     for i in range(4): u = (i-1.5)*.0062; b.tube([((i-1.5)*.003, .043, .005), (u, .055, .0045), (u, .085, .0070), (u, .096, .0090)], [.0018, .0015, .0012, .0007], m, 10)
     return done(b, 'gabel', (0, 0, 0))
 def gurke(b, c, r=.022, rot=None): cu = p.graphic_cucumber(); slab(b, 2*r, 2*r, .0042, r*.995, .0005, imgmat(cu, 'plastik'), pbr('gurke', '#274a1a', .3), c=c, rot=(np.eye(3) if rot is None else rot) @ rx(-90), k=16)
