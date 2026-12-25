@@ -100,7 +100,7 @@ def uwe():       # Kollege, Mitte 60: langes schmales Gesicht, silbernes Haar na
         farben=dict(haut='#c99474', lippe='#9c5c50', wange='#b9725a', ringstark=0, nagel='#e0b39c')))
     nase_zart(f); f.striche_gesicht(form='bogen', brauen=.07, braue='#b9b4aa', nase='fluegel', falten=2, stirn=2, ringe=0, lidform='rund', kinn=0, ecken=0).augen(rp=.13, ri=.40, iris='#5a3a1e').mund(zahn='#ece2c8')
     f.haar(dict(stirn=52, pony=60, seite=10, hinten=-38, farbe='#d4d3cf', dicke=.15, wild=.55, reihen=3, breite=14, scheitel=0, bausch=.6)); brille(f, '#3a2a20', eckig=True)
-    f.kleid('toigo_wool_pants', ['#4a4238']).kleid('shoes03', ['#2a1c14']).kleid('toigo_fisherman_sweater', ['#6d4a2e'], lift=.13, falten=.04)
+    f.kleid('toigo_wool_pants', ['#4a4238']).kleid('shoes03', ['#2a1c14']).kleid('toigo_fisherman_sweater', ['#34463c'], lift=.13, falten=.04)
     kragenring(f, '#dfe6ea', .40, 14, .56, .72); return f
 
 # ------------------------------------------------------------------ Der Laeuter
