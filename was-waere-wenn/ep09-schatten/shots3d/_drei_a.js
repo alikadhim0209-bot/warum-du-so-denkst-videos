@@ -61,7 +61,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, PL, F } =
   // ---------- 8 ----------
   Z(8, 'FW.monika', k => { uhr(k); const w = k.w('Fünf'); papa(k, { emo: [[0, 'joy'], [w, 'laugh']], dy: [[0, 0], [w, 0], [w + .12, -16, 'out'], [w + .3, 0, 'in']], arms: HAND('open') }); jule(k); }, { weg: [.6, .8, 'lin'] });
   // ---------- 9 Buecken, Ente, Tuer ----------
-  Z(9, 'FW.tuerauf', k => { uhr(k); H.ente(k, [-.12, -.56, .3], [[0, 10], [.6, 10]], { mode: 'steht' });
+  Z(9, 'FW.tuerauf', k => { uhr(k); H.ente(k, [-.26, -.5, .24], [[0, 10], [.6, 10]], { mode: 'steht' });
     rast(k, H.du(k, [.5, -.56, .28], 150, { ...H.POSE.bueck, lean: -H.POSE.bueck.lean, noblink: true }), .1);
   }, { weg: .5, cam: [900, 620, 1.2] });
   Z([9, 'Ente'], 'FW.tuerauf', k => { uhr(k); k.sfx('flap', .1, .25); H.du(k, [.4, -.56, .28], 150, { ente: { mode: 'arm' }, lean: [[0, -22], [.4, 0]], noblink: true }); }, { weg: .5, cam: [900, 480, 1.14] });
@@ -70,14 +70,14 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, PL, F } =
   Z(10, 'FW.monika', k => { uhr(k); papa(k, { emo: 'laugh', arms: HAND('drei'), lean: 3 }); jule(k, { emo: 'determined', arms: ZIEHT, lean: [[0, 8], [.65, 24]] }, NAHE); }, { weg: .7, cam: [1060, 500, 1.15] });
   // ---------- 11 Stehen bleiben ----------
   Z(11, 'FW.tuer', k => { uhr(k); H.du(k, AN, [[0, 60], [.15, 60], [.7, -80]], { ente: 1 }); }, { weg: [.4, .7, 'lin'], mood: 'spannung' });
-  Z([11, 'Vor'], 'FW.gegen', k => { uhr(k); const s = k.w('Sonne'); papa(k); jule(k, {}, FERN, 0); H.du(k, AN, -90, { dy: 75, ente: 1, look: [0, 0], pitch: [[0, .3], [.3, .3], [.9, -.15]], kopf: [[0, 0], [s + .05, 0], [s + .25, -35], [s + .5, 25]] }); }, { weg: .5 });
+  Z([11, 'Vor'], 'FW.gegen', k => { uhr(k); const s = k.w('Sonne'); D.volk(k, { je: (i, n, p) => p[1] > -3.6 ? { alpha: 0, schatten: 0 } : { emo: 'worried', lean: Math.sin(k.t * 3.2 + i * 1.9) * 2.5, dy: -Math.abs(Math.sin(k.t * 3 + i * 2.3)) * 4 } }); papa(k); jule(k, {}, FERN, 0); H.du(k, AN, -90, { dy: 75, ente: 1, look: [0, 0], pitch: [[0, .3], [.3, .3], [.9, -.15]], kopf: [[0, 0], [s + .05, 0], [s + .25, -35], [s + .5, 25]] }); }, { weg: .5, cam: [[0, 960, 540, 1], [3.4, 980, 502, 1.12, 'lin']] });
   // DU von vorn: links, rechts, dann die Entscheidung
   Z([11, 'Zum'], 'FW.wand', k => { uhr(k); const f = k.d; H.du(k, AN, -105, { ente: { dreh: 20 }, noblink: true, kopf: [[0, 0], [.12, 0], [.3, -28], [.5, -28], [.75, 28], [.95, 28], [1.2, 0]], look: [[0, 0, 0], [.12, 0, 0], [.25, -.8, 0], [.5, -.8, 0], [.7, .8, 0], [.95, .8, 0], [1.15, 0, .55]], pitch: [[0, 0], [1, 0], [1.2, .25]], crouch: [[0, 0], [1.15, 0], [1.55, .14]] }); }, { weg: [.3, .6, 'lin'], cam: [960, 540, 1.2] });
   // ---------- 12 ----------
   Z(12, 'FW.monika', k => { uhr(k); papa(k, { emo: 'laugh', arms: HAND('peace'), legs: [[0, 'stand'], [.12, 'high'], [.5, 'stand']] }); jule(k); }, { weg: 1, cam: [1000, 560, 1.06] });
   // ---------- 13 Umdrehen ----------
   Z(13, 'FW.tuer', k => { uhr(k); const h = { L: F(-.1, .68, .52), R: F(-.1, .64, .58) }, d = H.du(k, AN, [[0, -80], [.1, -80], [.65, 90]], { ...H.POSE.dreh, arms: [[0, h], [.3, H.POSE.dreh.arms], [1.55, h]], ente: 1 }); rast(k, d, .72); }, { weg: [.4, .7, 'lin'] });
-  Z([13, 'Ente'], 'FW.vorn', k => { uhr(k); papa(k); H.du(k, [0, -.52, .3], 70, { nah: druecken, arms: { L: F(-.12, .68, .5, 'open'), R: F(-.12, .6, .52, 'open') }, pitch: [[0, 0], [.15, 0], [.5, .3]], look: [0, .55], noblink: true }); }, { weg: 0 });
+  Z([13, 'Ente'], 'FW.vorn', k => { uhr(k); D.volk(k); jule(k, {}, [-2.0, -8.9], 60); papa(k); H.du(k, [0, -.52, .3], 70, { nah: druecken, arms: { L: F(-.12, .68, .5, 'open'), R: F(-.12, .6, .52, 'open') }, pitch: [[0, 0], [.15, 0], [.5, .3]], look: [0, .55], noblink: true }); }, { weg: 0 });
   Z([13, 'Sonne'], 'FW.wand', k => { uhr(k); H.du(k, AN, 90, { ente: 1, kopf: [[0, 0], [.4, 0], [.9, 28], [1.7, 28], [2.2, 0]] }); }, { weg: [0, .8, 'lin'] });
   Z([13, 'gar'], 'FW.wandnah', k => { uhr(k); H.du(k, AN, 90, { ente: 1, dy: 170, tilt: [[0, 0], [.3, 0], [.9, 5]] }); }, { weg: .5 });
   // ---------- 14 ----------
