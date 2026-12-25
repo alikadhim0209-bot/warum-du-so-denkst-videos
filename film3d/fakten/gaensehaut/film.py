@@ -235,8 +235,32 @@ def armhaare(h, auf, side='L', n=420, seed=2, L=(.010, .016), dick=.00011, farbe
     def bau(f):
         ev = b.evaluated_get(bpy.context.evaluated_depsgraph_get()); m2 = ev.data; k = len(m2.vertices); c = np.empty(k*3, 'f4'); m2.vertices.foreach_get('co', c); c = c.reshape(-1, 3); no = np.empty(k*3, 'f4'); m2.vertices.foreach_get('normal', no); no = no.reshape(-1, 3); P = (c[FI]*bc[..., None]).sum(1); N = (no[FI]*bc[..., None]).sum(1); N /= np.linalg.norm(N, axis=1)[:, None]; pb = h.rig.pose.bones; ax = A((pb[f'wrist.{side}'].head-pb[f'lowerarm01.{side}'].head).normalized()); D = ax+nz*.6; D -= N*(D*N).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]; e = auf(f); s = np.linspace(0, 1, 7)[None, :, None]; an = np.radians(20+58*e)+st*.3; d0 = (D*np.cos(an)[:, None]+N*np.sin(an)[:, None])[:, None]*La[:, None, None]; return P[:, None]+d0*s+(D[:, None]*.25-N[:, None]*.20*(1-.6*e))*La[:, None, None]*s**2
     o = straehnen('armhaare', bau, r[:, None]*np.interp(np.linspace(0, 1, 7), [0, .6, 1], [1, .8, .15])[None], mat('armhaar', farbe, .4)); o.parent = b.parent; o.matrix_world = b.matrix_world.copy(); hh = bpy.app.handlers; fn = hh.frame_change_pre.pop(); hh.frame_change_post.append(fn); return o
+def leichte_haut(h, sss=True):
+    """Rauschknoten der Haut durch ihren Mittelwert ersetzen (Poren kommen aus der gebackenen Karte): spart rund ein Drittel der Rechenzeit"""
+    for m in h.body.data.materials:
+        nt = m.node_tree
+        for n in [n for n in nt.nodes if n.type == 'TEX_NOISE']:
+            for l in list(n.outputs[0].links)+list(n.outputs[1].links):
+                q = l.to_socket; nt.links.remove(l); d = q.default_value if hasattr(q, 'default_value') else None
+                if isinstance(d, float): q.default_value = .5
+            nt.nodes.remove(n)
+        for n in [n for n in nt.nodes if n.type == 'BUMP']:      # Mikrorelief ohne Rauschen ist flach
+            if not n.inputs['Normal'].links and any(l.to_node.type == 'BUMP' for l in n.outputs[0].links): nt.nodes.remove(n)
+        for n in nt.nodes:
+            if n.type == 'BSDF_PRINCIPLED':
+                n.subsurface_method = 'BURLEY'      # Random Walk ist viel langsamer
+                if not sss: n.inputs['Subsurface Weight'].default_value = 0
+def duenner(o, jede=1, k=14, breiter=1.):
+    """macht die Frisur schneller: nur jede zweite Straehne, k statt 45 Punkte, dafuer dicker"""
+    c = o.data; n = len(c.curves); weg = [i for i in range(n) if i % jede]; c.remove_curves(indices=weg) if weg else None; n = len(c.curves); of = np.empty(n+1, 'i4'); c.curve_offset_data.foreach_get('value', of); sz = np.diff(of); neu = np.minimum(sz, k); art = {'FLOAT': ('value', 1), 'FLOAT_VECTOR': ('vector', 3), 'FLOAT_COLOR': ('color', 4), 'FLOAT2': ('vector', 2)}; D = {}
+    q = of[:-1, None]+np.linspace(0, 1, k)[None]*(sz-1)[:, None]; mk = np.arange(k)[None] < neu[:, None]; q = np.where((sz < k)[:, None], of[:-1, None]+np.minimum(np.arange(k)[None], (sz-1)[:, None]), q)[mk]; a = np.floor(q).astype(int); b = np.minimum(a+1, of[-1]-1); w = (q-a)[:, None]; b = np.where(w[:, 0] > 0, b, a)
+    for t_ in c.attributes:
+        if t_.domain == 'POINT' and t_.data_type in art: f, m = art[t_.data_type]; x = np.empty(of[-1]*m, 'f4'); t_.data.foreach_get(f, x); x = x.reshape(-1, m); D[t_.name] = (f, x[a]*(1-w)+x[b]*w)
+    c.resize_curves([int(x) for x in neu])
+    for na, (f, x) in D.items(): c.attributes[na].data.foreach_set(f, (x*(breiter if na == 'radius' else 1)).astype('f4').ravel())
+    c.update_tag(); return o
 def lena(t, seed=2, blinks=True, farbe='#24407e', detail='mid'):
-    import motion as Mo, actors; bpy.app.handlers.frame_change_post.clear(); h = actors.actor('lena', 'drinnen', pose='steht', seed=1, detail=detail, clothes=False); h.hemd = tshirt(h, farbe); h.kh = kopfhoerer(h); return h, Mo, A(actors.eyes(h))
+    import motion as Mo, actors; bpy.app.handlers.frame_change_post.clear(); h = actors.actor('lena', 'drinnen', pose='steht', seed=1, detail=detail, clothes=False); h.hemd = tshirt(h, farbe); h.kh = kopfhoerer(h); [duenner(o) for o in bpy.data.objects if o.name == 'lena_hair']; leichte_haut(h); return h, Mo, A(actors.eyes(h))
 # ================================================================= Hautblock im Schnitt (mm). z = 0 Oberflaeche, Schnitt bei y = 0, Blick aus -y. Haare lehnen nach rechts
 XE = A([-1.95, .55, 3.05]); TH0 = math.radians(47); LB = 3.0; DTH = math.radians(24); HUB = .72; MUSK = (1.62, 1.50, -.42)   # Austritt der Haare, Neigung, Balglaenge, Drehung, Huegel; Muskel: Ansatz am Balg (Tiefe), Versatz oben (x, z)
 DV = A([-math.cos(TH0), 0, -math.sin(TH0)])                            # Richtung Austritt -> Zwiebel
@@ -466,21 +490,21 @@ def note(gr=.02, m=None):
     """Achtelnote"""
     m = m or mat('note', '#ffffff', .3, lack=.5, leucht=.35); a = kugel(.32, (0, 0, 0), m, (1.15, .45, .85), 3); a.rotation_euler = (0, -.35, 0); b = box((.09, .09, 1.5), (.31, 0, .80), m, .03); Q = glattweg([(.33, 0, 1.50), (.48, 0, 1.18), (.80, 0, .98), (.78, 0, .55)], 24); c = netz('fahne', zugV(Q, kreis(8)[None]*A([1, .6])*np.linspace(.13, .02, 24)[:, None, None], (0, 0, 1)).reshape(-1, 3), zugF(24, 8), m); g = gruppe([a, b, c]); g.scale = (gr,)*3; return g
 def arm_szene(auf, P, za=1.36, **k):
-    hh = unterarm(E_MM, auf, P, **{**dict(dick=.11, hub=1.2, felder=1.5, farbe='#d39a4e'), **k}); g = gruppe(hh); g.scale = (E_MM,)*3; g.location = (0, 0, za); return g
+    hh = unterarm(E_MM, auf, P, **{**dict(dick=.11, hub=1.2, felder=1.5, farbe='#d39a4e'), **k}); next(q for q in hh[0].data.materials[0].node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Subsurface Weight'].default_value = .10; g = gruppe(hh); g.scale = (E_MM,)*3; g.location = (0, 0, za); return g
 def lena_hinten(t, seed, emo):
     """Lena unscharf hinter dem Arm"""
-    h, Mo, e = lena(t); h.rig.location.y += .60; h.rig.location.x += .035; h.rig.location.z -= .10; bpy.context.view_layer.update(); return h, Mo, e+A([.035, .60, -.10])
+    h, Mo, e = lena(t); leichte_haut(h, False); H_ = duenner(bpy.data.objects['lena_hair'], 3, 14, 1.75).data; H_.materials.clear(); H_.materials.append(mat('haar_unscharf', '#2b1a12', .38)); h.rig.location.y += .60; h.rig.location.x += .035; h.rig.location.z -= .10; bpy.context.view_layer.update(); return h, Mo, e+A([.035, .60, -.10])
 def s1(t):
     anfang(); an, st, auf = t.wort('Arm'), t.wort('stehen'), t.wort('auf'); studio(s=.35, mitte=(0, .1, 1.42), key=.6, kante=1.7, fuell=.6); h, Mo, e = lena_hinten(t, 2, None); gesichtslicht(tuple(e), .4); P = haut_punkte(260, 5, ph=(-1.15, 1.15)); g = np.random.default_rng(1).uniform(-3, 3, len(P))
-    def au(f, x, ph, i): w = st-4+(x+26)/52*(auf+5-st)+g; return np.array([feder(f, q, 3.2, 11) for q in w])+.05*np.sin(f*1.9+i*2.1)*(.35+.65*(i % 3 == 0))*(1+0*x)
-    arm_szene(au, P); lider_zu(Mo, lambda f: 1-ez(f, an-4, an+2))
+    def au(f, x, ph, i): w = st-4+(x+26)/52*(auf+5-st)+g; return np.array([feder(f, q, 3.2, 11) for q in w])+.05*np.sin(f*1.9+i*2.1)*(.35+.65*(i % 3 == 0))+(1-ez(f, st-10, st-4))*.30*np.maximum(0, np.sin((f+4)/12*2*PI-x*.10))**2     # im Takt der Musik zucken sie schon
+    arm_szene(au, P, L=(10, 15)); lider_zu(Mo, lambda f: 1-ez(f, an-4, an+2))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=2, blinks=False); Mo.emotion(h, 'geniesst', 0); Mo.set_pose(h, 'steht_frei', 0)
         for i, f in enumerate(range(1, an-6, 9)): Mo.set_pose(h, 'steht_frei', f, blend=8, head=((7, 5, 7), (-3, -4, -6))[i % 2])
         Mo.set_pose(h, 'steht_frei', an-6, blend=8, head=(10, 0, 0)); Mo.emotion(h, 'geschockt', an-2, blend=6); Mo.look(h, (0, .05, 1.33), an-5, head=.3)
     for i, (f0, x, s) in enumerate(((-24, .13, 1), (-6, -.11, -1), (13, .145, 1), (30, -.125, -1))):
         n = note(.017+.003*(i % 2)); key(n, 'location', [(f0, (e[0]+x*.75, e[1]-.09, e[2]-.03)), (f0+42, (e[0]+x*1.05, e[1]-.13, e[2]+.21))], 'linear'); key(n, 'rotation_euler', [(f0, (0, -.3*s, 0)), (f0+14, (0, .3*s, 0)), (f0+28, (0, -.3*s, 0)), (f0+42, (0, .3*s, 0))]); g0 = n.scale[0]; key(n, 'scale', [(f0, (0, 0, 0)), (f0+7, (g0,)*3), (f0+34, (g0,)*3), (f0+42, (0, 0, 0))])
-    kamera([(1, (-.014, -.150, 1.388), (.006, .10, 1.374)), (an, (-.010, -.118, 1.382), (0, .1, 1.361)), (t.N, (.012, -.086, 1.3755), (.002, .05, 1.355))], 43, fstop=20, scharf=(0, -.003, 1.362))
+    kamera([(1, (-.014, -.150, 1.388), (.006, .10, 1.383)), (an, (-.010, -.118, 1.380), (0, .1, 1.369)), (t.N, (.012, -.086, 1.3735), (.002, .05, 1.360))], 43, fstop=28, scharf=(0, -.003, 1.362))
 def lider_zu(Mo, zu):
     alt = getattr(Mo, '_face0', None) or Mo._face; Mo._face0 = alt; import _poses as Po
     Po.EMO['geniesst'] = Po._e(puller=.55, ur=.10, inn=.45, up=.15, pa=.08, _keep=.1, _brow=.1); Po.EMO_BODY['geniesst'] = (0,)*12
@@ -496,11 +520,11 @@ def raum(m=(0, 0, 1.45)):
         for j in range(3): x0, z0 = -.62+i*.47, 1.02+j*.44; k = lambda x, z: (x+.32*(z-1.2), 1.045, z-.20*x); netz('sonnenfleck', [k(x0, z0), k(x0+.42, z0), k(x0+.42, z0+.39), k(x0, z0+.39)], [(0, 1, 2, 3)], s, glatt=[False])
 def finger(c): import _poses as Po; return Po._h(c, (8, 12, 14), 10)
 def s2(t):
-    anfang(); ga, ka = t.wort('gar'), t.wort('kalt'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .8); armhaare(h, lambda f: 1.+.06*math.sin(f*1.7), n=420, L=(.011, .017), dick=.00012)
+    anfang(); ga, ka = t.wort('gar'), t.wort('kalt'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .8); armhaare(h, lambda f: 1.+.06*math.sin(f*1.7), n=420, L=(.007, .012), dick=.00011)
     AR = lambda dz, dy=0.: dict(space='chest', at=(-.02, -.30+dy, .005+dz), dir=(-.96, -.05, .22), palm=(.02, 1, -.25), pole=(1., -.25, -.30), still=1, **finger((16, 20, 24, 30)))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=5, blinks=False); Mo.set_pose(h, 'steht_frei', 0, arm_L=AR(-.05)); Mo.set_pose(h, 'steht_frei', 2, blend=9, arm_L=AR(.03, -.02), head=(9, 0, -4)); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (.05, -.40, e[2]-.22), 0, head=.4); Mo.emotion(h, 'geschockt', ga+1, blend=4); Mo.look(h, (.02, -1.5, e[2]), ga, head=.9, blend=4); Mo.set_pose(h, 'achselzucken', ka-3, blend=6, arm_L=AR(.03, -.02), head=(-3, 9, 0))
-    kamera([(1, (.03, e[1]-1.22, e[2]-.02), (.0, e[1], e[2]-.105)), (t.N, (-.02, e[1]-1.02, e[2]-.01), (.0, e[1], e[2]-.090))], 55)
+    kamera([(1, (.03, e[1]-1.22, e[2]-.02), (.0, e[1], e[2]-.105)), (t.N, (-.02, e[1]-1.02, e[2]-.01), (.0, e[1], e[2]-.090))], 61)
 def s3(t):
     anfang(); a, b = t.wort('stecken'), t.wort('schräg'); studio(s=5, mitte=(0, 0, 0)); w = lambda f: .16*math.sin((f-b)*.55)*math.exp(-max(0, f-b)/16)*(f >= b); B = Block(lambda f: A([0, 0, 0.])); B.wank = lambda f: A([.03*math.sin(f*.4), .03*math.sin(f*.4+1)+w(f)*1.3, .03*math.sin(f*.4+2)])
     V = Block(haare=False, muskeln=False, hinten=3.3, hinterhaare=17, seed=9, fasern=260); g = gruppe(V.teile); g.location = (0, -3.3, 0); key(g, 'location', [(a-3, (0, -3.3, 0)), (a+4, (0, -5.0, -2.2)), (a+11, (0, -9.5, -17))], 'rein'); key(g, 'rotation_euler', [(a-3, (0, 0, 0)), (a+11, (.75, 0, 0))], 'rein')
@@ -520,10 +544,10 @@ def s8(t):
     def h(f): g.location = (0, 0, hop(f)); [setattr(o, 'matrix_world', Matrix.Translation((0, 0, hop(f)))@o.matrix_world) for o in au]
     takt(h); kamera([(1, (-3.8, -21.5, 4.2), (.25, 0, 2.0)), (k+6, (-2.8, -20.5, 4.0), (-.1, 0, 2.3)), (gr-3, (-2.2, -18.6, 3.9), (-.15, 0, 2.35)), (gr+5, (-1.7, -20.4, 3.7), (-.2, 0, 2.45)), (t.N, (-1.4, -20., 3.6), (-.2, 0, 2.45))], 60); b_ = zyl(3.55, .30, (-.1, 0, -.17), mat('podest', '#d8f0fc', .35, lack=.5), kante=.08); b_.scale = (1, .55, 1)
 def s9(t):
-    anfang(); r = t.wort('Rest'); studio(s=70, mitte=(0, 0, 0)); P = haut_punkte(330, 5, x=(-105, 105), ph=(-1.15, 1.15), min_d=3.0); unterarm(1., lambda f, x, ph, i: 1+.05*np.sin(f*1.3+i), P, x=(-135, 135), nx=560, nph=170, dick=.13, hub=1.15, L=(10, 14), farbe='#9a662f'); g = np.random.default_rng(3); n = 30000; x = g.uniform(-130, 130, n); ph = g.uniform(-1.6, 1.6, n); W = arm_haut(x, ph); N = np.stack([0*x, np.sin(ph), np.cos(ph)], 1); L = g.uniform(26, 42, n); j = g.normal(0, .16, (n, 3)); los = r-4+(x+62)/110*24+g.uniform(-2.5, 2.5, n)+2*np.sin(ph*5); q = np.linspace(0, 1, 6)[None, :, None]; dr = np.stack([g.uniform(1.5, 4., n), g.normal(0, .5, n)-.5, g.uniform(.1, .7, n)], 1); sp = g.uniform(-.09, .09, n); cl = F_('#6b3f1e')*g.uniform(.65, 1.5, (n, 1))+g.uniform(0, .02, (n, 1)); hx = np.round(x/5+2*np.sin(ph*3)); bu = np.stack([0*x, .25*np.sin(hx*7.1), 0*x], 1)
+    anfang(); r = t.wort('Rest'); studio(s=70, mitte=(0, 0, 0)); P = haut_punkte(330, 5, x=(-105, 105), ph=(-1.15, 1.15), min_d=3.0); unterarm(1., lambda f, x, ph, i: 1+.05*np.sin(f*1.3+i), P, x=(-135, 135), nx=560, nph=170, dick=.13, hub=1.15, L=(10, 14), farbe='#9a662f'); g = np.random.default_rng(3); n = 21000; x = g.uniform(-125, 125, n); ph = g.uniform(-1.6, 1.6, n); W = arm_haut(x, ph); N = np.stack([0*x, np.sin(ph), np.cos(ph)], 1); L = g.uniform(26, 42, n); j = g.normal(0, .16, (n, 3)); los = r-4+(x+62)/110*24+g.uniform(-2.5, 2.5, n)+2*np.sin(ph*5); q = np.linspace(0, 1, 6)[None, :, None]; dr = np.stack([g.uniform(1.5, 4., n), g.normal(0, .5, n)-.5, g.uniform(.1, .7, n)], 1); sp = g.uniform(-.09, .09, n); cl = F_('#6b3f1e')*g.uniform(.65, 1.5, (n, 1))+g.uniform(0, .02, (n, 1)); hx = np.round(x/5+2*np.sin(ph*3)); bu = np.stack([0*x, .25*np.sin(hx*7.1), 0*x], 1)
     def bau(f):
         wi = .10*np.sin(f*.33+x*.055+ph*2)+.05*np.sin(f*.7+x*.12); D = A([1, 0, 0])+j+bu; D[:, 1] += wi; D -= N*(D*N).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]; a = np.radians(30)+wi*.8; s = np.clip(f-los, 0, None); le = np.clip(1-s/11, 0, 1)**.7; T = D*np.cos(a)[:, None]+N*np.sin(a)[:, None]; T[:, 1] += np.sin(sp*s)*1.0; P0 = W+dr*(s+.05*s*s)[:, None]; return P0[:, None]+(T[:, None]*q-N[:, None]*.22*q**2)*(L*le)[:, None, None]
-    c = np.stack([cl*z for z in (.35, .55, .85, 1.1, 1.3, 1.45)], 1).reshape(-1, 3).clip(0, 1); straehnen('fell', bau, np.array([.17, .17, .15, .12, .07, .01]), vmat('armfell', rau=.42, lack=.15), c)
+    c = np.stack([cl*z for z in (.35, .55, .85, 1.1, 1.3, 1.45)], 1).reshape(-1, 3).clip(0, 1); straehnen('fell', bau, np.array([.20, .20, .18, .145, .085, .012]), vmat('armfell', rau=.42, lack=.15), c)
     def kam(x, d): p = A([x, -58, 118])*d; return tuple(p), (x*.9, 1, -6)
     c1, z1 = kam(-20, 1.36); c2, z2 = kam(20, 1.0); cam = kamera([(1, c1, z1), (r, (-14, -74, 138), (-12, 0, -5)), (r+22, (2, -92, 96), (2, 0, -2)), (t.N, (16, -92, 44), (14, 0, 2))], 50)
 def s10(t):
@@ -531,7 +555,7 @@ def s10(t):
     AR = lambda z, o=0.: dict(space='sh', at=(.17+o, -.16, -.40+z), dir=(.25, -.45, -.75), palm=(-.7, .5, -.1), pole=(1, .5, .2), still=1, **finger((34, 40, 44, 48)))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=7, blinks=False); Mo.set_pose(h, 'steht_frei', 0); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (0, -2, e[2]), 0); Mo.set_pose(h, 'steht_frei', pl-2, blend=8, arm_L=AR(.06, .05), arm_R=AR(.06, .05), clav=(0, -13, -4), head=(6, 0, 0)); Mo.emotion(h, 'wuetend', pl, blend=6); Mo.set_pose(h, 'steht_frei', ge-2, blend=7, arm_L=AR(.13, .09), arm_R=AR(.13, .09), clav=(0, -17, -6), head=(10, 0, 0)); Mo.emotion(h, 'wuetend', ge, 1.15, blend=4)
-    sm = mat('schattenwurf', '#6b4630', .95); gr = lambda f: .55*ez(f, 1, 10)+.15*ez(f, pl-2, pl+6)+.42*feder(f, ge-2, 4, 14); O = katze(lambda f: 1., lambda f: .5+.5*ez(f, ge-3, ge+4)+.04*math.sin(f*.8), schatten=sm, dichte=.5, kopfdreh=-32); g = gruppe(O); wf = lambda f: .098+.062*gr(f)
+    sm = mat('schattenwurf', '#6b4630', .95); gr = lambda f: .32+.23*ez(f, 1, 12)+.15*ez(f, pl-2, pl+6)+.42*feder(f, ge-2, 4, 14); O = katze(lambda f: 1., lambda f: .5+.5*ez(f, ge-3, ge+4)+.04*math.sin(f*.8), schatten=sm, dichte=.5, kopfdreh=-32); g = gruppe(O); wf = lambda f: .098+.062*gr(f)
     def ziehen(f): k = wf(f); g.scale = (k, .0004, k); g.location = (.30*k, 1.040, e[2]-.02)
     takt(ziehen); ziehen(1); kamera([(1, (.06, e[1]-1.32, e[2]-.16), (0, e[1], e[2]+.035)), (t.N, (-.03, e[1]-1.16, e[2]-.20), (0, e[1], e[2]+.05))], 46)
 def s11(t):
@@ -540,9 +564,9 @@ def s11(t):
     zl = un-2+11*2.1+1; kn = lambda f: ez(f, zl+4, zl+8)*(1-ez(f, zl+12, t.N-3))
     def au(f, x, ph, i): a = A([feder(f, w, 2.6, 9) for w in wann]); a[L_] = feder(f, zl, 2.2, 9)*(1-1.05*kn(f)); return a+.03*np.sin(f*1.9+i*2.1)
     def zu(f, wi, kk, az): kk = kk.copy(); kk[L_] -= 1.5*kn(f)-.0; return wi, kk, az
-    arm_szene(au, P, L=(10, 12), dick=.125, zusatz=zu, seed=6); lider_zu(Mo, lambda f: 0)
+    arm_szene(au, P, L=(13, 16), dick=.15, zusatz=zu, seed=6); lider_zu(Mo, lambda f: 0)
     with Mo.batch(h): Mo.idle(h, 0, t.N, seed=4, blinks=False); Mo.set_pose(h, 'steht_frei', 0, head=(10, 0, 0)); Mo.emotion(h, 'wuetend', 0, .8); Mo.look(h, (0, .05, 1.33), 0, head=.3); Mo.emotion(h, 'besorgt', z, blend=6); Mo.emotion(h, 'verlegen', int(zl+6), blend=5); Mo.look(h, (.0, -.6, 1.44), int(zl+9), head=.6)
-    kamera([(1, (.010, -.084, 1.3755), (.002, .05, 1.356)), (int(zl+3), (.0, -.080, 1.3745), (.002, .05, 1.357)), (t.N, (-.010, -.104, 1.379), (.004, .08, 1.362))], 43, fstop=20, scharf=(0, -.003, 1.362))
+    kamera([(1, (.010, -.084, 1.3755), (.002, .05, 1.362)), (int(zl+3), (.0, -.080, 1.3725), (.002, .05, 1.363)), (t.N, (-.010, -.104, 1.378), (.004, .08, 1.371))], 43, fstop=32, scharf=(0, -.003, 1.362))
 def s5(t):
     anfang(); wk, ws, wg, al = t.wort('Kälte'), t.wort('Schreck'), t.wort('Gefühle'), t.wort('Alarm'); B, top = glaskoerper(); print({k: v[0].round(2).tolist() for k, v in B.items() if k.split('.')[0] in ('neck01', 'spine01', 'spine05', 'upperarm01', 'lowerarm01', 'wrist', 'head') and not k.endswith('R')}, top)
     studio('#1c86cf', '#8fd2f5', s=4, mitte=(0, 0, top-3)); st = lambda f, a, k: k*math.exp(-max(0, f-a)/4.5)*(f >= a); hirn(A([0, -.12, top-.98]), .92, lambda f: .02+st(f, wk, .30)+st(f, ws, .45)+st(f, wg, .60)+st(f, al, .8)); g = np.random.default_rng(4); Vk, Fk = ico(3); nm = M('nerv', sss_r=.03); kn = mat('wirbel', '#f3ead2', .4, sss=.2, sss_r=.1, lack=.3)
@@ -572,4 +596,4 @@ def s5(t):
     for a, k in ((wk, .8), (ws, 1.05), (wg, 1.35)):
         for j in range(5+int(k*2)):
             w = -1.25+2.5*j/(4+int(k*2)); d = A([math.sin(w), 0, math.cos(w)]); c = A([0, -.3, top-.98]); Q = [c+d*r+A([d[2], 0, -d[0]])*z for r, z in ((1.34, 0), (1.34+.13*k, .07), (1.34+.18*k, -.05), (1.34+.36*k, .02))]; o = netz('blitz', roehre(A(Q), A([.035, .05, .05, .008])*k**.5, 6).reshape(-1, 3), zugF(4, 6), gl); key(o, 'hide_render', [(1, True), (a, False), (a+6, True)], 'ruck')
-    H_ = lerp(B['lowerarm01.L'][0], B['wrist.L'][0], .55); kamera([(1, (.9, -8.6, top-.7), (0, 0, top-1.05)), (wg, (-.5, -8.0, top-.9), (0, 0, top-1.15)), (al, (.1, -10.5, top-1.8), (.25, 0, top-2.1)), (al+9, (1.2, -9.0, 12.9), (1.7, -.3, 12.9)), (t.N, (H_[0]+.3, -6.6, H_[2]+.5), (H_[0], H_[1], H_[2]))], 50)
+    H_ = lerp(B['lowerarm01.L'][0], B['wrist.L'][0], .55); kamera([(1, (.9, -8.6, top-.7), (0, 0, top-1.05)), (wg, (-.5, -8.0, top-.9), (0, 0, top-1.15)), (al, (.1, -10.5, top-1.8), (.25, 0, top-2.1)), (al+9, (1.2, -9.0, 12.9), (1.7, -.3, 12.9)), (t.N, (H_[0]+.3, -6.6, H_[2]+.5), (H_[0]+.15, H_[1], H_[2]))], 50)

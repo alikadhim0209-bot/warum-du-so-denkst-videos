@@ -74,7 +74,8 @@ def emos():
     Po.EMO['fragend'] = Po._e(up=1.0, inn=1.35, wide=.35, puller=.12, pa=.18, _blink=.6, _keep=0, _brow=0); Po.EMO['beruhigt'] = Po._e(up=.75, inn=1.0, puller=.62, pa=.35, rt=.10, _blink=.5, _keep=0, _brow=0)
     for k in ('schlaeft', 'offen', 'schrei', 'wach', 'fragend', 'beruhigt'): Po.EMO_BODY[k] = (0,)*12
 def jonas(pose='steht', detail='mid', hose=True):
-    import motion as Mo, actors; emos(); h = actors.actor('jonas', None, pose=pose, seed=1, detail=detail, clothes=False); m = stoff_mat('pyjama', '#fff1df', '#ef5a3c', .021)
+    import bpy, motion as Mo, actors; emos(); h = actors.actor('jonas', None, pose=pose, seed=1, detail=detail, clothes=False); m = stoff_mat('pyjama', '#fff1df', '#ef5a3c', .021)
+    for n_ in [n_ for q_ in bpy.data.materials if q_.use_nodes for n_ in q_.node_tree.nodes if n_.type == 'BSDF_PRINCIPLED']: n_.subsurface_method = 'BURLEY'      # same look, a sixth faster
     h.kleider = [kleid(h, 'hemd', m, 'hemd')]+([kleid(h, 'hose', m, 'hose')] if hose else []); return h, Mo
 def lider(Mo, zu):
     """eyes really closed by zu(f) 0..1 (from muecke-sechs-nadeln)"""
