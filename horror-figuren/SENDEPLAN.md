@@ -15,8 +15,8 @@ Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant 
 | Fr 01.01. | ✅ Leuchtturm ganz | ✅ Drei Personen | ✅ Der Fotoautomat |
 | Sa 02.01. | ✅ Station vier Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
 | So 03.01. | ✅ Station vier ganz | ✅ Grab zwölf | 🎙 Das vierte Date |
-| Mo 04.01. | ❓ Mama Teil 1 | ❓ Teil 2 | ❓ Teil 3 |
-| Di 05.01. | ❓ Mama ganz | 🎙 Die Besichtigung | 🎙 Er hat meine Schuhe |
+| Mo 04.01. | ✅ Mama Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
+| Di 05.01. | ✅ Mama ganz | 🎙 Die Besichtigung | 🎙 Er hat meine Schuhe |
 | Mi 06.01. | 🎙 Wenn der Regen verstummt | 🎙 An beiden Türen | 🎙 Der Schacht |
 | Do 07.01. | 🎙 Dein Mann teilt seinen Standort | 🎙 Menge: null | Zusammenschnitt 1 (vorhandene Kurzfilme am Stück) |
 | Fr 08.01. | 🎙 Kamera neun (nachtwache) Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
@@ -28,9 +28,9 @@ Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant 
 | Do 14.01. | 🎙 Das Licht auf dem Grund (stausee) Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
 | Fr 15.01. | 🎙 Das Licht auf dem Grund (stausee) ganz | 🎙 Ebene drei | 🎙 Vor einer Stunde (hochsitz) |
 
-**Stand 25.12., 20:20 Uhr:** 29 von 66 Plätzen veröffentlicht oder fest eingeplant. Eingeplant wird erst, wenn ein Film fertig, geprüft und im zentralen Chat geschickt ist.
+**Stand 25.12., 21:05 Uhr:** 33 von 66 Plätzen veröffentlicht oder fest eingeplant. Eingeplant wird erst, wenn ein Film fertig, geprüft und im zentralen Chat geschickt ist.
 **ElevenLabs am 25.12.:** Alle Stimmen für den ganzen Plan sind aufgenommen (rund 32.500 von 131.000 verbraucht).
-**Mama-Film:** nur nach ausdrücklichem Ja des Nutzers. Ohne Ja rücken die späteren Filme nach vorn.
+**Mama-Film:** Ja des Nutzers am 25.12. (Ablegen und Einplanen).
 **Neue Bücher:** Ordner `buecher/`.
 
 ## Neu eingeplant am 25.12. abends (Ja des Nutzers)
@@ -48,16 +48,24 @@ Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant 
 
 Abstand halten: tunnel, nachtwache und stausee haben alle einen falschen freundlichen Helfer; „Menge: null“ ähnelt tunnel, „Standort“ ähnelt stausee.
 
-## Offene Punkte, Stand 25.12. abends
+## Mama-Film, eingeplant 25.12. 21 Uhr
+Datei-Commit ff79f85e63bf4870c548bed7f8292dec730460ac (Zweig claude/langfilm-mama), Titelbild `mama-titelbild-1.jpg`. Vorschaubild Teil 2 bei Sekunde 30, Teil 3 bei Sekunde 106.
+| Eintrag | Termin | id | uuid |
+|---|---|---|---|
+| Teil 1 | 4.1. 10:00 | 485952760 | 4126945503597842050 |
+| Teil 2 | 4.1. 16:00 | 485952838 | -3281228017716149320 |
+| Teil 3 | 4.1. 22:00 | 485953208 | -1529007426229943380 |
+| ganz, YouTube | 5.1. 10:00 | 485952909 | -4407714170651653274 |
+| ganz, TikTok | 5.1. 10:00 | 485952946 | 3719525572743218537 |
 
-**Noch zu tauschen, wartet auf Ja des Nutzers:** gleiche Texte und Zeiten, nur `media` neu. Die ids haben sich beim Verschieben am 25.12. geändert, die uuid bleibt; vor dem Tausch immer frisch nachsehen.
+## Verbesserte Fassungen getauscht, 25.12. 21 Uhr (erledigt)
+Nur das Video ist neu, Texte und Zeiten gleich. Dateigrößen bei Metricool stimmen mit den neuen Fassungen überein.
 | Film | Einträge (id) | uuid | Datei-Commit |
 |---|---|---|---|
-| Sie schläft doch neben dir | 485090845 | 5624980709177575359 | 49e8018cf26abe34d05cdee2b117f7fc605d5e26 |
-| Klassentreffen T1 / T2 / T3 | 485659159 / 485659175 / 485659187 | -7185093814259792253 / 5176085618225857556 / -2018699315858159466 | 58682beba5a2bf0438fd1b01a77541557e57e64e |
-| Klassentreffen ganz YouTube / TikTok | 485057231 / 485057308 | -3233935275537711099 / 9193567429006150724 | wie oben |
-| Station vier T1 / T2 / T3 | 485659197 / 485659209 / 485659221 | -8060239997226105462 / -1069519874565519223 / 2318579970551792753 | wie oben |
-| Station vier ganz YouTube / TikTok | 485060033 / 485060166 | -3484352609457648637 / -6187670989658043852 | wie oben |
+| Sie schläft doch neben dir | 485950447 | 5624980709177575359 | 49e8018cf26abe34d05cdee2b117f7fc605d5e26 |
+| Klassentreffen T1 / T2 / T3 | 485950117 / 485950212 / 485950292 | -7185093814259792253 / 5176085618225857556 / -2018699315858159466 | 58682beba5a2bf0438fd1b01a77541557e57e64e |
+| Klassentreffen ganz YouTube / TikTok | 485950364 / 485950400 | -3233935275537711099 / 9193567429006150724 | wie oben |
+| Station vier T1 / T2 / T3 | 485951099 / 485951171 / 485951298 | -8060239997226105462 / -1069519874565519223 / 2318579970551792753 | wie oben |
+| Station vier ganz YouTube / TikTok | 485951444 / 485951580 | -3484352609457648637 / -6187670989658043852 | wie oben |
 
-**Mama-Film:** Ablegen im öffentlichen Projekt vom Nutzer erlaubt (25.12.), Einplanen noch nicht.
 Fundlisten in `pruefung/`.
