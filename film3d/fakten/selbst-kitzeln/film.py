@@ -120,7 +120,7 @@ def s2(t):          # her own hand (the real arm of the person) strokes, the toe
     Mo.idle(h, 0, N, seed=3, blinks=False); Mo.emotion(h, 'neutral', 0); Mo.look(h, (fx, fy, z0+.20), 0, head=.25); Mo.look(h, (e[0]+.05, -4, e[2]+.02), fa, head=.9); Mo.emotion(h, 'genervt', fa+2)
     Mo.set_pose(h, 'ab', 0)
     for f, q in ((2, 'auf'), (a-2, 'ab'), (a+9, 'auf'), (a+20, 'ab'), (n-2, 'auf'), (n+9, 'ruh')): Mo.set_pose(h, q, f, blend=9)
-    fe = feder(.185); fe.data.transform(Matrix.Translation((.030, 0, 0))); [k.data.foreach_set('co', (np.array([q for v in k.data for q in v.co])+np.tile((.030, 0, 0), len(k.data))).astype('f4')) for k in fe.data.shape_keys.key_blocks]; fe.rotation_mode = 'QUATERNION'; sc = bpy.context.scene; W_ = []
+    fe = feder(.180, daunen=False); fe.data.transform(Matrix.Translation((.022, 0, 0))); [k.data.foreach_set('co', (np.array([q for v in k.data for q in v.co])+np.tile((.022, 0, 0), len(k.data))).astype('f4')) for k in fe.data.shape_keys.key_blocks]; fe.rotation_mode = 'QUATERNION'; sc = bpy.context.scene; W_ = []
     for f in range(1, N+1): sc.frame_set(f); pb = h.rig.pose.bones; M_ = h.rig.matrix_world; W_.append(M_ @ ((pb['finger1-3.L'].tail+pb['finger2-3.L'].tail)/2))
     g0 = np.mean([q.z for q in W_]); alt = W_[0].z
     for f in range(1, N+1):
