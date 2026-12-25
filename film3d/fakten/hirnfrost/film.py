@@ -444,5 +444,5 @@ def s12(t):         # and yet: the big bite again (ends where the first picture 
     studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); from actors import eyes
     z = t.wort('trotzdem'); g = t.wort('großen'); h, Mo = lena(t, 3); stirnrot(h, [(1, 0.)]); o = eistuete(False); e = eyes(h)
     with Mo.batch(h):
-        Mo.set_pose(h, 'eis_ab', 0); Mo.set_pose(h, 'eis_zucken', max(3, z-4), blend=7); Mo.set_pose(h, 'eis_ab', z+15, blend=8); Mo.set_pose(h, 'eis_nah', g, blend=11); Mo.emotion(h, 'grinst', 0); Mo.emotion(h, 'biss_auf', g-1, blend=9); halten(h, Mo, o); Mo.look(h, (.50, e[1]-.62, e[2]-.05), 0, head=.35); Mo.look(h, (e[0]+.12, -1.6, e[2]-.05), g-3)
+        Mo.set_pose(h, 'eis_ab', 0); Mo.set_pose(h, 'eis_zucken', max(3, z-4), blend=7); Mo.set_pose(h, 'eis_ab', z+15, blend=8); Mo.set_pose(h, 'eis_nah', g+6, blend=12); Mo.emotion(h, 'grinst', 0); Mo.emotion(h, 'biss_auf', g+4, blend=12); halten(h, Mo, o); Mo.look(h, (.50, e[1]-.62, e[2]-.05), 0, head=.35); Mo.look(h, (e[0]+.12, -1.6, e[2]-.05), g-3)
     gesichtslicht(e, 1.1, 1); A, B = NAH(e); kamera([(1, (.44, e[1]-.74, e[2]-.05), (-.005, e[1]-.04, e[2]-.075)), (t.N, A, B)], 62)
