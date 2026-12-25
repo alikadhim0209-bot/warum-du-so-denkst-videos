@@ -173,7 +173,7 @@ def s5(t):          # three equal bicycles roll up, 300 on the first one, Karim 
 def s6(t):          # buys one, gives it back, she rings the bell
     r = uebergabe(t); ka, gi, zu = t.wort('kauft'), t.wort('gibt'), t.wort('zurück'); r['wurzel'].location.x = .16; bpy.context.view_layer.update(); x0 = .16; x1 = -.14; g = Vector(r['griffL'])
     ru, e2, Mo = person(t, 'ruth', -.39, .40, 6, 2, licht_=.42); k, e1, _ = person(t, 'karim', .43, .56, -6, 4, licht_=.45); G = lambda x: am_griff((g.x+x, g.y, g.z), (-.15, -1, -.12), pole=(-1, -.15, -.45)); hoch = lambda p: arm(p, (.10, -.45, .80), (-.55, .60, .20), (.6, .5, -1), KNEIF)
-    haltung(k, 0, G(x0), hoch((.47, .04, 1.21)), chest=(4, 0, 0)); haltung(k, gi-3, G(x1), hoch((.45, .08, 1.15)), 14, chest=(13, 0, 14)); rad_folgt(r, k, 'R', gi-4, t.N, t.N)
+    haltung(k, 0, G(x0), hoch((.47, .04, 1.21)), chest=(4, 0, 0)); haltung(k, gi-3, {**G(x1), 'pole': (-.35, .25, -1)}, hoch((.45, .08, 1.15)), 14, chest=(13, 0, 14)); rad_folgt(r, k, 'R', gi-4, t.N, t.N)
     sa = arm((-.335+x1, .040, 1.012), (.10, -1, -.10), (0, -.08, -1), (.7, .7, -.3), AUF); haltung(ru, 0, 'haengt', arm((-.30, .02, 1.12), (.3, -.95, .1), (-.2, .2, 1), (.6, .6, -1), OFFEN), chest=(3, 0, 0)); haltung(ru, zu-5, 'haengt', sa, 9, chest=(9, 0, -3))
     F, E = faecher(5, 15); F.scale = (1.25,)*3; in_hand(F, k, 'L', 1, t.N, 1, (0, 6, 0))
     for i, q in enumerate(E):
