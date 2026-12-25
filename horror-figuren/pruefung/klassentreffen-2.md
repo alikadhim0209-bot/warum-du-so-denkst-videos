@@ -1,0 +1,52 @@
+# klassentreffen: Abnahme nach der Reparatur (Commit 2c6c3e7e)
+
+Kein schwerer Fund mehr. Zeiten in Filmsekunden.
+
+## mittel
+
+- **17.5–19.4 s:** Steffis Einladungskarte steht weiter aufrecht in der Luft über dem Teller, keine Hand hält sie. *Behebung:* Daumen und Finger an den Kartenrand setzen oder die Karte auf den Tisch legen.
+- **105.5–114.9 s:** Das Klassenfoto schwebt aufrecht über dem Tisch, ohne Hand oder Stütze (105.5-110.9 und 112.9-114.9). Darunter sind Tischdecke, Teller und Glasfuß zu sehen. *Behebung:* Finger am Fotorand zeigen oder so eng schneiden, dass nur das Foto im Bild ist.
+- **148.5–151.3 s:** Flur von vorn: Der Boden endet hinter der Gruppe an einer harten geraden Kante, dahinter ist alles schwarz. Felix' Schuhe hängen vor dem Schwarz. *Behebung:* Boden und Wände nach hinten verlängern und dunkel auslaufen lassen.
+- **168.2–169.6 s:** Miriam von hinten: Unter dem Kragen sitzt an der Schulter des gehobenen Arms ein kantiger dunkelblauer Block, der wie ein Loch in der Jacke wirkt. Er verschwindet erst, wenn der Arm sinkt. *Behebung:* Schulter und Kragen dort schließen oder den Arm weniger hoch heben.
+- **208.7–210.3 s:** Miriam von der Seite bei 'Du kannst es lesen': Das Auge ist groß im Bild und fast ganz weiß, von der Iris ist nur ein hauchdünner Rand zu sehen. *Behebung:* Blick weniger weit zur Seite drehen, damit die Iris im Auge sichtbar bleibt.
+- **218.9–220.6 s:** Marcos Ärmel mit Kreide: Das Handgelenk steht zackig neben der Ärmelöffnung, weiße Kreidepunkte liegen auch neben dem Ärmel auf der Jacke und in der Luft. *Behebung:* Handgelenk in den Ärmel schieben und die Kreidepunkte fest auf den Ärmelstoff legen.
+- **230.6–232.1 s:** Dennis packt Marco am Kragen: Das Gesicht ist jetzt in Ordnung, aber an Dennis' Achsel sind wirre schwarze Striche, der Kragenrand ist zackig, und Marcos Arm schnellt in etwa 4 Bildern hoch (231,6 bis 231,8). *Behebung:* Umrisslinien an der Achsel abschalten und Marcos Arm über 8 bis 10 Bilder heben.
+- **254.7–257 s:** Felix am Fenster: Die Augen sind die ganze Einstellung über geschlossen, während das Fenster neben ihm aufschwingt. Die hellen Lider wirken am Handy wie weiße Augen ohne Iris. Danach (257 bis 259,7) sind sie weiter meist zu. *Behebung:* Augen öffnen und zum Fenster blicken lassen, höchstens ein kurzes Blinzeln.
+- **265.5–267.9 s:** Miriams Hand auf der Brust: Am Handgelenk bleiben eine kleine Lücke und eine eckige Schnittkante zum Ärmel. *Behebung:* Ärmel etwas verlängern oder das Handgelenk tiefer in den Ärmel setzen.
+- **300.5–301.6 s:** Miriam bei 'Und wir haben nicht aufgemacht': Das Handgelenk endet als eckige, gezackte Kante neben dem Ärmel, statt darin zu verschwinden. *Behebung:* Gleiche Lösung wie bei 265,5: Ärmel über das Handgelenk ziehen.
+- **327.7–328.6 s:** Schlüssel wird aufgehoben: Die Hand bleibt knapp über dem Boden, der Schlüssel fliegt etwa 6 Bilder lang (328,3 bis 328,55) allein rund eine Handlänge hoch zu den Fingern. Danach hängt er richtig am Ring. *Behebung:* Hand bis auf den Boden absenken und den Schlüssel erst bei Berührung an die Finger hängen, oder die 6 Bilder herausschneiden.
+- **389.5–389.58 s:** Anfang von Teil 3: Die ersten zwei Bilder zeigen noch den leeren Stuhl, dann springt es sofort auf Kai. Das wirkt wie ein Aufblitzen, und als erstes Bild des Videos steht ein Stuhl ohne Zusammenhang. Im ganzen Film ist die Stelle in Ordnung. *Behebung:* Teil 3 bei 389,583 s beginnen lassen (genau auf dem Schnitt) oder etwa 1,5 s früher, damit man den leeren Stuhl sieht, bevor Kai 'Leer.' sagt.
+- **539.4–542 s:** Felix zieht die Tür zu: Eine Hand ist jetzt zu sehen, sie liegt aber oberhalb des Griffs an der Türkante und umfasst ihn nicht. Ab etwa 541,8 löst sie sich beim Schließen vom Griff und wirkt als kleiner heller Stummel mit ausgefranstem Rand vor dem dunklen Pullover, der Unterarm ist nicht erkennbar. *Behebung:* Hand etwa eine Handbreit tiefer um den Griff schließen und mit der Tür mitführen, oder bei etwa 541,75 auf die geschlossene Tür schneiden.
+- **545.1–547.4 s:** Steffi ruft an der Tür: Die Untertitel 'Felix!', 'Mach auf!' und 'Bitte!' liegen auf ihrem Kinn und Mund. Bei 'Mach auf!' (546,1) ist der Mund fast ganz verdeckt. Das verstößt gegen die FILMREGELN. *Behebung:* Untertitel in dieser Einstellung etwa 200 Bildpunkte tiefer auf den grünen Pullover setzen.
+
+## klein
+
+- **7.3–10.7 s:** Teil 1: Die Marke TEIL 1 sitzt sehr dicht über dem Filmtitel KLASSENTREFFEN. Beides bleibt lesbar und überdeckt sich nicht. *Behebung:* Marke etwas höher setzen oder während des Titels ausblenden.
+- **16–17.4 s:** Steffis Karte ist jetzt in der Hand, aber der Daumen steht ab und die Finger berühren nur den Rand. *Behebung:* Daumen auf die Karte drücken.
+- **35.1–35.9 s:** Miriam im Profil: Beim runden Mund sind für wenige Bilder ein hautfarbener Fleck zwischen den Lippen und eine schwarze Raute auf der Wange zu sehen. *Behebung:* Runde Mundform im Profil abschwächen.
+- **71.2–71.8 s:** Miriam im Profil: Die Iris ist nur ein schmaler Streifen, das Auge wirkt fast weiß. *Behebung:* Blick etwas zur Kamera drehen.
+- **74.2–75.9 s:** Das Loch in Dennis' Achsel ist zu, es bleibt aber eine schüsselförmige Falte mit schwarzbrauner Sichel. *Behebung:* Falte glätten oder Schatten dort aufhellen.
+- **86–87.9 s:** Das lose Fingerstück ist weg. An Fingern und Daumen bleiben harte schwarze Flecken, und die Hand ist deutlich blasser als Dennis' Haut. *Behebung:* Hautton angleichen und Schattenflecken entfernen.
+- **100–100.7 s:** Miriams Faust schließt sich neben dem Glas, dann rutscht das Glas in etwa vier Bildern hinein. *Behebung:* Hand erst am Stiel schließen.
+- **101.8–102 s:** Für ein Bild sticht eine Fotoecke durch den Teller, und das Foto bewegt sich schon, bevor die Hand es berührt. *Behebung:* Foto erst bei Berührung bewegen und etwas höher führen.
+- **117.8–118.1 s:** Steffis Hand schießt in 3 bis 4 Bildern ins Bild. *Behebung:* Bewegung auf etwa 8 Bilder strecken.
+- **122.2–122.5 s:** Am unteren Bildrand rutscht ein Streifen des Fotos ohne Hand vorbei, deutlich unauffälliger als vorher. *Behebung:* Foto in dieser Einstellung ausblenden.
+- **133.7–133.9 s:** Marcos Hand ist im ersten Bild der Einstellung zu sehen und zwei Bilder später weg. *Behebung:* Einstellung zwei bis drei Bilder später beginnen.
+- **145–145.4 s:** Schwarzer Streifen am unteren Bildrand, wo der Flurboden endet. *Behebung:* Boden nach vorn verlängern.
+- **167.6–168 s:** Miriams Finger zeigt auf den Haken statt auf das Namensschild. *Behebung:* Zeigeziel auf das Schild setzen.
+- **187–187.65 s:** Vera im Profil bei 'mit uns': Der Mund verformt sich für einige Bilder (187.12 und 187.5-187.6). Die Lippen reißen auseinander, dazwischen liegen ein hautfarbener Fleck und ein schwarzes Loch, daneben ein schwarzer Punkt auf der Wange. *Behebung:* Mundöffnung und runde Mundform im Profil deutlich abschwächen.
+- **191.5–192.85 s:** Kurz nach dem Abschnitt, Schranktür: Die Hand liegt neben und über dem Knauf statt darauf. Ab 192.4 sind zwei Fingerkuppen als lose Punkte jenseits der Türkante zu sehen. Dazu kommt ein schwarzer Fleck in der Achsel. *Behebung:* Hand auf den Knauf setzen und die Finger sichtbar um die Türkante legen.
+- **192.4–192.9 s:** Dennis öffnet den Schrank: Die Hand steckt in der Türkante, zwei Fingerspitzen stehen wie lose Stücke auf der anderen Seite. Der Griff selbst passt jetzt. *Behebung:* Hand etwas vor die Türkante setzen oder 10 Bilder früher schneiden.
+- **254–376 s:** Miriams Zopf sticht durch den Kragen, darüber schwebt ein loses Haarstück (gesehen bei 254, 266, 292, 300, 330, 355, 362 und 375,8). *Behebung:* Oberen Teil des Zopfs vor den Kragen legen oder das lose Stück ausblenden.
+- **280.2–281.6 s:** Kai weint, von der Seite groß im Bild: Die Iris ist nur ein schmaler Streifen am Rand, das Auge wirkt fast ganz weiß. *Behebung:* Blick etwas zur Kamera zurückdrehen.
+- **332–334 s:** Treppe: Marcos Hosenbeine sind ab dem Knie mit harter Kante tiefschwarz, die Taschenlampe liegt in offener Hand und ihr Glas ist dunkel. *Behebung:* Etwas Licht auf die Beine, Finger um die Lampe schließen, Glas leuchten lassen.
+- **342–343.4 s:** Kellergang: Kai hat hinten ein tiefschwarzes Gesicht mit leuchtend orangem Bart, unten rechts ragt ein schwarzer Klumpen ins Bild. *Behebung:* Schwaches Licht auf Kais Gesicht, Bart abdunkeln, den Gegenstand am Rand entfernen.
+- **346.5–347.8 s:** Gruppe vor dem Schrank: Kais Unterarm steckt in Miriams Rücken und Schulter (346,7 und 347,8). *Behebung:* Kai einen halben Schritt nach links stellen.
+- **381–382.9 s:** Tür am Ende: Die Figuren stehen jetzt getrennt, aber Dennis' Gesicht ist fast schwarz, nur die Augen blitzen. *Behebung:* Etwas mehr Licht auf die hintere Reihe.
+- **394.3–394.5 s:** Veras Hände schießen in etwa drei Bildern von unten ins Bild, es wirkt wie ein Zucken. *Behebung:* Bewegung auf 8 bis 10 Bilder strecken.
+- **416.4–420.3 s:** Miriam nah: Am Ansatz des Zopfs auf der Schulter steht ein kleines Haarstück abgetrennt über der Jacke. Auch bei 434 bis 435,5 und 523 bis 526,7. *Behebung:* Zopfansatz einmal an der Figur vor den Kragen schieben, gilt dann für alle Stellen.
+- **432–448.5 s:** Dennis nah: Am Hemdkragen endet der Hals in einer gezackten Hautkante (deutlich bei 433 und 446 bis 448). *Behebung:* Halskante glätten oder unter den Kragen schieben.
+- **457.4–459.4 s:** Heruntergefallene Lampe: Das Lampenglas bleibt dunkel, obwohl sie einen hellen Fleck wirft. Der Fleck beginnt deutlich neben der Lampe, ab etwa 459 ist kein Licht mehr zu sehen. *Behebung:* Lampenglas leuchten lassen und das Licht direkt an der Lampe beginnen lassen.
+- **464.8–466.2 s:** Steffi schlägt die Hände vor den Mund: Die Finger beider Hände laufen in der Mitte ineinander, eine Fingerspitze steckt scheinbar im Mund, und die Lippen bleiben zwischen den Fingern sichtbar. *Behebung:* Hände etwas weiter vor das Gesicht und auseinander setzen, sodass die Finger den Mund ganz abdecken und sich nicht kreuzen.
+- **505–505.5 s:** Rückblende: Kais Hand kommt direkt hinter Felix' Hals und Kinn hervor, in fast gleicher Hautfarbe. Für etwa eine halbe Sekunde sieht es aus, als wüchsen Finger aus Felix' Hals. *Behebung:* Rückblende etwa 0,5 s später beginnen lassen oder Kais Arm weiter nach rechts versetzen.
+- **549.5–551 s:** Felix im Kellergang: gezackte schwarze Flecken am Oberarm links im Bild, sieht nach zerrissenem Stoff aus. *Behebung:* Schatten am Ärmel weicher machen oder aufhellen.
