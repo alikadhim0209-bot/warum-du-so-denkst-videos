@@ -33,6 +33,10 @@ def person(t, name, x, y, dr=0., seed=1, licht_=.8, amount=1.):
     if licht_: gesichtslicht(e, licht_)
     return h, e, Mo
 FAUST = dict(curl=(56, 60, 64, 68), thumb=(14, 20, 22), thumb_in=30, joints=(.75, 1.3, .8), spread=0); AUF = dict(curl=(10, 10, 12, 15), thumb=(4, 6, 8), thumb_in=4, joints=(1, 1.1, .8), spread=2.); OFFEN = dict(curl=(9, 13, 17, 22), thumb=(4, 6, 8), thumb_in=0, joints=(1, 1.2, .8), spread=3.)
+AUFLEGEN = dict(curl=(17, 18, 20, 24), thumb=(6, 8, 10), thumb_in=8, joints=(.55, 1.3, .9), spread=.8)
+def am_sattel(x=0., z=0., s='R'):
+    """palm rests on the saddle, fingers hang softly over the near edge; x = place of the bicycle, z = lift"""
+    X = -1 if s == 'R' else 1; return arm((-.372+x, .078, 1.009+z), (-.06*X, -1, -.05), (0, -.05, -1), (.6*X, .6, -.45), AUFLEGEN)
 LOCKER = dict(curl=(24, 28, 34, 40), thumb=(4, 8, 8), thumb_in=14, joints=(.8, 1.05, .7), spread=0)
 KNEIF = dict(curl=(40, 44, 50, 54), thumb=(16, 18, 18), thumb_in=30, joints=(.8, 1.05, .7), spread=0)
 def arm(p, dir, palm, pole, finger): return dict(ziel=Vector(p), dir=dir, palm=palm, pole=pole, finger=finger)
@@ -45,7 +49,7 @@ def zeigt_an(q, s, gier=0., finger=None):
     a = zeigt((0, 0, 0), s, gier, finger); f = Vector(a['dir']).normalized(); n = Vector(a['palm']); n = (n-f*n.dot(f)).normalized(); a['ziel'] = Vector(q)-f*.142-n*.055; return a
 def am_griff(g, vor=(0, -1, -.12), palm=(0, -.12, -1), pole=(.5, 1, -.6)):
     """fist round a handlebar grip with centre g; vor = direction of the fingers"""
-    d, q = Vector(vor).normalized(), Vector(palm).normalized(); return arm(Vector(g)-q*.030-d*.030, vor, palm, pole, FAUST)
+    d, q = Vector(vor).normalized(), Vector(palm).normalized(); return arm(Vector(g)-q*.036-d*.078, vor, palm, pole, FAUST)
 def haltung(h, f, R='haengt', L='haengt', blend=10, name='steht', **k):
     """pose at frame f: hands go to world points (arm(...)) or keep a named hand"""
     import motion as Mo; M = h.rig.matrix_world.inverted(); r3 = M.to_3x3(); S = {}
@@ -124,8 +128,8 @@ KA = (.045, 0, 1.035); BR = 1.0                                                 
 def karim_am_rad(t, y=.40, x=-.09, **k): return person(t, 'karim', x, y, 0, 4, **k)
 def s1(t):          # he pats the saddle, price at the handlebar, the name tag gives him away
     platz(); r = fahrrad(); vk, gar, geh = t.wort('verkauft'), t.wort('gar'), t.wort('gehört'); p = pappschild('500 €', w=.34, h=.20); p.location = (.335, -.052, 1.036); pendeln(p, t.N, 11, .40, 45)
-    h, e, Mo = karim_am_rad(t); sa = Vector((-.325, 0, .985)); L = am_griff(r['griffL']); auf = lambda z, x=0: arm(sa+Vector((x, .035, z)), (-.10, -1, -.10), (0, -.08, -1), (-.7, .6, -.3), AUF)
-    haltung(h, 0, auf(.11), L, chest=(9, 0, 0)); haltung(h, 3, auf(.030), L, 4, chest=(11, 0, 0)); haltung(h, 11, auf(.10), L, 4, chest=(9, 0, 0)); haltung(h, 17, auf(.030), L, 4, chest=(11, 0, 0))
+    h, e, Mo = karim_am_rad(t); sa = Vector((-.325, 0, .985)); L = am_griff(r['griffL']); auf = lambda z: am_sattel(0, z)
+    haltung(h, 0, auf(.055), L, chest=(9, 0, 0)); haltung(h, 3, auf(0), L, 4, chest=(11, 0, 0)); haltung(h, 11, auf(.050), L, 4, chest=(9, 0, 0)); haltung(h, 17, auf(0), L, 4, chest=(11, 0, 0))
     haltung(h, geh+2, arm((-.262, -.066, .868), (.35, -.55, -.80), (.10, .95, -.45), (-.8, .5, .2), AUF), L, 7, chest=(23, 0, 4))
     Mo.emotion(h, 'strahlt', 0, 1.35); Mo.look(h, (.05, -3, 1.5), 0); Mo.emotion(h, 'geschockt', gar+1, 1.2, blend=4); Mo.look(h, (-.27, -.05, .87), gar, head=.7)
     g = schildchen(); g.scale = (1.15,)*3; g.location = (-.262, -.030, .905); g.rotation_euler.z = math.radians(178)
@@ -136,7 +140,7 @@ def uebergabe(t):
     platz(None); r = fahrrad(staender=False); return r
 def s2(t):          # Ruth pushes the bicycle over, wants her fee
     r = uebergabe(t); gl, ge = t.wort('geliehen'), t.wort('Gebühr'); r['wurzel'].location.x = -.10; bpy.context.view_layer.update(); x1 = .16
-    ru, e2, Mo = person(t, 'ruth', -.39, .40, 6, 2, licht_=.42); k, e1, _ = person(t, 'karim', .43, .56, -6, 4, licht_=.45); sa = lambda x: arm((-.335+x, .040, 1.012), (.10, -1, -.10), (0, -.08, -1), (.7, .7, -.3), AUF)
+    ru, e2, Mo = person(t, 'ruth', -.39, .40, 6, 2, licht_=.42); k, e1, _ = person(t, 'karim', .43, .56, -6, 4, licht_=.45); sa = lambda x: am_sattel(x, 0, 'L')
     reib = zeigt((-.52, .04, 1.21), 'R')
     haltung(ru, 0, 'haengt', sa(-.10), chest=(8, 0, 3)); haltung(ru, 2, 'haengt', sa(x1), 15, chest=(12, 0, -4)); haltung(ru, ge-9, reib, sa(x1), 8, chest=(5, 0, 0))
     g = Vector(r['griffL']); ziel = am_griff((g.x+x1, g.y, g.z), (-.15, -1, -.12), pole=(-1, -.15, -.45)); haltung(k, 0, arm((.27, .20, 1.18), (-.3, -.9, .2), (0, -.3, -1), (-.6, .4, -1), OFFEN), 'haengt', chest=(5, 0, 0)); haltung(k, gl-4, ziel, 'haengt', 8, chest=(8, 0, 4))
@@ -181,7 +185,7 @@ def s6(t):          # buys one, gives it back, she rings the bell
     r = uebergabe(t); ka, gi, zu = t.wort('kauft'), t.wort('gibt'), t.wort('zurück'); r['wurzel'].location.x = .16; bpy.context.view_layer.update(); x0 = .16; x1 = -.14; g = Vector(r['griffL'])
     ru, e2, Mo = person(t, 'ruth', -.39, .40, 6, 2, licht_=.42); k, e1, _ = person(t, 'karim', .43, .56, -6, 4, licht_=.45); G = lambda x: am_griff((g.x+x, g.y, g.z), (-.15, -1, -.12), pole=(-1, -.15, -.45)); hoch = lambda p: zeigt(p, 'L')
     haltung(k, 0, G(x0), hoch((.52, .20, 1.17)), chest=(4, 0, 0)); haltung(k, gi-3, {**G(x1), 'pole': (-.35, .25, -1)}, hoch((.50, .20, 1.14)), 14, chest=(13, 0, 14)); rad_folgt(r, k, 'R', gi-4, t.N, t.N)
-    sa = arm((-.335+x1, .040, 1.012), (.10, -1, -.10), (0, -.08, -1), (.7, .7, -.3), AUF); haltung(ru, 0, 'haengt', arm((-.30, .02, 1.12), (.3, -.95, .1), (-.2, .2, 1), (.6, .6, -1), OFFEN), chest=(3, 0, 0)); haltung(ru, zu-5, 'haengt', sa, 9, chest=(9, 0, -3))
+    sa = am_sattel(x1, 0, 'L'); haltung(ru, 0, 'haengt', arm((-.30, .02, 1.12), (.3, -.95, .1), (-.2, .2, 1), (.6, .6, -1), OFFEN), chest=(3, 0, 0)); haltung(ru, zu-5, 'haengt', sa, 9, chest=(9, 0, -3))
     F, E = faecher(5, 15); F.scale = (1.25,)*3; in_hand(F, k, 'L', 1, t.N, 1, (0, 6, 0), a=SCHEIN)
     for i, q in enumerate(E):
         a = math.radians((i-2)*15)
@@ -323,7 +327,7 @@ def s13(t):         # today it is a collector's piece
     platz(); r = fahrrad(); he, sa_ = t.wort('heute'), t.wort('Sammlerstück'); au = t.wort('ausgerechnet'); p = pappschild('500 €', '50.000 €', w=.34, h=.20); p.location = (.335, -.052, 1.036); f1 = he-1
     for f in range(1, t.N+1): u = ez((f-f1)/8); a = 180*u+(28*math.exp(-(f-f1-8)/7)*math.sin((f-f1-8)*.7) if f > f1+8 else 0); q = 4*math.sin(f*.36)*(1-u)+7*u*math.exp(-max(0, f-f1-8)/22)*math.cos((f-f1)*.42)+3.*u*math.sin(f*.40); p.rotation_euler = (0, math.radians(q), math.radians(a)); p.keyframe_insert('rotation_euler', frame=f)
     s = schleife(); s.scale = (1.25,)*3; s.location = (.335, -.030, 1.062); pendeln(s, t.N, 2.5, .3, 300)
-    k, e, Mo = karim_am_rad(t, licht_=.5); ru, e2, _ = person(t, 'ruth', .47, .50, -12, 2, licht_=.32); L = am_griff(r['griffL']); R = arm((-.325, .035, 1.015), (-.10, -1, -.10), (0, -.08, -1), (-.7, .6, -.3), AUF); haltung(k, 0, R, L, chest=(9, 0, 0)); haltung(k, he+6, R, L, 8, chest=(15, 0, 0)); haltung(k, sa_+10, R, L, 10, chest=(6, 0, 0))
+    k, e, Mo = karim_am_rad(t, licht_=.5); ru, e2, _ = person(t, 'ruth', .47, .50, -12, 2, licht_=.32); L = am_griff(r['griffL']); R = am_sattel(); haltung(k, 0, R, L, chest=(9, 0, 0)); haltung(k, he+6, R, L, 8, chest=(15, 0, 0)); haltung(k, sa_+10, R, L, 10, chest=(6, 0, 0))
     will = lambda z: arm((.27, .06, 1.27+z), (-.62, -.75, .10), (-.05, .10, 1), (-.5, .5, -1), OFFEN); haltung(ru, 0, will(0), 'haengt', chest=(4, 0, 0))
     for i, f in enumerate((au+2, au+9, au+16, au+23)): haltung(ru, f, will(.035 if i % 2 == 0 else -.01), 'haengt', 5, chest=(4, 0, 0))
     b = sa_+3; gl = Vector((.375, -.105, 1.135)); kl = lambda z: arm(gl+Vector((.045, .055, .012+z)), (-.62, -.62, -.42), (-.25, .10, -1), (-.45, .2, -1), dict(curl=(26, 60, 66, 70), thumb=(10, 14, 16), thumb_in=20, joints=(.9, 1.2, .8), spread=0)); haltung(ru, b-13, kl(.05), 'haengt', 9, chest=(11, 0, 5)); haltung(ru, b-3, kl(.006), 'haengt', 3, chest=(11, 0, 5)); haltung(ru, b+2, kl(.045), 'haengt', 4, chest=(11, 0, 5)); klingeln(r, b)
