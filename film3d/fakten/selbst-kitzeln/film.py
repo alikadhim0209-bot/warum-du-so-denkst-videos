@@ -63,10 +63,12 @@ def biegen(o, f, grad, seite=0.):
         x = max(-80, min(80, x))
         for g in WINKEL:
             if g: k = K[f'{nm}{g}']; k.value = max(0, 1-abs(x-g)/40); k.keyframe_insert('value', frame=f)
-def streichhand(wer='mann', aermel='#24407c', seite='R', L=.185, seed=2):
+GRIFF = dict(ziel={1: (.002, -.0080, -.002), 2: (-.003, .0080, .002)}, gelenk=(.140, -.010, .070), dir=(-1, .12, -.55), palm=(-.50, -.20, -1), curl={3: (0, 30, 44, 28), 4: (0, 40, 52, 32), 5: (0, 46, 56, 34)})
+def streichhand(wer='mann', aermel='#24407c', seite='R', L=.160, seed=2, griff=.028):
     """hand that holds the feather; the group origin is the grip point, feather points to -X, hand comes from +X with the palm down"""
-    import props_hand as ph; vor = set(bpy.data.objects); fe = feder(L); fe.location = (.022, 0, 0); sg = 1 if seite == 'R' else -1
-    ph.hand({1: (.004, -.0075*sg, -.0015), 2: (-.004, .0075*sg, .0025), 3: (.004, .010*sg, -.004)}, (.118, .012*sg, .030), (-1, -.05*sg, -.22), (-.18, .10*sg, -1), side=seite, curl={4: (0, 46, 62, 36), 5: (0, 52, 66, 38)}, who=wer, sleeve=aermel, seed=seed, skin_kw=dict(res=1024, brightness=1.02, tone='light'))
+    import props_hand as ph; vor = set(bpy.data.objects); fe = feder(L, daunen=False); fe.location = (griff, 0, 0); fe['griff'] = griff; sg = 1 if seite == 'R' else -1
+    q = GRIFF; my = lambda v: (v[0], v[1]*sg, v[2])
+    ph.hand({k: my(v) for k, v in q['ziel'].items()}, my(q['gelenk']), my(q['dir']), my(q['palm']), side=seite, curl=q['curl'], who=wer, sleeve=aermel, seed=seed, skin_kw=dict(res=1024, brightness=1.02, tone='light'))
     bpy.context.view_layer.update(); g = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'streichhand'); g.rotation_mode = 'QUATERNION'; return g, fe
 def ausrichten(richtung, oben=(0, 0, 1), roll=0.):
     """rotation that turns -X to `richtung` and keeps the flat side towards the camera"""
@@ -78,7 +80,7 @@ def streichen(g, fe, at, weg, N, arm=(.62, -.40, -.52), s0=.62, druck=64, nach=6
         x, z = weg(f); p, n = at(x, z); p = p or (last[0] if last else Vector((x, 0, z))); n = n or Vector((0, -1, 0)); last = (p, n); P.append((p, n))
     Ps = [sum((P[min(N-1, max(0, i+j))][0] for j in range(-3, 4)), Vector())/7 for i in range(N)]
     for f in range(1, N+1):
-        p = P[f-1][0].copy(); p.y = min(p.y, Ps[f-1].y); h = hub(f) if hub else 0.; vz = (weg(min(N, f+1))[1]-weg(max(1, f-1))[1])/2/s*1000; v += (vz-v)*.45; q = p+Vector((0, -.0015*s-h, 0)); g.location = q+a*(s0*L-.022)*s; g.rotation_quaternion = ausrichten(-a, roll=roll); g.scale = (s,)*3
+        p = P[f-1][0].copy(); p.y = min(p.y, Ps[f-1].y); h = hub(f) if hub else 0.; vz = (weg(min(N, f+1))[1]-weg(max(1, f-1))[1])/2/s*1000; v += (vz-v)*.45; q = p+Vector((0, -.0015*s-h, 0)); g.location = q+a*(s0*L-fe.get('griff', .022))*s; g.rotation_quaternion = ausrichten(-a, roll=roll); g.scale = (s,)*3
         if extra: extra(f, g)
         for w in ('location', 'rotation_quaternion', 'scale'): g.keyframe_insert(w, frame=f)
         biegen(fe, f, druck*max(0, 1-h/(.02*s))+3*math.sin(f*.5), -nach*max(-9, min(9, v)))
@@ -215,10 +217,19 @@ def s5(t):          # the knob turns the feeling down
     kopflicht(); H = kopf(); P = leitung(); N = t.N; d = t.wort('dreht'); l = t.wort('leiser'); ort = (7.35, -1.0, 5.4); x = bahn([(d-1, (1,)), (l+6, (.08,))]); drehregler(ort, [(1, 1), (d-1, 1), (l+6, .08), (N, .08)], .82)
     u0 = .775; punkte(P, 24, 60, N, lambda f, u: .30 if u < u0 else .30*max(.0, float(x(f)[0]))+.07, ROT()); glut(H, 'tast', [(1, .85), (d, .85), (l+6, .10), (N, .08)])
     kamera([(1, (.30, -2.75, .62), (.75, 0, .60)), (d, (.52, -2.65, .66), (.745, 0, .61)), (N+4, (1.10, -2.45, .70), (.735, 0, .60))], 58)
+KRABBEL = dict(ziel={2: (.002, 0, -.026), 3: (-.010, 0, -.006), 4: (-.004, 0, .014), 5: (.016, 0, .031)}, gelenk=(.140, -.075, -.030), dir=(-1, .40, .15), palm=(-.40, 1, 0), curl={1: (.0, 10, 14, 10)})
 def krabbelhand():
     """a stranger's hand: four finger tips ready to scratch; returns (group, human). Tips near the origin, hand comes from +X below"""
-    import props_hand as ph; vor = set(bpy.data.objects); h = ph.hand({3: (-.004, 0, .004)}, (.122, -.062, -.030), (-1, .16, .16), (-.25, 1, 0), side='R', curl={1: (10, 5, 14, 10), 2: (4, 26, 36, 22), 4: (-3, 30, 40, 24), 5: (-8, 32, 40, 24)}, who='mann', sleeve='#24407c', seed=7, skin_kw=dict(res=1024, brightness=1.02, tone='light'))
+    import props_hand as ph; vor = set(bpy.data.objects); q = KRABBEL; h = ph.hand(q['ziel'], q['gelenk'], q['dir'], q['palm'], side='R', curl=q['curl'], who='mann', sleeve='#24407c', seed=7, skin_kw=dict(res=1024, brightness=1.02, tone='light'))
     bpy.context.view_layer.update(); return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'krabbelhand'), h
+def auflegen(g, h, F, N, s, tief=.0012):
+    """moves the hand in every frame along Y so that its deepest point sits `tief` in the soft skin: no finger in the foot, no gap"""
+    from mathutils.bvhtree import BVHTree; sc = bpy.context.scene; Y = []
+    def netz(o): dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg); me = ev.to_mesh(); M_ = o.matrix_world.copy(); V = [M_ @ v.co for v in me.vertices]; P = [tuple(p.vertices) for p in me.polygons]; ev.to_mesh_clear(); return V, P
+    for f in range(1, N+1):
+        sc.frame_set(f); bv = BVHTree.FromPolygons(*netz(F['body'])); t = [v.y-p.y for v in netz(h.body)[0] for p in (bv.ray_cast(Vector((v.x, v.y-6, v.z)), Vector((0, 1, 0)))[0],) if p]; Y.append(max(t) if t else 0.)
+    K = np.convolve(np.pad(np.array(Y), 1, mode='edge'), (.25, .5, .25), 'valid'); print('auflegen mm vorher', round(min(Y)/s*1000, 1), round(max(Y)/s*1000, 1))
+    for f in range(1, N+1): sc.frame_set(f); g.location.y -= max(K[f-1], Y[f-1])-tief*s; g.keyframe_insert('location', frame=f)
 def krallen(h, side='R'):
     """function set(f, {finger: angle}) that curls fingers (radians per joint) on top of the solved pose"""
     B = h.rig.data.bones; j = lambda n: Vector(B[n+'.'+side].head_local); a = (j('finger5-1')-j('finger2-1')).normalized(); q0 = {}
@@ -228,11 +239,11 @@ def krallen(h, side='R'):
         for (k, i), (pb, q, x) in q0.items(): pb.rotation_quaternion = q @ Quaternion(x, w.get(k, 0)*(1. if i == 1 else 1.15 if i == 2 else .7)*(1 if side == 'L' else -1)); pb.keyframe_insert('rotation_quaternion', frame=f)
     return setze
 def s6(t):          # strange fingers: no prediction, full power
-    N = t.N; H, F, at, P = kopf_und_fuss(t); v = t.wort('voll'); fr = t.wort('Fremde'); g, h = krabbelhand(); setz = krallen(h); s = 9.4; weg = bahn([(1, (.012, .120)), (12, (.004, .150)), (24, (.010, .125)), (36, (.002, .155)), (48, (.010, .130)), (N+8, (.004, .150))])
+    N = t.N; H, F, at, P = kopf_und_fuss(t); v = t.wort('voll'); fr = t.wort('Fremde'); g, h = krabbelhand(); setz = krallen(h); s = 9.4; weg = bahn([(1, (.022, .120)), (12, (.014, .146)), (24, (.020, .125)), (36, (.013, .148)), (48, (.020, .130)), (N+8, (.014, .146))])
     for f in range(1, N+1):
         x, z = weg(f); p, n = at(x, z); g.location = p+Vector((0, -.004*s, 0)); g.scale = (s,)*3; g.rotation_euler = (0, .10*math.sin(f*.5), 0); [g.keyframe_insert(w, frame=f) for w in ('location', 'scale', 'rotation_euler')]
-        setz(f, {k: .20*math.sin(f*1.15+k*1.4)-.02 for k in range(2, 6)})
-    zappeln(F, [(1, (.1, .1)), (5, (.4, .2)), (10, (-.3, .5)), (v-2, (.2, .2))]+welle(v-1, -.85, 1., 1)+[(v+9, (-.85, 1.)), (v+14, (.95, .1)), (v+20, (-.85, 1)), (N+3, (.8, .2))], N, ruck=((3, .5), (v, .9), (v+12, -1)))
+        setz(f, {k: .13*math.sin(f*1.15+k*1.4)-.11 for k in range(2, 6)})
+    zappeln(F, [(1, (.1, .1)), (5, (.4, .2)), (10, (-.3, .5)), (v-2, (.2, .2))]+welle(v-1, -.85, 1., 1)+[(v+9, (-.85, 1.)), (v+14, (.95, .1)), (v+20, (-.85, 1)), (N+3, (.8, .2))], N, ruck=((3, .5), (v, .9), (v+12, -1))); auflegen(g, h, F, N, s)
     at_ = pfad(P); vorn = bahn([(4, (.0,)), (v+1, (1.08,))]); punkte(P, 30, 26, N, lambda f, u: .52 if u < float(vorn(f)[0]) else 0, ROT()); drehregler((7.35, -1.0, 5.4), [(1, 1), (N, 1)], .82); glut(H, 'tast', [(1, 0), (v-1, 0), (v+3, 1), (v+8, .6), (v+13, 1), (v+19, .6), (N, .95)])
     kamera([(1, (.55, -5.2, -2.20), (.42, 0, -2.25)), (9, (.55, -5.4, -2.12), (.45, 0, -2.16)), (v+5, (.58, -7.0, -1.02), (.60, 0, -1.10)), (N+4, (.58, -6.9, -.98), (.62, 0, -1.06))], 58)
 def s10(t):         # prediction arrives, dies; the real feeling comes too late and passes
@@ -287,7 +298,7 @@ def labor(t):
     from common import area
     studio(s=.34, mitte=(0, .12, .05), key=.95, fuell=.85); box((1.5, 1.05, .035), (0, .28, -.0175), mat('tisch', '#8ccbe4', .4, lack=.2), .008, 'tisch')
     # lever: base with a slot, rod 12 cm, blue grip
-    du = mat('sockel', '#3a434e', .35, lack=.4); so = box((.052, .100, .018), (HX, HY, .009), du, .006); box((.012, .074, .0025), (HX, HY, .0184), mat('schlitz', '#0e1014', .6), .001); piv = gruppe([], (HX, HY, .010), 'hebel'); st = [zyl(.0038, .100, (HX, HY, .058), 'stahl', name='stab'), dreh([(0, .0), (.0085, .0), (.0105, .004), (.0112, .020), (.0100, .036), (.0118, .050), (.0085, .058), (0, .060)], mat('griffblau', '#1f6fe0', .3, lack=.6), 64, 'griff', (HX, HY, .078))]; bpy.context.view_layer.update()
+    du = mat('sockel', '#3a434e', .35, lack=.4); so = box((.052, .100, .018), (HX, HY, .009), du, .006); box((.012, .074, .0025), (HX, HY, .0184), mat('schlitz', '#0e1014', .6), .001); piv = gruppe([], (HX, HY, .010), 'hebel'); st = [zyl(.0038, .100, (HX, HY, .058), 'stahl', name='stab'), dreh([(0, -.033), (.0085, -.033), (.0105, -.029), (.0098, -.006), (.0112, .020), (.0100, .036), (.0118, .050), (.0085, .058), (0, .060)], mat('griffblau', '#1f6fe0', .3, lack=.6), 64, 'griff', (HX, HY, .078))]; bpy.context.view_layer.update()
     for o in st: o.parent = piv; o.matrix_parent_inverse = piv.matrix_world.inverted()
     import props_hand as ph; vor = set(bpy.data.objects); ph.hand({1: (HX+.0165, HY-.004, .124)}, (HX-.021, HY-.086, .108), (.06, 1, -.04), (1, -.06, -.05), side='L', curl={2: (0, 46, 66, 40), 3: (0, 50, 68, 42), 4: (0, 52, 70, 44), 5: (0, 56, 70, 44)}, who='frau', sleeve='#ffffff', arm=.24, seed=5, wander=False, skin_kw=dict(res=1024, brightness=1.02, tone='light')); bpy.context.view_layer.update(); hl = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'handlinks')
     vor = set(bpy.data.objects); h = ph.hand({}, (.086, .020, .026), (-.05, 1, .03), (-.06, -.06, 1), side='R', curl={1: (16, 8, 10, 8), 2: (3, 10, 16, 10), 3: (0, 12, 18, 12), 4: (-2, 14, 20, 13), 5: (-5, 16, 22, 14)}, who='frau', sleeve='#ffffff', arm=.24, seed=6, wander=False, skin_kw=dict(res=1024, brightness=1.02, tone='light')); bpy.context.view_layer.update(); hr = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'handrechts')
