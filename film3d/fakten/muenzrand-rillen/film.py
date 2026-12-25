@@ -379,7 +379,8 @@ def s4(t):                             # crucible cut open: shavings slump into 
     for i in range(330):               # heap that slumps
         z = .7+3.2*rg.random()**.9; r = innen(min(z, 4.8))*.90*math.sqrt(rg.random())*(1 if z < 3 else 1-(z-3)*.6); a = rg.uniform(.03, pi-.03); q = bpy.data.objects.new('sp', rg.choice(P)); bpy.context.scene.collection.objects.link(q); q.rotation_euler = [rg.uniform(0, 6) for _ in range(3)]; s = rg.uniform(.7, 1.2); f1 = fe-5+(z/4)*5+rg.uniform(-2, 2)
         x, y = r*math.cos(a), .10+r*math.sin(a)*.9; key(q, 'location', [(1, (x, y, z)), (f1-3, (x, y, z-.12)), (f1+5, (x*.7, y*.8, 1.5))], 'rein'); key(q, 'scale', [(1, (s,)*3), (f1, (s,)*3), (f1+5, (.01,)*3)], 'rein')
-    riesel(lambda f: Vector((.9+random.uniform(-.5, .5), .7+random.uniform(-.3, .3), 8.6)), 1, fs+4, 90, lambda x, y: 3.7, k=2.3, g=.05, v0=(-.05, 0, -.18), seed=8); P2 = [q for q in bpy.data.objects if q.name.startswith('riesel')]
+    E_ = leer(); key(E_, 'location', [(1, (0, 0, 0)), (fe-6, (0, 0, 0)), (fe+3, (0, 0, -2.6))], 'rein')
+    riesel(lambda f: Vector((.9+random.uniform(-.5, .5), .7+random.uniform(-.3, .3), 8.6)), 1, fs+4, 90, lambda x, y: 3.7, k=2.3, g=.05, v0=(-.05, 0, -.18), seed=8, eltern=E_); P2 = [q for q in bpy.data.objects if q.name.startswith('riesel')]
     for q in P2: q.scale = (1, 1, 1); q.keyframe_insert('scale', frame=fe-1); q.scale = (0, 0, 0); q.keyframe_insert('scale', frame=fe+3)
     kohle = mat('kohle', '#3a2620', .8, relief=.6, korn=3); glut = gestreckt('glut', '#ff3204', .8, 0, (1, 1, 1), relief=.7, korn=9, fleck=.95, fleck_farbe='#2a0f08', leucht=0); p = _p(glut); L = glut.node_tree.links; L.new(p.inputs['Base Color'].links[0].from_socket, p.inputs['Emission Color'])
     for f in range(1, N+1, 3): p.inputs['Emission Strength'].default_value = .55+.2*math.sin(f*.9); p.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
