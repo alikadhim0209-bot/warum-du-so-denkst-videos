@@ -52,15 +52,15 @@ module.exports = (S, T) => {
   // ---------- 3, 4: von oben ----------
   const steigt = (k, z0, z1) => { const ort = t => { const u = clamp(t / k.d), z = lerp(z0, z1, u), q = k.p3(2.7 + .012 * (z - 1.5) * (z - 1.5) * .2, 3.2 + .06 * Math.sqrt(Math.max(0, z - 1.5)), z); return q; }; licht(k, t => { const q = ort(t); return [q.x, q.y]; }, { gr: t => clamp(ort(t).ppm / 105, .42, 1.6) }); };
   Z([3, 'Es', 2], 'OB.d_platz', k => { k.sfx('munch', .3, .15); H.ring(k, [2.7, 3.2, 1.5], { t0: k.w('normalen'), dauer: -Math.max(.8, k.w('normalen') - k.w('Farbe')), boden: 0 }); H.kreis(k, {}); steigt(k, 2, 16); }, { cam: [[0, 960, 540, 1.1], [3.4, 960, 540, 1.16, 'lin']] });
-  Z([4], 'OB.d_platz', k => { H.kreis(k, {}); steigt(k, 16, 21); }, { cam: [960, 540, 1.28] });
 
   // ---------- Rummel: niemand hat mehr Ruhe ----------
   const V = (k, L) => L.map(([n, d, s, bl, o]) => ({ n, welt: H.vor(k, d, s), blick: bl, ...o }));
-  Z([4, 'da'], 'RU.d_stand', k => { const tf = k.w('fliegen'), oben = tf + .5, faellt = Math.max(oben + .7, k.w('Mandeln') + .2), HO = { L: [.5, -.5, 'open', 0, 'back'], R: [.5, -.5, 'open', 0, 'back'] };
+  // ab Zeile 4 schon unten: alle kauen noch, hinter ihnen steigt das Helle hoch und verlaesst das Bild; dann fliegen die Tueten aus derselben Ruhe heraus
+  Z([4], 'RU.d_stand', k => { const weg4 = k.w('oben'); licht(k, t => { const u = clamp(t / weg4), q = k.p3(3.55, 5.4, lerp(1.5, 4.8, u)); return [q.x, q.y]; }, { gr: 1.15, t1: weg4 + .5 }); const tf = k.w('fliegen'), oben = tf + .5, faellt = Math.max(oben + .7, k.w('Mandeln') + .2), HO = { L: [.5, -.5, 'open', 0, 'back'], R: [.5, -.5, 'open', 0, 'back'] };
     k.sfx('gasp', tf - .05, .45); k.sfx('whoosh', tf, .5); k.sfx('paper', faellt, .3);
-    const halten = n => ({ [LI]: H.halt(n, 'e8_tuete', { y: 10 }) }), iss = { [RE]: RUHT, [LI]: [-.1, .5, 'grip', 0, 'front', undefined, .6] };
+    const halten = n => ({ [LI]: H.halt(n, 'e8_tuete', { y: -14, s: 1.9 }) }), iss = { [RE]: RUHT, [LI]: [-.1, .5, 'grip', 0, 'front', undefined, .6] };
     const L = [['m3', 5.2, -2.2, -80], ['m9', 5.1, -1.2, -110], ['becker', 4.9, .15, -100], ['m14', 5.0, 1.45, -120], ['m6', 5.2, 2.5, -130], ['m17', 3.9, -1.75, -75], ['mamam', 3.8, .75, -120], ['m11', 3.9, 1.95, -135], ['feuerwehrmann', 3.4, -.72, -95]];
-    H.tiefSort(k, L, e => H.vor(k, e[1], e[2])).forEach(([n, d, s, bl], i) => A(k, n, H.vor(k, d, s), bl, { talk: false, phase: i * .4, emo: [[0, 'kaut'], [tf, i % 2 ? 'shocked' : 'ruf22']], look: [[0, 0, .1], [tf, .2, -.9]], pitch: [[0, 0], [tf + .3, -.25]], hold: [[0, halten(n)], [tf, null]], arms: [[0, iss], [tf - .02, n === 'feuerwehrmann' ? { L: [.2, -.98, 'open', 0, 'front'], R: [.2, -.98, 'open', 0, 'front'] } : HO]], squash: 0, noblink: true }));
+    H.tiefSort(k, L, e => H.vor(k, e[1], e[2])).forEach(([n, d, s, bl], i) => A(k, n, H.vor(k, d, s), bl, { talk: k.wt < tf - .05 ? .14 + .14 * Math.sin(k.wt * 9 + i * 1.7) : false, phase: i * .4, emo: [[0, 'kaut'], [tf, i % 2 ? 'shocked' : 'ruf22']], look: [[0, 0, .1], [tf, .2, -.9]], pitch: [[0, 0], [tf + .3, -.25]], ...(k.wt < tf ? { hold: halten(n) } : {}), arms: [[0, iss], [tf - .02, n === 'feuerwehrmann' ? { L: [.2, -.98, 'open', 0, 'front'], R: [.2, -.98, 'open', 0, 'front'] } : HO]], squash: 0, noblink: true }));
     tueten(k, tf, oben, faellt); });
 
   // dreissig Tueten, alle im selben Augenblick: drei Reihen zu zehn, jede zaehlbar; dann regnet es Mandeln
@@ -111,7 +111,7 @@ module.exports = (S, T) => {
   const FERN = u => [lerp(1790, 1740, u), lerp(1010, 900, u)];
   Z([9, 'Du', 2], 'GO.s_rand', k => { const h = k.w('hebst'); k.sfx('drum', h + .1, .25); licht(k, t => FERN(clamp(t / k.d) * .4), { gr: .5 });
     rand(k, { emo: [[0, 'worried'], [k.w('Rand'), 'determined']], look: [[0, .2, .3], [k.w('Rand'), .3, .9]], pitch: [[0, 0], [k.w('Rand'), .3], [h, .2]], arms: [[0, 'down'], [h, D.DIRIGENT]] }); waerme(k, 1790, 1100, .45); }, { weg: [.05, .5, 'lin'] });
-  Z([10], 'GO.s_rand', k => { licht(k, t => FERN(.4 + clamp(t / k.d) * .5), { gr: .55 }); rand(k, { emo: [[0, 'determined'], [k.w('Mittwoch'), 'worried']], look: [[0, .3, .8], [k.w('Mittwoch'), -.7, -.2], [k.w('mehr'), .3, .7]], arms: D.DIRIGENT }); waerme(k, 1740, 1000, .5); }, { cam: [1040, 520, 1.12], weg: .5 });
+  Z([10], 'GO.s_randnah', k => { const m = k.w('Mittwoch'); A(k, 'du14', RAND.welt, RAND.blick, { emo: [[0, 'determined'], [m, 'worried'], [k.we('mehr'), 'determined']], look: [[0, .3, .6], [m, -.75, -.35], [k.w('mehr'), .3, .6]], arms: D.DIRIGENT }); H.lampe(k, 'rot'); waerme(k, 1740, 1000, .45); }, { weg: [.1, .7, 'lin'] });
   Z([11], 'GO.s_rand', k => { rand(k, { emo: 'determined', look: [.3, .7], arms: [[0, D.DIRIGENT], [.12, D.FAEUSTE]], noblink: true }); waerme(k, 1740, 1000, .5); licht(k, t => FERN(.9 + .1 * clamp(t / k.d)), { gr: .6 }); }, { mood: 'pause', cam: [1080, 520, 1.2], weg: .6 });
   // Stille: alles steht, nur der Atem und das Licht hoch oben
   Z([11, 'zu'], 'RU.d_platz', k => { [[15, 0, 20, 3], [12, .4, 17, 7]].forEach(([d, s, b, saat]) => k.prop('e8_menge', { welt: H.vor(k, d, s), breite: b, reihen: 2, saat })); oben(k, 6.6, 6.7);
