@@ -1950,7 +1950,8 @@
 "data": {
 "name": "Bruder Karim",
 "zeit": "07:00",
-"status": "ruft an"
+"status": "ruft an",
+"uhr": "07:00"
 }
 },
 "data": {}
@@ -2071,7 +2072,8 @@
 "data": {
 "name": "Bruder Karim",
 "zeit": "04:12",
-"status": "verbunden"
+"status": "verbunden",
+"uhr": "07:04"
 }
 },
 "data": {}
