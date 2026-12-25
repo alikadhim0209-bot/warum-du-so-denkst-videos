@@ -219,7 +219,11 @@
      "word": 1
     }
    ],
-   "note": "Viktor abends allein am Schreibtisch, Bildschirmlicht im Gesicht. Er tippt und ist sehr zufrieden mit sich."
+   "note": "Viktor abends allein am Schreibtisch, Bildschirmlicht im Gesicht. Er tippt und ist sehr zufrieden mit sich.",
+   "grade": [
+    0.78,
+    0.02
+   ]
   },
   {
    "id": "s3",
@@ -290,6 +294,10 @@
     ],
     2.2,
     4.0
+   ],
+   "grade": [
+    0.68,
+    0.03
    ]
   },
   {
@@ -539,7 +547,7 @@
    "set": "buero",
    "variant": "buero",
    "focus": "karim",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "front",
    "height": "augen",
    "move": "ruhig",
@@ -558,14 +566,14 @@
      "over": {
       "arm_R": {
        "at": [
-        -0.27,
-        -0.42,
-        -0.02
+        0.075,
+        -0.44,
+        -0.03
        ],
        "dir": [
-        -0.55,
-        -0.83,
-        0.1
+        0.35,
+        -0.93,
+        0.05
        ]
       }
      }
