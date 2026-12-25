@@ -161,7 +161,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
             for o in dst.objects:
-                if not is_near(o, s): continue
+                if 'mw' not in o or not is_near(o, s): continue          # without mw: prototypes of scattered goods
                 sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
         w = bpy.data.worlds.new('env'); w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); en = n.new('ShaderNodeTexEnvironment'); en.image = bpy.data.images.load(f"{W}/plates/pano_{P['pano']}.exr"); w.node_tree.links.new(en.outputs[0], bg.inputs[0]); sc.world = w
         m = importlib.import_module('set_'+s['set'])
