@@ -216,10 +216,11 @@ def solve_pose(h, p, sole=None):
         x, y, yaw = p['foot_'+S[1]]; q = P.head('foot'+S); D = _axis('Z', yaw); feet[S] = (Vector((x, y, q.z+sole)), D)
     a, b, c = (P.head(n+st) for n in ('upperleg01', 'lowerleg01', 'foot')); full = ((b-a).length+(c-b).length)*p.get('stretch', .994)
     H0 = P.pos('upperleg01'+st); T = feet[st][0]; off = Vector((sg*p.get('shift', .02), p.get('fore', .0), 0))
-    want = Vector((T.x-sg*p.get('over', .045), T.y+.015, 0)); dx, dy = want.x-T.x, want.y-T.y; want.z = T.z+math.sqrt(full*full-dx*dx-dy*dy); P.root_loc = P.root_loc+(want-H0)
+    if not p.get('sit'): want = Vector((T.x-sg*p.get('over', .045), T.y+.015, 0)); dx, dy = want.x-T.x, want.y-T.y; want.z = T.z+math.sqrt(full*full-dx*dx-dy*dy); P.root_loc = P.root_loc+(want-H0)
+    else: P.root_loc = Vector((0, p.get('hip_y', 0), p.get('seat', .46)+h.spec.get('hip_up', .105)))-(P.pos('upperleg01.L')+P.pos('upperleg01.R'))/2      # sitting: hips over the seat point (used by actors.py)
     for S in ('.L', '.R'):
         T, D = feet[S]; fwd = D @ Vector((0, -1, 0)); a = P.head('lowerleg01'+S)-P.head('upperleg01'+S)
-        P.two_bone('upperleg01'+S, 'lowerleg01'+S, 'foot'+S, T, fwd+Vector((0, 0, .02)), rest_hinge=Vector((0, -1, 0)).cross(a.normalized())); P.D['foot'+S] = D
+        P.two_bone('upperleg01'+S, 'lowerleg01'+S, 'foot'+S, T, fwd+Vector((0, 0, .9 if p.get('sit') else .02)), rest_hinge=Vector((0, -1, 0)).cross(a.normalized())); P.D['foot'+S] = D
     # arms
     for S in ('.L', '.R'):
         s = 1 if S == '.L' else -1; P.rot('clavicle'+S, p.get('clav_'+S[1], (0, 4*s, 0))); q = p['arm_'+S[1]]
