@@ -21,6 +21,9 @@ def main(modname):
         if K.get('dummy', '1') == '1':
             for k in mk:
                 o, e = body(S['marks'][k]); tmp.append(o); tmp += mod.light_actor(e, S['marks'][k][3], Vector(L), var) if len(mk) < 4 else []
+        if 'cast' in K and mk:                                                        # cast=karim:drinnen,lena:drinnen  real actors on the marks of this camera
+            import actors
+            for c_, k in zip(K['cast'].split(','), mk): who, fit = c_.split(':'); m = S['marks'][k]; h_ = actors.actor(who, fit, 'sitzt' if m[4] == 'sit' else 'steht'); actors.place(h_, m); bpy.context.view_layer.update(); mod.light_actor(actors.eyes(h_)-Vector((0, 0, .08)), m[3], Vector(L), var) if k == mk[0] or len(mk) > 1 else 0
         if 'who' in K and nm in S['marks']: import shot; m = S['marks'][nm]; h_ = shot.person(K['who'], (m[0], m[1], m[3]), dens=.5, res=1024, subdiv=1); e = shot.eyes(h_); mod.light_actor(e, m[3], Vector(L), var)
         for o in S['col'].objects: o.visible_camera = o.type != 'LIGHT'; o.hide_viewport = False
         bpy.context.view_layer.update()

@@ -61,13 +61,13 @@ def build(variant='tag', **kw):
     b.quad([(0, 0, 0), (3.2, 0, 0), (3.2, hx, 0), (0, hx, 0)], M['boden']); b.quad([(-.5, .161, 0), (1.13, .161, 0), (1.13, .161, H), (-.5, .161, H)], hm); b.box((1.6, hx-.012, 1.68), (1.25, .024, .11), M['eiche'])
     for i in range(6): x = 1.08+i*.21; b.tube([(x, hx-.02, 1.67), (x, hx-.075, 1.665), (x, hx-.09, 1.70)], .006, M['messing'], 7)
     coat(b, M, (1.29, hx-.04, 1.68), .44, 1.0, M['mantel1'], 3); coat(b, M, (1.72, hx-.04, 1.68), .40, .82, M['mantel2'], 5); pleats(b, 2.0, 2.16, .72, 1.68, M['schal'], hx-.09, 6, .02, .05); b.box((1.6, hx-.16, .24), (1.0, .30, .03), M['eiche']); b.box((1.6, hx-.16, .02), (1.0, .30, .03), M['eiche']); [b.box((1.6+s*.49, hx-.16, .24), (.03, .30, .46), M['eiche']) for s in (-1, 1)]; b.box((1.6, hx-.16, .47), (1.04, .32, .03), M['eiche'])
-    for i, c in enumerate(('#20242a', '#7a4a2a', '#d8d4cc')): [soft(b, (1.28+i*.30+s*.05, hx-.18, .30 if i < 2 else .08), (.085, .27, .085), M['vcol'], .035, n=8, glow=srgb(c)[:3]) for s in (-1, 1)]
+    [shoe(b, M, (1.28+i*.30+k*.05, hx-.18, .255 if i < 2 else 0), .05*k, c, i == 1) for i, c in enumerate(('#20242a', '#7a4a2a', '#d8d4cc')) for k in (-1, 1)]
     b.box((.62, hx-.02, 1.45), (.50, .03, 1.05), M['nuss']); b.quad([(.40, hx-.0365, .955), (.84, hx-.0365, .955), (.84, hx-.0365, 1.945), (.40, hx-.0365, 1.945)], M['spiegel'])
     out(b, 'diele', RIGHT @ F(2.9, .0), wild=1)
     # ---- sofa corner
     b = MB(12); sofa(b, M, seed=4); SX = F(*SOFA); out(b, 'sofa', SX, near=1)
     ku = lambda nm, k, m, p, e: flag(cloth(nm, k, M[m], col, SX @ Matrix.Translation(p) @ Matrix.Rotation(e[2], 4, 'Z') @ Matrix.Rotation(e[0], 4, 'X') @ Matrix.Rotation(e[1], 4, 'Z')), near=1)
-    ku('kissen_a', 'cush0', 'kissen1', (-.84, .13, .665), (1.32, .10, .42)); ku('kissen_b', 'cush2', 'kissen2', (.80, .11, .625), (1.30, -.06, -.30)); ku('kissen_c', 'cush1', 'kissen3', (.02, .20, .655), (1.36, .06, .05))
+    ku('kissen_a', 'cush0', 'kissen1', (-.84, .13, .665), (1.32, .10, .42)); ku('kissen_b', 'cush2', 'kissen2', (.80, .11, .625), (1.30, -.06, -.30)); ku('kissen_c', 'cush1', 'kissen3', (.04, .085, .645), (1.24, .16, .12))
     flag(cloth('wolldecke', 'throw0', M['decke_wolle'], col, SX @ F(1.04, -.06, .015) @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Scale(1.0, 4), .006), near=1)
     b = MB(13); nx, ny = 60, 44; x, y = np.meshgrid(np.linspace(-1.35, 1.35, nx), np.linspace(-.95, .95, ny), indexing='ij'); z = .011+.003*np.sin(x*3+1)*np.sin(y*4)+.010*np.exp(-((x-1.3)**2+(y+.9)**2)/.02); b.grid(np.stack([x+.006*np.sin(y*6), y+.005*np.sin(x*5), z], -1), M['teppich'], np.stack([x, y], -1))
     for s in (-1, 1): [b.tube([(s*1.35, yy, .009), (s*(1.40+rng.normal()*.008), yy+rng.normal()*.012, .004)], .0028, M['decke_wolle'], 5, caps=False) for yy in np.linspace(-.94, .94, 95)]
@@ -146,7 +146,7 @@ def build(variant='tag', **kw):
     pane(BACK, hop[0], hop[1], hop[2], hop[3], E*.55, K, 'fenster_kueche')
     if day: sun(col, (.80, .42, -.62), 9, 3700, .7)
     if on:
-        bulb_light(col, O['stehlampe'].matrix_world, L2, 60, 3250, name='stehlampe'); bulb_light(col, O['konsole'].matrix_world, L1, 22, 3250, name='tischlampe'); world.lamp_light(col, (TAB[0], TAB[1], 1.62), 38, 3250, .11, 'pendel'); world.area(col, (1.40, Y1-.12, 1.40), (1.40, Y1-.3, .9), .6, .04, 5, 3000, 'unterbau'); world.area(col, (.68, Y1-.18, 1.66), (.68, Y1-.3, .9), .3, .1, 4, 3000, 'haube')
+        bulb_light(col, O['stehlampe'].matrix_world, L2, 60, 3250, name='stehlampe'); bulb_light(col, O['konsole'].matrix_world, L1, 22, 3250, name='tischlampe'); world.lamp_light(col, (TAB[0], TAB[1], 1.62), 25, 3250, .11, 'pendel'); world.area(col, (1.40, Y1-.12, 1.40), (1.40, Y1-.3, .9), .6, .04, 5, 3000, 'unterbau'); world.area(col, (.68, Y1-.18, 1.66), (.68, Y1-.3, .9), .3, .1, 4, 3000, 'haube')
     if night: bulb_light(col, O['konsole'].matrix_world, L1, 11., name='tischlampe')
     world.lamp_light(col, RIGHT @ Vector((4.3, .85, 2.35)), dict(tag=22, abend=22, nacht=0.)[v], 2900, .12, 'dielenlicht')
     # invisible bounce so that corners do not go black (stands for the many bounces that are not traced)
