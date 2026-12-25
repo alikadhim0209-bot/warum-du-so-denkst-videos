@@ -1,7 +1,7 @@
 # Teil C, offene Punkte (Stand 25.12., 01:40 UTC)
 Zeiten = Sekunden im Kapitelvideo. Abgenommene Kapitel sind so gekennzeichnet.
 
-- **13 hell**: Korrekturen der 1. Prüfung eingebaut, Video neu (01:25), Nachprüfung fehlt. Prüfen: Ellenbogen mit sichtbarem Knick auf halber Höhe über DUs Scheitel; Wiebkes Schatten endet nicht rechts hinter DU; Schluss: DU bedrückt, Kopf hängt (Anschluss an 12).
+- **13 hell**: ABGENOMMEN 25.12. (Teil C).
 - **14 repariert**: Korrekturen eingebaut, Video neu (01:33), Nachprüfung fehlt. Prüfen: blauer Schatten an Bank und Haltestelle; Shot 1 auf HO.t_aboden mit TA.hof; Fleck und Spritzer auf dem Rücken; Wiebkes Arm am Tisch nicht abgeschnitten.
 - **15 zwei**: ABGENOMMEN 25.12. Klein: Schatten mitten in der Drehung .2 s ein Klumpen; Entenschatten in #27 links angeschnitten.
 - **16 sonne**: ABGENOMMEN 25.12. Klein: Papas ausgeschnittener Schatten ist wegen der flachen Kamera breit.

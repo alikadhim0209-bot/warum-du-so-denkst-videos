@@ -17,7 +17,7 @@ module.exports = (S, T) => {
   const LAMPE = '#ffe2a0', SCHWARZ = v => `rgb(${Math.round(lerp(255, 138, v))},${Math.round(lerp(255, 150, v))},${Math.round(lerp(255, 212, v))})`;
   // DU: d 1 = in Wiebkes Schatten, 0 = volles Lampenlicht von links
   // Senf am Kinn in jedem Bild; { pappe: 1 } = leere Wurstpappe guckt aus der Bauchtasche
-  const steckt = (c, i) => { const w = i.dreh * Math.PI / 180, q = H.mass('duschal').U; if (Math.cos(w) < -.2) return; c.save(); c.translate(i.hip[0] + Math.sin(w) * i.B.tw * .42, i.hip[1] - i.B.th * .3); c.rotate(-.35); c.scale(q, q); P.draw(c, 'e9c_pappe', {}, 0); c.restore(); };
+  const steckt = (c, i) => { const w = i.dreh * Math.PI / 180, q = H.mass('duschal').U; if (Math.cos(w) < -.2) return; c.save(); c.translate(i.hip[0] + Math.sin(w) * i.B.tw * .42, i.hip[1] - i.B.th * .3); c.rotate(-.75); c.scale(q, q); P.draw(c, 'e9c_pappe', {}, 0); c.restore(); };
   const du = (k, o = {}) => { const { d = 1, tasche = 1, ...q } = o, v = cl(kf(Array.isArray(d) ? d : [[0, d]], k.wt)), nah = /r_du/.test(k.shot.opt.fahrt);
     const f = H.du(k, DUP, /r_prof/.test(k.shot.opt.fahrt) ? -152 : -118, { imschatten: 0, ...(v > .01 ? { ton: SCHWARZ(v) } : {}), licht: v > .5 ? [.02, .03, '#8fa4ee', .4] : [-.026, .018, LAMPE, .75 * (1 - v)], noblink: true, talk: false, ...(tasche ? { nah: steckt } : {}), ...q });
     k.draw(c => { const x = f.head[0] + f.r * (nah ? .1 : -.12), y = f.head[1] + f.r * .66, g = f.r * .062; for (const [w, h] of [[g + (nah ? 4 : 2.5), T.INK], [g, v > .5 ? '#b08a3c' : '#f2b81e']]) { c.beginPath(); c.ellipse(x, y, w * 1.35, w, -.3, 0, 7); c.fillStyle = h; c.fill(); } }); return f; };
@@ -78,24 +78,24 @@ module.exports = (S, T) => {
   // v: 0 = haengt, 1 = oben; tasche: ab wann die Hand in die Hosentasche geht
   const WM = H.mass('wiebketorj'), TOP = WM.sp.top, RAD = Math.PI / 180;
   const arm = (k, v, o = {}) => { const { platz = NAH, tasche = 9, ...q } = o, u = gl(kf(v, k.wt)), p = gl((k.wt - tasche) / .4), prof = /r_prof/.test(k.shot.opt.fahrt);
-    const male = (c, i) => { const s = i.aR.s, w1 = lerp(84, -49, u) * RAD, l1 = 112 + 176 * u ** 2.4, x = cl((u - .5) / .5), w2 = lerp(88, 10, gl(x)) * RAD, l2 = lerp(106, 158, u), K = [s[0] + Math.cos(w1) * l1 + 26 * p, s[1] + Math.sin(w1) * l1 - 8 * p], h = [lerp(K[0] + Math.cos(w2) * l2, s[0] - 4, p), lerp(K[1] + Math.sin(w2) * l2, s[1] + 178, p)], w = Math.atan2(h[1] - K[1], h[0] - K[0]), wh = w + 48 * RAD * gl(x);
+    const male = (c, i) => { const s = i.aR.s, w1 = lerp(84, -51, u) * RAD, l1 = 112 + 190 * u ** 2.4, x = cl((u - .5) / .5), w2 = lerp(88, 10, gl(x)) * RAD, l2 = lerp(106, 158, u), K = [s[0] + Math.cos(w1) * l1 + 26 * p, s[1] + Math.sin(w1) * l1 - 8 * p], h = [lerp(K[0] + Math.cos(w2) * l2, s[0] - 4, p), lerp(K[1] + Math.sin(w2) * l2, s[1] + 178, p)], w = Math.atan2(h[1] - K[1], h[0] - K[0]), wh = w + 48 * RAD * gl(x);
       const zug = (dx, dy, b, f) => { c.beginPath(); c.moveTo(s[0] + dx, s[1] + dy); c.lineTo(K[0] + dx, K[1] + dy); c.lineTo(h[0] + dx, h[1] + dy); c.lineCap = c.lineJoin = 'round'; c.lineWidth = b; c.strokeStyle = f; c.stroke(); }, A = WM.B.aw; zug(0, 0, A + 17 * T.Look.strich, T.INK); zug(0, 0, A, TOP); zug(-A * .2, A * .16, A * .4, 'rgba(52,16,130,.2)'); zug(A * .14, -A * .18, A * .2, 'rgba(255,255,255,.22)'); // gerade Strecken: der Knick bleibt eine Spitze
       c.save(); c.translate(h[0], h[1]); c.rotate(w); shape(c, rr(-6, -WM.B.aw * .54, 18, WM.B.aw * 1.08, 7), WM.sp.cuff || '#ffffff', { lw: 7, shW: 8 }); c.restore(); T.hand(c, p > .5 ? 'fist' : 'relax', h[0] + Math.cos(w) * 16, h[1] + Math.sin(w) * 16, wh, 1, 1, WM.sp.skin); };
     return wiebke(k, platz, prof ? -47 : -16, { kopf: 10, arms: { L: [.18, .93, 'relax'], R: [-.4, .72, 'relax', 0, 'weg'] }, front: male, ...q, lean: [[0, 0], [9, 0]], ...(q.lean ? { lean: q.lean } : {}) }); };
-  const WART = { arms: { L: F(-.02, .58, .62), R: F(0, .56, .6) }, hold: { L: schloss(), R: key() } };
+  const WART = { arms: HAND, hold: { L: schloss(), R: key() } };
   // 12 Der Ellenbogen kommt hoch, wie immer
   Z(7, 'SN.r_prof', k => { const e = Math.max(.35, k.w('Ellenbogen') - .15), g = [[0, ...WP], [.12, ...WP], [e + .1, ...NAH, 'io']], f = kfOrt(g, k.wt), geht = k.wt > .12 && k.wt < e + .1;
     du(k, { ...WART, crouch: [[0, 0], [e, 0], [e + .4, .9]], emo: 'neutral', look: [.05, .6], pitch: .25, dy: 0 }); arm(k, [[0, 0], [e, 0], [e + .45, 1]], { platz: f, legs: geht ? 'walk' : 'stand', freq: 1.5, emo: 'neutral', look: [.2, .35] }); }, { weg: [.4, .6, 'lin'] });
   // 13 Bleibt auf halber Hoehe stehen. Und geht wieder runter
   Z([7, 'halber'], 'SN.r_du', k => { const r = k.w('runter') - .5; du(k, { ...WART, emo: [[0, 'neutral'], [r + .7, 'betroffen13']], look: [[0, .05, .6], [r + .3, .05, .6], [r + .7, -.1, .45]], pitch: .22, dy: [[0, 118], [r + .2, 118], [r + .8, 0]] });
-    arm(k, [[0, 1], [r, 1], [r + .85, 0]], { tasche: r + .8, emo: 'sad', look: [.2, .45] }); }, { weg: .5 });
+    arm(k, [[0, 1], [r, 1], [r + .85, 0]], { emo: 'sad', look: [.2, .45] }); }, { weg: .5 });
   // 14 Ein Schritt zur Seite, aus dem Licht
   const WEG = [-9.35, .72];
   Z([7, 'Schritt'], 'SN.r_prof', k => { k.sfx('thud', .5, .18); const L = [[0, 1], [.32, 1], [.62, 0, 'out']];
     du(k, { ...WART, d: L, emo: [[0, 'betroffen13'], [.5, 'blend13']], look: [[0, .05, .5], [.6, 0, .2]], pitch: [[0, .22], [.6, .05]] });
-    wiebke(k, [[0, ...NAH], [.1, ...NAH], [.75, ...WEG]], [[0, -47], [.1, -47], [.7, -140]], { arms: H.TASCHEN, legs: [[0, 'stand'], [.1, 'walk'], [.75, 'stand']], emo: 'sad', look: [0, .4] }); schein(k, L); }, { weg: .5 });
+    wiebke(k, [[0, ...NAH], [.1, ...NAH], [.75, ...WEG]], [[0, -47], [.1, -47], [.7, -140]], { arms: [[0, HAENGT], [.3, H.TASCHEN]], legs: [[0, 'stand'], [.1, 'walk'], [.75, 'stand']], emo: 'sad', look: [0, .4] }); schein(k, L); }, { weg: .5 });
   // 15 Licht voll ins Gesicht
-  Z(8, 'SN.r_du', k => { const d = du(k, { d: 0, emo: 'blend13', arms: [[0, OHNE]], hold: EINHAND, tasche: 0, look: [0, .1], pitch: [[0, .1], [.3, -.05]] }); schirm(k, d, [[0, 0], [.15, 0], [.5, 1, 'out']]); schein(k, [[0, .3], [.35, 0, 'out']]); }, { weg: .5, cam: [[0, 960, 540, 1.1], [1.4, 960, 540, 1.13, 'lin']] });
+  Z(8, 'SN.r_du', k => { const d = du(k, { d: 0, emo: 'blend13', arms: [[0, OHNE]], hold: EINHAND, look: [0, .1], pitch: [[0, .1], [.3, -.05]] }); schirm(k, d, [[0, 0], [.15, 0], [.5, 1, 'out']]); schein(k, [[0, .3], [.35, 0, 'out']]); }, { weg: .5, cam: [[0, 960, 540, 1.1], [1.4, 960, 540, 1.13, 'lin']] });
   // 16 Nur noch ein Rad. Hand sinkt, dann haengen Kopf und Schultern (die Haltung, die DUs Schatten in 12 schon gezeigt haben). Halten
-  Z([8, 'hell'], 'SN.r_tot1', k => { k.sfx('click', .3, .12); const h = .65, d = du(k, { d: 0, emo: [[0, 'blend13'], [.55, 'sad']], arms: k.wt < h ? OHNE : [[0, { L: [.18, .93, 'relax'], R: OHNE.R }], [h + .05, HAENGT]], hold: EINHAND, look: [[0, 0, .1], [.45, 0, .1], [1.15, 0, .8]], pitch: [[0, .05], [.45, .05], [1.15, .38]], tasche: 0, lean: [[0, 0], [.45, 0], [1.15, 17]], crouch: [[0, 0], [.45, 0], [1.15, .12]] }); schirm(k, d, [[0, 1], [.25, 1], [h, 0]]); schein(k, [[0, .6]]); }, { weg: .4, cam: [[0, 900, 600, 1.0], [2, 930, 610, 1.2, 'lin']] });
+  Z([8, 'hell'], 'SN.r_tot1', k => { k.sfx('click', .3, .12); const h = .65, d = du(k, { d: 0, emo: [[0, 'blend13'], [.55, 'sad']], arms: k.wt < h ? OHNE : [[0, { L: [.18, .93, 'relax'], R: OHNE.R }], [h + .05, HAENGT]], hold: EINHAND, look: [[0, 0, .1], [.45, 0, .1], [1.15, 0, .8]], pitch: [[0, .05], [.45, .05], [1.15, .38]], lean: [[0, 0], [.45, 0], [1.15, 17]], crouch: [[0, 0], [.45, 0], [1.15, .12]] }); schirm(k, d, [[0, 1], [.25, 1], [h, 0]]); schein(k, [[0, .6]]); }, { weg: .4, cam: [[0, 900, 600, 1.0], [2, 930, 610, 1.2, 'lin']] });
 };
