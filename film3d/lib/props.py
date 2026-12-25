@@ -212,7 +212,7 @@ def geld(betrag=50, scheine=None, faecher=True, **k):
 # ------------------------------------------------------------------ dishes and food
 def _mug(b, c, mat, r=.041, h=.092, drink='kaffee', handle=180, rim=None, sc=1.):
     r, h = r*sc, h*sc; t = .0032*sc; c = np.asarray(c, float); lathe(b, [(0, .003), (r*.72, .003), (r*.76, 0), (r*.86, .002), (r*.95, h*.10), (r, h*.30), (r, h*.8), (r, h-.002), (r-t*.45, h), (r-t, h-.002), (r-t, h*.3), (r-t*1.5, h*.09), (r*.6, .008), (0, .007)], c, mat)
-    if drink: col = dict(kaffee='#1f0f07', milchkaffee='#a87447', tee='#8a4310', wasser='#dfe8ea', suppe='#b7672a')[drink]; lathe(b, [(r-t+.0002, h*.86+.0008), (r*.86, h*.86), (0, h*.86)], c, pbr('getr_'+drink, col, .05, coat=.5, var=.25, vscale=90), k=3)
+    if drink: col = dict(kaffee='#1f0f07', milchkaffee='#a87447', tee='#8a4310', wasser='#dfe8ea', suppe='#b7672a')[drink]; lathe(b, [(r-t+.0002, h*.86+.0008), (r*.86, h*.86), (0, h*.86)], c, pbr('getr_'+drink, col, .06, var=.25, rvar=.02, vscale=90, spec=.35), k=3)
     if drink == 'kaffee':   # small bubbles at the rim
         g = np.random.default_rng(3)
         for i in range(26): a = g.normal(1, .9); sph(b, c+np.array((math.cos(a)*(r-t-.0016), math.sin(a)*(r-t-.0016), h*.86+.0004)), .0005+.0009*g.random(), pbr('schaum', '#8a5a34', .2, var=.2), 10, 6)
@@ -246,8 +246,8 @@ def _steak_piece(b, c, a, bb, h, mat, seed=1, rot=None, cut=None):
 def fleisch():
     """cut face of a medium steak: uv.x = 0 centre .. 1 crust"""
     m, n = new_mat('p_fleisch'); s = n('ShaderNodeSeparateXYZ', None, _0=uvn(n)).outputs; ps = n('ShaderNodeTexCoord').outputs['Object']; fib = n.noise(n.scale(ps, (1, 1, .35)), 420, 4, .6, .4); big = n.noise(ps, 130, 3); r = n.m('ADD', s[0], n.m('MULTIPLY', n.m('SUBTRACT', big, .5), .22))
-    c = n.mix(n.ramp(r, .35, .80), srgb('#b5434a'), srgb('#c98274')); c = n.mix(n.ramp(r, .74, .92), c, srgb('#7d5340')); c = n.mix(n.ramp(r, .94, 1.0), c, srgb('#2b150c')); c = n.mix(n.ramp(fib, .45, .75, 0, .5), c, n.mix(1, c, (.55, .42, .42), 'MULTIPLY')); c = n.mix(n.ramp(n.noise(ps, 210, 2), .66, .72, 0, .55), c, srgb('#e6c0a8'))
-    finish(n, P(n, Base_Color=c, Roughness=.30, Normal=n.bump(fib, .0007, .7), Subsurface_Weight=.35, Subsurface_Radius=(.004, .0015, .0010), Subsurface_Scale=1., Coat_Weight=.35, Coat_Roughness=.18)); return m
+    c = n.mix(n.ramp(r, .35, .80), srgb('#a0323a'), srgb('#b06a5c')); c = n.mix(n.ramp(r, .74, .92), c, srgb('#7d5340')); c = n.mix(n.ramp(r, .94, 1.0), c, srgb('#2b150c')); c = n.mix(n.ramp(fib, .45, .75, 0, .5), c, n.mix(1, c, (.55, .42, .42), 'MULTIPLY')); c = n.mix(n.ramp(n.noise(ps, 210, 2), .66, .72, 0, .55), c, srgb('#e6c0a8'))
+    finish(n, P(n, Base_Color=c, Roughness=.52, Normal=n.bump(fib, .0004, .5), Specular_IOR_Level=.3, Subsurface_Weight=.25, Subsurface_Radius=(.004, .0015, .0010), Subsurface_Scale=1., Coat_Weight=0.)); return m
 def _steak_loft(b, x0, x1, a, bb, h, crust, T, seed=1):
     """piece of a steak between x0 and x1 (cut faces show the inside); T = function placing local points"""
     nt = 90; t = np.linspace(0, 2*math.pi, nt+1); xs = np.linspace(x0, x1, max(6, int((x1-x0)/.0018))); g = np.random.default_rng(seed); f = g.random(6)*6; S = []
@@ -274,7 +274,7 @@ def hair_strand(b, c, L=.09, seed=2, r=.00007, col='#160c07', lift=.002):
 def teller_steak(haar=False, beilage='pommes', **k):
     """steak plate. beilage pommes|kartoffeln; haar=True: a hair on the meat"""
     b = MB(4); _plate(b, (0, 0, 0)); g = np.random.default_rng(4); z = .0075
-    st = food('steak', '#4a2413', '#7a4124', '#2a1009', .44, 95, .9, .0017, .1, .22, stripes=.0165); o = np.array((-.024, -.030, z+.0005)); Q = rz(14); A, B_, H = .078, .044, .023
+    st = food('steak', '#3b1c0e', '#6b3819', '#1f0c06', .46, 120, 1., .0024, .06, .18, stripes=.0165); o = np.array((-.024, -.030, z+.0005)); Q = rz(14); A, B_, H = .078, .044, .023
     _steak_loft(b, -A*.995, .010, A, B_, H, st, lambda V: V @ Q.T+o, 3)
     for i in range(4):     # slices, leaning on each other
         xa = .012+i*.0125; W_ = .0112; c0 = np.array((xa+W_/2, 0, 0)); K = ry(30+5*i) @ rz(g.normal(0, 3)); _steak_loft(b, xa, xa+W_, A, B_, H, st, lambda V, c0=c0, K=K, i=i: ((V-c0) @ K.T+c0+(.004+i*.0065, -.001*i, .0050-.0002*i)) @ Q.T+o, 3)
@@ -298,7 +298,7 @@ def teller_salat(haar=False, **k):
     b = MB(6); g = np.random.default_rng(6); r = .105; lathe(b, [(0, .004), (.045, .004), (.048, 0), (.054, .002), (r*.80, .026), (r*.97, .050), (r, .056), (r*.985, .0575), (r*.95, .054), (r*.77, .030), (.05, .009), (0, .008)], (0, 0, 0), china(), 128)
     mats = [leafmat('kopf', '#6f9a2c'), leafmat('dunkel', '#345f1e', '#a9c07a'), leafmat('lollo', '#587d28', '#c9d692', '#5a1420'), leafmat('hell', '#a9bd55', '#eef0cf')]
     for i in range(44):
-        a = i*2.39996; q = math.sqrt((i+.5)/44)*.082; L = .058+.026*g.random(); b_ = g.random(); _leaf(b, (q*math.cos(a), q*math.sin(a), .034+.026*(1-(q/.09)**2)+.008*b_), L, .026+.010*g.random(), mats[i % 4], rz(math.degrees(a)-90+g.normal(0, 55)) @ rx(-6+g.normal(0, 16)) @ ry(g.normal(0, 26)), i+3)
+        a = i*2.39996; q = math.sqrt((i+.5)/44)*.070; L = .044+.022*g.random(); b_ = g.random(); _leaf(b, (q*math.cos(a), q*math.sin(a), .034+.026*(1-(q/.09)**2)+.008*b_), L, .026+.010*g.random(), mats[i % 4], rz(math.degrees(a)-90+g.normal(0, 55)) @ rx(-6+g.normal(0, 16)) @ ry(g.normal(0, 26)), i+3)
     to = food('tomate', '#b3160c', '#c92a14', '#8f0e08', .12, 25, .1, .0004, .35, .9); cu = graphic_cucumber()
     for x, y, z in ((.040, -.030, .066), (-.045, .012, .070), (.012, .050, .066), (.058, .026, .060)): sph(b, (x, y, z), .0145, to, 36, 24, sq=(1, 1, .93)); b.box((x-.002, y-.004, z+.0133), (.010, .002, .0008), pbr('kraut', '#3c6a24', .4), rot=rz(30) @ rx(18), bevel=.0003)
     for i, (x, y, z, a, e) in enumerate(((-.018, -.045, .068, 10, 24), (.004, -.056, .062, 60, 20), (-.050, -.030, .064, 100, -22), (.030, .020, .078, 20, 14), (-.012, .030, .080, 200, -12))): slab(b, .037, .037, .0032, .0184, .0004, imgmat(cu, 'plastik'), pbr('gurke', '#274a1a', .3), c=(x, y, z), rot=rz(a) @ rx(-90+e), k=16)
@@ -307,9 +307,9 @@ def teller_salat(haar=False, **k):
     if haar: hair_strand(b, (.0, -.012, .0915), .095, 5, .00016)
     return done(b, 'teller_salat', (-r, 0, .04), mitte=(r, 0, 0))
 def graphic_cucumber():
-    p = os.path.join(OUT, 'gurke.png')
+    p = os.path.join(OUT, 'gurke2.png')
     if not os.path.exists(p):
-        os.makedirs(OUT, exist_ok=True); n = 512; yy, xx = np.mgrid[-1:1:n*1j, -1:1:n*1j]; r = np.hypot(xx, yy); th = np.arctan2(yy, xx); base = np.array((222, 232, 176)); a = np.full((n, n, 3), base, float); a += (G.fbm(n, n, 60, 1)*5)[..., None]; core = np.clip((.56+.03*np.cos(3*th)-r)*12, 0, 1)[..., None]; a = a*(1-core*.22)+np.array((186, 206, 122))*core*.22
+        os.makedirs(OUT, exist_ok=True); n = 512; yy, xx = np.mgrid[-1:1:n*1j, -1:1:n*1j]; r = np.hypot(xx, yy); th = np.arctan2(yy, xx); base = np.array((206, 222, 146)); a = np.full((n, n, 3), base, float); a += (G.fbm(n, n, 60, 1)*5)[..., None]; core = np.clip((.56+.03*np.cos(3*th)-r)*12, 0, 1)[..., None]; a = a*(1-core*.5)+np.array((160, 188, 92))*core*.5
         for i in range(27): t = i*2*math.pi/27+.05*math.sin(i*7); q = .40+.06*math.sin(i*5); dx = (xx-q*math.cos(t))*math.cos(t)+(yy-q*math.sin(t))*math.sin(t); dy = -(xx-q*math.cos(t))*math.sin(t)+(yy-q*math.sin(t))*math.cos(t); m = np.clip((1-np.hypot(dx/.085, dy/.030))*4, 0, 1)[..., None]; a = a*(1-m*.8)+np.array((240, 238, 204))*m*.8
         e = np.clip((r-.90)*18, 0, 1)[..., None]; a = a*(1-e)+np.array((62, 104, 40))*e; cv2.imwrite(p, a[..., ::-1].clip(0, 255).astype('u1'))
     return p
@@ -387,7 +387,7 @@ def keksdose(farbe='#8e2f2c', offen=True, kekse=9, text='Kekse', **k):
 def bilderrahmen(img=None, w=.15, h=.20, holz='nuss', steht=True, **k):
     """framed picture; origin = centre of the lower edge"""
     img = img or G.foto_datei('platz'); b = MB(1); m = wood(holz) if holz in ('nuss', 'eiche', 'dunkel', 'hell') else pbr('rahmen'+holz, holz, .35, coat=.3); f = .019; mt = pbr('passepartout', '#f1ede2', .8, bump=.2); W, H = w+2*f, h+2*f
-    for (x, z, L, a) in ((0, H/2-f/2, W, 0), (0, -H/2+f/2, W, 180), (-W/2+f/2, 0, H, 90), (W/2-f/2, 0, H, -90)):   # mitred profile
+    for (x, z, L, a) in ((0, H/2-f/2, W, 0), (0, -H/2+f/2, W, 180), (-W/2+f/2, 0, H, -90), (W/2-f/2, 0, H, 90)):   # mitred profile
         pr = np.array([(-f/2, .008), (-f/2, -.006), (-f/2+.003, -.009), (f*.18, -.0075), (f/2-.002, -.003), (f/2, .001)]); q = -ry(a)[:, 0]; X = []
         for e in (-1, 1): X.append(np.stack([e*(L/2-(p[0]+f/2)) *np.array((1, 0, 0))+np.array((0, p[1], -p[0])) for p in pr]))
         X = np.array(X) @ ry(a).T+(x, 0, z); b.grid(X, m, np.stack([np.array([[-L/2]*6, [L/2]*6]), np.broadcast_to(pr[:, 0]+x+z*2, (2, 6))], -1), False)

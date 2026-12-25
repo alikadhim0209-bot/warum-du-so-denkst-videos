@@ -123,12 +123,12 @@ def anruf(name='Mama', zeit='02:47', status=None, uhr='14:32', eingehend=False, 
         for x, g, t in ((215, 'mikro', 'Stumm'), (540, 'tasten', 'Tasten'), (865, 'laut', 'Lautsprecher')): _receiver(im, (x, 1560), 105, (72, 82, 104), glyph=g); ctext(d, x, 1715, t, F('inter', 42), (215, 220, 232))
         _receiver(im, (PW//2, 1990), 130, (226, 58, 52), 0)
     rr(d, (370, PH-38, 710, PH-26), 6, fill=(235, 238, 245)); return im
-def chat(messages=(('sie', 'Bist du schon da?', '14:30'), ('ich', 'Bin in 5 Minuten da!', '14:31')), name='Lena', status='online', uhr='14:32', foto=None, farbe='#b0687a', groesse=78, tippt=False):
+def chat(messages=(('sie', 'Bist du schon da?', '14:30'), ('ich', 'Bin in 5 Minuten da!', '14:31')), name='Lena', status='online', uhr='14:32', foto=None, farbe='#b0687a', groesse=92, tippt=False):
     """messages: (who, text[, time]); who = 'ich' -> right/coloured, everything else left. The last messages are shown."""
     im = Image.new('RGB', (PW, PH), (236, 232, 226)); a = np.asarray(im, 'f4')+(fbm(PH, PW, 260, 5, 2)*2.2)[..., None]; im = Image.fromarray(a.clip(0, 255).astype('u1')); d = ImageDraw.Draw(im)
-    f = F('inter', groesse); ft = F('inter', 40); B = []; lh = groesse*1.24
+    f = F('inter6', groesse); ft = F('inter', 42); B = []; lh = groesse*1.24
     for m in messages:
-        who, t = m[0], m[1]; tm = m[2] if len(m) > 2 else ''; ls = wrap(t, f, 760); w = max(max(tw(x, f) for x in ls), tw(tm, ft)+40)+84; h = len(ls)*lh+58+(50 if tm else 0); B.append((who == 'ich', ls, tm, w, h))
+        who, t = m[0], m[1]; tm = m[2] if len(m) > 2 else ''; ls = wrap(t, f, 830); w = max(max(tw(x, f) for x in ls), tw(tm, ft)+40)+84; h = len(ls)*lh+58+(50 if tm else 0); B.append((who == 'ich', ls, tm, w, h))
     if tippt: B.append((False, ['•  •  •'], '', 300, lh+50))
     tot = sum(b[4]+30 for b in B); top, bot = 330, PH-250; y = top if tot < bot-top else bot-tot
     for me, ls, tm, w, h in B:
@@ -191,11 +191,11 @@ def app_bank(titel='Überweisung gesendet', betrag=50.0, an='Lena Berger', saldo
     rr(d, (50, 2050, PW-50, 2200), 75, fill=(24, 62, 74)); ctext(d, PW/2, 2125, 'Fertig', F('inter6', 64), (255, 255, 255)); return im
 def foto_datei(name='platz', w=1200, h=1600):
     """demo photographs (tone-mapped crops of the CC0 HDRIs): platz, meer, abend, bruecke"""
-    p = os.path.join(OUT, f'foto_{name}_{w}x{h}.jpg')
+    p = os.path.join(OUT, f'foto2_{name}_{w}x{h}.jpg')
     if not os.path.exists(p):
         os.makedirs(OUT, exist_ok=True); f, u, v, fov = dict(platz=('san_giuseppe_bridge_2k.hdr', .47, .05, 62), meer=('blouberg_sunrise_2_1k.hdr', .5, .06, 60), abend=('venice_sunset_1k.hdr', .60, .10, 60), bruecke=('pedestrian_overpass_1k.hdr', .75, .06, 65))[name]
         e = cv2.imread(os.path.join(R, 'assets', 'hdr', f), -1); H, W = e.shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype('f4'); fl = .5*h/math.tan(math.radians(fov/2)); X, Y = (xx-w/2)/fl, -(yy-h/2)/fl; az = np.arctan(X); el = np.arctan(Y/np.sqrt(1+X*X))+v
-        o = cv2.remap(e, (((u+az/2/math.pi)%1)*W).astype('f4'), ((.5-el/math.pi)*H).astype('f4'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); o = np.clip(np.nan_to_num(o, posinf=500), 0, 500)/np.percentile(o, 60)*.35; o = o*(1+o/9)/(1+o); o = cv2.GaussianBlur((o**(1/2.2)*255).clip(0, 255).astype('u1'), (0, 0), .8); cv2.imwrite(p, o, [1, 93])
+        o = cv2.remap(e, (((u+az/2/math.pi)%1)*W).astype('f4'), ((.5-el/math.pi)*H).astype('f4'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); o = np.clip(np.nan_to_num(o, posinf=500), 0, 500)/np.percentile(o, 60)*.75; o = o*(1+o/9)/(1+o); o = cv2.GaussianBlur((o**(1/2.2)*255).clip(0, 255).astype('u1'), (0, 0), .8); cv2.imwrite(p, o, [1, 93])
     return p
 # ------------------------------------------------------------------ paper documents
 def bon(items=(('Milch 1,5 %', 1.19), ('Bauernbrot', 3.49), ('Butter', 2.29), ('Äpfel 1 kg', 2.99)), total=None, laden='FRISCHEMARKT AM TOR', datum='12.05.2025  14:32', markiert=None, gegeben=None, rueck=None, fuss='Vielen Dank für Ihren Einkauf!', titel=None, nr='0417'):
@@ -241,7 +241,7 @@ def _head(im, firma, unter, adr):
 def _table(im, d, y, rows, cols, fs, mk, M, lw=None):
     """rows of tuples, cols = [(x, anchor)]"""
     for i, r in enumerate(rows):
-        t0, m = unmark(r[0]); m = m or i in mk; fz = fs*(1.32 if m else 1); h = fz*1.75; r = (t0,)+tuple(r[1:])
+        t0, m = unmark(r[0]); m = m or i in mk; fz = fs*(1.5 if m else 1); h = fz*1.75; r = (t0,)+tuple(r[1:])
         for j, (t, (x, a, w)) in enumerate(zip(r, cols)):
             if t is None: continue
             t = euro(t, True, False) if not isinstance(t, str) else t; c = (30, 33, 40)
@@ -256,7 +256,7 @@ def _marks(im, M):
 def rechnung(firma='Meisterbetrieb Hollberg', an=('Lena Berger', 'Lindenweg 4'), nr='2025-0417', datum='12. Mai 2025', posten=(('Anfahrt', 45.0), ('Arbeitszeit 2 Std.', 130.0), ('Material', 38.5)), total=None, markiert=None, titel='Rechnung', hinweis='Zahlbar innerhalb von 14 Tagen.', stempel=None):
     im = _doc(2); d = _head(im, firma, 'Lindenweg 12 · Telefon 0151 000 000', an); mk = set(markiert if isinstance(markiert, (list, tuple, set)) else [] if markiert is None else [markiert]); M = []
     d.text((1150, 268), datum, font=F('inter', 28), fill=(50, 54, 62), anchor='ra'); d.text((90, 440), titel, font=fit(titel, 'inter9', 92, 1060), fill=(24, 28, 36)); d.text((90, 556), 'Nr. '+nr, font=F('inter', 32), fill=(100, 105, 115))
-    y = _table(im, d, 630, [(a, euro(b)) for a, b in posten], [(100, 'lm', 700), (1140, 'rm', 330)], 42, mk, M); total = sum(b for a, b in posten) if total is None else total; y += 26; h = 124
+    y = _table(im, d, 630, [(a, euro(b)) for a, b in posten], [(100, 'lm', 700), (1140, 'rm', 330)], 50, mk, M); total = sum(b for a, b in posten) if total is None else total; y += 26; h = 124
     d.text((100, y+h/2), 'Gesamt', font=F('inter9', 76), fill=(20, 24, 32), anchor='lm'); d.text((1140, y+h/2), euro(total), font=fit(euro(total), 'inter9', 92, 720), fill=(20, 24, 32), anchor='rm')
     if 'total' in mk or 'summe' in mk or not mk and not M: M.append((78, y+4, 1162, y+h-4))
     y += h+50
@@ -276,7 +276,7 @@ def kontoauszug(rows=(('02.05.', 'Gehalt', 2140.00), ('03.05.', 'Miete', -780.00
     R2 = []
     for i, r in enumerate(rows):
         t, m = unmark(r[1]); R2.append((r[0], t, r[2])); m and mk.add(i)
-    y = _table(im, d, y+62, R2, [(100, 'lm', 170), (290, 'lm', 480), (1140, 'rm', 340)], 46, mk, M); y += 30; col = (168, 34, 32) if (saldo if not isinstance(saldo, str) else 0) < 0 else (20, 24, 32)
+    y = _table(im, d, y+62, R2, [(100, 'lm', 170), (290, 'lm', 470), (1140, 'rm', 380)], 52, mk, M); y += 30; col = (168, 34, 32) if (saldo if not isinstance(saldo, str) else 0) < 0 else (20, 24, 32)
     d.text((100, y+60), 'Kontostand', font=F('inter9', 66), fill=(20, 24, 32), anchor='lm'); d.text((1140, y+60), euro(saldo), font=fit(euro(saldo), 'inter9', 84, 620), fill=col, anchor='rm')
     if 'saldo' in mk: M.append((78, y+4, 1162, y+116))
     return _marks(im, M)
@@ -289,7 +289,7 @@ def brief(text='Liebe Ruth,\nich habe lange überlegt, ob ich dir schreibe. Es t
         if liniert:
             for y in range(int(150+size*.95), H-80, int(size*1.08)): d.line([(40, y), (W-40, y)], fill=(190, 205, 226), width=3)
         handwrite(im, (mg, 130), text, font, size, farbe or (26, 38, 92), W-2*mg, seed=seed, lead=1.08, slope=-.008 if not liniert else 0); return im
-    size = size or 50; y = 150; M = []
+    size = size or 64; y = 150; M = []
     if absender: d.text((mg, y), absender, font=fit(absender, 'serif7', 50, W-2*mg), fill=(30, 34, 44)); y += 74; d.line([(mg, y), (W-mg, y)], fill=(120, 126, 138), width=3); y += 90
     if betreff:
         for l in wrap(betreff, F('serif7', size*1.35), W-2*mg): d.text((mg, y), l, font=F('serif7', size*1.35), fill=(22, 24, 30)); y += size*1.9
@@ -310,16 +310,16 @@ def zettel(text='Bin gleich zurück!', farbe='gelb', font='hand7', size=None, se
         if len(ls)*size*.86 < W-170 and max(tw(l, F(font, size)) for l in ls) < W-140: break
         size *= .95
     handwrite(im, (80, (W-len(ls)*size*.86)/2-size*.12), '\n'.join(ls), font, size, tinte or (24, 26, 38), None, .86, seed, slope=-.02); return im
-def vertrag(titel='Mietvertrag', absaetze=('§ 1 Mietsache', 'Vermietet wird die Wohnung im zweiten Stock.', '§ 2 Miete', '!Die Miete beträgt 780 Euro im Monat.', '§ 3 Kündigung', 'Die Frist beträgt drei Monate.'), unterschrift=None, name='', datum='12. Mai 2025', size=48, stift='#1c2a66'):
+def vertrag(titel='Mietvertrag', absaetze=('§ 1 Mietsache', 'Vermietet wird die Wohnung im zweiten Stock.', '§ 2 Miete', '!Die Miete beträgt 780 Euro im Monat.', '§ 3 Kündigung', 'Die Frist beträgt drei Monate.'), unterschrift=None, name='', datum='12. Mai 2025', size=58, stift='#1c2a66'):
     """contract page; paragraphs starting with § are headings, '!' = marker, unterschrift = handwritten signature (None = empty line)"""
     im = _doc(4); d = ImageDraw.Draw(im); y = 110; M = []; f = fit(titel, 'serif7', 96, 1060); ctext(d, 620, y+50, titel, f, (20, 22, 28)); y += 170; d.line([(110, y), (1130, y)], fill=(60, 64, 72), width=3); y += 50
     for p in absaetze:
-        p, m = unmark(p); h = p.startswith('§'); fz = F('serif7' if h or m else 'serif', size*(1.15 if m else 1))
+        p, m = unmark(p); h = p.startswith('§'); fz = F('serif7' if h or m else 'serif', size*(1.28 if m else 1))
         if h: y += 22
         for l in wrap(p, fz, 1020):
             d.text((110, y), l, font=fz, fill=(28, 30, 36))
-            if m: M.append((96, y-8, 110+tw(l, fz)+16, y+size*1.62))
-            y += size*(1.75 if m else 1.55)
+            if m: M.append((96, y-8, 110+tw(l, fz)+16, y+size*1.80))
+            y += size*(1.92 if m else 1.5)
         y += 14
     _marks(im, M); d = ImageDraw.Draw(im); y = max(y+190, 1480); sx = 560; d.line([(110, y), (480, y)], fill=(40, 42, 50), width=3); d.line([(sx, y), (1130, y)], fill=(40, 42, 50), width=3); d.text((110, y+12), 'Datum', font=F('serif', 28), fill=(80, 84, 92)); d.text((sx, y+12), 'Unterschrift'+(f' {name}' if name else ''), font=F('serif', 28), fill=(80, 84, 92))
     if unterschrift: handwrite(im, (125, y-86), datum.replace('Mai', 'Mai'), 'hand', 72, hexc(stift), None, seed=3); handwrite(im, (sx+20, y-150), unterschrift, 'alt' if len(unterschrift) < 16 else 'hand', 96 if len(unterschrift) < 12 else 80, hexc(stift), None, seed=5, slope=-.05)
@@ -379,7 +379,7 @@ def geldschein(betrag=50, seed=1, rueck=False):
     sx = int(W*.80); st = np.asarray(im, 'f4').copy(); w = int(W*.055); sh = np.linspace(0, 1, w)[None, :, None]; hol = np.stack([.72+.2*np.sin(yy[:, :w]/60+k+xx[:, :w]/30) for k in (0, 1.2, 2.2)], -1)*255; st[:, sx:sx+w] = st[:, sx:sx+w]*.25+hol*.75; im = Image.fromarray(st.clip(0, 255).astype('u1'))
     rngs = np.random.default_rng(seed); ImageDraw.Draw(im).text((W*.36, H*.07), 'FG'+''.join(str(z) for z in rngs.integers(0, 10, 9)), font=F('cond7', H*.075), fill=(24, 24, 28))
     a = np.asarray(im, 'f4')*(1-.05*np.clip(fbm(H, W, 160, seed, 3), -1, 1.6))[..., None]; return Image.fromarray(a.clip(0, 255).astype('u1'))
-def schulheft(text='Meine Familie\nIch habe eine Mama und\neinen Papa und eine\nliebe Oma.', korrektur=None, note=None, seed=1, lineatur='liniert', size=112, font='kind', tinte=(40, 62, 140)):
+def schulheft(text='Meine Familie\nIch habe eine Mama\nund einen Papa und\neine liebe Oma.', korrektur=None, note=None, seed=1, lineatur='liniert', size=112, font='kind', tinte=(40, 62, 140)):
     """exercise book page, child's handwriting; korrektur = red teacher's note, note = red mark ('1', '5')"""
     W, H = 1240, 1754; im = paper(W, H, (250, 249, 244), seed, .8); d = ImageDraw.Draw(im); lh = int(size*1.26)
     if lineatur == 'kariert':
