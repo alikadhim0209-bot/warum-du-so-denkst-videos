@@ -257,6 +257,7 @@
      "name": "klingeln_mehrfach",
      "line": "l2",
      "word": 4,
+     "at": 0.33,
      "prompt": "three different apartment buzzers ringing one after another, muffled",
      "secs": 2.0
     }
