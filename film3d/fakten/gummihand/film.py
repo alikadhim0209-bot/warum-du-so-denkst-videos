@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector, Quaternion
 A = np.array; sm = lambda a, b, x: (lambda u: u*u*(3-2*u))(np.clip((x-a)/(b-a), 0, 1))
 Z_ = kern.ROOT+'/cache/fakten/gummihand'; os.makedirs(Z_, exist_ok=True)
-TIPS = {1: (.066, -.088, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
+TIPS = {1: (.081, -.107, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
 def folge(P, f): return float(np.interp(f, [p[0] for p in P], [p[1] for p in P]))
 def jeden(fn):
     """fn(frame) after every frame change (meshes that are recomputed)"""
@@ -118,7 +118,7 @@ def treffer(f, T, stark=1.):
         if f <= f0+bl: a = min(1., .55+.45*(f-f0+1)); pl += a*stark; an = a*(1+.12*math.cos((f-f0)*1.4)*math.exp(-(f-f0)/5))
         else: an = 0.; pl += schwing(f, f0+bl, .55*stark, 4., 5.5, 1.1)*1.; ho += schwing(f, f0+bl+1, .16, 5, 5.5, math.pi)
         for i in range(1, 6):
-            z = {1: .55, 2: .80, 3: .72, 4: .82, 5: .95}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
+            z = {1: .16, 2: .34, 3: .30, 4: .34, 5: .38}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
             sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] += sp*an*stark if an else schwing(f, f0+bl, sp*.8, 8, 5+.3*i)
         nx += schwing(f, f0+bl+1, .22, 7, 6.3, 1.5)*(an == 0)
     return dict(platt=max(-.25, pl), k=k, q=q, neig=(nx, ny), hoch=ho)
@@ -311,7 +311,7 @@ def s2(t):
     def form(f):
         k = {}; q = {}; hz = sm(u, u+12, f)
         for i in range(1, 6):
-            z = {1: .62, 2: .95, 3: .86, 4: .98, 5: 1.1}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
+            z = {1: .16, 2: .30, 3: .26, 4: .30, 5: .34}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
         return dict(platt=1-.80*hz-.2*sm(g, g+5, f)+schwing(f, g+2, .16, 5, 5.5), k=k, q=q, neig=(schwing(f, g+3, .16, 7, 6, 1.5), 0))
     Gummi(form, loc=GH); schlag(bogenweg([(1, 0), (u, 0), (u+13, 40), (N, 52)]), lambda f: 1-sm(u-1, u+3, f)); kamera([(1, (-.10, -.86, .875), (.055, -.475, .775)), (N, (-.04, -.80, .885), (.060, -.48, .768))], 50)
 def paar(t, form=None, gm=None):
@@ -340,7 +340,7 @@ def s9(t):
 def s8(t):
     buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 5); lege(Mo, h); m = gummimat(); s, g = t.wort('spüren'), t.wort('Gummi'); wert(m, 'haut', [(1, 0), (s, 0), (s+12, 1), (t.N, 1)]); wert(m, 'glut', [(1, 0), (s, 0), (s+8, .16), (s+22, .05), (t.N, .03)])
     Gummi(None, m, GH); fuehre(GH, lambda f: takt(f+8, 1, 22), dreh_=-112, kipp=40); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'besorgt', s, .7); Mo.emotion(h, 'geschockt', g-4, 1.3, blend=5); Mo.look(h, GH+Vector((0, -.09, .04)), 0, .7); Mo.look(h, (.08, -1.4, 1.22), g-3, .6); gesichtslicht((0, -.15, 1.25), .62)
-    kamera([(1, (-.04, -.98, 1.24), (.015, -.40, .895)), (g-6, (-.03, -.96, 1.22), (.01, -.38, .915)), (t.N, (-.02, -.98, 1.26), (.0, -.32, .98))], 41)
+    kamera([(1, (-.04, -.98, 1.24), (.015, -.39, .925)), (g-6, (-.03, -.97, 1.22), (.01, -.38, .94)), (t.N, (-.02, -.98, 1.26), (.0, -.32, .995))], 35)
 def s10(t):
     buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 7); lege(Mo, h); N = t.N; d, z = t.wort('droht'), t.wort('Schwitzen'); Gummi(None, loc=GH); hb = bogenweg([(1, 0), (d-10, .05), (d+10, 1), (N, 1.1)]); schlag(bogenweg([(1, 10), (d-10, 14), (d+10, 44), (z, 38), (N, 46)]), yaw=-10, ver=lambda f: Vector((.015*hb(f), .02*hb(f), .13*hb(f))))
     from actors import eyes; Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'aengstlich', d, 1.1); Mo.look(h, GH+Vector((.02, -.05, .12)), 0, .6); Mo.look(h, GH+Vector((.10, -.05, .30)), d+2, .5, 10); Mo.look(h, GH+Vector((.12, -.05, .32)), z); gesichtslicht((0, -.15, 1.25), .62)
@@ -370,7 +370,7 @@ def s11(t):
     c = schirm(None); c.scale = (1.35,)*3; c.location = GH+Vector((.053, -.106, .0)); c.rotation_mode = 'XYZ'
     for f in range(1, N+1): w = schwing(f, e, .34, 14, 9, -1.57)+.03*math.sin(f*.35)+schwing(f, 6, .16, 9, 9, -1.57); c.rotation_euler = (-.30+.4*w, .34+w, .5*w); c.keyframe_insert('rotation_euler', frame=f)
     schlag(bogenweg([(1, 88), (g-2, 88), (g+20, 60), (N-6, 58), (N+4, 0, 'r')])); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'misstrauisch', t.wort('völlig')); Mo.emotion(h, 'aengstlich', g+4); Mo.look(h, GH+Vector((0, -.09, .04)), 0); Mo.look(h, GH+Vector((.1, -.08, .32)), g+2, .4); gesichtslicht((0, -.15, 1.25), .62)
-    kamera([(1, (-.03, -1.06, 1.27), (.0, -.33, .965)), (e, (-.02, -.93, 1.26), (.015, -.38, .915)), (g+4, (-.03, -.96, 1.27), (.005, -.37, .925)), (N, *KAM0)], 38)
+    kamera([(1, (-.03, -1.06, 1.27), (.0, -.33, .965)), (e, (-.02, -.97, 1.27), (.012, -.37, .94), 35), (g+4, (-.03, -.99, 1.28), (.005, -.36, .945), 35.5), (N, *KAM0)], 38)
 # ================================================================= eye and skin in section (1 unit = 1 cm for the eye, skin enlarged)
 def auge_schnitt(M0):
     """eye cut in the middle, looks to -x. radius 1.2"""

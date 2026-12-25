@@ -37,3 +37,10 @@ Teile aus fertigen Filmen in die eigene `film.py` kopieren oder importieren; fre
 - Die erste Einstellung und Übergänge zwischen zwei Kamerawegen haben gern eine Sekunde Leerlauf: Jede Einstellung beginnt schon in Bewegung.
 - Am Schluss mehrerer Filme stand das untere Bilddrittel leer, weil die Kamera zu weit zurückfuhr: nah bleiben.
 - Bild hinter dem Untertitel nicht zu hell und unruhig.
+
+## Hände, Haare, Ohren (Rückmeldung des Kanalbesitzers vom 25.12., Pflicht für jeden Film)
+"Die Hände machst du oft falsch. Sie sollen immer in der richtigen Position sein, nicht durch Gegenstände durchgehen oder komisch in Gegenständen stecken, sondern normal aussehen. Die Haare der Charaktere glitzern ein bisschen, und die Ohren sind komisch."
+- **Jede Einstellung mit einer Hand** groß ansehen (Ausschnitt um die Hand, mindestens 700 px breit), am Anfang, in der Mitte, am Ende und bei jeder Berührung. Fragen: Berühren die Finger das Ding wirklich (kein Spalt, kein Schweben)? Steckt kein Finger und kein Handballen im Ding, im Tisch, im Körper, in der Kleidung? Liegt der Daumen gegenüber den Fingern? Ist es die richtige Hand (links/rechts), Handfläche auf der richtigen Seite, Handgelenk nicht geknickt oder verdreht? Bewegt sich das Ding zusammen mit der Hand?
+- Eine Hand, die nichts hält, hängt oder liegt entspannt und leicht gekrümmt da, sie schwebt nicht mit gespreizten Fingern in der Luft.
+- Passt ein Griff nicht: Ding oder Griff ändern (Ding dünner, Hand von der anderen Seite, flach darunter, zwei Finger statt fünf), Hand aus dem Bild nehmen oder die Einstellung ohne Hand erzählen. Lieber keine Hand als eine falsche.
+- **Haare** dürfen von Bild zu Bild nicht flimmern oder funkeln: sechs aufeinanderfolgende Bilder nebeneinander ansehen. **Ohren**: keine Punkte oder Stoppeln am Ohr, kein rotes Leuchten, nicht abstehend.

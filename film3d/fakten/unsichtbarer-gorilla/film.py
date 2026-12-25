@@ -26,7 +26,8 @@ def regal(grau=False):
             x += b+2+abs(nei)//3
     X, Y = np.meshgrid(np.linspace(-1, 1, w), np.linspace(0, 1, h)); li = .62+.55*np.exp(-((X+.55)**2/.5+(Y-.25)**2/.18)); im *= li[..., None]; im = cv2.GaussianBlur(im, (0, 0), 15)
     for x, y, r, c in ((255, 420, 60, (1., .70, .34)), (1290, 760, 34, (1., .62, .30)), (1180, 250, 26, (.95, .66, .36))): g = np.zeros((h, w), 'f4'); cv2.circle(g, (x, y), r, 1., -1, cv2.LINE_AA); im += cv2.GaussianBlur(g, (0, 0), 6)[..., None]*np.array(c)*.42+cv2.GaussianBlur(g, (0, 0), 90)[..., None]*np.array(c)*.5
-    im = np.clip(im*.26+im.mean(2, keepdims=True)*np.array([1.30, .90, .60])*.74, 0, 1)*.9
+    im = np.clip(im*.26+im.mean(2, keepdims=True)*np.array([1.30, .90, .60])*.74, 0, 1)*1.25
+    im = np.clip(im, 0, 1)
     if grau: im = im.mean(2, keepdims=True).repeat(3, 2)*.75
     cv2.imwrite(p, (im[..., ::-1]*255).astype('u1')); return p
 def bildflaeche(pfad, breite, hoehe, loc, name='bildflaeche', kraft=1., alpha=False, folge=0, rot=(math.pi/2, 0, 0)):
@@ -39,35 +40,36 @@ def bildmat(name, pfad, kraft=1., alpha=False, folge=0):
     if alpha: mx = N('ShaderNodeMixShader'); tr = N('ShaderNodeBsdfTransparent'); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.name = 'deck'; mu.inputs[1].default_value = 1; L(t.outputs[1], mu.inputs[0]); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(e.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0])
     return m
 # ================================================================== the game table
-TIEF = dict(rot=-2.0, schwarz=-.55, gorilla=1.32); RX = 1.52; BR = .36        # lanes (y) and how far the ball centre runs
+TIEF = dict(rot=-2.0, schwarz=-.55, gorilla=1.32); RX = 1.55; BR = .36        # lanes (y) and how far the ball centre runs
 def zimmer(grau=False, hell=1.):
     """table, game board, shelf, warm light"""
     import bpy; from common import hdri, area; from mathutils import Vector
     hdri('monochrome_studio_02_1k.hdr', .16 if grau else .42, 30); k = .42 if grau else 1.; tisch = holzmat('tischholz', '#8a5630', '#5a331b', 'x', .38, .3, .8); box((16, 11.6, .5), (0, -3.2, -.25), tisch, .12, 'tisch')
     for y in (-5.4, -4.1, -2.8, -1.4, .1, 1.6): box((16, .018, .006), (0, y, .001), ma('fuge', '#2c170b', rau=.9), 0, 'fuge')
-    ah = holzmat('brettholz', '#efcf9c', '#dbae72', 'x', .36, .4, 1.); b = box((4.75, 3.3, .16), (0, -1.2, .08), ah, .05, 'brett'); lei = holzmat('leiste', '#c98f55', '#a86d38', 'x', .36, .4, 1.)
-    for y in (-2.88, .48): box((4.95, .13, .27), (0, y, .135), lei, .045, 'leiste')
-    for y in (TIEF['rot'], TIEF['schwarz']):
-        for d in (-.44, .44): box((3.1, .022, .004), (0, y+d, .162), ma('bahnlinie', '#c23a22' if y < -1 else '#4a4a50', rau=.5), 0, 'linie')
+    ah = holzmat('brettholz', '#efcf9c', '#dbae72', 'x', .36, .4, 1.); b = box((4.75, 4.1, .16), (0, -1.55, .08), ah, .05, 'brett'); lei = holzmat('leiste', '#c98f55', '#a86d38', 'x', .36, .4, 1.)
+    for y in (-3.62, .48): box((4.95, .13, .27), (0, y, .135), lei, .045, 'leiste')
+    for n, fn, fa in (('r', lambda u: ROT_Y(u), '#c23a22'), ('s', lambda u: SCHWARZ_Y(u), '#4a4a50')):          # painted lanes
+        for d in (-.46, .46): schlauch([(-1.35+2.7*q/14, fn((-1.35+2.7*q/14)/(2*RX)+.5)+d, .158) for q in range(15)], .013, ma('bahnlinie'+n, fa, rau=.5), None, 'linie')
     o = bildflaeche(regal(grau), 15.2, 19.2, (0, 9.5, -1.2), 'regal', 1.); o.visible_diffuse = False
     L_ = [area(Vector((-4.2, -5.2, 7.2)), Vector((0, -.4, .5)), 3.2, 1150*k*hell, (1, .90, .76), 'key'), area(Vector((4.8, -3.5, 4.2)), Vector((0, 0, .8)), 3.5, 330*k*hell, (.95, .96, 1), 'fill'), area(Vector((3.2, 5.2, 5.5)), Vector((0, .6, 1.2)), 2.4, 620*k*hell, (1, .84, .64), 'rim')]
     for q in L_: q.visible_camera = False
     return L_
-BZ = .16+BR
+BZ = .16+BR; ROT_Y = lambda u: -1.98-.78*math.sin(math.pi*min(1, max(0, u)))**.8; SCHWARZ_Y = lambda u: -1.14+.52*math.sin(math.pi*min(1, max(0, u)))
 # --- times of the six crossings: hits[0] = start left, hits[6] = sixth arrival, just before "Stopp"
-STOPP = zeit('s3', 'Stopp'); HITS = [-.10, 1.12, 2.28, 3.36, 4.72, 5.90, STOPP-.10]
+STOPP = zeit('s3', 'Stopp'); HITS = [-.12, 1.10, 2.12, 3.26, 4.78, 5.86, STOPP-.10]
+SPRUNG = {0: [(.30, .56, .22)], 1: [(.22, .50, .34), (.50, .70, .14)], 2: [(.36, .58, .16), (.58, .84, .36)], 3: [(.60, .90, .62)], 4: [(.18, .52, .42), (.52, .74, .16)], 5: [(.24, .42, .18), (.42, .64, .34), (.64, .80, .12)]}     # hops: from, to (share of the way), height
 def rot_ort(z):
-    """red ball: exactly six crossings; the fourth (while the gorilla waves) with a hop in the front, the third and fifth swing out"""
-    if z <= HITS[0]: return (-RX, TIEF['rot'], BZ), 0
-    if z >= HITS[6]: return (-RX+.0*z, TIEF['rot'], BZ), 6
-    i = bisect.bisect_right(HITS, z)-1; u = (z-HITS[i])/(HITS[i+1]-HITS[i]); w = u+.10*math.sin(2*math.pi*u)/(2*math.pi)*-1; x = -RX+2*RX*w; x = x if i % 2 == 0 else -x; a = math.sin(math.pi*u)
-    y = TIEF['rot']+(0, .10, -.22, -.20, .16, -.12)[i]*a; h = {3: .52, 1: .0}.get(i, 0.); hz = 0
-    if i == 3 and .22 < u < .80: q = (u-.22)/.58; hz = h*4*q*(1-q)
-    if i == 5 and .55 < u < .80: q = (u-.55)/.25; hz = .13*4*q*(1-q)
+    """red ball: exactly six crossings. In the fourth, while the gorilla waves, it nearly stops in the middle, wobbles and then jumps on"""
+    if z <= HITS[0]: return (-RX, ROT_Y(0), BZ), 0
+    if z >= HITS[6]: return (-RX, ROT_Y(1), BZ), 6
+    i = bisect.bisect_right(HITS, z)-1; u = (z-HITS[i])/(HITS[i+1]-HITS[i]); w = float(np.interp(u, *zip(*((0, 0), (.12, .16), (.26, .37), (.38, .47), (.48, .50), (.56, .49), (.64, .55), (.78, .76), (.90, .92), (1, 1))))) if i == 3 else u-.06*math.sin(2*math.pi*u)*(1 if i % 2 else -1)/2
+    x = -RX+2*RX*w; x = x if i % 2 == 0 else -x; y = ROT_Y(w)+(.0, .12, -.10, .05, .14, -.08)[i]*math.sin(2*math.pi*w); hz = 0
+    for a, b, h in SPRUNG[i]:
+        if a < u < b: q = (u-a)/(b-a); hz = h*4*q*(1-q)
     return (x, y, BZ+hz), i
 def schwarz_ort(z):
     """black ball: against the beat, on its own lane"""
-    T_ = [-.62, .72, 1.78, 2.86, 4.05, 5.20, 6.45, 7.75]; i = max(0, min(6, bisect.bisect_right(T_, z)-1)); u = min(1, max(0, (z-T_[i])/(T_[i+1]-T_[i]))); x = -RX+2*RX*u; x = -x if i % 2 == 0 else x; return (x, TIEF['schwarz']+.10*math.sin(math.pi*u)*(-1)**i, BZ), i, T_
+    T_ = [-.62, .72, 1.78, 2.86, 4.05, 5.20, 6.45, 7.75]; i = max(0, min(6, bisect.bisect_right(T_, z)-1)); u = min(1, max(0, (z-T_[i])/(T_[i+1]-T_[i]))); x = -RX+2*RX*u; x = -x if i % 2 == 0 else x; return (x, SCHWARZ_Y(u), BZ), i, T_
 # --- the gorilla: in from the right on "Ball", waves in the middle on "bleib", out at the left before "Stopp"
 G_AN = zeit('s1', 'Ball')-.05; G_DA = zeit('s2', 'bleib')-.12; G_AB = G_DA+.92; G_WEG = STOPP-.14; G_X = 3.75
 def gorilla_x(z):
@@ -81,7 +83,7 @@ def kugel_kopf(z, seite):
     x = rot_ort(z)[0]; q = -2.32*(-1 if seite > 0 else 1); return math.degrees(math.atan2(x[0]-q, 1.6+abs(x[0]-q)*.25))
 def spiel(zeiten, bilder, grau=False, dichte=8500, gorilla=True):
     """poses the whole take: at frame bilder[i] the film time is zeiten[i]"""
-    Mm.GRAU[0] = 1. if grau else 0.; zimmer(grau); K_ = [Kegel('#f6f4ee', '#6b3f22', (-2.32, -1.25, .16), 0), Kegel('#ffbe1a', '#2a2320', (2.32, -1.25, .16), 1)]; r, s = ball('#e30606', BR, 'rot'), ball('#1b1c20', BR, 'schwarz', streif='#6d7078'); rollen(r, bilder, [rot_ort(z)[0] for z in zeiten], BR); rollen(s, bilder, [schwarz_ort(z)[0] for z in zeiten], BR); T_ = schwarz_ort(0)[2]
+    Mm.GRAU[0] = 1. if grau else 0.; zimmer(grau); K_ = [Kegel('#f6f4ee', '#6b3f22', (-2.32, -1.25, .16), 0), Kegel('#ffbe1a', '#2a2320', (2.33, -1.58, .16), 1)]; r, s = ball('#e30606', BR, 'rot'), ball('#1b1c20', BR, 'schwarz', streif='#6d7078'); rollen(r, bilder, [rot_ort(z)[0] for z in zeiten], BR); rollen(s, bilder, [schwarz_ort(z)[0] for z in zeiten], BR); T_ = schwarz_ort(0)[2]
     for b, z in zip(bilder, zeiten):
         for k, se in zip(K_, (-1, 1)):
             q = 0.
@@ -96,12 +98,12 @@ def spiel(zeiten, bilder, grau=False, dichte=8500, gorilla=True):
         for b, z in zip(bilder, zeiten): l, p = gorilla_pose(z); go.pose(b, l, **p)
         go.fertig()
     Mm.GRAU[0] = 0.; return K_, r, s, go
-CAM = ((0, -12.0, 9.0), (0, -.38, .05), 50)
+CAM = ((0, -12.65, 9.3), (0, -.66, .05), 50)
 def take(t):
     ZN = [(t.f0+i)/FPS for i in range(t.N+1)]; spiel(ZN, range(1, t.N+2)); global UNSCHAERFE; UNSCHAERFE = 0
     a = lambda z: (CAM[0][0]+.05*math.sin(z*.8), CAM[0][1]+.10*z*.25, CAM[0][2]+.03*math.sin(z*1.1)); w = [(b, a(z), CAM[1]) for b, z in zip(range(1, t.N+2, 6), ZN[::6])]
     if w[-1][0] < t.N: w.append((t.N, a(ZN[t.N-1]), CAM[1]))
-    if t.id == 's3': f = t.wort('Stopp'); w = [q for q in w if q[0] < f]+[(f, a(STOPP), CAM[1]), (f+2, a(STOPP), (0, -.38, .13)), (f+4, a(STOPP), (0, -.38, .02)), (f+7, a(STOPP), CAM[1])]
+    if t.id == 's3': f = t.wort('Stopp'); w = [q for q in w if q[0] < f]+[(f, a(STOPP), CAM[1]), (f+2, a(STOPP), (0, -.66, .13)), (f+4, a(STOPP), (0, -.66, .02)), (f+7, a(STOPP), CAM[1])]
     c = kamera(w, CAM[2], hand=0)
     for o in (c, c.constraints[0].target):
         for k in kurven(o):
@@ -112,15 +114,15 @@ def s3(t): take(t)
 
 # ================================================================== close: the two dolls
 def s4(t):
-    zimmer(); L_, R_ = Kegel('#f6f4ee', '#6b3f22', (-.80, -.95, .16), 0), Kegel('#ffbe1a', '#2a2320', (.80, -.95, .16), 1); r = ball('#e30606', .30, 'rot'); rollen(r, range(1, t.N+2), [(-.02+.5*math.exp(-i/5)*math.cos(i/3.2), -1.30, .46) for i in range(t.N+1)], .30)
+    zimmer(); L_, R_ = Kegel('#f6f4ee', '#6b3f22', (-.80, -1.25, .16), 0), Kegel('#ffbe1a', '#2a2320', (.80, -1.25, .16), 1); r = ball('#e30606', .30, 'rot'); rollen(r, range(1, t.N+2), [(-.02+.5*math.exp(-i/5)*math.cos(i/3.2), -1.60, .46) for i in range(t.N+1)], .30)
     a, u, g = t.wort('Sechs'), t.wort('Und'), t.wort('Gorilla')
     for i in range(6):                                   # six counted balls pop up on the front of the board
-        k = kugel(.150, (0, 0, 0), ma('ball_rot', '#e30606', rau=.16, lack=1.), sub=4); x = -.95+.38*i; f0 = a+i*2.6; key(k, 'scale', [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0+4, (1, 1, 1))], 'federnd'); key(k, 'location', [(1, (x, -2.28, .31)), (f0, (x, -2.28, .31)), (f0+3, (x, -2.28, .62)), (f0+6, (x, -2.28, .31)), (f0+8, (x, -2.28, .37)), (f0+10, (x, -2.28, .31))])
+        k = kugel(.150, (0, 0, 0), ma('ball_rot', '#e30606', rau=.16, lack=1.), sub=4); x = -.95+.38*i; f0 = a+i*2.6; key(k, 'scale', [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0+4, (1, 1, 1))], 'federnd'); key(k, 'location', [(1, (x, -2.62, .31)), (f0, (x, -2.62, .31)), (f0+3, (x, -2.62, .62)), (f0+6, (x, -2.62, .31)), (f0+8, (x, -2.62, .37)), (f0+10, (x, -2.62, .31))])
     for k, s in ((L_, 1), (R_, -1)):
         for b in range(1, t.N+2):
             z = st(u-3, u+4, b); h = st(g-1, g+8, b); zaehl = min(5, max(0, (b-a)/2.6)); w0 = -22*s+4*math.sin(b*.3+s); w = w0*(1-z)+66*s*z+78*s*h; k.dreh(b, w, 12*(1-z)-6*z, 0); nk = 6*math.sin((b-a)*.62)*(1-z)*st(a, a+4, b) if b < t.wort('gut')+6 else 0; k.kipp.rotation_euler = (math.radians(nk*.4), math.radians(2*s*z), math.radians(24*s*h)); k.kipp.keyframe_insert('rotation_euler', frame=b)
             k.blick(b, (-.9+1.8*zaehl/5)*(1-z)+.8*s*z, -1.*(1-z)); bl = abs(b-(u-1)) < 1.5; k.auge(b, 1+.32*st(u+3, u+7, b), .12 if bl else 1, .035*st(u+3, u+7, b))
-    kamera([(1, (.35, -10.0, 5.0), (0, -1.45, .72)), (g-1, (.05, -8.9, 4.0), (0, -1.35, .82)), (t.N, (.05, -8.9, 4.0), (0, -1.35, .82))], 62, hand=.15)
+    kamera([(1, (.35, -10.0, 5.0), (0, -1.78, .72)), (g-1, (.05, -8.9, 4.0), (0, -1.68, .82)), (t.N, (.05, -8.9, 4.0), (0, -1.68, .82))], 62, hand=.15)
 # ================================================================== flashback: rewind, then the same take again; only the gorilla has light
 def s5(t):
     h, m = t.wort('hier'), t.wort('mitten'); a = G_DA-.62; Z_ = []
@@ -187,7 +189,7 @@ def s7(t):
     g = Gorilla(); innen = Kegel('#f6f4ee', '#c98a3a', (0, 0, 0), 0); ko = innen.kopf; ko.parent = g.g['rumpf']; ko.location = (0, -.02, 1.24); [setattr(q, 'hide_render', True) for q in innen.kipp.children]
     kern.dreh([(.20, -.10), (.27, -.10), (.29, 0), (.27, .05), (.20, .02)], mat('kragenfell', '#4a4e5a', .8, relief=.4, korn=60), 48, 'kragen').parent = g.g['rumpf']; kern.dreh([(0, .0), (.16, .0), (.15, .20), (0, .22)], holzmat('kegelholz', '#f0c88f', '#d59a58', 'z', .38, .45, 1.3), 32, 'hals').parent = g.g['rumpf']; __import__('bpy').data.objects['kragen.020' if 'kragen.020' in __import__('bpy').data.objects else 'kragen'].name; [setattr(q, 'location', (0, 0, 1.0)) for q in g.g['rumpf'].children if q.name.startswith('hals')]; [setattr(q, 'location', (0, 0, 1.0)) for q in g.g['rumpf'].children if q.name.startswith('kragen')]
     for b in range(1, t.N+2):
-        z = b/FPS; u = st(k_-7, k_-1, b); auf = st(k_, k_+7, b); hoch = dict(arml=(20, -150, 0), armr=(20, 150, 0), ul=(-10, -52+18*auf, 0), ur=(-10, 52-18*auf, 0), kopf=(0, 0, 0)); p = misch(dict(kopf=(0, 0, 10*math.sin(b*.12)), roll=2.5*math.sin(b*.35), heb=.015*abs(math.sin(b*.35))), hoch, u); g.pose(b, (0, -.35, 0), **p); q = g.g['kopf']; q.location = (.05*auf, -.03+.05*auf, 1.06+.62*auf+.02*math.sin(b*.7)*auf); q.keyframe_insert('location', frame=b); q.rotation_euler = (math.radians(-8*auf), math.radians(9*auf), 0); q.keyframe_insert('rotation_euler', frame=b); s_ = .02+.98*st(k_-1, k_+1, b); ko.scale = (s_*.98,)*3; ko.keyframe_insert('scale', frame=b); innen.dreh(b, 10*math.sin(b*.3)*auf, -4*auf); innen.auge(b, 1.15, .12 if k_+13 <= b <= k_+15 else 1, .03)
+        z = b/FPS; u = st(k_-7, k_-1, b); auf = st(k_, k_+7, b); hoch = dict(arml=(20, -150, 0), armr=(20, 150, 0), ul=(-6, -74+8*auf, 0), ur=(-6, 74-8*auf, 0), kopf=(0, 0, 0)); p = misch(dict(kopf=(0, 0, 10*math.sin(b*.12)), roll=2.5*math.sin(b*.35), heb=.015*abs(math.sin(b*.35))), hoch, u); g.pose(b, (0, -.35, 0), **p); q = g.g['kopf']; q.location = (.05*auf, -.03+.05*auf, 1.06+.62*auf+.02*math.sin(b*.7)*auf); q.keyframe_insert('location', frame=b); q.rotation_euler = (math.radians(-8*auf), math.radians(9*auf), 0); q.keyframe_insert('rotation_euler', frame=b); s_ = .02+.98*st(k_-1, k_+1, b); ko.scale = (s_*.98,)*3; ko.keyframe_insert('scale', frame=b); innen.dreh(b, 10*math.sin(b*.3)*auf, -4*auf); innen.auge(b, 1.15, .12 if k_+13 <= b <= k_+15 else 1, .03)
     g.fertig(); r = ball('#e30606', .30, 'rot'); rx = lambda b: 1.05*math.sin(b*.13-1.2); rollen(r, range(1, t.N+2), [(rx(b), -1.72, .30) for b in range(1, t.N+2)], .30)
     for k, s, i in K_:
         x, y = k.wurzel.location[:2]
@@ -218,7 +220,7 @@ def s8(t):
     ring = kern.dreh([(.655+.018*math.cos(a), .018*math.sin(a)) for a in np.linspace(0, 2*math.pi, 12, endpoint=False)], mat('gruenring', '#10d850', .4, leucht=.75), 96, 'ring', (0, -1.17, 0), 'y'); st_ = [ring]
     for a in range(4): q = box((.17, .03, .036), (.74*math.cos(a*math.pi/2), -1.17, .74*math.sin(a*math.pi/2)), 'licht_gruen' if False else mat('gruenring', ''), .008, 'strich'); q.rotation_euler = (0, -a*math.pi/2, 0); st_.append(q)
     rg = gruppe(st_); A_(rg); key(rg, 'scale', [(1, (1.9, 1, 1.9)), (sch, (1.75, 1, 1.75)), (sch+5, (1, 1, 1)), (di+6, (1, 1, 1)), (di+9, (1.07, 1, 1.07)), (di+12, (1, 1, 1))]); D = math.radians; key(rg, 'rotation_euler', [(1, (0, 0, 0)), (sch, (0, D(60), 0)), (sch+5, (0, D(90), 0))])
-    B_ = [(1, (0, 0, D(21))), (14, (0, 0, D(21))), (17, (D(3), 0, D(-19))), (30, (D(3), 0, D(-18))), (33, (D(-3), 0, D(14))), (sch-1, (D(-3), 0, D(14))), (sch+2, (0, 0, 0)), (di+10, (D(.6), 0, D(-1))), (ni+3, (0, 0, D(.8))), (ni+6, (D(7), 0, D(20))), (t.N, (D(7), 0, D(18)))]; key(auge, 'rotation_euler', B_, 'linear')
+    B_ = [(1, (0, 0, D(21))), (14, (0, 0, D(21))), (17, (D(3), 0, D(-19))), (30, (D(3), 0, D(-18))), (33, (D(-3), 0, D(14))), (sch-1, (D(-3), 0, D(14))), (sch+2, (0, 0, 0)), (di+10, (D(.6), 0, D(-1))), (ni+3, (0, 0, D(.8))), (ni+6, (D(5), 0, D(10))), (t.N, (D(5), 0, D(8.5)))]; key(auge, 'rotation_euler', B_, 'linear')
     # lids and skin: rows from the edge outwards
     def rand(a, zu=0.): c, s = math.cos(a), math.sin(a); return 1.13*c, (.60 if s > 0 else .47)*abs(s)**.85*(1 if s > 0 else -1)+.05*c
     def haut_(u, v):
@@ -266,17 +268,17 @@ def s9(t):
 def s10(t):
     H = hirn(); studio('#071238', '#1b3a7a', s=1.7, mitte=(0, 0, 0), key=.10, fuell=.10, kante=.9); import bpy; from mathutils import Vector; k = H.kopfschnitt(); g_ = gruppe(list(k.values())+augen_(H)); g_.scale = (.70,)*3; g_.location = (-.02, .10, .72); f, da, du = t.wort('Taschenlampe'), t.wort('Daneben'), t.wort('dunkel'); B0 = -1.36
     d = bpy.data.lights.new('kopflicht', 'SPOT'); d.energy = 60; d.spot_size = math.radians(80); d.shadow_soft_size = .3; q = bpy.data.objects.new('kopflicht', d); bpy.context.scene.collection.objects.link(q); q.location = (.9, -3.6, 2.6); q.rotation_euler = (Vector((.75, 0, .8))-q.location).to_track_quat('-Z', 'Y').to_euler(); d.spot_blend = .7
-    bo = kern.dreh([(0, -.3), (1.72, -.3), (1.78, -.26), (1.78, -.05), (1.74, 0), (0, 0)], mat('boden10', '#2f55a8', .7), 128, 'podest', (0, -.35, B0)); zi = lambda b: (-.72+.30*math.sin((b-f)*.095+.2), -.62, B0+.20); r = ball('#e30606', .20, 'rot'); rollen(r, range(1, t.N+2), [zi(b) for b in range(1, t.N+2)], .20); S0 = Vector((-.19, -.05, 1.04))
-    la = bpy.data.lights.new('lampe', 'SPOT'); la.spot_size = math.radians(25); la.spot_blend = .25; la.shadow_soft_size = .03; la.color = (1, .96, .88); lo = bpy.data.objects.new('lampe', la); bpy.context.scene.collection.objects.link(lo); lo.location = S0; key(la, 'energy', [(1, 0.), (f-1, 0.), (f+1, 260.), (f+3, 60.), (f+5, 300.)], 'linear')
+    bo = kern.dreh([(0, -.3), (1.72, -.3), (1.78, -.26), (1.78, -.05), (1.74, 0), (0, 0)], mat('boden10', '#2f55a8', .7), 128, 'podest', (0, -.35, B0)); zi = lambda b: (-.66+.24*math.sin((b-f)*.13+.2), -.62, B0+.20); r = ball('#e30606', .20, 'rot'); rollen(r, range(1, t.N+2), [zi(b) for b in range(1, t.N+2)], .20); S0 = Vector((-.19, -.05, 1.04))
+    la = bpy.data.lights.new('lampe', 'SPOT'); la.spot_size = math.radians(25); la.spot_blend = .25; la.shadow_soft_size = .03; la.color = (1, .96, .88); lo = bpy.data.objects.new('lampe', la); bpy.context.scene.collection.objects.link(lo); lo.location = S0; key(la, 'energy', [(1, 0.)]+[(q+d, e) for q in (11, 17, 23) for d, e in ((0, 0.), (1, 170.), (3, 120.), (4, 0.))]+[(f-1, 0.), (f+1, 260.), (f+3, 60.), (f+5, 300.)], 'linear')
     km = bpy.data.materials.new('strahl'); km.use_nodes = True; nt = km.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new; em = N('ShaderNodeEmission'); em.inputs[0].default_value = (1, .90, .62, 1); em.inputs[1].default_value = 1.7; tr = N('ShaderNodeBsdfTransparent'); mx = N('ShaderNodeMixShader'); lw = N('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; iv = N('ShaderNodeMath'); iv.operation = 'SUBTRACT'; iv.inputs[0].default_value = 1; L(lw.outputs['Facing'], iv.inputs[1]); pw = N('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.6; L(iv.outputs[0], pw.inputs[0]); tc = N('ShaderNodeTexCoord'); se = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], se.inputs[0]); mr = N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0; mr.inputs['From Max'].default_value = .98; mr.inputs['To Min'].default_value = .55; mr.inputs['To Max'].default_value = .0; L(se.outputs['Z'], mr.inputs[0]); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L(pw.outputs[0], mu.inputs[0]); L(mr.outputs[0], mu.inputs[1]); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); ou = N('ShaderNodeOutputMaterial'); L(mx.outputs[0], ou.inputs[0])
     ke = flaeche(lambda u, v: (math.tan(math.radians(8.3))*v*math.cos(u*2*math.pi), math.tan(math.radians(8.3))*v*math.sin(u*2*math.pi), v), 72, 12, km, 'strahl', zu_u=True); ke.location = S0; ke.visible_shadow = False; ke.visible_diffuse = False; ke.visible_glossy = False
-    lk = kern.dreh([(0, -.16), (.055, -.16), (.06, -.14), (.06, .02), (.095, .10), (.095, .16), (.075, .16), (.06, .08), (0, .07)], mat('lampe', '#f2b61c', .25, lack=.8), 48, 'taschenlampe'); lk.scale = (.85,)*3; lk.location = S0
+    lk = kern.dreh([(0, -.16), (.055, -.16), (.06, -.14), (.06, .02), (.095, .10), (.095, .16), (.075, .16), (.06, .08), (0, .07)], mat('lampe', '#f2b61c', .25, lack=.8), 48, 'taschenlampe'); key(lk, 'scale', [(1, (0, 0, 0)), (2, (.05, .05, .05)), (8, (.85, .85, .85))], 'federnd'); lk.location = S0
     for b in range(1, t.N+2):
-        z = Vector(zi(b)); v = z-S0; e = v.to_track_quat('Z', 'Y').to_euler(); ke.rotation_euler = e; ke.scale = (v.length*1.05,)*3 if b >= f else (0, 0, 0); lk.rotation_euler = e; lo.rotation_euler = v.to_track_quat('-Z', 'Y').to_euler(); lo.location = S0+v.normalized()*.20; lo.keyframe_insert('location', frame=b); [o.keyframe_insert('rotation_euler', frame=b) for o in (ke, lk, lo)]; ke.keyframe_insert('scale', frame=b)
+        z = Vector(zi(b)); v = z-S0; e = v.to_track_quat('Z', 'Y').to_euler(); ke.rotation_euler = e; ke.scale = (v.length*1.05,)*3 if b >= f or any(q < b < q+4 for q in (11, 17, 23)) else (0, 0, 0); lk.rotation_euler = e; lo.rotation_euler = v.to_track_quat('-Z', 'Y').to_euler(); lo.location = S0+v.normalized()*.20; lo.keyframe_insert('location', frame=b); [o.keyframe_insert('rotation_euler', frame=b) for o in (ke, lk, lo)]; ke.keyframe_insert('scale', frame=b)
     for c in kurven(ke):
         if c.data_path == 'scale': [setattr(p, 'interpolation', 'CONSTANT') for p in c.keyframe_points]
     g = Gorilla(.52)
-    for b in range(1, t.N+2): u = st(da-3, da+3, b); w = math.sin((b-da)*.62); g.pose(b, (.36, -.55, B0), **{**misch(dict(kopf=(0, 0, -20)), winken(w, beide=True), u), 'gier': -14, 'heb': .05*abs(math.sin((b-da)*.31))*u})
+    for b in range(1, t.N+2): u = st(da-3, da+3, b); w = math.sin((b-da)*.62); g.pose(b, (.36, -.55, B0), **{**misch(dict(kopf=(4, 0, -20+22*math.sin(b*.16)), roll=2.5*math.sin(b*.3)), winken(w, beide=True), u), 'gier': -14, 'heb': .05*abs(math.sin((b-da)*.31))*u})
     g.fertig(); from common import area; x = area(Vector((1.9, 1.9, .9)), Vector((.30, -.55, B0+.6)), .8, 85, (.55, .72, 1), 'umriss'); x.visible_camera = False; y = area(Vector((-.9, 2.0, .5)), Vector((.30, -.55, B0+.6)), .6, 40, (.55, .72, 1), 'umriss2'); y.visible_camera = False
     kamera([(1, (.45, -7.4, .5), (.06, 0, -.06)), (da, (.1, -7.0, .4), (.0, -.1, -.10)), (t.N, (-.25, -6.4, .25), (-.04, -.2, -.20))], 55)
 # ================================================================== the fridge, seen from inside (metres)
