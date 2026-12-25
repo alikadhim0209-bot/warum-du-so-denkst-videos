@@ -3,8 +3,13 @@ python3 inserts.py <slug|all> [shot ..] [spp=28] [w=720] [out=dir] [force=1] [te
 python3 inserts.py <slug> <shot> film=1 [nur=0,12]   moving close-up -> inserts/<slug>/<shot>/NNNN.jpg, see lib/props_bewegt.py"""
 import sys, os, json, time, traceback
 R = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(R, 'lib'))
+def frisch(e):
+    """the episode file is the truth: _inserts.json may be older"""
+    f = os.path.join(R, 'episodes', e['slug']+'.json')
+    if os.path.exists(f): e['insert'] = next((s['insert'] for s in json.load(open(f))['shots'] if s['id'] == e['shot'] and s.get('insert')), e['insert'])
+    return e
 def eintraege(slug, only=()):
-    L = json.load(open(os.path.join(R, 'episodes', '_inserts.json'))); return [e for e in L if (slug == 'all' or e['slug'].startswith(slug)) and (not only or e['shot'] in only)]
+    L = json.load(open(os.path.join(R, 'episodes', '_inserts.json'))); return [frisch(e) for e in L if (slug == 'all' or e['slug'].startswith(slug)) and (not only or e['shot'] in only)]
 def eins(e, out, w=720, spp=28):
     import props, cv2; i = e['insert']; d = dict(i.get('data') or {}); d['surface'] = i.get('surface') or 'holztisch'; d['_id'] = e['slug']+'/'+e['shot']; g = i.get('graphic')
     if g: d['img'] = props.graphic(g['kind'], **{**g.get('data', {}), **(dict(form='laptop') if i['kind'] in ('laptop', 'monitor') else dict(quer=True) if d.get('quer') else {})})
