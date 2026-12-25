@@ -1,0 +1,8 @@
+python3 sets/e8_stadion.py --view a --fahrt bande,brandt,e8a_ball,e8a_netz,e8a_rang,pfosten,reihe,reihen,tor,tot,weg --final
+python3 sets/e8_kueche.py --view t --fahrt t_becker,t_e8a_du,t_e8a_weich,t_ganz,t_tisch --final
+python3 sets/e8_kueche.py --view t --fahrt t_e2k8 --final
+python3 sets/e8_klasse.py --view b --fahrt b_edda,b_fenster,b_rad,b_tot --final
+python3 sets/e8_klasse.py --view b --fahrt b_e2k1,b_e2k2,b_e2k4 --final
+python3 sets/e8_treppe.py --view a --fahrt a_hand,a_lauf,a_oben,a_tot,a_unten --final
+python3 sets/e8_bushalt.py --view t --fahrt t_bank,t_banknah,t_tot --final
+python3 sets/e8_sportplatz.py --view a --fahrt band,brandt,edda,klasse,lauf,tot --final
