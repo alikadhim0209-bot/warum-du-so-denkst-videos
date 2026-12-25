@@ -1,6 +1,6 @@
 // Kapitel 21 "kreis", erste Haelfte (Zeile 1 bis 14): die Aufloesung. Von oben ein Kreis: "Deins."
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 21), D = require('./_teil_d')(H), { Z, A, RE, LI, PL } = H, { EMO, P, shape, ell } = T;
+  const H = require('./_h')(S, T, 21), D = require('./_teil_d')(H), K21 = require('./_21h')(H, D, T), { Z, A, RE, LI, PL } = H, { EMO, P, shape, ell } = T;
   EMO.blinzelt = EMO.blinzelt || { eyes: 'squint', brow: [10, 20], mouth: 'small' }; EMO.kaut = EMO.kaut || { eyes: 'half', brow: [5, 3], mouth: 'small' };
   const KO = [2.7, 3.2], PINK = { leucht: 'koschel' }, RUHT = [.18, .93, 'relax'], TUETE = n => ({ [LI]: H.halt(n, 'e8_tuete', { y: -14, s: 1.9 }) });
   const ESSEN = { [RE]: [-.34, .06, 'grip', 0, 'front', undefined, .6], [LI]: [-.1, .5, 'grip', 0, 'front', undefined, .6] }, HAELT = { [RE]: RUHT, [LI]: [-.1, .5, 'grip', 0, 'front', undefined, .6] };
@@ -8,14 +8,15 @@ module.exports = (S, T) => {
 
   // ---------- Rueckblenden: pfosten, keks, stuehle aus _rueck_b.js (Teil B), hand aus _rueck_c.js (Teil C). Zusatzwerte nur hier ----------
   const RB = require('./_rueck_b')(H), RC = require('./_rueck_c')(H), B = require('./_teil_b')(H, T);
-  const RING = { breit: 24 }, rueck = {
-    pfosten: k => { const ab = Math.min(.7, k.d * .25); return RB.pfosten(k, { ring: RING, ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
-    keks: k => { B.abend(k, 0); return RB.keks(k, { ring: RING, ab: 0 }); }, // Abendrot im Fenster wie in Kapitel 09
-    stuehle: k => RB.stuehle(k, { ring: RING, ab: .05, dauer: Math.min(1.6, k.d - .3) }), hand: k => RC.hand(k, { ring: 1 }) };
+  const rueck = {
+    pfosten: k => { const ab = Math.min(.7, k.d * .25); K21.zone(k, [-.4, 0]); return RB.pfosten(k, { ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
+    keks: k => { B.abend(k, 0); K21.zone(k, [2.85, .7]); return RB.keks(k, { ab: 0 }); }, // Abendrot im Fenster wie in Kapitel 09
+    stuehle: k => { K21.zone(k, [3.0, 1.5]); return RB.stuehle(k, { ab: .05, dauer: Math.min(1.6, k.d - .3) }); },
+    hand: k => { K21.zone(k, [.1 + .16 * Math.min(k.wt, 1.1) + 1.24, 3.98], { breit: 18, dunkel: .26 }); return RC.hand(k); } };
 
   // ---------- Gondel: beide an der Stange, wer vorn ist, bekommt die Kamera ----------
-  const duNah = (k, du, edda = {}) => D.stange(k, { edda: { talk: false, ...edda }, du: { ...PINK, ...du } });
-  const eddaNah = (k, edda, du = {}) => D.stange(k, { edda, du: { talk: false, ...PINK, ...du } });
+  const duNah = (k, du, edda = {}) => K21.stange(k, { edda: { talk: false, ...edda }, du: { ...PINK, ...du } });
+  const eddaNah = (k, edda, du = {}) => K21.stange(k, { edda, du: { talk: false, ...PINK, ...du } });
 
   // Draufsicht: der Rand muss auch ohne Ton lesbar sein. Ueber die Koepfe: heller Strich genau auf 2,40 m, draussen eine Spur dunkler
   const rand = (k, t0) => { const e = t0 === undefined ? 1 : Math.max(0, Math.min(1, (k.wt - t0) / .8)); if (e <= 0) return; k.draw(c => { const kreis = () => { for (let i = 0; i <= 96; i++) { const w = i / 96 * Math.PI * 2, q = k.p3(KO[0] + Math.cos(w) * 2.4, KO[1] + Math.sin(w) * 2.4, .02); i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); } c.closePath(); }; c.beginPath(); c.rect(-400, -400, 2720, 1880); kreis(); c.fillStyle = `rgba(58,30,92,${.3 * e})`; c.fill('evenodd'); for (const [w, a] of [[34, .16], [20, .3], [8, .95]]) { c.beginPath(); kreis(); c.lineWidth = w; c.strokeStyle = `rgba(255,248,222,${a * e})`; c.stroke(); } }); };
@@ -27,7 +28,7 @@ module.exports = (S, T) => {
     { n: 'm7', welt: [4.36, 3.47], blick: -105, arms: ESSEN, emo: 'kaut', talk: mampf(k), hold: TUETE('m7') },
     { n: 'm9', welt: [[-1, -4 + (o.v || 0) * .4, 8.5], [6, 9 + (o.v || 0) * .4, 8.5, 'lin']], blick: 0, legs: 'run', arms: 'cheer', emo: 'scared' },
     { n: 'm15', welt: [6.1, 2.95], blick: -150, emo: 'scared', arms: { L: RUHT, R: [.55, -.6, 'point', 0, 'back'] }, look: [-.2, -.9] }].filter(e => !(o.ohne || []).includes(e.n));
-    return H.ruhe(k, L, KO, { vorn: [{ welt: [...KO, 0], fn: q => koschel(q) }, ...vorn] }); };
+    return H.ruhe(k, L, KO, { vorn: [{ welt: [...KO, 0], fn: q => koschel(q, o.koschel) }, ...vorn] }); };
 
   // ==================== Zeile 1 ====================
   Z(1, 'GO.n_du', k => { duNah(k, { talk: false, emo: [[0, 'blinzelt'], [.24, 'scared']], look: [[0, .3, .6], [.35, .5, .95]], pitch: .35, noblink: true }, { emo: 'worried' }); k.sfx('wind', 0, .3); }, { mood: 'neugierig' });
@@ -37,8 +38,8 @@ module.exports = (S, T) => {
     H.ruhe(k, [0, 1, 2, 3, 4].map(i => ({ n: 'm' + (4 + i * 3), welt: [[-1, ...H.vor(k, 11 + i * 1.3, -7 + i * 1.6).slice(0, 2)], [5, ...H.vor(k, 11 + i * 1.3, -1 + i * 2.2).slice(0, 2), 'lin']], blick: -40, legs: 'run', arms: i % 2 ? 'cheer' : 'run', emo: 'scared' })), KO);
     A(k, 'feuerwehrmann', [[p, a[0], a[1], .75], [p + .22, (a[0] + z[0]) / 2, (a[1] + z[1]) / 2, 1.0, 'out'], [b, z[0], z[1], 0, 'in'], [k.d + .3, w[0], w[1], 0, 'lin']], [[0, -110], [b, -130]], { talk: false, emo: 'determined', legs: [[0, 'stand'], [p, 'jump'], [b, 'run']], arms: { [RE]: [.6, -.2, 'fist', 0, 'back'], [LI]: RUHT }, hold: { [RE]: H.halt('feuerwehrmann', 'e8_beil') } }); k.sfx('thud', b, .45); });
   const FEU = { hold: { [RE]: H.halt('feuerwehrmann', 'e8_beil') } }, HOCH = { [RE]: [.05, .2, 'fist', 0, 'front', undefined, .92], [LI]: [.3, .6, 'fist', 0, 'front'] }, TIEF = { [RE]: [.24, .9, 'fist', 0, 'mid'], [LI]: RUHT };
-  Z([1, 'stürmt'], 'RU.t_stand', k => { stand(k, [{ welt: [6, 2.2, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.7, 1.8], [k.d, 5.3, 2.35, 'lin']], 162, { talk: false, emo: 'furious', legs: 'run', arms: HOCH, ...FEU }) }]); k.sfx('drum', 0, .3); });
-  Z(2, 'RU.t_stand', k => { const g = Math.max(.6, k.w('wird')), e = k.d; stand(k, [{ welt: [5, 2.6, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.0, 2.2], [g, 5.0, 2.55, 'lin'], [e + .4, 4.85, 3.05, 'lin']], 158, { talk: false, emo: [[0, 'furious'], [g, 'surprised'], [g + .5, 'doest']], legs: [[0, 'run'], [g, 'walk']], arms: [[0, HOCH], [g, TIEF]], ...FEU }) }], { v: 2 }); k.sfx('skid', g, .25); }, { cam: [[0, 1180, 560, 1.18], [2.2, 1080, 560, 1.22]] });
+  Z([1, 'stürmt'], 'RU.t_stand', k => { stand(k, [{ welt: [6, 2.2, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.7, 1.8], [k.d, 5.3, 2.35, 'lin']], 162, { talk: false, emo: 'furious', legs: 'run', arms: HOCH, ...FEU }) }], { ohne: ['m15'] }); k.sfx('drum', 0, .3); });
+  Z(2, 'RU.t_stand', k => { const g = Math.max(.6, k.w('wird')), e = k.d; stand(k, [{ welt: [5, 2.6, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.0, 2.2], [g, 5.15, 2.5, 'lin'], [e + .4, 4.85, 3.05, 'lin']], 158, { talk: false, emo: [[0, 'furious'], [g, 'surprised'], [g + .5, 'doest']], legs: [[0, 'run'], [g, 'walk']], arms: [[0, HOCH], [g, TIEF]], ...FEU }) }], { v: 2, ohne: ['m15'] }); k.sfx('skid', g, .25); }, { cam: [[0, 1180, 560, 1.18], [2.2, 1080, 560, 1.22]] });
   Z(3, 'RU.t_stand', k => { const m = k.w('Mandeln'); stand(k, [{ welt: [4.75, 3.15, 0], fn: q => A(q, 'feuerwehrmann', [4.75, 3.15, 0], [[0, 130], [m - .05, 130], [m + .5, 255]], { talk: q.t > m + .5 ? mampf(q) : false, emo: [[0, 'neutral'], [m + .3, 'kaut']], legs: 'stand', arms: [[0, { [RE]: [-.05, .3, 'grip', 0, 'front', undefined, .92], [LI]: RUHT }], [m + .1, ESSEN]], hold: q.t > m - .05 ? TUETE('feuerwehrmann') : {}, noblink: true }) }], { v: 4, ohne: ['m7'] }); k.sfx('kasse', m, .3); }, { cam: [1150, 560, 1.3] });
 
   // ==================== Zeile 4: Mama ====================
@@ -46,10 +47,11 @@ module.exports = (S, T) => {
   const menge = k => H.ruhe(k, [0, 1, 2, 3].map(i => ({ n: 'm' + (2 + i * 5), welt: [[-1, ...H.vor(k, 9 + i * 1.6, 5 - i * 2.4).slice(0, 2)], [5, ...H.vor(k, 9 + i * 1.6, 1 - i * 2.4).slice(0, 2), 'lin']], blick: 150, legs: 'run', arms: i % 2 ? 'run' : 'cheer', emo: 'scared' })), KO);
   Z([4], 'RU.t_platz', k => { menge(k); const a = H.vor(k, 5.2, -1.9), b = H.vor(k, 4.3, -.3); A(k, 'mamam', [[0, a[0], a[1]], [k.w('Sie') - .1, b[0], b[1], 'lin']], -78, { talk: ruf(k), emo: [[0, 'scared'], [k.w('schreit') - .1, 'shocked']], legs: [[0, 'run'], [k.w('Sie') - .1, 'stand']], arms: PANIK, look: [.2, -.7] }); k.sfx('gasp', k.w('Sie'), .4); }, { cam: [[0, 860, 680, 1.35], [2, 900, 680, 1.45]] });
   Z([4, 'Sie', 2], 'RU.t_platz', k => { menge(k); const a = H.vor(k, 6.4, -2.6), b = H.vor(k, 5.2, 1.7); A(k, 'mamam', [[0, a[0], a[1]], [k.d + .1, b[0], b[1], 'lin']], -54, { talk: ruf(k), emo: 'shocked', legs: 'run', arms: 'run' }); }, { cam: [960, 580, 1.15] });
+  const ENGER = { arms: { [RE]: [.72, -.42, 'open', 0, 'back'], [LI]: [.5, -.72, 'open', 0, 'back'] } }; // Mama steht dicht daneben: KOSCHELs linker Arm bleibt oben, sonst liegt er auf ihr
   const FEUISST = q => A(q, 'feuerwehrmann', [4.75, 3.15, 0], -105, { talk: mampf(q), emo: 'kaut', arms: ESSEN, hold: TUETE('feuerwehrmann'), look: [-.4, 0] });
-  Z([4, 'Sie', 3], 'RU.t_stand', k => stand(k, [{ welt: [4.75, 3.15, 0], fn: FEUISST }, { welt: [3.3, 2.4, 0], fn: q => A(q, 'mamam', [[0, 2.95, 2.2], [k.d + .1, 3.4, 2.55, 'lin']], -35, { talk: false, emo: 'calm', legs: 'walk', arms: 'down' }) }], { v: 1, ohne: ['m7'] }), { cam: [930, 560, 1.08] });
+  Z([4, 'Sie', 3], 'RU.t_stand', k => stand(k, [{ welt: [4.75, 3.15, 0], fn: FEUISST }, { welt: [3.3, 2.4, 0], fn: q => A(q, 'mamam', [[0, 3.25, 2.2], [k.d + .1, 3.5, 2.6, 'lin']], -35, { talk: false, emo: 'calm', legs: 'walk', arms: 'down' }) }], { v: 1, ohne: ['m7'], koschel: ENGER }), { cam: [930, 560, 1.08] });
   Z([4, 'Sie', 4], 'RU.t_stand', k => { const g = Math.min(k.w('Tüte') - .1, k.d - .8); let f; stand(k, [{ welt: [4.75, 3.15, 0], fn: q => { f = A(q, 'feuerwehrmann', [4.85, 3.15, 0], [[0, -110], [g, -125]], { talk: mampf(q), emo: [[0, 'kaut'], [g, 'smile']], arms: [[0, ESSEN], [g + .1, { [RE]: [.24, .3, 'grip', 0, 'front', undefined, .55], [LI]: ESSEN[LI] }]], hold: TUETE('feuerwehrmann') }); return f; } },
-    { welt: [3.55, 2.85, 0], fn: q => A(q, 'mamam', [3.55, 2.85, 0], [[0, -20], [g + .1, -60]], { talk: q.t > g + .5 ? mampf(q) : false, emo: [[0, 'calm'], [.35, 'smile'], [g + .5, 'kaut']], arms: HAELT, hold: TUETE('mamam') }) }], { v: 3, ohne: ['m7'] }); if (f && k.t > g + .2) H.an(k, f, 'rechts', 'e8_taschentuch', { dy: 4, s: 1.8 * Math.min(1, (k.t - g - .2) / .2) }); k.sfx('paper', .15, .35); }, { cam: [1110, 560, 1.4] });
+    { welt: [3.55, 2.85, 0], fn: q => A(q, 'mamam', [3.55, 2.85, 0], [[0, -20], [g + .1, -60]], { talk: q.t > g + .5 ? mampf(q) : false, emo: [[0, 'calm'], [.35, 'smile'], [g + .5, 'kaut']], arms: HAELT, hold: TUETE('mamam') }) }], { v: 3, ohne: ['m7'], koschel: ENGER }); if (f && k.t > g + .2) H.an(k, f, 'rechts', 'e8_taschentuch', { dy: 4, s: 1.8 * Math.min(1, (k.t - g - .2) / .2) }); k.sfx('paper', .15, .35); }, { cam: [1110, 560, 1.4] });
 
   // ==================== Zeile 5: der Kreis ====================
   Z(5, 'OB.t_platz', k => { const r = k.w('Kreis'); H.kreis(k, { drin: 30, draussen: 44, rand: r, hinein: [[.15, 7, 205], [.5, 12, 330], [.8, 15, 95], [1.05, 20, 265], [1.35, 23, 20]].map(([t, wer, winkel]) => ({ t: t * Math.min(1, k.d / 1.9), wer, winkel, tempo: 4.4 })) }); rand(k, r); k.sfx('ding', r, .15); }, { cam: [[0, 960, 540, 1.25], [2.1, 960, 540, 1.55]] });
