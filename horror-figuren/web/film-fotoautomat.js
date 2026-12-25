@@ -108,7 +108,7 @@ E(BL[0][1] + .36, (t, u) => { draussen(t, null); O.k.blitz = blitzk(t); O.k.stim
 E(BL[0][2] + .42, (t, u) => { vomGeraet(t, u, 0); return cam(t, V([-.40, 1.28, .52], [-.36, 1.26, .46], u), [.05, 1.12, -.45], 62); }, { malen: weiss });
 // 5 Streifen faellt in die Schale
 // der Streifen schiebt sich aus dem Schlitz nach unten und kippt am Ende in die Schale. rueck = weisse Rueckseite vorn
-const laenge = (o, k) => { for (const m of o.children.slice(0, 2)) { const g = m.geometry, P = g.attributes.position, U = g.attributes.uv; m.y0 ||= Float32Array.from(P.array); for (let i = 0; i < P.count; i++) { const f = m.y0[i * 3 + 1] / SH + .5, q = f * k; P.setY(i, (q - .5) * SH); U.setY(i, q); } P.needsUpdate = U.needsUpdate = true; } };
+const laenge = (o, k) => { for (const m of o.children.slice(0, 2)) { m.frustumCulled = false; const g = m.geometry, P = g.attributes.position, U = g.attributes.uv; m.y0 ||= Float32Array.from(P.array); for (let i = 0; i < P.count; i++) { const f = m.y0[i * 3 + 1] / SH + .5, q = f * k; P.setY(i, (q - .5) * SH); U.setY(i, q); } P.needsUpdate = U.needsUpdate = true; } };
 const schlitz = (n, k, rueck) => { const o = ST[n], [x, y, z] = O.k.schlitzP; rein(o); const aus_ = cl(k / .82), fall = weich((k - .82) / .18); laenge(o, Math.max(.01, aus_)); o.quaternion.setFromEuler(new THREE.Euler((rueck ? 1 : -1) * mix(1.0, 1.06, fall), rueck ? 0 : PI, .05 * fall * (rueck ? -1 : 1), 'YXZ')); const u = v(0, 1, 0).applyQuaternion(o.quaternion); o.position.set(x, y - .003, z - .006).addScaledVector(u, SH / 2 - SH * aus_).add(v(0, 0, -.004 * fall)); o.updateMatrixWorld(true); };
 E(D('FALL1', -.05), (t, u) => { innen(t); zeig(FOTO[0][3], 'FERTIG!', 'BITTE ENTNEHMEN'); schlitz(0, zw(t, D('FALL1', .10), D('FALL1', .95))); return cam(t, V([.10, 1.02, .22], [.07, .99, .26], u), [.02, .655, .64], 42); });
 // Streifen lesen: Jana haelt, beide beugen sich darueber
@@ -123,7 +123,7 @@ const GZ = [.53, .335], BD = (i, d = .098) => [BMY(i), d];
 // 6 "Zeig her! Wer ist das?"
 E(D('J1', -.16), (t, u) => { const n = w0('J1', 1, .15); lesen(t, 0, { rumpf: [[0, [6, 0, 2, 0, 0, 0]], [n, [9, -10, 6, 0, 0, 0]]], emo: [[0, 'freude', .8], [w0('J1', 2, -.3), 'stutzt', .9, .4]] }, { emo: [[0, 'freude', .8], [w0('J1', 2, .3), 'stutzt', .4]] }); return cam(t, V([.02, 1.22, .60], [.02, 1.20, .50], u), [.01, 1.06, -.40], 60); });
 E(w0('J1', 3, -.08), (t, u) => nahFoto(t, 0, [[0, GZ]]), { uy: 1790 });
-const S1 = D('STREIFEN1'); E(S1 - .05, (t, u) => nahFoto(t, 0, [[0, GZ], [S1 + .15, BD(0)], [S1 + 1.0, BD(1)], [S1 + 1.95, BD(2)], [S1 + 2.95, BD(3)]]), {});
+const S1 = D('STREIFEN1'); E(S1 - .05, (t, u) => nahFoto(t, 0, [[0, GZ], [S1 + .15, BD(0)], [S1 + 1.0, BD(1)], [S1 + 1.95, BD(2)], [S1 + 2.95, BD(3)]]), { uy: 1760 });
 E(D('P1', -.12), (t, u) => { lesen(t, 0, { emo: em('bang', .7) }, { emo: em('stutzt', .5), rumpf: rp(5, 10, -3), blick: bl(.02, 1.08, -.04) }); return cam(t, [.06, 1.13, .28], [-.20, 1.12, -.38], mix(44, 41, u)); });
 E(D('J2', -.10), (t, u) => { lesen(t, 0, { emo: em('bang'), blick: [[0, [-.2, 1.16, -.36]], [w0('J2', 2, .1), LP]] }, { emo: em('stutzt', .6) }); return cam(t, [-.04, 1.18, .30], [.15, 1.13, -.38], mix(46, 43, u)); });
 E(D('NAH1', -.10), (t, u) => nahFoto(t, 0, [[0, BD(3, .100)], [D('NAH1'), [BMY(3) - .068, .034], 1.7]]));
@@ -172,7 +172,7 @@ E(D('J7', -.40), (t, u) => { entwickelt(t); lesen(t, 2, { emo: em('bang', 1.1), 
 E(w0('J7', 2, -.05), (t, u) => N3(t, u, [[0, BD(0, .112)]]), { uy: 1720 });
 E(D('P8', -.10), (t, u) => { entwickelt(t); lesen(t, 2, { emo: em('bang', 1.1) }, { emo: em('angst'), blick: [[0, LP], [D('P8'), [.24, 1.18, -.35]]] }, { licht: { k: .8 } }); return cam(t, [.10, 1.18, .28], [-.20, 1.13, -.38], 40); }, { look: 'angst' });
 const DR = D('DRAUSSEN'), KAB = [BMY(0) - .010, .074], VH = [BMY(0) - .005, .050, .0015], SCHUH = [BMY(0) + .066, .040, .0035];
-E(DR - .05, (t, u) => N3(t, u, [[0, BD(0, .112)], [DR, KAB, 1.6], [w0('J8', 4), VH, .8], [w0('J8', 8), SCHUH, .8]]), { uy: (a) => (a > w0('J8', 8, -.1) ? 420 : 1790) });
+E(DR - .05, (t, u) => N3(t, u, [[0, BD(0, .112)], [DR, KAB, 1.6], [w0('J8', 4), VH, .8], [w0('J8', 8), SCHUH, .8]]), { uy: (a) => (a > w0('J8', 8, -.1) ? 420 : a > w0('J8', 7, -.1) ? 1480 : 1790) });
 E(w0('J8', 12, -.10), (t, u) => { draussen(t, null); return cam(t, V([1.75, .34, .62], [1.62, .30, .55], u), [.30, .24, -.02], 44, { ruhig: 1 }); }, { look: 'halle' });
 // 12 die drei unteren Bilder kommen: er steht davor, seine Hand am Vorhang, der Vorhang geht auf
 E(H3 - .05, (t, u) => N3(t, u, [[0, BD(1, .104)], [H3 + .90, BD(2, .104), .35], [H3 + 1.82, BD(3, .104), .35], [H3 + 2.45, BD(3, .085), .7]]));
@@ -190,6 +190,7 @@ const RI = D('RISS'); E(RI, (t, u) => { const q = t - RI, auf = weich(q / .15), 
 // 15 schwarz, dann wieder die Vorschau vom Anfang: die Bank gehoert jetzt ihm
 E(RI + 1.12, () => null); const KA = plan.dauer - 2.95;
 E(KA, (t, u) => { welt = O.f; setzeLinse(); steht(t, .0, 1.27, -.60, 0, { auf: .25 + .2 * weich(u), neig: mix(-4, 7, weich(u)), blick: [[0, [0, 1.25, .7]]] }); KAM.copy(FK, false); KAM.fov = vfov(mix(33, 28, u)); KAM.lookAt(.005, 1.20, -.45); KAM.updateProjectionMatrix(); KAM.updateMatrixWorld(true); return KAM; }, { look: 'foto', malen: (t) => { rahmen(t, 1250); G.fillStyle = 'rgba(5,9,12,.72)'; G.fillRect(0, 1290, W, 430); text('Drehst du dich', W / 2, 1450, 118, '#ffffff', { kontur: false }); text('jetzt um?', W / 2, 1610, 150, '#ff3b3b', { kontur: false }); const k = 1 - cl((t - KA) / .18); if (k > 0) { G.globalAlpha = k; G.fillStyle = '#000'; G.fillRect(0, 0, W, H); G.globalAlpha = 1; } } });
+window.titel = (s, i) => { gruppe(s, i); const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; c.getContext('2d').drawImage(ma_.r.domElement, 0, 0, 1080, 1920); return c.toDataURL('image/jpeg', .94).split(',')[1]; };
 window.film = { ja, pi, ge, O, SCH, plan, FK, KAM, ma_, LOOK, ST, griff, vo };
 
 // ------------------------------------------------------------ Untertitel
