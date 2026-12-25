@@ -1,0 +1,6 @@
+Teil C, offen fuer die Schlussrechnung (Sekunden = Entwurfsvideo)
+17 pferd    33 bis 34: links ragt ein blaues Stueck (Bank oder Tuch am Sandkasten) angeschnitten ins Bild.
+18 knoten   bis 4,0 steht die Ladentuer hinter DU offen, ab 4,3 ist sie zu: beim Schnitt gleich lassen oder hoerbar zufallen lassen.
+15 kueche   rechnet mit; reihen() von Teil A ist uebernommen, aendert an 15 nichts.
+20 nebenan  Jules Pferdemaske liegt jetzt in beiden Einstellungen auf KG.s_rutsche (4.Im und 14.Becker) im Gras, gleicher Platz und gleiche Groesse wie am Ende von 19.
+            Nur im Code, je ein Einzelbild geprueft. Das Entwurfsvideo nebenan.mp4 zeigt sie noch nicht, das kommt mit der Schlussrechnung.
