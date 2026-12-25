@@ -76,6 +76,7 @@ def prop(p):
     if k == 'papier' and d.get('size', 'a4') not in props.SIZES: d.pop('size')
     if k == 'papier' and 'size' not in d and g: d['size'] = dict(karte='karte', notiz='karte', zettel='a5').get(g['kind'], 'a4')
     if k == 'papier' and 'zweimal gefaltet' in str(d.get('zustand', '')): d['fold'] = [(.33, 12), (.66, 12)]
+    if g and g['kind'] == 'vertrag' and 'gebastelt' in str(d.get('schrift', '')): g = dict(g, kind='bastelblatt')      # home-made share, felt pen
     im = gfx(g)
     if im: d['screen' if k in ('handy', 'laptop', 'monitor') else 'img'] = im
     elif k == 'handy': d['screen'] = props.graphic('sperrbildschirm', nachrichten=())

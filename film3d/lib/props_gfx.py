@@ -453,8 +453,21 @@ def zifferblatt(stil='modern', w=1600, text=''):
     if text: ctext(d, c, c*1.36, text, F('inter6', w*.04), (90, 90, 96))
     return im
 def tafel(text='', w=1600, h=1000): return schild(text, w, h, 'druck', farbe=(30, 30, 34), pappe=(246, 246, 242))
+def bastelblatt(titel='1 AKTIE', zeilen=('Nr. 1 von', '10.000.000.000')):
+    """home-made certificate: drawing paper, thick felt pen, hand-drawn double frame"""
+    im = paper(*A4, (252, 249, 240), 9, 1.1); d = ImageDraw.Draw(im); r = np.random.default_rng(5); W, H = im.size; blau, rot = (28, 52, 120), (186, 34, 36)
+    for m, w, c in ((62, 17, blau), (98, 7, rot)):
+        for a, b in (((m, m), (W-m, m)), ((W-m, m), (W-m, H-m)), ((W-m, H-m), (m, H-m)), ((m, H-m), (m, m))):
+            t = np.linspace(-.006, 1.006, 60); n = np.cumsum(r.normal(0, .55, 60)); n -= np.linspace(n[0], n[-1], 60); hz = abs(b[0]-a[0]) > abs(b[1]-a[1]); d.line([(a[0]+(b[0]-a[0])*q+(0 if hz else e), a[1]+(b[1]-a[1])*q+(e if hz else 0)) for q, e in zip(t, n)], fill=c, width=w, joint='curve')
+    def row(t, y, mx, col, fat):
+        f = mx
+        while tw(t, F('gochi', f)) > W-270: f *= .97
+        for q in range(fat): handwrite(im, ((W-tw(t, F('gochi', f)))/2+q*f*.013, y-f*.58+q*f*.010), t, 'gochi', f, col, None, seed=3, wobble=.75)
+    row(titel, H*.27, 430, rot, 4); d.line([(W*.2+q*W*.012, H*.415+7*math.sin(q*.35)) for q in range(50)], fill=blau, width=13, joint='curve')
+    for i, z in enumerate(zeilen): row(z, H*(.54+i*.155), 250, (26, 26, 30), 4 if i else 3)
+    return im
 KINDS = dict(anruf=anruf, chat=chat, sperrbildschirm=sperrbildschirm, foto=foto, app_depot=app_depot, app_bank=app_bank, bon=bon, rechnung=rechnung, kontoauszug=kontoauszug, brief=brief, zettel=zettel, vertrag=vertrag, kalenderblatt=kalenderblatt, folie=folie, monitor_depot=monitor_depot, geldschein=geldschein, schulheft=schulheft,
-             preisschild=preisschild, schild=schild, ausweis=ausweis, klingelschild=klingelschild, etikett=etikett, zifferblatt=zifferblatt)
+             preisschild=preisschild, schild=schild, ausweis=ausweis, klingelschild=klingelschild, etikett=etikett, zifferblatt=zifferblatt, bastelblatt=bastelblatt)
 _src = None
 def graphic(kind, out=None, **data):
     """draws a screen/document -> png path (cached by content).  See KINDS / docs/API_props.md for the parameters"""
