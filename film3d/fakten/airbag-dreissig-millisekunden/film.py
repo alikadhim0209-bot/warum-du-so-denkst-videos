@@ -676,7 +676,7 @@ def s13(t):
     kor = Vector((0, 0, 0))
     def pose(q, tief=.035):
         def arm(d): v = Vector(at(d))+q; return dict(fl, at=tuple(v))
-        Mo.clear(h, 'pose'); Mo.set_pose(h, 'sitzt', 0); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.15)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(tief)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.054))
+        Mo.clear(h, 'pose'); Mo.set_pose(h, 'zeigt', 0, arm_R=arm(.21)); Mo.set_pose(h, 'zeigt', max(2, hu-14), blend=9, arm_R=arm(.13)); Mo.set_pose(h, 'zeigt', hu-1, blend=3, arm_R=arm(tief)); Mo.set_pose(h, 'zeigt', hu+9, blend=5, arm_R=arm(.060)); Mo.set_pose(h, 'zeigt', vo-1, blend=3, arm_R=arm(.054))
     for _ in range(3):        # the pose data scale with the body: measure the palm and correct it onto the pad
         pose(kor); alt = kor; bpy.context.scene.frame_set(hu+6); bpy.context.view_layer.update(); P_ = lambda n: h.rig.matrix_world @ B[n].head; hd = (P_('wrist.R')+P_('finger3-1.R'))*.5; soll = nab+Vector((0, c, s))*.035; d = soll-hd; print('Hand daneben', tuple(round(x, 3) for x in d)); kor = kor+Vector((-d[0], d[1], d[2]))
     pose(alt, .056)        # measured with .035, pressed only as far as the cloth allows
