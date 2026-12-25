@@ -2,7 +2,7 @@
 // Bank: MANN 1.15, DU 2.1, EDDA 3.05 (y 1.7). DU traegt nach Sonnenuntergang wieder das eigene Talent, keine Hand leuchtet, keine ist grau.
 // Bus: Tueren liegen auf der Kameraseite, Wartehaeuschen dahinter. DU steigt also verdeckt ein, steht dann hinter der Tuerscheibe; faehrt der Bus los, gibt sein Heck EDDA frei.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 16), { Z, A, RE, LI, SCHOSS } = H, { clamp, P } = T, PL = H.PL.BU, RUHT = [.18, .93, 'relax'];
+  const H = require('./_h')(S, T, 16), { Z, A, RE, LI, SCHOSS } = H, { clamp, P, shape } = T, PL = H.PL.BU, RUHT = [.18, .93, 'relax'];
   const S3 = [-.02, .72, 'relax', 0, 'front', undefined, .5];
   const tasche = k => k.prop('e8_aktentasche', { welt: [.62, 1.42, 0] });
   // MANN: wach (Uhr), geneigt (an DUs Schulter, 62 Grad mit dem Kopf), liegt. kipp: [t, dauer]
@@ -57,14 +57,10 @@ module.exports = (S, T) => {
   // Eigene Zeichnung statt k.prop: die Seite liegt perspektivisch laengs der Strasse (senkrechte Streifen, jeder an seinem Weltpunkt), Raeder auf der Fahrbahn.
   const BY = -2.2, BZ = -.12, HALT = -2.35, TUER = 890, TB = 480; // Bus haelt mit der Tuer (Ursprung + 2,82 m) vor der Kamera
   const EK = [2.0, -.55, 0], OX = 1900, OY = 1300; let blatt;
-  const bus = (k, x, o = {}) => { const { auf = 0, fuss, edda, ...q } = o;
+  const bus = (k, x, o = {}) => { const { auf = 0, ...q } = o;
     k.draw((c, t) => {
       const b = blatt || (blatt = H.leinwand(3800, 1360)), z = b.getContext('2d'); z.setTransform(1, 0, 0, 1, 0, 0); z.clearRect(0, 0, 3800, 1360); z.translate(OX, OY);
       P.draw(z, 'e8_bus', { leute: ['m3', undefined, 'm12', undefined, undefined], fahrer: 'busfahrer', nacht: 1, boden: 0, auf, ...q }, t);
-      // durch die offene Tuer: EDDA dahinter am Bordstein, davor DU im Bus
-      if (auf > .02 && (fuss || edda)) { const u = auf * auf * (3 - 2 * auf) * TB * .47, m = TUER + TB / 2; z.save(); z.beginPath(); z.rect(m - u + 4, -1126, 2 * u - 8, 912); z.clip();
-        if (edda) { z.save(); z.beginPath(); z.rect(TUER, -1130, TB, 828); z.clip(); H.insasse(z, 'eddaf', m - 20, -610, edda.dreh, t, { s: 1.12, seat: undefined, legs: 'stand', noblink: true, ...edda.o }); z.restore(); } // steht draussen auf dem Gehweg, der Einstieg verdeckt ihre Beine
-        if (fuss) H.insasse(z, 'du14', fuss.x, fuss.y, fuss.dreh, t, { seat: undefined, emo: 'sad', look: [.4, .3], noblink: true, ...fuss.o }); z.restore(); }
       // Schatten auf der Fahrbahn, dunkel an den Raedern
       const flaeche = (x0, x1, y0, y1, a) => { c.beginPath(); let an = 0; for (const [ya, d] of [[y0, 1], [y1, -1]]) for (let i = 0; i <= 24; i++) { const u = d > 0 ? i / 24 : 1 - i / 24, p = k.p3(x0 + (x1 - x0) * u, ya, BZ); if (p.z < .25) continue; an ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); an = 1; } c.closePath(); c.fillStyle = `rgba(24,12,48,${a})`; c.fill(); };
       flaeche(x - 4.6, x + 4.6, BY - .22, BY + 1.0, .32); flaeche(x - 4.4, x + 4.4, BY - .08, BY + .8, .3); for (const r of [-3, 1.6]) flaeche(x + r - .42, x + r + .42, BY - .1, BY + .3, .6);
@@ -73,17 +69,33 @@ module.exports = (S, T) => {
       while (i < 3800) { const n = a.z > .3 && a.ppm > 330 ? 2 : a.z > .3 && a.ppm > 230 ? 4 : 8, e = pk(i + n), A0 = a, i0 = i; a = e; i += n; if (A0.z < .3 || e.z < .3 || Math.max(A0.x, e.x) < -20 || Math.min(A0.x, e.x) > 1940) continue; const m = (A0.ppm + e.ppm) / 800; const v = n + 1.6 / Math.max(.05, (e.x - A0.x) / n); c.save(); c.transform((e.x - A0.x) / n, (e.y - A0.y) / n, 0, m, A0.x, A0.y); c.drawImage(b, i0, 0, v, 1360, 0, -OY, v, 1360); c.restore(); }
     }); };
   const EARM = { [RE]: [-.05, .1, 'palm', 0, 'front', undefined, .55], [LI]: RUHT };
-  // 14 Der Bus rollt vor, die Tuer geht auf, DU steigt ein, ohne sich umzudrehen; EDDA bleibt draussen vor der Tuer stehen
-  Z(12, 'BU.d_tot', k => { const o = k.d * .3, g = clamp((k.t - o * .9) / (k.d - o)), e = g * .4 + g * g * .6; k.sfx('engine', 0, .25); k.sfx('hiss', o * .8, .3); mann(k, { von: LIEGT });
-    bus(k, k.kf([[0, HALT - 1.2], [o, HALT, 'out']]), { auf: k.kf([[o * .7, 0], [o * 1.5, 1, 'io']]), rad: k.kf([[0, -2.6], [o, 0, 'out']]), edda: { dreh: 34, o: { emo: 'neutral', look: [.6, 0], arms: 'down' } }, fuss: { x: TUER + 190 + 420 * e, y: -700 - 90 * Math.min(1, g * 2.5), dreh: 74, o: { legs: 'walk', arms: 'walk', freq: 1.7 } } });
-    k.cam([1080, 500, 1.12]); }, { weg: .4, tint: '#e6e0f2' });
-  // 15 Die Tuer schliesst genau vor EDDAS Nase, der Bus faehrt los, das Heck gibt sie frei
-  Z([12, 'Der'], 'BU.d_tot', k => { const w = k.w('Nase'), zu = Math.min(.5, w * .26); tasche(k); mann(k, { von: LIEGT }); k.sfx('door', zu - .04, .35); k.sfx('engine', zu + .1, .35);
+  // 14 Von der Bankseite, 2D: Der Bus steht als Wand vor uns, DU steigt ein, ohne sich umzudrehen, die Tuer schliesst genau vor EDDAS Nase
+  H.bild(12, k => {
+    const D = k.d, an = D * .17, auf0 = an * .8, auf1 = D * .3, d0 = D * .17, d1 = D * .62, zu0 = D * .6, zu1 = Math.min(D - .4, D * .76), ZB = 1.34, TX = 1040, TM = TUER + TB / 2;
+    k.sfx('engine', 0, .25); k.sfx('hiss', auf0, .3); k.sfx('door', zu1 - .05, .4);
+    k.draw((c, t) => {
+      const kv = L => T.kf(L, t), auf = kv([[auf0, 0], [auf1, 1, 'io'], [zu0, 1], [zu1, 0, 'in']]), roll = kv([[0, -760], [an, 0, 'out']]), g = clamp((t - d0) / (d1 - d0)), drin = g > .46;
+      c.save(); c.translate(TX, 540); c.scale(ZB, ZB); c.translate(roll - TM, 690);
+      P.draw(c, 'e8_bus', { leute: ['m3', undefined, 'm12', undefined, undefined], fahrer: 'busfahrer', nacht: 1, boden: 0, auf, rad: roll / 185 }, t);
+      const ob = clamp(g / .5), s = 1.22 - .24 * ob, x = TM - 420 + 400 * Math.sin(Math.min(1, g / .5) * Math.PI / 2) + Math.max(0, g - .5) * 220, y = -600 - 150 * ob - Math.abs(Math.sin(g * Math.PI * 2)) * 14, u = auf * auf * (3 - 2 * auf) * TB * .47;
+      const du = () => H.insasse(c, 'du14', x, y, g < .5 ? 164 : 164 - 40 * (g - .5) * 2, t, { s, seat: undefined, legs: g < 1 ? 'walk' : 'stand', arms: g < 1 ? 'walk' : 'down', freq: 1.8, noblink: true });
+      if (auf > .02) { c.save(); c.beginPath(); c.rect(TM - u + 4, -1126, 2 * u - 8, 912); c.clip(); // innen: Rueckwand mit Sitz und Haltestange
+        shape(c, T.rr(TM - 170, -1020, 340, 300, 40), '#6d63a4', { lw: 10, sh: false }); shape(c, T.rr(TM - 190, -640, 170, 340, 40), '#3f6fb0', { lw: 9, shW: 14 }); shape(c, T.rr(TM + 10, -640, 170, 340, 40), '#3f6fb0', { lw: 9, shW: 14 }); T.line(c, [[TM + 150, -210], [TM + 150, -1140]], 30); T.line(c, [[TM + 150, -210], [TM + 150, -1140]], 16, '#ffd23e');
+        if (drin) du(); c.restore(); }
+      if (g > 0 && !drin) du(); // kommt hinter EDDA hervor
+      c.restore();
+      // EDDA im Vordergrund, schraeg von hinten; beim Schliessen zuckt sie eine Handbreit zurueck
+      const zk = kv([[zu1 - .08, 0], [zu1 + .06, 1, 'out'], [zu1 + .5, .45, 'io']]), hin = kv([[d1 - .25, 0], [zu0 + .05, 1, 'io']]);
+      H.E8.figur(c, 'eddaf', 500 + 95 * hin - 36 * zk, 560 + 4 * Math.sin(t * 2), 250, { dreh: 142, lean: 3 * hin - 5 * zk, legs: 'stand', arms: 'down', emo: 'neutral', noblink: true }, t);
+    });
+  }, { off: -.45, grund: 'abend', tint: '#e6e0f2' });
+  // 15 Der Bus faehrt los, das Heck gibt EDDA frei
+  Z([12, 'fährt'], 'BU.d_tot', k => { const w = k.w('Nase'); tasche(k); mann(k, { von: LIEGT }); k.sfx('engine', 0, .35);
     const we = Math.sin(clamp((k.t - w + .1) / .5) * Math.PI);
     A(k, 'eddaf', EK, -122, { emo: [[0, 'neutral'], [w + .15, 'sad']], look: [k.t < w + .2 ? -.1 : .9, 0], kopf: [[w + .2, 0], [w + .7, 34, 'io']], arms: [[0, EARM], [w + .45, 'down']], lean: -5 * we, noblink: true });
     // bei "Nase" ist das Heck (Ursprung - 4,5 m) fuer die Kamera gerade an EDDA vorbei
-    const t0 = zu + .15, weg = Math.max(0, k.t - t0), a = (.85 + 4.5 - HALT) / Math.pow(Math.max(.5, w - t0), 2), m = a * weg * weg;
-    bus(k, HALT + m, { rad: m / .4625, auf: k.kf([[.12, 1], [zu, 0, 'in']]), edda: { dreh: 14, o: { emo: k.t > zu - .12 ? 'surprised' : 'neutral', look: [.2, 0], arms: EARM } } });
+    const t0 = .12, weg = Math.max(0, k.t - t0), a = (.85 + 4.5 - HALT) / Math.pow(Math.max(.5, w - t0), 2), m = a * weg * weg;
+    bus(k, HALT + m, { rad: m / .4625 });
     k.cam([[0, 1110, 470, 1.2], [t0, 1110, 470, 1.2], [w - .05, 960, 540, 1, 'io'], [k.d, 1110, 590, 1.2, 'io']]);
   }, { weg: .4, tint: '#e6e0f2' });
   // 16 Aus der Heckscheibe: Die Bank wird kleiner
