@@ -4,7 +4,7 @@ module.exports = (H, D, T, S) => { const { Z } = H, { shape, smooth, rr, line, e
   const GRIFF = { L: h(.02, .07, .72), R: h(0, .13, .88) };                       // beide Haende um DUs Gelenke
   const BASIS = { blick: 180, kopf: 26, noblink: true };
   const M = (m = {}) => ({ ...BASIS, arms: GRIFF, sp: { short: 1 }, ...m, extra: { schlaufe: 0, aermel: 0, ...(m.extra || {}) } });
-  const du = (o = {}) => ({ emo: 'neutral', schatten: 0, noblink: true, schnuere: { ohne: ['faden', 'mama'], alle: { schatten: 0 } }, ...o });
+  const du = (o = {}) => ({ emo: 'neutral', schatten: 0, noblink: true, schnuere: { ohne: ['faden', 'mama'], pferd: { schatten: 0 }, leine: { schatten: 0 }, jule: { schatten: 0 } }, ...o });
   // Mamas Finger schliessen sich vorn um DUs Gelenke (der Arm der Figur liegt dahinter). faust 0..2, los verschiebt den Einsatz
   const HAUT = require('../cast.js').mama10s.skin;
   const finger = (k, a, n = 2, u = [1, 1]) => { if (!a) return; const A = a.gel.L, B = a.gel.R, q = a.ppm, cx = Math.cos(A.ang), sy = Math.sin(A.ang), oben = Math.min(A.y, B.y) - A.aw * .56, unten = Math.max(A.y, B.y) + A.aw * .5, h = unten - oben;
@@ -35,9 +35,9 @@ module.exports = (H, D, T, S) => { const { Z } = H, { shape, smooth, rr, line, e
 
   // 1  Die Haende auf den Knien zittern
   Z('1', 'TU.s_hocker', k => { k.sfx('shiver', '1.zittern', .2); const w = i => .027 * Math.sin(k.t * 43 + i) + .007 * Math.sin(k.t * 67 + i * 2);
-    D.klinke(k, { du: { noblink: true, schatten: 0, schnuere: { alle: { schatten: 0 } } }, mama: { ...BASIS, blick: 222, kopf: 0, schatten: 0, sp: { short: 1 }, extra: { schlaufe: 0, aermel: 0 }, emo: 'worried', look: [0, .8], pitch: .3, arms: { L: [-.02, .74 + w(0), 'relax', 0, 'front', undefined, .5 + w(3)], R: [-.02, .74 + w(2), 'relax', 0, 'front', undefined, .5 + w(5)] } }, faden: { enden: ['knoten', 'band'], schatten: 0 } }); }, { mood: 'spannung', weg: .5, cam: [[0, 800, 650, 1.62], [2.6, 780, 655, 1.76]] });
+    D.klinke(k, { du: { noblink: true, schatten: 0, schnuere: { pferd: { schatten: 0 }, leine: { schatten: 0 }, jule: { schatten: 0 } } }, mama: { ...BASIS, blick: 222, kopf: 0, schatten: 0, sp: { short: 1 }, extra: { schlaufe: 0, aermel: 0 }, emo: 'worried', look: [0, .8], pitch: .3, arms: { L: [-.02, .74 + w(0), 'relax', 0, 'front', undefined, .5 + w(3)], R: [-.02, .74 + w(2), 'relax', 0, 'front', undefined, .5 + w(5)] } }, faden: { enden: ['knoten', 'band'], schatten: 0 } }); }, { mood: 'spannung', weg: .5, cam: [[0, 800, 650, 1.62], [2.6, 780, 655, 1.76]] });
   // 2  DU: Klinke, dann Schlitz
-  Z('2', 'TU.s_links', k => { D.klinke(k, { du: { emo: 'neutral', noblink: true, schatten: 0, neigung: 8, schnuere: { alle: { schatten: 0 } }, look: [[0, .5, .5], ['2.mal', .5, .5], ['2.fest', 0, -1]] } }); });
+  Z('2', 'TU.s_links', k => { D.klinke(k, { du: { emo: 'neutral', noblink: true, schatten: 0, neigung: 8, schnuere: { pferd: { schatten: 0 }, leine: { schatten: 0 }, jule: { schatten: 0 } }, look: [[0, .5, .5], ['2.mal', .5, .5], ['2.fest', 0, -1]] } }); });
   // 3  Ein Arm, packen, der andere, draussen, drinnen
   H.bild('3', k => { k.sfx('swish', k.at('3.durch'), .3); H.voll(k, 'd_schlitznah', { arme: [['3.durch-.12', 0], ['3.durch+.26', 1, 'out']], tasten: [['3.durch+.2', 0], ['3.durch+.5', 1]], griff: 0, dick: 2 }); });
   Z('3.Mama', 'TU.s_rechts', k => { k.sfx('thud', k.at('3.packt'), .22); const g = k.at('3.packt'); const u = clamp((k.t - g - .08) / .13), hoch = T.EASE.io(clamp((k.t - g + .16) / .24)); szene(k, 0, { emo: 'determined', links: k.t < g - .1 ? [.02, .5, 'open', 0, 'front', undefined, .6] : h(.02, .5 - .3 * hoch, .6 - .02 * hoch) }, { n: 1, tief: 1 - hoch, zu: [u, clamp(u * 1.3 - .3)] }); });

@@ -10,7 +10,7 @@ module.exports = (H, D, T, S) => {
   const paar = (k, o = {}) => {
     k.prop('e10_hocker', { welt: D.HOCKER });
     const { hoch = 0, ...q } = o.du || {}, { sp, extra, ...qm } = o.mama || {};
-    const d = H.klinke(k, { noblink: true, look: [0, -.7], neigung: hoch, schatten: .3, schnuere: { alle: { schatten: 0 } }, talk: leise(k, 'du12s'), ...q });
+    const d = H.klinke(k, { noblink: true, look: [0, -.7], neigung: hoch, schatten: .3, schnuere: { pferd: { schatten: 0 }, leine: { schatten: 0 }, jule: { schatten: 0 } }, talk: leise(k, 'du12s'), ...q });
     const m = H.sitz(k, 'mama10s', H.PL.TU.MAMA, { noblink: true, arms: RUHT, look: [-.4, 0], talk: leise(k, 'mama10s', .6), ...qm, sp: { short: 1, ...sp }, extra: { aermel: 0, ...extra } });
     H.faden(k, d, m, { schatten: 0 });
     if (o.nach) { H.duSchnuere(k, d, k._du.find(e => e.fig === d).o); o.nach(k, m); } return { d, m }; }; // Schnuere sonst am Ende des Shots von selbst
