@@ -1,0 +1,17 @@
+python3 sets/e9_bushalt.py --view b --fahrt hinten --final
+python3 sets/e9_festwiese.py --view a --fahrt fuss,haus,lauf,monika,prof --final
+python3 sets/e9_festwiese.py --view a --fahrt profnah,standnah,stange,tuer,volk --final
+python3 sets/e9_festwiese.py --view a --fahrt wand,wandnah,wiese --final
+python3 sets/e9_festwiese.py --view a --fahrt tuerauf --final
+python3 sets/e9_festwiese.py --view a --fahrt gegen,vorn --final
+python3 sets/e9_festwiese.py --view b --fahrt b_du,b_ente,b_papa,b_seite,b_wiebke --final
+python3 sets/e9_festwiese.py --view b --fahrt b_zwei --final
+python3 sets/e9_festwiese.py --view b --fahrt b_fall --final
+python3 sets/e9_festwiese.py --view b --fahrt b_haus,b_wand --final
+python3 sets/e9_festwiese.py --view c --fahrt c_an,c_ente,c_gegen,c_paar,c_schatten,c_zwei --final
+python3 sets/e9_klasse.py --view a --fahrt tuer --final
+python3 sets/e9_klasse.py --view a --fahrt tuerauf --final
+python3 sets/e9_klasse.py --view b --fahrt du,fenster,klasse,wand --final
+python3 sets/e9_schulhof.py --view a --fahrt t_bank,t_banknah,t_ruecken,t_tot --final
+python3 sets/e9_wohnzimmer.py --view a --fahrt f_prof --final
+python3 sets/kueche.py --view a --fahrt e2k3 --final
