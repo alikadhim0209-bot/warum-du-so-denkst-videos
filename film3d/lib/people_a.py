@@ -168,7 +168,8 @@ def jacket(h, W, B, G, body0, hz, t, inner):
     # shoulder pads and canvas: no pinched armhole seams, no steps on the upper sleeve
     r = g.rest0; ax = _np.abs(r[:, 0]); sd = W._get(g.ob.data, 'seam_d'); hd = W._get(g.ob.data, 'hem_d'); up = W._ss(N0[2]-.34, N0[2]-.24, r[:, 2])*W._ss(.10, .14, ax)*W._ss(.03, .07, hd); w = up*_np.maximum(W._ss(.07, .015, sd), .5*W._ss(.17, .22, ax)*W._ss(el+.06, el-.02, ax)); q = W.laplace(g.posed, g.E, 40, .5, w); _move(h, W, g, W.push_out(q, g.E, [body0], .009, 3, mask=w > .02))
     tp = G['top']; ta = tp.W[:, [B.ix[b+S] for S in ('.L', '.R') for b in ('upperarm01', 'upperarm02', 'lowerarm01', 'lowerarm02', 'wrist')]].sum(1); tr = tp.rest0; wd = _np.min([_np.linalg.norm(tr-B.J['wrist'+S], axis=1) for S in ('.L', '.R')], 0); back = (ta < .6) & (tr[:, 2] < N0[2]-.09) & (tr[:, 1] > .02)
-    W.mask_part(tp.ob, ((ta > .6) & (wd > .07)) | back | (W.poking(tp.posed, tp.E, g, edge=.05, grow=1) & (wd > .05)))
+    pad = (_np.abs(tr[:, 0]) > .105) & (tr[:, 2] > N0[2]-.24) & (wd > .07)            # under the shoulder pads: would poke out when an arm lifts
+    W.mask_part(tp.ob, ((ta > .6) & (wd > .07)) | back | pad | (W.poking(tp.posed, tp.E, g, edge=.05, grow=1) & (wd > .05)))
     W.finish_cloth(h, g.ob, .0026, .028, hem_factor=1.3); mc = W.fabric_mat(h.name+'_coat', **t['mat']); W.set_mat(g.ob, mc); W.set_mat(W.tailored_collar(h, g, B, front, zb, N0[2], inner, **t['lapel']), mc)
     for i, q in enumerate(t.get('pockets', ())): W.set_mat(W.patch(h, g, f'pocket{i}', (q[0], -.16, hz+q[1]), q[2], q[3], tilt=q[4], thick=.0022, off=.003, flap=.0015), mc)
     W.set_mat(W.buttons(h, g, 'coatbuttons', [(-f0-.014, -.2, zb-.006), (-f0-.018, -.2, zb-.105)], r=.0100, off=.0045), W.horn_mat(h.name+'_horn', t.get('horn', (.015, .013, .012)))); return g
@@ -191,11 +192,24 @@ def viktor_anzug(h, sit):
     O = VIKTOR_ANZUG; W, B, G, body0, hz = begin(h, O); g = shirt(h, W, B, G, body0, hz, O['shirt']); belt(h, W, B, G)
     tie(h, W, B, g, silk_mat(h.name+'_tie', **O['tie']), hz+.055); jacket(h, W, B, G, body0, hz, O['coat'], [body0, W.bvh_posed(h, h.parts['shirtcollar'])]); finish(h, B, G)
 
-def _by_dict(O):
-    """outfit dict -> builder; sitting gets a longer jumper (the back rides up) and slightly longer trouser legs"""
+def _hide_at_hip(h):
+    """sitting in an open jacket: jumper sides and trouser points that pierce the jacket skirt at the bent hip are masked"""
+    import wardrobe as W; from mathutils import Vector
+    G = h.garments; g = G['coat']; tp = G['top']; tr = tp.rest0; hz = h.body_info.J['upperleg01.L'][2]; hd = W._get(g.ob.data, 'hem_d')
+    vg = tp.ob.vertex_groups['shown']; vg.remove([int(i) for i in _np.where((_np.abs(tr[:, 0]) > .13) & (tr[:, 1] > -.05) & (tr[:, 2] < hz+.19) & (tp.W[:, [i for b, i in h.body_info.ix.items() if b.startswith(('upperarm', 'lowerarm', 'wrist'))]].sum(1) < .3))[0]])
+    kd = W._kd(g.posed); P = G['trousers'].posed; m = _np.zeros(len(P), bool)
+    for i, p in enumerate(P):
+        loc, n, _, d = g.trunk.find_nearest(Vector(p), .012)
+        if loc is not None and (Vector(p)-loc).dot(n) > -.003 and hd[kd.find(loc)[1]] > .055: m[i] = True
+    print('  hip mask', int(m.sum())); W.mask_part(G['trousers'].ob, m)
+def _by_dict(O, longer=.0, **coat):
+    """outfit dict -> builder; for sitting: `longer` = extra jumper length (the back rides up), slightly longer trouser legs, coat = changed coat keys"""
     def b(h, sit):
         import actors, copy; o = copy.deepcopy(O)
-        if sit: o['top']['spec']['length'] += .055; o['trousers']['spec']['hem'] = .004
+        if sit:
+            o['top']['spec']['length'] += longer; o['trousers']['spec']['hem'] = .004
+            for k, v in coat.items(): o['coat'][k] = dict(o['coat'].get(k, {}), **v) if isinstance(v, dict) else v
         actors.dress_with(h, o)
+        if sit and 'coat' in o: _hide_at_hip(h)
     return b
-OUTFITS_EXTRA = {('jonas', 'drinnen'): _by_dict(JONAS_DRINNEN), ('jonas', 'strasse'): _by_dict(JONAS_STRASSE), ('jonas', 'buero'): jonas_buero, ('viktor', 'drinnen'): _by_dict(VIKTOR_DRINNEN), ('viktor', 'anzug'): viktor_anzug}
+OUTFITS_EXTRA = {('jonas', 'drinnen'): _by_dict(JONAS_DRINNEN, over=dict(bend=5.), arm_pin=.22, sleeve_pin=(.30, .60), arm_infl=.007, back_y=.02, sim=dict(quality=8)), ('jonas', 'strasse'): _by_dict(JONAS_STRASSE), ('jonas', 'buero'): jonas_buero, ('viktor', 'drinnen'): _by_dict(VIKTOR_DRINNEN, longer=.055), ('viktor', 'anzug'): viktor_anzug}
