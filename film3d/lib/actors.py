@@ -91,7 +91,7 @@ def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, cloth
         if q in h.parts: bpy.data.objects.remove(h.parts.pop(q))
     HA.brows(h, **L['brows']); HA.lashes(h, keys=keys or cast.IDLE_KEYS, **L['lashes'])
     if hair:
-        HA.groom(h, **dict(L['hair'], density=D['dens']*L['hair'].get('density', 1.)))
+        dn = L['hair'].get('density', 1.); HA.groom(h, **dict(L['hair'], density=min(D['dens']*dn, max(1., min(dn, 1.3)))))
         if 'beard' in L: HA.beard(h, **dict(L['beard'], density=D['dens']*L['beard'].get('density', 1.)))
         if L.get('fuzz'): HA.fuzz(h, density=1. if detail == 'close' else .6)
     if key == 'lena' and outfit == 'strasse': _soften_chest(h)

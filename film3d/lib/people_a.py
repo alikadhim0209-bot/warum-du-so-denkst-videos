@@ -60,7 +60,7 @@ _VIKTOR = dict(
       arm_R=dict(target=(-.100, -.085, -.510), pole=(-.35, 1, 0), hand=dict(dir=(.0, -.22, -1), palm=(1, -.10, .0), curl=(24, 30, 34, 38), thumb=(10, 12, 14), thumb_in=8))))
 _VIKTOR_LOOK = dict(
     skin=dict(tone='light', brightness=.84, stubble=.24, redness=.72, oiliness=.42, under_eye=.55, moles=.8, age_wrinkles=.66, seed=60, hair_color=(.16, .15, .14)),
-    hair=dict(style='short_side', color='darkbrown', grey=.62, seed=9, hairline='boss', thin=.08, top=.044, back=.6, sweep=-1, side=.013, tex=.7, vol=.9, fade=0),
+    hair=dict(style='short_side', color='darkbrown', grey=.62, seed=9, density=1.6, hairline='boss', thin=.08, top=.044, back=.6, sweep=-1, side=.013, tex=.7, vol=.9, fade=0),
     brows=dict(color='black', grey=.30, thickness=1.6, density=1.5, length=1.2, seed=3), lashes=dict(length=.65), fuzz=1)
 
 import hair as _H
