@@ -1,0 +1,317 @@
+{
+ "slug": "muecke-sechs-nadeln",
+ "title": "Eine Mücke sticht dich mit sechs Nadeln",
+ "question": "Womit sticht eine Mücke eigentlich, und warum juckt es danach?",
+ "description": "Im Rüssel der Mücke stecken sechs feine Stechborsten: Zwei sägen, zwei spreizen, eine trinkt, eine spuckt. Der Juckreiz ist die Antwort deiner Haut auf den Speichel.",
+ "hashtags": [
+  "#shorts",
+  "#fakten",
+  "#mücke",
+  "#3danimation"
+ ],
+ "tags": [
+  "mückenstich",
+  "warum juckt ein mückenstich",
+  "mücke stechrüssel",
+  "sechs stechborsten",
+  "mücke speichel",
+  "3d animation",
+  "fakten"
+ ],
+ "first_comment": "Stechen sie immer dich oder immer die anderen?",
+ "cover_text": "Sechs Nadeln",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "How Mosquitos Suck Your Blood 😨 (yikes)",
+   "views": 39702960,
+   "url": "https://www.youtube.com/watch?v=SVMlCHXn9Tg"
+  },
+  {
+   "title": "How A Mosquito Needle Works 🤔",
+   "views": 36132470,
+   "url": "https://www.youtube.com/watch?v=fYtwxcDZrII"
+  },
+  {
+   "title": "How Mosquitoes Use Six Needles to Suck Your Blood  |  Deep Look",
+   "views": 24621530,
+   "url": "https://www.youtube.com/watch?v=rD8SmacBUcU"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Sechs Stechborsten: zwei Maxillen mit Zähnen, zwei Mandibeln, Hypopharynx mit Speichelkanal, Labrum mit Sinnesorganen an der Spitze (darum \"tastet\").",
+   "url": "https://www.frontiersin.org/articles/10.3389/fphys.2015.00306/full",
+   "zitat": "a pair of teeth-bearing maxillae, a pair of mandibles, a hypopharynx with its salivary canal, and a labrum (Suchauszug, sinngemäß)"
+  },
+  {
+   "aussage": "Die Hülle (Labium) rollt sich hoch und bleibt draußen; Maxillen sägen mit winzigen Zähnen, Mandibeln halten das Gewebe auseinander, Labrum sticht das Gefäß an und saugt, Hypopharynx gibt Speichel ab.",
+   "url": "https://www.kqed.org/science/728086/how-mosquitoes-use-six-needles-to-suck-your-blood",
+   "zitat": "Another set of needles, the mandibles, hold tissues apart while the mosquito works."
+  },
+  {
+   "aussage": "Nur das Borstenbündel dringt in die Haut ein, die Unterlippe ist die Scheide (Aedes aegypti).",
+   "url": "https://nature.berkeley.edu/~kipwill/QE%20documents%20for%20public/Lee%201974%20QEv10n3%20187_215%20CC%20released.pdf",
+   "zitat": "an elongate labium enclosing a fascicle of six slender stylets (Suchauszug, Wortlaut nicht am Original geprüft)"
+  },
+  {
+   "aussage": "Deutsch: Die Unterlippe umhüllt die anderen Mundwerkzeuge und wird selbst nicht eingeführt; der Speichel hemmt die Gerinnung.",
+   "url": "https://flexikon.doccheck.com/de/Stechm%C3%BCcke",
+   "zitat": "Mit dem Speichel werden Proteine in die Wunde injiziert, die eine Gerinnung des Blutes verhindern."
+  },
+  {
+   "aussage": "Beule und Jucken sind die Reaktion des Körpers auf den Speichel; nur Weibchen stechen.",
+   "url": "https://www.cdc.gov/mosquitoes/about/about-mosquito-bites.html",
+   "zitat": "As the mosquito feeds, it injects saliva into the skin; the body’s reaction to that saliva produces a bump and itching (Suchauszug, sinngemäß)"
+  },
+  {
+   "aussage": "Kurz nach dem Stich entsteht eine runde Quaddel von zwei bis zehn Millimetern mit Rötung.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9532860",
+   "zitat": "a round wheal 2-10 mm in diameter forms with surrounding erythema"
+  },
+  {
+   "aussage": "Die Mundwerkzeuge bewegen sich bei der Suche nach dem Gefäß stark in der Haut (Mikroskopie an Mäusen).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3521732",
+   "zitat": "The mouthparts were highly mobile within the skin during the probing phase"
+  },
+  {
+   "aussage": "Oberhaut am Unterarm etwa 0,075 mm dick.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/14690333/",
+   "zitat": "Mean stratum corneum thickness was 18.3 (4.9) microm at the dorsal forearm [...] Corresponding values for the cellular epidermis were 56.6 (11.5)"
+  },
+  {
+   "aussage": "Aufgabenteilung bestätigt: Maxillen sägen, Mandibeln halten das Gewebe auseinander.",
+   "url": "https://www.kpbs.org/news/health/2016/06/07/watch-mosquitoes-use-6-needles-to-suck-your-blood",
+   "zitat": "two maxillae (blue) to saw into the skin and two mandibles (yellow) to hold the tissues apart as the maxillae saw (Suchauszug)"
+  },
+  {
+   "aussage": "Deutsch: Die Unterlippe wird nicht eingeführt und biegt sich beim Stich zurück; Speichel kommt über den Hypopharynx und hemmt die Gerinnung.",
+   "url": "https://flexikon.doccheck.com/de/M%C3%BCckenstich",
+   "zitat": "es dient nur als Führungshilfe und biegt sich zurück, wenn die Mücke den Stich setzt (Suchauszug)"
+  }
+ ],
+ "quellen_hinweis": "Zitate stammen aus den Suchauszügen (WebSearch) der genannten Seiten; die Seiten selbst waren in dieser Sitzung nicht direkt abrufbar.",
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du liegst im Bett, und das Summen hört plötzlich auf.",
+   "ort": "schlafzimmer, dunkelblaue Nacht, warmes Fensterlicht",
+   "bild": "Von oben: Karim mit Kopf auf weißem Kissen, Decke bis zur Brust, ein Unterarm liegt obenauf, Augen zu. Im Vordergrund dicht vor der Kamera eine Mücke, groß (etwa ein Viertel der Bildbreite) und scharf, mit schwirrenden Flügeln: Sie ist schon im ersten Bild ohne Ton zu erkennen.",
+   "bewegung": "Die Mücke zieht von der Kamera weg eine Schleife auf ihn zu, wird kleiner und verschwindet auf \"auf\" hinter seinem Arm; im selben Moment gehen seine Augen auf.",
+   "kamera": "Aufsicht, Halbnah, langsam heran auf die Augen.",
+   "sfx": [
+    {
+     "name": "muecke_summen",
+     "wort": 0,
+     "sekunden": 2.6,
+     "prompt": "single mosquito whine circling close to ear, stops abruptly"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Jetzt sitzt die Mücke auf deinem Arm.",
+   "ort": "studio",
+   "bild": "Makro auf Unterarmhaut mit feinen Poren und zwei, drei Härchen, dahinter Hellblau. Weibliche Mücke von der Seite, füllt zwei Drittel des Bildes, Hinterbeine leicht angehoben, Hinterleib schmal und graubraun.",
+   "bewegung": "Sie setzt auf \"sitzt\" auf, die sechs Beine federn nach, die Flügel klappen auf dem Rücken zusammen.",
+   "kamera": "Tief und seitlich auf Hauthöhe, leichte Fahrt nach vorn.",
+   "sfx": [
+    {
+     "name": "landen",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "tiny soft insect landing tap on skin"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Ihr Rüssel sieht aus wie eine Nadel.",
+   "ort": "studio",
+   "bild": "Ganz nah auf Kopf und Rüssel: große dunkle Facettenaugen, dünne Fühler, der gerade Rüssel mit feinen Schuppen, vorn zwei kleine Lappen auf der Haut.",
+   "bewegung": "Der Rüssel senkt sich und tupft zweimal auf die Haut, auf \"Rüssel\" und \"Nadel\".",
+   "kamera": "Kamera gleitet vom Auge am Rüssel entlang bis zur Spitze.",
+   "sfx": [
+    {
+     "name": "tupfen",
+     "wort": 6,
+     "sekunden": 0.3,
+     "prompt": "very light double tap on soft skin"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Doch das ist nur die Hülle.",
+   "ort": "studio",
+   "bild": "Rüssel quer durchgeschnitten, Schnittfläche zur Kamera: braune Rinne (Unterlippe), oben offen, darin das goldgelbe Bündel.",
+   "bewegung": "Auf \"Hülle\" leuchtet die braune Rinne auf und klappt ein Stück auseinander, das Bündel darin wird sichtbar.",
+   "kamera": "Makro schräg auf die Schnittfläche, kleine Drehung.",
+   "sfx": [
+    {
+     "name": "aufklappen",
+     "wort": 5,
+     "sekunden": 0.5,
+     "prompt": "thin leathery sheath peeling open, small"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Sie biegt sich beim Stich zurück.",
+   "ort": "studio",
+   "bild": "Seitenansicht mit Hautquerschnitt: dünne Oberhaut, darunter dicke rosa Lederhaut. Die beiden Lappen halten das Bündel an der Einstichstelle, die Hülle steht als Bogen nach hinten zum Körper der Mücke.",
+   "bewegung": "Von \"biegt\" bis \"zurück\" senkt sich der Kopf, das gerade Bündel dringt ein, die Hülle knickt gleichzeitig zu einer Schlaufe nach hinten zum Körper und bleibt über der Haut.",
+   "kamera": "Seitlicher Schnitt, Kamera sinkt mit dem Bündel bis auf Hauthöhe.",
+   "sfx": [
+    {
+     "name": "eindringen",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "fine needle sliding into soft tissue, subtle, no gore"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Darin liegen sechs feine Borsten.",
+   "ort": "studio",
+   "bild": "Das Bündel frei vor Hellblau, sechs Borsten in sechs Farbtönen: zwei Sägen orange, zwei Spreizer hellgrün, Trinkrohr rot, Speichelborste türkis.",
+   "bewegung": "Auf \"sechs\" fächert das Bündel wie ein Taschenmesser auf, jede Borste rastet mit einem kleinen Klick ein.",
+   "kamera": "Frontal, kurzer Zug zurück, bis alle sechs im Bild sind.",
+   "sfx": [
+    {
+     "name": "faecher_klicks",
+     "wort": 2,
+     "sekunden": 1.0,
+     "prompt": "six tiny quick metallic clicks fanning out"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Zwei sägen sich mit winzigen Zähnen in deine Haut.",
+   "ort": "studio",
+   "bild": "Makro im Hautquerschnitt: zwei orange Borsten, außen kurz vor der Spitze eine Reihe feiner Zähne, durchqueren die Oberhaut.",
+   "bewegung": "Ab \"sägen\" schieben sich beide abwechselnd hoch und runter, mit jedem Takt sinkt das Bündel tiefer. Kein Blut.",
+   "kamera": "Sehr nah an der Zahnreihe, Kamera geht mit in die Tiefe.",
+   "sfx": [
+    {
+     "name": "saegen_fein",
+     "wort": 1,
+     "sekunden": 1.6,
+     "prompt": "microscopic fast sawing, soft and dry, rhythmic"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Zwei halten das Gewebe auseinander.",
+   "ort": "studio",
+   "bild": "Gleicher Schnitt etwas tiefer in der Lederhaut: zwei hellgrüne Borsten links und rechts, dazwischen eine schmale Lücke zwischen rosa Fasern.",
+   "bewegung": "Auf \"auseinander\" drücken die beiden nach außen, die Fasern geben nach und die Lücke wird breiter.",
+   "kamera": "Frontaler Schnitt, langsam in die Lücke hinein.",
+   "sfx": [
+    {
+     "name": "gewebe_spreizen",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "soft elastic stretching, gentle"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Eine tastet nach einem Blutgefäß und trinkt.",
+   "ort": "studio",
+   "bild": "Lederhaut im Querschnitt mit zwei feinen roten Gefäßen. Das rote Trinkrohr mit schräger Spitze, vorn halb durchsichtig.",
+   "bewegung": "Auf \"tastet\" biegt sich die Spitze erst nach links, dann nach rechts, sticht auf \"Blutgefäß\" in die Ader; auf \"trinkt\" steigen rote Blutkörperchen im Rohr nach oben.",
+   "kamera": "Seitlicher Schnitt, Kamera folgt der Spitze und fährt dann am Rohr nach oben.",
+   "sfx": [
+    {
+     "name": "ader_treffer",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "tiny soft puncture pop"
+    },
+    {
+     "name": "trinken",
+     "wort": 6,
+     "sekunden": 1.1,
+     "prompt": "tiny straw sipping, muted, slightly comic"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Die letzte spuckt Speichel hinein, damit dein Blut flüssig bleibt.",
+   "ort": "studio",
+   "bild": "Gleiche Stelle, türkise Borste direkt am Trinkrohr, ganz nah an der Spitze. Türkise Tröpfchen treten aus und verteilen sich in Gewebe und Gefäß.",
+   "bewegung": "Auf \"spuckt\" kommen drei Tropfen nacheinander heraus. Am Rand der Einstichstelle wollen sich helle Gerinnselfäden bilden; wo das Türkis hinkommt, wachsen sie nicht weiter, und auf \"flüssig\" strömen die Blutkörperchen einzeln vorbei. Das Trinkrohr saugt dabei weiter.",
+   "kamera": "Makro auf die Spitze, leichter Bogen um das Bündel.",
+   "sfx": [
+    {
+     "name": "speichel",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "three tiny wet droplets squirting, small and comic"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Darauf reagiert deine Haut: Sie schwillt an und juckt.",
+   "ort": "studio",
+   "bild": "Hautquerschnitt ohne Mücke, türkise Reste in der Lederhaut. Helle Abwehrzellen ringsum, oben wölbt sich eine rosa Quaddel von etwa sechs Millimetern, blasser in der Mitte, roter Rand.",
+   "bewegung": "Auf \"reagiert\" platzen die Abwehrzellen in kleine gelbe Körnchen auf, auf \"schwillt\" hebt sich die Haut zur Kuppel, auf \"juckt\" blitzt ein gelber Nervenfaden nach oben.",
+   "kamera": "Beginnt im Gewebe und steigt durch die Haut nach oben auf die Quaddel.",
+   "sfx": [
+    {
+     "name": "schwellen",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "soft rubbery swelling rise"
+    },
+    {
+     "name": "juckreiz",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "tingling nervous sparkle"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Du kratzt. Am Ohr summt schon die Nächste.",
+   "ort": "schlafzimmer, dunkelblaue Nacht, warmes Fensterlicht",
+   "bild": "Aufsicht wie s1: Karim liegt wach, eine rosa Quaddel auf dem Unterarm, die andere Hand kratzt daneben. Eine neue Mücke kommt neben seinem Ohr ins Bild.",
+   "bewegung": "Auf \"kratzt\" gehen die Finger zweimal hin und her, auf \"summt\" hält er an und verdreht die Augen; auf \"Nächste\" zieht die Mücke dicht an seinem Ohr vorbei auf die Kamera zu, bis sie so groß ist wie im ersten Bild von s1, er kneift die Augen zu.",
+   "kamera": "Gleicher Ausschnitt wie der Anfang von s1, langsam zurück bis zur Startposition.",
+   "sfx": [
+    {
+     "name": "kratzen",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "fingernails scratching dry skin, short"
+    },
+    {
+     "name": "muecke_summen",
+     "wort": 4,
+     "sekunden": 2.4,
+     "prompt": "single mosquito whine approaching ear"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Stechmücke, Weibchen: Körper etwa 6 mm, Rüssel etwa 2 mm, Flügel etwa 4 mm; Kopf mit Facettenaugen, zwei dünn behaarte Fühler, zwei kurze Taster neben dem Rüssel, sechs Beine am Brustteil, zwei Flügel, Hinterleib aus Segmenten (Shape Key schlank und gefüllt).",
+  "Rüssel im Querschnitt, von oben nach unten: Trinkrohr (Labrum, unten offene Rinne), darunter die zwei Spreizer (Mandibeln), darunter die Speichelborste (Hypopharynx) mit feinem Kanal, seitlich davon die zwei Sägen (Maxillen), alles in der oben offenen Rinne der Unterlippe (Labium) mit zwei Endlappen.",
+  "Borstenbündel: gesamt etwa 0,04 mm dick (Quellen nennen Werte ab 0,02 mm), 2 mm lang; Trinkrohr am dicksten mit schräger Spitze, Sägen mit etwa zwölf Zähnen außen nahe der Spitze, Spreizer am dünnsten und glatt, Speichelborste flach. Alle als Kurven mit Farbe je Aufgabe, für die Großaufnahmen etwa tausendfach vergrößert gebaut.",
+  "Hülle mit Knick: Kurve mit Shape Key oder Hook, gerade und als Schlaufe nach hinten zum Körper; Endlappen bleiben auf der Haut.",
+  "Hautblock im Schnitt, 12 mm breit: Oberhaut 0,075 mm (im Bild etwas dicker), Lederhaut etwa 1,5 mm mit Fasern und feinen Gefäßen, darunter gelbes Fettgewebe; Einstichtiefe etwa 1 bis 1,5 mm, bis in die Lederhaut, nicht ins Fett. Shape Key für die Quaddel, 6 mm breit und 1,5 mm hoch.",
+  "Blutgefäß in der Lederhaut: Rohr etwa 0,05 bis 0,1 mm, aufgeschnitten, rote Blutkörperchen 0,007 mm als eingedellte Scheiben (vergrößert dargestellt).",
+  "Speicheltropfen türkis, Abwehrzellen (Mastzellen) als Kugeln mit gelben Körnchen, ein Nervenfaden.",
+  "Bett von oben: Kissen, Decke, Matratze; Mensch: Karim in s1 und s12 (stehende Figur mit Kissen und Decke in Aufsicht genügt). Unterarmhaut als leicht gewölbte Fläche mit Poren und Härchen."
+ ],
+ "gegenpruefung": "Direktes Öffnen der Seiten war gesperrt; gegengeprüft mit einer zweiten, unabhängigen Websuche. Alle gesprochenen Aussagen bestätigt. Das Blut bleibt durch gerinnungshemmende Stoffe flüssig, der Speichel löst keine fertigen Klumpen auf: Bild s10 entsprechend geändert."
+}

@@ -1,0 +1,534 @@
+{
+"dur": 33.459,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "drückst",
+"start": 0.224,
+"end": 0.486
+},
+{
+"word": "auf",
+"start": 0.561,
+"end": 0.636
+},
+{
+"word": "die",
+"start": 0.71,
+"end": 0.785
+},
+{
+"word": "Zehn,",
+"start": 0.86,
+"end": 1.383
+},
+{
+"word": "und",
+"start": 1.495,
+"end": 1.607
+},
+{
+"word": "über",
+"start": 1.682,
+"end": 1.907
+},
+{
+"word": "dir",
+"start": 1.981,
+"end": 2.206
+},
+{
+"word": "reißt",
+"start": 2.28,
+"end": 2.617
+},
+{
+"word": "ein",
+"start": 2.654,
+"end": 2.804
+},
+{
+"word": "Seil.",
+"start": 2.879,
+"end": 3.626
+}
+],
+"end": 3.6140000000000003
+},
+{
+"id": "s2",
+"start": 3.6140000000000003,
+"words": [
+{
+"word": "Zum",
+"start": 3.664,
+"end": 3.776
+},
+{
+"word": "Glück",
+"start": 3.85,
+"end": 4.075
+},
+{
+"word": "hängt",
+"start": 4.124,
+"end": 4.262
+},
+{
+"word": "deine",
+"start": 4.299,
+"end": 4.449
+},
+{
+"word": "Kabine",
+"start": 4.523,
+"end": 4.897
+},
+{
+"word": "meist",
+"start": 4.935,
+"end": 5.196
+},
+{
+"word": "an",
+"start": 5.271,
+"end": 5.346
+},
+{
+"word": "mehreren.",
+"start": 5.383,
+"end": 6.243
+}
+],
+"end": 6.268
+},
+{
+"id": "s3",
+"start": 6.268,
+"words": [
+{
+"word": "Reißen",
+"start": 6.318,
+"end": 6.617
+},
+{
+"word": "alle,",
+"start": 6.692,
+"end": 7.14
+},
+{
+"word": "sackt",
+"start": 7.178,
+"end": 7.439
+},
+{
+"word": "sie",
+"start": 7.514,
+"end": 7.589
+},
+{
+"word": "ab.",
+"start": 7.701,
+"end": 8.187
+}
+],
+"end": 8.212
+},
+{
+"id": "s4",
+"start": 8.212,
+"words": [
+{
+"word": "Ein",
+"start": 8.262,
+"end": 8.336
+},
+{
+"word": "dünnes",
+"start": 8.411,
+"end": 8.71
+},
+{
+"word": "Extraseil",
+"start": 8.785,
+"end": 9.458
+},
+{
+"word": "dreht",
+"start": 9.533,
+"end": 9.757
+},
+{
+"word": "dabei",
+"start": 9.857,
+"end": 10.056
+},
+{
+"word": "oben",
+"start": 10.131,
+"end": 10.355
+},
+{
+"word": "ein",
+"start": 10.43,
+"end": 10.505
+},
+{
+"word": "Rad.",
+"start": 10.579,
+"end": 11.178
+}
+],
+"end": 11.165
+},
+{
+"id": "s5",
+"start": 11.165,
+"words": [
+{
+"word": "Läuft",
+"start": 11.215,
+"end": 11.402
+},
+{
+"word": "es",
+"start": 11.477,
+"end": 11.551
+},
+{
+"word": "zu",
+"start": 11.626,
+"end": 11.701
+},
+{
+"word": "schnell,",
+"start": 11.776,
+"end": 12.224
+},
+{
+"word": "klappen",
+"start": 12.262,
+"end": 12.523
+},
+{
+"word": "Gewichte",
+"start": 12.598,
+"end": 12.972
+},
+{
+"word": "heraus",
+"start": 13.084,
+"end": 13.421
+},
+{
+"word": "und",
+"start": 13.495,
+"end": 13.57
+},
+{
+"word": "blockieren",
+"start": 13.682,
+"end": 14.093
+},
+{
+"word": "es.",
+"start": 14.206,
+"end": 14.617
+}
+],
+"end": 14.642
+},
+{
+"id": "s6",
+"start": 14.642,
+"words": [
+{
+"word": "Das",
+"start": 14.692,
+"end": 14.766
+},
+{
+"word": "Extraseil",
+"start": 14.841,
+"end": 15.439
+},
+{
+"word": "steht,",
+"start": 15.551,
+"end": 16.037
+},
+{
+"word": "die",
+"start": 16.075,
+"end": 16.112
+},
+{
+"word": "Kabine",
+"start": 16.187,
+"end": 16.561
+},
+{
+"word": "fällt",
+"start": 16.636,
+"end": 16.86
+},
+{
+"word": "weiter.",
+"start": 16.935,
+"end": 17.533
+}
+],
+"end": 17.557
+},
+{
+"id": "s7",
+"start": 17.557,
+"words": [
+{
+"word": "So",
+"start": 17.607,
+"end": 17.757
+},
+{
+"word": "zieht",
+"start": 17.832,
+"end": 18.056
+},
+{
+"word": "es",
+"start": 18.131,
+"end": 18.206
+},
+{
+"word": "einen",
+"start": 18.28,
+"end": 18.43
+},
+{
+"word": "Hebel",
+"start": 18.505,
+"end": 18.804
+},
+{
+"word": "hoch,",
+"start": 18.879,
+"end": 19.252
+}
+],
+"end": 19.277
+},
+{
+"id": "s8",
+"start": 19.277,
+"words": [
+{
+"word": "und",
+"start": 19.327,
+"end": 19.402
+},
+{
+"word": "Stahlkeile",
+"start": 19.477,
+"end": 20.15
+},
+{
+"word": "klemmen",
+"start": 20.224,
+"end": 20.523
+},
+{
+"word": "sich",
+"start": 20.598,
+"end": 20.748
+},
+{
+"word": "an",
+"start": 20.785,
+"end": 20.822
+},
+{
+"word": "die",
+"start": 20.897,
+"end": 20.972
+},
+{
+"word": "Schienen.",
+"start": 21.047,
+"end": 21.869
+}
+],
+"end": 21.894
+},
+{
+"id": "s9",
+"start": 21.894,
+"words": [
+{
+"word": "Achtzehnhundertvierundfünfzig",
+"start": 21.944,
+"end": 23.215
+},
+{
+"word": "zeigte",
+"start": 23.439,
+"end": 23.813
+},
+{
+"word": "Elisha",
+"start": 23.888,
+"end": 24.336
+},
+{
+"word": "Otis",
+"start": 24.411,
+"end": 24.785
+},
+{
+"word": "in",
+"start": 24.86,
+"end": 24.935
+},
+{
+"word": "New",
+"start": 25.009,
+"end": 25.084
+},
+{
+"word": "York",
+"start": 25.159,
+"end": 25.383
+},
+{
+"word": "seine",
+"start": 25.458,
+"end": 25.607
+},
+{
+"word": "Fangbremse.",
+"start": 25.757,
+"end": 26.43
+}
+],
+"end": 26.604
+},
+{
+"id": "s10",
+"start": 26.604,
+"words": [
+{
+"word": "Er",
+"start": 26.654,
+"end": 26.729
+},
+{
+"word": "ließ",
+"start": 26.804,
+"end": 26.953
+},
+{
+"word": "das",
+"start": 27.028,
+"end": 27.178
+},
+{
+"word": "Seil",
+"start": 27.215,
+"end": 27.477
+},
+{
+"word": "kappen",
+"start": 27.514,
+"end": 27.85
+}
+],
+"end": 27.875
+},
+{
+"id": "s11",
+"start": 27.875,
+"words": [
+{
+"word": "und",
+"start": 27.925,
+"end": 28.075
+},
+{
+"word": "fiel",
+"start": 28.15,
+"end": 28.374
+},
+{
+"word": "nur",
+"start": 28.423,
+"end": 28.523
+},
+{
+"word": "ein",
+"start": 28.598,
+"end": 28.673
+},
+{
+"word": "paar",
+"start": 28.748,
+"end": 28.897
+},
+{
+"word": "Zentimeter.",
+"start": 28.972,
+"end": 29.757
+}
+],
+"end": 29.894
+},
+{
+"id": "s12",
+"start": 29.894,
+"words": [
+{
+"word": "Nur",
+"start": 29.944,
+"end": 30.093
+},
+{
+"word": "gegen",
+"start": 30.168,
+"end": 30.393
+},
+{
+"word": "Fahrstuhlmusik",
+"start": 30.467,
+"end": 31.439
+},
+{
+"word": "hilft",
+"start": 31.514,
+"end": 31.813
+},
+{
+"word": "bis",
+"start": 31.925,
+"end": 32.037
+},
+{
+"word": "heute",
+"start": 32.075,
+"end": 32.336
+},
+{
+"word": "nichts.",
+"start": 32.374,
+"end": 33.009
+}
+],
+"end": 33.459
+}
+]
+}

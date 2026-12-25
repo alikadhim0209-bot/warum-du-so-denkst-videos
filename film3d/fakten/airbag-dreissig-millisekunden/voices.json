@@ -1,0 +1,458 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "drückst",
+    "start": 0.2,
+    "end": 0.48
+   },
+   {
+    "text": "auf",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "die",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "Hupe,",
+    "start": 0.88,
+    "end": 1.52
+   },
+   {
+    "text": "und",
+    "start": 1.64,
+    "end": 1.76
+   },
+   {
+    "text": "unter",
+    "start": 1.84,
+    "end": 2.08
+   },
+   {
+    "text": "deiner",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "Hand",
+    "start": 2.4,
+    "end": 2.64
+   },
+   {
+    "text": "sitzt",
+    "start": 2.68,
+    "end": 2.96
+   },
+   {
+    "text": "ein",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "Treibsatz.",
+    "start": 3.2,
+    "end": 4.16
+   },
+   {
+    "text": "Jetzt",
+    "start": 4.4,
+    "end": 4.72
+   },
+   {
+    "text": "kracht",
+    "start": 4.8,
+    "end": 5.04
+   },
+   {
+    "text": "dein",
+    "start": 5.08,
+    "end": 5.2
+   },
+   {
+    "text": "Auto",
+    "start": 5.28,
+    "end": 5.52
+   },
+   {
+    "text": "gegen",
+    "start": 5.6,
+    "end": 5.84
+   },
+   {
+    "text": "eine",
+    "start": 5.893,
+    "end": 6
+   },
+   {
+    "text": "Mauer.",
+    "start": 6.08,
+    "end": 6.8
+   },
+   {
+    "text": "Ein",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "Sensor",
+    "start": 7.04,
+    "end": 7.52
+   },
+   {
+    "text": "spürt",
+    "start": 7.6,
+    "end": 7.84
+   },
+   {
+    "text": "den",
+    "start": 7.92,
+    "end": 8
+   },
+   {
+    "text": "Ruck",
+    "start": 8.08,
+    "end": 8.4
+   },
+   {
+    "text": "und",
+    "start": 8.48,
+    "end": 8.56
+   },
+   {
+    "text": "schickt",
+    "start": 8.64,
+    "end": 8.88
+   },
+   {
+    "text": "Strom.",
+    "start": 8.96,
+    "end": 9.68
+   },
+   {
+    "text": "Der",
+    "start": 9.76,
+    "end": 9.84
+   },
+   {
+    "text": "Zünder",
+    "start": 9.92,
+    "end": 10.24
+   },
+   {
+    "text": "blitzt,",
+    "start": 10.28,
+    "end": 10.88
+   },
+   {
+    "text": "der",
+    "start": 10.92,
+    "end": 10.96
+   },
+   {
+    "text": "Treibsatz",
+    "start": 11.04,
+    "end": 11.6
+   },
+   {
+    "text": "brennt",
+    "start": 11.64,
+    "end": 11.92
+   },
+   {
+    "text": "ab.",
+    "start": 12.04,
+    "end": 12.48
+   },
+   {
+    "text": "Heißes",
+    "start": 12.56,
+    "end": 12.96
+   },
+   {
+    "text": "Gas",
+    "start": 13.04,
+    "end": 13.36
+   },
+   {
+    "text": "strömt",
+    "start": 13.44,
+    "end": 13.76
+   },
+   {
+    "text": "durch",
+    "start": 13.813,
+    "end": 13.92
+   },
+   {
+    "text": "ein",
+    "start": 14,
+    "end": 14.16
+   },
+   {
+    "text": "Sieb",
+    "start": 14.24,
+    "end": 14.4
+   },
+   {
+    "text": "in",
+    "start": 14.48,
+    "end": 14.56
+   },
+   {
+    "text": "den",
+    "start": 14.64,
+    "end": 14.72
+   },
+   {
+    "text": "Sack.",
+    "start": 14.8,
+    "end": 15.36
+   },
+   {
+    "text": "Die",
+    "start": 15.44,
+    "end": 15.52
+   },
+   {
+    "text": "Abdeckung",
+    "start": 15.6,
+    "end": 16
+   },
+   {
+    "text": "reißt",
+    "start": 16.08,
+    "end": 16.32
+   },
+   {
+    "text": "auf.",
+    "start": 16.4,
+    "end": 17.04
+   },
+   {
+    "text": "Etwa",
+    "start": 17.12,
+    "end": 17.36
+   },
+   {
+    "text": "dreißig",
+    "start": 17.44,
+    "end": 17.76
+   },
+   {
+    "text": "Millisekunden",
+    "start": 17.84,
+    "end": 18.48
+   },
+   {
+    "text": "später",
+    "start": 18.56,
+    "end": 18.96
+   },
+   {
+    "text": "ist",
+    "start": 19.04,
+    "end": 19.12
+   },
+   {
+    "text": "der",
+    "start": 19.2,
+    "end": 19.36
+   },
+   {
+    "text": "Airbag",
+    "start": 19.44,
+    "end": 19.84
+   },
+   {
+    "text": "prall.",
+    "start": 19.92,
+    "end": 20.64
+   },
+   {
+    "text": "Ein",
+    "start": 20.76,
+    "end": 20.88
+   },
+   {
+    "text": "Blinzeln",
+    "start": 20.96,
+    "end": 21.44
+   },
+   {
+    "text": "dauert",
+    "start": 21.52,
+    "end": 21.84
+   },
+   {
+    "text": "mindestens",
+    "start": 21.92,
+    "end": 22.4
+   },
+   {
+    "text": "hundert.",
+    "start": 22.48,
+    "end": 23.28
+   },
+   {
+    "text": "Hinten",
+    "start": 23.4,
+    "end": 23.6
+   },
+   {
+    "text": "im",
+    "start": 23.68,
+    "end": 23.76
+   },
+   {
+    "text": "Sack",
+    "start": 23.84,
+    "end": 24
+   },
+   {
+    "text": "sind",
+    "start": 24.08,
+    "end": 24.24
+   },
+   {
+    "text": "Löcher.",
+    "start": 24.32,
+    "end": 24.96
+   },
+   {
+    "text": "Wenn",
+    "start": 25.04,
+    "end": 25.12
+   },
+   {
+    "text": "dein",
+    "start": 25.16,
+    "end": 25.36
+   },
+   {
+    "text": "Kopf",
+    "start": 25.413,
+    "end": 25.68
+   },
+   {
+    "text": "ankommt,",
+    "start": 25.8,
+    "end": 26.24
+   },
+   {
+    "text": "strömt",
+    "start": 26.32,
+    "end": 26.56
+   },
+   {
+    "text": "das",
+    "start": 26.64,
+    "end": 26.72
+   },
+   {
+    "text": "Gas",
+    "start": 26.8,
+    "end": 27.04
+   },
+   {
+    "text": "schon",
+    "start": 27.08,
+    "end": 27.28
+   },
+   {
+    "text": "raus.",
+    "start": 27.36,
+    "end": 28
+   },
+   {
+    "text": "So",
+    "start": 28.08,
+    "end": 28.32
+   },
+   {
+    "text": "fängt",
+    "start": 28.4,
+    "end": 28.56
+   },
+   {
+    "text": "dich",
+    "start": 28.6,
+    "end": 28.72
+   },
+   {
+    "text": "der",
+    "start": 28.8,
+    "end": 28.88
+   },
+   {
+    "text": "Sack",
+    "start": 28.96,
+    "end": 29.2
+   },
+   {
+    "text": "ab,",
+    "start": 29.28,
+    "end": 29.6
+   },
+   {
+    "text": "statt",
+    "start": 29.72,
+    "end": 29.84
+   },
+   {
+    "text": "dich",
+    "start": 29.893,
+    "end": 30
+   },
+   {
+    "text": "zurückzuwerfen.",
+    "start": 30.04,
+    "end": 31.2
+   },
+   {
+    "text": "Bis",
+    "start": 31.253,
+    "end": 31.36
+   },
+   {
+    "text": "du",
+    "start": 31.44,
+    "end": 31.52
+   },
+   {
+    "text": "hupst,",
+    "start": 31.6,
+    "end": 32.16
+   },
+   {
+    "text": "ist",
+    "start": 32.28,
+    "end": 32.4
+   },
+   {
+    "text": "längst",
+    "start": 32.48,
+    "end": 32.8
+   },
+   {
+    "text": "alles",
+    "start": 32.92,
+    "end": 33.04
+   },
+   {
+    "text": "vorbei.",
+    "start": 33.12,
+    "end": 33.84
+   }
+  ]
+ }
+]

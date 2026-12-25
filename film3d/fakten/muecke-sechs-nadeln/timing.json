@@ -1,0 +1,534 @@
+{
+"dur": 33.011,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "liegst",
+"start": 0.224,
+"end": 0.411
+},
+{
+"word": "im",
+"start": 0.486,
+"end": 0.561
+},
+{
+"word": "Bett,",
+"start": 0.636,
+"end": 1.234
+},
+{
+"word": "und",
+"start": 1.308,
+"end": 1.383
+},
+{
+"word": "das",
+"start": 1.458,
+"end": 1.533
+},
+{
+"word": "Summen",
+"start": 1.607,
+"end": 1.981
+},
+{
+"word": "hört",
+"start": 2.056,
+"end": 2.28
+},
+{
+"word": "plötzlich",
+"start": 2.318,
+"end": 2.729
+},
+{
+"word": "auf.",
+"start": 2.804,
+"end": 3.402
+}
+],
+"end": 3.576
+},
+{
+"id": "s2",
+"start": 3.576,
+"words": [
+{
+"word": "Jetzt",
+"start": 3.626,
+"end": 3.925
+},
+{
+"word": "sitzt",
+"start": 3.963,
+"end": 4.187
+},
+{
+"word": "die",
+"start": 4.224,
+"end": 4.299
+},
+{
+"word": "Mücke",
+"start": 4.374,
+"end": 4.673
+},
+{
+"word": "auf",
+"start": 4.748,
+"end": 4.822
+},
+{
+"word": "deinem",
+"start": 4.897,
+"end": 5.121
+},
+{
+"word": "Arm.",
+"start": 5.196,
+"end": 5.682
+}
+],
+"end": 5.819
+},
+{
+"id": "s3",
+"start": 5.819,
+"words": [
+{
+"word": "Ihr",
+"start": 5.869,
+"end": 6.019
+},
+{
+"word": "Rüssel",
+"start": 6.056,
+"end": 6.393
+},
+{
+"word": "sieht",
+"start": 6.467,
+"end": 6.617
+},
+{
+"word": "aus",
+"start": 6.692,
+"end": 6.916
+},
+{
+"word": "wie",
+"start": 6.991,
+"end": 7.065
+},
+{
+"word": "eine",
+"start": 7.14,
+"end": 7.29
+},
+{
+"word": "Nadel.",
+"start": 7.364,
+"end": 8.0
+}
+],
+"end": 8.136999999999999
+},
+{
+"id": "s4",
+"start": 8.136999999999999,
+"words": [
+{
+"word": "Doch",
+"start": 8.187,
+"end": 8.336
+},
+{
+"word": "das",
+"start": 8.411,
+"end": 8.486
+},
+{
+"word": "ist",
+"start": 8.561,
+"end": 8.71
+},
+{
+"word": "nur",
+"start": 8.736,
+"end": 8.785
+},
+{
+"word": "die",
+"start": 8.86,
+"end": 8.935
+},
+{
+"word": "Hülle.",
+"start": 9.009,
+"end": 9.607
+}
+],
+"end": 9.632
+},
+{
+"id": "s5",
+"start": 9.632,
+"words": [
+{
+"word": "Sie",
+"start": 9.682,
+"end": 9.757
+},
+{
+"word": "biegt",
+"start": 9.832,
+"end": 9.981
+},
+{
+"word": "sich",
+"start": 10.056,
+"end": 10.206
+},
+{
+"word": "beim",
+"start": 10.243,
+"end": 10.43
+},
+{
+"word": "Stich",
+"start": 10.505,
+"end": 10.729
+},
+{
+"word": "zurück.",
+"start": 10.804,
+"end": 11.551
+}
+],
+"end": 11.539
+},
+{
+"id": "s6",
+"start": 11.539,
+"words": [
+{
+"word": "Darin",
+"start": 11.589,
+"end": 11.925
+},
+{
+"word": "liegen",
+"start": 12.0,
+"end": 12.299
+},
+{
+"word": "sechs",
+"start": 12.336,
+"end": 12.598
+},
+{
+"word": "feine",
+"start": 12.673,
+"end": 12.897
+},
+{
+"word": "Borsten.",
+"start": 13.047,
+"end": 13.869
+}
+],
+"end": 13.894
+},
+{
+"id": "s7",
+"start": 13.894,
+"words": [
+{
+"word": "Zwei",
+"start": 13.944,
+"end": 14.243
+},
+{
+"word": "sägen",
+"start": 14.393,
+"end": 14.617
+},
+{
+"word": "sich",
+"start": 14.692,
+"end": 14.841
+},
+{
+"word": "mit",
+"start": 14.953,
+"end": 15.065
+},
+{
+"word": "winzigen",
+"start": 15.178,
+"end": 15.589
+},
+{
+"word": "Zähnen",
+"start": 15.664,
+"end": 16.112
+},
+{
+"word": "in",
+"start": 16.187,
+"end": 16.262
+},
+{
+"word": "deine",
+"start": 16.299,
+"end": 16.486
+},
+{
+"word": "Haut.",
+"start": 16.561,
+"end": 17.159
+}
+],
+"end": 17.184
+},
+{
+"id": "s8",
+"start": 17.184,
+"words": [
+{
+"word": "Zwei",
+"start": 17.234,
+"end": 17.533
+},
+{
+"word": "halten",
+"start": 17.607,
+"end": 17.907
+},
+{
+"word": "das",
+"start": 17.981,
+"end": 18.056
+},
+{
+"word": "Gewebe",
+"start": 18.131,
+"end": 18.505
+},
+{
+"word": "auseinander.",
+"start": 18.617,
+"end": 19.477
+}
+],
+"end": 19.614
+},
+{
+"id": "s9",
+"start": 19.614,
+"words": [
+{
+"word": "Eine",
+"start": 19.664,
+"end": 19.85
+},
+{
+"word": "tastet",
+"start": 19.925,
+"end": 20.299
+},
+{
+"word": "nach",
+"start": 20.349,
+"end": 20.449
+},
+{
+"word": "einem",
+"start": 20.523,
+"end": 20.673
+},
+{
+"word": "Blutgefäß",
+"start": 20.71,
+"end": 21.421
+},
+{
+"word": "und",
+"start": 21.533,
+"end": 21.645
+},
+{
+"word": "trinkt.",
+"start": 21.682,
+"end": 22.393
+}
+],
+"end": 22.416999999999998
+},
+{
+"id": "s10",
+"start": 22.416999999999998,
+"words": [
+{
+"word": "Die",
+"start": 22.467,
+"end": 22.542
+},
+{
+"word": "letzte",
+"start": 22.654,
+"end": 22.991
+},
+{
+"word": "spuckt",
+"start": 23.065,
+"end": 23.364
+},
+{
+"word": "Speichel",
+"start": 23.477,
+"end": 23.813
+},
+{
+"word": "hinein,",
+"start": 23.888,
+"end": 24.411
+},
+{
+"word": "damit",
+"start": 24.486,
+"end": 24.636
+},
+{
+"word": "dein",
+"start": 24.673,
+"end": 24.785
+},
+{
+"word": "Blut",
+"start": 24.86,
+"end": 25.084
+},
+{
+"word": "flüssig",
+"start": 25.159,
+"end": 25.533
+},
+{
+"word": "bleibt.",
+"start": 25.607,
+"end": 26.206
+}
+],
+"end": 26.192999999999998
+},
+{
+"id": "s11",
+"start": 26.192999999999998,
+"words": [
+{
+"word": "Darauf",
+"start": 26.243,
+"end": 26.654
+},
+{
+"word": "reagiert",
+"start": 26.729,
+"end": 27.103
+},
+{
+"word": "deine",
+"start": 27.14,
+"end": 27.327
+},
+{
+"word": "Haut:",
+"start": 27.402,
+"end": 28.0
+},
+{
+"word": "Sie",
+"start": 28.075,
+"end": 28.15
+},
+{
+"word": "schwillt",
+"start": 28.224,
+"end": 28.523
+},
+{
+"word": "an",
+"start": 28.673,
+"end": 28.822
+},
+{
+"word": "und",
+"start": 28.897,
+"end": 28.972
+},
+{
+"word": "juckt.",
+"start": 29.047,
+"end": 29.72
+}
+],
+"end": 29.744
+},
+{
+"id": "s12",
+"start": 29.744,
+"words": [
+{
+"word": "Du",
+"start": 29.794,
+"end": 29.869
+},
+{
+"word": "kratzt.",
+"start": 29.944,
+"end": 30.692
+},
+{
+"word": "Am",
+"start": 30.804,
+"end": 30.916
+},
+{
+"word": "Ohr",
+"start": 30.991,
+"end": 31.215
+},
+{
+"word": "summt",
+"start": 31.29,
+"end": 31.514
+},
+{
+"word": "schon",
+"start": 31.551,
+"end": 31.738
+},
+{
+"word": "die",
+"start": 31.776,
+"end": 31.813
+},
+{
+"word": "Nächste.",
+"start": 31.888,
+"end": 32.561
+}
+],
+"end": 33.011
+}
+]
+}

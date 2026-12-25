@@ -1,0 +1,543 @@
+{
+"dur": 35.553,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "ziehst",
+"start": 0.262,
+"end": 0.486
+},
+{
+"word": "an",
+"start": 0.561,
+"end": 0.636
+},
+{
+"word": "deinem",
+"start": 0.673,
+"end": 0.86
+},
+{
+"word": "Finger,",
+"start": 1.009,
+"end": 1.607
+},
+{
+"word": "und",
+"start": 1.682,
+"end": 1.757
+},
+{
+"word": "es",
+"start": 1.832,
+"end": 1.907
+},
+{
+"word": "knackt.",
+"start": 1.981,
+"end": 2.617
+}
+],
+"end": 2.754
+},
+{
+"id": "s2",
+"start": 2.754,
+"words": [
+{
+"word": "Da",
+"start": 2.804,
+"end": 2.953
+},
+{
+"word": "bricht",
+"start": 3.028,
+"end": 3.327
+},
+{
+"word": "nichts.",
+"start": 3.364,
+"end": 3.963
+}
+],
+"end": 4.1000000000000005
+},
+{
+"id": "s3",
+"start": 4.1000000000000005,
+"words": [
+{
+"word": "In",
+"start": 4.15,
+"end": 4.224
+},
+{
+"word": "deinem",
+"start": 4.262,
+"end": 4.449
+},
+{
+"word": "Gelenk",
+"start": 4.523,
+"end": 4.822
+},
+{
+"word": "liegen",
+"start": 4.897,
+"end": 5.121
+},
+{
+"word": "zwei",
+"start": 5.196,
+"end": 5.421
+},
+{
+"word": "glatte",
+"start": 5.495,
+"end": 5.794
+},
+{
+"word": "Knorpelflächen,",
+"start": 5.869,
+"end": 6.991
+}
+],
+"end": 7.015000000000001
+},
+{
+"id": "s4",
+"start": 7.015000000000001,
+"words": [
+{
+"word": "dazwischen",
+"start": 7.065,
+"end": 7.514
+},
+{
+"word": "ein",
+"start": 7.589,
+"end": 7.738
+},
+{
+"word": "dünner",
+"start": 7.813,
+"end": 8.037
+},
+{
+"word": "Film",
+"start": 8.112,
+"end": 8.336
+},
+{
+"word": "Gelenkflüssigkeit.",
+"start": 8.374,
+"end": 9.57
+}
+],
+"end": 9.706999999999999
+},
+{
+"id": "s5",
+"start": 9.706999999999999,
+"words": [
+{
+"word": "Darin",
+"start": 9.757,
+"end": 10.131
+},
+{
+"word": "steckt",
+"start": 10.206,
+"end": 10.43
+},
+{
+"word": "gelöstes",
+"start": 10.505,
+"end": 10.953
+},
+{
+"word": "Gas.",
+"start": 11.103,
+"end": 11.664
+}
+],
+"end": 11.799999999999999
+},
+{
+"id": "s6",
+"start": 11.799999999999999,
+"words": [
+{
+"word": "Du",
+"start": 11.85,
+"end": 12.0
+},
+{
+"word": "ziehst,",
+"start": 12.15,
+"end": 12.822
+},
+{
+"word": "doch",
+"start": 12.897,
+"end": 12.972
+},
+{
+"word": "die",
+"start": 13.009,
+"end": 13.047
+},
+{
+"word": "Flächen",
+"start": 13.121,
+"end": 13.421
+},
+{
+"word": "haften",
+"start": 13.495,
+"end": 13.794
+},
+{
+"word": "noch.",
+"start": 13.869,
+"end": 14.168
+}
+],
+"end": 14.343
+},
+{
+"id": "s7",
+"start": 14.343,
+"words": [
+{
+"word": "Plötzlich",
+"start": 14.393,
+"end": 14.841
+},
+{
+"word": "schnappen",
+"start": 14.991,
+"end": 15.29
+},
+{
+"word": "sie",
+"start": 15.364,
+"end": 15.439
+},
+{
+"word": "auseinander,",
+"start": 15.551,
+"end": 16.187
+}
+],
+"end": 16.174
+},
+{
+"id": "s8",
+"start": 16.174,
+"words": [
+{
+"word": "der",
+"start": 16.224,
+"end": 16.262
+},
+{
+"word": "Druck",
+"start": 16.336,
+"end": 16.561
+},
+{
+"word": "fällt,",
+"start": 16.636,
+"end": 17.084
+},
+{
+"word": "und",
+"start": 17.159,
+"end": 17.234
+},
+{
+"word": "eine",
+"start": 17.308,
+"end": 17.458
+},
+{
+"word": "Gasblase",
+"start": 17.533,
+"end": 18.131
+},
+{
+"word": "entsteht.",
+"start": 18.206,
+"end": 18.654
+}
+],
+"end": 18.829
+},
+{
+"id": "s9",
+"start": 18.829,
+"words": [
+{
+"word": "Genau",
+"start": 18.879,
+"end": 19.327
+},
+{
+"word": "dabei",
+"start": 19.402,
+"end": 19.776
+},
+{
+"word": "knackt",
+"start": 19.85,
+"end": 20.224
+},
+{
+"word": "es.",
+"start": 20.336,
+"end": 20.636
+}
+],
+"end": 20.772
+},
+{
+"id": "s10",
+"start": 20.772,
+"words": [
+{
+"word": "Nochmal",
+"start": 20.822,
+"end": 21.271
+},
+{
+"word": "klappt",
+"start": 21.346,
+"end": 21.57
+},
+{
+"word": "es",
+"start": 21.645,
+"end": 21.72
+},
+{
+"word": "erst",
+"start": 21.757,
+"end": 21.944
+},
+{
+"word": "nach",
+"start": 21.993,
+"end": 22.093
+},
+{
+"word": "etwa",
+"start": 22.168,
+"end": 22.318
+},
+{
+"word": "zwanzig",
+"start": 22.393,
+"end": 22.692
+},
+{
+"word": "Minuten.",
+"start": 22.766,
+"end": 23.477
+}
+],
+"end": 23.688
+},
+{
+"id": "s11",
+"start": 23.688,
+"words": [
+{
+"word": "Ein",
+"start": 23.738,
+"end": 23.888
+},
+{
+"word": "Arzt",
+"start": 23.963,
+"end": 24.262
+},
+{
+"word": "knackte",
+"start": 24.336,
+"end": 24.785
+},
+{
+"word": "fünfzig",
+"start": 24.822,
+"end": 25.234
+},
+{
+"word": "Jahre",
+"start": 25.308,
+"end": 25.533
+},
+{
+"word": "lang",
+"start": 25.645,
+"end": 25.757
+},
+{
+"word": "nur",
+"start": 25.832,
+"end": 25.981
+},
+{
+"word": "mit",
+"start": 26.056,
+"end": 26.131
+},
+{
+"word": "der",
+"start": 26.206,
+"end": 26.28
+},
+{
+"word": "linken",
+"start": 26.43,
+"end": 26.654
+},
+{
+"word": "Hand.",
+"start": 26.729,
+"end": 27.252
+}
+],
+"end": 27.277
+},
+{
+"id": "s12",
+"start": 27.277,
+"words": [
+{
+"word": "Arthritis",
+"start": 27.327,
+"end": 27.925
+},
+{
+"word": "bekam",
+"start": 28.0,
+"end": 28.224
+},
+{
+"word": "er",
+"start": 28.299,
+"end": 28.374
+},
+{
+"word": "in",
+"start": 28.449,
+"end": 28.523
+},
+{
+"word": "keiner",
+"start": 28.598,
+"end": 28.822
+},
+{
+"word": "der",
+"start": 28.897,
+"end": 28.972
+},
+{
+"word": "beiden",
+"start": 29.009,
+"end": 29.196
+},
+{
+"word": "Hände.",
+"start": 29.271,
+"end": 29.944
+}
+],
+"end": 29.931
+},
+{
+"id": "s13",
+"start": 29.931,
+"words": [
+{
+"word": "Auch",
+"start": 29.981,
+"end": 30.168
+},
+{
+"word": "größere",
+"start": 30.243,
+"end": 30.617
+},
+{
+"word": "Studien",
+"start": 30.692,
+"end": 31.065
+},
+{
+"word": "fanden",
+"start": 31.103,
+"end": 31.439
+},
+{
+"word": "keinen",
+"start": 31.477,
+"end": 31.664
+},
+{
+"word": "Zusammenhang.",
+"start": 31.738,
+"end": 32.71
+}
+],
+"end": 32.735
+},
+{
+"id": "s14",
+"start": 32.735,
+"words": [
+{
+"word": "Wer",
+"start": 32.785,
+"end": 32.86
+},
+{
+"word": "neben",
+"start": 32.935,
+"end": 33.159
+},
+{
+"word": "dir",
+"start": 33.234,
+"end": 33.308
+},
+{
+"word": "sitzt,",
+"start": 33.383,
+"end": 33.907
+},
+{
+"word": "leidet",
+"start": 33.981,
+"end": 34.28
+},
+{
+"word": "trotzdem.",
+"start": 34.318,
+"end": 35.103
+}
+],
+"end": 35.553000000000004
+}
+]
+}

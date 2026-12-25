@@ -1,0 +1,546 @@
+{
+"dur": 32.114,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "drückst",
+"start": 0.224,
+"end": 0.486
+},
+{
+"word": "auf",
+"start": 0.561,
+"end": 0.636
+},
+{
+"word": "die",
+"start": 0.71,
+"end": 0.785
+},
+{
+"word": "Hupe,",
+"start": 0.86,
+"end": 1.458
+}
+],
+"end": 1.52
+},
+{
+"id": "s2",
+"start": 1.52,
+"words": [
+{
+"word": "und",
+"start": 1.57,
+"end": 1.682
+},
+{
+"word": "unter",
+"start": 1.757,
+"end": 1.981
+},
+{
+"word": "deiner",
+"start": 2.056,
+"end": 2.206
+},
+{
+"word": "Hand",
+"start": 2.28,
+"end": 2.505
+},
+{
+"word": "sitzt",
+"start": 2.542,
+"end": 2.804
+},
+{
+"word": "ein",
+"start": 2.879,
+"end": 2.953
+},
+{
+"word": "Treibsatz.",
+"start": 3.028,
+"end": 3.925
+}
+],
+"end": 4.1000000000000005
+},
+{
+"id": "s3",
+"start": 4.1000000000000005,
+"words": [
+{
+"word": "Jetzt",
+"start": 4.15,
+"end": 4.449
+},
+{
+"word": "kracht",
+"start": 4.523,
+"end": 4.748
+},
+{
+"word": "dein",
+"start": 4.785,
+"end": 4.897
+},
+{
+"word": "Auto",
+"start": 4.972,
+"end": 5.196
+},
+{
+"word": "gegen",
+"start": 5.271,
+"end": 5.495
+},
+{
+"word": "eine",
+"start": 5.545,
+"end": 5.645
+},
+{
+"word": "Mauer.",
+"start": 5.72,
+"end": 6.393
+}
+],
+"end": 6.417
+},
+{
+"id": "s4",
+"start": 6.417,
+"words": [
+{
+"word": "Ein",
+"start": 6.467,
+"end": 6.542
+},
+{
+"word": "Sensor",
+"start": 6.617,
+"end": 7.065
+},
+{
+"word": "spürt",
+"start": 7.14,
+"end": 7.364
+},
+{
+"word": "den",
+"start": 7.439,
+"end": 7.514
+},
+{
+"word": "Ruck",
+"start": 7.589,
+"end": 7.888
+},
+{
+"word": "und",
+"start": 7.963,
+"end": 8.037
+},
+{
+"word": "schickt",
+"start": 8.112,
+"end": 8.336
+},
+{
+"word": "Strom.",
+"start": 8.411,
+"end": 9.084
+}
+],
+"end": 9.109
+},
+{
+"id": "s5",
+"start": 9.109,
+"words": [
+{
+"word": "Der",
+"start": 9.159,
+"end": 9.234
+},
+{
+"word": "Zünder",
+"start": 9.308,
+"end": 9.607
+},
+{
+"word": "blitzt,",
+"start": 9.645,
+"end": 10.206
+},
+{
+"word": "der",
+"start": 10.243,
+"end": 10.28
+},
+{
+"word": "Treibsatz",
+"start": 10.355,
+"end": 10.879
+},
+{
+"word": "brennt",
+"start": 10.916,
+"end": 11.178
+},
+{
+"word": "ab.",
+"start": 11.29,
+"end": 11.701
+}
+],
+"end": 11.725999999999999
+},
+{
+"id": "s6",
+"start": 11.725999999999999,
+"words": [
+{
+"word": "Heißes",
+"start": 11.776,
+"end": 12.15
+},
+{
+"word": "Gas",
+"start": 12.224,
+"end": 12.523
+},
+{
+"word": "strömt",
+"start": 12.598,
+"end": 12.897
+},
+{
+"word": "durch",
+"start": 12.947,
+"end": 13.047
+},
+{
+"word": "ein",
+"start": 13.121,
+"end": 13.271
+},
+{
+"word": "Sieb",
+"start": 13.346,
+"end": 13.495
+},
+{
+"word": "in",
+"start": 13.57,
+"end": 13.645
+},
+{
+"word": "den",
+"start": 13.72,
+"end": 13.794
+},
+{
+"word": "Sack.",
+"start": 13.869,
+"end": 14.393
+}
+],
+"end": 14.417
+},
+{
+"id": "s7",
+"start": 14.417,
+"words": [
+{
+"word": "Die",
+"start": 14.467,
+"end": 14.542
+},
+{
+"word": "Abdeckung",
+"start": 14.617,
+"end": 14.991
+},
+{
+"word": "reißt",
+"start": 15.065,
+"end": 15.29
+},
+{
+"word": "auf.",
+"start": 15.364,
+"end": 15.963
+}
+],
+"end": 15.986999999999998
+},
+{
+"id": "s8",
+"start": 15.986999999999998,
+"words": [
+{
+"word": "Etwa",
+"start": 16.037,
+"end": 16.262
+},
+{
+"word": "dreißig",
+"start": 16.336,
+"end": 16.636
+},
+{
+"word": "Millisekunden",
+"start": 16.71,
+"end": 17.308
+},
+{
+"word": "später",
+"start": 17.383,
+"end": 17.757
+},
+{
+"word": "ist",
+"start": 17.832,
+"end": 17.907
+},
+{
+"word": "der",
+"start": 17.981,
+"end": 18.131
+},
+{
+"word": "Airbag",
+"start": 18.206,
+"end": 18.579
+},
+{
+"word": "prall.",
+"start": 18.654,
+"end": 19.327
+}
+],
+"end": 19.389
+},
+{
+"id": "s9",
+"start": 19.389,
+"words": [
+{
+"word": "Ein",
+"start": 19.439,
+"end": 19.551
+},
+{
+"word": "Blinzeln",
+"start": 19.626,
+"end": 20.075
+},
+{
+"word": "dauert",
+"start": 20.15,
+"end": 20.449
+},
+{
+"word": "mindestens",
+"start": 20.523,
+"end": 20.972
+},
+{
+"word": "hundert.",
+"start": 21.047,
+"end": 21.794
+}
+],
+"end": 21.857
+},
+{
+"id": "s10",
+"start": 21.857,
+"words": [
+{
+"word": "Hinten",
+"start": 21.907,
+"end": 22.093
+},
+{
+"word": "im",
+"start": 22.168,
+"end": 22.243
+},
+{
+"word": "Sack",
+"start": 22.318,
+"end": 22.467
+},
+{
+"word": "sind",
+"start": 22.542,
+"end": 22.692
+},
+{
+"word": "Löcher.",
+"start": 22.766,
+"end": 23.364
+}
+],
+"end": 23.389
+},
+{
+"id": "s11",
+"start": 23.389,
+"words": [
+{
+"word": "Wenn",
+"start": 23.439,
+"end": 23.514
+},
+{
+"word": "dein",
+"start": 23.551,
+"end": 23.738
+},
+{
+"word": "Kopf",
+"start": 23.788,
+"end": 24.037
+},
+{
+"word": "ankommt,",
+"start": 24.15,
+"end": 24.561
+},
+{
+"word": "strömt",
+"start": 24.636,
+"end": 24.86
+},
+{
+"word": "das",
+"start": 24.935,
+"end": 25.009
+},
+{
+"word": "Gas",
+"start": 25.084,
+"end": 25.308
+},
+{
+"word": "schon",
+"start": 25.346,
+"end": 25.533
+},
+{
+"word": "raus.",
+"start": 25.607,
+"end": 26.206
+}
+],
+"end": 26.23
+},
+{
+"id": "s12",
+"start": 26.23,
+"words": [
+{
+"word": "So",
+"start": 26.28,
+"end": 26.505
+},
+{
+"word": "fängt",
+"start": 26.579,
+"end": 26.729
+},
+{
+"word": "dich",
+"start": 26.766,
+"end": 26.879
+},
+{
+"word": "der",
+"start": 26.953,
+"end": 27.028
+},
+{
+"word": "Sack",
+"start": 27.103,
+"end": 27.327
+},
+{
+"word": "ab,",
+"start": 27.402,
+"end": 27.701
+},
+{
+"word": "statt",
+"start": 27.813,
+"end": 27.925
+},
+{
+"word": "dich",
+"start": 27.975,
+"end": 28.075
+},
+{
+"word": "zurückzuwerfen.",
+"start": 28.112,
+"end": 29.196
+}
+],
+"end": 29.195999999999998
+},
+{
+"id": "s13",
+"start": 29.195999999999998,
+"words": [
+{
+"word": "Bis",
+"start": 29.246,
+"end": 29.346
+},
+{
+"word": "du",
+"start": 29.421,
+"end": 29.495
+},
+{
+"word": "hupst,",
+"start": 29.57,
+"end": 30.093
+},
+{
+"word": "ist",
+"start": 30.206,
+"end": 30.318
+},
+{
+"word": "längst",
+"start": 30.393,
+"end": 30.692
+},
+{
+"word": "alles",
+"start": 30.804,
+"end": 30.916
+},
+{
+"word": "vorbei.",
+"start": 30.991,
+"end": 31.664
+}
+],
+"end": 32.114000000000004
+}
+]
+}

@@ -1,0 +1,292 @@
+{
+ "slug": "kappe-mit-loch",
+ "title": "Warum deine Kulikappe ein Loch hat",
+ "question": "Warum hat die Kappe von einem billigen Kugelschreiber ein kleines Loch?",
+ "description": "Das kleine Loch in der Kappe ist für den Notfall da: Steckt sie in der Luftröhre fest, kann noch Luft hindurch. Bei Atemnot trotzdem sofort den Notruf 112 wählen.",
+ "hashtags": [
+  "#shorts",
+  "#fakten",
+  "#kugelschreiber",
+  "#3danimation"
+ ],
+ "tags": [
+  "kugelschreiber kappe loch",
+  "warum hat die stiftkappe ein loch",
+  "iso 11540",
+  "luftröhre",
+  "alltagsdinge erklärt",
+  "3d animation",
+  "fakten"
+ ],
+ "first_comment": "Ehrlich: Kaust du auf der Kappe oder auf dem Stift?",
+ "cover_text": "Wofür ist das Loch?",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "The REAL Reason Pen Caps Have Small Holes 🤔",
+   "views": 14098091,
+   "url": "https://www.youtube.com/watch?v=a4T3reGX5vs"
+  },
+  {
+   "title": "Why Hole in Pen Cap? 😱",
+   "views": 9739558,
+   "url": "https://www.youtube.com/watch?v=MyFyEHSe440"
+  },
+  {
+   "title": "Why Pen Caps Have Holes in the Top",
+   "views": 1657471,
+   "url": "https://www.youtube.com/watch?v=hucRA1vpAzY"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Eine von einem Kind eingeatmete Kappe kann unterhalb des Kehlkopfs stecken und die Luftröhre verschließen; Belüftung oder Übergröße senkt das Risiko.",
+   "url": "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+11540-2021.pdf",
+   "zitat": "the risk of asphyxiation can be reduced if the pen cap is ventilated or too large to enter the airway"
+  },
+  {
+   "aussage": "ISO 11540:2021 verlangt bei belüfteten Kappen mindestens acht Liter Luft pro Minute (bei höchstens 1,33 kPa Druckabfall). Sie gilt für Stifte, die Kinder bis vierzehn wahrscheinlich benutzen; zu große Kappen brauchen kein Loch.",
+   "url": "https://standards.iteh.ai/catalog/standards/iso/64f1aa14-4b60-407f-841f-b098544ae61b/iso-11540-2021",
+   "zitat": "minimum air flow of 8 L/min at a maximum pressure drop of 1.33 kPa (measured at room temperature)"
+  },
+  {
+   "aussage": "Der Hersteller der bekanntesten Kugelschreiber begründet das Loch mit genau dieser Norm; britische Vorgängernorm BS 7272 von 1990.",
+   "url": "https://www.snopes.com/fact-check/holes-pen-caps-prevent-choking/",
+   "zitat": "Our vented caps comply with international safety standards ISO11540. These standards attempt to minimize the risk to children from accidental inhalation of pen caps."
+  },
+  {
+   "aussage": "Fallserie mit sieben Kindern: Durch das Loch in den Stiftteilen kam genug Luft, die Kinder hatten meist keine Atemnot.",
+   "url": "https://www.indianpediatrics.net/oct2016/oct-936.htm",
+   "zitat": "The hole, which had allowed sufficient air entry when lodged in the bronchus, explains the absence of breathing difficulty or respiratory distress as a presenting feature"
+  },
+  {
+   "aussage": "Vierunddreißig Kinder mit eingeatmeter Stiftkappe: Die Kappen wurden mit Greifzange und starrem Bronchoskop unter Narkose entfernt, meist aus dem rechten Hauptbronchus.",
+   "url": "https://www.pubmed.gov/19735812/",
+   "zitat": "Inhaled pen caps can be removed safely by rigid bronchoscopy under general anesthesia combined with topical anesthesia"
+  },
+  {
+   "aussage": "Das Loch ist keine Garantie: 2007 soll in Großbritannien ein Dreizehnjähriger trotz der Norm gestorben sein (nicht zweitbestätigt). Darum im Text nur \"kann\" und \"verschafft nur Zeit\".",
+   "url": "https://www.mentalfloss.com/science/health/surprising-reason-why-pen-caps-have-tiny-holes-top",
+   "zitat": "in 2007, a 13-year-old in the UK died after accidentally swallowing his pen cap (Suchauszug, sinngemäß)"
+  },
+  {
+   "aussage": "Ein Erwachsener atmet in Ruhe etwa fünf bis acht Liter pro Minute.",
+   "url": "https://en.wikipedia.org/wiki/Minute_ventilation",
+   "zitat": "resting minute volume roughly 5–8 liters per minute (Suchauszug, sinngemäß; AMBOSS nennt 7,5 L/min)"
+  },
+  {
+   "aussage": "Eingeatmete Stiftkappen betreffen vor allem Kinder im Schulalter (Beleg für \"vor allem bei Kindern\").",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958796",
+   "zitat": "pen cap aspiration predominantly affects children of school age (Suchauszug, sinngemäß; Zuordnung unter mehreren Treffern nicht am Original geprüft)"
+  }
+ ],
+ "quellen_hinweis": "Zitate stammen aus den Suchauszügen (WebSearch) der genannten Seiten; die Seiten selbst waren in dieser Sitzung nicht direkt abrufbar.",
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du denkst nach und kaust auf deiner Kulikappe.",
+   "ort": "studio",
+   "bild": "Jonas halbnah an einem hellen Tisch, in der Hand ein klarer Sechskant-Kuli, die blaue Kappe steckt hinten auf dem Stift und zwischen den Zähnen. Blick nach oben ins Leere. Hellblauer Hintergrund. Keine Marke.",
+   "bewegung": "Kiefer kaut zweimal (auf \"kaust\" und \"Kulikappe\"), der Stift wippt mit, die Augen wandern nach oben.",
+   "kamera": "Halbnah auf Gesicht und Stift, langsam heran bis zum Mund.",
+   "sfx": [
+    {
+     "name": "kauen_plastik",
+     "wort": 4,
+     "sekunden": 1.2,
+     "prompt": "soft teeth nibbling on hard plastic pen cap, close, dry"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Einmal lachen, einmal Luft holen, weg ist sie.",
+   "ort": "studio",
+   "bild": "Nah auf Jonas, gleicher Ausschnitt. Er grinst und zieht Luft ein; danach hält er den Stift ohne Kappe vor sich und schaut ihn mit großen Augen an. Kein Husten, kein Würgen.",
+   "bewegung": "Auf \"lachen\" hebt sich der Brustkorb, auf \"holen\" ziehen hellblaue Luftstreifen in den Mund, auf \"weg\" ist die Kappe nicht mehr auf dem Stift, die Augen gehen auf.",
+   "kamera": "Kurzer Ruck heran auf \"weg\", Stiftende im Vordergrund scharf.",
+   "sfx": [
+    {
+     "name": "einatmen_kurz",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "short sharp inhale through mouth, close"
+    },
+    {
+     "name": "plopp",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "small comic hollow pop"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Vor allem bei Kindern kann sie in die Luftröhre rutschen.",
+   "ort": "studio",
+   "bild": "Neutraler Kinderkopf mit Hals aus milchigem Glas ohne Gesichtsausdruck, seitlich in der Mitte aufgeschnitten. Vorn die Luftröhre, dahinter die flache Speiseröhre. Kehldeckel aufgeklappt. Die blaue Kappe liegt mit dem geschlossenen Ende voran im Rachen.",
+   "bewegung": "Auf \"rutschen\" gleitet die Kappe über den Zungengrund, am offenen Kehldeckel vorbei, zwischen den Stimmlippen hindurch in die Luftröhre; das geschlossene Ende zeigt nach unten.",
+   "kamera": "Seitlicher Querschnitt, Kamera fährt mit der Kappe nach unten.",
+   "sfx": [
+    {
+     "name": "rutschen",
+     "wort": 8,
+     "sekunden": 0.9,
+     "prompt": "small plastic object sliding down a soft wet tube, subtle"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Dort steckt sie wie ein Korken.",
+   "ort": "studio",
+   "bild": "Makro: Luftröhre längs aufgeschnitten, rosa Innenwand, helle Knorpelspangen vorn, weiche Hinterwand. Die Kappe klemmt unterhalb des Kehlkopfs, offene Seite oben, Clip an die Wand gedrückt.",
+   "bewegung": "Auf \"steckt\" ruckt die Kappe fest, die Schleimhaut gibt einen Millimeter nach und legt sich ringsum an; kleine Vibration auf \"Korken\".",
+   "kamera": "Ganz nah, leichter Schwenk um dreißig Grad um die Luftröhre.",
+   "sfx": [
+    {
+     "name": "korken_ruck",
+     "wort": 1,
+     "sekunden": 0.5,
+     "prompt": "tight cork squeak and stop, small, close"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Eine dichte Kappe lässt kaum noch Luft durch.",
+   "ort": "studio",
+   "bild": "Gleiche Ansicht, aber eine graue Kappe ohne Loch, ebenfalls aufgeschnitten: Boden massiv. Hellblaue Luftkügelchen stauen sich in der Kappe, darunter ist die Luftröhre fast leer.",
+   "bewegung": "Die Kügelchen strömen von oben ein, prallen auf \"kaum\" am Boden ab und wirbeln; nur zwei drücken sich an der Wand vorbei. Roter Schimmer an der Kontaktstelle.",
+   "kamera": "Feststehender Längsschnitt, langsam heran auf den Kappenboden.",
+   "sfx": [
+    {
+     "name": "luft_stau",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "muffled air pressure blocked in a small tube, dull hiss"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Darum haben viele Kappen oben ein kleines Loch.",
+   "ort": "studio",
+   "bild": "Die blaue Kappe frei schwebend vor Hellblau, geschlossenes Ende zur Kamera: rundes Loch von etwa drei Millimetern im Boden. Licht scheint hindurch.",
+   "bewegung": "Die Kappe dreht sich vom Clip her zur Kamera, auf \"Loch\" steht das Loch genau in der Bildmitte und leuchtet auf.",
+   "kamera": "Makro frontal, Fahrt auf das Loch zu und auf dem letzten Wort hinein.",
+   "sfx": [
+    {
+     "name": "drehen_klick",
+     "wort": 7,
+     "sekunden": 0.4,
+     "prompt": "tiny clean plastic click with soft shimmer"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "So kommt noch Luft bis in die Lunge.",
+   "ort": "studio",
+   "bild": "Längsschnitt wie bei s4, blaue Kappe aufgeschnitten, Loch unten sichtbar. Darunter teilt sich die Luftröhre; der rechte Ast ist etwas weiter und steiler. Rechte Lunge drei Lappen, linke zwei (vom Körper aus gesehen).",
+   "bewegung": "Auf \"Luft\" bündeln sich die blauen Kügelchen zu einem dünnen Strahl durch das Loch und verteilen sich in beide Äste; auf \"Lunge\" dehnen sich beide Lungenflügel sichtbar, aber nur flach aus (es ist weniger Luft als sonst).",
+   "kamera": "Kamera folgt dem Luftstrahl durch das Loch nach unten, dann zurück auf beide Lungen.",
+   "sfx": [
+    {
+     "name": "luftstrahl",
+     "wort": 3,
+     "sekunden": 1.2,
+     "prompt": "thin stream of air whistling softly through a small hole, airy"
+    },
+    {
+     "name": "lunge_auf",
+     "wort": 7,
+     "sekunden": 0.9,
+     "prompt": "soft deep breath filling, warm"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Laut Norm müssen mindestens acht Liter pro Minute durchpassen.",
+   "ort": "studio",
+   "bild": "Prüfstand: Die Kappe steckt in einem durchsichtigen Schlauch, daneben ein Glasrohr mit schwebender Kugel und Skala. Dahinter reihen sich acht klare Würfel mit zehn Zentimetern Kante, jeder ein Liter.",
+   "bewegung": "Die Kugel im Glasrohr steigt; von \"mindestens\" bis \"Minute\" füllen sich die acht Würfel nacheinander hellblau.",
+   "kamera": "Seitlich, Fahrt an den Würfeln entlang.",
+   "sfx": [
+    {
+     "name": "durchfluss",
+     "wort": 3,
+     "sekunden": 1.4,
+     "prompt": "air flow meter, steady light hiss with eight soft rising ticks"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Ungefähr so viel atmet ein Erwachsener im Sitzen.",
+   "ort": "studio",
+   "bild": "Sitzende erwachsene Glasfigur ohne Gesicht bis zur Hüfte, rosa Lungen und Zwerchfell sichtbar. Die acht blauen Würfel stehen neben ihr.",
+   "bewegung": "Auf \"atmet\" senkt sich das Zwerchfell, die Lungen weiten sich, die Würfel lösen sich zu blauen Schlieren auf und ziehen in Mund und Nase.",
+   "kamera": "Halbnah frontal, sehr langsam heran.",
+   "sfx": [
+    {
+     "name": "ruhiger_atem",
+     "wort": 3,
+     "sekunden": 1.6,
+     "prompt": "one calm slow breath in, close and soft"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Aber das verschafft nur Zeit: Im Krankenhaus muss die Kappe raus.",
+   "ort": "studio",
+   "bild": "Längsschnitt der Luftröhre: Von oben kommt ein starres Metallrohr mit Licht und feiner Greifzange zwischen den Stimmlippen hindurch, darunter die Kappe.",
+   "bewegung": "Bis \"Zeit\" schiebt sich das Rohr mit Licht heran, auf \"Kappe\" packt die Zange den Rand, auf \"raus\" zieht sie die Kappe nach oben aus dem Bild; die Luftröhre ist wieder frei.",
+   "kamera": "Makro, Kamera fährt mit der Kappe nach oben.",
+   "sfx": [
+    {
+     "name": "zange",
+     "wort": 9,
+     "sekunden": 0.5,
+     "prompt": "small surgical forceps metal click"
+    },
+    {
+     "name": "rausziehen",
+     "wort": 10,
+     "sekunden": 0.7,
+     "prompt": "soft wet pull and light pop"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Und du? Kaust schon wieder.",
+   "ort": "studio",
+   "bild": "Jonas wie im ersten Bild am Tisch, neue Kappe auf dem Stift. Er schaut ertappt in die Kamera, Kappe schon zwischen den Zähnen.",
+   "bewegung": "Auf \"du\" hält er mitten im Kauen an und schaut zur Seite in die Kamera, zuckt auf \"wieder\" mit den Schultern und kaut weiter; der Blick geht nach oben wie in s1.",
+   "kamera": "Gleicher Ausschnitt wie das Ende von s1, winziger Schritt zurück, damit die Schleife schließt.",
+   "sfx": [
+    {
+     "name": "kauen_plastik",
+     "wort": 2,
+     "sekunden": 1.0,
+     "prompt": "soft teeth nibbling on hard plastic pen cap, close, dry"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Kulikappe (Drehkörper plus Clip), eine blaue mit Loch, eine graue ohne Loch: Länge etwa 55 mm, außen etwa 9 mm am offenen Rand und 7 mm am geschlossenen Ende, Wand 1 mm, Loch rund etwa 3 mm mittig im geschlossenen Ende, Clip 40 mm lang und 2 mm abstehend. Zweite Fassung längs halbiert (Boolean). Maße sind Modellwerte, bitte am echten Stift gegenmessen.",
+  "Kugelschreiber: klarer Sechskant-Schaft 8 mm, mit Kappe etwa 150 mm, innen blaue Mine 3 mm, ohne Marke und Schriftzug.",
+  "Kinderkopf mit Hals, Glas, Mittelschnitt: Kopfhöhe etwa 200 mm. Von vorn nach hinten: Zähne, Zunge, Rachen; unten vorn Kehldeckel, Kehlkopf mit Stimmlippen, Luftröhre; dahinter Speiseröhre (flach geschlossen), dahinter Wirbel.",
+  "Luftröhre (Kurvenrohr, längs aufgeschnitten): innen etwa 10 mm, Länge etwa 80 mm (Modellwerte für ein Kind), hufeisenförmige Knorpelspangen, hinten offen und dort weiche Wand, rosa Schleimhaut.",
+  "Lunge mit Bronchien: rechter Hauptast weiter und steiler als der linke, rechte Lunge drei Lappen, linke zwei; Shape Key für das Ausdehnen, Zwerchfell als Kuppel, die sich beim Einatmen senkt.",
+  "Luft: hellblaue Kügelchen 1 mm auf Kurvenpfaden, eine Fassung mit Stau, eine mit Strahl durch das Loch.",
+  "Prüfstand: durchsichtiger Schlauch innen 10 mm, Glasrohr 200 mm mit schwebender Kugel und Skala, acht Würfel mit 100 mm Kante (je ein Liter).",
+  "Starres Bronchoskop: Metallrohr außen etwa 6 mm, Lichtspitze, Greifzange mit zwei Backen von 5 mm.",
+  "Glasfigur sitzend, nur Oberkörper, ohne Gesicht; Mensch: Jonas in s1, s2, s11."
+ ],
+ "gegenpruefung": "Direktes Öffnen der Seiten war gesperrt; gegengeprüft mit einer zweiten, unabhängigen Websuche. Norm (acht Liter pro Minute, höchstens 1,33 kPa, bis vierzehn Jahre), Ruheatmung fünf bis acht Liter und Entfernung mit starrem Bronchoskop bestätigt. Der Todesfall von 2007 ließ sich in der zweiten Suche nicht bestätigen: nicht sprechen, nicht in die Beschreibung."
+}
