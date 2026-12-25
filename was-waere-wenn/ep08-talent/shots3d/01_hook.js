@@ -38,7 +38,7 @@ module.exports = (S, T) => {
 
   // ---------- Z4: null zu acht ----------
   Z([3, 'reingeht'], 'ST.tor', k => { voll(k); const a = k.w('Null'); edda(k); torwart(k, { ...LEHNT, pitch: [[a, 0], [a + .22, .9], [a + .5, 0]], emo: 'smile', noblink: true }, TOR, 178);
-    brandt(k); k.prop('e8_ball', { welt: [[0, -1.15, -.25], [Math.max(.8, a + .1), ...ROLL.b, 'out']], hoch: .11, w: [[0, 0], [a + .1, -9, 'out']] }); k.sfx('swish', .7, .25); H.einblend(k, '0:8', { t0: a, at: [700, 250] }); }, { off: .45, weg: [.2, .9, 'lin'], cam: [[0, 860, 600, 1.12], [2.2, 820, 630, 1.2, 'lin']] });
+    brandt(k); k.prop('e8_ball', { welt: [[0, -1.15, -.25], [Math.max(.8, a + .1), ...ROLL.b, 'out']], hoch: .11, w: [[0, 0], [a + .1, -9, 'out']] }); k.sfx('swish', .7, .25); H.einblend(k, '0:8', { t0: a, at: [700, 250] }); }, { off: .45, mood: 'pause', weg: [.2, .9, 'lin'], cam: [[0, 860, 600, 1.12], [2.2, 820, 630, 1.2, 'lin']] });
 
   // ---------- Z5: Reihe zwoelf ----------
   const reihe = (k, d, p, o = {}) => TA.fans(k, { reihen: [12, 13, 14], von: 0, bis: 14, vorn: [{ welt: PL.ST.DU.welt, fn: () => du(k, d) }, { welt: PL.ST.PAPA.welt, fn: () => papa(k, p) }], ...o });
