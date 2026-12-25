@@ -1,4 +1,4 @@
-"""python3 test_people_b.py <key> <outfit> <stand|sit> <out|-> [view=full,bust,side,back] [w=360] [h=640] [spp=12] [skin=0|1]   ('-' = only bake)"""
+"""python3 test_people_b.py <key> <outfit> <stand|sit> <out|-> [view=full,bust,side,back] [w=360] [h=640] [spp=12] [skin=0|1] [pose=<motion pose>]   ('-' = only bake)"""
 import sys, os, time; ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT+'/lib')
 from common import *; import bpy, numpy as np, cast
 A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=', 1) for a in sys.argv[1:] if '=' in a); key, outfit, mode, out = A; t = time.time()
@@ -8,8 +8,7 @@ else:                                                                           
     C = actors.CAST[key]; h = cast.build_body(key); h.key, h.outfit, h.sit, h.seat, h.cloth_fuzz = key, outfit, mode == 'sit', .46, 0.
     if h.sit: h.spec = dict(h.spec, pose=actors.sit_pose(key)); actors._fit_seat(h)
     C['outfits'][outfit](h, h.sit); cast.pose_member(h)
-if 'arme' in O:                                                                        # arms test: right hand to the ear, left forearm raised in front
-    k = h.spec['height']/1.70; q = dict(h.spec['pose']); q['arm_R'] = dict(target=(.02*k, -.16*k, .10*k), pole=(-1, -.2, -.6), hand=dict(dir=(.35, .25, 1), palm=(1, .3, 0))); q['arm_L'] = dict(target=(-.04*k, -.36*k, -.16*k), pole=(.6, .4, -1), hand=dict(dir=(-.4, -1, .2), palm=(0, 0, 1))); cast.pose_member(h, q)
+if 'pose' in O: import motion; motion.set_pose(h, O['pose'], 1); bpy.context.scene.frame_set(20)       # e.g. pose=telefon_ohr
 print('dressed', round(time.time()-t), 's', flush=True)
 if out != '-':
     mw = h.rig.matrix_world; pb = h.rig.pose.bones; e = mw @ ((pb['eye.L'].head+pb['eye.R'].head)/2)

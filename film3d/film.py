@@ -28,7 +28,7 @@ def build_set(s):
     m = importlib.import_module('set_'+s['set']); import inspect; k = {}
     if 'door' in inspect.signature(m.build).parameters: k['door'] = s.get('door') or 'zu'
     scr = s.get('screen')
-    if scr and 'screen' in inspect.signature(m.build).parameters: import props; k['screen'] = props.graphic(scr['kind'], **scr.get('data', {}))
+    if scr and 'screen' in inspect.signature(m.build).parameters: import adapt; k['screen'] = adapt.gfx(scr)
     return m, m.build(s['variant'], **k)
 def eye_of(key, mark):
     from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
@@ -81,7 +81,15 @@ def grade(sc, s, exp):
 S_GRADE = {}
 # ---------------------------------------------------------------- plates
 def is_near(o, s): return not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', []))     # obj['marks']: near only for these marks
-def plates(e, only, res=720, spp=40):
+def ghost(key, mark):
+    """rough invisible body that throws the actor's shadow into the plate"""
+    import bpy; from mathutils import Matrix, Vector; x, y, z, hd, kind = mark; st, si = EYE[key]; k = st/1.6; R = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(hd), 4, 'Z'); out = []
+    if kind == 'stand': B = [((0, 0, z+st+.02), (.09, .10, .12)), ((0, 0, z+st*.70), (.21*k, .12*k, .34*k)), ((-.09*k, 0, z+st*.27), (.075*k, .085*k, st*.29)), ((.09*k, 0, z+st*.27), (.075*k, .085*k, st*.29)), ((-.09*k, -.05, z+.04), (.045, .13, .04)), ((.09*k, -.05, z+.04), (.045, .13, .04))]
+    else: B = [((0, -.03, z+si+.02), (.09, .10, .12)), ((0, 0, z+si*.42), (.21*k, .13*k, si*.46))]+[q for sx in (-.10*k, .10*k) for q in [((sx, -.24*k, z+.05), (.08*k, .28*k, .075)), ((sx, -.45*k, z*.5), (.06*k, .065*k, z*.55)), ((sx, -.52*k, .04), (.045, .13, .04))]]
+    for c, r in B:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12); o = bpy.context.object; o.matrix_world = R @ Matrix.Translation(c) @ Matrix.Diagonal((*r, 1)); o.name = 'ghost'; o.visible_camera = False; o.visible_glossy = False; out.append(o)
+    return out
+def plates(e, only, res=720, spp=24):
     import bpy, common; from mathutils import Vector; os.makedirs(W+'/plates', exist_ok=True); G = {}
     for s in e['shots']:
         if s['type'] == 'insert' or (only and s['id'] not in only): continue
@@ -103,7 +111,8 @@ def plates(e, only, res=720, spp=40):
                     if not hit: break
                     if ob.get('near') or ob.name not in sc.collection.all_objects or not ob.visible_get(): break      # scattered goods are not walls
                     ob.visible_camera = False; ob.hide_viewport = True; hid.append(ob); dg = bpy.context.evaluated_depsgraph_get(); print('  hidden for camera:', ob.name, '' if ob.get('wild') else '(NOT marked wild)', flush=True)
-            for o in near: o.hide_render = bool(s.get('actors')) and is_near(o, s)
+            for o in near: o.hide_render = False; o.visible_camera = not (bool(s.get('actors')) and is_near(o, s))      # unseen here (they are in the actor layer), but their shadows fall on the floor
+            ghosts = [g for a in s.get('actors', []) for g in ghost(a['key'], S['marks'][a['mark']])]
             cam = cam_obj(c); t = time.time(); common.render(f'{W}/plates/{k}.png', res, res*16//9, spp, 0, exposure=exp); print('plate', s['id'], k, round(time.time()-t), 's', flush=True)
             if s.get('actors'):
                 pk = pano_key(s)
@@ -111,11 +120,13 @@ def plates(e, only, res=720, spp=40):
                     pc = bpy.data.cameras.new('pano'); po = bpy.data.objects.new('pano', pc); sc.collection.objects.link(po); po.location = c[4]-Vector((0, 0, .2)); po.rotation_euler = (math.pi/2, 0, 0); pc.type = 'PANO'
                     try: pc.panorama_type = 'EQUIRECTANGULAR'
                     except Exception: pc.cycles.panorama_type = 'EQUIRECTANGULAR'
-                    for o in near: o.hide_render = False
+                    for o in near: o.visible_camera = True
+                    for g in ghosts: g.hide_render = True
                     r = sc.render; sc.camera = po; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.resolution_x, r.resolution_y = 768, 384; sc.cycles.samples = 24; r.filepath = f'{W}/plates/pano_{pk}.exr'
                     t = time.time(); bpy.ops.render.render(write_still=True); r.image_settings.file_format = 'PNG'; sc.camera = cam; print('pano', round(time.time()-t), 's', flush=True)
             json.dump(dict(cam=[list(c[0]), list(c[1]), c[2], c[3], list(c[4])], exposure=exp, near=near and nf or None, marks={n: list(v) for n, v in S['marks'].items()}, pano=pano_key(s)), open(f'{W}/plates/{k}.json', 'w'))
             for o in hid: o.visible_camera = True; o.hide_viewport = False
+            for g in ghosts: bpy.data.objects.remove(g)
 # ---------------------------------------------------------------- actors
 def actor_blend(a, sit, close):
     """Dressed actor at the origin, cached as .blend (built in a child process)."""
@@ -156,13 +167,12 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
                 l = e['L'][li]
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
             if a.get('prop'):
-                import props; p = a['prop']; d = dict(p.get('data', {})); g = p.get('graphic')
-                if g: d['screen' if p['kind'] in ('handy', 'laptop', 'monitor') else 'img'] = props.graphic(g['kind'], **g.get('data', {}))
-                ob = props.make(p['kind'], **d); motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or dict(handy='phone', papier='papier', umschlag='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier').get(p['kind'], 'klein'))
+                import adapt; p = a['prop']; ob = adapt.prop(p)
+                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'))
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
             for o in dst.objects:
-                if not is_near(o, s): continue
+                if 'mw' not in o or not is_near(o, s): continue          # without mw: prototypes of scattered goods
                 sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
         w = bpy.data.worlds.new('env'); w.use_nodes = True; n = w.node_tree.nodes; bg = next(x for x in n if x.type == 'BACKGROUND'); en = n.new('ShaderNodeTexEnvironment'); en.image = bpy.data.images.load(f"{W}/plates/pano_{P['pano']}.exr"); w.node_tree.links.new(en.outputs[0], bg.inputs[0]); sc.world = w
         m = importlib.import_module('set_'+s['set'])
@@ -186,10 +196,10 @@ def inserts(e, only, res=1080, spp=40):
         if s['type'] != 'insert' or (only and s['id'] not in only): continue
         o = f"{W}/{e['slug']}/{s['id']}.png"; os.makedirs(os.path.dirname(o), exist_ok=True)
         if os.path.exists(insert_path(e['slug'], s['id'])) and not FORCE: continue
-        i = s['insert']; d = dict(i.get('data', {}))
+        i = s['insert']; d = dict(i.get('data', {})); import adapt
         if i.get('surface'): d['surface'] = i['surface']
         g = i.get('graphic')
-        if g: d['img'] = props.graphic(g['kind'], **g.get('data', {}))
+        if g: d['img'] = adapt.gfx(g)
         t = time.time(); props.insert(i['kind'], i.get('variant') or 'tag', o, res*2//3, res*2//3*16//9, spp, **d); print('insert', s['id'], round(time.time()-t), 's', flush=True)
 FORCE = False
 if __name__ == '__main__':

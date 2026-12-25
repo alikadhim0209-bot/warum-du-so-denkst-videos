@@ -178,7 +178,7 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "reicht",
      "emotion": "neutral",
      "look": "hand",
@@ -353,7 +353,7 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "ruth"
@@ -402,7 +402,8 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth ist überrascht, dann wird ihr Gesicht weich. Mit dieser Frage hat sie nicht gerechnet."
+   "note": "Ruth ist überrascht, dann wird ihr Gesicht weich. Mit dieser Frage hat sie nicht gerechnet.",
+   "partner": "kunde"
   },
   {
    "id": "s8",
@@ -423,7 +424,7 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "neutral",
      "look": "ruth",
@@ -443,7 +444,8 @@
     }
    ],
    "sfx": [],
-   "note": "Wir hören Ruths Antwort nicht, wir sehen sie nur auf Lenas Gesicht: Neugier wird Rührung. Dann öffnet Lena ruhig eine Hand und bittet um das Schild."
+   "note": "Wir hören Ruths Antwort nicht, wir sehen sie nur auf Lenas Gesicht: Neugier wird Rührung. Dann öffnet Lena ruhig eine Hand und bittet um das Schild.",
+   "partner": "stand"
   },
   {
    "id": "s9",
@@ -528,7 +530,7 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "neutral",
      "look": "weg",
@@ -547,7 +549,8 @@
     }
    ],
    "sfx": [],
-   "note": "Karim will vorbei, bleibt stehen, liest nach unten auf das Schild. Sein Gesicht wird ernst und weich. Das Schild selbst bleibt unter dem Bildrand."
+   "note": "Karim will vorbei, bleibt stehen, liest nach unten auf das Schild. Sein Gesicht wird ernst und weich. Das Schild selbst bleibt unter dem Bildrand.",
+   "partner": "stand"
   },
   {
    "id": "s12",
@@ -600,7 +603,7 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": "ruth"
@@ -627,14 +630,15 @@
     {
      "key": "karim",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": "ruth"
     }
    ],
    "sfx": [],
-   "note": "Karim sagt es leise und freundlich, er nimmt das Geld nicht zurück."
+   "note": "Karim sagt es leise und freundlich, er nimmt das Geld nicht zurück.",
+   "partner": "stand"
   },
   {
    "id": "s15",
@@ -733,7 +737,7 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "ruth"
@@ -760,7 +764,7 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "schmunzelt",
      "look": "ruth",
@@ -774,7 +778,8 @@
     }
    ],
    "sfx": [],
-   "note": "Lena bleibt ganz bescheiden: Es ist Ruths eigene Geschichte."
+   "note": "Lena bleibt ganz bescheiden: Es ist Ruths eigene Geschichte.",
+   "partner": "stand"
   },
   {
    "id": "s19",
@@ -844,7 +849,8 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth liest zu Ende. Der letzte Satz ist von Lena, er bringt sie zum Lächeln. Kein Weinen, nur feuchte Augen."
+   "note": "Ruth liest zu Ende. Der letzte Satz ist von Lena, er bringt sie zum Lächeln. Kein Weinen, nur feuchte Augen.",
+   "partner": "kunde"
   },
   {
    "id": "s21",
@@ -864,14 +870,15 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": "ruth"
     }
    ],
    "sfx": [],
-   "note": "Lena möchte den letzten Schal kaufen, den keiner wollte."
+   "note": "Lena möchte den letzten Schal kaufen, den keiner wollte.",
+   "partner": "stand"
   },
   {
    "id": "s22",
@@ -930,7 +937,7 @@
     {
      "key": "lena",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "kunde",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": "ruth"
