@@ -27,3 +27,11 @@ Test render: `python3 lib/actors.py jonas buero sitzt out.png 360 640 24 view=fu
 
 **Sitting cloth**: `wardrobe.make_garment` recognises `h.spec['pose']['sit']`: slower simulation, cloth is brought back outside the bent hips (`push_deep`) and laid flat on the seat (`seat_clamp`).
 Changing body shape, base pose or garment spec triggers a new simulation (1-6 min per outfit and pose); face, hair, expression and colours do not.
+
+**Checked** (jonas, viktor): all outfits standing and sitting, seated on a mark, standing and seated `motion` poses, `close` portraits.
+Build from cache about 10-35 s; hair at `mid`: jonas (`buero`) 1.11 M points, viktor (`anzug`) 0.76 M.
+
+**Known limits**
+- Seated open jackets (jonas `drinnen`, `strasse`): crumpled cloth and tiny specks at the bent hip in side close-ups. Frame from the front, or keep the hip behind a table.
+- Suit: small dark fold on the shoulder when the arm is lifted. Trouser hems ride up when seated (socks visible).
+- Cloth is baked per pose (`steht` / `sitzt`) and then follows the rig: no new folds during a motion.
