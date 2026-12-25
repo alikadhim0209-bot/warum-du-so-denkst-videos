@@ -151,7 +151,7 @@ def comp(slug, strict=False, only=None):
             t = fn/FPS
             for g in G:
                 if g[0] <= t < g[1]:
-                    c = cap_img(g[2], g[3]); k = min(1, .86+.14*(t-g[0])/.08) if t-g[0] < .08 else 1; y0 = 1290
+                    c = cap_img(g[2], g[3]); k = min(1, .86+.14*(t-g[0])/.08) if t-g[0] < .08 else 1; y0 = s.get('text_y', 1290)
                     if k < 1: c = cv2.warpAffine(c, np.float32([[k, 0, OW/2*(1-k)], [0, k, 100*(1-k)]]), (OW, 200))
                     a = c[..., 3:]/255; r = im[y0:y0+200].astype('f4'); im[y0:y0+200] = (r*(1-a)+c[..., 2::-1]*a).astype('u1'); break
             p.stdin.write(im.tobytes()); fn += 1

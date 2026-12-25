@@ -147,7 +147,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
@@ -189,7 +189,8 @@
      "secs": 0.8
     }
    ],
-   "note": "Lenas Einkaufszettel: neben jedem Wort klebt ein ausgeschnittenes Produktfoto, dazu \"DAS!\". Eine Einkaufsliste wie für ein Kind, sofort verständlich, auch ohne Ton."
+   "note": "Lenas Einkaufszettel: neben jedem Wort klebt ein ausgeschnittenes Produktfoto, dazu \"DAS!\". Eine Einkaufsliste wie für ein Kind, sofort verständlich, auch ohne Ton.",
+   "text_y": 1490
   },
   {
    "id": "s2",
