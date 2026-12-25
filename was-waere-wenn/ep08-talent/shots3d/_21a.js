@@ -9,7 +9,7 @@ module.exports = (S, T) => {
   // ---------- Rueckblenden: pfosten, keks, stuehle aus _rueck_b.js (Teil B), hand aus _rueck_c.js (Teil C). Zusatzwerte nur hier ----------
   const RB = require('./_rueck_b')(H), RC = require('./_rueck_c')(H), B = require('./_teil_b')(H, T);
   const rueck = {
-    pfosten: k => { const ab = Math.min(.7, k.d * .25); K21.zone(k, [-.4, 0]); return RB.pfosten(k, { ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { welt: [1.35, 1.78, .4], look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
+    pfosten: k => { const ab = Math.min(.7, k.d * .25); K21.zone(k, [-.4, 0]); return RB.pfosten(k, { ab, brandt: { emo: [[-1, 'confused'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { welt: [1.35, 1.78, .4], look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
     keks: k => { B.abend(k, 0); K21.zone(k, [2.85, .7]); // Abendrot im Fenster und Stand wie in Kapitel 09 kurz vor dem Schnitt: beide haben schon abgebissen und kauen
       const hin = Math.max(0, Math.min(1, (k.wt - .15) / .3)), arms = { [RE]: [-.24, .2 + .14 * hin, 'grip', 0, 'front', undefined, .6], [LI]: [-.02, .74, 'relax', 0, 'front', undefined, .5] }, kaut = .025 * Math.sin(k.wt * 13), keks = n => ({ hold: { [RE]: H.halt(n, 'e8b_keks', { y: -44, s: 1.25, biss: 1 }) } });
       const M = PL.KU.MAMA, PA = PL.KU.PAPA, emo = [[0, 'kaut'], [1.3, 'smile']];
