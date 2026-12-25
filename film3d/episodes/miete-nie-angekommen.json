@@ -152,7 +152,7 @@
    "door": "offen",
    "focus": "viktor",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "schulter",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -169,8 +169,16 @@
       "graphic": {
        "kind": "zettel",
        "data": {
-        "text": "Miete Oktober"
+        "text": "Miete\nOktober"
        }
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "data": {
+       "marke": false
       }
      },
      "beats": [
@@ -180,7 +188,17 @@
        "emotion": "ueberheblich",
        "look": "lena"
       }
-     ]
+     ],
+     "over": {
+      "arm_R": {
+       "base": "papier_lesen",
+       "at": [
+        -0.03,
+        -0.3,
+        -0.09
+       ]
+      }
+     }
     },
     {
      "key": "lena",
@@ -192,7 +210,25 @@
     }
    ],
    "sfx": [],
-   "note": "Miete wird übergeben: Viktor im Anzug hält Lenas Umschlag mit der Aufschrift 'Miete Oktober' gut sichtbar vor der Brust und lächelt zufrieden. Lena steht in ihrer offenen Wohnungstür. Bei 'nie bekommen' schaut er sie unschuldig an. Sofort klar: Er hat das Geld."
+   "note": "Miete wird übergeben: Viktor im Anzug hält Lenas Umschlag mit der Aufschrift 'Miete Oktober' gut sichtbar vor der Brust und lächelt zufrieden. Lena steht in ihrer offenen Wohnungstür. Bei 'nie bekommen' schaut er sie unschuldig an. Sofort klar: Er hat das Geld.",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.25,
+     1.95,
+     1.6
+    ],
+    [
+     -0.27,
+     0.13,
+     1.5
+    ],
+    0.95,
+    4.0
+   ]
   },
   {
    "id": "s2",
@@ -246,10 +282,29 @@
      "mark": "davor",
      "pose": "klingelt",
      "emotion": "neutral",
-     "look": "weg",
+     "look": "hand",
      "prop": {
       "kind": "ordner",
       "hand": "L"
+     },
+     "shift": [
+      -0.15,
+      -0.63,
+      -40
+     ],
+     "over": {
+      "arm_R": {
+       "at": [
+        -0.06,
+        -0.44,
+        -0.2
+       ],
+       "dir": [
+        -0.1,
+        -0.99,
+        0
+       ]
+      }
      }
     }
    ],
@@ -262,7 +317,12 @@
      "secs": 1.2
     }
    ],
-   "note": "Einige Tage später: Der Hausflur mit zwei Wohnungstüren, beide zu. Viktor klingelt bei Lena, eine schmale Mappe in der Hand, der Umschlag ist weg."
+   "note": "Einige Tage später: Der Hausflur mit zwei Wohnungstüren, beide zu. Viktor klingelt bei Lena, eine schmale Mappe in der Hand, der Umschlag ist weg.",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ],
+   "licht": 1
   },
   {
    "id": "s4",
@@ -302,7 +362,25 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor lügt ihr ruhig ins Gesicht. Kein Zorn, nur kühle Sicherheit."
+   "note": "Viktor lügt ihr ruhig ins Gesicht. Kein Zorn, nur kühle Sicherheit.",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.22,
+     1.95,
+     1.6
+    ],
+    [
+     -0.29,
+     0.13,
+     1.575
+    ],
+    0.66,
+    3.2
+   ]
   },
   {
    "id": "s5",
@@ -331,7 +409,11 @@
    ],
    "sfx": [],
    "note": "Lena in der Tür, überrascht, eine offene Hand. Sie will gerade etwas sagen (die Quittung), Viktor lässt sie nicht ausreden.",
-   "partner": "davor"
+   "partner": "davor",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s6",
@@ -371,7 +453,11 @@
    ],
    "sfx": [],
    "note": "Viktor fällt ihr ins Wort und setzt sie unter Druck: Beweis oder noch mal zahlen, bis heute Abend. Bei „Sonst“ ein schmales Lächeln.",
-   "partner": "offen"
+   "partner": "offen",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s7",
@@ -437,7 +523,11 @@
      "secs": 1.2
     }
    ],
-   "note": "Viktor ist weg. Lena steht ratlos in ihrer Tür, nebenan steht jetzt die Nachbarin Ruth in ihrer Tür."
+   "note": "Viktor ist weg. Lena steht ratlos in ihrer Tür, nebenan steht jetzt die Nachbarin Ruth in ihrer Tür.",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s9",
@@ -473,7 +563,11 @@
    ],
    "sfx": [],
    "note": "Ruth flüstert, kurzer Blick Richtung Treppe, dann zu Lena. Sie ist eine Verbündete: Ihr ist dasselbe passiert.",
-   "partner": "offen"
+   "partner": "offen",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s10",
@@ -509,7 +603,11 @@
    ],
    "sfx": [],
    "note": "Lena hört Ruth zu. Man sieht in ihrem Gesicht, wie aus Sorge ein Plan wird. Was Ruth sagt, hören wir nicht.",
-   "partner": "nachbar"
+   "partner": "nachbar",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s11",
@@ -578,7 +676,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena reicht ihm freundlich ein leeres Blatt Papier. Sie wirkt ganz ruhig, fast höflich. Warum will sie seine Unterschrift?"
+   "note": "Lena reicht ihm freundlich ein leeres Blatt Papier. Sie wirkt ganz ruhig, fast höflich. Warum will sie seine Unterschrift?",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s13",
@@ -618,7 +720,11 @@
    ],
    "sfx": [],
    "note": "Viktor hat Lenas leeres Blatt in der Hand und amüsiert sich über sie. Er ahnt nichts.",
-   "partner": "offen"
+   "partner": "offen",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s14",
@@ -726,7 +832,11 @@
    ],
    "sfx": [],
    "note": "Viktor schaut auf die Quittung, dann kalt zu Lena und streitet alles ab. Kleine abwehrende Hand.",
-   "partner": "offen"
+   "partner": "offen",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s17",
@@ -766,7 +876,11 @@
    ],
    "sfx": [],
    "note": "Lena ist kein bisschen überrascht. Ein leises Schmunzeln: Auf diesen Satz hat sie gewartet.",
-   "partner": "davor"
+   "partner": "davor",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s18",
@@ -849,7 +963,11 @@
    ],
    "sfx": [],
    "note": "Ruth steht jetzt in ihrer weit offenen Tür und hält ruhig ihre eigene Quittung hoch. Sie traut sich.",
-   "partner": "davor"
+   "partner": "davor",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s20",
@@ -912,7 +1030,11 @@
    ],
    "sfx": [],
    "note": "Viktor ist erwischt, die Hände leer, Blick zu Boden, dann zu Ruth: Ihr verspricht er das Geld.",
-   "partner": "nachbar"
+   "partner": "nachbar",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   },
   {
    "id": "s22",
@@ -952,7 +1074,11 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth reicht ihm mit feinem Lächeln ein leeres Blatt, genau wie Lena vorhin. Letztes Bild: Papier zwischen Mieterin und Vermieter, führt zurück zum Umschlag am Anfang."
+   "note": "Ruth reicht ihm mit feinem Lächeln ein leeres Blatt, genau wie Lena vorhin. Letztes Bild: Papier zwischen Mieterin und Vermieter, führt zurück zum Umschlag am Anfang.",
+   "names": [
+    "Berg",
+    "R. Anders"
+   ]
   }
  ]
 }

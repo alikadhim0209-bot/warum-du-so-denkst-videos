@@ -285,7 +285,8 @@
    "note": "Rückblende: derselbe Gang im Abendlicht. Karim steht allein zwischen vollen Regalen, noch ohne Fotozettel.",
    "focus": "karim",
    "size": "halbtotal",
-   "angle": "links"
+   "angle": "front",
+   "height": "oben"
   },
   {
    "id": "s4",
@@ -341,7 +342,7 @@
    "variant": "abend",
    "focus": "karim",
    "size": "nah",
-   "angle": "links",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "actors": [

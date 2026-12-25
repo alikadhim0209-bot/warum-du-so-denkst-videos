@@ -45,3 +45,6 @@ Long commands: run in the background with a log file and look at it now and then
 - Actor limits: Jonas seated in drinnen/strasse from the front or with the hip behind a table; see docs/API_actors.md.
 - `git pull` before you start and before the long render: shared modules still get fixes.
 - Do NOT publish or schedule anything. Finished = pushed to fertig/ and reported.
+- Plates rendered before commit 040836d have no shadows of actors and near furniture, plates of totale shots before 3d77338 can show only a wall: `force=1`.
+- 180 degree rule at café table 1: while the two talk to each other use angle `rechts` for tisch1_a and `links` for tisch1_b, otherwise they look in the same direction. Wide two-shot: type totale with `"cam": "tisch1_zwei"`. Check the looking direction in every dialogue, in every set.
+- Log line "KAMERA VERSTELLT/VERDECKT": the camera of this shot stood behind a shelf; look at that frame first.

@@ -183,8 +183,8 @@
    "set": "cafe",
    "variant": "tag",
    "focus": "karim",
-   "size": "nah",
-   "angle": "links",
+   "size": "halbnah",
+   "angle": "rechts",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -235,7 +235,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "nah",
-   "angle": "rechts",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -309,7 +309,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -337,7 +337,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "halbnah",
-   "angle": "rechts",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -398,7 +398,9 @@
      "secs": 2.2
     }
    ],
-   "note": "Überblick über das Café: Karim und Jonas sitzen sich am Tisch gegenüber, zwischen ihnen Vertrag, Handy und zwei Kaffeetassen. Dicht daneben der Nebentisch mit einer weiteren Tasse."
+   "note": "Überblick über das Café: Karim und Jonas sitzen sich am Tisch gegenüber, zwischen ihnen Vertrag, Handy und zwei Kaffeetassen. Dicht daneben der Nebentisch mit einer weiteren Tasse.",
+   "cam": "tisch1_zwei",
+   "licht": 1
   },
   {
    "id": "s8",
@@ -411,7 +413,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -588,7 +590,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "nah",
-   "angle": "rechts",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -659,8 +661,8 @@
    "variant": "tag",
    "focus": "lena",
    "size": "halbnah",
-   "angle": "links",
-   "height": "unten",
+   "angle": "rechts",
+   "height": "augen",
    "move": "ruhig",
    "actors": [
     {
@@ -701,7 +703,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "gross",
-   "angle": "rechts",
+   "angle": "front",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -770,7 +772,7 @@
    "variant": "tag",
    "focus": "jonas",
    "size": "nah",
-   "angle": "rechts",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -840,7 +842,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -907,7 +909,9 @@
      "secs": 1.2
     }
    ],
-   "note": "Jonas sitzt allein am Tisch. Der Stuhl gegenüber ist leer, vor ihm stehen zwei Kaffeetassen."
+   "note": "Jonas sitzt allein am Tisch. Der Stuhl gegenüber ist leer, vor ihm stehen zwei Kaffeetassen.",
+   "cam": "tisch1_zwei",
+   "licht": 1
   },
   {
    "id": "s22",

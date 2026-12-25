@@ -6,7 +6,7 @@ TX = os.path.join(ASSETS, 'cafe', 'tex'); X0, X1, Y0, Y1, H = -3.9, 4.6, -3.3, 5
 FRONT = [(.55, 3.35, .52, 2.62), (3.95, 6.15, .52, 2.62), (6.72, 7.72, .0, 2.62)]          # openings along x from X0: window, window, door (u0,u1,v0,v1)
 LEFT_ = [(.75, 2.2, .80, 2.55), (3.55, 5.15, .80, 2.55)]                                     # openings along y from Y0
 MARKS = dict(tisch1_a=(-.71, 0, .465, 90, 'sit'), tisch1_b=(.71, 0, .465, -90, 'sit'), tisch2=(1.98, 1.98, .465, 0, 'sit'), steht=(.02, .82, 0, 0, 'stand'), theke=(.62, 3.96, 0, 0, 'stand'), tuer=(3.2, -2.35, 0, 180, 'stand'))
-CAMS = dict(totale=((.70, -3.12, 1.50), (.02, 1.2, 1.00), 24, 4.0), totale_eck=((3.9, -2.9, 1.75), (-.6, 1.6, 1.05), 24, 4.0), tisch1_zwei=((.0, -2.75, 1.32), (0, .0, 1.06), 35, 3.2),
+CAMS = dict(totale=((.70, -3.12, 1.50), (.02, 1.2, 1.00), 24, 4.0), totale_eck=((3.9, -2.9, 1.75), (-.6, 1.6, 1.05), 24, 4.0), tisch1_zwei=((.0, -2.75, 1.32), (0, .0, 1.02), 31, 3.2),
     tisch1_a=((1.10, -1.15, 1.30), (-.68, 0, 1.17), 50, 2.4), tisch1_b=((-1.10, -1.15, 1.30), (.68, 0, 1.17), 50, 2.4), ueber_b=((1.55, -.42, 1.42), (-.68, 0, 1.15), 42, 2.6), ueber_a=((-1.55, -.42, 1.42), (.68, 0, 1.15), 42, 2.6),
     tisch2=((1.25, -.55, 1.30), (1.98, 1.98, 1.15), 45, 2.6), steht=((.25, -2.1, 1.36), (.02, .82, 1.38), 42, 2.8), theke=((.05, .95, 1.50), (.62, 3.96, 1.42), 42, 2.8), tuer=((2.35, .75, 1.50), (3.2, -2.35, 1.40), 42, 2.8))
 
@@ -290,7 +290,7 @@ def build(variant='tag'):
     b.box((X0+.07, (by0+by1)/2, .80), (.03, by1-by0, .10), M['oak_dark'], Ry(-.12), .006); pillow(b, M['cush_o'], (bx+.01, 1.27, .449), .44, 2.05, .055)                                # bench at the left window
     pillow(b, M['cush_b'], (X0+.17, .62, .62), .38, .38, .13, Rz(.1) @ Ry(1.25), 3); pillow(b, M['cush_r'], (X0+.17, 1.95, .62), .40, .40, .13, Rz(-.1) @ Ry(1.22), 5); b.obj('sitzbank', col)
     # ---- things on the tables
-    b = MB(34); z = .7505; bud_vase(b, M, (.02, .23, z), rng, M['blue_glass'], [M['petal_w'], M['petal_r'], M['petal_w']], 4, .11); candle(b, M, (-.10, .29, z)); sugar(b, M, (.13, .30, z)); stand_card(b, (-.24, .33, z), .25, .105, .15, M['karte'], M['karte'], .15); flag(b.obj('tisch1_dinge', col), near=True)
+    b = MB(34); z = .7505; bud_vase(b, M, (.02, .23, z), rng, M['blue_glass'], [M['petal_w'], M['petal_r'], M['petal_w']], 4, .11); candle(b, M, (-.10, .29, z)); sugar(b, M, (.13, .30, z)); stand_card(b, (-.24, .33, z), .25, .105, .15, M['karte'], M['karte'], .15); cup(b, M, (-.20, -.27, z), 2.6); cup(b, M, (.21, -.25, z), .5); flag(b.obj('tisch1_dinge', col), near=True)
     b = MB(35); cup(b, M, (1.93, 1.46, z), 2.4); tumbler(b, M, (2.11, 1.48, z), fill=.55); bud_vase(b, M, (1.73, 1.14, z), rng, M['clear'], [M['petal_b'], M['petal_w']], 3, .10); candle(b, M, (1.83, 1.08, z)); b.lathe([(.001, .004), (.06, .003), (.095, .013), (.096, .015), (.06, .007), (.001, .007)], (2.17, 1.22, z), M['china'], 36)
     for i in range(9): b.box((2.17+rng.normal()*.022, 1.22+rng.normal()*.02, z+.0095), (rng.uniform(.002, .007),)*3, M['cakec'], Rz(rng.random()*3), .0006, np.array(srgb('#b9803f')[:3]))
     spoon_(b, M, (2.15, 1.24, z+.009), .8); flag(b.obj('tisch2_dinge', col), near=True)
@@ -319,6 +319,8 @@ def build(variant='tag'):
         c = o.matrix_world.translation; n_ = o.name
         if n_.startswith(('wand_vorn', 'gardinen_vorn', 'wand_links', 'wand_rechts', 'mantel', 'eingang')) or (o.type == 'MESH' and n_.startswith('p_') and (c.y < Y0+.45 or c.x < X0+.5 or c.x > X1-.5)): o['wild'] = 1
     cy_ = sc.cycles; cy_.max_bounces = 7; cy_.diffuse_bounces = 4; cy_.glossy_bounces = 4; cy_.transmission_bounces = 4; cy_.transparent_max_bounces = 16; cy_.caustics_reflective = False; cy_.caustics_refractive = False; cy_.sample_clamp_indirect = 3; cy_.blur_glossy = .5; cy_.use_light_tree = True
+    for o in col.objects:                                             # 'marks': near only for these marks, else part of the plate
+        if o.get('near') and o.name.split('.')[0] in ('theke', 'kuchenvitrine', 'theke_dinge'): o['marks'] = 'theke'
     print(f'cafe: built in {time.time()-t0:.1f}s, {len(col.objects)} objects', flush=True); return dict(col=col, marks=dict(MARKS), cams=dict(CAMS), exposure=.35 if day else .3, lights=L, materials=M, variant=variant)
 
 def light_actor(target, heading_deg, cam, variant='tag'):

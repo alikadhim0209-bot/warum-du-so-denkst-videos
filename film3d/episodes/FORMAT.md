@@ -49,3 +49,8 @@ psyche: genau ein echter Effekt, am Ende in höchstens zwei Sätzen benannt und 
 goat: ein echter Finanz-, Rechts- oder Wirtschaftskern, genau und belegt.
 ali: reine Geschichte, stärkster Dreh, Herz oder Gerechtigkeit.
 Eigene Fassung: Grundidee und Aufbau des viralen Vorbilds nutzen, aber eigene Figuren, Orte, Einzelheiten, Sätze und Bilder. Nichts wörtlich übernehmen.
+
+## Zusatzfelder für die Regie (nur wenn die automatische Einstellung nicht reicht)
+- Einstellung: `"kamera": [[x,y,z],[zielx,y,z], Bildhöhe in m am Fokus, Blende]` = Kamera von Hand; `"names": ["Berg","R. Anders"]` = Türschilder im Flur; `"verdeckt": 1` = Kulisse deckt die Figur ab (jemand steht im Türrahmen); `"licht": 1` = Darstellerlicht auch in der Totalen mit einer Person.
+- Figur: `"shift": [dx, dy, Drehung]` = auf der Marke verschoben (m, Grad); `"over": {"arm_R": {"base": "papier_lesen", "at": [-.03,-.30,-.09]}}` = einzelne Werte der Pose ändern (lib/_poses.py).
+- Requisite: `"rot": [0,0,180]` = Vorderseite von der Figur weg; `"offset"`; Umschlag `"data": {"marke": false}` = ohne Briefmarke, große Schrift.

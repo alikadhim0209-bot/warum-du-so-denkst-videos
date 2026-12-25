@@ -187,10 +187,14 @@ def papier(img=None, size='a4', fold=None, curl=.0015, wave=.0012, crumple=0., c
     if size == 'bon': roll = roll or 16; curl = 0
     if size == 'zettel': corner = corner if corner is not None else .006
     sheet(b, w, h, imgmat(img, kind), pbr('papierback', '#f1eee6', .75), curl, wave, fold, crumple, seed, roll=roll, corner=corner); return done(b, 'papier', (0, 0, -h/2+min(.03, h*.2)), mitte=(0, 0, h/2-min(.03, h*.2)), w=w, h=h)
-def umschlag(text='Lena Berger\nLindenweg 4\n12345 Lindental', fenster=False, offen=False, farbe='#ece6d6', **k):
-    w, h = .22, .11; p = os.path.join(OUT, 'umschlag_'+G.hashlib.md5((text+farbe+'v2').encode()).hexdigest()[:10]+'.png')
+def umschlag(text='Lena Berger\nLindenweg 4\n12345 Lindental', fenster=False, offen=False, farbe='#ece6d6', marke=True, **k):
+    """marke=False: handed over in person, no stamp, the text fills the front"""
+    w, h = .22, .11; p = os.path.join(OUT, 'umschlag_'+G.hashlib.md5((text+farbe+'v2'+('' if marke else 'p')).encode()).hexdigest()[:10]+'.png')
     if not os.path.exists(p):
-        os.makedirs(OUT, exist_ok=True); im = G.paper(1760, 880, G.hexc(farbe), 3, 1.5); G.handwrite(im, (560, 330), text, 'hand', 168, (26, 38, 92), None, .95, 2); d = G.ImageDraw.Draw(im); d.rectangle([1500, 70, 1690, 300], fill=(222, 214, 196), outline=(250, 248, 240), width=14); g = G.Image.open(G.foto_datei('meer')).resize((160, 200)); im.paste(g, (1515, 85)); G.stempel_auf(im, 'LINDENTAL', (1450, 190), (60, 60, 70), 60, -12).save(p)
+        os.makedirs(OUT, exist_ok=True); im = G.paper(1760, 880, G.hexc(farbe), 3, 1.5)
+        if not marke: G.handwrite(im, (330, -110), text, 'hand', 390, (26, 38, 92), None, .95, 5); im.save(p)
+    if not os.path.exists(p):
+        G.handwrite(im, (560, 330), text, 'hand', 168, (26, 38, 92), None, .95, 2); d = G.ImageDraw.Draw(im); d.rectangle([1500, 70, 1690, 300], fill=(222, 214, 196), outline=(250, 248, 240), width=14); g = G.Image.open(G.foto_datei('meer')).resize((160, 200)); im.paste(g, (1515, 85)); G.stempel_auf(im, 'LINDENTAL', (1450, 190), (60, 60, 70), 60, -12).save(p)
     b = MB(1); m = pbr('kuvert', farbe, .7, bump=.2); slab(b, w, h, .0022, .002, .0009, imgmat(p), m, m)
     for q in (((-w/2, h/2), (w/2, h/2), (0, -.008)),): b.raw(np.array([(x, .00125, z) for x, z in q]), [[0, 1, 2]], m, np.zeros((3, 2)))
     if offen: b.raw(np.array([(-w/2, .001, h/2), (w/2, .001, h/2), (0, .012, h/2+.062)]), [[0, 1, 2]], m, np.zeros((3, 2)))
