@@ -178,7 +178,7 @@ bew(Q.FO+'s9', Q.HK+'s2', Q.LA+'s8', Q.B+'s20')(klingelt())
 @bew(Q.ZV+'s4', Q.E+'s5')
 def _(S, d, rec):
     """a hand slides money or an envelope across the table"""
-    G_ = [o for o in S.col.objects if o.name.startswith(('hunderter', 'kuvert', 'schein', 'geld'))]; H = fest(gruppe(rec, 'hand')+G_)
+    G_ = gruppe(rec, 'kuvert')+[o for o in S.col.objects if o.name.startswith('hunderter')]; H = fest(gruppe(rec, 'hand')+G_)
     def set_(f): k = 1-aus(f, 0, 27); setze(H, Matrix.Translation((.022*k, -.062*k, 0)) @ um((0, 0, 0), dreh(7*k, (0, 0, 1))))
     return schritte((0, 27, 3)), set_, None
 @bew(Q.RM+'s16')
@@ -213,7 +213,9 @@ def _(S, d, rec):
     return schritte((0, 24, 3)), set_, None
 @bew(Q.VK+'s15')
 def _(S, d, rec):
-    """the table sign is turned round to the 8"""
-    F = fest(gruppe(rec, 'tischschild')); V = np.concatenate([p.bounds(o) @ np.array(m.to_3x3()).T+np.array(m.translation) for o, m in F]); c = (V.min(0)+V.max(0))/2
-    def set_(f): k = 1-weich(f, 2, 26); setze(F, um((c[0], c[1], 0), dreh(180*k, (0, 0, 1))))
-    return schritte((0, 28, 1)), set_, None
+    """the waitress turns the table sign round to the 8"""
+    F = fest(gruppe(rec, 'tischschild')); V = np.concatenate([p.bounds(o) @ np.array(m.to_3x3()).T+np.array(m.translation) for o, m in F]); c = (V.min(0)+V.max(0))/2; R = F[0][1].to_3x3(); q = lambda a, b, z: tuple(Vector((c[0], c[1], 0))+R @ Vector((a, b, 0))+Vector((0, 0, z))); h = V[:, 2].max()
+    H, _h = neue(lambda: Q.hand({1: q(.046, -.0185, h*.62), 2: q(.036, .0175, h*.74), 3: q(.034, .0215, h*.55), 4: q(.038, .0255, h*.36)}, q(.140, .030, h*.42), (-.97, -.05, .12), (-.10, -.99, .05), Q.WER['lena'], curl={5: (0, 12, 16, 10)}, arm=.30)); H = fest(H)
+    def set_(f):
+        k = 1-weich(f, -5, 24); T = um((c[0], c[1], 0), dreh(150*k, (0, 0, 1))); setze(F, T); g = ein(f, 28, 50); setze(H, Matrix.Translation((.150*g, -.010*g, .012*g)) @ T)
+    return schritte((0, 24, 1), *weg(28)), set_, None
