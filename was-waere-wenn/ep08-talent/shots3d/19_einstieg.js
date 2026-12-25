@@ -1,6 +1,6 @@
 // Folge 8, Kapitel 19 "einstieg": Leere Haende halten genau zwei Minuten. Leise, Gesichter gross.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 19), { Z, A, RE, LI, bild, finger, halt, gang, sitz, PL } = H, R = require('./_rueck_c')(H), C = require('./_teil_c')(H, T);
+  const H = require('./_h')(S, T, 19), { Z, A, RE, LI, bild, finger, halt, gang, sitz, PL } = H, R = require('./_rueck_c')(H), C = require('./_teil_c')(H, T), K22 = require('./_22h')(H, T);
   const RUHT = [.18, .93, 'relax'], mx = Math.max;
   // Edda steht auf dem Tritt, sonst laege das Rohr genau vor ihrem Mund
   const eg = (k, o = {}) => { C.tritt(k); return sitzLos(k, 'edda', { welt: [-2.25, 2.95, C.TRITT], blick: -80 }, { arms: H.HOEHE('edda', .8), ...o }); };
@@ -32,11 +32,14 @@ module.exports = (S, T) => {
   Z(7, 'RU.t_einst', k => { const a = k.w('ein') + .1, b = mx(a + .5, k.w('setzt') + .1), x = -1.3 + .1 * k.t; ko(k);
     H.gondel(k, [[0, -1.3, 5, .3], [6, -.7, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false, emo: 'neutral', look: [.6, .2] },
       { n: 'du14', x: k.kf([[0, .34], [a, .34], [b, .48]]), blick: -80, legs: [[0, 'stand'], [b, 'sit']], arms: [[0, 'down'], [b, H.SCHOSS]], emo: 'neutral', look: [-.5, .2] }], { lampe: 'gruen', buegel: k.kf([[0, 0], [b + .2, 0], [b + .6, 1]]) }); k.sfx('creak', .2, .25); }, { cam: [760, 560, 1.18], weg: [0, .2, 'lin'] });
-  Z([7, 'Das'], 'RU.t_platz', k => { const v = .16, x = -1.25; H.gondel(k, [[0, x, 5, .3], [6, x + 6 * v, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false }, { n: 'du14', x: .48, emo: 'neutral', look: [.5, 0] }], { lampe: 'gruen' });
-    const h = k.w('Herr'); A(k, 'koschel', [[0, 2.7, 3.7, 0], [h, 2.0, 3.8, 0, 'lin'], [h + .7, x + 1.35 + v * (h + .7), 3.95, 0, 'io'], [h + 5, x + 1.35 + v * (h + 5), 3.95, 0, 'lin']], 180, { legs: 'walk', arms: 'walk', emo: 'happy', talk: false }); k.sfx('engine', .1, .12); }, { cam: [860, 610, 1.2], weg: [.3, .8, 'lin'] });
+  Z([7, 'Das'], 'RU.t_platz', k => { H.gondel(k, [[0, -1.3, 5, .3], [4, -.7, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false }, { n: 'du14', x: .48, emo: 'neutral', look: [.5, 0] }], { lampe: 'gruen' });
+    A(k, 'koschel', [[0, 2.5, 3.7, 0], [2.6, .7, 3.95, 0, 'lin']], 178, { legs: 'walk', arms: 'walk', emo: 'happy', talk: false }); k.sfx('engine', .1, .12); }, { cam: [860, 610, 1.2], weg: [.3, .8, 'lin'] });
+  Z([7, 'Herr'], 'RU.t_neben', k => { const v = .42, x = -1.05; H.gondel(k, [[0, x, 5, .3], [6, x + 6 * v, 5, .3, 'lin']], [{ n: 'edda', x: -.48, talk: false, look: [.6, 0] }, { n: 'du14', x: .48, blick: -62, emo: 'neutral', look: [.7, .1] }], { lampe: 'gruen' });
+    A(k, 'koschel', [[0, x + 1.35, 3.95, 0], [6, x + 1.35 + 6 * v, 3.95, 0, 'lin']], 8, { legs: 'walk', arms: 'walk', kopf: k.kf([[.3, 0], [.8, -70]]), emo: 'happy', look: [-.3, 0], talk: false }); }, { weg: [0, .8, 'lin'] });
   Z([7, 'hält'], 'RU.t_einst', k => { R.hand(k, { phase: 'hin' }); }, { weg: R.WEG, cam: [880, 580, 1.2] });
   // 8 Hoch
-  const bank = (k, e, d) => { const r = [sitz(k, 'edda', { ...PL.GO.EDDA, welt: [-.55, .74, 0] }, { emo: 'neutral', dick: 1, ...e }), sitz(k, 'du14', PL.GO.DU, { emo: 'neutral', dick: 1, ...d })]; H.lampe(k, 'gruen', { staerke: .36 }); return r; };
+  // Lampenschein liegt hinter den Figuren (sonst werden die Haare gruen), nur die Lampe selbst darueber
+  const bank = (k, e, d, nur) => { H.lampe(k, 'gruen', { staerke: .4 }); const r = [nur === 'd' ? null : sitz(k, 'edda', { ...PL.GO.EDDA, welt: [-.55, .74, 0] }, { emo: 'neutral', dick: 1, sp: K22.sitz('edda'), ...e }), nur === 'e' ? null : sitz(k, 'du14', PL.GO.DU, { emo: 'neutral', dick: 1, sp: K22.sitz('du14'), ...d })]; H.lampe(k, 'gruen', { nurLampe: 1 }); return r; };
   Z(8, 'GO.u_bank', k => { bank(k, { look: [.6, .1] }, { look: [0, -1], pitch: k.kf([[0, 0], [.5, -.5]]), emo: 'curious' }); }, { mood: 'pause' });
   Z([8, 'Zweiundvierzig'], 'RU.t_rad', k => { k.cam([[0, 960, 580, 1.06], [k.d, 960, 500, 1.12, 'lin']]); k.sfx('wind', .1, .35); });
   const zeig = { [RE]: [.42, -.12, 'pointup', 0, 'front', undefined, .5], [LI]: H.SCHOSS[LI] };
@@ -49,9 +52,11 @@ module.exports = (S, T) => {
   const HOCH = { [RE]: [.36, .06, 'open', 0, 'front', undefined, .62], [LI]: H.SCHOSS[LI] };
   const du = o => ({ leucht: 'koschel', ...o });
   Z(13, 'GO.u_bank', k => { bank(k, { emo: 'calm', look: [.7, 0] }, du({ arms: [[0, H.SCHOSS], [.1, HOCH]], emo: [[0, 'happy'], [k.w('auch'), 'proud']], look: [-.3, 0], blick: -100 })); }, { cam: [1000, 540, 1.1] });
-  Z(14, 'GO.u_bank', k => { bank(k, { emo: 'deadpan', look: [.75, 0], blick: -66 }, du({ emo: 'smile', talk: false, look: [-.7, 0], blick: -108 })); }, { cam: [780, 540, 1.14], weg: [.6, .75, 'lin'] });
-  Z(15, 'GO.u_bank', k => { bank(k, { emo: 'calm', talk: false, look: [.7, 0], blick: -70 }, du({ emo: 'smile', look: [-.7, 0], blick: -112, tilt: 4 })); }, { cam: [1130, 530, 1.18], weg: .5 });
-  Z(16, 'GO.u_bank', k => { const e = k.we('Fall') + .12; bank(k, { ...H.ZUHOER(k, { aus: e, ton: 0, danach: 'deadpan' }), blick: -80, talk: k.t > .2 && k.t < k.we('Fall') ? .12 + .12 * Math.sin(k.t * 19) : false }, du({ emo: 'neutral', talk: false, look: [-.7, 0], blick: -110 })); k.sfx('click', e, .2); }, { cam: [780, 530, 1.2], weg: .5 });
+  Z(14, 'GO.u_be', k => { bank(k, { emo: 'deadpan', look: [k.kf([[0, .1], [.5, .1], [.75, .75]]), 0], blick: -70 }, du({ dx: 460, emo: 'proud', talk: false, look: [-.6, 0], blick: -108 })); });
+  // DUs Grinsen faellt in sich zusammen
+  Z([14, 'selber'], 'GO.u_bd', k => { const e = Math.min(k.we('gesagt') + .02, k.d - .45); bank(k, { dx: -460, emo: 'deadpan', talk: false, look: [.7, 0], blick: -68 }, du({ emo: [[0, 'happy'], [e * .55, 'smile'], [e, 'awkward']], talk: false, look: [k.kf([[0, -.7], [e, -.7], [e + .2, 0]]), 0], blick: -106, tilt: k.kf([[e, 0], [e + .3, 5]]), noblink: true })); }, { weg: .5 });
+  Z(15, 'GO.u_bd', k => { bank(k, { dx: -460, emo: 'deadpan', talk: false, look: [.7, 0], blick: -68 }, du({ emo: 'smile', look: [-.75, 0], blick: -112, tilt: 5 })); }, { cam: [960, 520, 1.12], weg: [.2, .8, 'lin'] });
+  Z(16, 'GO.u_bank', k => { const e = k.we('Fall') + .12; bank(k, { ...H.ZUHOER(k, { aus: e, ton: 0, danach: 'deadpan' }), blick: -80, talk: k.t > .2 && k.t < k.we('Fall') ? .12 + .12 * Math.sin(k.t * 19) : false }, du({ emo: 'neutral', talk: false, look: [-.7, 0], blick: -110 })); k.sfx('click', e, .2); }, { cam: [860, 540, 1.1], weg: .5 });
   // 17 Speisekarte
   const G2 = [['m3', [4.2, 3.05], 200]], gaeste = (k, o = {}) => H.ruhe(k, G2.map(([n, w, b], i) => ({ n, welt: w, blick: b, saat: 3 + i * 7, ...(i ? {} : o) })), [2.7, 3.2]);
   Z(17, 'RU.t_hebel', k => { const b = .55; gaeste(k); A(k, k.wt < b ? 'koschel' : 'koschelb', [2.95, 3.15, 0], [[0, -130], [b + .2, -130], [b + .7, 196]].map(q => [q[0], q[1] === 196 ? -160 : q[1]]), { grau: 1, talk: false, emo: 'curious', look: [-.4, .6], arms: [[0, { [RE]: [-.3, -.1, 'grip', 0, 'front', undefined, .55], [LI]: RUHT }], [b + .25, { [RE]: [-.1, .3, 'point', 0, 'front', undefined, .85], [LI]: RUHT }]] }); });

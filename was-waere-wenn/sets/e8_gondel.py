@@ -580,8 +580,8 @@ def ansicht(v):
     for k in [k for k in A if k.startswith('licht') or k in ('altzimmer', 'wasserturm', 'kirchturm')]:
         del A[k]
     gondel(licht=v == 'b'); buegel()
-    if v in ('u', 'w'):                        # w (Teil C, Kapitel 19 Schluss) = gut anderthalb Meter hoeher als u
-        platz_unten(-2.0 if v == 'u' else -3.9)
+    if v in ('u', 'w'):                        # w (Teil C, Kapitel 19 Schluss) = dreieinhalb Meter hoeher als u
+        platz_unten(-2.0 if v == 'u' else -5.6)
         himmel = [(0, '#ffe3b4'), (.12, '#fff0d0'), (.3, '#cfe4ee'), (.7, '#8fc4ea')]
         h.himmel(himmel, .78); bl._sun((66, 0, 214), 3.3, '#ffd296', 2.0); bl._sun((52, 0, -24), .75, '#fff0dc', 20)
         return .26
