@@ -16,7 +16,7 @@ module.exports = H => {
 
   const pfosten = (k, o = {}) => { const { ab = .35, ring } = o; if (ring) H.ring(k, [-.4, 0], R(ring));
     A(k, 'edda', [1.35, 1.5, .2], -100, { emo: 'neutral', look: [-.3, .1], arms: { [RE]: [.02, .4, 'grip', 0, 'front', undefined, .6], [LI]: [.02, .44, 'grip', 0, 'front', undefined, .6] }, hold: { [LI]: halt('edda', 'e8_heftzu') }, talk: false, ...(o.edda || {}) });
-    const t = A(k, 'torwart', [-.4, 0], -100, { emo: 'calm', look: [.5, 0], lean: 3, grau: 1, talk: false, arms: { [RE]: RUHT, [LI]: [.5, .1, 'relax', 0, 'front', undefined, .1] }, ...(o.torwart || {}) });
+    const t = A(k, 'torwart', [-.4, 0], -100, { emo: 'calm', look: [.5, 0], lean: 3, grau: 1, talk: false, arms: { [RE]: RUHT, [LI]: RUHT }, ...(o.torwart || {}) });
     const b = A(k, 'brandt', [.6, .3], -120, { emo: [[-1, 'confused'], [ab + .3, 'calm']], look: [[0, -.5, -.35], [ab + .2, -.5, -.35], [ab + .6, -.3, .1]], arms: [[-1, FINGER], [ab, { L: RUHT, R: RUHT }]], talk: false, ...(o.brandt || {}) });
     return { torwart: t, brandt: b, mitte: [-.4, 0] }; };
   const FINGER = { [RE]: [.5, -.62, 'pointup', 0, 'back'], [LI]: RUHT };
