@@ -1,7 +1,7 @@
 {
- "film": "/tmp/claude-0/s/199262697833/scratchpad/fertig/lb2/leuchtturm.mp4",
- "aus": "/tmp/claude-0/s/199262697833/scratchpad/pub/leuchtturm/leuchtturm",
- "schrift": "/tmp/claude-0/s/199262697833/scratchpad/pub/m.ttf",
+ "film": "leuchtturm.mp4",
+ "aus": "leuchtturm",
+ "schrift": "film/teile-schrift.ttf",
  "teile": [
   [
    [
@@ -73,8 +73,8 @@
   ],
   [
    [
-    398.75,
-    575.167
+    393.7083,
+    573.4167
    ]
   ]
  ],
@@ -85,7 +85,7 @@
  "tempo_je_teil": [
   1.056,
   1.015,
-  1.0
+  1.02
  ],
  "hinweis": "geschnitten mit plan1/2/3.json, weil tempo je Teil verschieden ist"
 }
