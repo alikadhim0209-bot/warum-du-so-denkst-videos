@@ -1,0 +1,529 @@
+{
+"dur": 36.525,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Eine",
+"start": 0.037,
+"end": 0.336
+},
+{
+"word": "Million",
+"start": 0.449,
+"end": 0.785
+},
+{
+"word": "sofort?",
+"start": 0.897,
+"end": 1.682
+},
+{
+"word": "Nein,",
+"start": 1.832,
+"end": 2.505
+},
+{
+"word": "du",
+"start": 2.579,
+"end": 2.654
+},
+{
+"word": "nimmst",
+"start": 2.729,
+"end": 2.916
+},
+{
+"word": "diesen",
+"start": 2.953,
+"end": 3.178
+},
+{
+"word": "einen",
+"start": 3.327,
+"end": 3.626
+},
+{
+"word": "Cent.",
+"start": 3.701,
+"end": 4.374
+}
+],
+"end": 4.373
+},
+{
+"id": "s2",
+"start": 4.373,
+"words": [
+{
+"word": "Denn",
+"start": 4.423,
+"end": 4.523
+},
+{
+"word": "der",
+"start": 4.636,
+"end": 4.748
+},
+{
+"word": "verdoppelt",
+"start": 4.897,
+"end": 5.346
+},
+{
+"word": "sich",
+"start": 5.421,
+"end": 5.57
+},
+{
+"word": "jeden",
+"start": 5.645,
+"end": 5.944
+},
+{
+"word": "Tag,",
+"start": 6.019,
+"end": 6.542
+},
+{
+"word": "dreißig",
+"start": 6.654,
+"end": 6.991
+},
+{
+"word": "Tage",
+"start": 7.14,
+"end": 7.364
+},
+{
+"word": "lang.",
+"start": 7.439,
+"end": 7.963
+}
+],
+"end": 7.95
+},
+{
+"id": "s3",
+"start": 7.95,
+"words": [
+{
+"word": "Zwei,",
+"start": 8.0,
+"end": 8.636
+},
+{
+"word": "vier,",
+"start": 8.822,
+"end": 9.308
+},
+{
+"word": "acht.",
+"start": 9.495,
+"end": 9.981
+},
+{
+"word": "Wie",
+"start": 10.056,
+"end": 10.28
+},
+{
+"word": "süß.",
+"start": 10.355,
+"end": 10.953
+}
+],
+"end": 11.052999999999999
+},
+{
+"id": "s4",
+"start": 11.052999999999999,
+"words": [
+{
+"word": "An",
+"start": 11.103,
+"end": 11.178
+},
+{
+"word": "Tag",
+"start": 11.252,
+"end": 11.402
+},
+{
+"word": "zehn:",
+"start": 11.477,
+"end": 11.925
+},
+{
+"word": "gut",
+"start": 12.075,
+"end": 12.224
+},
+{
+"word": "fünf",
+"start": 12.374,
+"end": 12.598
+},
+{
+"word": "Euro.",
+"start": 12.673,
+"end": 13.196
+}
+],
+"end": 13.296
+},
+{
+"id": "s5",
+"start": 13.296,
+"words": [
+{
+"word": "An",
+"start": 13.346,
+"end": 13.421
+},
+{
+"word": "Tag",
+"start": 13.495,
+"end": 13.645
+},
+{
+"word": "zwanzig:",
+"start": 13.72,
+"end": 14.467
+},
+{
+"word": "gut",
+"start": 14.505,
+"end": 14.766
+},
+{
+"word": "fünftausend.",
+"start": 14.841,
+"end": 15.888
+},
+{
+"word": "Der",
+"start": 16.037,
+"end": 16.187
+},
+{
+"word": "Koffer",
+"start": 16.336,
+"end": 16.636
+},
+{
+"word": "lacht",
+"start": 16.71,
+"end": 16.86
+},
+{
+"word": "dich",
+"start": 16.935,
+"end": 17.084
+},
+{
+"word": "aus.",
+"start": 17.159,
+"end": 17.607
+}
+],
+"end": 17.707
+},
+{
+"id": "s6",
+"start": 17.707,
+"words": [
+{
+"word": "Sogar",
+"start": 17.757,
+"end": 17.981
+},
+{
+"word": "an",
+"start": 18.056,
+"end": 18.131
+},
+{
+"word": "Tag",
+"start": 18.243,
+"end": 18.355
+},
+{
+"word": "siebenundzwanzig",
+"start": 18.43,
+"end": 19.178
+},
+{
+"word": "führt",
+"start": 19.252,
+"end": 19.477
+},
+{
+"word": "noch",
+"start": 19.551,
+"end": 19.626
+},
+{
+"word": "die",
+"start": 19.664,
+"end": 19.701
+},
+{
+"word": "Million.",
+"start": 19.776,
+"end": 20.374
+}
+],
+"end": 20.473
+},
+{
+"id": "s7",
+"start": 20.473,
+"words": [
+{
+"word": "Einen",
+"start": 20.523,
+"end": 20.748
+},
+{
+"word": "Tag",
+"start": 20.822,
+"end": 20.972
+},
+{
+"word": "später",
+"start": 21.047,
+"end": 21.421
+},
+{
+"word": "ist",
+"start": 21.57,
+"end": 21.72
+},
+{
+"word": "sie",
+"start": 21.794,
+"end": 21.869
+},
+{
+"word": "geschlagen.",
+"start": 21.981,
+"end": 22.692
+}
+],
+"end": 22.715999999999998
+},
+{
+"id": "s8",
+"start": 22.715999999999998,
+"words": [
+{
+"word": "Verdoppelt",
+"start": 22.766,
+"end": 23.29
+},
+{
+"word": "wird",
+"start": 23.339,
+"end": 23.439
+},
+{
+"word": "ja",
+"start": 23.514,
+"end": 23.589
+},
+{
+"word": "immer",
+"start": 23.664,
+"end": 23.738
+},
+{
+"word": "der",
+"start": 23.813,
+"end": 23.888
+},
+{
+"word": "ganze",
+"start": 23.963,
+"end": 24.262
+},
+{
+"word": "Haufen:",
+"start": 24.336,
+"end": 24.935
+}
+],
+"end": 24.959
+},
+{
+"id": "s9",
+"start": 24.959,
+"words": [
+{
+"word": "Jeder",
+"start": 25.009,
+"end": 25.234
+},
+{
+"word": "Tag",
+"start": 25.308,
+"end": 25.533
+},
+{
+"word": "bringt",
+"start": 25.607,
+"end": 25.832
+},
+{
+"word": "so",
+"start": 25.907,
+"end": 25.981
+},
+{
+"word": "viel",
+"start": 26.131,
+"end": 26.355
+},
+{
+"word": "wie",
+"start": 26.467,
+"end": 26.579
+},
+{
+"word": "alle",
+"start": 26.654,
+"end": 26.804
+},
+{
+"word": "davor",
+"start": 26.879,
+"end": 27.178
+},
+{
+"word": "zusammen.",
+"start": 27.252,
+"end": 27.925
+}
+],
+"end": 27.95
+},
+{
+"id": "s10",
+"start": 27.95,
+"words": [
+{
+"word": "An",
+"start": 28.0,
+"end": 28.075
+},
+{
+"word": "Tag",
+"start": 28.187,
+"end": 28.299
+},
+{
+"word": "dreißig:",
+"start": 28.374,
+"end": 29.047
+},
+{
+"word": "über",
+"start": 29.121,
+"end": 29.421
+},
+{
+"word": "fünf",
+"start": 29.57,
+"end": 29.794
+},
+{
+"word": "Millionen.",
+"start": 29.869,
+"end": 30.617
+}
+],
+"end": 30.715999999999998
+},
+{
+"id": "s11",
+"start": 30.715999999999998,
+"words": [
+{
+"word": "Nur",
+"start": 30.766,
+"end": 30.991
+},
+{
+"word": "schafft",
+"start": 31.14,
+"end": 31.364
+},
+{
+"word": "das",
+"start": 31.439,
+"end": 31.664
+},
+{
+"word": "keine",
+"start": 31.738,
+"end": 31.963
+},
+{
+"word": "echte",
+"start": 32.037,
+"end": 32.262
+},
+{
+"word": "Geldanlage.",
+"start": 32.336,
+"end": 33.084
+}
+],
+"end": 33.258
+},
+{
+"id": "s12",
+"start": 33.258,
+"words": [
+{
+"word": "Und",
+"start": 33.308,
+"end": 33.458
+},
+{
+"word": "du?",
+"start": 33.57,
+"end": 33.832
+},
+{
+"word": "Hast",
+"start": 33.981,
+"end": 34.206
+},
+{
+"word": "an",
+"start": 34.28,
+"end": 34.355
+},
+{
+"word": "Tag",
+"start": 34.467,
+"end": 34.579
+},
+{
+"word": "siebenundzwanzig",
+"start": 34.654,
+"end": 35.252
+},
+{
+"word": "getauscht.",
+"start": 35.327,
+"end": 36.075
+}
+],
+"end": 36.525000000000006
+}
+]
+}

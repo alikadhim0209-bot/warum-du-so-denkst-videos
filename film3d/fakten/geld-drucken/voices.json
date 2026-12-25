@@ -1,0 +1,413 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Warum",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "druckt",
+    "start": 0.48,
+    "end": 0.72
+   },
+   {
+    "text": "uns",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "der",
+    "start": 1,
+    "end": 1.04
+   },
+   {
+    "text": "Staat",
+    "start": 1.12,
+    "end": 1.44
+   },
+   {
+    "text": "nicht",
+    "start": 1.48,
+    "end": 1.68
+   },
+   {
+    "text": "einfach",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "alle",
+    "start": 2.08,
+    "end": 2.24
+   },
+   {
+    "text": "reich?",
+    "start": 2.32,
+    "end": 3.12
+   },
+   {
+    "text": "Stell",
+    "start": 3.44,
+    "end": 3.68
+   },
+   {
+    "text": "dir",
+    "start": 3.76,
+    "end": 3.84
+   },
+   {
+    "text": "einen",
+    "start": 3.947,
+    "end": 4.16
+   },
+   {
+    "text": "winzigen",
+    "start": 4.24,
+    "end": 4.72
+   },
+   {
+    "text": "Laden",
+    "start": 4.8,
+    "end": 5.12
+   },
+   {
+    "text": "vor.",
+    "start": 5.28,
+    "end": 5.64
+   },
+   {
+    "text": "Zehn",
+    "start": 5.84,
+    "end": 6
+   },
+   {
+    "text": "Brote,",
+    "start": 6.08,
+    "end": 6.72
+   },
+   {
+    "text": "zehn",
+    "start": 6.8,
+    "end": 6.96
+   },
+   {
+    "text": "Scheine,",
+    "start": 7.04,
+    "end": 7.6
+   },
+   {
+    "text": "also",
+    "start": 7.68,
+    "end": 8
+   },
+   {
+    "text": "kostet",
+    "start": 8.16,
+    "end": 8.48
+   },
+   {
+    "text": "jedes",
+    "start": 8.56,
+    "end": 8.8
+   },
+   {
+    "text": "Brot",
+    "start": 8.88,
+    "end": 9.12
+   },
+   {
+    "text": "einen.",
+    "start": 9.2,
+    "end": 9.8
+   },
+   {
+    "text": "Dann",
+    "start": 10,
+    "end": 10.24
+   },
+   {
+    "text": "läuft",
+    "start": 10.32,
+    "end": 10.56
+   },
+   {
+    "text": "die",
+    "start": 10.6,
+    "end": 10.64
+   },
+   {
+    "text": "Druckmaschine.",
+    "start": 10.72,
+    "end": 11.6
+   },
+   {
+    "text": "Aus",
+    "start": 11.76,
+    "end": 11.92
+   },
+   {
+    "text": "zehn",
+    "start": 12,
+    "end": 12.24
+   },
+   {
+    "text": "Scheinen",
+    "start": 12.32,
+    "end": 12.64
+   },
+   {
+    "text": "werden",
+    "start": 12.72,
+    "end": 12.96
+   },
+   {
+    "text": "zwanzig.",
+    "start": 13.04,
+    "end": 13.76
+   },
+   {
+    "text": "Alle",
+    "start": 13.92,
+    "end": 14.16
+   },
+   {
+    "text": "jubeln.",
+    "start": 14.32,
+    "end": 15
+   },
+   {
+    "text": "Im",
+    "start": 15.2,
+    "end": 15.28
+   },
+   {
+    "text": "Regal",
+    "start": 15.36,
+    "end": 15.68
+   },
+   {
+    "text": "liegen",
+    "start": 15.76,
+    "end": 16.08
+   },
+   {
+    "text": "immer",
+    "start": 16.2,
+    "end": 16.32
+   },
+   {
+    "text": "noch",
+    "start": 16.4,
+    "end": 16.48
+   },
+   {
+    "text": "zehn",
+    "start": 16.56,
+    "end": 16.76
+   },
+   {
+    "text": "Brote.",
+    "start": 16.8,
+    "end": 17.48
+   },
+   {
+    "text": "Jetzt",
+    "start": 17.68,
+    "end": 18
+   },
+   {
+    "text": "kostet",
+    "start": 18.04,
+    "end": 18.4
+   },
+   {
+    "text": "jedes",
+    "start": 18.48,
+    "end": 18.64
+   },
+   {
+    "text": "Brot",
+    "start": 18.72,
+    "end": 18.96
+   },
+   {
+    "text": "zwei",
+    "start": 19.04,
+    "end": 19.28
+   },
+   {
+    "text": "Scheine.",
+    "start": 19.36,
+    "end": 19.96
+   },
+   {
+    "text": "Mehr",
+    "start": 20.16,
+    "end": 20.32
+   },
+   {
+    "text": "Geld",
+    "start": 20.4,
+    "end": 20.72
+   },
+   {
+    "text": "backt",
+    "start": 20.8,
+    "end": 21.04
+   },
+   {
+    "text": "kein",
+    "start": 21.12,
+    "end": 21.44
+   },
+   {
+    "text": "einziges",
+    "start": 21.52,
+    "end": 22
+   },
+   {
+    "text": "Brot.",
+    "start": 22.08,
+    "end": 22.72
+   },
+   {
+    "text": "In",
+    "start": 23.04,
+    "end": 23.2
+   },
+   {
+    "text": "echt",
+    "start": 23.32,
+    "end": 23.52
+   },
+   {
+    "text": "läuft",
+    "start": 23.6,
+    "end": 23.84
+   },
+   {
+    "text": "das",
+    "start": 23.92,
+    "end": 24
+   },
+   {
+    "text": "langsamer",
+    "start": 24.08,
+    "end": 24.64
+   },
+   {
+    "text": "und",
+    "start": 24.72,
+    "end": 24.88
+   },
+   {
+    "text": "holpriger.",
+    "start": 25,
+    "end": 25.72
+   },
+   {
+    "text": "Neunzehnhundertdreiundzwanzig",
+    "start": 25.92,
+    "end": 27.36
+   },
+   {
+    "text": "druckte",
+    "start": 27.44,
+    "end": 27.76
+   },
+   {
+    "text": "Deutschland",
+    "start": 27.84,
+    "end": 28.32
+   },
+   {
+    "text": "aber",
+    "start": 28.44,
+    "end": 28.56
+   },
+   {
+    "text": "immer",
+    "start": 28.64,
+    "end": 28.88
+   },
+   {
+    "text": "weiter.",
+    "start": 28.96,
+    "end": 29.52
+   },
+   {
+    "text": "Am",
+    "start": 29.68,
+    "end": 29.84
+   },
+   {
+    "text": "Ende",
+    "start": 29.92,
+    "end": 30.16
+   },
+   {
+    "text": "kostete",
+    "start": 30.32,
+    "end": 30.72
+   },
+   {
+    "text": "ein",
+    "start": 30.8,
+    "end": 30.96
+   },
+   {
+    "text": "Brot",
+    "start": 31.04,
+    "end": 31.36
+   },
+   {
+    "text": "rund",
+    "start": 31.4,
+    "end": 31.68
+   },
+   {
+    "text": "zweihundert",
+    "start": 31.76,
+    "end": 32.4
+   },
+   {
+    "text": "Milliarden",
+    "start": 32.48,
+    "end": 33.12
+   },
+   {
+    "text": "Mark.",
+    "start": 33.2,
+    "end": 33.8
+   },
+   {
+    "text": "Satt",
+    "start": 34,
+    "end": 34.32
+   },
+   {
+    "text": "wurde",
+    "start": 34.48,
+    "end": 34.72
+   },
+   {
+    "text": "nur",
+    "start": 34.8,
+    "end": 34.88
+   },
+   {
+    "text": "die",
+    "start": 34.96,
+    "end": 35.04
+   },
+   {
+    "text": "Druckmaschine.",
+    "start": 35.12,
+    "end": 36.16
+   }
+  ]
+ }
+]

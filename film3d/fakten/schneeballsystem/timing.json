@@ -1,0 +1,529 @@
+{
+"dur": 33.609,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Wirb",
+"start": 0.037,
+"end": 0.336
+},
+{
+"word": "nur",
+"start": 0.374,
+"end": 0.561
+},
+{
+"word": "sechs",
+"start": 0.636,
+"end": 0.86
+},
+{
+"word": "Leute,",
+"start": 0.935,
+"end": 1.458
+},
+{
+"word": "sagt",
+"start": 1.533,
+"end": 1.757
+},
+{
+"word": "er,",
+"start": 1.832,
+"end": 2.206
+},
+{
+"word": "dann",
+"start": 2.243,
+"end": 2.43
+},
+{
+"word": "wirst",
+"start": 2.505,
+"end": 2.654
+},
+{
+"word": "du",
+"start": 2.729,
+"end": 2.804
+},
+{
+"word": "reich.",
+"start": 2.879,
+"end": 3.626
+}
+],
+"end": 3.6510000000000002
+},
+{
+"id": "s2",
+"start": 3.6510000000000002,
+"words": [
+{
+"word": "Die",
+"start": 3.701,
+"end": 3.776
+},
+{
+"word": "sechs",
+"start": 3.85,
+"end": 4.15
+},
+{
+"word": "werben",
+"start": 4.224,
+"end": 4.449
+},
+{
+"word": "wieder",
+"start": 4.523,
+"end": 4.748
+},
+{
+"word": "je",
+"start": 4.822,
+"end": 4.972
+},
+{
+"word": "sechs,",
+"start": 5.047,
+"end": 5.495
+},
+{
+"word": "und",
+"start": 5.57,
+"end": 5.645
+},
+{
+"word": "so",
+"start": 5.72,
+"end": 5.794
+},
+{
+"word": "weiter.",
+"start": 5.869,
+"end": 6.393
+}
+],
+"end": 6.567
+},
+{
+"id": "s3",
+"start": 6.567,
+"words": [
+{
+"word": "Alle",
+"start": 6.617,
+"end": 6.766
+},
+{
+"word": "zahlen",
+"start": 6.916,
+"end": 7.215
+},
+{
+"word": "ein,",
+"start": 7.364,
+"end": 7.589
+},
+{
+"word": "und",
+"start": 7.664,
+"end": 7.738
+},
+{
+"word": "das",
+"start": 7.813,
+"end": 7.888
+},
+{
+"word": "Geld",
+"start": 7.963,
+"end": 8.187
+},
+{
+"word": "wandert",
+"start": 8.262,
+"end": 8.561
+},
+{
+"word": "nach",
+"start": 8.61,
+"end": 8.71
+},
+{
+"word": "oben.",
+"start": 8.785,
+"end": 9.458
+}
+],
+"end": 9.444999999999999
+},
+{
+"id": "s4",
+"start": 9.444999999999999,
+"words": [
+{
+"word": "Runde",
+"start": 9.495,
+"end": 9.757
+},
+{
+"word": "fünf",
+"start": 9.832,
+"end": 10.131
+},
+{
+"word": "braucht",
+"start": 10.206,
+"end": 10.43
+},
+{
+"word": "schon",
+"start": 10.467,
+"end": 10.654
+},
+{
+"word": "fast",
+"start": 10.804,
+"end": 10.953
+},
+{
+"word": "achttausend",
+"start": 11.028,
+"end": 11.701
+},
+{
+"word": "Neue,",
+"start": 11.776,
+"end": 12.374
+}
+],
+"end": 12.360999999999999
+},
+{
+"id": "s5",
+"start": 12.360999999999999,
+"words": [
+{
+"word": "Runde",
+"start": 12.411,
+"end": 12.673
+},
+{
+"word": "zehn",
+"start": 12.748,
+"end": 13.047
+},
+{
+"word": "über",
+"start": 13.196,
+"end": 13.421
+},
+{
+"word": "sechzig",
+"start": 13.495,
+"end": 13.869
+},
+{
+"word": "Millionen,",
+"start": 13.944,
+"end": 14.841
+}
+],
+"end": 14.828999999999999
+},
+{
+"id": "s6",
+"start": 14.828999999999999,
+"words": [
+{
+"word": "Runde",
+"start": 14.879,
+"end": 15.14
+},
+{
+"word": "dreizehn",
+"start": 15.215,
+"end": 15.589
+},
+{
+"word": "über",
+"start": 15.813,
+"end": 16.112
+},
+{
+"word": "dreizehn",
+"start": 16.187,
+"end": 16.636
+},
+{
+"word": "Milliarden.",
+"start": 16.71,
+"end": 17.832
+}
+],
+"end": 17.857
+},
+{
+"id": "s7",
+"start": 17.857,
+"words": [
+{
+"word": "Auf",
+"start": 17.907,
+"end": 17.981
+},
+{
+"word": "der",
+"start": 18.056,
+"end": 18.131
+},
+{
+"word": "Erde",
+"start": 18.206,
+"end": 18.43
+},
+{
+"word": "leben",
+"start": 18.505,
+"end": 18.729
+},
+{
+"word": "aber",
+"start": 18.804,
+"end": 18.879
+},
+{
+"word": "nur",
+"start": 18.953,
+"end": 19.103
+},
+{
+"word": "gut",
+"start": 19.14,
+"end": 19.402
+},
+{
+"word": "acht",
+"start": 19.514,
+"end": 19.626
+},
+{
+"word": "Milliarden",
+"start": 19.701,
+"end": 20.075
+},
+{
+"word": "Menschen.",
+"start": 20.15,
+"end": 20.897
+}
+],
+"end": 20.922
+},
+{
+"id": "s8",
+"start": 20.922,
+"words": [
+{
+"word": "Spätestens",
+"start": 20.972,
+"end": 21.57
+},
+{
+"word": "dann",
+"start": 21.645,
+"end": 21.794
+},
+{
+"word": "kommt",
+"start": 21.869,
+"end": 22.093
+},
+{
+"word": "niemand",
+"start": 22.168,
+"end": 22.467
+},
+{
+"word": "mehr",
+"start": 22.517,
+"end": 22.617
+},
+{
+"word": "nach,",
+"start": 22.654,
+"end": 23.065
+}
+],
+"end": 23.128
+},
+{
+"id": "s9",
+"start": 23.128,
+"words": [
+{
+"word": "und",
+"start": 23.178,
+"end": 23.29
+},
+{
+"word": "alles",
+"start": 23.364,
+"end": 23.589
+},
+{
+"word": "kracht",
+"start": 23.664,
+"end": 23.888
+},
+{
+"word": "zusammen.",
+"start": 23.925,
+"end": 24.71
+}
+],
+"end": 24.735
+},
+{
+"id": "s10",
+"start": 24.735,
+"words": [
+{
+"word": "Die",
+"start": 24.785,
+"end": 24.86
+},
+{
+"word": "letzte",
+"start": 24.935,
+"end": 25.159
+},
+{
+"word": "Runde",
+"start": 25.234,
+"end": 25.458
+},
+{
+"word": "ist",
+"start": 25.533,
+"end": 25.607
+},
+{
+"word": "die",
+"start": 25.682,
+"end": 25.757
+},
+{
+"word": "größte",
+"start": 25.832,
+"end": 26.28
+},
+{
+"word": "und",
+"start": 26.505,
+"end": 26.654
+},
+{
+"word": "geht",
+"start": 26.729,
+"end": 26.879
+},
+{
+"word": "leer",
+"start": 26.953,
+"end": 27.178
+},
+{
+"word": "aus.",
+"start": 27.364,
+"end": 27.925
+}
+],
+"end": 27.95
+},
+{
+"id": "s11",
+"start": 27.95,
+"words": [
+{
+"word": "In",
+"start": 28.0,
+"end": 28.075
+},
+{
+"word": "Deutschland",
+"start": 28.112,
+"end": 28.598
+},
+{
+"word": "ist",
+"start": 28.673,
+"end": 28.748
+},
+{
+"word": "das",
+"start": 28.822,
+"end": 28.897
+},
+{
+"word": "verboten.",
+"start": 28.972,
+"end": 29.794
+}
+],
+"end": 29.857
+},
+{
+"id": "s12",
+"start": 29.857,
+"words": [
+{
+"word": "Und",
+"start": 29.907,
+"end": 30.019
+},
+{
+"word": "er?",
+"start": 30.131,
+"end": 30.318
+},
+{
+"word": "Sucht",
+"start": 30.542,
+"end": 30.766
+},
+{
+"word": "jetzt",
+"start": 30.841,
+"end": 31.065
+},
+{
+"word": "Außerirdische.",
+"start": 31.14,
+"end": 31.888
+},
+{
+"word": "Nur",
+"start": 32.112,
+"end": 32.262
+},
+{
+"word": "sechs",
+"start": 32.336,
+"end": 32.561
+},
+{
+"word": "Stück.",
+"start": 32.598,
+"end": 33.159
+}
+],
+"end": 33.609
+}
+]
+}

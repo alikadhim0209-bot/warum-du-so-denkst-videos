@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Jemand",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "kitzelt",
+    "start": 0.48,
+    "end": 0.8
+   },
+   {
+    "text": "dich",
+    "start": 0.84,
+    "end": 0.96
+   },
+   {
+    "text": "mit",
+    "start": 1.04,
+    "end": 1.12
+   },
+   {
+    "text": "einer",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "Feder",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "am",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "Fuß,",
+    "start": 2.08,
+    "end": 2.44
+   },
+   {
+    "text": "und",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "du",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "zappelst",
+    "start": 2.88,
+    "end": 3.44
+   },
+   {
+    "text": "los.",
+    "start": 3.64,
+    "end": 4.04
+   },
+   {
+    "text": "Machst",
+    "start": 4.24,
+    "end": 4.4
+   },
+   {
+    "text": "du",
+    "start": 4.44,
+    "end": 4.48
+   },
+   {
+    "text": "es",
+    "start": 4.56,
+    "end": 4.64
+   },
+   {
+    "text": "selbst,",
+    "start": 4.76,
+    "end": 5.28
+   },
+   {
+    "text": "passiert",
+    "start": 5.4,
+    "end": 5.68
+   },
+   {
+    "text": "fast",
+    "start": 5.8,
+    "end": 5.92
+   },
+   {
+    "text": "nichts.",
+    "start": 6,
+    "end": 6.8
+   },
+   {
+    "text": "Schuld",
+    "start": 6.88,
+    "end": 7.2
+   },
+   {
+    "text": "ist",
+    "start": 7.28,
+    "end": 7.36
+   },
+   {
+    "text": "dein",
+    "start": 7.44,
+    "end": 7.6
+   },
+   {
+    "text": "Kleinhirn,",
+    "start": 7.68,
+    "end": 8.48
+   },
+   {
+    "text": "hinten",
+    "start": 8.6,
+    "end": 8.8
+   },
+   {
+    "text": "im",
+    "start": 8.88,
+    "end": 8.96
+   },
+   {
+    "text": "Kopf.",
+    "start": 9.04,
+    "end": 9.56
+   },
+   {
+    "text": "Bewegst",
+    "start": 9.76,
+    "end": 10.08
+   },
+   {
+    "text": "du",
+    "start": 10.12,
+    "end": 10.16
+   },
+   {
+    "text": "die",
+    "start": 10.24,
+    "end": 10.32
+   },
+   {
+    "text": "Hand,",
+    "start": 10.4,
+    "end": 10.88
+   },
+   {
+    "text": "sagt",
+    "start": 10.96,
+    "end": 11.2
+   },
+   {
+    "text": "es",
+    "start": 11.24,
+    "end": 11.28
+   },
+   {
+    "text": "voraus,",
+    "start": 11.36,
+    "end": 11.813
+   },
+   {
+    "text": "was",
+    "start": 11.867,
+    "end": 11.92
+   },
+   {
+    "text": "du",
+    "start": 12,
+    "end": 12.08
+   },
+   {
+    "text": "gleich",
+    "start": 12.16,
+    "end": 12.32
+   },
+   {
+    "text": "spürst.",
+    "start": 12.4,
+    "end": 13.28
+   },
+   {
+    "text": "Und",
+    "start": 13.36,
+    "end": 13.44
+   },
+   {
+    "text": "dein",
+    "start": 13.48,
+    "end": 13.6
+   },
+   {
+    "text": "Gehirn",
+    "start": 13.68,
+    "end": 14.08
+   },
+   {
+    "text": "dreht",
+    "start": 14.16,
+    "end": 14.4
+   },
+   {
+    "text": "das",
+    "start": 14.48,
+    "end": 14.56
+   },
+   {
+    "text": "Gefühl",
+    "start": 14.64,
+    "end": 14.96
+   },
+   {
+    "text": "leiser.",
+    "start": 15.04,
+    "end": 15.92
+   },
+   {
+    "text": "Fremde",
+    "start": 16,
+    "end": 16.4
+   },
+   {
+    "text": "Finger",
+    "start": 16.48,
+    "end": 16.8
+   },
+   {
+    "text": "kommen",
+    "start": 16.88,
+    "end": 17.2
+   },
+   {
+    "text": "voll",
+    "start": 17.36,
+    "end": 17.6
+   },
+   {
+    "text": "durch.",
+    "start": 17.68,
+    "end": 18.4
+   },
+   {
+    "text": "In",
+    "start": 18.72,
+    "end": 18.8
+   },
+   {
+    "text": "einem",
+    "start": 18.88,
+    "end": 19.04
+   },
+   {
+    "text": "Versuch",
+    "start": 19.12,
+    "end": 19.52
+   },
+   {
+    "text": "kitzelten",
+    "start": 19.6,
+    "end": 20.08
+   },
+   {
+    "text": "sich",
+    "start": 20.12,
+    "end": 20.32
+   },
+   {
+    "text": "Leute",
+    "start": 20.4,
+    "end": 20.64
+   },
+   {
+    "text": "über",
+    "start": 20.72,
+    "end": 20.88
+   },
+   {
+    "text": "einen",
+    "start": 20.96,
+    "end": 21.12
+   },
+   {
+    "text": "Roboter",
+    "start": 21.2,
+    "end": 21.6
+   },
+   {
+    "text": "selbst.",
+    "start": 21.68,
+    "end": 22.48
+   },
+   {
+    "text": "Folgte",
+    "start": 22.56,
+    "end": 22.88
+   },
+   {
+    "text": "er",
+    "start": 22.96,
+    "end": 23.04
+   },
+   {
+    "text": "sofort,",
+    "start": 23.16,
+    "end": 23.84
+   },
+   {
+    "text": "kitzelte",
+    "start": 23.96,
+    "end": 24.32
+   },
+   {
+    "text": "es",
+    "start": 24.4,
+    "end": 24.48
+   },
+   {
+    "text": "kaum.",
+    "start": 24.56,
+    "end": 25.2
+   },
+   {
+    "text": "Kam",
+    "start": 25.24,
+    "end": 25.44
+   },
+   {
+    "text": "er",
+    "start": 25.48,
+    "end": 25.52
+   },
+   {
+    "text": "einen",
+    "start": 25.6,
+    "end": 25.84
+   },
+   {
+    "text": "Wimpernschlag",
+    "start": 25.92,
+    "end": 26.56
+   },
+   {
+    "text": "zu",
+    "start": 26.64,
+    "end": 26.72
+   },
+   {
+    "text": "spät,",
+    "start": 26.8,
+    "end": 27.44
+   },
+   {
+    "text": "viel",
+    "start": 27.52,
+    "end": 27.76
+   },
+   {
+    "text": "mehr.",
+    "start": 27.84,
+    "end": 28.4
+   },
+   {
+    "text": "Die",
+    "start": 28.44,
+    "end": 28.48
+   },
+   {
+    "text": "Vorhersage",
+    "start": 28.56,
+    "end": 29.28
+   },
+   {
+    "text": "passte",
+    "start": 29.36,
+    "end": 29.76
+   },
+   {
+    "text": "nicht",
+    "start": 29.8,
+    "end": 30
+   },
+   {
+    "text": "mehr.",
+    "start": 30.04,
+    "end": 30.44
+   },
+   {
+    "text": "Du",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "brauchst",
+    "start": 30.8,
+    "end": 31.04
+   },
+   {
+    "text": "also",
+    "start": 31.12,
+    "end": 31.36
+   },
+   {
+    "text": "Freunde.",
+    "start": 31.44,
+    "end": 32
+   },
+   {
+    "text": "Oder",
+    "start": 32.32,
+    "end": 32.56
+   },
+   {
+    "text": "einen",
+    "start": 32.64,
+    "end": 32.88
+   },
+   {
+    "text": "Roboter",
+    "start": 32.96,
+    "end": 33.36
+   },
+   {
+    "text": "mit",
+    "start": 33.44,
+    "end": 33.52
+   },
+   {
+    "text": "schlechtem",
+    "start": 33.6,
+    "end": 34
+   },
+   {
+    "text": "Empfang.",
+    "start": 34.12,
+    "end": 34.8
+   }
+  ]
+ }
+]

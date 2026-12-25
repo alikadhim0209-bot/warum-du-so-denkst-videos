@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "rubbelst",
+    "start": 0.24,
+    "end": 0.56
+   },
+   {
+    "text": "die",
+    "start": 0.6,
+    "end": 0.64
+   },
+   {
+    "text": "Münze",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "am",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "Automaten",
+    "start": 1.28,
+    "end": 1.92
+   },
+   {
+    "text": "wie",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "ein",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "Rubbellos.",
+    "start": 2.48,
+    "end": 3.4
+   },
+   {
+    "text": "Drinnen",
+    "start": 3.6,
+    "end": 4
+   },
+   {
+    "text": "interessiert",
+    "start": 4.08,
+    "end": 4.56
+   },
+   {
+    "text": "das",
+    "start": 4.68,
+    "end": 4.8
+   },
+   {
+    "text": "niemanden.",
+    "start": 4.84,
+    "end": 5.44
+   },
+   {
+    "text": "Dort",
+    "start": 5.76,
+    "end": 6
+   },
+   {
+    "text": "rollt",
+    "start": 6.08,
+    "end": 6.24
+   },
+   {
+    "text": "sie",
+    "start": 6.32,
+    "end": 6.4
+   },
+   {
+    "text": "eine",
+    "start": 6.48,
+    "end": 6.64
+   },
+   {
+    "text": "kleine",
+    "start": 6.72,
+    "end": 6.96
+   },
+   {
+    "text": "Rampe",
+    "start": 7.04,
+    "end": 7.36
+   },
+   {
+    "text": "hinunter,",
+    "start": 7.48,
+    "end": 8.16
+   },
+   {
+    "text": "an",
+    "start": 8.24,
+    "end": 8.32
+   },
+   {
+    "text": "Spulen",
+    "start": 8.4,
+    "end": 8.8
+   },
+   {
+    "text": "mit",
+    "start": 8.88,
+    "end": 8.96
+   },
+   {
+    "text": "einem",
+    "start": 9.04,
+    "end": 9.2
+   },
+   {
+    "text": "Magnetfeld",
+    "start": 9.36,
+    "end": 9.84
+   },
+   {
+    "text": "vorbei.",
+    "start": 9.92,
+    "end": 10.56
+   },
+   {
+    "text": "Das",
+    "start": 10.8,
+    "end": 10.96
+   },
+   {
+    "text": "Feld",
+    "start": 11,
+    "end": 11.28
+   },
+   {
+    "text": "löst",
+    "start": 11.32,
+    "end": 11.6
+   },
+   {
+    "text": "in",
+    "start": 11.64,
+    "end": 11.68
+   },
+   {
+    "text": "der",
+    "start": 11.76,
+    "end": 11.84
+   },
+   {
+    "text": "Münze",
+    "start": 11.893,
+    "end": 12.24
+   },
+   {
+    "text": "winzige",
+    "start": 12.36,
+    "end": 12.72
+   },
+   {
+    "text": "Ströme",
+    "start": 12.8,
+    "end": 13.28
+   },
+   {
+    "text": "aus,",
+    "start": 13.36,
+    "end": 13.92
+   },
+   {
+    "text": "die",
+    "start": 14,
+    "end": 14.08
+   },
+   {
+    "text": "je",
+    "start": 14.16,
+    "end": 14.32
+   },
+   {
+    "text": "nach",
+    "start": 14.36,
+    "end": 14.48
+   },
+   {
+    "text": "Metall",
+    "start": 14.56,
+    "end": 15.04
+   },
+   {
+    "text": "anders",
+    "start": 15.12,
+    "end": 15.44
+   },
+   {
+    "text": "ausfallen.",
+    "start": 15.52,
+    "end": 16.28
+   },
+   {
+    "text": "Auch",
+    "start": 16.48,
+    "end": 16.64
+   },
+   {
+    "text": "Größe",
+    "start": 16.72,
+    "end": 17.12
+   },
+   {
+    "text": "und",
+    "start": 17.16,
+    "end": 17.2
+   },
+   {
+    "text": "Dicke",
+    "start": 17.36,
+    "end": 17.6
+   },
+   {
+    "text": "prüft",
+    "start": 17.68,
+    "end": 17.92
+   },
+   {
+    "text": "der",
+    "start": 17.96,
+    "end": 18
+   },
+   {
+    "text": "Automat.",
+    "start": 18.08,
+    "end": 18.72
+   },
+   {
+    "text": "Passt",
+    "start": 19.04,
+    "end": 19.36
+   },
+   {
+    "text": "alles,",
+    "start": 19.52,
+    "end": 19.84
+   },
+   {
+    "text": "klappt",
+    "start": 19.88,
+    "end": 20.08
+   },
+   {
+    "text": "die",
+    "start": 20.16,
+    "end": 20.24
+   },
+   {
+    "text": "Weiche",
+    "start": 20.28,
+    "end": 20.56
+   },
+   {
+    "text": "zur",
+    "start": 20.64,
+    "end": 20.8
+   },
+   {
+    "text": "Kasse.",
+    "start": 20.84,
+    "end": 21.36
+   },
+   {
+    "text": "Wenn",
+    "start": 21.52,
+    "end": 21.68
+   },
+   {
+    "text": "nicht,",
+    "start": 21.72,
+    "end": 22.16
+   },
+   {
+    "text": "fällt",
+    "start": 22.28,
+    "end": 22.4
+   },
+   {
+    "text": "sie",
+    "start": 22.48,
+    "end": 22.56
+   },
+   {
+    "text": "unten",
+    "start": 22.64,
+    "end": 22.88
+   },
+   {
+    "text": "wieder",
+    "start": 22.96,
+    "end": 23.12
+   },
+   {
+    "text": "raus.",
+    "start": 23.2,
+    "end": 23.92
+   },
+   {
+    "text": "Rubbeln",
+    "start": 24.04,
+    "end": 24.4
+   },
+   {
+    "text": "macht",
+    "start": 24.44,
+    "end": 24.64
+   },
+   {
+    "text": "aus",
+    "start": 24.72,
+    "end": 24.8
+   },
+   {
+    "text": "ihr",
+    "start": 24.88,
+    "end": 25.04
+   },
+   {
+    "text": "kein",
+    "start": 25.12,
+    "end": 25.36
+   },
+   {
+    "text": "anderes",
+    "start": 25.44,
+    "end": 25.84
+   },
+   {
+    "text": "Metall.",
+    "start": 25.92,
+    "end": 26.52
+   },
+   {
+    "text": "Klappt",
+    "start": 26.72,
+    "end": 26.96
+   },
+   {
+    "text": "es",
+    "start": 27.04,
+    "end": 27.12
+   },
+   {
+    "text": "danach",
+    "start": 27.2,
+    "end": 27.52
+   },
+   {
+    "text": "doch,",
+    "start": 27.68,
+    "end": 28.08
+   },
+   {
+    "text": "lag",
+    "start": 28.2,
+    "end": 28.32
+   },
+   {
+    "text": "es",
+    "start": 28.4,
+    "end": 28.48
+   },
+   {
+    "text": "wohl",
+    "start": 28.52,
+    "end": 28.64
+   },
+   {
+    "text": "nur",
+    "start": 28.68,
+    "end": 28.8
+   },
+   {
+    "text": "am",
+    "start": 28.88,
+    "end": 29.04
+   },
+   {
+    "text": "zweiten",
+    "start": 29.08,
+    "end": 29.44
+   },
+   {
+    "text": "Versuch.",
+    "start": 29.52,
+    "end": 30.32
+   },
+   {
+    "text": "Gewonnen",
+    "start": 30.36,
+    "end": 30.8
+   },
+   {
+    "text": "hast",
+    "start": 30.84,
+    "end": 31.04
+   },
+   {
+    "text": "du",
+    "start": 31.08,
+    "end": 31.12
+   },
+   {
+    "text": "trotzdem:",
+    "start": 31.2,
+    "end": 32.08
+   },
+   {
+    "text": "einen",
+    "start": 32.12,
+    "end": 32.4
+   },
+   {
+    "text": "Kratzer",
+    "start": 32.48,
+    "end": 32.96
+   },
+   {
+    "text": "am",
+    "start": 33.04,
+    "end": 33.12
+   },
+   {
+    "text": "Automaten.",
+    "start": 33.2,
+    "end": 34.16
+   }
+  ]
+ }
+]

@@ -1,0 +1,349 @@
+{
+ "slug": "etikett-piept",
+ "kanal": "goat",
+ "title": "Warum es an der Ladentür piept",
+ "question": "Woher weiß die Schranke, dass etwas nicht bezahlt ist?",
+ "description": "In vielen Klebeetiketten steckt eine flache Metallspirale, die auf das Funkfeld der Schranke antwortet, bis die Kasse sie lahmlegt. Keine Anlageberatung.",
+ "hashtags": [
+  "#Einkaufen",
+  "#Technik",
+  "#Supermarkt",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "Diebstahlsicherung",
+  "Warensicherung",
+  "Sicherungsetikett",
+  "Ladentür piept",
+  "Alarm im Laden",
+  "Technik erklärt",
+  "3D Animation"
+ ],
+ "first_comment": "Bei mir hat es einmal vor der ganzen Schlange gepiept, und ich hatte wirklich bezahlt. Wie guckst du, wenn es bei dir piept? Wenn dir das Video gefallen hat, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Bezahlt und es piept",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "How security tag works?",
+   "views": 11963923,
+   "url": "https://www.youtube.com/watch?v=wy8adT5BQfw"
+  },
+  {
+   "title": "How Ink Tags Stop Clothing Thieves 😏",
+   "views": 27221183,
+   "url": "https://www.youtube.com/watch?v=NNIK86faGPE"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Im Funketikett steckt ein Schwingkreis aus Spule und Kondensator.",
+   "url": "https://en.wikipedia.org/wiki/Electronic_article_surveillance",
+   "zitat": "These tags are essentially an LC tank circuit (L for inductor, C for capacitor) that has a resonance peak anywhere from 1.75 MHz to 9.5 MHz."
+  },
+  {
+   "aussage": "Die Spule ist ein flaches, spiralförmiges Metallband auf Folie, mit zwei Kondensatorplatten.",
+   "url": "https://patents.google.com/patent/US6072383A",
+   "zitat": "Geätzte Metallspule auf Kunststofffolie, zwei Kondensatorplatten auf beiden Seiten der Folie (sinngemäß)."
+  },
+  {
+   "aussage": "Keine Batterie nötig: Der Strom entsteht nur im Feld der Schranke.",
+   "url": "https://www.health.belgium.be/en/how-does-electronic-article-surveillance-work",
+   "zitat": "Electric current is only generated during the short moment that the article is carried past the detection antennas"
+  },
+  {
+   "aussage": "Ein nicht deaktiviertes Etikett antwortet kurz, die Schranke empfängt das und schlägt Alarm.",
+   "url": "https://www.health.belgium.be/en/how-does-electronic-article-surveillance-work",
+   "zitat": "if it is not deactivated - causes a short electromagnetic signal that is received by the antennas and results in an alarm."
+  },
+  {
+   "aussage": "An der Kasse setzt ein kurzer, starker Impuls das Etikett außer Funktion.",
+   "url": "https://publikationen.dguv.de/widgets/pdf/download/article/3634",
+   "zitat": "Kurzzeitige Impulse mit hoher magnetischer Feldstärke setzen das Sicherungsetikett außer Funktion (sinngemäß)."
+  },
+  {
+   "aussage": "Das starke Feld zerstört den Kondensator im Etikett.",
+   "url": "https://en.wikipedia.org/wiki/Electronic_article_surveillance",
+   "zitat": "Ein starkes Feld auf der Resonanzfrequenz erzeugt Spannungen über der Durchbruchspannung des Kondensators (sinngemäß)."
+  },
+  {
+   "aussage": "Es kann trotz Bezahlung piepen, wenn das Deaktivieren nicht richtig geklappt hat.",
+   "url": "https://www.t-online.de/leben/essen-und-trinken/einkaufen/id_100487538/diebstahlsicherung-piept-beim-betreten-des-ladens-daran-liegt-es.html",
+   "zitat": "Das kann der Fall sein, wenn die Ladendiebstahlsicherung nicht ausreichend deaktiviert wurde."
+  },
+  {
+   "aussage": "Ein starkes Feld lässt den Isolator zwischen den Kondensatorplatten durchschlagen; der Kurzschluss macht das Etikett stumm.",
+   "url": "https://patents.google.com/patent/WO2008089354A1/en",
+   "zitat": "A short forms across the narrowed area of the dielectric. The short disables the capacitor and the tag will no longer resonate. (sinngemäß)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du hast bezahlt, und die Ladentür piept trotzdem.",
+   "ort": "heller Ladenausgang: zwei Schranken, Glastür, helle Wand",
+   "bild": "Jonas steht frontal genau zwischen zwei schmalen Schranken (1,60 m hoch, 45 cm breit, 5 cm dick, weißer Rahmen, innen durchsichtig, Abstand 1,20 m). In der Hand hält er eine Zahnbürsten-Packung (22 x 6 x 2 cm, hellblaue Pappe, Sichtfenster), in der anderen den Kassenzettel.",
+   "bewegung": "Schon im ersten Bild schiebt er den Fuß vor. Auf 'bezahlt' wedelt er mit dem Zettel, auf 'piept' blinken beide Schranken oben rot, er zuckt zusammen, zieht die Schultern hoch und reißt die Augen auf.",
+   "kamera": "Halbnah, auf 'piept' ein schneller Schub auf sein Gesicht.",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 2,
+     "sekunden": 0.5,
+     "prompt": "receipt waved in the hand"
+    },
+    {
+     "name": "schranke_alarm",
+     "wort": 6,
+     "sekunden": 1.2,
+     "prompt": "shop exit security gate alarm, three short electronic beeps, medium distance",
+     "neu": true
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Daran ist ein Aufkleber auf der Packung schuld.",
+   "ort": "studio",
+   "bild": "Zahnbürsten-Packung von hinten, auf ihr ein weißer quadratischer Aufkleber (4 x 4 cm, abgerundete Ecken) mit aufgedrucktem, unlesbarem Strichmuster.",
+   "bewegung": "Auf 'Daran' dreht sich die Packung von vorn nach hinten. Auf 'Aufkleber' schiebt sich der Aufkleber nah vor die Kamera und eine Ecke wippt.",
+   "kamera": "Von der ganzen Packung in einem Zug auf den Aufkleber.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.5,
+     "prompt": "small box spinning"
+    },
+    {
+     "name": "klebeband",
+     "wort": 3,
+     "sekunden": 0.5,
+     "prompt": "sticker corner flicking"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Darin steckt oft eine flache Metallspirale, ganz ohne Batterie.",
+   "ort": "studio",
+   "bild": "Aufkleber schwebt schräg im Raum und ist in drei Lagen aufgezogen wie ein Sandwich, Abstand je 1,5 cm: oben weißes Papier, in der Mitte die glänzende Spirale aus Aluminium (rechteckig, runde Ecken, acht Windungen, Bahn 1,2 mm, in der Mitte eine Platte 9 x 9 mm), unten durchsichtige Folie, auf deren Rückseite eine zweite gleich große Aluminiumplatte genau unter der ersten sitzt (die beiden Platten sind in s8 zu sehen). Dicken fürs Auge zehnfach vergrößert.",
+   "bewegung": "Auf 'steckt' fahren die Lagen auseinander, auf 'Metallspirale' läuft ein Lichtreflex die Windungen von außen nach innen. Auf 'Batterie' ploppt eine kleine Batterie ins Bild und wird sofort weggeschnippt.",
+   "kamera": "Makro, langsame Drehung um 25 Grad, Spirale füllt 75 Prozent der Breite.",
+   "sfx": [
+    {
+     "name": "klebeband",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "layers peeling apart"
+    },
+    {
+     "name": "schimmer",
+     "wort": 5,
+     "sekunden": 0.7,
+     "prompt": "light running along metal"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 8,
+     "sekunden": 0.3,
+     "prompt": "small object flicked away"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Die Schranken am Ausgang senden Funkwellen.",
+   "ort": "studio",
+   "bild": "Die zwei Schranken frei im Raum, die linke in der vorderen Hälfte aufgeschnitten: im Rahmen eine dicke kupferfarbene Drahtschleife (1,5 cm stark).",
+   "bewegung": "Auf 'Schranken' leuchtet die Kupferschleife auf. Auf 'Funkwellen' laufen leuchtend hellblaue, gebogene Wellenflächen von links nach rechts durch den Zwischenraum, eine nach der anderen.",
+   "kamera": "Leicht von oben, langsamer Schub zwischen die Schranken.",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "electric coil humming on"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "soft pulsing energy waves"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Kommt die Spirale dazwischen, funkt sie zurück.",
+   "ort": "studio",
+   "bild": "Gleiche Schranken, dazwischen schwebt die nackte Spirale, fünffach vergrößert (20 cm).",
+   "bewegung": "Auf 'Kommt' gleitet die Spirale von vorn in die Wellen. Auf 'funkt' leuchtet sie im Takt der Wellen orange auf und sendet eigene kleine orange Ringe nach rechts aus. Ohne Welle bleibt sie dunkel.",
+   "kamera": "Halbnah, Kamera folgt der Spirale in den Zwischenraum.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.5,
+     "prompt": "object gliding in"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 4,
+     "sekunden": 0.9,
+     "prompt": "resonating high metallic ringing"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Das merkt die Schranke und schlägt Alarm.",
+   "ort": "studio",
+   "bild": "Rechte Schranke von schräg vorn, nah am oberen Ende mit einer runden roten Lampe (6 cm).",
+   "bewegung": "Auf 'merkt' treffen die orangen Ringe auf den Rahmen, der kurz orange aufglüht. Auf 'Alarm' springt die Lampe auf Rot und blinkt dreimal, der Rahmen vibriert.",
+   "kamera": "Fahrt mit den Ringen nach oben zur Lampe.",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "small electric pickup"
+    },
+    {
+     "name": "schranke_alarm",
+     "wort": 6,
+     "sekunden": 1.0,
+     "prompt": "shop exit security gate alarm, three short electronic beeps",
+     "neu": true
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "An der Kasse kriegt der Aufkleber einen starken Impuls.",
+   "ort": "heller Kassentisch, einfacher Hintergrund",
+   "bild": "Kassentisch mit flacher grauer Platte (25 x 25 x 2 cm). Nur Lenas Hände sind zu sehen, sie hält die Zahnbürsten-Packung mit dem Aufkleber nach unten.",
+   "bewegung": "Auf 'Kasse' zieht sie die Packung über den Scanner, auf 'starken' steigen dicke, dunklere blaue Wellen aus der Platte und heben sich deutlich höher als die Wellen der Schranke.",
+   "kamera": "Seitlich auf Tischhöhe, langsamer Schub auf die Platte.",
+   "sfx": [
+    {
+     "name": "kasse_piep",
+     "wort": 2,
+     "sekunden": 0.5,
+     "prompt": "single checkout scanner beep"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 7,
+     "sekunden": 0.9,
+     "prompt": "strong low energy pulse"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Der legt die Spirale lahm, der Aufkleber bleibt stumm.",
+   "ort": "studio",
+   "bild": "Querschnitt durch die Mittelplatte der Spirale: zwei Metallschichten, dazwischen eine dünne durchsichtige Folie (stark vergrößert, 12 cm breit im Bild).",
+   "bewegung": "Auf 'lahm' trifft ein blauer Puls, zwischen den Metallschichten blitzt ein winziger Funke und die Folie bekommt einen dunklen Punkt. Auf 'stumm' erlischt das orange Leuchten der ganzen Spirale, neue Wellen laufen wirkungslos hindurch. Nur als Kassentechnik zeigen, keine Handgriffe.",
+   "kamera": "Makro auf die Schichten, dann kurzer Zug zurück auf die ganze Spirale.",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "tiny electric zap"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 8,
+     "sekunden": 0.3,
+     "prompt": "soft dull power down"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Klappt das nicht, funkt er weiter.",
+   "ort": "heller Kassentisch, einfacher Hintergrund",
+   "bild": "Packung auf dem Kassentisch von schräg oben, der Aufkleber zeigt nach oben statt zur Platte.",
+   "bewegung": "Auf 'Klappt' huscht die Packung zu schnell am Rand der grauen Platte vorbei, die blauen Wellen verfehlen sie. Auf 'funkt' laufen schwache hellblaue Wellen durchs Bild, und bei jeder glüht die Spirale unter dem weißen Papier orange auf, wie ein Herzschlag.",
+   "kamera": "Kamera folgt der Packung, Ende nah auf dem pulsierenden Aufkleber.",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 0,
+     "sekunden": 0.5,
+     "prompt": "cardboard box sliding quickly"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 3,
+     "sekunden": 0.3,
+     "prompt": "soft heartbeat thump"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Er weiß ja nicht, dass du bezahlt hast.",
+   "ort": "studio",
+   "bild": "Der Aufkleber steht aufrecht wie eine kleine Figur auf dem Boden, orange pulsierend. Vor ihm der Kassenzettel (8 x 20 cm, nur Linien und unten 'Summe 1,99 €').",
+   "bewegung": "Auf 'weiß' neigt sich der Aufkleber zum Zettel, auf 'nicht' schüttelt er sich zweimal hin und her. Auf 'bezahlt' weht der Zettel an ihm vorbei aus dem Bild.",
+   "kamera": "Nah auf Bodenhöhe, leichte Fahrt nach rechts.",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "paper receipt fluttering"
+    },
+    {
+     "name": "gummi_spannen",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "small rubbery wobble"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Und du stehst da wie ein Dieb. Wegen einer Zahnbürste.",
+   "ort": "heller Ladenausgang: zwei Schranken, Glastür, helle Wand",
+   "bild": "Gleicher Ausschnitt wie s1: Jonas zwischen den blinkenden Schranken, vorn rechts am Bildrand Lena als Kassiererin.",
+   "bewegung": "Auf 'Dieb' dreht Lena den Kopf und hebt eine Augenbraue, Jonas hebt langsam beide Hände. Auf 'Zahnbürste' hält er die Packung hoch und grinst gequält, die Lampen blinken weiter wie im ersten Bild.",
+   "kamera": "Erst beide im Bild, dann Schub auf Packung und Gesicht wie in s1.",
+   "sfx": [
+    {
+     "name": "schranke_alarm",
+     "wort": 6,
+     "sekunden": 1.2,
+     "prompt": "shop exit security gate alarm, three short electronic beeps",
+     "neu": true
+    },
+    {
+     "name": "quietschen",
+     "wort": 9,
+     "sekunden": 0.3,
+     "prompt": "tiny embarrassed squeak"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Zwei Schranken: 1,60 m hoch, 45 cm breit, 5 cm dick, weißer Rahmen mit runden Ecken, innen durchsichtige Platte, rote Lampe 6 cm oben, kupferfarbene Drahtschleife im Rahmen; eine davon halbierbar. Abstand 1,20 m",
+  "Aufkleber 4 x 4 cm in drei Lagen (Papier, Aluminiumspirale mit acht Windungen und Mittelplatte 9 x 9 mm, Folie), Dicken überhöht; Zustände: ruhig, orange leuchtend, tot; dazu Schichtschnitt der Mittelplatte",
+  "Zahnbürsten-Packung 22 x 6 x 2 cm, hellblau, Sichtfenster, ohne Marke; Kassenzettel 8 x 20 cm",
+  "Kassentisch mit Scannerfenster und grauer Platte 25 x 25 x 2 cm",
+  "Wellen: hellblaue gebogene Flächen als Instanzen (Schranke), dunklere blaue (Kasse), kleine orange Ringe (Antwort der Spirale); kleine Batterie",
+  "Menschen: jonas (Kunde), lena (Kassiererin, sonst nur Hände)"
+ ],
+ "offene_punkte": [
+  "Stand 25.12.2026: Die Seiten selbst ließen sich aus der Cloud nicht öffnen (Netzsperre). Alle Belege stammen aus den Textauszügen der Websuche; Zitate mit dem Zusatz (sinngemäß) sind keine wörtlichen Übernahmen.",
+  "Gezeigt wird das Funketikett mit Spirale. Es gibt auch andere Bauarten mit Metallstreifen, deshalb 'oft'.",
+  "Keine Einstellung zeigt, wie man Sicherungen entfernt oder umgeht; s8 zeigt nur, was die Kasse macht.",
+  "'Funkt zurück' ist vereinfacht: Das Etikett hat keinen Sender, es schwingt im Feld der Schranke mit und strahlt dabei ein schwaches Signal ab. Das Glühen in s9 und s10 ist nur ein Zeichen für 'noch aktiv'.",
+  "Gegengeprüft am 25.12.2026 durch zweite Websuche (nur Textauszüge, Seiten in der Cloud nicht abrufbar)."
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "slug": "drucker-tinte",
+ "kanal": "goat",
+ "title": "Warum Druckertinte so teuer ist",
+ "question": "Warum kostet neue Tinte fast so viel wie der Drucker?",
+ "description": "Der Drucker ist oft der günstige Köder, verdient wird an Patronen mit manchmal nur vier Millilitern Tinte. Keine Anlageberatung.",
+ "hashtags": [
+  "#Drucker",
+  "#Geld",
+  "#Technik",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "Druckertinte teuer",
+  "Druckerpatrone",
+  "Tintenpatrone aufgeschnitten",
+  "Literpreis Tinte",
+  "Geschäftsmodell",
+  "Drucker Fakten",
+  "3D Animation"
+ ],
+ "first_comment": "Mein Drucker wollte schon Farbe, als ich nur einen schwarzen Brief brauchte. Was war das Frechste, das dein Drucker je verlangt hat? Wenn du dich wiedererkennst, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Vier Milliliter!",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "ทำไมหมึกเครื่องพิมพ์ ถึงแพงกว่าเครื่องพิมพ์ทั้งเครื่อง? 🤔",
+   "views": 3123265,
+   "url": "https://www.youtube.com/watch?v=OVJ0dEPpYyM"
+  },
+  {
+   "title": "HP Blocks Printer Ink",
+   "views": 4527074,
+   "url": "https://www.youtube.com/watch?v=0eg8ZAk5qHA"
+  },
+  {
+   "title": "Por que a tinta de impressora é tão cara?",
+   "views": 1136732,
+   "url": "https://www.youtube.com/watch?v=2TAW_rsMuRo"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Manche Geräte drucken gar nicht mehr, sobald eine Farbe als leer gilt.",
+   "url": "https://www.druckerchannel.de/artikel.php?ID=5207&t=hp_einzelpatronenmodus",
+   "zitat": "Geräte mit Piezo-Druckkopf verweigern den Druck, sobald nur einer der Tintenbehälter als leer gilt (sinngemäß)."
+  },
+  {
+   "aussage": "Ein Satz Originalpatronen kann mehr kosten als der Drucker.",
+   "url": "https://www.computerwoche.de/article/2605555/spartipps-fuer-tintendrucker.html",
+   "zitat": "Die Kosten für einen Satz neuer Patronen (beispielsweise um die 60 Euro) übersteigen schnell den Kaufpreis eines Druckers."
+  },
+  {
+   "aussage": "Im Inneren vieler Patronen sitzt ein Schwamm mit Tinte.",
+   "url": "https://ij.manual.canon/ij/webmanual/Manual/All/MG7700%20series/DE/BG/bg-tips1000.html",
+   "zitat": "Das Innere besteht aus einem Teil mit Tinte und einem Schwamm, der Tinte aufgesaugt hat (sinngemäß)."
+  },
+  {
+   "aussage": "Es gibt schwarze Standardpatronen mit nur vier Millilitern Tinte.",
+   "url": "https://www.expert-technomarkt.de/Tinte-und-Toner/HP-Nr.304-Druckerpatronen-Schwarz-4-ml-120-Seiten.18220253246.html",
+   "zitat": "HP Nr.304 Druckerpatronen Schwarz 4 ml 120 Seiten"
+  },
+  {
+   "aussage": "Diese Patrone kostete im August 2026 etwa 14,50 bis 21 Euro, das sind rund 3.600 bis 5.200 Euro je Liter.",
+   "url": "https://www.billiger.de/products/831187684-hp-304-schwarz",
+   "zitat": "14,50 € (günstigstes gefundenes Angebot ohne Versand; Literpreis selbst gerechnet: 14,50 : 0,004 = 3.625)"
+  },
+  {
+   "aussage": "Auch ein älterer Test kam auf über tausend Euro je Liter.",
+   "url": "https://www.macwelt.de/article/947785/der-tinten-nepp-test-ein-drittel-bleibt-in-der-patrone.html",
+   "zitat": "Eine schwarze Kartusche enthält etwa 8 Milliliter Tinte und kostet im Schnitt 10 Euro."
+  },
+  {
+   "aussage": "Drucker werden oft sehr billig oder unter Herstellungskosten verkauft.",
+   "url": "https://www.schieb.de/723824/warum-ist-drucker-tinte-eigentlich-immer-so-teuer",
+   "zitat": "Oft deckt der Verkaufspreis nicht einmal die Produktionskosten des Herstellers."
+  },
+  {
+   "aussage": "Verdient wird an der Tinte.",
+   "url": "https://www.techbook.de/pc-mac/hardware/druckerpatronen-so-viel-kosten",
+   "zitat": "Dafür kassieren sie im Nachhinein bei den Tinten und anderen Verbrauchsmaterialien"
+  },
+  {
+   "aussage": "Hersteller können fremde Tinte aussperren; geprüft wird der Chip auf der Patrone.",
+   "url": "https://www.test.de/Druckertinte-Updates-sperren-Fremdtinte-aus-5738739-0/",
+   "zitat": "Anbieter nutzen Software-Updates, um ihre Drucker für Fremdtinte zu sperren."
+  },
+  {
+   "aussage": "Druckerhardware wird oft mit Verlust verkauft (Chef eines großen Herstellers, 2024).",
+   "url": "https://petapixel.com/2024/01/24/hps-ceo-says-if-you-dont-use-their-printer-ink-youre-a-bad-investment/",
+   "zitat": "HP loses money on the hardware but makes that money back on supplies (sinngemäß)"
+  },
+  {
+   "aussage": "Eine Patrone mit vier Millilitern für 21,19 Euro wird im Handel mit rund 5.300 Euro je Liter ausgezeichnet.",
+   "url": "https://www.alternate.de/PC-Zubehör/Drucker/HP-Drucker/HP-304-Patronen?listing=0",
+   "zitat": "€ 5.297,50 / 1 l (Händlerliste, Zuordnung zum genauen Modell im Auszug nicht eindeutig; 21,19 : 0,004 = 5.297,50)"
+  },
+  {
+   "aussage": "Auch andere Hersteller füllen wenig ein: Vierersatz mit 3,4 ml Schwarz und je 2,4 ml Farbe.",
+   "url": "https://www.testberichte.de/elektronik/epson-tinten-c13t10g64010.html",
+   "zitat": "1 x 3,4 ml Schwarz plus 3 x 2,4 ml Farbe (sinngemäß)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du willst nur Schwarz drucken, der Drucker will Blau.",
+   "ort": "helles kleines Arbeitszimmer: Tisch, helle Wand",
+   "bild": "Karim steht hinter dem Tisch, vor ihm ein weißer Tintendrucker (45 x 35 x 16 cm, runde Kanten, ohne Marke). Aus dem Schlitz ragt halb ein Blatt mit schwarzen Textzeilen.",
+   "bewegung": "Ab dem ersten Bild rattert das Blatt ruckweise heraus. Auf 'Schwarz' bleibt es stecken. Auf 'Blau' springt die kleine Anzeige am Drucker auf ein blaues Tropfensymbol und blinkt. Karim beugt sich vor, Augen groß.",
+   "kamera": "Beginn nah auf den Papierschlitz, auf 'Blau' Schwenk zur Anzeige.",
+   "sfx": [
+    {
+     "name": "drucker_rattert",
+     "wort": 1,
+     "sekunden": 1.4,
+     "prompt": "inkjet printer printing a page then jamming to a stop, close, dry",
+     "neu": true
+    },
+    {
+     "name": "taste_klick",
+     "wort": 8,
+     "sekunden": 0.2,
+     "prompt": "small device error click"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Ein Satz Patronen kostet manchmal mehr als der Drucker.",
+   "ort": "studio",
+   "bild": "Einfache Balkenwaage (60 cm breit, weiß). Links der weiße Drucker, rechts eine leere Schale.",
+   "bewegung": "Auf 'Patronen' fallen vier Patronen (Schwarz, Blau, Rot, Gelb; je 4 x 3,5 x 7 cm) nacheinander in die rechte Schale, jede mit einem kleinen Stapel vereinfachter Münzen. Auf 'mehr' kippt die Waage nach rechts, der Drucker schwebt hoch.",
+   "kamera": "Frontal, leichter Schub, Ruck beim Kippen.",
+   "sfx": [
+    {
+     "name": "muenzen_kasse",
+     "wort": 2,
+     "sekunden": 0.9,
+     "prompt": "coins and small boxes dropping on a scale"
+    },
+    {
+     "name": "quietschen",
+     "wort": 5,
+     "sekunden": 0.5,
+     "prompt": "scale beam tipping"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Innen steckt viel Plastik, ein dicker Schwamm",
+   "ort": "studio",
+   "bild": "Schwarze Patrone groß im Bild (4 cm breit, 3,5 cm tief, 7 cm hoch). Schnittebene senkrecht durch die Mitte, vordere Hälfte weg: Wand 2 mm dick, dahinter ein grober grauer Schwamm, der fast den ganzen Raum füllt, ganz unten eine schmale Düsenplatte, hinten ein Streifen goldener Kontakte.",
+   "bewegung": "Auf 'Innen' gleitet eine helle Schnittlinie herunter und die vordere Hälfte klappt weg. Auf 'Schwamm' drückt sich der Schwamm kurz zusammen und quillt wieder auf.",
+   "kamera": "Makro, Patrone füllt 75 Prozent der Breite, langsame Drehung.",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 0,
+     "sekunden": 0.3,
+     "prompt": "plastic shell snapping open"
+    },
+    {
+     "name": "matsch_weich",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "wet sponge squeezed"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "und manchmal nur vier Milliliter Tinte, nicht mal ein Teelöffel.",
+   "ort": "studio",
+   "bild": "Aufgeschnittene Patrone oben, darunter ein silberner Teelöffel (5 ml) waagerecht.",
+   "bewegung": "Auf 'Milliliter' wringt sich der Schwamm wie von selbst aus, schwarze Tinte läuft in einem dünnen Faden in den Löffel. Auf 'Teelöffel' ist der Löffel nicht ganz voll, der letzte Tropfen fällt, nichts kommt mehr.",
+   "kamera": "Fahrt mit dem Tintenfaden nach unten, Ende nah auf dem Löffel.",
+   "sfx": [
+    {
+     "name": "nass_gleiten",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "thin ink stream pouring"
+    },
+    {
+     "name": "wassertropfen",
+     "wort": 9,
+     "sekunden": 0.5,
+     "prompt": "last single drip"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Hochgerechnet kostet ein Liter mehrere tausend Euro.",
+   "ort": "studio",
+   "bild": "Durchsichtiger Messbecher (1 Liter, 18 cm hoch, Striche ohne Zahlen). Am Boden nur die winzige schwarze Pfütze aus dem Löffel. Daneben der weiße Drucker, klein.",
+   "bewegung": "Auf 'Hochgerechnet' füllt sich der Becher im Zeitraffer bis zum Rand schwarz. Auf 'tausend' wächst neben ihm ein Turm aus vereinfachten Münzen, höher als Becher und Drucker, und schwankt.",
+   "kamera": "Kamera steigt mit dem Münzturm.",
+   "sfx": [
+    {
+     "name": "einschenken",
+     "wort": 0,
+     "sekunden": 1.0,
+     "prompt": "liquid filling a jug quickly"
+    },
+    {
+     "name": "muenzen_kasse",
+     "wort": 5,
+     "sekunden": 1.0,
+     "prompt": "large pile of coins stacking"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Der Trick: Der Drucker ist der Köder.",
+   "ort": "studio",
+   "bild": "Der weiße Drucker hängt an einem großen silbernen Angelhaken (25 cm) an einer Schnur vor hellblauem Hintergrund.",
+   "bewegung": "Auf 'Trick' senkt sich der Haken mit dem Drucker von oben ins Bild und pendelt. Auf 'Köder' schnappt Karims Hand von unten nach dem Drucker, der Haken ruckt an.",
+   "kamera": "Frontal, leichtes Mitpendeln.",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "fishing reel unwinding"
+    },
+    {
+     "name": "gummi_spannen",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "fishing line snapping taut"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Er wird oft billig verkauft, manchmal mit Verlust.",
+   "ort": "einfaches helles Regalbrett",
+   "bild": "Drucker auf einem Regalbrett, daran ein weißes Schild '49 €' (12 x 8 cm, erfundener Beispielpreis).",
+   "bewegung": "Auf 'billig' klappt das Schild von '79 €' auf '49 €'. Auf 'Verlust' öffnet sich hinten am Drucker eine Klappe und ein paar Münzen kullern heraus und vom Brett.",
+   "kamera": "Halbnah, kleine Fahrt nach rechts um den Drucker herum.",
+   "sfx": [
+    {
+     "name": "papier_schwer",
+     "wort": 3,
+     "sekunden": 0.5,
+     "prompt": "price tag flipping"
+    },
+    {
+     "name": "muenze",
+     "wort": 7,
+     "sekunden": 0.8,
+     "prompt": "coins rolling off a shelf"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Verdient wird danach, Patrone für Patrone.",
+   "ort": "studio",
+   "bild": "Schmales Förderband (15 cm breit). Der Drucker steht rechts, seine Klappe ist offen wie ein Maul.",
+   "bewegung": "Auf 'danach' fährt das Band los. Bei jedem 'Patrone' verschwindet eine farbige Patrone in der Klappe, sie schnappt zu, und auf der anderen Seite fällt eine Münze in ein Glas.",
+   "kamera": "Seitlich, Fahrt mit dem Band.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 2,
+     "sekunden": 0.9,
+     "prompt": "small conveyor clicking"
+    },
+    {
+     "name": "muenze",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "coin dropped in a glass jar"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Und ein Chip kann Fremdtinte aussperren.",
+   "ort": "studio",
+   "bild": "Nah: Rückseite einer weißen Patrone ohne Farbe, darauf ein grüner Chip (12 x 8 mm) mit goldenen Kontakten. Dahinter der offene Patronenschacht mit goldenen Federstiften.",
+   "bewegung": "Auf 'Chip' leuchten die Kontakte auf. Auf 'Fremdtinte' gleitet die Patrone in den Schacht, die Stifte tasten sie ab. Auf 'aussperren' leuchtet der Schacht rot und schiebt sie wieder heraus.",
+   "kamera": "Makro, Kamera fährt mit der Patrone hinein und wieder zurück.",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "tiny electronic contact zap"
+    },
+    {
+     "name": "riegel",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "latch rejecting and ejecting"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Manche Geräte streiken, sobald eine Farbe leer ist.",
+   "ort": "studio",
+   "bild": "Drucker aufgeschnitten (vordere Wand weg): Ein Schlitten auf einer Metallstange trägt vier Patronen nebeneinander in durchsichtigen Gehäusen: Schwarz voll, Rot voll, Gelb fast leer, Blau leer.",
+   "bewegung": "Der Schlitten fährt mit den Patronen hin und her über das Blatt. Auf 'streiken' bleibt er mit einem Ruck stehen, die Tinte schwappt. Auf 'eine' blinkt die leere blaue Patrone, die anderen wippen beleidigt. Das fast leere Gelb bereitet den Witz vor.",
+   "kamera": "Innenansicht, Kamera folgt dem Schlitten, harter Halt.",
+   "sfx": [
+    {
+     "name": "drucker_rattert",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "inkjet printer printing a page then jamming to a stop",
+     "neu": true
+    },
+    {
+     "name": "metall_bremse",
+     "wort": 2,
+     "sekunden": 0.5,
+     "prompt": "carriage stops abruptly"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Du kaufst also Blau. Jetzt fehlt Gelb.",
+   "ort": "helles kleines Arbeitszimmer: Tisch, helle Wand",
+   "bild": "Gleicher Ausschnitt wie s1: Karim am Tisch, das Blatt steckt noch immer halb im Schlitz. In der Hand hält er stolz eine blaue Patrone.",
+   "bewegung": "Auf 'Blau' drückt er sie hinein, das Blatt rattert zwei Zentimeter weiter und stoppt. Auf 'Gelb' springt die Anzeige auf ein gelbes Tropfensymbol und blinkt. Karim legt die Stirn auf den Drucker.",
+   "kamera": "Wie s1: nah auf Schlitz und Anzeige, dann kurzer Zug zurück auf Karim.",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 3,
+     "sekunden": 0.2,
+     "prompt": "cartridge clicks in"
+    },
+    {
+     "name": "taste_klick",
+     "wort": 6,
+     "sekunden": 0.2,
+     "prompt": "small device error click"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 6,
+     "sekunden": 0.3,
+     "prompt": "forehead thumps on plastic"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Tintendrucker: einfaches weißes Gehäuse 45 x 35 x 16 cm, runde Kanten 2 cm, Papierschlitz vorn, kleine farbige Anzeige 6 x 4 cm (nur Tropfensymbol), Klappe oben, ohne Marke; Fassung mit abnehmbarer Vorderwand, innen Metallstange, Schlitten, der vier Patronen trägt",
+  "Patrone 4 x 3,5 x 7 cm, Wand 2 mm, vier Farben und eine weiße ohne Farbe; Detailfassung halbiert mit porigem Schwamm, Düsenplatte unten, goldenen Kontakten hinten; weiße Patrone mit Chip 12 x 8 mm mit goldenen Kontakten",
+  "Blatt A4 mit schwarzen Zeilen als Striche (kein lesbarer Text), Teelöffel, Tintenfaden und Pfütze schwarz, Messbecher 1 Liter",
+  "Balkenwaage 60 cm, vereinfachte Münzen als Instanzen (Stapel und Turm), Glas, Förderband 15 cm breit, Angelhaken 25 cm mit Schnur, Regalbrett mit Klappschild '79 €' und '49 €'",
+  "Mensch: karim"
+ ],
+ "offene_punkte": [
+  "Stand 25.12.2026: Die Seiten selbst ließen sich aus der Cloud nicht öffnen (Netzsperre). Alle Belege stammen aus den Textauszügen der Websuche; Zitate mit dem Zusatz (sinngemäß) sind keine wörtlichen Übernahmen.",
+  "Vier Milliliter gilt für eine verbreitete schwarze Standardpatrone; andere enthalten mehr, deshalb 'manchmal'. 'Mehrere tausend Euro' ist daraus selbst gerechnet (3.625 bis rund 5.250 Euro je Liter, Preise von August 2026).",
+  "Verkauf mit Verlust ist durch einen Bericht von 2024 aktuell belegt. Der Vergleich Patronensatz gegen Drucker stützt sich auf ältere Fachartikel und stimmt nicht für jedes Gerät; deshalb 'manchmal'.",
+  "Der Satz über den Chip: In den Quellen steht vor allem ein großer Hersteller. Im Film und in der Beschreibung keine Marke nennen.",
+  "49 und 79 Euro sind erfundene Beispielpreise.",
+  "Gegengeprüft am 25.12.2026 durch zweite Websuche (nur Textauszüge, Seiten in der Cloud nicht abrufbar)."
+ ]
+}

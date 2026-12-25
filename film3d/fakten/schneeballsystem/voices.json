@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Wirb",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "nur",
+    "start": 0.36,
+    "end": 0.56
+   },
+   {
+    "text": "sechs",
+    "start": 0.64,
+    "end": 0.88
+   },
+   {
+    "text": "Leute,",
+    "start": 0.96,
+    "end": 1.52
+   },
+   {
+    "text": "sagt",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "er,",
+    "start": 1.92,
+    "end": 2.32
+   },
+   {
+    "text": "dann",
+    "start": 2.36,
+    "end": 2.56
+   },
+   {
+    "text": "wirst",
+    "start": 2.64,
+    "end": 2.8
+   },
+   {
+    "text": "du",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "reich.",
+    "start": 3.04,
+    "end": 3.84
+   },
+   {
+    "text": "Die",
+    "start": 3.92,
+    "end": 4
+   },
+   {
+    "text": "sechs",
+    "start": 4.08,
+    "end": 4.4
+   },
+   {
+    "text": "werben",
+    "start": 4.48,
+    "end": 4.72
+   },
+   {
+    "text": "wieder",
+    "start": 4.8,
+    "end": 5.04
+   },
+   {
+    "text": "je",
+    "start": 5.12,
+    "end": 5.28
+   },
+   {
+    "text": "sechs,",
+    "start": 5.36,
+    "end": 5.84
+   },
+   {
+    "text": "und",
+    "start": 5.92,
+    "end": 6
+   },
+   {
+    "text": "so",
+    "start": 6.08,
+    "end": 6.16
+   },
+   {
+    "text": "weiter.",
+    "start": 6.24,
+    "end": 6.8
+   },
+   {
+    "text": "Alle",
+    "start": 7.04,
+    "end": 7.2
+   },
+   {
+    "text": "zahlen",
+    "start": 7.36,
+    "end": 7.68
+   },
+   {
+    "text": "ein,",
+    "start": 7.84,
+    "end": 8.08
+   },
+   {
+    "text": "und",
+    "start": 8.16,
+    "end": 8.24
+   },
+   {
+    "text": "das",
+    "start": 8.32,
+    "end": 8.4
+   },
+   {
+    "text": "Geld",
+    "start": 8.48,
+    "end": 8.72
+   },
+   {
+    "text": "wandert",
+    "start": 8.8,
+    "end": 9.12
+   },
+   {
+    "text": "nach",
+    "start": 9.173,
+    "end": 9.28
+   },
+   {
+    "text": "oben.",
+    "start": 9.36,
+    "end": 10.08
+   },
+   {
+    "text": "Runde",
+    "start": 10.12,
+    "end": 10.4
+   },
+   {
+    "text": "fünf",
+    "start": 10.48,
+    "end": 10.8
+   },
+   {
+    "text": "braucht",
+    "start": 10.88,
+    "end": 11.12
+   },
+   {
+    "text": "schon",
+    "start": 11.16,
+    "end": 11.36
+   },
+   {
+    "text": "fast",
+    "start": 11.52,
+    "end": 11.68
+   },
+   {
+    "text": "achttausend",
+    "start": 11.76,
+    "end": 12.48
+   },
+   {
+    "text": "Neue,",
+    "start": 12.56,
+    "end": 13.2
+   },
+   {
+    "text": "Runde",
+    "start": 13.24,
+    "end": 13.52
+   },
+   {
+    "text": "zehn",
+    "start": 13.6,
+    "end": 13.92
+   },
+   {
+    "text": "über",
+    "start": 14.08,
+    "end": 14.32
+   },
+   {
+    "text": "sechzig",
+    "start": 14.4,
+    "end": 14.8
+   },
+   {
+    "text": "Millionen,",
+    "start": 14.88,
+    "end": 15.84
+   },
+   {
+    "text": "Runde",
+    "start": 15.88,
+    "end": 16.16
+   },
+   {
+    "text": "dreizehn",
+    "start": 16.24,
+    "end": 16.64
+   },
+   {
+    "text": "über",
+    "start": 16.88,
+    "end": 17.2
+   },
+   {
+    "text": "dreizehn",
+    "start": 17.28,
+    "end": 17.76
+   },
+   {
+    "text": "Milliarden.",
+    "start": 17.84,
+    "end": 19.04
+   },
+   {
+    "text": "Auf",
+    "start": 19.12,
+    "end": 19.2
+   },
+   {
+    "text": "der",
+    "start": 19.28,
+    "end": 19.36
+   },
+   {
+    "text": "Erde",
+    "start": 19.44,
+    "end": 19.68
+   },
+   {
+    "text": "leben",
+    "start": 19.76,
+    "end": 20
+   },
+   {
+    "text": "aber",
+    "start": 20.08,
+    "end": 20.16
+   },
+   {
+    "text": "nur",
+    "start": 20.24,
+    "end": 20.4
+   },
+   {
+    "text": "gut",
+    "start": 20.44,
+    "end": 20.72
+   },
+   {
+    "text": "acht",
+    "start": 20.84,
+    "end": 20.96
+   },
+   {
+    "text": "Milliarden",
+    "start": 21.04,
+    "end": 21.44
+   },
+   {
+    "text": "Menschen.",
+    "start": 21.52,
+    "end": 22.32
+   },
+   {
+    "text": "Spätestens",
+    "start": 22.4,
+    "end": 23.04
+   },
+   {
+    "text": "dann",
+    "start": 23.12,
+    "end": 23.28
+   },
+   {
+    "text": "kommt",
+    "start": 23.36,
+    "end": 23.6
+   },
+   {
+    "text": "niemand",
+    "start": 23.68,
+    "end": 24
+   },
+   {
+    "text": "mehr",
+    "start": 24.053,
+    "end": 24.16
+   },
+   {
+    "text": "nach,",
+    "start": 24.2,
+    "end": 24.64
+   },
+   {
+    "text": "und",
+    "start": 24.76,
+    "end": 24.88
+   },
+   {
+    "text": "alles",
+    "start": 24.96,
+    "end": 25.2
+   },
+   {
+    "text": "kracht",
+    "start": 25.28,
+    "end": 25.52
+   },
+   {
+    "text": "zusammen.",
+    "start": 25.56,
+    "end": 26.4
+   },
+   {
+    "text": "Die",
+    "start": 26.48,
+    "end": 26.56
+   },
+   {
+    "text": "letzte",
+    "start": 26.64,
+    "end": 26.88
+   },
+   {
+    "text": "Runde",
+    "start": 26.96,
+    "end": 27.2
+   },
+   {
+    "text": "ist",
+    "start": 27.28,
+    "end": 27.36
+   },
+   {
+    "text": "die",
+    "start": 27.44,
+    "end": 27.52
+   },
+   {
+    "text": "größte",
+    "start": 27.6,
+    "end": 28.08
+   },
+   {
+    "text": "und",
+    "start": 28.32,
+    "end": 28.48
+   },
+   {
+    "text": "geht",
+    "start": 28.56,
+    "end": 28.72
+   },
+   {
+    "text": "leer",
+    "start": 28.8,
+    "end": 29.04
+   },
+   {
+    "text": "aus.",
+    "start": 29.24,
+    "end": 29.84
+   },
+   {
+    "text": "In",
+    "start": 29.92,
+    "end": 30
+   },
+   {
+    "text": "Deutschland",
+    "start": 30.04,
+    "end": 30.56
+   },
+   {
+    "text": "ist",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "das",
+    "start": 30.8,
+    "end": 30.88
+   },
+   {
+    "text": "verboten.",
+    "start": 30.96,
+    "end": 31.84
+   },
+   {
+    "text": "Und",
+    "start": 31.96,
+    "end": 32.08
+   },
+   {
+    "text": "er?",
+    "start": 32.2,
+    "end": 32.4
+   },
+   {
+    "text": "Sucht",
+    "start": 32.8,
+    "end": 33.04
+   },
+   {
+    "text": "jetzt",
+    "start": 33.12,
+    "end": 33.36
+   },
+   {
+    "text": "Außerirdische.",
+    "start": 33.44,
+    "end": 34.24
+   },
+   {
+    "text": "Nur",
+    "start": 34.64,
+    "end": 34.8
+   },
+   {
+    "text": "sechs",
+    "start": 34.88,
+    "end": 35.12
+   },
+   {
+    "text": "Stück.",
+    "start": 35.16,
+    "end": 35.76
+   }
+  ]
+ }
+]

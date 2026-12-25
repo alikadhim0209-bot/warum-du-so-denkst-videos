@@ -17,3 +17,23 @@
 - Menschen (`mensch(...)`, `docs/API_motion.md`) reagieren deutlich: übertriebene Miene, große Geste. Für aufgeschnittene Köpfe und Körper eigene, glatte Modelle bauen (Profil als Fläche mit Dicke), nicht die Personen zerschneiden. Gesichter brauchen `gesichtslicht(eyes(h))`. Hände, die etwas halten: `lib/props_hand.py` oder die Person nah.
 - Letztes Bild passt an das erste (Schleife), der Witz sitzt im Bild.
 - Nichts Blutiges, keine Marken, keine Schrift im Bild außer wo sie zum Ding gehört (dann Deutsch und fehlerfrei).
+
+## Was es schon gibt (anschauen, übernehmen, nicht neu erfinden)
+Teile aus fertigen Filmen in die eigene `film.py` kopieren oder importieren; fremde Dateien nicht ändern. Die Kontaktbögen `fakten/fertig/*.jpg` zeigen, wie gut es aussehen soll.
+- **Aufgeschnittener Kopf** mit Gehirn, Nase, Gaumen, Zunge, Hals, Nerven: `fakten/hirnfrost/kopf.py` (Netze über scikit-image) und `kopfschnitt`, `augen`, `nerv`, `bahn`, `impuls` in `hirnfrost/film.py`. Kinderkopf, Luftröhre, Lunge: `kappe-mit-loch/film.py`.
+- **Haut-Blockschnitt**, Blutgefäße, Blutzellen, Haare in der Haut: `muecke-sechs-nadeln/film.py` (`haut_mat`, `xgitter`, `kanal`, `blutstrom`), `hirnfrost/film.py` (`ader`, `zellstrom`, `block3`).
+- **Hände groß im Bild**, Glashaut mit Knochen: `finger-knacken/film.py` (`haende_paar`, `glashand`, `skelett`), Hand am Ding: `airbag…/film.py` (`hand_auf`), `schluessel-schloss/film.py` (`hand_am_schluessel`), `lib/props_hand.py`.
+- **Körper als Glashülle** mit Organen: `kaugummi-verschluckt/film.py` (`huelle`, `rumpf`, `magen`), `kappe-mit-loch/film.py` (`geist`, `lungen`).
+- **Mechanik**: Federn, Schrauben, Rohre, Netze, Funken: `aufzug-seil-reisst/film.py`; Kabel, Zünder, Stoffsimulation, Auto, Puppe, Uhr: `airbag…/film.py`; Schnittmodelle mit Dicke: `schluessel-schloss/film.py`.
+- **Flüssigkeit, Tropfen, Dampf, Splitter, Feuer**: `sprinkler-glasroehrchen/film.py`.
+- **Spielsteine als Statistik** (100 Figuren): `hirnfrost/film.py` (`brett`, `figur`).
+- **Geld**: `lib/props_gfx.py` `geldschein(betrag=…)` (frei erfundener Entwurf, erlaubt), `lib/props_dinge.py` `muenze`, `muenzen`, `scheine`, `geldstapel`, `geldbuendel`, `kasse`, `geldboerse`. Nie echte Banknoten oder Münzbilder nachbauen.
+
+## Fehler, die schon passiert sind
+- Augen schließen: `lib/motion.py` schließt sie nur beim Blinzeln. Für geschlossene Augen (Schlaf, langsames Blinzeln) `lider()` aus `muecke-sechs-nadeln/film.py` kopieren und im fertigen mp4 nachsehen, dass sie wirklich zu sind.
+- Sagt der Text eine Handlung einer Person (blinzeln, zucken, schwitzen, lachen), muss man sie im fertigen mp4 sehen. Eigene Einzelbilder an genau dem Wort ansehen.
+- `mensch(..., 'sitzt')`: Sitzhöhe ist z = 0,46 m; Kamera und Möbel an `eyes(h)` ausrichten.
+- Große Gesichter: Haaransatz ohne kahle Stellen, Miene nicht steif (Brauen, Lider, Mund zusammen bewegen, Kopf leicht mit).
+- Die erste Einstellung und Übergänge zwischen zwei Kamerawegen haben gern eine Sekunde Leerlauf: Jede Einstellung beginnt schon in Bewegung.
+- Am Schluss mehrerer Filme stand das untere Bilddrittel leer, weil die Kamera zu weit zurückfuhr: nah bleiben.
+- Bild hinter dem Untertitel nicht zu hell und unruhig.

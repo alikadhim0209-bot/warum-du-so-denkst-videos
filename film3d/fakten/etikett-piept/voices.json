@@ -1,0 +1,443 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "hast",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "bezahlt,",
+    "start": 0.56,
+    "end": 1.28
+   },
+   {
+    "text": "und",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "die",
+    "start": 1.48,
+    "end": 1.52
+   },
+   {
+    "text": "Ladentür",
+    "start": 1.6,
+    "end": 2.16
+   },
+   {
+    "text": "piept",
+    "start": 2.24,
+    "end": 2.48
+   },
+   {
+    "text": "trotzdem.",
+    "start": 2.56,
+    "end": 3.6
+   },
+   {
+    "text": "Daran",
+    "start": 3.64,
+    "end": 3.92
+   },
+   {
+    "text": "ist",
+    "start": 4,
+    "end": 4.08
+   },
+   {
+    "text": "ein",
+    "start": 4.16,
+    "end": 4.24
+   },
+   {
+    "text": "Aufkleber",
+    "start": 4.4,
+    "end": 4.96
+   },
+   {
+    "text": "auf",
+    "start": 5.04,
+    "end": 5.12
+   },
+   {
+    "text": "der",
+    "start": 5.16,
+    "end": 5.2
+   },
+   {
+    "text": "Packung",
+    "start": 5.28,
+    "end": 5.6
+   },
+   {
+    "text": "schuld.",
+    "start": 5.68,
+    "end": 6.32
+   },
+   {
+    "text": "Darin",
+    "start": 6.36,
+    "end": 6.64
+   },
+   {
+    "text": "steckt",
+    "start": 6.72,
+    "end": 6.96
+   },
+   {
+    "text": "oft",
+    "start": 7.08,
+    "end": 7.2
+   },
+   {
+    "text": "eine",
+    "start": 7.28,
+    "end": 7.44
+   },
+   {
+    "text": "flache",
+    "start": 7.48,
+    "end": 7.76
+   },
+   {
+    "text": "Metallspirale,",
+    "start": 7.88,
+    "end": 9.04
+   },
+   {
+    "text": "ganz",
+    "start": 9.147,
+    "end": 9.36
+   },
+   {
+    "text": "ohne",
+    "start": 9.44,
+    "end": 9.6
+   },
+   {
+    "text": "Batterie.",
+    "start": 9.64,
+    "end": 10.48
+   },
+   {
+    "text": "Die",
+    "start": 10.52,
+    "end": 10.56
+   },
+   {
+    "text": "Schranken",
+    "start": 10.64,
+    "end": 11.04
+   },
+   {
+    "text": "am",
+    "start": 11.12,
+    "end": 11.2
+   },
+   {
+    "text": "Ausgang",
+    "start": 11.28,
+    "end": 11.76
+   },
+   {
+    "text": "senden",
+    "start": 11.92,
+    "end": 12.24
+   },
+   {
+    "text": "Funkwellen.",
+    "start": 12.28,
+    "end": 13.12
+   },
+   {
+    "text": "Kommt",
+    "start": 13.28,
+    "end": 13.44
+   },
+   {
+    "text": "die",
+    "start": 13.48,
+    "end": 13.52
+   },
+   {
+    "text": "Spirale",
+    "start": 13.6,
+    "end": 14.08
+   },
+   {
+    "text": "dazwischen,",
+    "start": 14.12,
+    "end": 14.8
+   },
+   {
+    "text": "funkt",
+    "start": 14.84,
+    "end": 15.12
+   },
+   {
+    "text": "sie",
+    "start": 15.2,
+    "end": 15.28
+   },
+   {
+    "text": "zurück.",
+    "start": 15.32,
+    "end": 16
+   },
+   {
+    "text": "Das",
+    "start": 16.08,
+    "end": 16.16
+   },
+   {
+    "text": "merkt",
+    "start": 16.24,
+    "end": 16.48
+   },
+   {
+    "text": "die",
+    "start": 16.52,
+    "end": 16.56
+   },
+   {
+    "text": "Schranke",
+    "start": 16.64,
+    "end": 17.04
+   },
+   {
+    "text": "und",
+    "start": 17.12,
+    "end": 17.28
+   },
+   {
+    "text": "schlägt",
+    "start": 17.36,
+    "end": 17.6
+   },
+   {
+    "text": "Alarm.",
+    "start": 17.84,
+    "end": 18.4
+   },
+   {
+    "text": "An",
+    "start": 18.48,
+    "end": 18.56
+   },
+   {
+    "text": "der",
+    "start": 18.6,
+    "end": 18.64
+   },
+   {
+    "text": "Kasse",
+    "start": 18.72,
+    "end": 19.04
+   },
+   {
+    "text": "kriegt",
+    "start": 19.12,
+    "end": 19.36
+   },
+   {
+    "text": "der",
+    "start": 19.4,
+    "end": 19.44
+   },
+   {
+    "text": "Aufkleber",
+    "start": 19.52,
+    "end": 20.08
+   },
+   {
+    "text": "einen",
+    "start": 20.16,
+    "end": 20.32
+   },
+   {
+    "text": "starken",
+    "start": 20.4,
+    "end": 20.8
+   },
+   {
+    "text": "Impuls.",
+    "start": 20.92,
+    "end": 21.68
+   },
+   {
+    "text": "Der",
+    "start": 21.8,
+    "end": 21.92
+   },
+   {
+    "text": "legt",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "die",
+    "start": 22.2,
+    "end": 22.24
+   },
+   {
+    "text": "Spirale",
+    "start": 22.32,
+    "end": 22.8
+   },
+   {
+    "text": "lahm,",
+    "start": 22.92,
+    "end": 23.44
+   },
+   {
+    "text": "der",
+    "start": 23.52,
+    "end": 23.6
+   },
+   {
+    "text": "Aufkleber",
+    "start": 23.68,
+    "end": 24.16
+   },
+   {
+    "text": "bleibt",
+    "start": 24.24,
+    "end": 24.48
+   },
+   {
+    "text": "stumm.",
+    "start": 24.52,
+    "end": 25.12
+   },
+   {
+    "text": "Klappt",
+    "start": 25.16,
+    "end": 25.44
+   },
+   {
+    "text": "das",
+    "start": 25.52,
+    "end": 25.6
+   },
+   {
+    "text": "nicht,",
+    "start": 25.68,
+    "end": 26.16
+   },
+   {
+    "text": "funkt",
+    "start": 26.24,
+    "end": 26.48
+   },
+   {
+    "text": "er",
+    "start": 26.52,
+    "end": 26.56
+   },
+   {
+    "text": "weiter.",
+    "start": 26.64,
+    "end": 27.2
+   },
+   {
+    "text": "Er",
+    "start": 27.36,
+    "end": 27.44
+   },
+   {
+    "text": "weiß",
+    "start": 27.52,
+    "end": 27.76
+   },
+   {
+    "text": "ja",
+    "start": 27.8,
+    "end": 27.84
+   },
+   {
+    "text": "nicht,",
+    "start": 27.92,
+    "end": 28.12
+   },
+   {
+    "text": "dass",
+    "start": 28.16,
+    "end": 28.24
+   },
+   {
+    "text": "du",
+    "start": 28.28,
+    "end": 28.32
+   },
+   {
+    "text": "bezahlt",
+    "start": 28.44,
+    "end": 28.8
+   },
+   {
+    "text": "hast.",
+    "start": 28.88,
+    "end": 29.44
+   },
+   {
+    "text": "Und",
+    "start": 29.56,
+    "end": 29.68
+   },
+   {
+    "text": "du",
+    "start": 29.76,
+    "end": 29.84
+   },
+   {
+    "text": "stehst",
+    "start": 29.92,
+    "end": 30.24
+   },
+   {
+    "text": "da",
+    "start": 30.32,
+    "end": 30.48
+   },
+   {
+    "text": "wie",
+    "start": 30.56,
+    "end": 30.72
+   },
+   {
+    "text": "ein",
+    "start": 30.84,
+    "end": 30.96
+   },
+   {
+    "text": "Dieb.",
+    "start": 31.04,
+    "end": 31.76
+   },
+   {
+    "text": "Wegen",
+    "start": 31.8,
+    "end": 32.08
+   },
+   {
+    "text": "einer",
+    "start": 32.16,
+    "end": 32.4
+   },
+   {
+    "text": "Zahnbürste.",
+    "start": 32.56,
+    "end": 33.68
+   }
+  ]
+ }
+]

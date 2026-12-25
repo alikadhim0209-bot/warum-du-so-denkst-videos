@@ -1,0 +1,359 @@
+{
+ "slug": "cent-verdoppeln",
+ "kanal": "goat",
+ "title": "Eine Million sofort oder ein Cent, der sich verdoppelt?",
+ "question": "Was ist nach dreißig Tagen mehr: eine Million sofort oder ein Cent, der sich jeden Tag verdoppelt?",
+ "description": "Ein Cent verdoppelt sich dreißig Tage lang jeden Tag. Siebenundzwanzig Tage lang liegt er hinten, dann überholt er die Million. Ein reines Rechenspiel. Keine Anlageberatung.",
+ "hashtags": [
+  "#Geld",
+  "#Mathe",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "eine Million oder ein Cent",
+  "Cent verdoppeln",
+  "30 Tage verdoppeln",
+  "exponentielles Wachstum",
+  "Mathe Rätsel",
+  "Geld Fakten",
+  "3D Animation"
+ ],
+ "first_comment": "Ich hätte ehrlich gesagt schon an Tag zehn getauscht. Und du: Koffer oder Cent? Wenn dir das Rechenspiel Spaß gemacht hat, freue ich mich über ein Like.",
+ "cover_text": "Million oder Cent?",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "$0.01 vs 1 Million 😮 😮",
+   "views": 48361089,
+   "url": "https://www.youtube.com/watch?v=RGeSugY_fY0"
+  },
+  {
+   "title": "How to Turn 1 Penny into $1,000,000 (MONEY GLITCH) 💵",
+   "views": 33900137,
+   "url": "https://www.youtube.com/watch?v=R9h10JN-qtc"
+  },
+  {
+   "title": "Would You Take $1 Million or This Penny? 🤔",
+   "views": 6946636,
+   "url": "https://www.youtube.com/watch?v=Th_bC3XeyqA"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Tag dreißig: 5.368.709,12 Euro, wenn an Tag eins ein Cent daliegt (neunundzwanzig Verdopplungen).",
+   "url": "https://www.aktienwelt360.de/2018/07/21/was-ist-besser-eine-million-heute-oder-einen-monat-lang-1-cent-pro-tag-verdoppeln/",
+   "zitat": "2^29 Cent, also 5.368.709,12 Euro",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar; mehrere Treffer nennen denselben Wert"
+  },
+  {
+   "aussage": "Alle Tageswerte selbst gerechnet: Betrag an Tag n = 2 hoch (n minus 1) Cent.",
+   "url": "https://www.aktienwelt360.de/2024/09/28/der-magische-cent-der-sich-verdoppelt/",
+   "zitat": "Tag 10: 5,12 €; Tag 20: 5.242,88 €; Tag 27: 671.088,64 €; Tag 28: 1.342.177,28 €; Tag 30: 5.368.709,12 €",
+   "beleg": "eigene Rechnung mit Python; eine Tabelle im Suchauszug nennt für Tag 27 und Tag 28 genau dieselben Beträge"
+  },
+  {
+   "aussage": "Ein Tag bringt so viel wie alle Tage davor zusammen: Der Zuwachs an jedem Tag ist genau der Haufen, der schon daliegt.",
+   "url": "https://www.omnicalculator.com/de/mathematik/exponentielles-wachstum",
+   "zitat": "Zuwachs von Tag n auf n plus 1 = 2 hoch (n minus 1) Cent = Bestand an Tag n",
+   "beleg": "eigene Rechnung, kein Zitat; Seite erklärt exponentielles Wachstum allgemein"
+  },
+  {
+   "aussage": "Keine echte Geldanlage verdoppelt sich täglich.",
+   "url": "https://www.raisin.com/de-de/geldanlage/vermoegensaufbau/geld-verdoppeln/",
+   "zitat": "Vermögen lässt sich in 30 Tagen unter realistischen Marktbedingungen kaum verdoppeln (sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Maße der Ein-Cent-Münze für Modell und Haufengröße.",
+   "url": "https://bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-euro-muenzen",
+   "zitat": "1 Cent 16,25 mm 1,67 mm 2,30 g rund rot glatt",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Eine Million sofort? Nein, du nimmst diesen einen Cent.",
+   "ort": "studio, heller Holztisch",
+   "bild": "Links auf dem Tisch ein offener schwarzer Hartschalenkoffer (50 x 36 x 14 cm), randvoll mit gebündelten, frei erfundenen grünen Scheinen. Rechts davor, groß im Vordergrund, eine einzelne kupferrote Ein-Cent-Münze hochkant zwischen Daumen und Zeigefinger von Jonas. Sein Gesicht unscharf dahinter, stolz.",
+   "bewegung": "Auf 'Million' federt der Kofferdeckel ganz auf, auf 'Nein' schiebt Jonas den Koffer mit dem Ellbogen ein Stück weg, auf 'Cent' hält er die Münze dicht vor die Kamera, sie blitzt kurz auf.",
+   "kamera": "Start nah auf den Scheinen, schneller Schwenk nach rechts, Schärfe springt auf die Münze",
+   "sfx": [
+    {
+     "name": "schloss_klick",
+     "wort": 1,
+     "sekunden": 0.5,
+     "prompt": "briefcase latch snapping open"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "tiny coin glint ping"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Denn der verdoppelt sich jeden Tag, dreißig Tage lang.",
+   "ort": "studio, heller Holztisch",
+   "bild": "Die Münze liegt flach auf dem Tisch, Makro. An der Wand dahinter ein schlichter Abreißkalender (15 x 20 cm), auf dem Blatt nur eine große 1. Daneben unscharf der Koffer.",
+   "bewegung": "Auf 'verdoppelt' springt aus der Münze seitlich eine zweite, gleiche Münze heraus und legt sich klirrend daneben, im selben Moment reißt das Kalenderblatt ab und zeigt die 2. Auf 'dreißig' flattern die restlichen Blätter kurz auf und fallen wieder zurück.",
+   "kamera": "Flach über dem Tisch, langsam auf die Münze zu, Kalender oben im Bild",
+   "sfx": [
+    {
+     "name": "muenze",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "single small coin landing on wood"
+    },
+    {
+     "name": "papier_leicht",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "calendar pages fluttering"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Zwei, vier, acht. Wie süß.",
+   "ort": "studio, heller Holztisch",
+   "bild": "Gleicher Ausschnitt von schräg oben. Kupferrote Cents liegen in einer Reihe auf dem Holz, rechts ragt der Koffer riesig ins Bild.",
+   "bewegung": "Auf 'Zwei' liegen zwei Münzen da, auf 'vier' springen zwei Kopien dazu, auf 'acht' vier weitere, jede landet mit einem kleinen Hüpfer. Auf 'süß' tätschelt Jonas mit einem Finger die Reihe wie ein Haustier.",
+   "kamera": "Von schräg oben, bei jeder Zahl ein kurzer Ruck nach hinten",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 0,
+     "sekunden": 1.6,
+     "prompt": "coins ticking onto wood in groups"
+    },
+    {
+     "name": "boing",
+     "wort": 4,
+     "sekunden": 0.5,
+     "prompt": "small cute boing"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "An Tag zehn: gut fünf Euro.",
+   "ort": "studio, heller Holztisch",
+   "bild": "Kaffeetasse aus klarem Glas (Durchmesser 8 cm, 9 cm hoch), gut zu drei Vierteln voll mit fünfhundertzwölf Cents. Kalender zeigt die 10. Der Koffer daneben unverändert voll.",
+   "bewegung": "Auf 'zehn' rauscht der letzte Schwung Münzen von oben in die Tasse, auf 'fünf' rollt eine Münze über den Rand, kreiselt auf dem Tisch und fällt um.",
+   "kamera": "Nah auf Tischhöhe, leichter Bogen um die Tasse",
+   "sfx": [
+    {
+     "name": "muenzen_kasse",
+     "wort": 2,
+     "sekunden": 0.6,
+     "prompt": "handful of small coins poured into a glass cup"
+    },
+    {
+     "name": "muenze",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "one coin spinning and falling over"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "An Tag zwanzig: gut fünftausend. Der Koffer lacht dich aus.",
+   "ort": "helles, leeres Zimmer mit Holzboden",
+   "bild": "Auf dem Boden ein Kegel aus Cents, anderthalb Meter breit und einen halben Meter hoch. Jonas steht daneben, der Haufen geht ihm bis knapp übers Knie. Vorn der Koffer mit der Million, aufgeklappt. Kalender an der Wand zeigt die 20.",
+   "bewegung": "Auf 'zwanzig' verdoppelt sich der Haufen mit einem Ruck von halber auf volle Größe. Auf 'lacht' klappt der Kofferdeckel zweimal auf und zu wie ein Maul, Jonas schaut beleidigt hinunter.",
+   "kamera": "Halbnah auf Kniehöhe, Schub vom Haufen auf den klappernden Koffer",
+   "sfx": [
+    {
+     "name": "muenzen_lawine",
+     "wort": 2,
+     "sekunden": 1.2,
+     "prompt": "large pile of thousands of small coins sliding and pouring, dense metallic rush",
+     "neu": true
+    },
+    {
+     "name": "lachen_kurz",
+     "wort": 7,
+     "sekunden": 0.8,
+     "prompt": "short mocking laugh"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Sogar an Tag siebenundzwanzig führt noch die Million.",
+   "ort": "Zimmer im Schnitt",
+   "bild": "Dasselbe Zimmer als Puppenhaus-Schnitt: 4 x 4 m Boden, 2,5 m hoch, vordere Wand weggeschnitten und durch eine Glasscheibe ersetzt. Cents füllen es bis eine Handbreit unter die Decke, Schnittfläche zeigt Münze an Münze. Vor der Scheibe steht Jonas neben dem Koffer und schaut genervt auf den Kalender mit der 27.",
+   "bewegung": "Auf 'siebenundzwanzig' steigt der Münzspiegel ruckartig von halber Höhe bis fast unter die Decke, die Scheibe knarrt und wölbt sich leicht. Auf 'Million' schiebt sich der Koffer im Vordergrund ein Stück nach vorn und blitzt.",
+   "kamera": "Frontal auf den Schnitt, langsame Fahrt zurück, bis der Koffer im Vordergrund steht",
+   "sfx": [
+    {
+     "name": "muenzen_lawine",
+     "wort": 3,
+     "sekunden": 1.6,
+     "prompt": "room filling with coins, dense metallic rush"
+    },
+    {
+     "name": "spannung_knarren",
+     "wort": 7,
+     "sekunden": 1.0,
+     "prompt": "glass pane and wooden frame creaking under load"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Einen Tag später ist sie geschlagen.",
+   "ort": "Zimmer im Schnitt",
+   "bild": "Gleicher Schnitt, Kalender zeigt die 28. Doppelt so viele Münzen wie eben passen nicht mehr hinein.",
+   "bewegung": "Auf 'später' beult sich die Scheibe aus, springt als Ganzes nach vorn weg, und eine Welle aus Cents schießt aus dem Zimmer. Auf 'geschlagen' überrollt sie den Koffer, nur ein Griff und zwei Scheine schauen noch heraus.",
+   "kamera": "Niedrig vor dem Zimmer, die Welle kommt auf die Kamera zu, kurzer Ruck beim Bruch",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "frame popping out with a heavy bang"
+    },
+    {
+     "name": "muenzen_lawine",
+     "wort": 3,
+     "sekunden": 1.4,
+     "prompt": "avalanche of coins bursting out"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Verdoppelt wird ja immer der ganze Haufen:",
+   "ort": "studio",
+   "bild": "Hellblauer Hintergrund. Ein sauberer Block aus gestapelten Cent-Säulen (sechzehn Säulen, je zwölf Münzen, etwa 7 x 7 cm und 2 cm hoch).",
+   "bewegung": "Auf 'verdoppelt' gleitet aus dem ganzen Block ein gleich großer zweiter Block seitlich heraus, auf 'ganze' aus diesen zwei noch einmal zwei (jetzt vier), auf 'Haufen' aus den vieren noch einmal vier (jetzt acht). Jeder Schritt kopiert alles, was schon daliegt.",
+   "kamera": "Von schräg oben, die Kamera muss bei jedem Schritt weiter zurück",
+   "sfx": [
+    {
+     "name": "geldstapel",
+     "wort": 0,
+     "sekunden": 0.4,
+     "prompt": "block of coins sliding apart"
+    },
+    {
+     "name": "whoosh",
+     "wort": 5,
+     "sekunden": 0.6,
+     "prompt": "short airy whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Jeder Tag bringt so viel wie alle davor zusammen.",
+   "ort": "studio",
+   "bild": "Große, schlichte Balkenwaage aus Messing (40 cm breit). Links in der Schale ein bunter Turm aus allen bisherigen Tagen: Schichten aus Cents, durch dünne Papierstreifen getrennt, unten hauchdünn, oben dick. Rechts eine leere Schale.",
+   "bewegung": "Auf 'Tag' fällt rechts ein einzelner Münzturm in die Schale. Auf 'alle' leuchten links die Schichten von unten nach oben auf, auf 'zusammen' steht die Waage genau waagerecht und zittert nur noch.",
+   "kamera": "Frontal, leichtes Heranfahren auf den Zeiger der Waage",
+   "sfx": [
+    {
+     "name": "muenzen_kasse",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "coin stack dropping into a brass pan"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 8,
+     "sekunden": 0.3,
+     "prompt": "balance settling with a dry click"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "An Tag dreißig: über fünf Millionen.",
+   "ort": "grüne Wiese, einfaches Einfamilienhaus, blauer Himmel",
+   "bild": "Ein Kegel aus Cents, achtzehn Meter breit und gut dreieinhalb Meter hoch, begräbt den Vorgarten eines weißen Hauses bis über die Oberkante der Haustür. Jonas steht klein davor, der Koffer wirkt daneben wie eine Butterbrotdose.",
+   "bewegung": "Auf 'dreißig' wächst der Haufen in einem Schub von halber auf volle Größe und schiebt einen Gartenzaun um. Auf 'Millionen' rutscht eine Münzwelle bis an Jonas' Schuhe, sein Mund geht auf.",
+   "kamera": "Start auf Jonas’ Gesicht, schnelle Fahrt nach hinten oben, bis der ganze Haufen zu sehen ist",
+   "sfx": [
+    {
+     "name": "muenzen_lawine",
+     "wort": 2,
+     "sekunden": 1.8,
+     "prompt": "huge mountain of coins growing, deep metallic roar"
+    },
+    {
+     "name": "treffer_tief",
+     "wort": 5,
+     "sekunden": 1.0,
+     "prompt": "deep impact"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Nur schafft das keine echte Geldanlage.",
+   "ort": "studio, heller Holztisch",
+   "bild": "Wieder der Tisch. Eine einzelne Cent-Münze liegt neben einem rosa Sparschwein aus Keramik (18 cm lang).",
+   "bewegung": "Auf 'schafft' löst sich der Münzberg im Hintergrund wie Konfetti auf und verschwindet. Auf 'keine' wackelt die einzelne Münze, versucht sich zu teilen, macht nur ein klägliches Plopp und bleibt eine. Das Sparschwein kippt den Kopf.",
+   "kamera": "Makro auf die Münze, langsam näher",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "airy dissolve shimmer"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 3,
+     "sekunden": 0.3,
+     "prompt": "small sad comic pop"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Und du? Hast an Tag siebenundzwanzig getauscht.",
+   "ort": "studio, heller Holztisch, dahinter ein Fenster",
+   "bild": "Gleicher Ausschnitt wie s1. Jonas hält jetzt den Koffer mit beiden Armen im Schoß. Rechts vorn auf dem Tisch liegt genau die eine Münze, hinter ihm im Fenster glänzt unscharf der riesige Münzberg.",
+   "bewegung": "Auf 'siebenundzwanzig' dreht Jonas langsam den Kopf zum Fenster, sein Lächeln fällt herunter. Auf 'getauscht' klappt er den Koffer wieder auf und greift mit zwei Fingern nach der Münze: Das ist die Haltung vom Anfang von s1.",
+   "kamera": "Wie Anfang von s1, minimaler Schub auf sein Gesicht, dann hinunter zum Koffer",
+   "sfx": [
+    {
+     "name": "schloss_klick",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "briefcase latch"
+    },
+    {
+     "name": "quietschen",
+     "wort": 5,
+     "sekunden": 0.4,
+     "prompt": "tiny sad squeak"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Ein-Cent-Münze: 16,25 mm Durchmesser, 1,67 mm dick, kupferrot, glatter Rand, erhabener Randwulst; vorn nur eine große 1 und das Wort CENT, keine Landkarte, keine Sterne. Wird überall kopiert (Instanzen). Die Münze in lib/props_dinge.py hat keinen Ein-Cent-Wert, daher eigene bauen.",
+  "Haufen: Kern als glatter Kegel oder Quader mit Münzrelief, darauf zwei bis drei Lagen echte Münzen als Instanzen mit Zufallsdrehung. Größen aus echter Münzzahl (Schüttung sechzig Prozent): Tag zehn 0,3 Liter; Tag zwanzig 0,30 Kubikmeter (Kegel 1,5 m breit, 0,5 m hoch); Tag siebenundzwanzig 39 Kubikmeter; Tag achtundzwanzig 77; Tag dreißig 310 (Kegel 18 m breit, 3,65 m hoch). In s10 darf die Deckschicht reine Textur mit wenigen echten Münzen vorn sein.",
+  "Koffer: Hartschale schwarz, 50 x 36 x 14 cm, zwei Schnappschlösser, Deckel an Scharnier. Inhalt hundert Bündel zu je hundert Hunderten, neun Lagen; nur die oberste Lage ausmodellieren. Scheine aus lib/props_gfx.py geldschein (frei erfundener Entwurf) benutzen, keine echten Banknoten abbilden.",
+  "Zimmer 4 x 4 x 2,5 m als Puppenhaus: drei Wände, Holzboden, Decke, Wandstärke 12 cm mit sichtbarer Schnittfläche; vorn Glasscheibe als eigenes Teil.",
+  "Abreißkalender 15 x 20 cm mit großen Zahlen 1, 2, 10, 20, 27, 28 (nur Zahl).",
+  "Glastasse 8 x 9 cm, Balkenwaage 40 cm, Sparschwein 18 cm, einfaches Haus 9 x 8 m mit Haustür 2,1 m, Zaun, Wiese.",
+  "Mensch: nur Jonas (s1, s3 nur Hand, s5, s6, s10, s12)."
+ ],
+ "neue_sfx": [
+  {
+   "name": "muenzen_lawine",
+   "prompt": "huge avalanche of thousands of small copper coins pouring and sliding, dense bright metallic rush, no music",
+   "sekunden": 2.0
+  }
+ ],
+ "hinweis": "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (Netzwerkregeln). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Original gegengelesen. Zählweise: Tag eins = ein Cent. Wer erst am ersten Tag verdoppelt, kommt auf andere Zahlen, deshalb sind im Bild immer die Kalendertage zu sehen. Tag siebenundzwanzig: rund 671.000 Euro, die Million führt also noch; Tag achtundzwanzig: rund 1,34 Millionen. Wer dreißigmal verdoppelt (also bis Tag einunddreißig), landet bei 10,7 Millionen; Quellen nennen beide Zahlen."
+}

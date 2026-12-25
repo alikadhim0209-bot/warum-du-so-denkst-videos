@@ -1,0 +1,534 @@
+{
+"dur": 33.31,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Früher",
+"start": 0.037,
+"end": 0.411
+},
+{
+"word": "konntest",
+"start": 0.486,
+"end": 0.785
+},
+{
+"word": "du",
+"start": 0.822,
+"end": 0.86
+},
+{
+"word": "eine",
+"start": 0.897,
+"end": 1.084
+},
+{
+"word": "Münze",
+"start": 1.159,
+"end": 1.458
+},
+{
+"word": "beklauen",
+"start": 1.57,
+"end": 2.056
+},
+{
+"word": "und",
+"start": 2.168,
+"end": 2.28
+},
+{
+"word": "trotzdem",
+"start": 2.318,
+"end": 2.729
+},
+{
+"word": "mit",
+"start": 2.804,
+"end": 2.879
+},
+{
+"word": "ihr",
+"start": 2.916,
+"end": 3.028
+},
+{
+"word": "bezahlen.",
+"start": 3.14,
+"end": 3.925
+}
+],
+"end": 3.9130000000000003
+},
+{
+"id": "s2",
+"start": 3.9130000000000003,
+"words": [
+{
+"word": "Münzen",
+"start": 3.963,
+"end": 4.299
+},
+{
+"word": "waren",
+"start": 4.374,
+"end": 4.598
+},
+{
+"word": "oft",
+"start": 4.71,
+"end": 4.822
+},
+{
+"word": "aus",
+"start": 4.897,
+"end": 4.972
+},
+{
+"word": "Silber",
+"start": 5.047,
+"end": 5.421
+},
+{
+"word": "oder",
+"start": 5.495,
+"end": 5.645
+},
+{
+"word": "Gold.",
+"start": 5.72,
+"end": 6.467
+}
+],
+"end": 6.529
+},
+{
+"id": "s3",
+"start": 6.529,
+"words": [
+{
+"word": "Diebe",
+"start": 6.579,
+"end": 6.841
+},
+{
+"word": "feilten",
+"start": 6.916,
+"end": 7.215
+},
+{
+"word": "am",
+"start": 7.29,
+"end": 7.364
+},
+{
+"word": "Rand",
+"start": 7.439,
+"end": 7.664
+},
+{
+"word": "ein",
+"start": 7.738,
+"end": 7.813
+},
+{
+"word": "bisschen",
+"start": 7.863,
+"end": 8.112
+},
+{
+"word": "ab,",
+"start": 8.187,
+"end": 8.636
+}
+],
+"end": 8.66
+},
+{
+"id": "s4",
+"start": 8.66,
+"words": [
+{
+"word": "schmolzen",
+"start": 8.71,
+"end": 9.084
+},
+{
+"word": "die",
+"start": 9.121,
+"end": 9.159
+},
+{
+"word": "Späne",
+"start": 9.234,
+"end": 9.533
+},
+{
+"word": "ein",
+"start": 9.607,
+"end": 9.832
+}
+],
+"end": 9.931
+},
+{
+"id": "s5",
+"start": 9.931,
+"words": [
+{
+"word": "und",
+"start": 9.981,
+"end": 10.131
+},
+{
+"word": "bezahlten",
+"start": 10.206,
+"end": 10.579
+},
+{
+"word": "ganz",
+"start": 10.654,
+"end": 10.953
+},
+{
+"word": "normal",
+"start": 11.14,
+"end": 11.327
+},
+{
+"word": "mit",
+"start": 11.402,
+"end": 11.477
+},
+{
+"word": "dem",
+"start": 11.551,
+"end": 11.626
+},
+{
+"word": "Rest.",
+"start": 11.813,
+"end": 12.374
+}
+],
+"end": 12.399
+},
+{
+"id": "s6",
+"start": 12.399,
+"words": [
+{
+"word": "Am",
+"start": 12.449,
+"end": 12.523
+},
+{
+"word": "glatten",
+"start": 12.561,
+"end": 12.822
+},
+{
+"word": "Rand",
+"start": 12.897,
+"end": 13.196
+},
+{
+"word": "fiel",
+"start": 13.234,
+"end": 13.346
+},
+{
+"word": "das",
+"start": 13.421,
+"end": 13.57
+},
+{
+"word": "kaum",
+"start": 13.607,
+"end": 13.794
+},
+{
+"word": "auf.",
+"start": 13.869,
+"end": 14.542
+}
+],
+"end": 14.529
+},
+{
+"id": "s7",
+"start": 14.529,
+"words": [
+{
+"word": "Bis",
+"start": 14.579,
+"end": 14.766
+},
+{
+"word": "die",
+"start": 14.841,
+"end": 14.916
+},
+{
+"word": "Rillen",
+"start": 14.991,
+"end": 15.29
+},
+{
+"word": "kamen:",
+"start": 15.364,
+"end": 16.037
+}
+],
+"end": 16.099999999999998
+},
+{
+"id": "s8",
+"start": 16.099999999999998,
+"words": [
+{
+"word": "Wer",
+"start": 16.15,
+"end": 16.262
+},
+{
+"word": "hier",
+"start": 16.336,
+"end": 16.486
+},
+{
+"word": "feilt,",
+"start": 16.561,
+"end": 17.009
+},
+{
+"word": "hinterlässt",
+"start": 17.084,
+"end": 17.533
+},
+{
+"word": "sofort",
+"start": 17.645,
+"end": 17.981
+},
+{
+"word": "eine",
+"start": 18.056,
+"end": 18.28
+},
+{
+"word": "kahle",
+"start": 18.355,
+"end": 18.579
+},
+{
+"word": "Stelle.",
+"start": 18.654,
+"end": 19.215
+}
+],
+"end": 19.427
+},
+{
+"id": "s9",
+"start": 19.427,
+"words": [
+{
+"word": "Heute",
+"start": 19.477,
+"end": 19.776
+},
+{
+"word": "steckt",
+"start": 19.85,
+"end": 20.075
+},
+{
+"word": "in",
+"start": 20.15,
+"end": 20.224
+},
+{
+"word": "deinem",
+"start": 20.262,
+"end": 20.449
+},
+{
+"word": "Kleingeld",
+"start": 20.523,
+"end": 20.972
+},
+{
+"word": "weder",
+"start": 21.047,
+"end": 21.346
+},
+{
+"word": "Silber",
+"start": 21.421,
+"end": 21.794
+},
+{
+"word": "noch",
+"start": 21.869,
+"end": 22.093
+},
+{
+"word": "Gold.",
+"start": 22.28,
+"end": 22.841
+}
+],
+"end": 22.866
+},
+{
+"id": "s10",
+"start": 22.866,
+"words": [
+{
+"word": "Rillen",
+"start": 22.916,
+"end": 23.29
+},
+{
+"word": "haben",
+"start": 23.364,
+"end": 23.589
+},
+{
+"word": "viele",
+"start": 23.664,
+"end": 23.888
+},
+{
+"word": "Münzen",
+"start": 23.925,
+"end": 24.187
+},
+{
+"word": "trotzdem.",
+"start": 24.262,
+"end": 25.084
+},
+{
+"word": "Sie",
+"start": 25.159,
+"end": 25.234
+},
+{
+"word": "machen",
+"start": 25.308,
+"end": 25.458
+},
+{
+"word": "Fälschern",
+"start": 25.533,
+"end": 25.981
+},
+{
+"word": "Arbeit,",
+"start": 26.056,
+"end": 26.654
+}
+],
+"end": 26.715999999999998
+},
+{
+"id": "s11",
+"start": 26.715999999999998,
+"words": [
+{
+"word": "und",
+"start": 26.766,
+"end": 26.879
+},
+{
+"word": "blinde",
+"start": 27.028,
+"end": 27.327
+},
+{
+"word": "Menschen",
+"start": 27.402,
+"end": 27.701
+},
+{
+"word": "ertasten",
+"start": 27.776,
+"end": 28.299
+},
+{
+"word": "damit",
+"start": 28.411,
+"end": 28.598
+},
+{
+"word": "den",
+"start": 28.673,
+"end": 28.748
+},
+{
+"word": "Wert.",
+"start": 28.822,
+"end": 29.495
+}
+],
+"end": 29.52
+},
+{
+"id": "s12",
+"start": 29.52,
+"words": [
+{
+"word": "Und",
+"start": 29.57,
+"end": 29.645
+},
+{
+"word": "feilen?",
+"start": 29.72,
+"end": 30.467
+},
+{
+"word": "Die",
+"start": 30.505,
+"end": 30.542
+},
+{
+"word": "Feile",
+"start": 30.692,
+"end": 30.991
+},
+{
+"word": "kostet",
+"start": 31.14,
+"end": 31.514
+},
+{
+"word": "mehr",
+"start": 31.589,
+"end": 31.813
+},
+{
+"word": "als",
+"start": 31.888,
+"end": 32.037
+},
+{
+"word": "die",
+"start": 32.075,
+"end": 32.112
+},
+{
+"word": "Münze.",
+"start": 32.187,
+"end": 32.86
+}
+],
+"end": 33.31
+}
+]
+}

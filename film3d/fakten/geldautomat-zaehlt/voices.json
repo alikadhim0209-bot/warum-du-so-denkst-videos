@@ -1,0 +1,443 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Zwei",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "Scheine",
+    "start": 0.4,
+    "end": 0.8
+   },
+   {
+    "text": "kleben",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "zusammen.",
+    "start": 1.24,
+    "end": 2.08
+   },
+   {
+    "text": "Schenkt",
+    "start": 2.16,
+    "end": 2.4
+   },
+   {
+    "text": "dir",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "der",
+    "start": 2.6,
+    "end": 2.64
+   },
+   {
+    "text": "Automat",
+    "start": 2.72,
+    "end": 3.2
+   },
+   {
+    "text": "jetzt",
+    "start": 3.28,
+    "end": 3.44
+   },
+   {
+    "text": "Geld?",
+    "start": 3.52,
+    "end": 4.32
+   },
+   {
+    "text": "Nein.",
+    "start": 4.4,
+    "end": 5.04
+   },
+   {
+    "text": "Das",
+    "start": 5.28,
+    "end": 5.44
+   },
+   {
+    "text": "fliegt",
+    "start": 5.48,
+    "end": 5.76
+   },
+   {
+    "text": "drinnen",
+    "start": 5.8,
+    "end": 6.08
+   },
+   {
+    "text": "auf.",
+    "start": 6.16,
+    "end": 6.76
+   },
+   {
+    "text": "Hinter",
+    "start": 6.96,
+    "end": 7.2
+   },
+   {
+    "text": "der",
+    "start": 7.28,
+    "end": 7.36
+   },
+   {
+    "text": "Klappe",
+    "start": 7.44,
+    "end": 7.76
+   },
+   {
+    "text": "stehen",
+    "start": 7.84,
+    "end": 8.08
+   },
+   {
+    "text": "Kassetten",
+    "start": 8.16,
+    "end": 8.72
+   },
+   {
+    "text": "voller",
+    "start": 8.88,
+    "end": 9.2
+   },
+   {
+    "text": "Scheine.",
+    "start": 9.28,
+    "end": 10.08
+   },
+   {
+    "text": "Sauger",
+    "start": 10.16,
+    "end": 10.64
+   },
+   {
+    "text": "oder",
+    "start": 10.72,
+    "end": 10.88
+   },
+   {
+    "text": "Rollen",
+    "start": 10.96,
+    "end": 11.36
+   },
+   {
+    "text": "ziehen",
+    "start": 11.44,
+    "end": 11.68
+   },
+   {
+    "text": "sie",
+    "start": 11.76,
+    "end": 11.84
+   },
+   {
+    "text": "einzeln",
+    "start": 11.88,
+    "end": 12.24
+   },
+   {
+    "text": "heraus.",
+    "start": 12.36,
+    "end": 13.12
+   },
+   {
+    "text": "Dann",
+    "start": 13.16,
+    "end": 13.36
+   },
+   {
+    "text": "wird",
+    "start": 13.4,
+    "end": 13.52
+   },
+   {
+    "text": "meist",
+    "start": 13.6,
+    "end": 13.84
+   },
+   {
+    "text": "gemessen,",
+    "start": 13.96,
+    "end": 14.36
+   },
+   {
+    "text": "wie",
+    "start": 14.4,
+    "end": 14.48
+   },
+   {
+    "text": "dick",
+    "start": 14.64,
+    "end": 14.8
+   },
+   {
+    "text": "jeder",
+    "start": 14.88,
+    "end": 15.2
+   },
+   {
+    "text": "ist.",
+    "start": 15.36,
+    "end": 15.84
+   },
+   {
+    "text": "Ein",
+    "start": 15.92,
+    "end": 16.08
+   },
+   {
+    "text": "Schein",
+    "start": 16.16,
+    "end": 16.4
+   },
+   {
+    "text": "ist",
+    "start": 16.48,
+    "end": 16.64
+   },
+   {
+    "text": "nur",
+    "start": 16.68,
+    "end": 16.8
+   },
+   {
+    "text": "gut",
+    "start": 16.84,
+    "end": 17.04
+   },
+   {
+    "text": "ein",
+    "start": 17.16,
+    "end": 17.28
+   },
+   {
+    "text": "Zehntel",
+    "start": 17.36,
+    "end": 17.68
+   },
+   {
+    "text": "Millimeter",
+    "start": 17.76,
+    "end": 18.24
+   },
+   {
+    "text": "dick.",
+    "start": 18.32,
+    "end": 18.88
+   },
+   {
+    "text": "Kommen",
+    "start": 18.92,
+    "end": 19.2
+   },
+   {
+    "text": "zwei",
+    "start": 19.24,
+    "end": 19.44
+   },
+   {
+    "text": "auf",
+    "start": 19.52,
+    "end": 19.68
+   },
+   {
+    "text": "einmal,",
+    "start": 19.76,
+    "end": 20.32
+   },
+   {
+    "text": "ist",
+    "start": 20.4,
+    "end": 20.48
+   },
+   {
+    "text": "das",
+    "start": 20.6,
+    "end": 20.72
+   },
+   {
+    "text": "doppelt",
+    "start": 20.76,
+    "end": 21.04
+   },
+   {
+    "text": "so",
+    "start": 21.12,
+    "end": 21.2
+   },
+   {
+    "text": "dick.",
+    "start": 21.24,
+    "end": 21.84
+   },
+   {
+    "text": "Sofort",
+    "start": 21.88,
+    "end": 22.32
+   },
+   {
+    "text": "klappt",
+    "start": 22.36,
+    "end": 22.56
+   },
+   {
+    "text": "eine",
+    "start": 22.64,
+    "end": 22.8
+   },
+   {
+    "text": "Weiche",
+    "start": 22.88,
+    "end": 23.2
+   },
+   {
+    "text": "um,",
+    "start": 23.28,
+    "end": 23.52
+   },
+   {
+    "text": "und",
+    "start": 23.64,
+    "end": 23.76
+   },
+   {
+    "text": "beide",
+    "start": 23.84,
+    "end": 24.08
+   },
+   {
+    "text": "landen",
+    "start": 24.16,
+    "end": 24.48
+   },
+   {
+    "text": "im",
+    "start": 24.56,
+    "end": 24.64
+   },
+   {
+    "text": "Extrafach.",
+    "start": 24.72,
+    "end": 25.68
+   },
+   {
+    "text": "Dann",
+    "start": 25.72,
+    "end": 25.92
+   },
+   {
+    "text": "zieht",
+    "start": 26,
+    "end": 26.16
+   },
+   {
+    "text": "er",
+    "start": 26.24,
+    "end": 26.32
+   },
+   {
+    "text": "neu,",
+    "start": 26.4,
+    "end": 26.88
+   },
+   {
+    "text": "diesmal",
+    "start": 26.92,
+    "end": 27.36
+   },
+   {
+    "text": "nur",
+    "start": 27.413,
+    "end": 27.52
+   },
+   {
+    "text": "einen.",
+    "start": 27.6,
+    "end": 28.32
+   },
+   {
+    "text": "Im",
+    "start": 28.4,
+    "end": 28.48
+   },
+   {
+    "text": "selben",
+    "start": 28.56,
+    "end": 28.88
+   },
+   {
+    "text": "Fach",
+    "start": 28.96,
+    "end": 29.12
+   },
+   {
+    "text": "landet",
+    "start": 29.2,
+    "end": 29.52
+   },
+   {
+    "text": "oft",
+    "start": 29.64,
+    "end": 29.76
+   },
+   {
+    "text": "auch",
+    "start": 29.8,
+    "end": 29.92
+   },
+   {
+    "text": "vergessenes",
+    "start": 30,
+    "end": 30.48
+   },
+   {
+    "text": "Geld.",
+    "start": 30.56,
+    "end": 31.2
+   },
+   {
+    "text": "Geschenkt",
+    "start": 31.24,
+    "end": 31.84
+   },
+   {
+    "text": "kriegst",
+    "start": 31.92,
+    "end": 32.16
+   },
+   {
+    "text": "du",
+    "start": 32.24,
+    "end": 32.32
+   },
+   {
+    "text": "hier",
+    "start": 32.4,
+    "end": 32.56
+   },
+   {
+    "text": "höchstens",
+    "start": 32.587,
+    "end": 32.96
+   },
+   {
+    "text": "die",
+    "start": 33.04,
+    "end": 33.12
+   },
+   {
+    "text": "Quittung.",
+    "start": 33.2,
+    "end": 33.84
+   }
+  ]
+ }
+]

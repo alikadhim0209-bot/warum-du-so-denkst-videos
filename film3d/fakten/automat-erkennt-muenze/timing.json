@@ -1,0 +1,529 @@
+{
+"dur": 32.263,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "rubbelst",
+"start": 0.262,
+"end": 0.561
+},
+{
+"word": "die",
+"start": 0.598,
+"end": 0.636
+},
+{
+"word": "Münze",
+"start": 0.71,
+"end": 1.009
+},
+{
+"word": "am",
+"start": 1.084,
+"end": 1.159
+},
+{
+"word": "Automaten",
+"start": 1.234,
+"end": 1.832
+},
+{
+"word": "wie",
+"start": 1.907,
+"end": 2.056
+},
+{
+"word": "ein",
+"start": 2.131,
+"end": 2.28
+},
+{
+"word": "Rubbellos.",
+"start": 2.355,
+"end": 3.215
+}
+],
+"end": 3.3520000000000003
+},
+{
+"id": "s2",
+"start": 3.3520000000000003,
+"words": [
+{
+"word": "Drinnen",
+"start": 3.402,
+"end": 3.776
+},
+{
+"word": "interessiert",
+"start": 3.85,
+"end": 4.299
+},
+{
+"word": "das",
+"start": 4.411,
+"end": 4.523
+},
+{
+"word": "niemanden.",
+"start": 4.561,
+"end": 5.121
+}
+],
+"end": 5.296
+},
+{
+"id": "s3",
+"start": 5.296,
+"words": [
+{
+"word": "Dort",
+"start": 5.346,
+"end": 5.57
+},
+{
+"word": "rollt",
+"start": 5.645,
+"end": 5.794
+},
+{
+"word": "sie",
+"start": 5.869,
+"end": 5.944
+},
+{
+"word": "eine",
+"start": 6.019,
+"end": 6.168
+},
+{
+"word": "kleine",
+"start": 6.243,
+"end": 6.467
+},
+{
+"word": "Rampe",
+"start": 6.542,
+"end": 6.841
+},
+{
+"word": "hinunter,",
+"start": 6.953,
+"end": 7.589
+}
+],
+"end": 7.614
+},
+{
+"id": "s4",
+"start": 7.614,
+"words": [
+{
+"word": "an",
+"start": 7.664,
+"end": 7.738
+},
+{
+"word": "Spulen",
+"start": 7.813,
+"end": 8.187
+},
+{
+"word": "mit",
+"start": 8.262,
+"end": 8.336
+},
+{
+"word": "einem",
+"start": 8.411,
+"end": 8.561
+},
+{
+"word": "Magnetfeld",
+"start": 8.71,
+"end": 9.159
+},
+{
+"word": "vorbei.",
+"start": 9.234,
+"end": 9.832
+}
+],
+"end": 10.005999999999998
+},
+{
+"id": "s5",
+"start": 10.005999999999998,
+"words": [
+{
+"word": "Das",
+"start": 10.056,
+"end": 10.206
+},
+{
+"word": "Feld",
+"start": 10.243,
+"end": 10.505
+},
+{
+"word": "löst",
+"start": 10.542,
+"end": 10.804
+},
+{
+"word": "in",
+"start": 10.841,
+"end": 10.879
+},
+{
+"word": "der",
+"start": 10.953,
+"end": 11.028
+},
+{
+"word": "Münze",
+"start": 11.078,
+"end": 11.402
+},
+{
+"word": "winzige",
+"start": 11.514,
+"end": 11.85
+},
+{
+"word": "Ströme",
+"start": 11.925,
+"end": 12.374
+},
+{
+"word": "aus,",
+"start": 12.449,
+"end": 12.972
+}
+],
+"end": 12.997
+},
+{
+"id": "s6",
+"start": 12.997,
+"words": [
+{
+"word": "die",
+"start": 13.047,
+"end": 13.121
+},
+{
+"word": "je",
+"start": 13.196,
+"end": 13.346
+},
+{
+"word": "nach",
+"start": 13.383,
+"end": 13.495
+},
+{
+"word": "Metall",
+"start": 13.57,
+"end": 14.019
+},
+{
+"word": "anders",
+"start": 14.093,
+"end": 14.393
+},
+{
+"word": "ausfallen.",
+"start": 14.467,
+"end": 15.178
+}
+],
+"end": 15.314
+},
+{
+"id": "s7",
+"start": 15.314,
+"words": [
+{
+"word": "Auch",
+"start": 15.364,
+"end": 15.514
+},
+{
+"word": "Größe",
+"start": 15.589,
+"end": 15.963
+},
+{
+"word": "und",
+"start": 16.0,
+"end": 16.037
+},
+{
+"word": "Dicke",
+"start": 16.187,
+"end": 16.411
+},
+{
+"word": "prüft",
+"start": 16.486,
+"end": 16.71
+},
+{
+"word": "der",
+"start": 16.748,
+"end": 16.785
+},
+{
+"word": "Automat.",
+"start": 16.86,
+"end": 17.458
+}
+],
+"end": 17.631999999999998
+},
+{
+"id": "s8",
+"start": 17.631999999999998,
+"words": [
+{
+"word": "Passt",
+"start": 17.682,
+"end": 17.981
+},
+{
+"word": "alles,",
+"start": 18.131,
+"end": 18.43
+},
+{
+"word": "klappt",
+"start": 18.467,
+"end": 18.654
+},
+{
+"word": "die",
+"start": 18.729,
+"end": 18.804
+},
+{
+"word": "Weiche",
+"start": 18.841,
+"end": 19.103
+},
+{
+"word": "zur",
+"start": 19.178,
+"end": 19.327
+},
+{
+"word": "Kasse.",
+"start": 19.364,
+"end": 19.85
+}
+],
+"end": 19.95
+},
+{
+"id": "s9",
+"start": 19.95,
+"words": [
+{
+"word": "Wenn",
+"start": 20.0,
+"end": 20.149
+},
+{
+"word": "nicht,",
+"start": 20.187,
+"end": 20.598
+},
+{
+"word": "fällt",
+"start": 20.71,
+"end": 20.822
+},
+{
+"word": "sie",
+"start": 20.897,
+"end": 20.972
+},
+{
+"word": "unten",
+"start": 21.047,
+"end": 21.271
+},
+{
+"word": "wieder",
+"start": 21.346,
+"end": 21.495
+},
+{
+"word": "raus.",
+"start": 21.57,
+"end": 22.243
+}
+],
+"end": 22.305
+},
+{
+"id": "s10",
+"start": 22.305,
+"words": [
+{
+"word": "Rubbeln",
+"start": 22.355,
+"end": 22.692
+},
+{
+"word": "macht",
+"start": 22.729,
+"end": 22.916
+},
+{
+"word": "aus",
+"start": 22.991,
+"end": 23.065
+},
+{
+"word": "ihr",
+"start": 23.14,
+"end": 23.29
+},
+{
+"word": "kein",
+"start": 23.364,
+"end": 23.589
+},
+{
+"word": "anderes",
+"start": 23.664,
+"end": 24.037
+},
+{
+"word": "Metall.",
+"start": 24.112,
+"end": 24.673
+}
+],
+"end": 24.81
+},
+{
+"id": "s11",
+"start": 24.81,
+"words": [
+{
+"word": "Klappt",
+"start": 24.86,
+"end": 25.084
+},
+{
+"word": "es",
+"start": 25.159,
+"end": 25.234
+},
+{
+"word": "danach",
+"start": 25.308,
+"end": 25.607
+},
+{
+"word": "doch,",
+"start": 25.757,
+"end": 26.131
+},
+{
+"word": "lag",
+"start": 26.243,
+"end": 26.355
+},
+{
+"word": "es",
+"start": 26.43,
+"end": 26.505
+},
+{
+"word": "wohl",
+"start": 26.542,
+"end": 26.654
+},
+{
+"word": "nur",
+"start": 26.692,
+"end": 26.804
+},
+{
+"word": "am",
+"start": 26.878,
+"end": 27.028
+},
+{
+"word": "zweiten",
+"start": 27.065,
+"end": 27.402
+},
+{
+"word": "Versuch.",
+"start": 27.477,
+"end": 28.224
+}
+],
+"end": 28.212
+},
+{
+"id": "s12",
+"start": 28.212,
+"words": [
+{
+"word": "Gewonnen",
+"start": 28.262,
+"end": 28.673
+},
+{
+"word": "hast",
+"start": 28.71,
+"end": 28.897
+},
+{
+"word": "du",
+"start": 28.935,
+"end": 28.972
+},
+{
+"word": "trotzdem:",
+"start": 29.047,
+"end": 29.869
+},
+{
+"word": "einen",
+"start": 29.907,
+"end": 30.168
+},
+{
+"word": "Kratzer",
+"start": 30.243,
+"end": 30.692
+},
+{
+"word": "am",
+"start": 30.766,
+"end": 30.841
+},
+{
+"word": "Automaten.",
+"start": 30.916,
+"end": 31.813
+}
+],
+"end": 32.263
+}
+]
+}

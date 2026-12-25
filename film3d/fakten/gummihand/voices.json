@@ -1,0 +1,448 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Ein",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "Hammer",
+    "start": 0.36,
+    "end": 0.64
+   },
+   {
+    "text": "saust",
+    "start": 0.72,
+    "end": 1.12
+   },
+   {
+    "text": "auf",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "die",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "Gummihand,",
+    "start": 1.48,
+    "end": 2.24
+   },
+   {
+    "text": "und",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "du",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "reißt",
+    "start": 2.64,
+    "end": 2.907
+   },
+   {
+    "text": "deine",
+    "start": 2.933,
+    "end": 3.2
+   },
+   {
+    "text": "echte",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "weg.",
+    "start": 3.6,
+    "end": 4.24
+   },
+   {
+    "text": "Getroffen",
+    "start": 4.32,
+    "end": 4.72
+   },
+   {
+    "text": "hat",
+    "start": 4.8,
+    "end": 4.96
+   },
+   {
+    "text": "er",
+    "start": 5,
+    "end": 5.04
+   },
+   {
+    "text": "nur",
+    "start": 5.12,
+    "end": 5.2
+   },
+   {
+    "text": "Gummi.",
+    "start": 5.36,
+    "end": 6.08
+   },
+   {
+    "text": "Dein",
+    "start": 6.12,
+    "end": 6.24
+   },
+   {
+    "text": "Gehirn",
+    "start": 6.32,
+    "end": 6.72
+   },
+   {
+    "text": "hatte",
+    "start": 6.8,
+    "end": 6.96
+   },
+   {
+    "text": "die",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "falsche",
+    "start": 7.16,
+    "end": 7.44
+   },
+   {
+    "text": "Hand",
+    "start": 7.52,
+    "end": 7.76
+   },
+   {
+    "text": "längst",
+    "start": 7.84,
+    "end": 8.16
+   },
+   {
+    "text": "adoptiert.",
+    "start": 8.32,
+    "end": 9.04
+   },
+   {
+    "text": "Der",
+    "start": 9.28,
+    "end": 9.36
+   },
+   {
+    "text": "Trick:",
+    "start": 9.44,
+    "end": 9.96
+   },
+   {
+    "text": "Deine",
+    "start": 10.16,
+    "end": 10.4
+   },
+   {
+    "text": "echte",
+    "start": 10.52,
+    "end": 10.8
+   },
+   {
+    "text": "liegt",
+    "start": 10.88,
+    "end": 11.12
+   },
+   {
+    "text": "hinter",
+    "start": 11.16,
+    "end": 11.44
+   },
+   {
+    "text": "einer",
+    "start": 11.493,
+    "end": 11.6
+   },
+   {
+    "text": "Wand.",
+    "start": 11.68,
+    "end": 12.48
+   },
+   {
+    "text": "Zwei",
+    "start": 12.56,
+    "end": 12.8
+   },
+   {
+    "text": "Pinsel",
+    "start": 12.88,
+    "end": 13.36
+   },
+   {
+    "text": "streicheln",
+    "start": 13.44,
+    "end": 13.92
+   },
+   {
+    "text": "beide",
+    "start": 14,
+    "end": 14.4
+   },
+   {
+    "text": "im",
+    "start": 14.48,
+    "end": 14.56
+   },
+   {
+    "text": "gleichen",
+    "start": 14.64,
+    "end": 14.96
+   },
+   {
+    "text": "Takt.",
+    "start": 15.04,
+    "end": 15.76
+   },
+   {
+    "text": "Dein",
+    "start": 15.8,
+    "end": 16
+   },
+   {
+    "text": "Auge",
+    "start": 16.08,
+    "end": 16.32
+   },
+   {
+    "text": "sieht",
+    "start": 16.4,
+    "end": 16.64
+   },
+   {
+    "text": "den",
+    "start": 16.72,
+    "end": 16.8
+   },
+   {
+    "text": "Strich,",
+    "start": 16.88,
+    "end": 17.52
+   },
+   {
+    "text": "deine",
+    "start": 17.56,
+    "end": 17.76
+   },
+   {
+    "text": "Haut",
+    "start": 17.84,
+    "end": 18.08
+   },
+   {
+    "text": "fühlt",
+    "start": 18.16,
+    "end": 18.48
+   },
+   {
+    "text": "ihn.",
+    "start": 18.6,
+    "end": 19.04
+   },
+   {
+    "text": "Das",
+    "start": 19.12,
+    "end": 19.2
+   },
+   {
+    "text": "passt,",
+    "start": 19.28,
+    "end": 19.84
+   },
+   {
+    "text": "also",
+    "start": 20,
+    "end": 20.16
+   },
+   {
+    "text": "macht",
+    "start": 20.24,
+    "end": 20.4
+   },
+   {
+    "text": "dein",
+    "start": 20.44,
+    "end": 20.56
+   },
+   {
+    "text": "Gehirn",
+    "start": 20.6,
+    "end": 21.04
+   },
+   {
+    "text": "eine",
+    "start": 21.08,
+    "end": 21.28
+   },
+   {
+    "text": "Hand",
+    "start": 21.36,
+    "end": 21.52
+   },
+   {
+    "text": "daraus.",
+    "start": 21.6,
+    "end": 22.28
+   },
+   {
+    "text": "Bald",
+    "start": 22.48,
+    "end": 22.72
+   },
+   {
+    "text": "spüren",
+    "start": 22.8,
+    "end": 23.2
+   },
+   {
+    "text": "viele",
+    "start": 23.28,
+    "end": 23.6
+   },
+   {
+    "text": "den",
+    "start": 23.68,
+    "end": 23.76
+   },
+   {
+    "text": "Pinsel",
+    "start": 23.84,
+    "end": 24.24
+   },
+   {
+    "text": "im",
+    "start": 24.32,
+    "end": 24.4
+   },
+   {
+    "text": "Gummi.",
+    "start": 24.48,
+    "end": 24.96
+   },
+   {
+    "text": "Streicheln",
+    "start": 25.12,
+    "end": 25.52
+   },
+   {
+    "text": "sie",
+    "start": 25.6,
+    "end": 25.68
+   },
+   {
+    "text": "versetzt,",
+    "start": 25.76,
+    "end": 26.48
+   },
+   {
+    "text": "klappt",
+    "start": 26.52,
+    "end": 26.8
+   },
+   {
+    "text": "es",
+    "start": 26.84,
+    "end": 26.88
+   },
+   {
+    "text": "kaum",
+    "start": 26.96,
+    "end": 27.12
+   },
+   {
+    "text": "noch.",
+    "start": 27.2,
+    "end": 27.64
+   },
+   {
+    "text": "Wer",
+    "start": 27.84,
+    "end": 27.92
+   },
+   {
+    "text": "der",
+    "start": 28,
+    "end": 28.08
+   },
+   {
+    "text": "falschen",
+    "start": 28.16,
+    "end": 28.56
+   },
+   {
+    "text": "Hand",
+    "start": 28.68,
+    "end": 28.8
+   },
+   {
+    "text": "droht,",
+    "start": 28.88,
+    "end": 29.28
+   },
+   {
+    "text": "bringt",
+    "start": 29.32,
+    "end": 29.52
+   },
+   {
+    "text": "dich",
+    "start": 29.573,
+    "end": 29.68
+   },
+   {
+    "text": "ins",
+    "start": 29.76,
+    "end": 29.84
+   },
+   {
+    "text": "Schwitzen.",
+    "start": 29.88,
+    "end": 30.64
+   },
+   {
+    "text": "Nur",
+    "start": 30.72,
+    "end": 30.96
+   },
+   {
+    "text": "eine",
+    "start": 31,
+    "end": 31.28
+   },
+   {
+    "text": "bleibt",
+    "start": 31.36,
+    "end": 31.68
+   },
+   {
+    "text": "völlig",
+    "start": 31.76,
+    "end": 32.08
+   },
+   {
+    "text": "entspannt:",
+    "start": 32.2,
+    "end": 33.04
+   },
+   {
+    "text": "die",
+    "start": 33.12,
+    "end": 33.2
+   },
+   {
+    "text": "Gummihand.",
+    "start": 33.28,
+    "end": 34.24
+   }
+  ]
+ }
+]

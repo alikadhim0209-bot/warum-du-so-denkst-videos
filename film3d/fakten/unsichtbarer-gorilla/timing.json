@@ -1,0 +1,517 @@
+{
+"dur": 34.88,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Zähl",
+"start": 0.037,
+"end": 0.262
+},
+{
+"word": "mit:",
+"start": 0.336,
+"end": 0.636
+},
+{
+"word": "Wie",
+"start": 0.86,
+"end": 1.009
+},
+{
+"word": "oft",
+"start": 1.084,
+"end": 1.308
+},
+{
+"word": "rollt",
+"start": 1.383,
+"end": 1.533
+},
+{
+"word": "der",
+"start": 1.57,
+"end": 1.607
+},
+{
+"word": "rote",
+"start": 1.682,
+"end": 1.907
+},
+{
+"word": "Ball",
+"start": 1.981,
+"end": 2.131
+},
+{
+"word": "rüber?",
+"start": 2.206,
+"end": 2.804
+}
+],
+"end": 2.829
+},
+{
+"id": "s2",
+"start": 2.829,
+"words": [
+{
+"word": "Der",
+"start": 2.879,
+"end": 2.953
+},
+{
+"word": "schwarze",
+"start": 3.028,
+"end": 3.402
+},
+{
+"word": "zählt",
+"start": 3.477,
+"end": 3.776
+},
+{
+"word": "nicht,",
+"start": 3.813,
+"end": 4.15
+},
+{
+"word": "bleib",
+"start": 4.224,
+"end": 4.449
+},
+{
+"word": "am",
+"start": 4.523,
+"end": 4.598
+},
+{
+"word": "roten",
+"start": 4.673,
+"end": 4.897
+},
+{
+"word": "dran.",
+"start": 4.972,
+"end": 5.495
+}
+],
+"end": 5.5200000000000005
+},
+{
+"id": "s3",
+"start": 5.5200000000000005,
+"words": [
+{
+"word": "Nicht",
+"start": 5.57,
+"end": 5.794
+},
+{
+"word": "blinzeln.",
+"start": 5.832,
+"end": 6.505
+},
+{
+"word": "Und",
+"start": 6.692,
+"end": 7.14
+},
+{
+"word": "Stopp.",
+"start": 7.29,
+"end": 7.888
+}
+],
+"end": 8.062
+},
+{
+"id": "s4",
+"start": 8.062,
+"words": [
+{
+"word": "Sechs",
+"start": 8.112,
+"end": 8.411
+},
+{
+"word": "Mal,",
+"start": 8.486,
+"end": 8.935
+},
+{
+"word": "sehr",
+"start": 9.009,
+"end": 9.159
+},
+{
+"word": "gut.",
+"start": 9.234,
+"end": 9.607
+},
+{
+"word": "Und",
+"start": 9.832,
+"end": 9.907
+},
+{
+"word": "der",
+"start": 9.981,
+"end": 10.056
+},
+{
+"word": "Gorilla?",
+"start": 10.093,
+"end": 10.579
+}
+],
+"end": 10.754
+},
+{
+"id": "s5",
+"start": 10.754,
+"words": [
+{
+"word": "Der",
+"start": 10.804,
+"end": 10.953
+},
+{
+"word": "hier.",
+"start": 11.028,
+"end": 11.402
+},
+{
+"word": "Er",
+"start": 11.551,
+"end": 11.626
+},
+{
+"word": "lief",
+"start": 11.701,
+"end": 11.85
+},
+{
+"word": "gerade",
+"start": 11.925,
+"end": 12.224
+},
+{
+"word": "mitten",
+"start": 12.299,
+"end": 12.523
+},
+{
+"word": "durchs",
+"start": 12.561,
+"end": 12.822
+},
+{
+"word": "Bild.",
+"start": 12.922,
+"end": 13.421
+}
+],
+"end": 13.594999999999999
+},
+{
+"id": "s6",
+"start": 13.594999999999999,
+"words": [
+{
+"word": "Im",
+"start": 13.645,
+"end": 13.794
+},
+{
+"word": "Originalversuch",
+"start": 13.869,
+"end": 14.841
+},
+{
+"word": "zählten",
+"start": 14.916,
+"end": 15.29
+},
+{
+"word": "Leute",
+"start": 15.364,
+"end": 15.664
+},
+{
+"word": "Ballpässe.",
+"start": 15.738,
+"end": 16.411
+}
+],
+"end": 16.586
+},
+{
+"id": "s7",
+"start": 16.586,
+"words": [
+{
+"word": "Etwa",
+"start": 16.636,
+"end": 16.86
+},
+{
+"word": "die",
+"start": 16.935,
+"end": 17.009
+},
+{
+"word": "Hälfte",
+"start": 17.084,
+"end": 17.458
+},
+{
+"word": "übersah",
+"start": 17.533,
+"end": 17.981
+},
+{
+"word": "den",
+"start": 18.056,
+"end": 18.131
+},
+{
+"word": "Menschen",
+"start": 18.206,
+"end": 18.505
+},
+{
+"word": "im",
+"start": 18.579,
+"end": 18.654
+},
+{
+"word": "Gorillakostüm.",
+"start": 18.692,
+"end": 19.776
+}
+],
+"end": 19.95
+},
+{
+"id": "s8",
+"start": 19.95,
+"words": [
+{
+"word": "Später",
+"start": 20.0,
+"end": 20.374
+},
+{
+"word": "zeigte",
+"start": 20.449,
+"end": 20.748
+},
+{
+"word": "ein",
+"start": 20.822,
+"end": 20.897
+},
+{
+"word": "Test:",
+"start": 21.047,
+"end": 21.57
+},
+{
+"word": "Manche",
+"start": 21.645,
+"end": 21.869
+},
+{
+"word": "schauten",
+"start": 21.944,
+"end": 22.318
+},
+{
+"word": "direkt",
+"start": 22.43,
+"end": 22.692
+},
+{
+"word": "hin",
+"start": 22.766,
+"end": 22.991
+},
+{
+"word": "und",
+"start": 23.065,
+"end": 23.215
+},
+{
+"word": "merkten",
+"start": 23.29,
+"end": 23.664
+},
+{
+"word": "nichts.",
+"start": 23.701,
+"end": 24.486
+}
+],
+"end": 24.511
+},
+{
+"id": "s9",
+"start": 24.511,
+"words": [
+{
+"word": "Das",
+"start": 24.561,
+"end": 24.636
+},
+{
+"word": "Bild",
+"start": 24.71,
+"end": 24.935
+},
+{
+"word": "kommt",
+"start": 25.009,
+"end": 25.159
+},
+{
+"word": "im",
+"start": 25.271,
+"end": 25.383
+},
+{
+"word": "Auge",
+"start": 25.458,
+"end": 25.757
+},
+{
+"word": "an,",
+"start": 25.869,
+"end": 26.206
+},
+{
+"word": "aber",
+"start": 26.318,
+"end": 26.43
+},
+{
+"word": "dein",
+"start": 26.467,
+"end": 26.654
+},
+{
+"word": "Kopf",
+"start": 26.729,
+"end": 27.028
+},
+{
+"word": "zählt",
+"start": 27.178,
+"end": 27.402
+},
+{
+"word": "gerade.",
+"start": 27.477,
+"end": 28.15
+}
+],
+"end": 28.212
+},
+{
+"id": "s10",
+"start": 28.212,
+"words": [
+{
+"word": "Aufmerksamkeit",
+"start": 28.262,
+"end": 28.972
+},
+{
+"word": "ist",
+"start": 29.047,
+"end": 29.121
+},
+{
+"word": "eine",
+"start": 29.196,
+"end": 29.421
+},
+{
+"word": "Taschenlampe:",
+"start": 29.47,
+"end": 30.393
+},
+{
+"word": "Daneben",
+"start": 30.493,
+"end": 30.916
+},
+{
+"word": "bleibt",
+"start": 30.953,
+"end": 31.14
+},
+{
+"word": "es",
+"start": 31.215,
+"end": 31.29
+},
+{
+"word": "dunkel.",
+"start": 31.327,
+"end": 31.963
+}
+],
+"end": 32.025000000000006
+},
+{
+"id": "s11",
+"start": 32.025000000000006,
+"words": [
+{
+"word": "Genau",
+"start": 32.075,
+"end": 32.336
+},
+{
+"word": "so",
+"start": 32.411,
+"end": 32.561
+},
+{
+"word": "suchst",
+"start": 32.71,
+"end": 32.935
+},
+{
+"word": "du",
+"start": 33.009,
+"end": 33.084
+},
+{
+"word": "die",
+"start": 33.159,
+"end": 33.234
+},
+{
+"word": "Butter",
+"start": 33.308,
+"end": 33.458
+},
+{
+"word": "im",
+"start": 33.533,
+"end": 33.682
+},
+{
+"word": "Kühlschrank.",
+"start": 33.707,
+"end": 34.43
+}
+],
+"end": 34.88
+}
+]
+}

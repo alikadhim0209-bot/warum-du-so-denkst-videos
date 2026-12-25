@@ -1,0 +1,532 @@
+{
+"dur": 33.011,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "hörst",
+"start": 0.262,
+"end": 0.411
+},
+{
+"word": "dein",
+"start": 0.449,
+"end": 0.636
+},
+{
+"word": "Lieblingslied,",
+"start": 0.71,
+"end": 1.682
+},
+{
+"word": "und",
+"start": 1.757,
+"end": 1.832
+},
+{
+"word": "an",
+"start": 1.907,
+"end": 1.981
+},
+{
+"word": "deinem",
+"start": 2.019,
+"end": 2.28
+},
+{
+"word": "Arm",
+"start": 2.355,
+"end": 2.579
+},
+{
+"word": "stehen",
+"start": 2.654,
+"end": 2.879
+},
+{
+"word": "die",
+"start": 2.953,
+"end": 3.028
+},
+{
+"word": "Haare",
+"start": 3.103,
+"end": 3.402
+},
+{
+"word": "auf.",
+"start": 3.477,
+"end": 4.15
+}
+],
+"end": 4.1370000000000005
+},
+{
+"id": "s2",
+"start": 4.1370000000000005,
+"words": [
+{
+"word": "Dabei",
+"start": 4.187,
+"end": 4.449
+},
+{
+"word": "ist",
+"start": 4.523,
+"end": 4.598
+},
+{
+"word": "dir",
+"start": 4.636,
+"end": 4.673
+},
+{
+"word": "gar",
+"start": 4.748,
+"end": 4.822
+},
+{
+"word": "nicht",
+"start": 4.897,
+"end": 5.047
+},
+{
+"word": "kalt.",
+"start": 5.084,
+"end": 5.794
+}
+],
+"end": 5.782
+},
+{
+"id": "s3",
+"start": 5.782,
+"words": [
+{
+"word": "Deine",
+"start": 5.832,
+"end": 6.019
+},
+{
+"word": "Haare",
+"start": 6.093,
+"end": 6.393
+},
+{
+"word": "stecken",
+"start": 6.467,
+"end": 6.766
+},
+{
+"word": "schräg",
+"start": 6.841,
+"end": 7.215
+},
+{
+"word": "in",
+"start": 7.252,
+"end": 7.29
+},
+{
+"word": "der",
+"start": 7.364,
+"end": 7.439
+},
+{
+"word": "Haut.",
+"start": 7.514,
+"end": 8.112
+}
+],
+"end": 8.136999999999999
+},
+{
+"id": "s4",
+"start": 8.136999999999999,
+"words": [
+{
+"word": "An",
+"start": 8.187,
+"end": 8.262
+},
+{
+"word": "fast",
+"start": 8.336,
+"end": 8.561
+},
+{
+"word": "jedem",
+"start": 8.636,
+"end": 8.935
+},
+{
+"word": "hängt",
+"start": 9.009,
+"end": 9.234
+},
+{
+"word": "ein",
+"start": 9.346,
+"end": 9.458
+},
+{
+"word": "winziger",
+"start": 9.533,
+"end": 9.981
+},
+{
+"word": "Muskel.",
+"start": 10.056,
+"end": 10.692
+}
+],
+"end": 10.902999999999999
+},
+{
+"id": "s5",
+"start": 10.902999999999999,
+"words": [
+{
+"word": "Kälte,",
+"start": 10.953,
+"end": 11.551
+},
+{
+"word": "Schreck",
+"start": 11.589,
+"end": 11.925
+},
+{
+"word": "oder",
+"start": 12.075,
+"end": 12.299
+},
+{
+"word": "starke",
+"start": 12.374,
+"end": 12.748
+},
+{
+"word": "Gefühle",
+"start": 12.822,
+"end": 13.271
+},
+{
+"word": "lösen",
+"start": 13.346,
+"end": 13.645
+},
+{
+"word": "Alarm",
+"start": 13.72,
+"end": 14.093
+},
+{
+"word": "aus.",
+"start": 14.243,
+"end": 14.467
+}
+],
+"end": 14.642
+},
+{
+"id": "s6",
+"start": 14.642,
+"words": [
+{
+"word": "Der",
+"start": 14.692,
+"end": 14.916
+},
+{
+"word": "spannt",
+"start": 14.991,
+"end": 15.29
+},
+{
+"word": "die",
+"start": 15.327,
+"end": 15.364
+},
+{
+"word": "Muskeln",
+"start": 15.439,
+"end": 15.813
+},
+{
+"word": "an,",
+"start": 15.888,
+"end": 16.187
+},
+{
+"word": "ohne",
+"start": 16.262,
+"end": 16.411
+},
+{
+"word": "dich",
+"start": 16.486,
+"end": 16.636
+},
+{
+"word": "zu",
+"start": 16.673,
+"end": 16.71
+},
+{
+"word": "fragen.",
+"start": 16.785,
+"end": 17.533
+}
+],
+"end": 17.557
+},
+{
+"id": "s7",
+"start": 17.557,
+"words": [
+{
+"word": "Das",
+"start": 17.607,
+"end": 17.682
+},
+{
+"word": "Haar",
+"start": 17.757,
+"end": 17.907
+},
+{
+"word": "richtet",
+"start": 17.981,
+"end": 18.28
+},
+{
+"word": "sich",
+"start": 18.318,
+"end": 18.505
+},
+{
+"word": "auf,",
+"start": 18.692,
+"end": 18.953
+},
+{
+"word": "die",
+"start": 19.028,
+"end": 19.103
+},
+{
+"word": "Haut",
+"start": 19.178,
+"end": 19.402
+},
+{
+"word": "wird",
+"start": 19.439,
+"end": 19.551
+},
+{
+"word": "zum",
+"start": 19.626,
+"end": 19.776
+},
+{
+"word": "Hügel.",
+"start": 19.85,
+"end": 20.523
+}
+],
+"end": 20.548
+},
+{
+"id": "s8",
+"start": 20.548,
+"words": [
+{
+"word": "Bei",
+"start": 20.598,
+"end": 20.673
+},
+{
+"word": "einer",
+"start": 20.748,
+"end": 20.897
+},
+{
+"word": "Katze",
+"start": 20.972,
+"end": 21.271
+},
+{
+"word": "hat",
+"start": 21.346,
+"end": 21.421
+},
+{
+"word": "das",
+"start": 21.495,
+"end": 21.57
+},
+{
+"word": "Sinn:",
+"start": 21.645,
+"end": 22.093
+},
+{
+"word": "Sie",
+"start": 22.168,
+"end": 22.243
+},
+{
+"word": "wirkt",
+"start": 22.318,
+"end": 22.467
+},
+{
+"word": "gleich",
+"start": 22.542,
+"end": 22.766
+},
+{
+"word": "größer.",
+"start": 22.841,
+"end": 23.402
+}
+],
+"end": 23.538999999999998
+},
+{
+"id": "s9",
+"start": 23.538999999999998,
+"words": [
+{
+"word": "Deine",
+"start": 23.589,
+"end": 23.813
+},
+{
+"word": "Gänsehaut",
+"start": 23.888,
+"end": 24.486
+},
+{
+"word": "ist",
+"start": 24.561,
+"end": 24.636
+},
+{
+"word": "wahrscheinlich",
+"start": 24.673,
+"end": 25.159
+},
+{
+"word": "ein",
+"start": 25.234,
+"end": 25.308
+},
+{
+"word": "Rest",
+"start": 25.383,
+"end": 25.607
+},
+{
+"word": "aus",
+"start": 25.682,
+"end": 25.832
+},
+{
+"word": "haarigeren",
+"start": 25.907,
+"end": 26.505
+},
+{
+"word": "Zeiten.",
+"start": 26.579,
+"end": 27.252
+}
+],
+"end": 27.24
+},
+{
+"id": "s10",
+"start": 27.24,
+"words": [
+{
+"word": "Dein",
+"start": 27.29,
+"end": 27.402
+},
+{
+"word": "Körper",
+"start": 27.477,
+"end": 27.776
+},
+{
+"word": "plustert",
+"start": 27.85,
+"end": 28.299
+},
+{
+"word": "sich",
+"start": 28.374,
+"end": 28.523
+},
+{
+"word": "auf,",
+"start": 28.598,
+"end": 28.897
+},
+{
+"word": "um",
+"start": 28.972,
+"end": 29.047
+},
+{
+"word": "gefährlich",
+"start": 29.234,
+"end": 29.57
+},
+{
+"word": "auszusehen.",
+"start": 29.645,
+"end": 30.43
+}
+],
+"end": 30.567
+},
+{
+"id": "s11",
+"start": 30.567,
+"words": [
+{
+"word": "Mit",
+"start": 30.617,
+"end": 30.766
+},
+{
+"word": "ungefähr",
+"start": 30.916,
+"end": 31.29
+},
+{
+"word": "zwölf",
+"start": 31.439,
+"end": 31.813
+},
+{
+"word": "Haaren.",
+"start": 31.888,
+"end": 32.561
+}
+],
+"end": 33.011
+}
+]
+}

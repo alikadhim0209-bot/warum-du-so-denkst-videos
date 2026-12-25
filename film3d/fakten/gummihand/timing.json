@@ -1,0 +1,522 @@
+{
+"dur": 32.487,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Ein",
+"start": 0.037,
+"end": 0.262
+},
+{
+"word": "Hammer",
+"start": 0.374,
+"end": 0.636
+},
+{
+"word": "saust",
+"start": 0.71,
+"end": 1.084
+},
+{
+"word": "auf",
+"start": 1.159,
+"end": 1.234
+},
+{
+"word": "die",
+"start": 1.308,
+"end": 1.383
+},
+{
+"word": "Gummihand,",
+"start": 1.421,
+"end": 2.131
+},
+{
+"word": "und",
+"start": 2.206,
+"end": 2.28
+},
+{
+"word": "du",
+"start": 2.355,
+"end": 2.43
+},
+{
+"word": "reißt",
+"start": 2.505,
+"end": 2.754
+},
+{
+"word": "deine",
+"start": 2.779,
+"end": 3.028
+},
+{
+"word": "echte",
+"start": 3.103,
+"end": 3.327
+},
+{
+"word": "weg.",
+"start": 3.402,
+"end": 4.0
+}
+],
+"end": 4.025
+},
+{
+"id": "s2",
+"start": 4.025,
+"words": [
+{
+"word": "Getroffen",
+"start": 4.075,
+"end": 4.449
+},
+{
+"word": "hat",
+"start": 4.523,
+"end": 4.673
+},
+{
+"word": "er",
+"start": 4.71,
+"end": 4.748
+},
+{
+"word": "nur",
+"start": 4.822,
+"end": 4.897
+},
+{
+"word": "Gummi.",
+"start": 5.047,
+"end": 5.72
+}
+],
+"end": 5.707
+},
+{
+"id": "s3",
+"start": 5.707,
+"words": [
+{
+"word": "Dein",
+"start": 5.757,
+"end": 5.869
+},
+{
+"word": "Gehirn",
+"start": 5.944,
+"end": 6.318
+},
+{
+"word": "hatte",
+"start": 6.393,
+"end": 6.542
+},
+{
+"word": "die",
+"start": 6.617,
+"end": 6.692
+},
+{
+"word": "falsche",
+"start": 6.729,
+"end": 6.991
+},
+{
+"word": "Hand",
+"start": 7.065,
+"end": 7.29
+},
+{
+"word": "längst",
+"start": 7.364,
+"end": 7.664
+},
+{
+"word": "adoptiert.",
+"start": 7.813,
+"end": 8.486
+}
+],
+"end": 8.66
+},
+{
+"id": "s4",
+"start": 8.66,
+"words": [
+{
+"word": "Der",
+"start": 8.71,
+"end": 8.785
+},
+{
+"word": "Trick:",
+"start": 8.86,
+"end": 9.346
+},
+{
+"word": "Deine",
+"start": 9.533,
+"end": 9.757
+},
+{
+"word": "echte",
+"start": 9.869,
+"end": 10.131
+},
+{
+"word": "liegt",
+"start": 10.206,
+"end": 10.43
+},
+{
+"word": "hinter",
+"start": 10.467,
+"end": 10.729
+},
+{
+"word": "einer",
+"start": 10.779,
+"end": 10.879
+},
+{
+"word": "Wand.",
+"start": 10.953,
+"end": 11.701
+}
+],
+"end": 11.725999999999999
+},
+{
+"id": "s5",
+"start": 11.725999999999999,
+"words": [
+{
+"word": "Zwei",
+"start": 11.776,
+"end": 12.0
+},
+{
+"word": "Pinsel",
+"start": 12.075,
+"end": 12.523
+},
+{
+"word": "streicheln",
+"start": 12.598,
+"end": 13.047
+},
+{
+"word": "beide",
+"start": 13.121,
+"end": 13.495
+},
+{
+"word": "im",
+"start": 13.57,
+"end": 13.645
+},
+{
+"word": "gleichen",
+"start": 13.72,
+"end": 14.019
+},
+{
+"word": "Takt.",
+"start": 14.093,
+"end": 14.766
+}
+],
+"end": 14.754
+},
+{
+"id": "s6",
+"start": 14.754,
+"words": [
+{
+"word": "Dein",
+"start": 14.804,
+"end": 14.991
+},
+{
+"word": "Auge",
+"start": 15.065,
+"end": 15.29
+},
+{
+"word": "sieht",
+"start": 15.364,
+"end": 15.589
+},
+{
+"word": "den",
+"start": 15.664,
+"end": 15.738
+},
+{
+"word": "Strich,",
+"start": 15.813,
+"end": 16.411
+},
+{
+"word": "deine",
+"start": 16.449,
+"end": 16.636
+},
+{
+"word": "Haut",
+"start": 16.71,
+"end": 16.935
+},
+{
+"word": "fühlt",
+"start": 17.009,
+"end": 17.308
+},
+{
+"word": "ihn.",
+"start": 17.421,
+"end": 17.832
+}
+],
+"end": 17.857
+},
+{
+"id": "s7",
+"start": 17.857,
+"words": [
+{
+"word": "Das",
+"start": 17.907,
+"end": 17.981
+},
+{
+"word": "passt,",
+"start": 18.056,
+"end": 18.579
+},
+{
+"word": "also",
+"start": 18.729,
+"end": 18.879
+},
+{
+"word": "macht",
+"start": 18.953,
+"end": 19.103
+},
+{
+"word": "dein",
+"start": 19.14,
+"end": 19.252
+},
+{
+"word": "Gehirn",
+"start": 19.29,
+"end": 19.701
+},
+{
+"word": "eine",
+"start": 19.738,
+"end": 19.925
+},
+{
+"word": "Hand",
+"start": 20.0,
+"end": 20.15
+},
+{
+"word": "daraus.",
+"start": 20.224,
+"end": 20.86
+}
+],
+"end": 20.997
+},
+{
+"id": "s8",
+"start": 20.997,
+"words": [
+{
+"word": "Bald",
+"start": 21.047,
+"end": 21.271
+},
+{
+"word": "spüren",
+"start": 21.346,
+"end": 21.72
+},
+{
+"word": "viele",
+"start": 21.794,
+"end": 22.093
+},
+{
+"word": "den",
+"start": 22.168,
+"end": 22.243
+},
+{
+"word": "Pinsel",
+"start": 22.318,
+"end": 22.692
+},
+{
+"word": "im",
+"start": 22.766,
+"end": 22.841
+},
+{
+"word": "Gummi.",
+"start": 22.916,
+"end": 23.364
+}
+],
+"end": 23.464
+},
+{
+"id": "s9",
+"start": 23.464,
+"words": [
+{
+"word": "Streicheln",
+"start": 23.514,
+"end": 23.888
+},
+{
+"word": "sie",
+"start": 23.963,
+"end": 24.037
+},
+{
+"word": "versetzt,",
+"start": 24.112,
+"end": 24.785
+},
+{
+"word": "klappt",
+"start": 24.822,
+"end": 25.084
+},
+{
+"word": "es",
+"start": 25.121,
+"end": 25.159
+},
+{
+"word": "kaum",
+"start": 25.234,
+"end": 25.383
+},
+{
+"word": "noch.",
+"start": 25.458,
+"end": 25.869
+}
+],
+"end": 26.006
+},
+{
+"id": "s10",
+"start": 26.006,
+"words": [
+{
+"word": "Wer",
+"start": 26.056,
+"end": 26.131
+},
+{
+"word": "der",
+"start": 26.206,
+"end": 26.28
+},
+{
+"word": "falschen",
+"start": 26.355,
+"end": 26.729
+},
+{
+"word": "Hand",
+"start": 26.841,
+"end": 26.953
+},
+{
+"word": "droht,",
+"start": 27.028,
+"end": 27.402
+},
+{
+"word": "bringt",
+"start": 27.439,
+"end": 27.626
+},
+{
+"word": "dich",
+"start": 27.676,
+"end": 27.776
+},
+{
+"word": "ins",
+"start": 27.85,
+"end": 27.925
+},
+{
+"word": "Schwitzen.",
+"start": 27.963,
+"end": 28.673
+}
+],
+"end": 28.698
+},
+{
+"id": "s11",
+"start": 28.698,
+"words": [
+{
+"word": "Nur",
+"start": 28.748,
+"end": 28.972
+},
+{
+"word": "eine",
+"start": 29.009,
+"end": 29.271
+},
+{
+"word": "bleibt",
+"start": 29.346,
+"end": 29.645
+},
+{
+"word": "völlig",
+"start": 29.72,
+"end": 30.019
+},
+{
+"word": "entspannt:",
+"start": 30.131,
+"end": 30.916
+},
+{
+"word": "die",
+"start": 30.991,
+"end": 31.065
+},
+{
+"word": "Gummihand.",
+"start": 31.14,
+"end": 32.037
+}
+],
+"end": 32.487
+}
+]
+}

@@ -1,0 +1,390 @@
+{
+ "slug": "geldautomat-zaehlt",
+ "kanal": "goat",
+ "title": "Zwei Scheine kleben zusammen: Merkt das der Geldautomat?",
+ "question": "Woher weiß der Geldautomat, dass nicht zwei Scheine aneinanderkleben?",
+ "description": "Im Geldautomaten wird jeder Schein einzeln herausgezogen und geprüft. Kleben zwei zusammen, landen sie meist in einem eigenen Fach. Vergessenes Geld wird in der Regel wieder gutgeschrieben. Keine Anlageberatung.",
+ "hashtags": [
+  "#Geldautomat",
+  "#Technik",
+  "#Fakten",
+  "#3D",
+  "#Shorts"
+ ],
+ "tags": [
+  "Geldautomat",
+  "wie funktioniert ein Geldautomat",
+  "Geldautomat verzählt sich",
+  "Scheine kleben zusammen",
+  "Bargeld",
+  "Querschnitt",
+  "Technik erklärt",
+  "3D Animation"
+ ],
+ "first_comment": "Ich zähle am Automaten trotzdem jedes Mal nach, reine Gewohnheit. Zählst du auch nach oder steckst du einfach ein? Über ein Abo freue ich mich, dann schneiden wir bald das nächste Ding auf.",
+ "cover_text": "Zwei statt einem?",
+ "musik": "entschlossen",
+ "nachfrage": [
+  {
+   "title": "How Does an ATM Count & Dispense Money? 💵🤯 | Inside an ATM Machine",
+   "views": 40178482,
+   "url": "https://www.youtube.com/watch?v=NArAKj4zbB8"
+  },
+  {
+   "title": "How ATM Works? 💳 | ATM Machine Kaise Kaam Karti Hai 🔥 | Full 3D Explanation #indianaccounts #allind",
+   "views": 12228928,
+   "url": "https://www.youtube.com/watch?v=SZt6i-xg5pI"
+  },
+  {
+   "title": "How ATM machine actually works ?",
+   "views": 5246386,
+   "url": "https://www.youtube.com/watch?v=xtimt_-pAeM"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Im Automaten stehen mehrere Kassetten; das Geld läuft über Transportbänder ins Ausgabefach.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzplanung/banking-tipps/so-funktionieren-geldautomaten.html",
+   "zitat": "greift der Geldautomat auf die vier bis acht Bargeldkassetten im Inneren zu. Die entsprechende Geldmenge wird gezogen und über Transportbänder ins Ausgabefach befördert.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; auf sparkasse.de gibt es zwei fast gleiche Seiten"
+  },
+  {
+   "aussage": "Sensoren merken, wenn Scheine aneinanderkleben.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzplanung/banking-tipps/so-funktionieren-geldautomaten.html",
+   "zitat": "Sensoren überprüfen, wie viele Scheine sich bewegen und ausgegeben werden. Sie merken auch, wenn Scheine aneinander kleben.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Aussortierte und vergessene Scheine landen in einem Extrafach.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzplanung/banking-tipps/so-funktionieren-geldautomaten.html",
+   "zitat": "Fehlerhafte Scheine wandern zurück in eine Extra-Kassette. Hier landen sie übrigens auch, wenn Sie Geld im Automaten vergessen.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Abzug mit Rollen: ein Schein nach dem anderen vom Stapel.",
+   "url": "https://patents.google.com/patent/US4494747",
+   "zitat": "a friction picker mechanism of simple construction for reliably feeding paper notes one at a time from a supply stack of notes",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Abzug mit Saugern ist die andere übliche Bauart; es gibt auch Mischungen aus Sauger und Rolle.",
+   "url": "https://patents.google.com/patent/US4544149",
+   "zitat": "picker mechanisms for ATMs which pick notes from a stack and deliver the notes one at a time were typically pneumatic or suction types",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; Zuordnung zu genau diesem Patent der Reihe nicht sicher"
+  },
+  {
+   "aussage": "Doppelte Scheine werden oft über die Dicke erkannt (Tastrolle), andere Geräte nutzen Ultraschall oder andere Sensoren.",
+   "url": "https://data.epo.org/publication-server/rest/v1.2/patents/EP2373560NWB1/document.pdf",
+   "zitat": "Mechanische Rollenabtaster messen die Dicke des transportierten Papiers; ein Fühler wird je nach Dicke ausgelenkt (sinngemäß)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar; Aussage steht in mehreren Patenten"
+  },
+  {
+   "aussage": "Eine Weiche leitet falsch gezogene Scheine in das Rückweisungsfach.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4676432",
+   "zitat": "the microcomputer 5 will cause the diverter 13 to guide the banknotes to the reject bin 17",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Danach versucht der Automat erneut, einen einzelnen Schein zu ziehen.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6648220",
+   "zitat": "may thereafter make further attempts to pick a single note",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Ein Euroschein ist rund 0,12 Millimeter dick.",
+   "url": "https://www.oenb.at/en/the-euro/cash-management/banknotes.html",
+   "zitat": "Size: 120 x 62 x 0.12 mm",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Nach einem doppelten Schein versucht der Automat erneut, einen einzelnen zu ziehen.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6568591",
+   "zitat": "If a double is sensed at a step 512 the note is retracted at a step 514 and an effort is again made to pick a single note.",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar; bei diesem Gerät wird zuerst zurückgezogen, das Patent 4982947 beschreibt Aussortieren und neuen Abzug (a further pick operation is initiated)"
+  },
+  {
+   "aussage": "Vergessenes Geld wird nach kurzer Zeit wieder eingezogen und in aller Regel gutgeschrieben.",
+   "url": "https://www.sparkasse.de/pk/ratgeber/finanzplanung/finanzen-und-haushalt/bargeld/geld-im-automaten-vergessen.html",
+   "zitat": "Standardmäßig wird das Geld nämlich nach 20 bis 30 Sekunden automatisch wieder eingezogen.",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar; der Satz stand im Suchauszug mehrerer Treffer (Sparkasse, GIGA), Zuordnung zu genau dieser Seite nicht sicher"
+  },
+  {
+   "aussage": "Dickenmessung als übliches Verfahren: zu dicke Scheine gehen in ein eigenes Fach.",
+   "url": "https://patents.google.com/patent/US6073837",
+   "zitat": "thickness sensor may be a strain gauge thickness sensor or a linear variable displacement transformer; the stack is diverted to a purge bin",
+   "beleg": "Auszug aus der Websuche (Prüfung 25.12.2026), Seite selbst nicht abrufbar"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Zwei Scheine kleben zusammen. Schenkt dir der Automat jetzt Geld?",
+   "ort": "studio",
+   "bild": "Extremes Makro: Zwei frei erfundene grüne Scheine liegen aufeinander und wandern auf einen schwarzen Ausgabeschlitz (Edelstahl, 17 cm breit) zu, die vordere Ecke klafft auf, so dass man deutlich beide sieht. Dahinter unscharf Karims erwartungsvolles Gesicht.",
+   "bewegung": "Auf 'kleben' versucht die obere Ecke sich zu lösen und klatscht wieder an. Auf 'Schenkt' reißt Karim die Augen auf und reibt sich die Hände, auf 'Geld' zucken die Scheine nach vorn und die Schlitzklappe schnappt vor ihnen zu.",
+   "kamera": "Aus dem Automaten heraus durch den Schlitz auf Karim, schneller Schub",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 2,
+     "sekunden": 0.5,
+     "prompt": "two banknotes slapping together"
+    },
+    {
+     "name": "riegel",
+     "wort": 9,
+     "sekunden": 0.4,
+     "prompt": "metal shutter snapping shut"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Nein. Das fliegt drinnen auf.",
+   "ort": "studio",
+   "bild": "Geldautomat von der Seite, hellgraues Gehäuse mit blauer Front (Standgerät 60 cm breit, 85 cm tief, 150 cm hoch), kein Logo. Karim steht davor.",
+   "bewegung": "Auf 'nein' schüttelt der Bildschirm mit zwei Pixelaugen den Kopf, auf 'drinnen' gleitet die Seitenwand wie eine Schublade weg und zeigt das beleuchtete Innere.",
+   "kamera": "Halbtotale von der Seite, dann Flug in den aufgeschnittenen Automaten",
+   "sfx": [
+    {
+     "name": "schublade_auf",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "panel sliding open"
+    },
+    {
+     "name": "whoosh",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "camera dive whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Hinter der Klappe stehen Kassetten voller Scheine.",
+   "ort": "studio",
+   "bild": "Innenansicht im Längsschnitt: vier schwarze Kassetten übereinander (je 45 x 20 x 13 cm), die Seitenwand jeder Kassette fehlt. Darin stehen die erfundenen Scheine hochkant dicht an dicht, eine Farbe je Kassette. Darüber der Transportweg aus zwei hellen Bändern bis zum Ausgabeschlitz oben.",
+   "bewegung": "Auf 'Kassetten' leuchten die vier nacheinander von unten nach oben auf, auf 'Scheine' drückt eine Feder die Stapel ein Stück nach vorn, sie federn nach.",
+   "kamera": "Fahrt von unten nach oben an den Kassetten entlang",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "four metallic clicks in a row"
+    },
+    {
+     "name": "papier_schwer",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "thick paper stack pushed forward"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Sauger oder Rollen ziehen sie einzeln heraus.",
+   "ort": "studio",
+   "bild": "Nah auf die Vorderkante zweier Kassetten nebeneinander im Schnitt. Links zwei schwarze Gummisauger (12 mm), rechts ein Paar geriffelter orangefarbener Gummirollen (30 mm).",
+   "bewegung": "Auf 'Sauger' setzen links die Näpfe auf, der vorderste Schein wölbt sich und löst sich. Auf 'Rollen' drehen sich rechts die Rollen und ziehen einen Schein nach oben. Ab 'einzeln' geht es im Takt weiter: Schein, Schein, Schein.",
+   "kamera": "Makro frontal, kleine Fahrt von links nach rechts",
+   "sfx": [
+    {
+     "name": "plopp_hohl",
+     "wort": 0,
+     "sekunden": 0.3,
+     "prompt": "small suction pop"
+    },
+    {
+     "name": "scheine_zaehlen",
+     "wort": 5,
+     "sekunden": 1.5,
+     "prompt": "banknotes rattering through a machine"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Dann wird meist gemessen, wie dick jeder ist.",
+   "ort": "studio",
+   "bild": "Die Messstelle im Schnitt: unten eine feste Stahlrolle, darüber eine kleine federnde Tastrolle (beide 20 mm) an einem Hebel mit Zeiger. Dazwischen läuft ein einzelner blauer Schein von links nach rechts.",
+   "bewegung": "Auf 'gemessen' läuft der Schein zwischen die Rollen, die obere hebt sich ein winziges bisschen, auf 'dick' geht der Zeiger auf ein grünes Feld.",
+   "kamera": "Makro genau auf Höhe des Scheins, Kamera läuft mit",
+   "sfx": [
+    {
+     "name": "rad_surrt",
+     "wort": 3,
+     "sekunden": 0.9,
+     "prompt": "small rollers whirring"
+    },
+    {
+     "name": "taste_klick",
+     "wort": 5,
+     "sekunden": 0.3,
+     "prompt": "light confirming click"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Ein Schein ist nur gut ein Zehntel Millimeter dick.",
+   "ort": "studio",
+   "bild": "Stark vergrößerte Kante eines Scheins (faserige Baumwolle, 0,12 mm), daneben zum Vergleich hochkant eine Euromünze (vereinfacht, 2,33 mm dick), die wie eine Mauer daneben steht.",
+   "bewegung": "Auf 'Schein' schiebt sich die Kante ins Bild, auf 'Zehntel' schließen sich zwei Messbacken einer Schieblehre um den Schein, auf 'dick' zittert die Kante durch den Luftzug.",
+   "kamera": "Extremes Makro, seitliche Fahrt von der Münze zum Schein",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "thin paper flick"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 6,
+     "sekunden": 0.3,
+     "prompt": "caliper closing"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Kommen zwei auf einmal, ist das doppelt so dick.",
+   "ort": "studio",
+   "bild": "Wieder die Messstelle aus s5. Zwei grüne Scheine laufen leicht versetzt aufeinander hinein.",
+   "bewegung": "Auf 'zwei' heben die Scheine die Tastrolle deutlich höher, auf 'doppelt' schlägt der Zeiger in ein rotes Feld, das Licht im Bild wird rot.",
+   "kamera": "Gleiches Makro wie s5, kurzer Ruck nach vorn beim Ausschlag",
+   "sfx": [
+    {
+     "name": "gummi_spannen",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "spring lever strained upward"
+    },
+    {
+     "name": "kasse_piep",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "short warning beep"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Sofort klappt eine Weiche um,",
+   "ort": "studio",
+   "bild": "Gabelung des Transportwegs im Schnitt: nach oben geht es zum Ausgabeschlitz, nach hinten unten in ein Fach. An der Gabel sitzt eine orangefarbene, keilförmige Weiche (4 cm).",
+   "bewegung": "Auf 'klappt' schlägt der Keil nach oben um und versperrt den Weg zum Schlitz, die zwei Scheine schießen heran.",
+   "kamera": "Kamera reitet hinter den Scheinen auf die Gabel zu",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "metal flap switching over"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "und beide landen im Extrafach.",
+   "ort": "studio",
+   "bild": "Graue Kassette mit aufgeschnittener Seitenwand (30 x 18 x 10 cm), darin liegen schon ein paar zerknitterte und eingerissene Scheine kreuz und quer.",
+   "bewegung": "Auf 'landen' segeln die beiden Scheine, immer noch aneinanderklebend, in das Fach und bleiben obenauf liegen, auf 'Extrafach' klappt der Deckel zu.",
+   "kamera": "Von oben in das Fach, Kamera fällt mit den Scheinen",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 2,
+     "sekunden": 0.7,
+     "prompt": "two notes fluttering down"
+    },
+    {
+     "name": "schublade_zu",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "metal box closing"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Dann zieht er neu, diesmal nur einen.",
+   "ort": "studio",
+   "bild": "Rollen, Messstelle und Weiche in einem Bild, Schnitt von der Seite. Ein einzelner grüner Schein läuft den ganzen Weg, der Zeiger steht auf Grün. Oben ragt der Schein aus dem Schlitz, Karims Hand wartet.",
+   "bewegung": "Auf 'zieht' ziehen die Rollen neu an, auf 'einen' klappt die Weiche zurück und der Schein fährt nach oben in Karims Hand.",
+   "kamera": "Verfolgungsfahrt mit dem Schein vom Stapel bis in die Hand, in einem Zug",
+   "sfx": [
+    {
+     "name": "scheine_zaehlen",
+     "wort": 1,
+     "sekunden": 1.2,
+     "prompt": "single note run through machine"
+    },
+    {
+     "name": "schein",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "note slides into hand"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Im selben Fach landet oft auch vergessenes Geld.",
+   "ort": "einfacher heller Vorraum mit Geldautomat",
+   "bild": "Karim hat dem Automaten den Rücken zugedreht und tippt auf seinem Handy, im Schlitz stecken noch drei Scheine. Der Automat ist seitlich aufgeschnitten, so sieht man gleichzeitig das Extrafach.",
+   "bewegung": "Auf 'vergessenes' ziehen die Bänder die drei Scheine rückwärts wieder ein, auf 'Geld' fallen sie zu den zwei klebenden Scheinen ins Fach. Karim dreht sich zu spät um.",
+   "kamera": "Halbnah, Schwenk von Karims Hinterkopf auf den leeren Schlitz und in den Schnitt",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "notes pulled back into slot"
+    },
+    {
+     "name": "schublade_zu",
+     "wort": 7,
+     "sekunden": 0.6,
+     "prompt": "lid closing"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Geschenkt kriegst du hier höchstens die Quittung.",
+   "ort": "studio",
+   "bild": "Wie s1 aus dem Automaten heraus durch den Schlitz: Karims Gesicht ganz nah davor, er späht mit einem Auge hinein und hält die offene Hand hin. Unter dem Schlitz sitzt der schmale Belegdrucker.",
+   "bewegung": "Auf 'Geschenkt' schnappt die Klappe kurz auf, Karim strahlt. Auf 'höchstens' schnappt sie zu. Auf 'Quittung' schiebt sich ein langer weißer Papierstreifen (nur graue Linien, keine Schrift) heraus bis an seine Nase, sein Gesicht wird lang. Dahinter wandern im Vordergrund schon wieder zwei klebende Scheine auf den Schlitz zu: Anfang von s1.",
+   "kamera": "Genau der Ausschnitt vom Anfang von s1",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 4,
+     "sekunden": 0.4,
+     "prompt": "shutter snaps shut"
+    },
+    {
+     "name": "papier_schieben",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "receipt paper feeding out of a small printer"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Geldautomat als Standgerät 60 x 85 x 150 cm, abgerundet, hellgrau mit blauer Front, Bildschirm mit zwei einfachen Pixelaugen, Tastenfeld nur angedeutet (keine Eingabe zeigen), Ausgabeschlitz 17 cm breit mit Klappe, darunter Belegschlitz 8 cm; Papierstreifen 8 x 20 cm mit grauen Linien. Seitenwand abnehmbar, Wandstärke 12 mm. Kein Logo, keine Bank.",
+  "Kassetten: vier Stück 45 x 20 x 13 cm, schwarzer Kunststoff mit Griff, Seitenwand offen, innen Andruckplatte mit Feder. Extrafach 30 x 18 x 10 cm, grau, mit Klappdeckel.",
+  "Scheine: frei erfundener Entwurf aus lib/props_gfx.py geldschein, 140 x 77 mm, 0,12 mm dick, drei Farben; als biegsame Fläche, die einem Kurvenweg folgt. Klebendes Paar: zwei Flächen mit leichtem Versatz und offener Ecke. Keine echten Banknoten abbilden.",
+  "Abzug: Gummisauger 12 mm an Hebel; Rollenpaar 30 mm orange geriffelt.",
+  "Transportweg: zwei Bänder (10 mm breit) über Rollen von 20 mm, Gabelung mit Keilweiche 4 cm.",
+  "Messstelle: feste Rolle und Tastrolle je 20 mm, Hebel 5 cm mit Zeiger und Feldern grün und rot; Hub im Bild stark übertrieben (echt nur Zehntelmillimeter).",
+  "Schieblehre-Backen, Euromünze vereinfacht 23,25 x 2,33 mm.",
+  "Mensch: nur Karim (s1, s2, s10 Hand, s11, s12)."
+ ],
+ "neue_sfx": [],
+ "hinweis": "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft. Direktes Öffnen der Quellseiten war in dieser Sitzung gesperrt (Netzwerkregeln). Die Zitate stammen aus den Auszügen der Websuche und sind nicht am Original gegengelesen. Die Messtechnik ist je nach Gerät verschieden (Tastrolle, Ultraschall, andere Sensoren), deshalb \"meist\". Vergessenes Geld wird bei vielen Automaten nach kurzer Zeit wieder eingezogen, deshalb \"oft\". Die Behauptung, das hörbare Rattern sei genau dieser Weg, war nicht zu belegen und kommt nicht vor. Manche Geräte messen stattdessen, wie viel Licht durch den Schein geht."
+}
