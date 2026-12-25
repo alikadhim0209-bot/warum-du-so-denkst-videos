@@ -53,9 +53,9 @@ class Schritte:
             so = schuh.get(wer) or (boden if isinstance(boden, str) else boden.get(ort))
             if not so: raise SystemExit(f'Boden fuer Ort {ort} fehlt')
             L = self.sorte(so); W = [i for i in range(len(L)) if (so, i) not in letzt[-min(4, len(L) - 1):]]; i = int(z.choice(W)); letzt.append((so, i)); x = L[i]; n = 1. if naehe is None else float(np.clip(naehe(t, wer), 0, 1))
-            g = {'rennen': 1.7, 'schleichen': .28, 'humpeln': .9}.get(art, 1.); te = {'rennen': 1.06, 'schleichen': .94}.get(art, 1.)*(1 + .05*(z.random() - .5))*(1.015 if fuss == 'Left' else .985)
+            g = {'rennen': 1.9, 'joggen': 1.4, 'schleichen': .28, 'humpeln': .9}.get(art, 1.); te = {'rennen': 1.08, 'joggen': 1.03, 'schleichen': .94}.get(art, 1.)*(1 + .05*(z.random() - .5))*(1.015 if fuss == 'Left' else .985)
             if art == 'schleichen': x = filt(x, None, 1800)
-            if art == 'rennen': x = x + .5*filt(x, None, 180)   # mehr Gewicht
+            if art in ('rennen', 'joggen'): x = x + .5*filt(x, None, 180)   # mehr Gewicht
             if n < 1: x = filt(x, None, 900 + 9000*n*n)
             v = g*laut*7*(.25 + .75*n)*(1 + .18*(z.random() - .5)); treffer(ziel, t, x, v, .10 if fuss == 'Left' else -.10, te); E.append([round(float(t), 4), f'Schritt {wer} {fuss} ({so})'])
         return E
