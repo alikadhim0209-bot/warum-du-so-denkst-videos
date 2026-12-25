@@ -65,7 +65,7 @@ module.exports = (S, T) => {
     schule(k, [dw[0], dw[1]], { ohne: ['mit1', 'mit4', 'mit8', 'mit3'], je: (n, i) => { const f = ['mit7', 'kind2', 'mit9', 'freund3'].indexOf(n); if (f < 0) return; const w = Math.sin(k.wt * 11 + f * 2); return { emo: 'furious', talk: .55 + .45 * Math.sin(k.wt * 9 + f), arms: { [f % 2 ? RE : LI]: [.62, -.95 + .16 * w, 'fist', 0, 'front', undefined, .1], [f % 2 ? LI : RE]: [.4, .5, 'fist', 0, 'front', undefined, .3] }, lean: 3 * w }; }, vorn: [...sitzer(k), { welt: dw, fn: () => du(k, { ...geht, look: [0, -.2], emo: 'smile' }, w.d, 190) }, { welt: ew, fn: () => edda(k, { ...geht, emo: 'neutral', look: [0, .4], arms: GRIFFARM }, w.e, 195) }] });
     k.sfx('honk', .15, .2); }, { weg: [.3, .9, 'lin'], cam: [1090, 480, 1.16] });
   Z([9, 'Die'], 'TR.a_lauf', k => { const w = paar(k, -.95, -2.05, k.d + .1), dw = ort(w.d, k.wt), ew = ort(w.e, k.wt);
-    schule(k, [dw[0], dw[1]], { ohne: ['mit1', 'mit4', 'mit8', 'mit3'], vorn: [...sitzer(k, 3), { welt: dw, fn: () => du(k, { ...geht, look: [0, -.2], emo: 'smile' }, w.d, 190) }, { welt: ew, fn: () => edda(k, { ...geht, emo: 'neutral', look: [0, .4], arms: GRIFFARM }, w.e, 195) }] });
+    schule(k, [dw[0], dw[1]], { ohne: ['mit1', 'mit4', 'mit8', 'mit3'], vorn: [...sitzer(k), { welt: dw, fn: () => du(k, { ...geht, look: [0, -.2], emo: 'smile' }, w.d, 190) }, { welt: ew, fn: () => edda(k, { ...geht, emo: 'neutral', look: [0, .4], arms: GRIFFARM }, w.e, 195) }] });
     k.sfx('paper', .3, .3); }, { weg: [.35, .52, 'lin'] });
 
   // ---------- Z10 ----------
