@@ -109,6 +109,8 @@ def shot_frames(e, s, strict=False):
         im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
         if layers:
             l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp, hy*1.25, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); im = im*(1-al)+l[..., :3]
+        if s.get('grade'):          # shot["grade"] = [brightness, warmth], e.g. [1.4, .12]: lifts the finished picture without a new render
+            g, wm = s['grade']; im = 255*(np.clip(im, 0, 255)/255)**(1/g)*np.float32([1-wm, 1, 1+wm*.6])
         im = np.clip(im, 0, 255); sm = cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA); bl = cv2.resize(cv2.GaussianBlur(np.clip(sm-190, 0, 65), (0, 0), 9), (OW, OH)); im = im+bl*.35
         sh = cv2.GaussianBlur(im, (0, 0), 1.6); im = im+(im-sh)*.45; gr = cv2.resize(rng.normal(0, 1, (960, 540)).astype('f4'), (OW, OH), interpolation=cv2.INTER_LINEAR); im = im*vig+(gr*2.3)[..., None]; yield np.clip(im, 0, 255).astype('u1')
 F9 = ROOT+'/assets/fonts/Montserrat-900.ttf'

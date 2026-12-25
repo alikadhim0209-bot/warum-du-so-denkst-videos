@@ -618,7 +618,7 @@
    ],
    "pause": 0.5,
    "set": "wohnung",
-   "variant": "nacht",
+   "grade": [1.35, 0.1], "variant": "nacht",
    "focus": "jonas",
    "size": "nah",
    "angle": "links",
