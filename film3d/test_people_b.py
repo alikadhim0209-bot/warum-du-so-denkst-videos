@@ -16,7 +16,7 @@ if out != '-':
     bpy.ops.mesh.primitive_plane_add(size=30); bpy.context.object.data.materials.append(simple_mat('floor', color=(.35, .33, .31, 1), rough=.6))
     if mode == 'sit':
         s = h.spec.get('seat', .46); bpy.ops.mesh.primitive_cube_add(size=1, location=(0, .06, s/2-.012)); c = bpy.context.object; c.scale = (.44, .42, s-.024); c.data.materials.append(simple_mat('seat', color=(.25, .13, .06, 1)))
-    top = e.z+.17; m = top/2; V = dict(full=((-.5, -4.2, 1.1), (0, 0, m), 50*1.75/max(top, 1.2)), fullr=((2.6, -3.3, 1.1), (0, -.05, m), 50*1.75/max(top, 1.2)), back=((1.6, 3.8, 1.3), (0, 0, m), 50*1.75/max(top, 1.2)), bust=((-.35, -1.75, e.z-.05), (0, 0, e.z-.16), 62), face=((-.12, -1.3, e.z), (0, 0, e.z-.03), 85), bustr=((1.1, -1.4, e.z-.05), (0, 0, e.z-.18), 62))
+    top = e.z+.17; m = top/2; V = dict(full=((-.5, -4.2, 1.1), (0, 0, m), 82*1.75/max(top, 1.2)), fullr=((2.6, -3.3, 1.1), (0, -.05, m), 82*1.75/max(top, 1.2)), back=((1.6, 3.8, 1.3), (0, 0, m), 82*1.75/max(top, 1.2)), bust=((-.35, -1.75, e.z-.05), (0, 0, e.z-.16), 62), face=((-.12, -1.3, e.z), (0, 0, e.z-.03), 85), bustr=((1.1, -1.4, e.z-.05), (0, 0, e.z-.18), 62))
     fs = []
     for v in O.get('view', 'full,bust').split(','):
         camera(*V[v]); f = out.replace('.png', f'_{v}.png') if ',' in O.get('view', 'full,bust') else out; w, hh = int(O.get('w', 360)), int(O.get('h', 640)); t = time.time(); render(f, w, hh, int(O.get('spp', 12)), int(O.get('thr', 0)), exposure=float(O.get('exp', 0))); fs.append(f); print(v, round(time.time()-t), 's', flush=True)
