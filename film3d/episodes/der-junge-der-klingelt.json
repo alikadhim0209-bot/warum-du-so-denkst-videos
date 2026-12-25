@@ -710,7 +710,8 @@
    "names": [
     "Viktor",
     "Emil"
-   ]
+   ],
+   "text_y": 1450
   },
   {
    "id": "s13",
@@ -781,8 +782,8 @@
     {
      "kind": "glas",
      "at": [
-      1.42,
-      -0.62,
+      1.76,
+      -0.66,
       0.752
      ]
     }
@@ -920,7 +921,8 @@
      "secs": 1.2
     }
    ],
-   "note": "Wanduhr genau auf vier Uhr. Verstehen: neuer Tag, gleiche Zeit."
+   "note": "Wanduhr genau auf vier Uhr. Verstehen: neuer Tag, gleiche Zeit.",
+   "text_y": 1490
   },
   {
    "id": "s17",
@@ -1191,8 +1193,8 @@
     {
      "kind": "glas",
      "at": [
-      1.42,
-      -0.62,
+      1.76,
+      -0.66,
       0.752
      ]
     },
