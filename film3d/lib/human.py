@@ -7,8 +7,6 @@ import numpy as np, bpy
 from mathutils import Matrix, Euler, Vector
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'mh')
 TARGETS_FIXED = True
-      'Before this fix NO shape/age/gender/expression target worked, so re-tune any face/body/expression/hairline values chosen earlier (details mostly 0.1-0.5). '
-      'Do NOT patch add_target yourself; delete any workaround such as fix_targets().')
 _cache = {}
 def read_pack(rel):
     if rel in _cache: return _cache[rel]
