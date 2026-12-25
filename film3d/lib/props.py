@@ -479,7 +479,8 @@ def _dose(farbe='#a33a2c', w=.07, h=.12, d=.05, **k): b = MB(1); b.box((0, 0, h/
 def zettel(img=None, **k): return papier(img or graphic('zettel', **k), 'zettel')
 def bon(img=None, **k): return papier(img or graphic('bon', **k), 'bon')
 def geldscheine(**k): return geld(**k)
-MAKE = dict(handy=handy, papier=papier, umschlag=umschlag, tasse=tasse, tablett=tablett, geld=geld, schluessel=schluessel, paket=paket, papiertuete=papiertuete, laptop=laptop, monitor=monitor, ordner=ordner, stift=stift, kalender=kalender, schild=schild, teller_steak=teller_steak, teller_salat=teller_salat, glas=glas, keksdose=keksdose,
+def mantel(**k): import props_mantel; return props_mantel.mantel(**k)
+MAKE = dict(mantel=mantel, handy=handy, papier=papier, umschlag=umschlag, tasse=tasse, tablett=tablett, geld=geld, schluessel=schluessel, paket=paket, papiertuete=papiertuete, laptop=laptop, monitor=monitor, ordner=ordner, stift=stift, kalender=kalender, schild=schild, teller_steak=teller_steak, teller_salat=teller_salat, glas=glas, keksdose=keksdose,
             bilderrahmen=bilderrahmen, uhr=uhr, kuckucksuhr=kuckucksuhr, klingel=klingel, ausweis=ausweis, preisschild=preisschild, schulheft=schulheft, buch=buch, pflanze=pflanze, ware=_dose, zettel=zettel, bon=bon)
 def make(kind, **data):
     """prop as one mesh object in collection PROPS (flag near=1).  Origin = grip point, front faces -Y"""

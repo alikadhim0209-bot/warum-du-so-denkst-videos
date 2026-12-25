@@ -181,6 +181,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         c = P['cam']; foc = AC.eyes(H[s['focus']]) if s.get('focus') else Vector(c[4]); cam = cam_obj((Vector(c[0]), Vector(c[1]), c[2], c[3], foc)); T = e['T']
         def tgt(a, lk):
             lk = lk or a.get('look') or 'kamera'; h = H[a['key']]; ey = AC.eyes(h); m = M[a['mark']]; hd = math.radians(m[3]); fw = Vector((math.sin(hd), -math.cos(hd), 0))
+            if isinstance(lk, list): return ey+Vector((fw.y*-lk[0], fw.x*lk[0], 0))+fw*lk[1]+Vector((0, 0, lk[2]))      # [to his left, forward, up] in metres from the eyes
             if lk == 'kamera': return Vector(c[0])
             if lk in H: return AC.eyes(H[lk])
             if lk == 'boden': return ey+fw*.9-Vector((0, 0, .75))
@@ -200,8 +201,8 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             for li in s.get('lines', []):
                 l = e['L'][li]
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
-            if a.get('prop'):
-                import adapt; p = a['prop']; ob = adapt.prop(p)
+            for p in ([a['prop']] if a.get('prop') else [])+a.get('props', []):      # props: more things, e.g. a coat over the other arm
+                import adapt; ob = adapt.prop(p)
                 if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects

@@ -35,3 +35,5 @@ Build from cache about 10-35 s; hair at `mid`: jonas (`buero`) 1.11 M points, vi
 - Seated open jackets (jonas `drinnen`, `strasse`): crumpled cloth and tiny specks at the bent hip in side close-ups. Frame from the front, or keep the hip behind a table.
 - Suit: small dark fold on the shoulder when the arm is lifted. Trouser hems ride up when seated (socks visible).
 - Cloth is baked per pose (`steht` / `sitzt`) and then follows the rig: no new folds during a motion.
+
+**Script fields (film.py)**: `props` = list of further things in the hands (besides `prop`); `look` may be `[to his left, forward, up]` in metres from the eyes, also in beats.
