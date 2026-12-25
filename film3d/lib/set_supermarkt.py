@@ -249,7 +249,7 @@ def build(variant='tag'):
     for x, (cl, cr) in cats.items():
         for s, ct in ((-1, cl), (1, cr)): F = Frame(b, (x, g0, 0), (0, 1, 0), (s, 0, 0)); shelving(F, G, M, 0, g1-g0, ct)
         F = Frame(b, (x-.46, g0-.01, 0), (1, 0, 0), (0, -1, 0)); shelving(F, G, M, 0, .92, [{-1.32: 'suess', 1.32: 'getr', 3.96: 'warm', -3.92: 'trocken'}[x]], levels=(.17, .60, 1.02, 1.42), top=1.80, d=.40, bay=.92); F.box(0, .92, 1.80, 2.12, .0, .04, M['green'], .006); F.pic(.16, 1.815, .60, .29, .043, M['s_angebot'])
-        for u in (rng.uniform(.4, 1.4), rng.uniform(2.2, 3.2), rng.uniform(4, 5)): c = rng.choice(['trocken', 'haush']); q = G.t[c][int(rng.integers(4)) if c == 'trocken' else 0]; [G.put(q[0], (x+rng.normal()*.03, g0+u+k*(q[1]+.01), 2.0+.02+j*q[3]), math.pi/2*(1 if rng.random() < .5 else -1)) for k in range(3) for j in range(2)]
+        for u in (rng.uniform(.4, 1.4), rng.uniform(2.2, 3.2), rng.uniform(4, 5)): c = rng.choice(['trocken', 'haush']); q = G.t[c][int(rng.integers(4)) if c == 'trocken' else 0]; [G.put(q[0], (x+rng.normal()*.03, g0+u+k*(q[1]+.01), -3.+j*q[3]), math.pi/2*(1 if rng.random() < .5 else -1)) for k in range(3) for j in range(2)]
     b.obj('gondeln', col)
     for x, k in ((-2.62, 's_nudeln'), (0, 's_suess'), (2.62, 's_haush')):
         q = MB(9); q.box((x, 5.0, 2.62), (1.0, .02, .30), M['green'], bevel=.004); [q.tube([(x+s*.42, 5.0, 2.77), (x+s*.42, 5.0, H)], .002, M['steel'], 5) for s in (-1, 1)]; img_quad(q, (x-.48, 4.988, 2.485), (1, 0, 0), (0, 0, 1), .96, .27, M[k]); q.obj('haengeschild', col)

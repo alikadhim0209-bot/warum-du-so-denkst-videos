@@ -18,9 +18,13 @@ def run(mod, name, argv, ROOT):
     A = [a for a in argv if '=' not in a]; O = dict(a.split('=', 1) for a in argv if '=' in a); var = A[0]; cams = A[1].split(','); w, hh, sp = int(O.get('w', 540)), int(O.get('h', 960)), int(O.get('spp', 16)); out = O.get('out', f'{ROOT}/out/{name}'); os.makedirs(out, exist_ok=True)
     reset(); S = mod.build(var); mk, cm = S['marks'], S['cams']; bpy.context.scene.render.use_persistent_data = True
     if cams == ['all']: cams = ['totale']+[m for m in mk]
-    F = {k: standin(k, m, i) for i, (k, m) in enumerate(mk.items()) if k != O.get('at')} if int(O.get('who', 1)) else {}
+    R = dict(q.split(':', 1) for q in O.get('real', '').split(',') if q)
+    F = {k: standin(k, m, i) for i, (k, m) in enumerate(mk.items()) if k != O.get('at') and k not in R} if int(O.get('who', 1)) else {}
     if 'at' in O:                                                     # real cast member (standing) on one mark: at=theke cast=karim
         import shot; m = mk[O['at']]; F[O['at']] = shot.person(O.get('cast', 'karim'), (m[0], m[1], m[3]), dens=.5, res=1024, subdiv=2, cam=tuple(Vector(cm[O['at']][0])-Vector((m[0], m[1], 1.6)))); import hair; hair.setup_render()
+    if R:                                                             # dressed cast members, seated or standing: real=tisch1_a:lena,tisch1_b:karim/outfit
+        import actors
+        for k, q in R.items(): c, _, of = q.partition('/'); F[k] = actors.actor(c, of or None, 'sitzt' if mk[k][4] == 'sit' else 'steht'); actors.place(F[k], mk[k])
     groups = S.get('test_groups') or {}
     for c in cams:
         loc, tg, lens, fs = cm.get(c) or cm['totale']; loc, tg = Vector(loc), Vector(tg)

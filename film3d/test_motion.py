@@ -1,4 +1,4 @@
-"""python3 test_motion.py <who> <mode> <out.jpg> [names|sentence] [w=360 h=640 spp=8 dens=.35 cols=6 emo=.. sit=1]
+"""python3 test_motion.py <who> <mode> <out.jpg> [names|sentence] [w=360 h=640 spp=8 cols=6 emo=.. outfit=drinnen sit=1]
 modes: posen (contact sheet of poses), sitzen (same, seated), emotion, reden (one sentence, every 2nd frame, mouth close-up), film (pose + talk + look + idle, every 6th frame).
 No world, three soft lights.  python3 test_motion.py lena posen out/p.jpg telefon_ohr,zeigt"""
 import sys, os, time; ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [ROOT, ROOT+'/lib']
@@ -8,7 +8,7 @@ A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=', 1) for a in
 W, HH, SP = int(O.get('w', 360)), int(O.get('h', 640)), int(O.get('spp', 8)); reset(); import motion as M, _speech
 def person():
     try:
-        import actors; return actors.actor(who, **({'outfit': O['outfit']} if 'outfit' in O else {}))
+        import actors; return actors.actor(who, O.get('outfit', 'drinnen'), pose='sitzt' if mode == 'sitzen' or O.get('sit') == '1' else 'steht')
     except ImportError: import shot; return shot.person(who, dens=float(O.get('dens', .35)), res=2048, subdiv=1)
 h = person(); e = M.eye_point(h)
 for k in [k for k in h.parts if k.endswith('_fuzz')]: h.parts[k].hide_render = True             # wool fibres cost most of the time
@@ -33,7 +33,7 @@ if mode in ('posen', 'sitzen'):
     sit = mode == 'sitzen'; camera((.9, -4.4, 1.2), (0, -.1, .72 if sit else .86), 62)
     if sit:
         import bmesh; me = bpy.data.meshes.new('seat'); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.); bm.to_mesh(me); s = bpy.data.objects.new('seat', me); bpy.context.scene.collection.objects.link(s); s.scale = (.42, .42, .46); s.location = (0, .03, .23)
-    for n in (arg.split(',') if arg else [k for k in M.POSES if not (sit and k.startswith('steht'))]): M.clear(h); M.set_pose(h, n, 1, sit=True if sit else None); snap(n)
+    for n in (arg.split(',') if arg else [k for k in M.POSES if not (sit and k.startswith('steht'))]): M.clear(h); M.set_pose(h, n, 1, sit=True if sit and not getattr(h, 'sit', None) else None); snap(n)
 elif mode == 'emotion':
     camera(e+Vector((.10, -1.25, 0)), e+Vector((0, 0, -.04)), 85)
     for n in (arg.split(',') if arg else M.EMO):

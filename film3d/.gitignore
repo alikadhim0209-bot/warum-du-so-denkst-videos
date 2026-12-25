@@ -5,3 +5,4 @@ out/
 __pycache__/
 *.blend1
 cache/gfx/
+audio/*/voice.wav

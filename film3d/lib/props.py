@@ -188,9 +188,9 @@ def papier(img=None, size='a4', fold=None, curl=.0015, wave=.0012, crumple=0., c
     if size == 'zettel': corner = corner if corner is not None else .006
     sheet(b, w, h, imgmat(img, kind), pbr('papierback', '#f1eee6', .75), curl, wave, fold, crumple, seed, roll=roll, corner=corner); return done(b, 'papier', (0, 0, -h/2+min(.03, h*.2)), mitte=(0, 0, h/2-min(.03, h*.2)), w=w, h=h)
 def umschlag(text='Lena Berger\nLindenweg 4\n12345 Lindental', fenster=False, offen=False, farbe='#ece6d6', **k):
-    w, h = .22, .11; p = os.path.join(OUT, 'umschlag_'+G.hashlib.md5((text+farbe).encode()).hexdigest()[:10]+'.png')
+    w, h = .22, .11; p = os.path.join(OUT, 'umschlag_'+G.hashlib.md5((text+farbe+'v2').encode()).hexdigest()[:10]+'.png')
     if not os.path.exists(p):
-        os.makedirs(OUT, exist_ok=True); im = G.paper(1760, 880, G.hexc(farbe), 3, 1.5); G.handwrite(im, (720, 380), text, 'hand', 130, (26, 38, 92), None, .95, 2); d = G.ImageDraw.Draw(im); d.rectangle([1500, 70, 1690, 300], fill=(222, 214, 196), outline=(250, 248, 240), width=14); g = G.Image.open(G.foto_datei('meer')).resize((160, 200)); im.paste(g, (1515, 85)); G.stempel_auf(im, 'LINDENTAL', (1450, 190), (60, 60, 70), 60, -12).save(p)
+        os.makedirs(OUT, exist_ok=True); im = G.paper(1760, 880, G.hexc(farbe), 3, 1.5); G.handwrite(im, (560, 330), text, 'hand', 168, (26, 38, 92), None, .95, 2); d = G.ImageDraw.Draw(im); d.rectangle([1500, 70, 1690, 300], fill=(222, 214, 196), outline=(250, 248, 240), width=14); g = G.Image.open(G.foto_datei('meer')).resize((160, 200)); im.paste(g, (1515, 85)); G.stempel_auf(im, 'LINDENTAL', (1450, 190), (60, 60, 70), 60, -12).save(p)
     b = MB(1); m = pbr('kuvert', farbe, .7, bump=.2); slab(b, w, h, .0022, .002, .0009, imgmat(p), m, m)
     for q in (((-w/2, h/2), (w/2, h/2), (0, -.008)),): b.raw(np.array([(x, .00125, z) for x, z in q]), [[0, 1, 2]], m, np.zeros((3, 2)))
     if offen: b.raw(np.array([(-w/2, .001, h/2), (w/2, .001, h/2), (0, .012, h/2+.062)]), [[0, 1, 2]], m, np.zeros((3, 2)))
@@ -268,11 +268,15 @@ def leafmat(name, col, rib='#d8e0a8', edge=None):
     if edge: c = n.mix(n.ramp(d, .22, .47), c, srgb(edge))
     c = n.mix(n.m('MAXIMUM', n.m('MULTIPLY', n.ramp(d, .015, .11, 1, 0), n.ramp(s[1], .55, 1, 1, .2)), n.ramp(s[1], .0, .34, .95, 0)), c, srgb(rib)); a = P(n, Base_Color=c, Roughness=.26, Normal=n.bump(n.m('ADD', n.noise(ps, 160, 3), n.m('MULTIPLY', vein, -.5)), .0012, .7), Coat_Weight=.35, Coat_Roughness=.1)
     finish(n, n('ShaderNodeMixShader', None, _0=.32, _1=a, _2=n('ShaderNodeBsdfTranslucent', None, Color=c))); return m
-def hair_strand(b, c, L=.09, seed=2, r=.00007, col='#160c07', lift=.002):
-    """a single hair lying on top of the food"""
-    g = np.random.default_rng(seed); t = np.linspace(0, 1, 120); a = .4+2.6*np.sin(t*3.1+g.random())+1.5*np.sin(t*7+g.random()*6); d = L/120; p = np.c_[np.cumsum(np.cos(a))*d, np.cumsum(np.sin(a))*d, lift*np.sin(t*math.pi)+.0006*np.sin(t*21)]; p[:, :2] -= p[:, :2].mean(0); b.tube(p+np.asarray(c, float), r, pbr('haar', col, .3, coat=.3), 8)
+def hair_strand(b, a, e, seed=2, r=.00030, col='#120a06', amp=.010):
+    """a single hair from a to e (x, y), draped over everything already in the builder b"""
+    from mathutils.bvhtree import BVHTree
+    o = b.obj('tmp_haar', _col()); bvh = BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple(q.vertices) for q in o.data.polygons]); me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+    g = np.random.default_rng(seed); t = np.linspace(0, 1, 160); a, e = np.array(a, float), np.array(e, float); d = e-a; q = np.array((-d[1], d[0]))/np.linalg.norm(d); w = amp*(np.sin(t*5.2+g.random()*2)*(.5+.6*t)+.35*np.sin(t*13+g.random()*6)); xy = a+t[:, None]*d+w[:, None]*q
+    z = np.array([(h[0].z if (h := bvh.ray_cast(Vector((x, y, .3)), Vector((0, 0, -1))))[0] else 0.) for x, y in xy]); k = 9; m = np.array([z[max(0, i-k):i+k+1].max() for i in range(160)]); f = np.hanning(2*k+1); m = np.convolve(np.pad(m, k, 'edge'), f/f.sum(), 'valid')
+    b.tube(np.c_[xy, np.maximum(m, z)+r*1.3], r, pbr('haar', col, .3, coat=.3), 8)
 def teller_steak(haar=False, beilage='pommes', **k):
-    """steak plate. beilage pommes|kartoffeln; haar=True: a hair on the meat"""
+    """steak plate. beilage pommes|kartoffeln; haar=True: a long dark hair from the meat to the rim"""
     b = MB(4); _plate(b, (0, 0, 0)); g = np.random.default_rng(4); z = .0075
     st = food('steak', '#3b1c0e', '#6b3819', '#1f0c06', .46, 120, 1., .0024, .06, .18, stripes=.0165); o = np.array((-.024, -.030, z+.0005)); Q = rz(14); A, B_, H = .078, .044, .023
     _steak_loft(b, -A*.995, .010, A, B_, H, st, lambda V: V @ Q.T+o, 3)
@@ -291,10 +295,10 @@ def teller_steak(haar=False, beilage='pommes', **k):
     for i in range(11): t = np.linspace(0, 1, 14); q = np.c_[t*.075-.0375, .006*np.sin(t*3+i), np.full(14, 0)] @ rz(68+g.normal(0, 9)).T; b.tube(q+np.array((.072+(i % 4)*.0078-.012, -.018+g.normal(0, .004), z+.0045+(i//4)*.0068)), .0036*np.sin(np.linspace(.35, math.pi-.35, 14))**.4, bo, 12)
     to = food('tomate', '#b3160c', '#c92a14', '#8f0e08', .12, 25, .1, .0004, .35, .9)
     for x, y in ((.086, .036), (.098, .014)): sph(b, (x, y, z+.0145), .0135, to, 36, 24, sq=(1, 1, .92)); b.box((x, y, z+.0272), (.012, .0022, .001), pbr('kraut', '#3c6a24', .4), rot=rz(40), bevel=.0004); b.box((x, y, z+.0275), (.012, .0022, .001), pbr('kraut', '#3c6a24', .4), rot=rz(100), bevel=.0004)
-    if haar: hair_strand(b, (-.030, -.046, z+.0262), .085, 5, .00016)
+    if haar: hair_strand(b, (-.052, -.018), (-.018, -.112))
     return done(b, 'teller_steak', (-.12, 0, .015), mitte=(.12, 0, 0))
 def teller_salat(haar=False, **k):
-    """mixed salad in a bowl; haar=True: a hair on top"""
+    """mixed salad in a bowl; haar=True: a long dark hair from the salad over the rim"""
     b = MB(6); g = np.random.default_rng(6); r = .105; lathe(b, [(0, .004), (.045, .004), (.048, 0), (.054, .002), (r*.80, .026), (r*.97, .050), (r, .056), (r*.985, .0575), (r*.95, .054), (r*.77, .030), (.05, .009), (0, .008)], (0, 0, 0), china(), 128)
     mats = [leafmat('kopf', '#6f9a2c'), leafmat('dunkel', '#345f1e', '#a9c07a'), leafmat('lollo', '#587d28', '#c9d692', '#5a1420'), leafmat('hell', '#a9bd55', '#eef0cf')]
     for i in range(44):
@@ -304,7 +308,7 @@ def teller_salat(haar=False, **k):
     for i, (x, y, z, a, e) in enumerate(((-.018, -.045, .068, 10, 24), (.004, -.056, .062, 60, 20), (-.050, -.030, .064, 100, -22), (.030, .020, .078, 20, 14), (-.012, .030, .080, 200, -12))): slab(b, .037, .037, .0032, .0184, .0004, imgmat(cu, 'plastik'), pbr('gurke', '#274a1a', .3), c=(x, y, z), rot=rz(a) @ rx(-90+e), k=16)
     on = pbr('zwiebel', '#a8577f', .2, coat=.5, var=.5, vscale=120, sss=.3)
     for i in range(6): t = np.linspace(0, 2*math.pi, 40); a = g.random()*6; q = .055*math.sqrt(g.random()); b.tube((np.c_[np.cos(t)*.014, np.sin(t)*.012, .001*np.sin(3*t)] @ (rx(g.normal(0, 22)) @ ry(g.normal(0, 22))).T)+(q*math.cos(a), q*math.sin(a), .0775+.004*g.random()), .0011, on, 8, caps=False)
-    if haar: hair_strand(b, (.0, -.012, .0915), .095, 5, .00016)
+    if haar: hair_strand(b, (-.012, .008), (.030, -.104), 4, .00042)
     return done(b, 'teller_salat', (-r, 0, .04), mitte=(r, 0, 0))
 def graphic_cucumber():
     p = os.path.join(OUT, 'gurke2.png')
@@ -479,6 +483,6 @@ def make(kind, **data):
     return MAKE[kind](**data)
 if __name__ == '__main__':
     import props_insert as I; a = sys.argv[1:]; print(I.insert(a[0], a[1], a[2], int(a[3]), int(a[4]), int(a[5]), **(json.loads(a[6]) if len(a) > 6 else {})))
-def insert(kind, variant, out, w=720, h=1280, spp=32, **data):
+def insert(kind, variant, out, w=720, h=1280, spp=24, **data):
     """finished close-up still -> png path.  Resets the open scene.  See props_insert.py"""
     import props_insert; return props_insert.insert(kind, variant, out, w, h, spp, **data)

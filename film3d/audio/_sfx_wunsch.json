@@ -1,0 +1,1271 @@
+{
+"handy_vibriert": [
+[
+"bank-anruf-schreibtisch",
+"smartphone vibrating in a hand, two short buzzes",
+1.4
+]
+],
+"app_ton": [
+[
+"bank-anruf-schreibtisch",
+"short soft phone notification chime",
+0.7
+]
+],
+"schluck": [
+[
+"bank-anruf-schreibtisch",
+"quiet sip from a ceramic mug",
+1.0
+]
+],
+"bankraum": [
+[
+"bank-anruf-schreibtisch",
+"quiet bank office room tone, distant keyboard",
+3.0
+],
+[
+"falscher-kommissar-zimmer-214",
+"quiet bank office room tone, distant keyboard",
+3.0
+]
+],
+"handy_ablegen": [
+[
+"bank-anruf-schreibtisch",
+"smartphone placed gently on wooden desk",
+0.6
+],
+[
+"falscher-kommissar-zimmer-214",
+"smartphone placed gently on wooden desk",
+0.6
+]
+],
+"aufgelegt": [
+[
+"bank-anruf-schreibtisch",
+"phone hang-up click followed by one short dial tone",
+0.8
+],
+[
+"falscher-kommissar-zimmer-214",
+"phone hang-up click followed by one short dial tone",
+0.8
+]
+],
+"handy_vibriert_tisch": [
+[
+"bank-anruf-schreibtisch",
+"smartphone vibrating on a wooden desk, two buzzes",
+1.2
+]
+],
+"telefon": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"old cheap mobile phone ringing, simple ringtone",
+1.2
+],
+[
+"bestes-restaurant-gibt-es-nicht",
+"old cheap mobile phone ringing, simple ringtone",
+1.2
+],
+[
+"bestes-restaurant-gibt-es-nicht",
+"old cheap mobile phone ringing, simple ringtone",
+1.2
+]
+],
+"ausloeser": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"smartphone camera shutter click",
+0.4
+]
+],
+"schaum": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"shaving foam spraying from a can, short",
+1.0
+]
+],
+"telefone": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"two old mobile phones ringing over each other",
+1.4
+]
+],
+"hit": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"soft low cinematic hit",
+1.0
+]
+],
+"stimmen": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"quiet restaurant ambience, cutlery and glasses",
+3.0
+],
+[
+"zwoelf-tassen-niemand-kommt",
+"warm murmur of a small house party, cups clinking, soft laughter",
+5
+]
+],
+"mikrowelle": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"single microwave oven finish beep, heard from the next room",
+0.7
+]
+],
+"stimmen2": [
+[
+"bestes-restaurant-gibt-es-nicht",
+"loud restaurant ambience, cutlery, glasses clinking, chatter",
+3.0
+]
+],
+"cafe_atmo": [
+[
+"bild-ueber-dem-klo",
+"quiet cafe ambience, soft murmur and cups",
+3.0
+],
+[
+"vier-kekse-tisch-acht",
+"quiet cafe ambience, soft murmur and cups",
+3.0
+],
+[
+"zwei-vier-acht-ein-nein",
+"quiet cafe ambience, soft murmur and cups",
+3.0
+]
+],
+"geld_eins": [
+[
+"bild-ueber-dem-klo",
+"stack of paper banknotes put down on wooden table",
+0.6
+]
+],
+"geld_zwei": [
+[
+"bild-ueber-dem-klo",
+"stack of paper banknotes put down on wooden table",
+0.6
+]
+],
+"geld_drei": [
+[
+"bild-ueber-dem-klo",
+"stack of paper banknotes put down on wooden table",
+0.7
+]
+],
+"rahmen": [
+[
+"bild-ueber-dem-klo",
+"light wooden picture frame set down on table",
+0.6
+]
+],
+"tuerklingel": [
+[
+"bild-ueber-dem-klo",
+"small shop door bell, single soft ring",
+1.2
+],
+[
+"der-junge-der-klingelt",
+"old apartment doorbell, one short ding-dong, heard inside a stairwell",
+1.2
+],
+[
+"der-junge-der-klingelt",
+"old apartment doorbell, one short ding-dong, heard inside a stairwell",
+1.2
+],
+[
+"der-junge-der-klingelt",
+"old apartment doorbell, one short ding-dong, heard inside a stairwell",
+1.2
+],
+[
+"halbe-halbe-sechs-steaks",
+"small shop door bell, warm evening restaurant ambience",
+1.5
+],
+[
+"handy-klingelt-am-ohr",
+"apartment door bell, single ring",
+1.2
+],
+[
+"kuckuck-im-hotelfoto",
+"apartment door bell, single ding dong, from the next room",
+1.4
+],
+[
+"miete-nie-angekommen",
+"short apartment doorbell buzz in a stairwell",
+1.2
+],
+[
+"miete-nie-angekommen",
+"short apartment doorbell buzz in a stairwell",
+1.0
+],
+[
+"vier-euro-achtzig",
+"old apartment doorbell, one short ding-dong",
+1.2
+],
+[
+"vier-kekse-tisch-acht",
+"small shop door bell, single soft ring",
+1.2
+],
+[
+"zwoelf-tassen-niemand-kommt",
+"old apartment doorbell, one short ding-dong",
+1.2
+]
+],
+"papier_knistern": [
+[
+"brief-im-mantelfutter",
+"old paper envelope crackling inside fabric, close",
+1.2
+]
+],
+"futter_knistern": [
+[
+"brief-im-mantelfutter",
+"hand squeezing coat lining with paper crackling inside",
+1.0
+]
+],
+"naht_reissen": [
+[
+"brief-im-mantelfutter",
+"seam thread ripping, soft fabric tear",
+0.8
+]
+],
+"schluessel_klirren": [
+[
+"brief-im-mantelfutter",
+"one small metal key set down on wood",
+0.8
+],
+[
+"brief-im-mantelfutter",
+"one small key jingling once, dry, close",
+0.7
+]
+],
+"stift_schreibt": [
+[
+"brief-im-mantelfutter",
+"fountain pen writing slowly on paper, quiet room, clock ticking",
+3.0
+],
+[
+"fotos-auf-dem-einkaufszettel",
+"pen writing quickly on paper",
+1.2
+],
+[
+"papa-luegt-jeden-tag",
+"pencil crossing out and writing a word on paper, close",
+1.5
+]
+],
+"papier_umdrehen": [
+[
+"brief-im-mantelfutter",
+"single sheet of paper being turned over",
+0.7
+],
+[
+"fotos-auf-dem-einkaufszettel",
+"single sheet of paper turned over and laid down",
+0.7
+]
+],
+"klingel": [
+[
+"brief-im-mantelfutter",
+"apartment door bell, single ding dong",
+1.4
+]
+],
+"bleistift": [
+[
+"da-ist-kein-vogel",
+"one short pencil stroke on paper, close",
+0.8
+],
+[
+"der-junge-der-klingelt",
+"pencil writing on paper, close, short",
+1.4
+]
+],
+"tippen": [
+[
+"da-ist-kein-vogel",
+"soft taps on a smartphone screen",
+1.2
+],
+[
+"halbe-halbe-sechs-steaks",
+"two soft phone taps",
+0.6
+],
+[
+"halbe-halbe-sechs-steaks",
+"two soft phone taps",
+0.6
+],
+[
+"letzter-klick-chef",
+"a few soft laptop keystrokes",
+1.0
+],
+[
+"reichster-mann-eine-aktie",
+"four quick soft phone screen taps",
+1.0
+],
+[
+"reichster-mann-eine-aktie",
+"four quick soft phone screen taps",
+1.0
+]
+],
+"foto": [
+[
+"da-ist-kein-vogel",
+"smartphone camera shutter click",
+0.5
+]
+],
+"uhrticken": [
+[
+"da-ist-kein-vogel",
+"slow wall clock ticking in a silent kitchen",
+2.2
+],
+[
+"zwoelf-tassen-niemand-kommt",
+"slow wall clock ticking in a silent living room",
+2.4
+],
+[
+"zwoelf-tassen-niemand-kommt",
+"slow wall clock ticking in a silent living room",
+2
+]
+],
+"handy_ab": [
+[
+"da-ist-kein-vogel",
+"smartphone laid face down on a wooden table",
+0.6
+]
+],
+"zeichnen": [
+[
+"da-ist-kein-vogel",
+"soft pencil drawing small curved lines on paper",
+1.4
+]
+],
+"pappe": [
+[
+"das-schild-am-schalstand",
+"piece of cardboard lifted off a wooden table, short dry rustle",
+0.7
+]
+],
+"wind": [
+[
+"das-schild-am-schalstand",
+"quiet cold wind in a narrow old town street, distant footsteps passing",
+2.5
+]
+],
+"filzstift": [
+[
+"das-schild-am-schalstand",
+"thick felt marker writing on cardboard, squeaky, close",
+1.6
+]
+],
+"schein_dose": [
+[
+"das-schild-am-schalstand",
+"banknote dropped into a tin box, soft paper rustle",
+0.7
+]
+],
+"schein_dose_2": [
+[
+"das-schild-am-schalstand",
+"banknote pushed into a full tin box, soft paper rustle",
+0.7
+]
+],
+"schild_drehen": [
+[
+"das-schild-am-schalstand",
+"cardboard sign turned over slowly in hands, soft",
+0.7
+]
+],
+"klingeln_mehrfach": [
+[
+"der-junge-der-klingelt",
+"three different apartment buzzers ringing one after another, muffled",
+2.0
+]
+],
+"schloss_auf": [
+[
+"der-junge-der-klingelt",
+"door lock snapping open, heavy apartment door yanked open",
+1.0
+]
+],
+"karten": [
+[
+"der-junge-der-klingelt",
+"a single playing card laid down on a wooden table, quiet room",
+1.0
+]
+],
+"tuer_zu": [
+[
+"der-junge-der-klingelt",
+"apartment door closing gently, soft click",
+1.0
+]
+],
+"haken": [
+[
+"der-junge-der-klingelt",
+"one quick pencil check mark on paper",
+0.6
+]
+],
+"umschlag": [
+[
+"elf-sekunden-bonus",
+"paper envelope sliding across a wooden desk",
+0.8
+],
+[
+"elf-sekunden-bonus",
+"paper envelope sliding across a wooden desk",
+0.8
+],
+[
+"elf-sekunden-bonus",
+"paper envelope sliding across a wooden desk",
+0.8
+]
+],
+"scheine": [
+[
+"elf-sekunden-bonus",
+"fingers quietly counting paper banknotes",
+0.9
+],
+[
+"falscher-kommissar-zimmer-214",
+"banknotes being counted by hand, crisp paper",
+2.0
+],
+[
+"miete-nie-angekommen",
+"banknotes sliding into a paper envelope",
+1.0
+]
+],
+"stoppuhr": [
+[
+"elf-sekunden-bonus",
+"single dry stopwatch click",
+0.4
+],
+[
+"elf-sekunden-bonus",
+"single dry stopwatch click",
+0.4
+]
+],
+"steinchen": [
+[
+"elf-sekunden-bonus",
+"small pebble placed on a wooden table",
+0.4
+]
+],
+"teller": [
+[
+"elf-sekunden-bonus",
+"small ceramic plate pushed away on wood",
+0.6
+]
+],
+"mail": [
+[
+"elf-sekunden-bonus",
+"soft computer email notification chime",
+0.7
+]
+],
+"mausrad": [
+[
+"elf-sekunden-bonus",
+"computer mouse wheel scrolling briefly",
+0.5
+]
+],
+"leitungsrauschen": [
+[
+"falscher-kommissar-zimmer-214",
+"quiet phone line hiss, close telephone receiver",
+2.0
+]
+],
+"stift": [
+[
+"falscher-kommissar-zimmer-214",
+"ballpoint pen writing on paper, close",
+1.5
+],
+[
+"halbe-halbe-sechs-steaks",
+"felt pen drawing a cross on paper, twice",
+1.2
+],
+[
+"handy-klingelt-am-ohr",
+"pen writing softly on a card",
+1.2
+],
+[
+"letzter-klick-chef",
+"pen writing one short word on paper",
+0.9
+],
+[
+"miete-nie-angekommen",
+"ballpoint pen writing quickly on paper, one long stroke",
+1.8
+],
+[
+"vier-euro-achtzig",
+"ballpoint pen writing two short words on paper, close",
+1.2
+]
+],
+"atem": [
+[
+"falscher-kommissar-zimmer-214",
+"faint male breathing through phone speaker",
+1.5
+]
+],
+"ausweis": [
+[
+"falscher-kommissar-zimmer-214",
+"plastic card laid firmly on wooden desk",
+0.5
+]
+],
+"papier_andruecken": [
+[
+"fotos-auf-dem-einkaufszettel",
+"paper photo pressed and smoothed onto a sheet with a finger",
+0.8
+]
+],
+"supermarkt_atmo": [
+[
+"fotos-auf-dem-einkaufszettel",
+"quiet supermarket ambience, distant checkout beeps",
+3.0
+]
+],
+"packung_abstellen": [
+[
+"fotos-auf-dem-einkaufszettel",
+"cardboard box of salt set down on kitchen counter",
+0.6
+]
+],
+"wanduhr": [
+[
+"fotos-auf-dem-einkaufszettel",
+"quiet wall clock ticking in a kitchen at night",
+2.5
+]
+],
+"handy_klingelt": [
+[
+"fotos-auf-dem-einkaufszettel",
+"generic smartphone ringtone, short",
+1.4
+]
+],
+"kasse_piept": [
+[
+"fotos-auf-dem-einkaufszettel",
+"single soft supermarket scanner beep",
+0.4
+]
+],
+"stift_ablegen": [
+[
+"fotos-auf-dem-einkaufszettel",
+"pen put down on wooden table",
+0.5
+]
+],
+"schranktuer": [
+[
+"fotos-auf-dem-einkaufszettel",
+"kitchen cupboard door opening softly",
+0.8
+]
+],
+"besteck": [
+[
+"halbe-halbe-sechs-steaks",
+"soft cutlery on a plate, quiet restaurant room tone",
+2.0
+]
+],
+"papier": [
+[
+"halbe-halbe-sechs-steaks",
+"receipt paper placed on a wooden table",
+0.8
+],
+[
+"halbe-halbe-sechs-steaks",
+"small paper slid across a wooden table",
+0.8
+],
+[
+"handy-klingelt-am-ohr",
+"paper envelope handled softly",
+0.6
+],
+[
+"miete-nie-angekommen",
+"a sheet of paper unfolding",
+0.8
+],
+[
+"miete-nie-angekommen",
+"a sheet of paper pressed flat against a wall",
+0.7
+],
+[
+"reichster-mann-eine-aktie",
+"sheet of thick paper held out, short rustle",
+0.6
+],
+[
+"vier-euro-achtzig",
+"single sheet of paper unfolding, quiet room",
+0.8
+],
+[
+"vier-kekse-tisch-acht",
+"small paper receipt put down on table",
+0.6
+]
+],
+"zettel": [
+[
+"halbe-halbe-sechs-steaks",
+"small piece of paper being folded",
+0.8
+]
+],
+"tuete": [
+[
+"halbe-halbe-sechs-steaks",
+"heavy paper bag set down on a wooden table",
+1.0
+]
+],
+"treffer": [
+[
+"halbe-halbe-sechs-steaks",
+"single low soft drum hit",
+1.0
+]
+],
+"klingelton": [
+[
+"handy-klingelt-am-ohr",
+"generic smartphone ringtone, bright and close",
+1.6
+],
+[
+"handy-klingelt-am-ohr",
+"generic smartphone ringtone, bright and close",
+2.0
+],
+[
+"handy-klingelt-am-ohr",
+"generic smartphone ringtone, bright and close",
+2.6
+],
+[
+"handy-klingelt-am-ohr",
+"smartphone ringtone, a few steps away",
+1.6
+]
+],
+"uhr_ticken": [
+[
+"handy-klingelt-am-ohr",
+"quiet kitchen wall clock ticking",
+2.5
+],
+[
+"handy-klingelt-am-ohr",
+"quiet kitchen wall clock ticking",
+1.6
+],
+[
+"zweiundzwanzig-jahre",
+"wall clock ticking slowly in a quiet office",
+2
+]
+],
+"tiefer_ton": [
+[
+"handy-klingelt-am-ohr",
+"low subtle suspense tone",
+2.0
+]
+],
+"schublade": [
+[
+"handy-klingelt-am-ohr",
+"wooden kitchen drawer sliding open",
+0.8
+]
+],
+"kuckuck_wand": [
+[
+"kuckuck-im-hotelfoto",
+"cuckoo clock calling several times in a row, middle of a long series, wooden mechanical cuckoo, muffled through an apartment wall",
+1.6
+]
+],
+"kuckuck": [
+[
+"kuckuck-im-hotelfoto",
+"cuckoo clock calling several times in a row, middle of a long series, wooden mechanical cuckoo, close and clear",
+1.6
+],
+[
+"kuckuck-im-hotelfoto",
+"cuckoo clock calling exactly once, wooden mechanical cuckoo, close and clear",
+1.3
+]
+],
+"nachricht": [
+[
+"kuckuck-im-hotelfoto",
+"short soft phone message chime",
+0.8
+],
+[
+"vier-kekse-tisch-acht",
+"short soft phone message vibration on hand",
+0.7
+],
+[
+"vier-kekse-tisch-acht",
+"short soft phone message vibration on hand",
+0.7
+]
+],
+"kuckuck_handy": [
+[
+"kuckuck-im-hotelfoto",
+"cuckoo clock calling twice, cut out of a longer series, wooden mechanical cuckoo, through a small phone speaker",
+1.5
+]
+],
+"klebeband": [
+[
+"kuckuck-im-hotelfoto",
+"packing tape pulled across a cardboard box, one strip",
+1.2
+]
+],
+"tuer_auf": [
+[
+"kuckuck-im-hotelfoto",
+"apartment door lock clicks and door opens slowly",
+1.2
+],
+[
+"zwoelf-tassen-niemand-kommt",
+"apartment door unlocked and opened quickly",
+1
+]
+],
+"schluesselbund": [
+[
+"laptop-bleibt-im-buero",
+"small metal key jingling once, close, dry",
+0.8
+]
+],
+"schublade_zu": [
+[
+"laptop-bleibt-im-buero",
+"small wooden desk drawer sliding shut, then lock click",
+1.0
+]
+],
+"schloss_ab": [
+[
+"laptop-bleibt-im-buero",
+"small desk drawer lock turning and clicking shut",
+0.8
+]
+],
+"vibration": [
+[
+"laptop-bleibt-im-buero",
+"smartphone vibrating on wooden table",
+1.6
+]
+],
+"ruetteln": [
+[
+"laptop-bleibt-im-buero",
+"locked wooden drawer being rattled twice",
+1.0
+]
+],
+"tasse_ab": [
+[
+"laptop-bleibt-im-buero",
+"ceramic tea mug set down softly on a wooden table, quiet room",
+0.8
+],
+[
+"zwoelf-tassen-niemand-kommt",
+"ceramic mug set down on a wooden table",
+0.8
+]
+],
+"schluessel_leise": [
+[
+"laptop-bleibt-im-buero",
+"single small key soft metallic clink in quiet room",
+0.8
+]
+],
+"schublade_auf": [
+[
+"laptop-bleibt-im-buero",
+"wooden desk drawer sliding open",
+0.9
+]
+],
+"schloss2": [
+[
+"laptop-bleibt-im-buero",
+"small desk drawer lock turning and clicking shut",
+0.8
+]
+],
+"loeschtaste": [
+[
+"letzter-klick-chef",
+"laptop backspace key pressed four times, close, dry",
+0.9
+]
+],
+"enter": [
+[
+"letzter-klick-chef",
+"single firm enter key press",
+0.5
+]
+],
+"klick": [
+[
+"letzter-klick-chef",
+"single quiet laptop key click",
+0.4
+]
+],
+"klick2": [
+[
+"letzter-klick-chef",
+"single quiet laptop key click",
+0.4
+]
+],
+"stille": [
+[
+"letzter-klick-chef",
+"quiet office room tone with faint wall clock tick",
+1.2
+]
+],
+"letzter_klick": [
+[
+"letzter-klick-chef",
+"single clear key press, close, in a silent room",
+0.5
+]
+],
+"tippen_ende": [
+[
+"letzter-klick-chef",
+"four soft laptop keystrokes",
+0.9
+]
+],
+"tuer": [
+[
+"miete-nie-angekommen",
+"old apartment door opening slowly, soft creak",
+1.2
+]
+],
+"regen_draussen": [
+[
+"papa-luegt-jeden-tag",
+"steady rain outside a stairwell window, muffled",
+3.0
+]
+],
+"tropfen": [
+[
+"papa-luegt-jeden-tag",
+"slow water drops falling on wooden floor, close",
+2.0
+]
+],
+"bauch_knurren": [
+[
+"papa-luegt-jeden-tag",
+"a single clear hungry stomach growl, close",
+1.4
+]
+],
+"seite_umblaettern": [
+[
+"papa-luegt-jeden-tag",
+"single paper page turning, close, soft",
+0.9
+]
+],
+"teller_schieben": [
+[
+"papa-luegt-jeden-tag",
+"ceramic plate sliding slowly on a wooden table",
+1.2
+]
+],
+"teller_abstellen": [
+[
+"papa-luegt-jeden-tag",
+"two ceramic plates set down gently on a wooden table",
+1.4
+]
+],
+"gasse": [
+[
+"reichster-mann-eine-aktie",
+"calm old town street ambience, distant footsteps and pigeons",
+3.0
+]
+],
+"kasse": [
+[
+"reichster-mann-eine-aktie",
+"bright cash register bell, single ring",
+0.8
+]
+],
+"schein": [
+[
+"reichster-mann-eine-aktie",
+"single banknote pulled out of a wallet, soft rustle",
+0.7
+],
+[
+"zwei-vier-acht-ein-nein",
+"single banknote sliding across wooden table",
+0.7
+],
+[
+"zwei-vier-acht-ein-nein",
+"single banknote put down on paper",
+0.6
+]
+],
+"schein2": [
+[
+"reichster-mann-eine-aktie",
+"single banknote sliding over paper",
+0.6
+]
+],
+"papier_schieben": [
+[
+"trading-guru-erster-mai",
+"a sheet of paper sliding across a wooden table, short",
+1.0
+]
+],
+"kaffee_ruehren": [
+[
+"trading-guru-erster-mai",
+"metal teaspoon slowly stirring in a ceramic coffee cup, close, quiet cafe",
+2.2
+]
+],
+"kaffee_ruehren_nah": [
+[
+"trading-guru-erster-mai",
+"metal teaspoon slowly stirring in a ceramic coffee cup, close, quiet cafe",
+3.0
+]
+],
+"loeffel_abgelegt": [
+[
+"trading-guru-erster-mai",
+"a teaspoon gently placed on a saucer, single soft clink, then silence",
+1.0
+]
+],
+"kalender_ablegen": [
+[
+"trading-guru-erster-mai",
+"a small pocket calendar placed on a wooden table, soft thud",
+0.8
+]
+],
+"kappe_klick": [
+[
+"trading-guru-erster-mai",
+"a pen cap clicking shut, single crisp click, close",
+0.6
+]
+],
+"blatt_umschlagen": [
+[
+"trading-guru-erster-mai",
+"one small calendar page turning, crisp paper",
+0.7
+]
+],
+"tuerglocke": [
+[
+"trading-guru-erster-mai",
+"small cafe door bell as someone leaves, distant",
+1.2
+]
+],
+"bon": [
+[
+"vier-euro-achtzig",
+"small old folded paper slip being smoothed flat on a wooden table",
+1.2
+]
+],
+"kasse_piep": [
+[
+"vier-euro-achtzig",
+"supermarket checkout scanner, three calm beeps, soft store ambience",
+2.0
+]
+],
+"seufzer": [
+[
+"vier-euro-achtzig",
+"impatient adult sigh from someone waiting in line, off screen",
+1.0
+]
+],
+"muenzen_kasse": [
+[
+"vier-euro-achtzig",
+"a few coins dropped into an open cash register drawer",
+1.2
+]
+],
+"muenze": [
+[
+"vier-euro-achtzig",
+"one coin placed gently on a wooden table",
+0.6
+]
+],
+"keks_dose": [
+[
+"vier-kekse-tisch-acht",
+"cookie lightly scraping out of a small metal tin",
+0.6
+]
+],
+"keks_bricht": [
+[
+"vier-kekse-tisch-acht",
+"single crisp cookie snapping in half",
+0.5
+]
+],
+"schild": [
+[
+"vier-kekse-tisch-acht",
+"small wooden sign turned and set down on table",
+0.6
+]
+],
+"stift_kritzelt": [
+[
+"zwei-vier-acht-ein-nein",
+"pencil writing one short word on paper",
+0.6
+],
+[
+"zwei-vier-acht-ein-nein",
+"pencil writing one short word on paper",
+0.6
+],
+[
+"zwei-vier-acht-ein-nein",
+"pencil writing one short word on paper",
+0.6
+]
+],
+"hand_tisch": [
+[
+"zwei-vier-acht-ein-nein",
+"flat hand landing softly on wooden table",
+0.5
+]
+],
+"stift_klick": [
+[
+"zweiundzwanzig-jahre",
+"ballpoint pen clicked once, close, dry",
+0.5
+]
+],
+"ordner": [
+[
+"zweiundzwanzig-jahre",
+"thick ring binder placed on a wooden desk, soft thud",
+0.8
+]
+],
+"blatt": [
+[
+"zweiundzwanzig-jahre",
+"single sheet of paper sliding across a desk",
+0.8
+]
+],
+"ticken": [
+[
+"zweiundzwanzig-jahre",
+"wall clock ticking slowly in a quiet office",
+1.7
+]
+],
+"papier_alt": [
+[
+"zweiundzwanzig-jahre",
+"old folded paper being unfolded slowly, close",
+1.2
+]
+],
+"finger_tipp": [
+[
+"zweiundzwanzig-jahre",
+"fingertip tapping once on paper on a wooden desk",
+0.4
+]
+],
+"stift_kreis": [
+[
+"zweiundzwanzig-jahre",
+"ballpoint pen drawing a quick circle on paper",
+0.7
+]
+],
+"stift_ablage": [
+[
+"zweiundzwanzig-jahre",
+"pen placed gently on paper on a wooden desk",
+0.5
+]
+],
+"kaffee": [
+[
+"zwoelf-tassen-niemand-kommt",
+"hot coffee being poured into a cup",
+1.6
+]
+],
+"diele": [
+[
+"zwoelf-tassen-niemand-kommt",
+"one old wooden floorboard creaking behind a door in a quiet stairwell",
+1.2
+]
+],
+"tasse_schrank": [
+[
+"zwoelf-tassen-niemand-kommt",
+"porcelain cup set down gently inside a kitchen cupboard",
+1
+]
+],
+"tuer_eins": [
+[
+"zwoelf-tassen-niemand-kommt",
+"apartment door opening in an echoing stairwell",
+1
+]
+],
+"tuer_viele": [
+[
+"zwoelf-tassen-niemand-kommt",
+"several apartment doors opening one after another in a stairwell, light friendly footsteps",
+2
+]
+]
+}

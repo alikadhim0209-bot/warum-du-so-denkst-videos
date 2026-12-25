@@ -8,9 +8,9 @@ H = 2.72; X0, X1, Y0, Y1 = -3.5, 3.5, -3.5, 3.9
 BACK, LEFT, RIGHT, FRONT = F(X0, Y1, 0, 0), F(X0, Y0, 0, 90), F(X1, Y1, 0, -90), F(X1, Y0, 0, 180)
 SOFA = (-1.55, -.2); TAB = (1.75, -.35); WIN = [(1.2, 2.35), (2.85, 4.0), (5.45, 6.5)]; KW = (5.35, 6.3); DOOR = (4.05, 4.95)
 MARKS = dict(sofa_l=(-2.02, -.2, .44, 0, 'sit'), sofa_r=(-1.08, -.2, .44, 0, 'sit'), tisch_a=(1.12, -.35, .45, 90, 'sit'), tisch_b=(2.38, -.35, .45, -90, 'sit'), kueche=(1.8, 2.66, 0, 0, 'stand'), wand=(3.06, -2.05, 0, -90, 'stand'), raum=(.2, -.9, 0, 0, 'stand'))
-CAMS = dict(totale=((.35, -4.7, 1.5), (-.2, 1., .93), 25, 5.6), sofa=((-1.5, -3.4, 1.2), (-1.55, -.1, .92), 38, 3.2), sofa_l=((-1.62, -1.95, 1.16), (-2.02, -.2, 1.1), 50, 2.4), sofa_r=((-1.5, -1.95, 1.16), (-1.08, -.2, 1.1), 50, 2.4),
+CAMS = dict(totale=((-.55, -4.5, 1.52), (1.02, .1, .84), 27, 5.6), totale_sofa=((.2, -4.5, 1.5), (-1.0, .1, .92), 27, 5.6), sofa=((-1.5, -3.4, 1.2), (-1.55, -.1, .92), 38, 3.2), sofa_l=((-1.62, -1.95, 1.16), (-2.02, -.2, 1.1), 50, 2.4), sofa_r=((-1.5, -1.95, 1.16), (-1.08, -.2, 1.1), 50, 2.4),
     tisch=((1.75, -3.7, 1.35), (1.75, -.2, .98), 38, 3.2), tisch_a=((2.75, -.95, 1.24), (1.12, -.35, 1.14), 50, 2.4), tisch_b=((.6, -.95, 1.24), (2.38, -.35, 1.14), 50, 2.4), kueche=((1.35, .25, 1.5), (1.8, 2.7, 1.28), 42, 2.8), wand=((.55, -2.35, 1.5), (3.06, -2.05, 1.42), 50, 2.8), raum=((-.1, -3.9, 1.5), (.2, -.9, 1.3), 50, 2.8))
-SRC = dict(tag=[((-3.5, -1.7, 1.6), 4900, 1.), ((-3.5, -.1, 1.6), 4900, 1.), ((2.3, 3.9, 1.7), 5000, .35)], abend=[((-1.35, .56, 1.1), 2750, .5), ((-3.1, 1.1, 1.45), 2750, .8), ((1.75, -.35, 1.75), 2750, .8), ((3.9, -.6, 1.9), 2800, .35)], nacht=[((-1.35, .56, 1.1), 2700, .8), ((-3.5, -.6, 1.7), 8500, .8)])
+SRC = dict(tag=[((-3.5, -1.7, 1.6), 4900, 1.), ((-3.5, -.1, 1.6), 4900, 1.), ((2.3, 3.9, 1.7), 5000, .35)], abend=[((-1.35, .56, 1.1), 3250, .5), ((-3.1, 1.1, 1.45), 3250, .8), ((1.75, -.35, 1.75), 3250, .8), ((3.9, -.6, 1.9), 3250, .35)], nacht=[((-1.35, .56, 1.1), 2700, .8), ((-3.5, -.6, 1.7), 8500, .8)])
 EXP = dict(tag=.12, abend=.45, nacht=1.2)
 
 def kitchen_front(b, M, x0, x1, z0, z1, y, knob='griff', mat='kfront', drawers=1):
@@ -21,6 +21,9 @@ def kitchen_front(b, M, x0, x1, z0, z1, y, knob='griff', mat='kfront', drawers=1
             for s in ((u, u+.055, a, c), (v-.055, v, a, c), (u+.055, v-.055, a, a+.055), (u+.055, v-.055, c-.055, c)): b.box(((s[0]+s[1])/2, y-.003, (s[2]+s[3])/2), (s[1]-s[0], .008, s[3]-s[2]), M[mat], bevel=.0025)
         if knob == 'griff': w = min(.16, (v-u)*.5); xm, zm = (u+v)/2, (c-.030 if drawers > 1 or c-a < .3 else c-.03); b.tube([(xm-w/2, y-.005, zm), (xm-w/2, y-.030, zm), (xm+w/2, y-.030, zm), (xm+w/2, y-.005, zm)], .0045, M['messing'], 8)
 
+def brot():
+    m, n = new_mat('i_brot'); ps = posn(n); s = n('ShaderNodeSeparateXYZ', None, _0=ps); g = n.noise(ps, 26, 6, .7); fl = n.m('MULTIPLY', n.ramp(n.noise(ps, 60, 5, .7), .42, .62), n.ramp(s.outputs[2], .96, 1.03)); cut = n.ramp(n.m('ABSOLUTE', n.m('SUBTRACT', n.m('FRACT', n.m('ADD', n.m('MULTIPLY', s.outputs[0], 17), n.m('MULTIPLY', s.outputs[1], 9))), .5)), .02, .10)
+    c = n.mix(g, (.13, .045, .014), (.42, .19, .06)); c = n.mix(cut, (.62, .42, .22), c); c = n.mix(n.m('MULTIPLY', fl, .6), c, (.75, .66, .54)); finish(n, P(n, Base_Color=c, Roughness=.75, Normal=n.bump(n.m('ADD', g, n.m('MULTIPLY', cut, .6)), .006, .8))); return m
 def uhr(b, M, x, z, r=.15):
     t = lambda a, q, y: (x+q*math.sin(a), y, z+q*math.cos(a)); k = np.linspace(0, 2*np.pi, 49); b.grid(np.array([[t(a, q, y) for q, y in ((0, -.022), (r*.93, -.022), (r*.94, -.034), (r, -.034), (r, 0))] for a in k]), M['weiss'], np.zeros((49, 5, 2)), False, flip=True)
     for i in range(12): a = i*math.pi/6; b.box(t(a, r*.80, -.0235), (.005, .002, .022), M['schwarz'], ry(a), .0005)
@@ -32,7 +35,7 @@ def build(variant='tag', **kw):
     M['boden'] = planks('boden', (1.12, .98, .82), rot=True); M['sofa'] = fabric('sofa', '#8b8172', 'floor.carpet-wool', 2.6, .9, .9, .3, .35, .8); M['sitz'] = fabric('sitz', '#44505a', 'fabric.linen', 3); M['vorhang'] = fabric('vorhang', '#d8cdb9', 'fabric.linen', 2.4, .9, .5, .1, .1, trans=.45)
     M['kissen1'] = fabric('kissen1', '#b9793a', 'fabric.velvet', 2, .7, .4, .2, .7); M['kissen2'] = fabric('kissen2', '#ddd3c0', 'fabric.linen', 3, pattern=('stripe', '#7d8b83', .09, .30)); M['kissen3'] = fabric('kissen3', '#8a4434', 'fabric.linen', 3); M['decke_wolle'] = fabric('decke_wolle', '#d9cfbd', 'fabric.boucle', 2.2, .95, 1, .2, .5, .35)
     M['teppich'] = fabric('teppich', '#c6b89f', 'fabric.boucle', 1.6, .97, 1.3, .3, .4, .35, pattern=('check', '#a7917a', .34, .5)); M['kfront'] = lacquer('kfront', '#5d6f68', .42, .12); M['arbeitsplatte'] = wood('arbeitsplatte', (1.08, .92, .72), 'floor.oak', (.55, .8), .38, vary=.4); M['tischplatte'] = wood('tischplatte', (1.12, .98, .80), 'floor.oak', (.62, .9), .36, vary=.4)
-    M['fliesen'] = tiles('fliesen', '#e2dccd', .13, .065, rough=.10, vary=.22); M['kaffee'] = lacquer('kaffee', '#24130a', .08); M['handtuch'] = fabric('handtuch', '#e8e2d5', 'fabric.linen', 4, pattern=('stripe', '#a33a2e', .10, .16)); M['blatt'] = fabric('blatt', '#5c7f3f', 'fabric.velvet', 3, .45, .3, .4, 0, .4, trans=.3)
+    M['fliesen'] = tiles('fliesen', '#e2dccd', .13, .065, rough=.10, vary=.22); M['brot'] = brot(); M['kaffee'] = lacquer('kaffee', '#24130a', .08); M['handtuch'] = fabric('handtuch', '#e8e2d5', 'fabric.linen', 4, pattern=('stripe', '#a33a2e', .10, .16)); M['blatt'] = fabric('blatt', '#5c7f3f', 'fabric.velvet', 3, .45, .3, .4, 0, .4, trans=.3)
     lampon = lambda k: k if not day else 0.; M['schirm'] = shade_mat('schirm', '#e6d6b8', lampon(1.6 if on else .55)); M['schirm_aus'] = shade_mat('schirm_aus', '#e6d6b8', lampon(2.2*on)); M['mantel1'] = fabric('mantel1', '#33404f', 'floor.carpet-wool', 3); M['mantel2'] = fabric('mantel2', '#a07a4c', 'floor.carpet-wool', 3); M['schal'] = fabric('schal', '#8f3b34', 'fabric.boucle', 3, contrast=.4)
     O = {}
     def out(b, name, X=None, **fl): o = b.obj(name, col, X); flag(o, **fl); O[name] = o; return o
@@ -58,13 +61,13 @@ def build(variant='tag', **kw):
     b.quad([(0, 0, 0), (3.2, 0, 0), (3.2, hx, 0), (0, hx, 0)], M['boden']); b.quad([(-.5, .161, 0), (1.13, .161, 0), (1.13, .161, H), (-.5, .161, H)], hm); b.box((1.6, hx-.012, 1.68), (1.25, .024, .11), M['eiche'])
     for i in range(6): x = 1.08+i*.21; b.tube([(x, hx-.02, 1.67), (x, hx-.075, 1.665), (x, hx-.09, 1.70)], .006, M['messing'], 7)
     coat(b, M, (1.29, hx-.04, 1.68), .44, 1.0, M['mantel1'], 3); coat(b, M, (1.72, hx-.04, 1.68), .40, .82, M['mantel2'], 5); pleats(b, 2.0, 2.16, .72, 1.68, M['schal'], hx-.09, 6, .02, .05); b.box((1.6, hx-.16, .24), (1.0, .30, .03), M['eiche']); b.box((1.6, hx-.16, .02), (1.0, .30, .03), M['eiche']); [b.box((1.6+s*.49, hx-.16, .24), (.03, .30, .46), M['eiche']) for s in (-1, 1)]; b.box((1.6, hx-.16, .47), (1.04, .32, .03), M['eiche'])
-    for i, c in enumerate(('#20242a', '#7a4a2a', '#d8d4cc')): [soft(b, (1.28+i*.30+s*.05, hx-.18, .30 if i < 2 else .08), (.085, .27, .085), M['vcol'], .035, n=8, glow=srgb(c)[:3]) for s in (-1, 1)]
+    [shoe(b, M, (1.28+i*.30+k*.05, hx-.18, .255 if i < 2 else 0), .05*k, c, i == 1) for i, c in enumerate(('#20242a', '#7a4a2a', '#d8d4cc')) for k in (-1, 1)]
     b.box((.62, hx-.02, 1.45), (.50, .03, 1.05), M['nuss']); b.quad([(.40, hx-.0365, .955), (.84, hx-.0365, .955), (.84, hx-.0365, 1.945), (.40, hx-.0365, 1.945)], M['spiegel'])
     out(b, 'diele', RIGHT @ F(2.9, .0), wild=1)
     # ---- sofa corner
     b = MB(12); sofa(b, M, seed=4); SX = F(*SOFA); out(b, 'sofa', SX, near=1)
     ku = lambda nm, k, m, p, e: flag(cloth(nm, k, M[m], col, SX @ Matrix.Translation(p) @ Matrix.Rotation(e[2], 4, 'Z') @ Matrix.Rotation(e[0], 4, 'X') @ Matrix.Rotation(e[1], 4, 'Z')), near=1)
-    ku('kissen_a', 'cush0', 'kissen1', (-.84, .13, .665), (1.32, .10, .42)); ku('kissen_b', 'cush2', 'kissen2', (.80, .11, .625), (1.30, -.06, -.30)); ku('kissen_c', 'cush1', 'kissen3', (.02, .20, .655), (1.36, .06, .05))
+    ku('kissen_a', 'cush0', 'kissen1', (-.84, .13, .665), (1.32, .10, .42)); ku('kissen_b', 'cush2', 'kissen2', (.80, .11, .625), (1.30, -.06, -.30)); ku('kissen_c', 'cush1', 'kissen3', (.04, .085, .645), (1.24, .16, .12))
     flag(cloth('wolldecke', 'throw0', M['decke_wolle'], col, SX @ F(1.04, -.06, .015) @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Scale(1.0, 4), .006), near=1)
     b = MB(13); nx, ny = 60, 44; x, y = np.meshgrid(np.linspace(-1.35, 1.35, nx), np.linspace(-.95, .95, ny), indexing='ij'); z = .011+.003*np.sin(x*3+1)*np.sin(y*4)+.010*np.exp(-((x-1.3)**2+(y+.9)**2)/.02); b.grid(np.stack([x+.006*np.sin(y*6), y+.005*np.sin(x*5), z], -1), M['teppich'], np.stack([x, y], -1))
     for s in (-1, 1): [b.tube([(s*1.35, yy, .009), (s*(1.40+rng.normal()*.008), yy+rng.normal()*.012, .004)], .0028, M['decke_wolle'], 5, caps=False) for yy in np.linspace(-.94, .94, 95)]
@@ -127,7 +130,7 @@ def build(variant='tag', **kw):
     for x, z, w, h, k, s in ((.05, 1.38, .19, .26, 'kind', 1), (-.13, 1.52, .11, .11, 'notiz', 0), (.17, 1.62, .10, .13, 'foto_abend', 4), (-.12, 1.30, .11, .14, 'notiz', 1), (.02, 1.66, .10, .10, 'notiz', 2)): t = rng.normal()*.05; R = ry(t); q = lambda u, w_: np.array([x, -.6545, z])+R @ np.array([u, 0, w_]); b.quad([q(-w/2, -h/2), q(w/2, -h/2), q(w/2, h/2), q(-w/2, h/2)], picmat(pil_picture(k, s, 400, int(400*h/w))), [(0, 0), (1, 0), (1, 1), (0, 1)]); b.tube([(x, -.654, z+h/2-.015), (x, -.662, z+h/2-.015)], .011, M[['rot', 'gelb', 'schwarz', 'gruen'][int(rng.integers(4))]], 14)
     b.box((-.05, -.30, 1.99), (.36, .28, .24), M['nuss'], bevel=.01); out(b, 'kuehlschrank', F(3.18, Y1), wild=1)
     b = MB(32); px0, px1 = 1.0, 3.5; b.box(((px0+px1)/2+.02, 0, .44), (px1-px0-.06, .52, .86), M['kfront']); [b.box((px0+.32+i*.62, -.268, .47), (.56, .012, .74), M['kfront'], bevel=.004) for i in range(4)]; b.box(((px0+px1)/2, 0, .05), (px1-px0-.10, .46, .1), M['schwarz']); out(b, 'theke', F(0, 2.05), wild=0); b = MB(33); b.box(((px0+px1)/2-.02, 0, .888), (px1-px0+.04, .66, .036), ka, bevel=.005); out(b, 'theke_platte', F(0, 2.05), near=1); b = MB(34)
-    b.box((1.78, .02, T0+.012), (.42, .27, .024), M['brett'], rz(.10), .008); soft(b, (1.70, .05, T0+.07), (.22, .11, .10), M['vcol'], .045, (.004, .004, .012), 14, rz(.2), .003, glow=(.33, .15, .055)); [b.box((1.86+i*.018, .02, T0+.063), (.011, .10, .085), M['vcol'], rz(.2) @ ry(.25+i*.1), .004, glow=(.72, .56, .36)) for i in range(2)]; b.box((1.88, -.09, T0+.0255), (.19, .025, .0025), M['stahl'], rz(-.2), .0006); b.box((2.02, -.118, T0+.030), (.11, .024, .018), M['schwarz'], rz(-.2), .006); [b.lathe([(max(.034*math.sin(t), .0006), .030-.030*math.cos(t)) for t in np.linspace(0, np.pi, 11)], p, M['vcol'], 18, glow=(.55, .035, .02)) for p in ((2.16, .06, T0), (2.22, -.01, T0), (2.12, -.02, T0+.0))]
+    b.box((1.78, .02, T0+.012), (.42, .27, .024), M['brett'], rz(.10), .008); soft(b, (1.70, .05, T0+.07), (.22, .11, .10), M['brot'], .045, (.004, .004, .012), 14, rz(.2), .003, glow=(.33, .15, .055)); [b.box((1.86+i*.018, .02, T0+.063), (.011, .10, .085), M['vcol'], rz(.2) @ ry(.25+i*.1), .004, glow=(.72, .56, .36)) for i in range(2)]; b.box((1.88, -.09, T0+.0255), (.19, .025, .0025), M['stahl'], rz(-.2), .0006); b.box((2.02, -.118, T0+.030), (.11, .024, .018), M['schwarz'], rz(-.2), .006); [b.lathe([(max(.034*math.sin(t), .0006), .030-.030*math.cos(t)) for t in np.linspace(0, np.pi, 11)], p, M['vcol'], 18, glow=(.55, .035, .02)) for p in ((2.16, .06, T0), (2.22, -.01, T0), (2.12, -.02, T0+.0))]
     bowl(b, M, (2.62, .06, T0), .15, .085, 'keramik'); fruit(b, M, (2.62, .06, T0+.008), rng, 8, .13); glass(b, M, (1.36, -.08, T0), .034, .13); mug(b, M, (1.25, .08, T0), 'keramik_blau', 2.4); out(b, 'theke_dinge', F(0, 2.05), near=1); b = MB(35); b.lathe([(.001, 0), (.07, .001), (.085, .13), (.080, .13), (.068, .01), (.001, .01)], (3.05, .02, T0), M['terrakotta'], 28); b.lathe([(.078, .115), (.001, .118)], (3.05, .02, T0), M['schwarz'], 20); leaf_plant(b, (3.05, .02, T0+.11), M['blatt'], np.random.default_rng(3), 26, .30, .009, 1.15); out(b, 'kraeuter', F(0, 2.05))
     # colour for the bread: vcol needs a glow colour, soft() has none
     # ---- TV side (behind the usual camera)
@@ -135,23 +138,23 @@ def build(variant='tag', **kw):
     # window sills
     b = MB(41); [bottle(b, M, (1.55, .02, .803), 'trinkglas', .2, .04) for _ in range(1)]; b.lathe([(.001, 0), (.055, .001), (.07, .11), (.066, .11), (.055, .01), (.001, .01)], (3.15, .03, .803), M['keramik'], 26); leaf_plant(b, (3.15, .03, .90), M['blatt'], np.random.default_rng(6), 20, .34, .011, 1.0); b.lathe([(.001, 0), (.06, .001), (.075, .12), (.071, .12), (.06, .01), (.001, .01)], (5.75, .03, .803), M['terrakotta'], 26); leaf_plant(b, (5.75, .03, .91), M['blatt'], np.random.default_rng(8), 16, .36, .022, 1.35, .5); out(b, 'fensterbank_dinge', LEFT, wild=1); b = MB(42); b.lathe([(.001, 0), (.05, .001), (.062, .10), (.058, .10), (.05, .01), (.001, .01)], (5.55, .03, 1.122), M['keramik_ocker'], 24); leaf_plant(b, (5.55, .03, 1.21), M['blatt'], np.random.default_rng(9), 18, .24, .010, 1.2); bottle(b, M, (6.12, .04, 1.122), 'gruen', .24, .035); out(b, 'kuechenfenster_dinge', BACK, wild=1)
     # ---- outside and light
-    img = ti('aussen_tag.jpg' if day else 'aussen_abend.jpg'); kb = dict(tag=5.5, abend=.75, nacht=.10)[v]; tn = dict(tag=(1, 1, 1.02), abend=(.75, .9, 1.25), nacht=(.45, .65, 1.2))[v]
-    backdrop(col, LEFT @ F(3.0, 0), img, kb, tint=tn); backdrop(col, BACK @ F(7.6, 0), img, kb, 15, 11.25, 10., 2.2, tint=tn)
+    img = ti('aussen_tag.jpg' if day else 'aussen_abend.jpg'); kb = dict(tag=5., abend=.75, nacht=.10)[v]; tn = dict(tag=(1, 1, 1.02), abend=(.75, .9, 1.25), nacht=(.45, .65, 1.2))[v]
+    backdrop(col, LEFT @ F(3.0, 0), img, kb, tint=tn, haze=.3*day); backdrop(col, BACK @ F(7.6, 0), img, kb, 15, 11.25, 10., 2.2, tint=tn, haze=.3*day)
     def pane(X, x0, x1, z0, z1, e, k, nm): q = lambda y: X @ Vector(((x0+x1)/2, y, (z0+z1)/2)); o = world.area(col, q(.03), q(-1.), (x1-x0)*.9, (z1-z0)*.9, e, k, nm); o.visible_glossy = False; return o
     E, K = dict(tag=(75, 4950), abend=(3.2, 9500), nacht=(3.2, 9500))[v]
     for i, (a, c) in enumerate(WIN): pane(LEFT, a, c, .82, 2.36, E, K, f'fenster{i}')
     pane(BACK, hop[0], hop[1], hop[2], hop[3], E*.55, K, 'fenster_kueche')
-    if day: sun(col, (.80, .42, -.62), 9, 3900, .7)
+    if day: sun(col, (.80, .42, -.62), 9, 3700, .7)
     if on:
-        bulb_light(col, O['stehlampe'].matrix_world, L2, 60, 2950, name='stehlampe'); bulb_light(col, O['konsole'].matrix_world, L1, 22, 2950, name='tischlampe'); world.lamp_light(col, (TAB[0], TAB[1], 1.62), 38, 2950, .11, 'pendel'); world.area(col, (1.40, Y1-.12, 1.40), (1.40, Y1-.3, .9), .6, .04, 5, 3000, 'unterbau'); world.area(col, (.68, Y1-.18, 1.66), (.68, Y1-.3, .9), .3, .1, 4, 3000, 'haube')
+        bulb_light(col, O['stehlampe'].matrix_world, L2, 60, 3250, name='stehlampe'); bulb_light(col, O['konsole'].matrix_world, L1, 22, 3250, name='tischlampe'); world.lamp_light(col, (TAB[0], TAB[1], 1.62), 25, 3250, .11, 'pendel'); world.area(col, (1.40, Y1-.12, 1.40), (1.40, Y1-.3, .9), .6, .04, 5, 3000, 'unterbau'); world.area(col, (.68, Y1-.18, 1.66), (.68, Y1-.3, .9), .3, .1, 4, 3000, 'haube')
     if night: bulb_light(col, O['konsole'].matrix_world, L1, 11., name='tischlampe')
     world.lamp_light(col, RIGHT @ Vector((4.3, .85, 2.35)), dict(tag=22, abend=22, nacht=0.)[v], 2900, .12, 'dielenlicht')
     # invisible bounce so that corners do not go black (stands for the many bounces that are not traced)
-    f = world.area(col, (0, -.2, H-.05), (0, -.2, 0), 5.5, 5.5, dict(tag=60, abend=9, nacht=1.6)[v], dict(tag=4600, abend=3100, nacht=8000)[v], 'aufheller', False)
+    f = world.area(col, (0, -.2, H-.05), (0, -.2, 0), 5.5, 5.5, dict(tag=30, abend=9, nacht=1.6)[v], dict(tag=4600, abend=3100, nacht=8000)[v], 'aufheller', False)
     for o in pl: o.visible_shadow = False
     cycles_setup((.02, .022, .026), 1.)
     return dict(col=col, marks=dict(MARKS), cams=dict(CAMS), exposure=EXP[v], obj=O, variant=v)
 
 def light_actor(target, heading_deg, cam, variant='tag'):
-    p = dict(tag=dict(key=30, fill=9, rim=20, fill_k=4700, rim_k=4800), abend=dict(key=17, fill=3.2, rim=11, fill_k=3600, rim_k=2700), nacht=dict(key=4.2, fill=.7, rim=3.2, fill_k=8500, rim_k=9000))[variant]
+    p = dict(tag=dict(key=25, fill=4.5, rim=18, fill_k=4700, rim_k=4800), abend=dict(key=17, fill=3.2, rim=11, fill_k=4000, rim_k=3100), nacht=dict(key=4.2, fill=.7, rim=3.2, fill_k=8500, rim_k=9000))[variant]
     return actor_light(target, heading_deg, cam, SRC[variant], **p)

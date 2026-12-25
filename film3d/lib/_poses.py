@@ -10,14 +10,15 @@ HANDS = dict(
  schoss=dict(space='thigh', at=(-.015, .150, .078), dir=(-.42, -.90, -.05), palm=(.05, 0, -1), pole=(.8, .7, -.2), **_h((13, 16, 20, 25), (6, 8, 10), 8)),
 )
 _lap2 = dict(HANDS['schoss'], at=(-.020, .165, .078), dir=(-.50, -.86, -.05))
+HANDS['_trinkt'] = dict(space='head', at=(.052, -.148, -.068), dir=(-.42, -.62, .42), palm=(-.88, -.10, -.28), pole=(.75, .05, -1), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8)))
 DEFAULT_SIT = dict(hip_pitch=-9, hip_yaw=0, chest=(3, 0, 0), neck=(3, 0, 0), head=(-1, 0, 0), eyes=(0, 0), foot_L=(.125, .015, 7), foot_R=(-.115, -.035, -9), clav_L=(0, 3, 0), clav_R=(0, -3, 0), arm_L=HANDS['schoss'], arm_R=_lap2)
 POSES = {
  'steht': dict(),
  'steht_frei': dict(arm_L='haengt', arm_R='haengt'),
  'sitzt': dict(),
  'steht_arme_verschraenkt': dict(chest=(-1.5, 0, 0), clav=(0, 1, -5),
-   arm_R=dict(space='chest', at=(-.085, -.190, -.215), coat=(0, -.012, 0), dir=(-.92, .22, .34), palm=(.10, 1, .05), pole=(.9, .0, -.75), still=1, **_h((16, 18, 22, 26), (8, 10, 12), 6)),
-   arm_L=dict(space='chest', at=(-.075, -.135, -.255), coat=(0, -.010, 0), dir=(-.98, .16, .02), palm=(.05, 1, .1), pole=(.9, .0, -.75), still=1, **_h((20, 24, 28, 32), (8, 10, 12), 10))),
+   arm_R=dict(space='chest', at=(-.095, -.205, -.175), coat=(0, -.014, 0), dir=(-.90, .30, .30), palm=(.10, 1, .05), pole=(.9, .0, -.75), still=1, **_h((16, 18, 22, 26), (8, 10, 12), 6)),
+   arm_L=dict(space='chest', at=(-.075, -.165, -.228), coat=(0, -.012, 0), dir=(-.96, .26, .06), palm=(.05, 1, .1), pole=(.9, .0, -.75), still=1, **_h((20, 24, 28, 32), (8, 10, 12), 10))),
  'steht_hand_huefte': dict(chest=(0, 1.5, 0), arm_R=dict(space='hip', at=(.082, -.020, .120), coat=(.030, -.005, .01), dir=(-.22, -.80, -.52), palm=(-1, .10, -.12), pole=(1, .55, .05), **_h((16, 22, 28, 34), (4, 6, 8), -8))),
  'telefon_ohr': dict(head=(0, -3, 0), arm_R=dict(space='head', at=(.112, -.050, -.030), dir=(-.10, .32, .92), palm=(-1, -.16, .02), pole=(.55, -.35, -1), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)))),
  'handy_schauen': dict(head=(9, 0, -2), neck=(8, 0, -2), chest=(2, 0, 0), arm_R=dict(space='sh', at=(-.075, -.300, -.165), dir=(-.40, -.52, .62), palm=(-.12, .74, .62), pole=(.55, .55, -1), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)))),
@@ -25,9 +26,9 @@ POSES = {
  'reicht': dict(chest=(5, 0, 5), arm_R=dict(space='sh', at=(-.075, -.445, -.185), dir=(-.12, -.98, .12), palm=(-.62, .05, .78), pole=(.45, .6, -1), **_h((34, 38, 42, 46), (12, 14, 14), 24, (.8, 1.05, .7)))),
  'zeigt': dict(chest=(3, 0, 6), arm_R=dict(space='sh', at=(-.035, -.490, -.050), dir=(-.10, -1, .04), palm=(-.55, .0, -.84), pole=(.55, .35, -1), **POINT)),
  'hand_offen': dict(chest=(3, 0, 3), arm_R=dict(space='sh', at=(.005, -.365, -.255), dir=(.02, -.97, .10), palm=(-.30, .12, .95), pole=(.40, .6, -1), **OPEN)),
- 'haende_tisch': dict(chest=(4, 0, 0), arms=dict(space='table', at=(.075, -.385, .030), dir=(-.62, -.78, -.03), palm=(-.10, 0, -1), pole=(.9, .45, -.4), **_h((14, 18, 22, 26), (6, 8, 10), 8))),
+ 'haende_tisch': dict(chest=(4, 0, 0), arms=dict(space='table', at=(.070, -.400, .028), dir=(-.66, -.75, -.03), palm=(-.14, 0, -1), pole=(.55, .55, -1), **_h((14, 18, 22, 26), (6, 8, 10), 8))),
  'tippt': dict(chest=(5, 0, 0), neck=(5, 0, 0), head=(4, 0, 0), dyn='tippt', arms=dict(space='table', at=(.075, -.375, .062), dir=(-.24, -.96, -.14), palm=(-.10, .05, -1), pole=(.8, .55, -.6), **_h((22, 25, 26, 25), (8, 10, 12), 10, (.7, 1.2, .8)))),
- 'trinkt': dict(head=(-7, 0, 0), neck=(-2, 0, 0), arm_R=dict(space='head', at=(.052, -.148, -.068), dir=(-.42, -.62, .42), palm=(-.88, -.10, -.28), pole=(.75, .05, -1), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8)))),
+ 'trinkt': dict(head=(-7, 0, 0), neck=(-2, 0, 0), arm_R=HANDS['_trinkt']),
  'hand_mund': dict(chest=(-3, 0, 0), head=(2, 0, 0), arm_R=dict(space='head', at=(.030, -.150, -.080), dir=(-.62, .20, .72), palm=(-.10, 1, .12), pole=(.6, .0, -1), **_h((12, 14, 18, 24), (6, 10, 12), 4))),
  'achselzucken': dict(chest=(-1, 0, 0), head=(-1, 7, 0), neck=(2, 0, 0), clav=(0, -9, -3), arms=dict(space='sh', at=(.125, -.265, -.235), dir=(.58, -.78, .12), palm=(.05, -.10, 1), pole=(.35, .7, -1), **OPEN)),
  'abwehr': dict(chest=(-5, 0, 0), head=(-2, 0, 0), arms=dict(space='sh', at=(.005, -.345, -.090), dir=(-.06, -.22, 1), palm=(-.08, -1, -.18), pole=(.65, .3, -1), **OPEN)),
@@ -38,7 +39,8 @@ ALIAS = {'telefon': 'telefon_ohr', 'handy': 'handy_schauen', 'arme_verschraenkt'
 GRIPS = {
  'phone': dict(at=(.012, .018, .005), up=(.62, 0, .78), front=(0, 1, 0), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7))),
  'papier': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))),
- 'tasse': dict(at=(.010, .040, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
+ 'tasse': dict(at=(.030, .026, .004), up=(.12, 0, 1), front=(1, 0, 0), hand_x=1, **_h((54, 60, 66, 70), (14, 20, 22), 30, (.75, 1.3, .8))),
+ 'becher': dict(at=(.012, .036, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
  'karte': dict(at=(.050, .020, .035), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),
  'klein': dict(at=(.052, .026, .030), up=(.4, 0, 1), front=(0, 1, 0), **_h((44, 48, 54, 58), (16, 20, 20), 32, (.8, 1.1, .7))),
  'tuete': dict(at=(.020, .024, .0), up=(-1, 0, 0), front=(0, 1, 0), **_h((62, 66, 70, 74), (16, 20, 26), 22, (.75, 1.35, .75))),
@@ -78,3 +80,16 @@ EMO_BODY = {
  'genervt': (-2, -3, 2, 0, 0, 0, 0, -1, 0, 5, 4, 0), 'ueberheblich': (-5, -2, 1, -2, 0, 0, -2.5, 0, -3, 0, -3, 0), 'traurig': (5, 2, 0, 5, 0, 0, 3.5, -2.5, 3, 0, -7, 0), 'geruehrt': (0, 4, 0, 2, 0, 0, 0, 1.5, 1, 0, 0, .15),
  'misstrauisch': (2, -2.5, 5, 0, 0, 0, -1.5, 0, 0, -5, 0, 0), 'verlegen': (6, 3, 3, 4, 0, 0, 2, 2, 3, 6, -9, 0), 'erleichtert': (-2, 2, 0, -2, 0, 0, 0, -3.5, -1, 0, 0, -.2),
 }
+# ---------------------------------------------------------------- how the arm carries a prop when the pose itself says nothing about it (steht, sitzt, haende_tisch ...)
+_PG = _h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)); _SG = _h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))
+_RD = dict(dir=(-.42, -.62, .55), palm=(-.70, .35, .52)); _ph = dict(dir=(-.40, -.60, .52), palm=(-.20, .68, .70)); _cu = dict(dir=(-.48, -.87, .06), palm=(-.87, .48, .08))
+HOLD = {
+ ('phone', 'neutral'): dict(space='sh', at=(-.055, -.275, -.285), pole=(.45, .7, -1), **_ph, **_PG), ('phone', 'table'): dict(space='table', at=(.070, -.340, .115), pole=(.6, .6, -1), **_ph, **_PG),
+ ('papier', 'neutral'): dict(space='sh', at=(-.060, -.285, -.300), pole=(.45, .7, -1), **_RD, **_SG), ('papier', 'table'): dict(space='table', at=(.095, -.350, .085), pole=(.6, .6, -1), **_RD, **_SG),
+ ('cup', 'neutral'): dict(space='sh', at=(-.030, -.285, -.265), pole=(.45, .7, -1), **_cu), ('cup', 'give'): dict(space='sh', at=(-.060, -.430, -.200), pole=(.45, .6, -1), **_cu), ('cup', 'table'): dict(space='table', at=(.105, -.370, 0), pole=(.6, .5, -1), **_cu),
+ ('klein', 'table'): dict(space='table', at=(.085, -.370, .052), dir=(-.50, -.84, -.20), palm=(-.74, .10, -.66), pole=(.6, .5, -1), **_h((44, 48, 54, 58), (16, 20, 20), 32, (.8, 1.1, .7))),
+ ('folder', 'neutral'): dict(space='sh', at=(.118, -.045, -.530), dir=(-.06, -.12, -1), palm=(-1, 0, 0), pole=(.35, 1, 0), **_h((58, 62, 66, 70), (10, 14, 16), 12, (1., .9, .5))),
+}
+BOX = dict(dir=(-.12, -.97, -.16), palm=(-.90, .0, .44), pole=(.55, .8, -1), still=1, **_h((16, 20, 24, 28), (4, 6, 8), 4)); PLATE = dict(dir=(-.30, -.94, -.02), palm=(-.50, .0, .87), pole=(.55, .8, -1), still=1, **_h((16, 18, 22, 26), (14, 16, 14), 30))
+KIND = dict(paket='box', keksdose='box', tablett='box', teller_steak='box', teller_salat='box', laptop='box', pflanze='box', ordner='folder', buch='folder', tasse='cup', glas='cup', handy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', kalender='papier', bilderrahmen='papier', geld='papier',
+            schluessel='klein', stift='klein', ausweis='klein', preisschild='klein')

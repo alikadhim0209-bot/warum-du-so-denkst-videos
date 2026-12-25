@@ -123,7 +123,7 @@ def anruf(name='Mama', zeit='02:47', status=None, uhr='14:32', eingehend=False, 
         for x, g, t in ((215, 'mikro', 'Stumm'), (540, 'tasten', 'Tasten'), (865, 'laut', 'Lautsprecher')): _receiver(im, (x, 1560), 105, (72, 82, 104), glyph=g); ctext(d, x, 1715, t, F('inter', 42), (215, 220, 232))
         _receiver(im, (PW//2, 1990), 130, (226, 58, 52), 0)
     rr(d, (370, PH-38, 710, PH-26), 6, fill=(235, 238, 245)); return im
-def chat(messages=(('sie', 'Bist du schon da?', '14:30'), ('ich', 'Bin in 5 Minuten da!', '14:31')), name='Lena', status='online', uhr='14:32', foto=None, farbe='#b0687a', groesse=92, tippt=False):
+def chat(messages=(('sie', 'Bist du schon da?', '14:30'), ('ich', 'Bin in 5 Minuten da!', '14:31')), name='Lena', status='online', uhr='14:32', foto=None, farbe='#b0687a', groesse=98, tippt=False):
     """messages: (who, text[, time]); who = 'ich' -> right/coloured, everything else left. The last messages are shown."""
     im = Image.new('RGB', (PW, PH), (236, 232, 226)); a = np.asarray(im, 'f4')+(fbm(PH, PW, 260, 5, 2)*2.2)[..., None]; im = Image.fromarray(a.clip(0, 255).astype('u1')); d = ImageDraw.Draw(im)
     f = F('inter6', groesse); ft = F('inter', 42); B = []; lh = groesse*1.24
@@ -208,7 +208,7 @@ def bon(items=(('Milch 1,5 %', 1.19), ('Bauernbrot', 3.49), ('Butter', 2.29), ('
     for i, it in enumerate(items):
         n, m = unmark(it[0]); p = it[1]; m = m or i in mk; s += p if not isinstance(p, str) else 0
         if len(it) > 2: add('l', it[2], 'cond', 40)
-        add('lr', n, euro(p, sym=False), 'cond7' if m else 'cond', 70 if m else 54, m)
+        add('lr', n, euro(p, sym=False), 'cond7' if m else 'cond', 88 if m else 54, m)
     total = s if total is None else total; add('dash',); mt = 'total' in mk or 'summe' in mk; add('lr', 'SUMME', euro(total), 'cond9', 84, mt)
     if gegeben is not None:
         add('lr', 'Bar', euro(gegeben), 'cond7', 56, 'gegeben' in mk); r = rueck if rueck is not None else gegeben-total; add('lr', 'Rückgeld', euro(r), 'cond7', 56, 'rueck' in mk)
@@ -241,11 +241,12 @@ def _head(im, firma, unter, adr):
 def _table(im, d, y, rows, cols, fs, mk, M, lw=None):
     """rows of tuples, cols = [(x, anchor)]"""
     for i, r in enumerate(rows):
-        t0, m = unmark(r[0]); m = m or i in mk; fz = fs*(1.5 if m else 1); h = fz*1.75; r = (t0,)+tuple(r[1:])
+        t0, m = unmark(r[0]); m = m or i in mk; fz = fs*(1.9 if m else 1); h = fz*(1.5 if m else 1.75); r = (t0,)+tuple(r[1:])
         for j, (t, (x, a, w)) in enumerate(zip(r, cols)):
             if t is None: continue
             t = euro(t, True, False) if not isinstance(t, str) else t; c = (30, 33, 40)
             if a == 'rm' and t.startswith('-'): c = (168, 34, 32)
+            if m and len(cols) == 3: x, w = ((100, 135), (250, 500), (1140, 385))[j]
             d.text((x, y+h/2), t, font=fit(t, 'inter7' if m else 'inter', fz, w), fill=c, anchor=a)
         if m: M.append((78, y+h*.08, 1162, y+h*.92))
         d.line([(90, y+h), (1150, y+h)], fill=(214, 216, 220), width=2); y += h
@@ -257,7 +258,7 @@ def rechnung(firma='Meisterbetrieb Hollberg', an=('Lena Berger', 'Lindenweg 4'),
     im = _doc(2); d = _head(im, firma, 'Lindenweg 12 · Telefon 0151 000 000', an); mk = set(markiert if isinstance(markiert, (list, tuple, set)) else [] if markiert is None else [markiert]); M = []
     d.text((1150, 268), datum, font=F('inter', 28), fill=(50, 54, 62), anchor='ra'); d.text((90, 440), titel, font=fit(titel, 'inter9', 92, 1060), fill=(24, 28, 36)); d.text((90, 556), 'Nr. '+nr, font=F('inter', 32), fill=(100, 105, 115))
     y = _table(im, d, 630, [(a, euro(b)) for a, b in posten], [(100, 'lm', 700), (1140, 'rm', 330)], 50, mk, M); total = sum(b for a, b in posten) if total is None else total; y += 26; h = 124
-    d.text((100, y+h/2), 'Gesamt', font=F('inter9', 76), fill=(20, 24, 32), anchor='lm'); d.text((1140, y+h/2), euro(total), font=fit(euro(total), 'inter9', 92, 720), fill=(20, 24, 32), anchor='rm')
+    d.text((100, y+h/2), 'Gesamt', font=F('inter9', 92), fill=(20, 24, 32), anchor='lm'); d.text((1140, y+h/2), euro(total), font=fit(euro(total), 'inter9', 108, 640), fill=(20, 24, 32), anchor='rm')
     if 'total' in mk or 'summe' in mk or not mk and not M: M.append((78, y+4, 1162, y+h-4))
     y += h+50
     for l in wrap(hinweis, F('inter', 36), 1050): d.text((100, y), l, font=F('inter', 36), fill=(60, 64, 72)); y += 50
@@ -314,12 +315,12 @@ def vertrag(titel='Mietvertrag', absaetze=('§ 1 Mietsache', 'Vermietet wird die
     """contract page; paragraphs starting with § are headings, '!' = marker, unterschrift = handwritten signature (None = empty line)"""
     im = _doc(4); d = ImageDraw.Draw(im); y = 110; M = []; f = fit(titel, 'serif7', 96, 1060); ctext(d, 620, y+50, titel, f, (20, 22, 28)); y += 170; d.line([(110, y), (1130, y)], fill=(60, 64, 72), width=3); y += 50
     for p in absaetze:
-        p, m = unmark(p); h = p.startswith('§'); fz = F('serif7' if h or m else 'serif', size*(1.28 if m else 1))
+        p, m = unmark(p); h = p.startswith('§'); fz = F('serif7' if h or m else 'serif', size*(1.55 if m else 1))
         if h: y += 22
         for l in wrap(p, fz, 1020):
             d.text((110, y), l, font=fz, fill=(28, 30, 36))
-            if m: M.append((96, y-8, 110+tw(l, fz)+16, y+size*1.80))
-            y += size*(1.92 if m else 1.5)
+            if m: M.append((96, y-8, 110+tw(l, fz)+16, y+size*2.02))
+            y += size*(2.12 if m else 1.5)
         y += 14
     _marks(im, M); d = ImageDraw.Draw(im); y = max(y+190, 1480); sx = 560; d.line([(110, y), (480, y)], fill=(40, 42, 50), width=3); d.line([(sx, y), (1130, y)], fill=(40, 42, 50), width=3); d.text((110, y+12), 'Datum', font=F('serif', 28), fill=(80, 84, 92)); d.text((sx, y+12), 'Unterschrift'+(f' {name}' if name else ''), font=F('serif', 28), fill=(80, 84, 92))
     if unterschrift: handwrite(im, (125, y-86), datum.replace('Mai', 'Mai'), 'hand', 72, hexc(stift), None, seed=3); handwrite(im, (sx+20, y-150), unterschrift, 'alt' if len(unterschrift) < 16 else 'hand', 96 if len(unterschrift) < 12 else 80, hexc(stift), None, seed=5, slope=-.05)
