@@ -383,8 +383,14 @@ def simulate(h, ob, W, pose_fn, colliders, fabric='knit', pin=None, shrink=None,
     for f in range(1, f_end+1): sc.frame_set(f)
     ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); q = _co(ev.data); mw = np.array(ob.matrix_world); q = q @ mw[:3, :3].T+mw[:3, 3]
     ob.modifiers.clear(); [ob.vertex_groups.remove(g) for g in list(ob.vertex_groups)]; ob.parent = None
+    if h.spec['pose'].get('sit'): q = seat_clamp(q, _edges(ob.data), h.spec['pose']['seat'])
     if verbose: print(f'  sim {ob.name}: {len(q)} verts {time.time()-t0:.0f}s')
     return q
+def seat_clamp(q, E, seat, y0=-.30, y1=.34):
+    """sitting pose: cloth that hangs below the seat plane is laid flat on the seat (y0..y1 = depth of the seat); coat tails behind it stay"""
+    k = _ss(y0-.08, y0+.02, q[:, 1])*(1-_ss(y1, y1+.06, q[:, 1]))*(np.abs(q[:, 0]) < .34)*(q[:, 2] > seat-.40); d = np.maximum(0, seat+.002-q[:, 2])*k; m = d > .001
+    for _ in range(3): d = np.maximum(d*(1-.0*m), laplace(d[:, None], E, 2, .5)[:, 0])
+    q = q.copy(); q[:, 2] += np.where(m, d, np.minimum(d, .02)); return q
 def _linear(rig):
     try:
         ad = rig.animation_data

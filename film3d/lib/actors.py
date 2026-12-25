@@ -68,7 +68,7 @@ def _soften_chest(h):
 def _fit_seat(h):
     """height of the hip joints above the seat so that the pelvis sinks about 1 cm into it"""
     h.spec['hip_up'] = .105; cast.pose_member(h); ev = h.body.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear()
-    m = (np.abs(co[:, 0]) < .2) & (co[:, 1] > -.12); h.spec['hip_up'] = round(.105-(float(co[m][:, 2].min())-h.spec['pose']['seat'])-.010, 3)
+    m = (np.abs(co[:, 0]) < .2) & (co[:, 1] > -.03) & (co[:, 1] < .06) & (co[:, 2] < h.spec['pose']['seat']+.3); h.spec['hip_up'] = round(.105-(float(co[m][:, 2].min())-h.spec['pose']['seat'])-.004, 3)
 
 def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, clothes=True, keys=None):
     """dressed Human at the origin facing -Y.  pose 'steht'|'sitzt' (also 'stand'/'sit').  keys: expression dicts that get shape keys on the
@@ -87,8 +87,8 @@ def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, cloth
         if q in h.parts: bpy.data.objects.remove(h.parts.pop(q))
     HA.brows(h, **L['brows']); HA.lashes(h, keys=keys or cast.IDLE_KEYS, **L['lashes'])
     if hair:
-        HA.groom(h, density=D['dens'], **L['hair'])
-        if 'beard' in L: HA.beard(h, density=D['dens'], **L['beard'])
+        HA.groom(h, **dict(L['hair'], density=D['dens']*L['hair'].get('density', 1.)))
+        if 'beard' in L: HA.beard(h, **dict(L['beard'], density=D['dens']*L['beard'].get('density', 1.)))
         if L.get('fuzz'): HA.fuzz(h, density=1. if detail == 'close' else .6)
     if key == 'lena' and outfit == 'strasse': _soften_chest(h)
     for o in list(h.col.objects):
