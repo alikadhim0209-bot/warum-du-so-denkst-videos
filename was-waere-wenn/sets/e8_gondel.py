@@ -504,9 +504,8 @@ def wolken(farben, k, hoch=(60, 190), n=16, seed=5):
     o = N.fertig(); o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
 
 
-def platz_unten():
+def platz_unten(Z=-2.0):
     """Ansicht u: Boden z -2, dahinter Buden, Markisen, kahle Baeume, Rad-Stuetzen."""
-    Z = -2.0
     alt = set(bpy.data.objects)
     r = random.Random(12)
     box(0, 14, -.2, 90, 60, .2, mat('#d9c7a4', .95, noise=.12, noise_scale=.7), 0)
@@ -581,8 +580,8 @@ def ansicht(v):
     for k in [k for k in A if k.startswith('licht') or k in ('altzimmer', 'wasserturm', 'kirchturm')]:
         del A[k]
     gondel(licht=v == 'b'); buegel()
-    if v == 'u':
-        platz_unten()
+    if v in ('u', 'w'):                        # w (Teil C, Kapitel 19 Schluss) = gut anderthalb Meter hoeher als u
+        platz_unten(-2.0 if v == 'u' else -3.9)
         himmel = [(0, '#ffe3b4'), (.12, '#fff0d0'), (.3, '#cfe4ee'), (.7, '#8fc4ea')]
         h.himmel(himmel, .78); bl._sun((66, 0, 214), 3.3, '#ffd296', 2.0); bl._sun((52, 0, -24), .75, '#fff0dc', 20)
         return .26
@@ -611,7 +610,7 @@ def ansicht(v):
     return e
 
 
-for v in ('u', 'n', 's', 'b'):
+for v in ('u', 'w', 'n', 's', 'b'):
     if VIEW in (None, v):
         ex = ansicht(v)
         camera((-2.8, -6.4, 1.9), (.1, 0, 1.15), 28)

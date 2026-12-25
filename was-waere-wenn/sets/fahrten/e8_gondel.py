@@ -22,5 +22,5 @@ _T = {
     'blick': ([((.3, -1.65, 1.62), (1.1, 6, 1.2), 28), ((.42, -1.6, 1.62), (1.2, 6, 1.2), 28)], _ba),
     'turm': ([((0, 1.4, 1.6), (147, 330, -20), 120)], []),
 }
-_N = {'u': 'paar bank', 'n': 'tot paar edda du stange dach boden bank rand', 's': 'tot paar edda du stange dach bank rand', 'b': 'tot bank blick turm'}
+_N = {'u': 'paar bank', 'w': 'bank', 'n': 'tot paar edda du stange dach boden bank rand', 's': 'tot paar edda du stange dach bank rand', 'b': 'tot bank blick turm'}
 F('e8_gondel', {ANSICHT + '_' + k: _T[k] for k in _N[ANSICHT].split()})
