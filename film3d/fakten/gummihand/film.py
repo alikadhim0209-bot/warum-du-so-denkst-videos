@@ -198,7 +198,7 @@ def lege(Mo, h, f=0, bl=8, lean=11, **kw):
     Mo.set_pose(h, 'sitzt', f, bl, table=TZ, lean=lean, arm_L='schoss', arm_R=dict(space='table', at=(-EH.x, EH.y-.085, .026), dir=(-.05, -1, -.03), palm=(0, 0, -1), pole=(.8, .5, -.3), curl=(9, 10, 12, 15), thumb=(4, 5, 6), thumb_in=2, joints=(1, 1, .8), spread=2.5), **kw)
 def reisse(Mo, h, f, bl=7, **kw):
     """right hand pulled to the chest"""
-    Mo.set_pose(h, 'sitzt', f, bl, table=TZ, arm_L='schoss', chest=(-7, 0, 5), arm_R=dict(space='chest', at=(.010, -.205, -.130), dir=(-.70, -.05, .72), palm=(-.25, 1, .15), pole=(.8, .3, -.6), curl=(26, 32, 38, 44), thumb=(10, 14, 14), thumb_in=14), **kw)
+    Mo.set_pose(h, 'sitzt', f, bl, table=TZ, arm_L='schoss', chest=(-7, 0, 5), arm_R=dict(space='chest', at=(.010, -.172, -.115), dir=(-.80, .04, .60), palm=(-.08, 1, .05), pole=(.8, .3, -.6), curl=(10, 12, 14, 17), thumb=(6, 8, 8), thumb_in=6, spread=2), **kw)
 def weg_(Mo, h, f):
     """first part of the pull: straight back and up, so that the hand does not go through the partition"""
     Mo.set_pose(h, 'sitzt', f, 5, table=TZ, lean=2, arm_L='schoss', chest=(-3, 0, 2), arm_R=dict(space='table', at=(.185, -.285, .215), dir=(.05, -.62, .78), palm=(-.1, -.7, -.7), pole=(.9, .5, -.3), curl=(16, 20, 24, 28), thumb=(6, 8, 8), thumb_in=6))
@@ -366,9 +366,9 @@ def schweiss(h, f0, N):
                 u = sm(f0+4, N+3, f)*(len(W_)-1); a = min(len(W_)-2, int(u)); p = W_[a][0].lerp(W_[a+1][0], u-a); n = W_[a][1].lerp(W_[a+1][1], u-a); s = .0068*sm(f0-6, f0+4, f)
             nw = (M_.to_3x3() @ n).normalized(); ob.location = M_ @ p+nw*s*.35; ob.scale = (s, s*.8, s*1.1); ob.keyframe_insert('location', frame=f); ob.keyframe_insert('scale', frame=f)
 def s11(t):
-    buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 9); N = t.N; e, g = t.wort('entspannt'), t.wort('Gummihand'); reisse(Mo, h, 0, lean=16); Gummi(None, loc=GH)
-    c = schirm(None); c.scale = (1.35,)*3; c.location = GH+Vector((.053, -.106, .0)); c.rotation_mode = 'XYZ'
-    for f in range(1, N+1): w = schwing(f, e, .34, 14, 9, -1.57)+.03*math.sin(f*.35)+schwing(f, 6, .16, 9, 9, -1.57); c.rotation_euler = (-.30+.4*w, .34+w, .5*w); c.keyframe_insert('rotation_euler', frame=f)
+    buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 9); N = t.N; e, g = t.wort('entspannt'), t.wort('Gummihand'); lege(Mo, h); Gummi(None, loc=GH)
+    c = schirm(None); c.scale = (1.35,)*3; c.location = GH+Vector((.062, -.142, .0)); c.rotation_mode = 'XYZ'
+    for f in range(1, N+1): w = schwing(f, e, .34, 14, 9, -1.57)+.03*math.sin(f*.35)+schwing(f, 6, .16, 9, 9, -1.57); c.rotation_euler = (.02+.35*w, .20+.8*w, .5*w); c.keyframe_insert('rotation_euler', frame=f)
     schlag(bogenweg([(1, 88), (g-2, 88), (g+20, 60), (N-6, 58), (N+4, 0, 'r')])); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'misstrauisch', t.wort('völlig')); Mo.emotion(h, 'aengstlich', g+4); Mo.look(h, GH+Vector((0, -.09, .04)), 0); Mo.look(h, GH+Vector((.1, -.08, .32)), g+2, .4); gesichtslicht((0, -.15, 1.25), .62)
     kamera([(1, (-.03, -1.06, 1.27), (.0, -.33, .965)), (e, (-.02, -.97, 1.27), (.012, -.37, .94), 35), (g+4, (-.03, -.99, 1.28), (.005, -.36, .945), 35.5), (N, *KAM0)], 38)
 # ================================================================= eye and skin in section (1 unit = 1 cm for the eye, skin enlarged)
