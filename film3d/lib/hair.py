@@ -319,12 +319,15 @@ def _long_wavy(human, rng, density, length, colliders, line, part=.022, end=.05,
     P = H.push(P.astype('f4'), .0004+.0016*_ss(0, .02, S)*u1[:, None]); P[:, 0] = p-N*.0008
     hl = _ss(.6, 1.9, rng.normal(0, 1, m2))[i2]                                     # a few lighter locks
     var = .07*big(p*2)+rng.normal(0, .06, m1)[i1]+rng.normal(0, .12, m2)[i2]+rng.normal(0, .08, m3)[i3]+rng.normal(0, .07, n)-.14*hl; return P, _radius(n, k+1, .000056, rng)*np.where(baby | fly, .62, 1)[:, None].astype('f4'), var, 1.10-.26*T[None]**1.2
-def _short_side(human, rng, density, length, colliders, line, sweep=1, top=.050, fade=1., back=0., thin=0., tex=1., vol=1., side=.012):
+def _short_side(human, rng, density, length, colliders, line, sweep=1, top=.050, fade=1., back=0., thin=0., tex=1., vol=1., side=.012, crown=0.):
     """modern men's cut: top brushed to one side and back (sweep +1 = to the character's left, back = more to the back) with a lifted front,
     sides lying flat and fading towards ears and nape. thin = density loss on top (older men), tex = separation of the locks, vol = height"""
     H = Head(human, below=.03, voxel=.005); _n = _Noise(rng, 35)
     def ex(u, s, k): return 1-thin*_ss(818, 750, u)*(.8+.2*_n(np.stack([u, k, 0*u], -1)*.001))
-    r = _roots(H, rng, 118*density, line or 'male', 6+10*thin, 4+3*thin, ex if thin else None); p, N = r['p'], r['n']; n = len(p); k = 16; big = _Noise(rng, 16); mid = _Noise(rng, 45); C = H.C
+    r = _roots(H, rng, 118*density, line or 'male', 6+10*thin, 4+3*thin, ex if thin else None)
+    if crown:          # extra roots round the whorl and along the side parting (crown = how many times more): the hair runs apart there and the scalp would shine through
+        x = _roots(H, rng, 118*density*crown, line or 'male', 6, 4); xp = x['p']; el = np.arctan2(xp[:, 2]-H.C[2], np.hypot(xp[:, 0]-H.C[0], (xp[:, 1]-H.C[1])*.85)); m = rng.random(len(xp)) < np.maximum(np.exp(-(np.linalg.norm(xp-H.crown, axis=1)/.030)**2), np.exp(-((el-.72)/.20)**2)*_ss(-.005, -.030, (xp[:, 0]-H.C[0])*sweep)); r = {a: np.concatenate([b, x[a][m]]) for a, b in r.items()}
+    p, N = r['p'], r['n']; n = len(p); k = 16; big = _Noise(rng, 16); mid = _Noise(rng, 45); C = H.C
     el = np.arctan2(p[:, 2]-C[2], np.hypot(p[:, 0]-C[0], (p[:, 1]-C[1])*.85)); topw = _ss(.46, .84, el+.05*mid(p)+.10*_ss(0, -.08, p[:, 1]-C[1])); front = _ss(-.02, -.095, p[:, 1]-C[1])*topw
     # combing field: to the side/back in front of the whorl, radial (with a little swirl) behind it, down and back on the sides
     rad = _nz((p-H.crown)*[1, 1, .3]); rad = _nz(rad+.45*np.cross(rad, [0, 0, -sweep])); wb = _ss(H.crown[1]-.045, H.crown[1]+.015, p[:, 1])[:, None]; ct = _nz(np.array([.85*sweep, .42+1.1*back, .05])+.16*np.stack([mid(p*.7+i) for i in range(3)], -1))*(1-wb)+rad*wb

@@ -256,7 +256,8 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         m = importlib.import_module('set_'+s['set'])
         for k, h in H.items():
             a = next(a for a in s['actors'] if a['key'] == k)
-            if k == s.get('focus') or len(H) > 1 or s.get('licht'):      # licht = 1: also in a wide shot with one person
+            if a.get('licht', 1) and (k == s.get('focus') or len(H) > 1 or s.get('licht')):          # actor['licht'] = 0: no key light (somebody's back in the foreground)
+                     # licht = 1: also in a wide shot with one person
                 for l in m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'], **(dict(strength=s['lichtstaerke']) if 'lichtstaerke' in s else {})) or []: l.data.energy *= s.get('hell', 1.)      # shot['hell'] = 1.5: brighter light on the people, works in every set
         grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
         print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
