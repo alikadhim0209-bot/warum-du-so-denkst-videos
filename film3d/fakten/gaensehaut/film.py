@@ -145,7 +145,7 @@ def unterarm(e, auf, P, seed=3, L=(8, 12), ruhe_w=22., steh_w=72., dick=.075, hu
     from scipy.spatial import cKDTree; from scipy.sparse import coo_matrix
     g = np.random.default_rng(seed); h = len(P); X = np.linspace(*x, nx); ph = np.linspace(-1.75, 1.75, nph); XX, PP = np.meshgrid(X, ph); V0 = arm_haut(XX.ravel(), PP.ravel()); W0 = arm_haut(P[:, 0], P[:, 1]); nor = np.stack([0*PP.ravel(), np.sin(PP.ravel()), np.cos(PP.ravel())], 1); nh = np.stack([0*P[:, 1], np.sin(P[:, 1]), np.cos(P[:, 1])], 1)
     T = cKDTree(V0).query_ball_point(W0, breit*2.6); I = np.concatenate([A(q, 'i8') for q in T]); J = np.repeat(np.arange(h), [len(q) for q in T]); d = np.linalg.norm(V0[I]-W0[J], axis=1)/breit; w = np.exp(-d**2*1.35)-.13*np.exp(-((d-1.75)/.45)**2); S = coo_matrix((w, (I, J)), (len(V0), h)).tocsr(); gr = g.uniform(.75, 1.2, h)
-    IDX = np.arange(nx*nph).reshape(nph, nx); F = np.stack([IDX[:-1, :-1], IDX[:-1, 1:], IDX[1:, 1:], IDX[1:, :-1]], -1).reshape(-1, 4).tolist(); m = haut_mat('unterarm', '#eab596', '#d9957a', felder=felder, tiefe=.10*e, sss=.32, sss_r=1.2*e); st = lambda f: A(auf(f, P[:, 0], P[:, 1], np.arange(h)), 'f8')
+    IDX = np.arange(nx*nph).reshape(nph, nx); F = np.stack([IDX[:-1, :-1], IDX[:-1, 1:], IDX[1:, 1:], IDX[1:, :-1]], -1).reshape(-1, 4).tolist(); m = haut_mat('unterarm', '#e9b496', '#df9f83', felder=felder, tiefe=.10*e, sss=.32, sss_r=1.2*e); st = lambda f: A(auf(f, P[:, 0], P[:, 1], np.arange(h)), 'f8')
     haut = netz('unterarm', V0, F, m); lebt(haut, lambda f: V0+nor*(S@(st(f)*gr*hub))[:, None])
     La = g.uniform(*L, h); az = g.normal(0, .30, h); kr = g.uniform(-.55, -.12, h); jr = np.radians(g.normal(0, 5, h)); js = np.radians(g.normal(0, 6, h)); r = dick*g.uniform(.8, 1.2, h); se = g.normal(0, .8, h); k, n = 12, 6
     def hf(f):
@@ -176,21 +176,43 @@ def tshirt(h, farbe='#ffffff', unten=.86):
         gl(4)
         for v in bm.verts:
             p, n, _, d = T.find_nearest(v.co); k_ = (v.co-p).dot(n)
-            u_ = .0095
+            u_ = .0085
             if k_ < u_: v.co += n*(u_-k_)
     bm.normal_update()
     from scipy.ndimage import minimum_filter, maximum_filter, gaussian_filter; bm.verts.ensure_lookup_table(); C = A([v.co[:] for v in bm.verts]); Nr = A([v.normal[:] for v in bm.verts]); ru = np.abs(C[:, 0]) < .165; nx_, nz_ = 100, 160; gx = np.linspace(-.17, .17, nx_); z0, z1 = C[:, 2].min(), hals[2]-.05; gz = np.linspace(z0, z1, nz_); ix = np.clip(((C[:, 0]+.17)/.34*(nx_-1)).round().astype(int), 0, nx_-1); iz = np.clip(((C[:, 2]-z0)/(z1-z0)*(nz_-1)).round().astype(int), 0, nz_-1)
     from scipy.interpolate import griddata
     for vz in (-1, 1):          # vorn, hinten
-        m = ru*(Nr[:, 1]*vz > .15); GX, GZ = np.meshgrid(gx, gz); H = griddata(C[m][:, [0, 2]], C[m, 1]*vz, (GX, GZ), 'nearest'); K = maximum_filter(H, (1, 27)); K = np.maximum.accumulate((K+gz[:, None]*(-.10))[::-1], 0)[::-1]-gz[:, None]*(-.10); K = gaussian_filter(K, (7, 9)); w = (1-ez_a(np.abs(C[:, 0]), .09, .16))*(1-ez_a(C[:, 2], z1-.13, z1-.03)); ziel = K[iz, ix]; C[m, 1] += vz*(np.maximum(0, ziel[m]-C[m, 1]*vz)*w[m])
-    tz = np.linspace(z0, z1, 60); bw = A([np.abs(C[(np.abs(C[:, 2]-q) < .012)*(np.abs(C[:, 0]) < .21), 0]).max(initial=.1) for q in tz]); br = np.interp(hals[2]-.20, tz, bw)*.97; k_ = np.clip(br/bw, 1, 1.4)*(tz < hals[2]-.20)+1*(tz >= hals[2]-.20); k_ = gaussian_filter(k_, 3); u = np.abs(C[:, 0]) < .22; C[u, 0] *= np.interp(C[u, 2], tz, k_)
+        m = ru*(Nr[:, 1]*vz > .15); GX, GZ = np.meshgrid(gx, gz); H = griddata(C[m][:, [0, 2]], C[m, 1]*vz, (GX, GZ), 'nearest'); K = maximum_filter(H, (1, 27)); K = np.maximum.accumulate((K+gz[:, None]*(-.55))[::-1], 0)[::-1]-gz[:, None]*(-.55); K = gaussian_filter(K, (7, 9)); w = (1-ez_a(np.abs(C[:, 0]), .09, .16))*(1-ez_a(C[:, 2], z1-.13, z1-.03)); ziel = K[iz, ix]; C[m, 1] += vz*(np.maximum(0, ziel[m]-C[m, 1]*vz)*w[m])
+    tz = np.linspace(z0, z1, 60); bw = A([np.abs(C[(np.abs(C[:, 2]-q) < .012)*(np.abs(C[:, 0]) < .21), 0]).max(initial=.1) for q in tz]); br = np.interp(hals[2]-.20, tz, bw)*.76; k_ = np.clip(br/bw, .97, 1.4)*(tz < hals[2]-.20)+1*(tz >= hals[2]-.20); k_ = gaussian_filter(k_, 3); u = np.abs(C[:, 0]) < .22; C[u, 0] *= np.interp(C[u, 2], tz, k_)
     for v, c_ in zip(bm.verts, C): v.co = c_
     gl(6)
-    bm.normal_update(); fa = rauschen(17, 7, 18, 46)
-    for v in [v for v in bm.verts if not v.is_boundary]: q = v.co; v.co += v.normal*(.004+.0060*float(fa(q.z*.8+abs(q.x)*.9+.05*math.sin(q.x*14)))*min(1, abs(q.x)*4+.4))
-    bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(mat('hemd', farbe, .9, relief=.35, korn=260))
+    for _ in range(90):
+        N_ = {v: sum((e_.other_vert(v).co for e_ in v.link_edges if e_.is_boundary), Vector())/max(1, sum(e_.is_boundary for e_ in v.link_edges)) for v in bm.verts if v.is_boundary}
+        for v, c_ in N_.items(): v.co = v.co.lerp(c_, .5)
+    gl(3)
+    kr_ = [v for v in bm.verts if v.is_boundary and abs(v.co.x) < .115 and v.co.z > hals[2]-.12]   # Halsausschnitt: glatte, symmetrische Kurve
+    if len(kr_) > 10:
+        Q = A([v.co[:] for v in kr_]); cy = (Q[:, 1].max()+Q[:, 1].min())/2; th = np.arctan2(Q[:, 0], -(Q[:, 1]-cy)); B_ = np.stack([np.cos(k*th) for k in range(4)], 1); r_ = np.hypot(Q[:, 0], Q[:, 1]-cy); rf = B_@np.linalg.lstsq(B_, r_, rcond=None)[0]; zf = B_@np.linalg.lstsq(B_, Q[:, 2], rcond=None)[0]
+        for v, a_, rr, zz in zip(kr_, th, rf, zf): v.co = (rr*math.sin(a_), cy-rr*math.cos(a_), zz)
+    ea = ax/np.linalg.norm(ax); q1 = np.cross(ea, [0, 1, 0]); q1 /= np.linalg.norm(q1); q2 = np.cross(ea, q1); fs = lambda w: np.stack([np.ones_like(w), np.cos(w), np.sin(w), np.cos(2*w), np.sin(2*w)], 1); m = (np.abs(arm_-.55) < .07)*(halt < .3)*(V[:, 0] > .15); D_ = V[m]-s1_; bw_ = np.arctan2(D_@q2, D_@q1); br_ = np.hypot(D_@q2, D_@q1); cf = np.linalg.lstsq(fs(bw_), br_, rcond=None)[0]   # Aermelsaum: sauberer Ring um den Oberarm
+    for v in [v for v in bm.verts if v.is_boundary and abs(v.co.x) > .15 and v.co.z > unten+.10]:
+        se = 1 if v.co.x > 0 else -1; d_ = A([v.co.x*se, v.co.y, v.co.z])-s1_; w_ = math.atan2(d_@q2, d_@q1); rr = float((fs(A([w_]))@cf)[0])+.013; c_ = s1_+ax*.55+(q1*math.cos(w_)+q2*math.sin(w_))*rr; v.co = (c_[0]*se, c_[1], c_[2])
+    gl(3); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
+    for r_ in range(5):       # nach dem Glaetten wieder vor die Haut schieben
+        gl(2)
+        for v in bm.verts:
+            if abs(v.co.x) < .135 and v.co.z < hals[2]-.12: continue      # vorn haengt der Stoff frei (Koerper darunter ist ausgeblendet)
+            p, n, _, d = T.find_nearest(v.co); k_ = (v.co-p).dot(n); u_ = .009
+            if k_ < u_: v.co += n*(u_-k_)
+    bm.normal_update(); grat = lambda x: (1-abs(math.sin(x)))**1.6; ach = A(ob['upperarm01.L'].head_local)-A([.0, 0, .06])
+    for v in [v for v in bm.verts if not v.is_boundary]:      # Falten: haengend am Bauch, strahlend aus der Achsel
+        q = v.co; x = abs(q.x); d = math.hypot(x-ach[0], q.z-ach[2]); w = math.atan2(q.z-ach[2], x-ach[0]); se = 1 if q.x > 0 else -1
+        f1 = grat(q.x*31+1.3*math.sin(q.z*11+q.x*5)+.6)*float(ez(ach[2]-q.z, .0, .22)); f2 = grat(w*4.2+se*.5+.35*math.sin(d*30))*math.exp(-(d/.085)**2)*min(1, d/.03)
+        v.co += v.normal*(.0145*f1+.0125*f2)
+    gl(1)
+    bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(mat('hemd', farbe, .92, relief=.5, korn=34, fleck=.18))
     for g in b.vertex_groups: o.vertex_groups.new(name=g.name) if g.name not in o.vertex_groups else None
-    a = o.modifiers.new('rig', 'ARMATURE'); a.object = h.rig; so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .004; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; o.parent = b.parent; return o
+    a = o.modifiers.new('rig', 'ARMATURE'); a.object = h.rig; so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .004; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; o.parent = b.parent; weg = b.vertex_groups.new(name='unterm_hemd'); inn = drin*(arm_ < .37)*(hd > .086)*((V[:, 2] < hals[2]-.030)|(W[:, 0] > .080))*(V[:, 2] > unten+.02); weg.add([int(i) for i in np.nonzero(inn)[0]], 1., 'REPLACE'); ma = b.modifiers.new('verdeckt', 'MASK'); ma.vertex_group = weg.name; ma.invert_vertex_group = True; ma.show_viewport = False; return o
 def an_knochen(h, o, bone='head'):
     """haengt o (in Ruhelage der Figur gebaut) an einen Knochen"""
     o.parent = h.rig; o.parent_type = 'BONE'; o.parent_bone = bone; b = h.rig.data.bones[bone]; o.matrix_parent_inverse = (b.matrix_local@Matrix.Translation((0, b.length, 0))).inverted(); return o
@@ -205,7 +227,7 @@ def kopfhoerer(h):
         sch([(.018, .002), (.024, .000), (.034, .002), (.0385, .008), (.0385, .014), (.034, .020), (.018, .020)], grau); sch([(0, .016), (.036, .016), (.0410, .019), (.0420, .025), (.0405, .034), (.034, .041), (.024, .044), (0, .0455)], weiss); sch([(0, .0450), (.0215, .0436), (.0225, .0448), (.0215, .0462), (0, .0466)], sil)
         G = A([(s*Br*1.0, mi[1], mi[2]+.055), (s*(Br+.004), mi[1], mi[2]+.030), (s*(Br+.004), mi[1], mi[2]+.008)]); O.append(netz('gelenk', roehre(glattweg(G, 20), .0052, 12).reshape(-1, 3), zugF(20, 12), sil))
     return [an_knochen(h, o) for o in O]
-def armhaare(h, auf, side='L', n=420, seed=2, L=(.010, .016), dick=.00011, farbe='#6a4322', oben=None):
+def armhaare(h, auf, side='L', n=420, seed=2, L=(.010, .016), dick=.00011, farbe='#80552e', oben=None):
     """echte Haerchen auf dem Unterarm der Figur, haften am verformten Netz. auf(f) -> 0..1"""
     b = h.body; gi = {g.index for g in b.vertex_groups if g.name in (f'lowerarm01.{side}', f'lowerarm02.{side}')}; me = b.data; W = np.zeros(len(me.vertices))
     for v in me.vertices: W[v.index] = sum(g.weight for g in v.groups if g.group in gi)
@@ -213,7 +235,7 @@ def armhaare(h, auf, side='L', n=420, seed=2, L=(.010, .016), dick=.00011, farbe
     def bau(f):
         ev = b.evaluated_get(bpy.context.evaluated_depsgraph_get()); m2 = ev.data; k = len(m2.vertices); c = np.empty(k*3, 'f4'); m2.vertices.foreach_get('co', c); c = c.reshape(-1, 3); no = np.empty(k*3, 'f4'); m2.vertices.foreach_get('normal', no); no = no.reshape(-1, 3); P = (c[FI]*bc[..., None]).sum(1); N = (no[FI]*bc[..., None]).sum(1); N /= np.linalg.norm(N, axis=1)[:, None]; pb = h.rig.pose.bones; ax = A((pb[f'wrist.{side}'].head-pb[f'lowerarm01.{side}'].head).normalized()); D = ax+nz*.6; D -= N*(D*N).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]; e = auf(f); s = np.linspace(0, 1, 7)[None, :, None]; an = np.radians(20+58*e)+st*.3; d0 = (D*np.cos(an)[:, None]+N*np.sin(an)[:, None])[:, None]*La[:, None, None]; return P[:, None]+d0*s+(D[:, None]*.25-N[:, None]*.20*(1-.6*e))*La[:, None, None]*s**2
     o = straehnen('armhaare', bau, r[:, None]*np.interp(np.linspace(0, 1, 7), [0, .6, 1], [1, .8, .15])[None], mat('armhaar', farbe, .4)); o.parent = b.parent; o.matrix_world = b.matrix_world.copy(); hh = bpy.app.handlers; fn = hh.frame_change_pre.pop(); hh.frame_change_post.append(fn); return o
-def lena(t, seed=2, blinks=True, farbe='#d8452f', detail='mid'):
+def lena(t, seed=2, blinks=True, farbe='#24407e', detail='mid'):
     import motion as Mo, actors; bpy.app.handlers.frame_change_post.clear(); h = actors.actor('lena', 'drinnen', pose='steht', seed=1, detail=detail, clothes=False); h.hemd = tshirt(h, farbe); h.kh = kopfhoerer(h); return h, Mo, A(actors.eyes(h))
 # ================================================================= Hautblock im Schnitt (mm). z = 0 Oberflaeche, Schnitt bei y = 0, Blick aus -y. Haare lehnen nach rechts
 XE = A([-1.95, .55, 3.05]); TH0 = math.radians(47); LB = 3.0; DTH = math.radians(24); HUB = .72; MUSK = (1.62, 1.50, -.42)   # Austritt der Haare, Neigung, Balglaenge, Drehung, Huegel; Muskel: Ansatz am Balg (Tiefe), Versatz oben (x, z)
@@ -391,9 +413,9 @@ def katze(buckel, fell, augen=None, dichte=1., schatten=None, kopfdreh=-32, schw
         if art == 0: s = np.sin(x*5.6+1.2*ns(z*1.4)+.6*np.sin(z*2.2)); w = ez_a(s, .05, .55); c = hell+(dunkel-hell)*w[:, None]*.92; b = ez_a(1.45-z+.15*ns(x*2), 0, .28)*(z > .9)*(np.abs(y) < .62); b = np.maximum(b, ez_a(.42-z, 0, .15)); b = np.maximum(b, ez_a(-x-1.75, 0, .3)*ez_a(2.6-z, 0, .4)); return c+(bauch-c)*b[:, None]
         if art == 1: s = np.sin(np.abs(x)*17+z*3)*ez_a(z, .22, .40)+np.sin(z*13+np.abs(x)*5)*ez_a(np.abs(x), .42, .6)*(z < .2); c = hell+(dunkel-hell)*(ez_a(s, .1, .6)*.9)[:, None]; b = np.maximum(ez_a(-z-.05, 0, .16)*ez_a(-y, .30, .5), ez_a(-z-.30, 0, .15)); return c+(bauch-c)*b[:, None]
         s = np.sin(x*36); return np.where((s > .1)[:, None]|(x > .86)[:, None], dunkel, hell)
-    for art, n, lang in ((0, 46000, .30), (1, 22000, .13), (2, 15000, .34)):
+    for art, n, lang in ((0, 52000, .44), (1, 24000, .15), (2, 17000, .52)):
         n = int(n*dichte); V, F, w = teile[art]; V1 = w(V, 1); FI, bc = streuen(V, F, n, g, (lambda c: np.where(c[:, 1] < .15, 1., .35)) if art == 0 else None); Pr = (V[FI]*bc[..., None]).sum(1); Lh = lang*g.uniform(.65, 1.15, n)
-        if art == 0: Lh = Lh*np.interp(Pr[:, 2], [.1, .5, 1.3, 1.9], [.18, .30, .55, 1.]); Fl = np.stack([ez_a(Pr[:, 2], .8, 1.8)*1.+.05, 0*Lh, -.30-.8*(1-ez_a(Pr[:, 2], .8, 1.8))], 1); cr = farbe(Pr, 0)
+        if art == 0: Lh = Lh*np.interp(Pr[:, 2], [.1, .5, 1.3, 1.9], [.15, .30, .72, 1.]); Fl = np.stack([ez_a(Pr[:, 2], .8, 1.8)*1.+.05, 0*Lh, -.30-.8*(1-ez_a(Pr[:, 2], .8, 1.8))], 1); cr = farbe(Pr, 0)
         elif art == 1: Lh = Lh*np.interp(Pr[:, 1], [-.8, -.55, -.2, .3], [.22, .40, .85, 1.35]); nase = A([0, -.75, -.10]); Fl = Pr-nase; cr = farbe(Pr, 1); weg = np.minimum(np.hypot(Pr[:, 0]-.32, Pr[:, 2]-.10), np.hypot(Pr[:, 0]+.32, Pr[:, 2]-.10)) < .27; Lh = np.where(weg*(Pr[:, 1] < -.2), .012, Lh)
         else: u = FI[:, 0]//12/(ks-1); Lh = Lh*np.interp(u, [0, .1, .85, 1], [.7, .9, 1.1, 1.0]); Fl = None; cr = farbe(np.stack([u, u, u], 1), 2)
         j = g.normal(0, .28, (n, 3)); hub = g.uniform(.75, 1.1, n); s5 = np.linspace(0, 1, 5); sp = np.stack([cr*q for q in (.42, .62, .85, 1.0, 1.12)], 1).reshape(-1, 3).clip(0, 1)*g.uniform(.85, 1.12, (n, 1, 1)).repeat(5, 1).reshape(-1, 1)
@@ -402,7 +424,7 @@ def katze(buckel, fell, augen=None, dichte=1., schatten=None, kopfdreh=-32, schw
             if art == 2: C_ = sw(f); Nn = P-C_[FI[:, 0]//12]; Nn /= np.linalg.norm(Nn, axis=1)[:, None]+1e-9; T = np.gradient(C_, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; fl = T[FI[:, 0]//12]
             elif art == 1: c, s = math.cos(yaw), math.sin(yaw); fl = np.stack([Fl[:, 0]*c-Fl[:, 1]*s, Fl[:, 0]*s+Fl[:, 1]*c, Fl[:, 2]], 1)
             else: fl = Fl
-            D = fl/(np.linalg.norm(fl, axis=1)[:, None]+1e-9)+j; D = D-Nn*(D*Nn).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]+1e-9; e = fell(f)*hub*(.55 if art == 1 else 1.); e = np.clip(e, 0, 1.12); an = np.radians(16+60*e)[:, None, None]; bi = np.radians(12-2*e)[:, None, None]*s5[None, :, None]*2; q = s5[None, :, None]*Lh[:, None, None]*(1+.22*e[:, None, None]); return P[:, None]+(D[:, None]*np.cos(an-bi)+Nn[:, None]*np.sin(an-bi))*q
+            D = fl/(np.linalg.norm(fl, axis=1)[:, None]+1e-9)+j; D = D-Nn*(D*Nn).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]+1e-9; e = fell(f)*hub*(.55 if art == 1 else 1.); e = np.clip(e, 0, 1.12); an = np.radians(9+68*e)[:, None, None]; bi = np.radians(12-2*e)[:, None, None]*s5[None, :, None]*2; q = s5[None, :, None]*Lh[:, None, None]*(1+.22*e[:, None, None]); return P[:, None]+(D[:, None]*np.cos(an-bi)+Nn[:, None]*np.sin(an-bi))*q
         O.append(straehnen('fell%d' % art, bau, np.array([.0105, .0100, .0085, .006, .0015])*(1. if art != 1 else .72)/math.sqrt(max(.5, min(1, dichte))), hm, None if schatten else sp))
     # ------ Ohren, Augen, Nase, Schnurrhaare (im Kopfraum)
     def am_kopf(nm, V, F, m, c=None): V = A(V, 'f8'); o = netz(nm, kw(V, 1), F, m, c); lebt(o, lambda f: kw(V, f)); O.append(o); return o
@@ -428,7 +450,7 @@ def katze(buckel, fell, augen=None, dichte=1., schatten=None, kopfdreh=-32, schw
 def glas_mat(name='glaskoerper'):
     import kern
     if name in kern._M: return kern._M[name]
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); n = nt.nodes.new; L = nt.links.new; out = n('ShaderNodeOutputMaterial'); tr = n('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (*rgb('#eef8ff'), 1); em = n('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb('#ffffff'), 1); em.inputs[1].default_value = 1.; lw = n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; po = n('ShaderNodeMath'); po.operation = 'POWER'; po.inputs[1].default_value = 2.0; L(lw.outputs['Facing'], po.inputs[0]); mu = n('ShaderNodeMath'); mu.operation = 'MULTIPLY_ADD'; mu.inputs[1].default_value = .85; mu.inputs[2].default_value = .05; L(po.outputs[0], mu.inputs[0]); mx = n('ShaderNodeMixShader'); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); kern._M[name] = m; return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); n = nt.nodes.new; L = nt.links.new; out = n('ShaderNodeOutputMaterial'); tr = n('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (*rgb('#d5e9f6'), 1); em = n('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb('#ffffff'), 1); em.inputs[1].default_value = 1.; lw = n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; po = n('ShaderNodeMath'); po.operation = 'POWER'; po.inputs[1].default_value = 2.0; L(lw.outputs['Facing'], po.inputs[0]); mu = n('ShaderNodeMath'); mu.operation = 'MULTIPLY_ADD'; mu.inputs[1].default_value = .85; mu.inputs[2].default_value = .10; L(po.outputs[0], mu.inputs[0]); mx = n('ShaderNodeMixShader'); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); kern._M[name] = m; return m
 def glaskoerper():
     """glatte Glaspuppe ohne Gesicht (nach kaugummi-verschluckt). Gibt Knochenpunkte in Dezimetern zurueck"""
     import human as H; from mathutils.bvhtree import BVHTree; h = H.Human('glas', macro=dict(gender=.45, age=.5, muscle=.5, weight=.42, height=.55, proportions=.7)); o = h.body; bpy.context.view_layer.update(); me = o.data; n = len(me.vertices); co = np.empty(n*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); F = [tuple(p.vertices) for p in me.polygons]; keep = co[:, 2] > .55; bv = BVHTree.FromPolygons([tuple(v) for v in co], F); top = co[:, 2].max(); mi = A([0, float(np.median(co[co[:, 2] > top-.12, 1])), top-.11])
@@ -437,28 +459,28 @@ def glaskoerper():
 def hirn(c, r, blitz):
     """zwei Haelften mit Windungen, Kleinhirn, Stamm. blitz(f) -> Leuchten"""
     V, F = ico(6); g = [np.random.default_rng(9).normal(size=(12, 3))*k for k in (4.2,)][0]; ph = np.arange(12)*1.7; warp = np.stack([sum(np.sin(V@g[(i+j) % 12]*.8+ph[i]) for i in range(4)) for j in range(3)], 1)*.10; q = sum(np.sin((V+warp)@g[i]*1.35+ph[i]) for i in range(12))/3.2; ri = np.abs(q); fu = 1-np.exp(-(ri/.16)**1.4); W = V*A([.70, .98, .74]); W[:, 2] = np.where(W[:, 2] < -.25, -.25+(W[:, 2]+.25)*.45, W[:, 2]); sp = np.exp(-(V[:, 0]/.055)**2)*(V[:, 2] > -.3); W = W*(1-.095*(1-fu)-.16*sp)[:, None]
-    col = F_('#c8606c')+(F_('#f6b3b0')-F_('#c8606c'))*fu[:, None]*(1-.6*sp[:, None]); m = vmat('hirn_m', rau=.3, lack=.5, sss=.2, sss_r=.05); p = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); p.inputs['Emission Color'].default_value = (*rgb('#ffd23a'), 1); O = [netz('hirn', W*r+c, F, m, col)]; V3, F3 = ico(4); K = V3*A([.50, .34, .26])*(1-.05*(np.cos(V3[:, 2:]*26) > .3)); O.append(netz('kleinhirn', K*r+c+A([0, .52, -.50])*r, F3, mat('kleinhirn', '#d98a86', .35, lack=.4))); takt(lambda f: setattr(p.inputs['Emission Strength'], 'default_value', blitz(f))); return O
+    col = F_('#c8606c')+(F_('#f6b3b0')-F_('#c8606c'))*fu[:, None]*(1-.6*sp[:, None]); m = vmat('hirn_m', rau=.3, lack=.5, sss=.2, sss_r=.05); p = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); p.inputs['Emission Color'].default_value = (*rgb('#ff9a1a'), 1); O = [netz('hirn', W*r+c, F, m, col)]; V3, F3 = ico(4); K = V3*A([.50, .34, .26])*(1-.05*(np.cos(V3[:, 2:]*26) > .3)); O.append(netz('kleinhirn', K*r+c+A([0, .52, -.50])*r, F3, mat('kleinhirn', '#d98a86', .35, lack=.4))); takt(lambda f: setattr(p.inputs['Emission Strength'], 'default_value', blitz(f))); return O
 # ================================================================= Einstellungen
 E_MM = .001
 def note(gr=.02, m=None):
     """Achtelnote"""
     m = m or mat('note', '#ffffff', .3, lack=.5, leucht=.35); a = kugel(.32, (0, 0, 0), m, (1.15, .45, .85), 3); a.rotation_euler = (0, -.35, 0); b = box((.09, .09, 1.5), (.31, 0, .80), m, .03); Q = glattweg([(.33, 0, 1.50), (.48, 0, 1.18), (.80, 0, .98), (.78, 0, .55)], 24); c = netz('fahne', zugV(Q, kreis(8)[None]*A([1, .6])*np.linspace(.13, .02, 24)[:, None, None], (0, 0, 1)).reshape(-1, 3), zugF(24, 8), m); g = gruppe([a, b, c]); g.scale = (gr,)*3; return g
 def arm_szene(auf, P, za=1.36, **k):
-    hh = unterarm(E_MM, auf, P, **{**dict(dick=.10, hub=1.15, felder=1.5), **k}); g = gruppe(hh); g.scale = (E_MM,)*3; g.location = (0, 0, za); return g
+    hh = unterarm(E_MM, auf, P, **{**dict(dick=.11, hub=1.2, felder=1.5, farbe='#d39a4e'), **k}); g = gruppe(hh); g.scale = (E_MM,)*3; g.location = (0, 0, za); return g
 def lena_hinten(t, seed, emo):
     """Lena unscharf hinter dem Arm"""
-    h, Mo, e = lena(t); h.rig.location.y += .60; h.rig.location.x += .035; bpy.context.view_layer.update(); return h, Mo, e+A([.035, .60, 0])
+    h, Mo, e = lena(t); h.rig.location.y += .60; h.rig.location.x += .035; h.rig.location.z -= .10; bpy.context.view_layer.update(); return h, Mo, e+A([.035, .60, -.10])
 def s1(t):
-    anfang(); an, st, auf = t.wort('Arm'), t.wort('stehen'), t.wort('auf'); studio(s=.35, mitte=(0, .1, 1.42), kante=1.1); h, Mo, e = lena_hinten(t, 2, None); gesichtslicht(tuple(e), .8); P = haut_punkte(260, 5, ph=(-1.15, 1.15)); g = np.random.default_rng(1).uniform(-3, 3, len(P))
+    anfang(); an, st, auf = t.wort('Arm'), t.wort('stehen'), t.wort('auf'); studio(s=.35, mitte=(0, .1, 1.42), key=.6, kante=1.7, fuell=.6); h, Mo, e = lena_hinten(t, 2, None); gesichtslicht(tuple(e), .4); P = haut_punkte(260, 5, ph=(-1.15, 1.15)); g = np.random.default_rng(1).uniform(-3, 3, len(P))
     def au(f, x, ph, i): w = st-4+(x+26)/52*(auf+5-st)+g; return np.array([feder(f, q, 3.2, 11) for q in w])+.05*np.sin(f*1.9+i*2.1)*(.35+.65*(i % 3 == 0))*(1+0*x)
     arm_szene(au, P); lider_zu(Mo, lambda f: 1-ez(f, an-4, an+2))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=2, blinks=False); Mo.emotion(h, 'geniesst', 0); Mo.set_pose(h, 'steht_frei', 0)
         for i, f in enumerate(range(1, an-6, 9)): Mo.set_pose(h, 'steht_frei', f, blend=8, head=((7, 5, 7), (-3, -4, -6))[i % 2])
-        Mo.set_pose(h, 'steht_frei', an-6, blend=8, head=(10, 0, 0)); Mo.emotion(h, 'geschockt', an-2, blend=6); Mo.look(h, (0, .05, 1.37), an-5, head=.3)
+        Mo.set_pose(h, 'steht_frei', an-6, blend=8, head=(10, 0, 0)); Mo.emotion(h, 'geschockt', an-2, blend=6); Mo.look(h, (0, .05, 1.33), an-5, head=.3)
     for i, (f0, x, s) in enumerate(((-24, .13, 1), (-6, -.11, -1), (13, .145, 1), (30, -.125, -1))):
         n = note(.017+.003*(i % 2)); key(n, 'location', [(f0, (e[0]+x*.75, e[1]-.09, e[2]-.03)), (f0+42, (e[0]+x*1.05, e[1]-.13, e[2]+.21))], 'linear'); key(n, 'rotation_euler', [(f0, (0, -.3*s, 0)), (f0+14, (0, .3*s, 0)), (f0+28, (0, -.3*s, 0)), (f0+42, (0, .3*s, 0))]); g0 = n.scale[0]; key(n, 'scale', [(f0, (0, 0, 0)), (f0+7, (g0,)*3), (f0+34, (g0,)*3), (f0+42, (0, 0, 0))])
-    kamera([(1, (-.012, -.150, 1.412), (.004, .15, 1.440)), (an, (-.012, -.118, 1.394), (0, .1, 1.408)), (t.N, (.014, -.098, 1.386), (.004, .05, 1.383))], 43, fstop=7, scharf=(0, -.003, 1.362))
+    kamera([(1, (-.014, -.150, 1.388), (.006, .10, 1.374)), (an, (-.010, -.118, 1.382), (0, .1, 1.361)), (t.N, (.012, -.086, 1.3755), (.002, .05, 1.355))], 43, fstop=20, scharf=(0, -.003, 1.362))
 def lider_zu(Mo, zu):
     alt = getattr(Mo, '_face0', None) or Mo._face; Mo._face0 = alt; import _poses as Po
     Po.EMO['geniesst'] = Po._e(puller=.55, ur=.10, inn=.45, up=.15, pa=.08, _keep=.1, _brow=.1); Po.EMO_BODY['geniesst'] = (0,)*12
@@ -469,12 +491,12 @@ def lider_zu(Mo, zu):
     Mo._face = neu
 def raum(m=(0, 0, 1.45)):
     """helle, sonnige Wand mit schraegem Fensterlicht"""
-    studio('#ffe9c4', '#ffd79a', s=.75, mitte=m, key=.85, fuell=.65); w = mat('wand', '#f6cf94', .9, relief=.12, korn=7); netz('wand', [(-3, 1.05, -.5), (3, 1.05, -.5), (3, 1.05, 4), (-3, 1.05, 4)], [(0, 1, 2, 3)], w, glatt=[False]); s = mat('sonne', '#fff0c8', .9, leucht=.42)
+    studio('#ffe9c4', '#ffd79a', s=.75, mitte=m, key=.75, fuell=.42); w = mat('wand', '#ecc994', .9, relief=.12, korn=7); netz('wand', [(-3, 1.05, -.5), (3, 1.05, -.5), (3, 1.05, 4), (-3, 1.05, 4)], [(0, 1, 2, 3)], w, glatt=[False]); s = mat('sonne', '#ffe3ae', .9, leucht=.12)
     for i in range(2):
         for j in range(3): x0, z0 = -.62+i*.47, 1.02+j*.44; k = lambda x, z: (x+.32*(z-1.2), 1.045, z-.20*x); netz('sonnenfleck', [k(x0, z0), k(x0+.42, z0), k(x0+.42, z0+.39), k(x0, z0+.39)], [(0, 1, 2, 3)], s, glatt=[False])
 def finger(c): import _poses as Po; return Po._h(c, (8, 12, 14), 10)
 def s2(t):
-    anfang(); ga, ka = t.wort('gar'), t.wort('kalt'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .8); armhaare(h, lambda f: 1.+.06*math.sin(f*1.7), n=520, L=(.013, .020), dick=.00016)
+    anfang(); ga, ka = t.wort('gar'), t.wort('kalt'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .8); armhaare(h, lambda f: 1.+.06*math.sin(f*1.7), n=420, L=(.011, .017), dick=.00012)
     AR = lambda dz, dy=0.: dict(space='chest', at=(-.02, -.30+dy, .005+dz), dir=(-.96, -.05, .22), palm=(.02, 1, -.25), pole=(1., -.25, -.30), still=1, **finger((16, 20, 24, 30)))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=5, blinks=False); Mo.set_pose(h, 'steht_frei', 0, arm_L=AR(-.05)); Mo.set_pose(h, 'steht_frei', 2, blend=9, arm_L=AR(.03, -.02), head=(9, 0, -4)); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (.05, -.40, e[2]-.22), 0, head=.4); Mo.emotion(h, 'geschockt', ga+1, blend=4); Mo.look(h, (.02, -1.5, e[2]), ga, head=.9, blend=4); Mo.set_pose(h, 'achselzucken', ka-3, blend=6, arm_L=AR(.03, -.02), head=(-3, 9, 0))
@@ -496,31 +518,58 @@ def s7(t):
 def s8(t):
     anfang(); k, gr = t.wort('Katze'), t.wort('größer'); studio(s=4, mitte=(0, 0, 2.6)); b = lambda f: feder(f, k-1, 3., 13)*(1-.12)+.12*ez(f, gr-2, gr+4); fe = lambda f: .02+.16*ez(f, k, k+5)+.85*feder(f, gr-1, 2.6, 10); O = katze(b, fe, lambda f: .60+.55*ez(f, k-2, k+2)-.5*math.sin(PI*min(1, max(0, (f-33)/5))), schwanz=lambda f: .82*feder(f, k+1, 4, 14)+.18*ez(f, gr-2, gr+4)); g = gruppe([o for o in O if o.name[:4] != 'auge']); hop = lambda f: .55*math.sin(PI*min(1, max(0, (f-k)/8))); au = [o for o in O if o.name[:4] == 'auge']
     def h(f): g.location = (0, 0, hop(f)); [setattr(o, 'matrix_world', Matrix.Translation((0, 0, hop(f)))@o.matrix_world) for o in au]
-    takt(h); kamera([(1, (-3.6, -17.5, 4.0), (-.2, 0, 2.25)), (gr-3, (-2.4, -18.5, 3.9), (0, 0, 2.45)), (gr+5, (-1.6, -21.5, 3.6), (0, 0, 2.55)), (t.N, (-1.3, -21., 3.6), (0, 0, 2.55))], 60)
+    takt(h); kamera([(1, (-3.8, -21.5, 4.2), (.25, 0, 2.0)), (k+6, (-2.8, -20.5, 4.0), (-.1, 0, 2.3)), (gr-3, (-2.2, -18.6, 3.9), (-.15, 0, 2.35)), (gr+5, (-1.7, -20.4, 3.7), (-.2, 0, 2.45)), (t.N, (-1.4, -20., 3.6), (-.2, 0, 2.45))], 60); b_ = zyl(3.55, .30, (-.1, 0, -.17), mat('podest', '#d8f0fc', .35, lack=.5), kante=.08); b_.scale = (1, .55, 1)
 def s9(t):
-    anfang(); r = t.wort('Rest'); studio(s=70, mitte=(0, 0, 0)); P = haut_punkte(330, 5, x=(-105, 105), ph=(-1.15, 1.15), min_d=3.0); unterarm(1., lambda f, x, ph, i: 1+.05*np.sin(f*1.3+i), P, x=(-135, 135), nx=560, nph=170, dick=.13, hub=1.15, L=(10, 14)); g = np.random.default_rng(3); n = 30000; x = g.uniform(-130, 130, n); ph = g.uniform(-1.6, 1.6, n); W = arm_haut(x, ph); N = np.stack([0*x, np.sin(ph), np.cos(ph)], 1); L = g.uniform(26, 42, n); j = g.normal(0, .16, (n, 3)); los = r-2+(x+80)/160*30+g.uniform(-3.5, 3.5, n)+3*np.sin(ph*5); q = np.linspace(0, 1, 6)[None, :, None]; dr = np.stack([g.uniform(1.2, 3.2, n), g.normal(0, .9, n), g.uniform(.6, 2.2, n)], 1); sp = g.uniform(-.09, .09, n); cl = F_('#6b3f1e')*g.uniform(.65, 1.5, (n, 1))+g.uniform(0, .02, (n, 1)); hx = np.round(x/5+2*np.sin(ph*3)); bu = np.stack([0*x, .25*np.sin(hx*7.1), 0*x], 1)
+    anfang(); r = t.wort('Rest'); studio(s=70, mitte=(0, 0, 0)); P = haut_punkte(330, 5, x=(-105, 105), ph=(-1.15, 1.15), min_d=3.0); unterarm(1., lambda f, x, ph, i: 1+.05*np.sin(f*1.3+i), P, x=(-135, 135), nx=560, nph=170, dick=.13, hub=1.15, L=(10, 14), farbe='#9a662f'); g = np.random.default_rng(3); n = 30000; x = g.uniform(-130, 130, n); ph = g.uniform(-1.6, 1.6, n); W = arm_haut(x, ph); N = np.stack([0*x, np.sin(ph), np.cos(ph)], 1); L = g.uniform(26, 42, n); j = g.normal(0, .16, (n, 3)); los = r-4+(x+62)/110*24+g.uniform(-2.5, 2.5, n)+2*np.sin(ph*5); q = np.linspace(0, 1, 6)[None, :, None]; dr = np.stack([g.uniform(1.5, 4., n), g.normal(0, .5, n)-.5, g.uniform(.1, .7, n)], 1); sp = g.uniform(-.09, .09, n); cl = F_('#6b3f1e')*g.uniform(.65, 1.5, (n, 1))+g.uniform(0, .02, (n, 1)); hx = np.round(x/5+2*np.sin(ph*3)); bu = np.stack([0*x, .25*np.sin(hx*7.1), 0*x], 1)
     def bau(f):
-        wi = .10*np.sin(f*.33+x*.055+ph*2)+.05*np.sin(f*.7+x*.12); D = A([1, 0, 0])+j+bu; D[:, 1] += wi; D -= N*(D*N).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]; a = np.radians(30)+wi*.8; s = np.clip(f-los, 0, None); le = np.clip(1-s/15, 0, 1)**.6; T = D*np.cos(a)[:, None]+N*np.sin(a)[:, None]; T[:, 1] += np.sin(sp*s)*1.0; P0 = W+dr*(s+.05*s*s)[:, None]; return P0[:, None]+(T[:, None]*q-N[:, None]*.22*q**2)*(L*le)[:, None, None]
+        wi = .10*np.sin(f*.33+x*.055+ph*2)+.05*np.sin(f*.7+x*.12); D = A([1, 0, 0])+j+bu; D[:, 1] += wi; D -= N*(D*N).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]; a = np.radians(30)+wi*.8; s = np.clip(f-los, 0, None); le = np.clip(1-s/11, 0, 1)**.7; T = D*np.cos(a)[:, None]+N*np.sin(a)[:, None]; T[:, 1] += np.sin(sp*s)*1.0; P0 = W+dr*(s+.05*s*s)[:, None]; return P0[:, None]+(T[:, None]*q-N[:, None]*.22*q**2)*(L*le)[:, None, None]
     c = np.stack([cl*z for z in (.35, .55, .85, 1.1, 1.3, 1.45)], 1).reshape(-1, 3).clip(0, 1); straehnen('fell', bau, np.array([.17, .17, .15, .12, .07, .01]), vmat('armfell', rau=.42, lack=.15), c)
-    def kam(x, d): p = A([x, -52, 118])*d; return tuple(p), (x*.9, 1, -6)
-    c1, z1 = kam(-24, 1.12); c2, z2 = kam(20, 1.0); cam = kamera([(1, c1, z1), (r, (-12, -64, 112), (-10, 0, -5)), (t.N, (18, -80, 74), (14, 0, -1))], 50)
+    def kam(x, d): p = A([x, -58, 118])*d; return tuple(p), (x*.9, 1, -6)
+    c1, z1 = kam(-20, 1.36); c2, z2 = kam(20, 1.0); cam = kamera([(1, c1, z1), (r, (-14, -74, 138), (-12, 0, -5)), (r+22, (2, -92, 96), (2, 0, -2)), (t.N, (16, -92, 44), (14, 0, 2))], 50)
 def s10(t):
-    anfang(); pl, ge = t.wort('plustert'), t.wort('gefährlich'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .75); armhaare(h, lambda f: 1., n=300, L=(.013, .020), dick=.00016); armhaare(h, lambda f: 1., 'R', n=300, L=(.013, .020), dick=.00016)
+    anfang(); pl, ge = t.wort('plustert'), t.wort('gefährlich'); h, Mo, e = lena(t); raum((0, 0, e[2]-.1)); gesichtslicht(tuple(e), .75); armhaare(h, lambda f: 1., n=260, L=(.011, .017), dick=.00012); armhaare(h, lambda f: 1., 'R', n=260, L=(.011, .017), dick=.00012)
     AR = lambda z, o=0.: dict(space='sh', at=(.17+o, -.16, -.40+z), dir=(.25, -.45, -.75), palm=(-.7, .5, -.1), pole=(1, .5, .2), still=1, **finger((34, 40, 44, 48)))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=7, blinks=False); Mo.set_pose(h, 'steht_frei', 0); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (0, -2, e[2]), 0); Mo.set_pose(h, 'steht_frei', pl-2, blend=8, arm_L=AR(.06, .05), arm_R=AR(.06, .05), clav=(0, -13, -4), head=(6, 0, 0)); Mo.emotion(h, 'wuetend', pl, blend=6); Mo.set_pose(h, 'steht_frei', ge-2, blend=7, arm_L=AR(.13, .09), arm_R=AR(.13, .09), clav=(0, -17, -6), head=(10, 0, 0)); Mo.emotion(h, 'wuetend', ge, 1.15, blend=4)
-    sm = mat('schattenwurf', '#8a5a3c', .95); gr = lambda f: .55*ez(f, 1, 10)+.15*ez(f, pl-2, pl+6)+.42*feder(f, ge-2, 4, 14); O = katze(lambda f: 1., lambda f: .5+.5*ez(f, ge-3, ge+4)+.04*math.sin(f*.8), schatten=sm, dichte=.5, kopfdreh=70); g = gruppe(O); wf = lambda f: .20*(.72+.52*gr(f))
-    def ziehen(f): k = wf(f); g.scale = (k, .0004, k); g.location = (.13*k/.2, 1.040, e[2]-.42-.30*(k-.18)*2)
-    takt(ziehen); ziehen(1); kamera([(1, (.06, e[1]-1.50, e[2]-.24), (0, e[1], e[2]-.02)), (t.N, (-.03, e[1]-1.30, e[2]-.30), (0, e[1], e[2]+.005))], 48)
+    sm = mat('schattenwurf', '#6b4630', .95); gr = lambda f: .55*ez(f, 1, 10)+.15*ez(f, pl-2, pl+6)+.42*feder(f, ge-2, 4, 14); O = katze(lambda f: 1., lambda f: .5+.5*ez(f, ge-3, ge+4)+.04*math.sin(f*.8), schatten=sm, dichte=.5, kopfdreh=-32); g = gruppe(O); wf = lambda f: .098+.062*gr(f)
+    def ziehen(f): k = wf(f); g.scale = (k, .0004, k); g.location = (.30*k, 1.040, e[2]-.02)
+    takt(ziehen); ziehen(1); kamera([(1, (.06, e[1]-1.32, e[2]-.16), (0, e[1], e[2]+.035)), (t.N, (-.03, e[1]-1.16, e[2]-.20), (0, e[1], e[2]+.05))], 46)
 def s11(t):
-    anfang(); z, un = t.wort('zwölf'), t.wort('ungefähr'); studio(s=.35, mitte=(0, .1, 1.42), kante=1.1); h, Mo, e = lena_hinten(t, 2, None); gesichtslicht(tuple(e), .8); g = np.random.default_rng(8); X = np.linspace(-17, 17, 12); O_ = A([3, 8, 0, 10, 5, 1, 11, 7, 2, 9, 4]); P = np.stack([X+g.uniform(-.6, .6, 12), -.16+.22*np.sin(np.arange(12)*2.4)], 1); L_ = 6; wann = np.full(12, 999.); rest = [i for i in range(12) if i != L_]; g.shuffle(rest)
+    anfang(); z, un = t.wort('zwölf'), t.wort('ungefähr'); studio(s=.35, mitte=(0, .1, 1.42), key=.6, kante=1.7, fuell=.6); h, Mo, e = lena_hinten(t, 2, None); gesichtslicht(tuple(e), .4); g = np.random.default_rng(8); X = np.linspace(-17, 17, 12); O_ = A([3, 8, 0, 10, 5, 1, 11, 7, 2, 9, 4]); P = np.stack([X+g.uniform(-.6, .6, 12), -.16+.22*np.sin(np.arange(12)*2.4)], 1); L_ = 6; wann = np.full(12, 999.); rest = [i for i in range(12) if i != L_]; g.shuffle(rest)
     for q, i in enumerate(rest): wann[i] = un-2+q*2.1
     zl = un-2+11*2.1+1; kn = lambda f: ez(f, zl+4, zl+8)*(1-ez(f, zl+12, t.N-3))
     def au(f, x, ph, i): a = A([feder(f, w, 2.6, 9) for w in wann]); a[L_] = feder(f, zl, 2.2, 9)*(1-1.05*kn(f)); return a+.03*np.sin(f*1.9+i*2.1)
     def zu(f, wi, kk, az): kk = kk.copy(); kk[L_] -= 1.5*kn(f)-.0; return wi, kk, az
     arm_szene(au, P, L=(10, 12), dick=.125, zusatz=zu, seed=6); lider_zu(Mo, lambda f: 0)
-    with Mo.batch(h): Mo.idle(h, 0, t.N, seed=4, blinks=False); Mo.set_pose(h, 'steht_frei', 0, head=(10, 0, 0)); Mo.emotion(h, 'wuetend', 0, .8); Mo.look(h, (0, .05, 1.37), 0, head=.3); Mo.emotion(h, 'besorgt', z, blend=6); Mo.emotion(h, 'verlegen', int(zl+6), blend=5); Mo.look(h, (.0, -.6, 1.44), int(zl+9), head=.6)
-    kamera([(1, (.010, -.100, 1.386), (.002, .05, 1.386)), (t.N, (-.012, -.128, 1.400), (.002, .12, 1.420))], 43, fstop=7, scharf=(0, -.003, 1.362))
+    with Mo.batch(h): Mo.idle(h, 0, t.N, seed=4, blinks=False); Mo.set_pose(h, 'steht_frei', 0, head=(10, 0, 0)); Mo.emotion(h, 'wuetend', 0, .8); Mo.look(h, (0, .05, 1.33), 0, head=.3); Mo.emotion(h, 'besorgt', z, blend=6); Mo.emotion(h, 'verlegen', int(zl+6), blend=5); Mo.look(h, (.0, -.6, 1.44), int(zl+9), head=.6)
+    kamera([(1, (.010, -.084, 1.3755), (.002, .05, 1.356)), (int(zl+3), (.0, -.080, 1.3745), (.002, .05, 1.357)), (t.N, (-.010, -.104, 1.379), (.004, .08, 1.362))], 43, fstop=20, scharf=(0, -.003, 1.362))
 def s5(t):
     anfang(); wk, ws, wg, al = t.wort('Kälte'), t.wort('Schreck'), t.wort('Gefühle'), t.wort('Alarm'); B, top = glaskoerper(); print({k: v[0].round(2).tolist() for k, v in B.items() if k.split('.')[0] in ('neck01', 'spine01', 'spine05', 'upperarm01', 'lowerarm01', 'wrist', 'head') and not k.endswith('R')}, top)
-    studio(s=5, mitte=(0, 0, top-3)); st = lambda f, a, k: k*math.exp(-max(0, f-a)/4.5)*(f >= a); hirn(A([0, -.10, top-.95]), .86, lambda f: .02+st(f, wk, .8)+st(f, ws, 1.3)+st(f, wg, 2.0)+st(f, al, 3.)); kamera([(1, (0, -14, top-1.5), (0, 0, top-1.5)), (t.N, (0, -14, top-3), (0, 0, top-3))], 50)
+    studio('#1c86cf', '#8fd2f5', s=4, mitte=(0, 0, top-3)); st = lambda f, a, k: k*math.exp(-max(0, f-a)/4.5)*(f >= a); hirn(A([0, -.12, top-.98]), .92, lambda f: .02+st(f, wk, .30)+st(f, ws, .45)+st(f, wg, .60)+st(f, al, .8)); g = np.random.default_rng(4); Vk, Fk = ico(3); nm = M('nerv', sss_r=.03); kn = mat('wirbel', '#f3ead2', .4, sss=.2, sss_r=.1, lack=.3)
+    # Wirbelsaeule und Rueckenmark
+    zz = np.linspace(14.6, 7.2, 21); ym = lambda z: .42+.22*math.sin((z-8)*.75); W = []
+    for z in zz: r = .20+.012*(14.6-z); W.append(np.concatenate([Vk*A([r*1.15, r*.85, .135])+A([0, ym(z), z]), Vk*A([r*2.0, .07, .06])+A([0, ym(z)+.20, z]), Vk*A([.06, .22, .07])+A([0, ym(z)+.36, z-.05])]))
+    netz('wirbel', np.vstack(W), (A(Fk)[None]+np.arange(63)[:, None, None]*len(Vk)).reshape(-1, 3).tolist(), kn); wege = {}
+    def faden(P, r0, r1, m=nm, k=70): P = glattweg(P, k); netz('nerv', roehre(P, np.linspace(r0, r1, k), 10).reshape(-1, 3), zugF(k, 10), m); return P
+    faden([(0, .1, top-1.6), (0, .2, 15.1), (0, .25, 14.6)], .16, .12)
+    for s in (1, -1):
+        T_ = faden([(s*.10, .12, 15.1), (s*.40, .10, 14.4)]+[(s*(.46+.03*math.sin(z*2)), ym(z)-.22, z) for z in (13.4, 12.2, 11, 9.8, 8.6, 7.4)], .060, .045, k=120); netz('ganglien', np.vstack([Vk*A([.115, .10, .17])+T_[i] for i in range(14, 118, 8)]), (A(Fk)[None]+np.arange(13)[:, None, None]*len(Vk)).reshape(-1, 3).tolist(), nm)
+        for i in range(14, 118, 8): faden([T_[i], (s*.30, T_[i][1]+.12, T_[i][2]+.05), (s*.12, ym(T_[i][2]), T_[i][2]+.10)], .028, .022, k=16)
+        q = lambda n, k=0: A(B[n+'.L'][k])*A([s, 1, 1]); O_, E_, H_ = q('upperarm01'), q('lowerarm01'), q('wrist'); start = T_[22]; P = faden([start, start+A([s*.55, -.1, .25]), O_+A([-s*.1, 0, -.1]), lerp(O_, E_, .5), E_, lerp(E_, H_, .5), H_, H_+(H_-E_)*.28], .060, .028, k=150); wege[s] = np.vstack([A([[0, .0, top-1.5], [s*.10, .12, 15.1]]), T_[2:22], P]); wege[s, 'tief'] = T_
+        ax = (H_-E_)/np.linalg.norm(H_-E_); qa = np.cross(ax, [0, 1, 0]); qa /= np.linalg.norm(qa); qb = np.cross(ax, qa)
+        for i in range(56, 142, 3):
+            w = g.uniform(0, 2*PI); L = g.uniform(.24, .40)*(1. if i < 100 else .55); d = qa*math.cos(w)+qb*math.sin(w); faden([P[i], P[i]+d*L*.45+ax*.16, P[i]+d*L+ax*.26+A(g.normal(0, .05, 3))], .020, .010, k=14)
+    # Alarm: Lichtpunkte
+    gl = mat('alarm', '#fff04a', .4, leucht=4.); L_ = {k: np.r_[0, np.cumsum(np.linalg.norm(np.diff(v, axis=0), axis=1))] for k, v in wege.items()}; V2, F2 = ico(2); n = 15
+    for k, v in wege.items():
+        def punkte(f, k=k, v=v):
+            out = []
+            for i in range(n):
+                d = (f-al+1)*.52-i*.62+(-1.6 if k in (1, -1) else -1.2); r = .115*(0 < d < L_[k][-1])*(1-.35*d/L_[k][-1]); c = A([np.interp(d, L_[k], v[:, j]) for j in range(3)]); out.append(V2*r+c-A([0, .05, 0]))
+            return np.concatenate(out)
+        o = netz('punkte', punkte(1), (A(F2)[None]+np.arange(n)[:, None, None]*len(V2)).reshape(-1, 3).tolist(), gl); lebt(o, punkte)
+    # Blitze im Kopf
+    for a, k in ((wk, .8), (ws, 1.05), (wg, 1.35)):
+        for j in range(5+int(k*2)):
+            w = -1.25+2.5*j/(4+int(k*2)); d = A([math.sin(w), 0, math.cos(w)]); c = A([0, -.3, top-.98]); Q = [c+d*r+A([d[2], 0, -d[0]])*z for r, z in ((1.34, 0), (1.34+.13*k, .07), (1.34+.18*k, -.05), (1.34+.36*k, .02))]; o = netz('blitz', roehre(A(Q), A([.035, .05, .05, .008])*k**.5, 6).reshape(-1, 3), zugF(4, 6), gl); key(o, 'hide_render', [(1, True), (a, False), (a+6, True)], 'ruck')
+    H_ = lerp(B['lowerarm01.L'][0], B['wrist.L'][0], .55); kamera([(1, (.9, -8.6, top-.7), (0, 0, top-1.05)), (wg, (-.5, -8.0, top-.9), (0, 0, top-1.15)), (al, (.1, -10.5, top-1.8), (.25, 0, top-2.1)), (al+9, (1.2, -9.0, 12.9), (1.7, -.3, 12.9)), (t.N, (H_[0]+.3, -6.6, H_[2]+.5), (H_[0], H_[1], H_[2]))], 50)
