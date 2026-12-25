@@ -131,10 +131,10 @@ STEHT = Matrix(((0, -1, 0), (0, 0, -1), (1, 0, 0)))   # upright, emblem towards 
 def stehend(g): e = gruppe([g]) if g.parent is None else g; g.rotation_euler = STEHT.to_euler(); return g
 # ================================================================= tools
 def draht_bauen(x=7.): return [schlauch([(-x, 0, 0), (0, 0, 0), (x, 0, 0)], .035, G('stahl'))]
-def pruefkopf():
+def pruefkopf(kabel=True):
     """probe, contact face at z = 0, axis +z"""
     a = dreh([(0, 0), (.44, 0), (.50, .06), (.50, .95), (.54, 1.0), (.54, 1.12)], G('stahl'), 64); b = dreh([(.54, 1.08), (.66, 1.12), (.70, 1.25), (.70, 1.5), (.65, 1.56), (.65, 1.66), (.70, 1.72), (.70, 1.96), (.65, 2.02), (.65, 2.12), (.70, 2.18), (.70, 3.9), (.62, 4.15), (.34, 4.3), (.30, 4.9), (.16, 5.0), (0, 5.0)], G('griff'), 64, zu=False)
-    c = schlauch([(0, 0, 4.9), (.05, 0, 5.8), (.7, .4, 7.2), (2.4, .9, 8.4), (5.5, 1.2, 9)], .13, G('schwarz')); r = dreh([(.70, 3.2), (.745, 3.24), (.745, 3.42), (.70, 3.46)], licht('ringblau', '#35b8ff', 1.2), 64); return gruppe([a, b, c, r], name='pruefkopf')
+    c = kabel and schlauch([(0, 0, 4.9), (.05, 0, 5.8), (.7, .4, 7.2), (2.4, .9, 8.4), (5.5, 1.2, 9)], .13, G('schwarz')); r = dreh([(.70, 3.2), (.745, 3.24), (.745, 3.42), (.70, 3.46)], licht('ringblau', '#35b8ff', 1.2), 64); return gruppe([a, b, r]+([c] if kabel else []), name='pruefkopf')
 def tropfen(r=.5): return kugel(1., (0, 0, 0), G('gel'), (r, r, r), 4, 'gel')
 class Welle:
     """wave fronts in the cut plane y = y0. Source above the surface z = oben; path(f) = travelled distance"""
@@ -345,8 +345,13 @@ def faerbe(o, farbe):                            # gives a garment another colou
         for l in list(s.links): L_.remove(l)
         s.default_value = (*rgb(farbe), 1)
 def kopfhoerer_an(h, e):
-    c = Vector((e[0], e[1]+.098, e[2]-.010)); sw = mat('kh', '#20262d', .4, lack=.3); O = [schlauch([(c.x+.088*math.cos(a), c.y, c.z+.02+.128*math.sin(a)) for a in np.linspace(0, math.pi, 15)], .0095, sw)]
-    for s in (-1, 1): O += [dreh([(0, 0), (.030, 0), (.036, .006), (.036, .020), (.030, .027), (0, .028)], sw, 48, loc=(c.x+s*.084, c.y, c.z), achse='x'), dreh([(0, .0), (.031, 0), (.034, .008), (.030, .014), (0, .014)], mat('polster', '#3c4650', .8), 48, loc=(c.x+s*.076, c.y, c.z), achse='x'), dreh([(0, 0), (.018, 0), (.018, .002), (0, .002)], licht('khblau', '#35b8ff', 1.1), 32, loc=(c.x+s*.113, c.y, c.z), achse='x')]
+    c = Vector((e[0], e[1]+.098, e[2]-.010)); dg = bpy.context.evaluated_depsgraph_get(); V = []
+    for o in bpy.data.objects:                   # measure the head at ear height: the cups sit where the ears are
+        if o.type == 'MESH' and o.name.startswith('karim') and not o.hide_render:
+            ev = o.evaluated_get(dg); me = ev.to_mesh(); V += [q for q in (ev.matrix_world @ v.co for v in me.vertices) if abs(q.x-c.x) < .13 and abs(q.y-c.y) < .05 and c.z-.03 < q.z < c.z+.20]; ev.to_mesh_clear()
+    X_ = [q.x for q in V if q.z < c.z+.03]; hb = (max(X_)-min(X_))/2; c.x = (max(X_)+min(X_))/2; ho = max(q.z for q in V)-c.z; print('KOPF', hb, ho, c[:], e[:])
+    sw = mat('kh', '#20262d', .4, lack=.3); O = [schlauch([(c.x+(hb+.006)*math.cos(a), c.y, c.z+.02+(ho-.012)*math.sin(a)) for a in np.linspace(0, math.pi, 15)], .0095, sw)]
+    for s in (-1, 1): O += [dreh([(0, 0), (.030, 0), (.036, .006), (.036, .020), (.030, .027), (0, .028)], sw, 48, loc=(c.x+s*(hb+.002), c.y, c.z), achse='x'), dreh([(0, .0), (.031, 0), (.034, .008), (.030, .014), (0, .014)], mat('polster', '#3c4650', .8), 48, loc=(c.x+s*(hb-.006), c.y, c.z), achse='x'), dreh([(0, 0), (.018, 0), (.018, .002), (0, .002)], licht('khblau', '#35b8ff', 1.1), 32, loc=(c.x+s*(hb+.031), c.y, c.z), achse='x')]
     for o in O[1:]:
         if o.location.x < c.x: o.rotation_euler = (0, -math.pi/2, 0)
     g = gruppe(O, tuple(c)); bpy.context.view_layer.update(); k = g.constraints.new('CHILD_OF'); k.target = h.rig; k.subtarget = 'head'; b = h.rig.pose.bones['head']; k.inverse_matrix = (h.rig.matrix_world @ b.matrix).inverted(); return g
@@ -363,14 +368,14 @@ def s7(t):          # Karim listens into the bar
     bahn = []
     for f in range(1, t.N+1): sc.frame_set(f); bahn.append(griff())
     ruhe = bahn[min(t.N-1, ho+2)].copy(); hoch = 3.0*.0125; oben = ruhe.z-hoch; print('GRIFF', tuple(ruhe), 'Weg', [round((q-ruhe).length*1000) for q in bahn[::4]])
-    p = pruefkopf(); p.scale = (.0125,)*3
+    p = pruefkopf(False); p.scale = (.0125,)*3
     for f, q in enumerate(bahn, 1): u = sm(ho-2, ho+2, f); w = Vector((q.x, q.y, max(q.z-hoch, oben+.0006))); p.location = w.lerp(Vector((ruhe.x, ruhe.y, oben+.0006)), u); p.keyframe_insert('location', frame=f)
     zt = oben-H*.0125; box((1.6, .60, .70), (0, ruhe.y-.02, zt-.362), mat('platte', '#dfe7ec', .35, lack=.3), r=.008); box((.30, .20, .012), (ruhe.x-.0, ruhe.y, zt-.006), mat('matte', '#4d5862', .85, relief=.3, korn=200), r=.005)
     ba = leg(teil(True), s=.0125); ba.location = (ruhe.x-.018, ruhe.y, zt+H/2*.0125); ba.rotation_euler = (0, 0, math.radians(8))
     Mo.look(h, tuple(ruhe), 0); Mo.look(h, (.12, -2.5, e[2]-.05), hi+1, head=.35); gesichtslicht((e[0], e[1], e[2]-.1), .8); m = ((e[0]+ruhe.x)/2, -.1)
     kamera([(1, (.24, -1.86, e[2]+.06), (m[0], -.1, e[2]-.32)), (t.N, (.10, -1.60, e[2]+.06), (m[0], -.12, e[2]-.33))], 60)
 def s12(t):         # the seller; the front half slips, the last picture is the bar of the first picture
-    import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); h = mensch('viktor', 'anzug'); Mo.idle(h, 0, t.N, seed=5); bpy.context.view_layer.update(); e = eyes(h); au, ec, sw = t.wort('Außen'), t.wort('echt'), t.wort('schwört')
+    import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); metall('grauflaeche', '#4c5054', (.60, .70), .25, delle=0, kratz=.3, strich=(.07, 3., 3.)); metall('goldschnitt', (.80, .42, .06), (.48, .56), .88, delle=0, kratz=0, strich=(.05, 3.2, 3.2), tief=.13); h = mensch('viktor', 'anzug'); Mo.idle(h, 0, t.N, seed=5); bpy.context.view_layer.update(); e = eyes(h); au, ec, sw = t.wort('Außen'), t.wort('echt'), t.wort('schwört')
     hi = leg(teil(True, ((0, 0, 0), (0, 0, 1)), False)); vo = leg(teil(True, ((0, 0, .03), (0, 0, -1)))); g = gruppe([hi, vo]); key(vo, 'location', [(1, (0, 0, 0)), (ec, (0, 0, 0)), (ec+4, (-1.5, 0, .02)), (ec+6, (-1.3, 0, .02)), (t.N, (-1.55, 0, .02))], 'rein')
     g.rotation_mode = 'QUATERNION'; g.rotation_quaternion = STEHT.to_quaternion(); prop = gruppe([g], name='barren'); prop.scale = (.0135,)*3
     SA = dict(space='sh', at=(-.050, -.340, -.150), dir=(-.35, -.62, .70), palm=(-.66, -.42, -.30), pole=(.40, .55, -1), curl=(40, 44, 50, 54), thumb=(16, 18, 18), thumb_in=30, joints=(.8, 1.05, .7)); Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(SA, at=(-.03, -.33, -.05))); Mo.set_pose(h, 'zeigt_schein', au-4, blend=8, arm_R=dict(SA, at=(-.05, -.42, .02)), head=(2, 4, 5)); Mo.attach(h, prop, 'R', 'schein')
