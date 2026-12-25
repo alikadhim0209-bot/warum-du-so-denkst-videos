@@ -30,9 +30,13 @@ def MM(n):
     if n == 'kernstift': return mat(n, '#ef7a33', .22, .8, lack=.5)
     if n == 'gehaeusestift': return mat(n, '#3d73d8', .22, .75, lack=.5)
     if n == 'feder': return mat(n, '#eef2f6', .16, 1.)
-    if n == 'silber': return _streifen(mat(n, '#cdd2d8', .23, 1., relief=.10, korn=26, lack=.2), (.1, 1, 1))
+    if n == 'silber': return _streifen(mat(n, '#cfd5dc', .27, .62, relief=.10, korn=26, lack=.35), (.1, 1, 1))
+    if n == 'schluesselstahl': return _streifen(mat(n, '#a9b1ba', .3, .85, relief=.14, korn=26, lack=.2), (.1, 1, 1))
+    if n == 'bundstahl': return _streifen(mat(n, '#7d858f', .34, .9, relief=.14, korn=26), (.1, 1, 1))
     if n == 'rot': return _streifen(mat(n, '#e3202a', .27, .45, relief=.08, korn=26, lack=.7), (.1, 1, 1))
     if n == 'gruen': return _streifen(mat(n, '#17b04a', .27, .45, relief=.08, korn=26, lack=.7), (.1, 1, 1))
+    if n.startswith('linie_') and n not in kern._M:       # light only, no reflections: keeps its colour
+        m = mat(n, dict(linie_gruen='#08e03c', linie_rot='#ff0d08')[n], .9, leucht=1.15); next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (0, 0, 0, 1); return m
     if n == 'linie_gruen': return mat(n, '#12e048', leucht=1.5)
     if n == 'linie_rot': return mat(n, '#ff0f0a', leucht=1.25)
     return M(n)
@@ -51,7 +55,7 @@ def strang(P, a, b, m, f=0., achse='x', name='strang'):
     for h, R in rings: V += [(h, u, v) if achse == 'x' else (u, h, v) for u, v in R]
     for r in range(len(rings)-1): F += [(r*n+i, r*n+(i+1) % n, (r+1)*n+(i+1) % n, (r+1)*n+i) for i in range(n)]
     F += [tuple(range(n))[::-1], tuple(range((len(rings)-1)*n, len(rings)*n))]
-    import bmesh; o = kern._mesh(name, V, F, m); q = bmesh.new(); q.from_mesh(o.data); bmesh.ops.recalc_face_normals(q, faces=q.faces); q.to_mesh(o.data); q.free(); return o
+    import bmesh; o = kern._mesh(name, V, F, m); o.data.polygons[-1].use_smooth = o.data.polygons[-2].use_smooth = False; q = bmesh.new(); q.from_mesh(o.data); bmesh.ops.recalc_face_normals(q, faces=q.faces); q.to_mesh(o.data); q.free(); return o
 def weg(*o):
     for q in o: bpy.data.objects.remove(q)
 def umriss(d=0.):                    # euro profile outline (y, z): round part 17 mm, web 10 mm with a round lower edge
@@ -172,7 +176,7 @@ def s5(t):                            # the brass pins come out: different lengt
         key(o, 'location', [(1, (PX[i], -.05, z0)), (a+10, (q, -1.3, z0)), (fv-7, (q, -1.5, z0-.02)), (fv, (q, -1.5, z1)), (h+1, (q, -1.5, z1)), (h+4, (q, -1.62, z1+.13)), (h+8, (q, -1.5, z1)), (t.N, (q, -1.5, z1))]); key(o, 'scale', [(1, (1, 1, 1)), (a+10, (g_,)*3)])
     ln = box((2.45, .30, .035), (1.5, -1.5, -.97), M('plastik_weiss'), r=.012)
     key(ln, 'scale', [(1, (.001,)*3), (fv-6, (.001,)*3), (fv, (1, 1, 1))])
-    kamera([(1, (.5, -9.2, .35), (1.40, 0, -1.10)), (t.N, (2.0, -8.3, .55), (1.5, 0, -1.02))], 62, fstop=.45, scharf=(1.5, -1.4, -.7))
+    kamera([(1, (.7, -10.2, .4), (1.46, 0, -1.26)), (t.N, (2.0, -9.6, .6), (1.5, 0, -1.20))], 62, fstop=.45, scharf=(1.5, -1.4, -.7))
 def _rand(z=-RK, m='licht_weiss', y=-.008, h=.026, x0=.12, x1=2.97): return box((x1-x0, .012, h), ((x0+x1)/2, y, z), MM(m), r=0)
 def s6(t):                            # wrong key: five joints off the edge, the core jams
     licht(); g, k, p, s = laengs('rot', FALSCH); f1 = t.wort('ragen'); fu = t.wort('über'); fr = t.wort('Rand'); fk = t.wort('klemmt'); b = bahn([(1, -2.5), (f1+1, 0)]); fahre(s, t.N, b); p.fahrt(t.N, b, FALSCH)
@@ -192,13 +196,13 @@ def s8(t):                            # all joints on the edge
     for i, o in ringe('linie_gruen', e).items(): an(o, round(fa+(fe-fa)*(PX[i]-.1)/2.9))
     kamera([(1, (1.9, -5.4, .0), (1.75, 0, -.95)), (t.N, (.7, -9.2, .35), (1.42, 0, -1.28))], 62)
 def s9(t):                            # cross section through pair five: the core turns
-    xs = PX[4]; studio(s=2.4, mitte=(xs, 0, -.8), key=1., fuell=.95, dreh=200); 
+    xs = PX[4]; studio(s=2.4, mitte=(xs, 0, -.8), key=.55, fuell=.62, dreh=200); 
     for o in bpy.data.objects:
         if o.type == 'LIGHT' and o.name.startswith('key'): o.location = Vector((xs-6, 4.5, 6))
     gehaeuse(x_schnitt=xs); k = kern_(x_schnitt=xs); s = schluessel(RICHTIG, 'gruen', x_schnitt=xs-.0); p = Paare([4]); p.fahrt(2, lambda f: 0, RICHTIG); fd = t.wort('dreht')
     G = gruppe([k, s, p.k[4]]); key(G, 'rotation_euler', [(1, (0, 0, 0)), (fd-1, (0, 0, 0)), (t.wort('Kern')+6, (math.radians(-96), 0, 0)), (t.N, (math.radians(-90), 0, 0))])
     a = rundpfeil(1.12, 62, 118, .05, x=xs-.1); key(a, 'rotation_euler', [(1, (0, 0, 0)), (fd-1, (0, 0, 0)), (t.wort('Kern')+6, (math.radians(-58), 0, 0))])
-    kamera([(1, (xs-8.2, .9, .7), (xs, 0, -.72)), (t.N, (xs-7.0, -.5, .35), (xs, 0, -.66))], 62)
+    kamera([(1, (xs-7.6, 3.0, 1.3), (xs, 0, -.92)), (t.N, (xs-7.2, 1.2, .8), (xs, 0, -.80))], 62)
 def s3(t):                            # whole cylinder, front half slides away, the core glows
     licht(3.4, (2.4, 0, -.6)); gehaeuse('hinten'); v = gehaeuse('vorn'); kern_(); p = Paare(); p.setze(1, {i: ANSCHLAG for i in range(6)}); schliessbart(3.5).rotation_euler.x = math.radians(150); bruecke()
     g2 = strang(umriss(), 4., 7., MM('nickel'), .035); k2 = dreh([(0, 0), (.69, 0), (.715, .025), (.715, .095), (RK, .10), (RK, .2), (0, .2)], MM('gold'), 96, achse='x'); k2.location.x = 6.92
@@ -207,3 +211,112 @@ def s3(t):                            # whole cylinder, front half slides away, 
     km = MM('gold'); ps = next(q for q in km.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); ps.inputs['Emission Color'].default_value = (*rgb('#ffb52a'), 1); e = ps.inputs['Emission Strength']
     for f, x in ((1, 0), (fd-2, 0), (fd+4, .9), (fd+14, .25), (t.wort('Kern')+3, .8), (t.N, .35)): e.default_value = x; e.keyframe_insert('default_value', frame=f)
     kamera([(1, (-5.6, -7.6, 2.2), (1.25, 0, -1.15)), (t.N, (-4.4, -9.6, 1.9), (1.15, 0, -1.15))], 60)
+
+def _korn(m, sk): return _streifen(m, sk)
+def s10(t):                           # mortise lock, open side: the cam nose pushes the bolt back. Same viewing direction as s9 (key axis = +y), so the nose also turns to the left at the top
+    studio(s=8.5, mitte=(1.5, 0, 2), key=.75, fuell=.75); X1 = 5.4; HB = _korn(mat('tuerholz', '#d9a263', .6, relief=.3, korn=1.6, fleck=.55, fleck_farbe='#b87a3c'), (3.2, 3.2, .22)); blech = mat('blech', '#8f98a3', .36, .9, relief=.12, korn=3); kasten = mat('kasten', '#59636f', .42, .85, relief=.12, korn=3)
+    tuer = box((22, 3.4, 44), (X1-11, .8, 2), HB, r=.12); loch = box((9.3, 4, 17), (X1-4.6, -1.35, 4.2), HB, r=0); bohren(tuer, loch)
+    zarge = box((14, 3.4, 44), (X1+.35+7, .8, 2), HB, r=.12); n1 = box((3.4, 4, 2.3), (X1+1.4, -1.25, 2.1), HB, r=0); n2 = box((2.6, 4, 2.3), (X1+1.2, -1.25, 9.2), HB, r=0); bohren(zarge, n1, n2)
+    rueck = box((9.0, .16, 16.6), (X1-4.55, .72, 4.2), kasten, r=.03)
+    for g, l in (((9.0, 1.5, .16), (X1-4.55, -.02, 12.5)), ((9.0, 1.5, .16), (X1-4.55, -.02, -4.1)), ((.16, 1.5, 16.6), (X1-9.05, -.02, 4.2))): box(g, l, blech, r=.03)
+    stulp = [box((.28, 1.9, b-a), (X1-.02, 0, (a+b)/2), MM('nickel'), r=.05) for a, b in ((-7, 1.06), (3.14, 8.05), (10.35, 15))]; sb = [box((.16, 1.9, b-a), (X1+.42, 0, (a+b)/2), MM('nickel'), r=.04) for a, b in ((-4, .98), (3.22, 8.0), (10.4, 14))]
+    # cylinder behind the cam, core stub with key section
+    cyl = strang([(-u, v) for u, v in umriss(.0)], .47, 2.2, MM('nickelschnitt'), .03, 'y'); steg = strang([(-u, v) for u, v in umriss(-.004) if v < -1.55], -.42, .5, MM('nickelschnitt'), .02, 'y'); sch = zyl(.26, .3, (0, -.46, -2.02), 'stahl', 'y'); 
+    A = np.radians(np.linspace(112, 428, 60)); P = [(.80*math.cos(a), .80*math.sin(a)) for a in A]+[(.24, 1.38), (.19, 1.47), (.10, 1.5), (-.10, 1.5), (-.19, 1.47), (-.24, 1.38)]
+    bart = strang(P, -.45, .45, mat('bart', '#ff9a3c', .3, .45, relief=.08, korn=9, lack=.4), .04, 'y'); kopf = zyl(.52, .98, (0, 0, 0), MM('goldschnitt'), 'y'); ks = strang([(-u, v*.98) for u, v in _kanalprofil(0)], -.515, .4, mat('gruen_schnitt', '#25c95a', .4, .3), .0, 'y'); G = gruppe([bart, kopf, ks])
+    # contact: wall of the notch lies against the nose, computed from the turned outline
+    zb = 1.12; Q = []; PP = P+P[:1]
+    for (a, b), (c, d) in zip(PP, PP[1:]): Q += [(a+(c-a)*u, b+(d-b)*u) for u in np.linspace(0, 1, 40, endpoint=False)]
+    Q = np.array(Q)
+    def links(al): c, s_ = math.cos(al), math.sin(al); x = Q[:, 0]*c-Q[:, 1]*s_; z = Q[:, 0]*s_+Q[:, 1]*c; k = z > zb; return (x[k].min(), x[k].max()) if k.any() else (9, -9)
+    al = np.radians(np.linspace(-80, 80, 641)); LR = [links(a) for a in al]; w0 = min(l for l, _ in LR)+2.0; fr = t.wort('Riegel'); fg = t.wort('gleitet'); fz = t.wort('zurück'); dreh_ = bahn([(1, -118), (fg+2, -43), (fz+6, 46), (t.N, 74)])
+    def stand(a): return min(0., min([links(b)[0]-w0 for b in al if b <= a] or [0.]))
+    B = {f: stand(math.radians(dreh_(f))) for f in range(1, t.N+1)}; w1 = max(l[1]-min(0, stand(a)) for a, l in zip(al[::8], LR[::8]) if l[1] > -9)+.05
+    print('Riegelweg', B[t.N], 'Aussparung', w0, w1)
+    R = [(-.55, zb), (w0, zb), (w0, zb+.44), (w1, zb+.44), (w1, zb), (X1+1.94, zb), (X1+2.0, zb+.06), (X1+2.0, 3.04), (X1+1.94, 3.1), (-.55, 3.1)]; rie = strang(R, -.68, .62, mat('riegel', '#c2cad4', .30, .6, relief=.22, korn=3, lack=.3), .035, 'y')
+    nut = box((2.7, .5, .42), (3.0, -.75, 2.45), MM('nickel'), r=0); bohren(rie, nut); stift = zyl(.17, 1.5, (1.95+.0, 0, 2.45), 'messing', 'y')     # guide pin in a slot
+    for f in range(1, t.N+1): G.rotation_euler = (0, -math.radians(dreh_(f)), 0); G.keyframe_insert('rotation_euler', frame=f); rie.location = (B[f], 0, 0); rie.keyframe_insert('location', frame=f)
+    # latch with spring and follower
+    F = [(-1.2, 8.75), (2.6, 8.75), (2.6, 8.15), (X1+1.0, 8.15), (X1+1.15, 8.3), (X1+1.15, 10.1), (X1+1.0, 10.25), (2.6, 10.25), (2.6, 9.65), (-1.2, 9.65)]; strang(F, -.6, .6, MM('nickel'), .04, 'y'); fe = feder(None, 2.3, 2.3, .62, .06, 7); fe.rotation_euler = (0, math.pi/2, 0); fe.location = (.25, 0, 9.2)
+    nuss = zyl(.95, 1.2, (0, 0, 6.4), 'messing', 'y'); vk = box((.8, 3, .8), (0, 0, 6.4), MM('bohrung'), r=0); bohren(nuss, vk); box((.42, 1.1, 1.9), (-.62, .02, 7.65), 'messing', r=.06)
+    for x, z in ((-3.1, 11.8), (4.5, 11.8), (-3.1, -3.4), (4.5, -3.4)): zyl(.22, 1.5, (x, 0, z), 'stahl', 'y')
+    kamera([(1, (5.2, -32, 6.0), (3.0, 0, -.6)), (fg, (3.6, -30, 5.2), (2.8, 0, -.5)), (t.N, (.6, -27, 4.2), (2.1, 0, -.3))], 62)
+def s11(t):                           # field of keys, rows flip up from the front to the back
+    studio(s=16, mitte=(0, 6, 1), key=.8); f0 = t.wort('Zehntausende'); rng = random.Random(4)
+    boden = box((400, 700, .2), (0, 250, -.1), mat('boden', '#5cb3e8', .5, lack=.2), r=0); V = []
+    from mathutils import Matrix
+    def steh(o): o.data.transform(Matrix.Translation((0, 0, 2.86)) @ Matrix.Rotation(-math.pi/2, 4, 'Y')); return o
+    for i in range(12):
+        while True:
+            K = [rng.choice((.05, .10, .15, .20, .25, .30)) for _ in range(6)]
+            if all(abs(a-b) <= .2 for a, b in zip(K, K[1:])) and len(set(K)) > 3: break
+        o = steh(schluessel(K, 'silber', i % 3)); V.append(o.data); bpy.data.objects.remove(o)
+    g = steh(schluessel(RICHTIG, 'gruen')); key(g, 'rotation_euler', [(1, (0, 0, .75)), (f0, (0, 0, -.05)), (t.N, (0, 0, .12))]); 
+    for r_ in range(74):
+        e = bpy.data.objects.new('reihe', None); bpy.context.scene.collection.objects.link(e); y = r_*2.5+(2.5 if r_ else 0); n = 5+int(r_*.62)
+        for c in range(-n, n+1):
+            if r_ == 0 and c == 0: continue
+            o = bpy.data.objects.new('k', rng.choice(V)); bpy.context.scene.collection.objects.link(o); o.parent = e; o.location = (c*3.1+(1.55 if r_ % 2 else 0), rng.uniform(-.1, .1), 0); o.rotation_euler.z = rng.uniform(-.16, .16)
+        e.location = (0, y if r_ else 0, .13); fa = 2+r_*8 if r_ < 4 else f0-7+(r_-4)*1.15 if r_ < 16 else f0+6.8+(r_-16)*.5
+        key(e, 'rotation_euler', [(1, (-math.pi/2, 0, 0)), (max(2, fa), (-math.pi/2, 0, 0)), (max(2, fa)+9, (0, 0, 0))], 'federnd')
+    kamera([(1, (1.6, -13.2, 8.8), (0, 0, 2.0)), (f0-3, (.8, -13.5, 10.0), (0, .6, 1.3)), (t.N-8, (0, -27, 31), (0, 2.6, 0)), (t.N, (0, -28, 32.5), (0, 2.7, 0))], 60)
+# ================================================================= door scenes (metres)
+SCHLOSS = Vector((0, -.010, 1.05))
+def tuer(nah=True):
+    """door with round rosette, cylinder and lever handle; key axis +y at SCHLOSS. Returns (group of core, group of key) in studio units, scaled to metres"""
+    weiss = mat('tuerlack', '#23808a', .36, lack=.3, relief=.05, korn=30); wand = mat('wand', '#e9c78c', .85, relief=.12, korn=90); zarg = mat('zargenlack', '#dfe6ea', .35, lack=.2)
+    bl = box((.90, .04, 2.05), (.38, .02, 1.02), weiss, r=.002); L = [box((.62, .03, h), (.38, -.004, z), weiss, r=0) for h, z in ((.92, 1.50), (.56, .52))]
+    for h, z in ((.92, 1.50), (.56, .52)):
+        if not nah: a = box((.62, .012, h), (.38, -.001, z), weiss, r=.005); b = box((.56, .02, h-.06), (.38, -.004, z), weiss, r=.004); bohren(a, b)
+    for q in L: bpy.data.objects.remove(q)
+    for x in (-.115, .875): box((.09, .06, 2.14), (x, .0, 1.07), zarg, r=.004)
+    box((1.08, .06, .09), (.38, .0, 2.085), zarg, r=.004); box((3, .05, 3), (-1.66, .045, 1.5), wand, r=0); box((3, .05, 3), (2.42, .045, 1.5), wand, r=0); box((1.2, .05, 1.2), (.38, .045, 2.76), wand, r=0)
+    g = gehaeuse(); g.data.materials[0] = MM('nickel'); k = kern_(); ro = rohr(2.75, .3, .8, (0, 0, 0), MM('nickel'), 'x'); ro.location = (.62, 0, -.80); bpy.context.view_layer.update(); ro = fest(ro); aus = strang(umriss(.03), -1, 2, MM('bohrung')); bohren(ro, aus); ro = glattkante(fest(ro)); weg(aus)
+    dr = [dreh([(0, 0), (2.7, 0), (2.7, .55), (2.4, .8), (1.2, .85), (1.1, 1.0), (.95, 2.0), (0, 2.0)], MM('nickel'), 96, achse='x')]; dr[0].rotation_euler = (0, -math.pi/2, 0); dr[0].location = (1.0, 0, 7.2); dr.append(schlauch([(-1, 0, 7.2), (-3.6, 0, 7.2), (-4.7, -.5, 7.2), (-5.0, -2.0, 7.2), (-5.0, -6, 7.2), (-4.9, -11.5, 7.15)], .92, MM('nickel'), n=24))
+    E = gruppe([g, k, ro]+dr); E.rotation_euler = (0, 0, math.pi/2); E.scale = (.01,)*3; E.location = SCHLOSS; bpy.context.view_layer.update(); return E, k
+def stecke(o): o.rotation_euler = (0, 0, math.pi/2); o.scale = (.01,)*3; return o
+def hand_am_schluessel():             # hand that holds the bow of the key at SCHLOSS
+    import props_hand as ph; c = SCHLOSS+Vector((0, -.0245, 0)); before = set(bpy.data.objects)
+    ph.hand({1: (c.x-.0115, c.y-.001, c.z+.001)}, (c.x+.040, c.y-.115, c.z+.016), (-.10, .98, -.12), (-.10, -.05, -1), side='R', curl={2: (0, 42, 72, 40), 3: (0, 50, 76, 40), 4: (0, 56, 76, 42), 5: (0, 60, 76, 42)}, who='mann', sleeve='#3b3634', wander=False)
+    return [o for o in bpy.data.objects if o not in before and o.parent is None]
+KAM1 = ((-.218, -.158, 1.120), (.002, -.043, 1.024))
+def s1(t, start=True):                # key goes in, turns a little, jams
+    licht_tuer(); E, k = tuer(); s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS; bpy.context.view_layer.update(); H = gruppe([s]+hand_am_schluessel(), SCHLOSS)
+    a = t.wort('steckst'); b = t.wort('ins'); d = t.wort('drehst'); n = t.wort('nichts'); w = bahn([(1, -.0335), (a, -.0315), (b+3, 0)])
+    for f in range(1, t.N+1): H.location = SCHLOSS+Vector((0, w(f)+(.0004*math.sin(f*2.3) if a < f < b else 0), 0)); H.keyframe_insert('location', frame=f)
+    R = [(1, 0), (d-1, 0), (d+3, 7), (d+6, -4), (d+9, 7.5), (d+13, 5.5), (n-1, 5.5), (n+2, -7), (n+5, 7.5), (n+8, -7), (n+11, 7.5), (n+15, 0), (t.N, 0)]
+    key(H, 'rotation_euler', [(f, (0, math.radians(v), 0)) for f, v in R]); key(k, 'rotation_euler', [(f, (math.radians(v*.45), 0, 0)) for f, v in R])
+    kamera([(1, *KAM1), (d, (-.180, -.140, 1.104), (.002, -.033, 1.030)), (n, (-.165, -.130, 1.098), (.002, -.030, 1.033)), (t.N, (-.125, -.108, 1.084), (.001, -.024, 1.038))], 52, fstop=9)
+def licht_tuer(): studio(s=.13, mitte=(0, -.03, 1.04), key=.9, fuell=.95)
+
+def bund(n=7, m='bundstahl', seed=3):    # ring with keys, origin = top of the ring, hangs down; metres. Returns (group, [key empties])
+    rng = random.Random(seed); R = .0155; bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=.0011, major_segments=64, minor_segments=10, location=(0, 0, -R), rotation=(0, math.pi/2, 0)); ring = bpy.context.object; ring.data.materials.append(MM('feder')); ring.data.polygons.foreach_set('use_smooth', [True]*len(ring.data.polygons)); E = []
+    for i in range(n):
+        K = [FALSCH, RICHTIG, (.15, .30, .20, .05, .10, .25), (.25, .05, .15, .30, .20, .10), (.10, .20, .30, .25, .05, .15)][i % 5]; k = schluessel(K, m, i % 3); k.data.transform(__import__('mathutils').Matrix.Translation((2.60, 0, 0))); k.scale = (.01,)*3; k.rotation_euler = (0, math.pi/2, 0); ph = (i-(n-1)/2)*.19; k.location = (0, 0, 0)
+        e = gruppe([k], (0, 0, 0)); e.location = (0, R*math.sin(ph), -R-R*math.cos(ph)); e.rotation_euler = (0, math.radians((i-(n-1)/2)*15+rng.uniform(-3, 3)), math.radians(rng.uniform(-6, 6))); E.append(e)
+    bpy.context.view_layer.update(); g = gruppe([ring]+E); g.scale = (1.15,)*3; return g, E
+FINGER = dict(chest=(1, 0, 3), arm_R=dict(space='sh', at=(.020, -.330, .075), dir=(-.96, -.22, .16), palm=(-.10, .96, -.10), pole=(.8, .2, -1), curl=(8, 66, 72, 74), thumb=(18, 26, 30), thumb_in=30, joints=(.9, 1.2, .8), spread=0))
+def haelt(h, g):                      # the ring hangs over the pointing finger and stays upright
+    c = g.constraints.new('COPY_LOCATION'); c.target = h.rig; c.subtarget = 'finger2-2.R'; c.head_tail = .45; c.use_offset = True; g.location = (0, 0, .0105)
+def karim(t, x=.30, y=-.62, dr=0):
+    import motion as Mo; from actors import eyes; h = mensch('karim', None, loc=(x, y), dreh=dr); Mo.idle(h, 0, t.N, seed=4); return h, eyes(h), Mo
+def s2(t):                            # fits, but it is the wrong one
+    studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(False); h, e, Mo = karim(t); ff = t.wort('falsche'); g, E = bund(7); g.rotation_euler.z = math.radians(-8)
+    Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'genervt', ff-3, 1.55); Mo.look(h, (e[0]+.05, -4, e[2]), ff-2)
+    for i, k in enumerate(E): z = k.rotation_euler.y; key(k, 'rotation_euler', [(f, z+math.radians(9*math.exp(-abs(f-ff-3)/22))*math.sin(f*.42+i*.5)) for f in range(1, t.N+1, 2)], i=1)
+    s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS
+    kamera([(1, (e[0]-.20, e[1]-1.45, e[2]-.04), (e[0]-.05, e[1], e[2]-.15)), (t.N, (e[0]-.10, e[1]-1.14, e[2]-.02), (e[0]-.06, e[1], e[2]-.14))], 58)
+def sprung(cam, f, N, K, lens=52):       # hard cut inside the shot: camera jumps to K at frame f, small push until N
+    z = cam.constraints[0].target; a, b = Vector(K[0]), Vector(K[1])
+    for o, was, v0, v1 in ((cam, 'location', a+(a-b)*.10, a), (z, 'location', b, b), (cam.data, 'lens', lens, lens)):
+        setattr(o, was, v0); o.keyframe_insert(was, frame=f); setattr(o, was, v1); o.keyframe_insert(was, frame=N)
+        for c in kurven(o):
+            if c.data_path == was:
+                for q in c.keyframe_points: q.interpolation = 'CONSTANT' if abs(q.co.x-(f-1)) < .5 else 'SINE'
+def s12(t):                           # picks one with full conviction; last picture = first picture
+    studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(); h, e, Mo = karim(t); fe = t.wort('erwischst'); fi = t.wort('zuerst'); g, E = bund(8); g.rotation_euler.z = math.radians(-8)
+    Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'schmunzelt', fe, 1.7); Mo.look(h, (e[0]+.05, -4, e[2]), fe+4)
+    for i, k in enumerate(E): u = math.radians(-52-i*2.5); q = 1+i*(fe-6)/8; v = math.radians(24-i*3.4); key(k, 'rotation_euler', [(1, u), (q, u), (q+5, v), (fe+2, v)]+([(fe+6, math.radians(-78)), (fe+10, math.radians(-66)), (t.N, math.radians(-68))] if i == 5 else [(t.N, v)]), i=1)
+    c1 = SCHLOSS; s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS; bpy.context.view_layer.update(); H = gruppe([s]+hand_am_schluessel(), SCHLOSS); key(H, 'location', [(1, SCHLOSS+Vector((.03, -.12, -.02))), (fi, SCHLOSS+Vector((.03, -.12, -.02))), (t.N, SCHLOSS+Vector((0, -.0335, 0)))], 'raus')
+    for o in H.children_recursive: o.hide_render = True; o.keyframe_insert('hide_render', frame=1); o.hide_render = False; o.keyframe_insert('hide_render', frame=fi)
+    cam = kamera([(1, (e[0]-.20, e[1]-1.32, e[2]-.06), (e[0]-.05, e[1], e[2]-.19)), (fi-1, (e[0]-.12, e[1]-1.12, e[2]-.03), (e[0]-.04, e[1], e[2]-.16))], 58, hand=.2); sprung(cam, fi, t.N, KAM1)
