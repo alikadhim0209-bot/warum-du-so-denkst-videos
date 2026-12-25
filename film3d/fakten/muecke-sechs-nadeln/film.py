@@ -409,12 +409,13 @@ def s8(t):
     g = Gewebe((-.55, .55), -1.6, .7, feld=feld, dicht=((0, .04, 9),), nx=420, horn=.022, haut=.125, pap=.03, welle=30, fett=-3, fasern=330, faser_r=(.007, .017), faser_l=(.12, .42), nz=120, zf=(-1.25, -.19), spalt=True); g.kapillaren([-.40, .37], -1.2, .012)
     for s_ in (1, -1): borste('spreiz', lambda f, u, s_=s_: (lambda z: np.stack([s_*((w(f)+.004)*form(z)+.004), 0*u-.012, z], 1))(.45-u*(.45-zS)), .060, seite=s_)
     # Faeden, die sich zwischen den Klingen dehnen
-    rng = np.random.default_rng(6); Z = np.linspace(-.72, -.24, 11)+rng.uniform(-.012, .012, 11); 
+    rng = np.random.default_rng(6); Z = np.concatenate([np.linspace(-.72, -.24, 11)+rng.uniform(-.012, .012, 11), [-.208, -.172, -.139, -.103, -.070, -.034, .0]])
     for i, z in enumerate(Z):
         riss = a+5+rng.uniform(0, 9); rr = rng.uniform(.0035, .006); y = rng.uniform(.06, .13)
+        if i > 10: riss = 1e4; rr = (.017, .012, .019, .013, .018, .014, .018)[i-11]; y = (.075, .055, .08, .06, .078, .056, .07)[i-11]
         def fa(f, z=z, riss=riss, rr=rr, y=y, i=i):
-            G = (w(f)+.012)*form(np.array([z]))[0]; q = np.linspace(-1, 1, 26); auf = ez(f, riss, riss+5); x = np.where(q < 0, -1+(1+q)*(1-.8*auf), 1-(1-q)*(1-.8*auf))*G; return roehre(np.stack([x, y+0*q, z-.03*(1-(x/G)**2)*(1+auf)+.01*math.sin(i)*q], 1), rr*(1-.62*(1-q*q)*min(1, G/.09))*np.where(np.abs(q) < .08, 1-.98*auf, 1), 7).reshape(-1, 3)
-        lebt(netz('faden', fa(1), zugF(26, 7), mat('faden', '#f6b9ae', .3, lack=.6, sss=.2, sss_r=.02)), fa)
+            G = (w(f)+.012)*form(np.array([z]))[0]; q = np.linspace(-1, 1, 26); auf = ez(f, riss, riss+5); x = np.where(q < 0, -1+(1+q)*(1-.8*auf), 1-(1-q)*(1-.8*auf))*G; return roehre(np.stack([x, y+0*q, z-.03*(1-(x/G)**2)*(1+auf)+.01*math.sin(i)*q], 1), rr*(1-(.62 if i < 11 else .25)*(1-q*q)*min(1, G/.09))*np.where(np.abs(q) < .08, 1-.98*auf, 1), 7).reshape(-1, 3)
+        lebt(netz('faden', fa(1), zugF(26, 7), mat('faden' if i < 11 else 'faden%d' % (i % 3), '#f6b9ae' if i < 11 else ('#e0506a', '#f3a79c', '#e87684')[i % 3], .3, lack=.6, sss=.2, sss_r=.02)), fa)
     borste('trink', lambda f, u: np.stack([0*u+.004*math.sin(f*.4), 0*u+.0, .45-u*(.45+.02+.62*ez(f, a+2, t.N+2))], 1), .036)
     for s_ in (1, -1): p = pfeil((s_*.132, -.05, -.40), (s_*.205, -.05, -.40), .0085); key(p, 'scale', [(1, (0, 0, 0)), (a, (0, 0, 0)), (a+6, (1, 1, 1))], 'federnd')
     kamera([(1, (.08, -1.75, -.42), (0, 0, -.52)), (t.N, (-.04, -1.50, -.44), (0, 0, -.56))], 62)
@@ -572,12 +573,12 @@ def _finger(c): import _poses as Po; return Po._h(c, (8, 12, 14), 10)
 def s1(t):
     anfang(); auf = t.wort('auf'); h, Mo, V = bett(t, False); e = A(__import__('actors').eyes(h)); L = dict(ARM_L, **_finger((14, 18, 22, 28))); lider(Mo, lambda f: 1-ez(f, auf, auf+4))
     with Mo.batch(h): Mo.idle(h, 0, t.N, seed=2, blinks=False); Mo.set_pose(h, 'steht', 0, arm_L=L, arm_R='haengt'); Mo.emotion(h, 'schlaeft', 0); Mo.emotion(h, 'misstrauisch', auf+1, blend=3); Mo.emotion(h, 'geschockt', auf+5, blend=4); Mo.look(h, (.05, -1.3, 1.1), auf+4, head=.5)
-    bettzeug(h, 2); kam = [(1, A([-.07, -2.10, 1.50]), A([-.07, 0, 1.45])), (t.N, A([.03, -1.62, 1.50]), A([.035, 0, 1.455]))]
-    kamera(kam, 50); ziel_ = A([.10, -.31, 1.235])
+    bettzeug(h, 2); kam = [(1, A([-.07, -2.10, 1.50]), A([-.07, 0, 1.45])), (t.N, A([.055, -1.50, 1.385]), A([.06, 0, 1.345]))]
+    kamera(kam, 50); ziel_ = A([.10, -.31, 1.250])
     def ort(f):
         K = kam[0][1]+(kam[1][1]-kam[0][1])*ez(f, 1, t.N); nah = K+A([-.0014+.0009*math.sin((f-1)*.55), .031+.002*math.sin((f-1)*.23), .0032+.0010*math.sin((f-1)*.8)]); w = ez(f, 16, auf); w = w**1.7; p = nah+(ziel_-nah)*w; p[0] += -.20*math.sin(PI*2*w)*w*(1-w)*2; p[2] += .16*math.sin(PI*w)*(1-w); return p, w
     m = muecke(lambda f: dict(flug=1., schlag=(f-1)*2.55, d=(0, 0, 0), kopf=12, nick=8)); m.rotation_mode = 'XYZ'
-    def setz(f): p, w = ort(f); m.location = Vector(p); m.scale = (.0013*(1+5.5*w),)*3; m.rotation_euler = (0, .1*math.sin(f*.5), math.radians(-52+25*math.sin(f*.12)*1-150*ez(f, 14, 40)))
+    def setz(f): p, w = ort(f); m.location = Vector(p); m.scale = (.0013*(1+8*w),)*3; m.rotation_euler = (0, .1*math.sin(f*.5), math.radians(-52+25*math.sin(f*.12)*1-150*ez(f, 14, 40)))
     takt(setz); setz(1); bpy.context.scene.frame_set(1)
 def s12(t):
     anfang(); kr, su, na = t.wort('kratzt'), t.wort('summt'), t.wort('Nächste'); h, Mo, V = bett(t, True); e = A(__import__('actors').eyes(h)); L = dict(ARM_L, **_finger((14, 18, 22, 28)))
