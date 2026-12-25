@@ -49,3 +49,8 @@ Teile aus fertigen Filmen in die eigene `film.py` kopieren oder importieren; fre
 - Schachtelförmiges Ding in der Hand (Handy, Dose, Buch): `ph.hand(..., box=kiste(o))` (`kiste` aus `lib/props_regie.py`) legt die Finger außen an. Nicht für Hände, die auf dem Tisch liegen.
 - `gehalten_schild`: Daumen steckt 6 bis 7 mm im Brett. Nicht verwenden; Schild hinstellen oder mit beiden Händen an den Kanten halten.
 - Person greift Kasten oder Zylinder mit der rechten Hand: `greife()` aus `fakten/goldbarren-kern/film.py`.
+- **Neue Filme ab 26.12.:** oben in `film.py` `Mo.GRIFF_NEU = True` setzen. Dann legt `Mo.attach` die Finger selbst auf die Oberfläche (Ding vorher fertig bauen, kein `offset=` nötig). Einzelne Hände: nach `ph.hand(...)` `ph.greifen(h, ding)` aufrufen; Werte über 2 mm heißen Handgelenk versetzen. Tassengriff wirkt gespreizt: nicht als Großaufnahme. Filme vom 25.12. behalten die alten Griffe.
+- **Prüfen vor dem Rendern:** `python3 fakten/haende.py <slug> [s3 s4]`, dann `out/haende/<slug>.jpg` ansehen. Nur reparieren, was im Bild zu sehen ist (tiefer als 4 mm, oder Gehaltenes schwebt).
+- `Mo.attach` überschreibt die Fingerhaltung mit der des Griffs; bei sehr dünnen Dingen `fingers=False` und eigene Haltung. `Mo.set_pose(h, .., frame, blend)` ist erst bei frame+blend angekommen: um einen Blend früher setzen.
+- Höchstens zwei Blender-Prozesse gleichzeitig (eine Person in Straßenkleidung braucht beim Bauen bis 5 GB).
+- Bündchen steht am abgeknickten Handgelenk offen: `buendchen()` aus `fakten/gummihand/film.py`.
