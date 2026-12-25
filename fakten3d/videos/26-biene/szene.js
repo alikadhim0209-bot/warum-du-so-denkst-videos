@@ -2,7 +2,7 @@ import {T,V,kf,lerp,clamp,stufe,raus,rein,feder,zufall,rausch} from 'fakten3d';
 import {Mensch} from 'mensch';import * as W from 'welt';
 import {biene,apparat,pelz,schwarmGeo} from './biene.js';import {haut,hautSchnitt,panzer,makroLicht,kleb,anker,stoppuhr,korb,wolke} from './teile.js';import {hook} from './hook.js';
 const PI=Math.PI,C=h=>new T.Color(h);
-const FRAU={gesicht:1,haar:'naturlang',haarfarbe:'#7a4526',outfit:'polo',farben:{oben:'#ecc766',hose:'#4a6a8c',schuhe:'#e9e4d8'}};
+const FRAU={gesicht:1,haar:'naturlang',haarfarbe:'#7a4526',outfit:'handwerker',farben:{oben:'#ecc766',latzhose:'#4a6a8c',schuhe:'#e9e4d8'},hut:false};
 // Punkt auf der Oberseite des linken Unterarms (u: 0 Ellbogen, 1 Handgelenk)
 const armPunkt=(m,u=.55,hoch=.036)=>{m.updateMatrixWorld(true);const a=m.k.ua_l.getWorldPosition(V()),e=m.k.ha_l.getWorldPosition(V());return a.lerp(e,u).add(V(0,hoch,.006))};
 // Holzfront eines Bienenstocks mit Flugloch und Anflugbrett (1 Einheit = 1 Biene)

@@ -5,7 +5,7 @@ import {hook} from './hook.js';
 import {loeffel,becher,eisGeo,eisMat,maschine,kruemel,plastik,ZY,SL,BR,BH,RA,RI} from './eis.js';
 import {laden,stand} from './laden.js';
 const MANN={gesicht:'Jonas',outfit:'holzfaeller',farben:{hemd:{farbe:'#5f8f7a',muster:'karo',farbe2:'#e8dcc0'},shirt:'#f4efe4',hose:'#3a4657',schuhe:'#8a5a38'}};
-const FRAU={gesicht:'Mirela',haar:'zopf',outfit:'polo',farben:{oben:'#f3ead8',hose:'#39434a',schuhe:'#e9e4da'}};
+const FRAU={gesicht:'Mirela',haar:'zopf',outfit:'hoodie',farben:{oben:'#34527a',hose:'#39434a',schuhe:'#e9e4da'}};
 const LEUTE=[{gesicht:'Tariq',outfit:'hemd',farben:{hemd:'#7f97b8'}},{gesicht:'Priya',outfit:'sommer'},{gesicht:'Kofi',outfit:'polo',farben:{oben:'#c98a4b'}},{gesicht:'Valentina',outfit:'kleid',farben:{kleid:'#4f8f8a'}},{gesicht:'Lukas',haar:'kurz',outfit:'alltag'},{gesicht:'Yuna',outfit:'bluse'},{gesicht:'Joao',outfit:'urlaub'},{gesicht:'Chidera',outfit:'pullover',farben:{oben:'#d99a2b',hose:'#3f5d78'}},{gesicht:'Samuel',outfit:'sakko'},{gesicht:'Leilani',outfit:'alltag',farben:{oben:'#e8a07f'}}];
 const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u),Y=V(0,1,0);
 const puls=(t,a,d)=>{const u=(t-a)/d;return u<=0||u>=1?0:Math.sin(u*Math.PI)};
