@@ -73,3 +73,15 @@ anruf, chat, sperrbildschirm, foto, app_depot, app_bank, bon, rechnung, kontoaus
 - `make('mantel')` = old green coat folded over a forearm (`lib/props_mantel.py`, baked cloth); hold it with `hand` L or R, the arm bends by itself. Lying or hanging coats: `props_dinge.ding('mantel_offen' | 'mantel_haengend')`.
 - A letter unfolds as separate stills with `auf=`, not as an animated object.
 - Notes are an invented design marked "FILMGELD - KEIN ZAHLUNGSMITTEL"; the ID card has no coat of arms.
+
+## Inserts aus den Drehbüchern (`episodes/_inserts.json`)
+Mit `surface=` geht `props.insert(kind, variant, out, w, h, spp, surface=, img=, **data)` an `lib/props_regie.py`. Unbekannte Schlüssel werden ignoriert.
+- `surface`: holztisch, cafetisch, kassenband, kueche, schreibtisch, wand, hand. `variant='abend'` = Abendlicht, alles andere Tag.
+- Rezept je Einstellung: `R['slug/shot']` (Dekorator `@rez`). `_id='slug/shot'` wählt es direkt, sonst sucht `finde()` es über den Inhalt. Ohne Rezept baut `KINDER[kind]` das Bild.
+- Wessen Hand: `WERS` (nach slug oder slug/shot) oder `wer='lena'|'ruth'|'viktor'|'karim'|'jonas'|'emil'`.
+- Hände: `greifen`, `flach`, `zeigen`, `schreiben`, `_stifthand`, `gehalten` (Blatt in der Hand).
+
+`python3 inserts.py <slug|all> [shot ..] [spp=28] [w=720] [out=ordner] [force=1] [teil=0/2]` rendert nach `inserts/<slug>/<shot>.jpg`; vorhandene Bilder bleiben ohne `force=1` stehen.
+`film.py` nimmt diese JPG zuerst. Ändert sich ein Text im Drehbuch, das passende Bild mit `force=1` neu rendern.
+
+Weitere Dateien: `props_texte.py` (Grafiken im Wortlaut der Drehbücher), `props_dinge.py` (Zusatz-Requisiten, auch über `props.make(name)`), `props_fotos.py` (kleine Fotos in `assets/props/fotos/`).
