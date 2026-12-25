@@ -1,9 +1,9 @@
 # Folge 8, Teil D (21 bis 24): genau die benutzten Fahrten, erst nach den echten Stimmen und Freigabe.
 python3 sets/e8_bushalt.py --view d --fahrt d_heck --final
 python3 sets/e8_bushalt.py --view t --fahrt t_bank,t_banknah,t_bus,t_tot --final
-python3 sets/e8_gondel.py --view b --fahrt b_bank,b_blick,b_tot,b_turm --final
+python3 sets/e8_gondel.py --view b --fahrt b_bank,b_blick,b_nahd,b_nahe,b_tot,b_turm --final
 python3 sets/e8_gondel.py --view n --fahrt n_boden,n_du,n_edda,n_paar,n_stange,n_tot --final
-python3 sets/e8_gondel.py --view s --fahrt s_bank,s_dach,s_du,s_edda,s_paar,s_rand,s_stange,s_tot --final
+python3 sets/e8_gondel.py --view s --fahrt s_bank,s_dach,s_du,s_edda,s_paar,s_rand,s_randnah,s_stange,s_tot --final
 python3 sets/e8_klasse.py --view k --fahrt k_edda --final
 python3 sets/e8_kueche.py --view a --fahrt a_tisch --final
 python3 sets/e8_oben.py --view d --fahrt d_platz,d_tief --final
@@ -12,7 +12,7 @@ python3 sets/e8_rummel.py --view d --fahrt d_gel,d_hebel,d_platz,d_stand,d_tot_f
 python3 sets/e8_rummel.py --view t --fahrt t_einst,t_platz,t_stand --final
 python3 sets/e8_rummel.py --view x --fahrt x_hebel,x_kisten,x_tot_frei --final
 python3 sets/e8_stadion.py --view a --fahrt pfosten --final
-python3 sets/e8_strasse.py --view e --fahrt e_tuer --final
+python3 sets/e8_strasse.py --view e --fahrt e_geige,e_papa,e_tuer --final
 python3 sets/e8_wartezimmer.py --view a --fahrt tot --final
 # Freigestelltes Riesenrad fuer D.rad (23, 24); legt build/plates/e8_rad_*.png an
 python3 sets/e8_rummel.py --view d --rad --final
