@@ -409,11 +409,11 @@ def s12(t):         # the machine is full, the plate is not
     N = t.N; d = t.wort('Druckmaschine'); sa = t.wort('Satt'); ende = d+13
     schluck = lambda f: st(f, 1, 13); lauf_ = lambda f: .021*max(0, f-ende)-.17*st(f, 1, 13)
     m, J, e, Mo = maschinenbild(t, lauf_, lambda f: (.62*st(f, 10, 16)*(1-st(f, d-3, d))+.20)*(1-0)-.12*st(f, d-3, d), lambda f: .4*(1-st(f, 12, 15))+1.6*math.exp(-abs(f-d-1)/4)+st(f, ende, ende+3)*1.1+(1.2*math.sin(PI*lin(f, 14, 30)) if f < 30 else 0))
-    T_ = (0, -.40, Z0); dreh([(0, 0), (.060, 0), (.066, .004), (.108, .017), (.110, .020), (.106, .0205), (.064, .0085), (0, .007)], GM('teller'), 96, 'teller', T_)
-    Mo.emotion(J, 'traurig', 0, 1.1); Mo.look(J, (0, -.4, Z0), 0); Mo.emotion(J, 'genervt', d+4, 1.4); Mo.look(J, (0, -3, Z0+.7), d+9); gesichtslicht(e, .6)
+    T_ = (0, -.56, Z0); dreh([(0, 0), (.060, 0), (.066, .004), (.108, .017), (.110, .020), (.106, .0205), (.064, .0085), (0, .007)], GM('teller'), 96, 'teller', T_)
+    Mo.emotion(J, 'traurig', 0, 1.1); Mo.look(J, (0, -.56, Z0), 0); Mo.emotion(J, 'genervt', d+4, 1.4); Mo.look(J, (0, -3, Z0+.7), d+9); gesichtslicht(e, .6)
     fahre(note(1, sk=SK), lambda f: ((.0, -.285+.20*schluck(f), Z0+NIPZ-.012*(1-schluck(f))), (.35*(1-schluck(f)), 0, .06*math.sin(f*1.4)*(1-schluck(f))), SK if f < 14 else 0), 1, N)
     def ruelps(f):
-        u = lin(f, d, d+4); v = lin(f, d+3, d+12); a = Vector((0, -.17, Z0+NIPZ)).lerp(Vector((0, -.38, Z0+NIPZ+.05)), u); p = a.lerp(Vector((.0, -.405, Z0+.030)), v*v); return p, (-.25*u*(1-v)+.35*math.sin(v*9)*(1-v), .3*math.sin(v*7)*(1-v), .12*v), 0 if f < d else SK*.86
+        u = lin(f, d, d+4); v = lin(f, d+3, d+12); a = Vector((0, -.17, Z0+NIPZ)).lerp(Vector((0, -.38, Z0+NIPZ+.05)), u); p = a.lerp(Vector((.0, -.565, Z0+.030)), v*v); return p, (-.25*u*(1-v)+.35*math.sin(v*9)*(1-v), .3*math.sin(v*7)*(1-v), .12*v), 0 if f < d else SK*.86
     fahre(note(3, wehen=.4, sk=1), ruelps, 1, N); n = 0; rng = random.Random(4); K = Vector(KM[0])
     for f0 in np.arange(ende-3, N, 1.3): w = rng.uniform(0, 2*PI); z = K+Vector((math.cos(w)*.26, -.05, math.sin(w)*.42)); fahre(note(n % 5, sk=SK), spuck(None, f0, z, 13, rng.uniform(-.08, .08), n+50), 1, N); n += 1
     kam(N, lambda f: (mix((.03, -1.92, Z0+.42), KM[0], st(f, 1, N)), mix((0, -.05, Z0+.30), KM[1], st(f, 1, N))), 50)
