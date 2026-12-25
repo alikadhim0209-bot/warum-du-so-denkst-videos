@@ -1,4 +1,4 @@
-# KAMERA – neue Leitlinie fuer alle vier Folgen (geht vor, wo sie REGIE.md widerspricht)
+# KAMERA – Leitlinie fuer alle Folgen (geht vor, wo sie REGIE.md widerspricht)
 (Bilder des Vorbilds liegen im Paket unter vorbild/, nicht im oeffentlichen Projekt. Gebaute Beispiele: stand/.)
 Rueckmeldung des Kanalinhabers nach den Vorschauen: "Fehler beheben ... die Kamerafahrten sind [im Original] mehr weltlich, dass man eine grosse, schoene Welt sieht in diesem Stickman-Stil."
 
@@ -18,7 +18,11 @@ Der Fehler stand in REGIE.md ("Figur 35-60 %"): GILT NICHT MEHR. Unsere Welt ist
 - Uebergaenge: weiche Blende, Reissschwenk, Geld/Rauch/Gegenstand fuellt das Bild. Harte Schnitte nur auf einen Knall oder Ortswechsel.
 - Kamera bewegt sich gleichmaessig, ruhig. Ein Knall ruettelt sie hoechstens 0,3 s.
 
-## Zielwerte (python3 src/kamera_pruefen.py FOLGE [--von a --bis b], rendert nichts, 30-60 s)
+## Was passt ins Hochformat?
+Bei 50 Grad Oeffnungswinkel ist das Bild etwa halb so breit wie der Abstand: in 6 m Entfernung 3,1 m breit und 5,6 m hoch, in 10 m Entfernung 5,2 m breit. Alles Wichtige hoechstens 14 Grad neben der Blickrichtung, sonst ist es abgeschnitten. Hoehe der Untertitel (71 % von oben) freihalten.
+Den Kameraplan der Folge als `arbeit/KURZ/KAMERAPLAN.md` schreiben, `ablegen` sichert ihn mit.
+
+## Zielwerte (werkzeug/neue_folge.sh KURZ kamera [BIS], rendert nichts, 30-60 s; BIS = letzte gebaute Sekunde, solange die Folge halb fertig ist)
 - hoechstens 9 harte Schnitte in der ganzen Folge (je Haelfte 4-5), Einstellung im Mittel ab 4 s, laengste ab 8 s, hoechstens 2 Einstellungen unter 1,5 s
 - Kopf im Median 10-15 %, ueber 20 % hoechstens 15 % der Zeit (Nahaufnahme nur, wenn die Pointe im Gesicht oder in einem Detail liegt)
 - je Folge mindestens 4 grosse Weltmomente (Kran hoch ueber Strasse/Dach, Flug die Strasse entlang, lange Mitfahrt mit vorbeiziehender Landschaft), davon einer in den ersten 5 s und einer am Schluss

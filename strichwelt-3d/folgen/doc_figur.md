@@ -2,7 +2,7 @@
 
 Ein Baukasten fuer alle Figuren der vier Folgen. Jede Figur ist eine auf Canvas gezeichnete Ebene, die sich zur Kamera dreht, einen echten Schatten wirft und von Autos, Glas, Regen und anderen Figuren richtig verdeckt wird. Alles haengt nur von `t` und der Pose ab, nichts wird aufsummiert: Bereiche duerfen einzeln gerendert werden.
 
-Dateien: `figur.js` (nur diese importieren), dazu `figur_mal.js`, `figur_kopf.js`, `figur_rumpf.js`, `figur_requisiten.js`, `figur_posen.js`, `figur_looks.js`. Lauffaehiges Beispiel: `figur_beispiel.js`. Alle Bilder: `schau_figur.jpg`.
+Dateien: `figur.js` (nur diese importieren), dazu `figur_mal.js`, `figur_kopf.js`, `figur_rumpf.js`, `figur_requisiten.js`, `figur_posen.js`, `figur_looks.js`. Lauffaehiges Beispiel: `figur_beispiel.js`.
 
 ```js
 import { Figur, Ding, IchHaende, LOOKS, PASSANTEN, LICHT, SCHRITT, menge, insAuto, mische, posenspur, redet, plappert, variante } from './figur.js';
@@ -13,7 +13,7 @@ import { Figur, Ding, IchHaende, LOOKS, PASSANTEN, LICHT, SCHRITT, menge, insAut
 ```js
 const dale = new Figur(LOOKS.dale, { groesse: 1, licht: 'tag' });   // einmal in bau()
 S.add(dale.g); dale.g.position.set(-0.5, 0, 0);                       // Punkt zwischen den Fuessen, Meter
-dale.zeige({ haltung: 'zeigt', gesicht: 'frech', sprechen: redet(plan, t, 3.2, 5.0) }, cam, t);  // in jedem Bild, NACH cam.stelle()
+dale.zeige({ haltung: 'zeigt', gesicht: 'frech', sprechen: redet(plan, t, 3.2, 5.0) }, cam, t);  // in jedem Bild, NACH der Kamera
 ```
 
 - Groesse 1 = 1,74 m hoch, Kopfradius 0,30 m, Huefte 0,63 m, Schulter 1,10 m, Kopfmitte 1,44 m. Autos sind ca. 1,4 m hoch, das Verhaeltnis stimmt mit dem Original.
@@ -153,7 +153,8 @@ Schatten: die Figur sucht sich die erste schattenwerfende DirectionalLight der S
 ## 9. Auto
 
 ```js
-const f = insAuto(auto, LOOKS.dale, 'fahrer', { licht: 'tag' });   // auto = makeCar(...); 'beifahrer', 'hintenlinks', 'hintenrechts'
+// Fuer Autos aus fahrzeuge.js immer imWagen aus helfer.js nehmen: imWagen(a, LOOKS.dale, 'fahrer', { licht: 'tag' }). insAuto ist nur fuer die alten makeCar-Autos:
+const f = insAuto(auto, LOOKS.dale, 'fahrer', { licht: 'tag' });   // 'beifahrer', 'hintenlinks', 'hintenrechts'
 f.zeige({ gesicht: 'dreist', brille: 'auf', schaut: cam, lenk: 0.3 }, cam, t);
 ```
 
@@ -183,5 +184,6 @@ ich.zeige({ l: { ziel: [-0.4, -0.5] }, r: { ziel: lenkradObjekt, form: 'finger',
 - Die Figur ist eine Ebene: seitlich an einer Wand oder in einer schmalen Tuer Abstand halten (0.4 m), sonst schneidet sie ein.
 - Zum Anfassen (Tuergriff, Koffergriff aus 3D) immer `hand` mit Weltpunkt nehmen, nicht raten.
 - Unbekannte Haltungen oder Requisiten werden in der Konsole gemeldet und als `steht` bzw. gar nicht gezeichnet.
-- Texte auf Requisiten englisch, keine Marken.
+- Alle Texte im Bild auf Deutsch, keine Marken.
+- `new Ding({ hut: ... })` nimmt einen Namen oder wie der LOOK `{ art, farbe }`.
 - Probieren: `python3 bild.py src figur_probe 0 aus.jpg --q "s=posen&seite=0"` (auch `s=raster`, `requisiten`, `mienen`, `lauf`, `auto`, `wirkung`, `nah&look=oma`), je `seite=0..4`.

@@ -1,5 +1,5 @@
 # Format des viralen Originals "Why Drivers Started Filming The Road" (62,3 s, 9:16, Englisch)
-Bildvorlagen liegen nur in der Arbeitsumgebung (nicht im Repo).
+Das Video und vier Bildboegen liegen im Paket unter vorbild/ (nicht im oeffentlichen Projekt).
 
 ## Text (237 Woerter, 3,8 Woerter/s, trockener maennlicher Erzaehler, Praesens, 3. Person "He", einmal "you")
 0.0  He slammed the brakes on the highway, and the car behind him smashes right into his bumper.

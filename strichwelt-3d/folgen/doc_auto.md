@@ -1,6 +1,6 @@
 # Fahrzeuge (src/fahrzeuge.js)
 
-Bilder dazu: `schau_auto.jpg`. Lauffaehige Beispiele aller Zustaende: `src/auto_probe.js` (Liste `LISTEN`), ansehen mit
+Lauffaehige Beispiele aller Zustaende: `src/auto_probe.js` (Liste `LISTEN`), ansehen mit
 `python3 bild.py . auto_probe 0,1,2 ../x.jpg --q "l=typen"` (Listen: typen, typenh, teile, teile2, schau, schlepp, orig3, innen).
 
 ```js

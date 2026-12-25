@@ -1,19 +1,20 @@
 # Aussenorte (orte_aussen.js) – Gebrauchsanleitung
-Sieben fertige Welten im Stil des Originals. Bilder: `schau_aussen.jpg`. Meter, y oben, Autos zeigen nach +x. Alles folgt nur aus `t` (hier immer Sekunden seit Beginn der Einstellung).
+Sieben fertige Welten im Stil des Originals. Alle Texte im Bild auf Deutsch (die Schilder der fertigen Orte uebersetzt `src/schilder_de.json`). Meter, y oben, Autos zeigen nach +x. Alles folgt nur aus `t` (hier immer Sekunden seit Beginn der Einstellung).
 
 ```js
 import { vorstadt, stadt, autobahn, landstrasse, abschlepphof, flughafen, autohof, hauslichter, V } from './orte_aussen.js';
 import { folge, Kamera, spur } from './folge.js';
-import { makeCar } from './car.js';                       // oder Fahrzeug aus fahrzeuge.js
+import { fliege } from './fahrten.js';
+import { Fahrzeug } from './fahrzeuge.js';
 
 { id: 'raser', ab: plan.an('street'), bau(R, plan, S) {
   const o = vorstadt(R, { stimmung: 'tag' }), P = o.punkte, cam = new Kamera(50);
-  const auto = makeCar('coupe', 0xf00a24, { plate: 'DALE' }); o.scene.add(auto);
+  const a = new Fahrzeug('limo', { farbe: 0xf00a24, schild: 'ICH 1' }); o.scene.add(a.g);
   P.schwelle.hoch(0);
   return { scene: o.scene, cam, look: o.look, zeige(tFilm) {            // Achtung: folge() gibt die FILMZEIT
-    const t = tFilm - S.ab, x = -34 + 14 * t; auto.position.set(x, 0, 2);
+    const t = tFilm - S.ab, x = -34 + 14 * t; a.g.position.set(x, 0, 2); a.zeige({ strecke: x }, t);
     o.riss('briefkaesten', t, 0, -34, 14);                // jeder fliegt, wenn die Stelle x erreicht ist
-    cam.stelle([[0, [-43, 1.7, -0.6], [-26, 1.7, 3.2], 50], [3, [-3, 1.5, -0.6], [14, 1.7, 3.2], 50]], t);
+    fliege(cam, [[0, [-43, 1.7, -0.6], [-26, 1.7, 3.2], 50], [3, [-3, 1.5, -0.6], [14, 1.7, 3.2], 50]], t);
     o.zeige(t, cam);                                      // IMMER ZULETZT, nach der Kamera
   } };
 } }
@@ -26,7 +27,7 @@ import { makeCar } from './car.js';                       // oder Fahrzeug aus f
 
 | Aufruf | Wirkung |
 |---|---|
-| `o.zeige(t, cam)` | je Bild, nach `cam.stelle` und nach allen Aenderungen. Ohne diesen Aufruf fehlen Gras, Regen, Spiegelung, Himmel |
+| `o.zeige(t, cam)` | je Bild, nach der Kamera und nach allen Aenderungen. Ohne diesen Aufruf fehlen Gras, Regen, Spiegelung, Himmel |
 | `o.fokus = new V(x,0,z)` | Mitte des scharfen Schattenbereichs (sonst 11 m vor der Kamera). Setzen, wenn Schatten am Bildrand fehlen; `null` = automatisch |
 | `o.mische('morgen', u)` | Stimmung ueberblenden, u 0..1 (Himmel, Licht, Dunst, Regen; von Nacht zu Tag gehen auch Fenster und Lampen aus, siehe doc_welt.md). Je Bild mit fester Zielstimmung aufrufen |
 | `o.staerke = 0..1` | Regenmenge. `o.zeitlupe = 0.15` verlangsamt den Regen, `0` friert ihn ein |
@@ -90,9 +91,9 @@ Blicke relativ zum Auto (x=0): von vorn `[7.6,1.6,4.4],[-14,2.7,-1.5],50` · fro
 ## 4 landstrasse(R, {stimmung:'regen', tafeltext:[['SCHOOL ZONE',1]], hutbaum:true, bucht:true})
 Waldkurve. Orte NICHT in x/z rechnen, sondern mit `bahn(s, quer, y)` -> `{p, r}` (auch `P.bahn`): s = Meter laengs der Strasse (0 = Messstelle, Kurve nach links bei s -24..48, sinnvoll s -110..110), quer > 0 = rechts, Fahrbahn quer -3.5..3.5, rechte Spur quer 1.75.
 ```js
-const b = bahn(-60 + 13 * t, 1.75); auto.position.copy(b.p); auto.rotation.y = b.r;
+const b = bahn(-60 + 13 * t, 1.75); a.g.position.copy(b.p); a.g.rotation.y = b.r;
 const w = (s, y, quer) => bahn(s, quer, y).p.toArray();
-cam.stelle([[0, w(-17, 1.7, 1.2), w(16, 2.2, 1.5), 50]], t);
+fliege(cam, [[0, w(-17, 1.7, 1.2), w(16, 2.2, 1.5), 50]], t);
 ```
 - `stuhl {p,r}` Platz fuer Klappstuhl, `stativ`, `parkplatz {p,r}` (Bucht), `blitz(u)` Blitzer 0..1 (kurz: `Math.exp(-(t-t0)*14)`; aus der Naehe reicht 0.4), `schlaeuche[0|1].druck(sek, q, v)` Druckwelle laeuft seit `sek` Sekunden durch den Schlauch (s=0 und s=1.5).
 - `schild30` (SPEED LIMIT 30, s=-20), `kurvenschild`, `tafel {gruppe, hinten}` Werbetafel mit Busch bei s=-62, `hutbaum {punkte, spitze, stamm}`.
@@ -112,7 +113,7 @@ Blicke: `[-15,1.8,.6],[3,3.6,8],55` · `[-7,1.6,-3.8],[.4,4.4,9],58` · Anfahrt 
 `wimpel:false` laesst auch die weissen Masten weg; `masten:true` holt sie zurueck (noetig, wenn abends die Lichterketten haengen sollen, sonst enden sie vorn in der Luft).
 Die Vorstadt mit dem Haupthausrasen als Gebrauchtwagenhof (alle vorstadt-Punkte gelten). `plaetze[0..5] {p,r}` Stellplaetze, `schild` (Ding, ONE CAREFUL GRANDMA. ONLY DROVE TO CHURCH.) mit `.wiege(t,k)`, `wimpel`, `lichter` (abends an), `pavillon` (Ding, unsichtbar, Zelt mit Tisch bei `tisch` (-11.2,.05,12.2)).
 ```js
-P.plaetze.forEach(({p, r}, i) => { const a = makeCar('sedan', farben[i]); a.position.copy(p); a.rotation.y = r; o.scene.add(a); });
+P.plaetze.forEach(({p, r}, i) => { const a = new Fahrzeug('limo', { farbe: farben[i], grob: true }); a.g.position.copy(p); a.g.rotation.y = r; o.scene.add(a.g); });
 ```
 Blicke: `[-2.6,1.8,2.2],[7.8,1.7,11.5],55` · Schild `[-4,1.7,2],[-9.4,1.6,10],55` · Front `[7.5,2.4,-3.6],[7.2,2.2,11],55`.
 

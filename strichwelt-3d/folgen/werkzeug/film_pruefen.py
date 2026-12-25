@@ -16,3 +16,4 @@ print('Standbild-Strecken (>=6 Bilder):', [(a, b, round(a / 30, 2)) for a, b in 
 print('Aussetzer:', [(i + 1, round((i + 1) / 30, 2), round(float(min(d[i], d[i + 1])), 1), round(float(d2[i]), 1)) for i in range(len(d2)) if min(d[i], d[i + 1]) > 6 and d2[i] < .5 * min(d[i], d[i + 1])])
 sch = [i + 1 for i in range(len(d)) if d[i] > 25]; print('Schnitte/grosse Spruenge:', [(i, round(i / 30, 2), round(float(d[i - 1]), 0)) for i in sch])
 print('mittlere Bewegung je Sekunde:', [round(float(d[i:i + 30].mean()), 1) for i in range(0, len(d), 30)])
+print('Aussetzer und grosse Spruenge sind Hinweise: Bild davor und danach ansehen. Ein Knall, ein Kameraruettler oder eine schnelle Fahrt sind in Ordnung.')

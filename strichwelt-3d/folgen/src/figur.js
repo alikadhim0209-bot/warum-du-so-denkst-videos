@@ -477,7 +477,8 @@ export class Ding {
     this.g.add(this.netz);
   }
   zeige(p = {}, cam, t = 0) {
-    const art = { ...this.art, ...p }, g = this.g, gross = art.gross || 1, raum = art.hut ? 0.72 : (requisitenraum(art.was) / 100) * 1.1, licht = LICHT[art.licht || this.licht] || { ...LICHT.tag, ...(art.licht || this.licht) };
+    const art = { ...this.art, ...p }; if (art.hut && typeof art.hut === 'object') Object.assign(art, art.hut, { hut: art.hut.art });
+    const g = this.g, gross = art.gross || 1, raum = art.hut ? 0.72 : (requisitenraum(art.was) / 100) * 1.1, licht = LICHT[art.licht || this.licht] || { ...LICHT.tag, ...(art.licht || this.licht) };
     g.visible = p.sichtbar !== false;
     if (!g.visible) return this;
     cam.updateMatrixWorld();

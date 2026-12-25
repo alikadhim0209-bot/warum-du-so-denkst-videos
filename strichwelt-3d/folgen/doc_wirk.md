@@ -1,5 +1,5 @@
 # Effekte, Requisiten, Ton (effekte.js, requisiten.js, geraeusche.py, mischen.py)
-Schau: `schau_wirk.jpg`. Lebende Beispiele: `src/wirk_schau.js`, z. B. `python3 bild.py . wirk_schau 0.6,1.3 aus.jpg --q "s=geldtag" --w 540`
+Lebende Beispiele: `src/wirk_schau.js`, z. B. `python3 bild.py . wirk_schau 0.6,1.3 aus.jpg --q "s=geldtag" --w 540`
 (Szenen: geldtag geldnacht krach rauch wasser glas feuer stempel licht wurf luft overlay&a=rec|sucher|foto|linse|tempo|blitz beweg req ein&n=<requisite>&o=<json>).
 
 ## 1. Effekte

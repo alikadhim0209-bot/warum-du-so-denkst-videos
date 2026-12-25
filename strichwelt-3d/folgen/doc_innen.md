@@ -1,7 +1,7 @@
 # Innenräume (`orte_innen.js`) – Gebrauchsanleitung
 
 Alles kommt aus **einer** Datei: `import { buero, gericht, wohnzimmer, cockpit, papierwelt, nahaufnahme, fotowand, faxgeraet, zeichne, teile, ... } from './orte_innen.js'`.
-Lauffähiges Beispiel mit sechs Räumen: `src/innen_beispiel.js`. Testbilder ohne eigenen Code: Szene `innen_schau` (Abschnitt 10). Übersicht aller Räume: `schau_innen.jpg`.
+Lauffähiges Beispiel mit sechs Räumen: `src/innen_beispiel.js`. Testbilder ohne eigenen Code: Szene `innen_schau` (Abschnitt 10). 
 
 ## 1. Grundmuster (gilt für jeden Raum)
 ```js
@@ -23,7 +23,7 @@ Rückgabe jedes Raums:
 - Alle Fortschrittswerte laufen 0..1, wenn nichts anderes dasteht. Zeiten in Sekunden, Längen in Metern.
 - `stimmung`: Zimmer `'tag' | 'abend' | 'nacht' | 'regen'`; Cockpit dagegen `'day' | 'dusk' | 'rain'` (wie `world.js`).
 
-**Zeichenfunktionen**: Bildinhalte sind überall `(c, w, h, k) => {...}` (Canvas 2D, Breite, Höhe, k = Schlüssel/Fortschritt). Fertige siehe Abschnitt 8. Texte in den Bildern Englisch.
+**Zeichenfunktionen**: Bildinhalte sind überall `(c, w, h, k) => {...}` (Canvas 2D, Breite, Höhe, k = Schlüssel/Fortschritt). Fertige siehe Abschnitt 8. Alle Texte in den Bildern auf Deutsch.
 
 ## 2. `buero(R, { art, stimmung, ... })`
 `art`: `'versicherung'` (Vorgabe), `'rathaus'`, `'dmv'`, `'arbeitszimmer'` (Vorgabe Nacht). Der Mann am Tisch sitzt bei x = 0, z = 0 und schaut nach +z; Fenster mit Hochhäusern hinten rechts, Holzwand hinten links.
