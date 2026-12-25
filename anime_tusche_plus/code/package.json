@@ -1,0 +1,21 @@
+{
+  "name": "anime-tusche-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anime-Stil 3 Tusche Plus: flache 2D-Figuren, Three.js orthografisch, Film-Motor ruffyleben01, Renderer fuer Linux/Cloud",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "pruefe": "node muster/pruef_skelett.mjs",
+    "muster-bild": "node render/render.mjs muster --bild 0 --param o=winken,froh,ganz --aus ausgabe/muster.png",
+    "muster-film": "node render/render.mjs muster --sekunden 4 --param o=film --aus ausgabe/muster_film.mp4",
+    "film-bild": "node render/render.mjs film/ruffyleben01 --bild 300 --aus ausgabe/film_00300.png",
+    "film-vorschau": "node render/render.mjs film/ruffyleben01 --von 0 --sekunden 10 --vorschau --param o=q:PREVIEW --aus ausgabe/vorschau.mp4",
+    "server": "node render/render.mjs film/ruffyleben01 --server"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "5.3.1",
+    "@fontsource/gelasio": "5.3.1",
+    "three": "0.187.0"
+  }
+}
