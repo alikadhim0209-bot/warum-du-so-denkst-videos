@@ -613,7 +613,21 @@
    ],
    "sfx": [],
    "note": "Jonas ahnt nichts und wiederholt stolz seinen Fehler.",
-   "partner": "tisch2"
+   "partner": "tisch2",
+   "kamera": [
+    [
+     0.7,
+     1.42,
+     1.16
+    ],
+    [
+     0.55,
+     0,
+     1.08
+    ],
+    0.7,
+    4.0
+   ]
   },
   {
    "id": "s14",
@@ -878,7 +892,21 @@
    ],
    "sfx": [],
    "note": "Karim gibt den Vertrag ohne Unterschrift zurück. Das Urlaubsgeld bleibt bei der Familie.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "kamera": [
+    [
+     0.8,
+     -1.22,
+     1.62
+    ],
+    [
+     -0.36,
+     -0.03,
+     0.99
+    ],
+    1.05,
+    4.0
+   ]
   },
   {
    "id": "s21",
