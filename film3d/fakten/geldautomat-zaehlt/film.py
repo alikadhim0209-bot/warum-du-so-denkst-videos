@@ -378,14 +378,14 @@ def karim(t, loc, dreh_, seed=4, pose='steht'):
 HOCH = .52                               # close shots at the slot: the machine stands higher so that slot and face are together
 def am_schlitz(t, klappe, papier=None, g=None):
     studio(s=1.1, mitte=(-.1, 0, 1.5), key=.42, fuell=.62); D = automat(False, klappe=klappe, gesicht=g, papier=papier, schlitz_offen=False); return D
-KAM = ((-.47, -.60, 1.78), (-.140, .04, 1.535)); KAM2 = ((-.46, -.56, 1.765), (-.147, .04, 1.530)); NAH = ((-.246, -.205, 1.628), (-.066, .004, 1.488)); LK = 37
+KAM = ((-.47, -.60, 1.78), (-.140, .04, 1.535)); KAM2 = ((-.46, -.56, 1.765), (-.147, .04, 1.530)); NAH = ((-.236, -.214, 1.628), (-.056, -.005, 1.484)); LK = 37
 def s1(t):          # two notes stick together in the slot, the corner snaps open and shut, Karim cannot believe his luck, then they are pulled back
     start(); g, k, sch = t.wort('Geld'), t.wort('kleben'), t.wort('Schenkt'); w = weg_gerade(); s0 = w.bei(x=0); x = lauf([(1, .42), (k-6, .70), (k+4, .68), (sch, .70), (sch+10, .84), (sch+16, .84), (g-6, .98), (g, 1.02), (g+7, -.75)]); z = lauf([(g+2, 1.), (g+5, 0.), (g+30, 0)])
     D = am_schlitz(t, lambda f: 1. if f < g+4 else max(0, 1-(f-g-4)/2.5), None, grinsen(g-1, t.N+20, sch+9))
     ecke = lambda f: .16+.20*max(0, math.sin((f-1)*.55))*(f < k) if f < k-2 else .16+.55*math.sin(math.pi*min(1, (f-k+2)/9)) if f < k+7 else .13+.03*math.sin(f*.9)+sum(h_*math.sin(math.pi*(f-a_)/l_) for a_, l_, h_ in ((k+10, 8, .34), (k+20, 7, .20), (sch, 10, .25), (sch+15, 9, .30)) if a_ < f < a_+l_)
     a, b = paar(w, lambda f: s0+x(f), lambda f: ecke(f)*z(f), .014, .010, .10); G = in_metern([o for o in bpy.data.objects if o.parent is None and o.type != 'LIGHT'], (0, 0, HOCH))
     h, e, Mo = karim(t, (-.315, .245), 42); gesichtslicht(e, .8); Z = (-.05, 0, HOCH+.96); Mo.look(h, Z, 0, head=.8); Mo.emotion(h, 'freundlich', 0, 1.2); Mo.emotion(h, 'geschockt', k, 1.1, blend=5); Mo.emotion(h, 'strahlt', sch, 1.5, blend=6); Mo.emotion(h, 'geschockt', g+4, 1.4, blend=4)
-    kamera([(1, *NAH), (sch-7, (-.228, -.188, 1.612), (-.070, .004, 1.488)), (sch+7, *KAM), (t.N, *KAM2)], LK)
+    kamera([(1, *NAH), (sch-7, (-.219, -.196, 1.612), (-.061, -.004, 1.484)), (sch+7, *KAM), (t.N, *KAM2)], LK)
 def nein(t, f1):    # pixel face shakes its head: (y, z, lid, mouth width, mouth tilt)
     def g(f):
         q = max(0, 1-abs(f-f1)/9) if f > f1 else 1; return .34*math.sin((f-1)*.75)*q, 0, .12 if f in (f1+11, f1+12) else (.8 if f < f1+6 else 1), 1.1 if f < f1+8 else 1.25, 0
