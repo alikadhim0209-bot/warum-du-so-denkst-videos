@@ -1,7 +1,7 @@
-// Kapitel 14 - Repariert (Do 10:00 Schulhof, 16:05 Bushaltestelle, abends Flur und Kueche; Fr Fruehstueck). Fahrten: e9_schulhof t_boden, t_banknah, t_bank; e9_bushalt prof, hinten; e7_flur reihe; flur n1; kueche e2k1, e2k3, e2k7, e2k8.
+// Kapitel 14 - Repariert (Do 10:00 Schulhof, 16:05 Bushaltestelle, abends Flur und Kueche; Fr Fruehstueck). Fahrten: e9_schulhof t_aboden, t_banknah, t_bank; e9_bushalt prof, hinten; e7_flur reihe; flur n1; kueche e2k1, e2k3, e2k7, e2k8.
 // Bank und Bushaltestelle sind die Bilder aus 01 und 07, nur ohne Wiebke: gleiche Fahrt, DU auf H.PL.HO.DU / H.PL.BU.DU, der Platz davor bleibt leer.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 14), { Z, F, PL } = H, C = require('./_teil_c')(H), { P, shape, line, rr, ell, poly, smooth, kf, rnd } = T, EMO = require('../../engine/rig').EMO, D = Math.PI / 180;
+  const H = require('./_h')(S, T, 14), { Z, F, PL } = H, C = require('./_teil_c')(H), TA = require('./_teil_a')(H, T), { P, shape, line, rr, ell, poly, smooth, kf, rnd } = T, EMO = require('../../engine/rig').EMO, D = Math.PI / 180;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, u) => a + (b - a) * u;
   EMO.zu14 = { eyes: 'squint', brow: [8, 20], mouth: 'wavy' };
   const HAUT = require('../cast.js').du.skin;
@@ -19,14 +19,17 @@ module.exports = (S, T) => {
     H.inwelt(k, [e(-w / 2, -h / 2), e(w / 2, -h / 2), e(-w / 2, h / 2)], w, h, c => { c.scale(s / 400, s / 400); c.translate(200, 68); c.save(); c.globalAlpha = .28; c.fillStyle = '#5a2a14'; c.beginPath(); c.ellipse(-18, 12, 150, 13, 0, 0, 7); c.fill(); c.restore(); c.rotate(-90 * D); c.translate(0, 60); P.draw(c, 'e9_kratzer', { schild: 0 }, 0); c.translate(0, -60); c.rotate(90 * D); line(c, [[-10, 6], [30, 30]], 4); c.save(); c.translate(66, 38); shape(c, poly([[-44, 0], [-28, -24], [46, -24], [46, 24], [-28, 24]]), '#fffdf4', { lw: 6, shW: 7 }); H.tx(c, '3 €', 10, 1, 38, '#e2483d'); c.restore(); }, { spiel: .03 }); };
 
   // Ballabdruck auf DUs RUECKEN (der Schalter ballfleck in cast.js malt ihn auf die Brust)
-  const FLECK = { ruecken: (c, r) => { const x = 14, y = 6, R = 50, f5 = (a, b, q, d) => poly([0, 1, 2, 3, 4].map(j => [a + Math.sin(j * 72 * D + d) * q, b - Math.cos(j * 72 * D + d) * q])); r.shape(c, r.ell(x, y, R), '#12695f', { lw: 0, sh: false }); r.shape(c, f5(x, y, 17, 0), '#2fb3a4', { lw: 0, sh: false }); for (let j = 0; j < 5; j++) { const a = j * 72 * D; r.line(c, [[x + Math.sin(a) * 17, y - Math.cos(a) * 17], [x + Math.sin(a) * 33, y - Math.cos(a) * 33]], 5, '#2fb3a4'); r.shape(c, f5(x + Math.sin(a) * 40, y - Math.cos(a) * 40, 9, a), '#2fb3a4', { lw: 0, sh: false }); } } };
+  const G = D;
+  const BALLFLECK = (c, q) => { const f = '#13695f', d = '#083f3b', y0 = 6, R0 = 58, p5 = (x, y, r, w) => q.poly([0, 1, 2, 3, 4].map(j => [x + Math.sin(j * 72 * G + w) * r, y - Math.cos(j * 72 * G + w) * r])), o = { lw: 0, sh: false };
+    q.shape(c, q.ell(0, y0, R0, R0), f, o); q.shape(c, p5(0, y0, R0 * .34, 0), d, o); for (let j = 0; j < 5; j++) { const a = j * 72 * G, x = Math.sin(a), y = -Math.cos(a); q.line(c, [[x * R0 * .34, y0 + y * R0 * .34], [x * R0 * .64, y0 + y * R0 * .64]], 6, d); q.shape(c, p5(x * R0 * .78, y0 + y * R0 * .78, R0 * .2, a), d, o); }
+    q.line(c, [[14, y0 + 50], [14, y0 + 84]], 8, f); q.shape(c, q.ell(14, y0 + 88, 7, 10), f, o); };
+  const FLECK = { ruecken: BALLFLECK }, SPRITZ = (c, q) => { BALLFLECK(c, q); for (let i = 0; i < 26; i++) q.shape(c, q.ell(-74 + rnd(i + 3) * 148, 66 + rnd(i + 8) * 52, 6 + rnd(i + 12) * 9, 5 + rnd(i + 6) * 7, rnd(i) * 3), '#7a5230', { lw: 0, sh: false }); };   // Spritzer: untere Haelfte des Rueckens
   const hofuhr = (k, h) => H.zeiger(k, 'uhr', h, 0, .34);
   // ---------- Schulhof ----------
-  // 1 Der Schatten steht tadellos da und macht einen Satz nach vorn. DU steht hier links von der Bank, sonst laege er auf der Sitzflaeche; Licht etwas steiler als die Kulisse, dann bleibt der Umriss lesbar
-  const BO = [-.58, -.62, 0], SATZ = { legs: 'jump', arms: { L: F(.25, -.25, .9, 'open'), R: F(.25, .1, .9, 'open') } };
-  const STEH = { L: [.42, .72, 'open'], R: [.42, .72, 'open'] };
-  Z(1, 'HO.t_boden', k => { const s = Math.min(.55, k.d * .34); k.sfx('swish', s, .2); const d = H.du(k, BO, -20, { look: [.5, .6], pitch: .3, noblink: true });
-    H.schatten(k, d, { uhr: '10:00', uhrab: .1, sonne: [.96, .1, -.76], karte: false, legs: [[0, 'stand'], [s, SATZ.legs], [s + .75, 'stand']], arms: [[0, STEH], [s, SATZ.arms], [s + .75, STEH]], lean: [[0, 0], [s, 0], [s + .15, 24], [s + .6, 24], [s + .8, 0]], dy: [[0, 0], [s, 0], [s + .22, -110, 'out'], [s + .6, 0, 'in']] }); }, { weg: .5, mood: 'gemuetlich' });
+  // 1 Der Schatten holt schon aus und macht einen Satz nach vorn, DU steht nur da. Platz, Licht und Schild wie auf dem Hof in 01 (Teil A)
+  const SATZ = { arms: { L: F(.25, -.25, .9, 'open'), R: F(.25, .1, .9, 'open') } }, HOLT = { L: F(.5, .1, -.95, 'open'), R: F(.5, -.3, -.95, 'open') }, WEITARM = { L: F(.3, -.55, .85, 'open'), R: F(.3, .05, 1, 'open') };
+  Z(1, 'HO.t_aboden', k => { const s = Math.min(.5, k.d * .3), l = s + .5; k.sfx('swish', s, .2); const d = H.du(k, TA.HOF.DU, 60, { look: [.4, .6], pitch: .3, noblink: true });
+    TA.hof(k, d, { uhr: ['10:00', .1], uhrbei: [.5, -3.7, 0], dreh: 80, extra: TA.lang(1.5, 1.6), legs: [[0, 'lunge'], [s, 'run'], [l, 'lunge']], freq: .01, arms: [[0, HOLT], [s, WEITARM], [l + .1, SATZ.arms]], lean: [[0, 20], [s, 20], [s + .15, 26], [l, 26], [l + .3, 10]], dy: [[0, 0], [s, 0], [s + .22, -120, 'out'], [l, 0, 'in']] }); }, { weg: [.2, .5, 'lin'], mood: 'gemuetlich' });
   // 2 Daumen hoch, DU huepft einmal nach
   const HO = PL.HO.DU.welt;
   Z([1, 'Wackelkontakt'], 'HO.t_banknah', k => { const h = k.d * .55; k.sfx('hop', h, .25); hofuhr(k, 9); H.du(k, HO, -130, { emo: [[0, 'smile'], [.5, 'smug']], arms: { L: RUHE, R: F(.12, .16, .6, 'thumb') }, look: [[0, .1, .5], [h, 0, .1]], pitch: .15, noblink: true, dy: [[0, 0], [h, 0], [h + .16, -60, 'out'], [h + .34, 0, 'in']] }); }, { weg: .5 });
@@ -43,28 +46,31 @@ module.exports = (S, T) => {
     if (da) H.ball(k, [.5, .42, 1.0], [-.9, -.1, .115], p, p + .55, { bogen: .25, schatten: 1 }); }, { weg: [.35, .6, 'lin'] });
 
   // ---------- Bushaltestelle ----------
-  const NASS = { ...FLECK, spritzer: 1 };
+  const ruhig = (k, d) => H.schatten(k, d, { sonne: /prof/.test(k.shot.opt.fahrt) ? [.9, -.03, -.58] : [-.5, .75, -.6], karte: false, dreh: 20, legs: 'stand', arms: { L: [.42, .75, 'open'], R: [.42, .75, 'open'] } });   // tadellos da, ohne Wackler; in prof auf den freien Gehweg gedreht, sonst liegt er unter dem Bildrand
+  const NASS = { ruecken: SPRITZ };
   const tropfen = (k, d, n = 9) => k.draw(c => { for (let i = 0; i < n; i++) { const u = (k.t * 1.5 + rnd(i)) % 1, x = d.head[0] + (rnd(i + 4) - .5) * d.r * 2.6, y = d.head[1] + d.r * (.2 + rnd(i + 8) * 2.4) + u * u * d.ppm * .5; c.save(); c.globalAlpha = 1 - u; c.beginPath(); c.ellipse(x, y, d.ppm * .009, d.ppm * .018, 0, 0, 7); c.fillStyle = i % 3 ? '#8a6238' : '#a98253'; c.fill(); c.restore(); } });
-  Z([3, 'Bushaltestelle'], 'BU.prof', k => { k.sfx('engine', .1, .3); H.du(k, PL.BU.DU, -90, { noblink: true, look: [[0, 0, .55], [k.d * .6, 0, .55], [k.d * .75, .3, .1]], pitch: .2, extra: FLECK });
-    k.prop('e9c_lasterfront', { welt: [[0, 19, -2.7, -.12], [k.d, 5.2, -2.7, -.12, 'lin']], breit: 1 }); }, { weg: [0, .4, 'lin'] });
-  Z([3, 'Laster'], 'BU.hinten', k => { k.sfx('horn', 0, .12); const t0 = .22; H.du(k, PL.BU.DU, -90, { emo: [[0, 'neutral'], [t0 + .1, 'zu14']], look: [0, .4], noblink: true, extra: FLECK }); H.pfuetze(k, t0, { hoehe: 1.15 });
-    k.prop('e9_laster', { welt: [[0, 2.6, -2.6, -.12], [.42, -6.5, -2.6, -.12, 'lin']], blick: 180, fahr: 1 }); }, { off: .2, weg: .5 });
-  Z([3, 'sehr'], 'BU.prof', k => { k.sfx('drip', .1, .3); k.sfx('flap', .25, .3); const sch = k.t > .15 && k.t < .7 ? Math.sin(k.t * 46) : 0; const d = H.du(k, PL.BU.DU, -128, { emo: [[0, 'zu14'], [.6, 'deadpan']], arms: { L: [.34, .72, 'open'], R: [.34, .72, 'open'] }, rot: sch * 4, look: [sch * .5, .3], pitch: .15, noblink: true, extra: NASS }); k.draw(c => { for (const [x, y, r] of [[.1, -.1, .09], [-.42, .34, .12], [.5, .45, .1], [-.2, .62, .07], [.32, .1, .055], [-.55, -.15, .07]]) { c.beginPath(); c.ellipse(d.head[0] + x * d.r, d.head[1] + y * d.r, r * d.r, r * d.r * .8, x, 0, 7); c.fillStyle = '#8a6238'; c.fill(); } }); tropfen(k, d, 14); k.sfx('drip', .8, .3); }, { weg: .5, cam: [960, 560, 1.12] });
+  Z([3, 'Bushaltestelle'], 'BU.prof', k => { k.sfx('engine', .1, .3); ruhig(k, H.du(k, PL.BU.DU, -90, { noblink: true, look: [[0, 0, .55], [k.d * .6, 0, .55], [k.d * .75, .3, .1]], pitch: .2, extra: FLECK }));
+    k.prop('e9c_lasterfront', { welt: [[0, 19, -2.7, -.12], [k.d, 5.2, -2.7, -.12, 'lin']], breit: 1, schlag: 0, weit: 1.6, gross: 3.8 }); }, { weg: [0, .4, 'lin'] });
+  Z([3, 'Laster'], 'BU.hinten', k => { k.sfx('horn', 0, .12); const t0 = .22; ruhig(k, H.du(k, PL.BU.DU, [[0, -90], [.34, 40]], { emo: [[0, 'neutral'], [t0 + .1, 'zu14']], look: [0, .4], noblink: true, extra: k.wt < t0 + .4 ? FLECK : NASS })); H.pfuetze(k, t0, { hoehe: 1.15 });
+    k.prop('e9_laster', { welt: [[0, 2.6, -2.6, -.12], [.42, -6.5, -2.6, -.12, 'lin']], blick: 180, fahr: 1, schlag: 0, weit: 4.2, gross: 3.8 }); }, { off: .2, weg: .5 });
+  Z([3, 'sehr'], 'BU.prof', k => { k.sfx('drip', .1, .3); k.sfx('flap', .25, .3); const sch = k.t > .15 && k.t < .7 ? Math.sin(k.t * 46) : 0; const d = H.du(k, PL.BU.DU, -8, { kopf: -58, emo: [[0, 'zu14'], [.6, 'deadpan']], arms: { L: [.34, .72, 'open'], R: [.34, .72, 'open'] }, rot: sch * 4, look: [sch * .5, .3], pitch: .15, noblink: true, extra: NASS }); k.draw(c => { for (const [x, y, r] of [[-.42, .3, .06], [-.2, .5, .05]]) { c.beginPath(); c.ellipse(d.head[0] + x * d.r, d.head[1] + y * d.r, r * d.r, r * d.r * .8, x, 0, 7); c.fillStyle = '#8a6238'; c.fill(); } }); ruhig(k, d); tropfen(k, d, 14); k.sfx('drip', .8, .3); }, { weg: .5, cam: [960, 560, 1.12] });
 
   // ---------- Flur ----------
   const JH = [-.92, 1.18, 1.6], PH = [-.33, 1.18, 1.6], haengt = (k, n, p, o = {}) => k.prop(n, { welt: [p[0], p[1], 0], hoch: p[2], tiefe: -.15, s: 1.08, unten: 1, gross: 1, schatten: 0, wand: [.03, .02, .35], ...o });
+  const haken = k => k.prop('e9c_haken', { welt: [PH[0], PH[1] + .02, 0], hoch: PH[2] + .02, schatten: 0, unten: .3, gross: .5 });
   // 9 Der Pulli kommt an den Haken neben Wiebkes Jacke
-  Z(4, 'FL.reihe', k => { const h = k.w('Jacke') - .2, an = k.wt >= h; k.sfx('click', h, .3); haengt(k, 'e9c_jacke', JH);
+  Z(4, 'FL.reihe', k => { const h = k.w('Jacke') - .2, an = k.wt >= h; k.sfx('click', h, .3); haken(k); haengt(k, 'e9c_jacke', JH);
     if (an) haengt(k, 'e9c_pulli', PH, { rot: [[h, 7], [h + .2, -4], [h + .4, 2], [h + .6, 0]] });
     const d = H.du(k, [[0, 1.05, .5], [h - .15, .22, .72]], [[0, 170], [h - .2, 170], [h, 140], [h + .4, 140], [h + 1, 200]], { extra: HEMD, arms: [[0, { L: F(.05, .3, .75), R: F(.05, .3, .75) }], [h - .5, { L: F(.05, -.35, .85), R: F(.05, -.35, .85) }], [h + .25, 'down']], look: [0, 0], pitch: 0 });
     if (!an) H.an(k, d, 'R', 'e9c_pulli', { liegt: 1, dx: 0, dy: -30 }); }, { weg: [.36, .46, 'lin'] });
   // 10, 11 Beide Ruecken nah: gleicher Fleck, gleiche Spritzer (Ausschnitt gross, Hintergrund darf weich sein)
-  const beide = k => { haengt(k, 'e9c_jacke', JH); haengt(k, 'e9c_pulli', PH); };
+  P.reg('e9c_haken', c => { shape(c, rr(-20, -34, 40, 66, 9), '#b5703a', { lw: 7, shW: 8 }); shape(c, ell(0, -10, 13), '#e0b04a', { lw: 6, sh: false }); });
+  const beide = k => { haken(k); haengt(k, 'e9c_jacke', JH); haengt(k, 'e9c_pulli', PH); };
   Z([4, 'runder'], 'FL.reihe', beide, { weg: .42, cam: [[0, 700, 440, 2.0], [3, 700, 440, 2.12, 'lin']] });
-  Z([4, 'Auf'], 'FL.reihe', beide, { weg: .42, cam: [[0, 700, 520, 2.8], [1.2, 700, 520, 2.86, 'lin']] });
+  Z([4, 'Auf'], 'FL.reihe', beide, { off: -.45, weg: .42, cam: [[0, 700, 520, 2.8], [1.2, 700, 520, 2.86, 'lin']] });
   // 12 Riecht daran
-  Z(5, 'FL.n1', k => { const e = k.le(5); k.prop('e9c_jacke', { welt: [-.75, 1.18, 0], hoch: 1.6, tiefe: -.15, unten: 1, gross: 1, schatten: 0 }); const d = H.du(k, [-.1, .15], -80, { extra: HEMD, talk: true, emo: 'confused', arms: [[0, { L: F(-.12, .34, .7), R: F(-.12, .34, .7) }], [e + .1, { L: F(-.12, .04, .72), R: F(-.12, .04, .72) }]], look: [[0, .1, .5], [k.d * .4, .1, .5], [k.d * .6, .3, 0]], pitch: [[0, .2], [e, .1], [e + .4, .32]] });
-    k.draw(c => { const x = (d.handL[0] + d.handR[0]) / 2, y = (d.handL[1] + d.handR[1]) / 2, z = d.ppm / 400 * .95; c.save(); c.translate(x, y); c.scale(z, z); P.draw(c, 'e9c_pulli', { liegt: 1 }, 0); c.restore(); for (const h of [d.handL, d.handR]) { c.beginPath(); c.arc(h[0], h[1], d.ppm * .035, 0, 7); c.fillStyle = HAUT; c.fill(); c.lineWidth = 5; c.strokeStyle = T.INK; c.stroke(); } }); }, { weg: [.2, .5, 'lin'] });
+  Z(5, 'FL.n1', k => { const e = k.le(5), v = Math.max(.25, k.l(5) - .3); k.sfx('swish', .05, .08); haken(k); k.prop('e9c_jacke', { welt: [-.75, 1.18, 0], hoch: 1.6, tiefe: -.15, unten: 1, gross: 1, schatten: 0 }); const d = H.du(k, [-.1, .15], -80, { extra: HEMD, talk: true, emo: 'confused', arms: [[0, { L: F(-.14, -.42, .66), R: F(-.14, -.42, .66) }], [v, { L: F(-.12, .34, .7), R: F(-.12, .34, .7) }]], look: [[0, .1, .5], [k.d * .4, .1, .5], [k.d * .6, .3, 0]], pitch: [[0, .2], [e, .1], [e + .4, .32]] });
+    k.draw(c => { const x = (d.handL[0] + d.handR[0]) / 2, y = (d.handL[1] + d.handR[1]) / 2, z = d.ppm / 400 * .95; c.save(); c.translate(x, y); c.scale(z, z); P.draw(c, 'e9c_pulli', { liegt: 1 }, 0); c.restore(); for (const h of [d.handL, d.handR]) { c.beginPath(); c.arc(h[0], h[1], d.ppm * .035, 0, 7); c.fillStyle = HAUT; c.fill(); c.lineWidth = 5; c.strokeStyle = T.INK; c.stroke(); } }); }, { off: -.55, weg: [.2, .5, 'lin'] });
 
   // ---------- Kueche ----------
   // Tisch: Rueckenkratzer erst vorn in der Mitte (KV), dann an Wiebkes Platz (KW); Teller, Eieruhr, Marmelade nur am Freitag
@@ -76,16 +82,18 @@ module.exports = (S, T) => {
   const MARM = [2.33, .27], EI = [1.55, .54], fruehstueck = (k, kalt, ohne) => { teller(k, kalt); kratzerflach(k, KW, -36, KG); if (!ohne) k.prop('e9c_marmelade', { welt: [...MARM, TZ], s: .62, schatten: 0 }); k.prop('e9_eieruhr', { welt: [...EI, TZ + .045], s2: 1.2, rest: 0, schatten: 0 }); };
   // 13 Der Rueckenkratzer, 3 Euro
   Z(6, 'KU.e2k8', k => { kratzerflach(k, KV, -36, .72); }, { weg: .5, mood: 'ruhig', cam: [[0, 1000, 640, 1.06], [3.2, 1000, 660, 1.16, 'lin']] });
-  // 14 Auf Wiebkes Platz geschoben, geradegerueckt, dann in der Luft vorgemacht
-  Z([6, 'Drei'], 'KU.e2k1', k => { const u = T.EASE.io(cl((k.wt - .15) / .7)), r = k.wt > 1.05 && k.wt < 1.3 ? Math.sin((k.wt - 1.05) / .25 * Math.PI) * 6 : 0; k.sfx('swish', .2, .12);
-    kratzerflach(k, [lerp(1.86, 2.16, u), lerp(.24, .2, u)], -14 * (1 - u) + r, .72);
-    const AB = F(.02, .52, .8, 'open'), K1 = F(.0, .06, .95, 'open'), K2 = F(.0, .38, .9, 'open'), L = RUHE, k0 = 1.6;
-    H.du(k, [2.56, .06], [[0, 180], [k0 - .2, 180], [k0 + .3, 200]], { extra: HEMD, noblink: true, emo: [[0, 'neutral'], [k0, 'smile'], [k0 + 1.0, 'smug']], look: [[0, .1, .6], [k0 - .2, .1, .6], [k0 + .1, .1, 0]], pitch: [[0, .25], [k0 - .2, .25], [k0 + .2, 0]], arms: [[0, { L, R: AB }], [k0, { L, R: K1 }], [k0 + .45, { L, R: K2 }], [k0 + .9, { L, R: K1 }], [k0 + 1.35, { L, R: K2 }], [k0 + 1.8, 'hips']] }); }, { weg: [0, .55, 'lin'] });
+  // 14 Auf Wiebkes Platz geschoben, geradegerueckt, dann in die Hand genommen und ueber die Schulter vorgemacht
+  Z([6, 'Drei'], 'KU.e2k1', k => { const u = T.EASE.io(cl((k.wt - .15) / .75)), n = 1.45, da = k.wt < n, w = k.wt > 1.0 && k.wt < 1.3 ? Math.sin((k.wt - 1.0) / .3 * Math.PI) * 6 : 0; k.sfx('swish', .2, .12);
+    if (da) kratzerflach(k, [lerp(1.78, 2.12, u), .14], -8 + w, .72);
+    const L = RUHE, AB = v => ({ L, R: F(.02, .02, v, 'open') }), O1 = { L, R: F(.3, -.42, -.12) }, O2 = { L, R: F(.3, -.16, -.2) }, q = n + .55;
+    H.du(k, [2.52, .02], [[0, 180], [n, 180], [n + .5, 206]], { extra: HEMD, noblink: true, emo: [[0, 'neutral'], [n + .3, 'smile'], [q + .7, 'smug']], look: [[0, .1, .6], [n, .1, .6], [n + .3, .1, .05]], pitch: [[0, .25], [n, .25], [n + .3, 0]], hold: da ? undefined : { R: H.halt('du', 'e9_kratzer', { schild: 0, rot: [[n, 0], [n + .4, 140, 'io'], [q + .4, 156], [q + .8, 138], [q + 1.2, 156], [q + 1.6, 138]] }) },
+      arms: k.wt < n - .1 ? AB(lerp(.98, .62, u)) : [[0, AB(.62)], [n, { L, R: F(.05, .1, .7) }], [n + .1, O1], [q + .4, O2], [q + .8, O1], [q + 1.2, O2], [q + 1.6, O1]] }); }, { weg: [0, .55, 'lin'], cam: [1060, 560, 1.12] });
   // 15 Freitag. Der Kratzer liegt unberuehrt neben dem Teller
+  const stuhlschatten = (k, wo = [.9, .3, 0], so = [-1, 0, -.58]) => H.schatten(k, wo, { sonne: so, karte: false, dreh: 12, legs: 'wide', arms: { L: [.5, .7, 'open'], R: [.5, .7, 'open'] } });
   const uhrKU = k => k.prop('e9c_wanduhr', { welt: [1.89, 2.42, 2.47], s: .56, schatten: 0 });
-  Z(7, 'KU.e2k7', k => { uhrKU(k); for (let i = 0; i < 4; i++) k.sfx('tick', .15 + i * .5, .2); H.sitz(k, 'wiebke', PL.KU.WIEBKE, { noblink: true, look: [[0, 0, .3], [k.d - .5, 0, .3], [k.d - .2, .2, .6]] }); fruehstueck(k, 0); H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(.0, .3, .7) }, toast: 1 }); }, { weg: [0, .4, 'lin'], cam: [1060, 520, 1.15] });
+  Z(7, 'KU.e2k7', k => { uhrKU(k); for (let i = 0; i < 4; i++) k.sfx('tick', .15 + i * .5, .2); H.sitz(k, 'wiebke', PL.KU.WIEBKE, { noblink: true, look: [[0, 0, .3], [k.d - 1.1, 0, .3], [k.d - .8, .35, .75]] }); stuhlschatten(k, [.7, .32, 0], [-1, .3, -.8]); fruehstueck(k, 0); H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(.0, .3, .7) }, toast: 1 }); }, { weg: [0, .4, 'lin'] });
   // 16 Neben DUs Stuhl: der Schatten, ganz ruhig
-  Z([7, 'guckt'], 'KU.e2k3', k => { const d = H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(0, .22, .7) }, toast: 1 }); H.schatten(k, [.9, .3, 0], { sonne: [-1, 0, -.58], karte: false, dreh: 12, legs: 'wide', arms: { L: [.5, .7, 'open'], R: [.5, .7, 'open'] } }); fruehstueck(k, .4); H.schulter(k, 'wiebke', 1, { look: [-.4, .5], weit: .85 }); }, { weg: .5 });
+  Z([7, 'guckt'], 'KU.e2k3', k => { const d = H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(0, .22, .7) }, toast: 1 }); stuhlschatten(k); fruehstueck(k, .4); H.schulter(k, 'wiebke', 1, { look: [-.4, .5], dist: 1.12, weit: .66 }); }, { weg: .5 });
   // 17 Der Toast wird kalt. DU greift daran vorbei zur Marmelade
   Z([7, 'bis'], 'KU.e2k8', k => { const e = k.le(7), kalt = cl(k.wt / Math.max(.6, e)), g = .15, x = kf([[0, 0], [g, 0], [g + .45, 1, 'out'], [g + .65, 1], [g + 1.15, 0, 'in']], k.wt), hat = k.wt > g + .55; fruehstueck(k, kalt, hat); if (x < .01) return;
     const m = k.p3(MARM[0], MARM[1], TZ + .07), X = lerp(-260, m.x - 60, x), Y = lerp(1000, m.y + 8, x), w = Math.atan2(-420, 900), z = m.ppm / 400 * .62;

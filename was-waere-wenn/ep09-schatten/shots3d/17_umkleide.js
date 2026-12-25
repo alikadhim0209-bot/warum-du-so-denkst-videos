@@ -2,9 +2,9 @@
 // Zwillinge d_/h_ (gleiche Kamera): DU und Ente kommen immer aus raum(), also stehen sie im Dunkeln und im Hellen auf den Zentimeter gleich.
 // DU hat hier keinen Schatten (um 15:12 ist Wolke), an den Kacheln liegt nur der der Ente. Uhr: 48, ab Z10 34.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 17), { Z, A, PL, F } = H, { P, shape, line, ell, smooth, INK } = T;
+  const H = require('./_h')(S, T, 17), C = require('./_teil_c')(H), { Z, A, PL, F } = H, { P, shape, line, ell, smooth, INK } = T;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), es = u => { u = cl(u); return u * u * (3 - 2 * u); }, D = Math.PI / 180;
-  const RAND = { licht: [.022, .026, '#c3d6ff', .8] };                    // schmaler heller Rand im Dunkeln
+  const RAND = { licht: [.015, .018, '#c3d6ff', .8] }, RANDE = { licht: [.006, .008, '#c3d6ff', .8] };                    // schmaler heller Rand im Dunkeln
   const DU0 = [-.1, 1.05, 0], ENTE0 = [1.4, 1.1, .45], EB = -75, SITZ = H.sitzhoehe('du', .45);
   const KNIE = { L: F(-.02, .74, .5, 'relax'), R: F(-.02, .74, .5, 'relax') }, STEIF = { L: [.14, .9, 'fist', 0, 'front', undefined, .12], R: [.14, .9, 'fist', 0, 'front', undefined, .12] };
 
@@ -12,16 +12,19 @@ module.exports = (S, T) => {
 
   // ---------- Requisiten ----------
   // Sitzende Ente, deren Schwanz wackelt (die Grundfigur wackelt nur als Ganzes): Schwanz groesser darueber, dann der Rumpf noch einmal davor. wag -1..1; augenzu, weil `zu` in k.prop schon die Blickrichtung ist
-  P.reg('e9c_wackelente', (c, o, t) => { const w = o.dreh * D, q = Math.abs(Math.sin(w)), m = Math.sin(w) < 0 ? -1 : 1, z = Math.cos(w), rx = 37 + 16 * q, by = -34; o = { ...o, zu: o.augenzu }; P.draw(c, 'e9_ente', o, t); if (!o.wag) return;
-    c.save(); c.translate(-m * q * rx * .72, by - 10); c.rotate(o.wag * .5); shape(c, smooth([[m * 14, 14], [-m * 24, 8], [-m * 46, -22], [-m * 27, -20], [-m * 24, -40], [m * 2, -22]]), '#fffaf0', { lw: 7, shW: 8 }); c.restore();
+  P.reg('e9c_wackelente', (c, o, t) => { const w = o.dreh * D, q = Math.abs(Math.sin(w)), m = Math.sin(w) < 0 ? -1 : 1, rx = 37 + 16 * q, by = -34; o = { ...o, zu: o.augenzu }; if (!o.wag) return P.draw(c, 'e9_ente', o, t);
+    c.save(); c.beginPath(); c.rect(-300, -300, 600, 600); { const a = -m * rx * .5, b = -m * 130; c.rect(Math.min(a, b), by - 44, Math.abs(b - a), 56); } c.clip('evenodd'); P.draw(c, 'e9_ente', o, t); c.restore();   // ohne den festen Schwanz
+    c.save(); c.translate(-m * rx * .7, by - 10); c.rotate(o.wag * .42); shape(c, smooth([[m * 16, 14], [-m * 12, 9], [-m * 31, -8], [-m * 41, -31], [-m * 25, -30], [-m * 4, -19], [m * 14, -14]]), '#fffaf0', { lw: 7, shW: 8 }); line(c, [[-m * 14, -8], [-m * 28, -21]], 4, '#d9cdbd'); c.restore();
     c.save(); c.beginPath(); smooth([[-rx * .7 - 3, by - 29], [0, by - 38], [rx * .7 + 3, by - 29], [rx + 4, by], [rx * .72 + 3, by + 33], [0, by + 39], [-rx * .72 - 3, by + 33], [-rx - 4, by]])(c); c.clip(); P.draw(c, 'e9_ente', o, t); c.restore(); });
 
   // ---------- Wiederkehrendes ----------
+  // Papas Luftballons am Zaun: Farben und Groesse wie C.zaunballons, dessen erste zwei (x -16.75, -16.3) aber in der Zaunluecke in der Luft und vor den Gesichtern haengen. Hier haengen die zwei am linken Zaunstueck
+  const ballons = k => [-18.18, -17.74, -14.45, -14.0, -13.55, -13.1, -12.65, -12.2, -11.75, -11.3].map((x, i) => ({ x, i, z: k.p3(x, 8.4, 1.3).z })).sort((a, b) => b.z - a.z).forEach(({ x, i }) => k.prop('e9_ballon', { welt: [x, 8.36, 1.27], f: C.BALLONF[(i * 5) % 6], faden: 70 + (i % 3) * 22, s: 1.25, kontakt: 0 }));
   const uhr = (k, v = 48) => H.uhr(k, v);
   const ente = (k, hell, o = {}) => { const { welt = ENTE0, blick = EB, wirft, ...q } = o, sitzt = welt === ENTE0, w = { mode: sitzt ? 'sitzt' : undefined, ...q };
     // Lampe tief und von rechts, damit der Umriss frei zwischen DU und Ente auf den Kacheln liegt und nicht hinter ihr verschwindet
     if (hell && (sitzt || wirft)) k.prop('e9_ente', { welt, blick, mode: sitzt ? 'sitzt' : 'steht', dreh: undefined, dick: .02, umriss: { rgb: [58, 22, 34], kraft: .5, kante: 2.6, lampe: [1.87, .0, .62], karte: false, nur: true } });
-    return w.wag !== undefined ? k.prop('e9c_wackelente', { welt, blick, breit: .13, dick: .1, ...w, ...(hell ? {} : RAND) }) : H.ente(k, welt, blick, { ...(w.mode ? w : { ...q }), ...(hell ? {} : RAND) }); };
+    return w.wag !== undefined ? k.prop('e9c_wackelente', { welt, blick, breit: .13, dick: .1, ...w, ...(hell ? {} : RANDE) }) : H.ente(k, welt, blick, { ...(w.mode ? w : { ...q }), ...(hell ? {} : RANDE) }); };
   const du = (k, hell, o = {}) => H.du(k, o.welt || DU0, o.blick === undefined ? -90 : o.blick, { seat: SITZ, legs: 'sit', arms: KNIE, talk: false, noblink: true, ...(o.legs === 'walk' || o.legs === 'stand' ? {} : { tiefe: -.3 }), ...o, welt: undefined, blick: undefined, ...(hell ? {} : RAND) });
   const raum = (k, hell, d = {}, e = {}) => { const a = ente(k, hell, e), b = du(k, hell, d); uhr(k); return { ente: a, du: b }; };
   // Melder: rotes Laempchen blitzt, drei Boegen laufen von ihm zu dem, was sich bewegt
@@ -41,11 +44,11 @@ module.exports = (S, T) => {
       for (let j = 0; j < 4; j++) { const u = (T.rnd(i * 9 + j) + t * .05) % 1; c.globalAlpha = .9; c.beginPath(); c.arc(A0.x + (B0.x - A0.x) * u + Math.sin(t + j) * 4, A0.y + (B0.y - A0.y) * u, 2.4, 0, 7); c.fillStyle = '#fff6cf'; c.fill(); } });
     const h = p(...HELL); c.globalAlpha = 1; const g = c.createRadialGradient(0, 0, 2, 0, 0, .2 * h.ppm); g.addColorStop(0, 'rgba(255,244,190,1)'); g.addColorStop(.6, 'rgba(255,236,150,.8)'); g.addColorStop(1, 'rgba(255,236,150,0)'); c.translate(h.x, h.y); c.scale(1, .42); c.fillStyle = g; c.beginPath(); c.arc(0, 0, .2 * h.ppm, 0, 7); c.fill(); c.restore(); });
 
-  // 1 DU rennt hinterm Zaun auf die Umkleide zu, die Ente hinterher. Kirchturm 14:12, dann uebernimmt die grosse Uhr
-  Z(1, 'FW.kabine', k => { const d = k.d, v = .42, e = d * .68;
+  // 1 DU rennt hinterm Zaun auf die Umkleide zu und ist beim Schnitt noch im Lauf; die Ente huepft hinterher, bei jedem Satz sieht man sie ueber den Latten. Kirchturm 14:12, dann uebernimmt die grosse Uhr
+  Z(1, 'FW.kabine', k => { const d = k.d, e = d + .12, v = .3, W = 2.9 / 4.35; ballons(k);
     turm(k, 14, 12, .97, -1, .2); H.uhr(k, 48, { ein: 1, t0: d * .42 }); k.sfx('tick', .3, .15); k.sfx('tick', .8, .12); for (let i = 0; i < 7; i++) k.sfx('step', .1 + i * .32, .12);
-    H.du(k, [[0, -12.9, 9.55, 'lin'], [e * .8, -15.0, 9.75, 'lin'], [e, -15.35, 10.25, 'lin']], [[0, 176], [e * .72, 172], [e, 120]], { legs: [[0, 'run'], [e, 'stand']], arms: [[0, 'run'], [e, { L: F(.02, .4, .8), R: [.18, .93, 'relax'] }]], emo: 'determined', look: [0, 0], pitch: 0, talk: false });
-    H.ente(k, [[0, -12.0, 9.4, 'lin'], [v + e, -15.75, 9.5, 'lin'], [v + e + .25, -15.85, 9.75, 'lin']], [[0, 176], [v + e, 172], [v + e + .2, 95]]); }, { weg: [0, .7, 'lin'], mood: 'schleich' });
+    H.du(k, [[0, -13.3, 9.05, 'lin'], [e * W, -16.2, 9.05, 'lin'], [e, -15.7, 10.3, 'lin']], [[0, 178], [e * W - .2, 178], [e * W + .2, 80]], { legs: 'run', arms: 'run', emo: 'determined', look: [0, 0], pitch: 0, talk: false });
+    const t = k.wt, P0 = .46, hin = t < P0 * Math.floor((v + e * W * .9) / P0), s = hin ? Math.abs(Math.sin(Math.PI * t / P0)) : 0; H.ente(k, [[0, -12.75, 9.0, 'lin'], [v + e * W, -16.2, 9.0, 'lin'], [v + e, -15.75, 10.2, 'lin']], [[0, 178], [v + e * W - .1, 178], [v + e * W + .2, 80]], { hoch: .95 * s, ...(s > .25 ? { mode: 'fluegel' } : {}) }); }, { weg: [0, .7, 'lin'], mood: 'schleich' });
   // 2 Dunkel. DU schluepft herein, setzt sich. Die Ente huepft daneben
   Z([1, 'freiwillig'], 'UM.d_tot', k => { const g = Math.min(1.35, k.d * .5), e = g + .15; k.sfx('door', .02, .35); k.sfx('door', .7, .2);
     k.draw(c => { const u = cl(1 - (k.t - .25) / .5); if (u <= 0) return; const p = [k.p3(-2.55, -.2, .01), k.p3(-.2, .5, .01), k.p3(-.2, 1.0, .01), k.p3(-2.55, .1, .01)]; c.save(); c.globalAlpha *= .5 * u; c.filter = 'blur(14px)'; c.fillStyle = '#ffe2a6'; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.fill(); c.filter = 'none'; c.restore(); });
@@ -70,7 +73,7 @@ module.exports = (S, T) => {
   Z(5, 'UM.d_ente', k => { k.sfx('click', 0, .45); raum(k, 0, { emo: 'deadpan', look: [[0, .9, .1], [.9, 0, .1]], pitch: 0, noblink: false }, {}); }, { weg: .5, cam: NAHENTE, mood: 'keine' });
   // 11 Etwas holt Luft, DUs Augen gehen nach rechts, die Ente niest, der Melder sieht es
   Z(6, 'UM.d_du', k => { const n = k.d - .42; k.sfx('gasp', .12, .1); k.sfx('quack', n, .2); raum(k, 0, { emo: 'deadpan', look: [[.12, 0, .1], [.42, .95, .05]], pitch: 0 }, { rot: [[0, 0], [n - .06, -15, 'io'], [n + .05, 17, 'in'], [n + .3, 0, 'out']], schnabel: [[0, 0], [n - .1, .5], [n + .1, 1], [n + .3, 0]], augenzu: k.t > n - .2, wag: 0 });
-    const u = k.t - n; if (u > 0) feder(k, 0, { hoch: .72 + .6 * es(u / .4), welt: [1.32 - .22 * es(u / .4), .95, 0], ...RAND }); melder(k, n + .02, [1.4, 1.1, .8], { dauer: .34 }); }, { weg: .5 });
+    const u = k.t - n; if (u > 0) feder(k, 0, { hoch: .98 + .28 * es(u / .4), welt: [1.12 - .02 * es(u / .4), .95, 0], ...RAND }); melder(k, n + .02, [1.4, 1.1, .8], { dauer: .34 }); }, { weg: .5 });
   // 12 Hell. Eine Feder schwebt
   Z([6, 'Hell'], 'UM.h_ente', k => { k.sfx('click', 0, .5); k.sfx('whoosh', .1, .08); raum(k, 1, { emo: 'deadpan', look: [.95, .05], pitch: 0 }, {}); feder(k, .5 + k.t * .65); }, { weg: .5, cam: NAHENTE });
   // 13 Entscheidung gefallen
@@ -86,24 +89,24 @@ module.exports = (S, T) => {
   Z(8, 'FW.haus', k => { turm(k, 14, 24, .94, 1, .35); uhr(k); H.leute(k, 5, 3, { x: [-5.2, -3.9], y: [-4.4, .6], blick: -20, abstand: 1.3 }); H.leute(k, 8, 3, { x: [3.9, 5.6], y: [-4.6, -1.0], blick: 200, abstand: 1.3 });
     H.gang(k, 'du', [1.15, -4.3], [.55, -1.35], 0, k.d * .95, { emo: 'neutral', talk: false, look: [0, 0], pitch: 0 }); H.ente(k, [[0, 1.0, -5.35, 'lin'], [k.d, .75, -2.25, 'lin']], 95); }, { weg: [0, .7, 'lin'], mood: 'neugierig' });
   // 17 Tuer offen: Sonnenfinger aus allen Schluesselloechern
-  Z([8, 'elf'], 'FW.tuerauf', k => { finger(k); uhr(k); H.ente(k, [[0, -1.0, -1.45, 'lin'], [k.d * .42, -.35, -.95, 'lin']], [[0, 40], [k.d * .42, 40], [k.d * .42 + .3, 60]]); }, { weg: [0, .55, 'lin'] });
+  Z([8, 'elf'], 'FW.tuerauf', k => { finger(k); uhr(k); H.ente(k, [[0, -1.0, -1.45, 'lin'], [k.d * .42, -.35, -.95, 'lin']], [[0, 40], [k.d * .42, 40], [k.d * .42 + .3, 60]]); }, { weg: [.3, .8, 'lin'], cam: [820, 610, 1.2] });
   // 18 DU haelt die Nase hinein: zu hell
-  Z([8, 'Dir'], 'FW.tuerauf', k => { finger(k); uhr(k); H.ente(k, [-.35, -.95], 60); H.du(k, [.62, -.34, 0], [[0, 152], [.15, 152], [.45, 160]], { emo: [[0, 'curious'], [.4, 'strain']], lean: [[0, 4], [.35, 20], [k.d - .35, 20], [k.d, 6]], kopf: [[0, 0], [.55, 0], [.68, -16], [.82, 14], [.96, -12], [1.1, 0]], look: [0, 0], pitch: 0, talk: false, legs: 'stand' }); }, { weg: .55, cam: [1000, 510, 1.15] });
+  Z([8, 'Dir'], 'FW.tuerauf', k => { finger(k); uhr(k); H.ente(k, [-.35, -.95], 60); H.du(k, [.3, -.34, 0], [[0, 152], [.15, 152], [.45, 162]], { emo: [[0, 'curious'], [.4, 'strain']], lean: [[0, 4], [.35, 20], [k.d - .35, 20], [k.d, 6]], kopf: [[0, 0], [.55, 0], [.68, -16], [.82, 14], [.96, -12], [1.1, 0]], look: [0, 0], pitch: 0, talk: false, legs: 'stand' }); }, { weg: .55, cam: [1000, 520, 1.12] });
   // 19 Die Ente geht hinein, dreht sich, setzt sich in den Lichtpunkt
   Z([8, 'Für'], 'FW.tuerauf', k => { finger(k); const a = k.d * .5; uhr(k); k.sfx('flap', a, .15); H.ente(k, [[0, -.2, -.75, .4, 'lin'], [a * .3, -.05, -.5, .05, 'lin'], [a, ...HELL, 'lin']], [[0, 70], [a, 82], [a + .5, 440 - 90], [a + .55, 350]], { mode: k.t < a + .5 ? 'geht' : 'sitzt' });
     H.du(k, [.9, -.34, 0], 158, { emo: 'smug', look: [0, .3], pitch: .1, talk: false }); }, { weg: [.55, .9, 'lin'] });
   // 20 DU spricht durchs Schluesselloch
   const VOR = [.68, -.32, 0];
-  Z(9, 'FW.tuer', k => { uhr(k); H.du(k, VOR, 158, { emo: 'smile', lean: 24, arms: { L: [.18, .93, 'relax'], R: F(-.1, .1, .75, 'palm') }, look: [0, .2], pitch: .1 }); }, { weg: [0, .4, 'lin'], cam: [1080, 560, 1.15] });
-  // 21 DU zieht die Tuer zu, ruettelt daran, zufrieden. Die Uhr laeuft auf 14:26
-  Z(10, 'FW.tuer', k => { const r = k.t > .45 && k.t < 1.35 ? Math.sin((k.t - .45) * 21) : 0; k.sfx('door', .12, .3); k.sfx('click', .5, .4); k.sfx('click', .95, .25); uhr(k, [[0, 48], [.2, 48], [Math.min(1.3, k.d * .6), 34]]);
-    H.du(k, [.56, -.32, 0], [[0, 164], [k.d * .62, 164], [k.d * .62 + .5, 200]], { emo: [[0, 'neutral'], [1.45, 'smug']], arms: [[0, { L: [.18, .93, 'relax'], R: F(.05, .34 + r * .03, .9 + r * .05) }], [1.45, 'down']], lean: 6 + r * 1.2, look: [0, .2], pitch: .1, talk: false }); }, { weg: [.4, 1, 'lin'] });
+  Z(9, 'FW.tuer', k => { uhr(k); H.du(k, VOR, 158, { emo: 'smile', lean: 24, arms: { L: [.18, .93, 'relax'], R: F(-.1, .1, .75, 'palm') }, look: [0, .2], pitch: .1 }); }, { weg: [.8, 1, 'lin'], cam: [1120, 490, 1.2] });
+  // 21 Von weitem: DU zieht die Tuer zu, ruettelt daran, zufrieden. Die Uhr laeuft auf 14:26
+  Z(10, 'FW.haus', k => { turm(k, 14, 26, .94, 1, .35); H.leute(k, 8, 3, { x: [3.9, 5.6], y: [-4.6, -1.0], blick: 200, abstand: 1.3 }); const r = k.t > .45 && k.t < 1.35 ? Math.sin((k.t - .45) * 21) : 0; k.sfx('door', .12, .3); k.sfx('click', .5, .4); k.sfx('click', .95, .25); uhr(k, [[0, 48], [.2, 48], [Math.min(1.3, k.d * .6), 34]]);
+    H.du(k, [.56, -.32, 0], [[0, 164], [k.d * .62, 164], [k.d * .62 + .5, 200]], { emo: [[0, 'neutral'], [1.45, 'smug']], arms: [[0, { L: [.18, .93, 'relax'], R: F(.05, .34 + r * .03, .9 + r * .05) }], [1.45, 'down']], lean: 6 + r * 1.2, look: [0, .2], pitch: .1, talk: false }); }, { weg: [.6, .95, 'lin'], cam: [860, 480, 1.2] });
   // 22 Brandt schliesst die Umkleide ab
-  const BR = [-14.7, 10.3];
-  Z([10, 'Drüben'], 'FW.kabine', k => { const s = k.w('ab') - .35; uhr(k, 34); k.sfx('click', Math.max(.4, s), .5); A(k, 'brandt', BR, 176, { emo: 'happy', talk: false, look: [0, .3], pitch: .1, arms: { L: [.18, .93, 'relax'], R: F(.02, .3, .92) }, lean: [[0, 3], [s + .4, 3], [s + .52, -1], [s + .64, 3]], hold: { R: H.halt('brandt', 'e9_fahrradschluessel', { rot: [[0, 90], [s, 90], [s + .25, 180]], s: 2.4 }) } }); }, { weg: [.5, .9, 'lin'] });
+  const BR = [-14.7, 10.3], BRZU = [-14.67, 10.35];
+  Z([10, 'Drüben'], 'FW.kabine', k => { ballons(k); const s = k.w('ab') - .35; uhr(k, 34); k.sfx('click', Math.max(.4, s), .5); A(k, 'brandt', BRZU, 176, { emo: 'happy', talk: false, look: [0, .3], pitch: .1, arms: { L: [.18, .93, 'relax'], R: F(.02, .1, .92) }, lean: [[0, 3], [s + .4, 3], [s + .52, -1], [s + .64, 3]], hold: { R: H.halt('brandt', 'e9_fahrradschluessel', { rot: [[0, 90], [s, 90], [s + .25, 180]], s: 2.4 }) } }); }, { weg: [.5, .9, 'lin'] });
   // 23 und die Schule gleich mit
-  Z([10, 'Schule'], 'FW.kabine', k => { uhr(k, 34); k.sfx('metal', .15, .15); A(k, 'brandt', BR, [[0, 176], [.5, 222]], { emo: 'happy', talk: false, arms: [[0, { L: [.18, .93, 'relax'], R: F(.02, .42, .72) }], [.1, { L: [.18, .93, 'relax'], R: [.5, -.35, 'grip', 0, 'front', undefined, .4] }]], hold: { R: H.halt('brandt', 'e9_schluesselbund', { s: 1.7 }) } }); }, { weg: .5, cam: [1000, 500, 1.15] });
+  Z([10, 'Schule'], 'FW.kabine', k => { ballons(k); uhr(k, 34); k.sfx('metal', .15, .15); A(k, 'brandt', BR, [[0, 176], [.5, 222]], { emo: 'happy', talk: false, arms: [[0, { L: [.18, .93, 'relax'], R: F(.02, .42, .72) }], [.1, { L: [.18, .93, 'relax'], R: [.5, -.35, 'grip', 0, 'front', undefined, .4] }]], hold: { R: H.halt('brandt', 'e9_schluesselbund', { s: 1.7 }) } }); }, { weg: .5, cam: [1000, 500, 1.15] });
   // 24 Brandt, bester Laune. Davor zwei, die gerade hineinwollten
-  Z(11, 'FW.kabine', k => { uhr(k, 34); A(k, 'brandt', BR, 222, { emo: 'happy', noblink: true, arms: [[0, { L: [.18, .93, 'relax'], R: [.5, -.35, 'grip', 0, 'front', undefined, .4] }], [1.0, 'hips']] });
-    A(k, 'kind1', [-17.25, 10.25], 5, { emo: 'deadpan', talk: false }); A(k, 'mit3', [-16.75, 9.6], 18, { emo: 'deadpan', talk: false, kopf: [[0, 0], [1.7, 0], [2.3, -72]], look: [[0, 0, 0], [2.2, 0, .2]] }); }, { weg: .62 });
+  Z(11, 'FW.kabine', k => { ballons(k); uhr(k, 34); A(k, 'brandt', BR, 222, { emo: 'happy', noblink: true, hold: [[0, { R: H.halt('brandt', 'e9_schluesselbund', { s: 1.7 }) }], [1.05, null]], arms: [[0, { L: [.18, .93, 'relax'], R: [.5, -.35, 'grip', 0, 'front', undefined, .4] }], [1.0, 'hips']] });
+    A(k, 'kind1', [-17.38, 10.35], 5, { emo: 'deadpan', talk: false }); A(k, 'mit3', [-16.75, 9.6], 18, { emo: 'deadpan', talk: false, kopf: [[0, 0], [1.7, 0], [2.3, -72]], look: [[0, 0, 0], [2.2, 0, .2]] }); }, { weg: .62 });
 };

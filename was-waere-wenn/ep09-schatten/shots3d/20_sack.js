@@ -44,7 +44,7 @@ module.exports = (S, T) => {
     const j = jule(k, { welt: [-6.75, 3.15], blick: 165, talk: true, emo: 'determined', look: [0, .1], arms: HOCH, lean: k.kf([[0, 3], [.35, 0], [.7, 3], [1.05, 0], [1.4, 2]]) }); sackhaengt(k, j, { l: 330 });
   }, { weg: [0, .5, 'lin'] });
   // 4 sie klopft darauf
-  Z([2, 'Im'], 'FW.gegenwiese', k => {
+  Z([2, 'Im'], 'FW.gegenwiese', k => { C.zaunballons(k);
     const a = .35, L = F(.22, .3, .66), kl = v => ({ L, R: F(-.12, .42, v, 'open') }); k.sfx('flap', a + .18, .25); k.sfx('flap', a + .7, .2);
     du(k, { emo: 'neutral', blick: -95, look: [.3, .4], arms: 'down' });
     const j = jule(k, { blick: 42, talk: true, emo: 'confused', look: [.3, .1], arms: [[0, kl(.5)], [a + .18, kl(.8)], [a + .44, kl(.5)], [a + .7, kl(.8)], [a + 1, kl(.55)]] }); sackeinhand(k, j);
@@ -53,9 +53,9 @@ module.exports = (S, T) => {
   // 5 DU guckt sie wirklich an und fragt ernst
   Z(3, 'FW.wiesenah', k => { C.stangenwiebke(k); du(k, { talk: true, blick: -118, emo: 'neutral', look: [.35, .05], pitch: 0, arms: 'down' }); }, { weg: [.4, .8, 'lin'] });
   // 6 Jule, sofort und ehrlich
-  Z(4, 'FW.gegenwiese', k => { du(k, { blick: -95, emo: 'neutral', look: [.3, .2], pitch: 0 }); const j = jule(k, { blick: 38, talk: true, emo: 'deadpan', look: [.25, .05], arms: { L: F(.22, .3, .66), R: RUHE }, noblink: true }); sackeinhand(k, j); }, { weg: .5, cam: [900, 520, 1.15] });
+  Z(4, 'FW.gegenwiese', k => { C.zaunballons(k); du(k, { blick: -95, emo: 'neutral', look: [.3, .2], pitch: 0 }); const j = jule(k, { blick: 38, talk: true, emo: 'deadpan', look: [.25, .05], arms: { L: F(.22, .3, .66), R: RUHE }, noblink: true }); sackeinhand(k, j); }, { weg: .5, cam: [900, 520, 1.15] });
   // 7 und haelt den Sack auf
-  Z(5, 'FW.gegenwiese', k => {
+  Z(5, 'FW.gegenwiese', k => { C.zaunballons(k);
     du(k, { blick: -95, emo: 'neutral', look: [.4, .6] }); k.prop('e9_sack', { welt: [-6.72, 2.82, .4], schlag: 0, breit: .22 });
     jule(k, { blick: 52, welt: [-6.6, 2.25], talk: true, emo: 'smile', look: [.3, .3], lean: 16, arms: { L: F(.1, .62, .72), R: F(-.05, .62, .8) } });
   }, { weg: [.4, .7, 'lin'] });
@@ -66,14 +66,14 @@ module.exports = (S, T) => {
   }, { weg: [.2, .6, 'lin'] });
   // 9 ein Huepfer: Einrasten. Der dritte Strich geht aus
   Z([6, 'hüpfst'], 'FW.wiese', k => {
-    const h = (t, z) => [[0, ...JULE, .4], [t, ...JULE, .4], [t + .17, ...JULE, .4 + z, 'out'], [t + .36, ...JULE, .4, 'in']], t0 = .3; k.sfx('hop', .16, .3); C.stangenwiebke(k);
+    const h = (t, z) => [[0, ...JULE, .4], [t, ...JULE, .4], [t + .17, ...JULE, .4 + z, 'out'], [t + .36, ...JULE, .4, 'in']], t0 = .2; k.sfx('hop', .16, .3); C.stangenwiebke(k);
     const d = du(k, { ...KART, emo: 'neutral', look: [0, .3], pitch: .1, dy: [[0, 0], [.15, 0], [.33, -74, 'out'], [.52, 0, 'in']], noblink: true }); H.einrasten(k, d, t0 + .06);
-    jule(k, { welt: h(.24, .17), emo: 'happy', look: [-.2, .3], arms: 'down', noblink: true }); uhr(k, k.t < t0 + .24 ? 3 : 2);
+    jule(k, { welt: h(.24, .17), emo: 'happy', look: [-.2, .3], arms: 'down', noblink: true }); uhr(k, k.t < .52 ? 3 : 2);
   }, { weg: .5, cam: [900, 560, 1.12] });
   // 10 DU guckt an sich runter
   Z(7, 'FW.wiesenah', k => { C.stangenwiebke(k); du(k, { ...KART, blick: -122, talk: true, emo: 'surprised', look: [0, .7], pitch: [[0, .15], [.15, .15], [.45, .38]], noblink: true }); }, { mood: 'keine', weg: [.5, .75, 'lin'] });
   // 11 Kartoffel. Halten
-  Z(8, 'FW.gegenwiese', k => { du(k, { ...KART, blick: -95, emo: 'deadpan', look: [.3, .3], pitch: .1, noblink: true }); jule(k, { blick: 38, talk: true, emo: 'deadpan', look: [.25, .15], arms: 'down', noblink: true }); }, { weg: .5, cam: [900, 520, 1.15] });
+  Z(8, 'FW.gegenwiese', k => { C.zaunballons(k); du(k, { ...KART, blick: -95, emo: 'deadpan', look: [.3, .3], pitch: .1, noblink: true }); jule(k, { blick: 38, talk: true, emo: 'deadpan', look: [.25, .15], arms: 'down', noblink: true }); }, { weg: .5, cam: [900, 520, 1.15] });
 
   // ---------- Papa ----------
   const PAPA = [-1.3, -9.15];
@@ -94,7 +94,7 @@ module.exports = (S, T) => {
 
   // ---------- die Entscheidung ----------
   // 15 beide drehen langsam den Kopf zum Haeuschen
-  Z(10, 'FW.gegenwiese', k => {
+  Z(10, 'FW.gegenwiese', k => { C.zaunballons(k);
     const t = .05; du(k, { ...KART, blick: -95, emo: [[0, 'neutral'], [t + 1.1, 'worried']], look: [.1, .1], pitch: 0, kopf: [[0, 0], [.2, 0], [t + 1, 58, 'io']], noblink: true });
     jule(k, { blick: 42, emo: [[0, 'neutral'], [t + 1.2, 'worried']], look: [0, .05], arms: 'down', kopf: [[0, 0], [.45, 0], [t + 1.2, -46, 'io']], noblink: true });
   }, { mood: 'keine', weg: .5 });
@@ -107,9 +107,9 @@ module.exports = (S, T) => {
   // 19 bis 21 Erinnerung an die Schattenbilder von zwei Uhr: gleiche Wiese am Zaun wie in 15, etwas ausgeblichen und mit weichem hellem Rand
   const rand = k => k.screen(c => { const g = c.createRadialGradient(960, 560, 520, 960, 560, 1180); g.addColorStop(0, 'rgba(255,246,222,0)'); g.addColorStop(1, 'rgba(255,246,222,.85)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });
   const erinnern = (at, was, o = {}, z = {}) => Z(at, 'FW.rasen', k => { C.zukunft(k, C.rasendu(k), was, typeof o === 'function' ? o(k) : o); rand(k); }, { weg: .5, ...z });
-  Z([11, 'Rennen'], 'FW.rasen', k => { const b = k.w('Bücken'), d = C.rasendu(k); if (k.t < b) C.zukunft(k, d, 'rennt'); else C.zukunft(k, d, 'bueckt', { t0: b + .02, dauer: .35 }); rand(k); }, { weg: .5 });
-  erinnern([11, 'Umdrehen'], 'dreht', { t0: .15, dauer: .7 }, { cam: [960, 540, 1.15] });
-  erinnern([11, 'nichts'], 'weg', { t0: .15 });
+  Z([11, 'Rennen'], 'FW.rasen', k => { const b = k.w('Bücken'), d = C.rasendu(k); if (k.t < b) C.zukunft(k, d, 'rennt'); else C.zukunft(k, d, 'bueckt', { t0: b + .02, dauer: .35 }); rand(k); }, { weg: .5, cam: C.RASENCAM });
+  erinnern([11, 'Umdrehen'], 'dreht', { t0: .15, dauer: .7 }, { cam: C.RASENNAH });
+  erinnern([11, 'nichts'], 'weg', { t0: .15 }, { cam: C.RASENCAM });
   // 23 die Finger schliessen sich um den Sackrand
   Z(12, 'FW.wiesenah', k => { C.stangenwiebke(k);
     const t = .35, g = h => ({ L: [...KART.arms.L.slice(0, 2), h, ...KART.arms.L.slice(3)], R: [...KART.arms.R.slice(0, 2), h, ...KART.arms.R.slice(3)] });
