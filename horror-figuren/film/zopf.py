@@ -29,12 +29,15 @@ FOLGE = [
   ('erz', 9, 0.45),   # Am Freitag sitzen die Zöpfe wieder perfekt.
   ('STILL2', 0, 0.0),   # Kamera an den Zoepfen herunter
   ('erz', 10, 0.1),   # Nur diesmal vorn.
-  ('GESICHT', 0, 0.15),   # Spiegel wird hell, das zweite Gesicht summt
+  ('GESICHT', 0, 0.15),   # Spiegel wird hell, die Kamera faehrt nah heran
+  ('wesen', 0, 0.0),   # Ab heute bin ich das Gesicht.
+  ('wesen', 1, 0.62),   # Und du bist der Hinterkopf.   (zurueck auf das zugeflochtene Gesicht)
   ('ZURUECK', 0, 0.0),   # Kamera zurueck auf das erste Bild
 ]
-EXTRA = {'FLICHT': 1.1, 'SUMMT': 1.0, 'LEER': .5, 'STILL': 1.1, 'SCHAU': 2.0, 'SCHWARZ': .5, 'STILL2': 1.1, 'GESICHT': 3.4, 'ZURUECK': 1.5}
-FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "stimme": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "frau": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "mareike": "highpass=f=300,lowpass=f=3400"}
-NACH = 2.8
+EXTRA = {'FLICHT': 1.1, 'SUMMT': 1.0, 'LEER': .5, 'STILL': 1.1, 'SCHAU': 2.0, 'SCHWARZ': .5, 'STILL2': 1.1, 'GESICHT': 1.75, 'ZURUECK': .9}
+FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "stimme": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "frau": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "mareike": "highpass=f=300,lowpass=f=3400", "wesen": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
+NACH = 3.0
+DATEI = {'wesen': 'stimmeschluss'}
 PRAE = 'zopf-'
 TEMPO = 1.0
 LAUT = {}

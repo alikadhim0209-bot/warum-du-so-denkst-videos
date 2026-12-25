@@ -39,6 +39,7 @@ for k, z in Z.items():
     if z['wer'] == 'mareike': r0 = np.sqrt((x**2).mean()); x = np.tanh(filt(x, 340, 3600, 3)*2)/2; x *= r0/np.sqrt((x**2).mean() + 1e-12); p, n, g = -.10, .10, .95
     if z['wer'] == 'frau': p, n = .03, .12
     if z['wer'] == 'stimme': n = .16
+    if z['wer'] == 'wesen': n, p = .18, (.12 if k == 'W0' else 0)
     if k == 'S3': p, n = .22, .10          # dicht hinter dem Ohr
     if k == 'S4': x = filt(x, None, 6500); p, n = .10, .20   # durch das Haar
     leg(st, z['a'] - .04, x, g, p, n)
@@ -56,7 +57,7 @@ x = K('wasser_schiesst_1', 0, C['z2'] - C['dusche'] + .02, lo=250, hi=7000, ein=
 G(C['oben'] + .25, K('atem_frau', 0, 1.3, lo=200, hi=5000, aus=.5), .05, 0, .06)
 G(C['flur'] + .10, K('stoff', .3, .9, aus=.25), .15); G(C['flur'] + .32, schritt('schritt_holz_1'), .12); G(C['flur'] + .60, schritt('schritt_holz_3'), .14, .1); G(C['flur'] + 1.25, K('diele_knarrt', 0, .9, aus=.5), .05, .3)
 G(C['bett'] + .02, K('stoff', 1.6, 2.4, aus=.4), .09, -.1); G(S['LICHTAUS'] - spitze('lichtschalter_2'), K('lichtschalter_2'), .13, .2)
-G(C['nacht'], K('kassettentaste_2', 0, .5, lo=300, hi=4000, aus=.2), .08); G(C['sitz'] + .05, K('stoff', 0, 1.0, lo=350, hi=3200, aus=.4), .10); G(C['nah'] - .5, K('stoff', 2.0, 2.7, lo=350, hi=3200, aus=.3), .05)
+G(C['nacht'], K('kassettentaste_2', 0, .5, lo=300, hi=4000, aus=.2), .08); G(C['nah'] - .12, K('kassettentaste_2', 0, .4, lo=300, hi=4000, aus=.2), .07); G(C['sitz'] + .05, K('stoff', 0, 1.0, lo=350, hi=3200, aus=.4), .10); G(C['nah'] - .5, K('stoff', 2.0, 2.7, lo=350, hi=3200, aus=.3), .05)
 G(S['DRUCK'] - .01, K('lichtschalter_4', 0, .08, lo=700, hi=6000, aus=.04), .08, .05, .02)
 G(C['dreht'] + .06, K('stoff', .3, .9, aus=.25), .15); G(C['dreht'] + .30, schritt('schritt_stein_1'), .10, -.1); G(C['dreht'] + .66, schritt('schritt_stein_3'), .11, .1); G(C['leer'] + .05, K('diele_knarrt', 0, .8, aus=.5), .035, .3)
 x = K('neonroehre', 0, None, lo=90, hi=5000); L = int((C['still'] - C['bad'])*SR); x = np.tile(x, L//len(x) + 1)[:L]; G(C['bad'], raute(x, .04, .25), .040, 0, .1)
@@ -75,13 +76,16 @@ b0 = S['BLICK']; G(b0 - .02, K('schreck', aus=.6), .40, 0, .2); G(b0, K('schlag_
 # Freitag: sie atmet unter dem Haar, dann zieht der Mund das Haar ein
 G(E('E9') - .15, K('stoff', 0, 1.1, lo=150, hi=2600, ein=.2, aus=.6), .045); G(E('E9') + .22, K('atem_frau', 0, 1.3, lo=150, hi=1900, ein=.1, aus=.5, tempo=.95), .10, 0, .06)
 G(S['SOG'][0] - .06, K('atem_frau', 0, 1.35, lo=180, hi=3400, ein=.05, aus=.35, tempo=1.15), .20, 0, .06); G(S['SOG'][0] + .10, K('stoff', 1.0, 1.7, lo=500, hi=5000, aus=.3), .05)
+# Das Wesen spricht aus dem Spiegel; danach schwenkt der Blick zurueck, sie ruft stumm unter dem Haar
+G(A('W0') - .10, K('wassertropfen_2', 0, .5, aus=.3, tempo=.55), .10, .1, .1); G(A('W1') - .55, K('stoff', .3, .9, lo=200, aus=.3), .07); G(A('W1') - .10, K('schlag_tief', 0, 1.9, hi=700, aus=1.2), .14)
+G(E('W1') - .05, K('atem_frau', 0, 1.3, lo=150, hi=1300, ein=.08, aus=.5, tempo=1.1), .17, 0, .06); G(E('W1') + .10, K('stoff', 1.0, 1.7, lo=300, hi=3200, aus=.4), .045)
 G(C['fr'] + .05, K('stoff', 0, .6, aus=.3), .04); G(C['karte'] + .05, K('schlag_tief', 0, 1.9, hi=500, aus=1.2), .07)
 # Summen: erst aus dem Handy, nach dem Ausschalten laeuft dieselbe Melodie nah am Ohr weiter, wandert hinter sie und bricht ab
 hs = K('mama_summen'); hs = hs/np.sqrt((hs**2).mean())*.1; a, b = C['nah'] + .35, C['leer'] + .30; n = int((b - a)*SR); x = np.tile(hs, n//len(hs) + 1)[:n].copy(); t = a + np.arange(n)/SR
-fern = filt(x, 420, 3000)*1.1; nah = filt(x, 130, 7000); u = np.clip((t - S['DRUCK'] - .10)/.5, 0, 1); g = np.interp(t, [a, a + 1.2, C['lacht'] - .1, C['lacht'], C['anruf'], C['video'], C['mund1'], S['DRUCK'], S['DRUCK'] + .1, C['summt'], C['dreht'], b - .05, b], [0, .20, .24, .06, .34, .42, .16, .20, .02, .46, .62, .72, 0])
+fern = filt(x, 420, 3000)*1.1; nah = filt(x, 130, 7000); u = np.clip((t - S['DRUCK'] - .10)/.5, 0, 1); g = np.interp(t, [a, a + 1.2, C['lacht'] - .1, C['lacht'], C['anruf'], C['video'], C['mund1'], S['DRUCK'], S['DRUCK'] + .1, S['DRUCK'] + .7, C['schwarz'], C['summt'], C['dreht'], b - .05, b], [0, .20, .24, .06, .34, .42, .16, .20, .02, .20, .24, .46, .62, .72, 0])
 y = (fern*(1 - u) + nah*u)*g; pan = np.interp(t, [C['summt'], C['hinter'], C['dreht'], C['dreht'] + .5, C['leer']], [0, .35, .5, -.6, .55])
 hm = np.zeros((N, 2), F4); i = int(a*SR); hm[i:i + n, 0] = y*np.sqrt((1 - pan)/2)*1.414; hm[i:i + n, 1] = y*np.sqrt((1 + pan)/2)*1.414
-a, b = C['hell'] + .55, P['dauer'] - .15; n = int((b - a)*SR); x = np.resize(hs, n); t = a + np.arange(n)/SR; y = filt(x, 130, 5200)*np.interp(t, [a, a + 1.3, C['zurueck'], C['karte'], b], [0, .34, .40, .16, 0]); i = int(a*SR)
+a, b = C['hell'] + .55, P['dauer'] - .15; n = int((b - a)*SR); x = np.resize(hs, n); t = a + np.arange(n)/SR; y = filt(x, 130, 5200)*np.interp(t, [a, a + 1.2, A('W0'), E('W0'), A('W1'), E('W1'), C['karte'], b], [0, .30, .26, .16, .10, .10, .16, 0]); i = int(a*SR)
 for c, h in enumerate(H): hm[i:i + n, c] += y + (oaconvolve(y, h)[:n]*.2)
 # ---------------------------------------------------------------- Musik des Nutzers
 ST = {k: next(os.path.join(ND, f) for f in sorted(os.listdir(ND)) if f.startswith(v)) for k, v in dict(doppel='Doppelg', unten='The_Sound_From', steigt='Suspense_Sound', jagd='Horror_Chase').items()}

@@ -2,16 +2,16 @@
 Aufruf: python3 plan.py <build-ordner> [hawaii|kasse]   -> plan.json, stimme.wav (trocken), stimme_*.wav"""
 import json, sys, os, subprocess, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); B = sys.argv[1]; os.makedirs(B, exist_ok=True); SR = 48000; FPS = 24
-sys.path.insert(0, H); BUCH = __import__(sys.argv[2] if len(sys.argv) > 2 else 'hawaii'); FOLGE, EXTRA, FILTER, NACH, PRAE = BUCH.FOLGE, BUCH.EXTRA, BUCH.FILTER, getattr(BUCH, 'NACH', 4.8), getattr(BUCH, 'PRAE', ''); TEMPO = getattr(BUCH, 'TEMPO', 1.08)
+sys.path.insert(0, H); BUCH = __import__(sys.argv[2] if len(sys.argv) > 2 else 'hawaii'); FOLGE, EXTRA, FILTER, NACH, PRAE = BUCH.FOLGE, BUCH.EXTRA, BUCH.FILTER, getattr(BUCH, 'NACH', 4.8), getattr(BUCH, 'PRAE', ''); TEMPO = getattr(BUCH, 'TEMPO', 1.08); DATEI = getattr(BUCH, 'DATEI', {})   # Sprecher -> anderer Dateiname
 def zeilen(n):
-    W = json.load(open(f'{H}/stimme/{PRAE}{n}.json')); L = []; c = []
+    W = json.load(open(f'{H}/stimme/{PRAE}{DATEI.get(n, n)}.json')); L = []; c = []
     for w in W: w['start'] /= TEMPO; w['end'] /= TEMPO
     for w in W:
         if w['text'] == 'pause]':
             if c: L.append(c); c = []
         elif not (w['text'].startswith('[') or w['text'].endswith(']')): c.append(w)
     if c: L.append(c)
-    w = f'{B}/roh_{n}.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/stimme/{PRAE}{n}.mp3', '-af', f'atempo={TEMPO},' + FILTER[n], '-ar', str(SR), '-ac', '1', w], check=True); x = sf.read(w)[0]
+    w = f'{B}/roh_{n}.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/stimme/{PRAE}{DATEI.get(n, n)}.mp3', '-af', f'atempo={TEMPO},' + FILTER[n], '-ar', str(SR), '-ac', '1', w], check=True); x = sf.read(w)[0]
     k = np.convolve(x**2, np.ones(960)/960, 'same'); out = []
     for i, l in enumerate(L):   # Schnitt an der leisesten Stelle zwischen den Zeilen
         lo = L[i-1][-1]['end'] - .05 if i else 0; hi = L[i+1][0]['start'] + .02 if i+1 < len(L) else len(x)/SR

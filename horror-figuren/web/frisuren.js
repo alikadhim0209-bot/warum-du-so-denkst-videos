@@ -6,7 +6,7 @@ export const FRISUR = {
   // Alltag im Film: Wirbel nur angedeutet, keine hellen Punkte (sie wuerden den Schluss verraten)
   still: { art: 'hinten', wirbel: .78, punkte: 0, zoepfe: [1, -1].map(hinten) },
   // nachts beim Flechten: einer fertig, der andere liegt ueber der Schulter und ist unten noch offen
-  flecht: { art: 'hinten', wirbel: .78, punkte: 0, zoepfe: [{ s: 1, bahn: [[.092, -.062, -.060], [.120, -.082, -.004], [.122, -.100, .066], [.106, -.150, .135], [.092, -.205, .165], [.086, -.235, .172]], aussen: (k) => (k < .3 ? [.8, .4, -.7 + k * 3] : [.5, .25, 1]), breite: .0195, gummi: ROT, quaste: .19 }, hinten(-1)] },
+  flecht: { art: 'hinten', wirbel: .78, punkte: 0, zoepfe: [{ s: 1, bahn: [[.092, -.062, -.060], [.120, -.082, -.004], [.122, -.100, .066], [.106, -.150, .135], [.092, -.205, .165], [.086, -.235, .172]], aussen: (k) => (k < .3 ? [.8, .4, -.7 + k * 3] : [.5, .25, 1]), breite: .0195, gummi: ROT, quaste: .012 }, hinten(-1)] },
   vorn: { art: 'vorn', saat: 9, wirbel: 1, zoepfe: [1, -1].map((s) => ({ s, bahn: [[s * .088, -.055, .085], [s * .092, -.12, .110], [s * .090, -.22, .150], [s * .084, -.32, .165], [s * .082, -.40, .160]], aussen: [s * .12, .1, 1], breite: .0185, gummi: ROT, quaste: .07 })) },
   schief: { art: 'hinten', saat: 31, wirbel: 0, lose: .9, haerchen: 900, ziel: (s) => richt(s * 168, -36), raus: .008, zoepfe: [{ s: 1, bahn: [[.040, -.068, -.088], [.092, -.080, -.060], [.120, -.082, -.004], [.124, -.092, .066], [.114, -.165, .152], [.102, -.265, .192], [.092, -.355, .200]], aussen: (k) => (k < .3 ? [.8, .4, -.7 + k * 3] : [.5, .25, 1]), breite: .0195, gummi: '#3c6e7a', quaste: .06, lose: .8 }] },
   offen: { art: 'hinten', wirbel: 1, zoepfe: [], vorhang: {} },
