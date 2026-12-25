@@ -83,9 +83,12 @@ def talk(h, words, fps=24, loud=1., energy=1., offset=0.):
 def idle(h, f0, f1, seed=1, amount=1., blinks=True):
     """breathing, weight shift, small head drift, saccades, blinks between the frames.  Call it for the whole shot."""
     m = _mo(h); m.idle = [dict(f0=f0, f1=f1, seed=seed, a=amount, bl=blinks)]; _changed(h)
+GRIFF_NEU = False      # True: every attach fits the fingers to the prop.  False only because the films of 25 Dec 2026 were checked with the old grips
 def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0, 0), rot=(0, 0, 0), fingers=True):
     """Put a prop (origin = grip point, front -Y, up +Z) into the hand.  frame / until: pick up / let go (outside of that the prop stays where it stands in the scene, so hand-overs work:
-    attach(a, p, until=40); attach(b, p, frame=38)).  offset in metres along (fingers, palm normal, thumb side), rot in degrees about the prop's own axes."""
+    attach(a, p, until=40); attach(b, p, frame=38)).  offset in metres along (fingers, palm normal, thumb side), rot in degrees about the prop's own axes.
+    fingers='neu' (films from 26 Dec 2026 on: use it, or set Mo.GRIFF_NEU = True at the top of film.py) closes the fingers onto the real surface of the prop (1 mm press, thumb opposite); without `offset` the prop also moves the last millimetres / centimetres to where fingers and thumb meet, with `offset` it stays
+    where you put it.  fingers='alt' = the fixed finger shapes of before, fingers=False = fingers of the pose.  Own entries in GRIPS are used as they are.  The visible shape counts: build the prop completely, then attach."""
     kind = str(prop.get('prop', '')); mode = KIND.get(kind) or {'tasse': 'cup', 'becher': 'cup', 'phone': 'phone', 'papier': 'papier', 'karte': 'klein', 'klein': 'klein'}.get(grip, '')
     if mode == 'cup' and grip in ('tasse', 'klein'): grip = 'tasse' if kind in ('', 'tasse') else 'becher'      # no handle: the hand closes around it
     elif grip == 'klein' and mode in ('phone', 'papier'): grip = mode
@@ -111,7 +114,14 @@ def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0
         up = (f*g['up'][0]+p*g['up'][1]+a*g['up'][2]).normalized(); fr = f*g['front'][0]+p*g['front'][1]+a*g['front'][2]; fr = (fr-up*fr.dot(up)).normalized()
         if g.get('hand_x') and (-fr).cross(up).dot(p) < 0: fr = -fr                          # handle prop: its body is on the palm side for both hands
         R = Matrix(((-fr).cross(up), -fr, up)).transposed(); o = Vector(g['at']); T = c+(f*o.x+p*o.y+a*o.z)*k
-    T = T+f*off.x+p*off.y+a*off.z; M = Matrix.Translation(T) @ (R @ _eul(rot)).to_4x4(); b = h.rig.data.bones['wrist.'+hand]
+    fi = None
+    if (fingers == 'neu' or fingers is True and GRIFF_NEU) and grip in _FIT and mode not in ('box', 'folder', 'mantel'):
+        try:
+            T1 = T+f*off.x+p*off.y+a*off.z; T2, fi = _fit(h, prop, hand, grip, mode, wd, R @ _eul(rot), T1, off.length > 1e-6)
+            if (Vector(T2)-T1).length > .12: print(f'attach {prop.name}: passt nicht zum Griff {grip} (laege {(Vector(T2)-T1).length*1000:.0f} mm daneben), Finger wie frueher; Form schon fertig? sonst offset= setzen'); fi = None
+            else: T, off = Vector(T2), Vector((0, 0, 0))
+        except Exception as e: print(f'attach {prop.name}: Finger nicht angepasst ({e!r})')
+    rec['fi'] = fi; T = T+f*off.x+p*off.y+a*off.z; M = Matrix.Translation(T) @ (R @ _eul(rot)).to_4x4(); b = h.rig.data.bones['wrist.'+hand]
     bpy.context.view_layer.update(); o = bpy.data.objects.new(f'griff_{h.name}_{hand}_{prop.name}', None); o.empty_display_size = .02; (prop.users_collection or [bpy.context.scene.collection])[0].objects.link(o); o.scale = prop.matrix_basis.to_scale()
     q = o.constraints.new('CHILD_OF'); q.target = h.rig; q.subtarget = b.name; q.inverse_matrix = b.matrix_local.inverted() @ M       # helper empty in the hand; the prop copies it, so two hands can cross-fade
     con = prop.constraints.new('COPY_TRANSFORMS'); con.name = o.name; con.target = o; o['ab'] = -1e6 if frame is None else float(frame); ab = lambda c: (getattr(c, 'target', None) or {}).get('ab', -1e9); n = len(prop.constraints)-1; i = n
@@ -124,6 +134,85 @@ def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0
         if until is not None: K += ([(0, 1.)] if frame is None else [])+[(until, 1.), (until+3, 0.)]
         F.put(prop, path, 0, [x[0] for x in K], [x[1] for x in K])
     m.att.append(rec); m.lower = {}; prop['near'] = 1; _changed(h); return con
+_FIT = {'phone', 'papier', 'zeigen', 'schein', 'karte', 'klein', 'tasse', 'becher'}
+def _fit(h, prop, hand, grip, mode, wd, R, T, fest):
+    """Fingers closed onto the prop's surface: (prop origin, finger vector).  R, T = prop in the rest space of the hand.  fest = the caller moved the prop himself (offset): only the fingers adapt."""
+    import props_hand as ph; from mathutils.bvhtree import BVHTree; key = '_gr'+hand; G = getattr(h, key, None)
+    if G is None: G = ph.Griff(h, hand); setattr(h, key, G)
+    sc = prop.matrix_basis.to_scale(); M = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Diagonal((*sc, 1.)); vis = []
+    for o in [prop, *prop.children_recursive]:                                                  # props that are switched on later still count
+        if o.hide_render: vis.append(o); o.hide_render = False
+    try: bvh, V, tri = ph.flaechen(prop, M @ prop.matrix_world.inverted())
+    finally:
+        for o in vis: o.hide_render = True
+    if bvh is None: return T, None
+    g = GRIPS[grip]; b0 = _fing(g); n = np.array(R @ Vector((0, -1, 0))); n = n*(1 if n @ G.p >= 0 else -1); s = np.zeros(3); druck = .001; dick = 0.; I = None; thick = float(np.ptp(V @ n)); base = [np.array([b0[i]*b0[4+j] for j in range(3)]) for i in range(4)]; ang = {}; flach = grip in ('papier', 'zeigen', 'schein', 'karte', 'klein') and thick < .03
+    def move(d): nonlocal bvh, s; s = s+d; bvh = BVHTree.FromPolygons((V+s).tolist(), tri.tolist(), all_triangles=True)
+    if flach:                                                                                   # flat thing: fingers behind it, thumb in front
+        best = None; fig = lambda c: {i: np.array([c+3*(i-2), 1.1*c+4*(i-2), .65*c]) for i in range(2, 6)}; x0 = V[np.argsort(np.sum((V-np.array(T))**2, 1))[:200]].mean(0)
+        r1 = bvh.ray_cast(Vector(x0-n*.05), Vector(n)); r2 = bvh.ray_cast(r1[0]+Vector(n)*1e-5, Vector(n), .03) if r1[0] is not None else (None,)*4; dick = r2[3] if r2[0] is not None else 0.; druck = min(.001, .3*dick)-.0002          # skin must not come out on the other side of a sheet
+        if not fest and not (mode == 'papier' and wd >= .17):                                    # small thing: goes to the place where thumb and index finger meet
+            A_ = G.pinzette(n, dick); B_ = G.pinzette(-n, dick) if n @ G.p <= .7 else (1e9,)
+            if B_[0] < A_[0]-(8 if grip in ('schein', 'zeigen', 'papier') else 1): A_ = B_; n = -n      # thumb in front as a rule: the fingers would cover the printed side
+            _, c, I = A_; quer = n @ G.p > .7; e = G.f-n*(G.f @ n); e /= np.linalg.norm(e); z = (V-np.array(T)) @ e; lo, hi = float(z.min()), float(z.max()); mitte = lo < -.004 and abs(lo+hi) < .25*(hi-lo); w = I-np.array(T)-e*((lo+min(.030 if quer else .012, (.62 if quer else .35)*(hi-lo)) if lo > -.09 else 0.) if mitte else 0.); move(w-n*(w @ n)); q = fig(c); d = G.ruecken(bvh, n, (2,), q)
+            if d is None:                                                                        # a ring or a frame: its nearest solid part goes between the fingers
+                z = V+s-I; z -= np.outer(z @ n, n); j = int(np.sum(z**2, 1).argmin()); move(-z[j]); d = G.ruecken(bvh, n, (2,), q)
+            if d is None: return T, None
+            move(n*(d-druck)); m = (V.min(0)+V.max(0))/2+s-I; m -= n*(m @ n); e = m/np.linalg.norm(m) if np.linalg.norm(m) > .008 else e; e2 = np.cross(n, e); best = None      # e = where the thing sticks out of the hand
+            for w in sorted((a*.005*e+b*.005*e2 for a in range(-2, 15) for b in range(-12, 13)), key=lambda w: w @ w):      # smallest shift that keeps the thing out of the palm and still between the two pads
+                if any(bvh.ray_cast(Vector(I-w+x*.005-n*.02), Vector(n), .04)[0] is None for x in ((0*e,) if not np.any(w) else (e, -e, e2, -e2))): continue
+                v = Vector(w); C = lambda K: max(0., *(l-r[3] for a, l, d in K for r in (bvh.ray_cast(Vector(a)-v, d, l),) if r[0] is not None), 0.)
+                z = C(G.strahlen(2, q[2]))
+                if best is None or z < best[0]-.001: best = (z, w)
+                if z < .0015: break
+            if best is not None and np.any(best[1]): move(best[1])
+            best = (0, c, 0., q)
+        else:
+            for c in (10, 18, 26, 36, 48):
+                q = fig(c); d = G.ruecken(bvh, n, (2, 3), q)
+                if d is None or fest and abs(d) > .012: continue
+                d = 0. if fest else d-druck; z = (abs(d)/.03)**2+(c-22)**2/2500
+                if best is None or z < best[0]: best = (z, c, d, q)
+        if not fest and (best is None or best[1] > 30 and best[0] > 0):                                                            # sheet beside a small hand: bring it to the index finger first
+            q = fig(18); K = G.kette(2, q[2]); I = K[1][1]+K[1][0] @ (G.J[2][2]-G.J[2][1])*.5; r1 = bvh.find_nearest(Vector(I), .06)
+            if r1[0] is not None:
+                z = np.array(r1[0])-I; m = (V.min(0)+V.max(0))/2+s-np.array(r1[0]); m /= max(1e-6, np.linalg.norm(m)); move(-(z-n*(z @ n))-m*.012); d = G.ruecken(bvh, n, (2, 3), q); best = best if d is None else (0, 18, d-druck, q)
+        if best is None: return T, None
+        _, c, d, q = best
+        if d: move(n*d)
+        for i in range(2, 6):
+            z = np.array([1., 1.1, .6]); st = next((v for v in (0, 8, -8, 16, -16, 24, -24, 32, -32, 42, -42) if G.tief(bvh, i, q[i]+z*v).max() <= druck+.0008), None)      # nearest shape that is free, so that the fingers stay side by side
+            if st is None: ang[i] = G.schliessen(bvh, i, q[i]-np.array([16, 14, 8]), q[i]+np.array([14, 16, 8]), druck)[0]; continue
+            lo = q[i]+z*st; v = lo-z*4; w, K = G.schliessen(bvh, i, v if G.tief(bvh, i, v).max() <= 0 else lo, lo+np.array([14, 16, 8]), druck); ang[i] = w if K else lo
+    else:
+        if grip != 'tasse':                                                                     # tin, glass, phone: against the palm, never inside it
+            d = G.ruecken(bvh, G.p, (2, 3, 4, 5), np.array([-6, 0, 0]), teller=True, segs=(0,))
+            if d is not None and not fest and (d > 0 or grip == 'becher'): move(G.p*max(-.02, min(.045, d-.001)))
+        alt = None; b1 = bvh; s1 = s
+        for v in sorted((np.array(v, float)*.006 for v in ((0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1), (2, 0, 0), (-2, 0, 0), (0, 2, 0), (1, 1, 0), (0, 1, 1), (0, 1, -1), (0, 0, 2), (0, 0, -2))), key=lambda v: v @ v) if grip == 'tasse' and not fest else (np.zeros(3),):      # handle: a small way until every finger has room
+            bvh, s = b1, s1
+            if np.any(v): move(G.f*v[0]+G.p*v[1]+G.a*v[2])
+            W_ = {i: G.schliessen(bvh, i) for i in range(2, 6)}; z = max([0.]+[G.tief(bvh, i, w).max() for i, (w, K) in W_.items() if K])
+            if alt is None or z < alt[0]-.0005: alt = (z, W_, bvh, s)
+            if z < .0022: break
+        _, W_, bvh, s = alt; ang = {i: w if K else None for i, (w, K) in W_.items()}
+        ok = [i for i in ang if ang[i] is not None]
+        for i in ang:
+            if ang[i] is None: ang[i] = ang[min(ok, key=lambda j: abs(j-i))]+np.array([5, 6, 3]) if ok else base[i-2]
+    K2 = G.kette(2, ang[2]); tip = K2[2][1]+K2[2][0] @ (G.F[2]['pad']-G.J[2][2]); up = np.array(R @ Vector((0, 0, 1))); rund = grip in ('becher', 'tasse'); geg = -G.f+.4*G.p
+    D_ = lambda nah: G.daumen(bvh, b0[8:11], b0[11], druck, gegen=n if flach else geg/np.linalg.norm(geg) if rund else G.p if grip == 'phone' else None, ort=(I if I is not None else tip)+n*dick-(G.f*.012 if I is not None and n @ G.p > .7 else 0) if flach else None, hoch=up if rund else None, hoehe=float(tip @ up)-.012, flach=flach, nah=nah); t = D_(.02) or D_(.045)
+    th, ti = (t[1], t[2]) if t else (b0[8:11], b0[11])
+    if not t:                                                                                   # no place for the thumb: at least not inside the thing
+        z = sorted(((a, b, c, e) for a in range(-32, 41, 12) for b in (0, 14, 28) for c in (0, 14) for e in range(-52, 60, 12)), key=lambda z: abs(z[0]-th[0])+.5*abs(z[1]-th[1])+.5*abs(z[2]-th[2])+abs(z[3]-ti)); best = None
+        for *q_, e in [(*th, ti)]+z:
+            d = G.tief(bvh, 1, q_, e).max()
+            if best is None or d < best[0]: best = (d, q_, e)
+            if d <= max(druck, 0): break
+        th, ti = best[1:]
+    x = np.zeros(24); x[:12] = b0[:12]; x[7] = 0.; x[8:11] = th; x[11] = ti
+    for i in range(4):
+        for j in range(3): x[12+i*3+j] = ang[i+2][j]-b0[i]*b0[4+j]
+    return T+Vector(s), x
 def _bounds(ob):
     """corners of the prop around its origin (a biscuit tin counts without the biscuits beside it)"""
     if ob.type != 'MESH' or not len(ob.data.vertices): return Vector((-.03, -.03, -.03)), Vector((.03, .03, .03))
@@ -335,7 +424,7 @@ def _knee(h, P, s, pr):
 _CURL = dict(curl=(14, 20, 25, 30), joints=(1., 1.25, .8), spread=0., thumb=(8, 12, 14), thumb_in=10.)
 def _fing(a):
     a = HANDS.get(a.get('hand'), {}) | a if isinstance(a.get('hand'), str) else a
-    return np.array([*a.get('curl', _CURL['curl']), *a.get('joints', _CURL['joints']), a.get('spread', 0.), *a.get('thumb', _CURL['thumb']), a.get('thumb_in', 12.)], 'f8')
+    return np.array([*a.get('curl', _CURL['curl']), *a.get('joints', _CURL['joints']), a.get('spread', 0.), *a.get('thumb', _CURL['thumb']), a.get('thumb_in', 12.), *[0.]*12], 'f8')
 TWC = math.radians(0)                                                                                   # centre of the twist range (R side, mirrored for L)
 def _hand_rel(h, P, s, goal):
     """hand relative to the forearm for a goal: (twist about the forearm, swing) with the soft wrist limit"""
@@ -354,10 +443,10 @@ def _apply_arm(h, P, s, goal, fi, tips=None, rel=None):
     P.D[n1] = Df @ Matrix.Rotation(-ex*.55, 3, u); P.D[n2] = Df
     ax = (P.head(w)-P.head(l1)).normalized(); tw, sw = rel or tr; qt = Quaternion(ax, tw)
     P.D[l1] = Dl @ Matrix.Rotation(tw*.22, 3, ax); P.D[l2] = P.D[l1] @ Matrix.Rotation(tw*.42, 3, ax); P.D[w] = Dl @ (sw @ qt).to_matrix()
-    f, palm, across, _ = _hand_axes(h, s); c, jn, sp, th, ti = fi[:4], fi[4:7], fi[7], fi[8:11], fi[11]; F_ = _finger_axes(h, s)
+    f, palm, across, _ = _hand_axes(h, s); c, jn, sp, th, ti = fi[:4], fi[4:7], fi[7], fi[8:11], fi[11]; xt = fi[12:24] if len(fi) > 23 else [0.]*12; F_ = _finger_axes(h, s)
     for i in range(4):
         for j in range(3):
-            n = f'finger{i+2}-{j+1}{q}'; R = Matrix.Rotation(math.radians(c[i]*jn[j]+(tips[i]*(1., .6, .3)[j] if tips is not None else 0)), 3, F_[n])
+            n = f'finger{i+2}-{j+1}{q}'; R = Matrix.Rotation(math.radians(c[i]*jn[j]+xt[i*3+j]+(tips[i]*(1., .6, .3)[j] if tips is not None else 0)), 3, F_[n])
             if j == 0: R = Matrix.Rotation(math.radians(sp*(i-1.5))*(1 if s == 'R' else -1)*-1, 3, palm) @ R
             P.local[n] = R
     for j in range(3):
@@ -470,7 +559,7 @@ def _solve(h, f, sp=None, fi=0, want=None):
         ty = sum(w for i, w in Wa if pp[i]['dyn'] == 'tippt')
         if ty > .5: tips, dx = _typing(f, s); G[0].x += dx*ty; tips = tips*ty
         gw = _grip_w(m, s, f)
-        for gn, w in gw: fi_ = fi_*(1-w)+_fing(GRIPS[gn])*w
+        for gn, w in gw: fi_ = fi_*(1-w)+(gn if isinstance(gn, np.ndarray) else _fing(GRIPS[gn]))*w
         _apply_arm(h, P, s, (G[0], G[1], G[2]), fi_, tips, rl)
     P.C = {}; P._p = {}; _eyes(h, P, L); return P
 def _adapt(m, p, s, f, h):
@@ -503,12 +592,14 @@ def _carry(x, ctx, s, p, h):
 def _att_w(a, f):
     w = 1. if a['f'] is None else _ez((f-a['f']+5)/6)
     return w*(1-_ez((f-a['u'])/6)) if a['u'] is not None else w
+def _papierpose(m, f):
+    e = [e for e in m.pose if e['f'] <= max(1, f)]; return bool(e) and e[-1]['name'] in ('papier_lesen', 'papier', 'zeigt_blatt', 'zeigt_blatt_tief')          # both hands hold the sheet
 def _grip_w(m, s, f):
     o = []
     for a in m.att:
-        if a['hand'] != s or not a['fing']: continue
+        if a['hand'] != s and not (a['mode'] == 'papier' and a['w'] >= .17 and a.get('fi') is not None and _papierpose(m, f)) or not a['fing']: continue
         w = _att_w(a, f)
-        if w > 0 and a['mode'] not in ('box', 'folder'): o.append((a['grip'], w))
+        if w > 0 and a['mode'] not in ('box', 'folder'): o.append((a['fi'] if a.get('fi') is not None else a['grip'], w))
     return o
 def _typing(f, s):
     k = f/3.+(.5 if s == 'L' else 0); r = [math.sin(k*(1.7+.37*i)+i*2.1+(1 if s == 'L' else 0)) for i in range(4)]; return np.array([16*max(0, x)**2-5 for x in r]), .008*math.sin(k*.45)

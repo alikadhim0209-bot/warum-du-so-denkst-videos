@@ -100,9 +100,9 @@ def beine(Mo, fn):
         return P
     Mo._solve = neu
 def _h(c, t=(8, 12, 14), i=10): import _poses as Po; return Po._h(c, t, i)
-ARM = lambda x=0., z=0.: dict(space='sh', at=(.115+x, -.045, -.50+z), dir=(-.12, -.05, -1), palm=(-.15, 1, 0), pole=(1, .25, 0), still=1, **_h((9, 12, 15, 19)))          # arm lies next to the body, on the blanket
+ARM = lambda x=0., z=0.: dict(space='sh', at=(.144+x, -.062, -.50+z), dir=(-.07, -.05, -1), palm=(-.50, 1, 0), pole=(1, .25, 0), still=1, **_h((10, 13, 16, 20), (0, 0, 2), -12))          # arm lies next to the body, on the blanket
 WURF = lambda hoch=.0, x=0.: dict(space='sh', at=(.30+x, -.30, .16+hoch), dir=(.45, -.45, .85), palm=(.2, -1, .1), pole=(1, .5, -.4), still=1, **_h((6, 8, 12, 16), (0, 2, 4), -6))
-KRALLE = dict(space='sh', at=(.23, .035, -.44), dir=(.1, .10, -1), palm=(.05, 1, 0), pole=(1, -.35, .1), still=1, **_h((46, 52, 54, 56), (22, 24, 24), 14))
+KRALLE = dict(space='sh', at=(.240, .010, -.44), dir=(.1, .05, -1), palm=(-.30, 1, 0), pole=(1, -.35, .1), still=1, **_h((38, 43, 45, 47), (0, 2, 4), -10))
 # ------------------------------------------------------------------ the bed
 LIEGE = .135; MD = .20; B2 = .56; Z0, Z1 = -.16, 2.02
 def bettgestell(boden=True, matratze=True):
