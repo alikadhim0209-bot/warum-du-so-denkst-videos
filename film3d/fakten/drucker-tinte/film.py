@@ -11,7 +11,7 @@ def zimmer():
     studio('#cfe9f4', '#f3fafc', s=1., mitte=(0, .2, 1.0), key=.40, fuell=.62, kante=.6)
     wa = mat('wand', '#9fd3e6', .85, relief=.04, korn=20); box((5, .1, 3), (0, 1.75, 1.5), wa, 0); ho = mat('tischholz', '#d79a5b', .42, relief=.12, korn=7, fleck=.35, lack=.15)
     box((1.7, .80, .04), (0, .10, .72), ho, .012); [box((.05, .05, .70), (x, y, .35), mat('tischbein', '#f4f5f6', .5), .008) for x in (-.8, .8) for y in (-.24, .44)]
-    box((1.58, .02, .52), (0, -.20, .44), mat('blende', '#e9eef1', .5), .006)
+    box((1.58, .02, .52), (0, -.20, .44), mat('blende', '#6fb3cc', .6), .006)
     box((.62, .035, .46), (.42, 1.68, 1.52), mat('rahmen', '#ffffff', .4), .01); box((.52, .02, .36), (.42, 1.66, 1.52), mat('bild', '#ffcf4a', .7), 0); kugel(.09, (.50, 1.645, 1.56), mat('sonne', '#f0643c', .7), (1, .08, 1)); kugel(.24, (.34, 1.645, 1.33), mat('huegel', '#2f8f86', .7), (1, .04, .42))
     box((1.0, .24, .03), (-.75, 1.60, 1.46), ho, .006)
     for i, (f, h) in enumerate((('#e0483e', .24), ('#2f6fd0', .21), ('#f4f1e6', .25), ('#2f9c74', .22), ('#f2b632', .20))): box((.045, .17, h), (-1.05+.05*i, 1.60, 1.475+h/2), mat(f'buch{i}', f, .6), .004)
@@ -29,8 +29,8 @@ def s1(t):          # the sheet rattles out, jams on "Schwarz"; the display asks
     aus = ruckweise([(1, .45), (sw, 1.62), (sw+3, 1.62), (sw+5, 1.50), (sw+8, 1.66), (sw+11, 1.52), (sw+15, 1.60), (dk, 1.60), (dk+3, 1.72), (dk+6, 1.58), (dk+9, 1.70), (dk+12, 1.60), (200, 1.60)]); D = tischdrucker([(1, 'druckt'), (bl, 'blau')], aus)
     ruetteln(D['g'], lambda f: 1 if f < sw else 1.8*math.exp(-abs(f-sw-6)/6)+1.6*math.exp(-abs(f-dk-5)/5), (0, -.02, .741), N=t.N)
     for f in range(1, t.N+1): D['walzen'].rotation_euler = (min(f, sw+12)*.35, 0, 0); D['walzen'].keyframe_insert('rotation_euler', frame=f)
-    Mo.set_pose(h, 'haende_tisch', 0, table=.74); Mo.set_pose(h, 'haende_tisch', bl-6, 8, table=.74, lean=9); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', sw+4); Mo.emotion(h, 'geschockt', bl+1, 1.3); Mo.look(h, (0, -.17, .84), 0)
-    kamera([(1, (.15, -.80, 1.10), (.0, -.17, .800)), (sw+4, (.12, -.72, 1.07), (.0, -.17, .810)), (dk, (.09, -.74, 1.07), (0, -.15, .835)), (bl-2, (.04, -1.04, 1.11), (0, .01, .955)), (t.N, (.03, -1.10, 1.12), (0, .02, .975))], 50)
+    Mo.set_pose(h, 'haende_tisch', 0, table=.74); Mo.set_pose(h, 'haende_tisch', bl-6, 8, table=.74, lean=9); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', sw+4); Mo.emotion(h, 'geschockt', bl+1, 1.6); Mo.look(h, (0, -.17, .84), 0); Mo.look(h, (.03, -3, e[2]), bl+7)
+    kamera([(1, (.15, -.80, 1.10), (.0, -.17, .800)), (sw+4, (.12, -.72, 1.07), (.0, -.17, .810)), (dk, (.09, -.74, 1.07), (0, -.15, .835)), (bl-2, (.04, -1.06, 1.11), (0, .01, .960)), (t.N, (.02, -.98, 1.11), (0, .02, .985))], 50)
 # ================================================================= money
 def muenzen_(n, r=.30, h=.075): return teilt(muenze_netz(r, h), n, 'muenze')
 def s2(t):          # scales: four cartridges with coins outweigh the printer
