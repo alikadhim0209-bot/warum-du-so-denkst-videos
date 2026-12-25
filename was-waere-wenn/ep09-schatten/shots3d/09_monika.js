@@ -12,13 +12,13 @@ module.exports = (S, T) => {
   P.reg('e9b_tropf', (c, o, t) => { for (let i = 0; i < 16; i++) { const u = (rnd(i) + t * (.8 + rnd(i + 3))) % 1, x = (rnd(i + 8) - .5) * 420, y = -20 - rnd(i + 5) * 60 - Math.sin(u * Math.PI) * 90; c.save(); c.globalAlpha *= Math.sin(u * Math.PI); c.beginPath(); ell(x, y, 7, 10)(c); c.fillStyle = '#d9f4ff'; c.fill(); c.restore(); } });
   // ---------- Figuren ----------
   // DUs Schatten eine Stunde spaeter (gegen fuenf): kein Helm mehr, isst in Ruhe ein Eis. Flach ins Gras gezeichnet, im Profil. grad = Richtung am Boden, L = Laenge in m
-  const LINKS = [.29, 1.25], ENTEL = [1.05, .62], ENTEH = [2.95, 1.3, .055];   // GA.du mit Klo: DU links im Bild, der Schatten liegt frei zwischen DU und Klo
-  const eisschatten = (k, P, grad, L) => { P = P.welt || P; const a = grad * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], q = [u[1], -u[0]], w = 1.7, e = (x, y) => [P[0] + u[0] * y + q[0] * x, P[1] + u[1] * y + q[1] * x, .012], v = Math.max(0, Math.sin(k.t * 2.6 + 1)) * .05;
+  const LINKS = [.29, 1.25], ENTEL = [1.05, .62], WEIT = [-.45, .75], ENTEW = [-1.3, .5];   // Totalen: DU so weit links, dass der Schatten ganz auf dem Rasen liegt   // GA.du mit Klo: DU links im Bild, der Schatten liegt frei zwischen DU und Klo
+  const eisschatten = (k, P, grad, L, weich = .7) => { P = P.welt || P; const a = grad * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], q = [u[1], -u[0]], w = 1.7, e = (x, y) => [P[0] + u[0] * y + q[0] * x, P[1] + u[1] * y + q[1] * x, .012], v = Math.max(0, Math.sin(k.t * 2.6 + 1)) * .05;
     H.inwelt(k, [e(-w / 2, L), e(w / 2, L), e(-w / 2, -.06)], w, L + .06, c => { c.translate(w / 2, L); c.scale(1, L / 1.62); c.fillStyle = c.strokeStyle = 'rgb(18,38,152)'; c.lineCap = c.lineJoin = 'round'; const E = (x, y, g, h = g) => { c.beginPath(); c.ellipse(x, y, g, h, 0, 0, 7); c.fill(); }, Li = (p, d) => { c.lineWidth = d; c.beginPath(); p.forEach((v, i) => i ? c.lineTo(...v) : c.moveTo(...v)); c.stroke(); };
       Li([[-.07, -.46], [-.09, -.05]], .13); Li([[.08, -.46], [.10, -.05]], .13); E(-.04, -.035, .12, .045); E(.16, -.035, .12, .045);
       c.beginPath(); smooth([[-.15, -.44], [-.17, -.66], [-.12, -.88], [.08, -.88], [.15, -.66], [.14, -.44]])(c); c.fill(); Li([[-.02, -.84], [0, -.98]], .12);
       E(0, -1.16, .235, .225); E(.245, -1.12, .05, .038); for (const [x, y, g] of [[-.2, -1.24, .09], [-.14, -1.36, .1], [0, -1.42, .1], [.13, -1.36, .09], [-.23, -1.1, .07]]) E(x, y, g);
-      Li([[-.1, -.80], [-.26, -.62], [-.22, -.46]], .085); Li([[.05, -.80], [.26, -.70], [.40, -.84 - v]], .085); c.beginPath(); poly([[.30, -1.06 - v], [.56, -1.06 - v], [.43, -.70 - v]])(c); c.fill(); E(.43, -1.13 - v, .145, .13); E(.43, -1.25 - v, .10, .09); }, { alpha: .68, weich: .7, spiel: .22 }); };
+      Li([[-.1, -.80], [-.26, -.62], [-.22, -.46]], .085); Li([[.05, -.80], [.26, -.70], [.40, -.84 - v]], .085); c.beginPath(); poly([[.30, -1.06 - v], [.56, -1.06 - v], [.43, -.70 - v]])(c); c.fill(); E(.43, -1.13 - v, .145, .13); E(.43, -1.25 - v, .10, .09); }, { alpha: .68, weich, spiel: .22 }); };
   const du = (k, o = {}) => { const nah = /_du$/.test(k.shot.opt.fahrt), { ort = G.DU, blick = 200, grad = ort === LINKS ? 32 : nah ? -4 : /_strahl$/.test(k.shot.opt.fahrt) ? -22 : 14, lang = ort === LINKS ? 3.0 : nah ? 2.7 : 2.7, ...q } = o; eisschatten(k, ort, grad, lang); return H.du(k, ort, ort === LINKS ? blick + 18 : blick, q); }, ente = (k, { ort = G.ENTE.welt, ...o } = {}) => H.ente(k, ort, 200, o), klo = (k, o = {}) => k.prop('e9_gartenklo', { welt: KLO, breit: .5, ...o });
   const deutet = (s, u, v, h = 'point') => ({ L: HAENGT, R: HAENGT, [s]: [.02, u, h, 0, 'front', undefined, v] });
   // Wasser: Muendung -> Klo (oder weiter), t0 = Start
@@ -33,7 +33,7 @@ module.exports = (S, T) => {
   Z([1, 'trägst'], 'GA.du', k => {
     const r = k.w('Feuerwehrhelm') - .3, h = r + .55; klo(k); ente(k, { ort: ENTEL });
     const ru = k.kf([[0, 0], [r, 0], [r + .16, 1, 'in'], [h, 1], [h + .4, 0, 'io']]), da = k.kf([[0, 0], [r + .2, 0], [h, 1, 'io'], [h + .5, 1], [h + .85, 0, 'io']]);   // Hand greift die Krempe und geht mit ihr hoch
-    du(k, { ort: LINKS, extra: { rutsch: ru }, arms: { L: HAENGT, R: [lerp(.18, .78, da), lerp(.93, lerp(-.78, -.46, ru), da), 'grip', 0, 'front', undefined, lerp(0, .15, da)] }, pitch: .15, look: [0, .4] }); k.sfx('knock', r + .14, .25);
+    du(k, { ort: LINKS, extra: { rutsch: ru, dims: { ...(H.mass('dup').sp.dims || {}), arm: H.mass('dup').B.arm.map(v => v * lerp(1, 1.2, da)) } }, arms: { L: HAENGT, R: [lerp(.18, .78, da), lerp(.93, lerp(-1.0, -.84, ru), da), 'grip', 0, 'front', undefined, lerp(0, .15, da)] }, pitch: .15, look: [0, .4] }); k.sfx('knock', r + .14, .25);
   }, { cam: [815, 480, 1.18], weg: .7 });
   // 3 Rueckblick drei Uhr: DU ohne Helm, der Schatten mit
   // Umriss flach ins Gras gezeichnet (Meter, y nach unten = zu den Fuessen); ein 0..1: Kopf zieht sich zwischen die Schultern
@@ -57,7 +57,7 @@ module.exports = (S, T) => {
   }, { weg: [0, .5, 'lin'] });
   // 6 Dreitausend Liter: Tank und Papa in der Totalen
   Z([3, 'Dreitausend'], 'GA.tot', k => {
-    klo(k); H.ente(k, G.ENTE.welt, 200); du(k, { blick: 190 }); const z = k.w('zwei') - .1;
+    klo(k); schleife(k); H.ente(k, ENTEW, 200); du(k, { ort: WEIT, blick: 195 }); const z = k.w('zwei') - .1;
     H.papa(k, [-2.35, .75], 215, { arms: [[0, { L: [.8, .1, 'open'], R: HAENGT }], [z, { L: HAENGT, R: [.8, -.5, 'peace'] }]], emo: 'smile' }); k.sfx('metal', .15, .15);
   }, { weg: [0, .4, 'lin'], cam: [850, 560, 1.15] });
   // 7 Wie stellt man die ab?
@@ -70,24 +70,24 @@ module.exports = (S, T) => {
     const m = k.w('Monika') - .15, u = gl(clamp((k.t - m) / .4)), kl = k.t - m - .5, tap = kl > 0 && kl < 1 ? .09 * Math.abs(Math.sin(kl * 6.3)) : 0;
     const f = vorne(k, { emo: [[0, 'annoyed'], [m, 'sad']], look: [[0, .8, 0], [m, .8, 0], [m + .15, .1, .8]], pitch: [[0, 0], [m, 0], [m + .3, .25]], arms: { L: [lerp(.18, .34, u), lerp(.93, -.02 - tap, u), 'fist'], R: HAENGT } }); schleife(k); if (u > .75) faust(k, f, 'L');
   }, { cam: [1010, 470, 1.2], weg: .6 });
-  // 9 Er schiebt
-  Z(6, 'GA.tot', k => {
-    klo(k); H.ente(k, G.ENTE.welt, 200); du(k, { blick: 190 });
-    // Monika steht fest in der Kulisse: ihr Bildausschnitt rutscht bei jedem Schub ein Stueck
-    const ru = k.kf([[0, 0], [.35, 0], [.55, 1, 'out'], [1.05, 1], [1.25, 2, 'out']]); k.draw(c => { if (ru < .01) return; const m = c.getTransform(), b = require('@napi-rs/canvas').createCanvas(c.canvas.width, c.canvas.height); b.getContext('2d').drawImage(c.canvas, 0, 0); const dx = -ru * 9, P = [[-5.75, 1.3, -.02], [-5.55, 1.3, .45], [-5.2, 1.3, 1.2], [-4.95, 1.4, 1.42], [-4.6, 1.4, 1.42], [-4.4, 1.4, 1.22], [-2.62, 1.4, 1.3], [-2.62, 1.4, 1.0], [-3.75, 1.0, .98], [-3.5, .8, .5], [-3.62, .8, .1], [-4.0, .8, -.06], [-4.6, .8, .0]]; c.beginPath(); P.forEach((q, i) => { const z = k.p3(...q); i ? c.lineTo(z.x, z.y) : c.moveTo(z.x, z.y); }); c.closePath(); c.clip(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(b, dx * m.a, 0); });
-    H.papa(k, [[0, -2.42, 1.3, 0], [.35, -2.42, 1.3, 0], [.55, -2.5, 1.3, 0], [1.05, -2.5, 1.3, 0], [1.25, -2.58, 1.3, 0]], 178, { legs: 'lunge', lean: [[0, 10], [.35, 22], [.7, 12], [1.05, 22], [1.4, 6]], arms: { L: F(.05, -.3, .9, 'open'), R: F(.05, -.3, .9, 'open') }, emo: [[0, 'strain'], [1.35, 'neutral']], pitch: [[0, .1], [1.25, .1], [1.55, -.5]] });
-    for (const t of [.35, 1.05]) k.fx('dust', { ...(q => ({ x: q.x, y: q.y }))(k.p3(-4.2, .8, .05)), t0: t }); k.sfx('creak', .35, .2); k.sfx('creak', 1.05, .16);
-  }, { weg: .5, cam: [800, 580, 1.2] });
+  // 9 Er schiebt: sieben gerechnete Zustaende (Fahrten e9b_schub0 bis 6), Monika rollt je Schub 11 cm, die Raeder drehen mit
+  const SCHUB = [0, .045, .09, .11, .155, .2, .22], schubbild = i => { if (!schubbild[i]) { const N = require('@napi-rs/canvas'), f = require('path').join(__dirname, `../../build/fahrten/e9_garten_e9b_schub${i}/k0.png`), roh = require('child_process').execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-vf', 'scale=1920:1080:flags=lanczos', '-pix_fmt', 'rgba', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 25 }), b = N.createCanvas(1920, 1080); b.getContext('2d').putImageData(new N.ImageData(new Uint8ClampedArray(roh), 1920, 1080), 0, 0); schubbild[i] = b; } return schubbild[i]; };
+  Z(6, 'GA.e9b_schub0', k => {
+    const st = k.kf([[0, 0], [.35, 0], [.55, 3, 'lin'], [1.05, 3], [1.25, 6, 'lin']]), n = Math.round(st), d = SCHUB[n], x = -2.4; k.draw(c => c.drawImage(schubbild(n), 0, 0, 1920, 1080));
+    klo(k); k.prop('e9b_schleife', { welt: [-2.82 - d, 1.3, 1.17], schatten: 0 }); H.ente(k, ENTEW, 200); du(k, { ort: WEIT, blick: 195 });
+    H.papa(k, [[0, x, 1.3, 0], [.35, x, 1.3, 0], [.55, x - .11, 1.3, 0], [1.05, x - .11, 1.3, 0], [1.25, x - .22, 1.3, 0]], 178, { legs: 'lunge', lean: [[0, 10], [.35, 22], [.7, 12], [1.05, 22], [1.4, 6]], arms: { L: F(.05, -.3, .9, 'open'), R: F(.05, -.3, .9, 'open') }, emo: [[0, 'strain'], [1.35, 'neutral']], pitch: [[0, .1], [1.25, .1], [1.55, -.5]] });
+    for (const t of [.35, 1.05]) k.fx('dust', { ...(q => ({ x: q.x, y: q.y }))(k.p3(-4.0, .8, .05)), t0: t }); k.sfx('creak', .35, .2); k.sfx('creak', 1.05, .16);
+  }, { weg: .5 });
   // 10 Sonne genau dahinter
   Z([6, 'genau'], 'GA.sonne', k => {
-    H.papa(k, [-4.0, .1], 0, { emo: 'smug', noblink: true, arms: 'hips', look: [0, -.2] }); k.fx('glow', { x: 935, y: 170, r: 300, rgb: [255, 244, 190], a: .22 });
+    schleife(k); H.papa(k, [-4.0, .1], 0, { emo: 'smug', noblink: true, arms: 'hips', look: [0, -.2] });
   }, { weg: .5, cam: [[0, 960, 540, 1], [2, 900, 540, 1.06, 'lin']] });
   // 11 Papa erklaert: Sonne, Wasser
   const nah = (k, blick, o) => H.papa(k, NAH, blick, o);
   Z(7, 'GA.monika', k => {
-    const w = k.w('Wasser') - .2; nah(k, [[0, -80], [w, -80], [w + .35, -50]], { arms: [[0, { L: [.55, -.6, 'point'], R: HAENGT }], [w, { L: HAENGT, R: [.98, .1, 'point'] }]], emo: [[0, 'smug'], [w, 'smile']], look: [[0, -.5, -.6], [w, -.5, -.6], [w + .2, .8, 0]] });
+    const w = k.w('Wasser') - .2; schleife(k); nah(k, [[0, -80], [w, -80], [w + .35, -50]], { arms: [[0, { L: [.55, -.6, 'point'], R: HAENGT }], [w, { L: HAENGT, R: [.98, .1, 'point'] }]], emo: [[0, 'smug'], [w, 'smile']], look: [[0, -.5, -.6], [w, -.5, -.6], [w + .2, .8, 0]] });
   }, { weg: [.2, .7, 'lin'] });
-  Z([7, 'Nur'], 'GA.sonne', k => { H.papa(k, [-3.4, .4], 5, { arms: { L: [.8, -.6, 'pointup'], R: HAENGT }, emo: 'smug' }); }, { weg: .5, cam: [820, 640, 1.2] });
+  Z([7, 'Nur'], 'GA.sonne', k => { schleife(k); H.papa(k, [-3.4, .4], 5, { arms: { L: [.8, -.6, 'pointup'], R: HAENGT }, emo: 'smug' }); }, { weg: .5, cam: [890, 545, 1.05] });
   // 13 DU malt den Bogen
   Z([7, 'Regenbogen'], 'GA.du', k => {
     klo(k); ente(k, { ort: ENTEL }); const b = u => { const a = lerp(200, 340, u) * Math.PI / 180; return { L: HAENGT, R: [.85 + Math.cos(a) * .36, -.1 + Math.sin(a) * .75, 'pointup'] }; }, u = gl(clamp((k.t - .1) / .6));
@@ -95,11 +95,11 @@ module.exports = (S, T) => {
   }, { cam: [880, 500, 1.08], weg: .6 });
   // 14 Aus Respekt
   Z(8, 'GA.monika', k => {
-    const a = Math.max(.45, k.w('Augen') - .1); nah(k, -62, { arms: [[0, 'down'], [.2, H.HERZ]], emo: [[0, 'neutral'], [a, 'calm']], pitch: [[0, 0], [a, 0], [a + .45, -.45]], noblink: true }); k.mood('keine');
+    const a = Math.max(.45, k.w('Augen') - .1); schleife(k); nah(k, -62, { arms: [[0, 'down'], [.2, H.HERZ]], emo: [[0, 'neutral'], [a, 'calm']], pitch: [[0, 0], [a, 0], [a + .45, -.45]], noblink: true }); k.mood('keine');
   }, { weg: .8, cam: [[0, 1000, 420, 1.12], [2, 1000, 410, 1.2, 'lin']] });
   // 15 Sein Fuss findet den Hebel
   Z(9, 'GA.monika', k => {
-    const t = k.we('Respekt') + .4; H.papa(k, [-5.0, .62], -20, { arms: H.HERZ, emo: 'calm', pitch: -.45, noblink: true, legs: [[0, 'stand'], [t - .3, 'oneleg'], [t, 'stand']], dy: [[0, 0], [t, 0], [t + .06, 4], [t + .2, 0]] }); k.sfx('click', t, .5);
+    const t = k.we('Respekt') + .4; schleife(k); H.papa(k, [-5.0, .62], -20, { arms: H.HERZ, emo: 'calm', pitch: -.45, noblink: true, legs: [[0, 'stand'], [t - .3, 'oneleg'], [t, 'stand']], dy: [[0, 0], [t, 0], [t + .06, 4], [t + .2, 0]] }); k.sfx('click', t, .5);
   }, { weg: 0 });
   // 16 Strahl!
   Z(10, 'GA.strahl', k => {
@@ -108,19 +108,22 @@ module.exports = (S, T) => {
   }, { weg: [.1, .5, 'lin'] });
   // 17 Dreissig Zentimeter am Helm vorbei
   Z([10, 'steht'], 'GA.du', k => {
-    strahl(k, 1, 4.4, 2.75); ente(k, { ort: ENTEL, kopf: [[0, -30], [.55, 120, 'io']] }); du(k, { ort: LINKS, blick: 200, kopf: [[0, -20], [.6, 45, 'io']], look: [[0, -.8, -.1], [.4, .9, -.1]], pitch: 0 }); k.sfx('hiss', 0, .3);
+    const VON = G.MUENDUNG, BIS = [9, 1.44, 2.35], zb = x => lerp(VON[2], BIS[2], (x - VON[0]) / (BIS[0] - VON[0])); H.strahl(k, VON, BIS, { breite: .34, an: 1, stau: 0, bogen: .03 });
+    k.draw(c => { const rand = (h, f, a) => Array.from({ length: 40 }, (_, i) => { const x = lerp(-2.2, 7, i / 39), q = k.p3(x, 1.44, zb(x) + h + Math.sin(i * f - k.t * 34 + a) * .014); return [q.x, q.y]; }), band = (o, u, f, farbe, alpha) => { const P1 = [...rand(o, f, 0), ...rand(u, f * .8, 2).reverse()]; c.save(); c.globalAlpha *= alpha; c.beginPath(); P1.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fillStyle = farbe; c.fill(); if (farbe === '#8fd3f0') { c.lineWidth = 4; c.strokeStyle = '#3f8fbe'; c.stroke(); } c.restore(); };
+      band(.15, -.15, 1.3, '#8fd3f0', .92); band(.09, -.02, 1.7, '#d8f3fd', .95); band(-.07, -.1, 2.1, '#f4fcff', .9); });
+    k.draw(c => { for (let i = 0; i < 64; i++) { const u = (rnd(i) + k.t * (1.1 + rnd(i + 7))) % 1, x = -1.6 + rnd(i + 3) * 6.2 + u * .9, z = zb(x) - .1 - (rnd(i + 5) * .2 * u + 1.25 * u * u), q = k.p3(x, 1.44, Math.max(.05, z)), g = q.ppm * (.012 + .016 * rnd(i + 9)); c.save(); c.globalAlpha *= Math.min(1, (1 - u) * 3); c.beginPath(); ell(q.x, q.y, g, g * 1.5)(c); c.fillStyle = '#e4f8ff'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(70,140,190,.75)'; c.stroke(); c.restore(); } }); ente(k, { ort: ENTEL, kopf: [[0, -30], [.55, 120, 'io']] }); du(k, { ort: LINKS, blick: 200, kopf: [[0, -20], [.6, 45, 'io']], look: [[0, -.8, -.1], [.4, .9, -.1]], pitch: 0 }); k.sfx('hiss', 0, .3);
   }, { weg: .6 });
-  // 18 Das Klo landet bei Frau Becker
+  // 18 Das Klo landet bei Frau Becker. Sie kommt dahinter hervor
+  const becker = (k, { welt = [5.86, 1.62], blick = -45, ...o }) => H.A(k, 'becker', welt, blick, { hold: { R: H.halt('becker', 'e9_harke', { y: -135, rot: 180 }) }, ...o });
   Z([10, 'Gartenklo'], 'GA.beet', k => {
-    const l = Math.min(1.05, k.d * .45); k.prop('e9_gartenklo', { mitte: 1, welt: [[0, 3.6, 1.7, 0], [l, 6.8, 1.9, .06, 'lin'], [k.d + 1, 6.8, 1.9, .06]], hoch: [[0, 1.55], [l * .45, 1.8, 'out'], [l, 1.1, 'in'], [l + .1, 1.16], [l + .2, 1.1]], rot: [[0, -178], [l, 0, 'io'], [l + .1, 4], [l + .25, 0]], tuer: [[0, 1], [l + .35, 1], [l + .7, 0, 'in']], breit: .5, unten: 1.6, gross: 3 });
+    const l = Math.min(1.05, k.d * .45), g = Math.min(l + .75, k.d - .6); if (k.t > g - .3) becker(k, { welt: [[g - .3, 6.75, 2.75, .0], [k.d + .1, 5.95, 2.45, .0, 'lin']], blick: 200, legs: 'walk', arms: { R: [.3, .6, 'grip'], L: HAENGT }, noblink: true }); k.prop('e9_gartenklo', { mitte: 1, welt: [[0, 3.6, 1.7, 0], [l, 6.8, 1.9, .06, 'lin'], [k.d + 1, 6.8, 1.9, .06]], hoch: [[0, 1.55], [l * .45, 1.8, 'out'], [l, 1.1, 'in'], [l + .1, 1.16], [l + .2, 1.1]], rot: [[0, -178], [l, 0, 'io'], [l + .1, 4], [l + .25, 0]], tuer: [[0, 1], [l + .35, 1], [l + .7, 0, 'in']], breit: .5, unten: 1.6, gross: 3 });
     k.prop('e9b_erde', { welt: [6.8, 1.7, .06], u: [[0, 0], [l, 0], [l + .7, 1, 'out']], schatten: 0, tiefe: -.3 }); k.shake(l, .25, 8); k.sfx('whistle', 0, .15); k.sfx('bigthud', l, .5); k.sfx('knock', l + .68, .3);
   }, { weg: [0, .5, 'lin'] });
   // 19 Frau Becker klopft
-  const becker = (k, o) => H.A(k, 'becker', [5.86, 1.62], -45, { hold: { R: H.halt('becker', 'e9_harke', { y: -135, rot: 180 }) }, ...o });
   Z(11, 'GA.beet', k => {
     const t = Math.max(.3, k.w('klopft') - .1), zu = F(.0, .02, .95, 'fist'), vor = F(.0, .02, .72, 'fist'); k.prop('e9_gartenklo', { welt: [6.8, 1.9, .06], breit: .5 }); const u = k.t - t, s = u > 0 && u < .75 ? Math.abs(Math.sin(u / .25 * Math.PI)) : 0;
-    const v = gl((k.t - t + .3) / .3) * (1 - .5 * gl((k.t - t - 1) / .3)); becker(k, { arms: { R: [.3, .6, 'grip'], L: F(.02, lerp(.93, .02, v), lerp(.1, .74 + .2 * s, v), 'fist') }, look: [.3, .1], noblink: true }); for (let i = 0; i < 3; i++) k.sfx('knock', t + .12 + i * .25, .3);
-  }, { weg: .5, cam: [980, 520, 1.12] });
+    const v = gl((k.t - t + .3) / .3) * (1 - .5 * gl((k.t - t - 1) / .3)); becker(k, { arms: { R: [.3, .6, 'grip'], L: F(.02, lerp(.93, .02, v), lerp(.1, .74 + .2 * s, v), 'fist') }, look: [.3, .1], noblink: true, welt: [[-.25, 5.9, 2.2, 0], [.32, 5.86, 1.62, 0, 'out']], blick: [[0, -80], [.15, -80], [.45, -45]], legs: [[0, 'walk'], [.28, 'stand']] }); for (let i = 0; i < 3; i++) k.sfx('knock', t + .12 + i * .25, .3);
+  }, { weg: .5, cam: [870, 585, 1.2] });
   // 20 Papa sieht, was fehlt
   Z(12, 'GA.strahl', k => {
     k.prop('e9b_tropf', { welt: [3.0, 1.4, .05], schatten: 0 }); du(k, { ort: [.9, .2] }); H.ente(k, [1.5, .0], 200);
@@ -132,18 +135,19 @@ module.exports = (S, T) => {
   }, { weg: [.4, .9, 'lin'] });
   // 22 Ein Haeuschen in die Luft
   Z([12, 'spritzt'], 'GA.tot', k => {
-    const h = k.w('Häuschen') - .25; k.prop('e9b_tropf', { welt: [3.0, 1.4, .05], schatten: 0 }); H.ente(k, G.ENTE.welt, 200); du(k, { blick: 190 });
+    const h = k.w('Häuschen') - .25; k.prop('e9b_tropf', { welt: [3.0, 1.4, .05], schatten: 0 }); H.ente(k, ENTEW, 200); du(k, { ort: WEIT, blick: 195 });
     const L = [[.35, -1.1], [.35, -1.1], [.8, -.7], [.8, .1], [.1, .3]], u = clamp((k.t - .1) / Math.max(.8, k.d - .4)) * 4, i = Math.min(3, Math.floor(u)), v = gl(u - i), x = lerp(L[i][0], L[i + 1][0], v), y = lerp(L[i][1], L[i + 1][1], v);
-    H.papa(k, [-3.3, -1.6], -112, { arms: { L: [x, y, 'point'], R: [x, y, 'point'] }, emo: 'happy', extra: { krawuschel: 1 } });
+    H.papa(k, [-4.2, -1.5], -108, { arms: { L: [x, y, 'point'], R: [x, y, 'point'] }, emo: 'happy', extra: { krawuschel: 1 } });
   }, { weg: [.4, .8, 'lin'], cam: [860, 560, 1.15] });
   // 23 Aus alten Tueren
   Z([12, 'Aus'], 'GA.monika', k => {
     const q = Math.min(.45, k.d * .4); k.prop('e9_altetuer', { welt: [-3.0, .75, 0], hoch: [[0, 0], [.1, 0], [q, .14, 'out']], rot: [[0, 0], [q, 5, 'out']], breit: .3 }); H.papa(k, [-3.8, .7], -62, { noblink: true, emo: 'smug', arms: { L: HAENGT, R: [.62, .15, 'grip', 0, 'front'] }, extra: { krawuschel: 1 } }); k.sfx('creak', .1, .2);
   }, { weg: .5 });
+  const redet = k => {H.papa(k, [.75, 4.0], -110, { arms: Math.floor(k.t / .6) % 2 ? { L: [.6, -.3, 'open'], R: HAENGT } : { L: [.6, .2, 'open'], R: [.6, -.3, 'open'] }, emo: 'happy', talk: .5 + .5 * Math.sin(k.t * 17), weich: 6, extra: { krawuschel: 1 } }); };   // Papa hinten, unscharf, bis zum Schluss am selben Platz
   // 24 DU bindet der Ente eine Schleife
   Z(13, 'GA.du', k => {
     const b = Math.max(.6, k.w('halb')); k.prop('e9b_tropf', { welt: [3.0, 1.4, .05], schatten: 0 });
-    H.papa(k, [.75, 4.0], -110, { arms: Math.floor(k.t / .6) % 2 ? { L: [.6, -.3, 'open'], R: HAENGT } : { L: [.6, .2, 'open'], R: [.6, -.3, 'open'] }, emo: 'happy', talk: .5 + .5 * Math.sin(k.t * 17), weich: 6, extra: { krawuschel: 1 } });
+    redet(k);
     // Band liegt um den Hals, beide Haende ziehen; bei "halb" sitzt die Schleife
     const zu = k.t >= b, z = zu ? 0 : Math.sin(k.t * 15), lo = zu ? gl(clamp((k.t - b) / .35)) : 0; H.ente(k, G.ENTE.welt, 200, { schleife: zu ? 1 : 0, kopf: zu ? [[0, 0], [b + .2, 0], [b + .5, 35, 'io']] : 0 });
     eisschatten(k, [.72, .98], -4, 2.9); const d = H.du(k, [.72, .98], -62, { legs: 'kneel', arms: { L: F(.12 + .05 * z, lerp(.52, .66, lo), lerp(.80, .55, lo), 'grip'), R: F(-.02 - .05 * z, lerp(.5, .66, lo), lerp(.98, .6, lo), 'grip') }, look: [.4, .8], pitch: .4, noblink: true });
@@ -152,6 +156,7 @@ module.exports = (S, T) => {
   }, { weg: .8, cam: [1040, 600, 1.15] });
   // 25 Vier Uhr
   Z([13, 'Punkt'], 'GA.du', k => {
+    eisschatten(k, [.72, .98], -4, 2.9, 13);
     k.screen(c => { const y = lerp(40, 0, gl(k.t / .2)); c.save(); c.translate(960, 560 + y); c.rotate(-.1); const u = '#1f9d8f'; shape(c, poly([[-1100, -190], [-330, -170], [-330, 170], [-1100, 230]]), u, { lw: 14, shW: 60 }); shape(c, rr(-420, -192, 110, 380, 40), '#17857a', { lw: 14, shW: 30 }); shape(c, smooth([[-320, -140], [0, -118], [420, -130], [620, -190], [800, -150], [900, 0], [820, 150], [620, 190], [420, 130], [0, 118], [-320, 140]]), '#e9b48c', { lw: 14, shW: 50 }); shape(c, smooth([[560, 120], [700, 130], [790, 190], [770, 236], [690, 226], [580, 180]]), '#e9b48c', { lw: 14, shW: 20 }); for (let i = 0; i < 3; i++) line(c, [[700 + i * 14, -70 + i * 62], [830 + i * 8, -78 + i * 66]], 12); c.scale(.82, .82); c.save(); c.beginPath(); c.rect(-300, -148, 600, 296); c.clip(); P.draw(c, 'e9_uhr', { h: 16, m: 0, gross: 1 }, k.t); c.restore(); c.beginPath(); c.arc(0, 0, 288, 0, 7); c.rect(270, -60, 60, 120); c.clip(); P.draw(c, 'e9_uhr', { h: 16, m: 0, gross: 1 }, k.t); const s = k.kf([[0, -12], [.1, -12], [.16, -6, 'out'], [.6, -6], [.66, 0, 'out']]) * Math.PI / 180; line(c, [[-Math.sin(s) * 40, Math.cos(s) * 40], [Math.sin(s) * 175, -Math.cos(s) * 175]], 8, '#e2483d'); c.beginPath(); c.arc(0, 0, 15, 0, 7); c.fillStyle = '#e2483d'; c.fill(); c.restore(); }); k.mood('schleich'); k.sfx('tick', .1, .3); k.sfx('tick', .6, .3);
   }, { weg: .9, scharf: [.5, 14] });
   // 26 Kopf ein. Aus dem Rohr faellt ein Tropfen
@@ -166,13 +171,13 @@ module.exports = (S, T) => {
     const zy = -(auf - a1 * .22) / LEN, zx = (hor + a1 * .95) / LEN, y = u < 1 ? lerp(.93, -.8, v) : lerp(-.8, zy, n * n), x = u < 1 ? 0 : lerp(.5, zx, n), th = lerp(84, -58, v) * Math.PI / 180, ra = .94 - .5 * Math.sin(v * Math.PI);
     const { welt = PLATZ, ...rest } = o; return H.wiebke(k, welt, -72, { look: [.5, .5], noblink: true, tiefe: -.5, arms: { L: HAENGT, R: u < 1 ? [0, Math.sin(th) * ra, 'relax', 0, 'front', undefined, Math.cos(th) * ra] : [0, y, 'relax', 0, 'front', 'oben', x] }, ...rest, extra: { dims: { ...sp.dims, arm } } }); };
   Z(14, 'GA.du', k => {
-    const t = Math.min(k.w('Ellenbogen') - .02, k.d - .95), d = du(k, { legs: 'crouch', arms: POSE.helm.arms, pitch: .4, look: [0, .4], dy: [[0, TIEFER], [t, TIEFER], [t + .2, TIEFER + 10, 'out']], noblink: true }); ente(k, { ort: ENTEH, schleife: 1 }); H.einrasten(k, d, t);
+    redet(k); const t = Math.min(k.w('Ellenbogen') - .02, k.d - .95), d = du(k, { legs: 'crouch', arms: POSE.helm.arms, pitch: .4, look: [0, .4], dy: [[0, TIEFER], [t, TIEFER], [t + .2, TIEFER + 10, 'out']], noblink: true }); ente(k, { schleife: 1 }); H.einrasten(k, d, t);
     const S0 = [-.78, 1.98], da = t - .2, m = u => [lerp(S0[0], PLATZ[0], u), lerp(S0[1], PLATZ[1], u)];   // kommt von links, Arm erst im letzten Schritt
     lehnt(k, d, k.kf([[0, 0], [t - .68, 0], [t - .36, 1, 'io'], [t - .16, 1], [t, 2, 'lin']]), { welt: [[-.12, ...S0], [da - .22, ...m(.76), 'lin'], [da, ...PLATZ, 'out']], legs: [[0, 'walk'], [da - .06, 'stand']], emo: 'neutral' }); k.sfx('knock', t, .4);
   }, { weg: .4 });
   // 28 Endlich mal stabil
   Z(15, 'GA.du', k => {
-    const q = k.we('stabil') + .15, A = TIEFER + 10, d = du(k, { legs: 'crouch', arms: [[0, POSE.helm.arms], [.5, 'down']], pitch: .3, look: [0, .6], dy: [[0, A], [q, A], [q + .1, A + 8], [q + .25, A], [q + .35, A + 8], [q + .5, A]], noblink: true });
-    ente(k, { ort: ENTEH, schleife: 1 }); lehnt(k, d, 2, { emo: [[0, 'neutral'], [q, 'smug']] }); k.sfx('knock', q + .08, .2); k.sfx('knock', q + .33, .16);
+    redet(k); const q = k.we('stabil') + .15, A = TIEFER + 10, d = du(k, { legs: 'crouch', arms: [[0, POSE.helm.arms], [.5, 'down']], pitch: .3, look: [0, .6], dy: [[0, A], [q, A], [q + .1, A + 8], [q + .25, A], [q + .35, A + 8], [q + .5, A]], noblink: true });
+    ente(k, { schleife: 1 }); lehnt(k, d, 2, { emo: [[0, 'neutral'], [q, 'smug']] }); k.sfx('knock', q + .08, .2); k.sfx('knock', q + .33, .16);
   }, { weg: .8, cam: [900, 530, 1.07] });
 };
