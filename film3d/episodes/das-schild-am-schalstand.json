@@ -235,6 +235,10 @@
     ],
     1.4,
     4.0
+   ],
+   "figur": [
+    0.8,
+    0.05
    ]
   },
   {
@@ -311,6 +315,10 @@
     ],
     3.6,
     5.6
+   ],
+   "figur": [
+    0.8,
+    0.05
    ]
   },
   {
@@ -370,7 +378,11 @@
    ],
    "sfx": [],
    "note": "Näher an Ruth: Hände ruhig auf den Schals, Blick nach unten. Es geht ihr um mehr als Geld.",
-   "ware": "schild"
+   "ware": "schild",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s6",
@@ -406,7 +418,11 @@
    ],
    "sfx": [],
    "note": "Lena bleibt als Erste stehen und fragt, ehrlich neugierig. Über Ruths Schulter gesehen, blaue Schals zwischen beiden.",
-   "ware": "schild"
+   "ware": "schild",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s7",
@@ -456,6 +472,10 @@
     ],
     0.5,
     4.0
+   ],
+   "figur": [
+    0.8,
+    0.05
    ]
   },
   {
@@ -499,7 +519,11 @@
    "sfx": [],
    "note": "Wir hören Ruths Antwort nicht, wir sehen sie nur auf Lenas Gesicht: Neugier wird Rührung. Dann öffnet Lena ruhig eine Hand und bittet um das Schild.",
    "partner": "stand",
-   "ware": "schild"
+   "ware": "schild",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s9",
@@ -605,7 +629,11 @@
    "sfx": [],
    "note": "Karim will vorbei, bleibt stehen, liest nach unten auf das Schild. Sein Gesicht wird ernst und weich. Das Schild selbst bleibt unter dem Bildrand.",
    "partner": "stand",
-   "ware": "schals"
+   "ware": "schals",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s12",
@@ -666,7 +694,11 @@
    ],
    "sfx": [],
    "note": "Ruth versteht nicht, warum er zu viel gibt. Blick über Karims Schulter.",
-   "ware": "schals"
+   "ware": "schals",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s14",
@@ -695,7 +727,11 @@
    "sfx": [],
    "note": "Karim sagt es leise und freundlich, er nimmt das Geld nicht zurück.",
    "partner": "stand",
-   "ware": "schals"
+   "ware": "schals",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s15",
@@ -802,7 +838,11 @@
    ],
    "sfx": [],
    "note": "Lena ist zurück. Ruth fragt sie fassungslos, was auf dem Schild steht.",
-   "ware": "leer"
+   "ware": "leer",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s18",
@@ -838,7 +878,11 @@
    "sfx": [],
    "note": "Lena bleibt ganz bescheiden: Es ist Ruths eigene Geschichte.",
    "partner": "stand",
-   "ware": "leer"
+   "ware": "leer",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s19",
@@ -910,7 +954,11 @@
    "sfx": [],
    "note": "Ruth liest zu Ende. Der letzte Satz ist von Lena, er bringt sie zum Lächeln. Kein Weinen, nur feuchte Augen.",
    "partner": "kunde",
-   "ware": "leer"
+   "ware": "leer",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s21",
@@ -939,7 +987,11 @@
    "sfx": [],
    "note": "Lena möchte den letzten Schal kaufen, den keiner wollte.",
    "partner": "stand",
-   "ware": "leer"
+   "ware": "leer",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s22",
@@ -1020,6 +1072,10 @@
     ],
     1.5,
     4.0
+   ],
+   "figur": [
+    0.8,
+    0.05
    ]
   }
  ]

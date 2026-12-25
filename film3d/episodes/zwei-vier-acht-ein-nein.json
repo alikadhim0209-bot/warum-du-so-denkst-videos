@@ -256,7 +256,7 @@
      "outfit": "drinnen",
      "mark": "tisch1_b",
      "pose": "haende_tisch",
-     "emotion": "schmunzelt",
+     "emotion": "freundlich",
      "look": "jonas",
      "beats": [
       {
@@ -264,7 +264,8 @@
        "word": 5,
        "emotion": "schmunzelt"
       }
-     ]
+     ],
+     "staerke": 1.7
     }
    ],
    "sfx": [],
@@ -277,11 +278,11 @@
      1.26
     ],
     [
-     0.66,
-     -0.03,
-     1.16
+     0.64,
+     0.02,
+     1.17
     ],
-    0.62,
+    0.58,
     2.8
    ]
   },
@@ -423,8 +424,9 @@
      "outfit": "drinnen",
      "mark": "tisch1_a",
      "pose": "hand_offen",
-     "emotion": "lacht",
-     "look": "viktor"
+     "emotion": "strahlt",
+     "look": "viktor",
+     "staerke": 1.7
     }
    ],
    "sfx": [],
@@ -749,15 +751,17 @@
      "outfit": "drinnen",
      "mark": "tisch1_b",
      "pose": "haende_tisch",
-     "emotion": "neutral",
+     "emotion": "freundlich",
      "look": "emil",
      "beats": [
       {
        "line": "l20",
        "word": 0,
-       "emotion": "schmunzelt"
+       "emotion": "strahlt",
+       "staerke": 0.8
       }
-     ]
+     ],
+     "staerke": 1.4
     }
    ],
    "sfx": [],
@@ -838,7 +842,8 @@
       0,
       0,
       25
-     ]
+     ],
+     "staerke": 1.2
     }
    ],
    "sfx": [],
