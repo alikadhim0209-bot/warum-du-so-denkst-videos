@@ -396,6 +396,7 @@ def mandelstand(an, x_=False):
 
 
 # ---------- Hebelkasten, Kasse, Orgeln ----------
+HEBEL = []                                    # Stangen und Knaeufe der drei Hebel, fuer t_pulth ausgeblendet (dort zeichnet Teil C sie beweglich)
 def hebelkasten(schluessel=True):
     """Mitte im Ursprung, Front nach -y"""
     rot, g = mat('#c9362f', .5), mat(GELB, .5)
@@ -407,7 +408,7 @@ def hebelkasten(schluessel=True):
     for i, c in enumerate(('#ffc928', '#fbfbf5', '#2f6fe0')):
         x = -.24 + i * .24
         box(x, .02, .985, .1, .3, .035, mat('#39405c', .5), .012).rotation_euler = (math.radians(12), 0, 0)
-        tube([(x, .04, 1.0), (x, .1, 1.27)], .02, mat('#b9c0cf', .3, .7)); ball(x, .105, 1.31, .062, mat(c, .3), sub=3)
+        HEBEL.append(tube([(x, .04, 1.0), (x, .1, 1.27)], .02, mat('#b9c0cf', .3, .7))); HEBEL.append(ball(x, .105, 1.31, .062, mat(c, .3), sub=3))
         ball(x, -.16, .985, .022, mat(c, .4), scale=(1, 1, .5), sub=2)
     box(.2, -.232, .22, .27, .012, .54, mat('#fff0d4', .6), .005)
     # grosses Schluesselloch mit Messingschild auf der Front, rechts

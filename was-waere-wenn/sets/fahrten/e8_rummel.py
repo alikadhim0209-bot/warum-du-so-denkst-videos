@@ -19,6 +19,9 @@ else:
         'geln': ([((-1.1, .85, 1.36), (-2.1, 2.95, 1.28), 32), ((-1.25, .75, 1.36), (-2.1, 2.95, 1.28), 32)], [_E] + _S),
         'einst': ([((-3.6, -2.4, 1.55), (.7, 4.5, 1.2), 27), ((-3.1, -2.4, 1.55), (.7, 4.5, 1.2), 27)], [_E, _D, _K, (.0, 5.0, .3, 1.7, -90, '#dddddd')]),
         'hebel': ([((.6, .3, 1.45), (2.5, 3.2, 1.18), 30), ((.8, .25, 1.45), (2.5, 3.2, 1.18), 30)], [_K]),
+        'pulth': ([((1.35, 1.55, 1.55), (1.92, 3.05, 1.02), 34)], [], {'vorher': lambda: [setattr(o, 'hide_render', True) for o in HEBEL], 'nachher': lambda: [setattr(o, 'hide_render', False) for o in HEBEL]}),
+        'hand': ([((.0, 1.75, 1.42), (.0, 4.5, 1.06), 27), ((.3, 1.75, 1.42), (.3, 4.5, 1.06), 27)], [_K]),      # Teil C: KOSCHEL haelt DU die Hand hin, vor dem Gelaender
+        'neben': ([((.95, -.7, 1.42), (-.2, 4.5, 1.2), 29), ((1.2, -.7, 1.42), (.1, 4.5, 1.2), 29)], [_K]),      # Teil C: KOSCHEL laeuft neben der Gondel her
         'pult': ([((1.35, 1.55, 1.55), (1.92, 3.05, 1.02), 34)], []),
         'stand': ([((1.9, -.9, 1.5), (4.1, 4.0, 1.2), 28), ((2.2, -1.0, 1.5), (4.1, 4.0, 1.2), 28)], [_K, _M[1], _M[2]]),
         'platz': ([((-9, -9.5, 2.2), (1.4, 3.6, 1.5), 26), ((-8.4, -9.6, 2.2), (1.4, 3.6, 1.5), 26)], [_E, _D, _K] + _M),
@@ -29,7 +32,7 @@ else:
         'fern': ([((-14, -21.5, 1.6), (-2.2, 3, 1.25), 95)], [_E] + [(a, b, 0, 1.7, -90, '#7a8aa0') for a, b in ELF]),
         'kisten': ([((-6.5, -4, 1.6), (-1.5, 4, 1.2), 28), ((-6.1, -4.1, 1.6), (-1.5, 4, 1.2), 28)], [(-1.7, 3.9, 0, 1.8, -60, '#3f7f5a')]),
     }
-    _erlaubt = {'t': 'tot rad gel geln einst hebel pult stand platz kasse orgel eimer fern', 'd': 'tot gel geln hebel stand platz orgel poli', 'x': 'tot hebel kisten'}[_v].split()
+    _erlaubt = {'t': 'tot rad gel geln einst hebel pult stand platz kasse orgel eimer fern neben pulth hand', 'd': 'tot gel geln hebel stand platz orgel poli', 'x': 'tot hebel kisten'}[_v].split()
     _f = {_v + '_' + k: _alle[k] for k in _erlaubt}
 
     def _frei(an):
