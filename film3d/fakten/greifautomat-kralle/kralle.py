@@ -36,7 +36,7 @@ def _r(P, r=.08, seg=4):                 # rounds the corners of a closed profil
     return Q
 cm = lambda P: [(r*C, z*C) for r, z in P]
 def stoffe():
-    return dict(chrom=mat('chrom', '#e4e9ee', .21, 1.), chrom2=mat('chrom2', '#c4ccd4', .24, 1.), kern=mat('eisenkern', '#59636f', .3, 1.), schale=mat('schale', '#dfe5ea', .14, 1.), schnitt=mat('schnittrot', '#ff5a3c', .45), stab=mat('stabstahl', '#dfe4e8', .13, 1.), rohr=mat('fuehrung', '#f5c64a', .22, 1.), stern=mat('stern', '#2f7de0', .25, .35, lack=.6), bolzen=mat('bolzen', '#ffcf4d', .2, 1.), spule=mat('spulenkoerper', '#20242b', .4))
+    return dict(chrom=mat('chrom', '#eef2f6', .28, 1.), chrom2=mat('chrom2', '#c4ccd4', .30, 1.), kern=mat('eisenkern', '#59636f', .32, 1.), schale=mat('schale', '#dfe5ea', .14, 1.), schnitt=mat('schnittrot', '#ff5a3c', .45), stab=mat('stabstahl', '#dfe4e8', .13, 1.), rohr=mat('fuehrung', '#f5c64a', .28, 1.), stern=mat('stern', '#2f7de0', .25, .35, lack=.6), bolzen=mat('bolzen', '#ffcf4d', .30, 1.), spule=mat('spulenkoerper', '#20242b', .4))
 def kupfer():
     """copper wire whose glow is keyed: returns material; keys through leucht()"""
     if 'spulendraht' in kern._M: return kern._M['spulendraht']
