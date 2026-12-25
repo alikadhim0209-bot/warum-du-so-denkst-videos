@@ -204,7 +204,7 @@ def s9(t):                            # cross section through pair five: the cor
     gehaeuse(x_schnitt=xs); k = kern_(x_schnitt=xs); s = schluessel(RICHTIG, 'gruen', x_schnitt=xs-.0); p = Paare([4]); p.fahrt(2, lambda f: 0, RICHTIG); fd = t.wort('dreht')
     G = gruppe([k, s, p.k[4]]); key(G, 'rotation_euler', [(1, (0, 0, 0)), (fd-1, (0, 0, 0)), (t.wort('Kern')+6, (math.radians(-96), 0, 0)), (t.N, (math.radians(-90), 0, 0))])
     a = rundpfeil(1.12, 62, 118, .05, x=xs-.1); key(a, 'rotation_euler', [(1, (0, 0, 0)), (fd-1, (0, 0, 0)), (t.wort('Kern')+6, (math.radians(-58), 0, 0))])
-    kamera([(1, (xs-7.6, 3.0, 1.3), (xs, 0, -.92)), (t.N, (xs-7.2, 1.2, .8), (xs, 0, -.80))], 62)
+    kamera([(1, (xs-7.6, 3.0, 1.3), (xs, 0, -.92)), (t.N, (xs-7.2, 1.2, .8), (xs, 0, -.80))], 53)
 def s3(t):                            # whole cylinder, front half slides away, the core glows
     licht(3.4, (2.4, 0, -.6)); gehaeuse('hinten'); v = gehaeuse('vorn'); kern_(); p = Paare(); p.setze(1, {i: ANSCHLAG for i in range(6)}); schliessbart(3.5).rotation_euler.x = math.radians(150); bruecke()
     g2 = strang(umriss(), 4., 7., MM('nickel'), .035); k2 = dreh([(0, 0), (.69, 0), (.715, .025), (.715, .095), (RK, .10), (RK, .2), (0, .2)], MM('gold'), 96, achse='x'); k2.location.x = 6.92
