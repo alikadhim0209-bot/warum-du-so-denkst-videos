@@ -296,7 +296,7 @@ WIEBKE: Ja. Da. [p0.5]
 N: Dann ist Monika leer. Eine Wolke schiebt sich vor die Sonne, und alle Schatten gehen aus. [p0.4]
 N: Ihr geht einen Schritt nach vorne. Das Häuschen ist klatschnass. Nur in der Mitte ist ein Stück trocken. So lang wie Wiebke. Mit Ohren. [p0.5]
 N: Von dir sieht man nichts. [p1.0]
-N: Dann fällt es um. [p0.4]
+N: Dann fällt es um. [p0.9]
 
 ## 22 wolke
 N: Papa macht die Augen auf. Als Erstes sieht er die Wolke.
