@@ -3,7 +3,7 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T, 10), R = require('./_rueck_b')(H), B = require('./_teil_b')(H, T), { Z, A, RE, LI, halt } = H, { rnd, clamp } = T, RUHT = [.18, .93, 'relax'], FAUST = { L: [.3, .82, 'fist', 0, 'front'], R: [.3, .82, 'fist', 0, 'front'] };
   const SCHREIBT = { [LI]: [-.02, .24, 'grip', 0, 'front', undefined, .62], [RE]: [-.16, .2, 'grip', 2, 'front', undefined, .7] };
   const tw = (k, { blick = -100, ...o } = {}) => A(k, 'torwart', [-.4, 0], blick, { emo: 'calm', look: [.4, 0], lean: 3, grau: 1, talk: false, arms: { [RE]: RUHT, [LI]: RUHT }, ...o });
-  const edda = (k, o = {}) => A(k, 'edda', [1.35, 1.5, .2], -100, { emo: 'neutral', look: [-.2, .6], pitch: .3, arms: SCHREIBT, hold: { [LI]: halt('edda', 'e8_heftzu') }, talk: false, ...o });
+  const edda = (k, o = {}) => A(k, 'edda', [1.35, 1.78, .4], -100, { emo: 'neutral', look: [-.2, .6], pitch: .3, arms: SCHREIBT, hold: { [LI]: halt('edda', 'e8_heftzu') }, talk: false, ...o });
 
   Z(1, 'ST.tot', k => { H.einblend(k, 'SAMSTAG', { at: [500, 210] }); H.tafel(k, '0:9'); k.sfx('whistle', k.w('Stadion'), .2);
     tw(k); A(k, 'brandt', [.6, .3], -120, { emo: 'calm', talk: false }); edda(k); B.mitspieler(k); }, { mood: 'gross' });
@@ -22,7 +22,7 @@ module.exports = (S, T) => {
     k.sfx('thud', .35, .12); A(k, 'brandt', [.6, .3], 200, { emo: 'smile', noblink: true, look: [.4, 0], arms: { [RE]: [.02, .02, 'open', 0, 'front', undefined, .9 + .06 * Math.sin(Math.min(k.wt, 1.4) * 9)], [LI]: RUHT } }); }, { weg: .4 });
   Z(6, 'ST.weg', k => { const n = 4, v = u => { const w = clamp(u) * n, i = Math.floor(w), f = w - i; return [f < .5 ? f * 2 : 2 - f * 2, f < .5]; }; const [x, hin] = v(k.wt / k.d); for (let i = 0; i < n; i++) k.sfx('boing', k.d * (i + .5) / n, .16);
     edda(k); tw(k); A(k, 'brandt', [.6 + 3 * x, .3], hin ? -8 : 188, { talk: false, legs: 'run', freq: 5, arms: 'run', emo: x > .72 ? 'furious' : 'calm', sp: { skin: B.rot('brandt', clamp((x - .5) * 2)) }, noblink: true }); }, { weg: .5, mood: 'neugierig' });
-  Z([6, 'Edda'], 'ST.bande', k => { k.sfx('zip', .3, .15); edda(k, { emo: [[0, 'deadpan'], [.8, 'neutral']], look: [[0, -.7, -.05], [.7, -.7, 0], [1.0, -.1, .7]], pitch: .15 }); H.massband(k, [1.85, 1.22, .93], [2.5, 1.22, .93]); });
+  Z([6, 'Edda'], 'ST.bande', k => { k.sfx('zip', .3, .15); edda(k, { dy: 95, emo: [[0, 'deadpan'], [.8, 'neutral']], look: [[0, -.7, -.05], [.7, -.7, 0], [1.0, -.1, .7]], pitch: .15 }); H.massband(k, [1.85, 1.22, .93], [2.5, 1.22, .93]); });
   H.bild([6, 'Bälle'], k => { for (const i of [.3, .8, 1.3]) k.sfx('tick', i, .15); H.voll(k, 'e8_heft', { seite: 'baelle', u: [[0, .05], [k.d * .92, .8, 'lin']], s: [[0, 1], [k.d, 1.06, 'lin']] }); }, { grund: 'creme' });
   H.bild([6, 'vorbeigeflogen'], k => { H.voll(k, 'e8_heft', { seite: 'kreis', u: [[0, .62], [k.d * .28, 1, 'lin']], daumen: 1, s: [[0, 1.12], [k.d, 1.2, 'lin']] }); }, { grund: 'creme' });
   Z([6, 'Zur'], 'ST.tor', k => { const v = (a, y) => [[0, a, y - 1.6], [k.d + 2, a - 1.35 * (k.d + 2), y - 1.6 - .5 * (k.d + 2), 'lin']]; for (let i = 0; i < 4; i++) k.sfx('hop', .3 + i * .6, .12);
