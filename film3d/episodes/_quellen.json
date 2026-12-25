@@ -1,0 +1,985 @@
+{
+ "ali": {
+  "episodes": [
+   {
+    "slug": "falscher-kommissar-zimmer-214",
+    "original_title": "Police officer picks up an old woman's phone and speaks to the fake policeman who is scamming her",
+    "original_url": "https://www.heraldnet.com/news/everett-officer-catches-phone-scammer-in-the-act-goes-viral-on-tiktok",
+    "original_creator": "Posted by @dawid.outdoor; shows an officer in Everett, Washington",
+    "views": "1.5 million (TikTok, May 2024)",
+    "views_evidence": "The Daily Herald, 9 May 2024: 'as of Wednesday afternoon, the video had 1.5 million views on TikTok'. Read as search text only, page not opened. Low count for this list; ranked first because it matches the channel's own best format (trickster caught by one quiet gesture).",
+    "premise_de": "Ruth, 70, steht am Bankschalter und will 27.000 Euro abheben. Ihr Handy liegt in der offenen Handtasche, die Leitung ist noch offen: Ein angeblicher Kommissar hört jedes Wort mit und hat ihr verboten, mit jemandem darüber zu reden. Vorher am Telefon hatte er gefragt: 'Sind Sie allein?' Bankangestellte Lena wird misstrauisch, Ruth schüttelt nur ängstlich den Kopf. Hinter ihr wartet Karim, ein stiller Mann im grauen Mantel. Er sieht das leuchtende Display und hält wortlos die Hand auf.",
+    "hook_de": "Am Telefon ist die Polizei. Sie soll 27.000 Euro abheben, sofort. Dann hält ein Fremder in der Schlange einfach die Hand auf.",
+    "twist_de": "Karim fragt freundlich: 'Welche Dienststelle, Herr Kommissar?' Der Anrufer, ganz sicher: 'Kriminalpolizei, zweiter Stock, Zimmer 214.' Karim legt langsam seinen Dienstausweis auf den Tresen: 'Seltsam. In Zimmer 214 sitze ich.' Stille in der Leitung. Schlusspointe: Ruth beugt sich zum Handy und beantwortet die Frage vom Anfang: 'Sie wollten wissen, ob ich allein bin. Nein. Jetzt nicht mehr.'",
+    "cast": [
+     "Ruth (Kundin)",
+     "Lena (Bankangestellte)",
+     "Karim (stiller Mann in der Schlange, echter Kriminalbeamter)"
+    ],
+    "sets": [
+     "Bank-/Büroschreibtisch als Schalter",
+     "Wohnzimmer mit Küche (kurzer Anruf-Einstieg, 1 Einstellung)"
+    ],
+    "props": [
+     "Handy mit laufendem Anruf und Anzeige 'Polizei'",
+     "offene Handtasche",
+     "Auszahlungsbeleg über 27.000 Euro",
+     "neutraler Dienstausweis ohne echtes Wappen",
+     "Geldbündel"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Betrugsmasche 'Falsche Polizeibeamte' (gefälschte Rufnummer, Schweigegebot, Zeitdruck). Als erfundene Geschichte kennzeichnen.",
+    "facts_to_verify": [
+     "Die Polizei ruft nie unter der 110 an; die angezeigte Nummer kann gefälscht sein (Suchtext Verbraucherzentrale und Polizei NRW, bestätigt)",
+     "Die Polizei verlangt am Telefon weder Geld noch Wertsachen (bestätigt im Suchtext)",
+     "Optional im Abspann: 2025 rund 49,5 Mio. Euro Schaden, 4.646 Fälle in Deutschland (Stuttgarter Zeitung, Borncity unter Berufung auf BKA/PKS; vor Verwendung am Original prüfen)",
+     "Keine echte Dienststelle und kein echtes Hoheitszeichen zeigen"
+    ],
+    "sources": [
+     "https://www.heraldnet.com/news/everett-officer-catches-phone-scammer-in-the-act-goes-viral-on-tiktok",
+     "https://www.verbraucherzentrale.de/wissen/digitale-welt/vorsicht-falsche-polizisten-am-telefon-12273",
+     "https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.1560623.php",
+     "https://www.stuttgarter-zeitung.de/wissen/geld-weg-nerven-ruiniert-warum-so-viele-auf-schockanrufe-reinfallen-79366645.html",
+     "https://borncity.com/news/schockanrufe-und-enkeltricks-bka-warnt-vor-ki-gestuetzten-betruegern/"
+    ],
+    "why": "Der Betrüger liefert sich selbst ans Messer, eine ruhige Geste entscheidet: genau das Muster von Paket-, Kleid- und Pizza-Folge. Dazu ein Weiterleiten-Grund ('schick das deiner Oma'). Nur ein Hauptset, der Täter ist reine Stimme."
+   },
+   {
+    "slug": "halbe-halbe-sechs-steaks",
+    "original_title": "Birthday dinner, 4,600 dollars: 'I only pay for what I ordered'",
+    "original_url": "https://www.yahoo.com/news/mega-viral-argument-over-4-140423102.html",
+    "original_creator": "@viccgotti (Victor Christian)",
+    "views": "more than 13.5 million, later more than 14.4 million (TikTok, 2023)",
+    "views_evidence": "Business Insider / Yahoo: 'over 13.5 million views'; Yahoo Style: more than 14.4 million. Search text only, pages not opened.",
+    "premise_de": "Jeden Freitag gehen Jonas und Karim essen. Jonas: Salat 12 Euro, Wasser 4 Euro. Karim: Steak 49 Euro, Wein 9 Euro. Dann kommt immer derselbe Satz: 'Wir machen halbe-halbe, ist einfacher.' Jeder zahlt 37 Euro. Jonas zahlt also jedes Mal 21 Euro zu viel und schweigt, sechs Freitage lang. Am siebten Freitag sagt er schon VOR dem Bestellen freundlich: 'Heute wieder halbe-halbe?' Karim strahlt: 'Wie immer!' Und Jonas bestellt wieder nur Salat.",
+    "hook_de": "Er isst Salat, sein Freund Steak. Und jeden Freitag heißt es: 'Wir machen halbe-halbe.' Bis zum siebten Freitag.",
+    "twist_de": "Kellnerin Lena bringt die Rechnung und stellt wortlos eine große Papiertüte neben Jonas: sechs Steaks zum Mitnehmen, 294 Euro. Rechnung 368 Euro, halbe-halbe: 184 für jeden. Karims Lächeln friert ein. Jonas schiebt ihm einen kleinen Zettel hin: '6 Freitage x 21 Euro = 126 Euro.' Genau so viel zahlt Karim heute zu viel. Jonas: 'Ist einfacher, oder?' Frage an die Zuschauer: clever oder kleinlich?",
+    "cast": [
+     "Jonas (Salat)",
+     "Karim (Steak)",
+     "Lena (Kellnerin)"
+    ],
+    "sets": [
+     "Café/Restaurant (ein Tisch, zwei Lichtstimmungen für mehrere Freitage)"
+    ],
+    "props": [
+     "Salatteller, Steakteller, Weinglas, Wasserglas",
+     "Rechnung 74 Euro",
+     "Rechnung 368 Euro",
+     "Papiertüte mit sechs Boxen",
+     "kleiner Zettel mit Rechnung",
+     "Kalender mit sechs angekreuzten Freitagen"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: 'Diner's Dilemma'. Im Restaurant-Experiment von Gneezy, Haruvy und Yafe (2004) bestellten Gäste bei geteilter Rechnung teurer.",
+    "facts_to_verify": [
+     "Rechenweg geprüft: 12+4+49+9 = 74, Hälfte 37, Jonas 16, also 21 zu viel; 6 x 21 = 126; 6 x 49 = 294; 294+74 = 368, Hälfte 184; Karims Verzehr 58, also 126 zu viel",
+     "Studie: Sechsergruppen in Haifa, höherer Verzehr bei geteilter Rechnung (Abstract im Suchtext bestätigt)",
+     "Zahlen 37 Schekel (jeder zahlt selbst) und 51 Schekel (geteilt) stammen aus einer Zweitquelle; Originaltabelle war nicht abrufbar, vor Nennung prüfen. Wikipedia erwähnt auch einen Vergleich ohne Unterschied"
+    ],
+    "sources": [
+     "https://www.yahoo.com/news/mega-viral-argument-over-4-140423102.html",
+     "https://sg.style.yahoo.com/viral-argument-over-4-600-221523127.html",
+     "https://ideas.repec.org/a/ecj/econjl/v114y2004i495p265-280.html",
+     "https://www.goodreads.com/author_blog_posts/4828751-free-riding-a-la-carte",
+     "https://en.wikipedia.org/wiki/Unscrupulous_diner%27s_dilemma"
+    ],
+    "why": "Jeder kennt so einen Karim. Die Zahlen gehen auf den Euro genau auf, das lädt zum Nachrechnen und nochmal Ansehen ein. Kein Betrug am Restaurant, daher klar anders als Haar-, Geburtstags- und Buffet-Folge. Nur ein Set."
+   },
+   {
+    "slug": "kuckuck-im-hotelfoto",
+    "original_title": "The photo of the empty hotel bed (Live Photo)",
+    "original_url": "https://www.businessinsider.nl/viral-tiktok-shows-the-moment-serena-kerrigan-said-she-caught-a-man-cheating-on-her-through-a-live-photo-mishap",
+    "original_creator": "Serena Kerrigan",
+    "views": "11.2 million (TikTok, within days, May 2021)",
+    "views_evidence": "Business Insider: 'over 2.2 million likes and 11.2 million views as of Wednesday'. Search text only, page not opened.",
+    "premise_de": "Jonas ist angeblich auf Dienstreise, 400 Kilometer entfernt. Lena sitzt um 21 Uhr allein auf dem Sofa. Durch die Wand ruft wie jede Stunde die Kuckucksuhr der neuen Nachbarin. Eine Minute später kommt sein Foto: ein leeres Hotelbett. 'Nur ich und das leere Zimmer. Vermiss dich.' Lena lächelt und legt den Finger auf das Bild. Es bewegt sich, denn das Handy hat ein paar Sekunden mit Ton gespeichert. Man sieht nur das Bett. Aber man hört etwas.",
+    "hook_de": "Er schickt ihr ein Foto von seinem leeren Hotelbett. Dann legt sie den Finger auf das Bild und hört etwas.",
+    "twist_de": "Kuckuck. Dieselbe Uhr, dieselbe Uhrzeit. Er ist nicht 400 Kilometer weg, sondern vier Meter: hinter ihrer Wohnzimmerwand. Lena schreit nicht. Sie stellt seine Hausschuhe ordentlich vor die Tür der Nachbarin, klingelt und schreibt ihm: 'Du hast was vergessen.' Jonas öffnet, sieht zuerst die Schuhe, dann sie. Hinter ihm ruft die Uhr.",
+    "cast": [
+     "Lena",
+     "Jonas"
+    ],
+    "sets": [
+     "Wohnzimmer mit Küche",
+     "Wohnungsflur mit zwei Türen"
+    ],
+    "props": [
+     "Handy mit Chat und bewegtem Foto",
+     "Kuckucksuhr (Großaufnahme)",
+     "Herren-Hausschuhe",
+     "Türklingel"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Bewegte Handyfotos speichern kurze Momente vor und nach dem Auslösen, je nach Gerät mit Ton.",
+    "facts_to_verify": [
+     "1,5 Sekunden vor und nach dem Auslösen (Hersteller-Hilfeseite im Suchtext bestätigt)",
+     "Tonaufnahme: nur über Fachpresse (Macworld) belegt; an einem Gerät testen",
+     "Ob Bewegung und Ton beim Versand erhalten bleiben, hängt von Handy und Messenger ab: im Text 'manche Handys' sagen",
+     "Keine Marke und keine echte App-Oberfläche zeigen; Echtheit des Original-Clips ist nicht belegt"
+    ],
+    "sources": [
+     "https://www.businessinsider.nl/viral-tiktok-shows-the-moment-serena-kerrigan-said-she-caught-a-man-cheating-on-her-through-a-live-photo-mishap",
+     "https://support.apple.com/en-mt/104966",
+     "https://www.macrumors.com/how-to/live-photos-iphone-ipad"
+    ],
+    "why": "Die Uhr wird offen in den ersten Sekunden gesetzt, aufmerksame Zuschauer lösen es kurz vor Lena. Eine Handyfunktion, die danach jeder ausprobiert. Eigener Beweis (Ton statt zweiter Frau) und eine stille Geste statt Streit. Nur zwei Figuren, viele billige Großaufnahmen."
+   },
+   {
+    "slug": "brief-im-mantelfutter",
+    "original_title": "Martha's letter in the 7-dollar handbag ('Be a Martha')",
+    "original_url": "https://www.comicsands.com/purse-from-goodwill-inheritance-note",
+    "original_creator": "@marthainfused (Lynora Silverman)",
+    "views": "12.8 to 12.9 million (TikTok, 2022)",
+    "views_evidence": "Comic Sands: 'viewed more than 12.8 million times'; Market Realist: 'over 12.9 million views'. Search text only, pages not opened.",
+    "premise_de": "Lena kauft gebraucht einen alten Wintermantel für 12 Euro. Im Futter knistert es: ein Umschlag mit 500 Euro, ein kleiner Schlüssel und ein Brief. In der Rückblende schreibt Ruth am Tisch: 'Wenn Sie das lesen, hat mein Sohn den Mantel weggegeben, ohne auch nur in die Taschen zu sehen. Das Geld ist für Ihre Mühe. Um eines bitte ich Sie: Bringen Sie ihm den Mantel einmal zurück.' Darunter steht seine Adresse, und auf der Rückseite noch ein Satz, den Lena uns verschweigt.",
+    "hook_de": "Der Mantel kostet 12 Euro. Im Futter steckt ein Brief an SIE, und die Frau, die ihn schrieb, ist tot.",
+    "twist_de": "Viktor öffnet im Anzug, schaut kaum hin: 'Den alten Fetzen? Behalten Sie ihn.' Lena nickt, greift ins Futter und hält ruhig den Schlüssel hoch. Viktor erkennt ihn: Mutters Schließfach, das er seit Monaten sucht. Erst jetzt hören wir die Rückseite des Briefes in Ruths Stimme: 'Nimmt er ihn in den Arm, geben Sie ihm den Schlüssel. Sagt er Fetzen, dann behalten Sie ihn.' Offenes Ende auf den Schlüssel zwischen beiden. Frage: Würdest du ihn ihm trotzdem geben?",
+    "cast": [
+     "Lena (Käuferin)",
+     "Ruth (Verfasserin, Rückblende und Stimme)",
+     "Viktor (Sohn)"
+    ],
+    "sets": [
+     "Wohnzimmer mit Küche",
+     "Wohnungsflur/Haustür"
+    ],
+    "props": [
+     "Wintermantel mit aufgetrenntem Futter",
+     "Umschlag mit 500 Euro",
+     "kleiner Schließfachschlüssel",
+     "handgeschriebener Brief, Vorder- und Rückseite",
+     "Preisschild 12 Euro"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Geld, das Verstorbene verstecken, ist rechtlich meist kein 'Schatz', sondern gehört zum Nachlass.",
+    "facts_to_verify": [
+     "LG Düsseldorf, 27.7.2012, 15 O 103/11: Geld im Kachelofen gehörte den Erben, kein Schatzfund nach § 984 BGB (im Suchtext bestätigt)",
+     "Kein Urteil genau zu gekaufter Kleidung gefunden: NICHT behaupten, Lena dürfe es behalten; als moralische Frage stellen und im angepinnten Kommentar auflösen",
+     "Ob ein solcher Brief als Testament gelten könnte (§ 2247, § 2065 BGB), ist offen und sollte im Video nicht behandelt werden"
+    ],
+    "sources": [
+     "https://www.comicsands.com/purse-from-goodwill-inheritance-note",
+     "https://marketrealist.com/what-did-this-woman-find-in-her-thrift-store-bag/",
+     "https://www.iww.de/ee/gesetzliche-und-gewillkuerte-erbfolge/schatzfund-kein-schatz-geld-im-kachelofen-gehoert-zum-erbe-n59315",
+     "https://lexetius.com/BGB/984"
+    ],
+    "why": "Ein Brief als Falle: Der Sohn fällt mit einem einzigen Wort durch. Zwei Enthüllungen wie im Original, aber mit eigenem Test statt Ehebruch-Pointe. Starke Streitfrage und ein überraschender Rechtsfakt für die Kommentare."
+   },
+   {
+    "slug": "der-junge-der-klingelt",
+    "original_title": "Lonely 11-year-old rings a neighbour's doorbell and asks whether they know any kids who could be his friends",
+    "original_url": "https://ksat.com/news/texas/2023/07/11/community-rallies-around-bullied-texas-boy-who-knocked-on-neighbors-door-to-look-for-friends",
+    "original_creator": "Neighbour's doorbell video, Amarillo, Texas (private child: do not name or depict)",
+    "views": "about 65 to 69 million (TikTok, July 2023)",
+    "views_evidence": "KSAT: 67.7 million views and 10.7 million likes in under a week; NBC DFW: over 65 million; iHeart: 69 million. Search text only, pages not opened.",
+    "premise_de": "Emil, 10, klingelt im ganzen Haus und fragt überall dasselbe: 'Kennen Sie jemanden, der einen Freund sucht?' Die Leute halten ihn für einsam. In seinem Heft streicht er Tür um Tür durch. Nur Viktor im zweiten Stock macht nie auf, jeden Tag um vier bleibt die Tür zu. Heute reißt er sie auf und schimpft: 'Such dir deine Freunde woanders!'",
+    "hook_de": "Jeden Tag um vier klingelt derselbe Junge. Heute macht Viktor endlich auf, und er ist wütend.",
+    "twist_de": "Emil sagt leise: 'Der Freund ist nicht für mich. Der ist für Sie.' Er wohnt nebenan und hört durch die Wand, wie Viktor jeden Abend allein Schach spielt und 'Schach' zu niemandem sagt. Viktor findet kein Wort. Am nächsten Tag um vier klingelt es wieder. Vor der Tür steht Ruth aus dem vierten Stock mit einem Schachbrett: 'Der Junge sagt, Sie suchen einen Gegner.' Emil macht in seinem Heft einen Haken.",
+    "cast": [
+     "Emil",
+     "Viktor",
+     "Ruth"
+    ],
+    "sets": [
+     "Wohnungsflur/Haustür",
+     "Wohnzimmer mit Küche (Schachtisch, leerer Stuhl gegenüber)"
+    ],
+    "props": [
+     "Schulheft mit durchgestrichenen Türnummern",
+     "Türklingel",
+     "Schachbrett",
+     "leerer Stuhl",
+     "Uhr auf 16:00"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Einsamkeit in Deutschland laut Einsamkeitsbarometer 2024.",
+    "facts_to_verify": [
+     "2021 fühlten sich rund 11 Prozent der Menschen ab 18 einsam, 2020 über 28 Prozent (Ärzteblatt zum Einsamkeitsbarometer, im Suchtext bestätigt; Nachkommastellen im Primärbericht prüfen)",
+     "Namen, Aussehen und Diagnosen des echten Jungen nicht verwenden"
+    ],
+    "sources": [
+     "https://ksat.com/news/texas/2023/07/11/community-rallies-around-bullied-texas-boy-who-knocked-on-neighbors-door-to-look-for-friends",
+     "https://kfiam640.iheart.com/content/2023-07-19-11-year-old-texas-boy-rings-a-doorbell-looking-for-friends",
+     "https://www.aerzteblatt.de/news/einsamkeit-trifft-verstaerkt-junge-frauen-und-alleinerziehende-aa65f684-fd73-4c88-8695-edfa1b5eedf1",
+     "https://www.bmbfsfj.bund.de/einsamkeitsbarometer"
+    ],
+    "why": "Höchste Reichweite der Liste und das stärkste eigene Muster des Kanals: ein Kindersatz lässt einen harten Mann verstummen. Die Umkehrung (er sucht nicht für sich) ist neu gegenüber dem Original. Flur und Tür sind billig zu rendern."
+   },
+   {
+    "slug": "vier-kekse-tisch-acht",
+    "original_title": "CEO Catches A Homeless Man Stealing Pizza, The Ending Will Shock You",
+    "original_url": "https://www.facebook.com/dharmannofficial/videos/ceo-catches-a-homeless-man-stealing-pizza-the-ending-will-shock-you/608675253372467/",
+    "original_creator": "Dhar Mann (fiction)",
+    "views": "about 44 million (Facebook)",
+    "views_evidence": "Facebook listing in search text: '44M views, 102K likes, 28K loves, 4.9K comments, 81K shares'. Page not opened.",
+    "premise_de": "Viktor, Anzug, Telefon am Ohr, setzt sich im vollen Café an einen Tisch. Vor ihm ein Teller mit vier Keksen, gegenüber Karim in abgewetzter Arbeitsjacke. Karim nimmt sich einen Keks. Viktor starrt ihn an und nimmt demonstrativ auch einen. Karim nimmt den dritten. Kein Wort. Dann bricht Karim den letzten Keks in der Mitte durch und schiebt Viktor lächelnd die Hälfte hin. Da platzt Viktor: 'Bedienung! Dieser Mann isst meine Kekse!'",
+    "hook_de": "Ein Fremder isst seine Kekse, direkt vor seinen Augen. Und dann bietet er ihm auch noch die Hälfte an.",
+    "twist_de": "Kellnerin Lena sagt nichts. Sie dreht nur das kleine Tischschild um: Acht. Dann zeigt sie zum Nebentisch, Nummer sieben: Dort stehen Viktors Kaffee und vier unberührte Kekse. Er hat die ganze Zeit vom Teller des anderen gegessen. Karim steht auf, lässt die Hälfte liegen und sagt: 'Die dürfen Sie trotzdem haben.'",
+    "cast": [
+     "Viktor",
+     "Karim",
+     "Lena (Kellnerin)"
+    ],
+    "sets": [
+     "Café/Restaurant (zwei Nachbartische)"
+    ],
+    "props": [
+     "Teller mit vier Keksen (Zustände 4, 3, 2, halbiert)",
+     "Tischschilder 7 und 8",
+     "Kaffeetasse",
+     "Bestellbon mit Tischnummer 7",
+     "Handy"
+    ],
+    "true_or_fiction": "Fiktion nach einer bekannten Wanderlegende ('The Packet of Biscuits'), eigene Fassung. Wahrer Kern: vorschnelles Urteil über Fremde.",
+    "facts_to_verify": [
+     "Die Legende ist seit den 1970er Jahren in England belegt, Fassungen ab 1972; Douglas Adams erzählt sie 1984 in 'So Long, and Thanks for All the Fish' (Suchtext Snopes u. a.)",
+     "Nicht als wahre Begebenheit ausgeben; keine wörtliche Übernahme von Adams oder dem Gedicht 'The Cookie Thief'"
+    ],
+    "sources": [
+     "https://www.facebook.com/dharmannofficial/videos/ceo-catches-a-homeless-man-stealing-pizza-the-ending-will-shock-you/608675253372467/",
+     "https://www.snopes.com/crime/safety/cookies.htm",
+     "https://www.markmeynell.net/2013/07/25/douglas-adams-eats-biscuits-on-cambridge-station/"
+    ],
+    "why": "Der Zuschauer steht selbst auf der falschen Seite und wird mitertappt. Fast wortlos, lebt von Blicken und vom schrumpfenden Teller. Ein gedrehtes Tischschild klärt alles: die ruhige Geste, die auf dem Kanal funktioniert, hier gegen den Ankläger statt gegen einen Betrüger. Ein Set."
+   },
+   {
+    "slug": "laptop-bleibt-im-buero",
+    "original_title": "'Your laptop stays in the office': the manager who could not reach her after hours",
+    "original_url": "https://www.themarysue.com/her-manager-told-her-to-keep-her-laptop-in-the-office-now-they-couldnt-reach-her-on-microsoft-teams-this-is-what-we-call-malicious-compliance/",
+    "original_creator": "Melissa (surname and handle not found)",
+    "views": "more than 1 million (TikTok)",
+    "views_evidence": "The Mary Sue: 'amassing more than a million views'. Search text only, single outlet, page not opened. Lowest count of the eight; chosen for cast fit and as the only workplace story.",
+    "premise_de": "Chef Viktor traut niemandem. Neue Regel, schriftlich, mit Unterschrift: Laptops bleiben im Büro, Schublade abschließen, Schlüssel nur bei ihm. Lena fragt noch: 'Auch wenn abends etwas dringend ist?' Viktor: 'Ausnahmslos.' Punkt 18 Uhr legt sie den Laptop in die Schublade, er schließt selbst ab. Um 21:40 Uhr steht er allein im Büro und ruft sie an: Der wichtigste Kunde braucht sofort die Präsentation.",
+    "hook_de": "Der Laptop bleibt im Büro, ausnahmslos, sagt der Chef. Um 21:40 Uhr ruft er sie panisch an.",
+    "twist_de": "'Wo ist die Datei?' 'Auf dem Laptop.' 'Und wo ist der Laptop?' 'In der Schublade.' 'Die ist abgeschlossen!' Lena trinkt einen Schluck Tee: 'Ja. Und wer hat den einzigen Schlüssel?' Viktor greift langsam in seine Jackentasche. Am nächsten Morgen ist der Zettel weg, und der Laptop liegt mit einer neuen Notiz auf ihrem Platz: 'Bitte mitnehmen.' Lena legt ihn um 18 Uhr trotzdem zurück in die Schublade: 'Nein, danke. Die Regel war gut.'",
+    "cast": [
+     "Viktor (Chef)",
+     "Lena (Angestellte)"
+    ],
+    "sets": [
+     "Büroschreibtisch (Tag und Nacht)",
+     "Wohnzimmer mit Küche (Abend)"
+    ],
+    "props": [
+     "Laptop ohne Logo",
+     "Schublade mit Schloss",
+     "kleiner Schlüssel",
+     "unterschriebener Regelzettel",
+     "neue Notiz 'Bitte mitnehmen'",
+     "Uhr 18:00 und 21:40",
+     "Handy",
+     "Teetasse"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: 'Dienst nach Vorschrift'. In Deutschland gibt es kein ausdrückliches gesetzliches Recht auf Nichterreichbarkeit.",
+    "facts_to_verify": [
+     "BAG, 23.8.2023, 5 AZR 349/22: Ein Notfallsanitäter musste eine Dienstplan-SMS in der Freizeit zur Kenntnis nehmen; daher NICHT behaupten, man dürfe den Chef abends immer ignorieren",
+     "Falls die elf Stunden Ruhezeit (§ 5 ArbZG) genannt werden: Wortlaut und Ausnahmen vorher prüfen",
+     "Lena geht ans Telefon und hilft korrekt, sie verweigert keine Pflicht"
+    ],
+    "sources": [
+     "https://www.themarysue.com/her-manager-told-her-to-keep-her-laptop-in-the-office-now-they-couldnt-reach-her-on-microsoft-teams-this-is-what-we-call-malicious-compliance/",
+     "https://www.bundesarbeitsgericht.de/wp-content/uploads/2023/12/5-AZR-349-22.pdf",
+     "https://www.taylorwessing.com/de/insights-and-events/insights/2024/01/bag-pflicht-zur-kenntnisnahme"
+    ],
+    "why": "Der Chef hat die Lösung die ganze Zeit in der eigenen Tasche: sichtbare, wortlose Pointe, die über das Original hinausgeht. Hohes Teilen unter Kollegen. Sehr günstig: zwei Figuren, zwei Sets, viel Telefondialog."
+   },
+   {
+    "slug": "das-schild-am-schalstand",
+    "original_title": "The Power of Words (blind man's sign)",
+    "original_url": "https://www.cbsnews.com/newyork/news/power-of-words-video-creator-has-advice-for-new-yorkers",
+    "original_creator": "Andrea Gardner / Purplefeather (UK)",
+    "views": "over 14.5 million (YouTube, undated article)",
+    "views_evidence": "CBS New York: 'over 14.5 million hits to date'. Search text only, page not opened.",
+    "premise_de": "Ruth sitzt in der kalten Altstadt an einem kleinen Tisch voller blauer Schals. Auf ihrem Schild steht: 'Schals, 10 Euro.' Den ganzen Vormittag bleibt niemand stehen. Lena kauft auch nichts. Sie fragt nur: 'Warum sind alle blau?' Ruth antwortet leise, wir hören es nicht. Da dreht Lena das Schild um und schreibt etwas Neues darauf. Eine Stunde später ist der Tisch fast leer, die Dose voll, und manche geben zwanzig statt zehn.",
+    "hook_de": "Sie kauft der alten Frau nichts ab. Sie nimmt ihr das Schild weg. Eine Stunde später ist fast alles verkauft.",
+    "twist_de": "Karim bleibt stehen, liest das Schild und nimmt still die Mütze ab. Erst jetzt sehen wir den Text: 'Jeden Winter einen für meinen Mann. Dieses Jahr braucht er keinen mehr.' Der letzte Schal liegt noch da. Lena will ihn bezahlen, doch Ruth legt ihn ihr um: 'Der ist nicht zu verkaufen. Der ist für die, die gefragt hat.'",
+    "cast": [
+     "Ruth (Verkäuferin)",
+     "Lena (Passantin)",
+     "Karim (Käufer)"
+    ],
+    "sets": [
+     "Altstadtstraße"
+    ],
+    "props": [
+     "kleiner Tisch mit blauen Schals (voll, halb, ein Schal)",
+     "Pappschild mit altem und neuem Text",
+     "Filzstift",
+     "Blechdose mit Scheinen",
+     "Uhr oder Glockenturm für den Zeitsprung"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Geschichten steigern den Wert von Dingen. Projekt 'Significant Objects' (2009): Flohmarktkram für 128,74 Dollar brachte mit erfundenen Geschichten 3.612,51 Dollar.",
+    "facts_to_verify": [
+     "128,74 Dollar Einkauf und 3.612,51 Dollar Erlös für die ersten 100 Objekte (beide Zahlen im Suchtext der Projektseite bestätigt; rechnerisch rund 28-fach)",
+     "Das Projekt ist kein kontrolliertes Experiment, die Texte waren ausdrücklich erfunden: 'Projekt' statt 'wissenschaftlicher Beweis' sagen",
+     "Text des Originalschilds nicht übernehmen"
+    ],
+    "sources": [
+     "https://www.cbsnews.com/newyork/news/power-of-words-video-creator-has-advice-for-new-yorkers",
+     "https://significantobjects.com/2010/05/24/first-100-stories-vs-second-100-stories-the-numbers/",
+     "https://www.themarginalian.org/2012/08/06/significant-objects-book/"
+    ],
+    "why": "Offene Frage 'Was steht auf dem Schild?' bis kurz vor Schluss, also hohe Durchschaurate und ein guter Fragetitel. Eigene Figuren, eigener Satz, eigene Zusatzpointe und ein verblüffender echter Zahlenfakt. Einzige Straßenfolge, passt in den Winter, ein Set."
+   }
+  ]
+ },
+ "psyche": {
+  "episodes": [
+   {
+    "slug": "handy-klingelt-am-ohr",
+    "original_title": "Who TF Did I Marry?!? (the husband whose daily calls to his brother had nobody on the line)",
+    "original_url": "https://www.aol.com/news/watch-tf-did-marry-series-235841482.html",
+    "original_creator": "Reesa Teesa (@reesamteesa), TikTok, Februar 2024",
+    "views": "35 Mio. (Teil 1, Stand 26.02.2024); ganze Serie über 437 Mio. (Stand 01.03.2024)",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft, Seiten nicht geöffnet): AOL nennt 35 Mio. für Teil 1; Time https://time.com/6696963/who-tf-did-i-marry-tiktok-series nennt früher 22,8 Mio.; Yahoo 437,4 Mio. für die Serie. Link ist ein Artikel, nicht das Video. Von mir nicht erneut geprüft.",
+    "premise_de": "Jeden Morgen um sieben steht Jonas in der Küche und telefoniert mit seinem Bruder. Lena kennt den Bruder nur aus diesen Gesprächen: das kaputte Knie, der neue Hund, der Ärger mit dem Vermieter. So viele Einzelheiten, also hat sie nie nachgefragt. Dann klingelt es an der Wohnungstür. Karim steht davor, einen alten Brief in der Hand: \"Ich bin Jonas' Bruder. Wir haben seit sechs Jahren kein Wort geredet.\" Lena sagt Jonas nichts davon. Am nächsten Morgen steht er wieder in der Küche, Handy am Ohr, und lacht: \"Nein, echt? Der Hund schon wieder?\" Schluss: Unser Gehirn geht erst einmal davon aus, dass jemand die Wahrheit sagt, und Einzelheiten fühlen sich an wie Beweise. Ein einziger Anruf hätte gereicht.",
+    "hook_de": "Jeden Morgen telefoniert er mit seinem Bruder. Heute klingelt das Handy. An seinem Ohr. Mitten im Gespräch. (Titel: Warum klingelt sein Handy, WÄHREND er telefoniert?)",
+    "twist_de": "Das Handy klingelt an seinem Ohr, während er hineinspricht. Er nimmt es langsam herunter. Auf dem Display steht: Lena. Sie steht in der Tür, ihr eigenes Handy in der Hand, und sagt nur: \"Grüß deinen Bruder. Er sitzt im Wohnzimmer.\"",
+    "cast": [
+     "Lena",
+     "Jonas",
+     "Karim (Bruder)"
+    ],
+    "sets": [
+     "Wohnzimmer mit Küche",
+     "Wohnungsflur mit Wohnungstür"
+    ],
+    "props": [
+     "Handy von Jonas (Großaufnahme Display mit Anruf \"Lena\")",
+     "Handy von Lena",
+     "alter Briefumschlag",
+     "Kaffeetasse",
+     "Wanduhr 7:00"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: Truth-Default-Theorie (Timothy Levine, 2014). Ohne konkreten Anlass zum Zweifel nehmen wir passiv an, dass andere ehrlich sind. Ergänzend Bond und DePaulo 2006: Menschen erkennen Lüge oder Wahrheit im Schnitt nur zu 54 Prozent richtig.",
+    "facts_to_verify": [
+     "Levine 2014, Journal of Language and Social Psychology 33(4), 378-392, DOI 10.1177/0261927X14535916: Grundaussage per Suche bestätigt, Volltext nicht geöffnet",
+     "Bond und DePaulo 2006: 206 Dokumente, 24.483 Urteilende, 54 Prozent richtig (per Suche bestätigt); Lügen zu 47, Wahrheiten zu 61 Prozent erkannt",
+     "Der Satz 'Einzelheiten fühlen sich an wie Beweise' ist eine Deutung der Geschichte, kein Ergebnis dieser beiden Arbeiten: im Text nicht als Studienergebnis ausgeben",
+     "Nicht als wahre Geschichte und nicht mit Bezug auf die Urheberin erzählen: Der mutmaßliche Ex-Mann bestreitet ihre Darstellung"
+    ],
+    "sources": [
+     "https://www.gwern.net/doc/psychology/2014-levine.pdf",
+     "https://pubmed.ncbi.nlm.nih.gov/16859438/",
+     "https://en.wikipedia.org/wiki/Truth-default_theory",
+     "https://www.aol.com/news/watch-tf-did-marry-series-235841482.html",
+     "https://time.com/6696963/who-tf-did-i-marry-tiktok-series"
+    ],
+    "why": "Entspricht dem stärksten Muster des Kanals: Ein Trickser wird mit einer einzigen leisen Geste erwischt, und die Titelfrage löst sich erst am Ende. Das Bild versteht man ohne Ton. Abgrenzung: 'Er lügt sogar OHNE Grund' zeigt, wie man Lügner erkennt; die Krankmeldungs-Folge fragt, warum wir Kranken glauben, und liegt damit am nächsten. Hier geht es um Vertrauen in der Beziehung."
+   },
+   {
+    "slug": "wir-teilen-durch-drei",
+    "original_title": "The $4,600 birthday dinner: \"I'm not splitting the bill\"",
+    "original_url": "https://www.yahoo.com/news/mega-viral-argument-over-4-140423102.html",
+    "original_creator": "Victor Christian (@viccgotti), TikTok, Juli 2023",
+    "views": "über 13,5 Mio. (Business Insider); späterer Bericht über 14,4 Mio.",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft, Seiten nicht geöffnet): Business Insider über Yahoo nennt über 13,5 Mio. Link ist ein Artikel. Der Clip war laut Complex gestellt. Von mir nicht erneut geprüft.",
+    "premise_de": "Jeden ersten Freitag im Monat essen Lena, Jonas und Viktor zusammen. Lena nimmt Salat und Wasser: 12 Euro. Jonas Nudeln und Cola: 21. Viktor Steak, Rotwein und Nachtisch: 102. Dann klappt Viktor die Karte zu und sagt seinen Lieblingssatz: \"Ach, wir teilen einfach durch drei.\" Macht 45 Euro für jeden. Lena zahlt und sagt nichts, sie will nicht kleinlich wirken. Beim nächsten Mal hebt sie schon die Hand, bevor Viktor die Karte aufschlägt. Danach der Beleg: In einem echten Restaurant-Experiment bestellten Gäste für rund 37 Schekel, wenn jeder selbst zahlte, für 51, wenn geteilt wurde, und für 82, wenn alles bezahlt war.",
+    "hook_de": "Sie aß einen Salat für 9 Euro und zahlte 45. Beim nächsten Mal sagte sie nur einen Satz. (Titel: Was sagte sie dem Kellner, dass er plötzlich nur noch LEITUNGSWASSER bestellte?)",
+    "twist_de": "Lena sagt freundlich zum Kellner: \"Heute bitte drei Rechnungen.\" Viktor schaut lange in die Karte, klappt sie zu: \"Für mich nur eine Suppe. Und Leitungswasser.\" Drei kleine Bons liegen auf dem Tisch, seiner ist der kleinste. Zweiter Schlag: Im Experiment bestellten auch ganz normale Gäste mehr, sobald geteilt wurde. Vielleicht sitzt an deinem Tisch gar kein Viktor. Vielleicht bist du es.",
+    "cast": [
+     "Lena",
+     "Jonas",
+     "Viktor"
+    ],
+    "sets": [
+     "Restaurant (ein Tisch, zwei Abende; Kellner nur als Stimme und Hand am Bildrand)"
+    ],
+    "props": [
+     "Speisekarte",
+     "langer Kassenbon (135 Euro)",
+     "drei kurze Bons",
+     "Salatteller",
+     "Steakteller",
+     "Rotweinglas",
+     "Wasserglas",
+     "Geldscheine"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: das Restaurant-Experiment von Gneezy, Haruvy und Yafe (2004), bekannt als Unscrupulous Diner's Dilemma. Teilen alle die Rechnung, bestellt man im Schnitt mehr.",
+    "facts_to_verify": [
+     "37, 51 und 82 Schekel pro Person (selbst zahlen, teilen, alles bezahlt): nur in einer Zweitquelle gefunden, Originalaufsatz nicht zugänglich; vor Produktion im PDF prüfen",
+     "Gruppen zu sechs Personen, echtes Restaurant (Suchtreffer zum Aufsatz)",
+     "Die Teilnehmenden bevorzugten laut Aufsatz trotzdem das getrennte Zahlen",
+     "Rechnung der Geschichte: 12 + 21 + 102 (Steak 52, Wein 36, Nachtisch 14) = 135, geteilt durch 3 = 45",
+     "Den viralen Clip nicht als echten Fall zitieren"
+    ],
+    "sources": [
+     "https://ideas.repec.org/a/ecj/econjl/v114y2004i495p265-280.html",
+     "https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/splitting-bill.pdf",
+     "https://en.wikipedia.org/wiki/Unscrupulous_diner%27s_dilemma",
+     "https://www.yahoo.com/news/mega-viral-argument-over-4-140423102.html"
+    ],
+    "why": "Alltagstrickser, ein ruhiger Satz, sofort sichtbare Wirkung: dieselbe Bauart wie Kleid, Pizza und Paket, die auf dem Kanal am besten liefen. Spaltet jeden Freundeskreis und füllt die Kommentare. Billig: ein Set, sitzende Figuren."
+   },
+   {
+    "slug": "papa-luegt-jeden-tag",
+    "original_title": "My Dad's Story: Dream for My Child",
+    "original_url": "https://www.marketing-interactive.com/metlife-strikes-a-chord-with-heartwarming-tvc",
+    "original_creator": "MetLife Hong Kong, 2015",
+    "views": "über 10,6 Mio. auf YouTube; rund 27 Mio. auf YouTube und Facebook zusammen",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft, Seiten nicht geöffnet): 10,6 Mio. aus einem Artikel von 2015 ohne genannte Redaktion; Fallstudie https://netimperative.com/2015/11/case-study-heart-wrenching-met-life-ad-shows-sacrifices-parents-make nennt etwa 27 Mio. zusammen; Marketing-Interactive über 7 Mio. auf dem offiziellen Kanal. Von mir nicht erneut geprüft.",
+    "premise_de": "Karim findet abends Emils Schulheft auf dem Küchentisch. Thema: Mein Vater. Er liest, und Emils Stimme erzählt: \"Mein Papa lügt. Er sagt, er hat schon gegessen. Aber in der Spüle steht nur mein Teller. Er sagt, er hat Urlaub. Aber er schaut jeden Morgen in den Briefkasten und wird ganz still. Er sagt, alles ist gut. Das sagt er immer dann, wenn nichts gut ist.\" Zwischen den Sätzen sehen wir, was wirklich war: der leere Platz, das Kündigungsschreiben, das Lächeln, das er vor der Kinderzimmertür aufsetzt. Schluss: Kinder kennen die Einzelheiten vielleicht nicht. Aber dass etwas nicht stimmt, spüren sie oft. Ein ehrlicher Satz hilft mehr als ein perfektes Lächeln.",
+    "hook_de": "\"Mein Papa lügt. Jeden Tag.\" Das steht im Schulheft seines Sohnes. Und es geht noch weiter. (Titel: Was stand im Aufsatz seines Sohnes, dass dieser Vater kein Wort mehr rausbekam?)",
+    "twist_de": "Der letzte Absatz: \"Ich lüge auch. Ich sage immer, ich bin satt. Dann bleibt für Papa was übrig.\" Karim blickt auf. Emil steht in der Tür und schiebt ihm seinen halb vollen Teller hin. Karim atmet aus: \"Setz dich. Ich erzähl dir, was los ist.\"",
+    "cast": [
+     "Emil",
+     "Karim"
+    ],
+    "sets": [
+     "Wohnzimmer mit Küche (Küchentisch, Abendlicht)",
+     "Wohnungsflur"
+    ],
+    "props": [
+     "Schulheft mit Kinderschrift",
+     "ein halb voller Teller",
+     "leerer zweiter Platz",
+     "Kündigungsschreiben",
+     "Briefumschlag"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: Waters, Karnilowicz, West und Mendes (2020). Sollten Eltern ihre Gefühle nach Stress vor dem Kind verbergen, beeinflusste das die Übertragung von Stress zwischen beiden, und Eltern wie Kinder waren im Miteinander weniger zugewandt.",
+    "facts_to_verify": [
+     "Journal of Family Psychology 2020, DOI 10.1037/fam0000664: 107 Eltern-Kind-Paare, 47 Prozent Väter (per Suche bestätigt)",
+     "Die Zahl 109 gehört vermutlich zur Schwesterstudie 'Not in Front of the Kids' (Karnilowicz u. a.); nicht vermischen",
+     "Laborstudie mit kurzer gemeinsamer Aufgabe: nicht behaupten, sie zeige, dass Kinder Lügen erkennen oder Langzeitfolgen davontragen",
+     "Der Satz 'ein ehrlicher Satz hilft mehr' ist Einordnung des Kanals, kein direktes Studienergebnis"
+    ],
+    "sources": [
+     "https://sciencedaily.com/releases/2020/04/200423154211.htm",
+     "https://www.wendyberrymendes.com/s/keep_it.pdf",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6764913/",
+     "https://www.marketing-interactive.com/metlife-strikes-a-chord-with-heartwarming-tvc"
+    ],
+    "why": "Das Kind, dessen Satz den Vater verstummen lässt, brachte auf dem Kanal 308.869 Aufrufe. Neu ist die doppelte Lüge: Beide hungern füreinander. Damit hat die Folge ein eigenes Ende und kopiert den Werbefilm nicht. Nur zwei Figuren und fast ein Set."
+   },
+   {
+    "slug": "fotos-auf-dem-einkaufszettel",
+    "original_title": "Wife's cut-out picture shopping list for her husband (aisle, price, photo)",
+    "original_url": "https://au.finance.yahoo.com/news/wife-shopping-list-incompetent-husband-133020802.html",
+    "original_creator": "@adamxmelinda, TikTok, Sommer 2021",
+    "views": "21,2 Mio. (In The Know/Yahoo); früher 8,5 Mio. (LADbible)",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft, Seiten nicht geöffnet): Yahoo mit \"The TikTok received 21.2 million views\"; LADbible früher über 8,5 Mio. Link ist ein Artikel. Von mir nicht erneut geprüft.",
+    "premise_de": "Karim ist 45 und leitet ein Lager. Trotzdem kommt er immer mit dem Falschen nach Hause: Puderzucker statt Mehl, Spülmaschinensalz statt Kochsalz. \"Ich kann das halt nicht so wie du.\" Also klebt Lena ihm jedes Produkt als Foto auf den Zettel. Woche für Woche mehr Arbeit für sie, Woche für Woche weniger für ihn. An der Kasse klingelt sein Handy, die Firma. Lena steht hinter ihm und hört zu: \"Regal 14, drittes Fach, 260 Dichtungen, die blauen, nicht die grauen. Und bei Meyer fehlen noch zwölf.\" Alles auswendig. Schluss: Einkaufen beginnt nicht im Laden. Es beginnt damit, dass jemand merkt, was fehlt. Diese Denkarbeit sieht niemand.",
+    "hook_de": "Diese Frau klebt ihrem Mann jedes Produkt als Foto auf den Einkaufszettel. Er ist 45 und leitet ein Lager mit tausend Teilen. (Titel: Er leitet ein ganzes Lager … warum braucht er FOTOS auf dem Einkaufszettel?)",
+    "twist_de": "Karim legt auf. Lena sagt kein Wort. Sie nimmt ihm den Fotozettel aus der Hand, dreht ihn um, die leere Seite nach oben, und legt einen Stift darauf. \"Nächste Woche schreibst du ihn.\" Er wusste nie nicht, wie es geht. Es hat sich nur nie gelohnt, es zu zeigen.",
+    "cast": [
+     "Lena",
+     "Karim"
+    ],
+    "sets": [
+     "Supermarktkasse",
+     "Wohnzimmer mit Küche"
+    ],
+    "props": [
+     "Einkaufszettel mit aufgeklebten Fotos, Rückseite leer",
+     "Stift",
+     "Handy",
+     "Packung Puderzucker und Packung Mehl ohne Marke",
+     "Schere und Klebestift",
+     "Kassenband"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: kognitive Hausarbeit nach Allison Daminger (2019). Haushalt heißt auch voraussehen, Möglichkeiten finden, entscheiden und nachhalten; Frauen übernahmen in ihrer Studie mehr davon, vor allem das Voraussehen und Nachhalten.",
+    "facts_to_verify": [
+     "Daminger 2019, American Sociological Review 84(4), 609-633: 70 Interviews mit 35 Paaren (per Suche bestätigt)",
+     "In 26 von 32 heterosexuellen Paaren leistete die Frau mehr kognitive Arbeit (nur Zweitquelle, vor Nutzung prüfen)",
+     "Kleine Interviewstudie aus den USA, nicht repräsentativ: keine Prozentzahl auf alle Paare übertragen",
+     "'Weaponized Incompetence' ist ein Internetbegriff, kein Fachbegriff und keine Diagnose; so benennen",
+     "Die Urheberin nannte ihre Liste selbst einen Scherz: nicht als wahren Fall erzählen"
+    ],
+    "sources": [
+     "https://inequality.hks.harvard.edu/publications/cognitive-dimension-household-labor",
+     "https://daily.jstor.org/the-gendered-labor-of-noticing-and-anticipating",
+     "https://au.finance.yahoo.com/news/wife-shopping-list-incompetent-husband-133020802.html"
+    ],
+    "why": "Supermarktkasse und stille Geste sind auf dem Kanal bewährt (Selbstbedienungskasse 192.293 Aufrufe, Pizza 167.895). Der Fotozettel erklärt sich im ersten Bild von selbst. Paare markieren sich gegenseitig. Anders als die Team-Folge geht es nicht um eine verzerrte Selbsteinschätzung, sondern um unsichtbare Denkarbeit."
+   },
+   {
+    "slug": "letzter-klick-chef",
+    "original_title": "Boss presents her work as his own, so she hides a signature in the slides",
+    "original_url": "https://scoop.upworthy.com/marketer-shares-how-she-protects-her-work-from-being-stolen",
+    "original_creator": "Cristina Sevcenco (@cristinasevcenco), TikTok, Anfang 2022",
+    "views": "rund 3,7 Mio.; LADbible: fast 4 Mio.",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft, Seiten nicht geöffnet): Upworthy und BuzzFeed rund 3,7 Mio., LADbible fast 4 Mio. Zu welchem ihrer zwei Clips die Zahl gehört, ist nicht ganz klar. Von mir nicht erneut geprüft.",
+    "premise_de": "Zwei Wochen lang baut Lena abends eine Präsentation. Am Morgen der Sitzung steht auf der ersten Folie nur noch: Viktor. Ihr Name ist weg. Viktor stellt sich vor den Vorstand: \"Das habe ich mir am Wochenende überlegt.\" Lena sitzt daneben und schweigt. Karim vom Vorstand nickt, zeigt dann auf das Diagramm: \"Und was bedeutet dieser Knick hier?\" Viktor schaut auf die Folie, auf Lena, wieder auf die Folie. Stille. Er hat die Datei nie bis zum Ende angesehen. Danach der Effekt: Manche Ideendiebe merken es gar nicht. Kryptomnesie heißt das: Man hält eine fremde Idee ehrlich für die eigene. Aber einen Namen löscht niemand aus Versehen.",
+    "hook_de": "Zwei Wochen Arbeit. Und auf der ersten Folie steht nur noch der Name ihres Chefs. Dann drückt sie eine einzige Taste. (Titel: Was stand auf der letzten Folie, dass ihr Chef kein Wort mehr rausbekam?)",
+    "twist_de": "Lena beugt sich vor und drückt eine Taste. Letzte Folie. Dort steht, ganz klein und seit zwei Wochen: \"Fragen zu den Zahlen? Lena, Zimmer 12.\" Karim dreht seinen Stuhl weg von Viktor und zu ihr: \"Dann erklären Sie es uns bitte.\"",
+    "cast": [
+     "Lena",
+     "Viktor",
+     "Karim (Vorstand)"
+    ],
+    "sets": [
+     "Büro mit Schreibtisch und großem Monitor"
+    ],
+    "props": [
+     "Monitor mit Diagramm (Linie mit Knick)",
+     "Titelfolie mit nur einem Namen",
+     "letzte Folie mit Lenas Namen",
+     "Tastatur",
+     "Kaffeetasse"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: Kryptomnesie, also unbewusstes Übernehmen fremder Ideen (Brown und Murphy 1989). In Vierergruppen hielten Teilnehmende später Einfälle anderer für ihre eigenen.",
+    "facts_to_verify": [
+     "Brown und Murphy 1989, Journal of Experimental Psychology: Learning, Memory, and Cognition 15: Vierergruppen, Beispiele zu Kategorien (per Suche bestätigt, Original nicht geöffnet)",
+     "Zweitquellen: 3 bis 9 Prozent der Antworten; 75 beziehungsweise 70 Prozent der Teilnehmenden mit mindestens einem übernommenen Einfall. Beide Zahlen messen offenbar Verschiedenes; ohne Blick ins Original höchstens eine davon nennen",
+     "Klar trennen: Viktor handelt absichtlich, er ist gerade kein Beispiel für Kryptomnesie",
+     "Reales Nachspiel laut Urheberin: Sie sollte das Wasserzeichen entfernen, und ihre Laufbahn dort stockte. Daher nicht als sicheren Karrieretipp verkaufen"
+    ],
+    "sources": [
+     "https://www.apa.org/monitor/feb02/glitch",
+     "https://www.plagiarismtoday.com/2018/04/05/is-cryptomnesia-real/",
+     "https://pubmed.ncbi.nlm.nih.gov/8501434/",
+     "https://scoop.upworthy.com/marketer-shares-how-she-protects-her-work-from-being-stolen"
+    ],
+    "why": "Ungerechtigkeit am Arbeitsplatz plus leise Rache mit einem Tastendruck: das Muster 'Verkäuferin zeigt nur ihr Handy' im Büro. Die eigentliche Pointe ist, dass sich der Chef durch eine einfache Rückfrage selbst verrät. Der Effekt kommt überraschend und lässt Raum für Diskussion."
+   },
+   {
+    "slug": "elf-sekunden-bonus",
+    "original_title": "Two Monkeys Were Paid Unequally: Excerpt from Frans de Waal's TED Talk",
+    "original_url": "https://www.youtube.com/watch?v=meiU6TxysCg",
+    "original_creator": "TED Blog Video / Frans de Waal, April 2013",
+    "views": "15,4 bis 25,5 Mio. je nach Momentaufnahme",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft): YouTube-Suchtreffer zur Video-ID rund 15,4 Mio., Bing-Videos-Eintrag 25,5 Mio.; Datum der Stände unbekannt, aktueller Stand nicht bestätigt. Von mir nicht erneut geprüft.",
+    "premise_de": "Viktor schiebt Jonas einen Umschlag über den Tisch: 500 Euro Bonus, einfach so. Jonas strahlt: \"Damit hätte ich nie gerechnet!\" Eine Uhr läuft mit. Dann bekommt Lena ihren Umschlag, für dieselbe Arbeit. Sie zählt leise: 1.500. Jonas' Lächeln verschwindet. Elf Sekunden war er glücklich. Niemand hat ihm etwas weggenommen, seine 500 Euro liegen noch da. Schnitt auf ein Stück Gurke und eine Weintraube: 2003 tauschten Kapuzineraffen Spielsteine gegen Gurke, bis der Nachbar für dasselbe eine Traube bekam. Dann wollten viele die Gurke nicht mehr.",
+    "hook_de": "500 Euro geschenkt. Er war überglücklich. Genau elf Sekunden lang. (Titel: Er bekam 500 € geschenkt … warum wollte er sie elf Sekunden später NICHT mehr?)",
+    "twist_de": "Jonas schiebt den Umschlag zurück über den Tisch. Dann schaut Viktor zu Lena, und auch sie lächelt nicht: Sie hat Jonas' Blick gesehen. Viktor hat 2.000 Euro verschenkt, und im Raum ist niemand mehr glücklich. Letztes Bild: Der Umschlag liegt neben einer Scheibe Gurke.",
+    "cast": [
+     "Jonas",
+     "Lena",
+     "Viktor"
+    ],
+    "sets": [
+     "Büro mit Schreibtisch"
+    ],
+    "props": [
+     "zwei Umschläge",
+     "Geldscheine",
+     "Wanduhr oder Stoppuhr",
+     "Scheibe Gurke und Weintraube (Großaufnahme)",
+     "Spielstein"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: Ungleichheitsaversion, Brosnan und de Waal 2003 (Nature). Passend beim Menschen: Card, Mas, Moretti und Saez 2012. Wer erfuhr, dass er unter dem Mittelwert vergleichbarer Kollegen verdient, war unzufriedener; wer darüber lag, wurde nicht messbar zufriedener.",
+    "facts_to_verify": [
+     "Brosnan und de Waal 2003, Nature 425, 'Monkeys reject unequal pay': Grundbefund per Suche bestätigt; Verweigerungsraten nicht bestätigt, daher keine Prozentzahl nennen",
+     "Umstritten: Wynne 2004 und Roma u. a. 2006 erklären das Verhalten eher mit Frust oder Erwartung. Im Text 'reagierten auf ungleiche Belohnung', nicht 'Affen haben Gerechtigkeitssinn'",
+     "Card u. a. 2012, American Economic Review 102(6), 2981-3003: Beschäftigte der University of California (per Suche bestätigt)",
+     "'Elf Sekunden' und alle Geldbeträge sind erfunden",
+     "Lenas Unbehagen ist Erzählung, kein Befund der Studien"
+    ],
+    "sources": [
+     "https://pubmed.ncbi.nlm.nih.gov/13679918/",
+     "https://www.nature.com/articles/428140a",
+     "https://www.emory.edu/LIVING_LINKS/publications/articles/Brosnan_deWaal_2006b.pdf",
+     "https://www.nber.org/papers/w16396",
+     "https://www.youtube.com/watch?v=meiU6TxysCg"
+    ],
+    "why": "Gleicher Start, anderes Ende in einem einzigen Raum, dazu eine Titelfrage, deren Antwort erst spät kommt. Geld und Fairness lösen sofort Streit aus: Hättest du das Geld genommen? Bekanntes Experiment, aber als Menschengeschichte erzählt. 'Gleiches Gehalt, nur 12 € übrig' handelt vom Ausgeben, nicht vom Vergleich."
+   },
+   {
+    "slug": "zwei-vier-acht-ein-nein",
+    "original_title": "The Most Common Cognitive Bias (2, 4, 8)",
+    "original_url": "https://www.youtube.com/watch?v=vKA4w2O61Xo",
+    "original_creator": "Veritasium, Februar 2014",
+    "views": "mindestens 16,6 Mio.",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft): Fremdliste https://rosetta.to/u/veritasium/the-most-common-cognitive-bias nennt 16,6 Mio.; YouTube selbst nicht geöffnet. Von mir nicht erneut geprüft.",
+    "premise_de": "Im Café legt Viktor hundert Euro auf den Tisch und schreibt drei Zahlen auf: 2, 4, 6. \"Dahinter steckt eine Regel. Nenn mir drei Zahlen, ich sage dir, ob sie passen. Ein Versuch, die Regel zu erraten.\" Jonas grinst. 8, 10, 12? \"Passt.\" 20, 22, 24? \"Passt.\" 100, 102, 104? \"Passt.\" Jonas greift schon nach dem Schein: \"Immer plus zwei!\" Viktor legt die Hand darauf: \"Falsch.\" Der Zuschauer liegt mit daneben. Dann fragt Emil: \"Darf ich auch mal? 1, 2, 3?\" Passt. \"5, 90, 1.000?\" Passt. \"3, 2, 1?\" Viktor lächelt: \"Nein.\" Emil weiß es.",
+    "hook_de": "2, 4, 6. Wie lautet die Regel? Du denkst, du hast sie. Hast du nicht. (Titel: 2, 4, 6 … warum fällt fast JEDER auf diese drei Zahlen rein?)",
+    "twist_de": "\"Die Zahlen müssen nur größer werden.\" Emil bekommt den Schein. Jonas: \"Wie bist du darauf gekommen?\" Emil: \"Du wolltest immer ein Ja hören. Ich wollte mal ein Nein.\" Das ist der Bestätigungsfehler: Wir suchen Beweise für das, was wir schon glauben, und das Nein, das uns weiterbringt, lassen wir aus.",
+    "cast": [
+     "Viktor",
+     "Jonas",
+     "Emil"
+    ],
+    "sets": [
+     "Café (ein Tisch)"
+    ],
+    "props": [
+     "Blatt Papier mit 2, 4, 6",
+     "Stift",
+     "Hunderteuroschein",
+     "Tassen"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: die 2-4-6-Aufgabe von Peter Wason (1960), klassisches Beispiel für den Bestätigungsfehler. Nur rund jeder Fünfte nannte die Regel beim ersten Versuch richtig.",
+    "facts_to_verify": [
+     "Wason 1960, Quarterly Journal of Experimental Psychology 12(3), 129-140, DOI 10.1080/17470216008416717; Regel: beliebige aufsteigende Folge (per Suche bestätigt)",
+     "21 Prozent beim ersten Versuch richtig (Zweitquelle; eine andere nennt 80 Prozent falsch). Die Zahlen 6 von 29 konnte ich nicht bestätigen",
+     "Teilnehmende waren Erwachsene; nicht behaupten, Kinder seien darin besser",
+     "Fachdebatte: Spätere Forschung deutet das Verhalten teils als Strategie, nur zutreffende Beispiele zu testen, nicht als reines Rechthabenwollen",
+     "Startzahlen 2, 4, 6 wie im Original von Wason verwenden, nicht 2, 4, 8 wie im Video"
+    ],
+    "sources": [
+     "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/wason-qjep1960.pdf",
+     "https://en.wikipedia.org/wiki/Peter_Wason",
+     "https://learninglink.oup.com/access/content/arcapalooza/master-poc-discovery-lab-the-2-4-6-task-result-page",
+     "https://www.youtube.com/watch?v=vKA4w2O61Xo"
+    ],
+    "why": "Der Zuschauer rät mit, liegt daneben und bleibt für die Lösung. Dazu das Kind, dessen Satz die Erwachsenen verstummen lässt. Sehr günstig: ein Tisch, ein Blatt Papier. Der Kanal hatte den Rückschaufehler ('Rechthaber'), aber noch nicht den Bestätigungsfehler."
+   },
+   {
+    "slug": "zwoelf-tassen-niemand-kommt",
+    "original_title": "Doug's Winter Party: elderly widower hand-delivers invitations, \"4 PM until the cops arrive\"",
+    "original_url": "https://en.wikipedia.org/wiki/Doug_Turner_(TikToker)",
+    "original_creator": "@meeesher (Nachbarin); Weiterverbreitung durch @goodnewscorrespondent, Januar 2025",
+    "views": "Original über 1,3 Mio.; Weiterverbreitung 23,5 Mio. (Stand 31.01.2025)",
+    "views_evidence": "Laut Kandidatenliste (nur über Suchtreffer geprüft, Seiten nicht geöffnet): Wikipedia über 1,3 Mio. für das Original; Berichte von Daily Dot und Know Your Meme nennen 23,5 Mio. für die Weiterverbreitung. Von mir nicht erneut geprüft.",
+    "premise_de": "Ruth, 70, wirft zwölf Karten in zwölf Briefkästen: Samstag, 16 Uhr, es gibt Kuchen. Sie deckt zwölf Tassen. 16 Uhr. 16 Uhr 15. Halb fünf. Niemand. Sie stellt die erste Tasse zurück in den Schrank, dann die zweite. Da klingelt es. Karim von gegenüber, ihre Karte in der Hand: \"Ich stehe seit einer halben Stunde hinter meiner Tür. Ich dachte, Sie wollen lieber Ihre Ruhe.\" Ruth schaut ihn an: \"Das dachte ich von Ihnen. Elf Jahre lang.\" Danach der Effekt: In Chicago glaubten Pendler, ihr Sitznachbar wolle nicht reden, und der glaubte dasselbe von ihnen. Wer trotzdem sprach, hatte die schönere Fahrt.",
+    "hook_de": "Zwölf Einladungen. Zwölf Tassen. Halb fünf, und niemand ist da. Dabei stehen alle schon hinter ihrer Tür. (Titel: Zwölf Einladungen, zwölf Tassen … warum klingelt NIEMAND?)",
+    "twist_de": "Karim dreht sich im Flur um und ruft: \"Sie ist da!\" Eine Tür geht auf, Emil steht mit einem Stuhl in der Hand da: \"Mama hat gesagt, wir warten, bis jemand anders geht.\" Letztes Bild: eine lange Reihe Schuhe vor Ruths Tür, und Ruth holt die Tassen wieder aus dem Schrank.",
+    "cast": [
+     "Ruth",
+     "Karim",
+     "Emil"
+    ],
+    "sets": [
+     "Wohnungsflur mit Wohnungstüren",
+     "Wohnzimmer mit Küche (gedeckter Tisch)"
+    ],
+    "props": [
+     "Einladungskarte",
+     "Briefkästen (Großaufnahme)",
+     "zwölf Tassen",
+     "Kuchen",
+     "Wanduhr",
+     "Stuhl",
+     "Reihe Schuhe (steht für die Gäste)"
+    ],
+    "true_or_fiction": "Erfundene Geschichte mit wahrem Kern: pluralistische Ignoranz, untersucht von Epley und Schroeder (2014). Jeder hält sich für gesprächsbereit, aber den anderen nicht, also schweigen alle.",
+    "facts_to_verify": [
+     "Epley und Schroeder 2014, 'Mistakenly Seeking Solitude' (PubMed 25019381): Pendler im Raum Chicago, zufällig zugeteilt zu Reden oder Stille; wer redete, bewertete die Fahrt besser, vorhergesagt wurde das Gegenteil (per Suche bestätigt)",
+     "Geschätzt nur etwa 40 Prozent gesprächsbereite Fremde, tatsächlich ging jeder Angesprochene darauf ein: nur Zweitquelle, vor Nutzung im Aufsatz prüfen",
+     "Die Studie betraf Fremde in Bahn und Bus, nicht Nachbarn: als Vergleich erzählen, nicht als Beweis",
+     "Optional ergänzend: Liking Gap, Boothby u. a. 2018 (fünf Studien, darunter Wohnheimnachbarn); im Video aber nur einen Effekt nennen",
+     "Den echten Mann weder zeigen noch nennen"
+    ],
+    "sources": [
+     "https://faculty.haas.berkeley.edu/jschroeder/Publications/Epley%26Schroeder2014.pdf",
+     "https://pubmed.ncbi.nlm.nih.gov/25019381/",
+     "https://www.bps.org.uk/research-digest/were-happier-when-we-chat-strangers-our-instinct-ignore-them",
+     "https://pubmed.ncbi.nlm.nih.gov/30183512/",
+     "https://dailydot.com/culture/dougs-winter-party-tiktok"
+    ],
+    "why": "Die Wärme-Folge der Staffel: Angst, dass niemand kommt, dann Erlösung. Die eigene Wendung (alle warten hinter ihrer Tür) macht den Effekt sichtbar statt nur erklärt. Viele Gäste kosten nur eine Reihe Schuhe. Steht hinten, weil der Einstieg ruhiger ist als bei den Trickser-Folgen."
+   }
+  ]
+ },
+ "goat": {
+  "episodes": [
+   {
+    "slug": "bank-anruf-schreibtisch",
+    "original_title": "Woman plays along with a fake bank fraud call and exposes the caller at the end",
+    "original_url": "https://briefly.co.za/people/218819-fixed-country-woman-exposes-bank-card-scam-attempt-playing-call-sa-proud/",
+    "original_creator": "@mmegertrudeshopetribute (TikTok, Südafrika)",
+    "views": "1,8 Millionen",
+    "views_evidence": "Briefly.co.za: 'garnered 1.8M views, 97K likes, and 9.1K comments'. Aus der vorherigen Recherche übernommen, Seite selbst nicht geöffnet.",
+    "premise_de": "Ruth (70) bekommt einen Anruf: 'Hier ist Ihre Bank, Sandner mein Name. Gerade will jemand 2.900 Euro von Ihrem Konto abbuchen.' Der Anrufer (Jonas) klingt freundlich, kennt ihren Namen und ihre Filiale und hat es sehr eilig. Man sieht Ruth zuerst nur in engen Nahaufnahmen, ohne den Raum zu zeigen. Sie wirkt überfordert, sucht ihre Brille und fragt immer wieder nach: 'Und wo sitzen Sie gerade, Herr Sandner?' Er: 'In Ihrer Filiale am Markt. An meinem Schreibtisch.' Er drängt auf die Nummer aus ihrer Banking-App. Aufbau: drei Nachfragen, jede macht ihn ungeduldiger und seine Lüge genauer.",
+    "hook_de": "Der Anrufer sagt, er sitzt gerade an seinem Schreibtisch in der Bank. Warum fängt Ruth in diesem Moment an zu lächeln?",
+    "twist_de": "Die Kamera zieht auf: Ruth sitzt in genau dieser Filiale, an genau diesem Schreibtisch. Wortlos dreht sie das Namensschild um: SANDNER. Dahinter sitzt Karim, der echte Herr Sandner. Sie stellt auf Lautsprecher. Karim beugt sich vor: 'Guten Tag. Sie sitzen auf meinem Stuhl.' Stille, dann das Besetztzeichen. Schluss-Satz des Erzählers: Eine echte Bank fragt am Telefon nie nach PIN oder TAN. Auflegen und selbst die Nummer von der Karte anrufen.",
+    "cast": [
+     "Ruth",
+     "Jonas (Anrufer)",
+     "Karim (echter Bankberater Sandner)"
+    ],
+    "sets": [
+     "Bank-Schreibtisch (zuerst nur Ruth in Nahaufnahme, dann aufgezogen)",
+     "Neutraler Büroplatz für den Anrufer (gleiches Set, anderer Ausschnitt)"
+    ],
+    "props": [
+     "Handy mit Anzeige 'Ihre Bank'",
+     "Brille",
+     "Namensschild SANDNER",
+     "Banking-App mit verdeckter TAN"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Anrufe falscher Bankmitarbeiter mit gefälschter Rufnummernanzeige (Call-ID-Spoofing) sind eine reale Masche.",
+    "facts_to_verify": [
+     "Bankmitarbeiter fragen am Telefon nie nach PIN oder TAN (Polizei Bonn, Verbraucherzentrale, in Suchergebnissen bestätigt)",
+     "Die angezeigte Rufnummer kann gefälscht sein (Commerzbank und Polizei Bonn, bestätigt)",
+     "Auch das Bestätigen einer Push-TAN kann eine Überweisung freigeben (Verbraucherzentrale Hamburg, bestätigt)",
+     "Der Name Sandner ist erfunden: vor Veröffentlichung keine reale Bank und kein Logo zeigen"
+    ],
+    "sources": [
+     "https://briefly.co.za/people/218819-fixed-country-woman-exposes-bank-card-scam-attempt-playing-call-sa-proud/",
+     "https://bonn.polizei.nrw/sites/default/files/2025-07/telefon_falsche-bankmitarbeiter.pdf",
+     "https://www.vzhh.de/themen/finanzen/konto-karte/warnung-vor-falschen-bank-anrufen",
+     "https://www.commerzbank.de/hilfe/sicherheit-onlinebanking/falsche-commerzbank-mitarbeiter/"
+    ],
+    "why": "Trifft das stärkste Muster des Kanals: Ein Trickser wird durch eine einzige stille Geste erwischt. Die Auflösung liegt im Bildausschnitt, kostet also fast nichts. Hoher Teilen-Wert, weil man es den Eltern schickt. Telefonbetrug kommt in bisher.txt nicht vor."
+   },
+   {
+    "slug": "trading-guru-erster-mai",
+    "original_title": "'I'm sorry sir, I lied' - woman in Starbucks overhears a man lying in his Zoom interview",
+    "original_url": "https://www.entrepreneur.com/business-news/tiktoker-catches-man-lying-in-zoom-interview-in-starbucks/435977",
+    "original_creator": "Brittany Lima (TikTok)",
+    "views": "über 2,8 Millionen",
+    "views_evidence": "Entrepreneur: 'has since racked up over 2.8 million views'. Daily Dot: 2,2 Millionen in unter 24 Stunden. Aus der vorherigen Recherche übernommen, Seiten nicht geöffnet.",
+    "premise_de": "Im Café verkauft Jonas dem Familienvater Karim ein Trading-Coaching für 1.990 Euro. Der Beweis ist sein Handy: grüne Zahlen, Trade für Trade. Je mehr Karim zweifelt, desto genauer wird Jonas: 'Hier, deutsche Aktie, über Xetra. 1. Mai, 10 Uhr 14. Plus 8.740 Euro in elf Minuten.' Karim hat den Stift schon in der Hand. Am Nebentisch hört Lena die ganze Zeit zu, sagt nichts und rührt in ihrem Kaffee. Mechanik wie im Original: Mithören am Nebentisch, und eine zu genaue Angabe bringt den Bluff zu Fall.",
+    "hook_de": "8.740 Euro Gewinn in elf Minuten. Er zeigt sogar das Datum. Warum legt die Frau am Nebentisch jetzt ihren Kalender auf den Tisch?",
+    "twist_de": "Lena legt wortlos ihren Taschenkalender neben sein Handy und tippt auf ein Datum: 1. Mai, Feiertag. Lena: 'Ich arbeite an der Börse. Am 1. Mai hatte ich frei.' Karim schaut auf das Handy, dann auf Jonas, und steckt langsam die Kappe auf den Stift. An diesem Tag war die Börse zu, der Trade kann so nicht stattgefunden haben. Schluss: Ein Screenshot ist kein Beweis. Eine Frage reicht: Wann genau war das?",
+    "cast": [
+     "Jonas (Verkäufer)",
+     "Karim (Interessent)",
+     "Lena (Nebentisch)"
+    ],
+    "sets": [
+     "Café"
+    ],
+    "props": [
+     "Handy mit erfundener Trading-Ansicht (Datum 1. Mai, 10:14)",
+     "Coaching-Vertrag 1.990 Euro",
+     "Stift mit Kappe",
+     "Taschenkalender",
+     "Kaffeetasse"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Xetra und die Börse Frankfurt sind am 1. Mai geschlossen, und angezeigte Gewinne lassen sich fälschen.",
+    "facts_to_verify": [
+     "Xetra und Börse Frankfurt am 1. Mai handelsfrei (Handelskalender 2026, durch Suche bestätigt; PDF vor Produktion öffnen)",
+     "Im Text ausdrücklich 'deutsche Aktie über Xetra' sagen, weil andere Börsen, Broker oder Krypto am 1. Mai handeln können",
+     "Verbraucherzentrale und Berichte über BaFin-Warnungen: Bei Betrugsplattformen sind angezeigte Gewinne oft manipuliert",
+     "Hinweis einblenden: erfundene Geschichte, keine Anlageberatung"
+    ],
+    "sources": [
+     "https://www.entrepreneur.com/business-news/tiktoker-catches-man-lying-in-zoom-interview-in-starbucks/435977",
+     "https://www.cashmarket.deutsche-boerse.com/resource/blob/4481272/0b9e7b9077d51d574b42224af5f425c9/data/deutsche-Boerse-Handelskalender-2026.pdf",
+     "https://live.deutsche-boerse.com/handeln/handelszeiten-und-kalender",
+     "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/onlinehandel-unserioese-tradingplattformen-erkennen-31474"
+    ],
+    "why": "Passt genau zum Kernthema des Kanals und hat dasselbe Muster wie Kleid, Fernseher und Paket: Ein Trickser wird mit einem Fingertipp erledigt. Ein Set, drei Personen, zitierfähiger Schlusssatz und ein Prüftrick zum Mitnehmen. Gegenüber dem Clip 'Werde reich in 30 Tagen' ein neuer Ansatz."
+   },
+   {
+    "slug": "bild-ueber-dem-klo",
+    "original_title": "IKEA print in an art museum: visitors value a 10-euro picture at up to 2.5 million",
+    "original_url": "https://nltimes.nl/2015/03/20/ikea-painting-dupes-modern-art-museum-patrons",
+    "original_creator": "LifeHunters (Niederlande)",
+    "views": "über 10 Millionen (März 2015)",
+    "views_evidence": "NL Times, 20. März 2015: das Video 'has already been seen by over 10 million people'. Reine YouTube-Zahlen in frühen Berichten waren niedriger. Seiten nicht geöffnet.",
+    "premise_de": "Viktor, Anzug, teure Uhr, sitzt mit seinem Sohn Emil im Café und erklärt ihm, wie man Wert erkennt. An der Wand hängt ein abstraktes Bild ohne Preisschild. Viktor fragt, was es kostet. Lena, die Wirtin, sagt nur: 'Das ist eigentlich nicht zu verkaufen.' Damit beginnt die Leiter: 500 Euro. Lena zögert. 2.000. Viktor redet von Tiefe, Spannung und einem 'frühen Werk'. 4.000 Euro, das Geld liegt auf dem Tisch. Emil schaut die ganze Zeit nur das Bild an und will zweimal etwas sagen. Zweimal: 'Jetzt nicht, Emil.'",
+    "hook_de": "Dieser Mann bietet 4.000 Euro für ein Bild. Sein Sohn sagt einen einzigen Satz, und der Vater nimmt das Geld wieder vom Tisch.",
+    "twist_de": "Emil: 'Papa, das hängt bei Oma auf dem Klo.' Stille. Lena nimmt das Bild von der Wand und dreht es um: ein Aufkleber, 9,99 Euro. 'Ich wollte nur die leere Wand zumachen.' Schluss: Nicht das Bild wurde teurer, nur die Geschichte dazu. Genau so entsteht ein Hype, bei Bildern und manchmal auch bei Aktien.",
+    "cast": [
+     "Viktor",
+     "Emil",
+     "Lena (Wirtin)"
+    ],
+    "sets": [
+     "Café"
+    ],
+    "props": [
+     "Gerahmter abstrakter Druck (selbst gestaltet)",
+     "Preisaufkleber 9,99 auf der Rückseite",
+     "Geldscheine",
+     "Kakao-Tasse"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: der Museumstest von Arnhem 2015 und der Ankereffekt.",
+    "facts_to_verify": [
+     "Arnhem 2015: Besucher schätzten einen Druck für etwa 10 Euro auf 1.000 bis 2.500.000 Euro. Es waren Schätzungen, keine Gebote",
+     "Berichte nennen das Video eine gesponserte Aktion bzw. eine Idee mit Beteiligung des Händlers und Museums: nicht 'heimlich' sagen, keine Marke nennen",
+     "Optionaler Beleg Ankereffekt (Ariely, Loewenstein, Prelec 2003): untere Zifferngruppe bot 8,64 Dollar für denselben Wein, obere 27,91 Dollar",
+     "Der Vergleich mit Aktien ist nur ein Bild und keine Aussage zu einem bestimmten Wert"
+    ],
+    "sources": [
+     "https://nltimes.nl/2015/03/20/ikea-painting-dupes-modern-art-museum-patrons",
+     "https://www.openculture.com/2015/03/what-happens-when-a-cheap-ikea-print-gets-presented-as-fine-art-in-a-museum.html",
+     "https://www.cmu.edu/dietrich/sds/docs/loewenstein/CoherentArbit.pdf",
+     "https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/wp0510.pdf"
+    ],
+    "why": "Nutzt das zweitstärkste Muster des Kanals (308.869 Aufrufe): Ein Satz des Kindes macht den reichen Vater sprachlos. Mit steigenden Geboten als Spannungsleiter, einem Lacher und einer echten Lektion zu Preis und Wert. Ein Set."
+   },
+   {
+    "slug": "miete-nie-angekommen",
+    "original_title": "Landlord says he lost the rent cheque - the bank says he deposited it",
+    "original_url": "https://marketrealist.com/what-to-do-when-landlords-try-to-lie-about-losing-a-rent-check/",
+    "original_creator": "Mak (@makenzieathompson, TikTok)",
+    "views": "mindestens 1,6 Millionen",
+    "views_evidence": "Daily Dot: 1,6 Millionen, Market Realist: über 1,8 Millionen. Vorsichtiger Wert verwendet. Seiten nicht geöffnet.",
+    "premise_de": "Lena zahlt ihre Miete bar, 780 Euro im Umschlag, weil Viktor es so will. Am 5. steht er vor der Tür: 'Ihre Miete ist nie angekommen.' Im ersten Moment glaubt sie an ein Versehen. Dann öffnet Nachbarin Ruth ihre Tür einen Spalt und sagt leise: 'Bei mir war es im März.' Lena wird ganz ruhig. Sie bittet Viktor nur um eine Kleinigkeit: 'Schreiben Sie mir bitte kurz auf, dass Sie nichts bekommen haben. Mit Unterschrift.' Er grinst, schreibt und unterschreibt schwungvoll.",
+    "hook_de": "Ihr Vermieter behauptet, die Miete ist nie angekommen. Sie widerspricht nicht. Sie bittet ihn nur um eine Unterschrift. Warum?",
+    "twist_de": "Lena holt die Quittung vom Monatsanfang hervor: 780 Euro, bar erhalten. Viktor lacht: 'Das ist nicht meine Unterschrift.' Sie legt wortlos den Zettel daneben, den er gerade unterschrieben hat. Derselbe Schwung, derselbe lange Strich. Ruth macht ihre Tür ganz auf, in der Hand ihre eigene Quittung vom März. Viktor klappt langsam seine Mappe zu. Schluss: Wer bar zahlt, darf eine Quittung verlangen. Nimm sie immer mit.",
+    "cast": [
+     "Lena",
+     "Viktor (Vermieter)",
+     "Ruth (Nachbarin)"
+    ],
+    "sets": [
+     "Wohnungsflur mit Wohnungstür"
+    ],
+    "props": [
+     "Umschlag mit 780 Euro",
+     "Quittung",
+     "frisch unterschriebener Zettel",
+     "Stift",
+     "Mappe"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Anspruch auf Quittung nach § 368 BGB.",
+    "facts_to_verify": [
+     "§ 368 BGB: Gläubiger muss auf Verlangen eine schriftliche Quittung erteilen (Kommentar bei Haufe, bestätigt)",
+     "Der Mieter muss die Zahlung im Streit in der Regel beweisen (nur schwache Quelle gefunden, vor Verwendung an Mieterverein oder Kommentar prüfen)",
+     "Nicht behaupten, dass ein Unterschriftenvergleich allein vor Gericht reicht"
+    ],
+    "sources": [
+     "https://marketrealist.com/what-to-do-when-landlords-try-to-lie-about-losing-a-rent-check/",
+     "https://dailydot.com/tenant-catches-landlord-lying-about-rent-check",
+     "https://www.haufe.de/id/kommentar/pruettingwegenweinreich-bgb-kommentar-bgb-368-bgb-quittung-HI16998156.html",
+     "https://www.anwaltonline.com/mietrecht/tipps/1228/"
+    ],
+    "why": "Der Lügner liefert den Beweis gegen sich selbst, und der Zuschauer versteht erst am Ende, warum sie um die Unterschrift bat. Mieter gegen Vermieter sorgt für Kommentare. Anderer Kern als das Untermiete-Video vom 23.12.: hier ist der Vermieter der Trickser, und es gibt keinen Schlüssel-Dreh. Billigstes Set."
+   },
+   {
+    "slug": "vier-euro-achtzig",
+    "original_title": "TrueMove H: Giving",
+    "original_url": "https://thediplomat.com/2013/09/thai-tear-jerker-video-goes-viral",
+    "original_creator": "TrueMove H (Thailand), Werbefilm",
+    "views": "rund 14,5 Millionen (Dezember 2013)",
+    "views_evidence": "Gigazine, 8. Dezember 2013: rund 14,5 Millionen. Bangkok Post: mehr als 12 Millionen. Seiten nicht geöffnet.",
+    "premise_de": "Rückblende: Emil (10) steht an der Kasse, Brot, Milch, Hustensaft. Es fehlen 4,80 Euro, hinter ihm wird gestöhnt. Von der Kassiererin sieht man nur die Hände: Sie legt eigenes Geld in die Kasse und schreibt auf den Bon 'Offen: 4,80. Hat Zeit.' Emil faltet den Bon ganz klein zusammen. 21 Jahre später: Ruth (70) sitzt in ihrer Wohnung vor einem Brief. Das Haus ist verkauft, der neue Eigentümer kommt heute vorbei. Sie hat Angst um ihre Wohnung, die Kisten stehen schon bereit. Es klingelt. Jonas, ernst, Mappe unter dem Arm: 'Es geht um eine offene Rechnung.'",
+    "hook_de": "Der neue Hausbesitzer steht vor ihrer Tür und sagt: 'Es geht um eine offene Rechnung.' Die Rechnung ist 21 Jahre alt.",
+    "twist_de": "Er legt keinen Vertrag auf den Tisch, sondern einen vergilbten Kassenbon: 'Offen: 4,80. Hat Zeit.' Daneben zählt er 4,80 Euro in Münzen hin. Jonas: 'Ich wollte endlich bezahlen.' Dann schiebt er einen Zettel nach: Ihre Miete bleibt, wie sie ist. Ruth erkennt die eigene Handschrift, dann ihn. Letztes Bild: Sie nimmt die Münzen und steckt den Bon wieder ihm zu.",
+    "cast": [
+     "Ruth",
+     "Emil (Jonas als Kind)",
+     "Jonas (neuer Eigentümer)"
+    ],
+    "sets": [
+     "Supermarktkasse (Ruth nur als Hände)",
+     "Wohnungsflur mit Tür",
+     "Wohnzimmer mit Küche"
+    ],
+    "props": [
+     "Kassenbon mit Handschrift, neu und vergilbt",
+     "Münzen 4,80 Euro",
+     "Brief über den Hausverkauf",
+     "Umzugskisten",
+     "Zettel zur Miete"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: Nach § 566 BGB läuft der Mietvertrag beim Verkauf des Hauses weiter ('Kauf bricht nicht Miete').",
+    "facts_to_verify": [
+     "§ 566 BGB: Der Erwerber tritt in das bestehende Mietverhältnis ein (Haufe-Kommentar, bestätigt)",
+     "Eine Kündigung ist damit nicht für immer ausgeschlossen, z. B. Eigenbedarf: nicht 'kann nie kündigen' sagen",
+     "Abstand zum Original halten: keine Medizinrechnung, kein Arzt, keine Suppe, kein Satz aus dem Werbefilm",
+     "Als erfundene Geschichte kennzeichnen"
+    ],
+    "sources": [
+     "https://thediplomat.com/2013/09/thai-tear-jerker-video-goes-viral",
+     "https://gigazine.net/news/20131208-giving-true-move",
+     "https://www.haufe.de/id/kommentar/kinneschachbieber-bgb-566-kauf-bricht-nicht-miete-HI1688954.html"
+    ],
+    "why": "Einzige emotionale Folge der Staffel. Der Satz 'offene Rechnung' klingt wie eine Drohung und wird zum Dank. Dass Ruth in der Rückblende nur als Hände zu sehen ist, spart eine jüngere Figur und versteckt zugleich den Dreh."
+   },
+   {
+    "slug": "reichster-mann-eine-aktie",
+    "original_title": "I Became The World's Richest Man For 7 Minutes",
+    "original_url": "https://www.businesstoday.in/latest/trends/story/heres-how-a-youtube-prankster-became-worlds-richest-man-for-7-mins-323093-2022-02-18",
+    "original_creator": "Max Fosh (YouTube)",
+    "views": "über 1,2 Millionen (Februar 2022, frühe Momentaufnahme)",
+    "views_evidence": "Berichte vom Februar 2022 nennen 719.850, 760.000 und mehr als 1,2 Millionen. Die Quelle der 1,2 Millionen ließ sich nicht eindeutig zuordnen, kein aktueller Wert gefunden. Seiten nicht geöffnet.",
+    "premise_de": "Jonas steht in der Altstadt mit einer selbst gebastelten Aktie. Seine Firma macht nichts, hat nichts und verdient nichts. Aber sie hat auf dem Papier 10 Milliarden Aktien. Eine einzige verkauft er, an Ruth, für 50 Euro. Viktor, der Rechner, tippt: 50 mal 10 Milliarden. Der Taschenrechner zeigt 500 Milliarden. Jonas ist auf dem Papier der reichste Mann der Welt. Er richtet sich auf, richtet den Kragen, redet plötzlich wie ein Konzernchef.",
+    "hook_de": "Er verkauft eine einzige Aktie auf der Straße und ist auf dem Papier 500 Milliarden Euro schwer. Dann will die Käuferin ihr Geld zurück.",
+    "twist_de": "Ruth hält ihm die Aktie hin: 'Ich möchte die wieder verkaufen.' Niemand will sie. Jonas bietet großzügig 5 Euro. Viktor tippt noch einmal: 5 mal 10 Milliarden, also 50 Milliarden. In einem Satz sind 450 Milliarden weg, und bewegt haben sich nur 5 Euro. Ruth: 'Und wer kauft Ihnen den Rest ab?' Jonas schweigt. Schluss: Börsenwert heißt letzter Preis mal Anzahl der Aktien. Das ist eine Rechnung und kein Geld auf dem Konto. In London hat das jemand 2022 wirklich ausprobiert.",
+    "cast": [
+     "Jonas",
+     "Ruth",
+     "Viktor (rechnet nach)"
+    ],
+    "sets": [
+     "Altstadtstraße"
+    ],
+    "props": [
+     "Selbst gebastelte Aktie",
+     "50-Euro-Schein",
+     "5-Euro-Schein",
+     "Taschenrechner in Nahaufnahme"
+    ],
+    "true_or_fiction": "Fiktion nach einem wahren Vorbild (Großbritannien, Februar 2022). Der Rückkauf ist erfunden.",
+    "facts_to_verify": [
+     "Vorbild: Firma mit 10 Milliarden Aktien, eine für 50 Pfund, rechnerisch 500 Milliarden Pfund, danach aufgelöst (mehrere Medien, bestätigt)",
+     "Der genaue Grund der Auflösung (Betrugsvorwurf oder Warnung davor) wird unterschiedlich berichtet: weglassen oder als Bericht formulieren",
+     "Formel Börsenwert = Kurs mal Anzahl der Aktien (boerse.de, bestätigt). Rechnung geprüft: 50 x 10 Mrd. = 500 Mrd.; 5 x 10 Mrd. = 50 Mrd.; Differenz 450 Mrd.",
+     "Jonas' Firma ist nicht börsennotiert: im Film 'auf dem Papier' sagen. In Deutschland so nicht einfach nachzumachen, keine Anleitung geben"
+    ],
+    "sources": [
+     "https://www.businesstoday.in/latest/trends/story/heres-how-a-youtube-prankster-became-worlds-richest-man-for-7-mins-323093-2022-02-18",
+     "https://marketrealist.com/you-tube-creator-became-worlds-richest-man-for-fleeting-seven-minutes",
+     "https://www.boerse.de/boersenlexikon/Boersenwert"
+    ],
+    "why": "Stärkste Börsenfolge zum Verstehen: Der Zuschauer rechnet mit. Der eigene Dreh (Ruth will zurückverkaufen) geht über das Original hinaus und erklärt, warum Buchwerte verschwinden. Der alte Clip zur Formel (708 Aufrufe) war ein reiner Erklärfilm, hier trägt die Geschichte."
+   },
+   {
+    "slug": "zweiundzwanzig-jahre",
+    "original_title": "Passed over at work, asked to train the 25-year-old who got the promotion - and she says no",
+    "original_url": "https://www.ibtimes.co.uk/veteran-employee-workplace-boundaries-promotion-snub-1783317",
+    "original_creator": "Jennifer Schroeder / The Unobsolete (@theunobsolete, TikTok)",
+    "views": "knapp 4 Millionen (IBTimes UK nennt 5,3 Millionen)",
+    "views_evidence": "Berichterstattung: 'nearly 4 million views and 400,000 likes'; IBTimes UK 5,3 Millionen. Vorsichtiger Wert verwendet. Seiten nicht geöffnet.",
+    "premise_de": "Karim arbeitet seit 22 Jahren in der Firma. Die Leitung bekommt Lena, seit drei Monaten da. Viktor: 'Sie zeigen ihr dann alles, ja?' Karim macht es, freundlich und gründlich. Kurz danach schiebt Viktor ihm einen Umschlag hin: Aufhebungsvertrag, zwei Wochengehälter, bitte gleich unterschreiben, 'das ist großzügig'. Viktor legt den Stift dazu und schaut auf die Uhr. Karim liest in Ruhe jede Zeile. Lena sitzt daneben und merkt, was hier passiert.",
+    "hook_de": "Für den Chefposten war er nicht gut genug. Für das Einarbeiten der Neuen schon. Dann zeigt er auf eine einzige Zahl.",
+    "twist_de": "Karim unterschreibt nicht. Er holt seinen alten Arbeitsvertrag heraus und legt den Finger auf eine Zahl: Eintritt 2004. 'Zweiundzwanzig Jahre. Allein meine Kündigungsfrist ist sieben Monate.' Viktors Lächeln verschwindet. Zwei Wochen gegen sieben Monate. Karim schiebt den Stift zurück: 'Ich lasse das prüfen.' Zweiter kleiner Dreh: Lena zu Viktor: 'Und was steht eigentlich in meinem Vertrag?' Schluss: Einen Aufhebungsvertrag musst du nie sofort unterschreiben.",
+    "cast": [
+     "Karim",
+     "Viktor (Chef)",
+     "Lena (neue Leiterin)"
+    ],
+    "sets": [
+     "Büro mit Schreibtisch"
+    ],
+    "props": [
+     "Umschlag mit Aufhebungsvertrag",
+     "Stift",
+     "alter Arbeitsvertrag mit Eintrittsdatum 2004",
+     "Wanduhr"
+    ],
+    "true_or_fiction": "Fiktion mit wahrem Kern: gestaffelte Kündigungsfrist nach § 622 Abs. 2 BGB.",
+    "facts_to_verify": [
+     "§ 622 Abs. 2 Nr. 7 BGB: ab 20 Jahren sieben Monate zum Ende des Kalendermonats bei Kündigung durch den Arbeitgeber (bestätigt). Tarifverträge können abweichen",
+     "Aufhebungsvertrag nur schriftlich wirksam, § 623 BGB (noch am Gesetzestext prüfen)",
+     "Mögliche Sperrzeit beim Arbeitslosengeld nach Aufhebungsvertrag, § 159 SGB III (noch prüfen)",
+     "Kein allgemeiner gesetzlicher Anspruch auf Abfindung: keinen bestimmten Betrag versprechen",
+     "Eintritt 2004 und Handlung Ende 2026 = 22 Jahre, bei späterer Veröffentlichung anpassen"
+    ],
+    "sources": [
+     "https://www.ibtimes.co.uk/veteran-employee-workplace-boundaries-promotion-snub-1783317",
+     "https://www.upworthy.com/woman-refuses-to-train-replacement/",
+     "https://www.gesetze-im-internet.de/bgb/__622.html",
+     "https://www.fachanwalt.de/magazin/arbeitsrecht/kuendigungsfrist-nach-betriebszugehoerigkeit"
+    ],
+    "why": "Fast jeder kennt das Gefühl, übergangen zu werden. Der Finger auf dem Eintrittsdatum ist die stille Geste, die den Mächtigen verstummen lässt. Nutzwert zum Speichern, ein Set, reiner Dialog. Kündigung und Abfindung kommen in bisher.txt nicht vor."
+   },
+   {
+    "slug": "bestes-restaurant-gibt-es-nicht",
+    "original_title": "How to Become TripAdvisor's #1 Fake Restaurant (The Shed at Dulwich)",
+    "original_url": "https://www.ladbible.com/community/tripadvisor-fake-london-restaurant-oobah-butler-172339-20230120",
+    "original_creator": "Oobah Butler / VICE",
+    "views": "über 8 Millionen",
+    "views_evidence": "LADbible, Januar 2023: über 8.000.000 Aufrufe für die Folge. VICE selbst nennt laut Wikipedia über 100 Millionen weltweit, hier nicht verwendet. Seiten nicht geöffnet.",
+    "premise_de": "Wahre Geschichte, London 2017: Ein junger Autor (gespielt von Jonas) meldet seinen Gartenschuppen als Restaurant an. Er kauft ein Billighandy, macht Fotos von 'Gerichten' aus Rasierschaum und bittet Freunde um Bewertungen. Das Telefon klingelt. Seine einzige Antwort: 'Leider ausgebucht.' Je öfter er absagt, desto mehr Leute wollen kommen. Close-ups zeigen den Rang: Platz 156 im August, dann immer weiter nach oben, von über 18.000 Restaurants. Und noch immer hat dort niemand einen Bissen gegessen.",
+    "hook_de": "Das beste Restaurant von London ist seit Monaten ausgebucht. Was die Anrufer nicht wissen: Es gibt gar keins.",
+    "twist_de": "Im November 2017 steht der Schuppen auf Platz 1 von London. Dann macht er wirklich auf, für genau einen Abend und zehn Gäste. Lena und Viktor kosten andächtig, nicken sich zu. Close-up in der Küche: Fertiggerichte für ein Pfund. Schluss: Verkauft hat er nie Essen. Verkauft hat er zwei Wörter: 'Leider ausgebucht.' Knappheit und Bewertungen machen aus nichts ein Muss.",
+    "cast": [
+     "Jonas (der Autor)",
+     "Lena (Gast)",
+     "Viktor (Gast)"
+    ],
+    "sets": [
+     "Wohnzimmer mit Küche",
+     "Café/Restaurant als Schuppen mit wenigen Tischen"
+    ],
+    "props": [
+     "Billighandy",
+     "Handy mit neutraler Rangliste ohne Logo",
+     "Teller mit Rasierschaum",
+     "Fertiggericht-Packung ohne Marke",
+     "Notizblock 'ausgebucht'"
+    ],
+    "true_or_fiction": "Wahre Geschichte, nachgestellt. Dialoge und Mimik der Gäste sind gestaltet.",
+    "facts_to_verify": [
+     "Platz 1 in London am 1. November 2017 laut NPR; Dauer der Aktion wird mit sechs bis sieben Monaten unterschiedlich angegeben",
+     "Platz 156 Ende August 2017, über 18.000 gelistete Restaurants (bestätigt)",
+     "Fotos mit Rasierschaum (The Week, bestätigt); Bleichtabletten nicht bestätigt, daher weglassen",
+     "Ein Abend im November 2017, zehn Gäste, Fertiggerichte für 1 Pfund (Wikipedia, bestätigt)",
+     "Bewertungen kamen von Freunden; dass Gäste wiederkommen wollten, ist nicht bestätigt und wird nicht behauptet",
+     "Portalname und Logo nicht zeigen; gekaufte oder erfundene Bewertungen nicht als Tipp darstellen"
+    ],
+    "sources": [
+     "https://www.ladbible.com/community/tripadvisor-fake-london-restaurant-oobah-butler-172339-20230120",
+     "https://en.wikipedia.org/wiki/The_Shed_at_Dulwich",
+     "https://www.npr.org/sections/thesalt/2017/12/09/569601017/opening-the-hottest-fake-restaurant-in-town",
+     "https://theweek.com/uk/speedreads/741759/someone-made-backyard-shed-into-no-1-restaurant-london-tripadvisor",
+     "https://fortune.com/2017/12/10/tripadvisor-london-shed-fake-restaurant/"
+    ],
+    "why": "Die wahre Wirtschaftsgeschichte der Staffel: absurd, belegbar und mit sichtbarer Rangliste als Spannungsleiter. Erklärt Knappheit und Bewertungen ohne Lehrton. Passt neben Hoover, FlowTex und Pepsi, hat aber einen eigenen Mechanismus (Hochstapler, der gewinnt)."
+   }
+  ]
+ }
+}
