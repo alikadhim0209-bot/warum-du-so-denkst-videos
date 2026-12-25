@@ -600,15 +600,7 @@
      "mark": "tisch1_b",
      "pose": "haende_tisch",
      "emotion": "ueberheblich",
-     "look": "lena",
-     "beats": [
-      {
-       "line": "l13",
-       "word": 2,
-       "pose": "zeigt",
-       "look": "hand"
-      }
-     ]
+     "look": "lena"
     }
    ],
    "sfx": [],
@@ -731,9 +723,9 @@
      "beats": [
       {
        "line": "l16",
-       "word": 5,
+       "word": 4,
        "emotion": "geschockt",
-       "look": "lena"
+       "look": "kamera"
       }
      ]
     }
@@ -900,7 +892,7 @@
      1.62
     ],
     [
-     -0.29,
+     -0.34,
      -0.03,
      1.01
     ],
