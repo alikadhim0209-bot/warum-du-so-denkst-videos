@@ -16,20 +16,20 @@ Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fert
 | Sa 02.01. | ✅ Station vier Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
 | So 03.01. | ✅ Station vier ganz | 🎙 Grab zwölf | 🎙 Das vierte Date |
 | Mo 04.01. | ❓ Mama Teil 1 | ❓ Teil 2 | ❓ Teil 3 |
-| Di 05.01. | ❓ Mama ganz | 🎙 Die Besichtigung | 📖 Er hat meine Schuhe |
-| Mi 06.01. | 📖 Wenn der Regen verstummt | 📖 An beiden Türen | 📖 Der Schacht |
-| Do 07.01. | 📖 Dein Mann teilt seinen Standort | 📖 Menge: null | Zusammenschnitt 1 (vorhandene Kurzfilme am Stück) |
-| Fr 08.01. | 📖 Kamera neun (nachtwache) Teil 1 | 📖 Teil 2 | 📖 Teil 3 |
-| Sa 09.01. | 📖 Kamera neun (nachtwache) ganz | 📖 Gut geruht? (sauerteig) | 📖 Der Schatten am Zelt |
-| So 10.01. | 📖 Das Gästebuch Teil 1 | 📖 Teil 2 | 📖 Teil 3 |
-| Mo 11.01. | 📖 Das Gästebuch ganz | 📖 Er wollte nicht aussteigen (hebebuehne) | 📖 Der vierte Rauchmelder |
-| Di 12.01. | 📖 Die Durchsage verzählt sich nie (tunnel) Teil 1 | 📖 Teil 2 | 📖 Teil 3 |
-| Mi 13.01. | 📖 Die Durchsage verzählt sich nie (tunnel) ganz | 📖 Sein Rücken auf der Türkamera | Zusammenschnitt 2 |
-| Do 14.01. | 📖 Das Licht auf dem Grund (stausee) Teil 1 | 📖 Teil 2 | 📖 Teil 3 |
-| Fr 15.01. | 📖 Das Licht auf dem Grund (stausee) ganz | 📖 Ebene drei | 📖 Vor einer Stunde (hochsitz) |
+| Di 05.01. | ❓ Mama ganz | 🎙 Die Besichtigung | 🎙 Er hat meine Schuhe |
+| Mi 06.01. | 🎙 Wenn der Regen verstummt | 🎙 An beiden Türen | 🎙 Der Schacht |
+| Do 07.01. | 🎙 Dein Mann teilt seinen Standort | 🎙 Menge: null | Zusammenschnitt 1 (vorhandene Kurzfilme am Stück) |
+| Fr 08.01. | 🎙 Kamera neun (nachtwache) Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
+| Sa 09.01. | 🎙 Kamera neun (nachtwache) ganz | 🎙 Gut geruht? (sauerteig) | 🎙 Der Schatten am Zelt |
+| So 10.01. | 🎙 Das Gästebuch Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
+| Mo 11.01. | 🎙 Das Gästebuch ganz | 🎙 Er wollte nicht aussteigen (hebebuehne) | 🎙 Der vierte Rauchmelder |
+| Di 12.01. | 🎙 Die Durchsage verzählt sich nie (tunnel) Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
+| Mi 13.01. | 🎙 Die Durchsage verzählt sich nie (tunnel) ganz | 🎙 Sein Rücken auf der Türkamera | Zusammenschnitt 2 |
+| Do 14.01. | 🎙 Das Licht auf dem Grund (stausee) Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
+| Fr 15.01. | 🎙 Das Licht auf dem Grund (stausee) ganz | 🎙 Ebene drei | 🎙 Vor einer Stunde (hochsitz) |
 
-**Stand:** 13 von 66 fest eingeplant. Eingeplant wird erst, wenn ein Film fertig, geprüft und im zentralen Chat geschickt ist.
-**ElevenLabs am 25.12.:** 8.452 von 131.000 verbraucht. Bedarf für alles hier grob 35.000 (Kurzfilm rund 650, Langfilm rund 6.000).
+**Stand:** 21 von 66 fest eingeplant. Eingeplant wird erst, wenn ein Film fertig, geprüft und im zentralen Chat geschickt ist.
+**ElevenLabs am 25.12.:** Alle Stimmen für den ganzen Plan sind aufgenommen (rund 32.500 von 131.000 verbraucht).
 **Mama-Film:** nur nach ausdrücklichem Ja des Nutzers. Ohne Ja rücken die späteren Filme nach vorn.
 **Neue Bücher:** Ordner `buecher/`.
 

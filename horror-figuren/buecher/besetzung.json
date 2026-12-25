@@ -1,0 +1,371 @@
+{
+ "tunnel": {
+  "erzaehler": {
+   "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+   "name": "Otto - Casual and Normal",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "zvyy63RNSf5TkjmNRMDJ",
+   "name": "Hannah - Warm, lively, conversational",
+   "figur": "Du, Frau, 28, von der Spätschicht, bodenständig"
+  },
+  "oma": {
+   "voice_id": "p2Wol3C7j3rHbfOrbL18",
+   "name": "Lisa - Lovely and Emotional",
+   "figur": "Oma Hilde, um 75, warm und verschmitzt"
+  },
+  "vertreter": {
+   "voice_id": "IWm8DnJ4NGjFI7QAM5lM",
+   "name": "Stephan - Warm and friendly German voice",
+   "figur": "Vertreter, Mitte 40, redegewandt"
+  },
+  "fahrer": {
+   "voice_id": "jdKpAe6rxAe99tFGbsAc",
+   "name": "Daniel - Corporate Narration",
+   "figur": "Fahrer, um 50, tief und ruhig, im Lautsprecher leicht gefiltert"
+  },
+  "ansage": {
+   "voice_id": "zKHQdbB8oaQ7roNTiDTK",
+   "name": "Laura - Customer Agent",
+   "figur": "Ansage der Bahn, Frau, freundlich und sachlich"
+  }
+ },
+ "gaestebuch": {
+  "erzaehler": {
+   "voice_id": "JH302OKVzGGJc47f08ex",
+   "name": "Manuel - Profound, Deep and Strong",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "carla": {
+   "voice_id": "XFigb6fqZPxl2Q2dFOXN",
+   "name": "Nadine Convo - Your perfect conversation partner",
+   "figur": "Carla (Du), 33, trocken, wach"
+  },
+  "stimme": {
+   "voice_id": "XFigb6fqZPxl2Q2dFOXN",
+   "name": "Nadine Convo - Your perfect conversation partner",
+   "figur": "Stimme im Ofen, Carlas eigene Stimme, geflüstert, ohne Betonung"
+  },
+  "ida": {
+   "voice_id": "cqPdIo76zSHFDcSZpFov",
+   "name": "Sabrina - Authentic and Engaging",
+   "figur": "Ida, in Wahrheit Frau Thaler, 47, warm und geduldig"
+  },
+  "postbote": {
+   "voice_id": "vmVmHDKBkkCgbLVIOJRb",
+   "name": "Charlie Chatlin - Real & Casual",
+   "figur": "Postbote, um 50, laut und gut gelaunt, nur durch die Tür"
+  }
+ },
+ "nachtwache": {
+  "erzaehler": {
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "name": "KonradKlar - Deep, Warm and Storytelling",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "toni": {
+   "voice_id": "QXHnki3JKYlV5gTqZISB",
+   "name": "Merle - Fresh and Natural",
+   "figur": "Toni (Du), 24, Nachtwache"
+  },
+  "radke": {
+   "voice_id": "76ZsWRKclBS6MNPWxaLc",
+   "name": "Volker - Warm, Clear",
+   "figur": "Radke, wirkt wie Ende 60, höflich und freundlich"
+  },
+  "hanne": {
+   "voice_id": "E13qNLHLLuVPKQvesCoy",
+   "name": "Clara - warm, clear and calm",
+   "figur": "Hanne, Mitte 40, klar und warm: Zettel, Durchsage, Ruf"
+  },
+  "neuer": {
+   "voice_id": "Fu1ia734Gm7rNhp4N2FN",
+   "name": "Crivo - Warm, Expressive Creator",
+   "figur": "Der Neue, um 45, tief und gutmütig, ein Wort"
+  }
+ },
+ "stausee": {
+  "erzaehlerin": {
+   "voice_id": "uvysWDLbKpA4XvpD3GI6",
+   "name": "Leonie - Clear and Engaging",
+   "figur": "Merle erzählt, 34"
+  },
+  "merle": {
+   "voice_id": "uvysWDLbKpA4XvpD3GI6",
+   "name": "Leonie - Clear and Engaging",
+   "figur": "Merle im Dialog, 34, Prüferin für Staumauern"
+  },
+  "arne": {
+   "voice_id": "n6JEKnKG5a8I78SoBRry",
+   "name": "Julius - Informative and Educational",
+   "figur": "Arne, 29, ihr Bruder, auch die vielen Stimmen aus den Fenstern"
+  },
+  "henning": {
+   "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+   "name": "Heribert deutsch",
+   "figur": "Henning, 61, Talsperrenwärter, freundlich"
+  },
+  "funk": {
+   "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+   "name": "Heribert deutsch",
+   "figur": "Henning über Funk, dieselbe Stimme, Funkfilter"
+  }
+ },
+ "unterbett": {
+  "erzaehler": {
+   "voice_id": "JH302OKVzGGJc47f08ex",
+   "name": "Manuel - Profound, Deep and Strong",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "jonas": {
+   "voice_id": "f64OyGck4gc2zk7QOs55",
+   "name": "Leo - Emotional and Perfect",
+   "figur": "Jonas, der echte Mann, um 30, besorgt"
+  },
+  "fluestern": {
+   "voice_id": "f64OyGck4gc2zk7QOs55",
+   "name": "Leo - Emotional and Perfect",
+   "figur": "Das Wesen unter dem Bett, flüstert mit Jonas' Stimme"
+  }
+ },
+ "dachluke": {
+  "erzaehler": {
+   "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+   "name": "Otto - Casual and Normal",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "AnvlJBAqSLDzEevYr9Ap",
+   "name": "Ava - Youthful, Authentic and Friendly",
+   "figur": "Du, Frau, Mitte zwanzig, geflüstert"
+  },
+  "krueger": {
+   "voice_id": "87AwpS6yC86wa2WglbsK",
+   "name": "Michael Danisch",
+   "figur": "Krüger, Platzwart, um 60, verschlafen, am Telefon"
+  }
+ },
+ "familienwort": {
+  "erzaehler": {
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "name": "KonradKlar - Deep, Warm and Storytelling",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "K8Fi559G4NntrHtqsKhK",
+   "name": "Daniel - Conversational & Podcast",
+   "figur": "Du, Mann, Mitte dreißig"
+  },
+  "vorn": {
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "name": "Louisa - Warm and Hopeful",
+   "figur": "Frau vorn, das Böse, warm und zu geduldig"
+  },
+  "hinten": {
+   "voice_id": "1iF3vHdwHKuVKSPDK23Z",
+   "name": "Louisa - Warm and Hopeful",
+   "figur": "Frau hinten, die echte, Mitte dreißig, verweint, dieselbe Stimme, eigene Aufnahme"
+  }
+ },
+ "schacht": {
+  "erzaehler": {
+   "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+   "name": "Marc Weber - Non-fiction books (Sachbücher und Ratgeber)",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "jonas": {
+   "voice_id": "aTTiK3YzK3dXETpuDE2h",
+   "name": "Ben - Effortless and Casual",
+   "figur": "Jonas, junger Mann, bis zum Schluss warm"
+  },
+  "rufer": {
+   "voice_id": "Yf6I1OzNemrgGRsc8z1I",
+   "name": "Peter Meta Business Twin",
+   "figur": "Rufer aus dem Suchtrupp, Mann, von weitem"
+  }
+ },
+ "zeltlampe": {
+  "erzaehler": {
+   "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+   "name": "Otto - Casual and Normal",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "e3bIMyLemdwvh75g9Vpt",
+   "name": "Ela - Dry & Calm",
+   "figur": "Du, Frau, um 30, dunkel und trocken, flüstert fast alles"
+  },
+  "henrik": {
+   "voice_id": "z1EhmmPwF0ENGYE8dBE6",
+   "name": "Christian Plasa - Soft and Mild",
+   "figur": "Henrik, um 35, warm und gemütlich, am Telefon"
+  }
+ },
+ "ebenedrei": {
+  "erzaehler": {
+   "voice_id": "JH302OKVzGGJc47f08ex",
+   "name": "Manuel - Profound, Deep and Strong",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "X3pPkRqi74RbpbXMpacI",
+   "name": "Sabine - Warm and Relaxed",
+   "figur": "Du, Frau, 48, herzlich, müde vom Arbeitstag"
+  },
+  "fremde": {
+   "voice_id": "NkMe1eztMQReztnhYfeX",
+   "name": "Irene - Friendly and Approachable",
+   "figur": "Die Fremde, Ende dreißig, freundlich wie eine Erzieherin"
+  },
+  "kai": {
+   "voice_id": "A3zVAMPSHAGDmSEDcIbz",
+   "name": "Christian - Warm & Authentic",
+   "figur": "Kai, um 50, zärtlich, immer genau gleich"
+  }
+ },
+ "sauerteig": {
+  "erzaehler": {
+   "voice_id": "JH302OKVzGGJc47f08ex",
+   "name": "Manuel - Profound, Deep and Strong",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "meister": {
+   "voice_id": "cLemPw4efsDYbUMhZbhl",
+   "name": "Dieter der Erzähler - Calm and Warm",
+   "figur": "Der Meister, Anfang siebzig, warm und leise"
+  },
+  "du": {
+   "voice_id": "7EKf9tDpNnyY22oEtrvq",
+   "name": "Simon Sunday v.2 - Natural & Normal",
+   "figur": "Du, der Gehilfe, Mitte zwanzig, arglos"
+  },
+  "gesicht": {
+   "voice_id": "7EKf9tDpNnyY22oEtrvq",
+   "name": "Simon Sunday v.2 - Natural & Normal",
+   "figur": "Das Gesicht im Trog, dieselbe Stimme wie Du, geflüstert, feucht nah"
+  }
+ },
+ "hebebuehne": {
+  "erzaehler": {
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "name": "KonradKlar - Deep, Warm and Storytelling",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "nF7t9cuYo0u3kuVI9q4B",
+   "name": "Dana – Engaging Confident German Female",
+   "figur": "Du, Mechanikerin, mittleres Alter, trocken und herzlich"
+  },
+  "fahrer": {
+   "voice_id": "MbbPUteESkJWr4IAaW35",
+   "name": "Felix – German Talk Voice",
+   "figur": "Der Fahrer, Mitte dreißig, nervös, gepresst"
+  },
+  "mann": {
+   "voice_id": "MMwckqU477oQxnAk1SgA",
+   "name": "Ben - Conversational Voice",
+   "figur": "Der Mann aus dem Kofferraum, Mitte vierzig, sanft und höflich"
+  }
+ },
+ "menge": {
+  "erzaehler": {
+   "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+   "name": "Marc Weber - Non-fiction books (Sachbücher und Ratgeber)",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "stimme": {
+   "voice_id": "zLd785CYtzW2Wndqs0Wx",
+   "name": "Nina Berg - AI Service Agent",
+   "figur": "Computerstimme im Ohr, Frau, klar, freundlich ohne Gefühl"
+  },
+  "du": {
+   "voice_id": "IeQubAjK1ujbppIdhJw4",
+   "name": "Markus - German young natural voice",
+   "figur": "Du, der Neue, Anfang zwanzig"
+  },
+  "marek": {
+   "voice_id": "353NZhE0RsQTksFuUR82",
+   "name": "Günter Lauch - Relaxed & neutral",
+   "figur": "Marek, um 40, müde und gemütlich, über Funk"
+  }
+ },
+ "tuerfoto": {
+  "erzaehler": {
+   "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+   "name": "Otto - Casual and Normal",
+   "figur": "Erzähler, Mann, ruhig und nah, etwas trocken"
+  },
+  "du": {
+   "voice_id": "wHR4cJTJPHxuaVKVowsw",
+   "name": "Paula - Casual & normal",
+   "figur": "Du, Frau, Ende zwanzig, geflüstert, wach und klar"
+  },
+  "bruder": {
+   "voice_id": "GoXyzBapJk3AoCJoMQl9",
+   "name": "Lennart - Casual & Light",
+   "figur": "Bruder, um 30, warm, am Telefon"
+  }
+ },
+ "standort": {
+  "erzaehler": {
+   "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+   "name": "Marc Weber - Non-fiction books (Sachbücher und Ratgeber)",
+   "figur": "Erzähler, Mann, ruhig und sachlich"
+  },
+  "du": {
+   "voice_id": "ViKqgJNeCiWZlYgHiAOO",
+   "name": "Annika",
+   "figur": "Du, Karin Brandt, Mitte vierzig, kontrolliert"
+  },
+  "kommissarin": {
+   "voice_id": "9MLjOjbrwIMZcHHFZlFc",
+   "name": "Soraya - Deep, Warm & Elegant",
+   "figur": "Kommissarin, um 55, tief, freundlich, geduldig"
+  },
+  "holger": {
+   "voice_id": "0ZCNS8ylUzwSNXteStas",
+   "name": "Enno - Warm, Friendly Audiobook Narrator",
+   "figur": "Holger, um 50, weich, drei Wörter"
+  }
+ },
+ "rauchmelder": {
+  "erzaehler": {
+   "voice_id": "JH302OKVzGGJc47f08ex",
+   "name": "Manuel - Profound, Deep and Strong",
+   "figur": "Erzähler, Mann, ruhig und nah"
+  },
+  "du": {
+   "voice_id": "9HyzfgpuRn1BjENFYeCI",
+   "name": "Jonas - Trustworthy & Friendly",
+   "figur": "Du, Mann, Anfang dreißig, übermüdet"
+  },
+  "hausmeister": {
+   "voice_id": "qsEcR8IqZUmxT1rxm9G9",
+   "name": "Hartmut Werner - Leidenschaft & Sprache",
+   "figur": "Hausmeister, Ende fünfzig, leise, sanft, sehr höflich"
+  },
+  "lorenz": {
+   "voice_id": "p2Wol3C7j3rHbfOrbL18",
+   "name": "Lisa - Lovely and Emotional",
+   "figur": "Frau Lorenz, ältere Dame, wach und neugierig"
+  }
+ },
+ "hochsitz": {
+  "erzaehler": {
+   "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+   "name": "Otto - Casual and Normal",
+   "figur": "Erzähler, Mann, ruhig, trocken"
+  },
+  "du": {
+   "voice_id": "kkJxCnlRCckmfFvzDW5Q",
+   "name": "Alexander - Deep TV Narrator",
+   "figur": "Du, Mann, 67, warm, verschmitzt, spricht langsam"
+  },
+  "frauke": {
+   "voice_id": "7eVMgwCnXydb3CikjV7a",
+   "name": "Lea - Clear and Feminine",
+   "figur": "Frauke, seine Tochter, Anfang vierzig, munter, am Handy"
+  }
+ }
+}

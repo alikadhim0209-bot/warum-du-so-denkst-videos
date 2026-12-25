@@ -6,7 +6,7 @@ Gebaut wird nach `DREHBUECHER-2.md`, Abschnitt „So wird gebaut“, Punkt 1 sow
 
 ## Stand der Stimmen
 - **`zopf` und `selfie`: Text und Stimmen sind fertig** (`film/stimme/<name>-<rolle>.mp3/.json`, Gerüst `film/<name>.py`, `python3 film/plan.py <ordner> <name>` läuft). Wortlaut nicht ändern, keine neuen Stimmen. In `zopf` heißt die Rolle der Schwester `mareike`, weil `plan.py` die Rollen nach dem Anfangsbuchstaben benennt. In `selfie` ist `jule` die echte Jule im Raum und `nachricht` ihre Sprachnachricht.
-- **`unterbett`, `dachluke`, `familienwort`, `schacht`: noch keine ElevenLabs-Stimmen**, das Guthaben ist aufgebraucht. Bis dahin höchstens mit Platzhalter bauen, **auf keinen Fall hochladen** (Regel des Nutzers).
+- **`unterbett`, `dachluke`, `familienwort`, `schacht`: ElevenLabs-Stimmen fertig** (25.12., `film/stimme/<name>-<rolle>.mp3/.json`, Gerüst `film/<name>.py`, Besetzung `buecher/besetzung.json`). Wortlaut nicht ändern, nichts neu aufnehmen.
 - Keine neuen Geräusche mit ElevenLabs erzeugen, es ist nichts mehr da. Nur `klaenge/` und `klaenge-nutzer/` aus dem privaten Repo.
 
 Besetzung `zopf`: Manuel (Erzähler), Louisa (Frau und Stimme), Lea (Mareike). `selfie`: Leonie (Erzählerin), Ava (Jule), Nadine (Du).
@@ -198,11 +198,13 @@ Vorlage: Du liegst unter dem Bett, jemand setzt sich darauf, zu sehen sind nur s
 - **Jonas:** [worried] Nele? Mit wem flüsterst du da?
 - *Nele hat kein Wort gesagt. Sie will antworten. Die Hand drückt zu*
 - **Flüstern:** [whispers] Und meine Stimme.
-- *Stille. Nur Tuten und Surren. Das Display pulsiert, jeder Lichtstoß zeigt etwas Neues. Erster: die rechte Hand mit Ring auf ihrem Mund. Zweiter, Kamera weiter zurück: noch eine rechte Hand mit Ring um ihren Arm. Dritter: Die flache Hand neben ihrem Ohr dreht sich um. In der Handfläche öffnet sich ein Mund*
-- **Erzähler:** Eine Hand liegt auf deinem Mund. Eine hält deinen Arm. Und die dritte flüstert.
+- *Stille. Im hellen Streifen vor dem Bett stützt sich Jonas’ Hand auf den Teppich, der Goldring blitzt. Vorn im selben Bild liegt eine zweite, gleiche Männerhand über Neles Mund, ihr Ring glänzt nicht. Ihre Augen gehen von der einen zur anderen*
+- **Erzähler:** Dein echter Mann kniet vor dem Bett. Das hier unten hat drei Hände.
+- *Nur Tuten und Surren. Das Display pulsiert, jeder Lichtstoß zeigt etwas Neues. Erster: die rechte Hand mit Ring auf ihrem Mund. Zweiter, Kamera weiter zurück: noch eine rechte Hand mit Ring um ihren Arm. Dritter: Die flache Hand neben ihrem Ohr dreht sich um. In der Handfläche öffnet sich ein Mund*
+- **Erzähler:** Eine liegt auf deinem Mund. Eine hält deinen Arm. Und die dritte flüstert.
 - *Die Lippen in der Handfläche formen lautlos „Ganz still“. Der Anruf bricht ab, Schwarz. Schlusstafel höchstens 3 Sekunden, dann schließt das erste Bild nahtlos an: eine Hand auf ihrem Mund*
 
-Schlusstafel: „Wem glaubst du: oben oder unten?“
+Schlusstafel: „Wem hättest du geglaubt: oben oder unten?“
 
 **Faire Hinweise:** Seine Betthälfte ist unbenutzt. Die Hand im Rückblick kommt von unten. Er schließt leise auf, um dich nicht zu wecken, so handelt kein Einbrecher. „Behalt seine Schuhe im Auge“ heißt: Dreh dich nicht um. Jonas’ Ring im Flur glänzt, die Ringe unter dem Bett nie. Der Notruf darf nicht gewählt werden.
 
@@ -214,7 +216,7 @@ Schlusstafel: „Wem glaubst du: oben oder unten?“
 
 **Figuren:** 1. Nele („Du“), um die 30, spricht nicht: breites, rundes Gesicht mit Sommersprossen, weiches Kinn, kurze Stupsnase, große, etwas abstehende Ohren, weit auseinanderstehende graugrüne Augen, kurze dunkelblonde Locken, kleiner, kräftiger Körper. Graublau gestreifter Schlafanzug mit Kragen. Keine Augenringe, `jung=1`. Sie spielt fast nur mit den Augen.
 
-2. Jonas, Mitte 30, ihr echter Mann: nur Schuhe, Hosenbeine, Knie und im Flur eine Hand an Schlüssel und Tür. Große, schmale Füße, dunkelgraue Arbeitshose mit hellem Farbfleck am Saum, schwarze Lederschuhe, links ein roter Schnürsenkel. Echter, glänzender Goldring. Gesicht nie zu sehen.
+2. Jonas, Mitte 30, ihr echter Mann: nur Schuhe, Hosenbeine, Knie und eine Hand (im Flur an Schlüssel und Tür, am Schluss flach auf dem Teppich vor dem Bett). Große, schmale Füße, dunkelgraue Arbeitshose mit hellem Farbfleck am Saum, schwarze Lederschuhe, links ein roter Schnürsenkel. Echter, glänzender Goldring. Gesicht nie zu sehen.
 
 3. Das Wesen unter dem Bett (neue Art `handmund`): Es hat sich flach wie ein feuchtes Laken zwischen die Latten gelegt und trägt keinen Kopf. Aus dem Rand wachsen zu lange, knochenlos gebogene Unterarme, jeder endet in derselben rechten Männerhand, nach Jonas geformt. Der Ehering ist nachgemacht: kein Metall, sondern ein glatter, wachsiger Wulst aus Haut. In der dritten Handfläche sitzt quer entlang der Lebenslinie ein ganzer Menschenmund mit rissigen, nassen Lippen und einem festen Gebiss aus zu kleinen Zähnen. Die Zunge ist dort angewachsen, wo der Puls sitzt, und schiebt beim Sprechen die Haut am Handgelenk hoch. Bis zum Schluss sieht man immer nur eine ganz normale Männerhand.
 
@@ -222,7 +224,7 @@ Zwei Sprecher: Erzähler (ruhig) und Jonas, der auch das Flüstern spricht (warm
 
 **Gegenstände und Griffe:** Orte: Schlafzimmer mit dem Raum unter dem Bett (Hauptort: Bettgestell mit 25 bis 30 cm Bodenabstand, biegsame Latten, Matratze, Decke mit hängendem Saum, Teppich, Fußleiste, Steckdose, halb offene Tür mit Flurlicht, Staubflusen, eine einzelne Socke); Wohnungstür von außen als Nahaufnahme.
 
-Groß zu sehen: schwarze Lederschuhe mit rotem, offenem Schnürsenkel links; Wecker 2:51; glatte, unbenutzte Betthälfte; Regeltafel als Einblendung; Türschloss mit Schlüssel; Neles Handy am Ladekabel, erst Wähltasten „11“, dann Anruf „Jonas“ mit Foto; Lichtschein von Jonas’ Handy (das Handy selbst nie im Bild); echter Goldring im Flur, falsche Ringe aus Haut unter dem Bett; Mund in der Handfläche.
+Groß zu sehen: schwarze Lederschuhe mit rotem, offenem Schnürsenkel links; Wecker 2:51; glatte, unbenutzte Betthälfte; Regeltafel als Einblendung; Türschloss mit Schlüssel; Neles Handy am Ladekabel, erst Wähltasten „11“, dann Anruf „Jonas“ mit Foto; Lichtschein von Jonas’ Handy (das Handy selbst nie im Bild); echter Goldring im Flur und am Schluss vor dem Bett, falsche Ringe aus Haut unter dem Bett; Mund in der Handfläche.
 
 Geräusche: Latten knarren, Stoff, Schlüssel im Schloss, gedämpftes Freizeichen, Handy surrt auf Teppich, Knie auf Teppich, Atem durch die Nase.
 
@@ -282,8 +284,10 @@ Vorlage: Querschnitt mit Regen oben und Bett unten, Rückblende zum gemütlichen
 
 ### 6. Schluss
 - *Zwei Sekunden nichts. Dein Gesicht: Du verstehst es. Dann: Tock. Tock, tock. Genau das Geräusch vom Abend. Hinter dem Kunststoff heben und senken sich die Fingerspitzen, eine nach der anderen, wie Tropfen. Das Ohr liegt still und wartet*
-- **Erzähler:** [softly] Da trommelt es wieder. Ganz sanft, genau über deinem Bett.
-- *Der dritte Riegel klappt lautlos auf. Dein Gesicht nah: Die Augen sind voller Angst, und die Lider werden schwer. Sie fallen zu, gehen auf, fallen zu. Kamera fährt zurück in den Querschnitt vom ersten Bild*
+- **Erzähler:** [softly] Da trommelt es wieder, genau über deinem Bett. Es war nie Regen.
+- *Der lange Finger am Schlitz dreht den dritten Riegel, er klappt lautlos auf. Das Ohr rückt dichter an die Scheibe*
+- **Erzähler:** Das Ding trommelt dich in den Schlaf. Dann macht es die Luke auf.
+- *Dein Gesicht nah: Die Augen sind voller Angst, und die Lider werden schwer. Sie fallen zu, gehen auf, fallen zu. Kamera fährt zurück in den Querschnitt vom ersten Bild*
 - **Erzähler:** Und das Schlimmste: Du wirst müde.
 - *Schlusstafel höchstens 3 Sekunden über dem Querschnitt, das Trommeln läuft weiter. Auf dem letzten Bild reißt es ab, deine Augen gehen auf: Schleife. „Draußen gießt es. Nur auf deiner Dachluke ist es still“ ist jetzt die Fortsetzung*
 
@@ -317,7 +321,7 @@ Neue Geräusche: Fingerkuppen trommeln auf Kunststoff; Drehriegel klackt.
 
 Vorlage: dieselbe Frau an zwei Türen, ein geheimes Wort als Prüfung, die Ruhige kennt es, die Weinende nicht, Warten bis zum Morgen. Hier alles mit Erwachsenen: ein Backsteinhaus am Moor in Friesland, ein Flur mit einer Tür an jedem Ende. Du = der Ehemann, Ich-Kamera im Wechsel mit Außenbildern. Beide Frauen tragen denselben roten Regenmantel. Kein Name fällt.
 
-**Was wirklich passiert:** Vor drei Wochen hat sich deine Frau im Moor verlaufen. Was nach Hause kam, war nicht sie. Es hat seitdem bei dir gelebt, dir von falschen Gesichtern erzählt und das geheime Wort eingeführt, für genau die Nacht, in der die echte zurückfindet. **Jede Regel in diesem Film stammt von ihr.** Ob nach drei Wochen im Moor überhaupt noch jemand echt sein kann, bleibt offen. Darüber sollen die Leute streiten.
+**Was wirklich passiert:** Vor drei Wochen hat sich deine Frau im Moor verlaufen. Was nach Hause kam, war nicht sie. Es hat seitdem bei dir gelebt, dir von falschen Gesichtern erzählt und das geheime Wort eingeführt, für genau die Nacht, in der die echte zurückfindet. **Jede Regel in diesem Film stammt von ihr.** Die Frau hinten ist die echte, die vorn ist das Böse. Das wird am Schluss ausgesprochen.
 
 - *0:00. Geteiltes Bild, Regennacht: links die Haustür mit kleinem Rautenfenster, rechts die Küchentür mit großer Scheibe. Hinter beiden dieselbe Frau im roten Regenmantel. Beide heben in derselben Sekunde den Kopf*
 - **Erzähler:** Deine Frau steht zweimal vor dem Haus.
@@ -359,11 +363,13 @@ Vorlage: dieselbe Frau an zwei Türen, ein geheimes Wort als Prüfung, die Ruhig
 - **Du:** Seit drei Wochen. Seit du aus dem Moor zurück bist.
 - *Ihre Hand rutscht am Glas herunter und zieht eine Spur aus Moorwasser*
 - **Frau hinten:** [whispers] Ich bin erst heute zurück.
-- *Vollkommene Stille. Hinter dir raschelt Stoff: Sie hängt den nassen Mantel an den Haken. Du drehst dich um. Sie lächelt dich an, makellos. Im Flurspiegel hinter ihr siehst du zum ersten Mal ihren Rücken. Es gibt keinen. Sie ist hinten offen und hohl wie ein morscher Baumstamm. Innen ziehen blasse Wurzeln an der Rückseite des Gesichts, und das Lächeln wird breiter*
-- **Frau vorn:** [warmly] Das Wort war meine Idee, Schatz.
+- *Vollkommene Stille. Hinter dir raschelt Stoff: Sie hängt den nassen Mantel an den Haken. Du drehst dich um. Sie lächelt dich an, makellos*
+- **Erzähler:** Drei Wochen lang hast du mit der Falschen gelebt.
+- *Im Flurspiegel hinter ihr siehst du zum ersten Mal ihren Rücken. Es gibt keinen. Sie ist hinten offen und hohl wie ein morscher Baumstamm. Innen ziehen blasse Wurzeln an der Rückseite des Gesichts, und das Lächeln wird breiter*
+- **Frau vorn:** [warmly] Das Wort war meine Idee, Schatz. Damit du sie draußen lässt.
 - *Kamera weicht zur Küchentür zurück. In der Scheibe liegen beide Gesichter nebeneinander: die eine draußen, die andere als Spiegelung hinter dir. Beide heben in derselben Sekunde den Kopf. Das ist wieder das erste Bild. Schlusstafel höchstens 3 Sekunden, Schleife*
 
-Schlusstafel: „Wer ist echt: vorn, hinten oder keine?“
+Schlusstafel: „Hättest du dem Wort geglaubt?“
 
 **Das Wesen (neue Art `hohl`).** Von vorn eine vollkommen normale, freundliche Frau. Von hinten fehlt alles: Vom Hinterkopf bis zur Hüfte ist sie offen wie ein ausgehöhlter, morscher Baum, die Ränder eingerollt und weich wie nasse Rinde. Man sieht das Gesicht von innen, dünn wie eine Maske, die Augäpfel als zwei helle Kugeln von hinten. Dutzende blasse Wurzeln mit feinen Härchen haken in Mundwinkel, Lider und Zunge und ziehen daran wie an Fäden. Unten steht schwarzes Moorwasser, darin sitzt etwas Kleines, Zusammengerolltes mit zu vielen Gelenken und zieht. Kein Blut, keine Wunde, kein Fleisch, nur Torf, Rinde und Wurzeln. Sie bewegt sich ruhig, nur kommt jede Miene einen Moment nach dem Ruck an der Wurzel.
 
@@ -371,7 +377,7 @@ Schlusstafel: „Wer ist echt: vorn, hinten oder keine?“
 
 **Bauen:** Beide Frauen sind dasselbe Modell, nur Mimik und Schlamm verschieden, eine Sprecherin in zwei Aufnahmen. Diese Ähnlichkeit ist gewollt. Die hohle Rückseite ist ein eigenes Teil und nur im Spiegel zu sehen, rund zwei Sekunden, die Wurzeln bewegen sich kurz vor dem Mund. Griffe: Riegel zurückschieben (Nahaufnahme), sonst nur flache Hände am Glas. Den Mantel aufhängen nur hören, dann hängt er.
 
-**Ton:** Regen nur in den Außenbildern, Uhrticken nur beim Zeitsprung. Zwischen „Ich bin erst heute zurück“ und dem letzten Satz zwei Sekunden ganz still, bis auf den Stoff.
+**Ton:** Regen nur in den Außenbildern, Uhrticken nur beim Zeitsprung. Nach „Ich bin erst heute zurück“ zwei Sekunden ganz still, bis auf den Stoff.
 
 **Erster Kommentar:** „Welche Tür hättest du aufgemacht?“
 
@@ -425,9 +431,11 @@ Vorlage: ein Schacht, der alles verschwinden lässt, Wiederholung mit steigendem
 - *Deine Lampe findet Jonas. Seine Augen gehen auf, ganz ruhig, als hätte er gewartet. Er ist unverletzt*
 - **Jonas:** [whispers] Mein Opa war hier Bergmann. Der hat immer gesagt: Der Schacht nimmt nur, was keiner vermisst.
 - *Ein nasses Schmatzen. Deine Lampe wandert die Wand hinauf: Die Fugen ziehen sich zurück, es ist Zahnfleisch. Jeder Stein ist ein Backenzahn, Ring über Ring bis nach oben. Zähe Fäden spannen sich*
-- **Erzähler:** Da bewegen sich die Steine. Es waren nie Steine.
+- **Erzähler:** Da bewegen sich die Steine. Es waren nie Steine. Es sind Zähne.
 - *Von oben wieder „Jonas!“ (gleiche Aufnahme, dumpf mit Hall). Lampenlicht streift den Rand. Der Boden wölbt sich, eine riesige Zunge schiebt Jonas sanft zur Seite, weg von dir. Er sieht nach oben und lächelt*
 - **Jonas:** [whispers] Hörst du? Mich suchen sie.
+- *Er senkt den Blick zu dir, freundlich. Schnitt nach oben: Ein Lichtstreifen findet Jonas’ Gesicht, deine Hände daneben bleiben im Dunkeln*
+- **Jonas:** [whispers] Dich vermisst keiner.
 - *Oben ist es still. Niemand ruft einen anderen Namen. Zwei Sekunden. Die Ringe schließen sich von oben nach unten, der runde Himmel wird zum Punkt. Jonas sieht genau in die Kamera, dasselbe warme Lächeln wie im Garten*
 - **Jonas:** [warmly] Alles Gute zum Geburtstag.
 - *Schwarz. Ein einziges, tiefes Schlucken. Schnitt auf das erste Bild: senkrecht in den Schacht, leerer Boden, ein frischer Abdruck im Laub, das Laub atmet. Am Rand hängt ein Seil, das keinem gehört. Schlusstafel höchstens 3 Sekunden, dann springt der Film in den Anfang*
