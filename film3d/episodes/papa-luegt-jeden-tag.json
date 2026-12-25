@@ -146,6 +146,7 @@
  "shots": [
   {
    "id": "s1",
+   "text_y": 1490,
    "lines": [
     "l1"
    ],
@@ -528,6 +529,7 @@
   },
   {
    "id": "s8",
+   "grade": [1.12, 0.03],
    "lines": [
     "l8"
    ],
@@ -594,6 +596,7 @@
   },
   {
    "id": "s10",
+   "grade": [1.2, 0.04],
    "lines": [
     "l10"
    ],
@@ -1135,6 +1138,7 @@
   },
   {
    "id": "s21",
+   "text_y": 1490,
    "lines": [
     "l20"
    ],
@@ -1195,12 +1199,13 @@
   },
   {
    "id": "s22",
+   "text_y": 1500,
    "lines": [
     "l21"
    ],
    "type": "insert",
    "pause": 0.4,
-   "move": "raus",
+   "move": "ruhig",
    "insert": {
     "kind": "schulheft",
     "variant": "tag",
