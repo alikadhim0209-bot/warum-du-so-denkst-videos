@@ -8,13 +8,15 @@ HT = .100                                       # pawn height on the table
 # ================================================================= Viktor behind the table (s1 = end of s12)
 def tisch(z=TZ, r=.60, y=0., x=0., fein=3.4):
     h = holz('tisch', '#efcd98', '#ddb173', fein, (1, 11, 1), .38, .5); o = dreh([(0, z-.034), (r-.012, z-.034), (r, z-.024), (r, z-.010), (r-.010, z), (0, z)], h, 160, 'tisch', (x, y, 0)); f = dreh([(0, z-.7), (.05, z-.7), (.045, z-.10), (.14, z-.034), (0, z-.034)], M('plastik_weiss'), 48, 'fuss', (x, y, 0)); return [o, f]
-_hd = dict(space='table', at=(.085, -.385, .0215), dir=(-.50, -.86, -.045), palm=(-.06, .03, -1), pole=(.65, .5, -1), curl=(7, 8, 9, 11), thumb=(4, 6, 8), thumb_in=4, joints=(.9, 1.1, .9), spread=2.); AUFLAGE = dict(arms=_hd)      # hands lie relaxed on the table top
+def auflage(tief=.003):
+    """hands of the kit pose lowered by 3 mm, so that the finger tips touch the table"""
+    import _poses as PO; q = next(v for v in vars(PO).values() if isinstance(v, dict) and 'haende_tisch' in v)['haende_tisch']['arms']; return dict(arms={**q, 'at': (*q['at'][:2], q['at'][2]-tief)})
 def viktor(t, ab, wort_, schief=False):
     """ab = frame from which he acts as in s1"""
     import motion as Mo, _poses as PO; from actors import eyes; Mo.EMO['grinst'] = PO._e(puller=.80, rt=.22, pa=.20, ur=.16, slit=(.30, .14), up=(.05, .42), inn=.05, _keep=.1, _blink=.6); PO.EMO_BODY['grinst'] = (1, 4, 2, 0, 0, 0, 1.5, 1, 0, 0, 0, .1); h = mensch('viktor', 'anzug', loc=(0, .50)); N = t.N
     with Mo.batch(h):
         Mo.idle(h, 0, N, seed=3, blinks=False); Mo.look(h, (0, -2.2, 1.52), 0, head=.5); Mo.emotion(h, 'grinst', 0)
-        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=15, **AUFLAGE)
+        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=15, **auflage())
     return h, Mo, eyes(h)
 def zwinkern(Mo, a, b):
     """only the left eye closes from frame a to b"""
@@ -39,8 +41,8 @@ KS1 = ((.045, -1.55, 1.50), (.0, 0, 1.210))    # last picture of s12 = first pic
 def s1(t):
     anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(r=.92, y=-.32); se, re = t.wort('sechs'), t.wort('reich'); zwinkern_da = (re+1, re+10); import motion as Mo; zwinkern(Mo, *zwinkern_da); h, Mo, e = viktor(t, 1, None)
     with Mo.batch(h):
-        Mo.set_pose(h, 'haende_tisch', se-9, blend=6, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+16, blend=9, table=TZ, lean=16, **AUFLAGE)
-        Mo.set_pose(h, 'haende_tisch', re-6, blend=9, table=TZ, lean=21, **AUFLAGE)
+        Mo.set_pose(h, 'haende_tisch', se-9, blend=6, table=TZ, lean=19, **auflage()); Mo.set_pose(h, 'haende_tisch', se+16, blend=9, table=TZ, lean=16, **auflage())
+        Mo.set_pose(h, 'haende_tisch', re-6, blend=9, table=TZ, lean=21, **auflage())
         Mo.emotion(h, 'schmunzelt', t.wort('sagt'), 1.2); Mo.emotion(h, 'grinst', re-6, 1.12); Mo.look(h, (0, -.35, TZ), max(1, se-8), head=.25); Mo.look(h, (0, -2.2, 1.50), se+15, head=.5)
     gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); sechs(se-3)
     def rot(f): u = np.clip((f+1)/7, 0, 1); p = ROT.copy(); p[2] += .26*(1-u*u)+.03*abs(math.sin((f-re)*.6))*(f > re); return [p], HT*1.06, [.25*math.sin(f*.12)+(1-u)*2.2]
@@ -301,7 +303,7 @@ def ausserirdischer():
 def s12(t):
     anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(r=.92, y=-.32); au, se = t.wort('Außerirdische'), t.wort('sechs'); import motion as Mo; zwinkern(Mo, 900, 901); h, Mo, e = viktor(t, se, None)
     with Mo.batch(h):
-        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=17, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se-8, blend=8, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+12, blend=9, table=TZ, lean=15, **AUFLAGE); Mo.look(h, (.36, -.10, TZ+.25), 0, head=.8); Mo.look(h, (0, -.35, TZ), se-8, head=.25); Mo.look(h, (0, -2.2, 1.52), se+10, head=.5); Mo.emotion(h, 'schmunzelt', 0, 1.2); Mo.emotion(h, 'grinst', se-6)
+        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=17, **auflage()); Mo.set_pose(h, 'haende_tisch', se-8, blend=8, table=TZ, lean=19, **auflage()); Mo.set_pose(h, 'haende_tisch', se+12, blend=9, table=TZ, lean=15, **auflage()); Mo.look(h, (.36, -.10, TZ+.25), 0, head=.8); Mo.look(h, (0, -.35, TZ), se-8, head=.25); Mo.look(h, (0, -2.2, 1.52), se+10, head=.5); Mo.emotion(h, 'schmunzelt', 0, 1.2); Mo.emotion(h, 'grinst', se-6)
     gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.500, -.150, TZ]); g.scale = (1.12,)*3
     def fn(f):
         z = .018*abs(math.sin(f*.22)); g.location = al+A([0, 0, 0]); g.rotation_euler = (0, 0, -.50); k = float(ez(f, au, au+7)); kg.rotation_euler = (.10*math.sin(f*.15), .42*k+.04*math.sin(f*.3), -.35*math.sin(ez(f, 1, 12)*PI)-.30*k); b = max(math.sin(np.clip((f-q)/6, 0, 1)*PI) for q in (4, au+3, au+13))

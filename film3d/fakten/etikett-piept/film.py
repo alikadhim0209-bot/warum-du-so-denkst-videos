@@ -119,7 +119,7 @@ def griffsitz(o, dreh_, weg):
     bpy.context.view_layer.update(); v = Vector(dreh_); M = Matrix.Translation(weg) @ Matrix.Rotation(v.length, 4, v.normalized()) @ o.matrix_basis; o.rotation_mode = 'QUATERNION'; o.matrix_basis = M
 def packung_hand():
     """pack upright for a hand: origin = grip point near the lower end, front -y (metres)"""
-    g, p = packung(); g.rotation_mode = 'QUATERNION'; g.matrix_world = Matrix(((0, -1, 0, 0), (0, 0, -1, 0), (1, 0, 0, 7.6), (0, 0, 0, 1))); bpy.context.view_layer.update(); a = box((.056, .016, .05), (0, 0, 0), mat('karton'), 0, 'griffkern'); g.scale = (.01,)*3; g.location = (0, 0, .062); g.parent = a; griffsitz(g, (0.0532, 0.007, -0.4676), (0.0124, 0.0166, -0.0022)); return a
+    g, p = packung(); g.rotation_mode = 'QUATERNION'; g.matrix_world = Matrix(((0, -1, 0, 0), (0, 0, -1, 0), (1, 0, 0, 7.6), (0, 0, 0, 1))); bpy.context.view_layer.update(); a = box((.056, .016, .05), (0, 0, 0), mat('karton'), 0, 'griffkern'); a.hide_render = True; g.scale = (.01,)*3; g.location = (0, 0, .062); g.parent = a; griffsitz(g, (0.0532, 0.007, -0.4676), (0.0124, 0.0166, -0.0022)); return a
 def bon_hand():
     b = bon(.5); b.rotation_euler = (pi/2, 0, 0); b.scale = (.01,)*3; b.location = (0, 0, .058); a = box((.03, .0004, .03), (0, 0, 0), mat('bonrueck'), 0, 'bonkern'); a.hide_render = True; b.parent = a; griffsitz(b, (-0.0499, 0.32, -0.0871), (-0.0007, 0.012, -0.0303)); return a, b
 def jonas(t):
