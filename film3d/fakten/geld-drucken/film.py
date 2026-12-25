@@ -360,13 +360,13 @@ class Faecher:                           # fan as a hand prop: small core with n
         for i, o in enumerate(s.n): fahre(o, lambda f, i=i: (*faecherpose(i, len(s.n), Vector((0, 0, 0)), offen(f), kipp(f), 122)[:2], 1 if f >= da else 0), 1, N)
 def s5(t):          # ten become twenty, both cheer
     import motion as Mo; from actors import eyes
-    ladenlicht(.36); regalwand(hoch=3.4); N = t.N; z, j = t.wort('zwanzig'), t.wort('jubeln'); J = mensch('jonas', 'drinnen', loc=(.24, -.42), dreh=-6, seed=5); L = mensch('lena', 'kellnerin', loc=(-.27, -.56), dreh=8, seed=3); bluse(L); haube(L, 8)
+    ladenlicht(.36); regalwand(hoch=3.4); N = t.N; z, j = t.wort('zwanzig'), t.wort('jubeln'); J = mensch('jonas', 'drinnen', loc=(.28, -.42), dreh=-6, seed=5); L = mensch('lena', 'kellnerin', loc=(-.28, -.56), dreh=8, seed=3); bluse(L); haube(L, 8)
     faechergriff(); halt = lambda dx, dz: dict(space='sh', at=(dx, -.300, dz), dir=(-.70, -.35, .55), palm=(-.35, .90, .10), pole=(.75, .35, -1)); hoch = lambda dx=.05, dz=.20: dict(halt(dx, dz), at=(dx, -.27, dz), dir=(-.38, -.22, .90), palm=(-.20, .95, .10), pole=(1, .2, -.5))
     fs = []
     for h, s_ in ((J, 1), (L, 4)):
         Mo.idle(h, 0, N, seed=s_); a, b = Faecher(10), Faecher(10); fs.append((a, b)); Mo.set_pose(h, 'steht', 0, arm_R=halt(-.01, -.10), arm_L=halt(.0, -.14)); Mo.attach(h, a.k, 'R', 'faecher'); Mo.attach(h, b.k, 'L', 'faecher')
-        Mo.set_pose(h, 'steht', z-8, blend=8, arm_R=halt(.0, -.08), arm_L=halt(.0, -.08)); q = j-3+(0 if h is J else 2); Mo.set_pose(h, 'steht', q, blend=6, arm_R=hoch(), arm_L=hoch())
-        for k in range(1, 3): Mo.set_pose(h, 'steht', q+k*7, blend=6, arm_R=hoch(.06, .20-.07*(k % 2)), arm_L=hoch(.06, .20-.07*(k % 2)))
+        Mo.set_pose(h, 'steht', z-8, blend=8, arm_R=halt(.0, -.08), arm_L=halt(.0, -.08)); q = j-3+(0 if h is J else 2); innen = (lambda dz: dict(hoch(-.05, dz+.02), dir=(-.12, -.25, .95), pole=(.35, .1, -1))); aussen = lambda dz: hoch(.05, dz); aR, aL = (innen, aussen) if h is J else (aussen, innen); Mo.set_pose(h, 'steht', q, blend=6, arm_R=aR(.20), arm_L=aL(.20))
+        for k in range(1, 3): Mo.set_pose(h, 'steht', q+k*7, blend=6, arm_R=aR(.20-.07*(k % 2)), arm_L=aL(.20-.07*(k % 2)))
         Mo.emotion(h, 'strahlt', 0, 1.2); Mo.emotion(h, 'geschockt', z-1, .9); Mo.emotion(h, 'lacht', j-6, 1.25)
         Mo.look(h, (h.rig.matrix_world.translation.x*.8-.15, -1.1, 1.38), 0); Mo.look(h, (h.rig.matrix_world.translation.x+.12, -1.1, 1.38), z-1); Mo.look(h, (.0, -3.2, 1.75), j-5)
     for a, b in fs: a.bewege(N, lambda f: 1+.04*math.sin(f*.3)); b.bewege(N, lambda f: .05+.95*feder(f, z-1, 3., .9))

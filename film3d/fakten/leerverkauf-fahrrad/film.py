@@ -185,7 +185,7 @@ def s6(t):          # buys one, gives it back, she rings the bell
     r = uebergabe(t); ka, gi, zu = t.wort('kauft'), t.wort('gibt'), t.wort('zurück'); r['wurzel'].location.x = .16; bpy.context.view_layer.update(); x0 = .16; x1 = -.14; g = Vector(r['griffL'])
     ru, e2, Mo = person(t, 'ruth', -.39, .40, 6, 2, licht_=.42); k, e1, _ = person(t, 'karim', .45, .74, -6, 4, licht_=.45); G = lambda x: am_griff((g.x+x, g.y, g.z), (0, -1, -.12), pole=(-.6, .7, -.7)); hoch = lambda q: haelt(q, 'L', (-.12, 1))
     Mo.emotion(ru, 'neutral', 0); Mo.look(ru, k, 0, head=.2); Mo.look(ru, (-.05, 0, 1.0), gi, head=.3); Mo.emotion(ru, 'strahlt', zu-2, 1.5); Mo.look(ru, (-.3, -3, 1.5), zu+6); Mo.emotion(k, 'schmunzelt', 0, 1.2); Mo.look(k, (.6, .0, 1.3), 0); Mo.look(k, ru, gi, head=.25); Mo.emotion(k, 'strahlt', gi+2, 1.3)
-    haltung(k, 0, G(x0), hoch((.52, .32, 1.29)), chest=(4, 0, 0)); haltung(k, gi-3, {**G(x1), 'pole': (-.4, .6, -1)}, hoch((.51, .32, 1.27)), 14, chest=(13, 0, 14)); rad_folgt(r, k, 'R', gi-4, t.N, t.N)
+    haltung(k, 0, G(x0), hoch((.43, .32, 1.29)), chest=(4, 0, 0)); haltung(k, gi-3, {**G(x1), 'pole': (-.4, .6, -1)}, hoch((.42, .32, 1.27)), 14, chest=(13, 0, 14)); rad_folgt(r, k, 'R', gi-4, t.N, t.N)
     sa = am_sattel(x1, 0, 'L'); haltung(ru, 0, 'haengt', arm((-.30, .02, 1.12), (.3, -.95, .1), (-.2, .2, 1), (.6, .6, -1), OFFEN), chest=(3, 0, 0)); haltung(ru, zu-5, 'haengt', sa, 9, chest=(9, 0, -3))
     F, E = faecher(5, 15); F.scale = (1.25,)*3; in_hand(F, k, 'L', 1, t.N, 1, (0, 0, 0), a=(.057, .016, 0))
     for i, q in enumerate(E):
@@ -194,7 +194,7 @@ def s6(t):          # buys one, gives it back, she rings the bell
             f0 = ka+(i-2)*3; key(q, 'location', [(1, tuple(q.location)), (f0, tuple(q.location)), (f0+5, (.12, -.05, .10)), (f0+12, (.85, -.10, .22+.05*i))], 'rein'); key(q, 'rotation_euler', [(1, (0, a, 0)), (f0, (0, a, 0)), (f0+12, (.8, a+1.9, .7))], 'rein')
         else: key(q, 'rotation_euler', [(1, a), (ka+8, a), (ka+14, math.radians(-10+20*i))], 'weich', 1)
     klingeln(r, zu+4)
-    kam([(1, (.07, 0, 1.11), 1.08, 6, 2), (gi, (.04, 0, 1.10), 1.08, 3, 2), (t.N, (-.07, 0, 1.12), 1.03, -5, 2)], 58)
+    kam([(1, (.07, 0, 1.11), 1.08, 6, 2), (gi, (.04, 0, 1.10), 1.08, 3, 2), (t.N, (-.03, 0, 1.12), 1.08, -5, 2)], 58)
 def hand_da(who, wrist, dir, palm, curl, sleeve, side='R', contacts=None, wander=False, seed=2):
     import props_hand; vor = set(bpy.data.objects); props_hand.hand(contacts or {}, wrist, dir, palm, side, curl=curl, who=who, sleeve=sleeve, wander=wander, seed=seed); neu = [o for o in bpy.data.objects if o not in vor]
     for o in neu:                                # skin.py removes a material of the same name: a second right hand would turn the first one white

@@ -411,7 +411,7 @@ def s7(t):          # Karim listens into the bar
     zt = oben-H*.0125; box((1.6, .60, .70), (0, ruhe.y-.02, zt-.362), mat('platte', '#dfe7ec', .35, lack=.3), r=.008); box((.30, .20, .012), (ruhe.x-.0, ruhe.y, zt-.006), mat('matte', '#4d5862', .85, relief=.3, korn=200), r=.005)
     ba = leg(teil(True), s=.0125); ba.location = (ruhe.x-.018, ruhe.y, zt+H/2*.0125); ba.rotation_euler = (0, 0, math.radians(8))
     Mo.look(h, tuple(ruhe), 0); Mo.look(h, (.12, -2.5, e[2]-.05), hi+1, head=.15); gesichtslicht((e[0], e[1], e[2]-.1), .8); m = ((e[0]+ruhe.x)/2, -.1)
-    zm = ruhe.z+.115; kamera([(1, (.24, -2.50, ruhe.z+.40), (m[0], -.1, zm+.01)), (t.N, (.10, -2.20, ruhe.z+.36), (m[0], -.12, zm))], 60)
+    zm = ruhe.z+.15; kamera([(1, (.24, -2.50, ruhe.z+.40), (m[0], -.1, zm+.01)), (t.N, (.10, -2.20, ruhe.z+.36), (m[0], -.12, zm))], 60)
 def s12(t):         # the seller; the front half slips, the last picture is the bar of the first picture
     import motion as Mo; from actors import eyes; MASS[0] = .0130; buehne(1.2, (0, 0, 1.4), key=.8, fuell=.6, karten=False); metall('grauflaeche', '#4c5054', (.60, .70), .25, delle=0, kratz=.3, strich=(.07, 3., 3.)); metall('goldschnitt', (.80, .42, .06), (.48, .56), .88, delle=0, kratz=0, strich=(.05, 3.2, 3.2), tief=.13); h = mensch('viktor', 'anzug'); Mo.idle(h, 0, t.N, seed=5); bpy.context.view_layer.update(); e = eyes(h); au, ec, sw = t.wort('Außen'), t.wort('echt'), t.wort('schwört')
     hi = leg(teil(True, ((0, 0, 0), (0, 0, 1)), False)); vo = leg(teil(True, ((0, 0, .03), (0, 0, -1)))); g = gruppe([hi, vo]); key(vo, 'location', [(1, (0, 0, 0)), (ec, (0, 0, 0)), (ec+4, (-1.5, 0, .02)), (ec+6, (-1.3, 0, .02)), (t.N, (-1.55, 0, .02))], 'rein')
