@@ -1,7 +1,7 @@
 // Folge 9, Teil C (Kapitel 13 bis 20): gemeinsame Kleinigkeiten. In der Kapiteldatei: const C = require('./_teil_c')(H);
 module.exports = H => {
   // Wiebke ganz hinten hinter der Fahnenstange (18, 19, 20): immer dieselbe Haltung, derselbe Ort, nie betont
-  const stangenwiebke = (k, o = {}) => H.wiebke(k, H.PL.FW.WIEBKE, 200, { arms: H.TASCHEN, talk: false, noblink: true, emo: 'neutral', ...o });
+  const stangenwiebke = (k, o = {}) => H.wiebke(k, H.PL.FW.WIEBKE, 200, { n: 'wiebke', flecken: 4, arms: H.TASCHEN, talk: false, noblink: true, emo: 'neutral', ...o });
   // ---------- DUs letzter Schatten (15) und die Erinnerung daran (20), Fahrt FW.rasen, steht ----------
   // const du = C.rasendu(k);  DU am rechten Bildrand (Beine und Pulli, Kopf ausserhalb), der Schatten liegt gross und ganz auf dem Gras davor
   // C.zukunft(k, du, 'huepft' | 'rennt' | 'bueckt' | 'ente' | 'steht' | 'dreht' | 'gedreht' | 'weg', { t0, dauer, uhr: '14:59' })

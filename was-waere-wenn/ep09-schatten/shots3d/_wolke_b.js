@@ -7,7 +7,6 @@ module.exports = (S, T) => {
   const UHRZEIT = { b: [15, 5], stange: [14, 36], wiese: [14, 36], standnah: [14, 0] };
   const Z = (at, f, fn, o) => H.Z(at, f, k => { if (/^FW/.test(f)) D.turmuhr(k, at[0] === 34 || at === 34 ? [14, 2] : UHRZEIT[f.slice(3)] || UHRZEIT.b); fn(k); }, o);
   const RUHE = [.18, .93, 'relax'], ENGER = [960, 540, 1.15];
-  const HINTERSTANGE = 'wiebkeschuerze';   // dieselbe Fassung wie H.wiebke in 18 bis 20
 
   // ---------- Das Foto aus 02, in Bewegung ----------
   // Maedchen (und Mamas Arm) laufen ueber das Foto: gleiche Farben, gleicher Boden wie e9_foto. kx, ky = Fuesse in Fotopunkten (1240 x 860), g = Groesse
@@ -79,10 +78,10 @@ module.exports = (S, T) => {
   Z(29, 'FW.b_zwei', k => { const z = F(-.02, .74, .5, 'relax'); zwei(k, { wiebke: { look: [.1, .1], arms: [[0, { L: z, R: z }], [.2, { L: [.52, -.2, 'thumb', 25, 'front', undefined, .05], R: z }]] } }); }, { weg: [.45, .7, 'lin'], cam: [880, 520, 1.15] });
   const STAND = [12.19, 5.37];
   Z([29, 'Fahnenstange'], 'FW.stange', k => { k.sfx('flap', .1, .15);
-    H.wiebke(k, STAND, 212, { n: HINTERSTANGE, talk: false, noblink: true, emo: 'deadpan', arms: H.TASCHEN, look: [[0, 0, 0], [.3, 0, 0], [.5, -.5, 0], [.85, -.5, 0], [1.05, .5, 0]] });
+    H.wiebke(k, STAND, 212, { n: 'wiebke', flecken: 4, nass: 0, talk: false, noblink: true, emo: 'deadpan', arms: H.TASCHEN, look: [[0, 0, 0], [.3, 0, 0], [.5, -.5, 0], [.85, -.5, 0], [1.05, .5, 0]] });
   }, { weg: .5, cam: [[0, 960, 540, 1], [2, 960, 552, 1.05, 'lin']] });
   Z(30, 'FW.wiese', k => { const u = k.kf([[0, 0], [.1, 0], [.5, 1]]);
-    H.wiebke(k, H.PL.FW.WIEBKE, 200, { n: HINTERSTANGE, talk: false, emo: 'deadpan', arms: H.TASCHEN, weich: lerp(4, 0, u) });
+    H.wiebke(k, H.PL.FW.WIEBKE, 200, { n: 'wiebke', flecken: 4, nass: 0, talk: false, emo: 'deadpan', arms: H.TASCHEN, weich: lerp(4, 0, u) });
     k.prop('e9_teigschuessel', { welt: [-5.5, 6.42, 1.2], schatten: 0, weich: lerp(0, 3, u) });   // steht seit 13:58 dort (C.schuessel)
     H.jule(k, [-7.0, 3.75], -128, { talk: false, noblink: true, weich: lerp(0, 7, u) }); H.du(k, [-7.0, 2.15], 130, { weich: lerp(0, 7, u), talk: false });   // Plaetze wie in Kapitel 18 (getauscht)
   }, { weg: [.2, .5, 'lin'], cam: [1005, 450, 1.2] });
@@ -121,7 +120,7 @@ module.exports = (S, T) => {
   // ---------- 34 Noch eine Stunde ----------
   // Links haelt die Uhr von unten, rechts dreht oben zweimal (u = Drehung, zurueckgreifen ohne Uhr)
   Z(34, 'FW.stange', k => { k.sfx('creak', .15, .12); k.sfx('creak', .6, .1); const a = k.w('Stunde') - .1, d1 = k.kf([[0, 0], [.15, 0], [.4, 1]]), d2 = k.kf([[0, 0], [.6, 0], [.85, 1]]), zur = k.kf([[0, 0], [.42, 0], [.58, 1]]), h = d1 - zur + d2;
-    H.wiebke(k, STAND, 212, { n: HINTERSTANGE, talk: false, noblink: true, emo: 'd22_wuerde', look: [[0, -.5, .8], [1, -.5, .8], [1.2, 0, 0]], crouch: [[0, .45], [a, .45], [a + .16, 0, 'out'], [a + .36, 0], [a + .5, .45, 'in']], dy: [[0, 0], [a, 0], [a + .16, -12, 'out'], [a + .36, -12], [a + .5, 0, 'in']],
+    H.wiebke(k, STAND, 212, { n: 'wiebke', flecken: 4, nass: 0, talk: false, noblink: true, emo: 'd22_wuerde', look: [[0, -.5, .8], [1, -.5, .8], [1.2, 0, 0]], crouch: [[0, .45], [a, .45], [a + .16, 0, 'out'], [a + .36, 0], [a + .5, .45, 'in']], dy: [[0, 0], [a, 0], [a + .16, -12, 'out'], [a + .36, -12], [a + .5, 0, 'in']],
       arms: { L: F(.42, .52, .42), R: F(-1.02 + .32 * h, .0 + .05 * h, .5, 'fist') }, extra: { streifen: 0 }, hold: { L: { ...H.halt('wiebke', 'e9_eieruhr', { rest: 14 * d1 + 14 * d2, s: 3.5, y: -52, rot: -15 + 30 * h }), under: true } } });
   }, { weg: .5, mood: 'keine', cam: [[0, 920, 762, 1.7], [2.5, 925, 758, 1.66, 'lin']] });
   // Sie stockt. Es ist Vorfreude
