@@ -1,7 +1,7 @@
 // Kapitel 20 nebenan: DU haengt draussen an der Klinke, Mama ist drinnen. Von Mama hoert man nur die Stimme, ihr Gesicht kommt nie ins Bild.
 // Alles an der Klinke (Haende, Schweif, Schnuere) ueber KL(): in 14 ist das zugleich der Anschluss fuer Kapitel 21.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 20), { Z } = H, { P } = T;
+  const H = require('./_h')(S, T, 20), { Z } = H, { P } = T; require('./_teil_c')(S, T, H);
   const brezeln = (k, s, n, a = .3, b = .85, o = {}) => { for (let i = 0; i < n; i++) H.anSchnur(k, s, a + (b - a) * (n > 1 ? i / (n - 1) : 0), 'e10_brezel', { s: .8, ph: i, mit: 1, ...o }); };
   // Pferd, Leine, Jule von der linken Hand, die hinter dem Koerper schwingt: aufgefaechert, damit sie sich nicht gegenseitig zersaegen
   const bunte = (k, du, nach) => { if (k.q3) for (let i = 0; i < 3; i++) H.schnur(k, H.SN.zurueck(k.q3.kam, du.hip[0], du.hip[1] - (.3 - i * .13) * du.ppm, du.z + .3), nach(i), { farbe: i === 1 ? 'gelb' : 'orange', dick: 2, zug: 1, enden: ['leer', 'leer'] }); };
@@ -75,7 +75,8 @@ module.exports = (S, T) => {
   Z('14.Becker', 'KG.s_rutsche', k => { rutsche(k, { becker: { emo: 'smile', tilt: [[.3, 0], [.5, 13], [.72, 0], [.92, 11], [1.15, 0]] } }); k.sfx('creak', .1, .22); }, { weg: .8, cam: [1150, 545, 1.12] });
 
   // ---------- Kleinteile ----------
-  function rutsche(k, o = {}) { k.prop('e10_waeschekorb', { welt: [3.35, -.75, 0], s: 1.05 }); const r = H.rutsche(k, { oskar: { noblink: true, ...o.oskar }, jule12k: { noblink: true }, becker: { noblink: true, ...o.becker } });
+  // Jules Maske liegt seit dem Ende von 19 im Gras (gleicher Platz, gleiche Groesse)
+  function rutsche(k, o = {}) { k.prop('e10c_maske', { welt: [1.3, .85, 0], hoch: .42, dreh: 35, rot: -8, weit: .9, gross: .8, unten: .8, schatten: .5 }); k.prop('e10_waeschekorb', { welt: [3.35, -.75, 0], s: 1.05 }); const r = H.rutsche(k, { oskar: { noblink: true, ...o.oskar }, jule12k: { noblink: true }, becker: { noblink: true, ...o.becker } });
     for (const [n, f] of [['oskar', 'orange'], ['jule', 'orange'], ['becker', 'gelb']]) { const g = r[n], K = k.q3.kam, z = g.z + .4, w = u => H.SN.zurueck(K, g.gel.L.x + (g.hip[0] - g.gel.L.x) * u, g.gel.L.y + (g.hip[1] - g.gel.L.y) * u, z); H.schnur(k, w(.03), 'rechts', { ueber: [w(.4), w(1)], farbe: f, dick: 2, zug: 1, enden: ['leer', 'leer'] }); H.amGelenk(k, g, 'rechts', [{ farbe: f, dick: 2 }], 'schlaufe'); } return r; }
   // Handy steckt in der Hosentasche und schaut oben heraus, Bild aufrecht
   function handy(k, du) { const t = k.t, an = Math.sin(t * 22) * 3, m = du.ppm * .00062, x = du.hip[0] - .06 * du.ppm, rand = du.hip[1] - .02 * du.ppm; H.schicht(k, [{ x, y: rand - .15 * du.ppm, r: .4 * du.ppm, z: du.z - .3 }], c => { c.save(); c.beginPath(); c.rect(0, 0, 1920, rand); c.clip(); c.translate(x, rand - .06 * du.ppm); c.rotate((-8 + an) * Math.PI / 180); c.scale(m, m); P.draw(c, 'e10_handy', { bild: 'ohr', klingelt: 1, grund: 0, hand: 0 }, t); c.restore(); T.line(c, [[x - .17 * du.ppm, rand], [x + .15 * du.ppm, rand + 3]], 7); }); }
