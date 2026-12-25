@@ -127,7 +127,7 @@ def innenraum(rueckbank=True):
     O.append(box((1.36, 2.3, .05), (.06, .20, -.045), mat('teppich', '#5d636c', .95, relief=.5, korn=140), r=.02)); st = mat('sitzstoff', '#46505c')
     if rueckbank: O.append(A.loft([A.oval((.05, .92+dy, z), (1, 0, 0), (0, 1, 0), .62*q, .09*p, 4, 32) for z, q, p, dy in ((.10, .9, .8, -.06), (.2, 1, 1.2, -.06), (.55, 1, 1, .06), (.80, .97, .8, .12), (.86, .9, .4, .13))], st, 'rueckbank'))
     # mirror, sun visors
-    O.append(A.loft([A.oval((.02, y, 1.235), (1, 0, 0), (0, 0, 1), .115*q, .036*q, 3, 24) for y, q in ((-.60, .8), (-.585, 1), (-.565, 1), (-.560, .93))], mat('spiegelgeh', '#2b2f35', .4), 'spiegel')); O.append(A.loft([A.oval((.02, y, 1.235), (1, 0, 0), (0, 0, 1), .107*q, .030*q, 3, 24) for y, q in ((-.561, 1), (-.5585, .99))], mat('spiegelglas', '#dfe9f2', .04, 1.), 'spiegelglas')); O.append(schlauch([(.02, -.585, 1.25), (.02, -.63, 1.29), (.02, -.66, 1.30)], .009, 'plastik_schwarz'))
+    O.append(A.loft([A.oval((.02, y, 1.235), (1, 0, 0), (0, 0, 1), .115*q, .036*q, 3, 24) for y, q in ((-.60, .8), (-.585, 1), (-.565, 1), (-.560, .93))], mat('spiegelgeh', '#2b2f35', .4), 'spiegel')); O.append(A.loft([A.oval((.02, y, 1.235), (1, 0, 0), (0, 0, 1), .107*q, .030*q, 3, 24) for y, q in ((-.561, 1), (-.5585, .99))], mat('spiegelglas', '#dfe9f2', .04, 1.), 'spiegelglas')); [O[-1].modifiers.remove(m) for m in list(O[-1].modifiers)]; O[-1].data.shade_flat(); O.append(schlauch([(.02, -.585, 1.25), (.02, -.63, 1.29), (.02, -.66, 1.30)], .009, 'plastik_schwarz'))
     return O
 def licht_innen(e, w=16.):
     """soft fill for the cabin around the point e"""
@@ -382,7 +382,7 @@ def gurt_um(h, aussen, frame=1):
     for o in K: o.hide_viewport = False
     sc.frame_set(frame); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); E = [(o.evaluated_get(dg), o.matrix_world.copy()) for o in K]; B = h.rig.pose.bones; W = h.rig.matrix_world; pos = lambda n: W @ B[n].head
     sch = (pos('upperarm01.L')+pos('upperarm01.R'))/2; hue = (pos('upperleg01.L')+pos('upperleg01.R'))/2; X = sch.x
-    def aussenhaut(p, d, weit=.055):
+    def aussenhaut(p, d, fern=9.):
         """outermost cloth along the ray, but not farther than `weit` behind the first hit (arms in front do not count)"""
         T = []
         for e, M in E:
@@ -391,12 +391,12 @@ def gurt_um(h, aussen, frame=1):
                 ok, x, _n, _i = e.ray_cast(q+r*1e-4*a, r) if a else e.ray_cast(q, r)
                 if not ok: break
                 T.append((M @ x-p).length); q = x+r*2e-4; a = 0
-        T = sorted(t for t in T if t > .03); return p+d*(max(t for t in T if t < T[0]+weit_) if T else .12)
-    def band(S, breit=.047, ab=.009):
+        T = sorted(t for t in T if .03 < t < fern); return p+d*(max(t for t in T if t < T[0]+weit_) if T else .12)
+    def band(S, breit=.047, ab=.009, fern=9.):          # fern: hits farther out are sleeves, not the body
         P = []
         for i, (p, d, *_) in enumerate(S):          # the whole width lies above the cloth: the highest of five rays counts
             if not d: P.append(Vector(p)); continue
-            p, d = Vector(p), Vector(d).normalized(); q = (Vector(S[min(i+1, len(S)-1)][0])-Vector(S[max(0, i-1)][0])).cross(d).normalized()*breit*.5; P.append(p+d*(max((aussenhaut(p+q*w, d)-p-q*w).length for w in (-1, -.5, 0, .5, 1))+ab))
+            p, d = Vector(p), Vector(d).normalized(); q = (Vector(S[min(i+1, len(S)-1)][0])-Vector(S[max(0, i-1)][0])).cross(d).normalized()*breit*.5; P.append(p+d*(max((aussenhaut(p+q*w, d, fern)-p-q*w).length for w in (-1, -.5, 0, .5, 1))+ab))
         N = [Vector(d or e[0]).normalized() for _p, d, *e in S]
         for _ in range(9): P = [P[0]]+[max((P[i], (P[i-1]+P[i]*2+P[i+1])/4), key=lambda q: q @ N[i]) if S[i][1] else (P[i-1]+P[i]*2+P[i+1])/4 for i in range(1, len(P)-1)]+[P[-1]]
         V = []
@@ -408,7 +408,23 @@ def gurt_um(h, aussen, frame=1):
     for i in range(n): u = i/(n-1); ob.append(((X+a*(.098-.225*u), sch.y+(hue.y-sch.y)*u, z0-.045+(z1+.075-z0+.045)*u), (-a*.35*u**3, -1, .05)))
     ob.append(((X-a*.205, hue.y+.02, z1-.03), None, (-a, -.4, 0)))
     becken = [((X+a*.215, hue.y+.05, z1-.05), None, (a, -.4, .2))]+[((X+a*q, hue.y+.02, z1+.035), (a*(q/.16)**3*.9, -1, .75)) for q in np.linspace(.155, -.155, 16)]+[((X-a*.215, hue.y+.05, z1-.05), None, (-a, -.4, .2))]
-    b1, b2 = band(ob), band(becken); sl = box((.030, .055, .075), (X-a*.212, hue.y+.03, z1-.055), mat('schloss', '#22262b', .4, lack=.4), .006); box((.018, .02, .012), (X-a*.212, hue.y+.02, z1-.014), mat('taste_r', '#e02a20', .4), .003)
+    def anliegend(S, breit=.047, ab=.009, fern=.245):
+        """band whose five long lines each lie on the cloth (the belly slopes away under a stiff band); hits beyond `fern` are sleeves"""
+        R = np.full((len(S), 5), np.nan); O = []; D = []
+        for i, (p, d, *e) in enumerate(S):
+            p, d = Vector(p), Vector(d or e[0]).normalized(); q = (Vector(S[min(i+1, len(S)-1)][0])-Vector(S[max(0, i-1)][0])).cross(d).normalized()*breit; O.append([p+q*(j/4-.5) for j in range(5)]); D.append(d)
+            for j in range(5):
+                r = (aussenhaut(O[i][j], d, fern)-O[i][j]).length if S[i][1] else 0.
+                if abs(r-.12) > 1e-6: R[i, j] = r
+        g = np.arange(len(S))
+        for j in range(5): ok = ~np.isnan(R[:, j]); R[:, j] = np.interp(g, g[ok], R[ok, j])
+        for _ in range(4): R[1:-1] = np.maximum(R[1:-1], (R[:-2]+2*R[1:-1]+R[2:])/4) if _ < 2 else (R[:-2]+2*R[1:-1]+R[2:])/4+.0006; R[:, 1:-1] = np.maximum(R[:, 1:-1], (R[:, :-2]+R[:, 2:])/2)
+        V = [tuple(O[i][j]+D[i]*(R[i, j]+(ab if S[i][1] else 0))) for i in range(len(S)) for j in range(5)]
+        o = kern._mesh('gurt', V, [(i*5+j, i*5+j+1, (i+1)*5+j+1, (i+1)*5+j) for i in range(len(S)-1) for j in range(4)], mat('gurtstoff', '#3d4754', .7, relief=.3, korn=900), True); m = o.modifiers.new('d', 'SOLIDIFY'); m.thickness = .0022; m.offset = 1; return o
+    b1, b2 = band(ob), band(becken) if a < 0 else anliegend(becken);
+    if __import__('os').environ.get('GURTALT') and aussen > 0:          # old place of the belt, only to know which part of the picture changes
+        alt = band(becken); alt.hide_render = True; b2['flick'] = alt['flick'] = 1
+    print('Beckengurt', h.key, 'hoechster Punkt über der Hüfte cm', round(max((b2.matrix_world @ v.co).z for v in b2.data.vertices)*100-z1*100, 1), 'vorn', round(hue.y*100-min((b2.matrix_world @ v.co).y for v in b2.data.vertices)*100, 1)); sl = box((.030, .055, .075), (X-a*.212, hue.y+.03, z1-.055), mat('schloss', '#22262b', .4, lack=.4), .006); box((.018, .02, .012), (X-a*.212, hue.y+.02, z1-.014), mat('taste_r', '#e02a20', .4), .003)
     M = b1.matrix_world.copy(); b1.parent = h.rig; b1.parent_type = 'BONE'; b1.parent_bone = 'spine02'; bpy.context.view_layer.update(); b1.matrix_world = M
     for o in K: o.hide_viewport = True
     return b1, b2
@@ -606,3 +622,11 @@ def s11(t):         # the important message: a thumb. Ends in the first picture
     for f, v in ((1, 32), (cut-1, 32), (cut, 48), (t.N, 48)): d_.lens = v; d_.keyframe_insert('lens', frame=f)
     for c in kurven(d_):
         for k in c.keyframe_points: k.interpolation = 'CONSTANT'
+if __import__('os').environ.get('PRUEFEN'):          # PRUEFEN=1 python3 fakten/haende.py ..: the hand checker skips meshes hidden in the viewport, person() hides them for speed
+    def _offen(g):
+        def neu(t):
+            r = g(t)
+            for o in __import__('bpy').data.objects: o.hide_viewport = False
+            return r
+        return neu
+    for _n in ('s1', 's2', 's9', 's10', 's11'): globals()[_n] = _offen(globals()[_n])

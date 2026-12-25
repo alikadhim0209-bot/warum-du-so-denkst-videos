@@ -316,7 +316,7 @@ def s1(t):
     buehne(); tisch(); wand(); tuch(); h, Mo = karim(t); N = t.N; a, b, c = 9, t.wort('Gummihand')+3, t.wort('weg'); y = t.wort('reißt')-1; HT = [(a, 3), (b, 4), (c, 99)]
     Gummi(lambda f: treffer(f, HT), loc=GH); down = lambda f: max([1. if q <= f <= q+l else (.5 if f == q-1 else 0) for q, l in HT])
     schlag(bogenweg([(1, TH1), (a, 0, 'r'), (a+3, 0), (a+14, 44), (b-6, 48), (b, 0, 'r'), (b+4, 0), (b+17, 50), (c-7, 58), (c, 0, 'r'), (N+9, 0)]), down)
-    lege(Mo, h); weg_(Mo, h, y); reisse(Mo, h, y+5, 6); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'aengstlich', a, blend=3); Mo.emotion(h, 'aengstlich', b, 1.3, blend=3); Mo.emotion(h, 'geschockt', y, 1.7, blend=3); Mo.look(h, GH+Vector((0, -.08, .05)), 0); Mo.look(h, GH+Vector((.05, -.1, .3)), a+12, .4); Mo.look(h, GH+Vector((0, -.08, .05)), b-2)
+    lege(Mo, h); weg_(Mo, h, y); reisse(Mo, h, y+5, 6); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'aengstlich', a, blend=3); Mo.emotion(h, 'aengstlich', b, 1.3, blend=3); Mo.emotion(h, 'geschockt', y, 1.7, blend=3); Mo.look(h, GH+Vector((0, -.08, .05)), 0); Mo.look(h, GH+Vector((.05, -.1, .3)), a+12, .4); Mo.look(h, GH+Vector((0, -.08, .05)), b-2); Mo.look(h, (.08, -1.3, 1.20), y+3, .4)
     gesichtslicht((0, -.15, 1.25), .62); kamera([(1, *KAM0), (b+4, (-.04, -1.00, 1.28), (-.01, -.36, .935)), (y+2, (-.03, -1.0, 1.27), (-.01, -.32, .96)), (y+11, (.06, -1.02, 1.22), (-.01, -.2, 1.05)), (N, (.085, -.93, 1.22), (-.005, -.2, 1.065))], 38)
 def s2(t):
     buehne(.85, (.03, -.45, .85)); tisch(); tuch(); g = t.wort('Gummi')-2; N = t.N; L_ = {2: 0, 3: 2, 4: 4, 5: 6, 1: 9}; u = 5
