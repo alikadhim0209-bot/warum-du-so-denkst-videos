@@ -47,10 +47,11 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 33.3 s: Handy nimmt auf
 - 35.7 s: Nachtvideo 03:12, sie liegt auf dem Bauch
 - 37.5 s: Hinsetzen, Augen zu
-- 39.8 s: Eigene Hände flechten
+- 39.8 s: Uhr steht auf 03:19, eigene Hände flechten
 - 46.7 s: Anruf mit Mareike
 - 50.0 s: Mund im Video ist zu
-- 56.6 s: Handy wird ausgemacht, schwarzes Glas mit Spiegelung
+- 52.8 s: Handy, Video läuft
+- 54.5 s: Tippen: Video ist aus, der Anruf mit Mareike läuft weiter, schwarzes Glas mit Spiegelung
 - 62.4 s: Leere Küche („Niemand“)
 - 63.6 s: Ihr Mund bleibt zu, die Stimme spricht
 - 66.5 s: Bad mit drei Spiegeln
@@ -61,4 +62,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 82.5 s: Freitag: Zöpfe wie im ersten Bild, aber Augenhöhlen und Mund zeichnen sich unter dem Haar ab
 - 85.7 s: Nah an Gesicht und Knöpfe: Es ist die Vorderseite, der Mund öffnet sich unter dem Haar
 - 88.1 s: Dunkler Spiegel, zweites Gesicht am Hinterkopf
-- 93.2 s: Zurück zum ersten Bild, Frage
+- 90.1 s: Nah im Spiegel, das Maul spricht: „Ab heute bin ich das Gesicht.“
+- 92.4 s: Zurück zum zugeflochtenen Gesicht: „Und du bist der Hinterkopf.“ Der Mund darunter ruft stumm
+- 95.8 s: Zurück zum ersten Bild, Frage oben im Spiegel: „Hättest du die Zöpfe aufgemacht?“
+- 98.8 s: Ende, letztes Bild gleich dem ersten
