@@ -186,7 +186,21 @@
     }
    ],
    "sfx": [],
-   "note": "Ein junger Mann im T-Shirt steht in seiner kleinen Küche und sagt am billigen Tastenhandy höflich ab. Kein Restaurant weit und breit."
+   "note": "Ein junger Mann im T-Shirt steht in seiner kleinen Küche und sagt am billigen Tastenhandy höflich ab. Kein Restaurant weit und breit.",
+   "kamera": [
+    [
+     1.429,
+     1.238,
+     1.716
+    ],
+    [
+     1.762,
+     2.572,
+     1.647
+    ],
+    0.659,
+    4.0
+   ]
   },
   {
    "id": "s2",
@@ -228,7 +242,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -259,7 +273,8 @@
     }
    },
    "sfx": [],
-   "note": "Rückblende: Er hat Lob gegen Geld geschrieben. Jede erfundene Bewertung zehn Pfund."
+   "note": "Rückblende: Er hat Lob gegen Geld geschrieben. Jede erfundene Bewertung zehn Pfund.",
+   "text_y": 1495
   },
   {
    "id": "s4",
@@ -271,7 +286,7 @@
    "set": "wohnung",
    "variant": "abend",
    "focus": "jonas",
-   "size": "halbnah",
+   "size": "nah",
    "angle": "links",
    "height": "augen",
    "move": "rein",
@@ -336,7 +351,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "tag",
@@ -490,6 +505,20 @@
    "figur": [
     0.8,
     0.05
+   ],
+   "kamera": [
+    [
+     -0.856,
+     -1.052,
+     1.532
+    ],
+    [
+     -0.009,
+     0.031,
+     1.463
+    ],
+    0.659,
+    4.0
    ]
   },
   {
@@ -522,7 +551,21 @@
     }
    ],
    "sfx": [],
-   "note": "Gleiches Bild wie am Anfang: Er sagt freundlich ab, in seiner Küche."
+   "note": "Gleiches Bild wie am Anfang: Er sagt freundlich ab, in seiner Küche.",
+   "kamera": [
+    [
+     1.429,
+     1.238,
+     1.716
+    ],
+    [
+     1.762,
+     2.572,
+     1.647
+    ],
+    0.659,
+    4.0
+   ]
   },
   {
    "id": "s12",
@@ -566,6 +609,20 @@
    "figur": [
     0.8,
     0.05
+   ],
+   "kamera": [
+    [
+     -0.295,
+     -0.996,
+     1.532
+    ],
+    [
+     -0.044,
+     0.012,
+     1.493
+    ],
+    0.439,
+    4.0
    ]
   },
   {
@@ -575,7 +632,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "notizblock",
@@ -608,7 +665,8 @@
      "word": 4
     }
    ],
-   "note": "Jeder Tag ist angeblich voll. Der Stift streicht, das Telefon klingelt weiter."
+   "note": "Jeder Tag ist angeblich voll. Der Stift streicht, das Telefon klingelt weiter.",
+   "text_y": 1495
   },
   {
    "id": "s14",
@@ -617,7 +675,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "tag",
@@ -646,7 +704,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "abend",
@@ -689,7 +747,7 @@
    "actors": [
     {
      "key": "lena",
-     "outfit": "strasse",
+     "outfit": "drinnen",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "strahlt",
@@ -759,7 +817,7 @@
    ],
    "type": "insert",
    "pause": 0.4,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "paket",
     "variant": "fertiggericht",
@@ -784,7 +842,8 @@
      "word": 8
     }
    ],
-   "note": "Die Wahrheit hinter der Küchentür: aufgerissene Pappschachtel ohne Marke, daneben der schön angerichtete Teller."
+   "note": "Die Wahrheit hinter der Küchentür: aufgerissene Pappschachtel ohne Marke, daneben der schön angerichtete Teller.",
+   "text_y": 1400
   },
   {
    "id": "s19",
@@ -803,7 +862,7 @@
    "actors": [
     {
      "key": "lena",
-     "outfit": "strasse",
+     "outfit": "drinnen",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
@@ -828,7 +887,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "laptop",
     "variant": "abend",
@@ -878,7 +937,7 @@
    "actors": [
     {
      "key": "lena",
-     "outfit": "strasse",
+     "outfit": "drinnen",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "strahlt",
@@ -935,7 +994,21 @@
    ],
    "sfx": [],
    "note": "Dieselben zwei Wörter, dasselbe höfliche Gesicht wie in der ersten Einstellung: Die Schleife schließt sich.",
-   "partner": "tisch1_a"
+   "partner": "tisch1_a",
+   "kamera": [
+    [
+     -0.259,
+     -0.629,
+     1.716
+    ],
+    [
+     -0.025,
+     0.726,
+     1.647
+    ],
+    0.659,
+    4.0
+   ]
   }
  ]
 }

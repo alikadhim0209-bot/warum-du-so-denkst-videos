@@ -98,7 +98,7 @@
      "prompt": "metal key sliding into a door lock with small clicks"
     },
     {
-     "name": "ruckeln",
+     "name": "ruetteln",
      "wort": 6,
      "sekunden": 0.6,
      "prompt": "stuck lock rattling twice, key jammed"
@@ -114,7 +114,7 @@
    "kamera": "Halbnah, langsamer Schub aufs Gesicht.",
    "sfx": [
     {
-     "name": "bund_klimpern",
+     "name": "schluessel",
      "wort": 6,
      "sekunden": 0.7,
      "prompt": "bunch of keys jingling lightly"
@@ -130,7 +130,7 @@
    "kamera": "Halbe Umrundung von vorn zur Seite.",
    "sfx": [
     {
-     "name": "gehaeuse_auf",
+     "name": "whoosh",
      "wort": 0,
      "sekunden": 0.7,
      "prompt": "precise metallic slide open, mechanical"
@@ -152,7 +152,7 @@
      "prompt": "six quick tiny metal clicks in a row"
     },
     {
-     "name": "feder",
+     "name": "boing",
      "wort": 8,
      "sekunden": 0.5,
      "prompt": "small metal springs boinging softly"
@@ -168,7 +168,7 @@
    "kamera": "Frontal, langsame Seitwärtsfahrt.",
    "sfx": [
     {
-     "name": "stifte_raus",
+     "name": "loeffel_ab",
      "wort": 1,
      "sekunden": 0.8,
      "prompt": "small brass pins lifting out with soft metallic ting"
@@ -184,13 +184,13 @@
    "kamera": "Seitlich nah, auf 'klemmt' kurzer Kamerastoß.",
    "sfx": [
     {
-     "name": "zacken_rein",
+     "name": "schluessel_rein",
      "wort": 2,
      "sekunden": 0.8,
      "prompt": "key teeth ratcheting over spring loaded pins"
     },
     {
-     "name": "block",
+     "name": "stahl_schlag",
      "wort": 10,
      "sekunden": 0.5,
      "prompt": "dull metal clunk, blocked mechanism"
@@ -206,7 +206,7 @@
    "kamera": "Makro von der Seite, fährt mit dem Schlüssel nach rechts mit.",
    "sfx": [
     {
-     "name": "einrasten",
+     "name": "klick_reihe",
      "wort": 7,
      "sekunden": 0.6,
      "prompt": "satisfying series of crisp clicks settling in place"
@@ -222,7 +222,7 @@
    "kamera": "Zug zurück, bis alle sechs Paare im Bild sind.",
    "sfx": [
     {
-     "name": "linie",
+     "name": "schimmer",
      "wort": 1,
      "sekunden": 0.9,
      "prompt": "clean rising chime sweeping left to right"
@@ -238,7 +238,7 @@
    "kamera": "Frontal auf den Querschnitt, leichter Schub nach vorn.",
    "sfx": [
     {
-     "name": "kern_dreht",
+     "name": "riegel",
      "wort": 1,
      "sekunden": 0.8,
      "prompt": "smooth lock core rotation, oiled metal"
@@ -254,7 +254,7 @@
    "kamera": "Seitlich, die Kamera folgt dem Riegel in den Schlosskasten.",
    "sfx": [
     {
-     "name": "riegel_zurueck",
+     "name": "riegel",
      "wort": 3,
      "sekunden": 0.8,
      "prompt": "heavy door bolt sliding back and stopping with a solid clack"
@@ -286,7 +286,7 @@
    "kamera": "Halbnah, dann Schub zum Zylinder in den Ausschnitt von Einstellung eins.",
    "sfx": [
     {
-     "name": "naechster_schluessel",
+     "name": "schluessel",
      "wort": 3,
      "sekunden": 0.8,
      "prompt": "flipping through keys on a ring, one key picked"
