@@ -55,3 +55,4 @@ Eigene Fassung: Grundidee und Aufbau des viralen Vorbilds nutzen, aber eigene Fi
 - Figur: `"shift": [dx, dy, Drehung]` = auf der Marke verschoben (m, Grad); `"over": {"arm_R": {"base": "papier_lesen", "at": [-.03,-.30,-.09]}}` = einzelne Werte der Pose ändern (lib/_poses.py).
 - Requisite: `"rot": [0,0,180]` = Vorderseite von der Figur weg; `"offset"`; Umschlag `"data": {"marke": false}` = ohne Briefmarke, große Schrift.
 - Café: `"wandbild": "kreis"` = kurze Wand hinter Tisch 1 mit dem Kreis-Druck, `"nagel"` = dieselbe Wand leer mit Nagel; Marke `bild` als `look`-Ziel. `over` geht auch in `beats`. Requisite geld mit `"data": {"form": "buendel"}`, `"grip": "karte"` = dickes Bündel.
+- Einstellung: `"dinge": [{"kind": "paket", "data": {"filzstift": "Küche", "w": .5, "h": .36, "d": .38}, "ort": [x,y,z], "dreh": 12}]` = zusätzliche Dinge in der Kulisse (hier Umzugskarton).
