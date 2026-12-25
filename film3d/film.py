@@ -160,7 +160,7 @@ def plates(e, only, res=720, spp=24):
 def pose_over(a):
     """actor['over'] = changes of single pose entries (lib/_poses.py), e.g. {"arm_R": {"at": [-.06, -.44, -.2]}, "chest": [3, 0, 7]}; an arm keeps the other values of the pose (or of the pose named in "base")"""
     from _poses import POSES; P = POSES[a.get('pose') or 'steht']; tu = lambda v: tuple(tu(x) for x in v) if isinstance(v, list) else {k: tu(x) for k, x in v.items()} if isinstance(v, dict) else v; out = {}
-    for k, v in (a.get('over') or {}).items(): v = dict(v) if isinstance(v, dict) else v; B = POSES[v.pop('base')] if isinstance(v, dict) and 'base' in v else P; b = B.get(k) or B.get('arms'); out[k] = {**b, **tu(v)} if isinstance(v, dict) and k.startswith('arm') and isinstance(b, dict) else tu(v)
+    for k, v in (a.get('over') or {}).items(): v = dict(v) if isinstance(v, dict) else v; B = POSES[v.pop('base')] if isinstance(v, dict) and 'base' in v else P; b = B.get(k) or B.get('arms') or B.get('arm_R'); out[k] = {**b, **tu(v)} if isinstance(v, dict) and k.startswith('arm') and isinstance(b, dict) else tu(v)
     return out
 def actor_blend(a, sit, close):
     """Dressed actor at the origin, cached as .blend (built in a child process)."""

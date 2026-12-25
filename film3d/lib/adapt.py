@@ -50,6 +50,7 @@ def gfx(g):
     if k == 'folie':
         for a, b in (('titel', 'title'), ('zeilen', 'lines')):
             if a in d: d[b] = d.pop(a)
+    if k == 'brief' and ('unterschrift' in d or 'form' in d): return props.graphic(k, **d)      # same signed sheet as in the inserts
     if k not in G.KINDS: print('adapt: Bild unbekannt:', k); return None
     ok = inspect.signature(G.KINDS[k]).parameters
     for q in [q for q in d if q not in ok]: print(f'adapt: {k}.{q} entfällt'); d.pop(q)
