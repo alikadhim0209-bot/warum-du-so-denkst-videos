@@ -769,7 +769,11 @@
      "mark": "neben",
      "pose": "handy_schauen",
      "emotion": "freundlich",
-     "look": "hand",
+     "look": [
+      0,
+      0.6,
+      -0.17
+     ],
      "prop": {
       "kind": "handy",
       "hand": "R",
@@ -965,7 +969,7 @@
       "hand": "R",
       "data": {
        "betrag": 100,
-       "scheine": 9
+       "scheine": 4
       }
      },
      "beats": [
@@ -1017,8 +1021,8 @@
       "kind": "handy",
       "hand": "tisch",
       "at": [
-       0.0,
-       0.7
+       0.08,
+       0.72
       ],
       "dreh": 0,
       "flach": 1,
