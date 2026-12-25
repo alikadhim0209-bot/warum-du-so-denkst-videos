@@ -378,12 +378,11 @@ def simulate(h, ob, W, pose_fn, colliders, fabric='knit', pin=None, shrink=None,
     if pin is not None: s.vertex_group_mass = _vg(ob, 'pin', pin); s.pin_stiffness = pin_k
     if shrink is not None: s.vertex_group_shrink = _vg(ob, 'shrink', shrink); s.shrink_min = -grow; s.shrink_max = shrink_max
     elif grow: s.shrink_min = -grow
-    c = m.collision_settings; c.collision_quality = 3; c.distance_min = .003; c.use_self_collision = self_col; c.self_distance_min = .003; c.friction = F['friction']
+    c = m.collision_settings; c.collision_quality = 5 if h.spec['pose'].get('sit') else 3; c.distance_min = .003; c.use_self_collision = self_col; c.self_distance_min = .003; c.friction = F['friction']
     m.point_cache.frame_start = 1; m.point_cache.frame_end = f_end
     for f in range(1, f_end+1): sc.frame_set(f)
     ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); q = _co(ev.data); mw = np.array(ob.matrix_world); q = q @ mw[:3, :3].T+mw[:3, 3]
     ob.modifiers.clear(); [ob.vertex_groups.remove(g) for g in list(ob.vertex_groups)]; ob.parent = None
-    if h.spec['pose'].get('sit'): q = seat_clamp(q, _edges(ob.data), h.spec['pose']['seat'])
     if verbose: print(f'  sim {ob.name}: {len(q)} verts {time.time()-t0:.0f}s')
     return q
 def seat_clamp(q, E, seat, y0=-.30, y1=.34):
@@ -420,6 +419,18 @@ def limit_curvature(q, me, lo=.0014, hi=.0035, it=25):
     E = _edges(me); q0 = q
     for _ in range(it):
         d = smooth_open(q, me, 1, .5) if False else laplace(q, E, 1, 1.)-q; bd = _get(me, 'hem_d') < 1e-5; mg = np.linalg.norm(d, axis=1); mg[bd] = 0; w = _ss(lo, hi, mg); w = np.maximum(w, laplace(w[:, None], E, 2, .7)[:, 0]); w[bd] = 0; q = q+.5*w[:, None]*d
+    return q
+def push_deep(q, E, bv, margin=.004, depth=.13, it=5):
+    """sitting: cloth that was pulled through the bent hips is brought back to the body surface and smoothed there"""
+    q = q.copy()
+    for k in range(it):
+        mv = np.zeros(len(q))
+        for i, p in enumerate(q):
+            r = bv.find_nearest(Vector(p), depth)
+            if r[0] is None: continue
+            d = (Vector(p)-r[0]).dot(r[1])
+            if d < margin and (r[0]-Vector(p)).length <= max(abs(d)*1.25, .006): q[i] = np.array(r[0]+r[1]*margin); mv[i] = 1
+        if k < it-1: w = laplace(mv[:, None], E, 6, .6)[:, 0].clip(0, 1); q = laplace(q, E, 10, .5, w)
     return q
 def soft_push(q, E, inner, margin=.004, it=4, spread=50):
     """push_out with a smooth, wide displacement field: the outer layer hangs over the inner one instead of shrink-wrapping its hems"""
@@ -494,6 +505,7 @@ class Garment:
 def make_garment(h, B, key, shell_fn, spec, colliders, fabric, inner=(), pin=None, pin_k=1., shrink=None, shrink_max=.1, grow=0., self_col=True, f_pose=24, f_end=42, quality=5, margin=.004, fabric_over=None, smooth=1, wfix=None, cache=True, tag=None, hem_smooth=30, limit=None, spread=0):
     """shell_fn(**spec) -> object in rest pose; pin/shrink: functions (rest co, hem_d) -> weights; inner: list of BVHTree the cloth must stay outside of"""
     from cast import pose_member
+    if h.spec['pose'].get('sit'): f_pose = max(f_pose, 46); f_end = max(f_end, f_pose+26); quality = max(quality, 7); grow = max(grow, .06) if key == 'trousers' else grow; tag = [tag, 'sit2']      # the way down to the seat is long: slower, or cloth tunnels through the thighs
     kk = _key(h, key, spec, fabric, fabric_over, shrink_max, grow, f_pose, f_end, quality, bool(pin), bool(shrink), self_col, tag, pin_k); p = os.path.join(CACHE, f'{h.name}_{key}_{kk}.npz')
     if cache and os.path.exists(p): ob, W, q = _load(p, f'{h.name}_{key}', h.col)
     else:
@@ -505,6 +517,7 @@ def make_garment(h, B, key, shell_fn, spec, colliders, fabric, inner=(), pin=Non
         _save(p, ob, W, q)
     if key in ('top', 'coat'): sleeve_uv(B, ob.data)
     h.rig.animation_data_clear(); bpy.context.scene.frame_set(1); pose_member(h); E = _edges(ob.data)
+    if h.spec['pose'].get('sit'): q = seat_clamp(push_deep(q, E, _body_bvh(h, B)[0]), E, h.spec['pose']['seat'])
     if smooth: q = smooth_open(q, ob.data, smooth, .55)
     if hem_smooth:                                                                         # real hems are folded and pressed: no crumpled borders
         k = (1-_ss(.008, .055, _get(ob.data, 'hem_d')))[:, None]; q = q*(1-k)+smooth_open(q, ob.data, hem_smooth, .6)*k
