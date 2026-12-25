@@ -38,6 +38,7 @@ Außerdem:
 - Baukasten: `/home/user/lars/` (halle.js, welt.js, sprint.js, mensch/backen.mjs).
 
 ## Shorts (Pflicht-Format ab 24.12., Ali: „Es muss viral gehen“)
+- **Pro Folge 3 bis 4 eigene Shorts, keine Clips aus der Doku** (Vorgabe von Ali, 25.12.): Vincent erzählt jeweils ein anderes Rätsel des Falls, so spannend, dass man die ganze Doku sehen will. Texte in `kurz_flows.py`, Schnittlisten in `kurz_spec2.py`, Titel/Beschreibung/Kommentar in `kurz/meta.py`.
 - Echtes Vollbild 9:16 (1080×1920), nie ein kleiner Streifen mit Balken und nie ein bloßer Ausschnitt aus der Doku. Baukasten: `/home/user/doku/kurz.js`, `kurz.mjs`, `kurz_spec.py`, `kurz_plan.py`, `kurz_ton.py`, `kurz_bau.sh`.
 - 35 bis 45 Sekunden, eigener Text, eigene Stimme. Der stärkste Satz zuerst, ab dem ersten Bild steht der Aufhänger groß da. Kein Intro.
 - Schnitt alle 1 bis 4 Sekunden, 3D-Szenen und echte Fotos im Wechsel, Fotos beschriften.
