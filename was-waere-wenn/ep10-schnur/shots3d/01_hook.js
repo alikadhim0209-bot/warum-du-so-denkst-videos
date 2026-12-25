@@ -4,6 +4,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 1), { Z, A } = H, I
   const DU = [-3.6, 1.6, .2], BR = [-19, 8.2, 1.1], OS = [5.2, -8.2, 1.2], BUS = [14, 2.6, 1.3], MA = [-4.6, 1.0], lerp = (a, b, u) => a + (b - a) * u;
   // DU haengt. o.s: Schnuere ueberschreiben
   const haeng = (k, o = {}) => { const { s = {}, z = 0, ...q } = o, ru = q.ruck === undefined ? t => .22 * Math.sin(t * 1.7) : q.ruck, rw = clamp(typeof ru === 'function' ? ru(k.t) : Array.isArray(ru) ? T.kf(ru, k.t) : ru, -1, 1); return H.haengt(k, 'du12', [DU[0], DU[1], DU[2] + z], { emo: 'tired', dx: rw * .2 * k.p3(...DU).ppm, ...q, ruck: rw, schnuere: { brandt: { nach: BR, zug: 1 }, oskar: { nach: OS, zug: 1 }, bus: { nach: BUS, zug: 1 }, brot: { nach: [-10, -.9, .8], zug: .3, enden: ['knoten', 'leer'] }, ...s } }); };
+  const AUS = { nach: ['links', 520], randz: 9, zug: 1 }; // in der Totale links aus dem Bild
   const laeufer = (k, n, a, b, o = {}) => H.gang(k, n, a, b, 0, k.d + 2, { emo: 'neutral', ...o });
   const KLAMMERN = { L: [.02, .12, 'grip', 0, 'front', undefined, .92], R: [.02, .2, 'grip', 0, 'front', undefined, .8] };
   const HAUCH = [['6.Sie', 0], ['6.Sie+.4', .5]]; // der Faden wird kurz Paketschnur, nur ein Hauch Gruen
@@ -14,7 +15,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 1), { Z, A } = H, I
   // 2 Handgelenk, zwei rote Knoten
   Z('1.Schnur', 'MA.t_nahr', k => { k.sfx('creak', .1, .2); haeng(k, { ruck: t => .3 + .3 * Math.sin(t * 5), noblink: true }); }, { weg: .5, cam: [1130, 560, 1.2] });
   // 3 Totale von oben, unten gehen Leute zur Arbeit
-  Z('2', 'MA.t_hoch', k => { laeufer(k, 'm3', [-1.2, 4.4], [-5.6, 4.0]); haeng(k); laeufer(k, 'm8', [-6.9, .6], [-4.6, .1]); laeufer(k, 'leser', [1.0, 1.0], [-1.5, .5]); });
+  Z('2', 'MA.t_hoch', k => { laeufer(k, 'm3', [-1.2, 4.4], [-5.6, 4.0]); haeng(k, { s: { brandt: AUS } }); laeufer(k, 'm8', [-6.9, .6], [-4.6, .1]); laeufer(k, 'leser', [1.0, 1.0], [-1.5, .5]); });
   // 4 Uhr
   H.bild('2.Marktplatz', k => { k.sfx('tick', .15, .35); k.sfx('tick', Math.min(1, .8 * k.d), .3); H.uhr(k, 7, 59, { rahmen: 'turm', zittert: 1 }); });
   // 5 zaehlt: links, rechts
@@ -22,7 +23,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 1), { Z, A } = H, I
   // 6 Der Hund
   Z('2.acht#2', 'MA.t_mitte', k => { const d = k.d; haeng(k, { look: [0, .9], kopf: 0 }); k.prop('dog', { welt: [[0, -4.6, .7], [.42 * d, -3.7, .75, 'out'], [.72 * d, -3.7, .75], [d + .3, -2.4, .7, 'in']], s: .8, mode: k.t > .4 * d && k.t < .74 * d ? 'stand' : 'run', rot: k.kf([[.4 * d, 0], [.5 * d, -20, 'out'], [.68 * d, -20], [.76 * d, 0]]), breit: .3 }); }, { weg: [.3, .6, 'lin'] });
   // 7 Drei Himmelsrichtungen
-  Z('3', 'MA.t_hoch', k => { k.sfx('streng', .3, .2); laeufer(k, 'm12', [-6.8, 3.6], [-3.8, 4.6]); haeng(k, { s: { bus: { nach: [9, 6, 1.2], zug: 1 } } }); }, { weg: [.35, .75, 'lin'] });
+  Z('3', 'MA.t_hoch', k => { k.sfx('streng', .3, .2); laeufer(k, 'm12', [-6.8, 3.6], [-3.8, 4.6]); haeng(k, { s: { brandt: AUS, bus: { nach: [9, 6, 1.2], zug: 1 } } }); }, { weg: [.35, .75, 'lin'] });
   // 8 Zwanzig Zentimeter
   Z('4', 'MA.t_e10a_schuh', k => { const a = .3 * k.d, x = k.kf([[a, -6.2], [.8 * k.d, -1.6, 'lin']]); haeng(k, { ruck: t => .3 * Math.sin(t * 1.9) }); k.prop('ball', { welt: [x, 1.55], s: .55, rot: (x + 6) * 230 }); }, { weg: .5 });
   // 9, 10 links, rechts
@@ -76,8 +77,8 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 1), { Z, A } = H, I
     if (wag) k.prop('e10_bollerwagen', { welt: [x - wag - (o.wx || 1.72), y - .03], hoch: z - .12 + w(2.3), rot: 82 + 4 * Math.sin(t * 5), s: .95, rad: t * 9, tiefe: -.1 });
     const d = H.fliegt(k, 'du12', [x, y, z + w(0)], { koerper: 'links', arm: 'einer', emo: 'awkward', tilt: -48, arms: { L: [.2, .66, 'open', 0, 'mid', undefined, .1], R: [-.3, -.98, 'fist', 0, 'back', undefined, .05] }, ...L, ...(o.du || {}), schnuere: false });
     for (const [f, q] of [[b, 'L'], [o1, 'L'], [d, 'R']]) if (f && f.gel) f.gel[q].eb = 'vorn'; // Schlaufe trotz Arm hinter dem Kopf malen
-    const S1 = H.duSchnuere(k, d, { bus: { nach: bus ? [x + bus - 1.42 * (o.bs || 2), y + .45, .92 * (o.bs || 2)] : 'rechts', zug: 1 }, oskar: { nach: o1 ? [o1, 'rechts'] : [x - 7, y + .5, z - .1], ueber: [[x - .04, y + .5, z], [x - 1, y + .5, z - .06], [x - 1.9, y + .3, z - .08]], zug: .97 }, brandt: { nach: b ? [b, 'rechts'] : 'links', ueber: wag && b ? [[x - wag + .2, y + .4, z + .12], [x - wag - 2, y + .35, z + .1]] : [], zug: .97 }, brot: { nach: [x - 16, y + 1.2, 1.2], zug: .85, enden: ['knoten', 'leer'] } });
-    if (wa && S1.oskar) [['a_hook_socken', .5, { auf: o.socken === undefined ? .6 : o.socken }], ['a_hook_buxe', .63, {}], ['e10_socke', .74, { f: '#ff8a5a', flatter: -1 }], ['e10_klammer', .81, {}]].forEach(([p, u, q], i) => H.anSchnur(k, S1.oskar, u, p, { rot: 24 + 6 * Math.sin(t * 8 + i), vorn: 1, ...q }));
+    const S1 = H.duSchnuere(k, d, { bus: { nach: bus ? [x + bus - 1.42 * (o.bs || 2), y + .45, .92 * (o.bs || 2)] : 'rechts', zug: 1 }, oskar: { nach: o1 ? [o1, 'rechts'] : [x - 7, y + .5, z - .1], ueber: [[x - .04, y + .5, z], [x - 1, y + .5, z - .06], [x - 1.9, y + .3, z - .08]], zug: .97 }, brandt: { nach: b ? [b, 'rechts'] : 'links', ueber: wag && b ? [[x - wag + .2, y + .4, z + .12], [x - wag - 2, y + .35, z + .1]] : [], zug: .97 }, brot: { nach: o.brotEnde || [x - 16, y + 1.2, 1.2], zug: .85, enden: ['knoten', 'leer'] } });
+    if (wa && S1.oskar) [['a_hook_socken', .5, { auf: o.socken === undefined ? .6 : o.socken }], ['a_hook_buxe', .63, {}], ['e10_socke', .74, { f: '#ff8a5a', flatter: -1 }], ['e10_klammer', .81, {}]].forEach(([p, u, q], i) => H.anSchnur(k, S1.oskar, Math.min(.95, u + (o.wu || 0)), p, { rot: 24 + 6 * Math.sin(t * 8 + i), vorn: 1, ...q }));
     if (o.cape !== 0) H.an(k, d, 'L', 'e10_laken', { rot: 106 + 7 * Math.sin(t * 9), s: .8, flatter: .5 * Math.sin(t * 13), gross: 1.4 }); // Laken weht vom hinteren Arm wie ein Umhang
     return { d, b, o1, S1 }; };
   const mitte = (k, a, b) => -1.05 + 8 * (a + (b - a) * clamp(k.t / k.d)); // Bildmitte der Fahrt t_flug bei y .4
@@ -87,7 +88,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 1), { Z, A } = H, I
   Z('12', 'MA.t_flug', k => { k.sfx('whoosh2', 0, .5); zug(k, mitte(k, ...F1) + k.kf([[0, -2.6], [.3 * k.d, .5, 'out'], [k.d, 1.3, 'lin']]), { br: 0, bus: 0, y: -1.0 }); }, { weg: [...F1, 'lin'], cam: [960, 500, 1.15] });
   Z('12.Wäsche', 'MA.t_flug', k => { k.sfx('flap', .05, .4); k.sfx('flap', .4 * k.d, .3); zug(k, mitte(k, ...F2) + k.kf([[0, 2.7], [k.d, 3.3, 'lin']]), { br: 0, bus: 0, y: -1.7 }); }, { weg: [...F2, 'lin'], cam: [960, 480, 1.2] });
   Z('12.Oskar', 'MA.t_flug', k => { k.sfx('slide_up', .05, .3); zug(k, mitte(k, ...F3) + k.kf([[0, 3.9], [.35 * k.d, 5.1, 'out'], [k.d, 5.4, 'lin']]), { br: 8.6, bus: 0, y: -.4, oskar: { noblink: true } }); }, { weg: [...F3, 'lin'], cam: [960, 520, 1.12] });
-  Z('12.ganz', 'MA.t_hoch', k => { zug(k, k.kf([[0, -5.0], [k.d, -.4, 'lin']]), { y: 1.6, bus: 5.0, bs: 1.7, wag: 4.0, br: 6.8 }); }, { weg: .5 });
+  Z('12.ganz', 'MA.t_hoch', k => { zug(k, k.kf([[0, -5.0], [k.d, -.4, 'lin']]), { y: 1.6, bus: 5.0, bs: 1.7, wag: 4.0, br: 6.8, brandt: { legs: 'lunge' }, brotEnde: 'links', wx: 2.7, wu: .14 }); }, { weg: .5 });
   Z('12.Waagerecht', 'MA.t_flug', k => { k.sfx('whoosh', 0, .4); zug(k, mitte(k, ...F4) + 9.2 + k.kf([[0, -1.4], [.3 * k.d, 0, 'out'], [k.d, .25, 'lin']]), { br: 8, bus: 0, y: -.6, brandt: { emo: 'deadpan', noblink: true, legs: 'lunge' } }); }, { weg: [...F4, 'lin'], cam: [960, 520, 1.1] });
   Z('13', 'MA.t_flug', k => { const r = zug(k, mitte(k, ...F5) + 8.75 + k.kf([[0, 0], [k.d, .2, 'lin']]), { br: 8, bus: 0, y: -1.6, brandt: { emo: 'angry', legs: 'lunge' } }); const h = r.b.handL, at = (x, y) => [h[0] + x * r.b.ppm, h[1] + y * r.b.ppm, r.b.ppm]; k.prop('a_hook_pfeife', { at: at(-1.2, .3), s: 1, schatten: 0 }); }, { weg: [...F5, 'lin'], cam: [960, 520, 1.2] });
   Z('13.Alle', 'MA.t_flug', k => { const a = Math.min(.55, .36 * k.d); k.sfx('click', a, .4); k.sfx('click', a + .04, .3); zug(k, mitte(k, ...F6) + 4.75 + k.kf([[0, -.2], [k.d, .15, 'lin']]), { y: 1.5, bus: 0, wag: 3.3, br: 6.1, wx: 2.15, socken: k.kf([[0, 1], [a, 1], [a + .1, 0, 'out']]), beine: [[0, 'lunge'], [a, 'fliegt']], du: { noblink: true }, brandt: { noblink: true, emo: 'deadpan' } }); }, { weg: [...F6, 'lin'], cam: [960, 520, 1.0] });
