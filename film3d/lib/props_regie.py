@@ -447,7 +447,7 @@ def _(S, d): o = blatt(S, graphic('bastelblatt', **AKT), .21, d, yaw=-3); b = ec
 @rez(RM+'s11')
 def _(S, d): im = graphic('karte', text='WIRKLICH PASSIERT\nLondon: 1 Aktie\nfür 50 Pfund\nauf dem Papier:\n500 Mrd. Pfund', w=1500, h=1350); blatt(S, im, .16, d, yaw=-3, wave=.0006, curl=.001)
 @rez(RM+'s16')
-def _(S, d): o = blatt(S, graphic('bastelblatt', **AKT), .21, d, yaw=-3, wave=0, curl=0, fokus=(.52, .50)); c = ecke(o, .47, .83); s = MB(1); D.scheine(s, 10, (c.x, c.y, .0035), rz(-8) @ rx(-90), 1, curl=.001, wave=.001); s.obj('zehner', S.col); greifen(S, (c.x+.052, c.y-.026, .010), (c.x+.050, c.y+.012, .012), wer(S, d, 'ruth'), von=(.095, -.105, .040), palm=(-.3, .1, -.95), mitte=(c.x+.064, c.y+.004, .012))
+def _(S, d): o = blatt(S, graphic('bastelblatt', **AKT), .21, d, yaw=-3, wave=0, curl=0, fokus=(.52, .50)); c = ecke(o, .47, .955); s = MB(1); D.scheine(s, 10, (c.x, c.y, .0035), rz(-8) @ rx(-90), 1, curl=.001, wave=.001); s.obj('zehner', S.col); greifen(S, (c.x+.052, c.y-.026, .010), (c.x+.050, c.y+.012, .012), wer(S, d, 'ruth'), von=(.095, -.105, .040), palm=(-.3, .1, -.95), mitte=(c.x+.064, c.y+.004, .012))
 @rez(RM+'s21')
 def _(S, d): im = graphic('pappschild', text='letzter Preis\n× Zahl der Aktien\n= Börsenwert', w=1500, h=1150); o = make('schild', img=im, w=.36, h=.276); lay(o, 0, .06, flat=False, yaw=-4, lift=-11); import props_insert as I; I._deko(S, .16, .4); kam(S, (0, .05, .138), .385, 8, 0, 70, .08)
 # --- vier euro achtzig
