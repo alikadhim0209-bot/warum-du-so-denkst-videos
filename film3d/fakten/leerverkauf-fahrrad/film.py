@@ -145,10 +145,10 @@ def s2(t):          # Ruth pushes the bicycle over, wants her fee
     Mo.emotion(ru, 'freundlich', 0, 1.2); Mo.look(ru, k, 0, head=.2); Mo.look(ru, (.1, -3, 1.45), ge+4, head=.6); Mo.emotion(ru, 'schmunzelt', ge-6, 1.4); Mo.emotion(k, 'strahlt', 0, 1.2); Mo.look(k, (-.05, .1, 1.0), 0, head=.25); Mo.look(k, (-.40, 0, 1.26), ge-4, head=.25); Mo.emotion(k, 'lacht', ge, .9)
     haltung(ru, 0, 'haengt', sa(-.10), chest=(8, 0, 3)); haltung(ru, 2, 'haengt', sa(x1), 15, chest=(12, 0, -4)); haltung(ru, ge-9, reib, sa(x1), 8, chest=(5, 0, 0))
     g = Vector(r['griffL']); ziel = am_griff((g.x+x1, g.y, g.z), (0, -1, -.12), pole=(-.6, .7, -.7)); haltung(k, 0, arm((.27, .34, 1.18), (-.2, -.95, .1), (0, -.1, -1), (-.6, .7, -.7), OFFEN), 'haengt', chest=(5, 0, 0)); haltung(k, gl-4, ziel, 'haengt', 8, chest=(8, 0, 4))
-    rad_folgt(r, ru, 'L', 1, 26, t.N); m = muenzpaar(); m.scale = (1.7,)*3; in_hand(m, ru, 'R', 1, t.N, t.N, (90, 0, 0), a=(.066, .016, .012))
+    rad_folgt(r, ru, 'L', 1, 26, t.N); m = muenzpaar(); m.scale = (1.7,)*3; in_hand(m, ru, 'R', 1, t.N, t.N, (90, 0, 0), a=(.038, .016, .012))
     for f in range(ge, t.N+1): m.delta_location = (.004*math.sin(f*1.7), 0, .003*math.cos(f*1.7)); m.keyframe_insert('delta_location', frame=f)
     for i, f in enumerate((ge+2, ge+6, ge+10)): haltung(k, f, ziel, 'haengt', 4, chest=(8, 0, 4), head=(8 if i % 2 == 0 else -2, 0, 0))
-    kam([(1, (-.02, 0, 1.05), 1.08, -6, 2), (ge-6, (.03, 0, 1.08), 1.08, 3, 2), (t.N, (.0, 0, 1.12), 1.0, 5, 2)], 58)
+    kam([(1, (-.02, 0, 1.05), 1.08, -6, 2), (ge-13, (.02, 0, 1.08), 1.08, 1, 2), (ge+1, (-.25, 0, 1.24), .74, -3, 2), (t.N, (-.27, 0, 1.25), .69, -5, 2)], 58)
 def s3(t):          # five notes change hands, the bicycle leaves
     platz(None); r = fahrrad((-.02, 0), 180, staender=False); za, fu = t.wort('zahlt'), t.wort('fünfhundert')
     j, e1, Mo = person(t, 'jonas', -.42, .42, 10, 3, licht_=.42); k, e2, _ = person(t, 'karim', .46, .42, -12, 4, licht_=.45); g = Vector(r['wurzel'].matrix_world @ Vector(r['griffR']))
@@ -161,7 +161,7 @@ def s3(t):          # five notes change hands, the bicycle leaves
     x0 = j.rig.location.x                                                                     # he walks off with it
     for f in range(1, t.N+1): s = 1.75*max(0, (f-fu-3)/21)**1.6; j.rig.location = (x0-s, j.rig.location.y, .012*abs(math.sin(s*5.5))); j.rig.keyframe_insert('location', frame=f)
     rollen(r, [(f, 1.75*max(0, (f-fu-3)/21)**1.6) for f in range(1, t.N+1)], 'linear', t.N)
-    kam([(1, (-.02, 0, 1.17), 1.02, -4, 2), (za+6, (.0, 0, 1.18), 1.0, 2, 2), (t.N, (.33, 0, 1.24), .76, 9, 2)], 58)
+    kam([(1, (-.06, 0, 1.16), 1.12, -4, 2), (za+6, (-.03, 0, 1.17), 1.06, 2, 2), (t.N, (.33, 0, 1.24), .76, 9, 2)], 58)
 def s4(t):          # the price falls: flaps rattle, the sign drops in jerks
     studio(s=.8, mitte=(0, 0, .75), key=.8); fa = t.wort('fällt'); r = fahrrad((-.16, .55), -38, einschlag=-10); boden()
     K = Klapptafel(3, 500); K.g.scale = (1.3,)*3; K.zeige(fa-1, 300, 3, 1, ueber=(480, 420, 350)); K.fertig(t.N); z = 1.50; W = [(1, z+.02), (fa-3, z)]
@@ -194,7 +194,7 @@ def s6(t):          # buys one, gives it back, she rings the bell
             f0 = ka+(i-2)*3; key(q, 'location', [(1, tuple(q.location)), (f0, tuple(q.location)), (f0+5, (.12, -.05, .10)), (f0+12, (.85, -.10, .22+.05*i))], 'rein'); key(q, 'rotation_euler', [(1, (0, a, 0)), (f0, (0, a, 0)), (f0+12, (.8, a+1.9, .7))], 'rein')
         else: key(q, 'rotation_euler', [(1, a), (ka+8, a), (ka+14, math.radians(-10+20*i))], 'weich', 1)
     klingeln(r, zu+4)
-    kam([(1, (.07, 0, 1.11), 1.08, 6, 2), (gi, (.04, 0, 1.10), 1.08, 3, 2), (t.N, (-.0, 0, 1.11), 1.03, -5, 2)], 58)
+    kam([(1, (.07, 0, 1.11), 1.08, 6, 2), (gi, (.04, 0, 1.10), 1.08, 3, 2), (t.N, (-.07, 0, 1.12), 1.03, -5, 2)], 58)
 def hand_da(who, wrist, dir, palm, curl, sleeve, side='R', contacts=None, wander=False, seed=2):
     import props_hand; vor = set(bpy.data.objects); props_hand.hand(contacts or {}, wrist, dir, palm, side, curl=curl, who=who, sleeve=sleeve, wander=wander, seed=seed); neu = [o for o in bpy.data.objects if o not in vor]
     for o in neu:                                # skin.py removes a material of the same name: a second right hand would turn the first one white
