@@ -716,7 +716,21 @@
    ],
    "sfx": [],
    "note": "Karim hat aufgelegt, spürt ihren Blick und merkt, dass er sich verraten hat. Den Fotozettel hat er wieder in der Hand. Stille.",
-   "partner": "kunde2"
+   "partner": "kunde2",
+   "kamera": [
+    [
+     -0.729,
+     1.1078,
+     1.624
+    ],
+    [
+     -0.745,
+     0.069,
+     1.5846
+    ],
+    0.5,
+    4.0
+   ]
   },
   {
    "id": "s14",

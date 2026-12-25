@@ -48,3 +48,6 @@ Long commands: run in the background with a log file and look at it now and then
 - Plates rendered before commit 040836d have no shadows of actors and near furniture, plates of totale shots before 3d77338 can show only a wall: `force=1`.
 - 180 degree rule at café table 1: while the two talk to each other use angle `rechts` for tisch1_a and `links` for tisch1_b, otherwise they look in the same direction. Wide two-shot: type totale with `"cam": "tisch1_zwei"`. Check the looking direction in every dialogue, in every set.
 - Log line "KAMERA VERSTELLT/VERDECKT": the camera of this shot stood behind a shelf; look at that frame first.
+- Actor looks at an off-camera partner more than ~60 degrees to the side: turn the body with `"shift": [0,0,<degrees>]` and set `partner`, otherwise only the neck twists.
+- `gross` shots after a turn can sit off-centre: take the camera from cache/work/plates/<key>.json, move it sideways a few cm and set it as `kamera` (frame height .50).
+- Bright wide shots in the supermarket `abend` before d25a400: `force=1`.
