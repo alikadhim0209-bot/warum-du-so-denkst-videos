@@ -431,5 +431,8 @@ def s12(t):         # the seller; the front half slips, the last picture is the 
     manschette(h); x, y, z = SA['at']; Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(SA, at=(x, y+.03, z-.05))); Mo.set_pose(h, 'zeigt_schein', au-4, blend=8, arm_R=SA, head=(2, 4, 5))
     Mo.emotion(h, 'ueberheblich', 0, 1.2); Mo.emotion(h, 'strahlt', sw, 1.2); Mo.emotion(h, 'geschockt', ec+3, 1.2); Mo.look(h, (0, -4, e[2]), 0); Mo.look(h, prop, ec+3); gesichtslicht(e, .9)
     bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); print('BARREN', prop.matrix_world.translation[:], tuple(e)); q = prop.matrix_world.translation
-    bpy.context.scene.frame_set(t.N); bpy.context.view_layer.update(); q = prop.matrix_world.translation.copy(); print('ENDE', tuple(q)); karte((q.x-.1, -2.0, q.z-.35), tuple(q), (.9, .34), 1.5)
+    bpy.context.scene.frame_set(t.N); bpy.context.view_layer.update(); q = prop.matrix_world.translation.copy(); print('ENDE', tuple(q))
     kamera([(1, (.10, -1.85, e[2]-.04), (-.10, 0, e[2]-.16)), (ec-2, (-.02, -1.60, e[2]-.06), (-.115, 0, e[2]-.15)), (ec+7, (-.03, -1.56, e[2]-.06), (-.115, 0, e[2]-.15)), (t.N, (q.x+.02, q.y-.30, q.z+.03), (q.x, q.y, q.z-.008))], 60)
+    ka = karte((0, -2, 1.4), tuple(q), (1., .46), 1.5); sc = bpy.context.scene      # the light card stands where the front of the bar mirrors it: warm gold at every angle
+    for f in range(1, t.N+1):
+        sc.frame_set(f); bpy.context.view_layer.update(); b = prop.matrix_world.translation; n = (hl.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized(); d = (b-sc.camera.matrix_world.translation).normalized(); r_ = d-2*d.dot(n)*n; ka.location = b+r_*1.7+Vector((0, 0, .10)); ka.rotation_euler = (b-ka.location).to_track_quat('Z', 'Y').to_euler(); ka.keyframe_insert('location', frame=f); ka.keyframe_insert('rotation_euler', frame=f)
