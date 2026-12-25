@@ -1,6 +1,7 @@
 D3=lambda ab,ort,m,von=0,dauer=12,**k:dict(ab=ab,ort=ort,m=m,von=von,dauer=dauer,**k)
 FO=lambda ab,foto,**k:dict(ab=ab,foto=foto,**k)
 Z={'zweihunderttausend':'200.000','einundfünfzig':'51','Neunzehnhundertzweiundzwanzig,':'1922,'}
+Z.update({'neunzehnhundertneunundfünfzig': '1959', 'sechsundzwanzigsten': '26.', 'sechste': '6.', 'siebenundsechzig': '67', 'dreiundzwanzig': '23', 'zweitausendzwanzig': '2020', 'zweitausendsechsundzwanzig': '2026', 'neunzehnhundert': '1900', 'neunundzwanzig': '29', 'dreißig': '30', 'neunzehnhundertachtundvierzig': '1948', 'neunzehnhundertneunundvierzig': '1949', 'siebzig': '70', 'viertausend': '4.000', 'hundert': '100', 'neunzehnhundertneunundsechzig': '1969', 'sechshundertfünfzigtausend': '650.000', 'neunzehnhundertsiebzig': '1970', 'zweitausendfünfundzwanzig': '2025', 'zweiundzwanzig': '22', 'achtzehnhundertdreiunddreißig': '1833', 'achtzehnhundertachtundzwanzig': '1828', 'achtzehnhundertneunundzwanzig': '1829', 'neunzehnhundertsechsundneunzig': '1996', 'zweitausendzwei': '2002', 'zweitausendvierundzwanzig': '2024', 'zweihundert': '200', 'zehntausend': '10.000', 'dreiundzwanzigster': '23.', 'fünfeinhalb': '5½', 'vierter': '4.', 'neunzehnhundertzweiundzwanzig': '1922', 'viereinhalb': '4½', 'einunddreißigster': '31.', 'hunderttausend': '100.000', 'elfter': '11.', 'neunzehnhundertzweiundsechzig': '1962', 'zweitausendvierzehn': '2014', 'neunzehnhundertdreiundsiebzig': '1973', 'neunzehnhunderteinundsiebzig': '1971', 'zweihunderttausend': '200.000', 'dreihundertfünf': '305', 'sechzehn': '16', 'fünfzehn': '15'})
 S=dict(
 alcatraz=dict(film='alca',v=0,mus='a',titel='Alcatraz 1962',haken=['DIESER MANN','LEBT NICHT.'],shots=[
  D3('Dieser Mann','zelle','attrappe',3),
@@ -46,3 +47,10 @@ somerton=dict(film='somerton',v=1,mus='d',titel='Der Somerton-Mann, 1948',haken=
  D3('Die Ärzte','tisch','labor',4,16),D3('Dann taucht','tisch','buch',3,14,dreh=[-.08,0],snd=[['papier',0,.5]]),D3('aus dem','tisch','buch',9,14,dreh=[-.15,0]),
  FO('Und hinten','code',voll=False,t='Die echten Buchstaben'),FO('Bis heute','code',z0=1.3,z1=1.6),
  FO('Über siebzig','grab',voll=False,t='Sein Grab'),D3('Jetzt sagt','tisch','haar',4,20,dreh=[.2,.07]),D3('Ich weiß','strand','schatten',5,14,dreh=[-.2,0],hell=1.4,amb='nacht'),FO('Die ganze','zettel',voll=False,z0=1.1,z1=1.2,cy=850)]))
+
+from kurz_spec2 import S2
+S.update(S2)
+from kurz_spec3 import S3
+S.update(S3)
+from kurz_spec4 import S4
+S.update(S4)

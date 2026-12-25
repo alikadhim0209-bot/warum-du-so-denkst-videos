@@ -1,0 +1,426 @@
+{
+ "hinweis": "Nichts heruntergeladen, kein Bild gesehen: jedes vor dem Einbau ansehen. Beat-Nummern = Index in plan.json (T), Stand 25.12.2026; nach Skriptänderungen neu prüfen. „bild“ = Dateiname in bilder/<bild>.jpg. Die Bilder mit \"pflicht\": true stehen schon fest im Skript, die übrigen sind für Kapitelkarten (fotos.json) oder als Ersatz. Lizenz und Größe am 25.12.2026 auf der jeweiligen Dateiseite gelesen.",
+ "nie_verwenden_tote": [
+  "Abby Durfee Gray Borden dead body 1892.jpg",
+  "Abby Durfee Gray Borden slain body 1892.jpg",
+  "Andrew Borden slain body 1892.jpg",
+  "AndrewBorden.jpg (heißt wie ein Porträt, zeigt aber den Toten)",
+  "AbbyBorden.jpg (heißt wie ein Porträt, zeigt aber die Tote)"
+ ],
+ "ungeprueft": [
+  "Lizzie borden.jpg",
+  "La historia de Lizzie Borden.png",
+  "Lizzie-borden-feature.webp"
+ ],
+ "kapitel_ohne_foto": [
+  "cold",
+  "hinweis"
+ ],
+ "karte": "k_borden.jpg selbst erzeugen (Vorlage karte_r.py), Grenzen [-71.55,41.35,-70.45,42.00]",
+ "fehlt_ali_fragen": [
+  "Porträt Andrew Borden zu Lebzeiten",
+  "Porträt Abby Borden zu Lebzeiten",
+  "Porträt Emma Borden",
+  "Porträt Bridget Sullivan",
+  "Foto des Beils ohne Stiel (Fall River Historical Society)",
+  "Brief von Dr. Draper, 31.5.1893 (Fall River Historical Society, HK203)",
+  "Gerichtsgebäude New Bedford",
+  "Haus Maplecroft"
+ ],
+ "fotos": [
+  {
+   "nr": "B1",
+   "bild": "stadtplan",
+   "pflicht": true,
+   "beats": [
+    8,
+    66,
+    73
+   ],
+   "datei": "City of Fall River, Mass. 1877. LOC 75694571.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:City_of_Fall_River,_Mass._1877._LOC_75694571.jpg",
+   "urheber": "O. H. Bailey, J. C. Hazen / C. H. Vogt, J. Knauber & Co.",
+   "lizenz": "gemeinfrei (PD-US, Public Domain Mark)",
+   "datum": "1877",
+   "motiv": "Vogelschaukarte von Fall River (13056×8416, 25 MB)",
+   "credit": "Karte: O. H. Bailey, J. C. Hazen, 1877 / Library of Congress, gemeinfrei",
+   "hinweis": "Vor dem Einbau verkleinern (ca. 3840 px). Bei Beat 8 langsam hineinzoomen.",
+   "szenen": [
+    "familie: foto",
+    "verdacht: waage",
+    "neu: words"
+   ]
+  },
+  {
+   "nr": "B2",
+   "bild": "haus1892",
+   "pflicht": true,
+   "beats": [
+    21,
+    31
+   ],
+   "datei": "Borden House 92 Second St Fall River Massachusetts 1892.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Borden_House_92_Second_St_Fall_River_Massachusetts_1892.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (Public Domain Mark laut Commons)",
+   "datum": "1892",
+   "motiv": "Haus der Bordens, 92 Second Street (1024×751)",
+   "credit": "Foto: unbekannt, 1892, gemeinfrei",
+   "hinweis": "Quelle auf Commons ist nur eine Webseite (hubpages), Urheber unbekannt. Für Thumbnail geeignet.",
+   "szenen": [
+    "tag: foto",
+    "tag: frage"
+   ]
+  },
+  {
+   "nr": "B3",
+   "bild": "lizzie1890",
+   "pflicht": true,
+   "beats": [
+    13,
+    63
+   ],
+   "datei": "Lizzie Borden 1890.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lizzie_Borden_1890.jpg",
+   "urheber": "unbekannt",
+   "lizenz": "gemeinfrei (PD-US laut Commons)",
+   "datum": "1890",
+   "motiv": "Porträt Lizzie Borden (640×748)",
+   "credit": "Foto: unbekannt, 1890, gemeinfrei",
+   "hinweis": "Bei Beat 60 (Waage) muss „NUR VERMUTUNG“ sichtbar bleiben.",
+   "szenen": [
+    "familie: foto",
+    "verdacht: waage"
+   ]
+  },
+  {
+   "nr": "B4",
+   "bild": "knowlton",
+   "pflicht": true,
+   "beats": [
+    34
+   ],
+   "datei": "Hosea M. Knowlton cph.3b32615.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Hosea_M._Knowlton_cph.3b32615.jpg",
+   "urheber": "James E. Purdy",
+   "lizenz": "gemeinfrei (PD-US)",
+   "datum": "1901",
+   "motiv": "Porträt Staatsanwalt Hosea M. Knowlton (1252×1498)",
+   "credit": "Foto: J. E. Purdy, 1901 / Library of Congress, gemeinfrei",
+   "hinweis": "Hochformat. Jahr 1901 steht im Untertitel.",
+   "szenen": [
+    "verhoer: foto"
+   ]
+  },
+  {
+   "nr": "B5",
+   "bild": "haus2008",
+   "pflicht": true,
+   "beats": [
+    49,
+    62,
+    72
+   ],
+   "datei": "Borden House Fall River in 2008.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Borden_House_Fall_River_in_2008.jpg",
+   "urheber": "DkEgy",
+   "lizenz": "gemeinfrei (PD-self)",
+   "datum": "7.7.2008",
+   "motiv": "Das Haus heute (2745×2058)",
+   "credit": "Foto: DkEgy, 2008, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Bei Beat 62 als ganzes Foto, sonst abgedunkelter Hintergrund.",
+   "szenen": [
+    "raetsel: summary",
+    "verdacht: foto",
+    "neu: gegen"
+   ]
+  },
+  {
+   "nr": "B6",
+   "bild": "saal",
+   "pflicht": true,
+   "beats": [
+    54
+   ],
+   "datei": "The Borden murder trial-A scene in the court-room before the acquittal - Lizzie Borden, the accused, and her counsel, Ex-Governor Robinson - drawn on the spot by B. West Clinedinst. LCCN99403183.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:The_Borden_murder_trial-A_scene_in_the_court-room_before_the_acquittal_-_Lizzie_Borden,_the_accused,_and_her_counsel,_Ex-Governor_Robinson_-_drawn_on_the_spot_by_B._West_Clinedinst._LCCN99403183.jpg",
+   "urheber": "B. West Clinedinst",
+   "lizenz": "gemeinfrei (PD-US, no known restrictions)",
+   "datum": "29.6.1893",
+   "motiv": "Gerichtszeichnung: Lizzie Borden und Verteidiger Robinson, Frank Leslie's Illustrated (4094×5120)",
+   "credit": "Zeichnung: B. West Clinedinst, 1893 / Library of Congress, gemeinfrei",
+   "hinweis": "Hochformat, hohe Auflösung: Schwenk von Robinson zu Lizzie.",
+   "szenen": [
+    "prozess: foto"
+   ]
+  },
+  {
+   "nr": "B7",
+   "bild": "jury",
+   "pflicht": true,
+   "beats": [
+    55,
+    80
+   ],
+   "datei": "Lizzie Borden Trial Jury.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lizzie_Borden_Trial_Jury.jpg",
+   "urheber": "O'Neil, New Bedford, Mass.",
+   "lizenz": "gemeinfrei (PD-old, Public Domain Mark)",
+   "datum": "1893",
+   "motiv": "Gruppenfoto der zwölf Geschworenen (1940×1388)",
+   "credit": "Foto: O'Neil, New Bedford, 1893, gemeinfrei",
+   "hinweis": "",
+   "szenen": [
+    "prozess: foto",
+    "fazit: frage"
+   ]
+  },
+  {
+   "nr": "B8",
+   "bild": "moody",
+   "pflicht": true,
+   "beats": [
+    56
+   ],
+   "datei": "William Henry Moody - Brady-Handy.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:William_Henry_Moody_-_Brady-Handy.jpg",
+   "urheber": "Brady-Handy",
+   "lizenz": "gemeinfrei (no known restrictions)",
+   "datum": "1890 bis 1910",
+   "motiv": "Porträt William H. Moody (4736×3894)",
+   "credit": "Foto: Brady-Handy / Library of Congress, gemeinfrei",
+   "hinweis": "Aufgenommen in seinem Büro am Obersten Gericht, also nach dem Prozess. Steht im Untertitel.",
+   "szenen": [
+    "prozess: foto"
+   ]
+  },
+  {
+   "nr": "B9",
+   "bild": "haus2009",
+   "pflicht": true,
+   "beats": [
+    75
+   ],
+   "datei": "Lizzie Borden House (Bed Breakfast) (3535957840).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lizzie_Borden_House_(Bed_Breakfast)_(3535957840).jpg",
+   "urheber": "David (dbking)",
+   "lizenz": "CC BY 2.0",
+   "datum": "9.5.2009",
+   "motiv": "Das Haus als Pension und Museum (2985×2322)",
+   "credit": "Foto: David (dbking), CC BY 2.0, Flickr / Wikimedia Commons",
+   "hinweis": "Name, Lizenz und Link in die Beschreibung.",
+   "szenen": [
+    "neu: foto"
+   ]
+  },
+  {
+   "nr": "B10",
+   "bild": "nance",
+   "pflicht": true,
+   "beats": [
+    77
+   ],
+   "datei": "Nance O'Neil (ca 1904).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Nance_O'Neil_(ca_1904).jpg",
+   "urheber": "unbekannt, The Tacoma Times",
+   "lizenz": "gemeinfrei (PD-US)",
+   "datum": "12.4.1904",
+   "motiv": "Schauspielerin Nance O'Neil (1288×1624)",
+   "credit": "Bild: The Tacoma Times, 12. April 1904 / Library of Congress, gemeinfrei",
+   "hinweis": "Zeitungsdruck, Hochformat.",
+   "szenen": [
+    "fazit: foto"
+   ]
+  },
+  {
+   "nr": "B11",
+   "bild": "graeber",
+   "pflicht": true,
+   "beats": [
+    78
+   ],
+   "datei": "Emma and Lizzie Borden Graves.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Emma_and_Lizzie_Borden_Graves.jpg",
+   "urheber": "Interstellarity",
+   "lizenz": "CC0 1.0",
+   "datum": "6.10.2025",
+   "motiv": "Gräber von Emma und Lizzie Borden (5712×4284)",
+   "credit": "Foto: Interstellarity, CC0, Wikimedia Commons",
+   "hinweis": "",
+   "szenen": [
+    "fazit: foto"
+   ]
+  },
+  {
+   "nr": "B12",
+   "bild": "rathaus",
+   "pflicht": false,
+   "beats": [
+    32
+   ],
+   "datei": "US-MA(1891) p349 FALL RIVER, CITY HALL.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:US-MA(1891)_p349_FALL_RIVER,_CITY_HALL.jpg",
+   "urheber": "King's Hand-book of the United States / British Library",
+   "lizenz": "gemeinfrei (PD-US, Public Domain Mark)",
+   "datum": "1891",
+   "motiv": "Rathaus von Fall River, ein Jahr vor der Tat (685×848)",
+   "credit": "Bild: King's Hand-book of the United States, 1891 / British Library, gemeinfrei",
+   "hinweis": "Für Kapitelkarte oder kurze Einblendung.",
+   "szenen": [
+    "verhoer: card"
+   ]
+  },
+  {
+   "nr": "B13",
+   "bild": "lizzie_jung",
+   "pflicht": false,
+   "beats": [
+    7
+   ],
+   "datei": "Elizabeth Andrew Borden.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Elizabeth_Andrew_Borden.jpg",
+   "urheber": "unbekannt (Sammlung OP4)",
+   "lizenz": "gemeinfrei (Public Domain Mark laut Commons)",
+   "datum": "unbekannt",
+   "motiv": "Porträt Lizzie Borden (415×576)",
+   "credit": "Foto: unbekannt, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Commons-Seite nennt weder Urheber noch Datum, also ohne Jahreszahl zeigen. Ersatzbild.",
+   "szenen": [
+    "familie: card"
+   ]
+  },
+  {
+   "nr": "B14",
+   "bild": "saal_nah",
+   "pflicht": true,
+   "beats": [
+    44
+   ],
+   "datei": "Lizzie Borden by B.W. Clinedinst.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lizzie_Borden_by_B.W._Clinedinst.jpg",
+   "urheber": "B. West Clinedinst",
+   "lizenz": "Commons-Ausschnitt mit CC BY 3.0 markiert, Original gemeinfrei",
+   "datum": "29.6.1893",
+   "motiv": "Ausschnitt: Lizzie im Gerichtssaal (2354×3152)",
+   "credit": "Zeichnung: B. West Clinedinst, 1893 / Library of Congress",
+   "hinweis": "Am sichersten den Ausschnitt selbst aus „saal“ (gemeinfrei) schneiden und als bilder/saal_nah.jpg speichern, dann entfällt CC BY.",
+   "szenen": [
+    "raetsel: foto"
+   ]
+  },
+  {
+   "nr": "B15",
+   "bild": "hafen",
+   "pflicht": false,
+   "beats": [
+    7
+   ],
+   "datei": "General view of Fall River showing mills and the harbor in the distance, by E. F. Gay.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:General_view_of_Fall_River_showing_mills_and_the_harbor_in_the_distance,_by_E._F._Gay.jpg",
+   "urheber": "E. F. Gay",
+   "lizenz": "gemeinfrei (PD-US)",
+   "datum": "1865 bis 1903",
+   "motiv": "Fall River mit Fabriken und Hafen (760×446)",
+   "credit": "Foto: E. F. Gay / New York Public Library, gemeinfrei",
+   "hinweis": "Klein, Stereobild: nur eine Hälfte nehmen.",
+   "szenen": [
+    "familie: card"
+   ]
+  },
+  {
+   "nr": "B16",
+   "bild": "weberei",
+   "pflicht": false,
+   "beats": [
+    7
+   ],
+   "datei": "Weaving room, mechanics mill, Fall River, Mass, by Kilburn Brothers.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Weaving_room,_mechanics_mill,_Fall_River,_Mass,_by_Kilburn_Brothers.jpg",
+   "urheber": "Kilburn Brothers",
+   "lizenz": "gemeinfrei (PD-US)",
+   "datum": "1865 bis 1903",
+   "motiv": "Websaal der Mechanics Mill, Fall River (760×380)",
+   "credit": "Foto: Kilburn Brothers / New York Public Library, gemeinfrei",
+   "hinweis": "Klein, Stereobild: nur eine Hälfte nehmen.",
+   "szenen": [
+    "familie: card"
+   ]
+  },
+  {
+   "nr": "B17",
+   "bild": "stadt1912",
+   "pflicht": false,
+   "beats": [
+    76
+   ],
+   "datei": "Fall River, Mass. LCCN2002714858.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Fall_River,_Mass._LCCN2002714858.jpg",
+   "urheber": "O. E. Dubois",
+   "lizenz": "gemeinfrei (PD-US)",
+   "datum": "1912",
+   "motiv": "Fall River 1912 (1536×1179)",
+   "credit": "Foto: O. E. Dubois, 1912 / Library of Congress, gemeinfrei",
+   "hinweis": "Passt zur Zeit nach dem Freispruch, Jahr einblenden.",
+   "szenen": [
+    "fazit: card"
+   ]
+  },
+  {
+   "nr": "B18",
+   "bild": "robinson",
+   "pflicht": false,
+   "beats": [
+    50
+   ],
+   "datei": "GovGeorgeDRobinson.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:GovGeorgeDRobinson.jpg",
+   "urheber": "Daniel J. Strain",
+   "lizenz": "gemeinfrei (PD-US)",
+   "datum": "1900",
+   "motiv": "Gemälde George D. Robinson (150×200)",
+   "credit": "Bild: Daniel J. Strain, 1900, gemeinfrei",
+   "hinweis": "Sehr klein, nur als Briefmarken-Einblendung.",
+   "szenen": [
+    "prozess: card"
+   ]
+  },
+  {
+   "nr": "B19",
+   "bild": "unterschrift",
+   "pflicht": false,
+   "beats": [
+    7
+   ],
+   "datei": "Lizzie Borden signature.svg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lizzie_Borden_signature.svg",
+   "urheber": "Lizzie Borden / Scewing",
+   "lizenz": "gemeinfrei (PD-signature)",
+   "datum": "unbekannt",
+   "motiv": "Unterschrift von Lizzie Borden",
+   "credit": "Unterschrift: gemeinfrei, Wikimedia Commons",
+   "hinweis": "SVG, als Einblendung neben dem Porträt.",
+   "szenen": [
+    "familie: card"
+   ]
+  },
+  {
+   "nr": "B20",
+   "bild": "gastzimmer2006",
+   "pflicht": false,
+   "beats": [
+    17
+   ],
+   "datei": "Lizzie Borden's parents' bedroom.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lizzie_Borden's_parents'_bedroom.jpg",
+   "urheber": "Artemisboy",
+   "lizenz": "gemeinfrei (PD-self)",
+   "datum": "11.2006",
+   "motiv": "Zimmer im heutigen Museum (504×378)",
+   "credit": "Foto: Artemisboy, 2006, gemeinfrei",
+   "hinweis": "Commons widerspricht sich: Gästezimmer oder Elternschlafzimmer. Nur mit „Zimmer im heutigen Museum“ beschriften. VORHER ANSEHEN.",
+   "szenen": [
+    "tag: card"
+   ]
+  }
+ ]
+}

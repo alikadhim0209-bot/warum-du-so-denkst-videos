@@ -1,0 +1,155 @@
+## cold | - | c
+@3d {"f":"see","m":"treiben","o":"nach den Aussagen nachgestellt","l":"4. DEZEMBER 1872, ATLANTIK","amb":"see","snd":[["riser",2,0.1,3]]}
+[quietly] Vierter Dezember achtzehnhundertzweiundsiebzig, mitten auf dem Atlantik. [tense] Ein Schiff schwankt unruhig hin und her. Einige Segel sind zerrissen.
+@3d {"f":"deck","m":"steuer","o":"nachgestellt","amb":"wind","snd":[["tuer_knarrt",0.4,0.25]]}
+[whispers] Und am Steuerrad steht … NIEMAND.
+@3d {"f":"deck","m":"entern","o":"nachgestellt","amb":"wind","snd":[["schritte_holz",0.8,0.3]]}
+[urgent] Zwei Seeleute klettern an Bord. Sie rufen. [tense] Keine Antwort.
+@3d {"f":"kajuete","m":"bett","o":"Kajüte frei nachgebaut","amb":"raum","snd":[["heart",0.6,0.2,6]]}
+[mysterious] In der Kajüte liegt Kinderspielzeug. In einem Bett ist noch ein Abdruck … als hätte da ein Kind gelegen.
+@words {"t":["Zehn Menschen.","Kein Hilferuf.","Keine Spur."],"bg":["see","fern",{}]}
+[ominous] Zehn Menschen waren auf diesem Schiff. [sad] Keiner von ihnen wurde je wieder gesehen.
+@3d {"f":"labor","m":"funke","o":"Versuch frei nachgestellt","l":"FRÜHJAHR 2026","amb":"raum","snd":[["riser",0.4,0.12,4]]}
+[curious] Und zweitausendsechsundzwanzig machen zwei Chemiker ein Experiment. Ein Modell des Schiffes, echter Alkohol … und ein Funke. [whispers] Das könnte alles erklären.
+@title {"d":6.5,"a":"MARY CELESTE","b":"Das Geisterschiff","c":"Atlantik, Dezember 1872","bg":["see","fern",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Aussagen und Berichten.","Gesichter sind frei erfunden.","Vermutung bleibt Vermutung."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, die ^Gesichter erfunden. [firm] Und was nicht belegt ist, nenne ich ^Vermutung.
+## mensch | Zehn Menschen an Bord | b
+@akte {"f":"briggs","t":"Benjamin Briggs","u":"Kapitän, 37 Jahre","i":["aus Massachusetts","erfahren und sehr gläubig","trinkt keinen Alkohol"]}
+[warm] Benjamin Briggs ist siebenunddreißig und Kapitän aus ^Massachusetts. Ein ^erfahrener Seemann, sehr gläubig. Und er trinkt keinen ^Alkohol.
+@3d {"f":"pier","m":"laden","o":"nachgestellt","l":"NEW YORK, HERBST 1872","amb":"wind"}
+[amused] Ausgerechnet dieser Mann soll eintausendsiebenhunderteins Fässer Alkohol nach Italien bringen.
+@foto {"f":"amazon","c":"Das Schiff in jungen Jahren","c2":"Damals hieß es noch „Amazon“ · Gemälde, 1861","zz":0.1,"amb":"see"}
+[calm] Sein Schiff heißt Mary Celeste. Es ist rund dreißig Meter lang und hat zwei Masten.
+@3d {"f":"see","m":"nacht","o":"Symbolszene","amb":"sturm"}
+[ominous] Glück hatte es selten. Der allererste Kapitän wurde gleich auf der ersten Reise krank und starb. Und achtzehnhundertsiebenundsechzig warf ein Sturm das Schiff an Land.
+@3d {"f":"kajuete","m":"familie","o":"Kajüte frei nachgebaut","amb":"raum"}
+[warm] Seine Frau Sarah kommt mit. Und die kleine Sophia, gerade zwei Jahre alt. [gently] Ihr großer Bruder Arthur ist sieben. Er muss zur Schule und bleibt bei der Oma. [sad] Das rettet ihm das Leben.
+@3d {"f":"deck","m":"mannschaft","o":"nachgestellt","amb":"wind","snd":[["schritte_holz",0.5,0.25]]}
+[calm] Dazu kommt eine kleine Mannschaft: zwei Steuerleute, ein Koch und vier Matrosen. [firm] Zusammen sind das zehn Menschen.
+@karte {"k":"k_nordsee","von":[7.9,54.3,1.3],"bis":[8.1,54.4,1.6],"pk":[[8.5,54.72,"Föhr",0,1],[8.33,54.65,"Amrum",1,1],[7.45,53.45,"Ostfriesland",0,1]]}
+[curious] Und was viele nicht wissen: Alle vier Matrosen kommen aus Deutschland. Die Brüder Volkert und Boy Lorenzen von der Insel ^Föhr. Arian Martens von ^Amrum. Und Gottlieb Goudschaal aus ^Ostfriesland.
+@zitat {"t":"“Our vessel is in beautiful trim and I hope we shall have a fine passage.”","u":"Benjamin Briggs an seine Mutter, 3. November 1872","bg":["kajuete","brief",{}]}
+[hopeful] Kurz vor der Abfahrt schreibt Briggs an seine Mutter: „Unser ^Schiff ist in wunderbarem Zustand, und ich hoffe, wir haben eine gute Überfahrt.“
+===
+## tag | Die letzte Fahrt | c
+@3d {"f":"pier","m":"ablegen","o":"nachgestellt","l":"5. NOVEMBER 1872","amb":"wind"}
+[calm] Am fünften November legen sie in New York ab. Aber der Wind steht falsch, und sie müssen noch zwei Tage vor der Stadt ankern.
+@3d {"f":"kajuete","m":"brief","o":"nachgestellt","amb":"raum","snd":[["papier",0.6,0.25]]}
+[gently] Sarah nutzt die Zeit und schreibt noch einen Brief nach Hause. [sad] Es ist ihr letzter.
+@karte {"k":"k_atlantik","von":[-32,40,1.1],"bis":[-32,40,1.15],"pk":[[-74.0,40.7,"New York",0,1],[8.93,44.4,"Genua",1],[-25.1,36.95,"Santa Maria, Azoren",0,1]],"weg":[[[-74.0,40.4],[-60,40.2],[-45,38.6],[-33,37.2],[-25.1,37.1]]],"wz":[[2,9]],"l":"AB 7. NOVEMBER 1872"}
+[tense] Dann geht es hinaus. Von ^New York soll es bis nach ^Genua gehen. Das letzte Lebenszeichen kommt von hier, von der Insel ^Santa Maria.
+@3d {"f":"see","m":"sturm","o":"nachgestellt","l":"24. NOVEMBER 1872","amb":"sturm"}
+[tense] Alte Wetterdaten von den Azoren zeigen es: Ende November ziehen dort Stürme durch. Für zehn Menschen auf so einem kleinen Schiff heißt das vermutlich: nasse Kleider, kaum Schlaf und viel Angst.
+@3d {"f":"deck","m":"tafel","o":"nachgestellt","l":"25. NOVEMBER 1872, 8 UHR","amb":"wind"}
+[quietly] Acht Uhr morgens. Der Wind lässt kurz nach. Jemand schreibt mit Kreide die Position auf eine Schiefertafel. [hopeful] Sechs Meilen entfernt … Land!
+@foto {"f":"santa","c":"Küste von Santa Maria, Azoren","c2":"Aufnahme von 2014","zz":0.1,"amb":"see"}
+[quietly] Auf der Tafel steht nichts Besonderes. [whispers] Kein Hilferuf. Kein Wort von Gefahr. [ominous] Danach schreibt niemand mehr etwas auf.
+## fund | Das leere Schiff | d
+@foto {"f":"stich","c":"Die „Mary Celeste“","c2":"Stich, 19. Jahrhundert","zz":0.1,"amb":"see"}
+[calm] Neun Tage später, am vierten Dezember, fährt sie immer noch.
+@3d {"f":"see","m":"dei","o":"nachgestellt","l":"4. DEZEMBER 1872, GEGEN 13 UHR","amb":"see"}
+[calm] Die Mannschaft der Dei Gratia sieht ein Schiff, das seltsam schwankt. Sie geben Signale. [tense] Nichts.
+@3d {"f":"deck","m":"suche","o":"nach den Aussagen nachgestellt","amb":"wind","snd":[["schritte_holz",0.5,0.3]]}
+[tense] Der Steuermann Oliver Deveau fährt hinüber. Er sucht überall, unter Deck, in jeder Kammer. Nur Wind, nasses Holz und schlagende Taue.
+@3d {"f":"raum","m":"wasser","o":"Laderaum frei nachgebaut","amb":"raum"}
+[serious] Im Laderaum steht das Wasser gut einen Meter hoch. Das klingt schlimm. [firm] Aber für ein Schiff dieser Größe ist das noch nicht gefährlich.
+@3d {"f":"kajuete","m":"leer","o":"Kajüte frei nachgebaut","amb":"raum"}
+[mysterious] Die Kleider sind noch da. Die Männer haben sogar ihre Pfeifen und ihr Ölzeug zurückgelassen. [whispers] Als wären sie in GROSSER Eile gegangen.
+@3d {"f":"deck","m":"davit","o":"nachgestellt","amb":"wind"}
+[curious] Dann schaut er dorthin, wo das Boot festgemacht war. [shocked] Da ist … nichts.
+@liste {"t":"Was fehlt","i":["Das einzige Beiboot","Sextant und Chronometer","Fast alle Schiffspapiere","Zehn Menschen"],"r":3}
+[tense] Und was fehlt? Das einzige ^Beiboot. ^Sextant und Chronometer, also die Geräte zum Navigieren. Fast alle ^Schiffspapiere. [sad] Und ^zehn Menschen.
+@3d {"f":"deck","m":"segeln","o":"nachgestellt","amb":"see"}
+[proud] Und jetzt kommt das Verrückte: Deveau und zwei Männer pumpen das Schiff leer … und segeln es einfach nach Gibraltar!
+@summary {"a":"Das wissen wir","at":"Das Schiff war nicht am Sinken. Das Boot war weg.","b":"Das wissen wir nicht","bt":"Warum alle zehn so schnell von Bord gingen.","t":""}
+[firm] ^Wir wissen: Das Schiff war nicht am Sinken, und das Boot war weg. ^Wir wissen nicht, warum alle zehn so schnell von Bord gingen.
+===
+## fragen | Vier Ungereimtheiten | d
+@3d {"f":"deck","m":"luke","o":"nach den Aussagen nachgestellt","amb":"wind"}
+[tense] Erstens: Zwei kleinere Luken stehen offen, die Deckel liegen daneben. Bei Sturm macht man die eigentlich ZU.
+@3d {"f":"deck","m":"pumpe","o":"nach den Aussagen nachgestellt","amb":"wind"}
+[curious] Zweitens: Eine Pumpe ist zerlegt. Und an Deck liegt ein Peilstab. Damit misst man, wie viel Wasser im Schiff steht.
+@karte {"k":"k_azoren","von":[-22,37.4,1.3],"bis":[-19.5,37.6,1.5],"pk":[[-25.05,37.02,"25. November",0,1],[-17.25,38.33,"4. Dezember",0,1]],"weg":[[[-25.05,37.02],[-17.25,38.33]]],"wz":[[2,7]]}
+[mysterious] Drittens: Vom ^letzten Eintrag bis zum ^Fundort sind es rund siebenhundertvierzig Kilometer. Ganz allein? [calm] Das geht. Andere verlassene Schiffe trieben noch viel weiter.
+@3d {"f":"kajuete","m":"schwert","o":"nach den Aussagen nachgestellt","amb":"raum","snd":[["heart",0.8,0.25,6]]}
+[ominous] Viertens: Unter dem Bett des Kapitäns liegt ein Schwert. Mit rötlichen Flecken. [shocked] Ist das BLUT?
+@3d {"f":"deck","m":"steuer","o":"nachgestellt","amb":"wind"}
+[serious] Kurz zusammengefasst: offene Luken, eine zerlegte Pumpe, ein Schwert. Und ein Schiff, das allein weiterfährt. [whispers] Das Experiment von zweitausendsechsundzwanzig könnte zu einem dieser Punkte passen. Dazu gleich mehr.
+## gericht | - | d
+@foto {"f":"gibraltar","c":"Gibraltar","c2":"Stich von 1870","zz":0.1,"amb":"see"}
+[calm] In Gibraltar kommt die Sache vor Gericht. Eigentlich geht es nur um den Lohn für die Retter.
+@3d {"f":"gericht","m":"anklage","o":"Saal frei nachgebaut","l":"GIBRALTAR, WINTER 1872/73","amb":"raum"}
+[tense] Aber der Generalstaatsanwalt, Frederick Solly-Flood, glaubt an MORD. Er verdächtigt die Mannschaft und sogar die Retter.
+@akte {"f":"nyt","t":"Mord auf See?","u":"New York Times, 26. Februar 1873","i":["„vermutlich auf See ermordet“","Blutflecken am Schwert","Piraten im Verdacht"]}
+[ominous] Auch die New York Times schreibt, die Offiziere seien vermutlich ^ermordet worden. Sie berichtet von ^Blut und von ^Piraten.
+@3d {"f":"gericht","m":"arzt","o":"nachgestellt","l":"30. JANUAR 1873","amb":"raum"}
+[firm] Dabei hat ein Arzt das Schwert da längst untersucht. Er findet KEIN Blut. [frustrated] Nur wird dieses Ergebnis jahrelang nicht veröffentlicht.
+@zahl {"n":"1.700 Pfund","t":"etwa ein Fünftel vom Wert","u":"Lohn für die Retter, Frühjahr 1873","bg":["gericht","leer",{}]}
+[sad] Die Retter bekommen ^eintausendsiebenhundert Pfund, viel weniger als erhofft. Der Verdacht klebt an ihnen, ganz ohne Beweis.
+@frage {"t":"Würdest du ins Boot steigen?","u":"Schreib es, bevor du die Theorien hörst"}
+[curious] Jetzt du: Du bist Kapitän, dein Kind ist an Bord. ^Wann würdest du in ein winziges Boot steigen, mitten im Atlantik? ^Schreib es in die Kommentare.
+===
+## theorien | Drei Theorien | c
+@sicht {"n":"THEORIE EINS","t":"Ein Verbrechen","u":"Frederick Solly-Flood, 1873","bg":["kajuete","schwert",{}]}
+[firm] Theorie eins: ein Verbrechen.
+@3d {"f":"gericht","m":"akte","o":"Symbolszene","amb":"raum","snd":[["papier",0.6,0.25]]}
+[skeptical] Solly-Flood glaubte, die Mannschaft sei an den Alkohol gegangen und habe im Rausch gemordet. [firm] Bewiesen hat er das nie. [warm] Über die vier deutschen Matrosen hieß es später, sie seien friedlich und erstklassige Seeleute gewesen.
+@waage {"n":"THEORIE EINS","t":"Ein Verbrechen","pro":["Flecken am Schwert","Kerben am Schiff"],"con":["kein Blut nachweisbar","Besitz noch da","keine klaren Kampfspuren"]}
+[serious] Dafür sprachen die ^Flecken und ein paar ^Kerben im Holz. [firm] Dagegen: Es war kein ^Blut zu finden, der ^Besitz war noch da, und klare ^Kampfspuren gab es nicht.
+@sicht {"n":"THEORIE ZWEI","t":"„Wir sinken!“","u":"Der falsche Alarm","bg":["deck","pumpe",{}]}
+[firm] Theorie zwei: ein falscher Alarm.
+@3d {"f":"deck","m":"peilen","o":"Theorie, nicht bewiesen","amb":"wind"}
+[tense, breathless] Tagelang schlechtes Wetter. Die Pumpe ist verstopft. Briggs weiß nicht, wie viel Wasser unten steht. Und dann sieht er Land und denkt: JETZT oder nie!
+@3d {"f":"kajuete","m":"uhr","o":"Theorie, nicht bewiesen","amb":"raum","snd":[["tick",0.6,0.3],["tick",1.6,0.3],["tick",2.6,0.3]]}
+[mysterious] Die Filmemacherin Anne MacGregor vermutet außerdem: Seine Uhr ging falsch.
+@foto {"f":"chrono","c":"Schiffschronometer, um 1870","c2":"Symbolbild · Foto: Rept0n1x, CC BY-SA 3.0","zz":0.1,"snd":[["tick",0.5,0.3],["tick",1.5,0.3]]}
+[tense] Dann war er rund hundertneunzig Kilometer weiter westlich, als er dachte. [quietly] So etwas macht einen Kapitän nervös.
+@waage {"n":"THEORIE ZWEI","t":"„Wir sinken!“","pro":["Pumpe zerlegt","Peilstab an Deck","Land in Sicht"],"con":["nur ein Meter Wasser","Briggs war sehr erfahren"]}
+[serious] Dafür sprechen die ^Pumpe, der ^Peilstab und das nahe ^Land. [calm] Dagegen: So viel ^Wasser war es gar nicht. Und Briggs war kein ^Anfänger.
+@sicht {"n":"THEORIE DREI","t":"Angst vor der Explosion","u":"Oliver Cobb, ein Verwandter der Familie","bg":["raum","dampf",{}]}
+[firm] Theorie drei: die Angst vor einer Explosion.
+@3d {"f":"raum","m":"dampf","o":"Theorie, nicht bewiesen","amb":"raum","snd":[["riser",3,0.14,4]]}
+[mysterious] Als die Fässer in Genua ankommen, sind neun davon LEER. Vielleicht ist der Alkohol unterwegs verdunstet, und unter Deck sammelt sich ein gefährlicher Dampf.
+@3d {"f":"deck","m":"flucht","o":"Theorie, nicht bewiesen","amb":"wind","snd":[["boom",[0],0.4],["heart",1.5,0.25,6]]}
+[urgent] Ein ^Knall! Oder nur ein Zischen. Briggs hat Frau und Kind an Bord. Alle ins Boot … SOFORT!
+@waage {"n":"THEORIE DREI","t":"Angst vor der Explosion","pro":["neun leere Fässer","zwei Luken offen"],"con":["große Luke war zu","keine Brandspuren","kein Geruch gemeldet"]}
+[serious] Dafür sprechen die leeren ^Fässer und die offenen ^Luken. [calm] Dagegen: Die große ^Luke war fest verschlossen. Es gab keine ^Brandspuren, und die Retter meldeten keinen ^Geruch.
+@3d {"f":"see","m":"seil","o":"Vermutung, nicht bewiesen","amb":"see"}
+[tense] Und dann? Viele vermuten: Das Boot hing an einem langen Seil hinter dem Schiff. Man wollte nur abwarten, bis die Gefahr vorbei ist.
+@3d {"f":"see","m":"riss","o":"Vermutung, nicht bewiesen","amb":"sturm","snd":[["riser",1,0.14,5],["swipe",[0],0.5]]}
+[ominous] Das Wetter würde passen: Am Morgen war es fast still, am Abend kam neuer Sturm. Das Schiff zieht an … [shocked] und das Seil ^REISST.
+@3d {"f":"see","m":"boot","o":"Vermutung, nicht bewiesen","amb":"see"}
+[sad] Zehn Menschen in einem kleinen Boot. Und ihr Schiff fährt ohne sie davon. [quietly] Ein gerissenes Tau hing tatsächlich über der Bordwand. Ob es dieses Seil war, weiß niemand.
+===
+## irrtum | Der warme Tee | b
+@gegen {"t":"Das warme Frühstück","h":["ERZÄHLT WIRD","VOR GERICHT"],"a":"Warmer Tee, gedeckter Tisch","b":"Kein gekochtes Essen, alles war nass","bg":["kajuete","leer",{}]}
+[amused] Vielleicht kennst du die Geschichte vom warmen ^Tee und vom gedeckten Tisch. [firm] Die stimmt nicht. Deveau fand kein gekochtes ^Essen. Nur Nässe.
+@foto {"f":"doyle","c":"Arthur Conan Doyle","c2":"Erfinder von Sherlock Holmes · Foto von 1893: Herbert Rose Barraud","zz":0.1}
+[amused] Am Mythos hat auch ein Weltstar mitgeschrieben: Arthur Conan Doyle, der Erfinder von Sherlock Holmes.
+@foto {"f":"cornhill","c":"Die erfundene „Marie Celeste“","c2":"Cornhill Magazine, Januar 1884 · Zeichnung: William Small","zz":0.1,"snd":[["papier",0.4,0.25]]}
+[mysterious] Achtzehnhundertvierundachtzig denkt er sich eine Gruselgeschichte über eine MARIE Celeste aus. Darin sind sogar die Boote noch da. Manche hielten das für wahr.
+## neu | Das Experiment | b
+@3d {"f":"labor","m":"modell","o":"Versuch frei nachgestellt","l":"MANCHESTER, 2026","amb":"raum"}
+[curious] Frühjahr zweitausendsechsundzwanzig. Für eine Fernsehdoku testen zwei Chemiker aus Manchester ein Modell des Schiffes, achtzehnmal kleiner als das Original.
+@3d {"f":"labor","m":"kalt","o":"Versuch frei nachgestellt","amb":"raum"}
+[quietly] Zuerst bei Kälte, wie im November in New York. Ein Funke … [disappointed] nichts.
+@3d {"f":"labor","m":"knall","o":"Versuch frei nachgestellt","amb":"raum","snd":[["riser",0.3,0.14,4],["boom",[0],0.5]]}
+[tense] Dann machen sie es wärmer, wie vor den Azoren. Wieder ein Funke. [shocked] Und … ^BUMM! [whispers] Danach sieht man am Holz fast nichts.
+@words {"t":["Möglich.","Nicht bewiesen."],"bg":["labor","danach",{}]}
+[firm] Ein Beweis ist das nicht. Aber es zeigt: So ein Knall wäre möglich, ohne dass man später Spuren findet.
+@foto {"f":"foehr","c":"Abend auf Föhr","c2":"Utersum, 2016","zz":0.1,"amb":"see"}
+[warm] Und auf Föhr ist die Geschichte nicht vergessen. Ein Podcast des NDR erzählt sie seit diesem Jahr aus der Sicht der friesischen Seeleute.
+@foto {"f":"haiti","c":"Der Golf von Gonâve, Haiti","c2":"Aus dem All, 1994 · Foto: NASA","zz":0.1,"amb":"see"}
+[calm] Und das Schiff selbst? Achtzehnhundertfünfundachtzig fährt es vor Haiti auf ein Riff. Laut Historikern mit Absicht, für das Geld der Versicherung.
+## fazit | Was bleibt | b
+@3d {"f":"see","m":"fern","o":"nachgestellt","amb":"see"}
+[calm] Für mich passt am besten: Briggs glaubte, sein Schiff sinkt oder explodiert. Er wollte alle retten, und vielleicht wurde ihnen genau das zum Verhängnis. [firm] Aber das ist meine Einordnung. Beweisen kann das bis heute niemand.
+@foto {"f":"pult","c":"Das Schreibpult von Kapitän Briggs","c2":"Peabody Essex Museum, Salem","zz":0.1}
+[sad] Sein Schreibpult gibt es noch. Es kam zurück. Er nicht.
+@frage {"t":"Sinken oder Explosion?","u":"Schreib es in die Kommentare"}
+[warm] Was glaubst du: Wovor hatten sie Angst? ^Sinken oder Explosion? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["see","treiben",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["see","treiben",{}]}

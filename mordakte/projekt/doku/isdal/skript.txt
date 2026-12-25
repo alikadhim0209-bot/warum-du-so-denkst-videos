@@ -1,0 +1,140 @@
+## cold | - | c
+@3d {"f":"tal","m":"nebel","o":"nachgestellt","l":"BERGEN, NORWEGEN, NOVEMBER 1970","amb":"wind","snd":[["riser",2,0.1,3]]}
+[quietly] November neunzehnhundertsiebzig. Ein stilles Tal bei Bergen, in Norwegen. [sad] Zwischen den Felsen liegt eine tote Frau.
+@3d {"f":"tisch","m":"etikett","o":"Symbolszene","amb":"raum","snd":[["swipe",0.8,0.3]]}
+[whispers] An ihren Sachen fehlt JEDES Etikett. Jemand hat alles entfernt.
+@3d {"f":"bahnhof","m":"koffer","o":"nachgestellt","amb":"raum","snd":[["thud",0.4,0.3]]}
+[mysterious] Am Bahnhof stehen noch ihre zwei Koffer. Darin sind Perücken, Geld aus mehreren Ländern … und ein Zettel, den erst mal keiner versteht.
+@words {"t":["Acht Identitäten.","Keine echt."],"bg":["hotel","flur",{}]}
+[tense] In Hotels hat sie ACHT verschiedene Identitäten benutzt. [ominous] Und keine davon war echt.
+@3d {"f":"tisch","m":"labor","o":"Symbolszene","l":"2017","amb":"raum","snd":[["heart",0.6,0.2,6]]}
+[curious] Fast fünfzig Jahre später verraten ihre Zähne, woher sie wohl kam. [whispers] Und die Spur führt … nach DEUTSCHLAND.
+@title {"d":6.5,"a":"DIE ISDAL-FRAU","b":"Acht Identitäten, keine echt","c":"Bergen, November 1970","bg":["tal","weit",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Akten und Berichten.","Gesichter sind frei erfunden.","Es geht auch um möglichen Suizid."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind ^nachgestellt, die ^Gesichter erfunden. Und es geht auch um einen möglichen ^Suizid. Wenn dich das belastet, pass bitte auf dich auf. Hilfe findest du in der Beschreibung.
+## mensch | Die Frau ohne Namen | b
+@foto {"f":"bergen70","c":"Bergen, Norwegen","c2":"Aufnahme von 1970","zz":0.1,"amb":"see"}
+[calm] Das ist Bergen, genau in dem Jahr. Eine Hafenstadt zwischen sieben Bergen, nass und grau im November. [ominous] Und der Kalte Krieg ist auch hier zu spüren, denn gleich nebenan liegt die Marine.
+@3d {"f":"hotel","m":"speise","o":"nachgestellt","l":"HOTEL NEPTUN, BERGEN","amb":"raum"}
+[warm] In einem Hotel sieht eine junge Kellnerin sie im Speisesaal. Schick angezogen, ganz ruhig, gleich neben zwei deutschen Marineleuten. Aber sie redet nicht mit ihnen. [gently] Genau so elegant möchte die Kellnerin auch gern sein.
+@zitat {"t":"“My first impression of her was one of elegance and self-assuredness.”","u":"Alvhild Rangnes, damals Kellnerin im Hotel Neptun","bg":["hotel","speise",{}]}
+[admiring] „Mein erster ^Eindruck war Eleganz und Selbstsicherheit“, erzählt sie Jahrzehnte später.
+@liste {"t":"Was die Zeugen sagen","i":["rund 1,64 Meter groß, dunkelbraune Haare","trägt Perücken","spricht Deutsch und schlechtes Englisch","gibt sich als Händlerin für Antiquitäten aus"],"bg":["hotel","flur",{}]}
+[serious] Sie ist etwa eins ^vierundsechzig groß. Mal trägt sie eine ^Perücke, mal nicht. Man hört sie ^Deutsch sprechen, und schlechtes Englisch. Und sie sagt, sie handelt mit ^Antiquitäten.
+@3d {"f":"hotel","m":"flur","o":"nachgestellt","amb":"raum","snd":[["schritte_holz",0.5,0.25],["tuer_knarrt",3.2,0.25]]}
+[mysterious] Kaum hat sie ein Zimmer, will sie ein anderes. Sie bleibt viel für sich. [whispers] Als wäre sie … auf der Hut.
+@words {"t":["Jemandes","Tochter."],"bg":["hotel","fenster",{}]}
+[sad] Aber irgendwo war diese Frau eine Tochter. Vielleicht auch eine Schwester. Und irgendwo hat vielleicht jemand auf sie gewartet.
+===
+## tag | Die letzten Wochen | c
+@foto {"f":"bryggen","c":"Das alte Hafenviertel von Bergen","c2":"Aufnahme von 1974","zz":0.1}
+[mysterious] Schon im März neunzehnhundertsiebzig war sie in Norwegen. Damals nannte sie sich Genevieve Lancier. Und im Herbst kommt sie zurück.
+@karte {"k":"k_reise","von":[4.5,55.5,1.0],"bis":[6.5,58.5,1.25],"pk":[[2.35,48.86,"Paris",1],[5.73,58.97,"Stavanger",1],[5.32,60.39,"Bergen",1,1],[10.4,63.43,"Trondheim",0]],"weg":[[[2.35,48.86],[5.73,58.97],[5.32,60.39],[10.4,63.43]]],"wz":[[1,7]],"l":"AB 29. OKTOBER 1970"}
+[calm] Ende Oktober kommt sie aus ^Paris nach ^Stavanger. Dann geht es nach ^Bergen, und weiter hinauf nach ^Trondheim.
+@foto {"f":"trondheim","c":"Trondheim","c2":"Aufnahme um 1970","zz":0.1}
+[quietly] Nach wenigen Tagen ist sie schon wieder weg. [curious] Zurück nach Stavanger, und zurück nach Bergen. Was SUCHT sie hier?
+@3d {"f":"hotel","m":"schein","o":"nachgestellt","amb":"raum","snd":[["papier",0.6,0.25]]}
+[tense] In jedem Hotel füllt sie einen Meldeschein aus. Und fast jedes Mal steht da ein anderer Name. Claudia. Alexia. Vera. Fenella. [firm] Auch die Adressen sind fast alle ERFUNDEN.
+@foto {"f":"stavanger","c":"Stavanger","c2":"Aufnahme von 1975","zz":0.1,"amb":"see"}
+[calm] In Stavanger geht sie eines Tages in einen Schuhladen.
+@3d {"f":"laden","m":"stiefel","o":"nachgestellt","l":"STAVANGER, NOVEMBER 1970","amb":"raum"}
+[gently] Dort kauft sie sich blaue Gummistiefel. Der Verkäufer merkt sich diese Kundin. [ominous] Das wird noch wichtig.
+@3d {"f":"hotel","m":"rezeption","o":"nachgestellt","l":"23. NOVEMBER 1970, HOTEL HORDAHEIMEN","amb":"raum"}
+[quietly] Montag, dreiundzwanzigster November. Sie räumt ihr Zimmer, zahlt bar und bittet um ein Taxi.
+@3d {"f":"stadt","m":"taxi","o":"nachgestellt","amb":"motor","snd":[["door",0.7,0.3]]}
+[tense] Das Taxi fährt los. Aber wer am Steuer saß, hat die Polizei damals NIE herausgefunden.
+@foto {"f":"halle","c":"Der Bahnhof von Bergen","c2":"Aufnahme von 2009","zz":0.1,"amb":"raum"}
+[calm] Am selben Tag landen zwei Koffer hier, in der Gepäckaufbewahrung am Bahnhof.
+@words {"t":["6 Tage.","Keine sichere","Spur."],"bg":["bahnhof","leer",{}]}
+[ominous] Und dann kommt ein Loch. SECHS Tage lang gibt es keine gesicherte Spur von ihr. [whispers] Wo hat sie geschlafen? Und wen hat sie getroffen?
+## fund | Das Eistal | d
+@foto {"f":"isdalen","c":"Isdalen, das Eistal","c2":"Aufnahme von 2009","zz":0.1,"amb":"wind"}
+[quietly] Isdalen heißt auf Deutsch Eistal. Es liegt gleich hinter der Stadt, unter dem Berg Ulriken.
+@3d {"f":"tal","m":"wanderer","o":"nachgestellt","l":"SONNTAG, 29. NOVEMBER 1970","amb":"wind","snd":[["schritte_kies",0.4,0.3]]}
+[tense] Am Sonntag, dem neunundzwanzigsten November, wandert hier ein Mann mit seinen beiden Töchtern. [sad] Und sie finden sie. [softly] Die Einzelheiten erspare ich uns. Nur so viel: Es hat dort gebrannt.
+@3d {"f":"tal","m":"polizei","o":"nachgestellt","amb":"wind"}
+[serious] Die Polizei findet einen Regenschirm, eine Uhr, Schmuck … und Gummistiefel. [whispers] Aber keinen Namen. Nirgends.
+@3d {"f":"tisch","m":"koffer","o":"nachgestellt","l":"2. DEZEMBER 1970","amb":"raum","snd":[["heart",2.5,0.2,5]]}
+[tense] Drei Tage später tauchen die Koffer auf. Auf einer Sonnenbrille ist ein Fingerabdruck. [firm] Und der passt zu IHR.
+@liste {"t":"In den Koffern","i":["Perücken und eine Brille ohne Stärke","belgische, britische und Schweizer Münzen","500 D-Mark, versteckt im Futter","ein Block mit Buchstaben und Zahlen"],"r":3,"bg":["tisch","koffer",{}]}
+[curious] Darin sind ^Perücken und eine Brille ohne Stärke. ^Münzen aus drei fremden Ländern. Fünfhundert ^D-Mark, versteckt im Futter. Und ein ^Block. Auf der ersten Seite stehen lauter Buchstaben und Zahlen.
+@3d {"f":"tisch","m":"code","o":"Abschrift nachgebaut","amb":"raum","snd":[["tick",0.6,0.3],["tick",1.6,0.3]]}
+[whispers] N neun. N achtzehn. S. [curious] Was soll das heißen?
+@words {"t":["9. bis 18. November:","Stavanger"],"bg":["tisch","code",{}]}
+[excited] Die Ermittler knacken es. Es ist kein Geheimtext … es ist ihre REISE! Neunter bis achtzehnter November, Stavanger.
+@3d {"f":"laden","m":"tuete","o":"nachgestellt","amb":"raum"}
+[firm] Und im Koffer liegt eine Tüte von dem Schuhladen dort. So findet die Polizei ein Hotel nach dem anderen. Und einen falschen Namen nach dem anderen.
+@3d {"f":"amt","m":"fernschreiber","o":"nachgestellt","amb":"raum","snd":[["type",0.4,0.3]]}
+[serious] Über Interpol geht ihre Beschreibung in viele Länder. [sad] Aber niemand meldet sich, der sie vermisst.
+@summary {"a":"Das wissen wir","at":"Wo sie schlief und wann sie reiste.","b":"Das wissen wir nicht","bt":"Wer sie war, und was sie dort wollte.","t":""}
+[calm] ^Wir wissen also, wo sie schlief und wann sie reiste. [sad] ^Wir wissen nicht, wer sie war.
+===
+## fragen | Was nicht zusammenpasst | d
+@3d {"f":"amt","m":"presse","o":"nachgestellt","l":"BERGEN, DEZEMBER 1970","amb":"raum"}
+[serious] Nach nicht mal einem Monat sagt die Polizei: Es war wahrscheinlich Suizid. [skeptical] Aber selbst in den eigenen Reihen glauben das nicht alle.
+@3d {"f":"tisch","m":"etikett","o":"Symbolszene","amb":"raum"}
+[curious] Denn da sind die Etiketten. Warum macht sich jemand so viel Mühe? [whispers] Und wer … war dieser Jemand?
+@3d {"f":"stadt","m":"mann","o":"Aussage von 1991, nicht bewiesen","amb":"motor","snd":[["heart",0.6,0.2,7]]}
+[tense] Dann das Taxi. Neunzehnhunderteinundneunzig meldet sich ein Fahrer, ohne seinen Namen zu nennen. Er sagt: Da ist noch ein MANN mitgefahren. [calm] Aber das war über zwanzig Jahre später.
+@foto {"f":"ulriken","c":"Der Ulriken über dem Isdal","c2":"Aufnahme von 2008","zz":0.1,"amb":"wind"}
+[mysterious] Und zweitausendfünf erzählt ein Wanderer: Fünf Tage vor dem Fund war er in den Bergen über der Stadt unterwegs.
+@3d {"f":"tal","m":"zeuge","o":"Aussage von 2005, nicht bewiesen","amb":"wind"}
+[quietly] Da kam ihm eine Frau entgegen, vielleicht war es sie. Viel zu leicht angezogen, und hinter ihr zwei Männer. [whispers] Ein Bekannter bei der Polizei soll ihm gesagt haben: Vergiss es.
+@words {"t":["Zwei Aussagen.","Kein Beweis."],"bg":["tal","weit",{}]}
+[firm] Das sind zwei Aussagen, beide sehr spät. Beweise sind es nicht. [curious] Was nach Jahrzehnten wirklich weiterhilft, liegt in einem Krankenhaus. Dazu gleich.
+@frage {"t":"Warum acht Identitäten?","u":"Schreib es, bevor du die Theorien hörst"}
+[curious] Jetzt du: ^Warum reist jemand mit acht falschen Identitäten? ^Schreib es kurz auf, bevor wir zu den Theorien kommen.
+## theorien | Drei Theorien | c
+@sicht {"n":"THEORIE EINS","t":"Sie wollte sterben","u":"die Einschätzung der Polizei, 1970","bg":["tal","nebel",{}]}
+[sad] Theorie eins: Sie wollte nicht mehr leben.
+@waage {"n":"THEORIE EINS","t":"Sie wollte sterben","pro":["Schlafmittel im Körper","kein Täter ermittelt"],"con":["Zweifel bei der Polizei","falsche Namen ungeklärt"]}
+[quietly] Dafür spricht: Die Ärzte fanden ein starkes ^Schlafmittel. Und ein ^Täter wurde nie ermittelt. [calm] Dagegen: Ein Polizeijurist, der selbst am Fundort war, hatte große ^Zweifel. Und die falschen ^Namen erklärt es auch nicht.
+@sicht {"n":"THEORIE ZWEI","t":"Die Spionin","u":"Verdacht aus dem Kalten Krieg","bg":["hafen","weit",{}]}
+[mysterious] Theorie zwei: Sie war eine Spionin.
+@foto {"f":"penguin","c":"Die norwegische Rakete „Penguin“","c2":"Museumsstück, Aufnahme von 2016","zz":0.08}
+[tense] Norwegen testet neunzehnhundertsiebzig eine geheime Rakete, die Penguin. Und die Reisen der Frau passen auffällig gut zu den Tests.
+@3d {"f":"hafen","m":"fischer","o":"Zeugenaussage, nicht bewiesen","amb":"see"}
+[whispers] Ein Fischer glaubt sogar, er habe sie dort gesehen. [tense] Er hat es damals sogar gemeldet.
+@3d {"f":"amt","m":"akte","o":"Symbolszene","amb":"raum","snd":[["papier",0.6,0.3]]}
+[shocked] Und laut dem Sender NRK gab es eine GEHEIME Akte: fast hundertvierzig Seiten, sechsundvierzig Jahre unter Verschluss. Öffentlich hieß es damals, Spionage sei ausgeschlossen.
+@waage {"n":"THEORIE ZWEI","t":"Die Spionin","pro":["acht falsche Identitäten","Reisen passen zu Tests","geheime Akte"],"con":["kein öffentlicher Beweis","kann Zufall sein"]}
+[serious] Dafür sprechen die falschen ^Namen, die ^Reisen und die ^Akte. [firm] Dagegen: Dass sie spioniert hat, ist bis heute nicht ^bewiesen. Die Übereinstimmung kann auch ^Zufall sein.
+@sicht {"n":"THEORIE DREI","t":"Eine fremde Tat","u":"nie festgestellt","bg":["stadt","leer",{}]}
+[ominous] Theorie drei: Jemand hat sie getötet.
+@waage {"n":"THEORIE DREI","t":"Eine fremde Tat","pro":["die Männer der Zeugen","sechs Tage Lücke"],"con":["Aussagen Jahrzehnte später","kein Verdächtiger"]}
+[serious] Dafür sprechen die ^Männer aus den Aussagen und die ^Lücke von sechs Tagen. [calm] Dagegen: Diese Aussagen kamen erst nach ^Jahrzehnten. Und einen ^Verdächtigen hat die Polizei öffentlich nie genannt.
+@3d {"f":"hotel","m":"fenster","o":"Symbolszene","amb":"raum"}
+[calm] Andere vermuten Betrug oder ein Doppelleben, das niemand kennen durfte. [firm] Auch dafür fehlt der Beweis. Nach drei Theorien heißt das: Wir wissen, was möglich ist. Aber nicht, was passiert ist.
+===
+## neu | Die Spur nach Deutschland | b
+@foto {"f":"haukeland","c":"Haukeland-Krankenhaus, Bergen","c2":"Altes Hauptgebäude, 2010","zz":0.1}
+[mysterious] Zweitausendsechzehn rollen die Polizei und der Sender NRK den Fall neu auf. Und in diesem Krankenhaus liegen, seit sechsundvierzig Jahren … ihre Zähne.
+@3d {"f":"tisch","m":"labor","o":"Symbolszene","amb":"raum"}
+[amazed] Zähne sind wie ein Tagebuch. Darin steckt, wo wir als Kinder Wasser getrunken haben.
+@karte {"k":"k_herkunft","von":[9.0,49.6,1.0],"bis":[8.6,49.5,1.15],"pk":[[11.08,49.45,"Nürnberg",0,1],[6.6,49.3,"Grenzgebiet",1,1]],"weg":[[[11.08,49.45],[9.2,49.5],[6.6,49.3]]],"wz":[[5,9]],"l":"ANALYSE VON 2017"}
+[tense] Und das kam heraus: Sie wurde wohl um neunzehnhundertdreißig geboren, wahrscheinlich in der Gegend von ^Nürnberg. Als Jugendliche lebte sie weiter westlich, an der ^Grenze zu Frankreich, Luxemburg oder Belgien.
+@foto {"f":"nuernberg","c":"Nürnberg","c2":"Aufnahme aus den 1930er-Jahren","zz":0.1}
+[sad] Dann war sie bei ihrem Tod etwa vierzig. Und ihre Jugend fiel mitten in den Krieg. [firm] Aber das ist eine chemische Schätzung, keine Geburtsurkunde.
+@3d {"f":"tisch","m":"schrift","o":"Symbolszene","amb":"raum","snd":[["papier",0.5,0.25]]}
+[curious] Auch die Handschrift auf den Meldescheinen passt dazu. Schreiben gelernt hat sie wohl in Frankreich oder in einem Nachbarland.
+@foto {"f":"forbach","c":"Forbach, Frankreich","c2":"direkt an der deutschen Grenze","zz":0.1}
+[curious] Zweitausendneunzehn meldet sich ein Mann aus Forbach, gleich hinter Saarbrücken. Er glaubt, er war im Sommer neunzehnhundertsiebzig mit ihr zusammen. [calm] Bestätigt ist das nicht.
+@3d {"f":"amt","m":"zeitung","o":"Symbolszene","amb":"raum"}
+[skeptical] Und zweitausenddreiundzwanzig schreibt eine Schweizer Zeitung über eine mögliche Verbindung zu einem längst verstorbenen Bankier. [firm] Auch das ist nur eine Vermutung. Und wer tot ist, kann sich nicht mehr wehren.
+@3d {"f":"tisch","m":"dna","o":"Symbolszene","l":"HEUTE","amb":"raum"}
+[hopeful] Was es wirklich gibt, ist ihre DNA. Und seit zweitausendfünfundzwanzig darf Norwegens Polizei bei schweren Fällen grundsätzlich auch in Ahnen-Datenbanken suchen. [warm] Fachleute empfehlen das auch, um unbekannten Toten ihren Namen zurückzugeben.
+@zahl {"n":"Kein Name","t":"trotz DNA, Zähnen und Interpol","u":"Stand: Dezember 2026, keine bestätigte Identität gefunden","s":220,"bg":["tisch","dna",{}]}
+[serious] Ob das bei ihr versucht wird, konnte ich ^nicht herausfinden. Im Netz steht manchmal, sie sei erkannt worden. Bestätigt hat das bis Dezember zweitausendsechsundzwanzig niemand.
+## fazit | Was bleibt | b
+@foto {"f":"moellendal","c":"Friedhof Møllendal, Bergen","c2":"Hier liegt sie begraben","zz":0.08,"amb":"wind"}
+[sad] Im Februar neunzehnhunderteinundsiebzig wird sie hier beerdigt. Keine Familie. Keine Freunde. Nur Polizisten und ein Priester.
+@3d {"f":"friedhof","m":"blumen","o":"nachgestellt","l":"5. FEBRUAR 1971","amb":"wind"}
+[softly] Auf dem Sarg liegen Tulpen und Nelken. Er ist aus Zink, damit man sie eines Tages nach Hause holen kann. Und sie machen Fotos. [whispers] Für ihre Familie … falls doch noch jemand kommt.
+@3d {"f":"tal","m":"weit","o":"nachgestellt","amb":"wind"}
+[warm] Ich glaube, der Schlüssel liegt nicht bei den Agenten, sondern in einem alten Familienalbum. Vielleicht sogar in Deutschland. [firm] Das ist meine Einordnung, kein Beweis.
+@frage {"t":"Fehlte in deiner Familie jemand?","u":"Schreib deine Theorie in die Kommentare"}
+[gently] Frag mal bei dir zu Hause nach: ^Fehlte da jemand, eine Tante, eine Schwester? Und was glaubst du, wer sie war? ^Schreib es mir in die Kommentare.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["tal","weit",{}]}
+[calm] Und wenn du solche Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["tal","weit",{}]}

@@ -1,0 +1,122 @@
+## cold | - | c
+@3d {"f":"lobby","m":"eintritt","o":"nach Zeugenaussagen nachgestellt","l":"LOS ANGELES, 9. JANUAR 1947, GEGEN 18:30 UHR","amb":"raum","snd":[["door",0.5,0.25]]}
+[hushed, curious] Los Angeles, neunzehnhundertsiebenundvierzig, an einem Januarabend. Eine junge Frau in einem schwarzen Kostüm betritt die Halle eines großen Hotels. [warm] Sie sagt, sie treffe hier ihre Schwester.
+@3d {"f":"lobby","m":"allein","o":"nachgestellt","amb":"raum"}
+[mysterious] Aber diese Schwester lebt Hunderte Kilometer entfernt. Und niemand kommt.
+@words {"t":["Sechs Tage später","ist sie tot."],"bg":["strasse","leer",{}]}
+[tense] Sechs Tage später wird sie tot gefunden. Was dazwischen passiert ist, weiß bis heute NIEMAND.
+@3d {"f":"tisch","m":"umschlag","o":"Nachbildung, frei gestaltet","amb":"raum","snd":[["heart",1,0.2,6]]}
+[ominous] Dann bekommt eine Zeitung Post. Darin liegen ihre Sachen. [mysterious] Und fast achtzig Jahre danach sagt jemand: Ich kenne den Namen. Er steht in einem Code … vom ZODIAC. Ob das stimmt, prüfen wir am Ende.
+@title {"d":6.5,"a":"DIE SCHWARZE DAHLIE","b":"Der Fall Elizabeth Short","c":"Los Angeles, Januar 1947","bg":["strasse","leer",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Akten und Berichten.","Gesichter sind frei erfunden.","Angeklagt wurde nie jemand."]}
+[calm, serious] Ein ^Hinweis vorab: Die Szenen sind nachgestellt, nach ^Akten und Berichten. Die ^Gesichter sind erfunden. Und ^angeklagt wurde NIE jemand. Einzelheiten der Tat lasse ich weg.
+## mensch | Elizabeth | b
+@akte {"f":"elizabeth","t":"Elizabeth Short","u":"genannt Beth oder Betty","i":["geboren 1924 in Boston","dritte von fünf Schwestern","aufgewachsen in Medford","22 Jahre alt"]}
+[warm] Sie heißt Elizabeth Short. Freunde sagen Beth oder Betty. ^Geboren ist sie neunzehnhundertvierundzwanzig in Boston, als ^dritte von fünf Töchtern. Sie wächst in ^Medford auf, einer Stadt gleich nebenan. [sad] Und sie wurde nur ^zweiundzwanzig.
+@3d {"f":"heim","m":"brief","o":"nachgestellt","l":"MEDFORD, ENDE 1942","amb":"raum","snd":[["papier",1,0.3]]}
+[sad] Als sie noch klein ist, findet man das leere Auto ihres Vaters an einer Brücke. Die Familie hält ihn für tot. [shocked] Zwölf Jahre später kommt ein BRIEF von ihm. Er lebt … in Kalifornien.
+@3d {"f":"strasse","m":"sonne","o":"nachgestellt","l":"KALIFORNIEN, 1943","amb":"wind"}
+[bright, warm] Mit achtzehn fährt sie zu ihm. Aber es gibt Streit, und bald geht sie ihren eigenen Weg. Sie arbeitet im Laden einer Militärbasis. [sad] Später will sie einen Piloten heiraten. Er stirbt neunzehnhundertfünfundvierzig bei einem Flugzeugabsturz.
+@foto {"f":"vine","c":"Hollywood, Vine Street","c2":"Postkarte, etwa 1930 bis 1945","zz":0.12}
+[curious] Im Sommer neunzehnhundertsechsundvierzig kommt sie nach Los Angeles. Von Glanz ist wenig zu spüren. [gentle] Am Ende wohnt sie in Hollywood zusammen mit acht anderen jungen Frauen.
+@gegen {"t":"Was man über sie schrieb","h":["DIE LEGENDE","WAS BELEGT IST"],"a":"Ein verruchtes Filmsternchen","b":"Kein Film und kein Beleg für den schlechten Ruf","bg":["redaktion","leer",{}]}
+[firm] Nach ihrem Tod machen Zeitungen aus ihr ein ^verruchtes Filmsternchen. [serious] ^Belegt ist das nicht. Die Studios sagten, sie habe NIE in einem Film gespielt. Und auch für den schlechten Ruf gibt es keinen Beweis.
+@foto {"f":"bluedahlia","c":"„Die blaue Dahlie“, 1946","c2":"Veronica Lake und Alan Ladd im Trailer","zz":0.08}
+[curious] Berühmt wird sie als Schwarze Dahlie. Das spielt wohl auf einen Kinofilm an: Die blaue Dahlie. Ob Bekannte sie schon vorher so nannten, ist umstritten.
+===
+## tag | Die letzten Tage | c
+@karte {"k":"k_kal","von":[-117.7,33.42,1.0],"bis":[-117.7,33.4,1.12],"pk":[[-117.1611,32.7157,"San Diego",0,1],[-118.2437,34.0522,"Los Angeles",0,1]],"weg":[[[-117.1611,32.7157],[-117.38,33.2],[-117.87,33.62],[-118.2437,34.0522]]]}
+[calm] Im Dezember neunzehnhundertsechsundvierzig ist Elizabeth in ^San Diego, südlich von ^Los Angeles. Sie hat kaum Geld und kein eigenes Zimmer.
+@3d {"f":"kino","m":"schlaf","o":"nachgestellt","l":"SAN DIEGO, DEZEMBER 1946","amb":"raum"}
+[gentle] Eine junge Kassiererin findet sie schlafend im Kinosaal. [warm] Sie nimmt sie einfach mit nach HAUSE. Etwa einen Monat lang darf Elizabeth dort bleiben.
+@3d {"f":"strasse","m":"fahrt","o":"nach Aussage von Robert Manley","l":"9. JANUAR 1947","amb":"motor"}
+[calm] Anfang Januar soll sie gehen. Robert Manley, ein junger Vertreter, holt sie ab. Am neunten Januar fährt er sie nach Los Angeles.
+@3d {"f":"strasse","m":"ankunft","o":"nach Aussage von Robert Manley","l":"GEGEN 18:30 UHR","amb":"nacht","snd":[["car",0.2,0.25]]}
+[quietly] Ihr Gepäck gibt sie am Busbahnhof ab. Dann bringt er sie zum Biltmore, einem der größten Hotels der Stadt. Gegen halb sieben verabschiedet er sich.
+@foto {"f":"biltmore","c":"Das Hotel Biltmore","c2":"Postkarte, etwa 1930 bis 1945","zz":0.1}
+[curious] Angestellte wollen sie danach noch am Telefon in der Halle gesehen haben. Mit wem sie sprach? Unbekannt.
+@3d {"f":"lobby","m":"gehen","o":"nachgestellt","amb":"raum","snd":[["heart",4,0.2,6]]}
+[tense] Irgendwann verlässt sie das Hotel und geht hinaus in die Nacht. [whispers] Und genau hier … reißt die Spur AB.
+@foto {"f":"plakat","c":"Das Suchblatt der Polizei","c2":"Los Angeles, Januar 1947","zz":0.12}
+[serious] Auf dem Suchblatt der Polizei steht: zuletzt gesehen am neunten Januar, am Biltmore. Später melden sich viele Zeugen. Aber die Polizei kann keine einzige Begegnung sicher bestätigen.
+## fund | Der Fund | d
+@3d {"f":"norton","m":"weg","o":"nach der Aussage der Zeugin","l":"15. JANUAR 1947, VORMITTAGS","amb":"wind"}
+[calm] Mittwoch, der fünfzehnte Januar. Ein ruhiges Viertel, viele Grundstücke sind noch leer. Betty Bersinger schiebt ihre kleine Tochter im Kinderwagen über den Gehweg.
+@3d {"f":"norton","m":"stehen","o":"nach der Aussage der Zeugin","amb":"wind","snd":[["heart",1,0.25,8]]}
+[tense] Im Gras sieht sie etwas WEISSES. Eine Schaufensterpuppe, denkt sie. [shocked] Dann begreift sie: Das ist ein Mensch. Sie läuft zu einem Haus und ruft die Polizei.
+@3d {"f":"norton","m":"polizei","o":"nachgestellt","amb":"wind"}
+[sad] Elizabeth wurde getötet. Mehr Einzelheiten braucht niemand. [serious] Wichtig ist nur eins: Die Ermittler sind überzeugt, dass es WOANDERS geschah. Wo, das haben sie nie herausgefunden.
+@karte {"k":"k_la","von":[-118.29,34.035,1.1],"bis":[-118.29,34.032,1.5],"pk":[[-118.2539,34.0498,"Hotel Biltmore",0,1],[-118.3328,34.0162,"Fundort",0,1]],"weg":[[[-118.2539,34.0498],[-118.3328,34.0162]]],"bogen":120}
+[tense] Vom ^Hotel bis zum ^Fundort sind es nur rund acht Kilometer. Dazwischen liegen fast sechs Tage.
+@3d {"f":"redaktion","m":"bildfunk","o":"nachgestellt","l":"16. JANUAR 1947","amb":"raum","snd":[["type",0.5,0.25]]}
+[curious] Aber wer ist sie? Eine Zeitung hilft und schickt die Fingerabdrücke per Bildfunk zum FBI nach Washington. [surprised] Nach nur sechsundfünfzig MINUTEN steht der Name fest.
+@3d {"f":"redaktion","m":"anruf","o":"nach Berichten von Journalisten","amb":"raum","snd":[["telefon_alt",0.2,0.25]]}
+[serious] Dann ruft ein Reporter ihre Mutter an. Er sagt, Elizabeth habe einen Schönheitswettbewerb GEWONNEN. Die Mutter erzählt ihm von ihrer Tochter. [sad, slower] Erst danach sagt er ihr die Wahrheit.
+@summary {"a":"Das wissen wir","at":"Wo sie zuletzt gesehen und wo sie gefunden wurde.","b":"Das wissen wir nicht","bt":"Wo sie fast sechs Tage lang war und wo es geschah.","t":""}
+[firm] Kurz zusammengefasst: ^Wir wissen, wo man sie zuletzt sah und wo man sie fand. ^Wir wissen nicht, wo sie dazwischen war.
+===
+## post | Die Post | d
+@3d {"f":"redaktion","m":"chef","o":"nach Angaben des Redakteurs","l":"21. JANUAR 1947","amb":"raum","snd":[["telefon_alt",0.2,0.3]]}
+[ominous] Sechs Tage nach dem Fund klingelt in der Redaktion das Telefon. So hat es der Redakteur erzählt. Ein Mann verspricht ihm ein paar ANDENKEN von Elizabeth, per Post.
+@3d {"f":"tisch","m":"umschlag","o":"Nachbildung, frei gestaltet","l":"24. JANUAR 1947","amb":"raum"}
+[tense] Drei Tage später ist der Umschlag da. Die Botschaft ist aus Zeitungswörtern geklebt.
+@zitat {"t":"Hier sind Dahlias Sachen. Brief folgt.","u":"aus Zeitungswörtern, Januar 1947 (übersetzt)","bg":["tisch","umschlag",{}]}
+[whispers] Darauf steht: Hier sind ^Dahlias Sachen. Brief folgt.
+@3d {"f":"tisch","m":"adressbuch","o":"Nachbildung, frei gestaltet","amb":"raum","snd":[["papier",0.8,0.3]]}
+[mysterious] Drinnen liegen ihre Geburtsurkunde, Fotos, Visitenkarten und ein Adressbuch mit rund fünfundsiebzig Namen. [tense] Und alles wurde mit BENZIN abgewischt.
+@3d {"f":"verhoer","m":"manley","o":"nachgestellt","amb":"raum"}
+[serious] Die Polizei überprüft die Männer aus dem Buch. Auch Robert Manley, der sie zum Hotel brachte. Er wird mit dem Lügendetektor getestet … und entlastet.
+@zahl {"n":"750","t":"Ermittler sollen anfangs im Einsatz gewesen sein","u":"Rund 60 Menschen gestanden die Tat","bg":["verhoer","flur",{}]}
+[firm] Anfangs sollen ^siebenhundertfünfzig Ermittler im Einsatz gewesen sein. Rund sechzig Menschen gestehen die Tat. [amazed] Und KEIN Geständnis hält stand.
+@foto {"f":"rathaus","c":"Das Rathaus von Los Angeles","c2":"Aufnahme vom Dezember 1947","zz":0.1}
+[curious] Einige Ermittler glauben, der Täter verstand etwas von Medizin. Sie lassen sich sogar eine Liste der Medizinstudenten geben. [sad] Aber auch diese Spur führt nicht zu einer Anklage.
+@3d {"f":"verhoer","m":"akten","o":"nachgestellt","l":"LOS ANGELES, 1949","amb":"raum"}
+[calm] Neunzehnhundertneunundvierzig hält die Polizei einen Mann tagelang fest, aber sie hat keine Beweise. Danach prüft eine Grand Jury, das sind Geschworene, die Ermittlungen. Auch sie findet keinen Täter.
+@frage {"t":"Warum schickt jemand das?","u":"Schreib deine Vermutung in die Kommentare"}
+[curious] Was denkst du: ^Warum schickt jemand solche Beweise an eine Zeitung? Aus Spott, oder um berühmt zu werden? ^Schreib es kurz auf.
+===
+## fragen | Vier Ungereimtheiten | c
+@punkt {"von":4,"n":1,"t":"Die fehlenden Tage","i":["kein sicherer Zeuge nach dem 9. Januar"],"bg":["lobby","leer",{}]}
+[serious] Erstens: Gestorben ist sie wohl erst in der Nacht vor dem Fund. Es fehlen also rund ^fünf Tage. Wo hat sie geschlafen? War sie frei … oder FESTGEHALTEN?
+@punkt {"von":4,"n":2,"t":"Das Benzin","i":["wer wischt, will Spuren löschen"],"bg":["tisch","adressbuch",{}]}
+[mysterious] Zweitens: Wer ihre Sachen mit Benzin ^abwischt, denkt an Fingerabdrücke. Aber warum schickt er sie dann überhaupt?
+@punkt {"von":4,"n":3,"t":"Die vielen Briefe","i":["echt oder Wichtigtuer?"],"bg":["redaktion","leer",{}]}
+[tense] Drittens: Danach kommen immer mehr ^Briefe. In einem will sich der Schreiber stellen, am neunundzwanzigsten Januar um zehn Uhr. Die Polizei wartet … und NIEMAND kommt. Viele Briefe stammen vermutlich von Wichtigtuern.
+@3d {"f":"tisch","m":"kiste","o":"Symbolszene","amb":"raum","snd":[["riser",2,0.1,3]]}
+[shocked] Und viertens: Fast alle Beweisstücke sind VERSCHWUNDEN. Das hat die Polizei zweitausendvier selbst eingeräumt. [ominous] Das macht es heute so SCHWER, noch etwas zu beweisen.
+## verdacht | Die Verdächtigen | c
+@words {"t":["Niemand wurde","je angeklagt."],"bg":["verhoer","flur",{}]}
+[firm] Auf einer Liste der Ermittler standen zweiundzwanzig Verdächtige. Ich zeige dir die ZWEI, über die heute am meisten geredet wird. Beide sind tot, beide wurden nie angeklagt.
+@3d {"f":"tisch","m":"band","o":"nach dem Abhörprotokoll nachgestellt","l":"FRÜHJAHR 1950","amb":"raum"}
+[tense] Neunzehnhundertfünfzig hören Ermittler heimlich das Haus des Arztes George Hodel ab. Auf dem Band sagt er: Angenommen, ich HÄTTE die Schwarze Dahlie getötet. Sie könnten es mir jetzt nicht beweisen.
+@waage {"n":"VERDACHT EINS","t":"George Hodel","pro":["Arzt mit Fachwissen","der Satz auf dem Band","sein Sohn beschuldigt ihn"],"con":["kein Beleg, dass er sie kannte","Ermittler: spricht eher gegen Schuld"]}
+[serious] Dafür: Er hatte ^medizinisches Wissen. Da ist dieser ^Satz. Und sein eigener ^Sohn, früher Mordermittler, hält ihn für den Täter. [calm] Dagegen: Es gibt keinen Beleg, dass er Elizabeth ^kannte. Und der leitende Ermittler schrieb damals, das Material spreche eher ^gegen seine Schuld.
+@sicht {"n":"VERDACHT ZWEI","t":"Marvin Margolis","u":"nie angeklagt","bg":["strasse","leer",{}]}
+[serious] Der zweite ist Marvin Margolis. Er war Student, und Elizabeth ging eine Zeit lang mit ihm aus.
+@waage {"n":"VERDACHT ZWEI","t":"Marvin Margolis","pro":["kannte sie, wohnte kurz mit ihr","war im Krieg Sanitäter","soll das erst verschwiegen haben"],"con":["Alibi durch seine Frau","von der Polizei entlastet","kein Sachbeweis"]}
+[tense] Dafür: Er wohnte kurz mit ihr ^zusammen. Im Krieg war er ^Sanitäter. Und das gemeinsame Wohnen soll er der Polizei erst ^verschwiegen haben. [calm] Dagegen: Seine Frau gab ihm ein ^Alibi, die Polizei ^entlastete ihn, und einen ^Sachbeweis gibt es bis heute nicht.
+===
+## neu | Der Name im Code | d
+@3d {"f":"tisch","m":"code13","o":"Nachbildung, nur Symbolbild","l":"BRIEF VOM 20. APRIL 1970","amb":"raum"}
+[mysterious] Und genau dieser Mann taucht jetzt wieder auf. Neunzehnhundertsiebzig schreibt der Zodiac-Killer: Mein Name ist. Dahinter stehen dreizehn Zeichen.
+@words {"t":["Marvin Merrill?"],"bg":["tisch","code13",{}]}
+[tense] Zweitausendfünfundzwanzig sagt ein privater Ermittler, er habe sie mit künstlicher Intelligenz gelesen: Marvin MERRILL. So soll sich Margolis später genannt haben.
+@gegen {"t":"Ein Täter für beide Fälle?","h":["DAS WIRD BEHAUPTET","DAS SPRICHT DAGEGEN"],"a":"Der Code verrät seinen Namen","b":"Auf 13 Zeichen passen sehr viele Namen"}
+[curious] Zwei pensionierte Ermittler finden das ^überzeugend. [firm] Aber einer der Männer, die den großen Zodiac-Code geknackt haben, ^widerspricht. Dreizehn Zeichen sind sehr wenig, darauf passen viele Namen. [calm] Mehr dazu in meinem Zodiac-Film.
+@3d {"f":"tisch","m":"abdruck","o":"Symbolszene","l":"MAI 2026","amb":"raum"}
+[tense] Im Mai zweitausendsechsundzwanzig dann das: Die Polizei schaut sich eine Karte mit Fingerabdrücken von neunzehnhundertdreiundvierzig an. Sie soll von Margolis stammen. [calm] Der Ermittler sagt aber selbst: Das muss erst noch geprüft werden.
+@words {"t":["Ein Ergebnis?","Stand: Dezember 2026"],"bg":["tisch","abdruck",{}]}
+[serious] Stand Dezember zweitausendsechsundzwanzig habe ich KEIN Ergebnis gefunden. Keine Behörde hat den Namen bestätigt. Auch andere melden immer wieder, der Fall sei gelöst. Bewiesen ist nichts davon.
+@foto {"f":"justiz","c":"Justizgebäude von Los Angeles","c2":"Postkarte, etwa 1930 bis 1945","zz":0.1}
+[firm] Eine Petition fordert außerdem, dass die Polizei die alten Unterlagen freigibt. Nach Angaben der Initiatoren steht auch Elizabeths FAMILIE dahinter. [sad] Denn sogar die Akte der Gerichtsmedizin ist angeblich nicht mehr auffindbar.
+## fazit | Was bleibt | b
+@foto {"f":"grab","c":"Das Grab von Elizabeth Short","c2":"Oakland, Kalifornien, Aufnahme von 2006","zz":0.08}
+[sad] Elizabeth liegt in Oakland begraben. Im Januar zweitausendsiebenundzwanzig ist das alles achtzig Jahre her.
+@3d {"f":"norton","m":"leer","o":"nachgestellt","amb":"wind"}
+[warm, slowly] Die Welt kennt nur ihren Spitznamen. Ich finde, wir sollten uns den richtigen merken: Elizabeth. Tochter, Schwester, zweiundzwanzig Jahre alt.
+@frage {"t":"Wird der Fall je gelöst?","u":"Schreib es in die Kommentare"}
+[curious] Was glaubst du? ^Kommt der Name noch heraus, oder ist es zu spät? ^Schreib es mir.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["strasse","leer",{}]}
+[calm] Wenn du Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["strasse","leer",{}]}

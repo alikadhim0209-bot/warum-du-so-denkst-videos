@@ -43,3 +43,5 @@ export function strand(t,d,m,p={}){const o=ort('strand',()=>{ /* einmal bauen, O
 - Kamera fährt durch nichts hindurch, Köpfe nicht angeschnitten, Füße auf dem Boden, Hände nicht im Tisch. Bei jeder Szene Anfang, Mitte und Ende ansehen.
 - Gesichter allgemein, nie echte Personen nachbauen. Gewalt nur andeuten, keine Leichen, kein Blut. „NACHGESTELLTE SZENE“ blendet die Szene selbst ein.
 - Etwa 45 bis 60 % der Zeit 3D, dazwischen Karten, echte Fotos/Dokumente, Zitate, Waagen, Zeitstrahl. Kein Bild steht länger als etwa 20 s ohne Wechsel.
+
+**Achtung Transkription:** ElevenLabs „scribe“ zeigt 0 Credits an, zieht aber rund 200 pro Tonminute ab. Nicht benutzen. Wortzeiten: `zeiten.py` oder `words` aus dem Sprach-Status.

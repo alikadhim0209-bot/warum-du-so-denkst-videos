@@ -1,0 +1,13 @@
+// Figuren für „Mary Celeste": frei erfundene Gesichter, nicht nach den historischen Fotos gebaut.
+export default({S,M,F})=>({
+ // Kapitän: Vollbart, dunkle Jacke
+ y1:[{...M,age:.6,weight:.52,height:.6,muscle:.58,skin:'middleage_caucasian_male',eyes:'bluegreen',hair:'short02',hairTint:'#3a291d',facialHair:'full_beard',beardColor:'#3d2b1e',top:'uniform_shirt_long',jacket:'suit_jacket',bottom:'suit_trousers',shoes:'combat_boots',accessories:['neck_scarf'],garmentStyles:{uniform_shirt_long:S('solid','#cfc7b2','#cfc7b2'),suit_jacket:S('solid','#1f2835','#1f2835'),suit_trousers:S('solid','#23252b'),neck_scarf:S('solid','#1b1c22','#1b1c22')}},['idle','walk','run','crouch','look_around','sit_idle','talk_gestures']],
+ // Steuermann: Schnurrbart, dunkler Pullover, hohe Stiefel
+ y2:[{...M,age:.64,weight:.55,height:.6,muscle:.66,skin:'middleage_caucasian_male',eyes:'blue',hair:'short01',hairTint:'#5a4430',facialHair:'mustache',top:'techwear_jacket',bottom:'suit_trousers',shoes:'tall_boots',garmentStyles:{techwear_jacket:S('solid','#2f3f52','#2f3f52'),suit_trousers:S('solid','#3a352c'),tall_boots:S('nappa','#17130f','#0f0c0a')}},['idle','walk','crouch','look_around','ladder_up','ladder_down','open_door','pick_up']],
+ // Matrose jung: blond, ohne Bart
+ y3:[{...M,age:.5,weight:.47,height:.62,muscle:.62,skin:'young_caucasian_male',eyes:'blue',hair:'short02',hairTint:'#c9a566',top:'uniform_shirt_long',bottom:'suit_trousers',shoes:'combat_boots',accessories:['neck_scarf'],garmentStyles:{uniform_shirt_long:S('solid','#c4bca6','#c4bca6'),suit_trousers:S('solid','#3b4250'),neck_scarf:S('solid','#7a3428','#7a3428')}},['idle','walk','run','push','pick_up','look_around','sit_idle','wave']],
+ // Matrose älter: Schnurrbart, Weste
+ y4:[{...M,age:.62,weight:.56,height:.55,muscle:.68,skin:'middleage_caucasian_male',eyes:'brown',hair:'short04',hairTint:'#4a3727',facialHair:'mustache',beardColor:'#4f3a28',top:'techwear_jacket',jacket:'biker_vest',bottom:'suit_trousers',shoes:'combat_boots',garmentStyles:{techwear_jacket:S('solid','#6b6353','#6b6353'),biker_vest:S('solid','#3a2c22','#3a2c22'),suit_trousers:S('solid','#33302b')}},['idle','walk','run','push','pick_up','look_around','sit_idle','wave']],
+ // Chemiker heute
+ y5:[{...M,age:.64,weight:.52,height:.58,muscle:.5,skin:'middleage_caucasian_male',eyes:'brown',hair:'short04',hairTint:'#6a5a4a',facialHair:'stubble',top:'camp_shirt',bottom:'baggy_jeans',shoes:'sneakers',garmentStyles:{camp_shirt:S('solid','#40566e','#40566e'),baggy_jeans:S('denim','#2c3a4c','#51657d'),sneakers:S('workwear','#4a4d50','#2c2e31')}},['idle','crouch','point','look_around','talk_gestures']],
+});

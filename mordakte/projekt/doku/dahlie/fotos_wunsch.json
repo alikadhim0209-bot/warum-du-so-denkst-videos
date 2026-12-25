@@ -1,0 +1,421 @@
+{
+ "hinweis": "Nichts heruntergeladen, kein Bild gesehen: jedes vor dem Einbau ansehen. Lizenzangaben am 25.12.2026 auf den Commons-Seiten gelesen (Lesewerkzeug, das zusammenfasst). Beat-Nummern = Index in plan.json (T); nach Änderungen am Skript neu prüfen. „name“ = Dateiname in bilder/<name>.jpg; vom Skript zwingend verlangt: elizabeth, plakat, biltmore, vine, bluedahlia, rathaus, justiz, grab. KEINE Tatort- oder Obduktionsbilder, nie blind aus Commons-Kategorien oder der FBI-Akte laden. Sterbeurkunde (Commons) bewusst weggelassen. Bei CC BY / BY-SA Name, Lizenz und Link in die Beschreibung.",
+ "karten": {
+  "k_kal": "selbst bauen, Grenzen [-119.4,32.2,-116.2,34.7]",
+  "k_la": "selbst bauen, Grenzen [-118.45,33.96,-118.18,34.13]"
+ },
+ "wiederverwenden": [
+  "zodiac/bilder/plakat.jpg (Fahndungsblatt Zodiac, gemeinfrei) für Beat 51 oder 52, mit Beschriftung „Zodiac, 1969“"
+ ],
+ "von_ali_oder_spaeter": [
+  "FBI-Akte „Black Dahlia (E Short)“, vault.fbi.gov: Fernschreiben/Memo ohne Körperbeschreibung, gemeinfrei (Host hier gesperrt)",
+  "Umschlag vom 24.01.1947 und Adressbuch: nur Pressefotos bekannt, Rechte ungeklärt, im Film nachgebaut",
+  "Robert Manley 1947: Herald-Examiner/LAPL über calisphere.org, NICHT frei bestätigt",
+  "Betty Bersinger, George Hodel, Marvin Margolis: kein freies Foto gefunden"
+ ],
+ "kapitel_ohne_foto": [
+  "hinweis"
+ ],
+ "fotos": [
+  {
+   "nr": "D1",
+   "name": "elizabeth",
+   "beats": [
+    7
+   ],
+   "szenen": [
+    "mensch: elizabeth akte"
+   ],
+   "datei": "Elizabeth Short photo from police bulletin.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Elizabeth_Short_photo_from_police_bulletin.jpg",
+   "urheber": "Los Angeles Police Department",
+   "lizenz": "CC0 1.0 / gemeinfrei (PD California, PD-US-no notice)",
+   "datum": "15.01.1947 (Angabe Commons; Bulletin vom 21.01.1947)",
+   "motiv": "Porträt aus dem Polizeibulletin, retuschiert (1287×1611)",
+   "credit": "Bild: Los Angeles Police Department, CC0 1.0 / gemeinfrei, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD (akte). Ruhig zeigen, nicht einfärben. Nicht die kolorierte Fassung nehmen."
+  },
+  {
+   "nr": "D2",
+   "name": "plakat",
+   "beats": [
+    20,
+    45
+   ],
+   "szenen": [
+    "tag: plakat foto",
+    "verdacht:  words"
+   ],
+   "datei": "Elizabeth Short police bulletin.png",
+   "seite": "https://commons.wikimedia.org/wiki/File:Elizabeth_Short_police_bulletin.png",
+   "urheber": "Los Angeles Police Department, über FBI",
+   "lizenz": "gemeinfrei (PD California, PD-US-no notice)",
+   "datum": "Januar 1947 (Bulletin vom 21.01.1947)",
+   "motiv": "Suchblatt der Polizei, ganzes Blatt (970×1262)",
+   "credit": "Bild: Los Angeles Police Department, über FBI, gemeinfrei, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD. Hochformat, langsam nach unten fahren. Als jpg speichern. Vor dem Einbau lesen: Der Text beschreibt auch den Körper, nur oberen Teil groß zeigen. Dort steht „last seen January 9“ prüfen."
+  },
+  {
+   "nr": "D3",
+   "name": "polizeifoto",
+   "beats": [
+    26
+   ],
+   "szenen": [
+    "fund: redaktion bildfunk 3d"
+   ],
+   "datei": "Black Dahlia Mugshot.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Black_Dahlia_Mugshot.jpg",
+   "urheber": "Santa Barbara Police (Angabe Commons)",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "23.09.1943",
+   "motiv": "Polizeifoto Santa Barbara 1943 (415×286)",
+   "credit": "Bild: Santa Barbara Police (Angabe Commons), gemeinfrei, Wikimedia Commons",
+   "hinweis": "Sehr klein: nur als Einblendung in einer Akte („Ihre Abdrücke waren schon beim FBI“). Herkunftsangabe auf Commons widersprüchlich."
+  },
+  {
+   "nr": "D4",
+   "name": "biltmore",
+   "beats": [
+    18,
+    1
+   ],
+   "szenen": [
+    "tag: biltmore foto",
+    "cold: lobby allein 3d"
+   ],
+   "datei": "Biltmore Hotel, Los Angeles, California (63774).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Biltmore_Hotel,_Los_Angeles,_California_(63774).jpg",
+   "urheber": "Tichnor Brothers, Boston Public Library",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "etwa 1930–1945",
+   "motiv": "Hotel Biltmore, farbige Postkarte (3324×2165)",
+   "credit": "Bild: Tichnor Brothers, Boston Public Library, gemeinfrei, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD. Commons warnt: in Deutschland evtl. noch geschützt."
+  },
+  {
+   "nr": "D5",
+   "name": "pershing",
+   "beats": [
+    40
+   ],
+   "szenen": [
+    "fragen:  punkt"
+   ],
+   "datei": "Pershing Square, Biltmore Hotel to the left, Los Angeles, California (64208).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Pershing_Square,_Biltmore_Hotel_to_the_left,_Los_Angeles,_California_(64208).jpg",
+   "urheber": "Tichnor Brothers, Boston Public Library",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "etwa 1930–1945",
+   "motiv": "Pershing Square, links das Biltmore (3329×2176)",
+   "credit": "Bild: Tichnor Brothers, Boston Public Library, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Ersatz oder zweites Bild zum Hotel. Commons warnt: in Deutschland evtl. noch geschützt."
+  },
+  {
+   "nr": "D6",
+   "name": "lobby",
+   "beats": [
+    19,
+    40
+   ],
+   "szenen": [
+    "tag: lobby gehen 3d",
+    "fragen:  punkt"
+   ],
+   "datei": "Biltmore Hotel (lobby), Schultze & Weaver, Architects 1922.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Biltmore_Hotel_(lobby),_Schultze_&_Weaver,_Architects_1922.jpg",
+   "urheber": "MichaelJLocke",
+   "lizenz": "CC BY-SA 4.0",
+   "datum": "08.06.2008",
+   "motiv": "Hotelhalle des Biltmore heute (3872×2592)",
+   "credit": "Bild: MichaelJLocke, CC BY-SA 4.0, Wikimedia Commons",
+   "hinweis": "„Aufnahme von 2008“ einblenden. Auch Vorlage für den 3D-Ort lobby."
+  },
+  {
+   "nr": "D7",
+   "name": "vine",
+   "beats": [
+    10
+   ],
+   "szenen": [
+    "mensch: vine foto"
+   ],
+   "datei": "Vine St., toward Hollywood Blvd., Hollywood, Calif (74437).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Vine_St.,_toward_Hollywood_Blvd.,_Hollywood,_Calif_(74437).jpg",
+   "urheber": "Tichnor Brothers, Boston Public Library",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "etwa 1930–1945",
+   "motiv": "Vine Street, Hollywood (3299×2131)",
+   "credit": "Bild: Tichnor Brothers, Boston Public Library, gemeinfrei, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD. Commons warnt: in Deutschland evtl. noch geschützt."
+  },
+  {
+   "nr": "D8",
+   "name": "bluedahlia",
+   "beats": [
+    12
+   ],
+   "szenen": [
+    "mensch: bluedahlia foto"
+   ],
+   "datei": "Lake-ladd-trailer.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Lake-ladd-trailer.jpg",
+   "urheber": "Trailer zu „The Blue Dahlia“ (Paramount)",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "1946",
+   "motiv": "Veronica Lake und Alan Ladd im Trailer (1396×1035)",
+   "credit": "Bild: Trailer zu „The Blue Dahlia“ (Paramount), gemeinfrei, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD. Commons warnt: in Deutschland evtl. noch geschützt. Wenn zu unsicher: Beat durch words „Die blaue Dahlie, 1946“ ersetzen."
+  },
+  {
+   "nr": "D9",
+   "name": "norton",
+   "beats": [
+    24,
+    59
+   ],
+   "szenen": [
+    "fund: norton polizei 3d",
+    "fazit: norton leer 3d"
+   ],
+   "datei": "3800 block of South Norton Avenue, Los Angeles.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:3800_block_of_South_Norton_Avenue,_Los_Angeles.jpg",
+   "urheber": "Downtowngal",
+   "lizenz": "CC BY-SA 3.0 (oder GFDL)",
+   "datum": "03.02.2011",
+   "motiv": "Der Straßenabschnitt heute, bebaut mit Wohnhäusern (4344×2323)",
+   "credit": "Bild: Downtowngal, CC BY-SA 3.0, Wikimedia Commons",
+   "hinweis": "„So sieht es dort heute aus, Aufnahme von 2011“. Kein Tatortbild. Hausnummern/Kennzeichen unkenntlich machen, dort wohnen Menschen."
+  },
+  {
+   "nr": "D10",
+   "name": "rathaus",
+   "beats": [
+    36
+   ],
+   "szenen": [
+    "post: rathaus foto"
+   ],
+   "datei": "Los Angeles City Hall at night with office lights turned on in the form on a cross for Christmas, 1947.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Los_Angeles_City_Hall_at_night_with_office_lights_turned_on_in_the_form_on_a_cross_for_Christmas,_1947.jpg",
+   "urheber": "Los Angeles Times / UCLA Library",
+   "lizenz": "CC BY 4.0",
+   "datum": "25.12.1947",
+   "motiv": "Rathaus nachts, Fenster als Kreuz beleuchtet (4913×6147)",
+   "credit": "Bild: Los Angeles Times / UCLA Library, CC BY 4.0, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD. Hochformat, Weihnachtsbeleuchtung: „Dezember 1947“ einblenden, also nach der Tat."
+  },
+  {
+   "nr": "D11",
+   "name": "post",
+   "beats": [
+    30,
+    42
+   ],
+   "szenen": [
+    "post: redaktion chef 3d",
+    "fragen:  punkt"
+   ],
+   "datei": "Sorting packages at Terminal Annex Post Office, Los Angeles.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Sorting_packages_at_Terminal_Annex_Post_Office,_Los_Angeles.jpg",
+   "urheber": "Los Angeles Daily News / UCLA Library",
+   "lizenz": "CC BY 4.0",
+   "datum": "um 1947",
+   "motiv": "Paketsortierung im Postamt Terminal Annex (5320×4369)",
+   "credit": "Bild: Los Angeles Daily News / UCLA Library, CC BY 4.0, Wikimedia Commons",
+   "hinweis": "Passt zu „Die Post“ und den vielen Briefen. Personen nicht als Beteiligte darstellen: „Symbolbild“."
+  },
+  {
+   "nr": "D12",
+   "name": "zeitung",
+   "beats": [
+    11,
+    42
+   ],
+   "szenen": [
+    "mensch:  gegen",
+    "fragen:  punkt"
+   ],
+   "datei": "LosAngeles1942NewsstandTrafficSignal.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:LosAngeles1942NewsstandTrafficSignal.jpg",
+   "urheber": "Russell Lee, FSA / Library of Congress",
+   "lizenz": "gemeinfrei (US-Bundesbehörde)",
+   "datum": "April 1942",
+   "motiv": "Zeitungsstand Sunset Boulevard / Vine Street (981×1024)",
+   "credit": "Bild: Russell Lee, FSA / Library of Congress, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Rechtlich sicher. „Aufnahme von 1942“."
+  },
+  {
+   "nr": "D13",
+   "name": "skyline",
+   "beats": [
+    4,
+    2
+   ],
+   "szenen": [
+    "cold:  title",
+    "cold:  words"
+   ],
+   "datei": "Los Angeles CA 1946.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Los_Angeles_CA_1946.jpg",
+   "urheber": "Pettit's Studio / Library of Congress",
+   "lizenz": "gemeinfrei in den USA (Copyright nicht verlängert)",
+   "datum": "11.03.1946",
+   "motiv": "Blick über Downtown Los Angeles (2241×649)",
+   "credit": "Bild: Pettit's Studio / Library of Congress, gemeinfrei in den USA, Wikimedia Commons",
+   "hinweis": "Sehr breit, langsam schwenken. Commons warnt: in Deutschland evtl. noch geschützt."
+  },
+  {
+   "nr": "D14",
+   "name": "justiz",
+   "beats": [
+    56
+   ],
+   "szenen": [
+    "neu: justiz foto"
+   ],
+   "datei": "Hall of Justice, Los Angeles, California (68328).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Hall_of_Justice,_Los_Angeles,_California_(68328).jpg",
+   "urheber": "Tichnor Brothers, Boston Public Library",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "etwa 1930–1945",
+   "motiv": "Hall of Justice, Sitz von Staatsanwaltschaft und Gerichtsmedizin (2193×3321)",
+   "credit": "Bild: Tichnor Brothers, Boston Public Library, gemeinfrei, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD, Hochformat. Commons warnt: in Deutschland evtl. noch geschützt. Ausweich: „Los Angeles Hall of Justice dllu.jpg“ (Lizenz auf der Seite prüfen)."
+  },
+  {
+   "nr": "D15",
+   "name": "schule",
+   "beats": [
+    7,
+    8
+   ],
+   "szenen": [
+    "mensch: elizabeth akte",
+    "mensch: heim brief 3d"
+   ],
+   "datei": "High school, Medford, Mass (73098).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:High_school,_Medford,_Mass_(73098).jpg",
+   "urheber": "Tichnor Brothers, Boston Public Library",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "etwa 1930–1945",
+   "motiv": "Medford High School, die sie besuchte (3343×2137)",
+   "credit": "Bild: Tichnor Brothers, Boston Public Library, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Ihre Schule, laut Wikipedia ohne Abschluss verlassen. Commons warnt: in Deutschland evtl. noch geschützt."
+  },
+  {
+   "nr": "D16",
+   "name": "sandiego",
+   "beats": [
+    14,
+    15
+   ],
+   "szenen": [
+    "tag:  karte",
+    "tag: kino schlaf 3d"
+   ],
+   "datei": "Amusement Center, Mission Beach, San Diego, Calif (79119).jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Amusement_Center,_Mission_Beach,_San_Diego,_Calif_(79119).jpg",
+   "urheber": "Tichnor Brothers, Boston Public Library",
+   "lizenz": "gemeinfrei (PD-US-no notice, veröffentlicht 1931–1977 ohne Copyright-Vermerk)",
+   "datum": "etwa 1930–1945",
+   "motiv": "Mission Beach, San Diego (3328×2136)",
+   "credit": "Bild: Tichnor Brothers, Boston Public Library, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Nachbarort von Pacific Beach, wo die Familie French wohnte. Als „San Diego, Mission Beach“ beschriften. Commons warnt: in Deutschland evtl. noch geschützt."
+  },
+  {
+   "nr": "D17",
+   "name": "redcar",
+   "beats": [
+    16,
+    17
+   ],
+   "szenen": [
+    "tag: strasse fahrt 3d",
+    "tag: strasse ankunft 3d"
+   ],
+   "datei": "Pacific Electric \"Red Car\" 1216 to Santa Ana, 1940s.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Pacific_Electric_%22Red_Car%22_1216_to_Santa_Ana,_1940s.jpg",
+   "urheber": "unbekannt / Orange County Archives",
+   "lizenz": "gemeinfrei in den USA (Angabe Commons)",
+   "datum": "1940er",
+   "motiv": "Straßenbahnen in Downtown Los Angeles (4631×2545)",
+   "credit": "Bild: unbekannt / Orange County Archives, gemeinfrei in den USA, Wikimedia Commons",
+   "hinweis": "Fotograf ungenannt, Lizenzseite noch einmal lesen."
+  },
+  {
+   "nr": "D18",
+   "name": "underwood",
+   "beats": [
+    24
+   ],
+   "szenen": [
+    "fund: norton polizei 3d"
+   ],
+   "datei": "Agness Underwood, 1961.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Agness_Underwood,_1961.jpg",
+   "urheber": "Los Angeles Examiner / USC Libraries",
+   "lizenz": "gemeinfrei in den USA (Copyright nicht verlängert)",
+   "datum": "28.07.1961",
+   "motiv": "Reporterin Agness Underwood am Telefon (3115×3903)",
+   "credit": "Bild: Los Angeles Examiner / USC Libraries, gemeinfrei in den USA, Wikimedia Commons",
+   "hinweis": "War 1947 als eine der ersten Reporterinnen am Fundort. NICHT zum Anruf bei der Mutter (Beat 27) zeigen, das war ein anderer Reporter. Nur mit Namen und „Aufnahme von 1961“."
+  },
+  {
+   "nr": "D19",
+   "name": "hodelhaus",
+   "beats": [
+    46,
+    47
+   ],
+   "szenen": [
+    "verdacht: tisch band 3d",
+    "verdacht:  waage"
+   ],
+   "datei": "FRANKLIN AVENUE FACADE - Sowden House, 5121 Franklin Avenue, Los Angeles, Los Angeles County, CA HABS CAL,19-LOSAN,69-1.tif",
+   "seite": "https://commons.wikimedia.org/wiki/File:FRANKLIN_AVENUE_FACADE_-_Sowden_House,_5121_Franklin_Avenue,_Los_Angeles,_Los_Angeles_County,_CA_HABS_CAL,19-LOSAN,69-1.tif",
+   "urheber": "Historic American Buildings Survey / Library of Congress",
+   "lizenz": "gemeinfrei (US-Bundesbehörde)",
+   "datum": "nach 1933",
+   "motiv": "Sowden House, 1950 bewohnt von George Hodel (5000×3949)",
+   "credit": "Bild: Historic American Buildings Survey / Library of Congress, gemeinfrei, Wikimedia Commons",
+   "hinweis": "Rechtlich sicher. Als JPG umrechnen. „Das abgehörte Haus“, NICHT „Tatort“."
+  },
+  {
+   "nr": "D20",
+   "name": "grab",
+   "beats": [
+    58
+   ],
+   "szenen": [
+    "fazit: grab foto"
+   ],
+   "datei": "ElizabethShortGrave.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:ElizabethShortGrave.jpg",
+   "urheber": "DarkCryst (englische Wikipedia)",
+   "lizenz": "CC BY-SA 3.0 / CC BY 2.5 / GFDL",
+   "datum": "23.09.2006",
+   "motiv": "Grab von Elizabeth Short, Oakland (1024×768)",
+   "credit": "Bild: DarkCryst (englische Wikipedia), CC BY-SA 3.0 / CC BY 2.5 / GFDL, Wikimedia Commons",
+   "hinweis": "PFLICHTBILD."
+  },
+  {
+   "nr": "D21",
+   "name": "friedhof",
+   "beats": [
+    58
+   ],
+   "szenen": [
+    "fazit: grab foto"
+   ],
+   "datei": "Mtview-gates.jpg",
+   "seite": "https://commons.wikimedia.org/wiki/File:Mtview-gates.jpg",
+   "urheber": "David Ball (davidball.net)",
+   "lizenz": "CC BY-SA 3.0",
+   "datum": "15.07.2006",
+   "motiv": "Tor des Mountain View Cemetery, Oakland (876×538)",
+   "credit": "Bild: David Ball (davidball.net), CC BY-SA 3.0, Wikimedia Commons",
+   "hinweis": "Klein, nur als kurzer Vorspann zum Grab."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+## cold | - | c
+@3d {"f":"haus","m":"ruf","o":"nach Aussagen nachgestellt","l":"FALL RIVER, USA, 4. AUGUST 1892, GEGEN 11:10 UHR","amb":"wind","snd":[["heart",2,0.22,6]]}
+[hushed, tense] Fall River in Massachusetts, am vierten August achtzehnhundertzweiundneunzig. Kurz nach elf Uhr ruft eine Tochter durchs Haus: [urgent] Komm schnell herunter! Vater ist TOT!
+@3d {"f":"flur","m":"halb","o":"nach Aussagen nachgestellt","amb":"raum","snd":[["schritte_holz",0.3,0.3],["tuer_knarrt",3.5,0.2]]}
+[tense] Aber wo ist die Stiefmutter? Zwei Frauen steigen die Treppe hinauf … [whispers] und bleiben auf halber Höhe STEHEN.
+@3d {"f":"haus","m":"luft","o":"nachgestellt","amb":"wind"}
+[ominous] Auch Abby Borden ist tot. Und die Ärzte sagen später: Sie starb mindestens eine Stunde VOR ihrem Mann. [whispers] Wo war der Täter in dieser Stunde?
+@title {"d":6.5,"a":"LIZZIE BORDEN","b":"Zwei Tote, ein Freispruch, kein Täter","c":"Fall River, 4. August 1892","bg":["flur","leer",{}]}
+## hinweis | - | c
+@hinweis {"i":["Nachgestellte Szenen","nach Aussagen von 1892 und 1893.","Gesichter sind frei erfunden.","Lizzie Borden wurde freigesprochen."]}
+[calm, serious] Ein ^Hinweis: Die Szenen sind nachgestellt, nach ^Aussagen von damals. Die ^Gesichter sind erfunden. [firm] Und Lizzie Borden, die Tochter, wurde ^FREIGESPROCHEN.
+@3d {"f":"amt","m":"brief","o":"nachgestellt, Text unleserlich","l":"31. MAI 1893","amb":"raum","snd":[["papier",0.4,0.3]]}
+[mysterious] Aber fünf Tage vor ihrem Prozess schreibt ein Arzt dem Staatsanwalt einen Brief. Darin geht es um eine winzige Spur … aus GOLDFARBENEM Metall. Was das bedeuten könnte, erzähle ich dir am Ende.
+@3d {"f":"haus","m":"strasse","o":"nachgestellt","l":"SECOND STREET, 1892","amb":"wind"}
+[warm] Zuerst geht es um die Menschen in diesem Haus.
+## familie | Ein stilles Haus | b
+@foto {"f":"stadtplan","c":"Fall River, Massachusetts","c2":"Vogelschaukarte von 1877 · Library of Congress","zz":0.14,"amb":"wind"}
+[calm] Fall River ist damals eine Stadt der Textilfabriken. Es gibt viel Arbeit und ein paar sehr reiche Familien.
+@3d {"f":"haus","m":"heim","o":"nachgestellt","l":"SECOND STREET, 1892","amb":"wind","snd":[["schritte_kies",0.3,0.2]]}
+[warm] Andrew Borden, neunundsechzig, hat sich hochgearbeitet. Als junger Mann hatte er wenig Geld. Er verkaufte Möbel und Särge, dann kaufte er Häuser, und schließlich leitete er eine BANK.
+@zahl {"n":"300.000 $","s":230,"t":"So hoch wurde Andrews Vermögen geschätzt","u":"Trotzdem lebte er sparsam","bg":["haus","strasse",{}]}
+[curious] Rund ^dreihunderttausend Dollar soll er besitzen, damals ein RIESIGES Vermögen. Trotzdem lebt die Familie in diesem schlichten Haus.
+@3d {"f":"stube","m":"ring","o":"nachgestellt","amb":"raum"}
+[gentle] An seiner Hand trägt er einen Ring. Den hat ihm seine Tochter Lizzie geschenkt, und er legt ihn nicht mehr ab.
+@3d {"f":"stube","m":"abby","o":"nachgestellt","amb":"raum"}
+[warm] Abby, vierundsechzig, ist seit siebenundzwanzig Jahren seine Frau. Sie wird als ruhig und gutmütig beschrieben. Und sehr nah steht ihr ihre jüngere Halbschwester.
+@foto {"f":"lizzie1890","c":"Lizzie Borden, um 1890","c2":"Fotograf unbekannt, gemeinfrei","zz":0.08,"amb":"raum"}
+[calm] Und das ist Lizzie, zweiunddreißig, die jüngere Tochter aus Andrews erster Ehe. In ihrer Kirche unterrichtet sie die Kinder von Einwanderern.
+@3d {"f":"stube","m":"bridget","o":"nachgestellt","amb":"raum"}
+[warm] Und da ist Bridget Sullivan, das Dienstmädchen, Mitte zwanzig, aus Irland. Die Familie ruft sie einfach „Maggie“, obwohl sie gar nicht so heißt.
+@3d {"f":"stube","m":"tisch","o":"nach Aussage von Bridget Sullivan","amb":"raum"}
+[serious] Bridget erzählt später: Die erwachsenen Töchter essen nur selten mit den Eltern.
+@3d {"f":"stube","m":"streit","o":"nachgestellt","amb":"raum"}
+[tense] Als Andrew Abbys Halbschwester mit einem Haus hilft, gibt es Streit. Seitdem sagt Lizzie nicht mehr Mutter, sondern „Mrs. Borden“. [quietly] Später nennt sie es nur eine Meinungsverschiedenheit.
+===
+## tag | Der vierte August | c
+@3d {"f":"amt","m":"freundin","o":"nach Aussage von Alice Russell","l":"KURZ VOR DER TAT","amb":"nacht"}
+[uneasy] In diesen Tagen ist die Familie krank, und Abby fürchtet sogar GIFT. Gefunden wurde später keines. Lizzie besucht ihre Freundin Alice Russell und wirkt bedrückt.
+@zitat {"t":"I am afraid somebody will do something.","u":"Lizzie Borden, nach Aussage von Alice Russell","bg":["haus","nacht",{}]}
+[whispers] „Ich habe Angst, dass ^jemand etwas tut“, sagt sie.
+@karte {"k":"k_borden","q":"KARTE SCHEMATISCH","von":[-71.10,41.68,1.15],"bis":[-71.03,41.67,1.3],"pk":[[-71.155,41.701,"Fall River",0,1],[-70.904,41.638,"Fairhaven: Emma"]]}
+[calm] Die ältere Schwester Emma ist weg, zu Besuch in Fairhaven. Dafür schläft Onkel John Morse im Gästezimmer.
+@foto {"f":"haus1892","c":"Das Haus der Bordens","c2":"Second Street 92, Fall River, 1892 · gemeinfrei","zz":0.12,"amb":"wind"}
+[quietly] Das hier ist das echte Haus, aufgenommen im selben Jahr.
+@3d {"f":"haus","m":"abschied","o":"nachgestellt","l":"4. AUGUST 1892, GEGEN 9 UHR","amb":"wind","snd":[["door",0.5,0.25]]}
+[gentle] Am Morgen geht der Onkel aus dem Haus, bald darauf auch Andrew. Zurück bleiben drei Frauen: Abby, Lizzie und Bridget.
+@3d {"f":"gast","m":"bett","o":"nachgestellt","l":"GÄSTEZIMMER, NACH 9 UHR","amb":"raum"}
+[softly] Abby geht nach oben und macht das Gästebett. [sad, slower] Sie kommt nicht wieder herunter.
+@3d {"f":"haus","m":"fenster","o":"nach Aussage von Bridget Sullivan","amb":"wind","snd":[["wind",0.3,0.15]]}
+[ominous] Draußen putzt Bridget die Fenster, eines nach dem anderen. Von dem, was im Haus geschieht … hört sie NICHTS.
+@3d {"f":"flur","m":"schloss","o":"nach Aussage von Bridget Sullivan","l":"GEGEN 10:45 UHR","amb":"raum","snd":[["door",0.6,0.35],["door",3,0.3]]}
+[tense] Gegen Viertel vor elf kommt Andrew zurück, doch die Haustür ist von innen verriegelt. Bridget kämpft mit den Schlössern. [whispers] Da hört sie von oben … ein LACHEN.
+@3d {"f":"flur","m":"oben","o":"nach Aussage von Bridget Sullivan","amb":"raum","snd":[["heart",1,0.25,6]]}
+[mysterious] Es war Lizzie, sagt Bridget. Lizzie bestreitet später, dass sie da oben war.
+@3d {"f":"stube","m":"sofa","o":"nachgestellt","l":"KURZ VOR 11 UHR","amb":"raum"}
+[quietly] Lizzie erzählt, Abby habe eine Nachricht bekommen und besuche jemanden, der krank ist. Andrew legt sich aufs Sofa. Bridget ruht sich oben unter dem Dach aus.
+@3d {"f":"flur","m":"maggie","o":"nach Aussage von Bridget Sullivan","l":"GEGEN 11:10 UHR","amb":"raum","snd":[["schritte_holz",3,0.4]]}
+[urgent] Nur Minuten später kommt der RUF. [sad] Andrew wurde getötet, wahrscheinlich im Schlaf.
+@3d {"f":"haus","m":"nachbarin","o":"nach Aussage von Adelaide Churchill","amb":"wind"}
+[breathless] Nachbarin Adelaide Churchill eilt herüber. Mit Bridget sucht sie Abby, und auf der Treppe sehen sie durch die offene Tür des Gästezimmers. [sad, slower] Abby liegt neben dem Bett.
+@zahl {"n":"1 bis 2 Stunden","s":190,"t":"lagen nach Schätzung der Ärzte zwischen beiden Taten","u":"Aussagen im Prozess, Juni 1893","bg":["gast","leer",{}]}
+[grave] ^Ein bis zwei Stunden lagen zwischen den beiden Taten, schätzen die Ärzte. Hat der Täter so lange im Haus GEWARTET?
+@frage {"t":"Hättest du Lizzie geglaubt?","u":"Schreib es jetzt in die Kommentare","fb":"haus1892"}
+[curious] Wie geht es dir bis hierher? ^Hättest du Lizzie geglaubt? ^Schreib es mir gern jetzt schon.
+===
+## verhoer | Unter Verdacht | c
+@3d {"f":"haus","m":"menge","o":"nachgestellt","l":"6. AUGUST 1892","amb":"wind","snd":[["kirchenglocke",0.4,0.3]]}
+[sad, slower] Zwei Tage später werden Andrew und Abby aus dem Haus getragen. Draußen drängen sich die Neugierigen. [tense] Noch am selben Abend erfährt Lizzie: Sie steht unter VERDACHT.
+@foto {"f":"knowlton","c":"Staatsanwalt Hosea Knowlton","c2":"Foto: J. E. Purdy, 1901 · Library of Congress","zz":0.1,"amb":"raum"}
+[calm] Dieser Mann befragt sie dann, Staatsanwalt Hosea Knowlton. Ihren Anwalt darf sie NICHT dabeihaben.
+@3d {"f":"amt","m":"verhoer","o":"nach dem Protokoll nachgestellt","l":"AB DEM 9. AUGUST 1892","amb":"raum"}
+[firm] Er stellt eine einfache Frage: Wo waren Sie, als Ihr Vater nach Hause kam?
+@liste {"t":"Wo war Lizzie?","i":["In der Küche, mit einer Zeitschrift","Oben, beim Nähen","Auf der Treppe, auf dem Weg nach unten"],"bg":["flur","leer",{}]}
+[curious] In der ^Küche, sagt sie erst, mit einer alten Zeitschrift. Dann ist sie ^oben und näht. Und dann war sie plötzlich auf der ^Treppe. [skeptical] Drei Antworten auf EINE Frage.
+@3d {"f":"amt","m":"morphium","o":"nachgestellt","amb":"raum"}
+[gentle] Heißt das, dass sie lügt? Nicht unbedingt. Der Arzt hatte ihr zur Beruhigung MORPHIUM gegeben. Und das kann einen Menschen verwirren.
+## raetsel | Was nicht zusammenpasst | d
+@3d {"f":"stube","m":"kleid","o":"nach Aussagen nachgestellt","amb":"raum"}
+[curious] Das größte Rätsel: Es war eine blutige Tat. Aber weder die Nachbarin noch Bridget sehen an diesem Morgen Blut an Lizzie. KEINEN Tropfen. [calm] Später findet man nur einen winzigen Fleck an einem Unterrock.
+@3d {"f":"amt","m":"zettel","o":"nachgestellt","amb":"raum","snd":[["papier",0.5,0.3]]}
+[skeptical] Und die Nachricht für Abby? Nie gefunden. Auch auf Anzeigen in der Zeitung meldet sich NIEMAND.
+@3d {"f":"scheune","m":"suche","o":"nach Lizzies Angaben","amb":"wind","snd":[["tuer_knarrt",0.4,0.3]]}
+[calm] Und wo war Lizzie, als ihr Vater starb? In der Scheune, sagt sie. Sie habe Blei zum Angeln gesucht.
+@3d {"f":"scheune","m":"staub","o":"nach Aussage von William Medley","amb":"wind"}
+[tense] Ein Polizist sieht sich dort den Dachboden an. Im Staub, sagt er, waren nur seine EIGENEN Fußspuren.
+@3d {"f":"haus","m":"eiswagen","o":"nach Aussage von Hyman Lubinsky","l":"KURZ NACH 11 UHR","amb":"wind"}
+[bright, surprised] Aber kurz nach elf fährt ein Eisverkäufer am Haus vorbei. Er sieht eine Frau, die von der Scheune kommt.
+@foto {"f":"saal_nah","c":"Lizzie Borden, gezeichnet 1893","c2":"B. West Clinedinst · Library of Congress","zz":0.1,"amb":"wind"}
+[curious] War es LIZZIE? Zu ihrer Geschichte würde es passen.
+@3d {"f":"keller","m":"kiste","o":"nachgestellt","l":"IM KELLER","amb":"raum","snd":[["thud",1.2,0.25]]}
+[ominous] Im Keller liegt ein altes Beil ohne Stiel, mit Asche bedeckt. War das die Tatwaffe? Blut findet der Chemiker daran nicht.
+@3d {"f":"keller","m":"beil","o":"nachgestellt","amb":"raum"}
+[curious] An einem zweiten Beil klebt ein Haar … wahrscheinlich von einer KUH. [quietly] Merk dir das alte Beil, es wird noch WICHTIG.
+@3d {"f":"stube","m":"herd","o":"nach Aussage von Alice Russell","l":"SONNTAG, 7. AUGUST 1892","amb":"raum","snd":[["fire",0.5,0.35]]}
+[shocked] Drei Tage nach der Tat verbrennt Lizzie im Küchenherd ein KLEID. Es sei voller Farbflecken, sagt sie. [calm] Emma sagt später aus, sie selbst habe dazu geraten.
+@3d {"f":"amt","m":"erbe","o":"nachgestellt","amb":"raum","snd":[["papier",0.5,0.3]]}
+[serious] Und sogar die Reihenfolge hatte Folgen. Weil Abby zuerst starb, ging das Vermögen am Ende an die TÖCHTER. Mit Abbys Verwandten einigten sie sich später.
+@summary {"a":"DAS WISSEN WIR","at":"Abby starb zuerst, dann Andrew","b":"DAS WISSEN WIR NICHT","bt":"Wer es war und womit","fb":"haus2008"}
+[calm] ^Wir wissen: Abby starb zuerst, dann Andrew. ^Wir wissen nicht, wer es war, und nicht einmal sicher, womit.
+===
+## prozess | Der Prozess | b
+@3d {"f":"amt","m":"haft","o":"nachgestellt","l":"11. AUGUST 1892","amb":"raum","snd":[["door",1.5,0.4]]}
+[grave] Eine Woche nach der Tat wird Lizzie verhaftet. Bis zum Prozess vergehen fast zehn MONATE.
+@3d {"f":"amt","m":"zeitung","o":"nachgestellt","l":"30. MAI 1893","amb":"raum","snd":[["papier",0.4,0.3]]}
+[shocked] Und dann, nur Tage vor dem Prozess, wird in derselben Stadt wieder jemand mit einer Axt getötet: Bertha Manchester, zweiundzwanzig. [firm] Lizzie sitzt da in HAFT. Für diese Tat wird später ein Mann verurteilt.
+@karte {"k":"k_borden","q":"KARTE SCHEMATISCH","von":[-71.12,41.68,1.3],"bis":[-70.98,41.65,1.6],"pk":[[-71.155,41.701,"Fall River"],[-70.934,41.636,"New Bedford, 5. Juni 1893",0,1]],"weg":[[[-71.155,41.701],[-71.05,41.665],[-70.934,41.636]]]}
+[tense] Am fünften Juni achtzehnhundertdreiundneunzig beginnt der Prozess, in der Nachbarstadt New Bedford.
+@foto {"f":"saal","c":"Der Prozess in New Bedford, Juni 1893","c2":"Zeichnung von B. West Clinedinst · Library of Congress","zz":0.14,"amb":"raum"}
+[calm] So hat ein Zeichner sie damals im Saal gesehen, neben ihrem Verteidiger George Robinson, einem früheren Gouverneur.
+@foto {"f":"jury","c":"Die Geschworenen, 1893","c2":"Foto: O'Neil, New Bedford, gemeinfrei","zz":0.1,"amb":"raum"}
+[serious] Und das sind die Geschworenen. Zwölf Männer, denn Frauen durften in Massachusetts noch keine Geschworenen sein.
+@foto {"f":"moody","c":"Ankläger William Moody","c2":"Brady-Handy · Library of Congress, spätere Aufnahme","zz":0.1,"amb":"raum"}
+[calm] Die Eröffnungsrede hält William Moody. Er wird später Richter am höchsten Gericht des Landes.
+@3d {"f":"saal","m":"ohnmacht","o":"nach Zeitungsberichten nachgestellt","l":"6. JUNI 1893","amb":"raum"}
+[tense] Als er fertig ist, sinkt Lizzie OHNMÄCHTIG zusammen.
+@liste {"t":"Was die Geschworenen nicht hörten","i":["Lizzies widersprüchliche Aussagen von 1892","Den Verkäufer, der von Blausäure erzählte"],"bg":["saal","leer",{}]}
+[curious] Zwei Dinge lassen die Richter nicht zu: Lizzies ^widersprüchliche Aussagen aus der ersten Befragung. Und einen ^Verkäufer. Er sagt, sie habe am Tag vor der Tat Blausäure kaufen wollen.
+@3d {"f":"saal","m":"robinson","o":"nachgestellt","l":"19. JUNI 1893","amb":"raum"}
+[firm] Robinson sagt den Männern: Wer sie schuldig spricht, muss sie für einen UNMENSCHEN halten. [softly] Sieht sie so aus?
+@3d {"f":"saal","m":"urteil","o":"nachgestellt","l":"20. JUNI 1893","amb":"raum","snd":[["heart",0.5,0.25,5]]}
+[hushed] Am zwanzigsten Juni beraten sie höchstens anderthalb Stunden. Schon bei der ersten Abstimmung sollen sie sich EINIG gewesen sein. Das Urteil: [firm] NICHT schuldig.
+## verdacht | Wer könnte es gewesen sein? | c
+@foto {"f":"haus2008","c":"Das Haus der Bordens, 2008","c2":"Foto: DkEgy, gemeinfrei","zz":0.1,"amb":"wind"}
+[serious] Wer war also in diesem Haus? Alles, was jetzt kommt, ist VERMUTUNG.
+@waage {"n":"NUR VERMUTUNG","t":"Lizzie Borden","pro":["war am Haus","Angaben passten nicht zusammen"],"con":["kein Blut an ihr gesehen","freigesprochen"],"fb":"lizzie1890"}
+[calm] Lizzie. Dafür: Sie war ^am Haus, und ihre ^Angaben passten nicht zusammen. [firm] Dagegen: Niemand sah an diesem Morgen ^Blut an ihr. Und ein Gericht hat sie ^freigesprochen.
+@3d {"f":"haus","m":"fremder","o":"nach Aussage von Dr. Benjamin Handy","amb":"wind","snd":[["schritte_kies",0.3,0.25]]}
+[mysterious] Oder ein Fremder? Ein Arzt sah an diesem Morgen nahe dem Haus einen sehr BLASSEN jungen Mann.
+@gegen {"t":"Ein Unbekannter, nur Vermutung","h":["DAFÜR","DAGEGEN"],"a":"Die Seitentür war zeitweise offen","b":"Er musste über eine Stunde unbemerkt bleiben","bg":["haus","luft",{}]}
+[curious] ^Dafür: Während Bridget draußen putzte, war die Seitentür zeitweise offen. ^Dagegen: Er musste über eine Stunde unbemerkt bleiben, während Lizzie und Bridget ganz in der Nähe waren.
+@waage {"n":"NUR VERMUTUNG","t":"Onkel John Morse","pro":["schlief im Gästezimmer"],"con":["war bei Verwandten"],"fb":"stadtplan"}
+[calm] Der Onkel? Dafür: Er ^schlief in dem Zimmer, in dem Abby starb. [firm] Dagegen: Er war an diesem Vormittag ^bei Verwandten in einem anderen Teil der Stadt.
+@3d {"f":"flur","m":"bridget","o":"nachgestellt","amb":"raum"}
+[gentle] Auch Bridget wurde verdächtigt, denn sie war im Haus. Aber Beweise gegen sie gab es NIE.
+===
+## neu | Der Brief und der Reim | d
+@3d {"f":"amt","m":"brief","v":1,"o":"nachgestellt, Text unleserlich","l":"31. MAI 1893","amb":"raum","snd":[["papier",0.4,0.3]]}
+[tense] Und jetzt zu dem Brief. Erst neunzehnhundertvierundneunzig, rund hundert Jahre nach der Tat, erscheinen die Papiere des Staatsanwalts als BUCH.
+@3d {"f":"amt","m":"lupe","o":"Symbolszene","amb":"raum"}
+[amazed] Darin schreibt der Arzt Frank Draper: An einer Wunde von Abby sei eine winzige Spur aus GOLDFARBENEM Metall. So waren neue Beile verziert. [whispers] Das Beil aus dem Keller aber war alt.
+@words {"t":["Eine Spur,","kein Beweis."],"bg":["keller","beil",{}]}
+[firm] Im Prozess kam das offenbar nicht zur Sprache. Es spricht gegen das alte Beil, aber es beweist nicht, WER es war.
+@gegen {"t":"Der berühmte Kinderreim","h":["IM REIM","IN DEN AKTEN"],"a":"40 und 41 Hiebe","b":"etwa 19 und 10 oder 11","fb":"haus2008"}
+[serious] Weltberühmt wurde der Fall durch einen Kinderreim. ^Vierzig Hiebe für die Mutter, einundvierzig für den Vater. [firm] Das ist ^FALSCH. Es waren etwa neunzehn und zehn oder elf.
+@words {"t":["1894 waren es","noch zwanzig."],"fb":"stadtplan"}
+[curious] In den ältesten bekannten Drucken steht übrigens noch zwanzig. Die Zahl ist einfach GEWACHSEN.
+@3d {"f":"stube","m":"fernseher","o":"Symbolszene","l":"HEUTE","amb":"raum"}
+[curious] Und im September zweitausendsechsundzwanzig kam eine Serie bei Netflix. Sie zeigt Lizzie als Mörderin und als Geliebte von Bridget. [firm] Für beides fehlt der BEWEIS.
+@foto {"f":"haus2009","c":"Das Haus heute: Museum und Pension","c2":"Foto: David (dbking), 2009, CC BY 2.0","zz":0.1,"amb":"wind"}
+[calm] Das Haus steht noch, man kann dort sogar übernachten. Neue Beweise sind mir bis Dezember zweitausendsechsundzwanzig nicht bekannt.
+## fazit | Was bleibt | b
+@foto {"f":"nance","c":"Die Schauspielerin Nance O'Neil, 1904","c2":"The Tacoma Times · Library of Congress","zz":0.1,"amb":"raum"}
+[calm] Lizzie blieb in Fall River. Mit Emma kaufte sie ein großes Haus, aber viele MIEDEN sie. Nach einem Streit, wohl um ein Fest für diese Schauspielerin, zog Emma neunzehnhundertfünf aus.
+@foto {"f":"graeber","c":"Die Gräber von Emma und Lizzie","c2":"Foto: Interstellarity, CC0","zz":0.1,"amb":"wind"}
+[soft, sad] Die Schwestern sahen sich nie wieder. Lizzie starb neunzehnhundertsiebenundzwanzig, Emma nur NEUN Tage später.
+@3d {"f":"stube","m":"ende","o":"nachgestellt","amb":"raum","snd":[["kirchenglocke",0.5,0.25]]}
+[warm, slowly] Andrew wurde mit Lizzies Ring am Finger begraben. Und Abby … wollte nur ein BETT machen.
+@frage {"t":"Freispruch: richtig oder falsch?","u":"Schreib es in die Kommentare","fb":"jury"}
+[curious] Wie hättest ^du entschieden? ^Schreib es mir.
+@end {"t":"Abonniere für den nächsten Fall.","bg":["haus","luft",{}]}
+[calm] Wenn du Fälle ehrlich erzählt haben willst, abonniere Mordakte. [firm] ^Kurz. [pause] Ehrlich.
+@end {"d":5,"n":1,"t":"Abonniere für den nächsten Fall.","bg":["haus","luft",{}]}

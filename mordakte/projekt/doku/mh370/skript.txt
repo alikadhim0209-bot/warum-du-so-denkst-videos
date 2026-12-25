@@ -117,7 +117,7 @@
 [firm] Theorie drei: Jemand anderes hat eingegriffen.
 @waage {"n":"THEORIE DREI","t":"Ein Eingriff von außen","pro":["Bericht schließt es nicht aus"],"con":["keine Forderung","kein Beleg für einen Fremden"]}
 [serious] Dafür spricht: Der Bericht schließt das ausdrücklich ^nicht aus. [calm] Dagegen spricht: Es gab nie eine glaubhafte ^Forderung. Einen ^Beleg für einen Fremden am Steuer fand der Bericht nicht. [firm] Das ist aber KEIN Beweis gegen die Piloten.
-@liste {"t":"Was im Netz steht, aber nicht stimmt","i":["„2026 wurde das Wrack gefunden“","Video mit leuchtenden Kugeln","„Der Co-Pilot rief um Hilfe“"]}
+@liste {"t":"Im Netz, aber falsch","i":["„2026 wurde das Wrack gefunden“","Video mit leuchtenden Kugeln","„Der Co-Pilot rief um Hilfe“"]}
 [exasperated] Und dann die Märchen. Das Wrack ^heimlich gefunden? Dafür gibt es keine seriöse Quelle. Das Video mit den leuchtenden ^Kugeln? Aus fertigen Effekten gebaut. Der ^Hilferuf vom Co-Piloten? Sein Handy meldete sich nur bei einem Funkmast. Ein Anruf ist nicht belegt.
 ## neu | Die neue Suche | b
 @3d {"f":"schiff","m":"luft","o":"Schiff allgemein nachgebaut","amb":"see"}
