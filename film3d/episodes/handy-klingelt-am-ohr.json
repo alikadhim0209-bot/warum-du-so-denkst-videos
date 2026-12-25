@@ -224,7 +224,8 @@
      "data": {
       "name": "Bruder Karim",
       "zeit": "07:00",
-      "status": "ruft an"
+      "status": "ruft an",
+      "uhr": "07:00"
      }
     },
     "data": {}
@@ -611,7 +612,7 @@
    "set": "flur",
    "variant": "tag",
    "door": "offen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "lena",
@@ -678,7 +679,8 @@
     ],
     2.4,
     5.6
-   ]
+   ],
+   "rand": 1.03
   },
   {
    "id": "s13",
@@ -1005,7 +1007,7 @@
    "pause": 0.0,
    "set": "wohnung",
    "variant": "tag",
-   "move": "raus",
+   "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
@@ -1049,7 +1051,8 @@
     ],
     2.6,
     5.6
-   ]
+   ],
+   "rand": 1.03
   },
   {
    "id": "s21",
@@ -1068,7 +1071,8 @@
      "data": {
       "name": "Bruder Karim",
       "zeit": "04:12",
-      "status": "verbunden"
+      "status": "verbunden",
+      "uhr": "07:04"
      }
     },
     "data": {}

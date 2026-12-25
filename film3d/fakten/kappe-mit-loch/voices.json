@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.06
+   },
+   {
+    "text": "denkst",
+    "start": 0.08,
+    "end": 0.4
+   },
+   {
+    "text": "nach",
+    "start": 0.48,
+    "end": 0.773
+   },
+   {
+    "text": "und",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "kaust",
+    "start": 1.28,
+    "end": 1.6
+   },
+   {
+    "text": "auf",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "deiner",
+    "start": 1.84,
+    "end": 2.08
+   },
+   {
+    "text": "Kulikappe.",
+    "start": 2.16,
+    "end": 2.88
+   },
+   {
+    "text": "Einmal",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "lachen,",
+    "start": 3.6,
+    "end": 4.24
+   },
+   {
+    "text": "einmal",
+    "start": 4.36,
+    "end": 4.56
+   },
+   {
+    "text": "Luft",
+    "start": 4.64,
+    "end": 4.88
+   },
+   {
+    "text": "holen,",
+    "start": 4.96,
+    "end": 5.44
+   },
+   {
+    "text": "weg",
+    "start": 5.52,
+    "end": 5.68
+   },
+   {
+    "text": "ist",
+    "start": 5.76,
+    "end": 5.92
+   },
+   {
+    "text": "sie.",
+    "start": 6,
+    "end": 6.24
+   },
+   {
+    "text": "Vor",
+    "start": 6.64,
+    "end": 6.72
+   },
+   {
+    "text": "allem",
+    "start": 6.8,
+    "end": 6.96
+   },
+   {
+    "text": "bei",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "Kindern",
+    "start": 7.2,
+    "end": 7.68
+   },
+   {
+    "text": "kann",
+    "start": 7.76,
+    "end": 7.92
+   },
+   {
+    "text": "sie",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "in",
+    "start": 8.12,
+    "end": 8.16
+   },
+   {
+    "text": "die",
+    "start": 8.2,
+    "end": 8.24
+   },
+   {
+    "text": "Luftröhre",
+    "start": 8.32,
+    "end": 8.88
+   },
+   {
+    "text": "rutschen.",
+    "start": 8.96,
+    "end": 9.52
+   },
+   {
+    "text": "Dort",
+    "start": 9.68,
+    "end": 9.92
+   },
+   {
+    "text": "steckt",
+    "start": 10,
+    "end": 10.24
+   },
+   {
+    "text": "sie",
+    "start": 10.32,
+    "end": 10.4
+   },
+   {
+    "text": "wie",
+    "start": 10.48,
+    "end": 10.72
+   },
+   {
+    "text": "ein",
+    "start": 10.8,
+    "end": 10.88
+   },
+   {
+    "text": "Korken.",
+    "start": 10.96,
+    "end": 11.76
+   },
+   {
+    "text": "Eine",
+    "start": 11.88,
+    "end": 12
+   },
+   {
+    "text": "dichte",
+    "start": 12.08,
+    "end": 12.4
+   },
+   {
+    "text": "Kappe",
+    "start": 12.48,
+    "end": 12.8
+   },
+   {
+    "text": "lässt",
+    "start": 12.84,
+    "end": 13.12
+   },
+   {
+    "text": "kaum",
+    "start": 13.16,
+    "end": 13.36
+   },
+   {
+    "text": "noch",
+    "start": 13.44,
+    "end": 13.52
+   },
+   {
+    "text": "Luft",
+    "start": 13.6,
+    "end": 13.84
+   },
+   {
+    "text": "durch.",
+    "start": 13.88,
+    "end": 14.56
+   },
+   {
+    "text": "Darum",
+    "start": 14.68,
+    "end": 14.96
+   },
+   {
+    "text": "haben",
+    "start": 15.04,
+    "end": 15.2
+   },
+   {
+    "text": "viele",
+    "start": 15.28,
+    "end": 15.52
+   },
+   {
+    "text": "Kappen",
+    "start": 15.6,
+    "end": 16
+   },
+   {
+    "text": "oben",
+    "start": 16.08,
+    "end": 16.32
+   },
+   {
+    "text": "ein",
+    "start": 16.4,
+    "end": 16.56
+   },
+   {
+    "text": "kleines",
+    "start": 16.64,
+    "end": 16.96
+   },
+   {
+    "text": "Loch.",
+    "start": 17.04,
+    "end": 17.6
+   },
+   {
+    "text": "So",
+    "start": 17.68,
+    "end": 17.76
+   },
+   {
+    "text": "kommt",
+    "start": 17.84,
+    "end": 18
+   },
+   {
+    "text": "noch",
+    "start": 18.08,
+    "end": 18.24
+   },
+   {
+    "text": "Luft",
+    "start": 18.28,
+    "end": 18.56
+   },
+   {
+    "text": "bis",
+    "start": 18.68,
+    "end": 18.8
+   },
+   {
+    "text": "in",
+    "start": 18.84,
+    "end": 18.88
+   },
+   {
+    "text": "die",
+    "start": 18.96,
+    "end": 19.04
+   },
+   {
+    "text": "Lunge.",
+    "start": 19.08,
+    "end": 19.52
+   },
+   {
+    "text": "Laut",
+    "start": 19.68,
+    "end": 19.92
+   },
+   {
+    "text": "Norm",
+    "start": 20,
+    "end": 20.32
+   },
+   {
+    "text": "müssen",
+    "start": 20.36,
+    "end": 20.64
+   },
+   {
+    "text": "mindestens",
+    "start": 20.72,
+    "end": 21.2
+   },
+   {
+    "text": "acht",
+    "start": 21.36,
+    "end": 21.52
+   },
+   {
+    "text": "Liter",
+    "start": 21.6,
+    "end": 21.92
+   },
+   {
+    "text": "pro",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "Minute",
+    "start": 22.24,
+    "end": 22.56
+   },
+   {
+    "text": "durchpassen.",
+    "start": 22.64,
+    "end": 23.52
+   },
+   {
+    "text": "Ungefähr",
+    "start": 23.6,
+    "end": 24
+   },
+   {
+    "text": "so",
+    "start": 24.08,
+    "end": 24.24
+   },
+   {
+    "text": "viel",
+    "start": 24.32,
+    "end": 24.56
+   },
+   {
+    "text": "atmet",
+    "start": 24.64,
+    "end": 24.96
+   },
+   {
+    "text": "ein",
+    "start": 25.04,
+    "end": 25.12
+   },
+   {
+    "text": "Erwachsener",
+    "start": 25.2,
+    "end": 25.68
+   },
+   {
+    "text": "im",
+    "start": 25.76,
+    "end": 25.84
+   },
+   {
+    "text": "Sitzen.",
+    "start": 25.92,
+    "end": 26.64
+   },
+   {
+    "text": "Aber",
+    "start": 26.72,
+    "end": 27.04
+   },
+   {
+    "text": "das",
+    "start": 27.12,
+    "end": 27.28
+   },
+   {
+    "text": "verschafft",
+    "start": 27.36,
+    "end": 27.68
+   },
+   {
+    "text": "nur",
+    "start": 27.76,
+    "end": 27.92
+   },
+   {
+    "text": "Zeit:",
+    "start": 28,
+    "end": 28.64
+   },
+   {
+    "text": "Im",
+    "start": 28.72,
+    "end": 28.8
+   },
+   {
+    "text": "Krankenhaus",
+    "start": 28.88,
+    "end": 29.52
+   },
+   {
+    "text": "muss",
+    "start": 29.6,
+    "end": 29.76
+   },
+   {
+    "text": "die",
+    "start": 29.8,
+    "end": 29.84
+   },
+   {
+    "text": "Kappe",
+    "start": 29.92,
+    "end": 30.16
+   },
+   {
+    "text": "raus.",
+    "start": 30.24,
+    "end": 30.64
+   },
+   {
+    "text": "Und",
+    "start": 30.96,
+    "end": 31.04
+   },
+   {
+    "text": "du?",
+    "start": 31.12,
+    "end": 31.6
+   },
+   {
+    "text": "Kaust",
+    "start": 31.84,
+    "end": 32.24
+   },
+   {
+    "text": "schon",
+    "start": 32.28,
+    "end": 32.4
+   },
+   {
+    "text": "wieder.",
+    "start": 32.48,
+    "end": 33.12
+   }
+  ]
+ }
+]

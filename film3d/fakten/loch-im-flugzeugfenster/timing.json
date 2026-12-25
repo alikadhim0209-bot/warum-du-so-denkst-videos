@@ -1,0 +1,512 @@
+{
+"dur": 31.59,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "lehnst",
+"start": 0.224,
+"end": 0.486
+},
+{
+"word": "die",
+"start": 0.523,
+"end": 0.561
+},
+{
+"word": "Stirn",
+"start": 0.636,
+"end": 0.935
+},
+{
+"word": "ans",
+"start": 1.009,
+"end": 1.159
+},
+{
+"word": "Flugzeugfenster,",
+"start": 1.234,
+"end": 2.43
+},
+{
+"word": "und",
+"start": 2.505,
+"end": 2.729
+},
+{
+"word": "da",
+"start": 2.804,
+"end": 2.879
+},
+{
+"word": "ist",
+"start": 2.953,
+"end": 3.028
+},
+{
+"word": "ein",
+"start": 3.103,
+"end": 3.252
+},
+{
+"word": "Loch.",
+"start": 3.327,
+"end": 4.075
+}
+],
+"end": 4.1000000000000005
+},
+{
+"id": "s2",
+"start": 4.1000000000000005,
+"words": [
+{
+"word": "Draußen",
+"start": 4.15,
+"end": 4.523
+},
+{
+"word": "ist",
+"start": 4.598,
+"end": 4.673
+},
+{
+"word": "die",
+"start": 4.748,
+"end": 4.822
+},
+{
+"word": "Luft",
+"start": 4.897,
+"end": 5.121
+},
+{
+"word": "dünn,",
+"start": 5.196,
+"end": 5.72
+},
+{
+"word": "drinnen",
+"start": 5.794,
+"end": 6.168
+},
+{
+"word": "drückt",
+"start": 6.243,
+"end": 6.467
+},
+{
+"word": "sie",
+"start": 6.542,
+"end": 6.617
+},
+{
+"word": "kräftig",
+"start": 6.692,
+"end": 7.14
+},
+{
+"word": "nach",
+"start": 7.19,
+"end": 7.29
+},
+{
+"word": "außen.",
+"start": 7.364,
+"end": 8.112
+}
+],
+"end": 8.136999999999999
+},
+{
+"id": "s3",
+"start": 8.136999999999999,
+"words": [
+{
+"word": "Das",
+"start": 8.187,
+"end": 8.262
+},
+{
+"word": "Fenster",
+"start": 8.299,
+"end": 8.636
+},
+{
+"word": "hat",
+"start": 8.71,
+"end": 8.785
+},
+{
+"word": "meist",
+"start": 8.86,
+"end": 9.159
+},
+{
+"word": "drei",
+"start": 9.196,
+"end": 9.458
+},
+{
+"word": "Scheiben.",
+"start": 9.533,
+"end": 10.28
+}
+],
+"end": 10.305
+},
+{
+"id": "s4",
+"start": 10.305,
+"words": [
+{
+"word": "Die",
+"start": 10.355,
+"end": 10.43
+},
+{
+"word": "innere",
+"start": 10.505,
+"end": 10.879
+},
+{
+"word": "hält",
+"start": 10.953,
+"end": 11.103
+},
+{
+"word": "vor",
+"start": 11.178,
+"end": 11.252
+},
+{
+"word": "allem",
+"start": 11.29,
+"end": 11.477
+},
+{
+"word": "Kratzer",
+"start": 11.551,
+"end": 11.925
+},
+{
+"word": "ab.",
+"start": 12.0,
+"end": 12.523
+}
+],
+"end": 12.585999999999999
+},
+{
+"id": "s5",
+"start": 12.585999999999999,
+"words": [
+{
+"word": "Das",
+"start": 12.636,
+"end": 12.748
+},
+{
+"word": "Loch",
+"start": 12.822,
+"end": 13.047
+},
+{
+"word": "sitzt",
+"start": 13.121,
+"end": 13.421
+},
+{
+"word": "in",
+"start": 13.458,
+"end": 13.495
+},
+{
+"word": "der",
+"start": 13.57,
+"end": 13.645
+},
+{
+"word": "mittleren.",
+"start": 13.72,
+"end": 14.467
+}
+],
+"end": 14.529
+},
+{
+"id": "s6",
+"start": 14.529,
+"words": [
+{
+"word": "Hier",
+"start": 14.579,
+"end": 14.692
+},
+{
+"word": "strömt",
+"start": 14.766,
+"end": 15.14
+},
+{
+"word": "Luft",
+"start": 15.215,
+"end": 15.439
+},
+{
+"word": "hin",
+"start": 15.514,
+"end": 15.738
+},
+{
+"word": "und",
+"start": 15.813,
+"end": 15.888
+},
+{
+"word": "her,",
+"start": 15.963,
+"end": 16.411
+}
+],
+"end": 16.436
+},
+{
+"id": "s7",
+"start": 16.436,
+"words": [
+{
+"word": "bis",
+"start": 16.486,
+"end": 16.561
+},
+{
+"word": "auf",
+"start": 16.636,
+"end": 16.71
+},
+{
+"word": "beiden",
+"start": 16.785,
+"end": 17.009
+},
+{
+"word": "Seiten",
+"start": 17.084,
+"end": 17.383
+},
+{
+"word": "derselbe",
+"start": 17.495,
+"end": 17.832
+},
+{
+"word": "Druck",
+"start": 17.907,
+"end": 18.131
+},
+{
+"word": "herrscht.",
+"start": 18.168,
+"end": 18.879
+}
+],
+"end": 18.941
+},
+{
+"id": "s8",
+"start": 18.941,
+"words": [
+{
+"word": "So",
+"start": 18.991,
+"end": 19.103
+},
+{
+"word": "trägt",
+"start": 19.178,
+"end": 19.402
+},
+{
+"word": "die",
+"start": 19.514,
+"end": 19.626
+},
+{
+"word": "äußere",
+"start": 19.701,
+"end": 20.0
+},
+{
+"word": "Scheibe",
+"start": 20.075,
+"end": 20.374
+},
+{
+"word": "die",
+"start": 20.449,
+"end": 20.523
+},
+{
+"word": "ganze",
+"start": 20.598,
+"end": 20.897
+},
+{
+"word": "Last.",
+"start": 20.972,
+"end": 21.57
+}
+],
+"end": 21.557
+},
+{
+"id": "s9",
+"start": 21.557,
+"words": [
+{
+"word": "Bricht",
+"start": 21.607,
+"end": 21.869
+},
+{
+"word": "sie,",
+"start": 21.944,
+"end": 22.243
+},
+{
+"word": "springt",
+"start": 22.355,
+"end": 22.542
+},
+{
+"word": "die",
+"start": 22.579,
+"end": 22.617
+},
+{
+"word": "mittlere",
+"start": 22.692,
+"end": 23.065
+},
+{
+"word": "ein.",
+"start": 23.215,
+"end": 23.664
+}
+],
+"end": 23.688
+},
+{
+"id": "s10",
+"start": 23.688,
+"words": [
+{
+"word": "Außerdem",
+"start": 23.738,
+"end": 24.112
+},
+{
+"word": "entweicht",
+"start": 24.187,
+"end": 24.561
+},
+{
+"word": "Feuchtigkeit,",
+"start": 24.636,
+"end": 25.458
+},
+{
+"word": "und",
+"start": 25.533,
+"end": 25.607
+},
+{
+"word": "das",
+"start": 25.682,
+"end": 25.757
+},
+{
+"word": "Fenster",
+"start": 25.832,
+"end": 26.131
+},
+{
+"word": "beschlägt",
+"start": 26.243,
+"end": 26.579
+},
+{
+"word": "weniger.",
+"start": 26.692,
+"end": 27.215
+}
+],
+"end": 27.352
+},
+{
+"id": "s11",
+"start": 27.352,
+"words": [
+{
+"word": "Nur",
+"start": 27.402,
+"end": 27.626
+},
+{
+"word": "gegen",
+"start": 27.664,
+"end": 27.85
+},
+{
+"word": "den",
+"start": 27.925,
+"end": 28.0
+},
+{
+"word": "Stirnabdruck",
+"start": 28.075,
+"end": 28.748
+},
+{
+"word": "deines",
+"start": 28.785,
+"end": 29.047
+},
+{
+"word": "Vorgängers",
+"start": 29.121,
+"end": 29.794
+},
+{
+"word": "hilft",
+"start": 29.869,
+"end": 30.019
+},
+{
+"word": "das",
+"start": 30.093,
+"end": 30.243
+},
+{
+"word": "Loch",
+"start": 30.318,
+"end": 30.467
+},
+{
+"word": "nicht.",
+"start": 30.542,
+"end": 31.14
+}
+],
+"end": 31.59
+}
+]
+}

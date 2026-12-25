@@ -1,0 +1,303 @@
+{
+ "slug": "loch-im-flugzeugfenster",
+ "title": "Warum hat das Flugzeugfenster ein Loch?",
+ "question": "Wozu ist das winzige Loch im Flugzeugfenster gut?",
+ "description": "Das Loch in der mittleren Scheibe gleicht den Druck aus. So trägt im Flug nur die äußere Scheibe die Last, und die mittlere bleibt als Reserve.",
+ "hashtags": [
+  "#flugzeug",
+  "#fliegen",
+  "#wissen",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "flugzeug",
+  "flugzeugfenster",
+  "loch im flugzeugfenster",
+  "kabinendruck",
+  "fliegen",
+  "luftfahrt",
+  "technik erklärt",
+  "3d animation",
+  "warum",
+  "fakten"
+ ],
+ "first_comment": "Fenster oder Gang: Wo sitzt du und warum?",
+ "cover_text": "Loch im Fenster",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why Airplane Windows Have Tiny Holes (EXPLAINED)",
+   "views": 27889590,
+   "url": "https://www.youtube.com/watch?v=a7_aQ8KqbVQ"
+  },
+  {
+   "title": "Why Airplane Windows Have Tiny Holes",
+   "views": 1198327,
+   "url": "https://www.youtube.com/watch?v=dYpxQRhrzMg"
+  },
+  {
+   "title": "Why Every Plane Window Has a Tiny Hole",
+   "views": 722232,
+   "url": "https://www.youtube.com/watch?v=fgQ4Kn2mfuY"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Übliche Kabinenfenster haben eine äußere, eine mittlere und eine innere Scheibe; normalerweise trägt die äußere die gesamte Drucklast.",
+   "url": "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371",
+   "zitat": "Under normal conditions, the outer pane bears all of the stress of cabin pressurization."
+  },
+  {
+   "aussage": "Die mittlere Scheibe ist Reserve, falls die äußere bricht.",
+   "url": "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371",
+   "zitat": "designed to hold the cabin pressure in the event that the outer [pane] is fractured"
+  },
+  {
+   "aussage": "Patentbeleg: Das Atemloch entlastet die innere der beiden tragenden Scheiben, im Schadensfall übernimmt sie die Last.",
+   "url": "https://patents.google.com/patent/EP0287692A1",
+   "zitat": "load is transferred to inner fail-safe pane 12"
+  },
+  {
+   "aussage": "Das Loch sitzt in der mittleren Scheibe und gleicht den Druck zwischen Kabine und Luftspalt aus (Auskunft des Fensterherstellers GKN Aerospace).",
+   "url": "https://slate.com/human-interest/2015/05/whats-that-thing-why-are-there-holes-in-airplane-windows.html",
+   "zitat": "Marlowe Moncur, GKN Aerospace: Das Loch lässt den Druck ausgleichen, sodass der Kabinendruck nur auf die äußere Scheibe wirkt (sinngemäß)"
+  },
+  {
+   "aussage": "Die innerste Scheibe trägt keinen Druck und schützt die mittlere vor Kratzern.",
+   "url": "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes",
+   "zitat": "By helping prevent crazing, cracks, scratches, and chips, the innermost pane helps maintain the structural integrity of the middle pane."
+  },
+  {
+   "aussage": "Durch das Loch kann auch Feuchtigkeit aus dem Spalt entweichen, das verringert Beschlag. Ganz verhindert wird er nicht: Patent US7267302B2 beschreibt, dass durch das Loch auch feuchte Luft hineingelangen kann.",
+   "url": "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes",
+   "zitat": "These holes also aid in preventing condensation or fog from forming between the panes"
+  },
+  {
+   "aussage": "Im Reiseflug ist der Druck in der Kabine deutlich höher als draußen, typisch um acht Pfund pro Quadratzoll (rund 0,55 bar).",
+   "url": "https://www.smithsonianmag.com/air-space-magazine/how-things-work-cabin-pressure-2870604/",
+   "zitat": "a typical figure is eight pounds per square inch"
+  },
+  {
+   "aussage": "Zweite Bestätigung: Loch unten in der mittleren Scheibe, die innere ist nicht tragend; das Loch lässt Feuchtigkeit aus dem Spalt.",
+   "url": "https://fortune.com/2015/06/01/airplane-window-holes/",
+   "zitat": "It releases moisture from the gap [...] allowing the window to remain mostly fog-free (Suchauszug mehrerer Treffer, Zuordnung nicht am Original geprüft)"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du lehnst die Stirn ans Flugzeugfenster, und da ist ein Loch.",
+   "ort": "flugzeugkabine am fensterplatz",
+   "bild": "Karim im Fenstersitz, Stirn an der Scheibe, draußen Wolken und tiefblauer Himmel. Das Fenster ist schräg zu sehen (Dreiviertelansicht, nicht von der Kante). Groß im Vordergrund unten im Fenster, eine Scheibe weiter hinten (mittlere), ein winziges Loch mit deutlichem weißem Eiskranz.",
+   "bewegung": "Auf 'lehnst' tippt die Stirn an die Scheibe, auf 'Loch' schielt er nach unten auf das Loch und reißt die Augen auf. Wolken ziehen vorbei.",
+   "kamera": "Nah, Dreiviertelansicht aus der Kabine, Gesicht und Loch zugleich im Bild, auf 'Loch' schneller Schub auf das Loch",
+   "sfx": [
+    {
+     "name": "dumpf_weich",
+     "wort": 3,
+     "sekunden": 0.4,
+     "prompt": "soft dull bump of a forehead against plastic window"
+    },
+    {
+     "name": "flugzeug_kabine",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "airplane cabin interior hum at cruise, steady soft jet noise"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Draußen ist die Luft dünn, drinnen drückt sie kräftig nach außen.",
+   "ort": "studio",
+   "bild": "Rumpfwand mit Fenster von der Seite aufgeschnitten, links Kabine, rechts draußen. Drinnen viele hellblaue Luftkugeln dicht an dicht, draußen nur wenige.",
+   "bewegung": "Auf 'dünn' treiben draußen drei Kugeln vorbei, auf 'drückt' prasseln die Kugeln innen nach rechts, breite weiße Pfeile wachsen zur Außenseite.",
+   "kamera": "Halbtotale seitlich, langsame Fahrt von draußen nach drinnen",
+   "sfx": [
+    {
+     "name": "luftstrahl_fein",
+     "wort": 0,
+     "sekunden": 1.2,
+     "prompt": "thin high altitude wind whistle"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 6,
+     "sekunden": 1.2,
+     "prompt": "deep air pressure build up, low swelling whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Das Fenster hat meist drei Scheiben.",
+   "ort": "studio",
+   "bild": "Fenster freigestellt, schräg von vorn: abgerundete Öffnung mit weißem Rahmen, dahinter drei klare Scheiben.",
+   "bewegung": "Auf 'drei' fahren die Scheiben nacheinander auseinander: dünne innere, mittlere mit Loch, dicke äußere. Kanten leuchten gelb, grün, blau.",
+   "kamera": "Schräg, halbe Umrundung von vorn zur Seite",
+   "sfx": [
+    {
+     "name": "ping_glas",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "three acrylic panes sliding apart, three soft glassy clicks"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Die innere hält vor allem Kratzer ab.",
+   "ort": "studio",
+   "bild": "Dünne innere Scheibe groß, dahinter versetzt die mittlere. Ein Schlüssel kommt von links.",
+   "bewegung": "Auf 'Kratzer' zieht der Schlüssel einen feinen weißen Strich über die innere Scheibe, die mittlere dahinter bleibt blank.",
+   "kamera": "Nah von der Seite, Kamera folgt der Schlüsselspitze",
+   "sfx": [
+    {
+     "name": "kratzen",
+     "wort": 5,
+     "sekunden": 0.7,
+     "prompt": "metal key scratching across plastic, short squeaky scrape"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Das Loch sitzt in der mittleren.",
+   "ort": "studio",
+   "bild": "Mittlere Scheibe im Längsschnitt genau durch das Loch: glatter Kanal am unteren Fensterrand, für das Makro stark vergrößert.",
+   "bewegung": "Die innere Scheibe klappt weg, auf 'mittleren' läuft ein grüner Leuchtring um das Loch.",
+   "kamera": "Schnelle Fahrt von der ganzen Scheibe bis dicht vor das Loch",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "quick camera whoosh ending in a soft glassy ping"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Hier strömt Luft hin und her,",
+   "ort": "studio",
+   "bild": "Schnittbild: links Kabine, dann mittlere Scheibe mit Loch, dann schmaler Luftspalt, rechts dicke äußere Scheibe. Hellblaue Luftkugeln auf beiden Seiten des Lochs.",
+   "bewegung": "Auf 'hin' zieht ein Kugelstrom durch das Loch vom Spalt zur Kabine (wie im Steigflug), auf 'her' in die Gegenrichtung (wie im Sinkflug).",
+   "kamera": "Makro im Luftspalt, Kamera schwenkt mit dem Strom",
+   "sfx": [
+    {
+     "name": "luftstrahl_fein",
+     "wort": 2,
+     "sekunden": 1.4,
+     "prompt": "tiny air jet hissing through a small hole, back and forth"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "bis auf beiden Seiten derselbe Druck herrscht.",
+   "ort": "studio",
+   "bild": "Dasselbe Schnittbild etwas weiter: links und rechts der mittleren Scheibe gleich viele Kugeln, zwei gleich lange weiße Pfeile drücken von beiden Seiten auf sie.",
+   "bewegung": "Die Kugeln verteilen sich, auf 'derselbe' wachsen die Pfeile auf gleiche Länge, die leicht gebogene mittlere Scheibe wird gerade.",
+   "kamera": "Halbnah, ruhige kleine Rückfahrt",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 4,
+     "sekunden": 0.9,
+     "prompt": "air pressure settling, soft descending whoosh and gentle pop"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "So trägt die äußere Scheibe die ganze Last.",
+   "ort": "studio",
+   "bild": "Schnittbild auf die dicke äußere Scheibe: links dichte Luftkugeln, rechts fast leerer dunkelblauer Himmel. Kanten blau.",
+   "bewegung": "Auf 'Last' drücken breite Pfeile von links, die äußere Scheibe wölbt sich sichtbar nach rechts außen (übertrieben) und hält. Mittlere bleibt gerade.",
+   "kamera": "Nah, langsame Fahrt an der Scheibe entlang",
+   "sfx": [
+    {
+     "name": "spannung_knarren",
+     "wort": 7,
+     "sekunden": 1.2,
+     "prompt": "thick acrylic pane creaking under heavy pressure, deep strain"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Bricht sie, springt die mittlere ein.",
+   "ort": "studio",
+   "bild": "Schnittbild von schräg außen: äußere Scheibe vorn, mittlere dahinter.",
+   "bewegung": "Auf 'Bricht' laufen Risse sternförmig durch die äußere und Stücke fliegen nach außen weg, auf 'springt' wölbt sich die mittlere leicht nach außen und hält, durch das Loch zischt ein dünner Luftfaden.",
+   "kamera": "Halbnah von außen, Ruck beim Bruch, danach Ruhe",
+   "sfx": [
+    {
+     "name": "glas_platzt",
+     "wort": 0,
+     "sekunden": 0.9,
+     "prompt": "thick acrylic pane cracking and breaking apart, sharp snap"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "firm thud of a pane taking load, thin air hiss"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Außerdem entweicht Feuchtigkeit, und das Fenster beschlägt weniger.",
+   "ort": "studio",
+   "bild": "Blick durch das Fenster: Nebelschleier und kleine Tropfen im Spalt, unten das Loch in der mittleren Scheibe.",
+   "bewegung": "Auf 'entweicht' ziehen Schleier und Tröpfchen zum Loch und zur Kabine hin ab, auf 'weniger' ist die Sicht fast klar. Um das Loch bleibt ein kleiner Eiskranz stehen.",
+   "kamera": "Nah frontal, langsamer Schub",
+   "sfx": [
+    {
+     "name": "luftstrahl_fein",
+     "wort": 1,
+     "sekunden": 1.5,
+     "prompt": "soft moist vapor being drawn through a tiny hole, gentle airy suction"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Nur gegen den Stirnabdruck deines Vorgängers hilft das Loch nicht.",
+   "ort": "flugzeugkabine am fensterplatz",
+   "bild": "Fensterplatz und Blickwinkel wie in Einstellung eins, auf der inneren Scheibe ein fettig glänzender ovaler Stirnabdruck, Karim direkt davor, das Loch mit Eiskranz unten im Bild.",
+   "bewegung": "Auf 'Stirnabdruck' fällt Licht auf den Fleck, Karim verzieht angeekelt das Gesicht. Auf 'nicht' zuckt er mit den Schultern und neigt die Stirn wieder zur Scheibe: Anfangshaltung von Einstellung eins.",
+   "kamera": "Nah, Dreiviertelansicht wie der Anfang von Einstellung eins, nahtlose Schleife",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "comic greasy squeak on a window"
+    },
+    {
+     "name": "flugzeug_kabine",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "airplane cabin interior hum at cruise, steady soft jet noise"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Maße ohne Quellenhinweis sind übliche Baumaße für das Modell und werden im Film nicht behauptet.",
+  "Kabinenfenster: Sichtöffnung 23 cm breit, 33 cm hoch, Eckradius 9 cm, weißer Innenrahmen, Dichtung aus dunklem Gummi",
+  "Reihenfolge von der Kabine nach außen: innere Scheibe (3 mm, lose, ohne Drucklast), etwa 20 mm Abstand, mittlere Scheibe (6 mm, mit Loch), Luftspalt 7 mm, äußere Scheibe (10 mm). Alles klares Acryl, Kanten für den Schnitt gelb, grün, blau eingefärbt",
+  "Loch: etwa 1 mm Durchmesser, 25 mm über dem unteren Rand, NUR in der mittleren Scheibe; für Makros die Scheibe als eigenes Modell mit Loch im Verhältnis 1:3 zur Scheibendicke",
+  "Rumpfwand als Schnitt: Außenhaut 2 mm Alu, zwei Spante, Dämmung 80 mm, Innenverkleidung; links Kabine, rechts draußen",
+  "Luftkugeln: Partikel 6 mm, hellblau, Dichte innen zu außen etwa 3 zu 1; Druckpfeile weiß, 40 mm breit, Länge animierbar. Der Druck zeigt immer von der Kabine nach außen",
+  "Bruchvariante der äußeren Scheibe: 25 bis 30 vorgeschnittene Stücke, fliegen nur nach außen; mittlere Scheibe mit Formschlüssel für 3 mm Wölbung nach außen",
+  "Tropfen und Nebelschleier im Spalt, Eiskranz aus kleinen Nadeln um das Loch (Durchmesser 30 mm)",
+  "Schlüssel (60 mm), fettiger Stirnabdruck als Rauheitsmaske auf der inneren Scheibe (70 x 50 mm)",
+  "Fensterplatz: ein Sitz (45 cm breit), Wandverkleidung mit zwei Fenstern, Wolkenebene draußen; ohne Schriftzüge",
+  "Karim (Einstellung 1 und 11)"
+ ],
+ "gegenpruefung": "Direktes Öffnen der Seiten war gesperrt; gegengeprüft mit einer zweiten, unabhängigen Websuche. Drei Scheiben, Loch in der mittleren, äußere trägt, mittlere als Reserve und weniger Beschlag bestätigt. Einzelne Seiten verlegen das Loch in die innere Scheibe; Hersteller und Mehrheit nennen die mittlere."
+}

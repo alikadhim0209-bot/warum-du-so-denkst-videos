@@ -1,0 +1,320 @@
+{
+ "slug": "schluessel-schloss",
+ "title": "Warum nur dein Schlüssel deine Tür öffnet",
+ "question": "Woran erkennt ein Türschloss den richtigen Schlüssel?",
+ "description": "Im Schließzylinder sitzen kleine Stiftpaare auf Federn. Im Schnitt siehst du, warum der falsche Schlüssel klemmt und beim richtigen alles auf einer Linie liegt.",
+ "hashtags": [
+  "#Schloss",
+  "#Schlüssel",
+  "#Technik",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "wie funktioniert ein schloss",
+  "schließzylinder",
+  "profilzylinder",
+  "schlüssel",
+  "stiftzylinder",
+  "technik erklärt",
+  "3d animation",
+  "türschloss innen"
+ ],
+ "first_comment": "Wie viele Schlüssel hängen an deinem Bund, und bei wie vielen weißt du nicht mehr, wofür sie sind?",
+ "cover_text": "Falscher Schlüssel",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Understand how a lock opens in 3D animation #facts",
+   "views": 19622789,
+   "url": "https://www.youtube.com/watch?v=QbrUERkvEKI"
+  },
+  {
+   "title": "How does a Pin Tumbler Lock work?",
+   "views": 5119475,
+   "url": "https://www.youtube.com/watch?v=smIdInCQ-kU"
+  },
+  {
+   "title": "Pin tumbler lock mechanism",
+   "views": 1209068,
+   "url": "https://www.youtube.com/watch?v=lSJnI7c4iiM"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Ein Schließzylinder besteht aus Gehäuse und drehbarem Kern.",
+   "url": "https://www.baunetzwissen.de/beschlaege/fachwissen/zubehoer/schliesszylinder-1500805",
+   "zitat": "Er besteht meist aus einem Gehäuse und einem drehbaren Zylinderkern"
+  },
+  {
+   "aussage": "Jede Zuhaltung ist ein Paar aus Kernstift und Gehäusestift mit einer Stiftfeder und gibt den Kern nur beim passenden Schlüssel frei.",
+   "url": "https://www.baunetzwissen.de/glossar/s/stiftzuhaltung-50311",
+   "zitat": "sinngemäß: Eine Stiftzuhaltung besteht aus Kernstift, Gehäusestift und Stiftfeder; der Kern wird frei, wenn die Trennfläche zwischen beiden Stiften am Außenmantel des Kerns liegt."
+  },
+  {
+   "aussage": "Die Einschnitte heben Stifte verschiedener Länge an oder drücken sie herunter, bis die Trennebene frei ist; dann dreht der Kern und der Riegel bewegt sich.",
+   "url": "https://www.baunetzwissen.de/beschlaege/fachwissen/zubehoer/schliesszylinder-1500805",
+   "zitat": "sinngemäß: Die Schlüsseleinschnitte heben Stifte unterschiedlicher Anzahl und Länge an oder drücken sie herunter, sodass die Trennebene zwischen Kern und Gehäuse freigegeben wird."
+  },
+  {
+   "aussage": "Bei Profilzylindern, wie sie in deutschen Türen sitzen, liegen die Federn unten und drücken die Stifte nach oben; der Schlüssel drückt sie also nach unten.",
+   "url": "https://www.locksmithledger.com/locks/article/10229433/servicing-a-profile-cylinder",
+   "zitat": "Profile cylinders are normally installed upside down with the springs pushing up on the pin tumblers."
+  },
+  {
+   "aussage": "Stehen die Stifte falsch, liegen sie quer über der Trennstelle und der Kern dreht nicht.",
+   "url": "https://home.howstuffworks.com/home-improvement/household-safety/lock-picking1.htm",
+   "zitat": "sinngemäß: Nur wenn die Trennstelle jedes Stiftpaars genau an der Scherlinie zwischen Kern und Gehäuse liegt, ist der Kern frei."
+  },
+  {
+   "aussage": "Sechs Stifte erlauben Zehntausende verschiedene Schlüssel (dieser Hersteller nennt über vierzigtausend).",
+   "url": "https://www.assaabloy.com/ng/en/solutions/products/locking-solutions/cylinders",
+   "zitat": "a six pin cylinder, which has over 40,000 key combinations"
+  },
+  {
+   "aussage": "Profilzylinder in Türen gibt es häufig mit sechs Stiften je Seite.",
+   "url": "https://www.assaabloy.com/ph/en/solutions/products/mechanical-hardware/euro-profile-cylinder",
+   "zitat": "6 pins"
+  },
+  {
+   "aussage": "Andere sechsstiftige Bauart: deutlich mehr Möglichkeiten; darum im Text nur die Größenordnung.",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7337639",
+   "zitat": "sinngemäß: Sechs Stifte bei gleicher Abstufung ergeben 262.144 Kombinationen (Zuordnung zu genau diesem Patent nicht sicher)."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du steckst den Schlüssel ins Schloss, drehst, und nichts passiert.",
+   "ort": "schlichte helle Wohnungstür, von außen",
+   "bild": "Makro auf den Messingzylinder in einem runden Türschild, Umriss oben rund, unten schmaler Steg. Eine Hand hält einen silbernen Schlüssel, Zacken zeigen nach unten.",
+   "bewegung": "Schlüssel gleitet auf 'steckst' hinein. Auf 'drehst' ruckelt die Hand zweimal um wenige Grad hin und her, der Kern steht fest.",
+   "kamera": "Sehr nah, schräg von vorn, leichte Fahrt auf den Zylinder zu.",
+   "sfx": [
+    {
+     "name": "schluessel_rein",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "metal key sliding into a door lock with small clicks"
+    },
+    {
+     "name": "ruetteln",
+     "wort": 6,
+     "sekunden": 0.6,
+     "prompt": "stuck lock rattling twice, key jammed"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Er passt rein, ist aber der falsche.",
+   "ort": "schlichte helle Wohnungstür, von außen",
+   "bild": "Karim steht vor der Tür, eine Hand am Schlüssel, in der anderen baumeln sieben weitere fast gleiche Schlüssel am Ring.",
+   "bewegung": "Er schaut auf den Schlüssel, dann auf den Bund, auf 'falsche' zieht er die Augenbrauen hoch und den Mund schief.",
+   "kamera": "Halbnah, langsamer Schub aufs Gesicht.",
+   "sfx": [
+    {
+     "name": "schluessel",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "bunch of keys jingling lightly"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Innen steckt ein drehbarer Kern.",
+   "ort": "studio",
+   "bild": "Zylinder frei im Raum, eine Seite von der Mitte bis zur Außenseite: Gehäuse aus Messing, darin der runde Kern in hellerem Gold mit Schlüsselkanal.",
+   "bewegung": "Auf 'Innen' gleitet die vordere Gehäusehälfte zur Seite weg, auf 'drehbarer' leuchtet der Kern auf und deutet mit einem Pfeilring die Drehung an, ohne sich zu drehen.",
+   "kamera": "Halbe Umrundung von vorn zur Seite.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.7,
+     "prompt": "precise metallic slide open, mechanical"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Sechs Stiftpaare halten ihn fest, jedes auf einer Feder.",
+   "ort": "studio",
+   "bild": "Längsschnitt senkrecht durch die Mitte, ohne Schlüssel. In sechs Bohrungen von oben nach unten: kurzer Messingstift mit Spitze, Stahlstift, Feder, Stopfen. Die Stahlstifte ragen von unten in den Kern hinein.",
+   "bewegung": "Die sechs Paare leuchten von links nach rechts nacheinander auf, auf 'Feder' wippen alle Federn kurz.",
+   "kamera": "Seitlich, Fahrt an den sechs Paaren entlang.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "six quick tiny metal clicks in a row"
+    },
+    {
+     "name": "boing",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "small metal springs boinging softly"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Die oberen Stifte sind verschieden lang.",
+   "ort": "studio",
+   "bild": "Makro: die sechs Messingstifte schweben vor dem Schnitt, Unterkanten auf einer Linie, Längen 3,0 / 4,5 / 2,5 / 4,0 / 5,0 / 3,5 mm, Spitzen oben.",
+   "bewegung": "Die Stifte ziehen sich gemeinsam nach vorn aus dem Kern heraus, auf 'verschieden' läuft eine Leuchtkante über ihre ungleich hohen Spitzen.",
+   "kamera": "Frontal, langsame Seitwärtsfahrt.",
+   "sfx": [
+    {
+     "name": "loeffel_ab",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "small brass pins lifting out with soft metallic ting"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Beim falschen Schlüssel ragen Stifte über den Rand, der Kern klemmt.",
+   "ort": "studio",
+   "bild": "Gleicher Längsschnitt, roter Schlüssel im Kanal, Zacken nach unten. Unterkante des Kerns als dünne helle Linie. Von links: bei Paar eins, vier und sechs ragt der Stahlstift einen Millimeter nach oben in den Kern, bei zwei und fünf der Messingstift anderthalb Millimeter nach unten ins Gehäuse, Paar drei liegt zufällig richtig.",
+   "bewegung": "Schlüssel schiebt sich von links hinein, die Stifte hüpfen über die Zacken und bleiben ungleich stehen. Auf 'Rand' werden die fünf blockierten Trennstellen rot. Auf 'klemmt' ruckt der Kern um zwei Grad und schlägt an.",
+   "kamera": "Seitlich nah, auf 'klemmt' kurzer Kamerastoß.",
+   "sfx": [
+    {
+     "name": "schluessel_rein",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "key teeth ratcheting over spring loaded pins"
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 10,
+     "sekunden": 0.5,
+     "prompt": "dull metal clunk, blocked mechanism"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Beim richtigen drückt jede Kerbe ihr Paar genau so tief,",
+   "ort": "studio",
+   "bild": "Gleicher Schnitt, grüner Schlüssel. Makro auf die Paare drei bis fünf: Spitzen der Messingstifte sitzen in den Kerben, Federn darunter zusammengedrückt.",
+   "bewegung": "Schlüssel gleitet hinein, die Stifte wippen auf und ab, auf 'genau' rasten alle ein und kommen zur Ruhe.",
+   "kamera": "Makro von der Seite, fährt mit dem Schlüssel nach rechts mit.",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 7,
+     "sekunden": 0.6,
+     "prompt": "satisfying series of crisp clicks settling in place"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "dass alle Trennstellen am Rand liegen.",
+   "ort": "studio",
+   "bild": "Ganzer Längsschnitt. Die sechs Trennstellen zwischen Messing und Stahl liegen genau auf der Unterkante des Kerns.",
+   "bewegung": "Auf 'alle' läuft ein grünes Licht von links nach rechts über die gerade Linie, jede Trennstelle blinkt.",
+   "kamera": "Zug zurück, bis alle sechs Paare im Bild sind.",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "clean rising chime sweeping left to right"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Jetzt dreht sich der Kern,",
+   "ort": "studio",
+   "bild": "Querschnitt durch ein Stiftpaar, Blick entlang der Schlüsselachse: runder Kern im Gehäuse, der Steg nach unten mit Stahlstift und Feder.",
+   "bewegung": "Auf 'dreht' dreht sich der Kern mit Schlüssel und Messingstift um neunzig Grad. Der Stahlstift bleibt unten im Gehäuse und liegt am Rand des Kerns an.",
+   "kamera": "Frontal auf den Querschnitt, leichter Schub nach vorn.",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "smooth lock core rotation, oiled metal"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "und der Riegel gleitet zurück.",
+   "ort": "studio",
+   "bild": "Türkante mit Einsteckschloss, Schlosskasten seitlich offen. In der Mitte der Zylinder mit dem Schließbart, darüber der stählerne Riegel, der zwanzig Millimeter aus der Tür in ein Schließblech ragt.",
+   "bewegung": "Der Schließbart läuft im Kreis, greift oben in die Aussparung am Riegel und schiebt ihn auf 'gleitet' in die Tür zurück. Die Tür bewegt sich danach einen Spalt.",
+   "kamera": "Seitlich, die Kamera folgt dem Riegel in den Schlosskasten.",
+   "sfx": [
+    {
+     "name": "riegel",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "heavy door bolt sliding back and stopping with a solid clack"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Sechs Paare reichen für Zehntausende verschiedene Schlüssel.",
+   "ort": "studio",
+   "bild": "Schlüssel in langen Reihen auf hellblauem Boden bis zum Horizont, jeder mit anderen Zacken, einer davon grün.",
+   "bewegung": "Auf 'Zehntausende' klappen die Reihen von vorn nach hinten hoch wie Dominosteine rückwärts.",
+   "kamera": "Startet am grünen Schlüssel, steigt auf und fährt zurück, bis die Reihen das Bild füllen.",
+   "sfx": [
+    {
+     "name": "schluessel_regen",
+     "wort": 4,
+     "sekunden": 1.4,
+     "prompt": "wave of thousands of small metal keys jingling, growing"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Von deinen acht erwischst du immer zuerst den falschen.",
+   "ort": "schlichte helle Wohnungstür, von außen",
+   "bild": "Karim vor derselben Tür, der Bund mit acht fast gleichen Schlüsseln in der Hand. Danach Schnittbild wie Einstellung eins: ein silberner Schlüssel vor dem Zylinder.",
+   "bewegung": "Er blättert durch den Bund, greift auf 'erwischst' voller Überzeugung einen Schlüssel, nickt und führt ihn auf 'falschen' zum Schloss. Letztes Bild: Schlüsselspitze kurz vor dem Kanal, dort setzt Einstellung eins an.",
+   "kamera": "Halbnah, dann Schub zum Zylinder in den Ausschnitt von Einstellung eins.",
+   "sfx": [
+    {
+     "name": "schluessel",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "flipping through keys on a ring, one key picked"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Profilzylinder in deutscher Einbaulage, Maße für das Modell (übliche Bauform, vom Bauenden nicht als Normmaß zeigen): Umriss gesamt 33 mm hoch, oben runder Teil 17 mm Durchmesser, Steg nach unten 10 mm breit mit runder Unterkante, je Seite 30 mm lang, dazwischen etwa 10 mm Aussparung für den Schließbart. Gehäuse in zwei Hälften für die Schnitte längs, dazu eine Scheibe von 4 mm für den Querschnitt.",
+  "Kern: Durchmesser 13 mm, Länge 30 mm, in der Mitte des runden Teils, senkrechter Schlüsselkanal mit einfacher Profilrille, sechs Bohrungen 3 mm nach unten, Abstand 3,8 mm, erste Bohrung 5,5 mm hinter der Stirnseite. Nullpunkt der folgenden Höhen ist die Kernachse, die Unterkante des Kerns liegt bei minus 6,5 mm.",
+  "Sechs Kernstifte aus Messing, 2,9 mm dick, Spitze oben, Längen 3,0 / 4,5 / 2,5 / 4,0 / 5,0 / 3,5 mm (vom Schlüsselkopf aus gezählt).",
+  "Sechs Gehäusestifte aus Stahl, 2,9 mm dick, 5 mm lang, flach; darunter sechs Federn (Schraubenkurve, 2,6 mm dick, bei richtigem Schlüssel 10,5 mm lang) und sechs Stopfen 2,5 mm. Reihenfolge von oben: Schlüssel, Kernstift, Gehäusestift, Feder, Stopfen. Die Federn drücken nach oben, der Schlüssel drückt nach unten.",
+  "Schlüssel richtig: Klinge 8,5 mm hoch (von plus 4 bis minus 4,5 mm), 2,2 mm dick, etwa 32 mm lang, Kerben an der Unterkante, Tiefen 1,0 / 2,5 / 0,5 / 2,0 / 3,0 / 1,5 mm. Regel: Unterkante des Kernstifts = minus 4,5 plus Kerbtiefe minus Stiftlänge; beim richtigen Schlüssel ergibt das sechsmal minus 6,5.",
+  "Schlüssel falsch, gleiche Klinge, Kerbtiefen 2,0 / 1,0 / 0,5 / 3,0 / 1,5 / 2,5 mm. Trennstellen gegenüber dem Kernrand: plus 1,0 / minus 1,5 / 0 / plus 1,0 / minus 1,5 / plus 1,0 mm. Plus heißt Stahlstift ragt in den Kern, minus heißt Messingstift ragt ins Gehäuse.",
+  "Ohne Schlüssel drücken die Federn alle Paare nach oben, bis die Spitzen der Kernstifte bei minus 0,5 mm am Ende der Bohrung anstehen; dann ragen alle sechs Stahlstifte 1,0 bis 3,5 mm in den Kern.",
+  "Schließbart: Ring um die Achse mit einer Nase, Außenradius 15 mm, 9 mm breit, dreht mit dem Kern.",
+  "Schlosskasten 165 x 90 x 15 mm mit einer offenen Seite, Riegel 20 x 14 mm im Querschnitt über dem Zylinder, Aussparung unten für den Schließbart, Weg 20 mm. Oben am Kreis bewegt sich die Nase vom Schließblech weg, damit der Riegel nach innen läuft. Schließblech und Türkante 40 mm dick dazu.",
+  "Schlichte weiße Tür mit rundem Schild und Zarge, Schlüsselring 30 mm mit acht Schlüsseln, Schlüsselfeld aus Instanzen mit sechs bis zehn Klingenvarianten.",
+  "Figur: karim (zwei Einstellungen) und eine einzelne Hand für Einstellung eins."
+ ],
+ "offene_punkte": [
+  "Zitate stammen aus Suchauszügen der jeweiligen Seite (WebFetch war im Netz der Sitzung gesperrt); mit 'sinngemäß' markierte sind Zusammenfassungen, keine wörtlichen Zitate.",
+  "Einbaulage: Viele englische Animationen zeigen Stifte und Federn oben. In deutschen Türen sitzen sie unten, die Kerben zeigen nach unten und der Schlüssel drückt die Stifte herunter statt sie zu heben. Bitte nicht drehen.",
+  "'Zehntausende' ist bewusst nur eine Größenordnung: Hersteller und Patente nennen für sechs Stifte zwischen gut vierzigtausend und über zweihunderttausend. 'Nur dein Schlüssel' ist deshalb sehr wahrscheinlich, nicht absolut. Den Hersteller nicht im Bild oder Text nennen.",
+  "Die Maße von Stiften, Kern und Kerben sind stimmig gewählte Modellmaße in üblicher Größe und nicht einzeln belegt; keine Maßzahlen ins Bild schreiben.",
+  "Die Farben Rot und Grün für falschen und richtigen Schlüssel gelten nur im Studio; in Einstellung eins und zwölf ist der Schlüssel silbern.",
+  "Viele Schlösser brauchen zwei Umdrehungen; gezeigt wird eine vereinfachte Umdrehung.",
+  "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft.",
+  "Es gibt auch Zylinder mit fünf oder mehr als sechs Stiftpaaren; gezeigt wird die verbreitete Bauart mit sechs."
+ ]
+}

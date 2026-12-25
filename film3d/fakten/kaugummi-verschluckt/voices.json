@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "lachst,",
+    "start": 0.24,
+    "end": 0.96
+   },
+   {
+    "text": "und",
+    "start": 1.04,
+    "end": 1.12
+   },
+   {
+    "text": "der",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "Kaugummi",
+    "start": 1.36,
+    "end": 1.92
+   },
+   {
+    "text": "rutscht",
+    "start": 2,
+    "end": 2.24
+   },
+   {
+    "text": "dir",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "in",
+    "start": 2.44,
+    "end": 2.48
+   },
+   {
+    "text": "den",
+    "start": 2.56,
+    "end": 2.64
+   },
+   {
+    "text": "Hals.",
+    "start": 2.72,
+    "end": 3.44
+   },
+   {
+    "text": "Angeblich",
+    "start": 3.56,
+    "end": 4.08
+   },
+   {
+    "text": "bleibt",
+    "start": 4.16,
+    "end": 4.4
+   },
+   {
+    "text": "er",
+    "start": 4.52,
+    "end": 4.64
+   },
+   {
+    "text": "sieben",
+    "start": 4.72,
+    "end": 5.04
+   },
+   {
+    "text": "Jahre",
+    "start": 5.12,
+    "end": 5.44
+   },
+   {
+    "text": "drin.",
+    "start": 5.52,
+    "end": 6.16
+   },
+   {
+    "text": "Die",
+    "start": 6.2,
+    "end": 6.24
+   },
+   {
+    "text": "Speiseröhre",
+    "start": 6.32,
+    "end": 7.04
+   },
+   {
+    "text": "drückt",
+    "start": 7.12,
+    "end": 7.36
+   },
+   {
+    "text": "ihn",
+    "start": 7.44,
+    "end": 7.6
+   },
+   {
+    "text": "in",
+    "start": 7.64,
+    "end": 7.68
+   },
+   {
+    "text": "den",
+    "start": 7.76,
+    "end": 7.84
+   },
+   {
+    "text": "Magen.",
+    "start": 7.92,
+    "end": 8.72
+   },
+   {
+    "text": "Dort",
+    "start": 8.76,
+    "end": 9.04
+   },
+   {
+    "text": "lösen",
+    "start": 9.12,
+    "end": 9.36
+   },
+   {
+    "text": "sich",
+    "start": 9.4,
+    "end": 9.6
+   },
+   {
+    "text": "Zucker",
+    "start": 9.68,
+    "end": 10
+   },
+   {
+    "text": "und",
+    "start": 10.08,
+    "end": 10.16
+   },
+   {
+    "text": "Aroma",
+    "start": 10.24,
+    "end": 10.64
+   },
+   {
+    "text": "heraus.",
+    "start": 10.76,
+    "end": 11.52
+   },
+   {
+    "text": "Übrig",
+    "start": 11.56,
+    "end": 12
+   },
+   {
+    "text": "bleibt",
+    "start": 12.08,
+    "end": 12.24
+   },
+   {
+    "text": "die",
+    "start": 12.32,
+    "end": 12.48
+   },
+   {
+    "text": "zähe",
+    "start": 12.52,
+    "end": 12.8
+   },
+   {
+    "text": "Kaumasse,",
+    "start": 12.88,
+    "end": 13.56
+   },
+   {
+    "text": "die",
+    "start": 13.6,
+    "end": 13.68
+   },
+   {
+    "text": "dein",
+    "start": 13.76,
+    "end": 13.92
+   },
+   {
+    "text": "Körper",
+    "start": 14,
+    "end": 14.32
+   },
+   {
+    "text": "nicht",
+    "start": 14.4,
+    "end": 14.56
+   },
+   {
+    "text": "verdauen",
+    "start": 14.64,
+    "end": 15.04
+   },
+   {
+    "text": "kann.",
+    "start": 15.12,
+    "end": 15.68
+   },
+   {
+    "text": "Festkleben",
+    "start": 15.76,
+    "end": 16.4
+   },
+   {
+    "text": "kann",
+    "start": 16.48,
+    "end": 16.56
+   },
+   {
+    "text": "sie",
+    "start": 16.64,
+    "end": 16.72
+   },
+   {
+    "text": "trotzdem",
+    "start": 16.8,
+    "end": 17.28
+   },
+   {
+    "text": "nicht:",
+    "start": 17.36,
+    "end": 17.76
+   },
+   {
+    "text": "Die",
+    "start": 17.84,
+    "end": 17.92
+   },
+   {
+    "text": "Magenwand",
+    "start": 17.96,
+    "end": 18.48
+   },
+   {
+    "text": "ist",
+    "start": 18.56,
+    "end": 18.72
+   },
+   {
+    "text": "zu",
+    "start": 18.8,
+    "end": 18.88
+   },
+   {
+    "text": "glitschig.",
+    "start": 18.92,
+    "end": 19.76
+   },
+   {
+    "text": "Muskeln",
+    "start": 19.8,
+    "end": 20.32
+   },
+   {
+    "text": "schieben",
+    "start": 20.36,
+    "end": 20.64
+   },
+   {
+    "text": "sie",
+    "start": 20.72,
+    "end": 20.8
+   },
+   {
+    "text": "in",
+    "start": 20.84,
+    "end": 20.88
+   },
+   {
+    "text": "den",
+    "start": 20.96,
+    "end": 21.04
+   },
+   {
+    "text": "Dünndarm,",
+    "start": 21.12,
+    "end": 21.92
+   },
+   {
+    "text": "durch",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "meterlange",
+    "start": 22.24,
+    "end": 22.8
+   },
+   {
+    "text": "Schlingen",
+    "start": 22.88,
+    "end": 23.28
+   },
+   {
+    "text": "bis",
+    "start": 23.36,
+    "end": 23.6
+   },
+   {
+    "text": "in",
+    "start": 23.64,
+    "end": 23.68
+   },
+   {
+    "text": "den",
+    "start": 23.76,
+    "end": 23.84
+   },
+   {
+    "text": "Dickdarm.",
+    "start": 23.92,
+    "end": 24.8
+   },
+   {
+    "text": "Nach",
+    "start": 24.88,
+    "end": 24.96
+   },
+   {
+    "text": "wenigen",
+    "start": 25.04,
+    "end": 25.36
+   },
+   {
+    "text": "Tagen",
+    "start": 25.48,
+    "end": 25.76
+   },
+   {
+    "text": "ist",
+    "start": 25.84,
+    "end": 25.92
+   },
+   {
+    "text": "sie",
+    "start": 26,
+    "end": 26.08
+   },
+   {
+    "text": "meist",
+    "start": 26.12,
+    "end": 26.32
+   },
+   {
+    "text": "draußen.",
+    "start": 26.4,
+    "end": 27.2
+   },
+   {
+    "text": "Wer",
+    "start": 27.32,
+    "end": 27.44
+   },
+   {
+    "text": "ständig",
+    "start": 27.6,
+    "end": 27.92
+   },
+   {
+    "text": "Kaugummis",
+    "start": 28,
+    "end": 28.48
+   },
+   {
+    "text": "schluckt,",
+    "start": 28.52,
+    "end": 28.92
+   },
+   {
+    "text": "riskiert",
+    "start": 28.96,
+    "end": 29.44
+   },
+   {
+    "text": "allerdings",
+    "start": 29.56,
+    "end": 29.92
+   },
+   {
+    "text": "einen",
+    "start": 30,
+    "end": 30.16
+   },
+   {
+    "text": "Klumpen",
+    "start": 30.24,
+    "end": 30.64
+   },
+   {
+    "text": "im",
+    "start": 30.72,
+    "end": 30.8
+   },
+   {
+    "text": "Bauch.",
+    "start": 30.88,
+    "end": 31.52
+   },
+   {
+    "text": "Sieben",
+    "start": 31.6,
+    "end": 31.92
+   },
+   {
+    "text": "Jahre",
+    "start": 32,
+    "end": 32.4
+   },
+   {
+    "text": "klebt",
+    "start": 32.48,
+    "end": 32.72
+   },
+   {
+    "text": "höchstens",
+    "start": 32.747,
+    "end": 33.2
+   },
+   {
+    "text": "der",
+    "start": 33.32,
+    "end": 33.44
+   },
+   {
+    "text": "unter",
+    "start": 33.56,
+    "end": 33.68
+   },
+   {
+    "text": "der",
+    "start": 33.76,
+    "end": 33.84
+   },
+   {
+    "text": "Schulbank.",
+    "start": 33.92,
+    "end": 34.8
+   }
+  ]
+ }
+]

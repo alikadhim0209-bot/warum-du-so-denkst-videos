@@ -1,0 +1,534 @@
+{
+"dur": 34.506,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "hängst",
+"start": 0.224,
+"end": 0.486
+},
+{
+"word": "dein",
+"start": 0.523,
+"end": 0.636
+},
+{
+"word": "Hemd",
+"start": 0.71,
+"end": 0.935
+},
+{
+"word": "an",
+"start": 1.009,
+"end": 1.084
+},
+{
+"word": "den",
+"start": 1.159,
+"end": 1.234
+},
+{
+"word": "Sprinkler",
+"start": 1.308,
+"end": 1.757
+},
+{
+"word": "im",
+"start": 1.832,
+"end": 1.907
+},
+{
+"word": "Hotelzimmer.",
+"start": 2.093,
+"end": 2.841
+}
+],
+"end": 2.978
+},
+{
+"id": "s2",
+"start": 2.978,
+"words": [
+{
+"word": "Darüber",
+"start": 3.028,
+"end": 3.402
+},
+{
+"word": "steht",
+"start": 3.477,
+"end": 3.776
+},
+{
+"word": "Wasser",
+"start": 4.0,
+"end": 4.374
+},
+{
+"word": "unter",
+"start": 4.449,
+"end": 4.673
+},
+{
+"word": "Druck.",
+"start": 4.748,
+"end": 5.308
+}
+],
+"end": 5.445
+},
+{
+"id": "s3",
+"start": 5.445,
+"words": [
+{
+"word": "Nur",
+"start": 5.495,
+"end": 5.645
+},
+{
+"word": "ein",
+"start": 5.72,
+"end": 5.794
+},
+{
+"word": "dünnes",
+"start": 5.944,
+"end": 6.243
+},
+{
+"word": "Glasröhrchen",
+"start": 6.318,
+"end": 6.991
+},
+{
+"word": "hält",
+"start": 7.103,
+"end": 7.215
+},
+{
+"word": "es",
+"start": 7.29,
+"end": 7.364
+},
+{
+"word": "zurück.",
+"start": 7.402,
+"end": 8.037
+}
+],
+"end": 8.024999999999999
+},
+{
+"id": "s4",
+"start": 8.024999999999999,
+"words": [
+{
+"word": "Darin:",
+"start": 8.075,
+"end": 8.673
+},
+{
+"word": "rote",
+"start": 8.86,
+"end": 9.159
+},
+{
+"word": "Flüssigkeit",
+"start": 9.234,
+"end": 9.907
+},
+{
+"word": "und",
+"start": 9.981,
+"end": 10.131
+},
+{
+"word": "eine",
+"start": 10.206,
+"end": 10.355
+},
+{
+"word": "winzige",
+"start": 10.505,
+"end": 10.879
+},
+{
+"word": "Luftblase.",
+"start": 10.953,
+"end": 11.701
+}
+],
+"end": 11.875
+},
+{
+"id": "s5",
+"start": 11.875,
+"words": [
+{
+"word": "Jetzt",
+"start": 11.925,
+"end": 12.224
+},
+{
+"word": "brennt",
+"start": 12.299,
+"end": 12.449
+},
+{
+"word": "der",
+"start": 12.523,
+"end": 12.598
+},
+{
+"word": "Papierkorb,",
+"start": 12.635,
+"end": 13.495
+},
+{
+"word": "die",
+"start": 13.57,
+"end": 13.645
+},
+{
+"word": "Hitze",
+"start": 13.757,
+"end": 14.019
+},
+{
+"word": "steigt",
+"start": 14.093,
+"end": 14.393
+},
+{
+"word": "zur",
+"start": 14.43,
+"end": 14.542
+},
+{
+"word": "Decke.",
+"start": 14.654,
+"end": 14.916
+}
+],
+"end": 15.09
+},
+{
+"id": "s6",
+"start": 15.09,
+"words": [
+{
+"word": "Die",
+"start": 15.14,
+"end": 15.215
+},
+{
+"word": "Flüssigkeit",
+"start": 15.29,
+"end": 15.813
+},
+{
+"word": "dehnt",
+"start": 15.85,
+"end": 16.037
+},
+{
+"word": "sich",
+"start": 16.087,
+"end": 16.187
+},
+{
+"word": "aus,",
+"start": 16.336,
+"end": 16.785
+},
+{
+"word": "die",
+"start": 16.822,
+"end": 16.86
+},
+{
+"word": "Blase",
+"start": 16.935,
+"end": 17.308
+},
+{
+"word": "verschwindet.",
+"start": 17.383,
+"end": 18.056
+}
+],
+"end": 18.23
+},
+{
+"id": "s7",
+"start": 18.23,
+"words": [
+{
+"word": "Bei",
+"start": 18.28,
+"end": 18.43
+},
+{
+"word": "etwa",
+"start": 18.505,
+"end": 18.654
+},
+{
+"word": "achtundsechzig",
+"start": 18.729,
+"end": 19.327
+},
+{
+"word": "Grad",
+"start": 19.477,
+"end": 19.701
+},
+{
+"word": "platzt",
+"start": 19.85,
+"end": 20.149
+},
+{
+"word": "das",
+"start": 20.224,
+"end": 20.374
+},
+{
+"word": "Glas.",
+"start": 20.449,
+"end": 20.935
+}
+],
+"end": 20.997
+},
+{
+"id": "s8",
+"start": 20.997,
+"words": [
+{
+"word": "Der",
+"start": 21.047,
+"end": 21.196
+},
+{
+"word": "Stopfen",
+"start": 21.271,
+"end": 21.645
+},
+{
+"word": "fliegt",
+"start": 21.682,
+"end": 21.869
+},
+{
+"word": "raus,",
+"start": 21.944,
+"end": 22.392
+},
+{
+"word": "das",
+"start": 22.467,
+"end": 22.542
+},
+{
+"word": "Wasser",
+"start": 22.617,
+"end": 22.916
+},
+{
+"word": "schießt",
+"start": 23.065,
+"end": 23.364
+},
+{
+"word": "hinterher.",
+"start": 23.402,
+"end": 23.963
+}
+],
+"end": 24.137
+},
+{
+"id": "s9",
+"start": 24.137,
+"words": [
+{
+"word": "Ein",
+"start": 24.187,
+"end": 24.262
+},
+{
+"word": "gezackter",
+"start": 24.374,
+"end": 24.785
+},
+{
+"word": "Teller",
+"start": 24.86,
+"end": 25.159
+},
+{
+"word": "macht",
+"start": 25.234,
+"end": 25.383
+},
+{
+"word": "daraus",
+"start": 25.421,
+"end": 25.757
+},
+{
+"word": "Regen.",
+"start": 25.869,
+"end": 26.206
+}
+],
+"end": 26.38
+},
+{
+"id": "s10",
+"start": 26.38,
+"words": [
+{
+"word": "Im",
+"start": 26.43,
+"end": 26.505
+},
+{
+"word": "Film",
+"start": 26.654,
+"end": 26.953
+},
+{
+"word": "duscht",
+"start": 27.028,
+"end": 27.327
+},
+{
+"word": "jetzt",
+"start": 27.402,
+"end": 27.551
+},
+{
+"word": "das",
+"start": 27.663,
+"end": 27.776
+},
+{
+"word": "ganze",
+"start": 27.85,
+"end": 28.075
+},
+{
+"word": "Hotel.",
+"start": 28.149,
+"end": 28.785
+}
+],
+"end": 28.922
+},
+{
+"id": "s11",
+"start": 28.922,
+"words": [
+{
+"word": "In",
+"start": 28.972,
+"end": 29.121
+},
+{
+"word": "echt",
+"start": 29.234,
+"end": 29.495
+},
+{
+"word": "sprüht",
+"start": 29.57,
+"end": 29.869
+},
+{
+"word": "meist",
+"start": 29.944,
+"end": 30.168
+},
+{
+"word": "nur",
+"start": 30.206,
+"end": 30.318
+},
+{
+"word": "der",
+"start": 30.392,
+"end": 30.467
+},
+{
+"word": "eine",
+"start": 30.542,
+"end": 30.766
+},
+{
+"word": "über",
+"start": 30.878,
+"end": 30.991
+},
+{
+"word": "dem",
+"start": 31.065,
+"end": 31.14
+},
+{
+"word": "Feuer.",
+"start": 31.215,
+"end": 31.813
+}
+],
+"end": 31.838
+},
+{
+"id": "s12",
+"start": 31.838,
+"words": [
+{
+"word": "Und",
+"start": 31.888,
+"end": 31.963
+},
+{
+"word": "genau",
+"start": 32.037,
+"end": 32.411
+},
+{
+"word": "da",
+"start": 32.561,
+"end": 32.785
+},
+{
+"word": "hängt",
+"start": 32.935,
+"end": 33.159
+},
+{
+"word": "dein",
+"start": 33.196,
+"end": 33.383
+},
+{
+"word": "Hemd.",
+"start": 33.458,
+"end": 34.056
+}
+],
+"end": 34.506
+}
+]
+}

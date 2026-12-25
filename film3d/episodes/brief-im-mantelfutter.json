@@ -176,7 +176,7 @@
     {
      "name": "papier_knistern",
      "line": "l1",
-     "word": 3,
+     "word": 0,
      "prompt": "old paper envelope crackling inside fabric, close",
      "secs": 1.2
     }
@@ -206,7 +206,8 @@
    },
    "move": "rein",
    "sfx": [],
-   "note": "Preisschild am Mantelärmel: 12 Euro. Der Mantel ist gebraucht und billig."
+   "note": "Preisschild am Mantelärmel: 12 Euro. Der Mantel ist gebraucht und billig.",
+   "text_y": 1500
   },
   {
    "id": "s3",
@@ -343,7 +344,8 @@
      "secs": 0.8
     }
    ],
-   "note": "Der offene Umschlag, daneben zehn Fünfzig-Euro-Scheine aufgefächert auf dem Mantelstoff."
+   "note": "Der offene Umschlag, daneben zehn Fünfzig-Euro-Scheine aufgefächert auf dem Mantelstoff.",
+   "text_y": 1450
   },
   {
    "id": "s5",
@@ -371,7 +373,8 @@
      "secs": 0.8
     }
    ],
-   "note": "Ein einzelner kleiner Schließfachschlüssel mit Nummer 47, daneben der gefaltete Brief. Den Schlüssel muss man sich merken."
+   "note": "Ein einzelner kleiner Schließfachschlüssel mit Nummer 47, daneben der gefaltete Brief. Den Schlüssel muss man sich merken.",
+   "text_y": 1500
   },
   {
    "id": "s6",
@@ -392,9 +395,10 @@
      }
     }
    },
-   "move": "rein",
+   "move": "ruhig",
    "sfx": [],
-   "note": "Vorderseite des Briefs, zittrige Handschrift. Der Sohn hat den Mantel weggegeben, seine Adresse steht darunter."
+   "note": "Vorderseite des Briefs, zittrige Handschrift. Der Sohn hat den Mantel weggegeben, seine Adresse steht darunter.",
+   "text_y": 1500
   },
   {
    "id": "s7",
@@ -643,7 +647,8 @@
    },
    "move": "ruhig",
    "sfx": [],
-   "note": "Das Geld steckt wieder halb im Umschlag, der Schlüssel liegt daneben. Niemand würde etwas merken."
+   "note": "Das Geld steckt wieder halb im Umschlag, der Schlüssel liegt daneben. Niemand würde etwas merken.",
+   "text_y": 1380
   },
   {
    "id": "s11",
@@ -658,7 +663,8 @@
     "surface": "wand",
     "data": {
      "name": "J. Brandt",
-     "finger": true, "schraeg": true
+     "finger": true,
+     "schraeg": true
     }
    },
    "move": "rein",
@@ -666,12 +672,13 @@
     {
      "name": "klingel",
      "line": "l11",
-     "word": 2,
+     "word": 1,
      "prompt": "apartment door bell, single ding dong",
      "secs": 1.4
     }
    ],
-   "note": "Finger auf der Türklingel, Namensschild Brandt. Lena geht trotzdem zu ihm."
+   "note": "Finger auf der Türklingel, Namensschild Brandt. Lena geht trotzdem zu ihm.",
+   "text_y": 1400
   },
   {
    "id": "s12",
@@ -757,7 +764,12 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas, der Sohn, sieht den Mantel kaum an und winkt ab. Genau dieser Satz entscheidet alles."
+   "note": "Jonas, der Sohn, sieht den Mantel kaum an und winkt ab. Genau dieser Satz entscheidet alles.",
+   "figur": [
+    1.22,
+    0.0
+   ],
+   "rand": 1.03
   },
   {
    "id": "s14",
@@ -793,7 +805,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena gibt ihm eine zweite Chance. Sie weiß mehr als er."
+   "note": "Lena gibt ihm eine zweite Chance. Sie weiß mehr als er.",
+   "figur": [
+    1.12,
+    0.0
+   ]
   },
   {
    "id": "s15",
@@ -821,7 +837,11 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas zuckt mit den Schultern, für ihn ist das Müll."
+   "note": "Jonas zuckt mit den Schultern, für ihn ist das Müll.",
+   "figur": [
+    1.22,
+    0.0
+   ]
   },
   {
    "id": "s16",
@@ -958,7 +978,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena reicht ihm ruhig den Brief, den Schlüssel behält sie. Wir sehen die Vorderseite, er bekommt die Rückseite zu lesen."
+   "note": "Lena reicht ihm ruhig den Brief, den Schlüssel behält sie. Wir sehen die Vorderseite, er bekommt die Rückseite zu lesen.",
+   "figur": [
+    1.12,
+    0.0
+   ]
   },
   {
    "id": "s19",
@@ -974,7 +998,7 @@
    "size": "halbnah",
    "angle": "front",
    "height": "unten",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
@@ -982,7 +1006,20 @@
      "mark": "offen",
      "pose": "papier_lesen",
      "emotion": "besorgt",
-     "over": {"arm_R": {"at": [-0.15, -0.33, -0.19]}}, "look": [-0.04, 0.36, -0.30],
+     "over": {
+      "arm_R": {
+       "at": [
+        -0.15,
+        -0.33,
+        -0.19
+       ]
+      }
+     },
+     "look": [
+      -0.04,
+      0.36,
+      -0.3
+     ],
      "prop": {
       "kind": "papier",
       "hand": "R",
@@ -1013,7 +1050,12 @@
    ],
    "sfx": [],
    "note": "Jonas liest die Rückseite (wir sehen die Vorderseite), dazu die Stimme seiner Mutter. Er begreift, dass eine einzige Umarmung gereicht hätte.",
-   "hell": 1.35
+   "hell": 1.35,
+   "rand": 1.03,
+   "figur": [
+    1.08,
+    0.0
+   ]
   },
   {
    "id": "s20",
@@ -1034,9 +1076,10 @@
      }
     }
    },
-   "move": "rein",
+   "move": "ruhig",
    "sfx": [],
-   "note": "Rückseite des Briefs, gleiche Handschrift. Unten bricht der Text beim Wort \"aber\" ab, der Daumen verdeckt den Rest."
+   "note": "Rückseite des Briefs, gleiche Handschrift. Unten bricht der Text beim Wort \"aber\" ab, der Daumen verdeckt den Rest.",
+   "text_y": 1500
   },
   {
    "id": "s21",
@@ -1128,7 +1171,8 @@
    },
    "move": "rein",
    "sfx": [],
-   "note": "Der Mantel liegt wieder da wie im ersten Bild, auf dem offenen Futter jetzt der kleine Schlüssel. Bleibt offen, was Lena tut. Gleicher Ausschnitt wie Bild 1, damit der Film rund läuft."
+   "note": "Der Mantel liegt wieder da wie im ersten Bild, auf dem offenen Futter jetzt der kleine Schlüssel. Bleibt offen, was Lena tut. Gleicher Ausschnitt wie Bild 1, damit der Film rund läuft.",
+   "text_y": 1400
   }
  ]
 }

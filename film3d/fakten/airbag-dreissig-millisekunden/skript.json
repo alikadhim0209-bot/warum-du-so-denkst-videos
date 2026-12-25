@@ -1,0 +1,396 @@
+{
+ "slug": "airbag-dreissig-millisekunden",
+ "title": "Der Airbag ist schneller als dein Blinzeln",
+ "question": "Wie schafft es der Airbag, vor deinem Kopf fertig zu sein?",
+ "description": "Sensor, Zünder, Gas, Sack: Etwa dreißig Millisekunden nach dem Signal ist der Airbag prall. Durch Löcher auf der Rückseite strömt das Gas schon wieder raus, wenn dein Kopf ankommt.",
+ "hashtags": [
+  "#airbag",
+  "#auto",
+  "#technik",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "airbag",
+  "airbag funktion",
+  "wie funktioniert ein airbag",
+  "lenkrad querschnitt",
+  "gasgenerator",
+  "millisekunden",
+  "auto technik",
+  "sicherheit im auto",
+  "technik erklärt",
+  "3d animation"
+ ],
+ "first_comment": "Hättest du gedacht, dass der Airbag hinten Löcher hat?",
+ "cover_text": "Unter der Hupe",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "How airbags Works in cars",
+   "views": 44816246,
+   "url": "https://www.youtube.com/watch?v=amnRn5zycW8"
+  },
+  {
+   "title": "Airbags | How do they work?",
+   "views": 26550797,
+   "url": "https://www.youtube.com/watch?v=qCIes_xJdGo"
+  },
+  {
+   "title": "How Airbags Work 🤔",
+   "views": 20602184,
+   "url": "https://www.youtube.com/watch?v=3c4mJfrG49k"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Etwa dreißig Millisekunden vom Erkennen des Aufpralls bis zum vollen Airbag",
+   "url": "https://www.scientificamerican.com/article/how-do-airbags-work/",
+   "zitat": "from the time the sensor detects the collision to the time the air bag is fully inflated is only 30 milliseconds, or 0.030 second",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Zweite Angabe: innerhalb von dreißig Millisekunden prall, Entscheidung in zehn Millisekunden",
+   "url": "https://www.bosch-mobility.com/en/company/current-news/groundbreaking-passenger-protection/",
+   "zitat": "(sinngemäß) Der Auslösealgorithmus wertet die Sensordaten in 10 Millisekunden aus, innerhalb von 30 Millisekunden ist der Airbag ganz gefüllt.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Der Kopf kommt erst danach an, das Entweichen fängt die Bewegung ab",
+   "url": "https://www.scientificamerican.com/article/how-do-air-bags-work/",
+   "zitat": "Some 50 milliseconds after an accident, the car's occupant hits the air bag and its deflation absorbs the forward-moving energy of the occupant.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Sensor schickt Strom an den Zünder, die Hitze setzt Gas frei",
+   "url": "https://www.scientificamerican.com/article/air-bags/",
+   "zitat": "CRASHES trip sensors in cars that send an electric signal to an ignitor. The heat generated causes sodium azide to decompose into sodium metal and nitrogen gas",
+   "beleg": "Auszug aus der Websuche; heutige Treibsätze sind oft andere Stoffe, deshalb nennt der Text keinen"
+  },
+  {
+   "aussage": "Der Treibsatz brennt ab, er explodiert nicht",
+   "url": "https://www.eurotransport.de/fahrzeuge/lkw/aktive-sicherheit-der-airbag/",
+   "zitat": "(sinngemäß) Der Treibstoff explodiert beim Zünden nicht, er verbrennt schlagartig und vollständig zu Gas.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Das heiße Gas läuft durch ein Metallsieb, das feste Reste zurückhält",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5738374",
+   "zitat": "(sinngemäß) Das heiße Gas tritt durch Öffnungen aus und strömt durch Siebe, an denen feste Rückstände hängen bleiben, dann in den Sack.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Löcher im Sack lassen das Gas gleich wieder raus, der Sack soll beim Auftreffen schon nachgeben",
+   "url": "https://www.popsci.com/how-airbags-are-supposed-to-work/",
+   "zitat": "The bag itself has tiny holes that begin releasing the gas as soon as it's filled. The goal is for the bag to be deflating by time your head hits it.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Zwei Löcher hinten im Fahrerairbag (Beispiel aus einem Werkstatthandbuch, Zahl und Lage je nach Modell)",
+   "url": "https://www.manualslib.com/manual/1588012/Suzuki-Baleno.html?page=1108",
+   "zitat": "(sinngemäß) zwei Austrittslöcher auf der Rückseite des Sacks lassen das Stickstoffgas ab",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Ein praller Sack würde den Kopf zurückwerfen, das kostet mehr Kraft als Abbremsen",
+   "url": "https://openoregon.pressbooks.pub/bodyphysics/chapter/safety-technology/",
+   "zitat": "That is twice the force compared to when the head just came to rest.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Ein Blinzeln dauert mindestens hundert Millisekunden",
+   "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100706",
+   "zitat": "Range 0.1-0.4 sec; Organism Human Homo sapiens",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Maße: Fahrerairbag flach etwa siebzig Zentimeter Durchmesser, gefüllt fünfundfünfzig bis sechzig Liter",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9022422",
+   "zitat": "diameter of each panel typically ranges from 26 to 28 inches ... volume typically ranges from 55 to 60 liters",
+   "beleg": "Auszug aus der Websuche über mehrere Patente; Zuordnung zu genau diesem Patent nicht geprüft. Nur für das Modell, nicht im Text"
+  },
+  {
+   "aussage": "Löcher auf der Rückseite, dem Fahrer abgewandt; der Sack ist nach rund 0,1 Sekunden schon wieder weitgehend leer.",
+   "url": "https://www.mein-autolexikon.de/lexikon/zubehoer/airbag.pdf",
+   "zitat": "sinngemäß: Nach insgesamt 120 Millisekunden ist der Luftsack durch Ausströmöffnungen auf der Rückseite wieder entleert (Zuordnung zu genau diesem Treffer nicht sicher)."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du drückst auf die Hupe,",
+   "ort": "studio",
+   "bild": "Lenkrad schräg von vorn, dunkelgrau, runde Mittelplatte ohne Zeichen. Eine rechte Hand (Jonas, nur Unterarm sichtbar) drückt mit dem Handballen auf die Mitte.",
+   "bewegung": "Auf 'drückst' gibt die Mittelplatte 4 mm nach und federt zurück, das Lenkrad zittert.",
+   "kamera": "Nah von schräg oben, kleiner Ruck beim Hupen",
+   "sfx": [
+    {
+     "name": "autohupe",
+     "wort": 1,
+     "sekunden": 0.7,
+     "prompt": "short friendly car horn honk, clean, close"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "und unter deiner Hand sitzt ein Treibsatz.",
+   "ort": "studio",
+   "bild": "Senkrechter Schnitt durch die Lenkradmitte. Von oben (Fahrerseite) nach unten: Mittelplatte 3 mm, eng gefalteter weißer Sack, flache Metalldose. In der Dose außen ein Siebring, innen gelbe Tabletten als Treibsatz, in der Mitte der Zünder mit Kabel nach unten. Die Hand bleibt auf der Platte liegen.",
+   "bewegung": "Auf 'unter' klappt die vordere Hälfte weg, auf 'Treibsatz' leuchten die gelben Tabletten auf.",
+   "kamera": "Schnelle Fahrt vom Handrücken nach unten in den Querschnitt",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "smooth mechanical slice open whoosh"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "small metal canister settling with a light ominous tick"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Jetzt kracht dein Auto gegen eine Mauer.",
+   "ort": "studio",
+   "bild": "Schlichtes rotes Kleinwagen-Modell ohne Marke von der Seite, fährt gegen einen grauen Betonblock. Der Bug faltet sich etwa 40 cm zusammen, der Innenraum bleibt ganz. Kein Mensch sichtbar.",
+   "bewegung": "Auf 'kracht' trifft der Bug, Motorhaube knickt hoch, die Hinterräder heben kurz ab, danach fast Stillstand in Zeitlupe.",
+   "kamera": "Seitliche Totale, Kamera stoppt hart mit dem Auto",
+   "sfx": [
+    {
+     "name": "auto_aufprall",
+     "wort": 1,
+     "sekunden": 1.2,
+     "prompt": "car front crumple impact, heavy metal crunch, no screams"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Ein Sensor spürt den Ruck und schickt Strom.",
+   "ort": "studio",
+   "bild": "Auto als durchsichtige Hülle. In der Mitte am Boden ein kleiner Kasten, darin aufgeschnitten der Sensor: ein winziger Block an zwei Federzungen zwischen festen Kämmen. Ein Kabel führt vom Kasten durch die Lenksäule ins Lenkrad.",
+   "bewegung": "Auf 'Ruck' schwingt der Block nach vorn, auf 'Strom' läuft ein gelber Lichtpunkt durch das Kabel ins Lenkrad.",
+   "kamera": "Makro auf den Sensor, dann Mitfahrt mit dem Lichtpunkt",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "tiny precise electronic tick"
+    },
+    {
+     "name": "nerv_zap",
+     "wort": 7,
+     "sekunden": 0.7,
+     "prompt": "fast electric zip along wire"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Der Zünder blitzt, der Treibsatz brennt ab.",
+   "ort": "studio",
+   "bild": "Halbe Metalldose im Schnitt groß: mittig der Zünder, rundherum gelbe Tabletten, außen der Siebring, oben Austrittsöffnungen am Dosenrand.",
+   "bewegung": "Auf 'blitzt' ein heller Funke in der Mitte, auf 'brennt' glühen die Tabletten von innen nach außen orange und werden kleiner.",
+   "kamera": "Makro frontal auf den Schnitt, langsam näher",
+   "sfx": [
+    {
+     "name": "airbag_knall",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "sharp small pyrotechnic snap"
+    },
+    {
+     "name": "gas_strahl",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "rapid intense fizzing burn inside metal can, muffled"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Heißes Gas strömt durch ein Sieb in den Sack.",
+   "ort": "studio",
+   "bild": "Gleicher Schnitt: hellblaue Gasteilchen mit orangem Kern laufen von innen durch das Drahtsieb. Dunkle Krümel bleiben im Sieb hängen. Über die Öffnungen am oberen Dosenrand geht das Gas in den gefalteten Sack, die unteren Falten heben sich.",
+   "bewegung": "Auf 'strömt' läuft das Gas nach außen, auf 'Sieb' bleiben Krümel hängen, auf 'Sack' springen die ersten Falten auf.",
+   "kamera": "Kamera fliegt mit dem Gas durch das Sieb nach oben",
+   "sfx": [
+    {
+     "name": "gas_strahl",
+     "wort": 2,
+     "sekunden": 1.2,
+     "prompt": "high pressure gas rushing through metal mesh, bright hiss"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Die Abdeckung reißt auf.",
+   "ort": "studio",
+   "bild": "Lenkradmitte von vorn ohne Hand. An einer H-förmigen Naht bricht die Mittelplatte, zwei Klappen schwingen nach oben und unten, dazwischen drängt weißer Stoff heraus.",
+   "bewegung": "Auf 'reißt' springt die Naht, die Klappen schlagen um, der Stoff quillt vor.",
+   "kamera": "Nah frontal, Kamera weicht zurück",
+   "sfx": [
+    {
+     "name": "naht_reissen",
+     "wort": 2,
+     "sekunden": 0.6,
+     "prompt": "plastic cover tearing open with a punchy snap and fabric burst"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Etwa dreißig Millisekunden später ist der Airbag prall.",
+   "ort": "studio",
+   "bild": "Lenkrad im Profil. Der weiße Sack entfaltet sich zu einem flachen runden Kissen, etwa 56 cm Durchmesser und 32 cm dick. Daneben eine runde Uhr mit einer Skala von null bis hundert, Zeiger läuft bis dreißig.",
+   "bewegung": "Der Sack wächst ab dem ersten Wort in Zeitlupe, gleichzeitig läuft der Zeiger von null los. Auf 'prall' steht der Zeiger auf der Marke dreißig, der Stoff spannt sich und federt nach.",
+   "kamera": "Seitlich, Kamera zieht mit dem wachsenden Sack zurück",
+   "sfx": [
+    {
+     "name": "airbag_knall",
+     "wort": 0,
+     "sekunden": 1.3,
+     "prompt": "slow motion airbag inflating, deep fabric whoomp"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 7,
+     "sekunden": 0.3,
+     "prompt": "stopwatch click ping"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Ein Blinzeln dauert mindestens hundert.",
+   "ort": "studio",
+   "bild": "Links Auge von Jonas sehr groß, rechts dieselbe Uhr. Hinten unscharf der längst pralle Airbag.",
+   "bewegung": "Auf 'Blinzeln' beginnt das Oberlid langsam zu fallen und geht wieder hoch, der Zeiger läuft gleichzeitig von null bis hundert und kommt auf 'hundert' an.",
+   "kamera": "Extreme Nahaufnahme, ganz leichte Fahrt",
+   "sfx": [
+    {
+     "name": "matsch_weich",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "slow motion eyelid blink, soft comic squish"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 4,
+     "sekunden": 0.3,
+     "prompt": "stopwatch ding"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Hinten im Sack sind Löcher.",
+   "ort": "studio",
+   "bild": "Der pralle Sack von hinten, also von der Seite der Windschutzscheibe, Lenkrad davor. Links oben und rechts oben zwei runde Löcher von etwa 35 mm mit verstärktem Rand.",
+   "bewegung": "Kamera kommt auf 'Hinten' um den Sack herum, auf 'Löcher' blasen aus beiden Öffnungen dünne hellblaue Gasfahnen.",
+   "kamera": "Halbe Umkreisung von der Fahrerseite nach hinten, Stopp auf den Löchern",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "smooth camera whoosh"
+    },
+    {
+     "name": "gas_strahl",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "two small vents releasing air, soft double hiss"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Wenn dein Kopf ankommt, strömt das Gas schon raus.",
+   "ort": "studio",
+   "bild": "Seitlicher Schnitt: gelbe Testpuppe (Kopf und Oberkörper) mit angelegtem grauem Dreipunktgurt im Sitz, davor der Sack halbiert, innen hellblaues Gas, hinten die zwei Löcher.",
+   "bewegung": "Die Gasfahnen laufen schon ab dem ersten Wort. Auf 'ankommt' berührt das Gesicht der Puppe den Stoff, auf 'raus' werden die Fahnen hinten doppelt so stark.",
+   "kamera": "Seitlich halbnah in Zeitlupe",
+   "sfx": [
+    {
+     "name": "dumpf_weich",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "soft heavy thud into inflated fabric cushion, slow motion"
+    },
+    {
+     "name": "gas_strahl",
+     "wort": 8,
+     "sekunden": 1.0,
+     "prompt": "air rushing out of cushion, strong exhale"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "So fängt dich der Sack ab, statt dich zurückzuwerfen.",
+   "ort": "studio",
+   "bild": "Gleiche Seitenansicht. Der Kopf der Puppe sinkt etwa 15 cm in den Sack, der Stoff legt sich um das Gesicht, der Sack wird flacher. Als blasser Umriss daneben ein praller Sack ohne Löcher, an dem ein Umrisskopf zurückfedert.",
+   "bewegung": "Auf 'fängt' sinkt der Kopf ein und kommt zur Ruhe, auf 'zurückzuwerfen' prallt nur der blasse Umriss nach hinten ab.",
+   "kamera": "Langsames Heranfahren auf Kopf und Stoff",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "cushion slowly deflating under weight, soft"
+    },
+    {
+     "name": "boing",
+     "wort": 8,
+     "sekunden": 0.5,
+     "prompt": "light comic rubber boing, distant"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "text": "Bis du hupst, ist längst alles vorbei.",
+   "ort": "studio",
+   "bild": "Jonas sitzt angeschnallt und unverletzt hinter dem Lenkrad, der schlaffe weiße Sack hängt über der Mitte, ein paar weiße Staubflocken im Haar. Er blinzelt, hebt die Hand und drückt trotzdem auf die Mitte.",
+   "bewegung": "Auf 'hupst' senkt sich die Hand auf den schlaffen Sack, auf 'vorbei' pufft eine letzte kleine Gasfahne heraus, er zieht die Augenbrauen hoch. Handstellung wie in s1.",
+   "kamera": "Halbnah, dann schnelle Fahrt auf die Hand, gleicher Ausschnitt wie s1",
+   "sfx": [
+    {
+     "name": "quietschen",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "flat airbag squeezed, tiny sad deflating squeak, comic"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Lenkrad: Kranz 370 mm Durchmesser, 30 mm dick, drei Speichen, runde Mittelplatte 160 mm Durchmesser, 3 mm dick, federt 4 mm; H-Naht als vorgeschnittene zweite Fassung mit zwei Klappen. Im Schnitt halbierbar",
+  "Gasgenerator als flache Metalldose (Drehteil) etwa 75 mm Durchmesser, 40 mm hoch (Modellmaß, nicht belegt): Zünder mittig 8 mm dick mit Kabel nach unten, gelbe Tabletten 5 x 3 mm (etwa sechzig, als Instanzen), Siebring 5 mm dick aus Drahtgitter, zwölf Austrittsöffnungen im oberen Rand, der in den Sackmund ragt; Haltering",
+  "Sack gefaltet: 6 bis 8 Lagen Zickzackfalten, Paket 140 x 40 mm, sitzt zwischen Platte und Dose",
+  "Sack prall: flaches rundes Kissen 560 mm Durchmesser, 320 mm dick (flach ausgelegt etwa 700 mm), weiß, Ringnaht außen, zwei Löcher je 35 mm (Modellmaß) auf der Rückseite oben links und rechts; Formstufen gefaltet, halb, prall, eingedrückt, schlaff; halbierbar",
+  "Kleinwagen ohne Marke, 3,9 m lang, einfache Hülle mit Rädern, zweite Fassung mit 40 cm gestauchtem Bug, dritte durchsichtig; Betonblock 1,5 m hoch",
+  "Steuerkasten 100 x 80 x 30 mm am Mittelboden, Sensor vergrößert: Block an zwei Federzungen zwischen Kämmen; Kabel als Kurve bis ins Lenkrad, gelber Lichtpunkt",
+  "Fahrersitz, Dreipunktgurt grau über linke Schulter und Becken, Lenksäule",
+  "Testpuppe gelb: Kopf 220 mm hoch, Hals, Oberkörper, schwarz-gelbe Messpunkte; aus Grundkörpern",
+  "Auge groß: Augapfel 24 mm, braune Iris 12 mm, Ober- und Unterlid mit Wimpern (oder Nahaufnahme von jonas)",
+  "Uhr rund mit Skala null bis hundert, Marken bei 30 und 100, ein Zeiger",
+  "Gasteilchen hellblau, Funke, Rußkrümel, Staubflocken; Umrissfassung von Sack und Kopf für s12",
+  "Mensch: jonas in s1 nur Hand und Unterarm, s9 nur Auge, s13 ganz"
+ ],
+ "offene_punkte": [
+  "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft.",
+  "Dreißig Millisekunden zählen ab dem Signal des Sensors, nicht ab dem ersten Kontakt mit der Mauer; andere Quellen nennen ab Aufprall 40 bis 55. Deshalb steht 'später' im Text.",
+  "Die Zahl der Löcher hängt vom Modell ab. Gezeigt werden zwei, gesprochen wird keine Zahl.",
+  "'Bis du hupst, ist längst alles vorbei': der ganze Ablauf dauert etwa 0,1 bis 0,15 Sekunden."
+ ]
+}

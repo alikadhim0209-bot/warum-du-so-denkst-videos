@@ -1,0 +1,19 @@
+# Einen Fakten-Short bauen (ein Chat = ein Film)
+
+1. `git pull`, `bash setup.sh`, dann `fakten/FORMAT.md`, `fakten/kern.py` (ganz lesen, das ist der Baukasten) und `fakten/beispiel/film.py` lesen. Beispiel ansehen: `fakten/beispiel/bogen1.jpg`.
+2. Dein Drehbuch: `fakten/<slug>/skript.json`. Stimme: `python3 fakten/kern.py ton <slug>` macht `timing.json` und `voice.wav` (braucht `voices.json` + `erzaehler.mp3`; fehlen sie noch, erst die Modelle bauen und später `git pull`).
+3. `fakten/<slug>/film.py`: `from kern import *`, eine Funktion je Einstellung (`def s1(t):`), Bewegungen hängen an Wörtern (`t.wort('loch')`). Modelle als eigene Funktionen oben in der Datei, von mehreren Einstellungen benutzt.
+4. Probe: `python3 fakten/kern.py bogen <slug>` (Bogen mit Anfang, Mitte, Ende jeder Einstellung; mit `s3 s4` nur diese). Bogen wirklich ansehen und verbessern, mindestens drei Runden, bevor voll gerendert wird. Einzelbild groß: `bild <slug> s3 f=mid`.
+5. Voll: `python3 fakten/kern.py bild <slug>` im Hintergrund (vorhandene Bilder werden übersprungen, `neu=1` rendert neu). Ziel höchstens 12 s je Bild bei den Voreinstellungen `res=.7 spp=6` (geprüft: sieht aus wie 14); sonst Szene vereinfachen (weniger Glas und Streuung `sss`, weniger Teilchen, Menschen `detail='mid'`), nicht die Auflösung.
+6. `python3 fakten/kern.py schnitt <slug>` -> `fakten/fertig/<slug>.mp4` + `.jpg` (Kontaktbogen). Kontaktbogen ansehen, Fehler beheben, Werte prüfen: 28-40 s, 1080x1920, -14 LUFS +-0,7, Spitze unter -1.
+7. Nur eigene Dateien (`fakten/<slug>/`, `fakten/fertig/<slug>.*`) committen und auf den Arbeitszweig pushen. `kern.py` nur bei echten Fehlern ändern, klein, und nichts am Verhalten für andere Filme. Einzelbilder und `out/` nicht committen.
+
+## Woran der Film gemessen wird
+- **Erstes Bild** ohne Ton verständlich und stark: groß, nah, sofort Bewegung (kein leerer Vorlauf, keine Totale).
+- In jeder Einstellung passiert genau das Gesagte, auf das Wort genau. Nie länger als etwa 1 s ohne sichtbare Bewegung. Kamera bewegt sich immer leicht.
+- Motiv füllt 60 bis 85 % der Bildbreite, liegt in den oberen drei Vierteln; Untertitel stehen bei y 1345-1545 von 1920, dort nichts Wichtiges zeigen.
+- Formen glaubwürdig: abgerundete Kanten, echte Dicke der Schnittflächen, richtige Anatomie und Mechanik (Drehbuch und Quellen), Reflexe, Relief, Unregelmäßigkeit. Keine nackten Würfel und Kugeln, keine Durchdringungen, keine schwebenden Teile. Bei Zweifel Referenzbilder im Kopf mit Maßen abgleichen (Feld `modelle`).
+- Farben kräftig und sauber, Hintergrund hellblauer Verlauf (`studio()`), bei Räumen hell und einfach. Rot = Gefahr/Blut, Hellblau = Luft, Weiß = Pfeile. Höchstens zwei Pfeile im Bild.
+- Menschen (`mensch(...)`, `docs/API_motion.md`) reagieren deutlich: übertriebene Miene, große Geste. Für aufgeschnittene Köpfe und Körper eigene, glatte Modelle bauen (Profil als Fläche mit Dicke), nicht die Personen zerschneiden. Gesichter brauchen `gesichtslicht(eyes(h))`. Hände, die etwas halten: `lib/props_hand.py` oder die Person nah.
+- Letztes Bild passt an das erste (Schleife), der Witz sitzt im Bild.
+- Nichts Blutiges, keine Marken, keine Schrift im Bild außer wo sie zum Ding gehört (dann Deutsch und fehlerfrei).

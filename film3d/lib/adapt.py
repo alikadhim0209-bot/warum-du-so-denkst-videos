@@ -58,8 +58,10 @@ def gfx(g):
     return props.graphic(k, **d)
 def prop(p):
     k = p['kind']; d = dict(p.get('data') or {}); g = p.get('graphic')
+    if k == 'handy' and 'tasten' in str(p.get('variant', '')).lower(): return props.make('tastenhandy')      # "variant": "altes Tastenhandy" = same old keypad phone as in the close-ups
     if d.get('farbe') in COL: d['farbe'] = COL[d['farbe']]
     if isinstance(d.get('anhaenger'), str) and d['anhaenger'] in COL: d['anhaenger'] = COL[d['anhaenger']] if False else d['anhaenger']
+    if k == 'schluessel' and d.get('anhaenger') == 'rot': import props_dinge as D; return D.schluessel_rot()      # same key as in the close-ups
     if k == 'geld' and d.get('form') == 'buendel':          # banded bundle, held at one short end (grip karte)
         import props_dinge as D; b = props.MB(1); D.buendel(b, d.get('schein', 50), (0, 0, 0), 0, int(d.get('n', 80)), 2); o = props.done(b, 'geldbuendel', (0, 0, 0)); from mathutils import Matrix
         o.data.transform(Matrix.Translation((0, 0, .035)) @ Matrix(((0, 1, 0, 0), (0, 0, -1, 0), (-1, 0, 0, 0), (0, 0, 0, 1)))); return o
@@ -91,4 +93,4 @@ def prop(p):
     if k not in props.MAKE and k not in props_dinge.DINGE: print('adapt: Requisite unbekannt, Hand bleibt leer:', k); return None
     try: return props.make(k, **d)
     except Exception as e: print('adapt:', k, d, 'geht nicht:', repr(e), '-> Standard'); return props.make(k)
-GRIP = dict(handy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', ordner='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier')
+GRIP = dict(handy='phone', tastenhandy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', ordner='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier')

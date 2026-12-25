@@ -6,3 +6,5 @@ __pycache__/
 *.blend1
 cache/gfx/
 audio/*/voice.wav
+cache/fakten/
+fakten/*/voice.wav

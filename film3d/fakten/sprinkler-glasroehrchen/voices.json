@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "hängst",
+    "start": 0.2,
+    "end": 0.48
+   },
+   {
+    "text": "dein",
+    "start": 0.52,
+    "end": 0.64
+   },
+   {
+    "text": "Hemd",
+    "start": 0.72,
+    "end": 0.96
+   },
+   {
+    "text": "an",
+    "start": 1.04,
+    "end": 1.12
+   },
+   {
+    "text": "den",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "Sprinkler",
+    "start": 1.36,
+    "end": 1.84
+   },
+   {
+    "text": "im",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "Hotelzimmer.",
+    "start": 2.2,
+    "end": 3
+   },
+   {
+    "text": "Darüber",
+    "start": 3.2,
+    "end": 3.6
+   },
+   {
+    "text": "steht",
+    "start": 3.68,
+    "end": 4
+   },
+   {
+    "text": "Wasser",
+    "start": 4.32,
+    "end": 4.72
+   },
+   {
+    "text": "unter",
+    "start": 4.8,
+    "end": 5.04
+   },
+   {
+    "text": "Druck.",
+    "start": 5.12,
+    "end": 5.72
+   },
+   {
+    "text": "Nur",
+    "start": 5.92,
+    "end": 6.08
+   },
+   {
+    "text": "ein",
+    "start": 6.16,
+    "end": 6.24
+   },
+   {
+    "text": "dünnes",
+    "start": 6.4,
+    "end": 6.72
+   },
+   {
+    "text": "Glasröhrchen",
+    "start": 6.8,
+    "end": 7.52
+   },
+   {
+    "text": "hält",
+    "start": 7.64,
+    "end": 7.76
+   },
+   {
+    "text": "es",
+    "start": 7.84,
+    "end": 7.92
+   },
+   {
+    "text": "zurück.",
+    "start": 7.96,
+    "end": 8.64
+   },
+   {
+    "text": "Darin:",
+    "start": 8.68,
+    "end": 9.32
+   },
+   {
+    "text": "rote",
+    "start": 9.52,
+    "end": 9.84
+   },
+   {
+    "text": "Flüssigkeit",
+    "start": 9.92,
+    "end": 10.64
+   },
+   {
+    "text": "und",
+    "start": 10.72,
+    "end": 10.88
+   },
+   {
+    "text": "eine",
+    "start": 10.96,
+    "end": 11.12
+   },
+   {
+    "text": "winzige",
+    "start": 11.28,
+    "end": 11.68
+   },
+   {
+    "text": "Luftblase.",
+    "start": 11.76,
+    "end": 12.56
+   },
+   {
+    "text": "Jetzt",
+    "start": 13.04,
+    "end": 13.36
+   },
+   {
+    "text": "brennt",
+    "start": 13.44,
+    "end": 13.6
+   },
+   {
+    "text": "der",
+    "start": 13.68,
+    "end": 13.76
+   },
+   {
+    "text": "Papierkorb,",
+    "start": 13.8,
+    "end": 14.72
+   },
+   {
+    "text": "die",
+    "start": 14.8,
+    "end": 14.88
+   },
+   {
+    "text": "Hitze",
+    "start": 15,
+    "end": 15.28
+   },
+   {
+    "text": "steigt",
+    "start": 15.36,
+    "end": 15.68
+   },
+   {
+    "text": "zur",
+    "start": 15.72,
+    "end": 15.84
+   },
+   {
+    "text": "Decke.",
+    "start": 15.96,
+    "end": 16.24
+   },
+   {
+    "text": "Die",
+    "start": 16.56,
+    "end": 16.64
+   },
+   {
+    "text": "Flüssigkeit",
+    "start": 16.72,
+    "end": 17.28
+   },
+   {
+    "text": "dehnt",
+    "start": 17.32,
+    "end": 17.52
+   },
+   {
+    "text": "sich",
+    "start": 17.573,
+    "end": 17.68
+   },
+   {
+    "text": "aus,",
+    "start": 17.84,
+    "end": 18.32
+   },
+   {
+    "text": "die",
+    "start": 18.36,
+    "end": 18.4
+   },
+   {
+    "text": "Blase",
+    "start": 18.48,
+    "end": 18.88
+   },
+   {
+    "text": "verschwindet.",
+    "start": 18.96,
+    "end": 19.68
+   },
+   {
+    "text": "Bei",
+    "start": 20,
+    "end": 20.16
+   },
+   {
+    "text": "etwa",
+    "start": 20.24,
+    "end": 20.4
+   },
+   {
+    "text": "achtundsechzig",
+    "start": 20.48,
+    "end": 21.12
+   },
+   {
+    "text": "Grad",
+    "start": 21.28,
+    "end": 21.52
+   },
+   {
+    "text": "platzt",
+    "start": 21.68,
+    "end": 22
+   },
+   {
+    "text": "das",
+    "start": 22.08,
+    "end": 22.24
+   },
+   {
+    "text": "Glas.",
+    "start": 22.32,
+    "end": 22.84
+   },
+   {
+    "text": "Der",
+    "start": 22.96,
+    "end": 23.12
+   },
+   {
+    "text": "Stopfen",
+    "start": 23.2,
+    "end": 23.6
+   },
+   {
+    "text": "fliegt",
+    "start": 23.64,
+    "end": 23.84
+   },
+   {
+    "text": "raus,",
+    "start": 23.92,
+    "end": 24.4
+   },
+   {
+    "text": "das",
+    "start": 24.48,
+    "end": 24.56
+   },
+   {
+    "text": "Wasser",
+    "start": 24.64,
+    "end": 24.96
+   },
+   {
+    "text": "schießt",
+    "start": 25.12,
+    "end": 25.44
+   },
+   {
+    "text": "hinterher.",
+    "start": 25.48,
+    "end": 26.08
+   },
+   {
+    "text": "Ein",
+    "start": 26.4,
+    "end": 26.48
+   },
+   {
+    "text": "gezackter",
+    "start": 26.6,
+    "end": 27.04
+   },
+   {
+    "text": "Teller",
+    "start": 27.12,
+    "end": 27.44
+   },
+   {
+    "text": "macht",
+    "start": 27.52,
+    "end": 27.68
+   },
+   {
+    "text": "daraus",
+    "start": 27.72,
+    "end": 28.08
+   },
+   {
+    "text": "Regen.",
+    "start": 28.2,
+    "end": 28.56
+   },
+   {
+    "text": "Im",
+    "start": 28.96,
+    "end": 29.04
+   },
+   {
+    "text": "Film",
+    "start": 29.2,
+    "end": 29.52
+   },
+   {
+    "text": "duscht",
+    "start": 29.6,
+    "end": 29.92
+   },
+   {
+    "text": "jetzt",
+    "start": 30,
+    "end": 30.16
+   },
+   {
+    "text": "das",
+    "start": 30.28,
+    "end": 30.4
+   },
+   {
+    "text": "ganze",
+    "start": 30.48,
+    "end": 30.72
+   },
+   {
+    "text": "Hotel.",
+    "start": 30.8,
+    "end": 31.48
+   },
+   {
+    "text": "In",
+    "start": 31.68,
+    "end": 31.84
+   },
+   {
+    "text": "echt",
+    "start": 31.96,
+    "end": 32.24
+   },
+   {
+    "text": "sprüht",
+    "start": 32.32,
+    "end": 32.64
+   },
+   {
+    "text": "meist",
+    "start": 32.72,
+    "end": 32.96
+   },
+   {
+    "text": "nur",
+    "start": 33,
+    "end": 33.12
+   },
+   {
+    "text": "der",
+    "start": 33.2,
+    "end": 33.28
+   },
+   {
+    "text": "eine",
+    "start": 33.36,
+    "end": 33.6
+   },
+   {
+    "text": "über",
+    "start": 33.72,
+    "end": 33.84
+   },
+   {
+    "text": "dem",
+    "start": 33.92,
+    "end": 34
+   },
+   {
+    "text": "Feuer.",
+    "start": 34.08,
+    "end": 34.72
+   },
+   {
+    "text": "Und",
+    "start": 34.8,
+    "end": 34.88
+   },
+   {
+    "text": "genau",
+    "start": 34.96,
+    "end": 35.36
+   },
+   {
+    "text": "da",
+    "start": 35.52,
+    "end": 35.76
+   },
+   {
+    "text": "hängt",
+    "start": 35.92,
+    "end": 36.16
+   },
+   {
+    "text": "dein",
+    "start": 36.2,
+    "end": 36.4
+   },
+   {
+    "text": "Hemd.",
+    "start": 36.48,
+    "end": 37.12
+   }
+  ]
+ }
+]

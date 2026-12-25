@@ -1,0 +1,370 @@
+{
+ "slug": "sprinkler-glasroehrchen",
+ "title": "Häng nie dein Hemd an dieses Ding",
+ "question": "Was hält das Wasser im Sprinkler zurück, bis es brennt?",
+ "description": "Im Sprinkler hält ein kleines Glasröhrchen das Wasser zurück. Hitze lässt es platzen, ein Kleiderbügel kann es beschädigen. Und meistens öffnet nur der Sprinkler über dem Feuer.",
+ "hashtags": [
+  "#sprinkler",
+  "#technik",
+  "#fakten",
+  "#3danimation",
+  "#shorts"
+ ],
+ "tags": [
+  "sprinkler",
+  "sprinkler funktion",
+  "glasröhrchen",
+  "wie funktioniert ein sprinkler",
+  "brandschutz",
+  "68 grad",
+  "hotel",
+  "querschnitt",
+  "technik erklärt",
+  "3d animation"
+ ],
+ "first_comment": "Hast du im Hotel schon mal etwas an den Sprinkler gehängt?",
+ "cover_text": "Bloß nicht aufhängen",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "HOW IT WORKS - Fire Suppression Sprinkler Head #shorts",
+   "views": 1103016,
+   "url": "https://www.youtube.com/watch?v=TsXWz7vOnqw"
+  },
+  {
+   "title": "How Fire Sprinklers Work Without Electricity! 😱 The Science Behind Automatic Fire Sprinklers #facts",
+   "views": 838633,
+   "url": "https://www.youtube.com/watch?v=2u3YRLHL998"
+  },
+  {
+   "title": "How fire sprinkler systems work (3D Animation)",
+   "views": 570727,
+   "url": "https://www.youtube.com/watch?v=_DjvcDCo-MA"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Dinge an den Sprinkler zu hängen kann ihn beschädigen und auslösen",
+   "url": "https://frederickcountymd.gov/2350/Sprinkler-Myths-Facts",
+   "zitat": "(accidental discharge is usually because of) people hanging items from the sprinkler and damaging the head",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Über dem Sprinkler steht Wasser unter Druck (gilt für die Nassanlage, die häufigste Bauart; Trockenanlagen haben Druckluft im Rohr)",
+   "url": "https://www.baunetzwissen.de/brandschutz/fachwissen/loeschanlagen--mittel/sprinkleranlagen-3186195",
+   "zitat": "Hierbei ist das gesamte, gleichmäßig im Gebäude verteilte Sprinklerrohrnetz mit Wasser gefüllt und steht unter einem konstanten Wasserdruck.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Das Glasröhrchen verschließt den Sprinkler; die Flüssigkeit dehnt sich aus und sprengt es; nur erhitzte Sprinkler öffnen",
+   "url": "https://www.baunetzwissen.de/glossar/g/glasfaesschen-3160883",
+   "zitat": "Im Brandfall erwärmt sich die Flüssigkeit und bringt infolge von Ausdehnung das Fässchen zum Platzen. ... Bei einem Brand öffnen sich selektiv nur die Sprinkler, deren Glasfässchen die Auslösetemperatur erreicht haben.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Die Luftblase wird zusammengedrückt und verschwindet, dann steigt der Druck schnell bis zum Bruch",
+   "url": "https://www.scribd.com/document/490241477/QR1210GlassBulbFluid-pdf",
+   "zitat": "As heat expands the fluid, the air bubble is compressed and absorbed. When the bubble disappears the pressure rises rapidly until the bulb shatters.",
+   "beleg": "Auszug aus der Websuche; Zuordnung zu genau diesem Treffer (technisches Datenblatt) nicht sicher, gleiche Aussage auch im Wikipedia-Artikel Fire sprinkler"
+  },
+  {
+   "aussage": "Rot steht für 68 Grad",
+   "url": "https://www.baulinks.de/webplugin/2003/1332.php4",
+   "zitat": "Hellrote Ampullen lösen schon bei 57°C aus, rote bei 68°C und violette erst bei 182°C.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Ohne Glas ist der Stopfen frei, das Wasser trifft auf den Teller und wird verteilt",
+   "url": "https://www.explainthatstuff.com/firesprinklers.html",
+   "zitat": "(sinngemäß) Die Hitze sprengt das Glas, der Stopfen wird frei, das Wasser trifft auf den Verteilerteller und breitet sich als Sprühregen aus.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Meistens öffnet nur ein Sprinkler",
+   "url": "https://nxtbook.com/nxtbooks/nfpa/journal_2022spring/index.php?startid=70",
+   "zitat": "In 77 percent of the structure fires where sprinklers operated, only one operated. In 97 percent, five or fewer operated.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Es ist der Sprinkler, der dem Feuer am nächsten ist",
+   "url": "https://www.usfa.fema.gov/gallery/pictographs/pictograph85.html",
+   "zitat": "spraying water on the fire and not the rest of the home",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "In Filmen gehen alle gleichzeitig los",
+   "url": "https://www.mass.gov/doc/the-benefits-of-home-fire-sprinklers/download",
+   "zitat": "(sinngemäß) Filme zeigen, wie alle Sprinkler auslösen, sobald jemand eine Zigarette anzündet oder den Alarm zieht; beides löst sie nicht aus.",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Maße: Glasröhrchen drei oder fünf Millimeter dick, sechzehn oder zwanzig Millimeter lang",
+   "url": "https://www.job-group.com/wp-content/uploads/2023/12/Thermo-Bulbs-Flyer-EN.pdf",
+   "zitat": "F5 16/20 ... F3 16/20 (Durchmesser 5 mm / 3 mm, Länge 16/20 mm)",
+   "beleg": "Auszug aus der Websuche, Seite selbst nicht abrufbar"
+  },
+  {
+   "aussage": "Maße: Halb-Zoll-Gewinde, Gesamtlänge etwa achtundfünfzig Millimeter, Messingrahmen, Dichtscheibe aus Nickel mit PTFE",
+   "url": "https://cdn.shopify.com/s/files/1/2233/5109/files/Ty9691_Spec_Sheet.pdf",
+   "zitat": "2-1/4\" (58 mm) ... 1/2\" (15 mm) NPT ... Sealing Washer: Nickel with PTFE",
+   "beleg": "Auszug aus der Websuche über mehrere Datenblätter; welches Blatt welche Zahl trägt, nicht einzeln geprüft. Nur für das Modell, nicht im Text"
+  },
+  {
+   "aussage": "Aufgehängte Kleidung hat Sprinkler in Hotels schon wirklich ausgelöst (Virginia, Schaden über 690.000 Dollar). Es passiert nicht jedes Mal, deshalb behauptet der Text das auch nicht.",
+   "url": "https://viewfromthewing.com/2019/06/26/hotel-guest-hangs-clothes-on-sprinkler-in-his-room-causes-690000-damage/",
+   "zitat": "resulting in more than $690,000 in damage"
+  },
+  {
+   "aussage": "Nassanlagen sind der Regelfall.",
+   "url": "https://www.vfdb.de/media/referate/referat14/datenblaetter/db_ref14_WLA_Sprinkler_V03_CO.pdf",
+   "zitat": "In der Regel werden Sprinkleranlagen als Nassanlagen ausgeführt, bei denen ständig Wasser bis zum Sprinklerkopf ansteht."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du hängst dein Hemd an den Sprinkler im Hotelzimmer.",
+   "ort": "einfaches helles hotelzimmer (Decke, eine Wand, Bettkante)",
+   "bild": "Jonas steht unter der weißen Zimmerdecke und hängt ein hellblaues Hemd auf einem Holzbügel an den Rahmen des Messing-Sprinklers. Der Sprinkler hängt etwa 4 cm aus einer weißen Deckenrosette, rotes Glasröhrchen gut sichtbar. Papierkorb steht seitlich im Bild.",
+   "bewegung": "Auf 'hängst' schiebt die Hand den Haken über den Rahmenarm, auf 'Sprinkler' schaukelt das Hemd und der Sprinkler ruckt ein kleines Stück.",
+   "kamera": "Halbnah leicht von unten, langsames Heranfahren auf Haken und Sprinkler",
+   "sfx": [
+    {
+     "name": "loeffel_ab",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "wooden clothes hanger hook clinks onto small brass fitting, close, dry"
+    },
+    {
+     "name": "papier_leicht",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "cotton shirt swinging lightly, soft fabric rustle"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Darüber steht Wasser unter Druck.",
+   "ort": "studio",
+   "bild": "Senkrechter Schnitt genau durch Rohr, Decke und Sprinkler: Decke als dünne weiße Platte, darüber das liegende Stahlrohr mit senkrechtem Abzweig, ganz mit blauem Wasser gefüllt. Unten im Abzweig der verschlossene Sprinkler, unter der Decke nur Luft.",
+   "bewegung": "Auf 'Wasser' pulsieren weiße Druckpfeile im Rohr nach unten auf den Stopfen, kleine Schwebeteilchen zittern im Wasser.",
+   "kamera": "Kamera fährt durch die Decke nach oben ins aufgeschnittene Rohr",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 2,
+     "sekunden": 1.2,
+     "prompt": "deep muffled pressurized water hum inside steel pipe, low creak"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Nur ein dünnes Glasröhrchen hält es zurück.",
+   "ort": "studio",
+   "bild": "Nahaufnahme des halb aufgeschnittenen Sprinklers. Reihenfolge von oben nach unten: Gewinde mit Wasserkanal, Stopfen mit dünner Dichtscheibe, Glasröhrchen, Stellschraube im unteren Rahmenkopf, gezackter Teller. Zwei Rahmenarme links und rechts vom Glas. Über dem linken Rahmenarm hängt der Metallhaken des Bügels aus s1, sein Ende dicht neben dem Glas.",
+   "bewegung": "Der Haken pendelt, auf 'Glasröhrchen' tippt seine Spitze leicht ans Glas und das Röhrchen leuchtet auf (es bleibt heil). Auf 'zurück' drückt das Wasser von oben, der Stopfen zittert, das Glas hält dagegen.",
+   "kamera": "Makro, langsame Viertelumkreisung",
+   "sfx": [
+    {
+     "name": "ping_glas",
+     "wort": 3,
+     "sekunden": 0.5,
+     "prompt": "tiny glass tube tapped once, bright delicate ping"
+    },
+    {
+     "name": "spannung_knarren",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "small metal part creaking under pressure, subtle"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Darin: rote Flüssigkeit und eine winzige Luftblase.",
+   "ort": "studio",
+   "bild": "Das Glasröhrchen füllt das Bild: klares Glas, 5 mm dick, 20 mm lang, unten rund, oben zu einer Spitze verschmolzen. Leuchtend rote Flüssigkeit, oben eine kleine Luftblase von etwa 1,5 mm.",
+   "bewegung": "Auf 'Flüssigkeit' schwappt es leicht, auf 'Luftblase' wackelt die Blase und bleibt oben stehen.",
+   "kamera": "Extremes Makro, Kamera fährt am Röhrchen hoch bis zur Blase",
+   "sfx": [
+    {
+     "name": "blubb",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "single tiny bubble blip in small glass tube, cute"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Jetzt brennt der Papierkorb, die Hitze steigt zur Decke.",
+   "ort": "einfaches helles hotelzimmer (wie s1, ohne Mensch)",
+   "bild": "Papierkorb aus Drahtgeflecht mit zerknülltem Papier, Flammen etwa 30 cm hoch. Heiße Luft als durchsichtiges orangefarbenes Band steigt zur Decke und breitet sich dort flach um den Sprinkler aus. Das Hemd aus s1 hängt noch dort, oben am Bildrand sieht man Haken und Kragen; es brennt nicht.",
+   "bewegung": "Auf 'brennt' schlagen Flammen aus dem Korb, auf 'steigt' läuft das Band nach oben und umfließt den Sprinkler.",
+   "kamera": "Start am Korb, Kamera steigt mit der Hitze bis zur Decke",
+   "sfx": [
+    {
+     "name": "feuer_an",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "small paper fire igniting in wastebasket, soft whoomp and crackle"
+    },
+    {
+     "name": "druck_welle",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "warm air rising whoosh, low and soft"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Die Flüssigkeit dehnt sich aus, die Blase verschwindet.",
+   "ort": "studio",
+   "bild": "Wieder das Glasröhrchen groß, Hintergrund hellblau, Rand warm angeleuchtet. Der rote Spiegel steigt, die Blase wird zusammengedrückt, bis das Röhrchen ganz rot ist. Danach drücken weiße Pfeile von innen gegen das Glas.",
+   "bewegung": "Auf 'dehnt' steigt die Flüssigkeit, auf 'verschwindet' schrumpft die Blase auf null, kurz danach erscheinen die Druckpfeile.",
+   "kamera": "Gleiches Makro wie s4, langsam näher",
+   "sfx": [
+    {
+     "name": "gummi_spannen",
+     "wort": 2,
+     "sekunden": 1.0,
+     "prompt": "liquid swelling in tight glass, rising squeaky tension tone"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 7,
+     "sekunden": 0.3,
+     "prompt": "tiny bubble pop, dry"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Bei etwa achtundsechzig Grad platzt das Glas.",
+   "ort": "studio",
+   "bild": "Sprinkler von vorn, daneben ein einfaches Thermometer mit Strichskala, Marke bei achtundsechzig. Auf dem Röhrchen laufen feine Risse, dann zerspringt es in etwa dreißig kleine Splitter und rote Tröpfchen.",
+   "bewegung": "Die Säule des Thermometers steigt bis zur Marke auf 'achtundsechzig', auf 'platzt' springt das Glas, Splitter fliegen in Zeitlupe seitlich weg.",
+   "kamera": "Makro frontal, kurzer Ruck beim Platzen, dann Zeitlupe",
+   "sfx": [
+    {
+     "name": "glas_platzt",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "small glass bulb bursting, crisp sharp shatter with tiny shards tinkling"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Der Stopfen fliegt raus, das Wasser schießt hinterher.",
+   "ort": "studio",
+   "bild": "Schnittmodell wie s3 ohne Glas. Stopfen und Dichtscheibe lösen sich vom Sitz, ein klarer blauer Wasserstrahl von etwa 12 mm schießt senkrecht nach unten durch den Rahmen.",
+   "bewegung": "Auf 'fliegt' kippt der Stopfen nach unten zur Seite heraus, auf 'Wasser' folgt der Strahl von oben nach unten.",
+   "kamera": "Seitlich nah, Kamera fällt mit dem Wasser nach unten",
+   "sfx": [
+    {
+     "name": "plopp_hohl",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "metal plug popping out of pipe, hollow pop"
+    },
+    {
+     "name": "wasserstrahl",
+     "wort": 5,
+     "sekunden": 1.2,
+     "prompt": "strong water jet bursting from nozzle, pressurized spray"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Ein gezackter Teller macht daraus Regen.",
+   "ort": "studio",
+   "bild": "Der gezackte Messingteller von schräg unten: Der Strahl trifft die Mitte, läuft als dünner Film nach außen und verlässt den Rand zwischen den Zacken als runder Schirm aus Tropfen.",
+   "bewegung": "Auf 'Teller' trifft der Strahl auf, auf 'Regen' öffnet sich der Tropfenschirm nach allen Seiten.",
+   "kamera": "Von schräg unten, langsames Zurückfahren, bis der ganze Schirm sichtbar ist",
+   "sfx": [
+    {
+     "name": "sprinkler_regen",
+     "wort": 5,
+     "sekunden": 1.2,
+     "prompt": "wide indoor water spray, dense droplets pattering"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Im Film duscht jetzt das ganze Hotel.",
+   "ort": "studio",
+   "bild": "Puppenhaus-Schnitt durch ein kleines Hotel: drei Etagen, je drei Zimmer mit Bett, in jeder Zimmerdecke ein Sprinkler. Nur im mittleren Zimmer brennt der Papierkorb. In allen neun Zimmern regnet es, das Wasser läuft aus der Haustür.",
+   "bewegung": "Auf 'duscht' gehen alle neun Sprinkler im selben Moment an, auf 'Hotel' schwappt Wasser unten heraus.",
+   "kamera": "Frontal, schnelles Zurückfahren vom mittleren Zimmer auf das ganze Haus",
+   "sfx": [
+    {
+     "name": "sprinkler_regen",
+     "wort": 2,
+     "sekunden": 1.2,
+     "prompt": "many sprinklers starting at once, comedic exaggerated downpour in building"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "In echt sprüht meist nur der eine über dem Feuer.",
+   "ort": "studio",
+   "bild": "Gleiches Puppenhaus, trocken. Nur im mittleren Zimmer sprüht der Sprinkler, die Flammen schrumpfen. In den acht anderen Zimmern bleiben die roten Röhrchen heil und trocken.",
+   "bewegung": "Auf 'eine' geht der eine Sprinkler an, auf 'Feuer' werden die Flammen klein und weißer Dampf steigt auf.",
+   "kamera": "Gleiche Totale wie s10, dann Fahrt ins mittlere Zimmer",
+   "sfx": [
+    {
+     "name": "sprinkler_regen",
+     "wort": 6,
+     "sekunden": 1.0,
+     "prompt": "single sprinkler spray in small room, clear and close"
+    },
+    {
+     "name": "gas_strahl",
+     "wort": 9,
+     "sekunden": 0.8,
+     "prompt": "small fire extinguished by water, steam hiss"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Und genau da hängt dein Hemd.",
+   "ort": "einfaches helles hotelzimmer (wie s1)",
+   "bild": "Jonas steht im Sprühregen neben dem gelöschten Papierkorb und schaut hoch: Das hellblaue Hemd hängt klatschnass am tropfenden Sprinkler, genau wie im ersten Bild. Er greift mit langem Gesicht nach dem Bügel.",
+   "bewegung": "Auf 'hängt' schwenkt sein Blick nach oben, auf 'Hemd' tropft es vom Ärmel auf seine Stirn, die Hand geht zum Bügel wie in s1.",
+   "kamera": "Gleicher Ausschnitt wie s1, damit die Schleife passt",
+   "sfx": [
+    {
+     "name": "wassertropfen",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "soaked shirt dripping, single comic water plop on forehead"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Sprinkler hängend, Messing, Gesamtlänge 58 mm: Gewindestutzen Halb-Zoll (außen 21 mm, 12 mm lang, Schraubgewinde als Kurve), Sechskant 25 mm breit, Wasserkanal 12 mm; zwei gebogene Rahmenarme (Querschnitt 3 x 5 mm, lichter Abstand 16 mm), unterer Rahmenkopf 8 mm mit Stellschraube. Halbierbar per Boolean",
+  "Stopfen als Drehteil 13 mm Durchmesser, 5 mm hoch, mit Mulde für das Glas, darüber Dichtscheibe 15 mm Durchmesser, 0,6 mm dick; sitzt von unten auf der Kanalöffnung",
+  "Glasröhrchen als Drehteil: 5 mm dick, 20 mm lang, Wand 0,5 mm, ein Ende rund, ein Ende spitz verschmolzen; rote Flüssigkeit als eigener Körper mit verstellbarem Spiegel, Luftblase 1,5 mm; zweite Fassung in etwa dreißig Splitter zerlegt",
+  "Teller gezackt, 28 mm Durchmesser, 1,2 mm dick, 12 Zacken, leicht gewölbt, unter dem Rahmenkopf",
+  "Stahlrohr 34 mm außen, 300 mm lang, mit senkrechtem Abzweig 27 mm; halbiert, Wasserfüllung blau; Deckenplatte 12 mm dick, Rosette 60 mm Durchmesser",
+  "Wasserstrahl 12 mm dick, Wasserfilm auf dem Teller, Tropfenschirm als Partikel oder Instanzen (Durchmesser unten etwa 3 m), Zeitlupe",
+  "Papierkorb Drahtgeflecht 28 cm hoch, 25 cm Durchmesser, Papierknäuel, Flammen aus 5 bis 7 verformten Tropfenkörpern bis 30 cm, Hitzeband als durchsichtige Fläche; steht etwa 60 cm neben der Achse des Sprinklers",
+  "Hemd hellblau auf Holzbügel (Bügel 42 cm breit, Hemd 75 cm lang), trocken und nass (dunkler, anliegend, Tropfen)",
+  "Hotelzimmer schlicht: Decke 2,5 m hoch, eine Wand, Bettkante; Puppenhaus drei mal drei Zimmer, je 30 x 30 x 25 cm, mit Mini-Sprinkler, Bett, Papierkorb",
+  "Thermometer mit Säule und Strichskala, Marke bei 68; weiße Druckpfeile",
+  "Mensch: jonas in s1 und s12, T-Shirt, Gesicht erst zufrieden, dann lang"
+ ],
+ "offene_punkte": [
+  "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft.",
+  "'Meist nur der eine' beruht auf US-Zahlen der Brandschutzorganisation NFPA (77 Prozent der Brände, bei denen Sprinkler auslösten)."
+ ]
+}
