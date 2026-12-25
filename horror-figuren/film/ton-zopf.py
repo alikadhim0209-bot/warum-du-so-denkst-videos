@@ -70,10 +70,15 @@ for t, g, q in ((T0 + .42, .16, .42), (T0 + .78, .20, .36), (T1 + .22, .18, .40)
 for t, g, q in ((T1 - .02, .14, .62), (T1 + .12, .14, .55), (T1 + 1.0, .09, .7), (T1 + 1.9, .09, .5)): G(t, K('wassertropfen_2', 0, .5, aus=.3, tempo=q), g, .1, .08)
 G(T1 + .6, K('atem_frau', 0, 1.3, lo=120, hi=2400, aus=.5, tempo=.7), .12, 0, .1)
 k = spitze('spannung_steigt', 1, 4.6); G(T1 + .05 - 2.6, K('spannung_steigt', 1.7, 4.35, ein=.6, aus=.05), .10); G(T1 + .05, K('schlag_tief', 0, 2.4, hi=1100, aus=1.4), .24)
+# Der Blick trifft die Kamera: harter Schlag, tiefer Druck, danach kippt alles ins Schwarz
+b0 = S['BLICK']; G(b0 - .02, K('schreck', aus=.6), .40, 0, .2); G(b0, K('schlag_tief', 0, 1.9, aus=.25), .42); G(b0 + .10, K('erschrecken_1', .45, 1.9, lo=120, hi=5000, aus=.6), .16, 0, .2)
+# Freitag: sie atmet unter dem Haar, dann zieht der Mund das Haar ein
+G(E('E9') - .15, K('stoff', 0, 1.1, lo=150, hi=2600, ein=.2, aus=.6), .045); G(E('E9') + .22, K('atem_frau', 0, 1.3, lo=150, hi=1900, ein=.1, aus=.5, tempo=.95), .10, 0, .06)
+G(S['SOG'][0] - .06, K('atem_frau', 0, 1.35, lo=180, hi=3400, ein=.05, aus=.35, tempo=1.15), .20, 0, .06); G(S['SOG'][0] + .10, K('stoff', 1.0, 1.7, lo=500, hi=5000, aus=.3), .05)
 G(C['fr'] + .05, K('stoff', 0, .6, aus=.3), .04); G(C['karte'] + .05, K('schlag_tief', 0, 1.9, hi=500, aus=1.2), .07)
 # Summen: erst aus dem Handy, nach dem Ausschalten laeuft dieselbe Melodie nah am Ohr weiter, wandert hinter sie und bricht ab
 hs = K('mama_summen'); hs = hs/np.sqrt((hs**2).mean())*.1; a, b = C['nah'] + .35, C['leer'] + .30; n = int((b - a)*SR); x = np.tile(hs, n//len(hs) + 1)[:n].copy(); t = a + np.arange(n)/SR
-fern = filt(x, 420, 3000)*1.1; nah = filt(x, 130, 7000); u = np.clip((t - S['DRUCK'] - .10)/.5, 0, 1); g = np.interp(t, [a, a + 1.2, C['lacht'] - .1, C['lacht'], C['anruf'], C['video'], C['mund1'], S['DRUCK'], S['DRUCK'] + .1, C['summt'], C['dreht'], b - .05, b], [0, .20, .24, .05, .10, .42, .16, .20, .02, .46, .62, .72, 0])
+fern = filt(x, 420, 3000)*1.1; nah = filt(x, 130, 7000); u = np.clip((t - S['DRUCK'] - .10)/.5, 0, 1); g = np.interp(t, [a, a + 1.2, C['lacht'] - .1, C['lacht'], C['anruf'], C['video'], C['mund1'], S['DRUCK'], S['DRUCK'] + .1, C['summt'], C['dreht'], b - .05, b], [0, .20, .24, .06, .34, .42, .16, .20, .02, .46, .62, .72, 0])
 y = (fern*(1 - u) + nah*u)*g; pan = np.interp(t, [C['summt'], C['hinter'], C['dreht'], C['dreht'] + .5, C['leer']], [0, .35, .5, -.6, .55])
 hm = np.zeros((N, 2), F4); i = int(a*SR); hm[i:i + n, 0] = y*np.sqrt((1 - pan)/2)*1.414; hm[i:i + n, 1] = y*np.sqrt((1 + pan)/2)*1.414
 a, b = C['hell'] + .55, P['dauer'] - .15; n = int((b - a)*SR); x = np.resize(hs, n); t = a + np.arange(n)/SR; y = filt(x, 130, 5200)*np.interp(t, [a, a + 1.3, C['zurueck'], C['karte'], b], [0, .34, .40, .16, 0]); i = int(a*SR)
@@ -87,13 +92,13 @@ def stueck(a, b, n, ab, db, ein=2., aus=1.):
 for q in [(1.7, C['kette'], 'unten', 14, -43, 3, 1.), (C['mi'], C['dusche'], 'unten', 40, -41, 2, .3), (C['oben'], C['bett'], 'unten', 70, -40, 1.5, .5), (C['handy'], C['lacht'], 'doppel', 255, -38, 2, .3), (C['aus'] + 1.5, C['leer'] + .3, 'steigt', 40, -37, 2.5, .04), (C['bad'], C['gummi'], 'unten', 100, -41, 1.2, 1.), (C['teilt'] + .3, C['schwarz2'], 'steigt', 78, -33, 1.2, .02)]: stueck(*q)
 # ---------------------------------------------------------------- Mischung: unter jedem Satz so weit absenken, dass die Stimme klar darueber liegt
 b1 = lambda x: filt(x.mean(1), 300, 4000); q1 = b1(st); tk = np.arange(N//480 + 1)*.01
-def senke(x, ziel, tief):
+def senke(x, ziel, tief, extra={}):
     q2 = b1(x); gk = np.ones(len(tk))
     for k, z in Z.items():
-        a, b = int(z['a']*SR), int(z['b']*SR); f = nl(q1[a:b]) - nl(q2[a:b]) - ziel
+        a, b = int(z['a']*SR), int(z['b']*SR); f = nl(q1[a:b]) - nl(q2[a:b]) - extra.get(k, ziel)
         if f < 0: g = 10**(max(f, -tief)/20); gk = np.minimum(gk, np.interp(tk, [z['a'] - .25, z['a'] - .02, z['b'], z['b'] + .35], [1, g, g, 1]))
     x *= np.interp(np.arange(N)/SR, tk, gk).astype(F4)[:, None]
-n0 = int(C['schwarz2']*SR); n1 = int(C['fr']*SR); grund = mus*.8; senke(grund, 23, 16); senke(fx, 18, 14); senke(hm, 12, 10); fx += hm; fx[n0:n1] *= np.exp(-np.arange(n1 - n0)/SR/.03)[:, None]; bg = grund + fx; m = st*.95 + bg
+n0 = int(C['schwarz2']*SR); n1 = int(C['fr']*SR); grund = mus*.8; senke(grund, 23, 16); senke(fx, 18, 14); senke(hm, 12, 10, dict(M0=9)); fx += hm; fx[n0:n1] *= np.exp(-np.arange(n1 - n0)/SR/.03)[:, None]; bg = grund + fx; m = st*.95 + bg
 for c in (0, 1): m[:, c] = filt(m[:, c], 30)
 m = np.tanh(m*1.2)/1.2; n4 = int(.25*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m /= max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT')
 print('Stimme %.1f dB, Musik %.1f, Regen %.1f, Geraeusche %.1f' % (nl(st), nl(mus), nl(bett), nl(fx))); s2 = b1(bg); s1 = b1(st)
