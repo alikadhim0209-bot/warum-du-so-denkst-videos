@@ -437,7 +437,7 @@ def s9(t):          # crisps pour on the scale, the display counts up to the wei
         k = st(f, g_-8, g_+2); O.location = (-1.30-1.6*k, .10, 4.55+1.3*k); O.rotation_euler = (0, pi*.70+.05*sin(f*1.1)*(1-k), 0); s = 1+.10*max(0, stoss(f, g_+1, 1, 5, .8)); s *= .88; Bg.scale = (s, s, s); LZ.default_value = 2.4+5*max(0, stoss(f, g_+1, 1, 6, 1.1))
     jedes(stell); fahrt(lambda f: (A_(-.5+.8*st(f, 1, t.N), -9.4+1.0*st(f, 1, t.N), 2.5)+zitter(f, 5), A_(.22+.10*st(f, 1, t.N), 0, 1.02-.05*st(f, 1, t.N)), 55+3*st(f, 1, t.N)), 55)
 def s10(t):         # the bag grows, the crisps do not. Lena is not amused
-    import motion as Mo; from actors import eyes; studio(s=1.25, mitte=(0, 0, .95)); p = t.wort('Packungen'); l = t.wort('leer'); v = t.wort('Verbraucherschützer'); h = mensch('lena', 'drinnen', loc=(.36, .02), dreh=-28); Mo.idle(h, 0, t.N, seed=3); Mo.set_pose(h, 'steht_arme_verschraenkt', 0); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'geschockt', p+8); Mo.emotion(h, 'genervt', v-3); e = eyes(h); gesichtslicht(e, .8)
+    import motion as Mo; from actors import eyes; studio(s=1.25, mitte=(0, 0, .95)); p = t.wort('Packungen'); l = t.wort('leer'); v = t.wort('Verbraucherschützer'); h = mensch('lena', 'drinnen', loc=(.36, .02), dreh=-28); Mo.idle(h, 0, t.N, seed=3); arm = dict(space='sh', at=(.108, -.060, -.550), dir=(-.02, -.10, -1), palm=(-1, .25, 0), pole=(.35, 1, 0), curl=(6, 9, 12, 15), thumb=(8, 12, 14), thumb_in=8, joints=(1., 1.1, .7), spread=0); Mo.set_pose(h, 'steht_frei', 0, arm_L=arm, arm_R=arm); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'geschockt', p+8); Mo.emotion(h, 'genervt', v-3); e = eyes(h); gesichtslicht(e, .8)
     zyl(1.15, .08, (0, .1, -.041), mat('podest', '#8fd0f0', .45), kante=.02); bx = -.30; X = steht('zu').astype('f8'); m = .21; B_ = folie(X, 'hinten', massstab=m); C = chips([r for r in pack('vorn') if r[3] < 1.42], m); G_ = gruppe([B_]+C, (0, 0, 0)); G_.location = (bx, .02, .01); ga = GasVorn(X, ZF, m=gasmat('gas10')); GG = gruppe(ga.O, (0, 0, 0)); GG.location = G_.location; GG.scale = [m]*3; P0 = raumpunkte(X, 130, ZF+.06, 2.8, 4); S = Schweben(P0, 5, .05); N2 = Teile(130, 'gas', .026, blau()); N2.o.parent = GG; q = X.shape[1]//2; za = X[..., 2]
     hoehe = lambda f: 3.0+(1.78/m-3.0)*(st(f, p-3, l)+.03*stoss(f, l, 1, 5, 1.)); streck = lambda z, H_: np.where(z < ZF, z, ZF+(z-ZF)*(H_-ZF)/(3.0-ZF))
     gk = [np.empty(len(o.data.vertices)*3, 'f4') for o in ga.O]; [o.data.vertices.foreach_get('co', k) for o, k in zip(ga.O, gk)]
@@ -447,7 +447,7 @@ def s10(t):         # the bag grows, the crisps do not. Lena is not amused
         gasstark(ga.m, .32+.12*st(f, l-6, l), f)
     jedes(stell); Mo.look(h, (bx, -.1, .45), 0, head=.6); Mo.look(h, (bx, -.1, 1.0), p+6, head=.7); Mo.look(h, (bx, -.1, 1.95), l-6, head=.8)
     for i, f in enumerate(range(v+2, t.N-2, 6)): Mo.look(h, (bx-.55+1.3*(i % 2), -.9, 1.62), f, head=.95)
-    def cam(f): a = st(f, p-2, l); b = st(f, v-8, v+8); return A_(-.12+.06*a+.06*b, -4.5, .70+.45*a+.35*b)+zitter(f, 2), A_(-.10+.13*a-.03*b, 0, .50+.22*a+.47*b), 88-23*a+38*b+3*st(f, v+8, t.N)
+    def cam(f): a = st(f, p-2, l); b = st(f, v-8, v+8); return A_(-.12+.06*a+.16*b, -4.5, .90+.25*a+.35*b)+zitter(f, 2), A_(.07-.04*a+.13*b, 0, .74+.02*a+.52*b), 70-5*a+17*b+3*st(f, v+8, t.N)
     fahrt(cam, 60)
 def schild(gross, klein, x, y, z):
     """price tag 7 x 4 cm (1.75 x 1.0 dm for the eye): big price, small price per kilo that grows out later"""

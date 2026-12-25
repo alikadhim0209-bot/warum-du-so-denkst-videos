@@ -386,6 +386,9 @@
    "figur": [
     0.95,
     0.06
+   ],
+   "ohne": [
+    "tisch_glas"
    ]
   },
   {
@@ -478,16 +481,33 @@
      "look": "lena",
      "prop": {
       "kind": "umschlag",
-      "hand": "L"
+      "hand": "L",
+      "grip": "brief",
+      "als": "brief",
+      "data": {
+       "marke": false,
+       "text": "Für meinen\nBruder Jonas",
+       "groesse": 250
+      }
      },
      "empty": "R",
      "over": {
       "arm_L": {
        "base": "papier_lesen",
        "at": [
-        -0.05,
-        -0.29,
-        -0.24
+        -0.145,
+        -0.358,
+        -0.265
+       ],
+       "dir": [
+        -0.306,
+        -0.668,
+        0.678
+       ],
+       "palm": [
+        -0.269,
+        0.744,
+        0.612
        ]
       }
      }
@@ -652,7 +672,14 @@
      "look": "lena",
      "prop": {
       "kind": "umschlag",
-      "hand": "L"
+      "hand": "L",
+      "grip": "brief",
+      "als": "brief",
+      "data": {
+       "marke": false,
+       "text": "Für meinen\nBruder Jonas",
+       "groesse": 250
+      }
      },
      "empty": "R",
      "shift": [
@@ -664,9 +691,19 @@
       "arm_L": {
        "base": "papier_lesen",
        "at": [
-        -0.05,
-        -0.29,
-        -0.3
+        -0.145,
+        -0.358,
+        -0.265
+       ],
+       "dir": [
+        -0.306,
+        -0.668,
+        0.678
+       ],
+       "palm": [
+        -0.269,
+        0.744,
+        0.612
        ]
       }
      }
@@ -953,7 +990,14 @@
      "look": "jonas",
      "prop": {
       "kind": "umschlag",
-      "hand": "L"
+      "hand": "L",
+      "grip": "brief",
+      "als": "brief",
+      "data": {
+       "marke": false,
+       "text": "Für meinen\nBruder Jonas",
+       "groesse": 250
+      }
      },
      "beats": [
       {
@@ -967,9 +1011,19 @@
       "arm_L": {
        "base": "papier_lesen",
        "at": [
-        -0.05,
-        -0.29,
-        -0.24
+        -0.145,
+        -0.358,
+        -0.265
+       ],
+       "dir": [
+        -0.306,
+        -0.668,
+        0.678
+       ],
+       "palm": [
+        -0.269,
+        0.744,
+        0.612
        ]
       }
      }
@@ -1080,6 +1134,9 @@
    "figur": [
     0.95,
     0.06
+   ],
+   "ohne": [
+    "tisch_glas"
    ]
   },
   {
