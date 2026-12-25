@@ -754,7 +754,11 @@
      "word": 2
     }
    ],
-   "note": "Emil steht an der zweiten Tür und ruft zurück in seine Wohnung. In der Hand trägt er schon seinen blauen Becher."
+   "note": "Emil steht an der zweiten Tür und ruft zurück in seine Wohnung. In der Hand trägt er schon seinen blauen Becher.",
+   "figur": [
+    0.8,
+    0.06
+   ]
   },
   {
    "id": "s16",
@@ -790,7 +794,11 @@
     }
    ],
    "sfx": [],
-   "note": "Aus Ruths Tür gesehen: Emil hält stolz seinen blauen Becher hoch. Verstehen: Auch er war längst bereit. Der blaue Becher kommt im letzten Bild wieder."
+   "note": "Aus Ruths Tür gesehen: Emil hält stolz seinen blauen Becher hoch. Verstehen: Auch er war längst bereit. Der blaue Becher kommt im letzten Bild wieder.",
+   "figur": [
+    0.8,
+    0.06
+   ]
   },
   {
    "id": "s17",
@@ -885,7 +893,7 @@
    "size": "halbtotal",
    "angle": "links",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "ruth",
@@ -925,7 +933,17 @@
      "word": 0
     }
    ],
-   "note": "Abends: Ruth und Karim sitzen sich am Tisch gegenüber und lachen. Der leere Stuhl vom Anfang ist besetzt."
+   "note": "Abends: Ruth und Karim sitzen sich am Tisch gegenüber und lachen. Der leere Stuhl vom Anfang ist besetzt.",
+   "naeher": {
+    "line": "l22",
+    "word": 0,
+    "faktor": 1.2,
+    "mitte": [
+     0.4875,
+     0.44
+    ]
+   },
+   "rand": 1.02
   },
   {
    "id": "s20",
