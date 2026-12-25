@@ -2354,7 +2354,8 @@
 "variant": "tag",
 "surface": "wand",
 "data": {
-"zeit": "18:00"
+"zeit": "18:00",
+"hoch": 0.09
 }
 },
 "note": "Bürouhr zeigt genau 18:00. Das Schloss klickt aus dem Off."
