@@ -512,8 +512,10 @@ EINL = 'EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock'
 def _(S, d):
     im = graphic('karte', text=EINL, stil='ruth', w=1500, h=1150, farbe='#fbf4e2'); f = d.get('faecher'); g = np.random.default_rng(4); sz = (.150, .115)
     for i in range(12):
-        o = p.papier(im, sz, wave=.0010, curl=.001, crumple=.0032 if f else 0, seed=i+1); l = i == 11; x, y, a = (0, -.010, -4) if l else ((i % 4-1.5)*.050+g.normal(0, .006), .115-(i//4)*.040+g.normal(0, .006), g.normal(0, 14)) if f else (g.normal(0, .0012), g.normal(0, .0012), -4+g.normal(0, 1.4)); lay(o, x, y, .0004+i*(.0016 if f else .0007), yaw=a)
-    b_ = None if f else __import__('props_insert')._deko(S, .10, .15); kam(S, (0, .012 if f else 0, .008), .180 if f else .163, 60, 0, 85, .10)
+        o = p.papier(im, sz, wave=.0010, curl=.001, crumple=.0010 if f else 0, seed=i+1); l = i == 11; x, y, a = (0, -.010, -4) if l else ((i % 4-1.5)*.050+g.normal(0, .006), .115-(i//4)*.040+g.normal(0, .006), g.normal(0, 14)) if f else (g.normal(0, .0012), g.normal(0, .0012), -4+g.normal(0, 1.4)); lay(o, x, y, .0004+i*(.0024 if f else .0007), yaw=a)
+    b_ = None if f else __import__('props_insert')._deko(S, .10, .15); kam(S, (0, .020 if f else 0, .022 if f else .008), .215 if f else .163, 60, 0, 85, .10)
+@rez(ZT+'s10')
+def _(S, d): b_klingel(S, d); kam(S, (.020, -.012, .004), .172, 4, -24, 85, .07)
 # ------------------------------------------------------------------ dispatch
 def b_schild(S, d):
     im = graphic('pappschild', text=G.meta(d['img'])['data'].get('text', '')) if d.get('img') else graphic('pappschild', text=' '); o = make('schild', img=im, w=.36, h=.24); lay(o, 0, .06, flat=False, yaw=-4, lift=-11); kam(S, (0, .05, .125), .385, 8, 0, 70, .08)
