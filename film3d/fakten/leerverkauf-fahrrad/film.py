@@ -145,10 +145,10 @@ def s2(t):          # Ruth pushes the bicycle over, wants her fee
     Mo.emotion(ru, 'freundlich', 0, 1.2); Mo.look(ru, k, 0, head=.2); Mo.look(ru, (.1, -3, 1.45), ge+4, head=.6); Mo.emotion(ru, 'schmunzelt', ge-6, 1.4); Mo.emotion(k, 'strahlt', 0, 1.2); Mo.look(k, (-.05, .1, 1.0), 0, head=.25); Mo.look(k, (-.40, 0, 1.26), ge-4, head=.25); Mo.emotion(k, 'lacht', ge, .9)
     haltung(ru, 0, 'haengt', sa(-.10), chest=(8, 0, 3)); haltung(ru, 2, 'haengt', sa(x1), 15, chest=(12, 0, -4)); haltung(ru, ge-9, reib, sa(x1), 8, chest=(5, 0, 0))
     g = Vector(r['griffL']); ziel = am_griff((g.x+x1, g.y, g.z), (0, -1, -.12), pole=(-.6, .7, -.7)); haltung(k, 0, arm((.27, .34, 1.18), (-.2, -.95, .1), (0, -.1, -1), (-.6, .7, -.7), OFFEN), 'haengt', chest=(5, 0, 0)); haltung(k, gl-4, ziel, 'haengt', 8, chest=(8, 0, 4))
-    rad_folgt(r, ru, 'L', 1, 26, t.N); m = muenzpaar(); m.scale = (1.7,)*3; in_hand(m, ru, 'R', 1, t.N, t.N, (90, 0, 0), a=(.066, .016, .012))
+    rad_folgt(r, ru, 'L', 1, 26, t.N); m = muenzpaar(); m.scale = (1.7,)*3; in_hand(m, ru, 'R', 1, t.N, t.N, (90, 0, 0), a=(.050, .022, .012))
     for f in range(ge, t.N+1): m.delta_location = (.004*math.sin(f*1.7), 0, .003*math.cos(f*1.7)); m.keyframe_insert('delta_location', frame=f)
     for i, f in enumerate((ge+2, ge+6, ge+10)): haltung(k, f, ziel, 'haengt', 4, chest=(8, 0, 4), head=(8 if i % 2 == 0 else -2, 0, 0))
-    kam([(1, (-.02, 0, 1.05), 1.08, -6, 2), (ge-6, (.03, 0, 1.08), 1.08, 3, 2), (t.N, (.0, 0, 1.12), 1.0, 5, 2)], 58)
+    kam([(1, (-.02, 0, 1.05), 1.08, -6, 2), (ge-13, (.02, 0, 1.08), 1.08, 1, 2), (ge+1, (-.25, 0, 1.24), .74, -3, 2), (t.N, (-.27, 0, 1.25), .69, -5, 2)], 58)
 def s3(t):          # five notes change hands, the bicycle leaves
     platz(None); r = fahrrad((-.02, 0), 180, staender=False); za, fu = t.wort('zahlt'), t.wort('fünfhundert')
     j, e1, Mo = person(t, 'jonas', -.42, .42, 10, 3, licht_=.42); k, e2, _ = person(t, 'karim', .46, .42, -12, 4, licht_=.45); g = Vector(r['wurzel'].matrix_world @ Vector(r['griffR']))
@@ -161,7 +161,7 @@ def s3(t):          # five notes change hands, the bicycle leaves
     x0 = j.rig.location.x                                                                     # he walks off with it
     for f in range(1, t.N+1): s = 1.75*max(0, (f-fu-3)/21)**1.6; j.rig.location = (x0-s, j.rig.location.y, .012*abs(math.sin(s*5.5))); j.rig.keyframe_insert('location', frame=f)
     rollen(r, [(f, 1.75*max(0, (f-fu-3)/21)**1.6) for f in range(1, t.N+1)], 'linear', t.N)
-    kam([(1, (-.02, 0, 1.17), 1.02, -4, 2), (za+6, (.0, 0, 1.18), 1.0, 2, 2), (t.N, (.33, 0, 1.24), .76, 9, 2)], 58)
+    kam([(1, (-.06, 0, 1.16), 1.12, -4, 2), (za+6, (-.03, 0, 1.17), 1.06, 2, 2), (t.N, (.33, 0, 1.24), .76, 9, 2)], 58)
 def s4(t):          # the price falls: flaps rattle, the sign drops in jerks
     studio(s=.8, mitte=(0, 0, .75), key=.8); fa = t.wort('fällt'); r = fahrrad((-.16, .55), -38, einschlag=-10); boden()
     K = Klapptafel(3, 500); K.g.scale = (1.3,)*3; K.zeige(fa-1, 300, 3, 1, ueber=(480, 420, 350)); K.fertig(t.N); z = 1.50; W = [(1, z+.02), (fa-3, z)]
@@ -194,7 +194,7 @@ def s6(t):          # buys one, gives it back, she rings the bell
             f0 = ka+(i-2)*3; key(q, 'location', [(1, tuple(q.location)), (f0, tuple(q.location)), (f0+5, (.12, -.05, .10)), (f0+12, (.85, -.10, .22+.05*i))], 'rein'); key(q, 'rotation_euler', [(1, (0, a, 0)), (f0, (0, a, 0)), (f0+12, (.8, a+1.9, .7))], 'rein')
         else: key(q, 'rotation_euler', [(1, a), (ka+8, a), (ka+14, math.radians(-10+20*i))], 'weich', 1)
     klingeln(r, zu+4)
-    kam([(1, (.07, 0, 1.11), 1.08, 6, 2), (gi, (.04, 0, 1.10), 1.08, 3, 2), (t.N, (-.0, 0, 1.11), 1.03, -5, 2)], 58)
+    kam([(1, (.07, 0, 1.11), 1.08, 6, 2), (gi, (.04, 0, 1.10), 1.08, 3, 2), (t.N, (-.07, 0, 1.12), 1.03, -5, 2)], 58)
 def hand_da(who, wrist, dir, palm, curl, sleeve, side='R', contacts=None, wander=False, seed=2):
     import props_hand; vor = set(bpy.data.objects); props_hand.hand(contacts or {}, wrist, dir, palm, side, curl=curl, who=who, sleeve=sleeve, wander=wander, seed=seed); neu = [o for o in bpy.data.objects if o not in vor]
     for o in neu:                                # skin.py removes a material of the same name: a second right hand would turn the first one white
@@ -277,7 +277,7 @@ def s9(t):          # the price rises, his grin falls
     haltung(k, 0, hoch((-.27, -.24, 1.33)), 'haengt', chest=(0, 0, 0)); haltung(k, st+1, hoch((-.27, -.22, 1.25)), 'haengt', 10, chest=(-6, 0, 0)); F, E = faecher(5, 15); F.scale = (1.25,)*3; in_hand(F, k, 'R', 1, t.N, 1, (0, -4, 0), a=(.057, .016, 0))
     K = Klapptafel(4, 500); K.g.scale = (.70,)*3; K.zeige(st-9, 1100, 3, 0, ueber=(600, 800)); K.fertig(t.N); z = 1.50; key(K.g, 'location', [(1, (.165, .02, z)), (st-10, (.165, .02, z)), (st-6, (.165, .02, z+.05)), (st-2, (.165, .02, z+.10)), (st+3, (.165, .02, z+.18)), (t.N, (.165, .02, z+.21))], 'raus')
     for f in range(1, t.N+1): u = (1.2 if f < we else 2.2 if f < st-10 else 4.)*math.sin(f*2.1)*(1 if f < st+6 else math.exp(-(f-st-6)/5)); K.g.rotation_euler = (0, math.radians(u), math.radians(-6)); K.g.keyframe_insert('rotation_euler', frame=f)
-    kam([(1, (.005, 0, 1.40), .84, 6, 1), (we+6, (.005, 0, 1.41), .82, 4, 1), (t.N, (.0, 0, 1.47), .77, -2, -1)], 60)
+    kam([(1, (-.02, 0, 1.40), .88, 6, 1), (we+6, (-.02, 0, 1.41), .86, 4, 1), (t.N, (-.01, 0, 1.47), .80, -2, -1)], 60)
 def s10(t):         # normal purchase: the column of money runs empty, then there is a floor
     studio(s=.55, mitte=(0, 0, .35), key=.85); ve, ho = t.wort('verliert'), t.wort('höchstens'); r = fahrrad((.30, .60), 40, einschlag=8); r['wurzel'].scale = (.62,)*3; W, D, HH = .190, .125, .62
     box((.62, .46, .075), (0, .04, -.0375), mat('sockelweiss', '#ffffff', .35, lack=.5), .014); bl = box((W+.05, D+.05, .030), (0, 0, .015), mat('platte', '#f2f5f7', .3, lack=.6), .008); gl = klar()
@@ -305,13 +305,13 @@ def s11(t):         # he has to give it back, but it stands behind the rope and 
     for x in X: dreh([(0, 0), (.13, 0), (.13, .012), (.105, .024), (.028, .034), (.017, .05), (.017, ZP-.05), (.026, ZP-.045), (.026, ZP-.01), (.014, ZP), (.014, ZP+.012), (.030, ZP+.030), (.030, ZP+.05), (.017, ZP+.066), (0, ZP+.070)], 'messing', 48, loc=(x, Y, 0))
     n = 17; form = lambda g: mesh(schlauch([(X[0]+(X[1]-X[0])*i/(n-1), Y-.012, ZP-.03-g*(1-((2*i/(n-1))-1)**2)) for i in range(n)], .0190, rot)); S = form(.34); T_ = form(.012); S.shape_key_add(name='b'); kb = S.shape_key_add(name='straff'); co = np.empty(len(T_.data.vertices)*3, 'f4'); T_.data.vertices.foreach_get('co', co); kb.data.foreach_set('co', co); bpy.data.objects.remove(T_); S.data.polygons.foreach_set('use_smooth', [True]*len(S.data.polygons))
     for f, v in ((1, 0), (zu-1, .04), (zu+4, 1.05), (zu+7, .82), (zu+11, .98), (zu+15, .90), (t.N, .93)): kb.value = v; kb.keyframe_insert('value', frame=f)
-    k, e, Mo = person(t, 'karim', -.40, .22, 26, 4); hoch = lambda q: haelt(q, 'R', (.12, 1)); lang = lambda p, f: arm(p, (.95, -.15, .12), (.10, -.35, -1), (.3, .6, -.8), f); R0 = hoch((-.54, -.10, 1.31))
+    k, e, Mo = person(t, 'karim', -.40, .22, 26, 4); hoch = lambda q: haelt(q, 'R', (.12, 1)); lang = lambda p, f: arm(p, (.95, -.15, .12), (.10, -.35, -1), (.3, .6, -.8), f); R0 = hoch((-.47, -.10, 1.31))
     Mo.emotion(k, 'besorgt', 0, 1.1); Mo.look(k, (.25, -.2, 1.1), 0, head=.3); Mo.emotion(k, 'geschockt', zu+2, 1.); Mo.look(k, (.27, -.3, 1.68), eg-4, head=.3); Mo.emotion(k, 'aengstlich', eg, 1.3); Mo.emotion(k, 'traurig', te+4, 1.5); Mo.look(k, (0, -3, 1.6), te+6)
-    haltung(k, 0, R0, lang((-.04, .10, 1.10), OFFEN), chest=(4, 0, 0)); haltung(k, zu-9, R0, lang((.13, .20, 1.19), OFFEN), 10, chest=(12, 0, 8)); haltung(k, zu+3, R0, lang((-.06, .02, 1.26), OFFEN), 6, chest=(-5, 0, -4)); haltung(k, te-3, hoch((-.54, -.12, 1.27)), arm((.02, -.06, 1.12), (.55, -.80, .20), (-.1, .1, 1), (.6, .5, -1), OFFEN), 8, chest=(-2, 0, 0), head=(0, 6, 0))
+    haltung(k, 0, R0, lang((-.04, .10, 1.10), OFFEN), chest=(4, 0, 0)); haltung(k, zu-9, R0, lang((.13, .20, 1.19), OFFEN), 10, chest=(12, 0, 8)); haltung(k, zu+3, R0, lang((-.06, .02, 1.26), OFFEN), 6, chest=(-5, 0, -4)); haltung(k, te-3, hoch((-.46, -.12, 1.27)), arm((.02, -.06, 1.12), (.55, -.80, .20), (-.1, .1, 1), (.6, .5, -1), OFFEN), 8, chest=(-2, 0, 0), head=(0, 6, 0))
     F, E = faecher(2, 26); F.scale = (1.25,)*3; in_hand(F, k, 'R', 1, t.N, 1, (0, -4, 0), a=(.057, .016, 0)); K = Klapptafel(4, 2000); K.g.scale = (.88,)*3; K.zeige(te-2, 5000, 3, 0, ueber=(3000, 4000)); K.fertig(t.N); z = 1.63
     key(K.g, 'location', [(1, (.27, .02, z)), (te-3, (.27, .02, z+.02)), (te+2, (.27, .02, z+.07)), (te+6, (.27, .02, z+.10)), (te+10, (.27, .02, z+.13)), (t.N, (.27, .02, z+.13))], 'raus')
     for f in range(1, t.N+1): u = 1.6*math.sin(f*.33)+sum(4*math.exp(-(f-q)/4)*math.sin((f-q)*1.6) for q in (te, te+3, te+7) if f >= q); K.g.rotation_euler = (0, math.radians(u), math.radians(-5)); K.g.keyframe_insert('rotation_euler', frame=f)
-    kam([(1, (.03, 0, 1.12), 1.28, -10, -1), (zu, (.05, 0, 1.14), 1.20, -4, -1), (eg, (.03, 0, 1.24), 1.14, 0, -1), (t.N, (.0, 0, 1.33), 1.08, 4, -2)], 58)
+    kam([(1, (.03, 0, 1.12), 1.28, -10, -1), (zu, (.05, 0, 1.14), 1.20, -4, -1), (eg, (.0, 0, 1.24), 1.16, 0, -1), (t.N, (-.03, 0, 1.33), 1.12, 4, -2)], 58)
 def wolke(p, g, seed):
     q = random.Random(seed); m = mat('wolke', '#ffffff', .9, leucht=.25); O = [kugel(q.uniform(.16, .27)*(1-.35*abs(i-3)/3), ((i-3)*.17, q.uniform(-.06, .06), q.uniform(-.03, .10)), m, (1, .8, .85), 4) for i in range(7)]+[kugel(.17, ((i-1)*.2, 0, .17), m, sub=4) for i in range(3)]; e = leer(p, name='wolke'); an(e, O); e.scale = (g,)*3; return e
 def s12(t):         # the sign shoots out of the picture, no ceiling in sight

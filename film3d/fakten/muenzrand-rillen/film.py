@@ -468,7 +468,7 @@ def s10(t):                            # five edges, all different; the fake wob
     krumm = lambda a, v: np.where(np.interp(a, np.r_[0, ph], np.r_[0, np.arange(1, 62)]) % 1 > .45, am[np.clip(np.searchsorted(ph, a), 0, 60)], 0); fm = muenze(1.2, .30, krumm, .085, '1', .012, .05, 1100, 130, praege('blei', '#8f959b', '#4d5257', .5), seed=3); K = leer(kinder=[fm]); a0 = ff-6
     for f in range(1, N+1):            # rolls in from the right, tumbles and falls towards the camera
         u = min(1, max(0, (f-a0)/(fa-a0+2))); x = 5.2-5.0*(1-(1-u)**1.6); v = max(0, f-fa-1); kip = .10*math.sin(f*1.1)*u if v == 0 else 0; fall = min(pi/2, .02*v*v+.03*v); nach = .10*math.exp(-(v-9)/2.5)*abs(math.sin((v-9)*1.0)) if v > 9 else 0; th = fall-nach+kip; R = 1.2
-        K.rotation_euler = (pi/2-th if False else pi/2+th*-1, 0, .25*(1-u)); fm.rotation_euler = (0, 0, x/R); K.location = (x, -1.75-(.15 if v else 0), max(.16, R*math.cos(th)+.15*math.sin(abs(th)))); [q.keyframe_insert('rotation_euler', frame=f) for q in (K, fm)]; K.keyframe_insert('location', frame=f)
+        K.rotation_euler = (pi/2-th if False else pi/2+th*-1, 0, .25*(1-u)); fm.rotation_euler = (0, 0, x/R); K.location = (x, -1.75-.55*min(1, v/7)**.8, max(.16, R*math.cos(th)+.15*math.sin(abs(th)))); [q.keyframe_insert('rotation_euler', frame=f) for q in (K, fm)]; K.keyframe_insert('location', frame=f)
     kamera([(1, (-2.6, -8.6, 3.6), (-.35, 0, .55)), (ft, (-.9, -8.6, 3.7), (.0, 0, .45)), (ff+2, (.8, -9.4, 4.4), (.05, -.4, .2)), (N, (1.0, -9.0, 4.6), (.05, -.5, .15))], 60)
 # ================================================================= people
 def laib(l=.085, b=.052, h=.075):      # loaf with three cuts, flat below
