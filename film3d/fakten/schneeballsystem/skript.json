@@ -97,7 +97,7 @@
    "text": "Wirb nur sechs Leute, sagt er, dann wirst du reich.",
    "ort": "studio, heller runder Tisch",
    "bild": "Viktor im glänzenden Anzug beugt sich über den Tisch in die Kamera, breites Grinsen. Vor ihm steht eine rote Spielfigur (Kegel mit Kugelkopf, 2,5 cm hoch), er hält sechs blaue Figuren gefächert zwischen den Fingern.",
-   "bewegung": "Auf 'sechs' knallt er die sechs blauen Figuren in einer Reihe vor die rote, auf 'reich' reibt er Daumen und Zeigefinger aneinander und zwinkert.",
+   "bewegung": "Auf 'sechs' knallt er die sechs blauen Figuren in einer Reihe vor die rote, auf 'reich' regnet es Münzen und er zwinkert, die Hände liegen ruhig auf dem Tisch.",
    "kamera": "Nah, leicht von unten, schneller Schub auf die sechs Figuren",
    "sfx": [
     {
@@ -377,8 +377,8 @@
    "id": "s11",
    "text": "In Deutschland ist das verboten.",
    "ort": "studio, heller runder Tisch",
-   "bild": "Ein großer roter Holzstempel (8 cm) über einem Prospekt mit bunter Pyramide ohne Text. Viktors Hand hält den Prospekt.",
-   "bewegung": "Auf 'verboten' kracht der Stempel herunter und lässt ein rotes Verbotszeichen (Kreis mit Schrägstrich) auf der Pyramide zurück, Viktors Hand zuckt weg.",
+   "bild": "Ein großer roter Holzstempel (8 cm) über einem Prospekt mit bunter Pyramide ohne Text.",
+   "bewegung": "Der Prospekt gleitet allein herein. Auf 'verboten' kracht der Stempel herunter und lässt ein rotes Verbotszeichen (Kreis mit Schrägstrich) auf der Pyramide zurück.",
    "kamera": "Schräg von oben, der Stempel saust groß durchs Bild nach unten, kleiner Ruck beim Aufprall",
    "sfx": [
     {
