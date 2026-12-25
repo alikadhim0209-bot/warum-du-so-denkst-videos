@@ -1,0 +1,943 @@
+{
+ "slug": "das-schild-am-schalstand",
+ "channel": "ali",
+ "title": "Sie nahm der alten Frau das SCHILD weg. Was schrieb sie drauf?",
+ "question": "Was stand auf dem neuen Schild?",
+ "description": "Den ganzen Vormittag will niemand Ruths blaue Schals. Dann stellt Lena eine einzige Frage und schreibt die Antwort auf das Schild. (Erfundene Geschichte, aber dieses Projekt ist echt: „Significant Objects“, gestartet 2009, kaufte 100 Trödelstücke für zusammen 128,74 Dollar und verkaufte sie mit erfundenen Geschichten für 3.612,51 Dollar.)",
+ "hashtags": [
+  "#kurzgeschichte",
+  "#herz",
+  "#winter",
+  "#menschlichkeit",
+  "#stricken",
+  "#shorts"
+ ],
+ "tags": [
+  "kurzgeschichte deutsch",
+  "emotionale geschichte",
+  "das schild",
+  "alte frau verkauft schals",
+  "geschichte mit wendung",
+  "rührende geschichte",
+  "die macht der worte",
+  "menschlichkeit",
+  "winter geschichte",
+  "kurzfilm deutsch"
+ ],
+ "first_comment": "Ich hätte den schiefen Schal wohl nie wieder ausgezogen. Welches Stück von einem lieben Menschen würdest du niemals verkaufen? Wenn dich Ruth berührt hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Was stand DRAUF?",
+ "source_note": "Fiktion. Grundidee (jemand schreibt das Schild eines Fremden um) angeregt vom Kurzfilm \"The Power of Words\" (Purplefeather); Figuren, Schals, Schildtext und Schluss sind eigen. Wahrer Kern nur in der Beschreibung: Projekt \"Significant Objects\" (Rob Walker, Joshua Glenn), erste 100 Objekte für 128,74 Dollar gekauft, für 3.612,51 Dollar verkauft: https://significantobjects.com/2010/05/24/first-100-stories-vs-second-100-stories-the-numbers/ (Zahlen über Suchergebnisse der Projektseite und eines Presseberichts geprüft; Eigenangabe des Projekts, kein kontrolliertes Experiment).",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Lena nimmt einer alten Frau das Schild weg."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Eine Stunde später ist fast alles verkauft."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Dabei wollte den ganzen Vormittag niemand Ruths Schals."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Dreißig Stück, alle blau, je zehn Euro."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Was heute liegen bleibt, kommt in die Altkleider."
+  },
+  {
+   "id": "l6",
+   "who": "lena",
+   "text": "[curious] Warum sind die eigentlich alle blau?"
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Das hat heute noch keiner gefragt."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[whispers] Ruths Antwort hört nur Lena."
+  },
+  {
+   "id": "l9",
+   "who": "lena",
+   "text": "[softly] Darf ich mal Ihr Schild haben?"
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "Sie dreht es um, schreibt etwas drauf und geht."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Ruth sieht von hinten nur den alten Preis."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "Dann bleibt ein Mann stehen. Und liest."
+  },
+  {
+   "id": "l13",
+   "who": "karim",
+   "text": "[softly] Einen Schal, bitte.",
+   "off": true
+  },
+  {
+   "id": "l14",
+   "who": "ruth",
+   "text": "[surprised] Das sind ja zwanzig! Zehn reichen."
+  },
+  {
+   "id": "l15",
+   "who": "karim",
+   "text": "[serious] Nein. Zehn reichen nicht."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "Dann kommt die Nächste. Und noch einer. Keiner will Wechselgeld."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "Als Lena zurückkommt, liegt nur noch ein Schal da."
+  },
+  {
+   "id": "l18",
+   "who": "ruth",
+   "text": "[curious] Was haben Sie da bloß draufgeschrieben?"
+  },
+  {
+   "id": "l19",
+   "who": "lena",
+   "text": "[softly] Nur, was Sie mir erzählt haben."
+  },
+  {
+   "id": "l20",
+   "who": "ruth",
+   "text": "[sad] Dreißig Winter, dreißig Schals für meinen Mann.",
+   "off": true
+  },
+  {
+   "id": "l21",
+   "who": "ruth",
+   "text": "Blau wie seine Augen.",
+   "off": true
+  },
+  {
+   "id": "l22",
+   "who": "ruth",
+   "text": "[softly] Er friert nicht mehr. Aber Sie vielleicht."
+  },
+  {
+   "id": "l23",
+   "who": "lena",
+   "text": "[softly] Den letzten nehme ich."
+  },
+  {
+   "id": "l24",
+   "who": "ruth",
+   "text": "[laughs softly] Ausgerechnet der? Das war mein allererster. Ganz schief.",
+   "off": true
+  },
+  {
+   "id": "l25",
+   "who": "ruth",
+   "text": "[warm] Den schenke ich Ihnen. Sie haben als Einzige gefragt."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "reicht",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "schild",
+      "hand": "R",
+      "data": {
+       "material": "pappe"
+      },
+      "graphic": {
+       "kind": "preisschild",
+       "data": {
+        "text": "Schals 10 €"
+       }
+      }
+     }
+    },
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "lena"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pappe",
+     "line": "l1",
+     "word": 6,
+     "prompt": "piece of cardboard lifted off a wooden table, short dry rustle",
+     "secs": 0.7
+    }
+   ],
+   "note": "Hook: Lena hält das Pappschild vom Schalstand in der Hand, Schrift 'Schals 10 €' zur Kamera. Hinter dem Stand schaut Ruth ihr verdutzt nach. Ruhige Haltung, kein Gezerre."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "keksdose",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "offen": true,
+     "inhalt": "geldscheine",
+     "fuellung": "voll",
+     "deko": {
+      "art": "schal_gestrickt_gefaltet",
+      "farbe": "dunkelblau",
+      "anzahl": 1
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Ergebnis zuerst: offene, alte Blechdose, randvoll mit Geldscheinen. Daneben auf dem leeren Holztisch ein einziger blauer Schal. Das Schild ist hier NICHT zu sehen."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "weg"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wind",
+     "line": "l3",
+     "word": 0,
+     "prompt": "quiet cold wind in a narrow old town street, distant footsteps passing",
+     "secs": 2.5
+    }
+   ],
+   "note": "Zurück zum Vormittag: Ruth allein hinter ihrem kleinen Stand, davor hohe Stapel blauer Schals, leere Gasse. Niemand da. Am Stand lehnt das Schild 'Schals 10 €'."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rechts",
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "material": "pappe",
+     "lehnt_an": "schalstapel",
+     "deko": {
+      "art": "schal_gestrickt_gefaltet",
+      "farbe": "dunkelblau",
+      "anzahl": 30
+     }
+    },
+    "graphic": {
+     "kind": "preisschild",
+     "data": {
+      "text": "Schals 10 €"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Das alte Schild vor vollen Stapeln: viele Schals, alle im gleichen Blau, leicht verschiedene Muster. Nur Ware und Preis."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "boden"
+    }
+   ],
+   "sfx": [],
+   "note": "Näher an Ruth: Hände ruhig auf den Schals, Blick nach unten. Es geht ihr um mehr als Geld."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth"
+    },
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena bleibt als Erste stehen und fragt, ehrlich neugierig. Über Ruths Schulter gesehen, blaue Schals zwischen beiden."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l7",
+       "word": 3,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth ist überrascht, dann wird ihr Gesicht weich. Mit dieser Frage hat sie nicht gerechnet."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l8",
+       "word": 3,
+       "emotion": "geruehrt"
+      },
+      {
+       "line": "l9",
+       "word": 2,
+       "pose": "hand_offen",
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Wir hören Ruths Antwort nicht, wir sehen sie nur auf Lenas Gesicht: Neugier wird Rührung. Dann öffnet Lena ruhig eine Hand und bittet um das Schild."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "material": "pappe",
+     "seite": "rueckseite",
+     "lage": "flach",
+     "beilage": "filzstift",
+     "schrift": "verdeckt",
+     "hand": "schreibt"
+    }
+   },
+   "sfx": [
+    {
+     "name": "filzstift",
+     "line": "l10",
+     "word": 4,
+     "prompt": "thick felt marker writing on cardboard, squeaky, close",
+     "secs": 1.6
+    }
+   ],
+   "note": "Die leere Rückseite der Pappe liegt auf dem Tisch, ein dicker schwarzer Filzstift setzt gerade an. Was geschrieben wird, bleibt durch Hand und Unschärfe unlesbar."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "material": "pappe",
+     "steht": true,
+     "blick": "von_hinter_dem_stand",
+     "hintergrund": "gasse_unscharf",
+     "deko": {
+      "art": "schal_gestrickt_gefaltet",
+      "farbe": "dunkelblau",
+      "anzahl": 30
+     }
+    },
+    "graphic": {
+     "kind": "preisschild",
+     "data": {
+      "text": "Schals 10 €"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Ruths Blick von hinter dem Stand: Auf ihrer Seite steht noch immer 'Schals 10 €'. Die neue Schrift zeigt zur Straße, wir sehen sie nicht."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 3,
+       "look": "boden"
+      },
+      {
+       "line": "l12",
+       "word": 6,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim will vorbei, bleibt stehen, liest nach unten auf das Schild. Sein Gesicht wird ernst und weich. Das Schild selbst bleibt unter dem Bildrand."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {
+     "betrag": 20,
+     "scheine": 1,
+     "deko": {
+      "art": "schal_gestrickt_gefaltet",
+      "farbe": "dunkelblau",
+      "anzahl": 29
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Karims Hand reicht einen einzelnen Zwanziger über die blauen Schals. Man sieht sofort: doppelt so viel wie der Preis."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth versteht nicht, warum er zu viel gibt. Blick über Karims Schulter."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim sagt es leise und freundlich, er nimmt das Geld nicht zurück."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "keksdose",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "offen": true,
+     "inhalt": "geldscheine",
+     "fuellung": "halb",
+     "deko": {
+      "art": "schal_gestrickt_gefaltet",
+      "farbe": "dunkelblau",
+      "anzahl": 8
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "schein_dose",
+     "line": "l16",
+     "word": 3,
+     "prompt": "banknote dropped into a tin box, soft paper rustle",
+     "secs": 0.7
+    },
+    {
+     "name": "schein_dose_2",
+     "line": "l16",
+     "word": 7,
+     "prompt": "banknote pushed into a full tin box, soft paper rustle",
+     "secs": 0.7
+    }
+   ],
+   "note": "Die Blechdose füllt sich mit Zwanzigern, daneben sind die Stapel deutlich kleiner geworden."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "mantel",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "art": "schal_gestrickt_gefaltet",
+     "farbe": "dunkelblau",
+     "anzahl": 1,
+     "muster": "einfach_etwas_schief",
+     "tisch": "leer"
+    }
+   },
+   "sfx": [],
+   "note": "Leerer Holztisch, nur noch ein blauer Schal, sichtbar älter und etwas schief gestrickt. KEIN Mantel: das Textil im Bild ist der gefaltete Schal."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 4,
+       "emotion": "geruehrt"
+      }
+     ]
+    },
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena ist zurück. Ruth fragt sie fassungslos, was auf dem Schild steht."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 4,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena bleibt ganz bescheiden: Es ist Ruths eigene Geschichte."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20",
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {
+     "material": "pappe",
+     "seite": "vorderseite_neu",
+     "schrift": "filzstift_handschrift"
+    },
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "30 Winter, 30 Schals für meinen Mann.\nBlau wie seine Augen.\nEr friert nicht mehr.\nAber Sie vielleicht."
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "schild_drehen",
+     "line": "l20",
+     "word": 0,
+     "prompt": "cardboard sign turned over slowly in hands, soft",
+     "secs": 0.7
+    }
+   ],
+   "note": "Die Auflösung: Ruth hat das Schild umgedreht, wir lesen den neuen Text groß und vollständig in Filzstift. Ruths Stimme liest ihn vor."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.7,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l22",
+       "word": 5,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth liest zu Ende. Der letzte Satz ist von Lena, er bringt sie zum Lächeln. Kein Weinen, nur feuchte Augen."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena möchte den letzten Schal kaufen, den keiner wollte."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l24"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "mantel",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "art": "schal_gestrickt_gefaltet",
+     "farbe": "dunkelblau",
+     "anzahl": 1,
+     "muster": "einfach_etwas_schief",
+     "nahaufnahme": "schiefe_maschen",
+     "hand": "ruth_liegt_auf"
+    }
+   },
+   "sfx": [],
+   "note": "Ganz nah am letzten Schal: schiefe Maschen, ein Anfängerstück, deshalb blieb er liegen. Ruths Hand liegt darauf. KEIN Mantel, sondern der Schal."
+  },
+  {
+   "id": "s23",
+   "lines": [
+    "l25"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "altstadt",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "stand",
+     "pose": "hand_offen",
+     "emotion": "freundlich",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l25",
+       "word": 5,
+       "emotion": "strahlt"
+      }
+     ]
+    },
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth schenkt Lena den Schal, der zwischen beiden auf dem leeren Tisch liegt. Gleiche Anordnung wie in s1: dort nimmt Lena das Schild, hier bekommt sie den Schal. So schließt sich die Schleife."
+  }
+ ]
+}

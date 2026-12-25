@@ -1,0 +1,919 @@
+{
+ "slug": "zwei-vier-acht-ein-nein",
+ "channel": "psyche",
+ "title": "2, 4, 6: Errätst du die Regel? Der Mathelehrer lag FALSCH",
+ "question": "2, 4, 6: Welche Regel steckt dahinter?",
+ "description": "Opa Viktor setzt hundert Euro auf ein Zahlenrätsel. Mathelehrer Jonas ist sich sicher, bis sein Sohn Emil ganz anders fragt. (Erfundene Geschichte, das Rätsel von Peter Wason aus dem Jahr 1960 und der Bestätigungsfehler sind echt.)",
+ "hashtags": [
+  "#psychologie",
+  "#bestätigungsfehler",
+  "#rätsel",
+  "#denkfehler",
+  "#mathe",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "bestätigungsfehler",
+  "confirmation bias",
+  "zahlenrätsel",
+  "2 4 6 rätsel",
+  "peter wason",
+  "denkfehler",
+  "kognitive verzerrung",
+  "psychologie fakten deutsch"
+ ],
+ "first_comment": "Ich gebe es zu: Ich war auch sofort bei plus zwei. Welche drei Zahlen hättest du als Erstes gefragt? Schreib sie mir ehrlich hin. Und wenn du auch reingefallen bist, lass gern ein Like und ein Abo da.",
+ "cover_text": "2, 4, 6 … ?",
+ "source_note": "Geschichte, Figuren und Geldeinsatz sind erfunden. Echt ist die 2-4-6-Aufgabe: P. C. Wason (1960), On the failure to eliminate hypotheses in a conceptual task, Quarterly Journal of Experimental Psychology 12(3), 129-140, DOI 10.1080/17470216008416717, https://bear.warrington.ufl.edu/brenner/mar7588/Papers/wason-qjep1960.pdf . Regel dort: drei Zahlen in aufsteigender Reihenfolge. 6 von 29 Versuchspersonen fanden sie ohne vorherige falsche Antwort (20,7 Prozent, im Film 'etwa jeder Fünfte auf Anhieb'). Über Suchauszüge der Arbeit geprüft, das PDF selbst war nicht abrufbar. Im Original durften die Teilnehmenden nach einer falschen Antwort weitermachen; 'nur einmal raten' ist die Spielregel des Films. Fachdebatte: Klayman und Ha (1987) deuten das Verhalten als 'positive Teststrategie', nicht zwingend als Rechthabenwollen, https://pages.ucsd.edu/~mckenzie/KlaymanHaPsychReview1987.pdf ; der Film sagt deshalb nur, dass wir vor allem Passendes suchen. Er behauptet nicht, dass Kinder darin besser sind.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "viktor",
+   "text": "[curious] Zwei, vier, sechs. Welche Regel steckt dahinter?"
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Errät Jonas sie, kriegt er Viktors Hunderter."
+  },
+  {
+   "id": "l3",
+   "who": "viktor",
+   "text": "Nenn mir drei andere Zahlen. Passen sie zur Regel, sage ich Ja."
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "[serious] Aber raten darfst du nur einmal."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[curious] Jonas grinst. Jonas ist Mathelehrer."
+  },
+  {
+   "id": "l6",
+   "who": "jonas",
+   "text": "[confident] Acht, zehn, zwölf?"
+  },
+  {
+   "id": "l7",
+   "who": "viktor",
+   "text": "Ja."
+  },
+  {
+   "id": "l8",
+   "who": "jonas",
+   "text": "Hundert, hundertzwei, hundertvier?"
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[calm] Ja."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[curious] Du hast die Regel jetzt auch, oder?"
+  },
+  {
+   "id": "l11",
+   "who": "jonas",
+   "text": "[excited] Immer plus zwei!"
+  },
+  {
+   "id": "l12",
+   "who": "viktor",
+   "text": "[serious] Falsch."
+  },
+  {
+   "id": "l13",
+   "who": "jonas",
+   "text": "[surprised] Was? Es hat doch jedes Mal gepasst!"
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "Im echten Experiment fand nur etwa jeder Fünfte die Regel auf Anhieb."
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "[curious] Am Nebentisch sitzt Emil, Jonas' Sohn. Er ist zehn."
+  },
+  {
+   "id": "l16",
+   "who": "emil",
+   "text": "Opa, darf ich mal? Eins, zwei, neunzig?"
+  },
+  {
+   "id": "l17",
+   "who": "viktor",
+   "text": "Ja."
+  },
+  {
+   "id": "l18",
+   "who": "jonas",
+   "text": "[surprised] Hä? Das ist doch nicht plus zwei!"
+  },
+  {
+   "id": "l19",
+   "who": "emil",
+   "text": "[curious] Drei, zwei, eins?"
+  },
+  {
+   "id": "l20",
+   "who": "viktor",
+   "text": "[warm] Nein."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[whispers] Das erste Nein."
+  },
+  {
+   "id": "l22",
+   "who": "emil",
+   "text": "[excited] Dann weiß ich's! Die Zahlen müssen nur größer werden."
+  },
+  {
+   "id": "l23",
+   "who": "viktor",
+   "text": "[warm] Richtig."
+  },
+  {
+   "id": "l24",
+   "who": "jonas",
+   "text": "Wie bist du denn darauf gekommen?"
+  },
+  {
+   "id": "l25",
+   "who": "emil",
+   "text": "[warm] Du hast immer nur das Ja gesucht, Papa. Ich das Nein."
+  },
+  {
+   "id": "l26",
+   "who": "erzaehler",
+   "text": "[serious] Das ist der Bestätigungsfehler: Wir suchen vor allem, was zu unserer Idee passt."
+  },
+  {
+   "id": "l27",
+   "who": "erzaehler",
+   "text": "Und übersehen leicht, was dagegen spricht."
+  },
+  {
+   "id": "l28",
+   "who": "erzaehler",
+   "text": "[curious] Und du? Welche drei Zahlen hättest du gefragt?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "2   4   6"
+     }
+    },
+    "data": {
+     "beilage": "ein Hunderteuroschein liegt daneben, gut erkennbar",
+     "stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "cafe_atmo",
+     "line": "l1",
+     "word": 0,
+     "prompt": "quiet cafe ambience, soft murmur and cups",
+     "secs": 3.0
+    }
+   ],
+   "note": "Erstes Bild: ein Blatt mit riesigen Zahlen 2, 4, 6, daneben liegt ein Hunderteuroschein. Rätsel und Einsatz sind ohne Ton klar."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "hand"
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas und Viktor sitzen sich im Café gegenüber, zwischen ihnen das Blatt und der Schein. Nur dieser Tisch ist im Bild; Emils Nebentisch bleibt außerhalb.",
+   "focus": "jonas",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen"
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l3",
+       "word": 5,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Der ältere Mann stellt das Rätsel und erklärt ruhig das Spiel.",
+   "partner": "tisch1_a"
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "schein",
+    "surface": "cafetisch",
+    "data": {
+     "betrag": 100,
+     "scheine": 1,
+     "hand": "ältere Hand schiebt den Schein in die Tischmitte"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schein",
+     "line": "l4",
+     "word": 0,
+     "prompt": "single banknote sliding across wooden table",
+     "secs": 0.7
+    }
+   ],
+   "note": "Der Einsatz: Viktors Hand schiebt den Hunderter in die Tischmitte. Es geht um echtes Geld und um nur einen Versuch."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5",
+    "l6",
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l5",
+       "word": 2,
+       "emotion": "ueberheblich"
+      },
+      {
+       "line": "l6",
+       "word": 0,
+       "look": "viktor"
+      },
+      {
+       "line": "l7",
+       "word": 0,
+       "emotion": "schmunzelt"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas ist sich völlig sicher und nennt drei Zahlen. Viktor antwortet mit Ja. Das Spiel ist verstanden."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l8",
+    "l9",
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "2  4  6\n8  10  12   JA\n100  102  104   JA"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift_kritzelt",
+     "line": "l9",
+     "word": 0,
+     "prompt": "pencil writing one short word on paper",
+     "secs": 0.6
+    }
+   ],
+   "note": "Der Zettel mit Jonas' Versuchen, dahinter zweimal JA. Der Zuschauer rät jetzt selbst: plus zwei."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "hand_offen",
+     "emotion": "strahlt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas glaubt, er hat gewonnen, und hält schon die Hand für den Schein auf.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l12"
+   ],
+   "type": "insert",
+   "pause": 0.7,
+   "move": "ruhig",
+   "insert": {
+    "kind": "geld",
+    "variant": "schein",
+    "surface": "cafetisch",
+    "data": {
+     "betrag": 100,
+     "scheine": 1,
+     "hand": "ältere Hand liegt flach auf dem Schein und hält ihn fest"
+    }
+   },
+   "sfx": [
+    {
+     "name": "hand_tisch",
+     "line": "l12",
+     "word": 0,
+     "prompt": "flat hand landing softly on wooden table",
+     "secs": 0.5
+    }
+   ],
+   "note": "Viktors Hand liegt flach auf dem Hunderter. Jonas bekommt ihn nicht."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l13",
+       "word": 3,
+       "look": "hand",
+       "emotion": "besorgt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas fällt aus allen Wolken und schaut auf seine zwei Ja.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rechts",
+   "insert": {
+    "kind": "tassenreihe",
+    "variant": "fuenf",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Experiment 1960\nauf Anhieb richtig:\netwa 1 von 5"
+     }
+    },
+    "data": {
+     "tassen": 5,
+     "umgedreht": 4,
+     "aufrecht": 1
+    }
+   },
+   "sfx": [],
+   "note": "Kurzer Beleg: Das gab es wirklich. Fünf Tassen in einer Reihe, nur eine steht aufrecht, vier sind umgedreht. Die Karte davor sagt, worum es geht."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch2",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 3,
+       "look": "viktor"
+      },
+      {
+       "line": "l15",
+       "word": 6,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Neue Figur: ein Junge am Nebentisch blickt vom Schulheft auf und hat eine Idee.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l16",
+       "word": 4,
+       "emotion": "neutral"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil steht jetzt am Tisch seines Opas und fragt etwas, das gar nicht nach plus zwei aussieht."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0.8,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "2  4  6\n8  10  12   JA\n100  102  104   JA\n1  2  90   JA"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift_kritzelt",
+     "line": "l17",
+     "word": 0,
+     "prompt": "pencil writing one short word on paper",
+     "secs": 0.6
+    }
+   ],
+   "note": "Derselbe Zettel wie vorher, unten ist eine Zeile dazugekommen: 1, 2, 90 und dahinter JA. Plus zwei ist damit sichtbar widerlegt."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 1,
+       "look": "viktor",
+       "emotion": "misstrauisch"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas versteht gar nichts mehr.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil fragt absichtlich etwas, das nicht passen soll: rückwärts.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l20",
+       "word": 0,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor sagt zum ersten Mal Nein und lächelt dabei. Er merkt: Der Junge hat es.",
+   "partner": "steht"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "2  4  6\n8  10  12   JA\n100  102  104   JA\n1  2  90   JA\n3  2  1   NEIN"
+     }
+    },
+    "data": {
+     "eingekreist": "NEIN",
+     "stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift_kritzelt",
+     "line": "l21",
+     "word": 0,
+     "prompt": "pencil writing one short word on paper",
+     "secs": 0.6
+    }
+   ],
+   "note": "Der ganze Zettel: dreimal JA, unten 3, 2, 1 mit dick eingekreistem NEIN. Der Beweis auf einen Blick."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "strahlt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil strahlt und nennt die Regel.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l23",
+    "l24"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "offen",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Mathe\nEmil, 10"
+     }
+    },
+    "data": {
+     "beilage": "ein Hunderteuroschein liegt quer auf dem Heft, Text bleibt lesbar"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schein",
+     "line": "l23",
+     "word": 0,
+     "prompt": "single banknote put down on paper",
+     "secs": 0.6
+    }
+   ],
+   "note": "Der Hunderter liegt auf Emils Schulheft. Er hat gewonnen. Man hört nur noch Jonas staunen."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l25"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l25",
+       "word": 8,
+       "emotion": "schmunzelt"
+      }
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "emil"
+    }
+   ],
+   "sfx": [],
+   "note": "Vater und Sohn: Jonas schaut ihn verblüfft an, Emil antwortet freundlich, ohne Triumph."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l26",
+    "l27"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "offen",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Bestätigungsfehler:\nnur das JA suchen"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [],
+   "note": "Emils Heft erklärt den Begriff: Wer nur das Ja sucht, übersieht das Nein."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l28"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "?   ?   ?"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [],
+   "note": "Ein frisches Blatt mit drei Fragezeichen und dem Stift: Jetzt ist der Zuschauer dran. Gleicher Ausschnitt wie das erste Bild, damit der Schnitt zurück auf 2, 4, 6 nahtlos sitzt."
+  }
+ ]
+}

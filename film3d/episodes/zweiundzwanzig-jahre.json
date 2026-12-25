@@ -1,0 +1,969 @@
+{
+ "slug": "zweiundzwanzig-jahre",
+ "channel": "goat",
+ "title": "Nach 22 Jahren soll er SOFORT unterschreiben. Er zeigt auf ein Datum",
+ "question": "Musst du einen Aufhebungsvertrag sofort unterschreiben?",
+ "description": "Karim arbeitet erst seine eigene Chefin ein und soll dann für zwei Wochengehälter gehen. Ein Datum in seinem alten Arbeitsvertrag dreht das Gespräch: Ab 20 Jahren im Betrieb beträgt die gesetzliche Kündigungsfrist für den Arbeitgeber sieben Monate zum Monatsende (§ 622 Abs. 2 BGB; ein Tarifvertrag kann davon abweichen). Wer einen Aufhebungsvertrag unterschreibt, kann ihn in der Regel nicht widerrufen und riskiert eine Sperrzeit beim Arbeitslosengeld. (Erfundene Geschichte, die Kündigungsfrist ist echt.) Keine Anlageberatung, keine Rechtsberatung.",
+ "hashtags": [
+  "#arbeitsrecht",
+  "#aufhebungsvertrag",
+  "#kündigungsfrist",
+  "#job",
+  "#geld"
+ ],
+ "tags": [
+  "aufhebungsvertrag",
+  "aufhebungsvertrag unterschreiben",
+  "kündigungsfrist arbeitgeber",
+  "kündigungsfrist 20 jahre",
+  "§ 622 bgb",
+  "arbeitsrecht einfach erklärt",
+  "abfindung",
+  "chef geschichte",
+  "beförderung übergangen",
+  "kurzgeschichte deutsch"
+ ],
+ "first_comment": "Karims letzter Satz ist mein Liebling. Weißt du aus dem Kopf, welches Datum in deinem Arbeitsvertrag steht? Schreib mir das Jahr. Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "SOFORT unterschreiben?",
+ "source_note": "Fiktion mit wahrem Kern. Angeregt vom TikTok von Jennifer Schroeder (@theunobsolete): bei der Beförderung übergangen, sollte sie die 25-jährige Neue einarbeiten und lehnte ab. https://www.upworthy.com/woman-refuses-to-train-replacement/ . Figuren, Aufhebungsvertrag, Datum und Schluss sind erfunden. Recht: § 622 Abs. 2 Nr. 7 BGB, ab 20 Jahren sieben Monate zum Ende des Kalendermonats bei Kündigung durch den Arbeitgeber, https://www.gesetze-im-internet.de/bgb/__622.html ; Tarifverträge können abweichen (Abs. 4), fristlose Kündigung aus wichtigem Grund bleibt möglich (§ 626 BGB). Aufhebungsvertrag nur in Schriftform, § 623 BGB, https://www.gesetze-im-internet.de/bgb/__623.html . Kein Widerrufsrecht (BAG, 7.2.2019, 6 AZR 75/18). Ein Angebot nur zur sofortigen Annahme ist für sich allein nicht unfair und kann wirksam sein (BAG, 24.2.2022, 6 AZR 333/21), https://www.bundesarbeitsgericht.de/entscheidung/6-azr-333-21/ ; niemand muss es aber annehmen. Sperrzeit nach Arbeitsaufgabe in der Regel zwölf Wochen, § 159 SGB III, https://www.arbeitsagentur.de/datei/fw-sgb-iii-159_ba015166.pdf . Alle Quellen nur über Suchergebnisse geprüft, Seiten nicht direkt geöffnet. Der Film verspricht keine bestimmte Abfindung. Eintritt 1.10.2004: Die Angabe 22 Jahre stimmt für Handlungen vom 1.10.2026 bis 30.9.2027.",
+ "music": "entschlossen",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[serious] Eine Unterschrift, und Karim ist raus."
+  },
+  {
+   "id": "l2",
+   "who": "viktor",
+   "text": "[impatient] Unten rechts, bitte. Ich hab gleich Termin."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Zweiundzwanzig Jahre ist er hier. Vor drei Monaten wollte er Teamleiter werden."
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "Das Team leitet jetzt Lena. Sie zeigen ihr bitte alles."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Lena ist neu. Karim soll seine eigene Chefin einarbeiten."
+  },
+  {
+   "id": "l6",
+   "who": "karim",
+   "text": "[calm] Gut. Ich zeige ihr alles."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Und das macht er. Jeden Kunden, jede Liste, jeden Trick."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "Dann weiß Lena alles. Und Karim bekommt dieses Blatt."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "Ein Aufhebungsvertrag. Zwei Wochengehälter für Sie. Das ist großzügig."
+  },
+  {
+   "id": "l10",
+   "who": "karim",
+   "text": "[calm] Kann ich eine Nacht drüber schlafen?"
+  },
+  {
+   "id": "l11",
+   "who": "viktor",
+   "text": "[cold] Nein. Das Angebot gilt nur heute.",
+   "off": true
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "Lena sitzt als Zeugin daneben. Ganz still."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "Karim liest. Zeile für Zeile."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[curious] Dann holt er ein altes Blatt heraus. Seinen Arbeitsvertrag."
+  },
+  {
+   "id": "l15",
+   "who": "karim",
+   "text": "[calm] Hier. Erster Oktober zweitausendvier.",
+   "off": true
+  },
+  {
+   "id": "l16",
+   "who": "viktor",
+   "text": "[annoyed] Ja, und?",
+   "off": true
+  },
+  {
+   "id": "l17",
+   "who": "karim",
+   "text": "[serious] Nach zwanzig Jahren gilt: sieben Monate Kündigungsfrist. Laut Gesetz."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Sieben Monate. Viktor bietet zwei Wochen."
+  },
+  {
+   "id": "l19",
+   "who": "viktor",
+   "text": "[nervous] Das war nur ein erstes Angebot."
+  },
+  {
+   "id": "l20",
+   "who": "karim",
+   "text": "[calm] Dann lasse ich das prüfen."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "Denn einen Aufhebungsvertrag muss niemand sofort unterschreiben."
+  },
+  {
+   "id": "l22",
+   "who": "lena",
+   "text": "[curious] Karim? Zeigst du mir, wie man so was liest?"
+  },
+  {
+   "id": "l23",
+   "who": "viktor",
+   "text": "[angry] Lena!",
+   "off": true
+  },
+  {
+   "id": "l24",
+   "who": "karim",
+   "text": "[amused] Wieso? Ich soll ihr doch alles zeigen."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "besorgt",
+     "look": "hand"
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "reicht",
+     "emotion": "ueberheblich",
+     "look": "karim",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Hook: Viktor hält Karim den Stift hin, das Blatt liegt zwischen ihnen. Sofort klar: Einer drängt, einer soll unterschreiben. Karims Gesicht ist gut zu sehen."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "reicht",
+     "emotion": "genervt",
+     "look": "karim",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l2",
+       "word": 3,
+       "look": "weg"
+      },
+      {
+       "line": "l2",
+       "word": 6,
+       "look": "karim"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stift_klick",
+     "line": "l2",
+     "word": 0,
+     "prompt": "ballpoint pen clicked once, close, dry",
+     "secs": 0.5
+    }
+   ],
+   "note": "Viktor drängt. Stift in der Hand, kurzer Blick zur Uhr an der Wand, wieder zu Karim."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "DANKE, KARIM!\n20 Jahre dabei"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Rückblende: gerahmte Urkunde im Büro. Karim ist seit Langem dabei, und die Firma hat sich dafür bedankt. Bereitet die Zwanzig-Jahre-Regel vor."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l4",
+       "word": 5,
+       "pose": "hand_offen",
+       "emotion": "ueberheblich"
+      }
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "verlegen",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Drei Monate vorher: Viktor steht neben dem Schreibtisch und teilt Karim die Entscheidung mit, als wäre es eine Kleinigkeit. Karim im Anschnitt."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena sitzt an ihrem neuen Schreibtisch, freundlich und etwas verlegen. Karim steht daneben und erklärt. Sofort klar: Der Ältere lernt die Neue an."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 1,
+       "emotion": "freundlich",
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim schluckt es herunter und bleibt freundlich. Dieser Satz kommt am Ende zurück."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "ordner",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "FÜR LENA\nKunden\nListen\nTricks",
+      "handschrift": "karim"
+     }
+    },
+    "data": {
+     "zustand": "dick gefüllt"
+    }
+   },
+   "sfx": [
+    {
+     "name": "ordner",
+     "line": "l7",
+     "word": 0,
+     "prompt": "thick ring binder placed on a wooden desk, soft thud",
+     "secs": 0.8
+    }
+   ],
+   "note": "Ein dicker, sorgfältig beschrifteter Ordner: Karim übergibt wirklich alles."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "AUFHEBUNGSVERTRAG",
+      "zeilen": [
+       "Karim: letzter Tag 31. Januar",
+       "Abfindung: 2 Wochengehälter",
+       "Unterschrift: ____________"
+      ]
+     }
+    },
+    "data": {
+     "size": "a4",
+     "beilage": "stift"
+    }
+   },
+   "sfx": [
+    {
+     "name": "blatt",
+     "line": "l8",
+     "word": 5,
+     "prompt": "single sheet of paper sliding across a desk",
+     "secs": 0.8
+    }
+   ],
+   "note": "Der Dank dafür: der Aufhebungsvertrag mit leerer Unterschriftenzeile. Groß lesbar: letzter Tag und zwei Wochengehälter. Der Stift liegt schon bereit."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l9",
+       "word": 6,
+       "emotion": "ueberheblich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Zurück im Gespräch vom Anfang. Viktor verkauft das Blatt als Geschenk."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "besorgt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim fragt höflich, ohne Streit."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "16:45"
+    }
+   },
+   "sfx": [
+    {
+     "name": "uhr_ticken",
+     "line": "l11",
+     "word": 0,
+     "prompt": "wall clock ticking slowly in a quiet office",
+     "secs": 2
+    }
+   ],
+   "note": "Wanduhr über Viktors Tisch, 16:45. Viktors Stimme aus dem Off: Zeitdruck."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "haende_tisch",
+     "emotion": "besorgt",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena sitzt am zweiten Tisch und begreift, was hier mit Karim passiert."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "papier_lesen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "AUFHEBUNGSVERTRAG",
+        "zeilen": [
+         "Karim: letzter Tag 31. Januar",
+         "Abfindung: 2 Wochengehälter",
+         "Unterschrift: ____________"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ticken",
+     "line": "l13",
+     "word": 0,
+     "prompt": "wall clock ticking slowly in a quiet office",
+     "secs": 1.7
+    }
+   ],
+   "note": "Karim liest in aller Ruhe. Viktor muss warten."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "reicht",
+     "emotion": "neutral",
+     "look": "viktor",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "ARBEITSVERTRAG",
+        "zeilen": [
+         "Karim",
+         "Beginn: 1. Oktober 2004"
+        ]
+       }
+      },
+      "data": {
+       "size": "a4",
+       "zustand": "vergilbt, zweimal gefaltet"
+      }
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "papier_alt",
+     "line": "l14",
+     "word": 3,
+     "prompt": "old folded paper being unfolded slowly, close",
+     "secs": 1.2
+    }
+   ],
+   "note": "Kleine Geste: Karim hält ein altes, gefaltetes, vergilbtes Blatt über den Tisch."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15",
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "ARBEITSVERTRAG",
+      "zeilen": [
+       "Karim",
+       "Beginn: 1. Oktober 2004"
+      ]
+     }
+    },
+    "data": {
+     "size": "a4",
+     "zustand": "vergilbt, Faltkanten",
+     "finger": "unter dem Datum 1. Oktober 2004"
+    }
+   },
+   "sfx": [
+    {
+     "name": "finger_tipp",
+     "line": "l15",
+     "word": 0,
+     "prompt": "fingertip tapping once on paper on a wooden desk",
+     "secs": 0.4
+    }
+   ],
+   "note": "Der Beweis: Karims Finger liegt auf dem Datum 1. Oktober 2004. Beide Stimmen aus dem Off, das Bild bleibt auf der Zahl."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 7,
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim erklärt es ruhig und ohne Triumph."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Angebot: 2 WOCHEN\nGesetz: 7 MONATE",
+      "handschrift": "karim"
+     }
+    },
+    "data": {
+     "stift": true,
+     "eingekreist": "7 MONATE"
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift_kreis",
+     "line": "l18",
+     "word": 1,
+     "prompt": "ballpoint pen drawing a quick circle on paper",
+     "secs": 0.7
+    }
+   ],
+   "note": "Der Vergleich, auch ohne Ton klar: zwei Wochen gegen sieben Monate."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 3,
+       "emotion": "verlegen",
+       "look": "karim"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktors Lächeln ist weg. Er wird kleinlaut."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "reicht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     }
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "hand"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim gibt den Stift zurück. Er unterschreibt nicht."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "stift",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "zustand": "Kappe drauf, liegt quer auf dem Vertrag"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "AUFHEBUNGSVERTRAG",
+      "zeilen": [
+       "Unterschrift:",
+       "________________"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift_ablage",
+     "line": "l21",
+     "word": 0,
+     "prompt": "pen placed gently on paper on a wooden desk",
+     "secs": 0.5
+    }
+   ],
+   "note": "Die Unterschriftenzeile ist leer geblieben, der Stift liegt mit Kappe quer darüber."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l22",
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l22",
+       "word": 1,
+       "emotion": "schmunzelt"
+      },
+      {
+       "line": "l23",
+       "word": 0,
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Zweiter Dreh: Lena stellt sich leise auf Karims Seite. Viktors Ruf kommt aus dem Off, sie zuckt kurz mit dem Blick und bleibt dabei."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l24"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l24",
+       "word": 1,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Pointe: Karim gibt Viktor dessen eigenen Auftrag zurück. Trocken, freundlich. Danach direkt wieder zum Anfang."
+  }
+ ]
+}

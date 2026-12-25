@@ -1,0 +1,969 @@
+{
+ "slug": "elf-sekunden-bonus",
+ "channel": "psyche",
+ "title": "Er bekommt 500 € Bonus. Warum gibt er das Geld ZURÜCK?",
+ "question": "Warum gibt Jonas 500 Euro zurück, über die er sich gerade noch gefreut hat?",
+ "description": "Jonas bekommt 500 Euro Bonus und strahlt. Elf Sekunden später will er das Geld nicht mehr, obwohl ihm niemand etwas weggenommen hat. (Erfundene Geschichte, die Ungleichheitsaversion und die Affenstudie von 2003 sind echt. Wie man das Verhalten der Affen erklärt, ist unter Fachleuten umstritten.)",
+ "hashtags": [
+  "#psychologie",
+  "#gerechtigkeit",
+  "#gehalt",
+  "#bonus",
+  "#arbeit",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "ungleichheitsaversion",
+  "fairness",
+  "gehalt vergleichen",
+  "bonus",
+  "kapuzineraffen experiment",
+  "gurke und weintraube",
+  "psychologie deutsch",
+  "warum du so denkst",
+  "kurzfilm deutsch"
+ ],
+ "first_comment": "Ich hätte die 500 Euro wahrscheinlich behalten und mich trotzdem den ganzen Tag geärgert. Und du: behalten oder zurückgeben? Schreib es mir. Wenn du dich wiedererkannt hast, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "500 €? NEIN!",
+ "source_note": "Rahmengeschichte, elf Sekunden und alle Geldbeträge sind erfunden; auch dass Lena ihren Umschlag zurücklegt, ist Erzählung und kein Studienbefund. Wahrer Kern: Brosnan & de Waal 2003, 'Monkeys reject unequal pay', Nature 425, 297-299: Kapuzineraffen tauschten Spielsteine gegen Gurke und verweigerten den Tausch öfter, wenn der Partner für dieselbe Leistung eine Weintraube bekam. https://pubmed.ncbi.nlm.nih.gov/13679918/ ; https://emory.edu/EMORY_REPORT/erarchive/2003/September/September29/9_29_03monkeys.html . Deutung umstritten (Wynne 2004: Verweigerung auch ohne Partner, wenn eine Traube zu sehen ist), deshalb im Film nur das Verhalten und der Begriff Ungleichheitsaversion nur für Menschen: https://www.nature.com/articles/428140a . Menschen am Arbeitsplatz: Card, Mas, Moretti & Saez 2012, American Economic Review 102(6): wer erfuhr, dass er unter dem Mittelwert vergleichbarer Kollegen verdient, war unzufriedener; wer darüber lag, nicht zufriedener. https://www.nber.org/papers/w16396 . Geprüft über Suchergebnisse und Auszüge, die Seiten selbst waren nicht abrufbar.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Jonas gibt fünfhundert Euro zurück. Freiwillig."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Dabei war er eben noch überglücklich. Elf Sekunden lang."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Er und Lena haben das Lager umgeräumt. Jeder genau zweihundert Kartons."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Chef Viktor zahlt dafür heute einen Bonus."
+  },
+  {
+   "id": "l5",
+   "who": "viktor",
+   "text": "[warm] Jonas, das ist für dich."
+  },
+  {
+   "id": "l6",
+   "who": "jonas",
+   "text": "[excited] Fünfhundert Euro? Wahnsinn! Damit hab ich nie gerechnet!"
+  },
+  {
+   "id": "l7",
+   "who": "viktor",
+   "text": "[warm] Und Lena, das ist für dich."
+  },
+  {
+   "id": "l8",
+   "who": "lena",
+   "text": "[whispers] Fünfzehnhundert?"
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[serious] Stopp. Länger hat das Glück nicht gehalten."
+  },
+  {
+   "id": "l10",
+   "who": "jonas",
+   "text": "[serious] Wir haben doch genau das Gleiche gemacht."
+  },
+  {
+   "id": "l11",
+   "who": "viktor",
+   "text": "[annoyed] Freu dich doch! Ich nehm dir ja nichts weg."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "Stimmt. Trotzdem fühlt sich das Geld jetzt an wie eine Ohrfeige."
+  },
+  {
+   "id": "l13",
+   "who": "jonas",
+   "text": "[calm] Weißt du was? Behalt's."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "Und Lena legt ihren daneben."
+  },
+  {
+   "id": "l15",
+   "who": "viktor",
+   "text": "[surprised] Zweitausend Euro, und keiner freut sich?"
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[curious] Kennt man aus dem Labor: Kapuzineraffen tauschen Steinchen gegen Gurke."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "Dann bekommt der Affe nebenan eine Weintraube. Fürs gleiche Steinchen."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[amused] Und plötzlich wollen sie die Gurke oft nicht mehr."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "Bei Menschen heißt das Ungleichheitsaversion:"
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "Es zählt auch, was der andere bekommt."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[curious] Viktor findet das kindisch."
+  },
+  {
+   "id": "l21b",
+   "who": "erzaehler",
+   "text": "Dann kommt sein eigener Bonus."
+  },
+  {
+   "id": "l22",
+   "who": "viktor",
+   "text": "[excited] Fünftausend Euro? Wahnsinn!"
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "Dann scrollt er runter. Bis zum Kollegen Brandt."
+  },
+  {
+   "id": "l24",
+   "who": "viktor",
+   "text": "[angry] Fünfzehntausend? Der macht doch genau das Gleiche!"
+  },
+  {
+   "id": "l25",
+   "who": "erzaehler",
+   "text": "[amused] Elf Sekunden."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "reicht",
+     "emotion": "traurig",
+     "look": "viktor",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "R",
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "Jonas\n500 €"
+       }
+      }
+     }
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "umschlag",
+     "line": "l1",
+     "word": 0,
+     "prompt": "paper envelope sliding across a wooden desk",
+     "secs": 0.8
+    }
+   ],
+   "note": "Die Tat: Jonas hält seinem Chef den Umschlag mit 500 Euro wieder hin. Der Chef ist baff."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "strahlt",
+     "look": "hand"
+    }
+   ],
+   "sfx": [],
+   "note": "Rücksprung: derselbe Mann, kurz vorher, strahlt über das ganze Gesicht.",
+   "partner": "chef"
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "size": "a4",
+     "stift": true
+    },
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "LAGER UMGERÄUMT\nJonas: 200 Kartons\nLena: 200 Kartons"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der Beweis für später: gleiche Arbeit, gleiche Zahl. Jonas 200, Lena 200."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Überblick: Chef Viktor hinter dem Schreibtisch, Jonas davor. Alle gut gelaunt."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "umschlag",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Jonas\n500 €"
+     }
+    },
+    "data": {
+     "inhalt": "geld",
+     "betrag": 500,
+     "hand": "viktor"
+    }
+   },
+   "sfx": [
+    {
+     "name": "umschlag",
+     "line": "l5",
+     "word": 0,
+     "prompt": "paper envelope sliding across a wooden desk",
+     "secs": 0.8
+    }
+   ],
+   "note": "Viktors Hand schiebt einen Umschlag über den Tisch. Groß lesbar: Jonas, 500 €. Scheine schauen heraus."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 2,
+       "emotion": "strahlt",
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas ist ehrlich überrascht und glücklich. Fünfhundert Euro sind für ihn viel Geld.",
+   "partner": "chef"
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "reicht",
+     "emotion": "freundlich",
+     "look": "lena",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "R",
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "Lena"
+       }
+      }
+     }
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor reicht Lena, die neben dem Tisch steht, den zweiten Umschlag."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.5,
+   "move": "rein",
+   "insert": {
+    "kind": "umschlag",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Lena\n1.500 €"
+     }
+    },
+    "data": {
+     "inhalt": "geld",
+     "betrag": 1500,
+     "hand": "lena"
+    }
+   },
+   "sfx": [
+    {
+     "name": "scheine",
+     "line": "l8",
+     "word": 0,
+     "prompt": "fingers quietly counting paper banknotes",
+     "secs": 0.9
+    }
+   ],
+   "note": "Lenas Umschlag, deutlich dicker. Groß lesbar: Lena, 1.500 €. Dreimal so viel wie bei Jonas."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "stoppuhr",
+    "surface": "schreibtisch",
+    "data": {
+     "art": "digital",
+     "zeit": "00:11"
+    }
+   },
+   "sfx": [
+    {
+     "name": "stoppuhr",
+     "line": "l9",
+     "word": 0,
+     "prompt": "single dry stopwatch click",
+     "secs": 0.4
+    }
+   ],
+   "note": "Eine Stoppuhr bleibt bei 00:11 stehen. So lange dauerte die Freude."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "steht",
+     "beats": [
+      {
+       "line": "l10",
+       "word": 0,
+       "emotion": "traurig",
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Das Lächeln ist weg. Jonas schaut von Lena zu Viktor und spricht ruhig, nicht laut.",
+   "partner": "chef"
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l11",
+       "word": 3,
+       "pose": "hand_offen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor versteht das Problem nicht: Jonas hat doch mehr als vorher.",
+   "partner": "gast"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12",
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l13",
+       "word": 3,
+       "pose": "reicht",
+       "emotion": "neutral",
+       "look": "viktor"
+      }
+     ],
+     "prop": {
+      "kind": "umschlag",
+      "hand": "R",
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "Jonas\n500 €"
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas hat den Umschlag in der Hand, schaut darauf, trifft eine Entscheidung und hält ihn Viktor hin. Wir sind wieder beim ersten Bild.",
+   "partner": "chef"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14",
+    "l15"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "raus",
+   "insert": {
+    "kind": "umschlag",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "anzahl": 2,
+     "inhalt": "geld",
+     "beschriftung": [
+      "Jonas 500 €",
+      "Lena 1.500 €"
+     ],
+     "anordnung": "nebeneinander"
+    }
+   },
+   "sfx": [
+    {
+     "name": "umschlag",
+     "line": "l14",
+     "word": 0,
+     "prompt": "paper envelope sliding across a wooden desk",
+     "secs": 0.8
+    }
+   ],
+   "note": "Beide Umschläge liegen wieder beim Chef, nebeneinander: Jonas 500 €, Lena 1.500 €. Auch Lena will ihr Geld so nicht."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "teller_salat",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "AFFE 1"
+     }
+    },
+    "data": {
+     "inhalt": [
+      "eine Gurkenscheibe"
+     ],
+     "daneben": "kleiner grauer Stein",
+     "teller": "klein, weiss"
+    }
+   },
+   "sfx": [
+    {
+     "name": "steinchen",
+     "line": "l16",
+     "word": 7,
+     "prompt": "small pebble placed on a wooden table",
+     "secs": 0.4
+    }
+   ],
+   "note": "Kleiner Teller mit Schildchen AFFE 1: ein grauer Stein, dafür eine Scheibe Gurke. Ein einfacher Tausch."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "links",
+   "insert": {
+    "kind": "teller_salat",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "AFFE 2"
+     }
+    },
+    "data": {
+     "inhalt": [
+      "eine grüne Weintraube"
+     ],
+     "daneben": "kleiner grauer Stein",
+     "teller": "klein, weiss"
+    }
+   },
+   "sfx": [],
+   "note": "Gleicher Teller, gleicher Stein, Schildchen AFFE 2: Hier liegt eine Weintraube."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "raus",
+   "insert": {
+    "kind": "teller_salat",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "AFFE 1"
+     }
+    },
+    "data": {
+     "inhalt": [
+      "eine Gurkenscheibe"
+     ],
+     "zustand": "Teller weggeschoben, Gurke liegt daneben auf dem Tisch",
+     "teller": "klein, weiss"
+    }
+   },
+   "sfx": [
+    {
+     "name": "teller",
+     "line": "l18",
+     "word": 4,
+     "prompt": "small ceramic plate pushed away on wood",
+     "secs": 0.6
+    }
+   ],
+   "note": "Wieder AFFE 1: Die Gurke liegt verschmäht neben dem Teller."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l19",
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "links",
+   "insert": {
+    "kind": "umschlag",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "anzahl": 2,
+     "inhalt": "geld",
+     "beschriftung": [
+      "Jonas 500 €",
+      "Lena 1.500 €"
+     ],
+     "anordnung": "nebeneinander",
+     "daneben": [
+      "eine Gurkenscheibe",
+      "eine grüne Weintraube"
+     ]
+    }
+   },
+   "sfx": [],
+   "note": "Der Vergleich in einem Bild: Neben Jonas' Umschlag liegt die Gurkenscheibe, neben Lenas die Weintraube. Gleiches Gefühl, gleicher Grund."
+  },
+  {
+   "id": "s17b",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "partner": "gast",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "abwehr",
+     "emotion": "genervt",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l21",
+       "word": 3,
+       "emotion": "ueberheblich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Zurück im Büro: Viktor winkt ab. Er hält Jonas' Ärger für albern."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l21b"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "laptop",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "email",
+     "data": {
+      "von": "Zentrale",
+      "betreff": "Bonus Filialleiter",
+      "text": "Viktor: 5.000 €",
+      "zeit": "10:42"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "mail",
+     "line": "l21b",
+     "word": 0,
+     "prompt": "soft computer email notification chime",
+     "secs": 0.7
+    }
+   ],
+   "note": "Viktors Bildschirm: Jetzt bekommt er selbst einen Bonus. Groß lesbar: Viktor, 5.000 €."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l22",
+       "word": 2,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor strahlt genau wie Jonas vorhin und sagt sogar dasselbe Wort."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l23"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "laptop",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "ausschnitt": "nah"
+    },
+    "graphic": {
+     "kind": "email",
+     "data": {
+      "von": "Zentrale",
+      "betreff": "Bonus Filialleiter",
+      "text": "Viktor: 5.000 €\nBrandt: 15.000 €",
+      "zeit": "10:42"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "mausrad",
+     "line": "l23",
+     "word": 1,
+     "prompt": "computer mouse wheel scrolling briefly",
+     "secs": 0.5
+    }
+   ],
+   "note": "Dieselbe Mail, weiter unten: Kollege Brandt bekommt 15.000 €. Wieder dreimal so viel, wie vorhin bei Jonas und Lena."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l24"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l24",
+       "word": 1,
+       "emotion": "wuetend"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor starrt auf den Bildschirm und sagt empört fast denselben Satz wie Jonas vorhin."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l25"
+   ],
+   "type": "insert",
+   "pause": 0.7,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "stoppuhr",
+    "surface": "schreibtisch",
+    "data": {
+     "art": "digital",
+     "zeit": "00:11"
+    }
+   },
+   "sfx": [
+    {
+     "name": "stoppuhr",
+     "line": "l25",
+     "word": 0,
+     "prompt": "single dry stopwatch click",
+     "secs": 0.4
+    }
+   ],
+   "note": "Dieselbe Stoppuhr, wieder 00:11. Harter Schnitt zurück auf Jonas mit dem Umschlag."
+  }
+ ]
+}

@@ -1,0 +1,894 @@
+{
+ "slug": "zwoelf-tassen-niemand-kommt",
+ "channel": "psyche",
+ "title": "Zwölf Einladungen, zwölf Tassen. Warum klingelt NIEMAND?",
+ "question": "Warum traut sich keiner, als Erster zu klingeln?",
+ "description": "Ruth lädt das ganze Haus ein, und niemand klingelt. Dabei wollen alle kommen. (Erfundene Geschichte, der Effekt ist echt: pluralistische Ignoranz. Passend dazu: In einem Versuch im Raum Chicago fuhren Pendler angenehmer, wenn sie mit Fremden redeten. Erwartet hatten Befragte das Gegenteil.)",
+ "hashtags": [
+  "#psychologie",
+  "#nachbarn",
+  "#einsamkeit",
+  "#pluralistischeignoranz",
+  "#shorts"
+ ],
+ "tags": [
+  "pluralistische ignoranz",
+  "psychologie",
+  "psychologie einfach erklärt",
+  "nachbarn",
+  "einsamkeit",
+  "einladung",
+  "niemand kommt",
+  "kurzgeschichte deutsch",
+  "kurzfilm",
+  "warum du so denkst"
+ ],
+ "first_comment": "Ich hätte wohl auch hinter der Tür gestanden und gelauscht. Bei welchem Nachbarn wolltest du schon lange mal klingeln? Wenn dir Ruths Nachmittag gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Niemand klingelt",
+ "source_note": "Handlung und Figuren sind erfunden. Echter Kern: pluralistische Ignoranz (viele wollen dasselbe, jeder hält sich für die Ausnahme). Epley & Schroeder 2014, \"Mistakenly Seeking Solitude\", https://pubmed.ncbi.nlm.nih.gov/25019381/ : Pendler in Bahn und Bus im Raum Chicago erlebten die Fahrt angenehmer, wenn sie mit Fremden redeten; getrennt Befragte erwarteten das Gegenteil. Einordnung als pluralistische Ignoranz: https://www.bps.org.uk/research-digest/were-happier-when-we-chat-strangers-our-instinct-ignore-them . Über Websuche bestätigt (Auszüge), Volltext nicht geöffnet. Die Studie betraf Fremde, nicht Nachbarn, und steht deshalb nur als Vergleich in der Beschreibung. Die Schätzung \"nur 40 Prozent gesprächsbereit\" ist weggelassen, weil Zweitquellen verschiedene Zahlen nennen. Anstoß für das Thema: virales Video über einen Nachbarn und seine Winterfeier (Januar 2025), https://dailydot.com/culture/dougs-winter-party-tiktok ; der echte Mann wird weder gezeigt noch genannt.",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Zwölf Einladungen, zwölf Tassen. Und niemand klingelt."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Ruth wohnt seit elf Jahren hier. Und kennt niemanden."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Deshalb hängt an jeder Tür eine Einladung."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Samstag, vier Uhr. Der Kaffee ist heiß."
+  },
+  {
+   "id": "l5",
+   "who": "ruth",
+   "text": "[warmly] Die kommen bestimmt gleich."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Viertel nach vier. Im Flur knarrt es."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[softly] Ruth macht auf. Der Flur ist leer."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Halb fünf. Immer noch niemand."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "Also räumt Ruth die erste Tasse weg. Dann die zweite."
+  },
+  {
+   "id": "l10",
+   "who": "ruth",
+   "text": "[sad] Na ja. Dann eben nicht."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[curious] Bei der dritten klingelt es."
+  },
+  {
+   "id": "l12",
+   "who": "karim",
+   "text": "[nervous] Karim, von gegenüber. Ich stehe seit vier Uhr hinter meiner Tür."
+  },
+  {
+   "id": "l13",
+   "who": "ruth",
+   "text": "[surprised] Seit vier? Warum klingeln Sie dann erst jetzt?"
+  },
+  {
+   "id": "l14",
+   "who": "karim",
+   "text": "Es kam ja sonst keiner. [softly] Und ich dachte immer, Sie wollen Ihre Ruhe."
+  },
+  {
+   "id": "l15",
+   "who": "ruth",
+   "text": "[softly] Das dachte ich von Ihnen. Elf Jahre lang."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "Da geht nebenan die Tür auf."
+  },
+  {
+   "id": "l17",
+   "who": "emil",
+   "text": "[excited] Mama! Einer hat geklingelt! Jetzt dürfen wir!"
+  },
+  {
+   "id": "l18",
+   "who": "emil",
+   "text": "[proudly] Ich hab meine eigene Tasse mit."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "[warm] Dann noch eine Tür. Und noch eine."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "Das ganze Haus hat gewartet. Jeder hinter seiner Tür."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[serious] Psychologen nennen das pluralistische Ignoranz:"
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "Jeder will. Aber jeder glaubt, die anderen wollen nicht."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[warm] Und die zwölf Tassen? Haben nicht gereicht."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "tassenreihe",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "anzahl": 12,
+     "voll": false,
+     "farbe": "weiss"
+    }
+   },
+   "sfx": [
+    {
+     "name": "uhrticken",
+     "prompt": "slow wall clock ticking in a silent living room",
+     "secs": 2.4,
+     "line": "l1",
+     "word": 0
+    }
+   ],
+   "note": "Zwölf weiße, leere Tassen in Reihe auf dem gedeckten Tisch. Sofort klar: Hier werden Gäste erwartet, und keiner ist da. Gleicher Bildausschnitt wie im letzten Bild (Schleife)."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l2",
+       "word": 6,
+       "emotion": "traurig"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth sitzt allein am gedeckten Tisch, der Stuhl gegenüber ist leer. Verstehen: Das ist die Gastgeberin, und sie ist allein."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock"
+     }
+    },
+    "data": {
+     "size": "karte",
+     "stapel": 12
+    }
+   },
+   "sfx": [],
+   "note": "Die Einladungskarte in Ruths Handschrift, groß lesbar: Samstag, 16 Uhr. Darunter liegt ein Stapel gleicher Karten."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "16:00"
+    }
+   },
+   "sfx": [
+    {
+     "name": "kaffee",
+     "prompt": "hot coffee being poured into a cup",
+     "secs": 1.6,
+     "line": "l4",
+     "word": 3
+    }
+   ],
+   "note": "Ruths Wanduhr zeigt genau vier Uhr. Jetzt müsste es klingeln."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 4,
+       "emotion": "besorgt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "diele",
+     "prompt": "one old wooden floorboard creaking behind a door in a quiet stairwell",
+     "secs": 1.2,
+     "line": "l6",
+     "word": 4
+    }
+   ],
+   "note": "Ruth lächelt voller Hoffnung. Beim Knarren hebt sie den Kopf und horcht: Da ist doch jemand!"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l7"
+   ],
+   "type": "totale",
+   "pause": 0.4,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "weg"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth klein in ihrer offenen Tür, der Flur davor leer, die Tür gegenüber zu. Verstehen: Niemand ist da. In Wahrheit steht Karim hinter seiner Tür."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "16:30"
+    }
+   },
+   "sfx": [
+    {
+     "name": "uhrticken",
+     "prompt": "slow wall clock ticking in a silent living room",
+     "secs": 2,
+     "line": "l8",
+     "word": 0
+    }
+   ],
+   "note": "Dieselbe Wanduhr, jetzt halb fünf. Eine halbe Stunde, kein einziger Gast."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rechts",
+   "insert": {
+    "kind": "tassenreihe",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "anzahl": 10,
+     "luecken": 2,
+     "voll": false,
+     "farbe": "weiss"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tasse_schrank",
+     "prompt": "porcelain cup set down gently inside a kitchen cupboard",
+     "secs": 1,
+     "line": "l9",
+     "word": 6
+    }
+   ],
+   "note": "Dieselbe Tassenreihe wie in Einstellung 1, aber vorne fehlen zwei Tassen, nur zehn stehen noch da. Die Hoffnung wird Tasse für Tasse kleiner."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "hand",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R",
+      "data": {
+       "farbe": "weiss"
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth steht an der Küchenzeile, die dritte leere Tasse in der Hand. Sie gibt auf, ohne zu weinen."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "name": "Ruth",
+     "finger": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "prompt": "old apartment doorbell, one short ding-dong",
+     "secs": 1.2,
+     "line": "l11",
+     "word": 3
+    }
+   ],
+   "note": "Der Finger eines Mannes drückt auf die Klingel, auf dem Schild steht Ruth. Endlich ist jemand da!"
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "ruth",
+     "prop": {
+      "kind": "papier",
+      "hand": "L",
+      "data": {
+       "size": "karte"
+      },
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l12",
+       "word": 3,
+       "look": "boden"
+      },
+      {
+       "line": "l12",
+       "word": 8,
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim steht vor Ruths Tür, ihre Karte in der Hand. Er ist eingeladen und schämt sich ein bisschen.",
+   "partner": "offen"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "karim",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R",
+      "data": {
+       "farbe": "weiss"
+      }
+     },
+     "beats": [
+      {
+       "line": "l13",
+       "word": 2,
+       "emotion": "besorgt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth in der Tür, die dritte Tasse noch in der Hand. Sie versteht es nicht: Er war die ganze Zeit da und klingelt erst jetzt.",
+   "partner": "davor"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "ruth",
+     "prop": {
+      "kind": "papier",
+      "hand": "L",
+      "data": {
+       "size": "karte"
+      },
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l14",
+       "word": 5,
+       "emotion": "freundlich"
+      }
+     ]
+    },
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Über Ruths Schulter: beide zum ersten Mal zusammen im Bild, nur die Türschwelle liegt zwischen ihnen. Karim gibt es zu."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 5,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Der wichtigste Satz, ganz nah: Ruth hat elf Jahre lang genau dasselbe gedacht. Erst Rührung, dann ein kleines Lächeln.",
+   "partner": "davor"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16",
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "nachbar",
+     "pose": "steht",
+     "emotion": "strahlt",
+     "look": "weg",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R",
+      "data": {
+       "farbe": "blau"
+      }
+     },
+     "beats": [
+      {
+       "line": "l17",
+       "word": 4,
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuer_auf",
+     "prompt": "apartment door unlocked and opened quickly",
+     "secs": 1,
+     "line": "l16",
+     "word": 2
+    }
+   ],
+   "note": "Emil steht an der zweiten Tür und ruft zurück in seine Wohnung. In der Hand trägt er schon seinen blauen Becher."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "oben",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "strahlt",
+     "look": "kamera",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R",
+      "data": {
+       "farbe": "blau"
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Aus Ruths Tür gesehen: Emil hält stolz seinen blauen Becher hoch. Verstehen: Auch er war längst bereit. Der blaue Becher kommt im letzten Bild wieder."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 5,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuer_eins",
+     "prompt": "apartment door opening in an echoing stairwell",
+     "secs": 1,
+     "line": "l19",
+     "word": 2
+    },
+    {
+     "name": "tuer_viele",
+     "prompt": "several apartment doors opening one after another in a stairwell, light friendly footsteps",
+     "secs": 2,
+     "line": "l19",
+     "word": 5
+    }
+   ],
+   "note": "Nur Ruths Gesicht, dazu die Türen im ganzen Haus. Sie hört, dass alle kommen."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "raus",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock"
+     }
+    },
+    "data": {
+     "size": "karte",
+     "stapel": 12,
+     "faecher": true,
+     "geknickt": true
+    }
+   },
+   "sfx": [],
+   "note": "Der Beweis: Alle zwölf Einladungskarten liegen wieder auf Ruths Tisch, leicht zerknickt vom Festhalten. Jeder hat seine mitgebracht."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l21",
+    "l22"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "abend",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "lacht",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "trinkt",
+     "emotion": "schmunzelt",
+     "look": "ruth",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R",
+      "data": {
+       "farbe": "weiss"
+      }
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stimmen",
+     "prompt": "warm murmur of a small house party, cups clinking, soft laughter",
+     "secs": 5,
+     "line": "l21",
+     "word": 0
+    }
+   ],
+   "note": "Abends: Ruth und Karim sitzen sich am Tisch gegenüber und lachen. Der leere Stuhl vom Anfang ist besetzt."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l23"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "tassenreihe",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "anzahl": 12,
+     "voll": true,
+     "farbe": "weiss",
+     "extra": "blauer Becher"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tasse_ab",
+     "prompt": "ceramic mug set down on a wooden table",
+     "secs": 0.8,
+     "line": "l23",
+     "word": 4
+    }
+   ],
+   "note": "Dieselbe Reihe wie im ersten Bild, jetzt alle zwölf weißen Tassen voll Kaffee, und am Ende steht als dreizehnte Emils blauer Becher. Dann springt der Film zurück zu den leeren Tassen."
+  }
+ ]
+}

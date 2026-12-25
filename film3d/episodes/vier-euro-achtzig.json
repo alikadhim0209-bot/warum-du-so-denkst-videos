@@ -1,0 +1,1000 @@
+{
+ "slug": "vier-euro-achtzig",
+ "channel": "goat",
+ "title": "Der neue Eigentümer klingelt: „Es geht um eine OFFENE Rechnung“",
+ "question": "Muss man ausziehen, wenn die Mietwohnung verkauft wird?",
+ "description": "Ruths Mietwohnung ist verkauft, die Kisten sind gepackt. Dann legt der neue Eigentümer einen 21 Jahre alten Kassenbon auf den Tisch. (Erfundene Geschichte, das Gesetz ist echt: Wird eine vermietete Wohnung verkauft, läuft der Mietvertrag mit dem neuen Eigentümer weiter, § 566 BGB, „Kauf bricht nicht Miete“. Kündigen darf er nur nach den üblichen Regeln, zum Beispiel bei Eigenbedarf.) Keine Anlageberatung.",
+ "hashtags": [
+  "#mietrecht",
+  "#miete",
+  "#kurzgeschichte",
+  "#wohnung",
+  "#shorts"
+ ],
+ "tags": [
+  "kauf bricht nicht miete",
+  "mietwohnung verkauft",
+  "neuer eigentümer",
+  "mietrecht",
+  "mietvertrag",
+  "§ 566 BGB",
+  "eigentümerwechsel",
+  "kurzgeschichte deutsch",
+  "rührende geschichte",
+  "geschichte mit wendung"
+ ],
+ "first_comment": "Bei „Hat der Kuchen geschmeckt?“ hatte ich beim Schreiben einen Kloß im Hals. Hat euch auch mal ein Fremder geholfen, bei dem ihr euch bis heute gern bedanken würdet? Erzählt es mir, und wenn euch Ruth ans Herz gewachsen ist, lasst gern ein Like und ein Abo da.",
+ "cover_text": "Offen: 4,80 €",
+ "source_note": "Erfundene Geschichte, alle Figuren und Preise sind erfunden. Wahrer Kern: Wird vermieteter Wohnraum nach der Überlassung an den Mieter verkauft, tritt der Erwerber in die Rechte und Pflichten aus dem Mietverhältnis ein, der Mietvertrag läuft unverändert weiter (§ 566 BGB): https://www.gesetze-im-internet.de/bgb/__566.html , Kommentar: https://www.haufe.de/id/kommentar/kinneschachbieber-bgb-566-kauf-bricht-nicht-miete-HI1688954.html . Maßgeblich für den Wechsel ist die Eintragung im Grundbuch. Der Verkauf allein ist kein Kündigungsgrund, eine Kündigung nach den allgemeinen Regeln (z. B. Eigenbedarf) bleibt aber möglich; auch Mieterhöhungen sind im gesetzlichen Rahmen weiter erlaubt: https://www.berliner-zeitung.de/article/mietwohnung-wird-verkauft-diese-rechte-haben-mieter-2171880 , https://www.immobilienscout24.de/wissen/mieten/eigentuemerwechsel-rechte-mieter.html . Im Film ist 'Gar nicht' deshalb Jonas' eigene Zusage, Gesetz ist nur 'Ihr Mietvertrag gilt weiter', und die gleiche Miete ist ausdrücklich sein Geschenk. Alle Angaben über Suchergebnisse geprüft, Seiten nicht im Volltext geöffnet. Grundidee (eine kleine Hilfe kommt Jahre später zurück) nach dem Werbefilm 'Giving', Thailand 2013: https://thediplomat.com/2013/09/thai-tear-jerker-video-goes-viral ; Handlung, Figuren und Sätze sind eigenständig.",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "jonas",
+   "text": "[serious] Frau Sommer? Es geht um eine offene Rechnung."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[serious] Dieser Mann hat gerade Ruths Mietwohnung gekauft."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Sie glaubt, sie muss raus. Die Kisten sind schon gepackt."
+  },
+  {
+   "id": "l4",
+   "who": "ruth",
+   "text": "[nervous] Ich habe meine Miete immer bezahlt!"
+  },
+  {
+   "id": "l5",
+   "who": "jonas",
+   "text": "[softly] Nicht Ihre Rechnung. Meine."
+  },
+  {
+   "id": "l6",
+   "who": "jonas",
+   "text": "Vier Euro achtzig. Seit einundzwanzig Jahren offen.",
+   "off": true
+  },
+  {
+   "id": "l7",
+   "who": "ruth",
+   "text": "[whispers] Das ist ja meine Schrift."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[curious] Damals sitzt Ruth an der Supermarktkasse. Vor ihr steht ein Junge."
+  },
+  {
+   "id": "l9",
+   "who": "emil",
+   "text": "[excited] Der Kuchen ist für Mama. Sie hat Geburtstag!",
+   "off": true
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "Aber ihm fehlen vier Euro achtzig."
+  },
+  {
+   "id": "l11",
+   "who": "emil",
+   "text": "[sad] Dann ohne den Kuchen."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "[softly] Ruth sagt nichts. Sie legt ihr eigenes Geld in die Kasse."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "Und auf seinen Bon schreibt sie: Hat Zeit."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[softly] Der Junge heißt Jonas."
+  },
+  {
+   "id": "l15",
+   "who": "jonas",
+   "text": "[warmly] Diesmal habe ich es passend.",
+   "off": true
+  },
+  {
+   "id": "l16",
+   "who": "ruth",
+   "text": "[warmly] Und? Hat der Kuchen geschmeckt?"
+  },
+  {
+   "id": "l17",
+   "who": "jonas",
+   "text": "[laughs softly] Mama redet heute noch davon."
+  },
+  {
+   "id": "l18",
+   "who": "ruth",
+   "text": "[nervous] Und wann muss ich hier raus?"
+  },
+  {
+   "id": "l19",
+   "who": "jonas",
+   "text": "[calm] Gar nicht. Ihr Mietvertrag gilt weiter. Das ist Gesetz."
+  },
+  {
+   "id": "l20",
+   "who": "jonas",
+   "text": "[warmly] Und die Miete bleibt gleich. Das ist von mir.",
+   "off": true
+  },
+  {
+   "id": "l21",
+   "who": "ruth",
+   "text": "[amused] Dann fehlen ja nur noch die Zinsen."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[curious] Am nächsten Tag klingelt es wieder."
+  },
+  {
+   "id": "l23",
+   "who": "jonas",
+   "text": "[serious] Frau Sommer? Es geht um die Zinsen."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "kamera",
+     "prop": {
+      "kind": "ordner",
+      "hand": "L"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Aus Ruths Sicht: Ein ernster junger Mann mit Mappe steht vor der Tür. Es klingt wie eine Drohung. Gleicher Ausschnitt wie das letzte Bild (Schleife)."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "size": "a4",
+     "neben": "aufgerissener Umschlag"
+    },
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "Liebe Frau Sommer,\nIHRE WOHNUNG WURDE VERKAUFT.\nDer neue Eigentümer kommt am Montag.",
+      "handschrift": false
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l2",
+     "word": 0,
+     "prompt": "single sheet of paper unfolding, quiet room",
+     "secs": 0.8
+    }
+   ],
+   "note": "Der Brief erklärt ohne Ton, wer der Mann ist: Ruths Vermieter hat verkauft, der neue Eigentümer kommt."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "aengstlich",
+     "look": "weg"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth allein am Küchentisch, neben ihr drei zugeklebte Umzugskartons, die Wände schon leer. Auf dem Spiel steht ihr Zuhause."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "aengstlich",
+     "look": "kamera",
+     "beats": [
+      {
+       "line": "l4",
+       "word": 3,
+       "emotion": "besorgt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth in der offenen Tür, aus Jonas' Sicht. Sie verteidigt sich, sie denkt an Mietschulden."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "ruth",
+     "prop": {
+      "kind": "ordner",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l5",
+       "word": 3,
+       "emotion": "verlegen"
+      }
+     ]
+    },
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Erste Wendung: Nicht sie schuldet etwas, sondern er. Beim Wort 'Meine' wird sein Gesicht weich. Ruth nur von hinten."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "bon",
+    "surface": "holztisch",
+    "data": {
+     "size": "bon",
+     "zustand": "alt, vergilbt, sehr klein gefaltet gewesen, viele Knicke, Druck blass, Handschrift mit blauem Kugelschreiber kräftig",
+     "kopf": "Kasse 2: Ruth Sommer",
+     "hand": "Mann, streicht den Bon glatt"
+    },
+    "graphic": {
+     "kind": "bon",
+     "data": {
+      "items": [
+       [
+        "Brot",
+        "1,90"
+       ],
+       [
+        "Milch",
+        "0,70"
+       ],
+       [
+        "Kuchen",
+        "5,40"
+       ]
+      ],
+      "summe": "8,00",
+      "notiz": "Offen: 4,80\nHat Zeit."
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "bon",
+     "line": "l6",
+     "word": 0,
+     "prompt": "small old folded paper slip being smoothed flat on a wooden table",
+     "secs": 1.2
+    }
+   ],
+   "note": "Der Beweis: ein uralter Kassenbon. Groß lesbar die blaue Handschrift 'Offen: 4,80 / Hat Zeit.', oben 'Kasse 2: Ruth Sommer'."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "papier_lesen",
+     "emotion": "misstrauisch",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "data": {
+       "size": "bon",
+       "zustand": "alt, vergilbt"
+      }
+     },
+     "beats": [
+      {
+       "line": "l7",
+       "word": 3,
+       "emotion": "geschockt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth hält den alten Bon und erkennt ihre eigene Handschrift. Hier muss der Zuschauer wissen wollen, was damals war."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "supermarkt",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "strasse",
+     "mark": "kunde",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "weg"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "kasse_piep",
+     "line": "l8",
+     "word": 0,
+     "prompt": "supermarket checkout scanner, three calm beeps, soft store ambience",
+     "secs": 2.0
+    }
+   ],
+   "note": "Rückblende, etwas wärmeres Licht: ein Junge allein an der Kasse, er reicht kaum übers Band. Von der Kassiererin sieht man nichts."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "paket",
+    "variant": "tag",
+    "surface": "kassenband",
+    "data": {
+     "form": "Kuchenschachtel mit Sichtfenster, darin ein kleiner Schokoladenkuchen",
+     "daneben": "Brot, Milch und ein Häufchen Münzen, ohne Marken",
+     "schrift": "Kinderhandschrift"
+    },
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Alles Gute, MAMA!"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der Kuchen auf dem Kassenband, darauf eine selbst gemalte Karte 'Alles Gute, MAMA!'. Daneben das bisschen Geld des Jungen."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "supermarkt",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "oben",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "strasse",
+     "mark": "kunde",
+     "pose": "hand_offen",
+     "emotion": "besorgt",
+     "look": "hand",
+     "prop": {
+      "kind": "geld",
+      "hand": "R",
+      "data": {
+       "betrag": 3.2,
+       "form": "Münzen"
+      }
+     },
+     "beats": [
+      {
+       "line": "l10",
+       "word": 2,
+       "emotion": "verlegen"
+      },
+      {
+       "line": "l11",
+       "word": 0,
+       "emotion": "traurig",
+       "look": "kamera"
+      },
+      {
+       "line": "l11",
+       "word": 3,
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "seufzer",
+     "line": "l10",
+     "word": 4,
+     "prompt": "impatient adult sigh from someone waiting in line, off screen",
+     "secs": 1.0
+    }
+   ],
+   "note": "Blick der Kassiererin auf den Jungen: ein paar Münzen auf der Hand, es reicht nicht. Er gibt den Kuchen auf."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "kasse",
+    "variant": "tag",
+    "surface": "kassenband",
+    "data": {
+     "lade": "offen",
+     "hand": "Frau, Strickärmel, legt Münzen in die Lade",
+     "daneben": "ihr eigenes kleines Portemonnaie, aufgeklappt"
+    },
+    "graphic": {
+     "kind": "preisschild",
+     "data": {
+      "text": "FEHLT: 4,80 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "muenzen_kasse",
+     "line": "l12",
+     "word": 5,
+     "prompt": "a few coins dropped into an open cash register drawer",
+     "secs": 1.2
+    }
+   ],
+   "note": "Nur Ruths Hände: Aus dem eigenen Portemonnaie wandert Geld in die Kasse. Auf der Anzeige steht 'FEHLT: 4,80 €'."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "bon",
+    "surface": "kassenband",
+    "data": {
+     "size": "bon",
+     "zustand": "neu, weiß",
+     "kopf": "Kasse 2: Ruth Sommer",
+     "stift": true,
+     "hand": "Frau schreibt mit blauem Kugelschreiber"
+    },
+    "graphic": {
+     "kind": "bon",
+     "data": {
+      "items": [
+       [
+        "Brot",
+        "1,90"
+       ],
+       [
+        "Milch",
+        "0,70"
+       ],
+       [
+        "Kuchen",
+        "5,40"
+       ]
+      ],
+      "summe": "8,00",
+      "notiz": "Offen: 4,80\nHat Zeit."
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l13",
+     "word": 4,
+     "prompt": "ballpoint pen writing two short words on paper, close",
+     "secs": 1.2
+    }
+   ],
+   "note": "Derselbe Bon, jetzt neu und weiß. Die Hand schreibt gerade 'Hat Zeit.' Verstehen: Das ist der alte Zettel von eben."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "supermarkt",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "strasse",
+     "mark": "kunde",
+     "pose": "papier_lesen",
+     "emotion": "geruehrt",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "data": {
+       "size": "bon",
+       "zustand": "neu, weiß"
+      }
+     },
+     "beats": [
+      {
+       "line": "l14",
+       "word": 3,
+       "emotion": "strahlt",
+       "look": "kamera"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Der Junge liest den Bon und strahlt. Beim Namen Jonas ist klar: Das ist der Mann von der Tür. Harter Schnitt in die Gegenwart."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "muenzen",
+    "surface": "holztisch",
+    "data": {
+     "betrag": 4.8,
+     "muenzen": [
+      "2 €",
+      "2 €",
+      "50 ct",
+      "20 ct",
+      "10 ct"
+     ],
+     "neben": "der vergilbte Bon",
+     "hand": "Mann, legt die letzte Münze ab"
+    }
+   },
+   "sfx": [
+    {
+     "name": "muenze",
+     "line": "l15",
+     "word": 4,
+     "prompt": "one coin placed gently on a wooden table",
+     "secs": 0.6
+    }
+   ],
+   "note": "Fünf Münzen in einer Reihe, genau 4,80 Euro, direkt neben dem alten Bon. Die Rechnung ist bezahlt."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l16",
+       "word": 1,
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth erkennt ihn. Sie sagt es nicht, sie fragt nach dem Kuchen."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 2,
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas am Tisch gegenüber, gelöst, für einen Moment wieder der Junge."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "besorgt",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 2,
+       "emotion": "aengstlich",
+       "look": "jonas"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ihr Blick geht kurz zu den Umzugskartons, dann fragt sie das, wovor sie Angst hat."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "ruth"
+    },
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "aengstlich",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 1,
+       "emotion": "erleichtert"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas ruhig und klar. Der Mietvertrag endet nicht durch den Verkauf. Ruth nur von hinten angeschnitten."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "size": "a4",
+     "neben": "die Münzen und der vergilbte Bon",
+     "schrift": "die Zeile 'Die Miete bleibt gleich!' ist mit blauem Stift von Hand ergänzt"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "MIETVERTRAG",
+      "zeilen": [
+       "Mieterin: Ruth Sommer",
+       "Gilt weiter.",
+       "Die Miete bleibt gleich! Jonas"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Ruths Mietvertrag mit ihrem Namen, so hat Jonas sie gefunden. Von Hand ergänzt: 'Die Miete bleibt gleich!' Erst Gesetz, dann Geschenk."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l21",
+       "word": 2,
+       "emotion": "schmunzelt",
+       "look": "jonas"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth blickt auf die fünf Münzen, dann trocken zu Jonas. Die Angst ist weg, der Witz ist da."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "name": "Ruth Sommer",
+     "finger": "erwachsen"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l22",
+     "word": 4,
+     "prompt": "old apartment doorbell, one short ding-dong",
+     "secs": 1.2
+    }
+   ],
+   "note": "Ein Finger drückt auf die Klingel, auf dem Schild steht Ruth Sommer. Neuer Tag."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "kamera",
+     "prop": {
+      "kind": "papiertuete",
+      "hand": "R",
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "ZINSEN"
+       }
+      },
+      "data": {
+       "inhalt": "Kuchenschachtel mit kleinem Schokoladenkuchen, schaut oben heraus"
+      }
+     },
+     "beats": [
+      {
+       "line": "l23",
+       "word": 6,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Exakt derselbe Ausschnitt wie das erste Bild, dieselbe ernste Miene, aber statt der Mappe eine Tüte mit Kuchen und Schild 'ZINSEN'. Schnitt direkt zurück auf Bild 1."
+  }
+ ]
+}

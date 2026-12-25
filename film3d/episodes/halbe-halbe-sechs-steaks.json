@@ -23,7 +23,7 @@
   "kurzgeschichte deutsch",
   "kurzfilm"
  ],
- "first_comment": "Ich hätte wohl schon am zweiten Freitag \"getrennt, bitte\" gesagt. Und du: Ist Jonas clever oder kleinlich? Wenn du auch so einen Karim kennst, lass gern ein Like und ein Abo da.",
+ "first_comment": "Ich hätte wohl schon am zweiten Freitag „getrennt, bitte“ gesagt. Und du: Ist Jonas clever oder kleinlich? Rechne gern nach, es geht auf den Euro genau auf. Wenn du auch so einen Karim kennst, lass ein Like oder ein Abo da.",
  "cover_text": "Halbe-halbe?",
  "source_note": "Handlung, Figuren und Preise sind erfunden. Rechenweg: 12+4+49+9 = 74, Hälfte 37, Jonas' Anteil 16, also 21 zu viel; 6 × 21 = 126. Siebter Freitag: 74 + 6 × 49 = 368, Hälfte 184, Karims Anteil 58, also 126 zu viel. Echter Kern: Gneezy, Haruvy, Yafe, 'The Inefficiency of Splitting the Bill', The Economic Journal 114 (2004), S. 265-280: Bei geteilter Rechnung wird mehr verzehrt, https://ideas.repec.org/a/ecj/econjl/v114y2004i495p265-280.html (über Websuche bestätigt, Volltext nicht geöffnet; Schekel-Beträge deshalb nicht genannt). Anstoß für das Thema: virale Debatte über geteilte Restaurantrechnungen, https://www.yahoo.com/news/mega-viral-argument-over-4-140423102.html",
  "music": "verspielt",
@@ -91,7 +91,7 @@
   {
    "id": "l13",
    "who": "erzaehler",
-   "text": "[whispers] Dann steckt er der Kellnerin heimlich einen Zettel zu."
+   "text": "[whispers] Und in der Speisekarte steckt ein Zettel für die Kellnerin."
   },
   {
    "id": "l14",
@@ -534,25 +534,21 @@
      "key": "karim",
      "outfit": "buero",
      "mark": "tisch1_b",
-     "pose": "trinkt",
+     "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "jonas",
-     "prop": {
-      "kind": "glas",
-      "hand": "R"
-     },
      "beats": [
       {
        "line": "l11",
        "word": 0,
-       "pose": "haende_tisch",
+       "pose": "hand_offen",
        "emotion": "lacht"
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Karim sagt sofort zu, das Weinglas in der Hand. Jetzt gilt die Abmachung."
+   "note": "Karim sagt sofort zu, mit derselben offenen Hand wie in s3. Der Tisch ist noch leer, bestellt wird erst danach. Jetzt gilt die Abmachung."
   },
   {
    "id": "s12",
@@ -573,9 +569,27 @@
      "key": "jonas",
      "outfit": "drinnen",
      "mark": "tisch1_a",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "freundlich",
-     "look": "lena"
+     "look": "lena",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "karte",
+       "data": {
+        "text": "SPEISEKARTE"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l12",
+       "word": 4,
+       "pose": "reicht",
+       "emotion": "schmunzelt"
+      }
+     ]
     },
     {
      "key": "lena",
@@ -591,7 +605,7 @@
     }
    ],
    "sfx": [],
-   "note": "Kellnerin Lena nimmt die Bestellung auf. Jonas bestellt wieder nur Salat. Karim ist nicht im Bild."
+   "note": "Kellnerin Lena nimmt die Bestellung auf. Jonas bestellt wieder nur Salat und reicht ihr die Speisekarte zurück. Karim ist nicht im Bild."
   },
   {
    "id": "s13",
@@ -610,18 +624,21 @@
      "data": {
       "text": "Bitte erst zum Schluss bringen!"
      }
+    },
+    "data": {
+     "hintergrund": "aufgeklappte Speisekarte"
     }
    },
    "sfx": [
     {
      "name": "zettel",
      "line": "l13",
-     "word": 3,
+     "word": 4,
      "prompt": "small piece of paper being folded",
      "secs": 0.8
     }
    ],
-   "note": "Der gefaltete Zettel wechselt die Hand. Nur diese Zeile ist zu lesen, der Rest ist weggeknickt: Was steht noch drauf?"
+   "note": "In Lenas Hand: Der Zettel lag in der Speisekarte, Karim hat nichts gemerkt. Nur diese Zeile ist zu lesen, der Rest ist weggeknickt: Was soll sie bringen?"
   },
   {
    "id": "s14",
@@ -649,7 +666,7 @@
      "secs": 1.0
     }
    ],
-   "note": "Große Papiertüte neben dem leeren Salatteller, oben schauen sechs gestapelte Boxen heraus. Daneben die umgedrehte Rechnung."
+   "note": "Große Papiertüte wird neben dem leeren Salatteller abgestellt, oben schauen Boxen heraus. Daneben die umgedrehte Rechnung."
   },
   {
    "id": "s15",
@@ -670,17 +687,22 @@
      "key": "lena",
      "outfit": "kellnerin",
      "mark": "steht",
-     "pose": "hand_offen",
+     "pose": "steht",
      "emotion": "freundlich",
      "look": "karim",
      "beats": [
       {
        "line": "l15",
        "word": 5,
+       "pose": "reicht",
        "look": "jonas",
        "emotion": "schmunzelt"
       }
-     ]
+     ],
+     "prop": {
+      "kind": "papiertuete",
+      "hand": "R"
+     }
     },
     {
      "key": "karim",
@@ -692,7 +714,7 @@
     }
    ],
    "sfx": [],
-   "note": "Lena steht am Tisch, eine offene Hand zur Tüte, die schon auf dem Tisch steht. Sie sagt höflich, was drin ist. Karim versteht noch nicht."
+   "note": "Lena hat die Tüte noch am Griff und schiebt sie beim zweiten Satz zu Jonas (außerhalb des Bildes). Sie sagt höflich, was drin ist. Karim versteht noch nicht."
   },
   {
    "id": "s16",
@@ -846,7 +868,7 @@
      "secs": 0.8
     }
    ],
-   "note": "Jonas' kleiner handgeschriebener Zettel neben der Tüte: Es war keine Gier, sondern eine genaue Rechnung."
+   "note": "Jonas' kleiner handgeschriebener Zettel neben der Tüte: Sechs Steaks waren keine Laune, die Zahl ist genau ausgerechnet."
   },
   {
    "id": "s20",

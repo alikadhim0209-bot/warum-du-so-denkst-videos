@@ -1,0 +1,964 @@
+{
+ "slug": "da-ist-kein-vogel",
+ "channel": "psyche",
+ "title": "Sie zeigt jeden Morgen auf einen VOGEL. Warum ist da keiner?",
+ "question": "Warum zeigt Ruth jeden Morgen auf einen Vogel, der nicht da ist?",
+ "description": "Jeden Morgen sagt Ruth zu ihrem Mann: „Schau mal, ein Vogel.“ Vor dem Fenster ist nur eine graue Wand. (Erfundene Geschichte, die Forschung ist echt: Der Psychologe John Gottman nennt solche kleinen Sätze „bids for connection“, also Kontaktangebote. Ein einzelnes „Mhm“ sagt nichts über eine Beziehung aus, es geht um die vielen kleinen Momente.)",
+ "hashtags": [
+  "#psychologie",
+  "#beziehung",
+  "#ehe",
+  "#kontaktangebot",
+  "#shorts"
+ ],
+ "tags": [
+  "kontaktangebote",
+  "john gottman",
+  "bids for connection",
+  "vogel test",
+  "bird theory deutsch",
+  "psychologie",
+  "psychologie einfach erklärt",
+  "beziehung",
+  "ehe",
+  "kurzgeschichte deutsch",
+  "kurzfilm",
+  "warum du so denkst"
+ ],
+ "first_comment": "Bei Viktors „Mhm“ habe ich mich ertappt gefühlt. Wer hat bei dir zuletzt „Schau mal“ gesagt, und hast du hingeschaut? Wenn dir Ruths Vogel gefällt, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Da ist kein Vogel",
+ "source_note": "Handlung und Figuren sind erfunden. Echter Kern: Kontaktangebote (bids for connection) nach John Gottman, https://www.gottman.com/blog/turn-toward-instead-of-away/ : jeder Versuch, vom Partner Aufmerksamkeit, Bestätigung, Zuneigung oder eine andere positive Verbindung zu bekommen. Forschung dazu: Driver & Gottman 2004, Family Process 43(3), 301-314, https://pubmed.ncbi.nlm.nih.gov/15386956/ : 49 frisch verheiratete Paare, 10 Minuten Abendessen und 15 Minuten Streitgespräch; Beobachtungsstudie, kein Beweis für Ursache und Wirkung, im Film nicht erwähnt. Über Websuche bestätigt (Auszüge), Seiten und Volltext nicht geöffnet. Die bekannten Zahlen 86 und 33 Prozent sind weggelassen, weil wir keine begutachtete Originalquelle gefunden haben. Der Film behauptet nicht, dass der Vogel-Test eine Trennung vorhersagt. Anstoß für das Thema: der virale Vogel-Test (Oktober 2023), https://knowyourmeme.com/memes/bird-theory ; echte Paare werden weder gezeigt noch genannt.",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Ruth zeigt auf einen Vogel. Da ist keiner."
+  },
+  {
+   "id": "l2",
+   "who": "ruth",
+   "text": "[warmly] Schau mal, Viktor. Ein Vogel."
+  },
+  {
+   "id": "l3",
+   "who": "viktor",
+   "text": "[distracted] Mhm."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Ihr Mann schaut nicht mal hoch. Jeden Morgen."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Danach macht Ruth einen Strich in den Kalender."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Viktor weiß: Vor dem Fenster ist nur eine graue Wand."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Also sucht er für Ruth einen Augenarzt."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "Dann ist Enkel Emil zu Besuch."
+  },
+  {
+   "id": "l9",
+   "who": "ruth",
+   "text": "[warmly] Schau mal, Emil. Ein Vogel."
+  },
+  {
+   "id": "l10",
+   "who": "emil",
+   "text": "[excited] Wo? Welche Farbe?"
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Ruth strahlt. Und Viktor verpasst es."
+  },
+  {
+   "id": "l12",
+   "who": "emil",
+   "text": "[confused] Oma, da ist gar kein Vogel."
+  },
+  {
+   "id": "l13",
+   "who": "ruth",
+   "text": "[whispers] Ich weiß."
+  },
+  {
+   "id": "l14",
+   "who": "emil",
+   "text": "[curious] Warum sagst du es dann?"
+  },
+  {
+   "id": "l15",
+   "who": "ruth",
+   "text": "[softly] Damit sich mal einer umdreht."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[serious] Da schaut Viktor hoch."
+  },
+  {
+   "id": "l17",
+   "who": "viktor",
+   "text": "[quietly] Ruth, was sind das für Striche?"
+  },
+  {
+   "id": "l18",
+   "who": "ruth",
+   "text": "[softly] Jeder Strich ist ein Mhm von dir."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "[serious] Ihre Augen sind gut. Weggeschaut hat er."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "Am nächsten Morgen sagt Ruth nichts mehr."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "Viktor legt das Handy weg. Display nach unten."
+  },
+  {
+   "id": "l22",
+   "who": "viktor",
+   "text": "[softly] Ruth. Schau mal, ein Vogel."
+  },
+  {
+   "id": "l23",
+   "who": "ruth",
+   "text": "[warmly] Welche Farbe?"
+  },
+  {
+   "id": "l24",
+   "who": "erzaehler",
+   "text": "Der Paarforscher John Gottman nennt das ein Kontaktangebot."
+  },
+  {
+   "id": "l25",
+   "who": "erzaehler",
+   "text": "Eigentlich hat Ruth gefragt: Bist du gerade bei mir?"
+  },
+  {
+   "id": "l26",
+   "who": "erzaehler",
+   "text": "[warm] Und im Kalender? Heute kein Strich. Ein Vogel."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "zeigt",
+     "emotion": "freundlich",
+     "look": "kueche"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth sitzt am Frühstückstisch und zeigt lächelnd zum Fenster. Das Fenster liegt für alle Figuren bei der Küchenzeile (Blickziel: Marke kueche), damit Ruth, Emil und Viktor denselben Punkt ansehen. Der Arm bleibt ruhig und halb angewinkelt. Gleicher Bildausschnitt wie später bei Viktor (Spiegelbild)."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "ruhig",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "kueche",
+     "beats": [
+      {
+       "line": "l2",
+       "word": 3,
+       "look": "viktor"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Beide am Tisch: Ruth schaut hinaus und dann hoffnungsvoll zu Viktor. Viktor schaut nur ins Handy."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3",
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor im Licht seines Handys, die Augen gehen nie nach oben. Verstehen: Er hört sie, aber er schaut nicht."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "kalender",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {
+     "kind": "notiz",
+     "data": {
+      "text": "MÄRZ\n| | | | | |\n| | | | | |\n| | | | | |\n| | | | | |"
+     }
+    },
+    "data": {
+     "striche": 24,
+     "stil": "bleistift",
+     "hand_mit_stift": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "bleistift",
+     "prompt": "one short pencil stroke on paper, close",
+     "secs": 0.8,
+     "line": "l5",
+     "word": 4
+    }
+   ],
+   "note": "Wandkalender mit vier Reihen kleiner Bleistiftstriche. Ruths Hand mit Bleistift setzt gerade den letzten. Offene Frage: Was zählt sie da?"
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l6"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "kueche"
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Die ganze Küche von weiter weg: Ruth schaut zum Fenster, Viktor ins Handy. Zwei Menschen an einem Tisch, zwei Blickrichtungen. Verstehen: Viktor kennt die Aussicht, deshalb hält er Ruths Vogel für ein Augenproblem. Das Fenster muss nicht zu sehen sein."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "webseite",
+     "data": {
+      "titel": "AUGENARZT",
+      "zeilen": [
+       "Termin für: Ruth",
+       "Grund: Sieht Vögel,",
+       "wo keine sind"
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "tippen",
+     "prompt": "soft taps on a smartphone screen",
+     "secs": 1.2,
+     "line": "l7",
+     "word": 3
+    }
+   ],
+   "note": "Viktors Handy: Terminanfrage beim Augenarzt für Ruth. Verstehen: Er glaubt, mit ihren Augen stimmt etwas nicht."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "ruhig",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l9",
+       "word": 3,
+       "look": "kueche"
+      }
+     ]
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Neuer Morgen: Emil steht in der Küche, sein Handy locker in der Hand. Ruth sagt denselben Satz, diesmal zu ihm."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "ruhig",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l10",
+       "word": 0,
+       "emotion": "strahlt",
+       "look": "kueche"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Emil dreht sofort den Kopf zum Fenster, Augen weit offen. Das genaue Gegenteil von Viktor.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l11",
+       "word": 0,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Nur Ruths Gesicht: Es geht auf wie eine Lampe. Verstehen: Darauf hat sie gewartet, und Viktor sieht es nicht, weil er weiter ins Handy schaut.",
+   "partner": "raum"
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l12"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "Blick aus einem Küchenfenster auf eine glatte graue Hauswand, Tageslicht, kein Baum, kein Vogel, keine Person"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "foto",
+     "prompt": "smartphone camera shutter click",
+     "secs": 0.5,
+     "line": "l12",
+     "word": 0
+    }
+   ],
+   "note": "Der Beweis: Emil hat aus dem Fenster fotografiert. Auf seinem Handy nur eine graue Hauswand. Kein Baum, kein Ast, kein Vogel."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "verlegen",
+     "look": "emil"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth ganz nah, ertappt und ruhig. Sie wusste es die ganze Zeit.",
+   "partner": "raum"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "ruhig",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "ruth",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Emil fragt, was der Zuschauer fragt.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "ruhig",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 4,
+       "emotion": "traurig",
+       "look": "viktor"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Der Satz, der alles erklärt. Über Viktors Schulter: Ruth sagt ihn zu Emil (nicht im Bild), dann geht ihr Blick zu Viktor, der noch ins Handy schaut.",
+   "partner": "raum"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l16",
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l16",
+       "word": 1,
+       "look": "ruth",
+       "emotion": "besorgt"
+      },
+      {
+       "line": "l17",
+       "word": 1,
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Zum ersten Mal hebt Viktor den Kopf vom Handy. Sein Blick bleibt an der Wand hinter Ruth hängen.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.5,
+   "move": "rein",
+   "insert": {
+    "kind": "kalender",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {
+     "kind": "notiz",
+     "data": {
+      "text": "MÄRZ\n| | | | | |\n| | | | | |\n| | | | | |\n| | | | | |"
+     }
+    },
+    "data": {
+     "striche": 24,
+     "stil": "bleistift"
+    }
+   },
+   "sfx": [],
+   "note": "Der Kalender, jetzt ganz nah: vierundzwanzig Striche. Jeder steht für einen Morgen, an dem Viktor nur Mhm gesagt hat. Dazu Ruths Stimme."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "sitzt",
+     "emotion": "geschockt",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 4,
+       "emotion": "traurig",
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktors Gesicht ganz nah. Er begreift, wer hier nichts gesehen hat.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "tassenreihe",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "anzahl": 2,
+     "voll": true,
+     "farbe": "weiss"
+    }
+   },
+   "sfx": [
+    {
+     "name": "uhrticken",
+     "prompt": "slow wall clock ticking in a silent kitchen",
+     "secs": 2.2,
+     "line": "l20",
+     "word": 0
+    }
+   ],
+   "note": "Zwei Tassen Kaffee stehen sich auf dem Tisch gegenüber. Stille. Sie hat aufgegeben."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "display_unten": true
+    }
+   },
+   "sfx": [
+    {
+     "name": "handy_ab",
+     "prompt": "smartphone laid face down on a wooden table",
+     "secs": 0.6,
+     "line": "l21",
+     "word": 4
+    }
+   ],
+   "note": "Viktors Handy liegt mit dem Display nach unten auf dem Holztisch, daneben seine Hand. Die kleine Geste, die alles dreht."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "zeigt",
+     "emotion": "verlegen",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l22",
+       "word": 1,
+       "emotion": "freundlich",
+       "look": "kueche"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Spiegelbild von Einstellung 1: Jetzt zeigt Viktor zum Fenster, ruhig, etwas verlegen, ohne Handy.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 1.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "ruhig",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "geruehrt",
+     "look": "kueche",
+     "beats": [
+      {
+       "line": "l23",
+       "word": 0,
+       "emotion": "strahlt",
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth dreht sich zum Fenster, sieht nur die Wand, dann lächelt sie Viktor an, gerührt. Sie stellt Emils Frage.",
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l24",
+    "l25"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "strahlt",
+     "look": "kueche"
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "sitzt",
+     "emotion": "schmunzelt",
+     "look": "kueche"
+    }
+   ],
+   "sfx": [],
+   "note": "Gleiche Küche, gleicher Ausschnitt wie die erste Totale. Aber jetzt schauen beide in dieselbe Richtung, zum Fenster. Kein Handy in der Hand."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l26"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "kalender",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {
+     "kind": "notiz",
+     "data": {
+      "text": "MÄRZ\n| | | | | |\n| | | | | |\n| | | | | |\n| | | | | |"
+     }
+    },
+    "data": {
+     "striche": 24,
+     "stil": "bleistift",
+     "zeichnung": "kleiner Vogel, einfache Bleistiftzeichnung, unten rechts, groß erkennbar"
+    }
+   },
+   "sfx": [
+    {
+     "name": "zeichnen",
+     "prompt": "soft pencil drawing small curved lines on paper",
+     "secs": 1.4,
+     "line": "l26",
+     "word": 6
+    }
+   ],
+   "note": "Derselbe Kalender: vierundzwanzig Striche, dahinter ein kleiner, mit Bleistift gezeichneter Vogel, groß erkennbar. Schleife: Danach zeigt Ruth wieder auf einen Vogel."
+  }
+ ]
+}

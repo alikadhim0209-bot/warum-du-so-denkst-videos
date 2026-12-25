@@ -1,0 +1,925 @@
+{
+ "slug": "bank-anruf-schreibtisch",
+ "channel": "goat",
+ "title": "Falscher Bankberater ruft an. Sie fragt nur nach der TASSE",
+ "question": "Warum lächelt Ruth, als der Betrüger anruft?",
+ "description": "„Meine Bank“ steht auf dem Display, und der Anrufer will nur schnell die TAN. Ruth fragt lieber nach seiner Tasse. (Erfundene Geschichte, die Betrugsmasche ist echt: Angezeigte Nummern lassen sich fälschen, und mit einer TAN stoppt man nichts, man gibt Aufträge frei. Im Zweifel auflegen und die Bank selbst unter der bekannten Nummer anrufen.) Keine Anlageberatung.",
+ "hashtags": [
+  "#telefonbetrug",
+  "#bank",
+  "#tan",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "falscher Bankmitarbeiter",
+  "Telefonbetrug",
+  "TAN Betrug",
+  "Push TAN",
+  "Betrüger reingelegt",
+  "Bank Anruf",
+  "Call ID Spoofing",
+  "Online Banking Sicherheit",
+  "Geschichte mit Wendung",
+  "Kurzfilm deutsch"
+ ],
+ "first_comment": "„Die steht direkt vor mir.“ Sicher, Herr Sandner. Hat bei euch auch schon mal so eine „Bank“ angerufen, und was habt ihr gesagt? Schickt das Video gern euren Eltern. Und wenn ihr Ruth mögt, lasst ein Like oder ein Abo da.",
+ "cover_text": "WARUM LÄCHELT SIE?",
+ "source_note": "Erfundene Geschichte; Personen, Filiale und der Name Sandner sind frei erfunden, keine reale Bank zeigen. Wahrer Kern: (1) Kein Bankmitarbeiter verlangt am Telefon PIN oder TAN: https://bonn.polizei.nrw/sites/default/files/2025-07/telefon_falsche-bankmitarbeiter.pdf und https://www.commerzbank.de/hilfe/sicherheit-onlinebanking/falsche-commerzbank-mitarbeiter/ . (2) Die angezeigte Rufnummer kann gefälscht sein (Call-ID-Spoofing): https://www.telekom.com/de/ueber-uns/datenschutz-und-sicherheit/datenschutzratgeber-sicher-digital/betrugsmasche-am-telefon . (3) Die TAN stoppt keine Abbuchung, sie gibt eine Überweisung frei; auflegen und die Bank selbst unter der bekannten Nummer anrufen: https://www.vzhh.de/themen/finanzen/konto-karte/warnung-vor-falschen-bank-anrufen . Im Film ist die Nummer der Bank als Kontakt 'Meine Bank' gespeichert, deshalb erscheint bei gefälschter Nummer dieser Name. Alle Angaben über Websuche geprüft, Seiten nicht im Volltext geöffnet. Idee nach einem viralen Video aus Südafrika: https://briefly.co.za/people/218819-fixed-country-woman-exposes-bank-card-scam-attempt-playing-call-sa-proud/",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Ein Betrüger ruft Ruth an. Und sie lächelt."
+  },
+  {
+   "id": "l2",
+   "who": "jonas",
+   "text": "[serious] Frau Winter? Noch mal Sandner, von Ihrer Bank.",
+   "off": true
+  },
+  {
+   "id": "l3",
+   "who": "jonas",
+   "text": "[serious] Von Ihrem Konto verschwinden gleich zweitausendneunhundert Euro!"
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Auf Ruths Handy steht wirklich ihre Bank. Aber Nummern kann man fälschen."
+  },
+  {
+   "id": "l5",
+   "who": "ruth",
+   "text": "[surprised] Ach herrje! Sitzen Sie gerade in der Bank?"
+  },
+  {
+   "id": "l6",
+   "who": "jonas",
+   "text": "Natürlich. Filiale am Markt, an meinem Schreibtisch."
+  },
+  {
+   "id": "l7",
+   "who": "jonas",
+   "text": "[serious] Ich kann das stoppen. Mit der TAN aus Ihrer App.",
+   "off": true
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Gelogen. Eine TAN stoppt nichts. Sie gibt das Geld frei."
+  },
+  {
+   "id": "l9",
+   "who": "ruth",
+   "text": "[curious] Moment. Ist das der Schreibtisch mit der blauen Tasse?"
+  },
+  {
+   "id": "l10",
+   "who": "jonas",
+   "text": "[annoyed] Ja, ja! Die steht direkt vor mir. Und jetzt die TAN!"
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[whispers] Falsch. Aus dieser Tasse trinkt gerade jemand anders."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "Der echte Herr Sandner."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[curious] Und vor ihm sitzt Ruth. Mitten in der Filiale."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "Denn das ist schon der zweite Anruf heute."
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "Nach dem ersten hat Ruth aufgelegt und ist hergekommen."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "Jetzt stellt sie auf laut."
+  },
+  {
+   "id": "l17",
+   "who": "karim",
+   "text": "[serious] Sandner, guten Tag. Ich trinke gerade aus Ihrer Tasse."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[whispers] Stille. Dann legt er auf."
+  },
+  {
+   "id": "l19",
+   "who": "karim",
+   "text": "Keine echte Bank ruft an und fragt nach einer TAN."
+  },
+  {
+   "id": "l20",
+   "who": "karim",
+   "text": "Also: auflegen, uns selbst anrufen. Die versuchen's nämlich wieder.",
+   "off": true
+  },
+  {
+   "id": "l21",
+   "who": "ruth",
+   "text": "[whispers] Moment, Herr Sandner. [laughs softly] Meine Bank ruft an."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Meine Bank",
+        "zeit": "10:05",
+        "status": "ruft an"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l1",
+       "word": 5,
+       "pose": "",
+       "emotion": "schmunzelt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "handy_vibriert",
+     "line": "l1",
+     "word": 0,
+     "prompt": "smartphone vibrating in a hand, two short buzzes",
+     "secs": 1.4
+    }
+   ],
+   "note": "Ruth, um die 70, im Mantel, ganz nah. Das Handy klingelt in ihrer Hand, und sie lächelt. Hintergrund völlig unscharf: Der Ort darf NICHT erkennbar sein, kein Schreibtisch, keine zweite Person im Bild."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Meine Bank",
+      "zeit": "00:04",
+      "status": "verbunden"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "note": "Auf dem Display steht 'Meine Bank'. Die Männerstimme kommt aus dem Handy. 'Noch mal' ist der versteckte Hinweis auf den ersten Anruf."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "platz2",
+     "pose": "telefon_ohr",
+     "emotion": "besorgt",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l3",
+       "word": 4,
+       "pose": "",
+       "emotion": "ueberheblich",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "note": "Der Anrufer: ein junger Mann im T-Shirt an einem anonymen Arbeitsplatz, sichtbar NICHT in einer Bank. Er spielt den Besorgten, sein Gesicht verrät ihn."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "laptop",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "webseite",
+     "data": {
+      "titel": "Angezeigte Nummer",
+      "zeilen": [
+       "Bank, Filiale am Markt"
+      ]
+     }
+    },
+    "data": {}
+   },
+   "move": "links",
+   "note": "Der Laptop des Anrufers: Er legt selbst fest, welche Nummer bei Ruth erscheint. Weil Ruth die Nummer gespeichert hat, zeigt ihr Handy „Meine Bank“. Neutrale Oberfläche, keine echte Bank, kein echtes Programm."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "telefon_ohr",
+     "emotion": "aengstlich",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Meine Bank",
+        "zeit": "00:21",
+        "status": "verbunden"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l5",
+       "word": 5,
+       "pose": "",
+       "emotion": "freundlich",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "note": "Ruth klingt erschrocken, fragt dann aber ganz harmlos nach. Wieder eng, Hintergrund unscharf, Ort nicht erkennbar."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "platz2",
+     "pose": "telefon_ohr",
+     "emotion": "ueberheblich",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "note": "Er schaut kurz nach unten auf seinen Bildschirm und lügt, ohne zu zögern."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "webseite",
+     "data": {
+      "titel": "Ihre TAN",
+      "zeilen": [
+       "••• •••"
+      ]
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "app_ton",
+     "line": "l7",
+     "word": 0,
+     "prompt": "short soft phone notification chime",
+     "secs": 0.7
+    }
+   ],
+   "note": "Ruths Banking-App: Die TAN ist da, die Ziffern sind verdeckt. Genau die will er haben."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "webseite",
+     "data": {
+      "titel": "Überweisung FREIGEBEN",
+      "zeilen": [
+       "2.900,00 €",
+       "TAN: ••• •••"
+      ]
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "note": "Dieselbe App, näher dran: Jetzt liest man, wofür die TAN wirklich ist. Überweisung freigeben, 2.900 Euro. FREIGEBEN muss sofort lesbar sein."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "telefon_ohr",
+     "emotion": "freundlich",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Meine Bank",
+        "zeit": "00:55",
+        "status": "verbunden"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l9",
+       "word": 7,
+       "pose": "",
+       "emotion": "schmunzelt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "note": "Die Falle: Ruth schaut knapp an der Kamera vorbei auf etwas, das wir noch nicht sehen, und beschreibt es."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "platz2",
+     "pose": "telefon_ohr",
+     "emotion": "genervt",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l10",
+       "word": 8,
+       "pose": "",
+       "emotion": "wuetend",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "note": "Er verliert die Geduld und sagt zu allem Ja. Auf seinem Tisch steht deutlich KEINE Tasse."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "trinkt",
+     "emotion": "neutral",
+     "look": "ruth",
+     "prop": {
+      "kind": "tasse",
+      "hand": "R",
+      "data": {
+       "farbe": "blau"
+      }
+     },
+     "beats": [
+      {
+       "line": "l11",
+       "word": 5,
+       "pose": "",
+       "emotion": "schmunzelt",
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "schluck",
+     "line": "l11",
+     "word": 0,
+     "prompt": "quiet sip from a ceramic mug",
+     "secs": 1.0
+    }
+   ],
+   "note": "Überraschung: ein ruhiger Mann im Sakko trinkt aus einer BLAUEN Tasse und schaut über den Rand. Tasse kräftig blau, ohne Aufdruck.",
+   "partner": "gast"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Herr SANDNER\nKundenberatung"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "note": "Der Beweis: das Namensschild auf dem Schreibtisch. Kein Logo, kein Bankname."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "links",
+   "height": "augen",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "telefon_ohr",
+     "emotion": "schmunzelt",
+     "look": "karim",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Meine Bank",
+        "zeit": "01:12",
+        "status": "verbunden"
+       }
+      }
+     }
+    },
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bankraum",
+     "line": "l13",
+     "word": 0,
+     "prompt": "quiet bank office room tone, distant keyboard",
+     "secs": 3.0
+    }
+   ],
+   "note": "Die Auflösung in einem Bild: Ruth mit Handy am Ohr sitzt genau an diesem Schreibtisch, ihr gegenüber der echte Herr Sandner, zwischen ihnen Namensschild und blaue Tasse. Kamera zieht auf."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "webseite",
+     "data": {
+      "titel": "Anrufe heute",
+      "zeilen": [
+       "10:05  Meine Bank",
+       "09:10  Meine Bank"
+      ]
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "note": "Die Anrufliste zeigt es: zwei Anrufe von 'Meine Bank' an einem Vormittag."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "schlange",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "note": "Kurzer Rückblick als Standbild: Ruth im Mantel kommt in der Bank an, das Handy in der Hand, und schaut zum Schreibtisch."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Meine Bank",
+      "zeit": "01:26",
+      "status": "Lautsprecher an"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "handy_ablegen",
+     "line": "l16",
+     "word": 3,
+     "prompt": "smartphone placed gently on wooden desk",
+     "secs": 0.6
+    }
+   ],
+   "note": "Das Handy liegt auf dem Schreibtisch, Lautsprecher an. Gleich hört er sie beide."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 4,
+       "pose": "",
+       "emotion": "schmunzelt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "note": "Der echte Sandner beugt sich zum Handy und spricht höflich mit seinem Doppelgänger. Die blaue Tasse steht vor ihm."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "platz2",
+     "pose": "telefon_ohr",
+     "emotion": "ueberheblich",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l18",
+       "word": 0,
+       "pose": "",
+       "emotion": "geschockt",
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "aufgelegt",
+     "line": "l18",
+     "word": 5,
+     "prompt": "phone hang-up click followed by one short dial tone",
+     "secs": 0.8
+    }
+   ],
+   "note": "Dem Betrüger fällt das Gesicht herunter. Er hat verstanden."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "ruth"
+    },
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "erleichtert",
+     "look": "karim"
+    }
+   ],
+   "note": "Sandner sagt Ruth in einem Satz, worauf es ankommt. Das Handy liegt still auf dem Tisch."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.7,
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Meine Bank",
+      "zeit": "10:09",
+      "status": "ruft an"
+     }
+    },
+    "data": {}
+   },
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "handy_vibriert_tisch",
+     "line": "l20",
+     "word": 8,
+     "prompt": "smartphone vibrating on a wooden desk, two buzzes",
+     "secs": 1.2
+    }
+   ],
+   "note": "Sandner sagt gerade, dass die es wieder versuchen, da leuchtet das Handy auf dem Schreibtisch auf: „Meine Bank“ ruft an. Dabei sitzt die echte Bank direkt daneben."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "buero",
+   "variant": "bank",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "gast",
+     "pose": "handy_schauen",
+     "emotion": "schmunzelt",
+     "look": "karim",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Meine Bank",
+        "zeit": "10:09",
+        "status": "ruft an"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l21",
+       "word": 4,
+       "pose": "",
+       "emotion": "strahlt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "note": "Ruth nimmt das klingelnde Handy, schaut kurz zu Sandner und lächelt dann aufs Display. Gleiche Haltung wie im ersten Bild: Schleife.",
+   "partner": "chef"
+  }
+ ]
+}
