@@ -392,8 +392,12 @@ def gurt_um(h, aussen, frame=1):
                 if not ok: break
                 T.append((M @ x-p).length); q = x+r*2e-4; a = 0
         T = sorted(t for t in T if t > .03); return p+d*(max(t for t in T if t < T[0]+weit_) if T else .12)
-    def band(S, breit=.047, ab=.013):
-        P = [aussenhaut(Vector(p), Vector(d).normalized())+Vector(d).normalized()*ab if d else Vector(p) for p, d, *_ in S]; N = [Vector(d or e[0]).normalized() for _p, d, *e in S]
+    def band(S, breit=.047, ab=.009):
+        P = []
+        for i, (p, d, *_) in enumerate(S):          # the whole width lies above the cloth: the highest of five rays counts
+            if not d: P.append(Vector(p)); continue
+            p, d = Vector(p), Vector(d).normalized(); q = (Vector(S[min(i+1, len(S)-1)][0])-Vector(S[max(0, i-1)][0])).cross(d).normalized()*breit*.5; P.append(p+d*(max((aussenhaut(p+q*w, d)-p-q*w).length for w in (-1, -.5, 0, .5, 1))+ab))
+        N = [Vector(d or e[0]).normalized() for _p, d, *e in S]
         for _ in range(9): P = [P[0]]+[max((P[i], (P[i-1]+P[i]*2+P[i+1])/4), key=lambda q: q @ N[i]) if S[i][1] else (P[i-1]+P[i]*2+P[i+1])/4 for i in range(1, len(P)-1)]+[P[-1]]
         V = []
         for i, p in enumerate(P): t = (P[min(i+1, len(P)-1)]-P[max(0, i-1)]).normalized(); q = t.cross(N[i]).normalized(); V += [tuple(p+q*breit*(j/4-.5)) for j in range(5)]
