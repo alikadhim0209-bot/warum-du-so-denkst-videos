@@ -169,6 +169,12 @@
    "kamera": "Fahrt von unten nach oben an den Kassetten entlang",
    "sfx": [
     {
+     "name": "schublade_zu",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "metal cassette sliding into its rail"
+    },
+    {
      "name": "klick_reihe",
      "wort": 4,
      "sekunden": 1.0,
@@ -339,16 +345,16 @@
    "kamera": "Halbnah, Schwenk von Karims Hinterkopf auf den leeren Schlitz und in den Schnitt",
    "sfx": [
     {
-     "name": "schein",
-     "wort": 6,
-     "sekunden": 0.5,
+     "name": "scheine_zaehlen",
+     "wort": 3,
+     "sekunden": 0.8,
      "prompt": "notes pulled back into slot"
     },
     {
-     "name": "schublade_zu",
+     "name": "papier_leicht",
      "wort": 7,
      "sekunden": 0.6,
-     "prompt": "lid closing"
+     "prompt": "notes dropping onto notes"
     }
    ]
   },
@@ -360,6 +366,12 @@
    "bewegung": "Auf 'Geschenkt' schnappt die Klappe kurz auf, Karim strahlt. Auf 'höchstens' schnappt sie zu. Auf 'Quittung' schiebt sich ein langer weißer Papierstreifen (nur graue Linien, keine Schrift) heraus bis an seine Nase, sein Gesicht wird lang. Dahinter wandern im Vordergrund schon wieder zwei klebende Scheine auf den Schlitz zu: Anfang von s1.",
    "kamera": "Genau der Ausschnitt vom Anfang von s1",
    "sfx": [
+    {
+     "name": "schein",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "note corner peeking out of the slot"
+    },
     {
      "name": "riegel",
      "wort": 4,

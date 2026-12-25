@@ -100,7 +100,7 @@ class Muskeln:
         R, t = K; C = s.k.lbs(s.C, s.WI, s.WW, K); rot = lambda v: norm_((np.einsum('nkij,nj->nki', R[s.WI], v)*s.WW[..., None]).sum(1)); D, TA = rot(s.D), rot(s.TA); un = A(unten, float); out = []
         for i, q in enumerate(s.L):
             j = slice(i*s.st, (i+1)*s.st); g = lambda x: float(x(q['name']) if callable(x) else x.get(q['name'], 0.) if isinstance(x, dict) else x); sp, sl = g(spannung), g(schlaff); pr = q['prof']; b = np.exp(-((s.u-.5)/.20)**2); ringe = 1+.012*np.sin(s.u*60+i)
-            hr = q['hr']*(1+sp*(.55*b-.12)-sl*.30*pr)*ringe; hb = q['hb']*(1+sp*(.30*b-.12)+sl*.22*pr)*ringe; mitte = C[j]+D[j]*(sp*.12*q['hr']*b)[:, None]+un*(sl*(.010+.35*q['hr'])*pr*np.exp(-((s.u-.5)/.3)**2))[:, None]; c_, s_ = np.cos(s.a), np.sin(s.a); ex = lambda x: np.sign(x)*np.abs(x)**.88
+            hr = q['hr']*(1+sp*(.55*b-.12)-sl*.30*pr)*ringe; hb = q['hb']*(1+sp*(.30*b-.12)+sl*.22*pr)*ringe; mitte = C[j]+D[j]*(-sp*(.50*b-.12)*q['hr'])[:, None]+un*(sl*(.010+.35*q['hr'])*pr*np.exp(-((s.u-.5)/.3)**2))[:, None]; c_, s_ = np.cos(s.a), np.sin(s.a); ex = lambda x: np.sign(x)*np.abs(x)**.88
             out.append(mitte[:, None]+D[j][:, None]*(hr[:, None]*ex(c_)[None])[..., None]+TA[j][:, None]*(hb[:, None]*ex(s_)[None])[..., None])
         return np.stack(out).reshape(-1, 3)
 # ---------------------------------------------------------------- spine, cord, nerves

@@ -101,16 +101,25 @@
    "kamera": "Nah, leicht von unten, schneller Schub auf die sechs Figuren",
    "sfx": [
     {
+     "name": "ablegen_leicht",
+     "wort": 0,
+     "sekunden": 0.4,
+     "versatz": 0.14,
+     "gain": 1.0
+    },
+    {
      "name": "klick_reihe",
      "wort": 2,
      "sekunden": 0.9,
-     "prompt": "six small wooden ticks"
+     "versatz": -0.1,
+     "gain": 1.0
     },
     {
-     "name": "muenze",
+     "name": "muenzen_lawine",
      "wort": 9,
-     "sekunden": 0.4,
-     "prompt": "coin ping"
+     "sekunden": 0.8,
+     "versatz": 0,
+     "gain": 0.8
     }
    ]
   },
@@ -123,16 +132,32 @@
    "kamera": "Von schräg oben, bei jedem Ring ein Ruck nach hinten",
    "sfx": [
     {
+     "name": "plopp_hohl",
+     "wort": 0,
+     "sekunden": 0.3,
+     "versatz": 0.0,
+     "gain": 1.0
+    },
+    {
      "name": "klick_reihe",
      "wort": 4,
-     "sekunden": 1.2,
-     "prompt": "rapid soft wooden ticks counting up"
+     "sekunden": 1.0,
+     "versatz": 0.0,
+     "gain": 1.0
     },
     {
      "name": "whoosh",
+     "wort": 7,
+     "sekunden": 0.6,
+     "versatz": 0.0,
+     "gain": 1.0
+    },
+    {
+     "name": "schluessel_regen",
      "wort": 8,
-     "sekunden": 0.5,
-     "prompt": "short whoosh"
+     "sekunden": 0.7,
+     "versatz": 0,
+     "gain": 0.6
     }
    ]
   },
@@ -148,13 +173,22 @@
      "name": "muenze",
      "wort": 1,
      "sekunden": 0.4,
-     "prompt": "coin dropped into tube"
+     "versatz": 0.0,
+     "gain": 1.0
     },
     {
-     "name": "muenzen_kasse",
-     "wort": 8,
-     "sekunden": 0.6,
-     "prompt": "coins piling up"
+     "name": "muenze_rollt",
+     "wort": 3,
+     "sekunden": 1.2,
+     "versatz": 0,
+     "gain": 0.8
+    },
+    {
+     "name": "muenzen_lawine",
+     "wort": 7,
+     "sekunden": 1.0,
+     "versatz": 0,
+     "gain": 0.8
     }
    ]
   },
@@ -255,10 +289,18 @@
    "kamera": "Seitlich auf Höhe der untersten Stufe, langsamer Schwenk über den leeren Boden",
    "sfx": [
     {
+     "name": "holzball_rollt",
+     "wort": 1,
+     "sekunden": 1.2,
+     "versatz": 0,
+     "gain": 0.6
+    },
+    {
      "name": "muenze",
      "wort": 5,
      "sekunden": 0.4,
-     "prompt": "last coin falling back down"
+     "versatz": 0.0,
+     "gain": 1.0
     }
    ]
   },
@@ -271,16 +313,32 @@
    "kamera": "Frontal, Ruck beim Bruch, kurze Zeitlupe",
    "sfx": [
     {
-     "name": "knack_gross",
-     "wort": 2,
-     "sekunden": 0.3,
-     "prompt": "big wooden crack"
+     "name": "spannung_knarren",
+     "wort": 0,
+     "sekunden": 0.5,
+     "versatz": 0.0,
+     "gain": 1.0
     },
     {
-     "name": "schluessel_regen",
+     "name": "knack_gross",
+     "wort": 2,
+     "sekunden": 0.4,
+     "versatz": 0.0,
+     "gain": 1.0
+    },
+    {
+     "name": "knack_viele",
+     "wort": 2,
+     "sekunden": 0.8,
+     "versatz": 0.15,
+     "gain": 1.0
+    },
+    {
+     "name": "muenzen_lawine",
      "wort": 3,
-     "sekunden": 1.2,
-     "prompt": "wooden pieces tumbling"
+     "sekunden": 1.0,
+     "versatz": 0.1,
+     "gain": 0.8
     }
    ]
   },
@@ -296,13 +354,22 @@
      "name": "klick_reihe",
      "wort": 1,
      "sekunden": 0.8,
-     "prompt": "many small hops"
+     "versatz": 0.0,
+     "gain": 1.0
+    },
+    {
+     "name": "whoosh",
+     "wort": 5,
+     "sekunden": 0.4,
+     "versatz": 0.0,
+     "gain": 1.0
     },
     {
      "name": "quietschen",
      "wort": 8,
      "sekunden": 0.4,
-     "prompt": "tiny sad squeak"
+     "versatz": 0.0,
+     "gain": 1.0
     }
    ]
   },
@@ -315,10 +382,18 @@
    "kamera": "Schräg von oben, der Stempel saust groß durchs Bild nach unten, kleiner Ruck beim Aufprall",
    "sfx": [
     {
+     "name": "papier_schieben",
+     "wort": 0,
+     "sekunden": 0.6,
+     "versatz": 0.0,
+     "gain": 1.0
+    },
+    {
      "name": "stahl_schlag",
      "wort": 4,
-     "sekunden": 0.4,
-     "prompt": "heavy stamp slam"
+     "sekunden": 0.5,
+     "versatz": 0.08,
+     "gain": 1.0
     }
    ]
   },
