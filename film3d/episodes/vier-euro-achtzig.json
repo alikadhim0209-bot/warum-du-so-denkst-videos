@@ -520,7 +520,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "papier_lesen",
+     "pose": "haende_tisch",
      "emotion": "misstrauisch",
      "look": "hand",
      "prop": {
@@ -539,7 +539,8 @@
       }
      ],
      "over": {
-      "arms": {
+      "arm_R": {
+       "base": "papier_lesen",
        "at": [
         -0.06,
         -0.33,
@@ -619,7 +620,7 @@
    "actors": [
     {
      "key": "emil",
-     "outfit": "strasse",
+     "outfit": "strasse_glatt",
      "mark": "kunde",
      "pose": "steht",
      "emotion": "freundlich",
@@ -639,35 +640,44 @@
    "kamera": [
     [
      0.8,
-     0.1,
-     1.34
+     -0.08,
+     1.36
     ],
     [
      -0.74,
-     -0.02,
-     1.03
+     -0.075,
+     1.04
     ],
-    1.24,
+    1.22,
     4.0
    ],
    "dinge": [
     {
      "kind": "kuchenschachtel",
      "ort": [
-      -0.04,
-      0.03,
-      0.877
+      -0.03,
+      -0.02,
+      0.9315
      ],
-     "dreh": 80
+     "dreh": 78
     },
     {
      "kind": "milch",
      "ort": [
-      -0.12,
-      -0.17,
-      0.877
+      -0.13,
+      -0.25,
+      0.8715
      ],
      "dreh": 100
+    },
+    {
+     "kind": "brot",
+     "ort": [
+      -0.2,
+      0.17,
+      0.872
+     ],
+     "dreh": 70
     }
    ]
   },
@@ -716,7 +726,7 @@
    "actors": [
     {
      "key": "emil",
-     "outfit": "strasse",
+     "outfit": "strasse_glatt",
      "mark": "kunde",
      "pose": "hand_offen",
      "emotion": "besorgt",
@@ -727,7 +737,8 @@
       "data": {
        "betrag": 3.2,
        "form": "Münzen"
-      }
+      },
+      "grip": "offen"
      },
      "beats": [
       {
@@ -750,9 +761,9 @@
      "over": {
       "arm_R": {
        "at": [
-        0.02,
+        -0.03,
         -0.33,
-        -0.11
+        -0.1
        ]
       }
      }
@@ -770,16 +781,16 @@
    "note": "Blick der Kassiererin auf den Jungen: ein paar Münzen auf der Hand, es reicht nicht. Er gibt den Kuchen auf.",
    "kamera": [
     [
-     0.46,
-     -0.1,
-     1.6
+     0.4,
+     -0.16,
+     1.58
     ],
     [
      -0.66,
-     -0.02,
-     1.17
+     -0.05,
+     1.19
     ],
-    0.86,
+    0.7,
     3.2
    ],
    "weg": [
@@ -890,9 +901,9 @@
    "actors": [
     {
      "key": "emil",
-     "outfit": "strasse",
+     "outfit": "strasse_glatt",
      "mark": "kunde",
-     "pose": "papier_lesen",
+     "pose": "steht",
      "emotion": "geruehrt",
      "look": "hand",
      "prop": {
@@ -907,12 +918,13 @@
       {
        "line": "l14",
        "word": 3,
-       "emotion": "strahlt",
+       "emotion": "freundlich",
        "look": "kamera"
       }
      ],
      "over": {
-      "arms": {
+      "arm_R": {
+       "base": "papier_lesen",
        "at": [
         -0.05,
         -0.3,
@@ -932,10 +944,10 @@
     ],
     [
      -0.63,
-     -0.04,
-     1.235
+     -0.055,
+     1.225
     ],
-    0.52,
+    0.5,
     2.8
    ],
    "weg": [
