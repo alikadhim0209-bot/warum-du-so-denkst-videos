@@ -5,7 +5,7 @@ Zeiten = Sekunden im Kapitelvideo. Abgenommene Kapitel sind so gekennzeichnet.
 - **14 repariert**: Korrekturen eingebaut, Video neu (01:33), Nachprüfung fehlt. Prüfen: blauer Schatten an Bank und Haltestelle; Shot 1 auf HO.t_aboden mit TA.hof; Fleck und Spritzer auf dem Rücken; Wiebkes Arm am Tisch nicht abgeschnitten.
 - **15 zwei**: ABGENOMMEN 25.12. Klein: Schatten mitten in der Drehung .2 s ein Klumpen; Entenschatten in #27 links angeschnitten.
 - **16 sonne**: ABGENOMMEN 25.12. Klein: Papas ausgeschnittener Schatten ist wegen der flachen Kamera breit.
-- **17 umkleide**: Schlüsselbund verschwindet in der Luft (44,73); Gesicht des hinteren Kindes frei (43,7–47,1); „machst du sie zu“ (36,6–39,1) muss das Schließen zeigen; rote Bögen in #8 angeschnitten.
+- **17 umkleide**: ABGENOMMEN 25.12. (Teil C). Klein: 43,7–44,1 läuft das hintere Kind hinter dem orangen Ballon durch; in FW.haus fehlt auf dem winzigen Waffeltisch die Schüssel (auch in 20).
 - **18 fensterplatz**: ABGENOMMEN 25.12.
 - **19 waffeln**: ABGENOMMEN 25.12. (auch Leitung).
 - **20 sack**: Code nach der Prüfung geändert, Video (00:57) veraltet. Jules Schatten weg von DU (#1, #9), Plätze wie 16: DU (-7.0, 2.35), Jule (-6.95, 3.95); Waffeltisch wie 19; Megafon an den Mund; danach Anschlussplätze an Teil D melden.
